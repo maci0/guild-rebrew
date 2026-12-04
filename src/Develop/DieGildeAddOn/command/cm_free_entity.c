@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #ifdef REBREW_GOLD
 #define VA_4C4DC0 0x4c4450
 #else
@@ -49,7 +50,7 @@ int __cdecl cm_ExFreeEntity(void* e, char* flag)
 	else {
 		if (existing != 0)
 			return 1;
-		gm_KillSpieler(*(unsigned short*) stat, 1);
+		gm_KillSpieler(((ENTITY_SLOT*) stat)->entity_index.u16, 1);
 	}
 	if (flag != 0)
 		*flag = 1;

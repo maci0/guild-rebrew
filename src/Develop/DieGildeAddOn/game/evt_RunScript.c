@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 // SIZE 0x84
+#include "Develop/DieGildeAddOn/game/script_flags.h"
 struct log_428230 {
 	int shown;
 	char text[0x80];
@@ -39,7 +40,7 @@ int __cdecl evt_RunScript(char* script)
 		return 0;
 	}
 	evt_EnterFunction(script, entry);
-	*(int*) (script + 0x124) |= 1;
+	*(int*) (script + 0x124) |= evt_SCRIPT_RUNNING;
 	*(int*) (script + 0xc84) = 0;
 	*(char**) (script + 0xc28) = script + 0x128;
 	sprintf(msg, "Run script: %s", script);

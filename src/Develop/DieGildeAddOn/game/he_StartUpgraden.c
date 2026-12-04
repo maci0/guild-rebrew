@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 char* __cdecl gm_LookupEntityRecordById(int);
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 int __cdecl gm_QueryEntities(int, int, int, int, int);
@@ -19,12 +21,12 @@ int __cdecl he_StartUpgraden(char* p)
 	char* e;
 
 	v = 0;
-	s = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*)(p + 0xac));
+	s = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) p)->f_ac.s32);
 	if (s != 0
 	    && (s->f_17c.p == 0 || *(unsigned char*)s->f_17c.p != 0x8f)
-	    && (e = gm_StartFilteredEntitySearch(1, 1, *(int*)(p + 0x10))) != 0) {
-		if (*(int*)(p + 0xb4) != -1)
-			v = gm_QueryEntities(*(int*)(e + 0x5d), 2, 6, 1, *(int*)(p + 0xb4));
+	    && (e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) p)->f_10)) != 0) {
+		if (((HE_ACTION_RECORD*) p)->f_b4.s32 != -1)
+			v = gm_QueryEntities(((BUILDING_RECORD*) e)->f_5d.s32, 2, 6, 1, ((HE_ACTION_RECORD*) p)->f_b4.s32);
 		*(pos14_7f4c00*) (p + 0x52) = gm_GameTime;
 		*(pos14_7f4c00*) (p + 0x44) = gm_GameTime;
 		if (v)

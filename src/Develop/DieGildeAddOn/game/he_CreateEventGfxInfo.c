@@ -107,13 +107,13 @@ void __cdecl he_CreateEventGfxInfo(HE_ACTION* event)
 		}
 		break;
 	case 0x1a:
-		r = (BUILDING_RECORD*) gm_SearchTable67(*(int*) (p + 0xd0));
+		r = (BUILDING_RECORD*) gm_SearchTable67(((HE_ACTION_RECORD*) p)->f_d0.s32);
 		if (r != 0 && r->f_61.s32 != 0) {
 			he_CreateGfxInfo(p, g_6a57ec, r->f_61.s32);
 		}
 		break;
 	case 4:
-		if (action->house == gm_LocalPlayerSlot && *(int*) (p + 0xc8) != 0) {
+		if (action->house == gm_LocalPlayerSlot && ((HE_ACTION_RECORD*) p)->f_c8.s32 != 0) {
 			r = (BUILDING_RECORD*) gm_SearchTable67(action->f_bc);
 			if (r != 0 && r->f_61.s32 != 0) {
 				he_CreateGfxInfo(p, g_6a57d8, r->f_61.s32);

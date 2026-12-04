@@ -2,6 +2,7 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/d3/d3_object.h"
 
+#include "Develop/Units/d3/d3_texture_tl.h"
 typedef struct Obj {
 	char pad0[0x190];
 	int used;
@@ -79,7 +80,7 @@ void __cdecl d2_CaptureFormPageTextures(int slot, char* upperName, char* lowerNa
 		upperTex = d3_FindTextureByName(upperName);
 		if (upperTex) {
 			d3_SetTextureFormatAndReload(upperTex, g_14ce86c);
-			d2_BlitBufferToSurface(0, 0, *(int*) (upperTex + 0x64), *(int*) (upperTex + 0x64), *(int*) (upperTex + 0x50), 0, 0, form->h1);
+			d2_BlitBufferToSurface(0, 0, ((D3_TEXTURE_TL*) upperTex)->f_64, ((D3_TEXTURE_TL*) upperTex)->f_64, ((D3_TEXTURE_TL*) upperTex)->f_50.s32, 0, 0, form->h1);
 		}
 	}
 	if (lowerName) {
@@ -87,7 +88,7 @@ void __cdecl d2_CaptureFormPageTextures(int slot, char* upperName, char* lowerNa
 		lowerTex = d3_FindTextureByName(lowerName);
 		if (lowerTex) {
 			d3_SetTextureFormatAndReload(lowerTex, g_14ce86c);
-			d2_BlitBufferToSurface(0, 0, *(int*) (lowerTex + 0x64), *(int*) (form->h2 + 8), *(int*) (lowerTex + 0x50), 0, *(int*) (upperTex + 0x64), (int) form->h2);
+			d2_BlitBufferToSurface(0, 0, ((D3_TEXTURE_TL*) lowerTex)->f_64, *(int*) (form->h2 + 8), ((D3_TEXTURE_TL*) lowerTex)->f_50.s32, 0, ((D3_TEXTURE_TL*) upperTex)->f_64, (int) form->h2);
 		}
 	}
 }

@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/control_kinds.h"
 void* __cdecl memcpy(void*, const void*, unsigned int);
 #pragma intrinsic(memcpy)
 
@@ -90,7 +91,7 @@ int __cdecl d2_CreateBitmapElement(int x, int y, int w, int h, char* src)
 	int i;
 
 	idx = d2_AllocateElement();
-	((D2_CONTROL_TL*) d2_Controls)[idx].kind = 0x47;
+	((D2_CONTROL_TL*) d2_Controls)[idx].kind = d2_CONTROL_BITMAP_ELEMENT;
 	((D2_CONTROL_TL*) d2_Controls)[idx].x = x;
 	((D2_CONTROL_TL*) d2_Controls)[idx].y = y;
 	((D2_CONTROL_TL*) d2_Controls)[idx].height = h;

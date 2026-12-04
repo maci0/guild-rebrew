@@ -50,15 +50,15 @@ int __cdecl PlayVideo(int id)
 
 	v = FindVideoById(id);
 	if (v != 0) {
-		ShowWindow(v->f_114.vp, 5);
-		BringWindowToTop(v->f_114.vp);
-		SetWindowPos(v->f_114.vp, (void*) -1, 0, 0, 0, 0, 3);
-		UpdateWindow(v->f_114.vp);
+		ShowWindow(v->f_114, 5);
+		BringWindowToTop(v->f_114);
+		SetWindowPos(v->f_114, (void*) -1, 0, 0, 0, 0, 3);
+		UpdateWindow(v->f_114);
 		hr = (*(struct VIDEO_CTRL_OBJ**) (((char *) v) + 0x120))->vtbl->Run(*(struct VIDEO_CTRL_OBJ**) (((char *) v) + 0x120));
 		if (v->f_c & 0x100) {
 			for (;;) {
-				if (PeekMessageA(&msg, v->f_114.vp, 0, 0, 0)) {
-					if (!GetMessageA(&msg, v->f_114.vp, 0, 0)) {
+				if (PeekMessageA(&msg, v->f_114, 0, 0, 0)) {
+					if (!GetMessageA(&msg, v->f_114, 0, 0)) {
 						break;
 					}
 					TranslateMessage(&msg);
@@ -67,7 +67,7 @@ int __cdecl PlayVideo(int id)
 						break;
 					}
 				} else {
-					if (!IsWindow(v->f_114.vp)) {
+					if (!IsWindow(v->f_114)) {
 						break;
 					}
 					Sleep(100);

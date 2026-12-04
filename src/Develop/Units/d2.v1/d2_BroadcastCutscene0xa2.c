@@ -2,6 +2,8 @@
 
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_03.h"
 #pragma intrinsic(memset)
 
 // SIZE 0x21c
@@ -54,11 +56,11 @@ void __cdecl d2_BroadcastCutscene0xa2(char* p)
 	memset(msg, 0, sizeof(msg));
 	msg[8] = 3;
 	msg[0x26] = 0xa2;
-	*(int*) (msg + 0x14) = -1;
+	((CM_CUTSCENE_PACKET_03*) msg)->f_14 = -1;
 	msg[0x30] = 2;
-	*(int*) (msg + 0xc) = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
-	*(int*) (msg + 0x34) = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[e->slot_index.u16].entity_id;
-	*(int*) (msg + 0x38) = *(int*) (par + 4);
+	((CM_CUTSCENE_PACKET_03*) msg)->f_c = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+	((CM_CUTSCENE_PACKET_03*) msg)->f_34 = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[e->slot_index.u16].entity_id;
+	((CM_CUTSCENE_PACKET_03*) msg)->f_38 = ((ENTITY_SLOT*) par)->entity_id.s32;
 	msg[0x7c] = 9;
 	for (i = 0; i < 16; i++) {
 		((int*) (msg + 0xc0))[i] = -1;
@@ -79,7 +81,7 @@ void __cdecl d2_BroadcastCutscene0xa2(char* p)
 	else {
 		gm_EquipDuelist(msg, p[0x28]);
 	}
-	*(int*) (msg + 0x10c) = e->entity_id.s32;
+	((CM_CUTSCENE_PACKET_03*) msg)->f_10c = e->entity_id.s32;
 	n = 0;
 	for (i = 0; i < HOUSES; i++) {
 		if (n >= 4) {
@@ -90,10 +92,10 @@ void __cdecl d2_BroadcastCutscene0xa2(char* p)
 			n++;
 		}
 	}
-	*(int*) (msg + 0x18) = (*(int*)&gm_GameTime);
-	*(int*) (msg + 0x1c) = (*(int*)&gm_GameTimeHour);
-	*(int*) (msg + 0x20) = gm_GameTimeSliceDword;
-	*(short*) (msg + 0x24) = gm_GameTimeTailWord;
+	((CM_CUTSCENE_PACKET_03*) msg)->f_18 = (*(int*)&gm_GameTime);
+	((CM_CUTSCENE_PACKET_03*) msg)->f_1c = (*(int*)&gm_GameTimeHour);
+	((CM_CUTSCENE_PACKET_03*) msg)->f_20 = gm_GameTimeSliceDword;
+	((CM_CUTSCENE_PACKET_03*) msg)->f_24 = gm_GameTimeTailWord;
 	gm_AddTime(msg + 0x18, 0, 0xf, 0);
 	cm_EnqueueStagedPacket(msg);
 }

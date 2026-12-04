@@ -8,6 +8,7 @@
 /* g_100d0c0: 0x58-byte object records. */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(push, 1)
 #include "production_goods.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -89,8 +90,8 @@ void __cdecl ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* p
 	ai_ProductionGoodsCount = 0;
 	goodsSlot = gm_QueryEntities(prod->children, 1, 5);
 	while (goodsSlot != 0) {
-		if (*(int*) (goodsSlot + 0xe)  > 1 && ai_ProductionGoodsCount < 0x20) {
-			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].goods_id = *(unsigned short*) goodsSlot;
+		if (((OBJECT_INSTANCE*) goodsSlot)->f_e  > 1 && ai_ProductionGoodsCount < 0x20) {
+			ai_ProductionGoodsPlans[ai_ProductionGoodsCount].goods_id = ((OBJECT_INSTANCE*) goodsSlot)->type.u16;
 			for (j = 0; j < 4; j++) {
 				ai_ProductionGoodsPlans[ai_ProductionGoodsCount].building_indices[j] = -1;
 			}
@@ -241,7 +242,7 @@ void __cdecl ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* p
 	}
 
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {
-		goodsSlot = gm_QueryEntities(*(int*) (craft + 0x14), 1, 0, ai_ProductionGoodsPlans[i].goods_id);
+		goodsSlot = gm_QueryEntities(((OBJECT_INSTANCE*) craft)->children, 1, 0, ai_ProductionGoodsPlans[i].goods_id);
 		if (goodsSlot == 0) {
 			ai_ProductionGoodsPlans[i].unk_3c = 0;
 		} else {
@@ -252,13 +253,13 @@ void __cdecl ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* p
 	}
 
 	for (i = 0; i < ai_ResourceCount; i++) {
-		goodsSlot = gm_QueryEntities(*(int*) (craft + 0x14), 1, 0, ai_ResourceRequests[i].goods_id);
+		goodsSlot = gm_QueryEntities(((OBJECT_INSTANCE*) craft)->children, 1, 0, ai_ResourceRequests[i].goods_id);
 		if (goodsSlot == 0) {
 			ai_ResourceRequests[i].stock = 0;
 		} else {
 			ai_ResourceRequests[i].stock = gm_GetMsgField(craft, goodsSlot);
 			if (ai_ResourceRequests[i].stock == 0) {
-				cm_RequestClearLagerslot(*(int*) (craft + 2), ai_ResourceRequests[i].goods_id);
+				cm_RequestClearLagerslot(((OBJECT_INSTANCE*) craft)->entity_id.s32, ai_ResourceRequests[i].goods_id);
 			}
 		}
 		ai_ResourceRequests[i].capacity =
@@ -269,7 +270,7 @@ void __cdecl ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* p
 	                     *(int*) (entity->home_building.p + 1));
 	     action != 0;
 	     action = he_fn_Handlung()) {
-		actor = gm_FindRecordById(*(int*) (action + 0xac));
+		actor = gm_FindRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
 		if (actor == 0) {
 			continue;
 		}
@@ -361,7 +362,7 @@ void __cdecl ai_CollectBuildingGoodsPlan(ENTITY_SLOT* entity, OBJECT_INSTANCE* p
 		     action = he_fn_Handlung()) {
 			for (i = 0; i < ai_ResourceCount; i++) {
 				if (ai_ResourceRequests[i].goods_id !=
-				    (int) *(unsigned short*) (action + 0xac)) {
+				    (int) ((HE_ACTION_RECORD*) action)->f_ac.u16) {
 					continue;
 				}
 				ai_ResourceRequests[i].allocated =

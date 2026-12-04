@@ -2,13 +2,14 @@
 
 
 
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 /* ADDRESS: GOLDTL 0x004c51f0 */
 /* ADDRESS: GOLDDE 0x004b2c00 */
 int __cdecl cm_SendSellObjekt(int targetId, int buildingId, short itemId, int amount, char marketId, int flags)
 {
 	char buf[0x9c];
 
-	buf[0] = 0x11;
+	buf[0] = cmdt_SELL_OBJEKT;
 	*(int*) (buf + 0x10) = targetId;
 	*(int*) (buf + 0x14) = buildingId;
 	*(short*) (buf + 0x18) = itemId;

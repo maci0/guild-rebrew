@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 void __cdecl cm_EnqueueClientPacket(void*);
 
 typedef struct
@@ -14,7 +15,7 @@ void __cdecl cm_RequestElectionOrTrade(ELECTION_TRADE_BODY* body)
 {
 	char buf[0x9c];
 
-	buf[0] = 0x53;
+	buf[0] = cmdt_ELECTION_OR_TRADE;
 	*(ELECTION_TRADE_BODY*) (buf + 0x10) = *body;
 	cm_EnqueueClientPacket(buf);
 }

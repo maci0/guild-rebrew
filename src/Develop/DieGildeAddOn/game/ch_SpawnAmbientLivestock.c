@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
 #include "Develop/Units/d3/d3_object.h"
 
+#include "Develop/DieGildeAddOn/game/ch_character_record.h"
 extern char g_6812d0[][32];
 
 void __cdecl d3_TransformPoint(char*, char*, float*);
@@ -33,7 +34,7 @@ void __cdecl ch_SpawnAmbientLivestock(AMBIENT_ANIMAL_SLOT* entry, int kind)
 	obj = ch_CreateAtPosition(buf, pos);
 	entry->objekt = obj;
 	if (obj != 0) {
-		*(float*) (obj + 0x1a0) = 1.0f;
+		((CH_CHARACTER_RECORD*) obj)->f_1a0 = 1.0f;
 		entry->pos[0] = pos[0];
 		entry->pos[1] = pos[1];
 		entry->pos[2] = pos[2];

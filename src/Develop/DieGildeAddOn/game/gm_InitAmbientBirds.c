@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int);
 unsigned char* __cdecl gm_AddObjekt(void);
 unsigned char* __cdecl gm_FindNextFilteredEntity(void);
@@ -36,7 +37,7 @@ void __cdecl gm_InitAmbientBirds(AMBIENT_ANIMAL_SLOT* result)
 		return;
 	n = 0;
 	for (it = gm_StartFilteredEntitySearch(1, 6); it != 0; it = gm_FindNextFilteredEntity()) {
-		if (gm_CheckEntityType(it) == 0 && gm_IsWarehouse(it) == 0 && *(int*) (it + 0x61) != 0)
+		if (gm_CheckEntityType(it) == 0 && gm_IsWarehouse(it) == 0 && ((BUILDING_RECORD*) it)->f_61.s32 != 0)
 			ents[n++] = it;
 	}
 	chosen = ents[gm_RandomMod(n)];

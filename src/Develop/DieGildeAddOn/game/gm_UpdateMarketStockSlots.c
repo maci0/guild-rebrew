@@ -111,7 +111,7 @@ void __cdecl gm_UpdateMarketStockSlots(int player)
 					o = gm_QueryEntities(*(int*) (ent2 + 0x14), 1, 0, p->objekt_id);
 					if (o != 0) {
 						v = cm_SendSellObjekt(-1, *(int*) (ent2 + 2), p->objekt_id,
-								 *(int*) (o + 0xe), gm_ActiveTownIndex, 0);
+								 ((OBJECT_INSTANCE*) o)->f_e, gm_ActiveTownIndex, 0);
 						while (cm_GetCommandStatus(v) == 0) {
 							cm_StepCommandQueue();
 						}
@@ -136,9 +136,9 @@ void __cdecl gm_UpdateMarketStockSlots(int player)
 						o = gm_NextEntityQueryMatch();
 					}
 					o = gm_QueryEntities(ent->children, 1, 4, 0x11);
-					if (o != 0 && (int) *(unsigned char*) (o + 0x1c) < count) {
-						count -= *(unsigned char*) (o + 0x1c);
-						cm_BeginPacketFieldDelta(o, *(int*) (o + 2));
+					if (o != 0 && (int) ((OBJECT_INSTANCE*) o)->f_1c.u8[0] < count) {
+						count -= ((OBJECT_INSTANCE*) o)->f_1c.u8[0];
+						cm_BeginPacketFieldDelta(o, ((OBJECT_INSTANCE*) o)->entity_id.s32);
 						cm_AppendPacketFieldValue(1, 1, o - cm_PacketDeltaBase + 0x1c, &count);
 						cm_RequestChangeAttribute();
 					}

@@ -1,5 +1,6 @@
 
 // SIZE 0xc98
+#include "Develop/DieGildeAddOn/game/script_flags.h"
 typedef struct {
 	char used;
 	char pad1[0xff];
@@ -20,7 +21,7 @@ int __cdecl evt_CountActiveScripts(void)
 	n = 0;
 	e = ((EVT_SCRIPT_SLOT*)evt_ScriptSlots);
 	for (i = 0; i < 0x80; i++) {
-		if ((e[i].used != 0 && e[i].owner != -1) || (e[i].flags & 1)) {
+		if ((e[i].used != 0 && e[i].owner != -1) || (e[i].flags & evt_SCRIPT_RUNNING)) {
 			n++;
 		}
 	}

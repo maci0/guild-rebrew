@@ -1,6 +1,7 @@
 // SIZE 0xf8
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 struct msg {
 	char pad0[4];
 	unsigned char kind;
@@ -64,13 +65,13 @@ void __cdecl he_TriggerLeaseOffer(void)
 	b = gm_StartFilteredEntitySearch(1, 0, 0x1e);
 	c = gm_StartFilteredEntitySearch(1, 0, 0x1f);
 	n = 0;
-	if (a != 0 && *(short*) (a + 0x27) == *(short*) gm_CityEntity) {
+	if (a != 0 && ((BUILDING_RECORD*) a)->slot_index.s16 == *(short*) gm_CityEntity) {
 		cand[n++] = a;
 	}
-	if (b != 0 && *(short*) (b + 0x27) == *(short*) gm_CityEntity) {
+	if (b != 0 && ((BUILDING_RECORD*) b)->slot_index.s16 == *(short*) gm_CityEntity) {
 		cand[n++] = b;
 	}
-	if (c != 0 && *(short*) (c + 0x27) == *(short*) gm_CityEntity) {
+	if (c != 0 && ((BUILDING_RECORD*) c)->slot_index.s16 == *(short*) gm_CityEntity) {
 		cand[n++] = c;
 	}
 	if (n == 0) {

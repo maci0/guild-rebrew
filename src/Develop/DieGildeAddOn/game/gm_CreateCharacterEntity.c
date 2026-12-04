@@ -8,6 +8,7 @@
 #include "Develop/rebrew_types.h"
 #include "Develop/rebrew_globals.h"
 
+#include "Develop/DieGildeAddOn/game/preset_character.h"
 extern unsigned char g_slot_table[2];
 extern int gm_AllEntitiesControllable;
 
@@ -121,14 +122,14 @@ short __cdecl gm_CreateCharacterEntity(int type, int mother_id, int father_id, i
         if (ent != 0) {
             D(slot, 0x54) = 0x59a;
             rnd = gm_RandomMod(8) & 0xffff;
-            D(slot, 0x1f0) = D(ent, 0);
-            B(slot, 0x164) = B(ent, 0xd4);
-            B(slot, 9) = B(ent, 0xd5);
-            D(slot, 0x80) = D(ent, 0x24);
+            D(slot, 0x1f0) = ((PRESET_CHARACTER_VIEW*) ent)->f_0;
+            B(slot, 0x164) = ((PRESET_CHARACTER_VIEW*) ent)->f_d4;
+            B(slot, 9) = ((PRESET_CHARACTER_VIEW*) ent)->f_d5;
+            D(slot, 0x80) = ((PRESET_CHARACTER_VIEW*) ent)->f_24;
             strcpy(slot + 0x30, ent + 4);
             strcpy(slot + 0x40, ent + 0x14);
-            B(slot, 0xc) = B(ent, 0xd6);
-            B(slot, 0x84) = B(ent, 0x28);
+            B(slot, 0xc) = ((PRESET_CHARACTER_VIEW*) ent)->f_d6;
+            B(slot, 0x84) = ((PRESET_CHARACTER_VIEW*) ent)->f_28;
             strcpy(slot + 0x1f4, ent + 0xd7);
             memcpy(slot + 0x88, ent + 0x2c, 0xa8);
             F(slot, 0x1d0) = (float) gm_RandomFloat01() * 0.5f + 0.25f;

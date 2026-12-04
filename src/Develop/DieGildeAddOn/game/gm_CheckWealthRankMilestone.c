@@ -5,6 +5,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char g_770b80[];
 extern int gm_GameTimeHour;
 
@@ -100,15 +101,15 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
                 add ecx, ebx
                 rep stosb
             }
-			*(unsigned char*) (msg + 4) = 0x69;
-			*(int*) (msg + 8) = slot->entity_id.s32;
-			*(int*) (msg + 0x28) = gm_CurrentYear;
-			*(int*) (msg + 0x2c) = gm_GameTimeHour;
-			*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
-			*(short*) (msg + 0x34) = gm_GameTimeTailWord;
-			*(int*) (msg + 0xc) = -1;
-			*(unsigned char*) (msg + 0x36) = 9;
-			*(short*) (msg + 0x2c) = 7;
+			((HE_MESSAGE_HEADER*) msg)->f_4.u8 = 0x69;
+			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = slot->entity_id.s32;
+			((HE_MESSAGE_HEADER*) msg)->f_28 = gm_CurrentYear;
+			((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTimeHour;
+			((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
+			((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
+			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+			((HE_MESSAGE_HEADER*) msg)->f_36.u8 = 9;
+			((HE_MESSAGE_HEADER*) msg)->f_2c.s16 = 7;
 			*(int*) (msg + 0x2e) = 0;
 			msg[0x58] = *((unsigned char*)&packedId + 3);
 			*(int*) (msg + 0x5c) = slot->entity_id.s32;
@@ -144,15 +145,15 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
                 add ecx, ebx
                 rep stosb
             }
-				*(int*) (msg + 8) = *(int*) (other + 2);
-				*(int*) (msg + 0x28) = gm_CurrentYear;
-				*(int*) (msg + 0x2c) = gm_GameTimeHour;
-				*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
-				*(unsigned char*) (msg + 4) = 0x69;
-				*(int*) (msg + 0xc) = -1;
-				*(unsigned char*) (msg + 0x36) = 9;
-				*(short*) (msg + 0x34) = gm_GameTimeTailWord;
-				*(short*) (msg + 0x2c) = 7;
+				((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (other + 2);
+				((HE_MESSAGE_HEADER*) msg)->f_28 = gm_CurrentYear;
+				((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTimeHour;
+				((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
+				((HE_MESSAGE_HEADER*) msg)->f_4.u8 = 0x69;
+				((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+				((HE_MESSAGE_HEADER*) msg)->f_36.u8 = 9;
+				((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
+				((HE_MESSAGE_HEADER*) msg)->f_2c.s16 = 7;
 				*(int*) (msg + 0x2e) = 0;
 				if (slot->entity_state.c == 5) {
 					gm_AddTime(msg + 0x28, gm_RandomMod(4), gm_RandomMod(8) * 7, 0);

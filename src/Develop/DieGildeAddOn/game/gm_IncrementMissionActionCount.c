@@ -2,6 +2,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/mission_ids.h"
 typedef struct {
 	int f0;
 	char pad4[0x18];
@@ -27,11 +28,11 @@ int __cdecl gm_IncrementMissionActionCount(int entity_id, int kind)
 		if (p->f0 == kind)
 			p->f1c++;
 		return 1;
-	case 0xc: case 0xd: case 0xe: case 0xf: case 0x10: case 0x11:
+	case gm_MISSION_HAS_THREE_FULLY_EQUIPPED_BUILDINGS: case 0xd: case 0xe: case 0xf: case 0x10: case 0x11:
 	case 0x12: case 0x14: case 0x15: case 0x16: case 0x18: case 0x19:
-	case 0x1a: case 0x1b: case 0x1d: case 0x1e: case 0x1f: case 0x20:
-	case 0x21: case 0x22: case 0x23: case 0x24: case 0x25:
-	case 0x26: case 0x27:
+	case 0x1a: case gm_MISSION_CHECK_SECONDARY_AMOUNT_THRESHOLD: case 0x1d: case 0x1e: case gm_MISSION_HAS_MIN_ENTITY_GOLD: case 0x20:
+	case gm_MISSION_HAS_THREE_TYPE7_ENTITIES: case 0x22: case 0x23: case 0x24: case 0x25:
+	case gm_MISSION_HAS_THREE_ENTITY_HOLDINGS: case gm_MISSION_HAS_ENTITY_TYPES13_AND_OPTIONAL_OWNERSHIP:
 		return 0;
 	}
 	return 0;

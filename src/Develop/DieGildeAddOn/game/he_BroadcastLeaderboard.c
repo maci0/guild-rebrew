@@ -7,6 +7,7 @@
 #include "Develop/Units/net/net.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_CityDisplayNames[];
 extern pos14_7f4c00 gm_GameTime;
 
@@ -62,7 +63,7 @@ void __cdecl he_BroadcastLeaderboard(char* o)
 			*(unsigned short*) (g + 2) = 2;
 			*(unsigned short*) (g + 4) = 0xb9;
 			e = ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) rows[i]]);
-			*(int*) (g + 6) = *(int*) (e + 4);
+			*(int*) (g + 6) = ((ENTITY_SLOT*) e)->entity_id.s32;
 			*(int*) (g + 0xa) = gm_AmountToUnits(*(int*) (rows[i] + 4), gm_ActiveTownIndex);
 			*(int*) (g + 0xe) = *(int*) (rows[i] + 0x20);
 			g[0x12] = n;

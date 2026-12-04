@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern unsigned char gm_ActiveTownIndex;
 
 
@@ -55,7 +56,7 @@ int __cdecl ai_StartBuergermeisterKerker(int a0, unsigned short *a1, int a2, Msg
     v6p = (char *)gm_FindPublicTreasury(1);
     if (v6p == 0)
         return 0;
-    v7 = gm_SumQueryEntryValues(*(int *)(v6p + 0x14), gm_ActiveTownIndex);
+    v7 = gm_SumQueryEntryValues(((OBJECT_INSTANCE*) v6p)->children, gm_ActiveTownIndex);
     if ((targetEntity->f_5a.c[0] & 4) == 0)
     {
         if ((int)targetEntity->f_5c.c < (gm_RandomMod(0x40) + 0x25))
@@ -68,7 +69,7 @@ int __cdecl ai_StartBuergermeisterKerker(int a0, unsigned short *a1, int a2, Msg
             else
                 v12.d = 0x32;
             v11.type = 1;
-            v11.a = *(int *)(v6p + 2);
+            v11.a = ((OBJECT_INSTANCE*) v6p)->entity_id.s32;
             v11.b = v7;
             v11.d = 1;
             v6 = ai_SelectBestMethod(0xf, *a1, 0, &v12, &v11);

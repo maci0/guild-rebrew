@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 void __cdecl cm_EnqueueClientPacket(void*);
 
 typedef struct
@@ -14,7 +15,7 @@ void __cdecl cm_RequestAhmCommand(Body6* source)
 {
 	char buf[0x9c];
 
-	buf[0] = 0x64;
+	buf[0] = cmdt_SIM_SPECIAL_ACTION;
 	*(Body6*) (buf + 0x10) = *source;
 	cm_EnqueueClientPacket(buf);
 }

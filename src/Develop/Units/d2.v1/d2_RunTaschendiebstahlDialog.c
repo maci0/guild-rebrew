@@ -1,5 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char g_7e4260[];
 #include "Develop/client_types.h"
 
@@ -91,7 +92,7 @@ int __cdecl d2_RunTaschendiebstahlDialog(int unused, char* param)
 					*(unsigned short*) (d2_InteriorBuilding + 0x27), 3,
 					*(int*) (d2_InteriorBuilding + 1));
 				while (dlg2 != 0) {
-					if (*(int*) (dlg2 + 0xac) == *(int*) (param + 1))
+					if (((HE_ACTION_RECORD*) dlg2)->f_ac.s32 == *(int*) (param + 1))
 						break;
 					dlg2 = he_fn_Handlung();
 				}

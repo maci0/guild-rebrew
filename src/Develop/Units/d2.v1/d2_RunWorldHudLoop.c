@@ -2,6 +2,8 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/sound/sound.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 extern int g_677508;
 extern int g_773ddc;
 extern int d3_CurrentFloor;
@@ -43,7 +45,7 @@ void __cdecl tb_SetCallbackPaused(int a1, int a2);
 int __cdecl main_RunFrameLoop(int a1, int a2);
 void __cdecl lc_PlayerInJail(void);
 void __cdecl d3_UpdateCameraController(void);
-void* __cdecl evt_FindScriptById(int a1);
+EVT_SCRIPT_RECORD* __cdecl evt_FindScriptById(int a1);
 int __cdecl evt_RequestScriptExit(int a1);
 void __cdecl gm_UpdateBuildingSmokeEffect(int a0);
 void __cdecl d3_HandleCameraLevelKey(void);
@@ -92,7 +94,7 @@ void __cdecl d2_RunWorldHudLoop(void)
 		for (i = 0; i < 768; i++) {
 			ENTITY_RECORD* rec = &((ENTITY_RECORD*) gm_EntitySlotTable)[i];
 			if (rec->entity_index != 0xffff
-				&& *(int*) ((char*) rec + 0x54) == *(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x54)
+				&& ((ENTITY_SLOT*) rec)->f_54 == *(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x54)
 				&& rec->entity_index != gm_LocalPlayerSlot
 				&& (c = rec->entity_state, c == 6 || c == 7 || c == 5)
 				&& (unsigned int) rec->entity_id > *(unsigned int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x4)) {

@@ -1,5 +1,7 @@
 #include "Develop/Units/vfs/vfs.h"
 // SIZE 0x60
+#include "Develop/Units/d3/d3_floor_gold.h"
+#include "Develop/Units/d3/d3_floor_tl.h"
 typedef struct {
 	char pad0[0x54];
 	unsigned char f54;
@@ -56,31 +58,31 @@ void __cdecl d3_SaveFloor(int stream, char* model)
     name = model + 0x19e4;
     vfs_WriteCString(stream, name);
     if (*name) {
-        count = *(int*) model;
+        count = ((D3_FLOOR_GOLD*) model)->f_0.s32;
         vfs_WriteDword(stream, count);
-        count = *(int*) model;
-        vfs_WriteArray(stream, count, count, *(int*) (model + 0x10));
-        count = *(int*) model;
-        vfs_WriteArray(stream, count * 4, count, *(int*) (model + 0x20));
-        fcn_004011f0(stream, *(int*) (model + 0x18) != 0);
-        if (*(int*) (model + 0x18)) {
-            vfs_WriteDword(stream, *(unsigned char*) (model + 0x1c6d));
-            if (0 < *(unsigned char*) (model + 0x1c6d)) {
-                count = *(int*) model;
-                vfs_WriteArray(stream, count, count, *(int*) (model + 0x18));
+        count = ((D3_FLOOR_GOLD*) model)->f_0.s32;
+        vfs_WriteArray(stream, count, count, ((D3_FLOOR_GOLD*) model)->f_10.s32);
+        count = ((D3_FLOOR_GOLD*) model)->f_0.s32;
+        vfs_WriteArray(stream, count * 4, count, ((D3_FLOOR_GOLD*) model)->f_20.s32);
+        fcn_004011f0(stream, ((D3_FLOOR_GOLD*) model)->f_18.s32 != 0);
+        if (((D3_FLOOR_GOLD*) model)->f_18.s32) {
+            vfs_WriteDword(stream, ((D3_FLOOR_GOLD*) model)->f_1c6d);
+            if (0 < ((D3_FLOOR_GOLD*) model)->f_1c6d) {
+                count = ((D3_FLOOR_GOLD*) model)->f_0.s32;
+                vfs_WriteArray(stream, count, count, ((D3_FLOOR_GOLD*) model)->f_18.s32);
             }
             index = 0;
-            while (index < *(unsigned char*) (model + 0x1c6d)) {
+            while (index < ((D3_FLOOR_GOLD*) model)->f_1c6d) {
                 offset = index * 0x158;
-                row = *(char**) (model + 0x19e0) + offset;
+                row = ((D3_FLOOR_GOLD*) model)->f_19e0.p + offset;
                 object = *(char**) row;
                 if (object) {
                     vfs_WriteCString(stream, object);
                     fcn_004011f0(stream, 0);
-                    row = *(char**) (model + 0x19e0) + offset;
+                    row = ((D3_FLOOR_GOLD*) model)->f_19e0.p + offset;
                     object = *(char**) row;
                     fcn_004011f0(stream, object[0x72] & 0xf);
-                    row = *(char**) (model + 0x19e0) + offset;
+                    row = ((D3_FLOOR_GOLD*) model)->f_19e0.p + offset;
                     object = *(char**) row;
                     fcn_004011f0(stream, object[0x68] & 1);
                 } else {
@@ -89,25 +91,25 @@ void __cdecl d3_SaveFloor(int stream, char* model)
                     fcn_004011f0(stream, 0);
                     fcn_004011f0(stream, 0);
                 }
-                row = *(char**) (model + 0x19e0) + offset;
+                row = ((D3_FLOOR_GOLD*) model)->f_19e0.p + offset;
                 fcn_004011f0(stream, row[8]);
-                row = *(char**) (model + 0x19e0) + offset;
+                row = ((D3_FLOOR_GOLD*) model)->f_19e0.p + offset;
                 fcn_004011f0(stream, row[9]);
-                row = *(char**) (model + 0x19e0) + offset;
+                row = ((D3_FLOOR_GOLD*) model)->f_19e0.p + offset;
                 fcn_004011f0(stream, row[0xa] & 1);
-                row = *(char**) (model + 0x19e0) + offset;
+                row = ((D3_FLOOR_GOLD*) model)->f_19e0.p + offset;
                 fcn_004011f0(stream, ((unsigned char) row[0xa] >> 1) & 1);
-                row = *(char**) (model + 0x19e0) + offset;
+                row = ((D3_FLOOR_GOLD*) model)->f_19e0.p + offset;
                 vfs_WriteDword(stream, *(unsigned int*) (row + 0x14));
-                row = *(char**) (model + 0x19e0) + offset;
+                row = ((D3_FLOOR_GOLD*) model)->f_19e0.p + offset;
                 vfs_WriteDword(stream, *(unsigned int*) (row + 0xc));
-                row = *(char**) (model + 0x19e0) + offset;
+                row = ((D3_FLOOR_GOLD*) model)->f_19e0.p + offset;
                 vfs_WriteDword(stream, *(unsigned int*) (row + 0x10));
-                row = *(char**) (model + 0x19e0) + offset;
+                row = ((D3_FLOOR_GOLD*) model)->f_19e0.p + offset;
                 vfs_WriteVec4(stream, (int*) (row + 0x18));
-                row = *(char**) (model + 0x19e0) + offset;
+                row = ((D3_FLOOR_GOLD*) model)->f_19e0.p + offset;
                 vfs_WriteVec4(stream, (int*) (row + 0x28));
-                row = *(char**) (model + 0x19e0) + offset;
+                row = ((D3_FLOOR_GOLD*) model)->f_19e0.p + offset;
                 vfs_WriteDword(stream, *(unsigned int*) (row + 0x154));
                 index++;
             }
@@ -117,8 +119,8 @@ void __cdecl d3_SaveFloor(int stream, char* model)
     }
     vfs_WriteCString(stream, model + 0x1a24);
     if (model[0x1a24]) {
-        count = *(int*) model;
-        vfs_WriteArray(stream, count, count, *(int*) (model + 0x14));
+        count = ((D3_FLOOR_GOLD*) model)->f_0.s32;
+        vfs_WriteArray(stream, count, count, ((D3_FLOOR_GOLD*) model)->f_14);
     }
     name = model + 0x1a64;
     count = 8;
@@ -126,8 +128,8 @@ void __cdecl d3_SaveFloor(int stream, char* model)
         vfs_WriteCString(stream, name);
         name += 0x40;
     } while (--count);
-    vfs_WriteDword(stream, *(unsigned int*) (model + 0xa0));
-    vfs_WriteDword(stream, *(unsigned int*) (model + 0xc4));
+    vfs_WriteDword(stream, ((D3_FLOOR_GOLD*) model)->f_a0.u32);
+    vfs_WriteDword(stream, ((D3_FLOOR_GOLD*) model)->f_c4.u32);
     vfs_WriteVec3(stream, (int*) (model + 0x90));
 }
 #else
@@ -143,18 +145,18 @@ void __cdecl d3_SaveFloor(void* s, char* o)
 
 	vfs_WriteCString(s, o + 0x7da4);
 	if (o[0x7da4] != 0) {
-		vfs_WriteInt(s, *(int*) o);
-		vfs_WriteArray(s, *(int*) o, *(int*) o, *(void**) (o + 0x10));
-		buf = m_alloc(*(int*) o * *(int*) o * 4, "!d3:LOfs");
-		vfs_WriteArray(s, *(int*) o * 4, *(int*) o, buf);
+		vfs_WriteInt(s, ((D3_FLOOR_TL*) o)->f_0);
+		vfs_WriteArray(s, ((D3_FLOOR_TL*) o)->f_0, ((D3_FLOOR_TL*) o)->f_0, ((D3_FLOOR_TL*) o)->f_10.vp);
+		buf = m_alloc(((D3_FLOOR_TL*) o)->f_0 * ((D3_FLOOR_TL*) o)->f_0 * 4, "!d3:LOfs");
+		vfs_WriteArray(s, ((D3_FLOOR_TL*) o)->f_0 * 4, ((D3_FLOOR_TL*) o)->f_0, buf);
 		m_FreeTracked(buf);
-		vfs_WriteByte(s, *(int*) (o + 0x18) != 0);
-		if (*(int*) (o + 0x18) != 0) {
-			vfs_WriteInt(s, *(unsigned char*) (o + 0x8035));
-			if (*(unsigned char*) (o + 0x8035) > 0) {
-				vfs_WriteArray(s, *(int*) o, *(int*) o, *(void**) (o + 0x18));
+		vfs_WriteByte(s, ((D3_FLOOR_TL*) o)->f_18.s32 != 0);
+		if (((D3_FLOOR_TL*) o)->f_18.s32 != 0) {
+			vfs_WriteInt(s, ((D3_FLOOR_TL*) o)->f_8035);
+			if (((D3_FLOOR_TL*) o)->f_8035 > 0) {
+				vfs_WriteArray(s, ((D3_FLOOR_TL*) o)->f_0, ((D3_FLOOR_TL*) o)->f_0, ((D3_FLOOR_TL*) o)->f_18.vp);
 			}
-			for (i = 0; i < *(unsigned char*) (o + 0x8035); i++) {
+			for (i = 0; i < ((D3_FLOOR_TL*) o)->f_8035; i++) {
 				if (PART(i).model != 0) {
 					vfs_WriteCString(s, PART(i).model);
 					vfs_WriteByte(s, 0);
@@ -183,13 +185,13 @@ void __cdecl d3_SaveFloor(void* s, char* o)
 	}
 	vfs_WriteCString(s, o + 0x7de4);
 	if (o[0x7de4] != 0) {
-		vfs_WriteArray(s, *(int*) o, *(int*) o, *(void**) (o + 0x14));
+		vfs_WriteArray(s, ((D3_FLOOR_TL*) o)->f_0, ((D3_FLOOR_TL*) o)->f_0, ((D3_FLOOR_TL*) o)->f_14.vp);
 	}
 	for (i = 0; i < 8; i++) {
 		vfs_WriteCString(s, o + 0x7e24 + i * 0x40);
 	}
-	vfs_WriteInt32(s, *(int*) (o + 0x60));
-	vfs_WriteInt32(s, *(int*) (o + 0x84));
+	vfs_WriteInt32(s, ((D3_FLOOR_TL*) o)->f_60.s32);
+	vfs_WriteInt32(s, ((D3_FLOOR_TL*) o)->f_84.s32);
 	vfs_WriteVec3(s, o + 0x50);
 }
 #endif

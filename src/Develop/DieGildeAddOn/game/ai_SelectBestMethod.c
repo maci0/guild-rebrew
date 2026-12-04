@@ -1,4 +1,5 @@
 // SIZE 0x18
+#include "Develop/DieGildeAddOn/game/method_ids.h"
 typedef struct {
 	unsigned char valid;
 	char pad1[3];
@@ -57,7 +58,7 @@ int __cdecl ai_SelectBestMethod(int who, int idx, int arg, void *out1_p, void *o
 	}
 	for (i = 0; i < 73; i++) {
 		pl = &((AM_METHOD*)am_Methods)[i];
-		if (pl->type == 0 || pl->type == me->unk_132 || ai_IsMethodActive(pl->type) != 0) {
+		if (pl->type == am_METHOD_NONE || pl->type == me->unk_132 || ai_IsMethodActive(pl->type) != 0) {
 			continue;
 		}
 		ai_PushActiveMethod(pl->type);

@@ -50,7 +50,7 @@ int __cdecl gm_HandleMsg2cPostWorkerNews(int* input)
 		if (m >= 6)
 			break;
 		rec = ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i]);
-		if (rec[2] == 0 && *(char**) (rec + 0x16c) == chosen && rec[0x165] != 0)
+		if (rec[2] == 0 && ((ENTITY_SLOT*) rec)->home_building.p == chosen && rec[0x165] != 0)
 			ents[m++] = rec;
 	}
 	if (m > 1)

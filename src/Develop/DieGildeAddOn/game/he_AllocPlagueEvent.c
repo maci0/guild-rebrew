@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 int __cdecl cm_SendSetHE(int, char*);
 
 #include "Develop/client_types.h"
@@ -20,12 +21,12 @@ void __cdecl he_AllocPlagueEvent(char* o)
 	for (p = he_StartHandlungSearch(1, 0, 0x59); p != 0; p = he_fn_Handlung()) {
 		if (p != o) {
 			*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
-			*(int*) (o + 0x84) = cm_SendSetHE(-1, o);
+			((HE_ACTION_RECORD*) o)->f_84 = cm_SendSetHE(-1, o);
 			return;
 		}
 	}
-	*(int*) (o + 0x70) = 5;
+	((HE_ACTION_RECORD*) o)->f_70 = 5;
 	*(pos14_7f4c00*) (o + 0x52) = *(pos14_7f4c00*) (o + 0x44);
-	*(int*) (o + 0x84) = -1;
+	((HE_ACTION_RECORD*) o)->f_84 = -1;
 	cm_SendSetHE(5, o);
 }

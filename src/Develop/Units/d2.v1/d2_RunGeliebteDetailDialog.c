@@ -2,6 +2,8 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -92,7 +94,7 @@ void __cdecl d2_RunGeliebteDetailDialog(int a0, unsigned short* a1, int a2)
 	d2_DialogButtonAction = -1;
 	for (;;) {
 		v5 = gm_LookupEntityRecordById(v3) && he_StartHandlungSearch(1, 1, v4);
-		if (v5 && *(int*) (v7 + 0xbc) < gm_GameTime.a) {
+		if (v5 && ((HE_ACTION_RECORD*) v7)->f_bc < gm_GameTime.a) {
 			d2_SetElementEnabled(id_b, 1);
 		} else {
 			d2_SetElementEnabled(id_b, 0);
@@ -109,7 +111,7 @@ void __cdecl d2_RunGeliebteDetailDialog(int a0, unsigned short* a1, int a2)
 						*(pos14_7f4c00*) (v7 + 0x52) = gm_GameTime;
 
 
-						*(int*) (v7 + 0xbc) = gm_GameTime.a;
+						((HE_ACTION_RECORD*) v7)->f_bc = gm_GameTime.a;
 						v9 = cm_SendSetHE(1, v7);
 						while (v9 != -1 && !cm_GetCommandStatus(v9)) {
 							main_RunFrameLoop(0, 0x20007);
@@ -131,11 +133,11 @@ void __cdecl d2_RunGeliebteDetailDialog(int a0, unsigned short* a1, int a2)
 							*v10);
 						if (d2_ShowModalMessageBox(title, 1) && (v11 = gm_LocalPlayerSlot,
 							d2_CheckActionBlocker((char*) (v11 * 0x21c + ((int) &gm_GameTime + 0xa0)), 2))) {
-							*(int*) (v7 + 0xbc) = gm_GameTime.a;
+							((HE_ACTION_RECORD*) v7)->f_bc = gm_GameTime.a;
 							cm_SendSetHE(3, v7);
 							gm_ModifyHealth(*(unsigned int*) (a0 + 4),
 								0xfffffffe);
-							cm_RequestCopyEntityData(*(unsigned int*) &v10[2],
+							cm_RequestCopyEntityData(((ENTITY_SLOT*) v10)->entity_id.u32,
 								*(unsigned int*) &v6[2], 0xffffffdf, 1);
 							d2_DialogCloseRequested = 1;
 						}

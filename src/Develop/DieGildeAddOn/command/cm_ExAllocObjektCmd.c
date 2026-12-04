@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char g_699364[];
 extern char g_68a9d8[];
 #include <string.h>
@@ -21,7 +22,7 @@ int __cdecl cm_ExAllocObjektCmd(char* packet, char* response)
 	if (p == 0) {
 		return 1;
 	}
-	*(int*) &g_68a9d8 = *(int*) (p + 2);
+	*(int*) &g_68a9d8 = ((OBJECT_INSTANCE*) p)->entity_id.s32;
 	memcpy(p + 0x1c, packet + 0x16, 0x1f);
 	if (response != 0) {
 		*response = 1;

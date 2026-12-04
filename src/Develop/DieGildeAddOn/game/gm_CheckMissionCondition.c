@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/client_placement.h"
+#include "Develop/DieGildeAddOn/game/mission_ids.h"
 typedef struct Cmd {
 	int op;
 	int id;
@@ -76,7 +77,7 @@ int __cdecl gm_CheckMissionCondition(Cmd* c)
 	case 21:
 	case 30:
 		return gm_HasMinDynastyWealth(t, s);
-	case 31:
+	case gm_MISSION_HAS_MIN_ENTITY_GOLD:
 		return gm_HasMinEntityGold(t, s);
 	case 4:
 	case 9:
@@ -95,9 +96,9 @@ int __cdecl gm_CheckMissionCondition(Cmd* c)
 	case 28:
 	case 40:
 		return c->level >= s->need;
-	case 8:
+	case gm_MISSION_HAS_MATURE_CATEGORY2_BUILDING:
 		return gm_HasMatureCategory2Building(t, s);
-	case 12:
+	case gm_MISSION_HAS_THREE_FULLY_EQUIPPED_BUILDINGS:
 		return gm_HasThreeFullyEquippedBuildings(t, s);
 	case 20:
 	case 25:
@@ -106,29 +107,29 @@ int __cdecl gm_CheckMissionCondition(Cmd* c)
 	case 26:
 	case 37:
 		return gm_CheckPrimaryAmountThreshold(t, s);
-	case 27:
+	case gm_MISSION_CHECK_SECONDARY_AMOUNT_THRESHOLD:
 		return gm_CheckSecondaryAmountThreshold(t, s);
-	case 41:
+	case gm_MISSION_HAS_MIN_OWNED_ENTITY_PERCENT:
 		return gm_HasMinOwnedEntityPercent(t, s);
-	case 39:
+	case gm_MISSION_HAS_ENTITY_TYPES13_AND_OPTIONAL_OWNERSHIP:
 		return gm_HasEntityTypes13AndOptionalOwnership(t, s);
-	case 38:
+	case gm_MISSION_HAS_THREE_ENTITY_HOLDINGS:
 		return gm_HasThreeEntityHoldings(t, s);
-	case 33:
+	case gm_MISSION_HAS_THREE_TYPE7_ENTITIES:
 		return gm_HasThreeType7Entities(t, c, s);
-	case 43:
+	case gm_MISSION_HAS_BUILDING_GROUP_MONOPOLY:
 		return gm_HasBuildingGroupMonopoly(t, s);
-	case 44:
+	case gm_MISSION_HAS_ALL_CATEGORY_BUILDINGS:
 		return gm_HasAllCategoryBuildings(t, c, s);
-	case 45:
+	case gm_MISSION_CHECK_CITY_STAT_THRESHOLDS:
 		return gm_CheckCityStatThresholds(t, s);
-	case 46:
+	case gm_MISSION_CHECK_ECONOMY_CANDIDATE_LIMIT:
 		return gm_CheckEconomyCandidateLimit(t, c, s);
-	case 47:
+	case gm_MISSION_HAS_MIN_BUILDING_OWNERSHIP_SHARE:
 		return gm_HasMinBuildingOwnershipShare(t, s);
-	case 48:
+	case gm_MISSION_HAS_ZERO_LAW0X11_TO1C_SUM:
 		return gm_HasZeroLaw0x11To1cSum(t, s);
-	case 49:
+	case gm_MISSION_HAS_NO_TYPE5_OWNER:
 		return gm_HasNoType5Owner(t, s);
 	}
 	return 0;

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Kind {
 	unsigned char type;
 	char pad1[0x24c];
@@ -50,7 +51,7 @@ int __cdecl ai_StartEhrerbietung(int a1, unsigned short* entity, int a3, char* r
 			n = gm_RandomMod(n);
 			if (n <= 2)
 				n = 2;
-			*(int*) (result + 4) = *(int*) (p + 4);
+			*(int*) (result + 4) = ((ENTITY_SLOT*) p)->entity_id.s32;
 			*(int*) (result + 0x10) = n;
 			*(int*) (result + 0xc) = 0;
 			result[0] = 7;

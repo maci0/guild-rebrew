@@ -5,6 +5,8 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct Place579 {
 	char pad0[8];
 	unsigned short idx;      /* 0x08 */
@@ -35,7 +37,7 @@ void __cdecl gm_AddTime(pos14_7f4c00* pos, int a, int b, int c);
 char* __cdecl gm_LookupEntityRecordById(int id);
 void __cdecl he_AssignActionSlot(int a, int b, int id, int d);
 void* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
-char* __cdecl gv_GetSlotEntry(int a, int b, unsigned char c);
+GV_SLOT_ENTRY* __cdecl gv_GetSlotEntry(int a, int b, unsigned char c);
 int __cdecl gm_GetElapsedMinutes(pos14_7f4c00* a, pos14_7f4c00* b);
 
 char* __cdecl gm_FindBuildingOwner(char* p);
@@ -87,7 +89,7 @@ void __cdecl he_RunGrabpflege(char* a0)
 	if (!rec) {
 		place->status = -1;
 	}
-	slot = (GV_SLOT_ENTRY*) gv_GetSlotEntry(*(int*) (rec + 0x65), place->xb0, place->xb4);
+	slot = (GV_SLOT_ENTRY*) gv_GetSlotEntry(((BUILDING_RECORD*) rec)->f_65.s32, place->xb0, place->xb4);
 	if (!slot) {
 		place->status = -1;
 	}
@@ -126,11 +128,11 @@ void __cdecl he_RunGrabpflege(char* a0)
 		}
 		fig = gm_FindBuildingOwner(rec);
 		io_FormatTextBuffer(text, 0x4126, 0x411e, entity->entity_index.u16, rec);
-		row = (int) (*(unsigned short*) (a0 + 8)) * 0x21c;
+		row = (int) (((HE_ACTION_RECORD*) a0)->house) * 0x21c;
 		if ((gm_EntitySlotTable[row + 2] == 6 || gm_EntitySlotTable[row + 2] == 7)
-			&& (!fig || !(*(unsigned char*) (fig + 0x1b4) & 1))) {
+			&& (!fig || !(((ENTITY_SLOT*) fig)->f_1b4.u8 & 1))) {
 			he_MessageBoxQuickjump(*(int*) (gm_EntitySlotTable + row + 4), -1, text, 0, 0x5ec,
-				*(int*) (rec + 1), -1, 0, "_NACHRICHTEN_FRIEDHOF_02");
+				((BUILDING_RECORD*) rec)->entity_id.s32, -1, 0, "_NACHRICHTEN_FRIEDHOF_02");
 		}
 	}
 	if (entity) {

@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct unit;
 void __cdecl he_FreeAction(struct unit*);
 
@@ -9,6 +10,6 @@ void __cdecl he_StartTutorialEvent(char* o)
 	if (d2_BindTutorialAction((int) o) != 0) {
 		he_FreeAction((struct unit*) o);
 	} else {
-		*(int*) (o + 0x70) = 0;
+		((HE_ACTION_RECORD*) o)->f_70 = 0;
 	}
 }

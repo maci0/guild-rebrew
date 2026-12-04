@@ -8,6 +8,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char* cm_PacketDeltaBase;
 extern int g_14aba40;
 extern int g_14aba48;
@@ -148,10 +149,10 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == b1) {
 				int entityId = ent->entity_id.s32;
-				*(unsigned char*) (pkt + 4) = 0x3e;
-				*(int*) (pkt + 8) = entityId;
-				*(int*) (pkt + 0xc) = ((BUILDING_RECORD*) rec)->entity_id.s32;
-				*(unsigned char*) (pkt + 0x36) = 9;
+				((HE_MESSAGE_HEADER*) pkt)->f_4.u8 = 0x3e;
+				((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = entityId;
+				((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = ((BUILDING_RECORD*) rec)->entity_id.s32;
+				((HE_MESSAGE_HEADER*) pkt)->f_36.u8 = 9;
 				*(int*) (pkt + 0x58) = entityId;
 				*(int*) (pkt + 0x5c) = RANSOM_ENTITY_ID(gm_LocalPlayerSlot);
 				*(int*) (pkt + 0x60) = cnt;

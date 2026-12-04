@@ -1,6 +1,7 @@
 
 
 // SIZE 0x38
+#include "Develop/Units/d3/d3_object_view_tl.h"
 typedef struct Rec {
 	int v[14];
 } Rec;
@@ -8,18 +9,18 @@ typedef struct Rec {
 char __cdecl d3_SaveObjectKeyframe(char* o, int i)
 {
 	if (i >= 0 && i < 7 && *(Rec**) (o + 0x1e8) != 0) {
-		(*(Rec**) (o + 0x1e8))[i].v[10] = *(int*) (o + 0x90);
-		(*(Rec**) (o + 0x1e8))[i].v[9] = *(int*) (o + 0x94);
-		(*(Rec**) (o + 0x1e8))[i].v[11] = *(int*) (o + 0x98);
-		(*(Rec**) (o + 0x1e8))[i].v[0] = *(int*) (o + 0x4c);
-		(*(Rec**) (o + 0x1e8))[i].v[1] = *(int*) (o + 0x50);
-		(*(Rec**) (o + 0x1e8))[i].v[2] = *(int*) (o + 0x54);
-		(*(Rec**) (o + 0x1e8))[i].v[6] = *(int*) (o + 0x5c);
-		(*(Rec**) (o + 0x1e8))[i].v[7] = *(int*) (o + 0x60);
-		(*(Rec**) (o + 0x1e8))[i].v[8] = *(int*) (o + 0x64);
-		(*(Rec**) (o + 0x1e8))[i].v[3] = *(int*) (o + 0x84);
-		(*(Rec**) (o + 0x1e8))[i].v[4] = *(int*) (o + 0x88);
-		(*(Rec**) (o + 0x1e8))[i].v[5] = *(int*) (o + 0x8c);
+		(*(Rec**) (o + 0x1e8))[i].v[10] = ((D3_OBJECT_VIEW_TL*) o)->f_90.s32;
+		(*(Rec**) (o + 0x1e8))[i].v[9] = ((D3_OBJECT_VIEW_TL*) o)->f_94.s32;
+		(*(Rec**) (o + 0x1e8))[i].v[11] = ((D3_OBJECT_VIEW_TL*) o)->f_98.s32;
+		(*(Rec**) (o + 0x1e8))[i].v[0] = ((D3_OBJECT_VIEW_TL*) o)->f_4c.s32;
+		(*(Rec**) (o + 0x1e8))[i].v[1] = ((D3_OBJECT_VIEW_TL*) o)->f_50.s32;
+		(*(Rec**) (o + 0x1e8))[i].v[2] = ((D3_OBJECT_VIEW_TL*) o)->f_54.s32;
+		(*(Rec**) (o + 0x1e8))[i].v[6] = ((D3_OBJECT_VIEW_TL*) o)->f_5c.s32;
+		(*(Rec**) (o + 0x1e8))[i].v[7] = ((D3_OBJECT_VIEW_TL*) o)->f_60.s32;
+		(*(Rec**) (o + 0x1e8))[i].v[8] = ((D3_OBJECT_VIEW_TL*) o)->f_64.s32;
+		(*(Rec**) (o + 0x1e8))[i].v[3] = ((D3_OBJECT_VIEW_TL*) o)->f_84.s32;
+		(*(Rec**) (o + 0x1e8))[i].v[4] = ((D3_OBJECT_VIEW_TL*) o)->f_88.s32;
+		(*(Rec**) (o + 0x1e8))[i].v[5] = ((D3_OBJECT_VIEW_TL*) o)->f_8c.s32;
 	}
 	return 1;
 }

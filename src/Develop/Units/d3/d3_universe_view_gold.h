@@ -7,10 +7,7 @@
 /* SIZE 0x3e0 */
 typedef struct D3_UNIVERSE_VIEW_GOLD {
     unsigned char pad_0[0x80]; /* +0x000 */
-    union { /* +0x080 */
-        char *p;
-        void *vp;
-    } f_80;
+    char *f_80; /* +0x080 */
     char *f_84; /* +0x084 */
     char *f_88; /* +0x088 */
     int f_8c; /* +0x08c */

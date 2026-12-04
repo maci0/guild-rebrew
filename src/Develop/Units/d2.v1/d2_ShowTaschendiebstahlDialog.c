@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern int g_14abaac;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -65,12 +66,12 @@ int __cdecl d2_ShowTaschendiebstahlDialog(char* obj)
 				if (n != 0) {
 					idx = *(unsigned short*) (obj + 0x27);
 					packet[4] = 0x61;
-					*(int*) (packet + 8) = *(int*) (((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[idx]) + 4);
-					*(int*) (packet + 0xc) = *(int*) (obj + 1);
-					*(int*) (packet + 0x28) = gm_GameTime.a;
-					*(int*) (packet + 0x2c) = gm_GameTime.b;
-					*(int*) (packet + 0x30) = gm_GameTime.c;
-					*(unsigned short*) (packet + 0x34) = gm_GameTime.d;
+					((HE_MESSAGE_HEADER*) packet)->f_8.s32 = *(int*) (((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[idx]) + 4);
+					((HE_MESSAGE_HEADER*) packet)->f_c.s32 = *(int*) (obj + 1);
+					((HE_MESSAGE_HEADER*) packet)->f_28 = gm_GameTime.a;
+					((HE_MESSAGE_HEADER*) packet)->f_2c.s32 = gm_GameTime.b;
+					((HE_MESSAGE_HEADER*) packet)->f_30 = gm_GameTime.c;
+					((HE_MESSAGE_HEADER*) packet)->f_34.u16 = gm_GameTime.d;
 					packet[0x36] = 1;
 					*(int*) (packet + 0x80) = *(int*) (((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[idx]) + 4);
 					cm_SendCopyEntityData((int) packet);

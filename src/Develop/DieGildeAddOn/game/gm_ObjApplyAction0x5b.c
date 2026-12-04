@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -49,11 +50,11 @@ int __cdecl gm_ObjApplyAction0x5b(char* e, char* action)
 		return 0;
 	}
 	if (gm_HasActiveSpecialObject(r, 0x2c4) == 0 || gm_RandomFloat01() > g_662a6c) {
-		cm_SendBlockCharacter(*(int*) (r + 4), 1, 0);
+		cm_SendBlockCharacter(((ENTITY_SLOT*) r)->entity_id.s32, 1, 0);
 	}
 	*(int*) (action + 0x10) = 1;
 	if (e[2] == 6) {
-		io_FormatTextBuffer(text, 0x10a9, *(unsigned short*) r);
+		io_FormatTextBuffer(text, 0x10a9, ((ENTITY_SLOT*) r)->entity_index.u16);
 		io_FormatTextBuffer(msg, 0xfe8, text);
 		d2_ShowUseObjDialog(msg);
 	}

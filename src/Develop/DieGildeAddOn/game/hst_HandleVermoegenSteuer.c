@@ -2,6 +2,7 @@
 
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern char gm_EntityIdField[];
 
 
@@ -23,7 +24,7 @@ int __cdecl hst_HandleVermoegenSteuer(int sel, int id, char* arg)
 	city = gm_GetGuildHall(1);
 	if (city == 0)
 		return 0;
-	obj = gm_QueryEntities(*(int*) ((char*) city + 0x5d), 2, 6, 0, 0x115);
+	obj = gm_QueryEntities(((BUILDING_RECORD*) city)->f_5d.s32, 2, 6, 0, 0x115);
 	if (obj == 0)
 		return 0;
 	if (*arg != '-')

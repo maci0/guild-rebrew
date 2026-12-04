@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct Ent {
 	unsigned short id;
 	unsigned char type;
@@ -95,7 +96,7 @@ int __cdecl amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr
 			if (w == 0) {
 				return 0;
 			}
-			if (gm_QueryEntities(*(int*) (w + 0x5d), 2, 6, 0, 0x115) == 0) {
+			if (gm_QueryEntities(((BUILDING_RECORD*) w)->f_5d.s32, 2, 6, 0, 0x115) == 0) {
 				return 0;
 			}
 			if (out->va != 0) {

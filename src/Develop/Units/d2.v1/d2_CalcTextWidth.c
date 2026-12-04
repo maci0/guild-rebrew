@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/Units/m_alloc/shp_shape_header.h"
 int __cdecl d2_GetResourceData(int font);
 int __cdecl d2_GetResourceBankEntry(int font_data, unsigned short character);
 
@@ -21,12 +22,12 @@ int __cdecl d2_CalcTextWidth(const char* text, int font)
         if (character != '~') {
             glyph = (char*)d2_GetResourceBankEntry(font_data, character);
             if (i != 0 && text[i - 1] != ' ') {
-                width -= *(unsigned short*)(glyph + 0x16);
+                width -= ((SHP_SHAPE_HEADER*) glyph)->f_16.u16;
             }
             if (character != ' ') {
-                width += *(unsigned short*)(glyph + 0x1a) + *(int*)0x5fe728;
+                width += ((SHP_SHAPE_HEADER*) glyph)->f_1a.u16 + *(int*)0x5fe728;
             } else {
-                width += *(unsigned short*)(glyph + 0x1a) + *(int*)0x5fe724 + *(int*)0x5fe728;
+                width += ((SHP_SHAPE_HEADER*) glyph)->f_1a.u16 + *(int*)0x5fe724 + *(int*)0x5fe728;
             }
         }
     }

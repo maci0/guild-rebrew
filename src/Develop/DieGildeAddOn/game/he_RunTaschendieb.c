@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char str_Taschendieb[12];
 extern char str_NACHRICHTEN_HS_19[19];
 extern char str_empty[];
@@ -57,44 +58,44 @@ void __cdecl he_RunTaschendieb(int event)
 	v14 = 0;
 	v17 = 0;
 	v15 = 0;
-	v5 = (int) gm_LookupEntityRecordById(*(int*) (event + 0xd4));
-	v6 = gm_StartFilteredEntitySearch(1, 1, *(int*) (event + 0x10));
+	v5 = (int) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_d4);
+	v6 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_10);
 	v18 = v5;
 	if (v6 != 0 && *(unsigned short*) (v6 + 0x27) != 0xffff) {
 		v5 = *(unsigned short*) (v6 + 0x27) * 0x21c + 0x7f4ca0;
 		v18 = v5;
 	}
-	if (*(int*) (event + 0x70) != -2 && v5 != 0) {
+	if (((HE_ACTION_RECORD*) event)->f_70 != -2 && v5 != 0) {
 		v14 = 0;
 		do {
-			if (6 <= *(unsigned char*) (event + 0xd2)) {
+			if (6 <= ((HE_ACTION_RECORD*) event)->f_d0.u8[2]) {
 				if (v14 == 0) {
-					*(char*) (event + 0xd2) = 0;
+					((HE_ACTION_RECORD*) event)->f_d0.c[2] = 0;
 					return;
 				}
 				break;
 			}
 			v14 = gm_LookupEntityRecordById(
-			    *(int*) (event + 0x8c + *(unsigned char*) (event + 0xd2) * 4));
-			v17 = *(unsigned char*) (event + 0xd2);
-			*(unsigned char*) (event + 0xd2) = *(unsigned char*) (event + 0xd2) + 1;
+			    *(int*) (event + 0x8c + ((HE_ACTION_RECORD*) event)->f_d0.u8[2] * 4));
+			v17 = ((HE_ACTION_RECORD*) event)->f_d0.u8[2];
+			((HE_ACTION_RECORD*) event)->f_d0.u8[2] = ((HE_ACTION_RECORD*) event)->f_d0.u8[2] + 1;
 		} while (v14 == 0);
-		*(int*) (event + 0x70) = 0x1e0 < v4;
+		((HE_ACTION_RECORD*) event)->f_70 = 0x1e0 < v4;
 		t = (int*) (event + 0x52);
 		t[0] = gm_GameTime;
 		t[1] = *(int*) &gm_GameTimeHour;
 		t[2] = gm_GameTimeSliceDword;
 		*(unsigned short*) (t + 3) = gm_GameTimeTailWord;
 		gm_AddTime(t, 0, 6, 0);
-		*(unsigned char*) (event + 0xd2) =
-		    (*(unsigned char*) (event + 0xd2) % 6);
+		((HE_ACTION_RECORD*) event)->f_d0.u8[2] =
+		    (((HE_ACTION_RECORD*) event)->f_d0.u8[2] % 6);
 		v15 = (int) v14;
 	} else {
-		*(int*) (event + 0x70) = 1;
+		((HE_ACTION_RECORD*) event)->f_70 = 1;
 	}
-	if (*(int*) (event + 0x70) != 0) {
-		if (*(int*) (event + 0x70) == 1) {
-			v4 = gm_StartFilteredEntitySearch(1, 1, *(int*) (event + 0x10));
+	if (((HE_ACTION_RECORD*) event)->f_70 != 0) {
+		if (((HE_ACTION_RECORD*) event)->f_70 == 1) {
+			v4 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_10);
 			v14 = 0;
 			v15 = 0;
 			if (v4 != 0 && v5 != 0) {

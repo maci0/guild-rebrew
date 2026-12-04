@@ -3,6 +3,9 @@
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/cm_cutscene_header.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_06.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntityIdField[];
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
@@ -47,13 +50,14 @@ void __cdecl he_RunCourtship(char* e)
 	void* hit;
 	int v;
 	char msg[0x114];
+	CM_CUTSCENE_HEADER* msg_record = (CM_CUTSCENE_HEADER*) msg;
 	char line[0xec];
 	char text[0x200];
 	char buf[0x200];
 
-	a = gm_LookupEntityRecordById(*(int*) (e + 0xac));
-	b = gm_LookupEntityRecordById(*(int*) (e + 0xb0));
-	if (*(int*) (e + 0x70) == -1 || *(int*) (e + 0x70) == -2) {
+	a = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
+	b = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b0);
+	if (((HE_ACTION_RECORD*) e)->f_70 == -1 || ((HE_ACTION_RECORD*) e)->f_70 == -2) {
 		goto tail;
 	}
 	if ((e[0x78] & 4) != 0) {
@@ -62,20 +66,20 @@ void __cdecl he_RunCourtship(char* e)
 	if (a == 0 || b == 0 || a->gender.u8 == b->gender.u8) {
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-		*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
+		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 		return;
 	}
-	if (*(int*) (e + 0x84) != -1 && cm_GetCommandStatus(*(int*) (e + 0x84)) == 0) {
+	if (((HE_ACTION_RECORD*) e)->f_84 != -1 && cm_GetCommandStatus(((HE_ACTION_RECORD*) e)->f_84) == 0) {
 		return;
 	}
-	*(int*) (e + 0x84) = -1;
-	switch (*(int*) (e + 0x70)) {
+	((HE_ACTION_RECORD*) e)->f_84 = -1;
+	switch (((HE_ACTION_RECORD*) e)->f_70) {
 	case 0:
-		v = gm_CanCourtEntity(*(int*) (e + 0xac), *(int*) (e + 0xb0));
+		v = gm_CanCourtEntity(((HE_ACTION_RECORD*) e)->f_ac.s32, ((HE_ACTION_RECORD*) e)->f_b0);
 		if (v == -0x405) {
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-			*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
+			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 			io_FormatTextBuffer(text, 0x42f6, b->entity_index.u16);
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, text, 1, 0x5f4, 0);
 			return;
@@ -83,7 +87,7 @@ void __cdecl he_RunCourtship(char* e)
 		if (v == -0x406) {
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-			*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
+			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 			io_FormatTextBuffer(text, 0x42f7, b->entity_index.u16);
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, text, 1, 0x5f4, 0);
 			return;
@@ -135,13 +139,13 @@ void __cdecl he_RunCourtship(char* e)
 			goto Lsend;
 		}
 		if (v == 1) {
-			e[0xb9] = gm_CalcWerbungSteps(*(int*) (e + 0xac), *(int*) (e + 0xb0));
+			e[0xb9] = gm_CalcWerbungSteps(((HE_ACTION_RECORD*) e)->f_ac.s32, ((HE_ACTION_RECORD*) e)->f_b0);
 			e[0xb8] = e[0xb8] + 1;
 		}
 		if (e[0xb8] >= e[0xb9]) {
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-			*(int*) (e + 0x84) = cm_SendSetHE(1, e);
+			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(1, e);
 			return;
 		}
 		if (a->entity_state.u8 == 6) {
@@ -156,10 +160,10 @@ void __cdecl he_RunCourtship(char* e)
 		}
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0x18, 0, 0);
-		*(unsigned short*) (e + 0x56) = 8;
+		((HE_ACTION_RECORD*) e)->f_56.u16 = 8;
 		e[0xba] = 1;
 		he_RollTripletEventScores(e, (unsigned char *) a, (unsigned char *) b);
-		*(int*) (e + 0x84) = -1;
+		((HE_ACTION_RECORD*) e)->f_84 = -1;
 		cm_SendSetHE(0, e);
 		return;
 	case 1:
@@ -176,14 +180,14 @@ void __cdecl he_RunCourtship(char* e)
 		cm_SendTraceEnd(g_6a5a48);
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 1, 0);
-		*(int*) (e + 0x84) = cm_SendSetHE(5, e);
+		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(5, e);
 		return;
 	case 2:
 	case 3:
 		return;
 	case 4:
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-		*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
+		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 		return;
 	case 5:
 		if ((a->f_5c == b->entity_id.s32) & (b->f_5c == a->entity_id.s32)) {
@@ -203,28 +207,28 @@ void __cdecl he_RunCourtship(char* e)
 			gv_SendSetGraveOwner(0, (char*) rec, *(int*) hit, v);
 		}
 		memset(msg, 0, sizeof(msg));
-		*(int*) (msg + 0x34) = a->entity_id.s32;
-		*(int*) (msg + 0x38) = b->entity_id.s32;
-		*(int*) (msg + 0x18) = gm_GameTime.a;
+		((CM_CUTSCENE_PACKET_06*) msg)->f_34 = a->entity_id.s32;
+		((CM_CUTSCENE_PACKET_06*) msg)->f_38 = b->entity_id.s32;
+		msg_record->f_18 = gm_GameTime.a;
 		msg[8] = 6;
 		msg[0x26] = 0xb2;
-		*(int*) (msg + 0x14) = -1;
+		msg_record->f_14 = -1;
 		msg[0x30] = 2;
-		*(short*) (msg + 0x24) = gm_GameTime.d;
-		*(int*) (msg + 0x0c) = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
-		*(int*) (msg + 0x1c) = gm_GameTime.b;
-		*(int*) (msg + 0x20) = gm_GameTime.c;
+		msg_record->f_24 = gm_GameTime.d;
+		msg_record->f_c = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
+		msg_record->f_1c.s32 = gm_GameTime.b;
+		msg_record->f_20 = gm_GameTime.c;
 		gm_AddTime((pos14_7f4c00*) (msg + 0x18), 2, 0, 0);
-		*(int*) (msg + 0x1e) = 0;
-		if (*(unsigned short*) (msg + 0x1c) > 0x16) {
-			*(int*) (msg + 0x18) = *(int*) (msg + 0x18) + 1;
-			*(unsigned short*) (msg + 0x1c) = 0xb;
-		} else if (*(unsigned short*) (msg + 0x1c) < 7) {
-			*(unsigned short*) (msg + 0x1c) = 0xb;
+		((CM_CUTSCENE_PACKET_06*) msg)->f_1e = 0;
+		if (msg_record->f_1c.u16 > 0x16) {
+			msg_record->f_18 = msg_record->f_18 + 1;
+			msg_record->f_1c.u16 = 0xb;
+		} else if (msg_record->f_1c.u16 < 7) {
+			msg_record->f_1c.u16 = 0xb;
 		}
 		e[0xbb] = 1;
 		*(pos14_7f4c00*) (e + 0x52) = *(pos14_7f4c00*) (msg + 0x18);
-		*(int*) (e + 0x84) = -1;
+		((HE_ACTION_RECORD*) e)->f_84 = -1;
 		cm_SendSetHE(4, e);
 		cm_EnqueueStagedPacket(msg);
 		return;
@@ -276,6 +280,6 @@ Lneg:
 	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 Lsend:
 	gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-	*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
+	((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 }
 #pragma optimize("", on)

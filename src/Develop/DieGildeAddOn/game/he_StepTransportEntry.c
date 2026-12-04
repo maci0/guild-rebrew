@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #if defined(REBREW_GOLD)
 #define TRANSPORT_PATH_STRIDE 248
 #else
@@ -65,9 +66,9 @@ void __cdecl he_StepTransportEntry(char* ev)
 	v6 = gm_StartFilteredEntitySearch(1, 0, 0x44);
 	gm_StartFilteredEntitySearch(1, 0, 0x45);
 	v7 = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (ev + 0xb0));
-	v8 = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (ev + 0xb4));
+	v8 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ev)->f_b4.u32);
 	v4 = d3_CurrentContextIndex;
-	e = gm_FindRecordById(*(int*) (ev + 0xac));
+	e = gm_FindRecordById(((HE_ACTION_RECORD*) ev)->f_ac.s32);
 	if (!e) {
 		return;
 	}
@@ -101,7 +102,7 @@ void __cdecl he_StepTransportEntry(char* ev)
 				&& !ev[0xf2]) {
 				he_MessageBoxQuickjump(
 					*(int*) ((char*) g_slot_table + 4
-						+ *(unsigned short*) (ev + 8) * 0x21c),
+						+ ((HE_ACTION_RECORD*) ev)->house * 0x21c),
 					e->entity_id.s32, buf, 0, 0x609, v8->entity_id.s32, -1, 0,
 					s_6a6368);
 			}
@@ -115,7 +116,7 @@ void __cdecl he_StepTransportEntry(char* ev)
 				&& !ev[0xf2]) {
 				he_MessageBoxQuickjump(
 					*(int*) ((char*) g_slot_table + 4
-						+ *(unsigned short*) (ev + 8) * 0x21c),
+						+ ((HE_ACTION_RECORD*) ev)->house * 0x21c),
 					e->entity_id.s32, buf, 0, 0x609, v8->entity_id.s32, -1, 0,
 					s_6a6354);
 			}
@@ -165,14 +166,14 @@ void __cdecl he_StepTransportEntry(char* ev)
 				if (key[0]) {
 					he_MessageBoxQuickjump(
 						*(int*) ((char*) g_slot_table + 4
-							+ *(unsigned short*) (ev + 8) * 0x21c),
+							+ ((HE_ACTION_RECORD*) ev)->house * 0x21c),
 						e->entity_id.s32, buf, 0, 0x609, v8->entity_id.s32,
 						-1, 0, key);
 				}
 				else {
 					he_MessageBoxQuickjump(
 						*(int*) ((char*) g_slot_table + 4
-							+ *(unsigned short*) (ev + 8) * 0x21c),
+							+ ((HE_ACTION_RECORD*) ev)->house * 0x21c),
 						e->entity_id.s32, buf, 0, 0x609, v8->entity_id.s32,
 						-1, 0, 0);
 				}
@@ -180,11 +181,11 @@ void __cdecl he_StepTransportEntry(char* ev)
 		}
 		*(unsigned int*) (ev + 0x84) = cm_SendSetHE(3, ev);
 	}
-	else if (ev[0xd0] && *(int*) (ev + 0xd4) > 0x10
+	else if (ev[0xd0] && ((HE_ACTION_RECORD*) ev)->f_d4 > 0x10
 		&& (p = e->f_3b) != 0 && *(int*) (p + 0x128) == 0) {
 		ch_StartMovement(e->entity_id.u32, v8->entity_id.u32,
 			0xffffffff, 0, 1, s_6a6310);
-		*(int*) (ev + 0xd4) = 0;
+		((HE_ACTION_RECORD*) ev)->f_d4 = 0;
 	}
 	d3_SelectSceneContext(v4, 1);
 }

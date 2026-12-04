@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char g_6ac494[];
 int __cdecl gm_CalcPersonWealth(unsigned short id);
 int __cdecl gm_CheckPrivilege(int, int, void*);
@@ -108,8 +109,8 @@ int __cdecl d2_RunBeatupDialog(unsigned short* entity)
 #endif
 		if (*&d2_DialogButtonAction == BEATUP_BTN_VAL && idx != -1 && d2_CurrentElementId == idx) {
 			evt[4] = 0x1a;
-			*(unsigned int*) (evt + 8) = *(unsigned int*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField);
-			*(unsigned int*) (evt + 0x0c) = *(unsigned int*) (d2_VisitedBuilding + 1);
+			((HE_MESSAGE_HEADER*) evt)->f_8.u32 = *(unsigned int*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField);
+			((HE_MESSAGE_HEADER*) evt)->f_c.u32 = *(unsigned int*) (d2_VisitedBuilding + 1);
 			evt[0x36] = 1;
 			*(unsigned int*) (evt + 0x84) = timeout;
 			*(unsigned int*) (evt + 0x60) = *(unsigned int*) (entity + 2);

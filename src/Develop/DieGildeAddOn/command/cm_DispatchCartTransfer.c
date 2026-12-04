@@ -1,4 +1,6 @@
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #pragma intrinsic(memset)
 
 #include "Develop/client_types.h"
@@ -34,13 +36,13 @@ int __cdecl cm_DispatchCartTransfer(int playerIdx, char* cart, char* origin, cha
 	res = 0;
 	for (e = he_StartHandlungSearch(2, 3, *(int*) (cart + 2), 0, 0x11); e != 0; e = he_fn_Handlung()) {
 		*(pos14_7f4c00*) (e + 0x52) = (*&gm_GameTime);
-		*(int*) (e + 0x70) = -1;
+		((HE_ACTION_RECORD*) e)->f_70 = -1;
 	}
 	if (d2_DispatchTutorialEvent(0x24, dest, 0, 0) == 1) {
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0xf;
-		*(int*) (msg + 8) = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[playerIdx].entity_id;
-		*(int*) (msg + 0xc) = -1;
+		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[playerIdx].entity_id;
+		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 		msg[0x36] = 2;
 		*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
 		gm_AddTime((pos14_7f4c00*) (msg + 0x28), 0, 0, 1);

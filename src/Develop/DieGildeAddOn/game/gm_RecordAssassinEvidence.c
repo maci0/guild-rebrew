@@ -24,7 +24,7 @@ int __cdecl gm_RecordAssassinEvidence(char* a, ENTITY_SLOT* b, int c)
 			} else {
 				id = -1;
 			}
-			gm_TryRecordCrime(k, 1, b->entity_id.s32, *(int*) (a + 4), id);
+			gm_TryRecordCrime(k, 1, b->entity_id.s32, ((ENTITY_SLOT*) a)->entity_id.s32, id);
 			return 1;
 		}
 	}

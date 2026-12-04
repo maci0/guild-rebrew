@@ -9,6 +9,7 @@
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
 extern int cut_SkipMode;
 extern char* gm_CityEntity;
@@ -305,7 +306,7 @@ void __cdecl cut_RunAuction(int* arg)
 				    *(int*) ((char*) bidders[besti] + 4), 0,
 				    (states[besti]
 				    * *(float*) 0x664090));
-				cm_RequestTransferCurrencyNoKill(*(int*) (found + 4),
+				cm_RequestTransferCurrencyNoKill(((ENTITY_SLOT*) found)->entity_id.s32,
 				    *(int*) ((char*) bidders[besti] + 4), 0,
 				    (states[besti]
 				    * flt_0_1));

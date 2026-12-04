@@ -109,7 +109,7 @@ void __cdecl d2_RunDiebesgildeInfoDialog(char* p)
 			j = 0;
 			for (e = gm_QueryEntities(((BUILDING_RECORD*) p)->f_5d.s32, 1, 0, 0xca); e != 0 && j < 8; e = gm_NextEntityQueryMatch()) {
 				q = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0x2a));
-				if (q != 0 && *(unsigned short*) (q + 0x27) != 0xffff) {
+				if (q != 0 && ((BUILDING_RECORD*) q)->slot_index.u16 != 0xffff) {
 					carts[j] = e;
 					j++;
 				}
@@ -119,11 +119,11 @@ void __cdecl d2_RunDiebesgildeInfoDialog(char* p)
 				if (e != 0) {
 					q = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0x2a));
 					if (q != 0) {
-						if (*(unsigned short*) (q + 0x27) == 0xffff) {
+						if (((BUILDING_RECORD*) q)->slot_index.u16 == 0xffff) {
 							continue;
 						}
 						gm_EvalEntityInventoryValue(q, val);
-						b = d2_GetWindowListItem(d, 2, io_AppendText((char*) (0x19fc), *q + 0x427, *(unsigned short*) (q + 0x27), q, e + 0x1c, val[0], val[1], e[0x37], e[0x36]));
+						b = d2_GetWindowListItem(d, 2, io_AppendText((char*) (0x19fc), *q + 0x427, ((BUILDING_RECORD*) q)->slot_index.u16, q, e + 0x1c, val[0], val[1], e[0x37], e[0x36]));
 						btns[n] = b;
 						GUILD_OBJECT(b) = q;
 						if (grp == -1) {

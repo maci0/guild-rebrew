@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma intrinsic(strcat)
 #include "Develop/DieGildeAddOn/game/client_data.h"
 typedef struct F8 {
@@ -58,7 +59,7 @@ void __cdecl gm_ApplyMiracleEffect(char *actor, int mode)
 		if (ai_FindEntityInFavorRange(e, 2, f, 0.0f, 100.0f, &found) == 0)
 			return;
 		gm_ResolveEntityById(&ent, 0, 0, found);
-		best = &((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short *) (ent + 0x27)];
+		best = &((ENTITY_RECORD*)gm_EntitySlotTable)[((BUILDING_RECORD*) ent)->slot_index.u16];
 		v = gm_CalcPersonWealth(best->entity_index);
 		r = gm_RandomMod(3) + 2;
 		score = ((double) r * ((double) v * 0.01));
@@ -103,11 +104,11 @@ void __cdecl gm_ApplyMiracleEffect(char *actor, int mode)
 		if (ai_FindEntityInFavorRange(e, 2, f, 0.0f, 100.0f, &found) == 0)
 			return;
 		gm_ResolveEntityById(&ent, 0, 0, found);
-		best = &((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short *) (ent + 0x27)];
+		best = &((ENTITY_RECORD*)gm_EntitySlotTable)[((BUILDING_RECORD*) ent)->slot_index.u16];
 		delta = (ent[0x5c] - gm_RandomMod(0x10) - 10);
 		if (delta <= 0)
 			return;
-		cm_BeginPacketFieldDelta(ent, *(int *) (ent + 1));
+		cm_BeginPacketFieldDelta(ent, ((BUILDING_RECORD*) ent)->entity_id.s32);
 		cm_AppendPacketFieldDelta(1, 1, 0x5c, &delta);
 		cm_RequestChangeAttribute();
 		io_FormatTextBuffer(t1, 0x1dfc, best->entity_index, ent);

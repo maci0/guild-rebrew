@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_win_view_tl.h"
 void __cdecl d2_ClearSurface(int a);
 
 #if defined(REBREW_GOLD)
@@ -96,15 +97,15 @@ void __cdecl d2_ClearPaintbox(void)
 	char* m;
 
 	m = ((char*)d2_Windows) + d2_CurrentWindowId * 0x3cc;
-	if (*(int*) (m + 0x290) == 0) {
+	if (((D2_WIN_VIEW_TL*) m)->active == 0) {
 		ReportClientMessage("d2_ClearPaintbox:Invalidate window!");
 		return;
 	}
-	if (*(int*) (m + 0x38) == 0) {
+	if (((D2_WIN_VIEW_TL*) m)->surf.s32 == 0) {
 		ReportClientMessage("d2_ClearPaintbox:Window has no paintbox!");
 		return;
 	}
-	d2_ClearSurface(*(int*) (m + 0x38));
+	d2_ClearSurface(((D2_WIN_VIEW_TL*) m)->surf.s32);
 }
 
 /* ADDRESS: GOLDTL 0x00472ea0 */

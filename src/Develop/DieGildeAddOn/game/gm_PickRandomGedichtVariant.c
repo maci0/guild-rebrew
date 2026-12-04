@@ -1,4 +1,5 @@
-char* __cdecl gm_GetBardEventEntry(int);
+#include "Develop/DieGildeAddOn/game/bard_event.h"
+BARD_EVENT* __cdecl gm_GetBardEventEntry(int);
 unsigned short __cdecl gm_RandomMod(int);
 
 
@@ -8,12 +9,12 @@ unsigned short __cdecl gm_RandomMod(int);
 unsigned short __cdecl gm_PickRandomGedichtVariant(int id)
 {
 	unsigned short variantId;
-	char* p;
+	BARD_EVENT* p;
 
 	variantId = 0x1e2b;
 	p = gm_GetBardEventEntry(id);
 	if (p != 0) {
-		if (*(int*) (p + 8) == 0)
+		if (p->f_8 == 0)
 			variantId = gm_RandomMod(10);
 		else
 			variantId = gm_RandomMod(10);

@@ -1,0 +1,1003 @@
+{
+  "files": [
+    {
+      "path": "src/Develop/Units/d3/d3_mesh.h",
+      "evidence": "d3_ReleaseAGFMesh frees +200/+27c/+280/+284/+288/+28c/+294/+298/+29c, releases COM pointers +264/+268, then stores null; d3_BuildStockObjectMesh m_alloc tags StockObjectVertices and Indices; byte pointers preserve existing byte strides.",
+      "edits": [
+        {
+          "old": "    union { /* +0x200 */\n        int s32;\n        unsigned int u32;\n        void *vp;\n    } f_200;",
+          "new": "    void *f_200; /* +0x200 */",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "    union { /* +0x264 */\n        char *p;\n        int s32;\n    } f_264;",
+          "new": "    char *f_264; /* +0x264 */",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "    union { /* +0x268 */\n        char *p;\n        int s32;\n    } f_268;",
+          "new": "    char *f_268; /* +0x268 */",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "    union { /* +0x27c */\n        int s32;\n        void *vp;\n    } f_27c;",
+          "new": "    char *f_27c; /* +0x27c */",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "    union { /* +0x280 */\n        int s32;\n        void *vp;\n    } f_280;",
+          "new": "    char *f_280; /* +0x280 */",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "    union { /* +0x284 */\n        int s32;\n        void *vp;\n    } f_284;",
+          "new": "    void *f_284; /* +0x284 */",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "    union { /* +0x288 */\n        int s32;\n        void *vp;\n    } f_288;",
+          "new": "    void *f_288; /* +0x288 */",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "    union { /* +0x28c */\n        int s32;\n        void *vp;\n    } f_28c;",
+          "new": "    void *f_28c; /* +0x28c */",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "    union { /* +0x294 */\n        int s32;\n        void *vp;\n    } f_294;",
+          "new": "    void *f_294; /* +0x294 */",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "    union { /* +0x298 */\n        int s32;\n        void *vp;\n    } f_298;",
+          "new": "    void *f_298; /* +0x298 */",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "    union { /* +0x29c */\n        int s32;\n        void *vp;\n    } f_29c;",
+          "new": "    void *f_29c; /* +0x29c */",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_mesh.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_BuildStockObjectMesh.c",
+      "edits": [
+        {
+          "old": "f_27c.s32",
+          "new": "f_27c",
+          "count": 4,
+          "after_count": 4
+        },
+        {
+          "old": "f_280.s32",
+          "new": "f_280",
+          "count": 2,
+          "after_count": 2
+        },
+        {
+          "old": "o->f_27c = (int) m_alloc",
+          "new": "o->f_27c = m_alloc",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "o->f_280 = (int) m_alloc",
+          "new": "o->f_280 = m_alloc",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_mesh.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/m_alloc/d3_LoadFastChunk.c",
+      "edits": [
+        {
+          "old": "chunk->f_200.s32 = a2;",
+          "new": "chunk->f_200 = (void*) a2;",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "chunk->f_200.u32 = (unsigned int)m_alloc",
+          "new": "chunk->f_200 = m_alloc",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "chunk->f_200.s32",
+          "new": "(int) chunk->f_200",
+          "count": 5,
+          "after_count": 5
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_mesh.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/m_alloc/d3_CalculateAnimNormals.c",
+      "edits": [
+        {
+          "old": "f_27c.s32",
+          "new": "f_27c",
+          "count": 6,
+          "after_count": 6
+        },
+        {
+          "old": "f_280.s32",
+          "new": "f_280",
+          "count": 4,
+          "after_count": 4
+        },
+        {
+          "old": "anim->f_15c.p",
+          "new": "anim->f_15c",
+          "count": 37,
+          "after_count": 37
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_mesh.h",
+        "src/Develop/Units/d3/d3_anim.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_anim.h",
+      "evidence": "Animation frames are always traversed with 0xc0 byte stride; integer view is solely address arithmetic in d3_AttachAnimationToContext.",
+      "edits": [
+        {
+          "old": "    union { /* +0x15c */\n        int *ip;\n        char *p;\n        int s32;\n        void *vp;\n    } f_15c;",
+          "new": "    char *f_15c; /* +0x15c */",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_anim.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_AttachAnimationToContext.c",
+      "edits": [
+        {
+          "old": "object->f_15c.s32",
+          "new": "object->f_15c",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_anim.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_GetMaxVertexDistance.c",
+      "edits": [
+        {
+          "old": "anim->f_15c.p",
+          "new": "anim->f_15c",
+          "count": 37,
+          "after_count": 37
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_mesh.h",
+        "src/Develop/Units/d3/d3_anim.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_FindAnimByName.c",
+      "edits": [
+        {
+          "old": "((D3_ANIM*) p)->f_15c.p =",
+          "new": "((D3_ANIM*) p)->f_15c =",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "*((D3_ANIM*) p)->f_15c.ip = 0;",
+          "new": "*(int*) ((D3_ANIM*) p)->f_15c = 0;",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "((D3_ANIM*) p)->f_15c.s32",
+          "new": "((D3_ANIM*) p)->f_15c",
+          "count": 72,
+          "after_count": 72
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_anim.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d2.v1/d2_cannon_state.h",
+      "evidence": "Both fields passed as object pointers to d3_SetNodePosition/d3_SetObjectRotation, with node matrix reads and byte-offset bitmasks in d2_RunKanoneUI.",
+      "edits": [
+        {
+          "old": "    union { /* +0x098 */\n        char *p;\n        int s32;\n        void *vp;\n    } f_98;",
+          "new": "    char *f_98; /* +0x098 */",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "    union { /* +0x09c */\n        char *p;\n        int s32;\n        void *vp;\n    } f_9c;",
+          "new": "    char *f_9c; /* +0x09c */",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d2.v1/d2_cannon_state.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d2.v1/d2_RunKanoneUI.c",
+      "edits": [
+        {
+          "old": "S_record->f_98.p",
+          "new": "S_record->f_98",
+          "count": 7,
+          "after_count": 7
+        },
+        {
+          "old": "S_record->f_9c.p",
+          "new": "S_record->f_9c",
+          "count": 10,
+          "after_count": 10
+        },
+        {
+          "old": "S_record->f_9c.s32 != 0",
+          "new": "S_record->f_9c != 0",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "d3_DestroyObject(S_record->f_9c.s32)",
+          "new": "d3_DestroyObject((int) S_record->f_9c)",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "S_record->f_98.s32 != 0",
+          "new": "S_record->f_98 != 0",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "d3_DestroyObject(S_record->f_98.s32)",
+          "new": "d3_DestroyObject((int) S_record->f_98)",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d2.v1/d2_cannon_state.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d2.v1/d2_SwitchKanoneMode.c",
+      "edits": [
+        {
+          "old": "state->f_98.s32",
+          "new": "state->f_98",
+          "count": 2,
+          "after_count": 2
+        },
+        {
+          "old": "state->f_9c.s32",
+          "new": "state->f_9c",
+          "count": 2,
+          "after_count": 2
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d2.v1/d2_cannon_state.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_UpdateCannonAimCamera.c",
+      "edits": [
+        {
+          "old": "o->f_98.vp",
+          "new": "o->f_98",
+          "count": 13,
+          "after_count": 13
+        },
+        {
+          "old": "o->f_9c.vp",
+          "new": "o->f_9c",
+          "count": 3,
+          "after_count": 3
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d2.v1/d2_cannon_state.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Unassigned/video_list_node.h",
+      "evidence": "HWND passed to ShowWindow/SetWindowPos/PeekMessageA/IsWindow. GetVideoWindow retains explicit int ABI cast.",
+      "edits": [
+        {
+          "old": "    union { /* +0x114 */\n        int s32;\n        void *vp;\n    } f_114;",
+          "new": "    void *f_114; /* +0x114 */",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/Unassigned/video_list_node.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Unassigned/GetVideoWindow.c",
+      "edits": [
+        {
+          "old": "p->f_114.s32",
+          "new": "(int) p->f_114",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/Unassigned/video_list_node.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Unassigned/PlayVideo.c",
+      "edits": [
+        {
+          "old": "v->f_114.vp",
+          "new": "v->f_114",
+          "count": 7,
+          "after_count": 7
+        }
+      ],
+      "groups": [
+        "src/Develop/Unassigned/video_list_node.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_floor_cell.h",
+      "evidence": "D3D index/vertex buffer pointers: null tests and COM Lock/Unlock/SetIndices/SetStreamSource calls.",
+      "edits": [
+        {
+          "old": "    union { /* +0x1a0 */\n        int s32;\n        void *vp;\n    } f_1a0;",
+          "new": "    void *f_1a0; /* +0x1a0 */",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "    union { /* +0x1a4 */\n        int s32;\n        void *vp;\n    } f_1a4;",
+          "new": "    void *f_1a4; /* +0x1a4 */",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_floor_cell.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_RenderFloorCellWater.c",
+      "edits": [
+        {
+          "old": "c->f_1a0.s32",
+          "new": "c->f_1a0",
+          "count": 1,
+          "after_count": 2
+        },
+        {
+          "old": "c->f_1a0.vp",
+          "new": "c->f_1a0",
+          "count": 1,
+          "after_count": 2
+        },
+        {
+          "old": "c->f_1a4.s32",
+          "new": "c->f_1a4",
+          "count": 1,
+          "after_count": 6
+        },
+        {
+          "old": "c->f_1a4.vp",
+          "new": "c->f_1a4",
+          "count": 5,
+          "after_count": 6
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_floor_cell.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_floor_chunk_gold.h",
+      "evidence": "m_alloc buffers traversed at byte strides 0x50 and 0x28 respectively.",
+      "edits": [
+        {
+          "old": "    union { /* +0x018 */\n        char *p;\n        void *vp;\n    } f_18;",
+          "new": "    char *f_18; /* +0x018 */",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "    union { /* +0x028 */\n        char *p;\n        void *vp;\n    } f_28;",
+          "new": "    char *f_28; /* +0x028 */",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_floor_chunk_gold.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_InitFloorChunkGeometry.c",
+      "edits": [
+        {
+          "old": "chunk->f_18.p",
+          "new": "chunk->f_18",
+          "count": 1,
+          "after_count": 3
+        },
+        {
+          "old": "chunk->f_18.vp",
+          "new": "chunk->f_18",
+          "count": 2,
+          "after_count": 3
+        },
+        {
+          "old": "chunk->f_28.p",
+          "new": "chunk->f_28",
+          "count": 1,
+          "after_count": 3
+        },
+        {
+          "old": "chunk->f_28.vp",
+          "new": "chunk->f_28",
+          "count": 2,
+          "after_count": 3
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_floor_chunk_gold.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/m_alloc/d3_floor_spec.h",
+      "evidence": "All integer uses are null tests; pointer uses are copy_43fa10/memcpy input buffers.",
+      "edits": [
+        {
+          "old": "    union { /* +0x040 */\n        int s32;\n        void *vp;\n    } f_40;",
+          "new": "    void *f_40; /* +0x040 */",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "    union { /* +0x044 */\n        int s32;\n        void *vp;\n    } f_44;",
+          "new": "    void *f_44; /* +0x044 */",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "    union { /* +0x088 */\n        int s32;\n        void *vp;\n    } f_88;",
+          "new": "    void *f_88; /* +0x088 */",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "    union { /* +0x08c */\n        int s32;\n        void *vp;\n    } f_8c;",
+          "new": "    void *f_8c; /* +0x08c */",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "    union { /* +0x0a0 */\n        int s32;\n        void *vp;\n    } f_a0;",
+          "new": "    void *f_a0; /* +0x0a0 */",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/m_alloc/d3_floor_spec.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Unassigned/GOLD.fcn_00442210.c",
+      "edits": [
+        {
+          "old": "floorSpec->f_40.s32",
+          "new": "floorSpec->f_40",
+          "count": 1,
+          "after_count": 2
+        },
+        {
+          "old": "floorSpec->f_40.vp",
+          "new": "floorSpec->f_40",
+          "count": 1,
+          "after_count": 2
+        },
+        {
+          "old": "floorSpec->f_44.s32",
+          "new": "floorSpec->f_44",
+          "count": 1,
+          "after_count": 2
+        },
+        {
+          "old": "floorSpec->f_44.vp",
+          "new": "floorSpec->f_44",
+          "count": 1,
+          "after_count": 2
+        },
+        {
+          "old": "floorSpec->f_88.s32",
+          "new": "floorSpec->f_88",
+          "count": 1,
+          "after_count": 2
+        },
+        {
+          "old": "floorSpec->f_88.vp",
+          "new": "floorSpec->f_88",
+          "count": 1,
+          "after_count": 2
+        },
+        {
+          "old": "floorSpec->f_8c.s32",
+          "new": "floorSpec->f_8c",
+          "count": 1,
+          "after_count": 2
+        },
+        {
+          "old": "floorSpec->f_8c.vp",
+          "new": "floorSpec->f_8c",
+          "count": 1,
+          "after_count": 2
+        },
+        {
+          "old": "floorSpec->f_a0.s32",
+          "new": "floorSpec->f_a0",
+          "count": 1,
+          "after_count": 2
+        },
+        {
+          "old": "floorSpec->f_a0.vp",
+          "new": "floorSpec->f_a0",
+          "count": 1,
+          "after_count": 2
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/m_alloc/d3_floor_spec.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/m_alloc/d3_LoadFloorPatch.c",
+      "edits": [
+        {
+          "old": "floorSpec->f_40.s32",
+          "new": "floorSpec->f_40",
+          "count": 1,
+          "after_count": 2
+        },
+        {
+          "old": "floorSpec->f_40.vp",
+          "new": "floorSpec->f_40",
+          "count": 1,
+          "after_count": 2
+        },
+        {
+          "old": "floorSpec->f_44.s32",
+          "new": "floorSpec->f_44",
+          "count": 1,
+          "after_count": 2
+        },
+        {
+          "old": "floorSpec->f_44.vp",
+          "new": "floorSpec->f_44",
+          "count": 1,
+          "after_count": 2
+        },
+        {
+          "old": "floorSpec->f_88.s32",
+          "new": "floorSpec->f_88",
+          "count": 1,
+          "after_count": 2
+        },
+        {
+          "old": "floorSpec->f_88.vp",
+          "new": "floorSpec->f_88",
+          "count": 1,
+          "after_count": 2
+        },
+        {
+          "old": "floorSpec->f_a0.s32",
+          "new": "floorSpec->f_a0",
+          "count": 1,
+          "after_count": 2
+        },
+        {
+          "old": "floorSpec->f_a0.vp",
+          "new": "floorSpec->f_a0",
+          "count": 1,
+          "after_count": 2
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/m_alloc/d3_floor_spec.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_universe_view_gold.h",
+      "evidence": "d3_InitializeSceneLevel stores the allocated camera and only tests for null.",
+      "edits": [
+        {
+          "old": "    union { /* +0x080 */\n        char *p;\n        void *vp;\n    } f_80;",
+          "new": "    char *f_80; /* +0x080 */",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_universe_view_gold.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_InitializeSceneLevel.c",
+      "edits": [
+        {
+          "old": "level->f_80.p",
+          "new": "level->f_80",
+          "count": 1,
+          "after_count": 2
+        },
+        {
+          "old": "level->f_80.vp",
+          "new": "level->f_80",
+          "count": 1,
+          "after_count": 2
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_universe_view_gold.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_particle_emitter.h",
+      "evidence": "f_28 is particle byte traversal; f_dc is null tested then byte-read at +0x5c, no scalar use.",
+      "edits": [
+        {
+          "old": "    union { /* +0x028 */\n        char *p;\n        unsigned char *up;\n    } f_28;",
+          "new": "    char *f_28; /* +0x028 */",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "    union { /* +0x0dc */\n        int s32;\n        unsigned char *up;\n    } f_dc;",
+          "new": "    unsigned char *f_dc; /* +0x0dc */",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_particle_emitter.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_StepParticleEmitter.c",
+      "edits": [
+        {
+          "old": "emitter->f_28.p",
+          "new": "emitter->f_28",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "emitter->f_dc.s32",
+          "new": "emitter->f_dc",
+          "count": 3,
+          "after_count": 3
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_particle_emitter.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_UpdateParticleEmitter.c",
+      "edits": [
+        {
+          "old": "obj->f_28.p",
+          "new": "obj->f_28",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_particle_emitter.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_UpdateBloodSprayParticles.c",
+      "edits": [
+        {
+          "old": "((D3_PARTICLE_EMITTER*) a0)->f_28.p",
+          "new": "((D3_PARTICLE_EMITTER*) a0)->f_28",
+          "count": 17,
+          "after_count": 17
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_particle_emitter.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_UpdateRockDebrisParticles.c",
+      "edits": [
+        {
+          "old": "((D3_PARTICLE_EMITTER*) obj)->f_dc.up",
+          "new": "((D3_PARTICLE_EMITTER*) obj)->f_dc",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "((D3_PARTICLE_EMITTER*) obj)->f_28.p",
+          "new": "((D3_PARTICLE_EMITTER*) obj)->f_28",
+          "count": 2,
+          "after_count": 2
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_particle_emitter.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_particle_emitters.c",
+      "edits": [
+        {
+          "old": "((D3_PARTICLE_EMITTER*) e)->f_dc.s32",
+          "new": "(int) ((D3_PARTICLE_EMITTER*) e)->f_dc",
+          "count": 3,
+          "after_count": 3
+        },
+        {
+          "old": "((D3_PARTICLE_EMITTER*) e)->f_28.p",
+          "new": "((D3_PARTICLE_EMITTER*) e)->f_28",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_particle_emitter.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_AdvanceSceneObjectAnimation.c",
+      "edits": [
+        {
+          "old": "((D3_ANIM*) owner)->f_15c.p",
+          "new": "((D3_ANIM*) owner)->f_15c",
+          "count": 6,
+          "after_count": 6
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_anim.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_UpdateSceneObjectAnimCallback.c",
+      "edits": [
+        {
+          "old": "((D3_ANIM*) owner)->f_15c.p",
+          "new": "((D3_ANIM*) owner)->f_15c",
+          "count": 6,
+          "after_count": 6
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_anim.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_ReleaseAnim.c",
+      "edits": [
+        {
+          "old": "((D3_ANIM*) a)->f_15c.p",
+          "new": "((D3_ANIM*) a)->f_15c",
+          "count": 18,
+          "after_count": 18
+        },
+        {
+          "old": "((D3_ANIM*) a)->f_15c.vp",
+          "new": "((D3_ANIM*) a)->f_15c",
+          "count": 4,
+          "after_count": 4
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_anim.h"
+      ]
+    },
+    {
+      "path": "src/Develop/Units/d3/d3_LoadBinaryAnimStream.c",
+      "edits": [
+        {
+          "old": "((D3_ANIM*) animation)->f_15c.s32 = (int)",
+          "new": "((D3_ANIM*) animation)->f_15c =",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "((D3_ANIM*) animation)->f_15c.s32",
+          "new": "(int) ((D3_ANIM*) animation)->f_15c",
+          "count": 59,
+          "after_count": 59
+        }
+      ],
+      "groups": [
+        "src/Develop/Units/d3/d3_anim.h"
+      ]
+    },
+    {
+      "path": "src/Develop/DieGildeAddOn/game/ch_action_record.h",
+      "evidence": "ch_CreateQueuedAction links previous/position pointers and animation constructors null the next link. Polymorphic +17c/+180 payload unions deliberately retained.",
+      "edits": [
+        {
+          "old": "    union { /* +0x024 */\n        char *p;\n        int s32;\n    } vorherige;",
+          "new": "    char *vorherige; /* +0x024 */",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "    union { /* +0x028 */\n        char *p;\n        int s32;\n        void *vp;\n    } naechste;",
+          "new": "    char *naechste; /* +0x028 */",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/DieGildeAddOn/game/ch_action_record.h"
+      ]
+    },
+    {
+      "path": "src/Develop/DieGildeAddOn/game/CreateAnimationEvent.c",
+      "edits": [
+        {
+          "old": "obj->naechste.s32",
+          "new": "obj->naechste",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/DieGildeAddOn/game/ch_action_record.h"
+      ]
+    },
+    {
+      "path": "src/Develop/DieGildeAddOn/game/ch_NewAnimationAction.c",
+      "edits": [
+        {
+          "old": "e->naechste.s32",
+          "new": "e->naechste",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/DieGildeAddOn/game/ch_action_record.h"
+      ]
+    },
+    {
+      "path": "src/Develop/DieGildeAddOn/game/ch_QueueStandUpAnimation.c",
+      "edits": [
+        {
+          "old": "e->naechste.s32",
+          "new": "e->naechste",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/DieGildeAddOn/game/ch_action_record.h"
+      ]
+    },
+    {
+      "path": "src/Develop/DieGildeAddOn/game/character.c",
+      "edits": [
+        {
+          "old": "action->vorherige.p",
+          "new": "action->vorherige",
+          "count": 1,
+          "after_count": 1
+        },
+        {
+          "old": "action->naechste.p",
+          "new": "action->naechste",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/DieGildeAddOn/game/ch_action_record.h"
+      ]
+    },
+    {
+      "path": "src/Develop/DieGildeAddOn/game/gv_slot_entry.h",
+      "evidence": "Resident/grave record backing storage accessed by byte offsets, string copies, and int-array view in gv_BuryInGrave; preserve explicit int-pointer view for its scaled traversal.",
+      "edits": [
+        {
+          "old": "    union { /* +0x010 */\n        int *ip;\n        char *p;\n        int s32;\n        void *vp;\n    } f_10;",
+          "new": "    char *f_10; /* +0x010 */",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/DieGildeAddOn/game/gv_slot_entry.h"
+      ]
+    },
+    {
+      "path": "src/Develop/DieGildeAddOn/game/gm_AssignBuildingResidents.c",
+      "edits": [
+        {
+          "old": "hit->f_10.p",
+          "new": "hit->f_10",
+          "count": 16,
+          "after_count": 16
+        }
+      ],
+      "groups": [
+        "src/Develop/DieGildeAddOn/game/gv_slot_entry.h"
+      ]
+    },
+    {
+      "path": "src/Develop/DieGildeAddOn/game/gv_BuryInGrave.c",
+      "edits": [
+        {
+          "old": "slot->f_10.ip",
+          "new": "(int*) slot->f_10",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/DieGildeAddOn/game/gv_slot_entry.h"
+      ]
+    },
+    {
+      "path": "src/Develop/DieGildeAddOn/game/spiel_client_004f.c",
+      "edits": [
+        {
+          "old": "slot->f_10.p",
+          "new": "slot->f_10",
+          "count": 1,
+          "after_count": 1
+        }
+      ],
+      "groups": [
+        "src/Develop/DieGildeAddOn/game/gv_slot_entry.h"
+      ]
+    }
+  ]
+}

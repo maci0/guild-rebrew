@@ -20,7 +20,7 @@ char* __cdecl ch_NewAnimationAction(int a1, char* s, int a3, float a4)
 	e->ausfuehren.vp = (void*) ch_ExecPlayAnimation;
 	e->art.c = 0x2e;
 	e->unbekannt_178 = 1.0f;
-	e->naechste.s32 = 0;
+	e->naechste = 0;
 	e->merkmale.c = 0;
 	strcpy(((char *) e) + 0xf0, s);
 	e->unbekannt_178 = a4;

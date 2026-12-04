@@ -3,6 +3,7 @@
 
 // SIZE 0x21c
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct house {
 	unsigned short id;
 	unsigned char type;
@@ -46,9 +47,9 @@ void __cdecl he_UpdateGebAbreissen(char* e)
 	BUILDING_RECORD* t;
 	int i;
 
-	switch (*(int*) (e + 0x70)) {
+	switch (((HE_ACTION_RECORD*) e)->f_70) {
 	case 0:
-		t = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
+		t = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (t == 0) {
 			return;
 		}
@@ -68,10 +69,10 @@ void __cdecl he_UpdateGebAbreissen(char* e)
 		}
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 5, 0);
-		*(int*) (e + 0x70) = *(int*) (e + 0x70) + 1;
+		((HE_ACTION_RECORD*) e)->f_70 = ((HE_ACTION_RECORD*) e)->f_70 + 1;
 		return;
 	case 1:
-		t = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
+		t = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (t != 0 && ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[t->type.u8].category != 0xf) {
 			for (i = 0; i < 768; i++) {
 				if ((((struct house*)gm_EntitySlotTable)[i].type == 6 || ((struct house*)gm_EntitySlotTable)[i].type == 7) && ((struct house*)gm_EntitySlotTable)[i].id != t->slot_index.u16) {

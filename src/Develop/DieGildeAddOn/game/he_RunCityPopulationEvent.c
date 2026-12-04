@@ -1,6 +1,7 @@
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #if defined(REBREW_GOLDDE)
 #define CITY_EVENT_SLOT_008 0x79cd48
 #define CITY_EVENT_SLOT_16C 0x79ceac
@@ -67,86 +68,86 @@ void __cdecl he_RunCityPopulationEvent(char* p)
 	int v;
 	float f;
 
-	state = *(int*) (p + 0x70);
+	state = ((HE_ACTION_RECORD*) p)->f_70;
 	if (state == -1 || state == -2) {
 		he_FreeAction(p);
 		return;
 	}
-	if (*(unsigned char*) (p + 0x78) & 4) {
+	if (((HE_ACTION_RECORD*) p)->flags.u8 & 4) {
 		return;
 	}
 	switch (state) {
 	case 0:
-		*(int*) (p + 0xb4) = 0;
-		*(int*) (p + 0xac) = 0;
+		((HE_ACTION_RECORD*) p)->f_b4.s32 = 0;
+		((HE_ACTION_RECORD*) p)->f_ac.s32 = 0;
 		*(float*) (p + 0xb0) = *(float*) (p + 0xb0) * 0.0f;
 		gm_AddTime(p + 0x52, 0, 0, 5);
-		*(int*) (p + 0x84) = cm_SendSetHE(1, p);
+		((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(1, p);
 		return;
 	case 1:
 		gm_GetCityStatsSummary((char*) ts);
 		f = (float) (((int*) ts)[8] - ((int*) ts)[4]) / (float) ((int*) ts)[8];
 		*(float*) (p + 0xb0) = 1.0f - f;
-		*(float*) (p + 0xb4) = f / (float) (*(int*) (p + 0xac) + 2);
+		((HE_ACTION_RECORD*) p)->f_b4.f32 = f / (float) (((HE_ACTION_RECORD*) p)->f_ac.s32 + 2);
 		gm_AddTime(p + 0x52, 1, 0, 0);
 		if (ts[3] < 0.1) {
 			*(float*) (p + 0xb0) = (2.0f - ts[9]) * *(float*) (p + 0xb0);
-			*(int*) (p + 0x84) = cm_SendSetHE(2, p);
+			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(2, p);
 			return;
 		}
 		if (0.3 < ts[3]) {
 			*(float*) (p + 0xb0) = fabs((ts[9] + 1.0f) * *(float*) (p + 0xb0));
-			*(float*) (p + 0xb4) = fabs(*(float*) (p + 0xb4));
-			*(int*) (p + 0x84) = cm_SendSetHE(6, p);
+			((HE_ACTION_RECORD*) p)->f_b4.f32 = fabs(((HE_ACTION_RECORD*) p)->f_b4.f32);
+			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(6, p);
 			return;
 		}
 		COPY_UI(p);
-		*(short*) (p + 0x56) = 0xf;
+		((HE_ACTION_RECORD*) p)->f_56.s16 = 0xf;
 		goto anim7;
 	case 2:
 		if (*(unsigned short*) (gm_GameTime + 4) >= 0x14) {
 			COPY_UI(p);
 inc_anim7:
-			*(int*) (p + 0x58) += 1;
+			((HE_ACTION_RECORD*) p)->f_58 += 1;
 anim7:
-			*(int*) (p + 0x84) = cm_SendSetHE(7, p);
+			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(7, p);
 			return;
 		}
 		f = gm_RandomFloat01();
 		if (f > *(float*) (p + 0xb0)) {
-			*(int*) (p + 0xb8) = -1;
-			*(int*) (p + 0xb8) = cm_RequestAllocSpieler(0xff, -1, -1,
+			((HE_ACTION_RECORD*) p)->f_b8 = -1;
+			((HE_ACTION_RECORD*) p)->f_b8 = cm_RequestAllocSpieler(0xff, -1, -1,
 				gm_RandomMod(0xc) + 0xf, -1, 0, 0, 2);
 			COPY_UI(p);
 			gm_AddTime(p + 0x52, 0, 0, 1);
-			*(int*) (p + 0x84) = cm_SendSetHE(3, p);
+			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(3, p);
 			return;
 		}
-		*(float*) (p + 0xb0) -= *(float*) (p + 0xb4);
+		*(float*) (p + 0xb0) -= ((HE_ACTION_RECORD*) p)->f_b4.f32;
 		COPY_UI(p);
 		gm_AddTime(p + 0x52, 1, 0, 0);
-		*(int*) (p + 0x84) = cm_SendSetHE(2, p);
+		((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(2, p);
 		return;
 	case 3:
-		if (cm_GetCommandStatus(*(int*) (p + 0xb8)) == 0) {
+		if (cm_GetCommandStatus(((HE_ACTION_RECORD*) p)->f_b8) == 0) {
 			COPY_UI(p);
 			gm_AddTime(p + 0x52, 0, 0, 1);
-			*(int*) (p + 0x84) = cm_SendSetHE(3, p);
+			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(3, p);
 			return;
 		}
-		if (cm_GetCommandStatus(*(int*) (p + 0xb8)) == 2) {
+		if (cm_GetCommandStatus(((HE_ACTION_RECORD*) p)->f_b8) == 2) {
 			gm_AddTime(p + 0x52, 1, 0, 0);
-			*(int*) (p + 0xb8) = -1;
-			*(int*) (p + 0x84) = cm_SendSetHE(6, p);
+			((HE_ACTION_RECORD*) p)->f_b8 = -1;
+			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(6, p);
 			return;
 		}
-		obj = cm_GetCommandResult(*(int*) (p + 0xb8));
+		obj = cm_GetCommandResult(((HE_ACTION_RECORD*) p)->f_b8);
 		v38 = 0;
 		v34 = gm_RandomMod(2) & 0xffff;
 		if (obj == 0) {
 			gm_AddTime(p + 0x52, 1, 0, 0);
-			*(int*) (p + 0xb8) = -1;
-			*(int*) (p + 0x84) = cm_SendSetHE(6, p);
+			((HE_ACTION_RECORD*) p)->f_b8 = -1;
+			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(6, p);
 			return;
 		}
 		found = 0;
@@ -176,8 +177,8 @@ anim7:
 		cm_RequestChangeAttribute();
 		COPY_UI(p);
 		gm_AddTime(p + 0x52, 1, 0, 0);
-		*(int*) (p + 0xac) += 1;
-		*(int*) (p + 0x84) = cm_SendSetHE(1, p);
+		((HE_ACTION_RECORD*) p)->f_ac.s32 += 1;
+		((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(1, p);
 		return;
 	case 6:
 		if (*(unsigned short*) (gm_GameTime + 4) >= 0x14) {
@@ -195,22 +196,22 @@ anim7:
 				    *(key + (char*) gm_SlotTableKindView) == 0 &&
 				    *(int*) (key + CITY_EVENT_SLOT_16C) == 0) {
 					gm_ApplyEntityHealthDelta(v, -2000);
-					*(int*) (p + 0xac) += 1;
+					((HE_ACTION_RECORD*) p)->f_ac.s32 += 1;
 					break;
 				}
 				n--;
 				v = (v + 1) % 0x300;
 			} while (n != 0);
-			*(int*) (p + 0xb8) = -1;
+			((HE_ACTION_RECORD*) p)->f_b8 = -1;
 			COPY_UI(p);
 			gm_AddTime(p + 0x52, 0, 0x1e, 0);
-			*(int*) (p + 0x84) = cm_SendSetHE(1, p);
+			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(1, p);
 			return;
 		}
-		*(float*) (p + 0xb0) -= *(float*) (p + 0xb4);
+		*(float*) (p + 0xb0) -= ((HE_ACTION_RECORD*) p)->f_b4.f32;
 		COPY_UI(p);
 		gm_AddTime(p + 0x52, 1, 0, 0);
-		*(int*) (p + 0x84) = cm_SendSetHE(6, p);
+		((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(6, p);
 		return;
 	case 7:
 		v = (unsigned short) gm_RandomMod(0x300);
@@ -249,18 +250,18 @@ anim7:
 			v = (v + 1) % 0x300;
 		} while (n != 0);
 		gm_AddTime(p + 0x52, 0, 10, 0);
-		if (*(unsigned short*) (p + 0x56) >= 0x16) {
+		if (((HE_ACTION_RECORD*) p)->f_56.u16 >= 0x16) {
 			COPY_UI(p);
-			*(int*) (p + 0x58) = 0;
-			*(int*) (p + 0x52) += 1;
-			*(short*) (p + 0x56) = 6;
-			*(int*) (p + 0x84) = cm_SendSetHE(0, p);
+			((HE_ACTION_RECORD*) p)->f_58 = 0;
+			((HE_ACTION_RECORD*) p)->f_52 += 1;
+			((HE_ACTION_RECORD*) p)->f_56.s16 = 6;
+			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(0, p);
 			return;
 		}
-		if (*(unsigned short*) (p + 0x56) < 0xf) {
+		if (((HE_ACTION_RECORD*) p)->f_56.u16 < 0xf) {
 			COPY_UI(p);
-			*(int*) (p + 0x58) += 1;
-			*(int*) (p + 0x84) = cm_SendSetHE(0, p);
+			((HE_ACTION_RECORD*) p)->f_58 += 1;
+			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(0, p);
 			return;
 		}
 		goto anim7;

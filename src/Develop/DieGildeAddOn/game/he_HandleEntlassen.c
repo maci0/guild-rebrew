@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_EntityIdField[];
 extern char g_6a68b0[];
 extern int cm_PacketDeltaBase;
@@ -26,11 +27,11 @@ void __cdecl he_HandleEntlassen(int event)
 	unsigned short v2;
 
 	v6 = 0;
-	switch (*(int*) (event + 0x70)) {
+	switch (((HE_ACTION_RECORD*) event)->f_70) {
 	case 0:
-		ent = gm_LookupEntityRecordById(*(int*) (event + 0xac));
+		ent = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_ac.s32);
 		if (ent == 0 || ent->health.c == 0) {
-			*(int*) (event + 0x70) = -1;
+			((HE_ACTION_RECORD*) event)->f_70 = -1;
 			return;
 		}
 		v6 = 0;

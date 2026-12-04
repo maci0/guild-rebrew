@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Stats {
 	int x0;
 	int n;
@@ -73,26 +74,26 @@ int __cdecl cut_NotifyCombatCutscene(char* event)
 	}
 	flags = event[0x7c];
 	if (flags & 1) {
-		io_FormatTextBuffer(buf, 0x11e0, *(unsigned short*) partyB);
+		io_FormatTextBuffer(buf, 0x11e0, ((ENTITY_SLOT*) partyB)->entity_index.u16);
 		strcat(buf, g_14a9aa8);
 		he_SendCmdMessage(partyA, event, buf, str_empty);
-		io_FormatTextBuffer(buf, 0x11e1, *(unsigned short*) partyA);
+		io_FormatTextBuffer(buf, 0x11e1, ((ENTITY_SLOT*) partyA)->entity_index.u16);
 		strcat(buf, g_14a9aa8);
 		he_SendCmdMessage(partyB, event, buf, str_empty);
 	} else if (flags & 2) {
 		combatType = cut_GetBuildingCombatType(gm_SearchTable67(*(int*) (event + 0x10c))) + 0x1125;
-		io_FormatTextBuffer(buf, 0x11e3, combatType, *(unsigned short*) partyB, targetObj);
+		io_FormatTextBuffer(buf, 0x11e3, combatType, ((ENTITY_SLOT*) partyB)->entity_index.u16, targetObj);
 		strcat(buf, g_14a9ab4);
 		he_SendCmdMessage(partyA, event, buf, str_empty);
-		io_FormatTextBuffer(buf, 0x11e4, *(unsigned short*) partyA, combatType, targetObj);
+		io_FormatTextBuffer(buf, 0x11e4, ((ENTITY_SLOT*) partyA)->entity_index.u16, combatType, targetObj);
 		strcat(buf, g_14a9ab4);
 		he_SendCmdMessage(partyB, event, buf, str_empty);
 		return 1;
 	} else if (flags & 4) {
-		io_FormatTextBuffer(buf, 0x11e6, *(unsigned short*) partyB);
+		io_FormatTextBuffer(buf, 0x11e6, ((ENTITY_SLOT*) partyB)->entity_index.u16);
 		strcat(buf, g_14a9ac0);
 		he_SendCmdMessage(partyA, event, buf, str_empty);
-		io_FormatTextBuffer(buf, 0x11e7, *(unsigned short*) partyA);
+		io_FormatTextBuffer(buf, 0x11e7, ((ENTITY_SLOT*) partyA)->entity_index.u16);
 		strcat(buf, g_14a9ac0);
 		he_SendCmdMessage(partyB, event, buf, str_empty);
 	}

@@ -2,6 +2,7 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
 char* __cdecl gm_LookupEntityRecordById(int);
@@ -18,9 +19,9 @@ void __cdecl he_RunDeathAnimation(char* u)
 {
 	char* h;
 
-	switch (*(int*) (u + 0x70)) {
+	switch (((HE_ACTION_RECORD*) u)->f_70) {
 	case 0:
-		h = gm_LookupEntityRecordById(*(int*) (u + 0xac));
+		h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 		if (h == 0) {
 			goto kill;
 		}
@@ -28,19 +29,19 @@ void __cdecl he_RunDeathAnimation(char* u)
 			evt_RequestScriptExit(evt_FindScriptById(*(int*) (*(char**) (h + 0x184) + 0x28)));
 		}
 		he_AssignActionSlot(0, 0, *(unsigned short*) h, 0);
-		(*(int*) (u + 0x70))++;
+		(((HE_ACTION_RECORD*) u)->f_70)++;
 		break;
 	case 1:
-		h = gm_LookupEntityRecordById(*(int*) (u + 0xac));
+		h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 		if (h == 0) {
 			goto kill;
 		}
 		if (*(char**) (h + 0x184) == 0 || *(int*) (*(char**) (h + 0x184) + 0x28) == -1) {
-			(*(int*) (u + 0x70))++;
+			(((HE_ACTION_RECORD*) u)->f_70)++;
 		}
 		break;
 	case 2:
-		h = gm_LookupEntityRecordById(*(int*) (u + 0xac));
+		h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 		if (h == 0) {
 			goto kill;
 		}
@@ -54,10 +55,10 @@ void __cdecl he_RunDeathAnimation(char* u)
 		}
 		*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 1, 0, 0);
-		(*(int*) (u + 0x70))++;
+		(((HE_ACTION_RECORD*) u)->f_70)++;
 		break;
 	case 3:
-		h = gm_LookupEntityRecordById(*(int*) (u + 0xac));
+		h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 		if (h != 0 && (u[0x78] & 2) != 0) {
 			cm_RequestKillSpieler(*(int*) (h + 4), 1);
 		}

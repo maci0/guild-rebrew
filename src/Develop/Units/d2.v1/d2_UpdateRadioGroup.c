@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/Units/d2.v1/control_kinds.h"
 #if !defined(REBREW_GOLD)
 extern D2_RADIO_GROUP g_102cbc4[8];
 extern int g_14ce904, g_14ce900, d2_CurrentElementId, g_67d38c, g_14ce8d8, g_14ce8cc;
@@ -222,7 +223,7 @@ skip:
 	id = g_102cbc4[groupIndex].ids[sel];
 	d2_CurrentElementId = id;
 	alt = (char*) &((D2_CONTROL_TL*) d2_Controls)[id];
-	if (((D2_CONTROL_TL*) alt)->kind != 9) {
+	if (((D2_CONTROL_TL*) alt)->kind != d2_CONTROL_TEXT_BUTTON) {
 		d2_DialogButtonAction = ((D2_CONTROL_TL*) alt)->value_008;
 	}
 	else {

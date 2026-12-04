@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/d3_object_view_tl.h"
 extern const float d3_UnitAxisVectors[3];
 extern void __cdecl d3_TransformPoint(char*, char*, float*);
 #include <math.h>
@@ -28,9 +29,9 @@ void __cdecl d3_EmitOrientedNodeEffect(char* effectNode)
 	angles[1] = 0.0f;
 	angles[2] = 0.0f;
 	dir[1] = 0.0f;
-	s[0] = (*(float*) (effectNode + 0x19c) + *(float*) (effectNode + 0x18c)) * *(float*) 0x6628a8 - *(float*) (effectNode + 0x1ac) * *(float*) 0x6628a0;
-	s[1] = (*(float*) (effectNode + 0x1a0) + *(float*) (effectNode + 0x190)) * *(float*) 0x6628a8 - *(float*) (effectNode + 0x1b0) * *(float*) 0x6628a0;
-	s[2] = (*(float*) (effectNode + 0x1a4) + *(float*) (effectNode + 0x194)) * *(float*) 0x6628a8 - *(float*) (effectNode + 0x1b4) * *(float*) 0x6628a0;
+	s[0] = (((D3_OBJECT_VIEW_TL*) effectNode)->f_19c + ((D3_OBJECT_VIEW_TL*) effectNode)->f_18c) * *(float*) 0x6628a8 - ((D3_OBJECT_VIEW_TL*) effectNode)->f_1ac * *(float*) 0x6628a0;
+	s[1] = (((D3_OBJECT_VIEW_TL*) effectNode)->f_1a0 + ((D3_OBJECT_VIEW_TL*) effectNode)->f_190) * *(float*) 0x6628a8 - ((D3_OBJECT_VIEW_TL*) effectNode)->f_1b0 * *(float*) 0x6628a0;
+	s[2] = (((D3_OBJECT_VIEW_TL*) effectNode)->f_1a4 + ((D3_OBJECT_VIEW_TL*) effectNode)->f_194) * *(float*) 0x6628a8 - ((D3_OBJECT_VIEW_TL*) effectNode)->f_1b4 * *(float*) 0x6628a0;
 	pos[0] = s[0] * 600.0f;
 	pos[1] = s[1] * 600.0f;
 	pos[2] = s[2] * 600.0f;

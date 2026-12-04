@@ -2,6 +2,7 @@
 
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern pos14_7f4c00 gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -193,14 +194,14 @@ void __cdecl d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 					                        val, gm_ActiveTownIndex) != 0) {
 						memset(msg, 0, 0xf8);
 						msg[4] = 0x1f;
-						*(int*) (msg + 8) =
+						((HE_MESSAGE_HEADER*) msg)->f_8.s32 =
 						    *(int*) (gm_EntityIdField +
 						             (int) gm_LocalPlayerSlot * 0x21c);
-						*(int*) (msg + 0xc) = *(int*) (productionBuilding + 1);
-						*(int*) (msg + 0x28) = *(int*) &gm_GameTime;
-						*(int*) (msg + 0x2c) = gm_GameTimeHour;
-						*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
-						*(short*) (msg + 0x34) = gm_GameTimeTailWord;
+						((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (productionBuilding + 1);
+						((HE_MESSAGE_HEADER*) msg)->f_28 = *(int*) &gm_GameTime;
+						((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTimeHour;
+						((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
+						((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
 						msg[0x36] = 1;
 						*(short*) (msg + 0x5c) =
 						    slots[sel * 3];

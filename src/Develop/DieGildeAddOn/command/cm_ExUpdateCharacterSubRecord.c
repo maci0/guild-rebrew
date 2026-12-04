@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/ch_character_record.h"
 char* __cdecl ch_FindCharacterByName(char*);
 
 /* ADDRESS: GOLDDE 0x004ba470 */
@@ -14,7 +15,7 @@ int __cdecl cm_ExUpdateCharacterSubRecord(char* x, char* out)
 	a = ch_FindCharacterByName(x + 0x10);
 	if (a == 0)
 		return 1;
-	c = *(char**) (a + 0x128);
+	c = ((CH_CHARACTER_RECORD*) a)->f_128.p;
 	if (c == 0 || c[9] != 0x3a)
 		return 2;
 	i = 0;

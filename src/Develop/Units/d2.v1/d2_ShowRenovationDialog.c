@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char* g_14ab248;
 extern char* gm_CityEntity;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -93,10 +94,10 @@ void __cdecl d2_ShowRenovationDialog(unsigned char* eArg)
 			} else {
 				val = 0;
 				dur = 0;
-				*(unsigned char*) (msg + 4) = 0x1c;
-				*(int*) (msg + 8) = ((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot].entity_id;
-				*(int*) (msg + 0xc) = -1;
-				*(unsigned char*) (msg + 0x36) = 1;
+				((HE_MESSAGE_HEADER*) msg)->f_4.u8 = 0x1c;
+				((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) gm_LocalPlayerSlot].entity_id;
+				((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+				((HE_MESSAGE_HEADER*) msg)->f_36.u8 = 1;
 				*(int*) (msg + 0x58) = *(int*) (e + 1);
 				if (d2_CurrentElementId == h0) {
 					dur = (n * 0.25);

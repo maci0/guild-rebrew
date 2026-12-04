@@ -9,7 +9,7 @@ int __cdecl GetVideoWindow(int id)
 
 	p = FindVideoById(id);
 	if (p != 0) {
-		return p->f_114.s32;
+		return (int) p->f_114;
 	}
 	return 0;
 }

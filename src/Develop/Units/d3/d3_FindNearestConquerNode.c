@@ -2,6 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* g_9b46c0[];
 extern double g_6628d0;
 extern double g_664f08;
@@ -34,7 +35,7 @@ char* __cdecl d3_FindNearestConquerNode(char* e)
     res = 0; i = 0;
     g_772f10 = 0;
     d3_VisitSceneObjects(((char*) d3_ActiveScene), 0, 0x40, d3_CollectConquerNode, e);
-    c = *(char**) (*(char**) (e + 0x184) + 0x34);
+    c = *(char**) (((ENTITY_SLOT*) e)->f_184.p + 0x34);
     d3_TransformPoint(c, c + 0x4c, pos);
     for (; i < g_772f10; i++) {
         c = g_9b46c0[i];

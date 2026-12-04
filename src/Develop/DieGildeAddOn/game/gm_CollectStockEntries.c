@@ -4,6 +4,7 @@
 #include <string.h>
 
 // SIZE 0xb8
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct {
 	int max;
 	int n;
@@ -40,17 +41,17 @@ int __cdecl gm_CollectStockEntries(char* o, Stock* out, int producers)
 		}
 	}
 	if (producers) {
-		if (*(unsigned short*) b == 0x116) {
+		if (((OBJECT_INSTANCE*) b)->type.u16 == 0x116) {
 			return 0;
 		}
 		out->max = (unsigned char) b[0x1c];
 	} else {
 		out->max = (unsigned char) b[0x1d];
-		if (*(unsigned short*) b == 0x116) {
+		if (((OBJECT_INSTANCE*) b)->type.u16 == 0x116) {
 			out->max = out->max > (unsigned char) b[0x1c] ? out->max : (unsigned char) b[0x1c];
 		}
 	}
-	for (e = gm_QueryEntities(*(int*) (b + 0x14), 1, 5); e != 0; e = gm_NextEntityQueryMatch()) {
+	for (e = gm_QueryEntities(((OBJECT_INSTANCE*) b)->children, 1, 5); e != 0; e = gm_NextEntityQueryMatch()) {
 		rec = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*e]);
 		if ((*rec == 0x17 && producers) || (*rec != 0x17 && !producers)) {
 			out->vals[out->n] = gm_GetMsgField(b, e);

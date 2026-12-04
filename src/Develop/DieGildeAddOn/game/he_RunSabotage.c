@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern unsigned char gm_ActiveTownIndex;
 extern int d3_CurrentContextIndex;
 extern int gm_GameTime;
@@ -80,61 +81,61 @@ void __cdecl he_RunSabotage(void *action)
 	float pos[8];
 
 	p = action;
-	if (*(int *)(p + 0xc8) != -1 && !cm_GetCommandStatus(*(int *)(p + 0xc8)))
+	if (((HE_ACTION_RECORD*) p)->f_c8.s32 != -1 && !cm_GetCommandStatus(((HE_ACTION_RECORD*) p)->f_c8.s32))
 		return;
-	switch (*(int *)(p + 0x70)) {
+	switch (((HE_ACTION_RECORD*) p)->f_70) {
 	case 0:
 		{
 			unsigned char *hand;
 			unsigned char *e;
 
-			if (*(int *)(p + 0xc8) != -1 && !cm_GetCommandStatus(*(int *)(p + 0xc8)))
+			if (((HE_ACTION_RECORD*) p)->f_c8.s32 != -1 && !cm_GetCommandStatus(((HE_ACTION_RECORD*) p)->f_c8.s32))
 				return;
-			hand = (unsigned char *)cm_GetCommandResult(*(int *)(p + 0xc8));
+			hand = (unsigned char *)cm_GetCommandResult(((HE_ACTION_RECORD*) p)->f_c8.s32);
 			if (hand != 0) {
-				e = (unsigned char *)gm_GetEntityTableEntry((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(p + 8)]);
+				e = (unsigned char *)gm_GetEntityTableEntry((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[((HE_ACTION_RECORD*) p)->house]);
 				if (e != 0)
-					*(int *)(e + 0x28) = *(int *)(e + 0x28) + *(int *)(p + 0xd0);
-				*(int *)(p + 0xc4) = *(int *)(hand + 4);
+					*(int *)(e + 0x28) = *(int *)(e + 0x28) + ((HE_ACTION_RECORD*) p)->f_d0.s32;
+				((HE_ACTION_RECORD*) p)->f_c4.s32 = *(int *)(hand + 4);
 				he_AssignActionSlot(0, 0, *(unsigned short *)hand, p);
-				cm_RequestTransferCurrencyNoKill(-1, *(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(p + 8)] + 4), gm_ActiveTownIndex, *(int *)(p + 0xd0));
-				*(int *)(p + 0xc8) = -1;
-				*(int *)(p + 0x70) = *(int *)(p + 0x70) + 1;
+				cm_RequestTransferCurrencyNoKill(-1, *(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[((HE_ACTION_RECORD*) p)->house] + 4), gm_ActiveTownIndex, ((HE_ACTION_RECORD*) p)->f_d0.s32);
+				((HE_ACTION_RECORD*) p)->f_c8.s32 = -1;
+				((HE_ACTION_RECORD*) p)->f_70 = ((HE_ACTION_RECORD*) p)->f_70 + 1;
 				return;
 			}
-			*(int *)(p + 0xc4) = -1;
+			((HE_ACTION_RECORD*) p)->f_c4.s32 = -1;
 		}
 	label_56148f:
-		*(int *)(p + 0x70) = -1;
+		((HE_ACTION_RECORD*) p)->f_70 = -1;
 		return;
 	case 1:
 		{
 			unsigned char *r;
 
-			r = (unsigned char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(p + 0xac));
+			r = (unsigned char *)gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) p)->f_ac.s32);
 			if (r == 0) {
-				*(int *)(p + 0x70) = -1;
+				((HE_ACTION_RECORD*) p)->f_70 = -1;
 				return;
 			}
-			*(int *)(p + 0xc8) = ch_StartMovement(*(int *)(p + 0xc4), *(int *)(r + 1), -1, 0, 1, g_6a6560);
-			*(int *)(p + 0x70) = *(int *)(p + 0x70) + 1;
+			((HE_ACTION_RECORD*) p)->f_c8.s32 = ch_StartMovement(((HE_ACTION_RECORD*) p)->f_c4.s32, *(int *)(r + 1), -1, 0, 1, g_6a6560);
+			((HE_ACTION_RECORD*) p)->f_70 = ((HE_ACTION_RECORD*) p)->f_70 + 1;
 			return;
 		}
 	case 2:
 		{
 			unsigned char *r;
 
-			*(int *)(p + 0xc8) = -1;
-			r = (unsigned char *)gm_LookupEntityRecordById(*(int *)(p + 0xc4));
+			((HE_ACTION_RECORD*) p)->f_c8.s32 = -1;
+			r = (unsigned char *)gm_LookupEntityRecordById(((HE_ACTION_RECORD*) p)->f_c4.s32);
 			if (r == 0) {
-				*(int *)(p + 0x70) = -1;
+				((HE_ACTION_RECORD*) p)->f_70 = -1;
 				return;
 			}
 			if (*(int *)(*(int *)(r + 0x184) + 0x128) == 0)
 				goto label_561b4d;
 			*(MSGCOLOR *)(p + 0x52) = *(MSGCOLOR *)&gm_GameTime;
 			gm_AddTime((p + 0x52), 0, 4, 0);
-			*(int *)(p + 0x70) = 2;
+			((HE_ACTION_RECORD*) p)->f_70 = 2;
 			return;
 		}
 	case 3:
@@ -142,7 +143,7 @@ void __cdecl he_RunSabotage(void *action)
 			unsigned char *r;
 			unsigned char *q;
 
-			r = (unsigned char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(p + 0xac));
+			r = (unsigned char *)gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) p)->f_ac.s32);
 			if (r == 0 || *(unsigned short *)(r + 0x27) == 0xffff)
 				goto label_56148f;
 			*(void **)pos = r;
@@ -151,18 +152,18 @@ void __cdecl he_RunSabotage(void *action)
 			pos[3] = 0.0f;
 			if (he_DetectNearbyPatrolAction(pos) != 0) {
 				q = (p + 0x52);
-				*(int *)(p + 0xc8) = gm_TryRecordCrime(0x18, 1,
-					*(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(p + 8)] + 4),
+				((HE_ACTION_RECORD*) p)->f_c8.s32 = gm_TryRecordCrime(0x18, 1,
+					*(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[((HE_ACTION_RECORD*) p)->house] + 4),
 					*(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(r + 0x27)] + 4),
-					*(int *)(p + 0xac));
+					((HE_ACTION_RECORD*) p)->f_ac.s32);
 				*(int *)(q + 0x7a) = *(int *)(*(unsigned char **)(pos + 3) + 4);
 				*(int *)(q + 0x1e) = 7;
 				*(MSGCOLOR *)q = *(MSGCOLOR *)&gm_GameTime;
 				return;
 			}
-			cm_RequestPlayAnimation(*(int *)(p + 0xc4), ch_PickupAnimName, 1);
-			ch_StartMovement(*(int *)(p + 0xc4), *(int *)(p + 0x10), -1, 0, 1, g_6a6560);
-			*(int *)(p + 0x70) = *(int *)(p + 0x70) + 1;
+			cm_RequestPlayAnimation(((HE_ACTION_RECORD*) p)->f_c4.s32, ch_PickupAnimName, 1);
+			ch_StartMovement(((HE_ACTION_RECORD*) p)->f_c4.s32, ((HE_ACTION_RECORD*) p)->f_10, -1, 0, 1, g_6a6560);
+			((HE_ACTION_RECORD*) p)->f_70 = ((HE_ACTION_RECORD*) p)->f_70 + 1;
 			return;
 		}
 	case 7:
@@ -172,17 +173,17 @@ void __cdecl he_RunSabotage(void *action)
 			unsigned char *hand;
 			unsigned char *query;
 
-			if (*(int *)(p + 0xc8) != -1 && !cm_GetCommandStatus(*(int *)(p + 0xc8)))
+			if (((HE_ACTION_RECORD*) p)->f_c8.s32 != -1 && !cm_GetCommandStatus(((HE_ACTION_RECORD*) p)->f_c8.s32))
 				return;
-			r = (unsigned char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(p + 0xac));
-			e = (unsigned char *)he_StartHandlungSearch(1, 1, *(int *)(p + 0xcc));
-			if (r == 0 || e == 0 || *(int *)(e + 0xd4) != *(int *)(p + 4) || *(int *)(p + 0xc8) == -1)
+			r = (unsigned char *)gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) p)->f_ac.s32);
+			e = (unsigned char *)he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) p)->f_cc.s32);
+			if (r == 0 || e == 0 || *(int *)(e + 0xd4) != ((HE_ACTION_RECORD*) p)->serial || ((HE_ACTION_RECORD*) p)->f_c8.s32 == -1)
 				goto label_56148f;
-			query = (unsigned char *)gm_LookupEntityRecordById(*(int *)(p + 0xcc));
-			hand = (unsigned char *)cm_GetCommandResult(*(int *)(p + 0xc8));
+			query = (unsigned char *)gm_LookupEntityRecordById(((HE_ACTION_RECORD*) p)->f_cc.s32);
+			hand = (unsigned char *)cm_GetCommandResult(((HE_ACTION_RECORD*) p)->f_c8.s32);
 			if (hand != 0 && query != 0)
 				cm_RequestLinkEvidence(*(int *)hand, *(int *)(query + 4));
-			*(int *)(p + 0x70) = 8;
+			((HE_ACTION_RECORD*) p)->f_70 = 8;
 			gm_AddTime((p + 0x52), 0, 10, 0);
 			return;
 		}
@@ -190,19 +191,19 @@ void __cdecl he_RunSabotage(void *action)
 		{
 			unsigned char *r;
 
-			r = (unsigned char *)he_StartHandlungSearch(1, 1, *(int *)(p + 0xcc));
+			r = (unsigned char *)he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) p)->f_cc.s32);
 			if (r == 0) {
-				*(int *)(p + 0x70) = -1;
+				((HE_ACTION_RECORD*) p)->f_70 = -1;
 				return;
 			}
-			if (*(int *)(r + 0xd4) == *(int *)(p + 4)) {
+			if (*(int *)(r + 0xd4) == ((HE_ACTION_RECORD*) p)->serial) {
 				gm_AddTime((p + 0x52), 0, 6, 0);
 				return;
 			}
-			ch_StartMovement(*(int *)(p + 0xc4), *(int *)(p + 0x10), -1, 0, 1, g_6a6560);
+			ch_StartMovement(((HE_ACTION_RECORD*) p)->f_c4.s32, ((HE_ACTION_RECORD*) p)->f_10, -1, 0, 1, g_6a6560);
 			*(MSGCOLOR *)(p + 0x52) = *(MSGCOLOR *)&gm_GameTime;
 			gm_AddTime((p + 0x52), 0, 4, 0);
-			*(int *)(p + 0x70) = 6;
+			((HE_ACTION_RECORD*) p)->f_70 = 6;
 			return;
 		}
 	case 4:
@@ -218,11 +219,11 @@ void __cdecl he_RunSabotage(void *action)
 			if (gm_CompareGameTime(q, &gm_GameTime) >= 0)
 				return;
 			p[0xc2] = 0;
-			r = (unsigned char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(p + 0xac));
+			r = (unsigned char *)gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) p)->f_ac.s32);
 			if (r == 0 || *(unsigned short *)(r + 0x27) == 0xffff)
 				goto label_56148f;
 			recA = (ENTITY_SLOT*) &((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(r + 0x27)];
-			recB = (ENTITY_SLOT*) &((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(p + 8)];
+			recB = (ENTITY_SLOT*) &((ENTITY_RECORD*)ADDR_7F4CA0)[((HE_ACTION_RECORD*) p)->house];
 			dist = gm_CalcSkillDuelScore(recB, recA, 2);
 			if (!(gm_RandomFloat01() + dist >= 1.0f))
 				goto label_561a7a;
@@ -237,7 +238,7 @@ void __cdecl he_RunSabotage(void *action)
 					he_MessageBoxQuickjump(recA->entity_id.s32, -1, text, 0, 0x5f0, *(int *)(r + 1), -1, 0, g_6a654c);
 				}
 				gm_TryRecordCrime(0x18, 1,
-					*(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(p + 8)] + 4),
+					*(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[((HE_ACTION_RECORD*) p)->house] + 4),
 					*(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(r + 0x27)] + 4),
 					*(int *)(r + 1));
 			}
@@ -251,14 +252,14 @@ void __cdecl he_RunSabotage(void *action)
 				}
 				v22 = v22 + 0x87 * 4;
 			} while ((int)v22 < (int)ADDR_85A0A4);
-			*(int *)(p + 0x70) = *(int *)(p + 0x70) + 1;
+			((HE_ACTION_RECORD*) p)->f_70 = ((HE_ACTION_RECORD*) p)->f_70 + 1;
 			*(MSGCOLOR *)q = *(MSGCOLOR *)&gm_GameTime;
 			gm_AddTime(q, 0, 10, 0);
 			return;
 			}
 		label_561a7a:
 			recA = (ENTITY_SLOT*) &((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(r + 0x27)];
-			recB = (ENTITY_SLOT*) &((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(p + 8)];
+			recB = (ENTITY_SLOT*) &((ENTITY_RECORD*)ADDR_7F4CA0)[((HE_ACTION_RECORD*) p)->house];
 			if (gm_HasActiveSpecialObject(recA, 0x2c0)) {
 				gm_ModifyHealth(recB->entity_id.s32, -1);
 				if (recB->entity_state.u8 == 6 || recB->entity_state.u8 == 7) {
@@ -270,7 +271,7 @@ void __cdecl he_RunSabotage(void *action)
 					he_PostEntityMessage(recA->entity_id.s32, -1, text, 0, 0x5fb, g_6a6538);
 				}
 			label_561b4d:
-				*(int *)(p + 0x70) = *(int *)(p + 0x70) + 1;
+				((HE_ACTION_RECORD*) p)->f_70 = ((HE_ACTION_RECORD*) p)->f_70 + 1;
 				return;
 			}
 			io_FormatTextBuffer(text, 0x1738, *(unsigned short *)(r + 0x27), r);
@@ -279,13 +280,13 @@ void __cdecl he_RunSabotage(void *action)
 				io_FormatTextBuffer(text, 0x1739, r);
 				he_MessageBoxQuickjump(recA->entity_id.s32, -1, text, 0, 0x5f0, *(int *)(r + 1), -1, 0, 0);
 				gm_TryRecordCrime(0x18, 1,
-					*(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(p + 8)] + 4),
+					*(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[((HE_ACTION_RECORD*) p)->house] + 4),
 					*(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(r + 0x27)] + 4),
 					*(int *)(r + 1));
-				*(int *)(p + 0x70) = -1;
+				((HE_ACTION_RECORD*) p)->f_70 = -1;
 				return;
 			}
-			*(int *)(p + 0x70) = -1;
+			((HE_ACTION_RECORD*) p)->f_70 = -1;
 			return;
 		}
 	case 5:
@@ -314,9 +315,9 @@ void __cdecl he_RunSabotage(void *action)
 			pos[6] = 38.0f;
 			*(int *)(pos + 7) = 0;
 			v24 = 1.0f;
-			r = (unsigned char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(p + 0xac));
+			r = (unsigned char *)gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) p)->f_ac.s32);
 			if (r == 0) {
-				*(int *)(p + 0x70) = -1;
+				((HE_ACTION_RECORD*) p)->f_70 = -1;
 				return;
 			}
 			if (p[0xc2] == 0 && d3_CurrentContextIndex == 0) {
@@ -332,12 +333,12 @@ void __cdecl he_RunSabotage(void *action)
 			if (p[0xc2] == 0) {
 				query = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*r];
 				msg[4] = 0x4f;
-				*(int *)(msg + 8) = *(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(p + 8)] + 4);
-				*(int *)(msg + 0xc) = -1;
-				*(int *)(msg + 0x28) = gm_GameTime;
-				*(int *)(msg + 0x2c) = gm_GameTimeHour;
-				*(int *)(msg + 0x30) = gm_GameTimeSliceDword;
-				*(unsigned short *)(msg + 0x34) = gm_GameTimeTailWord;
+				((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[((HE_ACTION_RECORD*) p)->house] + 4);
+				((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+				((HE_MESSAGE_HEADER*) msg)->f_28 = gm_GameTime;
+				((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTimeHour;
+				((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
+				((HE_MESSAGE_HEADER*) msg)->f_34.u16 = gm_GameTimeTailWord;
 				msg[0x36] = 2;
 				*(int *)(msg + 0x58) = *(int *)(r + 1);
 				msg[0xb0] = 0;
@@ -379,9 +380,9 @@ void __cdecl he_RunSabotage(void *action)
 		{
 			unsigned char *r;
 
-			r = (unsigned char *)gm_LookupEntityRecordById(*(int *)(p + 0xc4));
+			r = (unsigned char *)gm_LookupEntityRecordById(((HE_ACTION_RECORD*) p)->f_c4.s32);
 			if (r == 0) {
-				*(int *)(p + 0x70) = -1;
+				((HE_ACTION_RECORD*) p)->f_70 = -1;
 				return;
 			}
 			if (*(int *)(*(int *)(r + 0x184) + 0x128) != 0) {
@@ -389,20 +390,20 @@ void __cdecl he_RunSabotage(void *action)
 				gm_AddTime((p + 0x52), 0, 4, 0);
 				goto label_56211d;
 			}
-			*(int *)(p + 0x70) = -1;
+			((HE_ACTION_RECORD*) p)->f_70 = -1;
 			return;
 		}
 	case -2:
 	case -1:
-		if (*(int *)(p + 0xc4) != -1)
-			cm_RequestKillSpieler(*(int *)(p + 0xc4), 1);
+		if (((HE_ACTION_RECORD*) p)->f_c4.s32 != -1)
+			cm_RequestKillSpieler(((HE_ACTION_RECORD*) p)->f_c4.s32, 1);
 		he_FreeAction(p);
 		return;
 	default:
 		return;
 	}
 label_56211d:
-	*(int *)(p + 0x70) = 6;
+	((HE_ACTION_RECORD*) p)->f_70 = 6;
 	return;
 }
 unsigned char _dpad_6f2578[517488];

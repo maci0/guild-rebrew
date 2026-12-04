@@ -59,7 +59,7 @@ char* __cdecl gm_SelectAvailableResidence(int unused, int nearEntity)
 					best = e;
 				} else {
 					if ((float) e->f_65.u8 / (float) (n & 0xffff)
-					    < (float) *(unsigned char*) (best + 0x65) / (float) (best_n & 0xffff)) {
+					    < (float) ((BUILDING_RECORD*) best)->f_65.u8 / (float) (best_n & 0xffff)) {
 						best = e;
 					}
 				}

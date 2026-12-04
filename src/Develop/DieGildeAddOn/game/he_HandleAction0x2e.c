@@ -3,6 +3,7 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
 int __cdecl cm_GetCommandStatus(int);
@@ -20,22 +21,22 @@ void __cdecl he_HandleAction0x2e(char* u)
 	ENTITY_SLOT* a;
 	ENTITY_SLOT* b;
 
-	if (*(int*) (u + 0x70) != -1 && *(int*) (u + 0x70) != -2) {
+	if (((HE_ACTION_RECORD*) u)->f_70 != -1 && ((HE_ACTION_RECORD*) u)->f_70 != -2) {
 		if (u[0x78] & 4) {
 			return;
 		}
-		if (*(int*) (u + 0x84) != -1 && cm_GetCommandStatus(*(int*) (u + 0x84)) == 0) {
+		if (((HE_ACTION_RECORD*) u)->f_84 != -1 && cm_GetCommandStatus(((HE_ACTION_RECORD*) u)->f_84) == 0) {
 			return;
 		}
-		*(int*) (u + 0x84) = -1;
-		a = gm_LookupEntityRecordById(*(int*) (u + 0xac));
-		b = gm_LookupEntityRecordById(*(int*) (u + 0xb0));
+		((HE_ACTION_RECORD*) u)->f_84 = -1;
+		a = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
+		b = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_b0);
 		if (b == 0 || a == 0) {
 			*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
-			*(int*) (u + 0x84) = cm_SendSetHE(-1, u);
+			((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
 			return;
 		}
-		if (*(int*) (u + 0x70) != 0) {
+		if (((HE_ACTION_RECORD*) u)->f_70 != 0) {
 			return;
 		}
 		if (u[0x78] & 2) {
@@ -44,7 +45,7 @@ void __cdecl he_HandleAction0x2e(char* u)
 		}
 		*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
-		*(int*) (u + 0x84) = cm_SendSetHE(-1, u);
+		((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
 	} else {
 		he_FreeAction(u);
 	}

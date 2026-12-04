@@ -1,5 +1,6 @@
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include <string.h>
+#include "Develop/Units/d2.v1/d2_surface_record.h"
 extern char str_gfx_gfx_CreateSurface_s[24];
 
 extern int g_14ce86c;
@@ -53,20 +54,20 @@ int __cdecl d2_CreateSurface(int* src, int flags)
 	format = tex[10];
 	if (flags & 1) {
 		format = g_14ce86c;
-		*(char*) &tex[5] = 0;
+		((D2_SURFACE_RECORD*) tex)->f_14 = 0;
 	} else {
-		if (*(char*) &tex[5] == 0x10) {
+		if (((D2_SURFACE_RECORD*) tex)->f_14 == 0x10) {
 			format = 0x17;
-		} else if (*(char*) &tex[5] == 0x18 || *(char*) &tex[5] == 0x20) {
+		} else if (((D2_SURFACE_RECORD*) tex)->f_14 == 0x18 || ((D2_SURFACE_RECORD*) tex)->f_14 == 0x20) {
 			format = 0x15;
-			*(char*) &tex[5] = 0x20;
+			((D2_SURFACE_RECORD*) tex)->f_14 = 0x20;
 		}
 	}
-	if (*(char*) &tex[5] == 0) {
+	if (((D2_SURFACE_RECORD*) tex)->f_14 == 0) {
 		if (format != 0x17 && format != 0x19) {
-			*(char*) &tex[5] = 0x20;
+			((D2_SURFACE_RECORD*) tex)->f_14 = 0x20;
 		} else {
-			*(char*) &tex[5] = 0x10;
+			((D2_SURFACE_RECORD*) tex)->f_14 = 0x10;
 		}
 	}
 	width = tex[1];
@@ -112,9 +113,9 @@ int __cdecl d2_CreateSurface(int* src, int flags)
 			tex[2] = desc.height;
 			tex[1] = desc.width;
 			if (desc.format == 0x16) {
-				*(char*) &tex[5] = 0x20;
+				((D2_SURFACE_RECORD*) tex)->f_14 = 0x20;
 			} else if (desc.format == 0x17) {
-				*(char*) &tex[5] = 0x10;
+				((D2_SURFACE_RECORD*) tex)->f_14 = 0x10;
 			}
 			tex[7] = 0;
 			tex[0x14] = 0;

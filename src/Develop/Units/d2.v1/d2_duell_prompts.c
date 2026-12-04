@@ -83,7 +83,7 @@ void __cdecl d2_PromptDuellChoiceDialog(char* state, int* event)
 
 	x = gm_LookupEntityRecordById(event[13]);
 	y = gm_LookupEntityRecordById(event[14]);
-	if (*(int*) (x + 4) == ((int*)cut_ActivePlayerEntity)[1])
+	if (((ENTITY_SLOT*) x)->entity_id.s32 == ((int*)cut_ActivePlayerEntity)[1])
 		who = y;
 	else
 		who = x;

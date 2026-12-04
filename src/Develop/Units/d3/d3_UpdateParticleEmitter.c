@@ -17,7 +17,7 @@ unsigned char __cdecl d3_UpdateParticleEmitter(D3_PARTICLE_EMITTER* obj, int now
 	float fv; unsigned char flags;
 
 	i = 0;
-	rec = obj->f_28.p;
+	rec = obj->f_28;
 	if (obj->f_d8 <= 0) {
 		return 1;
 	}

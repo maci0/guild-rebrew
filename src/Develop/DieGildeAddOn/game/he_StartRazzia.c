@@ -1,4 +1,5 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
 // SIZE 0xf8
@@ -29,13 +30,13 @@ int __cdecl cm_SendSetHE(int, char*);
 void __cdecl he_StartRazzia(char* o)
 {
 	if (o[0x78] & 2) {
-		if (gm_StartFilteredEntitySearch(1, 1, *(int*) (o + 0xac)) == 0) {
+		if (gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) o)->f_ac.s32) == 0) {
 			*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (o + 0x52), 0, 0, 1);
-			*(int*) (o + 0x84) = cm_SendSetHE(-1, o);
+			((HE_ACTION_RECORD*) o)->f_84 = cm_SendSetHE(-1, o);
 		}
 		*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (o + 0x52), 0, 0, 1);
-		*(int*) (o + 0x84) = cm_SendSetHE(0, o);
+		((HE_ACTION_RECORD*) o)->f_84 = cm_SendSetHE(0, o);
 	}
 }

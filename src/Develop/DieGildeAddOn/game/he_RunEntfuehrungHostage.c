@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern int g_14b5280;
 extern int cm_PacketDeltaBase;
 extern float flt_665ecc;
@@ -42,18 +43,18 @@ void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
 		char text[0x200];
 	} b;
 
-	if (*(int*) (eventTrack + 0x70) < -2) {
+	if (((HE_ACTION_RECORD*) eventTrack)->f_70 < -2) {
 		return;
 	}
-	if (*(int*) (eventTrack + 0x70) >= 0) {
-		if (*(int*) (eventTrack + 0x70) != 0) {
+	if (((HE_ACTION_RECORD*) eventTrack)->f_70 >= 0) {
+		if (((HE_ACTION_RECORD*) eventTrack)->f_70 != 0) {
 			return;
 		}
 
-		e = gm_LookupEntityRecordById(*(int*) (eventTrack + 0xac));
-		rec = gm_StartFilteredEntitySearch(1, 1, *(int*) (eventTrack + 0xb0));
+		e = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) eventTrack)->f_ac.s32);
+		rec = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) eventTrack)->f_b0);
 		if (rec == 0 || e == 0) {
-			*(int*) (eventTrack + 0x70) = -1;
+			((HE_ACTION_RECORD*) eventTrack)->f_70 = -1;
 			return;
 		}
 		p = (ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[rec->slot_index.u16];
@@ -63,7 +64,7 @@ void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
 		if (e->f_1b1.u8 <= 0) {
 			int idx;
 			idx = -1;
-			if ((*(unsigned char*) (eventTrack + 0x78) & 2) != 0) {
+			if ((((HE_ACTION_RECORD*) eventTrack)->flags.u8 & 2) != 0) {
 				io_FormatTextBuffer(b.text, (char*) 0x19da);
 				he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, b.text, 0, 0x5fb, 0);
 				if (e->f_184.s32 != 0) {
@@ -83,7 +84,7 @@ void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
 		}
 
 		pl = gm_FindBuildingOwner((int) rec);
-		if ((*(unsigned char*) (eventTrack + 0x78) & 2) == 0) {
+		if ((((HE_ACTION_RECORD*) eventTrack)->flags.u8 & 2) == 0) {
 			return;
 		}
 		he_RegisterApEvent(p->entity_index.u16, (char*) g_14b5280, -2, 0);
@@ -114,10 +115,10 @@ void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
 		*(int*) (b.msg + 0x58) = eid;
 		*(int*) (b.msg + 0x60) = award;
 		*(int*) (b.msg + 0x5c) = ((ENTITY_RECORD*) gm_EntitySlotTable)[
-		                                  *(unsigned short*) (eventTrack + 8)].entity_id;
+		                                  ((HE_ACTION_RECORD*) eventTrack)->house].entity_id;
 		cm_SendCopyEntityData((int) b.msg);
 	} else {
-		e = gm_LookupEntityRecordById(*(int*) (eventTrack + 0xac));
+		e = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) eventTrack)->f_ac.s32);
 		if (e != 0) {
 			e->f_1b1.c = 0;
 		}

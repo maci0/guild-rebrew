@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern unsigned short* cut_ActivePlayerEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
@@ -22,7 +23,7 @@ void __cdecl cut_FinishPotThrow(char* e)
 		if (q != 0) {
 			int v = -1;
 
-			cm_BeginPacketFieldDelta(q, *(int*) (q + 2));
+			cm_BeginPacketFieldDelta(q, ((OBJECT_INSTANCE*) q)->entity_id.s32);
 			cm_AppendPacketFieldValue(4, 1, q - cm_PacketDeltaBase + 0x20, &v);
 			cm_RequestChangeAttribute();
 		}

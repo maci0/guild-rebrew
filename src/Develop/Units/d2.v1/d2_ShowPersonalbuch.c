@@ -1,5 +1,7 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/Units/d2.v1/d2_book_record.h"
 extern char str_8A[4];
 extern char str_s_i[6];
 extern char str_pay_worker[11];
@@ -112,7 +114,7 @@ typedef struct {
 	char txt164c[0x400];
 } FRAME;
 
-int __cdecl d2_OpenJournalBook(int, int, int, int, int, int, int);
+D2_BOOK_RECORD* __cdecl d2_OpenJournalBook(int, int, int, int, int, int, int);
 void __cdecl d2_UpdatePagedPanel(int);
 int __cdecl d2_DispatchTutorialInput(int, int, int, int);
 int __cdecl gm_FormatEntityTitleAndName(int, int, int, void*);
@@ -237,7 +239,7 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 	if (r == 0) {
 		strcpy(f.txt204, *(char**) 0x14abc28);
 	} else {
-		gm_FormatEntityTitleAndName(*(unsigned short*) r, 1, 1, f.txt204);
+		gm_FormatEntityTitleAndName(((ENTITY_SLOT*) r)->entity_index.u16, 1, 1, f.txt204);
 	}
 	d2_SetForm(*(int*) (book + 0x228), 3);
 	f.v50 = d2_GetWindowListItem(*(int*) (book + 0x228), 3, 2);

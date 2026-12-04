@@ -1,4 +1,5 @@
 #include "Develop/Units/vfs/vfs.h"
+#include "Develop/Units/d3/d3sm_map_record.h"
 #ifndef REBREW_SERVER
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 #endif
@@ -129,7 +130,7 @@ void __cdecl ch_UpdateAttachedModelPosition(char* obj, unsigned char force)
 	rotation[1] += angle;
 	d3_SetObjectRotation(attachment, rotation);
 	if (d3sm_3D2SuperMap(map, (float*) (attachment + 0x4c), &col, &row, &height)) {
-		cell = *(int*) (*(char**) (map + 0x24) + (*(int*) (map + 0x20) * row + col) * 0x1c);
+		cell = *(int*) (((D3SM_MAP_RECORD*) map)->f_24.p + (((D3SM_MAP_RECORD*) map)->f_20 * row + col) * 0x1c);
 		if ((cell == 0 || cell == 13) && *(char**) (*(char**) (obj + 0x88) + 0xac) == 0) {
 			goto cache_position;
 		}

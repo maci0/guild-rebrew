@@ -1,4 +1,6 @@
 #include "game_data.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct {
 	short id;
 	char pad2[0x16a];
@@ -76,23 +78,23 @@ unsigned int __cdecl gm_RebuildLoadedReferences(void)
 		while (v9 < g_773d8c) {
 		obj = (char*) (int) lpObjekteINST + v9 * 0x43;
 		if (*(char*) ((int) &((OBJECT_PROTOTYPE *)lpObjektePROT)[
-		               (unsigned int) *(unsigned short*) obj]) == 0x1d)
+		               (unsigned int) ((OBJECT_INSTANCE*) obj)->type.u16]) == 0x1d)
 			*(unsigned int*) (obj + 0x24) = 0;
-		v5 = *(int*) (obj + 6);
+		v5 = ((OBJECT_INSTANCE*) obj)->f_6.s32;
 		if (v5 != -1 && gm_ResolveEntityById(&v8, &v7, &v6, v5)) {
 			if (v8) {
-				v5 = *(int*) (v8 + 0x5d);
+				v5 = ((BUILDING_RECORD*) v8)->f_5d.s32;
 				if (!v5) {
-					*(int*) (v8 + 0x5d) = (int) obj;
+					((BUILDING_RECORD*) v8)->f_5d.s32 = (int) obj;
 				} else {
 					while (*(int*) (v5 + 0x3f))
 						v5 = *(int*) (v5 + 0x3f);
 					*(int*) (v5 + 0x3f) = (int) obj;
 				}
 			} else if (v7) {
-				v5 = *(int*) (v7 + 0x14);
+				v5 = ((OBJECT_INSTANCE*) v7)->children;
 				if (!v5) {
-					*(int*) (v7 + 0x14) = (int) obj;
+					((OBJECT_INSTANCE*) v7)->children = (int) obj;
 				} else {
 					while (*(int*) (v5 + 0x3f))
 						v5 = *(int*) (v5 + 0x3f);

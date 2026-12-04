@@ -3,6 +3,8 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 extern float g_696550[];
 extern float g_696540[];
@@ -31,38 +33,38 @@ void __cdecl he_RunAhmRefineRecipe(char* u)
 
 	k = gm_GetSeason(&gm_GameTime);
 	s = 0;
-	h = gm_LookupEntityRecordById(*(int*) (u + 0xac));
-	if (h == 0 || ahm_CheckFlag(h) == 0 || (s = ahm_FindRecipeSlot(h, *(int*) (u + 0xb0))) == 0) {
-		*(int*) (u + 0x70) = -2;
+	h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
+	if (h == 0 || ahm_CheckFlag(h) == 0 || (s = ahm_FindRecipeSlot(h, ((HE_ACTION_RECORD*) u)->f_b0)) == 0) {
+		((HE_ACTION_RECORD*) u)->f_70 = -2;
 	}
-	if (*(int*) (u + 0x70) != -2) {
+	if (((HE_ACTION_RECORD*) u)->f_70 != -2) {
 		t = (unsigned short) gm_GameTime.b;
 		if (!(t >= g_696550[k]) && !(t < g_696540[k])) {
-			if (ahm_HasActiveLabFeature(*(char**) (h + 0x16c), 0x24b) != 0) {
+			if (ahm_HasActiveLabFeature(((ENTITY_SLOT*) h)->home_building.p, 0x24b) != 0) {
 				*(pos14_7f4c00*) (u + 0xc0) = gm_GameTime;
 				gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 0xf, 0);
 				return;
 			}
-			if (*(int*) (u + 0x70) == 1) {
-				q = gm_QueryEntities(*(int*) (*(char**) (h + 0x16c) + 0x5d), 2, 6, 0, 0x24b);
-				o = gm_LookupEntityRecordById(*(int*) (u + 0xc));
+			if (((HE_ACTION_RECORD*) u)->f_70 == 1) {
+				q = gm_QueryEntities(*(int*) (((ENTITY_SLOT*) h)->home_building.p + 0x5d), 2, 6, 0, 0x24b);
+				o = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->owner);
 				if (o != 0) {
-					he_NotifyDomizil03(o, h, q, *(int*) (u + 0xb0));
+					he_NotifyDomizil03(o, h, q, ((HE_ACTION_RECORD*) u)->f_b0);
 				}
-				ahm_RequestSetMatchingSlotValue(h, *(int*) (u + 0xb0), *(float*) (u + 0xb4) + *(float*) (s + 4));
-				he_AssignActionSlot(0, 0, *(unsigned short*) h, 0);
+				ahm_RequestSetMatchingSlotValue(h, ((HE_ACTION_RECORD*) u)->f_b0, ((HE_ACTION_RECORD*) u)->f_b4.f32 + *(float*) (s + 4));
+				he_AssignActionSlot(0, 0, ((ENTITY_SLOT*) h)->entity_index.u16, 0);
 				he_FreeAction(u);
 				return;
 			}
-			if (*(int*) (u + 0x70) != 0) {
+			if (((HE_ACTION_RECORD*) u)->f_70 != 0) {
 				return;
 			}
-			*(int*) (u + 0xb8) -= gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0xc0), &gm_GameTime);
+			((HE_ACTION_RECORD*) u)->f_b8 -= gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0xc0), &gm_GameTime);
 			*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 			*(pos14_7f4c00*) (u + 0xc0) = gm_GameTime;
-			if (*(int*) (u + 0xb8) <= 0) {
-				*(int*) (u + 0x70) = 1;
+			if (((HE_ACTION_RECORD*) u)->f_b8 <= 0) {
+				((HE_ACTION_RECORD*) u)->f_70 = 1;
 			}
 			return;
 		}

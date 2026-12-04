@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/script_flags.h"
 char* __cdecl evt_FindDefinition(char* c, const char* name);
 void __cdecl evt_EnterFunction(char* c, char* d);
 void __cdecl evt_RunGfxScript(char* c);
@@ -20,10 +21,10 @@ int __cdecl evt_RequestScriptExit(char* c)
 	flags = *(unsigned int*) (c + 0x124);
 	*(int*) (c + 0xc5c) = 0;
 	*(int*) (c + 0xc60) = 0;
-	if ((flags & 2) == 0) {
+	if ((flags & evt_SCRIPT_EXIT_REQUESTED) == 0) {
 		d = evt_FindDefinition(c, "exit");
 		if (d != 0) {
-			*(unsigned int*) (c + 0x124) = flags | 3;
+			*(unsigned int*) (c + 0x124) = flags | evt_SCRIPT_RUNNING_EXIT_REQUESTED;
 			evt_EnterFunction(c, d);
 			*(int*) (c + 0xc84) = 2;
 			evt_RunGfxScript(c);
@@ -32,7 +33,7 @@ int __cdecl evt_RequestScriptExit(char* c)
 	}
 	t = *(char**) (c + 0xc94);
 	*(int*) (c + 0x100) = 0;
-	*(int*) (c + 0x124) = 0;
+	*(int*) (c + 0x124) = evt_SCRIPT_NO_FLAGS;
 	if (t != 0) {
 		*(int*) (t + 0x28) = -1;
 	}

@@ -27,8 +27,8 @@ void __cdecl he_RunMeisterpruefungNoticePrompt(char* u)
 {
 	HE_ACTION_RECORD* o;
 
-	if (*(int*) (u + 0x70) != -1 && *(int*) (u + 0x70) != -2) {
-		switch (*(int*) (u + 0x70)) {
+	if (((HE_ACTION_RECORD*) u)->f_70 != -1 && ((HE_ACTION_RECORD*) u)->f_70 != -2) {
+		switch (((HE_ACTION_RECORD*) u)->f_70) {
 		case 0:
 			if (*(char**) (u + 0x74) == 0) {
 				d2_CreateActionPopupSlot(u, 0, 0, g_6a5a10, 0x5ec);
@@ -40,8 +40,8 @@ void __cdecl he_RunMeisterpruefungNoticePrompt(char* u)
 			d2_CenterDialogWindows(*(int*) (*(char**) (u + 0x74) + 8));
 			d2_SetForm(*(int*) (*(char**) (u + 0x74) + 8), 0);
 			io_AppendText((char*) ((int) str_dollar_C));
-			io_AppendText((char*) (0x10b9), &gm_CityDisplayNames[gm_ActiveTownIndex], *(unsigned short*) (u + 8));
-			*(int*) (u + 0x70) = 1;
+			io_AppendText((char*) (0x10b9), &gm_CityDisplayNames[gm_ActiveTownIndex], ((HE_ACTION_RECORD*) u)->house);
+			((HE_ACTION_RECORD*) u)->f_70 = 1;
 			break;
 		case 1:
 			if (gm_CompareGameTime(&gm_GameTime, u + 0x52) > 0) {
@@ -50,14 +50,14 @@ void __cdecl he_RunMeisterpruefungNoticePrompt(char* u)
 				return;
 			}
 			if (*(char**) (u + 0x74) == 0) {
-				*(int*) (u + 0x70) = 0;
+				((HE_ACTION_RECORD*) u)->f_70 = 0;
 				return;
 			}
 			if (g_100f884 != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
 				return;
 			}
 			if (d2_DialogButtonAction == MEISTER_DLG_ACCEPT_ACTION) {
-				o = he_StartHandlungSearch(2, 2, *(unsigned short*) (u + 8), 1, *(int*) (u + 0xb0));
+				o = he_StartHandlungSearch(2, 2, ((HE_ACTION_RECORD*) u)->house, 1, ((HE_ACTION_RECORD*) u)->f_b0);
 				o->f_b0 = 1;
 				d2_CloseActionPopup(u);
 				he_FreeAction(u);

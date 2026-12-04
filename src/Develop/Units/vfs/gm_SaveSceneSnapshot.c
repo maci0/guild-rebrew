@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 void __cdecl d3_SelectSceneContext(int, int);
 void __cdecl d3_SaveScene(int, int);
 
@@ -22,8 +23,8 @@ int __cdecl gm_SaveSceneSnapshot(int a)
 	d3_SaveScene(0, a);
 	for (i = 0; i < 0x100; i++) {
 		e = ((char*)lpGebaeudeINST) + i * 0xa9;
-		if (*e != 0 && *(char**) (e + 0x61) != 0) {
-			*(char**) (*(char**) (e + 0x61) + 0x204) = e;
+		if (*e != 0 && ((BUILDING_RECORD*) e)->f_61.p != 0) {
+			*(char**) (((BUILDING_RECORD*) e)->f_61.p + 0x204) = e;
 		}
 	}
 	d3_SelectSceneContext(save, 1);

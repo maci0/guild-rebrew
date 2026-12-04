@@ -1,6 +1,7 @@
 /* Float block used by the reward calculation. */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct Gfx {
 	float f[10];
 } Gfx;
@@ -55,10 +56,10 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 	int k;
 	int c;
 
-	switch (*(int*) (e + 0x70)) {
+	switch (((HE_ACTION_RECORD*) e)->f_70) {
 	case 0:
-		q = gm_LookupEntityRecordById(*(int*) (e + 0xb4));
-		p = gm_SearchTable67(*(int*) (e + 0xac));
+		q = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b4.s32);
+		p = gm_SearchTable67(((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (q == 0 || p == 0) {
 			he_FreeAction(e);
 			return;
@@ -67,16 +68,16 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 		if (type == 6 || type == 7) {
 			d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox_NULL", 0x5ec);
 			d2_SetForm(*(int*) (*(char**) (e + 0x74) + 8), 0);
-			io_AppendText((char*) (0x17e8), q->entity_index.u16, p, *(int*) (e + 0xb0));
-			*(int*) (e + 0x70) = *(int*) (e + 0x70) + 1;
+			io_AppendText((char*) (0x17e8), q->entity_index.u16, p, ((HE_ACTION_RECORD*) e)->f_b0);
+			((HE_ACTION_RECORD*) e)->f_70 = ((HE_ACTION_RECORD*) e)->f_70 + 1;
 			return;
 		}
 		if (gm_CompareGameTime((int*) (e + 0x52), (int) &gm_GameTime) >= 0) {
 			return;
 		}
 		f = 15.0f;
-		q = gm_LookupEntityRecordById(*(int*) (e + 0xb4));
-		p = gm_SearchTable67(*(int*) (e + 0xac));
+		q = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b4.s32);
+		p = gm_SearchTable67(((HE_ACTION_RECORD*) e)->f_ac.s32);
 		rec = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[p->type.u8];
 		n = gm_CalculateGebaeudeValue((unsigned char *) p, (char) p->f_5c.u8);
 		if ((((BUILDING_PROTOTYPE*)rec)->category) == 2) {
@@ -108,12 +109,12 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 				f = 1.6f;
 			}
 		}
-		if ((double)n * ((double)f * (dbl_1_5 - (double)gm_CalcEntityFavor(q->entity_index.u16, p->filter_25.u16, 1) * flt_0_01)) < (double) *(int*) (e + 0xb0)) {
+		if ((double)n * ((double)f * (dbl_1_5 - (double)gm_CalcEntityFavor(q->entity_index.u16, p->filter_25.u16, 1) * flt_0_01)) < (double) ((HE_ACTION_RECORD*) e)->f_b0) {
 			io_FormatTextBuffer(buf, 0x17e9, p->slot_index.u16, p);
 			he_MessageBoxQuickjump(q->entity_id.s32, -1, buf, 0, 0x5ec, p->entity_id.s32, -1, 0, 0);
 			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 2, 0x200);
 			cm_RequestTransferCurrencyNoKill(*(int*) (p->filter_25.u16 * 0x21c + gm_EntityIdField),
-				q->entity_id.s32, gm_ActiveTownIndex, *(int*) (e + 0xb0));
+				q->entity_id.s32, gm_ActiveTownIndex, ((HE_ACTION_RECORD*) e)->f_b0);
 			if (p->slot_index.s16 == p->filter_25.s16) {
 				cm_SendSetGebBesitzer(p->entity_id.s32, q->entity_id.s32, q->entity_id.s32);
 			} else {
@@ -137,14 +138,14 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 		if (d2_DialogButtonAction == -1) {
 			return;
 		}
-		q = gm_LookupEntityRecordById(*(int*) (e + 0xb4));
-		p = gm_SearchTable67(*(int*) (e + 0xac));
+		q = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b4.s32);
+		p = gm_SearchTable67(((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (d2_DialogButtonAction == OFFER_ACCEPT_ACTION) {
 			io_FormatTextBuffer(buf, 0x17e9, p->slot_index.u16, p);
 			he_MessageBoxQuickjump(q->entity_id.s32, -1, buf, 0, 0x5ec, p->entity_id.s32, -1, 0, 0);
 			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 2, 0x200);
 			cm_RequestTransferCurrencyNoKill(*(int*) (p->filter_25.u16 * 0x21c + gm_EntityIdField),
-				q->entity_id.s32, gm_ActiveTownIndex, *(int*) (e + 0xb0));
+				q->entity_id.s32, gm_ActiveTownIndex, ((HE_ACTION_RECORD*) e)->f_b0);
 			if (p->slot_index.s16 == p->filter_25.s16) {
 				cm_SendSetGebBesitzer(p->entity_id.s32, q->entity_id.s32, q->entity_id.s32);
 			} else {
@@ -164,7 +165,7 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 		break;
 	case -2:
 	case -1:
-		p = gm_SearchTable67(*(int*) (e + 0xac));
+		p = gm_SearchTable67(((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (p != 0) {
 			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 0, 0x200);
 		}

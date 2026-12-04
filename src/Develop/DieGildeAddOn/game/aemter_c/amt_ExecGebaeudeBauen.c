@@ -2,6 +2,8 @@
 #include <stdio.h>
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/he_message_0d.h"
 extern unsigned char* lpGebaeudePROT;
 extern int vfs_RootDir;
 
@@ -102,14 +104,14 @@ int __cdecl amt_ExecGebaeudeBauen(int a0, char* a1, char* a2)
 	*(pos14_7f4c00*) (event + 0x28) = gm_GameTime;
 	v6 = *(unsigned int*) (a0 + 4);
 
-	*(int*) (event + 0xc) = *(int*) (event + 8) = v6;
-	*(int*) (event + 0x58) = v6;
+	((HE_MESSAGE_HEADER*) event)->f_c.s32 = ((HE_MESSAGE_HEADER*) event)->f_8.s32 = v6;
+	((HE_MESSAGE_0D*) event)->f_58 = v6;
 
 	v4 = *(unsigned int*) (a1 + 4);
 	event[4] = 13;
 
 	event[0x36] = 2;
-	*(int*) (event + 0x5c) = v4; *(int*) (event + 0x60) = gm_CalcBuildingCost(a0, v4);
+	((HE_MESSAGE_0D*) event)->f_5c = v4; ((HE_MESSAGE_0D*) event)->f_60 = gm_CalcBuildingCost(a0, v4);
 	d3_GetObjectWorldPosition(event + 0x80, v3);
 	d3_ComputeObjectYawToTarget((float*) (event + 0x90), v3);
 	cm_SendCopyEntityData((int) event);

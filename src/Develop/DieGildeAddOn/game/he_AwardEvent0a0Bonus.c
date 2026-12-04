@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 int __cdecl gm_ResolveEntityById(char**, int, int, int);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_GetBuildingBonusTier(int);
@@ -26,11 +27,11 @@ void __cdecl he_AwardEvent0a0Bonus(char* action)
 	ENTITY_SLOT* ent;
 	char* p;
 
-	gm_ResolveEntityById(&handle, 0, 0, *(int*) (action + 0x10));
+	gm_ResolveEntityById(&handle, 0, 0, ((HE_ACTION_RECORD*) action)->f_10);
 	if (handle == 0) {
 		return;
 	}
-	ent = gm_LookupEntityRecordById(*(int*) (action + 0xc));
+	ent = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->owner);
 	if (ent == 0) {
 		return;
 	}
@@ -38,7 +39,7 @@ void __cdecl he_AwardEvent0a0Bonus(char* action)
 	if (kind == 3) {
 		int base;
 		int bonusMod;
-		level = *(int*) (action + 0xac);
+		level = ((HE_ACTION_RECORD*) action)->f_ac.s32;
 		base = 0;
 		bonusMod = 0;
 		if (level < 4) {
@@ -56,7 +57,7 @@ void __cdecl he_AwardEvent0a0Bonus(char* action)
 	else if (kind == 2) {
 		int base;
 		int bonusMod;
-		level = *(int*) (action + 0xac);
+		level = ((HE_ACTION_RECORD*) action)->f_ac.s32;
 		base = 0;
 		bonusMod = 0;
 		if (level < 4) {

@@ -4,6 +4,7 @@
 #include <string.h>
 
 // SIZE 0x108
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct list {
 	int handle;
 	char* e[0x40];
@@ -34,7 +35,7 @@ int __cdecl d3_CountBuildStageMeshes(char* action)
 	best = 0;
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
-	sprintf(buf, "he_%i", *(int*) (action + 4));
+	sprintf(buf, "he_%i", ((HE_ACTION_RECORD*) action)->serial);
 	l.handle = d3_FindSceneObject(0, 0x1c0, 0, buf);
 	l.count = 0;
 	d3_VisitSceneObjects(d3_ActiveScene, l.handle, 0x2c0, d3_CollectObjectCallback, &l);

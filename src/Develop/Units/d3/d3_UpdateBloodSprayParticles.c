@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_particle_emitter.h"
 typedef struct {
 	float px, py, pz;
 	char p0c[4];
@@ -39,20 +40,20 @@ char __cdecl d3_UpdateBloodSprayParticles(char* a0, int timeNow)
 	float v;
 	float f;
 
-	half = (*(unsigned int*) (a0 + 0x20) >> 1);
+	half = (((D3_PARTICLE_EMITTER*) a0)->f_20.u32 >> 1);
 	count = 0;
-	base = *(char**) (a0 + 0x28);
-	for (i = 0; i < *(int*) (a0 + 0xd8); i++) {
+	base = ((D3_PARTICLE_EMITTER*) a0)->f_28;
+	for (i = 0; i < ((D3_PARTICLE_EMITTER*) a0)->f_d8; i++) {
 		rec = (Rec*) base + i;
 		if (rec->fl & 1) {
-			t = (timeNow - ((Rec*) *(char**) (a0 + 0x28) + i)->t);
+			t = (timeNow - ((Rec*) ((D3_PARTICLE_EMITTER*) a0)->f_28 + i)->t);
 			v = (float) t * 0.001f;
-			((Rec*) *(char**) (a0 + 0x28) + i)->nx = ((Rec*) *(char**) (a0 + 0x28) + i)->vx + ((Rec*) *(char**) (a0 + 0x28) + i)->px;
-			((Rec*) *(char**) (a0 + 0x28) + i)->ny = ((Rec*) *(char**) (a0 + 0x28) + i)->vy + ((Rec*) *(char**) (a0 + 0x28) + i)->py;
-			((Rec*) *(char**) (a0 + 0x28) + i)->nz = ((Rec*) *(char**) (a0 + 0x28) + i)->vz + *(float*) (*(char**) (a0 + 0x28) + i * 0x54 + 8);
-			((Rec*) *(char**) (a0 + 0x28) + i)->w = g_662948 * v + ((Rec*) *(char**) (a0 + 0x28) + i)->w;
-			((Rec*) *(char**) (a0 + 0x28) + i)->py = ((Rec*) *(char**) (a0 + 0x28) + i)->py - v;
-			if (((Rec*) *(char**) (a0 + 0x28) + i)->ny < -10.0)
+			((Rec*) ((D3_PARTICLE_EMITTER*) a0)->f_28 + i)->nx = ((Rec*) ((D3_PARTICLE_EMITTER*) a0)->f_28 + i)->vx + ((Rec*) ((D3_PARTICLE_EMITTER*) a0)->f_28 + i)->px;
+			((Rec*) ((D3_PARTICLE_EMITTER*) a0)->f_28 + i)->ny = ((Rec*) ((D3_PARTICLE_EMITTER*) a0)->f_28 + i)->vy + ((Rec*) ((D3_PARTICLE_EMITTER*) a0)->f_28 + i)->py;
+			((Rec*) ((D3_PARTICLE_EMITTER*) a0)->f_28 + i)->nz = ((Rec*) ((D3_PARTICLE_EMITTER*) a0)->f_28 + i)->vz + *(float*) (((D3_PARTICLE_EMITTER*) a0)->f_28 + i * 0x54 + 8);
+			((Rec*) ((D3_PARTICLE_EMITTER*) a0)->f_28 + i)->w = g_662948 * v + ((Rec*) ((D3_PARTICLE_EMITTER*) a0)->f_28 + i)->w;
+			((Rec*) ((D3_PARTICLE_EMITTER*) a0)->f_28 + i)->py = ((Rec*) ((D3_PARTICLE_EMITTER*) a0)->f_28 + i)->py - v;
+			if (((Rec*) ((D3_PARTICLE_EMITTER*) a0)->f_28 + i)->ny < -10.0)
 				rec->fl &= 0xfe;
 			rec->vx = rec->nx;
 			rec->vy = rec->ny;
@@ -65,32 +66,32 @@ char __cdecl d3_UpdateBloodSprayParticles(char* a0, int timeNow)
 		if (!(rec->fl & 1))
 			count++;
 	}
-	if (!(*(int*) (a0 + 0x20) & 1) && count >= *(int*) (a0 + 0xd8))
+	if (!(((D3_PARTICLE_EMITTER*) a0)->f_20.s32 & 1) && count >= ((D3_PARTICLE_EMITTER*) a0)->f_d8)
 		return 0;
-	if ((*(int*) (a0 + 0x20) & 1) != 0 && count > half) {
-		rec = (Rec*) *(char**) (a0 + 0x28);
-		for (i = 0; i < *(int*) (a0 + 0xd8); i++, rec++) {
+	if ((((D3_PARTICLE_EMITTER*) a0)->f_20.s32 & 1) != 0 && count > half) {
+		rec = (Rec*) ((D3_PARTICLE_EMITTER*) a0)->f_28;
+		for (i = 0; i < ((D3_PARTICLE_EMITTER*) a0)->f_d8; i++, rec++) {
 			if (i >= half)
 				break;
 			if (!(rec->fl & 1)) {
 				rec->fl |= 1;
 				rec->nx = (float) rand() * 3.0518509447574615e-05f - g_6628cc;
-				rec->ny = (*(float*) (a0 + 4) + 1.0f) *
+				rec->ny = (((D3_PARTICLE_EMITTER*) a0)->f_4 + 1.0f) *
 				                            (float) rand() * 3.0518509447574615e-05f +
-				                        *(float*) (a0 + 0xc);
+				                        ((D3_PARTICLE_EMITTER*) a0)->f_c;
 				rec->nz = (float) rand() * 3.0518509447574615e-05f - g_6628cc;
-				rec->px = (float) rand() * *(float*) (a0 + 4) * 6.10370189e-05f -
-				                *(float*) (a0 + 4);
-				v = (rec->ny - 55.0f) * *(float*) (a0 + 8);
+				rec->px = (float) rand() * ((D3_PARTICLE_EMITTER*) a0)->f_4 * 6.10370189e-05f -
+				                ((D3_PARTICLE_EMITTER*) a0)->f_4;
+				v = (rec->ny - 55.0f) * ((D3_PARTICLE_EMITTER*) a0)->f_8;
 				rec->py = v - ((float) rand() * 3.05185108e-06f +
 				                           0.2f);
 				rec->pz = ((rec->ny - 55.0f) +
 				                          rec->py) *
-				                         *(float*) a0 +
+				                         ((D3_PARTICLE_EMITTER*) a0)->f_0 +
 				                     (float) rand() * g_662a40 +
 				                     0.4f;
 				rec->t = timeNow;
-				rec->w = *(float*) (a0 + 0xe4);
+				rec->w = ((D3_PARTICLE_EMITTER*) a0)->f_e4.f32;
 				rec->vx = rec->nx;
 				rec->vy = rec->ny;
 				rec->vz = rec->nz;
@@ -100,7 +101,7 @@ char __cdecl d3_UpdateBloodSprayParticles(char* a0, int timeNow)
 				rec->c4f = (int) f;
 			}
 		}
-		*(int*) (a0 + 0x20) &= ~1;
+		((D3_PARTICLE_EMITTER*) a0)->f_20.s32 &= ~1;
 	}
 	return 1;
 }

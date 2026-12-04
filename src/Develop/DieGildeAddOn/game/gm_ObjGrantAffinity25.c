@@ -2,6 +2,7 @@
 #include <string.h>
 
 // SIZE 0x50
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	int a;
 	int size;
@@ -61,10 +62,10 @@ int __cdecl gm_ObjGrantAffinity25(unsigned char* obj, int* arg)
 	}
 	if (result) {
 		k = (gm_HasActiveSpecialObject(obj, 0x2c5) != 0) + 1;
-		cm_RequestCopyEntityData(*(int*) (obj + 4), *(int*) (e + 4), k * 25, 1);
+		cm_RequestCopyEntityData(*(int*) (obj + 4), ((ENTITY_SLOT*) e)->entity_id.s32, k * 25, 1);
 		if (e[2] == 6 || e[2] == 7) {
 			io_FormatTextBuffer(text2, 0xfe9, *(unsigned short*) obj);
-			he_PostEntityMessage(*(int*) (e + 4), -1, text2, 0, 0x5ec, 0);
+			he_PostEntityMessage(((ENTITY_SLOT*) e)->entity_id.s32, -1, text2, 0, 0x5ec, 0);
 		}
 	}
 	return result;

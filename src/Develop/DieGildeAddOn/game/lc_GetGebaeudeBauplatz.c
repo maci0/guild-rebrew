@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/client_placement.h"
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern int g_633444;
 extern char s_6aa1b4[];
 
@@ -28,7 +29,7 @@ int __cdecl lc_GetGebaeudeBauplatz(LC_GEBAEUDE_BAUPLATZ* out, unsigned char* obj
 	char buf[0x100];
 	int old;
 
-	if (*(char**) (obj + 0x61) == 0) {
+	if (((BUILDING_RECORD*) obj)->f_61.p == 0) {
 		return 0;
 	}
 	old = lc_SavedRender;
@@ -38,7 +39,7 @@ int __cdecl lc_GetGebaeudeBauplatz(LC_GEBAEUDE_BAUPLATZ* out, unsigned char* obj
 		lc_RenderState(old, 1);
 		return 0;
 	}
-	lc_ScenePoint(*(char**) (obj + 0x61), (float*) (*(char**) (obj + 0x61) + 0x4c), out->position);
+	lc_ScenePoint(((BUILDING_RECORD*) obj)->f_61.p, (float*) (((BUILDING_RECORD*) obj)->f_61.p + 0x4c), out->position);
 	sprintf(buf, s_6aa1b4, out->position[0], out->position[1], out->position[2]);
 	out->node = 0;
 	lc_WalkScene((char*) d3_ActiveScene, 0, 0x180, lc_MatchGebaeudeBauplatzNode, out);

@@ -6,6 +6,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct {
 	char name[0x2f4];
 } Dyn;
@@ -91,12 +92,12 @@ int __cdecl gm_SabotageHandlungShipment(int *msg)
 	if (b != 0 && a != 0) {
 		if (*b == 0x47) {
 			io_FormatTextBuffer(buf, *(unsigned short *) (msg + 1) + 0x12e7,
-			             ((Dyn *) gm_TownTable)[*(int *) (b + 0x65)].name,
+			             ((Dyn *) gm_TownTable)[((BUILDING_RECORD*) b)->f_65.s32].name,
 			             ((Dyn *) gm_TownTable)[0].name, total);
 		} else {
 			io_FormatTextBuffer(buf, *(unsigned short *) (msg + 1) + 0x12e7,
 			             ((Dyn *) gm_TownTable)[0].name,
-			             ((Dyn *) gm_TownTable)[*(int *) (a + 0x65)].name, total);
+			             ((Dyn *) gm_TownTable)[((BUILDING_RECORD*) a)->f_65.s32].name, total);
 		}
 		he_PostEntityMessage(victim->entity_id.s32, victim->entity_id.s32, buf, strlen(buf) > 0x100, 0x5ef, 0);
 	}

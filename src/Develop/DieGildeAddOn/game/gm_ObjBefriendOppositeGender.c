@@ -5,6 +5,7 @@
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -47,15 +48,15 @@ int __cdecl gm_ObjBefriendOppositeGender(char* ent, int* arg)
 		}
 		ok = 1;
 	}
-	cm_RequestCopyEntityData(*(int*) (ent + 4), *(int*) (obj + 4), 0x19, ok);
+	cm_RequestCopyEntityData(*(int*) (ent + 4), ((ENTITY_SLOT*) obj)->entity_id.s32, 0x19, ok);
 	if (obj[2] == 6 || obj[2] == 7) {
 		io_FormatTextBuffer(text, 0xffa, *(unsigned short*) ent);
-		he_PostEntityMessage(*(int*) (obj + 4), -1, text, 0, 0x5ec, 0);
+		he_PostEntityMessage(((ENTITY_SLOT*) obj)->entity_id.s32, -1, text, 0, 0x5ec, 0);
 	}
 	if (ent[2] == 6) {
 		rec = gm_LookupSpecialObjectRecord(**(unsigned short**) arg, &tmp);
 		arg[4] = ok;
-		io_FormatTextBuffer(text, 0xfe8, *(unsigned short*) (rec + 0x18) + 1, *(unsigned short*) obj);
+		io_FormatTextBuffer(text, 0xfe8, *(unsigned short*) (rec + 0x18) + 1, ((ENTITY_SLOT*) obj)->entity_index.u16);
 		d2_ShowUseObjDialog(text);
 	}
 end:

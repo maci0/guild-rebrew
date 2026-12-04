@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char str_Effekte_befoerdern_esc[23];
 extern int d3_CurrentContextIndex;
 extern char str_empty[];
@@ -41,8 +42,8 @@ void __cdecl he_RunBefoerdern(char* action)
 	int v30;
 
 	o = action;
-	if (*(int*) (o + 0x84) != -1) {
-		if (!cm_GetCommandStatus(*(int*) (o + 0x84))) {
+	if (((HE_ACTION_RECORD*) o)->f_84 != -1) {
+		if (!cm_GetCommandStatus(((HE_ACTION_RECORD*) o)->f_84)) {
 			return;
 		}
 	}
@@ -58,23 +59,23 @@ void __cdecl he_RunBefoerdern(char* action)
 		}
 	}
 
-	switch (*(int*) (o + 0x70)) {
+	switch (((HE_ACTION_RECORD*) o)->f_70) {
 	case 0:
 		if ((unsigned char) o[0x78] & 2) {
-			*(int*) (o + 0xb0) = gm_ApplyPromotionRoleChange((char *) ent);
+			((HE_ACTION_RECORD*) o)->f_b0 = gm_ApplyPromotionRoleChange((char *) ent);
 		}
-		*(int*) (o + 0x70) = *(int*) (o + 0x70) + 1;
+		((HE_ACTION_RECORD*) o)->f_70 = ((HE_ACTION_RECORD*) o)->f_70 + 1;
 		return;
 	case 1:
 		if ((unsigned char) o[0x78] & 4) {
 			return;
 		}
-		handle = (char*) *(int*) (o + 0xb0);
+		handle = (char*) ((HE_ACTION_RECORD*) o)->f_b0;
 		if (handle != (char*) -1 && !cm_GetCommandStatus((int) handle)) {
 			return;
 		}
-		*(int*) (o + 0xb0) = -1;
-		*(int*) (o + 0x84) = cm_SendSetHE(2, o);
+		((HE_ACTION_RECORD*) o)->f_b0 = -1;
+		((HE_ACTION_RECORD*) o)->f_84 = cm_SendSetHE(2, o);
 		return;
 	case 2:
 		if (ent->f_184.s32 == 0) {
@@ -88,7 +89,7 @@ void __cdecl he_RunBefoerdern(char* action)
 		if (handle != (char*) -1) {
 			evt_RequestScriptExit(evt_FindScriptById((int) handle));
 		}
-		*(int*) (o + 0x70) = *(int*) (o + 0x70) + 1;
+		((HE_ACTION_RECORD*) o)->f_70 = ((HE_ACTION_RECORD*) o)->f_70 + 1;
 		return;
 	case 3:
 		v6 = ent->f_184.s32;

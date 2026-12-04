@@ -4,6 +4,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -120,8 +121,8 @@ int __cdecl d2_RunSpionageDialog(char* rec)
 				if (d2_CurrentElementId == sel[0]
 					&& gm_CheckEntityStock(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), n, gm_ActiveTownIndex) != 0) {
 					pkt[4] = 0x18;
-					*(int*) (pkt + 8) = *&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
-					*(int*) (pkt + 0xc) = -1;
+					((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+					((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = -1;
 					pkt[0x36] = 2;
 					*(int*) (pkt + 0x70) = *(int*) (rec + 4);
 					ea = *(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].ptr_170;

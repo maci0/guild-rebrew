@@ -2,6 +2,8 @@
 
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char g_slot_table[2];
 
@@ -21,7 +23,7 @@ void __cdecl he_RunEntityFatigue(char* e)
 	char msg[0xf8];
 	int state;
 
-	state = *(int*) (e + 0x70);
+	state = ((HE_ACTION_RECORD*) e)->f_70;
 	if (state < -2) {
 		return;
 	}
@@ -29,21 +31,21 @@ void __cdecl he_RunEntityFatigue(char* e)
 		if (state != 0) {
 			return;
 		}
-		if ((*(int*) (g_slot_table + (*(unsigned short*) (e + 8)) * 0x21c + 0x1c8) & 0x80000000) != 0) {
+		if ((*(int*) (g_slot_table + (((HE_ACTION_RECORD*) e)->house) * 0x21c + 0x1c8) & 0x80000000) != 0) {
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime(e + 0x52, 4, 0, 0);
 			return;
 		}
-		if (gm_CalcActionCompletionTime(*(unsigned short*) (e + 8), info) >= 1.0) {
+		if (gm_CalcActionCompletionTime(((HE_ACTION_RECORD*) e)->house, info) >= 1.0) {
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x25;
-			*(int*) (msg + 0xc) = -1;
+			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 			msg[0x36] = 9;
 			*(int*) (msg + 0x60) = 2;
-			*(int*) (msg + 8) = *(int*) (g_slot_table + (*(unsigned short*) (e + 8)) * 0x21c + 4);
-			*(int*) (msg + 0x58) = *(int*) (g_slot_table + (*(unsigned short*) (e + 8)) * 0x21c + 4);
+			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (g_slot_table + (((HE_ACTION_RECORD*) e)->house) * 0x21c + 4);
+			*(int*) (msg + 0x58) = *(int*) (g_slot_table + (((HE_ACTION_RECORD*) e)->house) * 0x21c + 4);
 			cm_SendCopyEntityData(msg);
-			*(int*) (g_slot_table + (*(unsigned short*) (e + 8)) * 0x21c + 0x1c8) |= 0x80000000;
+			*(int*) (g_slot_table + (((HE_ACTION_RECORD*) e)->house) * 0x21c + 0x1c8) |= 0x80000000;
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime(e + 0x52, 4, 0, 0);
 			return;

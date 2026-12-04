@@ -6,6 +6,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern pos14_7f4c00 gm_GameTime;
 
 extern char* d2_CurrentWindow;
@@ -116,9 +117,9 @@ int __cdecl d2_RunMeisterpruefungDialog(void)
 				else {
 					gm_ModifyHealth(slot->entity_id.s32, -4);
 					memset(msg, 0, sizeof(msg));
-					*(int*) (msg + 8) = slot->entity_id.s32;
+					((HE_MESSAGE_HEADER*) msg)->f_8.s32 = slot->entity_id.s32;
 					msg[4] = 0x26;
-					*(int*) (msg + 0xc) = -1;
+					((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 					msg[0x36] = 9;
 					*(int*) (msg + 0x58) = slot->entity_id.s32;
 					*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;

@@ -2,6 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <stdio.h>
 #include <string.h>
+#include "Develop/Units/d3/d3_floor_tl.h"
 extern char str_EF_WASS_06A_2T_W_AN0[21];
 extern char str_WASSER[7];
 extern char str_d3_fl_Water_CalcRegions[25];
@@ -55,14 +56,14 @@ void __cdecl PrepareFloorWater(char* e)
 	char* rec;
 	char fmt[0x100];
 
-	v4 = *(unsigned char*) (e + 0x8035);
-	*(unsigned char*) (e + 0x8035) = 0;
-	if (*(unsigned char*) (e + 0x8034) == 0xff) {
+	v4 = ((D3_FLOOR_TL*) e)->f_8035;
+	((D3_FLOOR_TL*) e)->f_8035 = 0;
+	if (((D3_FLOOR_TL*) e)->f_8034 == 0xff) {
 		for (v14 = 0; v14 < 8; v14++) {
 			strcpy(buf, e + 0x7e24 + v14 * 0x40);
 			strupr(buf);
 			if (strstr(buf, str_WASSER) != 0) {
-				*(unsigned char*) (e + 0x8034) = v14;
+				((D3_FLOOR_TL*) e)->f_8034 = v14;
 				break;
 			}
 		}
@@ -72,89 +73,89 @@ void __cdecl PrepareFloorWater(char* e)
 			*(unsigned char*) (e + 0x25c + (v13 * 8 + v14) * 0x1f4) = 0;
 		}
 	}
-	if (*(unsigned char*) (e + 0x8034) >= 0xff) {
+	if (((D3_FLOOR_TL*) e)->f_8034 >= 0xff) {
 		goto teardown;
 	}
 
-	waterMask = m_alloc(*(int*) e * *(int*) e, str_d3_fl_Water_water_mask);
+	waterMask = m_alloc(((D3_FLOOR_TL*) e)->f_0 * ((D3_FLOOR_TL*) e)->f_0, str_d3_fl_Water_water_mask);
 	v9 = 0;
 	flag = 0;
-	if (*(int*) e - 4 > 0) {
+	if (((D3_FLOOR_TL*) e)->f_0 - 4 > 0) {
 		do {
 			v11 = 0;
-			if (*(int*) e - 4 > 0) {
+			if (((D3_FLOOR_TL*) e)->f_0 - 4 > 0) {
 				do {
-					v17 = *(int*) e * v9 + v11;
-					if (*(unsigned char*) (*(int*) (e + 0x14) + v17)
-					    == *(unsigned char*) (e + 0x8034)) {
+					v17 = ((D3_FLOOR_TL*) e)->f_0 * v9 + v11;
+					if (*(unsigned char*) (((D3_FLOOR_TL*) e)->f_14.s32 + v17)
+					    == ((D3_FLOOR_TL*) e)->f_8034) {
 						flag = 1;
-						v15 = v9 / *(int*) (e + 4);
-						v15 = (int) (e + ((v11 / *(int*) (e + 4)) + v15 * 8) * 0x1f4);
+						v15 = v9 / ((D3_FLOOR_TL*) e)->f_4;
+						v15 = (int) (e + ((v11 / ((D3_FLOOR_TL*) e)->f_4) + v15 * 8) * 0x1f4);
 						*(unsigned char*) (v15 + 0x25c) = 1;
-						if (v9 % *(int*) (e + 4) == 0 && v9 > 0) {
+						if (v9 % ((D3_FLOOR_TL*) e)->f_4 == 0 && v9 > 0) {
 							*(unsigned char*) (v15 - 0xd44) = 1;
 						}
-						if (v11 % *(int*) (e + 4) == 0 && v11 > 0) {
+						if (v11 % ((D3_FLOOR_TL*) e)->f_4 == 0 && v11 > 0) {
 							*(unsigned char*) (v15 + 0x68) = 1;
 						}
-						if (v11 % *(int*) (e + 4) == 0 && v11 > 0
-						    && v9 % *(int*) (e + 4) == 0 && v9 > 0) {
+						if (v11 % ((D3_FLOOR_TL*) e)->f_4 == 0 && v11 > 0
+						    && v9 % ((D3_FLOOR_TL*) e)->f_4 == 0 && v9 > 0) {
 							*(unsigned char*) (v15 - 0xf38) = 1;
 						}
 						waterMask[v17] = 0xff;
 						v8 = v11 + 1;
 						v17 = v11 - 1;
-						waterMask[*(int*) e * v9 + (v17 & *(int*) (e + 0xc))] = 0xff;
-						waterMask[*(int*) e * v9 + (v8 & *(int*) (e + 0xc))] = 0xff;
-						waterMask[((v9 - 1) & *(int*) (e + 0xc)) * *(int*) e
-						    + (v17 & *(int*) (e + 0xc))] = 0xff;
-						waterMask[((v9 - 1) & *(int*) (e + 0xc)) * *(int*) e + v11] = 0xff;
-						waterMask[((v9 - 1) & *(int*) (e + 0xc)) * *(int*) e
-						    + (v8 & *(int*) (e + 0xc))] = 0xff;
-						waterMask[((v9 + 1) & *(int*) (e + 0xc)) * *(int*) e
-						    + (v17 & *(int*) (e + 0xc))] = 0xff;
-						waterMask[((v9 + 1) & *(int*) (e + 0xc)) * *(int*) e + v11] = 0xff;
-						waterMask[((v9 + 1) & *(int*) (e + 0xc)) * *(int*) e
-						    + (v8 & *(int*) (e + 0xc))] = 0xff;
+						waterMask[((D3_FLOOR_TL*) e)->f_0 * v9 + (v17 & ((D3_FLOOR_TL*) e)->f_c)] = 0xff;
+						waterMask[((D3_FLOOR_TL*) e)->f_0 * v9 + (v8 & ((D3_FLOOR_TL*) e)->f_c)] = 0xff;
+						waterMask[((v9 - 1) & ((D3_FLOOR_TL*) e)->f_c) * ((D3_FLOOR_TL*) e)->f_0
+						    + (v17 & ((D3_FLOOR_TL*) e)->f_c)] = 0xff;
+						waterMask[((v9 - 1) & ((D3_FLOOR_TL*) e)->f_c) * ((D3_FLOOR_TL*) e)->f_0 + v11] = 0xff;
+						waterMask[((v9 - 1) & ((D3_FLOOR_TL*) e)->f_c) * ((D3_FLOOR_TL*) e)->f_0
+						    + (v8 & ((D3_FLOOR_TL*) e)->f_c)] = 0xff;
+						waterMask[((v9 + 1) & ((D3_FLOOR_TL*) e)->f_c) * ((D3_FLOOR_TL*) e)->f_0
+						    + (v17 & ((D3_FLOOR_TL*) e)->f_c)] = 0xff;
+						waterMask[((v9 + 1) & ((D3_FLOOR_TL*) e)->f_c) * ((D3_FLOOR_TL*) e)->f_0 + v11] = 0xff;
+						waterMask[((v9 + 1) & ((D3_FLOOR_TL*) e)->f_c) * ((D3_FLOOR_TL*) e)->f_0
+						    + (v8 & ((D3_FLOOR_TL*) e)->f_c)] = 0xff;
 					}
 					v11++;
-				} while (v11 < *(int*) e - 4);
+				} while (v11 < ((D3_FLOOR_TL*) e)->f_0 - 4);
 			}
 			v9++;
-		} while (v9 < *(int*) e - 4);
+		} while (v9 < ((D3_FLOOR_TL*) e)->f_0 - 4);
 	}
 
 	if (!flag) {
-		*(unsigned char*) (e + 0x8034) = 0xff;
+		((D3_FLOOR_TL*) e)->f_8034 = 0xff;
 		goto free_v3;
 	}
-	if (*(int*) (e + 0x18) != 0) {
-		for (v15 = 0; v15 < *(int*) e * *(int*) e; v15++) {
-			*(unsigned char*) (*(int*) (e + 0x18) + v15) &= waterMask[v15];
+	if (((D3_FLOOR_TL*) e)->f_18.s32 != 0) {
+		for (v15 = 0; v15 < ((D3_FLOOR_TL*) e)->f_0 * ((D3_FLOOR_TL*) e)->f_0; v15++) {
+			*(unsigned char*) (((D3_FLOOR_TL*) e)->f_18.s32 + v15) &= waterMask[v15];
 			if (waterMask[v15] == 0xff
-			    && *(unsigned char*) (*(int*) (e + 0x18) + v15) == 0) {
-				*(unsigned char*) (*(int*) (e + 0x18) + v15) = 0xff;
+			    && *(unsigned char*) (((D3_FLOOR_TL*) e)->f_18.s32 + v15) == 0) {
+				*(unsigned char*) (((D3_FLOOR_TL*) e)->f_18.s32 + v15) = 0xff;
 			}
 		}
 	} else {
-		*(int*) (e + 0x18) = (int) m_alloc(*(int*) e * *(int*) e, str_d3_fl_Water_height);
-		memcpy((void*) *(int*) (e + 0x18), waterMask, *(int*) e * *(int*) e);
+		((D3_FLOOR_TL*) e)->f_18.s32 = (int) m_alloc(((D3_FLOOR_TL*) e)->f_0 * ((D3_FLOOR_TL*) e)->f_0, str_d3_fl_Water_height);
+		memcpy((void*) ((D3_FLOOR_TL*) e)->f_18.s32, waterMask, ((D3_FLOOR_TL*) e)->f_0 * ((D3_FLOOR_TL*) e)->f_0);
 	}
 
 	v13 = 0;
-	if (*(int*) e > 0) {
+	if (((D3_FLOOR_TL*) e)->f_0 > 0) {
 		do {
 			flag = 0;
 			v14 = 0;
-			if (*(int*) e > 0) {
+			if (((D3_FLOOR_TL*) e)->f_0 > 0) {
 				do {
-					v17 = *(int*) e * v13 + v14;
-					v16 = *(unsigned char*) (*(int*) (e + 0x18) + v17);
+					v17 = ((D3_FLOOR_TL*) e)->f_0 * v13 + v14;
+					v16 = *(unsigned char*) (((D3_FLOOR_TL*) e)->f_18.s32 + v17);
 					if (v16 == 0xff && !flag) {
 						flag = 1;
 						v15 = v14;
 						if (v14 > 0
-						    && *(unsigned char*) (*(int*) (e + 0x18) + v17 - 1) > 0) {
+						    && *(unsigned char*) (((D3_FLOOR_TL*) e)->f_18.s32 + v17 - 1) > 0) {
 							v10 = MAX(1,
 							    *(unsigned char*) (*(int*) (e + 0x18) + v17 - 1));
 						} else {
@@ -170,102 +171,102 @@ void __cdecl PrepareFloorWater(char* e)
 							v12 = MAX(1,
 							    *(unsigned char*) (*(int*) (e + 0x10) + v17 - 1) - 2);
 						}
-						d3_InterpolateByteSpan((unsigned char*) waterMask + *(int*) e * v13,
+						d3_InterpolateByteSpan((unsigned char*) waterMask + ((D3_FLOOR_TL*) e)->f_0 * v13,
 						    v15, v14 - 1, v10, v12);
 					}
 					v14++;
-				} while (v14 < *(int*) e);
+				} while (v14 < ((D3_FLOOR_TL*) e)->f_0);
 			}
 			if (flag) {
 				v12 = MAX(1, *(unsigned char*) (*(int*) (e + 0x10)
 					+ (v13 + 1) * *(int*) e - 1) - 2);
-				d3_InterpolateByteSpan((unsigned char*) waterMask + *(int*) e * v13,
-				    v15, *(int*) e - 1, v10, v12);
+				d3_InterpolateByteSpan((unsigned char*) waterMask + ((D3_FLOOR_TL*) e)->f_0 * v13,
+				    v15, ((D3_FLOOR_TL*) e)->f_0 - 1, v10, v12);
 			}
 			v13++;
-		} while (v13 < *(int*) e);
+		} while (v13 < ((D3_FLOOR_TL*) e)->f_0);
 	}
 
 	v13 = 0;
-	if (*(int*) e > 0) {
+	if (((D3_FLOOR_TL*) e)->f_0 > 0) {
 		do {
 			v14 = 0;
-			if (*(int*) e > 0) {
+			if (((D3_FLOOR_TL*) e)->f_0 > 0) {
 				do {
-					v8 = (v14 + 1) & *(int*) (e + 0xc);
-					v6 = *(int*) e * v13;
-					v12 = (v13 + 1) & *(int*) (e + 0xc);
-					v16 = (*(unsigned char*) (*(int*) (e + 0x14) + v6 + v14)
-					    == *(unsigned char*) (e + 0x8034));
+					v8 = (v14 + 1) & ((D3_FLOOR_TL*) e)->f_c;
+					v6 = ((D3_FLOOR_TL*) e)->f_0 * v13;
+					v12 = (v13 + 1) & ((D3_FLOOR_TL*) e)->f_c;
+					v16 = (*(unsigned char*) (((D3_FLOOR_TL*) e)->f_14.s32 + v6 + v14)
+					    == ((D3_FLOOR_TL*) e)->f_8034);
 					v16 = (v16 << 1)
-					    | (*(unsigned char*) (*(int*) (e + 0x14) + v12 * *(int*) e + v14)
-						== *(unsigned char*) (e + 0x8034));
+					    | (*(unsigned char*) (((D3_FLOOR_TL*) e)->f_14.s32 + v12 * ((D3_FLOOR_TL*) e)->f_0 + v14)
+						== ((D3_FLOOR_TL*) e)->f_8034);
 					v16 = (v16 << 1)
-					    | (*(unsigned char*) (*(int*) (e + 0x14) + v6 + v8)
-						== *(unsigned char*) (e + 0x8034));
+					    | (*(unsigned char*) (((D3_FLOOR_TL*) e)->f_14.s32 + v6 + v8)
+						== ((D3_FLOOR_TL*) e)->f_8034);
 					v16 = (v16 << 1)
-					    | (*(unsigned char*) (*(int*) (e + 0x14) + v12 * *(int*) e + v8)
-						== *(unsigned char*) (e + 0x8034));
+					    | (*(unsigned char*) (((D3_FLOOR_TL*) e)->f_14.s32 + v12 * ((D3_FLOOR_TL*) e)->f_0 + v8)
+						== ((D3_FLOOR_TL*) e)->f_8034);
 					switch (v16) {
 					case 1:
 					case 7:
 					case 8:
 					case 9:
 					case 14:
-						*(unsigned char*) (*(int*) (e + 0x24) + v6 + v14) |= 0x80;
+						*(unsigned char*) (((D3_FLOOR_TL*) e)->f_24 + v6 + v14) |= 0x80;
 						break;
 					case 2:
 					case 4:
 					case 6:
 					case 11:
 					case 13:
-						*(unsigned char*) (*(int*) (e + 0x24) + v6 + v14) &= 0x7f;
+						*(unsigned char*) (((D3_FLOOR_TL*) e)->f_24 + v6 + v14) &= 0x7f;
 						break;
 					}
 					v14++;
-				} while (v14 < *(int*) e);
+				} while (v14 < ((D3_FLOOR_TL*) e)->f_0);
 			}
 			v13++;
-		} while (v13 < *(int*) e);
+		} while (v13 < ((D3_FLOOR_TL*) e)->f_0);
 	}
 
-	v7 = m_alloc(*(int*) e * *(int*) e, str_d3_fl_Water_CalcRegions);
-	memset(v7, 0xff, *(int*) e * *(int*) e);
+	v7 = m_alloc(((D3_FLOOR_TL*) e)->f_0 * ((D3_FLOOR_TL*) e)->f_0, str_d3_fl_Water_CalcRegions);
+	memset(v7, 0xff, ((D3_FLOOR_TL*) e)->f_0 * ((D3_FLOOR_TL*) e)->f_0);
 	v13 = 0;
 	do {
 		v14 = 0;
 		do {
-			if (v7[*(int*) e * v13 + v14] == 0xff
-			    && *(unsigned char*) (*(int*) (e + 0x18) + *(int*) e * v13 + v14) > 0
-			    && *(unsigned char*) (*(int*) (e + 0x18) + (v13 + 1) * *(int*) e + v14) > 0
-			    && *(unsigned char*) (*(int*) (e + 0x18) + *(int*) e * v13 + v14 + 1) > 0
-			    && *(unsigned char*) (*(int*) (e + 0x18) + (v13 + 1) * *(int*) e + v14 + 1) > 0) {
-				v7[*(int*) e * v13 + v14] = 0xfe;
+			if (v7[((D3_FLOOR_TL*) e)->f_0 * v13 + v14] == 0xff
+			    && *(unsigned char*) (((D3_FLOOR_TL*) e)->f_18.s32 + ((D3_FLOOR_TL*) e)->f_0 * v13 + v14) > 0
+			    && *(unsigned char*) (((D3_FLOOR_TL*) e)->f_18.s32 + (v13 + 1) * ((D3_FLOOR_TL*) e)->f_0 + v14) > 0
+			    && *(unsigned char*) (((D3_FLOOR_TL*) e)->f_18.s32 + ((D3_FLOOR_TL*) e)->f_0 * v13 + v14 + 1) > 0
+			    && *(unsigned char*) (((D3_FLOOR_TL*) e)->f_18.s32 + (v13 + 1) * ((D3_FLOOR_TL*) e)->f_0 + v14 + 1) > 0) {
+				v7[((D3_FLOOR_TL*) e)->f_0 * v13 + v14] = 0xfe;
 			}
 			v14++;
-		} while (v14 < *(int*) e - 1);
+		} while (v14 < ((D3_FLOOR_TL*) e)->f_0 - 1);
 		v13++;
-	} while (v13 < *(int*) e - 1);
+	} while (v13 < ((D3_FLOOR_TL*) e)->f_0 - 1);
 
 	v13 = 0;
 	do {
 		v14 = 0;
 		do {
-			if (v7[*(int*) e * v13 + v14] == 0xfe) {
-				d3_FillWaterRegion((unsigned char*) v7, *(int*) e, v14, v13,
-				    0xfe, (*(unsigned char*) (e + 0x8035))++);
+			if (v7[((D3_FLOOR_TL*) e)->f_0 * v13 + v14] == 0xfe) {
+				d3_FillWaterRegion((unsigned char*) v7, ((D3_FLOOR_TL*) e)->f_0, v14, v13,
+				    0xfe, (((D3_FLOOR_TL*) e)->f_8035)++);
 			}
 			v14++;
-		} while (v14 < *(int*) e - 1);
+		} while (v14 < ((D3_FLOOR_TL*) e)->f_0 - 1);
 		v13++;
-	} while (v13 < *(int*) e - 1);
+	} while (v13 < ((D3_FLOOR_TL*) e)->f_0 - 1);
 
-	if (*(unsigned char*) (e + 0x8035) != v4) {
-	v10 = (int) m_alloc(*(unsigned char*) (e + 0x8035) * 0x158, str_d3_fl_Water_Regions);
-	if (!(v4 > *(unsigned char*) (e + 0x8035))) {
+	if (((D3_FLOOR_TL*) e)->f_8035 != v4) {
+	v10 = (int) m_alloc(((D3_FLOOR_TL*) e)->f_8035 * 0x158, str_d3_fl_Water_Regions);
+	if (!(v4 > ((D3_FLOOR_TL*) e)->f_8035)) {
 		v9 = 0;
 		if (v4 > 0) {
-			memcpy((void*) v10, (void*) *(int*) (e + 0x7da0), v4 * 0x158);
+			memcpy((void*) v10, (void*) ((D3_FLOOR_TL*) e)->f_7da0, v4 * 0x158);
 			v9 = v4;
 		}
 		v16 = (int) d3_FindTextureByName((const char*) str_EF_WASS_06A_2T_W_AN0);
@@ -275,14 +276,14 @@ void __cdecl PrepareFloorWater(char* e)
 				d3_LoadTextureSurfaceTl((void*) v16);
 			}
 		}
-		for (; v9 < *(unsigned char*) (e + 0x8035); v9++) {
+		for (; v9 < ((D3_FLOOR_TL*) e)->f_8035; v9++) {
 			v17 = v10 + v9 * 0x158;
 			*(int*) (v17 + 0) = v16;
 			*(int*) (v17 + 4) = 0;
 			*(int*) (v17 + 8) = 0;
 			if (v16 != 0) {
 				*(int*) (v17 + 0xc) = *(int*) (v16 + 0x58);
-				if (v9 < *(unsigned char*) (e + 0x8035) - 1) {
+				if (v9 < ((D3_FLOOR_TL*) e)->f_8035 - 1) {
 					d3_AddRefTexture((void*) v16, 1);
 				}
 			} else {
@@ -306,14 +307,14 @@ void __cdecl PrepareFloorWater(char* e)
 			*(int*) (v17 + 0x148) = gm_GameTicks;
 		}
 	} else {
-		memcpy((void*) v10, (void*) *(int*) (e + 0x7da0),
-		    *(unsigned char*) (e + 0x8035) * 0x158);
+		memcpy((void*) v10, (void*) ((D3_FLOOR_TL*) e)->f_7da0,
+		    ((D3_FLOOR_TL*) e)->f_8035 * 0x158);
 	}
-	if (*(int*) (e + 0x7da0) != 0) {
-		m_FreeTracked((void*) *(int*) (e + 0x7da0));
-		*(int*) (e + 0x7da0) = 0;
+	if (((D3_FLOOR_TL*) e)->f_7da0 != 0) {
+		m_FreeTracked((void*) ((D3_FLOOR_TL*) e)->f_7da0);
+		((D3_FLOOR_TL*) e)->f_7da0 = 0;
 	}
-	*(int*) (e + 0x7da0) = v10;
+	((D3_FLOOR_TL*) e)->f_7da0 = v10;
 	}
 
 
@@ -328,25 +329,25 @@ void __cdecl PrepareFloorWater(char* e)
 				v6 = (v5 + 0x1b8);
 				if (*(int*) v6 == 0) {
 					*(int*) v6 = (int) m_alloc(
-					    *(int*) (e + 4) * *(int*) (e + 4) / 2 * 20, str_d3_fl_Water_strips);
+					    ((D3_FLOOR_TL*) e)->f_4 * ((D3_FLOOR_TL*) e)->f_4 / 2 * 20, str_d3_fl_Water_strips);
 				}
 				v8 = 0;
 				v11 = 0;
-				v12 = *(int*) (e + 4);
-				v16 = (v13 == 7) ? *(int*) e - 4 : (v13 + 1) * v12;
+				v12 = ((D3_FLOOR_TL*) e)->f_4;
+				v16 = (v13 == 7) ? ((D3_FLOOR_TL*) e)->f_0 - 4 : (v13 + 1) * v12;
 				v9 = v12 * v13;
 				rec = (char*) *(int*) v6;
 				if (v9 <= v16) {
 					do {
 						flag = 0;
-						v17 = (v14 == 7) ? *(int*) e - 4 : (v14 + 1) * v12;
+						v17 = (v14 == 7) ? ((D3_FLOOR_TL*) e)->f_0 - 4 : (v14 + 1) * v12;
 						v0 = v12 * v14;
 						v15 = v0;
 						if (v0 <= v17) {
 							do {
-								v4 = *(int*) e * (v9 & *(int*) (e + 0xc))
-								    + (v15 & *(int*) (e + 0xc));
-								v2 = *(unsigned char*) (*(int*) (e + 0x18) + v4);
+								v4 = ((D3_FLOOR_TL*) e)->f_0 * (v9 & ((D3_FLOOR_TL*) e)->f_c)
+								    + (v15 & ((D3_FLOOR_TL*) e)->f_c);
+								v2 = *(unsigned char*) (((D3_FLOOR_TL*) e)->f_18.s32 + v4);
 								if (flag) {
 									if (v2 == 0) {
 										flag = 0;
@@ -361,7 +362,7 @@ void __cdecl PrepareFloorWater(char* e)
 									if ((v9 < (v13 + 1) * v12 && v15 < v17
 										&& v7[v4] < 0xff)
 									    || (v9 > v13 * v12
-										&& v7[v4 - *(int*) e] < 0xff)
+										&& v7[v4 - ((D3_FLOOR_TL*) e)->f_0] < 0xff)
 									    || (v15 > v14 * v12 && v7[v4 - 1] < 0xff)) {
 										flag = 1;
 										*(int*) (rec + 0) = v8;
@@ -410,15 +411,15 @@ void __cdecl PrepareFloorWater(char* e)
 				}
 				memset(used, 0, 0x100);
 				v16 = 0;
-				v12 = *(int*) (e + 4);
+				v12 = ((D3_FLOOR_TL*) e)->f_4;
 				v9 = v12 * v13;
 				v6 = (v13 + 1) * v12;
 				while (v9 < v6) {
 					v17 = v12 * v14;
 					v0 = (v14 + 1) * v12;
 					while (v17 < v0) {
-						v4 = *(int*) e * (v9 & *(int*) (e + 0xc))
-						    + (v17 & *(int*) (e + 0xc));
+						v4 = ((D3_FLOOR_TL*) e)->f_0 * (v9 & ((D3_FLOOR_TL*) e)->f_c)
+						    + (v17 & ((D3_FLOOR_TL*) e)->f_c);
 						v11 = v7[v4] & 0xff;
 						if (used[v11] == 0) {
 							used[v11] = 1;
@@ -452,15 +453,15 @@ void __cdecl PrepareFloorWater(char* e)
 						v22 = v20;
 						v23 = 0x40000000;
 						v24 = 0;
-						v25 = *(int*) (e + 4) * v13;
-						if (v25 < *(int*) (e + 4) * (v13 + 1)) {
+						v25 = ((D3_FLOOR_TL*) e)->f_4 * v13;
+						if (v25 < ((D3_FLOOR_TL*) e)->f_4 * (v13 + 1)) {
 							do {
-								v26 = *(int*) (e + 4) * v14;
+								v26 = ((D3_FLOOR_TL*) e)->f_4 * v14;
 								v27 = v26 + 1;
-								if (v26 < *(int*) (e + 4) * (v14 + 1)) {
+								if (v26 < ((D3_FLOOR_TL*) e)->f_4 * (v14 + 1)) {
 									do {
-										v4 = *(int*) e * (v25 & *(int*) (e + 0xc))
-										    + (v26 & *(int*) (e + 0xc));
+										v4 = ((D3_FLOOR_TL*) e)->f_0 * (v25 & ((D3_FLOOR_TL*) e)->f_c)
+										    + (v26 & ((D3_FLOOR_TL*) e)->f_c);
 										if (*(unsigned char*) (v7 + v4) == v18) {
 											v28 = d3_MapWaterRangeIndex((char*) v5, v26, v25,
 											    *(unsigned char*) (v7 + v4));
@@ -489,17 +490,17 @@ void __cdecl PrepareFloorWater(char* e)
 										}
 										v26++;
 										v27++;
-									} while (v26 < *(int*) (e + 4) * (v14 + 1));
+									} while (v26 < ((D3_FLOOR_TL*) e)->f_4 * (v14 + 1));
 								}
 								v25++;
-							} while (v25 < *(int*) (e + 4) * (v13 + 1));
+							} while (v25 < ((D3_FLOOR_TL*) e)->f_4 * (v13 + 1));
 						}
 						*(int*) (*(int*) (v5 + 0x1b4) + v21) = v23;
 						*(int*) (*(int*) (v5 + 0x1b4) + v21 + 4) = v24 - v23 + 1;
 						*(int*) (*(int*) (v5 + 0x1b4) + v21 + 8) = v22;
 						*(int*) (*(int*) (v5 + 0x1b4) + v21 + 0xc) = (v20 - v22) / 3;
 						*(int*) (*(int*) (v5 + 0x1b4) + v21 + 0x10)
-						    = *(int*) (e + 0x7da0) + v19;
+						    = ((D3_FLOOR_TL*) e)->f_7da0 + v19;
 						v21 += 0x14;
 					}
 					v18++;
@@ -511,7 +512,7 @@ void __cdecl PrepareFloorWater(char* e)
 				}
 				v6 = *(int*) (v5 + 0x1b8);
 				if (v6 != 0) {
-					v0 = *(int*) (e + 4) * *(int*) (e + 4) / 2 * 20;
+					v0 = ((D3_FLOOR_TL*) e)->f_4 * ((D3_FLOOR_TL*) e)->f_4 / 2 * 20;
 					v1 = 20;
 					rec = (char*) v6;
 					while (*(int*) (rec + 4) != -1) {
@@ -519,7 +520,7 @@ void __cdecl PrepareFloorWater(char* e)
 							sprintf(fmt,
 							    "PrepareFloorWater: removed region @ %i:[%i - %i] idx %i (hsize = %i)",
 							    *(int*) (rec + 4), *(int*) (rec + 8),
-							    *(int*) (rec + 0xc), *(int*) e, *(int*) rec);
+							    *(int*) (rec + 0xc), ((D3_FLOOR_TL*) e)->f_0, *(int*) rec);
 							memmove(rec, rec + 20, v0 - v1);
 							v0 -= 20;
 						} else {
@@ -567,23 +568,23 @@ teardown:
 	}
 
 tiles:
-	if (*(unsigned char*) (e + 0x8034) == 0xff) {
-		if (*(int*) (e + 0x7da0) != 0) {
+	if (((D3_FLOOR_TL*) e)->f_8034 == 0xff) {
+		if (((D3_FLOOR_TL*) e)->f_7da0 != 0) {
 			v13 = 0;
-			if (*(unsigned char*) (e + 0x8035) > 0) {
+			if (((D3_FLOOR_TL*) e)->f_8035 > 0) {
 				do {
-					d3_ReleaseTexture(*(int*) (*(int*) (e + 0x7da0) + v13 * 0x158));
+					d3_ReleaseTexture(*(int*) (((D3_FLOOR_TL*) e)->f_7da0 + v13 * 0x158));
 					v13++;
-				} while (v13 < *(unsigned char*) (e + 0x8035));
+				} while (v13 < ((D3_FLOOR_TL*) e)->f_8035);
 			}
-			m_FreeTracked((void*) *(int*) (e + 0x7da0));
-			*(int*) (e + 0x7da0) = 0;
+			m_FreeTracked((void*) ((D3_FLOOR_TL*) e)->f_7da0);
+			((D3_FLOOR_TL*) e)->f_7da0 = 0;
 		}
-		*(unsigned char*) (e + 0x8035) = 0;
-		if (*(int*) (e + 0x18) != 0) {
-			m_FreeTracked((void*) *(int*) (e + 0x18));
-			*(int*) (e + 0x18) = 0;
+		((D3_FLOOR_TL*) e)->f_8035 = 0;
+		if (((D3_FLOOR_TL*) e)->f_18.s32 != 0) {
+			m_FreeTracked((void*) ((D3_FLOOR_TL*) e)->f_18.s32);
+			((D3_FLOOR_TL*) e)->f_18.s32 = 0;
 		}
 	}
-	*(unsigned char*) (e + 0x8036) |= 1;
+	((D3_FLOOR_TL*) e)->f_8036 |= 1;
 }

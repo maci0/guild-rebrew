@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 extern float ai_DifficultyRate;
 
 
@@ -10,7 +11,7 @@ void __cdecl cm_RequestCopyEntityData(int targetId, int sourceId, int value, int
 {
 	char buf[0x9c];
 
-	buf[0] = 0x1b;
+	buf[0] = cmdt_COPY_ENTITY_DATA;
 	*(int*) (buf + 0x10) = targetId;
 	*(int*) (buf + 0x14) = sourceId;
 	*(int*) (buf + 0x18) = value;

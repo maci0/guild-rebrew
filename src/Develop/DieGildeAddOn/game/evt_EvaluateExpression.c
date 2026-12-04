@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/script_flags.h"
+#include "Develop/DieGildeAddOn/game/script_token_kinds.h"
 extern char str_and[3];
 
 /* SIZE 0x64 */
@@ -72,7 +74,7 @@ int __cdecl evt_EvaluateExpression(char* pEnd)
 	value = 0; n = 0;
 	level = 2;
 	op = 2;
-	if ((*(unsigned char*) (evt_CurrentScript + 0x124) & 1) != 0) {
+	if ((*(unsigned char*) (evt_CurrentScript + 0x124) & evt_SCRIPT_RUNNING) != 0) {
 		for (;;) {
 			if (pEnd != 0 && *(char**) (evt_CurrentScript + 0x118) >= pEnd - 1) {
 				break;
@@ -97,19 +99,19 @@ int __cdecl evt_EvaluateExpression(char* pEnd)
 			}
 			evt_ReadToken(*(char**) (evt_CurrentScript + 0x118), &t);
 			level = 0;
-			if (t.type == 1) {
+			if (t.type == evt_TOKEN_DELIMITER) {
 				*&evt_MemberScopeScript = 0;
 				level = t.u.num;
-			} else if (t.type == 4) {
+			} else if (t.type == evt_TOKEN_COMMAND) {
 				n = evt_ExecuteCommand(t.u.sym);
 			}
-			if (t.type == 2) {
+			if (t.type == evt_TOKEN_SYMBOL) {
 				struct sym_428800* sym = t.u.sym;
 				int pos = (int) *(char**) (evt_CurrentScript + 0x118);
 				int index;
 
 				evt_ReadToken(*(char**) (evt_CurrentScript + 0x118), &t);
-				if (t.type == 1 && t.u.num == 0x1b) {
+				if (t.type == evt_TOKEN_DELIMITER && t.u.num == 0x1b) {
 					index = evt_EvaluateExpression(0);
 				} else {
 					*(int*) (evt_CurrentScript + 0x118) = pos;
@@ -135,18 +137,18 @@ int __cdecl evt_EvaluateExpression(char* pEnd)
 				case 7:
 					break;
 				}
-			} else if (t.type == 5) {
+			} else if (t.type == evt_TOKEN_INTEGER) {
 				n = t.u.num;
-			} else if (t.type == 6) {
+			} else if (t.type == evt_TOKEN_FLOAT) {
 				/* float literals are not evaluated here */
-			} else if (t.type == 7) {
+			} else if (t.type == evt_TOKEN_STRING) {
 				{ int i = 0; do { g_14cb440[i] = t.u.text[i]; } while (t.u.text[i++]); n = (int) g_14cb440; }
-			} else if (t.type == 0) {
+			} else if (t.type == evt_TOKEN_TEXT) {
 				sprintf(msg, "Unknown symbol: '%s'", t.u.text);
 				evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), msg);
 				evt_RequestScriptExit(evt_CurrentScript);
 				return 0;
-			} else if (t.type == 0xb) {
+			} else if (t.type == evt_TOKEN_CHILD_SCRIPT) {
 				*&evt_MemberScopeScript = (char*) t.u.num;
 				level = 2;
 				op = 2;
@@ -200,10 +202,10 @@ int __cdecl evt_EvaluateExpression(char* pEnd)
 				break;
 			}
 			op = level;
-			if (t.type == 0xc) {
+			if (t.type == evt_TOKEN_END) {
 				break;
 			}
-			if ((*(unsigned char*) (evt_CurrentScript + 0x124) & 1) == 0) {
+			if ((*(unsigned char*) (evt_CurrentScript + 0x124) & evt_SCRIPT_RUNNING) == 0) {
 				break;
 			}
 		}

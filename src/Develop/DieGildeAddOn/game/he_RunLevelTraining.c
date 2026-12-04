@@ -1,5 +1,6 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(push, 1)
 
 
@@ -53,18 +54,18 @@ void __cdecl he_RunLevelTraining(char* t)
 	ENTITY_SLOT* p;
 	int h;
 
-	if (*(int*) (t + 0x70) == -2 || *(int*) (t + 0x70) == -1) {
+	if (((HE_ACTION_RECORD*) t)->f_70 == -2 || ((HE_ACTION_RECORD*) t)->f_70 == -1) {
 		he_FreeAction(t);
 		return;
 	}
 	if (t[0x78] & 4)
 		return;
-	if (*(int*) (t + 0x84) != -1 && cm_GetCommandStatus(*(int*) (t + 0x84)) == 0)
+	if (((HE_ACTION_RECORD*) t)->f_84 != -1 && cm_GetCommandStatus(((HE_ACTION_RECORD*) t)->f_84) == 0)
 		return;
-	*(int*) (t + 0x84) = -1;
-	switch (*(int*) (t + 0x70)) {
+	((HE_ACTION_RECORD*) t)->f_84 = -1;
+	switch (((HE_ACTION_RECORD*) t)->f_70) {
 	case 1:
-		e = ((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (t + 8)]);
+		e = ((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[((HE_ACTION_RECORD*) t)->house]);
 		gm_GetJobTrainingAttributes(gm_MapEntityStatRange(*(unsigned char*) (t + 0xb0)), &a, &b);
 		cm_BeginPacketFieldDelta((char*) e, e->entity_id);
 		c = gm_RandomMod(0x10) + 0x10;
@@ -73,7 +74,7 @@ void __cdecl he_RunLevelTraining(char* t)
 		cm_AppendPacketFieldValue(1, 1, b + 0x80, &c);
 		cm_RequestChangeAttribute();
 		cm_RequestSetEntityLevel(e->entity_id, *(unsigned char*) (t + 0xb0));
-		p = gm_LookupEntityRecordById(*(int*) (t + 0xac));
+		p = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) t)->f_ac.s32);
 		if (p == 0) {
 			*(pos14_7f4c00*) (t + 0x52) = (*&gm_GameTime);
 			cm_SendSetHE(-1, t);
@@ -86,8 +87,8 @@ void __cdecl he_RunLevelTraining(char* t)
 		cm_SendSetHE(-1, t);
 		return;
 	case 0:
-		e = ((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (t + 8)]);
-		p = gm_LookupEntityRecordById(*(int*) (t + 0xac));
+		e = ((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[((HE_ACTION_RECORD*) t)->house]);
+		p = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) t)->f_ac.s32);
 		if (p == 0) {
 			*(pos14_7f4c00*) (t + 0x52) = (*&gm_GameTime);
 			cm_SendSetHE(-1, t);
@@ -95,9 +96,9 @@ void __cdecl he_RunLevelTraining(char* t)
 		}
 		io_FormatTextBuffer(buf, 0x1a9b, e->entity_index);
 		t[0xb8]++;
-		*(short*) (t + 0x56) += 0x18;
+		((HE_ACTION_RECORD*) t)->f_56.s16 += 0x18;
 		cm_SendSetHE((unsigned char) t[0xb8] >= 3, t);
-		he_RegisterApEvent(p->entity_index.u16, buf, 0, -*(int*) (t + 0xb4));
+		he_RegisterApEvent(p->entity_index.u16, buf, 0, -((HE_ACTION_RECORD*) t)->f_b4.s32);
 		return;
 	}
 }

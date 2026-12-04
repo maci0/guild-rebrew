@@ -2,6 +2,7 @@
 #include <stdlib.h>
 
 #include "Develop/Units/d3/d3_particle_emitter.h"
+#include "Develop/Units/d3/d3_emitter_particle.h"
 #define STRIDE_453D80 0x54
 #define RAND_UNIT_453D80 0.000030518f
 #define TWO_PI_F_453D80 6.2831855f
@@ -49,127 +50,127 @@ unsigned char __cdecl d3_StepParticleEmitter(void* emitterArg, unsigned int tick
 	} else {
 		wanted = emitter->f_d8;
 	}
-	if (emitter->f_dc.s32 != 0 &&
-		*(unsigned char*) (emitter->f_dc.s32 + 0x5c) > 0) {
-		cnt = *(unsigned char*) (emitter->f_dc.s32 + 0x5c);
+	if (emitter->f_dc != 0 &&
+		*(unsigned char*) (emitter->f_dc + 0x5c) > 0) {
+		cnt = *(unsigned char*) (emitter->f_dc + 0x5c);
 	}
 	emitter->f_38 = 1.0f / (float) emitter->f_c4;
 	emitter->f_3c = 1.0f /
 		(float) (emitter->f_cc - emitter->f_c8);
-	particle = emitter->f_28.p;
+	particle = emitter->f_28;
 	n = 0;
 	i = 0;
 	while (i < emitter->f_d8) {
-		if (!(*(unsigned char*) (particle + 0x51) & 1)) {
+		if (!(((D3_EMITTER_PARTICLE*) particle)->flags & 1)) {
 			if (n < wanted &&
 				(!(emitter->f_d4 & 0x80) ||
 					emitter->f_d5 & 2)) {
 				n++;
-				*(float*) (particle + 0x10) = TWO_PI_F_453D80 *
+				((D3_EMITTER_PARTICLE*) particle)->f10 = TWO_PI_F_453D80 *
 					((float) rand() * RAND_UNIT_453D80);
-				*(float*) (particle + 0x14) = TWO_PI_F_453D80 *
+				((D3_EMITTER_PARTICLE*) particle)->f14 = TWO_PI_F_453D80 *
 					((float) rand() * RAND_UNIT_453D80);
-				*(float*) (particle + 0x18) = TWO_PI_F_453D80 *
+				((D3_EMITTER_PARTICLE*) particle)->f18 = TWO_PI_F_453D80 *
 					((float) rand() * RAND_UNIT_453D80);
-				*(float*) (particle + 0x1c) = TWO_PI_F_453D80 *
+				((D3_EMITTER_PARTICLE*) particle)->f1c = TWO_PI_F_453D80 *
 					((float) rand() * RAND_UNIT_453D80);
-				*(float*) (particle + 0x0c) = TWO_PI_F_453D80 *
+				((D3_EMITTER_PARTICLE*) particle)->f0c = TWO_PI_F_453D80 *
 					((float) rand() * RAND_UNIT_453D80);
-				*(unsigned char*) (particle + 0x50) = (i % cnt);
-				*(unsigned char*) (particle + 0x4e) = (unsigned char) (rand() &
+				((D3_EMITTER_PARTICLE*) particle)->f50 = (i % cnt);
+				((D3_EMITTER_PARTICLE*) particle)->f4e = (unsigned char) (rand() &
 					emitter->f_d0.u8[3]) +
 					emitter->f_d0.u8[2];
-				*(unsigned char*) (particle + 0x4d) = (unsigned char) (rand() &
+				((D3_EMITTER_PARTICLE*) particle)->f4d = (unsigned char) (rand() &
 					emitter->f_d0.u8[3]) +
 					emitter->f_d0.u8[1];
-				*(unsigned char*) (particle + 0x4c) = (unsigned char) (rand() &
+				((D3_EMITTER_PARTICLE*) particle)->f4c = (unsigned char) (rand() &
 					emitter->f_d0.u8[3]) +
 					emitter->f_d0.u8[0];
-				*(unsigned char*) (particle + 0x4f) = 0;
-				*(unsigned int*) (particle + 0x30) = tick;
+				((D3_EMITTER_PARTICLE*) particle)->f4f.u8 = 0;
+				((D3_EMITTER_PARTICLE*) particle)->f30 = tick;
 				s[0] = 2.0f * ((float) rand() * RAND_UNIT_453D80) - 1.0f;
 				s[1] = 2.0f * ((float) rand() * RAND_UNIT_453D80) - 1.0f;
 				s[2] = 2.0f * ((float) rand() * RAND_UNIT_453D80) - 1.0f;
-				*(float*) (particle + 0x20) = s[0] * emitter->f_68;
-				*(float*) (particle + 0x24) = s[1] * emitter->f_6c;
-				*(float*) (particle + 0x28) = s[2] * emitter->f_70;
+				((D3_EMITTER_PARTICLE*) particle)->f20 = s[0] * emitter->f_68;
+				((D3_EMITTER_PARTICLE*) particle)->f24 = s[1] * emitter->f_6c;
+				((D3_EMITTER_PARTICLE*) particle)->f28 = s[2] * emitter->f_70;
 				if (emitter->f_d4 & 0x40) {
 					r = (float) rand() * RAND_UNIT_453D80;
-					*(int*) (particle + 0x34) = (
+					((D3_EMITTER_PARTICLE*) particle)->f34.s32 = (
 						(float) tick -
 						r * (float) emitter->f_cc);
 				} else {
-					*(unsigned int*) (particle + 0x34) = tick;
+					((D3_EMITTER_PARTICLE*) particle)->f34.u32 = tick;
 				}
-				*(float*) (particle) = (float) rand() * RAND_UNIT_453D80;
-				*(float*) (particle + 4) = (float) rand() * RAND_UNIT_453D80;
-				*(float*) (particle + 8) = (float) rand() * RAND_UNIT_453D80;
-				*(float*) (particle) *= emitter->f_8c;
-				*(float*) (particle + 4) *= emitter->f_90;
-				*(float*) (particle + 8) *= emitter->f_94;
-				*(unsigned char*) (particle + 0x51) |= 1;
+				((D3_EMITTER_PARTICLE*) particle)->f00 = (float) rand() * RAND_UNIT_453D80;
+				((D3_EMITTER_PARTICLE*) particle)->f04 = (float) rand() * RAND_UNIT_453D80;
+				((D3_EMITTER_PARTICLE*) particle)->f08 = (float) rand() * RAND_UNIT_453D80;
+				((D3_EMITTER_PARTICLE*) particle)->f00 *= emitter->f_8c;
+				((D3_EMITTER_PARTICLE*) particle)->f04 *= emitter->f_90;
+				((D3_EMITTER_PARTICLE*) particle)->f08 *= emitter->f_94;
+				((D3_EMITTER_PARTICLE*) particle)->flags |= 1;
 			}
 		} else {
-			dt = (tick - *(unsigned int*) (particle + 0x30));
+			dt = (tick - ((D3_EMITTER_PARTICLE*) particle)->f30);
 			if (dt > 150.0f) {
-				*(unsigned int*) (particle + 0x34) +=
-					tick - *(unsigned int*) (particle + 0x30);
+				((D3_EMITTER_PARTICLE*) particle)->f34.u32 +=
+					tick - ((D3_EMITTER_PARTICLE*) particle)->f30;
 				dt = 0.0f;
 			}
-			*(unsigned int*) (particle + 0x30) = tick;
+			((D3_EMITTER_PARTICLE*) particle)->f30 = tick;
 			if (emitter->f_d4 & 0x1f) {
-				*(unsigned char*) (particle + 0x50) = (
-					(int) (tick - *(unsigned int*) (particle + 0x34)) /
+				((D3_EMITTER_PARTICLE*) particle)->f50 = (
+					(int) (tick - ((D3_EMITTER_PARTICLE*) particle)->f34.u32) /
 					(emitter->f_d4 & 0x1f) % cnt);
 			}
-			*(float*) (particle + 0x10) += dt * emitter->f_58;
-			*(float*) (particle + 0x14) += dt * emitter->f_5c;
-			*(float*) (particle + 0x18) += dt * emitter->f_60;
-			*(float*) (particle + 0x1c) += dt * emitter->f_64;
-			t = *(float*) (particle + 0x10) = fmod(*(float*) (particle + 0x10),
+			((D3_EMITTER_PARTICLE*) particle)->f10 += dt * emitter->f_58;
+			((D3_EMITTER_PARTICLE*) particle)->f14 += dt * emitter->f_5c;
+			((D3_EMITTER_PARTICLE*) particle)->f18 += dt * emitter->f_60;
+			((D3_EMITTER_PARTICLE*) particle)->f1c += dt * emitter->f_64;
+			t = ((D3_EMITTER_PARTICLE*) particle)->f10 = fmod(((D3_EMITTER_PARTICLE*) particle)->f10,
 				TWO_PI_D_453D80);
-			u = *(float*) (particle + 0x14) = fmod(*(float*) (particle + 0x14),
+			u = ((D3_EMITTER_PARTICLE*) particle)->f14 = fmod(((D3_EMITTER_PARTICLE*) particle)->f14,
 				TWO_PI_D_453D80);
-			v = *(float*) (particle + 0x18) = fmod(*(float*) (particle + 0x18),
+			v = ((D3_EMITTER_PARTICLE*) particle)->f18 = fmod(((D3_EMITTER_PARTICLE*) particle)->f18,
 				TWO_PI_D_453D80);
-			w = *(float*) (particle + 0x1c) = fmod(*(float*) (particle + 0x1c),
+			w = ((D3_EMITTER_PARTICLE*) particle)->f1c = fmod(((D3_EMITTER_PARTICLE*) particle)->f1c,
 				TWO_PI_D_453D80);
-			*(float*) (particle + 0x0c) = fmod(
-				*(float*) (particle + 0x0c) + dt * emitter->f_bc,
+			((D3_EMITTER_PARTICLE*) particle)->f0c = fmod(
+				((D3_EMITTER_PARTICLE*) particle)->f0c + dt * emitter->f_bc,
 				TWO_PI_D_453D80);
-			*(float*) (particle) += dt * emitter->f_98;
-			*(float*) (particle + 4) += dt * emitter->f_9c;
-			*(float*) (particle + 8) += dt * emitter->f_a0;
-			s[0] = emitter->f_80 + *(float*) (particle);
-			s[1] = emitter->f_84 + *(float*) (particle + 4);
-			s[2] = emitter->f_88 + *(float*) (particle + 8);
-			*(float*) (particle + 0x20) += dt * s[0];
-			*(float*) (particle + 0x24) += dt * s[1];
-			*(float*) (particle + 0x28) += dt * s[2];
+			((D3_EMITTER_PARTICLE*) particle)->f00 += dt * emitter->f_98;
+			((D3_EMITTER_PARTICLE*) particle)->f04 += dt * emitter->f_9c;
+			((D3_EMITTER_PARTICLE*) particle)->f08 += dt * emitter->f_a0;
+			s[0] = emitter->f_80 + ((D3_EMITTER_PARTICLE*) particle)->f00;
+			s[1] = emitter->f_84 + ((D3_EMITTER_PARTICLE*) particle)->f04;
+			s[2] = emitter->f_88 + ((D3_EMITTER_PARTICLE*) particle)->f08;
+			((D3_EMITTER_PARTICLE*) particle)->f20 += dt * s[0];
+			((D3_EMITTER_PARTICLE*) particle)->f24 += dt * s[1];
+			((D3_EMITTER_PARTICLE*) particle)->f28 += dt * s[2];
 			s[0] = sin(t);
 			s[1] = sin(u);
 			s[2] = sin(v);
 			s[3] = sin(w);
-			*(float*) (particle + 0x38) = emitter->f_48 * s[0] +
-				*(float*) (particle + 0x20);
-			*(float*) (particle + 0x3c) = emitter->f_4c * s[1] +
-				*(float*) (particle + 0x24);
-			*(float*) (particle + 0x40) = emitter->f_50 * s[2] +
-				*(float*) (particle + 0x28);
-			*(float*) (particle + 0x48) = emitter->f_54 * s[3] +
+			((D3_EMITTER_PARTICLE*) particle)->f38 = emitter->f_48 * s[0] +
+				((D3_EMITTER_PARTICLE*) particle)->f20;
+			((D3_EMITTER_PARTICLE*) particle)->f3c = emitter->f_4c * s[1] +
+				((D3_EMITTER_PARTICLE*) particle)->f24;
+			((D3_EMITTER_PARTICLE*) particle)->f40.f32 = emitter->f_50 * s[2] +
+				((D3_EMITTER_PARTICLE*) particle)->f28;
+			((D3_EMITTER_PARTICLE*) particle)->f48 = emitter->f_54 * s[3] +
 				emitter->f_e4.f32;
-			*(float*) (particle + 0x44) = emitter->f_b8 *
-				(float) sin(*(float*) (particle + 0x0c)) + emitter->f_c0;
+			((D3_EMITTER_PARTICLE*) particle)->f44 = emitter->f_b8 *
+				(float) sin(((D3_EMITTER_PARTICLE*) particle)->f0c) + emitter->f_c0;
 			if ((emitter->f_b0.f32 < 0.0f &&
-					*(float*) (particle + 0x40) < emitter->f_b0.f32) ||
+					((D3_EMITTER_PARTICLE*) particle)->f40.f32 < emitter->f_b0.f32) ||
 				(emitter->f_b0.f32 > 0.0f &&
-					*(float*) (particle + 0x40) > emitter->f_b0.f32)) {
-				*(int*) (particle + 0x40) = emitter->f_b0.s32;
-				*(float*) (particle) *= emitter->f_a4;
-				*(float*) (particle + 4) *= emitter->f_a8;
-				*(float*) (particle + 8) *= emitter->f_ac;
+					((D3_EMITTER_PARTICLE*) particle)->f40.f32 > emitter->f_b0.f32)) {
+				((D3_EMITTER_PARTICLE*) particle)->f40.s32 = emitter->f_b0.s32;
+				((D3_EMITTER_PARTICLE*) particle)->f00 *= emitter->f_a4;
+				((D3_EMITTER_PARTICLE*) particle)->f04 *= emitter->f_a8;
+				((D3_EMITTER_PARTICLE*) particle)->f08 *= emitter->f_ac;
 			}
-			age = (tick - *(unsigned int*) (particle + 0x34));
+			age = (tick - ((D3_EMITTER_PARTICLE*) particle)->f34.u32);
 			if (age < emitter->f_c4) {
 				fade = 1.0f - (float) (emitter->f_c4 - age) *
 					emitter->f_38;
@@ -184,7 +185,7 @@ unsigned char __cdecl d3_StepParticleEmitter(void* emitterArg, unsigned int tick
 				particle[0x4f] = (char) MAX(0.0f, MIN(255.0f,
 					fade * *(float*) (particle + 0x44)));
 			} else {
-				*(unsigned char*) (particle + 0x51) &= 0xfe;
+				((D3_EMITTER_PARTICLE*) particle)->flags &= 0xfe;
 				(emitter->f_20.s32)++;
 			}
 		}

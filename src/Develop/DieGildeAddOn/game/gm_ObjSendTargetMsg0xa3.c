@@ -1,4 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -53,18 +55,18 @@ int __cdecl gm_ObjSendTargetMsg0xa3(char* e, char* request)
 	if (r == 0) {
 		return 0;
 	}
-	*(int*) (msg + 8) = *(int*) (r + 4);
+	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((ENTITY_SLOT*) r)->entity_id.s32;
 	msg[4] = 0xa3;
-	*(int*) (msg + 0xc) = -1;
-	*(int*) (msg + 0x28) = (*(int*)&gm_GameTime);
-	*(int*) (msg + 0x2c) = (*(int*)&gm_GameTimeHour);
-	*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
-	*(short*) (msg + 0x34) = gm_GameTimeTailWord;
+	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
+	((HE_MESSAGE_HEADER*) msg)->f_28 = (*(int*)&gm_GameTime);
+	((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = (*(int*)&gm_GameTimeHour);
+	((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
+	((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
 	msg[0x36] = 1;
 	cm_SendCopyEntityData(msg);
 	if (e[2] == 6) {
 		p = gm_LookupSpecialObjectRecord(**(unsigned short**) request, &out);
-		io_FormatTextBuffer(buf, *(unsigned short*) (p + 0x18) + 1, *(unsigned short*) r);
+		io_FormatTextBuffer(buf, *(unsigned short*) (p + 0x18) + 1, ((ENTITY_SLOT*) r)->entity_index.u16);
 		io_FormatTextBuffer(line, 0xfe8, buf);
 		d2_ShowUseObjDialog(line);
 	}

@@ -4,6 +4,9 @@
 
 // SIZE 0xe
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Kind {
 	char pad0[0x231];
 	unsigned char slots_a;
@@ -64,7 +67,7 @@ int __cdecl gm_HandleMsg2eSendAction4a(int* request)
 	kind = &((Kind*)lpGebaeudePROT)[chosen[0]];
 	for (i = 0; i < 768; i++) {
 		rec = gm_EntitySlotTable + i * 540;
-		if (rec[2] == 0 && *(unsigned char**) (rec + 0x16c) == chosen) {
+		if (rec[2] == 0 && ((ENTITY_SLOT*) rec)->home_building.up == chosen) {
 			if (gm_CalcEntityFavor(*e, i, 1) < lim)
 				goto fail;
 			cnt++;
@@ -77,14 +80,14 @@ int __cdecl gm_HandleMsg2eSendAction4a(int* request)
 		memset(message, 0, sizeof(message));
 		v = *(int*) (chosen + 1);
 		message[4] = 0x4a;
-		*(int*) (message + 0xc) = v;
+		((HE_MESSAGE_HEADER*) message)->f_c.s32 = v;
 		message[0x36] = 1;
 		*(int*) (message + 0x5c) = v;
-		*(int*) (message + 8) = *(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 540 + 4);
+		((HE_MESSAGE_HEADER*) message)->f_8.s32 = *(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 540 + 4);
 		*(pos14_7f4c00*) (message + 0x28) = (*&gm_GameTime);
 		*(short*) (message + 0x64) = *(unsigned short*) (request + 1) + 0x12e7;
-		*(int*) (message + 0x58) = *(int*) (e + 2);
-		*(int*) (message + 0x60) = *(int*) (p + 2);
+		*(int*) (message + 0x58) = ((ENTITY_SLOT*) e)->entity_id.s32;
+		*(int*) (message + 0x60) = ((OBJECT_INSTANCE*) p)->entity_id.s32;
 		cm_SendCopyEntityData(message);
 		return 0;
 	}

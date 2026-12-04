@@ -2,6 +2,8 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 
@@ -25,19 +27,19 @@ int __cdecl ai_RunBetriebBauen(char* actor, char* building_spec, char* target_ar
 		if (owner_building == 0) {
 			return 0;
 		}
-		gm_BuyBuilding(*(int*) (building_spec + 4), *(int*) (actor + 4), *(int*) (owner_building + 0xb0), owner_building, 1);
+		gm_BuyBuilding(*(int*) (building_spec + 4), *(int*) (actor + 4), ((HE_ACTION_RECORD*) owner_building)->f_b0, owner_building, 1);
 		return 0x13;
 	}
 	if (*target_arg == 4) {
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x1e;
-		*(int*) (msg + 8) = *(int*) (actor + 4);
-		*(int*) (msg + 0xc) = *(int*) (target_arg + 4);
+		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
+		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (target_arg + 4);
 		msg[0x36] = 1;
-		*(int*) (msg + 0x28) = (*(int*)&gm_GameTime);
-		*(int*) (msg + 0x2c) = (*(int*)&gm_GameTimeHour);
-		*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
-		*(short*) (msg + 0x34) = gm_GameTimeTailWord;
+		((HE_MESSAGE_HEADER*) msg)->f_28 = (*(int*)&gm_GameTime);
+		((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = (*(int*)&gm_GameTimeHour);
+		((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
+		((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (target_arg + 4);
 		cm_SendLogAction(g_67e968);
 		cm_RequestMoveCredits(-1, *(int*) (actor + 4), (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (building_spec + 4)) * 0.3f));

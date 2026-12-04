@@ -10,10 +10,10 @@ typedef struct ENTITY_SLOT {
         unsigned short u16;
     } entity_index;
     union { /* +0x002 */
+        short s16;
         char c;
         unsigned char u8;
     } entity_state;
-    unsigned char pad_3[0x1]; /* +0x003 */
     union { /* +0x004 */
         int s32;
         unsigned int u32;
@@ -170,6 +170,7 @@ typedef struct ENTITY_SLOT {
     union { /* +0x1b4 */
         int s32;
         unsigned int u32;
+        char c;
         unsigned char u8;
     } f_1b4;
     int f_1b8; /* +0x1b8 */

@@ -5,6 +5,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 /* 0xf8-byte message panel record handed to cm_SendCopyEntityData. */
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	int f0;                     /* 0x00 */
 	unsigned char b4;           /* 0x04 */
@@ -130,7 +131,7 @@ void __cdecl d2_RunBlutracheDialog(char* entity)
 			val = max_val;
 		}
 		d2_SetElementValue(control, 0, max_val, val, 1);
-		io_FormatTextBuffer(text, val + 0x41d0, *(unsigned short*) target);
+		io_FormatTextBuffer(text, val + 0x41d0, ((ENTITY_SLOT*) target)->entity_index.u16);
 		d2_SetForm(dialog, 1);
 		io_AppendText((char*) ((int) str_dollar_C));
 		io_AppendText((char*) (0x41d6), 0x41c1, val + 0x41c4, text);
@@ -155,7 +156,7 @@ void __cdecl d2_RunBlutracheDialog(char* entity)
 					pkt.val = val;
 					pkt.f8 = ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 					pkt.pos = gm_GameTime;
-					pkt.target_id = *(int*) (target + 4);
+					pkt.target_id = ((ENTITY_SLOT*) target)->entity_id.s32;
 					cm_SendCopyEntityData(&pkt);
 					io_FormatTextBuffer(text, 0x41da, 0x41c1);
 					sprintf(buf, str_WAHRSAGERIN_FLUCH_0_d, val);

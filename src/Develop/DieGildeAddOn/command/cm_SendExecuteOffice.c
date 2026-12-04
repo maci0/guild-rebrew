@@ -3,6 +3,7 @@
 
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 #pragma pack(push, 1)
 
 typedef struct
@@ -22,7 +23,7 @@ int __cdecl cm_SendExecuteOffice(char* data)
 {
 	char buf[0x9c];
 
-	buf[0] = 0x45;
+	buf[0] = cmdt_EXECUTE_OFFICE;
 	*(Packed15*) (buf + 0x10) = *(Packed15*) data;
 	return cm_EnqueueClientPacket((struct pkt99*) buf);
 }

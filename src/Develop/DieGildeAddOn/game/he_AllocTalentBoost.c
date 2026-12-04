@@ -1,5 +1,6 @@
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -18,8 +19,8 @@ void __cdecl he_AllocTalentBoost(char* obj)
 	unsigned char tilt;
 	int t;
 
-	idx = *(unsigned short*) (obj + 8);
-	type = *(unsigned char*) (obj + 0xae);
+	idx = ((HE_ACTION_RECORD*) obj)->house;
+	type = ((HE_ACTION_RECORD*) obj)->f_ac.u8[2];
 	shade = *(unsigned char*) (type + idx * 0x21c + 0x7f4d20);
 	if (*(float*) 0x66413c <= (float) shade) {
 		he_FreeAction(obj);
@@ -34,16 +35,16 @@ void __cdecl he_AllocTalentBoost(char* obj)
 			}
 			otherAction = he_fn_Handlung();
 		}
-		idx = *(unsigned short*) (obj + 8);
-		type = *(unsigned char*) (obj + 0xae);
+		idx = ((HE_ACTION_RECORD*) obj)->house;
+		type = ((HE_ACTION_RECORD*) obj)->f_ac.u8[2];
 		shade = *(unsigned char*) (type + idx * 0x21c + 0x7f4d20);
 		t = ((float) shade * *(float*) 0x664168 + flt_1_0);
 		tilt = t;
 		tilt = (tilt + 2);
 		tilt = (tilt * 2);
-		*(unsigned char*) (obj + 0xac) = 0x15;
-		*(int*) (obj + 0x70) = 0;
-		*(unsigned char*) (obj + 0xad) = tilt;
+		((HE_ACTION_RECORD*) obj)->f_ac.u8[0] = 0x15;
+		((HE_ACTION_RECORD*) obj)->f_70 = 0;
+		((HE_ACTION_RECORD*) obj)->f_ac.u8[1] = tilt;
 		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 		if (gm_AllEntitiesControllable != 0) {
 			gm_AddTime(obj + 0x52, 0, 0, 1);

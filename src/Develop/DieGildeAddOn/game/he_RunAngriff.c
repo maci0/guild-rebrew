@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/cutscene_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #if defined(REBREW_GOLD)
 #define gm_StartFilteredEntitySearch gm_StartFilteredEntitySearch
 #define gm_NextEntityQueryMatch gm_NextEntityQueryMatch
@@ -24,7 +26,7 @@ int __cdecl fcn_00545e80(int a, int b, char* s, int c, int d, int e, int f,
     int g, int h);
 int __cdecl cm_EnqueueStagedPacket(void* p);
 int* __cdecl cm_GetCommandResult(int h);
-char* __cdecl cut_FindCutsceneById(int h);
+CUTSCENE_RECORD* __cdecl cut_FindCutsceneById(int h);
 char* __cdecl gm_SetupEntityQuery(char* p);
 void __cdecl he_FreeAction(char* e);
 int __cdecl cut_GetBuildingCombatType(char* e);
@@ -67,10 +69,10 @@ void __cdecl he_RunAngriff(char* ent)
 	char text[0x800];
 	count = 0;
 	value = 1.0f;
-	switch (*(int*) (ent + 0x70)) {
+	switch (((HE_ACTION_RECORD*) ent)->f_70) {
 	case 0:
-		e2 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xac));
-		target = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xb0));
+		e2 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_ac.s32);
+		target = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
 		if (e2 != 0 && target != 0) {
 			ids = (int*) (ent + 0x8c);
 			count = 8;
@@ -92,7 +94,7 @@ void __cdecl he_RunAngriff(char* ent)
 
 
 			gm_AddTime(ent + 0x52, 0, 10, 0);
-			*(int*) (ent + 0x70) = 1;
+			((HE_ACTION_RECORD*) ent)->f_70 = 1;
 			return;
 		}
 		he_FreeAction(ent);
@@ -117,21 +119,21 @@ void __cdecl he_RunAngriff(char* ent)
 
 
 		gm_AddTime(ent + 0x52, 0, 0, 1);
-		*(int*) (ent + 0x70) = 2;
+		((HE_ACTION_RECORD*) ent)->f_70 = 2;
 		return;
 	case 2:
-		e2 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xb0));
+		e2 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
 		if (e2 == 0) {
-			*(int*) (ent + 0x70) = -1;
+			((HE_ACTION_RECORD*) ent)->f_70 = -1;
 			return;
 		}
 		j = (ANGRIFF_VA_7F4CA0
 		    + *(unsigned short*) (e2 + 0x27) * 0x21c);
 		i = (ANGRIFF_VA_7F4CA0
-		    + *(unsigned short*) (ent + 8) * 0x21c);
+		    + ((HE_ACTION_RECORD*) ent)->house * 0x21c);
 		slot = gm_GetBuildingTechEffect(e2, 5, 1);
 		prob = ((double) slot * 0.01 + 1.0);
-		e2 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xb0));
+		e2 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
 		target = gm_QueryEntities(*(int*) (e2 + 0x5d), 1, 0, 0xca);
 		count = (int) target;
 		while (target != 0) {
@@ -179,7 +181,7 @@ void __cdecl he_RunAngriff(char* ent)
 			*(int*) (msg + 0x100) = -1;
 			*(int*) (msg + 0x104) = -1;
 			*(int*) (msg + 0x108) = -1;
-			e2 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xb0));
+			e2 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
 			*(int*) (msg + 0x10c) = *(int*) (e2 + 1);
 			slot = 0;
 			e2 = ent + 0x8c;
@@ -201,18 +203,18 @@ void __cdecl he_RunAngriff(char* ent)
 
 
 				gm_AddTime((char*) msg + 0x18, 0, 0x1e, 0);
-				*(int*) (ent + 0xb4) = cm_EnqueueStagedPacket(msg);
+				((HE_ACTION_RECORD*) ent)->f_b4.s32 = cm_EnqueueStagedPacket(msg);
 				*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
 
 
 				gm_AddTime(ent + 0x52, 0, 0, 1);
-				*(int*) (ent + 0x70) = 3;
+				((HE_ACTION_RECORD*) ent)->f_70 = 3;
 				goto tail;
 			}
-			e2 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xb0));
-			target = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xac));
+			e2 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
+			target = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_ac.s32);
 			j = gm_TransferAndSellAssets(target, e2, (char*) (ANGRIFF_VA_7F4CA0
-			    + *(unsigned short*) (ent + 8) * 0x21c),
+			    + ((HE_ACTION_RECORD*) ent)->house * 0x21c),
 			    (char*) (ANGRIFF_VA_7F4CA0
 			    + *(unsigned short*) (e2 + 0x27) * 0x21c));
 			if (e2 != 0) {
@@ -226,16 +228,16 @@ void __cdecl he_RunAngriff(char* ent)
 			    (int) *(unsigned short*) (target + 0x27),
 			    target, j);
 			fcn_00545e80(*(int*) (gm_EntityIdField
-			    + *(unsigned short*) (ent + 8) * 0x21c),
+			    + ((HE_ACTION_RECORD*) ent)->house * 0x21c),
 			    -1, text, 0, 0x5f0, *(int*) (e2 + 1), -1, 0, 0);
 			*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
 
 
 			gm_AddTime(ent + 0x52, 0, 0, 1);
-			*(int*) (ent + 0x70) = 5;
+			((HE_ACTION_RECORD*) ent)->f_70 = 5;
 tail:
 			if (count != 0) {
-				e2 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xb0));
+				e2 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
 				if (e2 != 0) {
 					cm_SendRemoveLinkedObject(*(int*) (e2 + 1), -1,
 					    *(int*) ((char*) count + 2));
@@ -243,13 +245,13 @@ tail:
 			}
 			return;
 		}
-		e2 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xb0));
-		target = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xac));
+		e2 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
+		target = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_ac.s32);
 		j = cut_GetBuildingCombatType(e2) + 0x1125;
 		io_FormatTextBuffer(text, 0x114b, j,
 		    (int) *(unsigned short*) (target + 0x27), target, j);
 		fcn_00545e80(*(int*) (gm_EntityIdField
-		    + *(unsigned short*) (ent + 8) * 0x21c),
+		    + ((HE_ACTION_RECORD*) ent)->house * 0x21c),
 		    -1, text, 0, 0x5f0, *(int*) (target + 1), -1, 0, 0);
 		if (*(unsigned char*) (ANGRIFF_VA_7F4CA2
 		    + *(unsigned short*) (target + 0x27) * 0x21c) == 6
@@ -261,22 +263,22 @@ tail:
 			    -1, text, 0, 0x5f0,
 			    *(int*) (target + 1), -1, 0, 0);
 		}
-		*(int*) (ent + 0x70) = 5;
+		((HE_ACTION_RECORD*) ent)->f_70 = 5;
 		return;
 	case 3:
-		if (cm_GetCommandStatus(*(int*) (ent + 0xb4)) == 0) {
+		if (cm_GetCommandStatus(((HE_ACTION_RECORD*) ent)->f_b4.s32) == 0) {
 			return;
 		}
-		target = (char*) cm_GetCommandResult(*(int*) (ent + 0xb4));
-		*(int*) (ent + 0xb8) = *(int*) target;
+		target = (char*) cm_GetCommandResult(((HE_ACTION_RECORD*) ent)->f_b4.s32);
+		((HE_ACTION_RECORD*) ent)->f_b8 = *(int*) target;
 		*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
 
 
 		gm_AddTime(ent + 0x52, 0, 1, 0);
-		*(int*) (ent + 0x70) = 4;
+		((HE_ACTION_RECORD*) ent)->f_70 = 4;
 		return;
 	case 4:
-		if (cut_FindCutsceneById(*(int*) (ent + 0xb8)) != 0) {
+		if (cut_FindCutsceneById(((HE_ACTION_RECORD*) ent)->f_b8) != 0) {
 			*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
 
 
@@ -287,12 +289,12 @@ tail:
 
 
 		gm_AddTime(ent + 0x52, 0, 0, 1);
-		*(int*) (ent + 0x70) = 5;
+		((HE_ACTION_RECORD*) ent)->f_70 = 5;
 		return;
 	case -2:
 	case -1:
 	case 5:
-		e2 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xb0));
+		e2 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
 		if (e2 != 0) {
 			slot = (int) gm_SetupEntityQuery(e2);
 		}

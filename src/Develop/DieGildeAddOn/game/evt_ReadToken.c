@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 #include <stdlib.h>
+#include "Develop/DieGildeAddOn/game/script_token_kinds.h"
 extern char g_14cb3b0[]; extern int g_6b25b0, g_6b23a4;
 extern char* evt_CurrentScript;
 extern int g_6b7eb4;
@@ -45,10 +46,10 @@ void __cdecl evt_ReadToken(char* s, void* t_arg)
 	q = LEX_426680;
 	found = 0;
 	if (q[0] == 0 || q[1] == 0) {
-		t->type = 0xc;
+		t->type = evt_TOKEN_END;
 		return;
 	}
-	t->type = 0;
+	t->type = evt_TOKEN_TEXT;
 	start = 0;
 	while (s[start] == ' ' && start < strlen(s)) {
 		start++;
@@ -92,14 +93,14 @@ void __cdecl evt_ReadToken(char* s, void* t_arg)
 	c = buf[0];
 	for (j = 1; j < 9; j++) {
 		if (c == *(g_14cb3b0 + (j - 1) * 0x10) && evt_MatchTokenPrefix(buf, (g_14cb3b0 + (j - 1) * 0x10)) != 0) {
-			t->type = 0xa;
+			t->type = evt_TOKEN_KEYWORD;
 			t->u.num = j;
 			return;
 		}
 	}
 	for (j = 1; j < 0x1e; j++) {
 		if (c == *(char*) (((int) &g_14cb3b0 + 0x490) + j * 5) && evt_MatchTokenPrefix(buf, (char*) (((int) &g_14cb3b0 + 0x490) + j * 5)) != 0) {
-			t->type = 1;
+			t->type = evt_TOKEN_DELIMITER;
 			t->u.num = j;
 			if (j == 0xe) {
 				q = strchr(LEX_426680, '"');
@@ -107,7 +108,7 @@ void __cdecl evt_ReadToken(char* s, void* t_arg)
 					memcpy(t->u.text, LEX_426680, q - LEX_426680);
 					t->u.text[q - LEX_426680] = 0;
 				}
-				t->type = 7;
+				t->type = evt_TOKEN_STRING;
 				LEX_426680 = q + 1;
 			}
 			g_6b7eb4 = j;
@@ -129,40 +130,40 @@ void __cdecl evt_ReadToken(char* s, void* t_arg)
 	}
 	if (r != 0) {
 		if (strchr(buf, '.')) {
-			t->type = 6;
+			t->type = evt_TOKEN_FLOAT;
 			t->u.fnum = atof(buf);
 		} else {
-			t->type = 5;
+			t->type = evt_TOKEN_INTEGER;
 			t->u.num = atoi(buf);
 		}
 	} else {
 		if ((p = evt_FindSymbol(evt_CurrentScript, buf)) != 0) {
-			t->type = 2;
+			t->type = evt_TOKEN_SYMBOL;
 			t->u.sym = p;
 			return;
 		}
 		if ((r = evt_ClassifyScriptType(buf)) != 0) {
-			t->type = 8;
+			t->type = evt_TOKEN_SCRIPT_TYPE;
 			t->u.num = r;
 			return;
 		}
 		if ((p = evt_FindDefinition(evt_CurrentScript, buf)) != 0) {
-			t->type = 3;
+			t->type = evt_TOKEN_DEFINITION;
 			t->u.sym = p;
 			return;
 		}
 		if ((p = evt_FindCommand(buf)) != 0) {
-			t->type = 4;
+			t->type = evt_TOKEN_COMMAND;
 			t->u.sym = p;
 			return;
 		}
 		if ((p = evt_FindChildScript(evt_CurrentScript, buf)) != 0) {
-			t->type = 0xb;
+			t->type = evt_TOKEN_CHILD_SCRIPT;
 			t->u.sym = p;
 			return;
 		}
 	}
-	if (t->type != 0) {
+	if (t->type != evt_TOKEN_TEXT) {
 		return;
 	}
 	strcpy(t->u.text, buf);

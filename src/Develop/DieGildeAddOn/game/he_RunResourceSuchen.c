@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char g_7f4c00[];
 extern char* lpObjektePROT;
 extern unsigned short g_7f3ee4;
@@ -37,21 +38,21 @@ void __cdecl he_RunResourceSuchen(char* obj)
 	int n;
 	int total;
 
-	switch (*(int*) (obj + 0x70)) {
+	switch (((HE_ACTION_RECORD*) obj)->f_70) {
 	case 0:
-		*(int*) (obj + 0x70) = *(int*) (obj + 0x70) + 1;
+		((HE_ACTION_RECORD*) obj)->f_70 = ((HE_ACTION_RECORD*) obj)->f_70 + 1;
 		return;
 	case 1:
-		if (*(int*) (obj + 0x14) != 0 || *(int*) (obj + 0x18) != 0) {
+		if (((HE_ACTION_RECORD*) obj)->f_14 != 0 || ((HE_ACTION_RECORD*) obj)->f_18 != 0) {
 			if (gm_CompareGameTime(obj + 0x52, (int) &g_7f4c00) >= 0) {
 				return;
 			}
-			gm_ResolveEntityById((void**) &ref1, 0, 0, *(int*) (obj + 0xac));
+			gm_ResolveEntityById((void**) &ref1, 0, 0, ((HE_ACTION_RECORD*) obj)->f_ac.s32);
 			if (ref1 == 0) {
-				*(int*) (obj + 0x70) = -1;
+				((HE_ACTION_RECORD*) obj)->f_70 = -1;
 				return;
 			}
-			gm_ResolveEntityById(0, (void**) &ref2, 0, *(int*) (obj + 0xb0));
+			gm_ResolveEntityById(0, (void**) &ref2, 0, ((HE_ACTION_RECORD*) obj)->f_b0);
 			ent = (OBJECT_INSTANCE*) gm_QueryEntities(ref2->children, 1, 4, 0x17);
 			while (ent != 0) {
 				if (ent->f_e == 1) {
@@ -94,8 +95,8 @@ void __cdecl he_RunResourceSuchen(char* obj)
 				rec = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[ent->type.u16]);
 				total = (gm_RandomMod(((OBJECT_PROTOTYPE *)rec)->value_036 * 0x1e) +
 					((OBJECT_PROTOTYPE *)rec)->value_036 * 0x1e) *
-					(*(int*) (obj + 0x18) + *(int*) (obj + 0x14));
-				cm_SendSellObjekt(*(int*) (obj + 0xb4), -1, ent->type.u16,
+					(((HE_ACTION_RECORD*) obj)->f_18 + ((HE_ACTION_RECORD*) obj)->f_14);
+				cm_SendSellObjekt(((HE_ACTION_RECORD*) obj)->f_b4.s32, -1, ent->type.u16,
 					total, gm_ActiveTownIndex, 0);
 				io_FormatTextBuffer(msg, 0x1bb8, ent->type.u16 * 2 + 0x9a8,
 					(int) ref1, total);

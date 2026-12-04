@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char g_7f4c00[];
 extern char g_6a5a10[];
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
@@ -27,8 +28,8 @@ void __cdecl he_RunCaptiveReleaseOffer(int action)
 	int state;
 	int selection;
 
-	a = gm_LookupEntityRecordById(*(int*) (action + 0xac));
-	b = gm_LookupEntityRecordById(*(int*) (action + 0xb0));
+	a = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
+	b = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_b0);
 	if (!a || !b) {
 		he_FreeAction(action);
 		return;
@@ -37,16 +38,16 @@ void __cdecl he_RunCaptiveReleaseOffer(int action)
 		if (gm_CompareGameTime((char*) action + 0x52, (int) &g_7f4c00) > 0) {
 			return;
 		}
-		*(int*) (action + 0x70) = 2;
+		((HE_ACTION_RECORD*) action)->f_70 = 2;
 	}
-	state = *(int*) (action + 0x70);
+	state = ((HE_ACTION_RECORD*) action)->f_70;
 	switch (state) {
 	case 0:
 		d2_CreateActionPopupSlot(action, 0, 0, (int) &g_6a5a10, 0x5ec);
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 0);
 		entityId = a->entity_index.u16;
-		io_AppendText((char*) (0x19b2), entityId, *(int*) (action + 0xb4), entityId, entityId);
-		*(int*) (action + 0x70) = *(int*) (action + 0x70) + 1;
+		io_AppendText((char*) (0x19b2), entityId, ((HE_ACTION_RECORD*) action)->f_b4.s32, entityId, entityId);
+		((HE_ACTION_RECORD*) action)->f_70 = ((HE_ACTION_RECORD*) action)->f_70 + 1;
 		return;
 	case 1:
 		if (g_100f884 != *(int*) (*(int*) (action + 0x74) + 8)) {
@@ -61,7 +62,7 @@ void __cdecl he_RunCaptiveReleaseOffer(int action)
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
 			cm_SendBlockCharacter(a->entity_id.s32, -(unsigned int) a->f_1b1.u8, 0);
 		} else if (selection == 1) {
-			io_FormatTextBuffer(buf, 0x19b4, b->entity_index.u16, *(int*) (action + 0xb4));
+			io_FormatTextBuffer(buf, 0x19b4, b->entity_index.u16, ((HE_ACTION_RECORD*) action)->f_b4.s32);
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
 		}
 		d2_CloseActionPopup(action);
@@ -75,12 +76,12 @@ void __cdecl he_RunCaptiveReleaseOffer(int action)
 	case 2:
 
 
-		if (gm_RollFavorRatioCheck(a->entity_index.u16, b->entity_index.u16, *(int*) (action + 0xb4), a->f_1b1.u8 * 16000)) {
+		if (gm_RollFavorRatioCheck(a->entity_index.u16, b->entity_index.u16, ((HE_ACTION_RECORD*) action)->f_b4.s32, a->f_1b1.u8 * 16000)) {
 			io_FormatTextBuffer(buf, 0x19b3, b->entity_index.u16);
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
 			cm_SendBlockCharacter(a->entity_id.s32, -(unsigned int) a->f_1b1.u8, 0);
 		} else {
-			io_FormatTextBuffer(buf, 0x19b4, b->entity_index.u16, *(int*) (action + 0xb4));
+			io_FormatTextBuffer(buf, 0x19b4, b->entity_index.u16, ((HE_ACTION_RECORD*) action)->f_b4.s32);
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
 			cm_RequestCopyEntityData(a->entity_id.s32, b->entity_id.s32, 10, 1);
 		}

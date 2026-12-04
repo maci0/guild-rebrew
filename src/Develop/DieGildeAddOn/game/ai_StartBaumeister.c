@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct Blk24 {
 	unsigned char kind;
 	char pad1[3];
@@ -49,7 +50,7 @@ int __cdecl ai_StartBaumeister(OBJECT_INSTANCE* a1, char* e, int a3, Blk24* o1, 
 	if (q == 0) {
 		return 0;
 	}
-	a1 = gm_QueryEntities(*(int*) (q + 0x5d), 2, 6, 0, 0x115);
+	a1 = gm_QueryEntities(((BUILDING_RECORD*) q)->f_5d.s32, 2, 6, 0, 0x115);
 	val = gm_SumQueryEntryValues(a1->children, gm_ActiveTownIndex);
 	if (val < (gm_RandomMod(3000) + 1000) * 32) {
 		return 0;

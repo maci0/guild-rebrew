@@ -4,6 +4,8 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int d2_WindowMetricsView[1];
 extern char str_KOMMENTARE[11];
 #ifdef REBREW_GOLD
@@ -95,7 +97,7 @@ void __cdecl d2_RunSpyCabinetDialog(int a0)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	n = amt_GetRoleLevel(*(unsigned char*) (targetEntity + 0x166)) / 3 + 2;
+	n = amt_GetRoleLevel(((ENTITY_SLOT*) targetEntity)->f_166.u8) / 3 + 2;
 	ids[0] = n + 3;
 	ids[1] = n + 5;
 	ids[2] = n + 8;
@@ -122,7 +124,7 @@ void __cdecl d2_RunSpyCabinetDialog(int a0)
 		v16 = sel;
 		d2_SetForm(dlg, 1);
 		io_AppendText(str_dollar_C);
-		io_AppendText((char*) (0x3ffd), 0x3ffb, *(unsigned short*) targetEntity, n);
+		io_AppendText((char*) (0x3ffd), 0x3ffb, ((ENTITY_SLOT*) targetEntity)->entity_index.u16, n);
 		cost = ids[sel]; io_AppendText((char*) (0x3ffe), cost);
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
@@ -139,13 +141,13 @@ void __cdecl d2_RunSpyCabinetDialog(int a0)
 					req.when = gm_GameTime;
 					req.target = *(int*) (a0 + 1);
 					req.f5c = *(int*) (a0 + 1);
-					linkedObject = *(char**) (targetEntity + 0x170);
-					req.f60 = *(int*) (targetEntity + 4);
+					linkedObject = ((ENTITY_SLOT*) targetEntity)->current_building.p;
+					req.f60 = ((ENTITY_SLOT*) targetEntity)->entity_id.s32;
 					req.f6c = v16;
 					if (linkedObject != 0) {
-						req.f58 = *(int*) (linkedObject + 1);
-					} else if (*(int*) (targetEntity + 0x16c) != 0) {
-						req.f58 = *(int*) (*(int*) (targetEntity + 0x16c) + 1);
+						req.f58 = ((BUILDING_RECORD*) linkedObject)->entity_id.s32;
+					} else if (((ENTITY_SLOT*) targetEntity)->home_building.s32 != 0) {
+						req.f58 = *(int*) (((ENTITY_SLOT*) targetEntity)->home_building.s32 + 1);
 					} else {
 						v16 = -1;
 						f.mask = 0x7b4c4a0;

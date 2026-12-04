@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	int btn;
 	int bar;
@@ -79,17 +81,17 @@ int __cdecl d2_RunMeisterListeDialog(void)
 	if (e != 0) {
 		do {
 			m = gm_FindBuildingOwner(e);
-			if (m != 0 && *(unsigned short*) m != gm_LocalPlayerSlot) {
+			if (m != 0 && ((ENTITY_SLOT*) m)->entity_index.u16 != gm_LocalPlayerSlot) {
 				d2_SetForm(h, 2);
 				g_777d00[n].btn = d2_AddElementToWindow(0, n * 0x3e, *e + 0x427, d2_CurrentWindowId);
 				io_FormatTextBuffer(buf, g_6ac870, *e * 14 + 0x48e, e + 5);
 				g_777d00[n].name_text = d2_ShowTxt(0x40, n * 0x3e + 8, buf, d2_CurrentWindowId);
 				(*&((D2_CONTROL_TL*)d2_Controls)[g_777d00[n].name_text].width) = 0xa0;
 				d2_SetElementFont(g_777d00[n].name_text, 0x54);
-				io_FormatTextBuffer(buf, g_68be7c, *(int*) (m + 0x1b8));
+				io_FormatTextBuffer(buf, g_68be7c, ((ENTITY_SLOT*) m)->f_1b8);
 				g_777d00[n].value_text = d2_ShowTxt(0x180, n * 0x3e + 0x14, buf, d2_CurrentWindowId);
 				g_777d00[n].bar = d2_AddWindowInputIcon(0xea, n * 0x3e + 0x14, 0x40, 0x40, 0x82, d2_CurrentWindowId);
-				d2_SetElementValue(g_777d00[n].bar, 0x3e8, 0x2328, gm_AmountToUnits(*(int*) (e + 0x39), gm_ActiveTownIndex));
+				d2_SetElementValue(g_777d00[n].bar, 0x3e8, 0x2328, gm_AmountToUnits(((BUILDING_RECORD*) e)->f_39, gm_ActiveTownIndex));
 				g_777d00[n].value = d2_GetControlValue(g_777d00[n].bar);
 				g_777d00[n].e = e;
 				n++;

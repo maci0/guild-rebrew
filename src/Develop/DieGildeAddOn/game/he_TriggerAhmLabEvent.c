@@ -1,6 +1,8 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char* lpGebaeudePROT;
 extern float g_6629d0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -34,16 +36,16 @@ void __cdecl he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode
 	char byte;
 
 	selected = 0;
-	record = (char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) object];
+	record = (char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[((BUILDING_RECORD*) object)->type.u8];
 	if (((char)(((BUILDING_PROTOTYPE*)record)->category)) != 0x1e) {
 		return;
 	}
 	memset(flags, 0, sizeof flags);
 	flags[3] = 1;
-	if (*(signed char*) (object + 0x5c) > 0xa) {
+	if (((BUILDING_RECORD*) object)->f_5c.s8 > 0xa) {
 		flags[2] = 1;
 	}
-	vertices = *(int*) (object + 0x65);
+	vertices = ((BUILDING_RECORD*) object)->f_65.s32;
 	if (mode != 2) {
 		for (i = 0; i < 6; i++) {
 			if (*(int*) (vertices + 0xc + i * 8) != 0
@@ -53,15 +55,15 @@ void __cdecl he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode
 			}
 		}
 	}
-	found[0] = gm_QueryEntities(*(int*) (object + 0x5d), 2, 6, 0, 0x24b);
+	found[0] = gm_QueryEntities(((BUILDING_RECORD*) object)->f_5d.s32, 2, 6, 0, 0x24b);
 	if (found[0] != 0 && *(int*) ((char*) found[0] + 0x1c) == 0) {
 		flags[1] = 1;
 	}
-	found[1] = gm_QueryEntities(*(int*) (object + 0x5d), 2, 6, 0, 0x256);
+	found[1] = gm_QueryEntities(((BUILDING_RECORD*) object)->f_5d.s32, 2, 6, 0, 0x256);
 	if (found[1] != 0 && *(int*) ((char*) found[1] + 0x1c) == 0) {
 		flags[1] = 1;
 	}
-	found[2] = gm_QueryEntities(*(int*) (object + 0x5d), 2, 6, 0, 0x266);
+	found[2] = gm_QueryEntities(((BUILDING_RECORD*) object)->f_5d.s32, 2, 6, 0, 0x266);
 	if (found[2] != 0 && *(int*) ((char*) found[2] + 0x1c) == 0) {
 		flags[1] = 1;
 	}
@@ -87,7 +89,7 @@ void __cdecl he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode
 				cm_AppendPacketFieldDelta(4, 1, 0x1c, &one);
 				cm_AppendPacketFieldDelta(4, 1, 0x20, &amount);
 				cm_RequestChangeAttribute();
-				he_NotifyAlchemistDiscovery((char*) (*(unsigned short*) (object + 0x27) * 0x21c + (int) &gm_EntitySlotTable),
+				he_NotifyAlchemistDiscovery((char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable),
 				    city, object, found[index]);
 				break;
 			}
@@ -104,15 +106,15 @@ void __cdecl he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode
 		else {
 			byte = (0xf8 - gm_RandomMod(3));
 		}
-		cm_BeginPacketFieldDelta(object, *(int*) (object + 1));
+		cm_BeginPacketFieldDelta(object, ((BUILDING_RECORD*) object)->entity_id.s32);
 		cm_AppendPacketFieldValue(1, 1, 0x5c, &byte);
 		cm_RequestChangeAttribute();
-		he_NotifyDomizilAccident((char*) (*(unsigned short*) (object + 0x27) * 0x21c + (int) &gm_EntitySlotTable),
+		he_NotifyDomizilAccident((char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable),
 		    city, object);
 		break;
 	case 3:
 		gm_IncreaseEntityStat(city, gm_RandomMod(3) + 1);
-		he_NotifyDomizilEvent((char*) (*(unsigned short*) (object + 0x27) * 0x21c + (int) &gm_EntitySlotTable),
+		he_NotifyDomizilEvent((char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable),
 		    city, object);
 		break;
 	case 4:
@@ -125,7 +127,7 @@ void __cdecl he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode
 				f = *(float*) (vertices + 0x10 + index * 8)
 				    - (gm_RandomFloat01() * 0.1f + g_662b10);
 				ahm_RequestSetMatchingSlotValue(city, *(int*) (vertices + 0xc + index * 8), f);
-				he_NotifyDomizilSkillGain((char*) (*(unsigned short*) (object + 0x27) * 0x21c + (int) &gm_EntitySlotTable),
+				he_NotifyDomizilSkillGain((char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable),
 				    city, object, *(int*) (vertices + 0xc + index * 8));
 				break;
 			}
@@ -135,5 +137,5 @@ void __cdecl he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode
 	default:
 		return;
 	}
-	*(int*) (owner + 0xac) = selected;
+	((HE_ACTION_RECORD*) owner)->f_ac.s32 = selected;
 }

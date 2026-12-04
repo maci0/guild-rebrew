@@ -5,6 +5,7 @@
 
 // SIZE 0xf8
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct msg {
 	char pad0[4];
 	unsigned char kind;
@@ -46,35 +47,35 @@ void __cdecl he_StartAction0x90(char* u)
 	struct msg m;
 	char* o;
 
-	*(int*) (u + 0x70) = 0;
+	((HE_ACTION_RECORD*) u)->f_70 = 0;
 	if (u[0x78] & 4) {
 		return;
 	}
 	*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
-	for (o = he_StartHandlungSearch(2, 0, 0x90, 3, *(int*) (u + 0x10)); o != 0; o = he_fn_Handlung()) {
+	for (o = he_StartHandlungSearch(2, 0, 0x90, 3, ((HE_ACTION_RECORD*) u)->f_10); o != 0; o = he_fn_Handlung()) {
 		if (o != u) {
-			*(int*) (u + 0x84) = cm_SendSetHE(-1, u);
+			((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
 			return;
 		}
 	}
 	memset(&m, 0, sizeof(m));
-	m.owner = *(int*) (u + 0xc);
-	m.target = *(int*) (u + 0xac);
+	m.owner = ((HE_ACTION_RECORD*) u)->owner;
+	m.target = ((HE_ACTION_RECORD*) u)->f_ac.s32;
 	m.when = gm_GameTime;
 	m.kind = 0x91;
 	m.code = 0xa;
-	m.who = *(int*) (u + 4);
+	m.who = ((HE_ACTION_RECORD*) u)->serial;
 	m.other = -1;
-	m.value = *(int*) (u + 0xb0);
+	m.value = ((HE_ACTION_RECORD*) u)->f_b0;
 	cm_SendCopyEntityData(&m);
-	*(int*) (u + 0xb8) = 0;
-	if (*(int*) (u + 0xb4) > 2) {
-		*(int*) (u + 0xb4) = 2;
+	((HE_ACTION_RECORD*) u)->f_b8 = 0;
+	if (((HE_ACTION_RECORD*) u)->f_b4.s32 > 2) {
+		((HE_ACTION_RECORD*) u)->f_b4.s32 = 2;
 	}
-	if (*(int*) (u + 0xb0) > 2) {
-		*(int*) (u + 0xb0) = 2;
+	if (((HE_ACTION_RECORD*) u)->f_b0 > 2) {
+		((HE_ACTION_RECORD*) u)->f_b0 = 2;
 	}
-	gm_ModifyHealth(((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (u + 8)].entity_id, -((*(int*) (u + 0xb4) + 2) * (*(int*) (u + 0xb0) + 2)));
+	gm_ModifyHealth(((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id, -((((HE_ACTION_RECORD*) u)->f_b4.s32 + 2) * (((HE_ACTION_RECORD*) u)->f_b0 + 2)));
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 	cm_SendSetHE(0, u);
 }

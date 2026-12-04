@@ -41,11 +41,11 @@ int __cdecl cm_ValidateAttributeDelta(unsigned char* packet)
 				return 1;
 			if (addr == stat + 0x5c) {
 				addr = (char*) *(int*) p;
-				addr += *(int*) (stat + 0x5c);
+				addr += ((ENTITY_SLOT*) stat)->f_5c;
 				e = (ENTITY_SLOT*) gm_LookupEntityRecordById((int) addr);
 				if (e == 0)
 					return 1;
-				if (e->f_5c != -1 && e->f_5c != *(int*) (stat + 4))
+				if (e->f_5c != -1 && e->f_5c != ((ENTITY_SLOT*) stat)->entity_id.s32)
 					return 1;
 			}
 		}

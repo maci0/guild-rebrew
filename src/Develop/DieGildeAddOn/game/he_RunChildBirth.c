@@ -2,6 +2,8 @@
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_07.h"
 extern int gm_GameTime;
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 
@@ -31,11 +33,11 @@ void __cdecl he_RunChildBirth(char* action)
 	float threshold; int rec_id;
 
 	v20 = -1;
-	entry = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (action + 8)]);
+	entry = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house]);
 	rec = gm_LookupEntityRecordById(entry->f_5c);
 	if (rec == 0 || rec->health.c == 0 || entry->health.c == 0)
 		goto tail;
-	state = *(int*) (action + 0x70);
+	state = ((HE_ACTION_RECORD*) action)->f_70;
 	if (state == -2)
 		goto tail;
 	if (state != 0) {
@@ -44,17 +46,17 @@ void __cdecl he_RunChildBirth(char* action)
 		if (*(float*) (action + 0xac) >= 3.0) {
 			if (entry->entity_state.c == 6) {
 				rec_id = rec->entity_id.s32; memset(msg, 0, sizeof(msg));
-				*(int*) (msg + 0xc) = entry->entity_id.s32;
-				*(int*) (msg + 0x34) = entry->entity_id.s32;
-				*(int*) (msg + 0x18) = gm_GameTime;
-				*(int*) (msg + 0x1c) = gm_GameTimeHour;
-				*(int*) (msg + 0x38) = rec_id;
+				((CM_CUTSCENE_PACKET_07*) msg)->f_c = entry->entity_id.s32;
+				((CM_CUTSCENE_PACKET_07*) msg)->f_34 = entry->entity_id.s32;
+				((CM_CUTSCENE_PACKET_07*) msg)->f_18 = gm_GameTime;
+				((CM_CUTSCENE_PACKET_07*) msg)->f_1c = gm_GameTimeHour;
+				((CM_CUTSCENE_PACKET_07*) msg)->f_38 = rec_id;
 				msg[8] = 7;
 				msg[0x26] = 0x20;
-				*(int*) (msg + 0x14) = -1;
+				((CM_CUTSCENE_PACKET_07*) msg)->f_14 = -1;
 				msg[0x30] = 2;
-				*(int*) (msg + 0x20) = gm_GameTimeSliceDword;
-				*(short*) (msg + 0x24) = gm_GameTimeTailWord;
+				((CM_CUTSCENE_PACKET_07*) msg)->f_20 = gm_GameTimeSliceDword;
+				((CM_CUTSCENE_PACKET_07*) msg)->f_24.s16 = gm_GameTimeTailWord;
 				gm_AddTime(msg + 0x18, 0, 0x1e, 0);
 				cm_EnqueueStagedPacket(msg);
 			}
@@ -66,11 +68,11 @@ void __cdecl he_RunChildBirth(char* action)
 			} else {
 				cm_RequestAllocSpieler(8, rec->entity_id.s32, entry->entity_id.s32, 0, v20, 0, 0, 2);
 			}
-			*(int*) (action + 0x70) = 0;
-			*(int*) (action + 0x52) += (gm_RandomMod(8) & 0xffff) + 1;
+			((HE_ACTION_RECORD*) action)->f_70 = 0;
+			((HE_ACTION_RECORD*) action)->f_52 += (gm_RandomMod(8) & 0xffff) + 1;
 			return;
 		}
-		*(int*) (action + 0x52) += 1;
+		((HE_ACTION_RECORD*) action)->f_52 += 1;
 		*(float*) (action + 0xac) = *(float*) (action + 0xac) + 1.0;
 		return;
 	}
@@ -85,8 +87,8 @@ void __cdecl he_RunChildBirth(char* action)
 		f = (factor * factor);
 		threshold = (f * *(float*) (action + 0xac));
 		if ((1.0f - f) + gm_RandomFloat01() < threshold) {
-			*(int*) (action + 0x70) = 1;
-			*(int*) (action + 0x52) += 1;
+			((HE_ACTION_RECORD*) action)->f_70 = 1;
+			((HE_ACTION_RECORD*) action)->f_52 += 1;
 			*(float*) (action + 0xac) = 0;
 			return;
 		}

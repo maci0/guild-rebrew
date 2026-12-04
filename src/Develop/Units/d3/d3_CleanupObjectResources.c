@@ -1,5 +1,6 @@
 #include "Develop/Units/d3/d3_object_view_gold.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/Units/d3/object_kinds.h"
 #ifdef REBREW_GOLD
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -67,7 +68,7 @@ void __cdecl d3_CleanupObjectResources(D3_OBJECT_VIEW_TL* o)
 		return;
 	}
 	h = o->f_20c.s32;
-	if (o->flags2.s32 == 1 && o->art != 1) {
+	if (o->flags2.s32 == 1 && o->art != d3_OBJECT_HIDDEN) {
 		o->flags2.s32 = o->art;
 	}
 	if (o->flags2.s32 == 8) {

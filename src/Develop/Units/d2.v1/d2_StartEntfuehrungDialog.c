@@ -1,5 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -42,19 +43,19 @@ void __cdecl d2_StartEntfuehrungDialog(char* building)
 		return;
 	}
 	for (p = he_StartHandlungSearch(1, 0, 0x3c); p != 0; p = he_fn_Handlung()) {
-		if (*(int*) (p + 0xb4) == *(int*) (building + 1)) {
+		if (((HE_ACTION_RECORD*) p)->f_b4.s32 == *(int*) (building + 1)) {
 			d2_ShowModalMessageBox(g_14aba0c, 0);
 			return;
 		}
 	}
 	for (p = he_StartHandlungSearch(1, 0, 0x3d); p != 0; p = he_fn_Handlung()) {
-		if (*(int*) (p + 0xb0) == *(int*) (building + 1)) {
-			q = gm_LookupEntityRecordById(*(int*) (p + 0xac));
+		if (((HE_ACTION_RECORD*) p)->f_b0 == *(int*) (building + 1)) {
+			q = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) p)->f_ac.s32);
 			if (q != 0 && (unsigned char) q[0x1b1] > 0) {
 				d2_ShowModalMessageBox(g_14aba0c, 0);
 				return;
 			}
-			*(int*) (p + 0x84) = cm_SendSetHE(-1, p);
+			((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(-1, p);
 		}
 	}
 	memset(&req, 0, sizeof(req));

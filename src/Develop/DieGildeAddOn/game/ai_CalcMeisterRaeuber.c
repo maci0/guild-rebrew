@@ -6,6 +6,7 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 typedef struct {
 	unsigned short demand;
 	unsigned short supply;
@@ -255,12 +256,12 @@ attack:
 			msg[4] = 0x62;
 			bld = (BUILDING_RECORD*) meister->home_building.p;
 			idx = bld->slot_index.u16;
-			*(int*) (msg + 8) = ((ENTITY_RECORD*)(gm_EntityIdField - 4))[idx].entity_id;
-			*(int*) (msg + 0xc) = bld->entity_id.s32;
-			*(int*) (msg + 0x28) = *(int*) &gm_GameTime;
-			*(int*) (msg + 0x2c) = gm_GameTime.b;
-			*(int*) (msg + 0x30) = gm_GameTime.c;
-			*(short*) (msg + 0x34) = gm_GameTime.d;
+			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((ENTITY_RECORD*)(gm_EntityIdField - 4))[idx].entity_id;
+			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = bld->entity_id.s32;
+			((HE_MESSAGE_HEADER*) msg)->f_28 = *(int*) &gm_GameTime;
+			((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTime.b;
+			((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTime.c;
+			((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTime.d;
 			msg[0x36] = 2;
 			*(int*) (msg + 0x58) = -1;
 			*(int*) (msg + 0x5c) = *(int*) (cand + 1);
@@ -296,12 +297,12 @@ send48:
 		msg[4] = 0x48;
 		bld = (BUILDING_RECORD*) meister->home_building.p;
 		idx = bld->slot_index.u16;
-		*(int*) (msg + 8) = ((ENTITY_RECORD*)(gm_EntityIdField - 4))[idx].entity_id;
-		*(int*) (msg + 0xc) = bld->entity_id.s32;
-		*(int*) (msg + 0x28) = *(int*) &gm_GameTime;
-		*(int*) (msg + 0x2c) = gm_GameTime.b;
-		*(int*) (msg + 0x30) = gm_GameTime.c;
-		*(short*) (msg + 0x34) = gm_GameTime.d;
+		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((ENTITY_RECORD*)(gm_EntityIdField - 4))[idx].entity_id;
+		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = bld->entity_id.s32;
+		((HE_MESSAGE_HEADER*) msg)->f_28 = *(int*) &gm_GameTime;
+		((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = gm_GameTime.b;
+		((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTime.c;
+		((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTime.d;
 		msg[0x36] = 2;
 		r = gm_RandomMod(8);
 		strcpy(msg + 0x58, g_AmbushLocationNames[r]);
@@ -334,7 +335,7 @@ send48:
 				*(int*) (msg + 0x38 + i * 4) = -1;
 			}
 		}
-		if (*(int*) (msg + 0x38) == -1) {
+		if (((HE_MESSAGE_HEADER*) msg)->f_38 == -1) {
 			return;
 		}
 		if (scanned < 2) {

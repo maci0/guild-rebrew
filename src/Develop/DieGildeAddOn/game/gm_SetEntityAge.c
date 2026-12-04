@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 void __cdecl cm_BeginPacketFieldDelta(char* base, int entity_id);
 void __cdecl cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, char* src);
 void __cdecl cm_RequestChangeFloat(int id, int kind, float value);
@@ -18,18 +19,18 @@ void __cdecl gm_SetEntityAge(char* o, int v)
 
 	if (o != 0) {
 		f = (v & 0xffff);
-		if (f <= *(float*) (o + 0x20)) {
-			cm_RequestChangeFloat(*(int*) (o + 4), 0x1c, *(float*) (o + 0x18) - *(float*) (o + 0x1c));
+		if (f <= ((ENTITY_SLOT*) o)->rotation.f32) {
+			cm_RequestChangeFloat(((ENTITY_SLOT*) o)->entity_id.s32, 0x1c, ((ENTITY_SLOT*) o)->pos_z.f32 - ((ENTITY_SLOT*) o)->scale.f32);
 		} else {
-			x = *(float*) (o + 0x18);
-			s = *(float*) (o + 0x14);
-			for (n = (f - *(float*) (o + 0x20)); n > 0; n--) {
+			x = ((ENTITY_SLOT*) o)->pos_z.f32;
+			s = ((ENTITY_SLOT*) o)->pos_y;
+			for (n = (f - ((ENTITY_SLOT*) o)->rotation.f32); n > 0; n--) {
 				t = s / x;
 				x = x - s + t;
 			}
-			cm_RequestChangeFloat(*(int*) (o + 4), 0x1c, x - *(float*) (o + 0x1c));
+			cm_RequestChangeFloat(((ENTITY_SLOT*) o)->entity_id.s32, 0x1c, x - ((ENTITY_SLOT*) o)->scale.f32);
 		}
-		cm_BeginPacketFieldDelta(o, *(int*) (o + 4));
+		cm_BeginPacketFieldDelta(o, ((ENTITY_SLOT*) o)->entity_id.s32);
 		cm_AppendPacketFieldDelta(2, 1, 10, (char*) &v);
 		cm_RequestChangeAttribute();
 		gm_QueuedCommandCount++;

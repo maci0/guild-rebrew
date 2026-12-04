@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct
 {
 	int id;
@@ -108,9 +109,9 @@ void __cdecl ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr
 		while (ent) {
 			cont = gm_QueryEntities(ent->f_5d.s32, 2, 0, 0x1db, 6);
 			if (cont) {
-				slot = gm_QueryEntities(*(int*) (cont + 0x14), 1, 5);
+				slot = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
 				while (slot) {
-					id = *(unsigned short*) slot;
+					id = ((OBJECT_INSTANCE*) slot)->type.u16;
 					obj = gm_FindSlotById(ent->f_65.s32, id);
 					if (obj && *(int*) (obj + 4)) {
 						f1 = gm_GetSeasonPrice(id, ent->f_65.c);
@@ -144,7 +145,7 @@ void __cdecl ai_CollectThiefGoodsResources(ENTITY_SLOT* actor, char* buildingPtr
 						pa[idx].f3c = 0x80;
 						if (idx == ai_ResourceCount)
 							ai_ResourceCount++;
-						q = gm_QueryEntities(*(int*) (cont + 0x14), 1, 5);
+						q = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
 						while (q && q != slot)
 							q = gm_NextEntityQueryMatch();
 					}
@@ -153,9 +154,9 @@ label_485b77:
 				}
 				cont = gm_QueryEntities(ent->f_5d.s32, 2, 0, 0x1db, 6);
 				if (cont) {
-					slot = gm_QueryEntities(*(int*) (cont + 0x14), 1, 5);
+					slot = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
 					while (slot) {
-						id = *(unsigned short*) slot;
+						id = ((OBJECT_INSTANCE*) slot)->type.u16;
 						obj = gm_FindSlotById(ent->f_65.s32, id);
 						if (obj && *(int*) (obj + 4)) {
 							f0 = eval_ObjektPreis2Credits(id, 100);
@@ -191,7 +192,7 @@ label_485b77:
 								pb[idx].f54 = 0x100;
 								if (idx == ai_ProductionGoodsCount)
 									ai_ProductionGoodsCount++;
-								q = gm_QueryEntities(*(int*) (cont + 0x14), 1, 5);
+								q = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
 								while (q && q != slot)
 									q = gm_NextEntityQueryMatch();
 							}
@@ -212,9 +213,9 @@ label_485d61:
 		cont = gm_QueryEntities(*(int*) (rec + 0x5d), 2, 0, 0x2a, 6);
 		if (!cont)
 			continue;
-		slot = gm_QueryEntities(*(int*) (cont + 0x14), 1, 5);
+		slot = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
 		while (slot) {
-			id = *(unsigned short*) slot;
+			id = ((OBJECT_INSTANCE*) slot)->type.u16;
 			obj = gm_FindSlotById(gm_ActiveTownIndex, id);
 			if (obj && *(int*) (obj + 4)) {
 				f1 = gm_GetSeasonPrice(id, gm_ActiveTownIndex) * (float) *(int*) (rec + 0x45)
@@ -251,7 +252,7 @@ label_485d61:
 				pa[idx].f38 = gm_GetMsgObjektField((int) cont, id);
 				if (idx == ai_ResourceCount)
 					ai_ResourceCount++;
-				q = gm_QueryEntities(*(int*) (cont + 0x14), 1, 5);
+				q = gm_QueryEntities(((OBJECT_INSTANCE*) cont)->children, 1, 5);
 				while (q && q != slot)
 					q = gm_NextEntityQueryMatch();
 			}

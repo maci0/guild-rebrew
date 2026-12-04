@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char s_67fb68[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
@@ -36,7 +37,7 @@ int __cdecl ai_RequestBuyGood(char* actor, char* good, char* target)
 	entry = gm_QueryEntities(found->f_5d.s32, 1, 0, 0x120);
 	if (entry == 0)
 		return 0;
-	entry = gm_QueryEntities(*(int*) (entry + 0x14), 1, 0, 0x12c);
+	entry = gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, 0x12c);
 	if (entry == 0)
 		return 0;
 	for (i = 0; i < 3; i++) {

@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/ch_character_record.h"
 extern char g_68b1f8[];
 extern char g_68b214[];
 extern char* lpObjektePROT;
@@ -34,7 +35,7 @@ int __cdecl cm_ExUseGate(char* command, char* result)
 		return 1;
 	s = gm_StartFilteredEntitySearch(1, 1, *(int*) (command + 0x14));
 	d = gm_QueryEntities(s->f_5d.s32, 1, 1, *(int*) (command + 0x18));
-	id = *(int*) (o + 0x30);
+	id = ((CH_CHARACTER_RECORD*) o)->f_30;
 	if (id != -1)
 		v4 = gm_QueryEntities(s->f_5d.s32, 1, 1, id);
 	else

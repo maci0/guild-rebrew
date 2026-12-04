@@ -68,7 +68,7 @@ int __cdecl ai_StartStudium(int a1, char* actor, int a3, Blk24* o1, Blk24* o2)
 	for (i = 0; i < 5; i++) {
 		p = gm_LookupEntityRecordById(((int*) (actor + 0x68))[i]);
 		if (p != 0 && p->health.u8 > 0 && p->age.u8 != 0 && !(p->f_1c8.s32 & 0x10000)) {
-			if (best == 0 || p->profession_type > *(unsigned short*) (best + 0xa)) {
+			if (best == 0 || p->profession_type > ((ENTITY_SLOT*) best)->profession_type) {
 				best = p;
 			}
 		}
@@ -100,7 +100,7 @@ int __cdecl ai_StartStudium(int a1, char* actor, int a3, Blk24* o1, Blk24* o2)
 		return 0;
 	}
 	o1->kind = 7;
-	o1->a = *(int*) (best + 4);
+	o1->a = ((ENTITY_SLOT*) best)->entity_id.s32;
 	o1->d = sh[k].amount;
 	o2->kind = 0xe;
 	o2->a = sh[k].kind;

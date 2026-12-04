@@ -14,6 +14,8 @@
 
 
 /* one market slot record, 0x80 bytes */
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct {
 	unsigned short id;
 	short pad2;
@@ -113,15 +115,15 @@ void __cdecl he_RunMarktSupervisor(char* action)
 		return;
 	}
 	*(GAME_TIMESTAMP*) (action + 0x60) = *(GAME_TIMESTAMP*) &gm_GameTime;
-	if (*(int*) (action + 0x70) < -2) {
+	if (((HE_ACTION_RECORD*) action)->f_70 < -2) {
 		return;
 	}
-	if (*(int*) (action + 0x70) < 0) {
+	if (((HE_ACTION_RECORD*) action)->f_70 < 0) {
 		he_SetActionSubject(action, *(unsigned short*) gm_CityEntity);
-		*(int*) (action + 0x70) = 0;
+		((HE_ACTION_RECORD*) action)->f_70 = 0;
 		return;
 	}
-	if (*(int*) (action + 0x70) != 0) {
+	if (((HE_ACTION_RECORD*) action)->f_70 != 0) {
 		return;
 	}
 	if (gm_GetSeasonTreasury((int) gm_CityEntity, gm_ActiveTownIndex) < 0x4e2000) {
@@ -147,7 +149,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 			    *(char**) ((char*) d2_ObjektNameTable + rec.id * 8));
 			continue;
 		}
-		q = (char*) gm_QueryEntities(*(int*) (ent + 0x14), 2, 6, 0,
+		q = (char*) gm_QueryEntities(((OBJECT_INSTANCE*) ent)->children, 2, 6, 0,
 		    rec.id);
 		if (q != 0) {
 			ub.n = gm_GetMsgField(ent, q);
@@ -167,7 +169,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 		if (ub.n < rec.f34 * g_662908) {
 			rec.f10 = (rec.f10 + uf);
 			if (rec.f20 * g_662908 < rec.f24) {
-				cm_SendSellObjekt(*(int*) (ent + 2), -1,
+				cm_SendSellObjekt(((OBJECT_INSTANCE*) ent)->entity_id.s32, -1,
 				    rec.id, uf, gm_ActiveTownIndex, 0);
 				rec.f24 = rec.f34 * 0.0714285746f * d * g_662948 + rec.f24;
 			}
@@ -213,7 +215,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 		if (ent == 0) {
 			continue;
 		}
-		q = (char*) gm_QueryEntities(*(int*) (ent + 0x14), 1, 0,
+		q = (char*) gm_QueryEntities(((OBJECT_INSTANCE*) ent)->children, 1, 0,
 		    rec.id);
 		if (q != 0) {
 			ub.n = gm_GetMsgField(ent, q);
@@ -248,14 +250,14 @@ void __cdecl he_RunMarktSupervisor(char* action)
 				ub.n = 1;
 			}
 			if (gm_ClientModeFlags < 0x80) {
-				cm_SendSellObjekt(-1, *(int*) (ent + 2),
+				cm_SendSellObjekt(-1, ((OBJECT_INSTANCE*) ent)->entity_id.s32,
 				    rec.id, ub.n, gm_ActiveTownIndex, 0);
 			}
 		} else {
 			rec.f24 = rec.f24 + g * g_662948;
 			if (gm_RandomFloat01() < 0.25) {
 				t = (gm_RandomMod(3) & 0xffff) + 1;
-				cm_SendSellObjekt(*(int*) (ent + 2), -1,
+				cm_SendSellObjekt(((OBJECT_INSTANCE*) ent)->entity_id.s32, -1,
 				    rec.id, t, gm_ActiveTownIndex, 0);
 				rec.f24 = g * flt_0_6 + rec.f24;
 			}
@@ -308,7 +310,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 			if (rec.id == 0) {
 				continue;
 			}
-			q = (char*) gm_QueryEntities(*(int*) (ent + 0x14), 1, 0,
+			q = (char*) gm_QueryEntities(((OBJECT_INSTANCE*) ent)->children, 1, 0,
 			    rec.id);
 			if (q == 0) {
 				continue;
@@ -330,7 +332,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 					if (ub.n < 1) {
 						ub.n = 1;
 					}
-					cm_SendSellObjekt(-1, *(int*) (ent + 2),
+					cm_SendSellObjekt(-1, ((OBJECT_INSTANCE*) ent)->entity_id.s32,
 					    rec.id, ub.n, gm_ActiveTownIndex, 0);
 				}
 			}
@@ -372,7 +374,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 			if (((MarktSlot*) scratch)->id == 0) {
 				continue;
 			}
-			q = (char*) gm_QueryEntities(*(int*) (ent + 0x14), 1, 0,
+			q = (char*) gm_QueryEntities(((OBJECT_INSTANCE*) ent)->children, 1, 0,
 			    ((MarktSlot*) scratch)->id);
 			if (q == 0) {
 				continue;
@@ -388,7 +390,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 			uf = ub.n;
 			ub.n = gm_GetMsgField(ent, q);
 			if (ub.n > ((MarktSlot*) scratch)->f20 * g_662908) {
-				cm_SendSellObjekt(*(int*) (ent + 2), -1,
+				cm_SendSellObjekt(((OBJECT_INSTANCE*) ent)->entity_id.s32, -1,
 				    ((MarktSlot*) scratch)->id,
 				    uf, gm_ActiveTownIndex, 0);
 				((MarktSlot*) scratch)->f24 = g * g_662908
@@ -426,5 +428,5 @@ next_lager:
 	}
 	*(GAME_TIMESTAMP*) (action + 0x52) = *(GAME_TIMESTAMP*) &gm_GameTime;
 	gm_AddTime(action + 0x52, 1, 0, 0);
-	*(int*) (action + 0x70) = 0;
+	((HE_ACTION_RECORD*) action)->f_70 = 0;
 }

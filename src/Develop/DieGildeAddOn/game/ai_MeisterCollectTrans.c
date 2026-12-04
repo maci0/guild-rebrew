@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int g_7f4c06;
@@ -105,12 +106,12 @@ void __cdecl ai_MeisterCollectTrans(ENTITY_SLOT* e)
 						type = *(int*) (gm_EntityIdField +
 						                *(unsigned short*) (e->home_building.p + 0x27) * 0x21c);
 						pkt[0x36] = 2;
-						*(int*) (pkt + 0x28) = gm_GameTime;
-						*(int*) (pkt + 0x2c) = gm_GameTimeHour;
-						*(int*) (pkt + 0x30) = gm_GameTimeSliceDword;
-						*(unsigned short*) (pkt + 0x34) = gm_GameTimeTailWord;
-						*(int*) (pkt + 0x08) = type;
-						*(int*) (pkt + 0x0c) = -1;
+						((HE_MESSAGE_HEADER*) pkt)->f_28 = gm_GameTime;
+						((HE_MESSAGE_HEADER*) pkt)->f_2c.s32 = gm_GameTimeHour;
+						((HE_MESSAGE_HEADER*) pkt)->f_30 = gm_GameTimeSliceDword;
+						((HE_MESSAGE_HEADER*) pkt)->f_34.u16 = gm_GameTimeTailWord;
+						((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = type;
+						((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = -1;
 						*(int*) (pkt + 0x58) = *(int*) (slot + 2);
 						*(int*) (pkt + 0x5c) = found->entity_id.s32;
 						*(int*) (pkt + 0x60) = *(int*) (e->home_building.p + 1);

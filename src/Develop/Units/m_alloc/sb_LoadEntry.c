@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/sb_sample_block_header.h"
 extern char sb_LogBuffer[256];
 extern char str_sb_LoadEntry[13];
 extern char str_sb_LoadEntry_m_alloc_schlug_fehl_fuer_s[41];
@@ -40,7 +41,7 @@ int __cdecl sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
 	FILE* f;
 	unsigned char hdr[12];
 	unsigned char hdr2[12];
-	void* blk;
+	SB_SAMPLE_BLOCK_HEADER* blk;
 	int rc;
 	int i;
 	int sum;
@@ -60,10 +61,10 @@ int __cdecl sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
 							sb_EnsureSampleMemory(*(int*) (hdr + 4) + 0xc);
 						blk = m_alloc(*(int*) (hdr + 4) + 0xc, "sb_LoadEntry");
 						if (blk != 0) {
-							*(unsigned char*) blk = hdr[0];
-							*(int*) ((char*) blk + 4) = *(int*) (hdr + 4);
-							*(void**) ((char*) blk + 8) = (char*) blk + 0xc;
-							if (fread(*(void**) ((char*) blk + 8), *(int*) ((char*) blk + 4), 1, f) == 1) {
+							blk->f_0.u8 = hdr[0];
+							blk->f_4.s32 = *(int*) (hdr + 4);
+							blk->f_8.vp = (char*) blk + 0xc;
+							if (fread(blk->f_8.vp, blk->f_4.s32, 1, f) == 1) {
 								loadState->mem = (g_006333cc * 2 + g_006333cc) * 4 + g_006333cc;
 								MemUsed += *(int*) (hdr + 4) + 0xc;
 							} else {
@@ -83,14 +84,14 @@ int __cdecl sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
 						rc = sb_EnsureSampleMemory(*(int*) (hdr2 + 8) + 0xc);
 					blk = m_alloc(*(int*) (hdr2 + 8) + 0xc, "sb_LoadEntry");
 					if (blk != 0) {
-						*(int*) blk = *(int*) hdr2;
-						*(int*) ((char*) blk + 8) = *(int*) (hdr2 + 8);
-						*(void**) ((char*) blk + 4) = (char*) blk + 0xc;
-						if (fread(*(void**) ((char*) blk + 4), *(int*) ((char*) blk + 8), 1, f) == 1) {
-							for (i = 0; i < *(int*) blk; i++) {
-								*(int*) (*(char**) ((char*) blk + 4) + i * 0xc + 8) =
-									*(int*) ((char*) blk + 4) + *(int*) blk * 0xc + sum;
-								sum += *(int*) (*(char**) ((char*) blk + 4) + i * 0xc + 4);
+						blk->f_0.s32 = *(int*) hdr2;
+						blk->f_8.s32 = *(int*) (hdr2 + 8);
+						blk->f_4.vp = (char*) blk + 0xc;
+						if (fread(blk->f_4.vp, blk->f_8.s32, 1, f) == 1) {
+							for (i = 0; i < blk->f_0.s32; i++) {
+								*(int*) (blk->f_4.p + i * 0xc + 8) =
+									blk->f_4.s32 + blk->f_0.s32 * 0xc + sum;
+								sum += *(int*) (blk->f_4.p + i * 0xc + 4);
 							}
 							MemUsed += *(int*) (hdr2 + 8) + 0xc;
 							loadState->mem = (g_006333cc * 2 + g_006333cc) * 4 + g_006333cc;
@@ -128,7 +129,7 @@ int __cdecl sb_LoadEntry(char *a0, SB_LOAD *loadState)
     FILE *f;
     unsigned char hdr[12];
     unsigned char hdr2[12];
-    void *blk;
+    SB_SAMPLE_BLOCK_HEADER* blk;
     int rc;
     int size;
     int count;
@@ -169,9 +170,9 @@ int __cdecl sb_LoadEntry(char *a0, SB_LOAD *loadState)
             loadState->block = 0;
             return 0;
         }
-        *(unsigned char *)blk = hdr[0];
-        *(int *)((char *)blk + 4) = count;
-        *(void **)((char *)blk + 8) = (char *)blk + 0xc;
+        blk->f_0.u8 = hdr[0];
+        blk->f_4.s32 = count;
+        blk->f_8.vp = (char *)blk + 0xc;
         if (fread((char *)blk + 0xc, count, 1, f) != 1)
         {
             m_FreeTracked(blk);
@@ -207,9 +208,9 @@ int __cdecl sb_LoadEntry(char *a0, SB_LOAD *loadState)
         loadState->block = 0;
         return -1;
     }
-    *(int *)((char *)blk + 8) = size;
-    *(int *)blk = *(int *)hdr2;
-    *(void **)((char *)blk + 4) = (char *)blk + 0xc;
+    blk->f_8.s32 = size;
+    blk->f_0.s32 = *(int *)hdr2;
+    blk->f_4.vp = (char *)blk + 0xc;
     if (fread((char *)blk + 0xc, size, 1, f) != 1)
     {
         m_FreeTracked(blk);
@@ -218,11 +219,11 @@ int __cdecl sb_LoadEntry(char *a0, SB_LOAD *loadState)
         return -1;
     }
     sum = 0;
-    for (i = 0; i < *(int *)blk; i++)
+    for (i = 0; i < blk->f_0.s32; i++)
     {
-        *(int *)(*(char **)((char *)blk + 4) + i * 0xc + 8) =
-            *(int *)((char *)blk + 4) + *(int *)blk * 0xc + sum;
-        sum += *(int *)(*(char **)((char *)blk + 4) + i * 0xc + 4);
+        *(int *)(blk->f_4.p + i * 0xc + 8) =
+            blk->f_4.s32 + blk->f_0.s32 * 0xc + sum;
+        sum += *(int *)(blk->f_4.p + i * 0xc + 4);
     }
     MemUsed += size + 0xc;
     mem_first = gm_GameTicks;

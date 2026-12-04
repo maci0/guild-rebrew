@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
 
 
@@ -13,6 +14,6 @@ void __cdecl he_NotifyContractBatch(void* recipient, int sourceName, int count, 
 	t = *((char*) recipient + 2);
 	if (t == 6 || t == 7) {
 		io_FormatTextBuffer(io_MessageFormatBuf, 0x4151, sourceName, count, count != 1 ? 0x4153 : 0x4152, total);
-		he_PostEntityMessage(*(int*) ((char*) recipient + 4), -1, io_MessageFormatBuf, 0, 0x5fc, str_empty);
+		he_PostEntityMessage(((ENTITY_SLOT*) recipient)->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fc, str_empty);
 	}
 }

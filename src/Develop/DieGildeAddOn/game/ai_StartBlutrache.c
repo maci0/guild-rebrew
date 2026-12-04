@@ -5,6 +5,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 int __cdecl gm_RandomMod(unsigned short);
 
 #if defined(REBREW_GOLD)
@@ -73,7 +74,7 @@ int __cdecl ai_StartBlutrache(int action, char* actor, int busy, char* first, ch
         }
     }
     if (!chosen) return 0;
-    *(int*) (first + 4) = *(int*) (target + 4);
+    *(int*) (first + 4) = ((ENTITY_SLOT*) target)->entity_id.s32;
     *(int*) (first + 0xc) = *(int*) (selected[0] + 4);
     if (chosen > 1) *(int*) (first + 8) = *(int*) (selected[1] + 4);
     if (chosen > 2) *(int*) (second + 0xc) = *(int*) (selected[2] + 4);
@@ -148,7 +149,7 @@ int __cdecl ai_StartBlutrache(int action, char* actor, int busy, char* first, ch
         }
     }
     if (!chosen) return 0;
-    *(int*) (first + 4) = *(int*) (target + 4);
+    *(int*) (first + 4) = ((ENTITY_SLOT*) target)->entity_id.s32;
     *(int*) (first + 0xc) = *(int*) (selected[0] + 4);
     if (chosen > 1) *(int*) (first + 8) = *(int*) (selected[1] + 4);
     if (chosen > 2) *(int*) (second + 0xc) = *(int*) (selected[2] + 4);

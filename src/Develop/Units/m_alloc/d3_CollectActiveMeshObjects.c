@@ -1,5 +1,6 @@
 // SIZE 0x8
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/d3/d3_quadtree_record.h"
 typedef struct Link {
 	char* e;
 	struct Link* next;
@@ -16,7 +17,7 @@ char __cdecl d3_CollectActiveMeshObjects(char* e, char* ctx)
 
 	d = *(char**) (e + 0x1ec);
 	if (d != 0 && *(int*) (d + 0x40c) != 0 && (e[0x217] & 1) != 0) {
-		(*(int*) (ctx + 0x30))++;
+		(((D3_QUADTREE_RECORD*) ctx)->f_30)++;
 		n = m_PoolAlloc(g_6b89a4, 8, 0x80);
 		n->e = e;
 		if (*(Link**) (ctx + 0x40) != 0) {

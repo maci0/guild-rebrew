@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct Req {
 	int id;
 	unsigned short x4;
@@ -79,7 +80,7 @@ int __cdecl gm_HandleMsg2aSendAction31(Req* r)
 		if (buildingCount >= 8) {
 			break;
 		}
-		if (gm_GetBuildingTypeCategory(*(unsigned char*) e) == 1) {
+		if (gm_GetBuildingTypeCategory(((BUILDING_RECORD*) e)->type.u8) == 1) {
 			list[buildingCount] = e;
 			buildingCount++;
 		}

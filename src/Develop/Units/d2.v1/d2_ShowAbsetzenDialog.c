@@ -2,6 +2,7 @@
 #include <string.h>
 
 // SIZE 0x50
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	int a;
 	int size;
@@ -79,7 +80,7 @@ int __cdecl d2_ShowAbsetzenDialog(unsigned char* e, int* o)
 		cm_SendLogAction(s_6accdc);
 		amt_AssignEntityOfficeDefault(q, t);
 		cm_RequestChangeBits(*(int*) (t + 4), 0x1c8, 4, 0x200000, 0);
-		cm_RequestCopyEntityData(*(int*) (e + 4), *(int*) (q + 4), -0x28, 1);
+		cm_RequestCopyEntityData(*(int*) (e + 4), ((ENTITY_SLOT*) q)->entity_id.s32, -0x28, 1);
 		cm_SendTraceEnd(s_6accdc);
 		return 0x10;
 	}

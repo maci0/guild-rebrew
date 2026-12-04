@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Stat {
 	int v[9];
 } Stat;
@@ -22,7 +23,7 @@ int __cdecl ai_ChooseProzessSentence(unsigned short* home, char* p)
 	gm_GetLawEntry(0, &st);
 	f = (5.0f - st.v[6]) * 0.1f + 0.7f;
 	q = gm_LookupEntityRecordById(*(int*) (p + 0x18));
-	d = gm_CalcEntityFavor(*(unsigned short*) q, *home, 1);
+	d = gm_CalcEntityFavor(((ENTITY_SLOT*) q)->entity_index.u16, *home, 1);
 	if (!(d > f * 66.666f)) {
 		if (d > f * 33.333f) {
 			r += 1;

@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char str_Ueberfall[9];
 #if defined(REBREW_GOLDDE)
 #define UEBERFALL_DOOR_TAG (0x64c290)
@@ -93,23 +94,23 @@ void __cdecl he_RunUeberfall(char* obj)
 	int v11;
 	unsigned char mode;
 
-	code = *(int*) (obj + 0x84);
+	code = ((HE_ACTION_RECORD*) obj)->f_84;
 	if (code != -1 && !cm_GetCommandStatus(code))
 		return;
-	*(int*) (obj + 0x84) = -1;
-	switch (*(int*) (obj + 0x70)) {
+	((HE_ACTION_RECORD*) obj)->f_84 = -1;
+	switch (((HE_ACTION_RECORD*) obj)->f_70) {
 	case 0:
-		if (*(unsigned char*) (obj + 0x78) & 2) {
+		if (((HE_ACTION_RECORD*) obj)->flags.u8 & 2) {
 			count = 0;
 			iter = obj + 0x8c;
-			*(int*) (obj + 0xe4) = 0;
+			((HE_ACTION_RECORD*) obj)->f_e4 = 0;
 			for (i = 8; i != 0; i--) {
 				if (*(int*) iter != -1) {
 					rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) iter);
 					if (rec != 0) {
 						he_AssignActionSlot(0, 0, rec->entity_index.u16, obj);
 						ch_StartMovement(*(int*) iter, -1, -1, obj + 0xac, 1, str_Ueberfall);
-						*(int*) (obj + 0xe4) += rec->slot_name.u8[2];
+						((HE_ACTION_RECORD*) obj)->f_e4 += rec->slot_name.u8[2];
 						count++;
 					}
 				}
@@ -118,35 +119,35 @@ void __cdecl he_RunUeberfall(char* obj)
 			if (count != 0) {
 				*(unsigned int*) (obj + 0xe4) /= count;
 			} else {
-				*(int*) (obj + 0x84) = cm_SendSetHE(-1, obj);
-				*(int*) (obj + 0xe4) = 0;
+				((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(-1, obj);
+				((HE_ACTION_RECORD*) obj)->f_e4 = 0;
 				return;
 			}
 		}
 		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (obj + 0x52), 0, 0x1e, 0);
-		*(int*) (obj + 0x70) = *(int*) (obj + 0x70) + 1;
+		((HE_ACTION_RECORD*) obj)->f_70 = ((HE_ACTION_RECORD*) obj)->f_70 + 1;
 		return;
 	case 1:
 		goto label_56b858;
 	case 2:
-		if (!cm_GetCommandStatus(*(int*) (obj + 0xdc)))
+		if (!cm_GetCommandStatus(((HE_ACTION_RECORD*) obj)->f_dc.s32))
 			return;
-		cur = cm_GetCommandResult(*(int*) (obj + 0xdc));
+		cur = cm_GetCommandResult(((HE_ACTION_RECORD*) obj)->f_dc.s32);
 		if (cur != 0) {
-			*(int*) (obj + 0xe0) = *(int*) cur;
+			((HE_ACTION_RECORD*) obj)->f_e0 = *(int*) cur;
 			*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (obj + 0x52), 0, 1, 0);
-			*(int*) (obj + 0x70) = 3;
+			((HE_ACTION_RECORD*) obj)->f_70 = 3;
 			return;
 		}
-		*(int*) (obj + 0x84) = cm_SendSetHE(1, obj);
+		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(1, obj);
 		return;
 	case 3:
-		if (!cut_FindCutsceneById(*(int*) (obj + 0xe0))) {
+		if (!cut_FindCutsceneById(((HE_ACTION_RECORD*) obj)->f_e0)) {
 			*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (obj + 0x52), 0, 0, 1);
-			*(int*) (obj + 0x70) = -1;
+			((HE_ACTION_RECORD*) obj)->f_70 = -1;
 			return;
 		}
 		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
@@ -154,8 +155,8 @@ void __cdecl he_RunUeberfall(char* obj)
 		return;
 	case -2:
 	case -1:
-		if (*(unsigned char*) (obj + 0x78) & 2) {
-			ent = gm_StartFilteredEntitySearch(1, 1, *(int*) (obj + 0x10));
+		if (((HE_ACTION_RECORD*) obj)->flags.u8 & 2) {
+			ent = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) obj)->f_10);
 			iter = obj + 0x8c;
 			for (i = 8; i != 0; i--) {
 				if (*(int*) iter != -1) {
@@ -175,7 +176,7 @@ void __cdecl he_RunUeberfall(char* obj)
 		return;
 	}
 label_56b858:
-	if (*(unsigned char*) (obj + 0x78) & 2) {
+	if (((HE_ACTION_RECORD*) obj)->flags.u8 & 2) {
 		saved = *(int*) &d3_CurrentContextIndex;
 		nearby = 1;
 		door = 0;
@@ -206,7 +207,7 @@ label_56b858:
 		if (nearby) {
 			while (door != 0 && ent != 0 && count < 3) {
 				if (ent[0xf0] == 0 &&
-				    *(unsigned short*) (ent + 8) != *(unsigned short*) (obj + 8) &&
+				    *(unsigned short*) (ent + 8) != ((HE_ACTION_RECORD*) obj)->house &&
 				    (prev == -1 ||
 				     prev == *(int*) ((unsigned int) *(unsigned short*) (ent + 8) * 0x21c + (unsigned long)&gm_EntityIdField))) {
 					cur = gm_FindRecordById(*(int*) (ent + 0xac));
@@ -275,7 +276,7 @@ label_56b858:
 		d3_SelectSceneContext(saved, 1);
 		if (door != 0 && cut_FindCutscene(3, -1) == 0 &&
 		    limit < (gm_RandomMod(100) & 0xffff)) {
-			slot = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*) (obj + 0x10));
+			slot = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) obj)->f_10);
 			if (slot != 0) {
 				memset(buf.msg, 0, sizeof(buf.msg));
 				buf.msg[8] = 3;
@@ -311,9 +312,9 @@ label_56b858:
 				memcpy(buf.msg + 0xc0, obj + 0x8c, 0x20);
 				*(pos14_7f4c00*) (buf.msg + 0x18) = gm_GameTime;
 				gm_AddTime((pos14_7f4c00*) (buf.msg + 0x18), 0xf, 0, 0);
-				*(int*) (obj + 0xdc) = cm_EnqueueStagedPacket(buf.msg);
+				((HE_ACTION_RECORD*) obj)->f_dc.s32 = cm_EnqueueStagedPacket(buf.msg);
 				*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
-				*(int*) (obj + 0x70) = 2;
+				((HE_ACTION_RECORD*) obj)->f_70 = 2;
 				return;
 			}
 			he_FreeAction(obj);
@@ -321,7 +322,7 @@ label_56b858:
 		}
 	}
 	if (gm_CompareGameTime((pos14_7f4c00*) &gm_GameTime, (pos14_7f4c00*) (obj + 0xcc)) >= 0) {
-		*(int*) (obj + 0x84) = cm_SendSetHE(-1, obj);
+		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(-1, obj);
 		return;
 	}
 	*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;

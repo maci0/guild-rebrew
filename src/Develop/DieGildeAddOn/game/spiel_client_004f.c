@@ -70,7 +70,7 @@ int __cdecl gv_RentGravePlot(char* req)
 	slot->f_a.u16 = *(unsigned short*) (req + 0x11) + (unsigned short) gm_GameTime.a;
 	slot->f_c = 0xff;
 	for (j = 0; j < g_6652f8[*(int*) (req + 0xc)]; j++) {
-		*(int*) (slot->f_10.p + j * 0x44) = -1;
+		*(int*) (slot->f_10 + j * 0x44) = -1;
 	}
 	if (*(int*) (req + 0x13) > 0) {
 		gm_SubObjectNoKill(entity2->entity_id.s32, (unsigned short) ((int*)g_8680b4)[gm_ActiveTownIndex * 189],

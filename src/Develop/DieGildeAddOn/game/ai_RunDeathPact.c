@@ -2,6 +2,8 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 
@@ -17,14 +19,14 @@ int __cdecl ai_RunDeathPact(char* actor, char* home, int req, char* out)
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x8a;
 	msg[0x36] = 1;
-	*(int*) (msg + 8) = *(int*) (actor + 4);
-	*(int*) (msg + 0xc) = *(int*) (home + 1);
-	*(int*) (msg + 0x28) = (*(int*)&gm_GameTime);
-	*(int*) (msg + 0x2c) = (*(int*)&gm_GameTimeHour);
-	*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
-	*(short*) (msg + 0x34) = gm_GameTimeTailWord;
+	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
+	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = ((BUILDING_RECORD*) home)->entity_id.s32;
+	((HE_MESSAGE_HEADER*) msg)->f_28 = (*(int*)&gm_GameTime);
+	((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = (*(int*)&gm_GameTimeHour);
+	((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
+	((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
 	*(int*) (msg + 0x58) = *(int*) (out + 4);
-	*(int*) (msg + 0x38) = *(int*) (out + 4);
+	((HE_MESSAGE_HEADER*) msg)->f_38 = *(int*) (out + 4);
 	cm_SendCopyEntityData(msg);
 	return 0x3d;
 }

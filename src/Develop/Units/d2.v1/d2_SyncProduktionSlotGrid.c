@@ -1,6 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char * cm_PacketDeltaBase;
 extern int d2_SelectedEntityUiFlags;
 unsigned short* __cdecl gm_QueryEntities(int, int, ...);
@@ -175,7 +176,7 @@ int __cdecl d2_SyncProduktionSlotGrid(int ctx, char* panel)
         if (v9) {
             if (*(unsigned short*) v3 != 0x1db && *(unsigned short*) v3 != 0x1dc) {
                 v10 = gm_GetStorageSlotCapacity(v3, *v9);
-                v13[-1] = (unsigned int) (v10 * *(int*) (v9 + 0xe)) >> 2;
+                v13[-1] = (unsigned int) (v10 * ((OBJECT_INSTANCE*) v9)->f_1c.s32) >> 2;
                 *v13 = gm_GetMsgField(v3, (char*) v9);
                 v2 = *v9;
                 v13[1] = gm_GetStorageSlotCapacity(v3, v2);

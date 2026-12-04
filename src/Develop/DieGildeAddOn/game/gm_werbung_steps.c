@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 char* __cdecl gm_LookupEntityRecordById(int);
 float __cdecl gm_GetEntityAge(int);
 int __cdecl gm_CalcPersonWealth(unsigned short);
@@ -50,29 +51,29 @@ int __cdecl gm_CalcWerbungSteps(int sourceId, int targetId)
 	if (p == 0 || q == 0) {
 		return 0;
 	}
-	t = gm_LookupEntityRecordById(*(int*) (q + 0x60));
+	t = gm_LookupEntityRecordById(((ENTITY_SLOT*) q)->f_60);
 	if (t != 0) {
-		f10 = (gm_CalcPersonWealth(*(unsigned short*) t) / 2);
+		f10 = (gm_CalcPersonWealth(((ENTITY_SLOT*) t)->entity_index.u16) / 2);
 	}
-	t = gm_LookupEntityRecordById(*(int*) (q + 0x64));
+	t = gm_LookupEntityRecordById(((ENTITY_SLOT*) q)->f_64);
 	if (t != 0) {
-		f8 = (gm_CalcPersonWealth(*(unsigned short*) t) / 2);
+		f8 = (gm_CalcPersonWealth(((ENTITY_SLOT*) t)->entity_index.u16) / 2);
 	}
-	if ((float) gm_CalcPersonWealth(*(unsigned short*) q) > 0.0f) {
-		fc = gm_CalcPersonWealth(*(unsigned short*) q);
+	if ((float) gm_CalcPersonWealth(((ENTITY_SLOT*) q)->entity_index.u16) > 0.0f) {
+		fc = gm_CalcPersonWealth(((ENTITY_SLOT*) q)->entity_index.u16);
 	}
 	else {
 		fc = 0.0f;
 	}
 	fc = MAX(fc, MAX(f10, f8));
-	f8 = gm_CalcPersonWealth(*(unsigned short*) p);
+	f8 = gm_CalcPersonWealth(((ENTITY_SLOT*) p)->entity_index.u16);
 	if (f8 > fc) {
 		f8 = 1.0f;
 	}
 	else {
 		f8 = (fc - f8) / fc * 5.0f + 1.0f;
 	}
-	f10 = (100.0f - gm_CalcEntityFavor(*(unsigned short*) p, *(unsigned short*) q, 1)) * 0.05f + 1.0f;
+	f10 = (100.0f - gm_CalcEntityFavor(((ENTITY_SLOT*) p)->entity_index.u16, ((ENTITY_SLOT*) q)->entity_index.u16, 1)) * 0.05f + 1.0f;
 	f8 = (1.0f - MIN(30.0f, MAX(gm_GetEntityAge(*(unsigned short*) q), 15.0f)) * (1.0f / 15.0f)) * 4.0f
 		+ 1.0f + f10 + f8;
 	for (i = 0; i < 5; i++) {

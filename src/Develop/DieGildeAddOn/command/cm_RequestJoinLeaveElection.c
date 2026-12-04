@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 void __cdecl cm_EnqueueClientPacket(void*);
 
 typedef struct
@@ -16,7 +17,7 @@ void __cdecl cm_RequestJoinLeaveElection(Small3i* data)
 {
 	char buf[0x9c];
 
-	buf[0] = 0x54;
+	buf[0] = cmdt_JOIN_LEAVE_ELECTION;
 	*(Small3i*) (buf + 0x10) = *data;
 	cm_EnqueueClientPacket(buf);
 }

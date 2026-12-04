@@ -3,6 +3,7 @@
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 char *__cdecl gm_GetGuildHall(int);
 OBJECT_INSTANCE*__cdecl gm_QueryEntities(int, int, ...);
 int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
@@ -52,7 +53,7 @@ int __cdecl hst_CmdStadtkasse(int unused1, int unused2, char *argText)
 		if (e == 0) {
 			return 0;
 		}
-		q = gm_QueryEntities(*(int *) (e + 0x5d), 2, 6, 0, 0x115);
+		q = gm_QueryEntities(((BUILDING_RECORD*) e)->f_5d.s32, 2, 6, 0, 0x115);
 		if (q == 0) {
 			return 0;
 		}

@@ -3,6 +3,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern float flt_1_0;
 extern float flt_0_0;
 
@@ -37,14 +39,14 @@ void __cdecl he_StartHausbrand(char* obj)
 
 
 	obj[0xb4] = 0;
-	e = gm_StartFilteredEntitySearch(1, 1, *(int*) (obj + 0xac));
+	e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) obj)->f_ac.s32);
 	if (e == 0) {
 		he_FreeAction(obj);
 		return;
 	}
 	target = gm_FindNearestBuildingByKind(e, 3);
 	if (target != 0) {
-		a = *(char**) (e + 0x61);
+		a = ((BUILDING_RECORD*) e)->f_61.p;
 		d3_TransformPoint(a, (float*) (a + 0x4c), posA);
 		b = *(char**) (target + 0x61);
 		d3_TransformPoint(b, (float*) (b + 0x4c), posB);
@@ -57,7 +59,7 @@ void __cdecl he_StartHausbrand(char* obj)
 	if (d > dbl_1_5) {
 		d = dbl_1_5;
 	}
-	d *= *(int*) (obj + 0xb0);
-	*(int*) (obj + 0x84) = -1;
-	*(int*) (obj + 0xb0) = d;
+	d *= ((HE_ACTION_RECORD*) obj)->f_b0;
+	((HE_ACTION_RECORD*) obj)->f_84 = -1;
+	((HE_ACTION_RECORD*) obj)->f_b0 = d;
 }

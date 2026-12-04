@@ -5,6 +5,7 @@
    gm_CanBuildBuildingType, shows the dialog, then forwards the 0x39 packet to
    cm_SendCopyEntityData while main_RunFrameLoop keeps the loop alive. */
 
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 int __cdecl gm_CanBuildBuildingType(int, int);
 int __cdecl d2_ShowModalMessageBox(int, int);
 void* __cdecl d2_LoadForm(int, int, char*);
@@ -79,9 +80,9 @@ void __cdecl d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 			                          gm_LocalPlayerSlot * 0x21c),
 			                 gm_ConvertUnitsToAmount(d2_GetControlValue(ctl), gm_ActiveTownIndex), gm_ActiveTownIndex)) {
 				pkt[4] = 0x21;
-				*(int*) (pkt + 8) = *(int*) (gm_EntityIdField +
+				((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (gm_EntityIdField +
 				                             e->filter_25.u16 * 0x21c);
-				*(int*) (pkt + 0xc) = -1;
+				((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = -1;
 				pkt[0x36] = 9;
 				*(int*) (pkt + 0x58) = e->entity_id.s32;
 				*(int*) (pkt + 0x5c) = gm_ConvertUnitsToAmount(

@@ -2,6 +2,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct Blk24 {
 	unsigned char kind;
 	char pad1[3];
@@ -57,7 +58,7 @@ int __cdecl ai_StartBuergermeisterUpgrade(int kind, char* e, int busy, Blk24* o1
 					b2.a = v[1];
 				} else {
 					b2.kind = 4;
-					b2.a = *(int*) (target + 1);
+					b2.a = ((BUILDING_RECORD*) target)->entity_id.s32;
 				}
 				b2.b = 1;
 				b2.f = 0.44f;

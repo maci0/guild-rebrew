@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 unsigned short __cdecl gm_RandomMod(unsigned short n);
 double __cdecl gm_RandomFloat01(void);
 void __cdecl gm_RandomizeIntArray(unsigned int n, int *arr);
@@ -107,7 +108,7 @@ int __cdecl amt_InitOfficeHolders(void)
 			break;
 		}
 		if (gm_IsNpcEntityState(p) != 0) {
-			if (*(unsigned char *) (p + 2) != 5) {
+			if (((ENTITY_SLOT*) p)->entity_state.u8 != 5) {
 				v26[n] = (int) p;
 				n++;
 			}
@@ -183,11 +184,11 @@ int __cdecl amt_InitOfficeHolders(void)
 						 -0.5f),
 				   gm_ActiveTownIndex);
 		p = (char *) v26[i];
-		cm_RequestMoveCredits(*(int *) (p + 4), -1, gm_ActiveTownIndex,
+		cm_RequestMoveCredits(((ENTITY_SLOT*) p)->entity_id.s32, -1, gm_ActiveTownIndex,
 			     v49);
-		cm_BeginPacketFieldDelta(p, *(int *) (p + 4));
+		cm_BeginPacketFieldDelta(p, ((ENTITY_SLOT*) p)->entity_id.s32);
 		cm_AppendPacketFieldDelta(1, 1, 0xd, &v36);
-		if (*(unsigned char *) (p + 2) == 3) {
+		if (((ENTITY_SLOT*) p)->entity_state.u8 == 3) {
 			cm_AppendPacketFieldDelta(1, 1, 0x84, &v37);
 			if ((gm_RandomMod(2) & 0xffff) != 0) {
 				v50 = gm_RandomFloat01() + 1.0f;
@@ -206,14 +207,14 @@ int __cdecl amt_InitOfficeHolders(void)
 				cm_StepCommandQueue();
 			}
 		}
-		if (*(unsigned char *) (p + 0x166) == 0x18 ||
-		    *(unsigned char *) (p + 0x166) == 0x1a ||
-		    *(unsigned char *) (p + 0x166) == 0x1b) {
-			k = cm_RequestChangeBits(*(int *) (p + 4), 0x1cc, 4, 0x80, 0);
-		} else if (*(unsigned char *) (p + 0x166) == 0x16 ||
-			   *(unsigned char *) (p + 0x166) == 0x17 ||
-			   *(unsigned char *) (p + 0x166) == 0x19) {
-			k = cm_RequestChangeBits(*(int *) (p + 4), 0x1cc, 4, 0x40, 0);
+		if (((ENTITY_SLOT*) p)->f_166.u8 == 0x18 ||
+		    ((ENTITY_SLOT*) p)->f_166.u8 == 0x1a ||
+		    ((ENTITY_SLOT*) p)->f_166.u8 == 0x1b) {
+			k = cm_RequestChangeBits(((ENTITY_SLOT*) p)->entity_id.s32, 0x1cc, 4, 0x80, 0);
+		} else if (((ENTITY_SLOT*) p)->f_166.u8 == 0x16 ||
+			   ((ENTITY_SLOT*) p)->f_166.u8 == 0x17 ||
+			   ((ENTITY_SLOT*) p)->f_166.u8 == 0x19) {
+			k = cm_RequestChangeBits(((ENTITY_SLOT*) p)->entity_id.s32, 0x1cc, 4, 0x40, 0);
 		} else {
 			k = -1;
 		}
@@ -222,13 +223,13 @@ int __cdecl amt_InitOfficeHolders(void)
 				cm_StepCommandQueue();
 			}
 		}
-		if (*(unsigned char *) (p + 0x166) == 0x1b) {
+		if (((ENTITY_SLOT*) p)->f_166.u8 == 0x1b) {
 			amt_FindOfficeSlotByType(0x25, v39);
 			amt_AssignOfficeHolder(v39[0], p, 0xff);
-		} else if (*(unsigned char *) (p + 0x166) == 0x1a) {
+		} else if (((ENTITY_SLOT*) p)->f_166.u8 == 0x1a) {
 			amt_FindOfficeSlotByType(0x24, v40);
 			amt_AssignOfficeHolder(v40[0], p, 0xff);
-		} else if (*(unsigned char *) (p + 0x166) == 0x19) {
+		} else if (((ENTITY_SLOT*) p)->f_166.u8 == 0x19) {
 			amt_FindOfficeSlotByType(0x23, v41);
 			amt_AssignOfficeHolder(v41[0], p, 0xff);
 		}
@@ -242,14 +243,14 @@ int __cdecl amt_InitOfficeHolders(void)
 				break;
 			}
 			p = (char *) v26[i];
-			if (*(unsigned short *) (p + 0xa) >= 0x17) {
+			if (((ENTITY_SLOT*) p)->profession_type >= 0x17) {
 				if (m == 0 &&
-				    *(unsigned char *) (p + 9) == 0 &&
-				    *(int *) (p + 0x5c) == -1) {
+				    ((ENTITY_SLOT*) p)->gender.u8 == 0 &&
+				    ((ENTITY_SLOT*) p)->f_5c == -1) {
 					m = (int) p;
 				} else if (n == 0 &&
-					   *(unsigned char *) (p + 9) == 1 &&
-					   *(int *) (p + 0x5c) == -1) {
+					   ((ENTITY_SLOT*) p)->gender.u8 == 1 &&
+					   ((ENTITY_SLOT*) p)->f_5c == -1) {
 					n = (int) p;
 				}
 			}
@@ -283,10 +284,10 @@ int __cdecl amt_InitOfficeHolders(void)
 			}
 			p = cm_GetCommandResult(k);
 			k = gm_RandomMod(0x400);
-			cm_RequestMoveCredits(*(int *) (p + 4), -1,
+			cm_RequestMoveCredits(((ENTITY_SLOT*) p)->entity_id.s32, -1,
 				     gm_ActiveTownIndex,
 				     ((k & 0xffff) + 0x200) << 5);
-			cm_BeginPacketFieldDelta(p, *(int *) (p + 4));
+			cm_BeginPacketFieldDelta(p, ((ENTITY_SLOT*) p)->entity_id.s32);
 			cm_AppendPacketFieldDelta(1, 1, 0xd, &v38);
 			cm_RequestChangeAttribute();
 		}
@@ -316,9 +317,9 @@ int __cdecl amt_InitOfficeHolders(void)
 		}
 		p = cm_GetCommandResult(k);
 		k = gm_RandomMod(0x400);
-		cm_RequestMoveCredits(*(int *) (p + 4), -1, gm_ActiveTownIndex,
+		cm_RequestMoveCredits(((ENTITY_SLOT*) p)->entity_id.s32, -1, gm_ActiveTownIndex,
 			     ((k & 0xffff) + 0x200) << 5);
-		cm_BeginPacketFieldDelta(p, *(int *) (p + 4));
+		cm_BeginPacketFieldDelta(p, ((ENTITY_SLOT*) p)->entity_id.s32);
 		cm_AppendPacketFieldDelta(1, 1, 0xd, &v36);
 		cm_AppendPacketFieldDelta(1, 1, 0x167, &v42);
 		cm_RequestChangeAttribute();
@@ -332,9 +333,9 @@ int __cdecl amt_InitOfficeHolders(void)
 		}
 		p = cm_GetCommandResult(k);
 		k = gm_RandomMod(0x400);
-		cm_RequestMoveCredits(*(int *) (p + 4), -1, gm_ActiveTownIndex,
+		cm_RequestMoveCredits(((ENTITY_SLOT*) p)->entity_id.s32, -1, gm_ActiveTownIndex,
 			     ((k & 0xffff) + 0x200) << 5);
-		cm_BeginPacketFieldDelta(p, *(int *) (p + 4));
+		cm_BeginPacketFieldDelta(p, ((ENTITY_SLOT*) p)->entity_id.s32);
 		cm_AppendPacketFieldDelta(1, 1, 0xd, &v36);
 		cm_AppendPacketFieldDelta(1, 1, 0x167, &v42);
 		cm_RequestChangeAttribute();

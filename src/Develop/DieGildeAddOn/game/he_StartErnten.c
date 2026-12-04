@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/plant_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
 void __cdecl gm_AddTime(char* dst, int a, int b, int c);
@@ -24,23 +25,23 @@ void __cdecl he_StartErnten(char* obj)
 
 	*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 	gm_AddTime(obj + 0x52, 0, 0, 1);
-	*(int*) (obj + 0x70) = 0;
-	e = gm_StartFilteredEntitySearch(1, 1, *(int*) (obj + 0xac));
+	((HE_ACTION_RECORD*) obj)->f_70 = 0;
+	e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) obj)->f_ac.s32);
 	if (e != 0) {
 		recordKey = e->f_71.s32;
-		t = plt_FindRecordById(recordKey, *(int*) (obj + 0xb8));
-		pal = gm_LookupEntityRecordById(*(int*) (obj + 0xb0));
+		t = plt_FindRecordById(recordKey, ((HE_ACTION_RECORD*) obj)->f_b8);
+		pal = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) obj)->f_b0);
 		if (t != 0 && t->f_10 == -1) {
 			if (pal != 0) {
 				if (pal->task_state != 0x28) {
 					v = gm_QueryEntities(e->f_5d.s32, 1, 0, 0xfd);
 					he_AssignActionSlot((char *) e, v, pal->entity_index.u16, (int) obj);
-					*(int*) (obj + 0xc0) = cm_SendChainRecordLookup(*(int*) (obj + 0xac),
+					((HE_ACTION_RECORD*) obj)->f_c0 = cm_SendChainRecordLookup(((HE_ACTION_RECORD*) obj)->f_ac.s32,
 						t->f_8.c,
 						t->f_9.c,
-						t->f_a.u16, 1, *(int*) (obj + 4));
+						t->f_a.u16, 1, ((HE_ACTION_RECORD*) obj)->serial);
 					*(unsigned short*) (obj + 0xbc) = t->f_a.u16;
-					*(int*) (obj + 0xb4) = -1;
+					((HE_ACTION_RECORD*) obj)->f_b4.s32 = -1;
 					return;
 				}
 			}

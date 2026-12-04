@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #if defined(REBREW_GOLD)
 #define SLOT_TABLE_END 0x7d60f0
 #else
@@ -67,7 +68,7 @@ int __cdecl gm_UpdateBuildingSubsidies()
 				}
 			}
 			if (*e == 1) {
-				cm_RequestTransferCurrencyNoKill(*(int*) (handle + 2), *(int*) (rec + 4), 0, n);
+				cm_RequestTransferCurrencyNoKill(((OBJECT_INSTANCE*) handle)->entity_id.s32, *(int*) (rec + 4), 0, n);
 			inc:
 				gm_QueuedCommandCount++;
 			}

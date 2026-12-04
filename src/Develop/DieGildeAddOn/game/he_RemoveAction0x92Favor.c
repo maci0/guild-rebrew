@@ -1,6 +1,8 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(1)
 // SIZE 0x24d
 struct good {
@@ -25,12 +27,12 @@ void __cdecl he_RemoveAction0x92Favor(char* u)
 	unsigned char* e;
 	char* h;
 
-	e = gm_StartFilteredEntitySearch(1, 1, *(int*) (u + 0xac));
+	e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (e != 0 && ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*e].category == 0x1d) {
-		gv_SendSetGraveOwner(0, e, *(int*) (u + 0xb0), *(unsigned char*) (u + 0xb4));
-		h = gm_LookupEntityRecordById(*(int*) (u + 0xc));
+		gv_SendSetGraveOwner(0, e, ((HE_ACTION_RECORD*) u)->f_b0, ((HE_ACTION_RECORD*) u)->f_b4.u8);
+		h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->owner);
 		if (h != 0) {
-			he_NotifyStorageTransfer(((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)]), h, e, *(int*) (u + 0xb0));
+			he_NotifyStorageTransfer(((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((BUILDING_RECORD*) e)->slot_index.u16]), h, e, ((HE_ACTION_RECORD*) u)->f_b0);
 		}
 	}
 }

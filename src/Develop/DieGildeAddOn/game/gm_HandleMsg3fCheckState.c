@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 unsigned short* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_HasActiveSpecialObject(unsigned short*, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -23,6 +24,6 @@ int __cdecl gm_HandleMsg3fCheckState(int* request)
 	if (gm_ApplyRandomAffliction(entity) == 0)
 		return 0x400;
 	io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7);
-	he_PostEntityMessage(*(int*) (entity + 2), *(int*) (entity + 2), buf, strlen(buf) > 0x100, 0x603, 0);
+	he_PostEntityMessage(((ENTITY_SLOT*) entity)->entity_id.s32, ((ENTITY_SLOT*) entity)->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }

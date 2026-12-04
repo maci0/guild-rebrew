@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int he_GraveSlotTextIds[];
 extern int he_GraveSlotTextIds[];
 extern char str_empty[];
@@ -17,14 +18,14 @@ void __cdecl he_NotifyStorageTransfer(void* entity, void* otherEntity, int count
 		switch (main_GetLanguage()) {
 		case 0:
 		case 2:
-			io_FormatTextBuffer(io_MessageFormatBuf, 0x4150, *(unsigned short*) otherEntity, count,
+			io_FormatTextBuffer(io_MessageFormatBuf, 0x4150, ((ENTITY_SLOT*) otherEntity)->entity_index.u16, count,
 			    he_GraveSlotTextIds[tableIndex]);
 			break;
 		case 1:
-			io_FormatTextBuffer(io_MessageFormatBuf, 0x4150, *(unsigned short*) otherEntity,
+			io_FormatTextBuffer(io_MessageFormatBuf, 0x4150, ((ENTITY_SLOT*) otherEntity)->entity_index.u16,
 			    he_GraveSlotTextIds[tableIndex], count);
 			break;
 		}
-		he_PostEntityMessage(*(int*) ((char*) entity + 4), -1, io_MessageFormatBuf, 0, 0x5fc, str_empty);
+		he_PostEntityMessage(((ENTITY_SLOT*) entity)->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fc, str_empty);
 	}
 }

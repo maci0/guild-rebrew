@@ -1,5 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/he_message_88.h"
 extern char g_6a96d8[];
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -90,7 +92,7 @@ int __cdecl d2_ShowHauntingDialog(char* subject)
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(h, 1);
-	n = io_AppendText((char*) (0x4098), 0x4097, *(unsigned short*) v, *(unsigned short*) v);
+	n = io_AppendText((char*) (0x4098), 0x4097, ((ENTITY_SLOT*) v)->entity_index.u16, ((ENTITY_SLOT*) v)->entity_index.u16);
 	b1 = d2_GetWindowListItem(h, 1, n);
 	d2_SetForm(h, 2);
 	n = io_AppendText((char*) (0x4099));
@@ -124,20 +126,20 @@ int __cdecl d2_ShowHauntingDialog(char* subject)
 					}
 					req[4] = 0x88;
 					req[0x36] = 2;
-					*(int*) (req + 0x64) = n;
-					*(int*) (req + 8) = *&((ENTITY_RECORD*)(gm_EntityIdField - 4))[*(unsigned short*) (subject + 0x27)].entity_id;
-					*(int*) (req + 0xc) = *(int*) (subject + 1);
-					*(int*) (req + 0x28) = gm_GameTime;
-					*(int*) (req + 0x2c) = gm_GameTimeHour;
-					*(int*) (req + 0x30) = gm_GameTimeSliceDword;
-					*(short*) (req + 0x34) = gm_GameTimeTailWord;
-					*(int*) (req + 0x5c) = *(int*) (v + 4);
-					*(int*) (req + 0x60) = hh->entity_id.s32;
-					*(int*) (req + 0x38) = hh->entity_id.s32;
-					if (*(int*) (v + 0x170) != 0) {
-						*(int*) (req + 0x58) = *(int*) (*(int*) (v + 0x170) + 1);
-					} else if (*(int*) (v + 0x16c) != 0) {
-						*(int*) (req + 0x58) = *(int*) (*(int*) (v + 0x16c) + 1);
+					((HE_MESSAGE_88*) req)->f_64 = n;
+					((HE_MESSAGE_HEADER*) req)->f_8.s32 = *&((ENTITY_RECORD*)(gm_EntityIdField - 4))[*(unsigned short*) (subject + 0x27)].entity_id;
+					((HE_MESSAGE_HEADER*) req)->f_c.s32 = *(int*) (subject + 1);
+					((HE_MESSAGE_HEADER*) req)->f_28 = gm_GameTime;
+					((HE_MESSAGE_HEADER*) req)->f_2c.s32 = gm_GameTimeHour;
+					((HE_MESSAGE_HEADER*) req)->f_30 = gm_GameTimeSliceDword;
+					((HE_MESSAGE_HEADER*) req)->f_34.s16 = gm_GameTimeTailWord;
+					((HE_MESSAGE_88*) req)->f_5c = ((ENTITY_SLOT*) v)->entity_id.s32;
+					((HE_MESSAGE_88*) req)->f_60 = hh->entity_id.s32;
+					((HE_MESSAGE_HEADER*) req)->f_38 = hh->entity_id.s32;
+					if (((ENTITY_SLOT*) v)->current_building.s32 != 0) {
+						((HE_MESSAGE_88*) req)->f_58 = *(int*) (((ENTITY_SLOT*) v)->current_building.s32 + 1);
+					} else if (((ENTITY_SLOT*) v)->home_building.s32 != 0) {
+						((HE_MESSAGE_88*) req)->f_58 = *(int*) (((ENTITY_SLOT*) v)->home_building.s32 + 1);
 					} else {
 						F8 f;
 						flag = -1;
@@ -145,7 +147,7 @@ int __cdecl d2_ShowHauntingDialog(char* subject)
 						f.b = 0;
 						ai_FindEntityInFavorRange(((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), 0, f, 0,
 						    100.0f, &flag);
-						*(int*) (req + 0x58) = flag;
+						((HE_MESSAGE_88*) req)->f_58 = flag;
 					}
 					id = cm_SendCopyEntityData(req);
 					while (id != -1 && cm_GetCommandStatus(id) == 0) {

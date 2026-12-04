@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char d2_WindowMetricsView[];
 
 #include <stdio.h>
@@ -64,7 +65,7 @@ void __cdecl d2_RunOwnBeweiseSichtenDialog(char* unused)
 	h2 = d2_CurrentWindowId;
 	d2_SetForm(dlg, 3);
 	d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, h2, 0x767);
-	n = gm_CollectEntityCrimesByGroup(ids, v11, v10, *(unsigned short*) ent);
+	n = gm_CollectEntityCrimesByGroup(ids, v11, v10, ((ENTITY_SLOT*) ent)->entity_index.u16);
 	count = 0;
 	for (i = 0; i < n; i++) {
 		p = gm_LookupEntityRecordById(ids[i]);

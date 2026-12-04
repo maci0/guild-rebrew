@@ -2,6 +2,7 @@
 
 
 // SIZE 0xe
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct {
 	char b[14];
 } Stamp;
@@ -19,7 +20,7 @@ void __cdecl cm_CompleteAction0x0f(char* e)
 	char* p;
 
 	for (p = he_StartHandlungSearch(1, 0, 0xf); p != 0; p = he_fn_Handlung()) {
-		if (*(int*) (p + 0xac) == *(int*) (e + 2)) {
+		if (((HE_ACTION_RECORD*) p)->f_ac.s32 == *(int*) (e + 2)) {
 			*(Stamp*) (p + 0x52) = (*(Stamp*)&gm_GameTime);
 			cm_SendSetHE(-1, p);
 			return;

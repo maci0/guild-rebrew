@@ -18,6 +18,7 @@
 /* Native record strides: the walk frame is 0x58 bytes, the building frame
  * 0xc0. Indexing through these types is what turns the multiplies into the
  * lea chains MSVC emits for array subscripts. */
+#include "Develop/Units/d3/d3_anim.h"
 typedef struct WalkRec {
 	char b[0x58];
 } WalkRec;
@@ -154,18 +155,18 @@ char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 					goto slotnext;
 				}
 				flags = SB(slot + 0x6d);
-				lo = SI(owner + 0x150);
+				lo = ((D3_ANIM*) owner)->f_150;
 				if (flags & 0x10) {
-					hi = SI(owner + 0x148) - 1;
+					hi = ((D3_ANIM*) owner)->f_148 - 1;
 					if (SB(owner + 0x169) == 0) {
 						SI(slot + 0xc) = 0;
 					}
 				} else {
-					hi = SI(owner + 0x154);
+					hi = ((D3_ANIM*) owner)->f_154;
 				}
-				max = SI(owner + 0x148);
+				max = ((D3_ANIM*) owner)->f_148;
 				SB(slot + 0x6d) = (flags & ~0x20);
-				SI(owner + 0x158) = g_6b8008;
+				((D3_ANIM*) owner)->f_158 = g_6b8008;
 				d3_InvalidateSubTreeFlags(o, 1);
 
 				/* interval to clock fraction */
@@ -214,7 +215,7 @@ char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 						SI(slot + 4) = d3_StepAnimFrame(
 							*(ClampBlk*) (slot + 0x6c),
 							SI(slot), lo, hi, max);
-						frames = SP(owner + 0x15c);
+						frames = ((D3_ANIM*) owner)->f_15c;
 						SI(slot + 8) = QI(frames +
 							SI(slot + 4) * 0xc0, 4) + SI(slot + 8);
 						goto geom;
@@ -243,13 +244,13 @@ char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 						}
 					}
 					SI(slot) = hi;
-					frames = SP(owner + 0x15c);
+					frames = ((D3_ANIM*) owner)->f_15c;
 					SI(slot + 8) = QI(BF(hi), 4) + SI(slot + 8);
 					goto clamp1;
 				}
 
 				/* forward step */
-				frames = SP(owner + 0x15c);
+				frames = ((D3_ANIM*) owner)->f_15c;
 				cur = SI(slot);
 				if (SI(slot + 8) < QI(BF(cur), 4)) {
 					goto geom;
@@ -294,7 +295,7 @@ char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 
 	geom:
 				if (SB(slot + 0x74) & 4) {
-					frames = SP(owner + 0x15c);
+					frames = ((D3_ANIM*) owner)->f_15c;
 					cur = SI(slot);
 					r = QI(BF(cur), 4) / 2;
 					if (SI(slot + 8) >= 0 &&
@@ -318,7 +319,7 @@ char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				if (off < 0) {
 					goto adv;
 				}
-				frames = SP(owner + 0x15c);
+				frames = ((D3_ANIM*) owner)->f_15c;
 				if (off >= QI(BF(SI(slot)), 4)) {
 					if (!(SB(slot + 0x6d) & 2)) {
 						goto adv;
@@ -355,7 +356,7 @@ char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 							SI(slot + 0x24) = QI(SP(slot + 0x30), 0x50);
 							SI(slot + 0x28) = QI(SP(slot + 0x30), 0x54);
 						}
-						frames = SP(owner + 0x15c);
+						frames = ((D3_ANIM*) owner)->f_15c;
 						prev = SI(slot + 4);
 						t = (float) SI(slot + 8) /
 							(float) QI(BF(cur), 4);

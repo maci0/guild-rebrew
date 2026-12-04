@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 void __cdecl he_FreeAction(char*);
 
 #include "Develop/client_types.h"
@@ -19,20 +21,20 @@ void __cdecl he_StartBefoerdern(char* o)
 	char* e;
 
 	for (p = he_StartHandlungSearch(1, 0, 0x32); p != 0; p = he_fn_Handlung()) {
-		if (p != o && *(int*) (o + 0xac) == *(int*) (p + 0xac)) {
+		if (p != o && ((HE_ACTION_RECORD*) o)->f_ac.s32 == ((HE_ACTION_RECORD*) p)->f_ac.s32) {
 			he_FreeAction(o);
 			return;
 		}
 	}
-	*(int*) (o + 0xb0) = -1;
+	((HE_ACTION_RECORD*) o)->f_b0 = -1;
 	*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (o + 0x52), 0, 0, 1);
-	e = gm_LookupEntityRecordById(*(int*) (o + 0xac));
+	e = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) o)->f_ac.s32);
 	if (e == 0) {
 		he_FreeAction(o);
 		return;
 	}
 	if (o[0x78] & 2) {
-		cm_RequestChangeBits(*(int*) (e + 4), 0x1cc, 4, 0x1000000, 0);
+		cm_RequestChangeBits(((ENTITY_SLOT*) e)->entity_id.s32, 0x1cc, 4, 0x1000000, 0);
 	}
 }

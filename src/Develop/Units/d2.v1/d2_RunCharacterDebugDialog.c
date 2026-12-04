@@ -66,7 +66,7 @@ void __cdecl d2_RunCharacterDebugDialog(ENTITY_SLOT* e)
 					p = d2_OpenTargetPicker(buf, 0, 0, 0);
 					if (p != 0) {
 						cm_SendLogAction("marriage");
-						cm_BeginPacketFieldDelta(p, *(int*) ((char*) p + 4));
+						cm_BeginPacketFieldDelta(p, ((ENTITY_SLOT*) p)->entity_id.s32);
 						cm_AppendPacketFieldDelta(4, 1, 0x5c, ((char *) e) + 4);
 						cm_RequestChangeAttribute();
 						cm_BeginPacketFieldDelta(e, e->entity_id.s32);

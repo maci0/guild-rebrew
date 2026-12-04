@@ -522,7 +522,7 @@ int __cdecl cut_RunProzess(int a0)
 			}
 			msg.pad[5] = *(int*) (cut_TrialVerdicts + i * 0x35c);
 			end = str + strlen(str);
-			nam = (char*) gm_SelectEntityHeadSet(*(unsigned short*) pent);
+			nam = (char*) gm_SelectEntityHeadSet(((ENTITY_SLOT*) pent)->entity_index.u16);
 			if (nam != 0) {
 				sprintf(end, " %s", nam + 4);
 			} else {

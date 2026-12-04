@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char g_6a6278[];
 extern char g_675908[];
 /*
@@ -54,24 +55,25 @@ void __cdecl he_RunHireMasterJob(char* self)
 	int t;
 	int src; BUILDING_PROTOTYPE* proto; unsigned char job;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-	state = *(int*) (self + 0x70);
+	state = ((HE_ACTION_RECORD*) self)->f_70;
 	switch (state) {
 	case 1:
 		if (gm_CompareGameTime(self + 0x52, (char*) &gm_GameTime) >= 0) {
 			return;
 		}
-		packet = (S55cc80Packet*) gm_StartFilteredEntitySearch(1, 1, *(int*) (self + 0x10));
+		packet = (S55cc80Packet*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) self)->f_10);
 		if (packet == 0) {
 			he_FreeAction(self);
 			return;
 		}
 		row = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[packet->slot];
-		t = gm_GetHireWage(row, packet->idx0, *(unsigned char*)(self + 0xac), -1);
+		t = gm_GetHireWage(row, packet->idx0, ((HE_ACTION_RECORD*) self)->f_ac.u8[0], -1);
 		proto = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[packet->idx0];
 		src = gm_AccumulateTyped2((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[packet->slot]);
 		if (t > src) {
 			io_FormatTextBuffer(buf, 0x1a41, (char*) packet);
-			he_MessageBoxQuickjump(*(int*) ((unsigned long)&gm_EntityIdField + packet->slot * 0x21c), *(int*) (self + 0x10), buf, 0, 0x5f2, packet->handle, *(int*) (self + 0xb4), 0, 0);
+			he_MessageBoxQuickjump(*(int*) ((unsigned long)&gm_EntityIdField + packet->slot * 0x21c), ((HE_ACTION_RECORD*) self)->f_10, buf, 0, 0x5f2, packet->handle,
+				((HE_ACTION_RECORD*) self)->f_b4.s32, 0, 0);
 			he_FreeAction(self);
 			return;
 		}
@@ -81,8 +83,8 @@ void __cdecl he_RunHireMasterJob(char* self)
 			p = (int*) (self + 0xb0);
 			for (; started < 1; started++, p++) {
 				if (*p > 0) {
-					q = (char*) cm_RequestAssignWorker((char*) packet, 1, 0, ((unsigned char*)proto)[0x223 + *(unsigned char*)(self + 0xac)]);
-					*(int*) (self + 0xb8) = (int) q;
+					q = (char*) cm_RequestAssignWorker((char*) packet, 1, 0, ((unsigned char*)proto)[0x223 + ((HE_ACTION_RECORD*) self)->f_ac.u8[0]]);
+					((HE_ACTION_RECORD*) self)->f_b8 = (int) q;
 					break;
 				}
 			}
@@ -91,31 +93,31 @@ void __cdecl he_RunHireMasterJob(char* self)
 			he_FreeAction(self);
 			return;
 		}
-		state = *(int*) (self + 0x70);
+		state = ((HE_ACTION_RECORD*) self)->f_70;
 	case 0:
 		state++;
-		*(int*) (self + 0x70) = state;
+		((HE_ACTION_RECORD*) self)->f_70 = state;
 		return;
 	case 2:
-		if (cm_GetCommandStatus(*(int*) (self + 0xb8)) == 0) {
+		if (cm_GetCommandStatus(((HE_ACTION_RECORD*) self)->f_b8) == 0) {
 			return;
 		}
-		answer = (unsigned short*) cm_GetCommandResult(*(int*) (self + 0xb8));
+		answer = (unsigned short*) cm_GetCommandResult(((HE_ACTION_RECORD*) self)->f_b8);
 		if (answer == 0) {
-			he_PostEntityMessage(*(int*) ((unsigned long)&gm_EntityIdField + (*(unsigned short*) (self + 8)) * 0x21c), -1, "Einwohnerlimit erreicht!", 0, 0x5f8, 0);
+			he_PostEntityMessage(*(int*) ((unsigned long)&gm_EntityIdField + (((HE_ACTION_RECORD*) self)->house) * 0x21c), -1, "Einwohnerlimit erreicht!", 0, 0x5f8, 0);
 			he_FreeAction(self);
 			return;
 		}
 		g_7746d4 = 1;
-		*(int*) (self + 0xbc) = *(int*) (answer + 2);
-		packet = (S55cc80Packet*) gm_StartFilteredEntitySearch(1, 1, *(int*) (self + 0x10));
+		((HE_ACTION_RECORD*) self)->f_bc = *(int*) (answer + 2);
+		packet = (S55cc80Packet*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) self)->f_10);
 		if (packet == 0) {
 			he_FreeAction(self);
 			return;
 		}
 		proto = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[packet->idx0];
-		q = cm_GetCommandResult(*(int*) (self + 0xb8));
-		job = ((unsigned char*)proto)[0x223 + *(unsigned char*)(self + 0xac)];
+		q = cm_GetCommandResult(((HE_ACTION_RECORD*) self)->f_b8);
+		job = ((unsigned char*)proto)[0x223 + ((HE_ACTION_RECORD*) self)->f_ac.u8[0]];
 		*(unsigned char*) (q + 0x164) = job;
 		*(unsigned char*) (q + 0x165) = 0;
 		for (count = 0; count < 1; count++) {
@@ -123,17 +125,18 @@ void __cdecl he_RunHireMasterJob(char* self)
 				continue;
 			}
 			row = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[packet->slot];
-			t = gm_GetHireWage(row, packet->idx0, *(unsigned char*)(self + 0xac), -1);
+			t = gm_GetHireWage(row, packet->idx0, ((HE_ACTION_RECORD*) self)->f_ac.u8[0], -1);
 			((int*) (self + 0xb0))[count] = ((int*) (self + 0xb0))[count] - 1;
-			if (*(unsigned char*) ((unsigned long)&gm_SlotTableKindView + (*(unsigned short*) (self + 8)) * 0x21c) == 6 ||
-			    *(unsigned char*) ((unsigned long)&gm_SlotTableKindView + (*(unsigned short*) (self + 8)) * 0x21c) == 7) {
+			if (*(unsigned char*) ((unsigned long)&gm_SlotTableKindView + (((HE_ACTION_RECORD*) self)->house) * 0x21c) == 6 ||
+			    *(unsigned char*) ((unsigned long)&gm_SlotTableKindView + (((HE_ACTION_RECORD*) self)->house) * 0x21c) == 7) {
 				io_FormatTextBuffer(buf, 0x1bb1, t, (unsigned int)answer[0], (char*) packet);
-				he_MessageBoxQuickjump(*(int*)((unsigned long)&gm_EntityIdField+(*(unsigned short*)(self+8)) * 0x21c), packet->handle, buf, 0, 0x5f2, packet->handle, *(int*)(self+0xb4), 0, (int) &g_6a6278);
+				he_MessageBoxQuickjump(*(int*)((unsigned long)&gm_EntityIdField+(((HE_ACTION_RECORD*) self)->house) * 0x21c), packet->handle, buf, 0, 0x5f2, packet->handle,
+					((HE_ACTION_RECORD*) self)->f_b4.s32, 0, (int) &g_6a6278);
 			}
-			cm_RequestTransferCurrencyNoKill(*(int*) (answer + 2), *(int*) ((unsigned long)&gm_EntityIdField + (*(unsigned short*) (self + 8)) * 0x21c), *&gm_ActiveTownIndex, t);
+			cm_RequestTransferCurrencyNoKill(*(int*) (answer + 2), *(int*) ((unsigned long)&gm_EntityIdField + (((HE_ACTION_RECORD*) self)->house) * 0x21c), *&gm_ActiveTownIndex, t);
 			break;
 		}
-		t = *(int*) (self + 0xb4);
+		t = ((HE_ACTION_RECORD*) self)->f_b4.s32;
 		if (t != 0) {
 			if (t != -1) {
 				goto send;
@@ -148,7 +151,7 @@ void __cdecl he_RunHireMasterJob(char* self)
 			t = -1;
 		}
 	send:
-		cm_RequestChrMoveToUniverse(*(int*) (self + 0xbc), *(int*) (self + 0x10), t, (char*) &g_675908);
+		cm_RequestChrMoveToUniverse(((HE_ACTION_RECORD*) self)->f_bc, ((HE_ACTION_RECORD*) self)->f_10, t, (char*) &g_675908);
 		for (count = 0; count < 1; count++) {
 			if (((int*) (self + 0xb0))[count] > 0) break;
 		}
@@ -157,7 +160,7 @@ void __cdecl he_RunHireMasterJob(char* self)
 			return;
 		}
 		gm_AddTime(self + 0x52, 0, (gm_RandomMod(10) & 0xffff) + 10, 0);
-		*(int*) (self + 0x70) = 1;
+		((HE_ACTION_RECORD*) self)->f_70 = 1;
 		return;
 	case -2:
 	case -1:

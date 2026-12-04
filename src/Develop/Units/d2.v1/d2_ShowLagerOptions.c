@@ -4,6 +4,7 @@
 
 #include <math.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern char str_Handel_Handel_Lageroptionen[28];
 
 
@@ -132,15 +133,15 @@ void __cdecl d2_ShowLagerOptions(unsigned char *a0,int a1)
   v18 = v18 + kind * 4;
   v3 = a1;
   if (!a1) {
-    v3 = gm_QueryEntities(*(unsigned int *)&v2[0x5d],1,4,2);
+    v3 = gm_QueryEntities(((BUILDING_RECORD*) a0)->f_5d.u32,1,4,2);
     if (v3) // branch-flip
       v3 = *(int *)(v3 + 0x14);
     else {
-      v3 = *(int *)&v2[0x5d];
+      v3 = ((BUILDING_RECORD*) a0)->f_5d.s32;
     }
   }
   v4 = (OBJECT_INSTANCE*) gm_QueryEntities(v3,2,0,0x2a,6);
-  if (((!v4) && (v4 = (OBJECT_INSTANCE*) gm_QueryEntities(v3,2,0,0x116,6), !v4)) && (v4 = (OBJECT_INSTANCE*) gm_QueryEntities(*(unsigned int *)&v2[0x5d],2,0,0x2a,6), !v4))
+  if (((!v4) && (v4 = (OBJECT_INSTANCE*) gm_QueryEntities(v3,2,0,0x116,6), !v4)) && (v4 = (OBJECT_INSTANCE*) gm_QueryEntities(((BUILDING_RECORD*) a0)->f_5d.u32,2,0,0x2a,6), !v4))
     return;
   d2_DispatchTutorialInput(0x1d,v2,0,0);
   dialogId = d2_LoadForm(0,0,str_Handel_Handel_Lageroptionen);
@@ -158,15 +159,15 @@ void __cdecl d2_ShowLagerOptions(unsigned char *a0,int a1)
   d2_ResetBuildingUiSlots();
   d2_SetOverlayAnimation(0,0);
   do {
-    v3 = he_StartHandlungSearch(2,0,0x12,3,*(unsigned int *)&v2[1]);
+    v3 = he_StartHandlungSearch(2,0,0x12,3,((BUILDING_RECORD*) a0)->entity_id.u32);
     while ((v3 && (!*(int *)(v3 + 0xb0)))) {
       v3 = he_fn_Handlung();
     }
-    v6 = he_StartHandlungSearch(2,0,0x12,3,*(unsigned int *)&v2[1]);
+    v6 = he_StartHandlungSearch(2,0,0x12,3,((BUILDING_RECORD*) a0)->entity_id.u32);
     while ((v6 && (!*(int *)(v6 + 0xb4)))) {
       v6 = he_fn_Handlung();
     }
-    v7 = he_StartHandlungSearch(2,0,0x13,3,*(unsigned int *)&v2[1]);
+    v7 = he_StartHandlungSearch(2,0,0x13,3,((BUILDING_RECORD*) a0)->entity_id.u32);
     d2_SetForm(dialogId,2);
     if (v4->type.s16 != 0x116) { // branch-flip
       io_AppendText((char*) (0xfe),(unsigned char)v4->f_1c.s16,*(unsigned char *)(v18 + 0x240));
@@ -219,7 +220,7 @@ label_5be43c:
               if (v12)
                 *(int *)(v12 + 0x50) = *(int *)(v12 + 0x50) + 8000;
               if (!v6) {
-                v11 = *(unsigned int *)&v2[1];
+                v11 = ((BUILDING_RECORD*) a0)->entity_id.u32;
                 v12 = 0x3e;
                 v14 = (unsigned int *)(frame + 0x134);
                 while (v12) {
@@ -234,7 +235,7 @@ label_5be43c:
                 v49 = 1;
                 v51 = 0;
                 v52 = 1;
-                v43 = *(unsigned int *)((unsigned int)*(unsigned short *)&v2[0x27] * 0x21c + 0x7f4ca4);
+                v43 = *(unsigned int *)((unsigned int)((BUILDING_RECORD*) a0)->slot_index.u16 * 0x21c + 0x7f4ca4);
                 v45 = (*(int *)0x7f4c00);
                 v46 = (*(int *)0x7f4c04);
                 v50 = v4->entity_id.u32;
@@ -274,8 +275,8 @@ label_5be43c:
                 v38 = 1;
                 v40 = 1;
                 v41 = 0;
-                v33 = *(unsigned int *)&v2[1];
-                v32 = *(unsigned int *)((unsigned int)*(unsigned short *)&v2[0x27] * 0x21c + 0x7f4ca4);
+                v33 = ((BUILDING_RECORD*) a0)->entity_id.u32;
+                v32 = *(unsigned int *)((unsigned int)((BUILDING_RECORD*) a0)->slot_index.u16 * 0x21c + 0x7f4ca4);
                 v34 = (*(int *)0x7f4c00);
                 v35 = (*(int *)0x7f4c04);
                 v39 = v4->entity_id.u32;
@@ -317,8 +318,8 @@ label_5be970:
                 v53 = 0x13;
                 v60 = 1;
                 v62 = 1;
-                v55 = *(unsigned int *)&v2[1];
-                v54 = *(unsigned int *)((unsigned int)*(unsigned short *)&v2[0x27] * 0x21c + 0x7f4ca4);
+                v55 = ((BUILDING_RECORD*) a0)->entity_id.u32;
+                v54 = *(unsigned int *)((unsigned int)((BUILDING_RECORD*) a0)->slot_index.u16 * 0x21c + 0x7f4ca4);
                 v56 = (*(int *)0x7f4c00);
                 v57 = (*(int *)0x7f4c04);
                 v61 = v4->entity_id.u32;

@@ -56,45 +56,45 @@ void __cdecl he_InitSpionage(char* u)
 	if (u[0x78] & 4) {
 		return;
 	}
-	*(int*) (u + 0xd8) = -1;
-	p = gm_LookupEntityRecordById(*(int*) (u + 0xc4));
+	((HE_ACTION_RECORD*) u)->f_d8 = -1;
+	p = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_c4.s32);
 	if (p == 0) {
-		*(int*) (u + 0x84) = cm_SendSetHE(-1, u);
+		((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
 		return;
 	}
-	*(int*) (u + 0xbc) = gm_RandomMod(0x100);
-	*(int*) (u + 0xc0) = g_6643d8[gm_RandomMod(0x10)];
-	*(int*) (u + 0xb8) = 0;
-	*(int*) (u + 0xb4) = -1;
+	((HE_ACTION_RECORD*) u)->f_bc = gm_RandomMod(0x100);
+	((HE_ACTION_RECORD*) u)->f_c0 = g_6643d8[gm_RandomMod(0x10)];
+	((HE_ACTION_RECORD*) u)->f_b8 = 0;
+	((HE_ACTION_RECORD*) u)->f_b4.s32 = -1;
 	*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
 	for (e = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x18); e != 0; e = (HE_ACTION_RECORD*) he_fn_Handlung()) {
-		if (*(unsigned short*) (u + 8) == e->house && e->serial != *(int*) (u + 4) && e->f_c4.s32 == *(int*) (u + 0xc4)) {
-			*(int*) (u + 0x84) = cm_SendSetHE(-1, u);
+		if (((HE_ACTION_RECORD*) u)->house == e->house && e->serial != ((HE_ACTION_RECORD*) u)->serial && e->f_c4.s32 == ((HE_ACTION_RECORD*) u)->f_c4.s32) {
+			((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
 			return;
 		}
 		if (e->f_d8 != -1) {
 			count++;
 		}
 	}
-	gm_ResolveEntityById((void**) (&o), 0, 0, *(int*) (u + 0xac));
+	gm_ResolveEntityById((void**) (&o), 0, 0, ((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (o == 0) {
-		ai_FindEntityInFavorRange(&((House*)gm_EntitySlotTable)[*(unsigned short*) (u + 8)], 6, gm_TargetPersonTypeMask, 0, 100.0f, (int*) (u + 0xac));
-		gm_ResolveEntityById((void**) (&o), 0, 0, *(int*) (u + 0xac));
+		ai_FindEntityInFavorRange(&((House*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house], 6, gm_TargetPersonTypeMask, 0, 100.0f, (int*) (u + 0xac));
+		gm_ResolveEntityById((void**) (&o), 0, 0, ((HE_ACTION_RECORD*) u)->f_ac.s32);
 		if (o == 0) {
-			*(int*) (u + 0x84) = cm_SendSetHE(-1, u);
+			((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
 			return;
 		}
 	}
 	memset(&q, 0, sizeof(q));
 	q.kind = 1;
-	h = &((House*)gm_EntitySlotTable)[*(unsigned short*) (u + 8)];
+	h = &((House*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house];
 	*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 	*(pos14_7f4c00*) (u + 0xc8) = gm_GameTime;
 	if (gm_CheckPrivilege(0x26, h, &q) == 2) {
-		gm_AddTime((pos14_7f4c00*) (u + 0xc8), (*(int*) (u + 0xe8) + 4) * 24, 0, 0);
+		gm_AddTime((pos14_7f4c00*) (u + 0xc8), (((HE_ACTION_RECORD*) u)->f_e8 + 4) * 24, 0, 0);
 	} else {
-		gm_AddTime((pos14_7f4c00*) (u + 0xc8), (*(int*) (u + 0xe8) + 3) * 24, 0, 0);
+		gm_AddTime((pos14_7f4c00*) (u + 0xc8), (((HE_ACTION_RECORD*) u)->f_e8 + 3) * 24, 0, 0);
 	}
 	if (((char*) h)[2] == 6) {
 		close = 1;
@@ -103,12 +103,12 @@ void __cdecl he_InitSpionage(char* u)
 	}
 	cm_SendLogAction(g_67ed14);
 	if (close != 0) {
-		*(int*) (u + 0xd8) = cm_SendAllocCharacter(0x11, o->entity_id.s32, -1, 0, 0, 0, g_6a656c);
+		((HE_ACTION_RECORD*) u)->f_d8 = cm_SendAllocCharacter(0x11, o->entity_id.s32, -1, 0, 0, 0, g_6a656c);
 		r = cm_SendSetHE(0, u);
 	} else {
 		*(pos14_7f4c00*) (u + 0x52) = *(pos14_7f4c00*) (u + 0xc8);
 		r = cm_SendSetHE(4, u);
 	}
-	*(int*) (u + 0x84) = r;
+	((HE_ACTION_RECORD*) u)->f_84 = r;
 	cm_SendTraceEnd(g_67ed14);
 }

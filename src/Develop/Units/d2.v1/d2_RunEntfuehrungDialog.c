@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern int g_14abaac;
 /* Kidnapping message handler: validates the request against the current
  * location slot, builds and posts the stealing-guild packet, and pumps the
@@ -82,9 +83,9 @@ int __cdecl d2_RunEntfuehrungDialog(void* a0)
 				k = 0;
 				for (i = 0; i < 0x3e; i++)
 					((int*) msg)[i] = 0;
-				*(unsigned char*) (msg + 4) = 0x3c;
-				*(unsigned char*) (msg + 0x36) = 1;
-				*(int*) (msg + 8) = ((ENTITY_RECORD*)((char*)&gm_EntityIdField - 4))[*&gm_LocalPlayerSlot].entity_id;
+				((HE_MESSAGE_HEADER*) msg)->f_4.u8 = 0x3c;
+				((HE_MESSAGE_HEADER*) msg)->f_36.u8 = 1;
+				((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((ENTITY_RECORD*)((char*)&gm_EntityIdField - 4))[*&gm_LocalPlayerSlot].entity_id;
 				*(int*) (msg + 0x58) = *(int*) ((char*) a0 + 4);
 				*(int*) (msg + 0x5c) = p->entity_id.s32;
 				*(int*) (msg + 0x60) = *(int*) (*(int*) &d2_VisitedBuilding + 1);

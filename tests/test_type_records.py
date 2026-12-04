@@ -99,6 +99,267 @@ def _clang_check(root: Path, c_file: Path) -> None:
     assert res.returncode == 0, f"clang failed on {c_file}:\n{res.stderr}"
 
 
+def test_stack_prefix_view_keeps_storage_and_byte_uses(tmp_path: Path) -> None:
+    root, cfg = _make_mini_project(tmp_path)
+    with cfg.open("a") as stream:
+        stream.write('\n[records.message]\nstruct_name = "MESSAGE_HEADER"\n'
+                     'header = "src/Develop/game/message_header.h"\n'
+                     'include = "Develop/game/message_header.h"\nstride = 0x10\n'
+                     'seed_locals = ["send:buf"]\n')
+    source = root / "src/Develop/game/stack.c"
+    original = (
+        "void sink(void *, int);\nvoid send(int value) {\n"
+        "    char buf[0x20];\n"
+        "    *(int *)(buf + 4) = value;\n"
+        "    *(int *)(buf + 8) = value + 1;\n"
+        "    *(int *)(buf + 0x18) = value;\n"
+        "    sink(buf, sizeof(buf));\n}\n"
+    )
+    source.write_text(original)
+    args = ["--record", "message", "--config", str(cfg), "--jobs", "1", str(source)]
+    result = _run_tool(args)
+    assert result.returncode == 0, result.stderr
+    assert source.read_text() == original
+    result = _run_tool(["--apply", *args])
+    assert result.returncode == 0, result.stderr
+    rewritten = source.read_text()
+    assert "char buf[0x20];" in rewritten
+    assert "MESSAGE_HEADER* buf_record = (MESSAGE_HEADER*) buf;" in rewritten
+    assert "buf_record->f_4 = value;" in rewritten
+    assert "buf_record->f_8 = value + 1;" in rewritten
+    assert "*(int *)(buf + 0x18) = value;" in rewritten
+    assert "sink(buf, sizeof(buf));" in rewritten
+    _clang_check(root, source)
+    result = _run_tool(["--apply", *args])
+    assert result.returncode == 0, result.stderr
+    assert source.read_text() == rewritten
+
+
+def test_local_view_of_an_untyped_field_survives_propagation(tmp_path: Path) -> None:
+    root, cfg = _make_mini_project(tmp_path)
+    cfg.write_text(cfg.read_text().replace('[records.ent]\n', '[records.ent]\naccess_views = true\nseed_locals = ["walk:cursor"]\n'))
+    source = root / 'src/Develop/game/field_view.c'
+    source.write_text('char *ent_Lookup(void);\nvoid walk(void) {\nchar *owner;\nchar *cursor;\nowner = ent_Lookup();\ncursor = *(char **)(owner + 4);\n*(int *)(cursor + 8) = 7;\ncursor += 0x30;\n*(int *)(cursor + 8) = 9;\n}\n')
+    args = ['--apply', '--record', 'ent', '--config', str(cfg), '--jobs', '1', str(source)]
+    result = _run_tool(args)
+    assert result.returncode == 0, result.stderr
+    assert source.read_text().count('((TEST_ENT*) cursor)->f_8') == 2
+    _clang_check(root, source)
+
+
+def test_reviewed_local_seed_does_not_type_polymorphic_allocator(tmp_path: Path) -> None:
+    root, cfg = _make_mini_project(tmp_path)
+    text = cfg.read_text().replace('[records.ent]\n', '[records.ent]\nseed_locals = ["make:entry"]\n')
+    cfg.write_text(text)
+    source = root / "src/Develop/game/allocator.c"
+    source.write_text(
+        "void *allocate(int);\nint make(void) {\n"
+        "    char *entry;\n    char *different;\n"
+        "    entry = allocate(0x30);\n    different = allocate(4);\n"
+        "    *(int *)(entry + 4) = 17;\n"
+        "    return *(int *)(entry + 4) + *(int *)different;\n}\n"
+    )
+    result = _run_tool(["--apply", "--record", "ent", "--config", str(cfg), "--jobs", "1", str(source)])
+    assert result.returncode == 0, result.stderr
+    rewritten = source.read_text()
+    assert "TEST_ENT* entry" in rewritten
+    assert "entry->entity_id = 17" in rewritten
+    assert "void *allocate(int);" in rewritten
+    assert "char *different;" in rewritten
+    assert "*(int *)different" in rewritten
+    _clang_check(root, source)
+
+
+def test_consumer_contract_seeds_raw_parameter(tmp_path: Path) -> None:
+    root, cfg = _make_mini_project(tmp_path)
+    with cfg.open("a") as stream:
+        stream.write('\n[[records.ent.consumer_params]]\nfunction = "consume"\nparam_index = 0\n')
+    source = root / "src/Develop/game/consumer.c"
+    source.write_text(
+        "void consume(void *);\nint handle(char *value) {\n"
+        "    consume(value);\n    return *(int *)(value + 4);\n}\n"
+    )
+    result = _run_tool(["--apply", "--record", "ent", "--config", str(cfg), "--jobs", "1", str(source)])
+    assert result.returncode == 0, result.stderr
+    rewritten = source.read_text()
+    assert "TEST_ENT* value" in rewritten
+    assert "return value->entity_id;" in rewritten
+    _clang_check(root, source)
+
+
+def test_stack_storage_preserves_size_and_byte_calls(tmp_path: Path) -> None:
+    root, cfg = _make_mini_project(tmp_path)
+    with cfg.open("a") as stream:
+        stream.write('\n[records.message]\nstruct_name = "MESSAGE"\n'
+                     'header = "src/Develop/game/message.h"\n'
+                     'include = "Develop/game/message.h"\nstride = 0x20\n'
+                     'field_limit = 0x10\nstack_storage = true\nseed_locals = ["send:buf"]\n')
+    source = root / "src/Develop/game/storage.c"
+    source.write_text(
+        "void sink(void *, int);\nvoid bytes(char *);\nint send(int value) {\n"
+        "    char buf[0x20];\n"
+        "    *(int *)(buf + 4) = value;\n"
+        "    *(int *)(buf + 8) = value;\n"
+        "    *(int *)(buf + 0xc) = value;\n"
+        "    *(int *)(buf + 0x18) = value;\n"
+        "    buf[0] = 1;\n    sink(buf, sizeof(buf));\n    bytes(buf);\n"
+        "    return*(int *)(buf + 4);\n}\n"
+    )
+    args = ["--apply", "--record", "message", "--config", str(cfg), "--jobs", "1", str(source)]
+    result = _run_tool(args)
+    assert result.returncode == 0, result.stderr
+    rewritten = source.read_text()
+    assert "MESSAGE buf;" in rewritten
+    assert "buf.f_4 = value;" in rewritten
+    assert "sink(&buf, sizeof(buf));" in rewritten
+    assert "bytes(((char*) &buf));" in rewritten
+    assert "*(int *)(((char*) &buf) + 0x18) = value;" in rewritten
+    assert "return buf.f_4;" in rewritten
+    _clang_check(root, source)
+    result = _run_tool(args)
+    assert result.returncode == 0, result.stderr
+    assert source.read_text() == rewritten
+
+
+def test_per_access_stack_view_does_not_add_a_local(tmp_path: Path) -> None:
+    root, cfg = _make_mini_project(tmp_path)
+    with cfg.open("a") as stream:
+        stream.write('\n[records.message]\nstruct_name = "MESSAGE"\n'
+                     'header = "src/Develop/game/message.h"\n'
+                     'include = "Develop/game/message.h"\nstride = 0x20\n'
+                     'access_views = true\nseed_locals = ["send:buf"]\n')
+    source = root / "src/Develop/game/access.c"
+    source.write_text('void send(void) { char buf[0x20]; *(int *)(buf + 4) = 7; }\n')
+    result = _run_tool(["--apply", "--record", "message", "--config", str(cfg), "--jobs", "1", str(source)])
+    assert result.returncode == 0, result.stderr
+    rewritten = source.read_text()
+    assert 'char buf[0x20];' in rewritten
+    assert '((MESSAGE*) buf)->f_4 = 7;' in rewritten
+    assert 'buf_record' not in rewritten
+    _clang_check(root, source)
+
+
+def test_access_view_keeps_mutating_pointer_and_header_contract(tmp_path: Path) -> None:
+    root, cfg = _make_mini_project(tmp_path)
+    cfg.write_text(cfg.read_text().replace('[records.ent]\n', '[records.ent]\naccess_views = true\nseed_locals = ["walk:cursor"]\n'))
+    source = root / 'src/Develop/game/walk.c'
+    source.write_text('int walk(char *base, int count) {\nchar *cursor; int total;\ncursor = base; total = 0;\nwhile (count--) { total += *(int *)(cursor + 4); cursor += 0x30; }\nreturn total;\n}\n')
+    result = _run_tool(['--apply', '--record', 'ent', '--config', str(cfg), '--jobs', '1', str(source)])
+    assert result.returncode == 0, result.stderr
+    rewritten = source.read_text()
+    assert 'char *cursor;' in rewritten
+    assert 'cursor += 0x30;' in rewritten
+    assert '((TEST_ENT*) cursor)->entity_id' in rewritten
+    _clang_check(root, source)
+
+
+def test_access_view_preserves_existing_typed_contract(tmp_path: Path) -> None:
+    root, cfg = _make_mini_project(tmp_path)
+    text = cfg.read_text().replace('[records.ent]\n', '[records.ent]\naccess_views = true\n')
+    cfg.write_text(text.replace('table_struct_types = []', 'table_struct_types = ["KnownEnt"]', 1))
+    source = root / 'src/Develop/game/typed.c'
+    source.write_text('#include "Develop/game/known_names.h"\nint read(KnownEnt *value) { return *(int *)((char *)value + 4); }\n')
+    result = _run_tool(['--apply', '--record', 'ent', '--config', str(cfg), '--jobs', '1', str(source)])
+    assert result.returncode == 0, result.stderr
+    rewritten = source.read_text()
+    assert 'int read(KnownEnt *value)' in rewritten
+    assert '((TEST_ENT*) value)->entity_id' in rewritten
+    _clang_check(root, source)
+
+
+def test_reviewed_macro_accesses_include_nested_arguments(tmp_path: Path) -> None:
+    root, cfg = _make_mini_project(tmp_path)
+    text = cfg.read_text().replace('[records.ent]\n', '[settings.access_macros]\n"SI(p)" = "(*(int*) (p))"\n\n[records.ent]\naccess_views = true\nseed_params = ["walk:0", "bad:0"]\n')
+    cfg.write_text(text)
+    source = root / 'src/Develop/game/macros.c'
+    source.write_text('#define SI(p) (*(int*) (p))\n#define OUTER(x) ((x)+7)\nint side(void);\nint walk(char *cursor) { return SI(cursor + 4) + OUTER(SI(cursor + 4)); }\n#undef SI\n#define SI(p) (side(), *(int*) (p))\nint bad(char *cursor) { return SI(cursor + 4); }\n')
+    result = _run_tool(['--apply', '--record', 'ent', '--config', str(cfg), '--jobs', '1', str(source)])
+    assert result.returncode == 0, result.stderr
+    rewritten = source.read_text()
+    assert 'return ((TEST_ENT*) cursor)->entity_id + OUTER(((TEST_ENT*) cursor)->entity_id);' in rewritten
+    assert 'int bad(char *cursor) { return SI(cursor + 4); }' in rewritten
+    assert 'casts=0->2' in result.stdout
+    _clang_check(root, source)
+
+
+def test_reviewed_offset_accessor_macro(tmp_path: Path) -> None:
+    root, cfg = _make_mini_project(tmp_path)
+    text = cfg.read_text().replace('[records.ent]\n', '[settings.access_macros]\n"D(p,o)" = "(*(int*) ((char*) (p) + (o)))"\n\n[records.ent]\naccess_views = true\nseed_params = ["read:0"]\n')
+    cfg.write_text(text)
+    source = root / 'src/Develop/game/offset_macro.c'
+    source.write_text('#define D(p, o) (*(int*) ((char*) (p) + (o)))\nint read(char *value) { return D(value, 4) + D(value, 8); }\n')
+    result = _run_tool(['--apply', '--record', 'ent', '--config', str(cfg), '--jobs', '1', str(source)])
+    assert result.returncode == 0, result.stderr
+    assert 'return ((TEST_ENT*) value)->entity_id + ((TEST_ENT*) value)->f_8;' in source.read_text()
+    _clang_check(root, source)
+
+
+def test_cli_wraps_long_expressions_and_preserves_literals_and_macros(tmp_path: Path) -> None:
+    root, cfg = _make_mini_project(tmp_path)
+    source = root / 'src/Develop/game/long.c'
+    macro = '#define LONG_MACRO ' + ' + '.join(['1'] * 90) + '\n'
+    literal = 'const char *text = "' + 'word ' * 50 + '";\n'
+    source.write_text(macro + literal + 'int value(void) { return ' + ' + '.join(['1'] * 90) + '; }\n')
+    args = ['--record', 'ent', '--config', str(cfg), '--jobs', '1', str(source)]
+    original = source.read_bytes()
+    result = _run_tool(args)
+    assert result.returncode == 0, result.stderr
+    assert source.read_bytes() == original
+    result = _run_tool(['--apply', *args])
+    assert result.returncode == 0, result.stderr
+    rewritten = source.read_text()
+    assert macro in rewritten
+    assert '"' + 'word ' * 50 + '"' in rewritten
+    assert all(len(line) <= 200 for line in rewritten.splitlines() if not line.startswith(('#define', 'const char')) and 'word ' not in line)
+    _clang_check(root, source)
+    result = _run_tool(['--apply', *args])
+    assert result.returncode == 0, result.stderr
+    assert source.read_text() == rewritten
+
+
+def test_gate_keeps_independent_view_after_another_record_fails(tmp_path: Path) -> None:
+    root, cfg = _make_mini_project(tmp_path)
+    text = cfg.read_text().replace('[records.ent]\n', '[records.ent]\naccess_views = true\n')
+    cfg.write_text(text.replace('[records.child]\n', '[records.child]\naccess_views = true\n'))
+    source = root / 'src/Develop/game/partial.c'
+    source.write_text('char *ent_Lookup(void);\nvoid make(void) { char *owner; char *child;\nowner = ent_Lookup();\nchild = *(char **)(owner + 0x10);\n*(int *)(owner + 8) = 1;\n*(int *)(child + 4) = 2;\n}\n')
+    runner = root / '.venv/bin/rebrew'
+    runner.parent.mkdir(parents=True)
+    runner.write_text(f'#!{sys.executable}\n'
+                      'import json, sys\nfrom pathlib import Path\n'
+                      'assert "--no-promote" in sys.argv and "--source-targets" in sys.argv\n'
+                      'changed = "((TEST_CHILD*)" in Path(sys.argv[2]).read_text()\n'
+                      'print(json.dumps({"targets": {"mini": {"va": "0x1000", "status": "EXACT", "obj_size": 11 if changed else 10, "match_count": 10, "reloc_count": 0, "mismatches": []}}}))\n')
+    runner.chmod(0o755)
+    args = ['--apply', '--gate', '--record', 'ent', '--record', 'child', '--config', str(cfg), '--jobs', '1', str(source)]
+    result = _run_tool(args)
+    assert result.returncode == 0, result.stdout + result.stderr
+    rewritten = source.read_text()
+    assert '((TEST_ENT*) owner)->f_8 = 1;' in rewritten
+    assert '*(int *)(child + 4) = 2;' in rewritten
+    assert 'partial_files=1' in result.stdout
+    _clang_check(root, source)
+    result = _run_tool(args)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert source.read_text() == rewritten
+
+
+def test_existing_anonymous_typedef_layout(tmp_path: Path) -> None:
+    root, cfg = _make_mini_project(tmp_path)
+    cfg.write_text(cfg.read_text().replace('[records.ent]\n', '[records.ent]\nexisting_header = true\naccess_views = true\nseed_params = ["read:0"]\n'))
+    header = root / 'src/Develop/game/test_ent.h'
+    header.write_text('#pragma pack(push, 2)\ntypedef struct { int day; unsigned short hour; int minute; char rest[0x26]; } TEST_ENT;\n#pragma pack(pop)\n')
+    original_header = header.read_bytes()
+    source = root / 'src/Develop/game/anonymous.c'
+    source.write_text('int read(char *clock) { return *(int *)(clock + 6) + *(unsigned short *)(clock + 4); }\n')
+    result = _run_tool(['--apply', '--record', 'ent', '--config', str(cfg), '--jobs', '1', str(source)])
+    assert result.returncode == 0, result.stderr
+    assert '((TEST_ENT*) clock)->minute' in source.read_text()
+    assert '((TEST_ENT*) clock)->hour' in source.read_text()
+    assert header.read_bytes() == original_header
+    _clang_check(root, source)
+
+
 def test_dry_run_writes_nothing_and_apply_is_idempotent(tmp_path: Path) -> None:
     root, cfg = _make_mini_project(tmp_path)
     src = root / "src/Develop/game/sample.c"

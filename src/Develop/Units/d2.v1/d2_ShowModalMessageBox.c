@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/control_kinds.h"
 typedef struct Ctl {
 	char pad0[0x20];
 	int f20;
@@ -90,7 +91,7 @@ int __cdecl d2_ShowModalMessageBox(char* text, int flags)
 	list = d2_CreateRadioGroup(0);
 	for (i = 0; i < ((Screen*)d2_CurrentWindow)->count; i++) {
 		id = ((Screen*)d2_CurrentWindow)->ids[i];
-		if (((D2_CONTROL_TL*) d2_Controls)[id].kind != 0x40) {
+		if (((D2_CONTROL_TL*) d2_Controls)[id].kind != d2_CONTROL_WINDOW) {
 			d2_AddToRadioGroup(list, id);
 		}
 	}

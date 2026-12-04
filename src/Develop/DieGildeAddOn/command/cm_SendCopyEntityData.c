@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 void __cdecl cm_StageRawPacketPayload(int, int);
 int __cdecl cm_EnqueueClientPacket(void*);
 
@@ -11,7 +12,7 @@ void __cdecl cm_SendCopyEntityData(int packet)
 	int i;
 	int* cursor;
 
-	buf[0] = 0x1c;
+	buf[0] = cmdt_SET_HE;
 	cursor = (int*) (packet + 0x38);
 	for (i = 8; i != 0; i--) {
 		if (*cursor == 0) {

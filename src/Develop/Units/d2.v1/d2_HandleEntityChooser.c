@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct
 {
 	int x0;
@@ -63,5 +64,5 @@ void __cdecl d2_HandleEntityChooser(void)
 		d3_FocusCameraOnEntity(e);
 		return;
 	}
-	d2_EnterBuildingObjekt(e, *(unsigned short*) (e + 0x29), "");
+	d2_EnterBuildingObjekt(e, ((BUILDING_RECORD*) e)->f_29, "");
 }

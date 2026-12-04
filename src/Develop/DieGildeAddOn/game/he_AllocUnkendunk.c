@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/special_object_offer.h"
 void __cdecl he_FreeAction(char*);
 
 #include "Develop/client_types.h"
@@ -16,9 +17,9 @@ void __cdecl he_AllocUnkendunk(char* o)
 
 	*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 	t = gm_LookupSpecialObject(0x178);
-	if (t != 0 && *(int*) (t + 4) != 0) {
+	if (t != 0 && ((SPECIAL_OBJECT_OFFER*) t)->f_4 != 0) {
 		*(pos14_7f4c00*) (o + 0xb0) = gm_GameTime;
-		gm_AddTime((pos14_7f4c00*) (o + 0xb0), 0, *(int*) (t + 4), 0);
+		gm_AddTime((pos14_7f4c00*) (o + 0xb0), 0, ((SPECIAL_OBJECT_OFFER*) t)->f_4, 0);
 		return;
 	}
 	he_FreeAction(o);

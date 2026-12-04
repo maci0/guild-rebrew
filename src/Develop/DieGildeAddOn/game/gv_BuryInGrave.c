@@ -62,7 +62,7 @@ int __cdecl gv_BuryInGrave(char* e)
 	if (slot == 0 || slot->f_8.s16 != q->max_hp.s16) {
 		return -7;
 	}
-	base = slot->f_10.ip;
+	base = (int*) slot->f_10;
 	n = g_6652f8[slot_index];
 	best = base;
 	cur = base;

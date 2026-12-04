@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Ware {
 	unsigned short id;
 	char pad2[0x1a];
@@ -41,7 +42,7 @@ void __cdecl ai_PlanResourceRestock(int building, char* pkt)
 				ai_ResourceRequests[i].requested = want;
 				town = gm_FindCityItemHolder(ai_ResourceRequests[i].goods_id);
 				if (town != 0) {
-					w = gm_QueryEntities(*(int*) (town + 0x14), 1, 0, ai_ResourceRequests[i].goods_id);
+					w = gm_QueryEntities(((OBJECT_INSTANCE*) town)->children, 1, 0, ai_ResourceRequests[i].goods_id);
 					if (w != 0) {
 						if (gm_GetMsgField(town, w) - (int) ((unsigned int) (gm_GetStorageSlotCapacity(town, w->id) * w->unit) >> 2) >= 5) {
 							ai_ResourceRequests[i].supplier = gm_MarketEntity;

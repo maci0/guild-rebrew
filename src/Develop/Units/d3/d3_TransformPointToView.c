@@ -6,7 +6,7 @@ void __cdecl d3_TransformPointToView(char* object, D3_OBJECT_VIEW_GOLD* camera, 
 {
     float v[4];
 
-    if ((*(unsigned char*)(object + 0x210) & 0x80) != 0 || camera == 0) {
+    if ((((D3_OBJECT_VIEW_GOLD*) object)->f_210.u8 & 0x80) != 0 || camera == 0) {
         d3_TransformPoint(object, position, out);
         return;
     }

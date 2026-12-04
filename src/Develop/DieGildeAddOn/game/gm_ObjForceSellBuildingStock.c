@@ -4,6 +4,7 @@
 #include <string.h>
 #include "spiel.h"
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern float g_6629d0;
 
 extern void* txt_TargetBuildingPrompt;
@@ -52,8 +53,8 @@ int __cdecl gm_ObjForceSellBuildingStock(char* actor, char* action)
 
 	rec = (int*) recordAddr;
 	base = (char*) ((int*) &gm_EntitySlotTable
-	    + (int) *(unsigned short*) ((char*) recordAddr + 0x27) * 135);
-	e = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) ((char*) rec + 0x5d), 2, 6, 0, 0x2a);
+	    + (int) ((BUILDING_RECORD*) recordAddr)->slot_index.u16 * 135);
+	e = (OBJECT_INSTANCE*) gm_QueryEntities(((BUILDING_RECORD*) rec)->f_5d.s32, 2, 6, 0, 0x2a);
 	if (e != 0) {
 		gm_QueryEntities(e->children, one, 5);	/* result unused */
 		f = (OBJECT_INSTANCE*) gm_QueryEntities(e->children, one, 5);
@@ -76,7 +77,7 @@ int __cdecl gm_ObjForceSellBuildingStock(char* actor, char* action)
 	}
 	if (actor[2] == 6) {
 		io_FormatTextBuffer(detail, 0x109d,
-		    *(unsigned short*) ((char*) recordAddr + 0x27), recordAddr);
+		    ((BUILDING_RECORD*) recordAddr)->slot_index.u16, recordAddr);
 		io_FormatTextBuffer(text, 0xfe8, detail);
 		d2_ShowUseObjDialog(text);
 	}

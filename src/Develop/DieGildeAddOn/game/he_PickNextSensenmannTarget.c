@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(push, 1)
 typedef struct Bld {
 	unsigned char kind;
@@ -34,7 +35,7 @@ void __cdecl he_PickNextSensenmannTarget(char* e)
 
 	clock = (pos14_7f4c00*) (e + 0x52);
 	*clock = gm_GameTime;
-	idx = *(int*) (e + 0xb8);
+	idx = ((HE_ACTION_RECORD*) e)->f_b8;
 	n = 0x100;
 	do {
 		bit_hi = 0;
@@ -51,15 +52,15 @@ void __cdecl he_PickNextSensenmannTarget(char* e)
 		}
 		p = 0;
 		n--;
-		idx = (idx + *(int*) (e + 0xbc)) % 256;
+		idx = (idx + ((HE_ACTION_RECORD*) e)->f_bc) % 256;
 	} while (n != 0);
-	*(int*) (e + 0xb8) = (*(int*) (e + 0xbc) + idx) % 256;
+	((HE_ACTION_RECORD*) e)->f_b8 = (((HE_ACTION_RECORD*) e)->f_bc + idx) % 256;
 	if (p == 0) {
 		he_FreeAction(e);
 	} else {
 		io_FormatTextBuffer(buf, "EvtSensenmann: next target = %G", p);
 	}
-	*(int*) (e + 0xb4) = p->id;
+	((HE_ACTION_RECORD*) e)->f_b4.s32 = p->id;
 	if (he_SpawnSensenmann(e) == 0) {
 		he_FreeAction(e);
 	}

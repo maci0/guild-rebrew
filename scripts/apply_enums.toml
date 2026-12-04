@@ -1,0 +1,523 @@
+[[enums]]
+type = "CM_COMMAND_ID"
+header = "src/Develop/DieGildeAddOn/command/command_ids.h"
+evidence = "command.c g_dispatch_table[106], unique handler slots; client packet byte zero and payload-size switch."
+files = [
+  "src/Develop/DieGildeAddOn/command/cm_EnqueueStagedPacket.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestAhmCommand.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestAllocSpieler.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestAllocThemaPredigt.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestAllocWarEvent.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestAssignWorker.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestChangeAttribute.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestChangeBits.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestChangeFloat.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestClearLagerslot.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestCopyEntityData.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestCreateGeb.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestCutsceneReady.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestDestroyBuilding.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestElectionOrTrade.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestFreeEntity.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestJoinLeaveElection.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestKillSpieler.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestModifyEntityLevel.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestModifyHealth.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestMoveCredits.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestMoveObjekt.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestMoveSlot.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestSetWohnsitz.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestSysMessage.c",
+  "src/Develop/DieGildeAddOn/command/cm_RequestTransferCurrencyNoKill.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendAddStraftat.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendAllocAlchemist.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendAllocCharacter.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendAllocClientSpieler.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendAllocCutscene.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendAllocGraveyardWorker.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendAllocObjekt.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendAssignOffice.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendBlockCharacter.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendChangeDesire.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendChangePlayerIdentity.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendCopyEntityData.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendExecuteOffice.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendKillTransporter.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendProdObjekt.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendRandomEventState.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendRemoveLinkedObject.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendSellObjekt.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendSetAttribute.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendSetGebBesitzer.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendSetGebUpgrade.c",
+  "src/Develop/DieGildeAddOn/command/cm_SendSwapOfficeOccupants.c",
+  "src/Develop/DieGildeAddOn/game/ahm_GetCommandPayloadSize.c",
+]
+selectors = [
+  {function = "cm_EnqueueStagedPacket", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestAhmCommand", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestAllocSpieler", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestAllocThemaPredigt", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestAllocWarEvent", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestAssignWorker", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestChangeAttribute", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestChangeBits", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestChangeFloat", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestClearLagerslot", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestCopyEntityData", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestCreateGeb", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestCutsceneReady", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestDestroyBuilding", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestElectionOrTrade", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestFreeEntity", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestJoinLeaveElection", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestKillSpieler", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestModifyEntityLevel", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestModifyHealth", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestMoveCredits", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestMoveObjekt", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestMoveSlot", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestSetWohnsitz", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestSysMessage", expression = "buf[0]", operations = ["="]},
+  {function = "cm_RequestTransferCurrencyNoKill", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendAddStraftat", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendAllocAlchemist", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendAllocCharacter", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendAllocClientSpieler", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendAllocCutscene", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendAllocGraveyardWorker", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendAllocObjekt", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendAssignOffice", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendBlockCharacter", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendChangeDesire", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendChangePlayerIdentity", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendCopyEntityData", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendExecuteOffice", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendKillTransporter", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendProdObjekt", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendRandomEventState", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendRemoveLinkedObject", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendSellObjekt", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendSetAttribute", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendSetGebBesitzer", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendSetGebUpgrade", expression = "buf[0]", operations = ["="]},
+  {function = "cm_SendSwapOfficeOccupants", expression = "buf[0]", operations = ["="]},
+  {function = "ahm_GetCommandPayloadSize", expression = "*cmd_payload", operations = ["case"]},
+]
+values = [
+  {value = 0xa, name = "cmdt_ALLOC_RAUM"},
+  {value = 0xb, name = "cmdt_ALLOC_SPIELER"},
+  {value = 0xc, name = "cmdt_ALLOC_CLIENT_SPIELER"},
+  {value = 0xd, name = "cmdt_CHANGE_PLAYER_IDENTITY"},
+  {value = 0xe, name = "cmdt_FREE"},
+  {value = 0xf, name = "cmdt_MOVE_CREDITS"},
+  {value = 0x10, name = "cmdt_TRANSFER_CURRENCY_NO_KILL"},
+  {value = 0x11, name = "cmdt_SELL_OBJEKT"},
+  {value = 0x12, name = "cmdt_PROD_OBJEKT"},
+  {value = 0x13, name = "cmdt_MOVE_OBJEKT"},
+  {value = 0x14, name = "cmdt_CLEAR_LAGERSLOT"},
+  {value = 0x15, name = "cmdt_ALLOC_OBJEKT"},
+  {value = 0x16, name = "cmdt_CHANGE_ATTRIBUTE"},
+  {value = 0x17, name = "cmdt_SET_ATTRIBUTE"},
+  {value = 0x18, name = "cmdt_CHANGE_DESIRE"},
+  {value = 0x19, name = "cmdt_CHANGE_BITS"},
+  {value = 0x1a, name = "cmdt_CHANGE_FLOAT"},
+  {value = 0x1b, name = "cmdt_COPY_ENTITY_DATA"},
+  {value = 0x1c, name = "cmdt_SET_HE"},
+  {value = 0x20, name = "cmdt_SYS_MESSAGE"},
+  {value = 0x21, name = "cmdt_KILL_SPIELER"},
+  {value = 0x22, name = "cmdt_ADD_STRAFTAT"},
+  {value = 0x27, name = "cmdt_ALLOC_CUTSCENE"},
+  {value = 0x2b, name = "cmdt_REMOVE_LINKED_OBJECT"},
+  {value = 0x2d, name = "cmdt_ALLOC_THEMA_PREDIGT"},
+  {value = 0x38, name = "cmdt_SET_GEB_BESITZER"},
+  {value = 0x39, name = "cmdt_SET_WOHNSITZ"},
+  {value = 0x3a, name = "cmdt_SET_GEB_UPGRADE"},
+  {value = 0x3b, name = "cmdt_DESTROY_BUILDING"},
+  {value = 0x3d, name = "cmdt_EMPLOY_WORKER"},
+  {value = 0x44, name = "cmdt_ASSIGN_OFFICE"},
+  {value = 0x45, name = "cmdt_EXECUTE_OFFICE"},
+  {value = 0x49, name = "cmdt_ALLOC_CHARACTER"},
+  {value = 0x4a, name = "cmdt_KILL_TRANSPORTER"},
+  {value = 0x4c, name = "cmdt_CREATE_GEB"},
+  {value = 0x53, name = "cmdt_ELECTION_OR_TRADE"},
+  {value = 0x54, name = "cmdt_JOIN_LEAVE_ELECTION"},
+  {value = 0x56, name = "cmdt_COND_WRITE2"},
+  {value = 0x59, name = "cmdt_CUTSCENE_READY"},
+  {value = 0x5a, name = "cmdt_MODIFY_HEALTH"},
+  {value = 0x5b, name = "cmdt_MODIFY_STAMINA"},
+  {value = 0x5c, name = "cmdt_SIM_COMMAND"},
+  {value = 0x5d, name = "cmdt_MODIFY_STAT"},
+  {value = 0x5e, name = "cmdt_ALLOC_WAR_EVENT"},
+  {value = 0x60, name = "cmdt_PRODUCTION"},
+  {value = 0x61, name = "cmdt_MOVE_SLOT"},
+  {value = 0x62, name = "cmdt_ALLOC_GRAVEYARD_WORKER"},
+  {value = 0x63, name = "cmdt_ALLOC_ALCHEMIST"},
+  {value = 0x64, name = "cmdt_SIM_SPECIAL_ACTION"},
+]
+
+[[enums]]
+type = "AHM_COMMAND_TAG"
+header = "src/Develop/DieGildeAddOn/game/alchemy_command_tags.h"
+evidence = "ahm_DispatchCommand case handlers and matching request tag assignments."
+files = [
+  "src/Develop/DieGildeAddOn/game/ahm_DispatchCommand.c",
+  "src/Develop/DieGildeAddOn/game/ahm_RequestSlotClearMatch.c",
+  "src/Develop/DieGildeAddOn/game/ahm_UnlockSlotRecipe.c",
+  "src/Develop/DieGildeAddOn/game/ahm_RequestApplyColorComponent.c",
+  "src/Develop/DieGildeAddOn/game/ahm_RequestRecipeSlotFraction.c",
+  "src/Develop/DieGildeAddOn/game/ahm_RequestSetMatchingSlotValue.c",
+  "src/Develop/DieGildeAddOn/game/ahm_SendFireCommand.c",
+  "src/Develop/DieGildeAddOn/game/ahm_SendSetFloatValue.c",
+]
+selectors = [
+  {function = "ahm_DispatchCommand", expression = "*(unsignedint*)(cfg+0x10)", operations = ["case"]},
+  {function = "ahm_RequestSlotClearMatch", expression = "m.tag", operations = ["="]},
+  {function = "ahm_UnlockSlotRecipe", expression = "m.tag", operations = ["="]},
+  {function = "ahm_RequestApplyColorComponent", expression = "m.tag", operations = ["="]},
+  {function = "ahm_RequestRecipeSlotFraction", expression = "m.tag", operations = ["="]},
+  {function = "ahm_RequestSetMatchingSlotValue", expression = "m.tag", operations = ["="]},
+  {function = "ahm_SendFireCommand", expression = "buf[0]", operations = ["="]},
+  {function = "ahm_SendSetFloatValue", expression = "buf[0]", operations = ["="]},
+]
+values = [
+  {value = 0x61535263, name = "ahm_SET_MATCHING_SLOT_VALUE"},
+  {value = 0x61437353, name = "ahm_APPLY_COLOR_COMPONENT"},
+  {value = 0x46697245, name = "ahm_FIRE"},
+  {value = 0x61536d53, name = "ahm_ACCUMULATE_CLAMPED_VALUE"},
+  {value = 0x61736452, name = "ahm_SLOT_CLEAR_MATCH"},
+  {value = 0x61616452, name = "ahm_ALLOCATE_ENTITY_SLOT"},
+]
+
+[[enums]]
+type = "CM_CUTSCENE_ACTION"
+header = "src/Develop/DieGildeAddOn/command/cutscene_action_ids.h"
+evidence = "cm_ExDispatchCutsceneAction command[0x14] case handlers; inferred names."
+files = [
+  "src/Develop/DieGildeAddOn/command/cm_ExDispatchCutsceneAction.c",
+]
+selectors = [
+  {function = "cm_ExDispatchCutsceneAction", expression = "command[0x14]", operations = ["case"]},
+]
+values = [
+  {value = 0x1, name = "cm_CUT_QUEUE_HIDE_CHARACTER"},
+  {value = 0x2, name = "cm_CUT_START_COMBAT_ATTACK"},
+  {value = 0x3, name = "cm_CUT_UPDATE_CONQUER_FLAG"},
+  {value = 0x4, name = "cm_CUT_START_GROUND_COLLECT_ACTION"},
+  {value = 0x5, name = "cm_CUT_START_GROUND_PICKUP_ANIMATION"},
+  {value = 0x6, name = "cm_CUT_CANCEL_ENTITY_ACTION_QUEUE"},
+  {value = 0x7, name = "cm_CUT_CANCEL_ACTOR_ACTIONS"},
+]
+
+[[enums]]
+type = "AM_METHOD_ID"
+header = "src/Develop/DieGildeAddOn/game/method_ids.h"
+evidence = "registration d.type paired with d.name strings; names inferred from original display text."
+files = [
+  "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c",
+]
+selectors = [
+  {function = "am_RegisterGameMethods", expression = "d.type", operations = ["="]},
+  {function = "ai_RegisterDomizilMethods", expression = "d.type", operations = ["="]},
+  {function = "ai_RegisterGraveyardMethods", expression = "d.type", operations = ["="]},
+  {function = "ai_RegisterSocialMethods", expression = "d.type", operations = ["="]},
+  {function = "ai_SelectBestMethod", expression = "pl->type", operations = ["=="]},
+]
+values = [
+  {value = 0x0, name = "am_METHOD_NONE"},
+  {value = 0x1, name = "am_METHOD_DUMMY_UNVERSEHRTHEIT"},
+  {value = 0x2, name = "am_METHOD_DUMMY_BERUF"},
+  {value = 0x3, name = "am_METHOD_DUMMY_VERGNUEGEN"},
+  {value = 0x4, name = "am_METHOD_BILDUNG"},
+  {value = 0x5, name = "am_METHOD_BILDUNG_BERUF"},
+  {value = 0x6, name = "am_METHOD_DUMMY_RECHTSCHAFFENHEIT"},
+  {value = 0x7, name = "am_METHOD_DUMMY_SICHERHEIT"},
+  {value = 0x8, name = "am_METHOD_DUMMY_FORTPFLANZUNG"},
+  {value = 0x9, name = "am_METHOD_BESTECHUNG"},
+  {value = 0xa, name = "am_METHOD_AMTSBEWERBUNG"},
+  {value = 0xb, name = "am_METHOD_OBJEKT_KAUFEN"},
+  {value = 0xc, name = "am_METHOD_OBJEKT_KAUFEN_MARKT"},
+  {value = 0xd, name = "am_METHOD_OBJEKT_KAUFEN_AP"},
+  {value = 0xe, name = "am_METHOD_RAUM_KAUFEN"},
+  {value = 0xf, name = "am_METHOD_REPAIR_BUILDING"},
+  {value = 0x10, name = "am_METHOD_WOHNSITZ_KAUFEN"},
+  {value = 0x11, name = "am_METHOD_WOHNSITZ_BAUEN"},
+  {value = 0x12, name = "am_METHOD_WOHNSITZ_UPGRADEN_CREDITS"},
+  {value = 0x13, name = "am_METHOD_BETRIEB_BAUEN"},
+  {value = 0x14, name = "am_METHOD_BETRIEB_UPGRADEN_AP"},
+  {value = 0x15, name = "am_METHOD_BETRIEB_UPGRADEN_CREDITS"},
+  {value = 0x16, name = "am_METHOD_MEDICUS_AUSFSUCHEN"},
+  {value = 0x17, name = "am_METHOD_SABOTIEREN"},
+  {value = 0x18, name = "am_METHOD_VERPRUEGELN"},
+  {value = 0x19, name = "am_METHOD_BUERGERRECHT"},
+  {value = 0x1a, name = "am_METHOD_APS_SPAREN"},
+  {value = 0x1b, name = "am_METHOD_USE_OBJECT_MILITARY"},
+  {value = 0x1c, name = "am_METHOD_USE_OBJECT_ANSEHEN"},
+  {value = 0x1d, name = "am_METHOD_USE_OBJECT_APS"},
+  {value = 0x1e, name = "am_METHOD_USE_OBJECT_BILDUNG"},
+  {value = 0x1f, name = "am_METHOD_USE_OBJECT_UNVERSEHRTHEIT"},
+  {value = 0x20, name = "am_METHOD_USE_OBJECT_DYNASTIE"},
+  {value = 0x21, name = "am_METHOD_USE_OBJECT_GEMEINHEIT"},
+  {value = 0x22, name = "am_METHOD_USE_OBJECT_SICHERHEIT"},
+  {value = 0x23, name = "am_METHOD_USE_PARFUEM"},
+  {value = 0x24, name = "am_METHOD_USE_TRANK"},
+  {value = 0x25, name = "am_METHOD_SPIONAGE"},
+  {value = 0x26, name = "am_METHOD_ABLASS_KAUFEN"},
+  {value = 0x27, name = "am_METHOD_USE_AMT"},
+  {value = 0x28, name = "am_METHOD_DROHEN"},
+  {value = 0x29, name = "am_METHOD_PAMPHLETE"},
+  {value = 0x2a, name = "am_METHOD_ANSCHWAERZEN"},
+  {value = 0x2b, name = "am_METHOD_BELEIDIGEN"},
+  {value = 0x2c, name = "am_METHOD_ERPRESSEN"},
+  {value = 0x2d, name = "am_METHOD_USE_PRIVS"},
+  {value = 0x2e, name = "am_METHOD_BUERGERMEISTER"},
+  {value = 0x2f, name = "am_METHOD_BAUMEISTER"},
+  {value = 0x30, name = "am_METHOD_BUERGERMEISTER_UPGRADE"},
+  {value = 0x31, name = "am_METHOD_BUERGERMEISTER_RATHAUS"},
+  {value = 0x32, name = "am_METHOD_DUNKLE_ECKE"},
+  {value = 0x33, name = "am_METHOD_KREDIT_NEHMEN"},
+  {value = 0x34, name = "am_METHOD_CHANGE_PROFESSION"},
+  {value = 0x35, name = "am_METHOD_STAMMTISCH"},
+  {value = 0x36, name = "am_METHOD_ZUNFT_PREISMANIPULATION"},
+  {value = 0x37, name = "am_METHOD_ZUNFT_AUFRUHR"},
+  {value = 0x38, name = "am_METHOD_ZUNFT_LEVEL_3"},
+  {value = 0x39, name = "am_METHOD_UPGRADE_ZUNFT"},
+  {value = 0x3a, name = "am_METHOD_BERUFSAUSBILDUNG"},
+  {value = 0x3b, name = "am_METHOD_STUDIUM"},
+  {value = 0x3c, name = "am_METHOD_BUERGERMEISTER_KERKER"},
+  {value = 0x3d, name = "am_METHOD_GRAVEYARD_OWNER"},
+  {value = 0x3e, name = "am_METHOD_HANDLE_GRAVE"},
+  {value = 0x3f, name = "am_METHOD_USE_SEANCE"},
+  {value = 0x40, name = "am_METHOD_BUILD_DOMIZIL"},
+  {value = 0x41, name = "am_METHOD_USE_SECRET_ROOM"},
+  {value = 0x42, name = "am_METHOD_USE_CANNON_TOWER"},
+  {value = 0x43, name = "am_METHOD_BUILD_SCULPTURE"},
+  {value = 0x44, name = "am_METHOD_BLUTRACHE"},
+  {value = 0x45, name = "am_METHOD_VERFLUCHEN"},
+  {value = 0x46, name = "am_METHOD_THEATER"},
+  {value = 0x47, name = "am_METHOD_EHRERBIETUNG"},
+  {value = 0x48, name = "am_METHOD_USE_ALCHEMISTRY_ITEMS"},
+]
+
+[[enums]]
+type = "GM_MISSION_ID"
+header = "src/Develop/DieGildeAddOn/game/mission_ids.h"
+evidence = "gm_CheckMissionCondition unique case predicate calls; ambiguous shared-predicate variants left numeric."
+files = [
+  "src/Develop/DieGildeAddOn/game/gm_CheckMissionCondition.c",
+  "src/Develop/DieGildeAddOn/game/gm_IncrementMissionActionCount.c",
+]
+selectors = [
+  {function = "gm_CheckMissionCondition", expression = "c->op", operations = ["case"]},
+  {function = "gm_IncrementMissionActionCount", expression = "kind", operations = ["case"]},
+]
+values = [
+  {value = 0x8, name = "gm_MISSION_HAS_MATURE_CATEGORY2_BUILDING"},
+  {value = 0xc, name = "gm_MISSION_HAS_THREE_FULLY_EQUIPPED_BUILDINGS"},
+  {value = 0x1b, name = "gm_MISSION_CHECK_SECONDARY_AMOUNT_THRESHOLD"},
+  {value = 0x1f, name = "gm_MISSION_HAS_MIN_ENTITY_GOLD"},
+  {value = 0x21, name = "gm_MISSION_HAS_THREE_TYPE7_ENTITIES"},
+  {value = 0x26, name = "gm_MISSION_HAS_THREE_ENTITY_HOLDINGS"},
+  {value = 0x27, name = "gm_MISSION_HAS_ENTITY_TYPES13_AND_OPTIONAL_OWNERSHIP"},
+  {value = 0x29, name = "gm_MISSION_HAS_MIN_OWNED_ENTITY_PERCENT"},
+  {value = 0x2b, name = "gm_MISSION_HAS_BUILDING_GROUP_MONOPOLY"},
+  {value = 0x2c, name = "gm_MISSION_HAS_ALL_CATEGORY_BUILDINGS"},
+  {value = 0x2d, name = "gm_MISSION_CHECK_CITY_STAT_THRESHOLDS"},
+  {value = 0x2e, name = "gm_MISSION_CHECK_ECONOMY_CANDIDATE_LIMIT"},
+  {value = 0x2f, name = "gm_MISSION_HAS_MIN_BUILDING_OWNERSHIP_SHARE"},
+  {value = 0x30, name = "gm_MISSION_HAS_ZERO_LAW0X11_TO1C_SUM"},
+  {value = 0x31, name = "gm_MISSION_HAS_NO_TYPE5_OWNER"},
+]
+
+[[enums]]
+type = "EVT_TOKEN_KIND"
+header = "src/Develop/DieGildeAddOn/game/script_token_kinds.h"
+evidence = "evt_ReadToken producer branches: atoi/atof, quote scan and symbol/definition/command/type/child lookups; inferred names."
+files = [
+  "src/Develop/DieGildeAddOn/game/evt_EvaluateExpression.c",
+  "src/Develop/DieGildeAddOn/game/evt_EvaluateScriptExpression.c",
+  "src/Develop/DieGildeAddOn/game/evt_ExecuteStatements.c",
+  "src/Develop/DieGildeAddOn/game/evt_IncludeScript.c",
+  "src/Develop/DieGildeAddOn/game/evt_ParseFunctionArgs.c",
+  "src/Develop/DieGildeAddOn/game/evt_ParseIfHead.c",
+  "src/Develop/DieGildeAddOn/game/evt_ParseSymbolDeclaration.c",
+  "src/Develop/DieGildeAddOn/game/evt_ParseVariableAssignment.c",
+  "src/Develop/DieGildeAddOn/game/evt_ParseWhile.c",
+  "src/Develop/DieGildeAddOn/game/evt_ReadToken.c",
+]
+selectors = [
+  {function = "evt_EvaluateExpression", expression = "t.type", operations = ["=", "==", "!=", "case"]},
+  {function = "evt_EvaluateScriptExpression", expression = "t.type", operations = ["=", "==", "!=", "case"]},
+  {function = "evt_ExecuteStatements", expression = "t.type", operations = ["=", "==", "!=", "case"]},
+  {function = "evt_IncludeScript", expression = "tok.type", operations = ["=", "==", "!=", "case"]},
+  {function = "evt_ParseFunctionArgs", expression = "t.type", operations = ["=", "==", "!=", "case"]},
+  {function = "evt_ParseIfHead", expression = "t.type", operations = ["=", "==", "!=", "case"]},
+  {function = "evt_ParseSymbolDeclaration", expression = "t.type", operations = ["=", "==", "!=", "case"]},
+  {function = "evt_ParseVariableAssignment", expression = "t.type", operations = ["=", "==", "!=", "case"]},
+  {function = "evt_ParseWhile", expression = "t.type", operations = ["=", "==", "!=", "case"]},
+  {function = "evt_ReadToken", expression = "t->type", operations = ["=", "!="]},
+]
+values = [
+  {value = 0x0, name = "evt_TOKEN_TEXT"},
+  {value = 0x1, name = "evt_TOKEN_DELIMITER"},
+  {value = 0x2, name = "evt_TOKEN_SYMBOL"},
+  {value = 0x3, name = "evt_TOKEN_DEFINITION"},
+  {value = 0x4, name = "evt_TOKEN_COMMAND"},
+  {value = 0x5, name = "evt_TOKEN_INTEGER"},
+  {value = 0x6, name = "evt_TOKEN_FLOAT"},
+  {value = 0x7, name = "evt_TOKEN_STRING"},
+  {value = 0x8, name = "evt_TOKEN_SCRIPT_TYPE"},
+  {value = 0xa, name = "evt_TOKEN_KEYWORD"},
+  {value = 0xb, name = "evt_TOKEN_CHILD_SCRIPT"},
+  {value = 0xc, name = "evt_TOKEN_END"},
+]
+
+[[enums]]
+type = "EVT_VALUE_TYPE"
+header = "src/Develop/DieGildeAddOn/game/script_value_types.h"
+evidence = "evt_ClassifyScriptType strcmp keywords; evt_ParseVariableAssignment and evt_ExecuteCommand typed storage branches."
+files = [
+  "src/Develop/DieGildeAddOn/game/evt_ClassifyScriptType.c",
+  "src/Develop/DieGildeAddOn/game/evt_ParseVariableAssignment.c",
+  "src/Develop/DieGildeAddOn/game/evt_ExecuteCommand.c",
+]
+selectors = [
+  {function = "evt_ClassifyScriptType", expression = "type", operations = ["="]},
+  {function = "evt_ParseVariableAssignment", expression = "v->type", operations = ["=="]},
+  {function = "evt_ExecuteCommand", expression = "c->types[i]", operations = ["=="]},
+]
+values = [
+  {value = 0x0, name = "evt_TYPE_UNKNOWN"},
+  {value = 0x1, name = "evt_TYPE_INT"},
+  {value = 0x2, name = "evt_TYPE_BYTE"},
+  {value = 0x5, name = "evt_TYPE_VOID"},
+  {value = 0x6, name = "evt_TYPE_STRING"},
+  {value = 0x7, name = "evt_TYPE_FLOAT"},
+  {value = 0x8, name = "evt_TYPE_BLOCK_BEGIN"},
+  {value = 0x9, name = "evt_TYPE_BLOCK_END"},
+]
+
+[[enums]]
+type = "D2_CONTROL_KIND"
+header = "src/Develop/Units/d2.v1/control_kinds.h"
+evidence = "kind assignments in d2_CreateTextButton, d2_CreateWindow, d2_ShowTxt, d2_AppendWindowText and d2_CreateBitmapElement; inferred names."
+files = [
+  "src/Develop/Units/d2.v1/d2_AppendWindowText.c",
+  "src/Develop/Units/d2.v1/d2_ApplyElementEnabled.c",
+  "src/Develop/Units/d2.v1/d2_ClearWindowChildren.c",
+  "src/Develop/Units/d2.v1/d2_ConfirmTextIdMessageBox.c",
+  "src/Develop/Units/d2.v1/d2_CreateBitmapElement.c",
+  "src/Develop/Units/d2.v1/d2_CreateGuiWindow.c",
+  "src/Develop/Units/d2.v1/d2_CreateTextButton.c",
+  "src/Develop/Units/d2.v1/d2_CreateWindow.c",
+  "src/Develop/Units/d2.v1/d2_FindTopElementAt.c",
+  "src/Develop/Units/d2.v1/d2_NormalizeWindowButtonWidths.c",
+  "src/Develop/Units/d2.v1/d2_SetControlText.c",
+  "src/Develop/Units/d2.v1/d2_SetSlotVisibility.c",
+  "src/Develop/Units/d2.v1/d2_ShowGreenMessageBox.c",
+  "src/Develop/Units/d2.v1/d2_ShowModalMessageBox.c",
+  "src/Develop/Units/d2.v1/d2_UpdateRadioGroup.c",
+  "src/Develop/Units/d2.v1/d2_group.c",
+  "src/Develop/Units/m_alloc/d2_DestroyElement.c",
+]
+selectors = [
+  {function = "d2_AppendWindowText", expression = "g_00f8f080[id].kind", operations = ["="]},
+  {function = "d2_ApplyElementEnabled", expression = "e->kind", operations = ["!="]},
+  {function = "d2_ClearWindowChildren", expression = "((D2_CONTROL_TL*)d2_Controls)[((D2_WIN*)d2_Windows)[win].children[i]].kind", operations = ["!="]},
+  {function = "d2_ClearWindowChildren", expression = "g_00f8f080[((GOLD_GUI_WINDOW*)d2_Windows)[win].list[i]].kind", operations = ["!="]},
+  {function = "d2_ConfirmTextIdMessageBox", expression = "", operations = ["!="]},
+  {function = "d2_CreateBitmapElement", expression = "((D2_CONTROL_TL*)d2_Controls)[idx].kind", operations = ["="]},
+  {function = "d2_CreateGuiWindow", expression = "g_00f8f080[element].kind", operations = ["="]},
+  {function = "d2_CreateTextButton", expression = "g_00f8f080[idx].kind", operations = ["="]},
+  {function = "d2_CreateWindow", expression = "((D2_CONTROL_TL*)d2_Controls)[ei].kind", operations = ["="]},
+  {function = "d2_FindTopElementAt", expression = "((D2_CONTROL_TL*)d2_Controls)[id].kind", operations = ["=="]},
+  {function = "d2_NormalizeWindowButtonWidths", expression = "((D2_CONTROL_TL*)d2_Controls)[w->children[i]].kind", operations = ["=="]},
+  {function = "d2_SetControlText", expression = "((D2_CONTROL_TL*)e)->kind", operations = ["=="]},
+  {function = "d2_SetControlText", expression = "entry->kind", operations = ["=="]},
+  {function = "d2_SetSlotVisibility", expression = "((D2_CONTROL_TL*)s)->kind", operations = ["=="]},
+  {function = "d2_ShowGreenMessageBox", expression = "((D2_CONTROL_TL*)d2_Controls)[k].kind", operations = ["!="]},
+  {function = "d2_ShowModalMessageBox", expression = "((D2_CONTROL_TL*)d2_Controls)[id].kind", operations = ["!="]},
+  {function = "d2_ShowTxt", expression = "", operations = ["="]},
+  {function = "d2_UpdateRadioGroup", expression = "((D2_CONTROL_TL*)alt)->kind", operations = ["!="]},
+  {function = "d2_ShowMessageBox", expression = "((D2_CONTROL_TL*)d2_Controls)[k].kind", operations = ["!="]},
+  {function = "d2_DestroyElement", expression = "(*(D2_CONTROL_TL*)e).kind", operations = ["<"]},
+]
+values = [
+  {value = 0x9, name = "d2_CONTROL_TEXT_BUTTON"},
+  {value = 0x40, name = "d2_CONTROL_WINDOW"},
+  {value = 0x43, name = "d2_CONTROL_SHOW_TXT"},
+  {value = 0x46, name = "d2_CONTROL_WINDOW_TEXT"},
+  {value = 0x47, name = "d2_CONTROL_BITMAP_ELEMENT"},
+]
+
+[[enums]]
+type = "EVT_SCRIPT_FLAGS"
+kind = "flags"
+header = "src/Develop/DieGildeAddOn/game/script_flags.h"
+evidence = "evt_RunScript sets bit 1; PopCallFrame clears it at outermost return; RequestScriptExit tests bit 2 and sets bits 1+2 before invoking exit."
+files = [
+  "src/Develop/DieGildeAddOn/game/evt_CountActiveScripts.c",
+  "src/Develop/DieGildeAddOn/game/evt_WaitForScriptExit.c",
+  "src/Develop/DieGildeAddOn/game/evt_RunScript.c",
+  "src/Develop/DieGildeAddOn/game/evt_RunGfxScript.c",
+  "src/Develop/DieGildeAddOn/game/evt_PopCallFrame.c",
+  "src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c",
+  "src/Develop/DieGildeAddOn/game/evt_RequestScriptExit.c",
+  "src/Develop/DieGildeAddOn/game/evt_ExecuteStatements.c",
+  "src/Develop/DieGildeAddOn/game/evt_EvaluateExpression.c",
+  "src/Develop/DieGildeAddOn/game/evt_EvaluateScriptExpression.c",
+]
+selectors = [
+  {function = "evt_CountActiveScripts", expression = "e[i].flags", operations = ["=", "&", "|", "&=", "|="]},
+  {function = "evt_WaitForScriptExit", expression = "script[0x124]", operations = ["=", "&", "|", "&=", "|="]},
+  {function = "evt_RunScript", expression = "*(int*)(script+0x124)", operations = ["=", "&", "|", "&=", "|="]},
+  {function = "evt_RunGfxScript", expression = "s[0x124]", operations = ["=", "&", "|", "&=", "|="]},
+  {function = "evt_PopCallFrame", expression = "s->flags", operations = ["=", "&", "|", "&=", "|="]},
+  {function = "evt_CallScriptFunction", expression = "*(int*)(scriptCtx+0x124)", operations = ["=", "&", "|", "&=", "|="]},
+  {function = "evt_RequestScriptExit", expression = "flags", operations = ["=", "&", "|", "&=", "|="]},
+  {function = "evt_RequestScriptExit", expression = "*(int*)(c+0x124)", operations = ["=", "&", "|", "&=", "|="]},
+  {function = "evt_RequestScriptExit", expression = "*(unsignedint*)(c+0x124)", operations = ["=", "&", "|", "&=", "|="]},
+  {function = "evt_ExecuteStatements", expression = "*(unsignedchar*)(g+0x124)", operations = ["=", "&", "|", "&=", "|="]},
+  {function = "evt_ExecuteStatements", expression = "*(int*)(g+0x124)", operations = ["=", "&", "|", "&=", "|="]},
+  {function = "evt_EvaluateExpression", expression = "*(unsignedchar*)(evt_CurrentScript+0x124)", operations = ["=", "&", "|", "&=", "|="]},
+  {function = "evt_EvaluateScriptExpression", expression = "*(unsignedchar*)(evt_CurrentScript+0x124)", operations = ["=", "&", "|", "&=", "|="]},
+]
+values = [
+  {value = 0x0, name = "evt_SCRIPT_NO_FLAGS"},
+  {value = 0x1, name = "evt_SCRIPT_RUNNING"},
+  {value = 0x2, name = "evt_SCRIPT_EXIT_REQUESTED"},
+  {value = 0x3, name = "evt_SCRIPT_RUNNING_EXIT_REQUESTED"},
+]
+
+[[enums]]
+type = "D3_OBJECT_KIND"
+header = "src/Develop/Units/d3/object_kinds.h"
+evidence = "SetObjectVisible saves original kind and assigns 1 when hidden; CreateSceneCameras spawns 3; CreateSceneModelObject spawns 4. Legacy on-disk type values intentionally excluded."
+files = [
+  "src/Develop/Units/d3/d3_SetObjectVisible.c",
+  "src/Develop/Units/d3/d3_SetSubObjectVisibleCallback.c",
+  "src/Develop/Units/d3/d3_MatchObjectTypeMask.c",
+  "src/Develop/Units/vfs/d3_WriteSceneNodeTree.c",
+  "src/Develop/DieGildeAddOn/game/rd_object.c",
+  "src/Develop/Unassigned/wr_object.c",
+  "src/Develop/Units/d3/d3_BindEntitySceneObject.c",
+  "src/Develop/Units/d3/d3_CleanupObjectResources.c",
+  "src/Develop/Units/d3/d3_DisposeObject.c",
+]
+selectors = [
+  {function = "d3_SetObjectVisible", expression = "*(int*)(o+0x218)", operations = ["=", "==", "!="]},
+  {function = "d3_SetSubObjectVisibleCallback", expression = "*(int*)(o+0x218)", operations = ["=", "==", "!="]},
+  {function = "d3_MatchObjectTypeMask", expression = "which", operations = ["case"]},
+  {function = "d3_WriteSceneNodeTree", expression = "kind", operations = ["case"]},
+  {function = "d3_WriteSceneNodeTree", expression = "n->type", operations = ["=="]},
+  {function = "rd_object", expression = "kind", operations = ["=", "case"]},
+  {function = "wr_object", expression = "kind", operations = ["=", "case"]},
+  {function = "d3_BindEntitySceneObject", expression = "*(int*)(obj+0x218)", operations = ["=="]},
+  {function = "d3_CleanupObjectResources", expression = "o->art", operations = ["!="]},
+  {function = "d3_DisposeObject", expression = "obj->art", operations = ["!="]},
+]
+values = [
+  {value = 0x1, name = "d3_OBJECT_HIDDEN"},
+  {value = 0x3, name = "d3_OBJECT_CAMERA"},
+  {value = 0x4, name = "d3_OBJECT_MODEL"},
+]

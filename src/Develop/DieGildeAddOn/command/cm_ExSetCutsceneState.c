@@ -1,12 +1,13 @@
 
 
 
-char* __cdecl cut_FindCutsceneById(int);
+#include "Develop/DieGildeAddOn/game/cutscene_record.h"
+CUTSCENE_RECORD* __cdecl cut_FindCutsceneById(int);
 
 /* ADDRESS: GOLDDE 0x004bb490 */
 int __cdecl cm_ExSetCutsceneState(char* request, char* result)
 {
-	char* p;
+	CUTSCENE_RECORD* p;
 
 	if (result != 0) {
 		result[0] = 2;
@@ -17,7 +18,7 @@ int __cdecl cm_ExSetCutsceneState(char* request, char* result)
 	if (p == 0) {
 		return 1;
 	}
-	*(int*) (p + 0xc) = *(int*) (request + 0x14);
+	p->f_c = *(int*) (request + 0x14);
 	if (result != 0) {
 		*result = 1;
 	}

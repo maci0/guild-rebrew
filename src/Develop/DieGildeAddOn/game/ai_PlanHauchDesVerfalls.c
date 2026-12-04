@@ -58,12 +58,12 @@ int __cdecl ai_PlanHauchDesVerfalls(char* e, BUILDING_RECORD* q, Blk24* b1, Blk2
 	b2->d = 4;
 	v = p->current_building.s32;
 	if (v != 0) {
-		b2->b = *(int*) (v + 1);
+		b2->b = ((BUILDING_RECORD*) v)->entity_id.s32;
 		return 1;
 	}
 	v = p->home_building.s32;
 	if (v != 0) {
-		b2->b = *(int*) (v + 1);
+		b2->b = ((BUILDING_RECORD*) v)->entity_id.s32;
 		return 1;
 	}
 	{

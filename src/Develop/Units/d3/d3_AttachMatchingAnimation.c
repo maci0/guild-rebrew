@@ -4,6 +4,7 @@
 #include "Develop/Units/vfs/vfs.h"
 
 
+#include "Develop/Units/d3/d3_building_anim_slot.h"
 /* ADDRESS: GOLD 0x0040e2b0 */
 /* ADDRESS: GOLDTL 0x0040f1c0 */
 /* ADDRESS: GOLDDE 0x0040dfc0 */
@@ -51,9 +52,9 @@ char __cdecl d3_AttachMatchingAnimation(char* a0, char* a1)
 		options.loop = 1;
 		anim = d3_AttachAnimationToContext(*(char**) (object + 0x1cc), name, options);
 		if (anim != 0 && *(int*) (motion + 0xc4) != 0) {
-			frame = rand() % (*(int*) (*(int*) (anim + 0x68) + 0x148) - 1);
-			*(int*) anim = frame;
-			*(int*) (anim + 4) = frame + 1;
+			frame = rand() % (*(int*) (((D3_BUILDING_ANIM_SLOT*) anim)->f_68.s32 + 0x148) - 1);
+			((D3_BUILDING_ANIM_SLOT*) anim)->f_0 = frame;
+			((D3_BUILDING_ANIM_SLOT*) anim)->f_4 = frame + 1;
 		}
 	}
 	return 1;

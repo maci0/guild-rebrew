@@ -1,6 +1,7 @@
 #include <math.h>
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #define MAXV(a, b) ((a) > (b) ? (a) : (b))
 
 #include "Develop/client_types.h"
@@ -69,7 +70,7 @@ int __cdecl gm_InitCardGame(char* owner, Game* game)
 	g_1007cd4 = (char*) game;
 	memset(game, 0, sizeof(Game));
 	((Game*) g_1007cd4)->owner = owner;
-	money = gm_AmountToUnits(gm_SumQueryEntryValues(*(int*) (owner + 0x178), gm_ActiveTownIndex), gm_ActiveTownIndex);
+	money = gm_AmountToUnits(gm_SumQueryEntryValues(((ENTITY_SLOT*) owner)->linked_list_head, gm_ActiveTownIndex), gm_ActiveTownIndex);
 	d = MAXV(10000.0, money);
 	((Game*) g_1007cd4)->pot = gm_ConvertUnitsToAmount((d / (log10(d) + 1.0) * 0.1f), gm_ActiveTownIndex);
 	((Game*) g_1007cd4)->limit = ((Game*) g_1007cd4)->pot / (gm_RandomMod(3) + 7);

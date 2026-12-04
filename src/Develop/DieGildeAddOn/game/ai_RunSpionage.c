@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char s_67ead8[];
 
 void __cdecl cm_SendLogAction(char* s);
@@ -15,8 +16,8 @@ int __cdecl ai_RunSpionage(char* a1, char* x)
 	}
 	msg[4] = 0x18;
 	msg[0x36] = 2;
-	*(int*) (msg + 8) = *(int*) (a1 + 4);
-	*(int*) (msg + 0xc) = -1;
+	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (a1 + 4);
+	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 	if (*(char**) (a1 + 0x170)) {
 		*(int*) (msg + 0x58) = *(int*) (*(char**) (a1 + 0x170) + 1);
 	} else {

@@ -1,4 +1,5 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #pragma pack(push, 1)
 // SIZE 0xa9
 typedef struct {
@@ -99,13 +100,13 @@ void __cdecl he_RunPlagueSpread(Order_551f90* o)
 			*(int*) (m + 0x68) = o->value;
 			*(int*) (m + 0x60) = -1;
 			*(int*) (m + 0x6c) = o->who;
-			*(int*) (m + 0xc) = -1;
+			((HE_MESSAGE_HEADER*) m)->f_c.s32 = -1;
 			m[4] = 0x78;
 			m[0x36] = 9;
 			*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
 			for (i = 0; i < 0x300; i++) {
 				if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 6 || ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 7) {
-					*(int*) (m + 8) = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id;
+					((HE_MESSAGE_HEADER*) m)->f_8.s32 = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id;
 					cm_SendCopyEntityData(m);
 				}
 			}

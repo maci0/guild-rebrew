@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 char* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
 void __cdecl io_FormatTextBuffer(char* buf, char* fmt, ...);
@@ -40,8 +41,8 @@ unsigned int __cdecl he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, c
 	float s1;
 
 	if (spyAction != 0 && *spyAction == 0x18) {
-		if (*(unsigned int*) (action + 0xc4) < 0x14) {
-			*(unsigned int*) (action + 0xc4) = *(unsigned int*) (action + 0xc4) + 1;
+		if (((HE_ACTION_RECORD*) action)->f_c4.u32 < 0x14) {
+			((HE_ACTION_RECORD*) action)->f_c4.u32 = ((HE_ACTION_RECORD*) action)->f_c4.u32 + 1;
 			ent = gm_LookupEntityRecordById(*(unsigned int*) (spyAction + 0xd8));
 			if (ent != 0 && *(int*) (ent + 0x184) != 0) {
 				v3 = (char*) *(int*) (assassin->f_184.s32 + 0x34);
@@ -56,10 +57,10 @@ unsigned int __cdecl he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, c
 				dy = p1[1] - p2[1];
 				dz = p1[2] - p2[2];
 				if ((float) sqrt(dz * dz + dy * dy + dx * dx) < 1850.0f) {
-				v1 = (ENTITY_SLOT*) ((int) gm_EntitySlotTable + *(unsigned short*) (spyAction + 8) * 0x21c);
-				v8 = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(unsigned int*) (spyAction + 0xc4));
-				t0 = (float) (*(int*) (spyAction + 0xe8) + 1) * 0.5f;
-				t1 = (float) (*(int*) (action + 0xc0) + 1) * 0.5f;
+				v1 = (ENTITY_SLOT*) ((int) gm_EntitySlotTable + ((HE_ACTION_RECORD*) spyAction)->house * 0x21c);
+				v8 = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) spyAction)->f_c4.u32);
+				t0 = (float) (((HE_ACTION_RECORD*) spyAction)->f_e8 + 1) * 0.5f;
+				t1 = (float) (((HE_ACTION_RECORD*) action)->f_c0 + 1) * 0.5f;
 				s0 = gm_GetEntitySkill((char*) v1, 2);
 				s1 = gm_GetEntitySkill((char*) v8, 2);
 				if (s1 + t1 > s0 + t0) {
@@ -71,10 +72,10 @@ unsigned int __cdecl he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, c
 					return 1;
 				}
 				} else {
-					if (*(int*) (spyAction + 0xb4) != *(int*) (action + 0xac)) {
-						*(int*) (action + 0xac) = *(int*) (spyAction + 0xb4);
+					if (((HE_ACTION_RECORD*) spyAction)->f_b4.s32 != ((HE_ACTION_RECORD*) action)->f_ac.s32) {
+						((HE_ACTION_RECORD*) action)->f_ac.s32 = ((HE_ACTION_RECORD*) spyAction)->f_b4.s32;
 						cm_SendCancelCharacterActions(assassin->entity_id.u32);
-						ch_StartMovement(assassin->entity_id.u32, *(unsigned int*) (spyAction + 0xb4), -1, 0, 1, (char*) ADDR_6A7E3C);
+						ch_StartMovement(assassin->entity_id.u32, ((HE_ACTION_RECORD*) spyAction)->f_b4.u32, -1, 0, 1, (char*) ADDR_6A7E3C);
 					}
 					return 0;
 				}

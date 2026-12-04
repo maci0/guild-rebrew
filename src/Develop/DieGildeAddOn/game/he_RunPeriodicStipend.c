@@ -1,5 +1,6 @@
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 extern int gm_EntityIdField[];
 extern unsigned char gm_ActiveTownIndex;
@@ -12,11 +13,11 @@ void __cdecl he_FreeAction(void*);
 /* ADDRESS: GOLDDE 0x00537640 */
 void __cdecl he_RunPeriodicStipend(char* u)
 {
-	switch (*(int*) (u + 0x70)) {
+	switch (((HE_ACTION_RECORD*) u)->f_70) {
 	case 0:
-		cm_RequestMoveCredits(-1, gm_EntityIdField[*(unsigned short*) (u + 8) * 135], gm_ActiveTownIndex,
-		    *(int*) (u + 0xac));
-		if (--*(int*) (u + 0xb0) == 0) {
+		cm_RequestMoveCredits(-1, gm_EntityIdField[((HE_ACTION_RECORD*) u)->house * 135], gm_ActiveTownIndex,
+		    ((HE_ACTION_RECORD*) u)->f_ac.s32);
+		if (--((HE_ACTION_RECORD*) u)->f_b0 == 0) {
 			he_FreeAction(u);
 			return;
 		}

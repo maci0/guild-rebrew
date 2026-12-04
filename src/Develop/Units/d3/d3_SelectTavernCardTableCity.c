@@ -1,6 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern char g_868354[][0x2f4];
 extern int sv_ClickedObjekt;
 extern char* d2_HoveredSceneObject;
@@ -49,7 +50,7 @@ void __cdecl d3_SelectTavernCardTableCity(void)
 				for (i = 0; i < 3; i++) {
 					if ((*(char**)&sv_ClickedObjekt) == items[i]) {
 						for (city = gm_StartFilteredEntitySearch(1, 0, 0x47); city != 0; city = gm_FindNextFilteredEntity()) {
-							if (*(int*) (city + 0x65) == i + 1) {
+							if (((BUILDING_RECORD*) city)->f_65.s32 == i + 1) {
 								d2_ShowCityTradeInfoDialog(city, 1);
 								break;
 							}

@@ -29,15 +29,15 @@ void __cdecl d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 	points = m_alloc(mesh->f_44 << 4, s_67a260);
 	normals = m_alloc(mesh->f_4c << 4, s_67a238);
 	for (i = 0; i < anim->f_148; i++) {
-		frame = anim->f_15c.p + i * 0xc0;
+		frame = anim->f_15c + i * 0xc0;
 		*(int*) (frame + 0xb8) = (int) m_alloc(mesh->f_44 * 3, s_67a218);
 		if (*(int*) (frame + 0xbc) != 0) {
 			for (j = 0; j < anim->f_140; j++) {
-				points[j * 4 + 0] = *(float*) (mesh->f_27c.s32 + j * 12)
+				points[j * 4 + 0] = *(float*) (mesh->f_27c + j * 12)
 					+ *(float*) (*(int*) (frame + 0xbc) + j * 12);
-				points[j * 4 + 1] = *(float*) (mesh->f_27c.s32 + j * 12 + 4)
+				points[j * 4 + 1] = *(float*) (mesh->f_27c + j * 12 + 4)
 					+ *(float*) (*(int*) (frame + 0xbc) + j * 12 + 4);
-				points[j * 4 + 2] = *(float*) (mesh->f_27c.s32 + j * 12 + 8)
+				points[j * 4 + 2] = *(float*) (mesh->f_27c + j * 12 + 8)
 					+ *(float*) (*(int*) (frame + 0xbc) + j * 12 + 8);
 			}
 		}
@@ -49,18 +49,18 @@ void __cdecl d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 					* *(float*) (frame + 0x18) + *(float*) (frame + 0x0c);
 				sum[2] = (float) *(unsigned char*) (*(int*) (frame + 0xb4) + j * 3 + 2)
 					* *(float*) (frame + 0x1c) + *(float*) (frame + 0x10);
-				points[j * 4 + 0] = sum[0] + *(float*) (mesh->f_27c.s32 + j * 12);
-				points[j * 4 + 1] = sum[1] + *(float*) (mesh->f_27c.s32 + j * 12 + 4);
-				points[j * 4 + 2] = sum[2] + *(float*) (mesh->f_27c.s32 + j * 12 + 8);
+				points[j * 4 + 0] = sum[0] + *(float*) (mesh->f_27c + j * 12);
+				points[j * 4 + 1] = sum[1] + *(float*) (mesh->f_27c + j * 12 + 4);
+				points[j * 4 + 2] = sum[2] + *(float*) (mesh->f_27c + j * 12 + 8);
 			}
 		}
 		*(float*) (frame + 0x38) = mesh->f_1d4
 			- d3_GetMaxVertexDistance(points, mesh->f_44);
 		for (j = 0; j < mesh->f_4c; j++) {
 			d3_CalculateTriangleNormal(
-				points + *(unsigned short*) (mesh->f_280.s32 + j * 6) * 4,
-				points + *(unsigned short*) (mesh->f_280.s32 + j * 6 + 2) * 4,
-				points + *(unsigned short*) (mesh->f_280.s32 + j * 6 + 4) * 4,
+				points + *(unsigned short*) (mesh->f_280 + j * 6) * 4,
+				points + *(unsigned short*) (mesh->f_280 + j * 6 + 2) * 4,
+				points + *(unsigned short*) (mesh->f_280 + j * 6 + 4) * 4,
 				normals + j * 4);
 		}
 		pmin[0] = 1e+10f;
@@ -92,7 +92,7 @@ void __cdecl d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 			sum[1] = 0.0f;
 			sum[2] = 0.0f;
 			for (k = 0; k < mesh->f_4c; k++) {
-				unsigned short* tri = (unsigned short*) (mesh->f_280.s32 + k * 6);
+				unsigned short* tri = (unsigned short*) (mesh->f_280 + k * 6);
 
 				if (tri[0] == j || tri[1] == j || tri[2] == j) {
 					sum[0] = sum[0] + normals[k * 4 + 0];
@@ -119,62 +119,62 @@ void __cdecl d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 	m_FreeTracked(points);
 	bbox = m_alloc(anim->f_148 << 5, s_67a1ec);
 	for (i = 0; i < anim->f_148; i++) {
-		bbox[i * 8 + 0] = *(float*) (anim->f_15c.p + i * 0xc0 + 0x3c);
-		bbox[i * 8 + 1] = *(float*) (anim->f_15c.p + i * 0xc0 + 0x40);
-		bbox[i * 8 + 2] = *(float*) (anim->f_15c.p + i * 0xc0 + 0x44);
-		bbox[i * 8 + 4] = *(float*) (anim->f_15c.p + i * 0xc0 + 0x48);
-		bbox[i * 8 + 5] = *(float*) (anim->f_15c.p + i * 0xc0 + 0x4c);
-		bbox[i * 8 + 6] = *(float*) (anim->f_15c.p + i * 0xc0 + 0x50);
+		bbox[i * 8 + 0] = *(float*) (anim->f_15c + i * 0xc0 + 0x3c);
+		bbox[i * 8 + 1] = *(float*) (anim->f_15c + i * 0xc0 + 0x40);
+		bbox[i * 8 + 2] = *(float*) (anim->f_15c + i * 0xc0 + 0x44);
+		bbox[i * 8 + 4] = *(float*) (anim->f_15c + i * 0xc0 + 0x48);
+		bbox[i * 8 + 5] = *(float*) (anim->f_15c + i * 0xc0 + 0x4c);
+		bbox[i * 8 + 6] = *(float*) (anim->f_15c + i * 0xc0 + 0x50);
 	}
 	for (i = 0; i < anim->f_148; i++) {
 		if (i > 0) {
 			bbox[i * 8 + 0] =
-			    (double) bbox[i * 8 + 0] < (double) *(float*) (anim->f_15c.p + i * 0xc0 - 0x84) ?
-			    bbox[i * 8 + 0] : *(float*) (anim->f_15c.p + i * 0xc0 - 0x84);
+			    (double) bbox[i * 8 + 0] < (double) *(float*) (anim->f_15c + i * 0xc0 - 0x84) ?
+			    bbox[i * 8 + 0] : *(float*) (anim->f_15c + i * 0xc0 - 0x84);
 			bbox[i * 8 + 1] =
-			    (double) bbox[i * 8 + 1] < (double) *(float*) (anim->f_15c.p + i * 0xc0 - 0x80) ?
-			    bbox[i * 8 + 1] : *(float*) (anim->f_15c.p + i * 0xc0 - 0x80);
+			    (double) bbox[i * 8 + 1] < (double) *(float*) (anim->f_15c + i * 0xc0 - 0x80) ?
+			    bbox[i * 8 + 1] : *(float*) (anim->f_15c + i * 0xc0 - 0x80);
 			bbox[i * 8 + 2] =
-			    (double) bbox[i * 8 + 2] < (double) *(float*) (anim->f_15c.p + i * 0xc0 - 0x7c) ?
-			    bbox[i * 8 + 2] : *(float*) (anim->f_15c.p + i * 0xc0 - 0x7c);
+			    (double) bbox[i * 8 + 2] < (double) *(float*) (anim->f_15c + i * 0xc0 - 0x7c) ?
+			    bbox[i * 8 + 2] : *(float*) (anim->f_15c + i * 0xc0 - 0x7c);
 			bbox[i * 8 + 4] =
-			    (double) bbox[i * 8 + 4] > (double) *(float*) (anim->f_15c.p + i * 0xc0 - 0x78) ?
-			    bbox[i * 8 + 4] : *(float*) (anim->f_15c.p + i * 0xc0 - 0x78);
+			    (double) bbox[i * 8 + 4] > (double) *(float*) (anim->f_15c + i * 0xc0 - 0x78) ?
+			    bbox[i * 8 + 4] : *(float*) (anim->f_15c + i * 0xc0 - 0x78);
 			bbox[i * 8 + 5] =
-			    (double) bbox[i * 8 + 5] > (double) *(float*) (anim->f_15c.p + i * 0xc0 - 0x74) ?
-			    bbox[i * 8 + 5] : *(float*) (anim->f_15c.p + i * 0xc0 - 0x74);
+			    (double) bbox[i * 8 + 5] > (double) *(float*) (anim->f_15c + i * 0xc0 - 0x74) ?
+			    bbox[i * 8 + 5] : *(float*) (anim->f_15c + i * 0xc0 - 0x74);
 			bbox[i * 8 + 6] =
-			    (double) bbox[i * 8 + 6] > (double) *(float*) (anim->f_15c.p + i * 0xc0 - 0x70) ?
-			    bbox[i * 8 + 6] : *(float*) (anim->f_15c.p + i * 0xc0 - 0x70);
+			    (double) bbox[i * 8 + 6] > (double) *(float*) (anim->f_15c + i * 0xc0 - 0x70) ?
+			    bbox[i * 8 + 6] : *(float*) (anim->f_15c + i * 0xc0 - 0x70);
 		}
 		if (i < anim->f_148 - 1) {
 			bbox[i * 8 + 0] =
-			    (double) bbox[i * 8 + 0] < (double) *(float*) (anim->f_15c.p + i * 0xc0 + 0xfc) ?
-			    bbox[i * 8 + 0] : *(float*) (anim->f_15c.p + i * 0xc0 + 0xfc);
+			    (double) bbox[i * 8 + 0] < (double) *(float*) (anim->f_15c + i * 0xc0 + 0xfc) ?
+			    bbox[i * 8 + 0] : *(float*) (anim->f_15c + i * 0xc0 + 0xfc);
 			bbox[i * 8 + 1] =
-			    (double) bbox[i * 8 + 1] < (double) *(float*) (anim->f_15c.p + i * 0xc0 + 0x100) ?
-			    bbox[i * 8 + 1] : *(float*) (anim->f_15c.p + i * 0xc0 + 0x100);
+			    (double) bbox[i * 8 + 1] < (double) *(float*) (anim->f_15c + i * 0xc0 + 0x100) ?
+			    bbox[i * 8 + 1] : *(float*) (anim->f_15c + i * 0xc0 + 0x100);
 			bbox[i * 8 + 2] =
-			    (double) bbox[i * 8 + 2] < (double) *(float*) (anim->f_15c.p + i * 0xc0 + 0x104) ?
-			    bbox[i * 8 + 2] : *(float*) (anim->f_15c.p + i * 0xc0 + 0x104);
+			    (double) bbox[i * 8 + 2] < (double) *(float*) (anim->f_15c + i * 0xc0 + 0x104) ?
+			    bbox[i * 8 + 2] : *(float*) (anim->f_15c + i * 0xc0 + 0x104);
 			bbox[i * 8 + 4] =
-			    (double) bbox[i * 8 + 4] > (double) *(float*) (anim->f_15c.p + i * 0xc0 + 0x108) ?
-			    bbox[i * 8 + 4] : *(float*) (anim->f_15c.p + i * 0xc0 + 0x108);
+			    (double) bbox[i * 8 + 4] > (double) *(float*) (anim->f_15c + i * 0xc0 + 0x108) ?
+			    bbox[i * 8 + 4] : *(float*) (anim->f_15c + i * 0xc0 + 0x108);
 			bbox[i * 8 + 5] =
-			    (double) bbox[i * 8 + 5] > (double) *(float*) (anim->f_15c.p + i * 0xc0 + 0x10c) ?
-			    bbox[i * 8 + 5] : *(float*) (anim->f_15c.p + i * 0xc0 + 0x10c);
+			    (double) bbox[i * 8 + 5] > (double) *(float*) (anim->f_15c + i * 0xc0 + 0x10c) ?
+			    bbox[i * 8 + 5] : *(float*) (anim->f_15c + i * 0xc0 + 0x10c);
 			bbox[i * 8 + 6] =
-			    (double) bbox[i * 8 + 6] > (double) *(float*) (anim->f_15c.p + i * 0xc0 + 0x110) ?
-			    bbox[i * 8 + 6] : *(float*) (anim->f_15c.p + i * 0xc0 + 0x110);
+			    (double) bbox[i * 8 + 6] > (double) *(float*) (anim->f_15c + i * 0xc0 + 0x110) ?
+			    bbox[i * 8 + 6] : *(float*) (anim->f_15c + i * 0xc0 + 0x110);
 		}
 	}
 	for (i = 0; i < anim->f_148; i++) {
-		*(float*) (anim->f_15c.p + i * 0xc0 + 0x3c) = bbox[i * 8 + 0];
-		*(float*) (anim->f_15c.p + i * 0xc0 + 0x40) = bbox[i * 8 + 1];
-		*(float*) (anim->f_15c.p + i * 0xc0 + 0x44) = bbox[i * 8 + 2];
-		*(float*) (anim->f_15c.p + i * 0xc0 + 0x48) = bbox[i * 8 + 4];
-		*(float*) (anim->f_15c.p + i * 0xc0 + 0x4c) = bbox[i * 8 + 5];
-		*(float*) (anim->f_15c.p + i * 0xc0 + 0x50) = bbox[i * 8 + 6];
+		*(float*) (anim->f_15c + i * 0xc0 + 0x3c) = bbox[i * 8 + 0];
+		*(float*) (anim->f_15c + i * 0xc0 + 0x40) = bbox[i * 8 + 1];
+		*(float*) (anim->f_15c + i * 0xc0 + 0x44) = bbox[i * 8 + 2];
+		*(float*) (anim->f_15c + i * 0xc0 + 0x48) = bbox[i * 8 + 4];
+		*(float*) (anim->f_15c + i * 0xc0 + 0x4c) = bbox[i * 8 + 5];
+		*(float*) (anim->f_15c + i * 0xc0 + 0x50) = bbox[i * 8 + 6];
 	}
 
 	m_FreeTracked(bbox);

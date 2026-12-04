@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/control_kinds.h"
 typedef struct Win {
 	char pad0[0x28];
 	int* children;
@@ -34,7 +35,7 @@ void __cdecl d2_NormalizeWindowButtonWidths(int win)
 	w = &((Win*)d2_Windows)[win];
 	maxw = 0;
 	for (i = 0; i < w->count; i++) {
-		if (((D2_CONTROL_TL*) d2_Controls)[w->children[i]].kind == 9 && ((D2_CONTROL_TL*) d2_Controls)[w->children[i]].width > maxw) {
+		if (((D2_CONTROL_TL*) d2_Controls)[w->children[i]].kind == d2_CONTROL_TEXT_BUTTON && ((D2_CONTROL_TL*) d2_Controls)[w->children[i]].width > maxw) {
 			maxw = ((D2_CONTROL_TL*) d2_Controls)[w->children[i]].width;
 		}
 	}
@@ -43,7 +44,7 @@ void __cdecl d2_NormalizeWindowButtonWidths(int win)
 		maxw = 0x80;
 	}
 	for (i = 0; i < w->count; i++) {
-		if (((D2_CONTROL_TL*) d2_Controls)[w->children[i]].kind == 9) {
+		if (((D2_CONTROL_TL*) d2_Controls)[w->children[i]].kind == d2_CONTROL_TEXT_BUTTON) {
 			((D2_CONTROL_TL*) d2_Controls)[w->children[i]].value_06c = 1;
 			d2_SetElementWidth(w->children[i], maxw);
 		}

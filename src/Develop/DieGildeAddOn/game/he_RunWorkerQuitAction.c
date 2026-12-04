@@ -3,6 +3,8 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char str_Entlassen[10];
 
 char* __cdecl gm_LookupEntityRecordById(int);
@@ -26,7 +28,7 @@ void __cdecl he_StartWorkerQuitAction(char* h)
 {
 	char* p;
 
-	p = gm_LookupEntityRecordById(*(int*) (h + 0xac));
+	p = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) h)->f_ac.s32);
 	if (p != 0 && p[2] != 0x14) {
 		*(pos14_7f4c00*) (h + 0x52) = *(pos14_7f4c00*) (h + 0x44);
 		return;
@@ -53,9 +55,9 @@ void __cdecl he_RunWorkerQuitAction(char* u)
 	char* q;
 
 	v = 0;
-	switch (*(int*) (u + 0x70)) {
+	switch (((HE_ACTION_RECORD*) u)->f_70) {
 	case 0:
-		h = gm_LookupEntityRecordById(*(int*) (u + 0xac));
+		h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 		if (h == 0 || *(char**) (h + 0x16c) == 0
 		    || gm_GetEntityRelation(*(unsigned short*) (*(char**) (h + 0x16c) + 0x27), *(unsigned short*) h) > -0x1a) {
 			goto kill;
@@ -78,12 +80,12 @@ void __cdecl he_RunWorkerQuitAction(char* u)
 		io_FormatTextBuffer(text, 0x1bac, *(unsigned short*) h, *(char**) (h + 0x16c));
 #if defined(REBREW_GOLDDE)
 		h = *(char**) (h + 0x16c);
-		he_MessageBoxQuickjump((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (h + 0x27)])->entity_id, -1, text, 0, 0x5f2, *(int*) (h + 1), *(int*) (q + 2), 0,
+		he_MessageBoxQuickjump((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (h + 0x27)])->entity_id, -1, text, 0, 0x5f2, *(int*) (h + 1), ((OBJECT_INSTANCE*) q)->entity_id.s32, 0,
 		    QUIT_MESSAGE_TAG);
 #else
 		if (q != 0) {
 			h = *(char**) (h + 0x16c);
-			he_MessageBoxQuickjump((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (h + 0x27)])->entity_id, -1, text, 0, 0x5f2, *(int*) (h + 1), *(int*) (q + 2), 0,
+			he_MessageBoxQuickjump((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (h + 0x27)])->entity_id, -1, text, 0, 0x5f2, *(int*) (h + 1), ((OBJECT_INSTANCE*) q)->entity_id.s32, 0,
 			    QUIT_MESSAGE_TAG);
 		} else {
 			he_PostEntityMessage((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (*(char**) (h + 0x16c) + 0x27)])->entity_id, -1, text, 0, 0x5f2, QUIT_MESSAGE_TAG);

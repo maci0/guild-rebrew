@@ -5,6 +5,8 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 extern float g_696550[];
 extern float g_696540[];
@@ -28,38 +30,38 @@ void __cdecl he_RunAhmUnlockRecipe(char* u)
 	int t;
 
 	k = gm_GetSeason(&gm_GameTime);
-	h = gm_LookupEntityRecordById(*(int*) (u + 0xac));
+	h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (h == 0 || ahm_CheckFlag(h) == 0) {
-		*(int*) (u + 0x70) = -2;
+		((HE_ACTION_RECORD*) u)->f_70 = -2;
 	}
-	if (*(int*) (u + 0x70) != -2 && *(int*) (u + 0x70) != -1) {
+	if (((HE_ACTION_RECORD*) u)->f_70 != -2 && ((HE_ACTION_RECORD*) u)->f_70 != -1) {
 		t = (unsigned short) gm_GameTime.b;
 		if (!(t >= g_696550[k]) && !(t < g_696540[k])) {
-			if (*(int*) (u + 0x70) == 1) {
-				q = gm_QueryEntities(*(int*) (*(char**) (h + 0x16c) + 0x5d), 2, 6, 0, 0x24b);
-				o = gm_LookupEntityRecordById(*(int*) (u + 0xc));
+			if (((HE_ACTION_RECORD*) u)->f_70 == 1) {
+				q = gm_QueryEntities(*(int*) (((ENTITY_SLOT*) h)->home_building.p + 0x5d), 2, 6, 0, 0x24b);
+				o = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->owner);
 				if (o != 0) {
-					he_NotifyDomizil01(o, h, q, *(int*) (u + 0xb0));
+					he_NotifyDomizil01(o, h, q, ((HE_ACTION_RECORD*) u)->f_b0);
 				}
-				ahm_UnlockSlotRecipe(h, *(int*) (u + 0xb0));
-				he_AssignActionSlot(0, 0, *(unsigned short*) h, 0);
+				ahm_UnlockSlotRecipe(h, ((HE_ACTION_RECORD*) u)->f_b0);
+				he_AssignActionSlot(0, 0, ((ENTITY_SLOT*) h)->entity_index.u16, 0);
 				he_FreeAction(u);
 				return;
 			}
-			if (ahm_HasActiveLabFeature(*(char**) (h + 0x16c), 0x24b) != 0) {
+			if (ahm_HasActiveLabFeature(((ENTITY_SLOT*) h)->home_building.p, 0x24b) != 0) {
 				*(pos14_7f4c00*) (u + 0xbc) = gm_GameTime;
 				gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 0xf, 0);
 				return;
 			}
-			if (*(int*) (u + 0x70) != 0) {
+			if (((HE_ACTION_RECORD*) u)->f_70 != 0) {
 				return;
 			}
-			*(int*) (u + 0xb4) -= gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0xbc), &gm_GameTime);
+			((HE_ACTION_RECORD*) u)->f_b4.s32 -= gm_GetElapsedMinutes((pos14_7f4c00*) (u + 0xbc), &gm_GameTime);
 			*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 			*(pos14_7f4c00*) (u + 0xbc) = gm_GameTime;
-			if (*(int*) (u + 0xb4) <= 0) {
-				*(int*) (u + 0x70) = 1;
+			if (((HE_ACTION_RECORD*) u)->f_b4.s32 <= 0) {
+				((HE_ACTION_RECORD*) u)->f_70 = 1;
 			}
 			return;
 		}

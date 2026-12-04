@@ -2,6 +2,9 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* SIZE 0x21c */
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct house {
 	unsigned short id;
 	unsigned char type;
@@ -56,11 +59,11 @@ void __cdecl he_RunTrainierenSkill(char* e)
 	double months;
 	char buf[0x200];
 
-	switch (*(int*) (e + 0x70)) {
+	switch (((HE_ACTION_RECORD*) e)->f_70) {
 	case 0:
-		who = gm_LookupEntityRecordById(*(int*) (e + 0xb0));
+		who = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b0);
 		if (who != 0 && (unsigned char) who[((unsigned char*) e)[0xac] + 0x80] < 252.0f) {
-			q = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0x10));
+			q = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_10);
 			if (q == 0) {
 				break;
 			}
@@ -68,7 +71,7 @@ void __cdecl he_RunTrainierenSkill(char* e)
 				n = gm_CalcElapsedWorkMinutes((pos14_7f4c00*) (e + 0x60), &gm_GameTime, q);
 			} else {
 				n = gm_CalcElapsedWorkMinutes((pos14_7f4c00*) (e + 0x60), (pos14_7f4c00*) (e + 0xb8), q);
-				*(int*) (e + 0x70) = 1;
+				((HE_ACTION_RECORD*) e)->f_70 = 1;
 			}
 			skill = gm_GetBuildingTechEffect(q, 0xc, 1);
 			months = n * (1.0 / 30.0);
@@ -78,7 +81,7 @@ void __cdecl he_RunTrainierenSkill(char* e)
 			if (add + *p > 252.0f) {
 				add = (252.0f - *p);
 			}
-			cm_BeginPacketFieldDelta(who, *(int*) (who + 4));
+			cm_BeginPacketFieldDelta(who, ((ENTITY_SLOT*) who)->entity_id.s32);
 			cm_AppendPacketFieldValue(1, 1, (who - cm_PacketDeltaBase + ((unsigned char*) e)[0xac] + 0x80), &add);
 			cm_RequestChangeAttribute();
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
@@ -86,11 +89,11 @@ void __cdecl he_RunTrainierenSkill(char* e)
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 0x1e, 0);
 			return;
 		}
-		*(int*) (e + 0x70) = 1;
+		((HE_ACTION_RECORD*) e)->f_70 = 1;
 		return;
 	case 1:
-		who = gm_LookupEntityRecordById(*(int*) (e + 0xb0));
-		q = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0x10));
+		who = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b0);
+		q = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_10);
 		if (q == 0 || who == 0) {
 			break;
 		}
@@ -101,21 +104,21 @@ void __cdecl he_RunTrainierenSkill(char* e)
 		row = (BUILDING_PROTOTYPE*) lpGebaeudePROT + (unsigned char) *q;
 		s = 0;
 		if (row->category == 4) {
-			s = gm_QueryEntities(*(int*) (q + 0x5d), 1, 0, 0x60);
+			s = gm_QueryEntities(((BUILDING_RECORD*) q)->f_5d.s32, 1, 0, 0x60);
 		} else if (row->category == 0x13) {
-			s = gm_QueryEntities(*(int*) (q + 0x5d), 1, 0, 0x145);
+			s = gm_QueryEntities(((BUILDING_RECORD*) q)->f_5d.s32, 1, 0, 0x145);
 		}
 		if (s == 0) {
 			s = gm_SetupEntityQuery(q);
 		}
 		if (s != 0) {
-			io_FormatTextBuffer(buf, 0x1bc8, *(unsigned short*) who, q);
-			he_MessageBoxQuickjump(gm_EntitySlotTable[*(unsigned short*) (e + 8)].handle,
-			    *(int*) (e + 0x10), buf, 0, 0x5f2, *(int*) (q + 1), *(int*) (s + 2),
+			io_FormatTextBuffer(buf, 0x1bc8, ((ENTITY_SLOT*) who)->entity_index.u16, q);
+			he_MessageBoxQuickjump(gm_EntitySlotTable[((HE_ACTION_RECORD*) e)->house].handle,
+			    ((HE_ACTION_RECORD*) e)->f_10, buf, 0, 0x5f2, ((BUILDING_RECORD*) q)->entity_id.s32, *(int*) (s + 2),
 			    str_empty, "_NACHRICHTEN_HS_81");
 		}
 	tail:
-		he_AssignActionSlot(q, 0, *(unsigned short*) who, 0);
+		he_AssignActionSlot(q, 0, ((ENTITY_SLOT*) who)->entity_index.u16, 0);
 		he_FreeAction(e);
 		return;
 	case -2:

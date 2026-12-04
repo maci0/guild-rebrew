@@ -8,6 +8,7 @@
 #include "Develop/Units/net/net.h"
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
 __declspec(dllimport) void* __stdcall LoadLibraryA(const char*);
 __declspec(dllimport) void* __stdcall GetProcAddress(void*, const char*);
@@ -440,9 +441,9 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 		d2_StartTutorial();
 		memset(buf, 0, 0xf8);
 		buf[4] = 0x87;
-		*(int*) (buf + 0xc) = -1;
+		((HE_MESSAGE_HEADER*) buf)->f_c.s32 = -1;
 		buf[0x36] = 9;
-		*(int*) (buf + 8) =
+		((HE_MESSAGE_HEADER*) buf)->f_8.s32 =
 		    *(int*) ((gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA4);
 		cm_SendCopyEntityData(buf);
 	}
@@ -553,9 +554,9 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 			} else {
 				if (gm_ClientModeFlags & 0x10) {
 					memset(buf, 0, 0x7c);
-					*(int*) (buf + 4) = *(int*) g_6a33dc;
+					((HE_MESSAGE_HEADER*) buf)->f_4.s32 = *(int*) g_6a33dc;
 					buf[0] = 0;
-					*(int*) (buf + 8) = *(int*) (g_6a33dc + 4);
+					((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (g_6a33dc + 4);
 					buf[0xc] = g_6a33dc[8];
 					x = cm_RequestSysMessage(15, buf);
 					while (cm_GetCommandStatus(x) == 0) {

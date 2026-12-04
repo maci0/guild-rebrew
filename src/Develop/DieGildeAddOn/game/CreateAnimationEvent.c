@@ -25,7 +25,7 @@ char* __cdecl CreateAnimationEvent(char* owner, char* name)
 		obj->zustand = 0;
 		*(void (__cdecl**)(char*)) obj = ch_RunAnimationEvent;
 		obj->art.u8 = 0x2f;
-		obj->naechste.s32 = 0;
+		obj->naechste = 0;
 		obj->merkmale.u8 = 0;
 		while ((*d++ = *s++) != 0) {
 		}

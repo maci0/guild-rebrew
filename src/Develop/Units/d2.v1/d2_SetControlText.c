@@ -1,6 +1,8 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
+#include "Develop/Units/m_alloc/shp_shape_header.h"
+#include "Develop/Units/d2.v1/control_kinds.h"
 #if defined(REBREW_GOLD)
 int __cdecl d2_GetResourceBankEntry(int, unsigned int);
 int __cdecl d2_CalcTextWidth(const char*, int);
@@ -19,13 +21,13 @@ void __cdecl d2_SetControlText(int id, char* text)
 
     idx = id;
     entry = &g_00f8f080[idx];
-    if (entry->kind == 9) {
+    if (entry->kind == d2_CONTROL_TEXT_BUTTON) {
         data = (int) entry->data;
         left = (char*) d2_GetResourceBankEntry(data, 0);
         right = (char*) d2_GetResourceBankEntry(data, 1);
         id = d2_CalcTextWidth(text, d2_DefaultFontId)
-            + *(unsigned short*) (right + 6) + 4
-            + *(unsigned short*) (left + 6);
+            + ((SHP_SHAPE_HEADER*) right)->f_6.u16 + 4
+            + ((SHP_SHAPE_HEADER*) left)->f_6.u16;
         strncpy((char*) entry + 0x7c, text, 0x3f);
         g_00f8f080[idx].w = id;
         return;
@@ -65,7 +67,7 @@ void __cdecl d2_SetControlText(int idx, char* text)
 	D2_SHAPE_ENTRY* p1;
 
 	e = (D2_CTRL_TEXT_ENT*) &((D2_CONTROL_TL*) d2_Controls)[idx];
-	if (((D2_CONTROL_TL*) e)->kind == 9) {
+	if (((D2_CONTROL_TL*) e)->kind == d2_CONTROL_TEXT_BUTTON) {
 		c = *(int*) &((D2_CONTROL_TL*) e)->data;
 		p0 = d2_GetBankEntry(c, 0);
 		p1 = d2_GetBankEntry(c, 1);

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma intrinsic(strcpy, strcmpi)
 
 #include "Develop/Units/d3/d3_object.h"
@@ -46,7 +47,7 @@ void __cdecl gm_BindBuildingSceneObjects(int sceneObject)
 					do {
 						if (*p == 0) break;
 						if (strcmpi(name, p) == 0) {
-							*(int*) (v + 0x65) = i;
+							((BUILDING_RECORD*) v)->f_65.s32 = i;
 							strcpy((char*) (v + 5), (gm_TownTable + i * 0x2f4));
 							break;
 						}
@@ -58,7 +59,7 @@ void __cdecl gm_BindBuildingSceneObjects(int sceneObject)
 				}
 				if (v != 0) {
 					sprintf(buf, str_f3_init_Gebaeude_des_Typs_s_allokiert, *(int*) (BUILDING_SCENE_NAME_TABLE + id * 56));
-					*(int*) (v + 0x61) = sceneObject;
+					((BUILDING_RECORD*) v)->f_61.s32 = sceneObject;
 					*(int*) (sceneObject + 0x204) = v;
 				}
 			}

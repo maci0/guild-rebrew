@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 void __cdecl cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b3820 */
@@ -8,7 +9,7 @@ void __cdecl cm_SendSetGebBesitzer(int gebId, int eigentuemerId, int besitzerId)
 {
 	char buf[0x9c];
 
-	buf[0] = 0x38;
+	buf[0] = cmdt_SET_GEB_BESITZER;
 	*(int*) (buf + 0x10) = gebId;
 	*(int*) (buf + 0x14) = eigentuemerId;
 	*(int*) (buf + 0x18) = besitzerId;

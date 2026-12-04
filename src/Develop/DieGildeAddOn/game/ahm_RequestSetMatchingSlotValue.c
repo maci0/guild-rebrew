@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"
 typedef struct {
 
 	int tag;
@@ -30,7 +31,7 @@ int __cdecl ahm_RequestSetMatchingSlotValue(ENTITY_SLOT* obj, int id, float frac
 		return -1;
 	}
 	memset(&m, 0, sizeof(m));
-	m.tag = 0x61535263;
+	m.tag = ahm_SET_MATCHING_SLOT_VALUE;
 	m.obj = obj->entity_id.s32;
 	m.id = id;
 	if (fraction > 0.0f) {

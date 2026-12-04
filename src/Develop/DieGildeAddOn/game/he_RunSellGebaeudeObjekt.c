@@ -3,6 +3,7 @@
 // SIZE 0x7c
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct Req {
 	int id;
 	int x4;
@@ -46,17 +47,17 @@ void __cdecl he_RunSellGebaeudeObjekt(char* o)
 	char buf[0x400];
 
 	kind = 0x606;
-	switch (*(int*) (o + 0x70)) {
+	switch (((HE_ACTION_RECORD*) o)->f_70) {
 	case 0:
-		e = gm_StartFilteredEntitySearch(1, 1, *(int*) (o + 0xac));
+		e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) o)->f_ac.s32);
 		if (e != 0) {
 			cm_SendSellObjekt(e->entity_id.s32, -1, *(unsigned short*) (o + 0xb0), 1, (*(char*)&gm_ActiveTownIndex), 0);
 			cm_RequestChangeBits(e->entity_id.s32, 0x5a, 2, 0, 0x80);
 		}
-		(*(int*) (o + 0x70))++;
+		(((HE_ACTION_RECORD*) o)->f_70)++;
 		break;
 	case 1:
-		e = gm_StartFilteredEntitySearch(1, 1, *(int*) (o + 0xac));
+		e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) o)->f_ac.s32);
 		if (e != 0) {
 			p = gm_QueryEntities(e->f_5d.s32, 1, 0, *(unsigned short*) (o + 0xb0));
 			if (p != 0) {
@@ -68,7 +69,7 @@ void __cdecl he_RunSellGebaeudeObjekt(char* o)
 						kind = 0x60b;
 					}
 				}
-				he_MessageBoxQuickjump(((Ent*)gm_EntitySlotTable)[*(unsigned short*) (o + 8)].handle, ((Ent*)gm_EntitySlotTable)[*(unsigned short*) (o + 8)].handle, buf, 0, kind, e->entity_id.s32,
+				he_MessageBoxQuickjump(((Ent*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) o)->house].handle, ((Ent*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) o)->house].handle, buf, 0, kind, e->entity_id.s32,
 					p->entity_id.s32, 0, g_6a6248);
 			}
 			if (gm_CheckEntityType((unsigned char *) e)) {
@@ -86,7 +87,7 @@ void __cdecl he_RunSellGebaeudeObjekt(char* o)
 		break;
 	case -2:
 	case -1:
-		e = gm_StartFilteredEntitySearch(1, 1, *(int*) (o + 0xac));
+		e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) o)->f_ac.s32);
 		if (e != 0) {
 			cm_RequestChangeBits(e->entity_id.s32, 0x5a, 2, 0, 0x80);
 		}

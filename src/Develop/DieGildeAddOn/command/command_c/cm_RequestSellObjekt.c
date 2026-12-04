@@ -7,6 +7,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #pragma pack(1)
 // SIZE 0x24d
 struct good {
@@ -47,11 +49,11 @@ void __cdecl cm_RequestSellObjekt(char* e)
 
 	n = 0;
 	amt = 0;
-	if (*(int*) (e + 0x70) != -2) {
-		if (*(int*) (e + 0x70) != 0) {
+	if (((HE_ACTION_RECORD*) e)->f_70 != -2) {
+		if (((HE_ACTION_RECORD*) e)->f_70 != 0) {
 			return;
 		}
-		c = gm_StartFilteredEntitySearch(1, 4, *(unsigned short*) (e + 8));
+		c = gm_StartFilteredEntitySearch(1, 4, ((HE_ACTION_RECORD*) e)->house);
 		if (c != 0) {
 			for (; c != 0; c = gm_FindNextFilteredEntity()) {
 				if (n >= 16) {
@@ -70,22 +72,22 @@ void __cdecl cm_RequestSellObjekt(char* e)
 						r = gm_QueryEntities(*(int*) (sel + 0x5d), 2, 6, r, 0x116);
 					}
 					if (r != 0) {
-						for (q = gm_QueryEntities(*(int*) (r + 0x14), 1, 5); q != 0; q = gm_NextEntityQueryMatch()) {
+						for (q = gm_QueryEntities(((OBJECT_INSTANCE*) r)->children, 1, 5); q != 0; q = gm_NextEntityQueryMatch()) {
 							v = gm_GetMsgField(r, q);
 							v = (v * 0.25f);
 							if (v < 1) {
 								v = 1;
 							}
-							sprintf(dbg, "cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)", -1, *(int*) (r + 2),
-							    *(unsigned short*) q, v, gm_ActiveTownIndex, 0);
-							cm_SendSellObjekt(-1, *(int*) (r + 2), *(unsigned short*) q, v, gm_ActiveTownIndex, 0);
-							amt = (gm_GetSeasonPrice(*(unsigned short*) q, gm_ActiveTownIndex) * v + amt);
+							sprintf(dbg, "cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)", -1, ((OBJECT_INSTANCE*) r)->entity_id.s32,
+							    ((OBJECT_INSTANCE*) q)->type.u16, v, gm_ActiveTownIndex, 0);
+							cm_SendSellObjekt(-1, ((OBJECT_INSTANCE*) r)->entity_id.s32, ((OBJECT_INSTANCE*) q)->type.u16, v, gm_ActiveTownIndex, 0);
+							amt = (gm_GetSeasonPrice(((OBJECT_INSTANCE*) q)->type.u16, gm_ActiveTownIndex) * v + amt);
 						}
 					}
 				}
-				if (((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (e + 8)].entity_state == 6 && amt != 0) {
+				if (((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_state == 6 && amt != 0) {
 					io_FormatTextBuffer(msg, 0x10b7, sel, amt);
-					he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (e + 8)].entity_id, ((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (e + 8)].entity_id,
+					he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id, ((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house].entity_id,
 					    msg, 0, 0x5ec, *(int*) (sel + 1), -1, 0, 0);
 				}
 			}

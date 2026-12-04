@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Slots {
 	int v[0x2d];
 	char* obj;
@@ -86,20 +87,20 @@ void __cdecl he_BuyTransportCargoAtStop(OBJECT_INSTANCE* e, char who)
 			n = gm_GetMsgField(src, o);
 		}
 		m = gm_eval_SlotVoll(b.obj, p[0], n);
-		if (q->slot_index.s16 != *(short*) par) {
+		if (q->slot_index.s16 != ((ENTITY_SLOT*) par)->entity_index.s16) {
 			if (t->category == 10) {
-				val = (gm_GetSeasonPrice(*(unsigned short*) o, gm_ActiveTownIndex) * 1.1f);
+				val = (gm_GetSeasonPrice(((OBJECT_INSTANCE*) o)->type.u16, gm_ActiveTownIndex) * 1.1f);
 			} else if (t->category == 0x1c) {
-				val = (gm_GetSeasonPrice(*(unsigned short*) o, q->f_65.c) * 1.1f);
+				val = (gm_GetSeasonPrice(((OBJECT_INSTANCE*) o)->type.u16, q->f_65.c) * 1.1f);
 			} else {
-				val = (gm_GetSeasonPrice(*(unsigned short*) o, gm_ActiveTownIndex) * q->f_49.f32);
+				val = (gm_GetSeasonPrice(((OBJECT_INSTANCE*) o)->type.u16, gm_ActiveTownIndex) * q->f_49.f32);
 			}
 		}
 		if (m > 0) {
 			if (gm_GetSeasonTreasury(par, who) < m * val) {
 				txt_GetCitySelectInfo(gm_TownTable + who * 756, name);
 				io_FormatTextBuffer(text, 0x42f0, name, 0xc14, name, who);
-				he_PostEntityMessage(*(int*) (par + 4), -1, text, 0, 0x5ef, "");
+				he_PostEntityMessage(((ENTITY_SLOT*) par)->entity_id.s32, -1, text, 0, 0x5ef, "");
 			}
 			cm_SendSellObjekt(*(int*) (b.obj + 2), *(int*) (src + 2), p[0], m, who, val);
 		}

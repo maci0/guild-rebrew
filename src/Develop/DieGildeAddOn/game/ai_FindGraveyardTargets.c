@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Blk24 {
 	unsigned char kind;
 	char pad1[3];
@@ -40,7 +41,7 @@ int __cdecl ai_FindGraveyardTargets(char* e, BUILDING_RECORD* q, Blk24* b1, Blk2
 	t = 0;
 	b1->d = 0;
 	b1->c = q->entity_id.s32;
-	if (*(int*) (e + 0x194) < 4)
+	if (((ENTITY_SLOT*) e)->f_194.s32 < 4)
 		return 0;
 	if (gm_QueryEntities(q->f_5d.s32, 2, 0, 0x1fc, 6) == 0)
 		return 0;

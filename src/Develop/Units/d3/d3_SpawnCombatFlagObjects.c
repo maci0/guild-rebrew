@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "Develop/Units/d3/d3_object_view_tl.h"
 extern char* d3_CombatFlagObjects[];
 
 void __cdecl d3_ApplyObjectAnimation(char* obj, char* name, int k);
@@ -42,7 +43,7 @@ char __cdecl d3_SpawnCombatFlagObjects(char* dummy)
 		d3_TransformPoint(dummy, (float*) (dummy + 0x4c), pos);
 		obj = d3_CreateSceneModelObject(0, pos, dir, "ub_CONQUER");
 		d3_CombatFlagObjects[g_772f08] = obj;
-		SelectTextureSet(obj, *(void**) (obj + 0x1cc), 1, 1);
+		SelectTextureSet(obj, ((D3_OBJECT_VIEW_TL*) obj)->kontext.vp, 1, 1);
 		sprintf(d3_CombatFlagObjects[g_772f08], "sp_CONQUER_%i", g_772f08);
 		*(int*) (d3_CombatFlagObjects[g_772f08] + 0x204) = 0;
 		*(int*) (d3_CombatFlagObjects[g_772f08] + 0x220) = 4;

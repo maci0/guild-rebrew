@@ -1,4 +1,6 @@
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #pragma intrinsic(memset)
 
 // SIZE 0x21c
@@ -64,7 +66,7 @@ void __cdecl d2_ShowAnschwaerzenDialog(int selected_obj)
 	if (judge == 0) {
 		return;
 	}
-	crime_count = CountMatchingStraftatEntries(*(int*) (accused + 2), gm_LocalPlayerSlot);
+	crime_count = CountMatchingStraftatEntries(((ENTITY_SLOT*) accused)->entity_id.s32, gm_LocalPlayerSlot);
 	if (crime_count <= 0) {
 		io_FormatTextBuffer(text, 0x1756, *accused);
 		d2_ShowModalMessageBox(text, 0);
@@ -91,12 +93,12 @@ void __cdecl d2_ShowAnschwaerzenDialog(int selected_obj)
 			if (d2_CurrentElementId == confirm_btn) {
 				char ev[0xf8];
 
-				judge_id = *(int*) (judge + 2);
-				*(int*) (ev + 8) = judge_id;
-				*(int*) (ev + 0xc) = judge_id;
+				judge_id = ((ENTITY_SLOT*) judge)->entity_id.s32;
+				((HE_MESSAGE_HEADER*) ev)->f_8.s32 = judge_id;
+				((HE_MESSAGE_HEADER*) ev)->f_c.s32 = judge_id;
 				*(int*) (ev + 0x5c) = ((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 				*(int*) (ev + 0x60) = judge_id;
-				*(int*) (ev + 0x58) = *(int*) (accused + 2);
+				*(int*) (ev + 0x58) = ((ENTITY_SLOT*) accused)->entity_id.s32;
 				ev[4] = 0x2f;
 				ev[0x36] = 9;
 				cm_SendCopyEntityData(ev);

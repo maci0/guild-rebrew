@@ -9,6 +9,7 @@
  * into the render-to-surface target that matches the texture size. */
 
 #include "Develop/Units/d3/d3_floor_tl.h"
+#include "Develop/Units/d3/d3_object_view_tl.h"
 extern unsigned char g_1040600;
 extern float* d3_InteriorSupermap;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -80,9 +81,9 @@ void __cdecl d3_RenderProjectedShadow(char* object, char* subObj, char* renderOb
     } else {
         v = ((float* (__cdecl*) (char*, char*, char*))
             *(void**) (*(char**) (subObj + 0x318) + 0x1f0))(
-            object, subObj, *(char**) (object + 0x1ec) + 8);
+            object, subObj, ((D3_OBJECT_VIEW_TL*) object)->zeichendaten.p + 8);
         for (i = 8; i != 0; i--) {
-            if (*(unsigned char*) (node + 0x215) & 4) {
+            if (((D3_OBJECT_VIEW_TL*) node)->zusatz_flag.u8 & 4) {
                 k = -((v[1] - height) / va[1]);
                 v[0] = k * va[0] + v[0];
                 v[1] = k * va[1] + v[1];
@@ -197,7 +198,7 @@ void __cdecl d3_RenderProjectedShadow(char* object, char* subObj, char* renderOb
     normal[1] = 1.0f;
     normal[2] = 0.0f;
     fcn_005edf4a(plane, point, normal);
-    if (*(unsigned char*) (node + 0x215) & 4) {
+    if (((D3_OBJECT_VIEW_TL*) node)->zusatz_flag.u8 & 4) {
         light[0] = -va[0];
         light[1] = -va[1];
         light[2] = -va[2];
@@ -209,7 +210,7 @@ void __cdecl d3_RenderProjectedShadow(char* object, char* subObj, char* renderOb
         light[2] = vb[2];
     }
     fcn_005ed44c(m, light, plane);
-    fcn_005eb970(m, (float*) (*(char**) (object + 0x1ec) + 8), m);
+    fcn_005eb970(m, (float*) (((D3_OBJECT_VIEW_TL*) object)->zeichendaten.p + 8), m);
     fcn_005ec410(t, 0.0f, -height - 1.0f, 0.0f);
     fcn_005eb970(m, m, t);
     fcn_005ec4b3(t, -1.5707964f);

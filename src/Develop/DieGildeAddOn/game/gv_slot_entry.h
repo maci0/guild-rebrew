@@ -17,12 +17,7 @@ typedef struct GV_SLOT_ENTRY {
     } f_a;
     unsigned char f_c; /* +0x00c */
     unsigned char pad_d[0x3]; /* +0x00d */
-    union { /* +0x010 */
-        int *ip;
-        char *p;
-        int s32;
-        void *vp;
-    } f_10;
+    char *f_10; /* +0x010 */
 } GV_SLOT_ENTRY;
 #pragma pack(pop)
 

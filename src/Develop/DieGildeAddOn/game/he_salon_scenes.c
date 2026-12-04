@@ -2,6 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 void __cdecl msx_StartMusicIfAllowed(char*);
 int __cdecl gm_ResolveEntityById(void** dynamic, void** existing, void** static_ptr, int entity_id);
 void __cdecl cut_SwitchEntityScene(void*, int);
@@ -83,8 +84,8 @@ void __cdecl cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 	if (cut_SkipMode) {
 		return;
 	}
-	if ((d2_VisitedBuilding == entity && *(unsigned short*) (entity + 0x29) == sceneId) ||
-	    (d2_InteriorBuilding == entity && *(unsigned short*) (entity + 0x29) == sceneId)) {
+	if ((d2_VisitedBuilding == entity && ((BUILDING_RECORD*) entity)->f_29 == sceneId) ||
+	    (d2_InteriorBuilding == entity && ((BUILDING_RECORD*) entity)->f_29 == sceneId)) {
 		if (*((unsigned char*) cut_ActiveCutscene + 0x26) & 0x20) {
 			d2_ClearSurface(d2_ScreenSurface);
 		}
@@ -95,7 +96,7 @@ void __cdecl cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 		}
 	}
 	else {
-		if (gm_QueryEntities(*(int*) (entity + 0x5d), 1, 0, sceneId)) {
+		if (gm_QueryEntities(((BUILDING_RECORD*) entity)->f_5d.s32, 1, 0, sceneId)) {
 			if (!gm_CheckEntityType(entity)) {
 				if (init_SceneContextIndices[sceneId] != -2) {
 					if (init_SceneContextIndices[sceneId] == -1 ||

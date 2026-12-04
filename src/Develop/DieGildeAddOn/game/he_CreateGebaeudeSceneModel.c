@@ -2,6 +2,7 @@
 #include <string.h>
 
 // SIZE 0x50
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct modelent {
 	int k[4];
 	char name[0x40];
@@ -70,7 +71,7 @@ char* __cdecl he_CreateGebaeudeSceneModel(float* rot, struct vec3* pos, unsigned
 	h[0x215] &= 0xfe;
 	h[0x214] |= 0x80;
 #endif
-	sprintf(h, "he_%i", *(int*) (u + 4));
+	sprintf(h, "he_%i", ((HE_ACTION_RECORD*) u)->serial);
 	h = d3_LoadObjectFile(model, 0, 0);
 	if (h == 0) {
 		d3_SelectSceneContext(saved, 1);
@@ -89,7 +90,7 @@ char* __cdecl he_CreateGebaeudeSceneModel(float* rot, struct vec3* pos, unsigned
 #if defined(REBREW_GOLD)
 	d3_UpdateObjectHierarchyLighting(h);
 #endif
-	*(int*) (u + 0xbc) = *(int*) (u + 0xc8) = -1;
+	((HE_ACTION_RECORD*) u)->f_bc = ((HE_ACTION_RECORD*) u)->f_c8.s32 = -1;
 	d3_UpdateBuildStageMeshes(u);
 	d3_BindEntitySceneObject(h, kind, 2);
 	d3_SelectSceneContext(saved, 1);

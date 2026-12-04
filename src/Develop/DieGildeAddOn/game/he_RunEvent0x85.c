@@ -9,6 +9,7 @@
 
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 
@@ -36,21 +37,21 @@ void __cdecl he_RunEvent0x85(char* u)
 
 	n = 0;
 	if (g_7747f0 == 0) {
-		*(int*) (u + 0x70) = -1;
+		((HE_ACTION_RECORD*) u)->f_70 = -1;
 	}
-	switch (*(int*) (u + 0x70)) {
+	switch (((HE_ACTION_RECORD*) u)->f_70) {
 	case 0:
 		if (gm_InWorldHud != 0) {
-			((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (u + 8)].entity_type = 5;
-			(*(int*) (u + 0x70))++;
+			((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_type = 5;
+			(((HE_ACTION_RECORD*) u)->f_70)++;
 		}
 		break;
 	case 1:
 		if (gm_GameTimeHour >= 0x16) {
-			(*(int*) (u + 0x70))++;
+			(((HE_ACTION_RECORD*) u)->f_70)++;
 			break;
 		}
-		for (e = gm_StartFilteredEntitySearch(1, 4, *(unsigned short*) (u + 8)); e != 0 && n < 0x40; e = gm_FindNextFilteredEntity()) {
+		for (e = gm_StartFilteredEntitySearch(1, 4, ((HE_ACTION_RECORD*) u)->house); e != 0 && n < 0x40; e = gm_FindNextFilteredEntity()) {
 			list[n++] = e;
 		}
 		list[n++] = gm_MarketEntity;
@@ -63,11 +64,11 @@ void __cdecl he_RunEvent0x85(char* u)
 			}
 		}
 		*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
-		*(short*) (u + 0x56) += gm_RandomMod(2);
-		*(int*) (u + 0x58) = gm_RandomMod(0x3c);
+		((HE_ACTION_RECORD*) u)->f_56.s16 += gm_RandomMod(2);
+		((HE_ACTION_RECORD*) u)->f_58 = gm_RandomMod(0x3c);
 		break;
 	case 2:
-		((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (u + 8)].entity_type = 6;
+		((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_type = 6;
 	case -2:
 	case -1:
 		he_FreeAction(u);

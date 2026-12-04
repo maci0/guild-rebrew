@@ -58,7 +58,7 @@ int __cdecl ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 				r--;
 			}
 			owner = gm_GetGuildHall(1);
-			p = gm_QueryEntities(*(int*) ((char*) owner + 0x5d), 2, 6, 0, 0x115);
+			p = gm_QueryEntities(((BUILDING_RECORD*) owner)->f_5d.s32, 2, 6, 0, 0x115);
 			cur = gm_SumQueryEntryValues(p->children, gm_ActiveTownIndex);
 			if (cur < amt_CalcTotalOfficeSalaries() * 3) {
 				r = r + 1 + (gm_RandomMod(3) & 0xffff);

@@ -6,7 +6,8 @@
 /* SIZE 0xc98 */
 typedef struct EVT_SCRIPT_RECORD {
     int f_0; /* +0x000 */
-    unsigned char pad_4[0xfc]; /* +0x004 */
+    int f_4; /* +0x004 */
+    unsigned char pad_8[0xf8]; /* +0x008 */
     int f_100; /* +0x100 */
     int f_104; /* +0x104 */
     unsigned char pad_108[0x8]; /* +0x108 */

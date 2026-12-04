@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern char g_675908[];
 extern char g_6753fc[];
 
@@ -36,7 +37,7 @@ char* __cdecl init_SpawnBuildingCharacter(int id, int type, int sub, int x, int 
 		return 0;
 	}
 	if (sub != -1) {
-		q = gm_QueryEntities(*(int*) (b + 0x5d), 1, 1, sub);
+		q = gm_QueryEntities(((BUILDING_RECORD*) b)->f_5d.s32, 1, 1, sub);
 		if (q == 0) {
 			return 0;
 		}
@@ -60,7 +61,7 @@ char* __cdecl init_SpawnBuildingCharacter(int id, int type, int sub, int x, int 
 			ch_SpawnEntityCharacter((char *) o, h, x, y, 0, g_675908);
 		}
 	} else {
-		ch_SpawnEntityCharacter((char *) o, h, 0, 0, *(int*) (b + 0x61), str_dummy_TUER);
+		ch_SpawnEntityCharacter((char *) o, h, 0, 0, ((BUILDING_RECORD*) b)->f_61.s32, str_dummy_TUER);
 	}
 	if (o->f_184.p != 0) {
 		ch_PreloadCharacterMotions(o->f_184.p, 1, g_6753fc);

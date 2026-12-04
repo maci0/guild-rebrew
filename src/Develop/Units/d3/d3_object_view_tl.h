@@ -139,6 +139,7 @@ typedef struct D3_OBJECT_VIEW_TL {
         void *vp;
     } f_1e8;
     union { /* +0x1ec */
+        float f32;
         int *ip;
         char *p;
         int s32;

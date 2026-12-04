@@ -2,6 +2,7 @@
 #include "Develop/Units/d2.v1/rgb.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/m_alloc/shp_shape_header.h"
 extern char str_shp_t_GrabBit24NoRS_ShapeHeader[32];
 extern char str_shp_t_ShapeHeader[18];
 
@@ -64,14 +65,14 @@ unsigned int* __cdecl shp_GrabBit24NoRS(int x, int y, int width,
 		ymax = 0;
 		ymin = 0;
 	}
-	*(unsigned short*) ((char*) v6 + 4) = xmin;
-	*(unsigned short*) ((char*) v6 + 6) = (xmax + 1);
-	*(unsigned short*) ((char*) v6 + 8) = ymin;
-	*(unsigned short*) ((char*) v6 + 0xa) = (ymax + 1);
-	*(unsigned short*) ((char*) v6 + 0xe) = xmin;
-	*(unsigned short*) ((char*) v6 + 0x10) = ymin;
-	*(unsigned short*) ((char*) v6 + 0x12) = (xmax + 1);
-	*(unsigned short*) ((char*) v6 + 0x14) = (ymax + 1);
+	((SHP_SHAPE_HEADER*) v6)->f_4.u16 = xmin;
+	((SHP_SHAPE_HEADER*) v6)->f_6.u16 = (xmax + 1);
+	((SHP_SHAPE_HEADER*) v6)->f_8.u16 = ymin;
+	((SHP_SHAPE_HEADER*) v6)->f_a.u16 = (ymax + 1);
+	((SHP_SHAPE_HEADER*) v6)->f_e.u16 = xmin;
+	((SHP_SHAPE_HEADER*) v6)->f_10.u16 = ymin;
+	((SHP_SHAPE_HEADER*) v6)->f_12.u16 = (xmax + 1);
+	((SHP_SHAPE_HEADER*) v6)->f_14.u16 = (ymax + 1);
 	if (d2_CompareRgb((char*) &shp_KeyColorRedMask, black)) {
 		for (row = 0; row < height; row++) {
 			for (col = 0; col < width; col++) {
@@ -89,21 +90,21 @@ unsigned int* __cdecl shp_GrabBit24NoRS(int x, int y, int width,
 			}
 		}
 	}
-	*(unsigned short*) ((char*) v6 + 0x16) = xmin;
-	*(unsigned short*) ((char*) v6 + 0x18) = ymin;
-	*(unsigned short*) ((char*) v6 + 0x1a) = xmax;
-	*(unsigned short*) ((char*) v6 + 0x1c) = ymax;
+	((SHP_SHAPE_HEADER*) v6)->f_16.u16 = xmin;
+	((SHP_SHAPE_HEADER*) v6)->f_18.u16 = ymin;
+	((SHP_SHAPE_HEADER*) v6)->f_1a.u16 = xmax;
+	((SHP_SHAPE_HEADER*) v6)->f_1c.u16 = ymax;
 	*v6 = 0x32;
 	v8 = (unsigned int*) ((char*) v6 + 0x32);
-	for (row = 0; row < (int) *(unsigned short*) ((char*) v6 + 0xa); row++) {
-		memcpy(v8, &pixels[((y + row) * SHP_PITCH(stride) + x) * 3], *(unsigned short*) ((char*) v6 + 6) * 3);
-		v8 = (unsigned int*) ((char*) v8 + *(unsigned short*) ((char*) v6 + 6) * 3);
-		*(unsigned int*) ((char*) v6 + 0x2e) += *(unsigned short*) ((char*) v6 + 6);
-		*v6 += *(unsigned short*) ((char*) v6 + 6) * 3;
+	for (row = 0; row < (int) ((SHP_SHAPE_HEADER*) v6)->f_a.u16; row++) {
+		memcpy(v8, &pixels[((y + row) * SHP_PITCH(stride) + x) * 3], ((SHP_SHAPE_HEADER*) v6)->f_6.u16 * 3);
+		v8 = (unsigned int*) ((char*) v8 + ((SHP_SHAPE_HEADER*) v6)->f_6.u16 * 3);
+		((SHP_SHAPE_HEADER*) v6)->f_2e.u32 += ((SHP_SHAPE_HEADER*) v6)->f_6.u16;
+		*v6 += ((SHP_SHAPE_HEADER*) v6)->f_6.u16 * 3;
 	}
-	*(unsigned int*) ((char*) v6 + 0x2a) = 0;
+	((SHP_SHAPE_HEADER*) v6)->f_2a.u32 = 0;
 	*((char*) v6 + 0xd) = a5;
-	*(unsigned int*) ((char*) v6 + 0x26) = 0xffffffff;
+	((SHP_SHAPE_HEADER*) v6)->f_26.u32 = 0xffffffff;
 	v8 = m_alloc(*v6, str_shp_t_ShapeHeader);
 	memcpy(v8, v6, *v6);
 	m_FreeTracked(v6);

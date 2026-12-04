@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma intrinsic(memset)
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* Entity action dialog for one entity record. Opens the panel, rebuilds its
@@ -181,7 +182,7 @@ void __cdecl d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 		if (ent->slot_index.u16 == gm_LocalPlayerSlot) {
 			h = he_StartHandlungSearch(1, 0, 0x4f);
 			while (h != 0
-			    && *(int*) (h + 0xac) != ent->entity_id.s32)
+			    && ((HE_ACTION_RECORD*) h)->f_ac.s32 != ent->entity_id.s32)
 				h = he_fn_Handlung();
 			if (h != v.hover) {
 				changed = 1;

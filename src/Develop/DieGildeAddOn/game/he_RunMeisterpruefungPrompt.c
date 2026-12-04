@@ -4,6 +4,7 @@
 
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
 extern unsigned char gm_ActiveTownIndex;
@@ -25,39 +26,39 @@ void __cdecl he_RunMeisterpruefungPrompt(char* u)
 {
 	int v;
 
-	if (*(int*) (u + 0x70) != -1 && *(int*) (u + 0x70) != -2) {
+	if (((HE_ACTION_RECORD*) u)->f_70 != -1 && ((HE_ACTION_RECORD*) u)->f_70 != -2) {
 		if (gm_CompareGameTime(&gm_GameTime, u + 0x44) == -1) {
 			return;
 		}
-		switch (*(int*) (u + 0x70)) {
+		switch (((HE_ACTION_RECORD*) u)->f_70) {
 		case 0:
-			v = (gm_CalcPersonWealth(*(unsigned short*) (u + 8)) * g_6652c8);
+			v = (gm_CalcPersonWealth(((HE_ACTION_RECORD*) u)->house) * g_6652c8);
 			if (*(char**) (u + 0x74) == 0) {
 				d2_CreateActionPopupSlot(u, 0, 0, g_6a5a10, 0x5ec);
 			}
 			d2_SetForm(*(int*) (*(char**) (u + 0x74) + 8), 0);
 			io_AppendText((char*) ((int) str_dollar_C));
-			io_AppendText((char*) (0x10b1), *(unsigned short*) (u + 8), v);
-			*(int*) (u + 0x70) = 1;
+			io_AppendText((char*) (0x10b1), ((HE_ACTION_RECORD*) u)->house, v);
+			((HE_ACTION_RECORD*) u)->f_70 = 1;
 			break;
 		case 1:
 			if (*(char**) (u + 0x74) == 0) {
-				*(int*) (u + 0x70) = 0;
+				((HE_ACTION_RECORD*) u)->f_70 = 0;
 				return;
 			}
 			if (g_100f884 != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
 				return;
 			}
 			if (d2_DialogButtonAction == 2) {
-				cm_RequestMoveCredits(*(int*) (gm_CityEntity + 4), ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (u + 8)].entity_id, gm_ActiveTownIndex,
-				    (gm_CalcPersonWealth(*(unsigned short*) (u + 8)) * g_6652c8));
-				gm_AdjustOfficeHoldersFavor(*(unsigned short*) (u + 8), 8);
+				cm_RequestMoveCredits(*(int*) (gm_CityEntity + 4), ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id, gm_ActiveTownIndex,
+				    (gm_CalcPersonWealth(((HE_ACTION_RECORD*) u)->house) * g_6652c8));
+				gm_AdjustOfficeHoldersFavor(((HE_ACTION_RECORD*) u)->house, 8);
 				d2_CloseActionPopup(u);
 				he_FreeAction(u);
 				return;
 			}
 			if (d2_DialogButtonAction == 1) {
-				gm_AdjustOfficeHoldersFavor(*(unsigned short*) (u + 8), -6);
+				gm_AdjustOfficeHoldersFavor(((HE_ACTION_RECORD*) u)->house, -6);
 				d2_CloseActionPopup(u);
 				he_FreeAction(u);
 			}

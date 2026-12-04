@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(1)
 // SIZE 0x24d
 struct good {
@@ -26,7 +27,7 @@ void __cdecl he_StartAction0x1e(char* e)
 
 	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 	*(pos14_7f4c00*) (e + 0x44) = gm_GameTime;
-	t = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
+	t = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 	if (t == 0) {
 		he_FreeAction(e);
 		return;
@@ -41,7 +42,7 @@ void __cdecl he_StartAction0x1e(char* e)
 	} else {
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 0x1e, 0);
 	}
-	*(int*) (e + 0x10) = t->entity_id.s32;
+	((HE_ACTION_RECORD*) e)->f_10 = t->entity_id.s32;
 	if ((t->f_5a.u16 & 0x40) != 0) {
 		he_FreeAction(e);
 		return;

@@ -2,6 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/ch_character_record.h"
 extern char* evt_CurrentScript;
 extern float d3_UnitAxisVectors[3];
 
@@ -33,15 +34,15 @@ char* __cdecl CreateCharacterAtDummy(char** file, char** dummy, char** name)
 	ch = ch_CreateAtPosition(*file, pos);
 	if (ch != 0) {
 		strcpy(ch + 8, *name);
-		strcpy(*(char**) (ch + 0x34), *name);
+		strcpy(((CH_CHARACTER_RECORD*) ch)->f_34.p, *name);
 		rot[0] = 0.0f;
 		rot[1] = 0.0f;
 		rot[2] = 0.0f;
 		d3_TransformDirection(*dummy, d3_UnitAxisVectors, dir);
 		rot[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, dir);
-		d3_SetObjectRotation(*(void**) (ch + 0x34), rot);
-		d3_SetNodePosition(*(void**) (ch + 0x34), pos);
-		*(int*) (ch + 0x30) = *(int*) (evt_CurrentScript + 0x104);
+		d3_SetObjectRotation(((CH_CHARACTER_RECORD*) ch)->f_34.vp, rot);
+		d3_SetNodePosition(((CH_CHARACTER_RECORD*) ch)->f_34.vp, pos);
+		((CH_CHARACTER_RECORD*) ch)->f_30 = *(int*) (evt_CurrentScript + 0x104);
 	} else {
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "CreateCharacterAtDummy(): Could not load character");
 	}

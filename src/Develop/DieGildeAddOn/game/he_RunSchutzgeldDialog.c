@@ -43,16 +43,16 @@ void __cdecl he_RunSchutzgeldDialog(int dlg, int a1, int a2)
 	int n;
 
 	msg = 0;
-	actor = he_StartHandlungSearch(1, 1, *(int*) (dlg + 0xac));
+	actor = he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) dlg)->f_ac.s32);
 	if (actor != 0)
 		msg = gm_StartFilteredEntitySearch(1, 1, actor->f_b0);
-	if (*(int*) (dlg + 0x70) == -2 || *(int*) (dlg + 0x70) == -1
+	if (((HE_ACTION_RECORD*) dlg)->f_70 == -2 || ((HE_ACTION_RECORD*) dlg)->f_70 == -1
 	    || actor == 0 || msg == 0) {
 		if (*(int*) (dlg + 0x74) != 0)
 			d2_CloseActionPopup(dlg);
 		he_FreeAction(dlg);
 	}
-	switch (*(int*) (dlg + 0x70)) {
+	switch (((HE_ACTION_RECORD*) dlg)->f_70) {
 	case 0:
 		goto open;
 	case 1:
@@ -79,7 +79,7 @@ void __cdecl he_RunSchutzgeldDialog(int dlg, int a1, int a2)
 			t.b1c0 = 0;
 		}
 		if (d2_DialogButtonAction == 2) {
-			*(int*) (dlg + 0x70) = 3;
+			((HE_ACTION_RECORD*) dlg)->f_70 = 3;
 			*(Pos14*) (((int) actor) + 0x52) = t;
 			actor->f_b8 = 1;
 			cm_SendSetHE(3, (int) actor);
@@ -95,7 +95,7 @@ void __cdecl he_RunSchutzgeldDialog(int dlg, int a1, int a2)
 				    + actor->f_b4.s32;
 			}
 		} else if (d2_DialogButtonAction == 1) {
-			*(int*) (dlg + 0x70) = 3;
+			((HE_ACTION_RECORD*) dlg)->f_70 = 3;
 			*(Pos14*) (((int) actor) + 0x52) = t;
 			actor->f_b8 = 0;
 			cm_SendSetHE(3, (int) actor);
@@ -127,5 +127,5 @@ open:
 	*(Pos14*) (dlg + 0x52) = *(Pos14*) &gm_GameTime;
 	gm_AddTime((int*) (dlg + 0x52), 3, 0, 0);
 	d3snd_QueueSound(-7, 0, "_NACHRICHTEN_HS_34", 0, 0);
-	*(int*) (dlg + 0x70) = *(int*) (dlg + 0x70) + 1;
+	((HE_ACTION_RECORD*) dlg)->f_70 = ((HE_ACTION_RECORD*) dlg)->f_70 + 1;
 }

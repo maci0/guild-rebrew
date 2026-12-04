@@ -3,6 +3,7 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern short gm_GameTimeTailWord;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_NACHRICHTEN_HS_11[19];
@@ -35,45 +36,45 @@ void __cdecl he_RunAction0x2c(char* action)
 	int i;
 	int waitId;
 
-	if (*(int*) (action + 0x70) == -1 || *(int*) (action + 0x70) == -2) {
+	if (((HE_ACTION_RECORD*) action)->f_70 == -1 || ((HE_ACTION_RECORD*) action)->f_70 == -2) {
 		he_FreeAction(action);
 		return;
 	}
-	if (*(unsigned char*) (action + 0x78) & 4)
+	if (((HE_ACTION_RECORD*) action)->flags.u8 & 4)
 		return;
-	waitId = *(int*) (action + 0x84);
+	waitId = ((HE_ACTION_RECORD*) action)->f_84;
 	if (waitId != -1 && !cm_GetCommandStatus(waitId))
 		return;
-	*(int*) (action + 0x84) = -1;
-	switch (*(int*) (action + 0x70)) {
+	((HE_ACTION_RECORD*) action)->f_84 = -1;
+	switch (((HE_ACTION_RECORD*) action)->f_70) {
 	case 0:
-		kind = cm_GetCommandStatus(*(int*) (action + 0xd4));
+		kind = cm_GetCommandStatus(((HE_ACTION_RECORD*) action)->f_d4);
 		if (!kind)
 			return;
-		a = gm_LookupEntityRecordById(*(int*) (action + 0xb0));
-		b = gm_LookupEntityRecordById(*(int*) (action + 0xac));
-		c = gm_LookupEntityRecordById(*(int*) (action + 0xb4));
-		d = gm_LookupEntityRecordById(*(int*) (action + 0xb8));
-		f = gm_LookupEntityRecordById(*(int*) (action + 0xbc));
-		g = gm_LookupEntityRecordById(*(int*) (action + 0xc0));
+		a = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_b0);
+		b = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
+		c = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_b4.s32);
+		d = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_b8);
+		f = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_bc);
+		g = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_c0);
 		if (kind == 1) {
 			*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) (action + 0xc5);
 			if (a->entity_state.u8 == 6 || a->entity_state.u8 == 7) {
 				io_FormatTextBuffer(text, 0x1bc0, b->entity_index.u16, action + 0x52,
-							 *(unsigned short*) (action + 0x56), c->entity_index.u16,
+							 ((HE_ACTION_RECORD*) action)->f_56.u16, c->entity_index.u16,
 							 d->entity_index.u16, f->entity_index.u16);
 				he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, text, 0, 0x5f5,
 							 str_NACHRICHTEN_HS_16);
 			}
 			if (b->entity_state.u8 == 6 || a->entity_state.u8 == 7) {
 				io_FormatTextBuffer(text, 0x1bbf, a->entity_index.u16, action + 0x52,
-							 *(unsigned short*) (action + 0x56), c->entity_index.u16,
+							 ((HE_ACTION_RECORD*) action)->f_56.u16, c->entity_index.u16,
 							 d->entity_index.u16, f->entity_index.u16);
 				he_PostEntityMessage(b->entity_id.s32, b->entity_id.s32, text, 1, 0x5f5,
 							 str_NACHRICHTEN_HS_15);
 			}
 			io_FormatTextBuffer(text, 0x1bc1, b->entity_index.u16, a->entity_index.u16,
-						 action + 0x52, *(unsigned short*) (action + 0x56));
+						 action + 0x52, ((HE_ACTION_RECORD*) action)->f_56.u16);
 			if (d->entity_state.u8 == 6 || d->entity_state.u8 == 7)
 				he_PostEntityMessage(d->entity_id.s32, d->entity_id.s32, text, 0, 0x5f5,
 							 str_NACHRICHTEN_HS_11);
@@ -81,7 +82,7 @@ void __cdecl he_RunAction0x2c(char* action)
 				he_PostEntityMessage(f->entity_id.s32, f->entity_id.s32, text, 0, 0x5f5,
 							 str_NACHRICHTEN_HS_11);
 			io_FormatTextBuffer(text, 0x1bc2, b->entity_index.u16, a->entity_index.u16,
-						 action + 0x52, *(unsigned short*) (action + 0x56));
+						 action + 0x52, ((HE_ACTION_RECORD*) action)->f_56.u16);
 			if (c->entity_state.u8 == 6 || c->entity_state.u8 == 7)
 				he_PostEntityMessage(c->entity_id.s32, c->entity_id.s32, text, 0, 0x5f5,
 							 str_NACHRICHTEN_HS_12);
@@ -98,22 +99,22 @@ void __cdecl he_RunAction0x2c(char* action)
 			he_PostEntityMessage(b->entity_id.s32, b->entity_id.s32, text, 0, 0x5f5, 0);
 		}
 		*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
-		*(int*) (action + 0x58) = *(int*) (action + 0x58) + 2;
+		((HE_ACTION_RECORD*) action)->f_58 = ((HE_ACTION_RECORD*) action)->f_58 + 2;
 		cm_SendSetHE(-1, action);
 		return;
 	case 1:
-		waitId = *(int*) (action + 0xac);
+		waitId = ((HE_ACTION_RECORD*) action)->f_ac.s32;
 		msg = (unsigned char*) pkt;
 		memset(pkt, 0, sizeof pkt);
-		msg[0x74] = *(unsigned char*) (action + 0xc4);
-		*(int*) (msg + 0x7c) = *(int*) (action + 4);
-		*(int*) (msg + 0x38) = *(int*) (action + 0xb0);
-		*(int*) (msg + 0x44) = *(int*) (action + 0xbc);
-		*(int*) (msg + 0x48) = *(int*) (action + 0xc0);
-		*(int*) (msg + 0x3c) = *(int*) (action + 0xb4);
+		msg[0x74] = ((HE_ACTION_RECORD*) action)->f_c4.u8;
+		*(int*) (msg + 0x7c) = ((HE_ACTION_RECORD*) action)->serial;
+		*(int*) (msg + 0x38) = ((HE_ACTION_RECORD*) action)->f_b0;
+		*(int*) (msg + 0x44) = ((HE_ACTION_RECORD*) action)->f_bc;
+		*(int*) (msg + 0x48) = ((HE_ACTION_RECORD*) action)->f_c0;
+		*(int*) (msg + 0x3c) = ((HE_ACTION_RECORD*) action)->f_b4.s32;
 		msg[0x30] =
-			((*(int*) (action + 0xc0) != -1) + 5);
-		*(int*) (msg + 0x40) = *(int*) (action + 0xb8);
+			((((HE_ACTION_RECORD*) action)->f_c0 != -1) + 5);
+		*(int*) (msg + 0x40) = ((HE_ACTION_RECORD*) action)->f_b8;
 		*(int*) (msg + 0x18) = gm_GameTime;
 		msg[8] = 2;
 		msg[0x26] = 0xa2;
@@ -127,7 +128,7 @@ void __cdecl he_RunAction0x2c(char* action)
 		gm_AddTime((pos14_7f4c00*) (msg + 0x18), 0, 0x2d, 0);
 		cm_EnqueueStagedPacket(pkt);
 		gm_AddTime((pos14_7f4c00*) (action + 0x52), 0, 2, 0);
-		*(int*) (action + 0x84) = cm_SendSetHE(-1, action);
+		((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
 		return;
 	}
 }

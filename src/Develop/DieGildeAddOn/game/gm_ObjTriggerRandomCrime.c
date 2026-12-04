@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Cand {
 	unsigned char id;
 	unsigned char kind;
@@ -70,25 +71,25 @@ int __cdecl gm_ObjTriggerRandomCrime(char* ent, int* arg)
 	}
 	if (n == 0) {
 		io_FormatTextBuffer(text, 0xffe);
-		he_PostEntityMessage(*(int*) (obj + 4), -1, text, 0, 0x5fa, 0);
+		he_PostEntityMessage(((ENTITY_SLOT*) obj)->entity_id.s32, -1, text, 0, 0x5fa, 0);
 		return 0;
 	}
 	r = rand() % n;
-	gm_TryRecordCrime(list[r], 1, *(int*) (obj + 4), *(int*) (ent + 4),
+	gm_TryRecordCrime(list[r], 1, ((ENTITY_SLOT*) obj)->entity_id.s32, *(int*) (ent + 4),
 	    *(char**) (ent + 0x170) ? *(int*) (*(char**) (ent + 0x170) + 1) : -1);
 	if (twice) {
 		r = rand() % n;
-		gm_TryRecordCrime(list[r], 1, *(int*) (obj + 4), *(int*) (ent + 4),
+		gm_TryRecordCrime(list[r], 1, ((ENTITY_SLOT*) obj)->entity_id.s32, *(int*) (ent + 4),
 		    *(char**) (ent + 0x170) ? *(int*) (*(char**) (ent + 0x170) + 1) : -1);
 	}
 	if (obj[2] == 6 || obj[2] == 7) {
 		io_FormatTextBuffer(text, 0xffe);
-		he_PostEntityMessage(*(int*) (obj + 4), -1, text, 0, 0x5fb, 0);
+		he_PostEntityMessage(((ENTITY_SLOT*) obj)->entity_id.s32, -1, text, 0, 0x5fb, 0);
 	}
 	if (ent[2] == 6) {
 		rec = gm_LookupSpecialObjectRecord(**(unsigned short**) arg, &tmp);
 		arg[4] = 1;
-		io_FormatTextBuffer(text, 0xfe8, *(unsigned short*) (rec + 0x18) + 1, *(unsigned short*) obj);
+		io_FormatTextBuffer(text, 0xfe8, *(unsigned short*) (rec + 0x18) + 1, ((ENTITY_SLOT*) obj)->entity_index.u16);
 		d2_ShowUseObjDialog(text);
 	}
 end:

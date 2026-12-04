@@ -1,3 +1,4 @@
+#include "Develop/Units/m_alloc/shp_shape_header.h"
 extern char str_fmt_i_pct[5];
 extern char str_fmt_i[3];
 /*
@@ -94,22 +95,22 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		if (flags & 1) {
 			rem = (double) fLen - (double) fillPx;
 			if (rem > 0.0 && (flags & 8) == 0) {
-				w = *(unsigned short*) (e1 + 6);
+				w = ((SHP_SHAPE_HEADER*) e1)->f_6.u16;
 				((BlitSubFn) 0x479470)(w, 0, w, ((double) (float) rem + 1.0 + 1.5), elem[0x26],
-					((int) *(unsigned short*) (e3 + 6) - w) / 2 + (int) ((short*) elem)[8],
-					(int) *(unsigned short*) (e0 + 10) + (int) ((short*) elem)[9], surface);
+					((int) ((SHP_SHAPE_HEADER*) e3)->f_6.u16 - w) / 2 + (int) ((short*) elem)[8],
+					(int) ((SHP_SHAPE_HEADER*) e0)->f_a.u16 + (int) ((short*) elem)[9], surface);
 			}
 			if ((flags & 0x10) && markPx > 0.0f) {
-				w = *(unsigned short*) (e1 + 6);
+				w = ((SHP_SHAPE_HEADER*) e1)->f_6.u16;
 				((BlitSubFn) 0x479470)(w * 2, (((double) fLen - (double) markPx) + 1.0 + 0.5),
 					w, ((double) markPx + 1.5), elem[0x26],
-					((int) *(unsigned short*) (e3 + 6) - w) / 2 + (int) ((short*) elem)[8],
-					((((double) ((int) ((short*) elem)[11] + (int) ((short*) elem)[9]) - (double) markPx) - (double) *(unsigned short*) (e0 + 10)) + 0.5), surface);
+					((int) ((SHP_SHAPE_HEADER*) e3)->f_6.u16 - w) / 2 + (int) ((short*) elem)[8],
+					((((double) ((int) ((short*) elem)[11] + (int) ((short*) elem)[9]) - (double) markPx) - (double) ((SHP_SHAPE_HEADER*) e0)->f_a.u16) + 0.5), surface);
 			}
 			if (fillPx > 0.0f) {
-				w = *(unsigned short*) (e1 + 6);
-				y = ((((double) ((int) ((short*) elem)[11] + (int) ((short*) elem)[9]) - (double) fillPx) - (double) *(unsigned short*) (e0 + 10)) + 0.5);
-				x = ((int) *(unsigned short*) (e3 + 6) - w) / 2 + (int) ((short*) elem)[8];
+				w = ((SHP_SHAPE_HEADER*) e1)->f_6.u16;
+				y = ((((double) ((int) ((short*) elem)[11] + (int) ((short*) elem)[9]) - (double) fillPx) - (double) ((SHP_SHAPE_HEADER*) e0)->f_a.u16) + 0.5);
+				x = ((int) ((SHP_SHAPE_HEADER*) e3)->f_6.u16 - w) / 2 + (int) ((short*) elem)[8];
 				h = ((double) fillPx + 1.5);
 				if (flags & 8) {
 					((BlitSubFn) 0x479470)(w, 0, w, h, elem[0x26], x, y, surface);
@@ -125,17 +126,17 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surfaceArg)
 						my = *(int*) 0xfa5f0c;
 					}
 					y = ((short*) elem)[9];
-					if (my >= y && my < y + (int) *(unsigned short*) (e6 + 10)) {
+					if (my >= y && my < y + (int) ((SHP_SHAPE_HEADER*) e6)->f_a.u16) {
 						hoverA = 1;
-					} else if (my >= y + (int) ((short*) elem)[11] - (int) *(unsigned short*) (e6 + 10) && my < y + (int) ((short*) elem)[11]) {
+					} else if (my >= y + (int) ((short*) elem)[11] - (int) ((SHP_SHAPE_HEADER*) e6)->f_a.u16 && my < y + (int) ((short*) elem)[11]) {
 						hoverB = 1;
 					}
 				}
 				((unsigned char*) elem)[0x2e0] = hoverA;
 				((unsigned char*) elem)[0x2e1] = hoverB;
-				x = ((int) *(unsigned short*) (e3 + 6) - (int) *(unsigned short*) (e0 + 6)) / 2 + (int) ((short*) elem)[8];
+				x = ((int) ((SHP_SHAPE_HEADER*) e3)->f_6.u16 - (int) ((SHP_SHAPE_HEADER*) e0)->f_6.u16) / 2 + (int) ((short*) elem)[8];
 				d2_DrawShapeFrame(x, ((short*) elem)[9], surface, bank, 0);
-				y = ((short*) elem)[9] + barLen + (int) *(unsigned short*) (e0 + 10);
+				y = ((short*) elem)[9] + barLen + (int) ((SHP_SHAPE_HEADER*) e0)->f_a.u16;
 				if (!d2_DrawShapeFrame(x, y, surface, bank, 5)) {
 					d2_DrawShapeFrame(x, y, surface, bank, 0);
 				}
@@ -148,7 +149,7 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			}
 			if ((flags & 0x48) == 0) {
 				d2_DrawShapeFrame(((short*) elem)[8],
-					(((double) ((int) ((short*) elem)[11] - (int) *(unsigned short*) (e0 + 10) + (int) ((short*) elem)[9]) - (double) fillPx) - (double) (*(unsigned short*) (e3 + 10) >> 1)),
+					(((double) ((int) ((short*) elem)[11] - (int) ((SHP_SHAPE_HEADER*) e0)->f_a.u16 + (int) ((short*) elem)[9]) - (double) fillPx) - (double) (((SHP_SHAPE_HEADER*) e3)->f_a.u16 >> 1)),
 					surface, bank, 3);
 			}
 			if (flags & 4) {
@@ -170,10 +171,10 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surfaceArg)
 	}
 	rem = (double) fLen - (double) fillPx;
 	if (rem > 0.0 && (flags & 8) == 0) {
-		h = *(unsigned short*) (e1 + 10);
+		h = ((SHP_SHAPE_HEADER*) e1)->f_a.u16;
 		((BlitSubFn) 0x479470)(fillPx, h, ((double) (float) rem + 1.0), h, elem[0x26],
-			((double) ((int) *(unsigned short*) (e0 + 6) + (int) ((short*) elem)[8]) + (double) fillPx),
-			((int) *(unsigned short*) (e3 + 10) - h) / 2 + (int) ((short*) elem)[9], surface);
+			((double) ((int) ((SHP_SHAPE_HEADER*) e0)->f_6.u16 + (int) ((short*) elem)[8]) + (double) fillPx),
+			((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - h) / 2 + (int) ((short*) elem)[9], surface);
 	}
 	if (flags & 0x400) {
 		d3_PackSurfaceRgb(0xff, 0x80, 0);
@@ -193,8 +194,8 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			for (y = 0; y < h; y++) {
 				for (x = 0; (double) x < (double) fillPx; x++) {
 					packed = d3_PackSurfaceRgb(cr, cg, cb);
-					d2_WritePixel16(((short*) elem)[8] + x + *(unsigned short*) (e0 + 6),
-						((short*) elem)[9] + y + ((int) *(unsigned short*) (e3 + 10) - (int) *(unsigned short*) (e1 + 10)) / 2,
+					d2_WritePixel16(((short*) elem)[8] + x + ((SHP_SHAPE_HEADER*) e0)->f_6.u16,
+						((short*) elem)[9] + y + ((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) e1)->f_a.u16) / 2,
 						packed, surface);
 				}
 			}
@@ -202,33 +203,33 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			for (y = 0; y < h; y++) {
 				for (x = 0; (double) x < (double) fillPx; x++) {
 					packed = d3_PackSurfaceRgb(cr, cg, cb);
-					fcn_00479b80(((short*) elem)[8] + x + *(unsigned short*) (e0 + 6),
-						((short*) elem)[9] + y + ((int) *(unsigned short*) (e3 + 10) - (int) *(unsigned short*) (e1 + 10)) / 2,
+					fcn_00479b80(((short*) elem)[8] + x + ((SHP_SHAPE_HEADER*) e0)->f_6.u16,
+						((short*) elem)[9] + y + ((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) e1)->f_a.u16) / 2,
 						packed, surface);
 				}
 			}
 		}
-		d2_SetClipRect(((short*) elem)[8], ((int*) surface)[10], (int) *(unsigned short*) (e0 + 6) + ((short*) elem)[8] + barLen, ((int*) surface)[0xc]);
-		tileW = *(unsigned short*) (e1 + 6);
+		d2_SetClipRect(((short*) elem)[8], ((int*) surface)[10], (int) ((SHP_SHAPE_HEADER*) e0)->f_6.u16 + ((short*) elem)[8] + barLen, ((int*) surface)[0xc]);
+		tileW = ((SHP_SHAPE_HEADER*) e1)->f_6.u16;
 		for (k = 0; (double) (barLen / tileW) + 0.5 >= (double) k; k++) {
-			d2_DrawShapeFrame(tileW * k + *(unsigned short*) (e0 + 6) + ((short*) elem)[8],
-				((int) *(unsigned short*) (e3 + 10) - (int) *(unsigned short*) (e1 + 10)) / 2 + ((short*) elem)[9],
+			d2_DrawShapeFrame(tileW * k + ((SHP_SHAPE_HEADER*) e0)->f_6.u16 + ((short*) elem)[8],
+				((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) e1)->f_a.u16) / 2 + ((short*) elem)[9],
 				surface, bank, 1);
-			tileW = *(unsigned short*) (e1 + 6);
+			tileW = ((SHP_SHAPE_HEADER*) e1)->f_6.u16;
 		}
 		d2_SetClipRect(((short*) elem)[15], ((short*) elem)[17], ((short*) elem)[16], ((short*) elem)[18]);
 	} else {
 		if ((flags & 0x10) && markPx > 0.0f) {
-			h = *(unsigned short*) (e1 + 10);
+			h = ((SHP_SHAPE_HEADER*) e1)->f_a.u16;
 			((BlitSubFn) 0x479470)(0, h * 2, markPx, h, elem[0x26],
-				*(unsigned short*) (e0 + 6) + ((short*) elem)[8],
-				((int) *(unsigned short*) (e3 + 10) - h) / 2 + ((short*) elem)[9], surface);
+				((SHP_SHAPE_HEADER*) e0)->f_6.u16 + ((short*) elem)[8],
+				((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - h) / 2 + ((short*) elem)[9], surface);
 		}
 		if (fillPx > 0.0f) {
-			h = *(unsigned short*) (e1 + 10);
+			h = ((SHP_SHAPE_HEADER*) e1)->f_a.u16;
 			((BlitSubFn) 0x479470)(0, (flags & 8) ? h : 0, fillPx, h, elem[0x26],
-				*(unsigned short*) (e0 + 6) + ((short*) elem)[8],
-				((int) *(unsigned short*) (e3 + 10) - h) / 2 + ((short*) elem)[9], surface);
+				((SHP_SHAPE_HEADER*) e0)->f_6.u16 + ((short*) elem)[8],
+				((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - h) / 2 + ((short*) elem)[9], surface);
 		}
 	}
 	if ((flags & 0x20) == 0) {
@@ -239,39 +240,39 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surfaceArg)
 				mx = *(int*) 0xfa5f08;
 			}
 			x = ((short*) elem)[8];
-			if (mx >= x && mx < x + (int) *(unsigned short*) (e6 + 6)) {
+			if (mx >= x && mx < x + (int) ((SHP_SHAPE_HEADER*) e6)->f_6.u16) {
 				hoverA = 1;
-			} else if (mx >= x + (int) ((short*) elem)[10] - (int) *(unsigned short*) (e6 + 6) && mx < x + (int) ((short*) elem)[10]) {
+			} else if (mx >= x + (int) ((short*) elem)[10] - (int) ((SHP_SHAPE_HEADER*) e6)->f_6.u16 && mx < x + (int) ((short*) elem)[10]) {
 				hoverB = 1;
 			}
 		}
 		((unsigned char*) elem)[0x2e0] = hoverA;
 		((unsigned char*) elem)[0x2e1] = hoverB;
-		y = ((int) *(unsigned short*) (e3 + 10) - (int) *(unsigned short*) (e0 + 10)) / 2 + ((short*) elem)[9];
+		y = ((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) e0)->f_a.u16) / 2 + ((short*) elem)[9];
 		d2_DrawShapeFrame(((short*) elem)[8], y, surface, bank, 0);
 		if (hoverA) {
 			d2_DrawShapeFrameHighlighted(((short*) elem)[8], y, surface, bank, 6);
 		}
-		x = ((short*) elem)[8] + barLen + *(unsigned short*) (e0 + 6);
+		x = ((short*) elem)[8] + barLen + ((SHP_SHAPE_HEADER*) e0)->f_6.u16;
 		if (!d2_DrawShapeFrame(x, y, surface, bank, 5)) {
 			d2_DrawShapeFrame(x, y, surface, bank, 0);
 		}
 		if (hoverB) {
-			d2_DrawShapeFrameHighlighted(((short*) elem)[10] - *(unsigned short*) (e6 + 6) + ((short*) elem)[8], y, surface, bank, 7);
+			d2_DrawShapeFrameHighlighted(((short*) elem)[10] - ((SHP_SHAPE_HEADER*) e6)->f_6.u16 + ((short*) elem)[8], y, surface, bank, 7);
 		}
 	}
 	if ((flags & 0x48) == 0) {
-		d2_DrawShapeFrame((((double) *(unsigned short*) (e0 + 6) + (double) ((short*) elem)[8] + (double) fillPx) - (double) (*(unsigned short*) (e3 + 6) >> 1) + 0.5),
+		d2_DrawShapeFrame((((double) ((SHP_SHAPE_HEADER*) e0)->f_6.u16 + (double) ((short*) elem)[8] + (double) fillPx) - (double) (((SHP_SHAPE_HEADER*) e3)->f_6.u16 >> 1) + 0.5),
 			((short*) elem)[9], surface, bank, 3);
 		fnt = ((short*) elem)[0x3a] ? ((short*) elem)[0x3a] : (*(int*) 0x5fe73c + 1);
 		d2_SetCurrentFont(fnt);
-		px = (((double) *(unsigned short*) (e0 + 6) + (double) ((short*) elem)[8] + (double) fillPx) - (double) (*(unsigned short*) (e3 + 6) >> 1));
+		px = (((double) ((SHP_SHAPE_HEADER*) e0)->f_6.u16 + (double) ((short*) elem)[8] + (double) fillPx) - (double) (((SHP_SHAPE_HEADER*) e3)->f_6.u16 >> 1));
 		if (((char*) elem)[0xdc] != 0) {
 			d2_DrawWrappedText(slotIndex, curVal, buf);
-			py = ((short*) elem)[9] + 1 + ((*(unsigned short*) (e3 + 10) >> 1) - *(int*) 0xf8f084 / 2);
-			d2_RenderWrappedText(px, py, *(unsigned short*) (e3 + 6), *(unsigned short*) (e3 + 10), surface, buf, 8);
+			py = ((short*) elem)[9] + 1 + ((((SHP_SHAPE_HEADER*) e3)->f_a.u16 >> 1) - *(int*) 0xf8f084 / 2);
+			d2_RenderWrappedText(px, py, ((SHP_SHAPE_HEADER*) e3)->f_6.u16, ((SHP_SHAPE_HEADER*) e3)->f_a.u16, surface, buf, 8);
 		} else {
-			py = ((*(unsigned short*) (e3 + 10) >> 1) - *(int*) 0xf8f084 / 2) + 2 + ((short*) elem)[9];
+			py = ((((SHP_SHAPE_HEADER*) e3)->f_a.u16 >> 1) - *(int*) 0xf8f084 / 2) + 2 + ((short*) elem)[9];
 			if (flags & 0x1000) {
 				val = elem[0xb9] * curVal;
 				fmt = str_fmt_i_pct;
@@ -283,7 +284,7 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surfaceArg)
 				fmt = str_fmt_i;
 			}
 			sprintf(buf, fmt, val);
-			d2_RenderWrappedText(px, py, *(unsigned short*) (e3 + 6), *(unsigned short*) (e3 + 10), surface, buf, 8);
+			d2_RenderWrappedText(px, py, ((SHP_SHAPE_HEADER*) e3)->f_6.u16, ((SHP_SHAPE_HEADER*) e3)->f_a.u16, surface, buf, 8);
 		}
 		d2_AddDirtyRect(px, py, *(int*) 0x6ed968, *(int*) 0x6ed96c);
 	}
@@ -305,7 +306,7 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			d2_AddDirtyRect(px, py, *(int*) 0x6ed968, *(int*) 0x6ed96c);
 		}
 		sprintf(numBuf, str_fmt_i, minVal);
-		n = (*(int*) 0xf8f084 - (int) *(unsigned short*) (e0 + 10)) / 2 - 1;
+		n = (*(int*) 0xf8f084 - (int) ((SHP_SHAPE_HEADER*) e0)->f_a.u16) / 2 - 1;
 		tw = d2_CalcTextWidth(numBuf, *(int*) 0x5fe718);
 		d2_DrawDefaultFontText(((short*) elem)[8] - tw - 4, ((short*) elem)[9] - n, surface, numBuf, 0);
 		d2_AddDirtyRect(((short*) elem)[8] - 0x16, ((short*) elem)[9] + n, *(int*) 0x6ed968, *(int*) 0x6ed96c);

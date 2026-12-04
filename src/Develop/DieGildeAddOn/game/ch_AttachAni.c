@@ -5,6 +5,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/vfs.h"
 
+#include "Develop/Units/d3/d3_building_anim_slot.h"
 extern int gv_00675318;
 int __cdecl d3_GetContextIndex(int object);
 
@@ -53,14 +54,14 @@ char* __cdecl ch_AttachAni(char* obj, char* name, unsigned char force)
             return 0;
         }
         if (d3_GetContextIndex(*(int*) (obj + 0x88)) == 0) {
-            *(int*) (anim + 0x3c) = -1;
+            ((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = -1;
         } else {
 #if defined(REBREW_GOLDDE)
             int frame = ch_AttachFrameValue;
 #else
             int frame = gv_00675318;
 #endif
-            *(int*) (anim + 0x3c) = frame;
+            ((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = frame;
         }
     }
     *(char**) (obj + 0x70) = anim;

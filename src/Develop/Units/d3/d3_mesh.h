@@ -20,57 +20,28 @@ typedef struct D3_MESH {
     float f_1dc; /* +0x1dc */
     int f_1e0; /* +0x1e0 */
     int f_1e4; /* +0x1e4 */
-    unsigned char pad_1e8[0x10]; /* +0x1e8 */
+    union { /* +0x1e8 */
+        int s32;
+        unsigned int u32;
+    } f_1e8;
+    unsigned char pad_1ec[0xc]; /* +0x1ec */
     int f_1f8; /* +0x1f8 */
     int f_1fc; /* +0x1fc */
-    union { /* +0x200 */
-        int s32;
-        void *vp;
-    } f_200;
+    void *f_200; /* +0x200 */
     unsigned char pad_204[0x60]; /* +0x204 */
-    union { /* +0x264 */
-        char *p;
-        int s32;
-    } f_264;
-    union { /* +0x268 */
-        char *p;
-        int s32;
-    } f_268;
+    char *f_264; /* +0x264 */
+    char *f_268; /* +0x268 */
     unsigned char pad_26c[0x10]; /* +0x26c */
-    union { /* +0x27c */
-        int s32;
-        void *vp;
-    } f_27c;
-    union { /* +0x280 */
-        int s32;
-        void *vp;
-    } f_280;
-    union { /* +0x284 */
-        int s32;
-        void *vp;
-    } f_284;
-    union { /* +0x288 */
-        int s32;
-        void *vp;
-    } f_288;
-    union { /* +0x28c */
-        int s32;
-        void *vp;
-    } f_28c;
+    char *f_27c; /* +0x27c */
+    char *f_280; /* +0x280 */
+    void *f_284; /* +0x284 */
+    void *f_288; /* +0x288 */
+    void *f_28c; /* +0x28c */
     unsigned char pad_290[0x4]; /* +0x290 */
-    union { /* +0x294 */
-        int s32;
-        void *vp;
-    } f_294;
-    union { /* +0x298 */
-        int s32;
-        void *vp;
-    } f_298;
-    union { /* +0x29c */
-        int s32;
-        void *vp;
-    } f_29c;
-    unsigned char pad_2a0[0x1]; /* +0x2a0 */
+    void *f_294; /* +0x294 */
+    void *f_298; /* +0x298 */
+    void *f_29c; /* +0x29c */
+    char f_2a0; /* +0x2a0 */
     unsigned char f_2a1; /* +0x2a1 */
     unsigned char pad_2a2[0x2]; /* +0x2a2 */
 } D3_MESH;

@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char* gm_CityEntity;
 extern unsigned char gm_ActiveTownIndex;
 extern int gm_GameTime;
@@ -151,15 +152,15 @@ void __cdecl gv_UpdateGraveyardPlots(char* entity)
 					gm_GetEntitySlotIndex((char*) *(int*) (entity + 0x65), entry));
 			} else {
 				memset(block, 0, sizeof(block));
-				*(int*) ((char*) block + 8) = slot->entity_id.s32;
-				*(int*) ((char*) block + 0x28) = gm_GameTime;
-				*(int*) ((char*) block + 0x30) = gm_GameTimeSliceDword;
-				*(int*) ((char*) block + 0xc) = *(int*) (entity + 1);
-				*(int*) ((char*) block + 0x2c) = gm_GameTimeHour;
+				((HE_MESSAGE_HEADER*) block)->f_8.s32 = slot->entity_id.s32;
+				((HE_MESSAGE_HEADER*) block)->f_28 = gm_GameTime;
+				((HE_MESSAGE_HEADER*) block)->f_30 = gm_GameTimeSliceDword;
+				((HE_MESSAGE_HEADER*) block)->f_c.s32 = *(int*) (entity + 1);
+				((HE_MESSAGE_HEADER*) block)->f_2c.s32 = gm_GameTimeHour;
 				*(int*) ((char*) block + 0x58) = *(int*) (entity + 1);
-				*(unsigned char*) ((char*) block + 4) = 0x92;
-				*(unsigned short*) ((char*) block + 0x34) = gm_GameTimeTailWord;
-				*(unsigned char*) ((char*) block + 0x36) = 9;
+				((HE_MESSAGE_HEADER*) block)->f_4.u8 = 0x92;
+				((HE_MESSAGE_HEADER*) block)->f_34.u16 = gm_GameTimeTailWord;
+				((HE_MESSAGE_HEADER*) block)->f_36.u8 = 9;
 				*(int*) ((char*) block + 0x5c) = entry[0];
 				*((char*) block + 0x60) = (char) gm_GetEntitySlotIndex((char*) *(int*) (entity + 0x65), entry);
 				*(int*) ((char*) block + 0x64) = result;

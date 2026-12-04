@@ -1,5 +1,6 @@
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
 
 char* __cdecl gm_LookupEntityRecordById(int id);
@@ -25,7 +26,7 @@ void __cdecl cut_HandleOfficeSessionStep(char* o, int* m)
 		return;
 	}
 	a = gm_LookupEntityRecordById(*(int*) (o + 0x10));
-	if (a == 0 || a[0x166] == 0 || *(unsigned char*) (a + 0x1b1) > 0) {
+	if (a == 0 || a[0x166] == 0 || ((ENTITY_SLOT*) a)->f_1b1.u8 > 0) {
 		return;
 	}
 	if (m[0] == 1) {

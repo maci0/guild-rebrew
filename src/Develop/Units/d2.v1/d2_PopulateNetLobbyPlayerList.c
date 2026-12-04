@@ -2,6 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
+#include "Develop/Units/d3/d3_object_view_tl.h"
 typedef struct
 {
 	char pad0[0x18];
@@ -59,9 +60,9 @@ void __cdecl d2_PopulateNetLobbyPlayerList(void)
 	for (i = 0; i < 8; i++) {
 		p = d3_GetSceneEntry(lb_LobbyPlayerList[i + 1]);
 		if (p != 0) {
-			h = d2_AddElementToWindow(5, y, *(int*) (p + 0xc) + 0x59a, d2_CurrentWindowId);
+			h = d2_AddElementToWindow(5, y, ((D3_OBJECT_VIEW_TL*) p)->f_c + 0x59a, d2_CurrentWindowId);
 			sprintf(buf, "%s %s %s ", p[0x10] == 0 ? txt_MaleTitleFirst : txt_FemaleTitleFirst, p + 0x12, p + 0x22);
-			if (*(int*) (p + 4) != 0) {
+			if (((D3_OBJECT_VIEW_TL*) p)->f_4 != 0) {
 				strcat(buf, g_14b5d54);
 			}
 			d2_ShowTxt(D2_CTRL_ARR[h].width + 10, y, buf, d2_CurrentWindowId);
@@ -73,7 +74,7 @@ void __cdecl d2_PopulateNetLobbyPlayerList(void)
 				D2_CTRL_F5C(h) = 1;
 				D2_CTRL_FLAGS(h) = 3;
 			}
-			if (g_779c40 == *(int*) p) {
+			if (g_779c40 == ((D3_OBJECT_VIEW_TL*) p)->f_0.s32) {
 				D2_CTRL_F38(h) = 1;
 			}
 		}

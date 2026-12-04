@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/Units/d3/d3_object_view_tl.h"
 extern char* d3_CurrentFloor;
 extern int g_1040494;
 extern int g_6a25b8;
@@ -301,11 +302,11 @@ void __cdecl ob_HandleBepflanzung(char* gebaeude)
 				memset(color, 0, 4);
 				color[2] = 1;
 				color[0] = 0xdc;
-				*(unsigned char*) ((char*) v6 + 0x215) =
-					*(unsigned char*) ((char*) v6 + 0x215) & 0x7f;
+				((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 =
+					((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 & 0x7f;
 				d3_VisitObjectAttachments(v6, (int) color);
-				*(unsigned char*) ((char*) v6 + 0x215) =
-					*(unsigned char*) ((char*) v6 + 0x215) | 0x80;
+				((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 =
+					((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 | 0x80;
 			}
 			v33 = v23;
 		}

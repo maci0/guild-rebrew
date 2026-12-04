@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/plant_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #pragma intrinsic(memset)
 
 
@@ -55,12 +56,12 @@ void __cdecl d2_HandleErnten(char* building, int plant_table)
 					char msg[0xf8];
 
 					memset(msg, 0, sizeof(msg));
-					*(int*) (msg + 8) = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id);
+					((HE_MESSAGE_HEADER*) msg)->f_8.s32 = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id);
 					msg[4] = 0x28;
-					*(int*) (msg + 0x10) = 1;
-					*(int*) (msg + 0x14) = 0;
+					((HE_MESSAGE_HEADER*) msg)->f_10 = 1;
+					((HE_MESSAGE_HEADER*) msg)->f_14 = 0;
 					msg[0x36] = 1;
-					*(int*) (msg + 0xc) = *(int*) (building + 1);
+					((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (building + 1);
 					*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 					*(int*) (msg + 0x64) = entry->f_0;
 					*(int*) (msg + 0x5c) = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id);

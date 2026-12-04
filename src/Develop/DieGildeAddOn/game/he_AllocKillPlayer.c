@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(2)
 // SIZE 0xe
 struct pos14 {
@@ -22,19 +23,19 @@ void __cdecl he_AllocKillPlayer(char* e)
 {
 	char* o;
 
-	if (gm_LookupEntityRecordById(*(int*) (e + 0xac)) == 0) {
+	if (gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32) == 0) {
 		ReportClientMessage("he_AllocKillPlayer: player not found!");
 		he_FreeAction(e);
 		return;
 	}
 	for (o = he_StartHandlungSearch(1, 0, 0x72); o != 0; o = he_fn_Handlung()) {
-		if (o != e && *(int*) (o + 0xac) == *(int*) (e + 0xac)) {
+		if (o != e && ((HE_ACTION_RECORD*) o)->f_ac.s32 == ((HE_ACTION_RECORD*) e)->f_ac.s32) {
 			he_FreeAction(e);
 			return;
 		}
 	}
-	*(int*) (e + 0xb4) = -1;
+	((HE_ACTION_RECORD*) e)->f_b4.s32 = -1;
 	*(struct pos14*) (e + 0x52) = *(struct pos14*) (e + 0x44);
-	*(int*) (e + 0xb0) = -1;
-	*(int*) (e + 0x84) = -1;
+	((HE_ACTION_RECORD*) e)->f_b0 = -1;
+	((HE_ACTION_RECORD*) e)->f_84 = -1;
 }

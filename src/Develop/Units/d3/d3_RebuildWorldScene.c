@@ -2,6 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 char* __cdecl gm_StartFilteredEntitySearch(int, int);
 char* __cdecl gm_AddObjekt(void);
 char* __cdecl gm_FindNextFilteredEntity(void);
@@ -26,7 +27,7 @@ void __cdecl d3_RebuildWorldScene(void)
 	char* o;
 
 	for (e = gm_StartFilteredEntitySearch(1, 6); e != 0; e = gm_FindNextFilteredEntity()) {
-		o = *(char**) (e + 0x61);
+		o = ((BUILDING_RECORD*) e)->f_61.p;
 		if (o != 0) {
 			o[WORLD_OBJ_FLAGS_OFF] = (o[WORLD_OBJ_FLAGS_OFF] & WORLD_OBJ_FLAGS_MASK) | WORLD_OBJ_FLAGS_OR;
 			gm_UpdateBuildingSmokeEffect(e);

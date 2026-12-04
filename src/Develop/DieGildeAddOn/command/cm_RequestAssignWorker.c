@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 int __cdecl gm_FindAndReserveEntity(int a, int b, int c);
 void* __cdecl gm_FindAvailableResidence(int a, int b);
 int __cdecl cm_EnqueueClientPacket(void* req);
@@ -10,7 +11,7 @@ int __cdecl cm_RequestAssignWorker(int a0, char a1, int a2, int a3)
 	char* residence;
 	int worker;
 
-	buf[0] = 0x3d;
+	buf[0] = cmdt_EMPLOY_WORKER;
 	if (a0 == 0) {
 		return -1;
 	}

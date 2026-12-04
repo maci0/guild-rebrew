@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char s_6a5b84[];
 extern char s_6a5b8c[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -53,8 +54,8 @@ void __cdecl he_RunPlagueEvent(char* ev)
 	float best;
 	float f;
 
-	if (*(int*) (ev + 0x70) == -1 || *(int*) (ev + 0x70) == -2) {
-		if (*(unsigned char*) (ev + 0x78) & 2) {
+	if (((HE_ACTION_RECORD*) ev)->f_70 == -1 || ((HE_ACTION_RECORD*) ev)->f_70 == -2) {
+		if (((HE_ACTION_RECORD*) ev)->flags.u8 & 2) {
 			for (i = 0; i < 4; i++) {
 				p = gm_LookupEntityRecordById(*(unsigned int*) (ev + 0xbc + i * 4));
 				if (p) {
@@ -66,13 +67,13 @@ void __cdecl he_RunPlagueEvent(char* ev)
 		he_FreeAction(ev);
 		return;
 	}
-	if (*(unsigned char*) (ev + 0x78) & 4) {
+	if (((HE_ACTION_RECORD*) ev)->flags.u8 & 4) {
 		return;
 	}
-	if (*(int*) (ev + 0x84) != -1 && !cm_GetCommandStatus(*(unsigned int*) (ev + 0x84))) {
+	if (((HE_ACTION_RECORD*) ev)->f_84 != -1 && !cm_GetCommandStatus(*(unsigned int*) (ev + 0x84))) {
 		return;
 	}
-	if (*(int*) (ev + 0x70) == 5) {
+	if (((HE_ACTION_RECORD*) ev)->f_70 == 5) {
 		he_RunPlagueSpread(ev);
 	}
 	switch (*(unsigned int*) (ev + 0x70)) {
@@ -113,9 +114,9 @@ void __cdecl he_RunPlagueEvent(char* ev)
 			}
 			rec = 0;
 			n--;
-			slot_no = (slot_no + *(int*) (ev + 0xb4)) % 256;
+			slot_no = (slot_no + ((HE_ACTION_RECORD*) ev)->f_b4.s32) % 256;
 		} while (n);
-		slot_no = (slot_no + *(int*) (ev + 0xb4)) % 256;
+		slot_no = (slot_no + ((HE_ACTION_RECORD*) ev)->f_b4.s32) % 256;
 		*(unsigned int*) (ev + 0xb0) = slot_no;
 		if (!rec) {
 			gm_AddTime(ev + 0x52, 0, 1, 0);
@@ -134,11 +135,11 @@ void __cdecl he_RunPlagueEvent(char* ev)
 			}
 		}
 		gm_AddTime(ev + 0x52, 0, count > 0 ? 5 : 0x14, 0);
-		*(unsigned int*) (ev + 0xcc) = rec->entity_id.u32;
+		((HE_ACTION_RECORD*) ev)->f_cc.u32 = rec->entity_id.u32;
 		*(unsigned int*) (ev + 0x84) = cm_SendSetHE(2, ev);
 		return;
 	case 2:
-		gm_ResolveEntityById((char**) &rec, 0, 0, *(unsigned int*) (ev + 0xcc));
+		gm_ResolveEntityById((char**) &rec, 0, 0, ((HE_ACTION_RECORD*) ev)->f_cc.u32);
 		gm_AddTime(ev + 0x52, 0, 5, 0);
 		if (!rec) {
 			*(unsigned int*) (ev + 0x84) = cm_SendSetHE(-1, ev);
@@ -218,13 +219,13 @@ void __cdecl he_RunPlagueEvent(char* ev)
 			}
 		}
 after_scan:
-		state = *(int*) (ev + 0xac) - 1;
-		*(int*) (ev + 0xac) = state;
+		state = ((HE_ACTION_RECORD*) ev)->f_ac.s32 - 1;
+		((HE_ACTION_RECORD*) ev)->f_ac.s32 = state;
 		if (state > 0) {
 			*(unsigned int*) (ev + 0x84) = cm_SendSetHE(1, ev);
 			return;
 		}
-		gm_ResolveEntityById((char**) &rec, 0, 0, *(unsigned int*) (ev + 0xd0));
+		gm_ResolveEntityById((char**) &rec, 0, 0, ((HE_ACTION_RECORD*) ev)->f_d0.u32);
 		if (!rec) {
 			break;
 		}
@@ -243,7 +244,7 @@ after_scan:
 		return;
 	case 3:
 		gm_AddTime(ev + 0x52, 0, 5, 0);
-		gm_ResolveEntityById((char**) &rec, 0, 0, *(unsigned int*) (ev + 0xd0));
+		gm_ResolveEntityById((char**) &rec, 0, 0, ((HE_ACTION_RECORD*) ev)->f_d0.u32);
 		if (!rec) {
 			break;
 		}

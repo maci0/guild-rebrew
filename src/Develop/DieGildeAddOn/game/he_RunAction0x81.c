@@ -2,6 +2,8 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
 
@@ -28,22 +30,22 @@ void __cdecl he_RunAction0x81(char* rec)
 	int left;
 
 	cnt = 0;
-	flag = 1 - *(int*) (rec + 0xb4);
-	if (*(int*) (rec + 0x70) < 0 || *(int*) (rec + 0xb0) <= 0 ||
-	    *(int*) (rec + 0xac) <= 0) {
+	flag = 1 - ((HE_ACTION_RECORD*) rec)->f_b4.s32;
+	if (((HE_ACTION_RECORD*) rec)->f_70 < 0 || ((HE_ACTION_RECORD*) rec)->f_b0 <= 0 ||
+	    ((HE_ACTION_RECORD*) rec)->f_ac.s32 <= 0) {
 		he_FreeAction(rec);
 		return;
 	}
-	if ((*(unsigned char*) (rec + 0x78) & 4) != 0) {
+	if ((((HE_ACTION_RECORD*) rec)->flags.u8 & 4) != 0) {
 		return;
 	}
-	n = *(int*) (rec + 0xb0);
-	r = *(int*) (rec + 0xac);
+	n = ((HE_ACTION_RECORD*) rec)->f_b0;
+	r = ((HE_ACTION_RECORD*) rec)->f_ac.s32;
 	d = r;
 	if (d < ceil((r + n))) {
-		d = *(int*) (rec + 0xac);
+		d = ((HE_ACTION_RECORD*) rec)->f_ac.s32;
 	} else {
-		d = ceil((*(int*) (rec + 0xb0) + *(int*) (rec + 0xac)));
+		d = ceil((((HE_ACTION_RECORD*) rec)->f_b0 + ((HE_ACTION_RECORD*) rec)->f_ac.s32));
 	}
 	want = d;
 	si = gm_RandomMod(0x300);
@@ -53,9 +55,9 @@ void __cdecl he_RunAction0x81(char* rec)
 			break;
 		}
 		slot = ((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[si]);
-		if (*(unsigned short*) slot != 0xffff &&
+		if (((ENTITY_SLOT*) slot)->entity_index.u16 != 0xffff &&
 		    *&((ENTITY_RECORD_VIEW*)slot)->entity_type <= 4 &&
-		    *&((ENTITY_RECORD_VIEW*)slot)->side == *(int*) (rec + 0xb4)) {
+		    *&((ENTITY_RECORD_VIEW*)slot)->side == ((HE_ACTION_RECORD*) rec)->f_b4.s32) {
 			cm_BeginPacketFieldDelta(slot, *&((ENTITY_RECORD_VIEW*)slot)->entity_id);
 			cm_AppendPacketFieldDelta(1, 1, 0xc, (char*) &flag);
 			cm_RequestChangeAttribute();
@@ -66,12 +68,12 @@ void __cdecl he_RunAction0x81(char* rec)
 	if (cnt < want) {
 		*(pos14_7f4c00*) (rec + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (rec + 0x52), 0, 5, 0);
-		*(int*) (rec + 0x84) = cm_SendSetHE(-1, rec);
+		((HE_ACTION_RECORD*) rec)->f_84 = cm_SendSetHE(-1, rec);
 	} else {
-		*(int*) (rec + 0xb0) = *(int*) (rec + 0xb0) - 1;
-		*(int*) (rec + 0xac) = *(int*) (rec + 0xac) - want;
+		((HE_ACTION_RECORD*) rec)->f_b0 = ((HE_ACTION_RECORD*) rec)->f_b0 - 1;
+		((HE_ACTION_RECORD*) rec)->f_ac.s32 = ((HE_ACTION_RECORD*) rec)->f_ac.s32 - want;
 		*(pos14_7f4c00*) (rec + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (rec + 0x52), 0x18, 0, 0);
-		*(int*) (rec + 0x84) = cm_SendSetHE(0, rec);
+		((HE_ACTION_RECORD*) rec)->f_84 = cm_SendSetHE(0, rec);
 	}
 }

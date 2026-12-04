@@ -2,6 +2,7 @@
 #include <string.h>
 
 // SIZE 0x4c
+#include "Develop/Units/d3/d3_building_anim_slot.h"
 struct kind_404150 {
 	char pad[5];
 	char name[0x47];
@@ -50,9 +51,9 @@ char* __cdecl ch_AttachMotion(char* obj, int kind)
 		}
 	}
 	if (d3_GetContextIndex(*(int*) (obj + 0x88)) == 0) {
-		*(int*) (anim + 0x3c) = -1;
+		((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = -1;
 	} else {
-		*(int*) (anim + 0x3c) = g_675318;
+		((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = g_675318;
 	}
 	return anim;
 }

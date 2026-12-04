@@ -2,6 +2,7 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"
 int __cdecl cm_RequestAhmCommand(int*);
 
 /* ADDRESS: GOLDDE 0x004daf20 */
@@ -13,7 +14,7 @@ int __cdecl ahm_SendSetFloatValue(ENTITY_SLOT* object, int value)
 		return -1;
 	}
 	memset(buf, 0, sizeof(buf));
-	buf[0] = 0x61536d53;
+	buf[0] = ahm_ACCUMULATE_CLAMPED_VALUE;
 	buf[1] = object->entity_id.s32;
 	buf[4] = value;
 	return cm_RequestAhmCommand(buf);

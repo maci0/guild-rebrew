@@ -3,6 +3,7 @@
 
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 void __cdecl cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b3d70 */
@@ -10,7 +11,7 @@ void __cdecl cm_SendAllocCharacter(char entityType, int buildingId, int targetRe
 {
 	char buf[0x9c];
 
-	buf[0] = 0x49;
+	buf[0] = cmdt_ALLOC_CHARACTER;
 	buf[0x14] = entityType;
 	*(int*) (buf + 0x17) = buildingId;
 	*(int*) (buf + 0x1b) = targetRecordId;

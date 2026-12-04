@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/d2.v1/d2_cannon_state.h"
 typedef unsigned char u8;
 #if !defined(REBREW_GOLD)
 extern int d2_ScreenHeight, g_1040494;
@@ -129,6 +130,7 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
     int g28;
     float p[4];
     int S[57];
+	D2_CANNON_STATE* S_record = (D2_CANNON_STATE*) S;
     float f0[4];
     float f1[4];
     unsigned short idx[KANONE_ELEM_CAP];
@@ -143,7 +145,7 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
     *(u8*) KANONE_FLAG_BYTE = 0;
     memset(S, 0, sizeof(S));
     flags |= 0x80;
-    *(int*) ((char*) S + 0x68) = gm_GameTicks;
+    S_record->f_68.s32 = gm_GameTicks;
     if (obj->f_61.s32 == 0)
         return;
 
@@ -240,34 +242,34 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
 
     d3_TransformPoint((char*) obj->f_61.s32, (float*) (obj->f_61.p + 0x4c), (float*) S);
     dt = (f1[1] - f0[1]) * 0.800000012f;
-    *(int*) ((char*) S + 0x10) = g_9a9200[2];
-    *(int*) ((char*) S + 0x14) = g_9a9200[3];
-    *(int*) ((char*) S + 0x18) = g_9a9200[4];
-    *(float*) ((char*) S + 0x04) += dt;
+    S_record->f_10.s32 = g_9a9200[2];
+    S_record->f_14.s32 = g_9a9200[3];
+    S_record->f_18.s32 = g_9a9200[4];
+    S_record->f_4 += dt;
     {
         float anchor[3];
-        anchor[1] = *(float*) ((char*) S + 0x14);
-        anchor[2] = *(float*) ((char*) S + 0x18);
+        anchor[1] = S_record->f_14.f32;
+        anchor[2] = S_record->f_18.f32;
         anchor[0] = 0.0f;
-        *(char**) ((char*) S + 0x98) = d3_CreateSceneModelObject(0, d3_ZeroVec4, anchor, (char*) KANONE_STR_98);
+        S_record->f_98 = d3_CreateSceneModelObject(0, d3_ZeroVec4, anchor, (char*) KANONE_STR_98);
     }
-    *(char**) ((char*) S + 0x8c) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), d3_ZeroVec4, (float*) ADDR_662D80, (char*) KANONE_STR_8C);
-    *(char**) ((char*) S + 0x90) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), d3_ZeroVec4, (float*) ADDR_662D80, (char*) KANONE_STR_90);
-    *(char**) ((char*) S + 0x94) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), d3_ZeroVec4, (float*) ADDR_662D80, (char*) KANONE_STR_94);
-    *(int*) ((char*) S + 0xa0) = g_9a9200[7];
-    *(float*) ((char*) S + 0x20) = 0.0f;
-    d3_SetNodePosition(*(char**) ((char*) S + 0x98), (float*) S);
-    d3_SetObjectRotation(*(char**) ((char*) S + 0x98), (float*) ((char*) S + 0x10));
-    *(char**) ((char*) S + 0x9c) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) KANONE_VEC_9C, (float*) ADDR_662D80, (char*) KANONE_STR_9C);
-    d3_ApplyObjectAnimation(*(char**) ((char*) S + 0x9c), (char*) ADDR_6A93F8, 1);
+    *(char**) ((char*) S + 0x8c) = d3_CreateSceneModelObject((int) S_record->f_98, d3_ZeroVec4, (float*) ADDR_662D80, (char*) KANONE_STR_8C);
+    S_record->f_90.p = d3_CreateSceneModelObject((int) S_record->f_98, d3_ZeroVec4, (float*) ADDR_662D80, (char*) KANONE_STR_90);
+    S_record->f_94.p = d3_CreateSceneModelObject((int) S_record->f_98, d3_ZeroVec4, (float*) ADDR_662D80, (char*) KANONE_STR_94);
+    S_record->f_a0 = g_9a9200[7];
+    S_record->f_20 = 0.0f;
+    d3_SetNodePosition(S_record->f_98, (float*) S);
+    d3_SetObjectRotation(S_record->f_98, (float*) ((char*) S + 0x10));
+    S_record->f_9c = d3_CreateSceneModelObject((int) S_record->f_98, (float*) KANONE_VEC_9C, (float*) ADDR_662D80, (char*) KANONE_STR_9C);
+    d3_ApplyObjectAnimation(S_record->f_9c, (char*) ADDR_6A93F8, 1);
 #if defined(REBREW_GOLD)
-    *(u8*) (*(char**) ((char*) S + 0x9c) + 0x212) = (((u8) (*(char**) ((char*) S + 0x9c))[0x212] & 0xf7) | 4);
-    *(u8*) (*(char**) ((char*) S + 0x9c) + 0x212) |= 0x40;
-    *(u8*) (*(char**) ((char*) S + 0x9c) + 0x211) &= 0xfd;
+    *(u8*) (S_record->f_9c + 0x212) = (((u8) (S_record->f_9c)[0x212] & 0xf7) | 4);
+    *(u8*) (S_record->f_9c + 0x212) |= 0x40;
+    *(u8*) (S_record->f_9c + 0x211) &= 0xfd;
 #else
-    *(u8*) (*(char**) ((char*) S + 0x9c) + 0x216) = (((u8) (*(char**) ((char*) S + 0x9c))[0x216] & 0xfd) | 1);
-    *(u8*) (*(char**) ((char*) S + 0x9c) + 0x216) |= 0x10;
-    *(u8*) (*(char**) ((char*) S + 0x9c) + 0x214) &= 0x7f;
+    *(u8*) (S_record->f_9c + 0x216) = (((u8) (S_record->f_9c)[0x216] & 0xfd) | 1);
+    *(u8*) (S_record->f_9c + 0x216) |= 0x10;
+    *(u8*) (S_record->f_9c + 0x214) &= 0x7f;
 #endif
     d2_ClearSurface((void*) d2_ScreenSurface);
     main_RunFrameLoop(0, 0x86);
@@ -277,11 +279,11 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
     sp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, KANONE_FADE_TAG, 0x5a, 0xa);
     d2_CreateCannonControls((int) S, (int) res);
     d2_UpdateKanoneDialog((char*) obj, (char*) S, res);
-    if (*(int*) ((char*) S + 0xa0) > *(int*) ((char*) S + 0xdc))
-        *(int*) ((char*) S + 0xa0) = *(int*) ((char*) S + 0xdc);
+    if (S_record->f_a0 > S_record->f_dc)
+        S_record->f_a0 = S_record->f_dc;
     for (i = 0; i < 3; i++)
         d3_SetObjectVisible(*(char**) ((char*) S + 0x8c + i * 4), 0);
-    d3_SetObjectVisible(*(char**) ((char*) S + 0x8c + *(int*) ((char*) S + 0xa0) * 4), 1);
+    d3_SetObjectVisible(*(char**) ((char*) S + 0x8c + S_record->f_a0 * 4), 1);
     d3_SetSubtreeVisible(obj->f_61.s32, 0);
     he_SetGfxInfoEnabledByKey(obj->f_61.s32, 0);
     d2_DialogButtonAction = -1;
@@ -291,13 +293,13 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
     *(int*)(d2_KanoneHitTable + 0x0) = -1;
     while (main_RunFrameLoop((int)d2_RunKanoneUI, 0x2656c7)) {
         d2_UpdateHudVisibility(0);
-        *(unsigned int*) ((char*) S + 0x6c) = gm_GameTicks;
-        elapsedTicks = (unsigned int)gm_GameTicks - *(unsigned int*) ((char*) S + 0x68);
+        S_record->f_6c.u32 = gm_GameTicks;
+        elapsedTicks = (unsigned int)gm_GameTicks - S_record->f_68.u32;
         dt = (float) elapsedTicks * 0.013513514f;
         if (*(int*) (res + 4) == 0
             && (io_RightButtonReleased != 0
                 || (d2_DialogButtonAction != -1
-                    && d2_CurrentElementId == *(int*) ((char*) S + 0xbc)))) {
+                    && d2_CurrentElementId == S_record->f_bc))) {
             d2_DialogCloseRequested = 1;
         } else {
             d2_UpdateKanoneCamera((char*) S, dt);
@@ -306,11 +308,11 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
             d2_UpdateDealSummaryLog((char*) S);
             if (*(int*) (res + 4) == 0) {
                 if (d2_DialogButtonAction != -1) {
-                    if (d2_CurrentElementId == *(int*) ((char*) S + 0xc8))
+                    if (d2_CurrentElementId == S_record->f_c8)
                         d2_SwitchKanoneMode((int) obj, (int) S, (int) res, 0, 0x2656c7);
-                    else if (d2_CurrentElementId == *(int*) ((char*) S + 0xcc))
+                    else if (d2_CurrentElementId == S_record->f_cc)
                         d2_SwitchKanoneMode((int) obj, (int) S, (int) res, 1, 0x2656c7);
-                    else if (d2_CurrentElementId == *(int*) ((char*) S + 0xd0))
+                    else if (d2_CurrentElementId == S_record->f_d0)
                         d2_SwitchKanoneMode((int) obj, (int) S, (int) res, 2, 0x2656c7);
                 }
                 if (*(int*) (res + 4) == 0 && d2_CheckKanoneFireInput((char*) S)) {
@@ -321,28 +323,28 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
                 }
             }
         }
-        *(int*) ((char*) S + 0x68) = *(int*) ((char*) S + 0x6c);
+        S_record->f_68.s32 = S_record->f_6c.s32;
     }
 
     d2_ShowStatusBanner(str_empty);
     sp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, KANONE_FADE_TAG, 0x5a, 1);
     while (!(*(u8*) sp & 4))
         main_RunFrameLoop(0, flags);
-    d2_DestroyForm(*(int*) ((char*) S + 0xa4));
-    d2_DestroyForm(*(int*) ((char*) S + 0xc0));
-    d2_DestroyForm(*(int*) ((char*) S + 0x74));
-    d2_DestroyElement(*(int*) ((char*) S + 0xd4));
-    d2_DestroyElement(*(int*) ((char*) S + 0xd8));
-    if (*(int*) ((char*) S + 0x8c) != 0)
-        d3_DestroyObject(*(int*) ((char*) S + 0x8c));
-    if (*(int*) ((char*) S + 0x90) != 0)
-        d3_DestroyObject(*(int*) ((char*) S + 0x90));
-    if (*(int*) ((char*) S + 0x94) != 0)
-        d3_DestroyObject(*(int*) ((char*) S + 0x94));
-    if (*(int*) ((char*) S + 0x9c) != 0)
-        d3_DestroyObject(*(int*) ((char*) S + 0x9c));
-    if (*(int*) ((char*) S + 0x98) != 0)
-        d3_DestroyObject(*(int*) ((char*) S + 0x98));
+    d2_DestroyForm(S_record->f_a4);
+    d2_DestroyForm(S_record->f_c0);
+    d2_DestroyForm(S_record->f_74);
+    d2_DestroyElement(S_record->f_d4);
+    d2_DestroyElement(S_record->f_d8);
+    if (S_record->f_8c != 0)
+        d3_DestroyObject(S_record->f_8c);
+    if (S_record->f_90.s32 != 0)
+        d3_DestroyObject(S_record->f_90.s32);
+    if (S_record->f_94.s32 != 0)
+        d3_DestroyObject(S_record->f_94.s32);
+    if (S_record->f_9c != 0)
+        d3_DestroyObject((int) S_record->f_9c);
+    if (S_record->f_98 != 0)
+        d3_DestroyObject((int) S_record->f_98);
     d3_SetSubtreeVisible(obj->f_61.s32, 1);
     he_SetGfxInfoEnabledByKey(obj->f_61.s32, 1);
     for (i = 0; i < count; i++)

@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 void __cdecl cm_SendCopyEntityData(char*);
 
 /* ADDRESS: GOLDDE 0x0052f630 */
@@ -10,8 +11,8 @@ void __cdecl he_PostSimPersonal(void)
 	char msg[0xf8];
 
 	msg[4] = 0x3a;
-	*(int*) (msg + 0xc) = -1;
+	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 	msg[0x36] = 1;
-	*(int*) (msg + 8) = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
+	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 	cm_SendCopyEntityData(msg);
 }

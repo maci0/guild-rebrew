@@ -53,7 +53,7 @@ int __cdecl gm_HandleMsg1eDamageWorker(int* request)
 		if (m >= 6)
 			break;
 		rec = ((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[i]);
-		if (*&((ENTITY_RECORD_VIEW*)rec)->entity_type != 0xffff && *(char**) (rec + 0x16c) == chosen
+		if (*&((ENTITY_RECORD_VIEW*)rec)->entity_type != 0xffff && ((ENTITY_SLOT*) rec)->home_building.p == chosen
 		    && (*(char*)&((ENTITY_RECORD_VIEW*)rec)->active) != 0)
 			ents[m++] = rec;
 	}

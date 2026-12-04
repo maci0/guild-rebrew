@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #pragma pack(push, 1)
 typedef struct
 {
@@ -24,24 +26,24 @@ void __cdecl he_StartFest(char* e)
 	ENTITY_SLOT* found;
 	int i;
 
-	*(int*) (e + 0x70) = 0;
+	((HE_ACTION_RECORD*) e)->f_70 = 0;
 	if ((e[0x78] & 4) != 0) {
 		return;
 	}
 	*(FEST_CLOCK*) (e + 0x52) = gm_GameTime;
 	gm_AddTime((FEST_CLOCK*) (e + 0x52), 0x18, 0, 0);
-	*(short*) (e + 0x56) = 0x14;
-	*(int*) (e + 0x58) = 0;
-	if (*(int*) (e + 0xc0) == 1) {
+	((HE_ACTION_RECORD*) e)->f_56.s16 = 0x14;
+	((HE_ACTION_RECORD*) e)->f_58 = 0;
+	if (((HE_ACTION_RECORD*) e)->f_c0 == 1) {
 		for (i = 0; i < 4; i++) {
 			found = gm_LookupEntityRecordById(*(int*) (e + 0xac + i * 4));
 			if (found != 0) {
 				buf[4] = 0x36;
-				*(int*) (buf + 8) = found->entity_id.s32;
-				*(int*) (buf + 0xc) = -1;
+				((HE_MESSAGE_HEADER*) buf)->f_8.s32 = found->entity_id.s32;
+				((HE_MESSAGE_HEADER*) buf)->f_c.s32 = -1;
 				*(int*) (buf + 0x68) = 1;
 				*(FEST_CLOCK*) (buf + 0x58) = *(FEST_CLOCK*) (e + 0x52);
-				*(int*) (buf + 0x6c) = *(int*) (e + 4);
+				*(int*) (buf + 0x6c) = ((HE_ACTION_RECORD*) e)->serial;
 				if (found->entity_state.c == 6 || found->entity_state.c == 7) {
 					buf[0x36] = 9;
 				}

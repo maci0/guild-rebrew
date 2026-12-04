@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
 
@@ -16,12 +17,12 @@ void __cdecl he_AllocRndGeselle(char* o)
 	BUILDING_PROTOTYPE* t;
 
 	e = 0;
-	gm_ResolveEntityById((void**) (&e), 0, 0, *(int*) (o + 0xb0));
+	gm_ResolveEntityById((void**) (&e), 0, 0, ((HE_ACTION_RECORD*) o)->f_b0);
 	if (e == 0) {
 		he_FreeAction(o);
 	}
 	t = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*e];
-	*(int*) (o + 0xbc) = cm_RequestAssignWorker(e, 0, t->role_22f, 0);
+	((HE_ACTION_RECORD*) o)->f_bc = cm_RequestAssignWorker(e, 0, t->role_22f, 0);
 	*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (o + 0x52), 0, 6, 0);
 }

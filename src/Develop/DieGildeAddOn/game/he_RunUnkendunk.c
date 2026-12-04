@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #if defined(REBREW_GOLDDE)
 #define UNKENDUNK_ENTITY_IDS ((char*) 0x79cd44)
 #else
@@ -29,7 +30,7 @@ void __cdecl he_RunUnkendunk(char* obj)
 	int v;
 	int i;
 
-	v = *(int*) (obj + 0x70);
+	v = ((HE_ACTION_RECORD*) obj)->f_70;
 	if (v < -2) {
 		return;
 	}
@@ -40,7 +41,7 @@ void __cdecl he_RunUnkendunk(char* obj)
 	if (v != 0) {
 		return;
 	}
-	q = gm_SearchTable67(*(int*) (obj + 0xac));
+	q = gm_SearchTable67(((HE_ACTION_RECORD*) obj)->f_ac.s32);
 	if (q == 0) {
 		he_FreeAction(obj);
 		return;
@@ -48,7 +49,7 @@ void __cdecl he_RunUnkendunk(char* obj)
 	for (i = 0; i < 768; i++) {
 		rec = UNKENDUNK_ENTITY_IDS + i * 0x21c;
 		if (*(unsigned char*) (rec + 4) > 0 && *(int*) (rec + 0x180) != 0 && *(void**) (rec + 0x168) == q && *(int*) (rec + 0x16c) != 0 && gm_RandomFloat01() > 0.5 &&
-		    *(int*) (*(int*) (rec + 0x180) + 0x2c) == *(int*) (obj + 0xac)) {
+		    *(int*) (*(int*) (rec + 0x180) + 0x2c) == ((HE_ACTION_RECORD*) obj)->f_ac.s32) {
 			e = (char*) sim_StartEntityQueryByType((unsigned char*) *(int*) (rec + 0x16c));
 			cm_RequestChangePlayerHe(*(int*) rec, 0, 0);
 			cm_RequestCancelEntityEvent(*(int*) rec);

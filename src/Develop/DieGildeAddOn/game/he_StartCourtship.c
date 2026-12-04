@@ -22,16 +22,16 @@ void __cdecl he_StartCourtship(char* e)
 	ENTITY_SLOT* b;
 	HE_ACTION_RECORD* f;
 
-	*(int*) (e + 0x70) = 0;
+	((HE_ACTION_RECORD*) e)->f_70 = 0;
 	if ((e[0x78] & 2) == 0) {
 		return;
 	}
-	a = gm_LookupEntityRecordById(*(int*) (e + 0xac));
-	b = gm_LookupEntityRecordById(*(int*) (e + 0xb0));
+	a = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
+	b = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b0);
 	if (a == 0 || b == 0 || a->gender.c == b->gender.c) {
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-		*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
+		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 		return;
 	}
 	if (a->f_5c != -1) {
@@ -53,20 +53,20 @@ void __cdecl he_StartCourtship(char* e)
 		if (f->f_b0 == a->entity_id.s32) {
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-			*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
+			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 			return;
 		}
 	}
 	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (e + 0x52), 0x18, 0, 0);
-	*(int*) (e + 0x58) = 0;
-	*(int*) (e + 0x70) = 0;
+	((HE_ACTION_RECORD*) e)->f_58 = 0;
+	((HE_ACTION_RECORD*) e)->f_70 = 0;
 	e[0xb8] = 0;
-	*(short*) (e + 0x56) = 8;
-	e[0xb9] = gm_CalcWerbungSteps(*(int*) (e + 0xac), *(int*) (e + 0xb0));
+	((HE_ACTION_RECORD*) e)->f_56.s16 = 8;
+	e[0xb9] = gm_CalcWerbungSteps(((HE_ACTION_RECORD*) e)->f_ac.s32, ((HE_ACTION_RECORD*) e)->f_b0);
 	e[0xba] = 0;
 	he_RollTripletEventScores(e, (unsigned short*) a, (unsigned short*) b);
 	e[0xbb] = 0;
-	*(int*) (e + 0x84) = -1;
+	((HE_ACTION_RECORD*) e)->f_84 = -1;
 	cm_SendSetHE(0, e);
 }

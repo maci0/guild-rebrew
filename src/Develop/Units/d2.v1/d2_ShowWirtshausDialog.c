@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #if defined(REBREW_GOLD)
 #define WIRT_ENTITY_BASE 0x770b80
 #define WIRT_ENTITY_ACTIVE 0x770b88
@@ -369,7 +370,7 @@ label_5a1b81:
                 if (*(char *)((unsigned int)(*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
                   d2_ShowWirtshausRoundResult(&v14,windowId);
                   if (((v13[1] == 5 && v3 == v13[2]) || (v13[1] == 6 && v3 == v21[0])))
-                    cm_RequestTransferCurrencyNoKill(*(unsigned int *)(v3 + 4),0xffffffff,0,v34);
+                    cm_RequestTransferCurrencyNoKill(((ENTITY_SLOT*) v3)->entity_id.u32,0xffffffff,0,v34);
                   do {
                     if (io_RightButtonReleased)
                       d2_DialogCloseRequested = 1;

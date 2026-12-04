@@ -1,5 +1,6 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern unsigned char g_entity_base[];
 extern char gm_SlotTableKindView[];
 
@@ -33,7 +34,7 @@ void __cdecl he_RunEvent053(int a)
 	int n;
 
 
-	if (*(int*) (a + 0x70) == -2) {
+	if (((HE_ACTION_RECORD*) a)->f_70 == -2) {
 		he_FreeAction((void*) a);
 		return;
 	}

@@ -6,6 +6,7 @@
 #include <string.h>
 
 // SIZE 0x50
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	int a;
 	int size;
@@ -91,7 +92,7 @@ int __cdecl gm_ObjSabotageBuildingHealth(unsigned char* obj, int* arg)
 			return 0;
 		}
 	}
-	cm_RequestCopyEntityData(*(unsigned short*) e, ((House*)gm_EntitySlotTable)[q->w27].f4, -20 - gm_RandomMod(0x20), 1);
+	cm_RequestCopyEntityData(((ENTITY_SLOT*) e)->entity_index.u16, ((House*)gm_EntitySlotTable)[q->w27].f4, -20 - gm_RandomMod(0x20), 1);
 	for (i = 0; i < 768; i++) {
 		if (((House*)gm_EntitySlotTable)[i].b2 == 0 && ((House*)gm_EntitySlotTable)[i].f16c == q) {
 			gm_ApplyEntityHealthDelta(i, -((gm_RandomFloat01() * 0.2f + 0.1f) * ((House*)gm_EntitySlotTable)[i].f1c));
@@ -99,10 +100,10 @@ int __cdecl gm_ObjSabotageBuildingHealth(unsigned char* obj, int* arg)
 	}
 	if (e[2] == 6 || e[2] == 7) {
 		io_FormatTextBuffer(text, 0x100b, q->w27, q->w27, q);
-		he_PostEntityMessage(*(int*) (e + 4), -1, text, 0, 0x5fb, 0);
+		he_PostEntityMessage(((ENTITY_SLOT*) e)->entity_id.s32, -1, text, 0, 0x5fb, 0);
 	}
 	if (obj[2] == 6) {
-		io_FormatTextBuffer(text2, 0x109b, *(unsigned short*) e, q->w27, q);
+		io_FormatTextBuffer(text2, 0x109b, ((ENTITY_SLOT*) e)->entity_index.u16, q->w27, q);
 		io_FormatTextBuffer(text, 0xfe8, text2);
 		d2_ShowUseObjDialog(text);
 	}

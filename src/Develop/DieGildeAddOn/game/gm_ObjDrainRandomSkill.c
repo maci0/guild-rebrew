@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -60,13 +61,13 @@ int __cdecl gm_ObjDrainRandomSkill(unsigned char* e, char* request)
 	goto done;
 found:
 	p = &ids[i];
-	cm_RequestModifyEntityLevel(*(int*) (r + 4), *p, -0x15);
+	cm_RequestModifyEntityLevel(((ENTITY_SLOT*) r)->entity_id.s32, *p, -0x15);
 	if (r[2] == 6 || r[2] == 7) {
 		io_FormatTextBuffer(msg, 0x100a, *p + 0x16b7);
-		he_PostEntityMessage(*(int*) (r + 4), -1, msg, 0, 0x5fb, 0);
+		he_PostEntityMessage(((ENTITY_SLOT*) r)->entity_id.s32, -1, msg, 0, 0x5fb, 0);
 	}
 	if (e[2] == 6) {
-		io_FormatTextBuffer(text, 0x1099, *(unsigned short*) r, *p + 0x16b7);
+		io_FormatTextBuffer(text, 0x1099, ((ENTITY_SLOT*) r)->entity_index.u16, *p + 0x16b7);
 		io_FormatTextBuffer(msg, 0xfe8, text);
 		d2_ShowUseObjDialog(msg);
 	}

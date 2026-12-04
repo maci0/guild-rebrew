@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct
 {
 	int a;
@@ -23,7 +24,7 @@ void __cdecl cut_SendExitSlotCommand(char* ctx, char* entity)
 	s = gm_FindOrCreateEntitySlot(ctx, entity);
 	s->flag = 0;
 	r = *s;
-	r.a = *(int*) (entity + 4);
+	r.a = ((ENTITY_SLOT*) entity)->entity_id.s32;
 	r.b = 8;
 	cm_SendUpdateCutsceneEntitySlot(*(int*) (ctx + 0x10), &r);
 }

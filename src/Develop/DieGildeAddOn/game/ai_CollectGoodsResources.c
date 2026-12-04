@@ -6,6 +6,7 @@
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct Stats {
 	int x0;
 	int n;
@@ -102,7 +103,7 @@ void __cdecl ai_CollectGoodsResources(ENTITY_SLOT* a, char* b)
 		}
 	}
 	for (e = he_StartHandlungSearch(2, 0, 0xb, 3, *(int*) (a->home_building.p + 1)); e != 0; e = he_fn_Handlung()) {
-		r = gm_FindRecordById(*(int*) (e + 0xac));
+		r = gm_FindRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (r == 0) {
 			continue;
 		}

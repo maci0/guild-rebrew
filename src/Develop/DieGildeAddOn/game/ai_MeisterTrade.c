@@ -235,7 +235,7 @@ int __cdecl ai_MeisterTrade(char* o, char* bld)
 			continue;
 		}
 		if (pr->qty28 > gm_GetStorageSlotCapacity(bld, pr->id) / 3) {
-			if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned char) *(*(char**)(o + 0x16c))].category == 0x16) {
+			if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned char) *(((ENTITY_SLOT*) o)->home_building.p)].category == 0x16) {
 				pr->qty18 = pr->qty28 / 2;
 			} else {
 				pr->qty18 = pr->qty28;
@@ -245,7 +245,7 @@ int __cdecl ai_MeisterTrade(char* o, char* bld)
 
 	/* 0x00b0-0x00c0: building busy flag; the pricing pass runs once */
 	if ((gm_GameTimeHour & 0xffff) % 2) {
-		if ((*(int*) (o + 0x1b4) & 0x200) == 0) {
+		if ((((ENTITY_SLOT*) o)->f_1b4.s32 & 0x200) == 0) {
 			/* 0x00c0-0x0198: sell town stock on a good price */
 			for (i = 0; i < ai_ProductionGoodsCount; i++) {
 				t = (Town*) TOWN_STOCK_TABLE_BASE + i;
@@ -255,7 +255,7 @@ int __cdecl ai_MeisterTrade(char* o, char* bld)
 				if ((t->flags54 & 8) != 0 && t->qty3c <= 3) {
 					continue;
 				}
-				tp = (BUILDING_RECORD*) *(char**) (o + 0x16c);
+				tp = (BUILDING_RECORD*) ((ENTITY_SLOT*) o)->home_building.p;
 				if (*(unsigned char*) (MEISTER_TRADE_ADDR_7F4CA2 +
 				    tp->slot_index.u16 *
 				    0x21c) == 6) {
@@ -361,14 +361,14 @@ dump_stock:
 				}
 			}
 		}
-		*(int*) (o + 0x1b4) |= 0x200;
+		((ENTITY_SLOT*) o)->f_1b4.s32 |= 0x200;
 	} else {
-		*(int*) (o + 0x1b4) &= ~0x200;
+		((ENTITY_SLOT*) o)->f_1b4.s32 &= ~0x200;
 	}
 
 	/* 0x0334-0x03a7: collect the own stock lanes */
-	gm_CollectBuildingStock(*(char**) (o + 0x16c), &v.s1, 1);
-	gm_CollectBuildingStock(*(char**) (o + 0x16c), &v.s3, 0);
+	gm_CollectBuildingStock(((ENTITY_SLOT*) o)->home_building.p, &v.s1, 1);
+	gm_CollectBuildingStock(((ENTITY_SLOT*) o)->home_building.p, &v.s3, 0);
 
 	/* 0x03a7-0x0420: drop producer requests already being handled */
 	for (i = 0; i < ai_ResourceCount; i++) {
@@ -391,7 +391,7 @@ dump_stock:
 		cm_RequestChangeAttribute();
 	}
 
-	tp = (BUILDING_RECORD*) *(char**) (o + 0x16c);
+	tp = (BUILDING_RECORD*) ((ENTITY_SLOT*) o)->home_building.p;
 	type = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned char) tp->type.c].category;
 	if (type == 0xd || type == 0xb || type == 0xc) {
 		/* 0x0420-0x04b7: drop town requests already being handled */
@@ -418,14 +418,14 @@ dump_stock:
 	}
 
 	/* 0x04b7: request loop head */
-	tp = (BUILDING_RECORD*) *(char**) (o + 0x16c);
+	tp = (BUILDING_RECORD*) ((ENTITY_SLOT*) o)->home_building.p;
 	r = gm_QueryEntities(tp->f_5d.s32, 3, 6, 4, 0x1d, 3,
 	    tp->slot_index.u16);
 next_request:
 	if (r == 0) {
 		return 1;
 	}
-	tp = (BUILDING_RECORD*) *(char**) (o + 0x16c);
+	tp = (BUILDING_RECORD*) ((ENTITY_SLOT*) o)->home_building.p;
 	if (r->f_1c.s32 != tp->entity_id.s32) {
 		goto tail;
 	}
@@ -451,7 +451,7 @@ next_request:
 	}
 
 	/* 0x0572-0x05f0: is the cart already unloaded? */
-	x = he_StartHandlungSearch(2, 0, 0xb, 3, *(int*) (*(char**) (o + 0x16c) + 1));
+	x = he_StartHandlungSearch(2, 0, 0xb, 3, *(int*) (((ENTITY_SLOT*) o)->home_building.p + 1));
 	while (x != 0) {
 		if (x->f_ac.s32 == r->entity_id.s32) {
 			goto tail;
@@ -486,7 +486,7 @@ next_request:
 			continue;
 		}
 		id = v.s2.ids[i];
-		sprintf(v.line, (char*) MEISTER_TRADE_ADDR_67E634, *(char**) (o + 0x16c) + 5,
+		sprintf(v.line, (char*) MEISTER_TRADE_ADDR_67E634, ((ENTITY_SLOT*) o)->home_building.p + 5,
 		    v.s2.vals[i], ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]) + 1);
 		pr = 0;
 		for (pp = (Prod*) PRODUCER_TABLE_BASE; pp < (Prod*) TOWN_STOCK_TABLE_BASE &&
@@ -507,7 +507,7 @@ next_request:
 				continue;
 			}
 			sprintf(v.line, (char*) MEISTER_TRADE_ADDR_67E600,
-			    *(char**) (o + 0x16c) + 5,
+			    ((ENTITY_SLOT*) o)->home_building.p + 5,
 			    ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]) + 1);
 			tmp = v.s1.caps[j] - v.s1.vals[j];
 			if (v.s2.vals[i] < tmp) {
@@ -537,7 +537,7 @@ next_request:
 				continue;
 			}
 			sprintf(v.line, (char*) MEISTER_TRADE_ADDR_67E5D0,
-			    *(char**) (o + 0x16c) + 5,
+			    ((ENTITY_SLOT*) o)->home_building.p + 5,
 			    ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]) + 1);
 			tmp = gm_GetStorageSlotCapacity(bld, id);
 			if (v.s2.vals[i] < tmp) {
@@ -569,7 +569,7 @@ next_request:
 				continue;
 			}
 			sprintf(v.line, (char*) MEISTER_TRADE_ADDR_67E588,
-			    *(char**) (o + 0x16c) + 5,
+			    ((ENTITY_SLOT*) o)->home_building.p + 5,
 			    v.s1.vals[j],
 			    ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]) + 1);
 			price = gm_GetSeasonPrice(id, gm_ActiveTownIndex);
@@ -580,8 +580,8 @@ next_request:
 			cm_SendSellObjekt(-1, *(int*) (bld + 2), id,
 			    v.s1.vals[j], gm_ActiveTownIndex, tmp);
 			price = (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex) +
-			    *(int*) (o + 0x1b8);
-			*(int*) (o + 0x1b8) = price;
+			    ((ENTITY_SLOT*) o)->f_1b8;
+			((ENTITY_SLOT*) o)->f_1b8 = price;
 			v.s1.ids[j] = 0;
 			v.s1.vals[j] = 0;
 			tmp = gm_GetStorageSlotCapacity(bld, id);
@@ -605,7 +605,7 @@ no_market:
 		/* 0x0970-0x0aa0: cart item without a market place */
 		if (v.s2.vals[i] != 0) {
 			sprintf(v.line, (char*) MEISTER_TRADE_ADDR_67E540,
-			    *(char**) (o + 0x16c) + 5, v.s2.vals[i],
+			    ((ENTITY_SLOT*) o)->home_building.p + 5, v.s2.vals[i],
 			    ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]) + 1);
 			price = gm_GetSeasonPrice(id, gm_ActiveTownIndex);
 			sprintf(v.line, (char*) MEISTER_TRADE_ADDR_67E358, -1,
@@ -615,8 +615,8 @@ no_market:
 			cm_SendSellObjekt(-1, *(int*) (bld + 2), id,
 			    v.s2.vals[i], gm_ActiveTownIndex, tmp);
 			price = (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex) +
-			    *(int*) (o + 0x1b8);
-			*(int*) (o + 0x1b8) = price;
+			    ((ENTITY_SLOT*) o)->f_1b8;
+			((ENTITY_SLOT*) o)->f_1b8 = price;
 			v.s2.ids[i] = 0;
 			v.s2.vals[i] = 0;
 		}
@@ -785,7 +785,7 @@ next_auto:
 			}
 			if (!gm_FindCityItemHolder(pr->id)) {
 				sprintf(v.line, (char*) MEISTER_TRADE_ADDR_67E4E8,
-				    *(char**) (o + 0x16c) + 5, pr->qty18,
+				    ((ENTITY_SLOT*) o)->home_building.p + 5, pr->qty18,
 				    (char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[
 				    pr->id] + 1);
 				price = gm_GetSeasonPrice(pr->id,
@@ -884,7 +884,7 @@ next_auto:
 			}
 		}
 		{
-			BUILDING_RECORD* tpx = (BUILDING_RECORD*) *(char**) (o + 0x16c);
+			BUILDING_RECORD* tpx = (BUILDING_RECORD*) ((ENTITY_SLOT*) o)->home_building.p;
 			int s = v.m.slots[0];
 
 			if (s == -1) {
@@ -901,7 +901,7 @@ next_auto:
 			v.m.flag2 = 1;
 			v.m.f58 = r->entity_id.s32;
 			v.m.f5c = s;
-			v.m.f60 = *(int*) (o + 4);
+			v.m.f60 = ((ENTITY_SLOT*) o)->entity_id.s32;
 			if (*(int*) MEISTER_TRADE_ADDR_100B0A4 == 0) {
 				cm_SendCopyEntityData((int) &v.m);
 				ai_DispatchedTradeCount = ai_DispatchedTradeCount + 1;
@@ -911,7 +911,7 @@ next_auto:
 
 tail:
 	{
-		BUILDING_RECORD* tpx = (BUILDING_RECORD*) *(char**) (o + 0x16c);
+		BUILDING_RECORD* tpx = (BUILDING_RECORD*) ((ENTITY_SLOT*) o)->home_building.p;
 		char* nx = (char*) gm_QueryEntities(tpx->f_5d.s32, 3, 6,
 		    4, 0x1d, 3, tpx->slot_index.u16);
 

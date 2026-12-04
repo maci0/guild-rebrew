@@ -1,5 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char str_empty[];
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/client_actions.h"
@@ -33,9 +35,9 @@ void __cdecl he_StartAction0x2e(char* entity)
 	char* p;
 	int v4;
 
-	firstEntity = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (entity + 0xac));
-	secondEntity = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (entity + 0xb0));
-	*(int*) (entity + 0x84) = -1;
+	firstEntity = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) entity)->f_ac.s32);
+	secondEntity = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) entity)->f_b0);
+	((HE_ACTION_RECORD*) entity)->f_84 = -1;
 	if ((entity[0x78] & 2) == 0) {
 		return;
 	}
@@ -54,13 +56,13 @@ void __cdecl he_StartAction0x2e(char* entity)
 	v4 = -1;
 	p = secondEntity->current_building.p;
 	if (p != 0) {
-		v4 = *(int*) (p + 1);
+		v4 = ((BUILDING_RECORD*) p)->entity_id.s32;
 	}
 	else {
 		p = firstEntity->current_building.p;
 		if (p != 0) {
-			v4 = *(int*) (p + 1);
+			v4 = ((BUILDING_RECORD*) p)->entity_id.s32;
 		}
 	}
-	gm_TryRecordCrime(0x13, 1, *(int*) (entity + 0xb0), *(int*) (entity + 0xac), v4);
+	gm_TryRecordCrime(0x13, 1, ((HE_ACTION_RECORD*) entity)->f_b0, ((HE_ACTION_RECORD*) entity)->f_ac.s32, v4);
 }

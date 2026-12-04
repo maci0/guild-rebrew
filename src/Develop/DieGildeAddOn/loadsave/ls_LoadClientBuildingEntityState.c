@@ -1,6 +1,7 @@
 /* Client building-table reader. Stream is an opaque VFS pointer, not a VFS_FILE. */
 
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 void __cdecl gm_ResetAllEntities(void);
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
@@ -120,33 +121,33 @@ int __cdecl ls_LoadClientBuildingEntityState(void* stream)
 			}
 
 			if (building_entity[0] == 0x1e) {
-				*(int*) (building_entity + 0x71) = (int) m_alloc(0x600, "f3g:PlantMap");
+				((BUILDING_RECORD*) building_entity)->f_71.s32 = (int) m_alloc(0x600, "f3g:PlantMap");
 				for (load_result = 0; load_result < 0x40; load_result++) {
-					if (!ls_ReadVfsDataChecked((void*) (*(int*) (building_entity + 0x71) + load_result * 0x18), 4, 1, stream)) {
+					if (!ls_ReadVfsDataChecked((void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18), 4, 1, stream)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked((void*) (*(int*) (building_entity + 0x71) + load_result * 0x18 + 4), 4, 1, stream)) {
+					if (!ls_ReadVfsDataChecked((void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 4), 4, 1, stream)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked((void*) (*(int*) (building_entity + 0x71) + load_result * 0x18 + 8), 1, 1, stream)) {
+					if (!ls_ReadVfsDataChecked((void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 8), 1, 1, stream)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked((void*) (*(int*) (building_entity + 0x71) + load_result * 0x18 + 9), 1, 1, stream)) {
+					if (!ls_ReadVfsDataChecked((void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 9), 1, 1, stream)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked((void*) (*(int*) (building_entity + 0x71) + load_result * 0x18 + 0xa), 2, 1, stream)) {
+					if (!ls_ReadVfsDataChecked((void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 0xa), 2, 1, stream)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked((void*) (*(int*) (building_entity + 0x71) + load_result * 0x18 + 0x10), 4, 1, stream)) {
+					if (!ls_ReadVfsDataChecked((void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 0x10), 4, 1, stream)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked((void*) (*(int*) (building_entity + 0x71) + load_result * 0x18 + 0xc), 1, 1, stream)) {
+					if (!ls_ReadVfsDataChecked((void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 0xc), 1, 1, stream)) {
 						return 0;
 					}
-					if (!ls_ReadVfsDataChecked((void*) (*(int*) (building_entity + 0x71) + load_result * 0x18 + 0xd), 1, 1, stream)) {
+					if (!ls_ReadVfsDataChecked((void*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 0xd), 1, 1, stream)) {
 						return 0;
 					}
-					*(int*) (*(int*) (building_entity + 0x71) + load_result * 0x18 + 0x14) = 0;
+					*(int*) (((BUILDING_RECORD*) building_entity)->f_71.s32 + load_result * 0x18 + 0x14) = 0;
 				}
 			}
 			else if (building_entity[0] == 0x48 || building_entity[0] == 0x49 || building_entity[0] == 0x4a) {
@@ -157,7 +158,7 @@ int __cdecl ls_LoadClientBuildingEntityState(void* stream)
 					if (!ls_ReadVfsDataChecked(building_entity + 0x65, 0x30, 1, stream)) {
 						return 0;
 					}
-					*(int*) (building_entity + 0x65) = gv_AllocGraveyardField((int) building_entity);
+					((BUILDING_RECORD*) building_entity)->f_65.s32 = gv_AllocGraveyardField((int) building_entity);
 					goto label_tail;
 				}
 				if (load_result == 0) {
@@ -174,7 +175,7 @@ int __cdecl ls_LoadClientBuildingEntityState(void* stream)
 						return 0;
 					}
 					ahm_info = m_alloc(0x3c, "AHM_INFO");
-					*(int*) (building_entity + 0x65) = (int) ahm_info;
+					((BUILDING_RECORD*) building_entity)->f_65.s32 = (int) ahm_info;
 					*ahm_info = invalid_value;
 					goto label_tail;
 				}
@@ -196,12 +197,12 @@ int __cdecl ls_LoadClientBuildingEntityState(void* stream)
 			}
 			else {
 				memset(building_entity + 0x99, 0, 0x10);
-				*(int*) (building_entity + 0x99) |= 1;
-				*(int*) (building_entity + 0xa5) = invalid_value;
+				((BUILDING_RECORD*) building_entity)->f_99 |= 1;
+				((BUILDING_RECORD*) building_entity)->f_a5 = invalid_value;
 			}
 
-			*(int*) (building_entity + 0x30) = 0x1388;
-			*(int*) (building_entity + 0x95) = invalid_value;
+			((BUILDING_RECORD*) building_entity)->f_30 = 0x1388;
+			((BUILDING_RECORD*) building_entity)->f_95 = invalid_value;
 			current_index++;
 		}
 	}

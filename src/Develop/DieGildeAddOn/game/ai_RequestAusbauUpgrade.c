@@ -5,6 +5,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char g_67e348[];
 
@@ -41,8 +42,8 @@ void __cdecl ai_RequestAusbauUpgrade(char* slot, ENTITY_SLOT* entity, int chance
 	}
 	memset(msg, 0, 0xf8);
 	msg[4] = 0x13;
-	*(int*) (msg + 8) = *(int*) (gm_EntityIdField + *(unsigned short*) (entity->home_building.p + 0x27) * 0x21c);
-	*(int*) (msg + 0xc) = *(int*) (entity->home_building.p + 1);
+	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (gm_EntityIdField + *(unsigned short*) (entity->home_building.p + 0x27) * 0x21c);
+	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (entity->home_building.p + 1);
 	msg[0x36] = 1;
 	*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 	*(int*) (msg + 0x58) = *(int*) (slot + 2);

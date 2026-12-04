@@ -4,9 +4,11 @@
  * [esp+N] with the four saved registers pushed is frame offset N-0x10. */
 
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/Units/d2.v1/d2_book_record.h"
 extern char str_Buch[5];
 
-int __cdecl d2_OpenBook(int, int, int, int, int, int, int);
+D2_BOOK_RECORD* __cdecl d2_OpenBook(int, int, int, int, int, int, int);
 void __cdecl d2_UpdatePagedPanel(int);
 void __cdecl d2_DispatchTutorialInput(int, int, int, int);
 int __cdecl gm_FormatEntityName(int, int, int, void*);
@@ -99,7 +101,7 @@ int __cdecl d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int
 {
 	FRAME f;
 	char* tbl;
-	char* book;
+	D2_BOOK_RECORD* book;
 	char* r;
 	char* src;
 	char* dst;
@@ -123,13 +125,13 @@ int __cdecl d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int
 	f.row = tbl + t * 0x24c;
 
 	if (f.row[0] != 4 && f.row[0] != 0x13 && f.row[0] != 0x10) {
-		book = (char*) d2_OpenBook(modelId, (int) str_Buch, 4, 0x62cc04,
+		book = d2_OpenBook(modelId, (int) str_Buch, 4, 0x62cc04,
 			0x62cc18, 0x62cc2c, 0x62cc40);
 	} else {
-		book = (char*) d2_OpenBook(modelId, (int) str_Buch, 4, 0x62cbe4,
+		book = d2_OpenBook(modelId, (int) str_Buch, 4, 0x62cbe4,
 			0x62cc18, 0x62cc2c, 0x62cc40);
 	}
-	f.book = book;
+	f.book = (char *) book;
 	d2_UpdatePagedPanel((int) book);
 	d2_DispatchTutorialInput(0x21, (int) book, 0, 0);
 	gm_FormatEntityName(*(unsigned short*) (buildingRec + 0x27), 1, 2, f.txt7b0);
@@ -143,21 +145,21 @@ int __cdecl d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int
 			*dst++ = c;
 		} while (c != 0);
 	} else {
-		gm_FormatEntityName(*(unsigned short*) r, 1, 1, f.txt204);
+		gm_FormatEntityName(((ENTITY_SLOT*) r)->entity_index.u16, 1, 1, f.txt204);
 	}
-	d2_SetForm(*(int*) (book + 0x228), 3);
-	f.v40 = d2_GetWindowListItem(*(int*) (book + 0x228), 3, 2);
+	d2_SetForm(book->f_228, 3);
+	f.v40 = d2_GetWindowListItem(book->f_228, 3, 2);
 	d2_SetElementValue(f.v40, 0x32, 0x96, *(int*) (buildingRec + 0x3d));
 	if (f.row[0] != 4 && f.row[0] != 0x13 && f.row[0] != 0x10) {
-		f.v44 = d2_GetWindowListItem(*(int*) (book + 0x228), 3, 3);
+		f.v44 = d2_GetWindowListItem(book->f_228, 3, 3);
 		d2_SetElementValue(f.v44, 0, 4, *(int*) (buildingRec + 0x41));
 		d2_SetElementPipeStrings(f.v44, 5, *(int*) 0x1440a78, *(int*) 0x1440a7c,
 			*(int*) 0x1440a80, *(int*) 0x1440a84,
 			*(int*) 0x1440a88);
 	}
-	d2_SetForm(*(int*) (book + 0x228), 3);
+	d2_SetForm(book->f_228, 3);
 	io_AppendText(0x62cbe0);
 	io_AppendText(0x62cbe0);
-	f.msg.f0c = d2_GetWindowListItem(*(int*) (book + 0x228), 3, io_AppendText(0x1a20));
+	f.msg.f0c = d2_GetWindowListItem(book->f_228, 3, io_AppendText(0x1a20));
 	return 0;
 }

@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 
+#include "Develop/DieGildeAddOn/command/cutscene_action_ids.h"
 char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
 void __cdecl cut_SyncEntityTransform(char*, float*, float*, int);
 void __cdecl cut_CancelActorActions(int*);
@@ -18,34 +19,34 @@ int __cdecl cm_ExDispatchCutsceneAction(unsigned char* command, char* result)
 		return 1;
 	e = gm_LookupEntityRecordIn32SlotTable(*(int*) (command + 0x35));
 	switch (command[0x14]) {
-	case 2:
+	case cm_CUT_START_COMBAT_ATTACK:
 		if (e[8] != 0) {
 			cut_SyncEntityTransform(e, (float*) (command + 0x15), (float*) (command + 0x25), *(int*) (command + 0x31));
 			cut_StartCombatAttack((int*) (command + 0x35));
 		}
 		break;
-	case 6:
+	case cm_CUT_CANCEL_ENTITY_ACTION_QUEUE:
 		if (e[8] != 0) {
 			cut_SyncEntityTransform(e, (float*) (command + 0x15), (float*) (command + 0x25), *(int*) (command + 0x31));
 			gm_CancelEntityActionQueue((int*) (command + 0x35));
 		}
 		break;
-	case 1:
+	case cm_CUT_QUEUE_HIDE_CHARACTER:
 		if (e[8] != 0)
 			cut_QueueHideCharacter((int*) (command + 0x35));
 		break;
-	case 4:
+	case cm_CUT_START_GROUND_COLLECT_ACTION:
 		if (e[8] != 0)
 			gm_StartGroundCollectAction((int*) (command + 0x35));
 		break;
-	case 5:
+	case cm_CUT_START_GROUND_PICKUP_ANIMATION:
 		if (e[8] != 0)
 			gm_StartGroundPickupAnimation((int*) (command + 0x35));
 		break;
-	case 7:
+	case cm_CUT_CANCEL_ACTOR_ACTIONS:
 		cut_CancelActorActions((int*) (command + 0x35));
 		break;
-	case 3:
+	case cm_CUT_UPDATE_CONQUER_FLAG:
 		if (e[8] != 0) {
 			cut_SyncEntityTransform(e, (float*) (command + 0x15), (float*) (command + 0x25), *(int*) (command + 0x31));
 			d3_UpdateConquerFlag((int*) (command + 0x35));

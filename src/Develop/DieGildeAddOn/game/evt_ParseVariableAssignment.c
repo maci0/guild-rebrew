@@ -1,5 +1,7 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/script_token_kinds.h"
+#include "Develop/DieGildeAddOn/game/script_value_types.h"
 struct tok_428d50 {
 	int type;
 	union {
@@ -35,7 +37,7 @@ int __cdecl evt_ParseVariableAssignment(struct var_428d50* v)
 
 	idx = 0;
 	evt_ReadToken(*(int*) (evt_CurrentScript + 0x118), &t);
-	if (t.type != 1) {
+	if (t.type != evt_TOKEN_DELIMITER) {
 		goto done;
 	}
 	if (t.u.num == 0x1b) {
@@ -44,29 +46,29 @@ int __cdecl evt_ParseVariableAssignment(struct var_428d50* v)
 	}
 	switch (t.u.num) {
 	case 2:
-		if (v->type == 1) {
+		if (v->type == evt_TYPE_INT) {
 			((int*) v->data)[idx] = evt_EvaluateExpression(0);
-		} else if (v->type == 2) {
+		} else if (v->type == evt_TYPE_BYTE) {
 			v->data[idx] = evt_EvaluateExpression(0);
-		} else if (v->type == 7) {
+		} else if (v->type == evt_TYPE_FLOAT) {
 			((float*) v->data)[idx] = evt_EvaluateExpression(0);
-		} else if (v->type == 6) {
+		} else if (v->type == evt_TYPE_STRING) {
 			if (evt_EvaluateExpression(0) != 0) {
 				strcpy(v->data + idx * 0x60, g_14cb440);
 			}
 		}
 		break;
 	case 3:
-		if (v->type == 1) {
+		if (v->type == evt_TYPE_INT) {
 			((int*) v->data)[idx]++;
-		} else if (v->type == 2) {
+		} else if (v->type == evt_TYPE_BYTE) {
 			v->data[idx]++;
 		}
 		break;
 	case 5:
-		if (v->type == 1) {
+		if (v->type == evt_TYPE_INT) {
 			((int*) v->data)[idx]--;
-		} else if (v->type == 2) {
+		} else if (v->type == evt_TYPE_BYTE) {
 			v->data[idx]--;
 		}
 		break;

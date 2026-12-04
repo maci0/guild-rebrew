@@ -6,6 +6,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 typedef struct {
 	unsigned short f0;
 	int f2;
@@ -123,19 +124,19 @@ void __cdecl d2_RunTechTreeDialog(char* a0, int a1)
 					else
 						item = (int) gm_QueryEntities(*(int*) (a0 + 0x5d), 2, 6, 0, sel);
 					if (!item) {
-						*(unsigned char*) (msg + 0x36) = 1;
+						((HE_MESSAGE_HEADER*) msg)->f_36.u8 = 1;
 						if (*(unsigned char*) ((char *)&((OBJECT_PROTOTYPE*)lpObjektePROT)[sel]) == 6) {
-							*(unsigned char*) (msg + 4) = 0x0c;
-							*(int*) (msg + 0x0c) = *(int*) (a0 + 1);
+							((HE_MESSAGE_HEADER*) msg)->f_4.u8 = 0x0c;
+							((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (a0 + 1);
 							*(int*) (msg + 0x58) = *(int*) (a0 + 1);
 							*(int*) (msg + 0x60) = sel;
 							*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
-							*(int*) (msg + 8) = *(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) *(unsigned short*) (a0 + 0x25)] + 4);
-							*(int*) (msg + 0x5c) = *(int*) (msg + 8);
+							((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) *(unsigned short*) (a0 + 0x25)] + 4);
+							*(int*) (msg + 0x5c) = ((HE_MESSAGE_HEADER*) msg)->f_8.s32;
 						} else {
-							*(int*) (msg + 0x0c) = *(int*) (a0 + 1);
-							*(unsigned char*) (msg + 4) = 2;
-							*(int*) (msg + 8) = *(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) *(unsigned short*) (a0 + 0x25)] + 4);
+							((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (a0 + 1);
+							((HE_MESSAGE_HEADER*) msg)->f_4.u8 = 2;
+							((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) *(unsigned short*) (a0 + 0x25)] + 4);
 							*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 							*(short*) (msg + 0x58) = sel;
 							*(int*) (msg + 0x5c) = q->entity_id.s32;

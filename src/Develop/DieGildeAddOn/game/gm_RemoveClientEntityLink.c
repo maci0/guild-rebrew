@@ -3,6 +3,8 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include "Develop/DieGildeAddOn/game/ch_character_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 int __cdecl cm_SendSetHE(int a, char* q);
 int __cdecl d3_GetContextIndex(int x);
 void __cdecl d3_SelectSceneContext(int a, int b);
@@ -21,11 +23,11 @@ void __cdecl gm_RemoveClientEntityLink(char* p)
 	save = d3_CurrentContextIndex;
 	q = *(char**) (p + 0x24);
 	if (q != 0 && (q[0x78] & 2)) {
-		*(int*) (q + 0x84) = cm_SendSetHE(-1, q);
+		((HE_ACTION_RECORD*) q)->f_84 = cm_SendSetHE(-1, q);
 	}
 	r = *(char**) (p + 0x3b);
 	if (r != 0) {
-		d3_SelectSceneContext(d3_GetContextIndex(*(int*) (r + 0x88)), 1);
+		d3_SelectSceneContext(d3_GetContextIndex(((CH_CHARACTER_RECORD*) r)->f_88), 1);
 		ch_DestroyCharacter(r);
 		d3_SelectSceneContext(save, 1);
 	}

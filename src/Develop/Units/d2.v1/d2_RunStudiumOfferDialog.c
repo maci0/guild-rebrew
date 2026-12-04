@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Player {
 	char name[0x2f4];
 } Player;
@@ -109,14 +110,14 @@ int __cdecl d2_RunStudiumOfferDialog(int unused, unsigned short* p)
 					if (d2_CurrentElementId == ids[i]) {
 						m.b36 = 0x12;
 						m.b4 = 0x5f;
-						m.f8 = *(int*) (p + 2);
+						m.f8 = ((ENTITY_SLOT*) p)->entity_id.s32;
 						m.fc = -1;
 						m.f58 = ((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 						m.b64 = shares[i].kind;
 						m.b65 = shares[i].goal;
 						m.f60 = shares[i].amount;
 						cm_SendCopyEntityData(&m);
-						cm_RequestChangeBits(*(int*) (p + 2), 0x1c8, 4, 0x10000, 0);
+						cm_RequestChangeBits(((ENTITY_SLOT*) p)->entity_id.s32, 0x1c8, 4, 0x10000, 0);
 						result = 1;
 						d2_DialogCloseRequested = 1;
 						break;

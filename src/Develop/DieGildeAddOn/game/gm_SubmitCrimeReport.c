@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
+#include "Develop/DieGildeAddOn/command/cm_crime_report.h"
 int __cdecl gm_GetLawEntry(int idx, void* dst);
 char* __cdecl gm_LookupEntityRecordById(int a1);
 int __cdecl gm_ResolveEntityById(char** out, int a2, int a3, int a4);
@@ -29,6 +30,7 @@ typedef struct {
 int __cdecl gm_SubmitCrimeReport(int idx, int id, int actorId, int targetId, int locationId)
 {
 	char rec[36];
+	CM_CRIME_REPORT* rec_record = (CM_CRIME_REPORT*) rec;
 	CRIME_REPORT_MSG msg;
 	char* h1;
 	int origActorId;
@@ -43,39 +45,39 @@ int __cdecl gm_SubmitCrimeReport(int idx, int id, int actorId, int targetId, int
 	h1 = gm_LookupEntityRecordById(origActorId);
 	gm_LookupEntityRecordById(targetId);
 	gm_ResolveEntityById((char**)&actorId, 0, 0, locationId);
-	switch ((unsigned char) *(int*) (rec + 0x14)) {
+	switch ((unsigned char) rec_record->f_14) {
 	case 1:
-		if (*(int*) (rec + 0x18) != id) {
+		if (rec_record->f_18 != id) {
 			goto fail;
 		}
 		break;
 	case 2:
-		if (*(int*) (rec + 0x18) == id) {
+		if (rec_record->f_18 == id) {
 			goto fail;
 		}
 		break;
 	case 6:
-		if (*(int*) (rec + 0x18) > id) {
+		if (rec_record->f_18 > id) {
 			goto fail;
 		}
 		break;
 	case 5:
-		if (*(int*) (rec + 0x18) >= id) {
+		if (rec_record->f_18 >= id) {
 			goto fail;
 		}
 		break;
 	case 4:
-		if (*(int*) (rec + 0x18) < id) {
+		if (rec_record->f_18 < id) {
 			goto fail;
 		}
 		break;
 	case 3:
-		if (*(int*) (rec + 0x18) <= id) {
+		if (rec_record->f_18 <= id) {
 			goto fail;
 		}
 		break;
 	case 7:
-		if (*(int*) (rec + 0x18) == id || *(int*) (rec + 0x18) == 2) {
+		if (rec_record->f_18 == id || rec_record->f_18 == 2) {
 			goto fail;
 		}
 		break;
@@ -96,7 +98,7 @@ int __cdecl gm_SubmitCrimeReport(int idx, int id, int actorId, int targetId, int
 	msg.e = rec[0];
 	msg.b = targetId;
 	msg.c = origActorId;
-	msg.d = *(short*) (rec + 0x10);
+	msg.d = rec_record->f_10;
 	msg.h = 1;
 	msg.g = locationId;
 	return cm_SendAddStraftat(&msg);

@@ -2,6 +2,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
 char* __cdecl gm_LookupEntityRecordById(int id);
@@ -52,7 +53,7 @@ void __cdecl he_UpdateEvent0a1(char* entity)
 		ids++;
 		i--;
 	} while (i != 0);
-	v = *(int*) (entity + 0x70);
+	v = ((HE_ACTION_RECORD*) entity)->f_70;
 	if (v == -1 || v == -2 || n == 0) {
 		for (i = 0; i < n; i++) {
 			he_AssignActionSlot(0, 0, *(unsigned short*) objs[i], 0);
@@ -62,13 +63,13 @@ void __cdecl he_UpdateEvent0a1(char* entity)
 	}
 	if (v == 0) {
 	mode = -1;
-	if (*(int*) (entity + 0xb0) > 0) {
+	if (((HE_ACTION_RECORD*) entity)->f_b0 > 0) {
 		found = he_FindNextTargetBuilding0a1(entity);
 		flag = 1;
-		*(int*) (entity + 0xbc) = *(int*) (entity + 0xbc) + 1;
+		((HE_ACTION_RECORD*) entity)->f_bc = ((HE_ACTION_RECORD*) entity)->f_bc + 1;
 	}
 	else {
-		gm_ResolveEntityById((void**) &found, 0, 0, *(int*) (entity + 0x10));
+		gm_ResolveEntityById((void**) &found, 0, 0, ((HE_ACTION_RECORD*) entity)->f_10);
 		flag = 0;
 		if (found != 0) {
 			q = (char*) gm_SetupEntityQuery((unsigned char*) found);
@@ -78,29 +79,29 @@ void __cdecl he_UpdateEvent0a1(char* entity)
 		}
 	}
 	if (found == 0) {
-		*(int*) (entity + 0x70) = -1;
+		((HE_ACTION_RECORD*) entity)->f_70 = -1;
 		*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
 		return;
 	}
-	*(int*) (entity + 0xd0) = *(int*) (found + 1);
+	((HE_ACTION_RECORD*) entity)->f_d0.s32 = *(int*) (found + 1);
 	for (i = 0; i < n; i++) {
 		o = (char*) objs[i];
 		he_AssignActionSlot(0, 0, *(unsigned short*) o, entity);
 		cm_SendCancelCharacterActions(*(int*) (o + 4));
 		ch_StartMovement(*(int*) (o + 4), *(int*) (found + 1), mode, 0, flag, "Bettler");
 	}
-	*(int*) (entity + 0x70) = 1;
+	((HE_ACTION_RECORD*) entity)->f_70 = 1;
 	*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
 	gm_AddTime(entity + 0x52, 0, 10, 0);
 		return;
 	}
-		gm_ResolveEntityById((void**) &found, 0, 0, *(int*) (entity + 0xd0));
+		gm_ResolveEntityById((void**) &found, 0, 0, ((HE_ACTION_RECORD*) entity)->f_d0.s32);
 		if (found == 0) {
-			*(int*) (entity + 0x70) = -1;
+			((HE_ACTION_RECORD*) entity)->f_70 = -1;
 			*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
 			return;
 		}
-		if (*(int*) (entity + 0x70) == 1) {
+		if (((HE_ACTION_RECORD*) entity)->f_70 == 1) {
 			char anim[10][64] = {
 				"zirkus/anfeuern",
 				"zirkus/handstand",
@@ -116,24 +117,24 @@ void __cdecl he_UpdateEvent0a1(char* entity)
 
 			for (i = 0; i < n; i++) {
 				if (gm_IsEntityAtBuilding((char*) objs[i], (char*) found) == 0) {
-					*(int*) (entity + 0x70) = 1;
+					((HE_ACTION_RECORD*) entity)->f_70 = 1;
 					*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
 					gm_AddTime(entity + 0x52, 0, 5, 0);
 					return;
 				}
 			}
-			if (*(int*) (entity + 0xb0) <= 0) {
+			if (((HE_ACTION_RECORD*) entity)->f_b0 <= 0) {
 				for (i = 0; i < n; i++) {
 					he_AssignActionSlot(0, 0, *(unsigned short*) objs[i], 0);
 				}
 				he_AwardEvent0a1Yield(entity);
-				*(int*) (entity + 0x70) = -1;
+				((HE_ACTION_RECORD*) entity)->f_70 = -1;
 				*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
 				return;
 			}
 			*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
 			gm_AddTime(entity + 0x52, 2, 0, 0);
-			*(int*) (entity + 0x70) = 2;
+			((HE_ACTION_RECORD*) entity)->f_70 = 2;
 			for (i = 0; i < n; i++) {
 				o = (char*) objs[i];
 				if (*(int*) (o + 0x184) != 0) {
@@ -148,14 +149,14 @@ void __cdecl he_UpdateEvent0a1(char* entity)
 			}
 			return;
 		}
-		if (*(int*) (entity + 0x70) == 2) {
+		if (((HE_ACTION_RECORD*) entity)->f_70 == 2) {
 			for (i = 0; i < n; i++) {
 				cm_SendCancelCharacterActions(*(int*) (objs[i] + 4));
 			}
 			he_AccumulateEvent0a1Yield(entity, n);
-			*(int*) (entity + 0xb0) = *(int*) (entity + 0xb0) - 0x78;
+			((HE_ACTION_RECORD*) entity)->f_b0 = ((HE_ACTION_RECORD*) entity)->f_b0 - 0x78;
 			*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
-			*(int*) (entity + 0x70) = 0;
+			((HE_ACTION_RECORD*) entity)->f_70 = 0;
 		}
 	}
 }

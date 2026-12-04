@@ -9,6 +9,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef pos14_7f4c00 Tbebe;
 
 
@@ -128,7 +129,7 @@ void __cdecl d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 	d2_DrawSegmentedBar(x / 2 - 0x23, 0x3c, *(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x80 + broadcastSlot), 0x4df);
 	d2_SetForm(h, 3);
 	if (slot != 0) {
-		io_AppendText((char*) (0x16b3), *(unsigned char*) (slot + 0xae) + 0x16b7, broadcastSlot + 0x16b7);
+		io_AppendText((char*) (0x16b3), ((HE_ACTION_RECORD*) slot)->f_ac.u8[2] + 0x16b7, broadcastSlot + 0x16b7);
 	} else if (*(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x80 + broadcastSlot) >= 0xfc) {
 		io_AppendText((char*) (0x16b2));
 	} else if (*(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x194) >= (int) color) {

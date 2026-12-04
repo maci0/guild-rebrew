@@ -1,5 +1,6 @@
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
 
 // SIZE 0xf8
@@ -40,7 +41,7 @@ void __cdecl he_SendZigeunerMsg9f(char* a, char* b)
 
 	memset(&m, 0, sizeof(m));
 	m.b4 = 0x9f;
-	m.f8 = *(int*) (b + 4);
+	m.f8 = ((ENTITY_SLOT*) b)->entity_id.s32;
 	m.fc = -1;
 	m.pos = gm_GameTime;
 	m.b36 = 1;
@@ -54,5 +55,5 @@ void __cdecl he_SendZigeunerMsg9f(char* a, char* b)
 	}
 	io_FormatTextBuffer(buf1, 0x41e3);
 	io_FormatTextBuffer(buf2, id, buf1);
-	he_PostEntityMessage(*(int*) (b + 4), -1, buf2, 1, 0x5fb, tag);
+	he_PostEntityMessage(((ENTITY_SLOT*) b)->entity_id.s32, -1, buf2, 1, 0x5fb, tag);
 }

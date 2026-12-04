@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 void __cdecl io_FormatTextBuffer(void* out, int id, ...);
 void* __cdecl gm_LookupEntityRecordById(int id);
 void* __cdecl d2_OpenTargetPicker(void* desc, void* buf, int a, int b);
@@ -32,10 +33,10 @@ int __cdecl gm_ObjSetEntityFlag0x200000(char* actor, char* action)
 	if (p == 0) {
 		return 0;
 	}
-	cm_RequestChangeBits(*(int*) ((char*) p + 4), 0x1cc, 4, 0x200000, 0);
+	cm_RequestChangeBits(((ENTITY_SLOT*) p)->entity_id.s32, 0x1cc, 4, 0x200000, 0);
 	*(int*) (action + 0x10) = 1;
 	if (actor[2] == 6) {
-		io_FormatTextBuffer(bufA, 0x10a7, *(unsigned short*) p);
+		io_FormatTextBuffer(bufA, 0x10a7, ((ENTITY_SLOT*) p)->entity_index.u16);
 		io_FormatTextBuffer(bufB, 0xfe8, bufA);
 		d2_ShowUseObjDialog(bufB);
 	}

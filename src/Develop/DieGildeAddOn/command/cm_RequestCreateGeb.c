@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 typedef struct {
 	int v[4];
 } quad16;
@@ -21,7 +22,7 @@ int __cdecl cm_RequestCreateGeb(int a, int b, float* v, tri12* w)
 {
 	char buf[0x19c];
 
-	buf[0] = 0x4c;
+	buf[0] = cmdt_CREATE_GEB;
 	if (b == 0)
 		return -1;
 	*(int*) (buf + 0x10) = a;

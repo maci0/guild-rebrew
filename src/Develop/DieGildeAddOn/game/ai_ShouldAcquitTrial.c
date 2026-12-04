@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -28,8 +29,8 @@ int __cdecl ai_ShouldAcquitTrial(unsigned short* assessor, char* trial)
 	}
 	accused = gm_LookupEntityRecordById(*(int*) (trial + 0x18));
 	accuser = gm_LookupEntityRecordById(*(int*) (trial + 0x14));
-	favorAccused = gm_CalcEntityFavor(*(unsigned short*) accused, *assessor, 1) * 0.01f;
-	favorAccuser = gm_CalcEntityFavor(*(unsigned short*) accuser, *assessor, 1) * 0.01f;
+	favorAccused = gm_CalcEntityFavor(((ENTITY_SLOT*) accused)->entity_index.u16, *assessor, 1) * 0.01f;
+	favorAccuser = gm_CalcEntityFavor(((ENTITY_SLOT*) accuser)->entity_index.u16, *assessor, 1) * 0.01f;
 	if (gm_HasActiveSpecialObject(accused, 0x22e) != 0) {
 		favorAccused = favorAccused + 0.1f;
 		favorAccuser = favorAccuser - 0.1f;

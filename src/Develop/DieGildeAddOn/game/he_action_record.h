@@ -17,7 +17,26 @@ typedef struct HE_ACTION_RECORD {
     int f_10; /* +0x010 */
     int f_14; /* +0x014 */
     int f_18; /* +0x018 */
-    unsigned char pad_1c[0x54]; /* +0x01c */
+    unsigned char pad_1c[0x28]; /* +0x01c */
+    int f_44; /* +0x044 */
+    unsigned char pad_48[0xa]; /* +0x048 */
+    int f_52; /* +0x052 */
+    union { /* +0x056 */
+        short s16;
+        unsigned short u16;
+    } f_56;
+    int f_58; /* +0x058 */
+    unsigned char pad_5c[0x2]; /* +0x05c */
+    union { /* +0x05e */
+        short s16;
+        unsigned short u16;
+    } f_5e;
+    int f_60; /* +0x060 */
+    unsigned char pad_64[0x2]; /* +0x064 */
+    int f_66; /* +0x066 */
+    unsigned char pad_6a[0x2]; /* +0x06a */
+    unsigned short f_6c; /* +0x06c */
+    unsigned char pad_6e[0x2]; /* +0x06e */
     int f_70; /* +0x070 */
     void *slot; /* +0x074 */
     union { /* +0x078 */
@@ -29,10 +48,18 @@ typedef struct HE_ACTION_RECORD {
     unsigned char pad_80[0x4]; /* +0x080 */
     int f_84; /* +0x084 */
     union { /* +0x088 */
+        int *ip;
         int s32;
         unsigned char *up;
     } f_88;
-    unsigned char pad_8c[0x20]; /* +0x08c */
+    int f_8c; /* +0x08c */
+    unsigned char pad_90[0x2]; /* +0x090 */
+    int f_92; /* +0x092 */
+    unsigned char pad_96[0xc]; /* +0x096 */
+    float f_a2; /* +0x0a2 */
+    int f_a6; /* +0x0a6 */
+    unsigned char f_aa; /* +0x0aa */
+    unsigned char pad_ab[0x1]; /* +0x0ab */
     union { /* +0x0ac..+0x0af */
         int s32;
         unsigned short u16;
@@ -43,35 +70,69 @@ typedef struct HE_ACTION_RECORD {
     union { /* +0x0b4 */
         float f32;
         int s32;
+        unsigned int u32;
+        short s16;
         unsigned short u16;
+        char c;
         unsigned char u8;
     } f_b4;
     int f_b8; /* +0x0b8 */
     int f_bc; /* +0x0bc */
     int f_c0; /* +0x0c0 */
     union { /* +0x0c4 */
+        float f32;
         int s32;
+        unsigned int u32;
+        short s16;
         char c;
+        unsigned char u8;
     } f_c4;
     union { /* +0x0c8 */
         char *p;
         int s32;
+        short s16;
+        unsigned char u8;
     } f_c8;
-    unsigned char pad_cc[0x4]; /* +0x0cc */
-    union { /* +0x0d0 */
+    union { /* +0x0cc */
         float f32;
         int s32;
+        unsigned int u32;
+        short s16;
+        char c;
+    } f_cc;
+    union { /* +0x0d0..+0x0d3 */
+        float f32;
+        int s32;
+        unsigned int u32;
+        char c[4];
+        unsigned char u8[4];
     } f_d0;
     int f_d4; /* +0x0d4 */
     int f_d8; /* +0x0d8 */
-    unsigned char pad_dc[0x4]; /* +0x0dc */
+    union { /* +0x0dc */
+        int s32;
+        char c;
+    } f_dc;
     int f_e0; /* +0x0e0 */
     int f_e4; /* +0x0e4 */
     int f_e8; /* +0x0e8 */
     int f_ec; /* +0x0ec */
-    unsigned char pad_f0[0x1]; /* +0x0f0 */
+    union { /* +0x0f0 */
+        char c;
+        unsigned char u8;
+    } f_f0;
     char f_f1; /* +0x0f1 */
-    unsigned char pad_f2[0x5a]; /* +0x0f2 */
+    char f_f2; /* +0x0f2 */
+    unsigned char pad_f3[0x1]; /* +0x0f3 */
+    int f_f4; /* +0x0f4 */
+    unsigned char pad_f8[0x4]; /* +0x0f8 */
+    union { /* +0x0fc */
+        int s32;
+        unsigned int u32;
+    } f_fc;
+    unsigned char pad_100[0x4]; /* +0x100 */
+    char f_104; /* +0x104 */
+    unsigned char pad_105[0x47]; /* +0x105 */
 } HE_ACTION_RECORD;
 #pragma pack(pop)
 

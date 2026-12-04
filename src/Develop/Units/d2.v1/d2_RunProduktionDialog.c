@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #if defined(REBREW_GOLDDE)
 #define PROD_WORKER_IDS 0x78b450
 #define PROD_WORKER_END 0x78b950
@@ -254,9 +255,9 @@ unsigned int __cdecl d2_RunProduktionDialog(unsigned char* building)
 									if (val != 0xffff) {
 										int got;
 
-										got = gm_QueryEntities(*(int*) (entry + 0x14), 1, 0, val);
+										got = gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, val);
 										if (!got ||
-										    *(int*) (got + 0xe) < (int) q[-4]) {
+										    ((OBJECT_INSTANCE*) got)->f_e < (int) q[-4]) {
 											ok = 0;
 										}
 									}
@@ -288,21 +289,21 @@ unsigned int __cdecl d2_RunProduktionDialog(unsigned char* building)
 										}
 										v34 = *(unsigned int*) (p + 1);
 										tmpl[0x04] = 4;
-										*(unsigned int*) (tmpl + 0x08) = v33;
-										*(int*) (tmpl + 0x0c) = v34;
-										*(int*) (tmpl + 0x10) = 0;
-										*(int*) (tmpl + 0x14) = 0;
-										*(int*) (tmpl + 0x28) = *(int*) PROD_CLOCK_0;
-										*(int*) (tmpl + 0x2c) = *(int*) PROD_CLOCK_4;
-										*(int*) (tmpl + 0x30) = *(int*) PROD_CLOCK_8;
-										*(unsigned short*) (tmpl + 0x34) =
+										((HE_MESSAGE_HEADER*) tmpl)->f_8.u32 = v33;
+										((HE_MESSAGE_HEADER*) tmpl)->f_c.s32 = v34;
+										((HE_MESSAGE_HEADER*) tmpl)->f_10 = 0;
+										((HE_MESSAGE_HEADER*) tmpl)->f_14 = 0;
+										((HE_MESSAGE_HEADER*) tmpl)->f_28 = *(int*) PROD_CLOCK_0;
+										((HE_MESSAGE_HEADER*) tmpl)->f_2c.s32 = *(int*) PROD_CLOCK_4;
+										((HE_MESSAGE_HEADER*) tmpl)->f_30 = *(int*) PROD_CLOCK_8;
+										((HE_MESSAGE_HEADER*) tmpl)->f_34.u16 =
 										    *(unsigned short*) PROD_CLOCK_12;
 										tmpl[0x36] = 1;
 										*(unsigned short*) (tmpl + 0x58) =
 										    *(unsigned short*) (row + PROD_ROWS);
 										*(int*) (tmpl + 0x5c) = 0xffffffff;
 										*(int*) (tmpl + 0x68) = v34;
-										*(int*) (tmpl + 0x6c) = *(int*) (entry + 2);
+										*(int*) (tmpl + 0x6c) = ((OBJECT_INSTANCE*) entry)->entity_id.s32;
 										found = cm_SendCopyEntityData(tmpl);
 										if (found != -1) {
 											while (!cm_GetCommandStatus(found)) {
@@ -373,7 +374,7 @@ after_input:
 			OBJECT_INSTANCE* shop;
 			int* cell;
 
-			shop = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (limit + 0x14), 1, 5);
+			shop = (OBJECT_INSTANCE*) gm_QueryEntities(((OBJECT_INSTANCE*) limit)->children, 1, 5);
 			n = count;
 			if (shop) {
 				cell = (int*) (count * 0x58 + PROD_ROWS);
@@ -427,7 +428,7 @@ after_input:
 						cells[4] = *(unsigned short*) (off + r3[-0x14] * 0x41 +
 						                               (int) lpObjektePROT);
 						if (*cells) {
-							got = gm_QueryEntities(*(int*) (entry + 0x14), 1, 0, *cells);
+							got = gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, *cells);
 							if (!(got)) {
 								*r3 = 0;
 							} else {
@@ -448,7 +449,7 @@ after_input:
 					} while (off < 0x2e);
 					*r3 = *(unsigned short*) (r3[-0x14] * 0x41 + 0x36 +
 					                          (int) lpObjektePROT) * *r3;
-					got = gm_QueryEntities(*(int*) (entry + 0x14), 1, 0, r3[-0x14]);
+					got = gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, r3[-0x14]);
 					if (got) {
 						r3[1] = gm_GetMsgField(entry, got);
 					} else {

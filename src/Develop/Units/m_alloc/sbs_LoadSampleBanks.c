@@ -1,3 +1,4 @@
+#include "Develop/Units/Msx/sbs_set_record.h"
 #pragma optimize("y", off)
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -22,7 +23,7 @@ int __cdecl sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 	char buf[0x100];
 	int result;
 	void* tail;
-	void* prev;
+	SBS_SET_RECORD* prev;
 	void* node;
 	void* hdr;
 	char* p;
@@ -141,7 +142,7 @@ after_banks:
 		}
 		node = m_alloc(0x40, "sbs_Load");
 		if (prev != 0) {
-			*(void**) ((char*) prev + 0x3c) = node;
+			prev->f_3c.vp = node;
 		} else {
 			*(void**) (sbs_BankManager + 0x3c) = node;
 		}

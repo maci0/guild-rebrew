@@ -1,6 +1,7 @@
 // SIZE 0x8
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/d3/d3_quadtree_record.h"
 typedef struct Link {
 	char* e;
 	struct Link* next;
@@ -19,12 +20,12 @@ char* __cdecl d3_BuildSceneQuadtree(int node, int mask, int split_limit, int max
 	Link* l;
 
 	ctx = m_PoolAlloc(g_6b89a0, 0x48, 0x40);
-	*(int*) (ctx + 0x44) = mask;
-	*(int*) (ctx + 0x34) = split_limit;
-	*(int*) (ctx + 0x38) = max_depth;
+	((D3_QUADTREE_RECORD*) ctx)->f_44 = mask;
+	((D3_QUADTREE_RECORD*) ctx)->f_34 = split_limit;
+	((D3_QUADTREE_RECORD*) ctx)->f_38 = max_depth;
 	d3_VisitSceneObjects(d3_ActiveScene, node, mask, d3_CollectActiveMeshObjects, ctx);
 	d3_SplitQuadtreeNode(ctx, split_limit, 1, max_depth);
-	if (*(int*) (ctx + 0x30) == 0) {
+	if (((D3_QUADTREE_RECORD*) ctx)->f_30 == 0) {
 		m_pool_free(g_6b89a0, ctx);
 		return 0;
 	}

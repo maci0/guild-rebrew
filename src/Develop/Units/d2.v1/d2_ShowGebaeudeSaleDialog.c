@@ -33,9 +33,9 @@ void __cdecl d2_ShowGebaeudeSaleDialog(char* e)
 	int saved;
 	int r;
 
-	id = *(int*) (e + 1);
+	id = ((BUILDING_RECORD*) e)->entity_id.s32;
 	u = he_StartHandlungSearch(1, 0, 0x1b);
-	while (u != 0 && u->f_ac.s32 != *(int*) (e + 1)) {
+	while (u != 0 && u->f_ac.s32 != ((BUILDING_RECORD*) e)->entity_id.s32) {
 		u = he_fn_Handlung();
 	}
 	win = d2_LoadForm(0, 0, "Panel\\Gebaeude_Verkaufen_pergament");
@@ -46,7 +46,7 @@ void __cdecl d2_ShowGebaeudeSaleDialog(char* e)
 	main_RunFrameLoop((void*) 0, 0x677c7);
 	do {
 		r = (int) gm_SearchTable67(id);
-		if ((*(unsigned short*) (e + 0x5a) & 0x0400) || r == 0) {
+		if ((((BUILDING_RECORD*) e)->f_5a.u16 & 0x0400) || r == 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		if (io_RightButtonReleased != 0) {
@@ -54,7 +54,7 @@ void __cdecl d2_ShowGebaeudeSaleDialog(char* e)
 		}
 		if (d2_DialogButtonAction == SALE_CONFIRM_ACTION) {
 			if (d2_CurrentElementId == saved) {
-				cm_RequestChangeBits(*(int*) (e + 1), 0x5a, 2, 0, 2);
+				cm_RequestChangeBits(((BUILDING_RECORD*) e)->entity_id.s32, 0x5a, 2, 0, 2);
 				he_FreeAction(u);
 				d2_DialogCloseRequested = 1;
 			}

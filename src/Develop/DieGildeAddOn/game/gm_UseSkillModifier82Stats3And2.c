@@ -2,6 +2,7 @@
 #include <string.h>
 
 // SIZE 0x50
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	int a;
 	int size;
@@ -62,7 +63,7 @@ int __cdecl gm_UseSkillModifier82Stats3And2(unsigned char* obj, int* request)
 		if (e != 0) {
 			struct msg m;
 
-			m.f8 = *(int*) (e + 4);
+			m.f8 = ((ENTITY_SLOT*) e)->entity_id.s32;
 			m.b4 = 0x82;
 			m.fc = -1;
 			m.b36 = 2;
@@ -74,7 +75,7 @@ int __cdecl gm_UseSkillModifier82Stats3And2(unsigned char* obj, int* request)
 			cm_SendCopyEntityData(&m);
 			if (e[2] == 6 || e[2] == 7) {
 				io_FormatTextBuffer(text2, 0xff8);
-				he_PostEntityMessage(*(int*) (e + 4), -1, text2, 0, 0x5fb, 0);
+				he_PostEntityMessage(((ENTITY_SLOT*) e)->entity_id.s32, -1, text2, 0, 0x5fb, 0);
 			}
 			result = 1;
 		} else {
@@ -86,7 +87,7 @@ int __cdecl gm_UseSkillModifier82Stats3And2(unsigned char* obj, int* request)
 			struct msg m;
 
 			m.b4 = 0x82;
-			m.f8 = *(int*) (e + 4);
+			m.f8 = ((ENTITY_SLOT*) e)->entity_id.s32;
 			m.fc = -1;
 			m.b36 = 2;
 			m.b58 = 3;
@@ -97,7 +98,7 @@ int __cdecl gm_UseSkillModifier82Stats3And2(unsigned char* obj, int* request)
 			cm_SendCopyEntityData(&m);
 			if (e[2] == 6 || e[2] == 7) {
 				io_FormatTextBuffer(text2, 0xff8);
-				he_PostEntityMessage(*(int*) (e + 4), -1, text2, 0, 0x5fb, 0);
+				he_PostEntityMessage(((ENTITY_SLOT*) e)->entity_id.s32, -1, text2, 0, 0x5fb, 0);
 			}
 			result = 1;
 		} else {

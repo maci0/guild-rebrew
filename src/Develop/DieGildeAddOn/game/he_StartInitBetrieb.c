@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
 
@@ -21,7 +22,7 @@ void __cdecl he_StartInitBetrieb(char* o)
 	int k;
 
 	k = 0;
-	r = gm_SearchTable67(*(int*) (o + 0xb4));
+	r = gm_SearchTable67(((HE_ACTION_RECORD*) o)->f_b4.s32);
 	if (r == 0) {
 		he_FreeAction(o);
 		return;
@@ -34,10 +35,10 @@ void __cdecl he_StartInitBetrieb(char* o)
 				break;
 			}
 		}
-		*(int*) (o + 0xac) = cm_RequestAssignWorker(r, 1, t[0x230], k);
+		((HE_ACTION_RECORD*) o)->f_ac.s32 = cm_RequestAssignWorker(r, 1, t[0x230], k);
 	} else {
 		x = gm_GetRangeStatId(gm_RandomMod(12) + 1, 1);
-		*(int*) (o + 0xac) = cm_RequestAllocSpieler(2, -1, -1, gm_RandomMod(5) + 0x16, -1, x, 0, 2);
+		((HE_ACTION_RECORD*) o)->f_ac.s32 = cm_RequestAllocSpieler(2, -1, -1, gm_RandomMod(5) + 0x16, -1, x, 0, 2);
 	}
 	*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 }

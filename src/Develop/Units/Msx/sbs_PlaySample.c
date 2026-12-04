@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/Units/Msx/sbs_set_record.h"
 extern void* g_6b7d80;
 extern void* g_6b7d84;
 extern int sb_WaveDriver;
@@ -13,7 +14,7 @@ int __cdecl msx_SetSampleData(int handle, char* flag, void* data, int size);
 int __cdecl sbs_GetFileSize(char* path);
 int __cdecl sbs_GetAudioFormat(char* name);
 int __cdecl sbs_CountSetEntries(char* name);
-void* __cdecl sbs_FindSet(char* name);
+SBS_SET_RECORD* __cdecl sbs_FindSet(char* name);
 void* __cdecl m_alloc(int size, char* tag);
 void __cdecl m_FreeTracked(void* pointer);
 
@@ -24,7 +25,7 @@ int __cdecl sbs_PlaySample(char* name, char* ext)
 	int result;
 	char* found;
 	char* file;
-	void* data;
+	SBS_SET_RECORD* data;
 	int size;
 	int index;
 
@@ -93,7 +94,7 @@ fail:
 		if (data == 0) {
 			goto fail;
 		}
-		found = *(char**) ((char*) data + 0x38);
+		found = data->f_38.p;
 		while (found != 0 && index-- != 0) {
 			found = *(char**) (found + 0x104);
 		}

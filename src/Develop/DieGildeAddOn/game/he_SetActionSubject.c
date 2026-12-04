@@ -1,14 +1,15 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 /* ADDRESS: GOLD 0x005414b0 */
 /* ADDRESS: GOLDTL 0x00549330 */
 /* ADDRESS: GOLDDE 0x0052f870 */
 void __cdecl he_SetActionSubject(char* p, int slotId)
 {
-	*(unsigned short*) (p + 8) = slotId;
+	((HE_ACTION_RECORD*) p)->house = slotId;
 	if (slotId != 0xffff) {
-		*(int*) (p + 0xc) = *(int*) (gm_EntityIdField + slotId * 540);
+		((HE_ACTION_RECORD*) p)->owner = *(int*) (gm_EntityIdField + slotId * 540);
 		return;
 	}
-	*(int*) (p + 0xc) = -1;
+	((HE_ACTION_RECORD*) p)->owner = -1;
 }

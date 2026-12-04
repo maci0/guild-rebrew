@@ -23,7 +23,7 @@ int __cdecl ch_QueueStandUpAnimation(char* p, char* s)
 	e->zustand = 0;
 	e->ausfuehren.vp = (void*) ch_RunStandUpAnimation;
 	e->art.c = 0x30;
-	e->naechste.s32 = 0;
+	e->naechste = 0;
 	e->merkmale.c = 0;
 	strcpy(((char *) e) + 0xf0, s);
 	return 1;

@@ -1,6 +1,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
@@ -20,7 +21,7 @@ int __cdecl gm_HasMatureCategory2Building(ENTITY_SLOT* key, char* x)
 
 	e = gm_StartFilteredEntitySearch(2, 4, key->entity_index.u16, 5, 2);
 	while (e != 0) {
-		if (*e >= 5 && *(int*) (e + 0x65) == key->entity_id.s32 &&
+		if (*e >= 5 && ((BUILDING_RECORD*) e)->f_65.s32 == key->entity_id.s32 &&
 		    gm_GetElapsedMinutes(e + 0x69, ((char*)&gm_GameTime)) > *(int*) (x + 0x18))
 			return 1;
 		e = gm_FindNextFilteredEntity();
@@ -53,7 +54,7 @@ int __cdecl gm_HasThreeFullyEquippedBuildings(unsigned short* a1)
 			v = ((BUILDING_PROTOTYPE*)row)->components[j];
 			if (v == 0)
 				break;
-			if (gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, v & 0x7fff) == 0) {
+			if (gm_QueryEntities(((BUILDING_RECORD*) e)->f_5d.s32, 2, 6, 0, v & 0x7fff) == 0) {
 				ok = 0;
 				break;
 			}

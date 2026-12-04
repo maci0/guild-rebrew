@@ -5,6 +5,7 @@
  * Returns whether any index was written. */
 
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
+#include "Develop/Units/d3/d3_shadow_patch.h"
 typedef int (__stdcall *GOLDTL_BufferLock)(void*, int, int, void**, int);
 typedef void (__stdcall *GOLDTL_BufferUnlock)(void*);
 typedef unsigned long (__stdcall *GOLDTL_BufferRelease)(void*);
@@ -94,11 +95,11 @@ char __cdecl d3_SubmitShadowPatch(void* obj, void* map)
 	s = (char*) obj;
 	verts = 0;
 	idxs = 0;
-	if (map != 0 && *(int*) (s + 0x18) == 0 && *(char*) (s + 0x98) == 0) {
+	if (map != 0 && ((D3_SHADOW_PATCH*) s)->f18 == 0 && ((D3_SHADOW_PATCH*) s)->f98 == 0) {
 		return 0;
 	}
 
-	entity = *(unsigned char**) (s + 0x08);
+	entity = ((D3_SHADOW_PATCH*) s)->f8;
 	if (g_6b89bc == 0) {
 		scale = *(float*) (entity + 0x94) * 0.5f * 0.0039215689f;
 		c[2] = (unsigned char) (int) ((g_6628a4
@@ -115,25 +116,25 @@ char __cdecl d3_SubmitShadowPatch(void* obj, void* map)
 		c[3] = (unsigned char) (int) (*(float*) (entity + 0x94) * 0.5f);
 	}
 	color = *(unsigned long*) c;
-	*(int*) (s + 0x94) = 0;
-	*(unsigned long*) (s + 0x04) = color;
-	*(int*) (s + 0x90) = 0;
+	((D3_SHADOW_PATCH*) s)->f_94.s32 = 0;
+	((D3_SHADOW_PATCH*) s)->f4 = color;
+	((D3_SHADOW_PATCH*) s)->f_90.s32 = 0;
 
-	if (g_1040600 != 0 && *(int*) (s + 0x10) != 0
-		&& *(int*) (s + 0x14) != 0 && *(char*) (s + 0x98) == 0) {
-		x0 = *(int*) (s + 0x60);
-		if (x0 >= *(int*) (s + 0x14)) {
+	if (g_1040600 != 0 && ((D3_SHADOW_PATCH*) s)->f10 != 0
+		&& ((D3_SHADOW_PATCH*) s)->f14 != 0 && ((D3_SHADOW_PATCH*) s)->f98 == 0) {
+		x0 = ((D3_SHADOW_PATCH*) s)->f_60;
+		if (x0 >= ((D3_SHADOW_PATCH*) s)->f14) {
 			return 0;
 		}
-		x1 = *(int*) (s + 0x64);
+		x1 = ((D3_SHADOW_PATCH*) s)->f_64;
 		if (x1 < 0) {
 			return 0;
 		}
-		z0 = *(int*) (s + 0x68);
-		if (z0 >= *(int*) (s + 0x14)) {
+		z0 = ((D3_SHADOW_PATCH*) s)->f_68;
+		if (z0 >= ((D3_SHADOW_PATCH*) s)->f14) {
 			return 0;
 		}
-		z1 = *(int*) (s + 0x6c);
+		z1 = ((D3_SHADOW_PATCH*) s)->f_6c;
 		if (z1 < 0) {
 			return 0;
 		}
@@ -148,7 +149,7 @@ char __cdecl d3_SubmitShadowPatch(void* obj, void* map)
 
 		/* texture inset: one half vertex of the still-integer texture
 		 * dimension, spread over the cell rectangle */
-		q = g_6628cc / (float) (unsigned long) *(int*) (*(char**) s + 0x64);
+		q = g_6628cc / (float) (unsigned long) *(int*) (((D3_SHADOW_PATCH*) s)->f0 + 0x64);
 		u0 = q;
 		texV = 1.0f - q;
 		fw = (float) w;
@@ -160,44 +161,44 @@ char __cdecl d3_SubmitShadowPatch(void* obj, void* map)
 			u0 = (float) (0 - x0) / fw;
 			x0 = 0;
 		}
-		if (x1 >= *(int*) (s + 0x14)) {
-			x1 = *(int*) (s + 0x14) - 1;
+		if (x1 >= ((D3_SHADOW_PATCH*) s)->f14) {
+			x1 = ((D3_SHADOW_PATCH*) s)->f14 - 1;
 		}
 		if (z0 < 0) {
 			texV = (float) z0 / fh;
 			z0 = 0;
 		}
-		if (z1 >= *(int*) (s + 0x14)) {
-			z1 = *(int*) (s + 0x14) - 1;
+		if (z1 >= ((D3_SHADOW_PATCH*) s)->f14) {
+			z1 = ((D3_SHADOW_PATCH*) s)->f14 - 1;
 		}
 		w = x1 - x0;
 		h = z1 - z0;
 
-		ib = *(void**) (s + 0x84);
-		if (ib != 0 && (*(int*) (s + 0x88) < (h + 1) * (w + 1)
-			|| *(int*) (s + 0x8c) < h * w * 2)) {
+		ib = ((D3_SHADOW_PATCH*) s)->f_84;
+		if (ib != 0 && (((D3_SHADOW_PATCH*) s)->f_88 < (h + 1) * (w + 1)
+			|| ((D3_SHADOW_PATCH*) s)->f_8c < h * w * 2)) {
 			ops = *(GOLDTL_BufferVtbl**) ib;
 			d3_LastReleaseRefCount = ops->Release(ib);
-			*(void**) (s + 0x84) = 0;
-			vb = *(void**) (s + 0x80);
+			((D3_SHADOW_PATCH*) s)->f_84 = 0;
+			vb = ((D3_SHADOW_PATCH*) s)->f_80;
 			ops = *(GOLDTL_BufferVtbl**) vb;
 			d3_LastReleaseRefCount = ops->Release(vb);
-			*(void**) (s + 0x80) = 0;
+			((D3_SHADOW_PATCH*) s)->f_80 = 0;
 		}
-		if (*(void**) (s + 0x84) == 0) {
+		if (((D3_SHADOW_PATCH*) s)->f_84 == 0) {
 			count = (h + 1) * (w + 1);
-			*(int*) (s + 0x88) = count;
-			*(int*) (s + 0x8c) = h * w * 2;
+			((D3_SHADOW_PATCH*) s)->f_88 = count;
+			((D3_SHADOW_PATCH*) s)->f_8c = h * w * 2;
 			device = *(GOLDTL_DeviceVtbl**) d3_Direct3DDevice8;
 			device->CreateVertexBuffer(d3_Direct3DDevice8,
 				(unsigned long) count * 0x18, 0x208, 0x142, 0,
 				(void**) (s + 0x80));
 			device = *(GOLDTL_DeviceVtbl**) d3_Direct3DDevice8;
 			device->CreateIndexBuffer(d3_Direct3DDevice8,
-				(unsigned long) *(int*) (s + 0x8c) * 6, 0x208, 0x65,
+				(unsigned long) ((D3_SHADOW_PATCH*) s)->f_8c * 6, 0x208, 0x65,
 				0, (void**) (s + 0x84));
 		}
-		ib = *(void**) (s + 0x84);
+		ib = ((D3_SHADOW_PATCH*) s)->f_84;
 		if (ib != 0) {
 			uv.u = u0;
 			uv.du = du;
@@ -207,74 +208,74 @@ char __cdecl d3_SubmitShadowPatch(void* obj, void* map)
 			rect[1] = x1;
 			rect[2] = z0;
 			rect[3] = z1;
-			*(int*) (s + 0x94) = (w + 1) * (h + 1);
+			((D3_SHADOW_PATCH*) s)->f_94.s32 = (w + 1) * (h + 1);
 			if (map != 0) {
-				*(int*) (s + 0x90) = (int) d3_BuildShadowPatchFromMap(
-					*(void**) (s + 0x80), ib, map,
-					*(int*) (s + 0x18), rect, &uv, color);
+				((D3_SHADOW_PATCH*) s)->f_90.s32 = (int) d3_BuildShadowPatchFromMap(
+					((D3_SHADOW_PATCH*) s)->f_80, ib, map,
+					((D3_SHADOW_PATCH*) s)->f18, rect, &uv, color);
 			} else {
-				*(int*) (s + 0x90) = d3_BuildShadowPatchFromHeightGrid(
-					*(void**) (s + 0x80), ib, rect,
-					*(int*) (s + 0x14), *(int*) (s + 0x10),
+				((D3_SHADOW_PATCH*) s)->f_90.s32 = d3_BuildShadowPatchFromHeightGrid(
+					((D3_SHADOW_PATCH*) s)->f_80, ib, rect,
+					((D3_SHADOW_PATCH*) s)->f14, ((D3_SHADOW_PATCH*) s)->f10,
 					(float*) (s + 0x3c), (float*) (s + 0x2c),
 					&uv, color);
 			}
 		}
-		return (char) (*(int*) (s + 0x90) > 0);
+		return (char) (((D3_SHADOW_PATCH*) s)->f_90.s32 > 0);
 	}
 
 	/* fallback: one quad covering the patch corners */
-	ib = *(void**) (s + 0x84);
-	if (ib != 0 && (*(int*) (s + 0x88) < 4 || *(int*) (s + 0x8c) < 2)) {
+	ib = ((D3_SHADOW_PATCH*) s)->f_84;
+	if (ib != 0 && (((D3_SHADOW_PATCH*) s)->f_88 < 4 || ((D3_SHADOW_PATCH*) s)->f_8c < 2)) {
 		ops = *(GOLDTL_BufferVtbl**) ib;
 		d3_LastReleaseRefCount = ops->Release(ib);
-		*(void**) (s + 0x84) = 0;
-		vb = *(void**) (s + 0x80);
+		((D3_SHADOW_PATCH*) s)->f_84 = 0;
+		vb = ((D3_SHADOW_PATCH*) s)->f_80;
 		ops = *(GOLDTL_BufferVtbl**) vb;
 		d3_LastReleaseRefCount = ops->Release(vb);
-		*(void**) (s + 0x80) = 0;
+		((D3_SHADOW_PATCH*) s)->f_80 = 0;
 	}
-	if (*(void**) (s + 0x84) == 0) {
-		*(int*) (s + 0x88) = 4;
-		*(int*) (s + 0x8c) = 2;
+	if (((D3_SHADOW_PATCH*) s)->f_84 == 0) {
+		((D3_SHADOW_PATCH*) s)->f_88 = 4;
+		((D3_SHADOW_PATCH*) s)->f_8c = 2;
 		device = *(GOLDTL_DeviceVtbl**) d3_Direct3DDevice8;
 		device->CreateVertexBuffer(d3_Direct3DDevice8, 0x60, 0x208, 0x142, 0,
 			(void**) (s + 0x80));
 		device = *(GOLDTL_DeviceVtbl**) d3_Direct3DDevice8;
 		device->CreateIndexBuffer(d3_Direct3DDevice8,
-			(unsigned long) *(int*) (s + 0x8c) * 6, 0x208, 0x65, 0,
+			(unsigned long) ((D3_SHADOW_PATCH*) s)->f_8c * 6, 0x208, 0x65, 0,
 			(void**) (s + 0x84));
 	}
-	vb = *(void**) (s + 0x80);
+	vb = ((D3_SHADOW_PATCH*) s)->f_80;
 	ops = *(GOLDTL_BufferVtbl**) vb;
 	ops->Lock(vb, 0, 0x60, &verts, 0x2000);
-	*(int*) (s + 0x94) = 4;
-	*(int*) (s + 0x90) = 2;
-	ib = *(void**) (s + 0x84);
+	((D3_SHADOW_PATCH*) s)->f_94.s32 = 4;
+	((D3_SHADOW_PATCH*) s)->f_90.s32 = 2;
+	ib = ((D3_SHADOW_PATCH*) s)->f_84;
 	ops = *(GOLDTL_BufferVtbl**) ib;
-	ops->Lock(ib, 0, *(int*) (s + 0x90) * 6, &idxs, 0x2000);
+	ops->Lock(ib, 0, ((D3_SHADOW_PATCH*) s)->f_90.s32 * 6, &idxs, 0x2000);
 
-	((GOLDTL_TerrainVertex*) verts)[0].x = *(float*) (s + 0x4c);
-	((GOLDTL_TerrainVertex*) verts)[0].y = *(float*) (s + 0x5c);
-	((GOLDTL_TerrainVertex*) verts)[0].z = *(float*) (s + 0x58);
+	((GOLDTL_TerrainVertex*) verts)[0].x = ((D3_SHADOW_PATCH*) s)->f_4c;
+	((GOLDTL_TerrainVertex*) verts)[0].y = ((D3_SHADOW_PATCH*) s)->f_5c;
+	((GOLDTL_TerrainVertex*) verts)[0].z = ((D3_SHADOW_PATCH*) s)->f_58;
 	((GOLDTL_TerrainVertex*) verts)[0].diffuse = color;
 	((GOLDTL_TerrainVertex*) verts)[0].u = 0.0f;
 	((GOLDTL_TerrainVertex*) verts)[0].v = 1.0f;
-	((GOLDTL_TerrainVertex*) verts)[1].x = *(float*) (s + 0x50);
-	((GOLDTL_TerrainVertex*) verts)[1].y = *(float*) (s + 0x5c);
-	((GOLDTL_TerrainVertex*) verts)[1].z = *(float*) (s + 0x58);
+	((GOLDTL_TerrainVertex*) verts)[1].x = ((D3_SHADOW_PATCH*) s)->f_50;
+	((GOLDTL_TerrainVertex*) verts)[1].y = ((D3_SHADOW_PATCH*) s)->f_5c;
+	((GOLDTL_TerrainVertex*) verts)[1].z = ((D3_SHADOW_PATCH*) s)->f_58;
 	((GOLDTL_TerrainVertex*) verts)[1].diffuse = color;
 	((GOLDTL_TerrainVertex*) verts)[1].u = 1.0f;
 	((GOLDTL_TerrainVertex*) verts)[1].v = 1.0f;
-	((GOLDTL_TerrainVertex*) verts)[2].x = *(float*) (s + 0x4c);
-	((GOLDTL_TerrainVertex*) verts)[2].y = *(float*) (s + 0x5c);
-	((GOLDTL_TerrainVertex*) verts)[2].z = *(float*) (s + 0x54);
+	((GOLDTL_TerrainVertex*) verts)[2].x = ((D3_SHADOW_PATCH*) s)->f_4c;
+	((GOLDTL_TerrainVertex*) verts)[2].y = ((D3_SHADOW_PATCH*) s)->f_5c;
+	((GOLDTL_TerrainVertex*) verts)[2].z = ((D3_SHADOW_PATCH*) s)->f_54;
 	((GOLDTL_TerrainVertex*) verts)[2].diffuse = color;
 	((GOLDTL_TerrainVertex*) verts)[2].u = 0.0f;
 	((GOLDTL_TerrainVertex*) verts)[2].v = 0.0f;
-	((GOLDTL_TerrainVertex*) verts)[3].x = *(float*) (s + 0x50);
-	((GOLDTL_TerrainVertex*) verts)[3].y = *(float*) (s + 0x5c);
-	((GOLDTL_TerrainVertex*) verts)[3].z = *(float*) (s + 0x54);
+	((GOLDTL_TerrainVertex*) verts)[3].x = ((D3_SHADOW_PATCH*) s)->f_50;
+	((GOLDTL_TerrainVertex*) verts)[3].y = ((D3_SHADOW_PATCH*) s)->f_5c;
+	((GOLDTL_TerrainVertex*) verts)[3].z = ((D3_SHADOW_PATCH*) s)->f_54;
 	((GOLDTL_TerrainVertex*) verts)[3].diffuse = color;
 	((GOLDTL_TerrainVertex*) verts)[3].u = 1.0f;
 	((GOLDTL_TerrainVertex*) verts)[3].v = 0.0f;
@@ -287,16 +288,16 @@ char __cdecl d3_SubmitShadowPatch(void* obj, void* map)
 	((unsigned short*) idxs)[5] = 2;
 
 	if (verts != 0) {
-		vb = *(void**) (s + 0x80);
+		vb = ((D3_SHADOW_PATCH*) s)->f_80;
 		ops = *(GOLDTL_BufferVtbl**) vb;
 		ops->Unlock(vb);
 	}
 	if (idxs != 0) {
-		ib = *(void**) (s + 0x84);
+		ib = ((D3_SHADOW_PATCH*) s)->f_84;
 		ops = *(GOLDTL_BufferVtbl**) ib;
 		ops->Unlock(ib);
 	}
-	return (char) (*(int*) (s + 0x90) > 0);
+	return (char) (((D3_SHADOW_PATCH*) s)->f_90.s32 > 0);
 }
 /* Layout scaffolding: shifts the next source object to its reference
  * VA. 0x90 filler, not reconstruction. Generated by the text lead pass. */

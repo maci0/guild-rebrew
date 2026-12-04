@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 char* __cdecl gm_FindCityItemHolder(int id);
 double __cdecl gm_RandomFloat01(char a, int b);
 void __cdecl cm_SendSellObjekt(int a, int b, int c, int d);
@@ -20,11 +21,11 @@ void __cdecl gm_RestockTownMarket(int idx)
 		h = (int) gm_FindCityItemHolder(*(unsigned short*) rec);
 		if (h != 0) {
 			if (*(unsigned char*) p == 0x17 || *(unsigned char*) p == 0x25) {
-				cm_SendSellObjekt(*(int*) (h + 2), -1, *(unsigned short*) rec,
+				cm_SendSellObjekt(((OBJECT_INSTANCE*) h)->entity_id.s32, -1, *(unsigned short*) rec,
 				    ((gm_RandomFloat01(gm_ActiveTownIndex, 0) + *&g_662908)
 				    * *(float*) (rec + 0x20)));
 			} else {
-				cm_SendSellObjekt(*(int*) (h + 2), -1, *(unsigned short*) rec,
+				cm_SendSellObjekt(((OBJECT_INSTANCE*) h)->entity_id.s32, -1, *(unsigned short*) rec,
 				    ((gm_RandomFloat01(gm_ActiveTownIndex, 0) + *&g_6628f0)
 				    * *(float*) (rec + 0x20)));
 			}

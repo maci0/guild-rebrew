@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "Develop/Units/d3/d3_object_view_tl.h"
 extern char s_681608[];
 extern char s_68162c[];
 extern char s_6815c0[];
@@ -54,7 +55,7 @@ void __cdecl init_SetPflanzenMap(char* a0, int a1)
 	*(char**) (a0 + 0x14) = obj;
 	sprintf(b2, s_6815c0, *(int*) a0);
 	strcat(obj, b2);
-	*(int*) (obj + 0x224) = 1;
+	((D3_OBJECT_VIEW_TL*) obj)->unbekannt_220.s32 = 1;
 	mat = (char*) *(int*) ADDR_6B8300;
 	if (mat == NULL)
 		return;

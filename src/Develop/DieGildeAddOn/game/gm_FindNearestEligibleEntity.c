@@ -1,5 +1,6 @@
 #include <math.h>
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
 unsigned char* __cdecl gm_AddObjekt(void);
 unsigned char* __cdecl gm_FindNextFilteredEntity(void);
@@ -29,8 +30,8 @@ unsigned char* __cdecl gm_FindNearestEligibleEntity(unsigned char* self, int kin
 		if (gm_IsWarehouse(e) != 0) {
 			continue;
 		}
-		a = *(float**) (e + 0x61);
-		if (a == 0 || e == self || *e != kind || *(unsigned short*) (e + 0x27) != 0xffff) {
+		a = ((BUILDING_RECORD*) e)->f_61.fp;
+		if (a == 0 || e == self || *e != kind || ((BUILDING_RECORD*) e)->slot_index.u16 != 0xffff) {
 			continue;
 		}
 		b = *(float**) (self + 0x61);

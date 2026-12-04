@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* lpGebaeudePROT;
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -35,8 +36,8 @@ float __cdecl gm_CalcBuildingProductivity(unsigned char* buildingData, int count
 	if (e == 0) {
 		e = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(int) *(unsigned short*) (buildingData + 0x27)];
 	}
-	if (*(unsigned char*) (e + 2) == 6 || *(unsigned char*) (e + 2) == 7) {
-		f = (*(unsigned char*) (e + 0x81) * 0.000992063492063492);
+	if (((ENTITY_SLOT*) e)->entity_state.u8 == 6 || ((ENTITY_SLOT*) e)->entity_state.u8 == 7) {
+		f = (((ENTITY_SLOT*) e)->slot_name.u8[1] * 0.000992063492063492);
 	} else {
 		f = 0.0f;
 	}

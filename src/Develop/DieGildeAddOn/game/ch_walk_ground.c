@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3sm_map_record.h"
 char* __cdecl d3sm_GetObjectSuperMap(char*);
 char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 void __cdecl d3_GetFloorHeight(int, float*, int, int*, int*, float*);
@@ -30,7 +31,7 @@ int __cdecl ch_AdjustHeightToGround(char* ev)
 		pos[1] = *(float*) (node + 0x50);
 		pos[2] = *(float*) (node + 0x54);
 		if (d3sm_3D2SuperMap(map, pos, &col, &row, &height)) {
-			cell = *(int*) (*(char**) (map + 0x24) + (*(int*) (map + 0x20) * row + col) * 0x1c);
+			cell = *(int*) (((D3SM_MAP_RECORD*) map)->f_24.p + (((D3SM_MAP_RECORD*) map)->f_20 * row + col) * 0x1c);
 			if ((cell != 0 && cell != 0xd) || *(int*) (*(char**) (obj + 0x88) + 0xac) != 0) {
 				node = *(char**) (obj + 0x34);
 				if (*(int*) (*(char**) (obj + 0x88) + 0xac) != 0) {

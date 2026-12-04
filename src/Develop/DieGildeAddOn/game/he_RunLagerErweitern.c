@@ -2,6 +2,9 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* cm_PacketDeltaBase;
 
@@ -34,9 +37,9 @@ void __cdecl he_RunLagerErweitern(char* action)
 	int entityId;
 	int categoryId;
 
-	switch (*(int*) (action + 0x70)) {
+	switch (((HE_ACTION_RECORD*) action)->f_70) {
 	case 0:
-		*(int*) (action + 0x70) = *(int*) (action + 0x70) + 1;
+		((HE_ACTION_RECORD*) action)->f_70 = ((HE_ACTION_RECORD*) action)->f_70 + 1;
 		return;
 	case 1:
 		q = action + 0x52;
@@ -56,23 +59,23 @@ void __cdecl he_RunLagerErweitern(char* action)
 		cm_BeginPacketFieldDelta((char*) v5[0], *(int*) ((char*) v5[0] + 2));
 		cm_AppendPacketFieldValue(4, 1, (v5[0] - (int) cm_PacketDeltaBase) + 0xe, &v5[1]);
 		cm_RequestChangeAttribute();
-		if (--*(int*) (action + 0xb0) <= 0) {
+		if (--((HE_ACTION_RECORD*) action)->f_b0 <= 0) {
 		msg = 0x606;
 		ent = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
 		if (ent) {
 			info = (char*) gm_FindBuildingOwner((int) ent);
-			if (info != 0 && (*(unsigned char*) (info + 0x1b4) & 1))
+			if (info != 0 && (((ENTITY_SLOT*) info)->f_1b4.u8 & 1))
 				msg = 0x60b;
 			cat = gm_FindBuildingPrimarySlot(ent);
 			io_FormatTextBuffer(buf, 0x1bbb, ent);
 
 
 			if (cat) {
-				categoryId = *(int*) ((char*) cat + 2); entityId = ent->entity_id.s32;
-				px = *(int*) (gm_EntityIdField + (*(unsigned short*) (action + 8)) * 0x21c);
+				categoryId = ((OBJECT_INSTANCE*) cat)->entity_id.s32; entityId = ent->entity_id.s32;
+				px = *(int*) (gm_EntityIdField + (((HE_ACTION_RECORD*) action)->house) * 0x21c);
 				he_MessageBoxQuickjump(px, -1, buf, 0, msg, entityId, categoryId, 0, 0);
 			} else { entityId = ent->entity_id.s32;
-				px = *(int*) (gm_EntityIdField + (*(unsigned short*) (action + 8)) * 0x21c);
+				px = *(int*) (gm_EntityIdField + (((HE_ACTION_RECORD*) action)->house) * 0x21c);
 				he_MessageBoxQuickjump(px, -1, buf, 0, msg, entityId, -1, 0, 0);
 			}
 		}

@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 
+#include "Develop/DieGildeAddOn/game/script_token_kinds.h"
 struct tok_427280 {
 	int type;
 	union {
@@ -56,7 +57,7 @@ int __cdecl evt_ParseIfHead(void)
 
 	pos = LEX_427280 - strlen(g_14cb3c0);
 	evt_ReadToken(LEX_427280, &t);
-	if (t.type != 1 || t.u.num != 0xc) {
+	if (t.type != evt_TOKEN_DELIMITER || t.u.num != 0xc) {
 		evt_LogScriptError(evt_CurrentScript, LEX_427280, "Syntax error: '(' missing!");
 		return 0;
 	}

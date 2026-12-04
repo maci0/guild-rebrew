@@ -4,14 +4,15 @@
 /* 'sPgf': tag the effect object with its owner id */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 #define FX_MAGIC 0x66675073
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, ...);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-char* __cdecl evt_FindScriptById(int);
-char* __cdecl evt_LoadGfxScript(const char* name);
+EVT_SCRIPT_RECORD* __cdecl evt_FindScriptById(int);
+EVT_SCRIPT_RECORD* __cdecl evt_LoadGfxScript(const char* name);
 void __cdecl d3_SelectSceneContext(int, int);
 void __cdecl d3_TransformPoint(char*, char*, float*);
 void __cdecl evt_CallScriptFunction(char* o, int n, ...);
@@ -24,34 +25,34 @@ void __cdecl he_UpdateNecromancerFog(char* u)
 	float pos[4];
 	HE_ACTION_RECORD* q;
 	BUILDING_RECORD* e;
-	char* o;
+	EVT_SCRIPT_RECORD* o;
 	int saved;
 
-	q = he_StartHandlungSearch(1, 1, *(int*) (u + 0xac));
-	e = gm_StartFilteredEntitySearch(1, 1, *(int*) (u + 0x10));
+	q = he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) u)->f_ac.s32);
+	e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) u)->f_10);
 	if (e == 0 || e->f_61.p == 0 || q == 0 || q->f_70 == -2 || q->f_70 == -1) {
-		o = evt_FindScriptById(*(int*) (u + 0xb0));
-		if (o != 0 && *(int*) o == FX_MAGIC && *(int*) (o + 4) == *(int*) (u + 0x10)) {
+		o = evt_FindScriptById(((HE_ACTION_RECORD*) u)->f_b0);
+		if (o != 0 && o->f_0 == FX_MAGIC && o->f_4 == ((HE_ACTION_RECORD*) u)->f_10) {
 			saved = d3_CurrentContextIndex;
 			d3_SelectSceneContext(0, 1);
-			evt_RequestScriptExit(o);
+			evt_RequestScriptExit((char *) o);
 			d3_SelectSceneContext(saved, 1);
 		}
 		he_FreeAction(u);
 		return;
 	}
-	if (*(int*) (u + 0xb0) != -1) {
-		o = evt_FindScriptById(*(int*) (u + 0xb0));
+	if (((HE_ACTION_RECORD*) u)->f_b0 != -1) {
+		o = evt_FindScriptById(((HE_ACTION_RECORD*) u)->f_b0);
 		if (o != 0) {
-			if (*(int*) o == FX_MAGIC && *(int*) (o + 4) == *(int*) (u + 0x10)) {
+			if (o->f_0 == FX_MAGIC && o->f_4 == ((HE_ACTION_RECORD*) u)->f_10) {
 				return;
 			}
-			*(int*) (u + 0xb0) = -1;
+			((HE_ACTION_RECORD*) u)->f_b0 = -1;
 		}
 	}
-	if (*(int*) (u + 0xb4) == 2) {
+	if (((HE_ACTION_RECORD*) u)->f_b4.s32 == 2) {
 		o = evt_LoadGfxScript("LOCATIONS\\NEKROMANTENTURM\\NEBEL_DES_GRAUENS_GROSS.esc");
-	} else if (*(int*) (u + 0xb4) == 1) {
+	} else if (((HE_ACTION_RECORD*) u)->f_b4.s32 == 1) {
 		o = evt_LoadGfxScript("LOCATIONS\\NEKROMANTENTURM\\NEBEL_DES_GRAUENS_MITTEL.esc");
 	} else {
 		o = evt_LoadGfxScript("LOCATIONS\\NEKROMANTENTURM\\NEBEL_DES_GRAUENS_KLEIN.esc");
@@ -59,14 +60,14 @@ void __cdecl he_UpdateNecromancerFog(char* u)
 	if (o == 0) {
 		return;
 	}
-	*(int*) o = FX_MAGIC;
-	*(int*) (o + 4) = *(int*) (u + 0x10);
+	o->f_0 = FX_MAGIC;
+	o->f_4 = ((HE_ACTION_RECORD*) u)->f_10;
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
 	d3_TransformPoint(e->f_61.p, e->f_61.p + 0x4c, pos);
 	pos[1] += 500.0f;
-	evt_CallScriptFunction(o, 3, (int) pos[0], (int) pos[1], (int) pos[2]);
-	*(int*) (o + 0x104) = 0;
+	evt_CallScriptFunction((char *) o, 3, (int) pos[0], (int) pos[1], (int) pos[2]);
+	o->f_104 = 0;
 	d3_SelectSceneContext(saved, 1);
-	*(int*) (u + 0xb0) = *(int*) (o + 0x100);
+	((HE_ACTION_RECORD*) u)->f_b0 = o->f_100;
 }

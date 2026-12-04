@@ -70,7 +70,7 @@ void* __cdecl gm_FindMostWantedCrimeTarget(ENTITY_SLOT* a1, int cap, int* out, i
 				group_limit++;
 				break;
 			}
-			if (*(int*) (groups[k] + 4) == *(int*) (ent + 4)) {
+			if (*(int*) (groups[k] + 4) == ((ENTITY_SLOT*) ent)->entity_id.s32) {
 				counts[k] = counts[k] + 1;
 				break;
 			}

@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/entity.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOnServer/server_internal.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
 extern char* txt_TextEntries[];
 char* __cdecl txt_GetPackedStringEntry(char*, int, int);
@@ -57,20 +58,20 @@ int __cdecl gm_FormatEntityName(int entityId, int gramCase, int formatMode, char
 		}
 		goto fail_1;
 	case 2:
-		if (!*(unsigned char*) (p + 0xd)) {
+		if (!((ENTITY_SLOT*) p)->is_active.u8) {
 			sprintf(outBuf, "%s", p + 0x30);
 		} else if (!p[0x40]) {
-			sprintf(outBuf, "%s %s", txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (p + 0xd)], 1, 4), p + 0x30);
+			sprintf(outBuf, "%s %s", txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8], 1, 4), p + 0x30);
 		} else {
-			sprintf(outBuf, "%s %s %s", txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (p + 0xd)], 1, 4), p + 0x30, p + 0x40);
+			sprintf(outBuf, "%s %s %s", txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8], 1, 4), p + 0x30, p + 0x40);
 		}
 		goto fail_1;
 	case 3:
-		if (*(unsigned char*) (p + 0x166)) {
+		if (((ENTITY_SLOT*) p)->f_166.u8) {
 			if (p[0x40]) {
-				sprintf(outBuf, "%s %s %s", txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + *(unsigned char*) (p + 0x166)], 1, 4), p + 0x30, p + 0x40);
+				sprintf(outBuf, "%s %s %s", txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8], 1, 4), p + 0x30, p + 0x40);
 			} else {
-				sprintf(outBuf, "%s %s", txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + *(unsigned char*) (p + 0x166)], 1, 4), p + 0x30);
+				sprintf(outBuf, "%s %s", txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8], 1, 4), p + 0x30);
 			}
 		} else if (p[0x40]) {
 			sprintf(outBuf, "%s %s", p + 0x30, p + 0x40);
@@ -87,10 +88,10 @@ int __cdecl gm_FormatEntityName(int entityId, int gramCase, int formatMode, char
 		}
 		goto fail_1;
 	case 4:
-		if (*(unsigned char*) (p + 0x164)) {
-			sprintf(outBuf, "%s %s", txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x18f : 0x130) + *(unsigned char*) (p + 0x164)], 1, 4), p + 0x30);
-		} else if (*(unsigned char*) (p + 0x165)) {
-			sprintf(outBuf, "%s %s", txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x230 : 0x20d) + *(unsigned char*) (p + 0x165)], 1, 4), p + 0x30);
+		if (((ENTITY_SLOT*) p)->age.u8) {
+			sprintf(outBuf, "%s %s", txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x18f : 0x130) + ((ENTITY_SLOT*) p)->age.u8], 1, 4), p + 0x30);
+		} else if (((ENTITY_SLOT*) p)->active.u8) {
+			sprintf(outBuf, "%s %s", txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x230 : 0x20d) + ((ENTITY_SLOT*) p)->active.u8], 1, 4), p + 0x30);
 		} else {
 			sprintf(outBuf, "%s", p + 0x30);
 		}
@@ -104,7 +105,7 @@ int __cdecl gm_FormatEntityName(int entityId, int gramCase, int formatMode, char
 		}
 		goto fail_1;
 	case 5:
-		sprintf(outBuf, "%s", txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + *(unsigned char*) (p + 0x166)], 1, 4));
+		sprintf(outBuf, "%s", txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8], 1, 4));
 		goto fail_1;
 	case 6:
 		if (p[0x40]) {
@@ -133,11 +134,11 @@ int __cdecl gm_FormatEntityName(int entityId, int gramCase, int formatMode, char
 		}
 		goto fail_1;
 	case 8:
-		if (*(unsigned char*) (p + 0xd)) {
-			strcpy((char*) b3, txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (p + 0xd)], gramCase & 0xff, 4));
+		if (((ENTITY_SLOT*) p)->is_active.u8) {
+			strcpy((char*) b3, txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8], gramCase & 0xff, 4));
 		}
-		if (*(unsigned char*) (p + 0x166)) {
-			strcpy((char*) b2, txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + *(unsigned char*) (p + 0x166)], gramCase & 0xff, 4));
+		if (((ENTITY_SLOT*) p)->f_166.u8) {
+			strcpy((char*) b2, txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8], gramCase & 0xff, 4));
 		}
 		if ((unsigned char) gramCase == 2) {
 			if (ENDS_APOSTROPHE((char*) p + 0x30)) {
@@ -148,30 +149,30 @@ int __cdecl gm_FormatEntityName(int entityId, int gramCase, int formatMode, char
 		} else {
 			strcpy((char*) b1, p + 0x30);
 		}
-		if (*(unsigned char*) (p + 0x166)) {
+		if (((ENTITY_SLOT*) p)->f_166.u8) {
 			sprintf(outBuf, "%s %s", (char*) b2, (char*) b1);
 		} else {
 			sprintf(outBuf, "%s %s", (char*) b3, (char*) b1);
 		}
 		goto fail_1;
 	case 9:
-		if (*(unsigned int*) (p + 0x1cc) & 0x3e00) {
-			if (*(unsigned int*) (p + 0x1cc) & 0x1000) {
+		if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x3e00) {
+			if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x1000) {
 				i = 0x26;
-			} else if (*(unsigned int*) (p + 0x1cc) & 0x2000) {
+			} else if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x2000) {
 				i = 0x27;
-			} else if (*(unsigned int*) (p + 0x1cc) & 0x800) {
+			} else if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x800) {
 				i = 0x25;
-			} else if (*(unsigned int*) (p + 0x1cc) & 0x400) {
+			} else if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x400) {
 				i = 0x24;
 			} else {
-				i = (*(unsigned int*) (p + 0x1cc) & 0x200) != 0 ? 0x23 : 0;
+				i = (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x200) != 0 ? 0x23 : 0;
 			}
 		} else {
-			i = *(unsigned char*) (p + 0x166);
+			i = ((ENTITY_SLOT*) p)->f_166.u8;
 		}
-		if (*(unsigned char*) (p + 0xd)) {
-			strcpy((char*) b3, txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (p + 0xd)], gramCase & 0xff, 4));
+		if (((ENTITY_SLOT*) p)->is_active.u8) {
+			strcpy((char*) b3, txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8], gramCase & 0xff, 4));
 		}
 		if (i != 0) {
 			strcpy((char*) b2, txt_GetPackedStringEntry(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + i], gramCase & 0xff, 4));

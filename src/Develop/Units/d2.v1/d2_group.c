@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/control_kinds.h"
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 extern volatile int gm_GameTicks;
 extern unsigned int g_772f70;
@@ -107,7 +108,7 @@ int __cdecl d2_ShowMessageBox(char *text, unsigned int flags)
 #if defined(REBREW_GOLD)
 		if (((Obj2f4*)d2_Controls)[k].kind != 0x40) {
 #else
-		if (((D2_CONTROL_TL*)d2_Controls)[k].kind != 0x40) {
+		if (((D2_CONTROL_TL*)d2_Controls)[k].kind != d2_CONTROL_WINDOW) {
 #endif
 			d2_AddToRadioGroup(list, k);
 		}

@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_dummy_s_FERN_02i[19];
 extern char str_dummy_s_NAHK_02i[19];
 extern float d3_UnitAxisVectors[3];
@@ -49,13 +50,13 @@ void __cdecl cut_PlaceCombatTeamAtDummies(int *arr, int teamTag)
         ok = d3sm_3D2SuperMap(floor, position, &col, &row, &height);
         if (!ok)
             return;
-        p = (char *)*(void **)((char *)*(void **)((char *)actor + 0x184) + 0x34) + 0x4c;
+        p = (char *)*(void **)((char *)((ENTITY_SLOT*) actor)->f_184.vp + 0x34) + 0x4c;
         ch_FindWalkableCell(floor, p, p, col, row, &x, &y, 2, 0);
         d3_GridPointToWorld(floor, x, y, position);
-        ch_SetPosition(*(void **)((char *)actor + 0x184), position, 1);
+        ch_SetPosition(((ENTITY_SLOT*) actor)->f_184.vp, position, 1);
         rotation[0] = 0.0f; rotation[1] = 0.0f; rotation[2] = 0.0f; d3_TransformDirection(dummy, d3_UnitAxisVectors, direction);
         rotation[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, direction);
-        d3_SetObjectRotation(*(void **)((char *)*(void **)((char *)actor + 0x184) + 0x34), rotation);
+        d3_SetObjectRotation(*(void **)((char *)((ENTITY_SLOT*) actor)->f_184.vp + 0x34), rotation);
     }
     return;
 }

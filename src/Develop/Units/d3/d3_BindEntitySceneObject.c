@@ -5,6 +5,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 
+#include "Develop/Units/d3/object_kinds.h"
 int sprintf(char*, const char*, ...);
 void __cdecl d3_SetSubtreeVisible(char*, int);
 
@@ -21,7 +22,7 @@ void __cdecl d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind)
 		*(char**) (ent + 0x61) = obj;
 		if ((((BUILDING_PROTOTYPE*)t)->category) != 10) {
 			*(int*) (obj + 0x220) = 3;
-			if (*(int*) (obj + 0x218) == 1 && (ent[0x5a] & 1) == 0) {
+			if (*(int*) (obj + 0x218) == d3_OBJECT_HIDDEN && (ent[0x5a] & 1) == 0) {
 				d3_SetSubtreeVisible(obj, 1);
 			}
 		} else {

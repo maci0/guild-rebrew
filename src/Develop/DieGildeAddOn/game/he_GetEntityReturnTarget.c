@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 int __cdecl gm_GetSeason(int*);
 void __cdecl sim_SetSyncParams(pos14_7f4c00*, int, int, int);
 
@@ -53,14 +54,14 @@ int __cdecl he_GetEntityReturnTarget(char* h, int* out1, int* out2)
 		if (q == 0) {
 			goto out;
 		}
-		if (*(int*) (q + 2) == *(int*) (*(char**) (h + 0x184) + 0x30)) {
+		if (((OBJECT_INSTANCE*) q)->entity_id.s32 == *(int*) (*(char**) (h + 0x184) + 0x30)) {
 			return 0;
 		}
-		if (*(short*) q == 0xfd) {
+		if (((OBJECT_INSTANCE*) q)->type.s16 == 0xfd) {
 			goto out;
 		}
 	}
-	id = *(int*) (q + 2);
+	id = ((OBJECT_INSTANCE*) q)->entity_id.s32;
 out:
 	*out1 = *(int*) (*(char**) (h + 0x16c) + 1);
 	*out2 = id;

@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #if defined(REBREW_GOLD)
 #define GRABPFLEGE_TABLE_END 0x7d60fc
 #define GRABPFLEGE_OWNER_FIELD 0x770b84
@@ -38,17 +40,17 @@ void __cdecl ai_StartGrabpflege(char* obj)
 
 	mode = gm_GameTime.b;
 	if ((short) mode != 7 && (short) mode != 0xc && (short) mode != 0x12) {
-		*(int*) (obj + 0x1b4) &= ~0x800;
+		((ENTITY_SLOT*) obj)->f_1b4.s32 &= ~0x800;
 		return;
 	}
-	if (*(int*) (obj + 0x1b4) & 0x800) {
+	if (((ENTITY_SLOT*) obj)->f_1b4.s32 & 0x800) {
 		return;
 	}
-	*(int*) (obj + 0x1b4) |= 0x800;
-	if (he_StartHandlungSearch(2, 0, 0x8d, 3, *(int*) ((char*) *(int*) (obj + 0x16c) + 1)) != 0) {
+	((ENTITY_SLOT*) obj)->f_1b4.s32 |= 0x800;
+	if (he_StartHandlungSearch(2, 0, 0x8d, 3, *(int*) ((char*) ((ENTITY_SLOT*) obj)->home_building.s32 + 1)) != 0) {
 		return;
 	}
-	e = (char*) gv_FindLowestCostSlot((char*) *(int*) (obj + 0x16c),
+	e = (char*) gv_FindLowestCostSlot((char*) ((ENTITY_SLOT*) obj)->home_building.s32,
 	    (gm_RandomMod(0x40) + 0x80));
 	if (e == 0) {
 		return;
@@ -61,7 +63,7 @@ void __cdecl ai_StartGrabpflege(char* obj)
 		}
 		if (p->entity_index != 0xffff) {
 			parent = p->unk_16c;
-			if (parent == (char*) *(int*) (obj + 0x16c)) {
+			if (parent == (char*) ((ENTITY_SLOT*) obj)->home_building.s32) {
 				if (p->unk_165[0] != 0) {
 					q = *(char**) p->unk_17c;
 					if (q == 0 || *(unsigned char*) q == 4 || *(unsigned char*) q == 0x8c) {
@@ -82,18 +84,18 @@ void __cdecl ai_StartGrabpflege(char* obj)
 		BUILDING_RECORD* c;
 
 		memset(s, 0, sizeof(s));
-		c = (BUILDING_RECORD*) *(int*) (obj + 0x16c);
+		c = (BUILDING_RECORD*) ((ENTITY_SLOT*) obj)->home_building.s32;
 		s[4] = 0x8d;
-		*(int*) (s + 8) = *(int*) (c->slot_index.u16 * 0x21c + GRABPFLEGE_OWNER_FIELD);
-		*(int*) (s + 0xc) = c->entity_id.s32;
-		*(int*) (s + 0x28) = gm_GameTime.a;
-		*(int*) (s + 0x2c) = gm_GameTime.b;
-		*(int*) (s + 0x30) = gm_GameTime.c;
-		*(unsigned short*) (s + 0x34) = gm_GameTime.d;
+		((HE_MESSAGE_HEADER*) s)->f_8.s32 = *(int*) (c->slot_index.u16 * 0x21c + GRABPFLEGE_OWNER_FIELD);
+		((HE_MESSAGE_HEADER*) s)->f_c.s32 = c->entity_id.s32;
+		((HE_MESSAGE_HEADER*) s)->f_28 = gm_GameTime.a;
+		((HE_MESSAGE_HEADER*) s)->f_2c.s32 = gm_GameTime.b;
+		((HE_MESSAGE_HEADER*) s)->f_30 = gm_GameTime.c;
+		((HE_MESSAGE_HEADER*) s)->f_34.u16 = gm_GameTime.d;
 		s[0x36] = 1;
 		*(int*) (s + 0x5c) = *(int*) e;
 		s[0x60] = gm_GetEntitySlotIndex(c->f_65.p, e);
-		*(int*) (s + 0x38) = *(int*) (found + 4);
+		((HE_MESSAGE_HEADER*) s)->f_38 = *(int*) (found + 4);
 		cm_SendCopyEntityData((int) s);
 	}
 }

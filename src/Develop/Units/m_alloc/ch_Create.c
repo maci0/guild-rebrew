@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Error/error_message.h"
 
+#include "Develop/DieGildeAddOn/game/ch_character_record.h"
 extern char str_ch_Create_Character[];
 extern char str_ch_Create_Too_many_characters[];
 void* __cdecl m_alloc(int, char*);
@@ -26,7 +27,7 @@ void* __cdecl ch_Create(void)
 	}
 	if (i < 0x300) {
 		g_1468ae0[i] = p;
-		*(int*) p = i;
+		((CH_CHARACTER_RECORD*) p)->f_0 = i;
 		return p;
 	}
 	m_FreeTracked(p);
@@ -1873,7 +1874,7 @@ void* __cdecl ch_Create(void)
 	}
 	if (i < 0x300) {
 		ch_CharacterSlots[i] = p;
-		*(int*) p = i;
+		((CH_CHARACTER_RECORD*) p)->f_0 = i;
 		return p;
 	}
 	m_FreeTracked(p);

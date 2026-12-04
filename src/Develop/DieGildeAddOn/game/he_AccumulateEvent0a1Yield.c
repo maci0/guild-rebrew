@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern float g_6652c4;
 extern float flt_1_0;
 extern double g_665f00;
@@ -24,11 +25,11 @@ void __cdecl he_AccumulateEvent0a1Yield(char* u, int count)
 	float g;
 	int i;
 
-	h = gm_LookupEntityRecordById(*(int*) (u + 0xc));
+	h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->owner);
 	if (h == 0) {
 		return;
 	}
-	gm_ResolveEntityById((void**) (&found), 0, 0, *(int*) (u + 0x10));
+	gm_ResolveEntityById((void**) (&found), 0, 0, ((HE_ACTION_RECORD*) u)->f_10);
 	if (found == 0) {
 		return;
 	}
@@ -37,7 +38,7 @@ void __cdecl he_AccumulateEvent0a1Yield(char* u, int count)
 	g = gm_GetEntitySkill(h, 2);
 	sq = g * g;
 	for (i = count; i > 0; i--) {
-		*(int*) (u + 0xac) += (int) (((gm_RandomFloat01() + sq) * g_665f00 + g_664f08) * mult) << 5;
+		((HE_ACTION_RECORD*) u)->f_ac.s32 += (int) (((gm_RandomFloat01() + sq) * g_665f00 + g_664f08) * mult) << 5;
 	}
 	if (gm_RandomFloat01() + 1.0f < mult) {
 		for (i = 0; i < 4; i++) {

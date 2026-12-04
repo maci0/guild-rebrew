@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/command/command_ids.h"
 typedef struct
 {
 	short s;
@@ -17,7 +18,7 @@ int __cdecl cm_RequestAllocThemaPredigt(int ownerId, int topic, ShortChar extra)
 
 	*(int*) (buf + 0x18) = topic;
 	*(short*) (buf + 0x1c) = extra.s;
-	buf[0] = 0x2d;
+	buf[0] = cmdt_ALLOC_THEMA_PREDIGT;
 	buf[0x1e] = extra.c;
 	*(int*) (buf + 0x14) = ownerId;
 	return cm_EnqueueClientPacket(buf);

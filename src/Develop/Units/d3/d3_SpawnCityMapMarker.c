@@ -3,6 +3,7 @@
 #include <string.h>
 
 // SIZE 0x10
+#include "Develop/Units/d3/d3_object_view_tl.h"
 struct vec4 {
 	float x;
 	float y;
@@ -41,9 +42,9 @@ char* __cdecl d3_SpawnCityMapMarker(char* name)
 	d3_TransformPoint(p, p + 0x4c, &v);
 	r = d3_CreateSceneModelObject(0, &v, &(*(struct vec4*)d3_ZeroVec4), "sp_STADTPUNKT_K");
 	r[0x215] |= 1;
-	*(int*) (r + 0x220) = 4;
+	((D3_OBJECT_VIEW_TL*) r)->art_kopie = 4;
 	r[0x216] = (r[0x216] & 0xfd) | 1;
-	*(int*) (r + 0x224) = 1;
+	((D3_OBJECT_VIEW_TL*) r)->unbekannt_220.s32 = 1;
 	d3_ApplyObjectAnimation(r, "sonstiges\\STADTPUNKT_ANM_K.baf", 1);
 	return r;
 }

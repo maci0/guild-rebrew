@@ -4,6 +4,7 @@
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
+#include "Develop/Units/d2.v1/d2_win_view_tl.h"
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "gold_window.h"
@@ -49,7 +50,7 @@ void __cdecl d2_CreateButtonRow(int windowId, int y, int* outIds, int labelCount
 #ifdef REBREW_GOLD
 		w = d2_MeasureTextWidth(src, winp->font) + 0x20;
 #else
-		w = d2_MeasureTextWidth(src, *(int*) ((char*) winp + 0x28c)) + 0x20;
+		w = d2_MeasureTextWidth(src, ((D2_WIN_VIEW_TL*) winp)->f_28c) + 0x20;
 #endif
 		if (w > maxw) {
 			maxw = w;

@@ -1,6 +1,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
+#include "Develop/Units/d3/d3_building_anim_slot.h"
 extern char d3_Universes[];
 
 #if defined(REBREW_GOLD)
@@ -322,7 +323,7 @@ void __cdecl ch_Updatelowpoly(char* obj)
 					return;
 				}
 				*(int*) (*(char**) (*(char**) (obj + 0x22c) + 0x1cc) + 0x328) = **(int**) (obj + 0x70);
-				*(int*) (anim + 0x3c) = -1;
+				((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = -1;
 				return;
 			}
 			if (*(char**) (obj + 0x70) == 0

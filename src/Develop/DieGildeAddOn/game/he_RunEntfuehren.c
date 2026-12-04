@@ -5,6 +5,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -108,16 +109,16 @@ void __cdecl he_RunEntfuehren(char* action)
 	float total;
 	float countf;
 
-	switch (*(int*) (action + 0x70)) {
+	switch (((HE_ACTION_RECORD*) action)->f_70) {
 	case 0:
-		obj = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0xb0));
+		obj = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b0);
 		if (obj == 0) {
-			*(int*) (action + 0x70) = -1;
+			((HE_ACTION_RECORD*) action)->f_70 = -1;
 			return;
 		}
 		ent = gm_SetupEntityQuery(obj);
 		if (ent == 0) {
-			*(int*) (action + 0x70) = -1;
+			((HE_ACTION_RECORD*) action)->f_70 = -1;
 			return;
 		}
 		i = 8;
@@ -134,12 +135,12 @@ void __cdecl he_RunEntfuehren(char* action)
 		} while (--i != 0);
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (action + 0x52), 0, 0x1e, 0);
-		*(int*) (action + 0x70) = 1;
+		((HE_ACTION_RECORD*) action)->f_70 = 1;
 		return;
 	case 1:
-		ent2 = (char*) gm_SearchTable67(*(int*) (action + 0xb0));
+		ent2 = (char*) gm_SearchTable67(((HE_ACTION_RECORD*) action)->f_b0);
 		if (ent2 == 0) {
-			*(int*) (action + 0x70) = -1;
+			((HE_ACTION_RECORD*) action)->f_70 = -1;
 			return;
 		}
 		for (i = 0, p = action + 0x8c; i < 8; i++, p += 4) {
@@ -156,23 +157,23 @@ void __cdecl he_RunEntfuehren(char* action)
 		}
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (action + 0x52), 0, 0, 1);
-		*(int*) (action + 0x70) = 2;
+		((HE_ACTION_RECORD*) action)->f_70 = 2;
 		return;
 	used:
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (action + 0x52), 0, 0xa, 0);
 		return;
 	case 2:
-		obj = (char*) gm_LookupEntityRecordById(*(int*) (action + 0xac));
+		obj = (char*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
 		hs = gm_LookupEntityRecordById(
-		    *(int*) (ENTFUEHREN_PLAYER_ID_BASE + *(unsigned short*) (action + 8) * 0x21c));
-		ent = gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0xb4));
+		    *(int*) (ENTFUEHREN_PLAYER_ID_BASE + ((HE_ACTION_RECORD*) action)->house * 0x21c));
+		ent = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b4.s32);
 		if (ent == 0 || obj == 0 || hs == 0) {
-			*(int*) (action + 0x70) = -1;
+			((HE_ACTION_RECORD*) action)->f_70 = -1;
 			return;
 		}
 		if (*(unsigned char*) (obj + 0x1b1) != 0) {
-			*(int*) (action + 0x70) = -1;
+			((HE_ACTION_RECORD*) action)->f_70 = -1;
 			return;
 		}
 		ent2 = (char*) gm_SetupEntityQuery((char *) ent);
@@ -204,12 +205,12 @@ void __cdecl he_RunEntfuehren(char* action)
 				io_FormatTextBuffer(buf, 0xff4);
 				he_PostEntityMessage(hs->entity_id.s32, -1, buf, 0, 0x5fa, 0);
 			}
-			*(int*) (action + 0x70) = -1;
+			((HE_ACTION_RECORD*) action)->f_70 = -1;
 			return;
 		}
 		if (sel != 0) {
 			if (ent->f_65.s32 != -1) {
-				*(int*) (action + 0x70) = -1;
+				((HE_ACTION_RECORD*) action)->f_70 = -1;
 				return;
 			}
 			r = (char*) gm_QueryEntities(ent->f_5d.s32, 1, 0, 0x65);
@@ -297,7 +298,7 @@ void __cdecl he_RunEntfuehren(char* action)
 		return;
 	case -2:
 	case -1:
-		obj = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0xb0));
+		obj = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b0);
 		if (obj != 0) {
 			i = (int) gm_SetupEntityQuery(obj);
 		}

@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char g_85a0a4[];
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include <string.h>
@@ -38,8 +39,8 @@ int __cdecl gm_SendPlayerMorningEvents(void)
 		if (gm_IsSlotPlayerPerson(n) != 0) {
 			memset(msg, 0, sizeof(msg));
 			id = *(int*) rec;
-			*(int*) (msg + 8) = id;
-			*(int*) (msg + 0xc) = id;
+			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = id;
+			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = id;
 			msg[4] = 0x55;
 			msg[0x36] = 9;
 			*(GAME_TIMESTAMP*) (msg + 0x28) = stamp;

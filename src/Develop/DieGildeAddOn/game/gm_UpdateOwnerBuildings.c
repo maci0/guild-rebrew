@@ -7,6 +7,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern unsigned char* lpGebaeudeINST;
 extern unsigned char* lpGebaeudePROT;
 extern unsigned short* gm_CityEntity;
@@ -181,8 +182,8 @@ void __cdecl gm_UpdateOwnerBuildings(unsigned int arg)
 				v = *def;
 				if (v != 0xd && v != 0xc && v != 0xb) {
 					msg[4] = 0x1b;
-					*(int*) (msg + 8) = *(int*) (gm_CityEntity + 2);
-					*(int*) (msg + 0xc) = -1;
+					((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (gm_CityEntity + 2);
+					((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 					msg[0x36] = 2;
 					*(int*) (msg + 0x58) = *(int*) (rec + 1);
 					*(int*) (msg + 0x5c) = gm_CalculateGebaeudeValue((char*) rec, *(signed char*) (rec + 0x5c));
@@ -193,8 +194,8 @@ void __cdecl gm_UpdateOwnerBuildings(unsigned int arg)
 						if (slot->home_building.up == rec) {
 							memset(msg, 0, 0xf8);
 							msg[4] = 0x31;
-							*(int*) (msg + 0xc) = *(int*) (rec + 1);
-							*(int*) (msg + 8) = *(int*) (gm_CityEntity + 2);
+							((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (rec + 1);
+							((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (gm_CityEntity + 2);
 							*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 							msg[0x36] = 1;
 							*(int*) (msg + 0x58) = slot->entity_id.s32;
@@ -245,20 +246,20 @@ void __cdecl gm_UpdateOwnerBuildings(unsigned int arg)
 							}
 							delta = 0;
 							tile2 = ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id2]);
-							r = (unsigned char*) *(int*) (tile2 + 0x184);
+							r = (unsigned char*) ((ENTITY_SLOT*) tile2)->f_184.s32;
 							if (r == 0) {
-								if (*(int*) (tile2 + 0x170) != 0) {
-									q = sim_StartEntityQueryByType(*(unsigned char**) (tile2 + 0x170));
+								if (((ENTITY_SLOT*) tile2)->current_building.s32 != 0) {
+									q = sim_StartEntityQueryByType(((ENTITY_SLOT*) tile2)->current_building.up);
 									if (q != 0 && *(int*) (q + 2) != -1) {
 										count++;
-										init_SpawnBuildingCharacter(*(int*) (tile2 + 4), *(int*) (*(int*) (tile2 + 0x170) + 1), *(int*) (q + 2), 0, 0);
+										init_SpawnBuildingCharacter(((ENTITY_SLOT*) tile2)->entity_id.s32, *(int*) (((ENTITY_SLOT*) tile2)->current_building.s32 + 1), *(int*) (q + 2), 0, 0);
 									}
 								}
 								else {
 									q = gm_FindBuildingPrimarySlot((unsigned char *) p);
 									if (q != 0 && *(int*) (q + 2) != -1) {
 										count++;
-										init_SpawnBuildingCharacter(*(int*) (tile2 + 4), p->entity_id.s32, *(int*) (q + 2), 0, 0);
+										init_SpawnBuildingCharacter(((ENTITY_SLOT*) tile2)->entity_id.s32, p->entity_id.s32, *(int*) (q + 2), 0, 0);
 									}
 								}
 							}
@@ -266,31 +267,31 @@ void __cdecl gm_UpdateOwnerBuildings(unsigned int arg)
 								r[0x8c] &= 0xfb;
 							}
 							if (tile2[2] != 0x14) {
-								cm_RequestTransferCurrencyNoKill(*(int*) (tile2 + 4), tile->entity_id.s32, gm_ActiveTownIndex, v);
+								cm_RequestTransferCurrencyNoKill(((ENTITY_SLOT*) tile2)->entity_id.s32, tile->entity_id.s32, gm_ActiveTownIndex, v);
 							}
 							count++;
-							if (p->f_3d < 100 && gm_GetEntityRelation(idx, *(unsigned short*) tile2) > -120) {
+							if (p->f_3d < 100 && gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) > -120) {
 								b1 = (100 - p->f_3d) / 3;
 								if (b1 < 1) {
 									b1 = 1;
 								}
 								delta = -b1;
 							}
-							else if (p->f_3d > 100 && gm_GetEntityRelation(idx, *(unsigned short*) tile2) < 100) {
+							else if (p->f_3d > 100 && gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) < 100) {
 								b1 = (p->f_3d - 100) / 3;
 								if (b1 < 1) {
 									b1 = 1;
 								}
 								delta = b1;
 							}
-							if (p->f_41 < 100 && gm_GetEntityRelation(idx, *(unsigned short*) tile2) > -120) {
+							if (p->f_41 < 100 && gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) > -120) {
 								b1 = (p->f_41 - 100) / 5;
 								if (b1 < 1) {
 									b1 = 1;
 								}
 								delta = (delta + b1);
 							}
-							else if (p->f_41 > 100 && gm_GetEntityRelation(idx, *(unsigned short*) tile2) < 100) {
+							else if (p->f_41 > 100 && gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) < 100) {
 								b1 = (100 - p->f_41) / 5;
 								if (b1 < 1) {
 									b1 = 1;
@@ -299,13 +300,13 @@ void __cdecl gm_UpdateOwnerBuildings(unsigned int arg)
 							}
 							if (delta != 0) {
 								count++;
-								cm_RequestCopyEntityData(tile->entity_id.s32, *(int*) (tile2 + 4), delta, 0);
+								cm_RequestCopyEntityData(tile->entity_id.s32, ((ENTITY_SLOT*) tile2)->entity_id.s32, delta, 0);
 							}
-							cm_BeginPacketFieldDelta((char*) tile2, *(int*) (tile2 + 4));
+							cm_BeginPacketFieldDelta((char*) tile2, ((ENTITY_SLOT*) tile2)->entity_id.s32);
 							cm_AppendPacketFieldDelta(4, 1, 0x19c, &v);
 							cm_RequestChangeAttribute();
 							count++;
-							b1 = gm_GetEntityRelation(idx, *(unsigned short*) tile2) + delta;
+							b1 = gm_GetEntityRelation(idx, ((ENTITY_SLOT*) tile2)->entity_index.u16) + delta;
 							if (b1 < -26) {
 								if (-((gm_RandomMod(0x4a) & 0xffff)) > b1) {
 									if (gm_RandomMod(100) > 0x32) {
@@ -315,7 +316,7 @@ void __cdecl gm_UpdateOwnerBuildings(unsigned int arg)
 										*(pos14_7f4c00*) ((msg + 0x1f0) + 0x28) = gm_GameTime;
 										(msg + 0x1f0)[4] = 0x33;
 										(msg + 0x1f0)[0x36] = 1;
-										*(int*) ((msg + 0x1f0) + 0x58) = *(int*) (tile2 + 4);
+										*(int*) ((msg + 0x1f0) + 0x58) = ((ENTITY_SLOT*) tile2)->entity_id.s32;
 										gm_AddTime((pos14_7f4c00*) ((msg + 0x1f0) + 0x28), (gm_RandomMod(6) & 0xffff) + 4, 0, 0);
 										cm_SendCopyEntityData((msg + 0x1f0));
 										count++;
@@ -327,7 +328,7 @@ void __cdecl gm_UpdateOwnerBuildings(unsigned int arg)
 										*(pos14_7f4c00*) ((msg + 0xf8) + 0x28) = gm_GameTime;
 										(msg + 0xf8)[4] = 0x34;
 										(msg + 0xf8)[0x36] = 1;
-										*(int*) ((msg + 0xf8) + 0x58) = *(int*) (tile2 + 4);
+										*(int*) ((msg + 0xf8) + 0x58) = ((ENTITY_SLOT*) tile2)->entity_id.s32;
 										gm_AddTime((pos14_7f4c00*) ((msg + 0xf8) + 0x28), (gm_RandomMod(6) & 0xffff) + 4, 0, 0);
 										cm_SendCopyEntityData((msg + 0xf8));
 										count++;
@@ -335,7 +336,7 @@ void __cdecl gm_UpdateOwnerBuildings(unsigned int arg)
 								}
 								v = tile2[0x165];
 								if (v == 2 || v == 1 || v == 0x13 || v == 0x14 || v == 0x10 || v == 0xf) {
-									cm_BeginPacketFieldDelta((char*) tile2, *(int*) (tile2 + 4));
+									cm_BeginPacketFieldDelta((char*) tile2, ((ENTITY_SLOT*) tile2)->entity_id.s32);
 									b1 = tile2[0x82];
 									cv = (int) ((double) b1 * 0.9 + 0.5);
 									if (b1 > 42.0f) {
@@ -358,8 +359,8 @@ void __cdecl gm_UpdateOwnerBuildings(unsigned int arg)
 						id2 = ((int*) msg)[0x19 + j];
 						if (id2 != 0xffff) {
 							tile2 = ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id2]);
-							cm_RequestTransferCurrencyNoKill(*(int*) (tile2 + 4), tile->entity_id.s32, gm_ActiveTownIndex, v);
-							cm_BeginPacketFieldDelta((char*) tile2, *(int*) (tile2 + 4));
+							cm_RequestTransferCurrencyNoKill(((ENTITY_SLOT*) tile2)->entity_id.s32, tile->entity_id.s32, gm_ActiveTownIndex, v);
+							cm_BeginPacketFieldDelta((char*) tile2, ((ENTITY_SLOT*) tile2)->entity_id.s32);
 							cm_AppendPacketFieldDelta(4, 1, 0x19c, &v);
 							cm_RequestChangeAttribute();
 							count += 2;

@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #if defined(REBREW_GOLD)
 extern char g_770b80[];
 #define TRANSPORT_ENTITY_ID_BASE (g_770b80 + 4)
@@ -77,23 +78,23 @@ void __cdecl he_AllocTransport(char* action)
 
 	found_first = 0;
 	found_second = 0;
-	*(int*) (action + 0xe8) = -1;
-	*(int*) (action + 0xd4) = 0;
+	((HE_ACTION_RECORD*) action)->f_e8 = -1;
+	((HE_ACTION_RECORD*) action)->f_d4 = 0;
 	*(Span14*) (action + 0x52) = *(Span14*) (action + 0x44);
 	action[0xd0] = 0;
 	*(Span14*) (action + 0x60) = *(Span14*) (action + 0x44);
 
-	first = gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0xb0));
+	first = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b0);
 	if (first == 0) {
 		he_FreeAction(action);
 		return;
 	}
-	gm_ResolveEntityById(0, (void**) &query, 0, *(int*) (action + 0xac));
+	gm_ResolveEntityById(0, (void**) &query, 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 	if (query == 0) {
 		he_FreeAction(action);
 		return;
 	}
-	second = gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0xb4));
+	second = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b4.s32);
 	if (second == 0) {
 		he_FreeAction(action);
 		return;
@@ -122,7 +123,7 @@ void __cdecl he_AllocTransport(char* action)
 				p = gm_FindNextFilteredEntity();
 			} while (p != 0);
 			if (best != second) {
-				type = *(int*) (action + 0xf4);
+				type = ((HE_ACTION_RECORD*) action)->f_f4;
 				if (type != 0 && type != -1) {
 					rec = he_StartHandlungSearch(1, 1, type);
 					if (rec != 0) {
@@ -140,7 +141,7 @@ void __cdecl he_AllocTransport(char* action)
 						}
 					}
 				}
-				*(int*) (action + 0xb4) = best->entity_id.s32;
+				((HE_ACTION_RECORD*) action)->f_b4.s32 = best->entity_id.s32;
 				second = best;
 			}
 		}
@@ -154,15 +155,15 @@ void __cdecl he_AllocTransport(char* action)
 	}
 
 	if (found_first && !found_second) {
-		*(int*) (action + 0xc8) = 2;
+		((HE_ACTION_RECORD*) action)->f_c8.s32 = 2;
 	} else if (!found_first) {
 		if (found_second) {
-			*(int*) (action + 0xc8) = 1;
+			((HE_ACTION_RECORD*) action)->f_c8.s32 = 1;
 		} else {
-			*(int*) (action + 0xc8) = 3;
+			((HE_ACTION_RECORD*) action)->f_c8.s32 = 3;
 		}
 	} else {
-		*(int*) (action + 0xc8) = 4;
+		((HE_ACTION_RECORD*) action)->f_c8.s32 = 4;
 		if (first == second) {
 			ReportClientMessage("he_AllocTransport(): Start and goal are the same!");
 			he_FreeAction(action);
@@ -170,8 +171,8 @@ void __cdecl he_AllocTransport(char* action)
 		}
 	}
 
-	*(int*) (action + 0xb8) = second->f_30 + first->f_30;
-	*(int*) (action + 0xc4) = first->entity_id.s32;
+	((HE_ACTION_RECORD*) action)->f_b8 = second->f_30 + first->f_30;
+	((HE_ACTION_RECORD*) action)->f_c4.s32 = first->entity_id.s32;
 	action[0xd0] = 0;
 	gm_AddTime((int*) (action + 0x52), 0, 0, 1);
 
@@ -195,27 +196,27 @@ void __cdecl he_AllocTransport(char* action)
 			*(float*) (action + 0xc0) = f;
 		}
 		query->f_13.u8 = query->f_13.u8 | 0x40;
-		if ((*(unsigned char*) (action + 0x78) & 2) != 0) {
+		if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) != 0) {
 			cm_RequestChangeBits(query->entity_id.s32, 0x13, 1, 0x40, 0);
 		}
 		*(int*) (((char *) query) + 0x24) = (int) action;
-		*(int*) (action + 0x10) = query->entity_id.s32;
+		((HE_ACTION_RECORD*) action)->f_10 = query->entity_id.s32;
 
 		if ((query->f_20.u8 & 1) != 0) {
 			gm_CalcEntityInventoryStats((char *) query, &stats);
 			if (stats.total > 0) {
-				*(int*) (action + 0xcc) = stats.total / 16000 + gm_RandomMod(2);
+				((HE_ACTION_RECORD*) action)->f_cc.s32 = stats.total / 16000 + gm_RandomMod(2);
 			} else {
-				*(int*) (action + 0xcc) = 0;
+				((HE_ACTION_RECORD*) action)->f_cc.s32 = 0;
 			}
-			*(int*) (action + 0xcc) = *(int*) (action + 0xcc) > 2 ? 2 : *(int*) (action + 0xcc);
-			if (*(int*) (action + 0xcc) != 0) {
-				sprintf(nbuf, "he_AllocTransport(): master choose eskorte type %i", *(int*) (action + 0xcc));
+			((HE_ACTION_RECORD*) action)->f_cc.s32 = ((HE_ACTION_RECORD*) action)->f_cc.s32 > 2 ? 2 : ((HE_ACTION_RECORD*) action)->f_cc.s32;
+			if (((HE_ACTION_RECORD*) action)->f_cc.s32 != 0) {
+				sprintf(nbuf, "he_AllocTransport(): master choose eskorte type %i", ((HE_ACTION_RECORD*) action)->f_cc.s32);
 				query->f_25.c[3] = action[0xcc];
 				v = gm_CalcEscortCost(stats.total, query->f_25.c[3]);
-				if ((*(unsigned char*) (action + 0x78) & 2) != 0) {
+				if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) != 0) {
 					cm_RequestTransferCurrencyNoKill(-1, *(int*) (TRANSPORT_ENTITY_ID_BASE +
-					              *(unsigned short*) (action + 8) * 0x21c),
+					              ((HE_ACTION_RECORD*) action)->house * 0x21c),
 					             gm_ActiveTownIndex, v);
 				}
 			} else {
@@ -223,8 +224,8 @@ void __cdecl he_AllocTransport(char* action)
 			}
 		}
 
-		*(int*) (action + 0x84) = -1;
-		*(int*) (action + 0xec) = -1;
+		((HE_ACTION_RECORD*) action)->f_84 = -1;
+		((HE_ACTION_RECORD*) action)->f_ec = -1;
 		return;
 	}
 	he_FreeAction(action);

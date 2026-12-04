@@ -1,6 +1,7 @@
 #include <string.h>
 
 // SIZE 0x21c
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct House_554b90 {
 	unsigned short id;
 	unsigned char type;
@@ -50,31 +51,31 @@ void __cdecl he_RunPacht(char* e)
 	int v;
 	int r;
 
-	if (*(int*) (e + 0x70) == -1) {
+	if (((HE_ACTION_RECORD*) e)->f_70 == -1) {
 		he_FreeAction(e);
 		return;
 	}
 	if ((e[0x78] & 4) != 0) {
 		return;
 	}
-	switch (*(int*) (e + 0x70)) {
+	switch (((HE_ACTION_RECORD*) e)->f_70) {
 	case 0:
-		r = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
+		r = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (r == 0) {
 			cm_SendSetHE(-1, e);
 			return;
 		}
-		io_FormatTextBuffer(buf, 0x11be, r, *(int*) (e + 0xb0));
+		io_FormatTextBuffer(buf, 0x11be, r, ((HE_ACTION_RECORD*) e)->f_b0);
 		for (i = 0; i < 768; i++) { h = &gm_EntitySlotTable[i];
 
 			if ((h->type == 6 || h->type == 7) && h->level > 0) {
 				he_PostEntityMessage(h->handle, h->handle, buf, 0, 0x601, 0);
 			}
 		}
-		(*(int*) (e + 0x52))++;
-		*(short*) (e + 0x56) = 0xd;
-		*(int*) (e + 0x58) = 0x1e;
-		*(int*) (e + 0x84) = cm_SendSetHE(1, e);
+		(((HE_ACTION_RECORD*) e)->f_52)++;
+		((HE_ACTION_RECORD*) e)->f_56.s16 = 0xd;
+		((HE_ACTION_RECORD*) e)->f_58 = 0x1e;
+		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(1, e);
 		return;
 	case 1:
 		memset(L.ids, 0xff, sizeof(L.ids));
@@ -86,7 +87,7 @@ void __cdecl he_RunPacht(char* e)
 			if (L.n >= 8) {
 				break;
 			}
-			if ((h->type == 6 || h->type == 7) && h->level > 0 && h->busy == 0 && gm_AccumulateTyped2(h) >= *(int*) (e + 0xb0)) {
+			if ((h->type == 6 || h->type == 7) && h->level > 0 && h->busy == 0 && gm_AccumulateTyped2(h) >= ((HE_ACTION_RECORD*) e)->f_b0) {
 				((int*) (msg + 0x34))[L.n] = h->handle;
 				L.n++;
 			}
@@ -94,7 +95,7 @@ void __cdecl he_RunPacht(char* e)
 		for (h = gm_EntitySlotTable; (int) h < (int) (gm_EntitySlotTable + 768); h++) {
 			if (h->level > 0 && h->busy == 0 && (h->type == 5 || h->type == 3 || h->type == 4)) {
 				v = gm_AccumulateTyped2(h);
-				if (v >= *(int*) (e + 0xb0)) {
+				if (v >= ((HE_ACTION_RECORD*) e)->f_b0) {
 					for (k = 0; k < 8; k++) {
 						if (L.ids[k] == -1) {
 							goto put;
@@ -132,8 +133,8 @@ put:
 			*(int*) (msg + 0x14) = -1;
 			msg[0x30] = L.n;
 			*(int*) (msg + 0xc) = gm_EntitySlotTable[gm_LocalPlayerSlot].handle;
-			*(int*) (msg + 0x7c) = *(int*) (e + 0xac);
-			*(int*) (msg + 0x80) = *(int*) (e + 0xb0);
+			*(int*) (msg + 0x7c) = ((HE_ACTION_RECORD*) e)->f_ac.s32;
+			*(int*) (msg + 0x80) = ((HE_ACTION_RECORD*) e)->f_b0;
 			*(int*) (msg + 0x84) = 0;
 			*(Pos_554b90*) (msg + 0x18) = gm_GameTime;
 			gm_AddTime(msg + 0x18, 0, 0x1e, 0);
@@ -141,7 +142,7 @@ put:
 		}
 		*(Pos_554b90*) (e + 0x52) = gm_GameTime;
 		gm_AddTime(e + 0x52, 0x18, 0, 0);
-		*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
+		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 		return;
 	}
 }

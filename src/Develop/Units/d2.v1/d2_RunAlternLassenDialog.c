@@ -2,6 +2,8 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/he_message_89.h"
 extern char str_Locations_Friedhof_Friedhof[28];
 extern unsigned char g_entity_base[];
 
@@ -122,27 +124,27 @@ void __cdecl d2_RunAlternLassenDialog(const unsigned char* entity)
                         memset(msg, 0, sizeof(msg));
                         msg[4] = 0x89;
                         msg[0x36] = 1;
-                        *(int*) (msg + 0x64) = 4;
-                        *(int*) (msg + 8) = *(int*) (gm_EntityIdField + *(unsigned short*) (entity + 0x27) * 0x21c);
-                        *(int*) (msg + 0xc) = *(int*) (entity + 1);
-                        *(int*) (msg + 0x28) = dword_7f4c00;
-                        *(int*) (msg + 0x30) = dword_7f4c08;
-                        *(int*) (msg + 0x2c) = dword_7f4c04;
-                        *(int*) (msg + 0x60) = *(int*) (found->data + 4);
-                        *(int*) (msg + 0x38) = *(int*) (found->data + 4);
-                        *(unsigned short*) (msg + 0x34) = word_7f4c0c;
-                        *(int*) (msg + 0x5c) = *(int*) (hdl->pad + 4);
+                        ((HE_MESSAGE_89*) msg)->f_64 = 4;
+                        ((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (gm_EntityIdField + *(unsigned short*) (entity + 0x27) * 0x21c);
+                        ((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (entity + 1);
+                        ((HE_MESSAGE_HEADER*) msg)->f_28 = dword_7f4c00;
+                        ((HE_MESSAGE_HEADER*) msg)->f_30 = dword_7f4c08;
+                        ((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = dword_7f4c04;
+                        ((HE_MESSAGE_89*) msg)->f_60 = *(int*) (found->data + 4);
+                        ((HE_MESSAGE_HEADER*) msg)->f_38 = *(int*) (found->data + 4);
+                        ((HE_MESSAGE_HEADER*) msg)->f_34.u16 = word_7f4c0c;
+                        ((HE_MESSAGE_89*) msg)->f_5c = *(int*) (hdl->pad + 4);
                         if (hdl->a170 != 0) {
-                            *(int*) (msg + 0x58) = *(int*) ((char*) hdl->a170 + 1);
+                            ((HE_MESSAGE_89*) msg)->f_58 = *(int*) ((char*) hdl->a170 + 1);
                         } else if (hdl->a16c != 0) {
-                            *(int*) (msg + 0x58) = *(int*) ((char*) hdl->a16c + 1);
+                            ((HE_MESSAGE_89*) msg)->f_58 = *(int*) ((char*) hdl->a16c + 1);
                         } else {
                             selected = -1;
                             f.mask = 0x7b4c4a0;
                             f.b = 0;
                             ai_FindEntityInFavorRange((unsigned short*) ((int) gm_EntitySlotTable + word_774970 * 0x21c),
                                 0, f, 0, 100.0f, &selected);
-                            *(int*) (msg + 0x58) = selected;
+                            ((HE_MESSAGE_89*) msg)->f_58 = selected;
                         }
                         r = cm_SendCopyEntityData(msg);
                         while (r != -1 && sub_4c4450(r) == 0) {

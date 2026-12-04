@@ -12,7 +12,7 @@ char __cdecl d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 {
     char *camera, *slot;
     int i;
-    if (!level || level->f_80.vp || level->f_a4) return 0;
+    if (!level || level->f_80 || level->f_a4) return 0;
     camera = fcn_0043c570(3, str_MegaCam);
     level->f_8c = 0;
     level->f_90 = 0;
@@ -28,7 +28,7 @@ char __cdecl d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
     *(void**)(camera + 0x1f4) = (void*)0xfc5100;
     level->f_88 = camera;
     level->f_84 = camera;
-    level->f_80.p = camera;
+    level->f_80 = camera;
     level->f_a4 = (void*)0xfb9280;
     level->f_a8 = (void*)0xfb95e0;
     level->f_3d8 = 0;

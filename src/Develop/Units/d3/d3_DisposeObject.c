@@ -3,6 +3,7 @@
 
 #include "Develop/Units/d3/d3_object_view_gold.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/Units/d3/object_kinds.h"
 typedef void (__cdecl* dispose_fn_4398d0)(char* obj);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -147,7 +148,7 @@ void __cdecl d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 		m_FreeTracked(obj->f_1d4.vp);
 		obj->f_1d4.vp = 0;
 	}
-	if (obj->flags2.s32 == 1 && obj->art != 1) {
+	if (obj->flags2.s32 == 1 && obj->art != d3_OBJECT_HIDDEN) {
 		obj->flags2.s32 = obj->art;
 	}
 	for (p = *(char**) (u + 0xa4); p != g_1040640; p = next) {

@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct F8 {
 	int mask;
 	int b;
@@ -25,7 +26,7 @@ int __cdecl ai_PlanGraveyardAction0x90(char* actor, BUILDING_RECORD* building, c
 	h = gm_RandomMod(3);
 	*(int*) (req + 0x10) = 1;
 	*(int*) (req + 0xc) = building->entity_id.s32;
-	if ((unsigned int) ((h + 2) * (w + 2)) > *(unsigned int*) (actor + 0x194)) {
+	if ((unsigned int) ((h + 2) * (w + 2)) > ((ENTITY_SLOT*) actor)->f_194.u32) {
 		return 0;
 	}
 	if (!gm_QueryEntities(building->f_5d.s32, 2, 0, 0x211, 6)) {

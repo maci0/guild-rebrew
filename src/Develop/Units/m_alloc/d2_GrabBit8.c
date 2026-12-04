@@ -2,6 +2,7 @@
 #include "Develop/Units/d2.v1/rgb.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/m_alloc/shp_shape_header.h"
 extern RGB_COLOR g_100f1a0;
 #define SHP_KEY_RGB g_100f1a0
 #if defined(REBREW_GOLD)
@@ -105,15 +106,15 @@ unsigned int* __cdecl d2_GrabBit8(int a0, int a1, unsigned int width,
     v24 = 0;
     v26 = 0;
 bounds_done:
-    *(short*) ((char*) v7 + 4) = v16;
-    *(short*) ((char*) v7 + 10) = (short) v24 + 1;
-    *(short*) ((char*) v7 + 0x14) = (short) v24 + 1;
+    ((SHP_SHAPE_HEADER*) v7)->f_4.s16 = v16;
+    ((SHP_SHAPE_HEADER*) v7)->f_a.s16 = (short) v24 + 1;
+    ((SHP_SHAPE_HEADER*) v7)->f_14.s16 = (short) v24 + 1;
     v13 = 0;
-    *(short*) ((char*) v7 + 6) = (short) v25 + 1;
-    *(short*) ((char*) v7 + 8) = (unsigned short) v26;
-    *(short*) ((char*) v7 + 0xe) = v16;
-    *(short*) ((char*) v7 + 0x10) = (unsigned short) v26;
-    *(short*) ((char*) v7 + 0x12) = (short) v25 + 1;
+    ((SHP_SHAPE_HEADER*) v7)->f_6.s16 = (short) v25 + 1;
+    ((SHP_SHAPE_HEADER*) v7)->f_8.s16 = (unsigned short) v26;
+    ((SHP_SHAPE_HEADER*) v7)->f_e.s16 = v16;
+    ((SHP_SHAPE_HEADER*) v7)->f_10.s16 = (unsigned short) v26;
+    ((SHP_SHAPE_HEADER*) v7)->f_12.s16 = (short) v25 + 1;
     if ((int) v19 > 0) {
         do {
             v19 = width;
@@ -172,14 +173,14 @@ bounds_done:
             v13 += SHP_PITCH(stride);
         } while ((int) v19 < (int) height);
     }
-    *(short*) ((char*) v7 + 0x1a) = v25;
+    ((SHP_SHAPE_HEADER*) v7)->f_1a.s16 = v25;
     v16 = 0;
-    *(short*) ((char*) v7 + 0x16) = v15;
-    *(short*) ((char*) v7 + 0x18) = (unsigned short) v26;
-    *(short*) ((char*) v7 + 0x1c) = v24;
+    ((SHP_SHAPE_HEADER*) v7)->f_16.s16 = v15;
+    ((SHP_SHAPE_HEADER*) v7)->f_18.s16 = (unsigned short) v26;
+    ((SHP_SHAPE_HEADER*) v7)->f_1c.s16 = v24;
     *v7 = 0x32;
     v26 = 0;
-    if (*(short*) ((char*) v7 + 10)) {
+    if (((SHP_SHAPE_HEADER*) v7)->f_a.s16) {
         v9 = a1 * SHP_PITCH(stride);
         v13 = v9 + a0 + a4;
         do {
@@ -189,13 +190,13 @@ bounds_done:
             *v7 = v19;
             v17[v16] = (int) v1 - (int) v7;
             v10 = 0;
-            if (*(short*) ((char*) v7 + 6)) {
+            if (((SHP_SHAPE_HEADER*) v7)->f_6.s16) {
                 do {
                     v14 = (int*) (v19 + (int) v7);
                     *v14 = 0;
                     v14[1] = 0;
                     v6 = *(char*) (v13 + v10);
-                    while (!v6 && v10 < (int) (*(unsigned short*) ((char*) v7 + 6))) {
+                    while (!v6 && v10 < (int) (((SHP_SHAPE_HEADER*) v7)->f_6.u16)) {
                         v10 += 1;
                         *v14 = *v14 + 1;
                         v6 = *(char*) (v13 + v10);
@@ -203,7 +204,7 @@ bounds_done:
                     v6 = *(char*) (v9 + v10 + a0 + a4);
                     while (v6 &&
                            (unsigned int) (v14[1] + v10) <
-                               (unsigned int) *(unsigned short*) ((char*) v7 + 6)) {
+                               (unsigned int) ((SHP_SHAPE_HEADER*) v7)->f_6.u16) {
                         v12 = v14[1] + 1;
                         v14[1] = v12;
                         v6 = *(char*) (v12 + v9 + v10 + a0 + a4);
@@ -213,14 +214,14 @@ bounds_done:
                     if (v12) {
                         v10 -= 1;
                     }
-                    *(int*) ((char*) v7 + 0x2e) =
-                        *(int*) ((char*) v7 + 0x2e) + v12;
+                    ((SHP_SHAPE_HEADER*) v7)->f_2e.s32 =
+                        ((SHP_SHAPE_HEADER*) v7)->f_2e.s32 + v12;
                     v19 = *v7 + v14[1] + 8;
                     *v7 = v19;
                     v28 += 1;
                     v27 += 1;
                     v10 = v10 + v12 + 1;
-                } while (v10 < (int) (*(unsigned short*) ((char*) v7 + 6)));
+                } while (v10 < (int) (((SHP_SHAPE_HEADER*) v7)->f_6.u16));
                 v16 = v26;
             }
             v9 += SHP_PITCH(stride);
@@ -228,13 +229,13 @@ bounds_done:
             *v1 = v27;
             v16 += 1;
             v26 = v16;
-        } while ((int) v16 < (int) (*(unsigned short*) ((char*) v7 + 10)));
+        } while ((int) v16 < (int) (((SHP_SHAPE_HEADER*) v7)->f_a.u16));
     }
-    *(unsigned int*) ((char*) v7 + 0x2a) = *v7;
-    *v7 = *v7 + (unsigned int) *(unsigned short*) ((char*) v7 + 10) * 4;
+    ((SHP_SHAPE_HEADER*) v7)->f_2a.u32 = *v7;
+    *v7 = *v7 + (unsigned int) ((SHP_SHAPE_HEADER*) v7)->f_a.u16 * 4;
     shp_WriteFrameOffsets(v17, (char*) v7);
     *((char*) v7 + 0xd) = a5;
-    *(int*) ((char*) v7 + 0x26) = v28;
+    ((SHP_SHAPE_HEADER*) v7)->f_26.s32 = v28;
     v11 = m_alloc(*v7, (char*) SHP_TAG_OUT_ADDR);
     memcpy(v11, v7, *v7);
     m_FreeTracked(v7);

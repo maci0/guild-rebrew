@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #if defined(REBREW_GOLDDE)
 #define BRIBERY_VA(tl, de) (de)
 #else
@@ -109,7 +110,7 @@ void __cdecl d2_ShowBriberyDialog(unsigned int id, char* obj)
 				}
 				packet[4] = 0x40;
 				packet[0x36] = 1;
-				*(int*) (packet + 8) = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
+				((HE_MESSAGE_HEADER*) packet)->f_8.s32 = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 				*(int*) (packet + 0x58) = *(int*) (obj + 1);
 				*(int*) (packet + 0x5c) = *(int*) (d2_InteriorBuilding + 1);
 				i = 0;

@@ -6,6 +6,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern float g_665ef8;
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
@@ -69,11 +70,11 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 	value = (gm_GameTimeHour & 0xffff);
 	if ((*(float*) (handle * 4 + (int) g_696550) <= (float) value
 			|| (float) value < *(float*) (handle * 4 + (int) g_696540))
-		&& *(int*) (event + 0x70) != -1 && *(int*) (event + 0x70) != -2) {
+		&& ((HE_ACTION_RECORD*) event)->f_70 != -1 && ((HE_ACTION_RECORD*) event)->f_70 != -2) {
 		gm_AddTime(event + 0x52, 0, 5, 0);
 		return;
 	}
-	if (*(unsigned short*) (event + 8) == 0xffff || *(int*) (event + 0xc) == -1) {
+	if (((HE_ACTION_RECORD*) event)->house == 0xffff || ((HE_ACTION_RECORD*) event)->owner == -1) {
 		he_FreeAction(event);
 		return;
 	}
@@ -101,7 +102,7 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 	} else {
 		*(unsigned int*) (event + 0x70) = 0xffffffff;
 	}
-	if (*(int*) (event + 0x70) == 0) {
+	if (((HE_ACTION_RECORD*) event)->f_70 == 0) {
 		value = gm_GetElapsedMinutes(event + 0xb8, 0x7f4c00);
 		if (((char)((BUILDING_PROTOTYPE*)row)->category) == 0x1d) {
 			fvalue = (float) gm_GetBuildingTechEffect(search, 0x12, 1) * 0.01f;
@@ -118,20 +119,20 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 			}
 			*(float*) (event + 0xb0) = v23;
 		}
-		*(int*) (event + 0xb4) = *(int*) (event + 0xb4) - value;
-		*(int*) (event + 0xb8) = gm_GameTime;
-		*(int*) (event + 0xbc) = gm_GameTimeHour;
-		*(int*) (event + 0xc0) = gm_GameTimeSliceDword;
-		*(short*) (event + 0xc4) = gm_GameTimeTailWord;
-		*(int*) (event + 0x52) = gm_GameTime;
+		((HE_ACTION_RECORD*) event)->f_b4.s32 = ((HE_ACTION_RECORD*) event)->f_b4.s32 - value;
+		((HE_ACTION_RECORD*) event)->f_b8 = gm_GameTime;
+		((HE_ACTION_RECORD*) event)->f_bc = gm_GameTimeHour;
+		((HE_ACTION_RECORD*) event)->f_c0 = gm_GameTimeSliceDword;
+		((HE_ACTION_RECORD*) event)->f_c4.s16 = gm_GameTimeTailWord;
+		((HE_ACTION_RECORD*) event)->f_52 = gm_GameTime;
 		*(int*) (event + 0x56) = gm_GameTimeHour;
 		*(int*) (event + 0x5a) = gm_GameTimeSliceDword;
-		*(short*) (event + 0x5e) = gm_GameTimeTailWord;
+		((HE_ACTION_RECORD*) event)->f_5e.s16 = gm_GameTimeTailWord;
 		gm_AddTime(event + 0x52, 0, 5, 0);
-		if (*(int*) (event + 0xb4) <= -1)
+		if (((HE_ACTION_RECORD*) event)->f_b4.s32 <= -1)
 			*(unsigned int*) (event + 0x70) = 0xffffffff;
 	}
-	count = *(int*) (event + 0x70);
+	count = ((HE_ACTION_RECORD*) event)->f_70;
 	if (count != -2 && count != -1)
 		return;
 	valid = *(float*) (event + 0xb0);
@@ -141,14 +142,14 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 		valid = -1;
 	if (search != 0 && param != 0 && valid >= 1) {
 		count = gm_FindBuildingOwner(search);
-		valid = gm_eval_SlotVoll((int) param, *(unsigned short*) (event + 0xac), valid);
+		valid = gm_eval_SlotVoll((int) param, ((HE_ACTION_RECORD*) event)->f_ac.u16, valid);
 		if (valid != 0) {
-			cm_SendSellObjekt(param->entity_id.s32, -1, *(unsigned short*) (event + 0xac),
+			cm_SendSellObjekt(param->entity_id.s32, -1, ((HE_ACTION_RECORD*) event)->f_ac.u16,
 				valid, gm_ActiveTownIndex, 0);
 			if (((char)((BUILDING_PROTOTYPE*)row)->category) != 0x1f) {
 				io_FormatTextBuffer(text, 0x412c, 0x4128, 0x228, (void*) search);
 				strcpy(name, "_NACHRICHTEN_FRIEDHOF_01");
-				len = *(unsigned short*) (event + 0xac) * 2 + 0x9a8;
+				len = ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8;
 				if (valid != 1)
 					io_FormatTextBuffer(line, 0x412e, valid, len);
 				else
@@ -156,7 +157,7 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 			} else {
 				io_FormatTextBuffer(text, 0x4222, 0x421e, 0x22c, (void*) search);
 				strcpy(name, "_NACHRICHTEN_ZIGEUNER_03");
-				len = *(unsigned short*) (event + 0xac) * 2 + 0x9a8;
+				len = ((HE_ACTION_RECORD*) event)->f_ac.u16 * 2 + 0x9a8;
 				if (valid != 1)
 					io_FormatTextBuffer(line, 0x4224, valid, len);
 				else
@@ -172,7 +173,7 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 				strcpy(name, "_NACHRICHTEN_FRIEDHOF_01");
 			}
 		}
-		i = *(unsigned short*) (event + 8) * 0x21c;
+		i = ((HE_ACTION_RECORD*) event)->house * 0x21c;
 		if ((*(i + (char*) gm_SlotTableKindView) == 6 || *(i + (char*) gm_SlotTableKindView) == 7)
 			&& (count == 0 || (*(unsigned char*) (count + 0x1b4) & 1) == 0))
 			he_MessageBoxQuickjump(*(int*) (i + gm_EntityIdField), -1, text, 0, 0x5ec,

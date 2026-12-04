@@ -1,6 +1,7 @@
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
@@ -19,12 +20,12 @@ void __cdecl he_UpdateEvent0a3(char* a)
 	int v;
 	char buf[0x400];
 
-	e = gm_LookupEntityRecordById(*(int*) (a + 0xc));
-	if (*(int*) (a + 0x70) == -1 || *(int*) (a + 0x70) == -2 || *(int*) (a + 0x70) > 3 || e == 0) {
+	e = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) a)->owner);
+	if (((HE_ACTION_RECORD*) a)->f_70 == -1 || ((HE_ACTION_RECORD*) a)->f_70 == -2 || ((HE_ACTION_RECORD*) a)->f_70 > 3 || e == 0) {
 		he_FreeAction(a);
 		return;
 	}
-	*(int*) (a + 0x70) = *(int*) (a + 0x70) + 1;
+	((HE_ACTION_RECORD*) a)->f_70 = ((HE_ACTION_RECORD*) a)->f_70 + 1;
 	gm_AddTime(a + 0x52, gm_RandomMod(3) + 3, 0, 0);
 	if (e->f_194.s32 >= 1) {
 		v = ((gm_RandomMod(2) + 1) < e->f_194.s32) ? (gm_RandomMod(2) + 1) : e->f_194.s32;
@@ -33,7 +34,7 @@ void __cdecl he_UpdateEvent0a3(char* a)
 			io_FormatTextBuffer((int) buf, 0x1008, v);
 			he_PostEntityMessage(e->entity_id.s32, -1, buf, 0, 0x5fb, 0);
 		}
-		if (*(int*) (a + 0x70) > 3) {
+		if (((HE_ACTION_RECORD*) a)->f_70 > 3) {
 			*(pos14_7f4c00*) (a + 0x52) = gm_GameTime;
 		}
 	}

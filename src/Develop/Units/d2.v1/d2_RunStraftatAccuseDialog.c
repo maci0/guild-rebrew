@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include <string.h>
 /* SIZE 0x21c */
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 typedef struct {
 	char f0[4];
 	int f4;
@@ -96,8 +97,8 @@ int __cdecl d2_RunStraftatAccuseDialog(unsigned short* entityRecord)
 				f = gm_CalcSkillDuelScore(me, entityRecord, 4);
 				if (gm_RandomFloat01() + f >= 1.0f) {
 					ev[4] = 0x2e;
-					*(int*) (ev + 8) = *(int*) (entityRecord + 2);
-					*(int*) (ev + 0xc) = -1;
+					((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (entityRecord + 2);
+					((HE_MESSAGE_HEADER*) ev)->f_c.s32 = -1;
 					ev[0x36] = 2;
 					*(int*) (ev + 0x5c) = me->f4;
 					*(int*) (ev + 0x58) = *(int*) (entityRecord + 2);

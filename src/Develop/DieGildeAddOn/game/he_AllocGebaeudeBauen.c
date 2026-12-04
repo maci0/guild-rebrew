@@ -3,6 +3,7 @@
 
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(2)
 // SIZE 0xe
 struct pos14 {
@@ -36,7 +37,7 @@ void __cdecl he_AllocGebaeudeBauen(char* u)
 	int i;
 
 	for (e = he_StartHandlungSearch(1, 0, 0xd); e != 0; e = he_fn_Handlung()) {
-		if (e != u && *(int*) (e + 0x70) < 5) {
+		if (e != u && ((HE_ACTION_RECORD*) e)->f_70 < 5) {
 			he_FreeAction(u);
 			return;
 		}
@@ -44,9 +45,9 @@ void __cdecl he_AllocGebaeudeBauen(char* u)
 	*(struct pos14*) (u + 0x52) = *(struct pos14*) (u + 0x44);
 	*(struct pos14*) (u + 0x60) = *(struct pos14*) (u + 0x44);
 	gm_AddTime((struct pos14*) (u + 0x52), 0, 1, 0);
-	*(int*) (u + 0xc4) = 0;
-	*(int*) (u + 0xc8) = 0;
-	if (lc_GetBauplatzPrefix(*(int*) (u + 0xb0), text) == 0) {
+	((HE_ACTION_RECORD*) u)->f_c4.s32 = 0;
+	((HE_ACTION_RECORD*) u)->f_c8.s32 = 0;
+	if (lc_GetBauplatzPrefix(((HE_ACTION_RECORD*) u)->f_b0, text) == 0) {
 		he_FreeAction(u);
 		return;
 	}
@@ -66,7 +67,7 @@ void __cdecl he_AllocGebaeudeBauen(char* u)
 			return;
 		}
 	}
-	io_FormatTextBuffer(text, (int) "he_AllocGebaeudeBauen: %1N1", *(unsigned short*) (u + 8));
+	io_FormatTextBuffer(text, (int) "he_AllocGebaeudeBauen: %1N1", ((HE_ACTION_RECORD*) u)->house);
 	d3_SelectSceneContext(saved, 1);
-	*(int*) (u + 0x84) = -1;
+	((HE_ACTION_RECORD*) u)->f_84 = -1;
 }

@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object_animation.h"
 extern void __cdecl d3_WrapEulerAnglesPi(int *a, int *b, int *c, int *d);
 extern void __cdecl d3_ComputeSplineTangents(int *a, int *b, int *c);
 
@@ -10,13 +11,13 @@ void __cdecl d3_BuildAnimSplineTangents(int *state)
 
     if (state == 0)
         return;
-    if ((*(unsigned char *)((int)state + 0x2d) & 4) == 0)
+    if ((((D3_OBJECT_ANIMATION*) state)->f_2d & 4) == 0)
         return;
     if (*state <= 2) {
         i = 0;
         if (*state > 0) {
             for (; i < *state; i++) {
-                if ((*(unsigned char *)((int)state + 0x34) & 1) != 0 &&
+                if ((((D3_OBJECT_ANIMATION*) state)->f_34 & 1) != 0 &&
                     i < *state - 1) {
                     d3_WrapEulerAnglesPi((int *)(i * 0x58 + (char *)state[0x10] + 0x6c),
                                  (int *)(i * 0x58 + (char *)state[0x10] + 0x14),
@@ -39,7 +40,7 @@ void __cdecl d3_BuildAnimSplineTangents(int *state)
         }
     } else {
         for (j = 0; j < *state; j++) {
-            if ((*(unsigned char *)((int)state + 0x34) & 1) != 0 &&
+            if ((((D3_OBJECT_ANIMATION*) state)->f_34 & 1) != 0 &&
                 j < *state - 1) {
                 d3_WrapEulerAnglesPi((int *)((char *)state[0x10] + j * 0x58 + 0x6c),
                              (int *)((char *)state[0x10] + j * 0x58 + 0x14),
@@ -55,7 +56,7 @@ void __cdecl d3_BuildAnimSplineTangents(int *state)
                 *(int *)((char *)state[0x10] + 0x48) = 0;
             } else if (j < *state - 1) {
                 if (j == *state - 2) {
-                    if ((*(unsigned char *)((int)state + 0x2d) & 0x10) || (*(unsigned char *)((int)state + 0x2d) & 1)) {
+                    if ((((D3_OBJECT_ANIMATION*) state)->f_2d & 0x10) || (((D3_OBJECT_ANIMATION*) state)->f_2d & 1)) {
                         *(int *)((char *)state[0x10] + j * 0x58 + 0x30) = 0;
                         *(int *)((char *)state[0x10] + j * 0x58 + 0x34) = 0;
                         *(int *)((char *)state[0x10] + j * 0x58 + 0x38) = 0;
@@ -69,7 +70,7 @@ void __cdecl d3_BuildAnimSplineTangents(int *state)
                     (int *)((char *)state[0x10] + j * 0x58),
                     (int *)((char *)state[0x10] + (j + 1) * 0x58));
             } else {
-                if ((*(unsigned char *)((int)state + 0x2d) & 0x10) == 0 && (*(unsigned char *)((int)state + 0x2d) & 1) == 0) {
+                if ((((D3_OBJECT_ANIMATION*) state)->f_2d & 0x10) == 0 && (((D3_OBJECT_ANIMATION*) state)->f_2d & 1) == 0) {
                     d3_ComputeSplineTangents(
                         (int *)((char *)state[0x10] + j * 0x58 - 0x58),
                         (int *)((char *)state[0x10] + j * 0x58),

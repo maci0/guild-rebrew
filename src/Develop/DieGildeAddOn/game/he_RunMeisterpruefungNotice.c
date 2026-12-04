@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_6a5a10[];
@@ -37,14 +38,14 @@ void __cdecl he_RunMeisterpruefungNotice(char* u)
 	if (gm_CompareGameTime(&gm_GameTime, u + 0x52) < 0) {
 		return;
 	}
-	switch (*(int*) (u + 0x70)) {
+	switch (((HE_ACTION_RECORD*) u)->f_70) {
 	case 0:
 		d2_CreateActionPopupSlot(u, 0, 0, g_6a5a10, 0x5fd);
 		if (*(char**) (u + 0x74) == 0) {
 			he_FreeAction(u);
 			return;
 		}
-		h = gm_LookupEntityRecordById(*(int*) (u + 0xac));
+		h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 		if (h != 0) {
 			lvl = gm_GetOppositeStatIndex(h->age.u8) + 1;
 			text = h->gender.c ? 0x15ab : 0x159b;
@@ -66,14 +67,14 @@ void __cdecl he_RunMeisterpruefungNotice(char* u)
 			}
 			io_AppendText((char*) (0x159a), h->entity_index.u16, lvl + 0x1556, n + text, 4);
 		}
-		(*(int*) (u + 0x70))++;
+		(((HE_ACTION_RECORD*) u)->f_70)++;
 		break;
 	case 1:
 		if (g_100f884 != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
 			break;
 		}
 		if (d2_DialogButtonAction == NOTICE_ACCEPT_ACTION) {
-			h = gm_LookupEntityRecordById(*(int*) (u + 0xac));
+			h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 			if (h->current_building.p != 0) {
 				q = gm_QueryEntities(*(int*) (h->current_building.p + 0x5d), 2, 0, 0x13, 6);
 				d2_EnterBuildingObjekt(h->current_building.p, q->entity_id.s32, str_empty);

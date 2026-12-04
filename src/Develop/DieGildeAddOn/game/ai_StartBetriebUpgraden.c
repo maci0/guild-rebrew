@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct Blk24 {
 	unsigned char kind;
 	char pad1[3];
@@ -66,7 +67,7 @@ int __cdecl ai_StartBetriebUpgraden(int actionKind, char* actor, int busy, Blk24
 		b2.a = v1;
 	} else {
 		b2.kind = 4;
-		b2.a = *(int*) (building + 1);
+		b2.a = ((BUILDING_RECORD*) building)->entity_id.s32;
 	}
 	b2.b = one;
 	b2.f = b1.f;

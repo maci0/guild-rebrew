@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct F8 {
 	int mask;
 	int b;
@@ -44,11 +45,11 @@ int __cdecl gm_HandleMsg11GrantBonus(int* request)
 	if (gm_ResolveEntityById((void**) &y, 0, 0, x) == 0)
 		return 0x400;
 	d = (double) (gm_RandomMod(3) & 0xffff) + 1.0;
-	r = ((double) gm_CalcPersonWealth(*(unsigned short*) h) * d * 0.01);
+	r = ((double) gm_CalcPersonWealth(((ENTITY_SLOT*) h)->entity_index.u16) * d * 0.01);
 	w = *(unsigned short*) ((char*) request + 4);
 	io_FormatTextBuffer(buf, w + 0x12e7, y, r);
 	cm_RequestTransferCurrencyNoKill(-1, *request, gm_ActiveTownIndex, r);
-	e = (char*) *(int*) (h + 4);
+	e = (char*) ((ENTITY_SLOT*) h)->entity_id.s32;
 	he_PostEntityMessage((int) e, (int) e, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }

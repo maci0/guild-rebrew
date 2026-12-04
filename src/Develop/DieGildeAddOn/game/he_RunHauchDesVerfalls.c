@@ -1,5 +1,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 extern double g_6629c8;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -37,32 +39,32 @@ int __cdecl he_RunHauchDesVerfalls(char* event)
 	float t;
 	int s;
 
-	p = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (event + 0xb4));
+	p = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
 	s = -1;
-	if (*(int*) (event + 0x70) == s || *(int*) (event + 0x70) == -2) {
+	if (((HE_ACTION_RECORD*) event)->f_70 == s || ((HE_ACTION_RECORD*) event)->f_70 == -2) {
 		goto tail1;
 	}
 	if (p == 0) {
 		goto tail2;
 	}
-	switch (*(int*) (event + 0x70)) {
+	switch (((HE_ACTION_RECORD*) event)->f_70) {
 	case 0:
 		he_AssignActionSlot(0, 0, p->entity_index.u16, (int) event);
-		*(int*) (event + 0x84) = s;
-		return *(int*) (event + 0x70) = *(int*) (event + 0x70) + 1;
+		((HE_ACTION_RECORD*) event)->f_84 = s;
+		return ((HE_ACTION_RECORD*) event)->f_70 = ((HE_ACTION_RECORD*) event)->f_70 + 1;
 	case 1:
-		q = gm_StartFilteredEntitySearch(1, 1, *(int*) (event + 0xac));
+		q = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_ac.s32);
 		if (q == 0) {
-			*(int*) (event + 0x70) = s;
+			((HE_ACTION_RECORD*) event)->f_70 = s;
 			return;
 		}
-		ch_StartMovement(*(int*) (event + 0xb4), *(unsigned int*) (q + 1), s, 0, 1, (int) str_HAUCH_DES_VERFALLS);
-		return *(int*) (event + 0x70) = *(int*) (event + 0x70) + 1;
+		ch_StartMovement(((HE_ACTION_RECORD*) event)->f_b4.s32, ((BUILDING_RECORD*) q)->entity_id.u32, s, 0, 1, (int) str_HAUCH_DES_VERFALLS);
+		return ((HE_ACTION_RECORD*) event)->f_70 = ((HE_ACTION_RECORD*) event)->f_70 + 1;
 	case 2:
-		gm_StartFilteredEntitySearch(1, 1, *(int*) (event + 0xac));
-		p = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (event + 0xb4));
+		gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_ac.s32);
+		p = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
 		if (p == 0) {
-			*(int*) (event + 0x70) = s;
+			((HE_ACTION_RECORD*) event)->f_70 = s;
 			return;
 		}
 		r = p->f_184.p;
@@ -72,57 +74,57 @@ int __cdecl he_RunHauchDesVerfalls(char* event)
 		}
 		*(pos14_7f4c00*) (event + 0x52) = *&gm_GameTime;
 		gm_AddTime((int*) (event + 0x52), 1, 0, 0);
-		n = gm_LookupEntityRecordById(*(int*) (event + 0xb0));
-		m = gm_LookupEntityRecordById(*(int*) (event + 0xb4));
+		n = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b0);
+		m = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
 		t = gm_CalcSkillDuelScore(m, n, 2);
 		if (n != 0) {
 			if (t + gm_RandomFloat01() > g_6629c8) {
-				o = *(char**) (m + 0x16c);
-				c = *(unsigned char*) o;
-				*(int*) (event + 0xbc) = 1;
-				gm_IncreaseEntityStat(n, ((CrimeProto*)lpGebaeudePROT)[c].field247 * 2 + (unsigned short) gm_RandomMod(3) + *(signed char*) (o + 0x5c) / 50, 3);
+				o = ((ENTITY_SLOT*) m)->home_building.p;
+				c = ((BUILDING_RECORD*) o)->type.u8;
+				((HE_ACTION_RECORD*) event)->f_bc = 1;
+				gm_IncreaseEntityStat(n, ((CrimeProto*)lpGebaeudePROT)[c].field247 * 2 + (unsigned short) gm_RandomMod(3) + ((BUILDING_RECORD*) o)->f_5c.s8 / 50, 3);
 				he_NotifyFriedhof12(n);
-				return *(int*) (event + 0x70) = *(int*) (event + 0x70) + 1;
+				return ((HE_ACTION_RECORD*) event)->f_70 = ((HE_ACTION_RECORD*) event)->f_70 + 1;
 			}
 			he_NotifyFriedhof13(n);
-			*(int*) (event + 0xbc) = 0;
+			((HE_ACTION_RECORD*) event)->f_bc = 0;
 		}
-		return *(int*) (event + 0x70) = *(int*) (event + 0x70) + 1;
+		return ((HE_ACTION_RECORD*) event)->f_70 = ((HE_ACTION_RECORD*) event)->f_70 + 1;
 	case 3:
-		m = gm_LookupEntityRecordById(*(int*) (event + 0xb4));
-		if (m == 0 || (o = *(char**) (m + 0x16c)) == 0) {
-			*(int*) (event + 0x70) = s;
+		m = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
+		if (m == 0 || (o = ((ENTITY_SLOT*) m)->home_building.p) == 0) {
+			((HE_ACTION_RECORD*) event)->f_70 = s;
 			return;
 		}
-		ch_StartMovement(*(int*) (event + 0xb4), *(unsigned int*) (o + 1), s, 0, 0, (int) str_HAUCH_DES_VERFALLS);
-		return *(int*) (event + 0x70) = *(int*) (event + 0x70) + 1;
+		ch_StartMovement(((HE_ACTION_RECORD*) event)->f_b4.s32, ((BUILDING_RECORD*) o)->entity_id.u32, s, 0, 0, (int) str_HAUCH_DES_VERFALLS);
+		return ((HE_ACTION_RECORD*) event)->f_70 = ((HE_ACTION_RECORD*) event)->f_70 + 1;
 	case 4:
-		m = gm_LookupEntityRecordById(*(int*) (event + 0xb4));
-		if (m == 0 || (o = *(char**) (m + 0x16c)) == 0) {
-			*(int*) (event + 0x70) = -1;
+		m = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
+		if (m == 0 || (o = ((ENTITY_SLOT*) m)->home_building.p) == 0) {
+			((HE_ACTION_RECORD*) event)->f_70 = -1;
 			return;
 		}
-		r = *(char**) (m + 0x184);
+		r = ((ENTITY_SLOT*) m)->f_184.p;
 		if (*(int*) (r + 0x128) != 0) {
 			*(pos14_7f4c00*) (event + 0x52) = *&gm_GameTime;
 			return gm_AddTime((int*) (event + 0x52), 0, 4, 0);
 		}
-		gm_StartFilteredEntitySearch(1, 1, *(int*) (event + 0xac));
-		n = gm_LookupEntityRecordById(*(int*) (event + 0xb0));
-		tbl = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)(event + 8)];
-		m = gm_LookupEntityRecordById(*(int*) (event + 0xb4));
+		gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_ac.s32);
+		n = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b0);
+		tbl = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) event)->house];
+		m = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
 		if (n == 0 || tbl == 0 || m == 0) {
-			*(int*) (event + 0x70) = -1;
+			((HE_ACTION_RECORD*) event)->f_70 = -1;
 			return;
 		}
-		if (*(int*) (event + 0xbc) != 0) {
+		if (((HE_ACTION_RECORD*) event)->f_bc != 0) {
 			t = 1.0f - gm_GetEntitySkill(m, 1);
 			he_NotifyHauchDesVerfalls(tbl, m, n, t + gm_RandomFloat01() > g_6629c8 ? 0 : 1);
-			*(int*) (event + 0x70) = -1;
+			((HE_ACTION_RECORD*) event)->f_70 = -1;
 			return;
 		}
 		he_ShowFriedhofMessage(tbl, m, n);
-		*(int*) (event + 0x70) = -1;
+		((HE_ACTION_RECORD*) event)->f_70 = -1;
 		return;
 	}
 	return;

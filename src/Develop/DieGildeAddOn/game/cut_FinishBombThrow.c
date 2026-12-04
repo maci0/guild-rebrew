@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int g_68b79c;
 extern int cm_PacketDeltaBase;
 
@@ -35,7 +36,7 @@ void __cdecl cut_FinishBombThrow(char* a0)
 			if (e != 0) {
 				int v = -1;
 
-				cm_BeginPacketFieldDelta(e, *(int*) (e + 2));
+				cm_BeginPacketFieldDelta(e, ((OBJECT_INSTANCE*) e)->entity_id.s32);
 				cm_AppendPacketFieldValue(4, 1, (int) e - cm_PacketDeltaBase + 0x20, &v);
 				cm_RequestChangeAttribute();
 			}

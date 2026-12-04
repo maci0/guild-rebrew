@@ -1,6 +1,7 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char str_BAUEN_STADT_BAUEN[18];
 typedef struct { unsigned char kind, unknown01[0x24c]; } D2_STADT_BAUEN_PROTO;
 typedef struct {
@@ -136,7 +137,7 @@ void __cdecl d2_RunStadtBauenDialog(void)
 				((D2_CONTROL_TL*) (d2_Controls))[selected].value_03c = 0;
 			}
 			selected = d2_CurrentElementId;
-			ent = d2_CheckFundsAndNotify(query, *(int*) (query + 0x14),
+			ent = d2_CheckFundsAndNotify(query, ((OBJECT_INSTANCE*) query)->children,
 			    gm_CalcBuildingCost((int)((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), i), gm_ActiveTownIndex);
 			if (ent != 0) {
 				d2_SetFormVisibility(dlg, 0);

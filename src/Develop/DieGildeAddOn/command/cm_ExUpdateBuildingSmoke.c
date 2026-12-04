@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 int __cdecl gm_CheckEntityType(char*);
 void __cdecl gm_UpdateBuildingSmokeEffect(char*);
@@ -11,7 +12,7 @@ int __cdecl cm_ExUpdateBuildingSmoke(char* packet, char* reply)
 	char* building;
 
 	building = gm_StartFilteredEntitySearch(1, 1, *(int*) (packet + 0x10));
-	if (building != 0 && *(int*) (building + 0x61) != 0 && gm_CheckEntityType(building) == 0) {
+	if (building != 0 && ((BUILDING_RECORD*) building)->f_61.s32 != 0 && gm_CheckEntityType(building) == 0) {
 		gm_UpdateBuildingSmokeEffect(building);
 	}
 	if (reply != 0) {

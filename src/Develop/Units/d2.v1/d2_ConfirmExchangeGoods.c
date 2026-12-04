@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/entity.h"
 #endif
@@ -74,9 +75,9 @@ int __cdecl d2_ConfirmExchangeGoods(char* who, int n, int w, unsigned char k)
 				cm_SendSellObjekt(-1, ((BUILDING_RECORD*)who)->entity_id.s32, n, a, gm_ActiveTownIndex, 0);
 				memset(msg, 0, sizeof(msg));
 				msg[4] = 0x27;
-				*(int*) (msg + 0xc) = -1;
+				((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 				msg[0x36] = 1;
-				*(int*) (msg + 8) = CONFIRM_OWNER_ID;
+				((HE_MESSAGE_HEADER*) msg)->f_8.s32 = CONFIRM_OWNER_ID;
 				*(int*) (msg + 0x58) = ((BUILDING_RECORD*)who)->entity_id.s32;
 				msg[0x5c] = k;
 				*(int*) (msg + 0x60) = (a - fa);

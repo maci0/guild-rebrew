@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* g_14a9a44;
 extern char str_empty[];
 
@@ -27,7 +28,7 @@ int __cdecl cut_NotifyHinrichtung(char* x)
 			strcat(buf, g_14a9a44);
 			he_SendCmdMessage(a, x, buf, str_empty);
 		}
-		io_FormatTextBuffer(buf, 0x11c8, *(unsigned short*) a);
+		io_FormatTextBuffer(buf, 0x11c8, ((ENTITY_SLOT*) a)->entity_index.u16);
 		for (i = 1; i < (unsigned char) x[0x30]; i++) {
 			o = gm_LookupEntityRecordById(*(int*) (x + 0x34 + i * 4));
 			if (o != 0 && (o[2] == 6 || o[2] == 7))
@@ -38,7 +39,7 @@ int __cdecl cut_NotifyHinrichtung(char* x)
 	a = gm_LookupEntityRecordById(*(int*) (x + 0x34));
 	if (a == 0)
 		return 0;
-	io_FormatTextBuffer(buf, 0x11c8, *(unsigned short*) a);
+	io_FormatTextBuffer(buf, 0x11c8, ((ENTITY_SLOT*) a)->entity_index.u16);
 	for (i = 1; i < (unsigned char) x[0x30]; i++) {
 		o = gm_LookupEntityRecordById(*(int*) (x + 0x34 + i * 4));
 		if (o != 0 && (o[2] == 6 || o[2] == 7))

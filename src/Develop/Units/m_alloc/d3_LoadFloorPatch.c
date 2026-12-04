@@ -83,12 +83,12 @@ int* __cdecl d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	strcpy(raw + 0x7da4, (char *) floorSpec);
 	strcpy(raw + 0x7de4, ((char *) floorSpec) + 0x48);
 	*(unsigned char*) (raw + 0x8037) = (*(unsigned char*) (raw + 0x8037) ^ *(unsigned char*) FLOOR_PATCH_VALUE(0x6b8305, 0x661625)) & 0xf ^ *(unsigned char*) (raw + 0x8037);
-	if (floorSpec->f_40.s32 && floorSpec->f_9c > 0) {
+	if (floorSpec->f_40 && floorSpec->f_9c > 0) {
 		n = floorSpec->f_9c;
 		*v6 = n;
 		dst = m_alloc(n * n, str_d3_fl_Height);
 		v6[4] = (int) dst;
-		copy_43fa10(dst, floorSpec->f_40.vp, *v6 * *v6);
+		copy_43fa10(dst, floorSpec->f_40, *v6 * *v6);
 	} else {
 		vfs_BuildDirPath(FLOOR_PATCH_VALUE(g_1041d08, *(int*) ((char*) cm_CommandStatusQueue + 0x319e8)), FLOOR_PATCH_VALUE(vfs_RootDir, *(int*) 0x6612fc), path);
 		strcat(path, "boden/");
@@ -107,11 +107,11 @@ int* __cdecl d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 	n = *v6;
 	v6[2] = (n * n - 1) | (n - 1);
 	v6[3] = n - 1;
-	if (floorSpec->f_98.s32 > 0 && floorSpec->f_a0.s32) {
-		if (floorSpec->f_44.s32 && floorSpec->f_9c > 0) {
+	if (floorSpec->f_98.s32 > 0 && floorSpec->f_a0) {
+		if (floorSpec->f_44 && floorSpec->f_9c > 0) {
 			dst = m_alloc(*v6 * *v6, str_d3_fl_Water_height);
 			v6[6] = (int) dst;
-			copy_43fa10(dst, floorSpec->f_44.vp, *v6 * *v6);
+			copy_43fa10(dst, floorSpec->f_44, *v6 * *v6);
 		} else {
 			{ int j = 0; do { path[j] = prefix[j]; } while (prefix[j++]); }
 			strcat(path, (char *) floorSpec);
@@ -127,12 +127,12 @@ int* __cdecl d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 		*(unsigned char*) (raw + 0x8035) = floorSpec->f_98.u8;
 		dst = m_alloc((unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158, (char*) FLOOR_PATCH_VALUE(0x67a88c, 0x62546c));
 		v6[0x1f68] = (int) dst;
-		copy_43fa10(dst, floorSpec->f_a0.vp, (unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158);
+		copy_43fa10(dst, floorSpec->f_a0, (unsigned int) *(unsigned char*) (raw + 0x8035) * 0x158);
 	}
-	if (floorSpec->f_88.s32 && floorSpec->f_9c > 0) {
+	if (floorSpec->f_88 && floorSpec->f_9c > 0) {
 		dst = m_alloc(*v6 * *v6, str_d3_fl_Texture);
 		v6[5] = (int) dst;
-		copy_43fa10(dst, floorSpec->f_88.vp, *v6 * *v6);
+		copy_43fa10(dst, floorSpec->f_88, *v6 * *v6);
 	} else {
 		{ int j = 0; do { path[j] = prefix[j]; } while (prefix[j++]); }
 		strcat(path, ((char *) floorSpec) + 0x48);

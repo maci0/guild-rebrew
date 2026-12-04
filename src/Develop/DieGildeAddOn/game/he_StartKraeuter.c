@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 void __cdecl he_FreeAction(char*);
 
 #include "Develop/client_types.h"
@@ -18,7 +19,7 @@ void __cdecl he_StartKraeuter(char* o)
 	unsigned short* e;
 
 	any = 0;
-	for (i = 0; i < *(unsigned char*) (o + 0xac); i++) {
+	for (i = 0; i < ((HE_ACTION_RECORD*) o)->f_ac.u8[0]; i++) {
 		e = gm_LookupEntityRecordById(((int*) (o + 0x8c))[i]);
 		if (e != 0) {
 			any |= 1;
@@ -30,6 +31,6 @@ void __cdecl he_StartKraeuter(char* o)
 		return;
 	}
 	*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
-	*(int*) (o + 0x70) = 1;
+	((HE_ACTION_RECORD*) o)->f_70 = 1;
 	gm_AddTime((pos14_7f4c00*) (o + 0x52), 0, 5, 0);
 }

@@ -1,5 +1,6 @@
 // SIZE 0x64
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/script_token_kinds.h"
 typedef struct {
 	int type;
 	char text[0x60];
@@ -18,7 +19,7 @@ void __cdecl evt_IncludeScript(void)
 	int i;
 
 	evt_ReadToken(*(char**) (evt_CurrentScript + 0x118), &tok);
-	if (tok.type == 7) {
+	if (tok.type == evt_TOKEN_STRING) {
 		s = evt_LoadGfxScript(tok.text);
 		if (s != 0) {
 			evt_ParseScript(s);

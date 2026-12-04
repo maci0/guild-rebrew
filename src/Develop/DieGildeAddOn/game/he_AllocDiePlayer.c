@@ -7,6 +7,7 @@
 // SIZE 0xe
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
 char* __cdecl gm_LookupEntityRecordById(int);
@@ -18,7 +19,7 @@ void __cdecl he_AllocDiePlayer(char* e)
 {
 	char* p;
 
-	p = gm_LookupEntityRecordById(*(int*) (e + 0xac));
+	p = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
 	if (p == 0) {
 		ReportClientMessage("he_AllocDiePlayer: player not found!");
 		he_FreeAction(e);

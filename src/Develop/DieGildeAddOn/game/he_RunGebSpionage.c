@@ -5,6 +5,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(1)
 /* message record handed to cm_RequestAllocWarEvent */
 typedef struct {
@@ -66,31 +67,31 @@ void __cdecl he_RunGebSpionage(char* action)
 
 	q = 0;
 	u = 0;
-	switch (*(int*)(action + 0x70)) {
+	switch (((HE_ACTION_RECORD*) action)->f_70) {
 	case 0:
-		h = (char*)gm_StartFilteredEntitySearch(1, 1, *(int*)(action + 0xac));
+		h = (char*)gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 		if (h == 0) {
-			*(int*)(action + 0x70) = -1;
+			((HE_ACTION_RECORD*) action)->f_70 = -1;
 			return;
 		}
 		for (n = 0; n < 8; n++) {
 			e = gm_LookupEntityRecordById(((int*)(action + 0x8c))[n]);
 			if (e != 0) {
 				cm_SendCancelCharacterActions(*(int*)(e + 4));
-				ch_StartMovement(*(int*)(e + 4), *(int*)(h + 1), -1, 0, 1, "GebSpionage");
+				ch_StartMovement(*(int*)(e + 4), ((BUILDING_RECORD*) h)->entity_id.s32, -1, 0, 1, "GebSpionage");
 				he_AssignActionSlot(h, 0, *(unsigned short*)e, action);
 			}
 		}
 		*(pos14_7f4c00*)(action + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*)(action + 0x52), 0, 0xa, 0);
-		*(int*)(action + 0x70) = 1;
+		((HE_ACTION_RECORD*) action)->f_70 = 1;
 		return;
 
 	case 1:
 		v = 1;
-		h = (char*)gm_StartFilteredEntitySearch(1, 1, *(int*)(action + 0xac));
+		h = (char*)gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 		if (h == 0) {
-			*(int*)(action + 0x70) = -1;
+			((HE_ACTION_RECORD*) action)->f_70 = -1;
 			return;
 		}
 		for (n = 0; n < 8; n++) {
@@ -120,9 +121,9 @@ void __cdecl he_RunGebSpionage(char* action)
 			}
 			t = t / k;
 			d = (1.0 > (double)t) ? 1.0 : (double)t;
-			h = (char*)gm_StartFilteredEntitySearch(1, 1, *(int*)(action + 0xac));
+			h = (char*)gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 			if (h == 0) {
-				*(int*)(action + 0x70) = -1;
+				((HE_ACTION_RECORD*) action)->f_70 = -1;
 				return;
 			}
 			v = gm_GetBuildingProtLevel((unsigned char*)h);
@@ -134,7 +135,7 @@ void __cdecl he_RunGebSpionage(char* action)
 			*(pos14_7f4c00*)(action + 0x44) = gm_GameTime;
 			*(pos14_7f4c00*)(action + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*)(action + 0x52), 0, x, 0);
-			*(int*)(action + 0x70) = 2;
+			((HE_ACTION_RECORD*) action)->f_70 = 2;
 			return;
 		}
 		*(pos14_7f4c00*)(action + 0x52) = gm_GameTime;
@@ -142,12 +143,12 @@ void __cdecl he_RunGebSpionage(char* action)
 		return;
 
 	case 2:
-		h = (char*)gm_StartFilteredEntitySearch(1, 1, *(int*)(action + 0xb0));
+		h = (char*)gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b0);
 		if (h == 0) {
-			*(int*)(action + 0x70) = -1;
+			((HE_ACTION_RECORD*) action)->f_70 = -1;
 			return;
 		}
-		ent = (ENTITY_SLOT*) gm_LookupEntityRecordById(((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)(h + 0x27)].entity_id);
+		ent = (ENTITY_SLOT*) gm_LookupEntityRecordById(((ENTITY_RECORD*)gm_EntitySlotTable)[((BUILDING_RECORD*) h)->slot_index.u16].entity_id);
 		q = (char*)gm_SetupEntityQuery((unsigned char*)h);
 		t = 0;
 		k = 0;
@@ -157,7 +158,7 @@ void __cdecl he_RunGebSpionage(char* action)
 				t += gm_GetScaledEntitySkill(e, 2);
 				u = e;
 				cm_SendCancelCharacterActions(((int*)(action + 0x8c))[n]);
-				ch_StartMovement(((int*)(action + 0x8c))[n], *(int*)(h + 1), *(int*)(q + 2), 0, 0, "GebSpionage");
+				ch_StartMovement(((int*)(action + 0x8c))[n], ((BUILDING_RECORD*) h)->entity_id.s32, *(int*)(q + 2), 0, 0, "GebSpionage");
 				he_AssignActionSlot(h, 0, *(unsigned short*)e, 0);
 				k++;
 			}
@@ -168,9 +169,9 @@ void __cdecl he_RunGebSpionage(char* action)
 		}
 		t = t / k;
 		t = ((42.0f > t) ? 42.0f : t);
-		h2 = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*)(action + 0xac));
+		h2 = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 		if (h2 == 0) {
-			*(int*)(action + 0x70) = -1;
+			((HE_ACTION_RECORD*) action)->f_70 = -1;
 			return;
 		}
 		r = (ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[h2->slot_index.u16];
@@ -211,7 +212,7 @@ void __cdecl he_RunGebSpionage(char* action)
 					io_FormatTextBuffer(buf, 0x19f8, *(unsigned short*)u, r->entity_index.u16, h2);
 					i = gm_FindBuildingPrimarySlot((unsigned char*)h);
 					he_MessageBoxQuickjump(ent->entity_id.s32, ent->entity_id.s32, buf, 1, 0x5f0,
-						*(int*)(action + 0xb0), *(int*)((char*)i + 2), 0, "_NACHRICHTEN_HS_78");
+						((HE_ACTION_RECORD*) action)->f_b0, *(int*)((char*)i + 2), 0, "_NACHRICHTEN_HS_78");
 				}
 			}
 		}
@@ -220,7 +221,7 @@ void __cdecl he_RunGebSpionage(char* action)
 
 	case -2:
 	case -1:
-		h = (char*)gm_StartFilteredEntitySearch(1, 1, *(int*)(action + 0xb0));
+		h = (char*)gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b0);
 		if (h != 0) {
 			q = (char*)gm_SetupEntityQuery((unsigned char*)h);
 		}
@@ -229,7 +230,7 @@ void __cdecl he_RunGebSpionage(char* action)
 			if (e != 0) {
 				cm_SendCancelCharacterActions(((int*)(action + 0x8c))[n]);
 				if (h != 0) {
-					ch_StartMovement(((int*)(action + 0x8c))[n], *(int*)(h + 1), *(int*)(q + 2), 0, 0, "GebSpionage");
+					ch_StartMovement(((int*)(action + 0x8c))[n], ((BUILDING_RECORD*) h)->entity_id.s32, *(int*)(q + 2), 0, 0, "GebSpionage");
 				}
 				he_AssignActionSlot(0, 0, *(unsigned short*)e, 0);
 			}

@@ -1,6 +1,8 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/cutscene_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_GameTime[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char str_bewegung_zu_boden_sinken[];
@@ -23,7 +25,7 @@ void __cdecl cm_RequestChangeAttribute(void);
 int __cdecl gm_CanDeleteEntity(char*);
 int* __cdecl cm_GetCommandResult(int);
 int __cdecl cm_EnqueueStagedPacket(int);
-int __cdecl cut_FindCutsceneById(int);
+CUTSCENE_RECORD* __cdecl cut_FindCutsceneById(int);
 void __cdecl he_FreeAction(char*);
 
 /* ADDRESS: GOLDTL 0x0056e3c0 */
@@ -38,37 +40,37 @@ void __cdecl he_RunCharacterDeath(char* eventState)
 	int i;
 	char buf[0x514];
 
-	if (*(int*) (eventState + 0x70) != -1) {
+	if (((HE_ACTION_RECORD*) eventState)->f_70 != -1) {
 	} else {
 		goto tail;
 	}
-	s = gm_LookupEntityRecordById(*(int*) (eventState + 0xac));
+	s = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) eventState)->f_ac.s32);
 	if (s == 0) {
 		goto tail;
 	}
-	if (*(int*) (s + 0x20c) != -1 && *(int*) (eventState + 0x70) != 6) {
+	if (*(int*) (s + 0x20c) != -1 && ((HE_ACTION_RECORD*) eventState)->f_70 != 6) {
 		*(pos14_7f4c00*) (eventState + 0x52) = *(pos14_7f4c00*) gm_GameTime;
 		gm_AddTime((int*) (eventState + 0x52), 0, 5, 0);
 		return;
 	}
-	switch (*(int*) (eventState + 0x70)) {
+	switch (((HE_ACTION_RECORD*) eventState)->f_70) {
 	case -2:
 	case -1:
 		goto tail;
 	case 0:
 		obj = *(char**) (s + 0x184);
 		if (obj == 0) {
-			if ((*(unsigned char*) (eventState + 0x78) & 2) == 0) {
+			if ((((HE_ACTION_RECORD*) eventState)->flags.u8 & 2) == 0) {
 				goto tail;
 			}
-			*(int*) (eventState + 0x70) = 3;
+			((HE_ACTION_RECORD*) eventState)->f_70 = 3;
 			return;
 		}
 		if (*(int*) (obj + 0x28) != -1) {
 			evt_RequestScriptExit(evt_FindScriptById(*(int*) (obj + 0x28)));
 		}
 		he_AssignActionSlot(0, 0, *(unsigned short*) s, 0);
-		if ((*(unsigned char*) (eventState + 0x78) & 2) != 0) {
+		if ((((HE_ACTION_RECORD*) eventState)->flags.u8 & 2) != 0) {
 			if (*(char**) (s + 0x16c) != 0) {
 				c = *(char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (*(char**) (s + 0x16c) + 0x27)].entity_state;
 				if (c == 6 || c == 7) {
@@ -81,14 +83,14 @@ void __cdecl he_RunCharacterDeath(char* eventState)
 			}
 		}
 		*(int*) (s + 0x16c) = 0;
-		*(int*) (eventState + 0x70) = *(int*) (eventState + 0x70) + 1;
+		((HE_ACTION_RECORD*) eventState)->f_70 = ((HE_ACTION_RECORD*) eventState)->f_70 + 1;
 		return;
 	case 1:
 		obj = *(char**) (s + 0x184);
 		if (obj != 0 && *(int*) (obj + 0x28) != -1) {
 			return;
 		}
-		*(int*) (eventState + 0x70) = *(int*) (eventState + 0x70) + 1;
+		((HE_ACTION_RECORD*) eventState)->f_70 = ((HE_ACTION_RECORD*) eventState)->f_70 + 1;
 		return;
 	case 2:
 		obj = *(char**) (s + 0x184);
@@ -101,8 +103,8 @@ void __cdecl he_RunCharacterDeath(char* eventState)
 		}
 		*(pos14_7f4c00*) (eventState + 0x52) = *(pos14_7f4c00*) gm_GameTime;
 		gm_AddTime((int*) (eventState + 0x52), 0, 0x1e, 0);
-		*(int*) (eventState + 0x70) = *(int*) (eventState + 0x70) + 1;
-		if ((*(unsigned char*) (eventState + 0x78) & 4) != 0) {
+		((HE_ACTION_RECORD*) eventState)->f_70 = ((HE_ACTION_RECORD*) eventState)->f_70 + 1;
+		if ((((HE_ACTION_RECORD*) eventState)->flags.u8 & 4) != 0) {
 			goto tail;
 		}
 		return;
@@ -110,7 +112,7 @@ void __cdecl he_RunCharacterDeath(char* eventState)
 		c = s[2];
 		if (c != 6 && c != 7) {
 			gm_AddTime((int*) (eventState + 0x52), 0, 2, 0);
-			*(int*) (eventState + 0x70) = 4;
+			((HE_ACTION_RECORD*) eventState)->f_70 = 4;
 			return;
 		}
 		for (i = 0; i < 0x45; i++) {
@@ -125,14 +127,14 @@ void __cdecl he_RunCharacterDeath(char* eventState)
 		buf[0x30] = 1;
 		*(int*) (buf + 0x0c) = (int) s;
 		*(int*) (buf + 0x34) = (int) s;
-		*(int*) (eventState + 0xb4) = cm_EnqueueStagedPacket((int) buf);
+		((HE_ACTION_RECORD*) eventState)->f_b4.s32 = cm_EnqueueStagedPacket((int) buf);
 		gm_AddTime((int*) (eventState + 0x52), 0, 1, 0);
-		*(int*) (eventState + 0x70) = 6;
+		((HE_ACTION_RECORD*) eventState)->f_70 = 6;
 		return;
 	case 4:
 		p = gm_SelectEntityHeir(s);
 		if (p == 0) {
-			*(int*) (eventState + 0x70) = 5;
+			((HE_ACTION_RECORD*) eventState)->f_70 = 5;
 			return;
 		}
 		gm_TransferEntityBuildings(s, p);
@@ -151,29 +153,29 @@ void __cdecl he_RunCharacterDeath(char* eventState)
 		he_FreeAction(eventState);
 		return;
 	case 6:
-		v = cm_GetCommandStatus(*(int*) (eventState + 0xb4));
+		v = cm_GetCommandStatus(((HE_ACTION_RECORD*) eventState)->f_b4.s32);
 		if (v == 0) {
 			return;
 		}
 		if (v == 2) {
 			*(pos14_7f4c00*) (eventState + 0x52) = *(pos14_7f4c00*) gm_GameTime;
-			*(int*) (eventState + 0x70) = 4;
+			((HE_ACTION_RECORD*) eventState)->f_70 = 4;
 		} else {
 			*(pos14_7f4c00*) (eventState + 0x52) = *(pos14_7f4c00*) gm_GameTime;
-			*(int*) (eventState + 0xb0) = *cm_GetCommandResult(*(int*) (eventState + 0xb4));
+			((HE_ACTION_RECORD*) eventState)->f_b0 = *cm_GetCommandResult(((HE_ACTION_RECORD*) eventState)->f_b4.s32);
 			gm_AddTime((int*) (eventState + 0x52), 2, 0, 0);
-			*(int*) (eventState + 0x70) = 7;
+			((HE_ACTION_RECORD*) eventState)->f_70 = 7;
 		}
 		return;
 	case 7:
 		if (*(unsigned char*) (s + 8) > 0) {
 			goto tail;
 		}
-		if (cut_FindCutsceneById(*(int*) (eventState + 0xb0)) == 0) {
-			*(int*) (eventState + 0xb4) = -1;
-			*(int*) (eventState + 0xb0) = -1;
+		if (cut_FindCutsceneById(((HE_ACTION_RECORD*) eventState)->f_b0) == 0) {
+			((HE_ACTION_RECORD*) eventState)->f_b4.s32 = -1;
+			((HE_ACTION_RECORD*) eventState)->f_b0 = -1;
 			*(pos14_7f4c00*) (eventState + 0x52) = *(pos14_7f4c00*) gm_GameTime;
-			*(int*) (eventState + 0x70) = 4;
+			((HE_ACTION_RECORD*) eventState)->f_70 = 4;
 			return;
 		}
 		*(pos14_7f4c00*) (eventState + 0x52) = *(pos14_7f4c00*) gm_GameTime;

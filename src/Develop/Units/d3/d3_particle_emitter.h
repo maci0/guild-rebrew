@@ -22,14 +22,12 @@ typedef struct D3_PARTICLE_EMITTER {
         int s32;
         unsigned int u32;
     } f_24;
-    union { /* +0x028 */
-        char *p;
-        unsigned char *up;
-    } f_28;
+    char *f_28; /* +0x028 */
     unsigned char pad_2c[0xc]; /* +0x02c */
     float f_38; /* +0x038 */
     float f_3c; /* +0x03c */
-    unsigned char pad_40[0x8]; /* +0x040 */
+    float f_40; /* +0x040 */
+    float f_44; /* +0x044 */
     float f_48; /* +0x048 */
     float f_4c; /* +0x04c */
     float f_50; /* +0x050 */
@@ -41,7 +39,9 @@ typedef struct D3_PARTICLE_EMITTER {
     float f_68; /* +0x068 */
     float f_6c; /* +0x06c */
     float f_70; /* +0x070 */
-    unsigned char pad_74[0xc]; /* +0x074 */
+    float f_74; /* +0x074 */
+    float f_78; /* +0x078 */
+    float f_7c; /* +0x07c */
     float f_80; /* +0x080 */
     float f_84; /* +0x084 */
     float f_88; /* +0x088 */
@@ -73,10 +73,7 @@ typedef struct D3_PARTICLE_EMITTER {
     unsigned char f_d5; /* +0x0d5 */
     unsigned char pad_d6[0x2]; /* +0x0d6 */
     int f_d8; /* +0x0d8 */
-    union { /* +0x0dc */
-        int s32;
-        unsigned char *up;
-    } f_dc;
+    unsigned char *f_dc; /* +0x0dc */
     unsigned char pad_e0[0x4]; /* +0x0e0 */
     union { /* +0x0e4 */
         float f32;

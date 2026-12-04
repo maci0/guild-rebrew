@@ -6,6 +6,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_07.h"
 extern float g_664158;
 extern int gm_QueuedCommandCount;
 extern float g_696444[];
@@ -133,19 +134,19 @@ void __cdecl gm_UpdateEntityPregnancy(char* entity)
 
 			mode = 0x12;
 			memset(pkt, 0, 0x114);
-			id = *(int*) (other + 4);
-			*(int*) (pkt + 0x18) = t.unit_0;
-			*(int*) (pkt + 0x1c) = *(int*) ((char*) &t + 4);
-			*(int*) (pkt + 0xc) = id;
-			*(int*) (pkt + 0x34) = id;
+			id = ((ENTITY_SLOT*) other)->entity_id.s32;
+			((CM_CUTSCENE_PACKET_07*) pkt)->f_18 = t.unit_0;
+			((CM_CUTSCENE_PACKET_07*) pkt)->f_1c = *(int*) ((char*) &t + 4);
+			((CM_CUTSCENE_PACKET_07*) pkt)->f_c = id;
+			((CM_CUTSCENE_PACKET_07*) pkt)->f_34 = id;
 			id = *(int*) (handle + 4);
-			*(int*) (pkt + 0x20) = *(int*) ((char*) &t + 8);
+			((CM_CUTSCENE_PACKET_07*) pkt)->f_20 = *(int*) ((char*) &t + 8);
 			pkt[8] = 7;
 			pkt[0x26] = 0xa0;
-			*(int*) (pkt + 0x14) = -1;
+			((CM_CUTSCENE_PACKET_07*) pkt)->f_14 = -1;
 			pkt[0x30] = 2;
-			*(int*) (pkt + 0x38) = id;
-			*(unsigned short*) (pkt + 0x24) = *(unsigned short*) ((char*) &t + 12);
+			((CM_CUTSCENE_PACKET_07*) pkt)->f_38 = id;
+			((CM_CUTSCENE_PACKET_07*) pkt)->f_24.u16 = *(unsigned short*) ((char*) &t + 12);
 			cm_BeginPacketFieldDelta(handle, id);
 			cm_AppendPacketFieldDelta(1, 1, 2, &mode);
 			cm_RequestChangeAttribute();

@@ -5,6 +5,7 @@
 
 #include "Develop/Units/d3/client_lighting.h"
 
+#include "Develop/Units/d3/object_kinds.h"
 /* ADDRESS: GOLDDE 0x0043b050 */
 char __cdecl d3_SetObjectVisible(char* o, char on)
 {
@@ -12,7 +13,7 @@ char __cdecl d3_SetObjectVisible(char* o, char on)
 
 	if (o != 0) {
 		if (on != 0) {
-			if (*(int*) (o + 0x218) == 1) {
+			if (*(int*) (o + 0x218) == d3_OBJECT_HIDDEN) {
 				if (o[0] == '!') {
 					strcpy(buf, o + 1);
 					strcpy(o, buf);
@@ -22,9 +23,9 @@ char __cdecl d3_SetObjectVisible(char* o, char on)
 				}
 				*(int*) (o + 0x218) = *(int*) (o + 0x21c);
 			}
-		} else if (*(int*) (o + 0x218) != 1) {
+		} else if (*(int*) (o + 0x218) != d3_OBJECT_HIDDEN) {
 			*(int*) (o + 0x21c) = *(int*) (o + 0x218);
-			*(int*) (o + 0x218) = 1;
+			*(int*) (o + 0x218) = d3_OBJECT_HIDDEN;
 		}
 		return 1;
 	}

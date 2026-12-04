@@ -2,6 +2,8 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern int gm_GameTime;
 
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
@@ -25,23 +27,23 @@ void __cdecl he_RunGebaeudeReparieren(int a)
 	int id;
 	int ofs;
 
-	if (*(int*) (a + 0x70) < -2) {
+	if (((HE_ACTION_RECORD*) a)->f_70 < -2) {
 		return;
 	}
-	if (*(int*) (a + 0x70) >= 0) {
-		if (*(int*) (a + 0x70) != 0) {
+	if (((HE_ACTION_RECORD*) a)->f_70 >= 0) {
+		if (((HE_ACTION_RECORD*) a)->f_70 != 0) {
 			return;
 		}
-		r = gm_StartFilteredEntitySearch(1, 1, *(int*) (a + 0xac));
+		r = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) a)->f_ac.s32);
 		if (r == 0) {
 			he_FreeAction((void*) a);
 			return;
 		}
 		t = gm_GetElapsedMinutes((void*) (a + 0x60), &gm_GameTime);
 		t = ((double) t * 0.1 + 0.5);
-		*(int*) (a + 0xb0) -= t;
+		((HE_ACTION_RECORD*) a)->f_b0 -= t;
 		gm_AdjustGebaeudeCondition(r, t);
-		if (*(int*) (a + 0xb0) > 0) {
+		if (((HE_ACTION_RECORD*) a)->f_b0 > 0) {
 			*(pos14_7f4c00*) (a + 0x60) = *(pos14_7f4c00*) &gm_GameTime;
 			*(pos14_7f4c00*) (a + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
 			gm_AddTime((void*) (a + 0x52), 0, 0xa, 0);
@@ -49,20 +51,20 @@ void __cdecl he_RunGebaeudeReparieren(int a)
 		}
 		id = 0x5f6;
 		q = gm_FindBuildingOwner(r);
-		if (q != 0 && q[2] == 1 && (*(unsigned char*) (q + 0x1b4) & 1)) {
+		if (q != 0 && q[2] == 1 && (((ENTITY_SLOT*) q)->f_1b4.u8 & 1)) {
 			id = 0x60b;
 		}
 		io_FormatTextBuffer(buf, 0x17cb, (int) (unsigned char) r->type.c * 0xe + 0x48e);
-		if (*(unsigned short*) (a + 8) != 0xffff) {
-			ofs = *(unsigned short*) (a + 8) * 0x21c;
+		if (((HE_ACTION_RECORD*) a)->house != 0xffff) {
+			ofs = ((HE_ACTION_RECORD*) a)->house * 0x21c;
 			if (*(gm_EntitySlotTable + ofs + 2) == 6 || *(gm_EntitySlotTable + ofs + 2) == 7) {
 				he_MessageBoxQuickjump(*(int*) (gm_EntitySlotTable + ofs + 4), -1, buf, 0, id, r->entity_id.s32, -1, 0, "_NACHRICHTEN_HS_68");
 			}
 		}
-		*(int*) (a + 0x70) = -1;
+		((HE_ACTION_RECORD*) a)->f_70 = -1;
 		return;
 	}
-	r = gm_StartFilteredEntitySearch(1, 1, *(int*) (a + 0xac));
+	r = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) a)->f_ac.s32);
 	if (r != 0) {
 		cm_RequestChangeBits(r->entity_id.s32, 0x5a, 2, 0, 4);
 	}

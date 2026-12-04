@@ -3,6 +3,7 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
+#include "Develop/Units/d2.v1/control_kinds.h"
 extern char* d2_Controls;
 extern void** d2_ZOrderStack;
 extern int g_772528;
@@ -71,7 +72,7 @@ void __cdecl d2_DestroyElement(int id)
 	default:
 		break;
 	}
-	if ((*(D2_CONTROL_TL*) e).kind < 0x40) {
+	if ((*(D2_CONTROL_TL*) e).kind < d2_CONTROL_WINDOW) {
 		d2_SubRefcount((*(D2_CONTROL_TL*) e).value_008);
 	}
 	list = *(char**) (&(*(D2_CONTROL_TL*) e).parent);

@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 char* __cdecl gm_FindCityItemHolder(int id);
 void* __cdecl gm_FindKind47ByOwner(int owner);
 void* __cdecl gm_QueryEntities(int a, int b, ...);
@@ -32,7 +33,7 @@ float __cdecl gm_CalcMarketPriceFactor(int season, int slot)
 	}
 	stock = 0;
 	if (store != 0) {
-		e = gm_QueryEntities(*(int*) (store + 0x14), 1, 0, id);
+		e = gm_QueryEntities(((OBJECT_INSTANCE*) store)->children, 1, 0, id);
 		if (e != 0) {
 			stock = *(int*) (e + 0xe);
 		}

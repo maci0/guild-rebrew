@@ -2,6 +2,7 @@
 
 
 /* Classifies a script type keyword (up to the first blank or ')'). */
+#include "Develop/DieGildeAddOn/game/script_value_types.h"
 /* ADDRESS: GOLDTL 0x00426490 */
 /* ADDRESS: GOLDDE 0x00420f60 */
 int __cdecl evt_ClassifyScriptType(const char* s)
@@ -19,21 +20,21 @@ int __cdecl evt_ClassifyScriptType(const char* s)
 		*p = 0;
 	}
 	if (strcmp(buf, "int") == 0) {
-		type = 1;
+		type = evt_TYPE_INT;
 	} else if (strcmp(buf, "float") == 0) {
-		type = 7;
+		type = evt_TYPE_FLOAT;
 	} else if (strcmp(buf, "void") == 0) {
-		type = 5;
+		type = evt_TYPE_VOID;
 	} else if (strcmp(buf, "string") == 0) {
-		type = 6;
+		type = evt_TYPE_STRING;
 	} else if (strcmp(buf, "{") == 0) {
-		type = 8;
+		type = evt_TYPE_BLOCK_BEGIN;
 	} else if (strcmp(buf, "}") == 0) {
-		type = 9;
+		type = evt_TYPE_BLOCK_END;
 	} else if (strcmp(buf, "byte") == 0 || strcmp(buf, "char") == 0) {
-		type = 2;
+		type = evt_TYPE_BYTE;
 	} else {
-		type = 0;
+		type = evt_TYPE_UNKNOWN;
 	}
 	return type;
 }

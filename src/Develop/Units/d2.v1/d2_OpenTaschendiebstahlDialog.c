@@ -3,6 +3,7 @@
 
 // SIZE 0xe
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct
 {
 	int x0;
@@ -84,7 +85,7 @@ int __cdecl d2_OpenTaschendiebstahlDialog(int unused, char* e)
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == btn1) {
 				for (p = he_StartHandlungSearch(3, 0, 0x49, 2, *(unsigned short*) (d2_VisitedBuilding + 0x27), 3, *(int*) (d2_VisitedBuilding + 1)); p != 0; p = he_fn_Handlung()) {
-					if (*(int*) (p + 0xac) == *(int*) (e + 1)) {
+					if (((HE_ACTION_RECORD*) p)->f_ac.s32 == *(int*) (e + 1)) {
 						break;
 					}
 				}

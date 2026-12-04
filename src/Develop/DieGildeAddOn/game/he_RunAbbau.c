@@ -16,6 +16,8 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 void __cdecl gm_ResolveEntityById(void*, void*, int, int);
 void __cdecl he_AssignActionSlot(char*, int, int, int);
 void __cdecl he_FreeAction(char*);
@@ -55,7 +57,7 @@ void __cdecl he_RunAbbau(char* self)
 	int n;
 
 	map = 0;
-	gm_ResolveEntityById(&node, 0, 0, *(int*) (self + 0xb8));
+	gm_ResolveEntityById(&node, 0, 0, ((HE_ACTION_RECORD*) self)->f_b8);
 	if (node == 0) {
 		for (i = 0; i < 768; i++) {
 			if (*(char**) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]) + 0x17c) == self)
@@ -64,57 +66,57 @@ void __cdecl he_RunAbbau(char* self)
 		he_FreeAction(self);
 		return;
 	}
-	if (*(unsigned short*) (node + 0x27) != 0xffff) {
-		row = ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (node + 0x27)]);
+	if (((BUILDING_RECORD*) node)->slot_index.u16 != 0xffff) {
+		row = ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[((BUILDING_RECORD*) node)->slot_index.u16]);
 		if (row != gm_CityEntity)
 			map = row;
 	}
-	switch (*(int*) (self + 0x70)) {
+	switch (((HE_ACTION_RECORD*) self)->f_70) {
 	case 0:
-		*(int*) (self + 0x70) += 1;
+		((HE_ACTION_RECORD*) self)->f_70 += 1;
 		return;
 	case 1:
-		if (*(int*) (self + 0x14) == 0 && *(int*) (self + 0x18) == 0) {
-			*(int*) (self + 0x70) = 2;
+		if (((HE_ACTION_RECORD*) self)->f_14 == 0 && ((HE_ACTION_RECORD*) self)->f_18 == 0) {
+			((HE_ACTION_RECORD*) self)->f_70 = 2;
 			return;
 		}
-		gm_ResolveEntityById(&node, 0, 0, *(int*) (self + 0xb8));
+		gm_ResolveEntityById(&node, 0, 0, ((HE_ACTION_RECORD*) self)->f_b8);
 		total = gm_GetBuildingTechEffect(node, 1, 1) * 0.01 + g_6629c8;
-		if (*(unsigned char*) (self + 0xc8) >= 0x3c) {
+		if (((HE_ACTION_RECORD*) self)->f_c8.u8 >= 0x3c) {
 			for (i = 0; i < 8; i++) {
 				if (map == 0)
 					goto skip_map;
 				if (((int*) (self + 0x8c))[i] != -1) {
-					n = *(int*) (node + 0x41);
+					n = ((BUILDING_RECORD*) node)->f_41;
 					if (n != 2)
 						cm_RequestCopyEntityData(map->entity_id.s32, ((int*) (self + 0x8c))[i], 2 - n, 0);
 				}
 			}
-			*(float*) (self + 0xc4) = ((gm_CalcAvgEntityFavor(map->entity_index.u16, 8, self + 0x8c)
+			((HE_ACTION_RECORD*) self)->f_c4.f32 = ((gm_CalcAvgEntityFavor(map->entity_index.u16, 8, self + 0x8c)
 				- g_662908) * 0.25);
 skip_map:
-			*(unsigned char*) (self + 0xc8) = 0;
+			((HE_ACTION_RECORD*) self)->f_c8.u8 = 0;
 		}
 		n = gm_CalcElapsedWorkMinutes(self + 0x60, gm_GameTime, 0);
 		if (n > 0)
-			*(unsigned char*) (self + 0xc8) += n;
-		total = total + *(float*) (self + 0xc4);
+			((HE_ACTION_RECORD*) self)->f_c8.u8 += n;
+		total = total + ((HE_ACTION_RECORD*) self)->f_c4.f32;
 		if (gm_CompareGameTime(self + 0x52, gm_GameTime) >= 0)
 			return;
 		do {
-			entry = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(unsigned short*) (self + 0xac)]);
-			prev = *(int*) (self + 0xb0);
+			entry = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[((HE_ACTION_RECORD*) self)->f_ac.u16]);
+			prev = ((HE_ACTION_RECORD*) self)->f_b0;
 			n = gm_CalcElapsedWorkMinutes(self + 0x60, self + 0x52, 0)
-				* (*(int*) (self + 0x18) + *(int*) (self + 0x14) * 2);
-			*(int*) (self + 0xb0) = (prev - n * total);
-			while (*(int*) (self + 0xb0) <= 0) {
-				gm_ResolveEntityById(0, &o1, 0, *(int*) (self + 0xbc));
-				q = gm_QueryEntities(*(int*) (o1 + 0x14), 1, 0, *(unsigned short*) (self + 0xac));
-				gm_ResolveEntityById(0, &o2, 0, *(int*) (self + 0xc0));
+				* (((HE_ACTION_RECORD*) self)->f_18 + ((HE_ACTION_RECORD*) self)->f_14 * 2);
+			((HE_ACTION_RECORD*) self)->f_b0 = (prev - n * total);
+			while (((HE_ACTION_RECORD*) self)->f_b0 <= 0) {
+				gm_ResolveEntityById(0, &o1, 0, ((HE_ACTION_RECORD*) self)->f_bc);
+				q = gm_QueryEntities(((OBJECT_INSTANCE*) o1)->children, 1, 0, ((HE_ACTION_RECORD*) self)->f_ac.u16);
+				gm_ResolveEntityById(0, &o2, 0, ((HE_ACTION_RECORD*) self)->f_c0);
 				if (q == 0) {
-					io_FormatTextBuffer(buf, 0x1bb7, *(unsigned short*) (self + 0xac) * 2 + 0x9a8, node);
-					he_MessageBoxQuickjump(*(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (self + 8)]) + 4),
-						-1, buf, 0, 0x5f1, *(int*) (node + 1), -1, 0, "_NACHRICHTEN_HS_07");
+					io_FormatTextBuffer(buf, 0x1bb7, ((HE_ACTION_RECORD*) self)->f_ac.u16 * 2 + 0x9a8, node);
+					he_MessageBoxQuickjump(*(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) self)->house]) + 4),
+						-1, buf, 0, 0x5f1, ((BUILDING_RECORD*) node)->entity_id.s32, -1, 0, "_NACHRICHTEN_HS_07");
 					for (i = 0; i < 768; i++) {
 						if (*(char**) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]) + 0x17c) == self)
 							he_AssignActionSlot(node, 0, *(unsigned short*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i])), 0);
@@ -125,23 +127,23 @@ skip_map:
 				n = ((OBJECT_PROTOTYPE *)entry)->value_036;
 				if (n >= q->f_e)
 					n = q->f_e;
-				cm_SendSellObjekt(*(int*) (self + 0xc0), *(int*) (self + 0xbc), *(unsigned short*) (self + 0xac),
+				cm_SendSellObjekt(((HE_ACTION_RECORD*) self)->f_c0, ((HE_ACTION_RECORD*) self)->f_bc, ((HE_ACTION_RECORD*) self)->f_ac.u16,
 					n, gm_ActiveTownIndex, 0);
-				*(int*) (self + 0xb0) += *(int *)&((OBJECT_PROTOTYPE *)entry)->value_022;
-				*(float*) (self + 0xb4) = *(int*) (self + 0xb0);
+				((HE_ACTION_RECORD*) self)->f_b0 += *(int *)&((OBJECT_PROTOTYPE *)entry)->value_022;
+				((HE_ACTION_RECORD*) self)->f_b4.f32 = ((HE_ACTION_RECORD*) self)->f_b0;
 			}
 			*(pos14_7f4c00*) (self + 0x60) = *(pos14_7f4c00*) (self + 0x52);
 			gm_AddTime(self + 0x52, 0, 0, 5);
 		} while (gm_CompareGameTime(self + 0x52, gm_GameTime) < 0);
 		return;
 	case 2:
-		if (*(int*) (self + 0x14) > 0 || *(int*) (self + 0x18) > 0) {
-			*(int*) (self + 0x70) = 1;
+		if (((HE_ACTION_RECORD*) self)->f_14 > 0 || ((HE_ACTION_RECORD*) self)->f_18 > 0) {
+			((HE_ACTION_RECORD*) self)->f_70 = 1;
 			return;
 		}
-		gm_ResolveEntityById(&node, 0, 0, *(int*) (self + 0xb8));
+		gm_ResolveEntityById(&node, 0, 0, ((HE_ACTION_RECORD*) self)->f_b8);
 		if (node == 0) {
-			*(int*) (self + 0x70) = -1;
+			((HE_ACTION_RECORD*) self)->f_70 = -1;
 			return;
 		}
 		for (i = 0; i < 768; i++) {

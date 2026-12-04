@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -42,6 +43,6 @@ int __cdecl gm_ObjSetBuildingFlag0x2000(char* e, char* request)
 	if (r == 0) {
 		return 0;
 	}
-	cm_RequestChangeBits(*(int*) (r + 1), 0x5a, 2, 0x2000, 0);
+	cm_RequestChangeBits(((BUILDING_RECORD*) r)->entity_id.s32, 0x5a, 2, 0x2000, 0);
 	return 1;
 }

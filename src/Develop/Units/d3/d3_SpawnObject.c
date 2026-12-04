@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/d3_object_view_tl.h"
 extern char s_67a3a0[];
 extern char s_67a384[];
 extern char g_6b8004;
@@ -15,41 +16,41 @@ char* __cdecl d3_SpawnObject(int kind, char* name)
 
 	o = m_alloc(0x228, s_67a3a0);
 	if (kind >= 5) {
-		*(char**) (o + 0x1e8) = m_alloc(0x1ac, s_67a384);
-		*(float*) (*(char**) (o + 0x1e8) + 0x1a0) = 1.0f;
+		((D3_OBJECT_VIEW_TL*) o)->f_1e8.p = m_alloc(0x1ac, s_67a384);
+		*(float*) (((D3_OBJECT_VIEW_TL*) o)->f_1e8.p + 0x1a0) = 1.0f;
 	}
 	d3_InitSceneObject(o);
 	if (kind >= 5) {
 		switch (name[0]) {
 		case 'p':
-			*(int*) (o + 0x218) = 7;
+			((D3_OBJECT_VIEW_TL*) o)->flags2.s32 = 7;
 			break;
 		case 'r':
-			*(int*) (o + 0x218) = 6;
+			((D3_OBJECT_VIEW_TL*) o)->flags2.s32 = 6;
 			break;
 		case 's':
-			*(int*) (o + 0x218) = 8;
+			((D3_OBJECT_VIEW_TL*) o)->flags2.s32 = 8;
 			break;
 		default:
-			*(int*) (o + 0x218) = 5;
+			((D3_OBJECT_VIEW_TL*) o)->flags2.s32 = 5;
 			break;
 		}
-		if (g_6b8004 != 0 && *(int*) (o + 0x218) == 6) {
-			*(int*) (o + 0x218) = 5;
+		if (g_6b8004 != 0 && ((D3_OBJECT_VIEW_TL*) o)->flags2.s32 == 6) {
+			((D3_OBJECT_VIEW_TL*) o)->flags2.s32 = 5;
 		}
 	} else {
-		*(int*) (o + 0x218) = kind;
+		((D3_OBJECT_VIEW_TL*) o)->flags2.s32 = kind;
 	}
-	switch (*(int*) (o + 0x218)) {
+	switch (((D3_OBJECT_VIEW_TL*) o)->flags2.s32) {
 	case 6:
-		*(int*) (*(char**) (o + 0x1e8) + 0x194) = 0;
+		*(int*) (((D3_OBJECT_VIEW_TL*) o)->f_1e8.p + 0x194) = 0;
 		break;
 	case 8:
 		o[0x215] |= 1;
 		break;
 	}
-	*(int*) (o + 0x21c) = *(int*) (o + 0x218);
+	((D3_OBJECT_VIEW_TL*) o)->art = ((D3_OBJECT_VIEW_TL*) o)->flags2.s32;
 	strncpy(o, name, 0x40);
-	*(int*) (o + 0x20c) = d3_ActiveScene;
+	((D3_OBJECT_VIEW_TL*) o)->f_20c.s32 = d3_ActiveScene;
 	return o;
 }

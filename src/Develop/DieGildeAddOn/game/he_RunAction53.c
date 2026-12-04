@@ -1,4 +1,5 @@
 // SIZE 0x21c
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct house {
 	unsigned short id;
 	unsigned char type;
@@ -34,20 +35,20 @@ void __cdecl he_RunAction53(char* e)
 	int v;
 	float f;
 
-	a = gm_LookupEntityRecordById(*(int*) (e + 0xbc));
-	b = gm_LookupEntityRecordById(*(int*) (e + 0xc));
+	a = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_bc);
+	b = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->owner);
 	mult = 1;
-	if (*(int*) (e + 0x70) == -1 || *(int*) (e + 0x70) == -2) {
+	if (((HE_ACTION_RECORD*) e)->f_70 == -1 || ((HE_ACTION_RECORD*) e)->f_70 == -2) {
 		he_FreeAction(e);
 		return;
 	}
 	if ((e[0x78] & 4) != 0) {
 		return;
 	}
-	if (*(int*) (e + 0x84) != -1 && cm_GetCommandStatus(*(int*) (e + 0x84)) == 0) {
+	if (((HE_ACTION_RECORD*) e)->f_84 != -1 && cm_GetCommandStatus(((HE_ACTION_RECORD*) e)->f_84) == 0) {
 		return;
 	}
-	*(int*) (e + 0x84) = -1;
+	((HE_ACTION_RECORD*) e)->f_84 = -1;
 	if (a == 0) {
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 1, 0);
 		cm_SendSetHE(-1, e);
@@ -56,26 +57,26 @@ void __cdecl he_RunAction53(char* e)
 	if (b != 0) {
 		mult = (gm_HasActiveSpecialObject(b, 0x2c5) != 0) + 1;
 	}
-	idx = *(int*) (e + 0xc4);
+	idx = ((HE_ACTION_RECORD*) e)->f_c4.s32;
 	i = 0;
-	while (*(int*) (e + 0xcc) != 0 && i < 16) {
-		if ((((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx].entity_index) != 0xffff && (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx].entity_id) != *(int*) (e + 0xbc) &&
+	while (((HE_ACTION_RECORD*) e)->f_cc.s32 != 0 && i < 16) {
+		if ((((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx].entity_index) != 0xffff && (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx].entity_id) != ((HE_ACTION_RECORD*) e)->f_bc &&
 			(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx].entity_type) < 10
 		    && (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx].health) > 0) {
-			f = -gm_BlendWeights(*(float*) (e + 0xd0), gm_GetEntitySkill((char*) ((struct house*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx]), 4));
+			f = -gm_BlendWeights(((HE_ACTION_RECORD*) e)->f_d0.f32, gm_GetEntitySkill((char*) ((struct house*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx]), 4));
 			v = (int) (f * 10.0f + 1.0f) * mult;
-			cm_RequestCopyEntityData(*(int*) (e + 0xbc), (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx].entity_id), v, 1);
+			cm_RequestCopyEntityData(((HE_ACTION_RECORD*) e)->f_bc, (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx].entity_id), v, 1);
 		}
 		i++;
-		*(int*) (e + 0xcc) = *(int*) (e + 0xcc) - 1;
-		idx = (*(int*) (e + 0xc8) + idx) % 768;
+		((HE_ACTION_RECORD*) e)->f_cc.s32 = ((HE_ACTION_RECORD*) e)->f_cc.s32 - 1;
+		idx = (((HE_ACTION_RECORD*) e)->f_c8.s32 + idx) % 768;
 	}
-	*(int*) (e + 0xc4) = idx;
+	((HE_ACTION_RECORD*) e)->f_c4.s32 = idx;
 	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 	if (gm_CompareGameTime(e + 0xac, &gm_GameTime) == 1) {
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 1, 0, 0);
 		return;
 	}
 	gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 1, 0);
-	*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
+	((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 }

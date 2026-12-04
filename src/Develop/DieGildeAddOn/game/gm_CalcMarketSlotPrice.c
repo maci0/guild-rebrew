@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern float flt_1;
 extern double dbl_1_0;
 
@@ -36,7 +37,7 @@ float __cdecl gm_CalcMarketSlotPrice(int season, int slot)
 	}
 	stock = 0.0f;
 	if (store != 0) {
-	e = gm_QueryEntities(*(int*) (store + 0x14), 1, 0, id);
+	e = gm_QueryEntities(((OBJECT_INSTANCE*) store)->children, 1, 0, id);
 	if (e != 0) {
 		stock = *(int*) (e + 0xe);
 	}

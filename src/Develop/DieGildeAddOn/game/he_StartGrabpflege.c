@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 void __cdecl he_FreeAction(char*);
 
 #include "Develop/client_types.h"
@@ -19,17 +21,17 @@ void __cdecl he_StartGrabpflege(char* o)
 	char* r;
 	char* q;
 
-	x = gm_LookupEntityRecordById(*(int*) (o + 0x8c));
+	x = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) o)->f_8c);
 	if (x != 0) {
-		r = gm_SearchTable67(*(int*) (o + 0x10));
+		r = gm_SearchTable67(((HE_ACTION_RECORD*) o)->f_10);
 		if (r != 0) {
-			q = gm_QueryEntities(*(int*) (r + 0x5d), 1, 0, 0xfd);
+			q = gm_QueryEntities(((BUILDING_RECORD*) r)->f_5d.s32, 1, 0, 0xfd);
 			he_AssignActionSlot(r, q, *x, o);
-			*(int*) (o + 0xac) = 0;
-			*(int*) (o + 0xb8) = 0x1fe;
+			((HE_ACTION_RECORD*) o)->f_ac.s32 = 0;
+			((HE_ACTION_RECORD*) o)->f_b8 = 0x1fe;
 			*(pos14_7f4c00*) (o + 0xbc) = gm_GameTime;
 			*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
-			*(int*) (o + 0x70) = 0;
+			((HE_ACTION_RECORD*) o)->f_70 = 0;
 			gm_AddTime((pos14_7f4c00*) (o + 0x52), 0, 5, 0);
 			return;
 		}

@@ -2,6 +2,7 @@
 
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(1)
 // SIZE 0x24d
 struct good {
@@ -43,19 +44,19 @@ void __cdecl he_StartGebVerkaufen(char* u)
 	h = 0;
 	*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), gm_RandomMod(3) + 4, 0, 0);
-	e = gm_StartFilteredEntitySearch(1, 1, *(int*) (u + 0xac));
+	e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (e != 0) {
 		gd = &((struct BUILDING_PROTOTYPE *)lpGebaeudePROT)[e->type.u8];
 		if (gd->category != 0xd && gd->category != 0xc && gd->category != 0xb) {
 			cm_RequestChangeBits(e->entity_id.s32, 0x5a, 2, 2, 0);
-			*(int*) (u + 0xb8) = 0;
+			((HE_ACTION_RECORD*) u)->f_b8 = 0;
 			if (e->filter_25.u16 != 0xffff) {
 				h = &((ENTITY_RECORD*)gm_EntitySlotTable)[e->filter_25.u16];
 				if (h != 0 && (u[0x78] & 2) != 0 && e->type.u8 != 0x27) {
 					for (i = 0; i < 768; i++) {
 						if ((((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 6 || ((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 7) &&
 							((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_id != h->entity_id) {
-							io_FormatTextBuffer(text, 0x17f4, h->entity_index, e, *(int*) (u + 0xb0));
+							io_FormatTextBuffer(text, 0x17f4, h->entity_index, e, ((HE_ACTION_RECORD*) u)->f_b0);
 							he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_id, -1, text, 0, 0x5ec, e->entity_id.s32, -1, str_empty, g_6a65a4);
 						}
 					}
@@ -67,7 +68,7 @@ void __cdecl he_StartGebVerkaufen(char* u)
 					cm_RequestMoveCredits(h->entity_id, e->entity_id.s32, gm_ActiveTownIndex, v);
 				}
 			}
-			*(int*) (u + 0x84) = -1;
+			((HE_ACTION_RECORD*) u)->f_84 = -1;
 			return;
 		}
 	}

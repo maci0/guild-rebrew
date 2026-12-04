@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 int __cdecl amt_FindOfficeSlotByKey(int, void*);
 char* __cdecl gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/game/aemter.h"
@@ -35,10 +36,10 @@ int __cdecl ai_SelectOfficeCandidate(int officeKey, unsigned short* referenceId,
 		candidate = gm_LookupEntityRecordById(candidateIds[i]);
 		candidates[i] = candidate;
 		if (candidate != 0 && amt_GetOfficeAffinity((unsigned char*) candidate, info.kind, &bonus) != 0) {
-			score[i] = gm_CalcEntityFavor(*(unsigned short*) candidate, *referenceId, 1) + bonus;
+			score[i] = gm_CalcEntityFavor(((ENTITY_SLOT*) candidate)->entity_index.u16, *referenceId, 1) + bonus;
 			if (gm_HasActiveSpecialObject(candidate, 0x2be) != 0)
 				score[i] += 0.2f;
-			if ((*(int*) (candidate + 0x1cc) & 0x400000) != 0)
+			if ((((ENTITY_SLOT*) candidate)->entity_flags.s32 & 0x400000) != 0)
 				score[i] -= 0.2f;
 		} else {
 			score[i] = -1000.0f;

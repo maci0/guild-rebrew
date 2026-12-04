@@ -2,6 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int d2_CurrentWindowId;
 extern char d2_ProductionPanels[];
 extern char* d2_Controls;
@@ -174,8 +175,8 @@ int __cdecl d2_RunProductionTradeDialog(char* building)
 							req.c34 = gm_GameTimeTailWord;
 							req.id = *(unsigned short*) (d2_ProductionPanels + k * 0x58);
 							req.f68 = req.f12;
-							req.f70 = *(unsigned int*) (r + 2);
-							req.f6c = *(unsigned int*) (q + 2);
+							req.f70 = ((OBJECT_INSTANCE*) r)->entity_id.u32;
+							req.f6c = ((OBJECT_INSTANCE*) q)->entity_id.u32;
 							m = cm_SendCopyEntityData(&req);
 							while (!cm_GetCommandStatus(m))
 								main_RunFrameLoop(0, 0x20007);

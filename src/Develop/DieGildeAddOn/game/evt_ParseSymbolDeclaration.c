@@ -1,6 +1,7 @@
 #include <string.h>
 
 // SIZE 0x64
+#include "Develop/DieGildeAddOn/game/script_token_kinds.h"
 struct tok_425fe0 {
 	int type;
 	union {
@@ -28,23 +29,23 @@ int __cdecl evt_ParseSymbolDeclaration(char* g, int arg)
 	kind = 1;
 	r = 0;
 	evt_ReadToken(*(int*) (g + 0x118), &t);
-	if (t.type != 0 && (t.type != 2 || *(int*) (t.u.sym + 0x28) != 0)) {
-		if (t.type == 2) {
+	if (t.type != evt_TOKEN_TEXT && (t.type != evt_TOKEN_SYMBOL || *(int*) (t.u.sym + 0x28) != 0)) {
+		if (t.type == evt_TOKEN_SYMBOL) {
 			evt_LogScriptError(g, *(int*) (g + 0x118), "Syntax error: Propably duplicate symbol...");
 		} else {
 			evt_LogScriptError(g, *(int*) (g + 0x118), "Syntax error: unknown");
 		}
 		evt_RequestScriptExit(g);
 	} else {
-		if (t.type == 0) {
+		if (t.type == evt_TOKEN_TEXT) {
 			strcpy(name, t.u.text);
 		} else {
 			strcpy(name, t.u.sym + 4);
 		}
 		evt_ReadToken(*(int*) (g + 0x118), &t);
-		if (t.type == 1 && t.u.num == 0x1b) {
+		if (t.type == evt_TOKEN_DELIMITER && t.u.num == 0x1b) {
 			evt_ReadToken(*(int*) (g + 0x118), &t);
-			if (t.type == 5) {
+			if (t.type == evt_TOKEN_INTEGER) {
 				kind = t.u.num;
 			}
 		}

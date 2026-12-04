@@ -1,6 +1,7 @@
 #include "Develop/Units/d2.v1/d2_win.h"
 // SIZE 0x3cc
 
+#include "Develop/Units/d2.v1/control_kinds.h"
 typedef struct Slot {
 	char pad0[0x20];
 	int type;
@@ -39,7 +40,7 @@ int __cdecl d2_ClearWindowChildren(int win, int keep)
 		} else if (((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i] == ((GOLD_GUI_WINDOW*) d2_Windows)[win].child[2]) {
 			((GOLD_GUI_WINDOW*) d2_Windows)[win].child[2] = -1;
 		}
-		if (g_00f8f080[((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i]].kind != 0x40 || keep) {
+		if (g_00f8f080[((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i]].kind != d2_CONTROL_WINDOW || keep) {
 			d2_DestroyElement(((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i]);
 		}
 	}
@@ -66,7 +67,7 @@ int __cdecl d2_ClearWindowChildren(int win, int keep)
 		} else if (((D2_WIN*)d2_Windows)[win].children[i] == ((int*)((D2_WIN*)d2_Windows)[win].pad3a8)[4 + 2]) {
 			((int*)((D2_WIN*)d2_Windows)[win].pad3a8)[4 + 2] = -1;
 		}
-		if (((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*)d2_Windows)[win].children[i]].kind != 0x40 || keep) {
+		if (((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*)d2_Windows)[win].children[i]].kind != d2_CONTROL_WINDOW || keep) {
 			d2_DestroyElement(((D2_WIN*)d2_Windows)[win].children[i]);
 		}
 	}

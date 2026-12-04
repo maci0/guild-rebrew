@@ -5,6 +5,7 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 char* __cdecl gm_GetGuildHall(int k);
 void* __cdecl gm_QueryEntities(int list, int a, int b, int c, int d);
 
@@ -32,11 +33,11 @@ void* __cdecl gm_FindBuildingTreasury(unsigned char* e)
 			o = 0;
 		}
 		if (o != 0) {
-			r = gm_QueryEntities(*(int*) (o + 0x5d), 2, 6, 0, 0x142);
+			r = gm_QueryEntities(((BUILDING_RECORD*) o)->f_5d.s32, 2, 6, 0, 0x142);
 		}
 	} else if (t == 3) {
 		o = gm_GetGuildHall(1);
-		r = gm_QueryEntities(*(int*) (o + 0x5d), 2, 6, 0, 0x115);
+		r = gm_QueryEntities(((BUILDING_RECORD*) o)->f_5d.s32, 2, 6, 0, 0x115);
 	}
 	return r;
 }

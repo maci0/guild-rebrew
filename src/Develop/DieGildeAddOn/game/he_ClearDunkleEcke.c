@@ -3,6 +3,7 @@
 
 // SIZE 0x14
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct {
 	int tag;
 	int a;
@@ -34,7 +35,7 @@ void __cdecl he_ClearDunkleEcke(void)
 		if (w == 0) {
 			continue;
 		}
-		w = gm_QueryEntities(*(int*) (w + 0x14), 1, 0, 0x12c);
+		w = gm_QueryEntities(((OBJECT_INSTANCE*) w)->children, 1, 0, 0x12c);
 		if (w == 0) {
 			continue;
 		}

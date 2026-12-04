@@ -2,6 +2,9 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/he_message_89.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 
@@ -17,17 +20,17 @@ int __cdecl ai_SendHauchDesVerfalls(char* a1, char* a2, int a3, char* p)
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x89;
 	msg[0x36] = 1;
-	*(int*) (msg + 8) = *(int*) (a1 + 4);
-	*(int*) (msg + 0xc) = *(int*) (a2 + 1);
-	*(int*) (msg + 0x28) = (*(int*)&gm_GameTime);
-	*(int*) (msg + 0x2c) = (*(int*)&gm_GameTimeHour);
-	*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
-	*(short*) (msg + 0x34) = gm_GameTimeTailWord;
-	*(int*) (msg + 0x5c) = *(int*) (p + 0xc);
-	*(int*) (msg + 0x60) = *(int*) (p + 4);
-	*(int*) (msg + 0x64) = *(int*) (p + 0x10);
-	*(int*) (msg + 0x58) = *(int*) (p + 8);
-	*(int*) (msg + 0x38) = *(int*) (p + 4);
+	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (a1 + 4);
+	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = ((BUILDING_RECORD*) a2)->entity_id.s32;
+	((HE_MESSAGE_HEADER*) msg)->f_28 = (*(int*)&gm_GameTime);
+	((HE_MESSAGE_HEADER*) msg)->f_2c.s32 = (*(int*)&gm_GameTimeHour);
+	((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
+	((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
+	((HE_MESSAGE_89*) msg)->f_5c = *(int*) (p + 0xc);
+	((HE_MESSAGE_89*) msg)->f_60 = *(int*) (p + 4);
+	((HE_MESSAGE_89*) msg)->f_64 = *(int*) (p + 0x10);
+	((HE_MESSAGE_89*) msg)->f_58 = *(int*) (p + 8);
+	((HE_MESSAGE_HEADER*) msg)->f_38 = *(int*) (p + 4);
 	cm_SendCopyEntityData(msg);
 	return 0x3d;
 }

@@ -35,19 +35,19 @@ void __cdecl he_StartAction0x88(char* u)
 		return;
 	}
 	for (o = he_StartHandlungSearch(1, 0, 0x88); o != 0; o = he_fn_Handlung()) {
-		if (((char *) o) != u && o->house == *(unsigned short*) (u + 8) && o->f_b0 == *(int*) (u + 0xb0)) {
-			*(int*) (u + 0x84) = cm_SendSetHE(-1, u);
-			io_FormatTextBuffer(text, 0x4096, *(int*) (u + 0xb0));
-			he_PostEntityMessage((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (u + 8)])->entity_id, -1, text, 0, 0x5fa, 0);
+		if (((char *) o) != u && o->house == ((HE_ACTION_RECORD*) u)->house && o->f_b0 == ((HE_ACTION_RECORD*) u)->f_b0) {
+			((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
+			io_FormatTextBuffer(text, 0x4096, ((HE_ACTION_RECORD*) u)->f_b0);
+			he_PostEntityMessage((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house])->entity_id, -1, text, 0, 0x5fa, 0);
 			return;
 		}
 	}
 	*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
-	if (*(int*) (u + 0xb4) == -1) {
-		*(int*) (u + 0x84) = cm_SendSetHE(-1, u);
+	if (((HE_ACTION_RECORD*) u)->f_b4.s32 == -1) {
+		((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
 		return;
 	}
-	*(int*) (u + 0x84) = cm_SendSetHE(0, u);
-	gm_ModifyHealth((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (u + 8)])->entity_id, -*(int*) (u + 0xb8));
+	((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(0, u);
+	gm_ModifyHealth((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house])->entity_id, -((HE_ACTION_RECORD*) u)->f_b8);
 }
