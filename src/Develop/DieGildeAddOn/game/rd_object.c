@@ -25,11 +25,6 @@ void d3_LoadTextureSurfaceTl(void* resource);
 
 extern unsigned char d3_MissingLodFlag;
 
-#define RD_COPY_NINE(dst, src) \
-	do { \
-
-extern unsigned char d3_MissingLodFlag;
-
 #define RD_DRAW(o) (*(char**) ((o) + 0x1ec))
 #define RD_LIGHTS(o) (*(char**) ((o) + 0x1e8))
 
@@ -49,7 +44,7 @@ extern unsigned char d3_MissingLodFlag;
 char* rd_object(void* stream, char* parent, unsigned int version, unsigned char resources)
 {
 	unsigned char b;
-	unsigned char placeholder;
+	unsigned char synthetic_parent;
 	unsigned char marker;
 	unsigned char sibling;
 	int type;
@@ -66,7 +61,7 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 	int count;
 
 	object = 0;
-	placeholder = 0;
+	synthetic_parent = 0;
 	aux_b = 0;
 	aux_a = 0;
 	if (version >= 0x3a6c000bu) {
@@ -336,24 +331,24 @@ char* rd_object(void* stream, char* parent, unsigned int version, unsigned char 
 		if (parent != 0) {
 			object[0x214] = (object[0x214] & 0xfe);
 		}
-		placeholder = 1;
+		synthetic_parent = 1;
 		object[0x214] = (object[0x214] & 0x7f);
 	}
 	vfs_ReadByte(stream, &b);
 	if (b != 0) {
 		d3_AttachSceneNode(object, rd_object(stream, object, version, resources));
 	}
-	if (((D3_OBJECT_VIEW_TL*) object)->eltern.p == 0 && placeholder == 0) {
+	if (((D3_OBJECT_VIEW_TL*) object)->eltern.p == 0 && synthetic_parent == 0) {
 		d3_RegisterSceneObjectTl(object);
 	}
 	vfs_ReadByte(stream, &sibling);
 	if (sibling != 0) {
 		d3_AppendObjectSibling(object, rd_object(stream, parent, version, resources));
 	}
-	if (b == 0 && sibling == 0 && placeholder == 1) {
+	if (b == 0 && sibling == 0 && synthetic_parent == 1) {
 		m_FreeTracked(object);
 		object = 0;
-	} else if (placeholder != 0) {
+	} else if (synthetic_parent != 0) {
 		d3_RegisterSceneObjectTl(object);
 	}
 	if (version >= 0x3a6c00a7u) {
