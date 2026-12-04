@@ -60,7 +60,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 			id2 = ((D3_OBJECT_VIEW_TL*) table)->f_48.u32 & 0xffffff;
 			k1 = table[0x4b];
 			if (k1 == 1) {
-				OBJECT_INSTANCE* other;
+				unsigned short* other;
 
 				other = gm_QueryEntities((int) list, 1, 0, id2);
 				if (other != 0) {
@@ -103,7 +103,7 @@ void d3_UpdateBuildingSlotVisibility(char* record)
 					if (gm_IsRawItem(slot->type.u16) != 0) {
 						item = gm_QueryEntities((int) list, 1, 4, *proto);
 						while (item != 0) {
-							if (item->type.u16 > other->type.u16)
+							if (*item > *other)
 								d3_SetSubtreeVisible(record, 0);
 							item = gm_NextEntityQueryMatch();
 						}

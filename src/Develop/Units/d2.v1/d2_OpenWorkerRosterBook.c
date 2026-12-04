@@ -136,7 +136,7 @@ int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 	d2_DispatchTutorialInput(0x21, (int) book, 0, 0);
 	gm_FormatEntityName(*(unsigned short*) (buildingRec + 0x27), 1, 2, f.txt7b0);
 	gm_FormatEntityName(*(unsigned short*) (buildingRec + 0x25), 1, 2, f.txt760);
-	r = gm_FindBuildingOwner(buildingRec);
+	r = (char*) gm_FindBuildingOwner(buildingRec);
 	if (r == 0) {
 		src = *(char**) 0x1440ac8;
 		dst = f.txt204;

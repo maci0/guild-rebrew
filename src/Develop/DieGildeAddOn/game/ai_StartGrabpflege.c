@@ -3,10 +3,13 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #if defined(REBREW_GOLD)
 #define GRABPFLEGE_TABLE_END 0x7d60fc
+#define GRABPFLEGE_OWNER_FIELD 0x770b84
 #elif defined(REBREW_GOLDDE)
 #define GRABPFLEGE_TABLE_END 0x8022bc
+#define GRABPFLEGE_OWNER_FIELD 0x79cd44
 #else
 #define GRABPFLEGE_TABLE_END 0x85a21c
+#define GRABPFLEGE_OWNER_FIELD 0x7f4ca4
 #endif
 
 #include <string.h>
@@ -34,7 +37,6 @@ void ai_StartGrabpflege(char* obj)
 	char* r;
 	int mode;
 	char s[0xf8];
-	HE_MESSAGE_HEADER* s_record = (HE_MESSAGE_HEADER*) s;
 
 	mode = gm_GameTime.b;
 	if ((short) mode != 7 && (short) mode != 0xc && (short) mode != 0x12) {

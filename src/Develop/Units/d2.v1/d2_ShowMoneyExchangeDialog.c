@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* Dialog pump at 0x005a59d0. */
 
-#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct {
 	int sel;
 	int pad4[2];

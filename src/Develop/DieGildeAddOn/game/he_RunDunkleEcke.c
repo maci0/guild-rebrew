@@ -53,7 +53,7 @@ void he_RunDunkleEcke(char* dlg)
 				cm_RequestKillSpieler(e->entity_id.s32, 1);
 			}
 		}
-		he_FreeAction((char *) dlg);
+		he_FreeAction(dlg);
 		return;
 	}
 	if (((HE_ACTION_RECORD*) dlg)->flags.u8 & 4) {
@@ -235,7 +235,7 @@ void he_RunDunkleEcke(char* dlg)
 				if (*(int*) rec != -1 && *(int*) (rec + 0x25) == 1
 				    && *(int*) (rec + 0x16) != *(int*) (gm_EntitySlotTable
 				    + hit->slot_index.u16 * 0x21c + 4)
-				    && gm_CompareGameTime(((char *) dlg) + 0x44, rec + 4) != 1) {
+				    && gm_CompareGameTime(dlg + 0x44, rec + 4) != 1) {
 					found[i] = *(int*) rec;
 					i++;
 				}
@@ -315,7 +315,7 @@ fail:
 				if (*(int*) rec != -1 && *(int*) (rec + 0x25) == 1
 				    && *(int*) (rec + 0x16) != *(int*) (gm_EntitySlotTable
 				    + hit->slot_index.u16 * 0x21c + 4)
-				    && gm_CompareGameTime(((char *) dlg) + 0x44, rec + 4) != 1) {
+				    && gm_CompareGameTime(dlg + 0x44, rec + 4) != 1) {
 					found[i] = *(int*) rec;
 					i++;
 				}
@@ -348,7 +348,7 @@ fail:
 		    + hit->slot_index.u16 * 0x21c + 4), -1, text, 0,
 		    0x5ec, hit->entity_id.s32, ((HE_ACTION_RECORD*) dlg)->f_b4.s32, 0,
 		    str_empty);
-		*(pos14_7f4c00*) (((char *) dlg) + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
+		*(pos14_7f4c00*) (dlg + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
 		goto fail;
 	}
 	}

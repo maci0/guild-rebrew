@@ -35,7 +35,7 @@ void he_RunBefoerdern(char* action)
 	float rot[4];
 	int v7;
 	char name[0x80];
-	HE_ACTION_RECORD* o;
+	char* o;
 	ENTITY_SLOT* ent;
 	char* handle;
 	char* p;
@@ -47,13 +47,13 @@ void he_RunBefoerdern(char* action)
 			return;
 		}
 	}
-	ent = gm_LookupEntityRecordById(*(unsigned int*) (((char *) o) + 0xac));
+	ent = gm_LookupEntityRecordById(*(unsigned int*) (o + 0xac));
 	if (ent == 0) {
-		he_FreeAction((char *) o);
+		he_FreeAction(o);
 		return;
 	}
 	if (ent->f_184.s32 != 0) {
-		p = gm_SearchTable67(*(unsigned int*) (((char *) o) + 0x10));
+		p = gm_SearchTable67(*(unsigned int*) (o + 0x10));
 		if (p != 0 && *(int*) (ent->f_184.s32 + 0x2c) != *(int*) (p + 1)) {
 			return;
 		}
@@ -67,7 +67,7 @@ void he_RunBefoerdern(char* action)
 		((HE_ACTION_RECORD*) o)->f_70 = ((HE_ACTION_RECORD*) o)->f_70 + 1;
 		return;
 	case 1:
-		if ((unsigned char) o->flags.c & 4) {
+		if ((unsigned char) o[0x78] & 4) {
 			return;
 		}
 		handle = (char*) ((HE_ACTION_RECORD*) o)->f_b0;
@@ -79,10 +79,10 @@ void he_RunBefoerdern(char* action)
 		return;
 	case 2:
 		if (ent->f_184.s32 == 0) {
-			if ((unsigned char) o->flags.c & 2) {
+			if ((unsigned char) o[0x78] & 2) {
 				cm_RequestChangeBits(ent->entity_id.u32, 0x1cc, 4, 0, 0x1000000);
 			}
-			he_FreeAction((char *) o);
+			he_FreeAction(o);
 			return;
 		}
 		handle = (char*) *(int*) (ent->f_184.s32 + 0x28);
@@ -97,10 +97,10 @@ void he_RunBefoerdern(char* action)
 			return;
 		}
 		if (v6 == 0) {
-			if ((unsigned char) o->flags.c & 2) {
+			if ((unsigned char) o[0x78] & 2) {
 				cm_RequestChangeBits(ent->entity_id.u32, 0x1cc, 4, 0, 0x1000000);
 			}
-			he_FreeAction((char *) o);
+			he_FreeAction(o);
 			return;
 		}
 		v15 = d3_CurrentContextIndex;
@@ -141,18 +141,18 @@ void he_RunBefoerdern(char* action)
 			}
 		}
 		d3_SelectSceneContext(v15, 1);
-		o = (HE_ACTION_RECORD*) action;
-		if ((unsigned char) o->flags.c & 2) {
+		o = action;
+		if ((unsigned char) o[0x78] & 2) {
 			cm_RequestChangeBits(ent->entity_id.u32, 0x1cc, 4, 0, 0x1000000);
 		}
-		he_FreeAction((char *) o);
+		he_FreeAction(o);
 		return;
 	case -2:
 	case -1:
-		if ((unsigned char) o->flags.c & 2) {
+		if ((unsigned char) o[0x78] & 2) {
 			cm_RequestChangeBits(ent->entity_id.u32, 0x1cc, 4, 0, 0x1000000);
 		}
-		he_FreeAction((char *) o);
+		he_FreeAction(o);
 		return;
 	default:
 		return;

@@ -63,9 +63,9 @@ void d2_HandleErnten(char* building, int plant_table)
 					msg[0x36] = 1;
 					((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (building + 1);
 					*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
-					((HE_MESSAGE_28*) msg)->f_64 = entry->f_0;
-					((HE_MESSAGE_28*) msg)->f_5c = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id);
-					((HE_MESSAGE_28*) msg)->f_58 = *(int*) (building + 1);
+					*(int*) (msg + 0x64) = entry->f_0;
+					*(int*) (msg + 0x5c) = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id);
+					*(int*) (msg + 0x58) = *(int*) (building + 1);
 					cm_SendCopyEntityData(msg);
 					d3snd_PlayWorkerOrderVoice();
 				}

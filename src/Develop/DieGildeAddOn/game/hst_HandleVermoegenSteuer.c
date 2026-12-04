@@ -16,7 +16,7 @@ void cm_RequestTransferCurrencyNoKill(int, int, int, int);
 /* ADDRESS: GOLDDE 0x0049e700 */
 int hst_HandleVermoegenSteuer(int sel, int id, char* arg)
 {
-	BUILDING_RECORD* city;
+	void* city;
 	OBJECT_INSTANCE* obj;
 	float scale;
 	int i;

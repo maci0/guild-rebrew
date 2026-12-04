@@ -11,7 +11,7 @@ int sbs_GetFileSize(char* name);
 /* ADDRESS: GOLDTL 0x00425980 */
 int sbs_UpdateSampleSizes(char* lang)
 {
-	SBS_SET_RECORD* v;
+	char* v;
 	char name[0x100];
 	char vname[0x100];
 	char* s;
@@ -34,9 +34,9 @@ int sbs_UpdateSampleSizes(char* lang)
 			*(int*) (sbs_BankManager + 0x34) += *(int*) (s + 0x100);
 			s = sbs_GetNextSample(s, name, 0x100);
 		}
-		for (v = sbs_GetFirstSet(vname, 0x100); v != 0; v = sbs_GetNextSet((char *) v, vname, 0x100)) {
+		for (v = sbs_GetFirstSet(vname, 0x100); v != 0; v = sbs_GetNextSet(v, vname, 0x100)) {
 			s = sbs_GetFirstSetSample(vname, name, 0x100);
-			v->f_34 = 0;
+			*(int*) (v + 0x34) = 0;
 			while (s != 0) {
 				p = strstr(name, "%lang");
 				if (p != 0) {
@@ -49,7 +49,7 @@ int sbs_UpdateSampleSizes(char* lang)
 					return -1;
 				}
 				*(int*) (sbs_BankManager + 0x34) += *(int*) (s + 0x100);
-				v->f_34 += *(int*) (s + 0x100);
+				*(int*) (v + 0x34) += *(int*) (s + 0x100);
 				s = sbs_GetNextSample(s, name, 0x100);
 			}
 		}

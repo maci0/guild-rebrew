@@ -23,14 +23,14 @@ void he_AllocTalentBoost(char* obj)
 	type = ((HE_ACTION_RECORD*) obj)->f_ac.u8[2];
 	shade = *(unsigned char*) (type + idx * 0x21c + 0x7f4d20);
 	if (*(float*) 0x66413c <= (float) shade) {
-		he_FreeAction((char *) obj);
+		he_FreeAction(obj);
 		return;
 	}
 	{
 		otherAction = he_StartHandlungSearch(2, 2, idx, 0, 0x60);
 		while (otherAction != 0) {
 			if (otherAction != obj) {
-				he_FreeAction((char *) obj);
+				he_FreeAction(obj);
 				return;
 			}
 			otherAction = he_fn_Handlung();
@@ -47,10 +47,10 @@ void he_AllocTalentBoost(char* obj)
 		((HE_ACTION_RECORD*) obj)->f_ac.u8[1] = tilt;
 		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 		if (gm_AllEntitiesControllable != 0) {
-			gm_AddTime(((char *) obj) + 0x52, 0, 0, 1);
+			gm_AddTime(obj + 0x52, 0, 0, 1);
 		} else {
-			gm_AddTime(((char *) obj) + 0x52, 5, 0, 0);
+			gm_AddTime(obj + 0x52, 5, 0, 0);
 		}
-		*(pos14_7f4c00*) (((char *) obj) + 0x44) = gm_GameTime;
+		*(pos14_7f4c00*) (obj + 0x44) = gm_GameTime;
 	}
 }

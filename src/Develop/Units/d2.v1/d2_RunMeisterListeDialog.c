@@ -50,7 +50,7 @@ void d2_DestroyForm(int);
 int d2_RunMeisterListeDialog(void)
 {
 	int n;
-	ENTITY_SLOT* m;
+	char* m;
 	char buf[0x100];
 	int h;
 	int k;

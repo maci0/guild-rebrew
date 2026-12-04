@@ -164,7 +164,7 @@ void he_RunSpionage(char* ctx)
 		}
 		gm_ResolveEntityById((void**) &hit, 0, 0, ((HE_ACTION_RECORD*) ctx)->f_ac.s32);
 		if (hit != 0 && hit->slot_index.u16 != 0xffff) {
-			if (gm_CompareGameTime(((char *) ctx) + 0xc8, &gm_GameTime) == -1) {
+			if (gm_CompareGameTime(ctx + 0xc8, &gm_GameTime) == -1) {
 				cm_SendCancelCharacterActions(*(int*) (ent + 4));
 				ch_StartMovement(*(int*) (ent + 4), hit->entity_id.s32,
 				    -1, 0, 1, s_67ed14);

@@ -23,7 +23,7 @@ extern RGB_COLOR shp_KeyColor;
 unsigned int* shp_GrabBit24NoRS(int x, int y, int width,
                                    int height, char* pixels, char a5, int stride)
 {
-	SHP_SHAPE_HEADER* v6;
+	unsigned int* v6;
 	unsigned int* v8;
 	int col;
 	int row;

@@ -320,7 +320,7 @@ short gm_AllocClientSpieler(int type, int mother_id, int father_id, int arg4, ch
             p = (char*) gm_GetEntityTableEntry(slot);
             if (p != 0) {
                 D(p, 0x88) = 0xbf800000;
-                W(p, 0) = ((ENTITY_SLOT*) slot)->max_hp.u16;
+                W(p, 0) = *(unsigned short*) (slot + 0x50);
             }
             if (type == 7 || type == 5) {
                 int id;

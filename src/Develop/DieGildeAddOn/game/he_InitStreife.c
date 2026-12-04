@@ -33,10 +33,10 @@ void he_InitStreife(char* e)
 	int i;
 
 	n = 0;
-	if ((e->flags.c & 4) != 0) {
+	if ((e[0x78] & 4) != 0) {
 		return;
 	}
-	*(pos14_7f4c00*) (((char *) e) + 0x44) = gm_GameTime;
+	*(pos14_7f4c00*) (e + 0x44) = gm_GameTime;
 	memset(cand, 0xff, sizeof(cand));
 	me = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 	for (o = gm_StartFilteredEntitySearch(1, 6); o != 0; o = gm_FindNextFilteredEntity()) {
@@ -55,13 +55,13 @@ void he_InitStreife(char* e)
 		}
 	}
 	if (n != 0) {
-		memset(((char *) e) + 0xb4, 0xff, 16);
+		memset(e + 0xb4, 0xff, 16);
 		gm_GenerateShuffledIndices(n, order);
 		for (i = 0; i < n; i++) {
 			if (i >= 4) {
 				break;
 			}
-			((int*) (((char *) e) + 0xb4))[i] = cand[order[i]];
+			((int*) (e + 0xb4))[i] = cand[order[i]];
 		}
 	}
 	sprintf(buf, "STREIFE_INIT: Target: %i, Way: %i, %i, %i, %i, Start: %i", ((HE_ACTION_RECORD*) e)->f_ac.s32, ((HE_ACTION_RECORD*) e)->f_b4.s32,

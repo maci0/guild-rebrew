@@ -9,7 +9,6 @@
 extern int gm_GameTime;
 extern char d2_UiActionModalActive;
 extern int tp_d2_ActiveHudSlot;
-extern int gm_GameTime;
 
 int d2_CreateActionPopupSlot(char*, short, short, char*, int);
 void he_FreeAction(char*);
@@ -25,7 +24,7 @@ int gm_CompareGameTime(void*, void*);
 void d2_ShowTitleAward(char* o)
 {
 	short* slot;
-	ENTITY_SLOT* g;
+	char* g;
 	char buf[0x200];
 	int state;
 	int st;
@@ -74,7 +73,7 @@ void d2_ShowTitleAward(char* o)
 		return;
 	}
 	if (*(int*) (o + 0x74) == 0) {
-		if (((char *) g) == (char*) slot)
+		if (g == (char*) slot)
 			d2_CreateActionPopupSlot(o, 0, 0, "SPECIAL\\TITEL", 0x5fd);
 		else
 			d2_CreateActionPopupSlot(o, 0, 0, "SPECIAL\\TITEL_ANDERE", 0x5fe);
@@ -85,7 +84,7 @@ void d2_ShowTitleAward(char* o)
 	}
 	d2_CenterDialogWindows(*(int*) (*(int*) (o + 0x74) + 8));
 	d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 1);
-	if (((char *) g) == (char*) slot) {
+	if (g == (char*) slot) {
 		kind = 0;
 		if (g[0xd] == 9) {
 			code = 0x42a9;

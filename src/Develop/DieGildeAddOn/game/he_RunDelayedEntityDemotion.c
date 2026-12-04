@@ -37,7 +37,7 @@ void he_RunMeisterpruefungFinish(char* action)
 	switch (((HE_ACTION_RECORD*) action)->f_70) {
 	case -2:
 	case -1:
-		he_FreeAction((char *) action);
+		he_FreeAction(action);
 		break;
 	case 0:
 		(((HE_ACTION_RECORD*) action)->f_b8)--;
@@ -54,7 +54,7 @@ void he_RunMeisterpruefungFinish(char* action)
 				cm_SendCopyEntityData(&msg);
 			}
 			cm_RequestSetEntityLevel(entity->entity_id.s32, entity->age.u8 - 1);
-			he_FreeAction((char *) action);
+			he_FreeAction(action);
 		}
 		break;
 	}

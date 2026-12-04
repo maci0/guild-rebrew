@@ -26,7 +26,7 @@ typedef struct
 int he_SpawnSensenmann(char* action)
 {
     int savedContext;
-    HE_ACTION_RECORD* v3;
+    int v3;
     int v5;
     int v6;
     void *out;

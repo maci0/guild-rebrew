@@ -11,6 +11,7 @@ int gm_EntityAccumulate(void*);
 OBJECT_INSTANCE* gm_ff_Objekt(int, int, int, ...);
 int gm_eval_SlotVoll(char*, int, int);
 
+
 /* ADDRESS: GOLDTL 0x004c8460 */
 /* ADDRESS: GOLDDE 0x004b5c40 */
 int cm_ExProdObjekt(int msg, char* result)

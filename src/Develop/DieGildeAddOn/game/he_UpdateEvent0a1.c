@@ -38,7 +38,7 @@ void he_UpdateEvent0a1(char* entity)
 	mode = 0;
 	{
 	int objs[4];
-	ids = (int*) (((char *) entity) + 0x8c);
+	ids = (int*) (entity + 0x8c);
 	memset(objs, 0, sizeof(objs));
 	i = 4;
 	do {
@@ -58,7 +58,7 @@ void he_UpdateEvent0a1(char* entity)
 		for (i = 0; i < n; i++) {
 			he_AssignActionSlot(0, 0, *(unsigned short*) objs[i], 0);
 		}
-		he_FreeAction((char *) entity);
+		he_FreeAction(entity);
 		return;
 	}
 	if (v == 0) {
@@ -86,7 +86,7 @@ void he_UpdateEvent0a1(char* entity)
 	((HE_ACTION_RECORD*) entity)->f_d0.s32 = *(int*) (found + 1);
 	for (i = 0; i < n; i++) {
 		o = (char*) objs[i];
-		he_AssignActionSlot(0, 0, *(unsigned short*) o, (char *) entity);
+		he_AssignActionSlot(0, 0, *(unsigned short*) o, entity);
 		cm_SendCancelCharacterActions(*(int*) (o + 4));
 		ch_StartMovement(*(int*) (o + 4), *(int*) (found + 1), mode, 0, flag, "Bettler");
 	}

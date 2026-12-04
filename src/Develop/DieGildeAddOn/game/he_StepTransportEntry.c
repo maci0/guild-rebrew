@@ -72,17 +72,17 @@ void he_StepTransportEntry(char* ev)
 	if (!e) {
 		return;
 	}
-	he_ApplyTransportSpeedModifiers((char *) ev, (char *) e);
-	if (!ev->f_d0.c[0]) {
+	he_ApplyTransportSpeedModifiers(ev, (char *) e);
+	if (!ev[0xd0]) {
 		cm_SendCancelCharacterActions(e->entity_id.u32);
 		ch_StartMovement(e->entity_id.u32, v8->entity_id.u32,
 			0xffffffff, 0, 1, s_6a6310);
-		*(unsigned int*) (((char *) ev) + 0xec) = cm_RequestMoveObjekt(v6->entity_id.s32,
+		*(unsigned int*) (ev + 0xec) = cm_RequestMoveObjekt(v6->entity_id.s32,
 			v7->entity_id.s32, e->entity_id.s32);
-		ev->f_d0.c[0] = 1;
+		ev[0xd0] = 1;
 	}
 	else if (ch_IsEntityNearBuildingDoor((char *) e, (unsigned char *) v8)) {
-		*(unsigned int*) (((char *) ev) + 0xec) = cm_RequestMoveObjekt(v8->entity_id.s32,
+		*(unsigned int*) (ev + 0xec) = cm_RequestMoveObjekt(v8->entity_id.s32,
 			v6->entity_id.s32, e->entity_id.s32);
 		cm_RequestChrMoveToUniverse(e->entity_id.s32, v8->entity_id.s32, 0xffffffff, s_68b1e0);
 		n7 = init_AllocateGebaeudeSceneSlot((unsigned char *) v8);
@@ -99,7 +99,7 @@ void he_StepTransportEntry(char* ev)
 				v8->f_65.s32 * 0x2f4 + (int) gm_TownTable);
 			if ((*(int*) ((char*) main_FrameHandlerStack + main_FrameLoopDepth * 8) != (int) d2_RunTradeInventoryPanel
 				|| d2_InteriorBuilding != ((unsigned char *) v8)) && !(e->f_20.u8 & 1)
-				&& !ev->f_f2) {
+				&& !ev[0xf2]) {
 				he_MessageBoxQuickjump(
 					*(int*) ((char*) g_slot_table + 4
 						+ ((HE_ACTION_RECORD*) ev)->house * 0x21c),
@@ -113,7 +113,7 @@ void he_StepTransportEntry(char* ev)
 				v8->slot_index.u16, v8);
 			if ((*(int*) ((char*) main_FrameHandlerStack + main_FrameLoopDepth * 8) != (int) d2_RunTradeInventoryPanel
 				|| d2_InteriorBuilding != ((unsigned char *) v8)) && !(e->f_20.u8 & 1)
-				&& !ev->f_f2) {
+				&& !ev[0xf2]) {
 				he_MessageBoxQuickjump(
 					*(int*) ((char*) g_slot_table + 4
 						+ ((HE_ACTION_RECORD*) ev)->house * 0x21c),
@@ -162,7 +162,7 @@ void he_StepTransportEntry(char* ev)
 			}
 			if ((*(int*) ((char*) main_FrameHandlerStack + main_FrameLoopDepth * 8) != (int) d2_RunTradeInventoryPanel
 				|| d2_InteriorBuilding != ((unsigned char *) v8)) && !(e->f_20.u8 & 1)
-				&& !ev->f_f2) {
+				&& !ev[0xf2]) {
 				if (key[0]) {
 					he_MessageBoxQuickjump(
 						*(int*) ((char*) g_slot_table + 4
@@ -179,7 +179,7 @@ void he_StepTransportEntry(char* ev)
 				}
 			}
 		}
-		*(unsigned int*) (((char *) ev) + 0x84) = cm_SendSetHE(3, ev);
+		*(unsigned int*) (ev + 0x84) = cm_SendSetHE(3, ev);
 	}
 	else if (ev[0xd0] && ((HE_ACTION_RECORD*) ev)->f_d4 > 0x10
 		&& (p = e->f_3b) != 0 && *(int*) (p + 0x128) == 0) {

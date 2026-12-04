@@ -18,7 +18,7 @@ int shp_Convert24To16(char* raw)
 	int k;
 	unsigned short work[0x480];
 	int offs[0x360];
-	SHP_SHAPE_HEADER* res;
+	int* res;
 	char* p;
 	char* s;
 	int size;
@@ -41,7 +41,7 @@ int shp_Convert24To16(char* raw)
 		s = (char*) res + 0x32;
 		for (j = 0; j < *(unsigned short*) ((char*) src + 0xa); j++) {
 			*(int*) s = *in;
-			res->f_0.s32 += 4;
+			*res += 4;
 			offs[j] = (s - (char*) res);
 			for (i = 0; i < *(unsigned int*) in; i++) {
 				*(int*) out = (((unsigned int) *(int*) p * 2) / 3);
@@ -107,7 +107,7 @@ int shp_Convert24To16(char* raw)
 
 
 			size = *(unsigned short*) ((char*) src + 6) * 2;
-			res->f_0.s32 += size; out += size;
+			*res += size; out += size;
 			j++;
 		} while (j < *(unsigned short*) ((char*) src + 0xa));
 	}

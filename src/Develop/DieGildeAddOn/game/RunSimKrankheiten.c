@@ -122,7 +122,7 @@ void RunSimKrankheiten(char* s)
 					home2 = gm_EntitySlotTable[idx].home2;
 					if (home2 != 0 && *(unsigned short*) (home2 + 0x27) != 0xffff
 					    && (q = (unsigned char*) &gm_EntitySlotTable[*(unsigned short*) (home2 + 0x27)]) != 0) {
-						he_ResolveAccidentOutcome((char *) s, (char*) p, (char*) q, home2, r, g);
+						he_ResolveAccidentOutcome(s, (char*) p, (char*) q, home2, r, g);
 					} else {
 						if (g < gm_GetEntityHealth((char*) p)
 						    && (gm_EntitySlotTable[idx].type == 6 || gm_EntitySlotTable[idx].type == 7)) {

@@ -79,7 +79,7 @@ void he_RunRazzia(char* e)
 		}
 		{
 			char* own;
-			ENTITY_SLOT* u;
+			char* u;
 			char* p;
 			int i;
 
@@ -156,7 +156,7 @@ void he_RunRazzia(char* e)
 			return;
 		}
 		{
-			ENTITY_SLOT* u;
+			char* u;
 			char* p;
 			int s;
 			int i;
@@ -331,7 +331,7 @@ label_54e6a1:
 		{
 			char* own;
 			char* slot;
-			ENTITY_SLOT* u;
+			char* u;
 			char* p;
 			int i;
 

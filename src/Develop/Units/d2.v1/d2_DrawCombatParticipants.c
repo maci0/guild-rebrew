@@ -55,7 +55,7 @@ void d2_DrawCombatParticipants(char* ids, int originX, int originY)
 	int x;
 	int y;
 	int h;
-	ENTITY_SLOT* rec;
+	char* rec;
 	int* p;
 	float f;
 	int v;
@@ -69,7 +69,7 @@ void d2_DrawCombatParticipants(char* ids, int originX, int originY)
 		id = *(int*) (ids + i * 4);
 		if (id == -1)
 			continue;
-		rec = (ENTITY_SLOT*) gm_LookupEntityRecordIn32SlotTable(id);
+		rec = gm_LookupEntityRecordIn32SlotTable(id);
 		x = (i % 6 + 1) * div + originX;
 		y = originY + (i / 6) * 100;
 		d2_AddElementToWindow(x - 0x10, y, 0x5da, d2_CurrentWindowId);
@@ -83,7 +83,7 @@ void d2_DrawCombatParticipants(char* ids, int originX, int originY)
 		io_FormatTextBuffer(buf, "%1N1 %i%", ((ENTITY_SLOT*) rec)->entity_index.u16,
 			     (int) (gm_GetEntityHealthRatio(rec) * 100.0));
 		d2_SetLabelText(h, buf);
-		p = gm_GetEquippedCombatGear((char *) rec);
+		p = gm_GetEquippedCombatGear(rec);
 		if (p != 0 && *p != 0) {
 			v = d2_AddElementToWindow(x + 0x28, y + 0xf, *p + 0xdf, d2_CurrentWindowId);
 			d2_SetElementScale(v, -2);

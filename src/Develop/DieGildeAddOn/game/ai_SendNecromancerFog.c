@@ -15,7 +15,6 @@ void cm_SendCopyEntityData(char* msg);
 int ai_SendNecromancerFog(char* actor, char* home, int req, char* plan)
 {
 	char msg[0xf8];
-	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x90;

@@ -43,5 +43,5 @@ void d2_AcceptLoanOffer(char* building, char* offer)
 		io_FormatTextBuffer(txt, 0x18d8, *g, building, ((HE_ACTION_RECORD*) offer)->f_b4.s32);
 		he_MessageBoxQuickjump(slot->entity_id.s32, -1, txt, 0, 0x5ec, *(int*) (building + 1), -1, 0, 0);
 	}
-	he_FreeAction((char *) offer);
+	he_FreeAction(offer);
 }

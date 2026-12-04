@@ -3,8 +3,6 @@
 typedef void (__stdcall* f)(void*, int, int, int);
 
 
-extern int d2_ScreenSurface;
-extern void * g_6b5de0;
 /* ADDRESS: GOLDDE 0x004663a0 */
 void d3_AcquireBackBuffer(void)
 {

@@ -55,14 +55,14 @@ void he_RunPacht(char* e)
 		he_FreeAction(e);
 		return;
 	}
-	if ((e->flags.c & 4) != 0) {
+	if ((e[0x78] & 4) != 0) {
 		return;
 	}
 	switch (((HE_ACTION_RECORD*) e)->f_70) {
 	case 0:
 		r = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (r == 0) {
-			cm_SendSetHE(-1, (char *) e);
+			cm_SendSetHE(-1, e);
 			return;
 		}
 		io_FormatTextBuffer(buf, 0x11be, r, ((HE_ACTION_RECORD*) e)->f_b0);

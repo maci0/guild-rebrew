@@ -37,13 +37,13 @@ void d2_RunGraveyardDialog(unsigned char* input)
 	unsigned char text[0x100];
 	View view;
 	unsigned char* rec;
-	GV_SLOT_ENTRY* obj;
+	void* obj;
 
 	obj = FindSlotEntryFiltered(
 		((int) &gm_EntitySlotTable + (*(unsigned short*) &gm_LocalPlayerSlot) * 0x21c), input, 0,
 		(void*) gm_SameEntityId, 0xff);
 	if (obj != 0) {
-		view.x20 = obj->f_0;
+		view.x20 = *(int*) obj;
 		view.x1c = (int) obj;
 		view.x24 = gm_GetEntitySlotIndex((char*) *(int*) (input + 0x65),
 			obj);

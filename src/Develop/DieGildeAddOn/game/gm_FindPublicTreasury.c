@@ -7,7 +7,7 @@ void* gm_QueryEntities(int, int, int, ...);
 /* ADDRESS: GOLDDE 0x004f2c50 */
 char* gm_FindPublicTreasury(int building_slot)
 {
-	BUILDING_RECORD* building;
+	char* building;
 
 	building = gm_GetGuildHall(building_slot);
 	if (building_slot == 1) {

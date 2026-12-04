@@ -59,7 +59,6 @@ void ai_CalcMeisterWache(Master47de* master)
 {
 	ENTITY_SLOT* meister;
 	char msg[0xf8];
-	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	char buf[0x400];
 	BUILDING_RECORD* bld;
 	char *p;

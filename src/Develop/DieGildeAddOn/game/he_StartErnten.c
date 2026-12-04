@@ -50,5 +50,5 @@ void he_StartErnten(char* obj)
 			he_AssignActionSlot((char *) e, 0, pal->entity_index.u16, 0);
 		}
 	}
-	he_FreeAction((char *) obj);
+	he_FreeAction(obj);
 }

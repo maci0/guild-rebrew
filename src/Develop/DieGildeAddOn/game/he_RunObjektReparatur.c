@@ -27,7 +27,7 @@ void he_RunObjektReparatur(char* e)
 	char ch;
 	char buf[128];
 	int* msg;
-	OBJECT_INSTANCE* p;
+	int* p;
 	int i;
 
 	item = 0;

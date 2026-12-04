@@ -24,7 +24,6 @@ int ai_RunSecretRoomSpyKiller(char* entity, char* request, char* params)
 {
 	int found;
 	char msg[0xf8];
-	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	F8 filter;
 
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) (entity + 4), (*(char*)&gm_ActiveTownIndex), *(int*) (params + 8));

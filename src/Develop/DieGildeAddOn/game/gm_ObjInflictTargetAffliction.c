@@ -6,7 +6,6 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern short cm_PacketDeltaBase;
-extern char gm_EntitySlotTable[];
 
 int d2_RunCityScrollMapDialog(int a, int* dlg, char* txt, int c, int d);
 void io_FormatTextBuffer(char* buf, int fmt, ...);
@@ -31,7 +30,6 @@ int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 	int dlg[0x14];
 	char txt[0x100];
 	char msg[0xf8];
-	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	char line[0x800];
 	char* esi;
 	char* slot;

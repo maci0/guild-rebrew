@@ -51,7 +51,6 @@ static __inline void fill0_5dc5e0(char* dst, int size)
 int gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
 {
 	char buf[0xf8];
-	HE_MESSAGE_HEADER* buf_record = (HE_MESSAGE_HEADER*) buf;
 	char* pkt;
 	unsigned int ent;
 	char kind;

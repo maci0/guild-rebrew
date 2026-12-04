@@ -42,7 +42,7 @@ void he_RunAction53(char* e)
 		he_FreeAction(e);
 		return;
 	}
-	if ((e->flags.c & 4) != 0) {
+	if ((e[0x78] & 4) != 0) {
 		return;
 	}
 	if (((HE_ACTION_RECORD*) e)->f_84 != -1 && cm_GetCommandStatus(((HE_ACTION_RECORD*) e)->f_84) == 0) {
@@ -50,8 +50,8 @@ void he_RunAction53(char* e)
 	}
 	((HE_ACTION_RECORD*) e)->f_84 = -1;
 	if (a == 0) {
-		gm_AddTime((pos14_7f4c00*) (((char *) e) + 0x52), 0, 1, 0);
-		cm_SendSetHE(-1, (char *) e);
+		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 1, 0);
+		cm_SendSetHE(-1, e);
 		return;
 	}
 	if (b != 0) {

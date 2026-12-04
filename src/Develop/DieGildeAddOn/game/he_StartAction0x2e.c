@@ -42,11 +42,11 @@ void he_StartAction0x2e(char* entity)
 		return;
 	}
 	if (firstEntity == 0 || secondEntity == 0) {
-		*(pos14_7f4c00*) (((char *) entity) + 0x52) = gm_GameTime;
+		*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
 		cm_SendSetHE(-1, (unsigned char*) entity);
 	}
-	*(pos14_7f4c00*) (((char *) entity) + 0x52) = gm_GameTime;
-	gm_AddTime((SIM_CLOCK*) (((char *) entity) + 0x52), 0x30, 0, 0);
+	*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
+	gm_AddTime((SIM_CLOCK*) (entity + 0x52), 0x30, 0, 0);
 	cm_SendSetHE(0, (unsigned char*) entity);
 	cm_RequestCopyEntityData(secondEntity->entity_id.s32, firstEntity->entity_id.s32, -0x14, 1);
 	if (firstEntity->entity_state.c == 6 || firstEntity->entity_state.c == 7) {

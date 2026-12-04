@@ -35,7 +35,7 @@ int gm_HandleLostLongDistanceTransport(int* a1)
 	char* ys[8];
 	char* ss[8];
 	char buf[0x200];
-	ENTITY_SLOT* e;
+	unsigned short* e;
 	char* s;
 	int count;
 	int index;
@@ -44,11 +44,11 @@ int gm_HandleLostLongDistanceTransport(int* a1)
 	e = gm_LookupEntityRecordById(a1[0]);
 	if (e == 0)
 		return 1;
-	if (gm_HasActiveSpecialObject((unsigned short *) e, 0x290))
+	if (gm_HasActiveSpecialObject(e, 0x290))
 		return 0x400;
 	for (s = he_StartHandlungSearch(1, 0, 0xf); s != 0 && count < 8; s = he_fn_Handlung()) {
 		gm_ResolveEntityById(0, (void**) (&y), 0, *(int*) (s + 0xac));
-		if (y != 0 && *(int*) (y + 0xa) == e->entity_index.u16) {
+		if (y != 0 && *(int*) (y + 0xa) == *e) {
 			gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
 			gm_ResolveEntityById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
 			if ((x1 != 0 && gm_CheckEntityType((char *) x1) != 0) || (x2 != 0 && gm_CheckEntityType(x2) != 0)) {

@@ -10,6 +10,7 @@ void d3_SelectSceneContext(int, int);
 void d3_TransformPoint(char*, char*, float*);
 char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 
+
 /* Steps a walk-to-exit event: queues a walk to the room's exit cell. */
 /* ADDRESS: GOLD 0x0040a9c0 */
 /* ADDRESS: GOLDTL 0x0040b7f0 */

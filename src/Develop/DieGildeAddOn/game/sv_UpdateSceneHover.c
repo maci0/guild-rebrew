@@ -49,6 +49,7 @@ int gm_FormatEntityTitleAndName(int a1, int a2, int a3, char* a4);
 int io_FormatTextBuffer(char* buf, int a, int b);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x518760: addresses read from its body (D18) */
+#define ADDR_679060 0x71d7f8
 #define ADDR_14A552C 0x71d7d8
 #define ADDR_14A5530 0x14a5530
 #define ADDR_7E46C0 0x78c800
@@ -58,6 +59,7 @@ int io_FormatTextBuffer(char* buf, int a, int b);
 #define ADDR_14A5530 0x143a3d0
 #define ADDR_7E46C0 0x760640
 #else
+#define ADDR_679060 0x679060
 #define ADDR_14A552C 0x14a552c
 #define ADDR_14A5530 0x14a5530
 #define ADDR_7E46C0 0x7e46c0
@@ -147,7 +149,7 @@ void sv_UpdateSceneHover(void)
 				sprintf(d2_HoverTextBuffer, s_68b3f8, d2_ObjektNameTable[v * 2], *(char**) ADDR_14A552C);
 				d2_CursorStateId = 0xb;
 			} else {
-				sprintf(d2_HoverTextBuffer, str_fmt_s, d2_ObjektNameTable[v * 2]);
+				sprintf(d2_HoverTextBuffer, (char*) ADDR_679060, d2_ObjektNameTable[v * 2]);
 				d2_CursorStateId = 0x16;
 			}
 		}

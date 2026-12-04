@@ -52,6 +52,7 @@ extern char* d2_CurrentWindow;
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+extern char gm_EntityIdField[];
 char str_dollar_C[] = "$C";
 extern volatile int gm_GameTicks;
 extern int gm_TargetPersonTypeMask;

@@ -1,23 +1,29 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #if defined(REBREW_GOLD)
+#define WIRT_ENTITY_BASE 0x770b80
 #define WIRT_ENTITY_ACTIVE 0x770b88
 #define WIRT_INTRO_FORM 0x62b7c8
 #define WIRT_GAME_FORM 0x62b7b0
 #define WIRT_FRAME_CALLBACK 0x598250
 #define WIRT_CHOICE_ID 0x5fe710
+#define WIRT_EMPTY_TEXT 0x602548
 #elif defined(REBREW_GOLDDE)
+#define WIRT_ENTITY_BASE 0x79cd40
 #define WIRT_ENTITY_ACTIVE 0x79cd48
 #define WIRT_INTRO_FORM 0x654a80
 #define WIRT_GAME_FORM 0x654a68
 #define WIRT_FRAME_CALLBACK 0x5862b0
 #define WIRT_CHOICE_ID 0x627b78
+#define WIRT_EMPTY_TEXT 0x62b800
 #else
+#define WIRT_ENTITY_BASE 0x7f4ca0
 #define WIRT_ENTITY_ACTIVE 0x7f4ca8
 #define WIRT_INTRO_FORM 0x6aa908
 #define WIRT_GAME_FORM 0x6aa8f0
 #define WIRT_FRAME_CALLBACK 0x5a1430
 #define WIRT_CHOICE_ID 0x67d370
+#define WIRT_EMPTY_TEXT 0x6811b0
 #endif
 
 /* Wirtshaus dialog routine (WIRT_FRAME_CALLBACK). Opens locations\wirtshaus\WSIntro and
@@ -120,7 +126,7 @@ void d2_ShowWirtshausDialog(void)
 	unsigned char frame[0x37c];
   playerSlot = (*&gm_LocalPlayerSlot);
   v14 = 0;
-  v3 = playerSlot * 0x21c + (int) gm_EntitySlotTable;
+  v3 = playerSlot * 0x21c + WIRT_ENTITY_BASE;
   v11 = 0x15;
   v24 = v13;
   while (v11) {
@@ -184,7 +190,7 @@ void d2_ShowWirtshausDialog(void)
   /* Phase 3: guest/order subdialog opened from the Wirtshaus menu. */
   if ((!v2) && (*(char *)((unsigned int)(*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE))) {
     d2_SetForm(windowId,3);
-    io_AppendText((char*) ((int) str_dollar_C));
+    io_AppendText((char*) (WIRT_EMPTY_TEXT));
     v11 = d2_GetWindowListItem(windowId,3,io_AppendText((char*) (0x187a)));
     v7 = d2_GetWindowListItem(windowId,3,io_AppendText((char*) (0x187b)));
     v8 = d2_GetWindowListItem(windowId,3,io_AppendText((char*) (0x187c)));
@@ -206,7 +212,7 @@ void d2_ShowWirtshausDialog(void)
     } while (main_RunFrameLoop(WIRT_FRAME_CALLBACK,0x777c7));
     if (*(char *)((unsigned int)(*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
       d2_SetForm(windowId,2);
-      io_AppendText((char*) ((int) str_dollar_C));
+      io_AppendText((char*) (WIRT_EMPTY_TEXT));
       if (v13[2] == v3) {
         io_AppendText((char*) (0x187e),v14);
       }
@@ -214,7 +220,7 @@ void d2_ShowWirtshausDialog(void)
         io_AppendText((char*) (0x187d),v14);
       }
       d2_SetForm(windowId,3);
-      io_AppendText((char*) ((int) str_dollar_C));
+      io_AppendText((char*) (WIRT_EMPTY_TEXT));
       io_AppendText((char*) (0x187f));
       (*&d2_DialogButtonAction) = -1;
       do {

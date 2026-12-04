@@ -6,8 +6,6 @@ extern char* txt_TextEntries[];
 extern char* gm_CityEntity;
 
 #include <string.h>
-extern char gm_EntitySlotTable[];
-extern char gm_TownTable[];
 
 int sprintf(char*, const char*, ...);
 char* io_SelectDelimitedString(char*, int, int);

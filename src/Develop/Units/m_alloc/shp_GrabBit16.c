@@ -22,7 +22,7 @@ void m_FreeTracked(void* p);
 /* ADDRESS: GOLDTL 0x004781e0 */
 unsigned int* shp_GrabBit16(int x, int y, int width, int height, int srcBuf, char flags, int srcPitch)
 {
-	SHP_SHAPE_HEADER* shapeBuf;
+	char* shapeBuf;
 	unsigned int* result;
 	unsigned short y0;
 	unsigned short* q;
@@ -42,7 +42,7 @@ unsigned int* shp_GrabBit16(int x, int y, int width, int height, int srcBuf, cha
 	y0 = 0;
 	y1 = height;
 	x1 = width;
-	shapeBuf = (SHP_SHAPE_HEADER*) m_alloc(height * (width * 8 + 4) + 0x32, str_shp_t_GrabBit8_ShapeHeader);
+	shapeBuf = m_alloc(height * (width * 8 + 4) + 0x32, str_shp_t_GrabBit8_ShapeHeader);
 	i = 0;
 	if (height > 0) {
 #if defined(REBREW_GOLD)

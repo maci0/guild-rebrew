@@ -68,7 +68,7 @@ float gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 			msg[0x36] = 2;
 			*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
-			((HE_MESSAGE_72*) msg)->f_58 = e->h;
+			*(int*) (msg + 0x58) = e->h;
 			cm_SendCopyEntityData(msg);
 			return 0.0f;
 		}
@@ -94,7 +94,7 @@ float gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 			msg[0x36] = 2;
 			*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
-			((HE_MESSAGE_72*) msg)->f_58 = e->h;
+			*(int*) (msg + 0x58) = e->h;
 			cm_SendCopyEntityData(msg);
 			return 0.0f;
 		}

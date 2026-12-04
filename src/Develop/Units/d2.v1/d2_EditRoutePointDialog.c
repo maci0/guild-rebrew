@@ -240,7 +240,7 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 					}
 				}
 				else {
-					*cur = d2_RunChooseRoutingGoodDialog(rec, d2_ActiveRouteListHead);
+					*cur = d2_RunChooseRoutingGoodDialog(rec, (int) d2_ActiveRouteListHead);
 				}
 				POINT_VISIBILITY(h, 1);
 				cur = 0;

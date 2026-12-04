@@ -12,6 +12,7 @@ extern short gm_GameTimeTailWord;
 extern float flt_1_0;
 extern float flt_32_0;
 
+
 extern int lpGebaeudePROT;
 extern char str_Sabotage[];
 extern char str_NACHRICHTEN_HS_18[];
@@ -74,10 +75,9 @@ typedef struct {
 /* ADDRESS: GOLDDE 0x00547550 */
 void he_RunSabotage(void *action)
 {
-	HE_ACTION_RECORD* p;
+	unsigned char *p;
 	char text[0x400];
 	unsigned char msg[0xf8];
-	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	float pos[8];
 
 	p = action;
@@ -215,7 +215,7 @@ void he_RunSabotage(void *action)
 			unsigned char *r;
 			unsigned char *v22;
 
-			q = (((unsigned char *) p) + 0x52);
+			q = (p + 0x52);
 			if (gm_CompareGameTime(q, &gm_GameTime) >= 0)
 				return;
 			p[0xc2] = 0;
@@ -294,7 +294,7 @@ void he_RunSabotage(void *action)
 			int v10;
 			float v24;
 
-			if (((unsigned char *) p)[0xc2] >= 1)
+			if (p[0xc2] >= 1)
 				goto label_56211d;
 
 			{
@@ -330,7 +330,7 @@ void he_RunSabotage(void *action)
 			model = (unsigned char *)*(int *)(r + 0x61);
 			if (model == 0)
 				goto label_562049;
-			if (((unsigned char *) p)[0xc2] == 0) {
+			if (p[0xc2] == 0) {
 				query = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*r];
 				msg[4] = 0x4f;
 				((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[((HE_ACTION_RECORD*) p)->house] + 4);
@@ -369,9 +369,9 @@ void he_RunSabotage(void *action)
 			d3_CreateExplosionEmitter(v10, pos, (v24 * 40.0f), v24 * 140.0f, v24 * 100.0f,
 				20.0f, 60.0f, 0x50);
 		label_562049:
-			*(MSGCOLOR *)(((unsigned char *) p) + 0x52) = *(MSGCOLOR *)&gm_GameTime;
-			gm_AddTime((((unsigned char *) p) + 0x52), 0, gm_RandomMod(2) & 0xffff, 0);
-			((unsigned char *) p)[0xc2] = ((unsigned char *) p)[0xc2] + 1;
+			*(MSGCOLOR *)(p + 0x52) = *(MSGCOLOR *)&gm_GameTime;
+			gm_AddTime((p + 0x52), 0, gm_RandomMod(2) & 0xffff, 0);
+			p[0xc2] = p[0xc2] + 1;
 			d3_SelectSceneContext(v10, 1);
 			return;
 			}
@@ -386,8 +386,8 @@ void he_RunSabotage(void *action)
 				return;
 			}
 			if (*(int *)(*(int *)(r + 0x184) + 0x128) != 0) {
-				*(MSGCOLOR *)(((unsigned char *) p) + 0x52) = *(MSGCOLOR *)&gm_GameTime;
-				gm_AddTime((((unsigned char *) p) + 0x52), 0, 4, 0);
+				*(MSGCOLOR *)(p + 0x52) = *(MSGCOLOR *)&gm_GameTime;
+				gm_AddTime((p + 0x52), 0, 4, 0);
 				goto label_56211d;
 			}
 			((HE_ACTION_RECORD*) p)->f_70 = -1;

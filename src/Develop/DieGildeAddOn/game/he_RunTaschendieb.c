@@ -100,7 +100,7 @@ void he_RunTaschendieb(int event)
 			v15 = 0;
 			if (v4 != 0 && v5 != 0) {
 				v5 = gm_SetupEntityQuery(v4);
-				v16 = (int*) (((int) event) + 0x8c);
+				v16 = (int*) (event + 0x8c);
 				v17 = 6;
 				do {
 					v14 = gm_LookupEntityRecordById(*v16);
@@ -145,13 +145,13 @@ void he_RunTaschendieb(int event)
 					}
 				}
 			}
-			he_FreeAction((int) event);
+			he_FreeAction(event);
 			return;
 		}
 	} else if (v15 != 0
 	    && *(int*) (*(int*) (v15 + 0x184) + 0x128) == 0) {
 		v8 = (unsigned char*) gm_StartFilteredEntitySearch(1, 1,
-		    *(int*) (((int) event) + 0xac + v17 * 4));
+		    *(int*) (event + 0xac + v17 * 4));
 		v13[0] = 10;
 		v13[1] = 5;
 		v13[2] = 7;
@@ -164,7 +164,7 @@ void he_RunTaschendieb(int event)
 			v9 = (gm_RandomMod(((v6 + 1) * v6))
 			    & 0xffff) + v6 * 2;
 			v5 = gm_ConvertUnitsToAmount(v9 * 2, gm_ActiveTownIndex);
-			if (*(char*) (((int) event) + 0xd8) != 0) {
+			if (*(char*) (event + 0xd8) != 0) {
 				v4 = 0;
 				v6 = 0x20;
 				do {
@@ -184,7 +184,7 @@ void he_RunTaschendieb(int event)
 						break;
 					}
 				} while (v6);
-				*(char*) (((int) event) + 0xd8) = *(char*) (((int) event) + 0xd8) - 1;
+				*(char*) (event + 0xd8) = *(char*) (event + 0xd8) - 1;
 				if (v4 != 0) {
 					v11 = *(unsigned char*) (v4 + 0x82)
 					    - v14->slot_name.u8[2];
@@ -230,10 +230,10 @@ void he_RunTaschendieb(int event)
 			} while (v9 != 0);
 			v9 = v13[gm_RandomMod(v5) & 0xffff];
 		}
-		he_AssignActionSlot(v9, 0, v14->entity_index.u16, (int) event);
+		he_AssignActionSlot(v9, 0, v14->entity_index.u16, event);
 		cm_SendCancelCharacterActions(v14->entity_id.s32);
 		ch_StartMovement(v14->entity_id.s32, *(int*) ((char*) v9 + 1),
 		    -1, 0, 1, str_Taschendieb);
-		*(int*) (((int) event) + 0xac + v17 * 4) = *(int*) ((char*) v9 + 1);
+		*(int*) (event + 0xac + v17 * 4) = *(int*) ((char*) v9 + 1);
 	}
 }

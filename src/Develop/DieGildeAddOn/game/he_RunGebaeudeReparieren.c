@@ -22,7 +22,7 @@ void he_RunGebaeudeReparieren(int a)
 {
 	char buf[0x100];
 	BUILDING_RECORD* r;
-	ENTITY_SLOT* q;
+	char* q;
 	int t;
 	int id;
 	int ofs;
@@ -39,7 +39,7 @@ void he_RunGebaeudeReparieren(int a)
 			he_FreeAction((void*) a);
 			return;
 		}
-		t = gm_GetElapsedMinutes((void*) (((int) a) + 0x60), &gm_GameTime);
+		t = gm_GetElapsedMinutes((void*) (a + 0x60), &gm_GameTime);
 		t = ((double) t * 0.1 + 0.5);
 		((HE_ACTION_RECORD*) a)->f_b0 -= t;
 		gm_AdjustGebaeudeCondition(r, t);

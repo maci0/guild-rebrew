@@ -122,7 +122,7 @@ void he_RunEntfuehren(char* action)
 			return;
 		}
 		i = 8;
-		p = ((char *) action) + 0x8c;
+		p = action + 0x8c;
 		do {
 			if (*(int*) p != -1) {
 				hs = gm_LookupEntityRecordById(*(int*) p);
@@ -143,7 +143,7 @@ void he_RunEntfuehren(char* action)
 			((HE_ACTION_RECORD*) action)->f_70 = -1;
 			return;
 		}
-		for (i = 0, p = ((char *) action) + 0x8c; i < 8; i++, p += 4) {
+		for (i = 0, p = action + 0x8c; i < 8; i++, p += 4) {
 			if (*(int*) p == -1) {
 				continue;
 			}
@@ -160,8 +160,8 @@ void he_RunEntfuehren(char* action)
 		((HE_ACTION_RECORD*) action)->f_70 = 2;
 		return;
 	used:
-		*(pos14_7f4c00*) (((char *) action) + 0x52) = gm_GameTime;
-		gm_AddTime((pos14_7f4c00*) (((char *) action) + 0x52), 0, 0xa, 0);
+		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
+		gm_AddTime((pos14_7f4c00*) (action + 0x52), 0, 0xa, 0);
 		return;
 	case 2:
 		obj = (char*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
@@ -179,7 +179,7 @@ void he_RunEntfuehren(char* action)
 		ent2 = (char*) gm_SetupEntityQuery((char *) ent);
 		total = 0;
 		n = 8;
-		p = ((char *) action) + 0x8c;
+		p = action + 0x8c;
 		do {
 			if (*(int*) p != -1) {
 				cm_SendCancelCharacterActions(*(int*) p);
@@ -272,7 +272,7 @@ void he_RunEntfuehren(char* action)
 				he_PostEntityMessage(*(int*) (obj + 4), *(int*) (obj + 4), buf, 1, 0x5fa, 0);
 			}
 			i = 8;
-			p = ((char *) action) + 0x8c;
+			p = action + 0x8c;
 			do {
 				if (*(int*) p != -1) {
 					r = (char*) gm_LookupEntityRecordById(*(int*) p);
@@ -284,7 +284,7 @@ void he_RunEntfuehren(char* action)
 				p += 4;
 			} while (--i != 0);
 		}
-		p = ((char *) action) + 0x8c;
+		p = action + 0x8c;
 		for (i = 8; i != 0; i--) {
 			if (*(int*) p != -1) {
 				r = (char*) gm_LookupEntityRecordById(*(int*) p);
@@ -302,7 +302,7 @@ void he_RunEntfuehren(char* action)
 		if (obj != 0) {
 			i = (int) gm_SetupEntityQuery(obj);
 		}
-		p = ((char *) action) + 0x8c;
+		p = action + 0x8c;
 		n = 8;
 		do {
 			if (*(int*) p != -1) {

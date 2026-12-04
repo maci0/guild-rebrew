@@ -59,7 +59,6 @@ int d2_ShowHauntingDialog(char* subject)
 {
 	int q[20];
 	char req[0xf8];
-	HE_MESSAGE_HEADER* req_record = (HE_MESSAGE_HEADER*) req;
 	int flag;
 	int b1;
 	int b2;

@@ -111,7 +111,7 @@ void he_RunResourceSuchen(char* obj)
 					he_AssignActionSlot((int) ref1, 0, *p, 0);
 				}
 			}
-			he_FreeAction((char *) obj);
+			he_FreeAction(obj);
 			return;
 		}
 		break;
@@ -127,5 +127,5 @@ void he_RunResourceSuchen(char* obj)
 	default:
 		return;
 	}
-	he_FreeAction((char *) obj);
+	he_FreeAction(obj);
 }

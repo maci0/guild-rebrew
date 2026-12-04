@@ -31,7 +31,7 @@ void he_StartAction0x88(char* u)
 	char text[0x400];
 	HE_ACTION_RECORD* o;
 
-	if (u->flags.c & 4) {
+	if (u[0x78] & 4) {
 		return;
 	}
 	for (o = he_StartHandlungSearch(1, 0, 0x88); o != 0; o = he_fn_Handlung()) {

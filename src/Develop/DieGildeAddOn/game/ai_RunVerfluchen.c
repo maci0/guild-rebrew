@@ -14,7 +14,6 @@ void cm_SendCopyEntityData(char* msg);
 int ai_RunVerfluchen(char* actor, char* action)
 {
 	char msg[0xf8];
-	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 
 	cm_RequestChangeBits(*(int*) (actor + 4), 0x1cc, 4, 0x10, 0);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) (actor + 4), (*(char*)&gm_ActiveTownIndex), -*(int*) (action + 0x10));

@@ -25,7 +25,7 @@ void* cut_SpawnCombatActor(int entityId, int dummyName)
 	EntityStruct* pool;
 	EntityStruct* scan;
 
-	src = gm_LookupEntityRecordById(entityId);
+	src = (char*) gm_LookupEntityRecordById(entityId);
 	i = 0;
 	pool = (EntityStruct*) gm_SmallEntityTable;
 	scan = pool;

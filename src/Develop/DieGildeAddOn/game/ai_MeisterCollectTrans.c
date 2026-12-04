@@ -46,7 +46,6 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 	int iter;
 	OBJECT_INSTANCE* out2;
 	unsigned char pkt[0xf8];
-	HE_MESSAGE_HEADER* pkt_record = (HE_MESSAGE_HEADER*) pkt;
 	char buf[0x400];
 	BUILDING_PROTOTYPE *row;
 	HE_ACTION_RECORD* u;

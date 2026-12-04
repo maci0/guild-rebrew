@@ -79,7 +79,7 @@ void he_RunEntfuehrungHostage(char* eventTrack)
 				             (char*) &idx);
 				cm_RequestChangeAttribute();
 			}
-			he_FreeAction((char *) eventTrack);
+			he_FreeAction(eventTrack);
 			return;
 		}
 
@@ -88,7 +88,7 @@ void he_RunEntfuehrungHostage(char* eventTrack)
 			return;
 		}
 		he_RegisterApEvent(p->entity_index.u16, (char*) g_14b5280, -2, 0);
-		io_FormatTextBuffer(b.text, (char*) 0x19c2, ((char *) eventTrack) + 0xb4);
+		io_FormatTextBuffer(b.text, (char*) 0x19c2, eventTrack + 0xb4);
 		he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, b.text, 0, 0x5f0, 0);
 		if (pl == 0) {
 			return;
@@ -122,6 +122,6 @@ void he_RunEntfuehrungHostage(char* eventTrack)
 		if (e != 0) {
 			e->f_1b1.c = 0;
 		}
-		he_FreeAction((char *) eventTrack);
+		he_FreeAction(eventTrack);
 	}
 }

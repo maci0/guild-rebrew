@@ -74,6 +74,7 @@ int _isctype(int c, int type);
 #define MARKUP_M 0x5fe8f0
 #define MARKUP_M_END 0x5fe8f2
 #define MARKUP_MISSING_BRACKET 0x5fe900
+#define MARKUP_IMAGE_TABLE 0x631090
 #define MARKUP_FIELD_WIDTH 0xfa6030
 #define MARKUP_FIELD_TEXT_BUFFER 0xfa604c
 #define MARKUP_FIELD_CONTROL 0xfa6154
@@ -82,6 +83,7 @@ int _isctype(int c, int type);
 #define MARKUP_FIELD_LABEL 0xfa616c
 #define MARKUP_FIELD_INDEX 0xfa6170
 #define MARKUP_FIELD_CURSOR 0xfa6174
+#define MARKUP_TEXT_IDS 0x143a1c0
 #define MARKUP_FONT_NAME ((const char*) 0x5fe800)
 #define MARKUP_IMAGE_NAME ((const char*) 0x5fe8f4)
 #define MARKUP_FLAGS_OFFSET 0xc
@@ -205,6 +207,7 @@ int d2_GetResourceData(int table, int index);
 #define MARKUP_M 0x67d530
 #define MARKUP_M_END 0x67d532
 #define MARKUP_MISSING_BRACKET 0x67d540
+#define MARKUP_IMAGE_TABLE 0x6b5c60
 #define MARKUP_FIELD_WIDTH 0x102d150
 #define MARKUP_FIELD_TEXT_BUFFER 0x102d16c
 #define MARKUP_FIELD_CONTROL 0x102d274
@@ -213,6 +216,7 @@ int d2_GetResourceData(int table, int index);
 #define MARKUP_FIELD_LABEL 0x102d28c
 #define MARKUP_FIELD_INDEX 0x102d290
 #define MARKUP_FIELD_CURSOR 0x102d294
+#define MARKUP_TEXT_IDS 0x14a5320
 #define MARKUP_FONT_NAME "_FONT"
 #define MARKUP_IMAGE_NAME "_IMG"
 #define MARKUP_FLAGS_OFFSET 0x14
@@ -783,7 +787,7 @@ void d2_RenderMarkupText(int a0, int a1)
 				if (len > 0x4800) {
 					strcpy(s, (char*) len);
 				} else {
-					strcpy(s, (char*) *(int*) (len * 4 + (int) &txt_TextEntries));
+					strcpy(s, (char*) *(int*) (len * 4 + MARKUP_TEXT_IDS));
 				}
 				*(int*) (tmp * 0x160 + MARKUP_FIELD_WIDTH) =
 				    MARKUP_MEASURE(s, *(int*) (tmp * 0x160 + MARKUP_FIELD_FONT));

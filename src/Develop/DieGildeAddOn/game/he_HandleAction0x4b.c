@@ -27,7 +27,7 @@ void he_HandleAction0x4b(char* u)
 		break;
 	case -2:
 	case -1:
-		he_FreeAction((char *) u);
+		he_FreeAction(u);
 		break;
 	}
 }

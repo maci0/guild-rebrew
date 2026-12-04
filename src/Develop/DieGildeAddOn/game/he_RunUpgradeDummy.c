@@ -75,7 +75,7 @@ void he_RunUpgradeDummy(char* o)
 		if (gm_CompareGameTime(o + 0x52, (char*) ((int) &gm_GameTime)) < 0) {
 			e = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) o)->f_10);
 			if (e == 0) {
-				he_FreeAction((char *) o);
+				he_FreeAction(o);
 				return;
 			}
 			h = gm_QueryEntities(e->f_5d.s32, 1, 1, ((HE_ACTION_RECORD*) o)->f_b0);
@@ -90,7 +90,7 @@ void he_RunUpgradeDummy(char* o)
 		rec = (unsigned char*) cm_GetCommandResult(((HE_ACTION_RECORD*) o)->f_b4.s32);
 		e = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) o)->f_10);
 		if (e == 0 || rec == 0) {
-			he_FreeAction((char *) o);
+			he_FreeAction(o);
 			return;
 		}
 		if (*(unsigned short*) rec == 0x1f9) {
@@ -179,7 +179,7 @@ void he_RunUpgradeDummy(char* o)
 			m.x4 = ((OBJECT_INSTANCE*) h)->entity_id.s32;
 			cm_RequestSysMessage(4, &m);
 		}
-		he_FreeAction((char *) o);
+		he_FreeAction(o);
 		return;
 	}
 }

@@ -32,11 +32,11 @@ void he_RunAction0x27(char* u)
 			he_PostEntityMessage(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id, -1, text, 0, 0x5ff, 0);
 			cm_SendSellObjekt(e->entity_id.s32, -1, ((struct player*)gm_TownTable)[*(unsigned char*) (u + 0xb0)].id, ((HE_ACTION_RECORD*) u)->f_b4.s32, gm_ActiveTownIndex, 0);
 		}
-		he_FreeAction((char *) u);
+		he_FreeAction(u);
 		return;
 	case -2:
 	case -1:
-		he_FreeAction((char *) u);
+		he_FreeAction(u);
 		break;
 	}
 }

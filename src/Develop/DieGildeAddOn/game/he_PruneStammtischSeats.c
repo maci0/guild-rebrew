@@ -24,7 +24,7 @@ void cm_RequestJoinLeaveElection(Msg* msg);
 /* ADDRESS: GOLDDE 0x0052da50 */
 void he_PruneStammtischSeats(void)
 {
-	BUILDING_RECORD* e;
+	char* e;
 	char* w;
 	char* u;
 	int i;

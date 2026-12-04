@@ -47,5 +47,5 @@ void he_RunWorkerBonus(char* obj)
 			}
 		}
 	}
-	he_FreeAction((char *) obj);
+	he_FreeAction(obj);
 }

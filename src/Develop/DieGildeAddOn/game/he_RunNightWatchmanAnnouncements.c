@@ -107,7 +107,7 @@ void he_RunNightWatchmanAnnouncements(char* action)
 	case 2:
 		if (*(unsigned short*) &gm_GameTimeHour < 0x16 || *&g_7f4c06 < 0x1e ||
 		    *&g_7f4c06 >= 0x32) {
-			*(pos14_7f4c00*) (((char *) action) + 0x52) = gm_GameTime;
+			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 			goto sync_time;
 		}
 		if (*&gm_InWorldHud) {
@@ -115,11 +115,11 @@ void he_RunNightWatchmanAnnouncements(char* action)
 			if (*(char*) &io_OptNightWatchman != 0 && (gm_RandomMod(10) & 0xffff) > 7)
 				d3snd_QueueSound(((HE_ACTION_RECORD*) action)->f_ac.s32, 0, (char*) &str_NACHTWAECHTER_NACHTS_ENDE, -1, 0xfa);
 		}
-		he_FreeAction((char *) action);
+		he_FreeAction(action);
 		return;
 	case -2:
 	case -1:
-		he_FreeAction((char *) action);
+		he_FreeAction(action);
 		return;
 	default:
 		return;

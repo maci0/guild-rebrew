@@ -61,7 +61,7 @@ void he_RunOfficeAudit(char* action)
 		return;
 	} else {
 		if (idx >= 0 && idx < 6) {
-			cnt = amt_FindOfficeSlotsByKind(*(int*) (((char *) action) + 0xb0 + idx * 4), 6, arr);
+			cnt = amt_FindOfficeSlotsByKind(*(int*) (action + 0xb0 + idx * 4), 6, arr);
 			for (i = 0, r = (unsigned char*) arr; i < cnt; i++) {
 					office_id = *(int*) (r + 4);
 					v3 = gm_LookupEntityRecordById(office_id);

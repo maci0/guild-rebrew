@@ -24,7 +24,7 @@ void he_StartInitBetrieb(char* o)
 	k = 0;
 	r = gm_SearchTable67(((HE_ACTION_RECORD*) o)->f_b4.s32);
 	if (r == 0) {
-		he_FreeAction((char *) o);
+		he_FreeAction(o);
 		return;
 	}
 	t = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*r];
@@ -40,5 +40,5 @@ void he_StartInitBetrieb(char* o)
 		x = gm_GetRangeStatId(gm_RandomMod(12) + 1, 1);
 		((HE_ACTION_RECORD*) o)->f_ac.s32 = cm_RequestAllocSpieler(2, -1, -1, gm_RandomMod(5) + 0x16, -1, x, 0, 2);
 	}
-	*(pos14_7f4c00*) (((char *) o) + 0x52) = gm_GameTime;
+	*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 }

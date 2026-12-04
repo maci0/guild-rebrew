@@ -26,5 +26,5 @@ void he_UpdateEvent0a4(char* o)
 			he_GrantScaledGold0a4(x);
 		}
 	}
-	he_FreeAction((char *) o);
+	he_FreeAction(o);
 }

@@ -43,7 +43,6 @@ void he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int e, int f
 void gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, int chance)
 {
 	char msg[0xf8];
-	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	char buf[0x400];
 	BUILDING_RECORD* h;
 	HE_ACTION_RECORD* it;

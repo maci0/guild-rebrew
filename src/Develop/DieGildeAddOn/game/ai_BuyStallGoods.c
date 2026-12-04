@@ -39,6 +39,11 @@ void cm_SendCopyEntityData(void*);
  * The candidate list of the stall belongs to the entity table row of the
  * current shop; the first pass prefers a partner that the guild filter does
  * not already lock out, the fallback pass only accepts the first free one. */
+#if defined(REBREW_GOLD)
+#define ENTITY_TABLE_BASE 0x770b80
+#else
+#define ENTITY_TABLE_BASE 0x7f4ca0
+#endif
 
 /* ADDRESS: GOLDTL 0x00487470 */
 /* ADDRESS: GOLDDE 0x00476420 */
@@ -48,7 +53,6 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 	int cand;
 	float amountf;
 	unsigned char pkt2[0xf8];
-	HE_MESSAGE_HEADER* pkt2_record = (HE_MESSAGE_HEADER*) pkt2;
 	unsigned char pkt1[0xf8];
 	char* p;
 	BUILDING_PROTOTYPE* row;

@@ -23,7 +23,6 @@ int ai_RunUpgradeZunft(char* a1, char* a2, char* a3)
 	OBJECT_INSTANCE* resolved;
 	char* other;
 	char msg[0xf8];
-	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 
 	if (*a2 == 1 && *a3 == 0x12 && *(unsigned int*) (a3 + 8) > 0) {
 		gm_ResolveEntityById(0, (void**) (&resolved), 0, *(int*) (a2 + 4));

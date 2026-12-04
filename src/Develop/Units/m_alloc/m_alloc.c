@@ -540,7 +540,7 @@ void* m_alloc(unsigned int size, const char* tag)
 	if (tag != 0) {
 		p = strchr(tag, ':');
 		if (p != 0) {
-			taglen = (p - tag) + 1;
+			taglen = (int) (p - tag) + 1;
 			if (taglen >= 0x10) {
 				sprintf(name, "m_alloc_debug: GroupInformation too long: %s", tag);
 				ReportMessage(name);
@@ -556,7 +556,7 @@ void* m_alloc(unsigned int size, const char* tag)
 				node = node->next;
 			}
 			if (node == 0) {
-				node = malloc(0x28);
+				node = (struct ALLOC_GROUP_NODE*) malloc(0x28);
 				strcpy(node->name, buf);
 				/* The reference emits these six stores in the order
 				 * 0x14,0x10,0x1c,0x18,0x20,0x24 (0x100066bc-0x100066cb)
@@ -762,7 +762,7 @@ void m_FreeTracked(void* ptr)
 	}
 	m_AllocationBalance--;
 	count = m_TrackedCapacity;
-	pool = g_array_ptr;
+	pool = (char*) g_array_ptr;
 	for (i = 0; i < count; i++) {
 		if (*(void**) (pool + 8) == ptr) {
 			break;
@@ -1136,7 +1136,7 @@ void* m_PoolAlloc(struct M_POOL_BLOCK** head, int size, int max_items)
 	}
 	block = *head;
 	if (block == 0) {
-		block = m_alloc(asize * max_items + 0x10, "m:pool_get_free(tp_m_pool)");
+		block = (struct M_POOL_BLOCK*) m_alloc(asize * max_items + 0x10, "m:pool_get_free(tp_m_pool)");
 		*head = block;
 		block->count = 0;
 		block->max = max_items;
@@ -1147,7 +1147,7 @@ void* m_PoolAlloc(struct M_POOL_BLOCK** head, int size, int max_items)
 			block = block->next;
 		}
 		if (block == 0) {
-			block = m_alloc(asize * max_items + 0x10, "m:pool_alloc(tp_m_pool)");
+			block = (struct M_POOL_BLOCK*) m_alloc(asize * max_items + 0x10, "m:pool_alloc(tp_m_pool)");
 			block->count = 0;
 			block->max = max_items;
 			block->size = asize;
@@ -1185,10 +1185,10 @@ void* m_PoolAlloc(struct M_POOL_BLOCK** head, int size, int max_items)
 				slot += 4;
 				count++;
 				alen -= 4;
-				asize = (unsigned)alen;
+				asize = (int)(unsigned)alen;
 				block->count = count;
 				*(int*)(slot - 4) = (int) block;
-				fdest = slot;
+				fdest = (char*) slot;
 				flen = (int) alen;
 				__asm {
 					mov edi, fdest

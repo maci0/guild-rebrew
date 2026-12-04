@@ -52,7 +52,6 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 	int dlg;
 	int handles[3];
 	char pkt[0xf8];
-	HE_MESSAGE_HEADER* pkt_record = (HE_MESSAGE_HEADER*) pkt;
 	char buf[0x100];
 	int i;
 	int j;

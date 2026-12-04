@@ -36,7 +36,7 @@ int gm_HandleMsg1bDropFavor(void* request)
 	if (gm_FindEntityCandidatesInRange(entity, 1, &mask, 0.0f, 100.0f, &index) == 0) {
 		return 0x400;
 	}
-	target = (gm_EntitySlotTable + 540 * index);
+	target = (void*) (gm_EntitySlotTable + 540 * index);
 	if (target == 0) {
 		return 0x400;
 	}

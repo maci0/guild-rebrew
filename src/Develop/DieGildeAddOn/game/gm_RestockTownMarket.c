@@ -12,13 +12,13 @@ void gm_RestockTownMarket(int idx)
 	char* rec;
 	char* p;
 	int i;
-	OBJECT_INSTANCE* h;
+	int h;
 
 	rec = (char*) &gm_MarketStockTable + idx * 0x2a90;
 	i = 0x55;
 	do {
 		p = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(unsigned short*) rec]);
-		h = gm_FindCityItemHolder(*(unsigned short*) rec);
+		h = (int) gm_FindCityItemHolder(*(unsigned short*) rec);
 		if (h != 0) {
 			if (*(unsigned char*) p == 0x17 || *(unsigned char*) p == 0x25) {
 				cm_SendSellObjekt(((OBJECT_INSTANCE*) h)->entity_id.s32, -1, *(unsigned short*) rec,

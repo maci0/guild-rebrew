@@ -40,7 +40,6 @@ extern char s_6a9a28[]; /* "%s$N" */
 extern char s_6a9a30[]; /* "%i %s$N" */
 extern char s_6a9a38[]; /* "ToolTip\\ToolTip_Objekte_Handelsgut" */
 extern char s_6a9a5c[]; /* "ToolTip\\ToolTip_Objekte_Waffen" */
-extern char gm_EntitySlotTable[];
 
 int* gm_LookupWeaponSpec(int);
 void d2_PositionControl(int, int, int);

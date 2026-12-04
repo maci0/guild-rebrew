@@ -63,7 +63,7 @@ void he_RunInitBetrieb(char* u)
 	case -2:
 	case -1:
 kill:
-		he_FreeAction((char *) u);
+		he_FreeAction(u);
 		break;
 	}
 }

@@ -55,7 +55,7 @@ void he_RunHireWorkerJob(char* ctx)
 		((HE_ACTION_RECORD*) ctx)->f_70 = state + 1;
 		return;
 	case 1:
-		if (gm_CompareGameTime(((char *) ctx) + 0x52, &gm_GameTime) >= 0) {
+		if (gm_CompareGameTime(ctx + 0x52, &gm_GameTime) >= 0) {
 			return;
 		}
 		rec = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ctx)->f_10);
@@ -128,7 +128,7 @@ void he_RunHireWorkerJob(char* ctx)
 		}
 		obj = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) ctx)->f_e8);
 		for (i = 0; i < 0xc; i++) {
-			if (obj == 0 || *(int*) (((char *) ctx) + 0xb0 + i * 4) <= 0) {
+			if (obj == 0 || *(int*) (ctx + 0xb0 + i * 4) <= 0) {
 				continue;
 			}
 			ver = gm_GetHireWage((unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)
@@ -158,7 +158,7 @@ void he_RunHireWorkerJob(char* ctx)
 			break;
 		}
 		for (i = 0; i < 0xc; i++) {
-			if (*(int*) (((char *) ctx) + 0xb0 + i * 4) > 0) {
+			if (*(int*) (ctx + 0xb0 + i * 4) > 0) {
 				break;
 			}
 		}
@@ -166,7 +166,7 @@ void he_RunHireWorkerJob(char* ctx)
 			he_FreeAction(ctx);
 			return;
 		}
-		*(pos14_7f4c00*) (((char *) ctx) + 0x52) = gm_GameTime;
+		*(pos14_7f4c00*) (ctx + 0x52) = gm_GameTime;
 
 
 		gm_AddTime(ctx + 0x52, 0, (gm_RandomMod(10) & 0xffff) + 0x1e, 0);

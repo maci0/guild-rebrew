@@ -11,7 +11,6 @@ void cm_SendCopyEntityData(void*);
 int gm_ParsePlagueCommand(int a1, int a2, char* s)
 {
 	char buf[0xf8];
-	HE_MESSAGE_HEADER* buf_record = (HE_MESSAGE_HEADER*) buf;
 	int v;
 	int w;
 

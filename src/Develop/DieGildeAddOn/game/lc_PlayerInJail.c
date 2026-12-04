@@ -17,8 +17,8 @@ void d2_EnterBuildingObjekt(char*, int, char*);
 /* ADDRESS: GOLDDE 0x0057fc10 */
 void lc_PlayerInJail(void)
 {
-	HE_ACTION_RECORD* p;
-	BUILDING_RECORD* e;
+	char* p;
+	char* e;
 	char* d;
 
 	for (p = he_StartHandlungSearch(1, 0, 0x3d); p != 0; p = he_fn_Handlung()) {

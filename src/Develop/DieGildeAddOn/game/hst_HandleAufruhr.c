@@ -25,7 +25,7 @@ int hst_HandleAufruhr(void)
 	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 	msg[0x36] = 1;
-	((HE_MESSAGE_7D*) msg)->f_58 = 0;
+	*(int*) (msg + 0x58) = 0;
 	*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
 	((HE_MESSAGE_HEADER*) msg)->f_2c.s16 = 8;
 	*(int*) (msg + 0x2e) = 0;

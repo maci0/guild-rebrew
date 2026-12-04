@@ -1,5 +1,4 @@
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/DieGildeAddOn/game/building_record.h"
 extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -35,14 +34,14 @@ void d3_DestroyEntityWimpelNodes(char* e)
 	int saved;
 	int i;
 
-	o = e->f_61.p;
+	o = *(char**) (e + 0x61);
 	if (o != 0) {
 		memset(&l, 0, sizeof(l));
 		if ((o[OBJ_SND_FLAG_OFF] & 1) == 0) {
 			saved = *(int*) (o + OBJ_SND_STATE_OFF);
 			*(int*) (o + OBJ_SND_STATE_OFF) = 0;
-			d3_VisitSceneObjects(d3_ActiveScene, e->f_61.p, 0x40, (void*) d3_CollectWimpelNodes, &l);
-			*(int*) (e->f_61.p + OBJ_SND_STATE_OFF) = saved;
+			d3_VisitSceneObjects(d3_ActiveScene, *(char**) (e + 0x61), 0x40, (void*) d3_CollectWimpelNodes, &l);
+			*(int*) (*(char**) (e + 0x61) + OBJ_SND_STATE_OFF) = saved;
 		} else {
 			d3_VisitSceneObjects(d3_ActiveScene, o, 0x40, (void*) d3_CollectWimpelNodes, &l);
 		}

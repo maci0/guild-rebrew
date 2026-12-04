@@ -22,7 +22,7 @@ int d3_StepAnimFrame(T4321a0, int, int, int, int);
 /* ADDRESS: GOLDDE 0x00442900 */
 char* d3_LoadObjectAnim(char* path, char* object, char loop)
 {
-	D3_OBJECT_ANIMATION* r;
+	char* r;
 	void* h;
 	char* p;
 	int hdr;
@@ -38,9 +38,9 @@ char* d3_LoadObjectAnim(char* path, char* object, char loop)
 		h = vfs_Tfopen(p, (char*) &str_rb, *(void**) &vfs_RootDir);
 		fcn_004011f0(h, &hdr);
 		if (hdr == 0x3a610001) {
-			r = (D3_OBJECT_ANIMATION*) m_alloc(0x44, "d3_io:ObjAnim");
+			r = m_alloc(0x44, "d3_io:ObjAnim");
 			fcn_004011f0(h, r);
-			fcn_004011f0(h, ((char *) r) + 0x2c);
+			fcn_004011f0(h, r + 0x2c);
 			((unsigned char*) r)[0x2d] &= 0xdf;
 			((unsigned char*) r)[0x34] =
 				((((unsigned char*) r)[0x34] ^ ((unsigned char) loop << 1)) & 2)
@@ -77,7 +77,7 @@ char* d3_LoadObjectAnim(char* path, char* object, char loop)
 		}
 		CloseVfsStream(h);
 	}
-	*(char**) (object + 0x1d0) = (char *) r;
+	*(char**) (object + 0x1d0) = r;
 	*(int*) (object + 0x40) = *(int*) &gm_GameTicks;
-	return (char *) r;
+	return r;
 }

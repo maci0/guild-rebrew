@@ -96,7 +96,6 @@ int aip_ExecDrohen(char* actor, int a2, char* x)
 int aip_ExecAnschwaerzen(char* actor, int a2, char* x)
 {
 	char msg[0xf8];
-	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 
 	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (x + 8);
 	*(int*) (msg + 0x5c) = *(int*) (actor + 4);

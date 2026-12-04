@@ -226,7 +226,7 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 	FRAME f;
 	char* book;
 	char* rec = a1;
-	ENTITY_SLOT* r;
+	char* r;
 	char* p;
 	char* tbl;
 	char* e;

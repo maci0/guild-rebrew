@@ -184,7 +184,7 @@ int plt_SetPlantMap(int zone_table, unsigned int x, unsigned int y, int zone_typ
 	int i;
 	unsigned char marker;
 
-	map = plt_FindPlantInfo(zone_type);
+	map = (char*) plt_FindPlantInfo(zone_type);
 	if (zone_table == 0) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\auxillary\\plant.c", 0x83, "plt_SetPlantMap(): Map is not alloced or PlantInfo not found...", 1);
 		return 0;
@@ -228,23 +228,23 @@ store_new:
 	g_dynamic_count++;
 apply:
 	rec = (char*) zone_table + i * 24;
-	*(short*) (rec + 0xa) = zone_type;
+	*(short*) (rec + 0xa) = (short) zone_type;
 	if (extra != 0) {
 		goto set_xy;
 	}
 	*(int*) (rec + 0x10) = -1;
 	if (zone_type != 0) {
-		rec[0xd] = 1;
+		*(char*) (rec + 0xd) = 1;
 	} else {
-		rec[0xd] = 0xff;
+		*(char*) (rec + 0xd) = 0xff;
 	}
 set_xy:
-	rec[8] = x;
-	rec[9] = y;
+	*(char*) (rec + 8) = (char) x;
+	*(char*) (rec + 9) = (char) y;
 	if (map != 0) {
-		rec[0xc] = map[0x42];
+		*(char*) (rec + 0xc) = *(char*) (map + 0x42);
 	} else {
-		rec[0xc] = 0;
+		*(char*) (rec + 0xc) = 0;
 	}
 	return (int) rec;
 }

@@ -230,7 +230,7 @@ label_5be43c:
                   v14 = v1;
                 }
                 v42 = 0x12;
-                v47 = (gm_GameTimeSliceDword);
+                v47 = (*(int *)ADDR_7F4C08);
                 v14 = (unsigned int *)(frame + 0x134);
                 v49 = 1;
                 v51 = 0;
@@ -250,7 +250,7 @@ label_5be43c:
         else {
           v10 = gm_CheckEntityStock((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca0,8000,gm_ActiveTownIndex);
           if (v10) {
-            v11 = cm_RequestMoveCredits(0xffffffff,*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + gm_EntityIdField),gm_ActiveTownIndex,8000);
+            v11 = cm_RequestMoveCredits(0xffffffff,*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca4),gm_ActiveTownIndex,8000);
             v12 = cm_GetCommandStatus(v11);
             while (!v12) {
               cm_StepCommandQueue();
@@ -296,7 +296,7 @@ label_5be970:
           io_FormatTextBuffer(v26,0x113,0x3200);
           v13 = d2_ShowModalMessageBox(v26,0x101);
           if (v13) {
-            v11 = cm_RequestMoveCredits(0xffffffff,*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + gm_EntityIdField),gm_ActiveTownIndex,0x3200);
+            v11 = cm_RequestMoveCredits(0xffffffff,*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca4),gm_ActiveTownIndex,0x3200);
             v12 = cm_GetCommandStatus(v11);
             while (!v12) {
               cm_StepCommandQueue();
@@ -344,8 +344,8 @@ label_5be970:
       if (((int)v8 <= (int)(unsigned int)v4->f_1c.u8[0]) && ((int)v15 <= (int)(unsigned int)v4->f_1c.u8[1])) {
 label_5bea02:
         if (v29 != -1) {
-          *(unsigned int *)(v29 * 0x2f4 + 0x60 + (*(int *) &d2_Controls)) = 1;
-          *(unsigned int *)(v29 * 0x2f4 + 0x4c + (*(int *) &d2_Controls)) = 1;
+          *(unsigned int *)(v29 * 0x2f4 + 0x60 + (*(int *)ADDR_1015EA0)) = 1;
+          *(unsigned int *)(v29 * 0x2f4 + 0x4c + (*(int *)ADDR_1015EA0)) = 1;
         }
       }
     }
@@ -358,16 +358,16 @@ label_5bea02:
     }
     if ((3 <= v4->f_e) || (v7)) {
       if (v28 != -1) {
-        *(unsigned int *)(v28 * 0x2f4 + 0x60 + (*(int *) &d2_Controls)) = 1;
-        *(unsigned int *)(v28 * 0x2f4 + 0x4c + (*(int *) &d2_Controls)) = 1;
+        *(unsigned int *)(v28 * 0x2f4 + 0x60 + (*(int *)ADDR_1015EA0)) = 1;
+        *(unsigned int *)(v28 * 0x2f4 + 0x4c + (*(int *)ADDR_1015EA0)) = 1;
         if (!v7) goto label_5bea6c;
         v11 = (*(int *)LAGER_ADDR(0x14a5714, 0x144a674));
         d2_SetControlText(v28,v11); // crossjump-dupe
       }
     }
     else if (v28 != -1) {
-      *(unsigned int *)(v28 * 0x2f4 + 0x60 + (*(int *) &d2_Controls)) = 0;
-      *(unsigned int *)(v28 * 0x2f4 + 0x4c + (*(int *) &d2_Controls)) = 0;
+      *(unsigned int *)(v28 * 0x2f4 + 0x60 + (*(int *)ADDR_1015EA0)) = 0;
+      *(unsigned int *)(v28 * 0x2f4 + 0x4c + (*(int *)ADDR_1015EA0)) = 0;
 label_5bea6c:
       v11 = (*(int *)LAGER_ADDR(0x14a5710, 0x144a670));
       d2_SetControlText(v28,v11);

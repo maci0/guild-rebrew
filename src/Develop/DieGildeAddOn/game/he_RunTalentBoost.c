@@ -30,7 +30,6 @@ void he_RunTalentBoost(char* actionRecord)
 {
 	char buf[0x800];
 	char packet[0xf8];
-	HE_MESSAGE_HEADER* packet_record = (HE_MESSAGE_HEADER*) packet;
 	char msg[0x20];
 	ENTITY_SLOT* row;
 	int index;

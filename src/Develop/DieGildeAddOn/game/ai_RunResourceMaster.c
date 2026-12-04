@@ -192,7 +192,6 @@ void ai_RunResourceMaster(Master47de* master)
 			}
 			{
 				char m[0xf8];
-	HE_MESSAGE_HEADER* m_record = (HE_MESSAGE_HEADER*) m;
 				memset(m, 0, sizeof(m));
 				h = (BUILDING_RECORD*) meister->home_building.p;
 				m[4] = 9;

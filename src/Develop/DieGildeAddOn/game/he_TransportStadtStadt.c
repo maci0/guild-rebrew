@@ -78,9 +78,9 @@ void he_TransportStadtStadt(char *transportEvent)
 			v6 = gm_FindRecordById(((HE_ACTION_RECORD*) transportEvent)->f_ac.s32);
 		if (v6) {
 			v19 = *(int *)(v6 + 0x3b);
-			he_ApplyTransportSpeedModifiers((char *) transportEvent, v6);
+			he_ApplyTransportSpeedModifiers(transportEvent, v6);
 			v7 = (int)d3sm_GetObjectSuperMap((char *)v19);
-			transportEvent->f_d0.c[0] = 1;
+			transportEvent[0xd0] = 1;
 			d3sm_3D2SuperMap((char *)v7, l_pos, &l_a, &l_b, &l_c);
 			((HE_ACTION_RECORD*) transportEvent)->f_d8 = *(int *)&l_pos[0];
 			((HE_ACTION_RECORD*) transportEvent)->f_dc.s32 = *(int *)&l_pos[1];
@@ -118,7 +118,7 @@ void he_TransportStadtStadt(char *transportEvent)
 		v4 = gm_QueryEntities(0, 2, 7, 1, ((HE_ACTION_RECORD*) transportEvent)->f_ac.s32);
 	if (v4) {
 		v6 = *(char **)(v4 + 0x3b);
-		he_ApplyTransportSpeedModifiers((char *) transportEvent, v4);
+		he_ApplyTransportSpeedModifiers(transportEvent, v4);
 		v8 = *(char **)(v6 + 0x128);
 		if (v8 && v8[9] == '-') {
 			((HE_ACTION_RECORD*) transportEvent)->f_d8 = *(int *)(v8 + 0x134);
@@ -128,7 +128,7 @@ void he_TransportStadtStadt(char *transportEvent)
 		if (*(int *)(v6 + 0x128))
 			return;
 		v8 = *(char **)(v6 + 0x34);
-		if (!CompareVector3WithinTolerance((float *)(v8 + 0x4c), (float *)(((char *) transportEvent) + 0xd8),
+		if (!CompareVector3WithinTolerance((float *)(v8 + 0x4c), (float *)(transportEvent + 0xd8),
 				  300.0f) &&
 		    ((HE_ACTION_RECORD*) transportEvent)->f_d4 <= 6)
 			return;
@@ -152,7 +152,7 @@ void he_TransportStadtStadt(char *transportEvent)
 			 ((v1 = *(unsigned short *)*(int *)TRANSPORT_ADDR_7746CC,
 			   (v1 < 0x92 || v1 > 0x97) && v1 != 0x2db))))))) &&
 		    !(*(unsigned char *)(v4 + 0x20) & 1) &&
-		    !transportEvent->f_f2) {
+		    !transportEvent[0xf2]) {
 			v8 = gm_FindBuildingPrimarySlot((unsigned char *)v5);
 			if (v8)
 				he_MessageBoxQuickjump(*(int *)(gm_EntityIdField +
@@ -169,7 +169,7 @@ void he_TransportStadtStadt(char *transportEvent)
 		((HE_ACTION_RECORD*) transportEvent)->f_84 = cm_SendSetHE(3, transportEvent);
 		if (!*(int *)(v6 + 0x128) && ((HE_ACTION_RECORD*) transportEvent)->f_d4 > 6 &&
 		    !CompareVector3WithinTolerance((float *)(*(int *)(v6 + 0x34) + 0x4c),
-				  (float *)(((char *) transportEvent) + 0xd8), 100.0f))
+				  (float *)(transportEvent + 0xd8), 100.0f))
 			sprintf(l_msg, str_he_TransportStadtStadt_character_action_not_atta,
 				*(int *)(TRANSPORT_ADDR_14A6558 + v5->type.u8 * 0x38));
 	} else {

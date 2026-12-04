@@ -96,12 +96,12 @@ unsigned short* gm_ff_Objekt(int, int, int, ...);
 /* ADDRESS: SERVERDE 0x1000b030 */
 void ahm_ResetEntityState(void* a)
 {
-	if (a->entity_state.u8 == 1 ||
-	    a->entity_state.u8 == 2) {
-		if (a->age.u8 != 0) {
+	if (*(unsigned char*) ((char*) a + 2) == 1 ||
+	    *(unsigned char*) ((char*) a + 2) == 2) {
+		if (*(unsigned char*) ((char*) a + 0x164) != 0) {
 			memset((char*) a + 0x1b4, 0, 0x10);
-			a->f_1c0 = -1;
-			a->f_1b4.s32 |= 1;
+			*(int*) ((char*) a + 0x1c0) = -1;
+			*(int*) ((char*) a + 0x1b4) |= 1;
 		}
 	}
 }
@@ -206,7 +206,7 @@ int ahm_GetBrewTime(char* entity, char* recipe)
 
 int ahm_GetBrewTimeTenth(char* entity, char* recipe)
 {
-	return (ahm_GetBrewTime(entity, recipe) * 0.1f);
+	return (int) (ahm_GetBrewTime(entity, recipe) * 0.1f);
 }
 
 float ahm_GetBrewYield(char* entity, int* recipe_key, int* cap)
@@ -227,7 +227,7 @@ float ahm_GetBrewYield(char* entity, int* recipe_key, int* cap)
 	if (*cap <= 0) {
 		return g_const_0_0;
 	}
-	n = (ahm_GetBrewTime(entity, (char*) recipe_key) * (1.0f - quality * 0.5f) * (1.0f - slot[1]));
+	n = (int) (ahm_GetBrewTime(entity, (char*) recipe_key) * (1.0f - quality * 0.5f) * (1.0f - slot[1]));
 	if (n <= 0) {
 		return g_const_0_0;
 	}
@@ -248,7 +248,7 @@ float ahm_GetQualityShare(char* entity, int which, int* cap)
 		return g_const_0_0;
 	}
 	d = 1.0f - q;
-	n = (14400.0f * d);
+	n = (int) (14400.0f * d);
 	m = *cap < n ? *cap : n;
 	*cap = m;
 	return d * ((float) m / n);
@@ -300,13 +300,13 @@ void ch_AssignHeadIcon(unsigned short*);
 /* ADDRESS: GOLDDE 0x004da6d0 */
 unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 {
-	BUILDING_RECORD* dynamic;
+	void* dynamic;
 	int building_type;
-	ENTITY_SLOT* slot;
+	char* slot;
 	int slot_index;
 	int rand_value;
 	int* query_result;
-	OBJECT_INSTANCE* found_record;
+	int found_record;
 	short item_type;
 	int building_id;
 	int alch_data_ptr;
@@ -317,7 +317,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	unsigned short kind;
 
 	building_id = *(int*) (cmd_payload + 8);
-	gm_ResolveEntityById((void**) &dynamic, 0, 0, building_id);
+	gm_ResolveEntityById(&dynamic, 0, 0, building_id);
 	if (dynamic == 0) {
 #if defined(REBREW_SERVER)
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", 0x449, "ahm_ExAllocAlchemist: cant find target geb...", 1);
@@ -326,7 +326,7 @@ unsigned int ahm_ExAllocAlchemist(int cmd_payload)
 	}
 
 	building_type = (unsigned char) *(char*) dynamic;
-	if (*((AHM_BUILDING_PROTOTYPES + building_type + building_type * 0x24c)) != 0x1e) {
+	if (*((char*) (AHM_BUILDING_PROTOTYPES + building_type + building_type * 0x24c)) != 0x1e) {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\alchemistry_logic.c", 0x451, "ahm_ExAllocAlchemist: wrong type of target geb...", 1);
 		goto ret_false;
@@ -357,7 +357,7 @@ ret_false:
 		g_citizen_count = g_citizen_count - 1;
 	}
 
-	memset((g_slot_table + slot_index * 0x21c), 0, 0x21c);
+	memset((void*) (g_slot_table + slot_index * 0x21c), 0, 0x21c);
 	/* The 0xffff and +4 stores go through the symbol.  Through `slot`, c2
 	 * drops the 0xffff store as overwritten by the slot-index store below
 	 * (the named g_citizen_count read between them cannot alias it).  The
@@ -366,7 +366,7 @@ ret_false:
 	 * 0x1000bee6.  The +0x5c fill is a loop, not memset: the destination
 	 * stays its own register, `lea edx,[edx+..]; mov edi,edx` as at
 	 * 0x1000bef4 (shapes 197). */
-	slot = (ENTITY_SLOT*) (g_slot_table + slot_index * 0x21c);
+	slot = (char*) (g_slot_table + slot_index * 0x21c);
 	minus_one = -1;
 	*(unsigned short*) (g_slot_table + slot_index * 0x21c) = 0xffff;
 	*(int*) (g_slot_table + slot_index * 0x21c + 4) = minus_one;
@@ -383,22 +383,22 @@ ret_false:
 		int live = g_citizen_count + 1;
 		int seq;
 		one = 1;
-		*(unsigned short*) slot = slot_index;
+		*(unsigned short*) slot = (unsigned short) slot_index;
 		g_citizen_count = live;
-		slot->current_building.s32 = (int) dynamic;
-		slot->home_building.s32 = (int) dynamic;
+		*(int*) (slot + 0x170) = (int) dynamic;
+		*(int*) (slot + 0x16c) = (int) dynamic;
 		seq = gm_NextObjectId;
-		slot[2] = 0;
+		*(char*) (slot + 2) = 0;
 		*(int*) (slot + 4) = seq;
 		gm_NextObjectId = seq + 1;
 	}
 
 	*(int*) (slot + 0x1f0) = 0;
 	*(int*) (slot + 0x210) = -1;
-	slot[0x215] = 0;
-	slot[0x216] = 0;
-	slot[0x217] = 0;
-	slot[0x218] = one;
+	*(char*) (slot + 0x215) = 0;
+	*(char*) (slot + 0x216) = 0;
+	*(char*) (slot + 0x217) = 0;
+	*(char*) (slot + 0x218) = (char) one;
 	*(int*) (slot + 0x1e4) = 0x3f800000;
 	/* The +8 store goes before the cmd_payload read: that read may alias the
 	 * slot stores, so it stays after them (`movzx cx` at 0x1000bf6e).  The
@@ -409,25 +409,25 @@ ret_false:
 	 * load then issues right after the object-id writeback, as at 0x1000bf38.
 	 * Forwarded, the pointer load is a scratch pick: the 1 takes `cl` and
 	 * every later scratch register rotates by one. */
-	slot[8] = 0x64;
+	*(char*) (slot + 8) = 0x64;
 	kind = *(unsigned char*) (cmd_payload + 0x10);
 	*(unsigned short*) (slot + 0xa) = 0;
 	*(unsigned short*) (slot + 0xa) = kind;
-	slot[0x164] = 0x52;
-	slot[0x166] = 0;
-	slot[0x165] = 0;
-	slot[0x1f4] = 0;
+	*(char*) (slot + 0x164) = 0x52;
+	*(char*) (slot + 0x166) = 0;
+	*(char*) (slot + 0x165) = 0;
+	*(char*) (slot + 0x1f4) = 0;
 	*(int*) (slot + 0x190) = 4;
 	*(int*) (slot + 0x194) = 0;
-	slot[0xd] = one;
+	*(char*) (slot + 0xd) = (char) one;
 	*(int*) (slot + 0x18c) = -1;
 	*(int*) (slot + 0x20c) = -1;
 	*(unsigned short*) (slot + 0x50) = 0x7fff;
 
 	/* A `for` gives the reference's bottom-tested loop at 0x1000bfb5. */
 	for (i = 0; i < 5; i++)
-		*(slot + 0x80 + i) = (gm_RandomMod(0x40) + 0x54);
-	slot[9] = 0;
+		*(char*) (slot + 0x80 + i) = (char) (gm_RandomMod(0x40) + 0x54);
+	*(char*) (slot + 9) = 0;
 
 	/* The two name strings are only in the client references: the server body
 	 * jumps straight from the +9 store to the +0x1c store, and its reference
@@ -444,7 +444,7 @@ ret_false:
 #else
 		src = *(char**) (0x14b5908 + *(int*) (cmd_payload + 0x18) * 4);
 #endif
-		dst = ((char *) slot) + 0x30;
+		dst = slot + 0x30;
 		while ((*dst++ = *src++) != 0) {
 		}
 #if defined(REBREW_GOLDDE)
@@ -452,13 +452,13 @@ ret_false:
 #else
 		src = *(char**) (0x14b596c + *(int*) (cmd_payload + 0x1c) * 4);
 #endif
-		dst = ((char *) slot) + 0x40;
+		dst = slot + 0x40;
 		while ((*dst++ = *src++) != 0) {
 		}
 	}
 #endif
 
-	slot->scale.s32 = 0x447a0000;
+	*(int*) (slot + 0x1c) = 0x447a0000;
 	{
 		/* The multiply is in the initializer and the slot+0x20 store follows
 		 * it, matching the reference's `fmul [0x100256c8]` at 0x1000bfdf
@@ -466,14 +466,14 @@ ret_false:
 		 * multiply in the store expression below lets msvc6 schedule the
 		 * constant store first. */
 		float fv = gm_RandomQuadratic() * 7.0f;
-		slot->rotation.s32 = 0x41400000;
-		slot->pos_y =
+		*(int*) (slot + 0x20) = 0x41400000;
+		*(float*) (slot + 0x14) =
 			(fv + 30.0f) - 2.0f;
 	}
 
 	{
 		float f_tmp = *(float*) (slot + 0x1c);
-		rand_value = (0.2f * f_tmp);
+		rand_value = (int) (0.2f * f_tmp);
 	}
 	rand_value = (unsigned short) gm_RandomMod(rand_value);
 
@@ -488,12 +488,12 @@ ret_false:
 	 * `fsubr st,st(1)` plus a trailing `fstp st(0)`, and the `(double)`
 	 * factor gives the reference's `fsubp`. */
 	{
-		float v = rand_value;
+		float v = (float) rand_value;
 		float* fp = (float*) (slot + 0x1c);
 		v += *fp * 0.33f;
-		slot->pos_z.f32 = slot->scale.f32;
+		*(float*) (slot + 0x18) = *(float*) (slot + 0x1c);
 		v -= (double) (*fp * 0.1f);
-		slot->pos_x = v;
+		*(float*) (slot + 0x10) = v;
 	}
 
 	/* A counted loop over the 0x300 matrix rows, as the reference has it:
@@ -502,29 +502,29 @@ ret_false:
 	 * registers.  A hand-written 0x300-stride pointer counter swapped the edi
 	 * and ebp roles. */
 	for (rand_value = 0; rand_value < 0x300; rand_value++) {
-		*(g_relationship_matrix_primary + rand_value * 0x300 + *(unsigned short*) slot) =
-		    (gm_RandomMod(0x40) - 0x20);
-		*(g_relationship_matrix_secondary + rand_value * 0x300 + *(unsigned short*) slot) = 0;
-		*(g_relationship_matrix_primary + *(unsigned short*) slot * 0x300 + rand_value) =
-		    (gm_RandomMod(0x40) - 0x20);
-		*(g_relationship_matrix_secondary + *(unsigned short*) slot * 0x300 + rand_value) = 0;
+		*(char*) (g_relationship_matrix_primary + rand_value * 0x300 + *(unsigned short*) slot) =
+		    (char) (gm_RandomMod(0x40) - 0x20);
+		*(char*) (g_relationship_matrix_secondary + rand_value * 0x300 + *(unsigned short*) slot) = 0;
+		*(char*) (g_relationship_matrix_primary + *(unsigned short*) slot * 0x300 + rand_value) =
+		    (char) (gm_RandomMod(0x40) - 0x20);
+		*(char*) (g_relationship_matrix_secondary + *(unsigned short*) slot * 0x300 + rand_value) = 0;
 	}
 
 #if !defined(REBREW_SERVER)
 	/* The client re-registers the slot with the building it belongs to and then
 	 * releases the query record; the server reference has neither the query nor
 	 * the two calls, and its body is 80 bytes shorter. */
-	query_result = (int*) gm_ff_Objekt(dynamic->f_5d.s32, 1, 0, 0x24b);
-	init_SpawnBuildingCharacter(slot->entity_id.s32, dynamic->entity_id.s32,
+	query_result = (int*) gm_ff_Objekt(*(int*) ((char*) dynamic + 0x5d), 1, 0, 0x24b);
+	init_SpawnBuildingCharacter(*(int*) (slot + 4), *(int*) ((char*) dynamic + 1),
 	             query_result != 0 ? *(int*) ((char*) query_result + 2) : -1, 0, 0);
 	ch_AssignHeadIcon((unsigned short*) slot);
 #endif
 
-	if (dynamic->f_65.s32 == 0) {
-		dynamic->f_65.s32 = (int) m_alloc(0x3c, "ahm_AllocAhmInfo");
+	if (*(int*) ((char*) dynamic + 0x65) == 0) {
+		*(int*) ((char*) dynamic + 0x65) = (int) m_alloc(0x3c, "ahm_AllocAhmInfo");
 	}
 
-	alch_data_ptr = dynamic->f_65.s32;
+	alch_data_ptr = *(int*) ((char*) dynamic + 0x65);
 	memset((void*) alch_data_ptr, 0, 0x3c);
 
 	/* The slot-id store goes ahead of the alch_props byte read, matching the
@@ -532,55 +532,55 @@ ret_false:
 	 * Reversing the two puts the whole alch-data block one slot out of phase.
 	 * The reload of dynamic+0x65 between the store and the float is what the
 	 * reference does; dropping it costs 233 bytes. */
-	alch_data_ptr = dynamic->f_65.s32;
-	*(int*) alch_data_ptr = slot->entity_id.s32;
+	alch_data_ptr = *(int*) ((char*) dynamic + 0x65);
+	*(int*) alch_data_ptr = *(int*) (slot + 4);
 	alch_props = (unsigned char) *(char*) (cmd_payload + 0xf);
-	alch_data_ptr = dynamic->f_65.s32;
+	alch_data_ptr = *(int*) ((char*) dynamic + 0x65);
 	*(float*) (alch_data_ptr + 4) =
 		((float) alch_props * 0.003968254197388887f + 1.0f) * 0.5f;
 
-	alch_data_ptr = dynamic->f_65.s32;
+	alch_data_ptr = *(int*) ((char*) dynamic + 0x65);
 	*(char*) (alch_data_ptr + 8) = *(char*) (cmd_payload + 0xc);
-	alch_data_ptr = dynamic->f_65.s32;
+	alch_data_ptr = *(int*) ((char*) dynamic + 0x65);
 	*(char*) (alch_data_ptr + 9) = *(char*) (cmd_payload + 0xd);
-	alch_data_ptr = dynamic->f_65.s32;
+	alch_data_ptr = *(int*) ((char*) dynamic + 0x65);
 	*(char*) (alch_data_ptr + 0xa) = *(char*) (cmd_payload + 0xe);
-	alch_data_ptr = dynamic->f_65.s32;
+	alch_data_ptr = *(int*) ((char*) dynamic + 0x65);
 	*(char*) (alch_data_ptr + 0xb) = *(char*) (cmd_payload + 0xf);
-	alch_data_ptr = dynamic->f_65.s32;
+	alch_data_ptr = *(int*) ((char*) dynamic + 0x65);
 	*(int*) (alch_data_ptr + 0xc) = *(int*) (cmd_payload + 0x14);
 
 	query_result = (int*) gm_ff_Objekt(
-		dynamic->f_5d.s32,
+		*(int*) ((char*) dynamic + 0x5d),
 		2,
 		6,
 		0,
 		0xff
 	);
-	found_record = query_result;
+	found_record = (int) query_result;
 
 	if (found_record != 0) {
 		while (*(int*) (found_record + 0x14) != 0) {
 			item_type = *(short*) *(int*) (found_record + 0x14);
-			gm_RemoveObjectByType((int*) (found_record + 0x14), (unsigned short) item_type);
+			gm_RemoveObjectByType((int*) (found_record + 0x14), (int) (unsigned short) item_type);
 		}
 	}
 
-	alch_data_ptr = dynamic->f_65.s32;
+	alch_data_ptr = *(int*) ((char*) dynamic + 0x65);
 	*(int*) (alch_data_ptr + 0x10) = *(int*) (cmd_payload + 0x20);
 
 	if (found_record != 0) {
 		gm_AddObjekt(
-			found_record->entity_id.s32,
+			*(int*) (found_record + 2),
 			*(int*) (cmd_payload + 0x14),
 			2
 		);
 	}
 
-	gm_ObjectsAvailble(g_current_season);
+	gm_ObjectsAvailble((int) (unsigned char) g_current_season);
 	*(int*) (slot + 0x1cc) = *(int*) (slot + 0x1cc) | 4;
 
-	return slot->entity_index.u16;
+	return *(unsigned short*) slot;
 }
 
 
@@ -592,19 +592,19 @@ int ahm_ApplyColorComponent(char* color_cmd, char* target)
 	switch (*(int*) (color_cmd + 8)) {
 	case 0:
 		val = *(float*) (color_cmd + 0x10);
-		*(unsigned char*) (target + 8) = (int) (val * g_color_scale);
+		*(unsigned char*) (target + 8) = (unsigned char) (int) (val * g_color_scale);
 		return 1;
 	case 1:
 		val = *(float*) (color_cmd + 0x10);
-		*(unsigned char*) (target + 9) = (int) (val * g_color_scale);
+		*(unsigned char*) (target + 9) = (unsigned char) (int) (val * g_color_scale);
 		return 1;
 	case 2:
 		val = *(float*) (color_cmd + 0x10);
-		*(unsigned char*) (target + 0xa) = (int) (val * g_color_scale);
+		*(unsigned char*) (target + 0xa) = (unsigned char) (int) (val * g_color_scale);
 		return 1;
 	case 3:
 		val = *(float*) (color_cmd + 0x10);
-		*(unsigned char*) (target + 0xb) = (int) (val * g_color_scale);
+		*(unsigned char*) (target + 0xb) = (unsigned char) (int) (val * g_color_scale);
 		return 1;
 	default:
 		return 0;
@@ -621,16 +621,16 @@ int ahm_ApplyColorComponent(char* color_cmd, char* target)
 int ahm_AllocateEntitySlot(int obj, int tgt, int src)
 {
 	int i;
-	OBJECT_INSTANCE* query;
+	unsigned short* query;
 
 	for (i = 0; i < 6; i++) {
 		if (*(int*) (tgt + 0xc + i * 8) == 0) {
-			query = (OBJECT_INSTANCE*) gm_ff_Objekt(src->f_5d.s32, 2, 6, 0, 0xff);
+			query = gm_ff_Objekt(*(int*) (src + 0x5d), 2, 6, 0, 0xff);
 			*(int*) (obj + 0x14) = gm_NextObjectId;
 			*(int*) (tgt + 0xc + i * 8) = *(int*) (obj + 8);
 			*(int*) (tgt + 0x10 + i * 8) = *(int*) (obj + 0x10);
 			if (query != 0)
-				gm_AddObjekt(query->entity_id.s32, *(int*) (obj + 8), 2);
+				gm_AddObjekt(*(int*) ((char*) query + 2), *(int*) (obj + 8), 2);
 			gm_ObjectsAvailble(g_current_season);
 			return 1;
 		}
@@ -655,14 +655,14 @@ int ahm_AllocateEntitySlot(char* obj, char* tgt, char* src)
 
 	for (i = 0; i < 6; i++) {
 		if (*(int*) (tgt + 0xc + i * 8) == 0) {
-			query = gm_QueryEntities(src->f_5d.s32, 2, 6, 0, 0xff);
+			query = gm_QueryEntities(*(int*) (src + 0x5d), 2, 6, 0, 0xff);
 			if (nt_ClientSocket != -1) {
 				gm_NextEntityId = *(int*) (obj + 0x14);
 			}
 			*(int*) (tgt + 0xc + i * 8) = *(int*) (obj + 8);
 			*(int*) (tgt + 0x10 + i * 8) = *(int*) (obj + 0x10);
 			if (query != 0) {
-				gm_AddObjekt(((OBJECT_INSTANCE*) query)->entity_id.s32, *(int*) (obj + 8), 2);
+				gm_AddObjekt(*(int*) (query + 2), *(int*) (obj + 8), 2);
 			}
 			gm_RefreshLocalMarketStock(gm_ActiveTownIndex);
 			return 1;
@@ -693,7 +693,7 @@ int ahm_SlotClearMatch(char* data, char* target, char* src)
 	}
 	return 0;
 found:
-	ent = (int) gm_ff_Objekt(((BUILDING_RECORD*) src)->f_5d.s32, 2, 6, 0, 0xff);
+	ent = (int) gm_ff_Objekt(*(int*) (src + 0x5d), 2, 6, 0, 0xff);
 	if (ent) {
 		gm_RemoveObjectByType((void**) (ent + 0x14), *(unsigned int*) (data + 8));
 	}
@@ -756,17 +756,17 @@ int ahm_ClampFloatValue(float* arg1, float* arg2)
 /* ADDRESS: SERVERDE 0x1000b6e0 */
 int ahm_FireEntityAndCleanup(int cmd, int* entity_id_ptr, int parent_record)
 {
-	ENTITY_SLOT* entity;
+	unsigned short* entity;
 	void* query_result;
 	unsigned int* slot_iter;
 	int count;
 
 	(void) cmd;
-	entity = gm_LookupEntityRecordById(*entity_id_ptr);
-	if (entity != 0) {
-		query_result = gm_ff_Objekt(parent_record->f_5d.s32, 2, 6, 0, 0xff);
-		entity->current_building.s32 = 0;
-		entity->home_building.s32 = 0;
+	entity = (unsigned short*) gm_LookupEntityRecordById(*entity_id_ptr);
+	if (entity != (unsigned short*) 0) {
+		query_result = gm_ff_Objekt(*(int*) (parent_record + 0x5d), 2, 6, 0, 0xff);
+		*(int*) (entity + 0xb8) = 0;
+		*(int*) (entity + 0xb6) = 0;
 		slot_iter = (unsigned int*) (entity_id_ptr + 3);
 		count = 6;
 		do {
@@ -784,7 +784,7 @@ int ahm_FireEntityAndCleanup(int cmd, int* entity_id_ptr, int parent_record)
 			*entity_id_ptr = 0;
 			entity_id_ptr = entity_id_ptr + 1;
 		}
-		gm_KillSpieler(entity->entity_index.u16, 1);
+		gm_KillSpieler(*entity, 1);
 		return 1;
 	}
 	return 0;
@@ -883,9 +883,9 @@ int ahm_AllocAhmInfo(void* stream, int arg2)
 		if (!ls_ReadVfsDataChecked(buf + 0x10 + i * 8, 4, 1, stream))
 			return 0;
 	}
-	if (arg2->f_65.s32 == 0)
-		arg2->f_65.s32 = (int) m_alloc(0x3c, "ahm_AllocAhmInfo");
-	memcpy((void*) arg2->f_65.s32, buf, 0x3c);
+	if (*(int*) (arg2 + 0x65) == 0)
+		*(int*) (arg2 + 0x65) = (int) m_alloc(0x3c, "ahm_AllocAhmInfo");
+	memcpy((void*) *(int*) (arg2 + 0x65), buf, 0x3c);
 	return 1;
 }
 
@@ -1026,10 +1026,10 @@ int ahm_fio_LoadAvatars(void* file)
 			}
 		}
 		if (k == 32) {
-			fourcc[0] = ((unsigned int) key >> 24);
-			fourcc[1] = ((unsigned int) key >> 16);
-			fourcc[2] = ((unsigned int) key >> 8);
-			fourcc[3] = key;
+			fourcc[0] = (char) ((unsigned int) key >> 24);
+			fourcc[1] = (char) ((unsigned int) key >> 16);
+			fourcc[2] = (char) ((unsigned int) key >> 8);
+			fourcc[3] = (char) key;
 			fourcc[4] = 0;
 			sprintf(buf, "Avatar >%s< not found in savegame, initializing to >unused<", fourcc);
 			/* placeholder: inferred server log call, see msvc6-link-layout 5f */
@@ -1114,8 +1114,8 @@ void ahm_CalcTraitLimits(int level, int* out)
 	out[1] = level + 2;
 	base = level * 0.25f + 1.0f;
 	for (i = 1; i <= 3; i++) {
-		out[i + 1] = (500.0f * (i * base) * 32.0f);
-		out[i + 4] = (i * base * 700.0f * 32.0f);
+		out[i + 1] = (int) (500.0f * (i * base) * 32.0f);
+		out[i + 4] = (int) (i * base * 700.0f * 32.0f);
 	}
 }
 
@@ -1142,7 +1142,7 @@ int ahm_CanAffordUpgrade(char* entity, int level, int percent, int count, int* n
 		count = 1;
 	}
 	*need_rank = level + 2;
-	*need_money = ((percent + percent + 500.0f) * (level * 0.25f + 1.0f) * count * 32.0f);
+	*need_money = (int) ((percent + percent + 500.0f) * (level * 0.25f + 1.0f) * count * 32.0f);
 	if (*(int*) (entity + 0x194) >= *need_rank &&
 	    gm_SumStoreCount(*(int*) (entity + 0x178), g_current_season) >= *need_money) {
 		return 1;
@@ -1322,7 +1322,7 @@ int* ahm_QueryEntityBuildingType(int arg1)
 
 	query = gm_ff_Objekt(*(int*) (arg1 + 0x178), 1, 5);
 	while (query != 0) {
-		entry = ahm_LookupEntityInTable(*query);
+		entry = ahm_LookupEntityInTable(*(unsigned short*) query);
 		if (entry != 0) {
 			if ((*(int*) ((char*) entry + 0x58) == 1 ||
 			     *(int*) ((char*) entry + 0x58) == 2) &&
@@ -1356,7 +1356,7 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 #if defined(REBREW_SERVERDE)
 	/* One return per case, in the clients' order: the Processor Pack compiler keeps
 	 * the German flat jump table and block order only in this spelling. */
-	switch (*cmd_payload) {
+	switch ((unsigned char) *cmd_payload) {
 	case 0x3:
 		return 0x1c;
 	case 0x13:
@@ -1555,7 +1555,7 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 		return 0x91;
 	}
 #else
-	switch (*cmd_payload) {
+	switch ((unsigned char) *cmd_payload) {
 	case 0x3:
 	case 0x13:
 	case 0x1a:

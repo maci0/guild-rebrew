@@ -55,7 +55,7 @@ void he_RunSuchen(char* e)
 		if (((HE_ACTION_RECORD*) e)->f_14 == 0 && ((HE_ACTION_RECORD*) e)->f_18 == 0) {
 			break;
 		}
-		if (gm_CompareGameTime((pos14_7f4c00*) (((char *) e) + 0x52), &gm_GameTime) >= 0) {
+		if (gm_CompareGameTime((pos14_7f4c00*) (e + 0x52), &gm_GameTime) >= 0) {
 			return;
 		}
 		gm_ResolveEntityById((void**) (&r), 0, 0, ((HE_ACTION_RECORD*) e)->f_b0);
@@ -71,16 +71,16 @@ void he_RunSuchen(char* e)
 		he_MessageBoxQuickjump((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[r->slot_index.u16].entity_id), -1, buf, 0, 0x5f1, r->entity_id.s32, -1, 0,
 		    "_NACHRICHTEN_HS_08");
 		for (i = 0; i < 768; i++) {
-			if ((*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_17c) == ((char *) e)) {
+			if ((*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_17c) == e) {
 				he_AssignActionSlot((char *) r, 0, (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index), 0);
 			}
 		}
-		he_FreeAction((char *) e);
+		he_FreeAction(e);
 		return;
 	case -2:
 	case -1:
 		for (i = 0; i < 768; i++) {
-			if ((*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_17c) == ((char *) e)) {
+			if ((*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_17c) == e) {
 				he_AssignActionSlot(0, 0, (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index), 0);
 			}
 		}
@@ -88,5 +88,5 @@ void he_RunSuchen(char* e)
 	default:
 		return;
 	}
-	he_FreeAction((char *) e);
+	he_FreeAction(e);
 }

@@ -159,7 +159,7 @@ int cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* out)
 		return 0;
 	}
 	if (s->tag == 0x636c6572) {
-		ENTITY_SLOT* e;
+		char* e;
 
 		h = gm_StartFilteredEntitySearch(1, 1, s->name);
 		if (h == 0) {

@@ -58,7 +58,7 @@ void he_RunAction0x2c(char* action)
 		f = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_bc);
 		g = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_c0);
 		if (kind == 1) {
-			*(pos14_7f4c00*) (((char *) action) + 0x52) = *(pos14_7f4c00*) (((char *) action) + 0xc5);
+			*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) (action + 0xc5);
 			if (a->entity_state.u8 == 6 || a->entity_state.u8 == 7) {
 				io_FormatTextBuffer(text, 0x1bc0, b->entity_index.u16, action + 0x52,
 							 ((HE_ACTION_RECORD*) action)->f_56.u16, c->entity_index.u16,
@@ -89,7 +89,7 @@ void he_RunAction0x2c(char* action)
 			if (g != 0 && (g->entity_state.u8 == 6 || g->entity_state.u8 == 7))
 				he_PostEntityMessage(g->entity_id.s32, g->entity_id.s32, text, 0, 0x5f5,
 							 str_NACHRICHTEN_HS_12);
-			cm_SendSetHE(1, (char *) action);
+			cm_SendSetHE(1, action);
 			return;
 		}
 		if (kind != 2)

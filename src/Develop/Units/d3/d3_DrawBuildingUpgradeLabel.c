@@ -33,8 +33,8 @@ void d3_DrawBuildingUpgradeLabel(char* sceneNode)
 	int rc[4];
 	char key[0x60];
 	char value[0x100];
-	OBJECT_INSTANCE* item;
-	OBJECT_INSTANCE* hit;
+	unsigned short* item;
+	unsigned short* hit;
 	char* ownerRec;
 
 	if ((int) d2_InteriorBuilding != 0) {
@@ -56,7 +56,7 @@ void d3_DrawBuildingUpgradeLabel(char* sceneNode)
 	}
 	while (item != 0) {
 		if (strcmpi(key,
-		        (char*) (*(int*) UPGRADE_99EC10 + (int) item->type.u16 * 0x40 + (int) item->type.u16 + 1)) == 0) {
+		        (char*) (*(int*) UPGRADE_99EC10 + (int) *item * 0x40 + (int) *item + 1)) == 0) {
 			hit = item;
 			goto found;
 		}
@@ -70,7 +70,7 @@ found:
 	if (hit == 0) {
 		return;
 	}
-	if (hit->type.u16 == 0xfd) {
+	if (*hit == 0xfd) {
 		if ((int) sv_SelectedBuilding != 0) {
 			sprintf(value, str_s_s,
 				*(char**) ((int) *(unsigned short*) (int) sv_SelectedBuilding * 8 + UPGRADE_TYPE_NAMES),

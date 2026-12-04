@@ -53,7 +53,7 @@ void he_InitSpionage(char* u)
 
 	close = 0;
 	count = 0;
-	if (u->flags.c & 4) {
+	if (u[0x78] & 4) {
 		return;
 	}
 	((HE_ACTION_RECORD*) u)->f_d8 = -1;
@@ -106,8 +106,8 @@ void he_InitSpionage(char* u)
 		((HE_ACTION_RECORD*) u)->f_d8 = cm_SendAllocCharacter(0x11, o->entity_id.s32, -1, 0, 0, 0, str_SPIONAGE);
 		r = cm_SendSetHE(0, u);
 	} else {
-		*(pos14_7f4c00*) (((char *) u) + 0x52) = *(pos14_7f4c00*) (((char *) u) + 0xc8);
-		r = cm_SendSetHE(4, (char *) u);
+		*(pos14_7f4c00*) (u + 0x52) = *(pos14_7f4c00*) (u + 0xc8);
+		r = cm_SendSetHE(4, u);
 	}
 	((HE_ACTION_RECORD*) u)->f_84 = r;
 	cm_SendTraceEnd(str_Spionage);

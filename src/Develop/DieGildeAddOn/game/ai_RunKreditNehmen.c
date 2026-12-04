@@ -32,7 +32,6 @@ int ai_RunKreditNehmen(char* actor, char* action, char* terms)
 	char* p2;
 	int v;
 	char msg[0xf8];
-	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 
 	if (*action == 4 && *terms == 0x14) {
 		gm_ResolveEntityById((void**) (&p1), 0, 0, *(int*) (action + 4));

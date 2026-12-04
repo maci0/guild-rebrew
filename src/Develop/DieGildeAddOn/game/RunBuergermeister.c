@@ -16,7 +16,6 @@ int amt_ExecGebaeudeBauen(char* kontext, char* ziel, char* aktion);
 int RunBuergermeister(char* objekt, char* ziel, char* aktion)
 {
     char paket[0xf8];
-	HE_MESSAGE_HEADER* paket_record = (HE_MESSAGE_HEADER*) paket;
     char* spieler;
 
     spieler = gm_FindPublicTreasury(1);

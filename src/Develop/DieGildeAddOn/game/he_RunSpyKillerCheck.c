@@ -64,7 +64,7 @@ unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spy
 				s0 = gm_GetEntitySkill((char*) v1, 2);
 				s1 = gm_GetEntitySkill((char*) v8, 2);
 				if (s1 + t1 > s0 + t0) {
-					*(unsigned int*) (((char *) spyAction) + 0x84) = cm_SendSetHE(-1, (unsigned char*) spyAction);
+					*(unsigned int*) (spyAction + 0x84) = cm_SendSetHE(-1, (unsigned char*) spyAction);
 					io_FormatTextBuffer(message, (char*) 0x4028, v8->entity_index.u16);
 					he_PostEntityMessage(v1->entity_id.u32, -1, message, 1, 0x5fb, (char*) ADDR_6A7EA8);
 					io_FormatTextBuffer(message, (char*) 0x4029, v1->entity_index.u16);

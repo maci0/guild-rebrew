@@ -10,7 +10,7 @@ void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 /* ADDRESS: GOLDDE 0x004fa650 */
 void gm_DebitCityTreasury(int amount)
 {
-	BUILDING_RECORD* e;
+	char* e;
 	OBJECT_INSTANCE* r;
 
 	e = gm_GetGuildHall(1);

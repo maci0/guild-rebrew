@@ -82,11 +82,11 @@ void he_UpdateGebAbreissen(char* e)
 			}
 			cm_RequestDestroyBuilding(t->entity_id.s32);
 		}
-		he_FreeAction((char *) e);
+		he_FreeAction(e);
 		return;
 	case -2:
 	case -1:
-		he_FreeAction((char *) e);
+		he_FreeAction(e);
 		return;
 	}
 }

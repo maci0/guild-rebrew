@@ -137,7 +137,7 @@ void he_RunTransport(char *e)
 		if ((((HE_ACTION_RECORD*) e)->flags.u8 & 2) == 0) {
 			break;
 		}
-		r = ((char *) e) + 0x52;
+		r = e + 0x52;
 		if (gm_CompareGameTime(r, (int) &TRANSPORT_GAME_TIME) >= 0) {
 			break;
 		}
@@ -152,13 +152,13 @@ void he_RunTransport(char *e)
 		n = ((HE_ACTION_RECORD*) e)->f_c8.s32;
 		((HE_ACTION_RECORD*) e)->f_ec = -1;
 		if (n == 2) {
-			he_StepTransportCart((char *) e);
+			he_StepTransportCart(e);
 		} else if (n == 1) {
-			he_StepTransportCarrier((char *) e);
+			he_StepTransportCarrier(e);
 		} else if (n == 3) {
-			he_TransportStadtStadt((char *) e);
+			he_TransportStadtStadt(e);
 		} else if (n == 4) {
-			he_StepTransportEntry((char *) e);
+			he_StepTransportEntry(e);
 		} else {
 			ReportClientMessage(TRANSPORT_ERROR_TEXT);
 		}
@@ -177,7 +177,7 @@ void he_RunTransport(char *e)
 				return;
 			}
 		}
-		if (e->f_f1) {
+		if (e[0xf1]) {
 			return;
 		}
 		if (((HE_ACTION_RECORD*) e)->f_d4 < 5) {
@@ -204,10 +204,10 @@ void he_RunTransport(char *e)
 				he_PostEntityMessage(TRANSPORT_ENTITY_SLOTS[((HE_ACTION_RECORD*) e)->house].id, -1, buf, 0, 0x608, 0);
 			}
 			gm_ChangeObjektZustand(*(char **)(q + 2), -0xa);
-			e->f_f1 = 2;
+			e[0xf1] = 2;
 			return;
 		}
-		e->f_f1 = 1;
+		e[0xf1] = 1;
 		return;
 	case 2:
 		if ((((HE_ACTION_RECORD*) e)->flags.u8 == 0) & 2) {
@@ -271,7 +271,7 @@ void he_RunTransport(char *e)
 			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 			return;
 		}
-		r = ((char *) e) + 0x52;
+		r = e + 0x52;
 		*(pos14_7f4c00 *)r = TRANSPORT_GAME_TIME;
 		gm_AddTime(r, 0, 0xf, 0);
 		return;
@@ -315,5 +315,5 @@ ret_minus1:
 	((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 	return;
 ret190:
-	he_FreeAction((char *) e);
+	he_FreeAction(e);
 }

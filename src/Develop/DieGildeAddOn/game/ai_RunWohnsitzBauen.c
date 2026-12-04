@@ -16,7 +16,6 @@ int amt_ExecGebaeudeBauen(char* a1, char* a2, char* a3);
 int ai_RunWohnsitzBauen(char* kontext, char* ziel, char* aktion)
 {
 	char msg[0xf8];
-	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 
 	if (*aktion == 4) {
 		memset(msg, 0, sizeof(msg));

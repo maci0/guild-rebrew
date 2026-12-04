@@ -79,7 +79,7 @@ void he_RunRohstoffsuchen(char* event)
 		return;
 	}
 	count = 0;
-	p8c = (unsigned int*) (((char *) event) + 0x8c);
+	p8c = (unsigned int*) (event + 0x8c);
 	for (i = 0; i < 4; i++) {
 		entity = gm_LookupEntityRecordById(*p8c);
 		if (entity != 0) {
@@ -92,15 +92,15 @@ void he_RunRohstoffsuchen(char* event)
 		p8c++;
 	}
 	if (count == 0)
-		*(unsigned int*) (((char *) event) + 0x70) = 0xffffffff;
-	search = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (((char *) event) + 0x10));
+		*(unsigned int*) (event + 0x70) = 0xffffffff;
+	search = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (event + 0x10));
 	if (search != 0) {
 		row = (char*) &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[search->type.u8];
 		param = gm_QueryEntities(search->f_5d.u32, 2, 6, 0, 0x2a);
 		if (param == 0)
-			*(unsigned int*) (((char *) event) + 0x70) = 0xffffffff;
+			*(unsigned int*) (event + 0x70) = 0xffffffff;
 	} else {
-		*(unsigned int*) (((char *) event) + 0x70) = 0xffffffff;
+		*(unsigned int*) (event + 0x70) = 0xffffffff;
 	}
 	if (((HE_ACTION_RECORD*) event)->f_70 == 0) {
 		value = gm_GetElapsedMinutes(event + 0xb8, 0x7f4c00);
@@ -113,11 +113,11 @@ void he_RunRohstoffsuchen(char* event)
 		}
 		increment = (fvalue + 1.0f) * (float) value * flt_0_01667;
 		if (valid >= 1) {
-			v23 = *(float*) (((char *) event) + 0xb0);
+			v23 = *(float*) (event + 0xb0);
 			for (i = 0; i < valid; i++) {
 				v23 = v23 + increment;
 			}
-			*(float*) (((char *) event) + 0xb0) = v23;
+			*(float*) (event + 0xb0) = v23;
 		}
 		((HE_ACTION_RECORD*) event)->f_b4.s32 = ((HE_ACTION_RECORD*) event)->f_b4.s32 - value;
 		((HE_ACTION_RECORD*) event)->f_b8 = gm_GameTime;
@@ -135,10 +135,10 @@ void he_RunRohstoffsuchen(char* event)
 	count = ((HE_ACTION_RECORD*) event)->f_70;
 	if (count != -2 && count != -1)
 		return;
-	valid = *(float*) (((char *) event) + 0xb0);
+	valid = *(float*) (event + 0xb0);
 	if (valid <= 1)
 		valid = 1;
-	if (count == -1 && he_CountActionActors((char *) event) <= 0)
+	if (count == -1 && he_CountActionActors(event) <= 0)
 		valid = -1;
 	if (search != 0 && param != 0 && valid >= 1) {
 		count = gm_FindBuildingOwner(search);
@@ -179,12 +179,12 @@ void he_RunRohstoffsuchen(char* event)
 			he_MessageBoxQuickjump(*(int*) (i + gm_EntityIdField), -1, text, 0, 0x5ec,
 				search->entity_id.s32, -1, 0, name);
 	}
-	p8c = (unsigned int*) (((char *) event) + 0x8c);
+	p8c = (unsigned int*) (event + 0x8c);
 	for (i = 0; i < 4; i++) {
 		entity = gm_LookupEntityRecordById(*p8c);
 		if (entity != 0)
 			he_AssignActionSlot(0, 0, entity->entity_index.u16, 0);
 		p8c++;
 	}
-	he_FreeAction((char *) event);
+	he_FreeAction(event);
 }

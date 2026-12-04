@@ -7,8 +7,6 @@
 extern float flt_1;
 
 // SIZE 0x10
-#include "Develop/Units/d3/d3_anim.h"
-#include "Develop/Units/d3/d3_mesh.h"
 typedef struct {
 	float x;
 	float y;

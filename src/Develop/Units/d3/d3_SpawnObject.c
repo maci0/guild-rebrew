@@ -12,14 +12,14 @@ void strncpy(char* dst, char* src, int n);
 /* ADDRESS: GOLDDE 0x00432660 */
 char* d3_SpawnObject(int kind, char* name)
 {
-	D3_OBJECT_VIEW_TL* o;
+	char* o;
 
-	o = (D3_OBJECT_VIEW_TL*) m_alloc(0x228, s_67a3a0);
+	o = m_alloc(0x228, s_67a3a0);
 	if (kind >= 5) {
 		((D3_OBJECT_VIEW_TL*) o)->f_1e8.p = m_alloc(0x1ac, s_67a384);
 		*(float*) (((D3_OBJECT_VIEW_TL*) o)->f_1e8.p + 0x1a0) = 1.0f;
 	}
-	d3_InitSceneObject((char *) o);
+	d3_InitSceneObject(o);
 	if (kind >= 5) {
 		switch (name[0]) {
 		case 'p':
@@ -46,7 +46,7 @@ char* d3_SpawnObject(int kind, char* name)
 		*(int*) (((D3_OBJECT_VIEW_TL*) o)->f_1e8.p + 0x194) = 0;
 		break;
 	case 8:
-		o->zusatz_flag.c |= 1;
+		o[0x215] |= 1;
 		break;
 	}
 	((D3_OBJECT_VIEW_TL*) o)->art = ((D3_OBJECT_VIEW_TL*) o)->flags2.s32;

@@ -246,7 +246,7 @@ int d2_RunChooseCityDialog(int unused, int network)
 	info_id = tmp_ids[1];
 	while (main_RunFrameLoop((void*) d2_RunChooseCityDialog, 0x10d6) != 0) {
 		sv_ClickedObjekt = 0;
-		image = d3_FindSceneObjectAtScreenPoint(io_ActiveCursorX, io_ActiveCursorY, 0x60, 1);
+		image = d3_FindSceneObjectAtScreenPoint((float) io_ActiveCursorX, (float) io_ActiveCursorY, 0x60, 1);
 		d2_HoveredSceneObject = image;
 		if (io_LeftButtonClicked != 0) {
 			sv_ClickedObjekt = image;

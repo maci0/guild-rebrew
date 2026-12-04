@@ -21,7 +21,7 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 	float dot;
 	float s[3];
 
-	d3_TransformPoint((char *) effectNode, ((char *) effectNode) + 0x4c, base);
+	d3_TransformPoint(effectNode, effectNode + 0x4c, base);
 	level[0] = 0.0f;
 	level[1] = 0.0f;
 	level[2] = -1.0f;

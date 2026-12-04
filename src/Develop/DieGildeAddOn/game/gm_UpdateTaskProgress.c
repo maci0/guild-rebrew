@@ -94,8 +94,10 @@ static int ent34(char* e)
 #define ADDR_68B798 0x60cb38
 #define ADDR_664F20 0x5edc78
 #define ADDR_772EB4 0x6f0d04
+#define ADDR_9B0E20 0x92cae0
 #define ADDR_102D020 0xfa5f00
 #define ADDR_102D024 0xfa5f04
+#define ADDR_772E9C 0x6f0cec
 #define ADDR_68BF70 0x60d2f8
 #define ADDR_68BF58 0x60d2e0
 #define ADDR_9B0000 0x92bec0
@@ -105,8 +107,10 @@ static int ent34(char* e)
 #define ADDR_68B798 0x68b798
 #define ADDR_664F20 0x664f20
 #define ADDR_772EB4 0x772eb4
+#define ADDR_9B0E20 0x9b0e20
 #define ADDR_102D020 0x102d020
 #define ADDR_102D024 0x102d024
+#define ADDR_772E9C 0x772e9c
 #define ADDR_68BF70 0x68bf70
 #define ADDR_68BF58 0x68bf58
 #define ADDR_9B0000 0x9b0000
@@ -304,8 +308,8 @@ void gm_UpdateTaskProgress(char* context)
 						v80 = 0;
 						for (v84 = 0; v84 < n; v84++) {
 							if (*(int*)((char*)*(int*)ADDR_772EB4 + 0x34 + v84 * 4) != -1
-							    && context != (char*)((int) cut_ParticipantSlots + v84 * 0x35c)) {
-								v80 = (int) cut_ParticipantSlots + v84 * 0x35c;
+							    && context != (char*)(ADDR_9B0E20 + v84 * 0x35c)) {
+								v80 = ADDR_9B0E20 + v84 * 0x35c;
 								break;
 							}
 						}
@@ -457,7 +461,7 @@ tail1_body:
 				if (*(int*)(*(int*)(obj + 0x184) + 0x128) != 0)
 					break;
 				n = (int)d3_FindSceneObject(0, 0x100, 0,
-				    (char*)(*(int*)(obj + 0x16c) == *(int*) &cut_CombatDefenderEntity
+				    (char*)(*(int*)(obj + 0x16c) == *(int*)ADDR_772E9C
 					? ADDR_68BF70 : ADDR_68BF58));
 				d3_TransformPoint((char*)n, (float*)(n + 0x4c), vec);
 				if (!d3sm_3D2SuperMap(base, (float*)(n + 0x4c), &v10, &v14, &v28))

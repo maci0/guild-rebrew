@@ -60,9 +60,8 @@ distant context. Retrieve more when a concrete question requires it.
 
 ## 12. Explicit Typing and Code Clarity
 
-State evidenced non-default calling conventions (`cdecl` is the `/Gd` default
-and is not written), widths and precision. Prefer clear control flow, preserving
-compiler-sensitive forms where measurements require them.
+State evidenced calling conventions, widths and precision. Prefer clear control
+flow, preserving compiler-sensitive forms where measurements require them.
 
 ## 13. Predictable C89 Structural Conformity
 

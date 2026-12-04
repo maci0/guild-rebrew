@@ -14,8 +14,6 @@
 // +0x300); declaring it as one struct makes the light copy reload the count
 // after each store, as the reference does.
 
-#include "Develop/DieGildeAddOn/game/building_record.h"
-#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(push, 1)
 // SIZE 0x43
 typedef struct {
@@ -70,8 +68,8 @@ void ai_CalcMeisterLager(char *meister)
 	int flag;
 	char *warehouse;
 	char *cart;
-	HE_ACTION_RECORD* e;
-	BUILDING_RECORD* bld;
+	char *e;
+	char *bld;
 	Slot *s;
 	float f;
 	int i;

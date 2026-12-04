@@ -14,9 +14,6 @@ extern int main_LoopFlags;
 extern int d3_ActiveScene;
 extern char* d3_CurrentFloor;
 extern int d2_InsideBuildingActive;
-extern signed char d3_BuildingCategorySceneIndices[];
-extern char d3_Universes[];
-extern float d3_ZeroVec4[4];
 
 int tb_IsCallbackPaused(void*);
 int tb_SetCallbackPaused(void*, int);

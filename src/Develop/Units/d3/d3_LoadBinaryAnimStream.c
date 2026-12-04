@@ -83,7 +83,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 	int v4;
 	int v9;
 	char* stream;
-	D3_ANIM* animation;
+	char* animation;
 
 	v19 = -1;
 	v20 = -1;
@@ -289,7 +289,7 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 				}
 				v9 = 0;
 				if (v15 > 0) {
-					v29 = (int) (((char *) animation) + 0x40);
+					v29 = (int) (animation + 0x40);
 					do {
 						if (v3 == 0x38) {
 							vfs_ReadCString(stream, (char*) v29);
@@ -499,5 +499,5 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 		}
 		CloseVfsStream(stream);
 	}
-	return (char *) animation;
+	return animation;
 }

@@ -64,7 +64,6 @@ void d2_RunSeanceTreasureDialog(char* e, char* res)
 	}
 	else {
 		char ev[0xf8];
-	HE_MESSAGE_HEADER* ev_record = (HE_MESSAGE_HEADER*) ev;
 
 		amt = MIN(MAX((int) (gm_CalcPersonWealth(gm_LocalPlayerSlot) * 0.25f), 0x27100), 0xc3500);
 		cm_RequestMoveCredits(((struct house*)gm_EntitySlotTable)[gm_LocalPlayerSlot].handle, -1, gm_ActiveTownIndex, amt);

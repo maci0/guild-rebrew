@@ -103,7 +103,7 @@ extern unsigned char* lpGebaeudeINST;
 /* ADDRESS: GOLDDE 0x0055a440 */
 void gm_HandleHausbau(char* a0)
 {
-	HE_ACTION_RECORD* buildAction;
+	int buildAction;
 	int v8;
 	unsigned char v9;
 	int v11;
@@ -124,7 +124,7 @@ void gm_HandleHausbau(char* a0)
 	char v19[128];
 	char messageText[0x200];
 
-	buildAction = (HE_ACTION_RECORD*) a0;
+	buildAction = (int) a0;
 	savedContext = d3_CurrentContextIndex;
 	v15 = 0;
 	if (((HE_ACTION_RECORD*) buildAction)->f_84 != -1 && !cm_GetCommandStatus(((HE_ACTION_RECORD*) buildAction)->f_84)) {
@@ -215,8 +215,8 @@ LfailB:
 			((HE_ACTION_RECORD*) buildAction)->f_70 = -1;
 			return;
 		}
-		v8 = he_CreateGebaeudeSceneModel((void*) (((int) buildAction) + 0xe4), (void*) (((int) buildAction) + 0xd4), v15,
-			(void*) (((int) buildAction) + 0xf0), (void*) buildAction);
+		v8 = he_CreateGebaeudeSceneModel((void*) (buildAction + 0xe4), (void*) (buildAction + 0xd4), v15,
+			(void*) (buildAction + 0xf0), (void*) buildAction);
 		if (!v8) {
 			((HE_ACTION_RECORD*) buildAction)->f_84 = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
@@ -262,7 +262,7 @@ LfailB:
 				v29 = sqrt(v17[2] * v17[2] + v17[1] * v17[1] + v17[0] * v17[0]);
 				if (v29 < v21
 					&& d3_FindSceneObject(*(int*) (v11 + (int) lpGebaeudeINST + 0x61),
-						0x100, 0, (int) str_dummy_TUER)) {
+						0x100, 0, ADDR_68149C)) {
 					v13 = v11 + (int) lpGebaeudeINST;
 					v21 = v29;
 				}
@@ -284,7 +284,7 @@ LfailB:
 			v11 = 0;
 			do {
 				v8 = v18[v11];
-				v14 = (unsigned char*) d3_FindSceneObject(*(int*) (v13 + 0x61), 0x100, 0, (int) str_dummy_TUER);
+				v14 = (unsigned char*) d3_FindSceneObject(*(int*) (v13 + 0x61), 0x100, 0, ADDR_68149C);
 				if (v8 && *(int*) (v8 + 0x218) != 1 && v14) {
 					v24 = evt_LoadGfxScript((char*) HAUSBAU_SCRIPT_A);
 					if (v24) {
@@ -373,7 +373,7 @@ LfailB:
 					v29 = sqrt(v17[2] * v17[2] + v17[1] * v17[1] + v17[0] * v17[0]);
 					if (v29 < v21
 						&& (v24 = d3_FindSceneObject(*(int*) (v11 + (int) lpGebaeudeINST + 0x61),
-							0x100, 0, (int) str_dummy_TUER)) != 0) {
+							0x100, 0, ADDR_68149C)) != 0) {
 						v21 = v29;
 						v13 = v24;
 					}
@@ -514,8 +514,8 @@ LfailB:
 			sim_PriorityUpdate((void*) ((int) &((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16]),
 				(int) v15);
 			d3_SelectSceneContext(savedContext, 1);
-			*(int*) (((int) buildAction) + 0x7c) = 0;
-			he_FreeAction((int) buildAction);
+			*(int*) (buildAction + 0x7c) = 0;
+			he_FreeAction(buildAction);
 			return;
 		}
 		break;
@@ -541,7 +541,7 @@ LfailB:
 			cm_RequestSysMessage(0xc, v19);
 		}
 		d3_SelectSceneContext(savedContext, 1);
-		he_FreeAction((int) buildAction);
+		he_FreeAction(buildAction);
 		return;
 	}
 	return;

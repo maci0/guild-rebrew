@@ -15,7 +15,6 @@ void cm_SendCopyEntityData(char* msg);
 int ai_RunTheater(char* actor, char* x)
 {
 	char msg[0xf8];
-	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 
 	gm_ModifyHealth(*(int*) (actor + 4), -*(int*) (x + 0x10));
 	memset(msg, 0, sizeof(msg));

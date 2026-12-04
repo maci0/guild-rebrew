@@ -1,6 +1,5 @@
 extern int gm_GameTime;
 
-extern int gm_GameTime;
 /* ADDRESS: GOLDTL 0x0054b420 */
 /* ADDRESS: GOLDDE 0x005318e0 */
 void he_StartSkillDuelEvent(char* entry)

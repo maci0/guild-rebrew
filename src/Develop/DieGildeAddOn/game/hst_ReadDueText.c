@@ -3,7 +3,6 @@ extern int hst_HistoryTextCursor;
 extern int hst_HistoryTextSize;
 extern unsigned char hst_HistoryTextActive;
 extern int gm_GameTime;
-extern int g_current_year;
 
 int hst_ParseDate(int pos, int n, int* out, int a1);
 void hst_ParseText_Real(char* out, int pos);

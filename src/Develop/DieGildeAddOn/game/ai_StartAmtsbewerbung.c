@@ -18,7 +18,6 @@ extern unsigned short gm_RandomMod(unsigned short n);
 
 
 #pragma optimize("y", off)
-extern int gm_GameTimeHour;
 
 /* ADDRESS: GOLDTL 0x00496e60 */
 /* ADDRESS: GOLDDE 0x00485900 */

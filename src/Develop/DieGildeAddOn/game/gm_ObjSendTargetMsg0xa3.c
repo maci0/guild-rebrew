@@ -32,7 +32,6 @@ int gm_ObjSendTargetMsg0xa3(char* e, char* request)
 	int out;
 	Req req;
 	char msg[0xf8];
-	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	char text[0x100];
 	char buf[0x200];
 	char line[0x400];

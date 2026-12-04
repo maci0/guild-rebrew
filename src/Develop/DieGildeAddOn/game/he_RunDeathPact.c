@@ -71,7 +71,7 @@ void he_RunDeathPact(char* event)
 	state = ((HE_ACTION_RECORD*) event)->f_70;
 	if (state != -1 && state != -2) {
 		if (ent == 0) {
-			he_FreeAction((char *) event);
+			he_FreeAction(event);
 			return;
 		}
 		if (ent->health.u8 != 0) {
@@ -97,11 +97,11 @@ void he_RunDeathPact(char* event)
 					return;
 				}
 				if (*(int*) (*(int*) (e + 0x184) + 0x128) != 0) {
-					*(pos14_7f4c00*) (((char *) event) + 0x52) = gm_GameTime;
+					*(pos14_7f4c00*) (event + 0x52) = gm_GameTime;
 
 
 
-					gm_AddTime(((char *) event) + 0x52, 0, 10, 0);
+					gm_AddTime(event + 0x52, 0, 10, 0);
 					return;
 				}
 				if (gm_FindFilteredEntity((char*) ((((HE_ACTION_RECORD*) event)->house) * 0x21c + (unsigned long)&gm_EntitySlotTable),
@@ -168,11 +168,11 @@ found_one:
 					((HE_ACTION_RECORD*) event)->f_70 = -1;
 					return;
 				}
-				*(pos14_7f4c00*) (((char *) event) + 0x52) = gm_GameTime;
+				*(pos14_7f4c00*) (event + 0x52) = gm_GameTime;
 
 
 
-				gm_AddTime(((char *) event) + 0x52, 0, 4, 0);
+				gm_AddTime(event + 0x52, 0, 4, 0);
 				return;
 			default:
 				return;
@@ -181,5 +181,5 @@ found_one:
 	}
 	if (ent != 0)
 		he_AssignActionSlot(0, 0, ent->entity_index.u16, 0);
-	he_FreeAction((char *) event);
+	he_FreeAction(event);
 }

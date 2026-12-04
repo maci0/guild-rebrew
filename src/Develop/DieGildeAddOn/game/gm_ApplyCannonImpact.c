@@ -19,8 +19,6 @@ extern short gm_GameTimeTailWord;
 extern unsigned char* g_entity_ptr;
 extern char* gm_CityEntity;
 extern char gm_EntityIdField[];
-extern float flt_0_6;
-extern float flt_100_0;
 #if defined(REBREW_GOLD)
 #define CANNON_SND_NAME ((char*) 0x5f36e0)
 #define CANNON_FLT_662D34 0x5ee020

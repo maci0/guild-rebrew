@@ -27,7 +27,6 @@ int ai_RunSecretRoomDomizilAttack(char* actor, char* ctx, char* entry)
 {
 	int found;
 	char msg[0xf8];
-	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	ENTITY_SLOT* p;
 	F8 f;
 

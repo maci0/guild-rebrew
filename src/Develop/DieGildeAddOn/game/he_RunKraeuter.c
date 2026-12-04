@@ -74,7 +74,7 @@ void he_RunKraeuter(char* action)
 			float dz;
 			float dist;
 
-			e = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (((char *) action) + 0x10));
+			e = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
 			if (!e) {
 				goto nearest_failed;
 			}
@@ -135,7 +135,7 @@ void he_RunKraeuter(char* action)
 			int found;
 
 			found = 0;
-			e = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (((char *) action) + 0x10));
+			e = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
 			if (!e) {
 				((HE_ACTION_RECORD*) action)->f_70 = -1;
 				return;
@@ -156,11 +156,11 @@ void he_RunKraeuter(char* action)
 		}
 		case 4: {
 			double scale;
-			OBJECT_INSTANCE* q;
+			char* q;
 			unsigned char* v9;
-			ENTITY_SLOT* id;
+			unsigned short* id;
 
-			v9 = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (((char *) action) + 0x10));
+			v9 = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
 			if (!v9) {
 				break;
 			}
@@ -175,7 +175,7 @@ void he_RunKraeuter(char* action)
 			for (i = 0; i < ((HE_ACTION_RECORD*) action)->f_ac.u8[0]; i++) {
 				id = (unsigned short*) gm_LookupEntityRecordById(((int*) (action + 0x8c))[i]);
 				if (id) {
-					he_AssignActionSlot(0, 0, id->entity_index.u16, 0);
+					he_AssignActionSlot(0, 0, *id, 0);
 				}
 			}
 			q = (char*) gm_QueryEntities(((BUILDING_RECORD*) v9)->f_5d.s32, 2, 6, 0, 0x2a);
@@ -195,15 +195,15 @@ void he_RunKraeuter(char* action)
 			if (win == 3 && !(*(v9 + 0x5b) & 0x20)) {
 				t = ((double) t * 0.5);
 			}
-			rec = gm_eval_SlotVoll((char *) q, *(unsigned short*) (action + 0xae), t);
+			rec = gm_eval_SlotVoll(q, *(unsigned short*) (action + 0xae), t);
 			if (!*(unsigned short*) (action + 0xae)) {
 				break;
 			}
-			id = (ENTITY_SLOT*) gm_FindBuildingOwner(v9);
+			id = (unsigned short*) gm_FindBuildingOwner(v9);
 			if (rec) {
 				cm_SendSellObjekt(((OBJECT_INSTANCE*) q)->entity_id.s32, -1, *(unsigned short*) (action + 0xae), rec, gm_ActiveTownIndex, 0);
 				io_FormatTextBuffer(text, 0x1802, 0x17fd, v9);
-				io_FormatTextBuffer(name, 0x1803, rec, *(unsigned short*) (((char *) action) + 0xae) * 2 + 0x9a8);
+				io_FormatTextBuffer(name, 0x1803, rec, *(unsigned short*) (action + 0xae) * 2 + 0x9a8);
 				strcat(text, name);
 			} else {
 				io_FormatTextBuffer(text, 0x1804, 0x17fd, v9);
@@ -218,7 +218,7 @@ void he_RunKraeuter(char* action)
 		}
 		case -2:
 		case -1:
-			e = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (((char *) action) + 0x10));
+			e = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
 			if (!e) {
 				break;
 			}
@@ -233,5 +233,5 @@ void he_RunKraeuter(char* action)
 			return;
 		}
 	}
-	he_FreeAction((char *) action);
+	he_FreeAction(action);
 }

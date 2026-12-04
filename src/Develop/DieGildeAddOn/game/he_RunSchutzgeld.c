@@ -77,7 +77,7 @@ void he_RunSchutzgeld(char* self)
 		if (p != 0 && (((HE_ACTION_RECORD*) self)->flags.u8 & 2)) {
 			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 0, 0x100);
 		}
-		he_FreeAction((char *) self);
+		he_FreeAction(self);
 		return;
 	}
 	step = 4;
@@ -97,7 +97,7 @@ void he_RunSchutzgeld(char* self)
 	}
 	switch (((HE_ACTION_RECORD*) self)->f_70) {
 	case 1:
-		he_AssignActionSlot((char *) p, 0, ent->entity_index.u16, (char *) self);
+		he_AssignActionSlot((char *) p, 0, ent->entity_index.u16, self);
 		cm_SendCancelCharacterActions(ent->entity_id.s32);
 		ch_StartMovement(ent->entity_id.s32, p->entity_id.s32, -1, 0, 1, str_Schutzgeld);
 		*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);

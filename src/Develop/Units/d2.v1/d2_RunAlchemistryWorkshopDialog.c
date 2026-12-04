@@ -49,7 +49,6 @@ typedef struct D2_WIN {
 
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
-extern char str_dollar_C[];
 
 void* ahm_GetWorkshopOwner(unsigned char*);
 int d2_LoadForm(int, int, char*);

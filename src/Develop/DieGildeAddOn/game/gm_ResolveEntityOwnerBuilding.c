@@ -10,7 +10,7 @@ short* gm_ResolveEntityOwnerBuilding(short* entity)
 {
 	BUILDING_RECORD* dynamic_ent;
 
-	gm_ResolveEntityById((&dynamic_ent), (void**) 0, (void**) &entity, *(int*) (entity + 5));
+	gm_ResolveEntityById((void**) (&dynamic_ent), (void**) 0, (void**) &entity, *(int*) (entity + 5));
 	if (entity == (short*) 0) {
 		if (dynamic_ent != 0 && dynamic_ent->filter_25.u16 != 0xffff) {
 			return (short*) (gm_EntitySlotTable +

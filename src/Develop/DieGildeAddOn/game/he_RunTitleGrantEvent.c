@@ -51,7 +51,7 @@ void he_RunTitleGrantEvent(char* obj)
 	if (gm_InWorldHud == 0) {
 		return;
 	}
-	name = ((char *) obj) + 0x52;
+	name = obj + 0x52;
 	if (gm_CompareGameTime(name, gm_GameTime) == 1) {
 		return;
 	}
@@ -60,12 +60,12 @@ void he_RunTitleGrantEvent(char* obj)
 		if (*(int*) (obj + 0x74) != 0) {
 			d2_CloseActionPopup(obj);
 		}
-		he_FreeAction((char *) obj);
+		he_FreeAction(obj);
 		return;
 	}
 	switch (((HE_ACTION_RECORD*) obj)->f_70) {
 	case 0:
-		if (*(char**) (((char *) obj) + 0x74) == 0) {
+		if (*(char**) (obj + 0x74) == 0) {
 			if (p == rec) {
 				d2_CreateActionPopupSlot(obj, 0, 0, str_SPECIAL_TITEL, 0x5fd);
 			} else {
@@ -73,17 +73,17 @@ void he_RunTitleGrantEvent(char* obj)
 			}
 		}
 
-		h = *(char**) (((char *) obj) + 0x74);
+		h = *(char**) (obj + 0x74);
 		if (h == 0) {
-			he_FreeAction((char *) obj);
+			he_FreeAction(obj);
 			return;
 		}
 		d2_CenterDialogWindows(*(int*) (h + 8));
-		d2_SetForm(*(int*) (*(char**) (((char *) obj) + 0x74) + 8), 1);
+		d2_SetForm(*(int*) (*(char**) (obj + 0x74) + 8), 1);
 		if (p == rec) {
 			if (((HE_ACTION_RECORD*) obj)->f_b4.s32 == 0) {
 				cm_BeginPacketFieldDelta((char*) p, p->entity_id);
-				cm_AppendPacketFieldDelta(1, 1, 0xd, ((char *) obj) + 0xac);
+				cm_AppendPacketFieldDelta(1, 1, 0xd, obj + 0xac);
 				cm_RequestChangeAttribute();
 				((HE_ACTION_RECORD*) obj)->f_b4.s32 = 1;
 			}
@@ -161,12 +161,12 @@ void he_RunTitleGrantEvent(char* obj)
 			}
 		}
 
-		d2_SetForm(*(int*) (*(char**) (((char *) obj) + 0x74) + 8), 2);
+		d2_SetForm(*(int*) (*(char**) (obj + 0x74) + 8), 2);
 		io_AppendText((char*) (0x161c));
 		((HE_ACTION_RECORD*) obj)->f_70 = 1;
 		break;
 	case 1:
-		h = *(char**) (((char *) obj) + 0x74);
+		h = *(char**) (obj + 0x74);
 		if (h == 0) {
 			((HE_ACTION_RECORD*) obj)->f_70 = 0;
 			return;
@@ -175,8 +175,8 @@ void he_RunTitleGrantEvent(char* obj)
 			return;
 		}
 		if (d2_DialogButtonAction == 2) {
-			d2_CloseActionPopup((char *) obj);
-			he_FreeAction((char *) obj);
+			d2_CloseActionPopup(obj);
+			he_FreeAction(obj);
 			return;
 		}
 		if (d2_UiActionModalActive == 0) {

@@ -10,7 +10,7 @@ int cm_SendSetHE(int, char*);
 /* ADDRESS: GOLDDE 0x00540eb0 */
 void he_AllocDailyCouncilEvent(char* e)
 {
-	if ((e->flags.c & 4) != 0) {
+	if ((e[0x78] & 4) != 0) {
 		return;
 	}
 	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
