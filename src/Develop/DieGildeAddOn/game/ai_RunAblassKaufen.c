@@ -15,19 +15,19 @@ extern float g_1009b8c;
 extern float g_1009b94;
 extern float g_1009b9c;
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a0, int a1, int a2);
-int __cdecl gm_QueryEntities(int a0, int a1, int a2, int a3, int a4);
-void __cdecl cm_BeginPacketFieldDelta(int a0, int a1);
-void __cdecl cm_AppendPacketFieldValue(int a0, int a1, int a2, char* a3);
-int __cdecl cm_RequestChangeAttribute(void);
-int __cdecl cm_RequestTransferCurrencyNoKill(int a0, int a1, char a2, int a3);
-void __cdecl gs_ClearTargetStraftaten(int a0, int a1);
-void __cdecl he_NotifyAblassPurchase(int a0, char* a1, int a2, int a3, int a4);
-void __cdecl gm_ModifyHealth(int a0, int a1);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int a0, int a1, int a2);
+int gm_QueryEntities(int a0, int a1, int a2, int a3, int a4);
+void cm_BeginPacketFieldDelta(int a0, int a1);
+void cm_AppendPacketFieldValue(int a0, int a1, int a2, char* a3);
+int cm_RequestChangeAttribute(void);
+int cm_RequestTransferCurrencyNoKill(int a0, int a1, char a2, int a3);
+void gs_ClearTargetStraftaten(int a0, int a1);
+void he_NotifyAblassPurchase(int a0, char* a1, int a2, int a3, int a4);
+void gm_ModifyHealth(int a0, int a1);
 
 /* ADDRESS: GOLDTL 0x0049c590 */
 /* ADDRESS: GOLDDE 0x0048afd0 */
-int __cdecl ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandArg)
+int ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandArg)
 {
 	BUILDING_RECORD* rec;
 	int itemMatch;

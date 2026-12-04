@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDE 0x004831b0 */
-int __cdecl gm_CalcBecircenFavor(unsigned short* a, unsigned short* b, int k)
+int gm_CalcBecircenFavor(unsigned short* a, unsigned short* b, int k)
 {
 	int d;
 

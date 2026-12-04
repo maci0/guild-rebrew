@@ -15,7 +15,7 @@ extern slot_1007ce8 g_1007ce8[];
 /* ADDRESS: GOLD 0x004a79d0 */
 /* ADDRESS: GOLDTL 0x004a7af0 */
 /* ADDRESS: GOLDDE 0x00495e40 */
-void __cdecl gm_ReplaceCardSlot(CARD_SEAT* seat, int slotIdx)
+void gm_ReplaceCardSlot(CARD_SEAT* seat, int slotIdx)
 {
 	int oldState;
 

@@ -21,14 +21,14 @@ extern int d2_ScreenHeight;
 extern int g_1040494;
 extern char s_67d420[];
 
-void __cdecl d2_ReorderControlInWindow(int, GuiWin*);
-void __cdecl d2_GetWindowBorderSize(GuiWin*, int*, int*);
-int __cdecl d2_CreateElement(int x, int y, int a3);
-void __cdecl d2_InsertControlAfterWindow(int slot, void* parent);
+void d2_ReorderControlInWindow(int, GuiWin*);
+void d2_GetWindowBorderSize(GuiWin*, int*, int*);
+int d2_CreateElement(int x, int y, int a3);
+void d2_InsertControlAfterWindow(int slot, void* parent);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00473340 */
-int __cdecl d2_AddWindowImage(int x, int y, int image, int window_id, int context)
+int d2_AddWindowImage(int x, int y, int image, int window_id, int context)
 {
     GOLD_GUI_WINDOW* window;
     int element;
@@ -64,7 +64,7 @@ int __cdecl d2_AddWindowImage(int x, int y, int image, int window_id, int contex
 #else
 /* ADDRESS: GOLDTL 0x0046f7e0 */
 /* ADDRESS: GOLDDE 0x00462d40 */
-int __cdecl d2_AddWindowImage(int x, int y, int resourceId, int win, int scaleType)
+int d2_AddWindowImage(int x, int y, int resourceId, int win, int scaleType)
 {
 	D2_WIN* w;
 	int id;

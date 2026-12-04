@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Unassigned/unassigned.h"
-void __cdecl d3_ReloadFloorTextureSlot(void);
+void d3_ReloadFloorTextureSlot(void);
 
 /* ADDRESS: GOLD 0x0043f930 */
-void __cdecl d3_SetFloorTextureMode(unsigned char c)
+void d3_SetFloorTextureMode(unsigned char c)
 {
 	int p;
 	int s;

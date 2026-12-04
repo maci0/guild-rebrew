@@ -31,19 +31,19 @@ typedef struct {
 
 extern pos14_7f4c00 gm_GameTime;
 
-void __cdecl he_FreeAction(char* s);
-void __cdecl io_FormatTextBuffer(char* buf, char* fmt, ...);
-unsigned short __cdecl gm_RandomMod(int n);
-float __cdecl gm_RandomFloat01(void);
-int __cdecl gm_GetBuildingTechEffect(Home* h, int a, int b);
-void __cdecl he_HandleAccidentOutcome(char* s, Player* p, Player* q, Home* h, float v, int f);
-void __cdecl gm_AddTime(Clock* c, int a, int b, int d);
+void he_FreeAction(char* s);
+void io_FormatTextBuffer(char* buf, char* fmt, ...);
+unsigned short gm_RandomMod(int n);
+float gm_RandomFloat01(void);
+int gm_GetBuildingTechEffect(Home* h, int a, int b);
+void he_HandleAccidentOutcome(char* s, Player* p, Player* q, Home* h, float v, int f);
+void gm_AddTime(Clock* c, int a, int b, int d);
 
 /* One step of the accident simulation: walks twelve players in a
  * pseudo-random order and rolls an accident for each. */
 /* ADDRESS: GOLDDE 0x0053abd0 */
 /* ADDRESS: GOLD 0x0054c7c0 */
-void __cdecl RunSimUnfall(char* s)
+void RunSimUnfall(char* s)
 {
 	float f;
 	int count;

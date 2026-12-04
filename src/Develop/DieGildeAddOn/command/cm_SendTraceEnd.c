@@ -1,12 +1,12 @@
 
 
 
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
-void __cdecl strncpy(void*, int, int);
+void strncpy(void*, int, int);
 
 /* ADDRESS: GOLDDE 0x004b2900 */
-void __cdecl cm_SendTraceEnd(int source)
+void cm_SendTraceEnd(int source)
 {
 	char buf[0x9c];
 

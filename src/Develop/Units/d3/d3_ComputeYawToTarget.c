@@ -2,14 +2,14 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 
-void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
+void d3_TransformPoint(char* src, char* pos, float* out);
 
 extern float d3_UnitAxisVectors[3];
 
 /* ADDRESS: GOLD 0x00448ac0 */
 /* ADDRESS: GOLDTL 0x00444700 */
 /* ADDRESS: GOLDDE 0x0043c490 */
-float __cdecl d3_ComputeYawToTarget(char* obj, float* target)
+float d3_ComputeYawToTarget(char* obj, float* target)
 {
 	float pos[4];
 	float td[4];

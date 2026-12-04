@@ -7,27 +7,27 @@ typedef unsigned char  u8;
 typedef unsigned short u16;
 typedef unsigned int   u32;
 #include "Develop/DieGildeAddOn/game/client_actions.h"
-void* __cdecl d2_LoadForm(short a, short b, char* c);
-void __cdecl d2_CenterDialogWindows(int a);
-void __cdecl d2_SetForm(int a, int b);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int a, int b, int c);
-int __cdecl gm_AmountToUnits(int a, unsigned char b);
-int __cdecl gm_ConvertUnitsToAmount(int a, unsigned char index);
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-int __cdecl main_RunFrameLoop(void* a, int b);
-int __cdecl d2_GetControlValue(int a);
-int __cdecl gm_QueryEntitySum(int a, unsigned char b);
-int __cdecl gm_AccumulateTyped2(int a);
-void __cdecl d2_CreateGuiWindow(int a, ...);
-void __cdecl cm_RequestMoveCredits(int a, int b, char c, int d);
-void __cdecl cm_BeginPacketFieldDelta(void* a, int b);
-void __cdecl cm_AppendPacketFieldDelta(int a, int b, int c, void* d);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl d2_DestroyForm(int a);
+void* d2_LoadForm(short a, short b, char* c);
+void d2_CenterDialogWindows(int a);
+void d2_SetForm(int a, int b);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int a, int b, int c);
+int gm_AmountToUnits(int a, unsigned char b);
+int gm_ConvertUnitsToAmount(int a, unsigned char index);
+void d2_SetOverlayAnimation(int a, int b);
+int main_RunFrameLoop(void* a, int b);
+int d2_GetControlValue(int a);
+int gm_QueryEntitySum(int a, unsigned char b);
+int gm_AccumulateTyped2(int a);
+void d2_CreateGuiWindow(int a, ...);
+void cm_RequestMoveCredits(int a, int b, char c, int d);
+void cm_BeginPacketFieldDelta(void* a, int b);
+void cm_AppendPacketFieldDelta(int a, int b, int c, void* d);
+void cm_RequestChangeAttribute(void);
+void d2_DestroyForm(int a);
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_SetElementValue(int element, ...);
+void d2_SetElementValue(int element, ...);
 #define FREIGABE_FORM ((char*)0x62babc)
 #define FREIGABE_REGIONS 0x7e3f94
 #define FREIGABE_PENDING (*(int*)0x6f22dc)
@@ -45,7 +45,7 @@ void __cdecl d2_SetElementValue(int element, ...);
 
 /* ADDRESS: GOLDTL 0x005a4bb0 */
 /* ADDRESS: GOLDDE 0x005898c0 */
-void __cdecl d2_RunKreditFreigabeDialog(char* o)
+void d2_RunKreditFreigabeDialog(char* o)
 {
     char* dlg;
     int have;

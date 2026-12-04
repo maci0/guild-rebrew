@@ -2,13 +2,13 @@
 extern int* d3_InteriorSupermap;
 extern char g_67a448[];
 
-int __cdecl sprintf(char*, char*, ...);
-void __cdecl d3_RebuildFloorMeshes(int);
-void __cdecl d3_UniverseFloorInitNoop(int);
-void __cdecl d3sm_Rebuild(int, int);
+int sprintf(char*, char*, ...);
+void d3_RebuildFloorMeshes(int);
+void d3_UniverseFloorInitNoop(int);
+void d3sm_Rebuild(int, int);
 
 /* ADDRESS: GOLDDE 0x004337f0 */
-char __cdecl d3_InitUniverse(int flags)
+char d3_InitUniverse(int flags)
 {
 	char buf[0x100];
 

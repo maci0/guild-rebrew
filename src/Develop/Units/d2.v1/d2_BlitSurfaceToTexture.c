@@ -47,15 +47,15 @@ typedef struct Desc {
 } Desc;
 // SIZE 0x5c
 
-char* __cdecl d2_CreateSurface(Desc* d, int kind);
-int __cdecl d2_BlitSurfaceCore(int x, int y, int w, int h, void* a, int sx, int sy, void* b);
-void __cdecl d2_ReleaseSurface(char* img);
-void __cdecl d2_LockSurface(Target* t);
-void __cdecl d2_UnlockSurface(Target* t);
+char* d2_CreateSurface(Desc* d, int kind);
+int d2_BlitSurfaceCore(int x, int y, int w, int h, void* a, int sx, int sy, void* b);
+void d2_ReleaseSurface(char* img);
+void d2_LockSurface(Target* t);
+void d2_UnlockSurface(Target* t);
 #endif
 
 /* ADDRESS: GOLD 0x00479600 */
-int __cdecl d2_BlitSurfaceToTexture(int x, int y, int w, int h, Target* t, int sx, int sy, char* src)
+int d2_BlitSurfaceToTexture(int x, int y, int w, int h, Target* t, int sx, int sy, char* src)
 {
 #if defined(REBREW_GOLD)
 	int source[4];

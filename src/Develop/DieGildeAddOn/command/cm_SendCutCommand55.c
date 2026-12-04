@@ -4,12 +4,12 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/cm_cut_command55.h"
-int __cdecl cm_EnqueueClientPacket(void* p);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordIn32SlotTable(int id);
+int cm_EnqueueClientPacket(void* p);
+ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int id);
 
 /* ADDRESS: GOLDTL 0x004c6940 */
 /* ADDRESS: GOLDDE 0x004b4140 */
-int __cdecl cm_SendCutCommand55(void* entity, int kind, void* data)
+int cm_SendCutCommand55(void* entity, int kind, void* data)
 {
 	char buf[0x9c];
 	CM_CUT_COMMAND55* buf_record = (CM_CUT_COMMAND55*) buf;

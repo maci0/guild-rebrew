@@ -1,8 +1,8 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-void __cdecl fcn_0045d680(void *p, int flag);
+void fcn_0045d680(void *p, int flag);
 extern int gm_GameTicks;
 /* ADDRESS: GOLD 0x0045da20 */
-void *__cdecl fcn_0045da20(unsigned int a, unsigned int b, unsigned int c)
+void *fcn_0045da20(unsigned int a, unsigned int b, unsigned int c)
 {
     char *p = m_alloc(0xacc, "d3_sky:Create");
     if (p) {

@@ -5,11 +5,11 @@
 #pragma optimize("y", off)
 #include <stdlib.h>
 #include <string.h>
-typedef int (__cdecl *INDEXFN)(int count, int ptr);
+typedef int (*INDEXFN)(int count, int ptr);
 typedef int (__stdcall *VTBLFN)(void *self, int a, int b, int c, int d,
 	void *rec, int *out);
 
-extern char __cdecl d3_ShowDisplaySetupDialog(int a, int b);
+extern char d3_ShowDisplaySetupDialog(int a, int b);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4186b0: addresses read from its body (D18) */
 #define ADDR_6B5DDC 0x65f0fc
@@ -18,7 +18,7 @@ extern char __cdecl d3_ShowDisplaySetupDialog(int a, int b);
 #endif
 /* ADDRESS: GOLDTL 0x0041a970 */
 /* ADDRESS: GOLDDE 0x004186b0 */
-char __cdecl d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char windowed, unsigned char triple_buffer)
+char d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned char windowed, unsigned char triple_buffer)
 {
 	int ready;
 	int slot;

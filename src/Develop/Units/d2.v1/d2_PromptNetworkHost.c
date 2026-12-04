@@ -7,18 +7,18 @@ extern char g_6a3a34[];
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_GetWindowListItem(int, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+int d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
-char* __cdecl d2_GetControlValue(int);
-void __cdecl d2_DestroyForm(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(int (*)(void), int);
+char* d2_GetControlValue(int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x00520fc0 */
-int __cdecl d2_PromptNetworkHost(void)
+int d2_PromptNetworkHost(void)
 {
 	int ok;
 	char buf[0x104];

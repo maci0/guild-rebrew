@@ -17,9 +17,9 @@ typedef struct Sel {
 
 
 
-int __cdecl amt_CollectOfficeCandidates(int k, int max, char** out);
-int __cdecl d2_BuildPersonStatusDesc(Sel* s);
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
+int amt_CollectOfficeCandidates(int k, int max, char** out);
+int d2_BuildPersonStatusDesc(Sel* s);
+int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
@@ -30,7 +30,7 @@ int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char
  * function at 0x5cc100 (314 bytes). */
 /* ADDRESS: GOLDTL 0x005cbfb0 */
 /* ADDRESS: GOLDDE 0x005ada40 */
-unsigned int __cdecl d2_CollectOfficePeers(char* e, unsigned int max, Sel* out, void* q)
+unsigned int d2_CollectOfficePeers(char* e, unsigned int max, Sel* out, void* q)
 {
 	int m;
 	unsigned int n;

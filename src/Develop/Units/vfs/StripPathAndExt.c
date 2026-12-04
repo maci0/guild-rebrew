@@ -2,10 +2,10 @@
 
 
 
-char* __cdecl strchr(const char*, int);
+char* strchr(const char*, int);
 
 /* ADDRESS: GOLDDE 0x00401040 */
-char* __cdecl StripPathAndExt(char* path)
+char* StripPathAndExt(char* path)
 {
 	char* p;
 	char* q;

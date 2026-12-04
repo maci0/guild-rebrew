@@ -9,12 +9,12 @@
 #define VA_40EFF0 0x40eff0
 #endif
 
-void __cdecl evt_LogScriptError(char* script, unsigned int position, const char* message);
+void evt_LogScriptError(char* script, unsigned int position, const char* message);
 
 /* ADDRESS: GOLD 0x0040e0e0 */
 /* ADDRESS: GOLDTL 0x0040eff0 */
 /* ADDRESS: GOLDDE 0x0040ddf0 */
-int __cdecl AttachAnimLooped(char** character, char** animation, int* kind)
+int AttachAnimLooped(char** character, char** animation, int* kind)
 {
     D3_ANIMATION_OPTIONS options;
     char path[256];

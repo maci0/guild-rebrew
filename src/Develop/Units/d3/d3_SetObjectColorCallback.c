@@ -1,4 +1,4 @@
-void __cdecl d3_ChangeObjectTransparency(char* a, char* e, int v);
+void d3_ChangeObjectTransparency(char* a, char* e, int v);
 
 #if defined(REBREW_GOLD)
 #define D3_COLOR_OBJ_COUNT_OFF 0x96c
@@ -10,7 +10,7 @@ void __cdecl d3_ChangeObjectTransparency(char* a, char* e, int v);
 
 /* ADDRESS: GOLDTL 0x0043a540 */
 /* ADDRESS: GOLDDE 0x00433450 */
-char __cdecl d3_SetObjectColorCallback(char* a, int* v)
+char d3_SetObjectColorCallback(char* a, int* v)
 {
 	unsigned int i;
 

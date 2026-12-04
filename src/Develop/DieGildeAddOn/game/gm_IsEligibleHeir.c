@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-int __cdecl gm_CheckEntityAgeLimit(unsigned short id);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a1);
+int gm_CheckEntityAgeLimit(unsigned short id);
+ENTITY_SLOT* gm_LookupEntityRecordById(int a1);
 
 /* ADDRESS: GOLDTL 0x00509480 */
-int __cdecl gm_IsEligibleHeir(char* a, char* b)
+int gm_IsEligibleHeir(char* a, char* b)
 {
 	ENTITY_SLOT* other; int* refs; int* p;
 	int age_diff;

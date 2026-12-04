@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int __cdecl cut_FindCutsceneById(int);
+int cut_FindCutsceneById(int);
 
 /* ADDRESS: GOLD 0x004c9400 */
-int __cdecl fcn_004c9400(int *s, unsigned char *flag)
+int fcn_004c9400(int *s, unsigned char *flag)
 {
 	if (cut_FindCutsceneById(s[4]) == 0)
 		return 1;

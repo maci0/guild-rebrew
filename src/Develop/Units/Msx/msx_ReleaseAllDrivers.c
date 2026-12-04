@@ -6,7 +6,7 @@
 
 
 /* ADDRESS: GOLDDE 0x00424d60 */
-int __cdecl msx_ReleaseAllDrivers(void)
+int msx_ReleaseAllDrivers(void)
 {
 	int r = 0;
 	int a;

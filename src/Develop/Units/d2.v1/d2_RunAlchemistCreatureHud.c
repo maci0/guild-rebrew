@@ -8,11 +8,11 @@ extern char g_6aa684[];
 extern char g_6aa674[];
 extern char g_6aa668[];
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
 
 /* ADDRESS: GOLDDE 0x005841c0 */
-void __cdecl d2_RunAlchemistCreatureHud(int entity, int mode)
+void d2_RunAlchemistCreatureHud(int entity, int mode)
 {
 	int option;
 

@@ -1,14 +1,14 @@
 extern int gm_GameTime;
 extern char gm_ActiveTownIndex;
 
-int __cdecl gm_MapEntityStatRange(int);
-void __cdecl gm_GetLawEntry(int, int*);
-float __cdecl gm_GetBuildingLevelRatio(void);
-int __cdecl gm_GetGuildHall(int);
-int __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl gm_SumQueryEntryValues(int, char);
-int __cdecl amt_CalcTotalOfficeSalaries(void);
-int __cdecl gm_RandomMod(int);
+int gm_MapEntityStatRange(int);
+void gm_GetLawEntry(int, int*);
+float gm_GetBuildingLevelRatio(void);
+int gm_GetGuildHall(int);
+int gm_QueryEntities(int, int, int, int, int);
+int gm_SumQueryEntryValues(int, char);
+int amt_CalcTotalOfficeSalaries(void);
+int gm_RandomMod(int);
 
 extern double dbl_0_66;
 extern float flt_0_22;
@@ -17,7 +17,7 @@ extern float flt_0_44;
 extern float flt_0_66;
 /* ADDRESS: GOLDTL 0x00490c90 */
 /* ADDRESS: GOLDDE 0x0047fb40 */
-int __cdecl ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
+int ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
 {
 	int v5[9];
 	int mode;

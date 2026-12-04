@@ -18,10 +18,10 @@ extern char g_6a57ec[];
 extern char g_6a57d8[];
 extern unsigned char g_slot_table[414720];
 
-char* __cdecl gm_SearchTable67(int id);
-unsigned short* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl d3_FindSceneObject(int a, int b, int c, char* name);
-void __cdecl he_CreateGfxInfo(unsigned char* p, char* fmt, int v);
+char* gm_SearchTable67(int id);
+unsigned short* gm_LookupEntityRecordById(int id);
+int d3_FindSceneObject(int a, int b, int c, char* name);
+void he_CreateGfxInfo(unsigned char* p, char* fmt, int v);
 
 #if defined(REBREW_GOLD)
 #define g_7766bb (*(unsigned char*)0x006f361b)
@@ -35,13 +35,13 @@ void __cdecl he_CreateGfxInfo(unsigned char* p, char* fmt, int v);
 #define g_6a57f8 ((char*)0x006267a8)
 #define g_6a57ec ((char*)0x0062679c)
 #define g_6a57d8 ((char*)0x00626788)
-char* __cdecl d3_FindSceneObjectGold(char* o, int flags, char* ptr, char* name);
+char* d3_FindSceneObjectGold(char* o, int flags, char* ptr, char* name);
 #define d3_FindSceneObject d3_FindSceneObjectGold
 #endif
 
 /* ADDRESS: GOLD 0x0053eb10 */
 /* ADDRESS: GOLDDE 0x0052ced0 */
-void __cdecl he_CreateEventGfxInfo(HE_ACTION* event)
+void he_CreateEventGfxInfo(HE_ACTION* event)
 {
 	BUILDING_RECORD* r;
 	unsigned short* o;

@@ -33,10 +33,10 @@ typedef struct {
 
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
-int __cdecl d3_CreateObjectAnimation(char*, D3_OBJ_ANIM_FLAGS, int, D3_OBJ_ANIM_FRAME*);
+int d3_CreateObjectAnimation(char*, D3_OBJ_ANIM_FLAGS, int, D3_OBJ_ANIM_FRAME*);
 
 /* ADDRESS: GOLDTL 0x004092d0 */
-int __cdecl ch_StartTurn90Animation(char* owner, float angle)
+int ch_StartTurn90Animation(char* owner, float angle)
 {
 	D3_OBJ_ANIM_FRAME frames[2];
 	int type;

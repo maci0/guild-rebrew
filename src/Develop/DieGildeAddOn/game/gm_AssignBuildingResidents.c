@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
-void __cdecl gv_IsGraveSlotFree();
+void gv_IsGraveSlotFree();
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include <string.h>
 extern char* lpGebaeudePROT;
@@ -10,13 +10,13 @@ extern char* g_14a62d8[];
 extern char* g_14a5dbc[];
 extern char* gm_FemaleNames[];
 
-int __cdecl gm_RandomMod(int n);
-GV_SLOT_ENTRY* __cdecl FindSlotEntryFiltered(int mode, void* table, int flags, void* filter, int extra);
-char* __cdecl gm_FindOrAllocHeadSet(int gender, int age);
+int gm_RandomMod(int n);
+GV_SLOT_ENTRY* FindSlotEntryFiltered(int mode, void* table, int flags, void* filter, int extra);
+char* gm_FindOrAllocHeadSet(int gender, int age);
 
 /* ADDRESS: GOLDTL 0x004f1ad0 */
 /* ADDRESS: GOLDDE 0x004ddb90 */
-int __cdecl gm_AssignBuildingResidents(BUILDING_RECORD* building, int count)
+int gm_AssignBuildingResidents(BUILDING_RECORD* building, int count)
 {
 	GV_SLOT_ENTRY* hit;
 	char* tbl;

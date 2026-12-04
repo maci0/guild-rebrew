@@ -13,7 +13,7 @@ extern float g_67bc20;
 
 /* ADDRESS: GOLDTL 0x00516be0 */
 /* ADDRESS: GOLDDE 0x00501650 */
-void __cdecl d3_SetExteriorLightingDefaults(void)
+void d3_SetExteriorLightingDefaults(void)
 {
 	g_67bbec = 1.0f;
 	g_67bbf0 = 1.0f;

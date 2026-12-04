@@ -4,7 +4,7 @@
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
-void __cdecl ch_TakingObject(CH_ACTION* t);
+void ch_TakingObject(CH_ACTION* t);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
 #if defined(REBREW_GOLD)
@@ -15,7 +15,7 @@ void __cdecl ch_TakingObject(CH_ACTION* t);
 #endif
 
 /* ADDRESS: GOLDDE 0x00405c50 */
-int __cdecl ch_QueueTakeObjectLeft(char* e, const char* name, char* src, int param)
+int ch_QueueTakeObjectLeft(char* e, const char* name, char* src, int param)
 {
 	CH_ACTION* t;
 	char* s;

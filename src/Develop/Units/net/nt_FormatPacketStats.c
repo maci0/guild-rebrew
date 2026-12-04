@@ -8,7 +8,7 @@
 
 /* ADDRESS: GOLDTL 0x00420bf0 */
 /* ADDRESS: GOLDDE 0x0041db50 */
-void __cdecl nt_FormatPacketStats(void)
+void nt_FormatPacketStats(void)
 {
 	unsigned int i;
 	char buf[256];

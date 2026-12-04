@@ -41,11 +41,11 @@ struct ACTION_MSG {
 
 #include <string.h>
 
-int __cdecl he_StartHandlungSearch(int, int, int);
-void __cdecl cm_SendCopyEntityData(struct ACTION_MSG*);
+int he_StartHandlungSearch(int, int, int);
+void cm_SendCopyEntityData(struct ACTION_MSG*);
 
 /* ADDRESS: GOLDDE 0x0052d720 */
-void __cdecl he_EnsureAction0x7a(void)
+void he_EnsureAction0x7a(void)
 {
 	struct ACTION_MSG m;
 

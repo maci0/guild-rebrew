@@ -5,21 +5,21 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-char* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl he_AssignActionSlot(int, int, int, char*);
-int __cdecl gm_IsEntityAtBuilding(char*, char*);
-void __cdecl he_FreeAction(char* unit);
-int __cdecl gm_ResolveEntityById(void**, void**, void**, int);
-unsigned short* __cdecl gm_SetupEntityQuery(unsigned char*);
-void __cdecl cm_SendCancelCharacterActions(int);
-int __cdecl ch_StartMovement(int, int, int, char*, int, char*);
-void __cdecl cm_RequestPlayAnimation(int, char*, int);
-void __cdecl gm_AddTime(void*, int, int, int);
-int __cdecl gm_RandomMod(int);
+char* gm_LookupEntityRecordById(int id);
+void he_AssignActionSlot(int, int, int, char*);
+int gm_IsEntityAtBuilding(char*, char*);
+void he_FreeAction(char* unit);
+int gm_ResolveEntityById(void**, void**, void**, int);
+unsigned short* gm_SetupEntityQuery(unsigned char*);
+void cm_SendCancelCharacterActions(int);
+int ch_StartMovement(int, int, int, char*, int, char*);
+void cm_RequestPlayAnimation(int, char*, int);
+void gm_AddTime(void*, int, int, int);
+int gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x0057d0d0 */
 /* ADDRESS: GOLDDE 0x00562f00 */
-void __cdecl he_UpdateEvent0a1(char* entity)
+void he_UpdateEvent0a1(char* entity)
 {
 	int found;
 	int mode;

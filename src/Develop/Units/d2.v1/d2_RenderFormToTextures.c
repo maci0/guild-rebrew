@@ -10,32 +10,32 @@ extern int g_1040494;
 extern int g_7725ec;
 extern char s_67d7a0[];
 
-void __cdecl ReportClientMessage(char* text);
-void __cdecl d2_ClearOwnerDirtyRects(char* base);
-void __cdecl d2_DrawField(int idx, int surf);
-void __cdecl d2_DrawValueGauge(int idx, int surf);
-void __cdecl d2_DrawWordWrappedText(int x, int y, int w, int h, char* surf, char* text, int flags);
-void __cdecl d2_DrawWindow(int idx, char* surf);
-int __cdecl d2_GetElementResourceSize(int slot, int* w, int* h);
-void __cdecl d2_SelectFont(int idx);
-int __cdecl d2_BlitBufferToSurface(int x, int y, int w, int h, char* src, int sx, int sy, char* t);
-void __cdecl d2_SetClipRect(int left, int top, int right, int bottom);
-void __cdecl d2_FlushQueuedQuads(int a, int b, char* surf);
-void __cdecl d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
-void __cdecl d2_DrawHighlightSprite(int x, int y, int surf, char* font, int c);
-void __cdecl d2_DrawAnimationSlot(int idx, int surf);
+void ReportClientMessage(char* text);
+void d2_ClearOwnerDirtyRects(char* base);
+void d2_DrawField(int idx, int surf);
+void d2_DrawValueGauge(int idx, int surf);
+void d2_DrawWordWrappedText(int x, int y, int w, int h, char* surf, char* text, int flags);
+void d2_DrawWindow(int idx, char* surf);
+int d2_GetElementResourceSize(int slot, int* w, int* h);
+void d2_SelectFont(int idx);
+int d2_BlitBufferToSurface(int x, int y, int w, int h, char* src, int sx, int sy, char* t);
+void d2_SetClipRect(int left, int top, int right, int bottom);
+void d2_FlushQueuedQuads(int a, int b, char* surf);
+void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
+void d2_DrawHighlightSprite(int x, int y, int surf, char* font, int c);
+void d2_DrawAnimationSlot(int idx, int surf);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00474e70 */
-void __cdecl d2_RenderFormToTextures(int slot)
+void d2_RenderFormToTextures(int slot)
 {
 	/* Stub: native provider identity restored; body not recovered. */
 }
 #else
 /* ADDRESS: GOLDTL 0x00471490 */
 /* ADDRESS: GOLDDE 0x00464990 */
-void __cdecl d2_RenderFormToTextures(int k)
+void d2_RenderFormToTextures(int k)
 {
 	char** pp;
 	int saved;

@@ -6,7 +6,7 @@ __declspec(dllimport) int __stdcall WritePrivateProfileStringA(const char *, con
 
 /* ADDRESS: GOLDTL 0x005e12d0 */
 /* ADDRESS: GOLDDE 0x005c2830 */
-void __cdecl io_SaveIniSettings(void)
+void io_SaveIniSettings(void)
 {
     char v1[32];
     _itoa(*(unsigned char *)((int) &g_77534c + 0x1319),v1,10);

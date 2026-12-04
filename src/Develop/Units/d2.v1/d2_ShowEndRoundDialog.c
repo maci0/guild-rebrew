@@ -4,14 +4,14 @@ extern int g_774960;
 
 
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl main_ExitToFrameHandler(void*);
-void __cdecl main_RunGameLoop(void);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+void main_ExitToFrameHandler(void*);
+void main_RunGameLoop(void);
 
-void __cdecl d2_ShowEndRoundDialog(void)
+void d2_ShowEndRoundDialog(void)
 {
 	int h;
 	int q;

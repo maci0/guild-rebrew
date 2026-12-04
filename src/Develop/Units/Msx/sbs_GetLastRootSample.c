@@ -1,6 +1,6 @@
 
 /* ADDRESS: GOLDTL 0x004239e0 */
-int* __cdecl sbs_GetLastRootSample(void)
+int* sbs_GetLastRootSample(void)
 {
 	int* p;
 	int* result;

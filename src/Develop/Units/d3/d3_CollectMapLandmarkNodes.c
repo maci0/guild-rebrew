@@ -3,10 +3,10 @@
 extern float d3_UnitAxisVectors[3];
 
 
-void __cdecl d3_TransformDirection(char* node, float* in, float* out);
+void d3_TransformDirection(char* node, float* in, float* out);
 
 /* ADDRESS: GOLDTL 0x005bd970 */
-int __cdecl d3_CollectMapLandmarkNodes(char* node, char* entries)
+int d3_CollectMapLandmarkNodes(char* node, char* entries)
 {
 	float v4[4];
 	double angle;

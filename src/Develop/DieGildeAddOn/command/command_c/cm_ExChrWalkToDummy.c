@@ -4,15 +4,15 @@
 extern int d3_CurrentContextIndex;
 extern char g_1043695[];
 
-char* __cdecl ch_FindCharacterByName(char*);
-char* __cdecl gm_FindRecordById(int);
-char* __cdecl gm_SearchTable67(int);
-int __cdecl init_EnsureObjektSceneContext(char*);
-int __cdecl init_AllocateGebaeudeSceneSlot(char*);
-void __cdecl d3_SelectSceneContext(int, int);
-char* __cdecl d3_FindSceneObject(int, int, int, char*);
-void __cdecl ch_QueueStandUpAnimation(char*, char*);
-char* __cdecl ch_CreateAction(char*, int, int);
+char* ch_FindCharacterByName(char*);
+char* gm_FindRecordById(int);
+char* gm_SearchTable67(int);
+int init_EnsureObjektSceneContext(char*);
+int init_AllocateGebaeudeSceneSlot(char*);
+void d3_SelectSceneContext(int, int);
+char* d3_FindSceneObject(int, int, int, char*);
+void ch_QueueStandUpAnimation(char*, char*);
+char* ch_CreateAction(char*, int, int);
 
 
 #if defined(REBREW_GOLD)
@@ -27,7 +27,7 @@ char* __cdecl ch_CreateAction(char*, int, int);
 
 /* ADDRESS: GOLDTL 0x004ca3d0 */
 /* ADDRESS: GOLDDE 0x004b7bb0 */
-int __cdecl cm_ExChrWalkToDummy(char* a1, char* a2)
+int cm_ExChrWalkToDummy(char* a1, char* a2)
 {
 	int saved;
 	char buf[0x80];

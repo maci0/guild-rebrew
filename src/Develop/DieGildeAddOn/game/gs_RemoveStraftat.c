@@ -16,12 +16,12 @@ extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-int __cdecl FindStraftatIndexById(int key);
-char* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl he_NotifyStraftatExpired(Obj* o, char* p);
+int FindStraftatIndexById(int key);
+char* gm_LookupEntityRecordById(int id);
+void he_NotifyStraftatExpired(Obj* o, char* p);
 
 /* ADDRESS: GOLDDE 0x004e19b0 */
-int __cdecl gs_RemoveStraftat(int key, int force)
+int gs_RemoveStraftat(int key, int force)
 {
 	int idx;
 	char* targetEntity;

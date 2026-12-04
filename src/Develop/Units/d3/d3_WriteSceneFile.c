@@ -7,20 +7,20 @@ extern char* g_6338c4;
 extern int g_fc52f0;
 extern int d3_SceneAmbientColor;
 extern void* vfs_RootDir;
-int __cdecl vfs_Tfopen(char*, const char*, int);
-void __cdecl vfs_WriteDword(int, unsigned int);
-void __cdecl vfs_WriteCString(int, char*);
-void __cdecl vfs_WriteVec3(int, int*);
-void __cdecl fcn_004011f0(int, unsigned char);
-int __cdecl d3_GetNextSceneNode(int);
-void __cdecl wr_object(int, int);
-void __cdecl d3_SaveFloor(int, char*);
+int vfs_Tfopen(char*, const char*, int);
+void vfs_WriteDword(int, unsigned int);
+void vfs_WriteCString(int, char*);
+void vfs_WriteVec3(int, int*);
+void fcn_004011f0(int, unsigned char);
+int d3_GetNextSceneNode(int);
+void wr_object(int, int);
+void d3_SaveFloor(int, char*);
 struct Event;
-void __cdecl d3_WriteEventTable(int, struct Event*);
-void __cdecl CloseVfsStream(int);
+void d3_WriteEventTable(int, struct Event*);
+void CloseVfsStream(int);
 
 /* ADDRESS: GOLD 0x0044aa10 */
-void __cdecl d3_WriteSceneFile(char* path, int supplied)
+void d3_WriteSceneFile(char* path, int supplied)
 {
     int stream;
     int node;

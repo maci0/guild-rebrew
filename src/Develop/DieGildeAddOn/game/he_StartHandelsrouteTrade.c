@@ -4,13 +4,13 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-void __cdecl he_FreeAction(char*);
-void __cdecl gm_AddTime(char*, int, int, int);
-OBJECT_INSTANCE* __cdecl gm_FindRecordById(int);
-int __cdecl cm_SendCopyEntityData(char*);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+void he_FreeAction(char*);
+void gm_AddTime(char*, int, int, int);
+OBJECT_INSTANCE* gm_FindRecordById(int);
+int cm_SendCopyEntityData(char*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
 
 #if defined(REBREW_GOLD)
 #define TRADE_OWNER_TABLE 0x770b80
@@ -22,7 +22,7 @@ ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 
 /* ADDRESS: GOLDTL 0x00572e40 */
 /* ADDRESS: GOLDDE 0x00558dc0 */
-void __cdecl he_StartHandelsrouteTrade(char* c)
+void he_StartHandelsrouteTrade(char* c)
 {
 	char buf[0xf8];
 	HE_ACTION_RECORD* x;

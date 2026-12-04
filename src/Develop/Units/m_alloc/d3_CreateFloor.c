@@ -5,14 +5,14 @@ extern char str_d3_fl_Texture[14];
 
 extern char str_empty[];
 
-void* __cdecl m_alloc(int size, char* tag);
-void __cdecl d3_LoadFloorTexture(int* obj, char* name, int flag);
-void __cdecl d3_InitFloorGrid(int* obj);
+void* m_alloc(int size, char* tag);
+void d3_LoadFloorTexture(int* obj, char* name, int flag);
+void d3_InitFloorGrid(int* obj);
 
 #pragma optimize("y", off)
 
 /* ADDRESS: GOLDTL 0x004400b0 */
-int* __cdecl d3_CreateFloor(int gridSize, char* a1, char* a2, char** a3, float a4, float a5)
+int* d3_CreateFloor(int gridSize, char* a1, char* a2, char** a3, float a4, float a5)
 {
 	int* obj;
 	char* p;

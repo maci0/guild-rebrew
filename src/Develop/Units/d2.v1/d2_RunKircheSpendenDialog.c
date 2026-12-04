@@ -16,32 +16,32 @@ typedef struct {
 	char rest[0x213];
 } Entry5aa;
 
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-int __cdecl gm_AccumulateTyped2(char*);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl d2_GetControlValue(int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_CreateGuiWindow(int, int, int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-int __cdecl gm_AmountToUnits(int, unsigned char);
-int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
-int __cdecl gm_CheckEntityStock(void*, int, unsigned char);
-void __cdecl d2_ClampAmountToRange(int, int, int, int*);
-int __cdecl io_FormatTextBuffer(char*, char*, ...);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl main_RunFrameLoop(void*, int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
+int gm_CalcPersonWealth(unsigned short);
+int gm_AccumulateTyped2(char*);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
+int d2_GetControlValue(int);
+int d2_GetWindowListItem(int, int, int);
+void d2_CreateGuiWindow(int, int, int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_InitWindowBounds(int);
+void cm_RequestMoveCredits(int, int, char, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+int gm_AmountToUnits(int, unsigned char);
+int gm_ConvertUnitsToAmount(int, unsigned char);
+int gm_CheckEntityStock(void*, int, unsigned char);
+void d2_ClampAmountToRange(int, int, int, int*);
+int io_FormatTextBuffer(char*, char*, ...);
+int d2_ShowModalMessageBox(char*, int);
+int main_RunFrameLoop(void*, int);
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_UpdateWindowSpriteBounds(int);
-void __cdecl d2_SetElementValue(int, ...);
+void d2_UpdateWindowSpriteBounds(int);
+void d2_SetElementValue(int, ...);
 #define SPEND_FORM ((char*)0x62beb8)
 #define SPEND_FORMAT ((char*)0x5f320c)
 #define SPEND_BOUNDS d2_UpdateWindowSpriteBounds
@@ -66,7 +66,7 @@ void __cdecl d2_SetElementValue(int, ...);
 /* ADDRESS: GOLD 0x005a1c40 */
 /* ADDRESS: GOLDTL 0x005aaf60 */
 /* ADDRESS: GOLDDE 0x0058fa70 */
-void __cdecl d2_RunKircheSpendenDialog(char* gebaeude)
+void d2_RunKircheSpendenDialog(char* gebaeude)
 {
 	char buf[512];
 	int dlg;

@@ -5,10 +5,10 @@
 #include "Develop/DieGildeAddOn/game/ch_character_record.h"
 extern char* evt_CurrentScript;
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
+void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040b740 */
-char* __cdecl CreateCharacter(char** a, float* b, float* c, float* d)
+char* CreateCharacter(char** a, float* b, float* c, float* d)
 {
 	float v[4];
 	char* o;

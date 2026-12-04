@@ -6,15 +6,15 @@ struct D3_ANIM_FRAME {
 };
 // SIZE 0xc0
 
-void __cdecl d3_SetNodePosition(char* node, float* v);
-void __cdecl d3_SetObjectRotation(char* node, float* v);
+void d3_SetNodePosition(char* node, float* v);
+void d3_SetObjectRotation(char* node, float* v);
 
 #define D3_ANIM_FRAMES(anim) (*(struct D3_ANIM_FRAME**) (*(char**) ((anim) + 0x68) + 0x15c))
 
 /* ADDRESS: GOLD 0x004315c0 */
 /* ADDRESS: GOLDTL 0x004311a0 */
 /* ADDRESS: GOLDDE 0x0042a8b0 */
-void __cdecl d3_ApplyAnimDelta(char* node, char* anim, int from, int to, int flags)
+void d3_ApplyAnimDelta(char* node, char* anim, int from, int to, int flags)
 {
 	float d[4];
 	float v[4];

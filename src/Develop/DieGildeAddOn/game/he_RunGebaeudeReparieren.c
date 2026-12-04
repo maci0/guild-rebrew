@@ -6,19 +6,19 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern int gm_GameTime;
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl gm_GetElapsedMinutes(void*, void*);
-void __cdecl gm_AdjustGebaeudeCondition(void*, int);
-char* __cdecl gm_FindBuildingOwner(void*);
-void __cdecl gm_AddTime(void*, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, void*);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl he_FreeAction(void*);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+int gm_GetElapsedMinutes(void*, void*);
+void gm_AdjustGebaeudeCondition(void*, int);
+char* gm_FindBuildingOwner(void*);
+void gm_AddTime(void*, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, void*);
+void cm_RequestChangeBits(int, int, int, int, int);
+void he_FreeAction(void*);
 
 /* ADDRESS: GOLDTL 0x005639a0 */
 /* ADDRESS: GOLDDE 0x00549b70 */
-void __cdecl he_RunGebaeudeReparieren(int a)
+void he_RunGebaeudeReparieren(int a)
 {
 	char buf[0x100];
 	BUILDING_RECORD* r;

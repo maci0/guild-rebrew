@@ -2,7 +2,7 @@
 
 #include <string.h>
 
-char* __cdecl sbs_FindSet(char* s)
+char* sbs_FindSet(char* s)
 {
 	char* g;
 	char* p;

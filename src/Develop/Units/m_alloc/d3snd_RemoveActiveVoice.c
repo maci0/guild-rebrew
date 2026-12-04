@@ -13,7 +13,7 @@ struct ACTIVE_VOICE_NODE {
 
 
 /* ADDRESS: GOLDTL 0x004c0a10 */
-void __cdecl d3snd_RemoveActiveVoice(int* key)
+void d3snd_RemoveActiveVoice(int* key)
 {
 	ACTIVE_VOICE_NODE* prev;
 	ACTIVE_VOICE_NODE* p;

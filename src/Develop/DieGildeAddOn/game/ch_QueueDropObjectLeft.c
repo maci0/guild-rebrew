@@ -4,17 +4,17 @@
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
-void __cdecl ch_DroppingObject(CH_ACTION* t);
+void ch_DroppingObject(CH_ACTION* t);
 
 #if defined(REBREW_GOLD)
-#define CH_DROP_LEFT_CALLBACK ((void (__cdecl*)(CH_ACTION*))0x00405fb0)
+#define CH_DROP_LEFT_CALLBACK ((void (*)(CH_ACTION*))0x00405fb0)
 #else
 #define CH_DROP_LEFT_CALLBACK ch_DroppingObject
 #endif
 
 /* ADDRESS: GOLDDE 0x00405eb0 */
 /* ADDRESS: GOLD 0x00406170 */
-int __cdecl ch_QueueDropObjectLeft(char* e, const char* name, const char* name2, int param)
+int ch_QueueDropObjectLeft(char* e, const char* name, const char* name2, int param)
 {
 	CH_ACTION* t;
 

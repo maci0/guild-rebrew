@@ -32,17 +32,17 @@ struct stack_4291c0 {
 
 extern int g_6b7ec4;
 
-void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
-void __cdecl evt_RequestScriptExit(char* g);
-void __cdecl evt_ExecuteCommand(int);
-void __cdecl evt_EnterFunction(char*, int);
+void evt_LogScriptError(char* g, int h, const char* msg);
+void evt_RequestScriptExit(char* g);
+void evt_ExecuteCommand(int);
+void evt_EnterFunction(char*, int);
 
 
 /* Runs script statements until a block end (keyword 10), token type 12, or
  * the running flag at g+0x124 clears. */
 /* ADDRESS: GOLDTL 0x004291c0 */
 /* ADDRESS: GOLDDE 0x00423be0 */
-int __cdecl evt_ExecuteStatements(char* g)
+int evt_ExecuteStatements(char* g)
 {
 	struct tok_4291c0 t;
 	char msg[0x100];

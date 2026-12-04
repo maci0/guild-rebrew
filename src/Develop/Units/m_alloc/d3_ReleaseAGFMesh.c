@@ -15,11 +15,11 @@ struct D3_MESH_COM_IFACE {
 
 extern unsigned long d3_LastReleaseRefCount;
 
-void __cdecl d3_ReleaseTexture(char*);
+void d3_ReleaseTexture(char*);
 
 /* ADDRESS: GOLDTL 0x0044a120 */
 /* ADDRESS: GOLDDE 0x00440800 */
-void __cdecl d3_ReleaseAGFMesh(char* e)
+void d3_ReleaseAGFMesh(char* e)
 {
 	char* p;
 	int i;

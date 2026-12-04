@@ -8,7 +8,7 @@ extern int g_7e4310;
 
 
 /* ADDRESS: GOLDDE 0x0051d480 */
-void __cdecl d3_DrawSelectionBox(void)
+void d3_DrawSelectionBox(void)
 {
 	if (d3_SelectionBoxActive != 0) {
 		dd_BeginLines();

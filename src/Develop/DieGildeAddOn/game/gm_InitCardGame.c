@@ -47,14 +47,14 @@ extern Card_1007ce0 g_1007ce0[24];
 extern Player g_1007e60[2];
 extern char* g_14a62d8[];
 
-unsigned short __cdecl gm_RandomMod(int n);
-int __cdecl gm_FindHeadIconIndex(char* name);
-int __cdecl gm_SumQueryEntryValues(int a, unsigned char b);
-int __cdecl gm_AmountToUnits(int a, unsigned char b);
-int __cdecl gm_ConvertUnitsToAmount(int a, unsigned char b);
+unsigned short gm_RandomMod(int n);
+int gm_FindHeadIconIndex(char* name);
+int gm_SumQueryEntryValues(int a, unsigned char b);
+int gm_AmountToUnits(int a, unsigned char b);
+int gm_ConvertUnitsToAmount(int a, unsigned char b);
 
 /* ADDRESS: GOLDDE 0x004955b0 */
-int __cdecl gm_InitCardGame(char* owner, Game* game)
+int gm_InitCardGame(char* owner, Game* game)
 {
 	int i;
 	int j;

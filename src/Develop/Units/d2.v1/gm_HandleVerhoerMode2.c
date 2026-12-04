@@ -18,23 +18,23 @@ extern int g_14acb94;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl amt_SendAction0x45(char*, char*, int);
-void __cdecl d2_ShowModalMessageBox(int, int);
-unsigned short* __cdecl d2_RunOfficeListDialog(int, Query*, int, char*, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_CheckActionBlocker(char*, int);
-void __cdecl cm_StepCommandQueue(void);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+char* gm_LookupEntityRecordById(int);
+int amt_SendAction0x45(char*, char*, int);
+void d2_ShowModalMessageBox(int, int);
+unsigned short* d2_RunOfficeListDialog(int, Query*, int, char*, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int d2_CheckActionBlocker(char*, int);
+void cm_StepCommandQueue(void);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005bcc40 */
-int __cdecl gm_HandleVerhoerMode2(char* e, char* o)
+int gm_HandleVerhoerMode2(char* e, char* o)
 {
 	Query q;
 	int cancel;

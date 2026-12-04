@@ -41,11 +41,11 @@ typedef struct D3_ANIM_OBJ {
 	struct D3_ANIM_OBJ* parent;
 } D3_ANIM_OBJ;
 
-void __cdecl d3_UpdateObjectAnimPose(D3_ANIM_OBJ* o);
+void d3_UpdateObjectAnimPose(D3_ANIM_OBJ* o);
 
 /* ADDRESS: GOLDTL 0x0043a720 */
 /* ADDRESS: GOLDDE 0x004334e0 */
-char __cdecl d3_StartChildAnimByName(D3_ANIM_OBJ* o, char* name)
+char d3_StartChildAnimByName(D3_ANIM_OBJ* o, char* name)
 {
 	D3_ANIM_OBJ* p;
 	D3_ANIM_LIST* l;

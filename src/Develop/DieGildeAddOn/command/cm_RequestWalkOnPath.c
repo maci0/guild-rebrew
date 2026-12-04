@@ -1,10 +1,10 @@
 
 
 
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b3480 */
-void __cdecl cm_RequestWalkOnPath(int entity_id, int x, int y, int target_id)
+void cm_RequestWalkOnPath(int entity_id, int x, int y, int target_id)
 {
 	char buf[0x9c];
 

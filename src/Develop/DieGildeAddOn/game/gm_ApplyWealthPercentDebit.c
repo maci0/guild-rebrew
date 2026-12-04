@@ -1,17 +1,17 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-unsigned short __cdecl gm_RandomMod(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+unsigned short gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern double g_6629c8;
-int  __cdecl gm_HasActiveSpecialObject(void*, int);
-void __cdecl io_FormatTextBuffer(void*, int, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, int);
+int  gm_HasActiveSpecialObject(void*, int);
+void io_FormatTextBuffer(void*, int, int);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+void he_PostEntityMessage(int, int, void*, int, int, int);
 
 
 /* GOLDDE 0x004a5b10 is the folded German body of both handlers; bound to gm_ApplyWealthPercentCredit (O14, decisions.md D17). */
-int __cdecl gm_ApplyWealthPercentDebit(void* noticeRequest)
+int gm_ApplyWealthPercentDebit(void* noticeRequest)
 {
 	char buf[0x400];
 	double d;

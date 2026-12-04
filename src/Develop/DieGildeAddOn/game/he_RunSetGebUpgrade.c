@@ -2,16 +2,16 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_FindBuildingOwner(char*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl fcn_00545e80(int, int, char*, int, int, int, int, int, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl he_FreeAction(char*);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_FindBuildingOwner(char*);
+void io_FormatTextBuffer(char*, int, ...);
+void fcn_00545e80(int, int, char*, int, int, int, int, int, int);
+void cm_RequestChangeBits(int, int, int, int, int);
+void he_FreeAction(char*);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* ADDRESS: GOLDTL 0x00563cc0 */
 /* ADDRESS: GOLDDE 0x00549e70 */
-void __cdecl he_RunSetGebUpgrade(char* action)
+void he_RunSetGebUpgrade(char* action)
 {
 	char buf[0x400];
 	ENTITY_SLOT* rec;

@@ -2,7 +2,7 @@
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0047cb30 */
-void __cdecl d2_SetClipRect(int x, int y, int w, int h)
+void d2_SetClipRect(int x, int y, int w, int h)
 {
 	d2_ClipLeft = x;
 	*(int*) 0x6f045c = y;
@@ -12,7 +12,7 @@ void __cdecl d2_SetClipRect(int x, int y, int w, int h)
 #else
 /* ADDRESS: GOLDTL 0x0047a040 */
 /* ADDRESS: GOLDDE 0x004692f0 */
-void __cdecl d2_SetClipRect(int left, int top, int right, int bottom)
+void d2_SetClipRect(int left, int top, int right, int bottom)
 {
 	d2_ClipLeft = left;
 	*(int*) ((char*) &d2_ClipLeft + 4) = top;

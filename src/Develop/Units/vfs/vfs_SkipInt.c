@@ -2,7 +2,7 @@
 
 #include "Develop/Units/vfs/vfs.h"
 
-void __cdecl vfs_SkipInt(void* a)
+void vfs_SkipInt(void* a)
 {
 	int x;
 	x = 0;

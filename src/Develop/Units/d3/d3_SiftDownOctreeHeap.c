@@ -7,7 +7,7 @@ extern OctRef* g_6b6f40;
 extern unsigned int g_6b6f38;
 
 /* ADDRESS: GOLDDE 0x00419e30 */
-void __cdecl d3_SiftDownOctreeHeap(unsigned int half, int unused)
+void d3_SiftDownOctreeHeap(unsigned int half, int unused)
 {
 	unsigned char lvl;
 	unsigned int idx;

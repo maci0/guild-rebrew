@@ -9,13 +9,13 @@ extern double g_665f00;
 extern double g_664f08;
 
 
-char* __cdecl gm_LookupEntityRecordById(int);
+char* gm_LookupEntityRecordById(int);
 
-int __cdecl gm_GetBuildingTechEffect(int, int, int);
-float __cdecl gm_RandomFloat01(void);
+int gm_GetBuildingTechEffect(int, int, int);
+float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDDE 0x00563660 */
-void __cdecl he_AccumulateEvent0a1Yield(char* u, int count)
+void he_AccumulateEvent0a1Yield(char* u, int count)
 {
 	int found;
 	float sq;

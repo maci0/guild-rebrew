@@ -6,15 +6,15 @@
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
 extern int g_9b4a40[];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl ch_SpawnEntityCharacter(char*, int, int*, int*, int, int*);
-WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(char*);
-char* __cdecl gm_FindEntityActiveItem(char*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int ch_SpawnEntityCharacter(char*, int, int*, int*, int, int*);
+WEAPON_SPEC* gm_GetEquippedCombatGear(char*);
+char* gm_FindEntityActiveItem(char*);
 
 /* ADDRESS: GOLD 0x004d0920 */
 /* ADDRESS: GOLDTL 0x004d1970 */
 /* ADDRESS: GOLDDE 0x004bec60 */
-void* __cdecl cut_SpawnCombatActor(int entityId, int dummyName)
+void* cut_SpawnCombatActor(int entityId, int dummyName)
 {
 	char* src;
 	char* rec;

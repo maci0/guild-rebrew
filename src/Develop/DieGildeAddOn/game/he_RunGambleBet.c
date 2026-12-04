@@ -1,15 +1,15 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-unsigned short __cdecl gm_RandomMod(int n);
-int __cdecl io_FormatTextBuffer(char* dst, int id, ...);
-int __cdecl he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
-void __cdecl cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
-int __cdecl he_FreeAction(char* entity);
+unsigned short gm_RandomMod(int n);
+int io_FormatTextBuffer(char* dst, int id, ...);
+int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
+void cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
+int he_FreeAction(char* entity);
 
 /* ADDRESS: GOLDTL 0x00550be0 */
 /* ADDRESS: GOLDDE 0x00537010 */
-void __cdecl he_RunGambleBet(char* entity)
+void he_RunGambleBet(char* entity)
 {
 	char buf[0x418];
 

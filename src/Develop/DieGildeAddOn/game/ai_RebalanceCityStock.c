@@ -59,20 +59,20 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 
-int __cdecl gm_CollectBuildingStock(char*, void*, int);
-int __cdecl gm_CalcEntityInventoryStats(char*, Stats*);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, ...);
-int __cdecl gm_GetStorageSlotCapacity(char*, int);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
-int __cdecl ai_GetMaxActiveTradeActions(void);
-int __cdecl he_CountActiveTradeActions(void);
-int __cdecl cm_SendCopyEntityData(void*);
-int __cdecl cm_RequestMoveCredits(int, int, char, int);
-int __cdecl cm_SendLogAction(int);
-int __cdecl cm_SendTraceEnd(int);
-int __cdecl cm_SendSellObjekt(int, int, short, int, char, int);
-int __cdecl gm_AddTime(void*, int, int, int);
-int __cdecl gm_QueryEntitySum(int, int);
+int gm_CollectBuildingStock(char*, void*, int);
+int gm_CalcEntityInventoryStats(char*, Stats*);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
+int gm_GetStorageSlotCapacity(char*, int);
+float gm_GetSeasonPrice(int, unsigned char);
+int ai_GetMaxActiveTradeActions(void);
+int he_CountActiveTradeActions(void);
+int cm_SendCopyEntityData(void*);
+int cm_RequestMoveCredits(int, int, char, int);
+int cm_SendLogAction(int);
+int cm_SendTraceEnd(int);
+int cm_SendSellObjekt(int, int, short, int, char, int);
+int gm_AddTime(void*, int, int, int);
+int gm_QueryEntitySum(int, int);
 
 
 #if defined(REBREW_GOLD)
@@ -94,7 +94,7 @@ int __cdecl gm_QueryEntitySum(int, int);
 #endif
 /* ADDRESS: GOLDTL 0x0048cdb0 */
 /* ADDRESS: GOLDDE 0x0047bc80 */
-void __cdecl ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
+void ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 {
 	Msg m;
 	Stats st;

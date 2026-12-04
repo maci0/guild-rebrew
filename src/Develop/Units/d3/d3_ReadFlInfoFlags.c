@@ -2,7 +2,7 @@
 
 /* ADDRESS: GOLDTL 0x0044e0a0 */
 /* ADDRESS: GOLDDE 0x00443db0 */
-void __cdecl d3_ReadFlInfoFlags(void* stream, char* out)
+void d3_ReadFlInfoFlags(void* stream, char* out)
 {
 	unsigned char b;
 

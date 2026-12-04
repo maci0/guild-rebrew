@@ -8,16 +8,16 @@ typedef struct
     int *ptr;
 } SAVE_REC;
 
-extern int __cdecl gm_CheckPrivilege(int cmd, int obj, void *rec);
-extern unsigned short __cdecl gm_RandomMod(int limit);
-extern void *__cdecl he_StartHandlungSearch(int a, int b, int c);
-extern void *__cdecl he_fn_Handlung(void);
-extern void *__cdecl gm_LookupEntityRecordById(int a);
-extern int __cdecl ai_PreparePrivBeleidigung(int a0, int obj, void *rec, char *out, int a4);
-extern int __cdecl ai_PreparePriv0x03(int a0, int obj, void *rec, char *out, int a4);
-extern int __cdecl ai_PreparePrivErpressung(int a0, int obj, void *rec, char *out, int a4);
-extern int __cdecl ai_PreparePrivFurchtEinfloessen(int a0, int obj, void *rec, char *out, int a4);
-extern int __cdecl ai_PreparePrivWerbung(int a0, int obj, void *rec, char *out, int a4);
+extern int gm_CheckPrivilege(int cmd, int obj, void *rec);
+extern unsigned short gm_RandomMod(int limit);
+extern void *he_StartHandlungSearch(int a, int b, int c);
+extern void *he_fn_Handlung(void);
+extern void *gm_LookupEntityRecordById(int a);
+extern int ai_PreparePrivBeleidigung(int a0, int obj, void *rec, char *out, int a4);
+extern int ai_PreparePriv0x03(int a0, int obj, void *rec, char *out, int a4);
+extern int ai_PreparePrivErpressung(int a0, int obj, void *rec, char *out, int a4);
+extern int ai_PreparePrivFurchtEinfloessen(int a0, int obj, void *rec, char *out, int a4);
+extern int ai_PreparePrivWerbung(int a0, int obj, void *rec, char *out, int a4);
 
 #if defined(REBREW_GOLDDE)
 #define PRIV_TARGET_IDS_BEGIN 0x62a0f4
@@ -32,7 +32,7 @@ extern int __cdecl ai_PreparePrivWerbung(int a0, int obj, void *rec, char *out, 
 
 /* ADDRESS: GOLDTL 0x004aa240 */
 /* ADDRESS: GOLDDE 0x00498580 */
-unsigned int __cdecl ai_SelectPrivTarget(int unused0, int entity, int unused2, char *request, int extraOut)
+unsigned int ai_SelectPrivTarget(int unused0, int entity, int unused2, char *request, int extraOut)
 {
     SAVE_REC rec;
     int ids2[3];

@@ -3,7 +3,7 @@
 
 /* ADDRESS: GOLDTL 0x005a59b0 */
 /* ADDRESS: GOLDDE 0x0058a6c0 */
-int __cdecl d2_CountActiveListRows(char* a)
+int d2_CountActiveListRows(char* a)
 {
 	int i;
 	int c;

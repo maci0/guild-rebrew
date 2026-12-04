@@ -31,40 +31,40 @@ extern int g_775334;           /* 0x00775334 */
 extern int main_LoopFlags;           /* 0x007e46ac */
 extern char s_6ac7b0[];        /* 0x006ac7b0 */
 
-int __cdecl d2_CheckOwnerBlocked(int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl d2_ShowModalMessageBox(int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_ResetTrainingRows(int);
-int __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl d2_ResetBuildingUiSlots(void);
-int __cdecl d2_DrawPanelFrame(int, int, int);
-int __cdecl d2_GetFormWindow(int, int);
-int __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
-int __cdecl d2_SyncWareProduktionSlotGrid(int, int);
-int __cdecl d2_RefreshWorkshopInventoryGrids(int, int, int, int);
-int __cdecl d2_SyncProduktionSlotGrid(int, int);
-int __cdecl d2_GetControlValue(int);
-WEAPON_SPEC* __cdecl gm_LookupWeaponSpec(int);
-int* __cdecl gm_GetEquippedCombatGear(int);
-int __cdecl gm_CheckBuildingCategoryForItem(void*, int);
-int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
-int __cdecl d2_CreateGuiWindow(int, int, int, ...);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl d2_ClearSelectedControl(void);
-int __cdecl ch_UpdateHeldObjectAttachment(int);
-int __cdecl d2_UpdateTrainingRows(int, int);
-int __cdecl d2_SetLabelText(int, char*);
-int __cdecl d2_DestroyForm(int);
-int __cdecl main_RunFrameLoop(int, int);
-int __cdecl __itoa(int, char*, int);
+int d2_CheckOwnerBlocked(int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
+int d2_ShowModalMessageBox(int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_ResetTrainingRows(int);
+int d2_SetOverlayAnimation(int, int);
+int d2_ResetBuildingUiSlots(void);
+int d2_DrawPanelFrame(int, int, int);
+int d2_GetFormWindow(int, int);
+int d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
+int d2_SyncWareProduktionSlotGrid(int, int);
+int d2_RefreshWorkshopInventoryGrids(int, int, int, int);
+int d2_SyncProduktionSlotGrid(int, int);
+int d2_GetControlValue(int);
+WEAPON_SPEC* gm_LookupWeaponSpec(int);
+int* gm_GetEquippedCombatGear(int);
+int gm_CheckBuildingCategoryForItem(void*, int);
+int cm_SendSellObjekt(int, int, int, int, char, int);
+int d2_CreateGuiWindow(int, int, int, ...);
+void cm_StepCommandQueue(void);
+void d2_ClearSelectedControl(void);
+int ch_UpdateHeldObjectAttachment(int);
+int d2_UpdateTrainingRows(int, int);
+int d2_SetLabelText(int, char*);
+int d2_DestroyForm(int);
+int main_RunFrameLoop(int, int);
+int __itoa(int, char*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x005c72f0 */
 /* ADDRESS: GOLDDE 0x005a9190 */
-void __cdecl d2_RunEquipmentDialog(int objectArg)
+void d2_RunEquipmentDialog(int objectArg)
 {
 	int v7;
 	int v8;

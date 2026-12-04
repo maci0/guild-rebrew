@@ -21,7 +21,7 @@
 #include "rebrew_types.h"
 
 void* _FPinit;          /* first init fnptr */
-void (__cdecl* g_crt_exit_hook)(int); /* _exit hook fnptr */
+void (* g_crt_exit_hook)(int); /* _exit hook fnptr */
 char g_lock_stream_table;  /* stream lock-pointer table anchor */
 
 /* 48 entries, not 64: the reference's own cleanup loop bounds this array with

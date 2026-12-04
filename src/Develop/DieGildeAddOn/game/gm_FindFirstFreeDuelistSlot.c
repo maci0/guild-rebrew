@@ -3,7 +3,7 @@
 /* ADDRESS: GOLD 0x004d0cd0 */
 /* ADDRESS: GOLDTL 0x004d1d20 */
 /* ADDRESS: GOLDDE 0x004bf010 */
-int __cdecl gm_FindFirstFreeDuelistSlot(int* slots)
+int gm_FindFirstFreeDuelistSlot(int* slots)
 {
 	int i;
 	for (i = 0; i < 0x10; i++) {

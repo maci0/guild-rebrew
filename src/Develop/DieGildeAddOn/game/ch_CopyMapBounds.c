@@ -7,7 +7,7 @@ typedef struct Vec3i {
 /* ADDRESS: GOLD 0x004076c0 */
 /* ADDRESS: GOLDTL 0x00408250 */
 /* ADDRESS: GOLDDE 0x004073f0 */
-void __cdecl ch_CopyMapBounds(Vec3i* dst, Vec3i* src)
+void ch_CopyMapBounds(Vec3i* dst, Vec3i* src)
 {
 	*dst = *src;
 }

@@ -27,17 +27,17 @@ typedef struct Surf16 {
 } Surf16;
 
 #if defined(REBREW_GOLD)
-void __cdecl d3_UnpackSurfaceRgb(int, unsigned char*, unsigned char*, unsigned char*);
-unsigned int __cdecl d3_PackSurfaceRgb(unsigned int, unsigned int, unsigned int);
+void d3_UnpackSurfaceRgb(int, unsigned char*, unsigned char*, unsigned char*);
+unsigned int d3_PackSurfaceRgb(unsigned int, unsigned int, unsigned int);
 #else
-void __cdecl gfx_UnpackPixelRgb(int, unsigned char*, unsigned char*, unsigned char*);
-short __cdecl d2_PackColorForPixelFormat(int, int, int);
+void gfx_UnpackPixelRgb(int, unsigned char*, unsigned char*, unsigned char*);
+short d2_PackColorForPixelFormat(int, int, int);
 #endif
 
 
 /* ADDRESS: GOLD 0x0047b8f0 */
 /* ADDRESS: GOLDTL 0x00478d50 */
-void __cdecl d2_DrawGrayscaleRleSprite(int x, int y, Surf16* s, Block* b)
+void d2_DrawGrayscaleRleSprite(int x, int y, Surf16* s, Block* b)
 {
 	unsigned short* base;
 	Row* r;

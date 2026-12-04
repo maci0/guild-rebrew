@@ -5,7 +5,7 @@ typedef int(__stdcall* Fn3)(void* self, int a, int b);
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDTL 0x00450c70 */
-void __cdecl d3_DisableAllLights(void)
+void d3_DisableAllLights(void)
 {
 	int i;
 

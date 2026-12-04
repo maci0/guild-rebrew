@@ -33,15 +33,15 @@ extern int g_14c93a0[0x800];
 extern int g_6791cc;
 extern char g_6790c8[];
 
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/vfs/vfs.h"
-char *__cdecl m_alloc(int, char *);
-int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
-void __cdecl m_FreeTracked(void *);
+char *m_alloc(int, char *);
+int vfs_ReadData(char* buf, int size, int count, char* stream);
+void m_FreeTracked(void *);
 
 /* ADDRESS: GOLDDE 0x00421820 */
-Script *__cdecl evt_LoadScript(char *name)
+Script *evt_LoadScript(char *name)
 {
 	void *f;
 	char *out;

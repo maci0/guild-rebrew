@@ -21,7 +21,7 @@ extern RGB_COLOR g_100f1a0;
    and return a right-sized copy. */
 /* ADDRESS: GOLD 0x00479f30 */
 /* ADDRESS: GOLDTL 0x00477590 */
-unsigned int* __cdecl shp_GrabBit24(int originX, int originY, unsigned int width,
+unsigned int* shp_GrabBit24(int originX, int originY, unsigned int width,
                                    unsigned int height, int pixels, char a5, int rowStride)
 {
     unsigned short minx;

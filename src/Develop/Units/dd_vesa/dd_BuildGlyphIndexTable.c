@@ -3,7 +3,7 @@
 #pragma optimize("y", off)
 
 /* ADDRESS: GOLD 0x00418ce0 */
-void __cdecl dd_BuildGlyphIndexTable(unsigned char *table)
+void dd_BuildGlyphIndexTable(unsigned char *table)
 {
 	volatile int size;
 

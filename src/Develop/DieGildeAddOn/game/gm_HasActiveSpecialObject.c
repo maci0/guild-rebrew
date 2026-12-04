@@ -2,11 +2,11 @@
 
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
-int __cdecl gm_LookupSpecialObject(int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
+int gm_LookupSpecialObject(int);
 
 /* ADDRESS: GOLDDE 0x005a84f0 */
-int __cdecl gm_HasActiveSpecialObject(char* entity, int objId)
+int gm_HasActiveSpecialObject(char* entity, int objId)
 {
 	OBJECT_INSTANCE* match;
 

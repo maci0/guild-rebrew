@@ -3,12 +3,12 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern int gm_GameTicks;
 
-void __cdecl d3_FreeObjectAnimation(void* object);
-int __cdecl d3_StepAnimFrame(D3_ANIMATION_OPTIONS, int, int, int, int);
+void d3_FreeObjectAnimation(void* object);
+int d3_StepAnimFrame(D3_ANIMATION_OPTIONS, int, int, int, int);
 
 /* Inferred name and placement; Gold also accepts object kind at +0x21c. */
 /* ADDRESS: GOLD 0x00433d70 */
-int* __cdecl d3_CreateObjectKeyframeAnimation(char* object,
+int* d3_CreateObjectKeyframeAnimation(char* object,
     D3_ANIMATION_OPTIONS options, int count, void* frames)
 {
     int* animation;
@@ -59,7 +59,7 @@ int* __cdecl d3_CreateObjectKeyframeAnimation(char* object,
                 *(D3_ANIMATION_OPTIONS*)(animation + 11), last, 0, last, last);
         }
         /* Gold's spline builder has no active source binding. */
-        ((void (__cdecl*)(void*))0x00433b50)(animation);
+        ((void (*)(void*))0x00433b50)(animation);
     }
     *(int**)(object + 0x1d0) = animation;
     *(int*)(object + 0x40) = gm_GameTicks;

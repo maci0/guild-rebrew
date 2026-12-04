@@ -1,13 +1,13 @@
 #if defined(REBREW_GOLD)
 #include <math.h>
 
-void __cdecl d3_LerpVec3(float*, float*, float, float*);
-float __cdecl d3_SignedPlanarAngle(float*, float*);
-void __cdecl d3_NormalizeVector(float*);
-void __cdecl d3_TransposeMatrix4x4(float*, float*);
+void d3_LerpVec3(float*, float*, float, float*);
+float d3_SignedPlanarAngle(float*, float*);
+void d3_NormalizeVector(float*);
+void d3_TransposeMatrix4x4(float*, float*);
 
 /* ADDRESS: GOLD 0x0045d020 */
-void __cdecl d3_RebuildSkyDomeMesh(int self)
+void d3_RebuildSkyDomeMesh(int self)
 {
 	unsigned char* p;
 	float* src;
@@ -112,9 +112,9 @@ extern const float d3_UnitAxisVectors[3];
 
 extern char* d3_ActiveCamera;
 
-void __cdecl d3_LerpVec3(float*, float*, float, float*);
-float __cdecl d3_SignedPlanarAngle(float*, float*);
-void __cdecl d3_NormalizeVector(float*);
+void d3_LerpVec3(float*, float*, float, float*);
+float d3_SignedPlanarAngle(float*, float*);
+void d3_NormalizeVector(float*);
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
 
 /* Rebuild one 6x8 terrain patch: place every lattice vertex through the
@@ -129,7 +129,7 @@ float* __stdcall D3DXMatrixTranspose(float*, const float*);
 #endif
 /* ADDRESS: GOLDTL 0x00459050 */
 /* ADDRESS: GOLDDE 0x0044e810 */
-void __cdecl d3_RebuildSkyDomeMesh(int self)
+void d3_RebuildSkyDomeMesh(int self)
 {
 	unsigned char* p;
 	float* src;

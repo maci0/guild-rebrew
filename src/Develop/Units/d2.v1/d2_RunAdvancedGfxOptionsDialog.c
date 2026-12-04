@@ -23,22 +23,22 @@ extern float g_77669c;
 #define GFX_ADV_SCALE_MASTER g_77668c
 #define GFX_ADV_GAMMA_MASTER g_77669c
 
-int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_CenterForm(int, int);
-int __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CreateButtonRow(int, int, int *, int, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetValueGaugeLabel(int, char *);
-int __cdecl d2_GetControlValue(int);
-int __cdecl main_RunFrameLoop(void *, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char *);
+void d2_CenterForm(int, int);
+int d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+void d2_SetOverlayAnimation(int, int);
+void d2_CreateButtonRow(int, int, int *, int, ...);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetValueGaugeLabel(int, char *);
+int d2_GetControlValue(int);
+int main_RunFrameLoop(void *, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005e2660 */
 /* ADDRESS: GOLDDE 0x005c3bb0 */
-void __cdecl d2_RunAdvancedGfxOptionsDialog(void)
+void d2_RunAdvancedGfxOptionsDialog(void)
 {
     int i, flags, dialog, accepted, okBtn, cancelBtn, selection[4];
     int a[4], b[4], c[4];

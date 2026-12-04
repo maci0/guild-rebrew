@@ -2,9 +2,9 @@
 
 // ch_DestroyAllCharacters — clear node table 0x1468ae0..0x14696e0.
 
-int __cdecl ch_DestroyCharacter(int);
+int ch_DestroyCharacter(int);
 
-void __cdecl ch_DestroyAllCharacters(void)
+void ch_DestroyAllCharacters(void)
 {
 	int p;
 	for (p = (int) g_1468ae0; p < ((int) g_1468ae0 + 0xc00); p += 4) {

@@ -8,12 +8,12 @@
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 
-void __cdecl cm_SendCopyEntityData(char* msg);
+void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLD 0x004900b0 */
 /* ADDRESS: GOLDTL 0x0048f660 */
 /* ADDRESS: GOLDDE 0x0047e530 */
-int __cdecl ai_SendHeimsuchung(char* actor, char* home, int unused, char* req)
+int ai_SendHeimsuchung(char* actor, char* home, int unused, char* req)
 {
 	char msg[0xf8];
 

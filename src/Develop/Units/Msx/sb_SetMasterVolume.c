@@ -2,10 +2,10 @@ extern int sb_WaveDriver;
 
 // sb_SetMasterVolume — if(*0x6b7d7c) msx_SetMasterVolume(*0x6b7d7c, arg).
 
-int __cdecl msx_SetMasterVolume(int, int);
+int msx_SetMasterVolume(int, int);
 
 /* ADDRESS: GOLDDE 0x00420660 */
-void __cdecl sb_SetMasterVolume(int volume)
+void sb_SetMasterVolume(int volume)
 {
 	int driver_handle;
 	driver_handle = *&sb_WaveDriver;

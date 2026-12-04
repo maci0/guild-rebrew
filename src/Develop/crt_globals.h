@@ -10,7 +10,7 @@
 extern void * _FPinit; /* 0x100317D8, first init fnptr */
 extern char g_lock_stream_table; /* Legacy one-byte view at _iob[0] (0x100317f8); stock FILE[20] owns storage. */
 extern struct rterr_entry g_rterrlist[18]; /* 0x10033EF0, _NMSG_WRITE runtime-error table (0x1001fe31) */
-extern void (__cdecl *g_crt_exit_hook)(int); /* 0x100317F0, _exit hook fnptr */
+extern void (*g_crt_exit_hook)(int); /* 0x100317F0, _exit hook fnptr */
 extern int __tlsindex; /* 0x10031B6C, TLS index */
 extern char g_old_sbh_region_head; /* 0x10031B78, block allocator region-list head node */
 extern OldSbhRegion * __old_sbh_p_starting_region; /* 0x10033B98, __old_sbh_p_starting_region (V5 sbh rover) */

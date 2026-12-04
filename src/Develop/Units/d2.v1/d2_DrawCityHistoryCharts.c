@@ -26,11 +26,11 @@ typedef struct {
 	char buf[0x10];
 } Loc;
 
-int __cdecl d2_EqualizeWindowButtonWidths(int, int, char *, int);
-int __cdecl d2_MeasureTextWidth(char *, int);
-void __cdecl gm_PackGameTime(int *, char *);
-int __cdecl d2_DrawHistoryGraph(Arg, int, int);
-void __cdecl io_FormatTextBuffer(char *, char *, ...);
+int d2_EqualizeWindowButtonWidths(int, int, char *, int);
+int d2_MeasureTextWidth(char *, int);
+void gm_PackGameTime(int *, char *);
+int d2_DrawHistoryGraph(Arg, int, int);
+void io_FormatTextBuffer(char *, char *, ...);
 
 #if defined(REBREW_GOLD)
 #define CHART_WIDTH (*(short*) ((char*) d2_Controls + id * 0x2ec + 0x14))
@@ -42,8 +42,8 @@ void __cdecl io_FormatTextBuffer(char *, char *, ...);
 #define g_662924 (*(float*) 0x5eb804)
 #define g_67d444 (str_fmt_i[0])
 #define CHART_PERCENT ((char*) 0x62d43c)
-#define d2_EqualizeWindowButtonWidths ((int (__cdecl *)(int, int, char*, int)) 0x473640)
-#define d2_MeasureTextWidth ((int (__cdecl *)(char*, int)) 0x46ea00)
+#define d2_EqualizeWindowButtonWidths ((int (*)(int, int, char*, int)) 0x473640)
+#define d2_MeasureTextWidth ((int (*)(char*, int)) 0x46ea00)
 #else
 #define CHART_WIDTH (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].width)))
 #define CHART_VALUE (*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_070)))
@@ -54,7 +54,7 @@ void __cdecl io_FormatTextBuffer(char *, char *, ...);
 
 /* ADDRESS: GOLDTL 0x005d3d90 */
 /* ADDRESS: GOLDDE 0x005b55f0 */
-void __cdecl d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int win)
+void d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int win)
 {
 	unsigned char saved;
 	int m;

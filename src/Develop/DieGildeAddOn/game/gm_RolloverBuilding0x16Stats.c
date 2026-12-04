@@ -16,17 +16,17 @@
 extern char g_6a58c0[];
 extern char str_empty[];
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-char* __cdecl gm_AddObjekt(void);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+char* gm_AddObjekt(void);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDDE 0x0052f460 */
-void __cdecl gm_RolloverBuilding0x16Stats(void)
+void gm_RolloverBuilding0x16Stats(void)
 {
 	short zero2;
 	int zero4;

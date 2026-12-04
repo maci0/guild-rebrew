@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-void __cdecl ch_ValidateCharacterTable(void)
+void ch_ValidateCharacterTable(void)
 {
 	int a;
 	int v;

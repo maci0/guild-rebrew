@@ -5,13 +5,13 @@ typedef struct {
 	unsigned short op;
 } fcn_004bbbd0_msg;
 
-typedef int(__cdecl* fcn_004bbbd0_handler)(fcn_004bbbd0_msg*);
+typedef int(* fcn_004bbbd0_handler)(fcn_004bbbd0_msg*);
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern fcn_004bbbd0_handler g_6811b8[];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
@@ -22,11 +22,11 @@ ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 extern int g_7728e0;
 
 __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
-void __cdecl cm_SendCopyEntityData(void*);
+void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDTL 0x004bbbd0 */
 /* ADDRESS: GOLDDE 0x004a9b20 */
-int __cdecl gm_DispatchEntityMessage(fcn_004bbbd0_msg* msg)
+int gm_DispatchEntityMessage(fcn_004bbbd0_msg* msg)
 {
 	ENTITY_SLOT* entity;
 
@@ -45,7 +45,7 @@ int __cdecl gm_DispatchEntityMessage(fcn_004bbbd0_msg* msg)
 /* ADDRESS: GOLD 0x004bb720 */
 /* ADDRESS: GOLDTL 0x004bbc30 */
 /* ADDRESS: GOLDDE 0x004a9b80 */
-int __cdecl gm_SendRandomTurnEvents(int maxExtra, int entityId)
+int gm_SendRandomTurnEvents(int maxExtra, int entityId)
 {
 	char packet[0xf8];
 	int count;
@@ -69,7 +69,7 @@ int __cdecl gm_SendRandomTurnEvents(int maxExtra, int entityId)
 
 /* ADDRESS: GOLDTL 0x004bbce0 */
 /* ADDRESS: GOLDDE 0x004a9c30 */
-unsigned int __cdecl gm_NextRandMod(unsigned int n)
+unsigned int gm_NextRandMod(unsigned int n)
 {
 	if (n == 0)
 		return 0;

@@ -5,17 +5,17 @@ extern unsigned short* cut_CombatDefenderEntity;
 extern char* g_772eb4;
 extern int d3_ActiveScene;
 
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int id);
-int* __cdecl gm_FindOrCreateEntitySlot(char*, char*);
-float __cdecl gm_GetEntityHealthRatio(char*);
-int __cdecl gm_RandomMod(int);
-int __cdecl cut_FindCombatTarget(char*);
-char* __cdecl d3_FindNearestEscapeNode(char*);
-void __cdecl d3_TransformPoint(char*, char*, float*);
-char __cdecl d3sm_3D2SuperMap(int, float*, int*, int*, float*);
+char* gm_LookupEntityRecordIn32SlotTable(int id);
+int* gm_FindOrCreateEntitySlot(char*, char*);
+float gm_GetEntityHealthRatio(char*);
+int gm_RandomMod(int);
+int cut_FindCombatTarget(char*);
+char* d3_FindNearestEscapeNode(char*);
+void d3_TransformPoint(char*, char*, float*);
+char d3sm_3D2SuperMap(int, float*, int*, int*, float*);
 
 /* ADDRESS: GOLDTL 0x004d4430 */
-void __cdecl cut_UpdateCombatTeamOrders(char* a0)
+void cut_UpdateCombatTeamOrders(char* a0)
 {
 	int* p;
 	int* base;

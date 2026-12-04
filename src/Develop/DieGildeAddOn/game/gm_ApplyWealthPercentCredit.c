@@ -1,19 +1,19 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-unsigned short __cdecl gm_RandomMod(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+unsigned short gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern double g_6629c8;
-int  __cdecl gm_HasActiveSpecialObject(void*, int);
-void __cdecl io_FormatTextBuffer(void*, int, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, int);
+int  gm_HasActiveSpecialObject(void*, int);
+void io_FormatTextBuffer(void*, int, int);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+void he_PostEntityMessage(int, int, void*, int, int, int);
 
 /* Same constants as gm_ApplyWealthPercentDebit: the two handlers have identical bodies, and the German client folds
    them into one (GOLDDE 0x4a5b10, O14), so the German addresses are those of the Debit twin. */
 
 /* ADDRESS: GOLDDE 0x004a5b10 */
-int __cdecl gm_ApplyWealthPercentCredit(void* request)
+int gm_ApplyWealthPercentCredit(void* request)
 {
 	char buf[0x400];
 	double d;

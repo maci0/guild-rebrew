@@ -1,11 +1,11 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_SetCurrentFont(int);
-void __cdecl d2_RenderWrappedText(int, int, int, int, int, char*, int);
-void __cdecl d2_AddDirtyRect(int, int, int, int);
+void d2_SetCurrentFont(int);
+void d2_RenderWrappedText(int, int, int, int, int, char*, int);
+void d2_AddDirtyRect(int, int, int, int);
 
 extern int g_77250c;
 /* ADDRESS: GOLD 0x0052e080 */
-void __cdecl d2_DrawHoverTooltip(void)
+void d2_DrawHoverTooltip(void)
 {
     if (g_f8aae0[0] && *(char*) 0x6f361a) {
         d2_SetCurrentFont(0x54);

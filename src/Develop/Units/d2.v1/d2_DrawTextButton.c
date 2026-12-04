@@ -12,11 +12,11 @@ typedef struct Glyph {
 	unsigned short h;
 } Glyph;
 
-void __cdecl d2_SelectFont(int font);
-Glyph* __cdecl d2_GetBankEntry(char* font, int c);
-void __cdecl d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
-void __cdecl d2_SetClipRect(int a, int b, int c, int d);
-void __cdecl d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
+void d2_SelectFont(int font);
+Glyph* d2_GetBankEntry(char* font, int c);
+void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
+void d2_SetClipRect(int a, int b, int c, int d);
+void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
 #if defined(REBREW_GOLD)
 typedef struct GlyphGold {
 	unsigned short f0;
@@ -27,16 +27,16 @@ typedef struct GlyphGold {
 	unsigned short h;
 } GlyphGold;
 
-void __cdecl d2_SetCurrentFont(int font);
-GlyphGold* __cdecl d2_GetResourceBankEntry(char* font, int c);
-void __cdecl d2_DrawShapeFrame(int x, int y, int surf, char* font, unsigned char c);
-void __cdecl d2_RenderWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
+void d2_SetCurrentFont(int font);
+GlyphGold* d2_GetResourceBankEntry(char* font, int c);
+void d2_DrawShapeFrame(int x, int y, int surf, char* font, unsigned char c);
+void d2_RenderWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
 #endif
 
 /* ADDRESS: GOLDTL 0x00468e40 */
 /* ADDRESS: GOLDDE 0x0045c7c0 */
 /* ADDRESS: GOLD 0x0046bf50 */
-void __cdecl d2_DrawTextButton(int slotIndex, int surface)
+void d2_DrawTextButton(int slotIndex, int surface)
 {
 #if defined(REBREW_GOLD)
 	char* slot;

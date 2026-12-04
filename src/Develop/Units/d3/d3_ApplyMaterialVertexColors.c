@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x00452f90 */
-void __cdecl d3_ApplyMaterialVertexColors(char* mesh, char* obj)
+void d3_ApplyMaterialVertexColors(char* mesh, char* obj)
 {
 	unsigned char flags;
 	unsigned char high;

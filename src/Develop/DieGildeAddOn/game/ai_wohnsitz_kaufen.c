@@ -10,19 +10,19 @@ extern float g_664178;
 extern float g_664158;
 extern float g_6628bc;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, ...);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_CheckPrivilege(int, int, int);
-int __cdecl ai_StartKreditNehmen(int, char*, int, char*, int);
-int __cdecl gm_CalculateGebaeudeValue(char*, int);
-int __cdecl gm_GetSeasonTreasury(char*, char);
-int __cdecl gm_BuyBuilding(int, int, int, char*, int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, ...);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+int gm_CheckPrivilege(int, int, int);
+int ai_StartKreditNehmen(int, char*, int, char*, int);
+int gm_CalculateGebaeudeValue(char*, int);
+int gm_GetSeasonTreasury(char*, char);
+int gm_BuyBuilding(int, int, int, char*, int);
 
 /* ADDRESS: GOLDTL 0x00497990 */
 /* ADDRESS: GOLDDE 0x00486410 */
-int __cdecl ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisionMsg, int a5)
+int ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisionMsg, int a5)
 {
 	unsigned char* e;
 	HE_ACTION_RECORD* t;
@@ -197,7 +197,7 @@ fraction:
 
 /* ADDRESS: GOLDTL 0x00497e60 */
 /* ADDRESS: GOLDDE 0x004868e0 */
-int __cdecl ai_RunWohnsitzKaufen(int a1, char* a2)
+int ai_RunWohnsitzKaufen(int a1, char* a2)
 {
 	HE_ACTION_RECORD* t;
 

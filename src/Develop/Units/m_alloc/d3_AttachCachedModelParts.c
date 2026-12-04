@@ -16,12 +16,12 @@ typedef struct
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d3/d3_object.h"
 
-void __cdecl d3_AddObjectDrawData(char* o);
-void __cdecl d3_AttachModelPart(char* o, void* part, char* name);
+void d3_AddObjectDrawData(char* o);
+void d3_AttachModelPart(char* o, void* part, char* name);
 
 /* ADDRESS: GOLDTL 0x00449f90 */
 /* ADDRESS: GOLDDE 0x00440670 */
-void __cdecl d3_AttachCachedModelParts(char* o, void* part, char* name)
+void d3_AttachCachedModelParts(char* o, void* part, char* name)
 {
 	int i;
 	int n;

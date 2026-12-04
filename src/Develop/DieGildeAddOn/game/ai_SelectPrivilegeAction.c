@@ -6,33 +6,33 @@ typedef struct {
 	int found;
 } sel_ctx;
 
-unsigned short __cdecl gm_RandomMod(int);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_CheckPrivilege(int, char*, int);
-int __cdecl ai_CheckAction012Predicate(char*, char*, int, char*, int);
-int __cdecl ai_CheckLawActionPredicate(char*, char*, int, char*, int);
-int __cdecl ai_CheckAction01cPredicate(char*, char*, int, char*, int);
-int __cdecl ai_CheckAction01dPredicate(char*, char*, int, char*, int);
-int __cdecl ai_CheckUseTrankPredicate(char*, char*, int, char*, int);
-int __cdecl ai_CheckAction025Predicate(char*, char*, int, char*, int);
-int __cdecl ai_CheckAction027Predicate(char*, char*, int, char*, int);
-int __cdecl ai_CheckAction028Predicate(char*, char*, int, char*, int);
-int __cdecl ai_CheckAction029Predicate(char*, char*, int, char*, int);
-int __cdecl ai_CheckAction02aPredicate(char*, char*, int, char*, int);
-int __cdecl ai_CheckAction02bPredicate(char*, char*, int, char*, int);
-int __cdecl ai_CheckAction02cPredicate(char*, char*, int, char*, int);
-int __cdecl ai_CheckAction02dPredicate(char*, char*, int, char*, int);
-int __cdecl ai_CheckAction031Predicate(char*, char*, int, char*, int);
-int __cdecl ai_CheckDunkleEckePredicate(char*, char*, int, char*, int);
-int __cdecl ai_CheckAction035Predicate(char*, char*, int, char*, int);
-int __cdecl ai_SelectAction037Target(char*, char*, int, char*, int);
+unsigned short gm_RandomMod(int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+int gm_LookupEntityRecordById(int);
+int gm_CheckPrivilege(int, char*, int);
+int ai_CheckAction012Predicate(char*, char*, int, char*, int);
+int ai_CheckLawActionPredicate(char*, char*, int, char*, int);
+int ai_CheckAction01cPredicate(char*, char*, int, char*, int);
+int ai_CheckAction01dPredicate(char*, char*, int, char*, int);
+int ai_CheckUseTrankPredicate(char*, char*, int, char*, int);
+int ai_CheckAction025Predicate(char*, char*, int, char*, int);
+int ai_CheckAction027Predicate(char*, char*, int, char*, int);
+int ai_CheckAction028Predicate(char*, char*, int, char*, int);
+int ai_CheckAction029Predicate(char*, char*, int, char*, int);
+int ai_CheckAction02aPredicate(char*, char*, int, char*, int);
+int ai_CheckAction02bPredicate(char*, char*, int, char*, int);
+int ai_CheckAction02cPredicate(char*, char*, int, char*, int);
+int ai_CheckAction02dPredicate(char*, char*, int, char*, int);
+int ai_CheckAction031Predicate(char*, char*, int, char*, int);
+int ai_CheckDunkleEckePredicate(char*, char*, int, char*, int);
+int ai_CheckAction035Predicate(char*, char*, int, char*, int);
+int ai_SelectAction037Target(char*, char*, int, char*, int);
 
-int __cdecl ai_PrivilegeAction33AlwaysAllowed(char*, char*, int, char*, int);
+int ai_PrivilegeAction33AlwaysAllowed(char*, char*, int, char*, int);
 
 #if defined(REBREW_GOLDDE)
-int __cdecl CheckGameDisc();
+int CheckGameDisc();
 #define PRIVILEGE_IDS_BEGIN 0x62a0a8
 #define PRIVILEGE_IDS_END 0x62a0f4
 #elif defined(REBREW_GOLD)
@@ -45,7 +45,7 @@ int __cdecl CheckGameDisc();
 
 /* ADDRESS: GOLDTL 0x004a9b20 */
 /* ADDRESS: GOLDDE 0x00497e60 */
-int __cdecl ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unused2, char* ctx, int unused4)
+int ai_SelectPrivilegeAction(char* unused0, char* actorEntity, int unused2, char* ctx, int unused4)
 {
 	sel_ctx c;
 	int ids1[19];

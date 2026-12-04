@@ -23,24 +23,24 @@ extern D2_RADIO_GROUP g_102cbc4[8];
 extern char g_6ab1e4[];
 extern char g_6811b0[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_GetFormWindow(int k, int j);
-unsigned char* __cdecl gm_QueryEntities(int, int, int, int);
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
-void* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_EvalEntityInventoryValue(unsigned char* o, int* out);
-void __cdecl cm_RequestFreeEntity(int);
-int __cdecl d2_CreateRadioGroup(int n, ...);
-int __cdecl cm_SendRemoveLinkedObject(int a1, int a2, int a3);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cm_StepCommandQueue(void);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_SetOverlayAnimation(int, int);
+int d2_GetWindowListItem(int, int, int);
+int d2_GetFormWindow(int k, int j);
+unsigned char* gm_QueryEntities(int, int, int, int);
+unsigned char* gm_StartFilteredEntitySearch(int, ...);
+void* gm_NextEntityQueryMatch(void);
+int gm_EvalEntityInventoryValue(unsigned char* o, int* out);
+void cm_RequestFreeEntity(int);
+int d2_CreateRadioGroup(int n, ...);
+int cm_SendRemoveLinkedObject(int a1, int a2, int a3);
+int cm_GetCommandStatus(int);
+void cm_StepCommandQueue(void);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define GUILD_FORM ((char*) 0x62c0a4)
@@ -65,7 +65,7 @@ void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x00592540 */
 /* ADDRESS: GOLD 0x005a4710 */
-void __cdecl d2_RunDiebesgildeInfoDialog(char* p)
+void d2_RunDiebesgildeInfoDialog(char* p)
 {
 	int n;
 	int i;

@@ -3,11 +3,11 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/vfs/vfs.h"
 /* Gold 44217a..4421a0 uses the resolver's result as a pathname pointer. */
-char* __cdecl d3_ResolveTexturePath(char* name);
+char* d3_ResolveTexturePath(char* name);
 
 /* Inferred: load base/_high_1/_high_2 source bitmaps for a Gold floor slot. */
 /* ADDRESS: GOLD 0x00442080 */
-int __cdecl d3_LoadFloorTextureMipmaps(char* floor, char* name, int slot)
+int d3_LoadFloorTextureMipmaps(char* floor, char* name, int slot)
 {
     char path[256];
     char *slot_name, *resolved;

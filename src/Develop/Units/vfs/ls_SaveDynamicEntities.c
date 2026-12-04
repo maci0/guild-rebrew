@@ -4,10 +4,10 @@
 #include "Develop/DieGildeAddOn/loadsave/dynamic_entity_save.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-unsigned int __cdecl vfs_fwrite(void*, int, int, void*);
+unsigned int vfs_fwrite(void*, int, int, void*);
 
 /* ADDRESS: GOLDDE 0x00508440 */
-int __cdecl ls_SaveDynamicEntities(void* stream)
+int ls_SaveDynamicEntities(void* stream)
 {
 	int i;
 

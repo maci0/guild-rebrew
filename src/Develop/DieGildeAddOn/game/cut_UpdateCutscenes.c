@@ -35,13 +35,13 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/client_types.h"
 
-void __cdecl gm_AddTime(GAME_TIMESTAMP *, int, int, int);
-int __cdecl gm_CompareGameTime(GAME_TIMESTAMP *, GAME_TIMESTAMP *);
+void gm_AddTime(GAME_TIMESTAMP *, int, int, int);
+int gm_CompareGameTime(GAME_TIMESTAMP *, GAME_TIMESTAMP *);
 #include "Develop/DieGildeAddOn/game/cutscene.h"
 
 /* ADDRESS: GOLDTL 0x004e6650 */
 /* ADDRESS: GOLDDE 0x004d2ea0 */
-int __cdecl cut_UpdateCutscenes(void)
+int cut_UpdateCutscenes(void)
 {
 	GAME_TIMESTAMP t;
 	int i;

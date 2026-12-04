@@ -4,12 +4,12 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-int __cdecl he_fn_Handlung(void);
-struct unit* __cdecl he_StartHandlungSearch(int n, ...);
+int he_fn_Handlung(void);
+struct unit* he_StartHandlungSearch(int n, ...);
 
 /* ADDRESS: GOLDTL 0x00551650 */
 /* ADDRESS: GOLDDE 0x00537a00 */
-void __cdecl he_AllocLevelTraining(char* e)
+void he_AllocLevelTraining(char* e)
 {
 	int entry;
 

@@ -53,7 +53,7 @@ extern char str_and[3];
 #endif
 /* ADDRESS: GOLDTL 0x00429920 */
 /* ADDRESS: GOLDDE 0x00424340 */
-int __cdecl evt_AllocScriptEngineBuffers(void)
+int evt_AllocScriptEngineBuffers(void)
 {
 	unsigned long *p;
 	int i;

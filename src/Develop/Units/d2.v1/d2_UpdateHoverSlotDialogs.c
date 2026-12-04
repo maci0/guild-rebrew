@@ -21,9 +21,9 @@ extern char* g_f8f080;
 extern unsigned char g_6f23f8;
 extern int g_6333e0;
 
-void __cdecl d2_SetFormVisibility(int, int);
+void d2_SetFormVisibility(int, int);
 
-void __cdecl d2_UpdateHoverSlotDialogs(void)
+void d2_UpdateHoverSlotDialogs(void)
 {
 	int i;
 	unsigned char* o;

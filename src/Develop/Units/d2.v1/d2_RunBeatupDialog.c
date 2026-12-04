@@ -1,33 +1,33 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char g_6ac494[];
-int __cdecl gm_CalcPersonWealth(unsigned short id);
-int __cdecl gm_CheckPrivilege(int, int, void*);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl gm_CheckEntityStock(int, int, char);
-int __cdecl he_HasNoActiveEvent04b(unsigned short*, int);
-int __cdecl he_HasNoActiveAction0x2e(unsigned short*, int);
-int __cdecl he_HasNoActiveAction0x88(unsigned short*, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl io_AppendText(char*, ...);
+int gm_CalcPersonWealth(unsigned short id);
+int gm_CheckPrivilege(int, int, void*);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_ShowModalMessageBox(char*, int);
+int gm_CheckEntityStock(int, int, char);
+int he_HasNoActiveEvent04b(unsigned short*, int);
+int he_HasNoActiveAction0x2e(unsigned short*, int);
+int he_HasNoActiveAction0x88(unsigned short*, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_SetOverlayAnimation(int, int);
+int d2_GetWindowListItem(int, int, int);
+int io_AppendText(char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl main_RunFrameLoop(int, int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl gm_SelectRandomEntityCandidate(unsigned short*);
-void __cdecl cm_SendLogAction(char*);
-void __cdecl cm_SendTraceEnd(char*);
-void __cdecl cm_SendCopyEntityData(void*);
+int main_RunFrameLoop(int, int);
+void d2_DestroyForm(int);
+int gm_SelectRandomEntityCandidate(unsigned short*);
+void cm_SendLogAction(char*);
+void cm_SendTraceEnd(char*);
+void cm_SendCopyEntityData(void*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x005bf9e0 */
 /* ADDRESS: GOLDDE 0x005a1e20 */
-int __cdecl d2_RunBeatupDialog(unsigned short* entity)
+int d2_RunBeatupDialog(unsigned short* entity)
 {
 	unsigned int data[136];
 	unsigned char evt[0x100];

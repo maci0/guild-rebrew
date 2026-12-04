@@ -5,19 +5,19 @@
 extern int d3_GfxDetails;
 
 #ifdef REBREW_GOLD
-char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (__cdecl*)(char*, void*), void*);
+char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*, void*), void*);
 #define lc_Collect lc_CollectVegetationObjects
 #define lc_WalkScene d3_VisitSceneObjectsUntilStopped
 #else
-char __cdecl d3_VisitSceneObjects(char*, char*, unsigned int, char (__cdecl*)(char*, void*), void*);
+char d3_VisitSceneObjects(char*, char*, unsigned int, char (*)(char*, void*), void*);
 #define lc_Collect lc_CollectVegetationObjects
 #define lc_WalkScene d3_VisitSceneObjects
 #endif
 /* 0x442d50 / Gold 0x447300 keeps a numeric object context. */
-char __cdecl d3_SetSubtreeVisible(int, unsigned char);
+char d3_SetSubtreeVisible(int, unsigned char);
 
 /* ADDRESS: GOLDDE 0x0057dae0 */
-void __cdecl lc_SetVegetationVisible(char* node, int flag)
+void lc_SetVegetationVisible(char* node, int flag)
 {
 	LC_OBJECT_LIST list;
 	int i;

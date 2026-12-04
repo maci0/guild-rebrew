@@ -12,7 +12,7 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl evt_CountActiveScripts(void)
+int evt_CountActiveScripts(void)
 {
 	int n;
 	int i;

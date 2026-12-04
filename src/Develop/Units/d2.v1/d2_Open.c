@@ -6,16 +6,16 @@
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-void __cdecl ReportClientMessage(const char* text);
-int __cdecl d2_FindResourceByName(const char* name);
-void __cdecl d2_SetClipRect(int x, int y, int w, int h);
-int __cdecl gfx_CreateSurface(int* descriptor, int flags);
-int __cdecl d2_QuerySurfaceDesc(char* surface, int* out);
-int __cdecl d2_LockSurface(char* surface);
-int __cdecl d2_ClearSurface(char* surface);
-int __cdecl d3_UnlockSurfaceHandle(void* surface);
-int __cdecl d2_SetCurrentFont(int id);
-SCENE_RESOURCE* __cdecl d3_CreateSceneResource(const char* name, unsigned char flag);
+void ReportClientMessage(const char* text);
+int d2_FindResourceByName(const char* name);
+void d2_SetClipRect(int x, int y, int w, int h);
+int gfx_CreateSurface(int* descriptor, int flags);
+int d2_QuerySurfaceDesc(char* surface, int* out);
+int d2_LockSurface(char* surface);
+int d2_ClearSurface(char* surface);
+int d3_UnlockSurfaceHandle(void* surface);
+int d2_SetCurrentFont(int id);
+SCENE_RESOURCE* d3_CreateSceneResource(const char* name, unsigned char flag);
 
 #define OPEN_Z_ORDER (*(void***) 0x6ed964)
 #define OPEN_RESOURCES (*(char**) 0x6ed918)
@@ -110,27 +110,27 @@ extern char s_67d768[];
 extern char s_6750e8[];
 extern char s_679070[];
 
-char* __cdecl m_alloc(int size, const char* tag);
-int __cdecl ReportClientMessage(const char* text);
-int __cdecl d2_FindResourceByName(const char* name);
-int __cdecl d2_Show(int idx, char* path);
-void __cdecl d2_InitQuadVertexBuffer(void);
-int __cdecl d2_SetClipRect(int a0, int a1, int a2, int a3);
-int __cdecl shp_InitRenderState(int a0, int a1);
-int __cdecl d2_CreateSurface(void* info, int kind);
-void __cdecl d2_GetSurfaceDesc(int win, char* buf);
-int __cdecl d2_LockSurface(int win);
-void __cdecl d2_ClearSurface(int win);
-void __cdecl d2_UnlockSurface(int win);
-void __cdecl d2_WriteSurfacePixel(int x, int y, int r, int g, int b, int win);
-void __cdecl d2_SelectFont(int handle);
-char* __cdecl d3_LoadTextureWithDefaultTint(char* name, int a1);
+char* m_alloc(int size, const char* tag);
+int ReportClientMessage(const char* text);
+int d2_FindResourceByName(const char* name);
+int d2_Show(int idx, char* path);
+void d2_InitQuadVertexBuffer(void);
+int d2_SetClipRect(int a0, int a1, int a2, int a3);
+int shp_InitRenderState(int a0, int a1);
+int d2_CreateSurface(void* info, int kind);
+void d2_GetSurfaceDesc(int win, char* buf);
+int d2_LockSurface(int win);
+void d2_ClearSurface(int win);
+void d2_UnlockSurface(int win);
+void d2_WriteSurfacePixel(int x, int y, int r, int g, int b, int win);
+void d2_SelectFont(int handle);
+char* d3_LoadTextureWithDefaultTint(char* name, int a1);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #endif
 
 /* ADDRESS: GOLDTL 0x004700a0 */
 /* ADDRESS: GOLDDE 0x004635e0 */
-int __cdecl d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
+int d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 {
 #if defined(REBREW_GOLD)
 	char path[0x100];
@@ -192,11 +192,11 @@ int __cdecl d2_Open(int a0, int a1, int screenHeight, char* a3, char* a4)
 		fread(OPEN_RESOURCES + i * 0x54, 0x54, 1, OPEN_RESOURCE_FILE);
 	}
 	fclose(OPEN_RESOURCE_FILE);
-	((void (__cdecl *)(int, int)) 0x479de0)(0, 1);
+	((void (*)(int, int)) 0x479de0)(0, 1);
 	for (i = 0; i < OPEN_RESOURCE_COUNT; i++) {
 		entry = OPEN_RESOURCES + i * 0x54;
 		if ((entry[0x44] & 1) && *(int*) (entry + 0x38)) {
-			((int (__cdecl *)(int, char*)) 0x4688f0)(i, 0);
+			((int (*)(int, char*)) 0x4688f0)(i, 0);
 		}
 	}
 	*(float*) 0x5fe708 = (float) a1 * *(const float*) 0x5ece38;

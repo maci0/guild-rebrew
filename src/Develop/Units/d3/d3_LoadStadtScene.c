@@ -2,10 +2,10 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-void __cdecl d3_VisitSceneNodes(int obj, int a, int b, int cb);
+void d3_VisitSceneNodes(int obj, int a, int b, int cb);
 
 /* ADDRESS: GOLD 0x0050d6d0 */
-char __cdecl d3_LoadStadtScene(int name)
+char d3_LoadStadtScene(int name)
 {
 	char buf[256];
 

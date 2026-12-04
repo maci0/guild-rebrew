@@ -30,27 +30,27 @@ extern int g_14abd04;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6aa4b8[];
 
-extern char* __cdecl he_StartHandlungSearch(int, int, int);
-extern char* __cdecl he_fn_Handlung(void);
-extern int __cdecl he_HasNoActiveAction0x62(char*);
-extern void __cdecl io_FormatTextBuffer(char*, char*, ...);
-extern int __cdecl d2_ShowModalMessageBox(char*, int);
-extern int __cdecl d2_LoadForm(int, int, char*);
-extern void __cdecl d2_CenterDialogWindows(int);
-extern void __cdecl d2_SetOverlayAnimation(int, int);
-extern void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-extern int __cdecl d2_GetWindowListItem(int, int, int);
-extern void __cdecl cm_SendCopyEntityData(Msg_59d380*);
-extern int __cdecl main_RunFrameLoop(void*, int);
-extern void __cdecl d2_DestroyForm(int);
+extern char* he_StartHandlungSearch(int, int, int);
+extern char* he_fn_Handlung(void);
+extern int he_HasNoActiveAction0x62(char*);
+extern void io_FormatTextBuffer(char*, char*, ...);
+extern int d2_ShowModalMessageBox(char*, int);
+extern int d2_LoadForm(int, int, char*);
+extern void d2_CenterDialogWindows(int);
+extern void d2_SetOverlayAnimation(int, int);
+extern void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+extern int d2_GetWindowListItem(int, int, int);
+extern void cm_SendCopyEntityData(Msg_59d380*);
+extern int main_RunFrameLoop(void*, int);
+extern void d2_DestroyForm(int);
 
 
 /* Oeffnet den Jahrmarkt-Dialog eines Objekts, bietet seine zwei Eintraege an
  * und schickt beim Anklicken das Nachrichtenpaket 0x62. */
 /* ADDRESS: GOLDTL 0x0059d380 */
 /* ADDRESS: GOLDDE 0x00582620 */
-int __cdecl d2_RunRaeuberlagerTargetDialog(int unusedFlags, char* object)
+int d2_RunRaeuberlagerTargetDialog(int unusedFlags, char* object)
 {
 	Msg_59d380 message;
 	char buf[512];

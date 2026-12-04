@@ -39,17 +39,17 @@ extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_ObjektNameTable[];
 
-void* __cdecl gm_QueryEntities(int, int, int, ...);
-void __cdecl d2_SelectFont(int);
-char __cdecl d3_GetObjectScreenRect(void*, int*);
-void __cdecl d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
+void* gm_QueryEntities(int, int, int, ...);
+void d2_SelectFont(int);
+char d3_GetObjectScreenRect(void*, int*);
+void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 #ifdef REBREW_GOLD
-void __cdecl d2_AddDirtyRect(int, int, int, int);
+void d2_AddDirtyRect(int, int, int, int);
 #endif
-Unit* __cdecl gm_NextEntityQueryMatch(void);
+Unit* gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDDE 0x0051b320 */
-void __cdecl d2_DrawBuildingItemLabels(void)
+void d2_DrawBuildingItemLabels(void)
 {
 	int r[4];
 	int home;

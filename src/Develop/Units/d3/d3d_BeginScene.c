@@ -5,7 +5,7 @@ typedef int (__stdcall *D3D_BEGIN_METHOD)(void*);
 typedef int (__stdcall *D3D_STATE_METHOD)(void*, int, int);
 
 /* ADDRESS: GOLD 0x004385a0 */
-void __cdecl d3d_BeginScene(unsigned char fog, int color, unsigned char light)
+void d3d_BeginScene(unsigned char fog, int color, unsigned char light)
 {
     void* device;
     int result;

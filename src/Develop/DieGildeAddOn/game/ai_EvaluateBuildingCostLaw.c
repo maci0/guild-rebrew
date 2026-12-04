@@ -1,10 +1,10 @@
-int __cdecl gm_GetLawEntry(int idx, void* dst);
+int gm_GetLawEntry(int idx, void* dst);
 
 
 /* ADDRESS: GOLD 0x004915e0 */
 /* ADDRESS: GOLDTL 0x00490bb0 */
 /* ADDRESS: GOLDDE 0x0047fa60 */
-int __cdecl ai_EvaluateBuildingCostLaw(char* e, int unused, int* out)
+int ai_EvaluateBuildingCostLaw(char* e, int unused, int* out)
 {
 	int info[9];
 	int n;

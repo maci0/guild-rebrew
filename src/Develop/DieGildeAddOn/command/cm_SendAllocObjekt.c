@@ -5,9 +5,9 @@
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 #pragma intrinsic(memcpy, memset)
 
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
-void __cdecl cm_SendAllocObjekt(int a1, unsigned short a2, char* data)
+void cm_SendAllocObjekt(int a1, unsigned short a2, char* data)
 {
 	char buf[0x9c];
 

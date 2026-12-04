@@ -10,14 +10,14 @@ extern int gm_CurrentHumanFamilyCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_773d68;
 
-unsigned short __cdecl gm_RandomMod(int n);
-double __cdecl gm_RandomFloat01(void);
-char* __cdecl gm_LookupEntityRecordById(int id);
-short* __cdecl gm_GetEntityTableEntry(char* rec);
-void __cdecl ahm_ResetEntityState(void* rec);
-void __cdecl ch_AssignHeadIcon(char* rec);
-int __cdecl gm_FindHeadIconIndex(char* name);
-void __cdecl amt_InitRulerEntity(int type, int a, int b, char* rec);
+unsigned short gm_RandomMod(int n);
+double gm_RandomFloat01(void);
+char* gm_LookupEntityRecordById(int id);
+short* gm_GetEntityTableEntry(char* rec);
+void ahm_ResetEntityState(void* rec);
+void ch_AssignHeadIcon(char* rec);
+int gm_FindHeadIconIndex(char* name);
+void amt_InitRulerEntity(int type, int a, int b, char* rec);
 
 #define B(p, o) (*(unsigned char*) ((char*) (p) + (o)))
 #define W(p, o) (*(unsigned short*) ((char*) (p) + (o)))
@@ -26,7 +26,7 @@ void __cdecl amt_InitRulerEntity(int type, int a, int b, char* rec);
 
 /* ADDRESS: GOLDTL 0x0050a7e0 */
 /* ADDRESS: GOLDDE 0x004f5860 */
-short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int arg4, char* location, int arg6, int arg7, int arg8)
+short gm_AllocClientSpieler(int type, int mother_id, int father_id, int arg4, char* location, int arg6, int arg7, int arg8)
 {
 #if defined(REBREW_GOLDDE)
 #define GM_ALLOC_VA_665408 0x6182f0

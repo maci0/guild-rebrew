@@ -2,10 +2,10 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"
-int __cdecl cm_RequestAhmCommand(int*);
+int cm_RequestAhmCommand(int*);
 
 /* ADDRESS: GOLDDE 0x004dafe0 */
-int __cdecl ahm_SendFireCommand(char* obj)
+int ahm_SendFireCommand(char* obj)
 {
 	int buf[6];
 

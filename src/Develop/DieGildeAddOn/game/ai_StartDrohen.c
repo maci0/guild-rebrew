@@ -3,14 +3,14 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-unsigned short* __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
-int __cdecl ai_SelectBestMethod(int who, int idx, int arg, void* out1, void* out2);
-int __cdecl ai_SelectDrohenTarget(char* e, void* a, void* b);
-float __cdecl gm_RandomFloat01(void);
+unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
+int ai_SelectBestMethod(int who, int idx, int arg, void* out1, void* out2);
+int ai_SelectDrohenTarget(char* e, void* a, void* b);
+float gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDTL 0x0049c880 */
 /* ADDRESS: GOLDDE 0x0048b2c0 */
-int __cdecl ai_StartDrohen(int a0, unsigned short* a1, int a2, int* a3, int* a4)
+int ai_StartDrohen(int a0, unsigned short* a1, int a2, int* a3, int* a4)
 {
 	int v8[6];
 	int v7[6];

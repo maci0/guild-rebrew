@@ -52,18 +52,18 @@ extern char* d2_SelectedBuilding;
 extern char* d3_FocusedEntityObject;
 
 #ifdef REBREW_GOLD
-void __cdecl d3_TransposeMatrix4x4(int* src, int* dst);
+void d3_TransposeMatrix4x4(int* src, int* dst);
 #else
 float* __stdcall D3DXMatrixTranspose(float* out, float* in);
 #endif
-void __cdecl d3_TransformPoint(char* src, char* pos, Vec3* out);
-void __cdecl d3_FreeObjectAnimation(View* v);
-void __cdecl d3_SetNodePosition(View* v, Vec3* p);
-void __cdecl d3_SetObjectRotation(View* v, Vec3* r);
+void d3_TransformPoint(char* src, char* pos, Vec3* out);
+void d3_FreeObjectAnimation(View* v);
+void d3_SetNodePosition(View* v, Vec3* p);
+void d3_SetObjectRotation(View* v, Vec3* r);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDDE 0x00515c40 */
-void __cdecl d3_SnapCameraToEntity(Ent* entity)
+void d3_SnapCameraToEntity(Ent* entity)
 {
 	Vec4 q;
 	Vec3 rot;

@@ -26,21 +26,21 @@ extern char* g_14a6554;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char s_6ab048[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_ClearWindowChildren(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_BuildPersonStatusDesc(Item*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ShowWrappedText(char*, int, int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+void d2_SetOverlayAnimation(int, int);
+void d2_ClearWindowChildren(int, int);
+int io_AppendText(char*, ...);
+void d2_BuildPersonStatusDesc(Item*);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_ShowWrappedText(char*, int, int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x00590870 */
-void __cdecl d2_ShowKircheTop5(void)
+void d2_ShowKircheTop5(void)
 {
 	int dlg;
 	int b[5];

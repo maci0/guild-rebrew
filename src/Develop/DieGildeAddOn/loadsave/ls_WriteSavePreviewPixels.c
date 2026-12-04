@@ -4,16 +4,16 @@
 extern struct VFS_DIR* vfs_RootDir;
 extern char g_6a23b0[];
 
-void __cdecl d2_SetBackdropResource(int);
-void __cdecl ls_CaptureSavePreview(void);
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-unsigned char* __cdecl m_alloc(int, char*);
-void __cdecl gfx_UnpackPixelRgb(int, unsigned char*, unsigned char*, unsigned char*);
-int __cdecl vfs_fwrite(void*, int, int, void*);
-void __cdecl m_FreeTracked(void*);
+void d2_SetBackdropResource(int);
+void ls_CaptureSavePreview(void);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+unsigned char* m_alloc(int, char*);
+void gfx_UnpackPixelRgb(int, unsigned char*, unsigned char*, unsigned char*);
+int vfs_fwrite(void*, int, int, void*);
+void m_FreeTracked(void*);
 #include "Develop/Units/vfs/vfs.h"
 
-void __cdecl ls_WriteSavePreviewPixels(int previewModeArg, char* name)
+void ls_WriteSavePreviewPixels(int previewModeArg, char* name)
 {
 	void* fh;
 	unsigned char* buf;

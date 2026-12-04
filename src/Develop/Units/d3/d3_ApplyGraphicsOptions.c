@@ -38,17 +38,17 @@ extern char d3_Universes[];
 extern float g_774694;
 extern unsigned char g_6b8304;
 
-void __cdecl d3_UpdateSceneDetailLevel(int, int);
-void __cdecl d3_SelectSceneContext(int, int);
+void d3_UpdateSceneDetailLevel(int, int);
+void d3_SelectSceneContext(int, int);
 #include "Develop/Units/d3/client_scene_loader.h"
-void __cdecl ch_SetLowPolyMode(unsigned char);
-void __cdecl d3_SetCameraHeightFraction(int);
-void __cdecl d3_SetFloorMipmapping(unsigned char);
-void __cdecl d3_ReleaseUnusedSceneObjects(void);
-void __cdecl d3_SetGammaParams(float*, float*, float*);
+void ch_SetLowPolyMode(unsigned char);
+void d3_SetCameraHeightFraction(int);
+void d3_SetFloorMipmapping(unsigned char);
+void d3_ReleaseUnusedSceneObjects(void);
+void d3_SetGammaParams(float*, float*, float*);
 
 /* ADDRESS: GOLDDE 0x005c3800 */
-void __cdecl d3_ApplyGraphicsOptions(void)
+void d3_ApplyGraphicsOptions(void)
 {
 	unsigned char hi;
 	float c[3];

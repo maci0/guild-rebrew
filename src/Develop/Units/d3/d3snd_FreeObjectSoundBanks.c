@@ -6,10 +6,10 @@ extern int g_772e70;
 extern int g_772e74;
 extern int g_772e7c;
 
-void __cdecl sb_ReleaseSampleBank(int);
+void sb_ReleaseSampleBank(int);
 
 /* ADDRESS: GOLDDE 0x004b0f80 */
-void __cdecl d3snd_FreeObjectSoundBanks(void)
+void d3snd_FreeObjectSoundBanks(void)
 {
 	if (g_772e6c != 0) {
 		sb_ReleaseSampleBank(g_772e6c);

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x00402c90 */
-int __cdecl ch_CountActiveCharacters(int context, int includeHidden)
+int ch_CountActiveCharacters(int context, int includeHidden)
 {
 	int count;
 	void** p;

@@ -5,26 +5,26 @@
 extern int g_633444;
 extern char s_6aa1b4[];
 
-int __cdecl sprintf(char*, const char*, ...);
+int sprintf(char*, const char*, ...);
 #ifdef REBREW_GOLD
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_TransformPoint(char*, float*, float*);
-char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (__cdecl*)(char*, void*), void*);
+void d3_SelectSceneContext(int, int);
+void d3_TransformPoint(char*, float*, float*);
+char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*, void*), void*);
 #define lc_RenderState d3_SelectSceneContext
 #define lc_ScenePoint d3_TransformPoint
 #define lc_WalkScene d3_VisitSceneObjectsUntilStopped
 #define lc_SavedRender g_633444
 #else
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_TransformPoint(char*, float*, float*);
-char __cdecl d3_VisitSceneObjects(char*, char*, unsigned int, char (__cdecl*)(char*, void*), void*);
+void d3_SelectSceneContext(int, int);
+void d3_TransformPoint(char*, float*, float*);
+char d3_VisitSceneObjects(char*, char*, unsigned int, char (*)(char*, void*), void*);
 #define lc_RenderState d3_SelectSceneContext
 #define lc_ScenePoint d3_TransformPoint
 #define lc_WalkScene d3_VisitSceneObjects
 #define lc_SavedRender d3_CurrentContextIndex
 #endif
 /* ADDRESS: GOLDDE 0x0057dda0 */
-int __cdecl lc_GetGebaeudeBauplatz(LC_GEBAEUDE_BAUPLATZ* out, unsigned char* obj)
+int lc_GetGebaeudeBauplatz(LC_GEBAEUDE_BAUPLATZ* out, unsigned char* obj)
 {
 	char buf[0x100];
 	int old;

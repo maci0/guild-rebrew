@@ -3,9 +3,9 @@
 #include <string.h>
 
 #include "Develop/Units/Msx/sbs_set_record.h"
-SBS_SET_RECORD* __cdecl sbs_FindSet(char*);
+SBS_SET_RECORD* sbs_FindSet(char*);
 
-char* __cdecl sbs_GetFirstSetSample(char* name, char* dst, int n)
+char* sbs_GetFirstSetSample(char* name, char* dst, int n)
 {
 	char* r = 0;
 	SBS_SET_RECORD* p;

@@ -3,7 +3,7 @@
 #include "Develop/Units/d2.v1/gold_gui.h"
 
 
-void __cdecl d2_DrawWrappedText(int slot, int n, char* out)
+void d2_DrawWrappedText(int slot, int n, char* out)
 {
 	char buf[0x400];
 	char* p;

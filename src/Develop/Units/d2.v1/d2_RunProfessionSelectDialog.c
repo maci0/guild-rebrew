@@ -21,33 +21,33 @@ extern int g_1015f50[1];
 
 extern char* g_14a5adc[15];
 
-void __cdecl d2_DispatchTutorialInput(int, char*, int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl gm_CheckStatLevel(int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_SetElementFont(int, int);
-int __cdecl gm_GetOppositeStatIndex(int);
-void __cdecl d2_SetControlText(int, int);
-void __cdecl d2_SetElementEnabled(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
-int __cdecl io_FormatTextBuffer(void*, ...);
-int __cdecl d2_ShowModalMessageBox(int, int);
-void __cdecl d2_SetGroupVisibility(int, int);
-int __cdecl d2_CheckActionBlocker(char*, int);
-int __cdecl gm_GetRangeStatId(int, int);
-void __cdecl cm_RequestModifyHealth(int, int);
-void __cdecl d2_DestroyForm(int);
+void d2_DispatchTutorialInput(int, char*, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int gm_CheckStatLevel(int, int);
+int d2_AddElementToWindow(int, int, int, int);
+void d2_SetElementFont(int, int);
+int gm_GetOppositeStatIndex(int);
+void d2_SetControlText(int, int);
+void d2_SetElementEnabled(int, int);
+int main_RunFrameLoop(void*, int);
+int he_StartHandlungSearch(int, int, int, int, int);
+int io_FormatTextBuffer(void*, ...);
+int d2_ShowModalMessageBox(int, int);
+void d2_SetGroupVisibility(int, int);
+int d2_CheckActionBlocker(char*, int);
+int gm_GetRangeStatId(int, int);
+void cm_RequestModifyHealth(int, int);
+void d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* Build the stat-level button row for the character sheet: lay out the
    fourteen stat gauges, label them from the opposite-stat table, then run
    the modal input loop that adjusts one stat at a time. */
 /* ADDRESS: GOLDTL 0x005d97f0 */
 /* ADDRESS: GOLDDE 0x005bb050 */
-unsigned int __cdecl d2_RunProfessionSelectDialog(unsigned short* actor)
+unsigned int d2_RunProfessionSelectDialog(unsigned short* actor)
 {
     int nextIdx;
     int dialog;

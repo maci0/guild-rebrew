@@ -10,15 +10,15 @@ typedef struct {
 } Action6fCandidate;
 // SIZE 0x38
 
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl d2_BuildPersonStatusDesc(Action6fCandidate*);
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+unsigned short* gm_LookupEntityRecordById(int);
+int d2_BuildPersonStatusDesc(Action6fCandidate*);
+int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 /* ADDRESS: GOLDTL 0x005cba60 */
 /* ADDRESS: GOLDDE 0x005ad4f0 */
-int __cdecl d2_CollectAction6fCandidates(unsigned short* who, unsigned int max, Action6fCandidate* out, int kind)
+int d2_CollectAction6fCandidates(unsigned short* who, unsigned int max, Action6fCandidate* out, int kind)
 {
 	unsigned short* ps[4];
 	HE_ACTION_RECORD* t;

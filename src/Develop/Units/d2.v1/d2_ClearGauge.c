@@ -4,10 +4,10 @@
 #ifdef REBREW_GOLD
 #define d2_DestroyElement d2_DestroyGuiElement
 #endif
-void __cdecl d2_DestroyElement(int);
+void d2_DestroyElement(int);
 
 /* ADDRESS: GOLDDE 0x00598470 */
-void __cdecl d2_ClearGauge(int* gauge)
+void d2_ClearGauge(int* gauge)
 {
 	int i;
 

@@ -7,12 +7,12 @@ extern char* g_774a10;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_774a18;
 
-void __cdecl sb_ReleaseSampleBank(int);
-void __cdecl d2_FreeTutorialNodes(int);
-void __cdecl d2_DestroyForm(int);
+void sb_ReleaseSampleBank(int);
+void d2_FreeTutorialNodes(int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x00566990 */
-void __cdecl d2_ShutdownTutorial(void)
+void d2_ShutdownTutorial(void)
 {
 	int i;
 

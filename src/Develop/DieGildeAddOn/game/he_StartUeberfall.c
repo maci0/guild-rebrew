@@ -1,5 +1,5 @@
 #include "Develop/client_types.h"
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 extern pos14_7f4c00 gm_GameTime;
 
@@ -7,7 +7,7 @@ extern pos14_7f4c00 gm_GameTime;
 /* ADDRESS: GOLD 0x00563350 */
 /* ADDRESS: GOLDTL 0x0056b680 */
 /* ADDRESS: GOLDDE 0x00551680 */
-void __cdecl he_StartUeberfall(char* o)
+void he_StartUeberfall(char* o)
 {
 	pos14_7f4c00* p;
 

@@ -24,13 +24,13 @@ extern int g_1005848;
 extern short g_100584c;
 extern short gm_GameTimeTailWord;
 extern int gm_GameTime, gm_GameTimeHour, gm_GameTimeSliceDword;
-int __cdecl gm_GetSeason(int* p);
-int* __cdecl sb_PlayVoice(char* bank, char* name, int loop, int pan, int vol,
+int gm_GetSeason(int* p);
+int* sb_PlayVoice(char* bank, char* name, int loop, int pan, int vol,
     int a, int b);
-int __cdecl sb_SetVoiceVolume(int* voice, int vol);
-void __cdecl sb_StopVoice(int* voice, int a2);
-int __cdecl _ftol(void);
-int __cdecl rand(void);
+int sb_SetVoiceVolume(int* voice, int vol);
+void sb_StopVoice(int* voice, int a2);
+int _ftol(void);
+int rand(void);
 
 extern float g_664330;
 extern float flt_1_0;
@@ -65,7 +65,7 @@ extern float g_664e88;
 
 /* ADDRESS: GOLDDE 0x004ae7f0 */
 /* ADDRESS: GOLDTL 0x004c0cd0 */
-void __cdecl d3snd_UpdateRainSoundTier(void)
+void d3snd_UpdateRainSoundTier(void)
 {
     float d;
     float s;

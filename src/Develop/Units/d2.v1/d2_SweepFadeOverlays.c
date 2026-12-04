@@ -4,7 +4,7 @@
 // d2_TickFadeOverlays — table: if(n && *(int*)n&8) { d2_FreeOverlaySprite(n); *p=0; } else if(n) *(int*)n|=4.
 
 /* ADDRESS: GOLDDE 0x00466330 */
-void __cdecl d2_SweepFadeOverlays(void)
+void d2_SweepFadeOverlays(void)
 {
 	int p;
 	for (p = (int) &d2_OverlaySprites; p < ((int) &d2_OverlaySprites + 0x80); p += 4) {

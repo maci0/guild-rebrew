@@ -11,11 +11,11 @@ extern char g_68bd2c[];
 extern char g_68bd14[];
 extern char g_68bcec[];
 
-unsigned short __cdecl gm_RandomMod(int);
-char* __cdecl evt_LoadGfxScript(char*);
+unsigned short gm_RandomMod(int);
+char* evt_LoadGfxScript(char*);
 
 /* ADDRESS: GOLDDE 0x004c0150 */
-void __cdecl cut_RunGfxCutscene(void)
+void cut_RunGfxCutscene(void)
 {
 	int r;
 	char* p;

@@ -1,6 +1,6 @@
 #include "msx.h"
 
-void __cdecl SetTrackVolume(const char* name, int volume)
+void SetTrackVolume(const char* name, int volume)
 {
 	Chan_14cc460* p;
 

@@ -6,15 +6,15 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern GOLD_GUI_WINDOW g_00f8f120[];
 extern short g_005fe73c;
-int __cdecl gfx_CreateSurface(int*, int);
-void __cdecl d2_ClearSurface(int);
-int __cdecl d2_AddElementToWindow(short, short, int, int);
+int gfx_CreateSurface(int*, int);
+void d2_ClearSurface(int);
+int d2_AddElementToWindow(short, short, int, int);
 #define I32(p) (*(int*)(p))
 #define U16(p) (*(unsigned short*)(p))
 #define U8(p) (*(unsigned char*)(p))
 
 /* ADDRESS: GOLD 0x00472380 */
-int __cdecl d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int flags)
+int d2_CreateGuiWindow(short x, short y, short width, short height, unsigned int flags)
 {
     int index;
     char* window;

@@ -24,7 +24,7 @@ typedef struct Slot21c {
 // SIZE 0x21c
 
 typedef struct Handler {
-	void(__cdecl* fn)(void*, int);
+	void(* fn)(void*, int);
 	int arg;
 } Handler;
 // SIZE 8
@@ -37,26 +37,26 @@ extern int g_774650;
 extern char* d2_VisitedBuilding;
 extern unsigned short* sv_SelectedBuilding;
 
-char* __cdecl gm_StartFilteredEntitySearch(int, ...);
-char* __cdecl gm_FindRecordById(int);
-void __cdecl he_ApplyTransportSpeedModifiers(char* e, char* r);
-void __cdecl cm_SendCancelCharacterActions(int);
-int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
-int __cdecl cm_RequestMoveObjekt(int, int, int);
+char* gm_StartFilteredEntitySearch(int, ...);
+char* gm_FindRecordById(int);
+void he_ApplyTransportSpeedModifiers(char* e, char* r);
+void cm_SendCancelCharacterActions(int);
+int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
+int cm_RequestMoveObjekt(int, int, int);
 #include "Develop/Units/d3/client_scene_transform.h"
-int __cdecl gm_IsWarehouse(char*);
-void __cdecl cm_SendCreateAction0x38(int, int);
-int __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-char* __cdecl gm_FindBuildingPrimarySlot(char*);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-int __cdecl cm_SendSetHE(int, char*);
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d2_RunTradeInventoryPanel(void*, int);
+int gm_IsWarehouse(char*);
+void cm_SendCreateAction0x38(int, int);
+int cm_RequestChangeBits(int, int, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+char* gm_FindBuildingPrimarySlot(char*);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+int cm_SendSetHE(int, char*);
+void d3_SelectSceneContext(int, int);
+void d2_RunTradeInventoryPanel(void*, int);
 
 /* ADDRESS: GOLDDE 0x00543980 */
 /* ADDRESS: GOLD 0x005555a0 */
-void __cdecl he_StepTransportCart(char* e)
+void he_StepTransportCart(char* e)
 {
 	BUILDING_RECORD* s44;
 	Level* lv;

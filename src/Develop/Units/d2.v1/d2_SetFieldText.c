@@ -24,10 +24,10 @@ typedef struct
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern UI_FIELD g_102d140[];
 
-int __cdecl d2_MeasureTextWidth(char* s, int font);
+int d2_MeasureTextWidth(char* s, int font);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x00467100 */
-void __cdecl d2_SetFieldText(int fld, char* text)
+void d2_SetFieldText(int fld, char* text)
 {
 	D2_TEXT_FIELD* f;
 	char* e;

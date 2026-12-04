@@ -12,13 +12,13 @@ typedef struct Msg {
 } Msg;
 /* SIZE 0x18 */
 
-unsigned short __cdecl gm_RandomMod(int n);
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl ai_SelectBestMethod(int kind, int id, int n, Msg* b1, Msg* b2);
+unsigned short gm_RandomMod(int n);
+char* gm_QueryEntities(int, int, int, int, int);
+int ai_SelectBestMethod(int kind, int id, int n, Msg* b1, Msg* b2);
 
 /* ADDRESS: GOLDTL 0x0049cb20 */
 /* ADDRESS: GOLDDE 0x0048b560 */
-int __cdecl ai_StartPamphlete(int a1, char* e, int busy, Msg* out1, Msg* out2)
+int ai_StartPamphlete(int a1, char* e, int busy, Msg* out1, Msg* out2)
 {
 	Msg a;
 	Msg b;

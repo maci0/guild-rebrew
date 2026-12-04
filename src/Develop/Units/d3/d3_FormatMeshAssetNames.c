@@ -1,10 +1,10 @@
 #include <stdio.h>
 #include <string.h>
 
-int __cdecl d3_AppendVfsAssetPath(char*, char*);
+int d3_AppendVfsAssetPath(char*, char*);
 
 /* ADDRESS: GOLD 0x0044c9d0 */
-char __cdecl d3_FormatMeshAssetNames(char* a, char* b, int n, char* da, char* db)
+char d3_FormatMeshAssetNames(char* a, char* b, int n, char* da, char* db)
 {
 	int i;
 	int k;

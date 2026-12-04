@@ -20,32 +20,32 @@ extern short gm_GameTimeTailWord;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned short g_7f3ee4;
 
-int __cdecl d2_CheckOwnerBlocked(int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_InitPlayerBar(char*, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_ResetBuildingUiSlots(void);
-void __cdecl d2_DrawPanelFrame(int, int, int);
-int __cdecl d2_GetFormWindow(int, int, int, int*, int*, int*);
-void __cdecl d2_CreateWindowScrollbar(int, int, int, int);
-int __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
-int __cdecl he_fn_Handlung(void);
-int __cdecl cm_SendCopyEntityData(void*);
-int __cdecl cm_GetCommandResult(int);
-int __cdecl main_RunFrameLoop(int, int);
-void __cdecl he_AssignActionSlot(char*, int, int, int);
-void __cdecl gm_CollectTradeItemsByKind(char*);
-int __cdecl gm_GetMsgField(int, int);
-void __cdecl d2_SetLabelText(int, char*);
-void __cdecl d2_RenderProduktionStockRows(int, int, int, int, int);
-void __cdecl d2_SyncWareProduktionSlotGrid(char*, int);
-void __cdecl d2_RefreshWorkshopInventoryGrids(int, int, int, char*);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d2_RestoreHudAfterDialog(void);
-char* __cdecl itoa(int, char*, int);
+int d2_CheckOwnerBlocked(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_InitPlayerBar(char*, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_ResetBuildingUiSlots(void);
+void d2_DrawPanelFrame(int, int, int);
+int d2_GetFormWindow(int, int, int, int*, int*, int*);
+void d2_CreateWindowScrollbar(int, int, int, int);
+int gm_QueryEntities(int, int, ...);
+int he_StartHandlungSearch(int, int, int, int, int);
+int he_fn_Handlung(void);
+int cm_SendCopyEntityData(void*);
+int cm_GetCommandResult(int);
+int main_RunFrameLoop(int, int);
+void he_AssignActionSlot(char*, int, int, int);
+void gm_CollectTradeItemsByKind(char*);
+int gm_GetMsgField(int, int);
+void d2_SetLabelText(int, char*);
+void d2_RenderProduktionStockRows(int, int, int, int, int);
+void d2_SyncWareProduktionSlotGrid(char*, int);
+void d2_RefreshWorkshopInventoryGrids(int, int, int, char*);
+void d2_DestroyForm(int);
+void d2_RestoreHudAfterDialog(void);
+char* itoa(int, char*, int);
 
 typedef struct {
 	int kind;
@@ -82,7 +82,7 @@ typedef struct {
 #endif
 /* ADDRESS: GOLDTL 0x0059c000 */
 /* ADDRESS: GOLDDE 0x005812a0 */
-int __cdecl d2_RunMetalProduktionDialog(char* building)
+int d2_RunMetalProduktionDialog(char* building)
 {
 	Req_59c000 req;
 	char buf[8];

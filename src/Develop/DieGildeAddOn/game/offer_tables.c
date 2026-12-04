@@ -5,19 +5,19 @@
 struct Ent;
 struct Cmd;
 
-unsigned int __cdecl gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned int* request);
-int __cdecl gm_ObjBefriendThreeRivals(struct Ent* ent, int* arg);
-int __cdecl gm_ObjBoostEntityHealth(struct Ent* ent, struct Cmd* cmd);
-int __cdecl gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg);
+unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned int* request);
+int gm_ObjBefriendThreeRivals(struct Ent* ent, int* arg);
+int gm_ObjBoostEntityHealth(struct Ent* ent, struct Cmd* cmd);
+int gm_ObjDisruptTargetRivals(ENTITY_RECORD* obj, int* arg);
 
 #if defined(REBREW_GOLD)
-int __cdecl ai_PrivilegeAction33AlwaysAllowed(void);
+int ai_PrivilegeAction33AlwaysAllowed(void);
 #define OFFER_017C_CALLBACK ai_PrivilegeAction33AlwaysAllowed
 #elif defined(REBREW_GOLDDE)
-int __cdecl CheckGameDisc(void);
+int CheckGameDisc(void);
 #define OFFER_017C_CALLBACK CheckGameDisc
 #else
-int __cdecl gm_SpecialObjectOffer29Noop(void);
+int gm_SpecialObjectOffer29Noop(void);
 #define OFFER_017C_CALLBACK gm_SpecialObjectOffer29Noop
 #endif
 

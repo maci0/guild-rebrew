@@ -3,7 +3,7 @@
 extern float flt_1;
 
 /* ADDRESS: GOLD 0x00436510 */
-void __cdecl d3d_DrawTriangleList(int a, int b, unsigned int c)
+void d3d_DrawTriangleList(int a, int b, unsigned int c)
 {
 	void *obj;
 	int result;
@@ -37,7 +37,7 @@ typedef int (__stdcall* D3D_OPTION_STAGE)(void*, unsigned int, unsigned int, uns
 
 /* Inferred name: initializes or updates the native 12-byte render-option cache. */
 /* ADDRESS: GOLD 0x00436560 */
-void __cdecl d3d_ApplyRenderOptions(unsigned char* options)
+void d3d_ApplyRenderOptions(unsigned char* options)
 {
     int level;
 
@@ -129,7 +129,7 @@ void __cdecl d3d_ApplyRenderOptions(unsigned char* options)
 
 /* Inferred name: updates the native viewport and cached projection transforms. */
 /* ADDRESS: GOLD 0x00436de0 */
-void __cdecl d3d_SetViewportProjection(float width, float height, float x, float y,
+void d3d_SetViewportProjection(float width, float height, float x, float y,
     float nearClip, float farClip)
 {
     if (d3d_Device == 0 || *(void**)0x63341c == 0)

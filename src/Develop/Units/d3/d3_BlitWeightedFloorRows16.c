@@ -1,6 +1,6 @@
 /* Inferred C recovery of the native MMX floor-row blitter. */
 /* ADDRESS: GOLD 0x0043ed70 */
-void __cdecl d3_BlitWeightedFloorRows16(char* output, unsigned char* weights,
+void d3_BlitWeightedFloorRows16(char* output, unsigned char* weights,
     unsigned char** sources, unsigned int rows)
 {
     unsigned int columns, offset, pixel, red, green, blue;

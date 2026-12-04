@@ -37,19 +37,19 @@ extern unsigned char* lpObjektePROT;
 
 
 
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
 #if defined(REBREW_GOLD)
-int __cdecl d2_CreateChildWindow(short, short, short, short, int, int);
-int __cdecl d2_AddElementToWindow(short, short, int, int);
+int d2_CreateChildWindow(short, short, short, short, int, int);
+int d2_AddElementToWindow(short, short, int, int);
 #else
-int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
+int d2_CreateChildWindow(int, int, int, int, int, int);
+int d2_AddElementToWindow(int, int, int, int);
 #endif
-int __cdecl d2_CloseWindow(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl gm_GetElapsedMinutes(void*, void*);
+int d2_CloseWindow(int);
+int io_AppendText(char*, ...);
+int gm_GetElapsedMinutes(void*, void*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4f9bc0: addresses read from its body (D18) */
 #define ADDR_1038150 0xfdd5b0
@@ -74,7 +74,7 @@ int __cdecl gm_GetElapsedMinutes(void*, void*);
 #endif
 /* ADDRESS: GOLDTL 0x0050ee80 */
 /* ADDRESS: GOLDDE 0x004f9bc0 */
-void __cdecl d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
+void d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 {
 	DEPENDENCY_DIAGRAM_NODE* p;
 	HE_ACTION_RECORD* q;

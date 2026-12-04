@@ -18,10 +18,10 @@ extern unsigned char* g_7d1980[];
 extern int g_7749d8;
 extern int g_7dc424;
 
-void __cdecl d2_CloseActionPopup(HE_ACTION*);
+void d2_CloseActionPopup(HE_ACTION*);
 
 /* ADDRESS: GOLDDE 0x0052c810 */
-void __cdecl he_FreeAction(HE_ACTION* u)
+void he_FreeAction(HE_ACTION* u)
 {
 	int i;
 	int n;

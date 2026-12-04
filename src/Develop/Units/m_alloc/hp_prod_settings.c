@@ -3,10 +3,10 @@
 extern struct Node* hp_ProdEntryList;
 extern char s_6ab3f4[];
 
-char* __cdecl hp_LookupProdEntry(char*);
-char* __cdecl m_alloc(int, char*);
-int __cdecl rand(void);
-void __cdecl hp_UpdateProdSetting(char*, char*);
+char* hp_LookupProdEntry(char*);
+char* m_alloc(int, char*);
+int rand(void);
+void hp_UpdateProdSetting(char*, char*);
 
 /* 0x5b1b10 must be defined in this file ahead of 0x5b1b30: the original
  * compiler knew the callee leaves edx intact and pushed the reused `a`
@@ -14,7 +14,7 @@ void __cdecl hp_UpdateProdSetting(char*, char*);
 
 /* ADDRESS: GOLDTL 0x005b1b10 */
 /* ADDRESS: GOLDDE 0x00596510 */
-char* __cdecl hp_FindProdSetting(int id)
+char* hp_FindProdSetting(int id)
 {
 	char* p;
 
@@ -32,7 +32,7 @@ char* __cdecl hp_FindProdSetting(int id)
  * msvc6 C memset spelling emits it (archived docs/codegen-walls.md section 6b). */
 /* ADDRESS: GOLDTL 0x005b1b30 */
 /* ADDRESS: GOLDDE 0x00596530 */
-char* __cdecl hp_AddProdSetting(char* a)
+char* hp_AddProdSetting(char* a)
 {
 	char* p;
 	char* r;

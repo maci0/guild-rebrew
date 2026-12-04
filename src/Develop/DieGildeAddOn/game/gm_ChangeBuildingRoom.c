@@ -4,14 +4,14 @@ extern char* d2_VisitedBuilding;
 #include "Develop/Units/d3/d3_camera.h"
 extern char g_6a30d4[];
 
-short* __cdecl gm_QueryEntities(int, int, int, int);
-short* __cdecl gm_NextEntityQueryMatch(void);
-void __cdecl d3_SetNodePosition(char*, char*);
-void __cdecl d3_SetObjectRotation(char*, char*);
-void __cdecl sb_PlayVoice(int, char*, int, int, int, int, int);
+short* gm_QueryEntities(int, int, int, int);
+short* gm_NextEntityQueryMatch(void);
+void d3_SetNodePosition(char*, char*);
+void d3_SetObjectRotation(char*, char*);
+void sb_PlayVoice(int, char*, int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0058c030 */
-void __cdecl gm_ChangeBuildingRoom(int n, short v)
+void gm_ChangeBuildingRoom(int n, short v)
 {
 	short* r;
 	int i;

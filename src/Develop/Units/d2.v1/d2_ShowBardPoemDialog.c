@@ -11,17 +11,17 @@
 extern char g_10161b4[];
 extern char g_1016198[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-BARD_EVENT* __cdecl gm_GetBardEventEntry(unsigned short);
-void __cdecl gm_ApplyBardPoemEffect(unsigned char*, int, unsigned short);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl main_RunFrameLoop(void*, int);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch();
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
+void d2_SetForm(int, int);
+void d2_SetOverlayAnimation(int, int);
+BARD_EVENT* gm_GetBardEventEntry(unsigned short);
+void gm_ApplyBardPoemEffect(unsigned char*, int, unsigned short);
+int io_AppendText(char*, ...);
+void d2_InitWindowBounds(int);
+int main_RunFrameLoop(void*, int);
+HE_ACTION_RECORD* he_StartHandlungSearch();
 
 #if defined(REBREW_GOLD)
 #define BARD_ACCEPT_ACTION 0
@@ -33,7 +33,7 @@ HE_ACTION_RECORD* __cdecl he_StartHandlungSearch();
 
 /* ADDRESS: GOLDTL 0x005c1490 */
 /* ADDRESS: GOLDDE 0x005a38d0 */
-void __cdecl d2_ShowBardPoemDialog(void)
+void d2_ShowBardPoemDialog(void)
 {
 	int h;
 	char buf[0x100];

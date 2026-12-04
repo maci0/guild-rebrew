@@ -23,16 +23,16 @@ extern float g_10425fc;
 extern float g_104329c;
 extern char g_1041d80[];
 
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-void __cdecl vfs_WriteInt(void* s, int v);
-void __cdecl vfs_WriteInt32(void* s, int v);
-void __cdecl vfs_WriteVec3(void* s, int* v);
-void __cdecl d3_VisitSceneObjects(int list, int a, int kind, void* fn, void* ctx);
-void __cdecl vfs_WriteByte(void* s, int v);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+void vfs_WriteInt(void* s, int v);
+void vfs_WriteInt32(void* s, int v);
+void vfs_WriteVec3(void* s, int* v);
+void d3_VisitSceneObjects(int list, int a, int kind, void* fn, void* ctx);
+void vfs_WriteByte(void* s, int v);
 #include "Develop/Units/vfs/vfs.h"
 
 /* ADDRESS: GOLDTL 0x00446cd0 */
-void __cdecl d3_SaveSceneFile(char* name, void* stream)
+void d3_SaveSceneFile(char* name, void* stream)
 {
 	void* s;
 	int i;

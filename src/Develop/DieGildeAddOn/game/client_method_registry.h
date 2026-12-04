@@ -20,6 +20,6 @@ typedef struct AM_METHOD {
  int flags;
 } AM_METHOD;
 
-int __cdecl am_RegisterMethod(AM_METHOD* method, char* read_profile);
-int __cdecl am_StartDummySicherheit(int actorKind, int unused, int busy);
+int am_RegisterMethod(AM_METHOD* method, char* read_profile);
+int am_StartDummySicherheit(int actorKind, int unused, int busy);
 #endif

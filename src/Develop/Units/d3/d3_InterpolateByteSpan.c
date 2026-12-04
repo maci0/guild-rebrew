@@ -3,7 +3,7 @@
 extern int gm_GameTicks;
 /* ADDRESS: GOLDTL 0x0043c0d0 */
 /* ADDRESS: GOLDDE 0x00434d90 */
-void __cdecl d3_InterpolateByteSpan(unsigned char* buf, int x0, int x1, unsigned char c0, unsigned char c1)
+void d3_InterpolateByteSpan(unsigned char* buf, int x0, int x1, unsigned char c0, unsigned char c1)
 {
 	float step;
 	float v;
@@ -24,15 +24,15 @@ void __cdecl d3_InterpolateByteSpan(unsigned char* buf, int x0, int x1, unsigned
 #include "Develop/Units/d3/d3_floor.h"
 #include "Develop/Units/d3/client_scene_resources.h"
 
-char* __cdecl d3_FindTextureByName(const char* name);
-void __cdecl d3_AddRefTexture(void* texture, char all);
-int __cdecl d3_FindMappedVertex(char* mesh, int x, int y, unsigned char tag);
+char* d3_FindTextureByName(const char* name);
+void d3_AddRefTexture(void* texture, char all);
+int d3_FindMappedVertex(char* mesh, int x, int y, unsigned char tag);
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 /* Attested name; Gold's tiles own raw geometry rather than TL's COM buffers. */
 /* ADDRESS: GOLD 0x00440360 */
-void __cdecl PrepareFloorWater(char* e)
+void PrepareFloorWater(char* e)
 {
 	char flag;
 	int v17, v16, v15, v14, v13, v12, v11, v10, v9, v8, v6, v5, v4, v2, v0;

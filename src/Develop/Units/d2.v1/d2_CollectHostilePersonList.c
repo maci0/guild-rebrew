@@ -1,8 +1,8 @@
 #include <string.h>
 
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-int __cdecl d2_BuildPersonStatusDesc(void*);
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+int d2_BuildPersonStatusDesc(void*);
+int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 #if defined(REBREW_GOLDDE)
 #define HOSTILE_ENTITY_BEGIN 0x79cd40
@@ -14,7 +14,7 @@ int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char
 
 /* ADDRESS: GOLDTL 0x005cb860 */
 /* ADDRESS: GOLDDE 0x005ad2f0 */
-unsigned int __cdecl d2_CollectHostilePersonList(short* a0, unsigned int maxCount, int* a2, void* a3)
+unsigned int d2_CollectHostilePersonList(short* a0, unsigned int maxCount, int* a2, void* a3)
 {
 	unsigned char* c;
 	int* e;

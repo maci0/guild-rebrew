@@ -5,12 +5,12 @@
 #include <string.h>
 
 
-void* __cdecl d3_AllocTextureSlot(int c, int* out);
-char* __cdecl strncpy(char* d, const char* s, unsigned int n);
+void* d3_AllocTextureSlot(int c, int* out);
+char* strncpy(char* d, const char* s, unsigned int n);
 
 /* ADDRESS: GOLDTL 0x0045d0d0 */
 /* ADDRESS: GOLDDE 0x00452080 */
-int* __cdecl d3_CreateTexture(char* name, int texSize, int format, int mipFlag, int colorKey, unsigned char flagBit0, unsigned char frameDelay, char noMipmaps)
+int* d3_CreateTexture(char* name, int texSize, int format, int mipFlag, int colorKey, unsigned char flagBit0, unsigned char frameDelay, char noMipmaps)
 {
 #if defined(REBREW_GOLDDE)
 #define CREATE_TEXTURE_COUNT (*(int*) 0xfe5a04)

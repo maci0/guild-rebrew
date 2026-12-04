@@ -11,11 +11,11 @@ typedef struct tag_req_2d {
 	char raw[0x2d];
 } STRAFTAT_TEXT_REQ;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDDE 0x004e13a0 */
-int __cdecl gs_FormatStraftatTextMid(void* output, STRAFTAT_TEXT_REQ s, int b)
+int gs_FormatStraftatTextMid(void* output, STRAFTAT_TEXT_REQ s, int b)
 {
 	unsigned short w;
 	ENTITY_SLOT* p;

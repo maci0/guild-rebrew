@@ -45,18 +45,18 @@ extern int gm_CannonTowers[];
 extern pos14_7f4c00 g_772fe8;
 extern pos14_7f4c00 gm_GameTime;
 extern float g_6652c4;
-int __cdecl gm_GetElapsedMinutes(char*, char*);
-void __cdecl d3_SelectSceneContext(int, int);
-int __cdecl d3_StepBallisticProjectile(Sefde0Entry*);
-int __cdecl d3_StepProjectileHeun(Sefde0Entry*);
-char* __cdecl d3_CreateSceneModelObject(int, float*, float*, char*);
-void __cdecl d3_DestroyObject(void*);
-void __cdecl d3_SetNodePosition(char*, int*);
-void __cdecl d3_ReleaseLightSlot(int);
+int gm_GetElapsedMinutes(char*, char*);
+void d3_SelectSceneContext(int, int);
+int d3_StepBallisticProjectile(Sefde0Entry*);
+int d3_StepProjectileHeun(Sefde0Entry*);
+char* d3_CreateSceneModelObject(int, float*, float*, char*);
+void d3_DestroyObject(void*);
+void d3_SetNodePosition(char*, int*);
+void d3_ReleaseLightSlot(int);
 
 /* ADDRESS: GOLDTL 0x004efde0 */
 /* ADDRESS: GOLDDE 0x004dc150 */
-void __cdecl d3_UpdateCannonProjectiles(void)
+void d3_UpdateCannonProjectiles(void)
 {
 	int save;
 	int elapsed;

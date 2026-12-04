@@ -11,17 +11,17 @@ extern char* g_7f3ee0;
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern unsigned char d3_CurrentSeason;
 
-extern void* __cdecl gm_QueryEntities(int list, int a, int b, ...);
-extern void* __cdecl gm_NextEntityQueryMatch(void);
-extern int __cdecl gm_GetEntityUiFlags(int a, void* table, void* record, int mode);
-extern void __cdecl d3_SetSubtreeVisible(char* record, int mode);
-extern void* __cdecl evt_LoadGfxScript(char* name);
-extern int __cdecl evt_CallScriptFunction(char* handle, int a, ...);
-extern void __cdecl SelectTextureSet(char* record, int target, char mode, int flag);
+extern void* gm_QueryEntities(int list, int a, int b, ...);
+extern void* gm_NextEntityQueryMatch(void);
+extern int gm_GetEntityUiFlags(int a, void* table, void* record, int mode);
+extern void d3_SetSubtreeVisible(char* record, int mode);
+extern void* evt_LoadGfxScript(char* name);
+extern int evt_CallScriptFunction(char* handle, int a, ...);
+extern void SelectTextureSet(char* record, int target, char mode, int flag);
 
 /* ADDRESS: GOLDTL 0x005156a0 */
 /* ADDRESS: GOLDDE 0x00500110 */
-void __cdecl d3_UpdateBuildingSlotVisibility(char* record)
+void d3_UpdateBuildingSlotVisibility(char* record)
 {
 	char* list;
 	unsigned char* entry;

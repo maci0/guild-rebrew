@@ -2,17 +2,17 @@
 
 extern char gm_EntitySlotTable[];
 
-int __cdecl gm_CheckEntityAgeLimit(unsigned short id);
+int gm_CheckEntityAgeLimit(unsigned short id);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl amt_CheckZunftTaxLaw(int k);
-void __cdecl gm_CollectCityTaxOffers(unsigned short id, int* out, int c);
-void __cdecl gm_ApplySteuerLaw0aToSlots(unsigned short id, int* out, int c);
-void __cdecl gm_CalcLaw0x0dTaxSlot(unsigned short id, int* out, int c);
-void __cdecl gm_CalcLaw0x0cTaxSlot(unsigned short id, int* out, int c);
+int amt_CheckZunftTaxLaw(int k);
+void gm_CollectCityTaxOffers(unsigned short id, int* out, int c);
+void gm_ApplySteuerLaw0aToSlots(unsigned short id, int* out, int c);
+void gm_CalcLaw0x0dTaxSlot(unsigned short id, int* out, int c);
+void gm_CalcLaw0x0cTaxSlot(unsigned short id, int* out, int c);
 
 /* ADDRESS: GOLDTL 0x004fcb50 */
 /* ADDRESS: GOLDDE 0x004e8680 */
-int __cdecl gm_CalcEntityTaxSlots(unsigned short id, int* out, int flag)
+int gm_CalcEntityTaxSlots(unsigned short id, int* out, int flag)
 {
 	int offset;
 

@@ -31,15 +31,15 @@ typedef struct {
 extern int g_14ce86c;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-Tex* __cdecl d2_CreateSurface(TexDesc*, int);
-void __cdecl d2_BlitSurfaceToSurface(int, int, int, int, int, int, int, Tex*);
+Tex* d2_CreateSurface(TexDesc*, int);
+void d2_BlitSurfaceToSurface(int, int, int, int, int, int, int, Tex*);
 long __stdcall D3DXLoadSurfaceFromSurface(void*, void*, Rect*, void*, void*, Rect*, int, unsigned int);
-void __cdecl d2_LockSurface(Tex*);
-void __cdecl d2_UnlockSurface(Tex*);
-void __cdecl d2_ReleaseSurface(Tex*);
+void d2_LockSurface(Tex*);
+void d2_UnlockSurface(Tex*);
+void d2_ReleaseSurface(Tex*);
 
 /* ADDRESS: GOLDDE 0x005c5270 */
-void __cdecl ls_CaptureSavePreview(void)
+void ls_CaptureSavePreview(void)
 {
 	Rect src;
 	Rect dst;

@@ -1,8 +1,8 @@
-int __cdecl strncmp(const char *a, const char *b, unsigned int n);
-void __cdecl d3snd_StopSourceVoiceSafe(int a);
+int strncmp(const char *a, const char *b, unsigned int n);
+void d3snd_StopSourceVoiceSafe(int a);
 
 /* ADDRESS: GOLD 0x005127f0 */
-void __cdecl d3snd_StopNamedNodeVoice(char *s)
+void d3snd_StopNamedNodeVoice(char *s)
 {
 	int p;
 

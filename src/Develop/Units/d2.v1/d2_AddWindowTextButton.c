@@ -4,7 +4,7 @@
 
 /* ADDRESS: GOLDTL 0x00468df0 */
 /* ADDRESS: GOLDDE 0x0045c770 */
-int __cdecl d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int win)
+int d2_AddWindowTextButton(int offsetX, int offsetY, int resourceId, int text, int win)
 {
 	int r;
 

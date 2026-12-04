@@ -41,31 +41,31 @@ typedef struct {
 	char pad70[0x88];
 } FORGE_EVIDENCE_REQ;
 
-int __cdecl gm_CalcPersonWealth(unsigned short);
-void* __cdecl d2_OpenTargetPicker(void*, int, int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl d2_EqualizeWindowButtonWidths(int, int, int, int);
-void __cdecl d2_SetElementFont(int, int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-void __cdecl d2_CreateGuiWindow(int, int, int, int, int);
-void __cdecl d2_SetValueGaugeStepLabels(int, int, int, int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_GetControlValue(int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl gm_CheckEntityStock(char*, int, char);
-int __cdecl d2_CheckActionBlocker(char*, int);
-ENTITY_TABLE_ENTRY* __cdecl gm_GetEntityTableEntry(char*);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl gm_ModifyHealth(int, int);
-int __cdecl ai_FindEntityInFavorRange(unsigned short*, int, FAVOR_MASK_FILTER, int, float, int*);
-int __cdecl cm_SendCopyEntityData(FORGE_EVIDENCE_REQ*);
-void __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
+int gm_CalcPersonWealth(unsigned short);
+void* d2_OpenTargetPicker(void*, int, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int d2_EqualizeWindowButtonWidths(int, int, int, int);
+void d2_SetElementFont(int, int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+void d2_CreateGuiWindow(int, int, int, int, int);
+void d2_SetValueGaugeStepLabels(int, int, int, int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int d2_GetControlValue(int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+int gm_CheckEntityStock(char*, int, char);
+int d2_CheckActionBlocker(char*, int);
+ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(char*);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void gm_ModifyHealth(int, int);
+int ai_FindEntityInFavorRange(unsigned short*, int, FAVOR_MASK_FILTER, int, float, int*);
+int cm_SendCopyEntityData(FORGE_EVIDENCE_REQ*);
+void d3snd_PlaySoundEffect(int, int, char*, int);
 
 #pragma pack(push, 1)
 typedef struct FORGE_ENTITY {
@@ -89,7 +89,7 @@ typedef struct FORGE_BUILDING {
 
 /* ADDRESS: GOLDTL 0x00589d00 */
 /* ADDRESS: GOLDDE 0x0056f9c0 */
-void __cdecl d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
+void d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 {
 	FORGE_ENTITY* selectedEntity;
 	FORGE_EVIDENCE_REQ req;

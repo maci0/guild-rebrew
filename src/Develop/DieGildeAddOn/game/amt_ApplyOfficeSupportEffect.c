@@ -1,14 +1,14 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/aemter.h"
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x005bc0d0 */
-void __cdecl amt_ApplyOfficeSupportEffect(unsigned short* who, char* e)
+void amt_ApplyOfficeSupportEffect(unsigned short* who, char* e)
 {
 	int n;
 	OFFICE_SLOT list[6];

@@ -2,7 +2,7 @@
 
 /* ADDRESS: GOLDTL 0x0041f9b0 */
 /* ADDRESS: GOLDDE 0x0041ca10 */
-char* __cdecl FindVideoById(int id)
+char* FindVideoById(int id)
 {
     char* node;
     char* result;

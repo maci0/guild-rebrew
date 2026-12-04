@@ -3,7 +3,7 @@
 typedef void (__stdcall *F)(int, int);
 
 /* ADDRESS: GOLD 0x0042c010 */
-int __cdecl fcn_0042c010(int a1, int a2)
+int fcn_0042c010(int a1, int a2)
 {
 	int r;
 

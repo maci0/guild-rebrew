@@ -24,16 +24,16 @@ extern short gm_GameTimeTailWord;
 extern char gm_EntitySlotTable[];
 extern char gm_SlotTableKindView[];
 extern unsigned char gm_ActiveTownIndex;
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl gm_GetEntityMood(unsigned char* e);
-int __cdecl gm_CalculateGebaeudeValue(int, int);
-char* __cdecl gm_QueryEntities(int, int, int, int, ...);
-float __cdecl eval_ObjektPreis2Credits(int id, int pct);
-ENTITY_TABLE_ENTRY* __cdecl gm_GetEntityTableEntry(char*);
-void __cdecl cm_SendLogAction(char*);
-void __cdecl cm_SendTraceEnd(char*);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-void __cdecl cm_SendCopyEntityData(void*);
+unsigned short gm_RandomMod(int);
+int gm_GetEntityMood(unsigned char* e);
+int gm_CalculateGebaeudeValue(int, int);
+char* gm_QueryEntities(int, int, int, int, ...);
+float eval_ObjektPreis2Credits(int id, int pct);
+ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(char*);
+void cm_SendLogAction(char*);
+void cm_SendTraceEnd(char*);
+void cm_RequestMoveCredits(int, int, char, int);
+void cm_SendCopyEntityData(void*);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* Picks a trade partner for the selected market stall and sends the offer.
  * The candidate list of the stall belongs to the entity table row of the
@@ -47,7 +47,7 @@ void __cdecl cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDTL 0x00487470 */
 /* ADDRESS: GOLDDE 0x00476420 */
-void __cdecl ai_BuyStallGoods(ENTITY_SLOT* actor)
+void ai_BuyStallGoods(ENTITY_SLOT* actor)
 {
 	unsigned int found;
 	int cand;

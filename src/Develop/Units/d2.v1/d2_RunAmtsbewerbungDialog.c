@@ -28,30 +28,30 @@ extern int g_14abb48;
 extern char g_6aae98[];
 extern unsigned char g_slot_table[414720];
 
-int __cdecl amt_FindOfficeSlotByType(int, void*);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
-void __cdecl d2_ClearWindowChildren(int, int);
-int __cdecl d2_BuildPersonStatusDesc(Item5a96* s);
-void __cdecl d2_DrawPersonCard(int, int, int, int, Item5a96*, int);
-void __cdecl d2_SetElementEnabled(int i, int flag);
-int __cdecl amt_ApplyForOffice(char*, int);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl d2_DispatchTutorialInput(int, int, int, int);
-void __cdecl d2_RunOfficeListDialog(int, int, int, int, void*);
-void __cdecl d2_NoopTargetPickerCallback(void);
-void __cdecl d2_ShowAmtInfo(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int amt_FindOfficeSlotByType(int, void*);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_CreateButtonRow(int, int, int*, int, ...);
+void d2_ClearWindowChildren(int, int);
+int d2_BuildPersonStatusDesc(Item5a96* s);
+void d2_DrawPersonCard(int, int, int, int, Item5a96*, int);
+void d2_SetElementEnabled(int i, int flag);
+int amt_ApplyForOffice(char*, int);
+void cm_StepCommandQueue(void);
+void d2_DispatchTutorialInput(int, int, int, int);
+void d2_RunOfficeListDialog(int, int, int, int, void*);
+void d2_NoopTargetPickerCallback(void);
+void d2_ShowAmtInfo(int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
-void __cdecl d2_SetElementEnabledVisibility(int, int);
-int __cdecl amt_SubmitOfficeApplication(char*, int);
+void d2_SetElementEnabledVisibility(int, int);
+int amt_SubmitOfficeApplication(char*, int);
 #define d2_SetElementEnabled d2_SetElementEnabledVisibility
 #define amt_ApplyForOffice amt_SubmitOfficeApplication
 #define AMT_ENTITIES ((ENTITY_RECORD*) g_slot_table)
@@ -70,7 +70,7 @@ int __cdecl amt_SubmitOfficeApplication(char*, int);
 #endif
 /* ADDRESS: GOLD 0x005a0370 */
 /* ADDRESS: GOLDDE 0x0058e1b0 */
-int __cdecl d2_RunAmtsbewerbungDialog(ENTITY_RECORD* who, int id)
+int d2_RunAmtsbewerbungDialog(ENTITY_RECORD* who, int id)
 {
 	int d;
 	int ha;

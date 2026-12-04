@@ -1,9 +1,9 @@
 /* d2_UpdateBuildingInteriorLoop — d2_ClearInteractionSlots once, then main_RunFrameLoop until it returns 0. */
 
-int __cdecl d2_ClearInteractionSlots(void);
-int __cdecl main_RunFrameLoop(void *, int);
+int d2_ClearInteractionSlots(void);
+int main_RunFrameLoop(void *, int);
 
-void __cdecl d2_UpdateBuildingInteriorLoop(void)
+void d2_UpdateBuildingInteriorLoop(void)
 {
 	int r;
 

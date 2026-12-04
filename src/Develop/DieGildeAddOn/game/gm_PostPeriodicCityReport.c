@@ -25,12 +25,12 @@ extern double g_dbl_6653d8;
 extern double g_dbl_6653e0;
 extern double g_dbl_6653e8;
 
-void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-void __cdecl he_PostEntityMessage(int slot, int entity, char* text, int flag, int size, int extra);
+void io_FormatTextBuffer(char* buf, int id, ...);
+void he_PostEntityMessage(int slot, int entity, char* text, int flag, int size, int extra);
 
 /* ADDRESS: GOLDTL 0x004fbdd0 */
 /* ADDRESS: GOLDDE 0x004e7a20 */
-void __cdecl gm_PostPeriodicCityReport(void)
+void gm_PostPeriodicCityReport(void)
 {
 	float sum[3];
 	float sum3;

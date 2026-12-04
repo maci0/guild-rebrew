@@ -9,11 +9,11 @@ extern char* SonnenstrahlenObjekt;
 #define OBJ_SND_OFF 0x20c
 #endif
 
-void __cdecl d3_FreeObjectAnimation(void*);
+void d3_FreeObjectAnimation(void*);
 
 /* ADDRESS: GOLD 0x00411c10 */
 /* ADDRESS: GOLDDE 0x00411930 */
-void __cdecl d3_UpdateCameraAnimAndSunRays(void)
+void d3_UpdateCameraAnimAndSunRays(void)
 {
 	if ((*(char**)&d3_ActiveCameraAnimation) != 0) {
 		d3_CameraAnimating = 1;

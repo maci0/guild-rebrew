@@ -19,17 +19,17 @@ extern char gm_EntitySlotTable[];
 extern char gm_EntityIdField[];
 extern unsigned char gm_CrimeGrid[1];
 
-int __cdecl gm_RandomMod(unsigned short);
-char* __cdecl gm_SearchTable67(int);
-char* __cdecl gm_QueryEntities(int, int, int, int);
-char* __cdecl gm_NextEntityQueryMatch(void);
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-char* __cdecl he_fn_Handlung(void);
-int __cdecl he_HasNoActiveAction0x62(char*);
-int __cdecl gm_PosToStatsGrid(int, int*, int*);
-int __cdecl gm_GetBuildingProtLevel(unsigned char*);
-int __cdecl gm_CalcOwnerAndStockValue(char*, int);
-void __cdecl cm_SendCopyEntityData(char*);
+int gm_RandomMod(unsigned short);
+char* gm_SearchTable67(int);
+char* gm_QueryEntities(int, int, int, int);
+char* gm_NextEntityQueryMatch(void);
+char* he_StartHandlungSearch(int, int, int, int, int);
+char* he_fn_Handlung(void);
+int he_HasNoActiveAction0x62(char*);
+int gm_PosToStatsGrid(int, int*, int*);
+int gm_GetBuildingProtLevel(unsigned char*);
+int gm_CalcOwnerAndStockValue(char*, int);
+void cm_SendCopyEntityData(char*);
 
 #if defined(REBREW_GOLD)
 #define AI_ATTACK_GRID_BEGIN 0x91ae62
@@ -53,7 +53,7 @@ void __cdecl cm_SendCopyEntityData(char*);
 
 /* ADDRESS: GOLDTL 0x00480c60 */
 /* ADDRESS: GOLDDE 0x0046fc10 */
-int __cdecl ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
+int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 {
 	char msg[0xf8];
 	char buf[0x400];

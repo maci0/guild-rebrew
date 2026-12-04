@@ -23,11 +23,11 @@ typedef struct Calc {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern Rec15_699058 g_699058[37];
 
-float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
-float __cdecl eval_ObjektPreis2Credits(int id, int k);
+float gm_GetSeasonPrice(int id, unsigned char a);
+float eval_ObjektPreis2Credits(int id, int k);
 
 /* ADDRESS: GOLDDE 0x00492af0 */
-int __cdecl ai_EvalRecipePriceRatios(Calc* p)
+int ai_EvalRecipePriceRatios(Calc* p)
 {
 	int i;
 	int k;

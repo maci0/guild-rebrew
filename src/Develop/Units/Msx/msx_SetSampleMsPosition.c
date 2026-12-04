@@ -2,7 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 typedef int (__stdcall* f)(int, int);
 
-int __cdecl msx_SetSampleMsPosition(int sampleHandle, int msPos)
+int msx_SetSampleMsPosition(int sampleHandle, int msPos)
 {
 	int r = 0;
 

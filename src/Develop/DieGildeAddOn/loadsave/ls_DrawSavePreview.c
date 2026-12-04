@@ -2,10 +2,10 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl d2_LockSurface(char*);
-void __cdecl d2_UnlockSurface(char*);
+int d2_LockSurface(char*);
+void d2_UnlockSurface(char*);
 
-void __cdecl ls_DrawSavePreview(int x0, int y0, char* surf)
+void ls_DrawSavePreview(int x0, int y0, char* surf)
 {
 	int n;
 	int x;

@@ -22,17 +22,17 @@ extern pos14_7f4c00 gm_GameTime;
 extern char str_empty[];
 extern char g_6a65a4[];
 
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-void __cdecl he_FreeAction(char*);
+unsigned short gm_RandomMod(int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+void cm_RequestChangeBits(int, int, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x005495b0 */
-void __cdecl he_StartGebVerkaufen(char* u)
+void he_StartGebVerkaufen(char* u)
 {
 	struct BUILDING_PROTOTYPE * gd;
 	char text[0x800];

@@ -4,7 +4,7 @@
 #include "net.h"
 
 /* ADDRESS: GOLDDE 0x0041db00 */
-void __cdecl nt_RecordPacketStats(unsigned char* p, unsigned int n, char flag)
+void nt_RecordPacketStats(unsigned char* p, unsigned int n, char flag)
 {
 	int k;
 

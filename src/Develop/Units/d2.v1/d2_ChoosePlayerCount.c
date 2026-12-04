@@ -7,21 +7,21 @@ unsigned char gm_PlayerCount = 1;
 extern char g_6a3a04[];
 extern char g_6a2300[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_GetWindowListItem(int, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+int d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
-unsigned char __cdecl d2_GetControlValue(int);
-void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_DestroyForm(int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(int (*)(void), int);
+unsigned char d2_GetControlValue(int);
+void d2_SetFormVisibility(int, int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_CenterTopLevelWindows(int);
-void __cdecl d2_FreeWindowSlot(int);
+void d2_CenterTopLevelWindows(int);
+void d2_FreeWindowSlot(int);
 #define gm_PlayerCount g_6a375c
 #define g_6a3a04 ((char*)0x624b2c)
 #define g_6a2300 ((char*)0x6235c4)
@@ -37,7 +37,7 @@ void __cdecl d2_FreeWindowSlot(int);
 #endif
 /* ADDRESS: GOLDDE 0x00520b80 */
 /* ADDRESS: GOLD 0x00532850 */
-int __cdecl d2_ChoosePlayerCount(void)
+int d2_ChoosePlayerCount(void)
 {
 	int result;
 	int h;

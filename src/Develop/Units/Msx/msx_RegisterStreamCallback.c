@@ -2,7 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 typedef int (__stdcall* f)(int, int);
 
-int __cdecl msx_RegisterStreamCallback(int streamHandle, int callback)
+int msx_RegisterStreamCallback(int streamHandle, int callback)
 {
 	int r = 0;
 

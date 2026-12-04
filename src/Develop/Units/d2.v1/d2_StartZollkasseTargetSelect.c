@@ -12,13 +12,13 @@ typedef struct {
 
 extern char* g_14abce8;
 
-int __cdecl d2_CheckOwnerBlocked(int);
-void __cdecl d2_InitPlayerBar(int, int);
+int d2_CheckOwnerBlocked(int);
+void d2_InitPlayerBar(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
+void d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
 
 /* ADDRESS: GOLDDE 0x005946a0 */
-void __cdecl d2_StartZollkasseTargetSelect(int building)
+void d2_StartZollkasseTargetSelect(int building)
 {
 	Req req;
 

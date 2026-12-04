@@ -5,10 +5,10 @@
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
-void __cdecl ch_ExecPlayAnimation(CH_ACTION* t);
+void ch_ExecPlayAnimation(CH_ACTION* t);
 
 /* ADDRESS: GOLDDE 0x004054e0 */
-int __cdecl ch_QueuePlayAnimation(char* e, const char* name, int param)
+int ch_QueuePlayAnimation(char* e, const char* name, int param)
 {
 	CH_ACTION* t;
 

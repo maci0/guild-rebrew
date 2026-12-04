@@ -3,11 +3,11 @@
 extern char str_sfx_OpenDigOutput[18];
 extern int msx_SampleHandleLimit;
 
-void* __cdecl m_alloc(unsigned int size, const char* tag);
-void __cdecl m_FreeTracked(void* ptr);
-int __cdecl msx_FindFreeWaveDriver(void);
-int __cdecl msx_CountActiveWaveDrivers(void);
-int __cdecl msx_SetSampleHandleLimit(int);
+void* m_alloc(unsigned int size, const char* tag);
+void m_FreeTracked(void* ptr);
+int msx_FindFreeWaveDriver(void);
+int msx_CountActiveWaveDrivers(void);
+int msx_SetSampleHandleLimit(int);
 __declspec(dllimport) unsigned int __stdcall AIL_waveOutOpen(void* driver, int direct_sound, int device, void* format);
 __declspec(dllimport) int __stdcall AIL_get_preference(int);
 
@@ -15,7 +15,7 @@ __declspec(dllimport) int __stdcall AIL_get_preference(int);
 
 /* ADDRESS: GOLDTL 0x0042a120 */
 /* ADDRESS: GOLDDE 0x00424ab0 */
-int __cdecl msx_OpenDigOutput(int* out, int channels, int bits, int rate)
+int msx_OpenDigOutput(int* out, int channels, int bits, int rate)
 {
 	char* rec;
 	int index;

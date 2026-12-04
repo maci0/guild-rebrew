@@ -12,27 +12,27 @@ extern char s_6a3bd4[];
 extern char s_6a3bcc[];
 extern char s_6a3bc4[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetElementEnabled(int, int);
-int __cdecl d2_SetForm(int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetElementEnabled(int, int);
+int d2_SetForm(int, int);
 #if defined(REBREW_GOLD)
-int __cdecl d2_AddElementToWindow(short, short, int, int);
+int d2_AddElementToWindow(short, short, int, int);
 #else
-int __cdecl d2_AddElementToWindow(int, int, int, int);
+int d2_AddElementToWindow(int, int, int, int);
 #endif
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_DrawSegmentedBar(int, int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
+int io_AppendText(char*, ...);
+void d2_InitWindowBounds(int);
+void d2_DrawSegmentedBar(int, int, int, int);
+int main_RunFrameLoop(void*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
-void __cdecl d2_CenterTopLevelWindows(int);
-void __cdecl d2_FreeWindowSlot(int);
-void __cdecl d2_SetElementEnabledVisibility(int, int);
-void __cdecl d2_UpdateWindowSpriteBounds(int);
+void d2_CenterTopLevelWindows(int);
+void d2_FreeWindowSlot(int);
+void d2_SetElementEnabledVisibility(int, int);
+void d2_UpdateWindowSpriteBounds(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_SetElementEnabled d2_SetElementEnabledVisibility
@@ -79,7 +79,7 @@ void __cdecl d2_UpdateWindowSpriteBounds(int);
 #endif
 /* ADDRESS: GOLDTL 0x0053b1b0 */
 /* ADDRESS: GOLDDE 0x005229b0 */
-int __cdecl d2_RunChooseTalentDialog(void)
+int d2_RunChooseTalentDialog(void)
 {
 	int v_len;
 	int v_id;

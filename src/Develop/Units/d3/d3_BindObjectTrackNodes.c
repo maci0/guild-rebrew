@@ -11,7 +11,7 @@
 #define BIND_SIBLING_LINK_OFFSET 0x1f4
 #endif
 
-char __cdecl d3_BindObjectTrackNodes(char* obj)
+char d3_BindObjectTrackNodes(char* obj)
 {
 	char* child;
 	char* rec;

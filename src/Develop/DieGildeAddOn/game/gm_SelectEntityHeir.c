@@ -1,14 +1,14 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-unsigned short __cdecl gm_RandomMod(int n);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
+unsigned short gm_RandomMod(int n);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-void __cdecl cm_AppendPacketFieldDelta(int a, int b, int off, int* v);
-void __cdecl cm_RequestChangeAttribute(void);
+void cm_AppendPacketFieldDelta(int a, int b, int off, int* v);
+void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLD 0x00493e90 */
 /* ADDRESS: GOLDTL 0x004934c0 */
 /* ADDRESS: GOLDDE 0x00482310 */
-char* __cdecl gm_SelectEntityHeir(char* e)
+char* gm_SelectEntityHeir(char* e)
 {
 	char* pick;
 	char* list[5];

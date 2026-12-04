@@ -1,13 +1,13 @@
 
 
-void __cdecl d3_TransformPoint(char*, char*, char*);
-int __cdecl d3_CreateSceneModelObject(int, char*, char*, int);
+void d3_TransformPoint(char*, char*, char*);
+int d3_CreateSceneModelObject(int, char*, char*, int);
 #if defined(REBREW_GOLD)
-void __cdecl d3_UpdateObjectLighting(int);
+void d3_UpdateObjectLighting(int);
 #endif
 
 /* ADDRESS: GOLDDE 0x0040d660 */
-int __cdecl CreateObjectAtDummy(int* a1, char** dummy)
+int CreateObjectAtDummy(int* a1, char** dummy)
 {
 	char pos[0x10];
 #if defined(REBREW_GOLD)

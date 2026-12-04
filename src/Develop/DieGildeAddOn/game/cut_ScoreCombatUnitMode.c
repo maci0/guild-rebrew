@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-char* __cdecl gm_GetEquippedCombatGear(void* obj);
-char* __cdecl gm_FindEntityActiveItem(void* obj);
-float __cdecl gm_CalcCombatStrength(void* obj);
+char* gm_GetEquippedCombatGear(void* obj);
+char* gm_FindEntityActiveItem(void* obj);
+float gm_CalcCombatStrength(void* obj);
 
 /* ADDRESS: GOLDTL 0x004d3e90 */
 /* ADDRESS: GOLDDE 0x004c1180 */
-float __cdecl cut_ScoreCombatUnitMode(void* obj, unsigned int mode)
+float cut_ScoreCombatUnitMode(void* obj, unsigned int mode)
 {
 	float r;
 	int n;

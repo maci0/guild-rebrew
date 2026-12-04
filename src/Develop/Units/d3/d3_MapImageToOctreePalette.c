@@ -6,7 +6,7 @@
 
 /* Inferred Gold name; full native twin is GoldTL 41c470. */
 /* ADDRESS: GOLD 0x00420e70 */
-unsigned int __cdecl d3_MapImageToOctreePalette(unsigned char* input, char* output, int width, int height, int dither)
+unsigned int d3_MapImageToOctreePalette(unsigned char* input, char* output, int width, int height, int dither)
 {
 	unsigned int i;
 	unsigned int count;

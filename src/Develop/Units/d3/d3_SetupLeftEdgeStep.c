@@ -35,7 +35,7 @@ extern int g_1043290;
 /* ADDRESS: GOLD 0x00459e40 */
 /* ADDRESS: GOLDTL 0x00456400 */
 /* ADDRESS: GOLDDE 0x0044bbc0 */
-void __cdecl d3_SetupLeftEdgeStep(int topIdx, int botIdx)
+void d3_SetupLeftEdgeStep(int topIdx, int botIdx)
 {
 	int y0;
 	int x0;

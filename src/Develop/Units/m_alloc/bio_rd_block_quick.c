@@ -1,10 +1,10 @@
 
 
-int __cdecl fcn_004011f0(void* stream, void* dst);
-void* __cdecl m_alloc(int, void*);
-int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
+int fcn_004011f0(void* stream, void* dst);
+void* m_alloc(int, void*);
+int vfs_ReadData(char* buf, int size, int count, char* stream);
 
-int __cdecl bio_rd_block_quick(void* a1, int* out)
+int bio_rd_block_quick(void* a1, int* out)
 {
 	void* buf;
 	void* stream;

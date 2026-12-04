@@ -5,14 +5,14 @@ extern char g_68c340[];
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterForm(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterForm(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 
 #if defined(REBREW_GOLD)
@@ -23,7 +23,7 @@ void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x004dc230 */
 /* ADDRESS: GOLDDE 0x004c8d00 */
-int __cdecl d2_RunCouncilVoteDialog(ENTITY_SLOT* a1, ENTITY_SLOT* a2, char* a3, int* out)
+int d2_RunCouncilVoteDialog(ENTITY_SLOT* a1, ENTITY_SLOT* a2, char* a3, int* out)
 {
 	int aux;
 	int h;

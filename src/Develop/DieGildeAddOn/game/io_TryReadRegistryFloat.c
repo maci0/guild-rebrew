@@ -3,9 +3,9 @@
 #include <errno.h>
 #include <stdlib.h>
 
-int __cdecl io_ReadRegistryString(void* key, const char* name, char* out);
+int io_ReadRegistryString(void* key, const char* name, char* out);
 
-int __cdecl io_TryReadRegistryFloat(void* key, const char* name, float* out)
+int io_TryReadRegistryFloat(void* key, const char* name, float* out)
 {
 	float f;
 	char buf[0x80];

@@ -5,14 +5,14 @@ extern int g_772548;
 extern int g_77254c;
 extern int g_772550;
 
-void __cdecl d2_SelectFont(int);
-void __cdecl d2_DrawWordWrappedText(int, int, int, int, int, int, int);
-void __cdecl d2_ClearPaintboxRect(int, int, int, int);
+void d2_SelectFont(int);
+void d2_DrawWordWrappedText(int, int, int, int, int, int, int);
+void d2_ClearPaintboxRect(int, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_SetElementFont(int, int);
+void d2_SetElementFont(int, int);
 
 /* ADDRESS: GOLDDE 0x005aaef0 */
-void __cdecl d2_ShowCenteredText(int text, int x, int y, int w, int font)
+void d2_ShowCenteredText(int text, int x, int y, int w, int font)
 {
 	int r;
 

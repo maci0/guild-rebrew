@@ -1,12 +1,12 @@
 /* ADDRESS: GOLD 0x00420140 */
-void __cdecl d3_ScaleSurface(void* destination, void* source)
+void d3_ScaleSurface(void* destination, void* source)
 {
 	/* Stub: native provider identity restored; body not recovered. */
 }
 
 /* Inferred: expand indexed RGB palette entries to a masked 16-bit surface. */
 /* ADDRESS: GOLD 0x004202d0 */
-void __cdecl d3_ExpandIndexedSurface16(unsigned int* destination,
+void d3_ExpandIndexedSurface16(unsigned int* destination,
     unsigned int* source, unsigned char* palette)
 {
     unsigned int mask;
@@ -46,7 +46,7 @@ void __cdecl d3_ExpandIndexedSurface16(unsigned int* destination,
 
 /* Inferred: convert packed RGB24 pixels to a masked 16-bit surface. */
 /* ADDRESS: GOLD 0x00420450 */
-void __cdecl d3_ConvertSurface24To16(unsigned int* destination,
+void d3_ConvertSurface24To16(unsigned int* destination,
     unsigned int* source)
 {
     unsigned int mask;

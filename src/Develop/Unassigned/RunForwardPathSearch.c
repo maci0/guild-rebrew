@@ -42,11 +42,11 @@ extern unsigned short g_14cbc7c;
 extern unsigned short g_14cbc7e;
 extern float g_14cbc80;
 
-unsigned short __cdecl ExpandPathNode(PathGrid* grid, unsigned short node);
-void __cdecl ReversePathLinks(PathGrid* grid, unsigned short node);
+unsigned short ExpandPathNode(PathGrid* grid, unsigned short node);
+void ReversePathLinks(PathGrid* grid, unsigned short node);
 
 /* ADDRESS: GOLDDE 0x0041e760 */
-unsigned short __cdecl RunForwardPathSearch(PathGrid* grid, int x, int y, int goal_x, int goal_y, int kind)
+unsigned short RunForwardPathSearch(PathGrid* grid, int x, int y, int goal_x, int goal_y, int kind)
 {
 	int t;
 	int i;

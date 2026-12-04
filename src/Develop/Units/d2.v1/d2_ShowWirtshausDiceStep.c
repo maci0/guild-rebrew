@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl main_RunFrameLoop(int, int);
-void __cdecl d2_SetForm(int, int);
+void io_FormatTextBuffer(char*, int, ...);
+int main_RunFrameLoop(int, int);
+void d2_SetForm(int, int);
 /* ADDRESS: GOLDTL 0x005a0cd0 */
 /* ADDRESS: GOLDDE 0x00585b50 */
-void __cdecl d2_ShowWirtshausDiceStep(unsigned char* a0, unsigned char* a1, int mode, int windowId, int formId, int duration, int a6)
+void d2_ShowWirtshausDiceStep(unsigned char* a0, unsigned char* a1, int mode, int windowId, int formId, int duration, int a6)
 {
 	unsigned int start;
 	char buf[256];

@@ -3,12 +3,12 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-int __cdecl atoi(const char*);
-void __cdecl cm_SendCopyEntityData(void*);
+int atoi(const char*);
+void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDTL 0x004b1d10 */
 /* ADDRESS: GOLDDE 0x004a0030 */
-int __cdecl gm_ParsePlagueCommand(int a1, int a2, char* s)
+int gm_ParsePlagueCommand(int a1, int a2, char* s)
 {
 	char buf[0xf8];
 	int v;

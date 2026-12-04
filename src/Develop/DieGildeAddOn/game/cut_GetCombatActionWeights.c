@@ -12,13 +12,13 @@ extern int g_9b43e0[];
 #define COMBAT_FLAG_OWNER_OFF 0x204
 #endif
 
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-float __cdecl gm_CalcCombatStrength(char*);
-void __cdecl d3_TransformPoint(char*, char*, float*);
+char* gm_LookupEntityRecordIn32SlotTable(int);
+float gm_CalcCombatStrength(char*);
+void d3_TransformPoint(char*, char*, float*);
 
 /* ADDRESS: GOLDTL 0x004d3c60 */
 /* ADDRESS: GOLDDE 0x004c0f50 */
-int __cdecl cut_GetCombatActionWeights(int id)
+int cut_GetCombatActionWeights(int id)
 {
 	char* e;
 	unsigned char flags;

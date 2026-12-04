@@ -54,12 +54,12 @@ extern float g_662a84;
 extern float g_662a74;
 extern float g_662a8c;
 
-void* __cdecl m_alloc(int size, char* tag);
-void __cdecl m_FreeTracked(void* p);
+void* m_alloc(int size, char* tag);
+void m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDTL 0x00416300 */
 /* ADDRESS: GOLDDE 0x00414700 */
-void __cdecl d3_SetSnowEffectOptions(Snow* r, int n, ...)
+void d3_SetSnowEffectOptions(Snow* r, int n, ...)
 {
 	Flake* d;
 	Flake* buf;

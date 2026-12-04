@@ -18,8 +18,8 @@ extern int g_6b6f68;
 #pragma intrinsic(memset, strcmp, strcpy)
 
 extern int g_alloc_root_name; /* 0x117640a0 */
-void __cdecl ReportFatalError(char*, unsigned int, char*); 
-void __cdecl ReportMessage(char* msg); 
+void ReportFatalError(char*, unsigned int, char*); 
+void ReportMessage(char* msg); 
 
 extern int g_stat1;
 
@@ -28,11 +28,11 @@ extern int m_AllocatedBlockCount;
 extern int m_PeakBytes;
 
 extern int g_stat4;
-void __cdecl free(void* ptr);
-void __cdecl m_ReportGroupInfo(const char* toggle);
-void* __cdecl m_alloc(unsigned int size, const char* file_and_line);
-void __cdecl m_FreeTracked(void*);
-extern void __cdecl LogMessageInternal(const char*, int, const char*, int);
+void free(void* ptr);
+void m_ReportGroupInfo(const char* toggle);
+void* m_alloc(unsigned int size, const char* file_and_line);
+void m_FreeTracked(void*);
+extern void LogMessageInternal(const char*, int, const char*, int);
 
 /* Allocates memory through malloc and records its group and source tag. */
 
@@ -178,12 +178,12 @@ extern int m_AllocationBalance;          /* 0x10034638 */
 #pragma intrinsic(strcmp, strcpy)
 #pragma function(memset)
 
-void __cdecl ReportFatalError(char*, unsigned int, char*); /* 0x10003520 */
-void __cdecl ReportMessage(char* msg); /* Single arg log? */
-void* __cdecl malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
+void ReportFatalError(char*, unsigned int, char*); /* 0x10003520 */
+void ReportMessage(char* msg); /* Single arg log? */
+void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
 extern int m_AllocationBalance;
 /* g_alloc_root: the reference cannot prove its address nonzero and keeps the loop-head test. */
-void* __cdecl m_alloc(unsigned int size, const char* file_and_line);
+void* m_alloc(unsigned int size, const char* file_and_line);
 /* Allocates tracked memory. Wraps the CRT allocator with allocation
  * tracking: records the source location string, updates group
  * counters, and maintains the allocation list. */
@@ -514,7 +514,7 @@ extern struct ALLOC_GROUP_NODE g_14cc5c0;
 
 /* ADDRESS: GOLDDE 0x0041b660 */
 /* ADDRESS: SERVERDE 0x10006190 */
-void* __cdecl m_alloc(unsigned int size, const char* tag)
+void* m_alloc(unsigned int size, const char* tag)
 {
 	char name[0x100];
 	char buf[0x10];
@@ -711,10 +711,10 @@ void* __cdecl m_alloc(unsigned int size, const char* tag)
  * this TU's run, after both Memory* strings, so it has to be a literal too. */
 #define g_default_group_name   (*(const int*) "_main_:")
 #define g_default_group_name_4 (*(const int*) ("_main_:" + 4))
-extern void __cdecl LogMessageInternal(char* file, unsigned int line, char* msg, int level);
-extern void __cdecl ReportFatalError(char* modulePath, unsigned int lineNumber, char* message);
-extern void __cdecl free(void* ptr);
-extern void* __cdecl malloc(unsigned int size);
+extern void LogMessageInternal(char* file, unsigned int line, char* msg, int level);
+extern void ReportFatalError(char* modulePath, unsigned int lineNumber, char* message);
+extern void free(void* ptr);
+extern void* malloc(unsigned int size);
 
 /* shortcut: legacy global names differ by build; remove these bindings after shared declarations are recovered. */
 #ifdef REBREW_SERVER
@@ -727,7 +727,7 @@ extern void* __cdecl malloc(unsigned int size);
 
 /* Returns 1 when ptr is null or a tracked allocation. */
 /* ADDRESS: GOLDDE 0x0041b880 */
-int __cdecl m_is_tracked(void* ptr)
+int m_is_tracked(void* ptr)
 {
 	char* entry;
 	int i;
@@ -751,7 +751,7 @@ int __cdecl m_is_tracked(void* ptr)
 
 /* ADDRESS: GOLDDE 0x0041b8c0 */
 /* ADDRESS: SERVERDE 0x100063b0 */
-void __cdecl m_FreeTracked(void* ptr)
+void m_FreeTracked(void* ptr)
 {
 #ifdef REBREW_SERVER
 	char* pool;
@@ -831,7 +831,7 @@ void __cdecl m_FreeTracked(void* ptr)
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0041b940 */
 /* ADDRESS: SERVERDE 0x10006430 */
-void __cdecl m_init(int n)
+void m_init(int n)
 {
 	int len;
 
@@ -904,8 +904,8 @@ extern int m_AllocationBalance;
 
 #pragma intrinsic(memset, strcmp, strcpy)
 
-void __cdecl m_ReportGroupInfo(const char* toggle);
-extern void __cdecl LogMessageInternal(const char*, int, const char*, int);
+void m_ReportGroupInfo(const char* toggle);
+extern void LogMessageInternal(const char*, int, const char*, int);
 
 // SIZE 0x28
 #include "group_node.h"
@@ -926,7 +926,7 @@ extern struct ALLOC_GROUP_NODE g_14cc5c0;
 #endif
 
 /* ADDRESS: GOLDDE 0x0041b9f0 */
-void __cdecl m_ReportGroupInfo(const char* toggle)
+void m_ReportGroupInfo(const char* toggle)
 {
 	char buf[0x400];
 	char buf2[0x10];
@@ -1022,7 +1022,7 @@ extern char* g_14cc5e4;
 #endif
 /* ADDRESS: GOLDDE 0x0041bbb0 */
 /* ADDRESS: SERVERDE 0x100066a0 */
-void __cdecl m_ShutdownAllocator(void)
+void m_ShutdownAllocator(void)
 {
 	char buf[0x400];
 	int i;
@@ -1127,7 +1127,7 @@ struct M_POOL_BLOCK {
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0041bcc0 */
 /* ADDRESS: SERVERDE 0x100067b0 */
-void* __cdecl m_PoolAlloc(struct M_POOL_BLOCK** head, int size, int max_items)
+void* m_PoolAlloc(struct M_POOL_BLOCK** head, int size, int max_items)
 {
 	int asize;
 	struct M_POOL_BLOCK* block;
@@ -1224,7 +1224,7 @@ void* __cdecl m_PoolAlloc(struct M_POOL_BLOCK** head, int size, int max_items)
 
 
 /* ADDRESS: GOLDDE 0x0041bdd0 */
-void __cdecl m_pool_free(int* pool, int* block)
+void m_pool_free(int* pool, int* block)
 {
 	int* slot;
 	int* blk;
@@ -1266,7 +1266,7 @@ void __cdecl m_pool_free(int* pool, int* block)
  * three ints: the current block, the next slot index in it, and the block's used slots left. */
 #include "m_pool.h"
 /* ADDRESS: GOLDDE 0x0041be40 */
-void* __cdecl m_pool_next(int* it)
+void* m_pool_next(int* it)
 {
 	int idx;
 	int stride;
@@ -1305,7 +1305,7 @@ void* __cdecl m_pool_next(int* it)
 }
 
 /* ADDRESS: GOLDDE 0x0041bed0 */
-void* __cdecl m_pool_first(struct M_POOL_BLOCK* head, int* it)
+void* m_pool_first(struct M_POOL_BLOCK* head, int* it)
 {
 #if defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT)
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
@@ -1321,7 +1321,7 @@ void* __cdecl m_pool_first(struct M_POOL_BLOCK* head, int* it)
 }
 
 /* ADDRESS: GOLDDE 0x0041bf00 */
-void __cdecl m_pool_free_all(struct M_POOL_BLOCK** head)
+void m_pool_free_all(struct M_POOL_BLOCK** head)
 {
 	struct M_POOL_BLOCK* block;
 	struct M_POOL_BLOCK* next;
@@ -1343,7 +1343,7 @@ void __cdecl m_pool_free_all(struct M_POOL_BLOCK** head)
 }
 
 /* ADDRESS: GOLDDE 0x0041bf30 */
-int __cdecl m_pool_clear(struct M_POOL_BLOCK** head)
+int m_pool_clear(struct M_POOL_BLOCK** head)
 {
 	int n;
 	struct M_POOL_BLOCK* block;
@@ -1373,7 +1373,7 @@ int __cdecl m_pool_clear(struct M_POOL_BLOCK** head)
 	return n;
 }
 
-void __cdecl m_pool_info(struct M_POOL_BLOCK** head, int* count, int* max, int* size)
+void m_pool_info(struct M_POOL_BLOCK** head, int* count, int* max, int* size)
 {
 	struct M_POOL_BLOCK* block;
 	int a;
@@ -1406,7 +1406,7 @@ void __cdecl m_pool_info(struct M_POOL_BLOCK** head, int* count, int* max, int* 
 	}
 }
 
-void __cdecl m_pool_stats(struct M_POOL_BLOCK* block, int* blocks, int* used, int* slots, unsigned int* avg_size)
+void m_pool_stats(struct M_POOL_BLOCK* block, int* blocks, int* used, int* slots, unsigned int* avg_size)
 {
 	int c;
 	int a;

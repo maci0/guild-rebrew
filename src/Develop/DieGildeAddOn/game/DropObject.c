@@ -5,16 +5,16 @@
 extern char* evt_WaitingScriptTask;
 extern char* evt_CurrentScript;
 #if defined(REBREW_GOLD)
-char* __cdecl d3_FindSceneObjectGold(char* o, int flags, char* ptr, char* name);
+char* d3_FindSceneObjectGold(char* o, int flags, char* ptr, char* name);
 #define d3_FindSceneObject d3_FindSceneObjectGold
 #else
-int __cdecl d3_FindSceneObject(int a, int b, char* c, int d);
+int d3_FindSceneObject(int a, int b, char* c, int d);
 #endif
-void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
+void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040c390 */
 /* ADDRESS: GOLD 0x0040c660 */
-int __cdecl DropObject(char** a, char** name, int* param, char** name2)
+int DropObject(char** a, char** name, int* param, char** name2)
 {
 	if (*a == 0) {
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "DropObject(): Invalid character");

@@ -4,19 +4,19 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
 
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-void __cdecl fcn_005015e0(void*, void*, void*, int);
-int __cdecl gm_CheckEntityType(char*);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+void fcn_005015e0(void*, void*, void*, int);
+int gm_CheckEntityType(char*);
+unsigned short gm_RandomMod(int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004b9320 */
 /* ADDRESS: GOLDDE 0x004a73d0 */
-int __cdecl gm_HandleMsg24PostHandlungNews(char* request)
+int gm_HandleMsg24PostHandlungNews(char* request)
 {
 	ENTITY_SLOT* e;
 	HE_ACTION_RECORD* it;

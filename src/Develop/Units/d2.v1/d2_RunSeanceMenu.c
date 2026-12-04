@@ -2,12 +2,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl d2_OpenSeanceDialog(int, char*, int);
+int main_RunFrameLoop(void*, int);
+void d2_SetFormVisibility(int, int);
+int d2_OpenSeanceDialog(int, char*, int);
 
 /* ADDRESS: GOLDDE 0x00574a80 */
-int __cdecl d2_RunSeanceMenu(int entity, char* s, int resultOut)
+int d2_RunSeanceMenu(int entity, char* s, int resultOut)
 {
 	int r;
 	int i;

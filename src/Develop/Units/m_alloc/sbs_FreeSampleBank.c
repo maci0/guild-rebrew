@@ -4,7 +4,7 @@
 
 
 /* ADDRESS: GOLDTL 0x00424040 */
-int __cdecl sbs_FreeSampleBank(char* name)
+int sbs_FreeSampleBank(char* name)
 {
 	char* e;
 	int ret = 0;

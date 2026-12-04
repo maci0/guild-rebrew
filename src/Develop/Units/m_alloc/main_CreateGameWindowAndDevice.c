@@ -4,21 +4,21 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/Error/error.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern void __cdecl io_LoadIniSettings(void);
-extern void __cdecl main_PumpWindowMessages(void);
-extern char __cdecl d3_CreateGraphicsDevice(HWND, void*, unsigned char, unsigned char);
-extern void __cdecl ReportClientMessage(char*);
-extern void __cdecl m_ShutdownAllocator(void);
-extern char __cdecl d3_Init(void*, HWND, int);
-extern void __cdecl io_InitDirectInputMouse(HWND, int, int);
-extern void __cdecl io_SetMouseSensitivity(int);
-extern int __cdecl main_IsScreensaverActive(void);
-extern void __cdecl main_SetScreensaverActive(int);
-extern void __cdecl gm_ApplyGameSettings(void);
+extern void io_LoadIniSettings(void);
+extern void main_PumpWindowMessages(void);
+extern char d3_CreateGraphicsDevice(HWND, void*, unsigned char, unsigned char);
+extern void ReportClientMessage(char*);
+extern void m_ShutdownAllocator(void);
+extern char d3_Init(void*, HWND, int);
+extern void io_InitDirectInputMouse(HWND, int, int);
+extern void io_SetMouseSensitivity(int);
+extern int main_IsScreensaverActive(void);
+extern void main_SetScreensaverActive(int);
+extern void gm_ApplyGameSettings(void);
 #include "Develop/Units/d3/client_scene_loader.h"
-extern int __cdecl d2_Open(HWND, int, int, char*, char*);
-extern void __cdecl d2_InitOverlayState(void);
-extern int __cdecl sprintf(char*, const char*, ...);
+extern int d2_Open(HWND, int, int, char*, char*);
+extern void d2_InitOverlayState(void);
+extern int sprintf(char*, const char*, ...);
 extern int g_1015ce0;
 extern int d2_ScreenHeight;
 extern int g_1040494;
@@ -70,7 +70,7 @@ typedef struct D3_WINDOW_GFX_CONFIG {
 #endif
 /* ADDRESS: GOLDTL 0x00538850 */
 /* ADDRESS: GOLDDE 0x00520050 */
-int __cdecl main_CreateGameWindowAndDevice(int topmost)
+int main_CreateGameWindowAndDevice(int topmost)
 {
 	D3_WINDOW_GFX_CONFIG g;
 	RECT work;

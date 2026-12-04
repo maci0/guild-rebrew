@@ -1,7 +1,7 @@
-int __cdecl m_is_tracked(void* p);
+int m_is_tracked(void* p);
 
 /* ADDRESS: GOLDTL 0x004e7310 */
-void __cdecl ch_AssertValidCharacterSlot(char* p)
+void ch_AssertValidCharacterSlot(char* p)
 {
 	char* inner;
 

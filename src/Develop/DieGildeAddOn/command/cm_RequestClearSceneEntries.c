@@ -5,10 +5,10 @@
 
 #pragma intrinsic(memcpy, memset)
 
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004bb970 */
-void __cdecl cm_RequestClearSceneEntries(void)
+void cm_RequestClearSceneEntries(void)
 {
 	char buf[0x9c];
 

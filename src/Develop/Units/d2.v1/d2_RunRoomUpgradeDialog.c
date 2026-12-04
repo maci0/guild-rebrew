@@ -25,33 +25,33 @@ extern int d2_DialogButtonAction;
 extern char g_6ac628[];
 extern char g_6ac618[];
 
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
-int __cdecl he_fn_Handlung(void);
-unsigned short* __cdecl gm_QueryEntities(int, int, int, int);
-unsigned short* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetFormWindow(int, int, int, int*, int*, int*);
-void __cdecl d2_CreateWindowScrollbar(int, int, int, int);
-float __cdecl eval_ObjektPreis2Credits(int, int);
-int __cdecl d2_AddElementToWindow(int, int, char*, int);
-int __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_EqualizeWindowButtonWidths(int, int, char*, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_ResetSelectionAndInput(void);
-char* __cdecl gm_SearchTable67(int);
-int __cdecl d2_ShowModalMessageBox(int, int);
-int __cdecl gm_CheckEntityStock(void*, int, unsigned char);
-char* __cdecl cm_SendLogAction(char*);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-void __cdecl cm_SendTraceEnd(char*);
-void __cdecl cm_SendCopyEntityData(char*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl gm_GetElapsedMinutes(char*, char*);
-void __cdecl d2_SetLabelText(int, int);
+int he_StartHandlungSearch(int, int, int, int, int);
+int he_fn_Handlung(void);
+unsigned short* gm_QueryEntities(int, int, int, int);
+unsigned short* gm_NextEntityQueryMatch(void);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetFormWindow(int, int, int, int*, int*, int*);
+void d2_CreateWindowScrollbar(int, int, int, int);
+float eval_ObjektPreis2Credits(int, int);
+int d2_AddElementToWindow(int, int, char*, int);
+int io_FormatTextBuffer(char*, int, ...);
+int d2_EqualizeWindowButtonWidths(int, int, char*, int);
+void d2_SetOverlayAnimation(int, int);
+void d2_ResetSelectionAndInput(void);
+char* gm_SearchTable67(int);
+int d2_ShowModalMessageBox(int, int);
+int gm_CheckEntityStock(void*, int, unsigned char);
+char* cm_SendLogAction(char*);
+void cm_RequestMoveCredits(int, int, char, int);
+void cm_SendTraceEnd(char*);
+void cm_SendCopyEntityData(char*);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+int gm_GetElapsedMinutes(char*, char*);
+void d2_SetLabelText(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
@@ -73,7 +73,7 @@ typedef struct D2_CONTROL_TL {
 #endif
 /* ADDRESS: GOLDTL 0x005c2a40 */
 /* ADDRESS: GOLDDE 0x005a4e80 */
-void __cdecl d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
+void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 {
 	int slots[96];
 	int coord_x;

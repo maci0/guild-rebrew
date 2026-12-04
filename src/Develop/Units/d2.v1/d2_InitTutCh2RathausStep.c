@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int a, int b, int c);
 
 /* ADDRESS: GOLDTL 0x0057f100 */
 /* ADDRESS: GOLDDE 0x00564ed0 */
-void __cdecl d2_InitTutCh2RathausStep(void* mode)
+void d2_InitTutCh2RathausStep(void* mode)
 {
 	BUILDING_RECORD* r;
 

@@ -16,11 +16,11 @@ extern int g_6a258c;
 extern int g_6a259c;
 extern int g_6a25a4;
 
-void __cdecl d2_SetFormVisibility(int h, int v);
-void __cdecl d2_SetSlotVisibility(int h, int v);
+void d2_SetFormVisibility(int h, int v);
+void d2_SetSlotVisibility(int h, int v);
 
 /* ADDRESS: GOLDDE 0x00510370 */
-void __cdecl d2_UpdateHudVisibility(int show)
+void d2_UpdateHudVisibility(int show)
 {
 	int i;
 

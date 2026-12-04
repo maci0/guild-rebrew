@@ -6,6 +6,6 @@
 /* ADDRESS: GOLD 0x00a68d2c */
 extern char* cm_PacketDeltaBase;
 
-void __cdecl cm_BeginPacketFieldDelta(char* base, int entity_id);
+void cm_BeginPacketFieldDelta(char* base, int entity_id);
 
 #endif

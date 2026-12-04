@@ -11,17 +11,17 @@ typedef struct BoxVtx {
 	char padc[0x44];
 } BoxVtx;
 
-typedef BoxVtx* (__cdecl* BoxFn)(char* name, char* obj, float* m);
+typedef BoxVtx* (* BoxFn)(char* name, char* obj, float* m);
 
 extern int g_10058e0;
 extern BoxRec* g_10058e4;
 
-int __cdecl _strnicmp(const char* a, const char* b, int n);
-int __cdecl strcmpi(const char* a, const char* b);
-void* __cdecl realloc(void* p, int size);
+int _strnicmp(const char* a, const char* b, int n);
+int strcmpi(const char* a, const char* b);
+void* realloc(void* p, int size);
 
 /* ADDRESS: GOLDTL 0x004bd1e0 */
-char __cdecl d3_CollectBkBoundingBox(char* name)
+char d3_CollectBkBoundingBox(char* name)
 {
 	float m[16];
 	BoxVtx* v;

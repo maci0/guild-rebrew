@@ -20,15 +20,15 @@ extern int g_7746dc;
 extern char g_7746f4;
 extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-void* __cdecl gm_QueryEntities(int, int, int, ...);
-int __cdecl d2_SetElementEnabled(int, int);
-int __cdecl gm_GetBuildingTypeCategory(int);
-int __cdecl gm_GetEntityUiFlags(int, unsigned char*, unsigned short*, int);
-void __cdecl d2_DispatchTutorialInput(int, int, int, int);
-int __cdecl d2_OpenTargetPicker(char*, int, int, void*);
-void __cdecl d2_RunTechTreeDialog(char*, int);
-void __cdecl d2_RunGebaeudeOptionenDialog(char*);
-void __cdecl d2_ShowGebaeudeOptions(char*);
+void* gm_QueryEntities(int, int, int, ...);
+int d2_SetElementEnabled(int, int);
+int gm_GetBuildingTypeCategory(int);
+int gm_GetEntityUiFlags(int, unsigned char*, unsigned short*, int);
+void d2_DispatchTutorialInput(int, int, int, int);
+int d2_OpenTargetPicker(char*, int, int, void*);
+void d2_RunTechTreeDialog(char*, int);
+void d2_RunGebaeudeOptionenDialog(char*);
+void d2_ShowGebaeudeOptions(char*);
 
 /* Dispatch selection actions, then refresh changed panel state. */
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x518130: addresses read from its body (D18) */
@@ -42,7 +42,7 @@ void __cdecl d2_ShowGebaeudeOptions(char*);
 #endif
 /* ADDRESS: GOLDTL 0x0052f7b0 */
 /* ADDRESS: GOLDDE 0x00518130 */
-void __cdecl d2_UpdateSelectionPanels(void)
+void d2_UpdateSelectionPanels(void)
 {
     int query[20];
     char* selected;

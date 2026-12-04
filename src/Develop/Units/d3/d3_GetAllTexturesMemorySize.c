@@ -4,7 +4,7 @@ extern char* d3_TextureBank;
 
 
 /* ADDRESS: GOLDTL 0x0045a170 */
-int __cdecl d3_GetAllTexturesMemorySize(void)
+int d3_GetAllTexturesMemorySize(void)
 {
 	int n;
 	unsigned int i;

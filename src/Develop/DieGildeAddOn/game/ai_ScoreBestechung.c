@@ -37,21 +37,21 @@ extern char* gm_RichterKatholisch;
 extern char* gm_RichterEvangelisch;
 extern char* ai_FeudTargetEntity;
 
-char* __cdecl gm_LookupEntityRecordById(int id);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-char* __cdecl he_StartHandlungSearch(int type, int a, int b);
-char* __cdecl he_fn_Handlung(void);
-int __cdecl gm_GetLawEntry(int idx, void* dst);
-int __cdecl ai_ComputeBaseActionScore(float* a0, float* a1, int idx, Actor* e, int a4,
+char* gm_LookupEntityRecordById(int id);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+char* he_StartHandlungSearch(int type, int a, int b);
+char* he_fn_Handlung(void);
+int gm_GetLawEntry(int idx, void* dst);
+int ai_ComputeBaseActionScore(float* a0, float* a1, int idx, Actor* e, int a4,
 	char* a5, int a6);
-int __cdecl ai_ComputeActionScore(float* a0, float* a1, int idx, Actor* e, int* rec);
+int ai_ComputeActionScore(float* a0, float* a1, int idx, Actor* e, int* rec);
 
 /* Prices the stored goods of the selected warehouse and reports the
    cheapest one as action type 7; otherwise falls back to the plain
    building-deal calculators. */
 /* ADDRESS: GOLDTL 0x004964e0 */
 /* ADDRESS: GOLDDE 0x00484f80 */
-int __cdecl ai_ScoreBestechung(float* firstScore, float* secondScore, int idx, Actor* actor, int busy,
+int ai_ScoreBestechung(float* firstScore, float* secondScore, int idx, Actor* actor, int busy,
 	char* resultData, int extra)
 {
 	AM_METHOD* method;

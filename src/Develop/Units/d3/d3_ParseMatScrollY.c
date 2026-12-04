@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-int __cdecl strtok(int, void*);
-int __cdecl atoi(int);
+int strtok(int, void*);
+int atoi(int);
 
 /* ADDRESS: GOLDDE 0x00442fc0 */
-void __cdecl d3_ParseMatScrollY(int unused, char* ctx)
+void d3_ParseMatScrollY(int unused, char* ctx)
 {
 	char v;
 

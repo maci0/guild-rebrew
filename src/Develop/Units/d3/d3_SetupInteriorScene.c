@@ -24,22 +24,22 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
-void* __cdecl gm_QueryEntities(int, int, int, ...);
-Contact* __cdecl d3_FindSceneObject(int, int, int, char*);
-void __cdecl d3_SetObjectVisible(Contact*, int);
-void __cdecl evt_StartShopIntroScript(Player*, void*);
-void __cdecl d3_TraverseSceneObjects(int, int, int, void*);
-void __cdecl d3snd_PlayBuildingAmbient(Player*);
-int __cdecl gm_CheckEntityType(Player*);
-void __cdecl d3_VisitSceneObjects(int, int, int, void*, Player*);
-void __cdecl d3_UpdateSceneDetailLevel(int, char);
-void __cdecl d3_UpdateTerrainSeasonTextures(void);
+void* gm_QueryEntities(int, int, int, ...);
+Contact* d3_FindSceneObject(int, int, int, char*);
+void d3_SetObjectVisible(Contact*, int);
+void evt_StartShopIntroScript(Player*, void*);
+void d3_TraverseSceneObjects(int, int, int, void*);
+void d3snd_PlayBuildingAmbient(Player*);
+int gm_CheckEntityType(Player*);
+void d3_VisitSceneObjects(int, int, int, void*, Player*);
+void d3_UpdateSceneDetailLevel(int, char);
+void d3_UpdateTerrainSeasonTextures(void);
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLDDE 0x005016c0 */
-void __cdecl d3_SetupInteriorScene(Player* p, void* unit)
+void d3_SetupInteriorScene(Player* p, void* unit)
 {
 	Office* o;
 	Contact* c;

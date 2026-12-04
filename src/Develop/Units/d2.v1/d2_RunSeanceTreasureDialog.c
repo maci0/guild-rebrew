@@ -23,29 +23,29 @@ extern char g_6a9828[];
 extern char g_6a9814[];
 extern float flt_1_0;
 
-float __cdecl gm_RandomFloat01(void);
+float gm_RandomFloat01(void);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d3/d3_object.h"
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl gm_IncreaseEntityStat(struct house*, int);
-int __cdecl io_AppendText(char*, ...);
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl d3snd_QueueSound(int, int, char*, int, int);
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-void __cdecl cm_SendCopyEntityData(char* msg);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl evt_RequestScriptExit(char*);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+void gm_IncreaseEntityStat(struct house*, int);
+int io_AppendText(char*, ...);
+unsigned short gm_RandomMod(int);
+int d3snd_QueueSound(int, int, char*, int, int);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
+void cm_SendCopyEntityData(char* msg);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+void evt_RequestScriptExit(char*);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 /* ADDRESS: GOLDDE 0x00574450 */
-void __cdecl d2_RunSeanceTreasureDialog(char* e, char* res)
+void d2_RunSeanceTreasureDialog(char* e, char* res)
 {
 	float f;
 	int t;

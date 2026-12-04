@@ -25,16 +25,16 @@ extern D2_RADIO_SLOT d2_RadioSlots[8];
 extern int g_772900;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
-void __cdecl d2_SetControlText(int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+void d2_CreateButtonRow(int, int, int*, int, ...);
+void d2_SetControlText(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
+void d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
+int main_RunFrameLoop(void*, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 #ifdef REBREW_GOLD
@@ -43,17 +43,17 @@ int __cdecl main_RunFrameLoop(void*, int);
 #define VA_4BF8E0 0x4bf8e0
 #endif
 
-ROUTING_NODE* __cdecl rt_AllocRoutePoint(ROUTING_NODE*);
-void __cdecl d2_AddRoutePointMarker(int, char*, ROUTING_NODE*, ROUTING_NODE*);
+ROUTING_NODE* rt_AllocRoutePoint(ROUTING_NODE*);
+void d2_AddRoutePointMarker(int, char*, ROUTING_NODE*, ROUTING_NODE*);
 
-int __cdecl cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
-int __cdecl d2_GetControlValue(int);
-void __cdecl d2_DestroyForm(int);
+int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
+int d2_GetControlValue(int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLD 0x004bf080 */
 /* ADDRESS: GOLDTL 0x004bf8e0 */
 /* ADDRESS: GOLDDE 0x004ad460 */
-void __cdecl d2_RunRoutingSettingsDialog(char* p, int arg)
+void d2_RunRoutingSettingsDialog(char* p, int arg)
 {
 	int ids[10];
 	int ok;

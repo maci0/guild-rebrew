@@ -1,10 +1,10 @@
-void __cdecl _cropzeros(void);
-void __cdecl _forcdecpt(void);
-void __cdecl _positive(void);
+void _cropzeros(void);
+void _forcdecpt(void);
+void _positive(void);
 /* ADDRESS: GOLD 0x005de62f */
 // fcn_005de62f: init 7 function-pointer globals.
 
-void __cdecl InitializeFloatConversionDispatch(void)
+void InitializeFloatConversionDispatch(void)
 {
 	*(int*) 0x62e3cc = (int) _cropzeros;
 	*(int*) 0x62e3c8 = 0x5e10d0;

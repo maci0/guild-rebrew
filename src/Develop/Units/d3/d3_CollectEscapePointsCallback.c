@@ -4,10 +4,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_68b82c[];
 
-int __cdecl strcmpi(char*, char*);
+int strcmpi(char*, char*);
 
 /* ADDRESS: GOLDDE 0x004c07a0 */
-char __cdecl d3_CollectEscapePointsCallback(char* name, char** arr)
+char d3_CollectEscapePointsCallback(char* name, char** arr)
 {
 	if (strcmpi(name, g_68b82c) == 0) {
 		arr[g_772f10] = name;

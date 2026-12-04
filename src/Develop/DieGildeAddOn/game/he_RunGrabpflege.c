@@ -32,19 +32,19 @@ extern pos14_7f4c00 gm_GameTime;
 extern float g_696540[];
 extern float g_696550[];
 
-int __cdecl gm_GetSeason(int* pos);
-void __cdecl gm_AddTime(pos14_7f4c00* pos, int a, int b, int c);
-char* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl he_AssignActionSlot(int a, int b, int id, int d);
-void* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
-GV_SLOT_ENTRY* __cdecl gv_GetSlotEntry(int a, int b, unsigned char c);
-int __cdecl gm_GetElapsedMinutes(pos14_7f4c00* a, pos14_7f4c00* b);
+int gm_GetSeason(int* pos);
+void gm_AddTime(pos14_7f4c00* pos, int a, int b, int c);
+char* gm_LookupEntityRecordById(int id);
+void he_AssignActionSlot(int a, int b, int id, int d);
+void* gm_StartFilteredEntitySearch(int a, int b, int c);
+GV_SLOT_ENTRY* gv_GetSlotEntry(int a, int b, unsigned char c);
+int gm_GetElapsedMinutes(pos14_7f4c00* a, pos14_7f4c00* b);
 
-char* __cdecl gm_FindBuildingOwner(char* p);
-void __cdecl io_FormatTextBuffer(char* buf, int a, int b, int c, char* p);
-void __cdecl he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int e,
+char* gm_FindBuildingOwner(char* p);
+void io_FormatTextBuffer(char* buf, int a, int b, int c, char* p);
+void he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int e,
 	int f, int g, char* fmt);
-void __cdecl he_FreeAction(char* a0);
+void he_FreeAction(char* a0);
 
 /* Placement step for the transport/warehouse action: validates the current
    map cell, advances the hauled amount along the way, places the icon and
@@ -52,7 +52,7 @@ void __cdecl he_FreeAction(char* a0);
 /* ADDRESS: GOLD 0x00571940 */
 /* ADDRESS: GOLDTL 0x00579de0 */
 /* ADDRESS: GOLDDE 0x0055fc40 */
-void __cdecl he_RunGrabpflege(char* a0)
+void he_RunGrabpflege(char* a0)
 {
 	Place579* place;
 	char text[1024];

@@ -3,7 +3,7 @@
 #include "Develop/Units/vfs/vfs.h"
 
 /* ADDRESS: GOLDDE 0x00401270 */
-void __cdecl ReadVfsFourDwords(void* stream, void* dst)
+void ReadVfsFourDwords(void* stream, void* dst)
 {
 	vfs_ReadDword(stream, dst);
 	vfs_ReadDword(stream, (char*) dst + 4);

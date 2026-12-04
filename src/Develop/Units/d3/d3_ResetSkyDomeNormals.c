@@ -8,7 +8,7 @@ extern float g_10425d0[];
 
 
 /* ADDRESS: GOLDDE 0x0044eed0 */
-void __cdecl d3_ResetSkyDomeNormals(char* o, char flag)
+void d3_ResetSkyDomeNormals(char* o, char flag)
 {
 	float vc[4];
 	float v[2][4];

@@ -8,7 +8,7 @@ extern char g_68b300[];
 extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDDE 0x004b9f30 */
-int __cdecl cm_ExBroadcastChatMessage(char* cmd, char* result)
+int cm_ExBroadcastChatMessage(char* cmd, char* result)
 {
 	char* p;
 	int n;

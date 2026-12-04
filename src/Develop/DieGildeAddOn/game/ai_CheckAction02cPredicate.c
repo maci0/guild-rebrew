@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-unsigned short __cdecl gm_RandomMod(int n);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
+unsigned short gm_RandomMod(int n);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 
 /* ADDRESS: GOLD 0x004a9080 */
 /* ADDRESS: GOLDTL 0x004a91a0 */
 /* ADDRESS: GOLDDE 0x004974e0 */
-int __cdecl ai_CheckAction02cPredicate(int unused1, char* e, int unused3, int unused4, char* out)
+int ai_CheckAction02cPredicate(int unused1, char* e, int unused3, int unused4, char* out)
 {
 	int d[32];
 	int ids[32];

@@ -1,10 +1,10 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern void* g_6b7d80;
 extern void* g_6b7d84;
-void __cdecl sbs_DestroySB(void);
-void __cdecl msx_ReleaseSampleHandle(void* p);
+void sbs_DestroySB(void);
+void msx_ReleaseSampleHandle(void* p);
 
-void __cdecl sb_ShutdownAudio(void)
+void sb_ShutdownAudio(void)
 {
 	sbs_DestroySB();
 	if (g_6b7d80 != 0) {

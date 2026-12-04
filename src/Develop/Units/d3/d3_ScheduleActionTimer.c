@@ -12,7 +12,7 @@ typedef struct
 extern Timer14 g_9b4900[16];
 
 /* ADDRESS: GOLDDE 0x004bd120 */
-void __cdecl d3_ScheduleActionTimer(char* owner, int duration, int arg)
+void d3_ScheduleActionTimer(char* owner, int duration, int arg)
 {
 	int i;
 

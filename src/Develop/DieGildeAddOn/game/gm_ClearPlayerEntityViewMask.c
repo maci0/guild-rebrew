@@ -1,6 +1,6 @@
 
 /* ADDRESS: GOLDTL 0x004f5bb0 */
-void __cdecl gm_ClearPlayerEntityViewMask(int mask)
+void gm_ClearPlayerEntityViewMask(int mask)
 {
 	int cursor;
 

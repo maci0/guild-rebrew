@@ -18,18 +18,18 @@ extern char g_6a9924[];
 extern char g_6a9914[];
 extern char g_6a9580[];
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl he_DispatchEntityInteractReturn(char*);
-void __cdecl d2_RunProduktionDialog(char*);
-void __cdecl d2_OpenTransportPanel(char*);
-void __cdecl d2_ShowLagerOptions(char*, int);
-void __cdecl d2_OpenMeisterbriefDialog(char*);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void he_DispatchEntityInteractReturn(char*);
+void d2_RunProduktionDialog(char*);
+void d2_OpenTransportPanel(char*);
+void d2_ShowLagerOptions(char*, int);
+void d2_OpenMeisterbriefDialog(char*);
 
 /* ADDRESS: GOLD 0x00587820 */
 /* ADDRESS: GOLDTL 0x0058fdc0 */
 /* ADDRESS: GOLDDE 0x00575a80 */
-void __cdecl d2_RunFriedhofKapelleMenu(char* e)
+void d2_RunFriedhofKapelleMenu(char* e)
 {
 	int r1;
 	int r2;

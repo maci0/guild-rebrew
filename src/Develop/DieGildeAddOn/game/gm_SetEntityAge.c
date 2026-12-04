@@ -1,15 +1,15 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-void __cdecl cm_BeginPacketFieldDelta(char* base, int entity_id);
-void __cdecl cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, char* src);
-void __cdecl cm_RequestChangeFloat(int id, int kind, float value);
-void __cdecl cm_RequestChangeAttribute(void);
+void cm_BeginPacketFieldDelta(char* base, int entity_id);
+void cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, char* src);
+void cm_RequestChangeFloat(int id, int kind, float value);
+void cm_RequestChangeAttribute(void);
 
 extern unsigned int gm_QueuedCommandCount;
 
 /* ADDRESS: GOLD 0x004fc6f0 */
 /* ADDRESS: GOLDTL 0x004fee50 */
 /* ADDRESS: GOLDDE 0x004ea8d0 */
-void __cdecl gm_SetEntityAge(char* o, int v)
+void gm_SetEntityAge(char* o, int v)
 {
 	float f;
 	float x;

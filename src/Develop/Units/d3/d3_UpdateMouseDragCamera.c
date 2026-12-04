@@ -11,11 +11,11 @@ extern char g_14cf70f;
 extern float g_662a70;
 
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
-void __cdecl d3_SetObjectRotation(char*, float*);
-void __cdecl d3_SetNodePosition(char*, float*);
+void d3_SetObjectRotation(char*, float*);
+void d3_SetNodePosition(char*, float*);
 
 /* ADDRESS: GOLDTL 0x0052b230 */
-int __cdecl d3_UpdateMouseDragCamera(void)
+int d3_UpdateMouseDragCamera(void)
 {
 	float m[16];
 	float d[4];

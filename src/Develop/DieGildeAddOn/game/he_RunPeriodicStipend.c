@@ -5,13 +5,13 @@ extern pos14_7f4c00 gm_GameTime;
 extern int gm_EntityIdField[];
 extern unsigned char gm_ActiveTownIndex;
 
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-void __cdecl gm_AddTime(void*, int, int, int);
-void __cdecl he_FreeAction(void*);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
+void gm_AddTime(void*, int, int, int);
+void he_FreeAction(void*);
 
 /* ADDRESS: GOLDTL 0x00551250 */
 /* ADDRESS: GOLDDE 0x00537640 */
-void __cdecl he_RunPeriodicStipend(char* u)
+void he_RunPeriodicStipend(char* u)
 {
 	switch (((HE_ACTION_RECORD*) u)->f_70) {
 	case 0:

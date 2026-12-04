@@ -8,27 +8,27 @@ typedef unsigned short u16;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-void* __cdecl d2_LoadForm(int a, int b, char* name);
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-void __cdecl d2_CenterDialogWindows(int dlg);
-void __cdecl d2_SetForm(int dlg, int a);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int dlg, int a, int b);
-void __cdecl d2_CreateGuiWindow(int a, int b, int c, int d);
-void __cdecl io_FormatTextBuffer(char* out, int id, ...);
-int __cdecl d2_ShowModalMessageBox(char* buf, int a);
-int __cdecl main_RunFrameLoop(void* fn, int msg);
-int __cdecl d2_DestroyForm(int dlg);
-int __cdecl d2_GetControlValue(int h);
-int __cdecl d2_CheckActionBlocker(void* tbl, int player);
-int __cdecl gm_CalcBecircenFavor(void* tbl, int a0, int player);
-void __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
+void* d2_LoadForm(int a, int b, char* name);
+void d2_SetOverlayAnimation(int a, int b);
+void d2_CenterDialogWindows(int dlg);
+void d2_SetForm(int dlg, int a);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int dlg, int a, int b);
+void d2_CreateGuiWindow(int a, int b, int c, int d);
+void io_FormatTextBuffer(char* out, int id, ...);
+int d2_ShowModalMessageBox(char* buf, int a);
+int main_RunFrameLoop(void* fn, int msg);
+int d2_DestroyForm(int dlg);
+int d2_GetControlValue(int h);
+int d2_CheckActionBlocker(void* tbl, int player);
+int gm_CalcBecircenFavor(void* tbl, int a0, int player);
+void cm_RequestCopyEntityData(int a, int b, int c, int d);
 
 #if defined(REBREW_GOLD)
 #define BECIRCEN_ACCEPT 0
 #define BECIRCEN_FORM ((char*) 0x62d554)
-#define d2_ShowModalMessageBox ((int (__cdecl *)(char*, int)) 0x521180)
-#define d2_CreateGuiWindow ((void (__cdecl *)(int, int, int, int)) 0x475ca0)
+#define d2_ShowModalMessageBox ((int (*)(char*, int)) 0x521180)
+#define d2_CreateGuiWindow ((void (*)(int, int, int, int)) 0x475ca0)
 #else
 #define BECIRCEN_ACCEPT 2
 #define BECIRCEN_FORM "privillegien\\becircen"
@@ -36,7 +36,7 @@ void __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
 
 /* ADDRESS: GOLDTL 0x005d6ea0 */
 /* ADDRESS: GOLDDE 0x005b8700 */
-int __cdecl d2_ShowBecircenDialog(unsigned short* target)
+int d2_ShowBecircenDialog(unsigned short* target)
 {
     int entity = (int) target;
     int dlg;

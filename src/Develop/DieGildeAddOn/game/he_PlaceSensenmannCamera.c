@@ -4,12 +4,12 @@ extern char d3_UnitAxisVectors[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_665ea0;
 
-void __cdecl d3_SelectSceneContext(int, int);
-int __cdecl gm_ResolveEntityById(int*, int, int, int);
-void __cdecl d3_TransformPoint(void*, void*, float*);
-void __cdecl d3_TransformDirection(void*, void*, float*);
-float __cdecl d3_WrapYawDelta(float*, float*);
-void __cdecl d3_AnimateObjectTransform(void*, float*, float*, int, int);
+void d3_SelectSceneContext(int, int);
+int gm_ResolveEntityById(int*, int, int, int);
+void d3_TransformPoint(void*, void*, float*);
+void d3_TransformDirection(void*, void*, float*);
+float d3_WrapYawDelta(float*, float*);
+void d3_AnimateObjectTransform(void*, float*, float*, int, int);
 
 #ifdef REBREW_GOLD
 #define he_VIEW_RENDER_OFFSET 0x10
@@ -22,7 +22,7 @@ void __cdecl d3_AnimateObjectTransform(void*, float*, float*, int, int);
  * is rotated by the view direction and sent as a placement message. */
 /* ADDRESS: GOLDTL 0x00558b70 */
 /* ADDRESS: GOLDDE 0x0053eed0 */
-unsigned int __cdecl he_PlaceSensenmannCamera(HE_ACTION_RECORD* eventRecord)
+unsigned int he_PlaceSensenmannCamera(HE_ACTION_RECORD* eventRecord)
 {
 	float from[4];
 	float to[4];

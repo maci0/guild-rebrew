@@ -5,10 +5,10 @@
 // lives in GOLDTL.cm_SendSlotAddNCta.c.
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
-int __cdecl cm_RequestSlot170Command(int*);
+int cm_RequestSlot170Command(int*);
 
 /* ADDRESS: GOLDDE 0x004dcc40 */
-void __cdecl cm_SendSlotAddNCta(BUILDING_RECORD* a)
+void cm_SendSlotAddNCta(BUILDING_RECORD* a)
 {
 	int x[2];
 	x[0] = 0x6154436e;

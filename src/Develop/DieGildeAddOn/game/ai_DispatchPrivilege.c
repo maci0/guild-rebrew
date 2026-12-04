@@ -8,14 +8,14 @@ extern char str_prva_BELEIDIGUNG[17];
 extern char str_prva_ERPRESSUNG[16];
 extern char str_prva_FURCHT_EINFLOESSEN[24];
 extern char str_prva_WERBUNG[13];
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_CheckPrivilege(int, void*, void*);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+int gm_LookupEntityRecordById(int);
+int gm_CheckPrivilege(int, void*, void*);
 
 /* ADDRESS: GOLDTL 0x004aa550 */
 /* ADDRESS: GOLDDE 0x00498890 */
-int __cdecl ai_DispatchPrivilege(unsigned short* a0, char* request, char* a2)
+int ai_DispatchPrivilege(unsigned short* a0, char* request, char* a2)
 {
 	char text[0x40];
 	char msg[0x220];

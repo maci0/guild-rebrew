@@ -21,13 +21,13 @@ extern char* d2_SelectedBuilding;
 
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
-void __cdecl he_TickEventDeals(void);
-int __cdecl d3_AcquireModel(char*, char*);
-int __cdecl sb_LoadSampleBank(char*, int);
-void __cdecl d3_ResetSceneContextIndices(void);
+void he_TickEventDeals(void);
+int d3_AcquireModel(char*, char*);
+int sb_LoadSampleBank(char*, int);
+void d3_ResetSceneContextIndices(void);
 
 /* ADDRESS: GOLDDE 0x00526430 */
-void __cdecl gm_InitGameSession(void)
+void gm_InitGameSession(void)
 {
 	he_InitEventSystem();
 	g_774714 = 1;

@@ -1,27 +1,27 @@
 #include "Develop/Units/d3/client_lighting.h"
 extern void *d3_RenderNodePool;
 
-float __cdecl d3_CalcFloorFogDistance();
-void __cdecl d3_SetFogRange(float, float);
+float d3_CalcFloorFogDistance();
+void d3_SetFogRange(float, float);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d3/d3_camera.h"
 
-void __cdecl d3_ClearViewport(void*);
-void __cdecl d3_ClearSoftwareViewport(void*, unsigned char, unsigned char, unsigned char);
-void __cdecl d3_RenderFloor(void*, int);
-void __cdecl d3_CollectFlaggedObjects(void);
-char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (__cdecl*)(char*, void*), void*);
-char __cdecl d3_RenderSceneObject(char*, void*);
-char __cdecl d3_RenderMirroredObject(char*, void*);
-void __cdecl d3_UpdateAndRenderEffect(char*);
-void __cdecl d3_RenderSky(void*);
-void __cdecl d3_UpdateSceneOverlayObjects(void);
-void __cdecl d3_FlushRenderQueues(void);
+void d3_ClearViewport(void*);
+void d3_ClearSoftwareViewport(void*, unsigned char, unsigned char, unsigned char);
+void d3_RenderFloor(void*, int);
+void d3_CollectFlaggedObjects(void);
+char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*, void*), void*);
+char d3_RenderSceneObject(char*, void*);
+char d3_RenderMirroredObject(char*, void*);
+void d3_UpdateAndRenderEffect(char*);
+void d3_RenderSky(void*);
+void d3_UpdateSceneOverlayObjects(void);
+void d3_FlushRenderQueues(void);
 extern float g_5ebaa4;
 
 /* ADDRESS: GOLD 0x0043e200 */
-void __cdecl d3_RenderScene(unsigned int pass, int overlay)
+void d3_RenderScene(unsigned int pass, int overlay)
 {
     char* p;
     char* next;
@@ -97,22 +97,22 @@ void __cdecl d3_RenderScene(unsigned int pass, int overlay)
     --d3_SceneRenderLock;
 }
 #else
-int __cdecl m_pool_clear();
-int __cdecl d3_EndScenePass();
-int __cdecl d3_SetRenderMaterialState();
-int __cdecl d3_RenderRootSceneObjects();
-int __cdecl d3_RenderWaterFloorCells();
-int __cdecl d3_RenderFloorTerrain();
-int __cdecl d3_UpdateFloorVisibility();
-int __cdecl d3_BeginScenePass();
-void __cdecl d3_CollectSceneLights(int ctx, unsigned char mask);
-void __cdecl d3_UpdateSceneLightFlickers(void);
-int __cdecl d3_SelectActiveObjectLights();
-int __cdecl d3_RenderPlanarReflections();
-int __cdecl d3_RenderSceneList();
-int __cdecl d3_BuildSceneShadows();
-int __cdecl d3_RenderShadowPatches();
-int __cdecl d3_UpdateAndRenderSky();
+int m_pool_clear();
+int d3_EndScenePass();
+int d3_SetRenderMaterialState();
+int d3_RenderRootSceneObjects();
+int d3_RenderWaterFloorCells();
+int d3_RenderFloorTerrain();
+int d3_UpdateFloorVisibility();
+int d3_BeginScenePass();
+void d3_CollectSceneLights(int ctx, unsigned char mask);
+void d3_UpdateSceneLightFlickers(void);
+int d3_SelectActiveObjectLights();
+int d3_RenderPlanarReflections();
+int d3_RenderSceneList();
+int d3_BuildSceneShadows();
+int d3_RenderShadowPatches();
+int d3_UpdateAndRenderSky();
 
 typedef struct D3_SCENE_DEVICE D3_SCENE_DEVICE;
 typedef struct D3_SCENE_DEVICE_VTBL {
@@ -161,7 +161,7 @@ extern int d3_ViewportRect[4];
 #endif
 /* ADDRESS: GOLDTL 0x0043ad20 */
 /* ADDRESS: GOLDDE 0x00433ae0 */
-void __cdecl d3_RenderScene(char a0, int a1)
+void d3_RenderScene(char a0, int a1)
 {
 	int v3;
 	int v10;

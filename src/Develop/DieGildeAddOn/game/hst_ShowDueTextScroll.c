@@ -10,15 +10,15 @@ extern Win_1015f40 d2_Windows[0x60];
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl hst_ReadDueText(char* name, char* text);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl d2_SetForm(int k, int i);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(void*, int);
+int hst_ReadDueText(char* name, char* text);
+void d2_SetOverlayAnimation(int, int);
+int d2_SetForm(int k, int i);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(void*, int);
 
 /* ADDRESS: GOLDTL 0x004b3490 */
 /* ADDRESS: GOLDDE 0x004a17b0 */
-void __cdecl hst_ShowDueTextScroll(void)
+void hst_ShowDueTextScroll(void)
 {
 	char text[0x1fb8];
 	char name[0x100];

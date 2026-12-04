@@ -62,32 +62,32 @@ extern int g_772544;
 extern int g_77e8a0;
 extern int d3_ActiveCamera;
 
-void __cdecl d2_SetClipRect(int, int, int, int);
-int __cdecl d2_DrawSprite(int, int, int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl d2_ShowTxt(int, int, char*, int);
-int __cdecl d2_CreateElement(int, int, int);
-int __cdecl d2_CreateShowTxtElement(int, int, char*);
-void __cdecl d2_UpdateBuildingGroundplan(int);
-char* __cdecl d2_SelectFont(int);
-void __cdecl gm_PackGameTime(int*, char*);
-int __cdecl main_GetLanguage(void);
-int __cdecl gm_GetSeasonFromDate(char*);
-void __cdecl d2_DrawDefaultFontText(int, int, int, char*, int);
-void* __cdecl d2_GetResourceData(int);
-int __cdecl d2_DrawSpriteFromSet(int, int, int, void*, int);
-int __cdecl d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
-void __cdecl d2_SetSlotVisibility(int, int);
-void __cdecl d2_PositionControl(int, int, int);
-void __cdecl d2_SetLabelText(int, const char*);
-int __cdecl gm_FormatEntityTitleAndName(int, int, int, char*);
-char* __cdecl gm_FindPublicTreasury(int);
-int __cdecl gm_SumContainerCredits(int);
-int __cdecl gm_QueryEntitySum(int, int);
-int __cdecl gm_AmountToUnits(int, int);
-int __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_FindResourceByName(const char*);
-int __cdecl d2_SetForm(int, int);
+void d2_SetClipRect(int, int, int, int);
+int d2_DrawSprite(int, int, int, int);
+int d2_AddElementToWindow(int, int, int, int);
+int d2_ShowTxt(int, int, char*, int);
+int d2_CreateElement(int, int, int);
+int d2_CreateShowTxtElement(int, int, char*);
+void d2_UpdateBuildingGroundplan(int);
+char* d2_SelectFont(int);
+void gm_PackGameTime(int*, char*);
+int main_GetLanguage(void);
+int gm_GetSeasonFromDate(char*);
+void d2_DrawDefaultFontText(int, int, int, char*, int);
+void* d2_GetResourceData(int);
+int d2_DrawSpriteFromSet(int, int, int, void*, int);
+int d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
+void d2_SetSlotVisibility(int, int);
+void d2_PositionControl(int, int, int);
+void d2_SetLabelText(int, const char*);
+int gm_FormatEntityTitleAndName(int, int, int, char*);
+char* gm_FindPublicTreasury(int);
+int gm_SumContainerCredits(int);
+int gm_QueryEntitySum(int, int);
+int gm_AmountToUnits(int, int);
+int io_FormatTextBuffer(char*, int, ...);
+int d2_FindResourceByName(const char*);
+int d2_SetForm(int, int);
 
 /* Element record field: 0x2f4-byte stride behind the g_1015ea0 pointer. */
 #define ELEM(i) ((char*) &((D2_CONTROL_TL*) d2_Controls)[(i)])
@@ -169,7 +169,7 @@ extern int gm_GameTime;
 #endif
 /* ADDRESS: GOLDTL 0x00527f60 */
 /* ADDRESS: GOLDDE 0x00511170 */
-void __cdecl d2_RefreshTownView(unsigned char a0, int a1)
+void d2_RefreshTownView(unsigned char a0, int a1)
 {
 	struct town_frame fr;
 	int three = 3;

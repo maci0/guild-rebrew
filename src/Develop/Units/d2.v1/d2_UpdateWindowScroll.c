@@ -7,9 +7,9 @@
 typedef GOLD_GUI_WINDOW D2_SCROLL_STEP_WIN;
 typedef D2_CONTROL_GOLD D2_SCROLL_STEP_ENT;
 
-int __cdecl d2_GetControlValue(int slot);
-void __cdecl d2_ApplyElementEnabled(int id, int flag);
-void __cdecl d2_MoveElement(short x, short y, int id);
+int d2_GetControlValue(int slot);
+void d2_ApplyElementEnabled(int id, int flag);
+void d2_MoveElement(short x, short y, int id);
 
 #define SCROLL_WINDOW(win) (&((D2_SCROLL_STEP_WIN*) 0xf8f120)[win])
 #define SCROLL_ELEMENTS ((D2_SCROLL_STEP_ENT*) g_00f8f080)
@@ -62,7 +62,7 @@ typedef struct
 
 extern Win_1015f40 d2_Windows[0x60];
 
-void __cdecl d2_PositionControl(int x, int y, int slot);
+void d2_PositionControl(int x, int y, int slot);
 
 #define SCROLL_WINDOW(win) (&((D2_SCROLL_STEP_WIN*) d2_Windows)[win])
 #define SCROLL_ELEMENTS ((D2_SCROLL_STEP_ENT*) d2_Controls)
@@ -82,7 +82,7 @@ void __cdecl d2_PositionControl(int x, int y, int slot);
 
 /* ADDRESS: GOLDTL 0x0046c310 */
 /* ADDRESS: GOLDDE 0x0045f990 */
-void __cdecl d2_UpdateWindowScroll(int win)
+void d2_UpdateWindowScroll(int win)
 {
 	D2_SCROLL_STEP_WIN* w;
 	D2_SCROLL_STEP_ENT* ent;

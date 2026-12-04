@@ -13,7 +13,7 @@
 /* ADDRESS: GOLD 0x004c0210 */
 /* ADDRESS: GOLDTL 0x004c0a60 */
 /* ADDRESS: GOLDDE 0x004ae590 */
-void* __cdecl d3snd_GetLastTrackedVoice(void)
+void* d3snd_GetLastTrackedVoice(void)
 {
 	void* result;
 

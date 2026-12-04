@@ -6,11 +6,11 @@ extern int gm_AllEntitiesControllable;
 extern char io_LastKeyScancode;
 extern int sv_ClickedObjekt;
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
 
 /* ADDRESS: GOLDDE 0x0058dcc0 */
-void __cdecl d2_RunRathausMenu(void)
+void d2_RunRathausMenu(void)
 {
 	int kauf;
 	int tages;

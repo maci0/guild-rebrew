@@ -49,45 +49,45 @@ extern char gm_EntitySlotTable[];
 extern char* g_14a7898[];
 extern char str_empty[];
 
-int __cdecl d2_TutorialAllowsFlag(int);
-void __cdecl d2_DispatchTutorialInput(int, int, int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl d2_GetFormWindow(int, int);
-void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl gm_GetBuildingTypeCategory(int);
-unsigned int __cdecl gm_CanBuildBuildingType(int, int);
+int d2_TutorialAllowsFlag(int);
+void d2_DispatchTutorialInput(int, int, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+int d2_SetForm(int, int);
+int d2_GetFormWindow(int, int);
+void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
+int io_AppendText(char*, ...);
+int d2_AddElementToWindow(int, int, int, int);
+int gm_GetBuildingTypeCategory(int);
+unsigned int gm_CanBuildBuildingType(int, int);
 #ifndef REBREW_GOLD
-int __cdecl d2_ShowTxt(int, int, char*, int);
+int d2_ShowTxt(int, int, char*, int);
 #endif
-int __cdecl gm_CalcBuildingCost(unsigned char*, int);
-void __cdecl d2_FormatCurrencyString(int, unsigned char, char*);
-int __cdecl d2_SetElementFont(int, int);
-void __cdecl d2_SetLabelText(int, const char*);
-int __cdecl d2_ClearWindowChildren(int, int);
-char* __cdecl gm_FindPublicTreasury(int);
-int __cdecl d2_CheckFundsAndNotify(int, int, int, int);
-int __cdecl gm_CheckEntityStock(void*, int, int);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl lc_GebaeudeAusrichten(int, char*);
-void __cdecl d3_TransformPoint(char*, float*, float*);
-void __cdecl d3_ComputeObjectYawToTarget(float*, int);
-char* __cdecl strncpy(char*, const char*, unsigned int);
-char* __cdecl strcpy(char*, const char*);
-int __cdecl cm_SendCopyEntityData(char*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int gm_CalcBuildingCost(unsigned char*, int);
+void d2_FormatCurrencyString(int, unsigned char, char*);
+int d2_SetElementFont(int, int);
+void d2_SetLabelText(int, const char*);
+int d2_ClearWindowChildren(int, int);
+char* gm_FindPublicTreasury(int);
+int d2_CheckFundsAndNotify(int, int, int, int);
+int gm_CheckEntityStock(void*, int, int);
+void d2_SetFormVisibility(int, int);
+int lc_GebaeudeAusrichten(int, char*);
+void d3_TransformPoint(char*, float*, float*);
+void d3_ComputeObjectYawToTarget(float*, int);
+char* strncpy(char*, const char*, unsigned int);
+char* strcpy(char*, const char*);
+int cm_SendCopyEntityData(char*);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_CenterTopLevelWindows(int);
-int __cdecl d2_GetWindowChildByIndex(int, int);
-void __cdecl d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
-unsigned int __cdecl gm_IsBuildingTypeAllowed(int, int);
-int __cdecl d2_AssignElementFont(int, int);
-void __cdecl d2_FreeWindowSlot(int);
+void d2_CenterTopLevelWindows(int);
+int d2_GetWindowChildByIndex(int, int);
+void d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
+unsigned int gm_IsBuildingTypeAllowed(int, int);
+int d2_AssignElementFont(int, int);
+void d2_FreeWindowSlot(int);
 #define ADDR_6AA298 0x62b188
 #define ADDR_10162E8 0xf8f4b8
 #define ADDR_10162EC 0xf8f4bc
@@ -157,7 +157,7 @@ void __cdecl d2_FreeWindowSlot(int);
 #endif
 /* ADDRESS: GOLDTL 0x00599350 */
 /* ADDRESS: GOLDDE 0x0057eb00 */
-void __cdecl d2_ShowBuildingMenu(void)
+void d2_ShowBuildingMenu(void)
 {
 	char path[0x104];
 	char buf[0x80];

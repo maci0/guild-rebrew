@@ -6,7 +6,7 @@ extern char d3_Universes[];
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00402720 */
-int __cdecl ch_CountCharactersNear(int a1, int a2, float* position, float tolerance)
+int ch_CountCharactersNear(int a1, int a2, float* position, float tolerance)
 {
 	int count;
 	void** p;
@@ -35,7 +35,7 @@ int __cdecl ch_CountCharactersNear(int a1, int a2, float* position, float tolera
 #else
 /* ADDRESS: GOLDTL 0x00402c00 */
 /* ADDRESS: GOLDDE 0x00402490 */
-int __cdecl ch_CountCharactersNear(int a1, int a2, float* pos, float tolerance)
+int ch_CountCharactersNear(int a1, int a2, float* pos, float tolerance)
 {
 	int count;
 	void** cursor;

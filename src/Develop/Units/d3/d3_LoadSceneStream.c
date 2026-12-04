@@ -9,23 +9,23 @@ extern char g_1041d80[];
 extern char* g_6338c4;
 extern char* d3_CurrentFloor;
 extern char* g_fc52f0;
-void* __cdecl vfs_Tfopen(const char*, const char*, void*);
-int __cdecl CloseVfsStream(void*);
-int __cdecl vfs_ReadByte(void*, void*);
-void __cdecl vfs_ReadCString(void*, char*);
-int __cdecl vfs_ReadDword(void*, void*);
-void __cdecl vfs_ReadVec3(void*, void*);
-void __cdecl ReportClientMessage(const char*);
-void __cdecl d3_SetFogParameters(float, float, int);
-void __cdecl d3_SetNodePosition(char*, int*);
-void __cdecl d3_SetObjectRotation(char*, int*);
-void __cdecl d3_DisposeObject(char*);
-char* __cdecl fcn_0044abb0(void*, char*, unsigned int, unsigned char);
-char* __cdecl d3_int_io_LoadFloor(void*, int);
-char* __cdecl d3_GetNextSceneNode(char*);
-char* __cdecl d3_DuplicateObject(char*);
-void __cdecl d3sm_Build(char*, int);
-char* __cdecl d3sm_Create(int, int, int);
+void* vfs_Tfopen(const char*, const char*, void*);
+int CloseVfsStream(void*);
+int vfs_ReadByte(void*, void*);
+void vfs_ReadCString(void*, char*);
+int vfs_ReadDword(void*, void*);
+void vfs_ReadVec3(void*, void*);
+void ReportClientMessage(const char*);
+void d3_SetFogParameters(float, float, int);
+void d3_SetNodePosition(char*, int*);
+void d3_SetObjectRotation(char*, int*);
+void d3_DisposeObject(char*);
+char* fcn_0044abb0(void*, char*, unsigned int, unsigned char);
+char* d3_int_io_LoadFloor(void*, int);
+char* d3_GetNextSceneNode(char*);
+char* d3_DuplicateObject(char*);
+void d3sm_Build(char*, int);
+char* d3sm_Create(int, int, int);
 
 /* Reader scratch. The reference frame reserves sixteen bytes for it and never
  * touches the fourth float; only x/y/z reach the scene tables. */
@@ -37,7 +37,7 @@ typedef struct {
 } VEC4;
 
 /* ADDRESS: GOLD 0x0044be60 */
-char __cdecl d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRESS progress)
+char d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRESS progress)
 {
 	char name[256];
 	VEC4 vec;

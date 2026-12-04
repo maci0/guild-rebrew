@@ -22,14 +22,14 @@ extern char gm_InWorldHud;
 extern char g_7749e8;
 extern int tp_d2_ActiveHudSlot;
 
-int __cdecl gm_CompareGameTime(char* name, char* list);
-void __cdecl d2_CloseActionPopup(Panel* p);
-void __cdecl he_FreeAction(Panel* p);
-void __cdecl d2_CreateActionPopupSlot(Panel* p, int a1, int a2, char* fmt, int a4);
-void __cdecl d2_CenterDialogWindows(int dlg);
-void __cdecl d2_SetForm(int dlg, int a1);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d3snd_QueueSound(int a0, int a1, char* fmt, int a3, int a4);
+int gm_CompareGameTime(char* name, char* list);
+void d2_CloseActionPopup(Panel* p);
+void he_FreeAction(Panel* p);
+void d2_CreateActionPopupSlot(Panel* p, int a1, int a2, char* fmt, int a4);
+void d2_CenterDialogWindows(int dlg);
+void d2_SetForm(int dlg, int a1);
+int io_AppendText(char*, ...);
+void d3snd_QueueSound(int a0, int a1, char* fmt, int a3, int a4);
 
 #ifdef REBREW_GOLD
 #define TALENT_DLG_CLOSE_ACTION 0
@@ -39,7 +39,7 @@ void __cdecl d3snd_QueueSound(int a0, int a1, char* fmt, int a3, int a4);
 
 /* ADDRESS: GOLDTL 0x00555a80 */
 /* ADDRESS: GOLDDE 0x0053be30 */
-void __cdecl d2_HandleTalentLevelDialog(Panel* p)
+void d2_HandleTalentLevelDialog(Panel* p)
 {
 	ENTITY_RECORD* rec;
 	int id;

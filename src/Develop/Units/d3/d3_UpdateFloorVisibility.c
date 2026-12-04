@@ -18,8 +18,8 @@ extern float g_1042194;
 extern float g_1042198;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern unsigned int __cdecl d3_ProjectFloorCellBounds(int, int, int, int);
-extern unsigned char __cdecl d3_TestBoxAgainstFrustum(void*, char*, char*);
+extern unsigned int d3_ProjectFloorCellBounds(int, int, int, int);
+extern unsigned char d3_TestBoxAgainstFrustum(void*, char*, char*);
 
 typedef int (__stdcall* D3_MESH_QUERY_FN)(void*);
 
@@ -29,7 +29,7 @@ typedef int (__stdcall* D3_MESH_QUERY_FN)(void*);
  * surrounding placements and sums the visibility/occupancy callbacks of the
  * 8x8 cell grid. Returns the number of lit cells. */
 /* ADDRESS: GOLDDE 0x00439a10 */
-int __cdecl d3_UpdateFloorVisibility(D3_FLOOR_TL* floor)
+int d3_UpdateFloorVisibility(D3_FLOOR_TL* floor)
 {
 	float* m;
 	float dx;

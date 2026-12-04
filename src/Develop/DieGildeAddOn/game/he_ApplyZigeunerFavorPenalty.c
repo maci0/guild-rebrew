@@ -22,15 +22,15 @@ typedef struct {
 
 
 
-int __cdecl amt_GetRoleTemplate(int, rec18*);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl amt_AdjustOfficeHoldersFavor(ENTITY_RECORD*, int, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
+int amt_GetRoleTemplate(int, rec18*);
+unsigned short gm_RandomMod(int);
+void amt_AdjustOfficeHoldersFavor(ENTITY_RECORD*, int, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 
 /* ADDRESS: GOLDDE 0x00561e50 */
-void __cdecl he_ApplyZigeunerFavorPenalty(ENTITY_RECORD* a, ENTITY_RECORD* b)
+void he_ApplyZigeunerFavorPenalty(ENTITY_RECORD* a, ENTITY_RECORD* b)
 {
 	rec18 r;
 	char text1[0x400];

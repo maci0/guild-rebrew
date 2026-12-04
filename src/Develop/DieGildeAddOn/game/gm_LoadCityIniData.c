@@ -9,11 +9,11 @@ extern int g_6b25b0;
 
 extern char str_empty[];
 
-int __cdecl _isctype(int, int);
+int _isctype(int, int);
 
 /* ADDRESS: GOLDTL 0x00517250 */
 /* ADDRESS: GOLDDE 0x00501cc0 */
-int __cdecl gm_LoadCityIniData(char* name, int idx)
+int gm_LoadCityIniData(char* name, int idx)
 {
 	char staedte[8][0x40];
 	int werte[0x40];

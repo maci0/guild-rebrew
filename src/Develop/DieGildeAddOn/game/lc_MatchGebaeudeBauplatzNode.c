@@ -3,14 +3,14 @@
 #include "Develop/DieGildeAddOn/game/client_placement.h"
 
 #ifdef REBREW_GOLD
-void __cdecl d3_TransformPoint(char* object, float* position, float* result);
+void d3_TransformPoint(char* object, float* position, float* result);
 #else
-void __cdecl d3_TransformPoint(char* object, float* position, float* result);
+void d3_TransformPoint(char* object, float* position, float* result);
 #endif
 
 /* ADDRESS: GOLDTL 0x00598550 */
 /* ADDRESS: GOLDDE 0x0057dd00 */
-char __cdecl lc_MatchGebaeudeBauplatzNode(char* object, void* context)
+char lc_MatchGebaeudeBauplatzNode(char* object, void* context)
 {
 	float position[4];
 	LC_GEBAEUDE_BAUPLATZ* result;

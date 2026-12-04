@@ -3,12 +3,12 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDTL 0x004a4fb0 */
 /* ADDRESS: GOLDDE 0x004939b0 */
-unsigned int __cdecl ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building)
+unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building)
 {
 	unsigned char* rec;
 	unsigned char* bld;

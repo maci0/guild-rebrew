@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int __cdecl strtok(int, void*);
-int __cdecl atoi(int);
+int strtok(int, void*);
+int atoi(int);
 
-void __cdecl d3_ParseMatScrollX(int unused, char* ctx)
+void d3_ParseMatScrollX(int unused, char* ctx)
 {
 	char v;
 

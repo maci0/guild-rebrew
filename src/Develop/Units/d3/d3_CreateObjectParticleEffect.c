@@ -30,11 +30,11 @@ typedef struct {
 } System;
 
 extern float d3_ZeroVec4[4];
-System* __cdecl d3_CreateParticleSystem(int n, const char* name, Bytes4 f, int a, char* e, void (__cdecl* cb)(void));
-void __cdecl d3_SetEffectPosition(System* s, float* pos);
+System* d3_CreateParticleSystem(int n, const char* name, Bytes4 f, int a, char* e, void (* cb)(void));
+void d3_SetEffectPosition(System* s, float* pos);
 
 /* ADDRESS: GOLDDE 0x00415580 */
-System* __cdecl d3_CreateObjectParticleEffect(char* e, const char* name, unsigned char flag, int kind, V3* pos, int n, int unused, int a, int p0, int p1, int p2, int p3)
+System* d3_CreateObjectParticleEffect(char* e, const char* name, unsigned char flag, int kind, V3* pos, int n, int unused, int a, int p0, int p1, int p2, int p3)
 {
 	System* s;
 	Bytes4 f;

@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLD 0x0046bf00 */
-int __cdecl fcn_0046bf00(int a, int b, int c, int d, int i)
+int fcn_0046bf00(int a, int b, int c, int d, int i)
 {
 	int base;
 	int r;

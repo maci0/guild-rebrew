@@ -26,27 +26,27 @@ extern char g_6aae78[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl gm_AccumulateTyped2(ENTITY_RECORD*);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl gm_CheckEntityStock(ENTITY_RECORD*, int, unsigned char);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl cm_SendCopyEntityData(char*);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, int, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl d2_DispatchTutorialInput(int, int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int gm_AccumulateTyped2(ENTITY_RECORD*);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_ShowModalMessageBox(char*, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int gm_CheckEntityStock(ENTITY_RECORD*, int, unsigned char);
+unsigned short gm_RandomMod(int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void cm_SendCopyEntityData(char*);
+void cm_RequestTransferCurrencyNoKill(int, int, int, int);
+void cm_RequestChangeBits(int, int, int, int, int);
+void d2_DispatchTutorialInput(int, int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x0058ddd0 */
-void __cdecl d2_RunBuergerrechtDialog(char* p)
+void d2_RunBuergerrechtDialog(char* p)
 {
 	ENTITY_RECORD* ent;
 	OBJECT_INSTANCE* q;

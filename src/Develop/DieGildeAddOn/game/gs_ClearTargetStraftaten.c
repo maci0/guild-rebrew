@@ -17,11 +17,11 @@ typedef struct {
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 extern char gm_EntitySlotTable[];
 
-char* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl he_NotifyStraftatExpired(char* o, char* p);
+char* gm_LookupEntityRecordById(int id);
+void he_NotifyStraftatExpired(char* o, char* p);
 
 /* ADDRESS: GOLDDE 0x004e1c00 */
-int __cdecl gs_ClearTargetStraftaten(int target, int max)
+int gs_ClearTargetStraftaten(int target, int max)
 {
 	int n;
 	char* p;

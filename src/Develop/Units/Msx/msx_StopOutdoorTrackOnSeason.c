@@ -24,13 +24,13 @@ extern char g_772d58[];
 extern char* d2_InteriorBuilding;
 extern pos14_7f4c00 gm_GameTime;
 
-int __cdecl msx_FindActiveGroup(void);
-int __cdecl msx_FindGroupByKey(int);
-int __cdecl gm_GetSeason(int*);
-void __cdecl msx_StartLocationTrack(void);
-void __cdecl msx_SelectOutdoorTrack(void);
-int __cdecl msx_StopTrack(int, int);
-unsigned short __cdecl gm_RandomMod(int);
+int msx_FindActiveGroup(void);
+int msx_FindGroupByKey(int);
+int gm_GetSeason(int*);
+void msx_StartLocationTrack(void);
+void msx_SelectOutdoorTrack(void);
+int msx_StopTrack(int, int);
+unsigned short gm_RandomMod(int);
 
 typedef struct { unsigned char kind; unsigned char unknown01[0x24c]; } BUILDING_ROW;
 /* Season/outdoor-track pump: retires the playing track when the season or the
@@ -66,7 +66,7 @@ typedef struct { unsigned char kind; unsigned char unknown01[0x24c]; } BUILDING_
 #endif
 /* ADDRESS: GOLDTL 0x004c2860 */
 /* ADDRESS: GOLDDE 0x004b0380 */
-void __cdecl msx_StopOutdoorTrackOnSeason(void)
+void msx_StopOutdoorTrackOnSeason(void)
 {
 	int now;
 	unsigned short roll;

@@ -1,19 +1,19 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_HasActiveSpecialObject(void*, int);
-unsigned short __cdecl gm_RandomMod(unsigned short);
-int __cdecl gm_DeductRandomBuildingGood(unsigned short*, int*, float);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int gm_HasActiveSpecialObject(void*, int);
+unsigned short gm_RandomMod(unsigned short);
+int gm_DeductRandomBuildingGood(unsigned short*, int*, float);
+char* gm_StartFilteredEntitySearch(int, int, int);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 
 /* ADDRESS: GOLD 0x004ba960 */
 /* ADDRESS: GOLDTL 0x004bad30 */
 /* ADDRESS: GOLDDE 0x004a8dd0 */
-int __cdecl gm_HandleMsg32DeductGood(int* request)
+int gm_HandleMsg32DeductGood(int* request)
 {
 	float ratio;
 	int id;

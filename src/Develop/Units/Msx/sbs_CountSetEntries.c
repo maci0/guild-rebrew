@@ -1,9 +1,9 @@
 
 
 #include "Develop/Units/Msx/sbs_set_record.h"
-SBS_SET_RECORD* __cdecl sbs_FindSet(char*);
+SBS_SET_RECORD* sbs_FindSet(char*);
 
-int __cdecl sbs_CountSetEntries(char* name)
+int sbs_CountSetEntries(char* name)
 {
 	int n;
 	SBS_SET_RECORD* p;

@@ -5,12 +5,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-float __cdecl eval_ObjektPreis2Credits(int, int);
-void __cdecl main_PreloadSound(char*);
-void __cdecl hmt_CreateBinaryFile(void);
-void __cdecl gm_LoadHistoricalTable(void);
-void __cdecl main_RunFrameLoop(int, int);
+int d2_LoadForm(int, int, char*);
+float eval_ObjektPreis2Credits(int, int);
+void main_PreloadSound(char*);
+void hmt_CreateBinaryFile(void);
+void gm_LoadHistoricalTable(void);
+void main_RunFrameLoop(int, int);
 
 #if defined(REBREW_GOLD)
 
@@ -42,37 +42,37 @@ extern unsigned char g_6f258c;
 extern int g_5fb920;
 #include "Develop/Units/d3/d3_animation.h"
 
-void __cdecl fcn_0042cbc0(char*, int);
-int __cdecl txt_LoadTextDefinitionList(char*);
-void __cdecl ReportClientMessage(char*);
-void __cdecl txt_ResetHistoryTextBanks(void);
-void __cdecl d2_ResetDisplaySurface(void);
-void __cdecl d2_CenterWindowAxes(int, int);
-void __cdecl d2_MoveElement(int, short, int);
-void __cdecl io_AppendText(int, char*);
-void __cdecl nt_ConnectToHost(int, int);
-void __cdecl cm_ResetCommandQueue(void);
-void __cdecl gm_InitializeGameTables(char*);
-void __cdecl msx_InitAIL(void);
-int __cdecl sb_Init(int, int, int, int, int);
-void __cdecl d3snd_InitSoundSources(int);
-void __cdecl d3sndw_Init(int);
-int __cdecl sb_LoadSampleBankFromFile(char*, int);
-void __cdecl msx_InitDrivers(int, int, int);
-void __cdecl main_InitFrameRateTimer(void);
-void __cdecl d3_ResetSceneContextIndices(void);
-void __cdecl ch_InitActionQueue(void);
-void __cdecl d3_InitSnowMipMaps(void);
-void __cdecl ai_InitGoodsAndContext(void);
-void __cdecl ahm_ReloadAlchemyPrototypes(int);
-void __cdecl d2_FreeWindowSlot(int);
-unsigned char* __cdecl d2_CreateOverlaySprite(int, int, int, int, char*, int, int);
-void __cdecl evt_InitScriptEngine(void);
-void __cdecl fcn_0042b700(void);
-void __cdecl main_DrainWindowMessages(void);
+void fcn_0042cbc0(char*, int);
+int txt_LoadTextDefinitionList(char*);
+void ReportClientMessage(char*);
+void txt_ResetHistoryTextBanks(void);
+void d2_ResetDisplaySurface(void);
+void d2_CenterWindowAxes(int, int);
+void d2_MoveElement(int, short, int);
+void io_AppendText(int, char*);
+void nt_ConnectToHost(int, int);
+void cm_ResetCommandQueue(void);
+void gm_InitializeGameTables(char*);
+void msx_InitAIL(void);
+int sb_Init(int, int, int, int, int);
+void d3snd_InitSoundSources(int);
+void d3sndw_Init(int);
+int sb_LoadSampleBankFromFile(char*, int);
+void msx_InitDrivers(int, int, int);
+void main_InitFrameRateTimer(void);
+void d3_ResetSceneContextIndices(void);
+void ch_InitActionQueue(void);
+void d3_InitSnowMipMaps(void);
+void ai_InitGoodsAndContext(void);
+void ahm_ReloadAlchemyPrototypes(int);
+void d2_FreeWindowSlot(int);
+unsigned char* d2_CreateOverlaySprite(int, int, int, int, char*, int, int);
+void evt_InitScriptEngine(void);
+void fcn_0042b700(void);
+void main_DrainWindowMessages(void);
 
 /* ADDRESS: GOLD 0x005321c0 */
-int __cdecl main_OpenEngine(void)
+int main_OpenEngine(void)
 {
 	char ini[0x104];
 	char path[0x104];
@@ -214,38 +214,38 @@ extern char g_774944;
 extern int g_67a590;
 extern unsigned int g_67a0d8;
 
-void __cdecl txt_OpenText(char*, int);
-int __cdecl txt_LoadTextFileDefinition(char*);
-void __cdecl txt_ResetHistoryTextBanks(void);
-void __cdecl d2_ClearScreen(void);
-void __cdecl d2_PositionWindow(int, int);
-void __cdecl d2_PositionControl(int, int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl nt_ConnectTcp(int, int);
-void __cdecl cm_ResetCommandQueue(void);
-void __cdecl gm_InitGameData(char*);
-void __cdecl msx_InitAIL(void);
-int __cdecl sb_Init(int, int, int, int, int);
-void __cdecl d3snd_InitSources(int);
-void __cdecl d3sndw_Init(int);
-int __cdecl sb_LoadSampleBank(char*, int);
-void __cdecl msx_InitDrivers(int, int, int);
-void __cdecl main_InitFrameProfile(void);
-void __cdecl d3_ResetSceneContextIndices(void);
-int __cdecl ch_InitActionQueue(void);
-void __cdecl d3_InitRenderVertexBuffers(void);
-void __cdecl ai_InitContextAndGoodsLists(void);
-void __cdecl ahm_ReloadAlchemyPrototypes(int);
-void __cdecl d2_DestroyForm(int);
-unsigned char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
-void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
-void __cdecl evt_AllocScriptEngineBuffers(void);
-void __cdecl evt_GetLoadAndRunGfxScriptFunc(void);
-int __cdecl main_PumpWindowMessages(void);
+void txt_OpenText(char*, int);
+int txt_LoadTextFileDefinition(char*);
+void txt_ResetHistoryTextBanks(void);
+void d2_ClearScreen(void);
+void d2_PositionWindow(int, int);
+void d2_PositionControl(int, int, int);
+int io_AppendText(char*, ...);
+void nt_ConnectTcp(int, int);
+void cm_ResetCommandQueue(void);
+void gm_InitGameData(char*);
+void msx_InitAIL(void);
+int sb_Init(int, int, int, int, int);
+void d3snd_InitSources(int);
+void d3sndw_Init(int);
+int sb_LoadSampleBank(char*, int);
+void msx_InitDrivers(int, int, int);
+void main_InitFrameProfile(void);
+void d3_ResetSceneContextIndices(void);
+int ch_InitActionQueue(void);
+void d3_InitRenderVertexBuffers(void);
+void ai_InitContextAndGoodsLists(void);
+void ahm_ReloadAlchemyPrototypes(int);
+void d2_DestroyForm(int);
+unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
+void d2_ReleaseOverlaySprite(unsigned char*);
+void evt_AllocScriptEngineBuffers(void);
+void evt_GetLoadAndRunGfxScriptFunc(void);
+int main_PumpWindowMessages(void);
 
 /* ADDRESS: GOLDTL 0x00538d00 */
 /* ADDRESS: GOLDDE 0x00520500 */
-int __cdecl main_OpenEngine(void)
+int main_OpenEngine(void)
 {
 	char ini[0x104];
 	char path[0x104];

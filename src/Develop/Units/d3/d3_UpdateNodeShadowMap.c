@@ -85,20 +85,20 @@ typedef struct D3_SHADOW_MAP_COLOR {
 	unsigned char d;
 } D3_SHADOW_MAP_COLOR;
 
-D3_SHADOW_MAP_TEX* __cdecl d3_LoadOrReuseTexture(char* name, D3_SHADOW_MAP_COLOR c, unsigned int flags,
+D3_SHADOW_MAP_TEX* d3_LoadOrReuseTexture(char* name, D3_SHADOW_MAP_COLOR c, unsigned int flags,
                                  unsigned int flags2);
-void __cdecl d3_LoadTextureSurfaceTl(D3_SHADOW_MAP_TEX* t);
-void __cdecl d3_TransformPoint(char* object, float* in, float* out);
-void __cdecl d3_TransformDirection(char* node, float* in, float* out);
-int __cdecl d3_RenderProjectedShadow(char* a0, char* p2, char* p1, char* a2, float* va,
+void d3_LoadTextureSurfaceTl(D3_SHADOW_MAP_TEX* t);
+void d3_TransformPoint(char* object, float* in, float* out);
+void d3_TransformDirection(char* node, float* in, float* out);
+int d3_RenderProjectedShadow(char* a0, char* p2, char* p1, char* a2, float* va,
                          float* vb, char* a1, D3_SHADOW_MAP_ITEM* rec, char* a3);
-int __cdecl d3_SubmitShadowPatch(D3_SHADOW_MAP_ITEM* rec, unsigned int map);
+int d3_SubmitShadowPatch(D3_SHADOW_MAP_ITEM* rec, unsigned int map);
 
 #include <string.h>
 
 /* ADDRESS: GOLDTL 0x00457290 */
 /* ADDRESS: GOLDDE 0x0044ca50 */
-char __cdecl d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* a2, char* a3)
+char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other, char* a2, char* a3)
 {
 	D3_SHADOW_MAP_MASTER* m;
 	D3_SHADOW_MAP_ITEM* rec;

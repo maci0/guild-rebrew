@@ -7,9 +7,9 @@
 /* ADDRESS: GOLD 0x00a68d40 */
 extern unsigned char cm_IncomingPacketData[];
 
-char* __cdecl cut_AllocCutscene(void* source);
+char* cut_AllocCutscene(void* source);
 
 struct pkt99;
-int __cdecl cm_EnqueueClientPacket(struct pkt99* packet);
+int cm_EnqueueClientPacket(struct pkt99* packet);
 
 #endif

@@ -2,12 +2,12 @@ extern int cut_SkipMode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
 
-int __cdecl main_RunFrameLoop(int, int);
-int __cdecl evt_FindScriptById(int);
-void __cdecl evt_RequestScriptExit(int);
+int main_RunFrameLoop(int, int);
+int evt_FindScriptById(int);
+void evt_RequestScriptExit(int);
 
 /* ADDRESS: GOLDDE 0x004bcee0 */
-void __cdecl evt_WaitAndCancelScript(int id)
+void evt_WaitAndCancelScript(int id)
 {
 	int r;
 

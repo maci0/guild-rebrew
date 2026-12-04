@@ -4,7 +4,7 @@ extern short io_ActiveCursorX;
 extern int g_774a58;
 extern int g_774a4c;
 
-int __cdecl d2_ScrollMinimapViewport(char* widget)
+int d2_ScrollMinimapViewport(char* widget)
 {
 	int r;
 	int x;

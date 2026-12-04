@@ -9,11 +9,11 @@ extern char s_67a238[];
 extern char s_67a260[];
 extern double g_662c70;
 
-float __cdecl d3_GetMaxVertexDistance(float* v, int n);
+float d3_GetMaxVertexDistance(float* v, int n);
 
 /* ADDRESS: GOLDTL 0x00434ba0 */
 /* ADDRESS: GOLDDE 0x0042e160 */
-void __cdecl d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
+void d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 {
 	float* points;
 	float* normals;

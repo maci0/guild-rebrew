@@ -35,20 +35,20 @@ extern int d2_ExcludedShapeNames;
 extern int d2_Controls;
 extern int d3_LastReleaseRefCount;
 
-void __cdecl d2_FreeAllSprites(void);
-void __cdecl d2_CloseWindow(int a1);
-void __cdecl d2_FreeAnimTrackList(void* p);
-void __cdecl d2_ReleaseSurface(void* o);
-void __cdecl vfs_ResourceShutdownNoop(void);
-void __cdecl d2_ReleaseRenderToSurface(void);
+void d2_FreeAllSprites(void);
+void d2_CloseWindow(int a1);
+void d2_FreeAnimTrackList(void* p);
+void d2_ReleaseSurface(void* o);
+void vfs_ResourceShutdownNoop(void);
+void d2_ReleaseRenderToSurface(void);
 #if defined(REBREW_GOLD)
 extern void* g_00f8f080;
 extern void* g_77250c;
-void __cdecl d2_ClearOverlaySprites(void);
-void __cdecl d2_DestroyGuiElement(int id);
-void __cdecl d2_DestroySurface(void* o);
-void __cdecl d2_FreeSpriteRemapLut(void);
-void __cdecl d3_ReleaseSceneResource(void* a1);
+void d2_ClearOverlaySprites(void);
+void d2_DestroyGuiElement(int id);
+void d2_DestroySurface(void* o);
+void d2_FreeSpriteRemapLut(void);
+void d3_ReleaseSceneResource(void* a1);
 #endif
 
 /* Shuts the resource system down: drops the animation tracks, every entry of
@@ -56,7 +56,7 @@ void __cdecl d3_ReleaseSceneResource(void* a1);
 /* ADDRESS: GOLDTL 0x00465c60 */
 /* ADDRESS: GOLDDE 0x00459890 */
 /* ADDRESS: GOLD 0x00468a80 */
-void __cdecl vfs_ShutdownResources(void)
+void vfs_ShutdownResources(void)
 {
 #if defined(REBREW_GOLD)
 	int* track;

@@ -12,9 +12,9 @@ extern char g_6a92ec[];
 extern char g_6a92d0[];
 extern char g_6a92b4[];
 
-int __cdecl io_AppendText(char*, ...);
+int io_AppendText(char*, ...);
 
-void __cdecl d2_RenderTutorialDebugInfo(void)
+void d2_RenderTutorialDebugInfo(void)
 {
 	if (d2_TutorialActive == 0) {
 		io_AppendText(g_6a935c);

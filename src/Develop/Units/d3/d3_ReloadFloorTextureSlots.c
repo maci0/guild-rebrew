@@ -8,10 +8,10 @@ typedef struct
 } D3_FLOOR_TEXTURES;
 // SIZE 0x8024
 
-int __cdecl d3_LoadFloorTexture(D3_FLOOR_TEXTURES*, char* name, int slot);
+int d3_LoadFloorTexture(D3_FLOOR_TEXTURES*, char* name, int slot);
 
 /* ADDRESS: GOLDTL 0x0043f9d0 */
-void __cdecl d3_ReloadFloorTextureSlots(D3_FLOOR_TEXTURES* o)
+void d3_ReloadFloorTextureSlots(D3_FLOOR_TEXTURES* o)
 {
 	int i;
 

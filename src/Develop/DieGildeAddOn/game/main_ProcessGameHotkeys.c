@@ -10,7 +10,7 @@ extern char io_LastKeyScancode;
 
 
 /* ADDRESS: GOLDDE 0x00578120 */
-void __cdecl main_ProcessGameHotkeys(void)
+void main_ProcessGameHotkeys(void)
 {
 	char c;
 	int i;

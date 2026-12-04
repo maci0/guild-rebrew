@@ -3,12 +3,12 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned short* cut_CombatDefenderEntity;
 
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-double __cdecl gm_RandomFloat01(void);
+char* gm_LookupEntityRecordIn32SlotTable(int);
+double gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDTL 0x004d3fe0 */
 /* ADDRESS: GOLDDE 0x004c12d0 */
-void __cdecl cut_AssignCombatTeamOrders(char* teamActor)
+void cut_AssignCombatTeamOrders(char* teamActor)
 {
 	char* rec;
 	char* base;

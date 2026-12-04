@@ -17,33 +17,33 @@ typedef struct { unsigned char kind; unsigned char unknown01[0x24c]; } Building4
 extern char str_fmt_s[];
 extern float flt_0_1;
 
-void* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
-int __cdecl sprintf(char* buf, char* fmt, ...);
-int __cdecl cut_RandMod(int a);
-void __cdecl msx_StartMusicIfAllowed(int a);
-int __cdecl gm_LookupEntityRecordById(int id);
-void* __cdecl sb_LoadLocalizedSampleBankIfAllowed(char* name, int a);
-void* __cdecl d3_FindSceneObject(int a, int b, int c, char* name);
-void __cdecl SelectTextureSet(int a, int b, int c, int d);
-void __cdecl d3_TransformPoint(int a, int b, int* c);
-void* __cdecl cut_CreateCharacterAtPosition(char* name, int* b);
-void __cdecl ch_SetToDummy(int a, int b);
-int __cdecl gm_SelectEntityHeadSet(unsigned short a);
-void* __cdecl evt_StartGfxScript(char* name, int a);
-void __cdecl d3snd_QueueSoundIfAllowed(int id, int bank, char* label, int a, int b);
-void __cdecl d2_SetFormVisibility(int dlg, int a);
-void __cdecl d2_CenterForm(int dlg, int a);
-void __cdecl cut_WaitForScript(int a);
-void __cdecl cut_RunTurnRound(int arg, int* ids);
-void __cdecl cut_WaitTicks(int a);
-int __cdecl gm_GetGuildHall(int a);
-int __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
-void __cdecl cm_SendSetGebBesitzer(int a, int b, int c);
-void __cdecl cut_FadeToBlack(void);
-void __cdecl evt_StopScriptIfActive(int a);
-void __cdecl cut_DestroyActiveCharacter(int a);
-void __cdecl cut_CleanupCutscene(void);
-void __cdecl cut_UnloadSampleBank(int a);
+void* gm_StartFilteredEntitySearch(int a, int b, int c);
+int sprintf(char* buf, char* fmt, ...);
+int cut_RandMod(int a);
+void msx_StartMusicIfAllowed(int a);
+int gm_LookupEntityRecordById(int id);
+void* sb_LoadLocalizedSampleBankIfAllowed(char* name, int a);
+void* d3_FindSceneObject(int a, int b, int c, char* name);
+void SelectTextureSet(int a, int b, int c, int d);
+void d3_TransformPoint(int a, int b, int* c);
+void* cut_CreateCharacterAtPosition(char* name, int* b);
+void ch_SetToDummy(int a, int b);
+int gm_SelectEntityHeadSet(unsigned short a);
+void* evt_StartGfxScript(char* name, int a);
+void d3snd_QueueSoundIfAllowed(int id, int bank, char* label, int a, int b);
+void d2_SetFormVisibility(int dlg, int a);
+void d2_CenterForm(int dlg, int a);
+void cut_WaitForScript(int a);
+void cut_RunTurnRound(int arg, int* ids);
+void cut_WaitTicks(int a);
+int gm_GetGuildHall(int a);
+int gm_QueryEntities(int a, int b, int c, int d, int e);
+void cm_SendSetGebBesitzer(int a, int b, int c);
+void cut_FadeToBlack(void);
+void evt_StopScriptIfActive(int a);
+void cut_DestroyActiveCharacter(int a);
+void cut_CleanupCutscene(void);
+void cut_UnloadSampleBank(int a);
 
 #if defined(REBREW_GOLD)
 #define AUCTION_ADDR(tl, gold, de) (gold)
@@ -53,7 +53,7 @@ void __cdecl cut_UnloadSampleBank(int a);
 
 /* ADDRESS: GOLDTL 0x004e33a0 */
 /* ADDRESS: GOLDDE 0x004cfdb0 */
-void __cdecl cut_RunAuction(int* arg)
+void cut_RunAuction(int* arg)
 {
 	char temp[0x200];
 	char line[0x40];

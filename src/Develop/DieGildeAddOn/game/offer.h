@@ -2,7 +2,7 @@
 #define OFFER_H
 
 /* The native cdecl callbacks use zero, one, or both dispatch arguments. */
-typedef int (__cdecl *OfferEffect)();
+typedef int (*OfferEffect)();
 
 typedef struct {
     int id;

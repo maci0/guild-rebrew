@@ -96,8 +96,8 @@ extern int g_6a4300;
 extern int d2_DialogButtonAction;
 extern unsigned char io_LastKeyScancode[];
 
-int __cdecl gm_GetSeason(int*);
-int __cdecl gm_QuerySeason(pos14_7f4c00*);
+int gm_GetSeason(int*);
+int gm_QuerySeason(pos14_7f4c00*);
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
@@ -105,55 +105,55 @@ extern char str_BLACK[6];
 extern int d2_DialogCloseRequested;
 extern int (__stdcall *imp_timeGetTime)(void);
 extern int main_LoopFlags;
-void* __cdecl d2_StartScreenFade(int, int, int, int, int, int, int);
-int __cdecl main_RunFrameLoop(int, int);
-void __cdecl d2_SetBackdropResource(int);
-void __cdecl d2_ClearBackdropResource(void);
-void __cdecl d2_ReleaseOverlaySprite(void*);
-void __cdecl sv_WaitForNetworkSync(int);
-void __cdecl d2_DestroyScrollPerga(void);
-void __cdecl gm_BuildDealSummary(int, void*);
-void* __cdecl cm_RequestSysMessage(int, void*);
-int __cdecl cm_GetCommandStatus(void*);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl tb_SetCallbackPaused(int, int);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, ...);
-void __cdecl cm_SendCopyEntityData(void*);
-void __cdecl cm_SendLogAction(int);
-void __cdecl cm_SendTraceEnd(int);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-int __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_ToggleActionPopupBar(int);
-int __cdecl d2_CreateScrollPerga(void);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_GetFormWindow(int, int);
-void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
-int __cdecl io_AppendText(int, ...);
-void __cdecl cm_RequestKillSpieler(int, int);
-int __cdecl he_SumEventCostsForSubject(int);
-void __cdecl d3_ResetWorldSceneState(void);
-void __cdecl d2_UpdateHudVisibility(int);
-void __cdecl d2_RestoreHudPanels(void);
-int __cdecl gm_AccumulateTyped2(void*);
-void* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void* __cdecl gm_QueryEntities(int, int, int, int);
-int __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_IsLocalSimEntity(void*);
-void __cdecl ch_SetVisible(int, int);
-void* __cdecl fcn_00503e80(void);
-int __cdecl gm_GetBuildingTypeCategory(int);
-int __cdecl ai_IsEntityTurnActive(void*);
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl gm_GetEntityMood(void*);
-int __cdecl gm_CalculateGebaeudeValue(void*, int);
-int __cdecl gm_IsNpcEntityState(void*);
-void* __cdecl evt_FindScriptById(int);
-void __cdecl evt_RequestScriptExit(void*);
-void __cdecl ch_CancelActionQueue(void*);
-char* __cdecl ch_CreateAction(void*, int, ...);
-void __cdecl amt_NotifyLowRankEligibility(void*);
-void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
+void* d2_StartScreenFade(int, int, int, int, int, int, int);
+int main_RunFrameLoop(int, int);
+void d2_SetBackdropResource(int);
+void d2_ClearBackdropResource(void);
+void d2_ReleaseOverlaySprite(void*);
+void sv_WaitForNetworkSync(int);
+void d2_DestroyScrollPerga(void);
+void gm_BuildDealSummary(int, void*);
+void* cm_RequestSysMessage(int, void*);
+int cm_GetCommandStatus(void*);
+void cm_StepCommandQueue(void);
+void tb_SetCallbackPaused(int, int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, ...);
+void cm_SendCopyEntityData(void*);
+void cm_SendLogAction(int);
+void cm_SendTraceEnd(int);
+void cm_RequestMoveCredits(int, int, char, int);
+int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+int d2_SetFormVisibility(int, int);
+void d2_ToggleActionPopupBar(int);
+int d2_CreateScrollPerga(void);
+void d2_SetForm(int, int);
+int d2_GetFormWindow(int, int);
+void d2_AddWindowScrollButtons(int, int, int, int, int);
+int io_AppendText(int, ...);
+void cm_RequestKillSpieler(int, int);
+int he_SumEventCostsForSubject(int);
+void d3_ResetWorldSceneState(void);
+void d2_UpdateHudVisibility(int);
+void d2_RestoreHudPanels(void);
+int gm_AccumulateTyped2(void*);
+void* gm_StartFilteredEntitySearch(int, int, int);
+void* gm_QueryEntities(int, int, int, int);
+int gm_NextEntityQueryMatch(void);
+int gm_IsLocalSimEntity(void*);
+void ch_SetVisible(int, int);
+void* fcn_00503e80(void);
+int gm_GetBuildingTypeCategory(int);
+int ai_IsEntityTurnActive(void*);
+unsigned short gm_RandomMod(int);
+int gm_GetEntityMood(void*);
+int gm_CalculateGebaeudeValue(void*, int);
+int gm_IsNpcEntityState(void*);
+void* evt_FindScriptById(int);
+void evt_RequestScriptExit(void*);
+void ch_CancelActionQueue(void*);
+char* ch_CreateAction(void*, int, ...);
+void amt_NotifyLowRankEligibility(void*);
+void msx_FadeMasterVolumeIfTrackActive(float, int);
 
 #define SLOTPTR(k) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(k)])
 #define SLOT4(k) (*(int *) (SLOTPTR(k) + 4))
@@ -162,18 +162,18 @@ void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
 #define OBJBYTE (*(unsigned char *) obj)
 
 #if defined(REBREW_GOLD)
-#define gm_QuerySeason ((int (__cdecl*)(pos14_7f4c00*))0x5254c0)
-#define d2_StartScreenFade ((void* (__cdecl*)(int,int,int,int,int,int,int))0x4767c0)
-#define d2_SetBackdropResource ((void (__cdecl*)(int))0x46cfc0)
-#define d2_ClearBackdropResource ((void (__cdecl*)(void))0x541cb0)
-#define d2_ReleaseOverlaySprite ((void (__cdecl*)(void*))0x476850)
-#define d2_ToggleActionPopupBar ((void (__cdecl*)(int))0x53dc50)
-#define d2_GetFormWindow ((int (__cdecl*)(int,int))0x475fe0)
-#define d2_UpdateHudVisibility ((void (__cdecl*)(int))0x522140)
-#define d2_RestoreHudPanels ((void (__cdecl*)(void))0x524050)
-#define ai_IsEntityTurnActive ((int (__cdecl*)(void*))0x47dd80)
-#define gm_IsNpcEntityState ((int (__cdecl*)(void*))0x47e8a0)
-#define fcn_00503e80 ((void* (__cdecl*)(void))0x501030)
+#define gm_QuerySeason ((int (*)(pos14_7f4c00*))0x5254c0)
+#define d2_StartScreenFade ((void* (*)(int,int,int,int,int,int,int))0x4767c0)
+#define d2_SetBackdropResource ((void (*)(int))0x46cfc0)
+#define d2_ClearBackdropResource ((void (*)(void))0x541cb0)
+#define d2_ReleaseOverlaySprite ((void (*)(void*))0x476850)
+#define d2_ToggleActionPopupBar ((void (*)(int))0x53dc50)
+#define d2_GetFormWindow ((int (*)(int,int))0x475fe0)
+#define d2_UpdateHudVisibility ((void (*)(int))0x522140)
+#define d2_RestoreHudPanels ((void (*)(void))0x524050)
+#define ai_IsEntityTurnActive ((int (*)(void*))0x47dd80)
+#define gm_IsNpcEntityState ((int (*)(void*))0x47e8a0)
+#define fcn_00503e80 ((void* (*)(void))0x501030)
 #define gm_LocalPlayerSlot (*(int*)0x6f25b8)
 #define gm_ClientModeFlags (*(unsigned char*)0x6f23f8)
 #define g_774950 (*(int*)0x6f2598)
@@ -242,7 +242,7 @@ void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
 /* ADDRESS: GOLD 0x00538740 */
 /* ADDRESS: GOLDTL 0x00540020 */
 /* ADDRESS: GOLDDE 0x00526b30 */
-void __cdecl gm_BeginPlayerTurn(void)
+void gm_BeginPlayerTurn(void)
 {
 	int i;
 	int agebits;

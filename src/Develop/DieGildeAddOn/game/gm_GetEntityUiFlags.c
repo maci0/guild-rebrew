@@ -5,13 +5,13 @@ extern char* lpObjektePROT;
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int __cdecl gm_MapBuildingCatToGuildSlot(unsigned char typ);
-int __cdecl gm_GetBuildingUiFlags(void* geb, void* a1, void* a2);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int, int, int);
+int gm_MapBuildingCatToGuildSlot(unsigned char typ);
+int gm_GetBuildingUiFlags(void* geb, void* a1, void* a2);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* ADDRESS: GOLDTL 0x00506380 */
 /* ADDRESS: GOLDDE 0x004f1700 */
-int __cdecl gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor)
+int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor)
 {
 	unsigned char* rec;
 	ENTITY_SLOT* geb;

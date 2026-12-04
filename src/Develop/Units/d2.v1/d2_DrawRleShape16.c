@@ -10,7 +10,7 @@ typedef struct D2_GFX_SURFACE16 {
 } D2_GFX_SURFACE16;
 // SIZE 0x20
 
-void __cdecl d2_DrawRleShape16(int x, int y, D2_GFX_SURFACE16* surf, unsigned char* spr)
+void d2_DrawRleShape16(int x, int y, D2_GFX_SURFACE16* surf, unsigned char* spr)
 {
 	unsigned short* dst;
 	unsigned short* d;

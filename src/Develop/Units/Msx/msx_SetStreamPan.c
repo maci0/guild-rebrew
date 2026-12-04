@@ -2,7 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 typedef int (__stdcall* f)(int, int);
 
-int __cdecl msx_SetStreamPan(int streamHandle, int pan)
+int msx_SetStreamPan(int streamHandle, int pan)
 {
 	int r = 0;
 

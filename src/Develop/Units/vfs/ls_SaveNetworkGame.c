@@ -31,18 +31,18 @@ extern VFS_DIR* vfs_RootDir;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_empty[];
 
-void __cdecl cm_SaveGameAndWait(int, char*);
-void __cdecl ls_LoadSavePreview(char*);
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-int __cdecl ls_WriteSaveHeader(void* stream, int flags);
+void cm_SaveGameAndWait(int, char*);
+void ls_LoadSavePreview(char*);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+int ls_WriteSaveHeader(void* stream, int flags);
 #include "Develop/Units/vfs/vfs.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
-int __cdecl cm_RequestSysMessage(int, void*);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl d2_ShowStatusBanner(char*);
+int cm_RequestSysMessage(int, void*);
+void cm_StepCommandQueue(void);
+void d2_ShowStatusBanner(char*);
 
 /* ADDRESS: GOLDDE 0x005c55c0 */
-void __cdecl ls_SaveNetworkGame(char* name, char* title)
+void ls_SaveNetworkGame(char* name, char* title)
 {
 	unsigned int crc;
 	Hello m;

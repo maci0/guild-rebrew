@@ -2,7 +2,7 @@
 /* ADDRESS: GOLD 0x00504c00 */
 /* ADDRESS: GOLDTL 0x00507c30 */
 /* ADDRESS: GOLDDE 0x004f2dd0 */
-int __cdecl gm_MapEntityToCategorySlot(unsigned int k)
+int gm_MapEntityToCategorySlot(unsigned int k)
 {
 	switch (k) {
 	case 0:

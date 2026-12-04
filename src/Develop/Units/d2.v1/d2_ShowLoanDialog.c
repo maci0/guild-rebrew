@@ -16,20 +16,20 @@ struct loan_offer {
 	char* line;
 };
 
-int __cdecl d2_CreateRadioGroup(int, ...);
-int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
-void __cdecl d2_CloseWindow(int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
-int __cdecl main_RunFrameLoop(void*, int);
+int d2_CreateRadioGroup(int, ...);
+int d2_CreateChildWindow(int, int, int, int, int, int);
+void d2_CloseWindow(int);
+int d2_AddElementToWindow(int, int, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetFormVisibility(int, int);
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
+void d2_SetElementEnabled(int, int);
+void d2_SetForm(int, int);
+void d2_SetOverlayAnimation(int, int);
+int io_AppendText(char*, ...);
+void d2_CreateButtonRow(int, int, int*, int, ...);
+int main_RunFrameLoop(void*, int);
 
 /* Inferred name and source home; the native registry selects this callback. */
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5891a0: addresses read from its body */
@@ -49,7 +49,7 @@ int __cdecl main_RunFrameLoop(void*, int);
 #endif
 /* ADDRESS: GOLDTL 0x005a4490 */
 /* ADDRESS: GOLDDE 0x005891a0 */
-void __cdecl d2_ShowLoanDialog(char* p)
+void d2_ShowLoanDialog(char* p)
 {
 	struct loan_offer rows[9];
 	char* lines[9];

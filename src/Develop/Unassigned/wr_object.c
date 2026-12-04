@@ -75,15 +75,15 @@ struct Node {
 	int i220;
 };
 
-void __cdecl fcn_004011f0(int, unsigned char);
-void __cdecl vfs_WriteCString(int, char*);
-void __cdecl vfs_WriteVec3(int, float*);
-void __cdecl vfs_WriteDword(int, int);
-void __cdecl ReportClientMessage(const char*);
-void __cdecl d3_WriteEventTable(int, void*);
+void fcn_004011f0(int, unsigned char);
+void vfs_WriteCString(int, char*);
+void vfs_WriteVec3(int, float*);
+void vfs_WriteDword(int, int);
+void ReportClientMessage(const char*);
+void d3_WriteEventTable(int, void*);
 
 /* ADDRESS: GOLD 0x0044a2c0 */
-void __cdecl wr_object(int stream, Node* n)
+void wr_object(int stream, Node* n)
 {
 	char buf[0x100];
 	char* p;

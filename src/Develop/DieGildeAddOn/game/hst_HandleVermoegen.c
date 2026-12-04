@@ -1,16 +1,16 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl atoi(char*);
-int __cdecl gm_AccumulateTyped2(char*);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int atoi(char*);
+int gm_AccumulateTyped2(char*);
+void cm_RequestTransferCurrencyNoKill(int, int, int, int);
 
 
 /* ADDRESS: GOLD 0x004b0360 */
 /* ADDRESS: GOLDTL 0x004b04a0 */
 /* ADDRESS: GOLDDE 0x0049e7c0 */
-int __cdecl hst_HandleVermoegen(int* entries, int index, char* text)
+int hst_HandleVermoegen(int* entries, int index, char* text)
 {
 	int sign[2] = { -1, 1 };
 	char names[2][6] = { "MINUS", "PLUS" };

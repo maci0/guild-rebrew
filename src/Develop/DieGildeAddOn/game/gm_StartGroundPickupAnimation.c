@@ -9,15 +9,15 @@ typedef struct {
 
 extern blk24 ch_PickupAnimName;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
+ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-char* __cdecl d3_FindSceneObject(int, int, int, int*);
-void __cdecl d3_ApplyWorldTransformToObject(int, char*, char*);
-void __cdecl d3_SetObjectVisible(int, int);
-char* __cdecl ch_CreateAction(int, int, int);
+char* d3_FindSceneObject(int, int, int, int*);
+void d3_ApplyWorldTransformToObject(int, char*, char*);
+void d3_SetObjectVisible(int, int);
+char* ch_CreateAction(int, int, int);
 
 /* ADDRESS: GOLDDE 0x004c53f0 */
-void __cdecl gm_StartGroundPickupAnimation(int* a)
+void gm_StartGroundPickupAnimation(int* a)
 {
 	ENTITY_SLOT* e;
 	char* q;

@@ -7,7 +7,7 @@ extern char* sb_Voices;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x004258d0 */
-int __cdecl msx_CountActiveVoices(void)
+int msx_CountActiveVoices(void)
 {
 	int count;
 	int i;

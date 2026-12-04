@@ -29,7 +29,7 @@ typedef struct Tag {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #if defined(REBREW_GOLD)
-int __cdecl gfx_CreateSurface(int* descriptor, int flags);
+int gfx_CreateSurface(int* descriptor, int flags);
 
 #define OVERLAY_BANK (*(void**) 0x6ed9cc)
 #define OVERLAY_CURSOR_STATE d2_CursorStateId
@@ -43,7 +43,7 @@ extern short d2_CursorStateId;
 extern void* g_100f8a0;
 extern TexSlot g_100f860[3];
 extern TexSlot g_100f840;
-void* __cdecl d2_CreateSurface(TexDesc* d, int fmt);
+void* d2_CreateSurface(TexDesc* d, int fmt);
 
 #define OVERLAY_BANK (*(void**) &g_7725c0)
 #define OVERLAY_CURSOR_STATE d2_CursorStateId
@@ -55,7 +55,7 @@ void* __cdecl d2_CreateSurface(TexDesc* d, int fmt);
 
 /* ADDRESS: GOLDTL 0x00473df0 */
 /* ADDRESS: GOLDDE 0x00466af0 */
-void __cdecl d2_InitOverlayState(void)
+void d2_InitOverlayState(void)
 {
 	TexDesc d;
 	int i;

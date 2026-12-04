@@ -3,12 +3,12 @@
 
 extern char g_662d1c[];
 
-char* __cdecl strtok(char*, char*);
-char* __cdecl strrchr(char*, int);
-void __cdecl d3_ValidateTextureDimensions(char*, int);
+char* strtok(char*, char*);
+char* strrchr(char*, int);
+void d3_ValidateTextureDimensions(char*, int);
 
 /* ADDRESS: GOLDDE 0x00442d20 */
-void __cdecl d3_ParseMatBaseMap(int unused, int* o)
+void d3_ParseMatBaseMap(int unused, int* o)
 {
 	char* s;
 	char* p;

@@ -10,13 +10,13 @@ struct s_7e6060 {
 
 extern struct s_7e6060 g_7e6060[64];
 
-void __cdecl d2_SelectFont(int);
-char __cdecl d3_GetObjectScreenRect(void*, int*);
-void __cdecl d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
+void d2_SelectFont(int);
+char d3_GetObjectScreenRect(void*, int*);
+void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 
 /* ADDRESS: GOLDTL 0x00532650 */
 /* ADDRESS: GOLDDE 0x0051afd0 */
-void __cdecl d2_RenderHoverTooltips(void)
+void d2_RenderHoverTooltips(void)
 {
 	char** q;
 	char** s;

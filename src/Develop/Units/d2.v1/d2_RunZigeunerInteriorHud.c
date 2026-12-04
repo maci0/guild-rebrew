@@ -7,17 +7,17 @@ extern int g_14b5b94;
 extern int g_14ad0f8;
 extern int g_14b5ab4;
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_OpenTransportPanel(int);
-void __cdecl d2_RunProduktionDialog(int);
-void __cdecl d2_ShowLagerOptions(int, int);
-void __cdecl d2_OpenMeisterbriefDialog(int);
-void __cdecl d2_OpenBlutracheDialog(int);
-void __cdecl d2_ShowPersonalbuch(int, char*);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_OpenTransportPanel(int);
+void d2_RunProduktionDialog(int);
+void d2_ShowLagerOptions(int, int);
+void d2_OpenMeisterbriefDialog(int);
+void d2_OpenBlutracheDialog(int);
+void d2_ShowPersonalbuch(int, char*);
 
 /* ADDRESS: GOLDDE 0x005c7cb0 */
-void __cdecl d2_RunZigeunerInteriorHud(int a)
+void d2_RunZigeunerInteriorHud(int a)
 {
 	int zig;
 	int trans;

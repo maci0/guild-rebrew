@@ -1,4 +1,4 @@
-unsigned short __cdecl gm_RandomMod(int);
+unsigned short gm_RandomMod(int);
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -6,10 +6,10 @@ extern pos14_7f4c00 gm_GameTime;
 
 
 
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00562550 */
-void __cdecl he_InitEvent09e(char* o)
+void he_InitEvent09e(char* o)
 {
 	*(int*) (o + 0x70) = 0;
 	*(pos14_7f4c00*) (o + 0x44) = gm_GameTime;

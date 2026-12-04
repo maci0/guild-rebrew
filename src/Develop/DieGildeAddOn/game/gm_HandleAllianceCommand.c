@@ -1,17 +1,17 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-char *__cdecl gm_LookupEntityRecordById(int); void __cdecl io_FormatTextBuffer(char *, int, ...);
+char *gm_LookupEntityRecordById(int); void io_FormatTextBuffer(char *, int, ...);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-void __cdecl he_MessageBoxQuickjump(int, int, char *, int, int, int, int, int, char *);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
+void he_MessageBoxQuickjump(int, int, char *, int, int, int, int, int, char *);
+float gm_GetSeasonPrice(int, unsigned char);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void cm_RequestCopyEntityData(int, int, int, int);
 #include "Develop/DieGildeAddOn/game/client_data.h"
 extern char str_empty[];
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x00549c50 */
 /* ADDRESS: GOLDDE 0x00530130 */
-void __cdecl gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
+void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int extra)
 {
 	char text1[0x400];
 	char *found[4];

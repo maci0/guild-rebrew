@@ -5,7 +5,7 @@ extern char* d3_TextureBank;
 
 /* ADDRESS: GOLDTL 0x0045bfb0 */
 /* ADDRESS: GOLDDE 0x00451070 */
-void __cdecl d3_ReleaseTexture(int obj)
+void d3_ReleaseTexture(int obj)
 {
 	char* o;
 	char* p;

@@ -56,20 +56,20 @@ extern short io_ActiveCursorX;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_dummy_s[9];
 
-void* __cdecl evt_FindScriptById(int);
-int __cdecl evt_RequestScriptExit(char*);
-int __cdecl d3_FindSceneObject(char*, int, char*, char*);
-char __cdecl d3sm_RaycastScreenPoint(int, int, int, int*, int*);
-void __cdecl d2_AddDisplayCounter(int, int);
-void __cdecl ResetDisplayCounters(void);
-int __cdecl gm_GetEntityUiFlags(int, unsigned char*, unsigned short*, int);
-void __cdecl he_AssignActionSlot(int, int, int, int);
-int __cdecl init_EnsureObjektSceneContext(char*);
-int __cdecl init_AllocateGebaeudeSceneSlot(unsigned char*);
+void* evt_FindScriptById(int);
+int evt_RequestScriptExit(char*);
+int d3_FindSceneObject(char*, int, char*, char*);
+char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
+void d2_AddDisplayCounter(int, int);
+void ResetDisplayCounters(void);
+int gm_GetEntityUiFlags(int, unsigned char*, unsigned short*, int);
+void he_AssignActionSlot(int, int, int, int);
+int init_EnsureObjektSceneContext(char*);
+int init_AllocateGebaeudeSceneSlot(unsigned char*);
 
 /* ADDRESS: GOLDTL 0x00531620 */
 /* ADDRESS: GOLDDE 0x00519fa0 */
-void __cdecl sv_UpdateObjectSelection(void)
+void sv_UpdateObjectSelection(void)
 {
 	SELECTION_SCENE_MAP* map;
 	SELECTION_ENTITY_SLOT* s;

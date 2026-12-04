@@ -2,7 +2,7 @@
 
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 #pragma pack(push, 1)
 
@@ -17,7 +17,7 @@ typedef struct
 #pragma pack(pop)
 
 /* ADDRESS: GOLDDE 0x004b4360 */
-void __cdecl cm_SendSwapOfficeOccupants(Small10* body)
+void cm_SendSwapOfficeOccupants(Small10* body)
 {
 	char buf[0x9c];
 

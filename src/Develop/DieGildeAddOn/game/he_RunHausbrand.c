@@ -36,36 +36,36 @@ extern char g_6a6b28[];
 extern char g_6a6b38[];
 extern char g_6a6b48[];
 
-int __cdecl cm_GetCommandStatus(int);
-BUILDING_RECORD*__cdecl gm_StartFilteredEntitySearch(int, ...);
-int __cdecl gm_CalcWorkMinutesBetween(int *, int *);
-void __cdecl gm_AdjustGebaeudeCondition(char *, int);
-int __cdecl d3snd_QueueSound(int, int, char *, int, int);
-void __cdecl gm_AddTime(char *, int, int, int);
-char *__cdecl gm_LookupEntityRecordById(int);
-char *__cdecl d3_FindSceneObject(char *, int, int, char *);
-void __cdecl d3_TransformPoint(char *, char *, float *);
-int __cdecl ch_StartMovement(int, int, int, char *, int, char *);
-int __cdecl cm_SendSetHE(int, char *);
-void __cdecl cm_SendCancelCharacterActions(int);
-int __cdecl sprintf(char *, char *, ...);
-int __cdecl evt_FindScriptByName(char *);
-int __cdecl evt_RequestScriptExit(char *);
-void __cdecl d3snd_StopSourceVoiceSafe(int);
-void __cdecl he_FreeAction(char *);
-void __cdecl d3_SelectSceneContext(int, int);
-char *__cdecl sb_PrepareVoice(int, char *);
-int __cdecl d3snd_AttachSoundSource(int, int, int, float);
-void __cdecl d3snd_PlaySource(int, int, int, int);
-void __cdecl d3snd_PlayObjectSound(int, int, int, float);
-void __cdecl io_FormatTextBuffer(char *, int, ...);
-int __cdecl he_MessageBoxQuickjump(int, int, char *, unsigned char, int, int, int, char *, char *);
-int __cdecl gm_RandomMod(unsigned short);
-char *__cdecl evt_LoadGfxScript(char *);
-int __cdecl evt_CallScriptFunction(int, int, int, int, int);
-char *__cdecl gm_FindNearestBuildingByKind(char *, int);
-void __cdecl cm_RequestChangePlayerHe(int, int, int);
-void __cdecl cm_RequestPlayAnimation(int, char *, int);
+int cm_GetCommandStatus(int);
+BUILDING_RECORD*gm_StartFilteredEntitySearch(int, ...);
+int gm_CalcWorkMinutesBetween(int *, int *);
+void gm_AdjustGebaeudeCondition(char *, int);
+int d3snd_QueueSound(int, int, char *, int, int);
+void gm_AddTime(char *, int, int, int);
+char *gm_LookupEntityRecordById(int);
+char *d3_FindSceneObject(char *, int, int, char *);
+void d3_TransformPoint(char *, char *, float *);
+int ch_StartMovement(int, int, int, char *, int, char *);
+int cm_SendSetHE(int, char *);
+void cm_SendCancelCharacterActions(int);
+int sprintf(char *, char *, ...);
+int evt_FindScriptByName(char *);
+int evt_RequestScriptExit(char *);
+void d3snd_StopSourceVoiceSafe(int);
+void he_FreeAction(char *);
+void d3_SelectSceneContext(int, int);
+char *sb_PrepareVoice(int, char *);
+int d3snd_AttachSoundSource(int, int, int, float);
+void d3snd_PlaySource(int, int, int, int);
+void d3snd_PlayObjectSound(int, int, int, float);
+void io_FormatTextBuffer(char *, int, ...);
+int he_MessageBoxQuickjump(int, int, char *, unsigned char, int, int, int, char *, char *);
+int gm_RandomMod(unsigned short);
+char *evt_LoadGfxScript(char *);
+int evt_CallScriptFunction(int, int, int, int, int);
+char *gm_FindNearestBuildingByKind(char *, int);
+void cm_RequestChangePlayerHe(int, int, int);
+void cm_RequestPlayAnimation(int, char *, int);
 
 /* Gold native pushes name these existing string views and lookup callee. */
 #if defined(REBREW_GOLD)
@@ -78,13 +78,13 @@ void __cdecl cm_RequestPlayAnimation(int, char *, int);
 #define g_6a6b28 ((char*) 0x627ad8)
 #define g_6a6b38 ((char*) 0x627ae8)
 #define g_6a6b48 ((char*) 0x627af8)
-char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
+char* d3_FindSceneObjectGold(char*, int, char*, char*);
 #define d3_FindSceneObject d3_FindSceneObjectGold
 #endif
 
 /* ADDRESS: GOLDTL 0x0056cfc0 */
 /* ADDRESS: GOLDDE 0x00552fc0 */
-void __cdecl he_RunHausbrand(char *action)
+void he_RunHausbrand(char *action)
 {
 	BUILDING_RECORD* e;
 	char *r;

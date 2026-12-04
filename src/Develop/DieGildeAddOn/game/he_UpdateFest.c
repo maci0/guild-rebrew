@@ -80,17 +80,17 @@ extern pos14_7f4c00 gm_GameTime;
 extern char str_empty[];
 
 
-Group* __cdecl gm_QueryEntities(int, int, int, int);
-void __cdecl cm_SendSetHE(int, Order*);
-Entity* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_ResolveDinnerParty(Party*, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-void __cdecl he_FreeAction(Order*);
+Group* gm_QueryEntities(int, int, int, int);
+void cm_SendSetHE(int, Order*);
+Entity* gm_LookupEntityRecordById(int);
+int gm_ResolveDinnerParty(Party*, int);
+void io_FormatTextBuffer(char*, int, ...);
+unsigned short gm_RandomMod(int);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+void he_FreeAction(Order*);
 
 /* ADDRESS: GOLDDE 0x00531de0 */
-void __cdecl he_UpdateFest(Order* o)
+void he_UpdateFest(Order* o)
 {
 	char msg[0x800];
 	char line[0x100];

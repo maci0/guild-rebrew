@@ -28,13 +28,13 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl ch_SetVisible(char*, int);
-void __cdecl d3_ChangeObjectTransparency(char*, int, Col);
+void ch_SetVisible(char*, int);
+void d3_ChangeObjectTransparency(char*, int, Col);
 
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
 /* ADDRESS: GOLDDE 0x0040a930 */
-void __cdecl ch_UpdateFade(Fade* f)
+void ch_UpdateFade(Fade* f)
 {
 	char* e;
 	Col col;

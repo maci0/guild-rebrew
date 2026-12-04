@@ -2,7 +2,7 @@
 
 /* ADDRESS: GOLDTL 0x00405180 */
 /* ADDRESS: GOLDDE 0x00404590 */
-void __cdecl ch_ValidateActionLinks(void* a1, void* a2)
+void ch_ValidateActionLinks(void* a1, void* a2)
 {
 	void* p;
 	void* q;

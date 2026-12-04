@@ -20,14 +20,14 @@ extern char* g_14a9ab4;
 extern char* g_14a9ac0;
 extern char str_empty[];
 
-char* __cdecl gm_LookupEntityRecordById(int);
-char* __cdecl gm_FindRecordById(int);
-int __cdecl gm_CalcEntityInventoryStats(char* e, Stats* s);
-int __cdecl gm_SearchTable67(int);
-int __cdecl gm_StartFilteredEntitySearch(int, ...);
-int __cdecl cut_GetBuildingCombatType(int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_SendCmdMessage(char*, char*, char*, char*);
+char* gm_LookupEntityRecordById(int);
+char* gm_FindRecordById(int);
+int gm_CalcEntityInventoryStats(char* e, Stats* s);
+int gm_SearchTable67(int);
+int gm_StartFilteredEntitySearch(int, ...);
+int cut_GetBuildingCombatType(int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_SendCmdMessage(char*, char*, char*, char*);
 
 // Sends the two parties of a transfer (+0x34, +0x38) their message pair,
 // chosen by the flag byte at +0x7c (1, 2 or 4). With flag 1 set, every
@@ -35,7 +35,7 @@ void __cdecl he_SendCmdMessage(char*, char*, char*, char*);
 
 /* ADDRESS: GOLDTL 0x004d74b0 */
 /* ADDRESS: GOLDDE 0x004c4400 */
-int __cdecl cut_NotifyCombatCutscene(char* event)
+int cut_NotifyCombatCutscene(char* event)
 {
 	int i;
 	int combatType;

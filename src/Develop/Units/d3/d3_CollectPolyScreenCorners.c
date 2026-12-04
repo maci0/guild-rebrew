@@ -50,7 +50,7 @@ typedef struct {
 	char pad85[3];
 } CornerBoundsOut;
 
-char __cdecl d3_CollectPolyScreenCorners(char* node, CornerBoundsOut* out)
+char d3_CollectPolyScreenCorners(char* node, CornerBoundsOut* out)
 {
 	char* obj;
 	char* mesh;
@@ -135,12 +135,12 @@ char __cdecl d3_CollectPolyScreenCorners(char* node, CornerBoundsOut* out)
 }
 
 #include <math.h>
-char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int,
-    char (__cdecl*)(char*, void*), void*);
+char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int,
+    char (*)(char*, void*), void*);
 
 /* Inferred: recover a texture's coordinates at a screen point from its four corners. */
 /* ADDRESS: GOLD 0x00448e60 */
-char __cdecl d3_PickTextureCoordinates(float screenX, float screenY, char* node,
+char d3_PickTextureCoordinates(float screenX, float screenY, char* node,
     int texture, float* outU, float* outV)
 {
     CornerBoundsOut corners;
@@ -162,7 +162,7 @@ char __cdecl d3_PickTextureCoordinates(float screenX, float screenY, char* node,
     corners.br_y = 0;
     corners.found = 0;
     d3_VisitSceneObjectsUntilStopped(*(char**)0x5fb5b0, node, 0x40,
-        (char (__cdecl*)(char*, void*))d3_CollectPolyScreenCorners, &corners);
+        (char (*)(char*, void*))d3_CollectPolyScreenCorners, &corners);
     if (!corners.found) return 0;
     point[0] = (float*)corners.v04;
     point[1] = (float*)corners.v14;

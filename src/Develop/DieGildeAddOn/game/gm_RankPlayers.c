@@ -12,10 +12,10 @@ struct PLAYER_RANK_ROW {
 	int points;
 };
 
-int __cdecl amt_GetRoleTemplate(int, int*);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-int __cdecl sprintf(char*, const char*, ...);
+int amt_GetRoleTemplate(int, int*);
+int gm_CalcPersonWealth(unsigned short);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+int sprintf(char*, const char*, ...);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4f4350: addresses read from its body (D18) */
 #define ADDR_7F4CA2 0x79cd42
@@ -34,7 +34,7 @@ int __cdecl sprintf(char*, const char*, ...);
 #endif
 /* ADDRESS: GOLDTL 0x005091d0 */
 /* ADDRESS: GOLDDE 0x004f4350 */
-void __cdecl gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)
+void gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)
 {
 	int tmp[6];
 	char buf[0x100];

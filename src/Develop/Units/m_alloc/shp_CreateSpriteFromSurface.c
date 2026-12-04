@@ -16,14 +16,14 @@ typedef struct {
 	char mode;
 } Img;
 
-Img* __cdecl shp_GrabBit24(int, int, int, int, int, int, int);
-Img* __cdecl d2_GrabBit8(int, int, int, int, int, int, int);
-Img* __cdecl shp_GrabBit24NoRS(int, int, int, int, int, int, int);
-Img* __cdecl shp_GrabBit16(int, int, int, int, int, int, int);
+Img* shp_GrabBit24(int, int, int, int, int, int, int);
+Img* d2_GrabBit8(int, int, int, int, int, int, int);
+Img* shp_GrabBit24NoRS(int, int, int, int, int, int, int);
+Img* shp_GrabBit16(int, int, int, int, int, int, int);
 
 
 /* ADDRESS: GOLDTL 0x004788b0 */
-Img* __cdecl shp_CreateSpriteFromSurface(int a1, int a2, int a3, int a4, Surf* surface, int mode, char alpha)
+Img* shp_CreateSpriteFromSurface(int a1, int a2, int a3, int a4, Surf* surface, int mode, char alpha)
 {
 	Img* imageResult;
 	int kind;

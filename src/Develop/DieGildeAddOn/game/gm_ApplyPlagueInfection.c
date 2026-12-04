@@ -9,14 +9,14 @@ typedef struct
 
 extern float flt_0_0;
 
-int __cdecl gm_GetKindRecord(int k, S0c* s);
-unsigned short __cdecl gm_RandomMod(unsigned short n);
+int gm_GetKindRecord(int k, S0c* s);
+unsigned short gm_RandomMod(unsigned short n);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-void __cdecl cm_AppendPacketFieldDelta(int a, int b, int c, int* v);
-void __cdecl cm_RequestChangeAttribute(void);
+void cm_AppendPacketFieldDelta(int a, int b, int c, int* v);
+void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDDE 0x004f3610 */
-float __cdecl gm_ApplyPlagueInfection(char* p)
+float gm_ApplyPlagueInfection(char* p)
 {
 	S0c s;
 	int r;

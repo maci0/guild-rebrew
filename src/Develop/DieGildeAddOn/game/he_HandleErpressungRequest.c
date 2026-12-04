@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl io_FormatTextBuffer(void*, int, int);
+void io_FormatTextBuffer(void*, int, int);
 
 /* ADDRESS: GOLDDE 0x004e3360 */
-int __cdecl he_HandleErpressungRequest(void* entity, void* request)
+int he_HandleErpressungRequest(void* entity, void* request)
 {
 	int mode;
 

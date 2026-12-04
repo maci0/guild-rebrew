@@ -4,14 +4,14 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char g_14a5320[];
 
-int __cdecl d2_LoadForm(int a, int b, char* name);
-void __cdecl d2_CenterDialogWindows(int k);
-int __cdecl d2_SetForm(int k, int i);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(void* p, int a);
-int __cdecl gm_CountChildren(char* e, int* out_count);
-int __cdecl d2_ShowModalMessageBox(char* text, int flags);
-int __cdecl d2_DestroyForm(int k);
+int d2_LoadForm(int a, int b, char* name);
+void d2_CenterDialogWindows(int k);
+int d2_SetForm(int k, int i);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(void* p, int a);
+int gm_CountChildren(char* e, int* out_count);
+int d2_ShowModalMessageBox(char* text, int flags);
+int d2_DestroyForm(int k);
 
 #if defined(REBREW_GOLD)
 #define WEINKELLER_OK_ACTION 0
@@ -21,7 +21,7 @@ int __cdecl d2_DestroyForm(int k);
 
 /* ADDRESS: GOLDTL 0x005a06a0 */
 /* ADDRESS: GOLDDE 0x00585520 */
-void __cdecl d2_ShowWeinkellerDialog(void)
+void d2_ShowWeinkellerDialog(void)
 {
 	char* slot;
 	int h;

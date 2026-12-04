@@ -6,7 +6,7 @@ extern int g_00760440; /* 0x00760440 */
 extern float flt_0_0;
 extern double g_6629c8;
 
-void __cdecl d3_ResetSelectionBox(void)
+void d3_ResetSelectionBox(void)
 {
     g_00760440 = 0;
 }
@@ -28,11 +28,11 @@ typedef struct D3_VERTEX80 {
     char pad[0x44];
 } D3_VERTEX80;
 
-int __cdecl gm_GetEntityUiFlags(int, int, int, char*);
+int gm_GetEntityUiFlags(int, int, int, char*);
 
 /* Inferred: update character highlight flags inside the active drag rectangle. */
 /* ADDRESS: GOLD 0x0052ef10 */
-void __cdecl d3_UpdateSelectionBoxHighlights(void)
+void d3_UpdateSelectionBoxHighlights(void)
 {
     int x, y, left, top, right, bottom, k, i;
     int minX, maxX, minY, maxY;
@@ -81,11 +81,11 @@ void __cdecl d3_UpdateSelectionBoxHighlights(void)
     }
 }
 
-int __cdecl gm_GetEntityControlMask(int, char*);
+int gm_GetEntityControlMask(int, char*);
 
 /* Inferred: update character highlight flags inside the active drag rectangle. */
 /* ADDRESS: GOLD 0x0052f100 */
-void __cdecl d3_UpdateControllableBoxHighlights(void)
+void d3_UpdateControllableBoxHighlights(void)
 {
     int x, y, left, top, right, bottom, k, i;
     int minX, maxX, minY, maxY;
@@ -137,7 +137,7 @@ void __cdecl d3_UpdateControllableBoxHighlights(void)
 
 /* Inferred: draw the four edges of the active Gold drag-selection rectangle. */
 /* ADDRESS: GOLD 0x0052f2f0 */
-void __cdecl d3_DrawDragSelectionBox(void)
+void d3_DrawDragSelectionBox(void)
 {
     if (d3_SelectionBoxActive) {
         dd_DrawLine(d3_SelectionBoxStartX, d3_SelectionBoxStartY,

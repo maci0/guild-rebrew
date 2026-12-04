@@ -8,7 +8,7 @@ extern int g_7766ac;
 
 
 /* ADDRESS: GOLDDE 0x005c3a70 */
-void __cdecl gm_ApplyGameSettings(void)
+void gm_ApplyGameSettings(void)
 {
 	g_6b5c94 = 0;
 	if (gm_ClientModeFlags & 4) {

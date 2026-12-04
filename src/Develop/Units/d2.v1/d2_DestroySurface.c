@@ -1,9 +1,9 @@
 #include "Develop/Unassigned/unassigned.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-void __cdecl d3_UnlockSurfaceHandle(void* s);
+void d3_UnlockSurfaceHandle(void* s);
 
 /* ADDRESS: GOLD 0x00478fb0 */
-int __cdecl d2_DestroySurface(char* surface)
+int d2_DestroySurface(char* surface)
 {
 	if (surface == 0) {
 		return 0;

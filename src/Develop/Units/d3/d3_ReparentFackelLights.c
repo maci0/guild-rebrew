@@ -18,13 +18,13 @@ struct FACKEL_OBJ_LIST {
 	int n;
 };
 
-void __cdecl d3_VisitSceneObjects(int, int, int, void*, struct FACKEL_OBJ_LIST*);
+void d3_VisitSceneObjects(int, int, int, void*, struct FACKEL_OBJ_LIST*);
 
-char __cdecl d3_CollectFackelObjects(char*, struct FACKEL_OBJ_LIST*);
+char d3_CollectFackelObjects(char*, struct FACKEL_OBJ_LIST*);
 
 /* ADDRESS: GOLDDE 0x004ff7f0 */
 /* ADDRESS: GOLD 0x00511630 */
-void __cdecl d3_ReparentFackelLights(int x)
+void d3_ReparentFackelLights(int x)
 {
 	struct FACKEL_OBJ_LIST l;
 	char* o;

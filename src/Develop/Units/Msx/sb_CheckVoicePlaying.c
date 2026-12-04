@@ -2,7 +2,7 @@
 
 
 /* ADDRESS: GOLDDE 0x00420210 */
-int __cdecl sb_CheckVoicePlaying(int* voice)
+int sb_CheckVoicePlaying(int* voice)
 {
 	int status;
 

@@ -2,12 +2,12 @@
 
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl evt_FindScriptById(int);
-void __cdecl evt_RequestScriptExit(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int evt_FindScriptById(int);
+void evt_RequestScriptExit(int);
 
 /* ADDRESS: GOLDDE 0x004ba350 */
-int __cdecl cm_ExStopEntityScript(char* request, char* response)
+int cm_ExStopEntityScript(char* request, char* response)
 {
 	ENTITY_SLOT* entity;
 	char* q;

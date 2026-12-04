@@ -1,7 +1,7 @@
 #pragma optimize("y", off)
 
 /* ADDRESS: GOLDTL 0x00478eb0 */
-void __cdecl d2_DrawScaledSprite16(int x, int y, char* surface, char* sprite, int xStep, int yStep, int transparent)
+void d2_DrawScaledSprite16(int x, int y, char* surface, char* sprite, int xStep, int yStep, int transparent)
 {
 	short* dest;
 	int stride;

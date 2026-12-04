@@ -4,15 +4,15 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl amt_CollectOfficeGroup7(int, int, Rec18_68da68*);
-void* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl amt_NotifyOfficeLost(void*, char*);
-void __cdecl cm_StepCommandQueue(void);
-HE_ACTION* __cdecl he_StartHandlungSearch(int, ...);
+int amt_CollectOfficeGroup7(int, int, Rec18_68da68*);
+void* gm_LookupEntityRecordById(int);
+void amt_NotifyOfficeLost(void*, char*);
+void cm_StepCommandQueue(void);
+HE_ACTION* he_StartHandlungSearch(int, ...);
 
 /* Inferred name; Gold native office-holder validation and refill routine. */
 /* ADDRESS: GOLD 0x004e9260 */
-void __cdecl amt_ReconcileOfficeHolders(void)
+void amt_ReconcileOfficeHolders(void)
 {
 	Rec18_68da68 out[7];
 	unsigned char* q;

@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int __cdecl _strcmpi(const char*, const char*);
+int _strcmpi(const char*, const char*);
 
-void __cdecl d3_VisitSceneObjects(int, char*, int, void*, void*);
-int __cdecl d3_FindSceneObjectMatchCallback(char*, char**);
+void d3_VisitSceneObjects(int, char*, int, void*, void*);
+int d3_FindSceneObjectMatchCallback(char*, char**);
 
 /* ADDRESS: GOLDTL 0x00445680 */
 /* ADDRESS: GOLDDE 0x0043d410 */
-int __cdecl d3_FindSceneObjectMatchCallback(char* s, char** st)
+int d3_FindSceneObjectMatchCallback(char* s, char** st)
 {
 	char* p;
 
@@ -27,7 +27,7 @@ int __cdecl d3_FindSceneObjectMatchCallback(char* s, char** st)
 
 /* ADDRESS: GOLDTL 0x004456e0 */
 /* ADDRESS: GOLDDE 0x0043d470 */
-char* __cdecl d3_FindSceneObjectByPtrOrName(char* o, int flags, char* ptr, char* name)
+char* d3_FindSceneObjectByPtrOrName(char* o, int flags, char* ptr, char* name)
 {
 	char* st[3];
 	int saved;

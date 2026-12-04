@@ -4,8 +4,8 @@ extern char he_GraveSlotTextIds[];
 extern char str_empty[];
 
 
-void __cdecl io_FormatTextBuffer(void*, int, int, int, int, int, int);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
+void io_FormatTextBuffer(void*, int, int, int, int, int, int);
+void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 #if defined(REBREW_GOLD)
 #define GRAVE_LABEL str_empty
@@ -17,7 +17,7 @@ void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDE 0x005977b0 */
 /* ADDRESS: GOLD 0x005a9930 */
-void __cdecl he_NotifyFriedhofEvent0x414f(void* entity, void* otherEntity, int targetPtr, int actionKind, int amount, int bonus)
+void he_NotifyFriedhofEvent0x414f(void* entity, void* otherEntity, int targetPtr, int actionKind, int amount, int bonus)
 {
 	char t;
 

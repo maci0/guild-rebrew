@@ -3,15 +3,15 @@
 extern int g_6a4768;
 extern D2_ACTION_POPUP_SLOT g_77e8c0[16];
 
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl d2_LoadForm(int, int, int);
-void __cdecl d2_CenterForm(int, int);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl d2_SetForm(int, int);
+int d2_AddElementToWindow(int, int, int, int);
+int d2_LoadForm(int, int, int);
+void d2_CenterForm(int, int);
+void d2_SetFormVisibility(int, int);
+int d2_SetForm(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x00545670 */
 /* ADDRESS: GOLDDE 0x0052bd20 */
-int __cdecl d2_CreateActionPopupSlot(char* e, short a2, short a3, int a4, int a5)
+int d2_CreateActionPopupSlot(char* e, short a2, short a3, int a4, int a5)
 {
 	int a;
 	int i;

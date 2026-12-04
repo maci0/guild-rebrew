@@ -10,29 +10,29 @@
 extern double dbl_6640e8;
 extern double dbl_6629c8;
 
-int __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl main_RunFrameLoop(int a, int b);
-int __cdecl d2_StartScreenFade(int a, int b, int c, int d, char* e, int f, int g);
-void __cdecl tb_OpenFunction(char* a, int b);
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-void __cdecl d2_ClearBackdropResource(void);
-void __cdecl d3_SetViewport(float a, float b, float c, float d, int e, int f,
+int gm_LookupEntityRecordById(int id);
+void main_RunFrameLoop(int a, int b);
+int d2_StartScreenFade(int a, int b, int c, int d, char* e, int f, int g);
+void tb_OpenFunction(char* a, int b);
+void d2_SetOverlayAnimation(int a, int b);
+void d2_ClearBackdropResource(void);
+void d3_SetViewport(float a, float b, float c, float d, int e, int f,
     int g, int h, int i);
-int __cdecl d2_LoadForm(int a, int b, char* c);
-void __cdecl d2_CenterForm(int a, int b);
-void __cdecl d2_SetFormVisibility(int a, int b);
-void __cdecl d2_DestroyForm(int a);
-void __cdecl tb_CloseFunction(char* a);
-void __cdecl d3_SelectSceneContext(int a, int b);
-void __cdecl d3_ResetSkyDomeNormals(int a, int b);
-void __cdecl d3_UpdateSceneDetailLevel(int a, int b);
-void __cdecl d2_ReleaseOverlaySprite(int a);
-void __cdecl cm_BeginPacketFieldDelta(int a, int b);
-void __cdecl cm_AppendCommandSyncField(int a, int b, char* c, int* d);
+int d2_LoadForm(int a, int b, char* c);
+void d2_CenterForm(int a, int b);
+void d2_SetFormVisibility(int a, int b);
+void d2_DestroyForm(int a);
+void tb_CloseFunction(char* a);
+void d3_SelectSceneContext(int a, int b);
+void d3_ResetSkyDomeNormals(int a, int b);
+void d3_UpdateSceneDetailLevel(int a, int b);
+void d2_ReleaseOverlaySprite(int a);
+void cm_BeginPacketFieldDelta(int a, int b);
+void cm_AppendCommandSyncField(int a, int b, char* c, int* d);
 
 /* ADDRESS: GOLDTL 0x004e5a00 */
 /* ADDRESS: GOLDDE 0x004d2250 */
-void __cdecl cut_ExecuteCutscene(int* event)
+void cut_ExecuteCutscene(int* event)
 {
 #if defined(REBREW_GOLDDE)
 #define CUT_SCENE_VA_4E4A60 0x4d1400
@@ -366,7 +366,7 @@ display:
     cut_SetRandSeed(*(int*) (e + 0x78));
     sprintf(text, (char*) CUT_SCENE_VA_68D58C, e[8]);
     *(int*) CUT_SCENE_VA_772F40 = (int) e;
-    (*(void (__cdecl**) (int*)) (he_EventCallbacks + e[8] * 20)) (event);
+    (*(void (**) (int*)) (he_EventCallbacks + e[8] * 20)) (event);
     d2_DestroyForm(*(int*) (e + 0x2c));
     *(int*) CUT_SCENE_VA_68BFC0 = saved_68bfc0;
     if (*(int*) CUT_SCENE_VA_772F3C != 0)

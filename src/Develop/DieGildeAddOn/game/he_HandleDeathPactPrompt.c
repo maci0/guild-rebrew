@@ -15,16 +15,16 @@ extern pos14_7f4c00 gm_GameTime;
 extern char g_6a5a10[];
 extern char g_6a7f1c[];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl he_FreeAction(char*);
-int __cdecl gm_CompareGameTime(pos14_7f4c00*, char*);
-void __cdecl he_DeclineDeathPactPayment(char*, struct house*);
-void __cdecl he_AcceptDeathPactPayment(char*, struct house*);
-int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d3snd_QueueSound(int, int, char*, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void he_FreeAction(char*);
+int gm_CompareGameTime(pos14_7f4c00*, char*);
+void he_DeclineDeathPactPayment(char*, struct house*);
+void he_AcceptDeathPactPayment(char*, struct house*);
+int d2_CreateActionPopupSlot(char*, int, int, char*, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d3snd_QueueSound(int, int, char*, int, int);
 
 #if defined(REBREW_GOLD)
 #define DEATH_PACT_ACCEPT 0
@@ -33,7 +33,7 @@ void __cdecl d3snd_QueueSound(int, int, char*, int, int);
 #endif
 
 /* ADDRESS: GOLDDE 0x0055f2c0 */
-void __cdecl he_HandleDeathPactPrompt(char* u)
+void he_HandleDeathPactPrompt(char* u)
 {
 	ENTITY_SLOT* h;
 	char* p;

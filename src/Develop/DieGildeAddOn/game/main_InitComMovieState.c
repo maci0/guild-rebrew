@@ -2,7 +2,7 @@ __declspec(dllimport) long __stdcall CoInitialize(void*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00422d60 */
-int __cdecl main_InitComMovieState(void)
+int main_InitComMovieState(void)
 {
     CoInitialize(0);
     *(int*) 0x14613fc = 0x29a;
@@ -22,7 +22,7 @@ int __cdecl main_InitComMovieState(void)
 
 /* ADDRESS: GOLDTL 0x0041e620 */
 /* ADDRESS: GOLDDE 0x0041c050 */
-int __cdecl main_InitComMovieState(void)
+int main_InitComMovieState(void)
 {
 	((void* (__stdcall*)(int)) *(void**) COINITIALIZE_SLOT)(0);
 	*(int*) MOVIE_STATE = 0x29a;

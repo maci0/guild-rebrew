@@ -3,15 +3,15 @@ extern double dbl_2_0;
 extern char gm_ActiveTownIndex[];
 
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-unsigned short __cdecl gm_RandomMod(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+unsigned short gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl io_FormatTextBuffer(void*, int, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, int);
+void io_FormatTextBuffer(void*, int, int);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+void he_PostEntityMessage(int, int, void*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x004a5350 */
-int __cdecl gm_HandleMsg0bGrantBonus(void* request)
+int gm_HandleMsg0bGrantBonus(void* request)
 {
 	char buf[0x100];
 	double d;

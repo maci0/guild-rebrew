@@ -7,12 +7,12 @@ extern char g_6aa3b0[];
 extern char g_6ab2a0[];
 extern char g_6aa514[];
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_RunWorkerTrainingDialog(int);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_RunWorkerTrainingDialog(int);
 
 /* ADDRESS: GOLDDE 0x00594a10 */
-void __cdecl d2_RunWachhofRegenMenu(int building)
+void d2_RunWachhofRegenMenu(int building)
 {
 	int x;
 	int y;

@@ -12,7 +12,7 @@ extern int g_1040624;
 
 /* ADDRESS: GOLDTL 0x00456080 */
 /* ADDRESS: GOLDDE 0x0044b840 */
-void __cdecl d3_RasterizeHeightTriangle(float* v, unsigned char* colors, int base, int size,
+void d3_RasterizeHeightTriangle(float* v, unsigned char* colors, int base, int size,
 	unsigned char flags, int grid, int r)
 {
 	int ymin = size << 16;

@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl msx_FindWaveDriverIndex(int *);
-int __cdecl msx_CloseStream(int);
+int msx_FindWaveDriverIndex(int *);
+int msx_CloseStream(int);
 
 /* ADDRESS: GOLDTL 0x0042aca0 */
-int __cdecl msx_CloseWaveStreams(int *o)
+int msx_CloseWaveStreams(int *o)
 {
 	int r = 0;
 	int idx;

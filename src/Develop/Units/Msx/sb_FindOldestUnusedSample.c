@@ -1,7 +1,7 @@
 #include "Develop/Units/Msx/msx.h"
 extern char* sb_BankListHead;
 
-char* __cdecl sb_FindVoiceBySample(int key, int* idx);
+char* sb_FindVoiceBySample(int key, int* idx);
 
 #if defined(REBREW_GOLD)
 #define SB_UNUSED_FALLBACK ((char*) 0x01460a60)
@@ -13,7 +13,7 @@ char* __cdecl sb_FindVoiceBySample(int key, int* idx);
 
 /* ADDRESS: GOLDTL 0x004227c0 */
 /* ADDRESS: GOLDDE 0x0041f640 */
-char* __cdecl sb_FindOldestUnusedSample(void)
+char* sb_FindOldestUnusedSample(void)
 {
 	char* o;
 	char* found;

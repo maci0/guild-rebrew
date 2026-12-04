@@ -4,15 +4,15 @@
 // vfs_WriteInt32 on four consecutive ints; GOLD calls vfs_fwrite once.
 
 #ifdef REBREW_GOLD
-void __cdecl vfs_WriteDword(int, int);
+void vfs_WriteDword(int, int);
 #define stream_write vfs_WriteDword
 #else
-void __cdecl vfs_WriteInt32(int, int);
+void vfs_WriteInt32(int, int);
 #define stream_write vfs_WriteInt32
 #endif
 
 /* ADDRESS: GOLDDE 0x004012e0 */
-void __cdecl vfs_WriteVec4(int stream, int* values)
+void vfs_WriteVec4(int stream, int* values)
 {
 	stream_write(stream, values[0]);
 	stream_write(stream, values[1]);

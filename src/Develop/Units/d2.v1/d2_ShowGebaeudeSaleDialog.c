@@ -3,19 +3,19 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl he_FreeAction(void*);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, ...);
-BUILDING_RECORD* __cdecl gm_SearchTable67(int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int d2_GetWindowListItem(int, int, int);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+void cm_RequestChangeBits(int, int, int, int, int);
+void he_FreeAction(void*);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, ...);
+BUILDING_RECORD* gm_SearchTable67(int);
 
 #ifdef REBREW_GOLD
 #define SALE_CONFIRM_ACTION 0
@@ -25,7 +25,7 @@ BUILDING_RECORD* __cdecl gm_SearchTable67(int);
 
 /* ADDRESS: GOLDTL 0x005c2910 */
 /* ADDRESS: GOLDDE 0x005a4d50 */
-void __cdecl d2_ShowGebaeudeSaleDialog(char* e)
+void d2_ShowGebaeudeSaleDialog(char* e)
 {
 	int win;
 	HE_ACTION_RECORD* u;

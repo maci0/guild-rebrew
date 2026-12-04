@@ -26,21 +26,21 @@ typedef struct Player {
 // SIZE 0x2f4
 
 
-Ent* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_HasActiveSpecialObject(Ent*, int);
-Obj* __cdecl he_StartHandlungSearch(int a, int b, int c);
-Obj* __cdecl he_fn_Handlung(void);
+Ent* gm_LookupEntityRecordById(int);
+int gm_HasActiveSpecialObject(Ent*, int);
+Obj* he_StartHandlungSearch(int a, int b, int c);
+Obj* he_fn_Handlung(void);
 
-int __cdecl gm_CheckEntityType(char*);
-unsigned short __cdecl gm_RandomMod(int);
+int gm_CheckEntityType(char*);
+unsigned short gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x004a75e0 */
 /* ADDRESS: GOLD 0x004b9180 */
-int __cdecl gm_HandleMsg24FineWorkshop(Cmd* cmd)
+int gm_HandleMsg24FineWorkshop(Cmd* cmd)
 {
 	char* shop;
 	char* work;

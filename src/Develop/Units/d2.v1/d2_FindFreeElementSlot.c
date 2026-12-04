@@ -7,7 +7,7 @@ extern char * d2_Controls;
 /* GOLD twin of GOLDTL d2_FindFreeElementSlot: 0x2ff slots of 0x2ec bytes here,
  * 0x3ff slots of 0x2f4 bytes in GOLDTL. */
 /* ADDRESS: GOLD 0x00468850 */
-int __cdecl d2_FindFreeElementSlot(void)
+int d2_FindFreeElementSlot(void)
 {
 	int i;
 	char* p;
@@ -23,7 +23,7 @@ int __cdecl d2_FindFreeElementSlot(void)
 
 /* ADDRESS: GOLDTL 0x00465920 */
 /* ADDRESS: GOLDDE 0x00459550 */
-int __cdecl d2_FindFreeElementSlot(void)
+int d2_FindFreeElementSlot(void)
 {
 	int i;
 	char* p;

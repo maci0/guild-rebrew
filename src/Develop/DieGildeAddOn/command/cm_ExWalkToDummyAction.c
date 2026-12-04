@@ -1,10 +1,10 @@
-int __cdecl sprintf(char* buf, const char* fmt, ...);
-int __cdecl ch_FindCharacterByName(void* name);
-int __cdecl ch_CreateAction(int a1, int a2, int a3, int a4, int a5);
+int sprintf(char* buf, const char* fmt, ...);
+int ch_FindCharacterByName(void* name);
+int ch_CreateAction(int a1, int a2, int a3, int a4, int a5);
 
 /* ADDRESS: GOLDTL 0x004ca360 */
 /* ADDRESS: GOLDDE 0x004b7b40 */
-int __cdecl cm_ExWalkToDummyAction(void* params, char* out)
+int cm_ExWalkToDummyAction(void* params, char* out)
 {
 	char buf[0x80];
 	int handle;

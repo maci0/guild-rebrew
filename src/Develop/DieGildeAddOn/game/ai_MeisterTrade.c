@@ -167,29 +167,29 @@ extern float flt_1_0;
 extern float g_664144;
 extern char* g_100e748; extern char* lpObjektePROT;
 
-int __cdecl ai_MeisterTradeAllgemein(char* o, char* bld);
-int __cdecl gm_GetStorageSlotCapacity(char* pkt, int item_id);
-float __cdecl eval_ObjektPreis2Credits(int id, int n);
-float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
-float __cdecl hp_GetProdSellPriceFactor(char* a);
-int __cdecl gm_AccumulateTyped2(void* m);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int list, int mode, ...);
-char* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_CollectBuildingStock(char* o, Stock* out, int producers);
-int __cdecl gm_CalcEntityInventoryStats(char* e, Stock* s);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-int __cdecl ai_GetMaxActiveTradeActions(void);
-int __cdecl he_CountActiveTradeActions(void);
-void __cdecl gm_AddTime(void*, int, int, int);
-void __cdecl cm_BeginPacketFieldDelta(char* a, int b);
-int __cdecl cm_AppendPacketFieldDelta(unsigned char size, unsigned char count,
+int ai_MeisterTradeAllgemein(char* o, char* bld);
+int gm_GetStorageSlotCapacity(char* pkt, int item_id);
+float eval_ObjektPreis2Credits(int id, int n);
+float gm_GetSeasonPrice(int id, unsigned char a);
+float hp_GetProdSellPriceFactor(char* a);
+int gm_AccumulateTyped2(void* m);
+OBJECT_INSTANCE* gm_QueryEntities(int list, int mode, ...);
+char* gm_NextEntityQueryMatch(void);
+int gm_CollectBuildingStock(char* o, Stock* out, int producers);
+int gm_CalcEntityInventoryStats(char* e, Stock* s);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+int ai_GetMaxActiveTradeActions(void);
+int he_CountActiveTradeActions(void);
+void gm_AddTime(void*, int, int, int);
+void cm_BeginPacketFieldDelta(char* a, int b);
+int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count,
 	unsigned short off, char* src);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl cm_SendSellObjekt(int a1, int a2, short a3, int a4, char a5, int a6);
-void __cdecl cm_SendCopyEntityData(int a1);
-char* __cdecl gm_FindCityItemHolder(int who);
-double __cdecl gm_RandomFloat01(void);
+void cm_RequestChangeAttribute(void);
+int cm_SendSellObjekt(int a1, int a2, short a3, int a4, char a5, int a6);
+void cm_SendCopyEntityData(int a1);
+char* gm_FindCityItemHolder(int who);
+double gm_RandomFloat01(void);
 
 #if defined(REBREW_GOLDDE)
 #define PRODUCER_TABLE_BASE 0x00fb2c00
@@ -211,7 +211,7 @@ double __cdecl gm_RandomFloat01(void);
 #endif
 /* ADDRESS: GOLDTL 0x00489a70 */
 /* ADDRESS: GOLDDE 0x00478940 */
-int __cdecl ai_MeisterTrade(char* o, char* bld)
+int ai_MeisterTrade(char* o, char* bld)
 {
 	OBJECT_INSTANCE* q;
 	OBJECT_INSTANCE* r;

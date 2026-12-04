@@ -3,10 +3,10 @@
 #include <string.h>
 
 
-void __cdecl io_FormatTextBuffer(void* p, ...);
+void io_FormatTextBuffer(void* p, ...);
 
 /* ADDRESS: GOLDDE 0x004e4280 */
-int __cdecl gm_HandleOffice0x0bPrivilege(char* entity, int* command)
+int gm_HandleOffice0x0bPrivilege(char* entity, int* command)
 {
 	char buf[512];
 

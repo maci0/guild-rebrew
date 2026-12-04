@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int __cdecl sprintf(char *, const char *, int);
-int __cdecl ch_FindCharacterByName(char *);
-int __cdecl ch_QueuePlayAnimation(int, char *, int);
+int sprintf(char *, const char *, int);
+int ch_FindCharacterByName(char *);
+int ch_QueuePlayAnimation(int, char *, int);
 
 /* ADDRESS: GOLDTL 0x004cb5d0 */
 /* ADDRESS: GOLDDE 0x004b8db0 */
-int __cdecl cm_ExPlayCharacterAnimation(void *s, char *out)
+int cm_ExPlayCharacterAnimation(void *s, char *out)
 {
     char buf[0x80];
     int r;

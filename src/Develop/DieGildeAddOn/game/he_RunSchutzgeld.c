@@ -38,27 +38,27 @@ typedef struct Msg553490 {
 extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/client_data.h"
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_RandomMod(int);
-double __cdecl gm_RandomFloat01(void);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl he_AssignActionSlot(char*, int, int, int);
-void __cdecl cm_SendCancelCharacterActions(int);
-int __cdecl ch_StartMovement(int, int, int, char*, int, char*);
-void __cdecl cm_SendCopyEntityData(char*);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl cm_SendSetHE(int, char*);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-int __cdecl gm_CalculateGebaeudeValue(char*, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-void __cdecl he_FreeAction(char*);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int gm_RandomMod(int);
+double gm_RandomFloat01(void);
+int cm_GetCommandStatus(int);
+void he_AssignActionSlot(char*, int, int, int);
+void cm_SendCancelCharacterActions(int);
+int ch_StartMovement(int, int, int, char*, int, char*);
+void cm_SendCopyEntityData(char*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+int cm_SendSetHE(int, char*);
+void cm_RequestChangeBits(int, int, int, int, int);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+int gm_CalculateGebaeudeValue(char*, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+void he_FreeAction(char*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x00553490 */
 /* ADDRESS: GOLDDE 0x00539840 */
-void __cdecl he_RunSchutzgeld(char* self)
+void he_RunSchutzgeld(char* self)
 {
 	Msg553490 msg;
 	char buf[0x200];

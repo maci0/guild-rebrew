@@ -3,13 +3,13 @@
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl he_HasNoActiveAction0x9a(int, char*);
-void __cdecl gm_AddTime(void*, int, int, int);
+char* gm_LookupEntityRecordById(int);
+int he_HasNoActiveAction0x9a(int, char*);
+void gm_AddTime(void*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x005776a0 */
 /* ADDRESS: GOLDDE 0x0055d5d0 */
-int __cdecl he_StartAction0x9a(unsigned char* e)
+int he_StartAction0x9a(unsigned char* e)
 {
 	int r;
 

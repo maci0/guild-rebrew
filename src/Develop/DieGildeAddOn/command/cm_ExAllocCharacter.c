@@ -17,20 +17,20 @@ extern int gm_NextEntityId;
 extern int cm_LastEntityId;
 extern int(__stdcall* imp_timeGetTime)(void);
 
-void __cdecl srv_SeedRandom(int);
-int __cdecl cm_ResolveSpecialEntityId(unsigned char*, int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-unsigned short __cdecl gm_AllocClientSpieler(int, int, int, int, int, int, int, int);
-OBJECT_INSTANCE* __cdecl gm_FindRecordById(int);
-void __cdecl init_SpawnBuildingCharacter(int, int, int, int, int);
-char* __cdecl gm_AllocObjekt(int, int, int);
-void __cdecl ch_UpdateHeldObjectAttachment(struct ALLOC_CHAR_RECORD*);
+void srv_SeedRandom(int);
+int cm_ResolveSpecialEntityId(unsigned char*, int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+unsigned short gm_AllocClientSpieler(int, int, int, int, int, int, int, int);
+OBJECT_INSTANCE* gm_FindRecordById(int);
+void init_SpawnBuildingCharacter(int, int, int, int, int);
+char* gm_AllocObjekt(int, int, int);
+void ch_UpdateHeldObjectAttachment(struct ALLOC_CHAR_RECORD*);
 
 
 /* ADDRESS: GOLD 0x004cba10 */
 /* ADDRESS: GOLDTL 0x004cc590 */
 /* ADDRESS: GOLDDE 0x004b9d70 */
-int __cdecl cm_ExAllocCharacter(unsigned char* request, char* response)
+int cm_ExAllocCharacter(unsigned char* request, char* response)
 {
 	BUILDING_RECORD* e;
 	OBJECT_INSTANCE* r;

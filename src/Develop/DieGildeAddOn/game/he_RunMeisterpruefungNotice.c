@@ -8,16 +8,16 @@ extern pos14_7f4c00 gm_GameTime;
 extern char g_6a5a10[];
 extern char str_empty[];
 
-int __cdecl gm_CompareGameTime(pos14_7f4c00*, char*);
-int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
-void __cdecl he_FreeAction(char*);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
+int gm_CompareGameTime(pos14_7f4c00*, char*);
+int d2_CreateActionPopupSlot(char*, int, int, char*, int);
+void he_FreeAction(char*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/Msx/msx.h"
-void __cdecl d3snd_QueueSound(int, int, char*, int, int);
-int __cdecl io_AppendText(char*, ...);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl d2_EnterBuildingObjekt(char*, int, char*);
+void d3snd_QueueSound(int, int, char*, int, int);
+int io_AppendText(char*, ...);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
+void d2_EnterBuildingObjekt(char*, int, char*);
 
 #if defined(REBREW_GOLD)
 #define NOTICE_ACCEPT_ACTION 0
@@ -26,7 +26,7 @@ void __cdecl d2_EnterBuildingObjekt(char*, int, char*);
 #endif
 
 /* ADDRESS: GOLDDE 0x0054b250 */
-void __cdecl he_RunMeisterpruefungNotice(char* u)
+void he_RunMeisterpruefungNotice(char* u)
 {
 	ENTITY_SLOT* h;
 	int lvl;

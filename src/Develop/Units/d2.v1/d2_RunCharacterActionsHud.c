@@ -15,15 +15,15 @@ extern char io_LastKeyScancode;
 #define fcn_005c0020 fcn_005b46e0
 #endif
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_RunTalenteDialog(char*, int, int);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_RunTalenteDialog(char*, int, int);
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl fcn_005c0020(char*);
+void fcn_005c0020(char*);
 
 /* ADDRESS: GOLDDE 0x00585640 */
-void __cdecl d2_RunCharacterActionsHud(char* e, int mode)
+void d2_RunCharacterActionsHud(char* e, int mode)
 {
 	int handwerk;
 	int suicide;

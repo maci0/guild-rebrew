@@ -1,6 +1,6 @@
 
 
-void __cdecl gm_GetLawEntry(int, int*);
+void gm_GetLawEntry(int, int*);
 
 /* k indexes both arrays, so the out address is derived from the weight
    pointer; the product goes through a float temporary, so its load issues
@@ -8,7 +8,7 @@ void __cdecl gm_GetLawEntry(int, int*);
 /* ADDRESS: GOLD 0x4f9d40 */
 /* ADDRESS: GOLDDE 0x004e7f10 */
 /* ADDRESS: GOLD 0x004f9d40 */
-float __cdecl gm_CalcWeightedLawFactor(int* out)
+float gm_CalcWeightedLawFactor(int* out)
 {
 	float sum = 0;
 	int buf[9];

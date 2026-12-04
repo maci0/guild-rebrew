@@ -4,13 +4,13 @@ extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-void __cdecl d2_SetOverlayAnimation(int, int);
+void d2_SetOverlayAnimation(int, int);
 
-void __cdecl d2_ShowStatusBanner(char*);
-void __cdecl d2_SetMouseTooltip(char*);
+void d2_ShowStatusBanner(char*);
+void d2_SetMouseTooltip(char*);
 
 /* ADDRESS: GOLDDE 0x0050f1b0 */
-void __cdecl d2_ResetUiInputAndBounds(void)
+void d2_ResetUiInputAndBounds(void)
 {
 	d2_SetOverlayAnimation(0, 0);
 	ResetDisplayCounters();

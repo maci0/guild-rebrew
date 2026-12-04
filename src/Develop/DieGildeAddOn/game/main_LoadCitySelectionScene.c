@@ -7,14 +7,14 @@ extern int g_7f4c06;
 
 
 int sprintf(char*, const char*, ...);
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl gm_LoadCityMap(char*);
-void __cdecl ls_SaveGame(char*, char*, int);
+void d3_SelectSceneContext(int, int);
+void gm_LoadCityMap(char*);
+void ls_SaveGame(char*, char*, int);
 #include "Develop/Units/d3/client_scene_loader.h"
 
 /* ADDRESS: GOLDDE 0x00520aa0 */
 /* ADDRESS: GOLD 0x00532770 */
-void __cdecl main_LoadCitySelectionScene(char* name, int net)
+void main_LoadCitySelectionScene(char* name, int net)
 {
 	char path[0x104];
 

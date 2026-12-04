@@ -8,56 +8,56 @@ extern char* g_7747b8;
 typedef struct { unsigned char unknown00[0x243]; unsigned int period; unsigned char unknown247[6]; } Building5744c0;
 #pragma pack(pop)
 extern char* gm_CityEntity;
-char __cdecl d3_ComputeObjectBoundingSphere(int, int, void*, void*);
-int __cdecl d3_ObjectNoopStub(int);
-int __cdecl sb_PlayVoice(int, int, int, int, int, int, int);
-int __cdecl evt_FindScriptById(int);
-int __cdecl evt_LoadGfxScript(char*);
-void __cdecl evt_CallScriptFunction(int, int, ...);
-int __cdecl evt_RequestScriptExit(int);
-void __cdecl evt_RunGfxScript(int);
-void __cdecl d3_VisitSceneObjects(int, int, int, int, void*);
-char __cdecl d3_DestroyObject(int);
-void __cdecl d3_SetSubtreeVisible(int, int);
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_RemoveSubTreeFromCellTree(int, int);
-void __cdecl d3_PopulateQuadtreeNode(int, int);
-void __cdecl d3_TransformPoint(char*, char*, float*);
-void __cdecl rd_ConnectBuildingToSupermap(int, int);
-int __cdecl cm_GetCommandStatus(int);
-int __cdecl cm_GetCommandResult(int);
-void __cdecl cm_BeginPacketFieldDelta(void*, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-int __cdecl cm_RequestAllocRaum(unsigned char, int, int, int);
-int __cdecl cm_RequestMoveCredits(int, int, char, int);
-void __cdecl cm_RequestChangeAttribute();
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-int __cdecl cm_SendSetHE(int, char*);
-void __cdecl cm_RequestSysMessage(int, void*);
-void __cdecl cm_RequestDestroyBuilding(int);
-void __cdecl sim_PriorityUpdate(void*, int);
-void __cdecl gm_AddTime(void*, int, int, int);
-int __cdecl gm_CompareGameTime(int*, int*);
-int __cdecl gm_GetSeason(int);
-void __cdecl fcn_005015e0(void*, int, int, int);
-int __cdecl gm_GetEntityTableEntry(int);
-int __cdecl gm_DebitCityTreasury(int);
-int __cdecl d3_BindEntitySceneObject(int, void*, int);
-void __cdecl d3_ApplySeasonTextureSet(int);
-void __cdecl d3_CreateEntityFlagPennant(void*);
-void __cdecl fcn_00545e80(int, int, char*, int, int, int, int, int, char*);
-void __cdecl he_FreeAction(int);
-void __cdecl d3_UpdateBuildStageMeshes(int);
-int __cdecl d3_CountBuildStageMeshes();
-int __cdecl he_CreateGebaeudeSceneModel(void*, void*, void*, void*, void*);
-void __cdecl d3_ReleaseUnusedSceneObjects();
-int __cdecl lc_GetGebaeudeBauplatz(void*, int);
-int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl _ftol();
-int __cdecl sprintf(char*, char*, ...);
+char d3_ComputeObjectBoundingSphere(int, int, void*, void*);
+int d3_ObjectNoopStub(int);
+int sb_PlayVoice(int, int, int, int, int, int, int);
+int evt_FindScriptById(int);
+int evt_LoadGfxScript(char*);
+void evt_CallScriptFunction(int, int, ...);
+int evt_RequestScriptExit(int);
+void evt_RunGfxScript(int);
+void d3_VisitSceneObjects(int, int, int, int, void*);
+char d3_DestroyObject(int);
+void d3_SetSubtreeVisible(int, int);
+void d3_SelectSceneContext(int, int);
+void d3_RemoveSubTreeFromCellTree(int, int);
+void d3_PopulateQuadtreeNode(int, int);
+void d3_TransformPoint(char*, char*, float*);
+void rd_ConnectBuildingToSupermap(int, int);
+int cm_GetCommandStatus(int);
+int cm_GetCommandResult(int);
+void cm_BeginPacketFieldDelta(void*, int);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+int cm_RequestAllocRaum(unsigned char, int, int, int);
+int cm_RequestMoveCredits(int, int, char, int);
+void cm_RequestChangeAttribute();
+void cm_RequestChangeBits(int, int, int, int, int);
+int cm_SendSetHE(int, char*);
+void cm_RequestSysMessage(int, void*);
+void cm_RequestDestroyBuilding(int);
+void sim_PriorityUpdate(void*, int);
+void gm_AddTime(void*, int, int, int);
+int gm_CompareGameTime(int*, int*);
+int gm_GetSeason(int);
+void fcn_005015e0(void*, int, int, int);
+int gm_GetEntityTableEntry(int);
+int gm_DebitCityTreasury(int);
+int d3_BindEntitySceneObject(int, void*, int);
+void d3_ApplySeasonTextureSet(int);
+void d3_CreateEntityFlagPennant(void*);
+void fcn_00545e80(int, int, char*, int, int, int, int, int, char*);
+void he_FreeAction(int);
+void d3_UpdateBuildStageMeshes(int);
+int d3_CountBuildStageMeshes();
+int he_CreateGebaeudeSceneModel(void*, void*, void*, void*, void*);
+void d3_ReleaseUnusedSceneObjects();
+int lc_GetGebaeudeBauplatz(void*, int);
+int gm_LookupEntityRecordById(int);
+int io_FormatTextBuffer(char*, int, ...);
+int _ftol();
+int sprintf(char*, char*, ...);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-double __cdecl sqrt(double);
+double sqrt(double);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55a440: addresses read from its body (D18) */
 #define ADDR_68149C 0x685500
@@ -101,7 +101,7 @@ extern unsigned char* lpGebaeudeINST;
 #endif
 /* ADDRESS: GOLDTL 0x005744c0 */
 /* ADDRESS: GOLDDE 0x0055a440 */
-void __cdecl gm_HandleHausbau(char* a0)
+void gm_HandleHausbau(char* a0)
 {
 	int buildAction;
 	int v8;

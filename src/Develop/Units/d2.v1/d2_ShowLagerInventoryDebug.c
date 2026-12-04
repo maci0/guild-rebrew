@@ -1,10 +1,10 @@
-int __cdecl d2_CreateWindow(int x, int y, int w, int h, int a5);
-void __cdecl d2_SetElementFont(int i, int v);
-int __cdecl main_RunFrameLoop(void* fn, int line);
-int __cdecl io_AppendText(char*, ...);
-float __cdecl eval_ObjektPreis2Credits(int id, int pct);
-int __cdecl d2_UpdateWindowDrag(void* win);
-void __cdecl d2_CloseWindow(int);
+int d2_CreateWindow(int x, int y, int w, int h, int a5);
+void d2_SetElementFont(int i, int v);
+int main_RunFrameLoop(void* fn, int line);
+int io_AppendText(char*, ...);
+float eval_ObjektPreis2Credits(int id, int pct);
+int d2_UpdateWindowDrag(void* win);
+void d2_CloseWindow(int);
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/Units/d2.v1/d2_window_view.h"
 extern char* lpObjektePROT;
@@ -30,7 +30,7 @@ typedef struct
 /* SIZE 0x80 */
 
 /* ADDRESS: GOLDTL 0x005b39c0 */
-void __cdecl d2_ShowLagerInventoryDebug(void)
+void d2_ShowLagerInventoryDebug(void)
 {
 	Rec80* rec;
 	char* save;

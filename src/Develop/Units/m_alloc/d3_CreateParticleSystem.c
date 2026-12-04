@@ -3,12 +3,12 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d3/d3_particle_system.h"
 extern int d3_TextureBank;
-int __cdecl d3_LoadOrReuseTexture(char* name, int flags, int a3, int a4);
-void __cdecl d3_LoadTextureSurfaceTl(int h);
+int d3_LoadOrReuseTexture(char* name, int flags, int a3, int a4);
+void d3_LoadTextureSurfaceTl(int h);
 
 /* ADDRESS: GOLDTL 0x004524e0 */
 /* ADDRESS: GOLDDE 0x00447d90 */
-char* __cdecl d3_CreateParticleSystem(unsigned int entryCount, char* assetName, int a2, float a3, int a4, int a5)
+char* d3_CreateParticleSystem(unsigned int entryCount, char* assetName, int a2, float a3, int a4, int a5)
 {
 	D3_PARTICLE_SYSTEM* s;
 	int stamp;

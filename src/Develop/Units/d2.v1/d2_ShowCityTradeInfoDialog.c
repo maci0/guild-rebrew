@@ -9,23 +9,23 @@ extern char d2_Windows[];
 extern double g_665ed0;
 extern char g_6a40b0[];
 
-char* __cdecl d3_FindSceneObject(int, int, int, char*);
-void __cdecl d3_AnimateCameraToNode(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_SetBackgroundTexture(const char* name, int win);
-char* __cdecl gm_QueryEntities(int, ...);
-char* __cdecl gm_FindSlotById(int, int);
-unsigned short* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl sprintf(char*, const char*, ...);
+char* d3_FindSceneObject(int, int, int, char*);
+void d3_AnimateCameraToNode(int, int);
+int main_RunFrameLoop(void*, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_SetBackgroundTexture(const char* name, int win);
+char* gm_QueryEntities(int, ...);
+char* gm_FindSlotById(int, int);
+unsigned short* gm_NextEntityQueryMatch(void);
+int sprintf(char*, const char*, ...);
 
 /* ADDRESS: GOLDTL 0x005a31b0 */
 /* ADDRESS: GOLDDE 0x00588030 */
-void __cdecl d2_ShowCityTradeInfoDialog(char* building)
+void d2_ShowCityTradeInfoDialog(char* building)
 {
 	char name[260];
 	int win;

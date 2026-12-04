@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* g_entity_ptr;
 extern char* g_entity_type_table;
-void* __cdecl gv_FindSlotEntryFilteredGold(void*, void*, void*, int (__cdecl*)(void*, void*), int);
+void* gv_FindSlotEntryFilteredGold(void*, void*, void*, int (*)(void*, void*), int);
 
 /* ADDRESS: GOLD 0x004f2540 */
-int __cdecl gv_FindGraveyardFieldSlot(int owner, unsigned char** out, int* result)
+int gv_FindGraveyardFieldSlot(int owner, unsigned char** out, int* result)
 {
     unsigned char* entry;
     int i;

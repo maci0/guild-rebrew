@@ -18,14 +18,14 @@ struct target7 {
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
 
-void __cdecl cm_SendSetHE(int, char*);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
-void __cdecl cm_RequestAllocThemaPredigt(int, struct target7);
+void cm_SendSetHE(int, char*);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
+void cm_RequestAllocThemaPredigt(int, struct target7);
 
 /* ADDRESS: GOLDDE 0x00530a80 */
-void __cdecl he_AllocPredigt(char* u)
+void he_AllocPredigt(char* u)
 {
 	BUILDING_RECORD* found;
 	struct target7 t;

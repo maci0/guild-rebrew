@@ -4,11 +4,11 @@ extern unsigned char** tp_d2_ActiveHudSlot;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
 
-int __cdecl sb_CheckVoicePlaying(int);
-void __cdecl sb_StopVoice(int, int);
+int sb_CheckVoicePlaying(int);
+void sb_StopVoice(int, int);
 
 /* ADDRESS: GOLDDE 0x00566030 */
-int __cdecl d2_PollTutorialVoiceDone(void)
+int d2_PollTutorialVoiceDone(void)
 {
 	int o;
 	unsigned char* p;

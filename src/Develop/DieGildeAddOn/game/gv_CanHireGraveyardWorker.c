@@ -13,7 +13,7 @@ typedef struct GV_BUILDING_CAP_VIEW {
 
 /* ADDRESS: GOLDTL 0x004f3e60 */
 /* ADDRESS: GOLDDE 0x004dff20 */
-int __cdecl gv_CanHireGraveyardWorker(unsigned char* building, int* count)
+int gv_CanHireGraveyardWorker(unsigned char* building, int* count)
 {
 	GV_BUILDING_CAP_VIEW* proto;
 	int cap;

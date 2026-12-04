@@ -11,10 +11,10 @@
 extern int g_77493c;
 extern char g_774944;
 
-void __cdecl io_AcquireKeyboard(int);
-void __cdecl io_AcquireMouse(int);
-void __cdecl d3_ResetDeviceObjects(void);
-void __cdecl d2_ClearSurface(int);
+void io_AcquireKeyboard(int);
+void io_AcquireMouse(int);
+void d3_ResetDeviceObjects(void);
+void d2_ClearSurface(int);
 
 #define WM_PRIVATE_7E7 0x7e7
 #define WM_MOUSEHWHEEL_VALUE 0x20a

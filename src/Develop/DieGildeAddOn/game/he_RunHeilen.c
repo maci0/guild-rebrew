@@ -8,17 +8,17 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-char* __cdecl gm_SearchTable67(int);
-void __cdecl he_AssignActionSlot(char*, int, int, char*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-void __cdecl he_FreeAction(char*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+char* gm_SearchTable67(int);
+void he_AssignActionSlot(char*, int, int, char*);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00553c30 */
-void __cdecl he_RunHeilen(char* u)
+void he_RunHeilen(char* u)
 {
 	float x;
 	char text[0x200];

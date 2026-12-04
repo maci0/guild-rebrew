@@ -68,23 +68,23 @@ typedef struct {
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char g_6a969c[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_InitGraveyardSelectionList(char*, SelDlg*);
-void __cdecl d2_PopulateBuildingSlotList(char*, DialogState*, unsigned int);
-char __cdecl gm_GetEntitySlotIndex(int, void*);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+void d2_InitGraveyardSelectionList(char*, SelDlg*);
+void d2_PopulateBuildingSlotList(char*, DialogState*, unsigned int);
+char gm_GetEntitySlotIndex(int, void*);
+void d2_SetFormVisibility(int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x0058bb10 */
 /* ADDRESS: GOLDDE 0x005717d0 */
-void __cdecl d2_RunGraveyardPickerDialog(PickResult* result, char* graveyard, int titleId, int mode,
-			  void (__cdecl* callback)(char*, PickResult*))
+void d2_RunGraveyardPickerDialog(PickResult* result, char* graveyard, int titleId, int mode,
+			  void (* callback)(char*, PickResult*))
 {
 
 	DialogState st;

@@ -26,9 +26,9 @@ extern int g_006ed9e8; /* 0x006ed9e8 */
 extern int g_006ed9ec; /* 0x006ed9ec */
 
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_UpdateSpinValue(D2_SLIDER_STATE* p, int v, int a3, int a4);
+void d2_UpdateSpinValue(D2_SLIDER_STATE* p, int v, int a3, int a4);
 
-void __cdecl d2_HandleSliderDrag(void)
+void d2_HandleSliderDrag(void)
 {
 	int step;
 	D2_SLIDER_STATE* spin;

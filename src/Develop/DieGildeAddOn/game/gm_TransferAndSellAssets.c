@@ -4,20 +4,20 @@
 extern double g_662a20;
 extern double g_664f18;
 
-char* __cdecl gm_QueryEntities(int, int, int, ...);
-int __cdecl gm_AccumulateTyped2(char* entity);
-int __cdecl cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
-int __cdecl cm_SendSellObjekt(int a1, int a2, int a3, int a4, char a5, int a6);
-float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
-unsigned int __cdecl cut_RandMod(unsigned int n);
-int __cdecl _ftol(void);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-ENTITY_TABLE_ENTRY* __cdecl gm_GetEntityTableEntry(char* entity);
+char* gm_QueryEntities(int, int, int, ...);
+int gm_AccumulateTyped2(char* entity);
+int cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
+int cm_SendSellObjekt(int a1, int a2, int a3, int a4, char a5, int a6);
+float gm_GetSeasonPrice(int id, unsigned char a);
+unsigned int cut_RandMod(unsigned int n);
+int _ftol(void);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(char* entity);
 
 /* ADDRESS: GOLD 0x004d3d10 */
 /* ADDRESS: GOLDTL 0x004d5110 */
 /* ADDRESS: GOLDDE 0x004c2060 */
-int __cdecl gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEntity)
+int gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEntity)
 {
 	char* p1;
 	OBJECT_INSTANCE* p2;

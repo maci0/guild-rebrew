@@ -6,12 +6,12 @@
 extern char* evt_CurrentScript;
 extern float d3_UnitAxisVectors[3];
 
-void __cdecl evt_LogScriptError(char*, int, const char*);
-void __cdecl d3_TransformPoint(char*, char*, float*);
+void evt_LogScriptError(char*, int, const char*);
+void d3_TransformPoint(char*, char*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-void __cdecl d3_TransformDirection(char*, float*, float*);
-void __cdecl d3_SetObjectRotation(void*, float*);
-void __cdecl d3_SetNodePosition(void*, float*);
+void d3_TransformDirection(char*, float*, float*);
+void d3_SetObjectRotation(void*, float*);
+void d3_SetNodePosition(void*, float*);
 
 
 /* CreateCharacterAtDummy(): loads a character at a dummy object, facing
@@ -19,7 +19,7 @@ void __cdecl d3_SetNodePosition(void*, float*);
 /* ADDRESS: GOLD 0x0040ba90 */
 /* ADDRESS: GOLDTL 0x0040c9b0 */
 /* ADDRESS: GOLDDE 0x0040b7c0 */
-char* __cdecl CreateCharacterAtDummy(char** file, char** dummy, char** name)
+char* CreateCharacterAtDummy(char** file, char** dummy, char** name)
 {
 	char* ch;
 	float rot[3];

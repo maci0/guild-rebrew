@@ -6,7 +6,7 @@
 
 
 /* ADDRESS: GOLDDE 0x00424df0 */
-void __cdecl msx_ReacquireAllWaveDrivers(int window, int message)
+void msx_ReacquireAllWaveDrivers(int window, int message)
 {
 	int driverCursor;
 

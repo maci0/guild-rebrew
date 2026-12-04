@@ -5,10 +5,10 @@ extern volatile int gm_GameTicks;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
-int __cdecl cm_PollCommandQueue(void);
+int cm_PollCommandQueue(void);
 
 /* ADDRESS: GOLDDE 0x004b23b0 */
-char* __cdecl cm_WaitForQueuedCommand(char kind, int timeout)
+char* cm_WaitForQueuedCommand(char kind, int timeout)
 {
 	unsigned int end;
 	char* p;

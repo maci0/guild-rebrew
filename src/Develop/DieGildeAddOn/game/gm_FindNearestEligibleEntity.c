@@ -1,15 +1,15 @@
 #include <math.h>
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
-unsigned char* __cdecl gm_AddObjekt(void);
-unsigned char* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_CheckEntityType(unsigned char* geb);
-int __cdecl gm_IsWarehouse(unsigned char* geb);
+unsigned char* gm_StartFilteredEntitySearch(int, ...);
+unsigned char* gm_AddObjekt(void);
+unsigned char* gm_FindNextFilteredEntity(void);
+int gm_CheckEntityType(unsigned char* geb);
+int gm_IsWarehouse(unsigned char* geb);
 
 /* ADDRESS: GOLDTL 0x00504db0 */
 /* ADDRESS: GOLDDE 0x004f0130 */
-unsigned char* __cdecl gm_FindNearestEligibleEntity(unsigned char* self, int kind)
+unsigned char* gm_FindNearestEligibleEntity(unsigned char* self, int kind)
 {
 	float best;
 	unsigned char* r;

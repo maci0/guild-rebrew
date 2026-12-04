@@ -20,15 +20,15 @@ typedef struct {
 } TACTICAL_SLOT_PKT;
 /* SIZE 0x2c */
 
-char __cdecl d3sm_RaycastScreenPoint(int, int, int, int*, int*);
-int __cdecl gm_EntitiesDifferByOwnerPtr(char*, int);
-int __cdecl gm_IssueEscapeOrder(char*, char*, char*);
-int __cdecl cut_AssignConquerTarget(char*, char*, char*);
-int __cdecl he_QueueTradeWareCommand(char*, char*, char*);
-int __cdecl cut_AssignTargetOrder(char*, char*, char*, int, int);
-TACTICAL_SLOT_PKT* __cdecl gm_FindOrCreateEntitySlot(char*, char*);
-int __cdecl cm_SendUpdateCutsceneEntitySlot(int, TACTICAL_SLOT_PKT*);
-void __cdecl d2_ShowStatusBanner(char*);
+char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
+int gm_EntitiesDifferByOwnerPtr(char*, int);
+int gm_IssueEscapeOrder(char*, char*, char*);
+int cut_AssignConquerTarget(char*, char*, char*);
+int he_QueueTradeWareCommand(char*, char*, char*);
+int cut_AssignTargetOrder(char*, char*, char*, int, int);
+TACTICAL_SLOT_PKT* gm_FindOrCreateEntitySlot(char*, char*);
+int cm_SendUpdateCutsceneEntitySlot(int, TACTICAL_SLOT_PKT*);
+void d2_ShowStatusBanner(char*);
 
 #if defined(REBREW_GOLD)
 #define CLICKED_OBJ_ENTITY_OFF 0x200
@@ -38,7 +38,7 @@ void __cdecl d2_ShowStatusBanner(char*);
 
 /* ADDRESS: GOLDTL 0x004d15c0 */
 /* ADDRESS: GOLDDE 0x004be8b0 */
-char __cdecl cut_DispatchTacticalOrder(char* context, char* targetEntity)
+char cut_DispatchTacticalOrder(char* context, char* targetEntity)
 {
 	TACTICAL_SLOT_PKT l;
 	TACTICAL_SLOT_PKT* e;

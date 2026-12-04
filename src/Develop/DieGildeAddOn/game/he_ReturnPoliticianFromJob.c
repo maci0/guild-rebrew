@@ -22,13 +22,13 @@ struct obj {
 
 extern unsigned short gm_GameTimeHour;
 
-struct obj* __cdecl gm_LookupEntityRecordById(int);
+struct obj* gm_LookupEntityRecordById(int);
 
-int __cdecl gm_IsEntityAtBuilding(struct obj*, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
+int gm_IsEntityAtBuilding(struct obj*, int);
+void cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0053f9c0 */
-int __cdecl he_ReturnPoliticianFromJob(struct slot* s)
+int he_ReturnPoliticianFromJob(struct slot* s)
 {
 	struct obj* o;
 	int r;

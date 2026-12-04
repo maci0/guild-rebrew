@@ -4,10 +4,10 @@
 #include <stdio.h>
 #include "Develop/Units/Msx/msx.h"
 
-int __cdecl sb_StartVoice(char* o, int a, int b);
+int sb_StartVoice(char* o, int a, int b);
 
 /* ADDRESS: GOLDDE 0x00416ff0 */
-void __cdecl d3snd_PlaySource(char* r, int a2, int a3, int a4)
+void d3snd_PlaySource(char* r, int a2, int a3, int a4)
 {
 	char buf[0x100];
 

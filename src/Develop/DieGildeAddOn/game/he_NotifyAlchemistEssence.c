@@ -4,11 +4,11 @@
 extern char g_6ab528[];
 
 
-void __cdecl io_FormatTextBuffer(void*, int, void*, void*, int);
-void __cdecl he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
+void io_FormatTextBuffer(void*, int, void*, void*, int);
+void he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
 
 /* ADDRESS: GOLDDE 0x00597b20 */
-void __cdecl he_NotifyAlchemistEssence(ENTITY_SLOT* slot, ENTITY_SLOT* actor, OBJECT_INSTANCE* building, int essenceId)
+void he_NotifyAlchemistEssence(ENTITY_SLOT* slot, ENTITY_SLOT* actor, OBJECT_INSTANCE* building, int essenceId)
 {
 	char t;
 

@@ -34,14 +34,14 @@ struct house {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char* lpObjektePROT;
 
-char* __cdecl gm_SearchTable67(int);
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
-void __cdecl gm_AddTime(struct pos14*, int, int, int);
-void __cdecl he_AssignActionSlot(char*, int, int, char*);
-float __cdecl gm_CalcAvgEntityFavor(int, int, char*);
+char* gm_SearchTable67(int);
+void io_FormatTextBuffer(char*, char*, ...);
+void gm_AddTime(struct pos14*, int, int, int);
+void he_AssignActionSlot(char*, int, int, char*);
+float gm_CalcAvgEntityFavor(int, int, char*);
 
 /* ADDRESS: GOLDDE 0x005576d0 */
-void __cdecl he_AllocProduktion(char* e)
+void he_AllocProduktion(char* e)
 {
 	char buf[0x200];
 	char* g;

@@ -11,19 +11,19 @@ typedef struct Rec {
 #pragma pack(pop)
 
 
-unsigned short __cdecl gm_RandomMod(int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_HasActiveSpecialObject(void*, int);
-unsigned short* __cdecl gm_QueryEntities(int, int, int);
-unsigned short* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void __cdecl io_FormatTextBuffer(char*, int, int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+unsigned short gm_RandomMod(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int gm_HasActiveSpecialObject(void*, int);
+unsigned short* gm_QueryEntities(int, int, int);
+unsigned short* gm_NextEntityQueryMatch(void);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+void io_FormatTextBuffer(char*, int, int);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 
 /* ADDRESS: GOLDTL 0x004bb0b0 */
 /* ADDRESS: GOLDDE 0x004a9120 */
-int __cdecl gm_HandleEntityMsg38(int* request)
+int gm_HandleEntityMsg38(int* request)
 {
 	unsigned short* found[6];
 	char buf[0x100];

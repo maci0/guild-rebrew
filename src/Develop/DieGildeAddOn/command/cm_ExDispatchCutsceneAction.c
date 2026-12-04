@@ -3,15 +3,15 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include "Develop/DieGildeAddOn/command/cutscene_action_ids.h"
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-void __cdecl cut_SyncEntityTransform(char*, float*, float*, int);
-void __cdecl cut_CancelActorActions(int*);
+char* gm_LookupEntityRecordIn32SlotTable(int);
+void cut_SyncEntityTransform(char*, float*, float*, int);
+void cut_CancelActorActions(int*);
 
 
 /* ADDRESS: GOLD 0x004cc7b0 */
 /* ADDRESS: GOLDTL 0x004cd330 */
 /* ADDRESS: GOLDDE 0x004bab10 */
-int __cdecl cm_ExDispatchCutsceneAction(unsigned char* command, char* result)
+int cm_ExDispatchCutsceneAction(unsigned char* command, char* result)
 {
 	char* e;
 

@@ -11,11 +11,11 @@ typedef struct Query {
 // SIZE 0x220
 
 
-int __cdecl gm_CheckPrivilege(int k, char* e, Query* q);
-int __cdecl gm_CanBuildBuildingType(int k, int id);
+int gm_CheckPrivilege(int k, char* e, Query* q);
+int gm_CanBuildBuildingType(int k, int id);
 
 /* ADDRESS: GOLDDE 0x004935b0 */
-int __cdecl ai_PrepareBuildSite(char* action, char* e, char* mode, char* cmd, char* out, int want)
+int ai_PrepareBuildSite(char* action, char* e, char* mode, char* cmd, char* out, int want)
 {
 	Query q;
 	int k;

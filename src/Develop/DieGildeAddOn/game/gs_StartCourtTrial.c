@@ -35,13 +35,13 @@ typedef struct Ent {
 extern char* gm_RichterKatholisch;
 extern char* gm_RichterEvangelisch;
 
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
-unsigned char* __cdecl gm_AddObjekt(void);
-int __cdecl gm_RandomMod(int);
-void __cdecl cm_SendCopyEntityData(Msg*);
+unsigned char* gm_StartFilteredEntitySearch(int, ...);
+unsigned char* gm_AddObjekt(void);
+int gm_RandomMod(int);
+void cm_SendCopyEntityData(Msg*);
 
 /* ADDRESS: GOLDDE 0x005bb500 */
-int __cdecl gs_StartCourtTrial(Ent* ent, Ent* other, int count, int flag)
+int gs_StartCourtTrial(Ent* ent, Ent* other, int count, int flag)
 {
 	unsigned short ids[4];
 	int out;

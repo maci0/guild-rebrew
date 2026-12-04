@@ -11,7 +11,7 @@ typedef struct
 
 extern char* d2_Controls;
 
-void __cdecl d2_SetElementEnabled(int, int);
+void d2_SetElementEnabled(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
@@ -24,7 +24,7 @@ typedef struct D2_CONTROL_TL {
 #define d2_Controls g_00f8f080
 #endif
 /* ADDRESS: GOLDDE 0x00572440 */
-int __cdecl d2_UpdateRentGraveOptions(char* building, int unlockedCount, int unused, int* controlIds, int* selectedIndex)
+int d2_UpdateRentGraveOptions(char* building, int unlockedCount, int unused, int* controlIds, int* selectedIndex)
 {
 	int r;
 	int sel;

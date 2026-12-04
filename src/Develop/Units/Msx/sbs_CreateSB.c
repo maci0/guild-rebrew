@@ -2,11 +2,11 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_678fd0[];
-void __cdecl sbs_DestroySB(void);
-char* __cdecl m_alloc(int size, char* tag);
-char* __cdecl strncpy(char* dst, const char* src, unsigned int n);
+void sbs_DestroySB(void);
+char* m_alloc(int size, char* tag);
+char* strncpy(char* dst, const char* src, unsigned int n);
 
-int __cdecl sbs_CreateSB(char* s)
+int sbs_CreateSB(char* s)
 {
 	int n;
 

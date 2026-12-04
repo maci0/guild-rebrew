@@ -4,17 +4,17 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-unsigned short __cdecl gm_RandomMod(unsigned short n);
-void __cdecl gm_AddTime(void* clock, int arg2, int arg3, int arg4);
-void __cdecl gm_ModifyHealth(int a, int b);
-void __cdecl io_FormatTextBuffer(int a, int b, ...);
-void __cdecl he_PostEntityMessage(int a, int b, void* buf, int d, int e, void* f);
-void __cdecl he_FreeAction(char* a);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+unsigned short gm_RandomMod(unsigned short n);
+void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
+void gm_ModifyHealth(int a, int b);
+void io_FormatTextBuffer(int a, int b, ...);
+void he_PostEntityMessage(int a, int b, void* buf, int d, int e, void* f);
+void he_FreeAction(char* a);
 
 
 /* ADDRESS: GOLDDE 0x00563810 */
-void __cdecl he_UpdateEvent0a3(char* a)
+void he_UpdateEvent0a3(char* a)
 {
 	ENTITY_SLOT* e;
 	int v;

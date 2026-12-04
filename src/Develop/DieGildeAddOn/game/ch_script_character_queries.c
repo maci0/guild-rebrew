@@ -1,10 +1,10 @@
 extern char g_6b7e98[];
 #include "Develop/DieGildeAddOn/game/ch_script.h"
-int __cdecl d3_FindSceneObject(int, int, int, int);
-void __cdecl evt_LogScriptError(void*, int, char*);
+int d3_FindSceneObject(int, int, int, int);
+void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDDE 0x0040cd00 */
-int __cdecl CharacterSitting(char** object)
+int CharacterSitting(char** object)
 {
     unsigned char* p;
 
@@ -25,7 +25,7 @@ int __cdecl CharacterSitting(char** object)
 
 /* ADDRESS: GOLDDE 0x0040cd40 */
 /* ADDRESS: GOLD 0x0040d010 */
-int __cdecl GetCharacterSubObjectHandle(char** character, int* selector)
+int GetCharacterSubObjectHandle(char** character, int* selector)
 {
 	char* p;
 

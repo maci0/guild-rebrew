@@ -28,16 +28,16 @@ extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* Release the client path/mode tables and reset the scene clock state. */
 
-void __cdecl d3_DestroyObject(int);
-void __cdecl sb_ReleaseSampleBank(int);
-void __cdecl gv_SpawnIfPending(int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl ch_DestroyCharacter(int);
-void __cdecl d2_SetMouseTooltip(char*);
+void d3_DestroyObject(int);
+void sb_ReleaseSampleBank(int);
+void gv_SpawnIfPending(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void ch_DestroyCharacter(int);
+void d2_SetMouseTooltip(char*);
 
 /* ADDRESS: GOLDTL 0x004d2a60 */
 /* ADDRESS: GOLDDE 0x004bfd50 */
-void __cdecl cut_CleanupCombatScene(int dlg)
+void cut_CleanupCombatScene(int dlg)
 {
 	int i;
 	int v;

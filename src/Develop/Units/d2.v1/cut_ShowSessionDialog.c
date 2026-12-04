@@ -9,19 +9,19 @@ extern char* d2_CurrentWindow;
 extern char str_cutscenes_sitzungen[20];
 extern char str_ia_1N3_A[12];
 
-int __cdecl amt_FindOfficeSlotByKey(char*, void*);
-int __cdecl amt_GetRoleTemplate(int, void*);
-int __cdecl amt_CollectOfficeCandidates(int, int, void*);
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl ai_SelectOfficeCandidate(char*, int, int*, void*);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterForm(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, char*);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int amt_FindOfficeSlotByKey(char*, void*);
+int amt_GetRoleTemplate(int, void*);
+int amt_CollectOfficeCandidates(int, int, void*);
+char* gm_LookupEntityRecordById(int);
+int ai_SelectOfficeCandidate(char*, int, int*, void*);
+int d2_LoadForm(int, int, char*);
+void d2_CenterForm(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, char*);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLDDE)
 #define SESSION_FRAME_CALLBACK ((void*)0x4c8d00)
@@ -31,7 +31,7 @@ void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x004dc3a0 */
 /* ADDRESS: GOLDDE 0x004c8e70 */
-int __cdecl cut_ShowSessionDialog(char* a0, ENTITY_SLOT* a1, int* entityIds, int* a3)
+int cut_ShowSessionDialog(char* a0, ENTITY_SLOT* a1, int* entityIds, int* a3)
 {
 	char info[0x18];
 	char buf[24];

@@ -19,16 +19,16 @@ extern char s_681664[];
 extern char s_681658[];
 extern char s_68149c[];
 
-char* __cdecl d3sm_CreateMap(int* a1, int n, int a3);
-void __cdecl gv_Free3Fields(char* p);
-int __cdecl lc_GetBauplatzPrefix(int a1, char* out);
-int __cdecl d3_TransformPoint(char* object, char* pos, float* result);
-char __cdecl d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (__cdecl* cb)(char*, char*), char* ctx);
-char* __cdecl d3_FindSceneObject(char* o, int flags, char* ptr, char* name);
-char __cdecl d3sm_3D2SuperMap(char* map, float* pos, int* x, int* y, int* z);
+char* d3sm_CreateMap(int* a1, int n, int a3);
+void gv_Free3Fields(char* p);
+int lc_GetBauplatzPrefix(int a1, char* out);
+int d3_TransformPoint(char* object, char* pos, float* result);
+char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (* cb)(char*, char*), char* ctx);
+char* d3_FindSceneObject(char* o, int flags, char* ptr, char* name);
+char d3sm_3D2SuperMap(char* map, float* pos, int* x, int* y, int* z);
 /* ADDRESS: GOLDTL 0x004bd4e0 */
 /* ADDRESS: GOLDDE 0x004ab060 */
-int __cdecl rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
+int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 {
 	char name[0x40];
 	char ctx[0x54];

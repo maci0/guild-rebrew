@@ -2,11 +2,11 @@
 
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
 extern char* evt_CurrentScript;
-EVT_SCRIPT_RECORD* __cdecl evt_LoadGfxScript(int id);
-void __cdecl evt_CallScriptFunction(char* o, int n, ...);
+EVT_SCRIPT_RECORD* evt_LoadGfxScript(int id);
+void evt_CallScriptFunction(char* o, int n, ...);
 
 /* ADDRESS: GOLDDE 0x0040b340 */
-char* __cdecl ecmd_RunScriptInt(int* a, int* b)
+char* ecmd_RunScriptInt(int* a, int* b)
 {
 	EVT_SCRIPT_RECORD* o;
 

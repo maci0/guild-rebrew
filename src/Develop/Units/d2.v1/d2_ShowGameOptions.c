@@ -2,21 +2,21 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_CenterForm(int, int);
-int __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetSlotVisibility(int, int);
-void __cdecl d2_SetValueGaugeLabel(int, int);
-void __cdecl d2_SetValueGaugeStepLabels(int, int, ...);
-void __cdecl d2_CreateButtonRow(int, int, int *, int, ...);
-int __cdecl main_RunFrameLoop(void *, int);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl d2_GetControlValue(int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char *);
+void d2_CenterForm(int, int);
+int d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+void d2_SetOverlayAnimation(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetSlotVisibility(int, int);
+void d2_SetValueGaugeLabel(int, int);
+void d2_SetValueGaugeStepLabels(int, int, ...);
+void d2_CreateButtonRow(int, int, int *, int, ...);
+int main_RunFrameLoop(void *, int);
+void d2_SetFormVisibility(int, int);
+int d2_GetControlValue(int);
+void d2_DestroyForm(int);
 
 
 extern char str_menu_options_game[18];
@@ -29,7 +29,7 @@ extern char str_menu_options_game[18];
 #endif
 /* ADDRESS: GOLDTL 0x005e3520 */
 /* ADDRESS: GOLDDE 0x005c4a70 */
-void __cdecl d2_ShowGameOptions(void)
+void d2_ShowGameOptions(void)
 {
   int v1, sel0, sel1, selection[2];
   unsigned int v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, v13, v14, v15, v16;

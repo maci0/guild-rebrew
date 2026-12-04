@@ -15,10 +15,10 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-ent2c* __cdecl gm_FindOrCreateEntitySlot(char*, char*);
+char* gm_LookupEntityRecordIn32SlotTable(int);
+ent2c* gm_FindOrCreateEntitySlot(char*, char*);
 
-void __cdecl cut_AssignIdleCombatOrders(char* team)
+void cut_AssignIdleCombatOrders(char* team)
 {
 	char* teamSlot;
 	int* base;

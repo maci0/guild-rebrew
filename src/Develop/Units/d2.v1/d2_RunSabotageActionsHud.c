@@ -1,6 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 typedef struct
@@ -27,20 +27,20 @@ extern char s_6aa700[];
 extern char s_6aa6e4[];
 extern char s_6aa6d0[];
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
-int __cdecl d2_OpenTargetPicker(Req*, char*, int, void*);
-void __cdecl d2_RunTalenteDialog(int, int, int);
-void __cdecl d2_OpenPaymentTargetPicker(int);
-void __cdecl d2_RunSabotageDialog(void);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
+int d2_OpenTargetPicker(Req*, char*, int, void*);
+void d2_RunTalenteDialog(int, int, int);
+void d2_OpenPaymentTargetPicker(int);
+void d2_RunSabotageDialog(void);
 
 /* The first request's zero-fill is the original's hand-written block-fill
  * prelude; recorded C memset probes did not emit it (archived docs/codegen-walls.md
  * section 6b). */
 /* ADDRESS: GOLDDE 0x00584540 */
-void __cdecl d2_RunSabotageActionsHud(int entity, int mode)
+void d2_RunSabotageActionsHud(int entity, int mode)
 {
 	int a;
 	int b;

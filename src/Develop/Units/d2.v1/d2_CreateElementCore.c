@@ -1,9 +1,9 @@
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
 extern int g_772504,d2_ClipLeft,d2_ClipRight,g_7725fc,d2_ClipBottom,d2_DefaultFont,d2_ResourceOffset;
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl d2_ResolveResourceEntry(int, int*, int*);
-int __cdecl d2_AllocAnimationSlot(int, int, int, int);
-D2_SHAPE_ENTRY* __cdecl d2_GetBankEntry(int, int);
+int d2_ResolveResourceEntry(int, int*, int*);
+int d2_AllocAnimationSlot(int, int, int, int);
+D2_SHAPE_ENTRY* d2_GetBankEntry(int, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLDDE)
 #define ELEMENT_SLOT_LIMIT 0x300
@@ -12,7 +12,7 @@ D2_SHAPE_ENTRY* __cdecl d2_GetBankEntry(int, int);
 #endif
 /* ADDRESS: GOLDTL 0x004699c0 */
 /* ADDRESS: GOLDDE 0x0045d2e0 */
-int __cdecl d2_CreateElementCore(unsigned int x, int y, int resourceId)
+int d2_CreateElementCore(unsigned int x, int y, int resourceId)
 {
 	int v4;
 	int n;

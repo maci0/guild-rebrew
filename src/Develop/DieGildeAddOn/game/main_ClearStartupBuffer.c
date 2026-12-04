@@ -9,7 +9,7 @@
 #endif
 
 /* ADDRESS: GOLDDE 0x00576300 */
-void __cdecl main_ClearStartupBuffer(void)
+void main_ClearStartupBuffer(void)
 {
 	memset((void*) CLEARED_BLOCK, 0, 0x4000);
 }

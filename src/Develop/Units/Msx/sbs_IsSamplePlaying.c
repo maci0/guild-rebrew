@@ -1,6 +1,6 @@
 #include "Develop/Units/Msx/msx.h"
 
-int __cdecl sbs_IsSamplePlaying(void)
+int sbs_IsSamplePlaying(void)
 {
 	int r;
 

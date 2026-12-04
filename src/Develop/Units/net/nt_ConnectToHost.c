@@ -9,7 +9,7 @@ extern unsigned char* g_14cbca8;
 extern unsigned short g_14cbcae;
 
 /* ADDRESS: GOLD 0x00424990 */
-int __cdecl nt_ConnectToHost(const char* host, unsigned short port)
+int nt_ConnectToHost(const char* host, unsigned short port)
 {
     WSADATA startup;
     unsigned long value;

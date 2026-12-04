@@ -27,14 +27,14 @@ extern int g_6b7f9c;
 #include "txt_text_buffer.h"
 #include "Develop/Units/vfs/vfs.h"
 
-char* __cdecl m_alloc(int size, char* tag);
-void __cdecl m_FreeTracked(void* p);
-void __cdecl ReportClientMessage(char* msg);
-char* __cdecl fcn_0064e790(char* s, int c);
-char* __cdecl fgets(char* buf, int n, FILE* f);
-char* __cdecl fcn_0064e2f9(char* path, char* mode);
-int __cdecl fputs(char* s, FILE* f);
-char* __cdecl strncat(char* dst, char* src, int n);
+char* m_alloc(int size, char* tag);
+void m_FreeTracked(void* p);
+void ReportClientMessage(char* msg);
+char* fcn_0064e790(char* s, int c);
+char* fgets(char* buf, int n, FILE* f);
+char* fcn_0064e2f9(char* path, char* mode);
+int fputs(char* s, FILE* f);
+char* strncat(char* dst, char* src, int n);
 
 /* Reads the stdio EOF flag at FILE+0xc. */
 #define STREAM_FLAG(f) (*(int*) ((char*) (f) + 0xc))
@@ -43,7 +43,7 @@ char* __cdecl strncat(char* dst, char* src, int n);
 
 /* ADDRESS: GOLDTL 0x0042bf20 */
 /* ADDRESS: GOLDDE 0x00425eb0 */
-int __cdecl txt_OpenText(char* definitionPath, char* writeHeader)
+int txt_OpenText(char* definitionPath, char* writeHeader)
 {
 	int v10;
 	int v14;

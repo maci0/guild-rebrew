@@ -5,7 +5,7 @@
 extern char* g_f8f080;
 
 /* ADDRESS: GOLD 0x00475a90 */
-void __cdecl d2_ApplyElementEnabled(int id, int flag)
+void d2_ApplyElementEnabled(int id, int flag)
 {
     GuiEnt* e;
     GOLD_GUI_WINDOW* w;

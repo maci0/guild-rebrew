@@ -30,14 +30,14 @@ extern VFS_DIR* vfs_RootDir;
 extern AM_METHOD_DATA am_Methods[];
 extern char* g_77481c;
 
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, VFS_DIR* root);
-unsigned int __cdecl vfs_fwrite(void* data, int size, int count, char* f);
-unsigned int __cdecl vfs_ReadData(char* buf, int size, int count, char* f);
-void __cdecl CloseVfsStream(char* f);
+void* vfs_Tfopen(const char* name, const char* mode, VFS_DIR* root);
+unsigned int vfs_fwrite(void* data, int size, int count, char* f);
+unsigned int vfs_ReadData(char* buf, int size, int count, char* f);
+void CloseVfsStream(char* f);
 
 /* ADDRESS: GOLDTL 0x00494820 */
 /* ADDRESS: GOLDDE 0x004832e0 */
-int __cdecl am_InitMethods(void)
+int am_InitMethods(void)
 {
 	AM_METHOD_DATA tmp;
 	unsigned int nmeth;

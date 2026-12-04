@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 
-void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
+void d3_VisitSceneObjects(int, int, int, void*, void*);
 
-void __cdecl d3_ComputeSceneBoundingBox(float* mn, float* mx)
+void d3_ComputeSceneBoundingBox(float* mn, float* mx)
 {
 	float bb[8];
 

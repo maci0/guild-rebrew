@@ -12,22 +12,22 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-void* __cdecl FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
-int __cdecl gv_IsGraveSlotFree(void*, int*);
-void __cdecl gm_SubObjectNoKill(int, int, int);
-void __cdecl gm_AddObjekt(int, int, int);
-void __cdecl he_NotifyFriedhofEvent08(char*, void*, void*, int, int, int);
+void* FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
+int gv_IsGraveSlotFree(void*, int*);
+void gm_SubObjectNoKill(int, int, int);
+void gm_AddObjekt(int, int, int);
+void he_NotifyFriedhofEvent08(char*, void*, void*, int, int, int);
 
 #define MAXV(a, b) (((a) > (b)) ? (a) : (b))
 #define MINV(a, b) (((a) < (b)) ? (a) : (b))
 
-double __cdecl log10(double x);
-int __cdecl gm_AmountToUnits(int a, unsigned char k);
-int __cdecl gm_ConvertUnitsToAmount(int a, unsigned char k);
+double log10(double x);
+int gm_AmountToUnits(int a, unsigned char k);
+int gm_ConvertUnitsToAmount(int a, unsigned char k);
 
 /* ADDRESS: GOLDTL 0x004f25a0 */
 /* ADDRESS: GOLDDE 0x004de660 */
-int __cdecl gv_RentGravePlot(char* req)
+int gv_RentGravePlot(char* req)
 {
 	BUILDING_RECORD* entity1;
 	ENTITY_SLOT* entity2;
@@ -92,7 +92,7 @@ int __cdecl gv_RentGravePlot(char* req)
 
 /* ADDRESS: GOLDTL 0x004f45b0 */
 /* ADDRESS: GOLDDE 0x004e0670 */
-int __cdecl gm_CalcScaledWealthValue(unsigned short* e)
+int gm_CalcScaledWealthValue(unsigned short* e)
 {
 	double x;
 	int pr;

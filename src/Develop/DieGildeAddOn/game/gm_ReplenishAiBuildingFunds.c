@@ -7,12 +7,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
 
-int __cdecl gm_AccumulateTyped2(ENTITY_RECORD*);
-int __cdecl cm_RequestMoveCredits(int, int, char, int);
-void __cdecl cm_StepCommandQueue(void);
+int gm_AccumulateTyped2(ENTITY_RECORD*);
+int cm_RequestMoveCredits(int, int, char, int);
+void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLDDE 0x0052dbd0 */
-void __cdecl gm_ReplenishPersonFunds(void)
+void gm_ReplenishPersonFunds(void)
 {
 	int cmd_handle;
 	int batch_count;

@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 // SIZE 0x50
@@ -14,14 +14,14 @@ typedef struct {
 	int id;
 } Req;
 
-int __cdecl d2_CheckOwnerBlocked(int);
-void __cdecl d2_InitPlayerBar(int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ShowBriberyDialog(void);
-void __cdecl d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
+int d2_CheckOwnerBlocked(int);
+void d2_InitPlayerBar(int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_ShowBriberyDialog(void);
+void d2_RunCityScrollMapDialog(int, Req*, char*, void*, int);
 
 /* ADDRESS: GOLDDE 0x00582c50 */
-void __cdecl d2_SelectBriberyTarget(int e)
+void d2_SelectBriberyTarget(int e)
 {
 	Req req;
 	char text[0x400];

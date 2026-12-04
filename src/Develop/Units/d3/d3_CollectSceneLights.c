@@ -17,10 +17,10 @@ extern int g_6b86f0;
 extern int g_6b86f4;
 extern int g_6b86f8;
 
-void __cdecl d3_VisitSceneObjects(int, int, int, void*, int);
+void d3_VisitSceneObjects(int, int, int, void*, int);
 
 /* ADDRESS: GOLDDE 0x00446890 */
-void __cdecl d3_CollectSceneLights(int ctx, unsigned char mask)
+void d3_CollectSceneLights(int ctx, unsigned char mask)
 {
 	int i;
 

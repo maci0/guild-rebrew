@@ -5,27 +5,27 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-void __cdecl io_FormatTextBuffer(char*, int, int);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
-void __cdecl d3snd_QueueSound(int, int, char*, int, int);
-void __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl d2_RunCityScrollMapDialog(int, int*, int, int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-void __cdecl d2_CreateGuiWindow(int, int, int, int);
-void __cdecl d2_SetValueGaugeLabel(int, int);
-void __cdecl d2_SetValueGaugeStepLabels(int, int, int, int, int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_GetControlValue(int);
-int __cdecl d2_CheckActionBlocker(int, int);
-void __cdecl cm_SendCopyEntityData(int*);
-int __cdecl main_RunFrameLoop(int, int);
-void __cdecl d2_DestroyForm(int);
+void io_FormatTextBuffer(char*, int, int);
+int he_StartHandlungSearch(int, int, int, int, int);
+void d3snd_QueueSound(int, int, char*, int, int);
+void d2_ShowModalMessageBox(char*, int);
+int d2_RunCityScrollMapDialog(int, int*, int, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+void d2_CreateGuiWindow(int, int, int, int);
+void d2_SetValueGaugeLabel(int, int);
+void d2_SetValueGaugeStepLabels(int, int, int, int, int);
+int d2_GetWindowListItem(int, int, int);
+int d2_GetControlValue(int);
+int d2_CheckActionBlocker(int, int);
+void cm_SendCopyEntityData(int*);
+int main_RunFrameLoop(int, int);
+void d2_DestroyForm(int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* The reference frame keeps EBP; /O2 /Gd omits the frame pointer, so restore
  * it here instead of overriding the locked CFLAGS. */
@@ -76,7 +76,7 @@ void __cdecl d2_DestroyForm(int);
 #endif
 /* ADDRESS: GOLDTL 0x0058dbe0 */
 /* ADDRESS: GOLDDE 0x005738a0 */
-void __cdecl d2_OpenFriedhofFogDialog(int building)
+void d2_OpenFriedhofFogDialog(int building)
 {
 	int query[0x14];
 	char text[1024];

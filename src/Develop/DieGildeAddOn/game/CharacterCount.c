@@ -7,7 +7,7 @@
 /* ADDRESS: GOLD 0x0040cd70 */
 /* ADDRESS: GOLDTL 0x0040dca0 */
 /* ADDRESS: GOLDDE 0x0040caa0 */
-int __cdecl CharacterCount(void)
+int CharacterCount(void)
 {
 	int i;
 	int n;

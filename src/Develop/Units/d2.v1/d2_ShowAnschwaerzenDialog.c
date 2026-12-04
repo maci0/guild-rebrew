@@ -15,23 +15,23 @@ extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char g_6ac494[];
 
-int __cdecl d2_CheckActionBlocker(void*, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-unsigned short* __cdecl d2_OpenTargetPicker(int*, char*, int, int);
-int __cdecl CountMatchingStraftatEntries(int, unsigned short);
-void __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl d2_LoadForm(int, int, void*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl cm_SendCopyEntityData(char* msg);
-void __cdecl d2_DestroyForm(int);
+int d2_CheckActionBlocker(void*, int);
+void io_FormatTextBuffer(void*, int, ...);
+unsigned short* d2_OpenTargetPicker(int*, char*, int, int);
+int CountMatchingStraftatEntries(int, unsigned short);
+void d2_ShowModalMessageBox(char*, int);
+int d2_LoadForm(int, int, void*);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int main_RunFrameLoop(void*, int);
+void cm_SendCopyEntityData(char* msg);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005a2ed0 */
-void __cdecl d2_ShowAnschwaerzenDialog(int selected_obj)
+void d2_ShowAnschwaerzenDialog(int selected_obj)
 {
 	int cancel_btn;
 	int confirm_btn;

@@ -59,40 +59,40 @@ extern int gm_TargetPersonTypeMask;
 extern int g_66601c;
 extern char g_6811b0[];
 
-unsigned short* __cdecl gm_QueryEntities(int container, int count, int arg, int arg2);
-char* __cdecl cm_GetCommandResult(int rc);
-int __cdecl cm_PollCommandQueue(void);
-int __cdecl cm_ExecCommand(void);
-int __cdecl cm_RequestAllocThemaPredigt(int entity_id, tag7 key);
-int __cdecl cm_SendCopyEntityData(SERMON_ACTION_PKT* m);
-int __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_BeginPacketFieldDelta(char* base, int entity_id);
-int __cdecl cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, char* src);
-char* __cdecl he_StartHandlungSearch(int kind, int first, int id, int arg, int entity_id);
-char* __cdecl gm_LookupEntityRecordById(int description_id);
-int __cdecl d2_LoadForm(int x, int y, char* title);
-int __cdecl d2_SetOverlayAnimation(int a1, int a2);
-void __cdecl d2_CenterDialogWindows(int dlg);
-void __cdecl d2_DestroyForm(int dlg);
-void __cdecl d2_SetForm(int dlg, int page);
-int __cdecl d2_GetWindowListItem(int dlg, int page, int id);
-void __cdecl d2_SetElementEnabled(int button, int state);
-int __cdecl d2_ClearWindowChildren(int win, int keep);
-void __cdecl d2_InitWindowBounds(int win);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(void* fn, int msg);
-int __cdecl d2_CheckActionBlocker(char* house, int mode);
-void __cdecl gm_ModifyHealth(int id, int amount);
-int __cdecl d2_BuildPersonStatusDesc(SERMON_TARGET_SEL* sel);
-int __cdecl d2_DrawPersonCard(int x, int y, int win, int id, SERMON_TARGET_SEL* sel, int flag);
-int __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-char* __cdecl d2_OpenTargetPicker(void* m, char* text, int a2, int a3);
-int __cdecl gm_RandomMod(unsigned short range);
+unsigned short* gm_QueryEntities(int container, int count, int arg, int arg2);
+char* cm_GetCommandResult(int rc);
+int cm_PollCommandQueue(void);
+int cm_ExecCommand(void);
+int cm_RequestAllocThemaPredigt(int entity_id, tag7 key);
+int cm_SendCopyEntityData(SERMON_ACTION_PKT* m);
+int cm_RequestChangeAttribute(void);
+void cm_BeginPacketFieldDelta(char* base, int entity_id);
+int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, char* src);
+char* he_StartHandlungSearch(int kind, int first, int id, int arg, int entity_id);
+char* gm_LookupEntityRecordById(int description_id);
+int d2_LoadForm(int x, int y, char* title);
+int d2_SetOverlayAnimation(int a1, int a2);
+void d2_CenterDialogWindows(int dlg);
+void d2_DestroyForm(int dlg);
+void d2_SetForm(int dlg, int page);
+int d2_GetWindowListItem(int dlg, int page, int id);
+void d2_SetElementEnabled(int button, int state);
+int d2_ClearWindowChildren(int win, int keep);
+void d2_InitWindowBounds(int win);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(void* fn, int msg);
+int d2_CheckActionBlocker(char* house, int mode);
+void gm_ModifyHealth(int id, int amount);
+int d2_BuildPersonStatusDesc(SERMON_TARGET_SEL* sel);
+int d2_DrawPersonCard(int x, int y, int win, int id, SERMON_TARGET_SEL* sel, int flag);
+int io_FormatTextBuffer(char* buf, int id, ...);
+char* d2_OpenTargetPicker(void* m, char* text, int a2, int a3);
+int gm_RandomMod(unsigned short range);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
-void __cdecl d2_UpdateWindowSpriteBounds(int);
-void __cdecl d2_SetElementEnabledVisibility(int, int);
+void d2_UpdateWindowSpriteBounds(int);
+void d2_SetElementEnabledVisibility(int, int);
 #define SERMON_FORM ((char*)0x62bf4c)
 #define SERMON_BOUNDS d2_UpdateWindowSpriteBounds
 #define SERMON_ENABLED d2_SetElementEnabledVisibility
@@ -130,7 +130,7 @@ void __cdecl d2_SetElementEnabledVisibility(int, int);
 /* ADDRESS: GOLD 0x005a2fb0 */
 /* ADDRESS: GOLDTL 0x005ac2d0 */
 /* ADDRESS: GOLDDE 0x00590de0 */
-void __cdecl d2_RunChurchSermonDialog(char* building)
+void d2_RunChurchSermonDialog(char* building)
 {
 	SERMON_ACTION_PKT pkt;
 	char text[0x20];

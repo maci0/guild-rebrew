@@ -50,19 +50,19 @@
 
 extern unsigned short* g_entity_table_end; /* 0x1003546c */
 
-int __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-void __cdecl gm_AssignBuildingOwner(char*, int, int);
-int __cdecl gm_GetBuildingTypeCategory(int);
-int __cdecl gm_CheckStatLevel(int, int);
-int __cdecl gm_GetOppositeStatIndex(int);
+int gm_LookupEntityRecordIn32SlotTable(int);
+int gm_CalcPersonWealth(unsigned short);
+void gm_AssignBuildingOwner(char*, int, int);
+int gm_GetBuildingTypeCategory(int);
+int gm_CheckStatLevel(int, int);
+int gm_GetOppositeStatIndex(int);
 #include "../spiel.h"
 
-void __cdecl gm_AddObjekt(int, int, int);
-void __cdecl gm_KillSpieler(int, int);
-void __cdecl amt_ClearEntityLinks(char*);
+void gm_AddObjekt(int, int, int);
+void gm_KillSpieler(int, int);
+void amt_ClearEntityLinks(char*);
 
-int __cdecl gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
+int gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 {
 	int counter;
 	int owner;

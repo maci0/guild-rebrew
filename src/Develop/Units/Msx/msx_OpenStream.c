@@ -1,14 +1,14 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl msx_FindWaveDriverIndex(int*);
-int __cdecl msx_FindFreeStreamSlot(int*);
+int msx_FindWaveDriverIndex(int*);
+int msx_FindFreeStreamSlot(int*);
 typedef int (__stdcall* AILOpenStreamFn)(int, int, int);
 typedef void (__stdcall* AILLastErrorFn)(void);
 extern AILOpenStreamFn g_662404;
 extern AILLastErrorFn g_6623b8;
 
 /* ADDRESS: GOLDDE 0x004251a0 */
-int __cdecl msx_OpenStream(int* device, int filename, int* outHandle)
+int msx_OpenStream(int* device, int filename, int* outHandle)
 {
 	int r = 0;
 	int i;

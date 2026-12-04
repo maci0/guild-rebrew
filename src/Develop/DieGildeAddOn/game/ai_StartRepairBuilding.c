@@ -1,15 +1,15 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl gm_GetSeasonTreasury(char*, unsigned char);
-int __cdecl gm_CalcBuildingRepairCost(char*, int);
+unsigned short gm_RandomMod(int);
+int gm_GetSeasonTreasury(char*, unsigned char);
+int gm_CalcBuildingRepairCost(char*, int);
 
 
 /* The inventory entry also holds a second function at 0x4978d0 (180 bytes). */
 /* ADDRESS: GOLDTL 0x004976e0 */
 /* ADDRESS: GOLDDE 0x00486160 */
-int __cdecl ai_StartRepairBuilding(int unused, char* e, int unused2, char* out, char* out2)
+int ai_StartRepairBuilding(int unused, char* e, int unused2, char* out, char* out2)
 {
 	int minv;
 	char* best;

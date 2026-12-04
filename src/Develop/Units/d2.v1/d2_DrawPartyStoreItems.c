@@ -37,8 +37,8 @@ extern char str_empty[];
 extern char* d2_Controls;
 extern char* g_14b52c0;
 
-Group* __cdecl gm_QueryEntities(int a, int b, int c, ...);
-int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
+Group* gm_QueryEntities(int a, int b, int c, ...);
+int d2_AddElementToWindow(int x, int y, int id, int win);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
@@ -51,13 +51,13 @@ typedef struct D2_CONTROL_TL {
 	char pad76[0x2ec - 0x76];
 } D2_CONTROL_TL;
 #endif
-void __cdecl d2_SetLabelText(int, char*);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
-Item* __cdecl gm_NextEntityQueryMatch(void);
+void d2_SetLabelText(int, char*);
+float gm_GetSeasonPrice(int, unsigned char);
+void io_FormatTextBuffer(char*, char*, ...);
+Item* gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDDE 0x004c23e0 */
-int __cdecl d2_DrawPartyStoreItems(int x, int y, int mode)
+int d2_DrawPartyStoreItems(int x, int y, int mode)
 {
 	int n;
 	int total;

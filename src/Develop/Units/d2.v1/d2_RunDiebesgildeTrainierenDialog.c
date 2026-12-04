@@ -7,19 +7,19 @@
  
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_ResetTrainingRows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_UpdateTrainingRows(int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_ResetTrainingRows(int);
+void d2_SetOverlayAnimation(int, int);
+void d2_UpdateTrainingRows(int, int);
 
-int __cdecl d2_GetControlValue(int);
+int d2_GetControlValue(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
-void __cdecl d2_RunDiebesgildeTrainierenDialog(int a1)
+void d2_RunDiebesgildeTrainierenDialog(int a1)
 {
 	int dlg;
 	int i;

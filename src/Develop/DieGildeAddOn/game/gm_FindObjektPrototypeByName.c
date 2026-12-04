@@ -10,10 +10,10 @@ typedef struct
 
 extern char* lpObjektePROT;
 
-int __cdecl strcmpi(char*, char*);
+int strcmpi(char*, char*);
 
 /* ADDRESS: GOLDDE 0x004ecad0 */
-int __cdecl gm_FindObjektPrototypeByName(char* name)
+int gm_FindObjektPrototypeByName(char* name)
 {
 	int i;
 

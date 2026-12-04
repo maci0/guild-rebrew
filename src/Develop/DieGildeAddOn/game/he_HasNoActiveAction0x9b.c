@@ -2,11 +2,11 @@
 
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, ...);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, ...);
+HE_ACTION_RECORD* he_fn_Handlung(void);
 
 /* ADDRESS: GOLDDE 0x0055d9b0 */
-int __cdecl he_HasNoActiveAction0x9b(char* b)
+int he_HasNoActiveAction0x9b(char* b)
 {
 	HE_ACTION_RECORD* r;
 

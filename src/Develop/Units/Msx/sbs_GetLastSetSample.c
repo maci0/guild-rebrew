@@ -1,8 +1,8 @@
 
 
-char* __cdecl sbs_FindSet(int);
+char* sbs_FindSet(int);
 
-char* __cdecl sbs_GetLastSetSample(int set_id)
+char* sbs_GetLastSetSample(int set_id)
 {
 	char* p;
 	char* q;

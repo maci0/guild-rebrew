@@ -1,10 +1,10 @@
 extern int g_68b7a0;
-int __cdecl d2_FreeWindowSlot(int);
-void __cdecl d2_DestroyForm(int);
+int d2_FreeWindowSlot(int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004cefe0 */
-void __cdecl d2_DestroyHudForm(void)
+void d2_DestroyHudForm(void)
 {
 	int h;
 	h = *(int*) 0x60cb40;
@@ -16,7 +16,7 @@ void __cdecl d2_DestroyHudForm(void)
 #else
 /* ADDRESS: GOLDTL 0x004d0050 */
 /* ADDRESS: GOLDDE 0x004bd340 */
-void __cdecl d2_DestroyHudForm(void)
+void d2_DestroyHudForm(void)
 {
 	if (*&g_68b7a0 != -1) {
 		d2_DestroyForm(*&g_68b7a0);

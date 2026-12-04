@@ -1,13 +1,13 @@
 #include "Develop/Units/Msx/msx.h"
 extern int d2_TutorialSampleBanks[];
 
-int* __cdecl m_alloc(int size, char* tag);
-void __cdecl d2_FreeTutorialNodes(int);
+int* m_alloc(int size, char* tag);
+void d2_FreeTutorialNodes(int);
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLD 0x00578760 */
 /* ADDRESS: GOLDDE 0x00566ac0 */
-int* __cdecl d2_InitTutorialMainIntro(void)
+int* d2_InitTutorialMainIntro(void)
 {
 	int* intro;
 	char* fdest;

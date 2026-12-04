@@ -85,87 +85,87 @@ extern char g_7e2000[];			/* 0x007e2000 */
 extern char g_6a33dc[];			/* 0x006a33dc */
 extern char gm_GameTime[];			/* 0x007f4c00 */
 
-void __cdecl srv_InitBuildingTypeTable(void);
-void __cdecl hst_SetHistoryScrollModeFlag(int);
-int __cdecl CheckGameDisc(void);
-void __cdecl io_FormatTextBuffer(void*, int);
-int __cdecl d2_ShowModalMessageBox(void*, int);
-void __cdecl d2_RenderAndPresentFrame(void);
-int __cdecl d2_LoadForm(int, int, const char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl nt_InitBroadcastSocket(int);
-void __cdecl nt_ConnectTcp(int, int);
-void __cdecl cm_ResetCommandQueue(void);
-int __cdecl d2_RunNetLobbySetup(void);
-void __cdecl d2_ShowLoadingScreen(void);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_SetProgressPercent(int, int);
-void __cdecl main_PumpWindowMessages(void);
-void __cdecl gm_InitGameSession(void);
-void __cdecl gm_CreateSetupFamily(void);
-void __cdecl gm_ShutdownGameRuntime(void);
-void __cdecl main_FadeOutToBlack(void);
-void __cdecl main_ShutdownEngine(void);
-void __cdecl init_AllocateKind0bSceneSlot(void);
-void __cdecl gm_InitCityAndTradeState(unsigned char);
-void __cdecl init_LocalData(void);
-void __cdecl gm_RestockTownMarket(unsigned char);
-void __cdecl gm_InitStartingBuildingsAndWorkers(void);
-int __cdecl gm_QuerySeason(void*);
-void __cdecl gm_UpdateWeatherAndSky(void*, int);
-void __cdecl d3_ResetWorldSceneState(void);
-void __cdecl d2_RestoreHudPanels(void);
-void __cdecl gm_BeginPlayerTurn(void);
-int __cdecl cm_RequestSysMessage(int, void*);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl sv_WaitForNetworkSync(int);
-void __cdecl cm_BeginCommandSync(void);
-void __cdecl cm_EndCommandSync(void);
-int __cdecl cm_AreQueuedCommandsDone(void);
-void __cdecl he_PostSimPersonal(void);
-void __cdecl he_RestartMarktSupervisor(void);
-void __cdecl he_RestartAction0xa6(void);
-void __cdecl he_ClearActivePlayerActions(void);
-void __cdecl d2_ToggleActionPopupBar(int);
-void __cdecl d2_RunWorldHudLoop(void);
-void __cdecl tb_SetCallbackPaused(void*, int);
-void __cdecl gm_AddTime(void*, int, int, int);
-void __cdecl sim_SetSyncParams(void*, int, int, int);
-int __cdecl cm_RequestUpdateGameTime(void*);
-void __cdecl d2_RunRoundSummaryDialog(void);
-int __cdecl amt_ProcessOfficeElections(void);
-void __cdecl amt_SyncAllOfficeSlots(void);
-int __cdecl cm_EnqueueStagedPacket(void*);
-void __cdecl gm_RunRoundUpdate(void);
-void __cdecl cm_RequestMoveCredits(int, int, int, int);
-int __cdecl gm_ConvertUnitsToAmount(int, int);
-void __cdecl ls_LoadNetworkGame(void*);
-void __cdecl ls_StartNetworkGame(void*);
-void* __cdecl _wfopen(char*, const char*);
-int __cdecl fcn_0064e30c(void*);
-void* __cdecl m_alloc(int, const char*);
-void __cdecl m_FreeTracked(void*);
-void __cdecl ls_SaveGame(char*, char*, int);
-void __cdecl d2_LoadCityMapImage(void);
-void __cdecl d2_InitDefaultBookmarks(void);
-void __cdecl d3_RebuildWorldScene(void);
-void __cdecl d3_RebuildSceneQuadtree(void);
-void __cdecl gm_ApplyGameSettings(void);
-void __cdecl d3_SetViewport(float, float, float, float, int, int, int, int, int);
-int __cdecl gm_SearchTable67(int);
-int __cdecl gm_FindRecordById(int);
-void __cdecl init_LoadObjektScene(int);
-void __cdecl init_LoadGebaeudeScene(int);
-void __cdecl d2_EnterBuildingObjekt(void*, int, void*);
-void __cdecl cm_SendCopyEntityData(void*);
-void* __cdecl d2_GetHudThemeResourceId(void);
-void __cdecl d2_InitHudPanels(void*);
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl main_RundenBeginn(void);
+void srv_InitBuildingTypeTable(void);
+void hst_SetHistoryScrollModeFlag(int);
+int CheckGameDisc(void);
+void io_FormatTextBuffer(void*, int);
+int d2_ShowModalMessageBox(void*, int);
+void d2_RenderAndPresentFrame(void);
+int d2_LoadForm(int, int, const char*);
+void d2_CenterDialogWindows(int);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+void nt_InitBroadcastSocket(int);
+void nt_ConnectTcp(int, int);
+void cm_ResetCommandQueue(void);
+int d2_RunNetLobbySetup(void);
+void d2_ShowLoadingScreen(void);
+void d2_SetForm(int, int);
+void d2_SetProgressPercent(int, int);
+void main_PumpWindowMessages(void);
+void gm_InitGameSession(void);
+void gm_CreateSetupFamily(void);
+void gm_ShutdownGameRuntime(void);
+void main_FadeOutToBlack(void);
+void main_ShutdownEngine(void);
+void init_AllocateKind0bSceneSlot(void);
+void gm_InitCityAndTradeState(unsigned char);
+void init_LocalData(void);
+void gm_RestockTownMarket(unsigned char);
+void gm_InitStartingBuildingsAndWorkers(void);
+int gm_QuerySeason(void*);
+void gm_UpdateWeatherAndSky(void*, int);
+void d3_ResetWorldSceneState(void);
+void d2_RestoreHudPanels(void);
+void gm_BeginPlayerTurn(void);
+int cm_RequestSysMessage(int, void*);
+int cm_GetCommandStatus(int);
+void cm_StepCommandQueue(void);
+void sv_WaitForNetworkSync(int);
+void cm_BeginCommandSync(void);
+void cm_EndCommandSync(void);
+int cm_AreQueuedCommandsDone(void);
+void he_PostSimPersonal(void);
+void he_RestartMarktSupervisor(void);
+void he_RestartAction0xa6(void);
+void he_ClearActivePlayerActions(void);
+void d2_ToggleActionPopupBar(int);
+void d2_RunWorldHudLoop(void);
+void tb_SetCallbackPaused(void*, int);
+void gm_AddTime(void*, int, int, int);
+void sim_SetSyncParams(void*, int, int, int);
+int cm_RequestUpdateGameTime(void*);
+void d2_RunRoundSummaryDialog(void);
+int amt_ProcessOfficeElections(void);
+void amt_SyncAllOfficeSlots(void);
+int cm_EnqueueStagedPacket(void*);
+void gm_RunRoundUpdate(void);
+void cm_RequestMoveCredits(int, int, int, int);
+int gm_ConvertUnitsToAmount(int, int);
+void ls_LoadNetworkGame(void*);
+void ls_StartNetworkGame(void*);
+void* _wfopen(char*, const char*);
+int fcn_0064e30c(void*);
+void* m_alloc(int, const char*);
+void m_FreeTracked(void*);
+void ls_SaveGame(char*, char*, int);
+void d2_LoadCityMapImage(void);
+void d2_InitDefaultBookmarks(void);
+void d3_RebuildWorldScene(void);
+void d3_RebuildSceneQuadtree(void);
+void gm_ApplyGameSettings(void);
+void d3_SetViewport(float, float, float, float, int, int, int, int, int);
+int gm_SearchTable67(int);
+int gm_FindRecordById(int);
+void init_LoadObjektScene(int);
+void init_LoadGebaeudeScene(int);
+void d2_EnterBuildingObjekt(void*, int, void*);
+void cm_SendCopyEntityData(void*);
+void* d2_GetHudThemeResourceId(void);
+void d2_InitHudPanels(void*);
+void d3_SelectSceneContext(int, int);
+void main_RundenBeginn(void);
 
 /* Rectangle-plus-handle records exchanged with the town view. */
 typedef struct {
@@ -184,7 +184,7 @@ typedef struct {
 #endif
 /* ADDRESS: GOLDTL 0x005438c0 */
 /* ADDRESS: GOLDDE 0x0052a150 */
-void __cdecl main_RunGameLoop(int skipBuildingInit)
+void main_RunGameLoop(int skipBuildingInit)
 {
 	SyncRect r1;
 	SyncRect r2;
@@ -250,7 +250,7 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 				g_774954 = 1;
 				return;
 			}
-			if (((int (__cdecl*) (int)) proc)((int) nt_LocalSessionInfo) == 0) {
+			if (((int (*) (int)) proc)((int) nt_LocalSessionInfo) == 0) {
 				FreeLibrary((void*) g_7e2500);
 				g_7e2500 = 0;
 				main_LoopFlags = 0x66087;

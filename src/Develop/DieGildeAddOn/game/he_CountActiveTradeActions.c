@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char gm_PlayerCount;
 
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
+char* he_StartHandlungSearch(int, int, int);
+char* he_fn_Handlung(void);
 
 
 /* ADDRESS: GOLDTL 0x0047d1e0 */
 /* ADDRESS: GOLDDE 0x0046c1a0 */
-int __cdecl he_CountActiveTradeActions(void)
+int he_CountActiveTradeActions(void)
 {
 	int n;
 	char* p;

@@ -1,32 +1,32 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-int __cdecl cm_GetCommandStatus(int a0); int __cdecl cm_GetCommandResult(int a0);
-int __cdecl gm_GetEntityTableEntry(int a0);
-int __cdecl cm_RequestTransferCurrencyNoKill(int a0, int a1, unsigned char a2, int a3);
-void __cdecl he_AssignActionSlot(int a0, int a1, int a2, int a3);
-int __cdecl gm_StartFilteredEntitySearch(int a0, int a1, int a2);
-int __cdecl ch_StartMovement(int a0, int a1, int a2, int a3, int a4, int a5);
-int __cdecl gm_LookupEntityRecordById(int a0);
-void __cdecl gm_AddTime(int* p, int a1, int a2, int a3);
-int __cdecl gm_CompareGameTime(int a0, int a1);
-int __cdecl gm_EvalSkill3PrivilegeCheck(int a0, int a1, int a2);
-int __cdecl gm_HasActiveSpecialObject(int a0, int a1);
-void __cdecl gm_ModifyHealth(int a0, int a1);
-void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-void __cdecl he_PostEntityMessage(int a0, int a1, char* buf, int a3, int a4, char* text);
-int __cdecl gm_TryRecordCrime(int a0, int a1, int a2, int a3, int a4);
-void __cdecl cm_RequestCopyEntityData(int a0, int a1, int a2, int a3);
-int __cdecl he_DetectNearbyPatrolAction(int* a0);
-int __cdecl he_StartHandlungSearch(int a0, int a1, int a2);
-int __cdecl cm_RequestLinkEvidence(int a0, int a1);
-void __cdecl cm_RequestKillSpieler(int a0, int a1);
-void __cdecl he_FreeAction(int a0);
+int cm_GetCommandStatus(int a0); int cm_GetCommandResult(int a0);
+int gm_GetEntityTableEntry(int a0);
+int cm_RequestTransferCurrencyNoKill(int a0, int a1, unsigned char a2, int a3);
+void he_AssignActionSlot(int a0, int a1, int a2, int a3);
+int gm_StartFilteredEntitySearch(int a0, int a1, int a2);
+int ch_StartMovement(int a0, int a1, int a2, int a3, int a4, int a5);
+int gm_LookupEntityRecordById(int a0);
+void gm_AddTime(int* p, int a1, int a2, int a3);
+int gm_CompareGameTime(int a0, int a1);
+int gm_EvalSkill3PrivilegeCheck(int a0, int a1, int a2);
+int gm_HasActiveSpecialObject(int a0, int a1);
+void gm_ModifyHealth(int a0, int a1);
+void io_FormatTextBuffer(char* buf, int id, ...);
+void he_PostEntityMessage(int a0, int a1, char* buf, int a3, int a4, char* text);
+int gm_TryRecordCrime(int a0, int a1, int a2, int a3, int a4);
+void cm_RequestCopyEntityData(int a0, int a1, int a2, int a3);
+int he_DetectNearbyPatrolAction(int* a0);
+int he_StartHandlungSearch(int a0, int a1, int a2);
+int cm_RequestLinkEvidence(int a0, int a1);
+void cm_RequestKillSpieler(int a0, int a1);
+void he_FreeAction(int a0);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_NACHRICHTEN_HS_17[19];
 extern char str_Pruegel[7];
 /* ADDRESS: GOLDTL 0x00562ba0 */
 /* ADDRESS: GOLDDE 0x00548d70 */
-void __cdecl he_RunPruegel(int eventCursor)
+void he_RunPruegel(int eventCursor)
 {
 	int eventBase;
 	int v6;

@@ -6,16 +6,16 @@ extern char str_dollar_C[];
 /* Build the two dialog windows for the current city record and initialize
  * their screen offsets. */
 
-int __cdecl d2_LoadForm(int, int, int);
-void __cdecl d2_CenterForm(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_AddWindowTextButton(int, int, int, unsigned int, unsigned int);
-void __cdecl d2_CenterElement(int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, unsigned int, int, int,
+int d2_LoadForm(int, int, int);
+void d2_CenterForm(int, int);
+void d2_SetForm(int, int);
+int d2_AddWindowTextButton(int, int, int, unsigned int, unsigned int);
+void d2_CenterElement(int);
+int d2_AddWindowValueGauge(int, int, int, int, unsigned int, int, int,
                         unsigned int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_ClearCombatHudSlots(void);
-void __cdecl d2_InitCombatUnitCards(void);
+int io_AppendText(char*, ...);
+void d2_ClearCombatHudSlots(void);
+void d2_InitCombatUnitCards(void);
 
 #if defined(REBREW_GOLD)
 #define HUD_CTRL_STRIDE 0x2ec
@@ -47,7 +47,7 @@ void __cdecl d2_InitCombatUnitCards(void);
 
 /* ADDRESS: GOLDTL 0x004d7e50 */
 /* ADDRESS: GOLDDE 0x004c4da0 */
-void __cdecl d2_InitCombatHud(void)
+void d2_InitCombatHud(void)
 {
 	int dialog;
 

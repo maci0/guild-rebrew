@@ -5,14 +5,14 @@ extern char g_14ad1b0[];
 extern char d2_SelectedEntityUiFlags[];
 extern char g_14a7d28[];
 extern char sv_ClickedObjekt[];
-int __cdecl main_RunFrameLoop(void* p, int n);
-char* __cdecl RegisterStatusText(char* name, int id, int len);
-void __cdecl d2_OpenMeisterbriefDialog(char* obj);
-void __cdecl d2_ShowMoneyExchangeDialog(char* obj);
+int main_RunFrameLoop(void* p, int n);
+char* RegisterStatusText(char* name, int id, int len);
+void d2_OpenMeisterbriefDialog(char* obj);
+void d2_ShowMoneyExchangeDialog(char* obj);
 
 /* ADDRESS: GOLDTL 0x005a7200 */
 /* ADDRESS: GOLDDE 0x0058bf10 */
-void __cdecl d2_RunBankContactMenu(char* subject)
+void d2_RunBankContactMenu(char* subject)
 {
 	char* s1;
 	char* s2;

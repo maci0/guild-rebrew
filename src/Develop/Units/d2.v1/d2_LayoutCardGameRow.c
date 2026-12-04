@@ -56,16 +56,16 @@ extern Win_1015f40 d2_Windows[0x60];
 extern short g_776658;
 extern int g_664454;
 
-int __cdecl io_AppendText(char*, ...);
+int io_AppendText(char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_SetElementFont(int, int);
-int __cdecl d2_AddElementToWindow(int x, int y, int gfx, int win);
+void d2_SetElementFont(int, int);
+int d2_AddElementToWindow(int x, int y, int gfx, int win);
 
 /* ADDRESS: GOLDTL 0x005e7b70 */
 
 /* Lays out one row of the panel: caption, icon, then one button per item. */
 /* ADDRESS: GOLDDE 0x005c8e20 */
-void __cdecl d2_LayoutCardGameRow(int row, int count, int* list)
+void d2_LayoutCardGameRow(int row, int count, int* list)
 {
 	char buf[0x100];
 	int w;

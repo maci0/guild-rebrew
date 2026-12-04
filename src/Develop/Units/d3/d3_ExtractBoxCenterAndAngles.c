@@ -3,7 +3,7 @@ extern float flt_0_0;
 
 
 /* ADDRESS: GOLDTL 0x00451a40 */
-void __cdecl d3_ExtractBoxCenterAndAngles(float* corners, float* centerOut, float* anglesOut)
+void d3_ExtractBoxCenterAndAngles(float* corners, float* centerOut, float* anglesOut)
 {
     float basis[16];
     float u[4];

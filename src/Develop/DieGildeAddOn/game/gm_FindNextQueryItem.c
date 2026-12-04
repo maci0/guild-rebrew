@@ -6,7 +6,7 @@ extern unsigned char g_773d90, g_773d98, g_773d99, g_773d9a, g_699396[2];
 extern unsigned short* g_773da4;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 /* ADDRESS: GOLDTL 0x00502a20 */
-int* __cdecl gm_FindNextQueryItem(void)
+int* gm_FindNextQueryItem(void)
 {
 	char* p;
 	char* q;

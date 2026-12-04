@@ -10,23 +10,23 @@ typedef unsigned short u16;
 extern char str_empty[];
 extern char g_6a80c0[];
 
-int __cdecl cm_GetCommandStatus(int);
-BUILDING_RECORD* __cdecl gm_SearchTable67(int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
-int __cdecl gm_AddTime(char*, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*,
+int cm_GetCommandStatus(int);
+BUILDING_RECORD* gm_SearchTable67(int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
+int gm_AddTime(char*, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*,
                           char*);
-int __cdecl init_EnsureObjektSceneContext(int);
-void __cdecl d3_SelectSceneContext(int, int);
-EVT_SCRIPT_RECORD* __cdecl evt_LoadGfxScript(char*);
-void __cdecl evt_CallScriptFunction(void*, int, int);
-void __cdecl he_FreeAction(char*);
-int __cdecl cm_SendSetHE(int, char*);
+int init_EnsureObjektSceneContext(int);
+void d3_SelectSceneContext(int, int);
+EVT_SCRIPT_RECORD* evt_LoadGfxScript(char*);
+void evt_CallScriptFunction(void*, int, int);
+void he_FreeAction(char*);
+int cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDTL 0x0057cbc0 */
 /* ADDRESS: GOLDDE 0x005629f0 */
-void __cdecl he_UpdateEvent0a0(char* p)
+void he_UpdateEvent0a0(char* p)
 {
     char buf[0x400];
     BUILDING_RECORD* s;

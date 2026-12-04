@@ -9,12 +9,12 @@ typedef struct Link {
 
 extern char g_6b89a0[];
 
-void __cdecl m_pool_free(void*, void*);
-void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
-void __cdecl d3_SplitQuadtreeNode(char*, int, int, int);
+void m_pool_free(void*, void*);
+void d3_VisitSceneObjects(int, int, int, void*, void*);
+void d3_SplitQuadtreeNode(char*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0044a4b0 */
-char* __cdecl d3_BuildSceneQuadtree(int node, int mask, int split_limit, int max_depth)
+char* d3_BuildSceneQuadtree(int node, int mask, int split_limit, int max_depth)
 {
 	char* ctx;
 	Link* l;

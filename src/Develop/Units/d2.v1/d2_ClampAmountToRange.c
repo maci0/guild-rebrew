@@ -5,7 +5,7 @@
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 /* ADDRESS: GOLDDE 0x005aae90 */
-int __cdecl d2_ClampAmountToRange(int lo, int v, int n, int* out)
+int d2_ClampAmountToRange(int lo, int v, int n, int* out)
 {
 	int hi;
 

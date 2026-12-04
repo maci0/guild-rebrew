@@ -8,31 +8,31 @@
 #include "Develop/Units/d3/d3_object.h"
 
 
-void __cdecl gs_ClearTargetStraftaten(int a, int b);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-int __cdecl gm_HasActiveSpecialObject(char*, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl gm_CheckEntityStock(char*, int, int);
-int __cdecl cm_BeginPacketFieldDelta(char*, int);
-void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl cm_RequestMoveCredits(int, int, int, int);
-void __cdecl he_NotifyAblassPurchase(char*, char*, char*, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl cm_StepCommandQueue(void);
+void gs_ClearTargetStraftaten(int a, int b);
+int gm_CalcPersonWealth(unsigned short);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+int gm_HasActiveSpecialObject(char*, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int gm_CheckEntityStock(char*, int, int);
+int cm_BeginPacketFieldDelta(char*, int);
+void cm_AppendPacketFieldValue(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
+int cm_RequestMoveCredits(int, int, int, int);
+void he_NotifyAblassPurchase(char*, char*, char*, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+int d2_ShowModalMessageBox(char*, int);
+void d2_DestroyForm(int);
+int main_RunFrameLoop(void*, int);
+void cm_StepCommandQueue(void);
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_UpdateWindowSpriteBounds(int);
+void d2_UpdateWindowSpriteBounds(int);
 #define ABLASS_FORM ((char*)0x62bed4)
 #define ABLASS_ENTITY(n) (&((ENTITY_SLOT*)0x770b80)[n])
 #define ABLASS_ID(n) (ABLASS_ENTITY(n)->entity_id.s32)
@@ -50,7 +50,7 @@ void __cdecl d2_UpdateWindowSpriteBounds(int);
 /* ADDRESS: GOLD 0x005a20c0 */
 /* ADDRESS: GOLDTL 0x005ab3e0 */
 /* ADDRESS: GOLDDE 0x0058fef0 */
-void __cdecl d2_RunAblassDialog(int churchBuilding, int message)
+void d2_RunAblassDialog(int churchBuilding, int message)
 {
 	char text[0x200];
 	ENTITY_SLOT* rec;

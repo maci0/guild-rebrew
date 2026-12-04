@@ -29,26 +29,26 @@ extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-char* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl gs_CollectEvidenceIndicesForTarget(int id, int* ids, short kind);
-int __cdecl gs_StartCourtTrial(char* e, char* who, int n, int a4);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
-int __cdecl gm_CollectEntityCrimesByGroup(int* ids, int* b, int* c, short kind);
-int __cdecl d2_BuildPersonStatusDesc(Row* r);
-void __cdecl d2_DrawPersonCard(int, int, int, int, Row*, int);
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
-void __cdecl d2_CreateRightAlignedText(char*, int, int, int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl d2_RunBeweiseDetailsTrialDialog(char* e, char* who);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+char* gm_LookupEntityRecordById(int id);
+int gs_CollectEvidenceIndicesForTarget(int id, int* ids, short kind);
+int gs_StartCourtTrial(char* e, char* who, int n, int a4);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_AddWindowScrollButtons(int, int, int, int, int);
+int gm_CollectEntityCrimesByGroup(int* ids, int* b, int* c, short kind);
+int d2_BuildPersonStatusDesc(Row* r);
+void d2_DrawPersonCard(int, int, int, int, Row*, int);
+void io_FormatTextBuffer(char*, char*, ...);
+void d2_CreateRightAlignedText(char*, int, int, int, int);
+void d2_SetOverlayAnimation(int, int);
+int d2_RunBeweiseDetailsTrialDialog(char* e, char* who);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005bbab0 */
-int __cdecl d2_RunBeweiseSichtenDialog(char* e, char* a2)
+int d2_RunBeweiseSichtenDialog(char* e, char* a2)
 {
 	int result;
 	int count;

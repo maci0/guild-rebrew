@@ -13,24 +13,24 @@ typedef struct {
 
 extern pos14_7f4c00 gm_GameTime;
 
-char *__cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_HasActiveSpecialObject(char *, int);
-char *__cdecl he_StartHandlungSearch(int, int, int);
-char *__cdecl he_fn_Handlung(void);
-int __cdecl gm_FindRecordById(int);
-unsigned short __cdecl gm_RandomMod(int);
+char *gm_LookupEntityRecordById(int);
+int gm_HasActiveSpecialObject(char *, int);
+char *he_StartHandlungSearch(int, int, int);
+char *he_fn_Handlung(void);
+int gm_FindRecordById(int);
+unsigned short gm_RandomMod(int);
 
-float __cdecl eval_ObjektPreis2Credits(int, char);
-void *__cdecl gm_QueryEntities(int, int, ...);
-void *__cdecl gm_NextEntityQueryMatch(void);
-void __cdecl cm_SendRemoveLinkedObject(int, int, int);
-void __cdecl cm_SendSetHE(int, void *);
-void __cdecl io_FormatTextBuffer(char *, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char *, int, int, int);
+float eval_ObjektPreis2Credits(int, char);
+void *gm_QueryEntities(int, int, ...);
+void *gm_NextEntityQueryMatch(void);
+void cm_SendRemoveLinkedObject(int, int, int);
+void cm_SendSetHE(int, void *);
+void io_FormatTextBuffer(char *, int, ...);
+void he_PostEntityMessage(int, int, char *, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004b9030 */
 /* ADDRESS: GOLDDE 0x004a70e0 */
-int __cdecl gm_SabotageHandlungShipment(int *msg)
+int gm_SabotageHandlungShipment(int *msg)
 {
 	char *a;
 	char *b;

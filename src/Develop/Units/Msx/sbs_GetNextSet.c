@@ -2,7 +2,7 @@
 
 #include <string.h>
 
-char* __cdecl sbs_GetNextSet(char* p, char* dst, int n)
+char* sbs_GetNextSet(char* p, char* dst, int n)
 {
 	if (p != 0) {
 		p = *(char**) (p + 0x3c);

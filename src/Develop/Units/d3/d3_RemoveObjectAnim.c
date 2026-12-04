@@ -5,7 +5,7 @@ typedef struct GOLD_REFRESH_PAGES { char unknown00[0xf4]; char sounds[0x1c]; GOL
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00411b70 */
-int __cdecl d3_RemoveObjectAnim(char* model)
+int d3_RemoveObjectAnim(char* model)
 {
 	GOLD_REFRESH_PAGES* pages;
 	char* name;
@@ -22,7 +22,7 @@ int __cdecl d3_RemoveObjectAnim(char* model)
 #else
 /* ADDRESS: GOLDTL 0x00413120 */
 /* ADDRESS: GOLDDE 0x00411890 */
-int __cdecl d3_RemoveObjectAnim(char* p)
+int d3_RemoveObjectAnim(char* p)
 {
 	int i;
 	char* q;

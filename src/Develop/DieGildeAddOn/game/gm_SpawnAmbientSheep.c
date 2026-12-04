@@ -5,12 +5,12 @@
 extern char g_681400[];
 extern char g_6813f4[];
 
-void __cdecl d3_TransformPoint(char*, char*, float*);
+void d3_TransformPoint(char*, char*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-void __cdecl ch_CreateAction(char*, int, int);
+void ch_CreateAction(char*, int, int);
 
 /* ADDRESS: GOLDDE 0x004aa240 */
-void __cdecl gm_SpawnAmbientSheep(AMBIENT_ANIMAL_SLOT* s)
+void gm_SpawnAmbientSheep(AMBIENT_ANIMAL_SLOT* s)
 {
 	float v[4];
 	char* o;

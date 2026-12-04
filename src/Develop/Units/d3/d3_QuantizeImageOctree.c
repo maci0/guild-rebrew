@@ -2,10 +2,10 @@
 
 
 extern int g_6b6f3c;
-int __cdecl d3_QuantizeImagePixels(void* dst, void* src, int w, int h, int pitch);
+int d3_QuantizeImagePixels(void* dst, void* src, int w, int h, int pitch);
 
 /* ADDRESS: GOLDDE 0x00419970 */
-int __cdecl d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode, int pitch, int fmt)
+int d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode, int pitch, int fmt)
 {
 	if (g_6b6f3c == 0) {
 		g_6b6f3c = 1;

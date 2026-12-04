@@ -26,25 +26,25 @@ typedef struct S55cc80Packet {
 #pragma pack(pop)
 #include "Develop/DieGildeAddOn/game/client_data.h"
 extern int g_7746d4;
-int __cdecl gm_CompareGameTime(char*, char*);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-float __cdecl gm_GetHireWage(char*, int, int, int);
-int __cdecl gm_AccumulateTyped2(char*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
-void __cdecl he_FreeAction(char*);
-int __cdecl cm_RequestAssignWorker(char*, int, int, int);
-char* __cdecl cm_GetCommandResult(int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-char* __cdecl gm_QueryEntities(int, int, int, int);
-int __cdecl gm_RandomMod(int);
-void __cdecl gm_AddTime(char*, int, int, int);
+int gm_CompareGameTime(char*, char*);
+char* gm_StartFilteredEntitySearch(int, int, int);
+float gm_GetHireWage(char*, int, int, int);
+int gm_AccumulateTyped2(char*);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
+void he_FreeAction(char*);
+int cm_RequestAssignWorker(char*, int, int, int);
+char* cm_GetCommandResult(int);
+void he_PostEntityMessage(int, int, char*, int, int, int);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+char* gm_QueryEntities(int, int, int, int);
+int gm_RandomMod(int);
+void gm_AddTime(char*, int, int, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct S55cc80Proto { unsigned char bytes[0x24d]; } S55cc80Proto;
 /* ADDRESS: GOLDTL 0x0055cc80 */
 /* ADDRESS: GOLDDE 0x00542e90 */
-void __cdecl he_RunHireMasterJob(char* self)
+void he_RunHireMasterJob(char* self)
 {
 	char buf[0x400];
 	S55cc80Packet* packet;

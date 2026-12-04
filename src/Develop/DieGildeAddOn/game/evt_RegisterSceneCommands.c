@@ -3,8 +3,8 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Unassigned/unassigned.h"
-void __cdecl CreateObject();
-int __cdecl ecmd_SetPos(char** objectRef, int* posX, int* posY, int* posZ);
+void CreateObject();
+int ecmd_SetPos(char** objectRef, int* posX, int* posY, int* posZ);
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d3/d3_camera.h"
@@ -70,34 +70,34 @@ extern char str_SetEmitterMaxTrigger[21];
 extern char str_TriggerEmitter[15];
 extern char str_SetParticlePos[15];
 extern char str_SelectAllTextureSets[21];
-void __cdecl fcn_0040d8d0(void);
-void __cdecl ecmd_KillParticle(void);
-void __cdecl fcn_0040eef0(void);
-void __cdecl fcn_0040ef40(void);
-void __cdecl fcn_0040f0c0(void);
-void __cdecl evt_SetEmitterDirection(void);
-void __cdecl SetEmitterSize(void);
-void __cdecl fcn_0040f320(void);
-void __cdecl d3_UpdateParticleTimeAndAlpha(void);
-void __cdecl evt_SetEmitterColor(void);
-void __cdecl evt_SetEmitterFlags(void);
-void __cdecl evt_SetEmitterInitFill(void);
-void __cdecl evt_SetEmitterRebirthFill(void);
-void __cdecl evt_SetEmitterTriggerOnce(void);
-void __cdecl d3_TriggerEmitter(void);
-void __cdecl d3_RemoveCameraAnim();
-int __cdecl SetBlocked();
-int __cdecl SetTransient();
-void __cdecl CreateEmitter();
-int __cdecl SetEmitterInitFill();
-int __cdecl SetEmitterRebirthFill();
+void fcn_0040d8d0(void);
+void ecmd_KillParticle(void);
+void fcn_0040eef0(void);
+void fcn_0040ef40(void);
+void fcn_0040f0c0(void);
+void evt_SetEmitterDirection(void);
+void SetEmitterSize(void);
+void fcn_0040f320(void);
+void d3_UpdateParticleTimeAndAlpha(void);
+void evt_SetEmitterColor(void);
+void evt_SetEmitterFlags(void);
+void evt_SetEmitterInitFill(void);
+void evt_SetEmitterRebirthFill(void);
+void evt_SetEmitterTriggerOnce(void);
+void d3_TriggerEmitter(void);
+void d3_RemoveCameraAnim();
+int SetBlocked();
+int SetTransient();
+void CreateEmitter();
+int SetEmitterInitFill();
+int SetEmitterRebirthFill();
 #if defined(REBREW_GOLD)
 
 /* 62 straight-line evt_ImportCommand calls: name string, handler address, then the
  * argument list. DATA TODO: the name strings
  * (0x5f2cc0..0x5f30f8) and handlers (0x40d680..0x40f8f0) are raw addresses. */
 /* ADDRESS: GOLD 0x0040f960 */
-void __cdecl evt_RegisterSceneCommands(void)
+void evt_RegisterSceneCommands(void)
 {
 	evt_ImportCommand(str_CreateObject, (void*) fcn_0040d8d0, 1, 4, 7, 7, 7, 6);
 	evt_ImportCommand(str_CreateObjectAtDummy, (void*) CreateObjectAtDummy, 1, 2, 6, 1);
@@ -167,7 +167,7 @@ void __cdecl evt_RegisterSceneCommands(void)
 /* Register every script command handled by this module. */
 /* ADDRESS: GOLDTL 0x00410870 */
 /* ADDRESS: GOLDDE 0x0040f670 */
-void __cdecl evt_RegisterSceneCommands(void)
+void evt_RegisterSceneCommands(void)
 {
     evt_ImportCommand("CreateObject",(int) CreateObject,1,4,7,7,7,6);
     evt_ImportCommand("CreateObjectAtDummy",(int) CreateObjectAtDummy,1,2,6,1);

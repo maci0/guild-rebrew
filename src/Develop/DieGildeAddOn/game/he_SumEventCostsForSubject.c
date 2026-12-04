@@ -2,7 +2,7 @@
 
 
 /* ADDRESS: GOLDDE 0x0052d5d0 */
-int __cdecl he_SumEventCostsForSubject(int k)
+int he_SumEventCostsForSubject(int k)
 {
 	int sum;
 	int i;

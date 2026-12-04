@@ -3,7 +3,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 
 
-int __cdecl cm_EnqueueClientPacket(void*);
+int cm_EnqueueClientPacket(void*);
 
 typedef struct
 {
@@ -14,10 +14,10 @@ typedef struct
 } Quad4;
 // SIZE 0x10
 
-int __cdecl gm_CompareGameTime(void*, char*);
+int gm_CompareGameTime(void*, char*);
 
 /* ADDRESS: GOLDDE 0x004b30c0 */
-int __cdecl cm_RequestUpdateGameTime(Quad4* stamp)
+int cm_RequestUpdateGameTime(Quad4* stamp)
 {
 	char buf[0x9c];
 

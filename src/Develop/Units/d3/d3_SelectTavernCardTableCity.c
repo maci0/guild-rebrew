@@ -11,17 +11,17 @@ extern short io_ActiveCursorX;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char s_6a41a4[];
 
-int __cdecl sprintf(char*, const char*, ...);
-char* __cdecl RegisterStatusText(char*, char*, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_AddObjekt(void);
-char* __cdecl gm_FindNextFilteredEntity(void);
+int sprintf(char*, const char*, ...);
+char* RegisterStatusText(char*, char*, int);
+void d2_SetOverlayAnimation(int, int);
+int main_RunFrameLoop(void*, int);
+char* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_AddObjekt(void);
+char* gm_FindNextFilteredEntity(void);
 
 
 /* ADDRESS: GOLDDE 0x00588400 */
-void __cdecl d3_SelectTavernCardTableCity(void)
+void d3_SelectTavernCardTableCity(void)
 {
 	char* items[4];
 	int i;

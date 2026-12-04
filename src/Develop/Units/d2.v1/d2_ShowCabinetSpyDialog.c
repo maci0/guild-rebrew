@@ -53,30 +53,30 @@ extern pos14_7f4c00 gm_GameTime;
 
 
 #include "Develop/DieGildeAddOn/game/client_data.h"
-int __cdecl gm_CalcPersonWealth(unsigned short);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl d2_EqualizeWindowButtonWidths(int, int, int, int);
-void __cdecl d2_SetElementFont(int, int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-void __cdecl d2_CreateGuiWindow(int, int, int, int, int);
-void __cdecl d2_SetValueGaugeStepLabels(int, int, int, int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_GetControlValue(int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl gm_CheckEntityStock(char*, int, char);
-int __cdecl he_HasNoActiveAssassinAction(void*);
-ENTITY_TABLE_ENTRY* __cdecl gm_GetEntityTableEntry(char*);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-int __cdecl ai_FindEntityInFavorRange(unsigned short*, int, int, int, float, float,
+int gm_CalcPersonWealth(unsigned short);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int d2_EqualizeWindowButtonWidths(int, int, int, int);
+void d2_SetElementFont(int, int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+void d2_CreateGuiWindow(int, int, int, int, int);
+void d2_SetValueGaugeStepLabels(int, int, int, int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int d2_GetControlValue(int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+int gm_CheckEntityStock(char*, int, char);
+int he_HasNoActiveAssassinAction(void*);
+ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(char*);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+int ai_FindEntityInFavorRange(unsigned short*, int, int, int, float, float,
                         int*);
-int __cdecl cm_SendCopyEntityData(struct msg*);
-void __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
+int cm_SendCopyEntityData(struct msg*);
+void d3snd_PlaySoundEffect(int, int, char*, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_KOMMENTARE[11];
 extern char str_Locations_Domizil_kabinett_spy[31];
@@ -89,7 +89,7 @@ extern char str_Locations_Domizil_kabinett_spy[31];
 #endif
 /* ADDRESS: GOLDTL 0x00589930 */
 /* ADDRESS: GOLDDE 0x0056f5f0 */
-void __cdecl d2_ShowCabinetSpyDialog(char* building)
+void d2_ShowCabinetSpyDialog(char* building)
 {
 	struct act act;
 	struct msg m;

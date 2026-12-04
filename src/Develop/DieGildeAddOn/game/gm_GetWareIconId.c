@@ -18,7 +18,7 @@ typedef struct {
 extern char* lpObjektePROT;
 
 /* ADDRESS: GOLDDE 0x004f0740 */
-int __cdecl gm_GetWareIconId(unsigned short* slot)
+int gm_GetWareIconId(unsigned short* slot)
 {
 	WareIcon icons[55] = {
 		{0x13, 1}, {0x54, 2}, {0x15, 4}, {0x18, 0xd}, {0x14, 9}, {0x16, 0x18}, {0x17, 0xf},

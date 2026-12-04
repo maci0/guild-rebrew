@@ -8,22 +8,22 @@ extern double g_662908; extern float g_662914;  extern float g_6628cc; extern co
 extern float flt_1;
 extern float flt_0_5;
 extern float flt_50_0;
-int __cdecl d3sm_GetObjectSuperMap();
-int __cdecl ch_RestoreGridRegion();
-int __cdecl ch_MarkGridDiamond();
-int __cdecl ch_DownsamplePath();
-int __cdecl ch_CopyMapBounds();
-int __cdecl ch_CollectCharacterOccupiedCells();
-int __cdecl d3_GetContextIndex();
-int __cdecl FindPath();
-int __cdecl d3_GridPointToWorld();
-char __cdecl d3sm_3D2SuperMap();
+int d3sm_GetObjectSuperMap();
+int ch_RestoreGridRegion();
+int ch_MarkGridDiamond();
+int ch_DownsamplePath();
+int ch_CopyMapBounds();
+int ch_CollectCharacterOccupiedCells();
+int d3_GetContextIndex();
+int FindPath();
+int d3_GridPointToWorld();
+char d3sm_3D2SuperMap();
 
 #if defined(REBREW_GOLD)
 /* Native Gold uses scene stride992 and its own grid/path-buffer views. */
 #include "Develop/Units/m_alloc/m_alloc.h"
-int __cdecl d3_GetSceneContextIndex(char*);
-char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
+int d3_GetSceneContextIndex(char*);
+char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #define d3_GetContextIndex(object) d3_GetSceneContextIndex((char*)(object))
 #define d3sm_3D2SuperMap(map, pos, x, y, height) d3_SampleHeightmap((float*)(map), (float*)(pos), (int*)(x), (int*)(y), (float*)(height))
 #define m_alloc(size, tag) ((unsigned int)m_alloc(size, tag))
@@ -60,7 +60,7 @@ char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
 
 /* ADDRESS: GOLDTL 0x00408540 */
 /* ADDRESS: GOLDDE 0x004076e0 */
-int __cdecl ch_ReplanBlockedPath(int a0,int a1,int *a2)
+int ch_ReplanBlockedPath(int a0,int a1,int *a2)
 {
   float *v1;
   int v10;

@@ -13,9 +13,9 @@ extern float g_66291c;
 extern short g_00fb9072;
 extern int g_77250c;
 
-void __cdecl d2_SetClipRect(int, int, int, int);
-int __cdecl d2_DrawShapeFrame(int, int, int, void*, int);
-int __cdecl d2_DrawSpriteFromSet(int, int, int, int, int);
+void d2_SetClipRect(int, int, int, int);
+int d2_DrawShapeFrame(int, int, int, void*, int);
+int d2_DrawSpriteFromSet(int, int, int, int, int);
 
 #if defined(REBREW_GOLD)
 #define CAM(off)	((float*) (*(char**) 0xfc2dec + (off)))
@@ -24,7 +24,7 @@ int __cdecl d2_DrawSpriteFromSet(int, int, int, int, int);
 #define HALF_H		(*(short*) 0xfb9072 / 2)
 
 /* ADDRESS: GOLD 0x004cf370 */
-void __cdecl d2_DrawCameraPanArrows(void)
+void d2_DrawCameraPanArrows(void)
 {
 	void* rec;
 	int a;
@@ -103,7 +103,7 @@ void __cdecl d2_DrawCameraPanArrows(void)
 #else
 /* ADDRESS: GOLDTL 0x004d03e0 */
 /* ADDRESS: GOLDDE 0x004bd6d0 */
-void __cdecl d2_DrawCameraPanArrows(void)
+void d2_DrawCameraPanArrows(void)
 {
     int res;
     int left;

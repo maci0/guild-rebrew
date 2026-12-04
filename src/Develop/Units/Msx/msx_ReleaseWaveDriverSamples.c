@@ -2,7 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 
 /* ADDRESS: GOLDTL 0x0042a700 */
-int __cdecl msx_ReleaseWaveDriverSamples(int obj)
+int msx_ReleaseWaveDriverSamples(int obj)
 {
 	int i;
 	int k;

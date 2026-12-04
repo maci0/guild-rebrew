@@ -28,14 +28,14 @@ extern char g_6a3778[];
 extern short nt_ServerPort;
 extern float d3_ViewportZFar;
 
-void __cdecl d2_ClearBackdropResource(void);
-int __cdecl sprintf(char*, const char*, ...);
-void __cdecl d3_SetViewport(float, float, float, float, int, int, int, int, int);
-void __cdecl d2_ClearSurface(int);
-void __cdecl d2_SetBackdropResource(int);
+void d2_ClearBackdropResource(void);
+int sprintf(char*, const char*, ...);
+void d3_SetViewport(float, float, float, float, int, int, int, int, int);
+void d2_ClearSurface(int);
+void d2_SetBackdropResource(int);
 
 /* ADDRESS: GOLDDE 0x00520c90 */
-int __cdecl d2_StartLocalSessionSetup(void)
+int d2_StartLocalSessionSetup(void)
 {
 	if (d2_ChoosePlayerCount() != 0) {
 		d2_ClearBackdropResource();

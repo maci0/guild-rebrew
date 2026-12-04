@@ -1,13 +1,13 @@
 #include <stdio.h>
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-char* __cdecl m_alloc(int, const char*);
-void __cdecl gm_InitItemBuildingMap(void);
-void __cdecl gm_KillAllSpieler(void);
-void __cdecl srv_SeedRandomWithTime(void);
+char* m_alloc(int, const char*);
+void gm_InitItemBuildingMap(void);
+void gm_KillAllSpieler(void);
+void srv_SeedRandomWithTime(void);
 extern char *g_entity_type_table, *g_item_def_table; extern unsigned char *g_entity_ptr; extern unsigned short *g_query_base;
 /* ADDRESS: GOLD 0x004fe570 */
-int __cdecl gm_InitializeGameTables(char* prefix)
+int gm_InitializeGameTables(char* prefix)
 {
     char path[0x200];
     char* d; char* src;

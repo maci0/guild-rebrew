@@ -1,10 +1,10 @@
 #include "Develop/Unassigned/unassigned.h"
 struct Node;
-void __cdecl FreeVideoListNode(struct Node* node);
+void FreeVideoListNode(struct Node* node);
 
 /* ADDRESS: GOLDTL 0x0041f5f0 */
 /* ADDRESS: GOLDDE 0x0041c820 */
-int __cdecl CloseVideo(int id)
+int CloseVideo(int id)
 {
 	char* node;
 

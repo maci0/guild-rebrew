@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl d2_ShowPrivilegMessage(void*, int, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
+int d2_ShowPrivilegMessage(void*, int, int);
+void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDDE 0x004e5a80 */
-int __cdecl gm_HandleRank8Privilege(unsigned char* entity, int* context)
+int gm_HandleRank8Privilege(unsigned char* entity, int* context)
 {
 	char buf[0x100];
 

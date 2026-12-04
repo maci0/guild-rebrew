@@ -35,34 +35,34 @@ extern char *d2_FileObjTable, *d2_Controls;
 extern char d2_WindowMetricsView[], str_dollar_C[];
 extern char *g_14b59f0[2];
 
-void __cdecl d2_ShowGreenMessageBox(int, int, int);
-int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_CreateButtonRow(int, int, int *, int, ...);
-int __cdecl gm_CountBuildingExtensions(char *);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_BuildPersonStatusDesc(ITEM *);
-void __cdecl d2_DrawPersonCard(int, int, int, int, ITEM *, int);
-void __cdecl d2_SetElementEnabled(int, int);
-int __cdecl amt_GetRoleLevel(int);
-int __cdecl d2_CheckActionBlocker(char *, int);
-int __cdecl io_FormatTextBuffer(char *, int, ...);
-float __cdecl gm_CalcSkillDuelScore(char *, char *, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl gm_ModifyHealth(int, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl he_ShowZigeunerGroupMessage(unsigned short *, int, char **);
-void __cdecl d2_ShowModalMessageBox(char *, int);
-char *__cdecl d2_OpenTargetPicker(REQUEST *, char *, int, int);
-int __cdecl main_RunFrameLoop(void (__cdecl *)(void *), int);
-void __cdecl d2_DestroyForm(int);
+void d2_ShowGreenMessageBox(int, int, int);
+int d2_LoadForm(int, int, char *);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+void d2_CreateButtonRow(int, int, int *, int, ...);
+int gm_CountBuildingExtensions(char *);
+int io_AppendText(char*, ...);
+void d2_BuildPersonStatusDesc(ITEM *);
+void d2_DrawPersonCard(int, int, int, int, ITEM *, int);
+void d2_SetElementEnabled(int, int);
+int amt_GetRoleLevel(int);
+int d2_CheckActionBlocker(char *, int);
+int io_FormatTextBuffer(char *, int, ...);
+float gm_CalcSkillDuelScore(char *, char *, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void gm_ModifyHealth(int, int);
+void cm_RequestChangeBits(int, int, int, int, int);
+void he_ShowZigeunerGroupMessage(unsigned short *, int, char **);
+void d2_ShowModalMessageBox(char *, int);
+char *d2_OpenTargetPicker(REQUEST *, char *, int, int);
+int main_RunFrameLoop(void (*)(void *), int);
+void d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x005e53b0 */
 /* ADDRESS: GOLDDE 0x005c6670 */
-void __cdecl d2_RunZigeunerBlutracheDialog(void *arg)
+void d2_RunZigeunerBlutracheDialog(void *arg)
 {
     ITEM items[5];
     REQUEST request;

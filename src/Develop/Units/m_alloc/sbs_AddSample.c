@@ -2,14 +2,14 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_sbs_AddSample[14];
 
-int __cdecl fcn_00423a50(unsigned int a0);
-int __cdecl sbs_GetLastRootSample(void);
-char* __cdecl m_alloc(unsigned int size, char* file);
-int __cdecl sbs_GetFileSize(unsigned int a0);
-char* __cdecl strncpy(char* dst, const char* src, unsigned int n);
+int fcn_00423a50(unsigned int a0);
+int sbs_GetLastRootSample(void);
+char* m_alloc(unsigned int size, char* file);
+int sbs_GetFileSize(unsigned int a0);
+char* strncpy(char* dst, const char* src, unsigned int n);
 
 /* ADDRESS: GOLDTL 0x00424420 */
-unsigned int __cdecl sbs_AddSample(unsigned int bankName)
+unsigned int sbs_AddSample(unsigned int bankName)
 {
 	char* v2;
 	char* v3;

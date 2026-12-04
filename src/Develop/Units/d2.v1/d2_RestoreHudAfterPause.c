@@ -9,12 +9,12 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-unsigned char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
+unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_ReleaseOverlaySprite(unsigned char*);
 
 /* ADDRESS: GOLDDE 0x005c5190 */
-void __cdecl d2_RestoreHudAfterPause(void)
+void d2_RestoreHudAfterPause(void)
 {
 	unsigned char* p;
 

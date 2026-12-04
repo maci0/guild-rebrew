@@ -3,13 +3,13 @@
 
 
 extern char* evt_CurrentScript;
-float __cdecl d3_ComputeYawToTarget(int h, char* pos);
-void __cdecl d3_WrapEulerAnglesPi(float* out, char* base, float* a, float* b);
-char* __cdecl ch_CreateAction(char* e, int kind, ...);
-void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
+float d3_ComputeYawToTarget(int h, char* pos);
+void d3_WrapEulerAnglesPi(float* out, char* base, float* a, float* b);
+char* ch_CreateAction(char* e, int kind, ...);
+void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040cad0 */
-int __cdecl LookAtCharacter(char** a, char** b)
+int LookAtCharacter(char** a, char** b)
 {
 	float d;
 	float v[3];

@@ -3,10 +3,10 @@
 
 #include <string.h>
 
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b3b80 */
-void __cdecl cm_RequestUpdateEconomyStats(void* src)
+void cm_RequestUpdateEconomyStats(void* src)
 {
 	char buf[0x9c];
 

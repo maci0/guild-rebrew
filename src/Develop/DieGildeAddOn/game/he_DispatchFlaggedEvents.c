@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
-extern void (__cdecl* he_EventDispatchHandlers[])(unsigned char*);
+extern void (* he_EventDispatchHandlers[])(unsigned char*);
 
-void __cdecl he_CancelInvalidBuildingAction(unsigned char*);
+void he_CancelInvalidBuildingAction(unsigned char*);
 
 /* ADDRESS: GOLDDE 0x0052d460 */
-void __cdecl he_DispatchFlaggedEvents(void)
+void he_DispatchFlaggedEvents(void)
 {
 	int i;
 	unsigned char* p;

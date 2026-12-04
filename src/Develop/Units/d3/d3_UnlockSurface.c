@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x0041e740 */
-int __cdecl d3_UnlockSurface(void* surface)
+int d3_UnlockSurface(void* surface)
 {
 	int result;
 
@@ -12,7 +12,7 @@ int __cdecl d3_UnlockSurface(void* surface)
 
 /* Inferred name: native axis-aligned paths omit the final pixel. */
 /* ADDRESS: GOLD 0x0041e760 */
-void __cdecl dd_DrawLine16(int x, int y, int endX, int endY, unsigned short color)
+void dd_DrawLine16(int x, int y, int endX, int endY, unsigned short color)
 {
     int dx;
     int dy;

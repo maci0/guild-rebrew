@@ -16,7 +16,7 @@ typedef struct
 
 
 /* ADDRESS: GOLDDE 0x004eb270 */
-int __cdecl gm_IsEntityOrphaned(unsigned char* p)
+int gm_IsEntityOrphaned(unsigned char* p)
 {
 	int id;
 	int i;

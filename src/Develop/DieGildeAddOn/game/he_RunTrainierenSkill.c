@@ -24,27 +24,27 @@ extern struct house gm_EntitySlotTable[];
 extern unsigned char* lpGebaeudePROT;
 extern char str_empty[];
 
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl gm_GetBuildingTechEffect(char*, int, int);
-int __cdecl gm_CalcElapsedWorkMinutes(pos14_7f4c00*, pos14_7f4c00*, char*);
-void __cdecl cm_AppendPacketFieldValue(int, int, short, unsigned char*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-char* __cdecl gm_FindBuildingOwner(unsigned char*);
-char* __cdecl gm_QueryEntities(int, int, int, int);
-char* __cdecl gm_SetupEntityQuery(char*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
-void __cdecl he_AssignActionSlot(char*, int, int, int);
-void __cdecl he_FreeAction(char*);
+char* gm_LookupEntityRecordById(int);
+int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
+char* gm_StartFilteredEntitySearch(int, int, int);
+int gm_GetBuildingTechEffect(char*, int, int);
+int gm_CalcElapsedWorkMinutes(pos14_7f4c00*, pos14_7f4c00*, char*);
+void cm_AppendPacketFieldValue(int, int, short, unsigned char*);
+void cm_RequestChangeAttribute(void);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+char* gm_FindBuildingOwner(unsigned char*);
+char* gm_QueryEntities(int, int, int, int);
+char* gm_SetupEntityQuery(char*);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
+void he_AssignActionSlot(char*, int, int, int);
+void he_FreeAction(char*);
 
 /* Query state machine: state 0 rolls a random increase of the entity record
  * selected at e+0xb0, state 1 sends the request to the selected entity. */
 /* ADDRESS: GOLDTL 0x00560eb0 */
 /* ADDRESS: GOLDDE 0x00547080 */
-void __cdecl he_RunTrainierenSkill(char* e)
+void he_RunTrainierenSkill(char* e)
 {
 	char* who;
 	char* q;

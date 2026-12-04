@@ -6,20 +6,20 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/Msx/msx.h"
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl cut_RandMod(int);
-void __cdecl d3_InitSkyLayer(char*);
-void __cdecl msx_StartMusicIfAllowed(char*);
-int __cdecl gm_SelectEntityHeadSet(int);
-int __cdecl gm_FindOrAllocHeadSet(int, int);
-int __cdecl evt_StartGfxScript(char*, char*);
-void __cdecl cut_WaitForScript(int);
-int __cdecl gm_RandomMod(unsigned short);
-int __cdecl d3_BlendSceneLightingPreset(int, float, float, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int cut_RandMod(int);
+void d3_InitSkyLayer(char*);
+void msx_StartMusicIfAllowed(char*);
+int gm_SelectEntityHeadSet(int);
+int gm_FindOrAllocHeadSet(int, int);
+int evt_StartGfxScript(char*, char*);
+void cut_WaitForScript(int);
+int gm_RandomMod(unsigned short);
+int d3_BlendSceneLightingPreset(int, float, float, int);
 
 /* ADDRESS: GOLDTL 0x004e1b00 */
 /* ADDRESS: GOLDDE 0x004ce510 */
-void __cdecl cut_PlayHinrichtung(int eventRecord)
+void cut_PlayHinrichtung(int eventRecord)
 {
 	int mode;
 	ENTITY_SLOT* p;

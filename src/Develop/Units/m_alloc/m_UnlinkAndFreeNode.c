@@ -3,10 +3,10 @@
 
 // m_UnlinkAndFreeNode — unlink a from 0x38/0x3c chain; free; return 1.
 
-int __cdecl m_FreeTracked(int);
+int m_FreeTracked(int);
 
 /* ADDRESS: GOLDDE 0x004abdd0 */
-int __cdecl m_UnlinkAndFreeNode(char* a)
+int m_UnlinkAndFreeNode(char* a)
 {
 	char* p;
 	char* q;

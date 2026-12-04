@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __cdecl io_FormatTextBuffer(void*, int, int);
+void io_FormatTextBuffer(void*, int, int);
 
 /* ADDRESS: GOLDDE 0x004e3520 */
-int __cdecl gm_HandleDuelChallengeCommand(void* entity, void* params)
+int gm_HandleDuelChallengeCommand(void* entity, void* params)
 {
 	int mode;
 

@@ -14,13 +14,13 @@ typedef struct
 
 extern Timer14 g_9b4900[16];
 
-char __cdecl d3_GetObjectScreenRect(void*, int*);
-void __cdecl d2_PositionControl(int x, int y, int slot);
-void __cdecl d2_SetSlotVisibility(int slot, int flag);
+char d3_GetObjectScreenRect(void*, int*);
+void d2_PositionControl(int x, int y, int slot);
+void d2_SetSlotVisibility(int slot, int flag);
 
 /* ADDRESS: GOLDTL 0x004cfca0 */
 /* ADDRESS: GOLDDE 0x004bd180 */
-void __cdecl d2_UpdateFloatingStatTexts(void)
+void d2_UpdateFloatingStatTexts(void)
 {
 	int r[4];
 	char buf[64];

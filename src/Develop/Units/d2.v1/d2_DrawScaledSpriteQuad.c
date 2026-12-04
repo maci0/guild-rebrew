@@ -1,10 +1,10 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
-void __cdecl d2_SetQuadVertexColor(int, unsigned char, unsigned char, unsigned char);
+void d2_SetQuadVertexColor(int, unsigned char, unsigned char, unsigned char);
 
 
 /* ADDRESS: GOLDTL 0x0047cc80 */
 /* ADDRESS: GOLDDE 0x0046bc50 */
-int __cdecl d2_DrawScaledSpriteQuad(int x, int y, int surf, void* shapeBank, int idx, float scale, int tint)
+int d2_DrawScaledSpriteQuad(int x, int y, int surf, void* shapeBank, int idx, float scale, int tint)
 {
 	int result;
 

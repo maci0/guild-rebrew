@@ -27,9 +27,9 @@ typedef struct
 extern char* d2_Controls;
 extern char* g_14abbb0;
 
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-void __cdecl d2_SetLabelText(int, char*);
-void __cdecl gm_FormatEntityTitleAndName(int, int, int, char*);
+char* he_StartHandlungSearch(int, int, int, int, int);
+void d2_SetLabelText(int, char*);
+void gm_FormatEntityTitleAndName(int, int, int, char*);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
@@ -44,7 +44,7 @@ typedef struct D2_CONTROL_TL {
 #define d2_Controls g_00f8f080
 #endif
 /* ADDRESS: GOLDDE 0x005984e0 */
-void __cdecl d2_PopulateBookActionGauge(int eArg, int gArg, int a3, int a4)
+void d2_PopulateBookActionGauge(int eArg, int gArg, int a3, int a4)
 {
 	char buf[0x100];
 	char* p;

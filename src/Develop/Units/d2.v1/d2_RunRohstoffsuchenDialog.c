@@ -16,29 +16,29 @@ extern int d2_ObjektNameTable[];
 extern int d2_WindowMetricsView[1];
 extern char gm_EntityIdField[];
 extern int gm_GameTime;
-int __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl d2_CheckOwnerBlocked(int);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
-int __cdecl he_fn_Handlung(void);
-void* __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_DrawPanelFrame(int, int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_InitPlayerBar(int, int);
-void __cdecl d2_ResetBuildingUiSlots(void);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_SetControlText(int, int);
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SyncWareProduktionSlotGrid(int, int);
-void __cdecl d2_RefreshWorkshopInventoryGrids(int, int, int, int);
-int __cdecl main_RunFrameLoop(int, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-int __cdecl cm_SendCopyEntityData(void*);
-void __cdecl sv_ClearObjectSelection(void);
-void __cdecl d2_ShowModalMessageBox(int, int);
-void __cdecl d2_DestroyForm(int);
+int gm_QueryEntities(int, int, ...);
+int d2_CheckOwnerBlocked(int);
+int he_StartHandlungSearch(int, int, int, int, int);
+int he_fn_Handlung(void);
+void* d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_DrawPanelFrame(int, int, int);
+int io_AppendText(char*, ...);
+void d2_InitPlayerBar(int, int);
+void d2_ResetBuildingUiSlots(void);
+int d2_AddElementToWindow(int, int, int, int);
+void d2_SetControlText(int, int);
+void d2_SetElementEnabled(int, int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SyncWareProduktionSlotGrid(int, int);
+void d2_RefreshWorkshopInventoryGrids(int, int, int, int);
+int main_RunFrameLoop(int, int);
+void io_FormatTextBuffer(void*, int, ...);
+int cm_SendCopyEntityData(void*);
+void sv_ClearObjectSelection(void);
+void d2_ShowModalMessageBox(int, int);
+void d2_DestroyForm(int);
 
 /* SIZE 0xf8 */
 typedef struct {
@@ -62,7 +62,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x0058d5f0 */
 /* ADDRESS: GOLDDE 0x005732b0 */
-void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
+void d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 {
 	RAW_MAT_SEARCH_REQ req;
 	unsigned int ids[3];

@@ -53,12 +53,12 @@ struct D3_SKY_DEV {
 extern char* d3_Direct3DDevice8;
 extern unsigned char d3_LightingEnabled;
 extern unsigned char g_6b7ff9;
-int __cdecl d3_RebuildSkyDomeMesh(D3_SKY_DOME_STATE*);
-void __cdecl d3_RenderSkyLayer(D3_SKY_DOME_STATE*, D3_SKY_LAYER_NODE*);
+int d3_RebuildSkyDomeMesh(D3_SKY_DOME_STATE*);
+void d3_RenderSkyLayer(D3_SKY_DOME_STATE*, D3_SKY_LAYER_NODE*);
 
 /* ADDRESS: GOLDTL 0x00459530 */
 /* ADDRESS: GOLDDE 0x0044ecf0 */
-char __cdecl d3_UpdateAndRenderSky(D3_SKY_DOME_STATE* e)
+char d3_UpdateAndRenderSky(D3_SKY_DOME_STATE* e)
 {
 	D3_SKY_LAYER_NODE* n;
 	D3_SKY_LAYER_NODE* found;

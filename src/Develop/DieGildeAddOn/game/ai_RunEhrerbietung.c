@@ -1,11 +1,11 @@
-extern int __cdecl gm_LookupEntityRecordById(int id);
-extern void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-extern void __cdecl gm_ModifyHealth(int, int);
-extern void __cdecl cm_RequestCopyEntityData(int, int, int, int);
+extern int gm_LookupEntityRecordById(int id);
+extern void cm_RequestChangeBits(int, int, int, int, int);
+extern void gm_ModifyHealth(int, int);
+extern void cm_RequestCopyEntityData(int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004abf80 */
 /* ADDRESS: GOLDDE 0x0049a2c0 */
-int __cdecl ai_RunEhrerbietung(char* entity, char* action)
+int ai_RunEhrerbietung(char* entity, char* action)
 {
 	unsigned short* p;
 

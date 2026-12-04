@@ -8,7 +8,7 @@
 
 
 /* ADDRESS: GOLDDE 0x004dd640 */
-int __cdecl cm_GetBuildingSlotCount(unsigned char* cmd)
+int cm_GetBuildingSlotCount(unsigned char* cmd)
 {
 	int upgrade_data;
 	int stat_count;

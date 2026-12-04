@@ -5,15 +5,15 @@ extern int g_6b23a4;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_scene_loader.h"
 
-void __cdecl d3_VisitSceneObjects(int, int, int, int, void*);
-void __cdecl d3_SetSubtreeVisible(int, int);
-void __cdecl d3_SelectSceneContext(int, int);
-int __cdecl d3_FindSceneObject(int, int, int, char*);
-void __cdecl d3_RemoveSubTreeFromCellTree(int, int);
-void __cdecl d3_DestroyObject(int);
-int __cdecl gm_SearchTable67(int);
-int __cdecl atoi(char*);
-int __cdecl _isctype(int, int);
+void d3_VisitSceneObjects(int, int, int, int, void*);
+void d3_SetSubtreeVisible(int, int);
+void d3_SelectSceneContext(int, int);
+int d3_FindSceneObject(int, int, int, char*);
+void d3_RemoveSubTreeFromCellTree(int, int);
+void d3_DestroyObject(int);
+int gm_SearchTable67(int);
+int atoi(char*);
+int _isctype(int, int);
 
 typedef struct ObjList {
 	int handle;
@@ -36,7 +36,7 @@ typedef struct ObjList {
  * underscore-separated numeric range contains the requested value. */
 /* ADDRESS: GOLDTL 0x00573e10 */
 /* ADDRESS: GOLDDE 0x00559d90 */
-void __cdecl d3_UpdateBuildStageMeshes(int action)
+void d3_UpdateBuildStageMeshes(int action)
 {
 	ObjList list;
 	char name[256];

@@ -13,9 +13,9 @@ extern int g_6ed938;
 extern unsigned char* g_6f2308;
 extern unsigned char* g_6f230c;
 
-void __cdecl d2_AddElementToWindow(int, int, int, int);
+void d2_AddElementToWindow(int, int, int, int);
 
-void __cdecl d2_DrawWindowFrame(int wnd, int page, int icon)
+void d2_DrawWindowFrame(int wnd, int page, int icon)
 {
 	unsigned char* p;
 

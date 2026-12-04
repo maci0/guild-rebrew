@@ -20,15 +20,15 @@ typedef struct
 } ZUNFT_GROUP_SLOT;
 // SIZE 0x18
 
-int __cdecl amt_GetRoleTemplate(int idx, ZUNFT_GROUP_SLOT* out);
-int __cdecl amt_CollectOfficeSlotsByGroup(int k, int max, ZUNFT_GROUP_SLOT* out);
-ZUNFT_GROUP_ENTITY* __cdecl gm_LookupEntityRecordById(int id);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-unsigned short __cdecl gm_RandomMod(int n);
+int amt_GetRoleTemplate(int idx, ZUNFT_GROUP_SLOT* out);
+int amt_CollectOfficeSlotsByGroup(int k, int max, ZUNFT_GROUP_SLOT* out);
+ZUNFT_GROUP_ENTITY* gm_LookupEntityRecordById(int id);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x004a0020 */
 /* ADDRESS: GOLDDE 0x0048ea50 */
-int __cdecl ai_SelectZunftPrivilegeGroup(ZUNFT_GROUP_ENTITY* entity)
+int ai_SelectZunftPrivilegeGroup(ZUNFT_GROUP_ENTITY* entity)
 {
 	float sum;
 	int cnt;

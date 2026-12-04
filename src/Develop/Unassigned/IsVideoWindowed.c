@@ -6,7 +6,7 @@ struct VIDEO_WIN_FS_GET_IFACE {
 };
 
 
-int __cdecl IsVideoWindowed(int videoId)
+int IsVideoWindowed(int videoId)
 {
 	char* p;
 	VIDEO_WIN_FS_GET_IFACE* o;

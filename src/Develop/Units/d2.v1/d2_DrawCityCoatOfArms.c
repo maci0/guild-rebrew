@@ -23,10 +23,10 @@ extern struct netslot g_9baa70;
 extern char s_6a2e24[];
 extern char s_6a2e38[];
 
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_FindResourceByName(char* name);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_FindResourceByName(char* name);
+int d2_AddElementToWindow(int, int, int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x578eb0: native addresses 0x578ec6, 0x578fbc, 0x578fc7 */
 #define ADDR_14B5D34 0x145ac94
@@ -43,7 +43,7 @@ int __cdecl d2_AddElementToWindow(int, int, int, int);
 #endif
 /* ADDRESS: GOLDTL 0x00593200 */
 /* ADDRESS: GOLDDE 0x00578eb0 */
-void __cdecl d2_DrawCityCoatOfArms(void)
+void d2_DrawCityCoatOfArms(void)
 {
 	char s1[0x100];
 	char s2[0x100];

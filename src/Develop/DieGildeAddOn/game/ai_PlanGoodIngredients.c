@@ -11,11 +11,11 @@
 
 extern int g_86805c;
 
-int __cdecl ai_PlanGoodIngredients(char* actor, int* goodsPlan);
+int ai_PlanGoodIngredients(char* actor, int* goodsPlan);
 
 /* ADDRESS: GOLDTL 0x004868d0 */
 /* ADDRESS: GOLDDE 0x00475880 */
-int __cdecl ai_PlanGoodIngredients(char* actor, int* goodsPlan)
+int ai_PlanGoodIngredients(char* actor, int* goodsPlan)
 {
 	int* p;
 	int off;

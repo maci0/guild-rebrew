@@ -20,8 +20,8 @@ typedef struct Obj {
 extern D2_FORM_RECORD d2_Forms[];
 extern int g_14ce86c;
 
-char* __cdecl d3_FindTextureByName(const char* name);
-void __cdecl d2_BlitBufferToSurface(int a, int b, int c, int d, int e, int f, int g, int h);
+char* d3_FindTextureByName(const char* name);
+void d2_BlitBufferToSurface(int a, int b, int c, int d, int e, int f, int g, int h);
 
 #if defined(REBREW_GOLD)
 typedef struct ObjGold {
@@ -33,12 +33,12 @@ typedef struct ObjGold {
 	char pad22c[0x2ac - 0x22c];
 } ObjGold;
 
-void __cdecl d3_SetTextureColorKey(char* tex, int flag);
-void __cdecl d2_BlitSurfaceToTexture(int a, int b, int c, int d, int e, int f, int g, char* h);
-void __cdecl d2_BlitSurfaceToSurface(int a, int b, int c, int d, void* e, int f, int g, void* h);
+void d3_SetTextureColorKey(char* tex, int flag);
+void d2_BlitSurfaceToTexture(int a, int b, int c, int d, int e, int f, int g, char* h);
+void d2_BlitSurfaceToSurface(int a, int b, int c, int d, void* e, int f, int g, void* h);
 
 /* ADDRESS: GOLD 0x00474d80 */
-void __cdecl d2_CaptureFormPageTextures(int slot, char* upper, char* lower)
+void d2_CaptureFormPageTextures(int slot, char* upper, char* lower)
 {
 	ObjGold* form;
 	char* upperTex;
@@ -67,7 +67,7 @@ void __cdecl d2_CaptureFormPageTextures(int slot, char* upper, char* lower)
 #else
 /* ADDRESS: GOLDTL 0x004713b0 */
 /* ADDRESS: GOLDDE 0x004648b0 */
-void __cdecl d2_CaptureFormPageTextures(int slot, char* upperName, char* lowerName)
+void d2_CaptureFormPageTextures(int slot, char* upperName, char* lowerName)
 {
 	Obj* form;
 	char* upperTex;

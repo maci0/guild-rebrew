@@ -2,7 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 
 /* ADDRESS: GOLDDE 0x00424f90 */
-int __cdecl msx_ReleaseAllWaveSamples(void)
+int msx_ReleaseAllWaveSamples(void)
 {
 	int r = 0;
 	int i;

@@ -17,7 +17,7 @@ extern char am_Methods[];
 
 
 /* ADDRESS: GOLDDE 0x00483ec0 */
-int __cdecl ai_SelectBestMethod(int who, int idx, int arg, void *out1_p, void *out2_p)
+int ai_SelectBestMethod(int who, int idx, int arg, void *out1_p, void *out2_p)
 {
 	Pos *out1;
 	Pos *out2;
@@ -65,11 +65,11 @@ int __cdecl ai_SelectBestMethod(int who, int idx, int arg, void *out1_p, void *o
 		p1 = *out1;
 		p2 = *out2;
 		if (pl->score != 0) {
-			((void (__cdecl *)(float *, float *, int, ENTITY_RECORD *, int, Pos *, Pos *)) pl->score)(&s1, &s2, i, me, arg, &p1, &p2);
+			((void (*)(float *, float *, int, ENTITY_RECORD *, int, Pos *, Pos *)) pl->score)(&s1, &s2, i, me, arg, &p1, &p2);
 		}
 		if (s1 >= best1 || s2 >= best2) {
 			if (pl->start != 0) {
-				r = ((int (__cdecl *)(int, ENTITY_RECORD *, int, Pos *, Pos *)) pl->start)(who, me, arg, &p1, &p2);
+				r = ((int (*)(int, ENTITY_RECORD *, int, Pos *, Pos *)) pl->start)(who, me, arg, &p1, &p2);
 				if (r != 0) {
 					if (s1 >= best1) {
 						best1 = s1;

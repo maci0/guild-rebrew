@@ -2,12 +2,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, int);
+unsigned short gm_RandomMod(int);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, void*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00596f60 */
-void __cdecl he_NotifyFeudDeclared(ENTITY_SLOT* initiator, void* recipient)
+void he_NotifyFeudDeclared(ENTITY_SLOT* initiator, void* recipient)
 {
 	char buf[0x200];
 	char t;

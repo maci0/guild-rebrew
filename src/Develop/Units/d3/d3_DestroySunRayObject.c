@@ -4,12 +4,12 @@ extern int g_6b5cfc;
 #include "Develop/Units/d3/d3_object.h"
 
 
-int __cdecl d3_GetContextIndex(int);
-void __cdecl d3_SelectSceneContext(int, int);
+int d3_GetContextIndex(int);
+void d3_SelectSceneContext(int, int);
 
 
 /* ADDRESS: GOLDDE 0x004168e0 */
-void __cdecl d3_DestroySunRayObject(char* p)
+void d3_DestroySunRayObject(char* p)
 {
 	int k;
 	int save;

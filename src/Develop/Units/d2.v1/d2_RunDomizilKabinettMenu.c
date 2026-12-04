@@ -12,13 +12,13 @@ extern char g_6a95e8[];
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int sv_ClickedObjekt;
 
-int __cdecl main_RunFrameLoop(void (__cdecl*)(int, char*), int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_RunDomizilKabinettDialog(int, char*);
-void __cdecl d2_RunBeweiseFaelschenDialog(int);
+int main_RunFrameLoop(void (*)(int, char*), int);
+int RegisterStatusText(char*, int, int);
+void d2_RunDomizilKabinettDialog(int, char*);
+void d2_RunBeweiseFaelschenDialog(int);
 
 /* ADDRESS: GOLDDE 0x00570bc0 */
-void __cdecl d2_RunDomizilKabinettMenu(int entityId, char* msg)
+void d2_RunDomizilKabinettMenu(int entityId, char* msg)
 {
 	int k1;
 	int k2;

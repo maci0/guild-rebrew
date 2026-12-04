@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLD 0x004790d0 */
-int __cdecl d3_UnlockSurfaceHandle(void* obj)
+int d3_UnlockSurfaceHandle(void* obj)
 {
 	if (*(int*) ((char*) obj + 0x34) == 0) {
 		return 0;

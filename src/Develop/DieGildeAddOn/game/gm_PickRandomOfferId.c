@@ -1,9 +1,9 @@
 #include "offer.h"
 
-unsigned short __cdecl gm_RandomMod(unsigned short);
+unsigned short gm_RandomMod(unsigned short);
 
 /* ADDRESS: GOLDDE 0x00597ee0 */
-unsigned short __cdecl gm_PickRandomOfferId(int lo, int hi)
+unsigned short gm_PickRandomOfferId(int lo, int hi)
 {
 	int r;
 	int n;

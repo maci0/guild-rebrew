@@ -14,13 +14,13 @@ typedef struct {
 
 extern char* evt_CurrentScript;
 
-void __cdecl evt_ReadToken(int lex, EVT_TOKEN* t);
-void __cdecl evt_LogScriptError(char* script, unsigned int position, const char* message);
-void __cdecl evt_RequestScriptExit(char* c);
+void evt_ReadToken(int lex, EVT_TOKEN* t);
+void evt_LogScriptError(char* script, unsigned int position, const char* message);
+void evt_RequestScriptExit(char* c);
 
 /* ADDRESS: GOLDTL 0x00427600 */
 /* ADDRESS: GOLDDE 0x00422060 */
-int __cdecl evt_ParseFunctionArgs(char* g, int arg)
+int evt_ParseFunctionArgs(char* g, int arg)
 {
 	char* e;
 	EVT_TOKEN t;

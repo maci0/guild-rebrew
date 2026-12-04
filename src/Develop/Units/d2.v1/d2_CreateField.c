@@ -32,17 +32,17 @@ extern char s_67d474[];
 extern char s_67d46c[];
 
 #include "Develop/Units/Error/error_message.h"
-int __cdecl d2_FindResourceByName(char* name);
+int d2_FindResourceByName(char* name);
 #if defined(REBREW_GOLD)
 extern short g_00fb9070;
 extern short g_00fb9072;
-int __cdecl d2_AllocGuiElement(void);
+int d2_AllocGuiElement(void);
 #endif
 
 /* ADDRESS: GOLDTL 0x00466cb0 */
 /* ADDRESS: GOLDDE 0x0045a830 */
 /* ADDRESS: GOLD 0x00469c90 */
-int __cdecl d2_CreateField(int x, int y, int def, unsigned char flags)
+int d2_CreateField(int x, int y, int def, unsigned char flags)
 {
 #if defined(REBREW_GOLD)
 	int i;

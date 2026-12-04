@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDE 0x004bb230 */
-void __cdecl cm_ChkGraveyardTransfer(char* a, char* b)
+void cm_ChkGraveyardTransfer(char* a, char* b)
 {
 	int r;
 	if (b != 0) {

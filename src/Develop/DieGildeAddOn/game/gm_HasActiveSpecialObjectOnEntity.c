@@ -3,11 +3,11 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl gm_LookupSpecialObject(unsigned int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
+int gm_LookupSpecialObject(unsigned int);
 
 /* ADDRESS: GOLDDE 0x005a8540 */
-int __cdecl gm_HasActiveSpecialObjectOnEntity(BUILDING_RECORD* entity, int objekt_id)
+int gm_HasActiveSpecialObjectOnEntity(BUILDING_RECORD* entity, int objekt_id)
 {
 	OBJECT_INSTANCE* obj;
 

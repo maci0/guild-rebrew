@@ -23,24 +23,24 @@ extern pos14_7f4c00 gm_GameTime;
 extern char g_67ed14[];
 extern char g_6a656c[];
 
-unsigned char* __cdecl gm_LookupEntityRecordById(int id);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
+unsigned char* gm_LookupEntityRecordById(int id);
+unsigned short gm_RandomMod(int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+char* he_StartHandlungSearch(int, int, int);
+char* he_fn_Handlung(void);
 
-int __cdecl ai_FindEntityInFavorRange(House* h, int kind, __int64 f, int c, float r, int* out);
-int __cdecl gm_CheckPrivilege(int k, House* h, Query* q);
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_SendTraceEnd(char* s);
-int __cdecl cm_SendAllocCharacter(int, int, int, int, int, int, char*);
-int __cdecl cm_SendSetHE(int, char*);
+int ai_FindEntityInFavorRange(House* h, int kind, __int64 f, int c, float r, int* out);
+int gm_CheckPrivilege(int k, House* h, Query* q);
+void cm_SendLogAction(char* s);
+void cm_SendTraceEnd(char* s);
+int cm_SendAllocCharacter(int, int, int, int, int, int, char*);
+int cm_SendSetHE(int, char*);
 
 /* `close` is set in two if arms: one combined condition keeps it in a
  * register, three arms give it more slot weight than `o`. */
 /* ADDRESS: GOLDDE 0x00548360 */
 /* ADDRESS: GOLD 0x00559f70 */
-void __cdecl he_InitSpionage(char* u)
+void he_InitSpionage(char* u)
 {
 	Query q;
 	BUILDING_RECORD* o;

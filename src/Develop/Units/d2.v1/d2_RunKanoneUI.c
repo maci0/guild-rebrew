@@ -34,39 +34,39 @@ typedef struct D2_CONTROL_TL {
 #else
 #define KANONE_ELEM_CAP d2_ELEMENT_CAPACITY
 #endif
-void* __cdecl memset(void*, int, unsigned int);
-int __cdecl gm_LookupSlot170ByKey(int);
-int __cdecl cm_SendSlotAddNCta(char*);
-int __cdecl main_RunFrameLoop(int, unsigned int);
-void __cdecl gm_SetSlotCallback(int, void*, void*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl sv_ClearObjectSelection(void);
-void* __cdecl d2_StartScreenFade(int, int, int, int, int, int, int);
-void __cdecl d3_SetViewport(float, float, float, float, float, float, float, int, int);
-void __cdecl d3_SelectSceneContext(int, char);
-void __cdecl d3_ResetSkyDomeNormals(char*, char);
-void __cdecl d3_ComputeObjectWorldBounds(float*, float*, char*);
-void __cdecl d3_TransformPoint(char*, float*, float*);
-char* __cdecl d3_CreateSceneModelObject(int, float*, float*, char*);
-int __cdecl d3_ApplyObjectAnimation(char*, char*, int);
-int __cdecl d2_ClearSurface(void*);
-void __cdecl d2_CreateCannonControls(int, int);
-void __cdecl d2_UpdateKanoneDialog(char*, char*, char*);
-char __cdecl d3_SetObjectVisible(char*, char);
-char __cdecl d3_SetSubtreeVisible(int, unsigned char);
-void __cdecl he_SetGfxInfoEnabledByKey(int, int);
-void __cdecl d3_UpdateCannonAimMatrices(char*);
-void __cdecl d3_UpdateCannonAimCamera(char*);
-void __cdecl d2_SwitchKanoneMode(int, int, int, int, int);
-int __cdecl d2_CheckKanoneFireInput(char*);
-int __cdecl d2_FireKanone(void*, char*);
-void __cdecl d2_DestroyForm(int);
-char __cdecl d3_DestroyObject(int);
-void __cdecl d2_ShowStatusBanner(char*);
-void __cdecl d3_SetNodePosition(char*, float*);
-void __cdecl d3_SetObjectRotation(char*, float*);
-void __cdecl d3_UpdateSceneDetailLevel(int, int);
-void __cdecl d3_PrecacheAllSceneTextures(int);
+void* memset(void*, int, unsigned int);
+int gm_LookupSlot170ByKey(int);
+int cm_SendSlotAddNCta(char*);
+int main_RunFrameLoop(int, unsigned int);
+void gm_SetSlotCallback(int, void*, void*);
+void d2_SetOverlayAnimation(int, int);
+void sv_ClearObjectSelection(void);
+void* d2_StartScreenFade(int, int, int, int, int, int, int);
+void d3_SetViewport(float, float, float, float, float, float, float, int, int);
+void d3_SelectSceneContext(int, char);
+void d3_ResetSkyDomeNormals(char*, char);
+void d3_ComputeObjectWorldBounds(float*, float*, char*);
+void d3_TransformPoint(char*, float*, float*);
+char* d3_CreateSceneModelObject(int, float*, float*, char*);
+int d3_ApplyObjectAnimation(char*, char*, int);
+int d2_ClearSurface(void*);
+void d2_CreateCannonControls(int, int);
+void d2_UpdateKanoneDialog(char*, char*, char*);
+char d3_SetObjectVisible(char*, char);
+char d3_SetSubtreeVisible(int, unsigned char);
+void he_SetGfxInfoEnabledByKey(int, int);
+void d3_UpdateCannonAimMatrices(char*);
+void d3_UpdateCannonAimCamera(char*);
+void d2_SwitchKanoneMode(int, int, int, int, int);
+int d2_CheckKanoneFireInput(char*);
+int d2_FireKanone(void*, char*);
+void d2_DestroyForm(int);
+char d3_DestroyObject(int);
+void d2_ShowStatusBanner(char*);
+void d3_SetNodePosition(char*, float*);
+void d3_SetObjectRotation(char*, float*);
+void d3_UpdateSceneDetailLevel(int, int);
+void d3_PrecacheAllSceneTextures(int);
 
 #if defined(REBREW_GOLD)
 #define ADDR_662D80 0x5ebbb4
@@ -119,7 +119,7 @@ void __cdecl d3_PrecacheAllSceneTextures(int);
 #endif
 /* ADDRESS: GOLDTL 0x00586c10 */
 /* ADDRESS: GOLDDE 0x0056c8d0 */
-void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
+void d2_RunKanoneUI(BUILDING_RECORD* obj)
 {
     int flags;
     int tbl;

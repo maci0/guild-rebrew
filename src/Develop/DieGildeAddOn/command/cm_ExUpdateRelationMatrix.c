@@ -9,7 +9,7 @@
  * Native body: 889 bytes at 0x004c8de0. */
 /* ADDRESS: GOLDTL 0x004c8de0 */
 /* ADDRESS: GOLDDE 0x004b65c0 */
-int __cdecl cm_ExUpdateRelationMatrix(int* a, unsigned char* changed)
+int cm_ExUpdateRelationMatrix(int* a, unsigned char* changed)
 {
 	char* p;
 	int* t;

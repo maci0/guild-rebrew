@@ -33,18 +33,18 @@ typedef struct Stats {
 extern int ai_ArmorGoodsIds[];
 extern int ai_WeaponGoodsIds[];
 
-float __cdecl gm_GetSeasonPrice(int id, unsigned char k);
-int __cdecl gm_GetMsgObjektField(char* b, int id);
-int __cdecl gm_eval_SlotVoll(char*, int, int);
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl gm_FindRecordById(int);
-int __cdecl gm_CalcEntityInventoryStats(char* e, Stats* s);
+float gm_GetSeasonPrice(int id, unsigned char k);
+int gm_GetMsgObjektField(char* b, int id);
+int gm_eval_SlotVoll(char*, int, int);
+char* he_StartHandlungSearch(int, int, int, int, int);
+char* he_fn_Handlung(void);
+char* gm_FindRecordById(int);
+int gm_CalcEntityInventoryStats(char* e, Stats* s);
 
 /* ADDRESS: GOLD 0x486180 */
 /* ADDRESS: GOLDDE 0x00474600 */
 /* ADDRESS: GOLD 0x00486180 */
-void __cdecl ai_CollectGoodsResources(ENTITY_SLOT* a, char* b)
+void ai_CollectGoodsResources(ENTITY_SLOT* a, char* b)
 {
 	int i;
 	int j;

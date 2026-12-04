@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/cm_set_entity_level_cmd.h"
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl ch_AssignHeadIcon(unsigned short*);
+unsigned short* gm_LookupEntityRecordById(int);
+void ch_AssignHeadIcon(unsigned short*);
 
 /* ADDRESS: GOLDDE 0x004b9d10 */
-int __cdecl cm_ExSetEntityLevel(CM_SET_ENTITY_LEVEL_CMD* command, char* result)
+int cm_ExSetEntityLevel(CM_SET_ENTITY_LEVEL_CMD* command, char* result)
 {
 	unsigned short* p;
 

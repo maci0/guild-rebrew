@@ -20,20 +20,20 @@ typedef struct {
 
 extern char* d2_FileObjTable;
 
-int __cdecl d2_GetResourceData(int);
+int d2_GetResourceData(int);
 #if defined(REBREW_GOLD)
-int __cdecl d2_LockSurface(char* s);
-int __cdecl d3_UnlockSurfaceHandle(void* obj);
-void __cdecl d2_DrawShapeFrame(int, int, int, char*, unsigned char);
-void __cdecl d2_AddDirtyRect();
+int d2_LockSurface(char* s);
+int d3_UnlockSurfaceHandle(void* obj);
+void d2_DrawShapeFrame(int, int, int, char*, unsigned char);
+void d2_AddDirtyRect();
 #else
-int __cdecl d2_DrawSpriteFromSet(int, int, int, int, int);
+int d2_DrawSpriteFromSet(int, int, int, int, int);
 #endif
 
 
 /* ADDRESS: GOLD 0x0046d030 */
 /* ADDRESS: GOLDTL 0x00469ea0 */
-int __cdecl d2_DrawResource(int x, int y, int idx, int surface)
+int d2_DrawResource(int x, int y, int idx, int surface)
 {
 	int result;
 	int base;
@@ -66,7 +66,7 @@ int __cdecl d2_DrawResource(int x, int y, int idx, int surface)
 				d2_DrawShapeFrame((short) x, (short) y, surface, (char*) result, 0);
 				break;
 			case 17:
-				((void (__cdecl *)(int, int, int, int)) 0x541cb0)(x, y, surface, result);
+				((void (*)(int, int, int, int)) 0x541cb0)(x, y, surface, result);
 				break;
 			case 5:
 			case 8:

@@ -25,20 +25,20 @@ extern char* d2_Controls;
 extern char gm_InWorldHud;
 extern char* g_7747b8;
 
-int __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_CompareGameTime(void*, void*);
-void __cdecl he_DeclineDuell(char*, char*, unsigned char*);
-void __cdecl he_AcceptDuell(char*, char*, char*);
-void __cdecl d2_CloseActionPopup(char*);
-void __cdecl he_FreeAction(char*);
-int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
-void __cdecl sb_PlayVoice(char*, char*, int, int, int, int, int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl gm_AddTime(char*, int, int, int);
-int __cdecl d2_BuildPersonStatusDesc(DUELL_PERSON_SLOT*);
-void __cdecl cm_SendSetHE(int, void*);
+int he_StartHandlungSearch(int, int, int);
+char* gm_LookupEntityRecordById(int);
+int gm_CompareGameTime(void*, void*);
+void he_DeclineDuell(char*, char*, unsigned char*);
+void he_AcceptDuell(char*, char*, char*);
+void d2_CloseActionPopup(char*);
+void he_FreeAction(char*);
+int d2_CreateActionPopupSlot(char*, int, int, char*, int);
+void sb_PlayVoice(char*, char*, int, int, int, int, int);
+int d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void gm_AddTime(char*, int, int, int);
+int d2_BuildPersonStatusDesc(DUELL_PERSON_SLOT*);
+void cm_SendSetHE(int, void*);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD) /* Gold twin GOLD 0x547680: D2_CONTROL stride 0x2ec, offsets 0x4c/0x1c0/0x2e8 at 0x54784e..0x547898 */
 typedef struct {
@@ -59,7 +59,7 @@ typedef struct {
 #endif
 /* ADDRESS: GOLDTL 0x0054f600 */
 /* ADDRESS: GOLDDE 0x00535aa0 */
-void __cdecl he_RunDuellIntro(char* o)
+void he_RunDuellIntro(char* o)
 {
 	char* entity;
 	char* v4;

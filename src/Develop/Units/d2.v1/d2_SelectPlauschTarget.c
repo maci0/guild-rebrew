@@ -19,16 +19,16 @@ extern int g_14b5bc0;
 extern char* g_14b5bc8;
 extern char str_empty[];
 
-void __cdecl d2_ShowModalMessageBox(int, int);
-int __cdecl d2_CheckActionBlocker(ENTITY_RECORD*, int);
-int __cdecl d2_OpenTargetPicker(Req*, char*, char*, void*);
-void __cdecl d2_ShowSchneidereiPlauschDialog(void);
+void d2_ShowModalMessageBox(int, int);
+int d2_CheckActionBlocker(ENTITY_RECORD*, int);
+int d2_OpenTargetPicker(Req*, char*, char*, void*);
+void d2_ShowSchneidereiPlauschDialog(void);
 
 /* The request's zero-fill is the original's hand-written block-fill
  * prelude; recorded C memset probes did not emit it (archived docs/codegen-walls.md
  * section 6b). */
 /* ADDRESS: GOLDDE 0x005c63f0 */
-void __cdecl d2_SelectPlauschTarget(void)
+void d2_SelectPlauschTarget(void)
 {
 	Req req;
 	Req* p;

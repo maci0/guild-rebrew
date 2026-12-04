@@ -11,7 +11,7 @@ extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 
 
 /* ADDRESS: GOLDDE 0x004d8e30 */
-void __cdecl ahm_DealPlayerPrototypes(void)
+void ahm_DealPlayerPrototypes(void)
 {
 	int i;
 

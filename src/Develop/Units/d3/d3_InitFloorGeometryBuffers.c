@@ -2,11 +2,11 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_object.h"
-void __cdecl d3_InitFloorChunkGeometry(char* chunk, unsigned int width, unsigned char lod);
+void d3_InitFloorChunkGeometry(char* chunk, unsigned int width, unsigned char lod);
 
 /* Inferred: lazily allocate Gold's masks and initialize all 64 floor chunks. */
 /* ADDRESS: GOLD 0x00441ea0 */
-void __cdecl d3_InitFloorGeometryBuffers(D3_FLOOR_GOLD* floor)
+void d3_InitFloorGeometryBuffers(D3_FLOOR_GOLD* floor)
 {
     int i, j, side;
     D3_FLOOR_CHUNK_GOLD* chunk;

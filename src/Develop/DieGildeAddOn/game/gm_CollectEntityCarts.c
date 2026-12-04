@@ -2,11 +2,11 @@
 
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, ...);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDDE 0x004f7230 */
-int __cdecl gm_CollectEntityCarts(char* a, void** out)
+int gm_CollectEntityCarts(char* a, void** out)
 {
 	int n;
 	OBJECT_INSTANCE* r;

@@ -5,15 +5,15 @@ extern char io_LastKeyScancode;
 
 
 
-int __cdecl d2_CreateWindow(int, int, int, int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
+int d2_CreateWindow(int, int, int, int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_CloseWindow(int);
+int main_RunFrameLoop(void*, int);
+void d2_CloseWindow(int);
 
 /* ADDRESS: GOLDDE 0x00521af0 */
-void __cdecl d2_ShowAmountDialog(void)
+void d2_ShowAmountDialog(void)
 {
 	int w;
 	int t;

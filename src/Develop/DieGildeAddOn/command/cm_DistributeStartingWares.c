@@ -12,18 +12,18 @@ extern int g_7747f8;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl cm_PollCommandQueue(void);
-void __cdecl ls_ID2Ptr(void);
-int __cdecl cm_RequestAllocSpieler(int, int, int, short, int, int, int, int);
-int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-Figure* __cdecl cm_GetCommandResult(int);
+unsigned short gm_RandomMod(int);
+void cm_PollCommandQueue(void);
+void ls_ID2Ptr(void);
+int cm_RequestAllocSpieler(int, int, int, short, int, int, int, int);
+int gm_ConvertUnitsToAmount(int, unsigned char);
+void cm_RequestMoveCredits(int, int, char, int);
+Figure* cm_GetCommandResult(int);
 
-int __cdecl cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
+int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
 
 /* ADDRESS: GOLDDE 0x004fc4a0 */
-void __cdecl cm_DistributeStartingWares(int count, int size, int* faces)
+void cm_DistributeStartingWares(int count, int size, int* faces)
 {
 	int face;
 	int price[5];

@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-int __cdecl amt_HandleOfficeSupport(char*, int*);
+void io_FormatTextBuffer(void*, int, ...);
+int amt_HandleOfficeSupport(char*, int*);
 
 
 /* ADDRESS: GOLD 0x004f7a60 */
 /* ADDRESS: GOLDTL 0x004f9e50 */
 /* ADDRESS: GOLDDE 0x004e5c30 */
-int __cdecl gm_HandleOfficeSupportPrivilege(char* e, int* s)
+int gm_HandleOfficeSupportPrivilege(char* e, int* s)
 {
 	int r;
 	char* p;

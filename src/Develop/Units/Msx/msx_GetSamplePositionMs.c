@@ -3,7 +3,7 @@
 typedef void (__stdcall* f)(int, int, int);
 
 /* ADDRESS: GOLDTL 0x0042aad0 */
-int __cdecl msx_GetSamplePositionMs(int a1, int a2)
+int msx_GetSamplePositionMs(int a1, int a2)
 {
 	int result = 0;
 

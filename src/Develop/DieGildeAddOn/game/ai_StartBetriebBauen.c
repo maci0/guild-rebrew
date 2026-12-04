@@ -6,23 +6,23 @@
 
 extern float g_66414c;
 
-int __cdecl gm_MapBuildingCatToGuildSlot(int);
-int __cdecl gm_CheckStatLevel(int, int);
-int __cdecl gm_GetOppositeStatIndex(int);
-int __cdecl gm_GetTypeProductValue(int);
-int __cdecl gm_JobToBuildingType(int);
-int __cdecl gm_MapEntityStatRange(int);
-int __cdecl gm_MapZunftToBuildingCategory(int);
-int __cdecl gm_CalculateGebaeudeValue(unsigned char *, int);
-int __cdecl gm_CalcBuildingCost(short *, int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
+int gm_MapBuildingCatToGuildSlot(int);
+int gm_CheckStatLevel(int, int);
+int gm_GetOppositeStatIndex(int);
+int gm_GetTypeProductValue(int);
+int gm_JobToBuildingType(int);
+int gm_MapEntityStatRange(int);
+int gm_MapZunftToBuildingCategory(int);
+int gm_CalculateGebaeudeValue(unsigned char *, int);
+int gm_CalcBuildingCost(short *, int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
 
 /* ADDRESS: GOLDTL 0x00498670 */
 /* ADDRESS: GOLDDE 0x004870e0 */
-int __cdecl ai_StartBetriebBauen(int target_action, short *ent, int mode, Cmd *out1, Cmd *out2)
+int ai_StartBetriebBauen(int target_action, short *ent, int mode, Cmd *out1, Cmd *out2)
 {
 	Cmd o1;
 	Cmd o2;

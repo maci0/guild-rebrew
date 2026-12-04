@@ -13,18 +13,18 @@
 
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, unsigned short);
-unsigned char* __cdecl gm_AddObjekt(void);
-unsigned char* __cdecl gm_FindNextFilteredEntity(void);
+unsigned char* gm_StartFilteredEntitySearch(int, int, unsigned short);
+unsigned char* gm_AddObjekt(void);
+unsigned char* gm_FindNextFilteredEntity(void);
 
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl gm_AdjustGebaeudeCondition(unsigned char*, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-void __cdecl he_FreeAction(char*);
+unsigned short gm_RandomMod(int);
+void gm_AdjustGebaeudeCondition(unsigned char*, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00537440 */
-void __cdecl he_RunBuildingDamageEvent(char* u)
+void he_RunBuildingDamageEvent(char* u)
 {
 	unsigned char* cand[16];
 	char text[0x418];

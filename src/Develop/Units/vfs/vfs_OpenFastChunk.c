@@ -3,17 +3,17 @@
 extern struct VFS_DIR* vfs_RootDir;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
-int __cdecl vfs_ReadStreamToken(void*);
-int __cdecl fcn_004011f0(void* stream, void* dst);
-int __cdecl vfs_fseek(void*, int, int);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+int vfs_ReadData(char* buf, int size, int count, char* stream);
+int vfs_ReadStreamToken(void*);
+int fcn_004011f0(void* stream, void* dst);
+int vfs_fseek(void*, int, int);
 #include "Develop/Units/vfs/vfs.h"
 extern char str_rb[3];
 
 #if defined(REBREW_GOLD)
 /* GOLD 0x4507dc/0x4507e7/0x45081a call 0x4011d0, not 0x4011f0. */
-int __cdecl vfs_ReadDword(void*, void*);
+int vfs_ReadDword(void*, void*);
 #define fcn_004011f0 vfs_ReadDword
 #define FAST_CHUNK_MODE str_rb
 #define FAST_CHUNK_ROOT vfs_RootDir
@@ -23,7 +23,7 @@ int __cdecl vfs_ReadDword(void*, void*);
 #endif
 
 /* ADDRESS: GOLDDE 0x00444db0 */
-void* __cdecl vfs_OpenFastChunk(char* name)
+void* vfs_OpenFastChunk(char* name)
 {
 	int magic;
 	int id;

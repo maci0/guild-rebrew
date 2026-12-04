@@ -38,7 +38,7 @@ extern volatile int gm_GameTicks;
 /* ADDRESS: GOLD 0x004ed910 */
 /* ADDRESS: GOLDTL 0x004ef770 */
 /* ADDRESS: GOLDDE 0x004dbae0 */
-int __cdecl ls_LoadRenderSlots(void* file, int version)
+int ls_LoadRenderSlots(void* file, int version)
 {
     int i;
 

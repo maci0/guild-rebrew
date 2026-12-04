@@ -26,7 +26,7 @@ extern slot_1007ce8 g_1007ce8[];
 /* ADDRESS: GOLD 0x004a8590 */
 /* ADDRESS: GOLDTL 0x004a86b0 */
 /* ADDRESS: GOLDDE 0x00496a00 */
-void __cdecl gm_DealFourthCard(void)
+void gm_DealFourthCard(void)
 {
 	int i;
 

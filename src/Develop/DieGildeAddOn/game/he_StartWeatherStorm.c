@@ -6,16 +6,16 @@
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-char* __cdecl gm_StartFilteredEntitySearch(int, int, ...);
-char* __cdecl gm_AddObjekt(void);
-char* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_CheckEntityType(char*);
-int __cdecl gm_IsWarehouse(char*);
-unsigned short __cdecl gm_RandomMod(unsigned short);
+char* gm_StartFilteredEntitySearch(int, int, ...);
+char* gm_AddObjekt(void);
+char* gm_FindNextFilteredEntity(void);
+int gm_CheckEntityType(char*);
+int gm_IsWarehouse(char*);
+unsigned short gm_RandomMod(unsigned short);
 #include "Develop/Units/d3/client_scene_transform.h"
 
 /* ADDRESS: GOLDDE 0x005538c0 */
-void __cdecl he_StartWeatherStorm(char* u)
+void he_StartWeatherStorm(char* u)
 {
 	int i;
 	unsigned short k;

@@ -5,16 +5,16 @@
 extern int g_633444;
 extern char g_631090[];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl d3_GetSceneContextIndex(int);
-void __cdecl d3_SelectSceneContext(int, int);
-char* __cdecl d3_SpawnModelObject(int, float*, float*, char*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int d3_GetSceneContextIndex(int);
+void d3_SelectSceneContext(int, int);
+char* d3_SpawnModelObject(int, float*, float*, char*);
 
-void __cdecl d3_UpdateObjectLighting(char*);
+void d3_UpdateObjectLighting(char*);
 
 /* ADDRESS: GOLD 0x004cb4a0 */
 
-int __cdecl cm_ExReplaceCharacterModel(char* cmd, char* result)
+int cm_ExReplaceCharacterModel(char* cmd, char* result)
 {
 	ENTITY_SLOT* o;
 	char* n;

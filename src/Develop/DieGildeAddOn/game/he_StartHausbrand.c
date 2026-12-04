@@ -8,14 +8,14 @@
 extern float flt_1_0;
 extern float flt_0_0;
 
-void* __cdecl gm_StartFilteredEntitySearch(int, ...);
-unsigned char* __cdecl gm_FindNearestBuildingByKind(unsigned char*, int);
-void __cdecl he_FreeAction(char*);
-void __cdecl d3_TransformPoint(char*, float*, float*);
+void* gm_StartFilteredEntitySearch(int, ...);
+unsigned char* gm_FindNearestBuildingByKind(unsigned char*, int);
+void he_FreeAction(char*);
+void d3_TransformPoint(char*, float*, float*);
 
 /* ADDRESS: GOLDTL 0x0056ce70 */
 /* ADDRESS: GOLDDE 0x00552e70 */
-void __cdecl he_StartHausbrand(char* obj)
+void he_StartHausbrand(char* obj)
 {
 	float posA[4];
 	float posB[4];

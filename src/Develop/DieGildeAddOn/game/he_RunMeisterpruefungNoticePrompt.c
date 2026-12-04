@@ -8,13 +8,13 @@ extern pos14_7f4c00 gm_GameTime;
 extern trade_868080 gm_CityDisplayNames[];
 extern char g_6a5a10[];
 
-int __cdecl gm_CompareGameTime(pos14_7f4c00*, char*);
-void __cdecl he_FreeAction(char*);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, ...);
-int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
+int gm_CompareGameTime(pos14_7f4c00*, char*);
+void he_FreeAction(char*);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, ...);
+int d2_CreateActionPopupSlot(char*, int, int, char*, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
 
 #ifdef REBREW_GOLD
 #define MEISTER_DLG_ACCEPT_ACTION 0
@@ -23,7 +23,7 @@ int __cdecl io_AppendText(char*, ...);
 #endif
 
 /* ADDRESS: GOLDDE 0x005406c0 */
-void __cdecl he_RunMeisterpruefungNoticePrompt(char* u)
+void he_RunMeisterpruefungNoticePrompt(char* u)
 {
 	HE_ACTION_RECORD* o;
 

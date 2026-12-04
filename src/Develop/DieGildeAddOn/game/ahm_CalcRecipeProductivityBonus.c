@@ -4,7 +4,7 @@ extern float flt_1_0;
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 
 /* ADDRESS: GOLDDE 0x004d9300 */
-float __cdecl ahm_CalcRecipeProductivityBonus(char* entity, int key)
+float ahm_CalcRecipeProductivityBonus(char* entity, int key)
 {
 	float* e;
 

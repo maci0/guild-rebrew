@@ -2,7 +2,7 @@
 
 
 
-void __cdecl d3_ReloadFloorTextures(int floor)
+void d3_ReloadFloorTextures(int floor)
 {
 	if (floor == 0) {
 		return;

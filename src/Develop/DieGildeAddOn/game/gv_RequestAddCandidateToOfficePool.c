@@ -19,10 +19,10 @@ typedef struct
 #pragma pack(pop)
 // SIZE 0x20
 
-int __cdecl gv_EnqueueSlotCommand(void*);
+int gv_EnqueueSlotCommand(void*);
 
 /* ADDRESS: GOLDDE 0x004de3a0 */
-int __cdecl gv_RequestAddCandidateToOfficePool(int candidate, BUILDING_RECORD* building, int slot_type, int slot_index)
+int gv_RequestAddCandidateToOfficePool(int candidate, BUILDING_RECORD* building, int slot_type, int slot_index)
 {
 	GV_OFFICE_POOL_MSG msg;
 

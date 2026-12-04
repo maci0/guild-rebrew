@@ -3,7 +3,7 @@
 
 /* ADDRESS: GOLDTL 0x00514f90 */
 /* ADDRESS: GOLDDE 0x004ffa00 */
-void __cdecl d3_MarkSceneObjectForQuadtree(char* a)
+void d3_MarkSceneObjectForQuadtree(char* a)
 {
 	int t;
 	t = *(int*) (a + 0x220);

@@ -8,7 +8,7 @@ typedef struct Nibbles {
 
 /* ADDRESS: GOLDTL 0x004428d0 */
 /* ADDRESS: GOLDDE 0x0043ad20 */
-void __cdecl d3_SetFloorDetailLevel(char* floor, unsigned char level, char update)
+void d3_SetFloorDetailLevel(char* floor, unsigned char level, char update)
 {
 	if (((Nibbles*) (floor + 0x8037))->lo != level) {
 		((Nibbles*) (floor + 0x8037))->lo = level;

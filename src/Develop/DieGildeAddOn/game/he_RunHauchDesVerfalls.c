@@ -10,23 +10,23 @@ extern double g_6629c8;
 #include "game_data.h"
 extern char str_HAUCH_DES_VERFALLS[19];
 typedef struct CrimeProto { char pad0[0x247]; unsigned char field247; char tail[5]; } CrimeProto;
-char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl he_AssignActionSlot(int, int, unsigned int, int);
-int __cdecl he_FreeAction(char*);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl ch_StartMovement(int, unsigned int, int, int, int, int);
-int __cdecl gm_AddTime(int*, int, int, int);
-double __cdecl gm_RandomFloat01(void);
-int __cdecl gm_RandomMod(unsigned short);
-void __cdecl gm_IncreaseEntityStat(char*, int, int);
-void __cdecl he_NotifyFriedhof12(char*);
-void __cdecl he_NotifyFriedhof13(char*);
-void __cdecl he_NotifyHauchDesVerfalls(char*, char*, char*, int);
-void __cdecl he_ShowFriedhofMessage(char*, char*, char*);
+char* gm_LookupEntityRecordById(int);
+void he_AssignActionSlot(int, int, unsigned int, int);
+int he_FreeAction(char*);
+char* gm_StartFilteredEntitySearch(int, int, int);
+void ch_StartMovement(int, unsigned int, int, int, int, int);
+int gm_AddTime(int*, int, int, int);
+double gm_RandomFloat01(void);
+int gm_RandomMod(unsigned short);
+void gm_IncreaseEntityStat(char*, int, int);
+void he_NotifyFriedhof12(char*);
+void he_NotifyFriedhof13(char*);
+void he_NotifyHauchDesVerfalls(char*, char*, char*, int);
+void he_ShowFriedhofMessage(char*, char*, char*);
 
 /* ADDRESS: GOLDTL 0x00578a10 */
 /* ADDRESS: GOLDDE 0x0055e8e0 */
-int __cdecl he_RunHauchDesVerfalls(char* event)
+int he_RunHauchDesVerfalls(char* event)
 {
 	ENTITY_SLOT* p;
 	char* q;

@@ -25,22 +25,22 @@ extern int g_14abaac;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6aa464[];
 
-int __cdecl he_HasNoActiveAction0x62(char*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl gm_HasLevelFor(char*, char*);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl cm_SendCopyEntityData(Packet*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int he_HasNoActiveAction0x62(char*);
+void io_FormatTextBuffer(char*, int, ...);
+int d2_ShowModalMessageBox(char*, int);
+int gm_HasLevelFor(char*, char*);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int cm_SendCopyEntityData(Packet*);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x00591e90 */
-int __cdecl d2_ConfirmEinbruch(int unused, char* e)
+int d2_ConfirmEinbruch(int unused, char* e)
 {
 	int r;
 	int btn1;

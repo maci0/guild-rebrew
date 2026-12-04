@@ -3,7 +3,7 @@
 
 
 /* ADDRESS: GOLDDE 0x00511120 */
-void __cdecl gm_CollectGebaeudeUpgrades(unsigned char* e)
+void gm_CollectGebaeudeUpgrades(unsigned char* e)
 {
 	int t;
 	int v;

@@ -1,10 +1,10 @@
 #include "Develop/Units/d3/d3_object.h"
-void* __cdecl m_alloc(int, int);
-void __cdecl m_FreeTracked(void*);
-int __cdecl d3d_LogResultError(char*, int, char*);
+void* m_alloc(int, int);
+void m_FreeTracked(void*);
+int d3d_LogResultError(char*, int, char*);
 
 /* ADDRESS: GOLD 0x0045f600 */
-void __cdecl d3_InitSurfaceCache(unsigned int capacity)
+void d3_InitSurfaceCache(unsigned int capacity)
 {
 	*(unsigned int*) 0xfb9080 = capacity;
 	*(int*) 0xfb91b4 = 0;
@@ -16,7 +16,7 @@ void __cdecl d3_InitSurfaceCache(unsigned int capacity)
 	}
 }
 
-void __cdecl d3_ShutdownSurfaceCache(void)
+void d3_ShutdownSurfaceCache(void)
 {
 	unsigned int i;
 	int* slot;
@@ -49,7 +49,7 @@ void __cdecl d3_ShutdownSurfaceCache(void)
 	*(unsigned int*) 0xfb907c = 0;
 }
 
-void __cdecl d3_StoreSurfaceCacheSlot(int* slot, void* tex)
+void d3_StoreSurfaceCacheSlot(int* slot, void* tex)
 {
 	int* comObj;
 	unsigned char* t;
@@ -89,7 +89,7 @@ void __cdecl d3_StoreSurfaceCacheSlot(int* slot, void* tex)
 	slot[1] = *(int*) (t + 0x64);
 }
 
-void __cdecl d3_EvictOrCacheSurface(void* tex)
+void d3_EvictOrCacheSurface(void* tex)
 {
 	unsigned int i;
 	unsigned int count;
@@ -139,7 +139,7 @@ void __cdecl d3_EvictOrCacheSurface(void* tex)
 	}
 }
 
-void __cdecl d3_AllocTextureSurface(void* tex, unsigned int paletteCount, unsigned char* rgb)
+void d3_AllocTextureSurface(void* tex, unsigned int paletteCount, unsigned char* rgb)
 {
 	unsigned char* t;
 	unsigned char levels;
@@ -155,7 +155,7 @@ void __cdecl d3_AllocTextureSurface(void* tex, unsigned int paletteCount, unsign
 	}
 }
 
-void __cdecl d3_AcquireCachedSurface(void* tex, unsigned int paletteCount, unsigned char* rgb)
+void d3_AcquireCachedSurface(void* tex, unsigned int paletteCount, unsigned char* rgb)
 {
 	unsigned int i;
 	unsigned int* slot;

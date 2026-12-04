@@ -4,13 +4,13 @@
 extern char g_6ab540[];
 
 
-void __cdecl io_FormatTextBuffer(void*, int, void*, void*, int);
-void __cdecl he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
+void io_FormatTextBuffer(void*, int, void*, void*, int);
+void he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
 
 /* ADDRESS: GOLD 0x5a9d80 */
 /* ADDRESS: GOLDDE 0x00597c00 */
 /* ADDRESS: GOLD 0x005a9d80 */
-void __cdecl he_NotifyDomizil01(void* recipient, void* subject, void* targetObj, int recipeId)
+void he_NotifyDomizil01(void* recipient, void* subject, void* targetObj, int recipeId)
 {
 	char t;
 

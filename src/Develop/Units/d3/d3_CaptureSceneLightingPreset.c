@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-void __cdecl d3_SaveObjectKeyframe(void);
-int __cdecl d3_VisitSceneObjects(int, int, int, int, int);
+void d3_SaveObjectKeyframe(void);
+int d3_VisitSceneObjects(int, int, int, int, int);
 
 extern char d3_SceneAmbientColor[];
 extern float d3_SceneLightingVec;
 /* ADDRESS: GOLDTL 0x00445ec0 */
-void __cdecl d3_CaptureSceneLightingPreset(unsigned idx, int arg, char flag)
+void d3_CaptureSceneLightingPreset(unsigned idx, int arg, char flag)
 {
 	int base;
 	int t1;

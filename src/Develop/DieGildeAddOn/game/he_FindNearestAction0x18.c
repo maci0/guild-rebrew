@@ -8,12 +8,12 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma intrinsic(sqrt)
 
-char* __cdecl he_StartHandlungSearch(int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
+char* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
 
 
 /* ADDRESS: GOLDDE 0x0055dc00 */
-char* __cdecl he_FindNearestAction0x18(ENTITY_SLOT* who, ENTITY_SLOT* self, int skip)
+char* he_FindNearestAction0x18(ENTITY_SLOT* who, ENTITY_SLOT* self, int skip)
 {
 	char* best_e;
 	float best;

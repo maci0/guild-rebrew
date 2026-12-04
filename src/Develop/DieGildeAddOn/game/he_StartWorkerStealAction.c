@@ -10,7 +10,7 @@ typedef struct {
 #pragma pack(pop)
 // SIZE 0xe
 
-void __cdecl he_StartWorkerStealAction(char* obj)
+void he_StartWorkerStealAction(char* obj)
 {
 	*(HE_ACTION_TIMESTAMP*) (obj + 0x52) = *(HE_ACTION_TIMESTAMP*) (obj + 0x44);
 }

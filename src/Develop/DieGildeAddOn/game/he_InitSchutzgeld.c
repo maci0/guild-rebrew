@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-int __cdecl cm_SendSetHE(int, char*);
+int cm_SendSetHE(int, char*);
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -7,10 +7,10 @@ extern pos14_7f4c00 gm_GameTime;
 
 
 
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x005397d0 */
-void __cdecl he_InitSchutzgeld(char* o)
+void he_InitSchutzgeld(char* o)
 {
 	((HE_ACTION_RECORD*) o)->f_84 = -1;
 	if ((o[0x78] & 4) == 0) {

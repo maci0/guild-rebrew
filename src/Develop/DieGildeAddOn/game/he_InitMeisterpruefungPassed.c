@@ -10,11 +10,11 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-char* __cdecl gm_LookupEntityRecordById(int);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, ...);
+char* gm_LookupEntityRecordById(int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, ...);
 
 /* ADDRESS: GOLDDE 0x0054b440 */
-void __cdecl he_InitMeisterpruefungPassed(char* action)
+void he_InitMeisterpruefungPassed(char* action)
 {
 	HE_ACTION_RECORD* found;
 

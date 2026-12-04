@@ -1,7 +1,7 @@
-void __cdecl d3_UpdateObjectLighting(void*);
+void d3_UpdateObjectLighting(void*);
 
 /* ADDRESS: GOLD 0x00413550 */
-void __cdecl d3_SetObjectColor(char* obj, char r, char g, char b)
+void d3_SetObjectColor(char* obj, char r, char g, char b)
 {
     char* mesh;
     char** faces;

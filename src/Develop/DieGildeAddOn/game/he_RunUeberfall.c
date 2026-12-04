@@ -35,30 +35,30 @@ typedef union
 } MsgBuf;
 #include "Develop/DieGildeAddOn/game/client_data.h"
 extern float g_664168;
-extern char* __cdecl gm_LookupEntityRecordById(int);
-extern void __cdecl he_AssignActionSlot(int, int, int, char*);
-extern int __cdecl ch_StartMovement(int, int, int, char*, int, char*);
-extern int __cdecl cm_SendSetHE(int, char*);
-extern int __cdecl cm_GetCommandStatus(int);
-extern char* __cdecl cm_GetCommandResult(int);
-extern int __cdecl cut_FindCutsceneById(int);
-extern void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-extern int __cdecl gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
-extern void __cdecl he_FreeAction(char*);
-extern void __cdecl d3_SelectSceneContext(int, int);
-extern char* __cdecl d3_FindSceneObject(int, int, int, char*);
-extern void __cdecl d3_TransformPoint(char*, char*, float*);
-extern void __cdecl he_CharacterBehavior(char*, int);
-extern char* __cdecl he_StartHandlungSearch(int, int, int);
-extern char* __cdecl he_fn_Handlung(void);
-extern char* __cdecl gm_FindRecordById(int);
-extern int __cdecl gm_CalcEntityInventoryStats(char*, Stats*);
-extern char* __cdecl gm_QueryEntities(int, ...);
-extern char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-extern void* __cdecl cut_FindCutscene(int, int);
-extern int __cdecl gm_RandomMod(unsigned short);
-extern void __cdecl gm_EquipDuelist(char*, unsigned char);
-extern int __cdecl cm_EnqueueStagedPacket(void*);
+extern char* gm_LookupEntityRecordById(int);
+extern void he_AssignActionSlot(int, int, int, char*);
+extern int ch_StartMovement(int, int, int, char*, int, char*);
+extern int cm_SendSetHE(int, char*);
+extern int cm_GetCommandStatus(int);
+extern char* cm_GetCommandResult(int);
+extern int cut_FindCutsceneById(int);
+extern void gm_AddTime(pos14_7f4c00*, int, int, int);
+extern int gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
+extern void he_FreeAction(char*);
+extern void d3_SelectSceneContext(int, int);
+extern char* d3_FindSceneObject(int, int, int, char*);
+extern void d3_TransformPoint(char*, char*, float*);
+extern void he_CharacterBehavior(char*, int);
+extern char* he_StartHandlungSearch(int, int, int);
+extern char* he_fn_Handlung(void);
+extern char* gm_FindRecordById(int);
+extern int gm_CalcEntityInventoryStats(char*, Stats*);
+extern char* gm_QueryEntities(int, ...);
+extern char* gm_StartFilteredEntitySearch(int, int, int);
+extern void* cut_FindCutscene(int, int);
+extern int gm_RandomMod(unsigned short);
+extern void gm_EquipDuelist(char*, unsigned char);
+extern int cm_EnqueueStagedPacket(void*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
 extern int gm_AllEntitiesControllable;
@@ -66,7 +66,7 @@ extern int gm_AllEntitiesControllable;
 /* ADDRESS: GOLDTL 0x0056b700 */
 /* ADDRESS: GOLDDE 0x00551700 */
 /* ADDRESS: GOLD 0x005633d0 */
-void __cdecl he_RunUeberfall(char* obj)
+void he_RunUeberfall(char* obj)
 {
 #if defined(REBREW_GOLD)
 #define gm_GameTime (*(pos14_7f4c00*) 0x770ae0)

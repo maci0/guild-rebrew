@@ -9,12 +9,12 @@
 extern float d3_UnitAxisVectors[3];
 
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
-void __cdecl d3_TransformPoint(char*, char*, float*);
-void __cdecl d3_FreeObjectAnimation(char* cam);
-void __cdecl d3_AnimateObjectTransform(char* cam, float* a, float* b, int d, int e);
+void d3_TransformPoint(char*, char*, float*);
+void d3_FreeObjectAnimation(char* cam);
+void d3_AnimateObjectTransform(char* cam, float* a, float* b, int d, int e);
 
 /* ADDRESS: GOLDDE 0x00515f10 */
-void __cdecl d3_AnimateCameraToObject(char* entity)
+void d3_AnimateCameraToObject(char* entity)
 {
 	float lo;
 	float hi;

@@ -13,19 +13,19 @@ typedef struct
 extern char s_6aaf90[];
 extern unsigned char g_slot_table[414720];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl amt_HandleOfficeAction(char*, Req*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+void amt_HandleOfficeAction(char*, Req*);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_UpdateWindowSpriteBounds(int);
-unsigned int __cdecl amt_ExecuteOfficeAction(char*, unsigned int*);
+void d2_UpdateWindowSpriteBounds(int);
+unsigned int amt_ExecuteOfficeAction(char*, unsigned int*);
 #define FEUD_FORM ((char*)0x62be50)
 #define FEUD_ACCEPT 0
 #define FEUD_ENTITIES ((ENTITY_SLOT*) g_slot_table)
@@ -40,7 +40,7 @@ unsigned int __cdecl amt_ExecuteOfficeAction(char*, unsigned int*);
 #endif
 /* ADDRESS: GOLD 0x005a17c0 */
 /* ADDRESS: GOLDDE 0x0058f5f0 */
-void __cdecl d2_RunOfficeFeudDialog(int a1)
+void d2_RunOfficeFeudDialog(int a1)
 {
 	Req s;
 	int dlg;

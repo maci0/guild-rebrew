@@ -8,23 +8,23 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl gm_SearchTable67(int);
-int __cdecl d2_CheckActionBlocker(char*, int);
-void __cdecl gm_ModifyHealth(int, int);
-void __cdecl d2_SetFormVisibility(int, int);
-double __cdecl gm_RandomFloat01(void);
-int __cdecl d2_ShowModalMessageBox(int, int);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-int __cdecl cm_SendSetHE(int, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetOverlayAnimation(int, int);
+int main_RunFrameLoop(void*, int);
+int gm_SearchTable67(int);
+int d2_CheckActionBlocker(char*, int);
+void gm_ModifyHealth(int, int);
+void d2_SetFormVisibility(int, int);
+double gm_RandomFloat01(void);
+int d2_ShowModalMessageBox(int, int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+int cm_SendSetHE(int, int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLDDE)
 #define FIRE_SUCCESS_SLOT 0x145025c
@@ -40,7 +40,7 @@ void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005c3cc0 */
 /* ADDRESS: GOLDDE 0x005a6100 */
-void __cdecl d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
+void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 {
 	HE_ACTION_RECORD* ent;
 	int id;

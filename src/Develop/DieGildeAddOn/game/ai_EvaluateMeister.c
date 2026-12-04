@@ -48,22 +48,22 @@ extern Master47de* g_100dc28;
 extern Ent47de* g_100dc2c;
 extern int g_100dc30;
 
-int __cdecl gm_CanEvaluateMaster(char*);
-int __cdecl gm_AccumulateTyped2(void*);
+int gm_CanEvaluateMaster(char*);
+int gm_AccumulateTyped2(void*);
 
-void __cdecl ai_RunResourceMaster(Master47de*);
-void __cdecl ai_CalcMeisterWache(Master47de*);
-void __cdecl ai_CalcMeisterDiebe(Master47de*);
-void __cdecl ai_CalcMeisterRaeuber(Master47de*);
-void __cdecl ai_CalcMeisterBank(Master47de*);
-void __cdecl ai_CalcMeisterLager(Master47de*);
-void __cdecl ai_PlanMasterProduction(Master47de*);
-void __cdecl ai_RunWorkshopMaster(Master47de*);
-void __cdecl ai_UpdateMeisterBuilding(Master47de*);
-void __cdecl ai_StartMeisterProduction(Master47de*);
+void ai_RunResourceMaster(Master47de*);
+void ai_CalcMeisterWache(Master47de*);
+void ai_CalcMeisterDiebe(Master47de*);
+void ai_CalcMeisterRaeuber(Master47de*);
+void ai_CalcMeisterBank(Master47de*);
+void ai_CalcMeisterLager(Master47de*);
+void ai_PlanMasterProduction(Master47de*);
+void ai_RunWorkshopMaster(Master47de*);
+void ai_UpdateMeisterBuilding(Master47de*);
+void ai_StartMeisterProduction(Master47de*);
 
 /* ADDRESS: GOLDDE 0x0046ce00 */
-void __cdecl ai_EvaluateMeister(char* ent)
+void ai_EvaluateMeister(char* ent)
 {
 	Master47de* m = (Master47de*) ent;
 	char buf[0x100];

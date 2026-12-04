@@ -10,15 +10,15 @@ typedef struct Kind {
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a, int b, int id, int c, int d);
-char* __cdecl gm_AddObjekt(void);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int a, int b, int c, int d);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int a, int b, int id, int c, int d);
+char* gm_AddObjekt(void);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+OBJECT_INSTANCE* gm_QueryEntities(int a, int b, int c, int d);
+HE_ACTION_RECORD* he_StartHandlungSearch(int a, int b, int c, int d, int e);
 
 /* ADDRESS: GOLDTL 0x004ab010 */
 /* ADDRESS: GOLDDE 0x00499350 */
-int __cdecl ai_FindDunkleEckeTarget(unsigned short* actor, char* first_out, char* second_out)
+int ai_FindDunkleEckeTarget(unsigned short* actor, char* first_out, char* second_out)
 {
 	BUILDING_RECORD* building;
 	OBJECT_INSTANCE* room;

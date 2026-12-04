@@ -5,15 +5,15 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl ahm_CalcUnlockDuration(char*, int*);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl he_AssignActionSlot(char*, int, int, char*);
-void __cdecl he_FreeAction(char*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int ahm_CalcUnlockDuration(char*, int*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+int gm_QueryEntities(int, int, int, int, int);
+void he_AssignActionSlot(char*, int, int, char*);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x0055b8e0 */
-void __cdecl he_StartAhmUnlockRecipe(char* u)
+void he_StartAhmUnlockRecipe(char* u)
 {
 	ENTITY_SLOT* h;
 	int* p;

@@ -9,23 +9,23 @@ extern char g_67d444[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl cm_GetCommandStatus(int);
-void __cdecl he_FreeAction(char*);
-int __cdecl cm_SendSetHE(int, char*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, void*);
-void __cdecl gm_AddTime(char*, int, int, int);
-int __cdecl gm_PickRandomGedicht(short);
-BARD_EVENT* __cdecl gm_GetBardEventEntry(short);
-EVT_SCRIPT_RECORD* __cdecl evt_FindScriptById(int);
-EVT_SCRIPT_RECORD* __cdecl evt_LoadGfxScript(char*);
-void __cdecl evt_CallScriptFunction(char*, int, int);
-void __cdecl evt_RequestScriptExit(char*);
-void __cdecl d3_SelectSceneContext(int, int);
-int __cdecl sprintf(char*, const char*, ...);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl d3_FreeEventGfxSlot(int);
+unsigned short gm_RandomMod(int);
+int cm_GetCommandStatus(int);
+void he_FreeAction(char*);
+int cm_SendSetHE(int, char*);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, void*);
+void gm_AddTime(char*, int, int, int);
+int gm_PickRandomGedicht(short);
+BARD_EVENT* gm_GetBardEventEntry(short);
+EVT_SCRIPT_RECORD* evt_FindScriptById(int);
+EVT_SCRIPT_RECORD* evt_LoadGfxScript(char*);
+void evt_CallScriptFunction(char*, int, int);
+void evt_RequestScriptExit(char*);
+void d3_SelectSceneContext(int, int);
+int sprintf(char*, const char*, ...);
+void cm_RequestChangeBits(int, int, int, int, int);
+void d3_FreeEventGfxSlot(int);
 
 #include "Develop/client_types.h"
 
@@ -33,7 +33,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 /* ADDRESS: GOLDTL 0x00555d30 */
 /* ADDRESS: GOLDDE 0x0053c0e0 */
-void __cdecl he_RunBardeEvent(char* obj)
+void he_RunBardeEvent(char* obj)
 {
 	char buf[0x200];
 	char* p;

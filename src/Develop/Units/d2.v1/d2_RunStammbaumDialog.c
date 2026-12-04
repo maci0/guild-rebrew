@@ -29,21 +29,21 @@ extern int d2_DialogCloseRequested;			/* 0x00774654 */
 extern int d2_CurrentElementId;			/* 0x0067d370 */
 extern char gm_EntitySlotTable[];			/* 0x007f4ca0 */
 
-void __cdecl d2_DispatchTutorialInput(int, int, int, int);
-int __cdecl gm_LookupEntityRecordById(unsigned int);
-void* __cdecl d2_LoadForm(short, short, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_ClearWindowChildren(int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_DrawLine(int, int, int, int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_ShowCenteredText(char*, int, int, int, int);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+void d2_DispatchTutorialInput(int, int, int, int);
+int gm_LookupEntityRecordById(unsigned int);
+void* d2_LoadForm(short, short, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_ClearWindowChildren(int, int);
+int d2_AddElementToWindow(int, int, int, int);
+void d2_DrawLine(int, int, int, int, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_ShowCenteredText(char*, int, int, int, int);
+void d2_SetFormVisibility(int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 typedef struct TreeRec {
 	short id;			/* +0 */
@@ -89,7 +89,7 @@ typedef struct TreeRec {
 
 /* ADDRESS: GOLDTL 0x005d0660 */
 /* ADDRESS: GOLDDE 0x005b1ec0 */
-void __cdecl d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
+void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 {
 	char buf[768];
 	TreeRec tabC[5];

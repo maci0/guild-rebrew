@@ -17,7 +17,7 @@ typedef struct Tex {
 extern char* d3_TextureBank;
 
 /* ADDRESS: GOLDDE 0x00451dd0 */
-void __cdecl d3_SyncClonedTextureHandles(Tex* t)
+void d3_SyncClonedTextureHandles(Tex* t)
 {
 	Tex* list;
 	int idx;

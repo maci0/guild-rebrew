@@ -10,10 +10,10 @@ extern char g_7e23e3;
 
 #include <string.h>
 
-void __cdecl d2_RunChoosePlayerDialog(int, int);
-void __cdecl d2_ShowChooseProfessionDialog(int);
+void d2_RunChoosePlayerDialog(int, int);
+void d2_ShowChooseProfessionDialog(int);
 
-int __cdecl d2_RunCreatePlayerWizard(char* p, char* s)
+int d2_RunCreatePlayerWizard(char* p, char* s)
 {
 	strcpy(g_7e23ea, p + 0x30);
 	strcpy(g_7e240a, s);

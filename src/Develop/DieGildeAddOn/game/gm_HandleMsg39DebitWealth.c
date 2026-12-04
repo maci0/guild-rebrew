@@ -5,12 +5,12 @@ extern char g_6629c8[];
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl gm_RandomMod(int a);
-int __cdecl gm_CalcPersonWealth(short);
-void __cdecl io_FormatTextBuffer(char* buf, int fmt, ...);
-void __cdecl he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
-void __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char c, int d);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+int gm_RandomMod(int a);
+int gm_CalcPersonWealth(short);
+void io_FormatTextBuffer(char* buf, int fmt, ...);
+void he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
+void cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char c, int d);
 
 /* Entity command: sends the timed command text built from the entity record and
  * the current frame timing back to the sender slot. Native function spans
@@ -18,7 +18,7 @@ void __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char c, int
  * are one function split at the head's branch target. */
 /* ADDRESS: GOLDTL 0x004bb210 */
 /* ADDRESS: GOLDDE 0x004a9280 */
-int __cdecl gm_HandleMsg39DebitWealth(int* request)
+int gm_HandleMsg39DebitWealth(int* request)
 {
 	int v;
 	double d;

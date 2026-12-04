@@ -23,21 +23,21 @@ extern char str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche[81];
 extern char str_ai_MeisterCollectTrans_Verlorener_Transporter_wi[79];
 typedef struct BuildingRow489250 { unsigned char kind; char fields[0x246]; unsigned char capacity; char tail[5]; } BuildingRow489250;
 
-int __cdecl gm_RandomMod(unsigned short);
-int __cdecl gm_ResolveEntityById(void**, void**, int, int);
-float __cdecl eval_ObjektPreis2Credits(int, int);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-void __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
-void __cdecl cm_SendCopyEntityData(void*);
-int __cdecl sprintf(char*, char*, ...);
+int gm_RandomMod(unsigned short);
+int gm_ResolveEntityById(void**, void**, int, int);
+float eval_ObjektPreis2Credits(int, int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+void cm_RequestMoveCredits(int, int, char, int);
+void cm_SendSellObjekt(int, int, int, int, char, int);
+void cm_SendCopyEntityData(void*);
+int sprintf(char*, char*, ...);
 
 /* Master AI: counts the transports the master already runs, then reports a
    free transporter (job 0x135/0x136) to the server. */
 /* ADDRESS: GOLDTL 0x00489250 */
 /* ADDRESS: GOLDDE 0x00478120 */
-void __cdecl ai_MeisterCollectTrans(ENTITY_SLOT* e)
+void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 {
 	BUILDING_RECORD* found;
 	int n136;

@@ -6,25 +6,25 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-char* __cdecl he_StartHandlungSearch(int n, ...);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl gm_LookupEntityRecordById(int a1);
-char* __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_LoadForm(int a, int b, char* name);
-int __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl d2_GetWindowListItem(char*, int, char*);
-int __cdecl d2_DestroyForm(int);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl gm_RandomMod(unsigned short n);
-void __cdecl cm_SendCopyEntityData(char* a);
-void __cdecl cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
-void __cdecl gm_AddTime(char*, int, int, int);
-int __cdecl gm_CheckEntityStock(char*, int, char);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl d2_RunWerbungSelectDialog(char*, int*);
+char* he_StartHandlungSearch(int n, ...);
+char* he_fn_Handlung(void);
+char* gm_LookupEntityRecordById(int a1);
+char* io_FormatTextBuffer(char* buf, int id, ...);
+int io_AppendText(char*, ...);
+int d2_LoadForm(int a, int b, char* name);
+int d2_CenterDialogWindows(int);
+int d2_SetOverlayAnimation(int, int);
+int d2_SetForm(int, int);
+int d2_GetWindowListItem(char*, int, char*);
+int d2_DestroyForm(int);
+int main_RunFrameLoop(void*, int);
+int gm_RandomMod(unsigned short n);
+void cm_SendCopyEntityData(char* a);
+void cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
+void gm_AddTime(char*, int, int, int);
+int gm_CheckEntityStock(char*, int, char);
+int d2_ShowModalMessageBox(char*, int);
+int d2_RunWerbungSelectDialog(char*, int*);
 
 extern float flt_0_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -37,14 +37,14 @@ extern pos14_7f4c00 gm_GameTime;
 #define g_6628b0 (*(float*) 0x5eb790)
 #define g_6628cc (*(float*) 0x5eb7ac)
 #define flt_0_0 (*(float*) 0x5eb788)
-#define d2_RunWerbungSelectDialog ((int (__cdecl *)(char*, int*)) 0x5c6bf0)
-#define d2_ShowModalMessageBox ((int (__cdecl *)(char*, int)) 0x521180)
+#define d2_RunWerbungSelectDialog ((int (*)(char*, int*)) 0x5c6bf0)
+#define d2_ShowModalMessageBox ((int (*)(char*, int)) 0x521180)
 #else
 #endif
 
 /* ADDRESS: GOLDTL 0x005d3120 */
 /* ADDRESS: GOLDDE 0x005b4980 */
-int __cdecl d2_RunCourtshipDialog(int entity, int* request)
+int d2_RunCourtshipDialog(int entity, int* request)
 {
 	int mode;
 	int id;

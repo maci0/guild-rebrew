@@ -8,10 +8,10 @@
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 extern char g_6903a8[];
 
-int __cdecl sprintf(char* buf, const char* fmt, ...);
+int sprintf(char* buf, const char* fmt, ...);
 
 /* ADDRESS: GOLDDE 0x004e1810 */
-int __cdecl gs_AddBeweis(int a, int b)
+int gs_AddBeweis(int a, int b)
 {
 	char buf[0x200];
 	int k;

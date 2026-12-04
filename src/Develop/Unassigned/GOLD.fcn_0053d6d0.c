@@ -1,7 +1,7 @@
-int __cdecl sprintf(void*, int, int, int);
+int sprintf(void*, int, int, int);
 
 /* ADDRESS: GOLD 0x0053d6d0 */
-void __cdecl fcn_0053d6d0(char* a)
+void fcn_0053d6d0(char* a)
 {
 	char buf[0x100];
 	unsigned int idx;

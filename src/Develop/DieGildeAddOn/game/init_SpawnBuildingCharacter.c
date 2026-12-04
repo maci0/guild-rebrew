@@ -5,19 +5,19 @@
 extern char g_675908[];
 extern char g_6753fc[];
 
-char* __cdecl gm_LookupEntityRecordById(int id);
-char* __cdecl gm_StartFilteredEntitySearch(int mode, int kind, int type);
-char* __cdecl gm_QueryEntities(int obj, int mode, ...);
-int __cdecl gm_CheckEntityType(char* e);
-int __cdecl init_AllocateGebaeudeSceneSlot(char* e);
-int __cdecl init_EnsureObjektSceneContext(char* q);
-void __cdecl d3_SelectSceneContext(int a, int b);
-void __cdecl ch_SpawnEntityCharacter(char* o, int h, int x, int y, int view, char* name);
-void __cdecl ch_PreloadCharacterMotions(char* v, int n, ...);
-void __cdecl ch_SetVisible(char* v, int a);
+char* gm_LookupEntityRecordById(int id);
+char* gm_StartFilteredEntitySearch(int mode, int kind, int type);
+char* gm_QueryEntities(int obj, int mode, ...);
+int gm_CheckEntityType(char* e);
+int init_AllocateGebaeudeSceneSlot(char* e);
+int init_EnsureObjektSceneContext(char* q);
+void d3_SelectSceneContext(int a, int b);
+void ch_SpawnEntityCharacter(char* o, int h, int x, int y, int view, char* name);
+void ch_PreloadCharacterMotions(char* v, int n, ...);
+void ch_SetVisible(char* v, int a);
 
 /* ADDRESS: GOLDDE 0x004e9ef0 */
-char* __cdecl init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
+char* init_SpawnBuildingCharacter(int id, int type, int sub, int x, int y)
 {
 	int old;
 	ENTITY_SLOT* o;

@@ -3,11 +3,11 @@ extern int evt_ReturnValue;
 extern int evt_ReturnValue;
 
 
-int __cdecl evt_EvaluateExpression(int);
-void __cdecl evt_RequestScriptExit(int);
+int evt_EvaluateExpression(int);
+void evt_RequestScriptExit(int);
 
 /* ADDRESS: GOLDDE 0x00421f90 */
-void __cdecl evt_ReturnFromFunction(void)
+void evt_ReturnFromFunction(void)
 {
 	int x;
 

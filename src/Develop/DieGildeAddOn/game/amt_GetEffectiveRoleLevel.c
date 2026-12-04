@@ -2,12 +2,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 
-int __cdecl amt_GetRoleTemplate(int idx, Rec18_68da68* out);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a1);
+int amt_GetRoleTemplate(int idx, Rec18_68da68* out);
+ENTITY_SLOT* gm_LookupEntityRecordById(int a1);
 
 /* ADDRESS: GOLDTL 0x00508eb0 */
 /* ADDRESS: GOLDDE 0x004f4030 */
-int __cdecl amt_GetEffectiveRoleLevel(unsigned short id, int a1)
+int amt_GetEffectiveRoleLevel(unsigned short id, int a1)
 {
 	Rec18_68da68 rec;
 	int level;

@@ -5,11 +5,11 @@ extern int g_fb98f4;
 extern int g_fb9598;
 extern int d3_SceneRootSentinel;
 
-char __cdecl d3_MatchObjectTypeMask(int type, unsigned int flags);
+char d3_MatchObjectTypeMask(int type, unsigned int flags);
 
 /* ADDRESS: GOLD 0x00438d40 */
-char __cdecl d3_VisitSceneObjectsUntilStopped(char* scene, char* node, unsigned int flags,
-	char (__cdecl* callback)(char*, void*), void* context)
+char d3_VisitSceneObjectsUntilStopped(char* scene, char* node, unsigned int flags,
+	char (* callback)(char*, void*), void* context)
 {
 	char* n;
 	char result;

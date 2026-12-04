@@ -32,23 +32,23 @@ extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_CreateRadioGroup(int);
-void __cdecl d2_AddToRadioGroup(int, int);
-void __cdecl d2_SelectRadioGroup(int, int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-int __cdecl main_RunFrameLoop(void *, int);
-void __cdecl d2_UpdateRadioGroup(int);
-void __cdecl d2_BringFormToFront(int);
+int d2_LoadForm(int, int, char *);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+void d2_CenterDialogWindows(int);
+int d2_CreateRadioGroup(int);
+void d2_AddToRadioGroup(int, int);
+void d2_SelectRadioGroup(int, int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int main_RunFrameLoop(void *, int);
+void d2_UpdateRadioGroup(int);
+void d2_BringFormToFront(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_DestroyForm(int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x0050f690 */
-int __cdecl d2_ShowGreenMessageBox(char *title, char *text, unsigned int flags)
+int d2_ShowGreenMessageBox(char *title, char *text, unsigned int flags)
 {
 	int mode;
 	int h;

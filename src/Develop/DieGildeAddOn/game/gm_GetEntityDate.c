@@ -21,12 +21,12 @@ typedef struct {
 } PACKED_TIME509050;
 #pragma pack(pop)
 
-void __cdecl gm_PackGameTime(int* src, char* dst);
+void gm_PackGameTime(int* src, char* dst);
 
 /* ADDRESS: GOLD 0x506000 */
 /* ADDRESS: GOLDTL 0x00509050 */
 /* ADDRESS: GOLDDE 0x004f41d0 */
-void __cdecl gm_GetEntityDate(ENTITY_SLOT* entity, PACKED_TIME509050* out)
+void gm_GetEntityDate(ENTITY_SLOT* entity, PACKED_TIME509050* out)
 {
 	struct blk14_509050 time;
 	PACKED_TIME509050 packed;

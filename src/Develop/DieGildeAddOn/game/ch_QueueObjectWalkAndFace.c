@@ -3,15 +3,15 @@
 extern float d3_UnitAxisVectors[3];
 
 
-char* __cdecl d3sm_GetObjectSuperMap(char* p);
-void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-void __cdecl d3_TransformDirection(char* src, float* v, float* out);
-float __cdecl d3_SignedPlanarAngle(float* a, float* b);
-char __cdecl d3_SampleHeightmap(char* g, float* v, int* a, int* b, int* c);
-int __cdecl d3_GetSceneContextIndex(char* p);
-char* __cdecl ch_CreateAction(char* e, int kind, ...);
+char* d3sm_GetObjectSuperMap(char* p);
+void d3_TransformPoint(char* src, char* pos, float* out);
+void d3_TransformDirection(char* src, float* v, float* out);
+float d3_SignedPlanarAngle(float* a, float* b);
+char d3_SampleHeightmap(char* g, float* v, int* a, int* b, int* c);
+int d3_GetSceneContextIndex(char* p);
+char* ch_CreateAction(char* e, int kind, ...);
 
-void __cdecl ch_QueueObjectWalkAndFace(char* owner, char* e)
+void ch_QueueObjectWalkAndFace(char* owner, char* e)
 {
 	char* g;
 	char* r;

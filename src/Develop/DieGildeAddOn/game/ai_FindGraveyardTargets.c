@@ -20,17 +20,17 @@ typedef struct F8 {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-unsigned short __cdecl gm_RandomMod(int n);
-int __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
-int __cdecl ai_SelectRankedCandidates(char* e, int a, int* p, float lo, float hi,
+unsigned short gm_RandomMod(int n);
+int gm_QueryEntities(int, int, int, int, int);
+int he_StartHandlungSearch(int, int, int, int, int);
+int ai_SelectRankedCandidates(char* e, int a, int* p, float lo, float hi,
 	unsigned short* out);
-int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
 
 /* ADDRESS: GOLD 0x0048ff40 */
 /* ADDRESS: GOLDTL 0x0048f4f0 */
 /* ADDRESS: GOLDDE 0x0047e3c0 */
-int __cdecl ai_FindGraveyardTargets(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
+int ai_FindGraveyardTargets(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 {
 	char* p;
 	int* h;

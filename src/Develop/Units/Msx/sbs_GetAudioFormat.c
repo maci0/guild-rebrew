@@ -2,7 +2,7 @@
 
 #include <string.h>
 
-int __cdecl sbs_GetAudioFormat(const char* name)
+int sbs_GetAudioFormat(const char* name)
 {
 	int r;
 

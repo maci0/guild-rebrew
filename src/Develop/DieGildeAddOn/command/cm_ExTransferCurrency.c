@@ -11,13 +11,13 @@ typedef struct CM_TRANSFER_CURRENCY_CMD {
 } CM_TRANSFER_CURRENCY_CMD;
 #pragma pack(pop)
 
-int __cdecl cm_ResolveSpecialEntityId(CM_TRANSFER_CURRENCY_CMD* obj, int h);
-void __cdecl gm_SubObjectNoKill(int h, unsigned int w, int v);
-void __cdecl gm_AddObjekt(int h, unsigned int w, int v);
+int cm_ResolveSpecialEntityId(CM_TRANSFER_CURRENCY_CMD* obj, int h);
+void gm_SubObjectNoKill(int h, unsigned int w, int v);
+void gm_AddObjekt(int h, unsigned int w, int v);
 
 /* ADDRESS: GOLDTL 0x004c7bb0 */
 /* ADDRESS: GOLDDE 0x004b5390 */
-int __cdecl cm_ExTransferCurrency(CM_TRANSFER_CURRENCY_CMD* obj, char* out)
+int cm_ExTransferCurrency(CM_TRANSFER_CURRENCY_CMD* obj, char* out)
 {
 	int h;
 	unsigned int w;

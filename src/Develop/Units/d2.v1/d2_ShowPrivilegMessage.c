@@ -5,15 +5,15 @@ extern char g_690568[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl d2_LoadForm(int a, int b, char* s);
-void __cdecl d2_CenterDialogWindows(int h);
-void __cdecl d2_SetForm(int h, int b);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(void* fn, int y);
-void __cdecl d2_DestroyForm(int h);
+int d2_LoadForm(int a, int b, char* s);
+void d2_CenterDialogWindows(int h);
+void d2_SetForm(int h, int b);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(void* fn, int y);
+void d2_DestroyForm(int h);
 
 /* ADDRESS: GOLDDE 0x004e63d0 */
-void __cdecl d2_ShowPrivilegMessage(char* x, int mode, int y)
+void d2_ShowPrivilegMessage(char* x, int mode, int y)
 {
 	int h;
 

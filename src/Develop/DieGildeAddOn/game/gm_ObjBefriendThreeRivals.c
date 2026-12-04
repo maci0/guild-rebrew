@@ -14,13 +14,13 @@ typedef struct Ent {
 // SIZE 0x21c
 
 
-int __cdecl gm_RandomMod(int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+int gm_RandomMod(int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x005bf000 */
-int __cdecl gm_ObjBefriendThreeRivals(Ent* ent, int* arg)
+int gm_ObjBefriendThreeRivals(Ent* ent, int* arg)
 {
 	Ent* picks[3];
 	int tmp;

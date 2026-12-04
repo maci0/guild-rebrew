@@ -69,7 +69,7 @@ HRESULT __stdcall DirectInput8Create(HINSTANCE hinst, DWORD version, const void*
 
 /* ADDRESS: GOLDDE 0x00410480 */
 /* ADDRESS: GOLD 0x00410770 */
-int __cdecl io_InitDirectInputMouse(HWND hwnd, HINSTANCE hinst, int flags)
+int io_InitDirectInputMouse(HWND hwnd, HINSTANCE hinst, int flags)
 {
 	HRESULT hr;
 	PropDword dipdw;

@@ -14,17 +14,17 @@ struct SAVED_SCENE_REF {
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 #define g_f31161 ((struct SAVED_SCENE_REF *)((char *)cm_CommandStatusQueue + 1))
 
-void __cdecl d3_SelectSceneContext(int, int);
-int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_FindRecordById(int);
-int __cdecl gm_SearchTable67(int);
-int __cdecl cut_FindCutsceneById(int);
+void d3_SelectSceneContext(int, int);
+int gm_LookupEntityRecordById(int);
+int gm_FindRecordById(int);
+int gm_SearchTable67(int);
+int cut_FindCutsceneById(int);
 
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_WriteSceneFile(int, int);
+void d3_SelectSceneContext(int, int);
+void d3_WriteSceneFile(int, int);
 
 /* ADDRESS: GOLD 0x00519ad0 */
-void __cdecl ls_ResolveSavedSceneRefs(void)
+void ls_ResolveSavedSceneRefs(void)
 {
 	int save;
 	int i;
@@ -58,7 +58,7 @@ void __cdecl ls_ResolveSavedSceneRefs(void)
 }
 
 /* ADDRESS: GOLD 0x00519b80 */
-int __cdecl ls_SaveSceneWithBuildingIds(int a)
+int ls_SaveSceneWithBuildingIds(int a)
 {
 	int save;
 	int i;

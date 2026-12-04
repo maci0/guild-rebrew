@@ -38,13 +38,13 @@ extern double g_664e60;
 #endif
 #endif
 
-int __cdecl gm_PosToStatsGrid(char*, int*, int*);
-double __cdecl gm_CalcLaw00And01Factor(int*);
+int gm_PosToStatsGrid(char*, int*, int*);
+double gm_CalcLaw00And01Factor(int*);
 
 /* ADDRESS: GOLD 0x004f8ae0 */
 /* ADDRESS: GOLDTL 0x004faed0 */
 /* ADDRESS: GOLDDE 0x004e6cb0 */
-void __cdecl gm_CollectOccupancyStats(float* out)
+void gm_CollectOccupancyStats(float* out)
 {
 	char* rec;
 	char* ent;

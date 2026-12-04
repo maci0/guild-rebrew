@@ -5,25 +5,25 @@ extern char* gm_CityEntity;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl cm_SendLogAction(char*);
-void __cdecl cm_SendTraceEnd(char*);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-int __cdecl cm_SendCopyEntityData(void*);
-int __cdecl gm_SearchTable67(int);
-char* __cdecl gm_FindBuildingTreasury(char*);
-int __cdecl gm_GetEntityTableEntry(char*);
-int __cdecl gm_CalculateGebaeudeValue(char*, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl gm_CheckEntityStock(char*, int, char);
-int __cdecl d2_CheckFundsAndNotify(char*, int, int, char);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl main_RunFrameLoop(void*, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetForm(int, int);
+void d2_SetOverlayAnimation(int, int);
+void cm_SendLogAction(char*);
+void cm_SendTraceEnd(char*);
+void cm_RequestMoveCredits(int, int, char, int);
+int cm_SendCopyEntityData(void*);
+int gm_SearchTable67(int);
+char* gm_FindBuildingTreasury(char*);
+int gm_GetEntityTableEntry(char*);
+int gm_CalculateGebaeudeValue(char*, int);
+int io_AppendText(char*, ...);
+int gm_CheckEntityStock(char*, int, char);
+int d2_CheckFundsAndNotify(char*, int, int, char);
+int d2_ShowModalMessageBox(char*, int);
+int main_RunFrameLoop(void*, int);
 
 
 /* Renovation order dialog of the currently selected building. The handler
@@ -31,7 +31,7 @@ int __cdecl main_RunFrameLoop(void*, int);
  * the owning building or to the local player entity. */
 /* ADDRESS: GOLDTL 0x005c2580 */
 /* ADDRESS: GOLDDE 0x005a49c0 */
-void __cdecl d2_ShowRenovationDialog(unsigned char* eArg)
+void d2_ShowRenovationDialog(unsigned char* eArg)
 {
 	char* e;
 	char msg[0xf8];

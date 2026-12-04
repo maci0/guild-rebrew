@@ -20,8 +20,8 @@ extern void* d3_Direct3DDevice8;
 
 
 #ifndef REBREW_SERVER
-void __cdecl dd_EndLines(void);
-void __cdecl dd_Line(int x1, int y1, int x2, int y2, int color);
+void dd_EndLines(void);
+void dd_Line(int x1, int y1, int x2, int y2, int color);
 #endif
 
 #endif

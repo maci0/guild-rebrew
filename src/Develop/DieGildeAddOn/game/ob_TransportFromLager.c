@@ -20,24 +20,24 @@ extern float flt_1;                  /* 0x006628a0 */
 extern float flt_0_0;               /* 0x006628a8 */
 extern double dbl_1_0;               /* 0x006629c8 */
 
-unsigned short* __cdecl gm_QueryEntities(int, int, ...);
-void __cdecl ReportClientMessage(const char*);
-void __cdecl cm_StepCommandQueue(void);
-int __cdecl d2_GetControlValue(int);
-int __cdecl gm_CheckInventoryCapacity(char*, int, int);
-int __cdecl gm_GetFreeStorageSlotCapacity(int, int, int);
-float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
-int __cdecl gm_CheckEntityStock(void*, int, int);
-int __cdecl gm_ConvertUnitsToAmount(int, int);
-void __cdecl d2_DispatchTutorialInput(int, int, int, int);
-int __cdecl cm_SendSellObjekt(int, int, int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, int);
-void __cdecl d2_ShowStatusBanner(char*);
-void __cdecl sb_PlayVoice(int, char*, int, int, int, int, int);
+unsigned short* gm_QueryEntities(int, int, ...);
+void ReportClientMessage(const char*);
+void cm_StepCommandQueue(void);
+int d2_GetControlValue(int);
+int gm_CheckInventoryCapacity(char*, int, int);
+int gm_GetFreeStorageSlotCapacity(int, int, int);
+float gm_GetSeasonPrice(int id, unsigned char a);
+int gm_CheckEntityStock(void*, int, int);
+int gm_ConvertUnitsToAmount(int, int);
+void d2_DispatchTutorialInput(int, int, int, int);
+int cm_SendSellObjekt(int, int, int, int, int, int);
+void io_FormatTextBuffer(char*, int, int);
+void d2_ShowStatusBanner(char*);
+void sb_PlayVoice(int, char*, int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x005ba0e0 */
 /* ADDRESS: GOLDDE 0x0059c8e0 */
-int __cdecl ob_TransportFromLager(int a0, char* a1, char* a2, int a3, int a4,
+int ob_TransportFromLager(int a0, char* a1, char* a2, int a3, int a4,
                                   float a5, int a6, int a7)
 {
 	int* stockSlot;

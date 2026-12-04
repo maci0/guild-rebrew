@@ -56,31 +56,31 @@ extern int g_14b5af8;
 extern int g_14b5afc;
 extern float flt_1_0;
 
-void __cdecl gm_AddTime(void*, int, int, int);
-int __cdecl gm_RandomMod(int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+void gm_AddTime(void*, int, int, int);
+int gm_RandomMod(int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 #include "d2_gui.h"
-void __cdecl d2_CreateButtonRow(int, int, int*, int, int, int);
-int __cdecl he_HasActiveAction0xa0(char*);
-int __cdecl gm_GetElapsedMinutes(void*, void*);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetControlValue(int);
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_SetSlotVisibility(int, int);
-int __cdecl d2_CheckActionBlocker(void*, int);
-void __cdecl gm_ModifyHealth(int, int);
-void __cdecl cm_SendCopyEntityData(void*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+void d2_CreateButtonRow(int, int, int*, int, int, int);
+int he_HasActiveAction0xa0(char*);
+int gm_GetElapsedMinutes(void*, void*);
+int io_AppendText(char*, ...);
+int d2_GetControlValue(int);
+void d2_SetElementEnabled(int, int);
+void d2_SetSlotVisibility(int, int);
+int d2_CheckActionBlocker(void*, int);
+void gm_ModifyHealth(int, int);
+void cm_SendCopyEntityData(void*);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005e5ea0 */
 /* ADDRESS: GOLDDE 0x005c7160 */
-void __cdecl d2_ShowBlutracheDialog(char* participant)
+void d2_ShowBlutracheDialog(char* participant)
 {
 	GAME_TIMESTAMP st;
 	int timer2;

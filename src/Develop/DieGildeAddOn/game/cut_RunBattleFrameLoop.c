@@ -3,8 +3,8 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl main_RunFrameLoop(void*, int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
+int main_RunFrameLoop(void*, int);
+ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int);
 
 struct BATTLE_UNIT_SLOT {
 	int id;
@@ -15,7 +15,7 @@ struct BATTLE_UNIT_SLOT {
 
 
 /* ADDRESS: GOLDTL 0x004d4640 */
-void __cdecl cut_RunBattleFrameLoop(char* context)
+void cut_RunBattleFrameLoop(char* context)
 {
 	struct BATTLE_UNIT_SLOT* s;
 	ENTITY_SLOT* r;

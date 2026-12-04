@@ -1,8 +1,8 @@
-void __cdecl evt_LogScriptError(int, int, int);
+void evt_LogScriptError(int, int, int);
 
 extern char * evt_CurrentScript;
 /* ADDRESS: GOLD 0x0040ef40 */
-int __cdecl fcn_0040ef40(int *slot, unsigned char *tag)
+int fcn_0040ef40(int *slot, unsigned char *tag)
 {
 	int obj;
 	int g;

@@ -36,19 +36,19 @@ typedef struct {
 
 extern pos14_7f4c00 gm_GameTime;
 
-Entity_54f0c0* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl cm_SendSetHE(int, Order_54f0c0*);
-void __cdecl he_FreeAction(Order_54f0c0*);
+Entity_54f0c0* gm_LookupEntityRecordById(int);
+void cm_RequestChangeBits(int, int, int, int, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void io_FormatTextBuffer(char*, int, int);
+void he_PostEntityMessage(int, int, char*, int, int, int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+int cm_SendSetHE(int, Order_54f0c0*);
+void he_FreeAction(Order_54f0c0*);
 
 
 /* ADDRESS: GOLDTL 0x0054f0c0 */
 /* ADDRESS: GOLDDE 0x00535560 */
-void __cdecl he_RunDuellChallenge(Order_54f0c0* o)
+void he_RunDuellChallenge(Order_54f0c0* o)
 {
 	char buf[0x100];
 	Entity_54f0c0* a;

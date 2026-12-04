@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 // SIZE 0x50
@@ -21,13 +21,13 @@ extern __int64 gm_TargetPersonTypeMask;
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-char* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl cm_SendCopyEntityData(char*);
+void io_FormatTextBuffer(char*, int, ...);
+char* d2_OpenTargetPicker(Req*, char*, int, int);
+char* gm_LookupEntityRecordById(int);
+void cm_SendCopyEntityData(char*);
 
 /* ADDRESS: GOLDDE 0x005c0c50 */
-int __cdecl gm_ObjSendTargetMsg0xa3(char* e, char* request)
+int gm_ObjSendTargetMsg0xa3(char* e, char* request)
 {
 	int out;
 	Req req;

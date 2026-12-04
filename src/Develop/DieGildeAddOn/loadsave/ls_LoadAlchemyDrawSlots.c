@@ -12,7 +12,7 @@ extern ALCHEMY_DRAW_SLOT ahm_DrawSlots[3];
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 /* ADDRESS: GOLDDE 0x004da310 */
-int __cdecl ls_LoadAlchemyDrawSlots(void* file)
+int ls_LoadAlchemyDrawSlots(void* file)
 {
 	int i;
 

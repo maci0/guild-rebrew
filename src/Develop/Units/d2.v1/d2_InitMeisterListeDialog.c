@@ -29,26 +29,26 @@ extern char g_6ac878[];
 extern char g_6ac870[];
 extern char g_68be7c[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetFormWindow(int, int);
-void __cdecl d2_CreateWindowScrollbar(int x, int y, int owner, int other, int arg5, int* id2, int* id1, int* id3);
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-unsigned char* __cdecl gm_FindNextFilteredEntity(void);
-char* __cdecl gm_FindBuildingOwner(unsigned char*);
-int __cdecl d2_AddElementToWindow(short x, short y, int id, int win);
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetFormWindow(int, int);
+void d2_CreateWindowScrollbar(int x, int y, int owner, int other, int arg5, int* id2, int* id1, int* id3);
+unsigned char* gm_StartFilteredEntitySearch(int, int, int);
+unsigned char* gm_FindNextFilteredEntity(void);
+char* gm_FindBuildingOwner(unsigned char*);
+int d2_AddElementToWindow(short x, short y, int id, int win);
+void io_FormatTextBuffer(char*, char*, ...);
 
-void __cdecl d2_AssignElementFont(int, int);
-int __cdecl d2_AddWindowInputIcon(int x, int y, int a3, int a4, int a5, int win);
-int __cdecl gm_AmountToUnits(int, unsigned char);
+void d2_AssignElementFont(int, int);
+int d2_AddWindowInputIcon(int x, int y, int a3, int a4, int a5, int win);
+int gm_AmountToUnits(int, unsigned char);
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl d2_GetControlValue(int);
-void __cdecl d2_DestroyForm(int);
+int d2_GetControlValue(int);
+void d2_DestroyForm(int);
 
-int __cdecl d2_InitMeisterListeDialog(void)
+int d2_InitMeisterListeDialog(void)
 {
 	int n;
 	char* m;

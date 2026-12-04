@@ -30,7 +30,7 @@ typedef struct BLD_PRODUCER_PROTO {
 #endif
 /* ADDRESS: GOLDTL 0x00500e40 */
 /* ADDRESS: GOLDDE 0x004ec550 */
-void __cdecl init_BuildObjectProducerTables(void)
+void init_BuildObjectProducerTables(void)
 {
 	int kind;
 	int i;

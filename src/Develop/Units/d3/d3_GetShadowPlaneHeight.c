@@ -43,7 +43,7 @@ typedef struct D3_SHADOW_API {
 	char pad0[0x1d4];
 	float base;
 	char pad1d8[0x1f4 - 0x1d8];
-	struct D3_SHADOW_BOX*(__cdecl* query)(D3_SHADOW_OBJ* o, void* ctx, char* data);
+	struct D3_SHADOW_BOX*(* query)(D3_SHADOW_OBJ* o, void* ctx, char* data);
 } D3_SHADOW_API;
 
 typedef struct D3_SHADOW_BOX {
@@ -89,7 +89,7 @@ typedef struct D3_SHADOW_H_API {
 	char pad0[0x1d4];
 	float base;
 	char pad1d8[0x1f0 - 0x1d8];
-	struct D3_SHADOW_H_BOX*(__cdecl* query)(D3_SHADOW_H_OBJ* node, void* ctx, char* data);
+	struct D3_SHADOW_H_BOX*(* query)(D3_SHADOW_H_OBJ* node, void* ctx, char* data);
 } D3_SHADOW_H_API;
 
 typedef struct D3_SHADOW_H_BOX {
@@ -106,11 +106,11 @@ typedef struct D3_SHADOW_H_CTX {
 extern float g_5ebaa4;
 extern float g_662c94;
 
-void __cdecl d3_TransformPoint(void* o, int* p, void* out);
+void d3_TransformPoint(void* o, int* p, void* out);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0045bcc0 */
-float __cdecl d3_GetShadowPlaneHeight(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx)
+float d3_GetShadowPlaneHeight(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx)
 {
 	D3_SHADOW_OBJ* p;
 	D3_SHADOW_OV* ov;
@@ -160,12 +160,12 @@ done:
 	return res;
 }
 
-void __cdecl dd_FillSurfaceRect(int surf, int a, int b);
-int __cdecl d3_LockSurface(unsigned int surf, int flags);
-void __cdecl d3_UnlockSurface(unsigned int surf);
-void __cdecl d3_BuildTextureMipMaps(unsigned int surf, int a);
+void dd_FillSurfaceRect(int surf, int a, int b);
+int d3_LockSurface(unsigned int surf, int flags);
+void d3_UnlockSurface(unsigned int surf);
+void d3_BuildTextureMipMaps(unsigned int surf, int a);
 
-void __cdecl d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBuf, int* lodMap, float* lightDir, float* lightPos, void* lightObj, int* decal)
+void d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBuf, int* lodMap, float* lightDir, float* lightPos, void* lightObj, int* decal)
 {
 	int tex;
 	float planeY;
@@ -188,7 +188,7 @@ void __cdecl d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBu
 	*(float*) &decal[6] = lightDir[0];
 	*(float*) &decal[7] = lightDir[1];
 	*(float*) &decal[8] = lightDir[2];
-	planeY = ((float (__cdecl*)(D3_SHADOW_OBJ*, D3_SHADOW_CTX*, void*)) d3_GetShadowPlaneHeight)(obj, ctx, lightObj);
+	planeY = ((float (*)(D3_SHADOW_OBJ*, D3_SHADOW_CTX*, void*)) d3_GetShadowPlaneHeight)(obj, ctx, lightObj);
 	minZ = 1e+10f;
 	minX = 1e+10f;
 	maxZ = -1e+10f;
@@ -201,7 +201,7 @@ void __cdecl d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBu
 		minZ = pt[2] - 16.0f;
 		maxZ = pt[2] + 16.0f;
 	} else {
-		(*(void (__cdecl**)(void*, unsigned int*, int)) (meshBuf[4] + 0x1f0))(obj, meshBuf, ((int*) obj)[0x7b] + 8);
+		(*(void (**)(void*, unsigned int*, int)) (meshBuf[4] + 0x1f0))(obj, meshBuf, ((int*) obj)[0x7b] + 8);
 		((unsigned char*) obj)[0x210] |= 0x10;
 		v = (float*) meshBuf[0];
 		if (((unsigned char*) lightObj)[0x211] & 0x10) {
@@ -334,14 +334,14 @@ void __cdecl d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBu
 				v[5] = (((double) v[2] - (double) minZ) * (double) scaleZ);
 			}
 			if (*(int*) (tex + 0x60) == 0 && *(unsigned char*) 0x633450 != 0) {
-				((void (__cdecl*)(int, int, int)) 0x45f8c0)(tex, 2, 0x5ebbe0);
+				((void (*)(int, int, int)) 0x45f8c0)(tex, 2, 0x5ebbe0);
 			}
 			if (*(int*) (tex + 0x60) != 0) {
 				dd_FillSurfaceRect(*(int*) (tex + 0x60), 0, 0);
 				*(int*) 0x1463590 = d3_LockSurface(*(unsigned int*) (tex + 0x60), 0x20);
 				facePtr = meshBuf[1];
 				for (i = 0; i < (int) meshBuf[3]; i++, facePtr += 0x28) {
-					((void (__cdecl*)(int, unsigned int, unsigned int)) 0x45a870)(facePtr, *(unsigned char*) (tex + 0x7c), *(unsigned int*) (tex + 0x74));
+					((void (*)(int, unsigned int, unsigned int)) 0x45a870)(facePtr, *(unsigned char*) (tex + 0x7c), *(unsigned int*) (tex + 0x74));
 				}
 				d3_UnlockSurface(*(unsigned int*) (tex + 0x60));
 				*(int*) 0x1463590 = 0;
@@ -355,7 +355,7 @@ void __cdecl d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBu
 #else
 /* ADDRESS: GOLDTL 0x00457140 */
 /* ADDRESS: GOLDDE 0x0044c900 */
-float __cdecl d3_GetShadowPlaneHeight(D3_SHADOW_H_OBJ* node, D3_SHADOW_H_CTX* ctx)
+float d3_GetShadowPlaneHeight(D3_SHADOW_H_OBJ* node, D3_SHADOW_H_CTX* ctx)
 {
 	D3_SHADOW_H_OBJ* p;
 	D3_SHADOW_OVERLAY* ov;

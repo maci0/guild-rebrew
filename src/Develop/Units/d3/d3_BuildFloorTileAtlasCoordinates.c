@@ -5,7 +5,7 @@ extern float flt_1;
 
 /* Inferred: one inset base record followed by 63 randomized coordinate records. */
 /* ADDRESS: GOLD 0x0043f300 */
-void __cdecl d3_BuildFloorTileAtlasCoordinates(float* output)
+void d3_BuildFloorTileAtlasCoordinates(float* output)
 {
     float inset, extent, high, x, y, scale;
     float angle[3], matrix[16];

@@ -4,13 +4,13 @@ extern char g_699adc[];
 extern char g_699af0[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-void __cdecl cm_AppendPacketFieldValue(int a, int b, int off, char* v);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-void __cdecl he_PostEntityMessage(int h, int a, char* text, int b, int c, char* snd);
+void cm_AppendPacketFieldValue(int a, int b, int off, char* v);
+void cm_RequestChangeAttribute(void);
+void io_FormatTextBuffer(char* buf, int id, ...);
+void he_PostEntityMessage(int h, int a, char* text, int b, int c, char* snd);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* ADDRESS: GOLDDE 0x004fac40 */
-void __cdecl gm_AdjustGebaeudeCondition(char* o, int delta)
+void gm_AdjustGebaeudeCondition(char* o, int delta)
 {
 	char d;
 	char other[0x400];

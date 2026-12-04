@@ -2,21 +2,21 @@
 extern char gm_SlotTableKindView[];
 #include <string.h>
 
-extern unsigned short* __cdecl gm_LookupEntityRecordById(int id);
-extern int __cdecl gm_MapEntityStatRange(int type);
-extern int __cdecl gm_HasActiveSpecialObject(unsigned short* rec, int mode);
-extern int __cdecl gm_RandomMod(int range);
-extern void __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
-extern int __cdecl gm_CalcPersonWealth(unsigned short v);
-extern void __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, char c, int d);
-extern void __cdecl io_FormatTextBuffer(char* buf, int a, int b, int c);
-extern void __cdecl he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
+extern unsigned short* gm_LookupEntityRecordById(int id);
+extern int gm_MapEntityStatRange(int type);
+extern int gm_HasActiveSpecialObject(unsigned short* rec, int mode);
+extern int gm_RandomMod(int range);
+extern void cm_RequestCopyEntityData(int a, int b, int c, int d);
+extern int gm_CalcPersonWealth(unsigned short v);
+extern void cm_RequestTransferCurrencyNoKill(int a, int b, char c, int d);
+extern void io_FormatTextBuffer(char* buf, int a, int b, int c);
+extern void he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
 extern double g_6629c8;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x004b8130 */
 /* ADDRESS: GOLDDE 0x004a61e0 */
-int __cdecl gm_HandleMsg19GrantBonusAndFavor(int* request)
+int gm_HandleMsg19GrantBonusAndFavor(int* request)
 {
     char buf[0x400];
     ENTITY_SLOT* rec;

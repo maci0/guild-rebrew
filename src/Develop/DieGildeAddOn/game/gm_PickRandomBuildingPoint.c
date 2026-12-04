@@ -1,15 +1,15 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 
-char* __cdecl gm_StartFilteredEntitySearch(int, ...);
-char* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_CheckEntityType(char*);
-int __cdecl gm_IsWarehouse(char*);
-unsigned short __cdecl gm_RandomMod(unsigned short);
-char* __cdecl d3_FindSceneObject(int, int, int, char*);
-void __cdecl d3_TransformPoint(char*, char*, float*);
+char* gm_StartFilteredEntitySearch(int, ...);
+char* gm_FindNextFilteredEntity(void);
+int gm_CheckEntityType(char*);
+int gm_IsWarehouse(char*);
+unsigned short gm_RandomMod(unsigned short);
+char* d3_FindSceneObject(int, int, int, char*);
+void d3_TransformPoint(char*, char*, float*);
 
 /* ADDRESS: GOLDDE 0x004aa740 */
-int __cdecl gm_PickRandomBuildingPoint(float* out)
+int gm_PickRandomBuildingPoint(float* out)
 {
 	char* list[0x100];
 	unsigned short n;

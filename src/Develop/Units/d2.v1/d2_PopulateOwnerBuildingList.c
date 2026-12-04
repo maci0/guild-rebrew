@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 typedef struct
@@ -17,20 +17,20 @@ extern char* d2_Controls;
 extern char s_6ac948[];
 extern char s_68be7c[];
 
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_AddObjekt(void);
-char* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_CalculateGebaeudeValue(char*, int);
+char* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_AddObjekt(void);
+char* gm_FindNextFilteredEntity(void);
+int gm_CalculateGebaeudeValue(char*, int);
 #if defined(REBREW_GOLD)
-int __cdecl d2_AddElementToWindow(short, short, int, int);
+int d2_AddElementToWindow(short, short, int, int);
 #else
-int __cdecl d2_AddElementToWindow(int, int, int, int);
+int d2_AddElementToWindow(int, int, int, int);
 #endif
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
+void io_FormatTextBuffer(char*, char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLDDE 0x005ab2b0 */
-int __cdecl d2_PopulateOwnerBuildingList(unsigned short* who, int n, int* arr)
+int d2_PopulateOwnerBuildingList(unsigned short* who, int n, int* arr)
 {
 	int cnt;
 	int flag;

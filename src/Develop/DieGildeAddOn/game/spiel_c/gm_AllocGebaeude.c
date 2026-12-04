@@ -21,21 +21,21 @@ extern char s_69983c[];
 extern char s_69982c[];
 extern char s_699820[];
 
-BUILDING_RECORD* __cdecl gm_SearchStruct(void);
-char* __cdecl gm_AllocObjekt(int, int, int);
-char* __cdecl gm_AllocRaum(char*, int);
-char* __cdecl gm_SetupEntityQuery(char*);
-char* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_CheckEntityType(char*);
-void __cdecl gm_SetBuildingWorkerLimits(char*);
-int __cdecl gm_GetBuildingTypeCategory(int);
-void __cdecl gm_InitBuildingStartingGoods(char*);
-char* __cdecl gv_AllocGraveyardField(char*);
-void __cdecl gm_AssignBuildingResidents(char*, int);
-char* __cdecl gm_QueryEntities(int, int, int, int);
-void __cdecl hp_AddProdSetting(char*);
-char* __cdecl m_alloc(int, char*);
-int __cdecl gm_RandomMod(unsigned short);
+BUILDING_RECORD* gm_SearchStruct(void);
+char* gm_AllocObjekt(int, int, int);
+char* gm_AllocRaum(char*, int);
+char* gm_SetupEntityQuery(char*);
+char* gm_NextEntityQueryMatch(void);
+int gm_CheckEntityType(char*);
+void gm_SetBuildingWorkerLimits(char*);
+int gm_GetBuildingTypeCategory(int);
+void gm_InitBuildingStartingGoods(char*);
+char* gv_AllocGraveyardField(char*);
+void gm_AssignBuildingResidents(char*, int);
+char* gm_QueryEntities(int, int, int, int);
+void hp_AddProdSetting(char*);
+char* m_alloc(int, char*);
+int gm_RandomMod(unsigned short);
 
 
 #pragma pack(push, 1)
@@ -69,7 +69,7 @@ typedef struct {
  * layout, the owner's position block and the per-type fields. */
 /* ADDRESS: GOLDTL 0x005043d0 */
 /* ADDRESS: GOLDDE 0x004ef750 */
-char* __cdecl gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
+char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 {
 	char tmp[0x100];
 	char names[12][0x40];

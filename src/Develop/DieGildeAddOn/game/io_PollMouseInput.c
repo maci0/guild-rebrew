@@ -51,7 +51,7 @@ typedef struct {
 /* ADDRESS: GOLDTL 0x00411fe0 */
 /* ADDRESS: GOLDDE 0x00410c40 */
 /* ADDRESS: GOLD 0x00410f20 */
-void __cdecl io_PollMouseInput(void)
+void io_PollMouseInput(void)
 {
 	DWORD count;
 	DI_OBJDATA_411FE0 ev;

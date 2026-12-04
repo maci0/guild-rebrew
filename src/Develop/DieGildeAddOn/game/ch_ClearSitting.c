@@ -9,7 +9,7 @@
 
 
 /* ADDRESS: GOLDDE 0x00405700 */
-void __cdecl ch_ClearSitting(unsigned char* ch)
+void ch_ClearSitting(unsigned char* ch)
 {
 	unsigned char* p;
 	int* ent;

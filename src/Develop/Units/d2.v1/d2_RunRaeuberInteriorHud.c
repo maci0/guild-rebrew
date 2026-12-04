@@ -24,17 +24,17 @@ extern char s_6a9580[];
 extern char s_6aa3d0[];
 extern char s_6aa508[];
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl d2_ShowLagerOptions(char*, int);
-void __cdecl d2_OpenTransportPanel(char*);
-void __cdecl d2_RunEquipmentDialog(char*);
-void __cdecl d2_RunWorkerTrainingDialog(char*);
-void __cdecl d2_SelectPickpocketTarget(char*);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+char* gm_QueryEntities(int, int, int, int, int);
+void d2_ShowLagerOptions(char*, int);
+void d2_OpenTransportPanel(char*);
+void d2_RunEquipmentDialog(char*);
+void d2_RunWorkerTrainingDialog(char*);
+void d2_SelectPickpocketTarget(char*);
 
 /* ADDRESS: GOLDDE 0x00582f90 */
-void __cdecl d2_RunRaeuberInteriorHud(char* e)
+void d2_RunRaeuberInteriorHud(char* e)
 {
 	int a;
 	int b;

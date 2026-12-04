@@ -1,26 +1,26 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl gm_CalcPersonWealth(int);
-int __cdecl gm_AccumulateTyped2(char*);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_CreateGuiWindow(int, int, int, int);
-int __cdecl gm_AmountToUnits(int, unsigned char);
-int __cdecl gm_ConvertUnitsToAmount(int, int);
-int __cdecl gm_CheckEntityStock(void*, int, int);
-void __cdecl cm_RequestMoveCredits(int, int, int, int);
-void __cdecl cm_BeginPacketFieldDelta(void*, int);
-int __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl cm_SendLogAction(char*);
-void __cdecl cm_SendTraceEnd(char*);
-int __cdecl d2_GetControlValue(int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int gm_CalcPersonWealth(int);
+int gm_AccumulateTyped2(char*);
+int io_AppendText(char*, ...);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int d2_GetWindowListItem(int, int, int);
+void d2_CreateGuiWindow(int, int, int, int);
+int gm_AmountToUnits(int, unsigned char);
+int gm_ConvertUnitsToAmount(int, int);
+int gm_CheckEntityStock(void*, int, int);
+void cm_RequestMoveCredits(int, int, int, int);
+void cm_BeginPacketFieldDelta(void*, int);
+int cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
+void cm_RequestChangeAttribute(void);
+int cm_SendLogAction(char*);
+void cm_SendTraceEnd(char*);
+int d2_GetControlValue(int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 extern int io_RightButtonReleased;
 #define SHP_REC (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]))
 #define SHP_ID (*(unsigned short*) SHP_REC)
@@ -30,7 +30,7 @@ extern char str_misc_geschenck[15];
 
 /* ADDRESS: GOLDTL 0x005d2470 */
 /* ADDRESS: GOLDDE 0x005b3cd0 */
-int __cdecl d2_ShowGiftDialog(ENTITY_SLOT* arg2, void* target)
+int d2_ShowGiftDialog(ENTITY_SLOT* arg2, void* target)
 {
 	ENTITY_SLOT* arg3 = target;
 	int v14 = -1;

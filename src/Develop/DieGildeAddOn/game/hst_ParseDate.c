@@ -4,9 +4,9 @@
 extern char* txt_TextEntries[];
 extern char gm_CityDisplayNames[];
 
-int __cdecl sprintf(char*, const char*, ...);
-int __cdecl io_FormatTextBuffer(char*, char*, ...);
-int __cdecl atoi(void*);
+int sprintf(char*, const char*, ...);
+int io_FormatTextBuffer(char*, char*, ...);
+int atoi(void*);
 
 typedef struct Parts {
 	char a;
@@ -80,7 +80,7 @@ static __inline void copy0(char* d, char* s, int n)
 
 /* ADDRESS: GOLDTL 0x004b3010 */
 /* ADDRESS: GOLDDE 0x004a1330 */
-int __cdecl hst_ParseDate(int key, int flags, int* out, char* text)
+int hst_ParseDate(int key, int flags, int* out, char* text)
 {
 #if defined(REBREW_GOLDDE)
 #define g_1052de0 (*(int*) 0xff7ce0)

@@ -13,7 +13,7 @@ typedef struct Ent {
 } Ent;
 // SIZE 0x165
 
-void __cdecl gm_GetLawEntry(int a, Stat* st);
+void gm_GetLawEntry(int a, Stat* st);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 #define MAXF(a, b) (((a) > (b)) ? (a) : (b))
@@ -22,7 +22,7 @@ void __cdecl gm_GetLawEntry(int a, Stat* st);
 /* ADDRESS: GOLD 0x00491be0 */
 /* ADDRESS: GOLDTL 0x004911b0 */
 /* ADDRESS: GOLDDE 0x00480060 */
-int __cdecl ai_EvaluateLaw0x0d(Ent* e, int unused, int* out)
+int ai_EvaluateLaw0x0d(Ent* e, int unused, int* out)
 {
 	Stat st;
 	float v;

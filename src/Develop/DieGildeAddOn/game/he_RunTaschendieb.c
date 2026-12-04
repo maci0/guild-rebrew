@@ -13,29 +13,29 @@ typedef struct BuildingRow552 {
 	char fields[0x24c];
 } BuildingRow552;
 
-int __cdecl gm_GetElapsedMinutes(void*, void*);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_StartFilteredEntitySearch(int, int, int);
-int __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_AddTime(void*, int, int, int);
-int __cdecl gm_SetupEntityQuery(int);
-int __cdecl gm_RandomMod(unsigned short);
-int __cdecl ch_StartMovement(int, int, int, int, int, char*);
-int __cdecl he_AssignActionSlot(int, int, int, int);
-int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
-int __cdecl gm_GetBuildingTechEffect(int, int, int);
-int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-int __cdecl gm_GetEntityTableEntry(int);
-int __cdecl gm_FindBuildingOwner(int);
-int __cdecl io_FormatTextBuffer(char*, ...);
-int __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-int __cdecl gm_AccumulateTyped2(int);
-int __cdecl cm_SendCancelCharacterActions(int);
-int __cdecl he_FreeAction(int);
+int gm_GetElapsedMinutes(void*, void*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int gm_StartFilteredEntitySearch(int, int, int);
+int gm_FindNextFilteredEntity(void);
+int gm_AddTime(void*, int, int, int);
+int gm_SetupEntityQuery(int);
+int gm_RandomMod(unsigned short);
+int ch_StartMovement(int, int, int, int, int, char*);
+int he_AssignActionSlot(int, int, int, int);
+int gm_ConvertUnitsToAmount(int, unsigned char);
+int gm_GetBuildingTechEffect(int, int, int);
+int cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+int gm_GetEntityTableEntry(int);
+int gm_FindBuildingOwner(int);
+int io_FormatTextBuffer(char*, ...);
+int he_PostEntityMessage(int, int, char*, int, int, char*);
+int gm_AccumulateTyped2(int);
+int cm_SendCancelCharacterActions(int);
+int he_FreeAction(int);
 
 /* ADDRESS: GOLDTL 0x00552a60 */
 /* ADDRESS: GOLDDE 0x00538e10 */
-void __cdecl he_RunTaschendieb(int event)
+void he_RunTaschendieb(int event)
 {
 	int v4;
 	int v5;

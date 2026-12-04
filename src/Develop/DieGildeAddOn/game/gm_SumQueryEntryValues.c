@@ -1,12 +1,12 @@
 /* gm_SumQueryEntryValues — sum one field over the query matches. */
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDTL 0x0050b810 */
 /* ADDRESS: GOLDDE 0x004f8000 */
-int __cdecl gm_SumQueryEntryValues(int list)
+int gm_SumQueryEntryValues(int list)
 {
 	OBJECT_INSTANCE* entry;
 	int total;

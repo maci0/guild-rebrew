@@ -9,7 +9,7 @@ typedef struct Item {
 #include "Develop/Units/d3/d3_object.h"
 extern char* d3_TextureBank;
 
-void __cdecl d3_ResetMemoryCountFlags(unsigned int flags)
+void d3_ResetMemoryCountFlags(unsigned int flags)
 {
 	char* p;
 	Item* it;

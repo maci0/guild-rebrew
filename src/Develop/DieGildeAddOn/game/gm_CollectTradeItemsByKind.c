@@ -13,7 +13,7 @@ extern unsigned short g_7f3ee4;
 extern int g_90d520[];
 
 /* ADDRESS: GOLDDE 0x004eed60 */
-int __cdecl gm_CollectTradeItemsByKind(unsigned char* p)
+int gm_CollectTradeItemsByKind(unsigned char* p)
 {
 	Rec15* r;
 	int i;

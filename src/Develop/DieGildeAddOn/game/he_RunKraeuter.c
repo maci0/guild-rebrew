@@ -20,31 +20,31 @@ extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern unsigned char gm_ActiveTownIndex;
 
-int __cdecl gm_GetSeason(int*);
-void __cdecl gm_AddTime(int, int, int, int);
-void* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl d3_TransformPoint(int, int, float*);
-void* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_LookupEntityRecordById(int);
-void __cdecl ch_StartMovement(int, int, int, int, int, char*);
-int __cdecl gm_IsEntityAtBuilding(int, int);
-void __cdecl he_AssignActionSlot(int, int, int, int);
-int __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl gm_GetBuildingTechEffect(unsigned char*, int, int);
-int __cdecl gm_RandomMod(unsigned short);
-int __cdecl gm_eval_SlotVoll(char*, int, int);
-char* __cdecl gm_FindBuildingOwner(unsigned char*);
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-void __cdecl he_FreeAction(char*);
+int gm_GetSeason(int*);
+void gm_AddTime(int, int, int, int);
+void* gm_StartFilteredEntitySearch(int, int, int);
+void d3_TransformPoint(int, int, float*);
+void* gm_FindNextFilteredEntity(void);
+int gm_LookupEntityRecordById(int);
+void ch_StartMovement(int, int, int, int, int, char*);
+int gm_IsEntityAtBuilding(int, int);
+void he_AssignActionSlot(int, int, int, int);
+int gm_QueryEntities(int, int, ...);
+int gm_GetBuildingTechEffect(unsigned char*, int, int);
+int gm_RandomMod(unsigned short);
+int gm_eval_SlotVoll(char*, int, int);
+char* gm_FindBuildingOwner(unsigned char*);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+void he_FreeAction(char*);
 
 /* One step of the building placement state machine: validate the current
  * cell, pick the nearest matching entity or neighbour, place the icon and
  * advance the state. */
 /* ADDRESS: GOLDTL 0x00560290 */
 /* ADDRESS: GOLDDE 0x00546460 */
-void __cdecl he_RunKraeuter(char* action)
+void he_RunKraeuter(char* action)
 {
 	char name[512];
 	char text[1024];

@@ -9,13 +9,13 @@ extern unsigned char gm_ActiveTownIndex;
 
 /* Callees of this translation unit; see src/GOLDTL.hst_HandleGeld.c, the
  * sibling in the same address family. */
-void* __cdecl gm_GetGuildHall(int);
-void* __cdecl gm_QueryEntities(int, int, ...);
-void* __cdecl gm_NextEntityQueryMatch(void);
-void __cdecl hst_SplitFormatPrefix(char*, char*, int*, char**);
-int __cdecl atoi(char*);
-int __cdecl gm_AmountToUnits(int, unsigned char);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
+void* gm_GetGuildHall(int);
+void* gm_QueryEntities(int, int, ...);
+void* gm_NextEntityQueryMatch(void);
+void hst_SplitFormatPrefix(char*, char*, int*, char**);
+int atoi(char*);
+int gm_AmountToUnits(int, unsigned char);
+void io_FormatTextBuffer(void*, int, ...);
 
 
 
@@ -32,7 +32,7 @@ void __cdecl io_FormatTextBuffer(void*, int, ...);
  * a4 in esi, so the tail adds the length in edx instead of reusing esi. */
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049d720 */
-int __cdecl hst_HandleStadtkasse(int unused1, int unused2, int unused3, char* token_text, int text_out)
+int hst_HandleStadtkasse(int unused1, int unused2, int unused3, char* token_text, int text_out)
 {
 	char buf[0x200];
 	char* p;

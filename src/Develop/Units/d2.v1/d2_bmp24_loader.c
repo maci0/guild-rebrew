@@ -31,15 +31,15 @@ typedef struct TexDesc {
 
 extern int g_67d920;
 
-void* __cdecl d2_CreateSurface(TexDesc* d, int fmt);
-void __cdecl d2_LockSurface(void* t);
-void __cdecl d2_LoadBmpToSurface(const char* name, void* t);
-void __cdecl d2_UnlockSurface(void* t);
+void* d2_CreateSurface(TexDesc* d, int fmt);
+void d2_LockSurface(void* t);
+void d2_LoadBmpToSurface(const char* name, void* t);
+void d2_UnlockSurface(void* t);
 
 /* ADDRESS: GOLD 0x00478970 */
 /* ADDRESS: GOLDTL 0x00475830 */
 /* ADDRESS: GOLDDE 0x00468000 */
-int __cdecl d2_ReadBmp24Dimensions(const char* name)
+int d2_ReadBmp24Dimensions(const char* name)
 {
 	BmpInfo bi;
 	FILE* f;
@@ -59,7 +59,7 @@ int __cdecl d2_ReadBmp24Dimensions(const char* name)
 
 /* ADDRESS: GOLDTL 0x00475c10 */
 /* ADDRESS: GOLDDE 0x00468290 */
-void* __cdecl d2_LoadBmp24Surface(const char* name)
+void* d2_LoadBmp24Surface(const char* name)
 {
 	TexDesc d;
 	int r;

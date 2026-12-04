@@ -24,23 +24,23 @@ extern short g_00fb9072;
 extern int tp_d2_SelectedControl;
 extern int d2_CurrentElementId;
 
-void __cdecl d2_SetClipRect(int left, int top, int right, int bottom);
-void __cdecl d2_DrawShapeFrame(int x, int y, int surf, char* font, unsigned char c);
-int __cdecl d2_DrawShapeFrameHighlighted(int a, int b, int c, char* p, unsigned char index);
-int __cdecl d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int frameIdx);
-int __cdecl shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, int idx);
-int __cdecl d2_DrawOrMeasureSpriteFrame(int x, int y, char* context, char* h, unsigned char idx, char scale, int alt);
-int __cdecl d2_GetResourceBankEntry(int obj, unsigned int idx);
-int __cdecl d2_FindResourceByName(const char* name);
-int __cdecl d2_SetCurrentFont(int font);
-void __cdecl d2_SetTextColor(unsigned char r, unsigned char g, unsigned char b);
-int __cdecl d2_RenderWrappedText();
-void __cdecl d2_AddDirtyRect();
-void __cdecl fcn_00479cc0(int a, int b, int c, int d, char* e);
-void __cdecl d2_DrawWindow(int a0, int a1);
-void __cdecl d2_DrawAnimSlotFrame(int slot, int dst);
-int __cdecl d2_QueryElementResourceSize(int id, int* out, int* out2);
-void __cdecl d2_StepFadeOverlay(void* s);
+void d2_SetClipRect(int left, int top, int right, int bottom);
+void d2_DrawShapeFrame(int x, int y, int surf, char* font, unsigned char c);
+int d2_DrawShapeFrameHighlighted(int a, int b, int c, char* p, unsigned char index);
+int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int frameIdx);
+int shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, int idx);
+int d2_DrawOrMeasureSpriteFrame(int x, int y, char* context, char* h, unsigned char idx, char scale, int alt);
+int d2_GetResourceBankEntry(int obj, unsigned int idx);
+int d2_FindResourceByName(const char* name);
+int d2_SetCurrentFont(int font);
+void d2_SetTextColor(unsigned char r, unsigned char g, unsigned char b);
+int d2_RenderWrappedText();
+void d2_AddDirtyRect();
+void fcn_00479cc0(int a, int b, int c, int d, char* e);
+void d2_DrawWindow(int a0, int a1);
+void d2_DrawAnimSlotFrame(int slot, int dst);
+int d2_QueryElementResourceSize(int id, int* out, int* out2);
+void d2_StepFadeOverlay(void* s);
 #else
 extern int d2_ScreenHeight;
 extern int g_1040494;
@@ -61,27 +61,27 @@ extern float flt_0_0;
 extern double g_6629c8;
 extern float g_67d3c0[];
 
-void __cdecl d2_SetClipRect(int left, int top, int right, int bottom);
-void __cdecl d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
-void __cdecl d2_DrawDimmedSpriteFrame(int x, int y, int surf, char* font, int c);
-void __cdecl d2_DrawHighlightSprite(int x, int y, int surf, char* font, int c);
-int __cdecl d2_DrawScaledSpriteQuad(int x, int y, int surf, void* s, int idx, float scale, int tint);
-int __cdecl d2_FindResourceByName(const char* name);
-int __cdecl d2_DrawMouseCursor(int x, int y);
-void __cdecl d2_FlushQueuedQuads(int a, int b, int c);
-void __cdecl d2_UpdateAllScreenFades(void);
-void __cdecl d2_SelectFont(int font);
-void __cdecl d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
-void __cdecl d2_SetSurfaceClipRect(int a, int b, int c, int d, char* e);
-void __cdecl d2_DrawWindow(int a0, int a1);
-void __cdecl d2_DrawAnimationSlot(int i, int tex);
-void __cdecl d2_GetElementResourceSize(int a, int* w, int* h);
+void d2_SetClipRect(int left, int top, int right, int bottom);
+void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
+void d2_DrawDimmedSpriteFrame(int x, int y, int surf, char* font, int c);
+void d2_DrawHighlightSprite(int x, int y, int surf, char* font, int c);
+int d2_DrawScaledSpriteQuad(int x, int y, int surf, void* s, int idx, float scale, int tint);
+int d2_FindResourceByName(const char* name);
+int d2_DrawMouseCursor(int x, int y);
+void d2_FlushQueuedQuads(int a, int b, int c);
+void d2_UpdateAllScreenFades(void);
+void d2_SelectFont(int font);
+void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
+void d2_SetSurfaceClipRect(int a, int b, int c, int d, char* e);
+void d2_DrawWindow(int a0, int a1);
+void d2_DrawAnimationSlot(int i, int tex);
+void d2_GetElementResourceSize(int a, int* w, int* h);
 #endif
 
 /* ADDRESS: GOLD 0x0046d3c0 */
 /* ADDRESS: GOLDTL 0x0046a110 */
 /* ADDRESS: GOLDDE 0x0045d900 */
-void __cdecl d2_RenderAllElements(int clearAll)
+void d2_RenderAllElements(int clearAll)
 {
 #if defined(REBREW_GOLD)
 	char buf[40];
@@ -283,7 +283,7 @@ void __cdecl d2_RenderAllElements(int clearAll)
 				break;
 			case 0x11:
 				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c > 0) {
-					((void (__cdecl *)(int, int, int, int)) 0x541cb0)(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->f_c.s32);
+					((void (*)(int, int, int, int)) 0x541cb0)(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->f_c.s32);
 				}
 				break;
 			case 0x40:

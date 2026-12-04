@@ -2,7 +2,7 @@
 
 /* ADDRESS: GOLDTL 0x0042b240 */
 /* ADDRESS: GOLDDE 0x004255f0 */
-int __cdecl msx_FindSampleDriverIndex(int id)
+int msx_FindSampleDriverIndex(int id)
 {
 	int i;
 	int j;

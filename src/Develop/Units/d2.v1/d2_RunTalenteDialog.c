@@ -50,25 +50,25 @@ struct s_1015f4c
 extern pos14_7f4c00 gm_GameTime;
 extern s_1015f4c d2_WindowMetricsView[];
 
-char* __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
-int __cdecl gm_CheckPrivilege(int a1, char* a2, int a3);
-int __cdecl d2_LoadForm(int a, int b, char* name);
-void __cdecl d2_CenterDialogWindows(int h);
-void __cdecl d2_DestroyForm(int h);
-void __cdecl d2_SetForm(int h, int a);
-void __cdecl d2_SetOverlayAnimation(int a, int b);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_AddElementToWindow(int x, int y, int id, int layer);
-void __cdecl d2_InitWindowBounds(int i);
-int __cdecl main_RunFrameLoop(void* fn, int a);
-void __cdecl d2_DispatchTutorialInput(int a, int b, int c, int d);
-void __cdecl gm_AddTime(Tbebe*, int, int, int);
-int __cdecl gm_GetElapsedMinutes(void*, void*);
-void __cdecl cm_SendCopyEntityData(MsgBebe* msg);
+char* he_StartHandlungSearch(int a, int b, int c, int d, int e);
+int gm_CheckPrivilege(int a1, char* a2, int a3);
+int d2_LoadForm(int a, int b, char* name);
+void d2_CenterDialogWindows(int h);
+void d2_DestroyForm(int h);
+void d2_SetForm(int h, int a);
+void d2_SetOverlayAnimation(int a, int b);
+int io_AppendText(char*, ...);
+int d2_AddElementToWindow(int x, int y, int id, int layer);
+void d2_InitWindowBounds(int i);
+int main_RunFrameLoop(void* fn, int a);
+void d2_DispatchTutorialInput(int a, int b, int c, int d);
+void gm_AddTime(Tbebe*, int, int, int);
+int gm_GetElapsedMinutes(void*, void*);
+void cm_SendCopyEntityData(MsgBebe* msg);
 
 /* ADDRESS: GOLDTL 0x005bebe0 */
 /* ADDRESS: GOLDDE 0x005a1020 */
-void __cdecl d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
+void d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 {
 	int big[0x88];
 	MsgBebe msg;

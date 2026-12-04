@@ -8,27 +8,27 @@ extern char* d2_CurrentWindow;
 extern int g_68bfbc;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterForm(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterForm(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 extern int g_772f2c;
 
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterForm(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+char* gm_LookupEntityRecordById(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterForm(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
-void __cdecl d2_PromptDuellAcceptDialog(void);
-void __cdecl d2_PromptDuellChoiceDialog(void);
+void d2_PromptDuellAcceptDialog(void);
+void d2_PromptDuellChoiceDialog(void);
 
 #if defined(REBREW_GOLD)
 #define DUELL_WIN_WIDTH() (*(short*) (d2_CurrentWindow + 8))
@@ -40,7 +40,7 @@ void __cdecl d2_PromptDuellChoiceDialog(void);
 
 /* ADDRESS: GOLDTL 0x004e15c0 */
 /* ADDRESS: GOLDDE 0x004cdfe0 */
-void __cdecl d2_PromptDuellAcceptDialog(char* state)
+void d2_PromptDuellAcceptDialog(char* state)
 {
 	int h;
 	int w;
@@ -69,7 +69,7 @@ void __cdecl d2_PromptDuellAcceptDialog(char* state)
 
 /* ADDRESS: GOLDTL 0x004e16e0 */
 /* ADDRESS: GOLDDE 0x004ce100 */
-void __cdecl d2_PromptDuellChoiceDialog(char* state, int* event)
+void d2_PromptDuellChoiceDialog(char* state, int* event)
 {
 	int b2;
 	char* x;
@@ -117,7 +117,7 @@ void __cdecl d2_PromptDuellChoiceDialog(char* state, int* event)
 
 /* ADDRESS: GOLDTL 0x004e1900 */
 /* ADDRESS: GOLDDE 0x004ce320 */
-void __cdecl d2_RunDuellPromptDialog(void)
+void d2_RunDuellPromptDialog(void)
 {
 	if (g_772f2c == 0) {
 		d2_PromptDuellAcceptDialog();

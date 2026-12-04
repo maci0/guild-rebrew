@@ -11,13 +11,13 @@ typedef struct {
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
-void __cdecl he_NotifyAction0x35Blocked(char*, char*);
-void __cdecl cm_SendSetHE(int, char*);
+char* he_StartHandlungSearch(int, int, int);
+char* he_fn_Handlung(void);
+void he_NotifyAction0x35Blocked(char*, char*);
+void cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDE 0x005bf450 */
-int __cdecl gm_ObjTriggerAction0x35(char* e)
+int gm_ObjTriggerAction0x35(char* e)
 {
 	char* p;
 

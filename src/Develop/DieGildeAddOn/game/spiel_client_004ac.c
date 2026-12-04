@@ -4,23 +4,23 @@
 #define MAXV(a, b) ((a) < (b) ? (b) : (a))
 #define MINV(a, b) ((b) < (a) ? (b) : (a))
 
-int __cdecl gm_AccumulateTyped2(unsigned short* e);
+int gm_AccumulateTyped2(unsigned short* e);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-BARD_EVENT* __cdecl gm_GetBardEventEntry(int);
-unsigned short __cdecl gm_RandomMod(unsigned short);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
+void cm_RequestChangeBits(int, int, int, int, int);
+BARD_EVENT* gm_GetBardEventEntry(int);
+unsigned short gm_RandomMod(unsigned short);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-void __cdecl cm_AppendPacketFieldValue(int, int, short, char*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
+void cm_AppendPacketFieldValue(int, int, short, char*);
+void cm_RequestChangeAttribute(void);
+void cm_RequestCopyEntityData(int, int, int, int);
 
 /* ADDRESS: GOLD 0x004ac200 */
 /* ADDRESS: GOLDTL 0x004ac320 */
 /* ADDRESS: GOLDDE 0x0049a660 */
-int __cdecl gm_CalcBardPoemCost(unsigned short* e)
+int gm_CalcBardPoemCost(unsigned short* e)
 {
 	short s;
 	int n;
@@ -35,7 +35,7 @@ int __cdecl gm_CalcBardPoemCost(unsigned short* e)
 
 /* ADDRESS: GOLDTL 0x004ac410 */
 /* ADDRESS: GOLDDE 0x0049a750 */
-void __cdecl gm_ApplyBardPoemEffect(unsigned char* entity, int a2, int a3)
+void gm_ApplyBardPoemEffect(unsigned char* entity, int a2, int a3)
 {
 	BARD_EVENT* p;
 	char c;

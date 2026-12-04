@@ -14,7 +14,7 @@ typedef struct Bits8 {
 extern char* d3_TextureBank;
 
 /* ADDRESS: GOLDTL 0x00459d00 */
-int __cdecl d3_GetTextureMemorySize(char* a)
+int d3_GetTextureMemorySize(char* a)
 {
 	int r;
 

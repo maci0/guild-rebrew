@@ -1,6 +1,6 @@
 #include "Develop/Unassigned/unassigned.h"
 /* ADDRESS: GOLD 0x004026c0 */
-int __cdecl ch_CountSceneCharacters(int id, int flag)
+int ch_CountSceneCharacters(int id, int flag)
 {
 	int n;
 	int p;

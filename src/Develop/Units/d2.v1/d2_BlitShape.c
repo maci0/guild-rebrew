@@ -22,12 +22,12 @@ extern int shp_SuppressDraw;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-void __cdecl d2_ClearLastSpriteSize(int, int, int, Spr*);
-void __cdecl d2_ClearDrawnShapeSize(int, int, int, Spr*);
+void d2_ClearLastSpriteSize(int, int, int, Spr*);
+void d2_ClearDrawnShapeSize(int, int, int, Spr*);
 
 
 /* ADDRESS: GOLDTL 0x00478fc0 */
-int __cdecl d2_BlitShape(int x, int y, Surf* s, Spr* spr)
+int d2_BlitShape(int x, int y, Surf* s, Spr* spr)
 {
 	int saved;
 	int right;

@@ -35,29 +35,29 @@ typedef struct {
 #include "Develop/DieGildeAddOn/command/command.h"
 extern char* gm_CityEntity;
 
-void __cdecl d3_SelectSceneContext(int, int);
-char __cdecl d3_LoadCityScene(char*);
-void __cdecl srv_InitBuildingTypeTable(void);
-void* __cdecl d3_FindSceneObject(int, int, int, char*);
+void d3_SelectSceneContext(int, int);
+char d3_LoadCityScene(char*);
+void srv_InitBuildingTypeTable(void);
+void* d3_FindSceneObject(int, int, int, char*);
 
-void __cdecl d3_TraverseSceneObjects(int, int, int, void*);
-void __cdecl gm_BindBuildingSceneObjects(void);
-void __cdecl d3_InheritSceneNodeData(void);
-void __cdecl cm_RequestAllocRaum(int, int, int, int);
-int __cdecl cm_RequestAllocSpieler(int, int, int, short, int, unsigned char, int, int);
-void __cdecl cm_PollCommandQueue(void);
-void __cdecl ls_ID2Ptr(void);
-void* __cdecl gm_FindNextFilteredEntity(void);
-Figure* __cdecl cm_GetCommandResult(int);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-void __cdecl cm_StepCommandQueue(void);
-void* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl gm_AssignBuildingOwner(void*, int, int);
-void* __cdecl gm_AddObjekt(void);
-int __cdecl d3sm_CreateMap(Device*, int, int);
+void d3_TraverseSceneObjects(int, int, int, void*);
+void gm_BindBuildingSceneObjects(void);
+void d3_InheritSceneNodeData(void);
+void cm_RequestAllocRaum(int, int, int, int);
+int cm_RequestAllocSpieler(int, int, int, short, int, unsigned char, int, int);
+void cm_PollCommandQueue(void);
+void ls_ID2Ptr(void);
+void* gm_FindNextFilteredEntity(void);
+Figure* cm_GetCommandResult(int);
+void cm_RequestMoveCredits(int, int, char, int);
+void cm_StepCommandQueue(void);
+void* gm_StartFilteredEntitySearch(int, int, int);
+void gm_AssignBuildingOwner(void*, int, int);
+void* gm_AddObjekt(void);
+int d3sm_CreateMap(Device*, int, int);
 
 /* ADDRESS: GOLDDE 0x004fecc0 */
-int __cdecl gm_LoadCityMap(char* map)
+int gm_LoadCityMap(char* map)
 {
 	void* folder;
 	int h;

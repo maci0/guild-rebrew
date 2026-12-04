@@ -17,7 +17,7 @@
 
 /* ADDRESS: GOLDTL 0x004dff20 */
 /* ADDRESS: GOLDDE 0x004cc940 */
-int __cdecl gm_NextCyclicShuffledIndex(int a)
+int gm_NextCyclicShuffledIndex(int a)
 {
 	int c;
 	int r;

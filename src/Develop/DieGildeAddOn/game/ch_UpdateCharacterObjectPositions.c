@@ -5,7 +5,7 @@
 
 
 /* ADDRESS: GOLDDE 0x00402520 */
-void __cdecl ch_UpdateCharacterObjectPositions(void)
+void ch_UpdateCharacterObjectPositions(void)
 {
 	void** p;
 	void* e;

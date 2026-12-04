@@ -1,13 +1,13 @@
 extern char g_9a3825[];
-int __cdecl cm_SendRemoveStraftat(int id, int v);
-char* __cdecl he_StartHandlungSearch(int a1, int a2, int a3);
-int __cdecl cm_GetCommandStatus(int i);
-void __cdecl cm_StepCommandQueue(void);
+int cm_SendRemoveStraftat(int id, int v);
+char* he_StartHandlungSearch(int a1, int a2, int a3);
+int cm_GetCommandStatus(int i);
+void cm_StepCommandQueue(void);
 
 /* ADDRESS: GOLD 0x004f3700 */
 /* ADDRESS: GOLDTL 0x004f5830 */
 /* ADDRESS: GOLDDE 0x004e18d0 */
-void __cdecl cm_PruneCompletedStraftaten(void)
+void cm_PruneCompletedStraftaten(void)
 {
 	int cursor;
 	int handle;

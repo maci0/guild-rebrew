@@ -8,14 +8,14 @@ extern int g_7e242c;
 
 
 __declspec(dllimport) unsigned int __stdcall timeGetTime(void);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
-int __cdecl d2_RunChooseMissionWarning(void)
+int d2_RunChooseMissionWarning(void)
 {
 	int r;
 	int h;

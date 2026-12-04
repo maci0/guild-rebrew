@@ -1,9 +1,9 @@
 
 
-void* __cdecl sbs_FindSet(int);
-int __cdecl sbs_CountSetEntries(int);
+void* sbs_FindSet(int);
+int sbs_CountSetEntries(int);
 
-int __cdecl sbs_CalcSetDataSize(int set_id)
+int sbs_CalcSetDataSize(int set_id)
 {
 	int* entry;
 	int result;

@@ -24,13 +24,13 @@ typedef struct
 extern Win_1015f40 d2_Windows[0x60];
 extern int g_14aad8c;
 
-int __cdecl d2_ClearAndScrollSubform(int, int, int);
-void __cdecl d2_ShowCenteredText(int, int, int, int, int);
-void __cdecl d2_DrawPersonCard(int, int, int, int, Item*, int);
-void __cdecl d2_EnableDialogItems(unsigned int, Item*);
+int d2_ClearAndScrollSubform(int, int, int);
+void d2_ShowCenteredText(int, int, int, int, int);
+void d2_DrawPersonCard(int, int, int, int, Item*, int);
+void d2_EnableDialogItems(unsigned int, Item*);
 
 /* ADDRESS: GOLDDE 0x005adeb0 */
-int __cdecl d2_LayoutFavorCandidateList(int dialog, int selectedForm, int alternateForm, unsigned int n, Item* items)
+int d2_LayoutFavorCandidateList(int dialog, int selectedForm, int alternateForm, unsigned int n, Item* items)
 {
 	int y;
 	int half;

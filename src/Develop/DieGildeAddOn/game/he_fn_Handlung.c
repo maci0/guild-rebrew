@@ -10,12 +10,12 @@ extern int g_6a475c;
 extern unsigned short g_6a4760;
 extern int g_6a4764;
 
-void __cdecl ReportClientMessage(const char* msg);
+void ReportClientMessage(const char* msg);
 
 
 /* ADDRESS: GOLDTL 0x005462a0 */
 /* ADDRESS: GOLDDE 0x0052c920 */
-HE_ACTION* __cdecl he_fn_Handlung(void)
+HE_ACTION* he_fn_Handlung(void)
 {
 	HE_ACTION* e;
 	HE_ACTION* base;

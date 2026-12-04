@@ -31,7 +31,7 @@ struct IO_CURSOR_STATE {
 /* ADDRESS: GOLD 0x004113f0 */
 /* ADDRESS: GOLDTL 0x004125c0 */
 /* ADDRESS: GOLDDE 0x00411110 */
-void __cdecl io_SetMouseCursorPos(int x, int y)
+void io_SetMouseCursorPos(int x, int y)
 {
 	((short*)io_PolledCursorState)[0] = x;
 	((short*)io_PolledCursorState)[1] = y;
@@ -46,7 +46,7 @@ void __cdecl io_SetMouseCursorPos(int x, int y)
 
 /* Resets the camera to its saved start state and reapplies it. */
 /* ADDRESS: GOLDTL 0x00412610 */
-void __cdecl io_ResetInputToCursor(void)
+void io_ResetInputToCursor(void)
 {
 	io_PollMouseInput();
 	(*(struct IO_CURSOR_STATE*)&io_ActiveCursorX) = (*(struct IO_CURSOR_STATE*)io_PolledCursorState);
@@ -66,7 +66,7 @@ void __cdecl io_ResetInputToCursor(void)
 
 /* ADDRESS: GOLDTL 0x00412630 */
 /* ADDRESS: GOLDDE 0x00411160 */
-void __cdecl io_PopQueuedInputState(void)
+void io_PopQueuedInputState(void)
 {
 	int i;
 	unsigned char* rec;

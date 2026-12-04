@@ -3,12 +3,12 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object_view_gold.h"
-void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
+void d3_TransformPoint(char* src, char* pos, float* out);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 #include "Develop/Units/d3/client_scene_transform.h"
 
-void __cdecl lc_RefreshBuildingVegetation(char* sceneNode)
+void lc_RefreshBuildingVegetation(char* sceneNode)
 {
 	float pa[4];
 	float pb[4];

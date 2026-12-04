@@ -13,13 +13,13 @@ struct ROUTE_NODE {
 	ROUTE_NODE* next;
 };
 
-ROUTE_NODE* __cdecl rt_AllocRoutePoint(ROUTE_NODE*);
+ROUTE_NODE* rt_AllocRoutePoint(ROUTE_NODE*);
 
 
 /* ADDRESS: GOLD 0x004bda00 */
 /* ADDRESS: GOLDTL 0x004be2a0 */
 /* ADDRESS: GOLDDE 0x004abe20 */
-ROUTE_NODE* __cdecl rt_CloneRoutePoints(ROUTE_NODE* src)
+ROUTE_NODE* rt_CloneRoutePoints(ROUTE_NODE* src)
 {
 	ROUTE_NODE* q;
 	ROUTE_NODE* head;

@@ -21,11 +21,11 @@ extern char g_69649c[];
 extern char g_6964b4[];
 extern char g_696488[];
 
-HEAD_SET* __cdecl gm_SelectEntityHeadSet(int id);
+HEAD_SET* gm_SelectEntityHeadSet(int id);
 
 /* ADDRESS: GOLDTL 0x004fdfe0 */
 /* ADDRESS: GOLDDE 0x004e9a60 */
-void __cdecl ch_AssignHeadIcon(Figure* f)
+void ch_AssignHeadIcon(Figure* f)
 {
 	char icon[0x80];
 	int i;

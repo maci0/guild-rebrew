@@ -1,6 +1,6 @@
 
 /* ADDRESS: GOLDTL 0x00475320 */
-int __cdecl d2_SwapWordBytesExceptLast(unsigned char* buf, int n)
+int d2_SwapWordBytesExceptLast(unsigned char* buf, int n)
 {
 	int lim;
 	int i;

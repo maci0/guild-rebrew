@@ -6,7 +6,7 @@
  * (0x45b790) frees belongs to a different structure. */
 
 /* ADDRESS: GOLDDE 0x004de350 */
-void __cdecl gv_FreeFieldAllocs(int* slot)
+void gv_FreeFieldAllocs(int* slot)
 {
 	if (slot == 0) {
 		return;

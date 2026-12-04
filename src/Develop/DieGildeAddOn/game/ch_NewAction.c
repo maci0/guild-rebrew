@@ -10,7 +10,7 @@
 
 
 /* ADDRESS: GOLDDE 0x0040afa0 */
-CH_ACTION* __cdecl ch_NewAction(char* e)
+CH_ACTION* ch_NewAction(char* e)
 {
 	CH_ACTION* t;
 	CH_ACTION* p;

@@ -115,7 +115,7 @@ extern float g_const_0_01; /* 0x10025FB8 */
 extern float g_const_1_over_32767; /* 0x10025FBC */
 
 /* .bss */
-extern void (__cdecl *g_crt_exit_hook)(int); /* 0x100317F0, _exit hook fnptr */
+extern void (*g_crt_exit_hook)(int); /* 0x100317F0, _exit hook fnptr */
 extern int __tlsindex; /* 0x10031B6C, TLS index */
 extern char g_old_sbh_region_head; /* 0x10031B78, block allocator region-list head node */
 extern OldSbhRegion * __old_sbh_p_starting_region; /* 0x10033B98, __old_sbh_p_starting_region (V5 sbh rover) */

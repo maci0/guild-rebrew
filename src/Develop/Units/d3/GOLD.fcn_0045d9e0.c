@@ -1,7 +1,7 @@
 #include "client_scene_resources.h"
 
 /* ADDRESS: GOLD 0x0045d9e0 */
-void __cdecl d3_ReplaceOwnerTexture(char* owner, const char* name)
+void d3_ReplaceOwnerTexture(char* owner, const char* name)
 {
     SCENE_RESOURCE* resource;
     d3_ReleaseSceneResourceRef(*(SCENE_RESOURCE**) (owner + 0x1c));

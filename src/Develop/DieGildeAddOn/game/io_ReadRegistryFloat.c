@@ -1,9 +1,9 @@
 
 
-int __cdecl io_ReadRegistryString(int, int, char*);
-double __cdecl atof(char*);
+int io_ReadRegistryString(int, int, char*);
+double atof(char*);
 
-float __cdecl io_ReadRegistryFloat(int key, int name)
+float io_ReadRegistryFloat(int key, int name)
 {
 	char buf[0x80];
 

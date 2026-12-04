@@ -4,11 +4,11 @@ extern char g_699364[];
 extern char g_68a9d8[];
 #include <string.h>
 
-int __cdecl cm_ResolveSpecialEntityId(char*, int);
+int cm_ResolveSpecialEntityId(char*, int);
 
 /* ADDRESS: GOLDTL 0x004c89c0 */
 /* ADDRESS: GOLDDE 0x004b61a0 */
-int __cdecl cm_ExAllocObjektCmd(char* packet, char* response)
+int cm_ExAllocObjektCmd(char* packet, char* response)
 {
 	char* p;
 	int parentId;

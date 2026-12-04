@@ -19,7 +19,7 @@ extern int g_6b5c8c;
 /* ADDRESS: GOLDTL 0x00411b80 */
 /* ADDRESS: GOLDDE 0x004107e0 */
 /* ADDRESS: GOLD 0x00410ac0 */
-void __cdecl io_UpdateMouseClickState(void)
+void io_UpdateMouseClickState(void)
 {
 	int t;
 	int pressed;

@@ -15,15 +15,15 @@ extern char s_6ab63c[];
 extern char s_6ab624[];
 extern char s_6ab610[];
 
-int __cdecl d2_CreateWindow(int, int, int, int, int);
-void __cdecl d2_SetElementFont(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl sprintf(char*, const char*, ...);
-int __cdecl d2_UpdateWindowDrag(char*);
-void __cdecl d2_CloseWindow(int);
+int d2_CreateWindow(int, int, int, int, int);
+void d2_SetElementFont(int, int);
+int main_RunFrameLoop(void*, int);
+int io_AppendText(char*, ...);
+int sprintf(char*, const char*, ...);
+int d2_UpdateWindowDrag(char*);
+void d2_CloseWindow(int);
 
-void __cdecl d2_ShowScriptMemory(void)
+void d2_ShowScriptMemory(void)
 {
 	D2_WIN* w;
 	char buf[0x100];

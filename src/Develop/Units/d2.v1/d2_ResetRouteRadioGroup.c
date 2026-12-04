@@ -3,7 +3,7 @@
 
 
 /* ADDRESS: GOLDDE 0x004abee0 */
-void __cdecl d2_ResetRouteRadioGroup(void)
+void d2_ResetRouteRadioGroup(void)
 {
 	if (*&d2_RouteRadioGroupId != -1) {
 		d2_ClearRadioGroup(*&d2_RouteRadioGroupId);

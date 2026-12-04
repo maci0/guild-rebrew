@@ -5,13 +5,13 @@ extern Entry2c* g_67fbb0;
 extern Entry2c* g_67fbb4;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl ai_LoadHistoricalDfn(int*);
+int ai_LoadHistoricalDfn(int*);
 
 extern int g_67fbac;
 
 /* ADDRESS: GOLDTL 0x004acbb0 */
 /* ADDRESS: GOLDDE 0x0049aef0 */
-int __cdecl gm_LoadHistoricalTable(void)
+int gm_LoadHistoricalTable(void)
 {
 	int r;
 
@@ -31,7 +31,7 @@ int __cdecl gm_LoadHistoricalTable(void)
 /* ADDRESS: GOLD 0x004acdc0 */
 /* ADDRESS: GOLDTL 0x004acee0 */
 /* ADDRESS: GOLDDE 0x0049b220 */
-void __cdecl gm_ResetHistoricalCursors(void)
+void gm_ResetHistoricalCursors(void)
 {
 	g_7728c4 = g_67fbb0->key;
 	g_7728cc = g_67fbb4->key;
@@ -40,7 +40,7 @@ void __cdecl gm_ResetHistoricalCursors(void)
 /* ADDRESS: GOLD 0x004ad010 */
 /* ADDRESS: GOLDTL 0x004ad130 */
 /* ADDRESS: GOLDDE 0x0049b470 */
-char* __cdecl gm_LookupHistoricalEntry(int id, int* kind)
+char* gm_LookupHistoricalEntry(int id, int* kind)
 {
 	int i;
 

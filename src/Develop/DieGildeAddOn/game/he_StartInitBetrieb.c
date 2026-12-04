@@ -5,15 +5,15 @@
 extern pos14_7f4c00 gm_GameTime;
 
 
-void __cdecl he_FreeAction(char*);
-unsigned char* __cdecl gm_SearchTable67(int);
-int __cdecl cm_RequestAssignWorker(unsigned char*, int, int, int);
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl gm_GetRangeStatId(int, int);
-int __cdecl cm_RequestAllocSpieler(int, int, int, short, int, int, int, int);
+void he_FreeAction(char*);
+unsigned char* gm_SearchTable67(int);
+int cm_RequestAssignWorker(unsigned char*, int, int, int);
+unsigned short gm_RandomMod(int);
+int gm_GetRangeStatId(int, int);
+int cm_RequestAllocSpieler(int, int, int, short, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00553e60 */
-void __cdecl he_StartInitBetrieb(char* o)
+void he_StartInitBetrieb(char* o)
 {
 	int x;
 	unsigned char* t;

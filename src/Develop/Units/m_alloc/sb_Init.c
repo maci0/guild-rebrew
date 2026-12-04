@@ -7,15 +7,15 @@ extern char* sb_Voices;
 extern char g_678e2c[];
 extern char g_678df0[];
 extern char g_14cbae0[];
-int __cdecl msx_OpenDigOutput(int* h, int a, int b, int c);
-char* __cdecl m_alloc(int size, char* tag);
-int __cdecl msx_AllocateSampleHandle(int h, char* slot);
-long __cdecl time(long* t);
-void __cdecl srand(unsigned int seed);
-int __cdecl sprintf(char* buf, char* fmt, ...);
+int msx_OpenDigOutput(int* h, int a, int b, int c);
+char* m_alloc(int size, char* tag);
+int msx_AllocateSampleHandle(int h, char* slot);
+long time(long* t);
+void srand(unsigned int seed);
+int sprintf(char* buf, char* fmt, ...);
 
 /* ADDRESS: GOLDDE 0x0041eeb0 */
-int __cdecl sb_Init(int id, int count, int a, int b, int c)
+int sb_Init(int id, int count, int a, int b, int c)
 {
 	int r;
 	int i;

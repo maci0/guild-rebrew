@@ -1,14 +1,14 @@
 #include <string.h>
 
-int __cdecl io_OpenRegistryKey(const char* sub, int mode);
-void __cdecl io_WriteRegistryDword(int, const char*, int);
-void __cdecl io_WriteRegistryString(int, const char*, char*);
-void __cdecl io_CloseRegistryKey(int);
+int io_OpenRegistryKey(const char* sub, int mode);
+void io_WriteRegistryDword(int, const char*, int);
+void io_WriteRegistryString(int, const char*, char*);
+void io_CloseRegistryKey(int);
 
 
 /* Writes the Direct3D display options to the registry. */
 /* ADDRESS: GOLDTL 0x004375e0 */
-void __cdecl d3_SaveDisplayOptions(unsigned char flags, int fill, const char* key)
+void d3_SaveDisplayOptions(unsigned char flags, int fill, const char* key)
 {
 	int h;
 	char mode[0x100];

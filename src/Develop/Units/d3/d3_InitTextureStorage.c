@@ -4,11 +4,11 @@ extern void* g_fb9074;
 extern unsigned int g_fb9084;
 extern unsigned int g_fb91a8;
 extern int g_006333cc;
-char* __cdecl m_alloc(int, const char*);
-void __cdecl d3_InitSurfaceCache(int);
+char* m_alloc(int, const char*);
+void d3_InitSurfaceCache(int);
 
 /* ADDRESS: GOLD 0x0045fa70 */
-void __cdecl d3_InitTextureStorage(int textures, int hicol, int flags, int mode)
+void d3_InitTextureStorage(int textures, int hicol, int flags, int mode)
 {
     g_fb9084 = textures;
     *(int*) 0xfb91b8 = 0;

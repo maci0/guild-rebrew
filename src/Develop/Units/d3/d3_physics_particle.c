@@ -38,12 +38,12 @@ extern float g_666100;
 extern float flt_0_0;
 extern volatile int gm_GameTicks;
 
-V4* __cdecl d3_GetDefaultParticleColor(void);
+V4* d3_GetDefaultParticleColor(void);
 
 
 /* ADDRESS: GOLDTL 0x005e8de0 */
 /* ADDRESS: GOLDDE 0x005ca090 */
-int __cdecl d3_CalcParticleSphereMass(float a, float b, float* out)
+int d3_CalcParticleSphereMass(float a, float b, float* out)
 {
 	float b2;
 
@@ -62,7 +62,7 @@ int __cdecl d3_CalcParticleSphereMass(float a, float b, float* out)
 
 /* ADDRESS: GOLDTL 0x005e8e80 */
 /* ADDRESS: GOLDDE 0x005ca130 */
-int __cdecl d3_SpawnPhysicsParticle(Particle* o, V3* pos, V3* dir, float speed, float b, float a)
+int d3_SpawnPhysicsParticle(Particle* o, V3* pos, V3* dir, float speed, float b, float a)
 {
 	float info[5];
 	V4* c;

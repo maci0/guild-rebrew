@@ -11,7 +11,7 @@ typedef struct {
 
 extern char* evt_CurrentScript;
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
+void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* Offset of the texture-mode bits in the emitter object. */
 #if defined(REBREW_GOLD)
@@ -22,7 +22,7 @@ void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLD 0x0040f750 */
 /* ADDRESS: GOLDDE 0x0040f460 */
-int __cdecl SetEmitterTextureMode(char** a, unsigned char* k)
+int SetEmitterTextureMode(char** a, unsigned char* k)
 {
 	char* e;
 

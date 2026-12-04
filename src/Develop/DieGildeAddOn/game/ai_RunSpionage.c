@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char s_67ead8[];
 
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_SendCopyEntityData(char* msg);
-void __cdecl cm_SendTraceEnd(char* s);
+void cm_SendLogAction(char* s);
+void cm_SendCopyEntityData(char* msg);
+void cm_SendTraceEnd(char* s);
 
 /* ADDRESS: GOLDTL 0x0049c130 */
 /* ADDRESS: GOLDDE 0x0048ab70 */
-int __cdecl ai_RunSpionage(char* a1, char* x)
+int ai_RunSpionage(char* a1, char* x)
 {
 	char msg[0xf8];
 

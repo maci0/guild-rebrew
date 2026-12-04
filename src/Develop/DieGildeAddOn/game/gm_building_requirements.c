@@ -4,18 +4,18 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
-unsigned char* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_GetElapsedMinutes(void*, void*);
+unsigned char* gm_StartFilteredEntitySearch(int, ...);
+unsigned char* gm_FindNextFilteredEntity(void);
+int gm_GetElapsedMinutes(void*, void*);
 
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
-unsigned char* __cdecl gm_FindNextFilteredEntity(void);
-void* __cdecl gm_QueryEntities(int, int, int, int, int);
+unsigned char* gm_StartFilteredEntitySearch(int, ...);
+unsigned char* gm_FindNextFilteredEntity(void);
+void* gm_QueryEntities(int, int, int, int, int);
 
 /* ADDRESS: GOLD 0x004b46f0 */
 /* ADDRESS: GOLDTL 0x004b4860 */
 /* ADDRESS: GOLDDE 0x004a2b50 */
-int __cdecl gm_HasMatureCategory2Building(ENTITY_SLOT* key, char* x)
+int gm_HasMatureCategory2Building(ENTITY_SLOT* key, char* x)
 {
 	unsigned char* e;
 
@@ -32,7 +32,7 @@ int __cdecl gm_HasMatureCategory2Building(ENTITY_SLOT* key, char* x)
 /* ADDRESS: GOLD 0x004b4760 */
 /* ADDRESS: GOLDTL 0x004b48d0 */
 /* ADDRESS: GOLDDE 0x004a2bc0 */
-int __cdecl gm_HasThreeFullyEquippedBuildings(unsigned short* a1)
+int gm_HasThreeFullyEquippedBuildings(unsigned short* a1)
 {
 	unsigned char* e;
 	int x;

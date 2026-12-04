@@ -40,16 +40,16 @@ typedef struct PRIVILEGE_INCOME_INFO {
 extern float g_665264[];
 extern int gm_QueuedCommandCount;
 
-int __cdecl amt_GetRoleTemplate(int idx, Rec18* out);
-int __cdecl gm_GetLawEntry(int idx, void* dst);
-char* __cdecl gm_GetGuildHall(int n);
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-unsigned short __cdecl gm_RandomMod(unsigned short);
+int amt_GetRoleTemplate(int idx, Rec18* out);
+int gm_GetLawEntry(int idx, void* dst);
+char* gm_GetGuildHall(int n);
+char* gm_QueryEntities(int, int, int, int, int);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+unsigned short gm_RandomMod(unsigned short);
 
 /* ADDRESS: GOLDTL 0x004fcda0 */
 /* ADDRESS: GOLDDE 0x004e88d0 */
-int __cdecl amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
+int amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
 {
 	PRIVILEGE_INCOME_INFO* out = out_ptr;
 	Rec18 q;

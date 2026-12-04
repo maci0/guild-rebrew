@@ -14,8 +14,8 @@ extern float g_10529c4;
 extern float g_10529d4;
 extern float g_10529d8;
 
-void __cdecl d3_SetViewport(float, float, float, float, float, float, float, float, float);
-void __cdecl d3_InvalidateSceneRenderCache(unsigned char);
+void d3_SetViewport(float, float, float, float, float, float, float, float, float);
+void d3_InvalidateSceneRenderCache(unsigned char);
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 typedef long (__stdcall* FloatRenderStateFn)(D3D_DEVICE_VIEW*, int, float);
 
@@ -23,12 +23,12 @@ typedef long (__stdcall* FloatRenderStateFn)(D3D_DEVICE_VIEW*, int, float);
 extern float g_10425fc;
 extern float g_104329c;
 
-void __cdecl d3_SetViewport(float, float, float, float, float, float, float, float, float);
+void d3_SetViewport(float, float, float, float, float, float, float, float, float);
 
 /* ADDRESS: GOLD 0x0043a610 */
 /* ADDRESS: GOLDTL 0x00438840 */
 /* ADDRESS: GOLDDE 0x00431a90 */
-void __cdecl d3_SetFogRange(float a, float b)
+void d3_SetFogRange(float a, float b)
 {
 	float lim;
 
@@ -53,7 +53,7 @@ void __cdecl d3_SetFogRange(float a, float b)
 
 /* ADDRESS: GOLDTL 0x00438920 */
 /* ADDRESS: GOLDDE 0x00431b70 */
-void __cdecl d3_SetFog(float fog_start, float fog_end, int fog_color)
+void d3_SetFog(float fog_start, float fog_end, int fog_color)
 {
 	char on;
 

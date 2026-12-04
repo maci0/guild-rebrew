@@ -15,14 +15,14 @@ typedef struct
 // SIZE 0x50
 
 
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_CalcBecircenFavor(char*, char*, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-int __cdecl d2_OpenTargetPicker(Query*, char*, int, void*);
+char* gm_LookupEntityRecordById(int);
+int gm_CalcBecircenFavor(char*, char*, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void io_FormatTextBuffer(void*, int, ...);
+int d2_OpenTargetPicker(Query*, char*, int, void*);
 
 /* ADDRESS: GOLDDE 0x005b8920 */
-int __cdecl gm_HandleBecircen(char* e, char* o)
+int gm_HandleBecircen(char* e, char* o)
 {
 	int r;
 	int n;

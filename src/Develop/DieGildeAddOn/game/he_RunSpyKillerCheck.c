@@ -5,10 +5,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-char* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
-void __cdecl io_FormatTextBuffer(char* buf, char* fmt, ...);
-void __cdecl he_PostEntityMessage();
+char* gm_LookupEntityRecordById(int id);
+int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
+void io_FormatTextBuffer(char* buf, char* fmt, ...);
+void he_PostEntityMessage();
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55dd40: addresses read from its body (D18) */
 #define ADDR_6A7EA8 0x652118
@@ -22,7 +22,7 @@ void __cdecl he_PostEntityMessage();
 #endif
 /* ADDRESS: GOLDTL 0x00577e70 */
 /* ADDRESS: GOLDDE 0x0055dd40 */
-unsigned int __cdecl he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spyAction)
+unsigned int he_RunSpyKillerCheck(ENTITY_SLOT* assassin, char* action, char* spyAction)
 {
 	char message[1024];
 	char* v3;

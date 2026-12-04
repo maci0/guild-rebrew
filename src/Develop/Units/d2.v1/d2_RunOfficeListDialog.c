@@ -20,27 +20,27 @@ typedef struct D2_AMT_TARGET_ROW {
 extern float g_664e88;
 extern float g_6660d4;
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_ClearWindowChildren(int, int);
-int __cdecl amt_FindOfficeSlotsByKind(int, int, char*);
-int __cdecl amt_CollectOfficeGroup7(int, int, char*);
-int __cdecl gm_LookupEntityRecordById(int);
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
-int __cdecl CountMatchingStraftatEntries(int, unsigned short);
-float __cdecl gm_GetEntityHealth(char*);
-int __cdecl d2_DrawOfficeCandidateGrid(int, int, int, int, int, short*);
-int __cdecl d2_DrawPersonCardGrid(int, int, int, int, int, int);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl main_RunFrameLoop(int, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_ClearWindowChildren(int, int);
+int amt_FindOfficeSlotsByKind(int, int, char*);
+int amt_CollectOfficeGroup7(int, int, char*);
+int gm_LookupEntityRecordById(int);
+char* he_StartHandlungSearch(int, int, int);
+char* he_fn_Handlung(void);
+int CountMatchingStraftatEntries(int, unsigned short);
+float gm_GetEntityHealth(char*);
+int d2_DrawOfficeCandidateGrid(int, int, int, int, int, short*);
+int d2_DrawPersonCardGrid(int, int, int, int, int, int);
+void d2_SetFormVisibility(int, int);
+int main_RunFrameLoop(int, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005cadc0 */
 /* ADDRESS: GOLDDE 0x005ac850 */
-char* __cdecl d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallbackTitleId, int (__cdecl* cb)(char*, int))
+char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallbackTitleId, int (* cb)(char*, int))
 {
 	D2_AMT_TARGET_ROW rec[8];
 	short* p;

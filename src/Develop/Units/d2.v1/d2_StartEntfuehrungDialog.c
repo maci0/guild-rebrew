@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 typedef struct
@@ -20,19 +20,19 @@ extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_14aba0c;
 
-int __cdecl d2_CheckOwnerBlocked(char*);
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl cm_SendSetHE(int, char*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_InitPlayerBar(char*, int);
-int __cdecl d2_OpenTargetPicker(Req*, char*, int, void*);
-void __cdecl d2_ShowModalMessageBox(int, int);
+int d2_CheckOwnerBlocked(char*);
+char* he_StartHandlungSearch(int, int, int);
+char* he_fn_Handlung(void);
+char* gm_LookupEntityRecordById(int);
+int cm_SendSetHE(int, char*);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_InitPlayerBar(char*, int);
+int d2_OpenTargetPicker(Req*, char*, int, void*);
+void d2_ShowModalMessageBox(int, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDDE 0x00593360 */
-void __cdecl d2_StartEntfuehrungDialog(char* building)
+void d2_StartEntfuehrungDialog(char* building)
 {
 	Req req;
 	char text[0x40];

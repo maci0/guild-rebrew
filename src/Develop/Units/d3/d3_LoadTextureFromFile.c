@@ -19,21 +19,21 @@ extern unsigned long d3_LastReleaseRefCount;
 extern struct VFS_DIR* vfs_RootDir;
 extern unsigned char g_6b7ff8;
 
-char* __cdecl m_alloc(int size, const char* tag);
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
-void __cdecl CloseVfsStream(void*);
+char* m_alloc(int size, const char* tag);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+int vfs_ReadData(char* buf, int size, int count, char* stream);
+void CloseVfsStream(void*);
 #include "Develop/Units/Error/error_message.h"
 long __stdcall fcn_006129e7(void*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned long, int, int,
     unsigned long, unsigned long, unsigned long, void*, void*, struct unk_436ff0**);
-void __cdecl m_FreeTracked(void*);
+void m_FreeTracked(void*);
 
 
 /* Loads a texture file through the VFS into a managed Direct3D texture,
  * scaled down by the texture detail shift. */
 /* ADDRESS: GOLDTL 0x00436ff0 */
 /* ADDRESS: GOLDDE 0x004304f0 */
-void __cdecl d3_LoadTextureFromFile(char* name, int format, struct unk_436ff0** tex, unsigned char mips, unsigned int width, unsigned int height)
+void d3_LoadTextureFromFile(char* name, int format, struct unk_436ff0** tex, unsigned char mips, unsigned int width, unsigned int height)
 {
 	char* buf;
 	int size;

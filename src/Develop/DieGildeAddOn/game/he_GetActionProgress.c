@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* he_fn_Handlung(void);
 
 #define MINV(a, b) ((a) < (b) ? (a) : (b))
 #define MAXV(a, b) ((a) > (b) ? (a) : (b))
@@ -10,7 +10,7 @@ HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
  * progress fraction (clamped to [0, 1]) and, for some kinds, its owner. */
 /* ADDRESS: GOLDTL 0x004ecf00 */
 /* ADDRESS: GOLDDE 0x004d9350 */
-int __cdecl he_GetActionProgress(char* e, int* owner, float* frac, int want_idle)
+int he_GetActionProgress(char* e, int* owner, float* frac, int want_idle)
 {
 	HE_ACTION_RECORD* p;
 

@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-char* __cdecl ahm_GetWorkshopOwner(char*);
+char* ahm_GetWorkshopOwner(char*);
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 
 /* ADDRESS: GOLDTL 0x004ee160 */
 /* ADDRESS: GOLDDE 0x004da5a0 */
-int __cdecl ahm_CalcWorkshopOutputScore(char* a0)
+int ahm_CalcWorkshopOutputScore(char* a0)
 {
 	char* p;
 	char* e;

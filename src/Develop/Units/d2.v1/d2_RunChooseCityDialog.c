@@ -26,41 +26,41 @@ extern int g_14b5e50;
 extern int g_14b5e54;
 extern int d2_CurrentWindowId;
 
-void __cdecl d3_ClearSceneObjectCache(void);
-void __cdecl d2_ClearStatusTextSlots(void);
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d3_SetNodePosition(char*, int*);
-void __cdecl d3_SetObjectRotation(char*, int*);
-void __cdecl d3_BlendSceneLightingPreset(int, int, float, int);
-int __cdecl sprintf(char*, const char*, ...);
-char* __cdecl strcpy(char*, const char*);
+void d3_ClearSceneObjectCache(void);
+void d2_ClearStatusTextSlots(void);
+void d3_SelectSceneContext(int, int);
+void d3_SetNodePosition(char*, int*);
+void d3_SetObjectRotation(char*, int*);
+void d3_BlendSceneLightingPreset(int, int, float, int);
+int sprintf(char*, const char*, ...);
+char* strcpy(char*, const char*);
 typedef struct { char unknown00[9]; char name[0x100]; char path[0x107]; } CITY_MAP_FILE_SLOT;
-int __cdecl vfs_ListFilesByExtension(char*, char*, CITY_MAP_FILE_SLOT*);
-int __cdecl vfs_Tfopen(char*, char*, int);
-int __cdecl d2_InitScreenControls(int, char*);
-void __cdecl CloseVfsStream(int);
-char* __cdecl d3_SpawnCityMapMarker(char*);
-int __cdecl sprintf(char*, const char*, ...);
-int __cdecl txt_FindEntryIndex(char*);
-void __cdecl RegisterStatusText(char*, char*, int);
-char* __cdecl d3_CreateSceneModelObject(int, void*, void*, char*);
-void __cdecl d3_ApplyObjectAnimation(char*, char*, int);
-char __cdecl d3_SetObjectVisible(char*, char);
-int __cdecl cut_PlayEventScript(char*);
-void __cdecl cut_WaitForScript(int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterForm(int, int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d3_SetViewport(float, float, float, float, int, int, int, int, int);
-void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
-int __cdecl main_RunFrameLoop(void*, int);
-char* __cdecl d3_FindSceneObjectAtScreenPoint(float, float, int, int);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl d3_ClearSlotAnimation(char*, char*);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d3_DestroyObject(char*);
-void __cdecl d3_AnimateObjectTransform(char*, float*, float*, int, int);
+int vfs_ListFilesByExtension(char*, char*, CITY_MAP_FILE_SLOT*);
+int vfs_Tfopen(char*, char*, int);
+int d2_InitScreenControls(int, char*);
+void CloseVfsStream(int);
+char* d3_SpawnCityMapMarker(char*);
+int sprintf(char*, const char*, ...);
+int txt_FindEntryIndex(char*);
+void RegisterStatusText(char*, char*, int);
+char* d3_CreateSceneModelObject(int, void*, void*, char*);
+void d3_ApplyObjectAnimation(char*, char*, int);
+char d3_SetObjectVisible(char*, char);
+int cut_PlayEventScript(char*);
+void cut_WaitForScript(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterForm(int, int);
+int d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d3_SetViewport(float, float, float, float, int, int, int, int, int);
+void d2_CreateButtonRow(int, int, int*, int, ...);
+int main_RunFrameLoop(void*, int);
+char* d3_FindSceneObjectAtScreenPoint(float, float, int, int);
+void d2_SetFormVisibility(int, int);
+int d3_ClearSlotAnimation(char*, char*);
+void d2_DestroyForm(int);
+void d3_DestroyObject(char*);
+void d3_AnimateObjectTransform(char*, float*, float*, int, int);
 
 /* Local frame layout; the 0x8984-byte frame is mostly the city name table. */
 #if defined(REBREW_GOLD)
@@ -76,16 +76,16 @@ void __cdecl d3_AnimateObjectTransform(char*, float*, float*, int, int);
 #endif
 #endif
 #if defined(REBREW_GOLD)
-#define d2_ClearStatusTextSlots ((void (__cdecl*)(void))0x52e1c0)
-#define d3_BlendSceneLightingPreset ((void (__cdecl*)(int,int,float,int))0x449de0)
-#define d2_InitScreenControls ((int (__cdecl*)(int,char*))0x51cf10)
-#define d3_SpawnCityMapMarker ((char* (__cdecl*)(char*))0x59a3a0)
-#define d3_CreateSceneModelObject ((char* (__cdecl*)(int,void*,void*,char*))0x446e10)
-#define d3_ApplyObjectAnimation ((void (__cdecl*)(char*,char*,int))0x411960)
-#define cut_PlayEventScript ((int (__cdecl*)(char*))0x4e2bf0)
-#define d2_CenterForm ((void (__cdecl*)(int,int))0x475840)
-#define d3_SetViewport ((void (__cdecl*)(float,float,float,float,int,int,int,int,int))0x43b950)
-void __cdecl d2_FreeWindowSlot(int);
+#define d2_ClearStatusTextSlots ((void (*)(void))0x52e1c0)
+#define d3_BlendSceneLightingPreset ((void (*)(int,int,float,int))0x449de0)
+#define d2_InitScreenControls ((int (*)(int,char*))0x51cf10)
+#define d3_SpawnCityMapMarker ((char* (*)(char*))0x59a3a0)
+#define d3_CreateSceneModelObject ((char* (*)(int,void*,void*,char*))0x446e10)
+#define d3_ApplyObjectAnimation ((void (*)(char*,char*,int))0x411960)
+#define cut_PlayEventScript ((int (*)(char*))0x4e2bf0)
+#define d2_CenterForm ((void (*)(int,int))0x475840)
+#define d3_SetViewport ((void (*)(float,float,float,float,int,int,int,int,int))0x43b950)
+void d2_FreeWindowSlot(int);
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d3_ActiveCamera (*(char**)0xfc2dec)
 #define d2_ScreenHeight (*(short*)0xfb9070)
@@ -136,7 +136,7 @@ void __cdecl d2_FreeWindowSlot(int);
 #endif
 /* ADDRESS: GOLDTL 0x0053ed60 */
 /* ADDRESS: GOLDDE 0x00525880 */
-int __cdecl d2_RunChooseCityDialog(int unused, int network)
+int d2_RunChooseCityDialog(int unused, int network)
 {
 	struct {
 		char langName[0x40];
@@ -222,7 +222,7 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 #if defined(REBREW_GOLD)
 		obj[0x211] |= 4;
 		obj[0x212] = (obj[0x212] & 0xf7) | 4;
-		((void (__cdecl*)(char*))0x453270)(obj);
+		((void (*)(char*))0x453270)(obj);
 #else
 		obj[0x215] = obj[0x215] | 1;
 		obj[0x216] = (obj[0x216] & 0xfd) | 1;

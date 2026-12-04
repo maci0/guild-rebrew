@@ -12,7 +12,7 @@ typedef struct BoxVtx {
 	char padc[0x44];
 } BoxVtx;
 
-typedef BoxVtx* (__cdecl* BoxFn)(char* name, char* obj, float* m);
+typedef BoxVtx* (* BoxFn)(char* name, char* obj, float* m);
 
 typedef struct Query {
 	int count;
@@ -23,14 +23,14 @@ typedef struct Query {
 extern int g_10058e0;
 extern BoxRec* g_10058e4;
 
-int __cdecl _strnicmp(const char* a, const char* b, int n);
-void __cdecl d3_VisitSceneObjects(int, int, int, int (__cdecl*)(), Query*);
-void __cdecl d3_RegisterSceneObjectTl(char* o);
-void __cdecl d3_SetNodePosition(char* o, float* pos);
-void __cdecl d3_SetObjectRotation(char* o, float* rot);
-void __cdecl fcn_004442be0(char* o);
+int _strnicmp(const char* a, const char* b, int n);
+void d3_VisitSceneObjects(int, int, int, int (*)(), Query*);
+void d3_RegisterSceneObjectTl(char* o);
+void d3_SetNodePosition(char* o, float* pos);
+void d3_SetObjectRotation(char* o, float* rot);
+void fcn_004442be0(char* o);
 #if defined(REBREW_GOLD)
-void __cdecl d3_SetIdentityMatrix4x4(float* m);
+void d3_SetIdentityMatrix4x4(float* m);
 #define D3_OBJ_PARENT_OFF 0x1f8
 #define D3_OBJ_CHILD_OFF 0x1fc
 #define D3_OBJ_NEXT_OFF 0x1f0
@@ -42,7 +42,7 @@ void __cdecl d3_SetIdentityMatrix4x4(float* m);
 
 /* ADDRESS: GOLDTL 0x00513d40 */
 /* ADDRESS: GOLDDE 0x004fe8e0 */
-void __cdecl d3_PlaceBuildingProxyBoxes(char* name)
+void d3_PlaceBuildingProxyBoxes(char* name)
 {
 	char* c;
 	char* next;

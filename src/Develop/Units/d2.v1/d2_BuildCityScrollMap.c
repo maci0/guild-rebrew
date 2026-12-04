@@ -7,21 +7,21 @@ extern char* g_774a68;
 extern float g_6ab3e0;
 extern char* tp_ch_PathGrid;
 extern char* d2_CurrentWindow;
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
-unsigned char* __cdecl gm_FindNextFilteredEntity(void);
-void __cdecl d3_TransformPoint(char*, float*, float*);
-int __cdecl d3sm_3D2SuperMap(float*, float*, int*, int*, float*);
+unsigned char* gm_StartFilteredEntitySearch(int, ...);
+unsigned char* gm_FindNextFilteredEntity(void);
+void d3_TransformPoint(char*, float*, float*);
+int d3sm_3D2SuperMap(float*, float*, int*, int*, float*);
 #if defined(REBREW_GOLD)
-int __cdecl d2_AddElementToWindow(short, short, int, int);
+int d2_AddElementToWindow(short, short, int, int);
 #else
-int __cdecl d2_AddElementToWindow(int, int, int, int);
+int d2_AddElementToWindow(int, int, int, int);
 #endif
-void __cdecl d2_ProjectMapCoordToScreen(char*, int, int);
-void __cdecl d2_FormatPriceText(int, int);
-void __cdecl d2_PositionControl(int, int, int);
-char* __cdecl d3_FindSceneObject(int, int, int, char*);
-void __cdecl d3_SelectSceneContext(int, int);
-void __cdecl d2_UpdateWindowScroll(int);
+void d2_ProjectMapCoordToScreen(char*, int, int);
+void d2_FormatPriceText(int, int);
+void d2_PositionControl(int, int, int);
+char* d3_FindSceneObject(int, int, int, char*);
+void d3_SelectSceneContext(int, int);
+void d2_UpdateWindowScroll(int);
 
 typedef struct ScrollSlot {
 	int handle;	/* 0x00 */
@@ -41,10 +41,10 @@ typedef struct ScrollSlot {
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/d2.v1/gold_window.h"
-char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
-void __cdecl d2_MoveElement(short, short, int);
-void __cdecl d2_AppendFormattedText61166c(int, int);
-char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
+char d3_SampleHeightmap(float*, float*, int*, int*, float*);
+void d2_MoveElement(short, short, int);
+void d2_AppendFormattedText61166c(int, int);
+char* d3_FindSceneObjectGold(char*, int, char*, char*);
 #define CITY_GRID (*(char**) 0xfd7c50)
 #define CITY_BASE_X 0x7e422c
 #define CITY_BASE_Y 0x7e4230
@@ -133,7 +133,7 @@ char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
 /* ADDRESS: GOLDTL 0x005b0230 */
 /* ADDRESS: GOLDDE 0x00594c30 */
 /* ADDRESS: GOLD 0x005a6e00 */
-void __cdecl d2_BuildCityScrollMap(char* town)
+void d2_BuildCityScrollMap(char* town)
 {
 	ScrollSlot* slot;
 	ScrollSlot tmp;

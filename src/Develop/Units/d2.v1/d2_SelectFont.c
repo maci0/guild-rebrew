@@ -17,11 +17,11 @@ extern char* d2_CurrentFontBank;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_67d384;
 
-char* __cdecl d2_GetResourceData(int idx);
+char* d2_GetResourceData(int idx);
 
 /* ADDRESS: GOLDTL 0x00472880 */
 /* ADDRESS: GOLDDE 0x00465a40 */
-char* __cdecl d2_SelectFont(int idx)
+char* d2_SelectFont(int idx)
 {
 	if (((VfsEntry*)d2_FileObjTable)[idx].kind != 7) {
 		return 0;

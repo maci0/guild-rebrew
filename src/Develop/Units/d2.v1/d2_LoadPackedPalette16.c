@@ -1,9 +1,9 @@
 #include <string.h>
 
-extern int __cdecl d2_PackColorForPixelFormat(char a, char b, char c);
+extern int d2_PackColorForPixelFormat(char a, char b, char c);
 
 /* ADDRESS: GOLDTL 0x00479830 */
-int __cdecl d2_LoadPackedPalette16(unsigned char* src)
+int d2_LoadPackedPalette16(unsigned char* src)
 {
 	unsigned short* out;
 	unsigned short* end;

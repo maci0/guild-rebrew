@@ -1,7 +1,7 @@
 
 /* ADDRESS: GOLDTL 0x004f17f0 */
 /* ADDRESS: GOLDDE 0x004dd8e0 */
-int __cdecl gv_MatchEntityGraveyardSlot(char* a1, char* a2)
+int gv_MatchEntityGraveyardSlot(char* a1, char* a2)
 {
 	unsigned short v;
 

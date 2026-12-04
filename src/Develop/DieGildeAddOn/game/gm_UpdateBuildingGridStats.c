@@ -10,14 +10,14 @@ typedef struct {
 
 extern CellStat g_99ef84[8][8];
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_PosToStatsGrid(char* pos, int* x, int* y);
-int __cdecl gm_CalculateGebaeudeValue(void* e, int k);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+int gm_PosToStatsGrid(char* pos, int* x, int* y);
+int gm_CalculateGebaeudeValue(void* e, int k);
 
 /* ADDRESS: GOLDTL 0x004fa750 */
 /* ADDRESS: GOLDDE 0x004e6530 */
-void __cdecl gm_UpdateBuildingGridStats(void)
+void gm_UpdateBuildingGridStats(void)
 {
     float values[64];
     BUILDING_RECORD* e;

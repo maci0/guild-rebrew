@@ -8,24 +8,24 @@ extern int g_772f4c;
 extern int g_68bfc4;
 extern unsigned char* g_772f50;
 
-typedef void(__cdecl* CutsceneUiCallback)(char*, int, char*, int);
+typedef void(* CutsceneUiCallback)(char*, int, char*, int);
 
-int __cdecl d3_FindFreeSceneContext(void);
-void __cdecl d3_SelectSceneContext(int, int);
-int __cdecl sprintf(char*, char*, ...);
+int d3_FindFreeSceneContext(void);
+void d3_SelectSceneContext(int, int);
+int sprintf(char*, char*, ...);
 #include "Develop/Units/d3/client_scene_loader.h"
-void __cdecl d3_SetFloorDetailLevel(char*, int, int);
-void __cdecl d2_ClearSurface(int);
-int __cdecl gm_GetSeason(int*);
-void __cdecl d3_ApplySceneLightingPreset(void);
+void d3_SetFloorDetailLevel(char*, int, int);
+void d2_ClearSurface(int);
+int gm_GetSeason(int*);
+void d3_ApplySceneLightingPreset(void);
 #include "Develop/Units/d3/d3_d3d.h"
-void __cdecl d2_ReleaseOverlaySprite(int);
-void __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
+void d2_ReleaseOverlaySprite(int);
+void d2_StartScreenFade(int, int, int, int, char*, int, int);
 
 
 /* ADDRESS: GOLDTL 0x004e4730 */
 /* ADDRESS: GOLDDE 0x004d10d0 */
-void __cdecl cut_StartSceneCutscene(char* sceneName)
+void cut_StartSceneCutscene(char* sceneName)
 {
 	char buf[0x80];
 	char* ui;

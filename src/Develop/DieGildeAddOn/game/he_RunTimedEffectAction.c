@@ -9,15 +9,15 @@ extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-void __cdecl d3_SelectSceneContext(int, int);
-char* __cdecl he_SpawnTimedRauchEffect(char*);
-char* __cdecl he_SpawnTimedPunkteEffect(char*);
-int __cdecl gm_CompareGameTime(pos14_7f4c00*, char*);
+void d3_SelectSceneContext(int, int);
+char* he_SpawnTimedRauchEffect(char*);
+char* he_SpawnTimedPunkteEffect(char*);
+int gm_CompareGameTime(pos14_7f4c00*, char*);
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-void __cdecl he_FreeAction(char*);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x0053e340 */
-void __cdecl he_RunTimedEffectAction(char* action)
+void he_RunTimedEffectAction(char* action)
 {
 	char* target;
 	int saved_ctx;

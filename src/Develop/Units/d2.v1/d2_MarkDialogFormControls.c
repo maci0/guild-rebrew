@@ -40,7 +40,7 @@ extern unsigned short g_773e40[];
 extern D2_FORM_RECORD d2_Forms[];
 
 /* ADDRESS: GOLDDE 0x0051c5e0 */
-void __cdecl d2_MarkDialogFormControls(int mark)
+void d2_MarkDialogFormControls(int mark)
 {
 	int i;
 	int k;

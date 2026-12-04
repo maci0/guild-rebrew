@@ -1,7 +1,7 @@
 
 
 
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 #pragma pack(push, 1)
 
@@ -16,7 +16,7 @@ typedef struct
 #pragma pack(pop)
 
 /* ADDRESS: GOLDDE 0x004b3cb0 */
-void __cdecl cm_RequestSetLaw(Small3* body)
+void cm_RequestSetLaw(Small3* body)
 {
 	char buf[0x9c];
 

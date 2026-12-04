@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x00479b80 */
-int __cdecl fcn_00479b80(int x, int y, unsigned short v, int s)
+int fcn_00479b80(int x, int y, unsigned short v, int s)
 {
 	if (x < 0
 	    || x >= *(int *)(s + 4)

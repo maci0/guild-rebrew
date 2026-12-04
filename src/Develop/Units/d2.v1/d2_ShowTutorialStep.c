@@ -13,7 +13,7 @@ struct step {
 struct lesson {
 	char pad0[0x50];
 	unsigned int count;
-	void (__cdecl* done)(void);
+	void (* done)(void);
 	struct step* steps;
 };
 
@@ -31,18 +31,18 @@ struct tutor {
 
 extern int* d2_TutorialState;
 
-void __cdecl d2_DestroyForm(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterForm(int, int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl sb_CheckVoicePlaying(int);
-void __cdecl sb_StopVoice(int, int);
-int __cdecl d3snd_PlaySoundEffect(int, int, int, int);
+void d2_DestroyForm(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_LoadForm(int, int, char*);
+void d2_CenterForm(int, int);
+int d2_GetWindowListItem(int, int, int);
+int sb_CheckVoicePlaying(int);
+void sb_StopVoice(int, int);
+int d3snd_PlaySoundEffect(int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00566470 */
-int __cdecl d2_ShowTutorialStep(void)
+int d2_ShowTutorialStep(void)
 {
 	int k;
 

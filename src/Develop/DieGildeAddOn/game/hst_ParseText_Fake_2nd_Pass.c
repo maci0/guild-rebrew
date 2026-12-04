@@ -10,9 +10,9 @@ typedef struct Slot {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_680ae0[]; /* hst_ParseText_Fake_2nd_Pass() failed: Syntax Error in Label %i < %s > */
 
-int __cdecl sprintf(char*, const char*, ...);
-Slot* __cdecl hst_ParseCommandline_1st_Pass(int id);
-int __cdecl hst_ParseContext(char* label, char* out, Slot* slot);
+int sprintf(char*, const char*, ...);
+Slot* hst_ParseCommandline_1st_Pass(int id);
+int hst_ParseContext(char* label, char* out, Slot* slot);
 
 #pragma optimize("y", off)
 
@@ -21,7 +21,7 @@ int __cdecl hst_ParseContext(char* label, char* out, Slot* slot);
  * expanding its context through hst_ParseContext, everything else is copied. */
 /* ADDRESS: GOLDTL 0x004b2a10 */
 /* ADDRESS: GOLDDE 0x004a0d30 */
-int __cdecl hst_ParseText_Fake_2nd_Pass(char* out, int id)
+int hst_ParseText_Fake_2nd_Pass(char* out, int id)
 {
 	char buf[0x17d0];
 	char msg[0x400];

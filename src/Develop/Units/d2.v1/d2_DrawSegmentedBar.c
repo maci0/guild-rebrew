@@ -3,13 +3,13 @@
 
 
 #ifdef REBREW_GOLD
-int __cdecl d2_AddElementToWindow(short x, short y, int id, int win);
+int d2_AddElementToWindow(short x, short y, int id, int win);
 #else
-void __cdecl d2_AddElementToWindow(int, int, int, int);
+void d2_AddElementToWindow(int, int, int, int);
 #endif
 
 /* ADDRESS: GOLDDE 0x0051ca50 */
-void __cdecl d2_DrawSegmentedBar(int x0, int y, int len, int t)
+void d2_DrawSegmentedBar(int x0, int y, int len, int t)
 {
 	int w;
 	int n;

@@ -1,12 +1,12 @@
-int __cdecl main_RunFrameLoop(void*, const char*);
-int __cdecl RegisterStatusText(const char*, int, int);
+int main_RunFrameLoop(void*, const char*);
+int RegisterStatusText(const char*, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_14abc58;
 extern int sv_ClickedObjekt;
 
 /* ADDRESS: GOLDTL 0x005a0250 */
 /* ADDRESS: GOLDDE 0x005850d0 */
-void __cdecl d2_RunGeliebteHud(int building)
+void d2_RunGeliebteHud(int building)
 {
 	int status;
 	int value;

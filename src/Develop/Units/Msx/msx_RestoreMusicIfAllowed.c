@@ -3,7 +3,7 @@
 extern int g_006f0d8c; /* 0x006f0d8c */
 
 /* ADDRESS: GOLDDE 0x004d1830 */
-void __cdecl msx_RestoreMusicIfAllowed(void)
+void msx_RestoreMusicIfAllowed(void)
 {
     if (g_006f0d8c == 0) {
         msx_RestoreMusicVolume();

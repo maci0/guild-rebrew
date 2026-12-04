@@ -4,28 +4,28 @@
 #include "Develop/Units/d3/d3_object_view_gold.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
 #include "Develop/Units/d3/object_kinds.h"
-typedef void (__cdecl* dispose_fn_4398d0)(char* obj);
+typedef void (* dispose_fn_4398d0)(char* obj);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern char d3_Universes[];
 
-void __cdecl d3_SelectSceneContext(int a, int b);
-void __cdecl d3_FreeObjectAnimation(char* obj);
-void __cdecl d3_ClearMatchingAuxSlot(void);
-void __cdecl d3_VisitSceneObjects(char* u, int b, int c, void (__cdecl* cb)(void), char* obj);
+void d3_SelectSceneContext(int a, int b);
+void d3_FreeObjectAnimation(char* obj);
+void d3_ClearMatchingAuxSlot(void);
+void d3_VisitSceneObjects(char* u, int b, int c, void (* cb)(void), char* obj);
 
-void __cdecl d3snd_StopSourceVoiceSafe(int a);
+void d3snd_StopSourceVoiceSafe(int a);
 
 
 #if defined(REBREW_GOLD)
-void __cdecl d3_DestroyEffect(char* object);
-char __cdecl d3_FreeObjectLightNodes(char* obj, int id);
-char __cdecl d3_VisitSceneObjectsUntilStopped(char* scene, char* node, unsigned int flags,
-    char (__cdecl* cb)(char*, void*), void* ctx);
+void d3_DestroyEffect(char* object);
+char d3_FreeObjectLightNodes(char* obj, int id);
+char d3_VisitSceneObjectsUntilStopped(char* scene, char* node, unsigned int flags,
+    char (* cb)(char*, void*), void* ctx);
 
 /* ADDRESS: GOLD 0x0043c7a0 */
-void __cdecl d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
+void d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 {
 	char* u;
 	char* p;
@@ -92,10 +92,10 @@ void __cdecl d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 		d3_FreeObjectLightNodes((char *) obj, 0);
 	}
 	d3_VisitSceneObjectsUntilStopped(u, 0, 0x87,
-	    (char (__cdecl*)(char*, void*)) d3_FreeObjectLightNodes, obj);
+	    (char (*)(char*, void*)) d3_FreeObjectLightNodes, obj);
 	if (obj->f_218.s32 == 8) {
 		d3_VisitSceneObjectsUntilStopped(u, 0, 0xc0,
-		    (char (__cdecl*)(char*, void*)) 0x45cd50, obj);
+		    (char (*)(char*, void*)) 0x45cd50, obj);
 	}
 	if (obj->f_211.u8 & 4) {
 		d3_CleanupObjectAuxSlots((D3_OBJECT*) obj);
@@ -121,7 +121,7 @@ void __cdecl d3_DisposeObject(D3_OBJECT_VIEW_GOLD* obj)
 /* Disposes a scene object and its children, switching to its universe first. */
 /* ADDRESS: GOLDTL 0x004398d0 */
 /* ADDRESS: GOLDDE 0x004327e0 */
-void __cdecl d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
+void d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 {
 	char* u;
 	char* p;

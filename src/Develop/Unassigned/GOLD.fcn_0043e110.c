@@ -1,9 +1,9 @@
-void __cdecl d3_InvalidateSubTreeFlags(int, int);
-void __cdecl d3_FreeObjectLightNodes(int, int);
+void d3_InvalidateSubTreeFlags(int, int);
+void d3_FreeObjectLightNodes(int, int);
 
 extern int gm_GameTicks;
 /* ADDRESS: GOLD 0x0043e110 */
-unsigned char __cdecl d3_ToggleObjectLightNodes(int obj, unsigned char flag)
+unsigned char d3_ToggleObjectLightNodes(int obj, unsigned char flag)
 {
 	if (flag != 0) {
 		if (*(int *)(obj + 0x218) == 5 && *(unsigned char *)obj == 0x72) {

@@ -17,12 +17,12 @@ extern char* d2_InteriorBuilding;
 extern char gm_EntityBlockedField[];
 extern char g_1043690[];
 
-char* __cdecl gm_QueryEntities(int a0, int a1, int a2, int a3);
-int __cdecl gm_CheckEntityType(void* p);
-int __cdecl gm_IsWarehouse(void* p);
-int __cdecl init_EnsureObjektSceneContext(void* p);
-void __cdecl init_LoadObjektScene(int id);
-void __cdecl main_ExitToFrameHandler(void* p);
+char* gm_QueryEntities(int a0, int a1, int a2, int a3);
+int gm_CheckEntityType(void* p);
+int gm_IsWarehouse(void* p);
+int init_EnsureObjektSceneContext(void* p);
+void init_LoadObjektScene(int id);
+void main_ExitToFrameHandler(void* p);
 
 #if defined(REBREW_GOLDDE)
 #define ENTER_BUILDING_HUD ((void*)0x57f660)
@@ -32,7 +32,7 @@ void __cdecl main_ExitToFrameHandler(void* p);
 
 /* ADDRESS: GOLDTL 0x00526920 */
 /* ADDRESS: GOLDDE 0x0050fbe0 */
-void __cdecl d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
+void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText)
 {
 	char* hit;
 	char* old;

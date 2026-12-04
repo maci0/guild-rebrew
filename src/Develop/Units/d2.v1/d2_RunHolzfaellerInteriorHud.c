@@ -7,15 +7,15 @@ extern int g_14ad0e8;
 extern int sv_ClickedObjekt;
 extern int g_6a25f0;
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
-void __cdecl d2_OpenTransportPanel(char*);
-void __cdecl d2_ShowLagerOptions(char*, int);
-void __cdecl d2_RunMetalProduktionDialog(char*);
-void __cdecl d2_RunWorkerTrainingDialog(char*);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
+void d2_OpenTransportPanel(char*);
+void d2_ShowLagerOptions(char*, int);
+void d2_RunMetalProduktionDialog(char*);
+void d2_RunWorkerTrainingDialog(char*);
 
 /* ADDRESS: GOLDDE 0x00581c40 */
-void __cdecl d2_RunHolzfaellerInteriorHud(char* e)
+void d2_RunHolzfaellerInteriorHud(char* e)
 {
 	int zs;
 	int sp;

@@ -19,18 +19,18 @@ extern struct modelent g_6a6ee8[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 
-void __cdecl d3_SelectSceneContext(int, int);
-char* __cdecl d3_LoadObjectFile(char* name, int a, int b);
-void __cdecl d3_SetNodePosition(char*, struct vec3*);
-void __cdecl d3_SetObjectRotation(char*, float*);
-void __cdecl d3_SetSubtreeVisible(char*, int);
+void d3_SelectSceneContext(int, int);
+char* d3_LoadObjectFile(char* name, int a, int b);
+void d3_SetNodePosition(char*, struct vec3*);
+void d3_SetObjectRotation(char*, float*);
+void d3_SetSubtreeVisible(char*, int);
 #if defined(REBREW_GOLD)
-void __cdecl d3_UpdateObjectHierarchyLighting(char*);
+void d3_UpdateObjectHierarchyLighting(char*);
 #endif
-void __cdecl d3_UpdateBuildStageMeshes(char*);
+void d3_UpdateBuildStageMeshes(char*);
 
 /* ADDRESS: GOLDDE 0x0055a260 */
-char* __cdecl he_CreateGebaeudeSceneModel(float* rot, struct vec3* pos, unsigned char* kind, char* model, char* u)
+char* he_CreateGebaeudeSceneModel(float* rot, struct vec3* pos, unsigned char* kind, char* model, char* u)
 {
 	int saved;
 	char name[0x100];

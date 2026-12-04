@@ -1,10 +1,10 @@
 #include <stdio.h>
 extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[53];
 
-void __cdecl d2_BlitShape(int a, int b, int c, void* shape);
+void d2_BlitShape(int a, int b, int c, void* shape);
 
 /* ADDRESS: GOLD 0x0047c6e0 */
-int __cdecl d2_DrawShapeFrame(int a, int b, int c, char* shape, unsigned char frame)
+int d2_DrawShapeFrame(int a, int b, int c, char* shape, unsigned char frame)
 {
 	char buf[0x80];
 

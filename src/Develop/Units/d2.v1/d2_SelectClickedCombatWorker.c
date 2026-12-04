@@ -6,8 +6,8 @@ extern unsigned short* cut_CombatDefenderEntity;
 extern int g_772ed4;
 extern int g_772ed8;
 
-int __cdecl gm_GetEntityControlMask(int, char*);
-int* __cdecl d3snd_QueueSound(int, int, char*, int, int);
+int gm_GetEntityControlMask(int, char*);
+int* d3snd_QueueSound(int, int, char*, int, int);
 
 #ifdef REBREW_GOLD
 #define OBJ_TITLE_OFF 0x200
@@ -19,7 +19,7 @@ int* __cdecl d3snd_QueueSound(int, int, char*, int, int);
 /* ADDRESS: GOLD 0x004cfeb0 */
 /* ADDRESS: GOLDTL 0x004d0f00 */
 /* ADDRESS: GOLDDE 0x004be1f0 */
-void __cdecl d2_SelectClickedCombatWorker(void)
+void d2_SelectClickedCombatWorker(void)
 {
 	unsigned short* me;
 	char* e;

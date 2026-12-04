@@ -17,8 +17,8 @@ typedef struct {
 	char p52[2];
 } Rec;
 
-extern int __cdecl _ftol(void);
-extern int __cdecl rand(void);
+extern int _ftol(void);
+extern int rand(void);
 extern float g_662948;
 extern float g_662a40;
 
@@ -29,7 +29,7 @@ extern float g_662a40;
  * free records up to half its capacity are seeded and the dirty flag cleared. */
 /* ADDRESS: GOLDTL 0x00417870 */
 /* ADDRESS: GOLDDE 0x00415670 */
-char __cdecl d3_UpdateBloodSprayParticles(char* a0, int timeNow)
+char d3_UpdateBloodSprayParticles(char* a0, int timeNow)
 {
 	Rec* rec;
 	char* base;

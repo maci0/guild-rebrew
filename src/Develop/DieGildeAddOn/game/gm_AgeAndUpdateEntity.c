@@ -19,23 +19,23 @@ extern char* cm_PacketDeltaBase;
 extern char str_empty[];
 extern char g_6964f0[];
 
-int __cdecl gm_CanDeleteEntity(char*);
-int __cdecl gm_DecayServantHealth(char*);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-void __cdecl cm_AppendCommandSyncField(int, int, char*, void*);
-void __cdecl cm_SendCopyEntityData(char*);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-int __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-int __cdecl gm_RandomMod(unsigned short);
-int __cdecl gm_GetBuildingTechEffect(int, int, int);
-void __cdecl gm_UpdateEntityPregnancy(char*);
+int gm_CanDeleteEntity(char*);
+int gm_DecayServantHealth(char*);
+void cm_BeginPacketFieldDelta(char*, int);
+void cm_AppendCommandSyncField(int, int, char*, void*);
+void cm_SendCopyEntityData(char*);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
+void cm_RequestChangeBits(int, int, int, int, int);
+int io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+int gm_RandomMod(unsigned short);
+int gm_GetBuildingTechEffect(int, int, int);
+void gm_UpdateEntityPregnancy(char*);
 
 /* ADDRESS: GOLDTL 0x004fe5f0 */
 /* ADDRESS: GOLDDE 0x004ea070 */
-double __cdecl gm_AgeAndUpdateEntity(char* entity)
+double gm_AgeAndUpdateEntity(char* entity)
 {
 	char msg[0xf8];
 	char nb[0x200];

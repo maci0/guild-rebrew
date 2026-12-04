@@ -11,11 +11,11 @@ extern unsigned int g_10405fc;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int* d3_InteriorSupermap;
 
-void __cdecl gv_Free3Fields(int* slot);
+void gv_Free3Fields(int* slot);
 
 /* ADDRESS: GOLDTL 0x00456cf0 */
 /* ADDRESS: GOLDDE 0x0044c4b0 */
-void __cdecl d3s_ReleaseCache(void)
+void d3s_ReleaseCache(void)
 {
 	int a;
 	void* o;

@@ -7,14 +7,14 @@
 extern pos14_7f4c00 gm_GameTime;
 extern char g_6a59fc[];
 
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
-int __cdecl cm_SendSetHE(int, char*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void io_FormatTextBuffer(char*, int, ...);
+int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
+int cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDE 0x00536770 */
-void __cdecl he_StartAction0x4b(char* u)
+void he_StartAction0x4b(char* u)
 {
 	char text[0x400];
 	ENTITY_SLOT* a;

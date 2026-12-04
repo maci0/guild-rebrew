@@ -1,20 +1,20 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int __cdecl d2_AddWindowValueGauge();
-int __cdecl d2_AddElementToWindow();
+int d2_AddWindowValueGauge();
+int d2_AddElementToWindow();
 #include "d2_gui.h"
 extern char str_1N7[5];
 extern char str_s_1N7[8];
 extern char str_1N5[5];
-int __cdecl d2_SetElementEnabled();
-float __cdecl gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
-int __cdecl io_FormatTextBuffer();
-int __cdecl d2_ShowCenteredText();
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
+int d2_SetElementEnabled();
+float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
+int io_FormatTextBuffer();
+int d2_ShowCenteredText();
+int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 extern char * d2_Controls; extern char * d2_FileObjTable; extern int d2_CurrentWindowId; extern unsigned short gm_LocalPlayerSlot;
 /* ADDRESS: GOLDTL 0x005c9f10 */
 /* ADDRESS: GOLDDE 0x005ab9a0 */
-int __cdecl d2_DrawOfficeCandidateGrid(int a0, int a1, int a2, int a3, int a4, unsigned short* a5)
+int d2_DrawOfficeCandidateGrid(int a0, int a1, int a2, int a3, int a4, unsigned short* a5)
 {
 	char v1;
 	int v2;

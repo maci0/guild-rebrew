@@ -5,11 +5,11 @@ extern char g_774944;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-void __cdecl d3_SelectSceneContext(int, int);
+void d3_SelectSceneContext(int, int);
 #include "Develop/Units/d3/client_scene_loader.h"
 
 #if defined(REBREW_GOLD)
-void __cdecl d3_FreeSlotBufferTables(void);
+void d3_FreeSlotBufferTables(void);
 #define SHUTDOWN_ACTIVE_FLAG (*(char*)0x6f258c)
 #define SHUTDOWN_FREE_BUFFERS d3_FreeSlotBufferTables
 #else
@@ -18,7 +18,7 @@ void __cdecl d3_FreeSlotBufferTables(void);
 #endif
 /* ADDRESS: GOLDDE 0x0051fa30 */
 /* ADDRESS: GOLD 0x005316c0 */
-void __cdecl main_ShutdownSubsystems(void)
+void main_ShutdownSubsystems(void)
 {
 	SHUTDOWN_ACTIVE_FLAG = 0;
 	d2_SuppressOverlay = 1;

@@ -1,19 +1,19 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-typedef int (__cdecl* SCENE_EVENT_HANDLER)(char*, int, char*);
+typedef int (* SCENE_EVENT_HANDLER)(char*, int, char*);
 
 extern int g_67a590;
 #ifdef REBREW_GOLD
-int __cdecl vfs_ReadDword(void* stream, void* dst);
+int vfs_ReadDword(void* stream, void* dst);
 #else
-int __cdecl fcn_004011f0(void* stream, void* dst);
+int fcn_004011f0(void* stream, void* dst);
 #endif
-char* __cdecl vfs_ReadCString(void* stream, char* text);
-int __cdecl d3_FindSceneEventId(char*);
+char* vfs_ReadCString(void* stream, char* text);
+int d3_FindSceneEventId(char*);
 
 /* ADDRESS: GOLDTL 0x0043b850 */
 /* ADDRESS: GOLDDE 0x00434600 */
-void __cdecl d3e_ReadSceneEvents(void* r)
+void d3e_ReadSceneEvents(void* r)
 {
 	int n;
 	char val[0x100];

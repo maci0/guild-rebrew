@@ -3,19 +3,19 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d2.v1/d2_book_record.h"
-int __cdecl d3_FindSceneObjectByName(int, int);
-char __cdecl d3_SetObjectVisible(char*, char);
-char* __cdecl d3_SpawnModelObject(char*, float*, float*, char*);
-void __cdecl d3_UpdateObjectLighting(char*);
-int __cdecl d2_CreateRenderableForm(int, int, int);
-void __cdecl d2_CaptureFormPageTextures(int, void*, void*);
-void __cdecl d2_RenderFormToTextures(int);
-void __cdecl d2_SetFormVisible(int, int);
-void __cdecl d3_SetZEnable(int);
-SOUND_VOICE* __cdecl sb_PlayVoice(char*, const char*, int, int, int, int, int);
+int d3_FindSceneObjectByName(int, int);
+char d3_SetObjectVisible(char*, char);
+char* d3_SpawnModelObject(char*, float*, float*, char*);
+void d3_UpdateObjectLighting(char*);
+int d2_CreateRenderableForm(int, int, int);
+void d2_CaptureFormPageTextures(int, void*, void*);
+void d2_RenderFormToTextures(int);
+void d2_SetFormVisible(int, int);
+void d3_SetZEnable(int);
+SOUND_VOICE* sb_PlayVoice(char*, const char*, int, int, int, int, int);
 
 /* ADDRESS: GOLD 0x0052f390 */
-char* __cdecl d2_OpenBook(int model, char* parent, signed char count, ...)
+char* d2_OpenBook(int model, char* parent, signed char count, ...)
 {
     D2_BOOK_RECORD* book;
     char* object;
@@ -81,14 +81,14 @@ char* __cdecl d2_OpenBook(int model, char* parent, signed char count, ...)
 }
 
 #include "Develop/Units/d3/d3_object.h"
-int __cdecl d3_RemoveObjectAnim(char*);
-void __cdecl d2_RestoreFormPageTextures(int);
-void __cdecl d2_FreeWindowSlot(int);
-void __cdecl d2_DestroyGuiElement(int);
+int d3_RemoveObjectAnim(char*);
+void d2_RestoreFormPageTextures(int);
+void d2_FreeWindowSlot(int);
+void d2_DestroyGuiElement(int);
 
 /* Inferred: close a book and release its temporary object and page resources. */
 /* ADDRESS: GOLD 0x0052f560 */
-void __cdecl d2_CloseBook(char* book)
+void d2_CloseBook(char* book)
 {
     int i;
     if (book != 0) {

@@ -5,18 +5,18 @@ extern unsigned char g_77670a;
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
-int __cdecl d2_CreateRadioGroup(int, ...);
-void __cdecl d2_UpdateRadioGroup(int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+int d2_GetWindowListItem(int, int, int);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(int (*)(void), int);
+int d2_CreateRadioGroup(int, ...);
+void d2_UpdateRadioGroup(int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_CenterTopLevelWindows(int);
-void __cdecl d2_FreeWindowSlot(int);
+void d2_CenterTopLevelWindows(int);
+void d2_FreeWindowSlot(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
 #define g_6a4120 ((char*)0x6251d4)
@@ -27,7 +27,7 @@ void __cdecl d2_FreeWindowSlot(int);
 #endif
 
 /* ADDRESS: GOLDDE 0x005254c0 */
-int __cdecl d2_RunChooseIntroMenu(void)
+int d2_RunChooseIntroMenu(void)
 {
 	int option1;
 	int option2;

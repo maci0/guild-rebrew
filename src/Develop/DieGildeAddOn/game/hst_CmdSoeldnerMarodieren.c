@@ -9,10 +9,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-void __cdecl cm_SendCopyEntityData(void*);
+void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDDE 0x0049fb40 */
-int __cdecl hst_CmdSoeldnerMarodieren(void)
+int hst_CmdSoeldnerMarodieren(void)
 {
 	GAME_TIMESTAMP st;
 	char m[0xf8];

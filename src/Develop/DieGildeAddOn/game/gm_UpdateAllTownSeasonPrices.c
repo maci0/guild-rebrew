@@ -11,7 +11,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 
 /* ADDRESS: GOLDDE 0x004ecd00 */
-void __cdecl gm_UpdateAllTownSeasonPrices(void)
+void gm_UpdateAllTownSeasonPrices(void)
 {
 	int i;
 

@@ -12,11 +12,11 @@ typedef struct {
 	int f8;
 } res_small;
 
-res_small *__cdecl gfx_CreateSurface(req40 *, int);
-void __cdecl d2_BlitSurfaceToSurface(int, int, int, int, req40 *, int, int, res_small *);
+res_small *gfx_CreateSurface(req40 *, int);
+void d2_BlitSurfaceToSurface(int, int, int, int, req40 *, int, int, res_small *);
 
 /* ADDRESS: GOLD 0x00479770 */
-res_small *__cdecl fcn_00479770(req40 *req)
+res_small *fcn_00479770(req40 *req)
 {
 	req40 copy;
 	res_small *r;

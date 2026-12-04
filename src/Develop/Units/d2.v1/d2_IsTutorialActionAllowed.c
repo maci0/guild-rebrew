@@ -3,7 +3,7 @@
 extern int* d2_TutorialState;
 
 /* ADDRESS: GOLDDE 0x00564a40 */
-int __cdecl d2_IsTutorialActionAllowed(int mask)
+int d2_IsTutorialActionAllowed(int mask)
 {
 	char* p;
 

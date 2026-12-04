@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_699364[];
-int __cdecl rand(void);
-int __cdecl srv_SeedRandom(int);
-int __cdecl ahm_ExAllocAlchemist(int *);
+int rand(void);
+int srv_SeedRandom(int);
+int ahm_ExAllocAlchemist(int *);
 
 /* ADDRESS: GOLDTL 0x004cdb10 */
 /* ADDRESS: GOLDDE 0x004bb2f0 */
-int __cdecl cm_ClientExAllocAlchemist(int *p, unsigned char *out)
+int cm_ClientExAllocAlchemist(int *p, unsigned char *out)
 {
     int v;
 

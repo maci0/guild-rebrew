@@ -18,10 +18,10 @@ typedef struct
 #pragma pack(pop)
 // SIZE 0x20
 
-int __cdecl gv_EnqueueSlotCommand(void*);
+int gv_EnqueueSlotCommand(void*);
 
 /* ADDRESS: GOLDDE 0x004dedf0 */
-int __cdecl gv_RequestUpdateProductionProgress(int building, int slot_type, int slot_index, int delta)
+int gv_RequestUpdateProductionProgress(int building, int slot_type, int slot_index, int delta)
 {
 	GV_PROGRESS_MSG msg;
 

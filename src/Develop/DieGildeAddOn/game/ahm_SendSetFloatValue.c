@@ -3,10 +3,10 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"
-int __cdecl cm_RequestAhmCommand(int*);
+int cm_RequestAhmCommand(int*);
 
 /* ADDRESS: GOLDDE 0x004daf20 */
-int __cdecl ahm_SendSetFloatValue(ENTITY_SLOT* object, int value)
+int ahm_SendSetFloatValue(ENTITY_SLOT* object, int value)
 {
 	int buf[6];
 

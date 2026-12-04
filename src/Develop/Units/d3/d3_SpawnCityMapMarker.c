@@ -13,14 +13,14 @@ struct vec4 {
 
 extern float d3_ZeroVec4[4];
 
-int __cdecl sprintf(char*, const char*, ...);
-char* __cdecl d3_FindSceneObject(int, int, int, char*);
-void __cdecl d3_TransformPoint(char*, char*, struct vec4*);
-char* __cdecl d3_CreateSceneModelObject(int, struct vec4*, struct vec4*, char*);
-void __cdecl d3_ApplyObjectAnimation(char*, char*, int);
+int sprintf(char*, const char*, ...);
+char* d3_FindSceneObject(int, int, int, char*);
+void d3_TransformPoint(char*, char*, struct vec4*);
+char* d3_CreateSceneModelObject(int, struct vec4*, struct vec4*, char*);
+void d3_ApplyObjectAnimation(char*, char*, int);
 
 /* ADDRESS: GOLDDE 0x005252c0 */
-char* __cdecl d3_SpawnCityMapMarker(char* name)
+char* d3_SpawnCityMapMarker(char* name)
 {
 	struct vec4 v;
 	char upper[0x100];

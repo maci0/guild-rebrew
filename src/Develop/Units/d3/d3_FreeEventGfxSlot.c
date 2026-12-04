@@ -5,12 +5,12 @@
 
 
 
-void __cdecl d3_SelectSceneContext(int, int);
-int __cdecl d3_FindSceneObject(int, int, char*, int);
+void d3_SelectSceneContext(int, int);
+int d3_FindSceneObject(int, int, char*, int);
 
 
 /* ADDRESS: GOLDDE 0x0052ce60 */
-void __cdecl d3_FreeEventGfxSlot(int* s)
+void d3_FreeEventGfxSlot(int* s)
 {
 	char* h;
 	int save;

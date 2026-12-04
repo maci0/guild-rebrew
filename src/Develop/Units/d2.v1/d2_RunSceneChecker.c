@@ -32,17 +32,17 @@ extern char g_6aba70[];
 extern char g_6aba5c[];
 extern char g_6aba48[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_SetFormVisibility(int k, int flag);
-void __cdecl d2_Plot(int, int, unsigned char, unsigned char, unsigned char);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_SetFormVisibility(int k, int flag);
+void d2_Plot(int, int, unsigned char, unsigned char, unsigned char);
+void d2_DestroyForm(int);
 
-void __cdecl d2_RunSceneChecker(void)
+void d2_RunSceneChecker(void)
 {
 	int frame;
 	int h5;

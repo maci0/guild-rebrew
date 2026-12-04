@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl ahm_CountActiveSlots(char*);
+int ahm_CountActiveSlots(char*);
 
 /* ADDRESS: GOLDDE 0x004d8df0 */
-int __cdecl ahm_HasRecipeSlotCapacity(char* entity)
+int ahm_HasRecipeSlotCapacity(char* entity)
 {
 	int count;
 

@@ -20,33 +20,33 @@ extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern char g_6ac4c8[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl gs_CollectEvidenceIndicesForTarget(int, int*, unsigned short);
-void __cdecl d2_SortCrimeRecordsByKind(int n, Rec2d_9a3800* arr);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_ShowWrappedText(int, int, int, int, int);
-int __cdecl gm_GetLawEntry(int, D2_TRIAL_LAW_STAT*);
-int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
-int __cdecl gm_CheckPrivilege(int, unsigned short*, int*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetElementEnabled(int, int);
-int __cdecl gs_StartCourtTrial(unsigned short*, unsigned short*, int, int);
+int gs_CollectEvidenceIndicesForTarget(int, int*, unsigned short);
+void d2_SortCrimeRecordsByKind(int n, Rec2d_9a3800* arr);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_SetOverlayAnimation(int, int);
+int io_AppendText(char*, ...);
+void d2_ShowWrappedText(int, int, int, int, int);
+int gm_GetLawEntry(int, D2_TRIAL_LAW_STAT*);
+int d2_AddElementToWindow(int x, int y, int id, int win);
+int gm_CheckPrivilege(int, unsigned short*, int*);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetElementEnabled(int, int);
+int gs_StartCourtTrial(unsigned short*, unsigned short*, int, int);
 
 #if defined(REBREW_GOLD)
 #define g_6ac4c8 ((char*) 0x62cd7c)
 #define g_14aa314 ((CRIME_DESCRIPTION_VIEW*) 0x143f1b4)
-#define d2_ShowWrappedText ((void (__cdecl *)(int, int, int, int, int)) 0x5bd340)
-#define d2_SetElementEnabled ((void (__cdecl *)(int, int)) 0x475e30)
+#define d2_ShowWrappedText ((void (*)(int, int, int, int, int)) 0x5bd340)
+#define d2_SetElementEnabled ((void (*)(int, int)) 0x475e30)
 #endif
 
 /* ADDRESS: GOLDTL 0x005d9f70 */
 /* ADDRESS: GOLDDE 0x005bb7d0 */
-int __cdecl d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
+int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
 {
 	unsigned short* entity = (unsigned short*) actor;
 	unsigned short* other = (unsigned short*) target;

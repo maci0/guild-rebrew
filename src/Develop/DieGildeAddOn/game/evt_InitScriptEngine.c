@@ -4,10 +4,10 @@
 extern void * evt_ScriptErrorLog;
 extern void * g_14cb8e0;
 extern int g_14cb8e4;
-void* __cdecl m_alloc(int size, const char* tag);
+void* m_alloc(int size, const char* tag);
 
 /* ADDRESS: GOLD 0x0042b050 */
-int __cdecl evt_InitScriptEngine(void)
+int evt_InitScriptEngine(void)
 {
 	int offset;
 	*(void**) 0x6332bc = m_alloc(0x4c00, "evt:command_entry");

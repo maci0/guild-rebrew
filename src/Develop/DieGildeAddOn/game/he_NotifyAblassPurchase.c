@@ -5,11 +5,11 @@ extern pos14_7f4c00 gm_GameTime;
 extern char str_empty[];
 
 
-void __cdecl io_FormatTextBuffer(void*, int, int, int, int, int, int);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
+void io_FormatTextBuffer(void*, int, int, int, int, int, int);
+void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDE 0x00596b50 */
-void __cdecl he_NotifyAblassPurchase(void* entity, ENTITY_SLOT* recipient, int church, int payout, int cost)
+void he_NotifyAblassPurchase(void* entity, ENTITY_SLOT* recipient, int church, int payout, int cost)
 {
 	char t;
 	int tag;

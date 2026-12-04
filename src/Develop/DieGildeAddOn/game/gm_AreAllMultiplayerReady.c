@@ -8,7 +8,7 @@ extern int g_9baa24[8];
 
 
 /* ADDRESS: GOLDDE 0x004bb870 */
-int __cdecl gm_AreAllMultiplayerReady(void)
+int gm_AreAllMultiplayerReady(void)
 {
 	unsigned int need;
 	unsigned int cnt;

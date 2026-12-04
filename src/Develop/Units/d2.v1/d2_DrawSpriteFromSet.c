@@ -4,12 +4,12 @@ typedef struct {
 	int* items;
 } D2_SPRITE_SET;
 
-int __cdecl d2_DrawTintedSprite(int, int, int, float, unsigned char, unsigned char, unsigned char);
+int d2_DrawTintedSprite(int, int, int, float, unsigned char, unsigned char, unsigned char);
 
 
 /* ADDRESS: GOLDTL 0x0047cba0 */
 /* ADDRESS: GOLDDE 0x0046bb70 */
-int __cdecl d2_DrawSpriteFromSet(int x, int y, int unused, D2_SPRITE_SET* set, int idx)
+int d2_DrawSpriteFromSet(int x, int y, int unused, D2_SPRITE_SET* set, int idx)
 {
 	if (set == 0)
 		return 0;

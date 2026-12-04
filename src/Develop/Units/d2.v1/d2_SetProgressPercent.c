@@ -1,12 +1,12 @@
 extern int g_7e1d40;
 
 
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_GetWindowListItem(int, int, int);
+void d2_SetForm(int, int);
+int d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLDDE 0x00526140 */
-void __cdecl d2_SetProgressPercent(int a, int pct)
+void d2_SetProgressPercent(int a, int pct)
 {
 	int t;
 

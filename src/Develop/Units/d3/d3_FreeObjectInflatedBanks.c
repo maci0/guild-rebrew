@@ -3,13 +3,13 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct { unsigned char r, g; unsigned char f0 : 1; unsigned char f1 : 7; unsigned char x; } D3_TRANSPARENCY;
-char __cdecl d3_FreeObjectLightNodes(char*, void*);
-void __cdecl d3_ChangeObjectTransparency(char*, char*, D3_TRANSPARENCY);
-char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (__cdecl*)(char*, void*), void*);
+char d3_FreeObjectLightNodes(char*, void*);
+void d3_ChangeObjectTransparency(char*, char*, D3_TRANSPARENCY);
+char d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (*)(char*, void*), void*);
 
 /* Inferred: release the four inflated geometry banks. */
 /* ADDRESS: GOLD 0x0043da00 */
-void __cdecl d3_FreeObjectInflatedBanks(char* object)
+void d3_FreeObjectInflatedBanks(char* object)
 {
     int i;
     char* bank;

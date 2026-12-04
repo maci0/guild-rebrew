@@ -1,7 +1,7 @@
-int __cdecl strncmp(const char *, const char *, unsigned int);
+int strncmp(const char *, const char *, unsigned int);
 
 /* ADDRESS: GOLD 0x004d2550 */
-char __cdecl d3_CollectMismatchedWareObjects(char *s, int b)
+char d3_CollectMismatchedWareObjects(char *s, int b)
 {
 	unsigned short w;
 	int slot;

@@ -28,11 +28,11 @@ extern float g_774694;
 extern float g_6a255c;
 extern float g_6a2564;
 
-void __cdecl d3_SetNodePosition(View* v, Vec4* p);
-void __cdecl d3_SetObjectRotation(View* v, Vec3* r);
+void d3_SetNodePosition(View* v, Vec4* p);
+void d3_SetObjectRotation(View* v, Vec3* r);
 
 /* ADDRESS: GOLDDE 0x00513e70 */
-void __cdecl d3_SetCameraHeightFraction(float t)
+void d3_SetCameraHeightFraction(float t)
 {
 	float h;
 	Vec4 p;

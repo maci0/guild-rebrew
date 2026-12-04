@@ -19,13 +19,13 @@ struct s_7f4ca0 {
 };
 
 
-int __cdecl gm_CheckAndCollectEntityDebt(struct s_7f4ca0*, int);
+int gm_CheckAndCollectEntityDebt(struct s_7f4ca0*, int);
 
-void __cdecl cm_AppendPacketFieldValue(int, int, int, char*);
-void __cdecl cm_RequestChangeAttribute(void);
+void cm_AppendPacketFieldValue(int, int, int, char*);
+void cm_RequestChangeAttribute(void);
 
 /* ADDRESS: GOLDDE 0x00528a80 */
-void __cdecl gm_ApplyHourlyEntityUpdates(void)
+void gm_ApplyHourlyEntityUpdates(void)
 {
 	int i;
 	char* cursor;

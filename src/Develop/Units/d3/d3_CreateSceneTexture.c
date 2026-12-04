@@ -1,9 +1,9 @@
 #include <string.h>
 
-void* __cdecl d3_AllocTextureSlot(int c, int* out);
-void* __cdecl m_alloc(int, int);
+void* d3_AllocTextureSlot(int c, int* out);
+void* m_alloc(int, int);
 
-int __cdecl d3_CreateSceneTexture(char* name, int texSize, char mipFlag, int colorKey, unsigned char flagBit0, unsigned char frameDelay, unsigned int fmtMode, unsigned int palPtr, char noMipmaps)
+int d3_CreateSceneTexture(char* name, int texSize, char mipFlag, int colorKey, unsigned char flagBit0, unsigned char frameDelay, unsigned int fmtMode, unsigned int palPtr, char noMipmaps)
 {
 	int* p;
 	int outIdx;
@@ -46,10 +46,10 @@ int __cdecl d3_CreateSceneTexture(char* name, int texSize, char mipFlag, int col
 	p[0x14] = -1;
 	(*(int*) 0xfb91a8)++;
 	if (*(unsigned char*) 0x633450 == 0) {
-		p[0x12] = ((int (__cdecl*)(unsigned int, unsigned int, char*)) 0x45ff60)(palPtr, fmtMode, buf);
+		p[0x12] = ((int (*)(unsigned int, unsigned int, char*)) 0x45ff60)(palPtr, fmtMode, buf);
 		p[0x11] = (int) m_alloc(p[0x1d] * p[0x1d], 0x5fd168);
 		return (int) p;
 	}
-	((void (__cdecl*)(int*, unsigned int, unsigned int)) 0x45f8c0)(p, fmtMode, palPtr);
+	((void (*)(int*, unsigned int, unsigned int)) 0x45f8c0)(p, fmtMode, palPtr);
 	return (int) p;
 }

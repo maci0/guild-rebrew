@@ -1,11 +1,11 @@
-unsigned short *__cdecl gm_StartFilteredEntitySearch(int, ...);
-unsigned short *__cdecl gm_QueryEntities(int, int, ...);
-void *__cdecl gm_FindNextFilteredEntity(void);
-void *__cdecl gm_NextEntityQueryMatch(void);
+unsigned short *gm_StartFilteredEntitySearch(int, ...);
+unsigned short *gm_QueryEntities(int, int, ...);
+void *gm_FindNextFilteredEntity(void);
+void *gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDTL 0x00510100 */
 /* ADDRESS: GOLDDE 0x004fadd0 */
-void __cdecl gm_ResetWarehouseStock(void)
+void gm_ResetWarehouseStock(void)
 {
     char *entity;
     int state;

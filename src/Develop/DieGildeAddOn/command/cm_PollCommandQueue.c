@@ -4,10 +4,10 @@ extern char* g_14cbca4;
 extern int g_772e80;
 extern char g_1005780;
 
-void __cdecl nt_Recv(void);
+void nt_Recv(void);
 
 /* ADDRESS: GOLDDE 0x004b2350 */
-int __cdecl cm_PollCommandQueue(void)
+int cm_PollCommandQueue(void)
 {
 	if (nt_ClientSocket == -1) {
 		return 0;

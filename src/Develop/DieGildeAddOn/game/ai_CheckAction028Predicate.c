@@ -15,20 +15,20 @@
 extern char* ai_FeudTargetEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-unsigned short __cdecl gm_RandomMod(int n);
+unsigned short gm_RandomMod(int n);
 typedef struct F8 {
 	int mask;
 	int b;
 } F8;
 // SIZE 0x8
 
-int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
-char* __cdecl gm_StartFilteredEntitySearch(int a, int b, int id);
+int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+char* gm_StartFilteredEntitySearch(int a, int b, int id);
 
 
 /* ADDRESS: GOLDTL 0x004a8ed0 */
 /* ADDRESS: GOLDDE 0x00497210 */
-int __cdecl ai_CheckAction028Predicate(char* unused1, char* actor, char* unused3, char* unused4, char* out)
+int ai_CheckAction028Predicate(char* unused1, char* actor, char* unused3, char* unused4, char* out)
 {
 	int found;
 	char* q;

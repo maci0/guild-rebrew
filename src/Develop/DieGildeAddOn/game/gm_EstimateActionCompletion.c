@@ -20,16 +20,16 @@ extern unsigned char g_slot_table[2];
 #define ACTION_ENTITIES ((Ent*)g_slot_table)
 #define ACTION_CLOCK (*(pos14_7f4c00*)0x770ae0)
 
-int __cdecl gm_GetOppositeStatIndex(int stat);
-int __cdecl gm_MapEntityStatRange(int stat);
-float __cdecl gm_GetEntitySkill(Ent* e, int k);
-int __cdecl gm_CompareGameTime(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
-int __cdecl gm_GetElapsedMinutes(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
-void __cdecl gm_AddTime(GAME_TIMESTAMP* t, int a, int b, int c);
+int gm_GetOppositeStatIndex(int stat);
+int gm_MapEntityStatRange(int stat);
+float gm_GetEntitySkill(Ent* e, int k);
+int gm_CompareGameTime(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
+int gm_GetElapsedMinutes(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
+void gm_AddTime(GAME_TIMESTAMP* t, int a, int b, int c);
 
 /* Inferred name; native Gold action completion fraction and timestamp. */
 /* ADDRESS: GOLD 0x00504510 */
-float __cdecl gm_EstimateActionCompletion(int idx, GAME_TIMESTAMP* out)
+float gm_EstimateActionCompletion(int idx, GAME_TIMESTAMP* out)
 {
 	int r;
 	int k;

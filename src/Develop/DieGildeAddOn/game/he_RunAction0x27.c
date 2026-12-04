@@ -12,14 +12,14 @@ struct player {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void __cdecl he_FreeAction(char*);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+void io_FormatTextBuffer(char*, int, ...);
+int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x0054b9d0 */
-void __cdecl he_RunAction0x27(char* u)
+void he_RunAction0x27(char* u)
 {
 	char text[0x400];
 	BUILDING_RECORD* e;

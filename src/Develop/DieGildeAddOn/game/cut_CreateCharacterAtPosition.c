@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 
 /* ADDRESS: GOLDDE 0x004d1420 */
-char* __cdecl cut_CreateCharacterAtPosition(char* resource, float* position)
+char* cut_CreateCharacterAtPosition(char* resource, float* position)
 {
 	if (*&cut_SkipMode != 0) {
 		return 0;

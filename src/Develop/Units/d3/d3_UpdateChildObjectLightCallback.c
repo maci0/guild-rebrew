@@ -4,12 +4,12 @@ typedef struct D3_LIGHT_CTX {
 	unsigned char flag;
 } D3_LIGHT_CTX;
 
-void __cdecl d3_FreeObjectLightNodes(void* light, void* obj);
-void __cdecl d3_TransformPointToView(void* light, void* cam, void* in_pos, void* out_pos);
-void __cdecl d3_CollectObjectPointLighting(void* obj, D3_LIGHT_CTX* ctx);
+void d3_FreeObjectLightNodes(void* light, void* obj);
+void d3_TransformPointToView(void* light, void* cam, void* in_pos, void* out_pos);
+void d3_CollectObjectPointLighting(void* obj, D3_LIGHT_CTX* ctx);
 
 /* ADDRESS: GOLD 0x00452d80 */
-char __cdecl d3_UpdateChildObjectLightCallback(char* light, char* obj)
+char d3_UpdateChildObjectLightCallback(char* light, char* obj)
 {
 	D3_LIGHT_CTX ctx;
 

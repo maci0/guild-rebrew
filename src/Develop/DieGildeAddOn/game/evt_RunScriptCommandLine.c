@@ -1,21 +1,21 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 
-void __cdecl evt_CallScriptFunction(char* o, int n, ...);
-int __cdecl _isctype(int c, int mask);
-int __cdecl atoi(char* s);
+void evt_CallScriptFunction(char* o, int n, ...);
+int _isctype(int c, int mask);
+int atoi(char* s);
 
 
 #if defined(REBREW_GOLD)
 /* Native Gold delimiter, CRT character tables and script-call entry. */
-int __cdecl fcn_00429ab0();
+int fcn_00429ab0();
 #define evt_CallScriptFunction fcn_00429ab0
 #endif
 
 /* Splits a script call line on spaces and runs the script with up to seven
  * arguments; numeric tokens are converted, other tokens pass as text. */
 /* Inferred name: tokenizes a script command line and dispatches arguments. */
-void __cdecl evt_RunScriptCommandLine(char* o, char* line)
+void evt_RunScriptCommandLine(char* o, char* line)
 {
 	char delim[2];
 	unsigned int values[16];

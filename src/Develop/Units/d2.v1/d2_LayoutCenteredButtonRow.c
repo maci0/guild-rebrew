@@ -6,9 +6,9 @@
 extern Win_1015f40 d2_Windows[0x60];
 extern char* d2_Controls;
 
-int __cdecl d2_MeasureTextWidth(char* s, int font);
-int __cdecl d2_AddWindowTextButton(int a1, int a2, int a3, int a4, int i);
-void __cdecl d2_SetElementWidth(int a1, int a2);
+int d2_MeasureTextWidth(char* s, int font);
+int d2_AddWindowTextButton(int a1, int a2, int a3, int a4, int i);
+void d2_SetElementWidth(int a1, int a2);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_WIN {
@@ -24,7 +24,7 @@ typedef struct D2_CONTROL_TL {
 #endif
 /* ADDRESS: GOLDTL 0x00533bb0 */
 /* ADDRESS: GOLDDE 0x0051c4a0 */
-void __cdecl d2_LayoutCenteredButtonRow(int windowId, int a1, int* a2, int labelCount, ...)
+void d2_LayoutCenteredButtonRow(int windowId, int a1, int* a2, int labelCount, ...)
 {
 	D2_WIN* winp;
 	int maxw;

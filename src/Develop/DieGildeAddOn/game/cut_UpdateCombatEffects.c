@@ -24,24 +24,24 @@ extern double dbl_0_01;
 extern double g_664ee8;
 extern double g_662ad8;
 
-char* __cdecl gm_LookupWeaponSpec(int);
-unsigned int __cdecl cut_RandMod(unsigned int);
-char* __cdecl gm_GetEquippedCombatGear(char*);
-int __cdecl gm_GetEntityControlMask(int, char*);
-unsigned char __cdecl d3_SetSubtreeVisible(int, unsigned char);
-void __cdecl d3_ChangeObjectTransparency(char*, char*, V43a3f0);
-int __cdecl gm_EntitiesDifferByOwnerPtr(char*, char*);
-float __cdecl gm_CalcEntityFlatDistance(char*, char*);
-char* __cdecl gm_FindEntitySlot(char*);
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-void __cdecl d3_SetObjectEulerRotation(char*, int, float, int);
+char* gm_LookupWeaponSpec(int);
+unsigned int cut_RandMod(unsigned int);
+char* gm_GetEquippedCombatGear(char*);
+int gm_GetEntityControlMask(int, char*);
+unsigned char d3_SetSubtreeVisible(int, unsigned char);
+void d3_ChangeObjectTransparency(char*, char*, V43a3f0);
+int gm_EntitiesDifferByOwnerPtr(char*, char*);
+float gm_CalcEntityFlatDistance(char*, char*);
+char* gm_FindEntitySlot(char*);
+char* gm_LookupEntityRecordIn32SlotTable(int);
+void d3_SetObjectEulerRotation(char*, int, float, int);
 
 
 /* Ages the effect timers of the 32 tracked records, then drives their
    proximity/visibility states against the current selection. */
 /* ADDRESS: GOLDTL 0x004d0070 */
 /* ADDRESS: GOLDDE 0x004bd360 */
-void __cdecl cut_UpdateCombatEffects(void)
+void cut_UpdateCombatEffects(void)
 {
 	V43a3f0 c;
 	char** p;

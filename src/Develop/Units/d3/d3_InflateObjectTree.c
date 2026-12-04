@@ -1,9 +1,9 @@
 
 // d3_InflateObjectTree — d3_InflateObject(a); for(p=a[0x1fc]; p; p=p[0x1f0]) d3_InflateObjectTree(p).
 
-int __cdecl d3_InflateObject(void*);
+int d3_InflateObject(void*);
 
-void __cdecl d3_InflateObjectTree(void* a)
+void d3_InflateObjectTree(void* a)
 {
 	char* p;
 	d3_InflateObject(a);

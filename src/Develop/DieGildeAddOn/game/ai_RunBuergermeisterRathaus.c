@@ -11,11 +11,11 @@ extern short gm_GameTimeTailWord;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-char* __cdecl gm_FindPublicTreasury(int k);
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_SendTraceEnd(char* s);
-void __cdecl cm_RequestMoveCredits(int a, int b, char c, int n);
-void __cdecl cm_SendCopyEntityData(char* msg);
+char* gm_FindPublicTreasury(int k);
+void cm_SendLogAction(char* s);
+void cm_SendTraceEnd(char* s);
+void cm_RequestMoveCredits(int a, int b, char c, int n);
+void cm_SendCopyEntityData(char* msg);
 
 /* Client dialog record setup: allocates the dialog object (gm_FindPublicTreasury(1)),
  * accepts only type 0xf records on channel 4, clears a 0x3e-dword stack record,
@@ -24,7 +24,7 @@ void __cdecl cm_SendCopyEntityData(char* msg);
  * and returns 0x31. */
 /* ADDRESS: GOLDTL 0x0049dc70 */
 /* ADDRESS: GOLDDE 0x0048c6a0 */
-int __cdecl ai_RunBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, unsigned char* out)
+int ai_RunBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, unsigned char* out)
 {
 	char msg[0xf8];
 	char* dialog;

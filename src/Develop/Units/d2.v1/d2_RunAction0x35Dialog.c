@@ -17,23 +17,23 @@ extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 extern char g_6ac494[];
 
-int __cdecl he_HasNoActiveAction0x88(unsigned short*, void*);
-int __cdecl d2_CheckActionBlocker(void*, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl d2_LoadForm(int, int, void*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(void*, int);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-unsigned short __cdecl gm_RandomMod(int n);
-void __cdecl cm_SendCopyEntityData(char* msg);
-void __cdecl d2_DestroyForm(int);
+int he_HasNoActiveAction0x88(unsigned short*, void*);
+int d2_CheckActionBlocker(void*, int);
+void io_FormatTextBuffer(void*, int, ...);
+void d2_ShowModalMessageBox(char*, int);
+int d2_LoadForm(int, int, void*);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(void*, int);
+unsigned short* gm_StartFilteredEntitySearch(int, ...);
+unsigned short gm_RandomMod(int n);
+void cm_SendCopyEntityData(char* msg);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005a31d0 */
-int __cdecl d2_RunAction0x35Dialog(unsigned short* obj)
+int d2_RunAction0x35Dialog(unsigned short* obj)
 {
 	int res;
 	int cnt;

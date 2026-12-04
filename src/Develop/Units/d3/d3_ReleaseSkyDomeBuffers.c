@@ -4,7 +4,7 @@ typedef int (__stdcall* f)(void*);
 
 extern unsigned long d3_LastReleaseRefCount;
 /* ADDRESS: GOLDDE 0x0044f250 */
-void __cdecl d3_ReleaseSkyDomeBuffers(char* p)
+void d3_ReleaseSkyDomeBuffers(char* p)
 {
 	void* q;
 

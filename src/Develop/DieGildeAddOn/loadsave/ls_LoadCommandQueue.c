@@ -47,7 +47,7 @@ extern unsigned int g_aed204;
  * absolute addresses. */
 /* ADDRESS: GOLDTL 0x005252d0 */
 /* ADDRESS: GOLDDE 0x0050e5a0 */
-int __cdecl ls_LoadCommandQueue(void* fp)
+int ls_LoadCommandQueue(void* fp)
 {
 	char* r;
 	int n;

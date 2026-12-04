@@ -9,18 +9,18 @@ extern float g_6629d0;
 
 extern void* txt_TargetBuildingPrompt;
 
-int __cdecl d2_RunCityScrollMapDialog(int a, int* b, void* c, int d, int e);
-int __cdecl gm_QueryEntities(int a, int b, ...);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-double __cdecl gm_RandomFloat01(void);
-void __cdecl cm_SendSellObjekt(int a, int b, int c, int d, unsigned char e, int f);
-void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
-void __cdecl he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
+int d2_RunCityScrollMapDialog(int a, int* b, void* c, int d, int e);
+int gm_QueryEntities(int a, int b, ...);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+double gm_RandomFloat01(void);
+void cm_SendSellObjekt(int a, int b, int c, int d, unsigned char e, int f);
+void io_FormatTextBuffer(char* buf, int id, ...);
+void he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
 
 /* ADDRESS: GOLDTL 0x005de420 */
 /* ADDRESS: GOLDDE 0x005bf9c0 */
 /* ADDRESS: GOLD 0x005d1ef0 */
-int __cdecl gm_ObjForceSellBuildingStock(char* actor, char* action)
+int gm_ObjForceSellBuildingStock(char* actor, char* action)
 {
 	int one;
 	int recordAddr;

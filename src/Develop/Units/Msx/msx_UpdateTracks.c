@@ -3,20 +3,20 @@
 extern int g_678168;
 extern volatile int gm_GameTicks;
 
-int __cdecl msx_SetStreamVolume(int h, int v);
-void __cdecl SetMasterVolume(int vol);
+int msx_SetStreamVolume(int h, int v);
+void SetMasterVolume(int vol);
 
 #if defined(REBREW_GOLD)
 /* Gold uses independently bound stream wrappers and its native fade-duration global. */
-int __cdecl fcn_0042c010(int handle, int paused);
-int __cdecl fcn_0042c050(int handle, int volume);
+int fcn_0042c010(int handle, int paused);
+int fcn_0042c050(int handle, int volume);
 #define msx_PauseStream fcn_0042c010
 #define msx_SetStreamVolume fcn_0042c050
 #define g_678168 (*(int*) 0x005f74c0)
 #endif
 
 /* ADDRESS: GOLDDE 0x0041d170 */
-void __cdecl msx_UpdateTracks(void)
+void msx_UpdateTracks(void)
 {
 	int i;
 	Chan_14cc460* c;

@@ -25,14 +25,14 @@ extern char s_68d730[];
 extern char s_68d714[];
 extern char s_68d704[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_CreateRadioGroup(int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_UpdateRadioGroup(int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_CenterDialogWindows(int);
+int d2_CreateRadioGroup(int);
+int main_RunFrameLoop(void*, int);
+void d2_UpdateRadioGroup(int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define CONFIRM_ACCEPT 0
@@ -45,8 +45,8 @@ void __cdecl d2_DestroyForm(int);
 #define CONFIRM_COUNT (*(short*) (d2_CurrentWindow + 0x1c))
 #define CONFIRM_IDS (*(int**) (d2_CurrentWindow + 0x18))
 #define CONFIRM_KIND (*(int*) ((char*) g_00f8f080 + id * 0x2ec + 0x18))
-#define d2_CreateRadioGroup ((int (__cdecl *)(int)) 0x46c480)
-#define d2_UpdateRadioGroup ((void (__cdecl *)(int)) 0x46c6b0)
+#define d2_CreateRadioGroup ((int (*)(int)) 0x46c480)
+#define d2_UpdateRadioGroup ((void (*)(int)) 0x46c6b0)
 #else
 #define CONFIRM_ACCEPT 2
 #define CONFIRM_COUNT (((IdList*)d2_CurrentWindow)->count)
@@ -55,7 +55,7 @@ void __cdecl d2_DestroyForm(int);
 #endif
 
 /* ADDRESS: GOLDDE 0x005c1410 */
-int __cdecl d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
+int d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 {
 	int h;
 	int wflags;

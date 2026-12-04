@@ -6,13 +6,13 @@ extern int g_6a4768;
 extern D2_ACTION_POPUP_SLOT g_77e8c0[16];
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_DestroyForm(int h);
-void __cdecl d2_PositionControl(int x, int y, int slot);
+void d2_SetForm(int, int);
+void d2_DestroyForm(int h);
+void d2_PositionControl(int x, int y, int slot);
 
 /* ADDRESS: GOLDTL 0x00545780 */
 /* ADDRESS: GOLDDE 0x0052be30 */
-void __cdecl d2_CloseActionPopup(char* obj)
+void d2_CloseActionPopup(char* obj)
 {
     int i;
 

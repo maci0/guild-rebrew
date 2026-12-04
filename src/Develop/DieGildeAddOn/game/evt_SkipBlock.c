@@ -8,7 +8,7 @@ extern char* evt_CurrentScript;
 #define LEN (*(int*) (evt_CurrentScript + 0x120))
 
 /* ADDRESS: GOLDDE 0x00420e80 */
-int __cdecl evt_SkipBlock(char dir)
+int evt_SkipBlock(char dir)
 {
 	int depth;
 

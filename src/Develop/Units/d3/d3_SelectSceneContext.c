@@ -2,23 +2,23 @@
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern char d3_Universes[];
-void __cdecl d3_InitSceneContext(char*);
-void __cdecl d3_SetNodePosition(char*, float*);
-void __cdecl d3_SetObjectRotation(char*, float*);
-void __cdecl d3_SetActiveCamera(char*);
-void __cdecl d3sm_Destroy(void*);
-void __cdecl d3sm_Build(void*, int);
-void* __cdecl d3sm_Create(int, int, int);
-void __cdecl d3_ClearObjectOverlayCoords(char*);
-void __cdecl d3_VisitSceneNodes(char*, int, int, void*);
-void __cdecl d3_SetFogParameters(int, int, int);
+void d3_InitSceneContext(char*);
+void d3_SetNodePosition(char*, float*);
+void d3_SetObjectRotation(char*, float*);
+void d3_SetActiveCamera(char*);
+void d3sm_Destroy(void*);
+void d3sm_Build(void*, int);
+void* d3sm_Create(int, int, int);
+void d3_ClearObjectOverlayCoords(char*);
+void d3_VisitSceneNodes(char*, int, int, void*);
+void d3_SetFogParameters(int, int, int);
 #define I32(p) (*(int*)(p))
 #define U32(p) (*(unsigned int*)(p))
 #define U8(p) (*(unsigned char*)(p))
 #define F32(p) (*(float*)(p))
 
 /* ADDRESS: GOLD 0x004478e0 */
-char __cdecl d3_SelectSceneContext(int index, char force)
+char d3_SelectSceneContext(int index, char force)
 {
     char* old;
     char* next;

@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-char* __cdecl he_StartHandlungSearch(int, ...);
-char* __cdecl he_fn_Handlung(void);
+char* he_StartHandlungSearch(int, ...);
+char* he_fn_Handlung(void);
 
 /* ADDRESS: GOLDDE 0x005570b0 */
-void __cdecl he_CancelEntityActions0x23(char* a)
+void he_CancelEntityActions0x23(char* a)
 {
 	char* u;
 

@@ -12,13 +12,13 @@ typedef struct Surf {
 } Surf;
 
 #if defined(REBREW_GOLD)
-void __cdecl d3_UnpackSurfaceRgb(int color, unsigned char* red, unsigned char* green, unsigned char* blue);
+void d3_UnpackSurfaceRgb(int color, unsigned char* red, unsigned char* green, unsigned char* blue);
 #endif
 
 /* ADDRESS: GOLD 0x004798e0 */
 /* ADDRESS: GOLDTL 0x00476a50 */
 /* ADDRESS: GOLDDE 0x00468c20 */
-void __cdecl d2_ReadSurfacePixel(int x, int y, Surf* s, unsigned char* dst)
+void d2_ReadSurfacePixel(int x, int y, Surf* s, unsigned char* dst)
 {
 	char* b;
 	int off;

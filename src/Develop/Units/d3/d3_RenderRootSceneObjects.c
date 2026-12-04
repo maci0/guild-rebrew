@@ -41,8 +41,8 @@ typedef struct {
 	int f24;
 	int f28;
 } Particle4385e0;
-void* __cdecl d3_GetObjectMesh(char* o, float* r);
-void __cdecl d3_SelectActiveObjectLights(float a, float b, char* c, void* d, void* e);
+void* d3_GetObjectMesh(char* o, float* r);
+void d3_SelectActiveObjectLights(float a, float b, char* c, void* d, void* e);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x431830: addresses read from its body (D18) */
 #define ADDR_1043028 0xfe7f28
@@ -55,7 +55,7 @@ void __cdecl d3_SelectActiveObjectLights(float a, float b, char* c, void* d, voi
 #endif
 /* ADDRESS: GOLDTL 0x004385e0 */
 /* ADDRESS: GOLDDE 0x00431830 */
-unsigned char __cdecl d3_RenderRootSceneObjects(int a0)
+unsigned char d3_RenderRootSceneObjects(int a0)
 {
 	Obj4385e0* v1;
 	Mesh4385e0* m;

@@ -11,10 +11,10 @@ extern char d3_ActiveBombs[];
 extern char g_68b7b4[];
 extern volatile int gm_GameTicks;
 
-int __cdecl d3_CreateSceneModelObject(int, int, float*, char*);
+int d3_CreateSceneModelObject(int, int, float*, char*);
 
 /* ADDRESS: GOLDDE 0x004bc5f0 */
-rec8* __cdecl d3_SpawnBombObject(int pos)
+rec8* d3_SpawnBombObject(int pos)
 {
 	float v[3];
 	int i;

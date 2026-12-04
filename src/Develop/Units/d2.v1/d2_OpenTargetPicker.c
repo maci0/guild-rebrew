@@ -3,23 +3,23 @@ extern char* d2_CurrentWindow;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6ac994[];
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_ShowCenteredText(int, int, int, int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl d2_RunOfficeListDialog(int, char*, char*, int, void*);
-int __cdecl d2_ShowTabbedSelectionDialog(char*, char*, int, void*);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int d2_AddElementToWindow(int, int, int, int);
+void d2_ShowCenteredText(int, int, int, int, int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetFormVisibility(int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
+int d2_RunOfficeListDialog(int, char*, char*, int, void*);
+int d2_ShowTabbedSelectionDialog(char*, char*, int, void*);
 
 /* ADDRESS: GOLDTL 0x005cd440 */
 /* ADDRESS: GOLDDE 0x005aeed0 */
-int __cdecl d2_OpenTargetPicker(char* query, int titleTextId, int unused, void* callback)
+int d2_OpenTargetPicker(char* query, int titleTextId, int unused, void* callback)
 {
 	int btn[9];
 	int order[9];

@@ -4,16 +4,16 @@
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_RandomMod(int);
-int __cdecl gm_CalcPersonWealth(short);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int gm_RandomMod(int);
+int gm_CalcPersonWealth(short);
+void io_FormatTextBuffer(char*, int, ...);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004b6740 */
 /* ADDRESS: GOLDDE 0x004a49d0 */
-int __cdecl gm_HandleMsg01DebitWealth(int* noticeRequest)
+int gm_HandleMsg01DebitWealth(int* noticeRequest)
 {
 	char buf[0x100];
 	ENTITY_SLOT* ent;

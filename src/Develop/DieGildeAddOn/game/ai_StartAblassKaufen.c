@@ -4,20 +4,20 @@
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 
-unsigned short __cdecl gm_RandomMod(int);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_AddObjekt(void);
-int __cdecl gm_GetSeasonTreasury(char*, unsigned char);
+unsigned short gm_RandomMod(int);
+char* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_AddObjekt(void);
+int gm_GetSeasonTreasury(char*, unsigned char);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-int __cdecl gm_HasActiveSpecialObject(void*, int);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+int gm_HasActiveSpecialObject(void*, int);
 
 #define MAXV(a, b) ((a) > (b) ? (a) : (b))
 #define MINV(a, b) ((a) < (b) ? (a) : (b))
 
 /* ADDRESS: GOLDTL 0x0049c310 */
 /* ADDRESS: GOLDDE 0x0048ad50 */
-int __cdecl ai_StartAblassKaufen(int unused, char* e, int busy, char* out, char* kind)
+int ai_StartAblassKaufen(int unused, char* e, int busy, char* out, char* kind)
 {
 	int v1;
 	int funds;

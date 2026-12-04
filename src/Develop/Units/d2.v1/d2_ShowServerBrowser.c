@@ -34,48 +34,48 @@ extern char s_6a3a4c[]; /* "Host" */
 extern char s_6a3a54[]; /* "Gamedata\\network\\%s.SAV" */
 extern char s_6a3a6c[]; /* "Menu\\SEARCH_NETWORK" */
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_PositionFormWindows(int, int);
-void __cdecl d2_CenterForm(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_CreateButtonRow(int, int, int*, int, int, int, int);
-int __cdecl d2_SetElementEnabled(int, int);
-int __cdecl main_RunFrameLoop(int, int);
-int __cdecl d2_OpenMessageBox(int, int);
-int __cdecl nt_ListenForServerAnnouncements(int, int, char*, int);
-int __cdecl d2_DestroyForm(int);
-int __cdecl d2_ClearWindowChildren(int, int);
-int __cdecl d2_ClearRadioGroup(int);
-int* __cdecl d2_CreateRadioGroup(int);
-int __cdecl vfs_Tfopen(char*, int, int);
-int __cdecl d2_InitScreenControls(int, char*);
-int __cdecl CloseVfsStream(int);
-int __cdecl __strupr(char*);
-int __cdecl sprintf(char*, const char*, ...);
-int __cdecl d2_FindResourceByName(char*);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl d2_AddToRadioGroup(int, int);
-int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
-int __cdecl d2_SetElementFont(int, int);
-int __cdecl d2_SetFormVisibility(int, int);
-int __cdecl d2_PromptNetworkHost(void);
-int __cdecl d2_SelectRadioGroup(int, int);
+int d2_LoadForm(int, int, char*);
+void d2_PositionFormWindows(int, int);
+void d2_CenterForm(int, int);
+void d2_SetForm(int, int);
+int d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int d2_CreateButtonRow(int, int, int*, int, int, int, int);
+int d2_SetElementEnabled(int, int);
+int main_RunFrameLoop(int, int);
+int d2_OpenMessageBox(int, int);
+int nt_ListenForServerAnnouncements(int, int, char*, int);
+int d2_DestroyForm(int);
+int d2_ClearWindowChildren(int, int);
+int d2_ClearRadioGroup(int);
+int* d2_CreateRadioGroup(int);
+int vfs_Tfopen(char*, int, int);
+int d2_InitScreenControls(int, char*);
+int CloseVfsStream(int);
+int __strupr(char*);
+int sprintf(char*, const char*, ...);
+int d2_FindResourceByName(char*);
+int d2_AddElementToWindow(int, int, int, int);
+int d2_AddToRadioGroup(int, int);
+int d2_CreateChildWindow(int, int, int, int, int, int);
+int d2_SetElementFont(int, int);
+int d2_SetFormVisibility(int, int);
+int d2_PromptNetworkHost(void);
+int d2_SelectRadioGroup(int, int);
 __declspec(dllimport) int __stdcall WritePrivateProfileStringA(char*, char*, char*, char*);
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_UpdateWindowSpriteBounds(int);
-void __cdecl d2_SetElementEnabledVisibility(int, int);
-void __cdecl d2_FreeWindowSlot(int);
-int __cdecl ls_LoadSavegameHeader(void*, char*);
-void __cdecl d2_AssignElementFont(int, int);
-char* __cdecl _strupr(char*);
-#define d2_CenterForm ((void (__cdecl*)(int, int))0x475840)
+void d2_UpdateWindowSpriteBounds(int);
+void d2_SetElementEnabledVisibility(int, int);
+void d2_FreeWindowSlot(int);
+int ls_LoadSavegameHeader(void*, char*);
+void d2_AssignElementFont(int, int);
+char* _strupr(char*);
+#define d2_CenterForm ((void (*)(int, int))0x475840)
 #define d2_InitWindowBounds d2_UpdateWindowSpriteBounds
 #define d2_SetElementEnabled d2_SetElementEnabledVisibility
 #define d2_DestroyForm d2_FreeWindowSlot
-#define d2_CreateRadioGroup ((int (__cdecl*)(int))0x46c480)
+#define d2_CreateRadioGroup ((int (*)(int))0x46c480)
 #define d2_InitScreenControls(stream, header) ls_LoadSavegameHeader((void*)(stream), (header))
 #define d2_SetElementFont d2_AssignElementFont
 #define __strupr _strupr
@@ -132,7 +132,7 @@ char* __cdecl _strupr(char*);
 /* ADDRESS: GOLDTL 0x00539930 */
 /* ADDRESS: GOLDDE 0x00521130 */
 /* ADDRESS: GOLD 0x00532e10 */
-int __cdecl d2_ShowServerBrowser(int a0)
+int d2_ShowServerBrowser(int a0)
 {
 	int v17[24];
 	char hosts[8][0x80];

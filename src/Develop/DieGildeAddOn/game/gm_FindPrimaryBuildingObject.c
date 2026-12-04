@@ -3,13 +3,13 @@
 #include "Develop/rebrew_types.h"
 #include "Develop/rebrew_globals.h"
 
-int __cdecl gm_GetBuildingTypeCategory(int);
-int __cdecl gm_CheckEntityType(unsigned char*);
-int __cdecl gm_QueryEntities(int, int, int, int);
+int gm_GetBuildingTypeCategory(int);
+int gm_CheckEntityType(unsigned char*);
+int gm_QueryEntities(int, int, int, int);
 
 /* Inferred name; native Gold primary building object lookup. */
 /* ADDRESS: GOLD 0x00501b50 */
-int __cdecl gm_FindPrimaryBuildingObject(unsigned char* building)
+int gm_FindPrimaryBuildingObject(unsigned char* building)
 {
 	BUILDING_PROTOTYPE* type;
 	unsigned short* slot;

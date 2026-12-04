@@ -25,17 +25,17 @@
 extern pos14_7f4c00 gm_GameTime;
 
 
-int __cdecl cm_GetCommandStatus(int id);
-void __cdecl he_FreeAction(char* t);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl cm_SendSetHE(int a1, char* e);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
-void __cdecl he_RegisterApEvent(int, char*, int, int);
+int cm_GetCommandStatus(int id);
+void he_FreeAction(char* t);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+int cm_SendSetHE(int a1, char* e);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
+void he_RegisterApEvent(int, char*, int, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDDE 0x00537dd0 */
-void __cdecl he_RunApTraitAction(char* t)
+void he_RunApTraitAction(char* t)
 {
 	char buf[0x100];
 	ENTITY_RECORD* e;

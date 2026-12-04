@@ -8,20 +8,20 @@ typedef struct F8 {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-char* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl gm_HasActiveSpecialObject(char* h, int n);
-int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
-int __cdecl gm_ResolveEntityById(void** out, int a, int b, int id);
-unsigned short __cdecl gm_RandomMod(int n);
-int __cdecl gm_CalcPersonWealth(unsigned short id);
-int __cdecl io_FormatTextBuffer(char* buf, int id, int a, int b);
-int __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char c, int d);
-int __cdecl he_PostEntityMessage(int a, int b, char* s, int flag, int c, int d);
+char* gm_LookupEntityRecordById(int id);
+int gm_HasActiveSpecialObject(char* h, int n);
+int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
+int gm_ResolveEntityById(void** out, int a, int b, int id);
+unsigned short gm_RandomMod(int n);
+int gm_CalcPersonWealth(unsigned short id);
+int io_FormatTextBuffer(char* buf, int id, int a, int b);
+int cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char c, int d);
+int he_PostEntityMessage(int a, int b, char* s, int flag, int c, int d);
 
 /* Builds a chat line for the owner of the record named by a0. */
 /* ADDRESS: GOLDTL 0x004b7800 */
 /* ADDRESS: GOLDDE 0x004a59b0 */
-int __cdecl gm_HandleMsg11GrantBonus(int* request)
+int gm_HandleMsg11GrantBonus(int* request)
 {
 	char buf[512];
 	char* h;

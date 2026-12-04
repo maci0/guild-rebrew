@@ -4,7 +4,7 @@
 
 
 /* ADDRESS: GOLDDE 0x00447cd0 */
-void __cdecl d3_FreeMeshObject(char* o)
+void d3_FreeMeshObject(char* o)
 {
 	char* owner;
 

@@ -5,12 +5,12 @@ int hst_HistoryTextBase = 0xffffffff;
 extern char g_6808b0[]; /* hst_ParseText_Fake_1st_Pass() failed: Syntax Error in Label %i */
 extern char g_6808f0[]; /* hst_ParseText_Fake_1st_Pass() failed: Label %i is too long */
 
-int __cdecl sprintf(char*, const char*, ...);
+int sprintf(char*, const char*, ...);
 
 
 /* ADDRESS: GOLDTL 0x004b20e0 */
 /* ADDRESS: GOLDDE 0x004a0400 */
-int __cdecl hst_ParseText_Fake_1st_Pass(char* out, int id)
+int hst_ParseText_Fake_1st_Pass(char* out, int id)
 {
 	char buf[0x17d0];
 	char msg[0x100];

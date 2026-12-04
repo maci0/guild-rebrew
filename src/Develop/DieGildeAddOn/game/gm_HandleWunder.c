@@ -2,19 +2,19 @@
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_CheckActionBlocker(char*, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+unsigned short gm_RandomMod(int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_CheckActionBlocker(char*, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x005cd430 */
-int __cdecl gm_HandleWunder(char* e)
+int gm_HandleWunder(char* e)
 {
 	int r;
 	int dlg;
@@ -60,7 +60,7 @@ int __cdecl gm_HandleWunder(char* e)
 #else
 /* ADDRESS: GOLDTL 0x005d96d0 */
 /* ADDRESS: GOLDDE 0x005baf30 */
-int __cdecl gm_HandleWunder(char* e)
+int gm_HandleWunder(char* e)
 {
 	int r;
 	int dlg;

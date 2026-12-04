@@ -42,24 +42,24 @@ extern int io_RightButtonReleased;
 extern pos14_7f4c00 gm_GameTime;
 extern char s_6aa490[];
 
-int __cdecl d2_ShowModalMessageBox(int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int, int, int);
-int __cdecl he_fn_Handlung(void);
-int __cdecl cm_SendCopyEntityData(Packet*);
-int __cdecl io_FormatTextBuffer(char*, int, int);
-void __cdecl he_AssignActionSlot(int, int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_ShowModalMessageBox(int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int he_StartHandlungSearch(int, int, int, int, int, int, int);
+int he_fn_Handlung(void);
+int cm_SendCopyEntityData(Packet*);
+int io_FormatTextBuffer(char*, int, int);
+void he_AssignActionSlot(int, int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x0059d060 */
 /* ADDRESS: GOLDDE 0x00582300 */
-int __cdecl d2_RunTaschendiebstahlDialog(int unused, char* param)
+int d2_RunTaschendiebstahlDialog(int unused, char* param)
 {
 	Packet pkt;
 	char buf[0x400];

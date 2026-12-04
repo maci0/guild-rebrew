@@ -15,7 +15,7 @@ extern volatile int gm_GameTicks;
 /* ADDRESS: GOLD 0x0040b710 */
 /* ADDRESS: GOLDTL 0x0040c630 */
 /* ADDRESS: GOLDDE 0x0040b440 */
-int __cdecl ecmd_Sleep(int* ticks)
+int ecmd_Sleep(int* ticks)
 {
 	char* vm;
 	int n;

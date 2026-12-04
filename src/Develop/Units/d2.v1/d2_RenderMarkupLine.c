@@ -60,11 +60,11 @@ typedef struct {
 #pragma pack(pop)
 
 #if defined(REBREW_GOLD)
-int __cdecl d2_GetResourceBankEntry(int, unsigned int);
-void __cdecl d2_SetTextColor(unsigned char, unsigned char, unsigned char);
-int __cdecl d2_DrawShapeFrame(int, int, int, void*, int);
-int __cdecl d2_DrawShapeFrameHighlighted(int, int, int, char*, unsigned char);
-typedef int (__cdecl *D2_MARKUP_DRAW)(int, int, int, void*, int);
+int d2_GetResourceBankEntry(int, unsigned int);
+void d2_SetTextColor(unsigned char, unsigned char, unsigned char);
+int d2_DrawShapeFrame(int, int, int, void*, int);
+int d2_DrawShapeFrameHighlighted(int, int, int, char*, unsigned char);
+typedef int (*D2_MARKUP_DRAW)(int, int, int, void*, int);
 
 #define MARKUP_WINDOW(n) ((D2_MARKUP_WINDOW*) (0xf8f120 + (n) * 0x3c4))
 #define MARKUP_FLAGS(w) ((w)->flags)
@@ -96,20 +96,20 @@ extern int g_67d384;
 extern int g_772554;
 extern D2_WIN d2_Windows[0x60];
 
-int __cdecl d2_GetResourceData(int);
-int __cdecl d2_SetTextColor(int, int, int);
-void __cdecl d2_SelectFont(int);
-int __cdecl d2_GetBankEntry(char*, int);
-int __cdecl d2_DrawSpriteFromSet(int, int, int, char*, int);
-int __cdecl d2_DrawHighlightSprite(int, int, int, char*, int);
-int __cdecl d2_DrawBankSpriteColored(int, int, int, char*, int);
+int d2_GetResourceData(int);
+int d2_SetTextColor(int, int, int);
+void d2_SelectFont(int);
+int d2_GetBankEntry(char*, int);
+int d2_DrawSpriteFromSet(int, int, int, char*, int);
+int d2_DrawHighlightSprite(int, int, int, char*, int);
+int d2_DrawBankSpriteColored(int, int, int, char*, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x45ec70: addresses read from its body (D18) */
 #define ADDR_1011AE8 0xfb6f68
 #else
 #define ADDR_1011AE8 0x1011ae8
 #endif
-typedef int (__cdecl *D2_MARKUP_DRAW)(int, int, int, char*, int);
+typedef int (*D2_MARKUP_DRAW)(int, int, int, char*, int);
 
 #define MARKUP_WINDOW(n) (&d2_Windows[n])
 #define MARKUP_FLAGS(w) (*(int*) &(w)->pad14[0])
@@ -136,7 +136,7 @@ typedef int (__cdecl *D2_MARKUP_DRAW)(int, int, int, char*, int);
 
 /* ADDRESS: GOLDTL 0x0046b5f0 */
 /* ADDRESS: GOLDDE 0x0045ec70 */
-void __cdecl d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int newflags, int xstart, int xlimit)
+void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int newflags, int xstart, int xlimit)
 {
 	D2_MARKUP_WINDOW* w;
 	D2_MARKUP_TOKEN* rec;

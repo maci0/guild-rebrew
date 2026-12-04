@@ -68,14 +68,14 @@ typedef struct {
 #include "Develop/Units/d3/d3_triangle_neighbors.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-int __cdecl d3_CalculateTriangleNormal(D3SM_XFORM_POINT* a, D3SM_XFORM_POINT* b, D3SM_XFORM_POINT* c,
+int d3_CalculateTriangleNormal(D3SM_XFORM_POINT* a, D3SM_XFORM_POINT* b, D3SM_XFORM_POINT* c,
 	float* plane);
-int __cdecl d3_RasterizeHeightTriangle(float* uvs, unsigned char* depths, int arg2,
+int d3_RasterizeHeightTriangle(float* uvs, unsigned char* depths, int arg2,
 	int width, unsigned char flags, int arg5, int steps);
 
 /* ADDRESS: GOLDTL 0x0045a9d0 */
 /* ADDRESS: GOLDDE 0x0044fa90 */
-char __cdecl d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* o, D3SM_VIEWPORT_CTX* c)
+char d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* o, D3SM_VIEWPORT_CTX* c)
 {
 	D3SM_MESH_DESC* mesh;
 	D3SM_MESH_ARRAYS* arrays;

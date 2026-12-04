@@ -1,9 +1,9 @@
 #include "Develop/Units/d3/d3_object.h"
-void __cdecl d3_BuildViewMatrix(char*, char*, int, float*);
+void d3_BuildViewMatrix(char*, char*, int, float*);
 
 /* Inferred name: environment UVs from static or active morph normals. */
 /* ADDRESS: GOLD 0x00458e60 */
-void __cdecl d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
+void d3_GenerateEnvironmentTexCoords(char* object, char* mesh)
 {
     float matrix[16];
     float reflected[4];

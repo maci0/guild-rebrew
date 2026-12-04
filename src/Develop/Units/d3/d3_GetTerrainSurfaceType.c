@@ -8,7 +8,7 @@ extern char d3_TerrainSurfaceNames[15][9];
  * instead of 0x7e24. */
 
 
-int __cdecl d3_GetTerrainSurfaceType(int x, int y, int* img)
+int d3_GetTerrainSurfaceType(int x, int y, int* img)
 {
 	int off;
 	int k;
@@ -35,7 +35,7 @@ int __cdecl d3_GetTerrainSurfaceType(int x, int y, int* img)
 	return d3_TerrainLayerSurfaceTypes[((unsigned char*) img[5])[off]];
 }
 
-void __cdecl d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
+void d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 {
 	unsigned int dstW, srcW, scale, half, blocks, x, y, i, j, k;
 	float invScaleY;
@@ -121,7 +121,7 @@ void __cdecl d3_ResampleTerrainSupermap(unsigned int* srcMap, int* dstMap)
 	}
 }
 
-char __cdecl d3_ExpandObjectBounds(void* obj, float* bounds)
+char d3_ExpandObjectBounds(void* obj, float* bounds)
 {
 	int* mesh;
 	float* v;
@@ -140,9 +140,9 @@ char __cdecl d3_ExpandObjectBounds(void* obj, float* bounds)
 	return 1;
 }
 
-void __cdecl d3_CalculateTriangleNormal(void*, void*, void*, float*);
+void d3_CalculateTriangleNormal(void*, void*, void*, float*);
 
-char __cdecl d3_ProjectObjectToSupermap(void* obj, void* smap)
+char d3_ProjectObjectToSupermap(void* obj, void* smap)
 {
 	int* mesh;
 	unsigned char flags;

@@ -1,14 +1,14 @@
 extern unsigned char g_slot_table[2];
 extern void* gm_CityEntity;
 
-int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_CheckEntityAgeLimit(unsigned int);
-int __cdecl gm_IsNpcEntityState(void*);
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+int gm_LookupEntityRecordById(int);
+int gm_CheckEntityAgeLimit(unsigned int);
+int gm_IsNpcEntityState(void*);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 
 /* ADDRESS: GOLDTL 0x005cf720 */
 /* ADDRESS: GOLDDE 0x005b1140 */
-int __cdecl gm_MatchesTargetFilter(unsigned int self, unsigned int candidate, unsigned char* p, int unused)
+int gm_MatchesTargetFilter(unsigned int self, unsigned int candidate, unsigned char* p, int unused)
 {
 	unsigned int off;
 	unsigned int idx;

@@ -8,10 +8,10 @@ typedef struct {
 	unsigned char b2 : 1;
 } S40fe00;
 
-void __cdecl evt_LogScriptError(void*, int, char*);
+void evt_LogScriptError(void*, int, char*);
 
 /* ADDRESS: GOLDDE 0x0040ec00 */
-int __cdecl SetBlocked(S40fe00** a1, char* blocked)
+int SetBlocked(S40fe00** a1, char* blocked)
 {
 	S40fe00* p;
 

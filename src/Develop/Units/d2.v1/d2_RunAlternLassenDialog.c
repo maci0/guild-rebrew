@@ -21,28 +21,28 @@ extern unsigned int dword_7e46ac;
 extern int dword_774654;
 extern int dword_772514;
 
-extern int __cdecl d2_OpenTargetPicker(char*, int, int, void*);
-extern void __cdecl d2_InitPlayerBar(int, char);
-extern int __cdecl d2_LoadForm(int, int, char*);
-extern void __cdecl d2_SetOverlayAnimation(int, int);
-extern void __cdecl d2_CenterDialogWindows(int);
-extern void __cdecl d2_SetForm(int, int);
-extern void __cdecl d2_InitWindowBounds(int);
-extern int __cdecl io_AppendText(int, ...);
-extern int __cdecl d2_GetWindowListItem(int, int, int);
-extern int __cdecl d2_CheckActionBlocker(int, int);
-extern int __cdecl d2_ShowModalMessageBox(char*, int);
+extern int d2_OpenTargetPicker(char*, int, int, void*);
+extern void d2_InitPlayerBar(int, char);
+extern int d2_LoadForm(int, int, char*);
+extern void d2_SetOverlayAnimation(int, int);
+extern void d2_CenterDialogWindows(int);
+extern void d2_SetForm(int, int);
+extern void d2_InitWindowBounds(int);
+extern int io_AppendText(int, ...);
+extern int d2_GetWindowListItem(int, int, int);
+extern int d2_CheckActionBlocker(int, int);
+extern int d2_ShowModalMessageBox(char*, int);
 struct f8_s {
     int mask;
     int b;
 };
 
-extern int __cdecl ai_FindEntityInFavorRange(unsigned short*, int, struct f8_s, int, float, int*);
-extern int __cdecl cm_SendCopyEntityData(char*);
-extern int __cdecl sub_4c4450(int);
-extern int __cdecl main_RunFrameLoop(int, int);
-extern int __cdecl io_FormatTextBuffer(char*, int, ...);
-extern void __cdecl d2_DestroyForm(int);
+extern int ai_FindEntityInFavorRange(unsigned short*, int, struct f8_s, int, float, int*);
+extern int cm_SendCopyEntityData(char*);
+extern int sub_4c4450(int);
+extern int main_RunFrameLoop(int, int);
+extern int io_FormatTextBuffer(char*, int, ...);
+extern void d2_DestroyForm(int);
 
 struct entry_s {
     unsigned char data[0x21c];
@@ -56,7 +56,7 @@ struct hand_s {
 
 /* ADDRESS: GOLDTL 0x0058f6a0 */
 /* ADDRESS: GOLDDE 0x00575360 */
-void __cdecl d2_RunAlternLassenDialog(const unsigned char* entity)
+void d2_RunAlternLassenDialog(const unsigned char* entity)
 {
     unsigned long query[20];
     char msg[0xf8];

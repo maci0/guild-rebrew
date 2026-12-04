@@ -3,7 +3,7 @@
 typedef void (__stdcall* MSX_STOP_SAMPLE_PROC)(int);
 
 /* Inferred name: validates and stops an allocated sample handle. */
-int __cdecl msx_StopSamplePlayback(int key)
+int msx_StopSamplePlayback(int key)
 {
 	int r = 0;
 

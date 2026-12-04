@@ -19,14 +19,14 @@ extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-void __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
-void __cdecl d2_SetElementEnabled(int, int);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl d2_RunRentGraveDialog(char*, int, unsigned char);
-int __cdecl main_RunFrameLoop(void*, int);
+void d2_CreateButtonRow(int, int, int*, int, ...);
+void d2_SetElementEnabled(int, int);
+void d2_SetFormVisibility(int, int);
+int d2_RunRentGraveDialog(char*, int, unsigned char);
+int main_RunFrameLoop(void*, int);
 
 /* ADDRESS: GOLDDE 0x00572950 */
-void __cdecl d2_RunRentAGraveMenu(char* input, Req* s)
+void d2_RunRentAGraveMenu(char* input, Req* s)
 {
 	int ids[2];
 	int ok;

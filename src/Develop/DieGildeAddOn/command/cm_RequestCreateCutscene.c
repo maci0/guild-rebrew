@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/command/command.h"
-int __cdecl cm_EnqueueClientPacket(void*);
+int cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDTL 0x004c59b0 */
-void __cdecl cm_RequestCreateCutscene(void* source)
+void cm_RequestCreateCutscene(void* source)
 {
 	char buf[0x9c];
 

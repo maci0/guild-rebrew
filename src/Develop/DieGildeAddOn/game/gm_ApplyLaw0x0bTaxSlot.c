@@ -4,11 +4,11 @@ extern float flt_0_0;
 extern int gm_QueuedCommandCount;
 extern int g_99f7f0;
 
-int __cdecl gm_GetLawEntry(int k, int* info);
-void __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, int c, int d);
+int gm_GetLawEntry(int k, int* info);
+void cm_RequestTransferCurrencyNoKill(int a, int b, int c, int d);
 
 /* ADDRESS: GOLDDE 0x004e85a0 */
-int __cdecl gm_ApplyLaw0x0bTaxSlot(unsigned short id, unsigned char* s, unsigned char flags)
+int gm_ApplyLaw0x0bTaxSlot(unsigned short id, unsigned char* s, unsigned char flags)
 {
 	int info[9];
 	int i;

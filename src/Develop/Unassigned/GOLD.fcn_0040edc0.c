@@ -1,10 +1,10 @@
-int __cdecl m_is_tracked(void *);
-void __cdecl d3_DestroyEffect(int);
-void __cdecl evt_LogScriptError(int, int, int);
+int m_is_tracked(void *);
+void d3_DestroyEffect(int);
+void evt_LogScriptError(int, int, int);
 
 extern char * evt_CurrentScript;
 /* ADDRESS: GOLD 0x0040edc0 */
-int __cdecl ecmd_KillParticle(int *p)
+int ecmd_KillParticle(int *p)
 {
 	int g;
 

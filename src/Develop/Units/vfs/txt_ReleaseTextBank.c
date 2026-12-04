@@ -3,10 +3,10 @@ extern int txt_TextBankBuffers[];
 extern int txt_TextBankBuffers[];
 
 
-int __cdecl m_FreeTracked(int);
+int m_FreeTracked(int);
 
 /* ADDRESS: GOLDDE 0x00427610 */
-void __cdecl txt_ReleaseTextBank(int bankName)
+void txt_ReleaseTextBank(int bankName)
 {
 	int i;
 	int x;

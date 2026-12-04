@@ -5,16 +5,16 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl d3_GetContextIndex(int);
-void __cdecl d3_SelectSceneContext(int, int);
-char* __cdecl d3_CreateSceneModelObject(int, float*, float*, char*);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int d3_GetContextIndex(int);
+void d3_SelectSceneContext(int, int);
+char* d3_CreateSceneModelObject(int, float*, float*, char*);
 
 
 
 /* ADDRESS: GOLDTL 0x004cc030 */
 /* ADDRESS: GOLDDE 0x004b9810 */
-int __cdecl cm_ExSwapEntityModel(char* cmd, char* result)
+int cm_ExSwapEntityModel(char* cmd, char* result)
 {
 	ENTITY_SLOT* o;
 	char* n;

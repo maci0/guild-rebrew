@@ -6,12 +6,12 @@ extern Rec7dc6e0 g_7dc6e0[64];
 extern float d3_TwoPi;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d3_TransformPoint(char*, float*, float*);
-void __cdecl d3_SetNodePosition(char*, int*);
+void d3_TransformPoint(char*, float*, float*);
+void d3_SetNodePosition(char*, int*);
 
 /* ADDRESS: GOLDTL 0x00546480 */
 /* ADDRESS: GOLDDE 0x0052cb00 */
-void __cdecl he_ArrangeEntityMarkers(char* entity)
+void he_ArrangeEntityMarkers(char* entity)
 {
 	Rec7dc6e0* list[32];
 	Rec7dc6e0* slot;

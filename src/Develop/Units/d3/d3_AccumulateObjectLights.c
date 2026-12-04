@@ -6,10 +6,10 @@ typedef struct D3_LIGHT_ACCUM_QUERY {
 	unsigned char flag;
 } D3_LIGHT_ACCUM_QUERY;
 
-void __cdecl d3_BuildViewMatrix(char* source, char* view, int flags, float* out);
+void d3_BuildViewMatrix(char* source, char* view, int flags, float* out);
 
 /* ADDRESS: GOLD 0x004522a0 */
-char __cdecl d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
+char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 {
 	int* mesh;
 	unsigned int i;

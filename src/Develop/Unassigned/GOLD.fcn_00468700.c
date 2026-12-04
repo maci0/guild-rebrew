@@ -1,6 +1,6 @@
-extern int __cdecl unzlocal_GetCurrentFileInfoInternal(char *, char *, char *, int, int, int, int, int, int);
+extern int unzlocal_GetCurrentFileInfoInternal(char *, char *, char *, int, int, int, int, int, int);
 /* ADDRESS: GOLD 0x00468700 */
-int __cdecl unz_ReadCurrentFileMetadata(char *p, int value, unsigned int count)
+int unz_ReadCurrentFileMetadata(char *p, int value, unsigned int count)
 {
     int result;
     if (!p || !value || *(int *)(p + 0x7c))

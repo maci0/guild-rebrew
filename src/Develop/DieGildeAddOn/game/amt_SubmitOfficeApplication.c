@@ -5,9 +5,9 @@ extern char str_Amtsbewerbung[14];
 
 typedef struct { int v[6]; } OFFICE_APPLICATION_BLOCK;
 
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_SendTraceEnd(char* s);
-int __cdecl cm_SendAssignOffice(void* info);
+void cm_SendLogAction(char* s);
+void cm_SendTraceEnd(char* s);
+int cm_SendAssignOffice(void* info);
 
 typedef struct
 {
@@ -23,7 +23,7 @@ extern OFFICE_ROLE_TEMPLATE g_office_role_templates[40];
 
 /* Inferred name; native Gold office application command. */
 /* ADDRESS: GOLD 0x004e6180 */
-int __cdecl amt_SubmitOfficeApplication(char* entityRecord, int officeKind)
+int amt_SubmitOfficeApplication(char* entityRecord, int officeKind)
 {
 	OFFICE_APPLICATION_INFO info;
 	int i;

@@ -7,15 +7,15 @@
 extern DISPLAY_ADAPTER_INFO* g_6b5dd0;
 extern unsigned int g_6b5de8;
 
-int __cdecl io_ReadRegistryString(int, const char*, char*);
-char __cdecl d3_ParseGuid(char*, unsigned long*);
+int io_ReadRegistryString(int, const char*, char*);
+char d3_ParseGuid(char*, unsigned long*);
 
 
 /* Reads the saved display adapter and mode from the registry; returns 1
  * when both are still available. */
 /* ADDRESS: GOLDTL 0x0041b290 */
 /* ADDRESS: GOLDDE 0x00418fd0 */
-char __cdecl d3_LoadSavedDisplayConfig(unsigned int* adapter, int* mode)
+char d3_LoadSavedDisplayConfig(unsigned int* adapter, int* mode)
 {
 	int h;
 	unsigned int i;

@@ -19,23 +19,23 @@ extern char* lpObjektePROT;
 extern unsigned char d2_WindowElementIdView[];
 extern int g_775334;
 
-void __cdecl d2_SetForm(int, int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_AddWindowField(int, int, int, int, int);
-int __cdecl d2_GetControlValue(int);
-void __cdecl d2_CreateGuiWindow(int, int, int, int);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
-void __cdecl d2_SetElementFont(int, int);
-int __cdecl gm_MapEntityToCategorySlot(int);
-void __cdecl d2_AddDisplayCounter(int, int);
-float __cdecl gm_GetEntityHealthRatio(char*);
+void d2_SetForm(int, int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
+int io_AppendText(char*, ...);
+int d2_AddWindowField(int, int, int, int, int);
+int d2_GetControlValue(int);
+void d2_CreateGuiWindow(int, int, int, int);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+int d2_AddElementToWindow(int, int, int, int);
+int d2_CreateChildWindow(int, int, int, int, int, int);
+void d2_SetElementFont(int, int);
+int gm_MapEntityToCategorySlot(int);
+void d2_AddDisplayCounter(int, int);
+float gm_GetEntityHealthRatio(char*);
 
 /* ADDRESS: GOLDTL 0x005c6a10 */
 /* ADDRESS: GOLDDE 0x005a8c90 */
-unsigned int __cdecl d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
+unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 {
 	OBJECT_INSTANCE* item;
 	int* list;

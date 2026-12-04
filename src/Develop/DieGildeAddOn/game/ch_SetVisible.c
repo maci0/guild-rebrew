@@ -2,13 +2,13 @@
 #include "Develop/Units/Error/error_message.h"
 
 extern char g_675328[];
-char __cdecl d3_SetSubtreeVisible(void* model, int visible);
-char __cdecl d3_SetObjectVisible(void* model, int visible);
-void __cdecl d3_UpdateObjectLighting(int model);
+char d3_SetSubtreeVisible(void* model, int visible);
+char d3_SetObjectVisible(void* model, int visible);
+void d3_UpdateObjectLighting(int model);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00402480 */
-void __cdecl ch_SetVisible(char* character, int visible)
+void ch_SetVisible(char* character, int visible)
 {
     if (character == 0 || *(int*) (character + 0x34) == 0) {
         ReportClientMessage("ch_SetVisible(): invalid character");
@@ -40,7 +40,7 @@ void __cdecl ch_SetVisible(char* character, int visible)
 #else
 /* ADDRESS: GOLDTL 0x00402a00 */
 /* ADDRESS: GOLDDE 0x004022c0 */
-void __cdecl ch_SetVisible(char* e, int on)
+void ch_SetVisible(char* e, int on)
 {
 	if (e != 0 && *(void**) (e + 0x34) != 0) {
 		d3_SetSubtreeVisible(*(void**) (e + 0x34), on);

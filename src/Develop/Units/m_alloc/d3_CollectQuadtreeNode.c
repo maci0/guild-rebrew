@@ -11,7 +11,7 @@ typedef struct Link {
 extern char g_633db4[];
 
 
-char __cdecl d3_CollectQuadtreeNode(char* e, char* ctx)
+char d3_CollectQuadtreeNode(char* e, char* ctx)
 {
 	char* d;
 	Link* n;

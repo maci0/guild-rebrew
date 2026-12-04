@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_6b5cbc[];
 extern char g_676958[];
-int __cdecl evt_LogScriptError(void*, int, char*);
-int __cdecl d3_FindSceneObject(int, int, int, int);
-void __cdecl d3_CreateFlightAnimation(int, int, int, int*);
+int evt_LogScriptError(void*, int, char*);
+int d3_FindSceneObject(int, int, int, int);
+void d3_CreateFlightAnimation(int, int, int, int*);
 
 #if defined(REBREW_GOLD)
-char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
+char* d3_FindSceneObjectGold(char*, int, char*, char*);
 #define g_6b5cbc ((char*) &d3_CameraAnimating)
 #define g_676958 ((char*) 0x5f28d8)
 #define OBJECT_FLIGHT_TASK 0x21f8
@@ -19,7 +19,7 @@ char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
 
 /* ADDRESS: GOLDTL 0x0040f7c0 */
 /* ADDRESS: GOLDDE 0x0040e5c0 */
-int __cdecl ObjectFlight(int* a1, int* a2, int* a3, int* a4, int* a5, int* a6, int* a7)
+int ObjectFlight(int* a1, int* a2, int* a3, int* a4, int* a5, int* a6, int* a7)
 {
 	int values[5];
 	int i;

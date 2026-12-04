@@ -32,22 +32,22 @@ extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern char g_6ac4c8[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl gs_CollectEvidenceIndicesForTarget(int, int*, unsigned short);
-void __cdecl d2_SortCrimeRecordsByKind(int n, Rec5bfd* arr);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_ShowWrappedText(int, int, int, int, int);
-int __cdecl gm_GetLawEntry(int, Stat5bfd*);
-int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
-int __cdecl gm_CheckPrivilege(int, unsigned short*, int*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int gs_CollectEvidenceIndicesForTarget(int, int*, unsigned short);
+void d2_SortCrimeRecordsByKind(int n, Rec5bfd* arr);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_SetOverlayAnimation(int, int);
+int io_AppendText(char*, ...);
+void d2_ShowWrappedText(int, int, int, int, int);
+int gm_GetLawEntry(int, Stat5bfd*);
+int d2_AddElementToWindow(int x, int y, int id, int win);
+int gm_CheckPrivilege(int, unsigned short*, int*);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005a2230 */
-void __cdecl d2_ShowBeweiseDetails(unsigned short* who, unsigned short* e)
+void d2_ShowBeweiseDetails(unsigned short* who, unsigned short* e)
 {
 	int h;
 	Stat5bfd st;

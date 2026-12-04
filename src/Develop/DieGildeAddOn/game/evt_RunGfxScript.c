@@ -7,14 +7,14 @@ extern int evt_ActiveContextId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 
-void __cdecl d3_SelectSceneContext(int, int);
+void d3_SelectSceneContext(int, int);
 
 
 /* Runs a script until it blocks, with the script pushed as the current one
  * for the duration. */
 /* ADDRESS: GOLDTL 0x00429670 */
 /* ADDRESS: GOLDDE 0x00424090 */
-void __cdecl evt_RunGfxScript(char* s)
+void evt_RunGfxScript(char* s)
 {
 	int saved;
 	char* c;

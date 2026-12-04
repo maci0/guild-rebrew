@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 /* ADDRESS: GOLDTL 0x0043bc00 */
 /* ADDRESS: GOLDDE 0x00434990 */
-void __cdecl d3_SetFloorRenderFlags(char a, char b)
+void d3_SetFloorRenderFlags(char a, char b)
 {
 	*(char*) &d3_FloorMipmapEnabled = a;
 	*(char*) ((int) &d3_FloorMipmapEnabled + 1) = b;

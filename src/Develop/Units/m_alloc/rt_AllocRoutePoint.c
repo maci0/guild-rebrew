@@ -12,13 +12,13 @@ struct RT_POINT_NODE {
 
 extern char g_6816dc[];
 
-RT_POINT_NODE* __cdecl m_alloc(int, char*);
+RT_POINT_NODE* m_alloc(int, char*);
 
 
 /* ADDRESS: GOLD 0x004bd950 */
 /* ADDRESS: GOLDTL 0x004be1f0 */
 /* ADDRESS: GOLDDE 0x004abd70 */
-RT_POINT_NODE* __cdecl rt_AllocRoutePoint(RT_POINT_NODE* head)
+RT_POINT_NODE* rt_AllocRoutePoint(RT_POINT_NODE* head)
 {
 	int n;
 	RT_POINT_NODE* last;

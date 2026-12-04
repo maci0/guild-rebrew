@@ -5,7 +5,7 @@ extern float flt_0_0;
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
 /* ADDRESS: GOLDDE 0x00405420 */
-void __cdecl ch_ExecPlayAnimation(CH_ACTION* t)
+void ch_ExecPlayAnimation(CH_ACTION* t)
 {
 	char* e;
 	char* s;

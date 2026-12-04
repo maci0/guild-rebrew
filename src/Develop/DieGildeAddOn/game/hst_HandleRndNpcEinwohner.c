@@ -4,19 +4,19 @@ extern char gm_EntityIdField[];
 
 
 
-void* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl hst_SplitFormatPrefix(char*, char*, char**, int*);
-int __cdecl atoi(char*);
-int __cdecl hst_IsCandidateUnlisted(int);
-int __cdecl gm_IsSlotActiveBuilding(int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
+void* gm_LookupEntityRecordById(int);
+void hst_SplitFormatPrefix(char*, char*, char**, int*);
+int atoi(char*);
+int hst_IsCandidateUnlisted(int);
+int gm_IsSlotActiveBuilding(int);
+void io_FormatTextBuffer(void*, int, ...);
 
 /* The reference builds a frame (push ebp; mov ebp,esp; sub esp,0x20c) and
  * addresses the 0x200 scratch buffer off ebp; section 13 of
  * archived docs/msvc6-c-shapes.md. */
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049dd30 */
-int __cdecl hst_HandleRndNpcEinwohner(int selectionMode, int pairs, int idx, char* text, int out)
+int hst_HandleRndNpcEinwohner(int selectionMode, int pairs, int idx, char* text, int out)
 {
 	char buf[0x200];
 	char* entityRecord = 0;

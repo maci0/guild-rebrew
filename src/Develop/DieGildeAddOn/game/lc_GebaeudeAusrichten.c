@@ -88,34 +88,34 @@ extern int g_6a2594;
 extern char str_empty;
 extern char d3_GroupsPath[256];
 
-int __cdecl gm_RandomMod(int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-char* __cdecl _strupr(char*);
-int __cdecl lc_GetBauplatzPrefix(int, char*);
-int __cdecl d3_CollectUnusedSceneObjects(char*, void**);
-void* __cdecl d3_FindNearestSceneObject(float*, void**);
-void __cdecl d3_ComputeObjectYawToTarget(float*, char*);
-void __cdecl d3_TransformPoint(char*, float*, float*);
-void* __cdecl d3_LoadObjectFile(char*, int, int);
-int __cdecl vfs_ResolvePath(char*, int, int, char*);
-void __cdecl d3_SetNodePosition(char*, float*);
-void __cdecl d3_SetObjectRotation(char*, float*);
-void __cdecl d3_ApplyObjectAnimation(char*, char*, int);
-void __cdecl d3_ObjectNoopStub(char*);
-char __cdecl d3_DestroyObject(char*);
-void __cdecl d3_ChangeObjectTransparency(char*, char*, Key4_5988b0);
-void __cdecl d2_ShowStatusBanner(char*);
-void __cdecl ReportClientMessage(char*);
-void __cdecl io_ClearInputButtonFlags(char);
-void __cdecl UpdateSceneLighting(unsigned char);
-int __cdecl gm_CalcBuildingCost(int, int);
-char __cdecl d3sm_RaycastScreenPoint(int, int, int, int*, int*);
-char __cdecl d3_GridPointToWorld(char*, int, int, float*);
-void* __cdecl d2_RunCityScrollMapDialog(int, char*, int, void*, int);
-int __cdecl main_RunFrameLoop(int, int);
+int gm_RandomMod(int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+void io_FormatTextBuffer(char*, int, ...);
+int d2_ShowModalMessageBox(char*, int);
+char* _strupr(char*);
+int lc_GetBauplatzPrefix(int, char*);
+int d3_CollectUnusedSceneObjects(char*, void**);
+void* d3_FindNearestSceneObject(float*, void**);
+void d3_ComputeObjectYawToTarget(float*, char*);
+void d3_TransformPoint(char*, float*, float*);
+void* d3_LoadObjectFile(char*, int, int);
+int vfs_ResolvePath(char*, int, int, char*);
+void d3_SetNodePosition(char*, float*);
+void d3_SetObjectRotation(char*, float*);
+void d3_ApplyObjectAnimation(char*, char*, int);
+void d3_ObjectNoopStub(char*);
+char d3_DestroyObject(char*);
+void d3_ChangeObjectTransparency(char*, char*, Key4_5988b0);
+void d2_ShowStatusBanner(char*);
+void ReportClientMessage(char*);
+void io_ClearInputButtonFlags(char);
+void UpdateSceneLighting(unsigned char);
+int gm_CalcBuildingCost(int, int);
+char d3sm_RaycastScreenPoint(int, int, int, int*, int*);
+char d3_GridPointToWorld(char*, int, int, float*);
+void* d2_RunCityScrollMapDialog(int, char*, int, void*, int);
+int main_RunFrameLoop(int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x57e060: addresses read from its body (D18) */
 #define ADDR_67F0C0 0x789e60
@@ -124,7 +124,7 @@ int __cdecl main_RunFrameLoop(int, int);
 #endif
 /* ADDRESS: GOLDTL 0x005988b0 */
 /* ADDRESS: GOLDDE 0x0057e060 */
-int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
+int lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 {
 	LC_GEBAEUDE_FRAME f;
 	float dx;

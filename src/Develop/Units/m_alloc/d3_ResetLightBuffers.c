@@ -7,10 +7,10 @@ extern int g_6b8700;
 #include "Develop/Units/d3/client_lighting.h"
 
 
-void __cdecl m_FreeTracked(int);
+void m_FreeTracked(int);
 
 /* ADDRESS: GOLDDE 0x004466f0 */
-void __cdecl d3_ResetLightBuffers(void)
+void d3_ResetLightBuffers(void)
 {
 	d3_LightSortCount = 0;
 	d3_MaxLightListCount = 0;

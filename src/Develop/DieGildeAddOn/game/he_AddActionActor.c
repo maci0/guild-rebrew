@@ -2,7 +2,7 @@
 
 
 /* ADDRESS: GOLDDE 0x00512210 */
-void __cdecl he_AddActionActor(int slot_idx, char* action)
+void he_AddActionActor(int slot_idx, char* action)
 {
 	char* rec;
 	int i;

@@ -2,11 +2,11 @@
 __declspec(dllimport) void __stdcall AIL_start_sample(int);
 
 
-int __cdecl msx_FindSampleHandleIndex(int);
+int msx_FindSampleHandleIndex(int);
 typedef void (__stdcall* fcn_0042a7f0_f)(int);
 
 /* ADDRESS: GOLDDE 0x00425020 */
-int __cdecl msx_StartSample(int a1)
+int msx_StartSample(int a1)
 {
 	int r = 0;
 

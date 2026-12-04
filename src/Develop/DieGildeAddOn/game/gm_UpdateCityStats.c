@@ -19,10 +19,10 @@ extern float g_773d54, g_99ec14;
 
 #pragma intrinsic(memcpy)
 
-float __cdecl gm_GetCityStatsSummary(char* p);
+float gm_GetCityStatsSummary(char* p);
 
 /* ADDRESS: GOLDTL 0x004fb2c0 */
-int __cdecl gm_UpdateCityStats(void)
+int gm_UpdateCityStats(void)
 {
 	float buf[10];
 	float v;

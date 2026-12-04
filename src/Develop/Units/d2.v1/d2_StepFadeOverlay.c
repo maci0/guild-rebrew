@@ -15,10 +15,10 @@ typedef struct {
 
 extern int g_77250c;
 
-void __cdecl fcn_0047cec0(void*, void*, void*, short, short, short);
+void fcn_0047cec0(void*, void*, void*, short, short, short);
 
 /* ADDRESS: GOLD 0x00476100 */
-void __cdecl d2_StepFadeOverlay(FadeOverlay* s)
+void d2_StepFadeOverlay(FadeOverlay* s)
 {
 	int row;
 

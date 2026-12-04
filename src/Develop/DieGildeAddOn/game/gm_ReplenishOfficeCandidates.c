@@ -7,25 +7,25 @@ extern int g_664e28[3];
 extern int g_6653bc;
 extern unsigned char gm_ActiveTownIndex;
 
-void __cdecl gm_RandomizeIntArray(int, int *);
-int __cdecl _ftol(void);
-int __cdecl gm_RandomMod(int);
-int __cdecl gm_GetRangeStatId(int, int);
-int __cdecl gm_IsInRange(int);
-int __cdecl cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
-void __cdecl cm_StepCommandQueue(void);
-float __cdecl gm_RandomFloat01(void);
-char *__cdecl cm_GetCommandResult(int);
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
+void gm_RandomizeIntArray(int, int *);
+int _ftol(void);
+int gm_RandomMod(int);
+int gm_GetRangeStatId(int, int);
+int gm_IsInRange(int);
+int cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
+void cm_StepCommandQueue(void);
+float gm_RandomFloat01(void);
+char *cm_GetCommandResult(int);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, int *);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
+void cm_AppendPacketFieldDelta(int, int, int, int *);
+void cm_RequestChangeAttribute(void);
+void cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLD 0x4ad7a0 */
 /* ADDRESS: GOLDDE 0x0049bc00 */
 /* ADDRESS: GOLD 0x004ad7a0 */
-void __cdecl gm_ReplenishOfficeCandidates(void)
+void gm_ReplenishOfficeCandidates(void)
 {
 	int cnt;
 	int seven;

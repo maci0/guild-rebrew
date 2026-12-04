@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl hst_ParseText_Fake_2nd_Pass(int, int);
+int hst_ParseText_Fake_2nd_Pass(int, int);
 
 
 /* ADDRESS: GOLDTL 0x004b2dd0 */
 /* ADDRESS: GOLDDE 0x004a10f0 */
-int __cdecl hst_ParseTextPasses(int a, int b, int c)
+int hst_ParseTextPasses(int a, int b, int c)
 {
 	if (hst_ParseText_Fake_1st_Pass(a, b + 1) == 0)
 		return 0;
@@ -20,19 +20,19 @@ int __cdecl hst_ParseTextPasses(int a, int b, int c)
 #if defined(REBREW_GOLD)
 #include <string.h>
 
-int __cdecl hst_ReadNextChronicleEntry(int, char*, int);
-int __cdecl d2_CreateScrollPerga(void);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
-void __cdecl d2_UpdateScrollPerga(void);
-int __cdecl main_RunFrameLoop(int, unsigned int);
-void __cdecl d2_DestroyScrollPerga(void);
+int hst_ReadNextChronicleEntry(int, char*, int);
+int d2_CreateScrollPerga(void);
+void d2_SetOverlayAnimation(int, int);
+int d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_AddWindowScrollButtons(int, int, int, int, int);
+void d2_UpdateScrollPerga(void);
+int main_RunFrameLoop(int, unsigned int);
+void d2_DestroyScrollPerga(void);
 
 /* Corresponding TL routine is d2_ShowHistoryScrollDialog. */
 /* ADDRESS: GOLD 0x004b36d0 */
-void __cdecl d2_ShowHistoryScrollDialog(int arg)
+void d2_ShowHistoryScrollDialog(int arg)
 {
     char text[0x1fb8], name[0x100];
     int h, w;

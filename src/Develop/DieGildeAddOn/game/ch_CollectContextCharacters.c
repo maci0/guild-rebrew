@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __cdecl ch_SetVisible(char*, int);
+void ch_SetVisible(char*, int);
 
 // SIZE 0x21c
 struct s_7f4ca0 {
@@ -13,7 +13,7 @@ struct s_7f4ca0 {
 
 
 /* ADDRESS: GOLDDE 0x00519380 */
-void __cdecl ch_CollectContextCharacters(char* b)
+void ch_CollectContextCharacters(char* b)
 {
 	struct s_7f4ca0** out;
 	int i;

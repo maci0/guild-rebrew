@@ -1,8 +1,8 @@
 typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
 
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-unsigned int __cdecl vfs_fwrite(void*, int, int, void*);
+void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
+unsigned int vfs_fwrite(void*, int, int, void*);
 #include "Develop/Units/vfs/vfs.h"
 
 struct rec_4ac9c0 {
@@ -26,7 +26,7 @@ struct hist_4ac9c0 {
 /* ADDRESS: GOLD 0x004ac8a0 */
 /* ADDRESS: GOLDTL 0x004ac9c0 */
 /* ADDRESS: GOLDDE 0x0049ad00 */
-int __cdecl hmt_WriteHistoricalDfn(struct hist_4ac9c0* h)
+int hmt_WriteHistoricalDfn(struct hist_4ac9c0* h)
 {
 	int magic;
 	void* f;

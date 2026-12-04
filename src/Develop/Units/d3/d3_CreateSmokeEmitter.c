@@ -9,9 +9,9 @@ typedef struct {
     unsigned char d;
 } Bytes4;
 
-int* __cdecl d3_CreateParticleSystem(int n, const char* name, Bytes4 f, int a, int b, void (__cdecl* cb)(void));
-void __cdecl d3_SetEffectPosition(int* s, float* pos);
-void __cdecl d3_UpdateSmokeParticles(void);
+int* d3_CreateParticleSystem(int n, const char* name, Bytes4 f, int a, int b, void (* cb)(void));
+void d3_SetEffectPosition(int* s, float* pos);
+void d3_UpdateSmokeParticles(void);
 extern volatile int gm_GameTicks;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -25,7 +25,7 @@ extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDTL 0x00418000 */
 /* ADDRESS: GOLDDE 0x00415e00 */
-int* __cdecl d3_CreateSmokeEmitter(int a1, float* pos, int n, int a4, int a5, int v0, float f6,
+int* d3_CreateSmokeEmitter(int a1, float* pos, int n, int a4, int a5, int v0, float f6,
     int v2, float f8, float* p, int v3, int timeStep, Bytes4 color)
 {
     Bytes4 f;

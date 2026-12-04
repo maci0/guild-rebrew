@@ -31,12 +31,12 @@ struct house {
 
 extern pos14_7f4c00 gm_GameTime;
 
-void __cdecl cm_SendCopyEntityData(struct msg*);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
+void cm_SendCopyEntityData(struct msg*);
+void io_FormatTextBuffer(char*, int, ...);
+int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 
 /* ADDRESS: GOLDDE 0x00562250 */
-void __cdecl he_SendZigeunerMsg9e(struct house* a, struct house* b)
+void he_SendZigeunerMsg9e(struct house* a, struct house* b)
 {
 	struct msg m;
 	char name[0x64];

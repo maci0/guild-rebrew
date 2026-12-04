@@ -16,22 +16,22 @@ extern int lpGebaeudePROT;
 extern unsigned char gm_ActiveTownIndex;
 extern char gm_GameTime[];
 
-void __cdecl he_FreeAction(char*);
-int __cdecl gm_AddTime(char*, int, int, int);
-int __cdecl cm_SendSetHE(int, char*);
-float __cdecl gm_GetCityStatsSummary(char*);
-double __cdecl gm_RandomFloat01(void);
-int __cdecl gm_RandomMod(unsigned short);
-int __cdecl cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
-int __cdecl cm_GetCommandStatus(int);
-char* __cdecl cm_GetCommandResult(int);
-void __cdecl cm_RequestSetWohnsitz(int, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void __cdecl cm_BeginPacketFieldDelta(char*, int);
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl gm_GetBuildingSlotLimits(int, int*);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
+void he_FreeAction(char*);
+int gm_AddTime(char*, int, int, int);
+int cm_SendSetHE(int, char*);
+float gm_GetCityStatsSummary(char*);
+double gm_RandomFloat01(void);
+int gm_RandomMod(unsigned short);
+int cm_RequestAllocSpieler(int, int, int, int, int, int, int, int);
+int cm_GetCommandStatus(int);
+char* cm_GetCommandResult(int);
+void cm_RequestSetWohnsitz(int, int);
+void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
+void cm_BeginPacketFieldDelta(char*, int);
+void cm_AppendPacketFieldDelta(int, int, int, void*);
+void cm_RequestChangeAttribute(void);
+int gm_GetBuildingSlotLimits(int, int*);
+float gm_ApplyEntityHealthDelta(unsigned short, int);
 
 #pragma pack(push, 1)
 typedef struct {
@@ -50,7 +50,7 @@ extern int gm_SlotTableKindView[768];
 
 /* ADDRESS: GOLDTL 0x00556170 */
 /* ADDRESS: GOLDDE 0x0053c520 */
-void __cdecl he_RunCityPopulationEvent(char* p)
+void he_RunCityPopulationEvent(char* p)
 {
 	float ts[0xa];
 	int limits[2];

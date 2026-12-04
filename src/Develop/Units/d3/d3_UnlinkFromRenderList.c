@@ -2,7 +2,7 @@
 extern char g_1040960[];
 
 /* ADDRESS: GOLDDE 0x00447c50 */
-void __cdecl d3_UnlinkFromRenderList(char* node)
+void d3_UnlinkFromRenderList(char* node)
 {
 	char* owner;
 

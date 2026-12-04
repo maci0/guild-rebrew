@@ -12,15 +12,15 @@ extern char* gm_CityEntity;
 extern float g_100a0a0;
 extern float g_100a0c0[];
 
-char* __cdecl gm_FindPublicTreasury(int k);
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_SendTraceEnd(char* s);
-void __cdecl cm_RequestMoveCredits(int a, int b, char c, int n);
-void __cdecl cm_SendCopyEntityData(char* msg);
-int __cdecl amt_ExecGebaeudeBauen(char* a1, char* a2, char* a3);
+char* gm_FindPublicTreasury(int k);
+void cm_SendLogAction(char* s);
+void cm_SendTraceEnd(char* s);
+void cm_RequestMoveCredits(int a, int b, char c, int n);
+void cm_SendCopyEntityData(char* msg);
+int amt_ExecGebaeudeBauen(char* a1, char* a2, char* a3);
 
 /* ADDRESS: GOLDDE 0x0048cf00 */
-int __cdecl ai_RunBaumeister(char* entity, char* a2, char* a3)
+int ai_RunBaumeister(char* entity, char* a2, char* a3)
 {
 	char msg[0xf8];
 	char* b;

@@ -8,13 +8,13 @@ typedef Slot_779d00 Slot;
 extern Slot_779d00 main_CameraBookmarks[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
-int __cdecl gm_SearchTable67(int);
-int __cdecl gm_FindRecordById(int);
-char __cdecl gm_GetEntityUiFlags(int, int, int, int);
-void __cdecl d2_ClearBookmarkSlot(Slot*);
+int gm_SearchTable67(int);
+int gm_FindRecordById(int);
+char gm_GetEntityUiFlags(int, int, int, int);
+void d2_ClearBookmarkSlot(Slot*);
 
 /* ADDRESS: GOLDDE 0x00577930 */
-void __cdecl d2_PruneBookmarkSlots(void)
+void d2_PruneBookmarkSlots(void)
 {
 	int i;
 	int x;

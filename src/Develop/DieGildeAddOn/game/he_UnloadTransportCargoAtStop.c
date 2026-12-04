@@ -10,21 +10,21 @@ typedef struct Slots {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_664174;
 
-int* __cdecl gm_GetChainNodeAtIndex(int, int);
-char* __cdecl gm_SearchTable67(int);
-int __cdecl gm_CollectBuildingStock(char*, Slots*, int);
-int __cdecl gm_CalcEntityInventoryStats(char*, Slots*);
-char* __cdecl gm_FindCityItemHolder(int);
-char* __cdecl gm_QueryEntities(int, int, int, ...);
-int __cdecl gm_GetMsgField(char*, char*);
-int __cdecl gm_eval_SlotVoll(char*, int, int);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
-int __cdecl gm_GetSeasonTreasury(char*, int);
-int __cdecl cm_SendSellObjekt(int, int, int, int, int, int);
+int* gm_GetChainNodeAtIndex(int, int);
+char* gm_SearchTable67(int);
+int gm_CollectBuildingStock(char*, Slots*, int);
+int gm_CalcEntityInventoryStats(char*, Slots*);
+char* gm_FindCityItemHolder(int);
+char* gm_QueryEntities(int, int, int, ...);
+int gm_GetMsgField(char*, char*);
+int gm_eval_SlotVoll(char*, int, int);
+float gm_GetSeasonPrice(int, unsigned char);
+int gm_GetSeasonTreasury(char*, int);
+int cm_SendSellObjekt(int, int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004c0240 */
 /* ADDRESS: GOLDDE 0x004addc0 */
-void __cdecl he_UnloadTransportCargoAtStop(OBJECT_INSTANCE* route, int difficulty)
+void he_UnloadTransportCargoAtStop(OBJECT_INSTANCE* route, int difficulty)
 {
 	char* rec;
 	char* t;

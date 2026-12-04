@@ -19,18 +19,18 @@ typedef struct Msg {
 } Msg;
 // SIZE 0x18
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int, int, int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl ai_SelectBestMethod(int, int, int, void*, void*);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl cm_SendSlotAddNCta(void*);
-int __cdecl gm_RandomMod(int);
-int __cdecl ai_FindEntityInFavorRange(char*, int, F8, int, float, int*);
-void __cdecl gm_ResolveEntityById(void**, int, int, int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int, int, int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
+int ai_SelectBestMethod(int, int, int, void*, void*);
+void cm_RequestChangeBits(int, int, int, int, int);
+void cm_SendSlotAddNCta(void*);
+int gm_RandomMod(int);
+int ai_FindEntityInFavorRange(char*, int, F8, int, float, int*);
+void gm_ResolveEntityById(void**, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0048e5b0 */
 /* ADDRESS: GOLDDE 0x0047d480 */
-int __cdecl ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, char* a4)
+int ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, char* a4)
 {
 	char* p;
 	BUILDING_RECORD* e;

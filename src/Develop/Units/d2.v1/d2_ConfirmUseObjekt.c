@@ -44,24 +44,24 @@ extern D2_ITEM_BUTTON g_776c60[6];
 extern char* d2_InventoryPanelEntity;
 extern unsigned char gm_ActiveTownIndex;
 
-Rec* __cdecl gm_LookupSpecialObjectRecord(int key, int* out);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-char* __cdecl gm_LookupSpecialObject(int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_ResetUiInputAndBounds(void);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl d2_SetFormVisibility(int, int);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl d2_GetControlValue(int);
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+Rec* gm_LookupSpecialObjectRecord(int key, int* out);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+char* gm_LookupSpecialObject(int);
+int io_AppendText(char*, ...);
+void d2_SetOverlayAnimation(int, int);
+void d2_ResetUiInputAndBounds(void);
+void io_FormatTextBuffer(char*, int, ...);
+void d2_SetFormVisibility(int, int);
+int d2_ShowModalMessageBox(char*, int);
+int d2_GetControlValue(int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 #ifdef REBREW_GOLD
 #define USEOBJ_CONFIRM_ACTION 0
@@ -70,7 +70,7 @@ void __cdecl d2_DestroyForm(int);
 #endif
 
 /* ADDRESS: GOLDDE 0x005a87c0 */
-int __cdecl d2_ConfirmUseObjekt(unsigned short* item)
+int d2_ConfirmUseObjekt(unsigned short* item)
 {
 	Req r = {0};
 	int tmp;

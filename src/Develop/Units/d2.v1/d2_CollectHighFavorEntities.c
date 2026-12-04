@@ -3,14 +3,14 @@ extern char gm_EntitySlotTable[];
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
-void __cdecl d2_BuildPersonStatusDesc(void*);
-int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
+float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
+void d2_BuildPersonStatusDesc(void*);
+int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 /* ADDRESS: GOLD 0x005bf450 */
 /* ADDRESS: GOLDTL 0x005cb670 */
 /* ADDRESS: GOLDDE 0x005ad100 */
-int __cdecl d2_CollectHighFavorEntities(char* sourceRecord, int n, char* results, int a3)
+int d2_CollectHighFavorEntities(char* sourceRecord, int n, char* results, int a3)
 {
 	char* h;
 	int count;

@@ -5,17 +5,17 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char g_6aae08[];
 
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl gm_SumQueryEntryValues(int, char);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
+int gm_SumQueryEntryValues(int, char);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x0058db80 */
-void __cdecl d2_ShowGildenkasseDialog(char* e)
+void d2_ShowGildenkasseDialog(char* e)
 {
 	OBJECT_INSTANCE* r;
 	int v;

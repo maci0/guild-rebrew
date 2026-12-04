@@ -4,7 +4,7 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 /* ADDRESS: GOLDTL 0x005650d0 */
-void __cdecl he_InitMeisterpruefungNotice(char* action)
+void he_InitMeisterpruefungNotice(char* action)
 {
 	action += 0x52;
 	*(int*) action = gm_GameTime;

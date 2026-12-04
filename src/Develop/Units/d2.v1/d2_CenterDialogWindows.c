@@ -38,11 +38,11 @@ extern D2_FORM_RECORD d2_Forms[];
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl d2_PositionControl(int x, int y, int slot);
+void d2_PositionControl(int x, int y, int slot);
 
 /* ADDRESS: GOLDTL 0x00471b60 */
 /* ADDRESS: GOLDDE 0x00465060 */
-void __cdecl d2_CenterDialogWindows(int k)
+void d2_CenterDialogWindows(int k)
 {
 	Obj* o;
 	D2_WIN* w;

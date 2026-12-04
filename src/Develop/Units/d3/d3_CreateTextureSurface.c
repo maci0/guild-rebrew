@@ -4,7 +4,7 @@ extern int g_67bd2c;
 
 /* ADDRESS: GOLDTL 0x0045bda0 */
 /* ADDRESS: GOLDDE 0x00450e60 */
-void __cdecl d3_CreateTextureSurface(char* obj, int b, int c)
+void d3_CreateTextureSurface(char* obj, int b, int c)
 {
 	unsigned char levels;
 

@@ -3,12 +3,12 @@
 
 extern char* evt_WaitingScriptTask;
 extern char* evt_CurrentScript;
-int __cdecl ch_QueueTakeObject(char* e, char* name, char* src, int param);
-void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
+int ch_QueueTakeObject(char* e, char* name, char* src, int param);
+void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040c0c0 */
 /* ADDRESS: GOLD 0x0040c390 */
-int __cdecl TakeObject(char** a, char** name, int* param, char** src)
+int TakeObject(char** a, char** name, int* param, char** src)
 {
 	if (evt_WaitingScriptTask != 0 && *(void**) (evt_WaitingScriptTask + 0x44) == (void*) TakeObject) {
 		if (*(int*) (*a + 0x128) != 0) {

@@ -4,8 +4,8 @@ extern int g_67fca4;
 extern unsigned char hst_HistoryTextActive;
 extern int gm_GameTime;
 
-int __cdecl hst_ParseDate(int pos, int n, int* out, int a1);
-void __cdecl hst_ParseText_Real(char* out, int pos);
+int hst_ParseDate(int pos, int n, int* out, int a1);
+void hst_ParseText_Real(char* out, int pos);
 
 #if defined(REBREW_GOLD)
 #define g_67fca8 hst_HistoryTextCursor
@@ -15,7 +15,7 @@ void __cdecl hst_ParseText_Real(char* out, int pos);
 
 /* ADDRESS: GOLDTL 0x004b33c0 */
 /* ADDRESS: GOLDDE 0x004a16e0 */
-int __cdecl hst_ReadDueText(int a0, char* textOut)
+int hst_ReadDueText(int a0, char* textOut)
 {
 	int v5;
 	int v4[4];

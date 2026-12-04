@@ -23,10 +23,10 @@ typedef struct {
 #include "Develop/Units/d3/d3_object.h"
 extern float g_774730;
 
-void __cdecl d3_SetNodePosition(View* v, Vec4* p);
+void d3_SetNodePosition(View* v, Vec4* p);
 
 /* ADDRESS: GOLDDE 0x00513f80 */
-void __cdecl d3_AdjustCameraHeight(void)
+void d3_AdjustCameraHeight(void)
 {
 	float step;
 	Vec4 p;

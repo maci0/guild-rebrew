@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl gm_RandomMod(int);
-void __cdecl io_FormatTextBuffer(void*, int, int);
-void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
+int gm_RandomMod(int);
+void io_FormatTextBuffer(void*, int, int);
+void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLD 0x005a9ae0 */
-void __cdecl he_PostFriedhofNews12(void* a1)
+void he_PostFriedhofNews12(void* a1)
 {
 	io_FormatTextBuffer(io_MessageFormatBuf, 0x40a8, (gm_RandomMod(3) & 0xffff) + 0x40a9);
 	he_PostEntityMessage(*(int*) ((char*) a1 + 4), -1, io_MessageFormatBuf, 1, 0x5fb,

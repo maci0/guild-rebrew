@@ -20,20 +20,20 @@ extern int vfs_RootDir;
 extern pos14_7f4c00 gm_GameTime;
 extern s_7e2ac0 g_7e2ac0[48];
 
-int __cdecl gm_GetSeason(int*);
-int __cdecl cm_GetCommandStatus(unsigned int);
-int __cdecl evt_FindScriptById(int);
-void __cdecl evt_RequestScriptExit(void*);
-EVT_SCRIPT_RECORD* __cdecl evt_LoadScript(char*);
+int gm_GetSeason(int*);
+int cm_GetCommandStatus(unsigned int);
+int evt_FindScriptById(int);
+void evt_RequestScriptExit(void*);
+EVT_SCRIPT_RECORD* evt_LoadScript(char*);
 typedef struct VFS_FILE VFS_FILE;
 typedef struct VFS_DIR VFS_DIR;
-VFS_FILE* __cdecl vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
-int __cdecl evt_CallScriptFunction(char*, int, ...);
-void __cdecl init_GetGebaeudeSceneName(int, char*);
+VFS_FILE* vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
+int evt_CallScriptFunction(char*, int, ...);
+void init_GetGebaeudeSceneName(int, char*);
 
 /* ADDRESS: GOLDTL 0x00530c60 */
 /* ADDRESS: GOLDDE 0x005195e0 */
-void __cdecl d3_UpdateBuildingSceneScripts(unsigned char* building)
+void d3_UpdateBuildingSceneScripts(unsigned char* building)
 {
 	int mode;
 	int id;
@@ -71,7 +71,7 @@ void __cdecl d3_UpdateBuildingSceneScripts(unsigned char* building)
 		if (d3_ActiveScene != 0) {
 			info = *(char**) (d3_ActiveScene + 0x3c8);
 			if (info != 0 && *(int*) (info + 0x318) != 0) {
-				((void (__cdecl*) (int, int, int, int)) *(int*) (info + 0x318)) (d3_ActiveScene, 6, (int) (info + 0x31c), 0);
+				((void (*) (int, int, int, int)) *(int*) (info + 0x318)) (d3_ActiveScene, 6, (int) (info + 0x31c), 0);
 			}
 		}
 		g_6a2520 = gm_GameTicks;

@@ -27,17 +27,17 @@ typedef struct {
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl he_FreeAction(Ent *);
-int __cdecl cm_GetCommandStatus(int);
-int __cdecl cm_GetCommandResult(int);
-void __cdecl amt_PurchaseOfficeApplication(int, int);
-void __cdecl gm_AddTime(GAME_TIMESTAMP *, int, int, int);
-int __cdecl cm_SendSetHE(int, Ent *);
-int __cdecl amt_SpawnOfficeCandidate(int);
-short __cdecl gm_RandomMod(int);
+void he_FreeAction(Ent *);
+int cm_GetCommandStatus(int);
+int cm_GetCommandResult(int);
+void amt_PurchaseOfficeApplication(int, int);
+void gm_AddTime(GAME_TIMESTAMP *, int, int, int);
+int cm_SendSetHE(int, Ent *);
+int amt_SpawnOfficeCandidate(int);
+short gm_RandomMod(int);
 
 /* ADDRESS: GOLDDE 0x00540f50 */
-void __cdecl he_RunDailyCouncilEvent(Ent *e)
+void he_RunDailyCouncilEvent(Ent *e)
 {
 	int n;
 	int r;

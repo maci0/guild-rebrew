@@ -11,17 +11,17 @@ extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern unsigned char gm_ActiveTownIndex;
 
-int __cdecl gm_CheckStatLevel(int, int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl gm_GetBuildingSlotCapacity(unsigned char*);
-unsigned short __cdecl gm_RandomMod(unsigned short);
-int __cdecl ai_SelectRankedCandidates(unsigned short* e, int n, int* lim, float a4, float r, unsigned short* ids);
-int __cdecl gm_SumQueryEntryValues(int a, char b);
+int gm_CheckStatLevel(int, int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
+int gm_GetBuildingSlotCapacity(unsigned char*);
+unsigned short gm_RandomMod(unsigned short);
+int ai_SelectRankedCandidates(unsigned short* e, int n, int* lim, float a4, float r, unsigned short* ids);
+int gm_SumQueryEntryValues(int a, char b);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDTL 0x004ab910 */
 /* ADDRESS: GOLDDE 0x00499c50 */
-int __cdecl ai_StartVerfluchen(int action, unsigned short* entity, int a3, char* out)
+int ai_StartVerfluchen(int action, unsigned short* entity, int a3, char* out)
 {
 	int lim;
 	unsigned short id;

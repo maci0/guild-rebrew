@@ -1,10 +1,10 @@
 
 
-void __cdecl sbs_FreeSampleBank(int);
-void __cdecl sbs_UnloadSoundBanks(int);
-void __cdecl m_FreeTracked(int);
+void sbs_FreeSampleBank(int);
+void sbs_UnloadSoundBanks(int);
+void m_FreeTracked(int);
 
-int __cdecl sbs_DestroySB(void)
+int sbs_DestroySB(void)
 {
 	int r = 0;
 

@@ -1,8 +1,8 @@
-void __cdecl m_FreeTracked(int);
-int __cdecl m_alloc(int, int);
+void m_FreeTracked(int);
+int m_alloc(int, int);
 
 /* ADDRESS: GOLD 0x0043cc10 */
-void __cdecl d3_AllocObjectGeometry(int p)
+void d3_AllocObjectGeometry(int p)
 {
 	int a;
 	int n;

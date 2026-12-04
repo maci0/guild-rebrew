@@ -2,7 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 typedef int (__stdcall* f)(int);
 
-int __cdecl msx_GetSampleLoopCount(int a1, int* output)
+int msx_GetSampleLoopCount(int a1, int* output)
 {
 	int r = 0;
 

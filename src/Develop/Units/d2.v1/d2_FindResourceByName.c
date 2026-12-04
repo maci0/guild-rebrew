@@ -3,7 +3,7 @@
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00468880 */
-int __cdecl d2_FindResourceByName(const char* name)
+int d2_FindResourceByName(const char* name)
 {
 	char* row;
 	int i;
@@ -24,7 +24,7 @@ extern char* d2_FileObjTable;
 
 /* ADDRESS: GOLDTL 0x00465950 */
 /* ADDRESS: GOLDDE 0x00459580 */
-int __cdecl d2_FindResourceByName(const char* name)
+int d2_FindResourceByName(const char* name)
 {
 	int i;
 

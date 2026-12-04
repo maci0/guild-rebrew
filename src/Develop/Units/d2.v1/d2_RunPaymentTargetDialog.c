@@ -16,34 +16,34 @@ extern float flt_4;
 extern char str_NACHRICHTEN_HS_22[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl d2_LoadForm(short, short, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl gm_AccumulateTyped2(char*);
-int __cdecl d2_ClampAmountToRange(int, int, int, int*);
-int __cdecl gm_AmountToUnits(int, unsigned char);
-int __cdecl d2_GetControlValue(int);
-int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
-int __cdecl gm_CheckEntityStock(void*, int, unsigned char);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
+int d2_LoadForm(short, short, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int gm_AccumulateTyped2(char*);
+int d2_ClampAmountToRange(int, int, int, int*);
+int gm_AmountToUnits(int, unsigned char);
+int d2_GetControlValue(int);
+int gm_ConvertUnitsToAmount(int, unsigned char);
+int gm_CheckEntityStock(void*, int, unsigned char);
+void cm_RequestMoveCredits(int, int, char, int);
 /* The native caller consumes the command queue index returned in EAX. */
-int __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-int __cdecl gm_TryRecordCrime(int, int, int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int cm_RequestCopyEntityData(int, int, int, int);
+void cm_StepCommandQueue(void);
+void io_FormatTextBuffer(char*, int, ...);
+int he_PostEntityMessage(int, int, char*, int, int, char*);
+int gm_TryRecordCrime(int, int, int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* Inferred payment dialog callback; record accesses are slot +0, kind +2, id +4. */
 extern float g_664330;
 
 /* ADDRESS: GOLDTL 0x005c02a0 */
 /* ADDRESS: GOLDDE 0x005a26e0 */
-int __cdecl d2_RunPaymentTargetDialog(char* entity)
+int d2_RunPaymentTargetDialog(char* entity)
 {
     int result;
     int dlg;

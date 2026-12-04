@@ -25,27 +25,27 @@ extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_CreateRadioGroup(int);
-void __cdecl d2_AddToRadioGroup(int, int);
-void __cdecl d2_SelectRadioGroup(int, int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_UpdateRadioGroup(int);
-void __cdecl d2_BringFormToFront(int);
-void __cdecl d2_SetElementValue(int, int, int, int);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_CenterDialogWindows(int);
+int d2_CreateRadioGroup(int);
+void d2_AddToRadioGroup(int, int);
+void d2_SelectRadioGroup(int, int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int main_RunFrameLoop(void*, int);
+void d2_UpdateRadioGroup(int);
+void d2_BringFormToFront(int);
+void d2_SetElementValue(int, int, int, int);
+void d2_ClearRadioGroup(int);
+void d2_DestroyForm(int);
 
 /* Modal message box: flags pick the layout (2, 0x10, 0x20), 8 the wait
  * value, 0x80 a progress bar, 4 closes after 0x1f4 ticks of g_6b7fac,
  * 0x40 calls d2_BringFormToFront each frame. Returns the 1/0 close code. */
 /* ADDRESS: GOLDTL 0x00526660 */
 /* ADDRESS: GOLDDE 0x0050f920 */
-int __cdecl d2_RunMessageBox(int parent, int flags)
+int d2_RunMessageBox(int parent, int flags)
 {
 	int style;
 	int n;

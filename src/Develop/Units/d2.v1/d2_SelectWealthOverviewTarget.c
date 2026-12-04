@@ -13,12 +13,12 @@ typedef struct
 // SIZE 0x50
 
 
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl d2_OpenTargetPicker(Query*, char*, int, void*);
-void __cdecl d2_ShowWealthOverviewDialog(void);
+void io_FormatTextBuffer(void*, int, ...);
+void d2_OpenTargetPicker(Query*, char*, int, void*);
+void d2_ShowWealthOverviewDialog(void);
 
 /* ADDRESS: GOLDDE 0x0058bea0 */
-void __cdecl d2_SelectWealthOverviewTarget(void)
+void d2_SelectWealthOverviewTarget(void)
 {
 	Query q;
 	char buf[0x40];

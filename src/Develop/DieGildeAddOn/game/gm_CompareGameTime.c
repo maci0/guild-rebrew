@@ -13,7 +13,7 @@ typedef struct
 #pragma pack(pop)
 
 /* ADDRESS: GOLDDE 0x004ec3f0 */
-int __cdecl gm_CompareGameTime(Time* a, Time* b)
+int gm_CompareGameTime(Time* a, Time* b)
 {
 	int ta;
 	int tb;

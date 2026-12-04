@@ -1,9 +1,9 @@
-int __cdecl sprintf(char* buf, const char* fmt, ...);
+int sprintf(char* buf, const char* fmt, ...);
 
 extern int g_100ef80;
 extern int g_67d96c;
 extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[53];
-int __cdecl d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int frameIdx)
+int d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int frameIdx)
 {
 	int savedPitch;
 	int entry;
@@ -28,7 +28,7 @@ int __cdecl d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsi
 		return 0;
 	}
 	if (kind == 1) {
-		((void (__cdecl*)(int, int, void*, int)) 0x47b8f0)(x, y, surf, entry);
+		((void (*)(int, int, void*, int)) 0x47b8f0)(x, y, surf, entry);
 		return 1;
 	}
 	if (kind == 2) {

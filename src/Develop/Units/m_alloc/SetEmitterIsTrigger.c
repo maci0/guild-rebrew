@@ -6,12 +6,12 @@ typedef struct {
 	unsigned char f7 : 1;
 } H_4106b0;
 
-int __cdecl m_is_tracked(int);
-int __cdecl evt_LogScriptError(void *, int, int);
+int m_is_tracked(int);
+int evt_LogScriptError(void *, int, int);
 
 /* ADDRESS: GOLDTL 0x004106b0 */
 /* ADDRESS: GOLDDE 0x0040f4b0 */
-int __cdecl SetEmitterIsTrigger(int *o, unsigned char *p)
+int SetEmitterIsTrigger(int *o, unsigned char *p)
 {
 	H_4106b0 *h;
 	int *g;

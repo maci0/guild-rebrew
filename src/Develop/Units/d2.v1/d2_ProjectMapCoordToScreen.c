@@ -6,7 +6,7 @@ extern float g_6ab3e0;
 
 /* ADDRESS: GOLDTL 0x005b00f0 */
 /* ADDRESS: GOLDDE 0x00594af0 */
-void __cdecl d2_ProjectMapCoordToScreen(char* obj, int offsetX, int offsetY)
+void d2_ProjectMapCoordToScreen(char* obj, int offsetX, int offsetY)
 {
 	double t;
 	float a;

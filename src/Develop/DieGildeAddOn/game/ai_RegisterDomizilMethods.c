@@ -3,14 +3,14 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-int __cdecl ai_ComputeBaseActionScore(float* s1, float* s2, int idx, char* e);
-int __cdecl ai_StartDomizil(void);
-int __cdecl ai_StartSecretRoom(void);
-int __cdecl ai_StartAlchemistryItems(void);
+int ai_ComputeBaseActionScore(float* s1, float* s2, int idx, char* e);
+int ai_StartDomizil(void);
+int ai_StartSecretRoom(void);
+int ai_StartAlchemistryItems(void);
 
 /* ADDRESS: GOLDTL 0x0048f110 */
 /* ADDRESS: GOLDDE 0x0047dfe0 */
-int __cdecl ai_RegisterDomizilMethods(char* e)
+int ai_RegisterDomizilMethods(char* e)
 {
 	AM_METHOD d;
 

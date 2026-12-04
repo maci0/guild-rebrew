@@ -1,10 +1,10 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/command/cm_reduce_lifespan_cmd.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
+char* gm_LookupEntityRecordIn32SlotTable(int);
 
 /* ADDRESS: GOLDDE 0x004ba690 */
-int __cdecl cm_ExReduceLifespan(CM_REDUCE_LIFESPAN_CMD* request, char* output)
+int cm_ExReduceLifespan(CM_REDUCE_LIFESPAN_CMD* request, char* output)
 {
 	char* target;
 

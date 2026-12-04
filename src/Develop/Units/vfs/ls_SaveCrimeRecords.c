@@ -26,11 +26,11 @@ extern Slot_68ff80 g_68ff80[29];
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 
-int __cdecl vfs_fwrite(void *, int, int, int);
+int vfs_fwrite(void *, int, int, int);
 
 /* ADDRESS: GOLDDE 0x004e0aa0 */
 /* ADDRESS: GOLD 0x004f28d0 */
-int __cdecl ls_SaveCrimeRecords(int fp)
+int ls_SaveCrimeRecords(int fp)
 {
 	int n1;
 	int n2;

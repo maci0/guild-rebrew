@@ -2,11 +2,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/shp_shape_header.h"
-void __cdecl d2_ResolveResourceData(int, void**, int*);
-int __cdecl d2_AllocAnimSlot(int, int, void*, int);
-char* __cdecl d2_GetResourceBankEntry(void*, unsigned short);
+void d2_ResolveResourceData(int, void**, int*);
+int d2_AllocAnimSlot(int, int, void*, int);
+char* d2_GetResourceBankEntry(void*, unsigned short);
 /* ADDRESS: GOLD 0x0046cb10 */
-int __cdecl d2_CreateGuiElement(int x, int y, int type)
+int d2_CreateGuiElement(int x, int y, int type)
 {
 	void* data;
 	GuiEnt* s;

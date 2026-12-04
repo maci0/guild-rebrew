@@ -5,12 +5,12 @@ typedef struct Res {
 	unsigned char b7 : 1;
 } Res;
 
-void __cdecl d3_UpdateObjectCameraTransform(char*, char*, int);
-Res __cdecl d3_CalcBoxFrustumMask(float*, float*, float*);
-typedef float* (__cdecl *GOLD_BOUNDS_QUERY)(char*, char*, char*);
+void d3_UpdateObjectCameraTransform(char*, char*, int);
+Res d3_CalcBoxFrustumMask(float*, float*, float*);
+typedef float* (*GOLD_BOUNDS_QUERY)(char*, char*, char*);
 
 /* ADDRESS: GOLD 0x004399e0 */
-Res __cdecl d3_CalcObjectFrustumMask(char* object, char* model, int context)
+Res d3_CalcObjectFrustumMask(char* object, char* model, int context)
 {
     Res r;
     char* methods;
@@ -42,12 +42,12 @@ typedef struct Res {
 	unsigned char b7 : 1;
 } Res;
 
-typedef int (__cdecl* D3_BBOX_QUERY_FN)(char*, char*, int);
+typedef int (* D3_BBOX_QUERY_FN)(char*, char*, int);
 
-Res __cdecl d3_TestBoxAgainstFrustum(int, char*, char*);
+Res d3_TestBoxAgainstFrustum(int, char*, char*);
 
 /* ADDRESS: GOLDDE 0x004314c0 */
-Res __cdecl d3_TestObjectFrustum(char* a, char* b, int c)
+Res d3_TestObjectFrustum(char* a, char* b, int c)
 {
 	Res r;
 	char* t;

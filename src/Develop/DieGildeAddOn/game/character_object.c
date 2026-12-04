@@ -9,7 +9,7 @@
 /* ADDRESS: GOLD 0x00405d40 */
 /* ADDRESS: GOLDTL 0x004068e0 */
 /* ADDRESS: GOLDDE 0x00405a80 */
-void __cdecl ch_TakingObject(char* ev)
+void ch_TakingObject(char* ev)
 {
 	char* obj;
 	char msg[0x100];
@@ -50,7 +50,7 @@ void __cdecl ch_TakingObject(char* ev)
  * at the motion's trigger frame. */
 /* ADDRESS: GOLDTL 0x00406b50 */
 /* ADDRESS: GOLDDE 0x00405cf0 */
-void __cdecl ch_DroppingObject(char* ev)
+void ch_DroppingObject(char* ev)
 {
 	char* obj;
 	char msg[0x100];

@@ -1,9 +1,9 @@
 #include "Develop/Units/d3/d3_object.h"
 typedef struct { int i; float f[21]; } D3_SPLINE_KEY;
-extern void __cdecl d3_ComputeSplineTangents(D3_SPLINE_KEY *a, D3_SPLINE_KEY *b, D3_SPLINE_KEY *c);
+extern void d3_ComputeSplineTangents(D3_SPLINE_KEY *a, D3_SPLINE_KEY *b, D3_SPLINE_KEY *c);
 
 /* Inferred name: rebuilds per-frame animation spline tangents. */
-void __cdecl d3_RebuildAnimationSplineTangents(int *state)
+void d3_RebuildAnimationSplineTangents(int *state)
 {
     int i;
     int j;

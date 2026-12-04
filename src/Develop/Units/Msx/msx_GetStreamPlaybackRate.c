@@ -2,7 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 typedef int (__stdcall* f)(int);
 
-int __cdecl msx_GetStreamPlaybackRate(int streamHandle, int* out)
+int msx_GetStreamPlaybackRate(int streamHandle, int* out)
 {
 	int result = 0;
 

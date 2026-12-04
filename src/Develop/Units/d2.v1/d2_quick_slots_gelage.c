@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 #include "Develop/client_types.h"
@@ -45,22 +45,22 @@ extern pos14_7f4c00 gm_GameTime;
 extern char s_6ac738[];
 extern char s_6ac730[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl gm_AccumulateTyped2(Player*);
-int __cdecl gm_AmountToUnits(int, char);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int gm_AccumulateTyped2(Player*);
+int gm_AmountToUnits(int, char);
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl d2_GetControlValue(int);
-int __cdecl gm_ConvertUnitsToAmount(int, char);
-void __cdecl cm_SendLogAction(char*);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-int __cdecl cm_SendCopyEntityData(Packet*);
-void __cdecl cm_SendTraceEnd(char*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_GetControlValue(int);
+int gm_ConvertUnitsToAmount(int, char);
+void cm_SendLogAction(char*);
+void cm_RequestMoveCredits(int, int, char, int);
+int cm_SendCopyEntityData(Packet*);
+void cm_SendTraceEnd(char*);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 typedef struct {
 	int id;
 	int v;
@@ -71,9 +71,9 @@ extern char* d2_InventoryPanelEntity;
 extern char* d2_CurrentWindow;
 extern int g_10161cc[];
 
-int __cdecl d2_CreateChildWindow(int, int, int, int, int, int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl io_AppendText(char*, ...);
+int d2_CreateChildWindow(int, int, int, int, int, int);
+int d2_AddElementToWindow(int, int, int, int);
+int io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDTL 0x006abb00 */
 int d2_InventoryPanelWindowId = 0xffffffff;
@@ -172,7 +172,7 @@ unsigned char _dpad_6ab570[1424] = {
 
 /* ADDRESS: GOLDTL 0x005c5b10 */
 /* ADDRESS: GOLDDE 0x005a7d90 */
-void __cdecl d2_RunGelageDialog(char* a)
+void d2_RunGelageDialog(char* a)
 {
 	int btn2;
 	Packet pkt;
@@ -230,7 +230,7 @@ void __cdecl d2_RunGelageDialog(char* a)
 
 /* ADDRESS: GOLDTL 0x005c5da0 */
 /* ADDRESS: GOLDDE 0x005a8020 */
-void __cdecl d2_OpenEntityQuickSlots(int layer, int x, int y, unsigned short who, int text)
+void d2_OpenEntityQuickSlots(int layer, int x, int y, unsigned short who, int text)
 {
 	int i;
 

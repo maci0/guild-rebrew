@@ -6,35 +6,35 @@ extern char* d2_CurrentWindow;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void __cdecl d2_RunStammtischDialog(void);
+void d2_RunStammtischDialog(void);
 extern char str_empty[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, ...);
-int __cdecl d2_ClearWindowChildren(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_BuildPersonStatusDesc(void*);
-void __cdecl d2_DrawPersonCard(int, int, int, int, void*, int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl cm_SendLogAction(char*);
-int __cdecl cm_RequestJoinLeaveElection(int*);
-void __cdecl cm_SendTraceEnd(char*);
-int __cdecl cm_GetCommandStatus(int);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl io_FormatTextBuffer(char*, int, int);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+void d2_SetOverlayAnimation(int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+OBJECT_INSTANCE* gm_QueryEntities(int, ...);
+int d2_ClearWindowChildren(int, int);
+int io_AppendText(char*, ...);
+int d2_BuildPersonStatusDesc(void*);
+void d2_DrawPersonCard(int, int, int, int, void*, int);
+int d2_GetWindowListItem(int, int, int);
+void cm_SendLogAction(char*);
+int cm_RequestJoinLeaveElection(int*);
+void cm_SendTraceEnd(char*);
+int cm_GetCommandStatus(int);
+int main_RunFrameLoop(void*, int);
+int io_FormatTextBuffer(char*, int, int);
+int d2_ShowModalMessageBox(char*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005a2080 */
 /* ADDRESS: GOLDDE 0x00586f00 */
-void __cdecl d2_RunPlayerStammtischDialog(int building, int table)
+void d2_RunPlayerStammtischDialog(int building, int table)
 {
 	int sel[4][0xe];
 	int join[3];

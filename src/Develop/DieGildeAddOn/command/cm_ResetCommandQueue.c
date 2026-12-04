@@ -26,7 +26,7 @@ extern unsigned int g_aecde4;
 
 
 /* ADDRESS: GOLDDE 0x004b1800 */
-void __cdecl cm_ResetCommandQueue(void)
+void cm_ResetCommandQueue(void)
 {
 	int i;
 

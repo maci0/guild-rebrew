@@ -19,19 +19,19 @@ extern int g_6a25f0;
 
 
 #ifdef REBREW_GOLD
-int __cdecl d2_LoadForm(short a, int b, char* s);
+int d2_LoadForm(short a, int b, char* s);
 #define FORM_BASE_X g_00fb9072
 #else
-int __cdecl d2_LoadForm(int a, int b, char* s);
+int d2_LoadForm(int a, int b, char* s);
 #define FORM_BASE_X g_1040494
 #endif
-void __cdecl d2_SetForm(int h, int mode);
-int __cdecl d2_CreateWindowTextButton(int x, int y, int z);
-int __cdecl gm_GetEntityMood(unsigned char* s);
-void __cdecl io_FormatEntityNameMarkup(int id, int a, int b, char* out);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_AddElementToWindow(int x, int y, int kind, int owner);
-int __cdecl d2_AddWindowValueGauge(int a, int b, int c, int d, int e, int f, int g, int h);
+void d2_SetForm(int h, int mode);
+int d2_CreateWindowTextButton(int x, int y, int z);
+int gm_GetEntityMood(unsigned char* s);
+void io_FormatEntityNameMarkup(int id, int a, int b, char* out);
+int io_AppendText(char*, ...);
+int d2_AddElementToWindow(int x, int y, int kind, int owner);
+int d2_AddWindowValueGauge(int a, int b, int c, int d, int e, int f, int g, int h);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_WIN {
@@ -42,7 +42,7 @@ typedef struct D2_WIN {
 #endif
 
 /* ADDRESS: GOLDDE 0x00516f30 */
-void __cdecl d2_OpenBuildingInfoPanel(void)
+void d2_OpenBuildingInfoPanel(void)
 {
 	char name[128];
 	int pct;

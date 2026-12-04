@@ -6,10 +6,10 @@
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
 
 /* ADDRESS: GOLDDE 0x004bae00 */
-int __cdecl cm_ExModifyHealth(CM_MODIFY_HEALTH_CMD* cmd, char* result)
+int cm_ExModifyHealth(CM_MODIFY_HEALTH_CMD* cmd, char* result)
 {
 	ENTITY_SLOT* e;
 	int v;

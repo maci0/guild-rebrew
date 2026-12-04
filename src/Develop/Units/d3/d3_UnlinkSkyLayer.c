@@ -4,9 +4,9 @@
  * and the next link n+0x28 (GOLDTL 0x20). */
 
 #include "Develop/Units/d3/client_scene_resources.h"
-void __cdecl m_FreeTracked(void*);
+void m_FreeTracked(void*);
 
-void __cdecl d3_UnlinkSkyLayer(char* owner, char* n)
+void d3_UnlinkSkyLayer(char* owner, char* n)
 {
 	char* p;
 
@@ -28,9 +28,9 @@ void __cdecl d3_UnlinkSkyLayer(char* owner, char* n)
 	m_FreeTracked(n);
 }
 
-void* __cdecl m_alloc(int, int);
+void* m_alloc(int, int);
 
-void* __cdecl d3_AddSkyLayer(char* owner, int prepend, const char* texName, unsigned int style, unsigned int u0, unsigned int u4, unsigned int u18, unsigned int u14)
+void* d3_AddSkyLayer(char* owner, int prepend, const char* texName, unsigned int style, unsigned int u0, unsigned int u4, unsigned int u18, unsigned int u14)
 {
 	unsigned int* node;
 	SCENE_RESOURCE* tex;

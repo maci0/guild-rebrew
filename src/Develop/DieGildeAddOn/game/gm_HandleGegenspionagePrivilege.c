@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl io_FormatTextBuffer(void*, int, ...);
+void io_FormatTextBuffer(void*, int, ...);
 
 
 /* ADDRESS: GOLD 0x004f67c0 */
 /* ADDRESS: GOLDTL 0x004f8bb0 */
 /* ADDRESS: GOLDDE 0x004e4990 */
-int __cdecl gm_HandleGegenspionagePrivilege(char* entity, int* request)
+int gm_HandleGegenspionagePrivilege(char* entity, int* request)
 {
 	char* target;
 

@@ -4,15 +4,15 @@
 #define d3_GetContextIndex d3_GetSceneContextIndex
 #endif
 
-void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-char* __cdecl d3sm_GetSceneSuperMap(char* p);
-char __cdecl d3sm_3D2SuperMap(char* g, float* v, int* a, int* b, int* c);
-int __cdecl d3_GetContextIndex(char* p);
-char* __cdecl ch_CreateAction(char* e, int kind, int a, int b, int c);
+void d3_TransformPoint(char* src, char* pos, float* out);
+char* d3sm_GetSceneSuperMap(char* p);
+char d3sm_3D2SuperMap(char* g, float* v, int* a, int* b, int* c);
+int d3_GetContextIndex(char* p);
+char* ch_CreateAction(char* e, int kind, int a, int b, int c);
 
 /* ADDRESS: GOLDDE 0x0040a630 */
 /* ADDRESS: GOLD 0x0040a900 */
-char* __cdecl ch_QueueWalkToDummy(char* owner, char* e)
+char* ch_QueueWalkToDummy(char* owner, char* e)
 {
 #if defined(REBREW_GOLD)
 #define CH_WALK_DUMMY_SCENE 0x208

@@ -28,47 +28,47 @@ extern char gm_EntitySlotTable[];
 extern double dbl_0_01;
 extern char gm_EntityIdField[];
 
-int __cdecl io_AppendText(char*, ...);
-char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
-void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
-int __cdecl main_RunFrameLoop(int, int);
-ENTITY_TABLE_ENTRY* __cdecl gm_GetEntityTableEntry(int);
-void __cdecl d3_SetNodePosition(char*, int*);
-void __cdecl d3_SetObjectRotation(char*, int*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl gm_PackGameTime(void*, void*);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int);
-int __cdecl fcn_00503e80(void);
-int __cdecl gm_GetBuildingTypeCategory(int);
-int __cdecl gm_CalcBuildingRoundBalance(char*, int, int*);
-int __cdecl he_GetActiveKrediteByLender(int, int, int, int*);
-int __cdecl he_GetActiveKrediteByBorrower(int, char*, int*);
-int __cdecl gm_AccumulateTyped2(int);
-int __cdecl amt_ProcessPrivilegeIncome(unsigned short, int, int*);
-int __cdecl gm_CalcEntityTaxSlots(unsigned short, int*, int);
-void __cdecl d2_ToggleActionPopupBar(int);
-void __cdecl d2_ClearSurface(int);
-void __cdecl d2_SetBackdropResource(int);
-void __cdecl sb_PlayVoice(char*, char*, int, int, int, int, int);
-void __cdecl d2_UpdateScrollPerga(void);
-int __cdecl gm_CheckAndCollectEntityDebt(char*, int);
-void __cdecl cut_ExecuteCutscene(void*);
-void __cdecl gm_ResetDynastySlot(int);
+int io_AppendText(char*, ...);
+char* d2_StartScreenFade(int, int, int, int, char*, int, int);
+void d2_ReleaseOverlaySprite(unsigned char*);
+int main_RunFrameLoop(int, int);
+ENTITY_TABLE_ENTRY* gm_GetEntityTableEntry(int);
+void d3_SetNodePosition(char*, int*);
+void d3_SetObjectRotation(char*, int*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void gm_PackGameTime(void*, void*);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int);
+int fcn_00503e80(void);
+int gm_GetBuildingTypeCategory(int);
+int gm_CalcBuildingRoundBalance(char*, int, int*);
+int he_GetActiveKrediteByLender(int, int, int, int*);
+int he_GetActiveKrediteByBorrower(int, char*, int*);
+int gm_AccumulateTyped2(int);
+int amt_ProcessPrivilegeIncome(unsigned short, int, int*);
+int gm_CalcEntityTaxSlots(unsigned short, int*, int);
+void d2_ToggleActionPopupBar(int);
+void d2_ClearSurface(int);
+void d2_SetBackdropResource(int);
+void sb_PlayVoice(char*, char*, int, int, int, int, int);
+void d2_UpdateScrollPerga(void);
+int gm_CheckAndCollectEntityDebt(char*, int);
+void cut_ExecuteCutscene(void*);
+void gm_ResetDynastySlot(int);
 
 
 /* Black editor panel for the current 0x7f4ca0 entity: prints the building
  * and unit counters, then runs the modal 0x24087 message loop. */
 #if defined(REBREW_GOLD)
-void __cdecl d2_CenterTopLevelWindows(int);
+void d2_CenterTopLevelWindows(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
-#define d2_StartScreenFade ((char* (__cdecl*)(int,int,int,int,char*,int,int))0x4767c0)
-#define d2_ReleaseOverlaySprite ((void (__cdecl*)(unsigned char*))0x476850)
-#define fcn_00503e80 ((int (__cdecl*)(void))0x501030)
-#define d2_ToggleActionPopupBar ((void (__cdecl*)(int))0x53dc50)
-#define d2_SetBackdropResource ((void (__cdecl*)(int))0x46cfc0)
-#define d2_UpdateScrollPerga ((void (__cdecl*)(void))0x52fb00)
+#define d2_StartScreenFade ((char* (*)(int,int,int,int,char*,int,int))0x4767c0)
+#define d2_ReleaseOverlaySprite ((void (*)(unsigned char*))0x476850)
+#define fcn_00503e80 ((int (*)(void))0x501030)
+#define d2_ToggleActionPopupBar ((void (*)(int))0x53dc50)
+#define d2_SetBackdropResource ((void (*)(int))0x46cfc0)
+#define d2_UpdateScrollPerga ((void (*)(void))0x52fb00)
 #define gm_LocalPlayerSlot (*(int*)0x6f25b8)
 #define g_774968 (*(int*)0x6f25b0)
 #define g_774978 (*(int*)0x6f25c0)
@@ -134,7 +134,7 @@ void __cdecl d2_CenterTopLevelWindows(int);
 /* ADDRESS: GOLD 0x00539ad0 */
 /* ADDRESS: GOLDTL 0x00541620 */
 /* ADDRESS: GOLDDE 0x00527eb0 */
-void __cdecl d2_RunRoundSummaryDialog(void)
+void d2_RunRoundSummaryDialog(void)
 {
 	unsigned char panel[0x114];
 	struct { unsigned char names[6]; int vals[6]; int vals2[6]; } revenue;

@@ -80,14 +80,14 @@ typedef struct {
 
 extern VBuf *g_6b5cb8;
 
-void __cdecl d3_UpdateSnowFlakes(Lines *, float);
-void __cdecl d3_BeginScenePass(int, int, int);
-void __cdecl d3_SetRenderMaterialState(int, int, int, int, int);
-void __cdecl d3_EndScenePass(void);
+void d3_UpdateSnowFlakes(Lines *, float);
+void d3_BeginScenePass(int, int, int);
+void d3_SetRenderMaterialState(int, int, int, int, int);
+void d3_EndScenePass(void);
 
 /* ADDRESS: GOLDTL 0x00416a20 */
 /* ADDRESS: GOLDDE 0x00414e20 */
-void __cdecl d3_RenderSnowLines(Lines *l)
+void d3_RenderSnowLines(Lines *l)
 {
 	int span;
 	int rem;

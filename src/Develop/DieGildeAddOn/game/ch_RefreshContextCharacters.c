@@ -11,7 +11,7 @@ typedef struct
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-void __cdecl ch_RefreshContextCharacters(void)
+void ch_RefreshContextCharacters(void)
 {
 	int self;
 	int n;

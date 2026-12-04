@@ -12,7 +12,7 @@ extern char g_6b5df0[];
 #include "Develop/Units/Error/error_message.h"
 
 /* ADDRESS: GOLDDE 0x00419250 */
-void __cdecl dd_BeginLines(void)
+void dd_BeginLines(void)
 {
 	if (g_6777ac != -1) {
 		ReportClientMessage("Missing dd_EndLines!");

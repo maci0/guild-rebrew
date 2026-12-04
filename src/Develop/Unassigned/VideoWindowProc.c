@@ -14,7 +14,7 @@ struct VIDEO_CONTROL {
 	VIDEO_CONTROL_VTBL* vt;
 };
 
-VIDEO_LIST_NODE* __cdecl FindVideoByWindow(void* hwnd);
+VIDEO_LIST_NODE* FindVideoByWindow(void* hwnd);
 
 /* ADDRESS: GOLDDE 0x0041bf80 */
 long __stdcall VideoWindowProc(void* hwnd, unsigned int msg, unsigned int wp, long lp)

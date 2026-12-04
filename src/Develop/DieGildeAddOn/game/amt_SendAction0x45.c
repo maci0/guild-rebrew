@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-void* __cdecl memset(void*, int, unsigned int);
+void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 // SIZE 0xf8
@@ -28,10 +28,10 @@ typedef struct {
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 
-void __cdecl cm_SendCopyEntityData(Msg*);
+void cm_SendCopyEntityData(Msg*);
 
 /* ADDRESS: GOLDDE 0x005bc970 */
-void __cdecl amt_SendAction0x45(char* owner, char* target, int mode)
+void amt_SendAction0x45(char* owner, char* target, int mode)
 {
 	Msg msg;
 

@@ -16,16 +16,16 @@ typedef struct {
 } Rec21c;
 
 
-Rec21c* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-int __cdecl atoi(char*);
+Rec21c* gm_LookupEntityRecordById(int);
+void io_FormatTextBuffer(void*, int, ...);
+int atoi(char*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-unsigned short __cdecl gm_RandomMod(int);
+unsigned short gm_RandomMod(int);
 
 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDDE 0x0049de80 */
-int __cdecl hst_HandleRndHandelsherr(int mode, int* pairs, int idx, char* text, void* out)
+int hst_HandleRndHandelsherr(int mode, int* pairs, int idx, char* text, void* out)
 {
 	char buf[0x200];
 	int score[5];

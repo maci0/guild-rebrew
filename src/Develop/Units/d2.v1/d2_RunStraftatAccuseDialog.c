@@ -16,26 +16,26 @@ extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_6ac494[];
 
-float __cdecl gm_RandomFloat01(void);
-int __cdecl d2_CheckActionBlocker(void*, int);
-int __cdecl he_HasNoActiveAction0x88(void*, void*);
-int __cdecl CountMatchingStraftatEntries(int, unsigned short);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl d2_LoadForm(int, int, void*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl cm_SendCopyEntityData(char* msg);
-float __cdecl gm_CalcSkillDuelScore(void*, unsigned short*, int);
-void __cdecl d2_DestroyForm(int);
+float gm_RandomFloat01(void);
+int d2_CheckActionBlocker(void*, int);
+int he_HasNoActiveAction0x88(void*, void*);
+int CountMatchingStraftatEntries(int, unsigned short);
+void io_FormatTextBuffer(void*, int, ...);
+void d2_ShowModalMessageBox(char*, int);
+int d2_LoadForm(int, int, void*);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int main_RunFrameLoop(void*, int);
+void cm_SendCopyEntityData(char* msg);
+float gm_CalcSkillDuelScore(void*, unsigned short*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005c06e0 */
 /* ADDRESS: GOLDDE 0x005a2b20 */
-int __cdecl d2_RunStraftatAccuseDialog(unsigned short* entityRecord)
+int d2_RunStraftatAccuseDialog(unsigned short* entityRecord)
 {
 	int result;
 	int h1;

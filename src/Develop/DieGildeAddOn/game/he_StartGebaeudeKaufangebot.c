@@ -3,14 +3,14 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-BUILDING_RECORD* __cdecl gm_SearchTable67(int);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-unsigned short __cdecl gm_RandomMod(int);
+BUILDING_RECORD* gm_SearchTable67(int);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void cm_RequestChangeBits(int, int, int, int, int);
+unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x005643e0 */
 /* ADDRESS: GOLDDE 0x0054a590 */
-void __cdecl he_StartGebaeudeKaufangebot(char* e)
+void he_StartGebaeudeKaufangebot(char* e)
 {
 	BUILDING_RECORD* p;
 	pos14_7f4c00* q;

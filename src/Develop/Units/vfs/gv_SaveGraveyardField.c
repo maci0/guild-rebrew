@@ -2,7 +2,7 @@
  * loadsave_dump1.c); twin of GOLD 0x4f17f0. */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int __cdecl vfs_fwrite(void* buf, int elementSize, int elementCount, void* streamCtx);
+int vfs_fwrite(void* buf, int elementSize, int elementCount, void* streamCtx);
 
 // SIZE 0x24
 typedef struct {
@@ -20,7 +20,7 @@ typedef struct {
 /* ADDRESS: GOLD 0x004f17f0 */
 /* ADDRESS: GOLDTL 0x004f3900 */
 /* ADDRESS: GOLDDE 0x004df9c0 */
-int __cdecl gv_SaveGraveyardField(void* stream_ctx, unsigned char* field)
+int gv_SaveGraveyardField(void* stream_ctx, unsigned char* field)
 {
 	GraveyardSlot* slot;
 	char* entry;

@@ -9,9 +9,9 @@ typedef struct OfficeCandidateHit {
 	float f;
 } OfficeCandidateHit;
 
-void __cdecl cm_RequestChangeBits(int a1, int a2, int a3, int a4, int a5);
-int __cdecl io_FormatTextBuffer(char* buf, int a, int b);
-int __cdecl he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
+void cm_RequestChangeBits(int a1, int a2, int a3, int a4, int a5);
+int io_FormatTextBuffer(char* buf, int a, int b);
+int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);
 
 #if defined(REBREW_GOLD)
 #define ADDR_664E18 0x5edb80
@@ -41,7 +41,7 @@ int __cdecl he_PostEntityMessage(int id, int arg, char* text1, unsigned char fla
 #endif
 /* ADDRESS: GOLDTL 0x004ad2e0 */
 /* ADDRESS: GOLDDE 0x0049b620 */
-void __cdecl amt_NominateSpecialOfficeCandidates(void)
+void amt_NominateSpecialOfficeCandidates(void)
 {
 	OfficeCandidateHit hits[4];
 	char text[0x104];

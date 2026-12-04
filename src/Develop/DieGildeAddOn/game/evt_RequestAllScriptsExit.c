@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern int __cdecl evt_RequestScriptExit(char*);
+extern int evt_RequestScriptExit(char*);
 
 /* ADDRESS: GOLDTL 0x004287c0 */
-void __cdecl evt_RequestAllScriptsExit(void)
+void evt_RequestAllScriptsExit(void)
 {
 	int i;
 	char* p;

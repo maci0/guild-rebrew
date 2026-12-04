@@ -9,11 +9,11 @@ typedef struct {
 } stat12;
 // SIZE 0xc
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 
 /* ADDRESS: GOLDDE 0x004a3650 */
-void __cdecl gm_SummarizeEntityOwnership(unsigned short* key, int kind, stat12* out)
+void gm_SummarizeEntityOwnership(unsigned short* key, int kind, stat12* out)
 {
 	BUILDING_RECORD* e;
 	int match;

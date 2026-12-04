@@ -26,36 +26,36 @@ extern int sv_SelectedBuilding;
 extern int d2_VisitedBuilding;
 extern int d2_InteriorBuilding;
 
-void __cdecl d3_ClearSceneObjectCache(void);
-void __cdecl d2_SetMouseTooltip(void* p);
-void __cdecl d2_ShowStatusBanner(void* p);
-void __cdecl tb_CloseFunction(void* p);
-void __cdecl evt_CloseAllScripts(void);
-void __cdecl gv_SpawnIfPending(int p);
-void __cdecl d3snd_StopTrackedVoices(void);
-void __cdecl d3snd_StopAllObjectSounds(void);
-void __cdecl sb_ReleaseSampleBank(int p);
-void __cdecl hst_ResetHistoryState(void);
-void __cdecl gm_ClearMissionJobs(void);
-void __cdecl he_FreeAllActions(void);
-void __cdecl he_ShutdownEventSystem(void);
-void __cdecl d2_DestroyAllHudPanels(void);
-void __cdecl gm_KillAllSpieler(void);
-void __cdecl gm_ResetAllEntities(void);
-void __cdecl gm_CleanupObjectEntities(void);
-void __cdecl ch_DestroyCharacter(int p);
-void __cdecl d3_DestroySnowEffect(int p);
-void __cdecl d3_DestroyRain(int p);
-void __cdecl d3_RemoveSkyLayer(int a, int b);
-void __cdecl d3_FreeSkyDome(int a);
-void __cdecl d3_DestroySunRayObject(int p);
-void __cdecl d3_ClearAllSceneContexts(void);
-void __cdecl gm_FreeAmbientAnimalSlots(void);
-void __cdecl d2_SetOverlayAnimation(int a, int b);
+void d3_ClearSceneObjectCache(void);
+void d2_SetMouseTooltip(void* p);
+void d2_ShowStatusBanner(void* p);
+void tb_CloseFunction(void* p);
+void evt_CloseAllScripts(void);
+void gv_SpawnIfPending(int p);
+void d3snd_StopTrackedVoices(void);
+void d3snd_StopAllObjectSounds(void);
+void sb_ReleaseSampleBank(int p);
+void hst_ResetHistoryState(void);
+void gm_ClearMissionJobs(void);
+void he_FreeAllActions(void);
+void he_ShutdownEventSystem(void);
+void d2_DestroyAllHudPanels(void);
+void gm_KillAllSpieler(void);
+void gm_ResetAllEntities(void);
+void gm_CleanupObjectEntities(void);
+void ch_DestroyCharacter(int p);
+void d3_DestroySnowEffect(int p);
+void d3_DestroyRain(int p);
+void d3_RemoveSkyLayer(int a, int b);
+void d3_FreeSkyDome(int a);
+void d3_DestroySunRayObject(int p);
+void d3_ClearAllSceneContexts(void);
+void gm_FreeAmbientAnimalSlots(void);
+void d2_SetOverlayAnimation(int a, int b);
 
 /* ADDRESS: GOLDTL 0x0053fa80 */
 /* ADDRESS: GOLDDE 0x00526590 */
-void __cdecl gm_ShutdownGameRuntime(void)
+void gm_ShutdownGameRuntime(void)
 {
     register int _dummy_reg_88 = 0;
     register int _dummy_reg_63 = 0;

@@ -2,18 +2,18 @@
 #include "Develop/Units/d3/d3_camera.h"
 
 
-void __cdecl d3_UpdateObjectCameraTransform(char* obj, char* cam, char force);
+void d3_UpdateObjectCameraTransform(char* obj, char* cam, char force);
 
 #if defined(REBREW_GOLD)
-void __cdecl d3_UpdateObjectLodMesh(void*);
-void __cdecl d3_InvalidateSubTreeFlags(int, int);
-void __cdecl d3_SetNodePositionXYZ(int, int, int, int);
-void __cdecl d3_SetObjectEulerRotation(char*, int, int, int);
-void __cdecl d3_SetNodePosition(char*, int*);
-void __cdecl d3_SetObjectRotation(char*, int*);
+void d3_UpdateObjectLodMesh(void*);
+void d3_InvalidateSubTreeFlags(int, int);
+void d3_SetNodePositionXYZ(int, int, int, int);
+void d3_SetObjectEulerRotation(char*, int, int, int);
+void d3_SetNodePosition(char*, int*);
+void d3_SetObjectRotation(char*, int*);
 
 /* ADDRESS: GOLD 0x00413150 */
-void __cdecl d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
+void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 {
 	float* p;
 	char* node;
@@ -62,7 +62,7 @@ void __cdecl d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, cha
 #else
 /* ADDRESS: GOLDTL 0x00414960 */
 /* ADDRESS: GOLDDE 0x00412f10 */
-void __cdecl d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
+void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 {
 	float* p;
 	char* node;
@@ -74,7 +74,7 @@ void __cdecl d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, cha
 	if ((*(unsigned char*) (obj + 0x216) & 0x20) == 0) {
 		d3_UpdateObjectCameraTransform(obj, d3_ActiveCamera, 0);
 	}
-	p = (float*) (*(int (__cdecl**) (char*, int, int)) (*(int*) (*(int*) (obj + 0x1cc) + 0x318) + 0x1f0)) (obj, *(int*) (obj + 0x1cc), *(int*) (obj + 0x1ec) + 8);
+	p = (float*) (*(int (**) (char*, int, int)) (*(int*) (*(int*) (obj + 0x1cc) + 0x318) + 0x1f0)) (obj, *(int*) (obj + 0x1cc), *(int*) (obj + 0x1ec) + 8);
 	if (p != 0) {
 		minBounds[0] = p[0];
 		minBounds[1] = p[1];

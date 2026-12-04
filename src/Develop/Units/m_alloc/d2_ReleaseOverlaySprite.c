@@ -1,11 +1,11 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-void __cdecl d3_SafeReleaseSceneResource(void* p);
+void d3_SafeReleaseSceneResource(void* p);
 
 /* ADDRESS: GOLDTL 0x00473150 */
 /* ADDRESS: GOLDDE 0x00466160 */
-void __cdecl d2_ReleaseOverlaySprite(char* p)
+void d2_ReleaseOverlaySprite(char* p)
 {
 	int i;
 

@@ -9,11 +9,11 @@ extern int g_14ad1a8;
 extern char g_6aa5f0[];
 extern char g_6aa5e8[];
 
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl RegisterStatusText(char*, int, int);
+int main_RunFrameLoop(void*, int);
+int RegisterStatusText(char*, int, int);
 
 /* ADDRESS: GOLDDE 0x00583220 */
-void __cdecl d2_RunKontorTradeHud(int a)
+void d2_RunKontorTradeHud(int a)
 {
 	int x;
 	int y;

@@ -10,14 +10,14 @@
 
 
 
-unsigned short __cdecl gm_RandomMod(int n);
-int __cdecl ai_SelectRankedCandidates(char* e, int a, int* b, int c, float r, int* out);
+unsigned short gm_RandomMod(int n);
+int ai_SelectRankedCandidates(char* e, int a, int* b, int c, float r, int* out);
 
 #define max(a, b) ((a) > (b) ? (a) : (b))
 #define min(a, b) ((a) < (b) ? (a) : (b))
 
 /* ADDRESS: GOLDDE 0x00496f40 */
-int __cdecl ai_CheckAction01cPredicate(char* unused1, char* actor, char* ctx, char* unused4, char* out)
+int ai_CheckAction01cPredicate(char* unused1, char* actor, char* ctx, char* unused4, char* out)
 {
 	int mask;
 	int idx;

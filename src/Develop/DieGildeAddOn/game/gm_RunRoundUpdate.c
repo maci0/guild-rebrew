@@ -1,71 +1,71 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/Units/d3/d3_object.h"
-void __cdecl main_RunGameLoop();
+void main_RunGameLoop();
 extern char g_85a0a4[];
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-int __cdecl d3_InitUniverse();
-int __cdecl d3_SelectSceneContext();
-int __cdecl d2_RenderAndPresentFrame();
-int __cdecl d2_SetBackdropResource();
-int __cdecl d2_AddElementToWindow();
-int __cdecl d2_LoadForm();
-int __cdecl d2_CenterForm();
-int __cdecl d2_DestroyForm();
-int __cdecl d2_GetWindowListItem();
-int __cdecl d2_CreateGuiWindow();
-int __cdecl d2_SetElementEnabled();
-int __cdecl d2_SetForm();
-int __cdecl d2_ClearSurface();
-void __cdecl gm_ReplenishOfficeCandidates(void);
-int __cdecl hst_ShowDueHistoryScroll();
-int __cdecl plt_UpdatePlantStages();
-int __cdecl d3snd_QueueSound();
-int __cdecl cm_RequestCopyEntityData();
-void __cdecl cut_ResetEventSlots(int* event);
-char __cdecl cut_RunPendingCutscenes(int);
-int __cdecl srv_FormatStatEntity();
-int __cdecl amt_UpdateAllOffices();
+int d3_InitUniverse();
+int d3_SelectSceneContext();
+int d2_RenderAndPresentFrame();
+int d2_SetBackdropResource();
+int d2_AddElementToWindow();
+int d2_LoadForm();
+int d2_CenterForm();
+int d2_DestroyForm();
+int d2_GetWindowListItem();
+int d2_CreateGuiWindow();
+int d2_SetElementEnabled();
+int d2_SetForm();
+int d2_ClearSurface();
+void gm_ReplenishOfficeCandidates(void);
+int hst_ShowDueHistoryScroll();
+int plt_UpdatePlantStages();
+int d3snd_QueueSound();
+int cm_RequestCopyEntityData();
+void cut_ResetEventSlots(int* event);
+char cut_RunPendingCutscenes(int);
+int srv_FormatStatEntity();
+int amt_UpdateAllOffices();
 #include "Develop/DieGildeAddOn/command/command.h"
-int __cdecl gm_UpdateAllTitles();
-int __cdecl gm_UpdateEconomyStats();
-int __cdecl gm_GetDisasterState();
-void __cdecl gm_InitDisasterState(int, int, int, float);
-int __cdecl gm_UpdateDisasterState();
-int __cdecl gm_UpdateBuildingSubsidies();
-int __cdecl gm_AdvanceRoundCounters();
-int __cdecl gm_PackGameTime();
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity();
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch();
-int __cdecl init_AllocateGebaeudeSceneSlot();
-int __cdecl io_AppendText(char*, ...);
-int __cdecl fcn_00522c0();
-int __cdecl d2_ShowModalMessageBox();
-int __cdecl main_ExitToFrameHandler();
-int __cdecl sv_WaitForNetworkSync();
-int __cdecl main_RunFrameLoop();
-int __cdecl gm_ApplyHourlyEntityUpdates();
-int __cdecl gm_UpdateOwnerBuildings();
-int __cdecl CheckGameDisc();
+int gm_UpdateAllTitles();
+int gm_UpdateEconomyStats();
+int gm_GetDisasterState();
+void gm_InitDisasterState(int, int, int, float);
+int gm_UpdateDisasterState();
+int gm_UpdateBuildingSubsidies();
+int gm_AdvanceRoundCounters();
+int gm_PackGameTime();
+BUILDING_RECORD* gm_FindNextFilteredEntity();
+BUILDING_RECORD* gm_StartFilteredEntitySearch();
+int init_AllocateGebaeudeSceneSlot();
+int io_AppendText(char*, ...);
+int fcn_00522c0();
+int d2_ShowModalMessageBox();
+int main_ExitToFrameHandler();
+int sv_WaitForNetworkSync();
+int main_RunFrameLoop();
+int gm_ApplyHourlyEntityUpdates();
+int gm_UpdateOwnerBuildings();
+int CheckGameDisc();
 #if defined(REBREW_GOLDDE)
 /* The German round check calls the return-one body at 0x529e60. */
-int __cdecl ai_PrivilegeAction33AlwaysAllowed(void);
+int ai_PrivilegeAction33AlwaysAllowed(void);
 #define gm_CheckRoundDisc ai_PrivilegeAction33AlwaysAllowed
 #else
 #define gm_CheckRoundDisc CheckGameDisc
 #endif
-int __cdecl main_PlayOutroMovie();
-int __cdecl he_DispatchFlaggedEvents();
-int __cdecl he_TickEventDeals();
-void __cdecl he_TickApEvents(void);
-int __cdecl ai_SpawnRoundImmigrants();
-void __cdecl he_RunDailyActionMaintenance(void);
-int __cdecl gm_RunRoundPostActionsNoop();
-int __cdecl io_FormatTextBuffer();
-int __cdecl d2_CreateScrollPerga();
-int __cdecl cm_StepCommandQueue();
-int __cdecl gm_RandomMod(int);
+int main_PlayOutroMovie();
+int he_DispatchFlaggedEvents();
+int he_TickEventDeals();
+void he_TickApEvents(void);
+int ai_SpawnRoundImmigrants();
+void he_RunDailyActionMaintenance(void);
+int gm_RunRoundPostActionsNoop();
+int io_FormatTextBuffer();
+int d2_CreateScrollPerga();
+int cm_StepCommandQueue();
+int gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -80,7 +80,7 @@ extern int d2_ScreenHeight; extern int g_1040494;
 #endif
 /* ADDRESS: GOLDTL 0x00543080 */
 /* ADDRESS: GOLDDE 0x00529910 */
-void __cdecl gm_RunRoundUpdate(void)
+void gm_RunRoundUpdate(void)
 {
 	int savedSpeed;
 	int tmpVal;

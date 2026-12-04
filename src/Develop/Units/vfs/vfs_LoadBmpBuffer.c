@@ -19,13 +19,13 @@ typedef struct {
 } BmpInfoHeader;
 
 extern VFS_DIR* vfs_RootDir;
-void* __cdecl vfs_Tfopen(const char* name, const char* mode, VFS_DIR* root);
-void __cdecl vfs_fseek(void* f, int off, int whence);
-int __cdecl vfs_ReadData(char* buf, int size, int count, void* f);
-void __cdecl CloseVfsStream(void* f);
-void* __cdecl m_alloc(int size, const char* tag);
-void __cdecl m_FreeTracked(void* p);
-int __cdecl d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode, int pitch, void* fmt);
+void* vfs_Tfopen(const char* name, const char* mode, VFS_DIR* root);
+void vfs_fseek(void* f, int off, int whence);
+int vfs_ReadData(char* buf, int size, int count, void* f);
+void CloseVfsStream(void* f);
+void* m_alloc(int size, const char* tag);
+void m_FreeTracked(void* p);
+int d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode, int pitch, void* fmt);
 
 #if !defined(REBREW_GOLD)
 #pragma optimize("y", off)
@@ -34,7 +34,7 @@ int __cdecl d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode,
 /* ADDRESS: GOLD 0x004014d0 */
 /* ADDRESS: GOLDTL 0x00401650 */
 /* ADDRESS: GOLDDE 0x004014d0 */
-char __cdecl vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
+char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags)
 {
 	BmpInfoHeader bih;
 	char pal[0x300];

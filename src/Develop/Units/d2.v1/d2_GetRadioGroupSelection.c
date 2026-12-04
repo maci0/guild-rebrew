@@ -5,7 +5,7 @@ extern int d2_RadioGroupItems[1];
 /* ADDRESS: GOLD 0x0046c690 */
 /* ADDRESS: GOLDTL 0x00469610 */
 /* ADDRESS: GOLDDE 0x0045cf30 */
-int __cdecl d2_GetRadioGroupSelection(int a)
+int d2_GetRadioGroupSelection(int a)
 {
 	return *(int*) ((char*) d2_RadioGroupItems + a * 140);
 }

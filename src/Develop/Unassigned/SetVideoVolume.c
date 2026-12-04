@@ -13,7 +13,7 @@ struct Snd {
 };
 
 
-int __cdecl SetVideoVolume(int id, float vol)
+int SetVideoVolume(int id, float vol)
 {
 	char* o;
 	Snd* s;

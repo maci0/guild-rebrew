@@ -2,11 +2,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
+void d3_VisitSceneObjects(int, int, int, void*, void*);
 #include "Develop/Units/d3/client_lighting.h"
 
 /* ADDRESS: GOLDDE 0x004339c0 */
-void __cdecl d3_ReloadSceneResources(int mask, int b, SCENE_PROGRESS a)
+void d3_ReloadSceneResources(int mask, int b, SCENE_PROGRESS a)
 {
 	SCENE_PROGRESS_CONTEXT s;
 

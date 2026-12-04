@@ -4,11 +4,11 @@ extern int g_10069a8;
 extern char g_10069c0;
 
 
-void __cdecl sim_SetSyncParams(void*, int, int, int);
+void sim_SetSyncParams(void*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x004a2030 */
 /* ADDRESS: GOLD 0x004b3bd0 */
-void __cdecl gm_SetFirstMissionJob(int entityId, int missionOp)
+void gm_SetFirstMissionJob(int entityId, int missionOp)
 {
 	(*(int*)gm_MissionJobs) = missionOp;
 	g_10069a4 = entityId;

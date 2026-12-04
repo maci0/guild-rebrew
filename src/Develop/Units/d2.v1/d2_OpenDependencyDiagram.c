@@ -43,15 +43,15 @@ extern Win_1015f40 d2_Windows[0x60];
 extern char g_699a9c[];
 
 
-int __cdecl d2_LoadForm(int a, int b, int c);
-void __cdecl d2_CenterDialogWindows(int h);
-void __cdecl d2_SetForm(int h, int mode);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_DestroyForm(int h);
-void __cdecl d2_UpdateDependencyDiagram(unsigned char* a, unsigned short* b);
+int d2_LoadForm(int a, int b, int c);
+void d2_CenterDialogWindows(int h);
+void d2_SetForm(int h, int mode);
+int io_AppendText(char*, ...);
+void d2_DestroyForm(int h);
+void d2_UpdateDependencyDiagram(unsigned char* a, unsigned short* b);
 
 /* ADDRESS: GOLDDE 0x004fa4c0 */
-int __cdecl d2_OpenDependencyDiagram(int arg, unsigned char* a, unsigned short* b)
+int d2_OpenDependencyDiagram(int arg, unsigned char* a, unsigned short* b)
 {
 	Slot* s;
 	int i;

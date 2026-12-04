@@ -5,15 +5,15 @@
 extern char str_shp_t_GrabBit8_ShapeHeader[27];
 extern char str_shp_t_ShapeHeader[18];
 
-int __cdecl m_alloc(int size, char* tag);
-void __cdecl m_FreeTracked(void* p);
+int m_alloc(int size, char* tag);
+void m_FreeTracked(void* p);
 extern RGB_COLOR g_100f1a0;
 #if defined(REBREW_GOLD)
-unsigned int __cdecl d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
+unsigned int d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
 #define SHP_PACK_RGB d3_PackSurfaceRgb
 #define SHP_PITCH(p) ((unsigned short) (p))
 #else
-unsigned int __cdecl d2_PackColorForPixelFormat(int r, int g, unsigned char b);
+unsigned int d2_PackColorForPixelFormat(int r, int g, unsigned char b);
 #define SHP_PACK_RGB d2_PackColorForPixelFormat
 #define SHP_KEY_RGB_ADDR 0x100f1a0
 #define SHP_PITCH(p) (p)
@@ -23,7 +23,7 @@ unsigned int __cdecl d2_PackColorForPixelFormat(int r, int g, unsigned char b);
  * a5 (stride a7, origin a1) and returns the packed block buffer. */
 /* ADDRESS: GOLD 0x0047a7c0 */
 /* ADDRESS: GOLDTL 0x00477e70 */
-char* __cdecl shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsigned char a8, int a7)
+char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsigned char a8, int a7)
 {
 	unsigned short minx;
 	unsigned short maxx;

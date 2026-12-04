@@ -2,14 +2,14 @@ typedef struct Stat0049c800 {
 	int v[9];
 } Stat0049c800;
 
-extern void __cdecl gm_GetLawEntry(int a, Stat0049c800* p);
-extern void __cdecl ai_ComputeActionScore(void* a0, void* a1, int a2, int a3, Stat0049c800* p);
-extern void __cdecl ai_ComputeBaseActionScore(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6);
+extern void gm_GetLawEntry(int a, Stat0049c800* p);
+extern void ai_ComputeActionScore(void* a0, void* a1, int a2, int a3, Stat0049c800* p);
+extern void ai_ComputeBaseActionScore(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6);
 
 
 /* ADDRESS: GOLDTL 0x0049c800 */
 /* ADDRESS: GOLDDE 0x0048b240 */
-void __cdecl ai_ScoreDrohen(int* out1, int* out2, int a2, int a3, int a4, int a5, int a6)
+void ai_ScoreDrohen(int* out1, int* out2, int a2, int a3, int a4, int a5, int a6)
 {
 	Stat0049c800 st;
 

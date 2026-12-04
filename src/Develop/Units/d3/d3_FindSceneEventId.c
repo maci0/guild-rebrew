@@ -1,11 +1,11 @@
 #include "scene_event_entry.h"
 
-int __cdecl strcmpi(const char* a, const char* b);
+int strcmpi(const char* a, const char* b);
 
 /* ADDRESS: GOLD 0x0043e6c0 */
 /* ADDRESS: GOLDTL 0x0043b500 */
 /* ADDRESS: GOLDDE 0x004342b0 */
-int __cdecl d3_FindSceneEventId(const char* name)
+int d3_FindSceneEventId(const char* name)
 {
 	unsigned int i;
 

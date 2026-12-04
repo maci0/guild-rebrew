@@ -2,7 +2,7 @@
 
 #include <string.h>
 
-int __cdecl sbs_ExtractBaseName(char* path, char* out, int n)
+int sbs_ExtractBaseName(char* path, char* out, int n)
 {
 	int r = 0;
 	char* s;

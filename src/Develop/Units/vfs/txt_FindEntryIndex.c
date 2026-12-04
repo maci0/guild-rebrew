@@ -2,7 +2,7 @@
 #include <string.h>
 
 /* ADDRESS: GOLD 0x0042e770 */
-int __cdecl txt_FindEntryIndex(char* name)
+int txt_FindEntryIndex(char* name)
 {
 	char* e;
 	int i;
@@ -24,7 +24,7 @@ extern char g_1053000[][0x50];
 
 /* ADDRESS: GOLDTL 0x0042dc90 */
 /* ADDRESS: GOLDDE 0x00427a60 */
-int __cdecl txt_FindEntryIndex(const char* name)
+int txt_FindEntryIndex(const char* name)
 {
 	int i;
 

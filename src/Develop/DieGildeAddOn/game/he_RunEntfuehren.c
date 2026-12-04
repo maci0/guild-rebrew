@@ -13,27 +13,27 @@ extern double g_6629c8;
 extern double g_6653f8;
 extern char* cm_PacketDeltaBase;
 
-int __cdecl gm_RandomMod(unsigned short);
-float __cdecl gm_RandomFloat01(void);
-int __cdecl cm_BeginPacketFieldDelta(char*, int);
-void __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
-void __cdecl cm_RequestChangeAttribute(void);
-void __cdecl cm_SendCopyEntityData(int);
-int __cdecl ch_StartMovement(int, int, int, char*, int, char*);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, ...);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-BUILDING_RECORD* __cdecl gm_SetupEntityQuery(char*);
-BUILDING_RECORD* __cdecl gm_SearchTable67(int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_GetBuildingTechEffect(unsigned char*, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_AssignActionSlot(unsigned char*, char*, unsigned int, unsigned char*);
-int __cdecl gm_IsEntityAtBuilding(char*, char*);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-void __cdecl he_FreeAction(int);
-int __cdecl gm_HasActiveSpecialObject(char*, int);
+int gm_RandomMod(unsigned short);
+float gm_RandomFloat01(void);
+int cm_BeginPacketFieldDelta(char*, int);
+void cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char*);
+void cm_RequestChangeAttribute(void);
+void cm_SendCopyEntityData(int);
+int ch_StartMovement(int, int, int, char*, int, char*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* gm_SetupEntityQuery(char*);
+BUILDING_RECORD* gm_SearchTable67(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int gm_GetBuildingTechEffect(unsigned char*, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_AssignActionSlot(unsigned char*, char*, unsigned int, unsigned char*);
+int gm_IsEntityAtBuilding(char*, char*);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+void he_FreeAction(int);
+int gm_HasActiveSpecialObject(char*, int);
 
 /* Gold operands verified in the native kidnapping handler at 0x00560bf0. */
 #if defined(REBREW_GOLD)
@@ -91,7 +91,7 @@ typedef struct {
  * the matching partner, then queue the packet for the selected house. */
 /* ADDRESS: GOLDTL 0x00568ed0 */
 /* ADDRESS: GOLDDE 0x0054ef10 */
-void __cdecl he_RunEntfuehren(char* action)
+void he_RunEntfuehren(char* action)
 {
 	char buf[0x200];
 	char* obj;

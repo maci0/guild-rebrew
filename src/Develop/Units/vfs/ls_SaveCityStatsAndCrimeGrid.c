@@ -8,7 +8,7 @@ extern char gm_LastCityPopTime[];
 #include "Develop/client_types.h"
 extern Rec24_99f5a0 gm_DisasterState;
 extern char g_99f6a0[];
-unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
+unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 
 #include "Develop/client_types.h"
 
@@ -18,7 +18,7 @@ extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
 /* ADDRESS: GOLD 0x0051b940 */
 /* ADDRESS: GOLDTL 0x005208e0 */
 /* ADDRESS: GOLDDE 0x00509bb0 */
-int __cdecl ls_SaveCityStatsAndCrimeGrid(char* fp)
+int ls_SaveCityStatsAndCrimeGrid(char* fp)
 {
 	int i;
 	int r;

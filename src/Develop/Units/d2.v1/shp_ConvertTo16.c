@@ -7,7 +7,7 @@
 
 
 /* ADDRESS: GOLDTL 0x00479620 */
-int __cdecl shp_ConvertTo16(char* p, int mode)
+int shp_ConvertTo16(char* p, int mode)
 {
 	if (p[0xc] == 2 && mode == 1)
 		return shp_Convert24To16(p);

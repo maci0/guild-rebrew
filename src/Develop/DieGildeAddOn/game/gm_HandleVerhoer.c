@@ -25,28 +25,28 @@ extern char s_6ace58[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl amt_FindOfficeSlotByType(int, Info*);
+unsigned char* gm_LookupEntityRecordById(int);
+int amt_FindOfficeSlotByType(int, Info*);
 #include "Develop/DieGildeAddOn/game/aemter.h"
-void __cdecl gm_ModifyHealth(int, int);
-int __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-void __cdecl d2_ShowModalMessageBox(char*, int);
-unsigned char* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl d2_CheckActionBlocker(unsigned char*, int);
-void __cdecl cm_StepCommandQueue(void);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+void gm_ModifyHealth(int, int);
+int cm_RequestChangeBits(int, int, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+void d2_ShowModalMessageBox(char*, int);
+unsigned char* d2_OpenTargetPicker(Req*, char*, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int d2_CheckActionBlocker(unsigned char*, int);
+void cm_StepCommandQueue(void);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005bc570 */
-int __cdecl gm_HandleVerhoer(unsigned char* e, unsigned char* action)
+int gm_HandleVerhoer(unsigned char* e, unsigned char* action)
 {
 	int result;
 	int cancel;

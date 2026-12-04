@@ -9,14 +9,14 @@ typedef struct Node {
 } Node;
 /* SIZE 0xb4 */
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a);
-void __cdecl gm_ModifyHealth(int a, int b);
-void __cdecl gm_AddTime(char* p, int a, int b, int c);
-void __cdecl he_FreeAction(Node* n);
+ENTITY_SLOT* gm_LookupEntityRecordById(int a);
+void gm_ModifyHealth(int a, int b);
+void gm_AddTime(char* p, int a, int b, int c);
+void he_FreeAction(Node* n);
 
 /* ADDRESS: GOLDTL 0x0057c7b0 */
 /* ADDRESS: GOLDDE 0x005625e0 */
-void __cdecl he_UpdateEvent09e(Node* o)
+void he_UpdateEvent09e(Node* o)
 {
 	int n;
 	ENTITY_SLOT* a;

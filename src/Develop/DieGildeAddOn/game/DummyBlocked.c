@@ -3,12 +3,12 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* evt_CurrentScript;
-void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
+void d3_TransformPoint(char* src, char* pos, float* out);
 #include "Develop/Units/d3/client_scene_transform.h"
-void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
+void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x0040c9b0 */
-char* __cdecl DummyBlocked(char** a, int* range)
+char* DummyBlocked(char** a, int* range)
 {
 	float pos[4];
 	char* result;

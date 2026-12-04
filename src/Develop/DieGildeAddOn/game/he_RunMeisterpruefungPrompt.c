@@ -13,16 +13,16 @@ extern char* gm_CityEntity;
 extern float g_6652c8;
 extern char g_6a5a10[];
 
-int __cdecl gm_CompareGameTime(pos14_7f4c00*, char*);
-void __cdecl he_FreeAction(char*);
+int gm_CompareGameTime(pos14_7f4c00*, char*);
+void he_FreeAction(char*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
+int d2_CreateActionPopupSlot(char*, int, int, char*, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDDE 0x00536bd0 */
-void __cdecl he_RunMeisterpruefungPrompt(char* u)
+void he_RunMeisterpruefungPrompt(char* u)
 {
 	int v;
 

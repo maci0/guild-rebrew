@@ -45,15 +45,15 @@ typedef struct {
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl gm_AddObjekt(int a, int b, int c);
-char* __cdecl gm_LookupHistoricalEntry(int, int*);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
+unsigned short gm_RandomMod(int);
+void gm_AddObjekt(int a, int b, int c);
+char* gm_LookupHistoricalEntry(int, int*);
+void io_FormatTextBuffer(void*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
 
 /* ADDRESS: GOLDDE 0x0049c010 */
 /* ADDRESS: GOLD 0x004adbb0 */
-void __cdecl amt_InitRulerEntity(int mode, int unused, unsigned short owner, RULER_ENTITY* g)
+void amt_InitRulerEntity(int mode, int unused, unsigned short owner, RULER_ENTITY* g)
 {
 	char buf[0x100];
 	char* p;

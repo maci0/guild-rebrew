@@ -15,10 +15,10 @@ typedef struct VAL_OBJ {
 	void* f080;
 } VAL_OBJ;
 
-extern int __cdecl m_is_tracked(void* p);
+extern int m_is_tracked(void* p);
 
 /* ADDRESS: GOLDTL 0x0042e260 */
-void __cdecl ch_ValidateActorPtrs(VAL_OBJ* o)
+void ch_ValidateActorPtrs(VAL_OBJ* o)
 {
 	void* p;
 

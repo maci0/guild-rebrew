@@ -5,10 +5,10 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-int __cdecl cm_SendSetHE(int, char*);
+int cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDE 0x0053c080 */
-void __cdecl he_InitAction0x6bGedicht(char* e)
+void he_InitAction0x6bGedicht(char* e)
 {
 	if ((e[0x78] & 4) == 0) {
 		*(short*) (e + 0xac) = gm_GetGedichtCount();

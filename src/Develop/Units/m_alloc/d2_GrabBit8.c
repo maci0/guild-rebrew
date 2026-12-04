@@ -28,7 +28,7 @@ extern char g_100eb80[];
    block and return a right-sized copy. */
 /* ADDRESS: GOLD 0x0047ad30 */
 /* ADDRESS: GOLDTL 0x00478400 */
-unsigned int* __cdecl d2_GrabBit8(int a0, int a1, unsigned int width,
+unsigned int* d2_GrabBit8(int a0, int a1, unsigned int width,
                                    unsigned int height, int a4, char a5, int stride)
 {
     int* v1;

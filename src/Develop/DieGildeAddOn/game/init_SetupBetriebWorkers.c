@@ -42,19 +42,19 @@ extern unsigned char* lpGebaeudePROT;
 extern unsigned char gm_ActiveTownIndex;
 
 
-int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
-int __cdecl gm_ConvertUnitsToAmount(int, char);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
-int __cdecl gv_AssignGraveyardField(Player*);
-int __cdecl cm_RequestAssignWorker(Player*, int, int, int);
-void __cdecl cm_StepCommandQueue(void);
-Handle* __cdecl cm_GetCommandResult(int);
-int __cdecl gm_CheckEntityType(Player*);
-Site* __cdecl gm_FindBuildingPrimarySlot(Player*);
-void __cdecl init_Betrieb(Player*);
+int cm_SendSellObjekt(int, int, int, int, char, int);
+int gm_ConvertUnitsToAmount(int, char);
+void cm_RequestMoveCredits(int, int, char, int);
+int gv_AssignGraveyardField(Player*);
+int cm_RequestAssignWorker(Player*, int, int, int);
+void cm_StepCommandQueue(void);
+Handle* cm_GetCommandResult(int);
+int gm_CheckEntityType(Player*);
+Site* gm_FindBuildingPrimarySlot(Player*);
+void init_Betrieb(Player*);
 
 /* ADDRESS: GOLDDE 0x004fd8c0 */
-void __cdecl init_SetupBetriebWorkers(Player* p)
+void init_SetupBetriebWorkers(Player* p)
 {
 	BUILDING_PROTOTYPE * o;
 	int h;

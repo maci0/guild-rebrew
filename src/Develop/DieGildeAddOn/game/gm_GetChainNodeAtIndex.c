@@ -2,7 +2,7 @@
 /* ADDRESS: GOLD 0x004bda80 */
 /* ADDRESS: GOLDTL 0x004be320 */
 /* ADDRESS: GOLDDE 0x004abea0 */
-void __cdecl gm_GetChainNodeAtIndex(char* p, int count)
+void gm_GetChainNodeAtIndex(char* p, int count)
 {
 	int i;
 

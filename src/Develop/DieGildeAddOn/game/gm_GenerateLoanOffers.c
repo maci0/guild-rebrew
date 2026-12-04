@@ -11,19 +11,19 @@ extern double g_6628f0;
 extern double dbl_0_01, g_6629c8, g_662ad8, g_662908, g_6653f8, dbl_1_5;
 extern float g_662914, g_662a98;
 
-int __cdecl gm_QueryEntitySum(int, unsigned char);
-int __cdecl gm_CalcPersonWealth(unsigned short);
-int __cdecl he_GetActiveKrediteByLender(int, int, int, char*);
-float __cdecl gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
-int __cdecl gm_CheckPrivilege(int, unsigned short*, unsigned int*);
-void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
-unsigned short __cdecl gm_RandomMod(int);
+int gm_QueryEntitySum(int, unsigned char);
+int gm_CalcPersonWealth(unsigned short);
+int he_GetActiveKrediteByLender(int, int, int, char*);
+float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
+int gm_CheckPrivilege(int, unsigned short*, unsigned int*);
+void cm_RequestMoveCredits(int, int, unsigned char, int);
+unsigned short gm_RandomMod(int);
 
 extern char g_7f4ca2[];
 
 /* ADDRESS: GOLDTL 0x0050d6d0 */
 /* ADDRESS: GOLDDE 0x004f8420 */
-unsigned int __cdecl gm_GenerateLoanOffers(BUILDING_RECORD* bank, unsigned short* borrower, unsigned int maxOffers,
+unsigned int gm_GenerateLoanOffers(BUILDING_RECORD* bank, unsigned short* borrower, unsigned int maxOffers,
                                   int* outOffers)
 {
 	char v15[36];

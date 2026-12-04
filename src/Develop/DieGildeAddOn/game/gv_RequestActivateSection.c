@@ -3,10 +3,10 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-int __cdecl gv_EnqueueSlotCommand(char*);
+int gv_EnqueueSlotCommand(char*);
 
 /* ADDRESS: GOLDDE 0x004dec60 */
-int __cdecl gv_RequestActivateSection(char* owner, char* entity, int fieldType)
+int gv_RequestActivateSection(char* owner, char* entity, int fieldType)
 {
 	char buf[0x20];
 	int value;

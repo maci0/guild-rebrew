@@ -14,33 +14,33 @@ extern char io_LastKeyScancode;
 extern float g_6640cc;
 extern float g_66292c;
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl sprintf(char*, const char*, ...);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+void d2_InitWindowBounds(int);
+int io_AppendText(char*, ...);
+int sprintf(char*, const char*, ...);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_SetValueGaugeFlags(int, int);
-void __cdecl d2_SetValueGaugeLabel(int, char*);
-void __cdecl d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl main_RunFrameLoop(void (__cdecl*)(int), int);
-int __cdecl d2_GetControlValue(int);
-void __cdecl d2_DestroyForm(int);
+void d2_SetValueGaugeFlags(int, int);
+void d2_SetValueGaugeLabel(int, char*);
+void d2_SetValueGaugeStepLabels(int, int, int, int, int, int, int);
+int d2_GetWindowListItem(int, int, int);
+int main_RunFrameLoop(void (*)(int), int);
+int d2_GetControlValue(int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_CenterTopLevelWindows(int);
-void __cdecl d2_FreeWindowSlot(int);
-void __cdecl d2_UpdateWindowSpriteBounds(int);
+void d2_CenterTopLevelWindows(int);
+void d2_FreeWindowSlot(int);
+void d2_UpdateWindowSpriteBounds(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_InitWindowBounds d2_UpdateWindowSpriteBounds
-#define d2_AddWindowValueGauge ((int (__cdecl*)(int,int,int,int,int,int,int,int))0x46a950)
-#define d2_SetValueGaugeFlags ((void (__cdecl*)(int,int))0x46bdc0)
-#define d2_SetValueGaugeLabel ((void (__cdecl*)(int,char*))0x46bc60)
-#define d2_SetValueGaugeStepLabels ((void (__cdecl*)(int,int,int,int,int,int,int))0x46bc90)
+#define d2_AddWindowValueGauge ((int (*)(int,int,int,int,int,int,int,int))0x46a950)
+#define d2_SetValueGaugeFlags ((void (*)(int,int))0x46bdc0)
+#define d2_SetValueGaugeLabel ((void (*)(int,char*))0x46bc60)
+#define d2_SetValueGaugeStepLabels ((void (*)(int,int,int,int,int,int,int))0x46bc90)
 #define g_6a4144 ((char*)0x6251f8)
 #define d2_CurrentWindow (*(char**)0x6ed980)
 #define g_14b5e38 (*(char**)0x144acd8)
@@ -62,7 +62,7 @@ void __cdecl d2_UpdateWindowSpriteBounds(int);
 #endif
 
 /* ADDRESS: GOLDDE 0x00525680 */
-void __cdecl d2_RunChooseOpponentsDialog(int n)
+void d2_RunChooseOpponentsDialog(int n)
 {
 	int h;
 	int ids[0x10];

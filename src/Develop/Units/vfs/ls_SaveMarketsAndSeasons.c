@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
+extern unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 
 /* ADDRESS: GOLDTL 0x00520310 */
 /* ADDRESS: GOLDDE 0x005095e0 */
-unsigned int __cdecl ls_SaveMarketsAndSeasons(unsigned int stream)
+unsigned int ls_SaveMarketsAndSeasons(unsigned int stream)
 {
 	char* row;
 	char* p;

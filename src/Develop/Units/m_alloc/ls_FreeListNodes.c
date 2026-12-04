@@ -1,7 +1,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 /* ADDRESS: GOLDDE 0x00596360 */
-void __cdecl ls_FreeListNodes(void* p)
+void ls_FreeListNodes(void* p)
 {
 	void* q;
 

@@ -18,36 +18,36 @@ extern char gm_ActiveTownIndex;
 extern char io_LastKeyScancode;
 extern double g_662908;
 
-unsigned short* __cdecl gm_QueryEntities(int a, int b, int c, int d);
-unsigned short* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl d2_LoadForm(int a, int b, char* name);
-void __cdecl d2_SetFormVisibility(int a, int b);
-void __cdecl d2_SetForm(int a, int b);
-int __cdecl d2_AddElementToWindow(int a, int b, int c, int d);
-void __cdecl d2_AddToRadioGroup(int a, int b);
-int __cdecl d2_CreateRadioGroup(int a, ...);
-int __cdecl d3_PickFloorPoint(char* a, int b, int c, float d, float* out);
+unsigned short* gm_QueryEntities(int a, int b, int c, int d);
+unsigned short* gm_NextEntityQueryMatch(void);
+int d2_LoadForm(int a, int b, char* name);
+void d2_SetFormVisibility(int a, int b);
+void d2_SetForm(int a, int b);
+int d2_AddElementToWindow(int a, int b, int c, int d);
+void d2_AddToRadioGroup(int a, int b);
+int d2_CreateRadioGroup(int a, ...);
+int d3_PickFloorPoint(char* a, int b, int c, float d, float* out);
 float* __stdcall D3DXMatrixTranspose(float* a, const float* b);
-void __cdecl d3_SetNodePosition(int h, float* p);
-int __cdecl plt_CheckZoneAvailability(int a, int b, int c, unsigned int d);
-void __cdecl d3_SetSubtreeColor(int a, int b, int c, int d);
-int __cdecl cm_SendChainRecordLookup(int a, int b, int c, int d, int e, int f);
-int __cdecl cm_GetCommandStatus(int a);
-int __cdecl main_RunFrameLoop(void* fn, int msg);
-int __cdecl cm_GetCommandResult(int a);
-float __cdecl eval_ObjektPreis2Credits(int, int);
+void d3_SetNodePosition(int h, float* p);
+int plt_CheckZoneAvailability(int a, int b, int c, unsigned int d);
+void d3_SetSubtreeColor(int a, int b, int c, int d);
+int cm_SendChainRecordLookup(int a, int b, int c, int d, int e, int f);
+int cm_GetCommandStatus(int a);
+int main_RunFrameLoop(void* fn, int msg);
+int cm_GetCommandResult(int a);
+float eval_ObjektPreis2Credits(int, int);
 
-void __cdecl cm_RequestMoveCredits(int a, int b, unsigned char c, int d);
-int __cdecl init_SetPflanzenMap(int a, int b);
-void __cdecl d3_AnimateObjectTransform(int a, float* p, int b, int c, int d);
-void __cdecl d2_SelectRadioGroup(int a, int b);
-int __cdecl plt_FindPlantInfo(int a);
-void __cdecl d3_DestroyObject(int a);
-int __cdecl d3_LoadObjectFile(char* a, int b, int c);
-void __cdecl d3_VisitObjectAttachments(int a, int p);
-void __cdecl ReportClientMessage(char* a);
-void __cdecl d2_ClearRadioGroup(int a);
-void __cdecl d2_DestroyForm(int a);
+void cm_RequestMoveCredits(int a, int b, unsigned char c, int d);
+int init_SetPflanzenMap(int a, int b);
+void d3_AnimateObjectTransform(int a, float* p, int b, int c, int d);
+void d2_SelectRadioGroup(int a, int b);
+int plt_FindPlantInfo(int a);
+void d3_DestroyObject(int a);
+int d3_LoadObjectFile(char* a, int b, int c);
+void d3_VisitObjectAttachments(int a, int p);
+void ReportClientMessage(char* a);
+void d2_ClearRadioGroup(int a);
+void d2_DestroyForm(int a);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
@@ -63,7 +63,7 @@ extern char gm_EntityIdField[];
 extern char d3_GroupsPath[];
 /* ADDRESS: GOLDTL 0x005c5310 */
 /* ADDRESS: GOLDDE 0x005a7590 */
-void __cdecl ob_HandleBepflanzung(char* gebaeude)
+void ob_HandleBepflanzung(char* gebaeude)
 {
 	int v1;
 

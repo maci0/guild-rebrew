@@ -2,7 +2,7 @@
 extern GuiEnt** g_006ed964;
 
 /* ADDRESS: GOLD 0x0046c9e0 */
-int __cdecl d2_AllocGuiElement(void)
+int d2_AllocGuiElement(void)
 {
 	int index;
 	int i;

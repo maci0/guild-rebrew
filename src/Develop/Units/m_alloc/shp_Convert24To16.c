@@ -3,12 +3,12 @@
 extern unsigned short shp_HalfPixelMask16;
 extern char str_d2_shp_NewShape[16];
 
-void* __cdecl m_alloc(unsigned int, char*);
-int __cdecl d2_PackColorForPixelFormat(unsigned char, unsigned char, unsigned char);
-void __cdecl shp_WriteFrameOffsets(int*, int*);
+void* m_alloc(unsigned int, char*);
+int d2_PackColorForPixelFormat(unsigned char, unsigned char, unsigned char);
+void shp_WriteFrameOffsets(int*, int*);
 
 /* ADDRESS: GOLDTL 0x00479330 */
-int __cdecl shp_Convert24To16(char* raw)
+int shp_Convert24To16(char* raw)
 {
 	int* src;
 	int* in;

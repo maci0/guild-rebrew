@@ -39,23 +39,23 @@ extern char g_68b300[];
 extern volatile int gm_GameTicks;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl d2_TutorialAllowsFlag(int);
-void __cdecl d2_DispatchTutorialInput(int, int, int, int);
-char* __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl gm_CheckPrivilege(int, char*, Query*);
-void __cdecl d2_ShowPrivilegMessage(char*, int, int);
-void __cdecl d2_SetFormVisibility(int, int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
-HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, ...);
-HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl main_RunFrameLoop(void*, int);
+int d2_TutorialAllowsFlag(int);
+void d2_DispatchTutorialInput(int, int, int, int);
+char* d2_LoadForm(int, int, char*);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+int gm_CheckPrivilege(int, char*, Query*);
+void d2_ShowPrivilegMessage(char*, int, int);
+void d2_SetFormVisibility(int, int);
+void d2_DestroyForm(int);
+void d2_AddWindowScrollButtons(int, int, int, int, int);
+HE_ACTION_RECORD* he_StartHandlungSearch(int, ...);
+HE_ACTION_RECORD* he_fn_Handlung(void);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int main_RunFrameLoop(void*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_6811b0[];
 extern char str_dollar_A[3];
@@ -86,7 +86,7 @@ extern char str_dollar_A[3];
 #endif
 /* ADDRESS: GOLDTL 0x005d4a20 */
 /* ADDRESS: GOLDDE 0x005b6280 */
-void __cdecl d2_ShowPrivilegien(void)
+void d2_ShowPrivilegien(void)
 {
 	ENTITY_SLOT* ptr;
 	int changed;

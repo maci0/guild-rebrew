@@ -4,7 +4,7 @@ extern volatile int gm_GameTicks;
 /* ADDRESS: GOLD 0x00576b90 */
 /* ADDRESS: GOLDTL 0x0057f130 */
 /* ADDRESS: GOLDDE 0x00564f00 */
-int __cdecl d2_CheckTutCh2Step3Done(int* msg)
+int d2_CheckTutCh2Step3Done(int* msg)
 {
 	short* e;
 

@@ -18,18 +18,18 @@ extern unsigned char* lpGebaeudePROT;
 extern char s_6ac850[];
 extern char s_6ac848[];
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
 
-int __cdecl gm_CalcBuildingRoundBalance(unsigned char* bld, int ownerIdx, char* out);
-int __cdecl gm_GetEntityMood(unsigned char*);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+int gm_CalcBuildingRoundBalance(unsigned char* bld, int ownerIdx, char* out);
+int gm_GetEntityMood(unsigned char*);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDDE 0x005aa5d0 */
-void __cdecl d2_ShowBuildingStatsDetail(unsigned char* a)
+void d2_ShowBuildingStatsDetail(unsigned char* a)
 {
 	int st[21];
 	BUILDING_PROTOTYPE* t;

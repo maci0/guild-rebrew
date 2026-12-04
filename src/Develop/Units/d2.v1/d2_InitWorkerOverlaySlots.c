@@ -14,16 +14,16 @@ typedef struct D2_CONTROL_TL {
 } D2_CONTROL_TL;
 #define d2_Controls g_00f8f080
 #endif
-int __cdecl gm_FindHeadIconIndex(char* name);
-int __cdecl d2_SetForm(int k, int i);
-int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
-void __cdecl d2_SetElementFont(int i, int v);
-void __cdecl d2_SetControlText(int element, int a2);
-char* __cdecl gm_StartFilteredEntitySearch(int a1, int a2, int a3);
-char* __cdecl gm_EntityAccumulate(int entity);
-int __cdecl gm_CollectEntityCarts(char* a, void** out);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl io_FormatTextBuffer(char* buf, int fmt, ...);
+int gm_FindHeadIconIndex(char* name);
+int d2_SetForm(int k, int i);
+int d2_AddElementToWindow(int x, int y, int id, int win);
+void d2_SetElementFont(int i, int v);
+void d2_SetControlText(int element, int a2);
+char* gm_StartFilteredEntitySearch(int a1, int a2, int a3);
+char* gm_EntityAccumulate(int entity);
+int gm_CollectEntityCarts(char* a, void** out);
+int io_AppendText(char*, ...);
+void io_FormatTextBuffer(char* buf, int fmt, ...);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5986b0: addresses read from its body (D18) */
 #define ADDR_777CDC 0x72027c
@@ -36,7 +36,7 @@ void __cdecl io_FormatTextBuffer(char* buf, int fmt, ...);
 #endif
 /* ADDRESS: GOLDTL 0x005b5eb0 */
 /* ADDRESS: GOLDDE 0x005986b0 */
-void __cdecl d2_InitWorkerOverlaySlots(char* windowContext, char* entityName)
+void d2_InitWorkerOverlaySlots(char* windowContext, char* entityName)
 {
     int workerIcons[4];
     char buf[512];

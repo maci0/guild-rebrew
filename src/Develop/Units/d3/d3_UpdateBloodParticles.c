@@ -1,4 +1,4 @@
-extern int __cdecl rand(void);
+extern int rand(void);
 
 typedef struct
 {
@@ -47,7 +47,7 @@ typedef struct
 /* ADDRESS: GOLDTL 0x0040f9d0 */
 /* ADDRESS: GOLDDE 0x0040e7d0 */
 /* ADDRESS: GOLD 0x0040eac0 */
-void __cdecl d3_UpdateBloodParticles(PARTICLE_CTX *ctx, int arg)
+void d3_UpdateBloodParticles(PARTICLE_CTX *ctx, int arg)
 {
     int i;
 

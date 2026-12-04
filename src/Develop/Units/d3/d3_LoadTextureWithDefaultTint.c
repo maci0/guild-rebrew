@@ -7,8 +7,8 @@ typedef struct Tint {
 	unsigned char pad3;   /* 0x3 */
 } Tint;
 
-int __cdecl d3_LoadOrReuseTexture(char* name, Tint tint, int a, int b);
-void __cdecl d3_LoadTextureSurfaceTl(int h);
+int d3_LoadOrReuseTexture(char* name, Tint tint, int a, int b);
+void d3_LoadTextureSurfaceTl(int h);
 
 /* Loads a texture/animation with a default tint: level 0x7f and the bit-1
  * bitfield of byte 2 set from the flag argument, then frees the handle.
@@ -17,7 +17,7 @@ void __cdecl d3_LoadTextureSurfaceTl(int h);
  * xor; keep the bitfield in Tint. */
 /* ADDRESS: GOLDTL 0x0047ce00 */
 /* ADDRESS: GOLDDE 0x0046bdd0 */
-int __cdecl d3_LoadTextureWithDefaultTint(char* name, unsigned char flag)
+int d3_LoadTextureWithDefaultTint(char* name, unsigned char flag)
 {
 	Tint tint;
 	int h;

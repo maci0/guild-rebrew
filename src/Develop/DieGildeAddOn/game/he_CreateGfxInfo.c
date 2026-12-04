@@ -6,13 +6,13 @@ extern unsigned char g_7766bb;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern Rec7dc6e0 g_7dc6e0[64];
 
-void __cdecl d3_SelectSceneContext(int, int);
-char* __cdecl d3_FindSceneObject(char*, int, char*, char*);
+void d3_SelectSceneContext(int, int);
+char* d3_FindSceneObject(char*, int, char*, char*);
 
 /* ADDRESS: GOLD 0x0053e9e0 */
 /* ADDRESS: GOLDTL 0x00546720 */
 /* ADDRESS: GOLDDE 0x0052cda0 */
-void __cdecl he_CreateGfxInfo(HE_ACTION_RECORD* p, char* name, char* entity)
+void he_CreateGfxInfo(HE_ACTION_RECORD* p, char* name, char* entity)
 {
 	char buf[0x200];
 	Rec7dc6e0* slot;

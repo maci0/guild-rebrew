@@ -5,13 +5,13 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 
-float __cdecl eval_ObjektPreis2Credits(int, char);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-void __cdecl cm_RequestMoveCredits(int, int, char, int);
+float eval_ObjektPreis2Credits(int, char);
+void io_FormatTextBuffer(char*, int, ...);
+int d2_ShowModalMessageBox(char*, int);
+void cm_RequestMoveCredits(int, int, char, int);
 
 /* ADDRESS: GOLDDE 0x0059c4b0 */
-void __cdecl d2_SellObjectsDialog(int n, char** items)
+void d2_SellObjectsDialog(int n, char** items)
 {
 	char buf[0x400];
 	int total;

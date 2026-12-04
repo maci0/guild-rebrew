@@ -10,10 +10,10 @@
 extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
 
-int __cdecl amt_FindOfficeSlotByType(int, void*);
+int amt_FindOfficeSlotByType(int, void*);
 #include "Develop/DieGildeAddOn/game/aemter.h"
-int __cdecl atoi(char*);
-void __cdecl cm_SendCopyEntityData(void*);
+int atoi(char*);
+void cm_SendCopyEntityData(void*);
 
 struct slot_4b11a0 {
 	int kind;
@@ -26,7 +26,7 @@ struct slot_4b11a0 {
 /* ADDRESS: GOLD 0x004b1060 */
 /* ADDRESS: GOLDTL 0x004b11a0 */
 /* ADDRESS: GOLDDE 0x0049f4c0 */
-int __cdecl hst_HandleGildensitzeBrach(int unused1, int unused2, char* arg)
+int hst_HandleGildensitzeBrach(int unused1, int unused2, char* arg)
 {
 	struct slot_4b11a0 s;
 	char m[0xf8];

@@ -10,11 +10,11 @@ typedef struct B18_499cc0 {
 	int f14;
 } B18_499cc0;
 
-int __cdecl ai_SelectBestMethod(int kind, int id, int a3, B18_499cc0* b1, B18_499cc0* b2);
+int ai_SelectBestMethod(int kind, int id, int a3, B18_499cc0* b1, B18_499cc0* b2);
 
 /* ADDRESS: GOLDTL 0x00499cc0 */
 /* ADDRESS: GOLDDE 0x00488700 */
-int __cdecl ai_StartApsSparen(int a1, unsigned short* a2, int a3, B18_499cc0* out1, B18_499cc0* out2)
+int ai_StartApsSparen(int a1, unsigned short* a2, int a3, B18_499cc0* out1, B18_499cc0* out2)
 {
 	B18_499cc0 b1;
 	B18_499cc0 b2;

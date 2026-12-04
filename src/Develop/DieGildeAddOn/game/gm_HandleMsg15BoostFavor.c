@@ -2,16 +2,16 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
-int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_FindEntityCandidatesInRange(int*, int, int*, int, int, int*);
-int __cdecl gm_RandomMod(int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+int gm_LookupEntityRecordById(int);
+int gm_FindEntityCandidatesInRange(int*, int, int*, int, int, int*);
+int gm_RandomMod(int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004b7c70 */
 /* ADDRESS: GOLDDE 0x004a5d20 */
-int __cdecl gm_HandleMsg15BoostFavor(int* request)
+int gm_HandleMsg15BoostFavor(int* request)
 {
 	int frame[2];
 	char text[0x400];

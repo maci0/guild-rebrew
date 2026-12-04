@@ -2,7 +2,7 @@
 #include <math.h>
 
 
-void __cdecl d3_ResetSkyDomeVertices(char* o, char flag)
+void d3_ResetSkyDomeVertices(char* o, char flag)
 {
 	float vc[4];
 	float v0[4];

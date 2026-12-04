@@ -16,13 +16,13 @@ typedef struct Bld {
 
 extern pos14_7f4c00 gm_GameTime;
 
-void __cdecl he_FreeAction(char*);
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
+void he_FreeAction(char*);
+void io_FormatTextBuffer(char*, char*, ...);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00558d10 */
 /* ADDRESS: GOLDDE 0x0053f070 */
-void __cdecl he_PickNextSensenmannTarget(char* e)
+void he_PickNextSensenmannTarget(char* e)
 {
 	char buf[0x200];
 	pos14_7f4c00* clock;

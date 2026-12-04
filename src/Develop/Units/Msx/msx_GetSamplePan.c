@@ -2,7 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 typedef int (__stdcall* f)(int);
 
-int __cdecl msx_GetSamplePan(int sampleHandle, int* out)
+int msx_GetSamplePan(int sampleHandle, int* out)
 {
 	int r = 0;
 

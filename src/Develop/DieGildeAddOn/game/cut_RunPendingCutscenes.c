@@ -2,14 +2,14 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
-int* __cdecl cut_FindLowestIdFlaggedCutscene(void);
+int* cut_FindLowestIdFlaggedCutscene(void);
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/DieGildeAddOn/game/cutscene.h"
 
-int __cdecl cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
+int cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
 
 /* ADDRESS: GOLDDE 0x004d3160 */
-char __cdecl cut_RunPendingCutscenes(int idx)
+char cut_RunPendingCutscenes(int idx)
 {
 	char ok;
 	int* p;

@@ -2,12 +2,12 @@
 #include <string.h>
 
 
-int __cdecl d2_ShowPrivilegMessage(void*, int, int);
-void __cdecl io_FormatTextBuffer(void*, int, ...);
+int d2_ShowPrivilegMessage(void*, int, int);
+void io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDTL 0x004f88d0 */
 /* ADDRESS: GOLDDE 0x004e46b0 */
-int __cdecl gm_HandleImperialRankPrivilege(unsigned char* entity, int* request)
+int gm_HandleImperialRankPrivilege(unsigned char* entity, int* request)
 {
 	char buf[0x200];
 

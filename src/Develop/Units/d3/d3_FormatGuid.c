@@ -12,7 +12,7 @@ typedef struct {
 } Guid;
 
 /* ADDRESS: GOLDDE 0x00418f20 */
-char* __cdecl d3_FormatGuid(Guid* guid, char* out)
+char* d3_FormatGuid(Guid* guid, char* out)
 {
 	char* r;
 

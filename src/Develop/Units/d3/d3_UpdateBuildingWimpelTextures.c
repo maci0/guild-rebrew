@@ -13,18 +13,18 @@ struct s_7f4ca0 {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-void __cdecl d3_SelectSceneContext(int, int);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_AddObjekt(void);
-char* __cdecl gm_FindNextFilteredEntity(void);
-char* __cdecl gm_QueryEntities(int, int, int, int, int, int, int);
-char* __cdecl gm_NextEntityQueryMatch(void);
-void __cdecl d3_VisitSceneObjects(int, char*, int, void*, char*);
-int __cdecl d3_GetContextIndex(int);
-void __cdecl SelectTextureSet(char*, int, int, int);
+void d3_SelectSceneContext(int, int);
+char* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_AddObjekt(void);
+char* gm_FindNextFilteredEntity(void);
+char* gm_QueryEntities(int, int, int, int, int, int, int);
+char* gm_NextEntityQueryMatch(void);
+void d3_VisitSceneObjects(int, char*, int, void*, char*);
+int d3_GetContextIndex(int);
+void SelectTextureSet(char*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00516400 */
-void __cdecl d3_UpdateBuildingWimpelTextures(int idx)
+void d3_UpdateBuildingWimpelTextures(int idx)
 {
 	int save;
 	struct s_7f4ca0* r;

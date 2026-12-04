@@ -4,10 +4,10 @@
 extern char* g_9b46c0[];
 extern char g_68bda0[];
 
-int __cdecl strncmp(char*, char*, int);
+int strncmp(char*, char*, int);
 
 /* ADDRESS: GOLDDE 0x004c08a0 */
-char __cdecl d3_CollectEnemyWareNode(char* node, char* entity)
+char d3_CollectEnemyWareNode(char* node, char* entity)
 {
 	unsigned short* w;
 

@@ -6,10 +6,10 @@ extern char io_LastKeyScancode;
 extern int tp_d2_SelectedControl;
 extern int g_14a5538;
 
-void __cdecl d2_ShowStatusBanner(char* a);
+void d2_ShowStatusBanner(char* a);
 
 /* ADDRESS: GOLDDE 0x00578180 */
-void __cdecl main_HandleHotkeyAction(void)
+void main_HandleHotkeyAction(void)
 {
 	int lvl;
 

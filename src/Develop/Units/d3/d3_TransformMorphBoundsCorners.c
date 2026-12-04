@@ -1,6 +1,6 @@
 /* Inferred name: append eight view-space bounds corners to the mesh vertices. */
 /* ADDRESS: GOLD 0x00459aa0 */
-char* __cdecl d3_TransformMorphBoundsCorners(char* object, char* mesh, float* matrix)
+char* d3_TransformMorphBoundsCorners(char* object, char* mesh, float* matrix)
 {
     float low[3];
     float high[3];

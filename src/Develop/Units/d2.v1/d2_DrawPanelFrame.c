@@ -6,10 +6,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern Win_1015f40 d2_Windows[0x60];
 
-void __cdecl d2_AddElementToWindow(int, int, int, int);
+void d2_AddElementToWindow(int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0051c6b0 */
-void __cdecl d2_DrawPanelFrame(int wnd, int page, int icon)
+void d2_DrawPanelFrame(int wnd, int page, int icon)
 {
 	unsigned char* p;
 

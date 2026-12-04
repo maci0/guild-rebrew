@@ -4,18 +4,18 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern unsigned char g_slot_table[2];
 typedef struct { char x00[0x21]; unsigned char x21; char x22[0x22b]; } BUILDING_LIMIT_VIEW;
-BUILDING_RECORD* __cdecl gm_SearchTable67(int);
-unsigned short* __cdecl gm_QueryEntities(int, int, int, int);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_GetSeasonTreasury(char*, unsigned char);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
+BUILDING_RECORD* gm_SearchTable67(int);
+unsigned short* gm_QueryEntities(int, int, int, int);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+int gm_GetSeasonTreasury(char*, unsigned char);
+float gm_GetSeasonPrice(int, unsigned char);
 struct unit;
-struct unit* __cdecl he_StartHandlungSearch(int, ...);
-struct unit* __cdecl he_fn_Handlung(void);
+struct unit* he_StartHandlungSearch(int, ...);
+struct unit* he_fn_Handlung(void);
 
 /* ADDRESS: GOLDTL 0x004974e0 */
 /* ADDRESS: GOLDDE 0x00485f60 */
-int __cdecl ai_StartRaumKaufen(int unused, char* entity, int mode, char* itemReq, char* bldReq)
+int ai_StartRaumKaufen(int unused, char* entity, int mode, char* itemReq, char* bldReq)
 {
 	BUILDING_RECORD* building;
 	int amount;

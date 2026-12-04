@@ -6,13 +6,13 @@
 #include <stdlib.h>
 
 typedef struct Tile Tile;
-void __cdecl d3_BuildTerrainTileMeshes(Tile*);
-void __cdecl d3_RebuildFloorMeshes(char*);
+void d3_BuildTerrainTileMeshes(Tile*);
+void d3_RebuildFloorMeshes(char*);
 
 /* ADDRESS: GOLDTL 0x0043c2c0 */
 /* ADDRESS: GOLDDE 0x00434e90 */
 /* ADDRESS: GOLD 0x00441300 */
-void __cdecl d3_BuildFloorGeometry(int* floor)
+void d3_BuildFloorGeometry(int* floor)
 {
 	unsigned char div[3];
 	int mask;

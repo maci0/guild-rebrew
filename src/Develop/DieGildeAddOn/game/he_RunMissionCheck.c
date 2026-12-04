@@ -28,12 +28,12 @@ extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-void __cdecl he_FreeAction(char*);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-int __cdecl cm_RequestSysMessage(int, struct req*);
+void he_FreeAction(char*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+int cm_RequestSysMessage(int, struct req*);
 
 /* ADDRESS: GOLDDE 0x0055b440 */
-void __cdecl he_RunMissionCheck(char* u)
+void he_RunMissionCheck(char* u)
 {
 	struct req q;
 	int i;

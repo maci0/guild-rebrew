@@ -26,13 +26,13 @@ extern char* gm_CityEntity;
 extern int g_774a1c;
 extern volatile int gm_GameTicks;
 
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_SetFormVisibility(int, int);
+void d2_SetForm(int, int);
+void d2_SetFormVisibility(int, int);
 
-int __cdecl io_AppendText(char*, ...);
+int io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDDE 0x0056dcc0 */
-void __cdecl d2_UpdateDealSummaryLog(char* w)
+void d2_UpdateDealSummaryLog(char* w)
 {
 	int i;
 	int cnt;

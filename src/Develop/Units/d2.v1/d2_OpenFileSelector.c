@@ -37,22 +37,22 @@ extern char* d2_CurrentWindow;
 extern int g_14ce8d8;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetFormWindow(int, int);
-void __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
-int __cdecl vfs_ListFilesByExtension(int, int, Rec*);
-int __cdecl d2_GetWindowListItem(int, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetOverlayAnimation(int, int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetFormWindow(int, int);
+void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
+int vfs_ListFilesByExtension(int, int, Rec*);
+int d2_GetWindowListItem(int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-void __cdecl d2_SetLabelText(int, char*);
-void __cdecl d2_SetElementFont(int, int);
-int __cdecl d2_GetControlValue(int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_DestroyForm(int);
+void d2_SetLabelText(int, char*);
+void d2_SetElementFont(int, int);
+int d2_GetControlValue(int);
+int main_RunFrameLoop(void*, int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define s_6acf98 ((char*) 0x62d7e8)
@@ -65,10 +65,10 @@ void __cdecl d2_DestroyForm(int);
 #define SELECT_WIDTH (*(short*) (SELECT_CONTROL + 0x14))
 #define SELECT_FLAGS (*(int*) (SELECT_CONTROL + 0x1c0))
 #define SELECT_WINDOW_WIDTH (*(short*) (d2_CurrentWindow + 8))
-#define d2_GetFormWindow ((int (__cdecl *)(int, int)) 0x475fe0)
-#define d2_CreateWindowScrollbar ((void (__cdecl *)(int, int, int, int, int, int*, int*, int*)) 0x52e890)
-#define d2_SetLabelText ((void (__cdecl *)(int, char*)) 0x4734c0)
-#define d2_SetElementFont ((void (__cdecl *)(int, int)) 0x4760a0)
+#define d2_GetFormWindow ((int (*)(int, int)) 0x475fe0)
+#define d2_CreateWindowScrollbar ((void (*)(int, int, int, int, int, int*, int*, int*)) 0x52e890)
+#define d2_SetLabelText ((void (*)(int, char*)) 0x4734c0)
+#define d2_SetElementFont ((void (*)(int, int)) 0x4760a0)
 #else
 #define SELECT_SHOWN (((D2_CONTROL_TL*) d2_Controls)[recs[i].id].value_05c)
 #define SELECT_VALUE (((D2_CONTROL_TL*) d2_Controls)[recs[i].id].value_06c)
@@ -78,7 +78,7 @@ void __cdecl d2_DestroyForm(int);
 #endif
 
 /* ADDRESS: GOLDDE 0x005c10d0 */
-int __cdecl d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out)
+int d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, char* out)
 {
 	int list;
 	int field;

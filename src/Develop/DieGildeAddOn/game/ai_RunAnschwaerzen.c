@@ -1,11 +1,11 @@
-int __cdecl aip_ExecAnschwaerzen(char*, int, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
+int aip_ExecAnschwaerzen(char*, int, int);
+void cm_RequestChangeBits(int, int, int, int, int);
 
 
 /* ADDRESS: GOLD 0x0049d450 */
 /* ADDRESS: GOLDTL 0x0049ce90 */
 /* ADDRESS: GOLDDE 0x0048b8d0 */
-int __cdecl ai_RunAnschwaerzen(char* a, int b, int c)
+int ai_RunAnschwaerzen(char* a, int b, int c)
 {
 	if (aip_ExecAnschwaerzen(a, b, c) != 0) {
 		cm_RequestChangeBits(*(int*) (a + 4), 0x1e8, 4, 0x200, 0);

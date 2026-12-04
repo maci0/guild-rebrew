@@ -1,12 +1,12 @@
 #include <stdio.h>
 extern int g_1015f40[96];
 
-void __cdecl d3_ReleaseSceneResource(void* resource);
-void* __cdecl d3_CreateSceneResource(const char* name, int flag);
-void __cdecl ReportClientMessage(char* text);
+void d3_ReleaseSceneResource(void* resource);
+void* d3_CreateSceneResource(const char* name, int flag);
+void ReportClientMessage(char* text);
 
 /* ADDRESS: GOLD 0x004721d0 */
-void __cdecl d2_LoadBackgroundTexture(char* name, int index)
+void d2_LoadBackgroundTexture(char* name, int index)
 {
 	char text[0x400];
 	char* win;

@@ -4,17 +4,17 @@
 extern char str_Locations_zigeuner_poker2[26];
 extern s_1015f4c d2_WindowMetricsView[];
 
-int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_SetOverlayAnimation(int, int);
-void __cdecl d2_CenterDialogWindows(int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_CreateButtonRow(int, int, int *, int, ...);
-int __cdecl d2_CreateWindowScrollbar(int, int, int, int, int, int *, int *, int *);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-void __cdecl d2_SetElementFont(int, int);
-int __cdecl main_RunFrameLoop(void *, int);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char *);
+void d2_SetOverlayAnimation(int, int);
+void d2_CenterDialogWindows(int);
+int d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_CreateButtonRow(int, int, int *, int, ...);
+int d2_CreateWindowScrollbar(int, int, int, int, int, int *, int *, int *);
+int d2_AddElementToWindow(int, int, int, int);
+void d2_SetElementFont(int, int);
+int main_RunFrameLoop(void *, int);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLDDE)
 #define POKER_BUTTON_TEXT 0x145aba4
@@ -42,7 +42,7 @@ void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005e7e30 */
 /* ADDRESS: GOLDDE 0x005c90e0 */
-void __cdecl d2_ShowPokerHandsDialog(void)
+void d2_ShowPokerHandsDialog(void)
 {
   int v2, v3, v4, v5, v6, v7, v8;
   v2 = d2_LoadForm(0,0,str_Locations_zigeuner_poker2);

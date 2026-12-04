@@ -1,6 +1,6 @@
 
 
-void __cdecl cm_EnqueueClientPacket(void*);
+void cm_EnqueueClientPacket(void*);
 
 typedef struct
 {
@@ -10,7 +10,7 @@ typedef struct
 } Triple3;
 // SIZE 0xc
 
-void __cdecl cm_SendSetCharacterPosition(int entityId, Triple3* firstTriple, Triple3* secondTriple)
+void cm_SendSetCharacterPosition(int entityId, Triple3* firstTriple, Triple3* secondTriple)
 {
 	char buf[0x9c];
 

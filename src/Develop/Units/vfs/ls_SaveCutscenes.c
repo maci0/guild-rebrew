@@ -23,10 +23,10 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-unsigned int __cdecl vfs_fwrite(void* p, int size, int n, int f);
+unsigned int vfs_fwrite(void* p, int size, int n, int f);
 
 /* ADDRESS: GOLDDE 0x0050a590 */
-int __cdecl ls_SaveCutscenes(int f)
+int ls_SaveCutscenes(int f)
 {
 	int count;
 	int i;

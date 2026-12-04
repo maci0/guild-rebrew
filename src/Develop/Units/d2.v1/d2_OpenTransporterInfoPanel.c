@@ -29,17 +29,17 @@ extern int d2_CurrentValueBar;
 extern int g_6a25d4;
 extern int g_6b5c48;
 
-unsigned short* __cdecl gm_ResolveParentEntity(unsigned short* e);
+unsigned short* gm_ResolveParentEntity(unsigned short* e);
 #ifdef REBREW_GOLD
-int __cdecl d2_LoadForm(short a, int b, char* s);
+int d2_LoadForm(short a, int b, char* s);
 #else
-int __cdecl d2_LoadForm(int a, int b, char* s);
+int d2_LoadForm(int a, int b, char* s);
 #endif
-void __cdecl d2_SetForm(int h, int mode);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_AddElementToWindow(int x, int y, int kind, int owner);
-int __cdecl d2_CreateWindowTextButton(int x, int y, int z);
-int __cdecl d2_AddWindowValueGauge(int a, int b, int c, int d, int e, int f, int g, int h);
+void d2_SetForm(int h, int mode);
+int io_AppendText(char*, ...);
+int d2_AddElementToWindow(int x, int y, int kind, int owner);
+int d2_CreateWindowTextButton(int x, int y, int z);
+int d2_AddWindowValueGauge(int a, int b, int c, int d, int e, int f, int g, int h);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_WIN {
@@ -58,7 +58,7 @@ typedef struct D2_CONTROL_TL {
 #endif
 
 /* ADDRESS: GOLDDE 0x00516de0 */
-void __cdecl d2_OpenTransporterInfoPanel(unsigned short* e)
+void d2_OpenTransporterInfoPanel(unsigned short* e)
 {
 	unsigned short* parent;
 	int x;

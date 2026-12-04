@@ -5,15 +5,15 @@ extern char* g_14b5494;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char* sv_ClickedObjekt;
 
-char* __cdecl RegisterStatusText(char* name, char* path, int arg);
-int __cdecl main_RunFrameLoop(void* p, int mask);
-void __cdecl d2_RunDomizilKabinettDialog(int unused, char* p);
-void __cdecl d2_RunKanoneUI(int h);
-void __cdecl d2_RunDomizilKanoneMenu(int dlg, char* msg);
+char* RegisterStatusText(char* name, char* path, int arg);
+int main_RunFrameLoop(void* p, int mask);
+void d2_RunDomizilKabinettDialog(int unused, char* p);
+void d2_RunKanoneUI(int h);
+void d2_RunDomizilKanoneMenu(int dlg, char* msg);
 
 /* ADDRESS: GOLDTL 0x0058ae60 */
 /* ADDRESS: GOLDDE 0x00570b20 */
-void __cdecl d2_RunDomizilKanoneMenu(int dlg, char* msg)
+void d2_RunDomizilKanoneMenu(int dlg, char* msg)
 {
 	char* control;
 

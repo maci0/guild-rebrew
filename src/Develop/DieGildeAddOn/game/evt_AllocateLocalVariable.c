@@ -2,12 +2,12 @@ extern char g_67921c[];
 extern char g_67920c[];
 #include <string.h>
 
-void __cdecl evt_LogScriptError(char* obj, int level, char* msg);
-char* __cdecl evt_RequestScriptExit(char* obj);
+void evt_LogScriptError(char* obj, int level, char* msg);
+char* evt_RequestScriptExit(char* obj);
 
 /* ADDRESS: GOLDTL 0x00425ec0 */
 /* ADDRESS: GOLDDE 0x00420990 */
-char* __cdecl evt_AllocateLocalVariable(char* obj, int mode, int size, char* name)
+char* evt_AllocateLocalVariable(char* obj, int mode, int size, char* name)
 {
 	int* slot;
 	char* rec;

@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl amt_FindOfficeSlotByKey(char, char*);
+unsigned short gm_RandomMod(int);
+void amt_FindOfficeSlotByKey(char, char*);
 
 /* ADDRESS: GOLDDE 0x004fc710 */
-void __cdecl amt_CalcOfficeHolderAges(int n, int* dst, int* src)
+void amt_CalcOfficeHolderAges(int n, int* dst, int* src)
 {
 	char buf[0x18];
 	int t[15];

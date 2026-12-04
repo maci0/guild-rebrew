@@ -5,11 +5,11 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-int __cdecl cm_SendSetHE(int, char*);
-void __cdecl he_FreeAction(char*);
+int cm_SendSetHE(int, char*);
+void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00540e50 */
-void __cdecl he_HandleAction0x82SkillModifier(char* u)
+void he_HandleAction0x82SkillModifier(char* u)
 {
 	if (((HE_ACTION_RECORD*) u)->f_70 != -1 && ((HE_ACTION_RECORD*) u)->f_70 != -2) {
 		if (u[0x78] & 4) {

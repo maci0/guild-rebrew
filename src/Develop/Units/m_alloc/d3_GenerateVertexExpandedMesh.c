@@ -33,7 +33,7 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x0044a9f0 */
 /* ADDRESS: GOLDDE 0x00440fd0 */
-void __cdecl d3_GenerateVertexExpandedMesh(MeshObj* m)
+void d3_GenerateVertexExpandedMesh(MeshObj* m)
 {
 	int* counts;
 	int* repeat;

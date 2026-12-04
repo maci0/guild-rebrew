@@ -17,13 +17,13 @@ extern char* g_14ac5fc;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
-void __cdecl main_PumpWindowMessages(void);
-void __cdecl cm_StepCommandQueue(void);
-void __cdecl cm_RequestSysMessage(int kind, Msg* m);
-void __cdecl sv_WaitForNetworkSync(int v);
+void main_PumpWindowMessages(void);
+void cm_StepCommandQueue(void);
+void cm_RequestSysMessage(int kind, Msg* m);
+void sv_WaitForNetworkSync(int v);
 
 /* ADDRESS: GOLDDE 0x004ff4c0 */
-int __cdecl ls_LoadNetworkGame(char* name)
+int ls_LoadNetworkGame(char* name)
 {
 	Msg msg;
 	char save[260];

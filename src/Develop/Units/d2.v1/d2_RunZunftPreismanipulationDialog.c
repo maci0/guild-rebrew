@@ -8,27 +8,27 @@ extern int g_14aad38;
 extern int d2_DialogCloseRequested;
 extern unsigned char g_slot_table[414720];
 #if defined(REBREW_GOLD)
-int __cdecl d2_AddElementToWindow(short, short, int, int);
+int d2_AddElementToWindow(short, short, int, int);
 #else
-int __cdecl d2_AddElementToWindow(int, int, int, int);
+int d2_AddElementToWindow(int, int, int, int);
 #endif
-int __cdecl d2_LoadForm(int, int, char*);
+int d2_LoadForm(int, int, char*);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_DestroyForm(int);
-void __cdecl d2_SetForm(int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_CheckActionBlocker(void*, int);
-int __cdecl d2_ShowModalMessageBox(void*, int);
-int __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
-void __cdecl d2_InitWindowBounds(int);
-int __cdecl main_RunFrameLoop(void*, int);
+void d2_CenterDialogWindows(int);
+void d2_DestroyForm(int);
+void d2_SetForm(int, int);
+void d2_SetOverlayAnimation(int, int);
+int io_AppendText(char*, ...);
+int d2_CheckActionBlocker(void*, int);
+int d2_ShowModalMessageBox(void*, int);
+int d2_CreateButtonRow(int, int, int*, int, ...);
+void d2_InitWindowBounds(int);
+int main_RunFrameLoop(void*, int);
 extern int d2_DialogButtonAction; extern char * d2_Controls; extern int d2_CurrentWindowId; extern unsigned short gm_LocalPlayerSlot; extern char gm_EntitySlotTable[];
 #if defined(REBREW_GOLD)
-void __cdecl d2_UpdateWindowSpriteBounds(int);
+void d2_UpdateWindowSpriteBounds(int);
 extern int d2_CurrentElementId;
 #define ZUNFT_ENTITIES ((ENTITY_RECORD*) g_slot_table)
 #define ZUNFT_FORM ((char*)0x62be34)
@@ -59,7 +59,7 @@ extern int d2_CurrentElementId;
 /* ADDRESS: GOLD 0x005a1150 */
 /* ADDRESS: GOLDTL 0x005aa480 */
 /* ADDRESS: GOLDDE 0x0058ef90 */
-void __cdecl d2_RunZunftPreismanipulationDialog(int menu)
+void d2_RunZunftPreismanipulationDialog(int menu)
 {
 	int sel[3];
 	int pos[7][2] = {

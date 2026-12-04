@@ -22,6 +22,6 @@ extern char g_633438;
 #endif
 
 /* Gold uses the byte flag; TL's native implementation ignores it. */
-void __cdecl UpdateSceneLighting(unsigned char flag);
+void UpdateSceneLighting(unsigned char flag);
 
 #endif

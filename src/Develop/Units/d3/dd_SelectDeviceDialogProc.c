@@ -79,11 +79,11 @@ extern const GUID IID_IDirectDraw4;
 extern const GUID IID_IDirect3D3;
 
 int __stdcall DirectDrawCreate(const GUID *guid, IDirectDraw **out, void *outer);
-char *__cdecl d3_FormatGuid(GUID *guid, char *out);
+char *d3_FormatGuid(GUID *guid, char *out);
 int __stdcall dd_EnumDevicesCallback(int a1, int a2, int a3, int a4, int a5, int a6);
 
 /* ADDRESS: GOLD 0x0041c830 */
-BOOL __stdcall dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
+BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam)
 {
 	int saved;
 	int i;

@@ -27,19 +27,19 @@ extern unsigned char gm_ActiveTownIndex;
 extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl gm_SumQueryEntryValues(int, unsigned char);
-unsigned short __cdecl gm_RandomMod(int);
-int __cdecl ai_SelectBestMethod(int kind, int id, int n, Blk24* b1, Blk24* b2);
-int __cdecl gm_CalcBuildingRepairCost(char*, int);
-int __cdecl ai_FindMissingBuildingUpgrade(int* a, int* b, char* q, int c);
-int __cdecl gm_GetSeasonTreasury(char*, unsigned char);
-float __cdecl gm_GetSeasonPrice(int, unsigned char);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
+int gm_SumQueryEntryValues(int, unsigned char);
+unsigned short gm_RandomMod(int);
+int ai_SelectBestMethod(int kind, int id, int n, Blk24* b1, Blk24* b2);
+int gm_CalcBuildingRepairCost(char*, int);
+int ai_FindMissingBuildingUpgrade(int* a, int* b, char* q, int c);
+int gm_GetSeasonTreasury(char*, unsigned char);
+float gm_GetSeasonPrice(int, unsigned char);
 
 /* ADDRESS: GOLDTL 0x004a04b0 */
 /* ADDRESS: GOLDDE 0x0048eee0 */
-int __cdecl ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
+int ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
 {
 	Blk24 d;
 	Blk24 c;

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x005373b0 */
-void __cdecl main_PopFrameLoopsToBase(void)
+void main_PopFrameLoopsToBase(void)
 {
     int a;
     int b;

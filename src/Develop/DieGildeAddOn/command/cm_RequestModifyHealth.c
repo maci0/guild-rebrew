@@ -5,7 +5,7 @@
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 /* ADDRESS: GOLDDE 0x004b42e0 */
-void __cdecl cm_RequestModifyHealth(int entityId, int delta)
+void cm_RequestModifyHealth(int entityId, int delta)
 {
 	char buf[0x9c];
 

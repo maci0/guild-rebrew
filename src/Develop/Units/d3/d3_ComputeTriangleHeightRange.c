@@ -30,13 +30,13 @@ extern float flt_1;
 #define flt_1_0 flt_1
 #endif
 
-int __cdecl d3_ScanMapRowMinMax(GOLDTL_TileMap* m, int* lo, int* hi, int x0, int x1,
+int d3_ScanMapRowMinMax(GOLDTL_TileMap* m, int* lo, int* hi, int x0, int x1,
 	int y);
 
 /* ADDRESS: GOLDTL 0x00413870 */
 /* ADDRESS: GOLDDE 0x00411e20 */
 /* ADDRESS: GOLD 0x00412090 */
-int __cdecl d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, void* d,
+int d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, void* d,
 	void* e)
 {
 	GOLDTL_TileMap* map;

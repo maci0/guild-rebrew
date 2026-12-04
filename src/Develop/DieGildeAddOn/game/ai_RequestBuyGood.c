@@ -3,13 +3,13 @@
 extern char s_67fb68[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_QueryEntities(int, int, int, int);
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_RequestElectionOrTrade(void* msg);
-void __cdecl cm_RequestLinkEvidence(int, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, int, int);
-void __cdecl cm_SendTraceEnd(char* s);
+char* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_QueryEntities(int, int, int, int);
+void cm_SendLogAction(char* s);
+void cm_RequestElectionOrTrade(void* msg);
+void cm_RequestLinkEvidence(int, int);
+void cm_RequestTransferCurrencyNoKill(int, int, int, int);
+void cm_SendTraceEnd(char* s);
 
 struct BUY_GOOD_MSG {
 	int tag;
@@ -24,7 +24,7 @@ struct BUY_GOOD_MSG {
 /* ADDRESS: GOLD 0x004ab2c0 */
 /* ADDRESS: GOLDTL 0x004ab3e0 */
 /* ADDRESS: GOLDDE 0x00499720 */
-int __cdecl ai_RequestBuyGood(char* actor, char* good, char* target)
+int ai_RequestBuyGood(char* actor, char* good, char* target)
 {
 	struct BUY_GOOD_MSG msg;
 	BUILDING_RECORD* found;

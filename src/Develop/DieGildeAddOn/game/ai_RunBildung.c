@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/command/command.h"
-extern void __cdecl cm_SendCopyEntityData(void *);
+extern void cm_SendCopyEntityData(void *);
 
 typedef struct tagS495F80 {
     unsigned char gap_00[4];
@@ -16,7 +16,7 @@ typedef struct tagS495F80 {
 
 /* ADDRESS: GOLDTL 0x00495f80 */
 /* ADDRESS: GOLDDE 0x00484a20 */
-int __cdecl ai_RunBildung(int *actor, int *req)
+int ai_RunBildung(int *actor, int *req)
 {
     AI_BILDUNG_MSG s;
 

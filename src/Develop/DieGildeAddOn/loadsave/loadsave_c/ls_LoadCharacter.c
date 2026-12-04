@@ -18,30 +18,30 @@ extern char s_699760[];
 extern char s_699770[];
 extern char s_699784[];
 
-extern char* __cdecl ls_ReadCharacterRecord(void*);
-extern char* __cdecl gm_LookupEntityRecordById(int);
-extern unsigned short* __cdecl gm_QueryEntities(int, int, ...);
-extern int __cdecl ch_GetQueueEntryByIndex(int);
-extern int __cdecl gm_SelectEntityHeadSet(int);
-extern int __cdecl vfs_ResolvePath(char*, void*, void*, char*);
-extern int __cdecl ch_CreateMesh(void*, char*, void*);
-extern void __cdecl ch_SetBodyAttachment(void*, int, void*);
-extern void __cdecl ch_StartLoopingAnimation(void*, void*);
-extern void __cdecl d3_SetObjectRotation(void*, void*);
-extern void __cdecl ch_UpdateHeldObjectAttachment(void*);
-extern void __cdecl d3_BindEntitySceneObject(void*, void*, int);
-extern char* __cdecl d3_CreateSceneModelObject(int, void*, void*, char*);
-extern char* __cdecl gm_ResolveEntityOwnerBuilding(void*);
-extern char __cdecl SelectTextureSet(void*, void*, unsigned char, char);
-extern int __cdecl ch_AttachTransport(void*, void*);
-extern void __cdecl ch_SetVisible(void*, int);
+extern char* ls_ReadCharacterRecord(void*);
+extern char* gm_LookupEntityRecordById(int);
+extern unsigned short* gm_QueryEntities(int, int, ...);
+extern int ch_GetQueueEntryByIndex(int);
+extern int gm_SelectEntityHeadSet(int);
+extern int vfs_ResolvePath(char*, void*, void*, char*);
+extern int ch_CreateMesh(void*, char*, void*);
+extern void ch_SetBodyAttachment(void*, int, void*);
+extern void ch_StartLoopingAnimation(void*, void*);
+extern void d3_SetObjectRotation(void*, void*);
+extern void ch_UpdateHeldObjectAttachment(void*);
+extern void d3_BindEntitySceneObject(void*, void*, int);
+extern char* d3_CreateSceneModelObject(int, void*, void*, char*);
+extern char* gm_ResolveEntityOwnerBuilding(void*);
+extern char SelectTextureSet(void*, void*, unsigned char, char);
+extern int ch_AttachTransport(void*, void*);
+extern void ch_SetVisible(void*, int);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 extern unsigned char g_entity_base[];
 extern char gm_EntitySlotTable[];
-extern int __cdecl d3_SelectSceneContext(int, int);
-extern unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-extern int __cdecl init_EnsureObjektSceneContext(char*);
-extern int __cdecl init_AllocateGebaeudeSceneSlot(char*);
+extern int d3_SelectSceneContext(int, int);
+extern unsigned short* gm_StartFilteredEntitySearch(int, ...);
+extern int init_EnsureObjektSceneContext(char*);
+extern int init_AllocateGebaeudeSceneSlot(char*);
 
 
 /* Laedt die gespeicherten Figurendatensaetze, wandelt gespeicherte
@@ -61,7 +61,7 @@ extern int __cdecl init_AllocateGebaeudeSceneSlot(char*);
 #endif
 /* ADDRESS: GOLDTL 0x005238c0 */
 /* ADDRESS: GOLDDE 0x0050cb90 */
-int __cdecl ls_LoadCharacter(void* stream)
+int ls_LoadCharacter(void* stream)
 {
 	char name[128];
 	char path[260];

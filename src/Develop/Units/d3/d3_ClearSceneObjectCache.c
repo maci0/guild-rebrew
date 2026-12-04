@@ -17,7 +17,7 @@
 /* ADDRESS: GOLD 0x0052e1a0 */
 /* ADDRESS: GOLDTL 0x00533880 */
 /* ADDRESS: GOLDDE 0x0051c170 */
-void __cdecl d3_ClearSceneObjectCache(void)
+void d3_ClearSceneObjectCache(void)
 {
 	int a;
 

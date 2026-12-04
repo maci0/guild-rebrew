@@ -3,7 +3,7 @@
 
 /* ADDRESS: GOLDTL 0x004d31d0 */
 /* ADDRESS: GOLDDE 0x004c04c0 */
-int __cdecl gm_FindBestBalancedTile(char* self, int centerColumn, int centerRow, int searchRadius,
+int gm_FindBestBalancedTile(char* self, int centerColumn, int centerRow, int searchRadius,
 	unsigned int* resultColumn, unsigned int* resultRow)
 {
 	char* map;

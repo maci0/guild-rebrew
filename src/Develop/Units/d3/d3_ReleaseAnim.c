@@ -5,13 +5,13 @@
 #include "Develop/Units/d3/d3_anim.h"
 extern unsigned int g_67a0d8;
 
-unsigned int __cdecl d3_GetAnimSize(char*);
+unsigned int d3_GetAnimSize(char*);
 
 /* Drops a reference to an animation; an unreferenced one stays cached
  * while the cache has room, otherwise it is unlinked and freed. */
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00434b70 */
-void __cdecl d3_ReleaseAnim(char* a, char force)
+void d3_ReleaseAnim(char* a, char force)
 {
 	char* e;
 	unsigned int n;
@@ -60,7 +60,7 @@ void __cdecl d3_ReleaseAnim(char* a, char force)
 #else
 /* ADDRESS: GOLDTL 0x00434760 */
 /* ADDRESS: GOLDDE 0x0042dd20 */
-void __cdecl d3_ReleaseAnim(char* a, char force)
+void d3_ReleaseAnim(char* a, char force)
 {
 	char* e;
 	unsigned int n;

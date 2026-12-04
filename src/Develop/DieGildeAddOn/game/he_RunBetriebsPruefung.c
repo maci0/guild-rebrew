@@ -22,25 +22,25 @@ extern int gm_GameTime;
 
 extern float g_665bf0;
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a, int b, int id);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-void __cdecl he_FreeAction(char* e);
-void __cdecl he_AssignActionSlot(char* e, int a, int id, char* rec);
-void __cdecl ch_StartMovement(int a, int b, int c, int d, int e, char* tag);
-void __cdecl gm_AddTime(int* pos, int a, int b, int c);
-int __cdecl gm_GetEntityMood(char* e);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_CalculateGebaeudeValue(char* e, int n);
-void __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, int c, int d);
-void __cdecl he_PostEntityMessage(int a, int b, char* text, int c, int d, char* tag);
-void __cdecl he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int e, int f, int g,
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int a, int b, int id);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+void he_FreeAction(char* e);
+void he_AssignActionSlot(char* e, int a, int id, char* rec);
+void ch_StartMovement(int a, int b, int c, int d, int e, char* tag);
+void gm_AddTime(int* pos, int a, int b, int c);
+int gm_GetEntityMood(char* e);
+OBJECT_INSTANCE* gm_QueryEntities(int a, int b, int c, int d, int e);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+int gm_CalculateGebaeudeValue(char* e, int n);
+void cm_RequestTransferCurrencyNoKill(int a, int b, int c, int d);
+void he_PostEntityMessage(int a, int b, char* text, int c, int d, char* tag);
+void he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int e, int f, int g,
 	char* tag);
-void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
+void io_FormatTextBuffer(char* buf, int id, ...);
 
 /* ADDRESS: GOLDTL 0x00553cd0 */
 /* ADDRESS: GOLDDE 0x0053a080 */
-void __cdecl he_RunBetriebsPruefung(char* event)
+void he_RunBetriebsPruefung(char* event)
 {
 	char buf[1024];
 	BUILDING_RECORD* e;

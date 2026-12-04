@@ -8,22 +8,22 @@ extern char* gm_CityEntity;
 extern char* lpObjektePROT;
 extern unsigned char* g_entity_ptr;
 
-extern void* __cdecl gm_LookupEntityRecordById(int id);
-extern void* __cdecl gm_ResetMissionEntry(void* entity);
-extern int __cdecl gm_GetBuildingTypeCategory(int type);
-extern int __cdecl gm_AssignBuildingOwner(void* record, int a, int b);
-extern int __cdecl gm_CalcPersonWealth(unsigned short raw_idx);
-extern void __cdecl he_FreeActionsByKind(void* entity);
-extern void __cdecl he_ClearEntityActions(void* entity);
-extern void __cdecl amt_ClearEntityOffices(void* entity);
-extern void* __cdecl gm_GetEntityTableEntry(void* entity);
-extern char* __cdecl gm_FindOrAllocHeadSet(int a, int b);
-extern void __cdecl gm_AddObjekt(int record, int item, int value);
-extern void __cdecl gm_KillSpieler(int slot, int value);
+extern void* gm_LookupEntityRecordById(int id);
+extern void* gm_ResetMissionEntry(void* entity);
+extern int gm_GetBuildingTypeCategory(int type);
+extern int gm_AssignBuildingOwner(void* record, int a, int b);
+extern int gm_CalcPersonWealth(unsigned short raw_idx);
+extern void he_FreeActionsByKind(void* entity);
+extern void he_ClearEntityActions(void* entity);
+extern void amt_ClearEntityOffices(void* entity);
+extern void* gm_GetEntityTableEntry(void* entity);
+extern char* gm_FindOrAllocHeadSet(int a, int b);
+extern void gm_AddObjekt(int record, int item, int value);
+extern void gm_KillSpieler(int slot, int value);
 
 /* ADDRESS: GOLDTL 0x00509620 */
 /* ADDRESS: GOLDDE 0x004f46a0 */
-int __cdecl gm_TransferDynastyEstate(int sourceId, int targetId)
+int gm_TransferDynastyEstate(int sourceId, int targetId)
 {
 	int counter;
 	int owner;

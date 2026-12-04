@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-int __cdecl cm_SendSetHE(int, char*);
+int cm_SendSetHE(int, char*);
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -8,11 +8,11 @@ extern pos14_7f4c00 gm_GameTime;
 
 
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl gm_TryRecordCrime(int, int, int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void gm_TryRecordCrime(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00561ae0 */
-void __cdecl he_StartAction0x9d(char* o)
+void he_StartAction0x9d(char* o)
 {
 	ENTITY_SLOT* x;
 	int id;

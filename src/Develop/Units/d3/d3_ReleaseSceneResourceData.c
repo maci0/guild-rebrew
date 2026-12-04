@@ -1,8 +1,8 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-void __cdecl d3_EvictOrCacheSurface(void*);
+void d3_EvictOrCacheSurface(void*);
 
 /* ADDRESS: GOLD 0x0045fb40 */
-void __cdecl d3_ReleaseSceneResourceData(char* s)
+void d3_ReleaseSceneResourceData(char* s)
 {
     int* p;
     if (*(unsigned char*) 0x633450 && *s == 0x2a && *(int*) (s + 0x60) && *(int*) (s + 0x64)) {

@@ -19,14 +19,14 @@ extern int d2_EnteredBuildingObjekt;
 extern unsigned char* d2_EnteredBuildingEntity;
 extern int g_7746b8;
 
-int __cdecl gm_GetEntityUiFlags(int, unsigned char*, unsigned short*, int);
-int __cdecl gm_QueryEntities(int, int, int, int, int);
+int gm_GetEntityUiFlags(int, unsigned char*, unsigned short*, int);
+int gm_QueryEntities(int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl d3_SetupInteriorScene(unsigned char*, int);
-void __cdecl d2_OpenContactEinkaufPanel(unsigned char*);
+void d3_SetupInteriorScene(unsigned char*, int);
+void d2_OpenContactEinkaufPanel(unsigned char*);
 
 /* ADDRESS: GOLDDE 0x0057f400 */
-void __cdecl d3_UpdateBuildingInteriorState(void)
+void d3_UpdateBuildingInteriorState(void)
 {
 	int x;
 	unsigned char* e;

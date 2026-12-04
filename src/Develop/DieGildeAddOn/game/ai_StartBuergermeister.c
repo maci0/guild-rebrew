@@ -6,17 +6,17 @@ extern unsigned char gm_ActiveTownIndex;
 extern double g_664360;
 extern float g_664198;
 
-int __cdecl gm_GetGuildHall(int);
-int __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl gm_SumQueryEntryValues(int, unsigned char);
-float __cdecl gm_GetCityStatsSummary(char*);
-int __cdecl gm_RandomMod(int);
-int __cdecl ai_SelectBestMethod(int, int, int, void*, void*);
-int __cdecl ai_PrepareBuildSite(int, char*, int, void*, void*, int);
+int gm_GetGuildHall(int);
+int gm_QueryEntities(int, int, int, int, int);
+int gm_SumQueryEntryValues(int, unsigned char);
+float gm_GetCityStatsSummary(char*);
+int gm_RandomMod(int);
+int ai_SelectBestMethod(int, int, int, void*, void*);
+int ai_PrepareBuildSite(int, char*, int, void*, void*, int);
 
 /* ADDRESS: GOLDTL 0x0049d300 */
 /* ADDRESS: GOLDDE 0x0048bd40 */
-int __cdecl ai_StartBuergermeister(int a0, unsigned short* a1, int a2,
+int ai_StartBuergermeister(int a0, unsigned short* a1, int a2,
 	unsigned int* a3, unsigned int* a4)
 {
 	int ptrs[6];

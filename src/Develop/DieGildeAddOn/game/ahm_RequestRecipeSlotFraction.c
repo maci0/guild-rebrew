@@ -14,12 +14,12 @@ typedef struct {
 extern float flt_0_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl ahm_FindRecipeSlot(void* p, int id);
-int __cdecl cm_RequestAhmCommand(void* m);
+int ahm_FindRecipeSlot(void* p, int id);
+int cm_RequestAhmCommand(void* m);
 
 /* Inferred name; native Gold recipe-slot fraction request. */
 /* ADDRESS: GOLD 0x004ecc30 */
-int __cdecl ahm_RequestRecipeSlotFraction(void* obj, int id, float fraction)
+int ahm_RequestRecipeSlotFraction(void* obj, int id, float fraction)
 {
 	Msg18F m;
 

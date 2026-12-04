@@ -17,7 +17,7 @@ typedef struct {
 
 
 /* ADDRESS: GOLDDE 0x0042e970 */
-float __cdecl d3_GetMaxVertexDistance(V4353b0* v, int n)
+float d3_GetMaxVertexDistance(V4353b0* v, int n)
 {
 	float best;
 	float d;
@@ -35,11 +35,11 @@ float __cdecl d3_GetMaxVertexDistance(V4353b0* v, int n)
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/m_alloc/m_alloc.h"
-void __cdecl d3_NormalizeVector(float*);
-void __cdecl d3_CalculateTriangleNormal(float*, float*, float*, float*);
+void d3_NormalizeVector(float*);
+void d3_CalculateTriangleNormal(float*, float*, float*, float*);
 /* Inferred name; native Gold mesh layout uses full-width face indices. */
 /* ADDRESS: GOLD 0x00434d60 */
-void __cdecl d3_BuildMorphFrameNormals(D3_ANIM* anim, D3_MESH* mesh)
+void d3_BuildMorphFrameNormals(D3_ANIM* anim, D3_MESH* mesh)
 {
 	float* points;
 	float* normals;

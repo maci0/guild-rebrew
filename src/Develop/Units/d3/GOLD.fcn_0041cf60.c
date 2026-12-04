@@ -3,7 +3,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 /* ADDRESS: GOLD 0x0041cf60 */
-void __cdecl dd_ShowDeviceSelectionDialog(int a, int unused, HWND owner, char flag, int context)
+void dd_ShowDeviceSelectionDialog(int a, int unused, HWND owner, char flag, int context)
 {
 	HINSTANCE library;
 
@@ -36,16 +36,16 @@ typedef struct {
 } Guid;
 extern DD_DRIVER dd_Drivers[];
 extern const GUID IID_IDirectDraw4;
-int __cdecl io_ReadRegistryString(HKEY key, const char* name, char* out);
-char __cdecl d3_ParseGuid(const char* text, Guid* guid);
-int __stdcall dd_EnumDriversCallback(GUID*, char*, char*, void*, void*);
+int io_ReadRegistryString(HKEY key, const char* name, char* out);
+char d3_ParseGuid(const char* text, Guid* guid);
+int CALLBACK dd_EnumDriversCallback(GUID*, char*, char*, void*, void*);
 int __stdcall DirectDrawEnumerateExA(int (__stdcall* callback)(GUID*, char*, char*, void*, void*),
     void* context, unsigned int flags);
 int __stdcall DirectDrawCreate(const GUID* guid, IDirectDraw** out, void* outer);
 
 /* Inferred name; Dd_vesa.c diagnostics and the enumeration/create calls identify it. */
 /* ADDRESS: GOLD 0x0041cfb0 */
-char __cdecl dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner, int dialog_option)
+char dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner, int dialog_option)
 {
     char buffer[0x100];
     Guid parsed_guid;
@@ -116,7 +116,7 @@ char __cdecl dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner
 
 /* Inferred name: display setup passes 0, 0, width - 1, height - 1. */
 /* ADDRESS: GOLD 0x0041d190 */
-void __cdecl dd_SetSoftwareClipRect(int left, int top, int right, int bottom)
+void dd_SetSoftwareClipRect(int left, int top, int right, int bottom)
 {
     *(int*) 0x14635c0 = left;
     *(int*) 0x14635c4 = top;

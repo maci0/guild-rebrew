@@ -18,17 +18,17 @@ extern char* d2_CurrentWindow;
 extern char* d2_Controls;
 extern char str_empty[];
 
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
+char* gm_LookupEntityRecordIn32SlotTable(int);
+int d2_AddElementToWindow(int, int, int, int);
 #ifndef REBREW_GOLD
-int __cdecl d2_ShowTxt(int, int, char*, int);
+int d2_ShowTxt(int, int, char*, int);
 #endif
-int __cdecl gm_GetScaledEntitySkill(char*, int);
-void __cdecl d2_DrawSegmentedBar(int, int, int, int);
-int __cdecl io_FormatTextBuffer(char*, char*, ...);
-void __cdecl d2_SetLabelText(int, char*);
-int* __cdecl gm_GetEquippedCombatGear(char*);
-void __cdecl d2_SetElementScale(int, int);
+int gm_GetScaledEntitySkill(char*, int);
+void d2_DrawSegmentedBar(int, int, int, int);
+int io_FormatTextBuffer(char*, char*, ...);
+void d2_SetLabelText(int, char*);
+int* gm_GetEquippedCombatGear(char*);
+void d2_SetElementScale(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
@@ -43,7 +43,7 @@ typedef struct D2_CONTROL_TL {
 #endif
 /* ADDRESS: GOLDTL 0x004d5740 */
 /* ADDRESS: GOLDDE 0x004c2690 */
-void __cdecl d2_DrawCombatParticipants(char* ids, int originX, int originY)
+void d2_DrawCombatParticipants(char* ids, int originX, int originY)
 {
 	char buf[0x100];
 	int total;

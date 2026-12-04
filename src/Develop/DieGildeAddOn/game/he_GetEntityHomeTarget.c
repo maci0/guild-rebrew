@@ -1,15 +1,15 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-int __cdecl gm_CheckEntityType(char*);
-char* __cdecl gm_FindRecordById(int);
-int __cdecl init_AllocateGebaeudeSceneSlot(char*);
-int __cdecl init_EnsureObjektSceneContext(char*);
-char* __cdecl gm_QueryEntities(int, int, int, int);
-char* __cdecl sim_StartEntityQueryByType(char*);
+int gm_CheckEntityType(char*);
+char* gm_FindRecordById(int);
+int init_AllocateGebaeudeSceneSlot(char*);
+int init_EnsureObjektSceneContext(char*);
+char* gm_QueryEntities(int, int, int, int);
+char* sim_StartEntityQueryByType(char*);
 
 /* ADDRESS: GOLDTL 0x00567170 */
 /* ADDRESS: GOLDDE 0x0054d1b0 */
-int __cdecl he_GetEntityHomeTarget(char* h, int* out1, int* out2, int* out3)
+int he_GetEntityHomeTarget(char* h, int* out1, int* out2, int* out3)
 {
 	char* q;
 	char* t;

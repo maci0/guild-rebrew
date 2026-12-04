@@ -42,18 +42,18 @@ typedef struct
 	PARTICLE *items;
 } EMITTER;
 
-int* __cdecl d3_CreateParticleSystem(int n, const char* name, Bytes4 f, float a, int b, void (__cdecl* cb)(void));
-void __cdecl d3_UpdateBloodParticles(void);
+int* d3_CreateParticleSystem(int n, const char* name, Bytes4 f, float a, int b, void (* cb)(void));
+void d3_UpdateBloodParticles(void);
 
 #if defined(REBREW_GOLD)
 #include <stdlib.h>
 #define rand rand
-#define d3_CreateParticleSystem ((int* (__cdecl*)(int, const char*, Bytes4, float, int, void (__cdecl*)(void))) 0x455820)
+#define d3_CreateParticleSystem ((int* (*)(int, const char*, Bytes4, float, int, void (*)(void))) 0x455820)
 #endif
 
 /* ADDRESS: GOLDTL 0x0040fb80 */
 /* ADDRESS: GOLDDE 0x0040e980 */
-int* __cdecl CreateParticle(int* a1)
+int* CreateParticle(int* a1)
 {
 	Bytes4 f;
 	EMITTER* s;

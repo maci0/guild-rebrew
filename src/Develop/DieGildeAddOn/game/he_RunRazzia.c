@@ -14,27 +14,27 @@ extern char gm_EntityIdField[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern double g_6629c8;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
-char* __cdecl gm_QueryEntities(int, int, ...);
-char* __cdecl gm_NextEntityQueryMatch(void);
-char* __cdecl gm_SetupEntityQuery(char*);
-CUTSCENE_RECORD* __cdecl cut_FindCutsceneById(int);
-int __cdecl gm_GetBuildingTechEffect(char*, int, int);
-int __cdecl gm_RandomMod(int);
-int __cdecl cut_GetBuildingCombatType(char*);
-int __cdecl cm_GetCommandStatus(int);
-int __cdecl cm_GetCommandResult(int);
-void __cdecl cm_SendCancelCharacterActions(int);
-int __cdecl ch_StartMovement(int, int, int, char*, int, char*);
-int __cdecl cm_SendSetHE(char, char*);
-int __cdecl cm_EnqueueStagedPacket(void*);
-void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
-void __cdecl he_AssignActionSlot(char*, char*, unsigned int, char*);
-void __cdecl he_FreeAction(char*);
+char* gm_StartFilteredEntitySearch(int, int, int);
+char* gm_LookupEntityRecordById(int);
+char* gm_QueryEntities(int, int, ...);
+char* gm_NextEntityQueryMatch(void);
+char* gm_SetupEntityQuery(char*);
+CUTSCENE_RECORD* cut_FindCutsceneById(int);
+int gm_GetBuildingTechEffect(char*, int, int);
+int gm_RandomMod(int);
+int cut_GetBuildingCombatType(char*);
+int cm_GetCommandStatus(int);
+int cm_GetCommandResult(int);
+void cm_SendCancelCharacterActions(int);
+int ch_StartMovement(int, int, int, char*, int, char*);
+int cm_SendSetHE(char, char*);
+int cm_EnqueueStagedPacket(void*);
+void gm_AddTime(pos14_7f4c00*, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void he_PostEntityMessage(int, int, char*, int, int, char*);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, char*, char*);
+void he_AssignActionSlot(char*, char*, unsigned int, char*);
+void he_FreeAction(char*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x534830: addresses read from its body (D18) */
 #define ADDR_6A5AD8 0x64fd48
@@ -52,7 +52,7 @@ extern int gm_AllEntitiesControllable;
 #endif
 /* ADDRESS: GOLDTL 0x0054e390 */
 /* ADDRESS: GOLDDE 0x00534830 */
-void __cdecl he_RunRazzia(char* e)
+void he_RunRazzia(char* e)
 {
 	int n;
 	float f = 1.0f;

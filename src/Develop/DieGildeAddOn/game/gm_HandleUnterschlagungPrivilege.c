@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-void __cdecl io_FormatTextBuffer(void*, int, ...);
+void io_FormatTextBuffer(void*, int, ...);
 
 
 /* ADDRESS: GOLD 0x004f6b40 */
 /* ADDRESS: GOLDTL 0x004f8f30 */
 /* ADDRESS: GOLDDE 0x004e4d10 */
-int __cdecl gm_HandleUnterschlagungPrivilege(char* e, int* s)
+int gm_HandleUnterschlagungPrivilege(char* e, int* s)
 {
 	int r;
 	char* p;

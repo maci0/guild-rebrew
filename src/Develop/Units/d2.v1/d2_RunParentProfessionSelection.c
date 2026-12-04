@@ -51,34 +51,34 @@ typedef struct {
 	int slot;
 } Figure;
 
-typedef void (__cdecl *VirtFn)(int, int, int, int);
+typedef void (*VirtFn)(int, int, int, int);
 
 
-int __cdecl d3_ClearSceneObjectCache(void);
-int __cdecl d2_ClearStatusTextSlots(void);
-int __cdecl d3_SelectSceneContext(int, int);
-Figure *__cdecl ch_CreateCharacterAtSceneObject(char *, char *, int);
-int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_CenterForm(int, int);
-void __cdecl d3_InitSkyLayer(char *);
-int __cdecl d3_BlendSceneLightingPreset(unsigned int, float, float, int);
-void __cdecl d2_DestroyForm(int);
-int __cdecl main_RunFrameLoop(int, int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d3_FreeObjectAnimation(void *);
-void __cdecl d3_AnimateObjectTransform(char *, Vec3 *, Vec3 *, int, int);
-char *__cdecl d3_FindSceneObject(char *, int, char *, char *);
-int __cdecl d2_RunChooseTalentDialog(void);
-int __cdecl d2_ShowChooseProfessionDialog(int);
-unsigned int __cdecl d2_ChooseCharacterModel(int);
-void __cdecl d2_SetFormVisibility(int, int);
-char *__cdecl d2_StartScreenFade(int, int, int, int, char *, int, int);
-int __cdecl ch_DestroyCharacter(char *);
-void *__cdecl evt_FindScriptById(int);
-int __cdecl evt_RequestScriptExit(char *);
-void __cdecl gv_Free3Fields(void *);
-void __cdecl d3_DestroySkyLayer(void);
+int d3_ClearSceneObjectCache(void);
+int d2_ClearStatusTextSlots(void);
+int d3_SelectSceneContext(int, int);
+Figure *ch_CreateCharacterAtSceneObject(char *, char *, int);
+int d2_LoadForm(int, int, char *);
+void d2_CenterForm(int, int);
+void d3_InitSkyLayer(char *);
+int d3_BlendSceneLightingPreset(unsigned int, float, float, int);
+void d2_DestroyForm(int);
+int main_RunFrameLoop(int, int);
+int d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d3_FreeObjectAnimation(void *);
+void d3_AnimateObjectTransform(char *, Vec3 *, Vec3 *, int, int);
+char *d3_FindSceneObject(char *, int, char *, char *);
+int d2_RunChooseTalentDialog(void);
+int d2_ShowChooseProfessionDialog(int);
+unsigned int d2_ChooseCharacterModel(int);
+void d2_SetFormVisibility(int, int);
+char *d2_StartScreenFade(int, int, int, int, char *, int, int);
+int ch_DestroyCharacter(char *);
+void *evt_FindScriptById(int);
+int evt_RequestScriptExit(char *);
+void gv_Free3Fields(void *);
+void d3_DestroySkyLayer(void);
 
 #if defined(REBREW_GOLDDE)
 #define PARENT_PROFESSION_SLOTS 0x78a340
@@ -97,7 +97,7 @@ void __cdecl d3_DestroySkyLayer(void);
 #endif
 /* ADDRESS: GOLDTL 0x0053c560 */
 /* ADDRESS: GOLDDE 0x00523d60 */
-int __cdecl d2_RunParentProfessionSelection(void)
+int d2_RunParentProfessionSelection(void)
 {
 	int ret = 0;
 	Figure *rhFrau;

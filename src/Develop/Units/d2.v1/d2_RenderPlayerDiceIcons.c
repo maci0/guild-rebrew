@@ -1,12 +1,12 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl d2_ClearWindowChildren(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_AddElementToWindow(int, int, int, int);
+int d2_ClearWindowChildren(int, int);
+int io_AppendText(char*, ...);
+void d2_AddElementToWindow(int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00585a60 */
-void __cdecl d2_RenderPlayerDiceIcons(int text, unsigned char* player)
+void d2_RenderPlayerDiceIcons(int text, unsigned char* player)
 {
 	int i;
 	int x;

@@ -4,12 +4,12 @@ extern char str_empty[];
 
 #include <string.h>
 
-int __cdecl cm_RequestSysMessage(int, char*);
-void __cdecl d2_ShowStatusBanner(char*);
-void __cdecl main_RunFrameLoop(int, int);
+int cm_RequestSysMessage(int, char*);
+void d2_ShowStatusBanner(char*);
+void main_RunFrameLoop(int, int);
 
 /* ADDRESS: GOLDDE 0x0051e0b0 */
-void __cdecl cm_SaveGameAndWait(int flags, char* name)
+void cm_SaveGameAndWait(int flags, char* name)
 {
 	char buf[0x7c];
 	int cmd_slot;

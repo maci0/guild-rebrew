@@ -14,17 +14,17 @@ typedef struct init_Betrieb_Item {
 } init_Betrieb_Item;            /* SIZE 0x41 */
 #pragma pack(pop)
 
-int __cdecl gm_GetBuildingTypeCategory(int arg1);
-OBJECT_INSTANCE* __cdecl gm_QueryEntities(int a1, int a2, int a3, ...);
-OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
-float __cdecl eval_ObjektPreis2Credits(int id, int a1);
-int __cdecl gm_GetStorageSlotCapacity(char* a1, int a2);
-int __cdecl cm_SendSellObjekt(int a1, int a2, int a3, int a4, char a5, int a6);
-void __cdecl ReportClientMessage(const char* msg);
+int gm_GetBuildingTypeCategory(int arg1);
+OBJECT_INSTANCE* gm_QueryEntities(int a1, int a2, int a3, ...);
+OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
+float eval_ObjektPreis2Credits(int id, int a1);
+int gm_GetStorageSlotCapacity(char* a1, int a2);
+int cm_SendSellObjekt(int a1, int a2, int a3, int a4, char a5, int a6);
+void ReportClientMessage(const char* msg);
 
 /* ADDRESS: GOLDTL 0x00512b40 */
 /* ADDRESS: GOLDDE 0x004fd6e0 */
-void __cdecl init_Betrieb(unsigned char* building)
+void init_Betrieb(unsigned char* building)
 {
     char* geb;
     init_Betrieb_Item* item;

@@ -2,9 +2,9 @@
 
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 extern char * evt_CurrentScript;
-void __cdecl evt_LogScriptError(void*, int, char*);
+void evt_LogScriptError(void*, int, char*);
 
-int __cdecl SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thirdValue)
+int SetEmitterSize(char** objectRef, int* firstValue, int* secondValue, int* thirdValue)
 {
 	char* p;
 

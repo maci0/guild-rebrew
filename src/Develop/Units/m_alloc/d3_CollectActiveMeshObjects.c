@@ -10,7 +10,7 @@ extern char g_6b89a4[];
 
 
 /* ADDRESS: GOLDDE 0x00449e70 */
-char __cdecl d3_CollectActiveMeshObjects(char* e, char* ctx)
+char d3_CollectActiveMeshObjects(char* e, char* ctx)
 {
 	char* d;
 	Link* n;

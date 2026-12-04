@@ -9,11 +9,11 @@ typedef Slot170_7731b8 Slot170;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern Slot170_7731b8 gm_CannonTowers[8];
 
-void __cdecl d3_SelectSceneContext(int, int);
+void d3_SelectSceneContext(int, int);
 
 
 /* ADDRESS: GOLDDE 0x004dc040 */
-void __cdecl d3_DestroySceneSlotObjects(void)
+void d3_DestroySceneSlotObjects(void)
 {
 	int save;
 	int i;

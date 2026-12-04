@@ -12,13 +12,13 @@ extern unsigned short gm_GameTimeHour;
 extern char g_67eb84[];
 
 
-void __cdecl cm_SendLogAction(char* s);
-void __cdecl cm_SendTraceEnd(char* s);
-void __cdecl cm_RequestMoveCredits(int a, int b, char c, int n);
-void __cdecl cm_SendCopyEntityData(char* msg);
+void cm_SendLogAction(char* s);
+void cm_SendTraceEnd(char* s);
+void cm_RequestMoveCredits(int a, int b, char c, int n);
+void cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLDDE 0x0048f2d0 */
-int __cdecl ai_RunUpgradeZunft(char* a1, char* a2, char* a3)
+int ai_RunUpgradeZunft(char* a1, char* a2, char* a3)
 {
 	OBJECT_INSTANCE* resolved;
 	char* other;

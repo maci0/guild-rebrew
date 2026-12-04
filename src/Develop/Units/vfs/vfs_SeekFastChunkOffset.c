@@ -1,15 +1,15 @@
 extern char str_rb[3];
 extern int vfs_RootDir;
-void* __cdecl vfs_Tfopen(const char*, const char*, void*);
-int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
-long __cdecl fcn_00430c50(char* a);
-int __cdecl vfs_ReadStreamToken(void* h);
-int __cdecl fcn_004011f0(void* a, void* x);
-int __cdecl vfs_fseek(char* s, int off, int whence);
-void __cdecl CloseVfsStream(void* f);
+void* vfs_Tfopen(const char*, const char*, void*);
+int vfs_ReadData(char* buf, int size, int count, char* stream);
+long fcn_00430c50(char* a);
+int vfs_ReadStreamToken(void* h);
+int fcn_004011f0(void* a, void* x);
+int vfs_fseek(char* s, int off, int whence);
+void CloseVfsStream(void* f);
 
 /* ADDRESS: GOLDTL 0x0044f010 */
-int __cdecl vfs_SeekFastChunkOffset(char* a1)
+int vfs_SeekFastChunkOffset(char* a1)
 {
 	char* stream;
 	int local[2];

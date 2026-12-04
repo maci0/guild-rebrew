@@ -3,16 +3,16 @@
 
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/Msx/msx.h"
-void __cdecl d3_TransformPoint(char*, char*, float*);
-void __cdecl sb_SetVoiceVolume(char*, int);
-int __cdecl sb_CheckVoicePlaying(char*);
-void __cdecl sb_StopVoice(char*, int);
-char* __cdecl sb_PrepareVoice(int, char*);
-void __cdecl d3snd_PlaySource(char*, int, int, int);
+void d3_TransformPoint(char*, char*, float*);
+void sb_SetVoiceVolume(char*, int);
+int sb_CheckVoicePlaying(char*);
+void sb_StopVoice(char*, int);
+char* sb_PrepareVoice(int, char*);
+void d3snd_PlaySource(char*, int, int, int);
 
 
 /* ADDRESS: GOLDDE 0x00416e10 */
-void __cdecl d3_UpdateSoundSourceVolume(SOUND_SOURCE* source)
+void d3_UpdateSoundSourceVolume(SOUND_SOURCE* source)
 {
     float position[4];
     float x, y, z;

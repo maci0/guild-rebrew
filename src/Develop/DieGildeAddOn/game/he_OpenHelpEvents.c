@@ -16,11 +16,11 @@ struct helpev {
 extern char g_77e0a0[];
 extern char g_6a3550[];
 
-int __cdecl txt_FindEntryIndex(char*);
-int __cdecl atoi(const char*);
+int txt_FindEntryIndex(char*);
+int atoi(const char*);
 
 /* ADDRESS: GOLDDE 0x00555e20 */
-void __cdecl he_OpenHelpEvents(char* name)
+void he_OpenHelpEvents(char* name)
 {
 	char delim[2] = ":";
 	char line[0x100];

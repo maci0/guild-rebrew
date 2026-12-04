@@ -25,17 +25,17 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
-Estate* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-Shop* __cdecl gm_QueryEntities(int, int, int, int, int);
+Estate* gm_StartFilteredEntitySearch(int, int, int);
+Shop* gm_QueryEntities(int, int, int, int, int);
 
-void __cdecl cm_AppendPacketFieldDelta(int, int, int, int*);
-void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
-Estate* __cdecl gm_AddObjekt(void);
-Estate* __cdecl gm_FindNextFilteredEntity(void);
+void cm_AppendPacketFieldDelta(int, int, int, int*);
+void cm_RequestChangeAttribute(void);
+int cm_SendSellObjekt(int, int, int, int, char, int);
+Estate* gm_AddObjekt(void);
+Estate* gm_FindNextFilteredEntity(void);
 
 /* ADDRESS: GOLDDE 0x004fd4b0 */
-void __cdecl gm_InitializeShopInventory(void)
+void gm_InitializeShopInventory(void)
 {
 	Estate* s;
 	int count;

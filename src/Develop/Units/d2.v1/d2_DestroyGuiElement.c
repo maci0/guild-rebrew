@@ -3,12 +3,12 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern GuiEnt** g_006ed964;
 extern void* g_006ed9dc;
-void __cdecl d2_DestroyElementWindow(int);
-void __cdecl d2_DestroySurface(int);
-void __cdecl d2_QueueDirtyRect(int, int, int, int, void*);
+void d2_DestroyElementWindow(int);
+void d2_DestroySurface(int);
+void d2_QueueDirtyRect(int, int, int, int, void*);
 
 /* ADDRESS: GOLD 0x0046e700 */
-void __cdecl d2_DestroyGuiElement(int index)
+void d2_DestroyGuiElement(int index)
 {
     GuiEnt* element;
     GuiWin* parent;

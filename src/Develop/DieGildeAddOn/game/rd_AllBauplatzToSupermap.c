@@ -1,11 +1,11 @@
 #include "Develop/Units/d3/client_scene_transform.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl sprintf(char* buf, char* fmt, ...);
+int sprintf(char* buf, char* fmt, ...);
 
 /* ADDRESS: GOLDTL 0x004bdda0 */
 /* ADDRESS: GOLDDE 0x004ab920 */
-void __cdecl rd_AllBauplatzToSupermap(char** context, char* object)
+void rd_AllBauplatzToSupermap(char** context, char* object)
 {
 	char msg[0x40];
 	float corner[4];

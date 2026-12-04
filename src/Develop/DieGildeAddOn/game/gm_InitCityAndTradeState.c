@@ -32,13 +32,13 @@ extern int g_7747e8;
 
 extern unsigned char gm_PlayerCount;
 
-void __cdecl gm_InitCityOfficialsAndCitizens(int);
-Player* __cdecl gm_GetGuildHall(int);
-Unit* __cdecl gm_QueryEntities(int, int, int, int, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
+void gm_InitCityOfficialsAndCitizens(int);
+Player* gm_GetGuildHall(int);
+Unit* gm_QueryEntities(int, int, int, int, int);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 
 /* ADDRESS: GOLDDE 0x004ff5f0 */
-int __cdecl gm_InitCityAndTradeState(int variant)
+int gm_InitCityAndTradeState(int variant)
 {
 	int wares[8];
 	int* p;

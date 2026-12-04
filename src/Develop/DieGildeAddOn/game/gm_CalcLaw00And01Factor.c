@@ -4,10 +4,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern const double dbl_0_75;
 
-void __cdecl gm_GetLawEntry(int, int*);
+void gm_GetLawEntry(int, int*);
 
 /* ADDRESS: GOLDDE 0x004e7eb0 */
-double __cdecl gm_CalcLaw00And01Factor(void)
+double gm_CalcLaw00And01Factor(void)
 {
 	int a[9];
 	int b[9];

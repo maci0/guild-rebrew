@@ -3,11 +3,11 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/cm_update_residence_decor_cmd.h"
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl gm_UpdateResidenceOwnerDecor(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void gm_UpdateResidenceOwnerDecor(int);
 
 /* ADDRESS: GOLDDE 0x004b9bb0 */
-int __cdecl cm_ExUpdateResidenceDecor(CM_UPDATE_RESIDENCE_DECOR_CMD* x, char* out)
+int cm_ExUpdateResidenceDecor(CM_UPDATE_RESIDENCE_DECOR_CMD* x, char* out)
 {
 	ENTITY_SLOT* e;
 

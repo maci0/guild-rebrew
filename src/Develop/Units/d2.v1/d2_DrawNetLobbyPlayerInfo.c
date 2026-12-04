@@ -19,25 +19,25 @@ extern char g_779c72[];
 extern char g_779c82[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-D3_OBJECT_VIEW_TL* __cdecl d3_GetSceneEntry(int);
-int __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
+D3_OBJECT_VIEW_TL* d3_GetSceneEntry(int);
+int d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_AddElementToWindow(int, int, int, int);
 #if defined(REBREW_GOLD)
 #define D2_CTRL_WIDTH(idx) (((D2_CONTROL_GOLD*) g_00f8f080)[(idx)].width)
 #define D2_CTRL_HEIGHT(idx) (((D2_CONTROL_GOLD*) g_00f8f080)[(idx)].height)
 #define D2_SHOW_TXT_CALL d2_ShowTxt
 #else
-int __cdecl d2_EqualizeWindowButtonWidths(int, int, char*, int);
+int d2_EqualizeWindowButtonWidths(int, int, char*, int);
 #define D2_CTRL_WIDTH(idx) (*(int*)&((D2_CONTROL_TL*)d2_Controls)[(idx)].width)
 #define D2_CTRL_HEIGHT(idx) (*(int*)&((D2_CONTROL_TL*)d2_Controls)[(idx)].height)
 #define D2_SHOW_TXT_CALL d2_EqualizeWindowButtonWidths
 #endif
-int __cdecl sprintf(char*, char*, ...);
+int sprintf(char*, char*, ...);
 
 /* ADDRESS: GOLDTL 0x00593360 */
 /* ADDRESS: GOLDDE 0x00579010 */
-void __cdecl d2_DrawNetLobbyPlayerInfo(void)
+void d2_DrawNetLobbyPlayerInfo(void)
 {
 	char buf[0x100];
 	D3_OBJECT_VIEW_TL* rec;

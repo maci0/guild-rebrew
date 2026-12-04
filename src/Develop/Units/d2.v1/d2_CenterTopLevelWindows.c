@@ -6,9 +6,9 @@ extern GOLD_GUI_WINDOW g_00f8f120[]; /* 0x00f8f120 */
 extern int g_00f8f088; /* 0x00f8f088 */
 extern int g_00f8f08c; /* 0x00f8f08c */
 
-void __cdecl d2_MoveElement(int x, int y, int slot);
+void d2_MoveElement(int x, int y, int slot);
 
-void __cdecl d2_CenterTopLevelWindows(int k)
+void d2_CenterTopLevelWindows(int k)
 {
 	GuiObj* o;
 	GOLD_GUI_WINDOW* w;

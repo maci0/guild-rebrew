@@ -48,22 +48,22 @@ extern char s_679060[];
 extern char s_68be7c[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-void __cdecl gm_CalcStudiumOffers(ENTITY_RECORD*, Share*);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_AddElementToWindow(short, short, int, int);
-void __cdecl io_FormatTextBuffer(char*, char*, ...);
+void gm_CalcStudiumOffers(ENTITY_RECORD*, Share*);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_AddElementToWindow(short, short, int, int);
+void io_FormatTextBuffer(char*, char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl cm_SendCopyEntityData(struct msg*);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-void __cdecl d2_DestroyForm(int);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetOverlayAnimation(int, int);
+int main_RunFrameLoop(void*, int);
+void cm_SendCopyEntityData(struct msg*);
+void cm_RequestChangeBits(int, int, int, int, int);
+void d2_DestroyForm(int);
 
-int __cdecl d2_RunStudiumDialog(int unused, unsigned short* p)
+int d2_RunStudiumDialog(int unused, unsigned short* p)
 {
 	int dlg;
 	int ids[4];

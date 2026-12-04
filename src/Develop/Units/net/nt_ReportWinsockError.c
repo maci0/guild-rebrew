@@ -6,7 +6,7 @@
 
 /* Gold twin of nt_LogWinsockError (GOLDTL 0x4208a0, net.c). */
 /* ADDRESS: GOLD 0x00424510 */
-void __cdecl nt_ReportWinsockError(int err_code)
+void nt_ReportWinsockError(int err_code)
 {
 	char buf[256];
 

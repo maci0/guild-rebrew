@@ -70,15 +70,15 @@ typedef struct Frame {
 	float tA0;			/* 0xa0 */
 } Frame;
 
-int __cdecl d3_StepAnimFrame(ClampBlk flags, int v, int lo, int hi, int max);
-void __cdecl d3_InvalidateSubTreeFlags(char*, int);
-void __cdecl d3_SetNodePosition(char*, float*);
-void __cdecl d3_SetObjectRotation(char*, float*);
-void __cdecl d3_EvalAnimSlotPosition(char*, char*, int, int, float*);
-void __cdecl d3_TransformDirection(char*, float*, float*);
-void __cdecl d3_ComputeSplineTangents(void*, void*, void*);
-void __cdecl d3_UpdateObjectAnimPose(char*);
-void __cdecl d3_FreeObjectAnimation(char*);
+int d3_StepAnimFrame(ClampBlk flags, int v, int lo, int hi, int max);
+void d3_InvalidateSubTreeFlags(char*, int);
+void d3_SetNodePosition(char*, float*);
+void d3_SetObjectRotation(char*, float*);
+void d3_EvalAnimSlotPosition(char*, char*, int, int, float*);
+void d3_TransformDirection(char*, float*, float*);
+void d3_ComputeSplineTangents(void*, void*, void*);
+void d3_UpdateObjectAnimPose(char*);
+void d3_FreeObjectAnimation(char*);
 
 
 /* Native frame slots, addressed through the aggregate. */
@@ -113,7 +113,7 @@ void __cdecl d3_FreeObjectAnimation(char*);
 
 /* ADDRESS: GOLDTL 0x00432480 */
 /* ADDRESS: GOLDDE 0x0042ba40 */
-char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
+char d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 {
 	Frame frame;
 	Frame* fs;

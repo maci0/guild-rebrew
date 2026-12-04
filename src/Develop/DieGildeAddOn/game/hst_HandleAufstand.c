@@ -13,10 +13,10 @@
 extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
 
-void __cdecl cm_SendCopyEntityData(void*);
+void cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDDE 0x0049e390 */
-int __cdecl hst_HandleAufstand(void)
+int hst_HandleAufstand(void)
 {
 	char msg[0xf8];
 

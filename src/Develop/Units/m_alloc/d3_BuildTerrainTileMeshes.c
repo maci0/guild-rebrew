@@ -99,7 +99,7 @@ extern char str_d3fl_VertexSubMap[18];
 
 /* ADDRESS: GOLDTL 0x0043c640 */
 /* ADDRESS: GOLDDE 0x00435210 */
-void __cdecl d3_BuildTerrainTileMeshes(Tile* t)
+void d3_BuildTerrainTileMeshes(Tile* t)
 {
 	int x;
 	int y;

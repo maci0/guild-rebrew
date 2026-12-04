@@ -5,14 +5,14 @@
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void __cdecl gm_AddTime(pos14_7f4c00* when, int h, int m, int s);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
-void __cdecl cm_RequestChangeBits(int id, int a, int b, int c, int d);
-void __cdecl he_FreeAction(void* p);
+void gm_AddTime(pos14_7f4c00* when, int h, int m, int s);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int a, int b, int c);
+void cm_RequestChangeBits(int id, int a, int b, int c, int d);
+void he_FreeAction(void* p);
 
 /* ADDRESS: GOLDTL 0x00563e90 */
 /* ADDRESS: GOLDDE 0x0054a040 */
-void __cdecl he_StartSellGebaeudeObjekt(char* action)
+void he_StartSellGebaeudeObjekt(char* action)
 {
 	BUILDING_RECORD* rec;
 

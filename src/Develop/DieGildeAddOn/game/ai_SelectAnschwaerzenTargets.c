@@ -1,14 +1,14 @@
 /* Owned (both targets) by src/GOLDTL.gm_GetEntityControlMask.c. */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-unsigned short __cdecl gm_RandomMod(unsigned short);
+unsigned short gm_RandomMod(unsigned short);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-float __cdecl gm_RandomFloat01(void);
+float gm_RandomFloat01(void);
 
 
 /* ADDRESS: GOLDTL 0x004aa920 */
 /* ADDRESS: GOLDDE 0x00498c60 */
-int __cdecl ai_SelectAnschwaerzenTargets(short* entity, int unused, char* result)
+int ai_SelectAnschwaerzenTargets(short* entity, int unused, char* result)
 {
 	unsigned short dst;
 	unsigned short ids[4];

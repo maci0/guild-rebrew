@@ -57,7 +57,7 @@ extern HitObj** d2_ZOrderStack;
 
 /* ADDRESS: GOLDTL 0x0046ac40 */
 /* ADDRESS: GOLDDE 0x0045e430 */
-int __cdecl d2_HitTestWindow(int x, int y)
+int d2_HitTestWindow(int x, int y)
 {
 	HitObj* o;
 	int n;

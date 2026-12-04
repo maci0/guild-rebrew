@@ -5,10 +5,10 @@
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
 #include "Develop/DieGildeAddOn/game/ch_action_record.h"
-void __cdecl ch_ExecPlayAnimation(void);
+void ch_ExecPlayAnimation(void);
 
 /* ADDRESS: GOLDDE 0x00405550 */
-char* __cdecl ch_NewAnimationAction(int a1, char* s, int a3, float a4)
+char* ch_NewAnimationAction(int a1, char* s, int a3, float a4)
 {
 	CH_ACTION_RECORD* e;
 

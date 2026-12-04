@@ -30,16 +30,16 @@ extern int g_7e4310;
 #include "Develop/Units/d3/d3_camera.h"
 extern float g_1052c00[16];
 
-int __cdecl gm_GetEntityControlMask(int who, char* obj);
-void __cdecl d3_UpdateObjectCameraTransform(char* obj, char* cam, int flag);
+int gm_GetEntityControlMask(int who, char* obj);
+void d3_UpdateObjectCameraTransform(char* obj, char* cam, int flag);
 Vec3* __stdcall fcn_005eb2e4(Vec3* out, Vec3* v, void* vp, Mat4* proj, Mat4* view, Mat4* world);
 
-typedef Vec3* (__cdecl *BoxFn)(char* obj, char* mesh, int arg);
+typedef Vec3* (*BoxFn)(char* obj, char* mesh, int arg);
 
 /* Flags every selectable object whose box centre projects into the
  * drag rectangle. */
 /* ADDRESS: GOLDDE 0x0051d190 */
-void __cdecl d3_UpdateSelectionBoxCharacters(void)
+void d3_UpdateSelectionBoxCharacters(void)
 {
 	int x0;
 	int x1;

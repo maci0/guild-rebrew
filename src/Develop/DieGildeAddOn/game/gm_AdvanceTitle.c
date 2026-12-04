@@ -12,18 +12,18 @@ extern char gm_SlotTableKindView[];
 
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern int __cdecl gm_CalcPersonWealth(int);
-extern unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-extern unsigned short* __cdecl gm_QueryEntities(int, int, ...);
-extern void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-extern void __cdecl io_FormatTextBuffer(char*, char*, ...);
-extern void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-extern void __cdecl cm_BeginPacketFieldDelta(char*, int);
-extern void __cdecl cm_AppendPacketFieldDelta(unsigned char, unsigned char, short, void*);
-extern void __cdecl cm_RequestChangeAttribute(void);
-extern void __cdecl cm_SendCopyEntityData(void*);
-extern unsigned short __cdecl gm_RandomMod(int);
-extern void __cdecl gm_AddTime(void*, int, int, int);
+extern int gm_CalcPersonWealth(int);
+extern unsigned short* gm_StartFilteredEntitySearch(int, ...);
+extern unsigned short* gm_QueryEntities(int, int, ...);
+extern void cm_RequestChangeBits(int, int, int, int, int);
+extern void io_FormatTextBuffer(char*, char*, ...);
+extern void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
+extern void cm_BeginPacketFieldDelta(char*, int);
+extern void cm_AppendPacketFieldDelta(unsigned char, unsigned char, short, void*);
+extern void cm_RequestChangeAttribute(void);
+extern void cm_SendCopyEntityData(void*);
+extern unsigned short gm_RandomMod(int);
+extern void gm_AddTime(void*, int, int, int);
 extern char s_6903e8[];
 
 #pragma optimize("y", off)
@@ -33,7 +33,7 @@ extern char s_6903e8[];
  * Objektart ein Aendern-Paket 0x69 oder die Quickjump-Meldung. */
 /* ADDRESS: GOLDTL 0x004f6d60 */
 /* ADDRESS: GOLDDE 0x004e2b40 */
-void __cdecl gm_AdvanceTitle(unsigned int entityIndex)
+void gm_AdvanceTitle(unsigned int entityIndex)
 {
 	char text[0x200];
 	char msg[0xf8];

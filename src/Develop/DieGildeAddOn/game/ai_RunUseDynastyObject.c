@@ -11,13 +11,13 @@ typedef struct Req {
 extern float g_10097f4;
 extern float g_1009814;
 
-unsigned short* __cdecl gm_QueryEntities(int a, int b, int c, int d);
-float* __cdecl gm_LookupSpecialObject(int id);
+unsigned short* gm_QueryEntities(int a, int b, int c, int d);
+float* gm_LookupSpecialObject(int id);
 
 /* ADDRESS: GOLD 0x0049b6e0 */
 /* ADDRESS: GOLDTL 0x0049b120 */
 /* ADDRESS: GOLDDE 0x00489b60 */
-int __cdecl ai_RunUseDynastyObject(char* entity, int* itemReq, int* targetReq)
+int ai_RunUseDynastyObject(char* entity, int* itemReq, int* targetReq)
 {
 	float* itemProto;
 	unsigned short* item;

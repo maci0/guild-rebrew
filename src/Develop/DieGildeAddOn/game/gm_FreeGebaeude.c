@@ -12,11 +12,11 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-void __cdecl hp_RemoveProdEntry(int h);
+void hp_RemoveProdEntry(int h);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDDE 0x004ef4b0 */
-int __cdecl gm_FreeGebaeude(unsigned char* o)
+int gm_FreeGebaeude(unsigned char* o)
 {
 	int i;
 

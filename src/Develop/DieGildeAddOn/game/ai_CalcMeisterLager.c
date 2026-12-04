@@ -52,19 +52,19 @@ extern int g_100d10c;
 extern float g_100d0f4;
 extern LightState ai_MeisterDebugState;
 
-char *__cdecl gm_QueryEntities(int, int, int, int, int, ...);
-void __cdecl gm_TryAutoUpgradeBuildingSlots(char *, char *, int);
-void __cdecl ai_RequestAusbauUpgrade(char *, char *, int);
-char *__cdecl gm_NextEntityQueryMatch(void);
-char *__cdecl he_StartHandlungSearch(int, int, int, int, int);
-char *__cdecl he_fn_Handlung(void);
-void __cdecl ai_MeisterCollectTrans(char *);
-void __cdecl ai_CollectThiefGoodsResources(char *, char *, int);
-void __cdecl ai_MeisterTradeFernEinkauf(char *, char *);
-void __cdecl ai_RebalanceCityStock(char *, char *);
+char *gm_QueryEntities(int, int, int, int, int, ...);
+void gm_TryAutoUpgradeBuildingSlots(char *, char *, int);
+void ai_RequestAusbauUpgrade(char *, char *, int);
+char *gm_NextEntityQueryMatch(void);
+char *he_StartHandlungSearch(int, int, int, int, int);
+char *he_fn_Handlung(void);
+void ai_MeisterCollectTrans(char *);
+void ai_CollectThiefGoodsResources(char *, char *, int);
+void ai_MeisterTradeFernEinkauf(char *, char *);
+void ai_RebalanceCityStock(char *, char *);
 
 /* ADDRESS: GOLDDE 0x00471ed0 */
-void __cdecl ai_CalcMeisterLager(char *meister)
+void ai_CalcMeisterLager(char *meister)
 {
 	int flag;
 	char *warehouse;

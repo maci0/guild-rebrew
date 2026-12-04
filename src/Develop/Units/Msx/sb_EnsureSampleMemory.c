@@ -4,7 +4,7 @@ extern int g_6b7d70;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDE 0x0041f790 */
-int __cdecl sb_EnsureSampleMemory(int need)
+int sb_EnsureSampleMemory(int need)
 {
 	char* s;
 

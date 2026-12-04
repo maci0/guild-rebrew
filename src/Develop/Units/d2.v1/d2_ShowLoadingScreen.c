@@ -24,32 +24,32 @@ extern int g_7e1d40;
 extern Page_1038144 d2_FormPageWindows[];
 extern struct ctlinfo g_1015f50[];
 
-void __cdecl d2_ClearScreen(void);
-void __cdecl d2_UpdateViewportCenter(int);
-unsigned short __cdecl gm_RandomMod(int);
-void __cdecl d2_SetBackdropResource(int);
-void __cdecl d3_SetViewport(float, float, float, float, int, int, int, int, int);
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_PositionControl(int, int, int);
-void __cdecl d2_PositionWindow(int, int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-void __cdecl d2_RenderAndPresentFrame(void);
+void d2_ClearScreen(void);
+void d2_UpdateViewportCenter(int);
+unsigned short gm_RandomMod(int);
+void d2_SetBackdropResource(int);
+void d3_SetViewport(float, float, float, float, int, int, int, int, int);
+int d2_LoadForm(int, int, char*);
+void d2_PositionControl(int, int, int);
+void d2_PositionWindow(int, int);
+void d2_SetForm(int, int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+void d2_RenderAndPresentFrame(void);
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 extern short g_00fb9070;
 extern short g_00fb9072;
-void __cdecl d2_LoadingScreenTimerCallback(void);
+void d2_LoadingScreenTimerCallback(void);
 
 #if defined(REBREW_GOLD)
-void __cdecl d2_MoveElement(short, short, int);
-void __cdecl d2_CenterWindowAxes(int, unsigned char);
-void __cdecl d2_ResetDisplaySurface(void);
+void d2_MoveElement(short, short, int);
+void d2_CenterWindowAxes(int, unsigned char);
+void d2_ResetDisplaySurface(void);
 #define d2_ClearScreen d2_ResetDisplaySurface
-void __cdecl d2_DrawSpritesWithSurfaceRestore(int);
+void d2_DrawSpritesWithSurfaceRestore(int);
 #define d2_SetBackdropResource d2_DrawSpritesWithSurfaceRestore
-int __cdecl d2_AddWindowSlider(int,int,int,int,int,int,int,int);
+int d2_AddWindowSlider(int,int,int,int,int,int,int,int);
 #define d2_AddWindowValueGauge d2_AddWindowSlider
-void __cdecl d2_UpdateUiAndPresent(void);
+void d2_UpdateUiAndPresent(void);
 #define d2_RenderAndPresentFrame d2_UpdateUiAndPresent
 #define d2_LoadingScreenTimerCallback ((TIMER_CALLBACK)0x541cb0)
 #define g_1040480 (*(int*)0xfb9060)
@@ -65,7 +65,7 @@ void __cdecl d2_UpdateUiAndPresent(void);
 #endif
 
 /* ADDRESS: GOLDDE 0x00525fd0 */
-void __cdecl d2_ShowLoadingScreen(void)
+void d2_ShowLoadingScreen(void)
 {
 	d2_SuppressOverlay = 1;
 	d2_ClearScreen();

@@ -1,10 +1,10 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-void __cdecl d3_ReleaseSceneResourceRef(void*);
+void d3_ReleaseSceneResourceRef(void*);
 
 /* Inferred name; native reference count owns the stock geometry and textures. */
 extern char * d3_TextureBank;
 /* ADDRESS: GOLD 0x0044cd40 */
-void __cdecl d3_ReleaseStockModel(char* model)
+void d3_ReleaseStockModel(char* model)
 {
     unsigned char* released;
     int maximum;

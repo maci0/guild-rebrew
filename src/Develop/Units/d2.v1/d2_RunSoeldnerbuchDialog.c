@@ -108,40 +108,40 @@ extern int lpGebaeudePROT;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-void* __cdecl d2_OpenJournalBook(unsigned int, int, int, ...);
-void __cdecl d2_UpdatePagedPanel(char*);
-void __cdecl d2_HandleBookPageButton(char*);
-int __cdecl gm_FormatEntityTitleAndName(int, int, int, char*);
-char* __cdecl gm_FindBuildingOwner(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl d2_GetWindowListItem(int, int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_TurnBookPagesForward(char*);
-void __cdecl d2_TurnBookPagesBack(char*);
-int __cdecl gm_ConvertUnitsToAmount(int, int);
-int __cdecl gm_CheckEntityStock(void*, int, int);
-void __cdecl cm_SendLogAction(int);
-void __cdecl cm_RequestMoveCredits(int, int, int, int);
-void __cdecl cm_RequestCopyEntityData(int, int, int, int);
-void __cdecl cm_SendTraceEnd(int);
-void __cdecl cm_SendCopyEntityData(void*);
-void __cdecl d2_DestroyElement(int);
-int __cdecl gm_CollectBuildingObjectSlots(unsigned char*, int*);
-int __cdecl d2_AddElementToWindow(int, int, int, int);
-int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-int __cdecl d2_SetLabelText(int, char*);
-int __cdecl d2_EqualizeWindowButtonWidths(int, int, char*, int);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
-float __cdecl gm_GetHireWage(unsigned char*, int, int, int);
-int __cdecl d2_ShowModalMessageBox(char*, int);
-int __cdecl io_FormatTextBuffer(char*, char*, ...);
-int __cdecl gm_GetEntityRelation(int, int);
-void __cdecl d2_CreateGuiWindow(int, int, int, int);
-int __cdecl d2_CreateRadioGroup(int, int);
-void __cdecl d3_CloseBookPagerDialog(char*);
-int __cdecl gm_CheckEntityType(char*);
+void* d2_OpenJournalBook(unsigned int, int, int, ...);
+void d2_UpdatePagedPanel(char*);
+void d2_HandleBookPageButton(char*);
+int gm_FormatEntityTitleAndName(int, int, int, char*);
+char* gm_FindBuildingOwner(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int, int, int);
+void d2_SetOverlayAnimation(int, int);
+int main_RunFrameLoop(void*, int);
+void d2_TurnBookPagesForward(char*);
+void d2_TurnBookPagesBack(char*);
+int gm_ConvertUnitsToAmount(int, int);
+int gm_CheckEntityStock(void*, int, int);
+void cm_SendLogAction(int);
+void cm_RequestMoveCredits(int, int, int, int);
+void cm_RequestCopyEntityData(int, int, int, int);
+void cm_SendTraceEnd(int);
+void cm_SendCopyEntityData(void*);
+void d2_DestroyElement(int);
+int gm_CollectBuildingObjectSlots(unsigned char*, int*);
+int d2_AddElementToWindow(int, int, int, int);
+int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
+int d2_SetLabelText(int, char*);
+int d2_EqualizeWindowButtonWidths(int, int, char*, int);
+int he_StartHandlungSearch(int, int, int, int, int);
+float gm_GetHireWage(unsigned char*, int, int, int);
+int d2_ShowModalMessageBox(char*, int);
+int io_FormatTextBuffer(char*, char*, ...);
+int gm_GetEntityRelation(int, int);
+void d2_CreateGuiWindow(int, int, int, int);
+int d2_CreateRadioGroup(int, int);
+void d3_CloseBookPagerDialog(char*);
+int gm_CheckEntityType(char*);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char str_Buch[5];
 extern char str_Buch_Personalbuch_2[20];
@@ -155,7 +155,7 @@ extern char str_Buch_Soeldnerbuch_1[20];
 #endif
 /* ADDRESS: GOLDTL 0x005b7880 */
 /* ADDRESS: GOLDDE 0x0059a080 */
-void __cdecl d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
+void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 {
 	FRAME f;
 	char* p;

@@ -22,14 +22,14 @@ extern char g_6aacdc[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern double g_665fb0;
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
-void __cdecl cm_SendCopyEntityData(char*);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+int main_RunFrameLoop(void*, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+void cm_SendCopyEntityData(char*);
+void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define CONFIRM_FORM ((char*)0x62bb9c)
@@ -45,7 +45,7 @@ void __cdecl d2_DestroyForm(int);
 
 /* ADDRESS: GOLD 0x0059d560 */
 /* ADDRESS: GOLDDE 0x0058b3c0 */
-int __cdecl d2_ConfirmExchangeGoods(char* who, int n, int w, unsigned char k)
+int d2_ConfirmExchangeGoods(char* who, int n, int w, unsigned char k)
 {
 	int res;
 	int h;

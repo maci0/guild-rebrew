@@ -2,7 +2,7 @@
 extern unsigned char g_slot_table[];
 extern float gm_LastCityPopTime[1];
 /* ADDRESS: GOLD 0x004f9020 */
-int __cdecl gm_UnpackEconomyStats(char* src)
+int gm_UnpackEconomyStats(char* src)
 {
     int totals[5] = {0};
     int count;

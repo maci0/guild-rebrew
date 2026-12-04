@@ -3,17 +3,17 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-unsigned short __cdecl gm_RandomMod(int n);
+ENTITY_SLOT* gm_LookupEntityRecordById(int id);
+unsigned short gm_RandomMod(int n);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
+void io_FormatTextBuffer(char*, int, ...);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLD 0x004b6480 */
 /* ADDRESS: GOLDTL 0x004b6650 */
 /* ADDRESS: GOLDDE 0x004a48e0 */
-int __cdecl gm_HandleMsg00DebitWealth(int* a)
+int gm_HandleMsg00DebitWealth(int* a)
 {
 	char buf[0x100];
 	double d;

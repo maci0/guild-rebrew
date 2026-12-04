@@ -26,10 +26,10 @@ typedef struct {
 typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
 
-DirList* __cdecl vfs_FindPathNode(char*, int);
+DirList* vfs_FindPathNode(char*, int);
 
 /* ADDRESS: GOLDDE 0x005c0fd0 */
-int __cdecl vfs_ListFilesByExtension(char* dir, char* ext, FileSlot* out)
+int vfs_ListFilesByExtension(char* dir, char* ext, FileSlot* out)
 {
 	int n;
 	int i;

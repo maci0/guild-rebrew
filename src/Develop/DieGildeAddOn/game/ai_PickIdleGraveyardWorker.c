@@ -13,11 +13,11 @@ typedef struct Ent {
 // SIZE 0x21c
 
 
-unsigned short __cdecl gm_RandomMod(int n);
+unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x0048f450 */
 /* ADDRESS: GOLDDE 0x0047e320 */
-Ent* __cdecl ai_PickIdleGraveyardWorker(int owner)
+Ent* ai_PickIdleGraveyardWorker(int owner)
 {
 	unsigned short list[8];
 	int n;

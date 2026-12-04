@@ -11,12 +11,12 @@ extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern char gm_EntityIdField[];
 
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl gm_FindBuildingPrimarySlot(unsigned char*);
-char* __cdecl gm_QueryEntities(int, int, int, ...);
-void __cdecl he_AssignActionSlot(int, int, unsigned int, int);
-void __cdecl cm_SendCopyEntityData(char*);
+char* he_StartHandlungSearch(int, int, int, int, int);
+char* he_fn_Handlung(void);
+char* gm_FindBuildingPrimarySlot(unsigned char*);
+char* gm_QueryEntities(int, int, int, ...);
+void he_AssignActionSlot(int, int, unsigned int, int);
+void cm_SendCopyEntityData(char*);
 
 /* Message layout (0xf8 bytes).  The type byte at +4 selects the payload:
    +8/+0xc entity ids, +0x10 selection counter, +0x28..+0x36 stamp, +0x38
@@ -31,7 +31,7 @@ void __cdecl cm_SendCopyEntityData(char*);
 
 /* ADDRESS: GOLDTL 0x00487f90 */
 /* ADDRESS: GOLDDE 0x00476e60 */
-void __cdecl ai_DispatchMeisterAction(int* actionCtx)
+void ai_DispatchMeisterAction(int* actionCtx)
 {
 	char m[0xf8];
 	char* e;

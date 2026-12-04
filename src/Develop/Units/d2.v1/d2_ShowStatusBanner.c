@@ -20,7 +20,7 @@ extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDDE 0x0051c330 */
 /* ADDRESS: GOLD 0x0052e360 */
-void __cdecl d2_ShowStatusBanner(char* a)
+void d2_ShowStatusBanner(char* a)
 {
 	strcpy((char*) STATUS_BANNER_TEXT, a);
 	*(int*) STATUS_BANNER_TIME = gm_GameTicks;

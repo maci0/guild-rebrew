@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-void __cdecl d2_CloseWindow(int);
+void d2_CloseWindow(int);
 
-void __cdecl d2_CloseAllWindows(void)
+void d2_CloseAllWindows(void)
 {
 	int i;
 	int a;

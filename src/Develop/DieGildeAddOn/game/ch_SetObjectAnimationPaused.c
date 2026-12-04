@@ -1,8 +1,8 @@
-void __cdecl d3_DeactivateObjectAnimation(char*, char*);
-void __cdecl d3_SetObjectAnimationActive(char*, char*, int);
+void d3_DeactivateObjectAnimation(char*, char*);
+void d3_SetObjectAnimationActive(char*, char*, int);
 
 /* ADDRESS: GOLD 0x00404c20 */
-void __cdecl ch_SetObjectAnimationPaused(char* obj, int paused)
+void ch_SetObjectAnimationPaused(char* obj, int paused)
 {
     char* stream;
 

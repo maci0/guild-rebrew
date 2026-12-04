@@ -12,7 +12,7 @@ typedef struct
 extern int g_9b4a40[];
 
 /* ADDRESS: GOLDDE 0x004bed70 */
-void __cdecl cut_RefreshCombatContextCharacters(void)
+void cut_RefreshCombatContextCharacters(void)
 {
 	int self;
 	int n;

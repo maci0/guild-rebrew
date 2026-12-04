@@ -22,10 +22,10 @@ typedef struct node99 {
 #include "Develop/Units/net/net.h"
 extern unsigned char* g_14cbca8;
 
-int __cdecl cm_EnqueueCommand(node99*);
+int cm_EnqueueCommand(node99*);
 
 /* ADDRESS: GOLDDE 0x004b1a00 */
-int __cdecl cm_FlushCommandQueue(void)
+int cm_FlushCommandQueue(void)
 {
 	if ((*(node99**)&g_1005760) == 0)
 		return 0;

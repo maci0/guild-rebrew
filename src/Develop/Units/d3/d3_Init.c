@@ -1,5 +1,5 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-double __cdecl atan2(double, double);
+double atan2(double, double);
 #pragma intrinsic(atan2)
 
 typedef struct
@@ -56,12 +56,12 @@ extern float g_1052bb4;
 extern float g_1052bb8;
 extern char d3_Universes[];
 
-void __cdecl d3_SetFogEnabled(char on);
-void __cdecl d3_SetViewport(float, float, float, float, int, int, int, unsigned int, unsigned int);
+void d3_SetFogEnabled(char on);
+void d3_SetViewport(float, float, float, float, int, int, int, unsigned int, unsigned int);
 
 /* ADDRESS: GOLDTL 0x00439020 */
 /* ADDRESS: GOLDDE 0x00432100 */
-char __cdecl d3_Init(D3_INIT_CONFIG* cfg)
+char d3_Init(D3_INIT_CONFIG* cfg)
 {
 	unsigned int n;
 

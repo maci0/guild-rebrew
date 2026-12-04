@@ -2,7 +2,7 @@
 extern int* g_6b7ed0[16];
 /* ADDRESS: GOLD 0x0042c2c0 */
 
-int __cdecl fcn_0042c2c0(int key)
+int fcn_0042c2c0(int key)
 {
 	int i;
 	int j;

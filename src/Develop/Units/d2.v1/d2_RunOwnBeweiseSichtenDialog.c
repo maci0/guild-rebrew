@@ -20,24 +20,24 @@ typedef struct {
 	int x34;
 } Rec38;
 
-int __cdecl d2_LoadForm(int, int, char*);
-void __cdecl d2_CenterDialogWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText(char*, ...);
-void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
-int __cdecl gm_CollectEntityCrimesByGroup(int*, int*, int*, unsigned short);
-char* __cdecl gm_LookupEntityRecordById(int);
-void __cdecl d2_BuildPersonStatusDesc(Rec38*);
-int __cdecl d2_DrawPersonCard(int, int, int, int, Rec38*, int);
-void __cdecl d2_CreateRightAlignedText(char*, int, int, int, int);
-void __cdecl d2_SetOverlayAnimation(int, int);
-int __cdecl main_RunFrameLoop(void*, int);
-void __cdecl d2_ShowBeweiseDetails(unsigned short*, unsigned short*);
-void __cdecl d2_DestroyForm(int);
+int d2_LoadForm(int, int, char*);
+void d2_CenterDialogWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText(char*, ...);
+void d2_AddWindowScrollButtons(int, int, int, int, int);
+int gm_CollectEntityCrimesByGroup(int*, int*, int*, unsigned short);
+char* gm_LookupEntityRecordById(int);
+void d2_BuildPersonStatusDesc(Rec38*);
+int d2_DrawPersonCard(int, int, int, int, Rec38*, int);
+void d2_CreateRightAlignedText(char*, int, int, int, int);
+void d2_SetOverlayAnimation(int, int);
+int main_RunFrameLoop(void*, int);
+void d2_ShowBeweiseDetails(unsigned short*, unsigned short*);
+void d2_DestroyForm(int);
 
 /* ADDRESS: GOLDTL 0x005c0020 */
 /* ADDRESS: GOLDDE 0x005a2460 */
-void __cdecl d2_RunOwnBeweiseSichtenDialog(char* unused)
+void d2_RunOwnBeweiseSichtenDialog(char* unused)
 {
 	int ids[32];
 	int v11[32];

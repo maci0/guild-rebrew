@@ -9,11 +9,11 @@ typedef struct Vert {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/vfs.h"
 
-char* __cdecl strtok(char*, char*);
-double __cdecl atof(char*);
+char* strtok(char*, char*);
+double atof(char*);
 
 /* ADDRESS: GOLDDE 0x004433d0 */
-void __cdecl d3_ParseMeshVertices(void* r, char* o)
+void d3_ParseMeshVertices(void* r, char* o)
 {
 	int i;
 	char* line;

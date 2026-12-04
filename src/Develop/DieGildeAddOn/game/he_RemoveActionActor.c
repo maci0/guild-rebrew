@@ -5,7 +5,7 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 /* ADDRESS: GOLDDE 0x00512270 */
-void __cdecl he_RemoveActionActor(int slot_idx, char* action)
+void he_RemoveActionActor(int slot_idx, char* action)
 {
 	ENTITY_SLOT* rec;
 	int i;

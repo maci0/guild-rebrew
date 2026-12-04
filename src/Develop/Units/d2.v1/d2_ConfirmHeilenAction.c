@@ -22,15 +22,15 @@ extern void* ch_ContextCharacters[];
 extern int gm_EntityIdField[];
 extern pos14_7f4c00 gm_GameTime;
 
-int __cdecl d2_CheckOwnerBlocked(void*);
-void __cdecl d2_InitPlayerBar(void*, int);
-int __cdecl d2_ShowModalMessageBox(void*, int);
-void __cdecl cm_SendCopyEntityData(void*);
-void __cdecl sv_ClearObjectSelection(void);
+int d2_CheckOwnerBlocked(void*);
+void d2_InitPlayerBar(void*, int);
+int d2_ShowModalMessageBox(void*, int);
+void cm_SendCopyEntityData(void*);
+void sv_ClearObjectSelection(void);
 
 extern char sv_SelectedBuilding[];
 /* ADDRESS: GOLDTL 0x0059dcf0 */
-void __cdecl d2_ConfirmHeilenAction(void* entity)
+void d2_ConfirmHeilenAction(void* entity)
 {
 	D2_HEILEN_MSG message;
 	void* entry;

@@ -9,19 +9,19 @@ extern float flt_100_0;
 
 #include <string.h>
 
-int __cdecl gm_RandomMod(int);
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_HasActiveSpecialObject(void*, int);
-int __cdecl gm_DeductRandomBuildingGood(void*, int*, float);
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void __cdecl io_FormatTextBuffer(void*, int, int, void*);
-void __cdecl he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
+int gm_RandomMod(int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int gm_HasActiveSpecialObject(void*, int);
+int gm_DeductRandomBuildingGood(void*, int*, float);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+void io_FormatTextBuffer(void*, int, int, void*);
+void he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
 
 
 /* ADDRESS: GOLD 0x004bab90 */
 /* ADDRESS: GOLDTL 0x004baf60 */
 /* ADDRESS: GOLDDE 0x004a9000 */
-int __cdecl gm_NotifyEntityEventTarget(void* request)
+int gm_NotifyEntityEventTarget(void* request)
 {
 	float scale;
 	int target_id;

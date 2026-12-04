@@ -1,15 +1,15 @@
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
-int __cdecl sprintf(char*, char*, ...);
-int __cdecl cm_RequestSetCutsceneMaster(int*, char*);
-void __cdecl cm_StepCommandQueue(void);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+int sprintf(char*, char*, ...);
+int cm_RequestSetCutsceneMaster(int*, char*);
+void cm_StepCommandQueue(void);
 
 
 /* ADDRESS: GOLDTL 0x004e63e0 */
 /* ADDRESS: GOLDDE 0x004d2c30 */
-int __cdecl cut_CheckMaster(int* event)
+int cut_CheckMaster(int* event)
 {
 	int flag;
 	char buf[0x80];

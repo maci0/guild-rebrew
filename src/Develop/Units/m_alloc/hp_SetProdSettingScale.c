@@ -2,7 +2,7 @@
 
 #include "Develop/DieGildeAddOn/game/hp_prod_node.h"
 /* ADDRESS: GOLDDE 0x005968d0 */
-void __cdecl hp_SetProdSettingScale(char* entity, int scaleBits)
+void hp_SetProdSettingScale(char* entity, int scaleBits)
 {
 	char* setting;
 

@@ -16,13 +16,13 @@ struct Fade {
 	Fade* link;
 };
 
-void __cdecl d2_DrawTexturedQuad(int, int, int, int, int, float);
-void __cdecl d2_ReleaseOverlaySprite(Fade*);
-void __cdecl d2_UpdateScreenFade(int, int);
+void d2_DrawTexturedQuad(int, int, int, int, int, float);
+void d2_ReleaseOverlaySprite(Fade*);
+void d2_UpdateScreenFade(int, int);
 
 /* ADDRESS: GOLDTL 0x00473190 */
 /* ADDRESS: GOLDDE 0x004661a0 */
-void __cdecl d2_UpdateScreenFade(Fade* t)
+void d2_UpdateScreenFade(Fade* t)
 {
 	float elapsed;
 	float v;
@@ -56,7 +56,7 @@ void __cdecl d2_UpdateScreenFade(Fade* t)
 
 /* ADDRESS: GOLDTL 0x004732c0 */
 /* ADDRESS: GOLDDE 0x004662d0 */
-void __cdecl d2_UpdateAllScreenFades(void)
+void d2_UpdateAllScreenFades(void)
 {
 	int a;
 	int v;

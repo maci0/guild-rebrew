@@ -24,21 +24,21 @@ typedef struct TransportStats {
 	char* list;
 } TransportStats;
 
-BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
-int __cdecl gm_ResolveEntityById(void**, void**, void**, int);
-int __cdecl gm_CheckEntityType(unsigned char*);
-char* __cdecl gm_SearchTable67(int);
-unsigned short __cdecl gm_RandomMod(unsigned short);
-void __cdecl gm_AddTime(int*, int, int, int);
-void __cdecl d3_TransformPoint(char*, float*, float*);
-void __cdecl he_FreeAction(char*);
-char* __cdecl he_StartHandlungSearch(int, int, int);
-void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
-void __cdecl cm_RequestChangeBits(int, int, int, int, int);
-int __cdecl gm_GetBuildingTechEffect(unsigned char*, int, int);
-int __cdecl gm_CalcEntityInventoryStats(char*, void*);
-void __cdecl ReportClientMessage(const char*);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
+BUILDING_RECORD* gm_FindNextFilteredEntity(void);
+int gm_ResolveEntityById(void**, void**, void**, int);
+int gm_CheckEntityType(unsigned char*);
+char* gm_SearchTable67(int);
+unsigned short gm_RandomMod(unsigned short);
+void gm_AddTime(int*, int, int, int);
+void d3_TransformPoint(char*, float*, float*);
+void he_FreeAction(char*);
+char* he_StartHandlungSearch(int, int, int);
+void cm_RequestTransferCurrencyNoKill(int, int, char, int);
+void cm_RequestChangeBits(int, int, int, int, int);
+int gm_GetBuildingTechEffect(unsigned char*, int, int);
+int gm_CalcEntityInventoryStats(char*, void*);
+void ReportClientMessage(const char*);
 
 #pragma pack(1)
 typedef struct Span14 {
@@ -52,7 +52,7 @@ typedef struct Span14 {
 /* ADDRESS: GOLD 0x00554f00 */
 /* ADDRESS: GOLDTL 0x0055d0d0 */
 /* ADDRESS: GOLDDE 0x005432e0 */
-void __cdecl he_AllocTransport(char* action)
+void he_AllocTransport(char* action)
 {
 	OBJECT_INSTANCE* query;
 	BUILDING_RECORD* first;
