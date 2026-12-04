@@ -673,60 +673,43 @@ VFS_DIR* __cdecl vfs_FindDir(char* path, VFS_DIR* dir)
 	return cur;
 }
 
-#if defined(REBREW_GOLD)
+#if !defined(REBREW_SERVER)
 /* ADDRESS: GOLD 0x0042f7e0 */
-int __cdecl vfs_FindPathNode(void)
-{
-	/* stub */
-	return 0;
-}
-#endif
-
-#if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-typedef struct NODE042F010 {
-	char pad0[0x108];
-	struct NODE042F010* next;
-	struct NODE042F010* child;
-} NODE042F010;
-
-char* __cdecl fcn_0064e790(const char* s, int c);
-
 /* ADDRESS: GOLDTL 0x0042f010 */
 /* ADDRESS: GOLDDE 0x00428ad0 */
-char* __cdecl vfs_FindPathNode(char* name, NODE042F010* node)
+VFS_DIR* __cdecl vfs_FindPathNode(char* path, VFS_DIR* dir)
 {
 	char buf[0x100];
-	char path[0x100];
-	NODE042F010* n;
+	char name[0x100];
 	char* p;
-	char c;
+	VFS_DIR* cur;
+	VFS_DIR* c;
 
-	n = node;
-	if (name == 0) {
+	cur = dir;
+	if (path == 0) {
 		return 0;
 	}
-	c = *name;
-	if (c == 0) {
-		return (char*) n;
-	}
-	strcpy(buf, name);
-	vfs_NormalizeCase(buf);
-	if (buf[strlen(buf) - 1] != '/') {
-		strcat(buf, "/");
-	}
-	strcpy(path, buf);
-	p = fcn_0064e790(path, '/');
-	while (n != 0 && p != 0) {
-		strcpy(buf, p + 1);
-		p[1] = 0;
-		n = n->child;
-		while (n != 0 && vfs_CompareNames((char*) n, path) != 0) {
-			n = n->next;
+	if (*path != 0) {
+		strcpy(buf, path);
+		vfs_NormalizeCase(buf);
+		if (buf[strlen(buf) - 1] != '/') {
+			strcat(buf, "/");
 		}
-		strcpy(path, buf);
-		p = fcn_0064e790(path, '/');
+		strcpy(name, buf);
+		for (p = strchr(name, '/'); p != 0 && cur != 0; p = strchr(name, '/')) {
+			p++;
+			strcpy(buf, p);
+			*p = 0;
+			for (c = cur->child; c != 0; c = c->next) {
+				if (vfs_CompareNames(c->name, name) == 0) {
+					break;
+				}
+			}
+			cur = c;
+			strcpy(name, buf);
+		}
 	}
-	return (char*) n;
+	return cur;
 }
 #endif
 
@@ -821,51 +804,39 @@ char* __cdecl vfs_GetFilePath(VFS_FILE* file, VFS_DIR* dir, VFS_DIR* stop, char*
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0042f240 */
 /* ADDRESS: GOLDDE 0x00428d00 */
-char* __cdecl fcn_0042f240(unsigned int* a0, char* a1, char* a2, char* out)
+char* __cdecl fcn_0042f240(VFS_FILE* file, VFS_DIR* dir, VFS_DIR* stop, char* out)
 {
-	char buf[0x100];
-	char* cur;
-	char** link;
+	char tmp[0x100];
+	VFS_DIR* p;
 
-	if (a1 == 0) {
+	if (dir == 0) {
 		return 0;
 	}
-	if (a1 != a2) {
-		strcpy(out, a1);
-		if (a0 != 0) {
-			strcat(out, (char*) *a0);
-			link = (char**) (a1 + 0x110);
-			if (*link == 0)
-				goto done;
-			do {
-				cur = *link;
-				if (cur == a2)
-					goto done;
-				strcpy(buf, cur);
-				strcat(buf, out);
-				strcpy(out, buf);
-				link = (char**) (cur + 0x110);
-			} while (*link != 0);
+	if (dir != stop) {
+		strcpy(out, dir->name);
+		if (file != 0) {
+			strcat(out, file->name);
+			p = dir;
+			while (p->parent != 0 && p->parent != stop) {
+				p = p->parent;
+				strcpy(tmp, p->name);
+				strcat(tmp, out);
+				strcpy(out, tmp);
+			}
 			return out;
 		} else {
-			out[strlen(out) - 1] = '\0';
-			link = (char**) (a1 + 0x110);
-			if (*link == 0)
-				goto done;
-			do {
-				cur = *link;
-				if (cur == a2)
-					goto done;
-				strcpy(buf, cur);
-				strcat(buf, out);
-				strcpy(out, buf);
-				link = (char**) (cur + 0x110);
-			} while (*link != 0);
-			return out;
+			out[strlen(out) - 1] = 0;
+			p = dir;
+			while (p->parent != 0 && p->parent != stop) {
+				p = p->parent;
+				strcpy(tmp, p->name);
+				strcat(tmp, out);
+				strcpy(out, tmp);
+			}
 		}
+	} else {
+		strcpy(out, file->name);
 	}
-	strcpy(out, (char*) *a0);
-done:
 	return out;
 }
 #endif

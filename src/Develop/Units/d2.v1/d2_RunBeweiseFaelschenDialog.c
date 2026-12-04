@@ -2,6 +2,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 extern pos14_7f4c00 gm_GameTime;
+extern char* txt_TextEntries[];
 extern int d2_CurrentWindowId, d2_DialogButtonAction, io_RightButtonReleased, d2_DialogCloseRequested,
 	d2_CurrentElementId; extern char* d2_Controls; extern unsigned short gm_LocalPlayerSlot; extern unsigned char gm_ActiveTownIndex;
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -68,37 +69,31 @@ int __cdecl cm_GetCommandStatus(int);
 void __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
 void __cdecl d3_EndCameraAndUiMode(void);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56f9c0: addresses read from its body (D18) */
-#define ADDR_6A9514 0x6536b8
-#define ADDR_6A9508 0x6536ac
-#elif defined(REBREW_GOLD)
-#define ADDR_6A9514 0x62a3f8
-#define ADDR_6A9508 0x62a3ec
-#else
-#define ADDR_6A9514 0x6a9514
-#define ADDR_6A9508 0x6a9508
-#endif
-#if defined(REBREW_GOLD)
-#define FORGE_PICKER_TEXT 0x144a1f4
-#define FORGE_CONTROL_TEXT 0x144a200
-#define FORGE_STEP_A 0x144a204
-#define FORGE_STEP_B 0x144a208
-#define FORGE_STEP_C 0x144a20c
-#define FORGE_CALLBACK 0x5816c0
-#else
-#define FORGE_PICKER_TEXT 0x14b5354
-#define FORGE_CONTROL_TEXT 0x14b5360
-#define FORGE_STEP_A 0x14b5364
-#define FORGE_STEP_B 0x14b5368
-#define FORGE_STEP_C 0x14b536c
-#define FORGE_CALLBACK 0x589d00
-#endif
+#pragma pack(push, 1)
+typedef struct FORGE_ENTITY {
+	unsigned short slot;
+	char pad02[2];
+	int id;
+	char pad08[0x15e];
+	unsigned char role;
+	char pad167[5];
+	int f16c;
+	int f170;
+} FORGE_ENTITY;
+
+typedef struct FORGE_BUILDING {
+	char pad00[1];
+	int id;
+	char pad05[0x22];
+	unsigned short owner;
+} FORGE_BUILDING;
+#pragma pack(pop)
 
 /* ADDRESS: GOLDTL 0x00589d00 */
 /* ADDRESS: GOLDDE 0x0056f9c0 */
-void __cdecl d2_RunBeweiseFaelschenDialog(int building)
+void __cdecl d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 {
-	char* selectedEntity;
+	FORGE_ENTITY* selectedEntity;
 	FORGE_EVIDENCE_REQ req;
 	ENTITY_QUERY_PARAMS q;
 	int amt[3];
@@ -121,24 +116,24 @@ void __cdecl d2_RunBeweiseFaelschenDialog(int building)
 	q.f0 = 1;
 	q.f4 = 0x400;
 	q.f10 = 6;
-	selectedEntity = d2_OpenTargetPicker(&q, *(int*) FORGE_PICKER_TEXT, 0, 0);
+	selectedEntity = (FORGE_ENTITY*) d2_OpenTargetPicker(&q, (int) txt_TextEntries[0x400d], 0, 0);
 	if (selectedEntity == 0)
 		return;
-	total += gm_CalcPersonWealth(*(unsigned short*) selectedEntity);
-	n = amt_GetRoleLevel(*(unsigned char*) (selectedEntity + 0x166)) / 3 + 2;
+	total += gm_CalcPersonWealth(selectedEntity->slot);
+	n = amt_GetRoleLevel(selectedEntity->role) / 3 + 2;
 	amt[0] = (float) n;
 	amt[1] = (1.5f * (float) n);
 	amt[2] = ((float) n + (float) n);
 	ids[0] = (0.01f * (float) total);
 	ids[1] = (0.015f * (float) total);
 	ids[2] = ((float) total * 0.02f);
-	dlg = d2_LoadForm(0, 0, (char*) ADDR_6A9514);
+	dlg = d2_LoadForm(0, 0, "Locations\\Domizil\\kabinett_spy");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(dlg, 2);
-	elem = d2_EqualizeWindowButtonWidths(0, 3, *(int*) FORGE_CONTROL_TEXT, d2_CurrentWindowId);
+	elem = d2_EqualizeWindowButtonWidths(0, 3, (int) txt_TextEntries[0x4010], d2_CurrentWindowId);
 	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[elem].value_06c)) = 1;
 #if defined(REBREW_GOLD)
 	((D2_CONTROL_TL*)d2_Controls)[elem].width =
@@ -150,8 +145,8 @@ void __cdecl d2_RunBeweiseFaelschenDialog(int building)
 	d2_SetElementFont(elem, 0x54);
 	elem = d2_AddWindowValueGauge(0x57, 0x14, 0xc8, 0, 0x64, 0x7b, 2, d2_CurrentWindowId);
 	d2_CreateGuiWindow(elem, 0, 2, 0, 1);
-	d2_SetValueGaugeStepLabels(elem, 3, *(int*) FORGE_STEP_A, *(int*) FORGE_STEP_B,
-	             *(int*) FORGE_STEP_C);
+	d2_SetValueGaugeStepLabels(elem, 3, (int) txt_TextEntries[0x4011], (int) txt_TextEntries[0x4012],
+	             (int) txt_TextEntries[0x4013]);
 	d2_SetForm(dlg, 3);
 	btn = io_AppendText((char*) (0x4014));
 	no = d2_GetWindowListItem(dlg, 3, btn);
@@ -161,7 +156,7 @@ void __cdecl d2_RunBeweiseFaelschenDialog(int building)
 		sel = d2_GetControlValue(elem);
 		d2_SetForm(dlg, 1);
 		io_AppendText(str_dollar_C);
-		io_AppendText((char*) (0x400e), 0x400c, *(unsigned short*) selectedEntity);
+		io_AppendText((char*) (0x400e), 0x400c, selectedEntity->slot);
 		io_AppendText((char*) (0x400f), amt[sel], ids[sel]);
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
@@ -206,27 +201,30 @@ void __cdecl d2_RunBeweiseFaelschenDialog(int building)
 					req.f6c = sel;
 					req.owner =
 					    *(int*) (gm_EntityIdField +
-					             (unsigned int) *(unsigned short*) (building + 0x27) *
+					             (unsigned int) building->owner *
 					                 0x21c);
-					id = *(int*) (building + 1);
-					req.when = gm_GameTime;
+					id = building->id;
 					req.target = id;
+					req.when = gm_GameTime;
 					req.f5c = id;
-					req.f60 = *(int*) (selectedEntity + 4);
-					if (*(int*) (selectedEntity + 0x170) != 0) {
-						req.f58 = *(int*) (*(int*) (selectedEntity + 0x170) + 1);
-					} else if (*(int*) (selectedEntity + 0x16c) != 0) {
-						req.f58 = *(int*) (*(int*) (selectedEntity + 0x16c) + 1);
-					} else {
-						n = -1;
-						f.mask = 0x7b4c4a0;
-						f.b = 0;
-						ai_FindEntityInFavorRange(
-						    (unsigned short*) (gm_EntitySlotTable +
-						                       (unsigned int) gm_LocalPlayerSlot *
-						                           0x21c),
-						    0, f, 0, 100.0f, &n);
-						req.f58 = n;
+					{
+						int p170 = selectedEntity->f170;
+						req.f60 = selectedEntity->id;
+						if (p170 != 0) {
+							req.f58 = *(int*) (p170 + 1);
+						} else if (selectedEntity->f16c != 0) {
+							req.f58 = *(int*) (selectedEntity->f16c + 1);
+						} else {
+							n = -1;
+							f.mask = 0x7b4c4a0;
+							f.b = 0;
+							ai_FindEntityInFavorRange(
+							    (unsigned short*) (gm_EntitySlotTable +
+							                       (unsigned int) gm_LocalPlayerSlot *
+							                           0x21c),
+							    0, f, 0, 100.0f, &n);
+							req.f58 = n;
+						}
 					}
 					id = cm_SendCopyEntityData(&req);
 					if (id != -1) {
@@ -236,14 +234,14 @@ void __cdecl d2_RunBeweiseFaelschenDialog(int building)
 							main_RunFrameLoop(0, 0x20007);
 						} while (1);
 					}
-					d3snd_PlaySoundEffect(-7, 0, (char*) ADDR_6A9508, 0);
+					d3snd_PlaySoundEffect(-7, 0, "KOMMENTARE", 0);
 					d2_DialogCloseRequested = 1;
 				}
 			} else if (pick == yes) {
 				d2_DialogCloseRequested = 1;
 			}
 		}
-	} while (main_RunFrameLoop((void*) FORGE_CALLBACK, 0x677c7) != 0);
+	} while (main_RunFrameLoop((void*) d2_RunBeweiseFaelschenDialog, 0x677c7) != 0);
 	d2_DestroyForm(dlg);
 	d3_EndCameraAndUiMode();
 }

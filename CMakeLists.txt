@@ -796,6 +796,9 @@ if(REBREW_BUILD_GOLDTL)
   # Cross-import batch x68 (rows bound onto shared bodies): names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
   rebrew_append_scaffold(GOLDTL_SOURCES
     "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_x68.c")
+  # Cross-import batch x69 (rows bound onto shared bodies): names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
+  rebrew_append_scaffold(GOLDTL_SOURCES
+    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_x69.c")
   # German twins: data globals that raw English addresses in shared bodies now name and no GOLDTL
   # body defines yet (rebrew build symbol-stubs from the GoldTL link log; placeholders link, they do not run).
   rebrew_append_scaffold(GOLDTL_SOURCES

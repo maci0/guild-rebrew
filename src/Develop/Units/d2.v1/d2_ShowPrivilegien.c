@@ -74,13 +74,15 @@ extern char g_6811b0[];
 #define PRIV_VALUE (*(int*) (d2_Controls + h * 0x2ec + 0x50))
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b6280: addresses read from its body (D18) */
 #define ADDR_1016198 0xfbb5f8
+#define PRIV_WINDOW_FIRST 0xfbb5f4
+#define PRIV_MESSAGE (*(char**) 0x14515fc)
 #else
 #define ADDR_1016198 0x1016198
+#define PRIV_WINDOW_FIRST 0x1016194
+#define PRIV_MESSAGE (*(char**) 0x14ac69c)
 #endif
 #if !defined(REBREW_GOLD)
 #define PRIV_WINDOW_STRIDE 0x3cc
-#define PRIV_WINDOW_FIRST 0x1016194
-#define PRIV_MESSAGE (*(char**) 0x14ac69c)
 #define PRIV_FORM "panel\\privilegien"
 #define PRIV_DISABLED (((D2_CONTROL_TL*) d2_Controls)[h].disabled)
 #define PRIV_VALUE (((D2_CONTROL_TL*) d2_Controls)[h].value_060)

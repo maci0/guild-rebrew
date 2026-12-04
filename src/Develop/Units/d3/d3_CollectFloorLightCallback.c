@@ -35,7 +35,7 @@ typedef struct Scene {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
-#define g_6629c8 (*(const double*) 0x5eb8a8)
+#define g_6629c8 1.0
 #define g_6628cc (*(float*) 0x5eb7ac)
 #endif
 

@@ -4,6 +4,7 @@ typedef struct Kind {
 	char pad1[0x24c];
 } Kind;
 // SIZE 0x24d
+#define BUILDING_PROTOTYPE_ENTITY_CHAR
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 struct BUILDING_SLOT_LIMITS {
 	unsigned short cap;
@@ -20,7 +21,7 @@ void __cdecl gm_GetBuildingSlotLimits(int, struct BUILDING_SLOT_LIMITS*);
 
 
 #if defined(REBREW_GOLD)
-#define lpGebaeudePROT (*(unsigned char**)0x007e3f30)
+#define lpGebaeudePROT ((unsigned char*) g_entity_type_table)
 #endif
 
 /* ADDRESS: GOLD 0x004cab40 */

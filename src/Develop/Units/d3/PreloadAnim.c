@@ -26,7 +26,9 @@ int __cdecl PreloadAnim(char*** arg1, char** arg2)
 		if (d3_FindAnimByName(buf2) == 0) {
 			d3_LoadAnimStream(buf1, buf2, 0);
 		}
-		memset(&opt, 0, sizeof(opt));
+		memset((char*) &opt, 0, 4);
+		memset((char*) &opt + 4, 0, 4);
+		memset((char*) &opt + 8, 0, 4);
 		opt.layer = 0x10;
 		opt.mode = 0;
 		opt.queue = 1;

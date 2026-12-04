@@ -36,6 +36,9 @@ void __cdecl d2_RunWorkshopBookHud(void*);
 void __cdecl d2_RunWacheInteriorHud(void*);
 void __cdecl d2_RunFriedhofSeanceMenu(void*);
 void __cdecl d2_RunContactMenu(void*);
+#if defined(REBREW_GOLD)
+void __cdecl d2_RunCurseContactDialog(char*);
+#endif
 
 /* Saves the current render/scene state, notifies the game of the incoming
  * message id, dispatches it to its handler and then restores the state. */
@@ -101,21 +104,23 @@ void __cdecl d2_EnterObjektInterior(void* objMessage)
 	}
 	*(char*) &d3snd_AmbientEnabled = 0;
 	switch (*(unsigned short*)objMessage) {
-	case 0x2c:
-	case 0x109:
-		d2_RunUpgradeTechTreeHud(*(void**) &d2_InteriorBuilding);
-		break;
 	case 0x2d:
 		d2_RunWorkshopBookHud(*(void**) &d2_InteriorBuilding);
 		break;
 	case 0x33:
 		d2_RunWacheInteriorHud(*(void**) &d2_InteriorBuilding);
 		break;
+	case 0x2c:
+		d2_RunUpgradeTechTreeHud(*(void**) &d2_InteriorBuilding);
+		break;
 	case 0x37:
 		d2_RunMineInteriorHud(*(void**) &d2_InteriorBuilding);
 		break;
 	case 0x107:
 		d2_RunGildeInfoHud(*(void**) &d2_InteriorBuilding);
+		break;
+	case 0x109:
+		d2_RunUpgradeTechTreeHud(*(void**) &d2_InteriorBuilding);
 		break;
 	case 0x205:
 		d2_RunFriedhofKapelleMenu(*(void**) &d2_InteriorBuilding);
@@ -129,11 +134,15 @@ void __cdecl d2_EnterObjektInterior(void* objMessage)
 	case 0x276:
 		d2_RunContactMenu(*(void**) &d2_InteriorBuilding);
 		break;
+	case 0x28a:
+#if defined(REBREW_GOLD)
+		d2_RunCurseContactDialog(*(char**) &d2_InteriorBuilding);
+#else
+		d2_RunFortuneTellerHud(*(void**) &d2_InteriorBuilding);
+#endif
+		break;
 	case 0x27f:
 		d2_RunTheaterInteriorHud(*(void**) &d2_InteriorBuilding);
-		break;
-	case 0x28a:
-		d2_RunFortuneTellerHud(*(void**) &d2_InteriorBuilding);
 		break;
 	default:
 		d2_RunDefaultBuildingInterior(objMessage);
@@ -167,8 +176,7 @@ void __cdecl d2_EnterObjektInterior(void* objMessage)
 	*(unsigned short*) (*(int*) &d2_InteriorBuilding + 0x29) = 0xfd;
 	*&evt_ActiveContextId = 0;
 	g_67530c = *(int*) (*(int*) &d2_InteriorBuilding + 1);
-	save10 = *(int*) (*(int*) &d2_InteriorBuilding + 0x5d);
-	g_675310 = *(int*) ((char*) gm_QueryEntities(save10, 2, 6, 0, 0xfd) + 2);
+	g_675310 = *(int*) ((char*) gm_QueryEntities(*(int*) (*(int*) &d2_InteriorBuilding + 0x5d), 2, 6, 0, 0xfd) + 2);
 	g_774658 = g_774650;
 	d3_CameraVerticalStep = saved68c;
 	*(int*) &d3_SavedCameraPos = save[0];

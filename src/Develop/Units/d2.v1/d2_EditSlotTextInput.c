@@ -44,8 +44,17 @@ int __cdecl d2_EditSlotTextInput(int a, int b, char* text)
 	d2_SetElementFont(h, 0x53);
 	d2_SetElementValue(h, text);
 	d2_SelectControl(h);
+#if defined(REBREW_GOLD)
+	{
+		int* index;
+		index = &g_00f8f080[h].bild_offset;
+		*(int*) (SLOT_INPUT_ARG1 + *index * 0x160) = 0x80;
+		*(int*) (SLOT_INPUT_ARG2 + *index * 0x160) = 0x110;
+	}
+#else
 	*(int*) (SLOT_INPUT_ARG1 + SLOT_INPUT_BILD_INDEX(h) * 0x160) = 0x80;
 	*(int*) (SLOT_INPUT_ARG2 + SLOT_INPUT_BILD_INDEX(h) * 0x160) = 0x110;
+#endif
 	d2_SetBildArgument(h, 0x1f);
 	while (main_RunFrameLoop(d2_EditSlotTextInput, main_LoopFlags) != 0) {
 		if ((*(unsigned char*)&io_LastKeyScancode) == 0x1c) {

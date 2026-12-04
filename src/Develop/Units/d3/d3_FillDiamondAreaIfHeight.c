@@ -1,13 +1,20 @@
+#include <stdlib.h>
+
+typedef struct DiamondCell {
+	int val;
+	char pad[0x18];
+} DiamondCell;
+
 /* ADDRESS: GOLDTL 0x00455f80 */
 /* ADDRESS: GOLDDE 0x0044b720 */
 void __cdecl d3_FillDiamondAreaIfHeight(int value, int unused, int storeval, int count,
-	unsigned char* p, int base, int centerX, int centerY, int stride, int areaRadius)
+	unsigned char* p, DiamondCell* base, int centerX, int centerY, int stride, int areaRadius)
 {
 	int v;
+	int n;
 	int row;
-	int rowOffset;
 	int maxRow;
-	int dy;
+	int w;
 	int i;
 	int end;
 
@@ -15,27 +22,25 @@ void __cdecl d3_FillDiamondAreaIfHeight(int value, int unused, int storeval, int
 		return;
 	}
 	v = value >> 16;
+	n = count;
 	do {
 		if ((unsigned char) v >= *p) {
 			row = centerY - areaRadius;
 			row = row < 0 ? 0 : row;
-			rowOffset = row * stride;
 			maxRow = centerY + areaRadius;
-			dy = centerY - row;
-			while (row <= (maxRow < stride - 1 ? maxRow : stride - 1)) {
-				end = centerX + (areaRadius - (dy < 0 ? -dy : dy));
-				i = centerX - (areaRadius - (dy < 0 ? -dy : dy));
+			while (row <= (stride - 1 < maxRow ? stride - 1 : maxRow)) {
+				w = areaRadius - abs(centerY - row);
+				i = centerX - w;
 				i = i < 0 ? 0 : i;
-				while (i <= (end < stride - 1 ? end : stride - 1)) {
-					((int*) base)[(rowOffset + i) * 7] = storeval;
+				end = centerX + w;
+				while (i <= (stride - 1 < end ? stride - 1 : end)) {
+					base[row * stride + i].val = storeval;
 					i++;
 				}
 				row++;
-				dy--;
-				rowOffset += stride;
 			}
 		}
 		p++;
-		count--;
-	} while (count != 0);
+		n--;
+	} while (n != 0);
 }

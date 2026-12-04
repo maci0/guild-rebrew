@@ -4,6 +4,7 @@
    player answers. */
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char* cm_PacketDeltaBase;
 extern int g_14aba40;
@@ -38,8 +39,31 @@ int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl d2_DestroyForm(int);
 
+#if defined(REBREW_GOLD)
+void __cdecl d2_CenterTopLevelWindows(int);
+void __cdecl d2_FreeWindowSlot(int);
+#define d2_CenterDialogWindows d2_CenterTopLevelWindows
+#define d2_DestroyForm d2_FreeWindowSlot
+#define RANSOM_MISSING (*(char**) 0x14408e0)
+#define RANSOM_NO_ACTION (*(char**) 0x14408e8)
+#define RANSOM_FORM ((char*) 0x62c170)
+#define RANSOM_OFFSET (*(double*) 0x5ece70)
+#define RANSOM_LIMIT (*(double*) 0x5eed10)
+#define RANSOM_ENTITY_ID(i) (((ENTITY_SLOT*) 0x770b80)[i].entity_id.s32)
+#define RANSOM_DELTA_BASE (*(char**) 0xa68d2c)
+#else
+#define RANSOM_MISSING ((char*) g_14aba40)
+#define RANSOM_NO_ACTION ((char*) g_14aba48)
+#define RANSOM_FORM g_6ab2e0
+#define RANSOM_OFFSET dbl_0_75
+#define RANSOM_LIMIT g_665fc0
+#define RANSOM_ENTITY_ID(i) (*(int*) (gm_EntityIdField + (i) * 0x21c))
+#define RANSOM_DELTA_BASE cm_PacketDeltaBase
+#endif
+
 /* ADDRESS: GOLDTL 0x005aeab0 */
 /* ADDRESS: GOLDDE 0x005934b0 */
+/* ADDRESS: GOLD 0x005a5680 */
 void __cdecl d2_RunLoesegeldDialog(char* rec)
 {
 	char text[0x400];
@@ -63,9 +87,9 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 	if (d2_CheckOwnerBlocked(rec) != 0) {
 		return;
 	}
-	ent = gm_LookupEntityRecordById(*(int*) (rec + 0x65));
+	ent = gm_LookupEntityRecordById(((BUILDING_RECORD*) rec)->f_65.s32);
 	if (ent == 0) {
-		d2_ShowModalMessageBox((char*) g_14aba40, 0);
+		d2_ShowModalMessageBox(RANSOM_MISSING, 0);
 		return;
 	}
 	act = he_StartHandlungSearch(1, 0, 0x3e);
@@ -85,7 +109,7 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 		act = he_fn_Handlung();
 	}
 	if (act == 0) {
-		d2_ShowModalMessageBox((char*) g_14aba48, 0);
+		d2_ShowModalMessageBox(RANSOM_NO_ACTION, 0);
 		return;
 	}
 	cls = ent->f_1b1.u8;
@@ -100,13 +124,13 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 	}
 	v = gm_CalcPersonWealth(ent->entity_index.u16);
 	prob = (int) (float) v;
-	if ((gm_RandomFloat01() * 0.5 + dbl_0_75) * g_665fc0
+	if ((gm_RandomFloat01() * 0.5 + RANSOM_OFFSET) * RANSOM_LIMIT
 	    < prob) {
-		prob = (gm_RandomFloat01() * 0.5 + dbl_0_75) * g_665fc0;
+		prob = (gm_RandomFloat01() * 0.5 + RANSOM_OFFSET) * RANSOM_LIMIT;
 	}
 	cnt = prob;
 	cnt = ((double) cnt * (double) weight);
-	ctx = (char*) d2_LoadForm(0, 0, g_6ab2e0);
+	ctx = (char*) d2_LoadForm(0, 0, RANSOM_FORM);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows((int) ctx);
 	d2_SetForm((int) ctx, 1);
@@ -126,10 +150,10 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 				int entityId = ent->entity_id.s32;
 				*(unsigned char*) (pkt + 4) = 0x3e;
 				*(int*) (pkt + 8) = entityId;
-				*(int*) (pkt + 0xc) = *(int*) (rec + 1);
+				*(int*) (pkt + 0xc) = ((BUILDING_RECORD*) rec)->entity_id.s32;
 				*(unsigned char*) (pkt + 0x36) = 9;
 				*(int*) (pkt + 0x58) = entityId;
-				*(int*) (pkt + 0x5c) = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
+				*(int*) (pkt + 0x5c) = RANSOM_ENTITY_ID(gm_LocalPlayerSlot);
 				*(int*) (pkt + 0x60) = cnt;
 				cm_SendCopyEntityData(pkt);
 				io_FormatTextBuffer(note, 0x19c5, cnt, ent->entity_index.u16);
@@ -137,8 +161,8 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 				d2_DialogCloseRequested = 1;
 			} else if (d2_CurrentElementId == b2) {
 				flags = -1;
-				cm_BeginPacketFieldDelta(rec, *(int*) (rec + 1));
-				cm_AppendPacketFieldDelta(4, 1, (rec - cm_PacketDeltaBase) + 0x65,
+				cm_BeginPacketFieldDelta(rec, ((BUILDING_RECORD*) rec)->entity_id.s32);
+				cm_AppendPacketFieldDelta(4, 1, (rec - RANSOM_DELTA_BASE) + 0x65,
 				    &flags);
 				cm_RequestChangeAttribute();
 				cm_SendBlockCharacter(ent->entity_id.s32,

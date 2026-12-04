@@ -22,13 +22,6 @@ void __cdecl cm_BeginPacketFieldDelta(char* base, int entity_id);
 int __cdecl cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, char* src);
 void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl cm_SendSwapEntityModel(int entity_id, char* model_name);
-#if defined(REBREW_GOLD)
-#define SWAP_MODEL_B7_ZERO 0x6177e4
-#define SWAP_MODEL_B7_NONZERO 0x6177d8
-#else
-#define SWAP_MODEL_B7_ZERO 0x696514
-#define SWAP_MODEL_B7_NONZERO 0x696508
-#endif
 void __cdecl gm_MaintainNpcPopulation(void);
 
 /* ADDRESS: GOLDTL 0x004ff0f0 */
@@ -36,10 +29,8 @@ void __cdecl gm_MaintainNpcPopulation(void);
 void __cdecl gm_UpdateActiveEntities(void)
 {
 	ENTITY_UPDATE_SLOT* p;
-
+	int i;
 	int v;
-	int id;
-
 
 	gm_QueuedCommandCount = 0;
 	p = (ENTITY_UPDATE_SLOT*) gm_SlotTableKindView;
@@ -49,38 +40,38 @@ void __cdecl gm_UpdateActiveEntities(void)
 			gm_QueuedCommandCount = 0;
 		}
 		if (p->kind == 0x12) {
-			id = p->id;
 			v = 8;
-			cm_BeginPacketFieldDelta((char*) p - 2, id);
+			cm_BeginPacketFieldDelta((char*) p - 2, p->id);
 			cm_AppendPacketFieldDelta(1, 1, 2, (char*) &v);
 			cm_RequestChangeAttribute();
 			++gm_QueuedCommandCount;
 		}
 		p++;
 	} while ((int) p < (int) &gm_SlotTableKindView[768]);
-	p = (ENTITY_UPDATE_SLOT*) gm_SlotTableKindView;
-	do {
+	for (i = 0; i < 768; i++) {
 		if (gm_QueuedCommandCount > 0x40) {
 			cm_StepCommandQueue();
 			gm_QueuedCommandCount = 0;
 		}
-		if ((p->kind < 10 || p->kind == 0x14)
-		    && p->active != 0) {
-			gm_AgeAndUpdateEntity((char*) p - 2);
-			v = p->value;
-			if ((float) v == p->pos - 1.0f
-			    && p->flag != 0) {
-				if (p->b7 == 0) {
-					cm_SendSwapEntityModel(p->id, (char*) SWAP_MODEL_B7_ZERO);
+		if ((((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].kind < 10
+		        || ((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].kind == 0x14)
+		    && ((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].active != 0) {
+			gm_AgeAndUpdateEntity((char*) &((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i] - 2);
+			v = ((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].value;
+			if ((float) v == ((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].pos - 1.0f
+			    && ((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].flag != 0) {
+				if (((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].b7 == 0) {
+					cm_SendSwapEntityModel(((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].id,
+					    "stallbursche_MANN");
 				}
 				else {
-					cm_SendSwapEntityModel(p->id, (char*) SWAP_MODEL_B7_NONZERO);
+					cm_SendSwapEntityModel(((ENTITY_UPDATE_SLOT*) gm_SlotTableKindView)[i].id,
+					    "magd_FRAU");
 				}
 				++gm_QueuedCommandCount;
 			}
 		}
-		p++;
-	} while ((int) p < (int) &gm_SlotTableKindView[768]);
+	}
 	gm_MaintainNpcPopulation();
 	gm_QueuedCommandCount = 0;
 }

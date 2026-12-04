@@ -11,7 +11,11 @@ unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
 unsigned char* __cdecl gm_FindNextFilteredEntity(void);
 void __cdecl d3_TransformPoint(char*, float*, float*);
 int __cdecl d3sm_3D2SuperMap(float*, float*, int*, int*, float*);
+#if defined(REBREW_GOLD)
+int __cdecl d2_AddElementToWindow(short, short, int, int);
+#else
 int __cdecl d2_AddElementToWindow(int, int, int, int);
+#endif
 void __cdecl d2_ProjectMapCoordToScreen(char*, int, int);
 void __cdecl d2_FormatPriceText(int, int);
 void __cdecl d2_PositionControl(int, int, int);
@@ -32,13 +36,100 @@ typedef struct ScrollSlot {
 #define g_town_flags(t) (((unsigned char*) (t))[4])
 #define g_town_dir(t) (*(int*) ((t) + 8))
 #define g_town_count(t) (*(int*) ((t) + 0x27a4))
-#define g_cur_dir d2_CurrentWindowId
-#define g_cur_building d2_CurrentWindow
 #define g_entity_type(t) ((unsigned char*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(t)]))
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char gm_TownTable[];
+
+#if defined(REBREW_GOLD)
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/Units/d2.v1/gold_window.h"
+char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
+void __cdecl d2_MoveElement(short, short, int);
+void __cdecl d2_AppendFormattedText61166c(int, int);
+char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
+#define CITY_GRID (*(char**) 0xfd7c50)
+#define CITY_BASE_X 0x7e422c
+#define CITY_BASE_Y 0x7e4230
+#define CITY_SCALE (*(float*) 0x62c270)
+#define CITY_TOWNS ((char*) 0x7e3f40)
+#define CITY_ENTITY(i) ((ENTITY_RECORD*) (0x770b80 + (i) * 0x21c))
+#define CITY_KIND(i) (((ENTITY_SLOT*) CITY_ENTITY(i))->grade.u8)
+#define CITY_WINDOW(i) ((char*) &g_f8f120[i])
+#define g_cur_dir (*(int*) 0x6ed938)
+#define g_cur_building (*(char**) 0x6ed980)
+#define CITY_CONTROL(i) (((D2_CONTROL_GOLD*) g_00f8f080)[i])
+#define CITY_VISIBLE(i) CITY_CONTROL(i).value_04c
+#define CITY_FLAGS(i) CITY_CONTROL(i).flags_1c0
+#define CITY_MODE(i) (*(int*) &CITY_CONTROL(i).payload[0x140])
+#define CITY_FIRST(i) CITY_CONTROL(i).value_1cc
+#define CITY_SECOND(i) CITY_CONTROL(i).value_1d0
+#define CITY_WIDTH(i) CITY_CONTROL(i).width
+#define CITY_HEIGHT(i) CITY_CONTROL(i).height
+#define CITY_TEXT(i) ((char*) &CITY_CONTROL(i).payload[0x40])
+#define CITY_OBJECT(i) (*(int*) CITY_CONTROL(i).unknown_2e8)
+#define CITY_X (((GOLD_GUI_WINDOW*) g_cur_building)->x)
+#define CITY_Y (((GOLD_GUI_WINDOW*) g_cur_building)->y)
+#define CITY_WIN_WIDTH (((GOLD_GUI_WINDOW*) g_cur_building)->width)
+#define CITY_WIN_HEIGHT (((GOLD_GUI_WINDOW*) g_cur_building)->height)
+#define CITY_SCROLL_X (*(int*) &((GOLD_GUI_WINDOW*) g_cur_building)->unk_24c[0x0c])
+#define CITY_SCROLL_Y (((GOLD_GUI_WINDOW*) g_cur_building)->scroll)
+#define CITY_CONTEXT (*(int*) 0x633444)
+#define CITY_AMBUSH ((char*) 0x625720)
+#define CITY_AMBUSH_END ((char*) 0x625820)
+#define CITY_OBJECTS (*(char**) 0x6f26b0)
+#define CITY_VISITED (*(char**) 0x6f2308)
+#define CITY_INTERIOR (*(char**) 0x6f230c)
+#define CITY_CAMERA (*(char**) 0xfc2dec)
+#define CITY_MAP_WIDTH (*(int*) 0x6f4ee8)
+#define CITY_MAP_HEIGHT (*(int*) 0x6f4ee4)
+#define CITY_SAMPLE d3_SampleHeightmap
+#define CITY_POSITION d2_MoveElement
+#define CITY_FORMAT d2_AppendFormattedText61166c
+#define CITY_FIND d3_FindSceneObjectGold
+#else
+#define CITY_GRID tp_ch_PathGrid
+#define CITY_BASE_X 0x86834c
+#define CITY_BASE_Y 0x868350
+#define CITY_SCALE g_6ab3e0
+#define CITY_TOWNS gm_TownTable
+#define CITY_ENTITY(i) (&((ENTITY_RECORD*)gm_EntitySlotTable)[i])
+#define CITY_KIND(i) gm_SlotTableKindView[i].kind
+#define CITY_WINDOW(i) ((char*) &d2_Windows[i])
+#define g_cur_dir d2_CurrentWindowId
+#define g_cur_building d2_CurrentWindow
+#define CITY_CONTROL(i) (((D2_CONTROL_TL*) d2_Controls)[i])
+#define CITY_VISIBLE(i) CITY_CONTROL(i).value_05c
+#define CITY_FLAGS(i) CITY_CONTROL(i).flags_1d0
+#define CITY_MODE(i) CITY_CONTROL(i).value_1cc
+#define CITY_FIRST(i) CITY_CONTROL(i).value_1dc
+#define CITY_SECOND(i) CITY_CONTROL(i).value_1e0
+#define CITY_WIDTH(i) CITY_CONTROL(i).width
+#define CITY_HEIGHT(i) CITY_CONTROL(i).height
+#define CITY_TEXT(i) ((char*) &CITY_CONTROL(i) + 0xcc)
+#define CITY_OBJECT(i) (*(int*) &CITY_CONTROL(i).associated_object)
+#define CITY_X (*(int*) (g_cur_building + 4))
+#define CITY_Y (*(int*) (g_cur_building + 8))
+#define CITY_WIN_WIDTH (*(int*) (g_cur_building + 0xc))
+#define CITY_WIN_HEIGHT (*(int*) (g_cur_building + 0x10))
+#define CITY_SCROLL_X (*(int*) (g_cur_building + 0x268))
+#define CITY_SCROLL_Y (*(int*) (g_cur_building + 0x258))
+#define CITY_CONTEXT d3_CurrentContextIndex
+#define CITY_AMBUSH g_AmbushLocationNames[0]
+#define CITY_AMBUSH_END ((char*) (g_AmbushLocationNames + 8))
+#define CITY_OBJECTS g_774a68
+#define CITY_VISITED d2_VisitedBuilding
+#define CITY_INTERIOR d2_InteriorBuilding
+#define CITY_CAMERA d3_ActiveCamera
+#define CITY_MAP_WIDTH g_778d24
+#define CITY_MAP_HEIGHT g_778d20
+#define CITY_SAMPLE d3sm_3D2SuperMap
+#define CITY_POSITION d2_PositionControl
+#define CITY_FORMAT d2_FormatPriceText
+#define CITY_FIND d3_FindSceneObject
+#endif
 /* ADDRESS: GOLDTL 0x005b0230 */
 /* ADDRESS: GOLDDE 0x00594c30 */
+/* ADDRESS: GOLD 0x005a6e00 */
 void __cdecl d2_BuildCityScrollMap(char* town)
 {
 	ScrollSlot* slot;
@@ -69,10 +160,10 @@ void __cdecl d2_BuildCityScrollMap(char* town)
 	unsigned char copied;
 	ScrollSlot* candidate;
 
-	tex = (int) tp_ch_PathGrid;
+	tex = (int) CITY_GRID;
 	idx = gm_ActiveTownIndex * 0x2f4;
-	base_x = *(int*) (idx + 0x86834c);
-	base_y = *(int*) (idx + 0x868350);
+	base_x = *(int*) (idx + CITY_BASE_X);
+	base_y = *(int*) (idx + CITY_BASE_Y);
 
 	offs[0] = 0;
 	offs[1] = -1;
@@ -135,53 +226,57 @@ void __cdecl d2_BuildCityScrollMap(char* town)
 			handle = *(int*) (obj + 0x61);
 			if (handle != 0) {
 				d3_TransformPoint((char*) handle, (float*) (handle + 0x4c), pos);
-				d3sm_3D2SuperMap((float*) tex, pos, &bld_x, &bld_y, &height);
+				CITY_SAMPLE((float*) tex, pos, &bld_x, &bld_y, &height);
 				slot->x = bld_x;
 				slot->y = bld_y;
 				d2_ProjectMapCoordToScreen((char*) slot, base_x, base_y);
 			} else {
 				g_cur_dir = g_town_dir(town);
-				g_cur_building = (char*) &d2_Windows[g_cur_dir];
+				g_cur_building = CITY_WINDOW(g_cur_dir);
 				if (*obj == 'G') {
 					bld_x = ((float) *(int*) (tex + 0x20)
-					               * (float) offs[2 * (unsigned char) obj[0x34]] * g_6ab3e0 * 0.48f
-					               + (float) *(int*) (tex + 0x20) * g_6ab3e0 * 0.5f);
+					               * (float) offs[2 * (unsigned char) obj[0x34]] * CITY_SCALE * 0.48f
+					               + (float) *(int*) (tex + 0x20) * CITY_SCALE * 0.5f);
 					bld_y = ((float) *(int*) (tex + 0x20)
-					               * (float) offs[2 * (unsigned char) obj[0x34] + 1] * g_6ab3e0 * 0.48f
-					               + (float) *(int*) (tex + 0x20) * g_6ab3e0 * 0.5f);
+					               * (float) offs[2 * (unsigned char) obj[0x34] + 1] * CITY_SCALE * 0.48f
+					               + (float) *(int*) (tex + 0x20) * CITY_SCALE * 0.5f);
 				} else {
 					bld_x = ((float) *(int*) (tex + 0x20)
-					               * (float) offs[2 * (unsigned char) obj[0x34]] * g_6ab3e0 * 0.435f
-					               + (float) *(int*) (tex + 0x20) * g_6ab3e0 * 0.5f);
+					               * (float) offs[2 * (unsigned char) obj[0x34]] * CITY_SCALE * 0.435f
+					               + (float) *(int*) (tex + 0x20) * CITY_SCALE * 0.5f);
 					bld_y = ((float) *(int*) (tex + 0x20)
-					               * (float) offs[2 * (unsigned char) obj[0x34] + 1] * g_6ab3e0 * 0.435f
-					               + (float) *(int*) (tex + 0x20) * g_6ab3e0 * 0.5f);
+					               * (float) offs[2 * (unsigned char) obj[0x34] + 1] * CITY_SCALE * 0.435f
+					               + (float) *(int*) (tex + 0x20) * CITY_SCALE * 0.5f);
 				}
 				slot->handle = d2_AddElementToWindow(bld_x, bld_y, *obj + 0x47f, dir);
-				((D2_CONTROL_TL*) (d2_Controls))[slot->handle].value_05c = 1;
-				((D2_CONTROL_TL*) (d2_Controls))[slot->handle].flags_1d0 = 0x43;
-				((D2_CONTROL_TL*) (d2_Controls))[slot->handle].value_1cc = 0x56;
-				slot->x = bld_x - ((D2_CONTROL_TL*) (d2_Controls))[slot->handle].width / 2;
-				slot->y = bld_y - ((D2_CONTROL_TL*) (d2_Controls))[slot->handle].height / 2;
-				d2_PositionControl(*(int*) (g_cur_building + 4) + bld_x,
-				             *(int*) (g_cur_building + 8) + bld_y, slot->handle);
+				CITY_VISIBLE(slot->handle) = 1;
+				CITY_FLAGS(slot->handle) = 0x43;
+				CITY_MODE(slot->handle) = 0x56;
+				slot->x = bld_x - CITY_WIDTH(slot->handle) / 2;
+				slot->y = bld_y - CITY_HEIGHT(slot->handle) / 2;
+#if defined(REBREW_GOLD)
+				bld_x = slot->x;
+				bld_y = slot->y;
+#endif
+				CITY_POSITION(CITY_X + bld_x,
+				             CITY_Y + bld_y, slot->handle);
 				if (*obj == 'G') {
-					p = (*(int*) (obj + 0x65) * 0x2f4 + gm_TownTable);
-					next = (unsigned char*) ((char*) &((D2_CONTROL_TL*) (d2_Controls))[slot->handle] + 0xcc);
+					p = (*(int*) (obj + 0x65) * 0x2f4 + CITY_TOWNS);
+					next = (unsigned char*) CITY_TEXT(slot->handle);
 					do {
 						copied = *p++;
 						*next++ = copied;
 					} while (copied != 0);
 				} else {
-					d2_FormatPriceText((int) obj,
-					             (int) ((char*) &((D2_CONTROL_TL*) d2_Controls)[slot->handle] + 0xcc));
+					CITY_FORMAT((int) obj,
+					             (int) CITY_TEXT(slot->handle));
 				}
 				kind = *(unsigned short*) (obj + 0x27);
 				if (kind != 0xffff) {
-					kind_type = gm_SlotTableKindView[kind].kind;
+					kind_type = CITY_KIND(kind);
 					if (kind_type == 5 || kind_type == 6 || kind_type == 7) {
 						d2_AddElementToWindow(bld_x - 8, bld_y - 8,
-						             *(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[kind] + 0x54),
+						             *(int*) ((char*) CITY_ENTITY(kind) + 0x54),
 						             g_cur_dir);
 					}
 				}
@@ -207,7 +302,7 @@ void __cdecl d2_BuildCityScrollMap(char* town)
 
 	dir = g_town_dir(town);
 	g_cur_dir = dir;
-	g_cur_building = (char*) &d2_Windows[dir];
+	g_cur_building = CITY_WINDOW(dir);
 	for (i = 0; i < 0x10; i++) {
 		*(int*) (town + 0x26dc + i * 4) = -1;
 	}
@@ -221,30 +316,34 @@ void __cdecl d2_BuildCityScrollMap(char* town)
 				bld_y = slot->fy;
 				slot->handle = d2_AddElementToWindow(bld_x, bld_y,
 				                      (unsigned char) *slot->ent + 0x47f, g_cur_dir);
-				((D2_CONTROL_TL*) (d2_Controls))[slot->handle].value_05c = 1;
-				((D2_CONTROL_TL*) (d2_Controls))[slot->handle].value_1dc = -1;
-				((D2_CONTROL_TL*) (d2_Controls))[slot->handle].value_1e0 = -1;
-				((D2_CONTROL_TL*) (d2_Controls))[slot->handle].flags_1d0 = 0x43;
-				((D2_CONTROL_TL*) (d2_Controls))[slot->handle].value_1cc = 0x56;
+				CITY_VISIBLE(slot->handle) = 1;
+				CITY_FIRST(slot->handle) = -1;
+				CITY_SECOND(slot->handle) = -1;
+				CITY_FLAGS(slot->handle) = 0x43;
+				CITY_MODE(slot->handle) = 0x56;
 				if (*slot->ent == 'G') {
-					p = (*(int*) (slot->ent + 0x65) * 0x2f4 + gm_TownTable);
-					next = (unsigned char*) ((char*) &((D2_CONTROL_TL*) (d2_Controls))[slot->handle] + 0xcc);
+					p = (*(int*) (slot->ent + 0x65) * 0x2f4 + CITY_TOWNS);
+					next = (unsigned char*) CITY_TEXT(slot->handle);
 					do {
 						copied = *p++;
 						*next++ = copied;
 					} while (copied != 0);
 				} else {
-					d2_FormatPriceText((int) slot->ent,
-					             (int) ((char*) &((D2_CONTROL_TL*) d2_Controls)[slot->handle] + 0xcc));
+					CITY_FORMAT((int) slot->ent,
+					             (int) CITY_TEXT(slot->handle));
 				}
-				slot->x = bld_x - ((D2_CONTROL_TL*) (d2_Controls))[slot->handle].width / 2;
-				slot->y = bld_y - ((D2_CONTROL_TL*) (d2_Controls))[slot->handle].height / 2;
-				d2_PositionControl(*(int*) (g_cur_building + 4) + bld_x,
-				             *(int*) (g_cur_building + 8) + bld_y, slot->handle);
-				if (!gm_IsActionAllowedForEntity((unsigned short*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]),
+				slot->x = bld_x - CITY_WIDTH(slot->handle) / 2;
+				slot->y = bld_y - CITY_HEIGHT(slot->handle) / 2;
+#if defined(REBREW_GOLD)
+				bld_x = slot->x;
+				bld_y = slot->y;
+#endif
+				CITY_POSITION(CITY_X + bld_x,
+				             CITY_Y + bld_y, slot->handle);
+				if (!gm_IsActionAllowedForEntity((unsigned short*) ((char*) CITY_ENTITY(gm_LocalPlayerSlot)),
 				                  (int*) (town + 0xc), (unsigned char*) slot->ent)) {
-					((D2_CONTROL_TL*) (d2_Controls))[slot->handle].value_05c = 0;
-					((D2_CONTROL_TL*) (d2_Controls))[slot->handle].flags_1d0 = 0;
+					CITY_VISIBLE(slot->handle) = 0;
+					CITY_FLAGS(slot->handle) = 0;
 				}
 			}
 			i++;
@@ -259,10 +358,10 @@ void __cdecl d2_BuildCityScrollMap(char* town)
 			if (slot->handle != -1) {
 				kind = *(unsigned short*) (slot->ent + 0x27);
 				if (kind != 0xffff) {
-					kind_type = gm_SlotTableKindView[kind].kind;
+					kind_type = CITY_KIND(kind);
 					if (kind_type == 5 || kind_type == 6 || kind_type == 7) {
 						d2_AddElementToWindow(slot->x - 8, slot->y - 8,
-						             *(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[kind] + 0x54),
+						             *(int*) ((char*) CITY_ENTITY(kind) + 0x54),
 						             g_cur_dir);
 					}
 				}
@@ -273,26 +372,26 @@ void __cdecl d2_BuildCityScrollMap(char* town)
 	}
 
 	if (g_town_flags(town) & 4) {
-		mode = d3_CurrentContextIndex;
+		mode = CITY_CONTEXT;
 		d3_SelectSceneContext(0, 1);
 		g_cur_dir = g_town_dir(town);
-		g_cur_building = (char*) &d2_Windows[g_town_dir(town)];
-		p = g_AmbushLocationNames[0];
-		while (p < (char*) (g_AmbushLocationNames + 8)) {
-			obj = d3_FindSceneObject(0, 0x100, 0, p);
+		g_cur_building = CITY_WINDOW(g_town_dir(town));
+		p = CITY_AMBUSH;
+		while (p < CITY_AMBUSH_END) {
+			obj = CITY_FIND(0, 0x100, 0, p);
 			if (obj != 0) {
 				d3_TransformPoint(obj, (float*) (obj + 0x4c), pos);
-				d3sm_3D2SuperMap((float*) tex, pos, &bld_x, &bld_y, &height);
+				CITY_SAMPLE((float*) tex, pos, &bld_x, &bld_y, &height);
 				tmp.x = bld_x;
 				tmp.y = bld_y;
 				d2_ProjectMapCoordToScreen((char*) &tmp, base_x, base_y);
 				bld_x = tmp.fx;
 				bld_y = tmp.fy;
 				handle = d2_AddElementToWindow(bld_x, bld_y, 0x550, g_cur_dir);
-				((D2_CONTROL_TL*) (d2_Controls))[handle].value_05c = 1;
-				((D2_CONTROL_TL*) (d2_Controls))[handle].flags_1d0 = 0x43;
-				((D2_CONTROL_TL*) (d2_Controls))[handle].value_1cc = 0x56;
-				*(int*) (&((D2_CONTROL_TL*) (d2_Controls))[handle].associated_object) = (int) obj;
+				CITY_VISIBLE(handle) = 1;
+				CITY_FLAGS(handle) = 0x43;
+				CITY_MODE(handle) = 0x56;
+				CITY_OBJECT(handle) = (int) obj;
 				*tab = handle;
 				tab++;
 			}
@@ -304,61 +403,61 @@ void __cdecl d2_BuildCityScrollMap(char* town)
 	if (g_town_flags(town) & 8) {
 		g_cur_dir = g_town_dir(town);
 		tab = (int*) (town + 0x24dc);
-		list = (unsigned char*) g_774a68;
+		list = (unsigned char*) CITY_OBJECTS;
 		for (i = 0; i < 0x100; i++) {
 			obj = (char*) *(int*) (list + i * 4);
 			if (obj != 0) {
 				d3_TransformPoint(obj, (float*) (obj + 0x4c), pos);
-				d3sm_3D2SuperMap((float*) tex, pos, &bld_x, &bld_y, &height);
+				CITY_SAMPLE((float*) tex, pos, &bld_x, &bld_y, &height);
 				tmp.x = bld_x;
 				tmp.y = bld_y;
 				d2_ProjectMapCoordToScreen((char*) &tmp, base_x, base_y);
 				bld_x = tmp.fx;
 				bld_y = tmp.fy;
 				*tab = d2_AddElementToWindow(bld_x, bld_y, 0x54f, g_cur_dir);
-				((D2_CONTROL_TL*) (d2_Controls))[*tab].value_05c = 1;
-				((D2_CONTROL_TL*) (d2_Controls))[*tab].flags_1d0 = 0x43;
+				CITY_VISIBLE(*tab) = 1;
+				CITY_FLAGS(*tab) = 0x43;
 			}
 			tab++;
 		}
 	}
 
-	if ((int) d2_VisitedBuilding) {
-		handle = *(int*) ((int) d2_VisitedBuilding + 0x61);
-	} else if ((int) d2_InteriorBuilding) {
-		handle = *(int*) ((int) d2_InteriorBuilding + 0x61);
+	if ((int) CITY_VISITED) {
+		handle = *(int*) ((int) CITY_VISITED + 0x61);
+	} else if ((int) CITY_INTERIOR) {
+		handle = *(int*) ((int) CITY_INTERIOR + 0x61);
 	} else {
-		if ((int) d3_ActiveCamera == 0) {
+		if ((int) CITY_CAMERA == 0) {
 			return;
 		}
 		handle = 0;
 	}
 	if (handle == 0) {
-		handle = (int) d3_ActiveCamera;
+		handle = (int) CITY_CAMERA;
 	}
 
 	d3_TransformPoint((char*) handle, (float*) (handle + 0x4c), pos);
-	d3sm_3D2SuperMap((float*) tex, pos, &bld_x, &bld_y, &height);
+	CITY_SAMPLE((float*) tex, pos, &bld_x, &bld_y, &height);
 	tmp.x = bld_x;
 	tmp.y = bld_y;
 	d2_ProjectMapCoordToScreen((char*) &tmp, base_x, base_y);
 	g_cur_dir = g_town_dir(town);
-	g_cur_building = (char*) &d2_Windows[g_town_dir(town)];
-	bld_x = (int) tmp.fx - *(int*) (g_cur_building + 0xc) / 2;
-	bld_y = (int) tmp.fy - *(int*) (g_cur_building + 0x10) / 2;
+	g_cur_building = CITY_WINDOW(g_town_dir(town));
+	bld_x = (int) tmp.fx - CITY_WIN_WIDTH / 2;
+	bld_y = (int) tmp.fy - CITY_WIN_HEIGHT / 2;
 	if (bld_x < 0) {
 		bld_x = 0;
 	}
-	if (g_778d24 - 0x200 < bld_x) {
-		bld_x = g_778d24 - 0x200;
+	if (CITY_MAP_WIDTH - 0x200 < bld_x) {
+		bld_x = CITY_MAP_WIDTH - 0x200;
 	}
 	if (bld_y < 0) {
 		bld_y = 0;
 	}
-	if (g_778d20 - 0x168 < bld_y) {
-		bld_y = g_778d20 - 0x168;
+	if (CITY_MAP_HEIGHT - 0x168 < bld_y) {
+		bld_y = CITY_MAP_HEIGHT - 0x168;
 	}
-	*(int*) (g_cur_building + 0x268) = bld_x;
-	*(int*) (g_cur_building + 0x258) = bld_y;
+	CITY_SCROLL_X = bld_x;
+	CITY_SCROLL_Y = bld_y;
 	d2_UpdateWindowScroll(*(int*) g_cur_building);
 }

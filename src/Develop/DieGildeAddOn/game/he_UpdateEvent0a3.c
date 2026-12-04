@@ -4,7 +4,7 @@
 extern pos14_7f4c00 gm_GameTime;
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl gm_RandomMod(unsigned short n);
+unsigned short __cdecl gm_RandomMod(unsigned short n);
 void __cdecl gm_AddTime(void* clock, int arg2, int arg3, int arg4);
 void __cdecl gm_ModifyHealth(int a, int b);
 void __cdecl io_FormatTextBuffer(int a, int b, ...);
@@ -25,18 +25,16 @@ void __cdecl he_UpdateEvent0a3(char* a)
 		return;
 	}
 	*(int*) (a + 0x70) = *(int*) (a + 0x70) + 1;
-	gm_AddTime(a + 0x52, (gm_RandomMod(3) & 0xffff) + 3, 0, 0);
-	v = e->f_194.s32;
-	if (v < 1)
-		return;
-	if (((gm_RandomMod(2) & 0xffff) + 1) < v)
-		v = ((gm_RandomMod(2) & 0xffff) + 1);
-	gm_ModifyHealth(e->entity_id.s32, -v);
-	if (e->entity_state.c == 6 || e->entity_state.c == 7) {
-		io_FormatTextBuffer((int) buf, 0x1008, v);
-		he_PostEntityMessage(e->entity_id.s32, -1, buf, 0, 0x5fb, 0);
+	gm_AddTime(a + 0x52, gm_RandomMod(3) + 3, 0, 0);
+	if (e->f_194.s32 >= 1) {
+		v = ((gm_RandomMod(2) + 1) < e->f_194.s32) ? (gm_RandomMod(2) + 1) : e->f_194.s32;
+		gm_ModifyHealth(e->entity_id.s32, -v);
+		if (e->entity_state.c == 6 || e->entity_state.c == 7) {
+			io_FormatTextBuffer((int) buf, 0x1008, v);
+			he_PostEntityMessage(e->entity_id.s32, -1, buf, 0, 0x5fb, 0);
+		}
+		if (*(int*) (a + 0x70) > 3) {
+			*(pos14_7f4c00*) (a + 0x52) = gm_GameTime;
+		}
 	}
-	if (*(int*) (a + 0x70) <= 3)
-		return;
-	*(pos14_7f4c00*) (a + 0x52) = gm_GameTime;
 }

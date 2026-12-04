@@ -37,9 +37,11 @@ void __cdecl d2_CloseActionPopup(char* e);
 
 #ifdef REBREW_GOLD
 #define OFFER_TIME 0x770ae0
+#define OFFER_OWNER_BUILDING(i) (((ENTITY_SLOT*)0x770b80)[(i)].current_building.up)
 #define OFFER_ACCEPT_ACTION 0
 #else
 #define OFFER_TIME 0x7f4c00
+#define OFFER_OWNER_BUILDING(i) (*(unsigned char**)((i)*0x21c+0x7f4e10))
 #define OFFER_ACCEPT_ACTION 2
 #endif
 /* ADDRESS: GOLDTL 0x00564460 */
@@ -83,7 +85,7 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 		if ((((BUILDING_PROTOTYPE*)rec)->category) == 2) {
 			unsigned char* v4;
 
-			v4 = *(unsigned char**) (p->filter_25.u16 * 0x21c + 0x7f4e10);
+			v4 = OFFER_OWNER_BUILDING(p->filter_25.u16);
 			if (v4 != 0 && v4 == ((unsigned char *) p)) {
 				f = 5.0f;
 			} else if (v4 != 0 && *v4 < p->type.u8) {
