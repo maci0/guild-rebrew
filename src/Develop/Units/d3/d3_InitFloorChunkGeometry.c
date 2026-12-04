@@ -14,10 +14,10 @@ void __cdecl d3_InitFloorChunkGeometry(D3_FLOOR_CHUNK_GOLD* chunk, unsigned int 
     chunk->f_61 = 0;
     chunk->f_20 = 0;
     chunk->f_10 = 0;
-    if (chunk->f_18.vp == 0)
-        chunk->f_18.vp = m_alloc((side + 2)*(side + 2)*0x50, (char*)0x5fbae0);
-    if (chunk->f_28.vp == 0)
-        chunk->f_28.vp = m_alloc((side + 1)*(side + 1)*0x50, (char*)0x5fbad0);
+    if (chunk->f_18 == 0)
+        chunk->f_18 = m_alloc((side + 2)*(side + 2)*0x50, (char*)0x5fbae0);
+    if (chunk->f_28 == 0)
+        chunk->f_28 = m_alloc((side + 1)*(side + 1)*0x50, (char*)0x5fbad0);
     if (chunk->f_30 == 0)
         chunk->f_30 = m_alloc((side + 2)*0x30, (char*)0x5fbab8);
     if (chunk->f_3c == 0) {
@@ -34,7 +34,7 @@ void __cdecl d3_InitFloorChunkGeometry(D3_FLOOR_CHUNK_GOLD* chunk, unsigned int 
     }
     count = (side + 2)*(side + 2);
     for (i = 0; i < count; ++i) {
-        point = chunk->f_18.p + i*0x50;
+        point = chunk->f_18 + i*0x50;
         *(int*)(point + 0x48) = 0;
         point[0x4c] = 0;
         *(int*)(point + 0x44) = 0xffffff;
@@ -42,7 +42,7 @@ void __cdecl d3_InitFloorChunkGeometry(D3_FLOOR_CHUNK_GOLD* chunk, unsigned int 
     }
     count = 2*(side + 1)*(side + 1);
     for (i = 0; i < count; ++i) {
-        polygon = chunk->f_28.p + i*0x28;
+        polygon = chunk->f_28 + i*0x28;
         *(float*)(polygon + 0x18) = 16.0f;
         *(int*)(polygon + 0x20) = 0;
         *(int*)(polygon + 0x1c) = 0;

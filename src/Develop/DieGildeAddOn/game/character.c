@@ -176,8 +176,8 @@ char* __cdecl ch_InsertAction(char* object, char* position, int kind, ...)
     }
     previous = *(char**) (position + 0x24);
     *(char**) (position + 0x24) = (char *) action;
-    action->vorherige.p = previous;
-    action->naechste.p = position;
+    action->vorherige = previous;
+    action->naechste = position;
     if (previous != 0) {
         *(char**) (previous + 0x28) = (char *) action;
     } else {

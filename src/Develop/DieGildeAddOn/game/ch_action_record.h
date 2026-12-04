@@ -24,15 +24,8 @@ typedef struct CH_ACTION_RECORD {
     unsigned char pad_11[0x3]; /* +0x011 */
     char *besitzer; /* +0x014 */
     unsigned char pad_18[0xc]; /* +0x018 */
-    union { /* +0x024 */
-        char *p;
-        int s32;
-    } vorherige;
-    union { /* +0x028 */
-        char *p;
-        int s32;
-        void *vp;
-    } naechste;
+    char *vorherige; /* +0x024 */
+    char *naechste; /* +0x028 */
     unsigned char pad_2c[0x4]; /* +0x02c */
     int parameter; /* +0x030 */
     int unbekannt_034; /* +0x034 */

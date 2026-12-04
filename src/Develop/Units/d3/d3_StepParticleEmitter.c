@@ -49,14 +49,14 @@ unsigned char __cdecl d3_StepParticleEmitter(void* emitterArg, unsigned int tick
 	} else {
 		wanted = emitter->f_d8;
 	}
-	if (emitter->f_dc.s32 != 0 &&
-		*(unsigned char*) (emitter->f_dc.s32 + 0x5c) > 0) {
-		cnt = *(unsigned char*) (emitter->f_dc.s32 + 0x5c);
+	if (emitter->f_dc != 0 &&
+		*(unsigned char*) (emitter->f_dc + 0x5c) > 0) {
+		cnt = *(unsigned char*) (emitter->f_dc + 0x5c);
 	}
 	emitter->f_38 = 1.0f / (float) emitter->f_c4;
 	emitter->f_3c = 1.0f /
 		(float) (emitter->f_cc - emitter->f_c8);
-	particle = emitter->f_28.p;
+	particle = emitter->f_28;
 	n = 0;
 	i = 0;
 	while (i < emitter->f_d8) {

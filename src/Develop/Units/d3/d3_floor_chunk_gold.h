@@ -9,17 +9,11 @@ typedef struct D3_FLOOR_CHUNK_GOLD {
     unsigned char pad_0[0x10]; /* +0x000 */
     int f_10; /* +0x010 */
     int f_14; /* +0x014 */
-    union { /* +0x018 */
-        char *p;
-        void *vp;
-    } f_18;
+    char *f_18; /* +0x018 */
     int f_1c; /* +0x01c */
     int f_20; /* +0x020 */
     int f_24; /* +0x024 */
-    union { /* +0x028 */
-        char *p;
-        void *vp;
-    } f_28;
+    char *f_28; /* +0x028 */
     int f_2c; /* +0x02c */
     void *f_30; /* +0x030 */
     void *f_34; /* +0x034 */

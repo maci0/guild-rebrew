@@ -13,11 +13,7 @@ typedef struct D3_ANIM {
     int f_150; /* +0x150 */
     int f_154; /* +0x154 */
     int f_158; /* +0x158 */
-    union { /* +0x15c */
-        char *p;
-        int s32;
-        void *vp;
-    } f_15c;
+    char *f_15c; /* +0x15c */
     char *f_160; /* +0x160 */
     char *f_164; /* +0x164 */
     char f_168; /* +0x168 */

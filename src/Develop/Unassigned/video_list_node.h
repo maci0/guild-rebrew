@@ -9,10 +9,7 @@ typedef struct VIDEO_LIST_NODE {
     int f_8; /* +0x008 */
     int f_c; /* +0x00c */
     unsigned char pad_10[0x104]; /* +0x010 */
-    union { /* +0x114 */
-        int s32;
-        void *vp;
-    } f_114;
+    void *f_114; /* +0x114 */
     int f_118; /* +0x118 */
     unsigned char pad_11c[0x4]; /* +0x11c */
     void *f_120; /* +0x120 */

@@ -7,14 +7,8 @@
 /* SIZE 0x1f4 */
 typedef struct D3_FLOOR_CELL {
     unsigned char pad_0[0x1a0]; /* +0x000 */
-    union { /* +0x1a0 */
-        int s32;
-        void *vp;
-    } f_1a0;
-    union { /* +0x1a4 */
-        int s32;
-        void *vp;
-    } f_1a4;
+    void *f_1a0; /* +0x1a0 */
+    void *f_1a4; /* +0x1a4 */
     int f_1a8; /* +0x1a8 */
     int f_1ac; /* +0x1ac */
     int f_1b0; /* +0x1b0 */

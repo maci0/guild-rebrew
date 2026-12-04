@@ -48,14 +48,8 @@ typedef struct D2_CANNON_STATE {
     int f_88; /* +0x088 */
     int f_8c; /* +0x08c */
     unsigned char pad_90[0x8]; /* +0x090 */
-    union { /* +0x098 */
-        int s32;
-        void *vp;
-    } f_98;
-    union { /* +0x09c */
-        int s32;
-        void *vp;
-    } f_9c;
+    void *f_98; /* +0x098 */
+    void *f_9c; /* +0x09c */
     int f_a0; /* +0x0a0 */
     int f_a4; /* +0x0a4 */
     int f_a8; /* +0x0a8 */

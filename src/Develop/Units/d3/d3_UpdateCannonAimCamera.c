@@ -41,7 +41,7 @@ void __cdecl d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	a[1] = o->f_14.f32;
 	a[2] = 0.0f;
 	a[0] = 0.0f;
-	d3_SetObjectRotation(o->f_98.vp, a);
+	d3_SetObjectRotation(o->f_98, a);
 
 	v[4] = o->f_10.f32;
 	v[5] = 0.0f;
@@ -56,26 +56,26 @@ void __cdecl d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	v[7] = 0.0f;
 
 	c = d3_GetDefaultParticleColor();
-	D3DXMatrixTranspose(m, ((struct node98*) o->f_98.vp)->m);
+	D3DXMatrixTranspose(m, ((struct node98*) o->f_98)->m);
 	v[2] = 0.0f;
 	v[4] = 0.0f;
 	v[3] = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) c) - g_662b08 -
 	       o->f_14.f32;
-	d3_SetObjectRotation(o->f_9c.vp, v + 2);
+	d3_SetObjectRotation(o->f_9c, v + 2);
 
 	if (o->f_7c == 0) {
 		d3_UpdateCannonAimMatrices((char *) o);
 	}
 
-	v[0] = d3_UnitAxisVectors[0] * ((struct node98*) o->f_98.vp)->m[0] +
-	       (d3_UnitAxisVectors[1] * ((struct node98*) o->f_98.vp)->m[4] +
-	        d3_UnitAxisVectors[2] * ((struct node98*) o->f_98.vp)->m[8]);
-	v[1] = d3_UnitAxisVectors[0] * ((struct node98*) o->f_98.vp)->m[1] +
-	       (d3_UnitAxisVectors[1] * ((struct node98*) o->f_98.vp)->m[5] +
-	        d3_UnitAxisVectors[2] * ((struct node98*) o->f_98.vp)->m[9]);
-	v[2] = d3_UnitAxisVectors[0] * ((struct node98*) o->f_98.vp)->m[2] +
-	       (d3_UnitAxisVectors[1] * ((struct node98*) o->f_98.vp)->m[6] +
-	        d3_UnitAxisVectors[2] * ((struct node98*) o->f_98.vp)->m[10]);
+	v[0] = d3_UnitAxisVectors[0] * ((struct node98*) o->f_98)->m[0] +
+	       (d3_UnitAxisVectors[1] * ((struct node98*) o->f_98)->m[4] +
+	        d3_UnitAxisVectors[2] * ((struct node98*) o->f_98)->m[8]);
+	v[1] = d3_UnitAxisVectors[0] * ((struct node98*) o->f_98)->m[1] +
+	       (d3_UnitAxisVectors[1] * ((struct node98*) o->f_98)->m[5] +
+	        d3_UnitAxisVectors[2] * ((struct node98*) o->f_98)->m[9]);
+	v[2] = d3_UnitAxisVectors[0] * ((struct node98*) o->f_98)->m[2] +
+	       (d3_UnitAxisVectors[1] * ((struct node98*) o->f_98)->m[6] +
+	        d3_UnitAxisVectors[2] * ((struct node98*) o->f_98)->m[10]);
 	d3_NormalizeVector(v);
 
 	v[4] = o->f_0 - v[0] * 30.0f;
@@ -134,16 +134,16 @@ void __cdecl d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 		v[0] = o->f_0 - u * v[0];
 		v[1] = o->f_4 - u * v[1];
 		v[2] = o->f_8 - u * v[2];
-		d3_SetNodePosition(o->f_98.vp, v);
+		d3_SetNodePosition(o->f_98, v);
 		v[4] = -70.0f + u * d3_UnitAxisVectors[0];
 		v[5] = -50.0f + u * d3_UnitAxisVectors[1];
 		v[6] = 120.0f + u * d3_UnitAxisVectors[2];
-		d3_SetNodePosition(o->f_9c.vp, v + 4);
+		d3_SetNodePosition(o->f_9c, v + 4);
 		return;
 	}
 	o->f_7c = 0;
 	o->f_78.s32 = 0;
-	d3_SetNodePosition(o->f_9c.vp, (float*) 0x665f28);
+	d3_SetNodePosition(o->f_9c, (float*) 0x665f28);
 tail:
-	d3_SetNodePosition(o->f_98.vp, (float*) o);
+	d3_SetNodePosition(o->f_98, (float*) o);
 }

@@ -41,44 +41,44 @@ int __cdecl gm_AssignBuildingResidents(BUILDING_RECORD* building, int count)
 		if (hit == 0) {
 			return i;
 		}
-		*(int*) hit->f_10.p = gm_NextEntityId;
+		*(int*) hit->f_10 = gm_NextEntityId;
 		gm_NextEntityId = gm_NextEntityId + 1;
-		hit->f_4 = *(int*) hit->f_10.p;
+		hit->f_4 = *(int*) hit->f_10;
 		hit->f_8.u16 = 0x7fff;
 		hit->f_a.u16 = (gm_GameTime + 5);
 		hit->f_c = 0xff;
 		for (j = 0; j < 5; j++) {
-			*(hit->f_10.p + j + 0x24) =
+			*(hit->f_10 + j + 0x24) =
 			    ((float) (gm_RandomMod(8) & 0xffff) * 21.0f
 				+ 42.0f);
 		}
-		*(int*) (hit->f_10.p + 0x2c) = (gm_RandomMod(9) & 0xffff) + 1;
-		*(int*) (hit->f_10.p + 0x30) = (gm_RandomMod(2) & 0xffff) + 1;
-		*(int*) (hit->f_10.p + 0x34) = (gm_RandomMod(0x5e) & 0xffff) + 1;
-		*(int*) (hit->f_10.p + 0x40) =
+		*(int*) (hit->f_10 + 0x2c) = (gm_RandomMod(9) & 0xffff) + 1;
+		*(int*) (hit->f_10 + 0x30) = (gm_RandomMod(2) & 0xffff) + 1;
+		*(int*) (hit->f_10 + 0x34) = (gm_RandomMod(0x5e) & 0xffff) + 1;
+		*(int*) (hit->f_10 + 0x40) =
 		    gm_GameTime - (gm_RandomMod(4) & 0xffff) - 1;
-		*(int*) (hit->f_10.p + 0x38) = gm_RandomMod(2) & 0xffff;
-		strncpy(hit->f_10.p + 0x14,
+		*(int*) (hit->f_10 + 0x38) = gm_RandomMod(2) & 0xffff;
+		strncpy(hit->f_10 + 0x14,
 		    g_14a62d8[gm_RandomMod(0x95) & 0xffff], 0xf);
-		tbl = gm_FindOrAllocHeadSet(*(int*) (hit->f_10.p + 0x38),
-		    *(int*) (hit->f_10.p + 0x34));
-		*(int*) (hit->f_10.p + 0x3c) = 0xff;
+		tbl = gm_FindOrAllocHeadSet(*(int*) (hit->f_10 + 0x38),
+		    *(int*) (hit->f_10 + 0x34));
+		*(int*) (hit->f_10 + 0x3c) = 0xff;
 		idx = gm_RandomMod(4) & 0xffff;
 		j = 4;
 		while (j != 0) {
 			if (*(int*) (tbl + idx * 4 + 0x34) != 0xff) {
-				*(int*) (hit->f_10.p + 0x3c) =
+				*(int*) (hit->f_10 + 0x3c) =
 				    *(int*) (tbl + idx * 4 + 0x34) + 0x639;
 				break;
 			}
 			j--;
 			idx = (idx + 1) % 4;
 		}
-		if (*(int*) (hit->f_10.p + 0x38) == 0) {
-			strncpy(hit->f_10.p + 4,
+		if (*(int*) (hit->f_10 + 0x38) == 0) {
+			strncpy(hit->f_10 + 4,
 			    g_14a5dbc[gm_RandomMod(0xbf) & 0xffff], 0xf);
 		} else {
-			strncpy(hit->f_10.p + 4,
+			strncpy(hit->f_10 + 4,
 			    gm_FemaleNames[gm_RandomMod(0x70) & 0xffff], 0xf);
 		}
 	}

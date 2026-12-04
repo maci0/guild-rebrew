@@ -38,19 +38,19 @@ int __cdecl d3_BuildStockObjectMesh(D3_MESH* o)
     if (D3DXCreateMeshFVF(o->f_4c, o->f_4c * 3, 0x110, 0x112,
                      d3_Direct3DDevice8, (int*) &mesh) < 0)
         return r;
-    o->f_27c.s32 = (int) m_alloc(o->f_44 * 0xc,
+    o->f_27c = m_alloc(o->f_44 * 0xc,
                                              "d3io:StockObjectVertices");
     for (i = 0; i < o->f_44; i++) {
-        ((int*) o->f_27c.s32)[i * 3 + 0] = ((int*) (o->f_40 + i * 0x18))[0];
-        ((int*) o->f_27c.s32)[i * 3 + 1] = ((int*) (o->f_40 + i * 0x18))[1];
-        ((int*) o->f_27c.s32)[i * 3 + 2] = ((int*) (o->f_40 + i * 0x18))[2];
+        ((int*) o->f_27c)[i * 3 + 0] = ((int*) (o->f_40 + i * 0x18))[0];
+        ((int*) o->f_27c)[i * 3 + 1] = ((int*) (o->f_40 + i * 0x18))[1];
+        ((int*) o->f_27c)[i * 3 + 2] = ((int*) (o->f_40 + i * 0x18))[2];
     }
-    o->f_280.s32 = (int) m_alloc(o->f_4c * 6, "d3io:Indices");
+    o->f_280 = m_alloc(o->f_4c * 6, "d3io:Indices");
     if (((LockFn) (*mesh)[0x58 / 4])(mesh, 0, &buf) >= 0) {
         for (i = 0; i < o->f_4c; i++) {
             buf[i] = *(int*) (o->f_48 + i * 0x38 + 0x28);
             for (j = 0; j < 3; j++)
-                ((u16*) o->f_280.s32)[i * 3 + j] =
+                ((u16*) o->f_280)[i * 3 + j] =
                     *(u16*) (o->f_48 + i * 0x38 + 0x18 + j * 4);
         }
         ((UnlockFn) (*mesh)[0x5c / 4])(mesh);

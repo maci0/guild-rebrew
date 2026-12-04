@@ -83,7 +83,7 @@ char* __cdecl d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATIO
 					}
 					if (*(unsigned char*) (entry + 0x6d) & 2) {
 						*(int*) entry = object->f_148 - 1;
-						*(int*) (entry + 8) = *(int*) (object->f_15c.s32 + *(int*) entry * 0xc0 + 4) - 1;
+						*(int*) (entry + 8) = *(int*) (object->f_15c + *(int*) entry * 0xc0 + 4) - 1;
 						*(int*) (entry + 4) = d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (entry + 0x6c), *(int*) entry,
 							object->f_150, object->f_154, object->f_148);
 					} else {
