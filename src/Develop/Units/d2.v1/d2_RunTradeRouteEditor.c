@@ -1,5 +1,4 @@
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
-extern D2_RADIO_SLOT d2_RadioSlots[8];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"

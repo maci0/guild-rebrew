@@ -4,7 +4,6 @@ extern char g_86834c[];
 extern char* tp_ch_PathGrid;
 extern int d2_RouteRadioSlotCount;
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern D2_RADIO_SLOT d2_RadioSlots[8];
 
 typedef struct MapPos {
 	int f0;

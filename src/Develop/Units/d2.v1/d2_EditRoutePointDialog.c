@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_radio_slot.h"
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
@@ -17,7 +18,6 @@ extern char* g_14b5e88;
 extern char* g_14b5e8c;
 extern char s_68170c[];
 extern char s_681718[];
-extern int d2_RadioSlots[];
 
 void* gm_SearchTable67(int);
 char* gm_FindRecordById(int);
@@ -256,7 +256,7 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 				}
 				m_UnlinkAndFreeNode((char*) route_point);
 				for (i = 0; i < 8; i++) {
-					if (d2_RadioSlots[i * 2] != -1) {
+					if (d2_RadioSlots[i].id != -1) {
 						POINT_CLEAR_SLOT(i);
 					}
 				}

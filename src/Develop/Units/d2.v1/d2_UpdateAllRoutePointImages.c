@@ -1,16 +1,16 @@
+#include "Develop/Units/d2.v1/d2_radio_slot.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
-extern char d2_RadioSlots[];
 
 
 
 /* ADDRESS: GOLDDE 0x004ad790 */
 void d2_UpdateAllRoutePointImages(void)
 {
-	int a;
+	D2_RADIO_SLOT* slot;
 
-	for (a = (int) &d2_RadioSlots; a < ((int) &d2_RadioSlots + 0x40); a += 8) {
-		if (*(int*) a != -1) {
-			d2_UpdateRoutePointImage((void*) a);
+	for (slot = d2_RadioSlots; (int)slot < (int)(d2_RadioSlots + 8); slot++) {
+		if (slot->id != -1) {
+			d2_UpdateRoutePointImage(slot);
 		}
 	}
 }
