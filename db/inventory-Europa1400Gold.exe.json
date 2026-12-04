@@ -26291,8 +26291,31 @@
   },
   {
     "va": 5587168,
-    "size": 2448,
-    "name": "fcn.005540e0"
+    "size": 1168,
+    "name": "fcn.005540e0",
+    "extent_history": [
+      {
+        "old_size": 2448,
+        "new_size": 1168,
+        "reason": "split merged 0x5540e0 (2448B) at 0x554570: he_RunUpgradeDummy (1168B, ret at 0x55456f) and he_RunHireWorkerJob twin (1272B body + 8 NOP padding = 1280B to 0x554a70)",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-04T08:53:51.506383+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5588336,
+    "size": 1280,
+    "name": "fcn.00554570",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1280,
+        "reason": "split merged 0x5540e0 (2448B) at 0x554570: he_RunUpgradeDummy (1168B, ret at 0x55456f) and he_RunHireWorkerJob twin (1272B body + 8 NOP padding = 1280B to 0x554a70)",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-04T08:53:51.506383+00:00"
+      }
+    ]
   },
   {
     "va": 5589616,

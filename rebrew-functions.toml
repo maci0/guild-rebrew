@@ -844988,38 +844988,38 @@ name = "d2_RunAblassDialog"
 symbol = "_d2_RunAblassDialog"
 kind = "FUNCTION"
 ["GOLD.0x005540e0"]
-size = 2448
+size = 1168
 updated_by = "blocker"
-updated_at = "2026-12-03T04:47:15+00:00"
+updated_at = "2026-12-04T08:58:05+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_RunUpgradeDummy.c"
 name = "he_RunUpgradeDummy"
 symbol = "_he_RunUpgradeDummy"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
-similarity = 61.298701298701296
-blocker = "Application code — pending per-function decompilation (inline __asm twin of GOLDTL 0x0055c270; GOLD 2448B merged extent matches 1168/1168 at entry)"
+status = "RELOC"
+similarity = 96.72131147540983
+blocker = "Application code — pending per-function decompilation"
 
 ["GOLD.0x005540e0".verification]
-source_hash = "8f84444801e5935ba172521290e5b00bde4e2113c9134d7dc119b24939218539"
-reference_hash = "f1679aac6d3ee066b8336b96610109aa777bca780aa911c0639729122a0e58f5"
-reference_size = "2448"
-headers_hash = "2e2bf77c1697c52de037a5eaeae90e2d5c1ca9f8284b4bfe3d1030975e77ba30"
-compiler_hash = "2007364c4102af72ad5c122cc437b0af08ce6759a9bd0a7220853c5c55607f3a"
+source_hash = "a19277ae0b3e7c929473c11cdf2e97339781eb3bbe8a2ee82082d30527bc886a"
+reference_hash = "db106db528c1767e85d65d1f9eb68e256919f61a94e40ec9367a73c72b3ae389"
+reference_size = "1168"
+headers_hash = "9353219ba62ff81e3a9d412314341ced03aac7b3475647dda90a71df8af607fa"
+compiler_hash = "b8b80cae878ddd7003c470d5f91a1a92c754a11253dfeb2df15ca0b9b55957da"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5540e0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "84d313f970123febf6ca044aa4481519129b2f9d2505b7187de0aeccea7ad725"
+input_hash = "0440a1521655fbcc7192842d14580b5065582fabbeeaa0236f3b11b733380572"
 aligned_pairs = 354
-target_instructions = 789
+target_instructions = 366
 candidate_instructions = 366
-hunks = 14
-similarity = 61.298701298701296
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-03T04:45:24+00:00"
+hunks = 13
+similarity = 96.72131147540983
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-04T08:54:07+00:00"
 
 [["GOLD.0x005540e0".binding_history]]
 action = "retire"
@@ -845086,6 +845086,12 @@ file = "src/Develop/DieGildeAddOn/game/he_RunUpgradeDummy.c"
 name = "he_RunUpgradeDummy"
 symbol = "_he_RunUpgradeDummy"
 kind = "FUNCTION"
+
+[["GOLD.0x005540e0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-04T08:54:07.660668+00:00"
+updated_by = "test"
 ["GOLD.0x0054aa00"]
 size = 2496
 updated_by = "rehome"
@@ -1083545,3 +1083551,8 @@ updated_at = "2026-12-03T02:56:04+00:00"
 size = 418
 updated_by = "fix-sizes"
 updated_at = "2026-12-03T02:56:04+00:00"
+
+["GOLD.0x00554570"]
+size = 1280
+updated_by = "fix-sizes"
+updated_at = "2026-12-04T08:53:52+00:00"
