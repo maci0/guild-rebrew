@@ -245154,7 +245154,7 @@ name = "gm_EntityKindMatchesAny"
 similarity = 97.77777777777777
 
 ["GOLDTL.0x00506ee0".verification]
-source_hash = "e194002e8e91ef315e96adca39e002b713a843a6c1414cb3abdf0fa0f8986ae7"
+source_hash = "c47dcb309f0950c061da469989ed7c5b6f99ff1bbf98dec1454e4f43c91b5474"
 reference_hash = "7b5e2332133318e5a0a8bee41c6880e05fb7a3094191beacd525cb7c18c7cb3f"
 reference_size = "132"
 headers_hash = "5db95268d3783a03f1cfd73fc3ea0c68ac9fbd2d9c818b3073f4eddc1f8c2f47"
@@ -245165,7 +245165,7 @@ module = "GOLDTL"
 va = "0x506ee0"
 context_hash = ""
 defines = "(none)"
-input_hash = "7544496850ddefb0d49c9c34e138bf4ece0cd52b297657efd9f597ca7dfa9393"
+input_hash = "ebee6693ad735759c281ab9965879cab1cef1b0b134fd5938287c15253f7f767"
 aligned_pairs = 44
 target_instructions = 45
 candidate_instructions = 45
@@ -245173,7 +245173,7 @@ hunks = 1
 similarity = 97.77777777777777
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-04T16:49:50+00:00"
+measured_at = "2026-12-04T16:59:55+00:00"
 
 ["GOLDTL.0x00506f70"]
 size = 92
@@ -625002,26 +625002,26 @@ status = "RELOC"
 similarity = 97.61904761904762
 
 ["GOLDTL.0x00506e70".verification]
-source_hash = "9c71d00174e6c195a3f3719b35e4acd3363ca6176762109f4ced2cfe261eace3"
+source_hash = "e769f758a8748beff1c06d67e32a1d528569766727c936aaa702f39d7be18ad5"
 reference_hash = "6c5d3868dee01cbf3a371db56bc732bd22506b080d7c8d2d80cd29b9a9ebd17e"
 reference_size = "103"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+compiler_hash = "14421ca417ffb50386d5b9e43e48f91ec3cdc6fe69cb916bdee0669b86c82c03"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x506e70"
 context_hash = ""
 defines = "(none)"
-input_hash = "c8df6c640c2aa6121f88f00dda5c13e75ba606389ff9411ceb52668de4cce796"
+input_hash = "e79dac3394c2c44c30f83a7bc273ffdc7455457e81bd4246c97b291d86eed1ea"
 aligned_pairs = 41
 target_instructions = 42
 candidate_instructions = 42
 hunks = 1
 similarity = 97.61904761904762
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T11:56:28+00:00"
+writer = "test"
+measured_at = "2026-12-04T16:59:53+00:00"
 
 [["GOLDTL.0x00506e70".status_history]]
 old_status = "STUB"

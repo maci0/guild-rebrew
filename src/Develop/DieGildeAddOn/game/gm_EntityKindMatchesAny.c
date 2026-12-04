@@ -6,29 +6,28 @@ typedef struct {
 	unsigned char b164;
 	char pad165[0x21c - 0x165];
 } ENTITY_KIND_SLOT_VIEW;
-// SIZE 0x21c
-
+/* SIZE 0x21c */
 
 /* ADDRESS: GOLDTL 0x00506ee0 */
-int gm_EntityKindMatchesAny(unsigned short id, int n, ...)
+int gm_EntityKindMatchesAny(unsigned short entity_id, int kind_count, ...)
 {
-	ENTITY_KIND_SLOT_VIEW rec;
-	va_list ap;
-	int r;
-	int i;
+	ENTITY_KIND_SLOT_VIEW record;
+	va_list kinds;
+	int matches;
+	int kind_index;
 
-	r = 0;
-	rec = ((ENTITY_KIND_SLOT_VIEW*)gm_EntitySlotTable)[id];
-	if (n <= -1) {
-		return r;
+	matches = 0;
+	record = ((ENTITY_KIND_SLOT_VIEW*)gm_EntitySlotTable)[entity_id];
+	if (kind_count <= -1) {
+		return matches;
 	}
-	va_start(ap, n);
-	for (i = 0; i < n; i++) {
-		if (rec.b164 == va_arg(ap, int)) {
-			r = 1;
+	va_start(kinds, kind_count);
+	for (kind_index = 0; kind_index < kind_count; kind_index++) {
+		if (record.b164 == va_arg(kinds, int)) {
+			matches = 1;
 			break;
 		}
 	}
-	va_end(ap);
-	return r;
+	va_end(kinds);
+	return matches;
 }
