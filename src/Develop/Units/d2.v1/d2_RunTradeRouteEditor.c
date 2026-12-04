@@ -1,8 +1,8 @@
+#include "Develop/Units/d2.v1/d2_route_state.h"
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-extern int d2_ActiveRouteListHead;
 extern int d2_RouteRadioSlotCount;
 extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -54,7 +54,7 @@ int d2_RunTradeRouteEditor(char *obj)
 	if (obj == 0) {
 		return 0;
 	}
-	d2_ActiveRouteListHead = (int) rt_CloneRoutePoints(*(void **) (obj + 0x29));
+	d2_ActiveRouteListHead = rt_CloneRoutePoints(*(void **) (obj + 0x29));
 	memset(town + 0xc, 0, 0x50);
 	*(int *) (town + 0x10) = 0x400;
 	*(int *) (town + 0x1c) = 0;
@@ -70,13 +70,13 @@ int d2_RunTradeRouteEditor(char *obj)
 		d2_RadioSlots[i].id = -1;
 		d2_RadioSlots[i].b = 0;
 	}
-	head = d2_ActiveRouteListHead;
+	head = (int)d2_ActiveRouteListHead;
 	if (head == 0) {
 		changed = 1; cm_BeginPacketFieldDelta(obj, *(int *) (obj + 2));
 		cm_AppendCommandSyncField(1, 1, (obj - cm_PacketDeltaBase) + 0x33, &changed);
 		cm_SendSetAttribute();
 		head = (int) rt_AllocRoutePoint(0);
-		d2_ActiveRouteListHead = head;
+		d2_ActiveRouteListHead = (ROUTING_NODE*)head;
 		*(int *) (head + 4) = *(int *) (obj + 0x1c);
 		*(int *) head = *(int *) (obj + 2);
 		d2_AddRoutePointMarker(town, obj, (void *) head, (void *) head);

@@ -34,7 +34,6 @@ int cut_PlayDeathCutscene = 0;
 int cut_RunPleiteCutscene = 0;
 int cut_RunTobyCutscene = 0;
 int cut_SkipCombatCutscene = 0;
-int d2_ActiveRouteListHead = 0;
 int d2_CombatUnitCards[6] = {0};
 int d2_CurrentValueBar = 0;
 int d2_RunSpionageDialog = 0;

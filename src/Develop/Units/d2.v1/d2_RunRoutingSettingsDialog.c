@@ -1,12 +1,13 @@
+#include "Develop/Units/d2.v1/d2_route_state.h"
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
-// SIZE 0x40
-typedef struct ROUTING_NODE {
+/* Native route-point allocation: 0x40 bytes. */
+struct ROUTING_NODE {
 	int f0;
 	int f4;
 	char pad8[0x38];
-} ROUTING_NODE;
+};
 
 extern char s_681730[];
 extern int d2_CurrentWindowId;
@@ -20,7 +21,6 @@ extern int g_14b5ec0;
 extern int g_14b5ec4;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern ROUTING_NODE* d2_ActiveRouteListHead;
 extern int d2_RouteRadioSlotCount;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 

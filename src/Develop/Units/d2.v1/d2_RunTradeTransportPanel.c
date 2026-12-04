@@ -51,7 +51,6 @@ int d2_SetElementFont(int, int);
 int he_fn_Handlung(void);
 int gm_NextEntityQueryMatch(void);
 int d2_CreateGuiWindow(int, ...);
-int fcn_00466330(int, int);
 void io_FormatTextBuffer(int, int, ...);
 int cm_BeginPacketFieldDelta(char*, int);
 int cm_AppendCommandSyncField(int, int, int, void*);
@@ -739,7 +738,7 @@ l_slot:
 	}
 	i = (int) (*(signed char*) (idx + 0x28)) + 0x5e8;
 	if (d2_Controls[e->f18].f08 != i) {
-		fcn_00466330(e->f18, i);
+		d2_SetElementImage(e->f18, i);
 	}
 	j = gm_CalcEscortCost(*(int*) (f.v15C + 0xac),
 	                 (*(signed char*) (idx + 0x28)));

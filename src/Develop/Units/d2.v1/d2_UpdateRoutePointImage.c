@@ -1,33 +1,30 @@
-extern char d2_ActiveRouteListHead[];
-extern char d2_Controls[];
-typedef struct
-{
-	int f0;
-	int f4;
-} F4bRec;
+#include "Develop/Units/d2.v1/d2_route_state.h"
+#include <stddef.h>
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
-int d2_FindLinkedRecordIndex(void* a, int b);
-void fcn_00466330(int idx, int v);
 
-#if defined(REBREW_GOLD)
-#define D2_CTRL_STRIDE 187
-#else
-#define D2_CTRL_STRIDE 189
-#endif
+enum {
+    d2_CONTROL_WORD_STRIDE = sizeof(D2_GUI_ITEM) / sizeof(int),
+    d2_CONTROL_IMAGE_WORD = offsetof(D2_GUI_ITEM, f08) / sizeof(int),
+    d2_ROUTE_POINT_IMAGE_BASE = 0x7bb
+};
 
 /* ADDRESS: GOLDTL 0x004bfbc0 */
 /* ADDRESS: GOLDDE 0x004ad740 */
-void d2_UpdateRoutePointImage(F4bRec* r)
+void d2_UpdateRoutePointImage(D2_RADIO_SLOT* slot)
 {
-	int* tbl;
-	int v;
-	int v0;
-	int idx;
+    int* control_words;
+    int image;
+    int point_index;
+    int element;
 
-	v0 = d2_FindLinkedRecordIndex((void*) *(int*) &d2_ActiveRouteListHead, r->f4);
-	idx = r->f0;
-	v = v0 + 0x7bb;
-	tbl = (int*) *(int*) &d2_Controls;
-	if (tbl[idx * D2_CTRL_STRIDE + 2] != v)
-		fcn_00466330(idx, v);
+    point_index = d2_FindLinkedRecordIndex((char*)d2_ActiveRouteListHead, (char*)slot->b);
+    element = slot->id;
+    image = point_index + d2_ROUTE_POINT_IMAGE_BASE;
+
+    /* Preserve the native word-scaled control-table access. */
+    control_words = (int*)d2_Controls;
+    if (control_words[element * d2_CONTROL_WORD_STRIDE + d2_CONTROL_IMAGE_WORD] != image)
+        d2_SetElementImage(element, image);
 }

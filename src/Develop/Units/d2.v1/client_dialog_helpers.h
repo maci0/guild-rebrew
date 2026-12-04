@@ -42,6 +42,8 @@
 #ifndef CLIENT_DIALOG_HELPERS_H
 #define CLIENT_DIALOG_HELPERS_H
 
+#include "Develop/Units/d2.v1/d2_radio_slot.h"
+
 /* Graph value passed by value to the graph drawers, SIZE 0x28.
  * Matched siblings 0x005d3980, 0x005d3ad0 and 0x005d3c20. */
 typedef struct {
@@ -237,7 +239,7 @@ void d2_HandleTalentLevelDialog(void* p);
 #endif
 
 #ifndef REBREW_SERVER
-void d2_UpdateRoutePointImage(void* r);
+void d2_UpdateRoutePointImage(D2_RADIO_SLOT* slot);
 #endif
 
 void d2_InitTutCh2RathausStep(void* mode);

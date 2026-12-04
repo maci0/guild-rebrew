@@ -55,7 +55,6 @@ int cut_PlunderedAmount = 0;
 int cut_SkipMode = 0;
 int cut_StartTick = 0;
 char cut_TrialVerdicts[1] = {0};
-int d2_ActiveRouteListHead = 0;
 int d2_AlternLassenTitleTextId = 0;
 char * d2_BlackTexture = 0;
 int d2_CombatUnitCards[6] = {0};

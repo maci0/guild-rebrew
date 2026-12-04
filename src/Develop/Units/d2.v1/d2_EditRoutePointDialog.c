@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_route_state.h"
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
@@ -7,7 +8,6 @@ typedef struct TradeProto { unsigned char kind; unsigned char rest[0x24c]; } Tra
 extern int d2_CurrentWindowId;
 extern int d2_DialogButtonAction;
 extern int d2_CurrentElementId;
-extern int d2_ActiveRouteListHead;
 extern int d2_RouteRadioSlotCount;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int d2_RouteRadioGroupId;
@@ -67,7 +67,6 @@ void d2_ClearRouteMarkerGroup(void);
 #define g_14b5ea4 (*(int*)0x144ad44)
 #define g_14b5e88 (*(char**)0x144ad28)
 #define g_14b5e8c (*(char**)0x144ad2c)
-#define d2_ActiveRouteListHead (*(int*)0x6f0758)
 #define d2_RouteRadioSlotCount (*(int*)0x6f0750)
 #define d2_RouteRadioGroupId (*(int*)0x602a70)
 #define POINT_FIELD(index, field, offset) (*(int*)(*(char**)0xf8f080 + (index)*0x2ec + (offset)))
@@ -252,7 +251,7 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 				POINT_CLEAR_GROUP();
 				d2_BuildRadioGroupFromSlots();
 				if (route_point == (int*) d2_ActiveRouteListHead) {
-					d2_ActiveRouteListHead = route_point[0xf];
+					d2_ActiveRouteListHead = (ROUTING_NODE*)route_point[0xf];
 				}
 				m_UnlinkAndFreeNode((char*) route_point);
 				for (i = 0; i < 8; i++) {
@@ -264,7 +263,7 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 				POINT_CLEAR_GROUP();
 				route_point = (int*) d2_ActiveRouteListHead;
 				while (route_point != 0) {
-					d2_AddRoutePointMarker(uiContext, rec, d2_ActiveRouteListHead, (int) route_point);
+					d2_AddRoutePointMarker(uiContext, rec, (int)d2_ActiveRouteListHead, (int) route_point);
 					route_point = (int*) route_point[0xf];
 				}
 				d2_SelectRadioGroup(d2_RouteRadioGroupId, 0);

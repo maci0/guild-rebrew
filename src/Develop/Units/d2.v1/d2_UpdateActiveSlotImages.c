@@ -7,6 +7,6 @@ void d2_UpdateActiveSlotImages(void)
 	D2_RADIO_SLOT* slot;
 	for (slot = d2_RadioSlots; (int)slot < (int)(d2_RadioSlots + 8); slot++) {
 		if (slot->id != -1)
-			d2_UpdateRoutePointImage(&slot->id);
+			d2_UpdateRoutePointImage(slot);
 	}
 }
