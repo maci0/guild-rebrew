@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_anim_frame.h"
 #if defined(REBREW_GOLD)
 #include <string.h>
 
@@ -42,7 +43,7 @@ char* __cdecl d3_FindAnimByName(const char* name)
 
 /* Inferred name; C-only recovery of the native morph transition builder. */
 /* ADDRESS: GOLD 0x00433f80 */
-char* __cdecl d3_CreateMorphTransition(char* a0, char* a1, char* a2, char* a3, char* a4, char* a5, char* name, int a7)
+char* __cdecl d3_CreateMorphTransition(char* a0, char* a1, D3_ANIM_FRAME* a2, char* a3, char* a4, char* a5, char* name, int a7)
 {
 	char* p;
 	char* r;
@@ -87,38 +88,38 @@ char* __cdecl d3_CreateMorphTransition(char* a0, char* a1, char* a2, char* a3, c
 	*(char**) (p + 0x15c) = m_alloc(*(int*) (p + 0x148) * 0xc0, (char*) 0x5f9358);
 	**(int**) (p + 0x15c) = 0;
 	*(int*) (*(int*) (p + 0x15c) + 4) = a7 * 3;
-	*(int*) (*(int*) (p + 0x15c) + 0x20) = *(int*) (a2 + 0x20);
-	*(int*) (*(int*) (p + 0x15c) + 0x24) = *(int*) (a2 + 0x24);
-	*(int*) (*(int*) (p + 0x15c) + 0x28) = *(int*) (a2 + 0x28);
-	*(int*) (*(int*) (p + 0x15c) + 0x2c) = *(int*) (a2 + 0x2c);
-	*(int*) (*(int*) (p + 0x15c) + 0x30) = *(int*) (a2 + 0x30);
-	*(int*) (*(int*) (p + 0x15c) + 0x34) = *(int*) (a2 + 0x34);
-	if (*(int*) (a2 + 0xbc) != 0) {
+	*(int*) (*(int*) (p + 0x15c) + 0x20) = a2->f_20;
+	*(int*) (*(int*) (p + 0x15c) + 0x24) = a2->f_24;
+	*(int*) (*(int*) (p + 0x15c) + 0x28) = a2->f_28;
+	*(int*) (*(int*) (p + 0x15c) + 0x2c) = a2->f_2c;
+	*(int*) (*(int*) (p + 0x15c) + 0x30) = a2->f_30;
+	*(int*) (*(int*) (p + 0x15c) + 0x34) = a2->f_34;
+	if (a2->f_bc.s32 != 0) {
 		int copy_len;
 		char* copy_src;
 		char* copy_dst;
 		*(char**) (*(int*) (p + 0x15c) + 0xbc) =
 		    m_alloc(*(int*) (p + 0x140) * 0xc, (char*) 0x5f9338);
 		copy_len = *(int*) (p + 0x140) * 0xc;
-		copy_src = *(char**) (a2 + 0xbc);
+		copy_src = a2->f_bc.p;
 		copy_dst = *(char**) (*(int*) (p + 0x15c) + 0xbc);
 		memcpy(copy_dst, copy_src, copy_len);
 		*(char**) (*(int*) (p + 0x15c) + 0x17c) =
 		    m_alloc(*(int*) (p + 0x140) * 0xc, (char*) 0x5f9318);
 	}
-	if (*(int*) (a2 + 0xb4) != 0) {
+	if (a2->f_b4.s32 != 0) {
 		*(char**) (*(int*) (p + 0x15c) + 0xb4) =
 		    m_alloc(*(int*) (p + 0x140) * 3, (char*) 0x5f92f8);
 		copy_len = *(int*) (p + 0x140) * 3;
-		copy_src = *(char**) (a2 + 0xb4);
+		copy_src = a2->f_b4.p;
 		copy_dst = *(char**) (*(int*) (p + 0x15c) + 0xb4);
 		memcpy(copy_dst, copy_src, copy_len);
-		*(int*) (*(int*) (p + 0x15c) + 8) = *(int*) (a2 + 8);
-		*(int*) (*(int*) (p + 0x15c) + 0xc) = *(int*) (a2 + 0xc);
-		*(int*) (*(int*) (p + 0x15c) + 0x10) = *(int*) (a2 + 0x10);
-		*(int*) (*(int*) (p + 0x15c) + 0x14) = *(int*) (a2 + 0x14);
-		*(int*) (*(int*) (p + 0x15c) + 0x18) = *(int*) (a2 + 0x18);
-		*(int*) (*(int*) (p + 0x15c) + 0x1c) = *(int*) (a2 + 0x1c);
+		*(int*) (*(int*) (p + 0x15c) + 8) = a2->f_8;
+		*(int*) (*(int*) (p + 0x15c) + 0xc) = a2->f_c;
+		*(int*) (*(int*) (p + 0x15c) + 0x10) = a2->f_10;
+		*(int*) (*(int*) (p + 0x15c) + 0x14) = a2->f_14;
+		*(int*) (*(int*) (p + 0x15c) + 0x18) = a2->f_18;
+		*(int*) (*(int*) (p + 0x15c) + 0x1c) = a2->f_1c;
 		*(char**) (*(int*) (p + 0x15c) + 0x174) =
 		    m_alloc(*(int*) (p + 0x140) * 3, (char*) 0x5f92d8);
 	}
@@ -133,12 +134,12 @@ char* __cdecl d3_CreateMorphTransition(char* a0, char* a1, char* a2, char* a3, c
 				break;
 			}
 		}
-		*(int*) (*(int*) (p + 0x15c) + 0x54 + i * 0x18) = *(int*) (a2 + 0x54 + i * 0x18);
-		*(int*) (*(int*) (p + 0x15c) + 0x58 + i * 0x18) = *(int*) (a2 + 0x58 + i * 0x18);
-		*(int*) (*(int*) (p + 0x15c) + 0x5c + i * 0x18) = *(int*) (a2 + 0x5c + i * 0x18);
-		*(int*) (*(int*) (p + 0x15c) + 0x60 + i * 0x18) = *(int*) (a2 + 0x60 + i * 0x18);
-		*(int*) (*(int*) (p + 0x15c) + 0x64 + i * 0x18) = *(int*) (a2 + 0x64 + i * 0x18);
-		*(int*) (*(int*) (p + 0x15c) + 0x68 + i * 0x18) = *(int*) (a2 + 0x68 + i * 0x18);
+		*(int*) (*(int*) (p + 0x15c) + 0x54 + i * 0x18) = *(int*) (((char *) a2) + 0x54 + i * 0x18);
+		*(int*) (*(int*) (p + 0x15c) + 0x58 + i * 0x18) = *(int*) (((char *) a2) + 0x58 + i * 0x18);
+		*(int*) (*(int*) (p + 0x15c) + 0x5c + i * 0x18) = *(int*) (((char *) a2) + 0x5c + i * 0x18);
+		*(int*) (*(int*) (p + 0x15c) + 0x60 + i * 0x18) = *(int*) (((char *) a2) + 0x60 + i * 0x18);
+		*(int*) (*(int*) (p + 0x15c) + 0x64 + i * 0x18) = *(int*) (((char *) a2) + 0x64 + i * 0x18);
+		*(int*) (*(int*) (p + 0x15c) + 0x68 + i * 0x18) = *(int*) (((char *) a2) + 0x68 + i * 0x18);
 	}
 	if (a5 != 0) {
 		for (i = 0; i < *(int*) (p + 0x144); i++) {
@@ -172,7 +173,7 @@ char* __cdecl d3_CreateMorphTransition(char* a0, char* a1, char* a2, char* a3, c
 		    *(float*) (a5 + 0x60) - *(float*) (a0 + 0x60);
 		*(float*) (*(int*) (p + 0x15c) + 0xf4) =
 		    *(float*) (a5 + 0x64) - *(float*) (a0 + 0x64);
-		if (*(int*) (a2 + 0xbc) != 0) {
+		if (a2->f_bc.s32 != 0) {
 			for (i = 0; i < *(int*) (p + 0x140); i++) {
 				*(float*) (*(int*) (*(int*) (p + 0x15c) + 0x17c) + i * 0xc) =
 				    *(float*) (*(int*) (a5 + 0x27c) + i * 0xc) -
@@ -185,7 +186,7 @@ char* __cdecl d3_CreateMorphTransition(char* a0, char* a1, char* a2, char* a3, c
 				    *(float*) (*(int*) (a0 + 0x27c) + i * 0xc + 8);
 			}
 		}
-		if (*(int*) (a2 + 0xb4) != 0) {
+		if (a2->f_b4.s32 != 0) {
 			r = m_alloc(*(int*) (p + 0x140) << 4, (char*) 0x5f92b4);
 			minx = 1e10f;
 			miny = 1e10f;
@@ -273,13 +274,13 @@ char* __cdecl d3_CreateMorphTransition(char* a0, char* a1, char* a2, char* a3, c
 		*(int*) (*(int*) (p + 0x15c) + 0xec) = *(int*) (a4 + 0x2c);
 		*(int*) (*(int*) (p + 0x15c) + 0xf0) = *(int*) (a4 + 0x30);
 		*(int*) (*(int*) (p + 0x15c) + 0xf4) = *(int*) (a4 + 0x34);
-		if (*(int*) (a2 + 0xbc) != 0) {
+		if (a2->f_bc.s32 != 0) {
 			copy_len = *(int*) (p + 0x140) * 0xc;
 			copy_src = *(char**) (a4 + 0xbc);
 			copy_dst = *(char**) (*(int*) (p + 0x15c) + 0x17c);
 			memcpy(copy_dst, copy_src, copy_len);
 		}
-		if (*(int*) (a2 + 0xb4) != 0) {
+		if (a2->f_b4.s32 != 0) {
 			copy_len = *(int*) (p + 0x140) * 3;
 			copy_src = *(char**) (a4 + 0xb4);
 			copy_dst = *(char**) (*(int*) (p + 0x15c) + 0x174);

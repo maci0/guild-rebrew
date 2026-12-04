@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern unsigned char gm_ActiveTownIndex;
 extern double g_662a20;
 extern double g_664f18;
@@ -10,7 +11,7 @@ int __cdecl cm_SendSellObjekt(int a1, int a2, int a3, int a4, char a5, int a6);
 float __cdecl gm_GetSeasonPrice(int id, unsigned char a);
 unsigned int __cdecl cut_RandMod(unsigned int n);
 int __cdecl _ftol(void);
-char* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 short* __cdecl gm_GetEntityTableEntry(char* entity);
 
 /* ADDRESS: GOLD 0x004d3d10 */
@@ -19,13 +20,13 @@ short* __cdecl gm_GetEntityTableEntry(char* entity);
 int __cdecl gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char* otherEntity)
 {
 	char* p1;
-	char* p2;
-	char* match;
+	OBJECT_INSTANCE* p2;
+	OBJECT_INSTANCE* match;
 	int v;
 	int delay;
 
 	p1 = gm_QueryEntities(*(int*) (bld2 + 0x5d), 2, 6, 0, 0x116);
-	p2 = gm_QueryEntities(*(int*) (bld1 + 0x5d), 2, 6, 0, 0x2a);
+	p2 = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (bld1 + 0x5d), 2, 6, 0, 0x2a);
 	v = gm_AccumulateTyped2(otherEntity);
 	v = v < 0 ? 0 : v;
 	if (v >= 0x9c400) {
@@ -34,14 +35,14 @@ int __cdecl gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char*
 	v = (int) (((double) cut_RandMod(0x32) * g_662a20 + g_664f18) * v);
 	cm_RequestMoveCredits(*(int*) (entity + 4), *(int*) (otherEntity + 4), gm_ActiveTownIndex, v);
 	if (p2 != 0 && p1 != 0) {
-		match = gm_QueryEntities(*(int*) (p2 + 0x14), 1, 5);
+		match = (OBJECT_INSTANCE*) gm_QueryEntities(p2->children, 1, 5);
 		while (match != 0) {
-			delay = (int) (((double) (cut_RandMod(0x14) + 0x50) * 0.01) * *(int*) (match + 0xe));
+			delay = (int) (((double) (cut_RandMod(0x14) + 0x50) * 0.01) * match->f_e);
 			if (delay < 1) {
 				delay = 1;
 			}
-			cm_SendSellObjekt(*(int*) (p1 + 2), *(int*) (p2 + 2), (unsigned int) (unsigned short) *(short*) match, delay, gm_ActiveTownIndex, 0);
-			v = (int) (gm_GetSeasonPrice(*(unsigned short*) match, gm_ActiveTownIndex) * delay + v);
+			cm_SendSellObjekt(*(int*) (p1 + 2), p2->entity_id.s32, (unsigned int) (unsigned short) match->type.s16, delay, gm_ActiveTownIndex, 0);
+			v = (int) (gm_GetSeasonPrice(match->type.u16, gm_ActiveTownIndex) * delay + v);
 			match = gm_NextEntityQueryMatch();
 		}
 	}

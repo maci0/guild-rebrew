@@ -1,9 +1,10 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int cut_CombatCancelledEntity;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d3_UpdateCameraAtScreenEdges(void);
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
 int __cdecl cut_UpdateActiveBombs(void);
 int __cdecl d3_UpdateMineExplosions(void);
 void __cdecl cut_UpdateCombatEffects(void);
@@ -20,7 +21,7 @@ struct BATTLE_UNIT_SLOT {
 void __cdecl cut_RunBattleFrameLoop(char* context)
 {
 	struct BATTLE_UNIT_SLOT* s;
-	char* r;
+	ENTITY_SLOT* r;
 	int busy;
 	int i;
 
@@ -31,8 +32,8 @@ void __cdecl cut_RunBattleFrameLoop(char* context)
 			s = (struct BATTLE_UNIT_SLOT*) (context + 0x94) + i;
 			if (s->active != 0 && s->id != -1) {
 				r = gm_LookupEntityRecordIn32SlotTable(s->id);
-				if (r != 0 && *(char**) (r + 0x184) != 0
-				    && *(int*) (*(char**) (r + 0x184) + 0x128) != 0) {
+				if (r != 0 && r->f_184.p != 0
+				    && *(int*) (r->f_184.p + 0x128) != 0) {
 					busy = 1;
 					break;
 				}

@@ -1,6 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int g_7f4c10;
 #include "Develop/Units/d2.v1/d2_dependency_node.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -35,9 +37,9 @@ extern unsigned char* lpObjektePROT;
 
 
 
-int __cdecl gm_QueryEntities(int, int, ...);
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-char* __cdecl he_fn_Handlung(void);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 #if defined(REBREW_GOLD)
 int __cdecl d2_CreateChildWindow(short, short, short, short, int, int);
 int __cdecl d2_AddElementToWindow(short, short, int, int);
@@ -72,10 +74,10 @@ int __cdecl gm_GetElapsedMinutes(void*, void*);
 #endif
 /* ADDRESS: GOLDTL 0x0050ee80 */
 /* ADDRESS: GOLDDE 0x004f9bc0 */
-void __cdecl d2_UpdateDependencyDiagram(unsigned char* a, unsigned short* b)
+void __cdecl d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 {
 	DEPENDENCY_DIAGRAM_NODE* p;
-	char* q;
+	HE_ACTION_RECORD* q;
 	int i;
 	int st;
 	int n;
@@ -94,7 +96,7 @@ void __cdecl d2_UpdateDependencyDiagram(unsigned char* a, unsigned short* b)
 				st = 1;
 				for (q = he_StartHandlungSearch(2, 0, 0xc, 3, *(int*) (a + 1)); q != 0;
 				     q = he_fn_Handlung()) {
-					if (*(int*) (q + 0xb4) == ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id) {
+					if (q->f_b4.s32 == ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id) {
 						goto set_st3;
 					}
 				}
@@ -105,12 +107,12 @@ void __cdecl d2_UpdateDependencyDiagram(unsigned char* a, unsigned short* b)
 					for (k = i; k != 0; p++, k--) {
 						if (p->item_id == ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].parent_a &&
 						    (gm_QueryEntities(*(int*) (a + 0x5d), 1, 0, p->item_id) != 0 ||
-						     gm_QueryEntities(*(int*) ((char*) b + 0x14), 1, 0, p->item_id) != 0) &&
+						     gm_QueryEntities(b->children, 1, 0, p->item_id) != 0) &&
 						    *(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[p->unk_24].value_060)) == 0) {
 							n++;
 						} else if (p->item_id == ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].parent_b &&
 							   (gm_QueryEntities(*(int*) (a + 0x5d), 1, 0, p->item_id) != 0 ||
-							    gm_QueryEntities(*(int*) ((char*) b + 0x14), 1, 0, p->item_id) != 0) &&
+							    gm_QueryEntities(b->children, 1, 0, p->item_id) != 0) &&
 							   *(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[p->unk_24].value_060)) == 0) {
 							n++;
 						}
@@ -123,9 +125,9 @@ void __cdecl d2_UpdateDependencyDiagram(unsigned char* a, unsigned short* b)
 				}
 			}
 		} else {
-			if (gm_QueryEntities(*(int*) ((char*) b + 0x14), 1, 0, ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id) != 0) {
+			if (gm_QueryEntities(b->children, 1, 0, ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id) != 0) {
 				st = 1;
-			} else if (*(unsigned short*) b != 0xfd ||
+			} else if (b->type.u16 != 0xfd ||
 				   gm_QueryEntities(*(int*) (a + 0x5d), 1, 0, ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id) == 0) {
 				n = 0;
 				if (i > 0) {
@@ -133,11 +135,11 @@ void __cdecl d2_UpdateDependencyDiagram(unsigned char* a, unsigned short* b)
 					for (k = i; k != 0; p++, k--) {
 						if (p->item_id == ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].parent_a &&
 						    (gm_QueryEntities(*(int*) (a + 0x5d), 1, 0, p->item_id) != 0 ||
-						     gm_QueryEntities(*(int*) ((char*) b + 0x14), 1, 0, p->item_id) != 0)) {
+						     gm_QueryEntities(b->children, 1, 0, p->item_id) != 0)) {
 							n++;
 						} else if (p->item_id == ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].parent_b &&
 							   (gm_QueryEntities(*(int*) (a + 0x5d), 1, 0, p->item_id) != 0 ||
-							    gm_QueryEntities(*(int*) ((char*) b + 0x14), 1, 0, p->item_id) != 0)) {
+							    gm_QueryEntities(b->children, 1, 0, p->item_id) != 0)) {
 							n++;
 						}
 					}
@@ -148,8 +150,8 @@ void __cdecl d2_UpdateDependencyDiagram(unsigned char* a, unsigned short* b)
 					st = 2;
 					for (q = he_StartHandlungSearch(2, 0, 2, 3, *(int*) (a + 1)); q != 0;
 					     q = he_fn_Handlung()) {
-						if (*(int*) (q + 0xb0) == *(int*) ((char*) b + 2) &&
-						    *(unsigned short*) (q + 0xac) == ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id) {
+						if (q->f_b0 == b->entity_id.s32 &&
+						    q->f_ac.u16 == ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id) {
 							goto set_st3;
 						}
 					}
@@ -245,7 +247,7 @@ skip_st3:
 				if (gm_QueryEntities(*(int*) (a + 0x5d), 1, 0, ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id) != 0) {
 					for (q = he_StartHandlungSearch(2, 0, 0xc, 3, *(int*) (a + 1)); q != 0;
 					     q = he_fn_Handlung()) {
-						if (*(int*) (q + 0xb4) == ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id) {
+						if (q->f_b4.s32 == ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id) {
 							goto fnd;
 						}
 					}
@@ -253,8 +255,8 @@ skip_st3:
 			} else {
 				for (q = he_StartHandlungSearch(2, 0, 2, 3, *(int*) (a + 1)); q != 0;
 				     q = he_fn_Handlung()) {
-					if (*(int*) (q + 0xb0) == *(int*) ((char*) b + 2) &&
-					    *(unsigned short*) (q + 0xac) == ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id) {
+					if (q->f_b0 == b->entity_id.s32 &&
+					    q->f_ac.u16 == ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id) {
 						goto fnd;
 					}
 				}
@@ -263,8 +265,8 @@ skip_st3:
 			goto next;
 fnd:
 			*(float*) (&((D2_CONTROL_TL*)d2_Controls)[((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_24].value_1f4) =
-				(float) gm_GetElapsedMinutes(q + 0x44, (void*) &gm_GameTime) /
-				(float) gm_GetElapsedMinutes(q + 0x44, q + 0x52);
+				(float) gm_GetElapsedMinutes(((char *) q) + 0x44, (void*) &gm_GameTime) /
+				(float) gm_GetElapsedMinutes(((char *) q) + 0x44, ((char *) q) + 0x52);
 next:			;
 		}
 	}

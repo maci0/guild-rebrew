@@ -3,7 +3,8 @@
 
 #include <string.h>
 
-unsigned short* __cdecl gm_LookupEntityRecordById(int id);
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 char* __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
 void __cdecl gm_RemoveObjectByType(void* list, unsigned int id);
 void __cdecl gm_KillSpieler(unsigned int idx, int param);
@@ -11,7 +12,7 @@ void __cdecl gm_KillSpieler(unsigned int idx, int param);
 /* ADDRESS: GOLDDE 0x004db030 */
 int __cdecl ahm_HandleFireCommand(int cmd, int* ids, char* parent)
 {
-	unsigned short* entity;
+	ENTITY_SLOT* entity;
 	char* query;
 	unsigned int* slot;
 	int count;
@@ -19,8 +20,8 @@ int __cdecl ahm_HandleFireCommand(int cmd, int* ids, char* parent)
 	entity = gm_LookupEntityRecordById(*ids);
 	if (entity != 0) {
 		query = gm_QueryEntities(*(int*) (parent + 0x5d), 2, 6, 0, 0xff);
-		*(int*) (entity + 0xb8) = 0;
-		*(int*) (entity + 0xb6) = 0;
+		entity->current_building.s32 = 0;
+		entity->home_building.s32 = 0;
 		slot = (unsigned int*) (ids + 3);
 		count = 6;
 		do {
@@ -35,7 +36,7 @@ int __cdecl ahm_HandleFireCommand(int cmd, int* ids, char* parent)
 			count--;
 		} while (count != 0);
 		memset(ids, 0, 0xf * 4);
-		gm_KillSpieler(*entity, 1);
+		gm_KillSpieler(entity->entity_index.u16, 1);
 		return 1;
 	}
 	return 0;

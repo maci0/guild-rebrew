@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Msg {
 	unsigned char type;
 	char pad[3];
@@ -42,8 +43,8 @@ int __cdecl ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg
 	Slot slots[3];
 	int* p;
 	int* q;
-	int s;
-	void* rec;
+	ENTITY_SLOT* s;
+	ENTITY_SLOT* rec;
 	void* o;
 	int i;
 	int r;
@@ -70,8 +71,8 @@ int __cdecl ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg
 	}
 	q = p + 3;
 	for (i = 3; i < 8; i++, q++) {
-		s = (int) gm_LookupEntityRecordById(*q);
-		if (s != 0 && *(unsigned short*) (s + 0xa) < 0x28) {
+		s = gm_LookupEntityRecordById(*q);
+		if (s != 0 && s->profession_type < 0x28) {
 			break;
 		}
 	}
@@ -104,7 +105,7 @@ int __cdecl ai_StartUseDynastyObject(int kind, char* e, int busy, Msg* out1, Msg
 	} else {
 		return 0;
 	}
-	rec = e;
+	rec = (ENTITY_SLOT*) e;
 build:
 	gm_CheckEntityObjectSlots(e, n, slots, &cnt);
 	if (cnt.total == 6 && cnt.free == 0) {
@@ -154,14 +155,14 @@ build:
 		b.b = -1;
 		break;
 	case 0x167:
-		b.a = *(int*) ((char*) rec + 4);
+		b.a = rec->entity_id.s32;
 		b.type = 7;
 		b.b = -1;
 		break;
 	case 0x162:
 	case 0x163:
 	case 0x164:
-		b.a = *(int*) (s + 4);
+		b.a = s->entity_id.s32;
 		b.type = 7;
 		b.b = -1;
 		break;

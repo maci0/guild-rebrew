@@ -2,15 +2,16 @@
 
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 
 /* ADDRESS: GOLDDE 0x004e2ac0 */
-void __cdecl cut_FormatProzessPunishment(void* entity, int mode, void* output)
+void __cdecl cut_FormatProzessPunishment(ENTITY_SLOT* entity, int mode, void* output)
 {
 	int v;
 	int n;
 
-	v = gm_CalcPersonWealth(*(unsigned short*) entity);
+	v = gm_CalcPersonWealth(entity->entity_index.u16);
 	n = (int) ((float) v * 0.03f);
 	switch (mode) {
 	case 1:

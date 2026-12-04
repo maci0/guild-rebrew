@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char g_6a7e90[];
 
 void* __cdecl gm_LookupEntityRecordById(int);
@@ -11,7 +12,7 @@ void  __cdecl he_FreeAction(void*);
 void __cdecl he_RunAction0x9b(void* action)
 {
 	char buf[0x100];
-	void* p1;
+	ENTITY_SLOT* p1;
 	void* p2;
 
 	if (*(int*) ((char*) action + 0x70) != 0) {
@@ -24,7 +25,7 @@ void __cdecl he_RunAction0x9b(void* action)
 		he_PostEntityMessage(*(int*) ((char*) action + 0xac), -1, buf, 1, 0x5fb, g_6a7e90);
 	}
 	if (p2 != 0) {
-		io_FormatTextBuffer(buf, 0x4036, *(unsigned short*) p1);
+		io_FormatTextBuffer(buf, 0x4036, p1->entity_index.u16);
 		he_PostEntityMessage(*(int*) ((char*) action + 0xb0), -1, buf, 1, 0x5fa, 0);
 	}
 done:

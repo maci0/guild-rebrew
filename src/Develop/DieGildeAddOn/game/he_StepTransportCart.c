@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char d3_Universes[];
 
 // Transport event step: on the first call starts the transport (flag
@@ -35,7 +37,7 @@ extern char* d2_VisitedBuilding;
 extern unsigned short* sv_SelectedBuilding;
 
 char* __cdecl gm_StartFilteredEntitySearch(int, ...);
-char* __cdecl gm_FindRecordById(int);
+OBJECT_INSTANCE* __cdecl gm_FindRecordById(int);
 void __cdecl he_ApplyTransportSpeedModifiers(char* e, char* r);
 void __cdecl cm_SendCancelCharacterActions(int);
 int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
@@ -55,44 +57,44 @@ void __cdecl d2_RunTradeInventoryPanel(void*, int);
 /* ADDRESS: GOLD 0x005555a0 */
 void __cdecl he_StepTransportCart(char* e)
 {
-	char* s44;
+	BUILDING_RECORD* s44;
 	Level* lv;
 	int saved;
 	char buf[0x400];
-	char* b;
+	BUILDING_RECORD* b;
 	char* c;
-	char* r;
+	OBJECT_INSTANCE* r;
 	char* o;
 	char* h;
 	unsigned char k;
 	unsigned short w;
 
-	s44 = gm_StartFilteredEntitySearch(1, 0, 0x44);
+	s44 = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 0, 0x44);
 	gm_StartFilteredEntitySearch(1, 0, 0x45);
-	b = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
-	lv = (Level*) (lpGebaeudePROT + *(unsigned char*) b * sizeof(Level));
+	b = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
+	lv = (Level*) (lpGebaeudePROT + b->type.u8 * sizeof(Level));
 	c = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb4));
 	saved = d3_CurrentContextIndex;
 	r = gm_FindRecordById(*(int*) (e + 0xac));
 	if (r == 0) {
 		return;
 	}
-	he_ApplyTransportSpeedModifiers(e, r);
+	he_ApplyTransportSpeedModifiers(e, (char *) r);
 	if (e[0xd0] == 0) {
-		cm_SendCancelCharacterActions(*(int*) (r + 2));
-		ch_StartMovement(*(int*) (r + 2), *(int*) (c + 1), -1, 0, 1, "Trans");
-		*(int*) (e + 0xec) = cm_RequestMoveObjekt(*(int*) (s44 + 1), *(int*) (b + 1), *(int*) (r + 2));
+		cm_SendCancelCharacterActions(r->entity_id.s32);
+		ch_StartMovement(r->entity_id.s32, *(int*) (c + 1), -1, 0, 1, "Trans");
+		*(int*) (e + 0xec) = cm_RequestMoveObjekt(s44->entity_id.s32, b->entity_id.s32, r->entity_id.s32);
 		e[0xd0] = 1;
 	} else {
-		o = *(char**) (r + 0x3b);
+		o = r->f_3b;
 		if (o != 0 && *(int*) (o + 0x128) == 0 &&
 		    ((*(int*) (o + 0x88) == (int) &d3_Universes && CompareVector3WithinTolerance((float*) (*(char**) (o + 0x34) + 0x4c), (float*) (e + 0xd8), 100.0f)) ||
 		     *(int*) (e + 0xd4) > 6)) {
 			if (!gm_IsWarehouse(c)) {
-				*(int*) (e + 0xec) = cm_RequestMoveObjekt(*(int*) (c + 1), *(int*) (s44 + 1), *(int*) (r + 2));
-				cm_SendCreateAction0x38(*(int*) (r + 2), 0);
+				*(int*) (e + 0xec) = cm_RequestMoveObjekt(*(int*) (c + 1), s44->entity_id.s32, r->entity_id.s32);
+				cm_SendCreateAction0x38(r->entity_id.s32, 0);
 			}
-			cm_RequestChangeBits(*(int*) (r + 2), 0x13, 1, 0, 0x40);
+			cm_RequestChangeBits(r->entity_id.s32, 0x13, 1, 0, 0x40);
 			if (gm_IsWarehouse(c)) {
 				io_FormatTextBuffer(buf, 0x1c43);
 			} else if (lv->kind != 0x1d && lv->kind != 0x1f) {
@@ -115,13 +117,13 @@ void __cdecl he_StepTransportCart(char* e)
 						}
 					}
 				}
-				if (!(r[0x20] & 1) && e[0xf2] == 0) {
+				if (!(r->f_20.c & 1) && e[0xf2] == 0) {
 					h = gm_FindBuildingPrimarySlot(c);
 					if (h != 0) {
-						he_MessageBoxQuickjump(gm_EntitySlotTable[*(unsigned short*) (e + 8)].id, *(int*) (r + 2), buf, 0, 0x608,
+						he_MessageBoxQuickjump(gm_EntitySlotTable[*(unsigned short*) (e + 8)].id, r->entity_id.s32, buf, 0, 0x608,
 						             *(int*) (c + 1), *(int*) (h + 2), 0, 0);
 					} else {
-						he_MessageBoxQuickjump(gm_EntitySlotTable[*(unsigned short*) (e + 8)].id, *(int*) (r + 2), buf, 0, 0x608,
+						he_MessageBoxQuickjump(gm_EntitySlotTable[*(unsigned short*) (e + 8)].id, r->entity_id.s32, buf, 0, 0x608,
 						             *(int*) (c + 1), -1, 0, 0);
 					}
 				}

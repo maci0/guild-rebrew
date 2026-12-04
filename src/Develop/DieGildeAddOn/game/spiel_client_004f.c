@@ -1,6 +1,9 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
 extern char gm_EntitySlotTable[];
 extern char* gm_CityEntity;
 extern unsigned char* lpGebaeudePROT;
@@ -11,7 +14,7 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 int __cdecl gv_CheckSlotActive(void* slot, int type);
-void* __cdecl FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
+GV_SLOT_ENTRY* __cdecl FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
 int __cdecl gv_IsGraveSlotFree(void*, int*);
 void __cdecl gm_SubObjectNoKill(int, int, int);
 void __cdecl gm_AddObjekt(int, int, int);
@@ -28,25 +31,25 @@ int __cdecl gm_ConvertUnitsToAmount(int a, unsigned char k);
 /* ADDRESS: GOLDDE 0x004de660 */
 int __cdecl gv_RentGravePlot(char* req)
 {
-	void* entity1;
-	void* entity2;
+	BUILDING_RECORD* entity1;
+	ENTITY_SLOT* entity2;
 	void* workers;
-	char* slot;
+	GV_SLOT_ENTRY* slot;
 	char* player;
 	int type;
 	int j;
 	int off;
 
 	gm_ResolveEntityById((void**) (&entity1), 0, 0, *(int*) (req + 8));
-	if (entity1 == 0 || *(unsigned short*) ((char*) entity1 + 0x27) == 0xffff ||
-	    (char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) ((char*) entity1 + 0x27)] == gm_CityEntity) {
+	if (entity1 == 0 || entity1->slot_index.u16 == 0xffff ||
+	    (char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[entity1->slot_index.u16] == gm_CityEntity) {
 		return -1;
 	}
-	type = *(unsigned char*) entity1;
+	type = entity1->type.u8;
 	if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[type].category != 0x1d) {
 		return -2;
 	}
-	workers = *(void**) ((char*) entity1 + 0x65);
+	workers = entity1->f_65.vp;
 	if (workers == 0) {
 		return -3;
 	}
@@ -64,20 +67,20 @@ int __cdecl gv_RentGravePlot(char* req)
 	if (slot == 0) {
 		return -7;
 	}
-	*(int*) (slot + 4) = *(int*) ((char*) entity2 + 4);
-	*(unsigned short*) (slot + 8) = *(unsigned short*) ((char*) entity2 + 0x50);
-	*(unsigned short*) (slot + 0xa) = *(unsigned short*) (req + 0x11) + (unsigned short) gm_GameTime.a;
-	*(unsigned char*) (slot + 0xc) = 0xff;
+	slot->f_4 = entity2->entity_id.s32;
+	slot->f_8.u16 = entity2->max_hp.u16;
+	slot->f_a.u16 = *(unsigned short*) (req + 0x11) + (unsigned short) gm_GameTime.a;
+	slot->f_c = 0xff;
 	for (j = 0; j < g_6652f8[*(int*) (req + 0xc)]; j++) {
-		*(int*) (*(char**) (slot + 0x10) + j * 0x44) = -1;
+		*(int*) (slot->f_10.p + j * 0x44) = -1;
 	}
 	if (*(int*) (req + 0x13) > 0) {
-		gm_SubObjectNoKill(*(int*) ((char*) entity2 + 4), (unsigned short) ((int*)g_8680b4)[gm_ActiveTownIndex * 189],
+		gm_SubObjectNoKill(entity2->entity_id.s32, (unsigned short) ((int*)g_8680b4)[gm_ActiveTownIndex * 189],
 			*(int*) (req + 0x13));
-		gm_AddObjekt(*(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) ((char*) entity1 + 0x27)] + 4),
+		gm_AddObjekt(*(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[entity1->slot_index.u16] + 4),
 			(unsigned short) ((int*)g_8680b4)[gm_ActiveTownIndex * 189],
 			(int) (*(int*) (req + 0x13) * g_6652d8[*(int*) (req + 0xc)]));
-		off = *(unsigned short*) ((char*) entity1 + 0x27) * (int)sizeof(ENTITY_RECORD);
+		off = entity1->slot_index.u16 * (int)sizeof(ENTITY_RECORD);
 		player = gm_EntitySlotTable + off;
 		if ((char*) entity2 != player && gm_EntitySlotTable[off + 2] == 6) {
 			he_NotifyFriedhofEvent08(player, entity2, entity1, *(int*) (req + 0xc), *(int*) (req + 0x13),

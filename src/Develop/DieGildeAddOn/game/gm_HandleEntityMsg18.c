@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_EntityIdField[];
 #include <string.h>
 
@@ -18,7 +19,7 @@ extern void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 /* ADDRESS: GOLDDE 0x004a6020 */
 int __cdecl gm_HandleEntityMsg18(unsigned int* request)
 {
-	unsigned short* ent;
+	ENTITY_SLOT* ent;
 	int r;
 	int ids[16];
 	char buf[0x400];
@@ -31,7 +32,7 @@ int __cdecl gm_HandleEntityMsg18(unsigned int* request)
 	double d;
 
 	cnt = 0;
-	ent = (unsigned short*) gm_LookupEntityRecordById(*request);
+	ent = gm_LookupEntityRecordById(*request);
 	if (ent == 0) {
 		return 1;
 	}
@@ -65,15 +66,15 @@ int __cdecl gm_HandleEntityMsg18(unsigned int* request)
 		id = ids[i];
 		if (id != -1) {
 			r = gm_RandomMod(4) * 2 + 6;
-			cm_RequestCopyEntityData(*(int*) ((char*) ent + 4), id, r, 1);
+			cm_RequestCopyEntityData(ent->entity_id.s32, id, r, 1);
 		}
 	}
 	v = gm_RandomMod(4);
 	d = (double) v + dbl_2_0;
-	n = (int) (((double) gm_CalcPersonWealth(*ent) * d) *
+	n = (int) (((double) gm_CalcPersonWealth(ent->entity_index.u16) * d) *
 	    dbl_0_01);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
-	he_PostEntityMessage(*(int*) ((char*) ent + 4), *(int*) ((char*) ent + 4), buf,
+	he_PostEntityMessage(ent->entity_id.s32, ent->entity_id.s32, buf,
 	    (unsigned) strlen(buf) > 0x100, 0x603, 0);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) request, (char) gm_ActiveTownIndex, n);
 	return 0;

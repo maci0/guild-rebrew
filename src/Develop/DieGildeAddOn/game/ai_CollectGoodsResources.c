@@ -6,6 +6,7 @@
 
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Stats {
 	int x0;
 	int n;
@@ -44,7 +45,7 @@ int __cdecl gm_CalcEntityInventoryStats(char* e, Stats* s);
 /* ADDRESS: GOLD 0x486180 */
 /* ADDRESS: GOLDDE 0x00474600 */
 /* ADDRESS: GOLD 0x00486180 */
-void __cdecl ai_CollectGoodsResources(char* a, char* b)
+void __cdecl ai_CollectGoodsResources(ENTITY_SLOT* a, char* b)
 {
 	int i;
 	int j;
@@ -102,7 +103,7 @@ void __cdecl ai_CollectGoodsResources(char* a, char* b)
 			ai_ResourceCount++;
 		}
 	}
-	for (e = he_StartHandlungSearch(2, 0, 0xb, 3, *(int*) (*(char**) (a + 0x16c) + 1)); e != 0; e = he_fn_Handlung()) {
+	for (e = he_StartHandlungSearch(2, 0, 0xb, 3, *(int*) (a->home_building.p + 1)); e != 0; e = he_fn_Handlung()) {
 		r = gm_FindRecordById(*(int*) (e + 0xac));
 		if (r == 0) {
 			continue;

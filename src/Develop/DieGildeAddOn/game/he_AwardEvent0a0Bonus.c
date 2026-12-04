@@ -1,9 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char gm_ActiveTownIndex;
 extern char gm_EntitySlotTable[];
 
 int __cdecl gm_ResolveEntityById(char**, int, int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_GetBuildingBonusTier(int);
 unsigned short __cdecl gm_RandomMod(int);
 float __cdecl gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
@@ -24,14 +25,14 @@ void __cdecl he_AwardEvent0a0Bonus(char* action)
 	int count;
 	int found;
 	int total;
-	unsigned short* ent;
+	ENTITY_SLOT* ent;
 	char* p;
 
 	gm_ResolveEntityById(&handle, 0, 0, *(int*) (action + 0x10));
 	if (handle == 0) {
 		return;
 	}
-	ent = (unsigned short*) gm_LookupEntityRecordById(*(int*) (action + 0xc));
+	ent = gm_LookupEntityRecordById(*(int*) (action + 0xc));
 	if (ent == 0) {
 		return;
 	}
@@ -77,13 +78,13 @@ void __cdecl he_AwardEvent0a0Bonus(char* action)
 	for (p = gm_EntitySlotTable; (int) p < (int) (gm_EntitySlotTable + 0x65400); p += 0x21c) {
 		if (*(unsigned short*) p != 0xffff && p != (char*) ent
 			&& *(unsigned char*) (p + 2) < 0xa
-			&& radius < gm_CalcEntityFavor(*ent, *(unsigned short*) p, 1)) {
+			&& radius < gm_CalcEntityFavor(ent->entity_index.u16, *(unsigned short*) p, 1)) {
 			found++;
 		}
 	}
 	found += bonus;
 	total = found * count;
 	io_FormatTextBuffer(buf, 0x41fa, handle, found, total);
-	he_PostEntityMessage(*(int*) (ent + 2), -1, buf, 1, 0x5fa, 0);
-	cm_RequestTransferCurrencyNoKill(*(int*) (ent + 2), -1, gm_ActiveTownIndex, total);
+	he_PostEntityMessage(ent->entity_id.s32, -1, buf, 1, 0x5fa, 0);
+	cm_RequestTransferCurrencyNoKill(ent->entity_id.s32, -1, gm_ActiveTownIndex, total);
 }

@@ -1,7 +1,8 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char gm_ActiveTownIndex;
 #include <string.h>
 
-unsigned char *__cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT*__cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
@@ -14,7 +15,7 @@ static __inline int RandomMoneyTransfer(void *request, double increment, double 
     int n;
     double d;
     char buf[0x100];
-    unsigned char *entity;
+    ENTITY_SLOT* entity;
     int amount;
     unsigned int len;
 
@@ -25,12 +26,12 @@ static __inline int RandomMoneyTransfer(void *request, double increment, double 
     }
     n = gm_RandomMod(3) & 0xffff;
     d = (double)n + increment;
-    n = gm_CalcPersonWealth(*(short *)entity);
+    n = gm_CalcPersonWealth(entity->entity_index.s16);
     amount = (int)(((double)n * d) * scale);
     io_FormatTextBuffer(buf, *(unsigned short *)((char *)request + 4) + 0x12e7, amount);
     cm_RequestTransferCurrencyNoKill(*(int *)request, -1, gm_ActiveTownIndex, amount);
     len = strlen(buf);
-    he_PostEntityMessage(*(int *)((char *)entity + 4), *(int *)((char *)entity + 4), buf, 0x100 < len, 0x603, 0);
+    he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, 0x100 < len, 0x603, 0);
     return 0;
 }
 

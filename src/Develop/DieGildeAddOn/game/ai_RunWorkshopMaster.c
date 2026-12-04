@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #pragma intrinsic(memcpy)
 
 /* Entity record handed to the production planner (fields used here only). */
@@ -78,7 +79,7 @@ int __cdecl wsprintfA(char*, char*, ...);
 #define slot_at(id) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(id)])
 
 /* Runs the start preconditions and returns ai_CanProduceGood's answer. */
-static __inline int can_start(AI_MASTER_ENTITY* e, void* rec, PRODUCTION_GOODS_RECORD* p, int human)
+static __inline int can_start(AI_MASTER_ENTITY* e, OBJECT_INSTANCE* rec, PRODUCTION_GOODS_RECORD* p, int human)
 {
 	char* type;
 	void* obj;
@@ -91,10 +92,10 @@ static __inline int can_start(AI_MASTER_ENTITY* e, void* rec, PRODUCTION_GOODS_R
 	if ((*type == 0x17 || *type == 0x25) && p->unk_3c >= 5) {
 		return 0;
 	}
-	if (*(unsigned char*) ((char*) rec + 0x1c) < p->min_1) {
+	if (rec->f_1c.u8[0] < p->min_1) {
 		return 0;
 	}
-	if (*(unsigned char*) ((char*) rec + 0x1d) < p->min_2) {
+	if (rec->f_1c.u8[1] < p->min_2) {
 		return 0;
 	}
 	if (((OBJECT_PROTOTYPE *)type)->value_036 > p->unk_40) {

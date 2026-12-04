@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 int __cdecl gm_IsLocalSimEntity(char*);
 
 // SIZE 0xc
@@ -10,17 +11,17 @@ struct SIM_ENTITY_ENTRY {
 
 /* ADDRESS: GOLDTL 0x00555490 */
 /* ADDRESS: GOLDDE 0x0053b840 */
-int __cdecl gm_FindMatchingSimEntry(char* o, struct SIM_ENTITY_ENTRY* tab, int* out)
+int __cdecl gm_FindMatchingSimEntry(ENTITY_SLOT* o, struct SIM_ENTITY_ENTRY* tab, int* out)
 {
 	int i;
 
-	if (*(unsigned short*) o != 0xffff && o[8] != 0 && o[2] == 0 && *(char**) (o + 0x184) != 0 &&
-	    gm_IsLocalSimEntity(o) != 0) {
+	if (o->entity_index.u16 != 0xffff && o->health.c != 0 && o->entity_state.c == 0 && o->f_184.p != 0 &&
+	    gm_IsLocalSimEntity((char *) o) != 0) {
 		for (i = 0; i < 16; i++) {
 			if (tab[i].e == 0) {
 				return 0;
 			}
-			if (*(int*) (tab[i].e + 1) == *(int*) (*(char**) (o + 0x184) + 0x2c) &&
+			if (*(int*) (tab[i].e + 1) == *(int*) (o->f_184.p + 0x2c) &&
 			    *(unsigned short*) (tab[i].e + 0x27) != 0xffff) {
 				*out = i;
 				return 1;

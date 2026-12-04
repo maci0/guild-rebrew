@@ -1,5 +1,6 @@
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern unsigned char g_7766bb;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -14,7 +15,7 @@ extern char g_6a57f8[];
 extern char g_6a57ec[];
 extern char g_6a57d8[];
 
-char* __cdecl gm_SearchTable67(int id);
+BUILDING_RECORD* __cdecl gm_SearchTable67(int id);
 unsigned short* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl d3_FindSceneObject(int a, int b, int c, char* name);
 void __cdecl he_CreateGfxInfo(unsigned char* p, char* fmt, int v);
@@ -22,7 +23,7 @@ void __cdecl he_CreateGfxInfo(unsigned char* p, char* fmt, int v);
 /* ADDRESS: GOLDDE 0x0052ced0 */
 void __cdecl he_CreateEventGfxInfo(unsigned char* p)
 {
-	char* r;
+	BUILDING_RECORD* r;
 	unsigned short* o;
 	int v;
 
@@ -33,37 +34,37 @@ void __cdecl he_CreateEventGfxInfo(unsigned char* p)
 	case 0x1b:
 		r = gm_SearchTable67(*(int*) (p + 0xac));
 		if (r != 0) {
-			he_CreateGfxInfo(p, g_6a585c, *(int*) (r + 0x61));
+			he_CreateGfxInfo(p, g_6a585c, r->f_61.s32);
 		}
 		break;
 	case 0x1c:
 		r = gm_SearchTable67(*(int*) (p + 0xac));
-		if (r != 0 && *(int*) (r + 0x61) != 0) {
-			he_CreateGfxInfo(p, g_6a584c, *(int*) (r + 0x61));
+		if (r != 0 && r->f_61.s32 != 0) {
+			he_CreateGfxInfo(p, g_6a584c, r->f_61.s32);
 		}
 		break;
 	case 0x1e:
 		r = gm_SearchTable67(*(int*) (p + 0xac));
-		if (r != 0 && *(int*) (r + 0x61) != 0) {
-			he_CreateGfxInfo(p, g_6a5834, *(int*) (r + 0x61));
+		if (r != 0 && r->f_61.s32 != 0) {
+			he_CreateGfxInfo(p, g_6a5834, r->f_61.s32);
 		}
 		break;
 	case 0x1f:
 		r = gm_SearchTable67(*(int*) (p + 0xac));
-		if (r != 0 && *(int*) (r + 0x61) != 0) {
-			he_CreateGfxInfo(p, g_6a5824, *(int*) (r + 0x61));
+		if (r != 0 && r->f_61.s32 != 0) {
+			he_CreateGfxInfo(p, g_6a5824, r->f_61.s32);
 		}
 		break;
 	case 2:
 		r = gm_SearchTable67(*(int*) (p + 0x10));
-		if (r != 0 && *(int*) (r + 0x61) != 0) {
-			he_CreateGfxInfo(p, g_6a5824, *(int*) (r + 0x61));
+		if (r != 0 && r->f_61.s32 != 0) {
+			he_CreateGfxInfo(p, g_6a5824, r->f_61.s32);
 		}
 		break;
 	case 0x40:
 		r = gm_SearchTable67(*(int*) (p + 0xac));
-		if (r != 0 && *(int*) (r + 0x61) != 0 && *(short*) (p + 8) == (short) gm_LocalPlayerSlot) {
-			he_CreateGfxInfo(p, g_6a5818, *(int*) (r + 0x61));
+		if (r != 0 && r->f_61.s32 != 0 && *(short*) (p + 8) == (short) gm_LocalPlayerSlot) {
+			he_CreateGfxInfo(p, g_6a5818, r->f_61.s32);
 		}
 		break;
 	case 0x35:
@@ -85,15 +86,15 @@ void __cdecl he_CreateEventGfxInfo(unsigned char* p)
 		break;
 	case 0x1a:
 		r = gm_SearchTable67(*(int*) (p + 0xd0));
-		if (r != 0 && *(int*) (r + 0x61) != 0) {
-			he_CreateGfxInfo(p, g_6a57ec, *(int*) (r + 0x61));
+		if (r != 0 && r->f_61.s32 != 0) {
+			he_CreateGfxInfo(p, g_6a57ec, r->f_61.s32);
 		}
 		break;
 	case 4:
 		if (*(unsigned short*) (p + 8) == gm_LocalPlayerSlot && *(int*) (p + 0xc8) != 0) {
 			r = gm_SearchTable67(*(int*) (p + 0xbc));
-			if (r != 0 && *(int*) (r + 0x61) != 0) {
-				he_CreateGfxInfo(p, g_6a57d8, *(int*) (r + 0x61));
+			if (r != 0 && r->f_61.s32 != 0) {
+				he_CreateGfxInfo(p, g_6a57d8, r->f_61.s32);
 			}
 		}
 		break;

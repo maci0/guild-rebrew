@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern unsigned char* lpGebaeudePROT;
 extern char d3_Universes[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -9,7 +10,7 @@ void __cdecl d3_TransformPoint(char*, char*, float*);
 #include "Develop/Units/d3/client_scene_transform.h"
 
 /* ADDRESS: GOLDDE 0x00512920 */
-int __cdecl ch_IsEntityNearBuildingDoor(char* actor, unsigned char* building)
+int __cdecl ch_IsEntityNearBuildingDoor(OBJECT_INSTANCE* actor, unsigned char* building)
 {
 	float radius;
 	float pos[4];
@@ -20,7 +21,7 @@ int __cdecl ch_IsEntityNearBuildingDoor(char* actor, unsigned char* building)
 	if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*building].category == 10) {
 		radius = 1950.0f;
 	}
-	fig = *(char**) (actor + 0x3b);
+	fig = actor->f_3b;
 	if (*(char**) (building + 0x61) != 0) {
 		if (fig == 0) {
 			return 0;

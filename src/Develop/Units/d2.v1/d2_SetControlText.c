@@ -1,5 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
+#include "Develop/Units/d2.v1/d2_shape_entry.h"
 #if defined(REBREW_GOLD)
 int __cdecl d2_GetResourceBankEntry(int, unsigned int);
 int __cdecl d2_CalcTextWidth(const char*, int);
@@ -49,7 +50,7 @@ typedef struct
 extern char* d2_Controls;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-char* __cdecl d2_GetBankEntry(int p, int i);
+D2_SHAPE_ENTRY* __cdecl d2_GetBankEntry(int p, int i);
 int __cdecl d2_MeasureTextWidth(char* s, int font);
 int __cdecl d2_GetElementResourceSize(int slot, int* w, int* h);
 /* ADDRESS: GOLDTL 0x0046f9b0 */
@@ -60,15 +61,15 @@ void __cdecl d2_SetControlText(int idx, char* text)
 	int w;
 	int h;
 	int c;
-	char* p0;
-	char* p1;
+	D2_SHAPE_ENTRY* p0;
+	D2_SHAPE_ENTRY* p1;
 
 	e = (D2_CTRL_TEXT_ENT*) &((D2_CONTROL_TL*) d2_Controls)[idx];
 	if (((D2_CONTROL_TL*) e)->kind == 9) {
 		c = *(int*) &((D2_CONTROL_TL*) e)->data;
 		p0 = d2_GetBankEntry(c, 0);
 		p1 = d2_GetBankEntry(c, 1);
-		w = d2_MeasureTextWidth(text, d2_DefaultFont) + *(unsigned short*) (p1 + 2) + *(unsigned short*) (p0 + 2) + 4;
+		w = d2_MeasureTextWidth(text, d2_DefaultFont) + p1->f_2.u16 + p0->f_2.u16 + 4;
 		strncpy((char*) e + 0x8c, text, 0x3f);
 		((D2_CONTROL_TL*) d2_Controls)[idx].width = w;
 		return;

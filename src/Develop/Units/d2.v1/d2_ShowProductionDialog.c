@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/d2_win.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char d2_ProductionPanels[];
 extern char* d2_Controls;
 extern char* g_item_def_table;
@@ -96,7 +97,7 @@ int __cdecl d2_ShowProductionDialog(char* building)
 	int i;
 	int k;
 	int h;
-	char* p1;
+	OBJECT_INSTANCE* p1;
 	char* p2;
 	char* p3;
 	char* p;
@@ -128,7 +129,7 @@ int __cdecl d2_ShowProductionDialog(char* building)
 	d2_SetOverlayAnimation(0, 0);
 	do {
 		d2_SetForm(h, 2);
-		p1 = gm_QueryEntities(*(int*) (building + 0x5d), 2, 6, 0, 0xff);
+		p1 = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (building + 0x5d), 2, 6, 0, 0xff);
 		if (p1 == 0) {
 			return 0;
 		}
@@ -198,7 +199,7 @@ int __cdecl d2_ShowProductionDialog(char* building)
 									msg.timestamp.b = gm_GameTimeHour;
 									msg.timestamp.d = (unsigned short) gm_GameTimeTailWord;
 									msg.f58 = *(int*) (building + 1);
-									msg.f5c = *(int*) (p1 + 2);
+									msg.f5c = p1->entity_id.s32;
 									msg.f60 = *(int*) (p3 + 2);
 									k = cm_SendCopyEntityData((char*) &msg);
 									e = (char*) cm_GetCommandStatus(k);
@@ -296,7 +297,7 @@ int __cdecl d2_ShowProductionDialog(char* building)
 				d3_EndCameraAndUiMode();
 			}
 		}
-		e = gm_QueryEntities(*(int*) (p1 + 0x14), 1, 4, 0x17);
+		e = gm_QueryEntities(p1->children, 1, 4, 0x17);
 		if (e != 0) {
 			k = count;
 			p = (char*) ((int) d2_ProductionPanels + count * 0x58);

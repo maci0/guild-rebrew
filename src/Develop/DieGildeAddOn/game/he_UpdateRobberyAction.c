@@ -2,13 +2,16 @@
 
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char gm_ActiveTownIndex;
 extern float g_664168;
 
-char* __cdecl gm_LookupEntityRecordById(int);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_QueryEntities(int, int, int, int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
 int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
 int __cdecl gm_RandomMod(int);
 int __cdecl cm_SendSetHE(int, char*);
@@ -32,9 +35,9 @@ void __cdecl he_UpdateRobberyAction(char* action)
 	char buf[0x200];
 	int i;
 	int n;
-	char* ent;
-	char* targetSlot;
-	char* actor;
+	BUILDING_RECORD* ent;
+	OBJECT_INSTANCE* targetSlot;
+	ENTITY_SLOT* actor;
 	char* memberPtr;
 	int flags = 0;
 	int idx;
@@ -85,15 +88,15 @@ void __cdecl he_UpdateRobberyAction(char* action)
 		if (ent == 0) {
 			goto ent0;
 		}
-		targetSlot = gm_QueryEntities(*(int*) (ent + 0x5d), 1, 0, 0x146);
+		targetSlot = gm_QueryEntities(ent->f_5d.s32, 1, 0, 0x146);
 		hits = 0;
 		damage = 0;
 		memberPtr = action + 0xc4;
 		for (i = 4; i != 0; i--) {
 			if (*(int*) memberPtr != -1) {
 				actor = gm_LookupEntityRecordById(*(int*) memberPtr);
-				if (actor != 0 && *(int*) (actor + 0x184) != 0) {
-					base = (int) ((float) *(unsigned char*) (actor + 0x82) * 0.023809524f
+				if (actor != 0 && actor->f_184.s32 != 0) {
+					base = (int) ((float) actor->slot_name.u8[2] * 0.023809524f
 					    + 1.0f);
 					kind = (gm_RandomMod(4) & 0xffff) + 3;
 					while (kind > 0) {
@@ -103,9 +106,9 @@ void __cdecl he_UpdateRobberyAction(char* action)
 					}
 					hits++;
 					cm_SendCancelCharacterActions(*(int*) memberPtr);
-					ch_StartMovement(*(int*) memberPtr, *(int*) (ent + 1), *(int*) (targetSlot + 2),
+					ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32, targetSlot->entity_id.s32,
 					    0, 0, (char*) 0x6a5ad0);
-					he_AssignActionSlot(0, 0, *(unsigned short*) actor, action);
+					he_AssignActionSlot(0, 0, actor->entity_index.u16, action);
 				} else {
 					*(int*) memberPtr = -1;
 				}
@@ -120,14 +123,14 @@ void __cdecl he_UpdateRobberyAction(char* action)
 			dmg = gm_ConvertUnitsToAmount(damage, gm_ActiveTownIndex);
 			io_FormatTextBuffer(buf, 0x1a6a, dmg);
 			he_MessageBoxQuickjump(*(int*) ((char*) 0x7f4ca4 + *(unsigned short*) (action + 8) * 0x21c),
-			    -1, buf, 0, 0x5ec, *(int*) (ent + 1), -1, 0, 0);
+			    -1, buf, 0, 0x5ec, ent->entity_id.s32, -1, 0, 0);
 			cm_RequestMoveCredits(*(int*) ((char*) 0x7f4ca4 + *(unsigned short*) (action + 8) * 0x21c),
 			    -1, gm_ActiveTownIndex, dmg);
 		}
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime(action + 0x52, 0, 2, 0);
 		*(int*) (action + 0x84) = cm_SendSetHE(-1, action);
-		sprintf(text, (char*) 0x6a5ac0, *(int*) (ent + 1));
+		sprintf(text, (char*) 0x6a5ac0, ent->entity_id.s32);
 		return;
 	case 0:
 		ent = gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0xac));
@@ -142,10 +145,10 @@ ent0:
 		for (i = 4; i != 0; i--) {
 			if (*(int*) memberPtr != -1) {
 				actor = gm_LookupEntityRecordById(*(int*) memberPtr);
-				if (actor != 0 && *(int*) (actor + 0x184) != 0) {
-					he_AssignActionSlot(0, 0, *(unsigned short*) actor, action);
+				if (actor != 0 && actor->f_184.s32 != 0) {
+					he_AssignActionSlot(0, 0, actor->entity_index.u16, action);
 					cm_SendCancelCharacterActions(*(int*) memberPtr);
-					ch_StartMovement(*(int*) memberPtr, *(int*) (ent + 1), -1, 0, 1,
+					ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32, -1, 0, 1,
 					    (char*) 0x6a5ad0);
 				} else {
 					*(int*) memberPtr = -1;
@@ -153,7 +156,7 @@ ent0:
 			}
 			memberPtr += 4;
 		}
-		sprintf(text, (char*) 0x6a5ab0, *(int*) (ent + 1));
+		sprintf(text, (char*) 0x6a5ab0, ent->entity_id.s32);
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime(action + 0x52, 0, 2, 0);
 		*(int*) (action + 0x84) = cm_SendSetHE(2, action);
@@ -164,8 +167,8 @@ ent0:
 		do {
 			if (*(int*) memberPtr != -1) {
 				actor = gm_LookupEntityRecordById(*(int*) memberPtr);
-				if (actor != 0 && *(int*) (actor + 0x184) != 0
-				    && *(int*) (*(int*) (actor + 0x184) + 0x128) != 0) {
+				if (actor != 0 && actor->f_184.s32 != 0
+				    && *(int*) (actor->f_184.s32 + 0x128) != 0) {
 					return;
 				}
 			}
@@ -182,8 +185,8 @@ ent0:
 		do {
 			if (*(int*) memberPtr != -1) {
 				actor = gm_LookupEntityRecordById(*(int*) memberPtr);
-				if (actor != 0 && *(int*) (actor + 0x184) != 0
-				    && *(int*) (*(int*) (actor + 0x184) + 0x128) != 0) {
+				if (actor != 0 && actor->f_184.s32 != 0
+				    && *(int*) (actor->f_184.s32 + 0x128) != 0) {
 					gm_AddTime(action + 0x52, 0, 4, 0);
 					*(int*) (action + 0x84) = cm_SendSetHE(0x400, action);
 					return;
@@ -218,16 +221,16 @@ ent0:
 			for (i = 4; i != 0; i--) {
 				if (*(int*) memberPtr != -1) {
 					actor = gm_LookupEntityRecordById(*(int*) memberPtr);
-					if (actor != 0 && *(int*) (actor + 0x184) != 0) {
+					if (actor != 0 && actor->f_184.s32 != 0) {
 						char gest[3][0x20] = {
 							"gestik/kopf_kratzen",
 							"gestik/durch_haar_fahr",
 							"gestik/kinn_kratzen"
 						};
 
-						he_AssignActionSlot(0, 0, *(unsigned short*) actor, action);
+						he_AssignActionSlot(0, 0, actor->entity_index.u16, action);
 						cm_SendCancelCharacterActions(*(int*) memberPtr);
-						ch_StartMovement(*(int*) memberPtr, *(int*) (ent + 1),
+						ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32,
 						    -1, 0, 1, (char*) 0x6a5ad0);
 						cm_RequestPlayAnimation(*(int*) memberPtr,
 						    gest[gm_RandomMod(3) & 0xffff],
@@ -241,7 +244,7 @@ ent0:
 			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 			gm_AddTime(action + 0x52, 0, 2, 0);
 			*(int*) (action + 0x84) = cm_SendSetHE(2, action);
-			sprintf(text, (char*) 0x6a5a8c, *(int*) (ent + 1));
+			sprintf(text, (char*) 0x6a5a8c, ent->entity_id.s32);
 			return;
 		}
 		if (gm_GetElapsedMinutes(action + 0x44, (char*) 0x7f4c00) > 0x1e0) {

@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 extern char* sv_SelectedBuilding;
 #include "../../DieGildeAddOn/game/game_data.h"
 #ifdef REBREW_GOLD
@@ -26,7 +27,7 @@ int __cdecl he_FindActionMetaName(char*, int, char*);
 int __cdecl cm_GetCommandStatus(unsigned int);
 int __cdecl evt_FindScriptById(int);
 void __cdecl evt_RequestScriptExit(void*);
-char* __cdecl evt_LoadScript(char*);
+EVT_SCRIPT_RECORD* __cdecl evt_LoadScript(char*);
 typedef struct VFS_FILE VFS_FILE;
 typedef struct VFS_DIR VFS_DIR;
 VFS_FILE* __cdecl vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
@@ -56,7 +57,7 @@ void __cdecl d3_UpdateBuildingSceneScripts(unsigned char* building)
 	char* p;
 	char* h;
 	char* s;
-	char* script;
+	EVT_SCRIPT_RECORD* script;
 	void* found;
 	char job[0x60];
 	char name[0x80];
@@ -210,9 +211,9 @@ void __cdecl d3_UpdateBuildingSceneScripts(unsigned char* building)
 						sprintf(sp, "sp_%i", *(int*) (ent + 4));
 						script = evt_LoadScript(path);
 						if (script != 0) {
-							evt_CallScriptFunction(script, 1, sp);
-							*(int*) (script + 0xc94) = (int) info;
-							*(int*) (info + 0x28) = *(int*) (script + 0x100);
+							evt_CallScriptFunction((char *) script, 1, sp);
+							script->f_c94 = (int) info;
+							*(int*) (info + 0x28) = script->f_100;
 						}
 					}
 				}

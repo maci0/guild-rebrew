@@ -13,6 +13,8 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern unsigned short gm_GameTimeHour;
 extern unsigned char* lpGebaeudePROT;
 
@@ -20,44 +22,44 @@ unsigned short __cdecl gm_RandomMod(int n);
 void __cdecl gv_AssignGraveyardField(char* o);
 
 /* ADDRESS: GOLDDE 0x00476310 */
-void __cdecl ai_TryHireWorker(char* e)
+void __cdecl ai_TryHireWorker(ENTITY_SLOT* e)
 {
 	short k;
-	char* o;
+	BUILDING_RECORD* o;
 	unsigned char kind;
 	int n;
 	int i;
 
 	k = (*(short*)&gm_GameTimeHour);
 	if (k != 7 && k != 12 && k != 18) {
-		*(int*) (e + 0x1b4) &= ~0x40;
+		e->f_1b4.s32 &= ~0x40;
 		return;
 	}
-	if (*(int*) (e + 0x1b4) & 0x40) {
+	if (e->f_1b4.s32 & 0x40) {
 		return;
 	}
-	o = *(char**) (e + 0x16c);
-	*(int*) (e + 0x1b4) |= 0x40;
-	kind = ((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (o + 0x27)].entity_state;
-	if ((kind == 6 || kind == 7) && !(*(int*) (e + 0x1b4) & 2)) {
+	o = (BUILDING_RECORD*) e->home_building.p;
+	e->f_1b4.s32 |= 0x40;
+	kind = ((ENTITY_RECORD*)gm_EntitySlotTable)[o->slot_index.u16].entity_state;
+	if ((kind == 6 || kind == 7) && !(e->f_1b4.s32 & 2)) {
 		return;
 	}
 	n = 0;
 	for (i = 0; i < 768; i++) {
-		if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_index != 0xffff && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].unk_16c == o && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].unk_165[0] != 0) {
+		if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_index != 0xffff && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].unk_16c == ((char *) o) && ((ENTITY_RECORD*)gm_EntitySlotTable)[i].unk_165[0] != 0) {
 			n++;
 		}
 	}
-	if (n >= ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) o].capacity_232 + ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) o].capacity_231) {
+	if (n >= ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[o->type.u8].capacity_232 + ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[o->type.u8].capacity_231) {
 		return;
 	}
 	if (n != 0) {
-		if (e[0x1c8] & 8) {
+		if (e->f_1c8.c & 8) {
 			return;
 		}
 		if (gm_RandomMod(0x48) < (0x12 - n) * 2) {
 			return;
 		}
 	}
-	gv_AssignGraveyardField(*(char**) (e + 0x16c));
+	gv_AssignGraveyardField(e->home_building.p);
 }

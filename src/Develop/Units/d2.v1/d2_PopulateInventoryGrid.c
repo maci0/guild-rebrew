@@ -1,5 +1,6 @@
 
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct {
 	int icon;
 	int label;
@@ -65,7 +66,7 @@ int __cdecl d2_PopulateInventoryGrid(int list, Row* rows, int a3, int a4, char s
 	int changed;
 	int result;
 	unsigned short* p;
-	char* q;
+	OBJECT_INSTANCE* q;
 	Row* r;
 	int key;
 	int i;
@@ -120,9 +121,9 @@ int __cdecl d2_PopulateInventoryGrid(int list, Row* rows, int a3, int a4, char s
 		}
 		ent = d2_GetControlValue(r->icon);
 		r->ent = ent;
-		q = (char*) gm_QueryEntities(list, 1, 0, r->key);
-		if (q != 0 && gm_AmountToTradeUnits(*(int*) (q + 0xe), r->key) != 0) {
-			amount = gm_AmountToTradeUnits(*(int*) (q + 0xe), r->key);
+		q = (OBJECT_INSTANCE*) gm_QueryEntities(list, 1, 0, r->key);
+		if (q != 0 && gm_AmountToTradeUnits(q->f_e, r->key) != 0) {
+			amount = gm_AmountToTradeUnits(q->f_e, r->key);
 			d2_SetElementValue(r->icon, 0, amount, ent);
 			io_FormatTextBuffer(buf, (int) g_6aac70, amount, d2_ObjektNameTable[r->key * 2]);
 			d2_SetLabelText(r->label, buf);

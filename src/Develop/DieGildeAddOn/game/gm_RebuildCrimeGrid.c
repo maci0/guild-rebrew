@@ -1,6 +1,7 @@
 #include <string.h>
 #include "game_data.h"
-void* __cdecl gm_StartFilteredEntitySearch(int a1, int a2, int a3);
+#include "Develop/DieGildeAddOn/game/building_record.h"
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a1, int a2, int a3);
 int __cdecl gm_PosToStatsGrid(char* a1, int* a2, int* a3);
 void __cdecl gm_GetLawEntry(unsigned char a1, char* a2);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -38,7 +39,7 @@ void __cdecl gm_RebuildCrimeGrid(void)
 
 	int stats[9];
 	unsigned char v3;
-	unsigned int* building;
+	BUILDING_RECORD* building;
 	float v20;
 	float v21;
 	float* v6;
@@ -59,11 +60,11 @@ void __cdecl gm_RebuildCrimeGrid(void)
 	do {
 		if (*(int*) ((char*) v12 + 0x25) != 0 && *v12 != -1) {
 			memcpy(record, v12, 0x2d);
-			building = (unsigned int*) gm_StartFilteredEntitySearch(1, 1, *(int*) (record + 0x21));
-			if (building != 0 && *(unsigned char*) building != 0) {
-				v8 = *(int*) ((char*) building + 0x61);
+			building = gm_StartFilteredEntitySearch(1, 1, *(int*) (record + 0x21));
+			if (building != 0 && building->type.u8 != 0) {
+				v8 = building->f_61.s32;
 				if (v8 != 0) {
-					v3 = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) building].category;
+					v3 = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[building->type.u8].category;
 					if ((v3 < 0xb || v3 > 0xd) && v3 != 0x10) {
 						if (gm_PosToStatsGrid((char*) v8 + 0x4c, &v15, &v14) != 0) {
 							gm_GetLawEntry(record[0x1c], (char*) stats);

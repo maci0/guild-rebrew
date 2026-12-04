@@ -1,5 +1,6 @@
 #include <math.h>
 
+#include "Develop/Units/d3/d3_floor_cell.h"
 typedef struct IDev IDev;
 // SIZE 0x158
 typedef struct IDevVtbl {
@@ -38,7 +39,7 @@ void __cdecl d3_SetRenderMaterialState(int, int, int, int, int);
 #endif
 /* ADDRESS: GOLDTL 0x00440870 */
 /* ADDRESS: GOLDDE 0x00439230 */
-void __cdecl d3_RenderFloorCellWater(char* o, char* c)
+void __cdecl d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* c)
 {
 	char* m;
 	char* map;
@@ -74,8 +75,8 @@ void __cdecl d3_RenderFloorCellWater(char* o, char* c)
 	float d;
 
 	m = o;
-	if (m == 0 || c == 0 || *(char*) (c + 0x1ee) == 0 || *(char*) (c + 0x1bc) == 0
-	    || *(int*) (c + 0x1a0) == 0 || *(int*) (c + 0x1a4) == 0) {
+	if (m == 0 || c == 0 || c->f_1ee == 0 || c->f_1bc == 0
+	    || c->f_1a0.s32 == 0 || c->f_1a4.s32 == 0) {
 		return;
 	}
 	v[0] = *(float*) ADDR_1042160;
@@ -87,8 +88,8 @@ void __cdecl d3_RenderFloorCellWater(char* o, char* c)
 	bmp = *(char**) (m + 0x18);
 	mask = *(int*) (m + 0xc);
 	stride = *(int*) m;
-	((IDev*) *(void**) (c + 0x1a4))->v->Lock((IDev*) *(void**) (c + 0x1a4), 0, 0, (void**) &o, 0x2000);
-	map = *(char**) (c + 0x1b8);
+	((IDev*) c->f_1a4.vp)->v->Lock((IDev*) c->f_1a4.vp, 0, 0, (void**) &o, 0x2000);
+	map = c->f_1b8;
 	t = (int*) (map + 0xc);
 	e = (int*) (map + 4);
 	if (*e >= 0) {
@@ -177,24 +178,24 @@ void __cdecl d3_RenderFloorCellWater(char* o, char* c)
 			}
 		} while (1);
 	}
-	((IDev*) *(void**) (c + 0x1a4))->v->Unlock((IDev*) *(void**) (c + 0x1a4));
-	*(int*) 0x10432a8 = *(int*) 0x10432a8 + *(int*) (c + 0x1b0);
-	*(int*) 0x1042a08 = *(int*) 0x1042a08 + *(int*) (c + 0x1b0);
-	*(int*) 0x1042a04 = *(int*) 0x1042a04 + *(int*) (c + 0x1ac);
-	*(int*) 0x1052bac = *(int*) 0x1052bac + *(int*) (c + 0x1ac);
+	((IDev*) c->f_1a4.vp)->v->Unlock((IDev*) c->f_1a4.vp);
+	*(int*) 0x10432a8 = *(int*) 0x10432a8 + c->f_1b0;
+	*(int*) 0x1042a08 = *(int*) 0x1042a08 + c->f_1b0;
+	*(int*) 0x1042a04 = *(int*) 0x1042a04 + c->f_1ac;
+	*(int*) 0x1052bac = *(int*) 0x1052bac + c->f_1ac;
 	((IDev*) *(void**) 0x6b5de0)->v->f_130((IDev*) *(void**) 0x6b5de0, 0x142);
-	((IDev*) *(void**) 0x6b5de0)->v->f_14c((IDev*) *(void**) 0x6b5de0, 0, *(void**) (c + 0x1a4), 0x18);
-	((IDev*) *(void**) 0x6b5de0)->v->f_154((IDev*) *(void**) 0x6b5de0, *(void**) (c + 0x1a0), 0);
-	for (i = 0; i < *(int*) (c + 0x1a8); i++) {
-		ent = *(char**) (*(char**) (c + 0x1b4) + i * 0x14 + 0x10);
+	((IDev*) *(void**) 0x6b5de0)->v->f_14c((IDev*) *(void**) 0x6b5de0, 0, c->f_1a4.vp, 0x18);
+	((IDev*) *(void**) 0x6b5de0)->v->f_154((IDev*) *(void**) 0x6b5de0, c->f_1a0.vp, 0);
+	for (i = 0; i < c->f_1a8; i++) {
+		ent = *(char**) (c->f_1b4 + i * 0x14 + 0x10);
 		obj = *(char**) (ent + 4);
 		d3_SetRenderMaterialState(*((unsigned char*) ent + 8), *((unsigned char*) ent + 0xa) & 1, 0,
 		             (*((unsigned char*) ent + 0xa) >> 1) & 1, 0);
 		((IDev*) *(void**) 0x6b5de0)->v->f_c8((IDev*) *(void**) 0x6b5de0, 0x2f, 0);
 		((IDev*) *(void**) 0x6b5de0)->v->f_f4((IDev*) *(void**) 0x6b5de0, 0, *(int*) (obj + 0x50));
 		((IDev*) *(void**) 0x6b5de0)->v->f_11c(
-		    (IDev*) *(void**) 0x6b5de0, 4, *(int*) (*(char**) (c + 0x1b4) + i * 0x14),
-		    *(int*) (*(char**) (c + 0x1b4) + i * 0x14 + 4), *(int*) (*(char**) (c + 0x1b4) + i * 0x14 + 8),
-		    *(int*) (*(char**) (c + 0x1b4) + i * 0x14 + 0xc));
+		    (IDev*) *(void**) 0x6b5de0, 4, *(int*) (c->f_1b4 + i * 0x14),
+		    *(int*) (c->f_1b4 + i * 0x14 + 4), *(int*) (c->f_1b4 + i * 0x14 + 8),
+		    *(int*) (c->f_1b4 + i * 0x14 + 0xc));
 	}
 }

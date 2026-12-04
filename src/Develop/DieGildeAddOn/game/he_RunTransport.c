@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #if defined(REBREW_GOLDDE)
 #define TRANSPORT_GAME_TIME ((*(pos14_7f4c00*) 0x79cca0))
 #define TRANSPORT_ENTITY_SLOTS (((Slot21c*) 0x79cd40))
@@ -58,7 +60,7 @@ extern char g_6a63ec[];
 extern char g_6a63dc[];
 
 char *__cdecl gm_StartFilteredEntitySearch(int, ...);
-char *__cdecl gm_FindRecordById(int);
+OBJECT_INSTANCE*__cdecl gm_FindRecordById(int);
 char *__cdecl gm_SearchTable67(int);
 void __cdecl gm_ResolveEntityById(int, void *, int, int);
 unsigned short __cdecl gm_RandomMod(int);
@@ -71,7 +73,7 @@ void __cdecl cm_RequestSysMessage(int, void *);
 void __cdecl cm_SendKillTransporter(int);
 int __cdecl gm_AddTime(char *, int, int, int);
 int __cdecl gm_CompareGameTime(char *, int);
-char *__cdecl gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE*__cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl gm_GetBuildingTechEffect(char *, int, int);
 void __cdecl gm_ChangeObjektZustand(char *, int);
 void __cdecl io_FormatTextBuffer(char *, int, ...);
@@ -91,10 +93,10 @@ int __cdecl gm_IsGebaeudeOpen(char *, int, int);
 /* ADDRESS: GOLDDE 0x00544c40 */
 void __cdecl he_RunTransport(char *e)
 {
-	char *p44;
+	BUILDING_RECORD* p44;
 	char *p45;
-	char *pB0;
-	char *pB4;
+	OBJECT_INSTANCE* pB0;
+	BUILDING_RECORD* pB4;
 	char *q;
 	char *r;
 	char c;
@@ -110,10 +112,10 @@ void __cdecl he_RunTransport(char *e)
 		}
 		*(int *)(e + 0x84) = -1;
 	}
-	p44 = (char *)gm_StartFilteredEntitySearch(1, 0, 0x44);
+	p44 = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 0, 0x44);
 	p45 = (char *)gm_StartFilteredEntitySearch(1, 0, 0x45);
 	q = (char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(e + 0xb0));
-	pB4 = (char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(e + 0xb4));
+	pB4 = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int *)(e + 0xb4));
 	if (p44 == 0 || q == 0 || pB4 == 0 || p45 == 0) {
 		*(int *)(e + 0x70) = -1;
 	}
@@ -251,7 +253,7 @@ void __cdecl he_RunTransport(char *e)
 		if ((*(unsigned char *)(e + 0x78) & 2) == 0) {
 			break;
 		}
-		r = (char *)gm_GetChainNodeAtIndex(*(int *)(pB0 + 0x29), *(int *)(pB0 + 0x2d));
+		r = (char *)gm_GetChainNodeAtIndex(pB0->f_29.s32, pB0->f_2d.s32);
 		if (r == 0) {
 			goto ret_minus1;
 		}
@@ -274,11 +276,11 @@ void __cdecl he_RunTransport(char *e)
 		return;
 	case -2:
 		he_SetActionSubject(e, *TRANSPORT_CITY_ENTITY);
-		if (*(int *)(e + 0xc4) == *(int *)(p44 + 1)) {
+		if (*(int *)(e + 0xc4) == p44->entity_id.s32) {
 			*(int *)(e + 0x84) = cm_SendSetHE(1, e);
 			return;
 		}
-		if (*(int *)(e + 0xc4) == *(int *)(pB4 + 1)) {
+		if (*(int *)(e + 0xc4) == pB4->entity_id.s32) {
 			goto ret_minus1;
 		}
 		if (*(int *)(e + 0xc4) != *(int *)(q + 1)) {

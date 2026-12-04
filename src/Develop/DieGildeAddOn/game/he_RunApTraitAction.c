@@ -1,5 +1,7 @@
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #pragma pack(push, 1)
 
 
@@ -24,7 +26,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 int __cdecl cm_GetCommandStatus(int id);
 void __cdecl he_FreeAction(char* t);
-char* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl cm_SendSetHE(int a1, char* e);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
@@ -36,8 +38,8 @@ void __cdecl he_RunApTraitAction(char* t)
 {
 	char buf[0x100];
 	ENTITY_RECORD* e;
-	char* p;
-	char* q;
+	ENTITY_SLOT* p;
+	ENTITY_TABLE_ENTRY* q;
 
 	if (*(int*) (t + 0x70) == -2 || *(int*) (t + 0x70) == -1) {
 		he_FreeAction(t);
@@ -62,7 +64,7 @@ void __cdecl he_RunApTraitAction(char* t)
 		io_FormatTextBuffer(buf, 0x1a9e, e->entity_index);
 		*(int*) (t + 0x70) = (unsigned char) (++t[0xba]) >= 5;
 		*(short*) (t + 0x56) += 0x18;
-		he_RegisterApEvent(*(unsigned short*) p, buf, 0, -*(int*) (t + 0xb4));
+		he_RegisterApEvent(p->entity_index.u16, buf, 0, -*(int*) (t + 0xb4));
 		return;
 	case 1:
 		e = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (t + 8)]);
@@ -73,10 +75,10 @@ void __cdecl he_RunApTraitAction(char* t)
 			return;
 		}
 		io_FormatTextBuffer(buf, 0x1a9f, e->entity_index);
-		he_PostEntityMessage(*(int*) (p + 4), *(int*) (p + 4), buf, 0, 0x5f4, 0);
-		q = (char*) gm_GetEntityTableEntry((char*) (p));
+		he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, 0, 0x5f4, 0);
+		q = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((char*) (p));
 		if (q != 0) {
-			(*(int*) (q + 0x64))++;
+			(q->f_64)++;
 		}
 		*(pos14_7f4c00*) (t + 0x52) = (*(pos14_7f4c00*) &gm_GameTime);
 		cm_SendSetHE(-1, t);

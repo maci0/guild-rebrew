@@ -5,6 +5,8 @@
 
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct House {
 	char pad0[0x21c];
 } House;
@@ -26,8 +28,8 @@ extern char g_6a656c[];
 unsigned char* __cdecl gm_LookupEntityRecordById(int id);
 unsigned short __cdecl gm_RandomMod(int);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 
 int __cdecl ai_FindEntityInFavorRange(House* h, int kind, __int64 f, int c, float r, int* out);
 int __cdecl gm_CheckPrivilege(int k, House* h, Query* q);
@@ -43,8 +45,8 @@ int __cdecl cm_SendSetHE(int, char*);
 void __cdecl he_InitSpionage(char* u)
 {
 	Query q;
-	char* o;
-	char* e;
+	BUILDING_RECORD* o;
+	HE_ACTION_RECORD* e;
 	unsigned char* p;
 	House* h;
 	int close;
@@ -69,11 +71,11 @@ void __cdecl he_InitSpionage(char* u)
 	*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
 	for (e = he_StartHandlungSearch(1, 0, 0x18); e != 0; e = he_fn_Handlung()) {
-		if (*(unsigned short*) (u + 8) == *(unsigned short*) (e + 8) && *(int*) (e + 4) != *(int*) (u + 4) && *(int*) (e + 0xc4) == *(int*) (u + 0xc4)) {
+		if (*(unsigned short*) (u + 8) == e->house && e->serial != *(int*) (u + 4) && e->f_c4.s32 == *(int*) (u + 0xc4)) {
 			*(int*) (u + 0x84) = cm_SendSetHE(-1, u);
 			return;
 		}
-		if (*(int*) (e + 0xd8) != -1) {
+		if (e->f_d8 != -1) {
 			count++;
 		}
 	}
@@ -103,7 +105,7 @@ void __cdecl he_InitSpionage(char* u)
 	}
 	cm_SendLogAction(g_67ed14);
 	if (close != 0) {
-		*(int*) (u + 0xd8) = cm_SendAllocCharacter(0x11, *(int*) (o + 1), -1, 0, 0, 0, g_6a656c);
+		*(int*) (u + 0xd8) = cm_SendAllocCharacter(0x11, o->entity_id.s32, -1, 0, 0, 0, g_6a656c);
 		r = cm_SendSetHE(0, u);
 	} else {
 		*(pos14_7f4c00*) (u + 0x52) = *(pos14_7f4c00*) (u + 0xc8);

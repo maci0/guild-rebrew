@@ -1,5 +1,6 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 unsigned short __cdecl gm_RandomMod(int n);
-char* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 void __cdecl cm_AppendPacketFieldDelta(int a, int b, int off, int* v);
 void __cdecl cm_RequestChangeAttribute(void);
@@ -11,7 +12,7 @@ char* __cdecl gm_SelectEntityHeir(char* e)
 {
 	char* pick;
 	char* list[5];
-	char* t;
+	ENTITY_SLOT* t;
 	int cnt;
 	int n;
 	int i;
@@ -24,8 +25,8 @@ char* __cdecl gm_SelectEntityHeir(char* e)
 		t = gm_LookupEntityRecordById(((int*) (e + 0x68))[i]);
 		if (t != 0) {
 			cnt++;
-			if (*(unsigned char*) (t + 8) > 0 && *(unsigned short*) (t + 0xa) > 0xb) {
-				list[n] = t;
+			if (t->health.u8 > 0 && t->profession_type > 0xb) {
+				list[n] = (char *) t;
 				n++;
 			}
 		}
@@ -43,21 +44,21 @@ char* __cdecl gm_SelectEntityHeir(char* e)
 			t = gm_LookupEntityRecordById(*(int*) (e + 0x5c));
 			v = -1;
 			if (t != 0) {
-				cm_BeginPacketFieldDelta(t, *(int*) (t + 4));
+				cm_BeginPacketFieldDelta((char *) t, t->entity_id.s32);
 				cm_AppendPacketFieldDelta(4, 1, 0x5c, &v);
 				cm_RequestChangeAttribute();
 			}
 			for (i = 0; i < 5; i++) {
 				t = gm_LookupEntityRecordById(((int*) (e + 0x68))[i]);
 				if (t != 0) {
-					if (*(int*) (t + 0x60) == *(int*) (e + 4)) {
+					if (t->f_60 == *(int*) (e + 4)) {
 						k = 1;
-					} else if (*(int*) (t + 0x64) == *(int*) (e + 4)) {
+					} else if (t->f_64 == *(int*) (e + 4)) {
 						k = 2;
 					} else {
 						continue;
 					}
-					cm_BeginPacketFieldDelta(t, *(int*) (t + 4));
+					cm_BeginPacketFieldDelta((char *) t, t->entity_id.s32);
 					cm_AppendPacketFieldDelta(4, 1, k * 4 + 0x5c, &v);
 					cm_RequestChangeAttribute();
 				}
@@ -66,8 +67,8 @@ char* __cdecl gm_SelectEntityHeir(char* e)
 		return 0;
 	}
 	t = gm_LookupEntityRecordById(*(int*) (e + 0x5c));
-	if (t != 0 && *(unsigned char*) (t + 8) > 0 && *(unsigned char*) (t + 2) > 1 && *(unsigned char*) (t + 2) < 10 && (*(int*) (t + 0x1c8) & 0x40000) == 0) {
-		return t;
+	if (t != 0 && t->health.u8 > 0 && t->entity_state.u8 > 1 && t->entity_state.u8 < 10 && (t->f_1c8.s32 & 0x40000) == 0) {
+		return (char *) t;
 	}
 	if (pick != 0 && *(unsigned char*) (pick + 2) > 1 && *(unsigned char*) (pick + 2) < 10) {
 		return pick;

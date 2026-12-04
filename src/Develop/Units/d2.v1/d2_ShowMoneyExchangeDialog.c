@@ -1,5 +1,6 @@
 /* Dialog pump at 0x005a59d0. */
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct {
 	int sel;
 	int pad4[2];
@@ -72,7 +73,7 @@ char* __cdecl itoa(int, char*, int);
 #endif
 /* ADDRESS: GOLDTL 0x005a59d0 */
 /* ADDRESS: GOLDDE 0x0058a6e0 */
-int __cdecl d2_ShowMoneyExchangeDialog(char* a0)
+int __cdecl d2_ShowMoneyExchangeDialog(BUILDING_RECORD* a0)
 {
 	int v1, v2, v3, v4, v5, v6, v7, dialogId;
 	int v17, v18, v19;
@@ -122,8 +123,8 @@ int __cdecl d2_ShowMoneyExchangeDialog(char* a0)
 	d2_SetForm(dialogId, 1);
 	io_AppendText((char*) (0x18f5));
 	d2_SetForm(dialogId, 2);
-	io_AppendText((char*) (0x18f6), *(int*)(a0 + 0x69),
-		*(unsigned short*)(gm_ActiveTownIndex * 0x2f4 + ADDR_8680B4) * 2 + 0x9a8, *(int*)(a0 + 0x6d));
+	io_AppendText((char*) (0x18f6), a0->f_69.s32,
+		*(unsigned short*)(gm_ActiveTownIndex * 0x2f4 + ADDR_8680B4) * 2 + 0x9a8, a0->f_6d);
 	d2_SetMouseTooltip(g_14ab6fc);
 	d2_SetOverlayAnimation(0, 0);
 	v29 = -1;
@@ -143,7 +144,7 @@ int __cdecl d2_ShowMoneyExchangeDialog(char* a0)
 		}
 		ResetDisplayCounters();
 		if (v31 != 2) {
-			v29 = d2_PopulateInventoryGrid(*(int*)(a0 + 0x5d), ownRows, dialogId, 5, 1);
+			v29 = d2_PopulateInventoryGrid(a0->f_5d.s32, ownRows, dialogId, 5, 1);
 			if (v29 != -1) {
 				if (!d2_HoverTextBuffer || !v31) {
 					io_FormatTextBuffer(buf, 0x18fa, ownRows[v29].x14, ownRows[v29].val * 2 + 0x9a8);
@@ -217,9 +218,9 @@ int __cdecl d2_ShowMoneyExchangeDialog(char* a0)
 				v3 = ownRows[v30].val;
 				if (v2 != v3) {
 					v4 = ownRows[v30].x14;
-					factor = (float) (*(int*)(a0 + 0x6d) * 0.01);
+					factor = (float) (a0->f_6d * 0.01);
 					value = (float) gm_TradeUnitsToAmount(v4, v3);
-					if (gm_LocalPlayerSlot != *(unsigned short*)(a0 + 0x27)) {
+					if (gm_LocalPlayerSlot != a0->slot_index.u16) {
 						fee = value * factor;
 						v17 = gm_TradeUnitsToAmount(1, v3);
 						if (!((float) v17 < fee)) fee = (float) gm_TradeUnitsToAmount(1, v3);
@@ -234,12 +235,12 @@ int __cdecl d2_ShowMoneyExchangeDialog(char* a0)
 						cm_SendLogAction(g_6aac7c);
 						cm_SendSellObjekt(-1, *(int*)(gm_LocalPlayerSlot * 0x21c + 0x7f4ca4), v2, v28, gm_ActiveTownIndex, 0);
 						cm_SendSellObjekt(*(int*)(gm_LocalPlayerSlot * 0x21c + 0x7f4ca4), -1, v3, (int) (v17 - fee), gm_ActiveTownIndex, 0);
-						cm_SendSellObjekt(-1, *(int*)(a0 + 1), v3, v17, gm_ActiveTownIndex, 0);
-						cm_SendSellObjekt(*(int*)(a0 + 1), -1, v2, (int) (v17 + fee), gm_ActiveTownIndex, 0);
+						cm_SendSellObjekt(-1, a0->entity_id.s32, v3, v17, gm_ActiveTownIndex, 0);
+						cm_SendSellObjekt(a0->entity_id.s32, -1, v2, (int) (v17 + fee), gm_ActiveTownIndex, 0);
 						v5 = cm_SendTraceEnd(g_6aac7c);
 						while (!cm_GetCommandStatus(v5)) main_RunFrameLoop(0, 0x677c7);
 						d2_PopulateInventoryGrid(*(int*)(gm_LocalPlayerSlot * 0x21c + 0x7f4e18), globRows, dialogId, 4, 1);
-						d2_PopulateInventoryGrid(*(int*)(a0 + 0x5d), ownRows, dialogId, 5, 1);
+						d2_PopulateInventoryGrid(a0->f_5d.s32, ownRows, dialogId, 5, 1);
 						d2_ShowStatusBanner(g_14ab718);
 						d2_ClearSelectedControl();
 						for (v15 = 0; v15 < 0x1c0; v15 += 0x1c) {
@@ -258,8 +259,8 @@ int __cdecl d2_ShowMoneyExchangeDialog(char* a0)
 					v4 = globRows[v30].x14;
 					v1 = ownRows[v16].x18 < v4 ? ownRows[v16].x18 : v4;
 					value = (float) gm_TradeUnitsToAmount(v1, v2);
-					if (gm_LocalPlayerSlot != *(unsigned short*)(a0 + 0x27)) {
-						fee = (float) (*(int*)(a0 + 0x6d) * 0.01 * value);
+					if (gm_LocalPlayerSlot != a0->slot_index.u16) {
+						fee = (float) (a0->f_6d * 0.01 * value);
 						v17 = gm_TradeUnitsToAmount(1, v3);
 						if (!((float) v17 < fee)) fee = (float) gm_TradeUnitsToAmount(1, v3);
 					} else fee = 0.0f;
@@ -271,12 +272,12 @@ int __cdecl d2_ShowMoneyExchangeDialog(char* a0)
 						cm_SendSellObjekt(-1, *(int*)(gm_LocalPlayerSlot * 0x21c + 0x7f4ca4), v3, v28, gm_ActiveTownIndex, 0);
 						v17 = (int) (value - fee);
 						cm_SendSellObjekt(*(int*)(gm_LocalPlayerSlot * 0x21c + 0x7f4ca4), -1, v2, v17, gm_ActiveTownIndex, 0);
-						cm_SendSellObjekt(-1, *(int*)(a0 + 1), v2, v17, gm_ActiveTownIndex, 0);
-						cm_SendSellObjekt(*(int*)(a0 + 1), -1, v3, v28, gm_ActiveTownIndex, 0);
+						cm_SendSellObjekt(-1, a0->entity_id.s32, v2, v17, gm_ActiveTownIndex, 0);
+						cm_SendSellObjekt(a0->entity_id.s32, -1, v3, v28, gm_ActiveTownIndex, 0);
 						v5 = cm_SendTraceEnd(g_6aac7c);
 						while (!cm_GetCommandStatus(v5)) main_RunFrameLoop(0, 0x677c7);
 						d2_PopulateInventoryGrid(*(int*)(gm_LocalPlayerSlot * 0x21c + 0x7f4e18), globRows, dialogId, 4, 1);
-						d2_PopulateInventoryGrid(*(int*)(a0 + 0x5d), ownRows, dialogId, 5, 1);
+						d2_PopulateInventoryGrid(a0->f_5d.s32, ownRows, dialogId, 5, 1);
 						d2_ShowStatusBanner(g_14ab718);
 						d2_ClearSelectedControl();
 						for (v15 = 0; v15 < 0x1c0; v15 += 0x1c) {

@@ -1,4 +1,5 @@
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 /* ADDRESS: GOLDTL 0x0050dfd0 */
 /* 52 native calls supply an unused second dword; int is an inferred carrier. */
 /* ADDRESS: GOLDDE 0x004f8d20 */
@@ -34,16 +35,16 @@ extern int __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl gm_GetFreeStorageSlotCapacity(STORAGE_SLOT* slot, int itemId, int maxAmount)
 {
     int total;
-    unsigned short* found;
+    OBJECT_INSTANCE* found;
     int i;
 
     total = gm_GetStorageSlotCapacity((char*) slot, itemId);
-    found = gm_QueryEntities(slot->id, 1, 0, itemId);
+    found = (OBJECT_INSTANCE*) gm_QueryEntities(slot->id, 1, 0, itemId);
     if (found != 0) {
-        if (total - *(int*) ((char*) found + 0xe) > maxAmount) {
+        if (total - found->f_e > maxAmount) {
             return maxAmount;
         }
-        return total - *(int*) ((char*) found + 0xe);
+        return total - found->f_e;
     }
     i = 0;
     if (gm_QueryEntities(slot->id, 1, 5) != 0) {

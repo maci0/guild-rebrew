@@ -1,5 +1,6 @@
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Blk24 {
 	unsigned char kind;
 	char pad1[3];
@@ -27,7 +28,7 @@ typedef struct Rec6 {
 
 extern unsigned char gm_ActiveTownIndex;
 
-unsigned char* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl gm_IsNpcEntityState(unsigned char* p);
 void __cdecl gm_CalcStudiumOffers(char* e, Share* out);
 Rec6 __cdecl gm_GetStatRecord(int idx);
@@ -41,7 +42,7 @@ int __cdecl ai_StartStudium(int a1, char* actor, int a3, Blk24* o1, Blk24* o2)
 {
 	Share sh[3];
 	Rec6 s;
-	unsigned char* p;
+	ENTITY_SLOT* p;
 	unsigned char* best;
 	int i;
 	int k;
@@ -55,10 +56,10 @@ int __cdecl ai_StartStudium(int a1, char* actor, int a3, Blk24* o1, Blk24* o2)
 	if (actor[2] != 5) {
 		p = gm_LookupEntityRecordById(*(int*) (actor + 0x5c));
 		if (p != 0) {
-			if (p[2] == 5 || p[2] == 6 || p[2] == 7) {
+			if (p->entity_state.u8 == 5 || p->entity_state.u8 == 6 || p->entity_state.u8 == 7) {
 				return 0;
 			}
-			if (p[9] == 0 && gm_IsNpcEntityState(p) != 0) {
+			if (p->gender.u8 == 0 && gm_IsNpcEntityState((unsigned char *) p) != 0) {
 				return 0;
 			}
 		}
@@ -66,8 +67,8 @@ int __cdecl ai_StartStudium(int a1, char* actor, int a3, Blk24* o1, Blk24* o2)
 	best = 0;
 	for (i = 0; i < 5; i++) {
 		p = gm_LookupEntityRecordById(((int*) (actor + 0x68))[i]);
-		if (p != 0 && p[8] > 0 && p[0x164] != 0 && !(*(int*) (p + 0x1c8) & 0x10000)) {
-			if (best == 0 || *(unsigned short*) (p + 0xa) > *(unsigned short*) (best + 0xa)) {
+		if (p != 0 && p->health.u8 > 0 && p->age.u8 != 0 && !(p->f_1c8.s32 & 0x10000)) {
+			if (best == 0 || p->profession_type > *(unsigned short*) (best + 0xa)) {
 				best = p;
 			}
 		}

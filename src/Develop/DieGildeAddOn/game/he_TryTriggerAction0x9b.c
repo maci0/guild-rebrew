@@ -4,6 +4,7 @@
 #include <string.h>
 
 // SIZE 0xf8
+#include "Develop/DieGildeAddOn/game/building_record.h"
 struct msg {
 	char pad0[4];
 	unsigned char kind;
@@ -30,7 +31,7 @@ struct msg {
 
 
 int __cdecl he_HasNoActiveAction0x9b(ENTITY_RECORD*);
-char* __cdecl gm_StartFilteredEntitySearch(int, ...);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 float __cdecl gm_RandomFloat01(void);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
@@ -44,13 +45,13 @@ int __cdecl he_TryTriggerAction0x9b(int id, ENTITY_RECORD* me)
 	float b;
 	struct msg m;
 	char text[0x400];
-	char* e;
+	BUILDING_RECORD* e;
 	ENTITY_RECORD* h;
 
 	if (he_HasNoActiveAction0x9b(me) != 0) {
 		e = gm_StartFilteredEntitySearch(1, 1, id);
 		if (e != 0) {
-			h = &((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)];
+			h = &((ENTITY_RECORD*)gm_EntitySlotTable)[e->slot_index.u16];
 			a = gm_GetEntitySkill((char*) h, 2);
 			b = gm_GetEntitySkill((char*) me, 2);
 			if (a - b * 0.5f + gm_RandomFloat01() * 0.5 < 0.8) {

@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -23,7 +24,7 @@ void __cdecl cm_SendCopyEntityData(char* msg);
 /* ADDRESS: GOLDDE 0x0048f2d0 */
 int __cdecl ai_RunUpgradeZunft(char* a1, char* a2, char* a3)
 {
-	char* resolved;
+	OBJECT_INSTANCE* resolved;
 	char* other;
 	char msg[0xf8];
 
@@ -32,7 +33,7 @@ int __cdecl ai_RunUpgradeZunft(char* a1, char* a2, char* a3)
 		if (resolved == 0) {
 			return 0;
 		}
-		cm_RequestMoveCredits(*(int*) (resolved + 2), *(int*) (a1 + 4), (*(char*)&gm_ActiveTownIndex), *(int*) (a3 + 8));
+		cm_RequestMoveCredits(resolved->entity_id.s32, *(int*) (a1 + 4), (*(char*)&gm_ActiveTownIndex), *(int*) (a3 + 8));
 		return 0x39;
 	}
 	if (*a2 == 4 && *a3 == 1) {
@@ -55,7 +56,7 @@ int __cdecl ai_RunUpgradeZunft(char* a1, char* a2, char* a3)
 		*(short*) (msg + 0x34) = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (a2 + 0xc);
 		cm_SendLogAction(g_67eb84);
-		cm_RequestMoveCredits(-1, *(int*) (resolved + 2), (*(char*)&gm_ActiveTownIndex), (int) (gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f));
+		cm_RequestMoveCredits(-1, resolved->entity_id.s32, (*(char*)&gm_ActiveTownIndex), (int) (gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f));
 		cm_SendCopyEntityData(msg);
 		cm_SendTraceEnd(g_67eb84);
 		return 0x39;

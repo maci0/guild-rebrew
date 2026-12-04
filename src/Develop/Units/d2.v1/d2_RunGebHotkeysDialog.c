@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct DialogItem {
 	char pad0[0x18];
 	int f18;
@@ -26,8 +28,8 @@ int __cdecl d2_ClearWindowChildren(int, int);
 int __cdecl d2_CreateRadioGroup(int, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_AddToRadioGroup(int, int);
-void* __cdecl gm_SearchTable67(int);
-void* __cdecl gm_FindRecordById(int);
+BUILDING_RECORD* __cdecl gm_SearchTable67(int);
+OBJECT_INSTANCE* __cdecl gm_FindRecordById(int);
 int __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl d2_ShowTxt(int, int, char*, int);
 void __cdecl d2_SelectRadioGroup(int, int);
@@ -59,8 +61,8 @@ void __cdecl d2_RunGebHotkeysDialog(void)
 	int y;
 	int i;
 	int slot;
-	unsigned char* ent;
-	unsigned short* res;
+	BUILDING_RECORD* ent;
+	OBJECT_INSTANCE* res;
 	int* row;
 	int b1;
 	int b2;
@@ -109,12 +111,12 @@ void __cdecl d2_RunGebHotkeysDialog(void)
 				item = d2_AddElementToWindow(0x10, y - 5, i + 0x769, *(int*) &d2_CurrentWindowId);
 				d2_AddToRadioGroup(last_win, item);
 				if (row[-1] != -1)
-					ent = (unsigned char*) gm_SearchTable67(row[-1]);
+					ent = gm_SearchTable67(row[-1]);
 				if (row[0] != -1)
-					res = (unsigned short*) gm_FindRecordById(row[0]);
+					res = gm_FindRecordById(row[0]);
 				if (ent != 0) {
-					d2_AddElementToWindow(0x60, y - 9, *ent + 0x427, *(int*) &d2_CurrentWindowId);
-					io_FormatTextBuffer(buf, 0x6a9b48, *(unsigned short*) &ent[0x27], ent);
+					d2_AddElementToWindow(0x60, y - 9, ent->type.u8 + 0x427, *(int*) &d2_CurrentWindowId);
+					io_FormatTextBuffer(buf, 0x6a9b48, ent->slot_index.u16, ent);
 					v3 = d2_ShowTxt(0x9c, y, buf, *(int*) &d2_CurrentWindowId);
 					((D2_CONTROL_TL*) (*(int*) &d2_Controls))[v3].width = 0x80;
 					((D2_CONTROL_TL*) (*(int*) &d2_Controls))[v3].font = 0x54;
@@ -122,9 +124,9 @@ void __cdecl d2_RunGebHotkeysDialog(void)
 					v3 = d2_ShowTxt(0x60, y, *(char**) 0x14ad494, *(int*) &d2_CurrentWindowId);
 					((D2_CONTROL_TL*) (*(int*) &d2_Controls))[v3].font = 0x53;
 				}
-				if (res != 0 && *res != 0xfd) {
-					d2_AddElementToWindow(0x128, y - 9, *res + 0xdf, *(int*) &d2_CurrentWindowId);
-					io_FormatTextBuffer(buf, 0x6a9b44, (int) *res * 2 + 0x9a8);
+				if (res != 0 && res->type.u16 != 0xfd) {
+					d2_AddElementToWindow(0x128, y - 9, res->type.u16 + 0xdf, *(int*) &d2_CurrentWindowId);
+					io_FormatTextBuffer(buf, 0x6a9b44, (int) res->type.u16 * 2 + 0x9a8);
 					v3 = d2_ShowTxt(0x164, y + 9, buf, *(int*) &d2_CurrentWindowId);
 					((D2_CONTROL_TL*) (*(int*) &d2_Controls))[v3].width = 0x80;
 					((D2_CONTROL_TL*) (*(int*) &d2_Controls))[v3].font = 0x54;

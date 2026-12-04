@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 void __cdecl main_RunGameLoop();
 extern char g_85a0a4[];
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -35,8 +36,8 @@ int __cdecl gm_UpdateDisasterState();
 int __cdecl gm_UpdateBuildingSubsidies();
 int __cdecl gm_AdvanceRoundCounters();
 int __cdecl gm_PackGameTime();
-int __cdecl gm_FindNextFilteredEntity();
-int __cdecl gm_StartFilteredEntitySearch();
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity();
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch();
 int __cdecl init_AllocateGebaeudeSceneSlot();
 int __cdecl io_AppendText(char*, ...);
 int __cdecl fcn_00522c0();
@@ -82,7 +83,7 @@ void __cdecl gm_RunRoundUpdate(void)
 {
 	int savedSpeed;
 	int tmpVal;
-	unsigned char* bldPtr;
+	BUILDING_RECORD* bldPtr;
 	unsigned int* ptr;
 	int tmpIdx;
 	int loopStat;
@@ -158,23 +159,23 @@ void __cdecl gm_RunRoundUpdate(void)
 		d2_SetForm(tmpVal, 0);
 		d2_DestroyForm(tmpVal);
 	}
-	bldPtr = (unsigned char*) gm_StartFilteredEntitySearch(1, 6);
+	bldPtr = gm_StartFilteredEntitySearch(1, 6);
 	while (bldPtr) {
-		proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*bldPtr];
-		if (*bldPtr == 0x1e) {
-			tmpIdx = init_AllocateGebaeudeSceneSlot(bldPtr);
+		proto = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[bldPtr->type.u8];
+		if (bldPtr->type.u8 == 0x1e) {
+			tmpIdx = init_AllocateGebaeudeSceneSlot((unsigned char *) bldPtr);
 			if (tmpIdx != -1) {
 				tmpVal = d3_CurrentContextIndex;
-				d3_SelectSceneContext((int) *(char*) (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*bldPtr].category + (unsigned long)&d3_BuildingCategorySceneIndices), 1);
+				d3_SelectSceneContext((int) *(char*) (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[bldPtr->type.u8].category + (unsigned long)&d3_BuildingCategorySceneIndices), 1);
 				d3_InitUniverse(3);
-				plt_UpdatePlantStages(*(unsigned int*) &bldPtr[0x71]);
+				plt_UpdatePlantStages(bldPtr->f_71.u32);
 				d3_DeinitUniverse(3);
 				d3_SelectSceneContext(tmpVal, 1);
 			}
 		} else if (proto->category == 7) {
-			*(int*)(bldPtr + 0x69) = 0;
+			bldPtr->f_69.s32 = 0;
 		}
-		bldPtr = (unsigned char*) gm_FindNextFilteredEntity();
+		bldPtr = gm_FindNextFilteredEntity();
 	}
 	tmpIdx = 0;
 	gm_UpdateAllTownSeasonPrices();

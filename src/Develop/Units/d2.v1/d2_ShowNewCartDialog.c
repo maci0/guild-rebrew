@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char gm_ActiveTownIndex;
@@ -55,7 +56,7 @@ void __cdecl d2_ShowNewCartDialog(int sourceObj)
     int h;
     int i;
     int priceValue;
-    int v;
+    ENTITY_TABLE_ENTRY* v;
 
     choiceIndex = 0;
     if (gm_CollectEntityCarts(sourceObj, 0) >= 3)
@@ -109,9 +110,9 @@ void __cdecl d2_ShowNewCartDialog(int sourceObj)
                     {
                         cm_RequestTransferCurrencyNoKill(-1, *(int *)(gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4),
                             gm_ActiveTownIndex, priceValue);
-                        v = gm_GetEntityTableEntry(gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA0);
+                        v = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA0);
                         if (v != 0)
-                            *(int *)(v + 0x50) = *(int *)(v + 0x50) + priceValue;
+                            v->f_50 = v->f_50 + priceValue;
                         cm_SendSellObjekt(*(int *)(sourceObj + 1), -1, choiceIndex + 0x134, 1,
                             gm_ActiveTownIndex, 0);
                         d2_DialogCloseRequested = 1;

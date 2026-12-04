@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern char s_6a5b84[];
 extern char s_6a5b8c[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -41,8 +42,8 @@ void __cdecl he_RunPlagueEvent(char* ev)
 	float scores[16];
 	char* ent;
 	char* slot;
-	char* listp;
-	void* rec;
+	BUILDING_RECORD* listp;
+	BUILDING_RECORD* rec;
 	void* found;
 	void* p;
 	int nent;
@@ -102,9 +103,9 @@ void __cdecl he_RunPlagueEvent(char* ev)
 		n = 0x100;
 		do {
 			bit_hi = 0;
-			listp = lpGebaeudeINST + slot_no * 0xa9;
+			listp = (BUILDING_RECORD*) (lpGebaeudeINST + slot_no * 0xa9);
 			rec = listp;
-			sel = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) listp].category;
+			sel = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[listp->type.u8].category;
 			bit_lo = 0;
 			if (sel > 0x1f) {
 				bit_hi = 1 << ((sel - 0x20) & 0x1f);
@@ -112,7 +113,7 @@ void __cdecl he_RunPlagueEvent(char* ev)
 			else {
 				bit_lo = 1 << (sel & 0x1f);
 			}
-			if (*(unsigned short*) (listp + 0x27) != 0xffff
+			if (listp->slot_index.u16 != 0xffff
 				&& ((bit_lo & 0x807c4110) || (bit_hi & 1))) {
 				break;
 			}
@@ -134,12 +135,12 @@ void __cdecl he_RunPlagueEvent(char* ev)
 			if (p) {
 				cm_SendCancelCharacterActions(*(unsigned int*) ((char*) p + 4));
 				ch_StartMovement(*(unsigned int*) ((char*) p + 4),
-					*(unsigned int*) ((char*) rec + 1), -1, 0, 1, s_6a5b84);
+					rec->entity_id.u32, -1, 0, 1, s_6a5b84);
 				count++;
 			}
 		}
 		gm_AddTime(ev + 0x52, 0, count > 0 ? 5 : 0x14, 0);
-		*(unsigned int*) (ev + 0xcc) = *(unsigned int*) ((char*) rec + 1);
+		*(unsigned int*) (ev + 0xcc) = rec->entity_id.u32;
 		*(unsigned int*) (ev + 0x84) = cm_SendSetHE(2, ev);
 		return;
 	case 2:
@@ -158,9 +159,9 @@ void __cdecl he_RunPlagueEvent(char* ev)
 				return;
 			}
 		}
-		if (*(unsigned short*) ((char*) rec + 0x27) != 0xffff) {
+		if (rec->slot_index.u16 != 0xffff) {
 			slot = (char*) g_slot_table
-				+ *(unsigned short*) ((char*) rec + 0x27) * 0x21c;
+				+ rec->slot_index.u16 * 0x21c;
 			found = 0;
 			i = 0;
 			nent = 0;
@@ -239,7 +240,7 @@ after_scan:
 			if (p) {
 				cm_SendCancelCharacterActions(*(unsigned int*) ((char*) p + 4));
 				ch_StartMovement(*(unsigned int*) ((char*) p + 4),
-					*(unsigned int*) ((char*) rec + 1), -1, 0, 1, s_6a5b84);
+					rec->entity_id.u32, -1, 0, 1, s_6a5b84);
 				count++;
 			}
 		}

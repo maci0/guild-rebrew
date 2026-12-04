@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_shape_entry.h"
 typedef struct {
 	float x;
 	float y;
@@ -17,7 +18,7 @@ void __cdecl d2_SetQuadVertexColor(Vtx47ba20* v, unsigned char r, unsigned char 
 
 /* ADDRESS: GOLDTL 0x0047ba20 */
 /* ADDRESS: GOLDDE 0x0046aa10 */
-int __cdecl d2_QueueScaledQuad(int x, int y, char* image, float scale)
+int __cdecl d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 {
 	char* rec;
 	Vtx47ba20* v;
@@ -40,8 +41,8 @@ int __cdecl d2_QueueScaledQuad(int x, int y, char* image, float scale)
 	ox = 0.0f;
 	oy = 0.0f;
 	if (image != 0) {
-		w = *(unsigned short*) (image + 2);
-		h = *(unsigned short*) (image + 6);
+		w = image->f_2.u16;
+		h = image->f_6.u16;
 		if (d2_QueuedQuadCount >= 0x400) {
 			d2_FlushQueuedQuads(0, 0, 0);
 			if (d2_QueuedQuadCount >= 0x400)
@@ -57,12 +58,12 @@ int __cdecl d2_QueueScaledQuad(int x, int y, char* image, float scale)
 		if (x < d2_ClipLeft) {
 			ox = (float) (d2_ClipLeft - x);
 			x = d2_ClipLeft;
-			w = (int) ((float) *(unsigned short*) (image + 2) - ox);
+			w = (int) ((float) image->f_2.u16 - ox);
 		}
 		if (y < g_7725fc) {
 			oy = (float) (g_7725fc - y);
 			y = g_7725fc;
-			h = (int) ((float) *(unsigned short*) (image + 6) - oy);
+			h = (int) ((float) image->f_6.u16 - oy);
 		}
 		if ((float) w * scale + (float) x > (float) d2_ClipRight)
 			w = d2_ClipRight - x;
@@ -73,10 +74,10 @@ int __cdecl d2_QueueScaledQuad(int x, int y, char* image, float scale)
 		if (!d2_BuildQuadVertices(x, y, (int) ((float) w * scale + 0.5f),
 		                  (int) ((float) h * scale + 0.5f), (Vtx47ba20*) rec))
 			return 0;
-		q = *(int**) (image + 0x28);
+		q = *(int**) (((char *) image) + 0x28);
 		q = (int*) *q;
 		*(int*) (rec + 0xa8) = q[8];
-		q = *(int**) (image + 0x28);
+		q = *(int**) (((char *) image) + 0x28);
 		q = (int*) *q;
 		tw = q[1];
 		inv = 1.0f / (float) tw;
@@ -88,41 +89,41 @@ int __cdecl d2_QueueScaledQuad(int x, int y, char* image, float scale)
 		v[0].z = zt;
 		rho = term + 0.01f;
 		v[0].rhw = rho;
-		tex = (float*) *(int**) (image + 0x30);
+		tex = (float*) image->f_30.ip;
 		v[0].u = ox + tex[0];
-		tex = (float*) *(int**) (image + 0x30);
+		tex = (float*) image->f_30.ip;
 		v[0].v = oy + tex[1];
 		v[1].z = zt;
 		v[1].rhw = rho;
-		tex = (float*) *(int**) (image + 0x30);
+		tex = (float*) image->f_30.ip;
 		fw = (float) w / (float) tw;
 		v[1].u = fw + tex[0] + ox;
-		tex = (float*) *(int**) (image + 0x30);
+		tex = (float*) image->f_30.ip;
 		v[1].v = oy + tex[1];
 		v[2].z = zt;
 		v[2].rhw = rho;
-		tex = (float*) *(int**) (image + 0x30);
+		tex = (float*) image->f_30.ip;
 		v[2].u = ox + tex[0];
-		tex = (float*) *(int**) (image + 0x30);
+		tex = (float*) image->f_30.ip;
 		fh = (float) h / (float) tw;
 		v[2].v = fh + tex[1] + oy;
 		v[3].z = zt;
 		v[3].rhw = rho;
-		tex = (float*) *(int**) (image + 0x30);
+		tex = (float*) image->f_30.ip;
 		v[3].u = fw + tex[0] + ox;
-		tex = (float*) *(int**) (image + 0x30);
+		tex = (float*) image->f_30.ip;
 		v[3].v = oy + tex[1];
 		v[4].z = zt;
 		v[4].rhw = rho;
-		tex = (float*) *(int**) (image + 0x30);
+		tex = (float*) image->f_30.ip;
 		v[4].u = fw + tex[0] + ox;
-		tex = (float*) *(int**) (image + 0x30);
+		tex = (float*) image->f_30.ip;
 		v[4].v = fh + tex[1] + oy;
 		v[5].z = zt;
 		v[5].rhw = rho;
-		tex = (float*) *(int**) (image + 0x30);
+		tex = (float*) image->f_30.ip;
 		v[5].u = ox + tex[0];
-		tex = (float*) *(int**) (image + 0x30);
+		tex = (float*) image->f_30.ip;
 		v[5].v = fh + tex[1] + oy;
 		d2_SetQuadVertexColor(v, 200, 200, 200);
 		d2_QueuedQuadCount = d2_QueuedQuadCount + 1;

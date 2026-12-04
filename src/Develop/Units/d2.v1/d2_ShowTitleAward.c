@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #pragma intrinsic(strcpy)
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char gm_EntitySlotTable[];
@@ -29,7 +30,7 @@ int __cdecl gm_CompareGameTime(void*, void*);
 void __cdecl d2_ShowTitleAward(char* o)
 {
 	short* slot;
-	char* g;
+	ENTITY_SLOT* g;
 	char buf[0x200];
 	int state;
 	int st;
@@ -45,7 +46,7 @@ void __cdecl d2_ShowTitleAward(char* o)
 		return;
 	if (gm_CompareGameTime(o + 0x52, (void*) ADDR_7F4C00) == 1)
 		return;
-	g = gm_LookupEntityRecordById(*(int*) (o + 0xbc));
+	g = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (o + 0xbc));
 	state = *(int*) (o + 0x70);
 	if (state == -2 || state == -1 || *slot == -1 || g == 0) {
 		if (*(int*) (o + 0x74))
@@ -78,7 +79,7 @@ void __cdecl d2_ShowTitleAward(char* o)
 		return;
 	}
 	if (*(int*) (o + 0x74) == 0) {
-		if (g == (char*) slot)
+		if (((char *) g) == (char*) slot)
 			d2_CreateActionPopupSlot(o, 0, 0, "SPECIAL\\TITEL", 0x5fd);
 		else
 			d2_CreateActionPopupSlot(o, 0, 0, "SPECIAL\\TITEL_ANDERE", 0x5fe);
@@ -89,53 +90,53 @@ void __cdecl d2_ShowTitleAward(char* o)
 	}
 	d2_CenterDialogWindows(*(int*) (*(int*) (o + 0x74) + 8));
 	d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 1);
-	if (g == (char*) slot) {
+	if (((char *) g) == (char*) slot) {
 		kind = 0;
-		if (*(char*) (g + 0xd) == 9) {
+		if (g->is_active.c == 9) {
 			code = 0x42a9;
-			if (*(char*) (g + 9) == 1)
+			if (g->gender.c == 1)
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_W_02");
 			else
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_M_02");
-		} else if (*(char*) (g + 0xd) == 8) {
+		} else if (g->is_active.c == 8) {
 			code = 0x42a7;
-			if (*(char*) (g + 9) == 1)
+			if (g->gender.c == 1)
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_W_01");
 			else
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_M_01");
 		} else {
 			code = 0x42a5;
-			if (*(char*) (g + 9) == 1)
+			if (g->gender.c == 1)
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_W_00");
 			else
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_ANREDE_HS_M_00");
 		}
-		if (*(char*) (g + 9) == 1)
+		if (g->gender.c == 1)
 			code += 1;
 		d3snd_QueueSound(-7, 0, "FanfarePositivHeldenhaftLang", 0, 100);
 		d3snd_QueueSound(-7, 0, buf, 0, 100);
 		if (*(int*) (o + 0xc0) == 0x25) {
 			kind = 0x42ab;
-			if (*(char*) (g + 9) == 1)
+			if (g->gender.c == 1)
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_WEIBLICH_HS_00");
 			else
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_MAENNLICH_HS_00");
 		} else if (*(int*) (o + 0xc0) == 0x24) {
 			kind = 0x42af;
-			if (*(char*) (g + 9) == 1)
+			if (g->gender.c == 1)
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_WEIBLICH_HS_02");
 			else
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_MAENNLICH_HS_02");
 		} else if (*(int*) (o + 0xc0) == 0x23) {
 			kind = 0x42ad;
-			if (*(char*) (g + 9) == 1)
+			if (g->gender.c == 1)
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_WEIBLICH_HS_01");
 			else
 				strcpy(buf, "_VERLEIHUNG_REICHSAMT_MAENNLICH_HS_01");
 		}
 		d3snd_QueueSound(-7, 0, buf, 0, 100);
 		d3snd_QueueSound(-7, 0, "MausclickLinks_s_01", -1, 0);
-		if (*(char*) (g + 9) == 0)
+		if (g->gender.c == 0)
 			end = 0x253;
 		else
 			end = *(int*) (o + 0xc0) + 0x27b;
@@ -149,11 +150,11 @@ void __cdecl d2_ShowTitleAward(char* o)
 			kind = 0x42b0;
 		else if (st == 0x23)
 			kind = 0x42ae;
-		if (*(char*) (g + 9) == 0)
+		if (g->gender.c == 0)
 			end = 0x253;
 		else
 			end = st + 0x27b;
-		io_AppendText((char*) (kind), *(unsigned short*) g, end);
+		io_AppendText((char*) (kind), g->entity_index.u16, end);
 	}
 	d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 2);
 	io_AppendText((char*) (0x161c));

@@ -4,6 +4,8 @@
 #include <string.h>
 
 // SIZE 0xb8
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct {
 	int max;
 	int n;
@@ -22,44 +24,44 @@ int __cdecl gm_GetStorageSlotCapacity(char* pkt, int item_id);
 unsigned short* __cdecl gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDDE 0x004f7a70 */
-int __cdecl gm_CollectBuildingStock(char* o, Stock* out, int producers)
+int __cdecl gm_CollectBuildingStock(BUILDING_RECORD* o, Stock* out, int producers)
 {
-	char* b;
+	OBJECT_INSTANCE* b;
 	unsigned short* e;
 	char* rec;
 
 	memset(out, 0, sizeof(Stock));
-	if (gm_QueryEntities(*(int*) (o + 0x5d), 1, 0, 0xfd) == 0) {
+	if (gm_QueryEntities(o->f_5d.s32, 1, 0, 0xfd) == 0) {
 		return 0;
 	}
-	b = (char*) gm_QueryEntities(*(int*) (o + 0x5d), 2, 6, 0, 0x2a);
+	b = (OBJECT_INSTANCE*) gm_QueryEntities(o->f_5d.s32, 2, 6, 0, 0x2a);
 	if (b == 0) {
-		b = (char*) gm_QueryEntities(*(int*) (o + 0x5d), 2, 6, 0, 0x116);
+		b = (OBJECT_INSTANCE*) gm_QueryEntities(o->f_5d.s32, 2, 6, 0, 0x116);
 		if (b == 0) {
 			return 0;
 		}
 	}
 	if (producers) {
-		if (*(unsigned short*) b == 0x116) {
+		if (b->type.u16 == 0x116) {
 			return 0;
 		}
-		out->max = (unsigned char) b[0x1c];
+		out->max = (unsigned char) b->f_1c.c[0];
 	} else {
-		out->max = (unsigned char) b[0x1d];
-		if (*(unsigned short*) b == 0x116) {
-			out->max = out->max > (unsigned char) b[0x1c] ? out->max : (unsigned char) b[0x1c];
+		out->max = (unsigned char) b->f_1c.c[1];
+		if (b->type.u16 == 0x116) {
+			out->max = out->max > (unsigned char) b->f_1c.c[0] ? out->max : (unsigned char) b->f_1c.c[0];
 		}
 	}
-	for (e = gm_QueryEntities(*(int*) (b + 0x14), 1, 5); e != 0; e = gm_NextEntityQueryMatch()) {
+	for (e = gm_QueryEntities(b->children, 1, 5); e != 0; e = gm_NextEntityQueryMatch()) {
 		rec = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*e]);
 		if (((*rec == 0x17 || *rec == 0x25) && producers) || (*rec != 0x17 && *rec != 0x25 && !producers) ||
-		    *(unsigned short*) b == 0x116) {
-			out->vals[out->n] = gm_GetMsgField(b, e);
-		out->caps[out->n] = gm_GetStorageSlotCapacity(b, *e);
+		    b->type.u16 == 0x116) {
+			out->vals[out->n] = gm_GetMsgField((char *) b, e);
+		out->caps[out->n] = gm_GetStorageSlotCapacity((char *) b, *e);
 		out->ids[out->n] = *e;
 		out->n++;
 		}
 	}
-	out->store = b;
+	out->store = (char *) b;
 	return 1;
 }

@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #pragma optimize("y", off)
 #include <string.h>
 extern char gm_EntitySlotTable[];
@@ -9,7 +10,7 @@ extern float g_665e9c;
 extern double dbl_1_5;
 
 char* __cdecl gm_StartFilteredEntitySearch(int, ...);
-char* __cdecl gm_QueryEntities(int, ...);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, ...);
 char* __cdecl gm_FindNextFilteredEntity(void);
 void __cdecl he_FreeAction(char*);
 int __cdecl gm_FindMatchingSimEntry(short*, int*, int*);
@@ -44,7 +45,7 @@ void __cdecl gm_SimulateWirtshaus(char* action)
 	int w;
 	int i;
 	char* p;
-	char* q;
+	OBJECT_INSTANCE* q;
 
 	if (*(int*) (action + 0x70) == -2) {
 		he_FreeAction(action);
@@ -79,8 +80,8 @@ void __cdecl gm_SimulateWirtshaus(char* action)
 			}
 			q = gm_QueryEntities(*(int*) (*(char**) p + 0x5d), 2, 0, 0x2a, 6);
 			if (q != 0) {
-				*(int*) (p + 4) = (int) gm_QueryEntities(*(int*) (q + 0x14), 1, 0, 0x179);
-				*(int*) (p + 8) = (int) gm_QueryEntities(*(int*) (q + 0x14), 1, 0, 0x17a);
+				*(int*) (p + 4) = (int) gm_QueryEntities(q->children, 1, 0, 0x179);
+				*(int*) (p + 8) = (int) gm_QueryEntities(q->children, 1, 0, 0x17a);
 			}
 			i++;
 			p += 0xc;

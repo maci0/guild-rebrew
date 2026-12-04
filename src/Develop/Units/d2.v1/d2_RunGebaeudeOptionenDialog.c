@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma intrinsic(memset)
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* Entity action dialog for one entity record. Opens the panel, rebuilds its
@@ -123,7 +124,7 @@ int __cdecl main_RunFrameLoop(void* fn, int message);
 #endif
 /* ADDRESS: GOLDTL 0x005c3f10 */
 /* ADDRESS: GOLDDE 0x005a6350 */
-void __cdecl d2_RunGebaeudeOptionenDialog(char* ent)
+void __cdecl d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 {
 	Vars v;
 	Msg st;
@@ -155,51 +156,51 @@ void __cdecl d2_RunGebaeudeOptionenDialog(char* ent)
 	v.h48 = -1;
 	v.h58 = -1;
 	changed = 1;
-	v.rec = (char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned char)ent[0]];
+	v.rec = (char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned char)ent->type.c];
 	v.other = 0;
 	v.hover = 0;
-	v.id = *(int*) (ent + 1);
-	if ((*(unsigned short*) (ent + 0x5a) & 0x400) != 0)
+	v.id = ent->entity_id.s32;
+	if ((ent->f_5a.u16 & 0x400) != 0)
 		return;
-	if (*(unsigned short*) (ent + 0x25) == gm_LocalPlayerSlot) {
+	if (ent->filter_25.u16 == gm_LocalPlayerSlot) {
 		if (d2_TutorialAllowsFlag(0x100) == 0)
 			return;
-		if (*(unsigned short*) (ent + 0x25) == gm_LocalPlayerSlot)
+		if (ent->filter_25.u16 == gm_LocalPlayerSlot)
 			d2_DispatchTutorialInput(0x10, (int) ent, 0, 0);
 	} else {
 		if (d2_TutorialAllowsFlag(0x4000) == 0)
 			return;
 	}
-	v.mode = gm_GetBuildingTypeCategory((unsigned char) ent[0]);
+	v.mode = gm_GetBuildingTypeCategory((unsigned char) ent->type.c);
 	dlg = d2_LoadForm(0, 0, (char*) ADDR_6AC690);
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
-	v.ptr = gm_CalculateGebaeudeValue(ent, ent[0x5c]);
-	gm_CanBuildBuildingType((unsigned char) ent[0], gm_LocalPlayerSlot);
-	if ((*(unsigned char*) (ent + 0x5a) & 2) != 0
-	    && *(unsigned short*) (ent + 0x25) != gm_LocalPlayerSlot) {
+	v.ptr = gm_CalculateGebaeudeValue((char *) ent, ent->f_5c.c);
+	gm_CanBuildBuildingType((unsigned char) ent->type.c, gm_LocalPlayerSlot);
+	if ((ent->f_5a.u8[0] & 2) != 0
+	    && ent->filter_25.u16 != gm_LocalPlayerSlot) {
 		v.other = he_StartHandlungSearch(1, 0, 0x1b);
 		while (v.other != 0
-		    && *(int*) (ent + 1) != *(int*) (v.other + 0xac))
+		    && ent->entity_id.s32 != *(int*) (v.other + 0xac))
 			v.other = he_fn_Handlung();
 	}
 	do {
-		if ((*(unsigned char*) (ent + 0x5b) & 4) != 0
+		if ((ent->f_5a.u8[1] & 4) != 0
 		    || gm_SearchTable67(v.id) == 0)
 			d2_DialogCloseRequested = 1;
-		if (*(unsigned short*) (ent + 0x5a) != v.prev)
+		if (ent->f_5a.u16 != v.prev)
 			changed = 1;
-		if (*(unsigned short*) (ent + 0x27) == gm_LocalPlayerSlot) {
+		if (ent->slot_index.u16 == gm_LocalPlayerSlot) {
 			h = he_StartHandlungSearch(1, 0, 0x4f);
 			while (h != 0
-			    && *(int*) (h + 0xac) != *(int*) (ent + 1))
+			    && *(int*) (h + 0xac) != ent->entity_id.s32)
 				h = he_fn_Handlung();
 			if (h != v.hover) {
 				changed = 1;
 				v.hover = h;
 			}
 		}
-		v.prev = *(unsigned short*) (ent + 0x5a);
+		v.prev = ent->f_5a.u16;
 		if (changed) {
 			v.h34 = -1;
 			v.h3c = -1;
@@ -215,13 +216,13 @@ void __cdecl d2_RunGebaeudeOptionenDialog(char* ent)
 			v.h48 = -1;
 			v.h58 = -1;
 			d2_SetForm(dlg, 1);
-			v.len = gm_GetEntityMood(ent);
-			if (*(unsigned short*) (ent + 0x27) == gm_LocalPlayerSlot) {
-				if (*(unsigned short*) (ent + 0x25) == gm_LocalPlayerSlot)
+			v.len = gm_GetEntityMood((char *) ent);
+			if (ent->slot_index.u16 == gm_LocalPlayerSlot) {
+				if (ent->filter_25.u16 == gm_LocalPlayerSlot)
 					goto build_other;
-				if (*(unsigned short*) (ent + 0x27) != gm_LocalPlayerSlot)
+				if (ent->slot_index.u16 != gm_LocalPlayerSlot)
 					goto after_build;
-			} else if (*(unsigned short*) (ent + 0x25)
+			} else if (ent->filter_25.u16
 			    == gm_LocalPlayerSlot) {
 				goto build_other;
 			}
@@ -229,11 +230,11 @@ void __cdecl d2_RunGebaeudeOptionenDialog(char* ent)
 			    - g_665c0c + 0.5);
 			io_AppendText(
 			    (v.rec[0] == 0x21) ? 0x17fb : 0x17a0,
-			    (unsigned short) *(unsigned short*) (ent + 0x25),
+			    (unsigned short) ent->filter_25.u16,
 			    (int) ent, n2 + 0x17b1, n2 + 0x17bb, v.ptr);
 			if (v.rec[0] == 1)
 				io_AppendText(0x17a2,
-				    (unsigned char) ent[0x65]);
+				    (unsigned char) ent->f_65.c);
 			if (v.mode != 3 && v.mode != 5 && v.rec[0] != 1) {
 				if (v.other != 0)
 					v.h54 = d2_GetWindowListItem(dlg, 1,
@@ -241,7 +242,7 @@ void __cdecl d2_RunGebaeudeOptionenDialog(char* ent)
 				else if (v.mode != 2 || v.rec[0] == 0x10)
 					v.h20 = d2_GetWindowListItem(dlg, 1,
 					    io_AppendText(0x17ad));
-				if ((*(unsigned char*) (ent + 0x5b) & 2) != 0)
+				if ((ent->f_5a.u8[1] & 2) != 0)
 					d2_SetElementEnabled(v.h20, 0);
 			}
 			goto after_build;
@@ -251,23 +252,23 @@ build_other:
 			io_AppendText(
 			    (v.rec[0] == 0x21) ? 0x17f9 : 0x179e,
 			    (int) ent, n2 + 0x17b1, n2 + 0x17bb, v.ptr);
-			if (*(unsigned short*) (ent + 0x25) == gm_LocalPlayerSlot) {
+			if (ent->filter_25.u16 == gm_LocalPlayerSlot) {
 				if (v.rec[0] == 0x21)
 					v.h38 = d2_GetWindowListItem(dlg, 1,
-					    io_AppendText(0x17fc, ent + 5));
+					    io_AppendText(0x17fc, ((char *) ent) + 5));
 				else
 					v.h38 = d2_GetWindowListItem(dlg, 1,
-					    io_AppendText(0x17a1, ent + 5));
+					    io_AppendText(0x17a1, ((char *) ent) + 5));
 				d2_SetBildArgument(v.h38, 0x10);
 			}
 			if (v.rec[0] == 1)
 				io_AppendText(0x17a2,
-				    (unsigned char) ent[0x65]);
+				    (unsigned char) ent->f_65.c);
 			if (v.mode == 2) {
 				v.h48 = d2_GetWindowListItem(dlg, 1,
 				    io_AppendText(0x17af));
 			} else {
-				if ((*(unsigned char*) (ent + 0x5a) & 2)
+				if ((ent->f_5a.u8[0] & 2)
 				    != 0)
 					v.h44 = d2_GetWindowListItem(dlg, 1,
 					    io_AppendText(0x17a7));
@@ -277,7 +278,7 @@ build_other:
 			}
 			v.h3c = d2_GetWindowListItem(dlg, 1,
 			    io_AppendText(0x17a5));
-			if ((*(unsigned char*) (ent + 0x5a) & 0x18) == 0
+			if ((ent->f_5a.u8[0] & 0x18) == 0
 			    && v.mode != 2 && v.rec[0] != 0x10)
 				v.h30 = d2_GetWindowListItem(dlg, 1,
 				    io_AppendText(0x17a6));
@@ -295,7 +296,7 @@ build_other:
 			if (v.hover != 0)
 				v.h58 = d2_GetWindowListItem(dlg, 1,
 				    io_AppendText(0x17b0));
-			if (*(unsigned short*) (ent + 0x27) == gm_LocalPlayerSlot) {
+			if (ent->slot_index.u16 == gm_LocalPlayerSlot) {
 				d2_SetForm(dlg, 1);
 				if (v.rec[0] == 2
 				    && *(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int)gm_LocalPlayerSlot]
@@ -310,14 +311,14 @@ after_build:
 				    io_AppendText(0x1ba7));
 			changed = 0;
 		}
-		if ((*(unsigned char*) (ent + 0x5a) & 4) != 0) {
+		if ((ent->f_5a.u8[0] & 4) != 0) {
 			d2_SetElementEnabled(v.h34, 0);
 			d2_SetElementEnabled(v.h3c, 0);
 			d2_SetElementEnabled(v.h30, 0);
 			d2_SetElementEnabled(v.h1c, 0);
 		}
 		if (v.h18 != -1) {
-			if ((*(unsigned char*) (ent + 0x5a) & 0x40) != 0)
+			if ((ent->f_5a.u8[0] & 0x40) != 0)
 				d2_SetElementEnabled(v.h18, 0);
 			else
 				d2_SetElementEnabled(v.h18, 1);
@@ -362,7 +363,7 @@ after_build:
 			cm_RequestSetWohnsitz(
 			    *(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int)gm_LocalPlayerSlot]
  + 4),
-			    *(int*) (ent + 1));
+			    ent->entity_id.s32);
 			d2_SetFormVisibility(dlg, 1);
 			goto tail_changed;
 		}
@@ -379,13 +380,13 @@ after_build:
 				st.f04 = 0x20;
 				st.f08 = *(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int)gm_LocalPlayerSlot]
  + 4);
-				st.f0c = *(int*) (ent + 1);
+				st.f0c = ent->entity_id.s32;
 				st.f28 = gm_GameTime;
 				st.f2c = gm_GameTimeHour;
 				st.f30 = gm_GameTimeSliceDword;
 				st.f34 = gm_GameTimeTailWord;
 				st.f36 = 1;
-				st.f58 = *(int*) (ent + 1);
+				st.f58 = ent->entity_id.s32;
 				cm_SendCopyEntityData(&st);
 				d2_DialogCloseRequested = 1;
 			}
@@ -393,7 +394,7 @@ after_build:
 			goto tail_changed;
 		}
 		if (d2_CurrentElementId == v.h54 && gm_ClientModeFlags >= 0) {
-			if (gm_CanBuildBuildingType((unsigned char) ent[0],
+			if (gm_CanBuildBuildingType((unsigned char) ent->type.c,
 				gm_LocalPlayerSlot) != 1) {
 				d2_ShowModalMessageBox((char*) g_14ab294, 0);
 				goto loop_test;
@@ -403,11 +404,10 @@ after_build:
 )
 			    > *(int*) (v.other + 0xb0)) {
 				io_FormatTextBuffer(text2, 0x17db,
-				    (unsigned short) *(unsigned short*)
-					(ent + 0x25), (int) ent,
+				    (unsigned short) ent->filter_25.u16, (int) ent,
 				    *(int*) (v.other + 0xb0));
 				if (d2_ShowModalMessageBox(text2, 1) != 0) {
-					gm_BuyBuilding(*(int*) (ent + 1),
+					gm_BuyBuilding(ent->entity_id.s32,
 					    *(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int)gm_LocalPlayerSlot]
 
  + 4),
@@ -424,7 +424,7 @@ after_build:
 			goto tail_on;
 		}
 		if (d2_CurrentElementId == v.h5c) {
-			cm_SendSetGebBesitzer(*(int*) (ent + 1),
+			cm_SendSetGebBesitzer(ent->entity_id.s32,
 			    *(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int)gm_LocalPlayerSlot]
  + 4),
 			    *(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int)gm_LocalPlayerSlot]
@@ -432,8 +432,8 @@ after_build:
 			goto tail_changed;
 		}
 		if (d2_CurrentElementId == v.h48) {
-			v.len = *(int*) (ent + 0x69)
-			    + *(int*) (ent + 0x65);
+			v.len = ent->f_69.s32
+			    + ent->f_65.s32;
 			d2_SetFormVisibility(dlg, 0);
 			v.len = (int) ((double) v.len * 0.5);
 			io_FormatTextBuffer(text3, 0x17e3, (int) ent,
@@ -442,10 +442,10 @@ after_build:
 				cm_RequestMoveCredits(*(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int)gm_LocalPlayerSlot]
 
 					+ 4), -1, gm_ActiveTownIndex, v.len);
-				cm_SendSetGebBesitzer(*(int*) (ent + 1),
+				cm_SendSetGebBesitzer(ent->entity_id.s32,
 				    *(int*) (gm_CityEntity + 4),
 				    *(int*) (gm_CityEntity + 4));
-				cm_BeginPacketFieldDelta(ent, *(int*) (ent + 1));
+				cm_BeginPacketFieldDelta((char *) ent, ent->entity_id.s32);
 				cm_AppendCommandSyncField(4, 1,
 				    (int) ent - cm_PacketDeltaBase + 0x65, &v.len);
 				cm_RequestChangeAttribute();
@@ -475,11 +475,11 @@ loop_test:
 			c = *s++;
 			*d++ = c;
 		} while (c != 0);
-		cm_BeginPacketFieldDelta(ent, *(int*) (ent + 1));
+		cm_BeginPacketFieldDelta((char *) ent, ent->entity_id.s32);
 		cm_AppendCommandSyncField(1, 0x20, 5, name);
 		cm_SendSetAttribute();
 	}
 	d2_DestroyForm(dlg);
-	if (*(unsigned short*) (ent + 0x25) == gm_LocalPlayerSlot)
+	if (ent->filter_25.u16 == gm_LocalPlayerSlot)
 		d2_DispatchTutorialInput(0x10, (int) ent, 1, 0);
 }

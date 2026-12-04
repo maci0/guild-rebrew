@@ -3,6 +3,7 @@
 #include <math.h>
 #include "Develop/Units/d3/d3_object.h"
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma intrinsic(sqrt)
 
 /* Key4 view: d3_ChangeObjectTransparency takes the 4-byte colour key by value. */
@@ -83,8 +84,8 @@ extern int g_6a2594;
 extern char str_empty;
 
 int __cdecl gm_RandomMod(int);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-unsigned short* __cdecl gm_FindNextFilteredEntity(void);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl d2_ShowModalMessageBox(char*, int);
 char* __cdecl _strupr(char*);
@@ -133,7 +134,7 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	char* pAktuell;
 	char* pNaechster;
 	char* pTemp;
-	unsigned char* pSuch;
+	BUILDING_RECORD* pSuch;
 	int i;
 
 	f.iFlag48 = 1;
@@ -146,16 +147,16 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	f.fAbstand = 1.0e9f;
 	f.iTypOffset = gebaeudetyp * 0x24d;
 	if (lpGebaeudePROT[f.iTypOffset] == 2) {
-		pSuch = (unsigned char*) gm_StartFilteredEntitySearch(2, 4, gm_LocalPlayerSlot, 5, 2);
+		pSuch = gm_StartFilteredEntitySearch(2, 4, gm_LocalPlayerSlot, 5, 2);
 		while (pSuch != 0) {
-			if (*pSuch == gebaeudetyp) {
+			if (pSuch->type.u8 == gebaeudetyp) {
 				io_FormatTextBuffer((char*) f.pObjekte, 0x17f2, gebaeudetyp * 14 + 0x48e);
 				if (d2_ShowModalMessageBox((char*) f.pObjekte, 1) == 0) {
 					return 0;
 				}
 				break;
 			}
-			pSuch = (unsigned char*) gm_FindNextFilteredEntity();
+			pSuch = gm_FindNextFilteredEntity();
 		}
 	}
 	memset(f.pListe, 0, sizeof(f.pListe));

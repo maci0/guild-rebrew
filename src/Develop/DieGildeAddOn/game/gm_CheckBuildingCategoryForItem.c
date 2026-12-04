@@ -1,15 +1,16 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* ADDRESS: GOLDTL 0x005c7270 */
 /* ADDRESS: GOLDDE 0x005a9110 */
-int __cdecl gm_CheckBuildingCategoryForItem(void* o, int type)
+int __cdecl gm_CheckBuildingCategoryForItem(ENTITY_SLOT* o, int type)
 {
 	unsigned char* p;
 	BUILDING_PROTOTYPE *e;
 	int idx;
 
 	if (!(o == 0)) {
-    p = *(unsigned char**)((char*)o + 0x16c);
+    p = o->home_building.up;
 	if (p == 0) {
 		goto fail;
 	}

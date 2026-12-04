@@ -13,6 +13,7 @@
 
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -33,7 +34,7 @@ void __cdecl cm_RequestChangeAttribute(void);
 /* ADDRESS: GOLDDE 0x0048d7e0 */
 int __cdecl ai_RunKreditNehmen(char* actor, char* action, char* terms)
 {
-	char* p1;
+	BUILDING_RECORD* p1;
 	char* p2;
 	int v;
 	char msg[0xf8];
@@ -44,21 +45,21 @@ int __cdecl ai_RunKreditNehmen(char* actor, char* action, char* terms)
 			gm_ResolveEntityById((void**) (&p2), 0, 0, *(int*) (action + 8));
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x23;
-			*(int*) (msg + 8) = ((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (p1 + 0x27)].entity_id;
-			*(int*) (msg + 0xc) = *(int*) (p1 + 1);
+			*(int*) (msg + 8) = ((ENTITY_RECORD*)gm_EntitySlotTable)[p1->slot_index.u16].entity_id;
+			*(int*) (msg + 0xc) = p1->entity_id.s32;
 			*(int*) (msg + 0x28) = (*(int*)&gm_GameTime);
 			*(int*) (msg + 0x2c) = (*(int*)&gm_GameTimeHour);
 			*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
 			*(short*) (msg + 0x34) = gm_GameTimeTailWord;
 			msg[0x36] = 0x12;
-			*(int*) (msg + 0x58) = *(int*) (p1 + 1);
+			*(int*) (msg + 0x58) = p1->entity_id.s32;
 			*(int*) (msg + 0x5c) = *(int*) (actor + 4);
 			*(int*) (msg + 0x60) = *(int*) (terms + 4);
 			*(int*) (msg + 0x64) = *(int*) (terms + 8);
 			*(int*) (msg + 0x6c) = *(int*) (terms + 0x10);
 			v = *(int*) (terms + 4);
 			cm_SendLogAction(g_67eb48);
-			cm_RequestMoveCredits(*(int*) (actor + 4), *(int*) (p1 + 1), (*(char*)&gm_ActiveTownIndex), *(int*) (terms + 4));
+			cm_RequestMoveCredits(*(int*) (actor + 4), p1->entity_id.s32, (*(char*)&gm_ActiveTownIndex), *(int*) (terms + 4));
 			cm_SendCopyEntityData(msg);
 			if (p2 != 0) {
 				cm_BeginPacketFieldDelta(p2, *(int*) (p2 + 1));

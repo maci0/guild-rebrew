@@ -3,9 +3,10 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
 float __cdecl gm_RandomFloat01(void);
-void* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 void __cdecl gm_ModifyHealth(int, int);
@@ -23,7 +24,7 @@ unsigned int __cdecl amt_ExecuteOfficeAction(char* e, unsigned int* target)
 	int i;
 	int k;
 	char* p;
-	char* h;
+	ENTITY_SLOT* h;
 	int id1;
 	int id2;
 	int slot[6];
@@ -41,9 +42,9 @@ unsigned int __cdecl amt_ExecuteOfficeAction(char* e, unsigned int* target)
 		h = gm_LookupEntityRecordById(target[1]);
 		if (h == 0)
 			return 0;
-		if (h[0x166] == 0)
+		if (h->f_166.c == 0)
 			return 0;
-		if (h == e)
+		if (((char *) h) == e)
 			return 0;
 		if (srv_GetEntityOfficeSlot((unsigned char*)h, role, slot) == 0)
 			return 0;
@@ -52,35 +53,35 @@ unsigned int __cdecl amt_ExecuteOfficeAction(char* e, unsigned int* target)
 		gm_ModifyHealth(*(int*) (e + 4), -8);
 		cm_RequestChangeBits(*(int*) (e + 4), 0x1c8, 4, 0x10000000, 0);
 		if (f > 0.3f) {
-			if (7 == h[2] || 6 == h[2]) {
+			if (7 == h->entity_state.c || 6 == h->entity_state.c) {
 				io_FormatTextBuffer(buf, 0x1684);
-				he_PostEntityMessage(*(int*) (h + 4), -1, buf, 0, 0x5fb, str_empty);
+				he_PostEntityMessage(h->entity_id.s32, -1, buf, 0, 0x5fb, str_empty);
 			}
-			io_FormatTextBuffer(buf, 0x1682, *(unsigned short*) h, *(unsigned short*) h);
+			io_FormatTextBuffer(buf, 0x1682, h->entity_index.u16, h->entity_index.u16);
 			p = gm_EntityIdField;
 			do {
-				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != *(int*) (h + 4) && *(int*) p != *(int*) (e + 4))
+				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != h->entity_id.s32 && *(int*) p != *(int*) (e + 4))
 					he_PostEntityMessage(*(int*) p, -1, buf, 0, 0x5fe, str_empty);
 				p += 0x21c;
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e[2] == 6) {
-				io_FormatTextBuffer(buf, 0x1680, *(unsigned short*) h, *(unsigned short*) h);
+				io_FormatTextBuffer(buf, 0x1680, h->entity_index.u16, h->entity_index.u16);
 				((int (__cdecl*)(char*, int))0x521180)(buf, 0);
 			}
 		} else {
-			if (7 == h[2] || 6 == h[2]) {
+			if (7 == h->entity_state.c || 6 == h->entity_state.c) {
 				io_FormatTextBuffer(buf, 0x1685);
-				he_PostEntityMessage(*(int*) (h + 4), -1, buf, 0, 0x5fb, str_empty);
+				he_PostEntityMessage(h->entity_id.s32, -1, buf, 0, 0x5fb, str_empty);
 			}
-			io_FormatTextBuffer(buf, 0x1683, *(unsigned short*) h, *(unsigned short*) h);
+			io_FormatTextBuffer(buf, 0x1683, h->entity_index.u16, h->entity_index.u16);
 			p = gm_EntityIdField;
 			do {
-				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != *(int*) (h + 4) && *(int*) p != *(int*) (e + 4))
+				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != h->entity_id.s32 && *(int*) p != *(int*) (e + 4))
 					he_PostEntityMessage(*(int*) p, -1, buf, 0, 0x5fe, str_empty);
 				p += 0x21c;
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e[2] == 6) {
-				io_FormatTextBuffer(buf, 0x1681, *(unsigned short*) h, *(unsigned short*) h);
+				io_FormatTextBuffer(buf, 0x1681, h->entity_index.u16, h->entity_index.u16);
 				((int (__cdecl*)(char*, int))0x521180)(buf, 0);
 			}
 		}

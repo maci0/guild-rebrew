@@ -2,6 +2,7 @@
 #include <string.h>
 
 // SIZE 0x40
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	int id[16];
 } Ids;
@@ -13,7 +14,7 @@ typedef struct {
 	int pad;
 } Msg;
 
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl cm_RequestRemoveCutsceneParticipant(int, int);
 int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
@@ -28,7 +29,7 @@ void __cdecl cm_SendTraceEnd(char*);
 int __cdecl cut_CutsceneReady(int* c)
 {
 	Msg m;
-	char* o;
+	ENTITY_SLOT* o;
 	int i;
 	int h;
 
@@ -38,7 +39,7 @@ int __cdecl cut_CutsceneReady(int* c)
 		for (i = 0; i < *((unsigned char*) c + 0x30); i++) {
 			if (c[13 + i] != -1) {
 				o = gm_LookupEntityRecordById(c[13 + i]);
-				if (o == 0 || (*(int*) (o + 0x20c) != -1 && *(int*) (o + 0x20c) != c[0] && (o[2] == 6 || o[2] == 7)))
+				if (o == 0 || (o->cutscene_id != -1 && o->cutscene_id != c[0] && (o->entity_state.c == 6 || o->entity_state.c == 7)))
 					h = cm_RequestRemoveCutsceneParticipant(c[0], c[13 + i]);
 			}
 		}
@@ -53,7 +54,7 @@ int __cdecl cut_CutsceneReady(int* c)
 		for (i = 0; i < *((unsigned char*) c + 0x30); i++) {
 			if (c[13 + i] != -1) {
 				o = gm_LookupEntityRecordById(c[13 + i]);
-				if (o != 0 && *(int*) (o + 0x20c) != -1 && *(int*) (o + 0x20c) != c[0] && (o[2] == 6 || o[2] == 7))
+				if (o != 0 && o->cutscene_id != -1 && o->cutscene_id != c[0] && (o->entity_state.c == 6 || o->entity_state.c == 7))
 					return 0;
 			}
 		}

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 int __cdecl gm_CalcPersonWealth(int);
 int __cdecl gm_AccumulateTyped2(char*);
 int __cdecl io_AppendText(char*, ...);
@@ -33,9 +34,9 @@ extern int io_RightButtonReleased, d2_CurrentElementId, d2_DialogCloseRequested;
 
 /* ADDRESS: GOLDTL 0x005d2470 */
 /* ADDRESS: GOLDDE 0x005b3cd0 */
-int __cdecl d2_ShowGiftDialog(void* arg2, void* target)
+int __cdecl d2_ShowGiftDialog(ENTITY_SLOT* arg2, void* target)
 {
-	unsigned short* arg3 = (unsigned short*) target;
+	ENTITY_SLOT* arg3 = target;
 	int v14 = -1;
 	float v4;
 	float selected;
@@ -77,7 +78,7 @@ int __cdecl d2_ShowGiftDialog(void* arg2, void* target)
 		ebp = (int) selected;
 		if (ebp <= 0) return 0;
 	}
-	flag = (*(unsigned int*) ((char*) arg2 + 0x1c8) >> 5) & 1;
+	flag = (arg2->f_1c8.u32 >> 5) & 1;
 	dlg = d2_LoadForm(0, 0, (char*) GIFT_FORM);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
@@ -87,7 +88,7 @@ int __cdecl d2_ShowGiftDialog(void* arg2, void* target)
 		io_AppendText((char*) (0x1f4f));
 	} else {
 		slider = d2_GetWindowListItem(dlg, 1,
-		    io_AppendText((char*) (0x1f4d), *arg3, *(unsigned char*) &gm_ActiveTownIndex));
+		    io_AppendText((char*) (0x1f4d), arg3->entity_index.u16, *(unsigned char*) &gm_ActiveTownIndex));
 		hv = io_AppendText((char*) (0x1f4e));
 		confirm = d2_GetWindowListItem(dlg, 1, hv);
 		vc = d2_GetWindowListItem(dlg, 1, hv + 1);
@@ -111,12 +112,12 @@ int __cdecl d2_ShowGiftDialog(void* arg2, void* target)
 			if (gm_CheckEntityStock((void*) ((unsigned long)((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[
 *(unsigned short*) &gm_LocalPlayerSlot])), uv,
 				*(unsigned char*) &gm_ActiveTownIndex) != 0) {
-				flags = *(unsigned int*) ((char*) arg2 + 0x1c8) | 0x20;
+				flags = arg2->f_1c8.u32 | 0x20;
 				cm_SendLogAction((char*) GIFT_TRACE);
-				cm_RequestMoveCredits(*(int*) ((char*) arg3 + 4),
-				    *(int*) ((char*) arg2 + 4),
+				cm_RequestMoveCredits(arg3->entity_id.s32,
+				    arg2->entity_id.s32,
 				    *(unsigned char*) &gm_ActiveTownIndex, uv);
-				cm_BeginPacketFieldDelta(arg2, *(int*) ((char*) arg2 + 4));
+				cm_BeginPacketFieldDelta(arg2, arg2->entity_id.s32);
 				cm_AppendPacketFieldDelta(4, 1, 0x1c8, (char*) &flags);
 				cm_RequestChangeAttribute();
 				cm_SendTraceEnd((char*) GIFT_TRACE);

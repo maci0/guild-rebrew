@@ -1,10 +1,11 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 void __cdecl cm_RequestChangeFloat(int, int, float);
 
 /* ADDRESS: GOLDDE 0x0055e1c0 */
-void __cdecl gm_IncreaseEntityStat(char* entity, int steps)
+void __cdecl gm_IncreaseEntityStat(ENTITY_SLOT* entity, int steps)
 {
 	float f;
 	float x;
@@ -14,16 +15,16 @@ void __cdecl gm_IncreaseEntityStat(char* entity, int steps)
 
 	if (entity != 0) {
 		f = (float) (steps & 0xffff);
-		if (f <= *(float*) (entity + 0x20)) {
-			cm_RequestChangeFloat(*(int*) (entity + 4), 0x1c, *(float*) (entity + 0x18) - *(float*) (entity + 0x1c));
+		if (f <= entity->rotation.f32) {
+			cm_RequestChangeFloat(entity->entity_id.s32, 0x1c, entity->pos_z.f32 - entity->scale.f32);
 		} else {
-			x = *(float*) (entity + 0x18);
-			s = *(float*) (entity + 0x14);
-			for (n = (int) (f - *(float*) (entity + 0x20)); n > 0; n--) {
+			x = entity->pos_z.f32;
+			s = entity->pos_y;
+			for (n = (int) (f - entity->rotation.f32); n > 0; n--) {
 				t = s / x;
 				x = x - s + t;
 			}
-			cm_RequestChangeFloat(*(int*) (entity + 4), 0x1c, x - *(float*) (entity + 0x1c));
+			cm_RequestChangeFloat(entity->entity_id.s32, 0x1c, x - entity->scale.f32);
 		}
 	}
 }

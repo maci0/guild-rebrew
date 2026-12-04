@@ -1,9 +1,10 @@
 /* Owned (both targets) by src/GOLDTL.gm_GetEntityControlMask.c. */
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_EntitySlotTable[];
 
 #include <string.h>
 
-void* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int  __cdecl gm_HasActiveSpecialObject(void*, int);
 int  __cdecl gm_FindEntityCandidatesInRange(void*, int, int*, float, float, unsigned short*);
 unsigned short __cdecl gm_RandomMod(int);
@@ -20,8 +21,8 @@ int __cdecl gm_HandleMsg1bDropFavor(void* request)
 	char buf[0x400];
 	int mask;
 	unsigned short index;
-	void* entity;
-	void* target;
+	ENTITY_SLOT* entity;
+	ENTITY_SLOT* target;
 	int delta;
 
 	entity = gm_LookupEntityRecordById(*(int*) request);
@@ -40,10 +41,10 @@ int __cdecl gm_HandleMsg1bDropFavor(void* request)
 		return 0x400;
 	}
 	delta = 2 * gm_RandomMod(0xf) + 10;
-	cm_RequestCopyEntityData(*(int*) ((char*) entity + 4), *(int*) ((char*) target + 4), -delta, 1);
+	cm_RequestCopyEntityData(entity->entity_id.s32, target->entity_id.s32, -delta, 1);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7,
-	    *(unsigned short*) target);
-	he_PostEntityMessage(*(int*) ((char*) entity + 4), *(int*) ((char*) entity + 4), buf,
+	    target->entity_index.u16);
+	he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf,
 	    (unsigned) strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }

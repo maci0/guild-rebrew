@@ -3,6 +3,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -34,7 +35,7 @@ void __cdecl he_RunTalentBoost(char* actionRecord)
 	char buf[0x800];
 	char packet[0xf8];
 	char msg[0x20];
-	char* row;
+	ENTITY_SLOT* row;
 	int index;
 	int delay;
 	int byte;
@@ -50,15 +51,15 @@ void __cdecl he_RunTalentBoost(char* actionRecord)
 		delay = *(unsigned char*) (actionRecord + 0xac) - (gm_RandomMod(*(unsigned char*) (actionRecord + 0xad)) & 0xffff);
 		index = *(unsigned short*) (actionRecord + 8);
 		byte = *(unsigned char*) (actionRecord + 0xae);
-		row = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[index];
-		id = *(unsigned char*) (row + 0x80 + byte);
+		row = (ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[index];
+		id = *(unsigned char*) (((char *) row) + 0x80 + byte);
 		if ((float) (id + delay) > 252.0f) {
 			delay = (int) (252.0f - (float) id);
 		}
-		cm_RequestModifyEntityLevel(*(int*) (row + 4), byte, delay);
-		if (*(unsigned char*) (row + 2) == 6) {
+		cm_RequestModifyEntityLevel(row->entity_id.s32, byte, delay);
+		if (row->entity_state.u8 == 6) {
 			byte = *(unsigned char*) (actionRecord + 0xae);
-			id = *(unsigned char*) (row + 0x80 + byte);
+			id = *(unsigned char*) (((char *) row) + 0x80 + byte);
 			value = (int) ((float) (id + delay) * 0.023809524f);
 			if (value > (int) ((float) id * 0.023809524f)) {
 				fn = 0xf8;
@@ -80,7 +81,7 @@ void __cdecl he_RunTalentBoost(char* actionRecord)
 					add ecx, ebx
 					rep stosb
 				}
-				*(int*) (packet + 8) = *(int*) (row + 4);
+				*(int*) (packet + 8) = row->entity_id.s32;
 				*(int*) (packet + 0x28) = gm_GameTime;
 				*(int*) (packet + 0x2c) = gm_GameTimeHour;
 				*(int*) (packet + 0x30) = gm_GameTimeSliceDword;
@@ -98,7 +99,7 @@ void __cdecl he_RunTalentBoost(char* actionRecord)
 				he_PostEntityMessage(id, id, buf, 0, 0x5fd, msg);
 			}
 		}
-		cm_RequestUpdateResidenceDecor(*(int*) (row + 4));
+		cm_RequestUpdateResidenceDecor(row->entity_id.s32);
 		he_FreeAction(actionRecord);
 		return;
 	}

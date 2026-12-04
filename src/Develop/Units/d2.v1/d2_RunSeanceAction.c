@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
 typedef struct {
 	int v[0x11];
 } SEANCE_TARGET_REC;
@@ -34,7 +35,7 @@ extern int g_14b5650;
 extern int g_14b5674;
 extern int he_GraveSlotTextIds[];
 
-void* __cdecl FindSlotEntryFiltered(int, char*, unsigned char*, void*, int);
+GV_SLOT_ENTRY* __cdecl FindSlotEntryFiltered(int, char*, unsigned char*, void*, int);
 int __cdecl gm_GetEntitySlotIndex(int, void*);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 int __cdecl d2_CreateRentAGraveDialog(int*, int);
@@ -55,17 +56,17 @@ void __cdecl d2_RunSeanceAction(char* e)
 	Result_58ee70 result;
 	Dialog_58ee70 dlg;
 	unsigned char text[0x100];
-	unsigned char* rec;
+	GV_SLOT_ENTRY* rec;
 	int r;
 	unsigned char v;
 
 	rec = FindSlotEntryFiltered((int) (g_slot_table + gm_LocalPlayerSlot * 0x21c), e, 0, (void*) 0x4f1820, 0xff);
 	if (rec != 0) {
-		dlg.rec_id = *(int*) rec;
+		dlg.rec_id = rec->f_0;
 		dlg.rec = (char*) rec;
 		v = (unsigned char) gm_GetEntitySlotIndex(*(int*) (e + 0x65), rec);
 		dlg.rec_state = v;
-		io_FormatTextBuffer(text, 0x4107, he_GraveSlotTextIds[*(int*) rec]);
+		io_FormatTextBuffer(text, 0x4107, he_GraveSlotTextIds[rec->f_0]);
 		if (!d2_CreateRentAGraveDialog((int*) &dlg, g_14b5650)) {
 			d3_EndCameraAndUiMode();
 			return;

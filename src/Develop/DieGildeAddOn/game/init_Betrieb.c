@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char* g_entity_type_table; /* 0x868050 */
 extern char* g_item_def_table;    /* 0x99ec10 */
 extern unsigned char gm_ActiveTownIndex;
@@ -15,8 +16,8 @@ typedef struct init_Betrieb_Item {
 #pragma pack(pop)
 
 int __cdecl gm_GetBuildingTypeCategory(int arg1);
-char* __cdecl gm_QueryEntities(int a1, int a2, int a3, ...);
-int __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int a1, int a2, int a3, ...);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 float __cdecl eval_ObjektPreis2Credits(int id, int a1);
 int __cdecl gm_GetStorageSlotCapacity(char* a1, int a2);
 int __cdecl cm_SendSellObjekt(int a1, int a2, int a3, int a4, char a5, int a6);
@@ -28,8 +29,8 @@ void __cdecl init_Betrieb(unsigned char* building)
 {
     char* geb;
     init_Betrieb_Item* item;
-    char* obj;
-    char* ent;
+    OBJECT_INSTANCE* obj;
+    OBJECT_INSTANCE* ent;
     int category;
     int total;
     int limit;
@@ -45,18 +46,18 @@ void __cdecl init_Betrieb(unsigned char* building)
     if (ent == 0) {
         return;
     }
-    obj = gm_QueryEntities(*(int*)(ent + 0x14), 1, 5);
+    obj = gm_QueryEntities(ent->children, 1, 5);
     while (obj != 0) {
-        if (((init_Betrieb_Item*)g_item_def_table)[*(unsigned short*)obj].type
+        if (((init_Betrieb_Item*)g_item_def_table)[obj->type.u16].type
             != '%') {
             break;
         }
-        obj = (char*)gm_NextEntityQueryMatch();
+        obj = gm_NextEntityQueryMatch();
     }
     if (obj == 0) {
         return;
     }
-    item = &((init_Betrieb_Item*)g_item_def_table)[*(unsigned short*)obj];
+    item = &((init_Betrieb_Item*)g_item_def_table)[obj->type.u16];
     total = 0;
     for (i = 0; i < 4; i++) {
         if (item->child[i] == 0) {
@@ -87,12 +88,12 @@ void __cdecl init_Betrieb(unsigned char* building)
             }
             if (item->child[i] != 0xffff) {
                 qty = item->weight[i];
-                if (qty * limit < gm_GetStorageSlotCapacity(obj, item->child[i])) {
+                if (qty * limit < gm_GetStorageSlotCapacity((char *) obj, item->child[i])) {
                     limit = qty * limit;
                 } else {
-                    limit = gm_GetStorageSlotCapacity(obj, item->child[i]);
+                    limit = gm_GetStorageSlotCapacity((char *) obj, item->child[i]);
                 }
-                cm_SendSellObjekt(*(int*)(obj + 2), -1, item->child[i], limit,
+                cm_SendSellObjekt(obj->entity_id.s32, -1, item->child[i], limit,
                              gm_ActiveTownIndex, 0);
             }
             i++;

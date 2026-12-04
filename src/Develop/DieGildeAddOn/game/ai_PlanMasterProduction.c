@@ -2,9 +2,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int ai_MeisterDebugState;
 extern int g_100dc3c;
-int __cdecl gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl ai_CollectBuildingGoodsPlan(int, int, int);
 void __cdecl ai_TryHireWorker(int);
 void __cdecl gm_TryAutoUpgradeBuildingSlots(int, int, int);
@@ -52,7 +53,7 @@ typedef struct Master47de Master47de;
 void __cdecl ai_PlanMasterProduction(Master47de* master)
 {
 	int entityRecord;
-	void *rec1;
+	OBJECT_INSTANCE* rec1;
 	int i;
 	struct ARG {
 		int kind;
@@ -151,8 +152,8 @@ type6:
 					int have;
 					int res;
 
-					if ((int) *(unsigned char *) ((int) rec1 + 0x1c) >= *(int *) ((char *) sp + 0x1c) &&
-					    (int) *(unsigned char *) ((int) rec1 + 0x1d) >= *(int *) ((char *) sp + 0x20) &&
+					if ((int) rec1->f_1c.u8[0] >= *(int *) ((char *) sp + 0x1c) &&
+					    (int) rec1->f_1c.u8[1] >= *(int *) ((char *) sp + 0x20) &&
 					    *(int *) ((char *) sp + 0x40) >=
 						    (int) *(unsigned short *) (*(int *) sp * 0x41 + 0x36 + *(int *) ADDR_99EC10) &&
 					    (res = gm_FindCityItemHolder(*(int *) sp)) != 0) {
@@ -214,8 +215,8 @@ shuffle:
 		    *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x3c)) < 5) {
 			continue;
 		}
-		if ((int) *(unsigned char *) ((int) rec1 + 0x1c) >= *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x1c)) &&
-		    (int) *(unsigned char *) ((int) rec1 + 0x1d) >= *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x20)) &&
+		if ((int) rec1->f_1c.u8[0] >= *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x1c)) &&
+		    (int) rec1->f_1c.u8[1] >= *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x20)) &&
 		    *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x40)) >=
 			    (int) *(unsigned short *) (typ * 0x41 + 0x36 + *(int *) ADDR_99EC10) &&
 		    (res = gm_FindCityItemHolder(typ)) != 0) {
@@ -248,8 +249,8 @@ shuffle:
 		    *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x3c)) < 5) {
 			continue;
 		}
-		if ((int) *(unsigned char *) ((int) rec1 + 0x1c) >= *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x1c)) &&
-		    (int) *(unsigned char *) ((int) rec1 + 0x1d) >= *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x20)) &&
+		if ((int) rec1->f_1c.u8[0] >= *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x1c)) &&
+		    (int) rec1->f_1c.u8[1] >= *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x20)) &&
 		    *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x40)) >=
 			    (int) *(unsigned short *) (typ * 0x41 + 0x36 + *(int *) ADDR_99EC10) &&
 		    (res = gm_FindCityItemHolder(typ)) != 0) {

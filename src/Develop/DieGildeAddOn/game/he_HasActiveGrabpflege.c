@@ -1,16 +1,17 @@
 
 
 
-char* __cdecl he_StartHandlungSearch(int, int, int, ...);
-char* __cdecl he_fn_Handlung(void);
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, ...);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 
 /* ADDRESS: GOLDDE 0x00561830 */
 int __cdecl he_HasActiveGrabpflege(char* p, int a, int b)
 {
-	char* r;
+	HE_ACTION_RECORD* r;
 
 	for (r = he_StartHandlungSearch(2, 3, *(int*) (p + 1), 0, 0x8d); r != 0; r = he_fn_Handlung()) {
-		if (*(int*) (r + 0xb0) == a && *(unsigned char*) (r + 0xb4) == b) {
+		if (r->f_b0 == a && r->f_b4.u8 == b) {
 			return 1;
 		}
 	}

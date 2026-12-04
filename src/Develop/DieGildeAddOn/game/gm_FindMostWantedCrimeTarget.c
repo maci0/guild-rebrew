@@ -1,10 +1,11 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 unsigned char* __cdecl gm_LookupEntityRecordById(int id);
 /* ADDRESS: GOLDTL 0x004f65a0 */
 /* ADDRESS: GOLDDE 0x004e2380 */
-void* __cdecl gm_FindMostWantedCrimeTarget(unsigned char* a1, int cap, int* out, int* out_count)
+void* __cdecl gm_FindMostWantedCrimeTarget(ENTITY_SLOT* a1, int cap, int* out, int* out_count)
 {
 	int counts[0x300];
 	unsigned char* groups[0x300];
@@ -34,7 +35,7 @@ void* __cdecl gm_FindMostWantedCrimeTarget(unsigned char* a1, int cap, int* out,
 	n = 0;
 	group_count = 0;
 	group_limit = 1;
-	id = *(int*) (a1 + 4);
+	id = a1->entity_id.s32;
 	for (off = 0; off < 0x5a00; off += 0x2d) {
 		if (((STRAFTAT_RECORD*) ((char*) cm_CrimeRecords + off))->state <= 0) {
 			continue;

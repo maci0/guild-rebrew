@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/ch_action_record.h"
 typedef struct {
 	char c[0x18];
 } DuelActionAnim;
@@ -18,7 +19,7 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_NextCyclicShuffledIndex(int);
 int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
 void __cdecl cut_WaitTicks(int);
-char* __cdecl ch_CreateQueuedAction(char*, void*, int, int, int);
+CH_ACTION_RECORD* __cdecl ch_CreateQueuedAction(char*, void*, int, int, int);
 void __cdecl cut_ResolveDuelShot(void);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 float __cdecl cut_RandFloat(void);
@@ -33,7 +34,7 @@ void __cdecl cut_PlayDuelIntroMove(char* e, char* foe)
 {
 	unsigned char* d;
 	int t;
-	char* o;
+	CH_ACTION_RECORD* o;
 	float a;
 	float b;
 
@@ -50,9 +51,9 @@ void __cdecl cut_PlayDuelIntroMove(char* e, char* foe)
 			cut_WaitTicks(2);
 			io_AppendText((char*) ((int) "$N"));
 			o = ch_CreateQueuedAction(*(char**) (e + 0x184), (void*) cut_ResolveDuelShot, 6, 0x2e, 1);
-			*(char**) (o + 0x17c) = foe;
-			*(char**) (o + 0x180) = e;
-			*(DuelActionAnim*) (o + 0xf0) = g_68cc34;
+			o->f_17c.p = foe;
+			o->f_180.p = e;
+			*(DuelActionAnim*) (((char *) o) + 0xf0) = g_68cc34;
 			break;
 		case 3:
 			d2_SetForm(g_68bfc0, 0);

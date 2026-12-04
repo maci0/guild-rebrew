@@ -1,10 +1,11 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #pragma intrinsic(memset)
 
 extern AM_METHOD am_Methods[];
 
-int __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl gm_SelectRandomEntityCandidate(int e);
 int __cdecl cm_SendLogAction(char* name);
 int __cdecl cm_SendCopyEntityData(char* msg);
@@ -15,12 +16,12 @@ int __cdecl cm_SendTraceEnd(char* name);
 int __cdecl ai_RunBeatUp(int actor, char* request)
 {
     char buf[0xf8];
-    int targetEntity;
+    ENTITY_SLOT* targetEntity;
     int paramVal;
 
     if (*(char*) request != 7)
         return 0;
-    targetEntity = (int) gm_LookupEntityRecordById(*(int*) (request + 4));
+    targetEntity = gm_LookupEntityRecordById(*(int*) (request + 4));
     if (targetEntity == 0)
         return 0;
     memset(buf, 0, sizeof(buf));
@@ -31,8 +32,8 @@ int __cdecl ai_RunBeatUp(int actor, char* request)
     paramVal = *(int*) (request + 0x10);
     *(char*) (buf + 0x36) = 1;
     *(int*) (buf + 0x84) = paramVal;
-    *(int*) (buf + 0x60) = *(int*) (targetEntity + 4);
-    *(int*) (buf + 0x58) = gm_SelectRandomEntityCandidate(targetEntity);
+    *(int*) (buf + 0x60) = targetEntity->entity_id.s32;
+    *(int*) (buf + 0x58) = gm_SelectRandomEntityCandidate((int) targetEntity);
     am_Methods[0x18].saved_effects[0].value =
         am_Methods[0x18].effects[0].value * *(float*) (request + 0x14);
     am_Methods[0x18].saved_effects[1].value =

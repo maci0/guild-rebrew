@@ -3,10 +3,11 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern unsigned char* lpGebaeudePROT;
 
 void __cdecl cm_SendCopyEntityData(int a1);
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 
 #if defined(REBREW_GOLD)
 #define ADDR_85A20C 0x7d60ec
@@ -28,7 +29,7 @@ void __cdecl ai_SendAction0x8f(char* e)
 	char s[0xf8];
 	char* p;
 	char* q;
-	char* r;
+	OBJECT_INSTANCE* r;
 	char* o; ENTITY_RECORD* rec;
 	unsigned int f;
 	int cnt;
@@ -65,7 +66,7 @@ void __cdecl ai_SendAction0x8f(char* e)
 
 
 	*(char*) (s + 0x36) = 1;
-	*(int*) (s + 0x60) = *(int*) (r + 2);
+	*(int*) (s + 0x60) = r->entity_id.s32;
 	#if defined(REBREW_GOLD)
 	p = (char*) 0x770b80;
 	#else

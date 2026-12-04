@@ -1,4 +1,5 @@
 #include "../../DieGildeAddOn/game/client_game_tables.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern int g_677508;
 extern int g_773ddc;
 extern int d3_CurrentFloor;
@@ -42,8 +43,8 @@ int __cdecl gm_GetSeason(char*);
 void __cdecl d3_ResetWorldSceneState(void);
 void __cdecl d3_BuildFloorGeometry(int* a0);
 void __cdecl d2_ChooseWappen(void);
-void* __cdecl gm_StartFilteredEntitySearch(int, int, ...);
-void* __cdecl gm_FindNextFilteredEntity(void);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, ...);
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 void __cdecl d3_SnapCameraToEntity(int a0);
 void __cdecl snd_PlayMarketAmbient(void);
 void __cdecl tb_SetCallbackPaused(int a1, int a2);
@@ -81,7 +82,7 @@ void __cdecl d2_RunWorldHudLoop(void)
 	int fx;
 	int v10;
 	int v11;
-	int v8;
+	BUILDING_RECORD* v8;
 	int v9;
 	int state;
 	unsigned short v13;
@@ -119,13 +120,13 @@ void __cdecl d2_RunWorldHudLoop(void)
 		} while ((int) v12 < (int) (gm_EntitySlotTable + 0x65402));
 	}
 	if ((gm_ClientModeFlags & 1) && g_774950 == 1) {
-		v8 = (int) gm_StartFilteredEntitySearch(1, 4, v13);
+		v8 = gm_StartFilteredEntitySearch(1, 4, v13);
 		while (v8) {
-			if (v8 != *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x170)) {
-				d3_SnapCameraToEntity(v8);
+			if (((int) v8) != *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x170)) {
+				d3_SnapCameraToEntity((int) v8);
 				break;
 			}
-			v8 = (int) gm_FindNextFilteredEntity();
+			v8 = gm_FindNextFilteredEntity();
 		}
 	}
 	snd_PlayMarketAmbient();
@@ -142,15 +143,15 @@ void __cdecl d2_RunWorldHudLoop(void)
 			fx = gm_GameTimeHour & 0xffff;
 			if ((float) fx < *(float*) (v7 * 4 + (int) g_696540)
 				|| *(float*) (v7 * 4 + (int) g_696550) <= (float) fx) {
-				v8 = (int) gm_StartFilteredEntitySearch(1, 6);
+				v8 = gm_StartFilteredEntitySearch(1, 6);
 				while (v8) {
-					if (*(int*) (v8 + 0x95) != -1) {
-						v9 = (int) evt_FindScriptById(*(int*) (v8 + 0x95));
+					if (v8->f_95 != -1) {
+						v9 = (int) evt_FindScriptById(v8->f_95);
 						if (v9)
 							evt_RequestScriptExit(v9);
-						*(int*) (v8 + 0x95) = -1;
+						v8->f_95 = -1;
 					}
-					v8 = (int) gm_FindNextFilteredEntity();
+					v8 = gm_FindNextFilteredEntity();
 				}
 				state = 1;
 			}
@@ -158,11 +159,11 @@ void __cdecl d2_RunWorldHudLoop(void)
 			fx = gm_GameTimeHour & 0xffff;
 			if (*(float*) (v7 * 4 + (int) g_696540) <= (float) fx
 				&& (float) fx < *(float*) (v7 * 4 + (int) g_696550)) {
-				v8 = (int) gm_StartFilteredEntitySearch(1, 6);
+				v8 = gm_StartFilteredEntitySearch(1, 6);
 				while (v8) {
-					if (*(int*) (v8 + 0x95) == -1)
-						gm_UpdateBuildingSmokeEffect(v8);
-					v8 = (int) gm_FindNextFilteredEntity();
+					if (v8->f_95 == -1)
+						gm_UpdateBuildingSmokeEffect((int) v8);
+					v8 = gm_FindNextFilteredEntity();
 				}
 				state = 2;
 			}
@@ -170,15 +171,15 @@ void __cdecl d2_RunWorldHudLoop(void)
 			fx = gm_GameTimeHour & 0xffff;
 			if ((float) fx < *(float*) (v7 * 4 + (int) g_696540)
 				|| *(float*) (v7 * 4 + (int) g_696550) <= (float) fx) {
-				v8 = (int) gm_StartFilteredEntitySearch(1, 6);
+				v8 = gm_StartFilteredEntitySearch(1, 6);
 				while (v8) {
-					if (*(int*) (v8 + 0x95) != -1) {
-						v9 = (int) evt_FindScriptById(*(int*) (v8 + 0x95));
+					if (v8->f_95 != -1) {
+						v9 = (int) evt_FindScriptById(v8->f_95);
 						if (v9)
 							evt_RequestScriptExit(v9);
-						*(int*) (v8 + 0x95) = -1;
+						v8->f_95 = -1;
 					}
-					v8 = (int) gm_FindNextFilteredEntity();
+					v8 = gm_FindNextFilteredEntity();
 				}
 				state = 3;
 			}

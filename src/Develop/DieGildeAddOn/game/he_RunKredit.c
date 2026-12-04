@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern char g_6a6620[];
 extern char g_699a88[];
 extern char str_empty[];
@@ -5,7 +7,7 @@ extern char str_empty[];
  * slot message and record the activity time stamp. */
 
 int __cdecl cm_GetCommandStatus(int);
-int __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 int __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_AccumulateTyped2(int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
@@ -25,9 +27,9 @@ void __cdecl he_RunKredit(int loanEvent)
 	char info[0x80];
 	char buf[0x400];
 	char msg[0x800];
-	char* slot;
+	ENTITY_SLOT* slot;
 	float f;
-	int obj;
+	BUILDING_RECORD* obj;
 	int n;
 	int time;
 
@@ -47,11 +49,11 @@ void __cdecl he_RunKredit(int loanEvent)
 			obj = gm_StartFilteredEntitySearch(1, 1, *(int*) (loanEvent + 0xac));
 			if (obj) {
 			n = gm_LookupEntityRecordById(*(int*) (loanEvent + 0xb0));
-			slot = (char*) &gm_EntitySlotTable +
-			       (unsigned short) *(unsigned short*) (obj + 0x27) * 0x21c;
+			slot = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable +
+			       (unsigned short) obj->slot_index.u16 * 0x21c);
 			if (!n) {
 				io_FormatTextBuffer(buf, 0x18e7, *(int*) (loanEvent + 0xb4));
-				he_PostEntityMessage(*(int*) (slot + 4), -1, buf, 0, 0x5ff, 0);
+				he_PostEntityMessage(slot->entity_id.s32, -1, buf, 0, 0x5ff, 0);
 				*(int*) (loanEvent + 0x84) = cm_SendSetHE(-1, loanEvent);
 				return;
 			}
@@ -61,16 +63,16 @@ void __cdecl he_RunKredit(int loanEvent)
 			if ((float) time < f) {
 				time = (int) f;
 				io_FormatTextBuffer(msg, 0x18e8, time);
-				n = gm_CollectPaymentOrLiquidate(*(int*) ((char*) obj + 1), n, time, msg);
-				*(int*) ((char*) obj + 0x55) += n;
-				if (*(unsigned char*) (slot + 2) == 6 ||
-				    *(unsigned char*) (slot + 2) == 7) {
+				n = gm_CollectPaymentOrLiquidate(obj->entity_id.s32, n, time, msg);
+				obj->f_55 += n;
+				if (slot->entity_state.u8 == 6 ||
+				    slot->entity_state.u8 == 7) {
 					he_PostEntityMessage(*(int*) (loanEvent + 0xb0), -1, msg, 0, 0x5ff, 0);
 				}
 			} else {
-				cm_RequestTransferCurrencyNoKill(*(int*) ((char*) obj + 1), *(int*) (loanEvent + 0xb0),
+				cm_RequestTransferCurrencyNoKill(obj->entity_id.s32, *(int*) (loanEvent + 0xb0),
 				           gm_ActiveTownIndex, (int) f);
-				*(int*) ((char*) obj + 0x55) = (int) (*(int*) ((char*) obj + 0x55) + f);
+				obj->f_55 = (int) (obj->f_55 + f);
 			}
 			} else {
 				sprintf(info, (char*) &g_6a6620, *(int*) (loanEvent + 0xac));
@@ -85,8 +87,8 @@ void __cdecl he_RunKredit(int loanEvent)
 		}
 		obj = gm_StartFilteredEntitySearch(1, 1, *(int*) (loanEvent + 0xac));
 		if (obj) {
-			slot = (char*) &gm_EntitySlotTable +
-			       (unsigned short) *(unsigned short*) (obj + 0x27) * 0x21c;
+			slot = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable +
+			       (unsigned short) obj->slot_index.u16 * 0x21c);
 			n = gm_LookupEntityRecordById(*(int*) (loanEvent + 0xb0));
 			if (*(unsigned char*) (loanEvent + 0x78) & 2) {
 				time = gm_AccumulateTyped2(n);
@@ -94,17 +96,17 @@ void __cdecl he_RunKredit(int loanEvent)
 					io_FormatTextBuffer(buf, 0x18ea, *(int*) (loanEvent + 0xb4));
 				else
 					io_FormatTextBuffer(buf, 0x18e9, *(int*) (loanEvent + 0xb4));
-				gm_CollectPaymentOrLiquidate(*(int*) ((char*) obj + 1), n,
+				gm_CollectPaymentOrLiquidate(obj->entity_id.s32, n,
 				           *(int*) (loanEvent + 0xb4), buf);
 				if (time < *(int*) (loanEvent + 0xb4))
 					he_PostEntityMessage(*(int*) (loanEvent + 0xb0), -1, buf, 0, 0x5ff, (char*) &g_699a88);
 				else
 					he_PostEntityMessage(*(int*) (loanEvent + 0xb0), -1, buf, 0, 0x5ff, (char*) &str_empty);
-				if (*(unsigned char*) (slot + 2) == 6 ||
-				    *(unsigned char*) (slot + 2) == 7) {
+				if (slot->entity_state.u8 == 6 ||
+				    slot->entity_state.u8 == 7) {
 					io_FormatTextBuffer(msg, 0x18d8, *(unsigned short*) n, obj,
 					           *(int*) (loanEvent + 0xb4));
-					he_PostEntityMessage(*(int*) (slot + 4), -1, msg, 0, 0x5ff, 0);
+					he_PostEntityMessage(slot->entity_id.s32, -1, msg, 0, 0x5ff, 0);
 				}
 			}
 		}
@@ -112,11 +114,11 @@ void __cdecl he_RunKredit(int loanEvent)
 		obj = gm_StartFilteredEntitySearch(1, 1, *(int*) (loanEvent + 0xac));
 		if (obj) {
 			n = gm_LookupEntityRecordById(*(int*) (loanEvent + 0xb0));
-			slot = (char*) &gm_EntitySlotTable +
-			       (unsigned short) *(unsigned short*) (obj + 0x27) * 0x21c;
+			slot = (ENTITY_SLOT*) ((char*) &gm_EntitySlotTable +
+			       (unsigned short) obj->slot_index.u16 * 0x21c);
 			if (!n) {
 				io_FormatTextBuffer(msg, 0x18e7, *(int*) (loanEvent + 0xb4));
-				he_PostEntityMessage(*(int*) (slot + 4), -1, msg, 0, 0x5ff, 0);
+				he_PostEntityMessage(slot->entity_id.s32, -1, msg, 0, 0x5ff, 0);
 			}
 		}
 	}

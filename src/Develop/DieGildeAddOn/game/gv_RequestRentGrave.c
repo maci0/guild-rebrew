@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma pack(push, 1)
 
 typedef struct
@@ -21,7 +22,7 @@ typedef struct
 int __cdecl gv_EnqueueSlotCommand(void*);
 
 /* ADDRESS: GOLDDE 0x004de600 */
-int __cdecl gv_RequestRentGrave(int entity, void* graveyard, int slotType, short duration, int price)
+int __cdecl gv_RequestRentGrave(int entity, BUILDING_RECORD* graveyard, int slotType, short duration, int price)
 {
 	GV_RENT_GRAVE_MSG msg;
 
@@ -30,7 +31,7 @@ int __cdecl gv_RequestRentGrave(int entity, void* graveyard, int slotType, short
 	}
 	msg.f0 = 1;
 	msg.f4 = *(int*) ((char*) entity + 4);
-	msg.f8 = *(int*) ((char*) graveyard + 1);
+	msg.f8 = graveyard->entity_id.s32;
 	msg.fc = slotType;
 	msg.f10 = (char) 0xff;
 	msg.f11 = duration;

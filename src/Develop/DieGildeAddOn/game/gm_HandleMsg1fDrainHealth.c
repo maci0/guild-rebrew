@@ -3,7 +3,8 @@
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_HasActiveSpecialObject(void*, int);
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* __cdecl gm_AddObjekt(void);
@@ -22,10 +23,10 @@ int __cdecl gm_HandleMsg1fDrainHealth(int* request)
 {
 	char* ents[8];
 	char buf[0x200];
-	unsigned short* e;
+	ENTITY_SLOT* e;
 	unsigned char* it;
 	char* chosen;
-	char* rec;
+	ENTITY_SLOT* rec;
 	int n;
 	int k;
 	int i;
@@ -39,7 +40,7 @@ int __cdecl gm_HandleMsg1fDrainHealth(int* request)
 		return 1;
 	if (gm_HasActiveSpecialObject(e, 0x290) != 0)
 		return 0x400;
-	for (it = gm_StartFilteredEntitySearch(1, 3, *e); it != 0 && n < 8; it = gm_FindNextFilteredEntity()) {
+	for (it = gm_StartFilteredEntitySearch(1, 3, e->entity_index.u16); it != 0 && n < 8; it = gm_FindNextFilteredEntity()) {
 		k = gm_GetBuildingTypeCategory(it[0]);
 		if (k == 1 || k == 2)
 			ents[n++] = (char*) it;
@@ -49,19 +50,19 @@ int __cdecl gm_HandleMsg1fDrainHealth(int* request)
 	found = -1;
 	chosen = ents[gm_RandomMod(n)];
 	for (i = 0; i < 768; i++) {
-		rec = ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i]);
-		if (*(unsigned char*) (rec + 2) != 0xffff && *(char**) (rec + 0x16c) == chosen
-		    && rec[0x165] != 0)
+		rec = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i]);
+		if (rec->entity_state.u8 != 0xffff && rec->home_building.p == chosen
+		    && rec->active.c != 0)
 			found = i;
 	}
 	if (found == -1 || chosen == 0)
 		return 0x400;
 	if (gm_RandomMod(2) != 0) {
 		io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, chosen);
-		he_PostEntityMessage(*(int*) (e + 2), *(int*) (e + 2), buf, strlen(buf) > 0x100, 0x603, 0);
-		a = (int) (*(float*) (e + 0xe) * 0.25);
-		b = (int) (*(float*) (e + 0xe) * 0.05);
-		gm_ApplyEntityHealthDelta(*e, -(gm_RandomMod(a) + b));
+		he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
+		a = (int) (e->scale.f32 * 0.25);
+		b = (int) (e->scale.f32 * 0.05);
+		gm_ApplyEntityHealthDelta(e->entity_index.u16, -(gm_RandomMod(a) + b));
 	}
 	return 0;
 }

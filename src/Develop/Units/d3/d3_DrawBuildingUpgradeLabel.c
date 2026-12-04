@@ -2,8 +2,9 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-unsigned short* __cdecl gm_NextEntityQueryMatch(void);
-void* __cdecl gm_QueryEntities(int, int, ...);
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
 char __cdecl d3_GetObjectScreenRect(void*, int*);
 void __cdecl d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 
@@ -33,8 +34,8 @@ void __cdecl d3_DrawBuildingUpgradeLabel(char* sceneNode)
 	int rc[4];
 	char key[0x60];
 	char value[0x100];
-	unsigned short* item;
-	unsigned short* hit;
+	OBJECT_INSTANCE* item;
+	OBJECT_INSTANCE* hit;
 	char* ownerRec;
 
 	if ((int) d2_InteriorBuilding != 0) {
@@ -50,13 +51,13 @@ void __cdecl d3_DrawBuildingUpgradeLabel(char* sceneNode)
 	}
 	strcpy(key, sceneNode + 0x10);
 	if ((int) d2_InteriorBuilding != 0) {
-		item = (unsigned short*) gm_QueryEntities(*(int*) (ownerRec + 0x5d), 1, 4, 6);
+		item = gm_QueryEntities(*(int*) (ownerRec + 0x5d), 1, 4, 6);
 	} else {
-		item = (unsigned short*) gm_QueryEntities(*(int*) (ownerRec + 0x5d), 1, 4, 2);
+		item = gm_QueryEntities(*(int*) (ownerRec + 0x5d), 1, 4, 2);
 	}
 	while (item != 0) {
 		if (strcmpi(key,
-		        (char*) (*(int*) UPGRADE_99EC10 + (int) *item * 0x40 + (int) *item + 1)) == 0) {
+		        (char*) (*(int*) UPGRADE_99EC10 + (int) item->type.u16 * 0x40 + (int) item->type.u16 + 1)) == 0) {
 			hit = item;
 			goto found;
 		}
@@ -65,12 +66,12 @@ void __cdecl d3_DrawBuildingUpgradeLabel(char* sceneNode)
 	if ((int) d2_InteriorBuilding == 0) {
 		return;
 	}
-	hit = (unsigned short*) gm_QueryEntities(*(int*) (ownerRec + 0x5d), 1, 0, 0xfd);
+	hit = gm_QueryEntities(*(int*) (ownerRec + 0x5d), 1, 0, 0xfd);
 found:
 	if (hit == 0) {
 		return;
 	}
-	if (*hit == 0xfd) {
+	if (hit->type.u16 == 0xfd) {
 		if ((int) sv_SelectedBuilding != 0) {
 			sprintf(value, (char*) ADDR_68B3F8,
 				*(char**) ((int) *(unsigned short*) (int) sv_SelectedBuilding * 8 + 0x14a79c0),
@@ -82,7 +83,7 @@ found:
 		}
 	} else {
 		sprintf(value, (char*) ADDR_68B3F8,
-			*(char**) ((int) *hit * 8 + 0x14a79c0), *(char**) UPGRADE_14A552C);
+			*(char**) ((int) hit->type.u16 * 8 + 0x14a79c0), *(char**) UPGRADE_14A552C);
 	}
 	if (d3_GetObjectScreenRect(sceneNode, rc)) {
 		d2_DrawWordWrappedText((rc[2] - rc[0]) / 2 + rc[0] - 0x50, rc[1], 0xa0, 0x60,

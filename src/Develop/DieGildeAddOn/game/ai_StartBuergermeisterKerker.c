@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern unsigned char gm_ActiveTownIndex;
 
 
@@ -30,7 +31,7 @@ extern int __cdecl gm_GetTypeProductValue(int a0);
 /* ADDRESS: GOLDDE 0x0048c7c0 */
 int __cdecl ai_StartBuergermeisterKerker(int a0, unsigned short *a1, int a2, Msg_49dd90 *a3, Msg_49dd90 *a4)
 {
-    char *targetEntity;
+    BUILDING_RECORD* targetEntity;
     float v15[10];
     Msg_49dd90 v11;
     Msg_49dd90 v12;
@@ -56,15 +57,15 @@ int __cdecl ai_StartBuergermeisterKerker(int a0, unsigned short *a1, int a2, Msg
     if (v6p == 0)
         return 0;
     v7 = gm_SumQueryEntryValues(*(int *)(v6p + 0x14), gm_ActiveTownIndex);
-    if ((targetEntity[0x5a] & 4) == 0)
+    if ((targetEntity->f_5a.c & 4) == 0)
     {
-        if ((int)targetEntity[0x5c] < (int)(gm_RandomMod(0x40) + 0x25))
+        if ((int)targetEntity->f_5c.c < (int)(gm_RandomMod(0x40) + 0x25))
         {
             v12.type = 4;
-            v12.a = *(int *)(targetEntity + 1);
+            v12.a = targetEntity->entity_id.s32;
             v12.b = 1;
-            if (targetEntity[0x5c] >= '!')
-                v12.d = ((targetEntity[0x5c] >= 'B') - 1 & 0x14) + 10;
+            if (targetEntity->f_5c.c >= '!')
+                v12.d = ((targetEntity->f_5c.c >= 'B') - 1 & 0x14) + 10;
             else
                 v12.d = 0x32;
             v11.type = 1;
@@ -76,7 +77,7 @@ int __cdecl ai_StartBuergermeisterKerker(int a0, unsigned short *a1, int a2, Msg
                 goto label_49df97;
         }
     }
-    v6 = ai_FindMissingBuildingUpgrade(&v14, &v13, targetEntity, 0);
+    v6 = ai_FindMissingBuildingUpgrade(&v14, &v13, (char *) targetEntity, 0);
     if (v6 != 0)
     {
         v12.type = 2;
@@ -87,7 +88,7 @@ int __cdecl ai_StartBuergermeisterKerker(int a0, unsigned short *a1, int a2, Msg
         else
         {
             v11.type = 4;
-            v13 = *(int *)(targetEntity + 1);
+            v13 = targetEntity->entity_id.s32;
         }
         v11.a = v13;
         v11.b = 1;
@@ -101,10 +102,10 @@ label_49df97:
             return v6;
         }
     }
-    if ((targetEntity[0x5a] & 0x41) == 0)
+    if ((targetEntity->f_5a.c & 0x41) == 0)
     {
         gm_GetCityStatsSummary(v15);
-        if (*targetEntity == 0x11)
+        if (targetEntity->type.c == 0x11)
         {
             v19 = 0x12;
             rv = gm_RandomMod(0x200);
@@ -113,7 +114,7 @@ label_49df97:
         }
         else
         {
-            if (*targetEntity != 0x12)
+            if (targetEntity->type.c != 0x12)
                 return 0;
             v19 = 0x13;
             rv = gm_RandomMod(0x400);
@@ -127,7 +128,7 @@ label_49df97:
             a3->b = 1;
             a3->d = 0;
             a4->type = 4;
-            a4->a = *(int *)(targetEntity + 1);
+            a4->a = targetEntity->entity_id.s32;
             a4->b = 1;
             a4->d = 0;
             return 0x3c;

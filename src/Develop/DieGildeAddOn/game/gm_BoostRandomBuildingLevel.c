@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	char x0[2];
 	char kind;
@@ -12,7 +13,7 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* __cdecl gm_AddObjekt(void);
 unsigned char* __cdecl gm_FindNextFilteredEntity(void);
@@ -30,10 +31,10 @@ int __cdecl gm_BoostRandomBuildingLevel(int* request)
 {
 	char* ents[8];
 	char buf[0x100];
-	unsigned short* e;
+	ENTITY_SLOT* e;
 	unsigned char* it;
 	char* chosen;
-	char* rec;
+	ENTITY_SLOT* rec;
 	int n;
 	int i;
 	int amount;
@@ -43,7 +44,7 @@ int __cdecl gm_BoostRandomBuildingLevel(int* request)
 	e = gm_LookupEntityRecordById(request[0]);
 	if (e == 0)
 		return 1;
-	for (it = gm_StartFilteredEntitySearch(1, 3, *e); it != 0 && n < 8; it = gm_FindNextFilteredEntity()) {
+	for (it = gm_StartFilteredEntitySearch(1, 3, e->entity_index.u16); it != 0 && n < 8; it = gm_FindNextFilteredEntity()) {
 		if (gm_GetBuildingTypeCategory(it[0]) == 1)
 			ents[n++] = (char*) it;
 	}
@@ -52,18 +53,18 @@ int __cdecl gm_BoostRandomBuildingLevel(int* request)
 	chosen = ents[gm_RandomMod(n)];
 	for (i = 0; i < 768; i++) {
 		if ((*(char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type) == 1 && (*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_16c) == chosen) {
-			rec = (char*) ((Ent*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i]);
+			rec = (ENTITY_SLOT*) ((Ent*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i]);
 			break;
 		}
 	}
 	if (chosen == 0 || rec == 0)
 		return 0x400;
-	amount = 0xfc - *(unsigned char*) (rec + 0x81);
+	amount = 0xfc - rec->slot_name.u8[1];
 	if (amount <= 0)
 		return 0x400;
-	cm_RequestModifyEntityLevel(*(int*) (rec + 4), 1,
+	cm_RequestModifyEntityLevel(rec->entity_id.s32, 1,
 	    (char) (amount < gm_RandomMod(10) + 5 ? amount : gm_RandomMod(10) + 5));
-	io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, 0x16b8, *(unsigned short*) rec, chosen);
-	he_PostEntityMessage(*(int*) (e + 2), *(int*) (e + 2), buf, strlen(buf) > 0x100, 0x603, 0);
+	io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, 0x16b8, rec->entity_index.u16, chosen);
+	he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }

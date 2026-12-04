@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_cannon_state.h"
 extern char g_14b54c0[];
 extern char g_6a9480[];
 extern char g_14b54c4[];
@@ -28,7 +29,7 @@ int __cdecl gm_GetSeasonTreasury(char*, unsigned char);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x00588200 */
 /* ADDRESS: GOLDDE 0x0056dec0 */
-void __cdecl d2_UpdateKanoneDialog(char* obj, char* panel, char* a2)
+void __cdecl d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
 {
 	int level;
 	int percent;
@@ -40,42 +41,42 @@ void __cdecl d2_UpdateKanoneDialog(char* obj, char* panel, char* a2)
 	float f;
 	char text[64];
 
-	level = d2_GetControlValue(*(int*) (panel + 0xb0));
-	percent = d2_GetControlValue(*(int*) (panel + 0xb4));
+	level = d2_GetControlValue(panel->f_b0);
+	percent = d2_GetControlValue(panel->f_b4);
 	f = gm_CalcArtilleryVolleyCost(level, percent, 1);
-	gm_GetArtilleryLimits(obj, (int*) (panel + 0xdc), (int*) (panel + 0xe0));
-	max = *(int*) (panel + 0xe0);
+	gm_GetArtilleryLimits(obj, (int*) (((char *) panel) + 0xdc), (int*) (((char *) panel) + 0xe0));
+	max = panel->f_e0;
 	if (max < level) {
 		level = max;
 	}
-	d2_CreateGuiWindow(*(int*) (panel + 0xb0), 0, max, level);
-	d2_SetElementEnabled(*(int*) (panel + 0xcc), 1 <= *(int*) (panel + 0xdc));
-	d2_SetElementEnabled(*(int*) (panel + 0xd0), 2 <= *(int*) (panel + 0xdc));
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[*(int*) (panel + 0xc8)].value_03c =
-	    *(int*) (panel + 0xa0) == 0;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[*(int*) (panel + 0xcc)].value_03c =
-	    *(int*) (panel + 0xa0) == 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[*(int*) (panel + 0xd0)].value_03c =
-	    *(int*) (panel + 0xa0) == 2;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[*(int*) (panel + 0xc8)].value_038 =
-	    *(int*) (panel + 0xa0) == 0;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[*(int*) (panel + 0xcc)].value_038 =
-	    *(int*) (panel + 0xa0) == 1;
-	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[*(int*) (panel + 0xd0)].value_038 =
-	    *(int*) (panel + 0xa0) == 2;
+	d2_CreateGuiWindow(panel->f_b0, 0, max, level);
+	d2_SetElementEnabled(panel->f_cc, 1 <= panel->f_dc);
+	d2_SetElementEnabled(panel->f_d0, 2 <= panel->f_dc);
+	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[panel->f_c8].value_03c =
+	    panel->f_a0 == 0;
+	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[panel->f_cc].value_03c =
+	    panel->f_a0 == 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[panel->f_d0].value_03c =
+	    panel->f_a0 == 2;
+	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[panel->f_c8].value_038 =
+	    panel->f_a0 == 0;
+	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[panel->f_cc].value_038 =
+	    panel->f_a0 == 1;
+	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[panel->f_d0].value_038 =
+	    panel->f_a0 == 2;
 	rec = gm_CanFireCannonShot((char*) (*(unsigned short*) &gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntitySlotTable), level,
-	                   percent, *(int*) (panel + 0xa0) + 1, (int*) &v1, (int*) &v2);
-	show = *(float*) (panel + 0x20) <= 0.01f && rec != 0 &&
-	       *(float*) (a2 + 8 + *(int*) (panel + 0xa0) * 4) >= f &&
+	                   percent, panel->f_a0 + 1, (int*) &v1, (int*) &v2);
+	show = panel->f_20 <= 0.01f && rec != 0 &&
+	       *(float*) (a2 + 8 + panel->f_a0 * 4) >= f &&
 	       (*(unsigned char*) (a2 + 4) & 2) == 0;
-	d2_SetElementEnabled(*(int*) (panel + 0xb8), show);
-	d2_SetElementEnabled(*(int*) (panel + 0xbc),
+	d2_SetElementEnabled(panel->f_b8, show);
+	d2_SetElementEnabled(panel->f_bc,
 	             (~*(unsigned int*) (a2 + 4) >> 1) & 1);
-	d2_CreateGuiWindow(*(int*) (panel + 0xa8), 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), 1);
-	d2_CreateGuiWindow(*(int*) (panel + 0xac), 0, 100, (int) (d2_CalcKanoneProgress((float*) panel) * 100.0f), 1);
-	d2_CreateGuiWindow(*(int*) (panel + 0xc4), 0, 100,
-	             (int) (*(float*) (a2 + 8 + *(int*) (panel + 0xa0) * 4) * 100.0f), 1);
-	d2_SetForm(*(int*) (panel + 0xc0), 2);
+	d2_CreateGuiWindow(panel->f_a8, 0, 100, (int) (gm_GetNormalizedWeatherStrength() * 100.0f), 1);
+	d2_CreateGuiWindow(panel->f_ac, 0, 100, (int) (d2_CalcKanoneProgress((float*) panel) * 100.0f), 1);
+	d2_CreateGuiWindow(panel->f_c4, 0, 100,
+	             (int) (*(float*) (a2 + 8 + panel->f_a0 * 4) * 100.0f), 1);
+	d2_SetForm(panel->f_c0, 2);
 	io_AppendText((char*) ((int) &str_dollar_C));
 	rec = d2_EqualizeWindowButtonWidths(0, 0xf, *(char**) &g_14b54c0, *(int*) &d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
@@ -106,8 +107,8 @@ void __cdecl d2_UpdateKanoneDialog(char* obj, char* panel, char* a2)
 	d2_SetElementFont(rec, 0x54);
 	*(int*) &g_9a9214 = level;
 	*(int*) &g_9a9218 = percent;
-	*(int*) &g_9a921c = *(int*) (panel + 0xa0);
-	*(int*) &g_9a9208 = *(int*) (panel + 0x10);
-	*(int*) &g_9a920c = *(int*) (panel + 0x14);
-	*(int*) &g_9a9210 = *(int*) (panel + 0x18);
+	*(int*) &g_9a921c = panel->f_a0;
+	*(int*) &g_9a9208 = panel->f_10.s32;
+	*(int*) &g_9a920c = panel->f_14.s32;
+	*(int*) &g_9a9210 = panel->f_18.s32;
 }

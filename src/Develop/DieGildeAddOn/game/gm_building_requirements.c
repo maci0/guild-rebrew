@@ -1,4 +1,5 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
@@ -14,13 +15,13 @@ void* __cdecl gm_QueryEntities(int, int, int, int, int);
 /* ADDRESS: GOLD 0x004b46f0 */
 /* ADDRESS: GOLDTL 0x004b4860 */
 /* ADDRESS: GOLDDE 0x004a2b50 */
-int __cdecl gm_HasMatureCategory2Building(unsigned short* key, char* x)
+int __cdecl gm_HasMatureCategory2Building(ENTITY_SLOT* key, char* x)
 {
 	unsigned char* e;
 
-	e = gm_StartFilteredEntitySearch(2, 4, key[0], 5, 2);
+	e = gm_StartFilteredEntitySearch(2, 4, key->entity_index.u16, 5, 2);
 	while (e != 0) {
-		if (*e >= 5 && *(int*) (e + 0x65) == *(int*) (key + 2) &&
+		if (*e >= 5 && *(int*) (e + 0x65) == key->entity_id.s32 &&
 		    gm_GetElapsedMinutes(e + 0x69, ((char*)&gm_GameTime)) > *(int*) (x + 0x18))
 			return 1;
 		e = gm_FindNextFilteredEntity();

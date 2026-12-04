@@ -4,13 +4,14 @@
 #include <string.h>
 
 // SIZE 0x2f4
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	char name[0x2f4];
 } Dyn;
 
 extern char gm_TownTable[];
 
-char *__cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT*__cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_HasActiveSpecialObject(char *, int);
 char *__cdecl he_StartHandlungSearch(int, int, int);
 char *__cdecl he_fn_Handlung(void);
@@ -35,7 +36,7 @@ int __cdecl gm_SabotageHandlungItem(int *msg)
 	char *recs[8];
 	char *ents[8];
 	char buf[0x200];
-	char *p;
+	ENTITY_SLOT* p;
 	char *e;
 	char *r;
 	int n;
@@ -46,12 +47,12 @@ int __cdecl gm_SabotageHandlungItem(int *msg)
 	if (p == 0) {
 		return 1;
 	}
-	if (gm_HasActiveSpecialObject(p, 0x290) != 0) {
+	if (gm_HasActiveSpecialObject((char *) p, 0x290) != 0) {
 		return 0x400;
 	}
 	for (e = he_StartHandlungSearch(1, 0, 0xf); e != 0 && n < 8; e = he_fn_Handlung()) {
 		r = gm_FindRecordById(*(int *) (e + 0xac));
-		if (r != 0 && *(int *) (r + 0xa) == *(unsigned short *) p) {
+		if (r != 0 && *(int *) (r + 0xa) == p->entity_index.u16) {
 			gm_ResolveEntityById((void**) (&a), 0, 0, *(int *) (e + 0xb4));
 			gm_ResolveEntityById((void**) (&b), 0, 0, *(int *) (e + 0xb0));
 			if ((a != 0 && gm_CheckEntityType(a) != 0) || (b != 0 && gm_CheckEntityType(b) != 0)) {
@@ -80,6 +81,6 @@ int __cdecl gm_SabotageHandlungItem(int *msg)
 	} else {
 		io_FormatTextBuffer(buf, *(unsigned short *) ((char *) msg + 4) + 0x12e7, ((Dyn*)gm_TownTable)[0].name, ((Dyn*)gm_TownTable)[*(int *) (a + 0x65)].name);
 	}
-	he_PostEntityMessage(*(int *) (p + 4), *(int *) (p + 4), buf, strlen(buf) > 0x100, 0x603, 0);
+	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }

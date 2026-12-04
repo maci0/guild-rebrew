@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_CityDisplayNames[];
 extern char g_85a0a4[];
 extern char g_7f4c00[];
@@ -31,7 +32,7 @@ void __cdecl d2_CloseActionPopup(int);
 /* ADDRESS: GOLDDE 0x0054b4a0 */
 void __cdecl he_RunMeisterpruefungPassed(int action)
 {
-	unsigned char* ent;
+	ENTITY_SLOT* ent;
 	char* p;
 	int* slot;
 	char buf[1024];
@@ -68,42 +69,42 @@ void __cdecl he_RunMeisterpruefungPassed(int action)
 		}
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 0);
 		d2_CenterDialogWindows(*(int*) (*(int*) (action + 0x74) + 8));
-		ent = (unsigned char*) gm_LookupEntityRecordById(*(unsigned int*) (action + 0xac));
-		y = *(unsigned char*) (ent + 9) ? 0x18f : 0x130;
+		ent = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(unsigned int*) (action + 0xac));
+		y = ent->gender.u8 ? 0x18f : 0x130;
 		x = gm_MapEntityStatRange(*(unsigned char*) (action + 0xb0));
 		z = gm_GetOppositeStatIndex(*(unsigned char*) (action + 0xb0)) + 1;
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 1);
 		io_AppendText((char*) (0x15c3), gm_ActiveTownIndex * 0x2f4 + (int) (int) &gm_CityDisplayNames, (int) (int) &g_7f4c00,
 			*(unsigned char*) (action + 0xb1) + y, (int) ((float) ((z - 1) * 0.5) + (3 * x + 0x155a)), x + 0x158a);
-		cm_RequestSetEntityLevel(*(int*) (ent + 4), *(unsigned char*) (action + 0xb1));
-		kind = *(char*) (ent + 2);
+		cm_RequestSetEntityLevel(ent->entity_id.s32, *(unsigned char*) (action + 0xb1));
+		kind = ent->entity_state.c;
 		if (kind == 6 || kind == 7 || kind == 5) {
-			io_FormatTextBuffer(buf, 0x1c1f, *(unsigned short*) ent,
+			io_FormatTextBuffer(buf, 0x1c1f, ent->entity_index.u16,
 				*(unsigned char*) (action + 0xb0) + y, *(unsigned char*) (action + 0xb1) + y);
 			p = (char*) &gm_EntityIdField; do {
 				kind = *(char*) (p - 2);
-				if ((kind == 6 || kind == 7) && *(int*) p != *(int*) (ent + 4))
+				if ((kind == 6 || kind == 7) && *(int*) p != ent->entity_id.s32)
 					he_PostEntityMessage(*(int*) p, -1, buf, 0, 0x5fe, 0);
 			} while (p += 0x21c, (int) p < (int) &g_85a0a4);
-			*(unsigned int*) (ent + 0x1c8) &= 0x7fffffff;
+			ent->f_1c8.u32 &= 0x7fffffff;
 		}
 		*(int*) (action + 0x70) = *(int*) (action + 0x70) + 1;
 		return;
 	case 1:
-		ent = (unsigned char*) gm_LookupEntityRecordById(*(unsigned int*) (action + 0xac));
+		ent = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(unsigned int*) (action + 0xac));
 		x = gm_MapEntityStatRange(*(unsigned char*) (action + 0xb0));
 		statIndex = gm_GetOppositeStatIndex(*(unsigned char*) (action + 0xb0)) + 1;
 		sprintf(name, "brk_%02i", x);
 		v7 = sb_FindBankByName("BERUF_BESTANDEN");
 		if (x > 12) {
-			if (!*(char*) (ent + 9))
+			if (!ent->gender.c)
 				v = sb_FindBankByName("ADDON_BERUF_LISTE_MAENNLICH");
 			else
 				v = sb_FindBankByName("ADDON_BERUF_LISTE_WEIBLICH");
 			v8 = sb_FindBankByName("ADDON_GEBAEUDE_LISTE");
 			v9 = sb_FindBankByName("ADDON_BERUFE_VEREINIGUNG_UNTERSCHRIFT");
 		} else {
-			if (!*(char*) (ent + 9))
+			if (!ent->gender.c)
 				v = sb_FindBankByName("BERUF_LISTE_MAENNLICH");
 			else
 				v = sb_FindBankByName("BERUF_LISTE_WEIBLICH");

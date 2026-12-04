@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 void __cdecl he_FreeAction(char*);
 
 #include "Develop/client_types.h"
@@ -8,7 +9,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 char* __cdecl he_StartHandlungSearch(int, int, int, ...);
 char* __cdecl he_fn_Handlung(void);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 
@@ -16,7 +17,7 @@ void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 void __cdecl he_StartBefoerdern(char* o)
 {
 	char* p;
-	char* e;
+	ENTITY_SLOT* e;
 
 	for (p = he_StartHandlungSearch(1, 0, 0x32); p != 0; p = he_fn_Handlung()) {
 		if (p != o && *(int*) (o + 0xac) == *(int*) (p + 0xac)) {
@@ -33,6 +34,6 @@ void __cdecl he_StartBefoerdern(char* o)
 		return;
 	}
 	if (o[0x78] & 2) {
-		cm_RequestChangeBits(*(int*) (e + 4), 0x1cc, 4, 0x1000000, 0);
+		cm_RequestChangeBits(e->entity_id.s32, 0x1cc, 4, 0x1000000, 0);
 	}
 }

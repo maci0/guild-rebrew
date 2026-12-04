@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* g_14b5a08;
 extern char* g_14b5a14;
 extern char* g_14b5a18;
@@ -10,7 +11,7 @@ void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDTL 0x005b2a40 */
 /* ADDRESS: GOLDDE 0x00597440 */
-void __cdecl he_ShowZigeunerGroupMessage(unsigned short* senderEntity, int n, char** arr)
+void __cdecl he_ShowZigeunerGroupMessage(ENTITY_SLOT* senderEntity, int n, char** arr)
 {
 	char buf[0x80];
 	char* e;
@@ -23,7 +24,7 @@ void __cdecl he_ShowZigeunerGroupMessage(unsigned short* senderEntity, int n, ch
 	if (n < 1 || n >= 4) {
 		return;
 	}
-	io_FormatTextBuffer(io_MessageFormatBuf, 0x41bf, *senderEntity);
+	io_FormatTextBuffer(io_MessageFormatBuf, 0x41bf, senderEntity->entity_index.u16);
 	for (i = 0; i < n; i++) {
 		e = arr[i];
 		if (e[2] == 6 || e[2] == 7) {
@@ -67,5 +68,5 @@ void __cdecl he_ShowZigeunerGroupMessage(unsigned short* senderEntity, int n, ch
 		}
 		strcat(io_MessageFormatBuf, g_14b5a14);
 	}
-	he_PostEntityMessage(*(int*) (senderEntity + 2), -1, io_MessageFormatBuf, 1, 0x5fb, "_NACHRICHTEN_ZIGEUNER_05");
+	he_PostEntityMessage(senderEntity->entity_id.s32, -1, io_MessageFormatBuf, 1, 0x5fb, "_NACHRICHTEN_ZIGEUNER_05");
 }

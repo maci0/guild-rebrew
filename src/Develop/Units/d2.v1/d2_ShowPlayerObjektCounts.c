@@ -8,6 +8,7 @@
 
 // SIZE 0x3cc
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct
 {
 	unsigned short x0;
@@ -32,8 +33,8 @@ int __cdecl d2_CreateWindow(int, int, int, int, int);
 void __cdecl d2_SetElementFont(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl io_AppendText(char*, ...);
-char* __cdecl gm_QueryEntities(int, int, int);
-char* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl gm_LookupSpecialObject(int);
 int __cdecl d2_UpdateWindowDrag(char*);
 void __cdecl d2_CloseWindow(int);
@@ -43,7 +44,7 @@ void __cdecl d2_ShowPlayerObjektCounts(void)
 	int w;
 	D2_WIN* win;
 	int i;
-	char* e;
+	OBJECT_INSTANCE* e;
 	int n;
 
 	w = d2_CreateWindow(0x20, 0x60, 0x280, 0x190, 0x414);
@@ -60,13 +61,13 @@ void __cdecl d2_ShowPlayerObjektCounts(void)
 				if (((Player*)gm_EntitySlotTable)[i].x0 != 0xffff) {
 					n = 0;
 					for (e = gm_QueryEntities(((Player*)gm_EntitySlotTable)[i].x178, 1, 5); e != 0; e = gm_NextEntityQueryMatch()) {
-						if (gm_LookupSpecialObject(*(unsigned short*) e) != 0 && *(int*) (e + 0x21) != 0) {
+						if (gm_LookupSpecialObject(e->type.u16) != 0 && e->f_21.s32 != 0) {
 							if (n == 0) {
 								io_AppendText(s_6ab848, ((Player*)gm_EntitySlotTable)[i].name);
 								io_AppendText(s_6ab834);
 							}
 							n++;
-							io_AppendText(s_6ab8fc, *(unsigned short*) e * 2 + 0x9a8, *(int*) (e + 0x1c));
+							io_AppendText(s_6ab8fc, e->type.u16 * 2 + 0x9a8, e->f_1c.s32);
 						}
 					}
 				}

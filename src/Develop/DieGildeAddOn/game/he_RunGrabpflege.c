@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
 extern float g_662a3c;
 extern float g_6628bc;
 #include "Develop/client_types.h"
@@ -38,10 +40,10 @@ extern float g_696550[];
 
 int __cdecl gm_GetSeason(int* pos);
 void __cdecl gm_AddTime(pos14_7f4c00* pos, int a, int b, int c);
-char* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 void __cdecl he_AssignActionSlot(int a, int b, int id, int d);
 void* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
-char* __cdecl gv_GetSlotEntry(int a, int b, unsigned char c);
+GV_SLOT_ENTRY* __cdecl gv_GetSlotEntry(int a, int b, unsigned char c);
 int __cdecl gm_GetElapsedMinutes(pos14_7f4c00* a, pos14_7f4c00* b);
 
 char* __cdecl gm_FindBuildingOwner(char* p);
@@ -60,8 +62,8 @@ void __cdecl he_RunGrabpflege(char* a0)
 {
 	Place579* place;
 	char text[1024];
-	char* entity;
-	char* slot;
+	ENTITY_SLOT* entity;
+	GV_SLOT_ENTRY* slot;
 	char* fig;
 	char* rec;
 	int win;
@@ -85,7 +87,7 @@ void __cdecl he_RunGrabpflege(char* a0)
 	}
 	entity = gm_LookupEntityRecordById(place->x8c);
 	if (entity) {
-		he_AssignActionSlot(0, 0, *(unsigned short*) entity, (int) place);
+		he_AssignActionSlot(0, 0, entity->entity_index.u16, (int) place);
 	} else {
 		place->status = -1;
 	}
@@ -99,9 +101,9 @@ void __cdecl he_RunGrabpflege(char* a0)
 	}
 	if (place->status == 0) {
 		v = gm_GetElapsedMinutes(&place->posBC, &gm_GameTime);
-		f = (float) (4 - *(int*) slot) * v * *(float*) &g_662a3c;
-		if ((entity[0x165] == 0x1b || entity[0x165] == 0x1c)
-			&& (*(unsigned char*) (entity + 0x1b4) & 1)) {
+		f = (float) (4 - slot->f_0) * v * *(float*) &g_662a3c;
+		if ((entity->active.c == 0x1b || entity->active.c == 0x1c)
+			&& (entity->f_1b4.u8 & 1)) {
 			f *= *(float*) &g_6628bc;
 		}
 		place->add += f;
@@ -113,7 +115,7 @@ void __cdecl he_RunGrabpflege(char* a0)
 		if (place->xb8 <= 0) {
 			place->status = -1;
 		}
-		if ((int) (*(unsigned char*) (slot + 0xc)) + (int) place->add >= 0xff) {
+		if ((int) (slot->f_c) + (int) place->add >= 0xff) {
 			place->status = -1;
 		}
 	}
@@ -131,7 +133,7 @@ void __cdecl he_RunGrabpflege(char* a0)
 			return;
 		}
 		fig = gm_FindBuildingOwner(rec);
-		io_FormatTextBuffer(text, 0x4126, 0x411e, *(unsigned short*) entity, rec);
+		io_FormatTextBuffer(text, 0x4126, 0x411e, entity->entity_index.u16, rec);
 		row = (int) (*(unsigned short*) (a0 + 8)) * 0x21c;
 		if ((gm_EntitySlotTable[row + 2] == 6 || gm_EntitySlotTable[row + 2] == 7)
 			&& (!fig || !(*(unsigned char*) (fig + 0x1b4) & 1))) {
@@ -140,7 +142,7 @@ void __cdecl he_RunGrabpflege(char* a0)
 		}
 	}
 	if (entity) {
-		he_AssignActionSlot(0, 0, *(unsigned short*) entity, 0);
+		he_AssignActionSlot(0, 0, entity->entity_index.u16, 0);
 	}
 end:
 	he_FreeAction(a0);

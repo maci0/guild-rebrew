@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/Units/d2.v1/d2_shape_entry.h"
 extern char* d2_CurrentFontBank;
 extern char* d2_BlackTexture;
 extern int g_772544;
@@ -14,7 +15,7 @@ extern int g_67d384;
 int __cdecl d2_FindResourceByName(char* name);
 void* __cdecl d2_GetResourceData(int handle);
 int __cdecl d2_MeasureTextWidth(char* text, int font);
-char* __cdecl d2_GetBankEntry(char* font, int c);
+D2_SHAPE_ENTRY* __cdecl d2_GetBankEntry(char* font, int c);
 int __cdecl d2_DrawSpriteFromSet(int x, int y, int surface, void* font, int c);
 int __cdecl d2_DrawDimmedSpriteFrame(int x, int y, int surface, void* font, int c);
 int __cdecl d2_DrawHighlightSprite(int x, int y, int surface, void* font, int c);
@@ -31,7 +32,7 @@ int __cdecl d2_DrawWordWrappedText(int x, int y, int width, int height, int surf
     char* word;
     char* end;
     char* last;
-    char* glyph;
+    D2_SHAPE_ENTRY* glyph;
     char* p;
     int origin_x;
     int origin_y;
@@ -189,7 +190,7 @@ int __cdecl d2_DrawWordWrappedText(int x, int y, int width, int height, int surf
                         if (c != '~') {
                             glyph = d2_GetBankEntry(d2_CurrentFontBank, c);
                             if (right)
-                                draw_x -= *(unsigned short*)(glyph + 0x11);
+                                draw_x -= glyph->f_11;
                             if (c != ' ') {
                                 if (surface) {
                                     if (flags & 2)
@@ -199,7 +200,7 @@ int __cdecl d2_DrawWordWrappedText(int x, int y, int width, int height, int surf
                                     else if (draw(draw_x, draw_y, surface, d2_CurrentFontBank, c))
                                         d2_DrawDepthIndex--;
                                 }
-                                draw_x += *(unsigned short*)(glyph + 0x15) + g_67d384;
+                                draw_x += glyph->f_15 + g_67d384;
                             }
                         }
                         if (draw_x > right + g_67d384) {

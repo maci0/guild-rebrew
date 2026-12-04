@@ -1,8 +1,9 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 void __cdecl d2_FormatWorkerFullName(void*, void*);
 void __cdecl d2_FormatCandidateRolePair(char*, char*);
 int __cdecl d2_EqualizeWindowButtonWidths(void*, int, void*, int);
 void __cdecl d2_DrawSegmentedBar(int, int, int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl d2_AddWindowTextButton(int, int, int, int, int);
 void __cdecl d2_SetElementWidth(int, int);
 void __cdecl d2_UpdateWindowScroll(int);
@@ -35,7 +36,7 @@ void __cdecl d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int
     unsigned int* v2;
     unsigned int* v3;
     unsigned int* v4;
-    unsigned short* v5;
+    ENTITY_SLOT* v5;
     unsigned int v6;
     int v7;
     int v8;
@@ -138,10 +139,10 @@ void __cdecl d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int
         io_FormatTextBuffer(v12, 0x4100, *(unsigned int*) (*v1 * 4 + 0x665f78));
         io_AppendText((char*) (0x6a2f5c), (int) v12);
     } else {
-        v5 = (unsigned short*) gm_LookupEntityRecordById(v1[1]);
+        v5 = gm_LookupEntityRecordById(v1[1]);
         v12[0] = 0;
         if (v5) {
-            io_FormatTextBuffer(v12, 0x6a9680, *v5);
+            io_FormatTextBuffer(v12, 0x6a9680, v5->entity_index.u16);
         } else {
             v14 = 0;
             if (rowCount > 0) {

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #if defined(REBREW_GOLD)
 extern unsigned char* g_7e3f30;
 
@@ -10,7 +11,7 @@ int __cdecl gm_CalculateGebaeudeValue(unsigned char* a0, int scale)
 {
 	unsigned char* row;
 	unsigned short* words;
-	unsigned short* ent;
+	OBJECT_INSTANCE* ent;
 	unsigned short* rec;
 	unsigned char* kind;
 	int acc;
@@ -34,11 +35,11 @@ int __cdecl gm_CalculateGebaeudeValue(unsigned char* a0, int scale)
 			if (*kind != 2 && *kind != 6) {
 				continue;
 			}
-			ent = gm_QueryEntities(*(int*) (a0 + 0x5d), 1, 0, id);
+			ent = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (a0 + 0x5d), 1, 0, id);
 			if (ent == 0) {
 				continue;
 			}
-			acc = (int) (eval_ObjektPreis2Credits(ent[0], *((unsigned char*) ent + 0x12)) + acc);
+			acc = (int) (eval_ObjektPreis2Credits(ent->type.u16, *((unsigned char*) ent + 0x12)) + acc);
 			if (i >= 0x3f) {
 				continue;
 			}
@@ -47,7 +48,7 @@ int __cdecl gm_CalculateGebaeudeValue(unsigned char* a0, int scale)
 				seen = 1;
 			}
 		} else if (ent != 0) {
-			rec = gm_QueryEntities(*(int*) ((unsigned char*) ent + 0x14), 1, 0, id);
+			rec = gm_QueryEntities(ent->children, 1, 0, id);
 			if (rec != 0) {
 				acc = (int) (eval_ObjektPreis2Credits(rec[0], *((unsigned char*) rec + 0x12)) + acc);
 			}
@@ -74,11 +75,11 @@ char* __cdecl gm_QueryEntities(int, int, int, int);
 int __cdecl gm_CalculateGebaeudeValue(unsigned char* obj, int param2)
 {
 	char* record;
-	unsigned short* query_result;
+	OBJECT_INSTANCE* query_result;
 	int total;
 	char have_query;
 	unsigned short* comp_ptr;
-	unsigned short* sub;
+	OBJECT_INSTANCE* sub;
 	int i;
 	unsigned short comp;
 	unsigned short next_comp;
@@ -99,10 +100,10 @@ int __cdecl gm_CalculateGebaeudeValue(unsigned char* obj, int param2)
 		comp_record = (char*) lpObjektePROT + (comp & 0x7fff) * 0x41;
 		if (have_query == 0) {
 			if (*comp_record == 2 || *comp_record == 6) {
-				query_result = (unsigned short*) gm_QueryEntities(*(int*) (obj + 0x5d), 1, 0, comp & 0x7fff);
+				query_result = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (obj + 0x5d), 1, 0, comp & 0x7fff);
 				if (query_result != 0) {
-					q_slot = *query_result;
-					total = (int) (eval_ObjektPreis2Credits(q_slot, *(unsigned char*) ((char*) query_result + 0x12)) + (double) total);
+					q_slot = query_result->type.u16;
+					total = (int) (eval_ObjektPreis2Credits(q_slot, query_result->f_12.u8) + (double) total);
 					if (i < 0x3f) {
 						next_comp = *comp_ptr;
 						if (((char*) lpObjektePROT)[(next_comp & 0x7fff) * 0x41] != 2 && ((char*) lpObjektePROT)[(next_comp & 0x7fff) * 0x41] != 6) {
@@ -112,9 +113,9 @@ int __cdecl gm_CalculateGebaeudeValue(unsigned char* obj, int param2)
 				}
 			}
 		} else if (query_result != 0) {
-			sub = (unsigned short*) gm_QueryEntities(*(int*) ((char*) query_result + 0x14), 1, 0, comp & 0x7fff);
+			sub = (OBJECT_INSTANCE*) gm_QueryEntities(query_result->children, 1, 0, comp & 0x7fff);
 			if (sub != 0) {
-				total = (int) (eval_ObjektPreis2Credits(*sub, *(unsigned char*) ((char*) sub + 0x12)) + (double) total);
+				total = (int) (eval_ObjektPreis2Credits(sub->type.u16, sub->f_12.u8) + (double) total);
 			}
 			if (i < 0x3f) {
 				next_comp = *comp_ptr;

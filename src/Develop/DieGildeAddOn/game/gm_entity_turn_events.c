@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	int who;
 	unsigned short op;
@@ -9,7 +10,7 @@ typedef int(__cdecl* fcn_004bbbd0_handler)(fcn_004bbbd0_msg*);
 extern pos14_7f4c00 gm_GameTime;
 extern fcn_004bbbd0_handler g_6811b8[];
 
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
@@ -26,14 +27,14 @@ void __cdecl cm_SendCopyEntityData(void*);
 /* ADDRESS: GOLDDE 0x004a9b20 */
 int __cdecl gm_DispatchEntityMessage(fcn_004bbbd0_msg* msg)
 {
-	char* entity;
+	ENTITY_SLOT* entity;
 
 	if ((*(int*)&gm_GameTime) < 8)
 		return 0;
 	if (msg == 0)
 		return -1;
 	entity = gm_LookupEntityRecordById(msg->who);
-	if (entity == 0 || *(unsigned char*) (entity + 0x1b1) > 0)
+	if (entity == 0 || entity->f_1b1.u8 > 0)
 		return 0x400;
 	if (msg->op < 0x45)
 		return g_6811b8[msg->op](msg);

@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern char g_6629c8[];
 extern double g_6628f0;
 #include <stdio.h>
@@ -142,7 +144,7 @@ int __cdecl amt_FindOfficeSlotByKey(unsigned char key, void* dst);
 int __cdecl amt_CollectOfficeSlotsByGroup(int group, int max, OFFICE_SLOT* out);
 int __cdecl amt_GetRoleLevel(int office_id);
 void __cdecl amt_NotifyOfficeAppointed(void*, int);
-void __cdecl amt_NotifyOfficeLost(void*, int);
+void __cdecl amt_NotifyOfficeLost(ENTITY_SLOT*, int);
 int __cdecl cm_GetCommandStatus(int);
 void __cdecl cm_StepCommandQueue(void);
 void __cdecl cm_RequestCopyEntityData(int a, int b, int value, int flag);
@@ -163,7 +165,7 @@ char* __cdecl gm_AddObjekt(void);
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 #undef MIN
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
-int __cdecl amt_IsNextOfficeStep(void* rec, int role);
+int __cdecl amt_IsNextOfficeStep(ENTITY_SLOT* rec, int role);
 typedef struct {
 	unsigned char c0;
 	char pad1[3];
@@ -533,7 +535,7 @@ unsigned int __cdecl amt_ValidateAndAssignOffice(unsigned int* arg1)
 /* ADDRESS: GOLDDE 0x004d4600 */
 int __cdecl amt_ValidateOfficeApplication(unsigned char* arg)
 {
-	unsigned char* owner;
+	ENTITY_SLOT* owner;
 	OFFICE_SLOT_VIEW* slot;
 	OFFICE_SLOT_VIEW* other;
 	OFFICE_ROLE_VIEW rec;
@@ -542,14 +544,14 @@ int __cdecl amt_ValidateOfficeApplication(unsigned char* arg)
 	int i;
 	int j;
 
-	owner = (unsigned char*) gm_LookupEntityRecordById(*(int*) arg);
+	owner = gm_LookupEntityRecordById(*(int*) arg);
 	if (owner == 0) {
 		goto fail;
 	}
-	if (*(unsigned short*) owner == 0xffff) {
+	if (owner->entity_index.u16 == 0xffff) {
 		goto fail;
 	}
-	if (*(unsigned char*) (owner + 0x168) != 0) {
+	if (owner->f_168 != 0) {
 		goto fail;
 	}
 	want = arg[4];
@@ -579,7 +581,7 @@ found:
 		if (((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[i].count >= 4) {
 			goto fail;
 		}
-		*(unsigned char*) (owner + 0x168) = c;
+		owner->f_168 = c;
 		((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[i].count++;
 		return 1;
 	}
@@ -620,7 +622,7 @@ found2:
 	if (((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[j].count >= 4) {
 		goto fail;
 	}
-	*(unsigned char*) (owner + 0x168) = c;
+	owner->f_168 = c;
 	((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[i].count++;
 	((OFFICE_SLOT_VIEW*) amt_OfficeSlots)[j].count++;
 	return 1;
@@ -1011,9 +1013,9 @@ after_old_clear:
 /* ADDRESS: GOLDDE 0x004d4970 */
 int __cdecl amt_ApplyOfficeAssignment(char* requestData)
 {
-	char* ent;
+	ENTITY_SLOT* ent;
 	char* setter;
-	char* x;
+	ENTITY_SLOT* x;
 	unsigned char* p;
 	unsigned char bit;
 	unsigned int flags;
@@ -1034,7 +1036,7 @@ int __cdecl amt_ApplyOfficeAssignment(char* requestData)
 		ent = gm_LookupEntityRecordById(*(int*) (requestData + 1));
 		if (ent == 0)
 			return 0;
-		other = *(int*) (ent + 4);
+		other = ent->entity_id.s32;
 	}
 	for (i = 0; i < 0x2a; i++) {
 		if (((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f00 == *(unsigned char*) requestData)
@@ -1043,23 +1045,23 @@ int __cdecl amt_ApplyOfficeAssignment(char* requestData)
 	if (i >= 0x2a)
 		return 0;
 	x = gm_LookupEntityRecordById(((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f04);
-	if (x != 0 && *(int*) (x + 4) != *(int*) (requestData + 1)) {
+	if (x != 0 && x->entity_id.s32 != *(int*) (requestData + 1)) {
 		bit = ((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f08;
-		if (*(unsigned char*) (x + 0x166) == bit) {
-			*(unsigned char*) (x + 0x166) = 0;
-		} else if (*(unsigned char*) (x + 0x169) == bit) {
-			*(unsigned char*) (x + 0x169) = 0;
+		if (x->f_166.u8 == bit) {
+			x->f_166.u8 = 0;
+		} else if (x->grade.u8 == bit) {
+			x->grade.u8 = 0;
 		} else if (bit == '#') {
-			*(int*) (x + 0x1cc) &= 0xfffffdff;
+			x->entity_flags.s32 &= 0xfffffdff;
 		} else if (bit == '$') {
-			*(int*) (x + 0x1cc) &= 0xfffffbff;
+			x->entity_flags.s32 &= 0xfffffbff;
 		} else if (bit == '%') {
-			*(int*) (x + 0x1cc) &= 0xfffff7ff;
+			x->entity_flags.s32 &= 0xfffff7ff;
 		}
 	}
 	if (ent != 0) {
 		if (((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f08 <= 0x1b) {
-			if (*(unsigned char*) (ent + 0x166) != 0) {
+			if (ent->f_166.u8 != 0) {
 				k = 0;
 				ip = (int*) OFFICE_ASSIGN_OWNER_BASE;
 				do {
@@ -1075,18 +1077,18 @@ int __cdecl amt_ApplyOfficeAssignment(char* requestData)
 				} while ((int) ip < (int) OFFICE_ASSIGN_COUNCIL_BASE);
 			}
 			if (*(unsigned char*) ((char*)g_office_role_templates + ((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f08 * 0x18 + 8) >=
-			    *(unsigned char*) ((char*)g_office_role_templates + *(unsigned char*) (ent + 0x166) * 0x18 + 8))
-				*(unsigned char*) (ent + 0x167) = ((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f08;
+			    *(unsigned char*) ((char*)g_office_role_templates + ent->f_166.u8 * 0x18 + 8))
+				ent->f_167.u8 = ((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f08;
 			bit = ((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f08;
-			*(unsigned char*) (ent + 0x166) = bit;
-			if (*(unsigned char*) (ent + 0x168) == bit)
-				*(unsigned char*) (ent + 0x168) = 0;
+			ent->f_166.u8 = bit;
+			if (ent->f_168 == bit)
+				ent->f_168 = 0;
 			if (((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f08 == 0x0f) {
-				*(int*) (ent + 0x1cc) |= 0x40;
+				ent->entity_flags.s32 |= 0x40;
 			} else if (((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f08 == 0x15) {
-				*(int*) (ent + 0x1cc) |= 0x80;
+				ent->entity_flags.s32 |= 0x80;
 			} else if (((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f08 == 0x1b) {
-				*(int*) (ent + 0x1cc) |= 0x100;
+				ent->entity_flags.s32 |= 0x100;
 			}
 			if (*(int*) ((char*)g_office_role_templates + ((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f08 * 0x18 + 0x10) != 0) {
 				k = 0;
@@ -1107,28 +1109,28 @@ int __cdecl amt_ApplyOfficeAssignment(char* requestData)
 				} while ((int) p < (int) OFFICE_ASSIGN_KIND_END);
 			}
 		} else if (((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f08 >= 0x1c && ((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f08 <= 0x22) {
-			if (*(unsigned char*) (ent + 0x169) != 0) {
+			if (ent->grade.u8 != 0) {
 				p = (unsigned char*) OFFICE_ASSIGN_COUNCIL_BASE;
 				do {
-					if (*(unsigned char*) (p + 4) == *(unsigned char*) (ent + 0x169) &&
-					    *(int*) p == *(int*) (ent + 4))
+					if (*(unsigned char*) (p + 4) == ent->grade.u8 &&
+					    *(int*) p == ent->entity_id.s32)
 						*(int*) p = -1;
 					p += 0x18;
 				} while ((int) p < (int) OFFICE_ASSIGN_COUNCIL_END);
 			}
-			*(unsigned char*) (ent + 0x169) = ((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f08;
+			ent->grade.u8 = ((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f08;
 		} else {
-			flags = *(int*) (ent + 0x1cc) & 0xfffff1ff;
-			*(int*) (ent + 0x1cc) = flags;
+			flags = ent->entity_flags.s32 & 0xfffff1ff;
+			ent->entity_flags.s32 = flags;
 			k = 0;
 			if (((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f08 == '#') {
-				*(int*) (ent + 0x1cc) = flags | 0x200;
+				ent->entity_flags.s32 = flags | 0x200;
 				k = 0x4000;
 			} else if (((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f08 == '$') {
-				*(int*) (ent + 0x1cc) = flags | 0x400;
+				ent->entity_flags.s32 = flags | 0x400;
 				k = 0x8000;
 			} else if (((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f08 == '%') {
-				*(int*) (ent + 0x1cc) = flags | 0x800;
+				ent->entity_flags.s32 = flags | 0x800;
 				k = 0x10000;
 			}
 			{
@@ -1147,7 +1149,7 @@ int __cdecl amt_ApplyOfficeAssignment(char* requestData)
 	if (*(unsigned char*) (requestData + 5) == 3)
 		((OFFICE_ASSIGN_SLOT*) amt_OfficeSlots)[i].f0c = 0;
 	if (setter != 0 && ent != 0 &&
-	    *(int*) ((unsigned long)&gm_EntityIdField + *(unsigned short*) &gm_LocalPlayerSlot * 0x21c) == *(int*) (ent + 4))
+	    *(int*) ((unsigned long)&gm_EntityIdField + *(unsigned short*) &gm_LocalPlayerSlot * 0x21c) == ent->entity_id.s32)
 		he_NotifyOfficeAction(setter, ent);
 	return 1;
 }
@@ -1222,7 +1224,7 @@ void __cdecl amt_SetOfficeType0x27Handle(int v)
 /* ADDRESS: GOLD 0x004e6ba0 */
 /* ADDRESS: GOLDTL 0x004e8760 */
 /* ADDRESS: GOLDDE 0x004d4d70 */
-int __cdecl amt_SendSameOfficeCommand(char* x, unsigned char* firstEntity, unsigned char* secondEntity)
+int __cdecl amt_SendSameOfficeCommand(ENTITY_SLOT* x, unsigned char* firstEntity, unsigned char* secondEntity)
 {
 	char message[0xc];
 	rec18_4e8240 a1;
@@ -1238,7 +1240,7 @@ int __cdecl amt_SendSameOfficeCommand(char* x, unsigned char* firstEntity, unsig
 		return -1;
 	if (a1.kind != b1.kind || a1.id != b1.id)
 		return -1;
-	*(int*) message = *(int*) (x + 4);
+	*(int*) message = x->entity_id.s32;
 	message[4] = a2.c0;
 	message[5] = b2.c0;
 	*(int*) (message + 6) = 6;
@@ -1319,7 +1321,7 @@ int __cdecl amt_SwapOfficeHolders(int* arg1)
 /* ADDRESS: GOLDDE 0x004d4e20 */
 int __cdecl amt_SwapOfficeOccupants(unsigned char* request)
 {
-	char* e;
+	ENTITY_SLOT* e;
 	char* w1;
 	char* w2;
 	struct job_4e8810* p1;
@@ -1330,7 +1332,7 @@ int __cdecl amt_SwapOfficeOccupants(unsigned char* request)
 	e = gm_LookupEntityRecordById(*(int*) request);
 	if (e == 0)
 		return 0;
-	if (*(int*) (e + 0x194) < *(int*) (request + 6))
+	if (e->f_194.s32 < *(int*) (request + 6))
 		return 0;
 	p1 = 0;
 	for (i = 0; i < 30; i++) {
@@ -1356,13 +1358,13 @@ int __cdecl amt_SwapOfficeOccupants(unsigned char* request)
 	w2 = gm_LookupEntityRecordById(p2->id);
 	if (w2 == 0)
 		return 0;
-	amt_NotifyOfficeSwap(e, w1, w2);
+	amt_NotifyOfficeSwap((char *) e, w1, w2);
 	w1[0x166] = p2->slot;
 	w2[0x166] = p1->slot;
 	savedId = p1->id;
 	p1->id = p2->id;
 	p2->id = savedId;
-	*(int*) (e + 0x194) -= *(int*) (request + 6);
+	e->f_194.s32 -= *(int*) (request + 6);
 	return 1;
 }
 #endif
@@ -1514,7 +1516,7 @@ int __cdecl amt_ClearEntityOffices(char* obj)
 #endif
 /* ADDRESS: GOLDTL 0x004e89e0 */
 /* ADDRESS: GOLDDE 0x004d4ff0 */
-void __cdecl amt_ReleaseEntityOffices(char* obj, int flag)
+void __cdecl amt_ReleaseEntityOffices(ENTITY_SLOT* obj, int flag)
 {
 	int a;
 	int v;
@@ -1523,7 +1525,7 @@ void __cdecl amt_ReleaseEntityOffices(char* obj, int flag)
 	w = gm_GameTimeHour;
 	a = BASE_A;
 	do {
-		v = *(int*) (obj + 4);
+		v = obj->entity_id.s32;
 		if (*(int*) (a - 0x10) == v && flag != 0) {
 			*(int*) (a - 0x10) = -1;
 			*(int*) (a - 8) = 0;
@@ -1537,19 +1539,19 @@ void __cdecl amt_ReleaseEntityOffices(char* obj, int flag)
 		*(int*) a = -1;
 		a += 0x18;
 	} while (a < END_A);
-	if (*(unsigned char*) (obj + 0x168) != 0) {
+	if (obj->f_168 != 0) {
 		a = BASE_B;
 		do {
-			if (*(unsigned char*) (a - 4) == *(unsigned char*) (obj + 0x168) && *(int*) a > 0) {
+			if (*(unsigned char*) (a - 4) == obj->f_168 && *(int*) a > 0) {
 				*(int*) a = *(int*) a - 1;
 			}
 			a += 0x18;
 		} while (a < END_B);
 	}
-	*(unsigned char*) (obj + 0x168) = 0;
+	obj->f_168 = 0;
 	if (flag != 0) {
-		*(unsigned char*) (obj + 0x166) = 0;
-		*(unsigned char*) (obj + 0x169) = 0;
+		obj->f_166.u8 = 0;
+		obj->grade.u8 = 0;
 	}
 }
 #undef BASE_A
@@ -2335,7 +2337,7 @@ int __cdecl amt_IsNextRoleStep(unsigned char* entity, int role)
 /* ADDRESS: GOLD 0x004e75c0 */
 /* ADDRESS: GOLDTL 0x004e9180 */
 /* ADDRESS: GOLDDE 0x004d5790 */
-int __cdecl amt_IsNextOfficeStep(void* rec, int role)
+int __cdecl amt_IsNextOfficeStep(ENTITY_SLOT* rec, int role)
 {
 	Rec18_68da68 r[2];
 
@@ -2345,7 +2347,7 @@ int __cdecl amt_IsNextOfficeStep(void* rec, int role)
 	if (!amt_GetRoleTemplate(role, &r[0])) {
 		return 0;
 	}
-	if (!amt_GetRoleTemplate(*(unsigned char*) ((char*) rec + 0x166), &r[1])) {
+	if (!amt_GetRoleTemplate(rec->f_166.u8, &r[1])) {
 		return 0;
 	}
 	if (r[0].x4 != r[1].x4) {
@@ -2847,9 +2849,9 @@ void __cdecl amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* l
 	int b;
 	struct { int relation; unsigned int vote[4]; OFFICE_SLOT* recs[4]; int ids[4]; unsigned int score[6]; } work;
 
-	char* self;
+	ENTITY_SLOT* self;
 	char* other;
-	char* ent;
+	ENTITY_SLOT* ent;
 	OFFICE_SLOT* p;
 
 
@@ -2884,8 +2886,8 @@ void __cdecl amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* l
 		for (k = 0; count > k; k++) {
 			work.score[k] = 3;
 			ent = gm_LookupEntityRecordById(list[k].mplayerid);
-			if (ent != 0 && *(char*) (ent + 0x166) != 0
-			    && *(char*) (ent + 0x1b1) == 0) {
+			if (ent != 0 && ent->f_166.c != 0
+			    && ent->f_1b1.c == 0) {
 				held = ai_CompareOfficeCandidates((unsigned short*) ent,
 				    (unsigned short*) self, (unsigned short*) other,
 				    &work.relation);
@@ -2896,15 +2898,15 @@ void __cdecl amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* l
 		if (work.vote[0] > work.vote[1]) {
 			for (k = 0; k < count; k++) {
 				id = list[k].mplayerid;
-				if (id != *(int*) (self + 4) && id != -1
+				if (id != self->entity_id.s32 && id != -1
 				    && work.score[k] <= 2) {
 					if (work.score[k] == 0) {
-						cm_RequestCopyEntityData(id, *(int*) (self + 4), -10, 1);
+						cm_RequestCopyEntityData(id, self->entity_id.s32, -10, 1);
 					}
 					if (work.score[k] == 1) {
-						cm_RequestCopyEntityData(id, *(int*) (self + 4), 10, 1);
+						cm_RequestCopyEntityData(id, self->entity_id.s32, 10, 1);
 					} else {
-						cm_RequestCopyEntityData(id, *(int*) (self + 4), -4, 1);
+						cm_RequestCopyEntityData(id, self->entity_id.s32, -4, 1);
 					}
 				}
 			}
@@ -2920,14 +2922,14 @@ void __cdecl amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* l
 		} else {
 			for (k = 0; k < count; k++) {
 				id = list[k].mplayerid;
-				if (id != *(int*) (self + 4) && id != -1
+				if (id != self->entity_id.s32 && id != -1
 				    && work.score[k] <= 2) {
 					if (work.score[k] == 0) {
-						cm_RequestCopyEntityData(id, *(int*) (self + 4), -20, 1);
+						cm_RequestCopyEntityData(id, self->entity_id.s32, -20, 1);
 					} else if (work.score[k] == 1) {
-						cm_RequestCopyEntityData(id, *(int*) (self + 4), 0x14, 1);
+						cm_RequestCopyEntityData(id, self->entity_id.s32, 0x14, 1);
 					} else {
-						cm_RequestCopyEntityData(id, *(int*) (self + 4), 4, 1);
+						cm_RequestCopyEntityData(id, self->entity_id.s32, 4, 1);
 					}
 				}
 			}
@@ -3004,7 +3006,7 @@ void __cdecl amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* l
 				work.score[k] = -1;
 				ent = gm_LookupEntityRecordById(list[k].mplayerid);
 				if (ent != 0 && amt_IsNextOfficeStep(ent, p->mamt) != 0
-				    && *(unsigned char*) (ent + 0x1b1) <= 0) {
+				    && ent->f_1b1.u8 <= 0) {
 					work.score[k] = ai_SelectOfficeCandidate((unsigned char) p->id,
 					    (unsigned short*) ent, work.ids, &work.relation);
 				}
@@ -3075,8 +3077,8 @@ int __cdecl amt_ProcessOfficeElections(void)
 	int flags[6] = {0, 0, 0, 0, 0, 0};
 	int order[6] = {6, 5, 4, 3, 2, 1};
 	OFFICE_SLOT recs[6];
-	char* e1;
-	char* e2;
+	ENTITY_SLOT* e1;
+	ENTITY_SLOT* e2;
 	char* h;
 	unsigned char m;
 	int n;
@@ -3093,10 +3095,10 @@ int __cdecl amt_ProcessOfficeElections(void)
 				if (recs[j].status == 2) {
 					e1 = gm_LookupEntityRecordById(recs[j].msetter);
 					e2 = gm_LookupEntityRecordById(recs[j].mplayerid);
-					if (e1 != 0 && *(unsigned char*) (e1 + 8) > 0
-						&& e2 != 0 && *(unsigned char*) (e2 + 8) > 0) {
+					if (e1 != 0 && e1->health.u8 > 0
+						&& e2 != 0 && e2->health.u8 > 0) {
 						flags[i] |= 1;
-					} else if (e1 != 0 && *(unsigned char*) (e1 + 8)) {
+					} else if (e1 != 0 && e1->health.u8) {
 						v = amt_SendOfficeCommand(recs[j].id, 0, 0, 4, 0xff);
 						while (v != -1 && !cm_GetCommandStatus(v)) {
 							cm_StepCommandQueue();
@@ -3126,7 +3128,7 @@ int __cdecl amt_ProcessOfficeElections(void)
 		if (flags[i] & 1) {
 			for (j = 0; j < n; j++) {
 				e1 = gm_LookupEntityRecordById(recs[j].mplayerid);
-				if (e1 != 0 && (e1[2] == 6 || e1[2] == 7) && e1[0x1b1] == 0) {
+				if (e1 != 0 && (e1->entity_state.c == 6 || e1->entity_state.c == 7) && e1->f_1b1.c == 0) {
 					flags[i] |= 2;
 					break;
 				}
@@ -3219,7 +3221,7 @@ unsigned int __cdecl amt_GetOfficeGroupHumanFlags(unsigned int officeKind)
 	int i;
 	int j;
 	int id;
-	char* obj;
+	ENTITY_SLOT* obj;
 	char* obj2;
 	char* p;
 
@@ -3233,7 +3235,7 @@ unsigned int __cdecl amt_GetOfficeGroupHumanFlags(unsigned int officeKind)
 			id = args[i].ref;
 			obj = gm_LookupEntityRecordById(id);
 			obj2 = gm_LookupEntityRecordById(args[i].id);
-			if (obj == 0 || (unsigned char) obj[8] <= 0 || obj[0x1b1] != 0 || obj2 == 0 || (unsigned char) obj2[8] <= 0) {
+			if (obj == 0 || (unsigned char) obj->health.c <= 0 || obj->f_1b1.c != 0 || obj2 == 0 || (unsigned char) obj2[8] <= 0) {
 				continue;
 			}
 			for (j = 0; j < n; j++) {
@@ -3266,8 +3268,8 @@ done:
 			if (obj == 0) {
 				continue;
 			}
-			if ((*(unsigned char*) (obj + 2) != 6 && *(unsigned char*) (obj + 2) != 7) ||
-			    *(unsigned char*) (obj + 0x1b1) != 0) {
+			if ((obj->entity_state.u8 != 6 && obj->entity_state.u8 != 7) ||
+			    obj->f_1b1.u8 != 0) {
 				continue;
 			}
 			flag = flag | 2;
@@ -3348,7 +3350,7 @@ void __cdecl amt_SyncAllOfficeSlots(void)
 {
 	unsigned char* r;
 	char* p;
-	char* e;
+	ENTITY_SLOT* e;
 	int res;
 
 
@@ -3356,19 +3358,19 @@ void __cdecl amt_SyncAllOfficeSlots(void)
 	for (r = &amt_OfficeSlots[0].x10; (int) r < (int) &amt_OfficeSlots[30].x10; r += 0x18) {
 		e = gm_LookupEntityRecordById(*(int*) (r - 0xc));
 		res = -1;
-		if (e != 0 && *(unsigned char*) (e + 8) != 0) {
+		if (e != 0 && e->health.u8 != 0) {
 			if (*r != 1) {
-				res = amt_SendOfficeCommand(*(unsigned char*) (r - 0x10), e, 0, 1, 0xff);
+				res = amt_SendOfficeCommand(*(unsigned char*) (r - 0x10), (char *) e, 0, 1, 0xff);
 			}
 		} else {
 			if (*r != 3) {
 				res = amt_VacateOfficeSlot(*(unsigned char*) (r - 0x10));
 			}
-			if (e != 0 && *(unsigned char*) (e + 0x166) != 0) {
-				int n = *(int*) (e + 4);
+			if (e != 0 && e->f_166.u8 != 0) {
+				int n = e->entity_id.s32;
 				int v;
 				v = 0;
-				cm_BeginPacketFieldDelta(e, n);
+				cm_BeginPacketFieldDelta((char *) e, n);
 				cm_AppendPacketFieldDelta(1, 1, 0x166, &v);
 				cm_RequestChangeAttribute();
 			}
@@ -3469,7 +3471,7 @@ void __cdecl amt_NotifyOfficeAppointed(unsigned char* e, int k)
 /* ADDRESS: GOLD 0x004e87e0 */
 /* ADDRESS: GOLDTL 0x004ea560 */
 /* ADDRESS: GOLDDE 0x004d69b0 */
-void __cdecl amt_NotifyOfficeLost(void* entity, char* role)
+void __cdecl amt_NotifyOfficeLost(ENTITY_SLOT* entity, char* role)
 {
 	char buf[0x200];
 	char kind;
@@ -3478,10 +3480,10 @@ void __cdecl amt_NotifyOfficeLost(void* entity, char* role)
 	if (entity == 0) {
 		return;
 	}
-	kind = *(char*) ((char*) entity + 2);
+	kind = entity->entity_state.c;
 	if (kind == 6 || kind == 7 || kind == 5) {
-		io_FormatTextBuffer(buf, 0x1c21, *(unsigned short*) entity,
-		    role + (*(char*) ((char*) entity + 9) ? 0x27b : 0x253));
+		io_FormatTextBuffer(buf, 0x1c21, entity->entity_index.u16,
+		    role + (entity->gender.c ? 0x27b : 0x253));
 		slot = gm_EntityIdField;
 		do {
 			if (*(char*) (slot - 2) == 6) {
@@ -3512,9 +3514,9 @@ void __cdecl amt_FillOffice0x1c0x1dFromRichest(void)
 	int a[6];
 	int b[6];
 	unsigned int cand[16];
-	char* ent;
+	BUILDING_RECORD* ent;
 	char* rec;
-	char* existing;
+	ENTITY_SLOT* existing;
 	char* best;
 	int value;
 	int n;
@@ -3539,8 +3541,8 @@ void __cdecl amt_FillOffice0x1c0x1dFromRichest(void)
 			if (count >= 0x10) {
 				break;
 			}
-			owner_id = *(unsigned short*) (ent + 0x27);
-			if (owner_id != 0xffff && owner_id != *(unsigned short*) gm_CityEntity && (*(unsigned char*) (ent + 0x5a) & 1) == 0) {
+			owner_id = ent->slot_index.u16;
+			if (owner_id != 0xffff && owner_id != *(unsigned short*) gm_CityEntity && (ent->f_5a.u8[0] & 1) == 0) {
 				found++;
 				rec = (char*) (((char*)&((ENTITY_RECORD_VIEW*)OFFICE_RICH_ENTITY_TABLE)[owner_id]));
 				t = *(unsigned char*) (rec + 0x164);
@@ -3565,8 +3567,8 @@ void __cdecl amt_FillOffice0x1c0x1dFromRichest(void)
 			if (count >= 0x10) {
 				break;
 			}
-			owner_id = *(unsigned short*) (ent + 0x27);
-			if (owner_id != 0xffff && owner_id != *(unsigned short*) gm_CityEntity && (*(unsigned char*) (ent + 0x5a) & 1) == 0) {
+			owner_id = ent->slot_index.u16;
+			if (owner_id != 0xffff && owner_id != *(unsigned short*) gm_CityEntity && (ent->f_5a.u8[0] & 1) == 0) {
 				found++;
 				rec = (char*) (((char*)&((ENTITY_RECORD_VIEW*)OFFICE_RICH_ENTITY_TABLE)[owner_id]));
 				t = *(unsigned char*) (rec + 0x164);
@@ -3612,7 +3614,7 @@ void __cdecl amt_FillOffice0x1c0x1dFromRichest(void)
 		existing = gm_LookupEntityRecordById(b[1] != -1 ? b[1] : a[1]);
 	}
 	if (existing != 0) {
-		value = gm_CalcPersonWealth(*(unsigned short*) existing);
+		value = gm_CalcPersonWealth(existing->entity_index.u16);
 	} else {
 		value = 0;
 	}
@@ -3625,13 +3627,13 @@ void __cdecl amt_FillOffice0x1c0x1dFromRichest(void)
 			value = n;
 		}
 	}
-	if (best == 0 || best == existing) {
+	if (best == 0 || best == ((char *) existing)) {
 		return;
 	}
 	if (existing != 0) {
-		if (abs(*(unsigned char*) (existing + 0x164) - *(unsigned char*)(best + 0x164)) < 6) {
-			amt_NotifyOfficeLost(existing, *(unsigned char*) (existing + 0x169));
-			amt_NotifyOfficeAppointed(best, *(unsigned char*) (existing + 0x169));
+		if (abs(existing->age.u8 - *(unsigned char*)(best + 0x164)) < 6) {
+			amt_NotifyOfficeLost(existing, existing->grade.u8);
+			amt_NotifyOfficeAppointed(best, existing->grade.u8);
 			t = *(unsigned char*) (best + 0x164);
 			if (t >= 1 && t <= 6) {
 				amt_SendOfficeCommand((unsigned char) b[0], best, 0, 1, 0xff);
@@ -3650,7 +3652,7 @@ void __cdecl amt_FillOffice0x1c0x1dFromRichest(void)
 			amt_SendOfficeCommand((unsigned char) a[0], best, 0, 1, 0xff);
 			kind = 0x1d;
 		}
-		amt_NotifyOfficeLost(existing, *(unsigned char*) (existing + 0x169));
+		amt_NotifyOfficeLost(existing, existing->grade.u8);
 		amt_NotifyOfficeAppointed(best, kind);
 		return;
 	}
@@ -3676,7 +3678,7 @@ void __cdecl amt_FillOffice0x22FromRichest(void)
 	ENTITY_RECORD* cur;
 	Rec_4ea9a0 rec;
 	ENTITY_RECORD* list[16];
-	char* e;
+	BUILDING_RECORD* e;
 	ENTITY_RECORD* o;
 	ENTITY_RECORD* best;
 	int total;
@@ -3692,9 +3694,9 @@ void __cdecl amt_FillOffice0x22FromRichest(void)
 	k = 0;
 	total = 0;
 	for (e = gm_StartFilteredEntitySearch(1, 5, 7); e != 0 && k < 16; e = gm_FindNextFilteredEntity()) {
-		if (*(unsigned short*) (e + 0x27) != 0xffff && !(e[0x5a] & 1)) {
+		if (e->slot_index.u16 != 0xffff && !(e->f_5a.c[0] & 1)) {
 			total++;
-			o = &((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)];
+			o = &((ENTITY_RECORD*)gm_EntitySlotTable)[e->slot_index.u16];
 			if (o->unk_164 >= 0xd && o->unk_164 <= 0x12) {
 				for (j = 0; j < 16; j++) {
 					if (list[j] == o) {
@@ -3782,7 +3784,7 @@ void __cdecl amt_calc_zuenfte(unsigned int kind)
 	char path[128];
 	char buf[128];
 	unsigned char req[0xf8];
-	char* t;
+	BUILDING_RECORD* t;
 	char* rec;
 	char* rowbase;
 	char* best;
@@ -3843,10 +3845,10 @@ void __cdecl amt_calc_zuenfte(unsigned int kind)
 			if (count >= 0x10) {
 				break;
 			}
-			if (*(unsigned short*) (t + 0x27) != 0xffff &&
-			    (t[0x5a] & 1) == 0) {
+			if (t->slot_index.u16 != 0xffff &&
+			    (t->f_5a.c[0] & 1) == 0) {
 				total++;
-				i = *(unsigned short*) (t + 0x27);
+				i = t->slot_index.u16;
 				rec = (char*) (GUILD_ENTITY_BASE + i * 0x21c);
 				n = *(unsigned char*) (rec + 0x164);
 				if (n >= min && n <= max) {
@@ -3911,7 +3913,7 @@ void __cdecl amt_calc_zuenfte(unsigned int kind)
 				}
 				return;
 			}
-			if ((t[0x5a] & 1) == 0) {
+			if ((t->f_5a.c[0] & 1) == 0) {
 				/* re-read the office type entry from the table */
 				n = 1;
 				rec = GUILD_OFFICE_START;
@@ -4484,7 +4486,7 @@ found:
 /* ADDRESS: GOLDDE 0x004d7bd0 */
 int __cdecl gm_ExecZunftAufruhr(char* e, int* msg)
 {
-	char* h;
+	BUILDING_RECORD* h;
 	int cnt;
 	char buf[0x400];
 	float f;
@@ -4498,42 +4500,42 @@ int __cdecl gm_ExecZunftAufruhr(char* e, int* msg)
 	if (h == 0) {
 		return 0;
 	}
-	if (*(unsigned short*) (h + 0x27) == *(unsigned short*) e || *(unsigned short*) (h + 0x27) == 0xffff) {
+	if (h->slot_index.u16 == *(unsigned short*) e || h->slot_index.u16 == 0xffff) {
 		return 0;
 	}
 	f = gm_GetEntitySkill(e, 4);
 	amount = (int) (((gm_RandomFloat01() + 1.0f) * f * 15.0f + 5.0) * 2.55f);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) (e + 4), (*(char*)&gm_ActiveTownIndex), msg[2]);
 	for (i = 0, cnt = 0; i < 0x300; i++) {
-		if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index != 0xffff && (*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_16c) == h && *(unsigned short*) (h + 0x27) != i) {
-			cm_RequestCopyEntityData(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (h + 0x27)].entity_id, ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id, -amount, 1);
+		if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index != 0xffff && (*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_16c) == ((char *) h) && h->slot_index.u16 != i) {
+			cm_RequestCopyEntityData(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[h->slot_index.u16].entity_id, ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id, -amount, 1);
 			cnt++;
 		}
 	}
 	if (cnt != 0) {
 		amount = (int) ((float) msg[2] / cnt) + 0x20;
 		for (i = 0; i < 0x300; i++) {
-			if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index != 0xffff && (*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_16c) == h && *(unsigned short*) (h + 0x27) != i) {
+			if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index != 0xffff && (*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_16c) == ((char *) h) && h->slot_index.u16 != i) {
 				cm_RequestTransferCurrencyNoKill(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id, -1, (*(char*)&gm_ActiveTownIndex), amount);
 			}
 		}
 	}
 	gm_ModifyHealth(*(int*) (e + 4), -5);
 	cm_RequestChangeBits(*(int*) (e + 4), 0x1c8, 4, 0x8000000, 0);
-	if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (h + 0x27)].entity_type == 7 || ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (h + 0x27)].entity_type == 6) {
+	if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[h->slot_index.u16].entity_type == 7 || ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[h->slot_index.u16].entity_type == 6) {
 		io_FormatTextBuffer(buf, 0x1663, h);
-		he_MessageBoxQuickjump(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (h + 0x27)].entity_id, -1, buf, 0, 0x5fb, *(int*) (h + 1), -1, 0, "");
+		he_MessageBoxQuickjump(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[h->slot_index.u16].entity_id, -1, buf, 0, 0x5fb, h->entity_id.s32, -1, 0, "");
 	}
-	io_FormatTextBuffer(buf, 0x1662, *(unsigned short*) (h + 0x27), h);
+	io_FormatTextBuffer(buf, 0x1662, h->slot_index.u16, h);
 	for (i = 0; i < 0x300; i++) {
 		if ((((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 7 || ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 6) &&
 			*(int*) (e + 4) != ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id
-		    && ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id != ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (h + 0x27)].entity_id) {
+		    && ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id != ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[h->slot_index.u16].entity_id) {
 			he_PostEntityMessage(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id, -1, buf, 0, 0x5fd, "");
 		}
 	}
 	if (e[2] == 6) {
-		io_FormatTextBuffer(buf, 0x1661, *(unsigned short*) (h + 0x27), h);
+		io_FormatTextBuffer(buf, 0x1661, h->slot_index.u16, h);
 		d2_ShowModalMessageBox(buf, 0);
 	}
 	return 1;
@@ -4554,7 +4556,7 @@ unsigned int __cdecl amt_HandleOfficeAction(char* e, unsigned int* target)
 	int fmt;
 	char* p;
 	char* out;
-	char* h;
+	ENTITY_SLOT* h;
 	int id1;
 	int id2;
 	int slot[6];
@@ -4572,46 +4574,46 @@ unsigned int __cdecl amt_HandleOfficeAction(char* e, unsigned int* target)
 		h = gm_LookupEntityRecordById(target[1]);
 		if (h == 0)
 			return 0;
-		if (h[0x166] == 0)
+		if (h->f_166.c == 0)
 			return 0;
-		if (h == e)
+		if (((char *) h) == e)
 			return 0;
-		if (srv_GetEntityOfficeSlot(h, role, slot) == 0)
+		if (srv_GetEntityOfficeSlot((char *) h, role, slot) == 0)
 			return 0;
 		if (f > 0.3f)
 			amt_SendOfficeCommand(slot[0], 0, 0, 4, 0xff);
 		gm_ModifyHealth(*(int*) (e + 4), -8);
 		cm_RequestChangeBits(*(int*) (e + 4), 0x1c8, 4, 0x10000000, 0);
 		if (f > 0.3f) {
-			if (7 == h[2] || 6 == h[2]) {
+			if (7 == h->entity_state.c || 6 == h->entity_state.c) {
 				io_FormatTextBuffer(buf, 0x1684);
-				he_PostEntityMessage(*(int*) (h + 4), -1, buf, 0, 0x5fb, str_empty);
+				he_PostEntityMessage(h->entity_id.s32, -1, buf, 0, 0x5fb, str_empty);
 			}
-			io_FormatTextBuffer(buf, 0x1682, *(unsigned short*) h, *(unsigned short*) h);
+			io_FormatTextBuffer(buf, 0x1682, h->entity_index.u16, h->entity_index.u16);
 			p = gm_EntityIdField;
 			do {
-				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != *(int*) (h + 4) && *(int*) p != *(int*) (e + 4))
+				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != h->entity_id.s32 && *(int*) p != *(int*) (e + 4))
 					he_PostEntityMessage(*(int*) p, -1, buf, 0, 0x5fe, str_empty);
 				p += 0x21c;
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e[2] == 6) {
-				io_FormatTextBuffer(buf, 0x1680, *(unsigned short*) h, *(unsigned short*) h);
+				io_FormatTextBuffer(buf, 0x1680, h->entity_index.u16, h->entity_index.u16);
 				d2_ShowModalMessageBox(buf, 0);
 			}
 		} else {
-			if (7 == h[2] || 6 == h[2]) {
+			if (7 == h->entity_state.c || 6 == h->entity_state.c) {
 				io_FormatTextBuffer(buf, 0x1685);
-				he_PostEntityMessage(*(int*) (h + 4), -1, buf, 0, 0x5fb, str_empty);
+				he_PostEntityMessage(h->entity_id.s32, -1, buf, 0, 0x5fb, str_empty);
 			}
-			io_FormatTextBuffer(buf, 0x1683, *(unsigned short*) h, *(unsigned short*) h);
+			io_FormatTextBuffer(buf, 0x1683, h->entity_index.u16, h->entity_index.u16);
 			p = gm_EntityIdField;
 			do {
-				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != *(int*) (h + 4) && *(int*) p != *(int*) (e + 4))
+				if ((7 == p[-2] || 6 == p[-2]) && *(int*) p != h->entity_id.s32 && *(int*) p != *(int*) (e + 4))
 					he_PostEntityMessage(*(int*) p, -1, buf, 0, 0x5fe, str_empty);
 				p += 0x21c;
 			} while ((int) p < (int) (gm_EntityIdField + 0x65400));
 			if (e[2] == 6) {
-				io_FormatTextBuffer(buf, 0x1681, *(unsigned short*) h, *(unsigned short*) h);
+				io_FormatTextBuffer(buf, 0x1681, h->entity_index.u16, h->entity_index.u16);
 				d2_ShowModalMessageBox(buf, 0);
 			}
 		}
@@ -4741,7 +4743,7 @@ unsigned int __cdecl amt_HandleOfficeAction(char* e, unsigned int* target)
 /* ADDRESS: GOLD 0x004ea550 */
 /* ADDRESS: GOLDTL 0x004ec2d0 */
 /* ADDRESS: GOLDDE 0x004d8720 */
-void __cdecl amt_AdjustOfficeHoldersFavor(char* p, int kind, int arg)
+void __cdecl amt_AdjustOfficeHoldersFavor(ENTITY_SLOT* p, int kind, int arg)
 {
 	OFFICE_SLOT recs[6];
 	int n;
@@ -4752,8 +4754,8 @@ void __cdecl amt_AdjustOfficeHoldersFavor(char* p, int kind, int arg)
 	}
 	n = amt_FindOfficeSlotsByKind(kind, 6, recs);
 	for (i = 0; i < n; i++) {
-		if (recs[i].mplayerid != *(int*) (p + 4) && recs[i].mplayerid != -1) {
-			cm_RequestCopyEntityData(*(int*) (p + 4), recs[i].mplayerid, arg, 1);
+		if (recs[i].mplayerid != p->entity_id.s32 && recs[i].mplayerid != -1) {
+			cm_RequestCopyEntityData(p->entity_id.s32, recs[i].mplayerid, arg, 1);
 		}
 	}
 }

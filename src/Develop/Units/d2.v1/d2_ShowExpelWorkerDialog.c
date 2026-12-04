@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char g_6a59fc[];
 extern char g_6acd8c[];
 #include <string.h>
@@ -70,10 +71,10 @@ unsigned int __cdecl d2_ShowExpelWorkerDialog(char* entity, int* action)
 	ExpelWorkerReq found;
 	char text[512];
 	char name[256];
-	char* ent;
+	ENTITY_SLOT* ent;
 	char* other;
 	char* rec;
-	char* state_ptr;
+	ENTITY_SLOT* state_ptr;
 	int i;
 	int j;
 	int count;
@@ -96,7 +97,7 @@ unsigned int __cdecl d2_ShowExpelWorkerDialog(char* entity, int* action)
 			if ((*(int*) (other + 0x1c8) & 0x80) != 0)
 				goto fail60;
 		}
-		ent = gm_LookupEntityRecordById(action[0x85]);
+		ent = (ENTITY_SLOT*) gm_LookupEntityRecordById(action[0x85]);
 		if (ent == 0)
 			goto fail60;
 		rec = gm_StartFilteredEntitySearch(1, 1, action[0x86]);
@@ -106,12 +107,12 @@ unsigned int __cdecl d2_ShowExpelWorkerDialog(char* entity, int* action)
 		cm_RequestChangeBits(*(int*) (other + 4), 0x1c8, 4, 0x80, 0);
 		if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (rec + 0x27)].entity_type == 6 ||
 		    ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (rec + 0x27)].entity_type == 7) {
-			io_FormatTextBuffer(text, 0x1ddf, *(unsigned short*) entity, rec, *(unsigned short*) ent);
+			io_FormatTextBuffer(text, 0x1ddf, *(unsigned short*) entity, rec, ent->entity_index.u16);
 			he_PostEntityMessage(*(unsigned short*) (rec + 0x27), *(unsigned short*) (rec + 0x27),
 				text, 0, 0x5fb, (char*) &g_6a59fc);
 		}
-		gm_TransferEntityBuildings(ent, (int) gm_CityEntity);
-		cm_RequestKillSpieler(*(int*) (ent + 4), 1);
+		gm_TransferEntityBuildings((char *) ent, (int) gm_CityEntity);
+		cm_RequestKillSpieler(ent->entity_id.s32, 1);
 		return 0x10;
 	}
 	memset(&found, 0, sizeof(found));
@@ -143,12 +144,12 @@ unsigned int __cdecl d2_ShowExpelWorkerDialog(char* entity, int* action)
 		return 0;
 	if (*(unsigned short*) (rec + 0x27) == 0xffff)
 		return 0;
-	state_ptr = (char*) ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (rec + 0x27)]);
+	state_ptr = (ENTITY_SLOT*) ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (rec + 0x27)]);
 	j = d2_LoadForm(0, 0, (char*) &g_6acd8c);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(j);
 	d2_SetForm(j, 1);
-	i = io_AppendText((char*) (0x1ddd), 5, *(unsigned short*) state_ptr, rec);
+	i = io_AppendText((char*) (0x1ddd), 5, state_ptr->entity_index.u16, rec);
 	kid = d2_GetWindowListItem(j, 1, i);
 	i = d2_GetWindowListItem(j, 1, i + 1);
 	d2_DialogButtonAction = -1;
@@ -170,22 +171,22 @@ unsigned int __cdecl d2_ShowExpelWorkerDialog(char* entity, int* action)
 						if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[r].entity_index != 0xffff &&
 						    (*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[r].ptr_16c) == rec &&
 						    ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[r].entity_type == 0) {
-							ent = (char*) ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[r]);
+							ent = (ENTITY_SLOT*) ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[r]);
 							break;
 						}
 						count -= 1;
 						r = (r + 1) % 0x300;
 					} while (count != 0);
 					if (ent != 0) {
-						if (*(unsigned char*) (state_ptr + 2) == 6 ||
-						    *(unsigned char*) (state_ptr + 2) == 7) {
+						if (state_ptr->entity_state.u8 == 6 ||
+						    state_ptr->entity_state.u8 == 7) {
 							io_FormatTextBuffer(text, 0x1ddf, *(unsigned short*) entity, rec,
-								*(unsigned short*) ent);
-							he_PostEntityMessage(*(int*) (state_ptr + 4), *(int*) (state_ptr + 4),
+								ent->entity_index.u16);
+							he_PostEntityMessage(state_ptr->entity_id.s32, state_ptr->entity_id.s32,
 								text, 0, 0x5fb, (char*) &g_6a59fc);
 						}
-						gm_TransferEntityBuildings(ent, (int) gm_CityEntity);
-						cm_RequestKillSpieler(*(int*) (ent + 4), 1);
+						gm_TransferEntityBuildings((char *) ent, (int) gm_CityEntity);
+						cm_RequestKillSpieler(ent->entity_id.s32, 1);
 					}
 					ret = 0x81;
 					d2_DialogCloseRequested = 1;

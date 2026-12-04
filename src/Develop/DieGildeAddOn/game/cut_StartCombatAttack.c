@@ -1,5 +1,8 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/weapon_spec.h"
+#include "Develop/DieGildeAddOn/game/ch_action_record.h"
 typedef struct {
 	int v[9];
 } blk24;
@@ -8,9 +11,9 @@ typedef struct {
 blk24 ch_PickupAnimName = { { 0x7a657073, 0x2f6c6169, 0x686e6965, 0x646e6561, 0x765f6769, 0x625f6d6f, 0x6e65646f, 0x68656e5f, 0x006e656d } };
 
 char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-char* __cdecl gm_GetEquippedCombatGear(char*);
-char* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(int), int, int, int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
+WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(char*);
+CH_ACTION_RECORD* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(int), int, int, int);
 char* __cdecl ch_CreateAction(char*, int, ...);
 int __cdecl ch_QueuePlayAnimation(char*, char*, int);
 void __cdecl sb_PlayVoice(char*, char*, int, int, int, int, int);
@@ -41,12 +44,12 @@ extern int g_102d024;
 void __cdecl cut_StartCombatAttack(int* p)
 {
 	char* map;
-	char* r;
+	WEAPON_SPEC* r;
 	char* q;
 	char* c;
-	char* task;
-	unsigned short* rec;
-	int* ent;
+	CH_ACTION_RECORD* task;
+	ENTITY_SLOT* rec;
+	ENTITY_SLOT* ent;
 	int save;
 	int eid;
 	int i;
@@ -60,24 +63,24 @@ void __cdecl cut_StartCombatAttack(int* p)
 	if (p[0] == -1) {
 		return;
 	}
-	rec = (unsigned short*) gm_LookupEntityRecordIn32SlotTable(p[0]);
+	rec = gm_LookupEntityRecordIn32SlotTable(p[0]);
 	r = gm_GetEquippedCombatGear((char*) rec);
-	save = *(int*) ((char*) rec + 0x16c);
+	save = rec->home_building.s32;
 	eid = p[4];
-	ent = (int*) gm_LookupEntityRecordIn32SlotTable(eid);
+	ent = gm_LookupEntityRecordIn32SlotTable(eid);
 	if (ent != 0) {
-		*(int*) ((char*) ent + 0x24) = p[10];
+		ent->f_24 = p[10];
 	}
 	if (r != 0) {
-		if (*(int*) r == 0x174) {
+		if (r->f_0 == 0x174) {
 			goto block_174;
 		}
-		if (*(int*) r == 0x176) {
+		if (r->f_0 == 0x176) {
 			goto check_174;
 		}
 	}
 	if (*((char*) p + 0x1d) != 0) {
-		q = *(char**) ((char*) rec + 0x184);
+		q = rec->f_184.p;
 		c = *(char**) (q + 0x128);
 		if (c == 0 || c[9] == '-' || c[9] == ':') {
 			goto make_task;
@@ -87,81 +90,81 @@ void __cdecl cut_StartCombatAttack(int* p)
 make_task:
 	if ((unsigned short) gm_RandomMod(10) > 8) {
 		if (*(int*) (save + 4) == *(int*) (cut_CombatDefenderEntity + 4)) {
-			d3snd_QueueSound(*rec, g_772edc, "_K_C2C_ANGRIFF", -1, 500);
+			d3snd_QueueSound(rec->entity_index.u16, g_772edc, "_K_C2C_ANGRIFF", -1, 500);
 		} else {
-			d3snd_QueueSound(*rec, g_772ee0, "_K_C2C_ANGRIFF", -1, 500);
+			d3snd_QueueSound(rec->entity_index.u16, g_772ee0, "_K_C2C_ANGRIFF", -1, 500);
 		}
 	}
 	i = p[8];
 	ext = p[9];
 	if (i != 0) {
-		*(int*) ((char*) ent + 0x24) -= ext;
+		ent->f_24 -= ext;
 	}
 	if (r == 0) {
-		ch_QueuePlayAnimation(*(char**) ((char*) rec + 0x184), "kampf/schlagen1",
+		ch_QueuePlayAnimation(rec->f_184.p, "kampf/schlagen1",
 		             1);
 	} else {
-		if (*(int*) r == 0) {
-			if (i != 0) task = ch_CreateQueuedAction(*(char**) ((char*) rec + 0x184), (void (__cdecl*)(int)) gm_ResolveDuelHit, 8, 0x2e, 1);
-			else task = ch_CreateQueuedAction(*(char**) ((char*) rec + 0x184), (void (__cdecl*)(int)) gm_ResolveDuelHit, 2, 0x2e, 1);
-		} else if (i != 0) task = ch_CreateQueuedAction(*(char**) ((char*) rec + 0x184), (void (__cdecl*)(int)) gm_ResolveDuelHit, 6, 0x2e, 1);
-		else task = ch_CreateQueuedAction(*(char**) ((char*) rec + 0x184), (void (__cdecl*)(int)) gm_ResolveDuelHit, 2, 0x2e, 1);
-		*(float*) (task + 0x178) = 1.4f;
-		*(int**) (task + 0x17c) = ent;
-		*(unsigned short**) (task + 0x180) = rec;
-		*(int*) (task + 0x184) = ext;
-		*(int*) (task + 0x188) = *(int*) (save + 4);
-		strcpy(task + 0xf0, r + 0x11);
-		if ((*(int*) r == 0x16e || *(int*) r == 0x172) && i != 0) {
+		if (r->f_0 == 0) {
+			if (i != 0) task = ch_CreateQueuedAction(rec->f_184.p, (void (__cdecl*)(int)) gm_ResolveDuelHit, 8, 0x2e, 1);
+			else task = ch_CreateQueuedAction(rec->f_184.p, (void (__cdecl*)(int)) gm_ResolveDuelHit, 2, 0x2e, 1);
+		} else if (i != 0) task = ch_CreateQueuedAction(rec->f_184.p, (void (__cdecl*)(int)) gm_ResolveDuelHit, 6, 0x2e, 1);
+		else task = ch_CreateQueuedAction(rec->f_184.p, (void (__cdecl*)(int)) gm_ResolveDuelHit, 2, 0x2e, 1);
+		task->unbekannt_178 = 1.4f;
+		task->f_17c.ip = (int *) ent;
+		task->f_180.u16p = (unsigned short *) rec;
+		task->f_184 = ext;
+		task->f_188 = *(int*) (save + 4);
+		strcpy(((char *) task) + 0xf0, ((char *) r) + 0x11);
+		if ((r->f_0 == 0x16e || r->f_0 == 0x172) && i != 0) {
 			p[0] = -1;
 			p[1] = 0;
 		}
 	}
-	ch_CreateAction(*(char**) ((char*) rec + 0x184), 0x3b,
+	ch_CreateAction(rec->f_184.p, 0x3b,
 	             cut_RandMod(0x1e) + 0x8c);
 check_174:
-	if (*(int*) r != 0x174) {
+	if (r->f_0 != 0x174) {
 		goto label_4d84fc;
 	}
 block_174:
 	if (p[8] == 0) {
 		goto label_4d84fc;
 	}
-	task = ch_CreateQueuedAction(*(char**) ((char*) rec + 0x184),
+	task = ch_CreateQueuedAction(rec->f_184.p,
 	                    (void (__cdecl*)(int)) cut_FinishBombThrow, 6, 0x2e, 1);
-	*(int**) (task + 0x17c) = ent;
-	*(unsigned short**) (task + 0x180) = rec;
-	*(int*) (task + 0x184) = p[5];
-	*(int*) (task + 0x188) = p[6];
-	*(blk24*) (task + 0xf0) = ch_PickupAnimName;
+	task->f_17c.ip = (int *) ent;
+	task->f_180.u16p = (unsigned short *) rec;
+	task->f_184 = p[5];
+	task->f_188 = p[6];
+	*(blk24*) (((char *) task) + 0xf0) = ch_PickupAnimName;
 	if (*(int*) (((char*) cut_ActivePlayerEntity) + 4) == g_68b79c) {
 		unsigned int tileX;
-		q = *(char**) ((char*) rec + 0x184);
+		q = rec->f_184.p;
 		if (!d3sm_3D2SuperMap(map, (float*) (*(int*) (q + 0x34) + 0x4c),
 		                  &g_102d020, &g_102d024, &height)) {
 			return;
 		}
 		gm_FindBestBalancedTile((char*) rec, g_102d020, g_102d024, 8, &tileX,
 		             (unsigned int*) &ent);
-		q = *(char**) ((char*) rec + 0x184); cm_RequestChTalkAction((char*) *(int*) (q + 0x34), tileX, (int) ent, 0);
+		q = rec->f_184.p; cm_RequestChTalkAction((char*) *(int*) (q + 0x34), tileX, (int) ent, 0);
 		p[0] = -1;
 		p[1] = 0;
 	}
 label_4d84fc:
-	if (*(int*) r != 0x176) {
+	if (r->f_0 != 0x176) {
 		return;
 	}
 	if (*((char*) p + 0x1d) == 0) {
 		return;
 	}
-	task = ch_CreateQueuedAction(*(char**) ((char*) rec + 0x184),
+	task = ch_CreateQueuedAction(rec->f_184.p,
 	                    (void (__cdecl*)(int)) cut_FinishPotThrow, 5, 0x2e, 1);
-	*(unsigned short**) (task + 0x17c) = rec;
-	*(int*) (task + 0x180) = p[5];
-	*(int*) (task + 0x184) = p[6];
-	*(int*) (task + 0x188) = *(int*) (save + 4);
-	strcpy(task + 0xf0, r + 0x11);
-	ch_CreateAction(*(char**) ((char*) rec + 0x184), 0x3b,
+	task->f_17c.u16p = (unsigned short *) rec;
+	task->f_180.s32 = p[5];
+	task->f_184 = p[6];
+	task->f_188 = *(int*) (save + 4);
+	strcpy(((char *) task) + 0xf0, ((char *) r) + 0x11);
+	ch_CreateAction(rec->f_184.p, 0x3b,
 	             cut_RandMod(0x1e) + 0x8c);
 	sb_PlayVoice((char*) cut_BombSampleBank, "topfwerfen_s", 1, 0x3f, 0x7f, 0, 0);
 	p[0] = -1;

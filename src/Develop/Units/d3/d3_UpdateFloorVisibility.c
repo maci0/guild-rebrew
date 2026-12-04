@@ -1,5 +1,6 @@
 #include <math.h>
 
+#include "Develop/Units/d3/d3_floor_tl.h"
 extern char* d3_ActiveCamera;
 
 extern float g_1042150;
@@ -29,7 +30,7 @@ typedef int (__stdcall* D3_MESH_QUERY_FN)(void*);
  * surrounding placements and sums the visibility/occupancy callbacks of the
  * 8x8 cell grid. Returns the number of lit cells. */
 /* ADDRESS: GOLDDE 0x00439a10 */
-int __cdecl d3_UpdateFloorVisibility(char* floor)
+int __cdecl d3_UpdateFloorVisibility(D3_FLOOR_TL* floor)
 {
 	float* m;
 	float dx;
@@ -53,32 +54,32 @@ int __cdecl d3_UpdateFloorVisibility(char* floor)
 	unsigned char res;
 
 	m = (float*) d3_ActiveCamera;
-	dx = *(float*) (floor + 0x50) - m[0x13];
-	dy = *(float*) (floor + 0x54) - m[0x14];
-	dz = *(float*) (floor + 0x58) - m[0x15];
+	dx = floor->f_50.f32 - m[0x13];
+	dy = floor->f_54.f32 - m[0x14];
+	dz = floor->f_58.f32 - m[0x15];
 	count = 0;
 	g_1042180 = dy * m[0x67] + dz * m[0x6b] + dx * m[0x63];
 	g_1042184 = dx * m[0x64] + dy * m[0x68] + dz * m[0x6c];
 	g_1042188 = dy * m[0x69] + dz * m[0x6d] + dx * m[0x65];
-	g_1042190 = *(float*) (floor + 0x64) * m[0x67] + *(float*) (floor + 0x68) * m[0x6b]
-		+ m[0x63] * *(float*) (floor + 0x60);
-	g_1042194 = m[0x64] * *(float*) (floor + 0x60) + m[0x68] * *(float*) (floor + 0x64)
-		+ m[0x6c] * *(float*) (floor + 0x68);
-	g_1042198 = *(float*) (floor + 0x64) * m[0x69] + *(float*) (floor + 0x68) * m[0x6d]
-		+ m[0x65] * *(float*) (floor + 0x60);
-	g_1042150 = *(float*) (floor + 0x74) * m[0x67] + *(float*) (floor + 0x78) * m[0x6b]
-		+ m[0x63] * *(float*) (floor + 0x70);
-	g_1042154 = m[0x64] * *(float*) (floor + 0x70) + m[0x68] * *(float*) (floor + 0x74)
-		+ m[0x6c] * *(float*) (floor + 0x78);
-	g_1042158 = *(float*) (floor + 0x74) * m[0x69] + *(float*) (floor + 0x78) * m[0x6d]
-		+ m[0x65] * *(float*) (floor + 0x70);
-	g_1042160 = *(float*) (floor + 0x84) * m[0x67] + *(float*) (floor + 0x88) * m[0x6b]
-		+ m[0x63] * *(float*) (floor + 0x80);
-	g_1042164 = m[0x64] * *(float*) (floor + 0x80) + m[0x68] * *(float*) (floor + 0x84)
-		+ m[0x6c] * *(float*) (floor + 0x88);
-	g_1042168 = *(float*) (floor + 0x84) * m[0x69] + *(float*) (floor + 0x88) * m[0x6d]
-		+ m[0x65] * *(float*) (floor + 0x80);
-	for (i = 0, w = floor + 0x280; i < 8; i++) {
+	g_1042190 = floor->f_64 * m[0x67] + floor->f_68 * m[0x6b]
+		+ m[0x63] * floor->f_60.f32;
+	g_1042194 = m[0x64] * floor->f_60.f32 + m[0x68] * floor->f_64
+		+ m[0x6c] * floor->f_68;
+	g_1042198 = floor->f_64 * m[0x69] + floor->f_68 * m[0x6d]
+		+ m[0x65] * floor->f_60.f32;
+	g_1042150 = floor->f_74 * m[0x67] + floor->f_78.f32 * m[0x6b]
+		+ m[0x63] * floor->f_70;
+	g_1042154 = m[0x64] * floor->f_70 + m[0x68] * floor->f_74
+		+ m[0x6c] * floor->f_78.f32;
+	g_1042158 = floor->f_74 * m[0x69] + floor->f_78.f32 * m[0x6d]
+		+ m[0x65] * floor->f_70;
+	g_1042160 = floor->f_84.f32 * m[0x67] + floor->f_88 * m[0x6b]
+		+ m[0x63] * floor->f_80;
+	g_1042164 = m[0x64] * floor->f_80 + m[0x68] * floor->f_84.f32
+		+ m[0x6c] * floor->f_88;
+	g_1042168 = floor->f_84.f32 * m[0x69] + floor->f_88 * m[0x6d]
+		+ m[0x65] * floor->f_80;
+	for (i = 0, w = ((char *) floor) + 0x280; i < 8; i++) {
 		for (j = 0; j < 8; j++) {
 			p = (float*) d3_ProjectFloorCellBounds((int) floor, (int) (w - 0x1e0), j, i);
 			res = d3_TestBoxAgainstFrustum(p, w, w + 4);

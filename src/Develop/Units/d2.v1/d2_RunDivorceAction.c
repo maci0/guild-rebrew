@@ -2,12 +2,13 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char gm_ActiveTownIndex;
 extern double g_6660d8;
 extern double g_664ee8;
 extern double g_6629a0;
 
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
 void __cdecl cm_BeginPacketFieldDelta(char*, int);
 void __cdecl cm_RequestModifyHealth(int, int);
@@ -52,7 +53,7 @@ int __cdecl d2_RunDivorceAction(char* p)
 {
 	float w;
 	DivorceDlgSel s;
-	char* obj;
+	ENTITY_SLOT* obj;
 	int dlg;
 	int m;
 	int x;
@@ -74,12 +75,12 @@ int __cdecl d2_RunDivorceAction(char* p)
 		cm_BeginPacketFieldDelta(p, *(int*) (p + 4));
 		cm_AppendCommandSyncField(4, 1, 0x5c, &s.sel);
 		cm_RequestChangeAttribute();
-		cm_BeginPacketFieldDelta(obj, *(int*) (obj + 4));
+		cm_BeginPacketFieldDelta((char *) obj, obj->entity_id.s32);
 		cm_AppendCommandSyncField(4, 1, 0x5c, &s.sel);
 		cm_AppendCommandSyncField(2, 1, 0x50, &s.sel);
 		cm_RequestChangeAttribute();
 		m = (int) (w * g_664ee8);
-		x = cm_RequestMoveCredits(*(int*) (obj + 4), *(int*) (p + 4), gm_ActiveTownIndex, m);
+		x = cm_RequestMoveCredits(obj->entity_id.s32, *(int*) (p + 4), gm_ActiveTownIndex, m);
 		while (cm_GetCommandStatus(x) == 0) {
 			cm_StepCommandQueue();
 		}
@@ -93,7 +94,7 @@ int __cdecl d2_RunDivorceAction(char* p)
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	base = 0x114 + (*(unsigned char*) (p + 9) ? 0xa : 0);
-	x = io_AppendText((char*) (0x1d8f), base + *(unsigned char*) (p + 0xd), 8, s.n - (int) (w * g_6629a0), *(unsigned short*) obj, *(unsigned short*) obj);
+	x = io_AppendText((char*) (0x1d8f), base + *(unsigned char*) (p + 0xd), 8, s.n - (int) (w * g_6629a0), obj->entity_index.u16, obj->entity_index.u16);
 	d2_GetWindowListItem(dlg, 1, x);
 	d2_GetWindowListItem(dlg, 1, x + 1);
 	d2_DialogButtonAction = -1;
@@ -110,14 +111,14 @@ int __cdecl d2_RunDivorceAction(char* p)
 				while (cm_GetCommandStatus(x) == 0) {
 					cm_StepCommandQueue();
 				}
-				cm_BeginPacketFieldDelta(obj, *(int*) (obj + 4));
+				cm_BeginPacketFieldDelta((char *) obj, obj->entity_id.s32);
 				cm_AppendCommandSyncField(4, 1, 0x5c, &s.sel);
 				cm_AppendCommandSyncField(2, 1, 0x50, &s.sel);
 				x = cm_SendSetAttribute();
 				while (cm_GetCommandStatus(x) == 0) {
 					cm_StepCommandQueue();
 				}
-				x = cm_RequestMoveCredits(*(int*) (obj + 4), *(int*) (p + 4), gm_ActiveTownIndex, s.n);
+				x = cm_RequestMoveCredits(obj->entity_id.s32, *(int*) (p + 4), gm_ActiveTownIndex, s.n);
 				while (cm_GetCommandStatus(x) == 0) {
 					cm_StepCommandQueue();
 				}

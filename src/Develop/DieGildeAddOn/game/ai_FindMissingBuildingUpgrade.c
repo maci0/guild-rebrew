@@ -2,8 +2,9 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
-unsigned short* __cdecl gm_QueryEntities(int, int, int, int);
-unsigned short* __cdecl gm_NextEntityQueryMatch(void);
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDTL 0x004a4fb0 */
 /* ADDRESS: GOLDDE 0x004939b0 */
@@ -11,10 +12,10 @@ unsigned int __cdecl ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsign
 {
 	unsigned char* rec;
 	unsigned char* bld;
-	unsigned short* parentItem;
+	OBJECT_INSTANCE* parentItem;
 	unsigned short* compSlot;
 	unsigned short* reqSlot;
-	unsigned short* match;
+	OBJECT_INSTANCE* match;
 	unsigned char objKind;
 	int container;
 	int usedCount;
@@ -42,7 +43,7 @@ label:
 						if (!*reqSlot || gm_QueryEntities(container, 1, 0, *reqSlot)) {
 							*outItem = *(unsigned short*) (rec + 0x23 + idx * 2) & 0x7fff;
 							if (parentItem != 0) {
-								*outContainer = *(unsigned int*) ((char*) parentItem + 2);
+								*outContainer = parentItem->entity_id.u32;
 								return 1;
 							}
 							*outContainer = 0xffffffff;
@@ -56,11 +57,11 @@ label:
 				parentItem = 0;
 				match = gm_QueryEntities(*(int*) (bld + 0x5d), 1, 4, 2);
 				while (match != 0) {
-					if (*match != 0xfd) {
+					if (match->type.u16 != 0xfd) {
 						usedCount += 1;
 					}
-					if (*match == (*compSlot & 0x7fff)) {
-						container = *(int*) ((char*) match + 0x14);
+					if (match->type.u16 == (*compSlot & 0x7fff)) {
+						container = match->children;
 						hasParent = 1;
 						parentItem = match;
 						break;
@@ -73,8 +74,8 @@ label:
 						if (!match) {
 							break;
 						}
-						if (*match == (*compSlot & 0x7fff)) {
-							container = *(int*) ((char*) match + 0x14);
+						if (match->type.u16 == (*compSlot & 0x7fff)) {
+							container = match->children;
 							hasParent = 1;
 							parentItem = match;
 							break;

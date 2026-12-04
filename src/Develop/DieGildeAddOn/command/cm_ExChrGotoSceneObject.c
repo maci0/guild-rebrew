@@ -2,9 +2,11 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 char* __cdecl ch_FindCharacterByName(char*);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int, ...);
-char* __cdecl gm_QueryEntities(int, int, int, ...);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, ...);
 int __cdecl init_EnsureObjektSceneContext(char*);
 int __cdecl init_AllocateGebaeudeSceneSlot(char*);
 int __cdecl gm_CheckEntityType(char*);
@@ -22,8 +24,8 @@ int __cdecl cm_ExChrGotoSceneObject(char* x, char* out)
 	char buf[0x80];
 	char* o;
 	int id;
-	char* s;
-	char* d;
+	BUILDING_RECORD* s;
+	OBJECT_INSTANCE* d;
 	char* r;
 	char* t;
 	char* m;
@@ -44,24 +46,24 @@ int __cdecl cm_ExChrGotoSceneObject(char* x, char* out)
 			return 2;
 	}
 	if (*(int*) (x + 0x18) != -1) {
-		d = gm_QueryEntities(*(int*) (s + 0x5d), 1, 1, *(int*) (x + 0x18));
+		d = gm_QueryEntities(s->f_5d.s32, 1, 1, *(int*) (x + 0x18));
 		if (d == 0)
 			return 3;
 	}
-	if (d != 0 && *(short*) d != 0xfd) {
-		k = init_EnsureObjektSceneContext(d);
-	} else if (s != 0 && gm_CheckEntityType(s) != 0) {
-		k = init_AllocateGebaeudeSceneSlot(s);
-		d = gm_QueryEntities(*(int*) (s + 0x5d), 1, 0, 0xfd);
+	if (d != 0 && d->type.s16 != 0xfd) {
+		k = init_EnsureObjektSceneContext((char *) d);
+	} else if (s != 0 && gm_CheckEntityType((char *) s) != 0) {
+		k = init_AllocateGebaeudeSceneSlot((char *) s);
+		d = gm_QueryEntities(s->f_5d.s32, 1, 0, 0xfd);
 	} else {
 		k = 0;
 	}
 	if (k >= 0) {
 		dk = -1;
 		if (d != 0)
-			dk = *(int*) (d + 2);
+			dk = d->entity_id.s32;
 		if (s != 0)
-			id = *(int*) (s + 1);
+			id = s->entity_id.s32;
 		if (k != 0) {
 			t = gm_LookupEntityRecordById(*(int*) (x + 0x10));
 			if (t != 0)
@@ -72,12 +74,12 @@ int __cdecl cm_ExChrGotoSceneObject(char* x, char* out)
 			r = ch_CreateAction(o, 0x33, k, id, dk);
 			if (r != 0)
 				strcpy(r + 0xf0, x + 0x1c);
-		} else if (*(int*) (s + 0x61) != 0) {
+		} else if (s->f_61.s32 != 0) {
 			r = ch_CreateAction(o, 0x33, 0, -1, -1);
 			if (r != 0) {
 				saved = d3_CurrentContextIndex;
 				d3_SelectSceneContext(0, 1);
-				m = d3_FindSceneObject(*(int*) (s + 0x61), 0x100, 0, x + 0x1c);
+				m = d3_FindSceneObject(s->f_61.s32, 0x100, 0, x + 0x1c);
 				if (m != 0) {
 					d3_TransformPoint(m, m + 0x4c, r + 0x180);
 					r[0x17c] = 1;

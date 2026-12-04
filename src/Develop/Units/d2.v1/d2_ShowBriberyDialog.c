@@ -1,3 +1,6 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #if defined(REBREW_GOLDDE)
 #define BRIBERY_VA(tl, de) (de)
 #else
@@ -8,11 +11,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int g_14abaac;
-int __cdecl he_HasNoActiveAction0x62(char* obj); void* __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
+int __cdecl he_HasNoActiveAction0x62(char* obj); OBJECT_INSTANCE* __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-void* __cdecl gm_NextEntityQueryMatch(void);
-void* __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
-void* __cdecl he_fn_Handlung(void);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
 void __cdecl d2_ShowModalMessageBox(char* buf, int flag);
 int __cdecl d2_LoadForm(int a, int b, char* name);
@@ -41,7 +44,7 @@ void __cdecl d2_ShowBriberyDialog(unsigned int id, char* obj)
 	int entity;
 	int other;
 	int index;
-	char* choice;
+	ENTITY_SLOT* choice;
 	int option;
 	int i;
 	extra = 0;
@@ -87,12 +90,12 @@ void __cdecl d2_ShowBriberyDialog(unsigned int id, char* obj)
 		d2_ShowModalMessageBox(msg2, 0);
 		return;
 	}
-	choice = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)(obj + 0x27)];
+	choice = (ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)(obj + 0x27)];
 	option = d2_LoadForm(0, 0, "misc\\Bestechung");
 	d2_CenterDialogWindows(option);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(option, 1);
-	index = io_AppendText((char*) (0x19f7), *(unsigned short*) choice, obj);
+	index = io_AppendText((char*) (0x19f7), choice->entity_index.u16, obj);
 	other = d2_GetWindowListItem(option, 1, index);
 	index = d2_GetWindowListItem(option, 1, index + 1);
 	d2_DialogButtonAction = -1;

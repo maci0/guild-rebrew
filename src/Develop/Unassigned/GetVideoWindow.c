@@ -1,14 +1,15 @@
 
 
-char* __cdecl FindVideoById(int);
+#include "Develop/Unassigned/video_list_node.h"
+VIDEO_LIST_NODE* __cdecl FindVideoById(int);
 
 int __cdecl GetVideoWindow(int id)
 {
-	char* p;
+	VIDEO_LIST_NODE* p;
 
 	p = FindVideoById(id);
 	if (p != 0) {
-		return *(int*) (p + 0x114);
+		return p->f_114.s32;
 	}
 	return 0;
 }

@@ -2,6 +2,7 @@
 
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char* tp_ch_ActionQueue;
 extern int d3_CurrentContextIndex;
 extern int vfs_RootDir;
@@ -69,7 +70,7 @@ int __cdecl ls_LoadCharacter(void* stream)
 	char* base;
 	char* p;
 	unsigned short* found;
-	unsigned short* alloc;
+	OBJECT_INSTANCE* alloc;
 	unsigned int** list;
 	unsigned int* u;
 	int count;
@@ -116,9 +117,9 @@ int __cdecl ls_LoadCharacter(void* stream)
 			alloc = 0;
 			found = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (rec + 0x2c));
 			if (found != 0) {
-				alloc = gm_QueryEntities((int) *(unsigned int*) ((char*) found + 0x5d),
+				alloc = (OBJECT_INSTANCE*) gm_QueryEntities((int) *(unsigned int*) ((char*) found + 0x5d),
 						     2, 6, 1, *(unsigned int*) (rec + 0x30));
-				if (alloc != 0 && *(short*) alloc != 0xfd) {
+				if (alloc != 0 && alloc->type.s16 != 0xfd) {
 					v = init_EnsureObjektSceneContext((char*) alloc);
 				} else {
 					v = init_AllocateGebaeudeSceneSlot((char*) found);
@@ -150,7 +151,7 @@ int __cdecl ls_LoadCharacter(void* stream)
 				*(unsigned int*) (rec + 0x2c) = *(unsigned int*) ((char*) found + 1);
 			}
 			if (alloc != 0) {
-				*(unsigned int*) (rec + 0x30) = *(unsigned int*) ((char*) alloc + 2);
+				*(unsigned int*) (rec + 0x30) = alloc->entity_id.u32;
 			}
 			if (*(int*) (rec + 0x34) != 0) {
 				if (*(char*) (rec + 0x1a8) != 0) {
@@ -298,9 +299,9 @@ int __cdecl ls_LoadCharacter(void* stream)
 		if (*(char*) (rec + 9) == 0x33) {
 			e = (char*) gm_StartFilteredEntitySearch(1, 1, u[0xd]);
 			if (e != 0) {
-				alloc = gm_QueryEntities((int) *(unsigned int*) (e + 0x5d),
+				alloc = (OBJECT_INSTANCE*) gm_QueryEntities((int) *(unsigned int*) (e + 0x5d),
 						     2, 6, 1, u[0xe]);
-				if (alloc != 0 && *(short*) alloc != 0xfd) {
+				if (alloc != 0 && alloc->type.s16 != 0xfd) {
 					v = init_EnsureObjektSceneContext((char*) alloc);
 				} else {
 					v = init_AllocateGebaeudeSceneSlot(e);

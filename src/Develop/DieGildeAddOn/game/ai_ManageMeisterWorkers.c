@@ -4,6 +4,7 @@
 
 /* One 0x21c-byte record of the 0x7f4ca0 table. Only the fields this body
  * reads are named; the rest stays padding. */
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Ent {
 	unsigned short id;
 	unsigned char kind;
@@ -54,7 +55,7 @@ void __cdecl cm_SendCopyEntityData(char*);
 #endif
 /* ADDRESS: GOLDTL 0x00487000 */
 /* ADDRESS: GOLDDE 0x00475fb0 */
-void __cdecl ai_ManageMeisterWorkers(char* meister)
+void __cdecl ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 {
 	char msg[0xf8];
 	char* ent;
@@ -68,26 +69,26 @@ void __cdecl ai_ManageMeisterWorkers(char* meister)
 	int i;
 
 	if ((*(short*) &gm_GameTimeHour) != 7 && (*(short*) &gm_GameTimeHour) != 0xc && (*(short*) &gm_GameTimeHour) != 0x12) {
-		*(unsigned int*) (meister + 0x1b4) &= 0xffffffbf;
+		meister->f_1b4.u32 &= 0xffffffbf;
 		return;
 	}
-	if (*(unsigned int*) (meister + 0x1b4) & 0x40) {
+	if (meister->f_1b4.u32 & 0x40) {
 		return;
 	}
-	*(unsigned int*) (meister + 0x1b4) |= 0x40;
+	meister->f_1b4.u32 |= 0x40;
 	if ((*(unsigned char*) ((char*) ADDR_7F4CA0
-	                        + *(unsigned short*) (*(char**) (meister + 0x16c) + 0x27) * 0x21c + 2) == 6
-	     || *(unsigned char*) ((char*) ADDR_7F4CA0 + *(unsigned short*) (*(char**) (meister + 0x16c) + 0x27) * 0x21c + 2) == 7)
-	    && !(*(unsigned int*) (meister + 0x1b4) & 2)) {
+	                        + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c + 2) == 6
+	     || *(unsigned char*) ((char*) ADDR_7F4CA0 + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c + 2) == 7)
+	    && !(meister->f_1b4.u32 & 2)) {
 		return;
 	}
-	ent = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) (*(char**) (meister + 0x16c))];
+	ent = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)];
 	for (p = ADDR_7F4E05; p < ADDR_85A205; p += 0x21c) {
 		rec = (char*) (p - 0x165);
 		if (*(unsigned short*) rec == 0xffff) {
 			continue;
 		}
-		if (*(char**) (rec + 0x16c) != *(char**) (meister + 0x16c)) {
+		if (*(char**) (rec + 0x16c) != meister->home_building.p) {
 			continue;
 		}
 		if (*(char*) (rec + 0x165) == 0) {
@@ -102,8 +103,8 @@ void __cdecl ai_ManageMeisterWorkers(char* meister)
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x32;
 		*(int*) (msg + 8) = *(int*) (gm_EntityIdField
-		                           + *(unsigned short*) (*(char**) (meister + 0x16c) + 0x27) * 0x21c);
-		*(int*) (msg + 0xc) = *(int*) (*(char**) (meister + 0x16c) + 1);
+		                           + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c);
+		*(int*) (msg + 0xc) = *(int*) (meister->home_building.p + 1);
 		*(int*) (msg + 0x28) = gm_GameTime.a;
 		*(int*) (msg + 0x2c) = gm_GameTimeHour;
 		*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
@@ -117,7 +118,7 @@ void __cdecl ai_ManageMeisterWorkers(char* meister)
 		if (*(unsigned short*) (q - 0x16c) == 0xffff) {
 			continue;
 		}
-		if (*(char**) q != *(char**) (meister + 0x16c)) {
+		if (*(char**) q != meister->home_building.p) {
 			continue;
 		}
 		if (*(unsigned char*) (q - 7) == 0) {
@@ -125,7 +126,7 @@ void __cdecl ai_ManageMeisterWorkers(char* meister)
 		}
 		n++;
 	}
-	slot = he_StartHandlungSearch(2, 0, 6, 3, *(int*) (*(char**) (meister + 0x16c) + 1));
+	slot = he_StartHandlungSearch(2, 0, 6, 3, *(int*) (meister->home_building.p + 1));
 	if (slot != 0) {
 		sp = slot + 0xb0;
 		for (i = 0xc; i != 0; i--) {
@@ -136,19 +137,19 @@ void __cdecl ai_ManageMeisterWorkers(char* meister)
 		}
 	}
 	if (n >= (int) (((BUILDING_PROTOTYPE*)lpGebaeudePROT)
-	                                    [*(unsigned char*) (*(char**) (meister + 0x16c))].capacity_231
+	                                    [*(unsigned char*) (meister->home_building.p)].capacity_231
 	                + ((BUILDING_PROTOTYPE*)lpGebaeudePROT)
-	                                     [*(unsigned char*) (*(char**) (meister + 0x16c))].capacity_232)) {
+	                                     [*(unsigned char*) (meister->home_building.p)].capacity_232)) {
 		return;
 	}
 	tick = (int) gm_GetHireWage((unsigned char*) ((char*) ADDR_7F4CA0
-	                                           + *(unsigned short*) (*(char**) (meister + 0x16c) + 0x27) * 0x21c),
-	                          *(unsigned char*) (*(char**) (meister + 0x16c)), -1, 1);
+	                                           + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c),
+	                          *(unsigned char*) (meister->home_building.p), -1, 1);
 	if (n != 0) {
-		if (*(unsigned int*) (meister + 0x1c8) & 8) {
+		if (meister->f_1c8.u32 & 8) {
 			return;
 		}
-		if (*(int*) (meister + 0x1b8) < tick) {
+		if (meister->f_1b8 < tick) {
 			return;
 		}
 		if ((int) (gm_RandomMod(0x48) & 0xffff) < (0x12 - n) * 2) {
@@ -161,19 +162,19 @@ void __cdecl ai_ManageMeisterWorkers(char* meister)
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 6;
 	*(int*) (msg + 8) = *(int*) (gm_EntityIdField
-	                           + *(unsigned short*) (*(char**) (meister + 0x16c) + 0x27) * 0x21c);
-	*(int*) (msg + 0xc) = *(int*) (*(char**) (meister + 0x16c) + 1);
+	                           + *(unsigned short*) (meister->home_building.p + 0x27) * 0x21c);
+	*(int*) (msg + 0xc) = *(int*) (meister->home_building.p + 1);
 	*(int*) (msg + 0x28) = gm_GameTime.a;
 	*(int*) (msg + 0x2c) = gm_GameTimeHour;
 	msg[0x36] = 1;
 	*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
 	*(short*) (msg + 0x34) = gm_GameTimeTailWord;
 	*(int*) (msg + 0x5c) = 1;
-	gm_CheckEntityType((unsigned char*) *(char**) (meister + 0x16c));
+	gm_CheckEntityType((unsigned char*) meister->home_building.p);
 	*(int*) (msg + 0x8c) = -1;
 	msg[0x59] = 1;
 	msg[0x58] = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)
-	                             [*(unsigned char*) (*(char**) (meister + 0x16c))].role_230;
+	                             [*(unsigned char*) (meister->home_building.p)].role_230;
 	cm_SendCopyEntityData(msg);
-	*(int*) (meister + 0x1b8) -= tick;
+	meister->f_1b8 -= tick;
 }

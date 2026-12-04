@@ -3,6 +3,7 @@
 
 #include <string.h>
 
+#include "Develop/Units/d3/d3_mesh.h"
 typedef unsigned short u16;
 typedef unsigned char u8;
 
@@ -19,7 +20,7 @@ typedef long(__stdcall* UnlockFn)(void*);
 
 /* ADDRESS: GOLDTL 0x0044aec0 */
 /* ADDRESS: GOLDDE 0x004414a0 */
-int __cdecl d3_BuildStockObjectMesh(char* o)
+int __cdecl d3_BuildStockObjectMesh(D3_MESH* o)
 {
     int** mesh;
     int i;
@@ -34,50 +35,50 @@ int __cdecl d3_BuildStockObjectMesh(char* o)
     void* fill_dst;
 
     r = 0;
-    if (D3DXCreateMeshFVF(*(int*) (o + 0x4c), *(int*) (o + 0x4c) * 3, 0x110, 0x112,
+    if (D3DXCreateMeshFVF(o->f_4c, o->f_4c * 3, 0x110, 0x112,
                      g_6b5de0, (int*) &mesh) < 0)
         return r;
-    *(int*) (o + 0x27c) = (int) m_alloc(*(int*) (o + 0x44) * 0xc,
+    o->f_27c.s32 = (int) m_alloc(o->f_44 * 0xc,
                                              "d3io:StockObjectVertices");
-    for (i = 0; i < *(int*) (o + 0x44); i++) {
-        ((int*) *(int*) (o + 0x27c))[i * 3 + 0] = ((int*) (*(int*) (o + 0x40) + i * 0x18))[0];
-        ((int*) *(int*) (o + 0x27c))[i * 3 + 1] = ((int*) (*(int*) (o + 0x40) + i * 0x18))[1];
-        ((int*) *(int*) (o + 0x27c))[i * 3 + 2] = ((int*) (*(int*) (o + 0x40) + i * 0x18))[2];
+    for (i = 0; i < o->f_44; i++) {
+        ((int*) o->f_27c.s32)[i * 3 + 0] = ((int*) (o->f_40 + i * 0x18))[0];
+        ((int*) o->f_27c.s32)[i * 3 + 1] = ((int*) (o->f_40 + i * 0x18))[1];
+        ((int*) o->f_27c.s32)[i * 3 + 2] = ((int*) (o->f_40 + i * 0x18))[2];
     }
-    *(int*) (o + 0x280) = (int) m_alloc(*(int*) (o + 0x4c) * 6, "d3io:Indices");
+    o->f_280.s32 = (int) m_alloc(o->f_4c * 6, "d3io:Indices");
     if (((LockFn) (*mesh)[0x58 / 4])(mesh, 0, &buf) >= 0) {
-        for (i = 0; i < *(int*) (o + 0x4c); i++) {
-            buf[i] = *(int*) (*(int*) (o + 0x48) + i * 0x38 + 0x28);
+        for (i = 0; i < o->f_4c; i++) {
+            buf[i] = *(int*) (o->f_48 + i * 0x38 + 0x28);
             for (j = 0; j < 3; j++)
-                ((u16*) *(int*) (o + 0x280))[i * 3 + j] =
-                    *(u16*) (*(int*) (o + 0x48) + i * 0x38 + 0x18 + j * 4);
+                ((u16*) o->f_280.s32)[i * 3 + j] =
+                    *(u16*) (o->f_48 + i * 0x38 + 0x18 + j * 4);
         }
         ((UnlockFn) (*mesh)[0x5c / 4])(mesh);
     }
     if (((LockFn) (*mesh)[0x38 / 4])(mesh, 0, &vb) >= 0) {
-        for (i = 0; i < *(int*) (o + 0x4c); i++) {
+        for (i = 0; i < o->f_4c; i++) {
             for (j = 0; j < 3; j++) {
-                k = *(int*) (*(int*) (o + 0x48) + i * 0x38 + 0x18 + j * 4);
-                vb[(i * 3 + j) * 8 + 0] = *(int*) (*(int*) (o + 0x40) + k * 0x18 + 0x00);
-                vb[(i * 3 + j) * 8 + 1] = *(int*) (*(int*) (o + 0x40) + k * 0x18 + 0x04);
-                vb[(i * 3 + j) * 8 + 2] = *(int*) (*(int*) (o + 0x40) + k * 0x18 + 0x08);
-                vb[(i * 3 + j) * 8 + 3] = *(int*) (*(int*) (o + 0x40) + k * 0x18 + 0x0c);
-                vb[(i * 3 + j) * 8 + 4] = *(int*) (*(int*) (o + 0x40) + k * 0x18 + 0x10);
-                vb[(i * 3 + j) * 8 + 5] = *(int*) (*(int*) (o + 0x40) + k * 0x18 + 0x14);
-                vb[(i * 3 + j) * 8 + 6] = *(int*) (*(int*) (o + 0x48) + i * 0x38 + j * 8);
-                vb[(i * 3 + j) * 8 + 7] = *(int*) (*(int*) (o + 0x48) + i * 0x38 + j * 8 + 4);
+                k = *(int*) (o->f_48 + i * 0x38 + 0x18 + j * 4);
+                vb[(i * 3 + j) * 8 + 0] = *(int*) (o->f_40 + k * 0x18 + 0x00);
+                vb[(i * 3 + j) * 8 + 1] = *(int*) (o->f_40 + k * 0x18 + 0x04);
+                vb[(i * 3 + j) * 8 + 2] = *(int*) (o->f_40 + k * 0x18 + 0x08);
+                vb[(i * 3 + j) * 8 + 3] = *(int*) (o->f_40 + k * 0x18 + 0x0c);
+                vb[(i * 3 + j) * 8 + 4] = *(int*) (o->f_40 + k * 0x18 + 0x10);
+                vb[(i * 3 + j) * 8 + 5] = *(int*) (o->f_40 + k * 0x18 + 0x14);
+                vb[(i * 3 + j) * 8 + 6] = *(int*) (o->f_48 + i * 0x38 + j * 8);
+                vb[(i * 3 + j) * 8 + 7] = *(int*) (o->f_48 + i * 0x38 + j * 8 + 4);
             }
         }
         ((UnlockFn) (*mesh)[0x3c / 4])(mesh);
     }
     if (((LockFn) (*mesh)[0x40 / 4])(mesh, 0, &ib) >= 0) {
-        for (i = 0; i < *(int*) (o + 0x4c); i++) {
+        for (i = 0; i < o->f_4c; i++) {
             for (j = 0; j < 3; j++)
                 ib[i * 3 + j] = (u16) (i * 3 + j);
         }
         ((UnlockFn) (*mesh)[0x44 / 4])(mesh);
     }
-    buf = (int*) m_alloc(*(int*) (o + 0x4c) * 0xc, "d3io:Adjacency");
+    buf = (int*) m_alloc(o->f_4c * 0xc, "d3io:Adjacency");
     fill_len = sizeof(eps);
     fill_dst = eps;
     __asm {

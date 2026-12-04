@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 extern int cm_LastEntityId;
 extern char gm_EntitySlotTable[];
 
@@ -16,7 +17,7 @@ char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl cm_ExAllocClientSpieler(int cmd, char* result)
 {
 	unsigned int entity;
-	short* entry;
+	ENTITY_TABLE_ENTRY* entry;
 	char* r2;
 	int off;
 
@@ -45,15 +46,15 @@ int __cdecl cm_ExAllocClientSpieler(int cmd, char* result)
 	off = entity * 0x21c;
 	cm_LastEntityId = *(int*) (gm_EntitySlotTable + off + 4);
 	strncpy(gm_EntitySlotTable + off + 0x30, (char*) cmd + 0x25, 0x10);
-	entry = gm_GetEntityTableEntry((char*) (gm_EntitySlotTable + off));
+	entry = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((char*) (gm_EntitySlotTable + off));
 	if (entry != 0) {
-		*(unsigned short*) entry = *(unsigned short*) (gm_EntitySlotTable + off + 0x50);
+		entry->f_0 = *(unsigned short*) (gm_EntitySlotTable + off + 0x50);
 		strncpy((char*) entry + 2, (char*) cmd + 0x35, 0x10);
 		strncpy(gm_EntitySlotTable + off + 0x40, (char*) cmd + 0x35, 0x10);
 		r2 = gm_LookupEntityRecordById(*(int*) (gm_EntitySlotTable + off + 0x60));
 		if (r2 != 0)
 			strncpy(r2 + 0x40, (char*) cmd + 0x35, 0x10);
-		*(float*) ((char*) entry + 0x88) = -1.0f;
+		entry->f_88.f32 = -1.0f;
 	}
 	*(int*) (gm_EntitySlotTable + off + 0x54) = *(int*) (cmd + 0x1f);
 	*(unsigned char*) (gm_EntitySlotTable + off + 0xc) = *(unsigned char*) (cmd + 0x24);

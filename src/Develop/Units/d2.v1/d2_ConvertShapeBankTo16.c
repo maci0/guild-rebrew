@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 
+#include "Develop/Units/d2.v1/d2_shape_bank.h"
 extern char s_67da58[];
 
 extern void* __cdecl m_alloc(int, char*);
@@ -12,9 +13,9 @@ extern void __cdecl d2_AppendShapeToBank(void*, void*);
  * header decides whether the clone is placed before or after the base region.
  * a2 == 0 frees the source. Returns 0 for a record without a payload. */
 /* ADDRESS: GOLDTL 0x00479660 */
-void* __cdecl d2_ConvertShapeBankTo16(char* bank, int mode, int keepOriginal)
+void* __cdecl d2_ConvertShapeBankTo16(D2_SHAPE_BANK* bank, int mode, int keepOriginal)
 {
-	int size = *(int*) (bank + 0x30);
+	int size = bank->f_30;
 	int sum = 0;
 	char* n;
 	char* p;
@@ -22,47 +23,47 @@ void* __cdecl d2_ConvertShapeBankTo16(char* bank, int mode, int keepOriginal)
 
 	if (size == 0)
 		return 0;
-	for (total = 0; total < *(unsigned short*) (bank + 0x2a); total++) {
-		sum += *(int*) (bank + ((int*) (bank + 0x45))[total] + 0x2e);
+	for (total = 0; total < bank->f_2a.u16; total++) {
+		sum += *(int*) (((char *) bank) + ((int*) (((char *) bank) + 0x45))[total] + 0x2e);
 	}
-	if (*(unsigned char*) (bank + 0x34) == 2 && mode == 1) {
+	if (bank->f_34 == 2 && mode == 1) {
 		n = (char*) m_alloc(size - sum, s_67da58);
 		memcpy(n, bank, 0x845);
 		*(int*) (n + 0x30) = 0;
 		*(unsigned char*) (n + 0x34) = 1;
 		*(unsigned short*) (n + 0x2a) = 0;
-		for (total = 0; total < *(unsigned short*) (bank + 0x2a); total++) {
-			p = (char*) shp_ConvertTo16(bank + ((int*) (bank + 0x45))[total], 1);
+		for (total = 0; total < bank->f_2a.u16; total++) {
+			p = (char*) shp_ConvertTo16(((char *) bank) + ((int*) (((char *) bank) + 0x45))[total], 1);
 			d2_AppendShapeToBank(p, n);
 			if (p)
 				m_FreeTracked(p);
 		}
-		if (*(int*) (bank + 0x3e) != 0) {
+		if (bank->f_3e != 0) {
 			*(int*) (n + 0x3e) = *(int*) (n + 0x30);
-			memcpy(n + *(int*) (n + 0x30), bank + *(int*) (bank + 0x3e),
-				*(unsigned short*) (bank + 0x43) * 8);
+			memcpy(n + *(int*) (n + 0x30), ((char *) bank) + bank->f_3e,
+				bank->f_43 * 8);
 		}
 		if (keepOriginal == 0)
 			m_FreeTracked(bank);
 		return n;
 	}
-	if (*(unsigned char*) (bank + 0x34) != 0 || mode != 1)
+	if (bank->f_34 != 0 || mode != 1)
 		return bank;
 	n = (char*) m_alloc(size + sum, s_67da58);
 	memcpy(n, bank, 0x845);
 	*(int*) (n + 0x30) = 0;
 	*(unsigned char*) (n + 0x34) = 1;
 	*(unsigned short*) (n + 0x2a) = 0;
-	for (total = 0; total < *(unsigned short*) (bank + 0x2a); total++) {
-		p = (char*) shp_ConvertTo16(bank + ((int*) (bank + 0x45))[total], 1);
+	for (total = 0; total < bank->f_2a.u16; total++) {
+		p = (char*) shp_ConvertTo16(((char *) bank) + ((int*) (((char *) bank) + 0x45))[total], 1);
 		d2_AppendShapeToBank(p, n);
 		if (p)
 			m_FreeTracked(p);
 	}
-	if (*(int*) (bank + 0x3e) != 0) {
+	if (bank->f_3e != 0) {
 		*(int*) (n + 0x3e) = *(int*) (n + 0x30);
-		memcpy(n + *(int*) (n + 0x30), bank + *(int*) (bank + 0x3e),
-			*(unsigned short*) (bank + 0x43) * 8);
+		memcpy(n + *(int*) (n + 0x30), ((char *) bank) + bank->f_3e,
+			bank->f_43 * 8);
 	}
 	if (keepOriginal == 0)
 		m_FreeTracked(bank);

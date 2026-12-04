@@ -3,6 +3,7 @@
 #include <string.h>
 
 // SIZE 0x18
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	int tag;
 	int id;
@@ -21,7 +22,7 @@ int __cdecl ahm_CheckFlag(void* a);
 int __cdecl cm_RequestAhmCommand(AHM_APPLY_COLOR_MSG* m);
 
 /* ADDRESS: GOLDDE 0x004dab10 */
-int __cdecl ahm_RequestApplyColorComponent(char* obj, int arg, float factor)
+int __cdecl ahm_RequestApplyColorComponent(ENTITY_SLOT* obj, int arg, float factor)
 {
 	AHM_APPLY_COLOR_MSG m;
 
@@ -30,7 +31,7 @@ int __cdecl ahm_RequestApplyColorComponent(char* obj, int arg, float factor)
 	}
 	memset(&m, 0, sizeof(m));
 	m.tag = 0x61437353;
-	m.id = *(int*) (obj + 4);
+	m.id = obj->entity_id.s32;
 	m.arg = arg;
 	m.val = MINV(MAXV(factor, 0.0f), 1.0f);
 	return cm_RequestAhmCommand(&m);

@@ -1,6 +1,7 @@
 #include <string.h>
 
 // SIZE 0xf8
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct {
 	char pad0[4];
 	unsigned char type;
@@ -47,7 +48,7 @@ void __cdecl d2_DestroyForm(int);
 #endif
 /* ADDRESS: GOLDTL 0x005c23b0 */
 /* ADDRESS: GOLDDE 0x005a47f0 */
-void __cdecl d2_ShowSellGebaeudeDialog(char* e)
+void __cdecl d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 {
 	Msg5c23b0 m;
 	int id;
@@ -58,10 +59,10 @@ void __cdecl d2_ShowSellGebaeudeDialog(char* e)
 	int h;
 	int ret;
 
-	id = *(int*) (e + 1);
+	id = e->entity_id.s32;
 	win = d2_LoadForm(0, 0, "Panel\\Gebaeude_Verkaufen_pergament");
 	d2_CenterDialogWindows(win);
-	p = gm_CalculateGebaeudeValue(e, *(char*) (e + 0x5c));
+	p = gm_CalculateGebaeudeValue(e, e->f_5c.c);
 	v = gm_AmountToUnits(p, gm_ActiveTownIndex);
 	d2_SetForm(win, 2);
 	h = d2_GetWindowListItem(win, 2, io_AppendText((char*) (0x17c5), e, *(unsigned short*) (gm_ActiveTownIndex * 0x2f4 + ADDR_8680B4) * 2 + 0x9a8));
@@ -70,7 +71,7 @@ void __cdecl d2_ShowSellGebaeudeDialog(char* e)
 	main_RunFrameLoop(0, 0x677c7);
 	do {
 		ret = gm_SearchTable67(id);
-		if ((*(unsigned char*) (e + 0x5b) & 4) || ret == 0) {
+		if ((e->f_5a.u8[1] & 4) || ret == 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		if (io_RightButtonReleased != 0) {
@@ -82,7 +83,7 @@ void __cdecl d2_ShowSellGebaeudeDialog(char* e)
 			m.owner = -1;
 			m.flags = 2;
 			m.key = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
-			m.other = *(int*) (e + 1);
+			m.other = e->entity_id.s32;
 			m.extra = gm_ConvertUnitsToAmount(d2_GetControlValue(h), gm_ActiveTownIndex);
 			cm_SendCopyEntityData(&m);
 			d2_ShowModalMessageBox(*(int*) ADDR_14AB238, 0);

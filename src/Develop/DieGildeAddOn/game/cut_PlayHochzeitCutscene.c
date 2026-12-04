@@ -1,9 +1,10 @@
 #include <stdio.h>
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int cut_EventLoopFlags, d2_SuppressOverlay;
 extern char str_empty[];
 extern char str_dollar_C[];
 
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl gm_IncrementMissionActionCount(char*, int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 char* __cdecl gm_SelectEntityHeadSet(int);
@@ -26,8 +27,8 @@ int __cdecl cut_ReleaseSceneContexts(int*);
 /* ADDRESS: GOLDDE 0x004ceaa0 */
 void __cdecl cut_PlayHochzeitCutscene(int event)
 {
-	unsigned short* entity1;
-	unsigned short* entity2;
+	ENTITY_SLOT* entity1;
+	ENTITY_SLOT* entity2;
 	unsigned short* swapEntity;
 	char text[256];
 	int value;
@@ -38,11 +39,11 @@ void __cdecl cut_PlayHochzeitCutscene(int event)
 
 
 
-	entity1 = (unsigned short*) gm_LookupEntityRecordById(*(int*) (event + 0x34));
+	entity1 = gm_LookupEntityRecordById(*(int*) (event + 0x34));
 	if (entity1 == 0) {
 		return;
 	}
-	entity2 = (unsigned short*) gm_LookupEntityRecordById(*(int*) (event + 0x38));
+	entity2 = gm_LookupEntityRecordById(*(int*) (event + 0x38));
 	if (entity2 == 0) {
 		return;
 	}
@@ -54,10 +55,10 @@ void __cdecl cut_PlayHochzeitCutscene(int event)
 	}
 	cut_EventLoopFlags = 0x702c6;
 	d2_SuppressOverlay = 1;
-	cm_RequestChangeBits(*(int*) &entity1[2], 0x1c8, 4, 0, 0x40000);
-	cm_RequestChangeBits(*(int*) &entity2[2], 0x1c8, 4, 0, 0x40000);
-	value = (int) gm_SelectEntityHeadSet(*entity1);
-	otherName = (int) gm_SelectEntityHeadSet(*entity2);
+	cm_RequestChangeBits(entity1->entity_id.s32, 0x1c8, 4, 0, 0x40000);
+	cm_RequestChangeBits(entity2->entity_id.s32, 0x1c8, 4, 0, 0x40000);
+	value = (int) gm_SelectEntityHeadSet(entity1->entity_index.u16);
+	otherName = (int) gm_SelectEntityHeadSet(entity2->entity_index.u16);
 	if (((char*) entity1)[9] == 0) {
 		sprintf(text, "%s %s %i", (char*) (value + 4), (char*) (otherName + 4), 1);
 	} else {
@@ -82,7 +83,7 @@ void __cdecl cut_PlayHochzeitCutscene(int event)
 	}
 	d2_SetFormVisibility(scene[1], 1);
 	d2_SetForm(scene[1], 0);
-	io_AppendText((char*) 0x1aa9, *entity1, *entity2);
+	io_AppendText((char*) 0x1aa9, entity1->entity_index.u16, entity2->entity_index.u16);
 	scene[3] = d3snd_PlaySoundEffectIfAllowed(0xfffffff9, scene[2], "_HOCHZEIT_NEU_MAIN_00", 0);
 	value = sb_CheckVoicePlaying(scene[3]);
 	while (value != 0) {
@@ -107,7 +108,7 @@ void __cdecl cut_PlayHochzeitCutscene(int event)
 	scene[0] = evt_StartGfxScript("cutscenes\\hochzeit\\hochzeit-reden2.esc", str_empty);
 	d2_SetForm(scene[1], 0);
 	d2_SetFormVisibility(scene[1], 1);
-	io_AppendText((char*) 0x1aac, *entity1, *entity2);
+	io_AppendText((char*) 0x1aac, entity1->entity_index.u16, entity2->entity_index.u16);
 	scene[3] = d3snd_PlaySoundEffectIfAllowed(0xfffffff9, scene[2], "_HOCHZEIT_NEU_MAIN_03", 0);
 	value = sb_CheckVoicePlaying(scene[3]);
 	while (value != 0) {
@@ -152,7 +153,7 @@ void __cdecl cut_PlayHochzeitCutscene(int event)
 	}
 	d2_SetFormVisibility(scene[1], 1);
 	d2_SetForm(scene[1], 0);
-	io_AppendText((char*) 0x1aaa, *entity2, *entity1);
+	io_AppendText((char*) 0x1aaa, entity2->entity_index.u16, entity1->entity_index.u16);
 	scene[3] = d3snd_PlaySoundEffectIfAllowed(0xfffffff9, scene[2], "_HOCHZEIT_NEU_MAIN_01", 0);
 	value = sb_CheckVoicePlaying(scene[3]);
 	while (value != 0) {

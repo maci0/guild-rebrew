@@ -5,6 +5,7 @@
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #pragma intrinsic(memset)
 
 extern unsigned char gm_ActiveTownIndex;
@@ -53,7 +54,7 @@ int __cdecl d2_RunPaymentTargetDialog(char* entity)
     int amount;
     int limit;
     int command;
-    short* stats;
+    ENTITY_TABLE_ENTRY* stats;
     float duration;
     int ids[6];
     char text[0x400];
@@ -92,9 +93,9 @@ int __cdecl d2_RunPaymentTargetDialog(char* entity)
                 amount = d2_GetControlValue(edit);
                 amount = gm_ConvertUnitsToAmount(amount, gm_ActiveTownIndex);
                 if (gm_CheckEntityStock(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), amount, gm_ActiveTownIndex)) {
-                    stats = gm_GetEntityTableEntry(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]));
+                    stats = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]));
                     if (stats != 0)
-                        *(int*)((char*)stats + 0x28) += amount;
+                        stats->f_28 += amount;
                     cm_RequestMoveCredits(*(int*)(entity + 4), *(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, gm_ActiveTownIndex, amount);
                     duration = amount * ((*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].flags_1cc & 0x800)
                         ? flt_6 : flt_4) * g_664330;

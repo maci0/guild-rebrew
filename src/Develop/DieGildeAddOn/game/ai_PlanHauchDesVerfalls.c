@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct Blk24 {
 	unsigned char kind;
 	char pad1[3];
@@ -29,9 +31,9 @@ int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, i
 /* ADDRESS: GOLD 0x00490340 */
 /* ADDRESS: GOLDTL 0x0048f8f0 */
 /* ADDRESS: GOLDDE 0x0047e7c0 */
-int __cdecl ai_PlanHauchDesVerfalls(char* e, char* q, Blk24* b1, Blk24* b2)
+int __cdecl ai_PlanHauchDesVerfalls(char* e, BUILDING_RECORD* q, Blk24* b1, Blk24* b2)
 {
-	char* p;
+	ENTITY_SLOT* p;
 	int* h;
 	int t;
 	int v;
@@ -39,27 +41,27 @@ int __cdecl ai_PlanHauchDesVerfalls(char* e, char* q, Blk24* b1, Blk24* b2)
 
 	t = 0;
 	b1->d = 2;
-	b1->c = *(int*) (q + 1);
-	if (gm_QueryEntities(*(int*) (q + 0x5d), 2, 0, 0x204, 6) == 0)
+	b1->c = q->entity_id.s32;
+	if (gm_QueryEntities(q->f_5d.s32, 2, 0, 0x204, 6) == 0)
 		return 0;
-	h = ai_PickIdleGraveyardWorker(q);
+	h = ai_PickIdleGraveyardWorker((char *) q);
 	if (h == 0)
 		return 0;
-	if (he_StartHandlungSearch(2, 0, 0x89, 3, *(int*) (q + 1)) != 0)
+	if (he_StartHandlungSearch(2, 0, 0x89, 3, q->entity_id.s32) != 0)
 		return 0;
 	t = 0xf00500;
 	if (ai_SelectRankedCandidates(e, 1, &t, 0, gm_RandomMod(0x20) + 32.0f, &idx) == 0)
 		return 0;
-	p = ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx]);
-	b2->c = *(int*) (p + 4);
+	p = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx]);
+	b2->c = p->entity_id.s32;
 	b2->a = h[1];
 	b2->d = 4;
-	v = *(int*) (p + 0x170);
+	v = p->current_building.s32;
 	if (v != 0) {
 		b2->b = *(int*) (v + 1);
 		return 1;
 	}
-	v = *(int*) (p + 0x16c);
+	v = p->home_building.s32;
 	if (v != 0) {
 		b2->b = *(int*) (v + 1);
 		return 1;

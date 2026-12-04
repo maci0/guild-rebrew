@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char g_7f4c00[];
 extern char* lpObjektePROT;
 extern char gm_EntitySlotTable[];
@@ -10,7 +12,7 @@ int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void __cdecl he_FreeAction(char*);
 int __cdecl gm_CompareGameTime(char*, int);
 int __cdecl gm_ResolveEntityById(void**, void**, void**, int);
-char* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 char* __cdecl gm_QueryEntities(int, int, int, int);
 void __cdecl gm_CollectTradeItemsByKind(int);
 void __cdecl io_FormatTextBuffer(char*, int, int, int, int);
@@ -24,11 +26,11 @@ void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, ch
 /* ADDRESS: GOLDDE 0x005589e0 */
 void __cdecl he_RunResourceSuchen(char* obj)
 {
-	int ref1;
-	int ref2;
+	BUILDING_RECORD* ref1;
+	OBJECT_INSTANCE* ref2;
 	int count;
 	char msg[0x200];
-	char* ent;
+	OBJECT_INSTANCE* ent;
 	char* rec;
 	unsigned short* p;
 	int off;
@@ -51,17 +53,17 @@ void __cdecl he_RunResourceSuchen(char* obj)
 				return;
 			}
 			gm_ResolveEntityById(0, (void**) &ref2, 0, *(int*) (obj + 0xb0));
-			ent = gm_QueryEntities(*(int*) (ref2 + 0x14), 1, 4, 0x17);
+			ent = (OBJECT_INSTANCE*) gm_QueryEntities(ref2->children, 1, 4, 0x17);
 			while (ent != 0) {
-				if (*(int*) (ent + 0xe) == 1) {
+				if (ent->f_e == 1) {
 					break;
 				}
 				ent = gm_NextEntityQueryMatch();
 			}
 			if (ent != 0) {
-				cm_SendSellObjekt(*(int*) (ref2 + 2), -1, *(unsigned short*) ent,
+				cm_SendSellObjekt(ref2->entity_id.s32, -1, ent->type.u16,
 					1, gm_ActiveTownIndex, 0);
-				gm_CollectTradeItemsByKind(ref1);
+				gm_CollectTradeItemsByKind((int) ref1);
 				for (count = 0; count < (int) g_7f3ee4; count++) {
 					n = g_90d520[count];
 					rec = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[n]);
@@ -74,13 +76,13 @@ void __cdecl he_RunResourceSuchen(char* obj)
 					do {
 						if (off >= 4) {
 							if (more) {
-								cm_SendSellObjekt(*(int*) (ref2 + 2), -1,
+								cm_SendSellObjekt(ref2->entity_id.s32, -1,
 									g_90d520[count], 3, gm_ActiveTownIndex, 0);
 							}
 							break;
 						}
-						if (*p != 0 && *p != *(unsigned short*) ent) {
-							rec = gm_QueryEntities(*(int*) (ref2 + 0x14),
+						if (*p != 0 && *p != ent->type.u16) {
+							rec = gm_QueryEntities(ref2->children,
 								1, 0, *p);
 							if (rec == 0 || *(int*) (rec + 0xe) < 2) {
 								more = 0;
@@ -90,23 +92,23 @@ void __cdecl he_RunResourceSuchen(char* obj)
 						p++;
 					} while (more);
 				}
-				rec = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(unsigned short*) ent]);
+				rec = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[ent->type.u16]);
 				total = ((unsigned short) gm_RandomMod(((OBJECT_PROTOTYPE *)rec)->value_036 * 0x1e) +
 					((OBJECT_PROTOTYPE *)rec)->value_036 * 0x1e) *
 					(*(int*) (obj + 0x18) + *(int*) (obj + 0x14));
-				cm_SendSellObjekt(*(int*) (obj + 0xb4), -1, *(unsigned short*) ent,
+				cm_SendSellObjekt(*(int*) (obj + 0xb4), -1, ent->type.u16,
 					total, gm_ActiveTownIndex, 0);
-				io_FormatTextBuffer(msg, 0x1bb8, *(unsigned short*) ent * 2 + 0x9a8,
-					ref1, total);
+				io_FormatTextBuffer(msg, 0x1bb8, ent->type.u16 * 2 + 0x9a8,
+					(int) ref1, total);
 				he_MessageBoxQuickjump(
-					*(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) ((char*) ref1 + 0x27)]) + 4),
-					-1, msg, 0, 0x5f1, *(int*) ((char*) ref1 + 1), -1, 0,
+					*(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[ref1->slot_index.u16]) + 4),
+					-1, msg, 0, 0x5f1, ref1->entity_id.s32, -1, 0,
 					"_NACHRICHTEN_HS_08");
 			}
 			for (p = (unsigned short*) ((int) &g_7f4c00 + 0xa0); (int) p < ((int) &g_7f4c00 + 0x654a0);
 				p += 0x10e) {
 				if (*(int*) ((char*) p + 0x17c) == (int) obj) {
-					he_AssignActionSlot(ref1, 0, *p, 0);
+					he_AssignActionSlot((int) ref1, 0, *p, 0);
 				}
 			}
 			he_FreeAction(obj);

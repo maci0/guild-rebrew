@@ -6,6 +6,9 @@
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern int sv_HoveredCharacter;
 extern int d2_HoveredSceneObject;
 extern int d2_VisitedBuilding;
@@ -18,13 +21,13 @@ extern char* g_14a5310[];
 extern char str_empty[];
 
 unsigned short __cdecl gm_RandomMod(int a);
-int __cdecl he_StartHandlungSearch(int n, ...);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int n, ...);
 int __cdecl gm_GetEntityUiFlags(int a, int b, int c, int d);
 int __cdecl ch_FindCharacterByKey(int a, ...);
 int __cdecl gm_MapEntityToCategorySlot(int a);
 int __cdecl gm_MapEntityStatRange(int a);
-int __cdecl gm_SearchTable67(int a);
-int __cdecl gm_LookupEntityRecordById(int a);
+BUILDING_RECORD* __cdecl gm_SearchTable67(int a);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a);
 float __cdecl gm_GetCityStatsSummary(char* p);
 float __cdecl gm_GetBuildingLevelRatio(void);
 
@@ -40,7 +43,7 @@ void __cdecl d2_UpdateHoverTooltip(void)
 	unsigned char* sel;
 	struct Building_531d20* kind;
 	unsigned char* ent;
-	unsigned short* idp;
+	ENTITY_SLOT* idp;
 	char** names;
 	int rec;
 	int obj;
@@ -123,11 +126,11 @@ void __cdecl d2_UpdateHoverTooltip(void)
 				    0x124d + (gm_RandomMod(3) & 0xffff));
 				break;
 			case 0x3c:
-				idp = (unsigned short*) gm_LookupEntityRecordById(*(int*) (rec + 0xac));
+				idp = gm_LookupEntityRecordById(*(int*) (rec + 0xac));
 				if (idp != 0)
 					io_FormatTextBuffer((char*) text,
 					    0x1253 + (gm_RandomMod(3) & 0xffff),
-					    (void*) (unsigned) *idp);
+					    (void*) (unsigned) idp->entity_index.u16);
 				break;
 			case 0x14:
 				if (*(int*) (sv_HoveredCharacter + 0x16c) != 0) {
@@ -152,11 +155,11 @@ void __cdecl d2_UpdateHoverTooltip(void)
 				    0x125f + (gm_RandomMod(3) & 0xffff));
 				break;
 			case 0x18:
-				idp = (unsigned short*) gm_LookupEntityRecordById(*(int*) (rec + 0xc4));
+				idp = gm_LookupEntityRecordById(*(int*) (rec + 0xc4));
 				if (idp != 0)
 					io_FormatTextBuffer((char*) text,
 					    0x1262 + (gm_RandomMod(3) & 0xffff),
-					    (void*) (unsigned) *idp);
+					    (void*) (unsigned) idp->entity_index.u16);
 				break;
 			case 0x40:
 				ent = (unsigned char*) gm_SearchTable67(*(int*) (rec + 0xac));
@@ -189,11 +192,11 @@ void __cdecl d2_UpdateHoverTooltip(void)
 				    0x1274 + (gm_RandomMod(3) & 0xffff));
 				break;
 			case 0x1a:
-				idp = (unsigned short*) gm_LookupEntityRecordById(*(int*) (rec + 0xb4));
+				idp = gm_LookupEntityRecordById(*(int*) (rec + 0xb4));
 				if (idp != 0)
 					io_FormatTextBuffer((char*) text,
 					    0x1277 + (gm_RandomMod(3) & 0xffff),
-					    (void*) (unsigned) *idp);
+					    (void*) (unsigned) idp->entity_index.u16);
 				break;
 			case 0x3f:
 			case 0x75:
@@ -204,11 +207,11 @@ void __cdecl d2_UpdateHoverTooltip(void)
 					    (void*) (unsigned) *(unsigned short*) (ent + 0x27), ent);
 				break;
 			case 0x89:
-				idp = (unsigned short*) gm_LookupEntityRecordById(*(int*) (rec + 0xb0));
+				idp = gm_LookupEntityRecordById(*(int*) (rec + 0xb0));
 				if (idp != 0)
 					io_FormatTextBuffer((char*) text,
 					    0x127a + (gm_RandomMod(3) & 0xffff),
-					    (void*) (unsigned) *idp);
+					    (void*) (unsigned) idp->entity_index.u16);
 				break;
 			case 0x8e:
 				io_FormatTextBuffer((char*) text,

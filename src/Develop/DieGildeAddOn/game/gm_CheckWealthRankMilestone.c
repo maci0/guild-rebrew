@@ -1,6 +1,9 @@
 #include <string.h>
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char g_770b80[];
 extern int g_current_year;
 extern int gm_GameTimeHour;
@@ -27,55 +30,55 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
 {
 	char text[0x200];
 	char msg[0xf8];
-	char* slot;
+	ENTITY_SLOT* slot;
 	char* other;
-	unsigned short* found;
-	unsigned short* alloc;
+	BUILDING_RECORD* found;
+	OBJECT_INSTANCE* alloc;
 	int count;
 	int v;
 	int limit;
 
-	slot = g_770b80 + (packedId & 0xffff) * 0x21c;
-	if (*(unsigned short*) slot == 0xffff) {
+	slot = (ENTITY_SLOT*) (g_770b80 + (packedId & 0xffff) * 0x21c);
+	if (slot->entity_index.u16 == 0xffff) {
 		return;
 	}
-	if (*(unsigned char*) (slot + 2) >= 0xa) {
+	if (slot->entity_state.u8 >= 0xa) {
 		return;
 	}
-	if (*(char*) (slot + 8) == 0) {
+	if (slot->health.c == 0) {
 		return;
 	}
-	if (*(unsigned char*) (slot + 2) == 0) {
+	if (slot->entity_state.u8 == 0) {
 		return;
 	}
 	v = gm_CalcPersonWealth((int) packedId);
-	count = *(unsigned char*) (slot + 0xd);
+	count = slot->is_active.u8;
 	limit = count + 1;
 	if (limit > 0xa) {
 		limit = 0xa;
 	}
 	if (v > *(int*) ((char*) 0x5ee0f8 + limit * 4) && count == 1) {
-		found = gm_StartFilteredEntitySearch(1, 5, 0xf);
+		found = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 5, 0xf);
 		if (found == 0) {
 			return;
 		}
-		alloc = gm_QueryEntities((int) *(unsigned int*) ((char*) found + 0x5d), 2, 6, 0, 0x110);
+		alloc = (OBJECT_INSTANCE*) gm_QueryEntities((int) found->f_5d.u32, 2, 6, 0, 0x110);
 		if (alloc == 0) {
 			return;
 		}
-		cm_RequestChangeBits(*(int*) (slot + 4), 0x1c8, 4, 0x4000, 0);
-		if (*(char*) (slot + 2) == 6 || *(char*) (slot + 2) == 7) {
-			io_FormatTextBuffer(text, 0x161d, *(unsigned short*) slot);
-			he_MessageBoxQuickjump(*(int*) (slot + 4), -1, text, 0, 0x5fd,
-					       *(int*) ((char*) found + 1),
-					       *(int*) ((char*) alloc + 2), 0, "_NACHRICHTEN_HS_25");
+		cm_RequestChangeBits(slot->entity_id.s32, 0x1c8, 4, 0x4000, 0);
+		if (slot->entity_state.c == 6 || slot->entity_state.c == 7) {
+			io_FormatTextBuffer(text, 0x161d, slot->entity_index.u16);
+			he_MessageBoxQuickjump(slot->entity_id.s32, -1, text, 0, 0x5fd,
+					       found->entity_id.s32,
+					       alloc->entity_id.s32, 0, "_NACHRICHTEN_HS_25");
 		}
 		return;
 	}
 	if (v > *(int*) ((char*) 0x5ee0f8 + limit * 4) && count < 9) {
 		*((unsigned char*)&packedId + 3) = count + 1;
-		if (*(char*) (slot + 2) != 6 && *(char*) (slot + 2) != 7) {
-			cm_BeginPacketFieldDelta(slot, *(int*) (slot + 4));
+		if (slot->entity_state.c != 6 && slot->entity_state.c != 7) {
+			cm_BeginPacketFieldDelta((char *) slot, slot->entity_id.s32);
 			cm_AppendPacketFieldDelta(1, 1, 0xd, ((unsigned char*)&packedId + 3));
 			cm_RequestChangeAttribute();
 		} else {
@@ -99,7 +102,7 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
                 rep stosb
             }
 			*(unsigned char*) (msg + 4) = 0x69;
-			*(int*) (msg + 8) = *(int*) (slot + 4);
+			*(int*) (msg + 8) = slot->entity_id.s32;
 			*(int*) (msg + 0x28) = g_current_year;
 			*(int*) (msg + 0x2c) = gm_GameTimeHour;
 			*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
@@ -109,11 +112,11 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
 			*(short*) (msg + 0x2c) = 7;
 			*(int*) (msg + 0x2e) = 0;
 			*(char*) (msg + 0x58) = *((unsigned char*)&packedId + 3);
-			*(int*) (msg + 0x5c) = *(int*) (slot + 4);
+			*(int*) (msg + 0x5c) = slot->entity_id.s32;
 			cm_SendCopyEntityData(msg);
 		}
-		if (*(char*) (slot + 2) != 5 && *(char*) (slot + 2) != 6
-		    && *(char*) (slot + 2) != 7) {
+		if (slot->entity_state.c != 5 && slot->entity_state.c != 6
+		    && slot->entity_state.c != 7) {
 			return;
 		}
 		other = (char*) 0x770b82;
@@ -122,7 +125,7 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
 			if (v >= *(unsigned char*) 0x6248a4) {
 				return;
 			}
-			if ((*other == 6 || *other == 7) && other - 2 != slot) {
+			if ((*other == 6 || *other == 7) && other - 2 != ((char *) slot)) {
 				char* fill_dst = msg;
 				int fill_count = 0xf8;
 				__asm {
@@ -152,11 +155,11 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
 				*(short*) (msg + 0x34) = gm_GameTimeTailWord;
 				*(short*) (msg + 0x2c) = 7;
 				*(int*) (msg + 0x2e) = 0;
-				if (*(char*) (slot + 2) == 5) {
+				if (slot->entity_state.c == 5) {
 					gm_AddTime(msg + 0x28, gm_RandomMod(4), gm_RandomMod(8) * 7, 0);
 				}
 				*(char*) (msg + 0x58) = *((unsigned char*)&packedId + 3);
-				*(int*) (msg + 0x5c) = *(int*) (slot + 4);
+				*(int*) (msg + 0x5c) = slot->entity_id.s32;
 				cm_SendCopyEntityData(msg);
 				v++;
 			}

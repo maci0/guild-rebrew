@@ -1,5 +1,6 @@
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern int lpGebaeudeINST;
 extern int lpGebaeudePROT;
 extern unsigned char gm_ActiveTownIndex;
@@ -42,7 +43,7 @@ void __cdecl he_RunCityPopulationEvent(char* p)
 	int limits[2];
 	int v34;
 	int v38;
-	char* ent;
+	BUILDING_RECORD* ent;
 	char* obj;
 	int found;
 	int n;
@@ -140,11 +141,11 @@ anim7:
 		n = 0x100;
 		v = (unsigned short) gm_RandomMod(0x100);
 		while (n != 0) {
-			ent = (char*) (lpGebaeudeINST + v * 0xa9);
-			type = *(unsigned char*) ent;
+			ent = (BUILDING_RECORD*) (lpGebaeudeINST + v * 0xa9);
+			type = ent->type.u8;
 			if ((char)((BUILDING_PROTOTYPE*)lpGebaeudePROT)[type].category == 1 &&
 			    gm_GetBuildingSlotLimits(type, limits) != 0 &&
-			    *(unsigned char*) (ent + 0x65) < (unsigned short) limits[0]) {
+			    ent->f_65.u8 < (unsigned short) limits[0]) {
 				found = 1;
 			}
 			n--;
@@ -154,7 +155,7 @@ anim7:
 			}
 		}
 		if (found)
-			cm_RequestSetWohnsitz(*(int*) (obj + 4), *(int*) (ent + 1));
+			cm_RequestSetWohnsitz(*(int*) (obj + 4), ent->entity_id.s32);
 		i = gm_RandomMod(0x32);
 		cm_RequestTransferCurrencyNoKill(*(int*) (obj + 4), -1, gm_ActiveTownIndex, ((i & 0xffff) + 0x33) * 0x20);
 		cm_BeginPacketFieldDelta(obj, *(int*) (obj + 4));
@@ -214,11 +215,11 @@ anim7:
 				i = 0x100;
 				idx = (unsigned short) gm_RandomMod(0x100);
 				while (i != 0) {
-					ent = (char*) (lpGebaeudeINST + idx * 0xa9);
-					type = *(unsigned char*) ent;
+					ent = (BUILDING_RECORD*) (lpGebaeudeINST + idx * 0xa9);
+					type = ent->type.u8;
 					if ((char)((BUILDING_PROTOTYPE*)lpGebaeudePROT)[type].category == 1 &&
 					    gm_GetBuildingSlotLimits(type, limits) != 0 &&
-					    *(unsigned char*) (ent + 0x65) < (unsigned short) limits[0]) {
+					    ent->f_65.u8 < (unsigned short) limits[0]) {
 						found = 1;
 					}
 					i--;
@@ -228,7 +229,7 @@ anim7:
 					}
 				}
 				if (found != 0) {
-					cm_RequestSetWohnsitz(*(int*) (key + 0x7f4ca4), *(int*) (ent + 1));
+					cm_RequestSetWohnsitz(*(int*) (key + 0x7f4ca4), ent->entity_id.s32);
 				}
 				break;
 			}

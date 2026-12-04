@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 char str_NACHRICHTEN_HS_22[] = "_NACHRICHTEN_HS_22";
 extern char str_NACHRICHTEN_HS_22[];
 extern float flt_6;
@@ -7,7 +8,7 @@ extern float flt_4;
 /* Owned (both targets) by src/GOLDTL.he_NotifyFeudEnded.c. */
 extern unsigned char gm_ActiveTownIndex;
 
-void* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
@@ -24,7 +25,7 @@ int __cdecl ai_RunBestechung(int obj, char* target_desc, int bribe_data)
 	int v;
 	int r;
 	float f;
-	void* e;
+	ENTITY_SLOT* e;
 
 	if (*(char*) target_desc != 7) {
 		return 0;
@@ -36,7 +37,7 @@ int __cdecl ai_RunBestechung(int obj, char* target_desc, int bribe_data)
 	if (e == 0) {
 		return 0;
 	}
-	cm_RequestMoveCredits(*(int*) ((char*) e + 4), *(int*) ((char*) obj + 4), gm_ActiveTownIndex,
+	cm_RequestMoveCredits(e->entity_id.s32, *(int*) ((char*) obj + 4), gm_ActiveTownIndex,
 	    *(int*) ((char*) bribe_data + 8));
 	if (*(int*) ((char*) obj + 0x1cc) & 0x800) {
 		f = flt_6;
@@ -45,11 +46,11 @@ int __cdecl ai_RunBestechung(int obj, char* target_desc, int bribe_data)
 	}
 	v = *(int*) ((char*) bribe_data + 0x10) + 1;
 	r = (int) (v * f);
-	cm_RequestCopyEntityData(*(int*) ((char*) obj + 4), *(int*) ((char*) e + 4), r, 1);
+	cm_RequestCopyEntityData(*(int*) ((char*) obj + 4), e->entity_id.s32, r, 1);
 	cm_RequestChangeBits(*(int*) ((char*) obj + 4), 0x1e8, 4, 0x400, 0);
-	if (*(char*) ((char*) e + 2) == 6 || *(char*) ((char*) e + 2) == 7) {
+	if (e->entity_state.c == 6 || e->entity_state.c == 7) {
 		io_FormatTextBuffer(buf, 0x1751, *(unsigned short*) obj, *(int*) ((char*) bribe_data + 8));
-		he_PostEntityMessage(*(int*) ((char*) e + 4), -1, buf, 0, 0x5fb, str_NACHRICHTEN_HS_22);
+		he_PostEntityMessage(e->entity_id.s32, -1, buf, 0, 0x5fb, str_NACHRICHTEN_HS_22);
 	}
 	return 9;
 }

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int g_7e4318;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char gm_EntityIdField[];
@@ -18,7 +19,7 @@ typedef struct {
 	char p80[0x78];
 } STREIFE_REDIRECT_MSG;
 
-char* __cdecl gm_QueryEntities(int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
 void __cdecl he_AssignActionSlot(char*, int, int, int);
 void __cdecl cm_SendCancelCharacterActions(int);
 void __cdecl ch_StartMovement(int, int, int, int, int, int);
@@ -41,7 +42,7 @@ void __cdecl he_RedirectStreifeSelection(void)
 	char* row;
 	char* hit;
 	char* p;
-	char* r;
+	OBJECT_INSTANCE* r;
 	int count;
 	int first;
 	int state;
@@ -107,7 +108,7 @@ void __cdecl he_RedirectStreifeSelection(void)
 			}
 			he_AssignActionSlot((char*) g_7e4318, 0, *(unsigned short*) (row - 0x16c), 0);
 			cm_SendCancelCharacterActions(*(int*) (row - 0x168));
-			ch_StartMovement(*(int*) (row - 0x168), *(int*) (g_7e4318 + 1), *(int*) (r + 2), 0, 0, 0);
+			ch_StartMovement(*(int*) (row - 0x168), *(int*) (g_7e4318 + 1), r->entity_id.s32, 0, 0, 0);
 			g = g_7e4318;
 		} else {
 			if (state != 0x43 || *(int*) row != first || *(char**) (row + 0x10) != hit) {
@@ -138,7 +139,7 @@ void __cdecl he_RedirectStreifeSelection(void)
 			}
 			he_AssignActionSlot((char*) g_7e4318, 0, *(unsigned short*) (row - 0x16c), 0);
 			cm_SendCancelCharacterActions(*(int*) (row - 0x168));
-			ch_StartMovement(*(int*) (row - 0x168), *(int*) (g_7e4318 + 1), *(int*) (r + 2), 0, 0, 0);
+			ch_StartMovement(*(int*) (row - 0x168), *(int*) (g_7e4318 + 1), r->entity_id.s32, 0, 0, 0);
 			g = g_7e4318;
 		}
 	next:

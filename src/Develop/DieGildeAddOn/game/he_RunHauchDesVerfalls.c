@@ -1,4 +1,5 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
 extern double g_6629c8;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -37,7 +38,7 @@ void __cdecl he_ShowFriedhofMessage(char*, char*, char*);
 /* ADDRESS: GOLDDE 0x0055e8e0 */
 int __cdecl he_RunHauchDesVerfalls(char* event)
 {
-	char* p;
+	ENTITY_SLOT* p;
 	char* q;
 	char* r;
 	char* o;
@@ -48,7 +49,7 @@ int __cdecl he_RunHauchDesVerfalls(char* event)
 	float t;
 	int s;
 
-	p = gm_LookupEntityRecordById(*(int*) (event + 0xb4));
+	p = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (event + 0xb4));
 	s = -1;
 	if (*(int*) (event + 0x70) == s || *(int*) (event + 0x70) == -2) {
 		goto tail1;
@@ -58,7 +59,7 @@ int __cdecl he_RunHauchDesVerfalls(char* event)
 	}
 	switch (*(int*) (event + 0x70)) {
 	case 0:
-		he_AssignActionSlot(0, 0, *(unsigned short*) p, (int) event);
+		he_AssignActionSlot(0, 0, p->entity_index.u16, (int) event);
 		*(int*) (event + 0x84) = s;
 		return *(int*) (event + 0x70) = *(int*) (event + 0x70) + 1;
 	case 1:
@@ -71,12 +72,12 @@ int __cdecl he_RunHauchDesVerfalls(char* event)
 		return *(int*) (event + 0x70) = *(int*) (event + 0x70) + 1;
 	case 2:
 		gm_StartFilteredEntitySearch(1, 1, *(int*) (event + 0xac));
-		p = gm_LookupEntityRecordById(*(int*) (event + 0xb4));
+		p = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (event + 0xb4));
 		if (p == 0) {
 			*(int*) (event + 0x70) = s;
 			return;
 		}
-		r = *(char**) (p + 0x184);
+		r = p->f_184.p;
 		if (*(int*) (r + 0x128) != 0) {
 			*(pos14_7f4c00*) (event + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
 			return gm_AddTime((int*) (event + 0x52), 0, 4, 0);
@@ -139,7 +140,7 @@ int __cdecl he_RunHauchDesVerfalls(char* event)
 	return;
 tail1:
 	if (p != 0) {
-		he_AssignActionSlot(0, 0, *(unsigned short*) p, 0);
+		he_AssignActionSlot(0, 0, p->entity_index.u16, 0);
 	}
 tail2:
 	return he_FreeAction(event);

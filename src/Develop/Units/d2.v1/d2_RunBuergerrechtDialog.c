@@ -14,6 +14,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct {
 	char b[0x2f4];
 } Row5a92;
@@ -31,7 +32,7 @@ extern char g_6aae78[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int __cdecl gm_AccumulateTyped2(ENTITY_RECORD*);
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl d2_ShowModalMessageBox(char*, int);
 void __cdecl d3_EndCameraAndUiMode(void);
@@ -55,7 +56,7 @@ void __cdecl d2_DestroyForm(int);
 void __cdecl d2_RunBuergerrechtDialog(char* p)
 {
 	ENTITY_RECORD* ent;
-	char* q;
+	OBJECT_INSTANCE* q;
 	int h;
 	int ok;
 	int n;
@@ -166,7 +167,7 @@ void __cdecl d2_RunBuergerrechtDialog(char* p)
 						n++;
 					}
 				}
-				cm_RequestTransferCurrencyNoKill(*(int*) (q + 2), ent->entity_id, 0, 0x3e80);
+				cm_RequestTransferCurrencyNoKill(q->entity_id.s32, ent->entity_id, 0, 0x3e80);
 				cm_RequestChangeBits(ent->entity_id, 0x1c8, 4, 0, 0x4000);
 				io_FormatTextBuffer(text, 0x19ff);
 				d2_DispatchTutorialInput(0x2e, 0, 0, 0);

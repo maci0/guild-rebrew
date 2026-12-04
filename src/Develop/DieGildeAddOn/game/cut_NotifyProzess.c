@@ -1,8 +1,10 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct unit;
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 struct unit* __cdecl he_StartHandlungSearch(int, ...);
 struct unit* __cdecl he_fn_Handlung(void);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
@@ -16,14 +18,14 @@ extern char str_empty[];
 /* ADDRESS: GOLDDE 0x004c92a0 */
 int __cdecl cut_NotifyProzess(char* cmd)
 {
-    char* a;
-    char* b;
-    char* c;
-    char* d;
-    char* e;
-    char* f;
-    char* bad;
-    char* unit;
+    ENTITY_SLOT* a;
+    ENTITY_SLOT* b;
+    ENTITY_SLOT* c;
+    ENTITY_SLOT* d;
+    ENTITY_SLOT* e;
+    ENTITY_SLOT* f;
+    ENTITY_SLOT* bad;
+    HE_ACTION_RECORD* unit;
     char suffix[64];
     char text[512];
     int error;
@@ -31,17 +33,17 @@ int __cdecl cut_NotifyProzess(char* cmd)
     bad = 0;
     error = 0;
     a = gm_LookupEntityRecordById(*(int*) (cmd + 0x34));
-    if (a != 0 && a[2] != 15 && a[8] != 0) {
-        if (a[0x1b1] != 0) {
+    if (a != 0 && a->entity_state.c != 15 && a->health.c != 0) {
+        if (a->f_1b1.c != 0) {
             bad = a;
             error = 7;
-            unit = (char*) he_StartHandlungSearch(1, 0, 0x3d);
+            unit = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x3d);
             while (unit != 0) {
-                if (*(int*) (unit + 0xac) == *(int*) (a + 4)) {
+                if (unit->f_ac.s32 == a->entity_id.s32) {
                     error = 6;
                     break;
                 }
-                unit = (char*) he_fn_Handlung();
+                unit = (HE_ACTION_RECORD*) he_fn_Handlung();
             }
         }
     } else {
@@ -49,18 +51,18 @@ int __cdecl cut_NotifyProzess(char* cmd)
     }
     b = gm_LookupEntityRecordById(*(int*) (cmd + 0x38));
     if (error == 0) {
-        if (b != 0 && b[2] != 15 && b[8] != 0) {
+        if (b != 0 && b->entity_state.c != 15 && b->health.c != 0) {
             /* Native second-participant validation reuses the first. */
-            if (a[0x1b1] != 0) {
+            if (a->f_1b1.c != 0) {
                 bad = a;
                 error = 7;
-                unit = (char*) he_StartHandlungSearch(1, 0, 0x3d);
+                unit = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x3d);
                 while (unit != 0) {
-                    if (*(int*) (unit + 0xac) == *(int*) (a + 4)) {
+                    if (unit->f_ac.s32 == a->entity_id.s32) {
                         error = 6;
                         break;
                     }
-                    unit = (char*) he_fn_Handlung();
+                    unit = (HE_ACTION_RECORD*) he_fn_Handlung();
                 }
             }
         } else {
@@ -69,17 +71,17 @@ int __cdecl cut_NotifyProzess(char* cmd)
     }
     c = gm_LookupEntityRecordById(*(int*) (cmd + 0x3c));
     if (error == 0) {
-        if (c != 0 && c[2] != 15 && c[8] != 0) {
-            if (c[0x1b1] != 0) {
+        if (c != 0 && c->entity_state.c != 15 && c->health.c != 0) {
+            if (c->f_1b1.c != 0) {
                 bad = c;
                 error = 7;
-                unit = (char*) he_StartHandlungSearch(1, 0, 0x3d);
+                unit = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x3d);
                 while (unit != 0) {
-                    if (*(int*) (unit + 0xac) == *(int*) (c + 4)) {
+                    if (unit->f_ac.s32 == c->entity_id.s32) {
                         error = 6;
                         break;
                     }
-                    unit = (char*) he_fn_Handlung();
+                    unit = (HE_ACTION_RECORD*) he_fn_Handlung();
                 }
             }
         } else {
@@ -88,17 +90,17 @@ int __cdecl cut_NotifyProzess(char* cmd)
     }
     d = gm_LookupEntityRecordById(*(int*) (cmd + 0x40));
     if (error == 0) {
-        if (d != 0 && d[2] != 15 && d[8] != 0) {
-            if (d[0x1b1] != 0) {
+        if (d != 0 && d->entity_state.c != 15 && d->health.c != 0) {
+            if (d->f_1b1.c != 0) {
                 bad = d;
                 error = 7;
-                unit = (char*) he_StartHandlungSearch(1, 0, 0x3d);
+                unit = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x3d);
                 while (unit != 0) {
-                    if (*(int*) (unit + 0xac) == *(int*) (d + 4)) {
+                    if (unit->f_ac.s32 == d->entity_id.s32) {
                         error = 6;
                         break;
                     }
-                    unit = (char*) he_fn_Handlung();
+                    unit = (HE_ACTION_RECORD*) he_fn_Handlung();
                 }
             }
         } else {
@@ -107,17 +109,17 @@ int __cdecl cut_NotifyProzess(char* cmd)
     }
     e = gm_LookupEntityRecordById(*(int*) (cmd + 0x44));
     if (error == 0) {
-        if (e != 0 && e[2] != 15 && e[8] != 0) {
-            if (e[0x1b1] != 0) {
+        if (e != 0 && e->entity_state.c != 15 && e->health.c != 0) {
+            if (e->f_1b1.c != 0) {
                 bad = e;
                 error = 7;
-                unit = (char*) he_StartHandlungSearch(1, 0, 0x3d);
+                unit = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x3d);
                 while (unit != 0) {
-                    if (*(int*) (unit + 0xac) == *(int*) (e + 4)) {
+                    if (unit->f_ac.s32 == e->entity_id.s32) {
                         error = 6;
                         break;
                     }
-                    unit = (char*) he_fn_Handlung();
+                    unit = (HE_ACTION_RECORD*) he_fn_Handlung();
                 }
             }
         } else {
@@ -126,17 +128,17 @@ int __cdecl cut_NotifyProzess(char* cmd)
     }
     f = gm_LookupEntityRecordById(*(int*) (cmd + 0x48));
     if (error == 0 && (unsigned char) cmd[0x30] >= 6) {
-        if (f != 0 && f[2] != 15 && f[8] != 0) {
-            if (f[0x1b1] != 0) {
+        if (f != 0 && f->entity_state.c != 15 && f->health.c != 0) {
+            if (f->f_1b1.c != 0) {
                 bad = f;
                 error = 7;
-                unit = (char*) he_StartHandlungSearch(1, 0, 0x3d);
+                unit = (HE_ACTION_RECORD*) he_StartHandlungSearch(1, 0, 0x3d);
                 while (unit != 0) {
-                    if (*(int*) (unit + 0xac) == *(int*) (f + 4)) {
+                    if (unit->f_ac.s32 == f->entity_id.s32) {
                         error = 6;
                         break;
                     }
-                    unit = (char*) he_fn_Handlung();
+                    unit = (HE_ACTION_RECORD*) he_fn_Handlung();
                 }
             }
         } else {
@@ -146,29 +148,29 @@ int __cdecl cut_NotifyProzess(char* cmd)
     if (error == 0) {
         /* Native formatter treats its second word as an ID below 0x4800, otherwise an address. */
         io_FormatTextBuffer(suffix, (int) "%s", 0x11d7);
-        if (a[2] == 6 || a[2] == 7) {
-            io_FormatTextBuffer(text, 0x11d0, *(unsigned short*) b);
+        if (a->entity_state.c == 6 || a->entity_state.c == 7) {
+            io_FormatTextBuffer(text, 0x11d0, b->entity_index.u16);
             strcat(text, suffix);
             he_SendCmdMessage((int*) a, cmd, text, str_empty);
         }
-        if (b[2] == 6 || b[2] == 7) {
-            io_FormatTextBuffer(text, 0x11d1, *(unsigned short*) a);
+        if (b->entity_state.c == 6 || b->entity_state.c == 7) {
+            io_FormatTextBuffer(text, 0x11d1, a->entity_index.u16);
             strcat(text, suffix);
             he_SendCmdMessage((int*) b, cmd, text, str_empty);
         }
-        if (c[2] == 6 || c[2] == 7) {
-            io_FormatTextBuffer(text, 0x11d2, *(unsigned short*) a, *(unsigned short*) b);
+        if (c->entity_state.c == 6 || c->entity_state.c == 7) {
+            io_FormatTextBuffer(text, 0x11d2, a->entity_index.u16, b->entity_index.u16);
             strcat(text, suffix);
             he_SendCmdMessage((int*) c, cmd, text, str_empty);
         }
-        io_FormatTextBuffer(text, 0x11d3, *(unsigned short*) a, *(unsigned short*) b);
+        io_FormatTextBuffer(text, 0x11d3, a->entity_index.u16, b->entity_index.u16);
         strcat(text, suffix);
-        if (d[2] == 6 || d[2] == 7)
+        if (d->entity_state.c == 6 || d->entity_state.c == 7)
             he_SendCmdMessage((int*) d, cmd, text, str_empty);
-        if (e[2] == 6 || e[2] == 7)
+        if (e->entity_state.c == 6 || e->entity_state.c == 7)
             he_SendCmdMessage((int*) e, cmd, text, str_empty);
-        if (f != 0 && (f[2] == 6 || f[2] == 7)) {
-            io_FormatTextBuffer(text, 0x11d5, *(unsigned short*) a, *(unsigned short*) b);
+        if (f != 0 && (f->entity_state.c == 6 || f->entity_state.c == 7)) {
+            io_FormatTextBuffer(text, 0x11d5, a->entity_index.u16, b->entity_index.u16);
             strcat(text, suffix);
             he_SendCmdMessage((int*) f, cmd, text, str_empty);
         }
@@ -191,24 +193,24 @@ int __cdecl cut_NotifyProzess(char* cmd)
         io_FormatTextBuffer(text, 0x11dc);
         break;
     case 6:
-        io_FormatTextBuffer(text, 0x11df, *(unsigned short*) bad);
+        io_FormatTextBuffer(text, 0x11df, bad->entity_index.u16);
         break;
     case 7:
-        io_FormatTextBuffer(text, 0x11de, *(unsigned short*) bad);
+        io_FormatTextBuffer(text, 0x11de, bad->entity_index.u16);
         break;
     }
-    if (a != 0 && a != bad && (a[2] == 6 || a[2] == 7))
-        he_PostEntityMessage(*(int*) (a + 4), -1, text, 0, 0x5f5, 0);
-    if (b != 0 && b != bad && (b[2] == 6 || b[2] == 7))
-        he_PostEntityMessage(*(int*) (b + 4), -1, text, 0, 0x5f5, 0);
-    if (c != 0 && c != bad && (c[2] == 6 || c[2] == 7))
-        he_PostEntityMessage(*(int*) (c + 4), -1, text, 0, 0x5f5, 0);
-    if (d != 0 && d != bad && (d[2] == 6 || d[2] == 7))
-        he_PostEntityMessage(*(int*) (d + 4), -1, text, 0, 0x5f5, 0);
-    if (e != 0 && e != bad && (e[2] == 6 || e[2] == 7))
-        he_PostEntityMessage(*(int*) (e + 4), -1, text, 0, 0x5f5, 0);
-    if (f != 0 && f != bad && (f[2] == 6 || f[2] == 7))
-        he_PostEntityMessage(*(int*) (f + 4), -1, text, 0, 0x5f5, 0);
+    if (a != 0 && a != bad && (a->entity_state.c == 6 || a->entity_state.c == 7))
+        he_PostEntityMessage(a->entity_id.s32, -1, text, 0, 0x5f5, 0);
+    if (b != 0 && b != bad && (b->entity_state.c == 6 || b->entity_state.c == 7))
+        he_PostEntityMessage(b->entity_id.s32, -1, text, 0, 0x5f5, 0);
+    if (c != 0 && c != bad && (c->entity_state.c == 6 || c->entity_state.c == 7))
+        he_PostEntityMessage(c->entity_id.s32, -1, text, 0, 0x5f5, 0);
+    if (d != 0 && d != bad && (d->entity_state.c == 6 || d->entity_state.c == 7))
+        he_PostEntityMessage(d->entity_id.s32, -1, text, 0, 0x5f5, 0);
+    if (e != 0 && e != bad && (e->entity_state.c == 6 || e->entity_state.c == 7))
+        he_PostEntityMessage(e->entity_id.s32, -1, text, 0, 0x5f5, 0);
+    if (f != 0 && f != bad && (f->entity_state.c == 6 || f->entity_state.c == 7))
+        he_PostEntityMessage(f->entity_id.s32, -1, text, 0, 0x5f5, 0);
     cm_RequestUpdateStraftatState(*(int*) (cmd + 0x34), *(int*) (cmd + 0x34), *(int*) (cmd + 0x7c), 0);
     return 0;
 }

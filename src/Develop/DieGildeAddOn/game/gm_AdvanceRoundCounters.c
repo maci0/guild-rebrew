@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern char g_99f6a0[];
 extern int g_99f6e0;
 extern int g_99f724;
@@ -13,8 +14,8 @@ extern char* lpGebaeudeINST;
 int __cdecl gm_CalcEntityTaxSlots(unsigned short id, int* out, int c);
 void __cdecl cm_StepCommandQueue(void);
 void __cdecl gm_ApplyFaithLaw(void);
-unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
-void* __cdecl gm_FindNextFilteredEntity(void);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 
 #if defined(REBREW_GOLD)
 #define ADDR_7F4E38 0x770d18
@@ -32,7 +33,7 @@ void* __cdecl gm_FindNextFilteredEntity(void);
 int __cdecl gm_AdvanceRoundCounters(int flag)
 {
 	char* p;
-	char* ent;
+	BUILDING_RECORD* ent;
 	int vals[8];
 	int i;
 	int n;
@@ -71,16 +72,16 @@ int __cdecl gm_AdvanceRoundCounters(int flag)
 	if ((flag & 1) != 0) {
 		char* ptrs[8];
 
-		ent = (char*) gm_StartFilteredEntitySearch(1, 5, 7);
+		ent = gm_StartFilteredEntitySearch(1, 5, 7);
 		if (ent != 0) {
 			n = 0;
 			while (ent != 0 && n < 8) {
-				if (*(unsigned short*) (ent + 0x27) != 0xffff) {
-					vals[n] = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) ent].level;
-					ptrs[n] = ent;
+				if (ent->slot_index.u16 != 0xffff) {
+					vals[n] = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[ent->type.u8].level;
+					ptrs[n] = (char *) ent;
 					n++;
 				}
-				ent = (char*) gm_FindNextFilteredEntity();
+				ent = gm_FindNextFilteredEntity();
 			}
 		}
 	}

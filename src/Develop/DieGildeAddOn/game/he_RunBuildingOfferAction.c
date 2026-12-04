@@ -1,6 +1,7 @@
 #include "Develop/client_types.h"
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma pack(push, 1)
 // SIZE 0x24d
 typedef struct {
@@ -54,7 +55,7 @@ extern unsigned char* lpGebaeudePROT;
 
 unsigned short __cdecl gm_RandomMod(int);
 int __cdecl cm_GetCommandStatus(int);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 int __cdecl gm_CalculateGebaeudeValue(char*, int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 void __cdecl cm_SendCopyEntityData(void*);
@@ -74,7 +75,7 @@ void __cdecl he_RunBuildingOfferAction(Order_5635b0* o)
 	float f;
 	float d;
 	int v;
-	char* p;
+	BUILDING_RECORD* p;
 	BUILDING_PROTOTYPE* k;
 
 	if ((o->flags & 2) && o->event != -1) {
@@ -91,21 +92,21 @@ void __cdecl he_RunBuildingOfferAction(Order_5635b0* o)
 				he_FreeAction(o);
 				return;
 			}
-			k = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) p];
+			k = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[p->type.u8];
 			if (((char)k->category) == 0xd || ((char)k->category) == 0xc || ((char)k->category) == 0xb) {
 				he_FreeAction(o);
 				return;
 			}
 			if (o->flags & 2) {
-				if (*p == 0x27) {
-					if (*(unsigned short*) (p + 0x27) == 0xffff) {
+				if (p->type.c == 0x27) {
+					if (p->slot_index.u16 == 0xffff) {
 						goto next;
 					}
-					if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (p + 0x27)].entity_type != 6 && ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (p + 0x27)].entity_type != 7) {
+					if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[p->slot_index.u16].entity_type != 6 && ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[p->slot_index.u16].entity_type != 7) {
 						goto next;
 					}
 				}
-				v = gm_CalculateGebaeudeValue(p, p[0x5c]);
+				v = gm_CalculateGebaeudeValue((char *) p, p->f_5c.c);
 				d = v + 256.0f;
 				f = o->value / d;
 				if (gm_RandomMod(100) > f * 50.0f) {
@@ -119,7 +120,7 @@ void __cdecl he_RunBuildingOfferAction(Order_5635b0* o)
 					*(int*) (m + 0x68) = o->value;
 					cm_SendCopyEntityData(m);
 					o->event = cm_SendSetHE(-1, o);
-					cm_RequestChangeBits(*(int*) (p + 1), 0x5a, 2, 0, 2);
+					cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 0, 2);
 				}
 			}
 		}
@@ -135,7 +136,7 @@ next:
 			he_FreeAction(o);
 			return;
 		}
-		cm_RequestChangeBits(*(int*) (p + 1), 0x5a, 2, 0, 2);
+		cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 0, 2);
 		he_FreeAction(o);
 		return;
 	}

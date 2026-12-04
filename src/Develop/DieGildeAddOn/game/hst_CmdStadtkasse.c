@@ -1,11 +1,12 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 char *__cdecl gm_GetGuildHall(int);
-void *__cdecl gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE*__cdecl gm_QueryEntities(int, int, ...);
 int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 extern char *g_item_def_table;
-unsigned short *__cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE*__cdecl gm_NextEntityQueryMatch(void);
 
 /* Native body ends at 0x4b03d6; the stored 448-byte extent adds 10 alignment NOPs. */
 /* ADDRESS: GOLDTL 0x004b0220 */
@@ -25,8 +26,8 @@ int __cdecl hst_CmdStadtkasse(int unused1, int unused2, char *argText)
 		int dir;
 		char *cursor;
 		char *e;
-		unsigned short *q;
-		unsigned short *item;
+		OBJECT_INSTANCE* q;
+		OBJECT_INSTANCE* item;
 
 		cursor = argText + 1;
 		for (i = 0; i < 2; i++) {
@@ -55,12 +56,12 @@ int __cdecl hst_CmdStadtkasse(int unused1, int unused2, char *argText)
 		if (q == 0) {
 			return 0;
 		}
-		item = gm_QueryEntities(*(int *) ((char *) q + 0x14), 1, 5);
+		item = gm_QueryEntities(q->children, 1, 5);
 		if (item == 0) {
 			return 1;
 		}
 		while (1) {
-			type = g_item_def_table[*(unsigned short *) item * 0x41];
+			type = g_item_def_table[item->type.u16 * 0x41];
 			if (type == 9) {
 				break;
 			}
@@ -69,16 +70,16 @@ int __cdecl hst_CmdStadtkasse(int unused1, int unused2, char *argText)
 				return 1;
 			}
 		}
-		amount = *(int *) ((char *) item + 0xe);
+		amount = item->f_e;
 		if (amount <= 0) {
 			return 1;
 		}
 		if (dir == -1) {
 			factor = (int) argText * 0.01f;
-			cm_RequestTransferCurrencyNoKill(-1, *(int *) ((char *) q + 2), 0, (int) (factor * amount));
+			cm_RequestTransferCurrencyNoKill(-1, q->entity_id.s32, 0, (int) (factor * amount));
 		} else if (dir == 1) {
 			factor = (int) argText * 0.01f;
-			cm_RequestTransferCurrencyNoKill(*(int *) ((char *) q + 2), -1, 0, (int) (factor * amount));
+			cm_RequestTransferCurrencyNoKill(q->entity_id.s32, -1, 0, (int) (factor * amount));
 		}
 		return 1;
 	}

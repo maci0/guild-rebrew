@@ -1,5 +1,6 @@
 #include <math.h>
 
+#include "Develop/Units/d3/d3_mesh.h"
 typedef struct Vert {
 	float x;
 	float y;
@@ -13,7 +14,7 @@ typedef struct Vert {
  * corners of their bounding box after the last vertex. */
 /* ADDRESS: GOLDTL 0x0044f8e0 */
 /* ADDRESS: GOLDDE 0x00445500 */
-void __cdecl d3_ComputeBoundsAndBox(char* o)
+void __cdecl d3_ComputeBoundsAndBox(D3_MESH* o)
 {
 	float bb[6];
 	float r;
@@ -22,15 +23,15 @@ void __cdecl d3_ComputeBoundsAndBox(char* o)
 	int i;
 
 	r = 0.0f;
-	for (i = 0; i < *(int*) (o + 0x44); i++) {
-		v = &(*(Vert**) (o + 0x40))[i];
+	for (i = 0; i < o->f_44; i++) {
+		v = &(*(Vert**) (((char *) o) + 0x40))[i];
 		d = (float) sqrt(v->x * v->x + v->y * v->y + v->z * v->z);
 		if (d > r) {
 			r = d;
 		}
 	}
-	*(float*) (o + 0x1d4) = r;
-	if (*(int*) (o + 0x44) <= 0) {
+	o->f_1d4 = r;
+	if (o->f_44 <= 0) {
 		return;
 	}
 	for (i = 0; i < 6; i++) {
@@ -40,8 +41,8 @@ void __cdecl d3_ComputeBoundsAndBox(char* o)
 			bb[i] = 1e10f;
 		}
 	}
-	for (i = 0; i < *(int*) (o + 0x44); i++) {
-		v = &(*(Vert**) (o + 0x40))[i];
+	for (i = 0; i < o->f_44; i++) {
+		v = &(*(Vert**) (((char *) o) + 0x40))[i];
 		if (v->x < bb[0]) {
 			bb[0] = v->x;
 		}
@@ -61,28 +62,28 @@ void __cdecl d3_ComputeBoundsAndBox(char* o)
 			bb[5] = v->z;
 		}
 	}
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44)].x = bb[0];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44)].y = bb[2];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44)].z = bb[4];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 1].x = bb[1];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 1].y = bb[2];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 1].z = bb[4];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 2].x = bb[0];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 2].y = bb[3];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 2].z = bb[4];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 3].x = bb[1];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 3].y = bb[3];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 3].z = bb[4];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 4].x = bb[0];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 4].y = bb[2];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 4].z = bb[5];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 5].x = bb[1];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 5].y = bb[2];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 5].z = bb[5];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 6].x = bb[0];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 6].y = bb[3];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 6].z = bb[5];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 7].x = bb[1];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 7].y = bb[3];
-	(*(Vert**) (o + 0x40))[*(int*) (o + 0x44) + 7].z = bb[5];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44].x = bb[0];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44].y = bb[2];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44].z = bb[4];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 1].x = bb[1];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 1].y = bb[2];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 1].z = bb[4];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 2].x = bb[0];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 2].y = bb[3];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 2].z = bb[4];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 3].x = bb[1];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 3].y = bb[3];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 3].z = bb[4];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 4].x = bb[0];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 4].y = bb[2];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 4].z = bb[5];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 5].x = bb[1];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 5].y = bb[2];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 5].z = bb[5];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 6].x = bb[0];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 6].y = bb[3];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 6].z = bb[5];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 7].x = bb[1];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 7].y = bb[3];
+	(*(Vert**) (((char *) o) + 0x40))[o->f_44 + 7].z = bb[5];
 }

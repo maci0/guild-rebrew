@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct F8 {
 	int mask;
 	int b;
@@ -16,7 +17,7 @@ typedef struct Msg {
 } Msg;
 // SIZE 0x18
 
-int __cdecl gm_StartFilteredEntitySearch(int, int, int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int, int, int);
 char* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl ai_SelectBestMethod(int, int, int, void*, void*);
 int __cdecl gm_LookupSlot170ByKey(int);
@@ -32,7 +33,7 @@ int __cdecl gm_ComputeCannonShot(char*, char*, int);
 int __cdecl ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, char* a4)
 {
 	char* p;
-	char* e;
+	BUILDING_RECORD* e;
 	Msg m1;
 	Msg m2;
 	F8 f;
@@ -46,17 +47,17 @@ int __cdecl ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, cha
 	if (a0 != 0x42 && a0 != 0) {
 		return 0;
 	}
-	e = (char*) gm_StartFilteredEntitySearch(2, 5, 0x1e, 4, *(unsigned short*) p);
+	e = gm_StartFilteredEntitySearch(2, 5, 0x1e, 4, *(unsigned short*) p);
 	if (e == 0) {
 		return 0;
 	}
-	if (gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x256) == 0) {
+	if (gm_QueryEntities(e->f_5d.s32, 2, 6, 0, 0x256) == 0) {
 		m1.kind = 2;
 		m1.a = 0x256;
 		m1.b = 1;
 		m1.f = 0.22f;
 		m2.kind = 4;
-		m2.a = *(int*) (e + 1);
+		m2.a = e->entity_id.s32;
 		m2.b = 1;
 		r = ai_SelectBestMethod(0x42, *(unsigned short*) p, 1, &m1, &m2);
 		if (r != 0) {
@@ -66,7 +67,7 @@ int __cdecl ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, cha
 		}
 		goto result;
 	}
-	if (gm_LookupSlot170ByKey(*(int*) (e + 1)) == 0 && (*(int*) (p + 0x1cc) & 0x80000000) == 0) {
+	if (gm_LookupSlot170ByKey(e->entity_id.s32) == 0 && (*(int*) (p + 0x1cc) & 0x80000000) == 0) {
 		cm_RequestChangeBits(*(int*) (p + 4), 0x1e8, 4, 0x80000000, 0);
 		cm_SendSlotAddNCta(e);
 		return 0;
@@ -81,11 +82,11 @@ int __cdecl ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, cha
 	if (a1 == 0) {
 		return 0;
 	}
-	if (gm_ComputeCannonShot(p, e, a1) == 0) {
+	if (gm_ComputeCannonShot(p, (char *) e, a1) == 0) {
 		return 0;
 	}
 	*(char*) firstAction = 4;
-	*(int*) (firstAction + 4) = *(int*) (e + 1);
+	*(int*) (firstAction + 4) = e->entity_id.s32;
 	*(char*) a4 = 4;
 	*(int*) (a4 + 4) = *(int*) (a1 + 1);
 	r = 0x42;

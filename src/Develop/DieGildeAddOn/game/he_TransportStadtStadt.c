@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern int g_774650;
 
 extern unsigned short *__cdecl gm_StartFilteredEntitySearch(int, ...);
@@ -31,9 +32,9 @@ extern void __cdecl he_MessageBoxQuickjump(int, int, char *, int, int, int, int,
 /* ADDRESS: GOLDDE 0x00544190 */
 void __cdecl he_TransportStadtStadt(char *transportEvent)
 {
-	char *v3;
+	BUILDING_RECORD* v3;
 	char *v4;
-	char *v5;
+	BUILDING_RECORD* v5;
 	char *v6;
 	char *v8;
 	int v7;
@@ -49,19 +50,19 @@ void __cdecl he_TransportStadtStadt(char *transportEvent)
 	char l_msg[1032];
 	unsigned short v1;
 
-	v3 = (char *)gm_StartFilteredEntitySearch(1, 0, 0x44);
+	v3 = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 0, 0x44);
 	gm_StartFilteredEntitySearch(1, 0, 0x45);
 	v4 = (char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(transportEvent + 0xb0));
-	v5 = (char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(transportEvent + 0xb4));
+	v5 = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int *)(transportEvent + 0xb4));
 	if (*(int *)(transportEvent + 0xc4) == *(int *)(v4 + 1) && !*(char *)(transportEvent + 0xd0)) {
 		l_saved = *(int *)ADDR_6B8010;
 		d3_SelectSceneContext(0, 1);
-		v6 = he_PickRandomTransporterDummy(*(char **)(v5 + 0x61));
+		v6 = he_PickRandomTransporterDummy(v5->f_61.p);
 		if (!v6)
-			v6 = *(char **)(v5 + 0x61);
+			v6 = v5->f_61.p;
 		d3_TransformPoint(v6, v6 + 0x4c, l_pos);
 		if (gm_IsWarehouse((unsigned char *)v4))
-			v6 = (char *)gm_QueryEntities(*(int *)(v3 + 0x5d), 1, 1, *(int *)(transportEvent + 0xac));
+			v6 = (char *)gm_QueryEntities(v3->f_5d.s32, 1, 1, *(int *)(transportEvent + 0xac));
 		else
 			v6 = (char *)gm_QueryEntities(*(int *)(v4 + 0x5d), 1, 1,
 						  *(int *)(transportEvent + 0xac));
@@ -80,7 +81,7 @@ void __cdecl he_TransportStadtStadt(char *transportEvent)
 				if (*(int *)(v4 + 0x61)) {
 					v8 = he_PickRandomTransporterDummy(*(char **)(v4 + 0x61));
 					if (!(v8)) {
-						v8 = *(char **)(v5 + 0x61);
+						v8 = v5->f_61.p;
 						*(int *)&l_v13[0] = *(int *)(v8 + 0x4c);
 						*(int *)&l_v13[1] = *(int *)(v8 + 0x50);
 						*(int *)&l_v13[2] = *(int *)(v8 + 0x54);
@@ -92,19 +93,19 @@ void __cdecl he_TransportStadtStadt(char *transportEvent)
 			}
 			cm_RequestWalkOnPath(*(int *)(v6 + 2), l_a, l_b, 0);
 			if (!gm_IsWarehouse((unsigned char *)v4))
-				*(int *)(transportEvent + 0xec) = cm_RequestMoveObjekt(*(int *)(v3 + 1),
+				*(int *)(transportEvent + 0xec) = cm_RequestMoveObjekt(v3->entity_id.s32,
 								   *(int *)(transportEvent + 0xb0),
 								   *(int *)(transportEvent + 0xac));
 		} else {
 			gm_QueryEntities(0, 2, 7, 1, *(int *)(transportEvent + 0xac));
 		}
 		d3_SelectSceneContext(l_saved, 1);
-		*(int *)(transportEvent + 0xc4) = *(int *)(v3 + 1);
+		*(int *)(transportEvent + 0xc4) = v3->entity_id.s32;
 		return;
 	}
-	if (*(int *)(transportEvent + 0xc4) != *(int *)(v3 + 1))
+	if (*(int *)(transportEvent + 0xc4) != v3->entity_id.s32)
 		return;
-	v4 = (char *)gm_QueryEntities(*(int *)(v3 + 0x5d), 1, 1, *(int *)(transportEvent + 0xac));
+	v4 = (char *)gm_QueryEntities(v3->f_5d.s32, 1, 1, *(int *)(transportEvent + 0xac));
 	if (!v4)
 		v4 = (char *)gm_QueryEntities(0, 2, 7, 1, *(int *)(transportEvent + 0xac));
 	if (v4) {
@@ -126,8 +127,8 @@ void __cdecl he_TransportStadtStadt(char *transportEvent)
 		cm_RequestChangeBits(*(int *)(v4 + 2), 0x13, 1, 0, 0x40);
 		if (!gm_IsWarehouse((unsigned char *)v5)) {
 			cm_SendCreateAction0x38(*(int *)(v4 + 2), 0);
-			*(int *)(transportEvent + 0xec) = cm_RequestMoveObjekt(*(int *)(v5 + 1),
-							   *(int *)(v3 + 1),
+			*(int *)(transportEvent + 0xec) = cm_RequestMoveObjekt(v5->entity_id.s32,
+							   v3->entity_id.s32,
 							   *(int *)(transportEvent + 0xac));
 		}
 		if (gm_IsWarehouse((unsigned char *)v5))
@@ -149,12 +150,12 @@ void __cdecl he_TransportStadtStadt(char *transportEvent)
 				he_MessageBoxQuickjump(*(int *)(0x7f4ca4 +
 								*(unsigned short *)(transportEvent + 8) * 0x21c),
 						       *(int *)(v4 + 2), l_text, 0, 0x608,
-						       *(int *)(v5 + 1), *(int *)(v8 + 2), 0, 0);
+						       v5->entity_id.s32, *(int *)(v8 + 2), 0, 0);
 			else
 				he_MessageBoxQuickjump(*(int *)(0x7f4ca4 +
 								*(unsigned short *)(transportEvent + 8) * 0x21c),
 						       *(int *)(v4 + 2), l_text, 0, 0x608,
-						       *(int *)(v5 + 1), -1, 0, 0);
+						       v5->entity_id.s32, -1, 0, 0);
 		}
 		*(int *)(transportEvent + 0xc4) = *(int *)(transportEvent + 0xb4);
 		*(int *)(transportEvent + 0x84) = cm_SendSetHE(3, transportEvent);
@@ -162,7 +163,7 @@ void __cdecl he_TransportStadtStadt(char *transportEvent)
 		    !CompareVector3WithinTolerance((float *)(*(int *)(v6 + 0x34) + 0x4c),
 				  (float *)(transportEvent + 0xd8), 100.0f))
 			sprintf(l_msg, (char *)0x6a6380,
-				*(int *)(0x14a6558 + *(unsigned char *)v5 * 0x38));
+				*(int *)(0x14a6558 + v5->type.u8 * 0x38));
 	} else {
 		__asm { int 3 }
 		gm_QueryEntities(0, 2, 7, 1, *(int *)(transportEvent + 0xac));

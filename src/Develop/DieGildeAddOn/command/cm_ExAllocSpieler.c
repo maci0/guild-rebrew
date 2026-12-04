@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
 extern int nt_ClientSocket;
 extern int gm_NextEntityId;
 extern int cm_LastEntityId;
@@ -12,37 +13,37 @@ int __cdecl gm_AllocClientSpieler(int a0, int a1, int a2, unsigned short a3,
 
 /* ADDRESS: GOLDTL 0x004c7790 */
 /* ADDRESS: GOLDDE 0x004b4f70 */
-int __cdecl cm_ExAllocSpieler(void* packet, char* reply)
+int __cdecl cm_ExAllocSpieler(CM_ALLOC_SPIELER_CMD* packet, char* reply)
 {
 	int v;
 	int r;
 	int arg;
 
 	if (nt_ClientSocket != -1) {
-		gm_NextEntityId = *(int*) ((char*) packet + 0x10);
+		gm_NextEntityId = packet->f_10;
 	} else {
-		*(int*) ((char*) packet + 0x26) = rand();
+		packet->f_26 = rand();
 	}
-	srv_SeedRandom(*(int*) ((char*) packet + 0x26));
-	v = *(int*) ((char*) packet + 0x1f);
+	srv_SeedRandom(packet->f_26);
+	v = packet->f_1f;
 	if (v == -1) {
 		arg = 0;
 	} else {
 		v = cm_ResolveSpecialEntityId(packet, v);
-		*(int*) ((char*) packet + 0x1f) = v;
+		packet->f_1f = v;
 		arg = gm_StartFilteredEntitySearch(1, 1, v);
 		if (arg == 0)
 			return 1;
 	}
 	r = (int) (unsigned short) gm_AllocClientSpieler(
-		*(unsigned char*) ((char*) packet + 0x14),
-		*(int*) ((char*) packet + 0x15),
-		*(int*) ((char*) packet + 0x19),
-		*(unsigned short*) ((char*) packet + 0x1d),
+		packet->f_14,
+		packet->f_15,
+		packet->f_19,
+		packet->f_1d,
 		arg,
-		*(unsigned char*) ((char*) packet + 0x23),
-		*(unsigned char*) ((char*) packet + 0x24),
-		*(unsigned char*) ((char*) packet + 0x25));
+		packet->f_23,
+		packet->f_24,
+		packet->f_25);
 	if (r == 0xffff)
 		return 1;
 	r = r * 540;

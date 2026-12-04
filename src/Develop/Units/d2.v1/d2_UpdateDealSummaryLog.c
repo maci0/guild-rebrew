@@ -3,6 +3,7 @@
 
 
 // SIZE 0x10
+#include "Develop/DieGildeAddOn/game/building_record.h"
 struct offer {
 	int id;
 	int pad4;
@@ -42,7 +43,7 @@ void __cdecl d2_UpdateDealSummaryLog(char* w)
 {
 	int i;
 	int cnt;
-	char* o;
+	BUILDING_RECORD* o;
 	int j;
 	int msg;
 
@@ -74,8 +75,8 @@ void __cdecl d2_UpdateDealSummaryLog(char* w)
 			} else {
 				io_AppendText((char*) ((int) "$C"));
 			}
-			if (*(unsigned short*) (o + 0x27) != 0xffff && &((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (o + 0x27)] != ((ENTITY_RECORD*)gm_CityEntity)) {
-				io_AppendText((char*) (0x406d), *(unsigned short*) (o + 0x27), o, msg);
+			if (o->slot_index.u16 != 0xffff && &((ENTITY_RECORD*)gm_EntitySlotTable)[o->slot_index.u16] != ((ENTITY_RECORD*)gm_CityEntity)) {
+				io_AppendText((char*) (0x406d), o->slot_index.u16, o, msg);
 			} else {
 				io_AppendText((char*) (0x406c), o, msg);
 			}

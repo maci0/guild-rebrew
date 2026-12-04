@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char gm_EntitySlotTable[];
 #include <string.h>
 #include "spiel.h"
@@ -9,7 +10,7 @@ extern void* txt_TargetBuildingPrompt;
 
 int __cdecl d2_RunCityScrollMapDialog(int a, int* b, void* c, int d, int e);
 int __cdecl gm_QueryEntities(int a, int b, ...);
-void* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 double __cdecl gm_RandomFloat01(void);
 void __cdecl cm_SendSellObjekt(int a, int b, int c, int d, unsigned char e, int f);
 void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
@@ -28,8 +29,8 @@ int __cdecl gm_ObjForceSellBuildingStock(char* actor, char* action)
 	char text[0x800];
 	char* base;
 	int* rec;
-	int* e;
-	int* f;
+	OBJECT_INSTANCE* e;
+	OBJECT_INSTANCE* f;
 	int quantity;
 
 	one = 1;
@@ -53,20 +54,20 @@ int __cdecl gm_ObjForceSellBuildingStock(char* actor, char* action)
 	rec = (int*) recordAddr;
 	base = (char*) ((int*) &gm_EntitySlotTable
 	    + (int) *(unsigned short*) ((char*) recordAddr + 0x27) * 135);
-	e = (int*) gm_QueryEntities(*(int*) ((char*) rec + 0x5d), 2, 6, 0, 0x2a);
+	e = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) ((char*) rec + 0x5d), 2, 6, 0, 0x2a);
 	if (e != 0) {
-		gm_QueryEntities(*(int*) ((char*) e + 0x14), one, 5);	/* result unused */
-		f = (int*) gm_QueryEntities(*(int*) ((char*) e + 0x14), one, 5);
+		gm_QueryEntities(e->children, one, 5);	/* result unused */
+		f = (OBJECT_INSTANCE*) gm_QueryEntities(e->children, one, 5);
 		while (f != 0) {
-			if (*(int*) ((char*) f + 0xe) > one) {
+			if (f->f_e > one) {
 				quantity = (((int) (((float) gm_RandomFloat01() * g_6629d0 + 0.1f)
-				    * *(int*) ((char*) f + 0xe))) < one) ? one
+				    * f->f_e)) < one) ? one
 				    : (int) (((float) gm_RandomFloat01() * g_6629d0 + 0.1f)
-				    * *(int*) ((char*) f + 0xe));
-				cm_SendSellObjekt(-1, *(int*) ((char*) e + 2),
-				    *(unsigned short*) f, quantity, gm_ActiveTownIndex, 0);
+				    * f->f_e);
+				cm_SendSellObjekt(-1, e->entity_id.s32,
+				    f->type.u16, quantity, gm_ActiveTownIndex, 0);
 			}
-			f = (int*) gm_NextEntityQueryMatch();
+			f = gm_NextEntityQueryMatch();
 		}
 	}
 

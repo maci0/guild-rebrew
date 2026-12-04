@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -15,8 +16,8 @@ int __cdecl d2_ClearWindowChildren(int, int);
 int __cdecl amt_FindOfficeSlotsByKind(int, int, char*);
 int __cdecl amt_CollectOfficeGroup7(int, int, char*);
 int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl he_StartHandlungSearch(int, int, ...);
-int __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, ...);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 int __cdecl CountMatchingStraftatEntries(int, unsigned short);
 float __cdecl gm_GetEntityHealth(char*);
 int __cdecl d2_DrawOfficeCandidateGrid(int, int, int, int, int, short*);
@@ -69,7 +70,7 @@ void __cdecl d2_RunAmtCandidatesDialog(int office)
 	int count;
 	int again;
 	int i;
-	int j;
+	HE_ACTION_RECORD* j;
 
 	count = 0;
 	sel2 = 0;
@@ -120,7 +121,7 @@ void __cdecl d2_RunAmtCandidatesDialog(int office)
 				if ((*(unsigned char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca9) != *(unsigned char*) (ent + 9)) && (*(unsigned int*) (ent + 0x1c8) & 0x800000)) {
 					j = he_StartHandlungSearch(1, 0, 0x6f);
 					while (j) {
-						if ((*(int*) (j + 0xac) == *(int*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4)) && (*(int*) (ent + 4) == *(int*) (j + 0xb0))) {
+						if ((j->f_ac.s32 == *(int*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4)) && (*(int*) (ent + 4) == j->f_b0)) {
 							rec[i].text2 = 0x6cc;
 							break;
 						}
@@ -133,7 +134,7 @@ void __cdecl d2_RunAmtCandidatesDialog(int office)
 				} else {
 					j = he_StartHandlungSearch(1, 0, 0x18);
 					while (j) {
-						if ((*(unsigned short*) (j + 8) == gm_LocalPlayerSlot) && (*(int*) (ent + 4) == *(int*) (j + 0xc4))) {
+						if ((j->house == gm_LocalPlayerSlot) && (*(int*) (ent + 4) == j->f_c4.s32)) {
 							rec[i].text3 = 0x6ce;
 							break;
 						}
@@ -143,7 +144,7 @@ void __cdecl d2_RunAmtCandidatesDialog(int office)
 				rec[i].text4 = 0;
 				j = he_StartHandlungSearch(1, 0, 0x45);
 				while (j) {
-					if ((*(int*) (j + 0xac) == *(int*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4)) && (*(int*) (ent + 4) == *(int*) (j + 0xb0))) {
+					if ((j->f_ac.s32 == *(int*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4)) && (*(int*) (ent + 4) == j->f_b0)) {
 						rec[i].text4 = 0x6cb;
 						break;
 					}

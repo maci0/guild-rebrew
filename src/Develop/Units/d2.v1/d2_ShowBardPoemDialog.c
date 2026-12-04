@@ -1,5 +1,6 @@
 #include <stdio.h>
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern int d2_CurrentWindowId;
@@ -25,7 +26,7 @@ int __cdecl io_AppendText(char*, ...);
 void __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_InitWindowBounds(int);
 int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl he_StartHandlungSearch();
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch();
 
 #if defined(REBREW_GOLD)
 #define BARD_ACCEPT_ACTION 0
@@ -41,13 +42,13 @@ void __cdecl d2_ShowBardPoemDialog(void)
 {
 	int h;
 	char buf[0x100];
-	char* elem;
+	HE_ACTION_RECORD* elem;
 	char* e2;
 	char* rec;
 	int r;
 	int idx;
 
-	elem = (char*) he_StartHandlungSearch(1, 0, 0x6b);
+	elem = he_StartHandlungSearch(1, 0, 0x6b);
 	h = d2_LoadForm(0, 0, "special\\barde");
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
@@ -55,11 +56,11 @@ void __cdecl d2_ShowBardPoemDialog(void)
 	d2_SetOverlayAnimation(0, 0);
 	d2_DialogButtonAction = -1;
 	d2_SetForm(h, 1);
-	if (elem != 0 && *(int*) (elem + 0x70) == 2) {
-		rec = (char*) gm_GetBardEventEntry(*(unsigned short*) (elem + 0xac));
-		d2_GetBardPoemTextId(*(unsigned short*) (elem + 0xac),
-		    *(unsigned short*) (elem + 0xae));
-		e2 = (char*) he_StartHandlungSearch(3, 0, 0x11, 3, *(int*) (elem + 4), 2,
+	if (elem != 0 && elem->f_70 == 2) {
+		rec = (char*) gm_GetBardEventEntry(elem->f_ac.u16);
+		d2_GetBardPoemTextId(elem->f_ac.u16,
+		    *(unsigned short*) (((char *) elem) + 0xae));
+		e2 = (char*) he_StartHandlungSearch(3, 0, 0x11, 3, elem->serial, 2,
 		    (int) gm_LocalPlayerSlot);
 		if (e2 != 0) {
 			*(int*) (e2 + 0x70) = -1;
@@ -99,7 +100,7 @@ void __cdecl d2_ShowBardPoemDialog(void)
 				if (d2_DialogButtonAction == BARD_ACCEPT_ACTION) {
 					gm_ApplyBardPoemEffect((unsigned char*)
 					    ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(int) gm_LocalPlayerSlot]), (int) e2,
-					    *(unsigned short*) (elem + 0xac));
+					    elem->f_ac.u16);
 					r = 1;
 					d2_DialogCloseRequested = 1;
 				} else if (d2_DialogButtonAction == 1) {

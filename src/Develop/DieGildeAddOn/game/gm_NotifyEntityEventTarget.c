@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern double dbl_5_0;
 extern double dbl_5_0;
 extern float flt_100_0;
@@ -8,10 +10,10 @@ extern float flt_100_0;
 #include <string.h>
 
 int __cdecl gm_RandomMod(int);
-void* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_HasActiveSpecialObject(void*, int);
 int __cdecl gm_DeductRandomBuildingGood(void*, int*, float);
-void* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl io_FormatTextBuffer(void*, int, int, void*);
 void __cdecl he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, void*);
 
@@ -25,8 +27,8 @@ int __cdecl gm_NotifyEntityEventTarget(void* request)
 	int target_id;
 	char buf[0x200];
 	int roll;
-	unsigned char* entity;
-	void* target;
+	ENTITY_SLOT* entity;
+	BUILDING_RECORD* target;
 	int scaled_val;
 	unsigned int len;
 
@@ -46,8 +48,8 @@ int __cdecl gm_NotifyEntityEventTarget(void* request)
 				scaled_val = (int) (cur_scale * flt_100_0);
 				io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, scaled_val, target);
 				len = strlen(buf);
-				he_MessageBoxQuickjump(*(int*) ((char*) entity + 4), *(int*) ((char*) entity + 4),
-				    buf, 0x100 < len, 0x603, *(int*) ((char*) target + 1), -1, 0, 0);
+				he_MessageBoxQuickjump(entity->entity_id.s32, entity->entity_id.s32,
+				    buf, 0x100 < len, 0x603, target->entity_id.s32, -1, 0, 0);
 				return 0;
 			}
 		}

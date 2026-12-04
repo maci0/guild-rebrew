@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct Msg {
 	unsigned char type;
 	char pad[3];
@@ -9,7 +10,7 @@ typedef struct Msg {
 } Msg;
 // SIZE 0x18
 
-char* __cdecl gm_StartFilteredEntitySearch(int arg_count, ...);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int arg_count, ...);
 char* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl ai_SelectBestMethod(int kind, int id, int a3, Msg* b, Msg* a);
 #include "Develop/DieGildeAddOn/game/he_action.h"
@@ -25,7 +26,7 @@ int __cdecl ai_StartSecretRoom(int kind, char* e, int busy, Msg* out1, Msg* out2
 {
 	Msg a;
 	Msg b;
-	char* t;
+	BUILDING_RECORD* t;
 	int r;
 
 	if (e[2] == 3 || busy != 0 || (kind != 0x41 && kind != 0)) {
@@ -35,13 +36,13 @@ int __cdecl ai_StartSecretRoom(int kind, char* e, int busy, Msg* out1, Msg* out2
 	if (t == 0) {
 		return 0;
 	}
-	if (gm_QueryEntities(*(int*) (t + 0x5d), 2, 6, 0, 0x266) == 0) {
+	if (gm_QueryEntities(t->f_5d.s32, 2, 6, 0, 0x266) == 0) {
 		a.type = 2;
 		a.a = 0x266;
 		a.b = 1;
 		a.f = 0.22f;
 		b.type = 4;
-		b.a = *(int*) (t + 1);
+		b.a = t->entity_id.s32;
 		b.b = 1;
 		r = ai_SelectBestMethod(0x41, *(unsigned short*) e, 1, &a, &b);
 		if (r != 0) {
@@ -50,7 +51,7 @@ int __cdecl ai_StartSecretRoom(int kind, char* e, int busy, Msg* out1, Msg* out2
 		}
 		return r;
 	}
-	if (he_HasActiveAction0x99(*(int*) (t + 1)) != 0) {
+	if (he_HasActiveAction0x99(t->entity_id.s32) != 0) {
 		return 0;
 	}
 	switch (gm_RandomMod(4)) {
@@ -74,6 +75,6 @@ int __cdecl ai_StartSecretRoom(int kind, char* e, int busy, Msg* out1, Msg* out2
 	}
 	*out1 = a;
 	*out2 = b;
-	out1->c = *(int*) (t + 1);
+	out1->c = t->entity_id.s32;
 	return 0x41;
 }

@@ -2,11 +2,12 @@
 
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char g_6a59fc[];
 
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 int __cdecl cm_SendSetHE(int, char*);
@@ -15,8 +16,8 @@ int __cdecl cm_SendSetHE(int, char*);
 void __cdecl he_StartAction0x4b(char* u)
 {
 	char text[0x400];
-	char* a;
-	char* b;
+	ENTITY_SLOT* a;
+	ENTITY_SLOT* b;
 
 	*(int*) (u + 0x84) = -1;
 	if (u[0x78] & 4) {
@@ -32,9 +33,9 @@ void __cdecl he_StartAction0x4b(char* u)
 			cm_SendSetHE(-1, u);
 			return;
 		}
-		if (b[2] == 6 || b[2] == 7) {
-			io_FormatTextBuffer(text, 0x1d64, *(unsigned short*) a, (pos14_7f4c00*) (u + 0x52), *(unsigned short*) a);
-			he_PostEntityMessage(*(int*) (b + 4), -1, text, 0, 0x5fb, g_6a59fc);
+		if (b->entity_state.c == 6 || b->entity_state.c == 7) {
+			io_FormatTextBuffer(text, 0x1d64, a->entity_index.u16, (pos14_7f4c00*) (u + 0x52), a->entity_index.u16);
+			he_PostEntityMessage(b->entity_id.s32, -1, text, 0, 0x5fb, g_6a59fc);
 		}
 	}
 	cm_SendSetHE(0, u);

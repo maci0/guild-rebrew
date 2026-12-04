@@ -3,13 +3,15 @@
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern unsigned char* lpGebaeudePROT;
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 struct unit;
-void* __cdecl gm_SearchTable67(int id);
+BUILDING_RECORD* __cdecl gm_SearchTable67(int id);
 int __cdecl gm_GetMsgField(char* objekt, char* eintrag);
 void __cdecl io_FormatTextBuffer(char* text, int format, ...);
 int __cdecl cm_GetCommandStatus(int id);
@@ -45,8 +47,8 @@ void __cdecl he_AssignActionSlot(char* objekt, int a, int besitzer, char* ereign
 /* ADDRESS: GOLDDE 0x00557820 */
 void __cdecl he_RunProduktion(char* e)
 {
-    char* gebaeude;
-    char* lager;
+    BUILDING_RECORD* gebaeude;
+    OBJECT_INSTANCE* lager;
     char* haus;
     char* haushalt;
     char* arbeiter;
@@ -92,7 +94,7 @@ void __cdecl he_RunProduktion(char* e)
                 *(int*) (e + 0x70) = -1;
                 return;
             }
-            typ = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*)gebaeude];
+            typ = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[gebaeude->type.u8];
             if (cm_GetCommandStatus(*(int*) (e + 0xc4)) == 2) {
                 haushalt = 0;
                 bild[0] = 0;
@@ -106,12 +108,12 @@ void __cdecl he_RunProduktion(char* e)
                     goto warten;
                 }
                 gm_ResolveEntityById(0, (void**) &lager, 0, *(int*) (e + 0xc0));
-                haushalt = gm_FindBuildingPrimarySlot(gebaeude);
-                if (gm_QueryEntities(*(int*) (lager + 0x14), 1, 0, *(unsigned short*) (e + 0xac)) != 0 &&
-                    !gm_eval_SlotVoll(lager, *(unsigned short*) (e + 0xac), 1)) {
+                haushalt = gm_FindBuildingPrimarySlot((char *) gebaeude);
+                if (gm_QueryEntities(lager->children, 1, 0, *(unsigned short*) (e + 0xac)) != 0 &&
+                    !gm_eval_SlotVoll((char *) lager, *(unsigned short*) (e + 0xac), 1)) {
                     io_FormatTextBuffer(text, 0x1bb3, gebaeude, *(unsigned short*) (e + 0xac) * 2 + 0x9a8);
                     strcpy(bild, "_NACHRICHTEN_HS_04");
-                } else if (!gm_eval_SlotVoll(lager, *(unsigned short*) (e + 0xac), 1)) {
+                } else if (!gm_eval_SlotVoll((char *) lager, *(unsigned short*) (e + 0xac), 1)) {
                     io_FormatTextBuffer(text, 0x1bb4, gebaeude, *(unsigned short*) (e + 0xac) * 2 + 0x9a8);
                     strcpy(bild, "_NACHRICHTEN_HS_05");
                 } else {
@@ -132,25 +134,25 @@ void __cdecl he_RunProduktion(char* e)
                     else if (*typ == 30) strcpy(bild, "_NACHRICHTEN_DOMIZIL_02");
                     else if (*typ == 32 || *typ == 31 || *typ == 29) strcpy(bild, "_NACHRICHTEN_ROHSTOFFMANGEL_HS_20");
                 }
-                if (*(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (gebaeude + 0x27)] + 2) == 6 ||
-                    *(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (gebaeude + 0x27)] + 2) == 7) {
+                if (*(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gebaeude->slot_index.u16] + 2) == 6 ||
+                    *(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gebaeude->slot_index.u16] + 2) == 7) {
                     nachricht_typ = 0x5f1;
                     haus = gm_FindBuildingOwner((int) gebaeude);
                     if (haus != 0 && (haus[0x1b4] & 1)) {
                         nachricht_typ = 0x60d;
                     }
                     if (bild[0]) {
-                        he_MessageBoxQuickjump(*(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (gebaeude + 0x27)] + 4),
+                        he_MessageBoxQuickjump(*(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gebaeude->slot_index.u16] + 4),
                             *(int*) (e + 4), text, 0, nachricht_typ,
-                            *(int*) (gebaeude + 1), *(int*) (haushalt + 2), 0, bild);
+                            gebaeude->entity_id.s32, *(int*) (haushalt + 2), 0, bild);
                     } else {
-                        he_MessageBoxQuickjump(*(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (gebaeude + 0x27)] + 4),
+                        he_MessageBoxQuickjump(*(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gebaeude->slot_index.u16] + 4),
                             *(int*) (e + 4), text, 0, nachricht_typ,
-                            *(int*) (gebaeude + 1), *(int*) (haushalt + 2), 0, 0);
+                            gebaeude->entity_id.s32, *(int*) (haushalt + 2), 0, 0);
                     }
                 }
-                if (gebaeude != 0 && *(int*) (gebaeude + 0x95) != -1) {
-                    cm_RequestUpdateBuildingSmoke(*(int*) (gebaeude + 1));
+                if (gebaeude != 0 && gebaeude->f_95 != -1) {
+                    cm_RequestUpdateBuildingSmoke(gebaeude->entity_id.s32);
                 }
                 *(int*) (e + 0xc8) = 1;
 warten:
@@ -164,18 +166,18 @@ warten:
             *(int*) (e + 0x70) = -1;
             return;
         }
-        if (*(int*) (gebaeude + 0x95) == -1) {
-            cm_RequestUpdateBuildingSmoke(*(int*) (gebaeude + 1));
+        if (gebaeude->f_95 == -1) {
+            cm_RequestUpdateBuildingSmoke(gebaeude->entity_id.s32);
         }
-        typ = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*)gebaeude];
+        typ = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[gebaeude->type.u8];
         leistung = gm_GetBuildingTechEffect((unsigned char*) gebaeude, 1, 1) * 0.01 + 1.0;
         haus = gm_FindBuildingOwner((int) gebaeude);
         if (haus == 0) {
-            haus = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (gebaeude + 0x27)];
+            haus = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gebaeude->slot_index.u16];
         }
         leistung = leistung + ((haus[2] == 6 || haus[2] == 7)
             ? (float) (*(unsigned char*) (haus + 0x81) * (1.0 / 1008.0)) : 0.0f);
-        if ((gebaeude[0x5a] & 0x20) && gm_HasActiveSpecialObjectOnEntity(gebaeude, 0x178)) {
+        if ((gebaeude->f_5a.c[0] & 0x20) && gm_HasActiveSpecialObjectOnEntity((char *) gebaeude, 0x178)) {
             leistung *= 0.5;
         }
         if (*(unsigned char*) (e + 0xd0) >= 60) {
@@ -184,9 +186,9 @@ warten:
             arbeiter_id = (int*) (e + 0x8c);
             for (i = 8; i != 0; --i, ++arbeiter_id) {
                 if (*arbeiter_id != -1) {
-                    if (*(int*) (gebaeude + 0x41) != 2) {
-                        cm_RequestCopyEntityData(*(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (gebaeude + 0x27)] + 4),
-                            *arbeiter_id, 2 - *(int*) (gebaeude + 0x41), 0);
+                    if (gebaeude->f_41 != 2) {
+                        cm_RequestCopyEntityData(*(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gebaeude->slot_index.u16] + 4),
+                            *arbeiter_id, 2 - gebaeude->f_41, 0);
                     }
                     arbeiter = gm_LookupEntityRecordById(*arbeiter_id);
                     if (arbeiter != 0) {
@@ -200,7 +202,7 @@ warten:
                         if (arbeiter[0x1cc] & 4) {
                             arbeitsleistung = ahm_CalcRecipeProductivityBonus(arbeiter, *(unsigned short*) (e + 0xac)) * arbeitsleistung;
                         }
-                        if (gm_HasActiveSpecialObject((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (gebaeude + 0x27)], 0x2ba)) {
+                        if (gm_HasActiveSpecialObject((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gebaeude->slot_index.u16], 0x2ba)) {
                             summe += arbeitsleistung * 1.25f;
                         } else {
                             summe += arbeitsleistung;
@@ -211,12 +213,12 @@ warten:
             }
             if (anzahl != 0) {
                 *(float*) (e + 0xd4) = summe / anzahl;
-                if (he_HasZigeunerAction0x9f((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (gebaeude + 0x27)])) {
+                if (he_HasZigeunerAction0x9f((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gebaeude->slot_index.u16])) {
                     *(float*) (e + 0xd4) *= 0.9f;
                 }
             }
             gm_CountBuildingWorkers(e);
-            *(float*) (e + 0xcc) = (gm_CalcAvgEntityFavor(*(unsigned short*) (gebaeude + 0x27), 8, (int*) (e + 0x8c)) - 0.5) * 0.25;
+            *(float*) (e + 0xcc) = (gm_CalcAvgEntityFavor(gebaeude->slot_index.u16, 8, (int*) (e + 0x8c)) - 0.5) * 0.25;
             e[0xd0] = 0;
         }
         letzte_zeit = (pos14_7f4c00*) (e + 0x60);
@@ -224,27 +226,27 @@ warten:
         if (differenz > 0) {
             e[0xd0] += differenz;
         }
-        if (gebaeude[0x5b] & 0x10) {
+        if (gebaeude->f_5a.c[1] & 0x10) {
             leistung += 0.1f;
         }
-        leistung = (leistung + *(float*) (e + 0xcc) + (*(int*) (gebaeude + 0x41) - 2) * 0.1) * *(float*) (e + 0xd4);
+        leistung = (leistung + *(float*) (e + 0xcc) + (gebaeude->f_41 - 2) * 0.1) * *(float*) (e + 0xd4);
         if (!gm_ResolveEntityById(0, (void**) &lager, 0, *(int*) (e + 0xc0)) ||
-            (*(short*) lager != 0x2a && *(short*) lager != 0x116)) {
+            (lager->type.s16 != 0x2a && lager->type.s16 != 0x116)) {
             break;
         }
-        if (gm_QueryEntities(*(int*) (lager + 0x14), 1, 0, *(unsigned short*) (e + 0xac)) != 0 &&
-            !gm_eval_SlotVoll(lager, *(unsigned short*) (e + 0xac), 1)) {
+        if (gm_QueryEntities(lager->children, 1, 0, *(unsigned short*) (e + 0xac)) != 0 &&
+            !gm_eval_SlotVoll((char *) lager, *(unsigned short*) (e + 0xac), 1)) {
             io_FormatTextBuffer(text, 0x1bb3, gebaeude, *(unsigned short*) (e + 0xac) * 2 + 0x9a8);
             strcpy(bild, "_NACHRICHTEN_HS_04");
-        } else if (!gm_eval_SlotVoll(lager, *(unsigned short*) (e + 0xac), 1)) {
+        } else if (!gm_eval_SlotVoll((char *) lager, *(unsigned short*) (e + 0xac), 1)) {
             io_FormatTextBuffer(text, 0x1bb4, gebaeude, *(unsigned short*) (e + 0xac) * 2 + 0x9a8);
             strcpy(bild, "_NACHRICHTEN_HS_05");
         } else {
             rohstoff = (unsigned short*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(unsigned short*) (e + 0xac)]) + 0x2e);
             for (i = 0; i < 4; ++i, ++rohstoff) {
                 if (*rohstoff != 0) {
-                    eintrag = gm_QueryEntities(*(int*) (lager + 0x14), 1, 0, *rohstoff);
-                    if (eintrag == 0 || gm_GetMsgField(lager, (char*) eintrag) < rohstoff[-4]) {
+                    eintrag = gm_QueryEntities(lager->children, 1, 0, *rohstoff);
+                    if (eintrag == 0 || gm_GetMsgField((char *) lager, (char*) eintrag) < rohstoff[-4]) {
                         io_FormatTextBuffer(text, 0x1bb2, gebaeude, *(unsigned short*) (e + 0xac) * 2 + 0x9a8);
                         if (*typ == 7) strcpy(bild, "_NACHRICHTEN_ROHSTOFFMANGEL_HS_01");
                         else if (*typ == 8) strcpy(bild, "_NACHRICHTEN_ROHSTOFFMANGEL_HS_03");
@@ -294,8 +296,8 @@ warten:
                     }
                 }
                 if (*(int*) (e + 0xc4) == -1 &&
-                    gm_QueryEntities(*(int*) (lager + 0x14), 1, 0, *(unsigned short*) (e + 0xac)) == 0) {
-                    *(int*) (e + 0xc4) = cm_SendSellObjekt(*(int*) (lager + 2), -1, *(unsigned short*) (e + 0xac), 0, gm_ActiveTownIndex, 0);
+                    gm_QueryEntities(lager->children, 1, 0, *(unsigned short*) (e + 0xac)) == 0) {
+                    *(int*) (e + 0xc4) = cm_SendSellObjekt(lager->entity_id.s32, -1, *(unsigned short*) (e + 0xac), 0, gm_ActiveTownIndex, 0);
                 }
 lager_done:
                 *letzte_zeit = *naechste_zeit;
@@ -304,27 +306,27 @@ lager_done:
             return;
         }
 mangel:
-        haushalt = gm_FindBuildingPrimarySlot(gebaeude);
+        haushalt = gm_FindBuildingPrimarySlot((char *) gebaeude);
         if (!*(int*) (e + 0xc8) &&
-            (*(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (gebaeude + 0x27)] + 2) == 6 ||
-             *(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (gebaeude + 0x27)] + 2) == 7)) {
+            (*(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gebaeude->slot_index.u16] + 2) == 6 ||
+             *(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gebaeude->slot_index.u16] + 2) == 7)) {
             nachricht_typ = 0x5f1;
             haus = gm_FindBuildingOwner((int) gebaeude);
             if (haus != 0 && (haus[0x1b4] & 1)) {
                 nachricht_typ = 0x60d;
             }
             if (haushalt != 0) {
-                he_MessageBoxQuickjump(*(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (gebaeude + 0x27)] + 4),
+                he_MessageBoxQuickjump(*(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gebaeude->slot_index.u16] + 4),
                     *(int*) (e + 4), text, 0, nachricht_typ,
-                    *(int*) (gebaeude + 1), *(int*) (haushalt + 2), 0, bild);
+                    gebaeude->entity_id.s32, *(int*) (haushalt + 2), 0, bild);
             } else {
-                he_MessageBoxQuickjump(*(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (gebaeude + 0x27)] + 4),
+                he_MessageBoxQuickjump(*(int*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gebaeude->slot_index.u16] + 4),
                     *(int*) (e + 4), text, 0, nachricht_typ,
-                    *(int*) (gebaeude + 1), -1, 0, bild);
+                    gebaeude->entity_id.s32, -1, 0, bild);
             }
         }
-        if (gebaeude != 0 && !*(int*) (e + 0xc8) && *(int*) (gebaeude + 0x95) != -1) {
-            cm_RequestUpdateBuildingSmoke(*(int*) (gebaeude + 1));
+        if (gebaeude != 0 && !*(int*) (e + 0xc8) && gebaeude->f_95 != -1) {
+            cm_RequestUpdateBuildingSmoke(gebaeude->entity_id.s32);
         }
         *(int*) (e + 0xc8) = 1;
         *(int*) (e + 0xc4) = -1;
@@ -346,11 +348,11 @@ mangel:
         }
         for (arbeiter = gm_EntitySlotTable; (int) arbeiter < (int) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[768]); arbeiter += sizeof(ENTITY_RECORD)) {
             if (*(char**) (arbeiter + 0x17c) == e) {
-                he_AssignActionSlot(gebaeude, 0, *(unsigned short*) arbeiter, 0);
+                he_AssignActionSlot((char *) gebaeude, 0, *(unsigned short*) arbeiter, 0);
             }
         }
         if (gebaeude != 0) {
-            cm_RequestUpdateBuildingSmoke(*(int*) (gebaeude + 1));
+            cm_RequestUpdateBuildingSmoke(gebaeude->entity_id.s32);
         }
         he_FreeAction((struct unit*) e);
         return;
@@ -358,7 +360,7 @@ mangel:
     case -1:
         gm_ResolveEntityById((void**) &gebaeude, 0, 0, *(int*) (e + 0xbc));
         if (gebaeude != 0) {
-            cm_RequestUpdateBuildingSmoke(*(int*) (gebaeude + 1));
+            cm_RequestUpdateBuildingSmoke(gebaeude->entity_id.s32);
         }
         for (arbeiter = gm_EntitySlotTable; (int) arbeiter < (int) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[768]); arbeiter += sizeof(ENTITY_RECORD)) {
             if (*(char**) (arbeiter + 0x17c) == e) {

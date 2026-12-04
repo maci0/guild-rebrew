@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char gm_ActiveTownIndex;
 extern int d3_CurrentContextIndex;
 extern int gm_GameTime;
@@ -24,7 +25,7 @@ void __cdecl he_AssignActionSlot(int, int, int, void *);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void *__cdecl gm_StartFilteredEntitySearch(int, int, int);
 int __cdecl ch_StartMovement(int, int, int, int, int, char *);
-void *__cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT*__cdecl gm_LookupEntityRecordById(int);
 void __cdecl gm_AddTime(void *, int, int, int);
 int __cdecl he_DetectNearbyPatrolAction(void *);
 int __cdecl gm_TryRecordCrime(int, int, int, int, int);
@@ -209,8 +210,8 @@ void __cdecl he_RunSabotage(void *action)
 		{
 			unsigned char *q;
 			float dist;
-			unsigned char *recB;
-			unsigned char *recA;
+			ENTITY_SLOT* recB;
+			ENTITY_SLOT* recA;
 			unsigned char *r;
 			unsigned char *v22;
 
@@ -221,20 +222,20 @@ void __cdecl he_RunSabotage(void *action)
 			r = (unsigned char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(p + 0xac));
 			if (r == 0 || *(unsigned short *)(r + 0x27) == 0xffff)
 				goto label_56148f;
-			recA = (unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(r + 0x27)];
-			recB = (unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(p + 8)];
+			recA = (ENTITY_SLOT*) &((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(r + 0x27)];
+			recB = (ENTITY_SLOT*) &((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(p + 8)];
 			dist = gm_CalcSkillDuelScore(recB, recA, 2);
 			if (!(gm_RandomFloat01() + dist >= 1.0f))
 				goto label_561a7a;
 			if (gm_HasActiveSpecialObject(recA, 0x2c0) == 0) {
-			io_FormatTextBuffer(text, 0x1735, *(unsigned short *)recA, r);
-			he_MessageBoxQuickjump(*(int *)(recB + 4), -1, text, 0, 0x5f0, *(int *)(r + 1), -1, 0, 0);
+			io_FormatTextBuffer(text, 0x1735, recA->entity_index.u16, r);
+			he_MessageBoxQuickjump(recB->entity_id.s32, -1, text, 0, 0x5f0, *(int *)(r + 1), -1, 0, 0);
 			if (*(unsigned short *)(r + 0x27) != 0xffff) {
-				if (*(unsigned char *)(recA + 2) != 6 && *(unsigned char *)(recA + 2) != 7)
-					cm_RequestCopyEntityData(*(int *)(recB + 4), *(int *)(recA + 4), -0x19, 1);
+				if (recA->entity_state.u8 != 6 && recA->entity_state.u8 != 7)
+					cm_RequestCopyEntityData(recB->entity_id.s32, recA->entity_id.s32, -0x19, 1);
 				else {
 					io_FormatTextBuffer(text, 0x1736, r);
-					he_MessageBoxQuickjump(*(int *)(recA + 4), -1, text, 0, 0x5f0, *(int *)(r + 1), -1, 0, g_6a654c);
+					he_MessageBoxQuickjump(recA->entity_id.s32, -1, text, 0, 0x5f0, *(int *)(r + 1), -1, 0, g_6a654c);
 				}
 				gm_TryRecordCrime(0x18, 1,
 					*(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(p + 8)] + 4),
@@ -244,9 +245,9 @@ void __cdecl he_RunSabotage(void *action)
 			v22 = (unsigned char *)ADDR_7F4CA4;
 			do {
 				if ((*(unsigned char *)(v22 - 2) == 6 || *(unsigned char *)(v22 - 2) == 7)
-					&& *(int *)v22 != *(int *)(recA + 4)
-					&& *(int *)v22 != *(int *)(recB + 4)) {
-					io_FormatTextBuffer(text, 0x1737, *(unsigned short *)recA, r);
+					&& *(int *)v22 != recA->entity_id.s32
+					&& *(int *)v22 != recB->entity_id.s32) {
+					io_FormatTextBuffer(text, 0x1737, recA->entity_index.u16, r);
 					he_MessageBoxQuickjump(*(int *)v22, -1, text, 0, 0x5f0, *(int *)(r + 1), -1, 0, 0);
 				}
 				v22 = v22 + 0x87 * 4;
@@ -257,27 +258,27 @@ void __cdecl he_RunSabotage(void *action)
 			return;
 			}
 		label_561a7a:
-			recA = (unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(r + 0x27)];
-			recB = (unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(p + 8)];
+			recA = (ENTITY_SLOT*) &((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(r + 0x27)];
+			recB = (ENTITY_SLOT*) &((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(p + 8)];
 			if (gm_HasActiveSpecialObject(recA, 0x2c0)) {
-				gm_ModifyHealth(*(int *)(recB + 4), -1);
-				if (*(unsigned char *)(recB + 2) == 6 || *(unsigned char *)(recB + 2) == 7) {
-					io_FormatTextBuffer(text, 0x1013, *(unsigned short *)recA, r);
-					he_PostEntityMessage(*(int *)(recB + 4), -1, text, 0, 0x5fa, 0);
+				gm_ModifyHealth(recB->entity_id.s32, -1);
+				if (recB->entity_state.u8 == 6 || recB->entity_state.u8 == 7) {
+					io_FormatTextBuffer(text, 0x1013, recA->entity_index.u16, r);
+					he_PostEntityMessage(recB->entity_id.s32, -1, text, 0, 0x5fa, 0);
 				}
-				if (*(unsigned char *)(recA + 2) == 6 || *(unsigned char *)(recA + 2) == 7) {
+				if (recA->entity_state.u8 == 6 || recA->entity_state.u8 == 7) {
 					io_FormatTextBuffer(text, 0x1011, r);
-					he_PostEntityMessage(*(int *)(recA + 4), -1, text, 0, 0x5fb, g_6a6538);
+					he_PostEntityMessage(recA->entity_id.s32, -1, text, 0, 0x5fb, g_6a6538);
 				}
 			label_561b4d:
 				*(int *)(p + 0x70) = *(int *)(p + 0x70) + 1;
 				return;
 			}
 			io_FormatTextBuffer(text, 0x1738, *(unsigned short *)(r + 0x27), r);
-			he_MessageBoxQuickjump(*(int *)(recB + 4), -1, text, 0, 0x5f0, *(int *)(r + 1), -1, 0, 0);
+			he_MessageBoxQuickjump(recB->entity_id.s32, -1, text, 0, 0x5f0, *(int *)(r + 1), -1, 0, 0);
 			if (*(unsigned short *)(r + 0x27) != 0xffff) {
 				io_FormatTextBuffer(text, 0x1739, r);
-				he_MessageBoxQuickjump(*(int *)(recA + 4), -1, text, 0, 0x5f0, *(int *)(r + 1), -1, 0, 0);
+				he_MessageBoxQuickjump(recA->entity_id.s32, -1, text, 0, 0x5f0, *(int *)(r + 1), -1, 0, 0);
 				gm_TryRecordCrime(0x18, 1,
 					*(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(p + 8)] + 4),
 					*(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[*(unsigned short*)(r + 0x27)] + 4),

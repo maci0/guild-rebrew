@@ -3,11 +3,13 @@
 #include "Develop/DieGildeAddOn/command/command_internal.h"
 
 
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 short* __cdecl gm_ResolveParentEntity(short*);
 double __cdecl eval_ObjektPreis2Credits(uint, int);
 int __cdecl gm_EntityAccumulate(void*);
 
-unsigned short* __cdecl gm_ff_Objekt(int, int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_ff_Objekt(int, int, int, ...);
 char* __cdecl gm_AllocObjekt(int, int, int);
 int __cdecl gm_RemoveObjectByType(void**, unsigned int);
 int __cdecl gm_eval_SlotVoll(char*, int, int);
@@ -25,8 +27,8 @@ int __cdecl cm_ExProdObjekt(int msg, char* result)
 	int production_cap;
 	ushort* material_iter;
 	long production_value;
-	short* player_entry;
-	short* lager;
+	ENTITY_TABLE_ENTRY* player_entry;
+	OBJECT_INSTANCE* lager;
 	char* recipe_def;
 	short* owner;
 	char* recipe_shift;
@@ -40,10 +42,10 @@ int __cdecl cm_ExProdObjekt(int msg, char* result)
 	if (quantity == 0) {
 		return 1;
 	}
-	if ((*lager != 0x2a) && (*lager != 0x116)) {
+	if ((lager->type.s16 != 0x2a) && (lager->type.s16 != 0x116)) {
 		return 1;
 	}
-	owner = gm_ResolveParentEntity(lager);
+	owner = gm_ResolveParentEntity((short *) lager);
 	if (owner == (short*)0) {
 		return 1;
 	}
@@ -54,7 +56,7 @@ int __cdecl cm_ExProdObjekt(int msg, char* result)
 	material_iter = (ushort*)(recipe_def + 0x26);
 	for (loop_count = 0; loop_count < 4; loop_count++) {
 		if (material_iter[4] != 0) {
-			obj_entry = (ushort*)gm_ff_Objekt(*(int*)(lager + 10), 1, 0, (uint)material_iter[4]);
+			obj_entry = (ushort*)gm_ff_Objekt(lager->children, 1, 0, (uint)material_iter[4]);
 			if (obj_entry != (ushort*)0) {
 				recipe = (char*)gm_GetMsgField((int)lager, (int)obj_entry);
 				if (quantity >= (int)recipe / (int)(uint)*material_iter) {
@@ -88,7 +90,7 @@ int __cdecl cm_ExProdObjekt(int msg, char* result)
 	material_iter = (ushort*)(recipe_def + 0x2e);
 	for (; production_cap < 4; production_cap++, material_iter++) {
 		if (*material_iter != 0) {
-			obj_entry = (ushort*)gm_ff_Objekt(*(int*)(lager + 10), 1, 0, (uint)*material_iter);
+			obj_entry = (ushort*)gm_ff_Objekt(lager->children, 1, 0, (uint)*material_iter);
 			if (obj_entry == (ushort*)0) {
 				if (result != (char*)0) {
 					result[1] = '\b';
@@ -101,18 +103,18 @@ int __cdecl cm_ExProdObjekt(int msg, char* result)
 				*(uint*)(recipe + 0x14) = *(int*)(recipe + 0x14) + (uint)*(ushort*)(recipe_def + 0x36) * quantity;
 			}
 			if (*(int*)(obj_entry + 7) == 0) {
-				gm_RemoveObjectByType((char**)(lager + 10), (uint)*material_iter);
+				gm_RemoveObjectByType((char**)(((short *) lager) + 10), (uint)*material_iter);
 			}
 		}
 	}
-	material_iter = (ushort*)gm_ff_Objekt(*(int*)(lager + 10), 1, 0, (uint)*(ushort*)(msg + 0x14));
+	material_iter = (ushort*)gm_ff_Objekt(lager->children, 1, 0, (uint)*(ushort*)(msg + 0x14));
 	recipe = recipe_def;
 	if (material_iter != (ushort*)0) {
 		*(uint*)(material_iter + 7) = *(int*)(material_iter + 7) + (uint)*(ushort*)(recipe_def + 0x36) * quantity;
 	}
 	else {
 		material_iter = (ushort*)gm_AllocObjekt(
-			*(int*)(lager + 1),
+			lager->entity_id.s32,
 			(uint)*(ushort*)(msg + 0x14),
 			(uint)*(ushort*)(recipe_def + 0x36) * quantity
 		);
@@ -122,11 +124,11 @@ int __cdecl cm_ExProdObjekt(int msg, char* result)
 			}
 			return 1;
 		}
-		if (*lager == 0x2a) {
+		if (lager->type.s16 == 0x2a) {
 			*(int*)(material_iter + 7) = *(int*)(material_iter + 7) + 1;
 		}
 		if (((*recipe == '\x17') || (*recipe == '%')) &&
-			((*lager == 0x2a || (*lager == 0x116))) &&
+			((lager->type.s16 == 0x2a || (lager->type.s16 == 0x116))) &&
 			(((char)owner[1] == '\x06' || ((char)owner[1] == '\a')))) {
 			*(int*)(material_iter + 0xe) = 4;
 		}
@@ -140,9 +142,9 @@ int __cdecl cm_ExProdObjekt(int msg, char* result)
 	if (recipe != (char*)0) {
 		*(uint*)(recipe + 0x10) = *(int*)(recipe + 0x10) + (uint)*(ushort*)(recipe_def + 0x36) * quantity;
 	}
-	player_entry = gm_GetEntityTableEntry((char*)owner);
-	if (player_entry != (short*)0) {
-		*(int*)(player_entry + 0x12) = *(int*)(player_entry + 0x12) + (int)production_value;
+	player_entry = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((char*)owner);
+	if (player_entry != 0) {
+		player_entry->f_24 = player_entry->f_24 + (int)production_value;
 	}
 	if ((result != (char*)0) && ((*result = '\x01', *(int*)(msg + 0x10) != -1))) {
 		result[1] = '\x03';

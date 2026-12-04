@@ -1,11 +1,13 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_TownTable[];
 
-void* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 
-void* __cdecl he_StartHandlungSearch(int, int, int);
-void* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 void __cdecl fcn_005015e0(void*, void*, void*, int);
 int __cdecl gm_CheckEntityType(char*);
 unsigned short __cdecl gm_RandomMod(int);
@@ -16,8 +18,8 @@ void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLDDE 0x004a73d0 */
 int __cdecl gm_HandleMsg24PostHandlungNews(char* request)
 {
-	char* e;
-	char* it;
+	ENTITY_SLOT* e;
+	HE_ACTION_RECORD* it;
 	char* obj;
 	char* o1;
 	char* o2;
@@ -34,34 +36,34 @@ int __cdecl gm_HandleMsg24PostHandlungNews(char* request)
 	int len;
 
 	n = 0;
-	e = (char*) gm_LookupEntityRecordById(*(int*) request);
+	e = gm_LookupEntityRecordById(*(int*) request);
 	if (e == 0) {
 		return 1;
 	}
 
 
 
-	it = (char*) he_StartHandlungSearch(1, 0, 0xf);
+	it = he_StartHandlungSearch(1, 0, 0xf);
 	while (it != 0) {
 		if (n >= 8) {
 			break;
 		}
-		fcn_005015e0(0, &resolvedObject, 0, *(int*) (it + 0xac));
+		fcn_005015e0(0, &resolvedObject, 0, it->f_ac.s32);
 		obj = (char*) resolvedObject;
-		if (obj != 0 && *(int*) (obj + 0xa) == *(unsigned short*) e) {
-			fcn_005015e0(&v848, 0, 0, *(int*) (it + 0xb4));
-			fcn_005015e0(&v84c, 0, 0, *(int*) (it + 0xb0));
+		if (obj != 0 && *(int*) (obj + 0xa) == e->entity_index.u16) {
+			fcn_005015e0(&v848, 0, 0, it->f_b4.s32);
+			fcn_005015e0(&v84c, 0, 0, it->f_b0);
 			if ((v848 != 0 && gm_CheckEntityType((char*) v848) != 0)
 			    || (v84c != 0 && gm_CheckEntityType((char*) v84c) != 0)) {
 				if ((*(char*) v84c == 0x47)
 				    || *(char*) v848 == 0x47) {
-					cand[n] = it;
+					cand[n] = (char *) it;
 					ids[n] = resolvedObject;
 					n++;
 				}
 			}
 		}
-		it = (char*) he_fn_Handlung();
+		it = he_fn_Handlung();
 	}
 	if (n == 0) {
 		return 0x400;
@@ -84,6 +86,6 @@ int __cdecl gm_HandleMsg24PostHandlungNews(char* request)
 		             gm_TownTable + ((k << 6) - k) * 3 * 4, gm_TownTable + ((k << 6) - k) * 3 * 4);
 	}
 	len = (int) strlen(buf);
-	he_PostEntityMessage(*(int*) (e + 4), *(int*) (e + 4), buf, (unsigned int) len > 0x100 ? 1 : 0, 0x5ef, 0);
+	he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, buf, (unsigned int) len > 0x100 ? 1 : 0, 0x5ef, 0);
 	return 0;
 }

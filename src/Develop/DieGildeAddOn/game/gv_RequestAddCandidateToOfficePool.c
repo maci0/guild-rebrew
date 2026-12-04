@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma pack(push, 1)
 
 typedef struct
@@ -21,7 +22,7 @@ typedef struct
 int __cdecl gv_EnqueueSlotCommand(void*);
 
 /* ADDRESS: GOLDDE 0x004de3a0 */
-int __cdecl gv_RequestAddCandidateToOfficePool(int candidate, int building, int slot_type, int slot_index)
+int __cdecl gv_RequestAddCandidateToOfficePool(int candidate, BUILDING_RECORD* building, int slot_type, int slot_index)
 {
 	GV_OFFICE_POOL_MSG msg;
 
@@ -30,7 +31,7 @@ int __cdecl gv_RequestAddCandidateToOfficePool(int candidate, int building, int 
 	}
 	msg.f0 = 0;
 	msg.f4 = *(int*) ((char*) candidate + 4);
-	msg.f8 = *(int*) ((char*) building + 1);
+	msg.f8 = building->entity_id.s32;
 	msg.fc = slot_type;
 	msg.f10 = (char) slot_index;
 	msg.f11 = 0;

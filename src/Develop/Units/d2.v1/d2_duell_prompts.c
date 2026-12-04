@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char g_68ce48[];
 extern unsigned short* cut_ActivePlayerEntity;
 extern char str_empty[];
@@ -78,7 +79,7 @@ void __cdecl d2_PromptDuellChoiceDialog(char* state, int* event)
 	int b2;
 	char* x;
 	char* y;
-	char* who;
+	ENTITY_SLOT* who;
 	int h;
 	int t;
 	int b0;
@@ -94,7 +95,7 @@ void __cdecl d2_PromptDuellChoiceDialog(char* state, int* event)
 	h = d2_LoadForm(0, 0, g_68ce48);
 	d2_CenterForm(h, 3);
 	d2_SetForm(h, 0);
-	t = io_AppendText((char*) (0x10e6), g_772f2c, *(unsigned short*) ((int*)cut_ActivePlayerEntity), *(unsigned short*) who);
+	t = io_AppendText((char*) (0x10e6), g_772f2c, *(unsigned short*) ((int*)cut_ActivePlayerEntity), who->entity_index.u16);
 	b0 = d2_GetWindowListItem(h, 0, t);
 	b1 = d2_GetWindowListItem(h, 0, t + 1);
 	b2 = d2_GetWindowListItem(h, 0, t + 2);

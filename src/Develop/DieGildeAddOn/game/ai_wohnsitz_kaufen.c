@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char* lpGebaeudePROT;
 typedef struct { unsigned char kind; unsigned char unknown01[0x246]; unsigned char level; unsigned char unknown248[5]; } BUILDING_ROW;
 extern char* lpGebaeudeINST;
@@ -8,8 +9,8 @@ extern float g_664178;
 extern float g_664158;
 extern float g_6628bc;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-char* __cdecl he_StartHandlungSearch(int, ...);
-char* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, ...);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 char* __cdecl gm_StartFilteredEntitySearch(int, ...);
 char* __cdecl gm_FindNextFilteredEntity(void);
 int __cdecl gm_CheckPrivilege(int, int, int);
@@ -23,7 +24,7 @@ int __cdecl gm_BuyBuilding(int, int, int, char*, int);
 int __cdecl ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char* decisionMsg, int a5)
 {
 	unsigned char* e;
-	unsigned char* t;
+	HE_ACTION_RECORD* t;
 	int i;
 	int n;
 	int bits_lo;
@@ -85,9 +86,9 @@ found:
 	q[2] = (r == 2 || r == 4);
 	r = gm_CheckPrivilege(0xc, (int) entityRec, (int) buf);
 	q[3] = (r == 2 || r == 4);
-	t = (unsigned char*) *(int*) (entityRec + 0x170);
+	t = (HE_ACTION_RECORD*) *(int*) (entityRec + 0x170);
 	if (t != 0) {
-		n = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*t].level - 1;
+		n = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[t->kind.u8].level - 1;
 		if (n >= 0) {
 			/* uncertain: native clears b dwords from &q[0], past q[3] when b > 4 */
 			for (i = 0; i <= n; i++) {
@@ -104,15 +105,15 @@ found:
 			unsigned char b = *(unsigned char*) e;
 			if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[b].category == 2 && (*(unsigned char*) (e + 0x5a) & 2) != 0) {
 				if ((b == 4 && q[0] != 0) || (b == 5 && q[1] != 0) || (b == 6 && q[2] != 0) || (b == 7 && q[3] != 0)) {
-					t = (unsigned char*) he_StartHandlungSearch(1, 0, 0x1b);
+					t = he_StartHandlungSearch(1, 0, 0x1b);
 					if (t != 0) {
-						while (*(int*) (t + 0xac) != *(int*) (e + 1)) {
-							t = (unsigned char*) he_fn_Handlung();
+						while (t->f_ac.s32 != *(int*) (e + 1)) {
+							t = he_fn_Handlung();
 							if (t == 0) {
 								goto next_ent;
 							}
 						}
-						B = *(int*) (t + 0xb0);
+						B = t->f_b0;
 						if (A < B) {
 							goto fraction;
 						}
@@ -154,15 +155,15 @@ found:
 		}
 		while (e != 0) {
 			if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*e].category == *(int*) (decisionMsg + 4)) {
-				t = (unsigned char*) he_StartHandlungSearch(1, 0, 0x1b);
+				t = he_StartHandlungSearch(1, 0, 0x1b);
 				if (t != 0) {
-					while (*(int*) (t + 0xac) != *(int*) (e + 1)) {
-						t = (unsigned char*) he_fn_Handlung();
+					while (t->f_ac.s32 != *(int*) (e + 1)) {
+						t = he_fn_Handlung();
 						if (t == 0) {
 							goto next_ent2;
 						}
 					}
-					B = *(int*) (t + 0xb0);
+					B = t->f_b0;
 					if (A < B) {
 						goto fraction;
 					}
@@ -197,18 +198,18 @@ fraction:
 /* ADDRESS: GOLDDE 0x004868e0 */
 int __cdecl ai_RunWohnsitzKaufen(int a1, char* a2)
 {
-	unsigned char* t;
+	HE_ACTION_RECORD* t;
 
 	if (*(unsigned char*) a2 != 4) {
 		return 0;
 	}
-	t = (unsigned char*) he_StartHandlungSearch(1, 0, 0x1b);
-	while (t != 0 && *(int*) (t + 0xac) != *(int*) (a2 + 4)) {
-		t = (unsigned char*) he_fn_Handlung();
+	t = he_StartHandlungSearch(1, 0, 0x1b);
+	while (t != 0 && t->f_ac.s32 != *(int*) (a2 + 4)) {
+		t = he_fn_Handlung();
 	}
 	if (t == 0) {
 		return 0;
 	}
-	gm_BuyBuilding(*(int*) (a2 + 4), *(int*) (a1 + 4), *(int*) (t + 0xb0), (char*) t, 1);
+	gm_BuyBuilding(*(int*) (a2 + 4), *(int*) (a1 + 4), t->f_b0, (char*) t, 1);
 	return 0x10;
 }

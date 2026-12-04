@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int gm_MissionJobs[9];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern int d2_DialogButtonAction;
@@ -59,13 +60,13 @@ void __cdecl d2_RunActiveHistoryMissionDialog(int mode)
 	int q;
 	int i;
 	int h;
-	char* slot;
+	ENTITY_SLOT* slot;
 	int dlg;
 
 	changed = 0;
 	arena_done = 0;
 	obj = 0;
-	slot = (char*) (ADDR_7F4CA0 + (int) gm_LocalPlayerSlot * 0x21c);
+	slot = (ENTITY_SLOT*) (ADDR_7F4CA0 + (int) gm_LocalPlayerSlot * 0x21c);
 	h = gm_LookupMissionSpec(gm_MissionJobs[0]);
 	for (i = 0; i < 9; i++) {
 		gm_MissionJobs[i] = 0;
@@ -75,7 +76,7 @@ void __cdecl d2_RunActiveHistoryMissionDialog(int mode)
 	dlg = d2_LoadForm(0, 0, "special\\mission");
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
-	io_AppendText((char*) (0x1b95), *(unsigned short*) slot);
+	io_AppendText((char*) (0x1b95), slot->entity_index.u16);
 	r1 = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1b96), 0x1b98));
 	r2 = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1b96), 0x1b99));
 	r3 = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1b96), 0x1b9a));
@@ -84,8 +85,8 @@ void __cdecl d2_RunActiveHistoryMissionDialog(int mode)
 	do {
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == r1) {
-				obj = (int*) gm_AllocRandomMissionJob(*(int*) (slot + 4), (int) gm_SelectedMissionIndex, 1);
-				m1.id = *(int*) (slot + 4);
+				obj = (int*) gm_AllocRandomMissionJob(slot->entity_id.s32, (int) gm_SelectedMissionIndex, 1);
+				m1.id = slot->entity_id.s32;
 				m1.vend = 0;
 				changed = 1;
 				m1.vunk = *obj;
@@ -96,7 +97,7 @@ void __cdecl d2_RunActiveHistoryMissionDialog(int mode)
 				d2_DialogCloseRequested = 1;
 			}
 			else if (d2_CurrentElementId == r2) {
-				m2.id = *(int*) (slot + 4);
+				m2.id = slot->entity_id.s32;
 				gm_SelectedMissionIndex = -1;
 				m2.vend = 0;
 				m2.vunk = 0;
@@ -107,7 +108,7 @@ void __cdecl d2_RunActiveHistoryMissionDialog(int mode)
 				d2_DialogCloseRequested = 1;
 			}
 			else if (d2_CurrentElementId == r3) {
-				m3.id = *(int*) (slot + 4);
+				m3.id = slot->entity_id.s32;
 				gm_SelectedMissionIndex = -1;
 				arena_done = 1;
 				m3.vend = 1;

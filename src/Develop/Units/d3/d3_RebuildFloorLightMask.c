@@ -2,6 +2,7 @@
 #include <float.h>
 #include <string.h>
 
+#include "Develop/Units/d3/d3_floor_gold.h"
 void __cdecl d3_InvalidateFloorChunks(char* self);
 void __cdecl d3_TransformDirection(char* node, float* input, float* output);
 char __cdecl d3_CollectFloorLightCallback(char* node, void* context);
@@ -10,7 +11,7 @@ char __cdecl d3_VisitSceneObjectsUntilStopped(char* scene, char* node,
 
 /* Inferred: Gold rebuilds the light mask and three levels of triangle flags. */
 /* ADDRESS: GOLD 0x00441860 */
-void __cdecl d3_RebuildFloorLightMask(char* self)
+void __cdecl d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 {
     char* context[2];
     char* light;
@@ -23,27 +24,27 @@ void __cdecl d3_RebuildFloorLightMask(char* self)
     int width, row, x, y, level, step, size, code, index;
     int steps[3];
 
-    if ((self[0x1c70] & 2) != 0 || *(void**)(self + 0x1c) == 0) return;
-    d3_InvalidateFloorChunks(self);
-    width = *(int*)self;
-    mask = *(unsigned char**)(self + 0x1c);
+    if ((((char *) self)[0x1c70] & 2) != 0 || self->f_1c.vp == 0) return;
+    d3_InvalidateFloorChunks((char *) self);
+    width = self->f_0;
+    mask = self->f_1c.up;
     memset(mask, 0, width * width);
-    context[0] = self;
+    context[0] = (char *) self;
     context[1] = 0;
     d3_VisitSceneObjectsUntilStopped(*(char**)0x5fb5b0, 0, 0xe,
         d3_CollectFloorLightCallback, context);
     light = context[1];
     if (light != 0) {
         strength = *(float*)(light + 0x94) * *(float*)0x5eb7ac;
-        *(float*)(self + 0xd0) = *(float*)(light + 0x5c) * *(float*)0x5eba6c;
-        *(float*)(self + 0xd4) = *(float*)(light + 0x60) * *(float*)0x5eba6c;
-        *(float*)(self + 0xd8) = *(float*)(light + 0x64) * *(float*)0x5eba6c;
+        self->f_d0 = *(float*)(light + 0x5c) * *(float*)0x5eba6c;
+        self->f_d4 = *(float*)(light + 0x60) * *(float*)0x5eba6c;
+        self->f_d8 = *(float*)(light + 0x64) * *(float*)0x5eba6c;
         d3_TransformDirection(light, (float*)0x5ebb74, direction);
-        gradient = *(float*)(self + 0xb8) * *(float*)(self + 0xc4);
+        gradient = self->f_b8 * *(float*)(((char *) self) + 0xc4);
         gradient += gradient;
-        heights = *(unsigned char**)(self + 0x10);
-        vertical = *(float*)(self + 0xb8) * *(float*)(self + 0xa0) * *(float*)0x5ebae0;
-        horizontal = *(float*)(self + 0xc4) * *(float*)(self + 0xa0);
+        heights = *(unsigned char**)(((char *) self) + 0x10);
+        vertical = self->f_b8 * *(float*)(((char *) self) + 0xa0) * *(float*)0x5ebae0;
+        horizontal = *(float*)(((char *) self) + 0xc4) * *(float*)(((char *) self) + 0xa0);
         horizontal += horizontal;
         vertical_squared = vertical * vertical;
         row = 0;
@@ -82,24 +83,24 @@ void __cdecl d3_RebuildFloorLightMask(char* self)
             row += width;
         }
     } else {
-        *(float*)(self + 0xd0) = 255.0f;
-        *(float*)(self + 0xd4) = 255.0f;
-        *(float*)(self + 0xd8) = 255.0f;
+        self->f_d0 = 255.0f;
+        self->f_d4 = 255.0f;
+        self->f_d8 = 255.0f;
     }
     steps[0] = 1;
     steps[1] = 2;
     steps[2] = 4;
     for (level = 0; level < 3; ++level) {
         step = steps[level];
-        size = *(int*)self / step;
-        output = *(unsigned char**)(self + 0x24 + level * 4);
+        size = self->f_0 / step;
+        output = *(unsigned char**)(((char *) self) + 0x24 + level * 4);
         for (y = 0; y < size - 1; ++y) {
             for (x = 0; x < size - 1; ++x) {
-                corners = mask + (*(int*)self*y + x)*step;
+                corners = mask + (self->f_0*y + x)*step;
                 code = (corners[0] >> 7) << 3;
                 code |= (corners[step] >> 7) << 2;
-                code |= (corners[*(int*)self * step] >> 7) << 1;
-                code |= corners[(*(int*)self + 1) * step] >> 7;
+                code |= (corners[self->f_0 * step] >> 7) << 1;
+                code |= corners[(self->f_0 + 1) * step] >> 7;
                 /* All 16 cases checked against native 441b76..441c4e. */
                 switch (code) {
                 case 1: case 6: case 7: case 8: case 14:

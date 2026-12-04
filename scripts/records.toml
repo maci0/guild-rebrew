@@ -1,0 +1,1144 @@
+# Record definitions and deterministic seed rules for scripts/type_records.py.
+#
+# Each [records.<id>] table describes one native record layout:
+#   struct_name        - C typedef/struct name emitted into `header` (UPPER_CASE)
+#   header             - project-relative path of the generated packed struct header
+#   include            - #include path written into rewritten .c files
+#   stride             - record byte extent (sizeof(struct_name) == stride)
+#   tables             - global array/pointer symbols holding records at index * stride
+#   table_addrs        - raw numeric base addresses equivalent to `tables`
+#   table_struct_types - existing struct names used to index `tables` via ((T*)table)[i]
+#   producer_functions - functions whose return value is a pointer to this record
+#   out_params         - functions writing a pointer to this record via an out-parameter
+#   field_records      - map of hex offset -> record id for pointer fields pointing to another record
+#   name_sources       - existing headers/structs or rebrew-types.toml type IDs naming offsets
+#   seed_params        - optional interprocedural parameter seeds ("fn_name:param_index")
+
+[settings]
+default_records = [
+    "entity_slot",
+    "building_record",
+    "object_instance",
+    "he_action",
+    "gv_slot_entry",
+    "weapon_spec",
+    "ch_action",
+    "plant_record",
+    "evt_script",
+    "entity_table_entry",
+    "d2_control",
+    "d2_win",
+    "d2_shape_entry",
+    "d2_file_obj",
+    "d2_cannon_state",
+    "d3_object_tl",
+    "d3_object_gold",
+    "d3_projectile_entry",
+    "d3_particle_emitter",
+    "video_list_node",
+    "d3_floor_tl",
+    "d3_floor_gold",
+    "d3_floor_chunk_gold",
+    "d3_floor_cell",
+    "d3_floor_spec",
+    "d3_mesh",
+    "d3_anim",
+    "d3_anim_frame",
+    "d3_universe_gold",
+    "d2_shape_bank",
+    "cm_sell_objekt_cmd",
+    "cm_employ_worker_cmd",
+    "cm_alloc_spieler_cmd",
+]
+
+[records.entity_slot]
+struct_name = "ENTITY_SLOT"
+header = "src/Develop/DieGildeAddOn/game/entity_slot.h"
+include = "Develop/DieGildeAddOn/game/entity_slot.h"
+stride = 0x21c
+tables = [
+    "gm_EntitySlotTable",
+    "g_slot_table",
+    "g_7f4ca0",
+    "g_entity_slot_table",
+    "gm_SmallEntityTable",
+    "g_770b80",
+]
+table_addrs = [
+    0x7f4ca0,
+    0x770b80,
+    0x79cd40,
+    0x100358a0,
+]
+table_struct_types = [
+    "ENTITY_RECORD",
+    "ENTITY_RECORD_VIEW",
+    "EntityStruct",
+    "Ent47de",
+    "Master47de",
+    "Rec21c",
+]
+producer_functions = [
+    "gm_LookupEntityRecordById",
+    "gm_LookupEntityRecordIn32SlotTable",
+]
+# Deterministically discovered via whole-tree fixed-point all-callers propagation
+# (reproducible with `type_records.py --scan-root src --print-seeds`).
+seed_params = [
+    "InitNewDynastyEntity:3",
+    "ahm_CalcResearchDuration:0",
+    "ahm_CalcResearchStep:0",
+    "ahm_CalcUnlockDuration:0",
+    "ahm_RequestApplyColorComponent:0",
+    "ahm_RequestSetMatchingSlotValue:0",
+    "ai_ArmMeisterWorkers:0",
+    "ai_BuildActionCandidates:0",
+    "ai_BuyStallGoods:0",
+    "ai_CalcAngriff:0",
+    "ai_CalcMeisterBank:0",
+    "ai_CalcMeisterDiebe:0",
+    "ai_CalcMeisterLager:0",
+    "ai_CalcMeisterRaeuber:0",
+    "ai_CalcMeisterWache:0",
+    "ai_CancelBlockedActions:0",
+    "ai_CheckFavorRankAcceptance:0",
+    "ai_CheckFavorRankAcceptance:1",
+    "ai_ChooseProzessSentence:0",
+    "ai_CollectBuildingGoodsPlan:0",
+    "ai_CollectGoodsResources:0",
+    "ai_CollectMatchingBuildings:0",
+    "ai_CollectThiefGoodsResources:0",
+    "ai_CompareOfficeCandidates:0",
+    "ai_CompareOfficeCandidates:1",
+    "ai_CompareOfficeCandidates:2",
+    "ai_DispatchWorkerRecovery:0",
+    "ai_EvaluateMeister:0",
+    "ai_FilterRankCandidateLimit:0",
+    "ai_FindGraveyardTargets:0",
+    "ai_FlagIdleWorkersForRecovery:0",
+    "ai_FlagWorkerTrainingNeeded:0",
+    "ai_IsEntityTurnActive:0",
+    "ai_ManageMeisterWorkers:0",
+    "ai_MeisterCollectTrans:0",
+    "ai_MeisterTrade:0",
+    "ai_MeisterTradeAllgemein:0",
+    "ai_MeisterTradeFernEinkauf:0",
+    "ai_PlanGraveyardAction0x90:0",
+    "ai_PlanHauchDesVerfalls:0",
+    "ai_PlanMasterProduction:0",
+    "ai_PlanMeisterSupplies:0",
+    "ai_PlanResourceRestock:0",
+    "ai_RebalanceCityStock:0",
+    "ai_RepairMeisterObjects:0",
+    "ai_RequestAusbauUpgrade:1",
+    "ai_RunResourceMaster:0",
+    "ai_RunWorkshopMaster:0",
+    "ai_SelectOfficeCandidate:1",
+    "ai_StartGraveyardOwner:1",
+    "ai_StartMeisterProduction:0",
+    "ai_TryHireWorker:0",
+    "ai_UpdateEntityFeud:0",
+    "ai_UpdateMeisterBuilding:0",
+    "amt_AdjustOfficeHoldersFavor:0",
+    "amt_InitRulerEntity:3",
+    "amt_NotifyLowRankEligibility:0",
+    "amt_NotifyOfficeLost:0",
+    "amt_NotifyOfficeSwap:0",
+    "amt_NotifyOfficeSwap:1",
+    "amt_NotifyOfficeSwap:2",
+    "amt_RankAvailableOffices:0",
+    "amt_ReleaseEntityOffices:0",
+    "amt_SendAndWaitOfficeCommand:0",
+    "amt_SendAndWaitOfficeCommand:1",
+    "amt_SendAndWaitOfficeCommand:2",
+    "amt_SendSameOfficeCommand:0",
+    "amt_SendSameOfficeCommand:1",
+    "amt_SendSameOfficeCommand:2",
+    "amt_UpdateEntityLinks:0",
+    "can_start:0",
+    "ch_PlayRandomGesture:0",
+    "cm_RequestSetCutsceneMaster:1",
+    "cut_AssignCombatUnitOrder:1",
+    "cut_AssignGuardOrder:1",
+    "cut_ExecuteProzessPunishment:0",
+    "cut_ExecuteProzessPunishment:2",
+    "cut_ExecuteProzessPunishment:3",
+    "cut_ExecuteProzessPunishment:4",
+    "cut_FindCombatTarget:0",
+    "cut_FormatProzessPunishment:0",
+    "cut_SendExitSlotCommand:1",
+    "cut_ShowSessionDialog:1",
+    "cut_SyncEntityTransform:0",
+    "d2_CreatePersonTooltip:0",
+    "d2_RunAmtsbewerbungDialog:0",
+    "d2_RunCharacterDebugDialog:0",
+    "d2_RunCouncilVoteDialog:0",
+    "d2_RunCouncilVoteDialog:1",
+    "d2_RunCouncilVoteDialog:2",
+    "d2_RunDivorceAction:0",
+    "d2_RunPersonDialog:0",
+    "d2_ShowBeweiseDetails:0",
+    "d2_ShowChooseProfessionDialog2:0",
+    "d2_ShowChooseProfessionDialog2:1",
+    "d2_ShowGiftDialog:0",
+    "d2_ShowGiftDialog:1",
+    "d2_ShowPersonTooltip:0",
+    "d2_ShowSpielerInfoDialog:0",
+    "d3_FindNearestConquerNode:0",
+    "d3_FindNearestEnemyWare:0",
+    "d3_FindNearestEscapeNode:0",
+    "gm_ApplyAssassinDamage:0",
+    "gm_ApplyAssassinDamage:1",
+    "gm_ApplyBardPoemEffect:0",
+    "gm_ApplyPromotionRoleChange:0",
+    "gm_ApplyRandomEntityDefect:0",
+    "gm_CalcBardPoemCost:0",
+    "gm_CalcCrimeReportChance:0",
+    "gm_CalcPersonBirthDate:0",
+    "gm_CalcScaledWealthValue:0",
+    "gm_CalcTrialCourtFee:0",
+    "gm_CalcTrialCourtFee:1",
+    "gm_CalcTrialTortureFee:0",
+    "gm_CalcTrialTortureFee:1",
+    "gm_CanEvaluateMaster:0",
+    "gm_CheckCityStatThresholds:0",
+    "gm_CheckCombinedAmountThreshold:0",
+    "gm_CheckEconomyCandidateLimit:0",
+    "gm_CheckPrimaryAmountThreshold:0",
+    "gm_CheckStatRankThreshold:0",
+    "gm_ClearRandomSicknessBit:0",
+    "gm_ConsumeRandomEntitySlotBit:0",
+    "gm_CountChildren:0",
+    "gm_DeductRandomBuildingGood:0",
+    "gm_EntityMessageNoop:0",
+    "gm_EvalSkill3PrivilegeCheck:0",
+    "gm_FindBestCombatCell:0",
+    "gm_FindMatchingSimEntry:0",
+    "gm_FindMostWantedCrimeTarget:0",
+    "gm_GetBuildingUiFlags:0",
+    "gm_GetEntityDate:0",
+    "gm_HandleErpressung:1",
+    "gm_HasAllCategoryBuildings:0",
+    "gm_HasBuildingGroupMonopoly:0",
+    "gm_HasMatureCategory2Building:0",
+    "gm_HasMinDynastyWealth:0",
+    "gm_HasMinEntityGold:0",
+    "gm_HasMinOwnedEntityPercent:0",
+    "gm_HasMissionOfficeWithinLimit:0",
+    "gm_HasSkillThreshold:0",
+    "gm_HasThreeFullyEquippedBuildings:0",
+    "gm_HasThreeType7Entities:0",
+    "gm_InitCardGame:0",
+    "gm_IsActionAllowedForEntity:0",
+    "gm_LiquidateEntityAssets:0",
+    "gm_RecordAssassinEvidence:0",
+    "gm_RecordAssassinEvidence:1",
+    "gm_ResetMissionEntry:0",
+    "gm_ResolveWirtshausOffer:0",
+    "gm_TryAutoUpgradeBuildingSlots:1",
+    "gm_UpdateWorkerArrival:0",
+    "gm_ValidateProzessCharge:0",
+    "gv_FindEntityGraveSlot:0",
+    "gv_FindGraveyardWorkerSlot:0",
+    "gv_SendExtendProductionTime:0",
+    "he_AcceptDuell:1",
+    "he_AcceptDuell:2",
+    "he_ApplyZigeunerBetrothal:0",
+    "he_ApplyZigeunerBetrothal:1",
+    "he_ApplyZigeunerFavorPenalty:0",
+    "he_ApplyZigeunerFavorPenalty:1",
+    "he_DeclineDuell:1",
+    "he_DeclineDuell:2",
+    "he_DispatchZigeunerEvent:0",
+    "he_DispatchZigeunerEvent:1",
+    "he_FindNearestAction0x18:0",
+    "he_FindNearestAction0x18:1",
+    "he_FreeActionsByKind:0",
+    "he_GrantScaledGold0a4:0",
+    "he_GrantSmallSkillOrFavor0a4:0",
+    "he_HasNoActiveAction0x9a:1",
+    "he_HasZigeunerAction0x9f:0",
+    "he_InflictAffliction:0",
+    "he_NotifyAblassPurchase:1",
+    "he_NotifyAction0x35Blocked:1",
+    "he_NotifyAction0x35Success:0",
+    "he_NotifyAlchemistEssence:0",
+    "he_NotifyAlchemistEssence:1",
+    "he_NotifyCrimeRecorded:0",
+    "he_NotifyCrimeRecorded:1",
+    "he_NotifyDomizil03:0",
+    "he_NotifyDomizil03:1",
+    "he_NotifyDomizilAccident:0",
+    "he_NotifyDomizilAccident:1",
+    "he_NotifyDomizilEvent:0",
+    "he_NotifyDomizilEvent:1",
+    "he_NotifyDomizilSkillGain:0",
+    "he_NotifyDomizilSkillGain:1",
+    "he_NotifyFeudDeclared:0",
+    "he_NotifyFeudEnded:0",
+    "he_NotifyFeudEnded:1",
+    "he_NotifyFeudEscalated:0",
+    "he_NotifyFeudEscalated:1",
+    "he_NotifyFriedhof12:0",
+    "he_NotifyFriedhof13:0",
+    "he_NotifyFriedhofEvent08:1",
+    "he_NotifyHauchDesVerfalls:0",
+    "he_NotifyHauchDesVerfalls:1",
+    "he_NotifyHauchDesVerfalls:2",
+    "he_NotifyLawChange:0",
+    "he_NotifyObjektMessage:0",
+    "he_NotifyOfficeAction:0",
+    "he_NotifyOfficeAction:1",
+    "he_NotifyPlagueInfection:0",
+    "he_NotifyPlotSlotPurchase:0",
+    "he_NotifyPlotSlotPurchase:1",
+    "he_RewardRandomItemOrGold0a4:0",
+    "he_RollTripletEventScores:1",
+    "he_RollTripletEventScores:2",
+    "he_RunSpyKillerCheck:0",
+    "he_SendCmdMessage:0",
+    "he_SendZigeunerMsg9e:0",
+    "he_SendZigeunerMsg9e:1",
+    "he_ShowFriedhofMessage:0",
+    "he_ShowFriedhofMessage:1",
+    "he_ShowFriedhofMessage:2",
+    "he_TryTriggerAction0x9b:1",
+    "srv_FormatStatEntity:0",
+    "srv_FormatStatFamily:0",
+    "start_production:0",
+]
+# Files where MSVC 6.0 codegen drifts under the 5-target byte gate:
+# - ai_CalcMeisterLager.c: GoldTL/GoldDE 715->710 register allocation drift
+# - spiel.c: known MSVC 6.0 typedef-sensitive TU across server/client builds
+skip_files = [
+    "src/Develop/DieGildeAddOn/game/ai_CalcMeisterLager.c",
+    "src/Develop/DieGildeAddOn/game/spiel.c",
+    "src/Develop/DieGildeAddOn/game/spiel_c/gm_ChangePlayerIdentityImpl.c",
+    "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
+    "src/Develop/Units/d2.v1/cut_RunOfficeSessions.c",
+    "src/Develop/Units/d2.v1/d2_ShowSpielerInfoDialog.c",
+]
+
+[[records.entity_slot.out_params]]
+function = "gm_ResolveEntityById"
+param_index = 2
+
+[records.entity_slot.field_records]
+"0x16c" = "building_record"
+"0x170" = "building_record"
+
+[[records.entity_slot.name_sources]]
+header = "src/Develop/DieGildeAddOn/game/entity.h"
+struct = "EntityStruct"
+
+[[records.entity_slot.name_sources]]
+header = "src/Develop/DieGildeAddOn/game/entity_record.h"
+struct = "ENTITY_RECORD"
+
+[[records.entity_slot.name_sources]]
+header = "src/Develop/DieGildeAddOn/game/entity_record.h"
+struct = "ENTITY_RECORD_VIEW"
+
+[records.building_record]
+struct_name = "BUILDING_RECORD"
+header = "src/Develop/DieGildeAddOn/game/building_record.h"
+include = "Develop/DieGildeAddOn/game/building_record.h"
+stride = 0xa9
+tables = [
+    "lpGebaeudeINST",
+    "g_entity_ptr",
+]
+table_addrs = []
+table_struct_types = [
+    "EntityQueryRecord",
+    "Bld47de",
+]
+# All building_record producers walk g_entity_ptr / lpGebaeudeINST with stride 0xa9.
+producer_functions = [
+    "gm_SetupEntityQuery",
+    "gm_SearchStruct",
+    "gm_StartFilteredEntitySearch",
+    "gm_FindNextFilteredEntity",
+    "gm_SearchTable67",
+]
+seed_params = [
+    "ahm_AllocAhmInfo:1",
+    "ahm_AllocateEntitySlot:2",
+    "ahm_FireEntityAndCleanup:2",
+    "ahm_fio_SaveAhmInfo:1",
+    "ai_FindGraveyardTargets:1",
+    "ai_PlanGraveyardAction0x90:1",
+    "ai_PlanHauchDesVerfalls:1",
+    "cm_RequestAllocWarEvent:0",
+    "d2_ChooseRoutingGood:0",
+    "d2_RunBuildingUpgradeDialog:0",
+    "d2_RunGebaeudeOptionenDialog:0",
+    "d2_RunKanoneUI:0",
+    "d2_ShowLagerOptions:0",
+    "d2_ShowMoneyExchangeDialog:0",
+    "d2_ShowRoutingChooseGoodDialog:0",
+    "gm_AllocBuildingDefaults:0",
+    "gm_AllocRaum:0",
+    "gm_ApplyPredigtCollection:0",
+    "gm_AssignBuildingResidents:0",
+    "gm_EntityQuerySum:0",
+    "gm_EvalEntityInventoryValue:0",
+    "gm_FindNearestBuildingByKind:0",
+    "gm_GetBuildingBonusTier:0",
+    "gm_HasActiveSpecialObjectOnEntity:0",
+    "gm_InitBuildingStartingGoods:0",
+    "gm_RemoveObjectWrapper:0",
+    "gm_SetBuildingWorkerLimits:0",
+    "gm_SumBuildingProductionValues:0",
+    "gm_UpdateBuildingSmokeEffect:0",
+    "gv_AllocGraveyardField:0",
+    "gv_FindLowestCostSlot:0",
+    "gv_SaveGraveyardField:1",
+    "gv_UpgradeField:0",
+    "gv_fio_SaveGraveyardData:1",
+    "he_ApplyBuildingAura:0",
+    "he_NotifyDomizilAccident:2",
+    "he_NotifyDomizilEvent:2",
+    "he_NotifyDomizilSkillGain:2",
+    "he_NotifyFriedhofEvent08:2",
+    "he_NotifyPlagueInfection:1",
+    "he_NotifyPlotSlotPurchase:2",
+    "he_SpawnTimedPunkteEffect:0",
+    "he_SpawnTimedRauchEffect:0",
+    "hp_GetProdSellPriceFactor:0",
+    "sim_CreateCitizen:5",
+]
+skip_files = [
+    "src/Develop/DieGildeAddOn/game/spiel.c",
+    "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
+    "src/Develop/Units/d2.v1/d2_EditRoutePointDialog.c",
+]
+
+[[records.building_record.out_params]]
+function = "gm_ResolveEntityById"
+param_index = 0
+
+[records.building_record.field_records]
+
+[[records.building_record.name_sources]]
+header = "src/Develop/game_structs.h"
+struct = "EntityQueryRecord"
+
+[records.object_instance]
+struct_name = "OBJECT_INSTANCE"
+header = "src/Develop/DieGildeAddOn/game/object_instance.h"
+include = "Develop/DieGildeAddOn/game/object_instance.h"
+stride = 0x43
+tables = [
+    "lpObjekteINST",
+    "g_query_base",
+]
+table_addrs = []
+table_struct_types = [
+    "LinkedNode",
+]
+producer_functions = [
+    "gm_QueryEntities",
+    "gm_NextEntityQueryMatch",
+    "gm_ff_Objekt",
+    "gm_FindRecordById",
+    "gm_AllocateObjectSlot",
+    "gm_AllocObjekt",
+]
+seed_params = [
+    "ai_CollectBuildingGoodsPlan:1",
+    "ai_CollectBuildingGoodsPlan:2",
+    "ai_CollectThiefGoodsResources:1",
+    "ai_MeisterTradeFernEinkauf:1",
+    "ai_PlanResourceRestock:1",
+    "ai_RebalanceCityStock:1",
+    "ai_RequestProductionGoods:0",
+    "ai_SelectThemaPredigt:1",
+    "can_start:1",
+    "ch_IsEntityNearBuildingDoor:0",
+    "compute_size:0",
+    "d2_BuildDependencyDiagram:1",
+    "d2_CreateRouteWareSlot:0",
+    "d2_CreateRouteWareSlot:1",
+    "d2_OpenDependencyDiagram:2",
+    "d2_RenderProduktionStockRows:3",
+    "d2_RunChooseRoutingGoodDialog:0",
+    "d2_RunDunkleEckeOwnerDialog:2",
+    "d2_RunPlayerStammtischDialog:1",
+    "d2_RunRoomSlotDialog:0",
+    "d2_RunStammtischDialog:1",
+    "d2_ShowDunkleEcke:1",
+    "d2_UpdateDependencyDiagram:1",
+    "d2_UpdateProduktionPanels:3",
+    "evt_StartShopIntroScript:1",
+    "gm_GetFreeStorageSlotCapacity:0",
+    "gm_GetWareIconId:0",
+    "gm_HandleAllianceCommand:2",
+    "gm_MatchCraftedItemKind:0",
+    "he_BuyTransportCargoAtStop:0",
+    "he_NotifyAlchemistEssence:2",
+    "he_NotifyDomizil03:2",
+    "he_ProcessTradeCartRoute:1",
+    "he_UnloadTransportCargoAtStop:0",
+]
+skip_files = [
+    "src/Develop/DieGildeAddOn/game/spiel.c",
+    "src/Develop/DieGildeAddOn/loadsave/loadsave.c",
+    "src/Develop/Units/d2.v1/d2_EditRoutePointDialog.c",
+]
+
+[[records.object_instance.out_params]]
+function = "gm_ResolveEntityById"
+param_index = 1
+
+[records.object_instance.field_records]
+"0x14" = "object_instance"
+"0x3f" = "object_instance"
+
+[[records.object_instance.name_sources]]
+header = "src/Develop/game_structs.h"
+struct = "LinkedNode"
+
+[records.he_action]
+struct_name = "HE_ACTION_RECORD"
+header = "src/Develop/DieGildeAddOn/game/he_action_record.h"
+include = "Develop/DieGildeAddOn/game/he_action_record.h"
+stride = 0x14c
+tables = [
+    "he_ActionSlots",
+]
+table_addrs = []
+table_struct_types = [
+    "HE_ACTION",
+]
+producer_functions = [
+    "he_StartHandlungSearch",
+    "he_fn_Handlung",
+]
+seed_params = [
+    "EvtSensenmann:0",
+    "d2_RunGeliebteDetailDialog:2",
+    "d2_ShowTitleAward:0",
+    "he_AbortActionIfFlag2:0",
+    "he_AcceptDuell:0",
+    "he_DeclineDuell:0",
+]
+skip_files = [
+    "src/Develop/DieGildeAddOn/game/ai_CalcAngriff.c",
+    "src/Develop/DieGildeAddOn/game/spiel.c",
+]
+
+[records.he_action.field_records]
+
+[[records.he_action.name_sources]]
+header = "src/Develop/DieGildeAddOn/game/he_action.h"
+struct = "HE_ACTION"
+
+[records.gv_slot_entry]
+struct_name = "GV_SLOT_ENTRY"
+header = "src/Develop/DieGildeAddOn/game/gv_slot_entry.h"
+include = "Develop/DieGildeAddOn/game/gv_slot_entry.h"
+stride = 0x14
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = [
+    "FindSlotEntryFiltered",
+    "gv_GetSlotEntry",
+    "gv_FindWorkerSlot",
+]
+
+[records.gv_slot_entry.field_records]
+
+[records.weapon_spec]
+struct_name = "WEAPON_SPEC"
+header = "src/Develop/DieGildeAddOn/game/weapon_spec.h"
+include = "Develop/DieGildeAddOn/game/weapon_spec.h"
+stride = 0x5c
+tables = [
+    "gm_WeaponSpecs",
+]
+table_addrs = []
+table_struct_types = []
+producer_functions = [
+    "gm_LookupWeaponSpec",
+    "gm_GetEquippedCombatGear",
+]
+
+[records.weapon_spec.field_records]
+
+[records.ch_action]
+struct_name = "CH_ACTION_RECORD"
+header = "src/Develop/DieGildeAddOn/game/ch_action_record.h"
+include = "Develop/DieGildeAddOn/game/ch_action_record.h"
+stride = 0x194
+tables = []
+table_addrs = []
+table_struct_types = [
+    "CH_ACTION",
+    "CH_QUEUE_SLOT",
+]
+producer_functions = [
+    "ch_CreateQueuedAction",
+    "ch_NewAction",
+    "ch_InsertAction",
+    "ch_GetFreeQueueEntry",
+]
+
+[records.ch_action.field_records]
+
+[[records.ch_action.name_sources]]
+header = "src/Develop/DieGildeAddOn/game/ch_action.h"
+struct = "CH_ACTION"
+
+[records.plant_record]
+struct_name = "PLANT_RECORD"
+header = "src/Develop/DieGildeAddOn/game/plant_record.h"
+include = "Develop/DieGildeAddOn/game/plant_record.h"
+stride = 0x18
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = [
+    "plt_FindRecord",
+    "plt_FindRecordByOwner",
+    "plt_FindRecordById",
+    "plt_FindCoveringPlant",
+]
+
+[records.plant_record.field_records]
+
+[records.evt_script]
+struct_name = "EVT_SCRIPT_RECORD"
+header = "src/Develop/DieGildeAddOn/game/evt_script_record.h"
+include = "Develop/DieGildeAddOn/game/evt_script_record.h"
+stride = 0xc98
+tables = [
+    "evt_ScriptSlots",
+]
+table_addrs = []
+table_struct_types = []
+producer_functions = [
+    "evt_LoadScript",
+    "evt_LoadGfxScript",
+]
+seed_params = [
+    "evt_RunScriptLine:0",
+    "fcn_00429ab0:0",
+    "fcn_00442830:0",
+]
+
+[records.evt_script.field_records]
+
+[records.entity_table_entry]
+struct_name = "ENTITY_TABLE_ENTRY"
+header = "src/Develop/DieGildeAddOn/game/entity_table_entry.h"
+include = "Develop/DieGildeAddOn/game/entity_table_entry.h"
+stride = 0xac
+tables = [
+    "g_entity_base",
+]
+table_addrs = []
+table_struct_types = []
+producer_functions = [
+    "gm_GetEntityTableEntry",
+]
+skip_files = [
+    "src/Develop/DieGildeAddOn/game/spiel.c",
+]
+
+[records.entity_table_entry.field_records]
+
+[records.d2_control]
+struct_name = "D2_CONTROL_TL"
+header = "src/Develop/Units/d2.v1/d2_gui.h"
+include = "Develop/Units/d2.v1/d2_gui.h"
+stride = 0x2f4
+existing_header = true
+targets = ["GOLDTL", "GOLDDE"]
+tables = [
+    "d2_Controls",
+    "CARDGAME_CONTROLS",
+    "ADDR_1015EA0",
+]
+table_addrs = []
+table_struct_types = [
+    "D2_CONTROL_TL",
+    "D2_TEXT_ENTRY",
+]
+producer_functions = []
+
+[records.d2_control.field_records]
+
+[records.d2_win]
+struct_name = "D2_WIN"
+header = "src/Develop/Units/d2.v1/d2_win.h"
+include = "Develop/Units/d2.v1/d2_win.h"
+stride = 0x3cc
+existing_header = true
+targets = ["GOLDTL", "GOLDDE"]
+tables = [
+    "d2_Windows",
+]
+table_addrs = []
+table_struct_types = [
+    "D2_WIN",
+    "Win_1015f40",
+]
+producer_functions = []
+
+[records.d2_win.field_records]
+
+[records.d2_shape_entry]
+struct_name = "D2_SHAPE_ENTRY"
+header = "src/Develop/Units/d2.v1/d2_shape_entry.h"
+include = "Develop/Units/d2.v1/d2_shape_entry.h"
+stride = 0x38
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = [
+    "d2_GetBankEntry",
+    "d2_AllocShapeBuffer",
+]
+seed_params = [
+    "d2_AppendShapeNode:0",
+    "d2_QueueScaledQuad:2",
+]
+
+[records.d2_shape_entry.field_records]
+
+[records.d2_file_obj]
+struct_name = "D2_FILE_OBJ"
+header = "src/Develop/Units/d2.v1/d2_file_obj.h"
+include = "Develop/Units/d2.v1/d2_file_obj.h"
+stride = 0x54
+tables = [
+    "d2_FileObjTable",
+]
+table_addrs = []
+table_struct_types = [
+    "VfsEntry",
+    "fcn_004659c0_Def",
+]
+producer_functions = []
+
+[records.d2_file_obj.field_records]
+
+[records.d2_cannon_state]
+struct_name = "D2_CANNON_STATE"
+header = "src/Develop/Units/d2.v1/d2_cannon_state.h"
+include = "Develop/Units/d2.v1/d2_cannon_state.h"
+stride = 0xe4
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "d2_CalcKanoneProgress:0",
+    "d2_CheckKanoneFireInput:0",
+    "d2_CreateCannonControls:0",
+    "d2_FireKanone:1",
+    "d2_SwitchKanoneMode:1",
+    "d2_UpdateKanoneCamera:0",
+    "d2_UpdateKanoneDialog:1",
+    "d3_UpdateCannonAimCamera:0",
+    "d3_UpdateCannonAimMatrices:0",
+]
+
+[records.d2_cannon_state.field_records]
+
+[records.d3_object_tl]
+struct_name = "D3_OBJECT_VIEW_TL"
+header = "src/Develop/Units/d3/d3_object_view_tl.h"
+include = "Develop/Units/d3/d3_object_view_tl.h"
+stride = 0x228
+targets = ["GOLDTL", "GOLDDE"]
+tables = []
+table_addrs = []
+table_struct_types = [
+    "D3_OBJECT",
+]
+producer_functions = [
+    "d3_SpawnObject",
+    "d3_LoadObjectFile",
+    "d3_FindSceneObject",
+    "d3_FindSceneObjectByPtrOrName",
+    "d3_FindSceneObjectByName",
+    "d3_CreateSceneModelObject",
+    "d3_GetSceneEntry",
+]
+seed_params = [
+    "d3_AccumulateAnimDelta:0",
+    "d3_AddObjectDrawData:0",
+    "d3_BuildViewMatrix:0",
+    "d3_CalculateObjectMemorySize:0",
+    "d3_CleanupObjectResources:0",
+    "d3_ClearSlotAnimation:0",
+    "d3_DisposeObject:0",
+    "d3_InitBuildingSceneAnimRates:0",
+    "d3_InitSceneObject:0",
+    "d3_ReadObjectEvents:1",
+    "d3_SaveObjectKeyframe:0",
+    "d3_SelectObjectLod:0",
+    "d3_SetObjectEvent:0",
+    "d3_SetupD3DLight:1",
+    "d3_StepObjectBasisTransform:0",
+    "d3_TransformPoint:0",
+    "d3_TransformToObjectSpace:0",
+    "d3_TransformWorldPointToRef:1",
+    "d3_UpdateBuildingSlotVisibility:0",
+    "d3_UpdateObjectLighting:0",
+    "d3_UpdateObjectLodAndLighting:0",
+    "d3_UpdateObjectLodMesh:0",
+    "d3_UpdateSceneObjectLodAndBounds:0",
+    "d3_VisitObjectAttachments:0",
+]
+
+[records.d3_object_tl.field_records]
+"0x1f4" = "d3_object_tl"
+"0x1f8" = "d3_object_tl"
+"0x1fc" = "d3_object_tl"
+"0x200" = "d3_object_tl"
+
+[[records.d3_object_tl.name_sources]]
+header = "src/Develop/Units/d3/d3_object.h"
+struct = "D3_OBJECT"
+
+[records.d3_object_gold]
+struct_name = "D3_OBJECT_VIEW_GOLD"
+header = "src/Develop/Units/d3/d3_object_view_gold.h"
+include = "Develop/Units/d3/d3_object_view_gold.h"
+stride = 0x228
+targets = ["GOLD"]
+tables = []
+table_addrs = []
+table_struct_types = [
+    "D3_OBJECT",
+]
+producer_functions = [
+    "d3_SpawnObject",
+    "d3_LoadObjectFile",
+    "d3_FindSceneObjectGold",
+    "d3_CreateSceneModelObject",
+]
+seed_params = [
+    "d3_AccumulateAnimDelta:0",
+    "d3_AddObjectDrawData:0",
+    "d3_BuildViewMatrix:0",
+    "d3_CleanupObjectResources:0",
+    "d3_ClearSlotAnimation:0",
+    "d3_ComposeNodeMatrix:0",
+    "d3_DisposeObject:0",
+    "d3_InitSceneObject:0",
+    "d3_ReadObjectEvents:1",
+    "d3_ResetObjectAnimationContext:1",
+    "d3_SelectObjectLod:0",
+    "d3_SetObjectEvent:0",
+    "d3_TransformPoint:0",
+    "d3_TransformPointToView:1",
+    "d3_VisitObjectAttachments:0",
+]
+
+[records.d3_object_gold.field_records]
+"0x1f0" = "d3_object_gold"
+"0x1f4" = "d3_object_gold"
+"0x1f8" = "d3_object_gold"
+"0x1fc" = "d3_object_gold"
+
+[records.d3_projectile_entry]
+struct_name = "D3_PROJECTILE_ENTRY"
+header = "src/Develop/Units/d3/d3_projectile_entry.h"
+include = "Develop/Units/d3/d3_projectile_entry.h"
+stride = 0x68
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "d3_StepBallisticProjectile:0",
+    "d3_StepProjectile:0",
+    "d3_StepProjectileHeun:0",
+    "d3_StepProjectilePhysics:0",
+]
+
+[records.d3_projectile_entry.field_records]
+
+[records.d3_particle_emitter]
+struct_name = "D3_PARTICLE_EMITTER"
+header = "src/Develop/Units/d3/d3_particle_emitter.h"
+include = "Develop/Units/d3/d3_particle_emitter.h"
+stride = 0xe8
+targets = ["GOLDTL", "GOLDDE"]
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "d3_StepParticleEmitter:0",
+    "d3_UpdateBloodSprayParticles:0",
+    "d3_UpdateParticleEmitter:0",
+    "d3_UpdateParticleSystem:0",
+    "d3_UpdateRockDebrisParticles:0",
+]
+
+[records.d3_particle_emitter.field_records]
+
+[records.video_list_node]
+struct_name = "VIDEO_LIST_NODE"
+header = "src/Develop/Unassigned/video_list_node.h"
+include = "Develop/Unassigned/video_list_node.h"
+stride = 0x148
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = [
+    "AllocVideoListNode",
+    "FindVideoById",
+    "FindVideoByWindow",
+]
+seed_params = [
+    "ReleaseVideoInterfaces:0",
+]
+
+[records.video_list_node.field_records]
+"0x0" = "video_list_node"
+"0x4" = "video_list_node"
+
+[records.d3_floor_tl]
+struct_name = "D3_FLOOR_TL"
+header = "src/Develop/Units/d3/d3_floor_tl.h"
+include = "Develop/Units/d3/d3_floor_tl.h"
+stride = 0x8038
+targets = ["GOLDTL", "GOLDDE"]
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "PrepareFloorWater:0",
+    "d3_PickFloorPoint:0",
+    "d3_ProjectFloorCellBounds:0",
+    "d3_ReleaseRenderDeviceContext:0",
+    "d3_RenderProjectedShadow:3",
+    "d3_SaveFloor:1",
+    "d3_UpdateFloorVisibility:0",
+]
+
+[records.d3_floor_tl.field_records]
+
+[records.d3_floor_gold]
+struct_name = "D3_FLOOR_GOLD"
+header = "src/Develop/Units/d3/d3_floor_gold.h"
+include = "Develop/Units/d3/d3_floor_gold.h"
+stride = 0x1c78
+targets = ["GOLD"]
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "PrepareFloorWater:0",
+    "d3_InitFloorGeometryBuffers:0",
+    "d3_InitializeFloorGrid:0",
+    "d3_RebuildFloorLightMask:0",
+    "d3_RebuildFloorTextureLayer:0",
+    "d3_ReloadFloorTextureMipmaps:0",
+    "d3_SaveFloor:1",
+    "fcn_00442080:0",
+]
+
+[records.d3_floor_gold.field_records]
+
+[records.d3_floor_chunk_gold]
+struct_name = "D3_FLOOR_CHUNK_GOLD"
+header = "src/Develop/Units/d3/d3_floor_chunk_gold.h"
+include = "Develop/Units/d3/d3_floor_chunk_gold.h"
+stride = 0x64
+targets = ["GOLD"]
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "d3_InitFloorChunkGeometry:0",
+]
+
+[records.d3_floor_chunk_gold.field_records]
+
+[records.d3_floor_cell]
+struct_name = "D3_FLOOR_CELL"
+header = "src/Develop/Units/d3/d3_floor_cell.h"
+include = "Develop/Units/d3/d3_floor_cell.h"
+stride = 0x1f4
+targets = ["GOLDTL", "GOLDDE"]
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "d3_RenderFloorCellWater:1",
+]
+
+[records.d3_floor_cell.field_records]
+
+[records.d3_floor_spec]
+struct_name = "D3_FLOOR_SPEC"
+header = "src/Develop/Units/m_alloc/d3_floor_spec.h"
+include = "Develop/Units/m_alloc/d3_floor_spec.h"
+stride = 0xa4
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "d3_LoadFloorPatch:0",
+    "d3_LoadFloorPatchFromSpec:0",
+]
+
+[records.d3_floor_spec.field_records]
+
+[records.d3_mesh]
+struct_name = "D3_MESH"
+header = "src/Develop/Units/d3/d3_mesh.h"
+include = "Develop/Units/d3/d3_mesh.h"
+stride = 0x2a4
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "d3_BuildMorphFrameNormals:1",
+    "d3_BuildStockObjectMesh:0",
+    "d3_CalculateAnimNormals:1",
+    "d3_ComputeBoundsAndBox:0",
+    "d3_RecalculateObjectBounds:0",
+    "d3_ReleaseAGFMesh:0",
+]
+
+[records.d3_mesh.field_records]
+
+[records.d3_anim]
+struct_name = "D3_ANIM"
+header = "src/Develop/Units/d3/d3_anim.h"
+include = "Develop/Units/d3/d3_anim.h"
+stride = 0x16c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = [
+    "d3_CreateMorphAnimation",
+    "d3_FindAnimByName",
+]
+seed_params = [
+    "d3_BuildMorphFrameNormals:0",
+    "d3_CalculateAnimNormals:0",
+    "d3_ReleaseAnim:0",
+]
+
+[records.d3_anim.field_records]
+"0x15c" = "d3_anim_frame"
+"0x160" = "d3_anim"
+
+[records.d3_anim_frame]
+struct_name = "D3_ANIM_FRAME"
+header = "src/Develop/Units/d3/d3_anim_frame.h"
+include = "Develop/Units/d3/d3_anim_frame.h"
+stride = 0xc0
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "d3_CreateMorphAnimation:2",
+    "d3_CreateMorphTransition:2",
+]
+skip_files = [
+    "src/Develop/Units/d3/d3_CreateMorphAnimation.c",
+]
+
+[records.d3_anim_frame.field_records]
+
+[records.d3_universe_gold]
+struct_name = "D3_UNIVERSE_VIEW_GOLD"
+header = "src/Develop/Units/d3/d3_universe_view_gold.h"
+include = "Develop/Units/d3/d3_universe_view_gold.h"
+stride = 0x3e0
+targets = ["GOLD"]
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "d3_InitializeSceneLevel:0",
+]
+
+[records.d3_universe_gold.field_records]
+
+[records.d2_shape_bank]
+struct_name = "D2_SHAPE_BANK"
+header = "src/Develop/Units/d2.v1/d2_shape_bank.h"
+include = "Develop/Units/d2.v1/d2_shape_bank.h"
+stride = 0x845
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "d2_BuildShapeBank:0",
+    "d2_ConvertShapeBankTo16:0",
+    "d2_GetShapeListEntry:0",
+]
+skip_files = [
+    "src/Develop/Units/m_alloc/d2_BuildShapeBank.c",
+]
+
+[records.d2_shape_bank.field_records]
+
+[records.cm_sell_objekt_cmd]
+struct_name = "CM_SELL_OBJEKT_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_sell_objekt_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_sell_objekt_cmd.h"
+stride = 0x27
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "cm_ChkClientSellObjekt:0",
+    "cm_ChkSellObjekt:0",
+    "cm_ExSellObjekt:0",
+]
+
+[records.cm_sell_objekt_cmd.field_records]
+
+[records.cm_employ_worker_cmd]
+struct_name = "CM_EMPLOY_WORKER_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h"
+stride = 0x27
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "cm_ClientExEmployWorker:0",
+    "cm_ExEmployWorker:0",
+]
+
+[records.cm_employ_worker_cmd.field_records]
+
+[records.cm_alloc_spieler_cmd]
+struct_name = "CM_ALLOC_SPIELER_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_alloc_spieler_cmd.h"
+stride = 0x2a
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = [
+    "cm_ExAllocSpieler:0",
+]
+
+[records.cm_alloc_spieler_cmd.field_records]

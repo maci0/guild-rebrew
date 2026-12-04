@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #if defined(REBREW_GOLD)
 typedef struct {
 	char pad0[8];
@@ -53,7 +54,7 @@ void __cdecl d2_DrawCombatParticipants(char* ids, int originX, int originY)
 	int x;
 	int y;
 	int h;
-	char* rec;
+	ENTITY_SLOT* rec;
 	int* p;
 	float f;
 	int v;
@@ -67,28 +68,28 @@ void __cdecl d2_DrawCombatParticipants(char* ids, int originX, int originY)
 		id = *(int*) (ids + i * 4);
 		if (id == -1)
 			continue;
-		rec = gm_LookupEntityRecordIn32SlotTable(id);
+		rec = (ENTITY_SLOT*) gm_LookupEntityRecordIn32SlotTable(id);
 		x = (i % 6 + 1) * div + originX;
 		y = originY + (i / 6) * 100;
 		d2_AddElementToWindow(x - 0x10, y, 0x5da, d2_CurrentWindowId);
-		d2_AddElementToWindow(x - 4, y, *(int*) (rec + 0x18c), d2_CurrentWindowId);
-		f = (float) gm_GetScaledEntitySkill(rec, 3);
+		d2_AddElementToWindow(x - 4, y, rec->target_id, d2_CurrentWindowId);
+		f = (float) gm_GetScaledEntitySkill((char *) rec, 3);
 		d2_DrawSegmentedBar(x, y + 0x3c, (int) f, 0x4eb);
 		h = d2_ShowTxt(x - 0x24, y - 0x11, str_empty, d2_CurrentWindowId);
 		((D2_CONTROL_TL*) (d2_Controls))[h].width = 0x78;
 		((D2_CONTROL_TL*) (d2_Controls))[h].value_06c = 1;
 		((D2_CONTROL_TL*) (d2_Controls))[h].font = 0x56;
-		io_FormatTextBuffer(buf, "%1N1 %i%", *(unsigned short*) rec,
-			     (int) (gm_GetEntityHealthRatio(rec) * 100.0));
+		io_FormatTextBuffer(buf, "%1N1 %i%", rec->entity_index.u16,
+			     (int) (gm_GetEntityHealthRatio((char *) rec) * 100.0));
 		d2_SetLabelText(h, buf);
-		p = gm_GetEquippedCombatGear(rec);
+		p = gm_GetEquippedCombatGear((char *) rec);
 		if (p != 0 && *p != 0) {
 			v = d2_AddElementToWindow(x + 0x28, y + 0xf, *p + 0xdf, d2_CurrentWindowId);
 			d2_SetElementScale(v, -2);
 		}
-		if (*(char*) (rec + 8) == 0) {
-			v = (int) -(*(float*) (rec + 0x1c));
-			if (*(int*) (rec + 0x24) == (float) v - 20.0) {
+		if (rec->health.c == 0) {
+			v = (int) -(rec->scale.f32);
+			if (rec->f_24 == (float) v - 20.0) {
 				d2_AddElementToWindow(x, y + 6, 0x3b, d2_CurrentWindowId);
 			} else {
 				d2_AddElementToWindow(x, y + 6, 0x37, d2_CurrentWindowId);

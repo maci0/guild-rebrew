@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #if defined(REBREW_GOLD)
 #define KRAEUTER_MOVEMENT_TEXT 0x6274b8
 #define KRAEUTER_TECH_SCALE 0x5eec08
@@ -30,7 +32,7 @@ void __cdecl cm_SendCancelCharacterActions(int);
 void __cdecl ch_StartMovement(int, int, int, int, int, char*);
 int __cdecl gm_IsEntityAtBuilding(int, int);
 void __cdecl he_AssignActionSlot(int, int, int, int);
-int __cdecl gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl gm_GetBuildingTechEffect(unsigned char*, int, int);
 int __cdecl gm_RandomMod(unsigned short);
 int __cdecl gm_eval_SlotVoll(char*, int, int);
@@ -51,11 +53,11 @@ void __cdecl he_RunKraeuter(char* action)
 	char text[1024];
 	int win;
 	int value;
-	char* nearest;
+	BUILDING_RECORD* nearest;
 	int rec;
 	int i;
 	int t;
-	char* e;
+	BUILDING_RECORD* e;
 
 	win = gm_GetSeason(&gm_GameTime);
 	value = gm_GameTimeHour & 0xffff;
@@ -75,18 +77,18 @@ void __cdecl he_RunKraeuter(char* action)
 			float dz;
 			float dist;
 
-			e = (char*) gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
+			e = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
 			if (!e) {
 				goto nearest_failed;
 			}
 			best = 1.0e8f;
-			d3_TransformPoint(*(int*) (e + 0x61), *(int*) (e + 0x61) + 0x4c, here);
-			e = (char*) gm_StartFilteredEntitySearch(1, 5, 0xb);
+			d3_TransformPoint(e->f_61.s32, e->f_61.s32 + 0x4c, here);
+			e = gm_StartFilteredEntitySearch(1, 5, 0xb);
 			if (!e) {
 				goto nearest_failed;
 			}
 			do {
-				d3_TransformPoint(*(int*) (e + 0x61), *(int*) (e + 0x61) + 0x4c, nextp);
+				d3_TransformPoint(e->f_61.s32, e->f_61.s32 + 0x4c, nextp);
 				dx = nextp[0] - here[0];
 				dy = nextp[1] - here[1];
 				dz = nextp[2] - here[2];
@@ -95,18 +97,18 @@ void __cdecl he_RunKraeuter(char* action)
 					best = dist;
 					nearest = e;
 				}
-				e = (char*) gm_FindNextFilteredEntity();
+				e = gm_FindNextFilteredEntity();
 			} while (e);
 			if (!nearest) {
 				nearest_failed:
 				*(int*) (action + 0x70) = -1;
 				return;
 			}
-			*(int*) (action + 0xb4) = *(int*) (nearest + 1);
+			*(int*) (action + 0xb4) = nearest->entity_id.s32;
 			for (i = 0; i < *(unsigned char*) (action + 0xac); i++) {
 				if (gm_LookupEntityRecordById(((int*) (action + 0x8c))[i])) {
 					cm_SendCancelCharacterActions(((int*) (action + 0x8c))[i]);
-					ch_StartMovement(((int*) (action + 0x8c))[i], *(int*) (nearest + 1), -1, 0, 0, (char*) KRAEUTER_MOVEMENT_TEXT);
+					ch_StartMovement(((int*) (action + 0x8c))[i], nearest->entity_id.s32, -1, 0, 0, (char*) KRAEUTER_MOVEMENT_TEXT);
 				}
 			}
 			*(int*) (action + 0x70) = *(int*) (action + 0x70) + 1;
@@ -136,7 +138,7 @@ void __cdecl he_RunKraeuter(char* action)
 			int found;
 
 			found = 0;
-			e = (char*) gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
+			e = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
 			if (!e) {
 				*(int*) (action + 0x70) = -1;
 				return;
@@ -145,7 +147,7 @@ void __cdecl he_RunKraeuter(char* action)
 				if (gm_LookupEntityRecordById(((int*) (action + 0x8c))[i])) {
 					found |= 1;
 					cm_SendCancelCharacterActions(((int*) (action + 0x8c))[i]);
-					ch_StartMovement(((int*) (action + 0x8c))[i], *(int*) (e + 1), *(int*) (action + 0xb0), 0, 0, (char*) KRAEUTER_MOVEMENT_TEXT);
+					ch_StartMovement(((int*) (action + 0x8c))[i], e->entity_id.s32, *(int*) (action + 0xb0), 0, 0, (char*) KRAEUTER_MOVEMENT_TEXT);
 				}
 			}
 			if (found) {
@@ -157,7 +159,7 @@ void __cdecl he_RunKraeuter(char* action)
 		}
 		case 4: {
 			double scale;
-			char* q;
+			OBJECT_INSTANCE* q;
 			unsigned char* v9;
 			unsigned short* id;
 
@@ -179,7 +181,7 @@ void __cdecl he_RunKraeuter(char* action)
 					he_AssignActionSlot(0, 0, *id, 0);
 				}
 			}
-			q = (char*) gm_QueryEntities(*(int*) (v9 + 0x5d), 2, 6, 0, 0x2a);
+			q = gm_QueryEntities(*(int*) (v9 + 0x5d), 2, 6, 0, 0x2a);
 			if (!q) {
 				break;
 			}
@@ -196,13 +198,13 @@ void __cdecl he_RunKraeuter(char* action)
 			if (win == 3 && !(*(v9 + 0x5b) & 0x20)) {
 				t = (int) ((double) t * 0.5);
 			}
-			rec = gm_eval_SlotVoll(q, *(unsigned short*) (action + 0xae), t);
+			rec = gm_eval_SlotVoll((char *) q, *(unsigned short*) (action + 0xae), t);
 			if (!*(unsigned short*) (action + 0xae)) {
 				break;
 			}
 			id = (unsigned short*) gm_FindBuildingOwner(v9);
 			if (rec) {
-				cm_SendSellObjekt(*(int*) (q + 2), -1, *(unsigned short*) (action + 0xae), rec, gm_ActiveTownIndex, 0);
+				cm_SendSellObjekt(q->entity_id.s32, -1, *(unsigned short*) (action + 0xae), rec, gm_ActiveTownIndex, 0);
 				io_FormatTextBuffer(text, 0x1802, 0x17fd, v9);
 				io_FormatTextBuffer(name, 0x1803, rec, *(unsigned short*) (action + 0xae) * 2 + 0x9a8);
 				strcat(text, name);
@@ -219,14 +221,14 @@ void __cdecl he_RunKraeuter(char* action)
 		}
 		case -2:
 		case -1:
-			e = (char*) gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
+			e = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
 			if (!e) {
 				break;
 			}
 			for (i = 0; i < *(unsigned char*) (action + 0xac); i++) {
 				if (gm_LookupEntityRecordById(((int*) (action + 0x8c))[i])) {
 					cm_SendCancelCharacterActions(((int*) (action + 0x8c))[i]);
-					ch_StartMovement(((int*) (action + 0x8c))[i], *(int*) (e + 1), *(int*) (action + 0xb0), 0, 0, (char*) KRAEUTER_MOVEMENT_TEXT);
+					ch_StartMovement(((int*) (action + 0x8c))[i], e->entity_id.s32, *(int*) (action + 0xb0), 0, 0, (char*) KRAEUTER_MOVEMENT_TEXT);
 				}
 			}
 			break;

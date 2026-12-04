@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 extern unsigned char gm_ActiveTownIndex;
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -12,12 +13,12 @@ int __cdecl gm_AmountToUnits(int, char);
 /* ADDRESS: GOLDDE 0x004a2c90 */
 int __cdecl gm_CheckCombinedAmountThreshold(int id, char* thr)
 {
-	char* p;
+	ENTITY_TABLE_ENTRY* p;
 
-	p = (char*) gm_GetEntityTableEntry((char*) (id));
+	p = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((char*) (id));
 	if (p == 0)
 		return 0;
-	return gm_AmountToUnits(*(int*) (p + 0x34) + *(int*) (p + 0x2c), (*(char*)&gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
+	return gm_AmountToUnits(p->f_34 + p->f_2c, (*(char*)&gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
 }
 
 /* ADDRESS: GOLD 0x004b4870 */
@@ -25,12 +26,12 @@ int __cdecl gm_CheckCombinedAmountThreshold(int id, char* thr)
 /* ADDRESS: GOLDDE 0x004a2cd0 */
 int __cdecl gm_CheckPrimaryAmountThreshold(int id, char* thr)
 {
-	char* p;
+	ENTITY_TABLE_ENTRY* p;
 
-	p = (char*) gm_GetEntityTableEntry((char*) (id));
+	p = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((char*) (id));
 	if (p == 0)
 		return 0;
-	return gm_AmountToUnits(*(int*) (p + 0x30), (*(char*)&gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
+	return gm_AmountToUnits(p->f_30, (*(char*)&gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
 }
 
 /* ADDRESS: GOLD 0x004b48b0 */
@@ -38,10 +39,10 @@ int __cdecl gm_CheckPrimaryAmountThreshold(int id, char* thr)
 /* ADDRESS: GOLDDE 0x004a2d10 */
 int __cdecl gm_CheckSecondaryAmountThreshold(int id, char* thr)
 {
-	char* p;
+	ENTITY_TABLE_ENTRY* p;
 
-	p = (char*) gm_GetEntityTableEntry((char*) (id));
+	p = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((char*) (id));
 	if (p == 0)
 		return 0;
-	return gm_AmountToUnits(*(int*) (p + 0x3c), (*(char*)&gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
+	return gm_AmountToUnits(p->f_3c, (*(char*)&gm_ActiveTownIndex)) > *(int*) (thr + 0x14);
 }

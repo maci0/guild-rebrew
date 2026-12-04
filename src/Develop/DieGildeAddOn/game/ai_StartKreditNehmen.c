@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern unsigned char* lpGebaeudeINST;
 /* AI step: take out a credit. Picks a target building of the right kind and a
  * lender, rates the lender's credit offers and fills the two action packets
@@ -54,8 +55,8 @@ int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1,
 	int j;
 	int t;
 	int best;
-	char* e;
-	char* e2;
+	BUILDING_RECORD* e;
+	BUILDING_RECORD* e2;
 	BuildingRow* row;
 	float d;
 
@@ -88,10 +89,10 @@ int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1,
 		i = 0x100;
 		j = gm_RandomMod(i);
 		for (; ; ) {
-			e = (char*) lpGebaeudeINST + j * 0xa9;
-			if (e[0] != 0 && *(short*) (e + 0x27) == *target) {
-				row = &((BuildingRow*) lpGebaeudePROT)[*(unsigned char*) e];
-				if (((1 << row->kind) & 0x7d4390) != 0 && *(int*) (e + 0x39) < v[row->level])
+			e = (BUILDING_RECORD*) ((char*) lpGebaeudeINST + j * 0xa9);
+			if (e->type.c != 0 && e->slot_index.s16 == *target) {
+				row = &((BuildingRow*) lpGebaeudePROT)[e->type.u8];
+				if (((1 << row->kind) & 0x7d4390) != 0 && e->f_39 < v[row->level])
 					break;
 			}
 			i--;
@@ -102,16 +103,16 @@ int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1,
 		i = 0x100;
 		j = gm_RandomMod(i);
 		for (; ; ) {
-			e2 = (char*) lpGebaeudeINST + j * 0xa9;
-			if (e2[0] != 0 && *(short*) (e2 + 0x27) != *target
-			    && ((BuildingRow*) lpGebaeudePROT)[*(unsigned char*) e2].kind == 5)
+			e2 = (BUILDING_RECORD*) ((char*) lpGebaeudeINST + j * 0xa9);
+			if (e2->type.c != 0 && e2->slot_index.s16 != *target
+			    && ((BuildingRow*) lpGebaeudePROT)[e2->type.u8].kind == 5)
 				break;
 			i--;
 			j = (j + v[0]) % 0x100;
 			if (i == 0)
 				return 0;
 		}
-		n = gm_GenerateLoanOffers(e2, target, 3, rec);
+		n = gm_GenerateLoanOffers((char *) e2, target, 3, rec);
 		if (n <= 0)
 			return 0;
 		gm_GetLawEntry(0xe, msg);
@@ -128,8 +129,8 @@ int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1,
 		if (best < 0 && best > 2)
 			return 0;
 		out1[0] = 4;
-		*(int*) (out1 + 4) = *(int*) (e2 + 1);
-		*(int*) (out1 + 8) = *(int*) (e + 1);
+		*(int*) (out1 + 4) = e2->entity_id.s32;
+		*(int*) (out1 + 8) = e->entity_id.s32;
 		out2[0] = 0x14;
 		*(int*) (out2 + 4) = rec[best * 3];
 		*(int*) (out2 + 8) = rec[best * 3 + 1];
@@ -141,16 +142,16 @@ int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1,
 	i = 0x100;
 	j = gm_RandomMod(i);
 	for (; ; ) {
-		e2 = (char*) lpGebaeudeINST + j * 0xa9;
-		if (e2[0] != 0 && *(short*) (e2 + 0x27) != *target
-		    && ((BuildingRow*) lpGebaeudePROT)[*(unsigned char*) e2].kind == 5)
+		e2 = (BUILDING_RECORD*) ((char*) lpGebaeudeINST + j * 0xa9);
+		if (e2->type.c != 0 && e2->slot_index.s16 != *target
+		    && ((BuildingRow*) lpGebaeudePROT)[e2->type.u8].kind == 5)
 			break;
 		i--;
 		j = (j + v[0]) % 0x100;
 		if (i == 0)
 			return 0;
 	}
-	n = gm_GenerateLoanOffers(e2, target, 3, rec);
+	n = gm_GenerateLoanOffers((char *) e2, target, 3, rec);
 	if (n <= 0)
 		return 0;
 	gm_GetLawEntry(0xe, msg);
@@ -171,7 +172,7 @@ int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1,
 	if (best < 0 || best > 2)
 		return 0;
 	out1[0] = 4;
-	*(int*) (out1 + 4) = *(int*) (e2 + 1);
+	*(int*) (out1 + 4) = e2->entity_id.s32;
 	*(int*) (out1 + 8) = -1;
 	*(int*) (out2 + 4) = rec[best * 3];
 	*(int*) (out2 + 8) = rec[best * 3 + 1];

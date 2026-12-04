@@ -1,5 +1,6 @@
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
-char* __cdecl gm_NextEntityQueryMatch(void);
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl rt_CountRoutePoints(char*);
 unsigned int __cdecl vfs_fwrite(void*, int, int, void*);
 
@@ -10,19 +11,19 @@ unsigned int __cdecl vfs_fwrite(void*, int, int, void*);
 int __cdecl ls_SaveRoutes(void* stream)
 {
 	int count;
-	char* q;
+	OBJECT_INSTANCE* q;
 	char* n;
 
 	count = 0;
 	for (q = gm_QueryEntities(0, 2, 7, 4, 0x1d); q != 0; q = gm_NextEntityQueryMatch()) {
-		if (*(char**) (q + 0x29) != 0)
-			count += rt_CountRoutePoints(*(char**) (q + 0x29));
+		if (q->f_29.p != 0)
+			count += rt_CountRoutePoints(q->f_29.p);
 	}
 	if (!(vfs_fwrite(&count, 4, 1, stream) > 0))
 		return 0;
 	for (q = gm_QueryEntities(0, 2, 7, 4, 0x1d); q != 0; q = gm_NextEntityQueryMatch()) {
-		if (*(char**) (q + 0x29) != 0) {
-			for (n = *(char**) (q + 0x29); n != 0; n = *(char**) (n + 0x3c)) {
+		if (q->f_29.p != 0) {
+			for (n = q->f_29.p; n != 0; n = *(char**) (n + 0x3c)) {
 				if (!(vfs_fwrite(n, 4, 1, stream) > 0))
 					return 0;
 				if (!(vfs_fwrite(n + 4, 4, 1, stream) > 0))

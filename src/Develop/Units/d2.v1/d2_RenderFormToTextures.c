@@ -50,7 +50,7 @@ void __cdecl d2_RenderFormToTextures(int k)
 	int right;
 	int h;
 	char* surf;
-	char* obj;
+	D2_CONTROL_TL* obj;
 	int sx;
 	int sy;
 	int top, left;
@@ -84,7 +84,7 @@ void __cdecl d2_RenderFormToTextures(int k)
 			win->left = oh1;
 			win->top = oh2;
 			for (col = 0; col < win->count; col++) {
-				obj = (char*) &((D2_CONTROL_TL*) d2_Controls)[win->children[col]];
+				obj = &((D2_CONTROL_TL*) d2_Controls)[win->children[col]];
 				sx = (*(D2_CONTROL_TL*) obj).x - *(int*) (base + 0x188);
 				sy = ybase - *(int*) (base + 0x18c) + (*(D2_CONTROL_TL*) obj).y;
 				if ((*(D2_CONTROL_TL*) obj).value_004 != 0) {
@@ -113,7 +113,7 @@ void __cdecl d2_RenderFormToTextures(int k)
 					case 5:
 					case 8:
 						if ((*(D2_CONTROL_TL*) obj).flags_1d0 & 2) {
-							if ((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId] == obj || (*(D2_CONTROL_TL*) obj).value_038 != 0) {
+							if ((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId] == ((char *) obj) || (*(D2_CONTROL_TL*) obj).value_038 != 0) {
 								if ((*(D2_CONTROL_TL*) obj).flags_1d0 & 1) {
 									(*(D2_CONTROL_TL*) obj).value_03c = 1;
 								}
@@ -146,7 +146,7 @@ void __cdecl d2_RenderFormToTextures(int k)
 						if ((*(D2_CONTROL_TL*) obj).value_070) {
 							flags |= 0x10;
 						}
-						d2_GetElementResourceSize(*(int*) obj, &w, &h);
+						d2_GetElementResourceSize(obj->value_000, &w, &h);
 						if ((*(D2_CONTROL_TL*) obj).value_1dc != -1) {
 							sx = (*(D2_CONTROL_TL*) obj).value_1dc - *(int*) (base + 0x188);
 							top = (*(D2_CONTROL_TL*) obj).width;
@@ -160,7 +160,7 @@ void __cdecl d2_RenderFormToTextures(int k)
 							sy = ybase - *(int*) (base + 0x18c) + (*(D2_CONTROL_TL*) obj).y - 1;
 						}
 						d2_DrawWordWrappedText(sx, sy, top, (*(D2_CONTROL_TL*) obj).height, surf,
-						             obj + 0x8c, flags);
+						             ((char *) obj) + 0x8c, flags);
 						break;
 					case 0x41:
 						d2_DrawField((*(D2_CONTROL_TL*) obj).value_088, (int) surf);
@@ -191,7 +191,7 @@ void __cdecl d2_RenderFormToTextures(int k)
 						sy = (*(D2_CONTROL_TL*) obj).y;
 						(*(D2_CONTROL_TL*) obj).x = sx - *(int*) (base + 0x188);
 						(*(D2_CONTROL_TL*) obj).y = ybase - *(int*) (base + 0x18c) + sy;
-						d2_DrawValueGauge(*(int*) obj, (int) surf);
+						d2_DrawValueGauge(obj->value_000, (int) surf);
 						(*(D2_CONTROL_TL*) obj).x = sx;
 						(*(D2_CONTROL_TL*) obj).y = sy;
 						break;

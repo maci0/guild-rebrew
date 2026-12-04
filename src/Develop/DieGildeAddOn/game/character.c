@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/ch_action_record.h"
 #ifndef REBREW_SERVER
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 #endif
@@ -21,7 +22,7 @@ void __cdecl d3_UpdateObjectLighting(char*);
 
 int __cdecl d3_GetContextIndex(void*);
 void __cdecl ch_EnsureCharacterMeshes(char*);
-char* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(), unsigned char, int, ...);
+CH_ACTION_RECORD* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(), unsigned char, int, ...);
 void __cdecl evt_LogScriptError(char*, int, const char*);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -156,7 +157,7 @@ char* __cdecl ch_InsertAction(char* object, char* position, int kind, ...)
 {
     /* Native initializes this fallback value only for an unregistered kind. */
     int original_kind;
-    char* action;
+    CH_ACTION_RECORD* action;
     char* previous;
     int i;
     va_list arguments;
@@ -168,35 +169,35 @@ char* __cdecl ch_InsertAction(char* object, char* position, int kind, ...)
         original_kind = kind;
         kind = 0;
     }
-    action = (char*) ch_GetFreeQueueEntry();
+    action = (CH_ACTION_RECORD*) ch_GetFreeQueueEntry();
     if (action == 0) {
         ReportClientMessage("ch_InsertAction(): Could not ch_GetFreeQueueEntry()");
         return 0;
     }
     previous = *(char**) (position + 0x24);
-    *(char**) (position + 0x24) = action;
-    *(char**) (action + 0x24) = previous;
-    *(char**) (action + 0x28) = position;
+    *(char**) (position + 0x24) = (char *) action;
+    action->vorherige.p = previous;
+    action->naechste.p = position;
     if (previous != 0) {
-        *(char**) (previous + 0x28) = action;
+        *(char**) (previous + 0x28) = (char *) action;
     } else {
-        *(char**) (*(char**) (position + 0x14) + 0x128) = action;
+        *(char**) (*(char**) (position + 0x14) + 0x128) = (char *) action;
     }
-    *(int*) action = ch_ActionDefinitions[kind].handler;
-    *(char**) (action + 0x14) = object;
-    action[9] = (char) kind;
-    *(int*) (action + 0xc) = 0;
+    action->ausfuehren.s32 = ch_ActionDefinitions[kind].handler;
+    action->besitzer = object;
+    action->art.c = (char) kind;
+    action->zustand = 0;
     va_start(arguments, kind);
-    for (i = 0; i < ch_ActionDefinitions[(unsigned char) action[9]].param; i++) {
-        ((int*) (action + 0x30))[i] = va_arg(arguments, int);
+    for (i = 0; i < ch_ActionDefinitions[(unsigned char) action->art.c].param; i++) {
+        ((int*) (((char *) action) + 0x30))[i] = va_arg(arguments, int);
     }
     va_end(arguments);
     if (kind == 0x33) {
         i = -1;
-        if ((*(int*) (action + 0x30) == 0 && *(int*) (action + 0x34) != i) ||
-            (*(int*) (action + 0x30) != 0 && *(int*) (action + 0x34) == i)) {
+        if ((action->parameter == 0 && action->unbekannt_034 != i) ||
+            (action->parameter != 0 && action->unbekannt_034 == i)) {
             ReportClientMessage("ch_InsertAction(): move2universe: invalid combination of ids and universeindex");
-            ch_RemoveQueueEntry(action);
+            ch_RemoveQueueEntry((char *) action);
             return 0;
         }
     } else if (kind == 0x2d) {
@@ -204,11 +205,11 @@ char* __cdecl ch_InsertAction(char* object, char* position, int kind, ...)
         int y;
         int universe;
 
-        if ((x = *(int*) (action + 0x30)) < 0 || x > 256 ||
-            (y = *(int*) (action + 0x34)) < 0 || y > 256 ||
-            (universe = *(int*) (action + 0x38)) < 0 || universe > 64 ||
+        if ((x = action->parameter) < 0 || x > 256 ||
+            (y = action->unbekannt_034) < 0 || y > 256 ||
+            (universe = action->unbekannt_038) < 0 || universe > 64 ||
             d3_Universes[universe * ch_UNIVERSE_STRIDE + 0x3d5] != 0) {
-            ch_RemoveQueueEntry(action);
+            ch_RemoveQueueEntry((char *) action);
             return 0;
         }
         if (*(int*) (*(char**) (object + 0x88) + 0xb0) != 0 &&
@@ -218,11 +219,11 @@ char* __cdecl ch_InsertAction(char* object, char* position, int kind, ...)
             return 0;
         }
     } else if (kind == 0) {
-        *(int*) (action + 0x30) = original_kind;
+        action->parameter = original_kind;
     }
-    action[0x10] = 0;
+    action->merkmale.c = 0;
     ch_ValidateActionLinks(object, action);
-    return action;
+    return (char *) action;
 }
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"

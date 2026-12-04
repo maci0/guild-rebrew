@@ -1,6 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 
+#include "Develop/Units/d3/d3_object_view_tl.h"
 typedef struct {
 	char pad[0x40];
 	int a;
@@ -31,8 +32,8 @@ void __cdecl d3_ShowMapTableTowerMarkers(void)
 	float dz;
 	float pos[4];
 	char* objs[4];
-	char* a;
-	char* b;
+	D3_OBJECT_VIEW_TL* a;
+	D3_OBJECT_VIEW_TL* b;
 	char* o;
 	int i;
 	float z;
@@ -41,24 +42,24 @@ void __cdecl d3_ShowMapTableTowerMarkers(void)
 	pos[1] = 0.0f;
 	pos[2] = 0.0f;
 	pos[3] = 0.0f;
-	a = d3_FindSceneObject(0, 0x140, 0, g_6a40d0);
-	b = d3_FindSceneObject(0, 0x140, 0, g_6a40b0);
+	a = (D3_OBJECT_VIEW_TL*) d3_FindSceneObject(0, 0x140, 0, g_6a40d0);
+	b = (D3_OBJECT_VIEW_TL*) d3_FindSceneObject(0, 0x140, 0, g_6a40b0);
 	if (a == 0 || b == 0) {
 		return;
 	}
-	dx = *(float*) (b + 0x4c) - *(float*) (a + 0x4c);
-	dz = *(float*) (b + 0x54) - *(float*) (a + 0x54);
+	dx = b->f_4c.f32 - a->f_4c.f32;
+	dz = b->f_54.f32 - a->f_54.f32;
 	for (i = 0; i < 4; i++) {
 		pos[0] = 0.0f;
 		pos[1] = 0.0f;
 		pos[2] = 0.0f;
 		pos[3] = 0.0f;
-		pos[0] = *(float*) (a + 0x4c);
-		pos[1] = *(float*) (a + 0x50);
-		z = *(float*) (a + 0x54);
+		pos[0] = a->f_4c.f32;
+		pos[1] = a->f_50.f32;
+		z = a->f_54.f32;
 		pos[0] += ((MAP_TABLE_MARKER*)gm_TownTable)[i].a * g_66418c * dx;
 		pos[2] = ((MAP_TABLE_MARKER*)gm_TownTable)[i].b * g_665e64 * dz + z;
-		o = d3_CreateSceneModelObject(0, pos, a + 0x84, g_6a40a0);
+		o = d3_CreateSceneModelObject(0, pos, ((char *) a) + 0x84, g_6a40a0);
 		o[0x215] |= 1;
 		o[0x216] = (o[0x216] & ~2) | 1;
 		objs[i] = o;

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 extern char gm_SlotTableKindView[];
 extern char g_6b8010[];
 extern char str_empty[];
@@ -17,7 +18,7 @@ int __cdecl gm_PickRandomGedicht(short);
 unsigned short __cdecl gm_PickRandomGedichtVariant(int);
 char* __cdecl gm_GetBardEventEntry(short);
 char* __cdecl evt_FindScriptById(int);
-char* __cdecl evt_LoadGfxScript(char*);
+EVT_SCRIPT_RECORD* __cdecl evt_LoadGfxScript(char*);
 void __cdecl evt_CallScriptFunction(char*, int, int);
 void __cdecl evt_RequestScriptExit(char*);
 void __cdecl d3_SelectSceneContext(int, int);
@@ -36,7 +37,7 @@ void __cdecl he_RunBardeEvent(char* obj)
 	char buf[0x200];
 	char* p;
 	char* e;
-	char* q;
+	EVT_SCRIPT_RECORD* q;
 	char* x;
 	int t;
 	int id;
@@ -99,10 +100,10 @@ void __cdecl he_RunBardeEvent(char* obj)
 				d3_SelectSceneContext(0, 1);
 				q = evt_LoadGfxScript("SpecialEvents\\barde\\barde_create.esc");
 				if (q != 0) {
-					*(int*) q = 0x68427244;
-					*(int*) (obj + 0xb4) = *(int*) (q + 0x100);
-					evt_CallScriptFunction(q, 1, *(int*) (x + 8));
-					*(int*) (q + 0x104) = 0;
+					q->f_0 = 0x68427244;
+					*(int*) (obj + 0xb4) = q->f_100;
+					evt_CallScriptFunction((char *) q, 1, *(int*) (x + 8));
+					q->f_104 = 0;
 				}
 				d3_SelectSceneContext(t, 1);
 			}

@@ -2,19 +2,20 @@
 #include "Develop/DieGildeAddOn/game/ai_supply_candidate.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 extern int ai_ArmorGoodsIds[];
 extern int ai_WeaponGoodsIds[];
 extern int g_86805c;
 
-char* __cdecl gm_QueryEntities(void* id, int a, int b, int c);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(void* id, int a, int b, int c);
 int __cdecl gm_CollectItemSuppliers(int id);
 
 /* ADDRESS: GOLDTL 0x00486c40 */
 /* ADDRESS: GOLDDE 0x00475bf0 */
 void __cdecl ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, int budget)
 {
-	char* q;
+	OBJECT_INSTANCE* q;
 	int i;
 	int j;
 	int k;
@@ -42,7 +43,7 @@ void __cdecl ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, 
 					if (ai_WeaponGoodsIds[j] == 0 || ai_WeaponGoodsIds[j + 1] == 0) {
 						break;
 					}
-					ai_WeaponGoodsIds[j] = *(unsigned short*) q;
+					ai_WeaponGoodsIds[j] = q->type.u16;
 					if (ai_WeaponGoodsIds[j] != 0) {
 						for (k = 0; !found && k < ai_ResourceCount; k++) {
 							if (ai_ResourceRequests[k].goods_id == ai_WeaponGoodsIds[j + 1]) {
@@ -60,7 +61,7 @@ void __cdecl ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, 
 						if (ai_ArmorGoodsIds[j] == 0 || ai_ArmorGoodsIds[j + 1] == 0) {
 							break;
 						}
-						ai_ArmorGoodsIds[j] = *(unsigned short*) q;
+						ai_ArmorGoodsIds[j] = q->type.u16;
 						if (ai_ArmorGoodsIds[j] != 0) {
 							for (k = 0; !found && k < ai_ResourceCount; k++) {
 								if (ai_ResourceRequests[k].goods_id == ai_ArmorGoodsIds[j + 1]) {

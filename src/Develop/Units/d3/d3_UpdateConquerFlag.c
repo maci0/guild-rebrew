@@ -1,9 +1,11 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern int g_772f08;
 extern char* d3_CombatFlagObjects[];
 extern char str_empty[];
 
 char* __cdecl d3_FindSceneObject(char*, int, char*, char*);
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
 void __cdecl io_FormatTextBuffer(char*, int, int);
 void __cdecl d2_ShowStatusBanner(char*);
 void __cdecl d3_DestroyObject(int);
@@ -35,9 +37,9 @@ void __cdecl d3_UpdateConquerFlag(int* orderRecord)
 	float rotation[3];
 	float position[4];
 	char* info;
-	char* ent;
+	ENTITY_SLOT* ent;
 	char* obj;
-	int* mode;
+	BUILDING_RECORD* mode;
 	unsigned char lod;
 
 	ent = 0;
@@ -47,11 +49,11 @@ void __cdecl d3_UpdateConquerFlag(int* orderRecord)
 	info = d3_FindSceneObject(0, 0x40, 0, (char*) orderRecord + 0x10);
 	if (orderRecord[0] != -1) {
 		ent = gm_LookupEntityRecordIn32SlotTable(orderRecord[0]);
-		*(unsigned char*) (*(int*) (ent + 0x184) + 0x8d) |= 4;
-		io_FormatTextBuffer(buf, 0x11b8, *(unsigned short*) ent);
+		*(unsigned char*) (ent->f_184.s32 + 0x8d) |= 4;
+		io_FormatTextBuffer(buf, 0x11b8, ent->entity_index.u16);
 		d2_ShowStatusBanner(buf);
 	}
-	if (*(char**) (info + FLAG_OWNER_OFF) != ent) {
+	if (*(char**) (info + FLAG_OWNER_OFF) != ((char *) ent)) {
 		if (*(int*) (info + FLAG_OBJ_OFF) != 0) {
 			d3_DestroyObject(*(int*) (info + FLAG_OBJ_OFF));
 			*(int*) (info + FLAG_OBJ_OFF) = 0;
@@ -64,11 +66,11 @@ void __cdecl d3_UpdateConquerFlag(int* orderRecord)
 			obj = d3_CreateSceneModelObject(0, position, rotation, "ub_FLUCHTFLAGGE");
 			d3_CombatFlagObjects[g_772f08] = d3_CreateSceneModelObject(0, position, rotation, str_empty);
 			d3_ApplyObjectAnimation(obj, "sonstiges/anim_FLUCHTFLAGGE.baf", 1);
-			mode = *(int**) (ent + 0x16c);
+			mode = (BUILDING_RECORD*) ent->home_building.ip;
 			if (mode != 0 && *(int*) ((char*) mode + 0x54) != 0) {
-				if (*(char*) ((char*) mode + 2) == 5 || *(char*) ((char*) mode + 2) == 6 ||
-				    *(char*) ((char*) mode + 2) == 7) {
-					lod = *(unsigned char*) ((char*) mode + 0x54) + 0x67;
+				if (mode->entity_id.c[1] == 5 || mode->entity_id.c[1] == 6 ||
+				    mode->entity_id.c[1] == 7) {
+					lod = mode->f_54 + 0x67;
 					if (lod != 0) {
 						SelectTextureSet(obj, *(void**) (obj + 0x1cc), lod, 1);
 					}

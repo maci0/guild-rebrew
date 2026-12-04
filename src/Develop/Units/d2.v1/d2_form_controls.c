@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_win.h"
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
@@ -120,24 +121,24 @@ void __cdecl d2_SetControlValue(int i, int v)
 /* ADDRESS: GOLDTL 0x00471f20 */
 char* __cdecl d2_GetFormControl(int j, int k)
 {
-	char* m;
+	D2_WIN* m;
 
-	m = ((char*)d2_Windows) + ((int*) (((char*)d2_Forms) + g_772534 * 0x2bc + 4))[k] * 0x3cc;
-	if (j > *(int*) (m + 0x2c)) {
+	m = (D2_WIN*) (((char*)d2_Windows) + ((int*) (((char*)d2_Forms) + g_772534 * 0x2bc + 4))[k] * 0x3cc);
+	if (j > m->count) {
 		return 0;
 	}
-	return (char*)&((D2_CONTROL_TL*)d2_Controls)[(*(int**) (m + 0x28))[j]];
+	return (char*)&((D2_CONTROL_TL*)d2_Controls)[(m->children)[j]];
 }
 
 /* ADDRESS: GOLDTL 0x00471ff0 */
 int __cdecl d2_GetFormControlValue(int j, int k)
 {
-	char* m;
+	D2_WIN* m;
 
-	m = ((char*)d2_Windows) + ((int*) (((char*)d2_Forms) + g_772534 * 0x2bc + 4))[k] * 0x3cc;
-	if (j > *(int*) (m + 0x2c)) {
+	m = (D2_WIN*) (((char*)d2_Windows) + ((int*) (((char*)d2_Forms) + g_772534 * 0x2bc + 4))[k] * 0x3cc);
+	if (j > m->count) {
 		return 0;
 	}
-	return d2_GetControlValue((*(int**) (m + 0x28))[j]);
+	return d2_GetControlValue((m->children)[j]);
 }
 #endif

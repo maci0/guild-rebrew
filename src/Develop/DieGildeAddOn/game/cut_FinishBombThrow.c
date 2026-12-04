@@ -1,9 +1,10 @@
+#include "Develop/DieGildeAddOn/game/weapon_spec.h"
 extern int cut_BombSampleBank;
 extern unsigned short* cut_ActivePlayerEntity;
 extern int g_68b79c;
 extern int cm_PacketDeltaBase;
 
-char* __cdecl gm_GetEquippedCombatGear(char*);
+WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(char*);
 void __cdecl d3_SpawnBombObject(char*);
 void __cdecl sb_PlayVoice(int, char*, int, int, int, int, int);
 unsigned short* __cdecl gm_FindEntityActiveItem(char*);
@@ -25,7 +26,7 @@ void __cdecl cut_FinishBombThrow(char* a0)
 #define CUT_BOMB_SAMPLE_NAME 0x68be64
 #endif
 	char* obj;
-	char* rec;
+	WEAPON_SPEC* rec;
 	char* e;
 
 	obj = *(char**) (a0 + 0x180);
@@ -33,7 +34,7 @@ void __cdecl cut_FinishBombThrow(char* a0)
 	d3_SpawnBombObject((char*) (*(int*) (*(int*) (obj + 0x184) + 0x34) + 0x4c));
 	sb_PlayVoice(cut_BombSampleBank, (char*) CUT_BOMB_SAMPLE_NAME, 3, 0x3f, 0x7f, 0, 0);
 	if (*(int*) ((char*) cut_ActivePlayerEntity + 4) == g_68b79c) {
-		if (*(int*) (rec + 0x58) == 1 || *(int*) (rec + 0x58) == 2) {
+		if (rec->f_58 == 1 || rec->f_58 == 2) {
 			e = (char*) gm_FindEntityActiveItem(obj);
 			if (e != 0) {
 				int v = -1;

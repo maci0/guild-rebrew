@@ -2,9 +2,10 @@
 
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 char* __cdecl he_StartHandlungSearch(int n, ...);
 char* __cdecl he_fn_Handlung(void);
-char* __cdecl gm_LookupEntityRecordById(int a1);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a1);
 char* __cdecl io_FormatTextBuffer(char* buf, int id, ...);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_LoadForm(int a, int b, char* name);
@@ -59,7 +60,7 @@ int __cdecl d2_RunCourtshipDialog(int entity, int* request)
 	char buf3[0x200];
 	char n;
 	char* e;
-	char* p;
+	ENTITY_SLOT* p;
 	char* s;
 	int i;
 	int v;
@@ -87,7 +88,7 @@ int __cdecl d2_RunCourtshipDialog(int entity, int* request)
 			return 0x20;
 		}
 		p = gm_LookupEntityRecordById(*(int*) ((char*) request + 0x214));
-		if (p == 0 || *(char*) (p + 8) == 0) {
+		if (p == 0 || p->health.c == 0) {
 			return 0x20;
 		}
 		memset(buf, 0, 0xf8);
@@ -97,7 +98,7 @@ int __cdecl d2_RunCourtshipDialog(int entity, int* request)
 		*(int*) (buf + 0x58) = *(int*) (entity + 4);
 		buf[0x04] = 0x41;
 		buf[0x36] = 2;
-		*(int*) (buf + 0x5c) = *(int*) (p + 4);
+		*(int*) (buf + 0x5c) = p->entity_id.s32;
 		cm_SendCopyEntityData(buf);
 		return 0x10;
 	}
@@ -114,17 +115,17 @@ int __cdecl d2_RunCourtshipDialog(int entity, int* request)
 		d = (char) *(e + 0xb9);
 		d -= (char) *(e + 0xb8);
 		d = d < 0 ? 0 : d;
-		io_AppendText((char*) (0x1ce7), *(unsigned short*) entity, *(unsigned short*) p, d, 0x5d);
+		io_AppendText((char*) (0x1ce7), *(unsigned short*) entity, p->entity_index.u16, d, 0x5d);
 	} else if (mode == 3) {
 		p = gm_LookupEntityRecordById(id);
 		io_AppendText((char*) (0x1ce3));
-		io_AppendText((char*) (0x1d31), *(unsigned short*) p);
+		io_AppendText((char*) (0x1d31), p->entity_index.u16);
 	} else if (mode == 4) {
 		p = gm_LookupEntityRecordById(id);
 		lv[0] = *(int*) (e + 0xc0);
 		lv[1] = *(int*) (e + 0xc4);
 		lv[2] = *(int*) (e + 0xc8);
-		base = *(unsigned char*) (p + 0xd);
+		base = p->is_active.u8;
 		s = e + 0xbc;
 		for (i = 0; i < 0xc; i += 4) {
 			*(int*) ((char*) &lv[3] + i) = *(unsigned char*) s;
@@ -132,7 +133,7 @@ int __cdecl d2_RunCourtshipDialog(int entity, int* request)
 		}
 		d = (char) *(e + 0xb9);
 		d -= (char) *(e + 0xb8);
-		io_AppendText((char*) (0x1cf4), *(unsigned short*) p, 0x5d, d, 0x5d);
+		io_AppendText((char*) (0x1cf4), p->entity_index.u16, 0x5d, d, 0x5d);
 		ids[0] = d2_GetWindowListItem((char*) h, 1,
 		                      (char*) io_AppendText((char*) (0x1cf5), lv[3] + 0x1d11, lv[0]));
 		ids[1] = d2_GetWindowListItem((char*) h, 1,
@@ -183,7 +184,7 @@ int __cdecl d2_RunCourtshipDialog(int entity, int* request)
 					} else {
 						v = 0x1d02 + (gm_RandomMod(5) & 0xffff);
 					}
-					io_FormatTextBuffer(buf2, 0x1cf9, *(unsigned short*) p, v);
+					io_FormatTextBuffer(buf2, 0x1cf9, p->entity_index.u16, v);
 					*(char*) (e + 0xb8) += n;
 					if (*(char*) (e + 0xb8) >= *(char*) (e + 0xb9)) {
 						*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
@@ -198,7 +199,7 @@ int __cdecl d2_RunCourtshipDialog(int entity, int* request)
 				}
 			} else if (i == 3) {
 				p = gm_LookupEntityRecordById(id);
-				io_FormatTextBuffer(buf3, 0x1cfa, *(unsigned short*) p);
+				io_FormatTextBuffer(buf3, 0x1cfa, p->entity_index.u16);
 				*(char*) (e + 0xba) = 0;
 				*(int*) (e + 0x84) = cm_SendSetHE(0, (unsigned char*) e);
 				d2_ShowModalMessageBox(buf3, 0);

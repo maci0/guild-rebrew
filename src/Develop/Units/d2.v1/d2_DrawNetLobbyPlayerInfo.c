@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object_view_tl.h"
 extern char* lb_LobbyPlayerList;
 extern int g_779ce0;
 extern int g_779c6c;
@@ -18,7 +19,7 @@ extern char g_779c72[];
 extern char g_779c82[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int __cdecl d3_GetSceneEntry(int);
+D3_OBJECT_VIEW_TL* __cdecl d3_GetSceneEntry(int);
 int __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
@@ -30,16 +31,16 @@ int __cdecl sprintf(char*, char*, ...);
 void __cdecl d2_DrawNetLobbyPlayerInfo(void)
 {
 	char buf[0x100];
-	char* rec;
+	D3_OBJECT_VIEW_TL* rec;
 	int v;
 	int i;
 	int x;
 	int y;
 	int z;
 
-	rec = (char*) d3_GetSceneEntry(*(int*) (lb_LobbyPlayerList + g_779ce0 * 4 + 4));
+	rec = d3_GetSceneEntry(*(int*) (lb_LobbyPlayerList + g_779ce0 * 4 + 4));
 	if (rec != 0)
-		g_779c6c = *(int*) (rec + 0xc);
+		g_779c6c = rec->f_c;
 	d2_SetForm(d2_NetLobbyForm, 3);
 	io_AppendText((char*) ((int) str_dollar_C));
 	i = *(int*)&((D2_CONTROL_TL*)d2_Controls)[d2_AddElementToWindow(5, 10, g_779c6c + 0x59a, d2_CurrentWindowId)].width + 0xf;

@@ -1,6 +1,7 @@
 #include <windows.h>
 #include <string.h>
 
+#include "Develop/Units/d3/d3_object_view_tl.h"
 extern char g_7e22c0[];      /* ini file path */
 extern char g_7e23ea[];      /* first name buffer (0x20) */
 extern char g_7e240a[];      /* family name buffer (0x20) */
@@ -44,7 +45,7 @@ char* __cdecl d2_GetControlValue(int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_UpdateRadioGroup(int);
-int __cdecl d3_GetSceneEntry(int);
+D3_OBJECT_VIEW_TL* __cdecl d3_GetSceneEntry(int);
 int __cdecl cm_RequestClearSceneEntries(void);
 int __cdecl cm_GetCommandStatus(int);
 int __cdecl lb_GetPlayerList(void);
@@ -81,7 +82,7 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 	int sel;
 	int result;
 	int i;
-	int n;
+	D3_OBJECT_VIEW_TL* n;
 	int p;
 	char redraw;
 	char* s;
@@ -155,10 +156,10 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 		if (ent != 0) {
 			n = d3_GetSceneEntry((int) ent);
 			if (n != 0) {
-				if (*(int*) n != 0 && (int*) n != d2_LobbyLocalPlayerEntry) {
-					((D2_CONTROL_TL*)d2_Controls)[ids[*(int*) (n + 0xc)]].disabled = 1;
-					if (((D2_CONTROL_TL*)d2_Controls)[ids[*(int*) (n + 0xc)]].value_038 != 0) {
-						((D2_CONTROL_TL*)d2_Controls)[ids[*(int*) (n + 0xc)]].value_038 = 0;
+				if (n->f_0.s32 != 0 && (int*) n != d2_LobbyLocalPlayerEntry) {
+					((D2_CONTROL_TL*)d2_Controls)[ids[n->f_c]].disabled = 1;
+					if (((D2_CONTROL_TL*)d2_Controls)[ids[n->f_c]].value_038 != 0) {
+						((D2_CONTROL_TL*)d2_Controls)[ids[n->f_c]].value_038 = 0;
 						((D2_CONTROL_TL*)d2_Controls)[ids[d2_LobbyLocalPlayerEntry[3]]].value_038 = 1;
 					}
 				}
@@ -180,9 +181,9 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 				if (ent != 0) {
 					n = d3_GetSceneEntry((int) ent);
 					if (n != 0) {
-						if (*(int*) n != 0 && (int*) n != d2_LobbyLocalPlayerEntry) {
-							((D2_CONTROL_TL*)d2_Controls)[ids[*(int*) (n + 0xc)]].disabled = 1;
-							((D2_CONTROL_TL*)d2_Controls)[ids[*(int*) (n + 0xc)]].value_038 = 0;
+						if (n->f_0.s32 != 0 && (int*) n != d2_LobbyLocalPlayerEntry) {
+							((D2_CONTROL_TL*)d2_Controls)[ids[n->f_c]].disabled = 1;
+							((D2_CONTROL_TL*)d2_Controls)[ids[n->f_c]].value_038 = 0;
 						}
 					}
 				}

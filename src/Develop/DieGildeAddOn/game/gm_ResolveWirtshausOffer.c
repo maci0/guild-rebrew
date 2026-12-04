@@ -1,4 +1,5 @@
 // SIZE 0x58
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 typedef struct Deal {
 	int price;
 	int tax;
@@ -34,12 +35,12 @@ float __cdecl gm_RandomFloat01(void);
 /* ADDRESS: GOLDDE 0x00481670 */
 int __cdecl gm_ResolveWirtshausOffer(unsigned char* e, Deal* o, int kind)
 {
-	char* d;
+	ENTITY_TABLE_ENTRY* d;
 	int k;
 	int pr;
 	double x;
 
-	d = (char*) gm_GetEntityTableEntry((char*) (e));
+	d = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((char*) (e));
 	if (e == 0 || e[2] != 6 || o == 0) {
 		return 0;
 	}
@@ -61,18 +62,18 @@ int __cdecl gm_ResolveWirtshausOffer(unsigned char* e, Deal* o, int kind)
 	o->x2c = 0;
 	o->x4c = 0;
 	o->x50 = 0;
-	if (gm_RandomFloat01() > *(float*) (d + 0x58)) {
+	if (gm_RandomFloat01() > d->f_58) {
 		o->seller = e;
 		o->seller_id = 0xffff;
 		o->buyer = g_772628;
 		o->buyer_id = k;
-		*(float*) (d + 0x58) = gm_RandomFloat01() * 0.11f + *(float*) (d + 0x58) + 0.2f;
+		d->f_58 = gm_RandomFloat01() * 0.11f + d->f_58 + 0.2f;
 	} else {
 		o->buyer = e;
 		o->buyer_id = 0xffff;
 		o->seller = g_772628;
 		o->seller_id = k;
-		*(float*) (d + 0x58) = *(float*) (d + 0x58) - 0.2f - gm_RandomFloat01() * 0.11f;
+		d->f_58 = d->f_58 - 0.2f - gm_RandomFloat01() * 0.11f;
 	}
 	o->active = 1;
 	return 1;

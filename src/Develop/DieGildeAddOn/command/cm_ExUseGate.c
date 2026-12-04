@@ -1,12 +1,14 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char g_68b0d8[];
 extern char g_68b1f8[];
 extern char g_68b214[];
 extern char* lpObjektePROT;
 char* __cdecl ch_FindCharacterByName(char*);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int, ...);
-char* __cdecl gm_QueryEntities(int, int, int, ...);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, ...);
 int __cdecl init_EnsureObjektSceneContext(char*);
 int __cdecl init_AllocateGebaeudeSceneSlot(char*);
 void __cdecl ch_UseGate(char*, char*, char*, int, int, int);
@@ -20,9 +22,9 @@ int __cdecl cm_ExUseGate(char* command, char* result)
 	char search[0x80];
 	char gate[0x80];
 	char* o;
-	char* s;
-	char* d;
-	char* v4;
+	BUILDING_RECORD* s;
+	OBJECT_INSTANCE* d;
+	OBJECT_INSTANCE* v4;
 	char* name;
 	int id;
 	int k;
@@ -31,24 +33,24 @@ int __cdecl cm_ExUseGate(char* command, char* result)
 	if (!o)
 		return 1;
 	s = gm_StartFilteredEntitySearch(1, 1, *(int*) (command + 0x14));
-	d = gm_QueryEntities(*(int*) (s + 0x5d), 1, 1, *(int*) (command + 0x18));
+	d = gm_QueryEntities(s->f_5d.s32, 1, 1, *(int*) (command + 0x18));
 	id = *(int*) (o + 0x30);
 	if (id != -1)
-		v4 = gm_QueryEntities(*(int*) (s + 0x5d), 1, 1, id);
+		v4 = gm_QueryEntities(s->f_5d.s32, 1, 1, id);
 	else
-		v4 = gm_QueryEntities(*(int*) (s + 0x5d), 1, 0, 0xfd);
-	if (*(unsigned short*) d == 0xfd) {
-		k = init_AllocateGebaeudeSceneSlot(s);
+		v4 = gm_QueryEntities(s->f_5d.s32, 1, 0, 0xfd);
+	if (d->type.u16 == 0xfd) {
+		k = init_AllocateGebaeudeSceneSlot((char *) s);
 		sprintf(gate, g_68b1f8);
 	} else {
-		name = (char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[*(unsigned short*) d];
-		k = init_EnsureObjektSceneContext(d);
+		name = (char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[d->type.u16];
+		k = init_EnsureObjektSceneContext((char *) d);
 		sprintf(gate, g_68b214, strupr(name + 1));
 	}
-	name = (char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[*(unsigned short*) v4];
+	name = (char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[v4->type.u16];
 	sprintf(gate2, g_68b214, strupr(name + 1));
 	if (k >= 0)
-		ch_UseGate(o, gate2, gate, k, *(int*) (s + 1), *(int*) (d + 2));
+		ch_UseGate(o, gate2, gate, k, s->entity_id.s32, d->entity_id.s32);
 	if (result) {
 		result[0] = 2;
 		result[1] = 0;

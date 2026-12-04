@@ -1,6 +1,7 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
-char* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl gm_AddTime(char* sel, int a, int b, int c);
 int __cdecl gm_TryRecordCrime(int a, int b, int c, int d, int e);
 float __cdecl gm_CalcSkillDuelScore(char* a, char* b, int c);
@@ -28,8 +29,8 @@ int __cdecl cm_SendCopyEntityData(void* p);
 /* ADDRESS: GOLDDE 0x00535db0 */
 void __cdecl he_StartDuellCutscene(char* action)
 {
-	char* challenger;
-	char* target;
+	ENTITY_SLOT* challenger;
+	ENTITY_SLOT* target;
 	unsigned char flags;
 	int level;
 	int home;
@@ -53,8 +54,8 @@ void __cdecl he_StartDuellCutscene(char* action)
 	challenger = gm_LookupEntityRecordById(*(int*) (action + 0xac));
 	target = gm_LookupEntityRecordById(*(int*) (action + 0xb0));
 	if (challenger == 0 || target == 0) {
-		if ((*(int*) (challenger + 0x1c8) & 0x400) != 0
-		    || (*(int*) (target + 0x1c8) & 0x400) != 0) {
+		if ((challenger->f_1c8.s32 & 0x400) != 0
+		    || (target->f_1c8.s32 & 0x400) != 0) {
 			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 
 
@@ -65,25 +66,25 @@ void __cdecl he_StartDuellCutscene(char* action)
 		}
 	}
 	level = -1;
-	home = *(int*) (challenger + 0x170);
+	home = challenger->current_building.s32;
 	if (home == 0) {
-		home = *(int*) (target + 0x170);
+		home = target->current_building.s32;
 	}
 	if (home != 0) {
 		level = *(int*) (home + 1);
 	}
-	gm_TryRecordCrime(4, 1, *(int*) (challenger + 4),
-	    *(int*) (target + 4), level);
-	if (*(unsigned char*) (target + 2) == 6
-	    || *(unsigned char*) (target + 2) == 7) {
+	gm_TryRecordCrime(4, 1, challenger->entity_id.s32,
+	    target->entity_id.s32, level);
+	if (target->entity_state.u8 == 6
+	    || target->entity_state.u8 == 7) {
 		goto big;
 	}
-	score = gm_CalcSkillDuelScore(target, challenger, 3);
+	score = gm_CalcSkillDuelScore((char *) target, (char *) challenger, 3);
 	score = score + gm_RandomFloat01();
 	if (score >= 1.0f) {
-		cm_RequestChangeBits(*(int*) (challenger + 4),
+		cm_RequestChangeBits(challenger->entity_id.s32,
 		    0x1c8, 4, 0x400, 0);
-		cm_RequestChangeBits(*(int*) (target + 4),
+		cm_RequestChangeBits(target->entity_id.s32,
 		    0x1c8, 4, 0x400, 0);
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 
@@ -92,43 +93,43 @@ void __cdecl he_StartDuellCutscene(char* action)
 		gm_AddTime(action + 0x52, 0x18, 0, 0);
 		*(short*) (action + 0x56) = 6;
 		*(int*) (action + 0x58) = 0x1e;
-		if (*(unsigned char*) (challenger + 2) == 6
-		    || *(unsigned char*) (challenger + 2) == 7) {
+		if (challenger->entity_state.u8 == 6
+		    || challenger->entity_state.u8 == 7) {
 			char text[0x100];
 			io_FormatTextBuffer(text, 0x1d83,
-			    *(unsigned short*) (target), action + 0x52,
-			    *(unsigned short*) (target));
-			he_PostEntityMessage(*(int*) (challenger + 4),
-			    *(int*) (challenger + 4),
+			    target->entity_index.u16, action + 0x52,
+			    target->entity_index.u16);
+			he_PostEntityMessage(challenger->entity_id.s32,
+			    challenger->entity_id.s32,
 			    text, 0, 0x5fa, (int) (char*) ADDR_6A5B08);
 		}
 		*(int*) (action + 0x84) = cm_SendSetHE(2, action);
 		return;
 	}
 	level = 0;
-	if (*(unsigned char*) (challenger + 2) == 6
-	    || *(unsigned char*) (challenger + 2) == 7) {
+	if (challenger->entity_state.u8 == 6
+	    || challenger->entity_state.u8 == 7) {
 		char text[0x100];
 		io_FormatTextBuffer(text, 0x1d81,
-		    *(unsigned short*) (target), *(unsigned short*) (target),
-		    (*(unsigned char*) (target + 9) != 0) + 0x1d68);
-		he_PostEntityMessage(*(int*) (challenger + 4),
-		    *(int*) (challenger + 4),
+		    target->entity_index.u16, target->entity_index.u16,
+		    (target->gender.u8 != 0) + 0x1d68);
+		he_PostEntityMessage(challenger->entity_id.s32,
+		    challenger->entity_id.s32,
 		    text, 0, 0x5fa, 0);
 	}
-	if (*(unsigned char*) (target + 0x166) != 0) {
-		home = srv_GetEntityOfficeSlot(target, tmp, tmp2);
+	if (target->f_166.u8 != 0) {
+		home = srv_GetEntityOfficeSlot((char *) target, tmp, tmp2);
 		if (home != 0) {
 			level = tmp[1];
 		} else {
 			level = (gm_RandomMod(3) & 0xffff) + 1;
 		}
 	}
-	dmg = -9 - (int) (gm_GetEntitySkill(challenger, 4) * 8.0f);
+	dmg = -9 - (int) (gm_GetEntitySkill((char *) challenger, 4) * 8.0f);
 	dmg -= gm_RandomMod(8) & 0xffff;
-	amt_AdjustOfficeHoldersFavor(target, level, dmg);
-	cm_RequestCopyEntityData(*(int*) (target + 4),
-	    *(int*) (challenger + 4), -0x14, 1);
+	amt_AdjustOfficeHoldersFavor((char *) target, level, dmg);
+	cm_RequestCopyEntityData(target->entity_id.s32,
+	    challenger->entity_id.s32, -0x14, 1);
 	*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 
 
@@ -142,13 +143,13 @@ big:
 	for (home = 0; home < 0x3e; home++) {
 		blk[home] = 0;
 	}
-	blk[2] = *(int*) (target + 4);
+	blk[2] = target->entity_id.s32;
 	blk[3] = blk[2];
 	*((unsigned char*) &blk[1]) = 0x46;
 	*((unsigned char*) blk + 0x36) = 9;
 	blk[0x16] = *(int*) (action + 4);
 	gm_AdvanceGameTime((char*) &blk[10],
-	    *(unsigned short*) (target), 6, 0, 0);
+	    target->entity_index.u16, 6, 0, 0);
 	cm_SendCopyEntityData(blk);
 	*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 
@@ -158,7 +159,7 @@ big:
 	*(short*) (action + 0x56) = 6;
 	*(int*) (action + 0x58) = 0x1e;
 	*(int*) (action + 0x84) = cm_SendSetHE(1, action);
-	cm_RequestChangeBits(*(int*) (challenger + 4), 0x1c8, 4, 0x400, 0);
-	cm_RequestChangeBits(*(int*) (target + 4), 0x1c8, 4, 0x400, 0);
+	cm_RequestChangeBits(challenger->entity_id.s32, 0x1c8, 4, 0x400, 0);
+	cm_RequestChangeBits(target->entity_id.s32, 0x1c8, 4, 0x400, 0);
 	}
 }

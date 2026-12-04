@@ -3,6 +3,7 @@
 
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #define gm_GameTime (*(pos14_7f4c00*) 0x770ae0)
 extern char gm_EntityIdField[];
 extern char gm_EntityRelationMatrix[0x300][0x300];
@@ -10,7 +11,7 @@ extern unsigned short gm_LocalPlayerSlot;
 #define g_664174 1.1f
 #define g_6a5a48 "werbung"
 
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl cm_GetCommandStatus(int);
 int __cdecl gm_CanCourtEntity(int, int);
 int __cdecl gm_ComputeWerbungSteps(int, int);
@@ -39,10 +40,10 @@ void __cdecl he_StepCourtshipAction(char* e)
 {
 	char* fill_dst;
 	int fill_len;
-	unsigned char* a;
-	unsigned char* b;
-	unsigned char* pa;
-	unsigned char* pb;
+	ENTITY_SLOT* a;
+	ENTITY_SLOT* b;
+	ENTITY_SLOT* pa;
+	ENTITY_SLOT* pb;
 	unsigned char* rec;
 	void* hit;
 	int v;
@@ -59,7 +60,7 @@ void __cdecl he_StepCourtshipAction(char* e)
 	if ((e[0x78] & 4) != 0) {
 		return;
 	}
-	if (a == 0 || b == 0 || a[9] == b[9]) {
+	if (a == 0 || b == 0 || a->gender.u8 == b->gender.u8) {
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
 		*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
@@ -76,16 +77,16 @@ void __cdecl he_StepCourtshipAction(char* e)
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
 			*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
-			io_FormatTextBuffer(text, 0x42f6, *(unsigned short*) b);
-			he_PostEntityMessage(*(int*) (a + 4), *(int*) (a + 4), text, 1, 0x5f4, 0);
+			io_FormatTextBuffer(text, 0x42f6, b->entity_index.u16);
+			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, text, 1, 0x5f4, 0);
 			return;
 		}
 		if (v == -0x406) {
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
 			*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
-			io_FormatTextBuffer(text, 0x42f7, *(unsigned short*) b);
-			he_PostEntityMessage(*(int*) (a + 4), *(int*) (a + 4), text, 1, 0x5f4, 0);
+			io_FormatTextBuffer(text, 0x42f7, b->entity_index.u16);
+			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, text, 1, 0x5f4, 0);
 			return;
 		}
 		if (v == -0x400 || v == -0x401 || v == -0x402) {
@@ -93,22 +94,22 @@ void __cdecl he_StepCourtshipAction(char* e)
 		}
 		if (v != -0x403) {
 			if (v == 0) {
-				if (a[2] == 6) {
-					pa = gm_LookupEntityRecordById(*(int*) (b + 0x60));
-					if (pa != 0 && pa[8] > 0 && b[2] != 5) {
-						io_FormatTextBuffer(line, 0x1ceb, *(unsigned short*) pa, *(unsigned short*) a);
+				if (a->entity_state.u8 == 6) {
+					pa = gm_LookupEntityRecordById(b->f_60);
+					if (pa != 0 && pa->health.u8 > 0 && b->entity_state.u8 != 5) {
+						io_FormatTextBuffer(line, 0x1ceb, pa->entity_index.u16, a->entity_index.u16);
 						io_FormatTextBuffer(line + strlen(line), 0x1cec);
-						io_FormatTextBuffer(line + strlen(line), 0x1cf2, *(unsigned short*) b);
+						io_FormatTextBuffer(line + strlen(line), 0x1cf2, b->entity_index.u16);
 						io_FormatTextBuffer(line + strlen(line), 0x1ced);
-						io_FormatTextBuffer(line + strlen(line), 0x1cf0, *(unsigned short*) pa);
+						io_FormatTextBuffer(line + strlen(line), 0x1cf0, pa->entity_index.u16);
 					} else {
-						io_FormatTextBuffer(line, 0x1ceb, *(unsigned short*) b, *(unsigned short*) a);
+						io_FormatTextBuffer(line, 0x1ceb, b->entity_index.u16, a->entity_index.u16);
 						io_FormatTextBuffer(line + strlen(line), 0x1cec);
 						io_FormatTextBuffer(line + strlen(line), 0x1cf1);
 						io_FormatTextBuffer(line + strlen(line), 0x1ced);
-						io_FormatTextBuffer(line + strlen(line), 0x1cf0, *(unsigned short*) b);
+						io_FormatTextBuffer(line + strlen(line), 0x1cf0, b->entity_index.u16);
 					}
-					he_PostEntityMessage(*(int*) (a + 4), *(int*) (a + 4), line, 1, 0x5f4, 0);
+					he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, line, 1, 0x5f4, 0);
 				}
 				*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 				goto Lsend;
@@ -123,12 +124,12 @@ void __cdecl he_StepCourtshipAction(char* e)
 				*(int*) (e + 0x84) = cm_SendSetHE(1, e);
 				return;
 			}
-			if (a[2] == 6) {
+			if (a->entity_state.u8 == 6) {
 				io_FormatTextBuffer(line, 0x1cf3);
-				io_FormatTextBuffer(line + strlen(line), 0x1cf4, *(unsigned short*) b, 0x5d,
+				io_FormatTextBuffer(line + strlen(line), 0x1cf4, b->entity_index.u16, 0x5d,
 				    (int) e[0xb9] - (int) e[0xb8], 0x5d);
-				he_PostEntityMessage(*(int*) (a + 4), *(int*) (a + 4), line, 0, 0x5f4, 0);
-			} else if (a[2] == 5) {
+				he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, line, 0, 0x5f4, 0);
+			} else if (a->entity_state.u8 == 5) {
 				e[0xb8] = e[0xb8] + (char) gm_RandomMod(2) + 1;
 			} else if (gm_RandomMod(4) == 0) {
 				e[0xb8] = e[0xb8] + 1;
@@ -137,42 +138,42 @@ void __cdecl he_StepCourtshipAction(char* e)
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0x18, 0, 0);
 			*(unsigned short*) (e + 0x56) = 8;
 			e[0xba] = 1;
-			he_RollTripletEventScores(e, a, b);
+			he_RollTripletEventScores(e, (unsigned char *) a, (unsigned char *) b);
 			*(int*) (e + 0x84) = -1;
 			cm_SendSetHE(0, e);
 			return;
 		}
-		if (a[2] != 6) {
+		if (a->entity_state.u8 != 6) {
 			goto Lneg;
 		}
-		pa = gm_LookupEntityRecordById(*(int*) (b + 0x60));
-		pb = gm_LookupEntityRecordById(*(int*) (b + 0x5c));
-		if (pa != 0 && pa[8] > 0 && b[2] != 5) {
-			io_FormatTextBuffer(line, 0x1ceb, *(unsigned short*) pa, *(unsigned short*) a);
+		pa = gm_LookupEntityRecordById(b->f_60);
+		pb = gm_LookupEntityRecordById(b->f_5c);
+		if (pa != 0 && pa->health.u8 > 0 && b->entity_state.u8 != 5) {
+			io_FormatTextBuffer(line, 0x1ceb, pa->entity_index.u16, a->entity_index.u16);
 			io_FormatTextBuffer(line + strlen(line), 0x1cee);
-			io_FormatTextBuffer(line + strlen(line), 0x1cf2, *(unsigned short*) b);
-			io_FormatTextBuffer(line + strlen(line), 0x1cef, *(unsigned short*) pb);
-			io_FormatTextBuffer(line + strlen(line), 0x1cf0, *(unsigned short*) pa);
+			io_FormatTextBuffer(line + strlen(line), 0x1cf2, b->entity_index.u16);
+			io_FormatTextBuffer(line + strlen(line), 0x1cef, pb->entity_index.u16);
+			io_FormatTextBuffer(line + strlen(line), 0x1cf0, pa->entity_index.u16);
 		} else {
-			io_FormatTextBuffer(line, 0x1ceb, *(unsigned short*) b, *(unsigned short*) a);
+			io_FormatTextBuffer(line, 0x1ceb, b->entity_index.u16, a->entity_index.u16);
 			io_FormatTextBuffer(line + strlen(line), 0x1cee);
 			io_FormatTextBuffer(line + strlen(line), 0x1cf1);
-			io_FormatTextBuffer(line + strlen(line), 0x1cef, *(unsigned short*) pb);
-			io_FormatTextBuffer(line + strlen(line), 0x1cf0, *(unsigned short*) b);
+			io_FormatTextBuffer(line + strlen(line), 0x1cef, pb->entity_index.u16);
+			io_FormatTextBuffer(line + strlen(line), 0x1cf0, b->entity_index.u16);
 		}
-		he_PostEntityMessage(*(int*) (a + 4), *(int*) (a + 4), line, 1, 0x5f4, 0);
+		he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, line, 1, 0x5f4, 0);
 		goto Lneg;
 	case 1:
 		cm_SendLogAction(g_6a5a48);
-		cm_BeginPacketFieldDelta(b, *(int*) (b + 4));
-		cm_AppendPacketFieldDelta(4, 1, 0x5c, a + 4);
-		cm_AppendPacketFieldDelta(2, 1, 0x50, a + 0x50);
+		cm_BeginPacketFieldDelta(b, b->entity_id.s32);
+		cm_AppendPacketFieldDelta(4, 1, 0x5c, ((unsigned char *) a) + 4);
+		cm_AppendPacketFieldDelta(2, 1, 0x50, ((unsigned char *) a) + 0x50);
 		cm_RequestChangeAttribute();
-		cm_BeginPacketFieldDelta(a, *(int*) (a + 4));
-		cm_AppendPacketFieldDelta(4, 1, 0x5c, b + 4);
+		cm_BeginPacketFieldDelta(a, a->entity_id.s32);
+		cm_AppendPacketFieldDelta(4, 1, 0x5c, ((unsigned char *) b) + 4);
 		cm_RequestChangeAttribute();
-		cm_RequestChangeBits(*(int*) (b + 4), 0x1c8, 4, 0x40000, 0);
-		cm_RequestChangeBits(*(int*) (a + 4), 0x1c8, 4, 0x40000, 0);
+		cm_RequestChangeBits(b->entity_id.s32, 0x1c8, 4, 0x40000, 0);
+		cm_RequestChangeBits(a->entity_id.s32, 0x1c8, 4, 0x40000, 0);
 		cm_SendTraceEnd(g_6a5a48);
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 1, 0);
@@ -186,17 +187,17 @@ void __cdecl he_StepCourtshipAction(char* e)
 		*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
 		return;
 	case 5:
-		if ((*(int*) (a + 0x5c) == *(int*) (b + 4)) & (*(int*) (b + 0x5c) == *(int*) (a + 4))) {
-		cm_RequestCopyEntityData(*(int*) (a + 4), *(int*) (b + 4), 0x7f - gm_EntityRelationMatrix[*(unsigned short*) a][*(unsigned short*) b], 1);
-		cm_RequestCopyEntityData(*(int*) (b + 4), *(int*) (a + 4), 0x7f - gm_EntityRelationMatrix[*(unsigned short*) b][*(unsigned short*) a], 1);
-		if (a[2] == 6 || a[2] == 5) {
+		if ((a->f_5c == b->entity_id.s32) & (b->f_5c == a->entity_id.s32)) {
+		cm_RequestCopyEntityData(a->entity_id.s32, b->entity_id.s32, 0x7f - gm_EntityRelationMatrix[a->entity_index.u16][b->entity_index.u16], 1);
+		cm_RequestCopyEntityData(b->entity_id.s32, a->entity_id.s32, 0x7f - gm_EntityRelationMatrix[b->entity_index.u16][a->entity_index.u16], 1);
+		if (a->entity_state.u8 == 6 || a->entity_state.u8 == 5) {
 			pb = a;
-			if (a[9] != 1) {
+			if (a->gender.u8 != 1) {
 				pb = b;
 			}
-			io_FormatTextBuffer(buf, 0x1d31, *(unsigned short*) b);
-			he_PostEntityMessage(*(int*) (a + 4), *(int*) (a + 4), buf, 0, 0x5f4, 0);
-			cm_RequestChangeFloat(*(int*) (pb + 4), 0x7c, g_664174 - *(float*) (pb + 0x7c));
+			io_FormatTextBuffer(buf, 0x1d31, b->entity_index.u16);
+			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5f4, 0);
+			cm_RequestChangeFloat(pb->entity_id.s32, 0x7c, g_664174 - pb->f_7c.f32);
 		}
 		if (gv_FindGraveyardWorkerSlot((int) b, &rec, &hit) != 0) {
 			v = gv_GetEntryIndexByKind(*(int*) (rec + 0x65), hit);
@@ -221,8 +222,8 @@ void __cdecl he_StepCourtshipAction(char* e)
 			add ecx, ebx
 			rep stosb
 		}
-		*(int*) (msg + 0x34) = *(int*) (a + 4);
-		*(int*) (msg + 0x38) = *(int*) (b + 4);
+		*(int*) (msg + 0x34) = a->entity_id.s32;
+		*(int*) (msg + 0x38) = b->entity_id.s32;
 		*(int*) (msg + 0x18) = gm_GameTime.a;
 		msg[8] = 6;
 		msg[0x26] = 0xb2;
@@ -247,44 +248,44 @@ void __cdecl he_StepCourtshipAction(char* e)
 		cm_SendAllocCutscene(msg);
 		return;
 		}
-		if (a[2] != 6) {
+		if (a->entity_state.u8 != 6) {
 			goto Lneg;
 		}
-		pa = gm_LookupEntityRecordById(*(int*) (b + 0x60));
-		pb = gm_LookupEntityRecordById(*(int*) (b + 0x5c));
-		if (pa != 0 && pa[8] > 0 && b[2] != 5) {
-			io_FormatTextBuffer(line, 0x1ceb, *(unsigned short*) pa, *(unsigned short*) a);
+		pa = gm_LookupEntityRecordById(b->f_60);
+		pb = gm_LookupEntityRecordById(b->f_5c);
+		if (pa != 0 && pa->health.u8 > 0 && b->entity_state.u8 != 5) {
+			io_FormatTextBuffer(line, 0x1ceb, pa->entity_index.u16, a->entity_index.u16);
 			io_FormatTextBuffer(line + strlen(line), 0x1cee);
-			io_FormatTextBuffer(line + strlen(line), 0x1cf2, *(unsigned short*) b);
-			io_FormatTextBuffer(line + strlen(line), 0x1cef, *(unsigned short*) pb);
-			io_FormatTextBuffer(line + strlen(line), 0x1cf0, *(unsigned short*) pa);
+			io_FormatTextBuffer(line + strlen(line), 0x1cf2, b->entity_index.u16);
+			io_FormatTextBuffer(line + strlen(line), 0x1cef, pb->entity_index.u16);
+			io_FormatTextBuffer(line + strlen(line), 0x1cf0, pa->entity_index.u16);
 		} else {
-			io_FormatTextBuffer(line, 0x1ceb, *(unsigned short*) b, *(unsigned short*) a);
+			io_FormatTextBuffer(line, 0x1ceb, b->entity_index.u16, a->entity_index.u16);
 			io_FormatTextBuffer(line + strlen(line), 0x1cee);
 			io_FormatTextBuffer(line + strlen(line), 0x1cf1);
-			io_FormatTextBuffer(line + strlen(line), 0x1cef, *(unsigned short*) pb);
-			io_FormatTextBuffer(line + strlen(line), 0x1cf0, *(unsigned short*) b);
+			io_FormatTextBuffer(line + strlen(line), 0x1cef, pb->entity_index.u16);
+			io_FormatTextBuffer(line + strlen(line), 0x1cf0, b->entity_index.u16);
 		}
-		he_PostEntityMessage(*(int*) (a + 4), *(int*) (a + 4), line, 1, 0x5f4, 0);
+		he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, line, 1, 0x5f4, 0);
 		goto Lneg;
 	default:
 		return;
 	}
 tail:
 	if ((e[0x78] & 2) != 0) {
-		if (b != 0 && (*(int*) (b + 0x1c8) & 0x40000) != 0) {
+		if (b != 0 && (b->f_1c8.s32 & 0x40000) != 0) {
 			if (a != 0) {
 				goto tail_locked;
 			}
-			cm_RequestChangeBits(*(int*) (b + 4), 0x1c8, 4, 0, 0x40000);
+			cm_RequestChangeBits(b->entity_id.s32, 0x1c8, 4, 0, 0x40000);
 			goto tail_done;
 		}
 		if (a == 0) {
 			goto tail_done;
 		}
 tail_locked:
-		if ((*(int*) (a + 0x1c8) & 0x40000) != 0 && b == 0) {
-			cm_RequestChangeBits(*(int*) (a + 4), 0x1c8, 4, 0, 0x40000);
+		if ((a->f_1c8.s32 & 0x40000) != 0 && b == 0) {
+			cm_RequestChangeBits(a->entity_id.s32, 0x1c8, 4, 0, 0x40000);
 		}
 	}
 tail_done:

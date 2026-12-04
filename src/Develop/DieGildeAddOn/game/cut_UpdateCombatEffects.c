@@ -1,6 +1,7 @@
 #include <math.h>
 
 /* SIZE 0x4 */
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	unsigned char r;
 	unsigned char g;
@@ -30,7 +31,7 @@ void __cdecl d3_ChangeObjectTransparency(char*, char*, V43a3f0);
 int __cdecl gm_EntitiesDifferByOwnerPtr(char*, char*);
 float __cdecl gm_CalcEntityFlatDistance(char*, char*);
 char* __cdecl gm_FindEntitySlot(char*);
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
 int __cdecl CompareVector3WithinTolerance(float*, float*, float);
 float __cdecl d3_ComputeYawToTarget(char*, float*);
 void __cdecl d3_SetObjectEulerRotation(char*, int, float, int);
@@ -51,7 +52,7 @@ void __cdecl cut_UpdateCombatEffects(void)
 	char* o;
 	char* e34;
 	char* g34;
-	char* g;
+	ENTITY_SLOT* g;
 	char* s;
 	unsigned int num;
 	float v;
@@ -111,17 +112,17 @@ void __cdecl cut_UpdateCombatEffects(void)
 			} else {
 				best = 999999.0f;
 				for (q = ch_ContextCharacters; (int) q < (int) &ch_ContextCharacters[32]; q++) {
-					g = *q;
+					g = (ENTITY_SLOT*) *q;
 					if (g == 0) {
 						continue;
 					}
-					if (gm_EntitiesDifferByOwnerPtr(e, g) == 0) {
+					if (gm_EntitiesDifferByOwnerPtr(e, (char *) g) == 0) {
 						continue;
 					}
-					if (*(char*) (g + 8) == 0) {
+					if (g->health.c == 0) {
 						continue;
 					}
-					v = gm_CalcEntityFlatDistance(e, *(char**) (*(char**) (g + 0x184) + 0x34));
+					v = gm_CalcEntityFlatDistance(e, *(char**) (g->f_184.p + 0x34));
 					if (v < 100.0f) {
 						found = 1;
 						if (v < best) {
@@ -156,10 +157,10 @@ void __cdecl cut_UpdateCombatEffects(void)
 			if (g != 0) {
 				o = *(char**) (e + 0x184);
 				e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
-				g34 = *(char**) (*(char**) (g + 0x184) + 0x34);
+				g34 = *(char**) (g->f_184.p + 0x34);
 				if (CompareVector3WithinTolerance((float*) (e34 + 0x4c), (float*) (g34 + 0x4c), 10.0f) == 0) {
 					e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
-					g34 = *(char**) (*(char**) (g + 0x184) + 0x34);
+					g34 = *(char**) (g->f_184.p + 0x34);
 					v = d3_ComputeYawToTarget(e34, (float*) (g34 + 0x4c));
 					o = *(char**) (e + 0x184);
 					s = (char*) *(int*) (o + 0x128);

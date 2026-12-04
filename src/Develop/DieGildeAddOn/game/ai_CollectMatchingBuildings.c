@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern int g_6643d8[];
 extern unsigned char* g_entity_ptr;
 
@@ -15,7 +16,7 @@ int __cdecl ai_CollectMatchingBuildings(unsigned short* actor, int arg1, int arg
 	int buf[20];
 	int limit;
 	int count;
-	int bldEntry;
+	BUILDING_RECORD* bldEntry;
 	int i;
 	int idx;
 	float favor;
@@ -38,20 +39,20 @@ int __cdecl ai_CollectMatchingBuildings(unsigned short* actor, int arg1, int arg
 			if (i == 0) {
 				break;
 			}
-			bldEntry = (int) &g_entity_ptr[idx * 169];
-			if (*(char*) bldEntry == 0) {
+			bldEntry = (BUILDING_RECORD*) &g_entity_ptr[idx * 169];
+			if (bldEntry->type.c == 0) {
 				goto next;
 			}
-			if (ai_MatchesBuildingFilter(actor, buf, bldEntry) == 0) {
+			if (ai_MatchesBuildingFilter(actor, buf, (int) bldEntry) == 0) {
 				goto next;
 			}
 			if (flag != 0) {
-				favor = gm_CalcEntityFavor(*(unsigned short*) (bldEntry + 0x27), *actor, 1);
+				favor = gm_CalcEntityFavor(bldEntry->slot_index.u16, *actor, 1);
 				if (favor < *(float*) (buf + 0x11) || favor > *(float*) (buf + 0x11)) {
 					goto next;
 				}
 			}
-			entityIds[count] = *(int*) (bldEntry + 1);
+			entityIds[count] = bldEntry->entity_id.s32;
 			count++;
 next:
 			i--;

@@ -1,3 +1,4 @@
+#include "Develop/Units/d2.v1/d2_shape_entry.h"
 #if defined(REBREW_GOLDDE)
 #define MEASURE_TRACKING (*(int*) 0x627b8c)
 #else
@@ -7,7 +8,7 @@
 #include <string.h>
 
 void* __cdecl d2_GetResourceData(int idx);
-char* __cdecl d2_GetBankEntry(char* p, int i);
+D2_SHAPE_ENTRY* __cdecl d2_GetBankEntry(char* p, int i);
 
 /* ADDRESS: GOLDTL 0x0046b520 */
 /* ADDRESS: GOLDDE 0x0045eba0 */
@@ -18,7 +19,7 @@ int __cdecl d2_MeasureTextWidth(char* inputText, int fontId)
 	int i;
 	char c;
 	void* tbl;
-	char* entry;
+	D2_SHAPE_ENTRY* entry;
 
 	total = 0;
 	len = strlen(inputText);
@@ -28,11 +29,11 @@ int __cdecl d2_MeasureTextWidth(char* inputText, int fontId)
 		if (c != '~') {
 			entry = d2_GetBankEntry((char*) tbl, (unsigned char) c);
 			if (i != 0 && inputText[i - 1] != ' ')
-				total -= *(unsigned short*) (entry + 0x11);
+				total -= entry->f_11;
 			if (c != ' ')
-				total += *(unsigned short*) (entry + 0x15) + MEASURE_TRACKING;
+				total += entry->f_15 + MEASURE_TRACKING;
 			else
-				total += *(unsigned short*) (entry + 0x15) + g_67d380 + MEASURE_TRACKING;
+				total += entry->f_15 + g_67d380 + MEASURE_TRACKING;
 		}
 	}
 	return MEASURE_TRACKING + total;

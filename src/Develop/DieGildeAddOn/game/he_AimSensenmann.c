@@ -2,6 +2,7 @@
 
 
 // SIZE 0x10
+#include "Develop/DieGildeAddOn/game/building_record.h"
 struct vec4 {
 	float x;
 	float y;
@@ -26,7 +27,7 @@ float __cdecl d3_WrapYawDelta(struct vec4*, char*);
 /* ADDRESS: GOLDDE 0x0053ed30 */
 int __cdecl he_AimSensenmann(char* u)
 {
-	char* x;
+	BUILDING_RECORD* x;
 	struct vec4 b;
 	struct vec4 a;
 	struct vec4 d;
@@ -38,10 +39,10 @@ int __cdecl he_AimSensenmann(char* u)
 	c = *(char**) (u + 0xc8);
 	if (c != 0 && *(char**) (c + 0x1cc) != 0 && *(char**) (*(char**) (c + 0x1cc) + SENSEN_MODEL_READY_OFF) != 0) {
 		gm_ResolveEntityById((void**) (&x), 0, 0, *(int*) (u + 0xb4));
-		if (x != 0 && *(char**) (x + 0x61) != 0 && *(char**) (*(char**) (x + 0x61) + 0x1cc) != 0
-		    && *(char**) (*(char**) (*(char**) (x + 0x61) + 0x1cc) + SENSEN_MODEL_READY_OFF) != 0) {
-			d3_TransformPoint(*(char**) (x + 0x61), *(char**) (x + 0x61) + 0x4c, &a);
-			a.y = (a.y + *(float*) (*(char**) (*(char**) (*(char**) (x + 0x61) + 0x1cc) + SENSEN_MODEL_READY_OFF) + 0x1d4)) + g_665ea0;
+		if (x != 0 && x->f_61.p != 0 && *(char**) (x->f_61.p + 0x1cc) != 0
+		    && *(char**) (*(char**) (x->f_61.p + 0x1cc) + SENSEN_MODEL_READY_OFF) != 0) {
+			d3_TransformPoint(x->f_61.p, x->f_61.p + 0x4c, &a);
+			a.y = (a.y + *(float*) (*(char**) (*(char**) (x->f_61.p + 0x1cc) + SENSEN_MODEL_READY_OFF) + 0x1d4)) + g_665ea0;
 			d3_TransformPoint(*(char**) (u + 0xc8), *(char**) (u + 0xc8) + 0x4c, &b);
 			d.x = a.x - b.x;
 			d.y = a.y - b.y;

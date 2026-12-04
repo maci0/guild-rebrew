@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern double dbl_10;
 extern float g_664138;
 extern float g_664160;
@@ -20,7 +21,7 @@ int __cdecl ai_StartSpionage(int code, short* target, int zero, char* out1, char
 	int idx;
 	int rnd;
 	int thr;
-	char* p;
+	ENTITY_SLOT* p;
 	int score;
 	float first;
 
@@ -33,9 +34,9 @@ int __cdecl ai_StartSpionage(int code, short* target, int zero, char* out1, char
 	if (ai_SelectRankedCandidates(target, 1, &mask, 0, (float) ((double) (gm_RandomMod(0x19) & 0xffff) + 10.0), &idx) == 0) {
 		return 0;
 	}
-	p = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned short) idx];
+	p = (ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned short) idx];
 	first = (float) gm_CalcPersonWealth(*target) * g_664138;
-	score = (int) ((float) (int) ((float) gm_CalcPersonWealth(*(unsigned short*) p) * g_664138 + first) * ((float) rnd * g_664188 + 1.0f));
+	score = (int) ((float) (int) ((float) gm_CalcPersonWealth(p->entity_index.u16) * g_664138 + first) * ((float) rnd * g_664188 + 1.0f));
 	if ((float) thr * g_664160 < (float) score) {
 		return 0;
 	}
@@ -43,7 +44,7 @@ int __cdecl ai_StartSpionage(int code, short* target, int zero, char* out1, char
 		return 0;
 	}
 	*out1 = 7;
-	*(int*) (out1 + 4) = *(int*) (p + 4);
+	*(int*) (out1 + 4) = p->entity_id.s32;
 	*(int*) (out1 + 8) = 1;
 	*(int*) (out1 + 0x10) = score;
 	*out2 = 0;

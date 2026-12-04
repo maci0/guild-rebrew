@@ -1,6 +1,7 @@
 /* Session cutscene command: resolves up to four participant entities, builds
  * the cutscene dialog and runs its message loop until the user leaves it. */
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* d2_CurrentWindow;
 extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -31,7 +32,7 @@ void __cdecl d2_DestroyForm(int);
 #endif
 /* ADDRESS: GOLDTL 0x004dc3a0 */
 /* ADDRESS: GOLDDE 0x004c8e70 */
-int __cdecl cut_ShowSessionDialog(char* a0, int a1, int* entityIds, int* a3)
+int __cdecl cut_ShowSessionDialog(char* a0, ENTITY_SLOT* a1, int* entityIds, int* a3)
 {
 	char info[0x18];
 	char buf[24];
@@ -66,15 +67,15 @@ int __cdecl cut_ShowSessionDialog(char* a0, int a1, int* entityIds, int* a3)
 	if (found == 0) {
 		return -1;
 	}
-	result = ai_SelectOfficeCandidate(a0, a1, entityIds, &ret);
+	result = ai_SelectOfficeCandidate(a0, (int) a1, entityIds, &ret);
 	gui = d2_LoadForm(0, 0, (char*) ADDR_68C340);
 	d2_CenterForm(gui, 1);
 	d2_SetForm(gui, 0);
 	if (n < 2) {
-		io_AppendText((char*) (0x12dc), *(unsigned short*) a1, *(unsigned short*) a1,
+		io_AppendText((char*) (0x12dc), a1->entity_index.u16, a1->entity_index.u16,
 		    (*(int*) (info + 8) & 0xff) + 0x253);
 	} else {
-		io_AppendText((char*) (0x12dd), *(unsigned short*) a1, *(unsigned short*) a1,
+		io_AppendText((char*) (0x12dd), a1->entity_index.u16, a1->entity_index.u16,
 		    (*(int*) (info + 8) & 0xff) + 0x253);
 	}
 	for (i = 0; i < found; i++) {

@@ -1,6 +1,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
 
 struct blk14_509050 {
@@ -25,7 +26,7 @@ void __cdecl gm_PackGameTime(int* src, char* dst);
 /* ADDRESS: GOLD 0x506000 */
 /* ADDRESS: GOLDTL 0x00509050 */
 /* ADDRESS: GOLDDE 0x004f41d0 */
-void __cdecl gm_GetEntityDate(char* entity, PACKED_TIME509050* out)
+void __cdecl gm_GetEntityDate(ENTITY_SLOT* entity, PACKED_TIME509050* out)
 {
 	struct blk14_509050 time;
 	PACKED_TIME509050 packed;
@@ -36,13 +37,13 @@ void __cdecl gm_GetEntityDate(char* entity, PACKED_TIME509050* out)
 	time.c = gm_GameTimeSliceDword;
 	time.d = gm_GameTimeTailWord;
 	year = *(int*) &gm_GameTime;
-	if (entity[8] == 0) {
-		year = *(short*) (entity + 0x28);
+	if (entity->health.c == 0) {
+		year = entity->season_born;
 	}
-	year -= *(unsigned short*) (entity + 0xa);
+	year -= entity->profession_type;
 	time.a = year;
 	gm_PackGameTime(&time.a, (char*) &packed);
-	seed = *(unsigned int*) (entity + 0x30) ^ packed.year;
+	seed = entity->f_30 ^ packed.year;
 	packed.month = (unsigned char) (((seed >> 3) % 13 + year % 11) % 12 + 1);
 	packed.day = (unsigned char) ((seed >> 5) % 28 + 1);
 	*out = packed;

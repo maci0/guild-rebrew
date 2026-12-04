@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Req {
 	int id;
 	unsigned short x4;
@@ -43,7 +44,7 @@ extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_HasActiveSpecialObject(void*, int);
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 char* __cdecl gm_AddObjekt(void);
@@ -59,7 +60,7 @@ void __cdecl cm_SendCopyEntityData(Packet*);
 /* ADDRESS: GOLDDE 0x004a8130 */
 int __cdecl gm_HandleMsg2aSendAction31(Req* r)
 {
-	char* o;
+	ENTITY_SLOT* o;
 	float dist;
 	char* list[8];
 	char buf[0x200];
@@ -79,7 +80,7 @@ int __cdecl gm_HandleMsg2aSendAction31(Req* r)
 	if (gm_HasActiveSpecialObject(o, 0x290) != 0) {
 		return 0x400;
 	}
-	e = gm_StartFilteredEntitySearch(1, 3, *(unsigned short*) o);
+	e = gm_StartFilteredEntitySearch(1, 3, o->entity_index.u16);
 	if (e == 0) {
 		return 0x400;
 	}
@@ -113,18 +114,18 @@ int __cdecl gm_HandleMsg2aSendAction31(Req* r)
 	if (building == 0 || player == 0) {
 		return 0x400;
 	}
-	dist = gm_CalcEntityFavor(*(unsigned short*) o, *(unsigned short*) player, 1);
+	dist = gm_CalcEntityFavor(o->entity_index.u16, *(unsigned short*) player, 1);
 	if (!((float) gm_RandomMod(50) > dist)) {
 		return 0x400;
 	}
 	io_FormatTextBuffer(buf, r->x4 + 0x12e7, (player[9] ? 0x230 : 0x20d) + *(unsigned char*) (player + 0x165),
 		*(unsigned short*) player, building);
-	he_PostEntityMessage(*(int*) (o + 4), *(int*) (o + 4), buf, strlen(buf) > 0x100, 0x603, 0);
+	he_PostEntityMessage(o->entity_id.s32, o->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	{
 		Packet msg;
 
 		memset(&msg, 0, sizeof(msg));
-		msg.x8 = *(int*) (o + 4);
+		msg.x8 = o->entity_id.s32;
 		msg.xc = *(int*) (building + 1);
 		msg.x28 = (*(int*)&gm_GameTime);
 		msg.x2c = (*(int*)&gm_GameTimeHour);

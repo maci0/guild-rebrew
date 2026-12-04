@@ -1,13 +1,14 @@
 
 
 
-char* __cdecl gm_FindRecordById(int);
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+OBJECT_INSTANCE* __cdecl gm_FindRecordById(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDDE 0x004bb650 */
 int __cdecl cm_ExClearObjektResources(char* packet, char* reply)
 {
-	char* node;
+	OBJECT_INSTANCE* node;
 
 	if (reply != 0) {
 		reply[0] = 2;
@@ -18,9 +19,9 @@ int __cdecl cm_ExClearObjektResources(char* packet, char* reply)
 	if (node == 0) {
 		return -1;
 	}
-	if (*(int*) (node + 0x29) != 0) {
-		rt_FreeRoutePoints(*(char**) (node + 0x29));
-		*(int*) (node + 0x29) = 0;
+	if (node->f_29.s32 != 0) {
+		rt_FreeRoutePoints(node->f_29.p);
+		node->f_29.s32 = 0;
 	}
 	if (reply != 0) {
 		*reply = 1;

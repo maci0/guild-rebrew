@@ -2,8 +2,9 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 int __cdecl cm_EnqueueClientPacket(void* p);
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordIn32SlotTable(int id);
 
 /* ADDRESS: GOLDTL 0x004c6940 */
 /* ADDRESS: GOLDDE 0x004b4140 */
@@ -12,7 +13,7 @@ int __cdecl cm_SendCutCommand55(void* entity, int kind, void* data)
 	char buf[0x9c];
 	char* sceneObj;
 	char* transform;
-	char* target;
+	ENTITY_SLOT* target;
 
 	*(int*) (buf + 0x10) = *cut_ActiveCutscene;
 	buf[0] = 0x55;
@@ -32,7 +33,7 @@ int __cdecl cm_SendCutCommand55(void* entity, int kind, void* data)
 			if (kind == 2) {
 				target = gm_LookupEntityRecordIn32SlotTable(*(int*) (buf + 0x45));
 				if (target != 0) {
-					*(int*) (buf + 0x5d) = *(int*) (target + 0x24);
+					*(int*) (buf + 0x5d) = target->f_24;
 				}
 			}
 		}

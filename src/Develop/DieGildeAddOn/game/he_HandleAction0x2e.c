@@ -2,10 +2,11 @@
 
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
 
 int __cdecl cm_GetCommandStatus(int);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
@@ -16,8 +17,8 @@ void __cdecl he_FreeAction(char*);
 void __cdecl he_HandleAction0x2e(char* u)
 {
 	char text[0x100];
-	char* a;
-	char* b;
+	ENTITY_SLOT* a;
+	ENTITY_SLOT* b;
 
 	if (*(int*) (u + 0x70) != -1 && *(int*) (u + 0x70) != -2) {
 		if (u[0x78] & 4) {
@@ -38,8 +39,8 @@ void __cdecl he_HandleAction0x2e(char* u)
 			return;
 		}
 		if (u[0x78] & 2) {
-			io_FormatTextBuffer(text, 0x175d, *(unsigned short*) a);
-			he_PostEntityMessage(*(int*) (b + 4), -1, text, 0, 0x5fa, 0);
+			io_FormatTextBuffer(text, 0x175d, a->entity_index.u16);
+			he_PostEntityMessage(b->entity_id.s32, -1, text, 0, 0x5fa, 0);
 		}
 		*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);

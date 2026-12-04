@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #if defined(REBREW_GOLDDE)
 #define CARDGAME_CHANCE_SCALE (0x617068)
 #define CARDGAME_SELECTED_ACTION (0x627b78)
@@ -30,7 +31,7 @@
 #define B(a) (*(unsigned char *)(a))
 #define W(a) (*(unsigned short *)(a))
 #define F(a) (*(float *)(a))
-short *__cdecl gm_GetEntityTableEntry(char *);
+ENTITY_TABLE_ENTRY*__cdecl gm_GetEntityTableEntry(char *);
 int __cdecl gm_CalcPersonWealth(unsigned short);
 int __cdecl gm_AmountToUnits(int, unsigned char);
 int __cdecl gm_ConvertUnitsToAmount(int, int);
@@ -61,16 +62,16 @@ int __cdecl gm_ReplaceActivePlayerCardSlot(int);
 int __cdecl d2_RunCardGameDialog(void)
 {
     char text[256], prompt[256];
-    char *entry;
+    ENTITY_TABLE_ENTRY* entry;
     int money, dialog, previous, choice, control;
     unsigned short flags;
 
     previous = -1;
-    entry = (char *)gm_GetEntityTableEntry(gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c);
+    entry = gm_GetEntityTableEntry(gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c);
     if (!entry) return 0;
     money = gm_AmountToUnits(gm_CalcPersonWealth(gm_LocalPlayerSlot), gm_ActiveTownIndex);
-    if (gm_RandomFloat01() < *(float *)(entry + 0x60) && W(CARDGAME_TIME) > 11 && money >= 10000) {
-    *(float *)(entry + 0x60) = *(float *)(entry + 0x60) * F(CARDGAME_CHANCE_SCALE) - g_662a3c;
+    if (gm_RandomFloat01() < entry->f_60 && W(CARDGAME_TIME) > 11 && money >= 10000) {
+    entry->f_60 = entry->f_60 * F(CARDGAME_CHANCE_SCALE) - g_662a3c;
     B(CARDGAME_RESET_INPUT) = 0;
     if (!d2_OpenPokerDialog()) return 0;
     if (!gm_InitCardGame(gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c, (void *)CARDGAME_ROUND)) {

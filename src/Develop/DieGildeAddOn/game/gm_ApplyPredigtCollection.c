@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 // SIZE 0x21c
@@ -46,7 +47,7 @@ void __cdecl cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
 
 /* ADDRESS: GOLDTL 0x004fd4f0 */
 /* ADDRESS: GOLDDE 0x004e9020 */
-int __cdecl gm_ApplyPredigtCollection(char* building, PREDIGT_RESULT* out)
+int __cdecl gm_ApplyPredigtCollection(BUILDING_RECORD* building, PREDIGT_RESULT* out)
 {
 	float mult;
 	int count;
@@ -66,12 +67,12 @@ int __cdecl gm_ApplyPredigtCollection(char* building, PREDIGT_RESULT* out)
 	total = 0;
 	count = 0;
 	gm_FindRichestEntity((int*) &mult, &base);
-	if (*(unsigned short*) (building + 0x27) == 0xffff)
+	if (building->slot_index.u16 == 0xffff)
 		return 0;
-	me = &gm_EntitySlotTable[*(unsigned short*) (building + 0x27)];
+	me = &gm_EntitySlotTable[building->slot_index.u16];
 	gm_GetEntitySkill(me, 4);
 	gm_GetLawEntry(2, &st);
-	mult = gm_GetBuildingTechEffect(building, 9, 1) * 0.0125f + 1.0f;
+	mult = gm_GetBuildingTechEffect((char *) building, 9, 1) * 0.0125f + 1.0f;
 	for (i = 0; i < 768; i++) {
 		ent = &gm_EntitySlotTable[i];
 		if (ent->id == 0xffff || ent->kind == 6 || ent->kind == 7 || ent->kind == 8 || ent->kind >= 10)

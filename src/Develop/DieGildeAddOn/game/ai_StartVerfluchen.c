@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Kind {
 	unsigned char type;
 	char pad1[0x24c];
@@ -31,7 +32,7 @@ int __cdecl ai_StartVerfluchen(int action, unsigned short* entity, int a3, char*
 	int money;
 	unsigned char* e;
 	unsigned char* best;
-	char* p;
+	ENTITY_SLOT* p;
 
 	lvl = gm_CheckStatLevel(*entity, 0xe);
 	best_v = 0;
@@ -65,7 +66,7 @@ int __cdecl ai_StartVerfluchen(int action, unsigned short* entity, int a3, char*
 	lim = 0xf00500;
 	if (ai_SelectRankedCandidates(entity, 1, &lim, 0.0f, gm_RandomMod(0x20) + 25.0f, &id) == 0)
 		return 0;
-	p = ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id]);
+	p = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id]);
 	money = (int) (gm_SumQueryEntryValues(*(int*) ((char*) entity + 0x178), (*(char*)&gm_ActiveTownIndex)) * 0.25f);
 	gm_CalcPersonWealth(*entity);
 	for (n = best_v - 1; n > 0; n--) {
@@ -75,7 +76,7 @@ int __cdecl ai_StartVerfluchen(int action, unsigned short* entity, int a3, char*
 	if (n == 0)
 		return 0;
 	n = gm_RandomMod(n + 1);
-	*(int*) (out + 4) = *(int*) (p + 4);
+	*(int*) (out + 4) = p->entity_id.s32;
 	*(int*) (out + 0x10) = (n > 1 ? n : 1) * 32;
 	*(int*) (out + 0xc) = n;
 	out[0] = 7;

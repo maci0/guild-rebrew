@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int gm_GameTimeSliceDword;
 extern int gm_GameTime;
 extern short gm_GameTimeTailWord;
@@ -11,7 +12,7 @@ typedef struct BuildingRow552 {
 } BuildingRow552;
 
 int __cdecl gm_GetElapsedMinutes(void*, void*);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_StartFilteredEntitySearch(int, int, int);
 int __cdecl gm_FindNextFilteredEntity(void);
 int __cdecl gm_AddTime(void*, int, int, int);
@@ -43,7 +44,7 @@ void __cdecl he_RunTaschendieb(int event)
 	int v11;
 	char v12[1024];
 	int v13[5];
-	unsigned short* v14;
+	ENTITY_SLOT* v14;
 	int v15;
 	int* v16;
 	int v17;
@@ -72,7 +73,7 @@ void __cdecl he_RunTaschendieb(int event)
 				}
 				break;
 			}
-			v14 = (unsigned short*) gm_LookupEntityRecordById(
+			v14 = gm_LookupEntityRecordById(
 			    *(int*) (event + 0x8c + *(unsigned char*) (event + 0xd2) * 4));
 			v17 = *(unsigned char*) (event + 0xd2);
 			*(unsigned char*) (event + 0xd2) = *(unsigned char*) (event + 0xd2) + 1;
@@ -100,9 +101,9 @@ void __cdecl he_RunTaschendieb(int event)
 				v16 = (int*) (event + 0x8c);
 				v17 = 6;
 				do {
-					v14 = (unsigned short*) gm_LookupEntityRecordById(*v16);
+					v14 = gm_LookupEntityRecordById(*v16);
 					if (v14 != 0) {
-						v6 = (int) (*(unsigned char*) (v14 + 0x41)
+						v6 = (int) (v14->slot_name.u8[2]
 						    * 0.023809524f + 1.0f);
 						v7 = (gm_RandomMod(4) & 0xffff) + 3;
 						for (i = 0; i < v7; i++) {
@@ -110,12 +111,12 @@ void __cdecl he_RunTaschendieb(int event)
 							    + ((gm_RandomMod((unsigned short) ((v6 + 1) * v6)) & 0xffff)
 							    + v6 * 2) * 2;
 						}
-						cm_SendCancelCharacterActions(*(int*) (v14 + 2));
-						ch_StartMovement(*(int*) (v14 + 2),
+						cm_SendCancelCharacterActions(v14->entity_id.s32);
+						ch_StartMovement(v14->entity_id.s32,
 						    *(int*) ((char*) v4 + 1),
 						    *(int*) ((char*) v5 + 2), 0, 0,
 						    (char*) 0x6a5bbc);
-						he_AssignActionSlot(0, 0, *v14, 0);
+						he_AssignActionSlot(0, 0, v14->entity_index.u16, 0);
 					}
 					v16 += 1;
 					v17 -= 1;
@@ -184,7 +185,7 @@ void __cdecl he_RunTaschendieb(int event)
 				*(char*) (event + 0xd8) = *(char*) (event + 0xd8) - 1;
 				if (v4 != 0) {
 					v11 = *(unsigned char*) (v4 + 0x82)
-					    - *(unsigned char*) (v14 + 0x41);
+					    - v14->slot_name.u8[2];
 					if (v11 > (gm_RandomMod(0x7e) & 0xffff)) {
 						if (*(char*) (v4 + 2) == 6
 						    || *(char*) (v4 + 2) == 7) {
@@ -227,9 +228,9 @@ void __cdecl he_RunTaschendieb(int event)
 			} while (v9 != 0);
 			v9 = v13[gm_RandomMod((unsigned short) v5) & 0xffff];
 		}
-		he_AssignActionSlot(v9, 0, *v14, event);
-		cm_SendCancelCharacterActions(*(int*) (v14 + 2));
-		ch_StartMovement(*(int*) (v14 + 2), *(int*) ((char*) v9 + 1),
+		he_AssignActionSlot(v9, 0, v14->entity_index.u16, event);
+		cm_SendCancelCharacterActions(v14->entity_id.s32);
+		ch_StartMovement(v14->entity_id.s32, *(int*) ((char*) v9 + 1),
 		    -1, 0, 1, (char*) 0x6a5bbc);
 		*(int*) (event + 0xac + v17 * 4) = *(int*) ((char*) v9 + 1);
 	}

@@ -1,5 +1,7 @@
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct
 {
 	int btn;
@@ -42,10 +44,10 @@ void __cdecl d2_AddWindowScrollButtons(int, int, int, int, int);
 void __cdecl d2_SetOverlayAnimation(int, int);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_ClearWindowChildren(int, int);
-char* __cdecl gm_StartFilteredEntitySearch(int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int);
 char* __cdecl gm_AddObjekt(void);
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl gm_CheckEntityStock(Player*, int, char);
@@ -61,8 +63,8 @@ void __cdecl d2_OpenRathausGebInfo(void)
 	int dlg;
 	int w;
 	int n;
-	char* e;
-	char* r;
+	BUILDING_RECORD* e;
+	HE_ACTION_RECORD* r;
 	int i;
 
 	n = 0;
@@ -87,14 +89,14 @@ void __cdecl d2_OpenRathausGebInfo(void)
 			io_AppendText((char*) ((int) s_6811b0));
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 			n = 0;
-			for (e = gm_StartFilteredEntitySearch(1, 6); e != 0; e = gm_FindNextFilteredEntity()) {
-				if (e[0x5a] & 2) {
+			for (e = gm_StartFilteredEntitySearch(1, 6); e != 0; e = (BUILDING_RECORD*) gm_FindNextFilteredEntity()) {
+				if (e->f_5a.c[0] & 2) {
 					for (r = he_StartHandlungSearch(1, 0, 0x1b); r != 0; r = he_fn_Handlung()) {
-						if (*(int*) (r + 0xac) == *(int*) (e + 1)) {
-							rows[n].rel = r;
-							rows[n].btn = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x17f5), (unsigned char) e[0] + 0x427, *(unsigned short*) (e + 0x27), e, *(int*) (r + 0xb0)));
-							rows[n].obj = e;
-							rows[n].flags = *(unsigned short*) (e + 0x5a);
+						if (r->f_ac.s32 == e->entity_id.s32) {
+							rows[n].rel = (char *) r;
+							rows[n].btn = d2_GetWindowListItem(dlg, 2, io_AppendText((char*) (0x17f5), (unsigned char) e->type.c + 0x427, e->slot_index.u16, e, r->f_b0));
+							rows[n].obj = (char *) e;
+							rows[n].flags = e->f_5a.u16;
 							n++;
 							break;
 						}

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int d2_DialogButtonAction, io_RightButtonReleased, d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* Runs the town trade/settlement dialog: opens the window, collects the shop
@@ -326,10 +327,10 @@ found_row:
 		}
 after_input:
 		{
-			unsigned short* shop;
+			OBJECT_INSTANCE* shop;
 			int* cell;
 
-			shop = (unsigned short*) gm_QueryEntities(*(int*) (limit + 0x14), 1, 5);
+			shop = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (limit + 0x14), 1, 5);
 			n = count;
 			if (shop) {
 				cell = (int*) (count * 0x58 + 0x779160);
@@ -337,7 +338,7 @@ after_input:
 					int dup;
 
 					dup = 1;
-					if (2 <= *(int*) ((char*) shop + 14)) {
+					if (2 <= shop->f_e) {
 						int k;
 						int* c;
 
@@ -347,19 +348,19 @@ after_input:
 							if (count <= k) {
 								if (dup && (int) cell <= 0x7796df) {
 									count++;
-									*cell = (int) *shop;
+									*cell = (int) shop->type.u16;
 									cell += 0x16;
 								}
 								break;
 							}
-							if (*c == (int) *shop) {
+							if (*c == (int) shop->type.u16) {
 								dup = 0;
 							}
 							k++;
 							c += 0x16;
 						} while (dup);
 					}
-					shop = (unsigned short*) gm_NextEntityQueryMatch();
+					shop = (OBJECT_INSTANCE*) gm_NextEntityQueryMatch();
 				} while (shop);
 				n = count;
 			}

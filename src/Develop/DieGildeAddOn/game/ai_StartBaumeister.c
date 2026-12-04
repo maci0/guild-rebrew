@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Blk24 {
 	unsigned char kind;
 	char pad1[3];
@@ -20,7 +21,7 @@ extern unsigned char* lpGebaeudePROT;
 
 unsigned short __cdecl gm_RandomMod(int n);
 char* __cdecl gm_GetGuildHall(int n);
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl gm_SumQueryEntryValues(int a, unsigned char b);
 int __cdecl ai_SelectBestMethod(int kind, int id, int n, Blk24* b1, Blk24* b2);
 int __cdecl ai_PrepareBuildSite(char* a1, char* e, int a3, Blk24* b1, Blk24* b2, int want);
@@ -29,7 +30,7 @@ int __cdecl ai_PrepareBuildSite(char* a1, char* e, int a3, Blk24* b1, Blk24* b2,
  * pair structs are block-scoped: at function scope the b1.kind store is
  * scheduled ahead of the b1.a load. */
 /* ADDRESS: GOLDDE 0x0048cc10 */
-int __cdecl ai_StartBaumeister(char* a1, char* e, int a3, Blk24* o1, Blk24* o2)
+int __cdecl ai_StartBaumeister(OBJECT_INSTANCE* a1, char* e, int a3, Blk24* o1, Blk24* o2)
 {
 	unsigned char* rec;
 	unsigned char* fr[3];
@@ -51,7 +52,7 @@ int __cdecl ai_StartBaumeister(char* a1, char* e, int a3, Blk24* o1, Blk24* o2)
 		return 0;
 	}
 	a1 = gm_QueryEntities(*(int*) (q + 0x5d), 2, 6, 0, 0x115);
-	val = gm_SumQueryEntryValues(*(int*) (a1 + 0x14), gm_ActiveTownIndex);
+	val = gm_SumQueryEntryValues(a1->children, gm_ActiveTownIndex);
 	if (val < (gm_RandomMod(3000) + 1000) * 32) {
 		return 0;
 	}
@@ -71,7 +72,7 @@ int __cdecl ai_StartBaumeister(char* a1, char* e, int a3, Blk24* o1, Blk24* o2)
 				} else {
 					b1.d = lvl < 0x42 ? 30 : 10;
 				}
-				b2.a = *(int*) (a1 + 2);
+				b2.a = a1->entity_id.s32;
 				b2.b = val;
 				b2.kind = 1;
 				b2.d = 1;

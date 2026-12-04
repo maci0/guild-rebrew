@@ -1,8 +1,9 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char gm_ActiveTownIndex;
 #include <string.h>
 
 int __cdecl gm_RandomMod(int);
-unsigned char *__cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT*__cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_ConvertUnitsToAmount(int, unsigned char);
 int __cdecl gm_ApplyRandomEntityDefect(int *);
 int __cdecl gm_HasActiveSpecialObject(void *, int);
@@ -15,7 +16,7 @@ int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 unsigned int __cdecl gm_HandleMsg3eGrantBonus(void *request)
 {
     char buf[1024];
-    unsigned char *entity;
+    ENTITY_SLOT* entity;
     int h;
     unsigned int len;
 
@@ -35,7 +36,7 @@ unsigned int __cdecl gm_HandleMsg3eGrantBonus(void *request)
     }
     io_FormatTextBuffer(buf, *(unsigned short *)((char *)request + 4) + 0x12e7, h);
     len = strlen(buf);
-    he_PostEntityMessage(*(int *)((char *)entity + 4), *(int *)((char *)entity + 4), buf, 0x100 < len, 0x603, 0);
+    he_PostEntityMessage(entity->entity_id.s32, entity->entity_id.s32, buf, 0x100 < len, 0x603, 0);
     cm_RequestTransferCurrencyNoKill(-1, *(int *)request, gm_ActiveTownIndex, h);
     return 0;
 }

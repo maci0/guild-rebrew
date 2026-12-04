@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 char str_NACHRICHTEN_HS_46[] = "_NACHRICHTEN_HS_46";
 
 
@@ -7,14 +8,14 @@ void __cdecl io_FormatTextBuffer(void*, int, int);
 void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDE 0x00597140 */
-void __cdecl he_NotifyCrimeRecorded(void* offender, void* recipient)
+void __cdecl he_NotifyCrimeRecorded(ENTITY_SLOT* offender, ENTITY_SLOT* recipient)
 {
 	char t;
 
-	t = *(char*) ((char*) recipient + 2);
+	t = recipient->entity_state.c;
 	if (t == 6 || t == 7) {
-		io_FormatTextBuffer(io_MessageFormatBuf, 0x20c6, *(unsigned short*) offender);
-		he_PostEntityMessage(*(int*) ((char*) recipient + 4), -1, io_MessageFormatBuf, 0, 0x5fa, str_NACHRICHTEN_HS_46);
+		io_FormatTextBuffer(io_MessageFormatBuf, 0x20c6, offender->entity_index.u16);
+		he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fa, str_NACHRICHTEN_HS_46);
 	}
 }
 unsigned char _dpad_6ab41c[184] = {

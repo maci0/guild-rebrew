@@ -1,22 +1,23 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 extern char* evt_CurrentScript;
-char* __cdecl evt_LoadGfxScript(int id);
+EVT_SCRIPT_RECORD* __cdecl evt_LoadGfxScript(int id);
 void __cdecl evt_CallScriptFunction(char* o, int n, ...);
 
 /* ADDRESS: GOLDDE 0x0040b3b0 */
 char* __cdecl RunScriptInt2(int* a, int* b, int* c)
 {
-	char* o;
+	EVT_SCRIPT_RECORD* o;
 
 	o = evt_LoadGfxScript(*a);
 	if (o == 0) {
 		return 0;
 	}
-	*(int*) (o + 0x104) = *(int*) (evt_CurrentScript + 0x104);
-	*(int*) (o + 0xc8c) = *(int*) (evt_CurrentScript + 0xc8c);
-	*(int*) (o + 0xc90) = *(int*) (evt_CurrentScript + 0xc90);
-	evt_CallScriptFunction(o, 2, *b, *c);
-	return o;
+	o->f_104 = *(int*) (evt_CurrentScript + 0x104);
+	o->f_c8c = *(int*) (evt_CurrentScript + 0xc8c);
+	o->f_c90 = *(int*) (evt_CurrentScript + 0xc90);
+	evt_CallScriptFunction((char *) o, 2, *b, *c);
+	return (char *) o;
 }

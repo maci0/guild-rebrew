@@ -1,8 +1,9 @@
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 int __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
 void* __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
-void* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 void __cdecl he_AssignActionSlot(int a, int b, int c, void* d);
 void __cdecl he_FreeAction(void* p);
 void __cdecl gm_AddTime(void* p, int a, int b, int c);
@@ -14,7 +15,7 @@ extern pos14_7f4c00 gm_GameTime;
 void __cdecl he_StartRohstoffsuchen(char* event)
 {
 	void* h;
-	void* q;
+	ENTITY_SLOT* q;
 	int obj;
 	int found;
 	int i;
@@ -28,7 +29,7 @@ void __cdecl he_StartRohstoffsuchen(char* event)
 		q = gm_LookupEntityRecordById(*p);
 		if (q != 0) {
 			found++;
-			he_AssignActionSlot(obj, (int) h, *(unsigned short*) q, event);
+			he_AssignActionSlot(obj, (int) h, q->entity_index.u16, event);
 		}
 		p++;
 	}

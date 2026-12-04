@@ -2,6 +2,7 @@
 
 
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/plant_record.h"
 #pragma intrinsic(memset)
 
 
@@ -36,7 +37,7 @@ extern char* g_14a555c;
 extern char* g_14a5558;
 extern int d2_ObjektNameTable[];
 
-char* __cdecl plt_FindRecordByOwner(int, int);
+PLANT_RECORD* __cdecl plt_FindRecordByOwner(int, int);
 void __cdecl cm_SendCopyEntityData(char*);
 void __cdecl d3snd_PlayWorkerOrderVoice(void);
 void __cdecl d2_SetMouseTooltip(char*);
@@ -44,7 +45,7 @@ void __cdecl d2_SetMouseTooltip(char*);
 /* ADDRESS: GOLDDE 0x005a7c10 */
 void __cdecl d2_HandleErnten(char* building, int plant_table)
 {
-	char* entry;
+	PLANT_RECORD* entry;
 	int i;
 
 	if ((*(int*)&d2_HoveredSceneObject) == 0) {
@@ -55,7 +56,7 @@ void __cdecl d2_HandleErnten(char* building, int plant_table)
 		if (entry == 0) {
 			return;
 		}
-		if ((entry[0xd] > 1 || gm_AllEntitiesControllable != 0) && g_14ce8cc != 0) {
+		if ((entry->f_d.c > 1 || gm_AllEntitiesControllable != 0) && g_14ce8cc != 0) {
 			for (i = 0; i < 768; i++) {
 				if ((*(char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].selected)) {
 					char msg[0xf8];
@@ -68,7 +69,7 @@ void __cdecl d2_HandleErnten(char* building, int plant_table)
 					msg[0x36] = 1;
 					*(int*) (msg + 0xc) = *(int*) (building + 1);
 					*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
-					*(int*) (msg + 0x64) = *(int*) entry;
+					*(int*) (msg + 0x64) = entry->f_0;
 					*(int*) (msg + 0x5c) = (*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id);
 					*(int*) (msg + 0x58) = *(int*) (building + 1);
 					cm_SendCopyEntityData(msg);
@@ -81,10 +82,10 @@ void __cdecl d2_HandleErnten(char* building, int plant_table)
 	if (entry == 0) {
 		return;
 	}
-	if (entry[0xd] > 1) {
+	if (entry->f_d.c > 1) {
 		char text[0xf8];
 
-		sprintf(text, g_14a555c, ((OBJEKT_NAME_ENTRY*)d2_ObjektNameTable)[*(unsigned short*) (entry + 0xa)].name);
+		sprintf(text, g_14a555c, ((OBJEKT_NAME_ENTRY*)d2_ObjektNameTable)[entry->f_a.u16].name);
 		d2_SetMouseTooltip(text);
 	} else {
 		d2_SetMouseTooltip(g_14a5558);

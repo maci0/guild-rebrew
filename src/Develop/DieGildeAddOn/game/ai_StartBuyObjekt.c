@@ -1,11 +1,13 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char* lpObjektePROT;
 extern unsigned char* lpGebaeudePROT;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-unsigned short* __cdecl gm_QueryEntities(int, int, ...);
-char* __cdecl gm_FindRecordById(unsigned int);
-char* __cdecl gm_SearchTable67(unsigned int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_FindRecordById(unsigned int);
+BUILDING_RECORD* __cdecl gm_SearchTable67(unsigned int);
 char* __cdecl gm_LookupEntityRecordById(int);
 short* __cdecl gm_ResolveEntityOwnerBuilding(short*);
 int __cdecl gm_GetSeasonTreasury(char*, char);
@@ -15,8 +17,8 @@ float __cdecl gm_GetSeasonPrice(int, unsigned char);
 /* ADDRESS: GOLDDE 0x00485ad0 */
 int __cdecl ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, char* targetCmd)
 {
-	char* rec;
-	unsigned char* ent;
+	OBJECT_INSTANCE* rec;
+	BUILDING_RECORD* ent;
 	unsigned char* tbl;
 	unsigned int id;
 	unsigned char kind;
@@ -41,25 +43,25 @@ int __cdecl ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* it
 	rec = 0;
 	owner = 0;
 	if (*targetCmd == 1) {
-		rec = (char*) gm_FindRecordById(*(unsigned int*) (targetCmd + 4));
+		rec = gm_FindRecordById(*(unsigned int*) (targetCmd + 4));
 		if (rec == 0) {
 			goto fail;
 		}
-		kind = (*(char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(unsigned int) *(unsigned short*)rec].kind);
+		kind = (*(char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(unsigned int) rec->type.u16].kind);
 		if (kind != 2 && kind != 6) {
 			goto done;
 		}
-		if (gm_QueryEntities(*(int*) (rec + 0x14), 1, 0, *(unsigned int*) (itemCmd + 4)) != 0) {
+		if (gm_QueryEntities(rec->children, 1, 0, *(unsigned int*) (itemCmd + 4)) != 0) {
 			goto fail;
 		}
-		ent = (unsigned char*) gm_SearchTable67(*(unsigned int*) (rec + 6));
+		ent = gm_SearchTable67(rec->f_6.u32);
 		if (ent == 0) {
 			goto fail;
 		}
-		tbl = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned int) *ent];
+		tbl = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned int) ent->type.u8];
 		cnt = ((BUILDING_PROTOTYPE*)tbl)->component_count;
 		i = 0;
-		while (i < cnt && (*(unsigned short*) (tbl + 0x23 + i * 2) & 0x7fff) != *(unsigned short*) rec) {
+		while (i < cnt && (*(unsigned short*) (tbl + 0x23 + i * 2) & 0x7fff) != rec->type.u16) {
 			i++;
 		}
 		if (i >= cnt) {
@@ -76,24 +78,24 @@ int __cdecl ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* it
 			goto fail;
 		}
 		if (*(unsigned short*) (tbl + i * 4 + 0xa3) != 0) {
-			if (gm_QueryEntities(*(int*) (rec + 0x14), 1, 0, (unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa3)) == 0) {
+			if (gm_QueryEntities(rec->children, 1, 0, (unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa3)) == 0) {
 				goto fail;
 			}
 		}
 		if (*(unsigned short*) (tbl + i * 4 + 0xa5) != 0) {
-			if (gm_QueryEntities(*(int*) (rec + 0x14), 1, 0, (unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa5)) == 0) {
+			if (gm_QueryEntities(rec->children, 1, 0, (unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa5)) == 0) {
 				goto fail;
 			}
 		}
 	} else if (*targetCmd == 4) {
-		ent = (unsigned char*) gm_SearchTable67(*(unsigned int*) (targetCmd + 4));
+		ent = gm_SearchTable67(*(unsigned int*) (targetCmd + 4));
 		if (ent == 0) {
 			goto fail;
 		}
-		if (gm_QueryEntities(*(int*) (ent + 0x5d), 1, 0, *(unsigned int*) (itemCmd + 4)) != 0) {
+		if (gm_QueryEntities(ent->f_5d.s32, 1, 0, *(unsigned int*) (itemCmd + 4)) != 0) {
 			goto fail;
 		}
-		tbl = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned int) *ent];
+		tbl = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned int) ent->type.u8];
 		cnt = ((BUILDING_PROTOTYPE*)tbl)->component_count;
 		i = 0;
 		while (i < cnt && (*(unsigned short*) (tbl + 0x23 + i * 2) & 0x7fff) != *(unsigned int*) (itemCmd + 4)) {
@@ -103,12 +105,12 @@ int __cdecl ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* it
 			goto fail;
 		}
 		if (*(unsigned short*) (tbl + i * 4 + 0xa3) != 0) {
-			if (gm_QueryEntities(*(int*) (ent + 0x5d), 1, 0, (unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa3)) == 0) {
+			if (gm_QueryEntities(ent->f_5d.s32, 1, 0, (unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa3)) == 0) {
 				goto fail;
 			}
 		}
 		if (*(unsigned short*) (tbl + i * 4 + 0xa5) != 0) {
-			if (gm_QueryEntities(*(int*) (ent + 0x5d), 1, 0, (unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa5)) == 0) {
+			if (gm_QueryEntities(ent->f_5d.s32, 1, 0, (unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa5)) == 0) {
 				goto fail;
 			}
 		}
@@ -128,10 +130,10 @@ done:
 		if (rec != 0) {
 			owner = (int) gm_ResolveEntityOwnerBuilding((short*) rec);
 		} else if (ent != 0) {
-			if (*(unsigned short*) (ent + 0x27) == 0xffff) {
+			if (ent->slot_index.u16 == 0xffff) {
 				goto fail;
 			}
-			owner = (unsigned int) *(unsigned short*) (ent + 0x27) * 0x21c + 0x7f4ca0;
+			owner = (unsigned int) ent->slot_index.u16 * 0x21c + 0x7f4ca0;
 		} else if (owner == 0) {
 			goto fail;
 		}

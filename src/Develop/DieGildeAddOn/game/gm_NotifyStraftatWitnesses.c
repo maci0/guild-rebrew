@@ -1,15 +1,16 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
 extern char gm_EntityIdField[];
 
 
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
 
 void __cdecl gm_NotifyStraftatWitnesses(int straftatId, int excludedId, int mask)
 {
 	char buf[0x200];
-	unsigned char* p;
+	ENTITY_SLOT* p;
 	int i;
 	char* e;
 
@@ -18,7 +19,7 @@ void __cdecl gm_NotifyStraftatWitnesses(int straftatId, int excludedId, int mask
 		if (*(int*) (i - 0x16) == straftatId) {
 			p = gm_LookupEntityRecordById(*(int*) i);
 			if (p != 0) {
-				io_FormatTextBuffer(buf, 0x1747, *(unsigned short*) p);
+				io_FormatTextBuffer(buf, 0x1747, p->entity_index.u16);
 			}
 		}
 	}

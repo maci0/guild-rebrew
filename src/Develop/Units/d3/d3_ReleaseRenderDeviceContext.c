@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_floor_tl.h"
 extern char d3_LastReleaseRefCount[];
 typedef struct {
 	int (*f0)(void);
@@ -11,7 +12,7 @@ void __cdecl m_FreeTracked(void*);
 
 /* ADDRESS: GOLDTL 0x0043bcf0 */
 /* ADDRESS: GOLDDE 0x004349b0 */
-void __cdecl d3_ReleaseRenderDeviceContext(int a)
+void __cdecl d3_ReleaseRenderDeviceContext(D3_FLOOR_TL* a)
 {
 	char* e;
 	char* q;
@@ -22,8 +23,8 @@ void __cdecl d3_ReleaseRenderDeviceContext(int a)
 	int k;
 
 	for (i = 0; i < 8; i++) {
-		if (*(int*) (a + 0x30 + i * 4) != 0) {
-			d3_ReleaseTexture(*(int*) (a + 0x30 + i * 4));
+		if (*(int*) (((int) a) + 0x30 + i * 4) != 0) {
+			d3_ReleaseTexture(*(int*) (((int) a) + 0x30 + i * 4));
 		}
 	}
 	q = (char*) a + 0x258;
@@ -84,37 +85,37 @@ void __cdecl d3_ReleaseRenderDeviceContext(int a)
 		}
 		q = e;
 	}
-	if (*(int*) (a + 0x10) != 0) {
-		m_FreeTracked((void*) *(int*) (a + 0x10));
-		*(int*) (a + 0x10) = 0;
+	if (a->f_10.s32 != 0) {
+		m_FreeTracked((void*) a->f_10.s32);
+		a->f_10.s32 = 0;
 	}
-	if (*(int*) (a + 0x14) != 0) {
-		m_FreeTracked((void*) *(int*) (a + 0x14));
-		*(int*) (a + 0x14) = 0;
+	if (a->f_14.s32 != 0) {
+		m_FreeTracked((void*) a->f_14.s32);
+		a->f_14.s32 = 0;
 	}
-	if (*(int*) (a + 0x18) != 0) {
-		m_FreeTracked((void*) *(int*) (a + 0x18));
-		*(int*) (a + 0x18) = 0;
+	if (a->f_18.s32 != 0) {
+		m_FreeTracked((void*) a->f_18.s32);
+		a->f_18.s32 = 0;
 	}
-	if (*(int*) (a + 0x1c) != 0) {
-		m_FreeTracked((void*) *(int*) (a + 0x1c));
-		*(int*) (a + 0x1c) = 0;
+	if (a->f_1c != 0) {
+		m_FreeTracked((void*) a->f_1c);
+		a->f_1c = 0;
 	}
-	if (*(int*) (a + 0x20) != 0) {
-		m_FreeTracked((void*) *(int*) (a + 0x20));
-		*(int*) (a + 0x20) = 0;
+	if (a->f_20 != 0) {
+		m_FreeTracked((void*) a->f_20);
+		a->f_20 = 0;
 	}
-	if (*(int*) (a + 0x7da0) != 0) {
-		for (i = 0; i < *(unsigned char*) (a + 0x8035); i++) {
-			d3_ReleaseTexture(*(int*) (*(int*) (a + 0x7da0) + i * 0x158));
+	if (a->f_7da0 != 0) {
+		for (i = 0; i < a->f_8035; i++) {
+			d3_ReleaseTexture(*(int*) (a->f_7da0 + i * 0x158));
 		}
-		m_FreeTracked((void*) *(int*) (a + 0x7da0));
-		*(int*) (a + 0x7da0) = 0;
+		m_FreeTracked((void*) a->f_7da0);
+		a->f_7da0 = 0;
 	}
 	for (i = 0; i < 3; i++) {
-		if (*(int*) (a + 0x24 + i * 4) != 0) {
-			m_FreeTracked((void*) *(int*) (a + 0x24 + i * 4));
-			*(int*) (a + 0x24 + i * 4) = 0;
+		if (*(int*) (((int) a) + 0x24 + i * 4) != 0) {
+			m_FreeTracked((void*) *(int*) (((int) a) + 0x24 + i * 4));
+			*(int*) (((int) a) + 0x24 + i * 4) = 0;
 		}
 	}
 	m_FreeTracked((void*) a);

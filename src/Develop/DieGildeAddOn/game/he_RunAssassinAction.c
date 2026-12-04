@@ -2,6 +2,7 @@
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* g_14b5304;
 
@@ -38,9 +39,9 @@ void __cdecl he_FreeAction(char*);
 void __cdecl he_RunAssassinAction(char* e)
 {
 	char text[0x100];
-	char* h;
+	ENTITY_SLOT* h;
 	char* p;
-	char* q;
+	ENTITY_SLOT* q;
 	char* r;
 	int n;
 	int c;
@@ -55,7 +56,7 @@ void __cdecl he_RunAssassinAction(char* e)
 		return;
 	}
 	*(int*) (e + 0x84) = -1;
-	h = ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (e + 8)]);
+	h = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (e + 8)]);
 	switch (*(int*) (e + 0x70)) {
 	case 0:
 		if (cm_GetCommandStatus(*(int*) (e + 0xcc)) != 1) {
@@ -107,30 +108,30 @@ void __cdecl he_RunAssassinAction(char* e)
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			goto minus_one;
 		}
-		q = gm_LookupEntityRecordById(*(int*) (e + 0xb4));
+		q = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (e + 0xb4));
 		r = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
 		if (h != 0 && q != 0 && r != 0) {
 			switch (*(int*) (e + 0xbc)) {
 			case 1:
-				if (gm_ApplyAssassinDamage(h, q, *(int*) (e + 0xc0)) != 0) {
-					io_FormatTextBuffer(text, (char*) 0x4004, *(unsigned short*) q);
-					he_PostEntityMessage(*(int*) (h + 4), -1, text, 1, 0x5fa, (char*) 0x6a7e78);
+				if (gm_ApplyAssassinDamage((char *) h, (char *) q, *(int*) (e + 0xc0)) != 0) {
+					io_FormatTextBuffer(text, (char*) 0x4004, q->entity_index.u16);
+					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, (char*) 0x6a7e78);
 					io_FormatTextBuffer(text, (char*) 0x4006, *(int*) (e + 0xc0) + 0x4007);
-					he_PostEntityMessage(*(int*) (q + 4), -1, text, 1, 0x5fb, (char*) 0x6a7e60);
+					he_PostEntityMessage(q->entity_id.s32, -1, text, 1, 0x5fb, (char*) 0x6a7e60);
 				} else {
-					io_FormatTextBuffer(text, (char*) 0x4005, *(unsigned short*) q);
-					he_PostEntityMessage(*(int*) (h + 4), -1, text, 1, 0x5fa, (char*) 0x6a7e48);
+					io_FormatTextBuffer(text, (char*) 0x4005, q->entity_index.u16);
+					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, (char*) 0x6a7e48);
 					io_FormatTextBuffer(text, (char*) 0x400a);
-					he_PostEntityMessage(*(int*) (q + 4), -1, text, 1, 0x5fb, (char*) 0x6a7e60);
+					he_PostEntityMessage(q->entity_id.s32, -1, text, 1, 0x5fb, (char*) 0x6a7e60);
 				}
 				break;
 			case 2:
-				if (gm_RecordAssassinEvidence(h, q, *(int*) (e + 0xc0)) != 0) {
-					io_FormatTextBuffer(text, (char*) 0x4019, (char*) 0x400c, *(unsigned short*) q, *(unsigned short*) q);
-					he_PostEntityMessage(*(int*) (h + 4), -1, text, 1, 0x5fa, 0);
+				if (gm_RecordAssassinEvidence((char *) h, (char *) q, *(int*) (e + 0xc0)) != 0) {
+					io_FormatTextBuffer(text, (char*) 0x4019, (char*) 0x400c, q->entity_index.u16, q->entity_index.u16);
+					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, 0);
 				} else {
-					io_FormatTextBuffer(text, (char*) 0x401a, (char*) 0x400c, *(unsigned short*) q, *(unsigned short*) q);
-					he_PostEntityMessage(*(int*) (h + 4), -1, text, 1, 0x5fa, 0);
+					io_FormatTextBuffer(text, (char*) 0x401a, (char*) 0x400c, q->entity_index.u16, q->entity_index.u16);
+					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, 0);
 				}
 				break;
 			case 3:
@@ -141,7 +142,7 @@ void __cdecl he_RunAssassinAction(char* e)
 				*(int*) (e + 0x84) = cm_SendSetHE(4, e);
 				goto done;
 			case 4:
-				he_TryTriggerAction0x9b(*(int*) (r + 1), q);
+				he_TryTriggerAction0x9b(*(int*) (r + 1), (char *) q);
 				break;
 			}
 		}
@@ -193,18 +194,18 @@ void __cdecl he_RunAssassinAction(char* e)
 			*(int*) (e + 0x84) = cm_SendSetHE(4, e);
 			goto done;
 		}
-		q = gm_LookupEntityRecordById(*(int*) (e + 0xb8));
+		q = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (e + 0xb8));
 		if (q == 0) {
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			goto minus_one;
 		}
-		r = he_FindNearestAction0x18(h, q, *(int*) (e + 0xc4));
+		r = he_FindNearestAction0x18((char *) h, (char *) q, *(int*) (e + 0xc4));
 		if (r != 0) {
 			*(int*) (e + 0xac) = *(int*) (r + 0xb4);
 			*(int*) (e + 0xc4) = *(int*) (r + 4);
 			*(int*) (e + 0xc8) = 1;
-			cm_SendCancelCharacterActions(*(int*) (q + 4));
-			ch_StartMovement(*(int*) (q + 4), *(int*) (e + 0xac), -1, 0, 1, (char*) ADDR_6A7E3C);
+			cm_SendCancelCharacterActions(q->entity_id.s32);
+			ch_StartMovement(q->entity_id.s32, *(int*) (e + 0xac), -1, 0, 1, (char*) ADDR_6A7E3C);
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 5, 0);
 			*(int*) (e + 0x84) = cm_SendSetHE(7, e);
@@ -213,15 +214,15 @@ void __cdecl he_RunAssassinAction(char* e)
 		ai_FindEntityInFavorRange((unsigned short*) h, 0, (int) 0xa7f4c7a0, 1, 0.0f, 100.0f, (int*) (e + 0xac));
 		*(int*) (e + 0xc4) = -1;
 		*(int*) (e + 0xc8) = 0;
-		cm_SendCancelCharacterActions(*(int*) (q + 4));
-		ch_StartMovement(*(int*) (q + 4), *(int*) (e + 0xac), -1, 0, 1, (char*) ADDR_6A7E3C);
+		cm_SendCancelCharacterActions(q->entity_id.s32);
+		ch_StartMovement(q->entity_id.s32, *(int*) (e + 0xac), -1, 0, 1, (char*) ADDR_6A7E3C);
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 0xf, 0);
 		*(int*) (e + 0x84) = cm_SendSetHE(6, e);
 		goto done;
 	case 7:
 		n = gm_GetElapsedMinutes(e + 0x44, (char*) &gm_GameTime);
-		q = gm_LookupEntityRecordById(*(int*) (e + 0xb8));
+		q = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (e + 0xb8));
 		if (q == 0) {
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
@@ -233,7 +234,7 @@ void __cdecl he_RunAssassinAction(char* e)
 			goto done;
 		}
 		r = he_StartHandlungSearch(2, 0, 0x18, 1, *(int*) (e + 0xc4));
-		if (he_RunSpyKillerCheck(q, e, r) != 0) {
+		if (he_RunSpyKillerCheck((char *) q, e, r) != 0) {
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			*(int*) (e + 0x84) = cm_SendSetHE(6, e);
 			goto done;

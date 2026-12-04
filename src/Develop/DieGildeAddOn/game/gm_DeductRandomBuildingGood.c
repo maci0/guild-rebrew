@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern unsigned char gm_ActiveTownIndex;
 
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
@@ -18,7 +19,7 @@ int __cdecl gm_DeductRandomBuildingGood(unsigned short* entity, int* outId, floa
 	char* arr[12];
 	unsigned char* it;
 	char* c;
-	char* q;
+	OBJECT_INSTANCE* q;
 	char* s;
 	int n;
 	int m;
@@ -37,10 +38,10 @@ int __cdecl gm_DeductRandomBuildingGood(unsigned short* entity, int* outId, floa
 	m = 0;
 	c = arr[gm_RandomMod(n)];
 	*outId = *(int*) (c + 1);
-	q = gm_QueryEntities(*(int*) (c + 0x5d), 2, 6, 0, 0x2a);
+	q = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (c + 0x5d), 2, 6, 0, 0x2a);
 	if (q == 0)
 		goto fail;
-	for (s = gm_QueryEntities(*(int*) (q + 0x14), 1, 5); s != 0 && m < 12; s = gm_NextEntityQueryMatch())
+	for (s = gm_QueryEntities(q->children, 1, 5); s != 0 && m < 12; s = gm_NextEntityQueryMatch())
 		arr[m++] = s;
 	if (m != 0) {
 		for (i = 0; i < m; i++) {
@@ -50,7 +51,7 @@ int __cdecl gm_DeductRandomBuildingGood(unsigned short* entity, int* outId, floa
 				v = (int) (k * factor);
 				if (v < 1)
 					v = 1;
-				cm_SendSellObjekt(-1, *(int*) (q + 2), *(unsigned short*) s, v, gm_ActiveTownIndex, 0);
+				cm_SendSellObjekt(-1, q->entity_id.s32, *(unsigned short*) s, v, gm_ActiveTownIndex, 0);
 			}
 		}
 		return 1;

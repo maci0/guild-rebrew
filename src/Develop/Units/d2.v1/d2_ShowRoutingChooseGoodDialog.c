@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int d2_CurrentWindowId;
 extern char* d2_Controls;
 extern unsigned char* lpGebaeudePROT;
@@ -16,8 +18,8 @@ int __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
 void __cdecl gm_CollectTradeItemsByKind(int);
-int __cdecl gm_QueryEntities(int, int, ...);
-unsigned short* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl sprintf(char*, const char*, ...);
 int __cdecl main_RunFrameLoop(int, int);
@@ -34,12 +36,12 @@ void __cdecl io_ClearInputState(void);
 #endif
 /* ADDRESS: GOLDTL 0x004be560 */
 /* ADDRESS: GOLDDE 0x004ac0e0 */
-unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(char* building, int a1, unsigned int a2)
+unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, unsigned int a2)
 {
 	int items[10];
 	unsigned char* src;
-	char* q;
-	char* e;
+	OBJECT_INSTANCE* q;
+	OBJECT_INSTANCE* e;
 	int win;
 	int t;
 	int n;
@@ -47,7 +49,7 @@ unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(char* building, int a1, unsi
 	unsigned int ret;
 
 	ret = a2;
-	src = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned char) *building];
+	src = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned char) building->type.c];
 	a2 = d2_LoadForm(0, 0, (char*) ADDR_6816E8);
 	d2_CenterDialogWindows(a2);
 	d2_SetForm(a2, 4);
@@ -55,58 +57,58 @@ unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(char* building, int a1, unsi
 	d2_SetForm(a2, 2);
 	win = a2;
 	if ((((BUILDING_PROTOTYPE*)src)->category) == 0x1c) {
-		q = (char*) gm_QueryEntities(*(int*) (building + 0x5d), 2, 0, 0x1dc, 6);
+		q = gm_QueryEntities(building->f_5d.s32, 2, 0, 0x1dc, 6);
 		n = 0;
 		if (!q) {
 			goto tail;
 		}
-		e = (char*) gm_QueryEntities(*(int*) (q + 0x14), 1, 5);
+		e = gm_QueryEntities(q->children, 1, 5);
 		if (!e) {
 			goto tail;
 		}
 		do {
-			if (*(int*) (e + 0xe) > 1) {
+			if (e->f_e > 1) {
 				t = d2_AddElementToWindow((n % 4) * 0x40, (n / 4) * 0x40,
-					*(unsigned short*) e + 0xdf, d2_CurrentWindowId);
+					e->type.u16 + 0xdf, d2_CurrentWindowId);
 				items[n] = t;
 				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_05c) = 1;
 				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].flags_1d0) = 3;
 				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_1e4) = 0x525;
-				g_90d520[n] = *(unsigned short*) e;
+				g_90d520[n] = e->type.u16;
 				n++;
 			}
-			e = (char*) gm_NextEntityQueryMatch();
+			e = gm_NextEntityQueryMatch();
 		} while (e);
 	} else if ((((BUILDING_PROTOTYPE*)src)->category) == 9) {
-		q = (char*) gm_QueryEntities(*(int*) (building + 0x5d), 2, 0, 0x116, 6);
+		q = gm_QueryEntities(building->f_5d.s32, 2, 0, 0x116, 6);
 		n = 0;
 		if (!q) {
 			goto tail;
 		}
-		e = (char*) gm_QueryEntities(*(int*) (q + 0x14), 1, 5);
+		e = gm_QueryEntities(q->children, 1, 5);
 		if (!e) {
 			goto tail;
 		}
 		do {
-			if (*(int*) (e + 0xe) >= 1) {
+			if (e->f_e >= 1) {
 				t = d2_AddElementToWindow((n % 4) * 0x40, (n / 4) * 0x40,
-					*(unsigned short*) e + 0xdf, d2_CurrentWindowId);
+					e->type.u16 + 0xdf, d2_CurrentWindowId);
 				items[n] = t;
 				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_05c) = 1;
 				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].flags_1d0) = 3;
 				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_1e4) = 0x525;
-				g_90d520[n] = *(unsigned short*) e;
+				g_90d520[n] = e->type.u16;
 				n++;
 			}
-			e = (char*) gm_NextEntityQueryMatch();
+			e = gm_NextEntityQueryMatch();
 		} while (e);
 	} else {
 		gm_CollectTradeItemsByKind((int) building);
-		q = (char*) gm_QueryEntities(*(int*) (building + 0x5d), 2, 0, 0xff, 6);
+		q = gm_QueryEntities(building->f_5d.s32, 2, 0, 0xff, 6);
 		n = 0;
 		for (i = 0; i < g_7f3ee4; i++) {
-			e = (char*) gm_QueryEntities(*(int*) (q + 0x14), 1, 0, g_90d520[n]);
-			if (e && *(int*) (e + 0xe) > 1) {
+			e = gm_QueryEntities(q->children, 1, 0, g_90d520[n]);
+			if (e && e->f_e > 1) {
 				t = d2_AddElementToWindow((n % 4) * 0x40, (n / 4) * 0x40,
 					g_90d520[n] + 0xdf, d2_CurrentWindowId);
 				items[n] = t;

@@ -2,6 +2,7 @@
 
 
 /* Owned (both targets) by src/GOLDTL.he_NotifyFeudEnded.c. */
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char gm_ActiveTownIndex;
 
 void* __cdecl gm_LookupEntityRecordById(int);
@@ -992,14 +993,14 @@ void __cdecl cm_EnqueueStagedPacket(Msg*);
 int __cdecl hst_HandleStrafeHinrichtung(int* pairs, int idx, char* text)
 {
 	int n;
-	unsigned short* e;
+	ENTITY_SLOT* e;
 	int codes[4];
 	int i;
 	int j;
 	int key;
 
-	e = (unsigned short*) gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
-	if (e == 0 || gm_IsSlotActivePerson(*e) == 0) {
+	e = gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
+	if (e == 0 || gm_IsSlotActivePerson(e->entity_index.u16) == 0) {
 		return 0;
 	}
 	{
@@ -1033,7 +1034,7 @@ int __cdecl hst_HandleStrafeHinrichtung(int* pairs, int idx, char* text)
 		msg.code = (unsigned char) codes[i];
 		msg.one = 1;
 		list[1] = -1;
-		key = *(int*) (e + 2);
+		key = e->entity_id.s32;
 		list[2] = *(int*) (gm_RichterKatholisch + 4);
 		list[0] = key;
 		list[3] = *(int*) (gm_RichterEvangelisch + 4);

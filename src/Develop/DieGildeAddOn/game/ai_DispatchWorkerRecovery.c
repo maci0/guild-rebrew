@@ -7,6 +7,7 @@
 
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct WORKER_RECOVERY_AUX {
 	char pad0[0x2c];
 	int id;
@@ -80,14 +81,14 @@ typedef struct WORKER_RECOVERY_RACE {
 
 extern unsigned char* lpGebaeudePROT;
 
-char* __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
 void __cdecl cm_SendCopyEntityData(WORKER_RECOVERY_MSG* msg);
 
 /* ADDRESS: GOLDDE 0x00477ad0 */
 void __cdecl ai_DispatchWorkerRecovery(WORKER_RECOVERY_UNIT* meister)
 {
 	WORKER_RECOVERY_MSG msg;
-	char* res;
+	OBJECT_INSTANCE* res;
 	int cnt;
 	int i;
 	BUILDING_PROTOTYPE* race;
@@ -118,7 +119,7 @@ void __cdecl ai_DispatchWorkerRecovery(WORKER_RECOVERY_UNIT* meister)
 	msg.pos = (*(pos14_7f4c00*)&gm_GameTime);
 	msg.flag = 1;
 	if (res != 0) {
-		msg.from = *(int*)(res + 2);
+		msg.from = res->entity_id.s32;
 	} else {
 		msg.from = -1;
 	}

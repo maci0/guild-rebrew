@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 int __cdecl cm_ResolveSpecialEntityId(char*, int);
 
 
@@ -10,10 +11,10 @@ int __cdecl cm_ExMoveObjekt(char* command, char* result)
 {
 	char* dyn;
 	char* stat;
-	char* exist;
+	OBJECT_INSTANCE* exist;
 	char** src;
 	char** dst;
-	char* prev;
+	OBJECT_INSTANCE* prev;
 	int key;
 
 	*(int*) (command + 0x14) = cm_ResolveSpecialEntityId(command, *(int*) (command + 0x14));
@@ -22,7 +23,7 @@ int __cdecl cm_ExMoveObjekt(char* command, char* result)
 	if (dyn != 0)
 		src = (char**) (dyn + 0x5d);
 	else if (exist != 0)
-		src = (char**) (exist + 0x14);
+		src = (char**) (((char *) exist) + 0x14);
 	else
 		src = (char**) (stat + 0x178);
 	*(int*) (command + 0x10) = cm_ResolveSpecialEntityId(command, *(int*) (command + 0x10));
@@ -31,27 +32,27 @@ int __cdecl cm_ExMoveObjekt(char* command, char* result)
 	if (dyn != 0)
 		dst = (char**) (dyn + 0x5d);
 	else if (exist != 0)
-		dst = (char**) (exist + 0x14);
+		dst = (char**) (((char *) exist) + 0x14);
 	else
 		dst = (char**) (stat + 0x178);
 	key = cm_ResolveSpecialEntityId(command, *(int*) (command + 0x18));
 	*(int*) (command + 0x18) = key;
 	prev = 0;
-	for (exist = *src; exist != 0; exist = *(char**) (exist + 0x3f)) {
-		if (*(int*) (exist + 2) == key) {
+	for (exist = (OBJECT_INSTANCE*) *src; exist != 0; exist = (OBJECT_INSTANCE*) exist->next) {
+		if (exist->entity_id.s32 == key) {
 			if (prev == 0)
-				*src = *(char**) (exist + 0x3f);
+				*src = exist->next;
 			else
-				*(char**) (prev + 0x3f) = *(char**) (exist + 0x3f);
+				prev->next = exist->next;
 			break;
 		}
 		prev = exist;
 	}
 	if (exist == 0)
 		return 1;
-	*(int*) (exist + 6) = *(int*) (command + 0x10);
-	*(char**) (exist + 0x3f) = *dst;
-	*dst = exist;
+	exist->f_6.s32 = *(int*) (command + 0x10);
+	exist->next = *dst;
+	*dst = (char *) exist;
 	if (result != 0)
 		result[0] = 1;
 	return 0;

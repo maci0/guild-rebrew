@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object_view_tl.h"
 typedef struct
 {
 	char pad0[0x5c];
@@ -53,7 +54,7 @@ char* __cdecl d2_GetCurrentTextLogRecord(void);
 char* __cdecl d2_NextTextLogRecord(void);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
-char* __cdecl d3_GetSceneEntry(int);
+D3_OBJECT_VIEW_TL* __cdecl d3_GetSceneEntry(int);
 int __cdecl sprintf(char*, const char*, ...);
 void __cdecl d2_UpdateWindowScroll(int);
 
@@ -132,7 +133,7 @@ void __cdecl d2_RefreshNetLobbyChatLog(void)
 	int h;
 	int n;
 	char* e;
-	char* p;
+	D3_OBJECT_VIEW_TL* p;
 
 	last = -1;
 	e = d2_GetCurrentTextLogRecord();
@@ -143,8 +144,8 @@ void __cdecl d2_RefreshNetLobbyChatLog(void)
 	while (e != 0) {
 		g_774a3c++;
 		p = d3_GetSceneEntry(*(int*) (e + 0x68));
-		if (p != 0 && *(int*) p == *(int*) (e + 0x68)) {
-			n = *(int*) (p + 0xc);
+		if (p != 0 && p->f_0.s32 == *(int*) (e + 0x68)) {
+			n = p->f_c;
 		} else {
 			n = 9;
 		}

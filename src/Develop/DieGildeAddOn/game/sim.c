@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern char* g_773d44;
 #include "../../Units/Error/error.h"
 #include "rebrew_types.h"
@@ -133,26 +135,26 @@ int __cdecl sim_IsUnrelated(unsigned char* entity)
 	int j;
 	int found;
 	int count;
-	unsigned char* e;
+	ENTITY_SLOT* e;
 
 	if (entity[2] == 6 || entity[2] == 7) {
 		return 0;
 	}
 	id = *(int*) (entity + 4);
 	for (i = 0; i < 0x300; i++) {
-		e = g_slot_table + i * 0x21c;
+		e = (ENTITY_SLOT*) (g_slot_table + i * 0x21c);
 		found = 0;
 		count = 0;
-		if (*(int*) (e + 4) != id && (e[2] == 6 || e[2] == 7)) {
-			if (*(int*) (e + 0x5c) == id || *(int*) (e + 0x60) == id || *(int*) (e + 0x64) == id) {
+		if (e->entity_id.s32 != id && (e->entity_state.u8 == 6 || e->entity_state.u8 == 7)) {
+			if (e->f_5c == id || e->f_60 == id || e->f_64 == id) {
 				return 0;
 			}
 			for (j = 0; j < 5; j++) {
-				if (*(int*) (e + 0x68 + j * 4) == id) {
+				if (*(int*) (((unsigned char *) e) + 0x68 + j * 4) == id) {
 					found |= 1;
 					count++;
 				}
-				else if (*(int*) (e + 0x68 + j * 4) != -1) {
+				else if (*(int*) (((unsigned char *) e) + 0x68 + j * 4) != -1) {
 					count++;
 				}
 			}
@@ -384,7 +386,7 @@ int __cdecl gm_CheckEntityAgeLimit(int index)
 /* ADDRESS: GOLDDE 0x004eba00 */
 char* __cdecl gm_FindAvailableResidence(int unused, int nearEntity)
 {
-	char* e;
+	BUILDING_RECORD* e;
 	char* best;
 	char* list[0x10];
 	float p1[4];
@@ -399,20 +401,20 @@ char* __cdecl gm_FindAvailableResidence(int unused, int nearEntity)
 	best = 0;
 	bestd = 1e8f;
 	gm_GetBuildingSlotLimits(1, selected.word);
-	e = gm_StartFilteredEntitySearch(1, 5, 1);
+	e = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 5, 1);
 	if (e != 0) {
 		best_n = selected.word[0];
 		do {
 			{
 				QUERY_LIMIT current;
-				gm_GetBuildingSlotLimits(*(unsigned char*)e, current.word);
+				gm_GetBuildingSlotLimits(e->type.u8, current.word);
 				n = current.word[0];
 				currentExtra = current.word[1];
 			}
-			if ((unsigned short) *(unsigned char*) (e + 0x65) < (unsigned short)n
-			    && (*(unsigned char*) (e + 0x5a) & 1) == 0) {
-				if (nearEntity != 0 && *(int*) (nearEntity + 0x61) != 0 && *(int*) (e + 0x61) != 0) {
-					d3_TransformPoint(*(int*) (e + 0x61), *(int*) (e + 0x61) + 0x4c, p1);
+			if ((unsigned short) e->f_65.u8 < (unsigned short)n
+			    && (e->f_5a.u8[0] & 1) == 0) {
+				if (nearEntity != 0 && *(int*) (nearEntity + 0x61) != 0 && e->f_61.s32 != 0) {
+					d3_TransformPoint(e->f_61.s32, e->f_61.s32 + 0x4c, p1);
 					d3_TransformPoint(*(int*) (nearEntity + 0x61), *(int*) (nearEntity + 0x61) + 0x4c, p2);
 					p1[0] = p1[0] - p2[0];
 					p1[1] = p1[1] - p2[1];
@@ -429,25 +431,25 @@ char* __cdecl gm_FindAvailableResidence(int unused, int nearEntity)
 					best_n = n;
 					best = e;
 				} else {
-					if ((float) *(unsigned char*) (e + 0x65) / (float) (n & 0xffff)
+					if ((float) e->f_65.u8 / (float) (n & 0xffff)
 					    < (float) *(unsigned char*) (best + 0x65) / (float) (best_n & 0xffff)) {
 						best = e;
 					}
 				}
 			}
-			e = gm_FindNextFilteredEntity();
+			e = (BUILDING_RECORD*) gm_FindNextFilteredEntity();
 		} while (e != 0);
 		if (best != 0) {
 			return best;
 		}
 	}
-	e = gm_StartFilteredEntitySearch(1, 5, 0x16);
+	e = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 5, 0x16);
 	memset(list, 0, sizeof(list));
 	n = 0;
-	while (e != 0 && (*(unsigned char*) (e + 0x5a) & 1) == 0 && n < 0x10) {
-		list[n] = e;
+	while (e != 0 && (e->f_5a.u8[0] & 1) == 0 && n < 0x10) {
+		list[n] = (char *) e;
 		n++;
-		e = gm_FindNextFilteredEntity();
+		e = (BUILDING_RECORD*) gm_FindNextFilteredEntity();
 	}
 	return list[gm_RandomMod((unsigned short) n) & 0xffff];
 }
@@ -459,19 +461,19 @@ char* __cdecl gm_FindAvailableResidence(int unused, int nearEntity)
 
 /* ADDRESS: GOLDDE 0x004ebbf0 */
 /* ADDRESS: SERVERDE 0x10013e80 */
-void __cdecl sim_PriorityUpdate(char* ctx, char* entity)
+void __cdecl sim_PriorityUpdate(ENTITY_SLOT* ctx, char* entity)
 {
 	unsigned short tmp[4];
 	char* old;
 
 	plt_TableLookup((unsigned char) entity[0], tmp);
 	if ((unsigned short) (unsigned char) entity[0x65] < tmp[0]) {
-		old = *(char**) (ctx + 0x170);
+		old = ctx->current_building.p;
 		if (old != 0) {
 			if ((unsigned char) old[0x65] > 0)
 				old[0x65]--;
 		}
-		*(char**) (ctx + 0x170) = entity;
+		ctx->current_building.p = entity;
 		entity[0x65]++;
 	}
 }
@@ -483,22 +485,22 @@ unsigned char* __cdecl sim_ClaimResident(char* who, int kind, int group)
 	int __cdecl gm_EntityClassCheck(int kind);
 	int __cdecl gm_IsInRange(int group);
 	int __cdecl gm_GetRelationship(int a, int b);
-	unsigned char* e;
+	ENTITY_SLOT* e;
 	int i;
 	int c;
 
 	if (kind != 0) {
 		for (i = 0; i < 0x300; i++) {
-			e = g_slot_table + i * 0x21c;
-			if (*(unsigned short*) e != 0xffff && !(*(int*) (e + 0x1c8) & 0x2000) && e[2] <= 1 &&
-			    (e[0x165] == kind || e[0x165] == 0) && *(int*) (e + 0x16c) == 0 &&
-			    (float) *(unsigned short*) (e + 0xa) >= *(float*) (e + 0x20) && e[0x164] == group) {
+			e = (ENTITY_SLOT*) (g_slot_table + i * 0x21c);
+			if (e->entity_index.u16 != 0xffff && !(e->f_1c8.s32 & 0x2000) && e->entity_state.u8 <= 1 &&
+			    (e->active.u8 == kind || e->active.u8 == 0) && e->home_building.s32 == 0 &&
+			    (float) e->profession_type >= e->rotation.f32 && e->age.u8 == group) {
 				c = gm_EntityClassCheck(kind);
-				if ((c == 2 || e[9] == c) &&
+				if ((c == 2 || e->gender.u8 == c) &&
 				    (*(unsigned short*) (who + 0x27) == 0xffff ||
 				     gm_GetRelationship(*(unsigned short*) (who + 0x27), i) > -30)) {
-					*(int*) (e + 0x1c8) |= 0x2000;
-					return e;
+					e->f_1c8.s32 |= 0x2000;
+					return (unsigned char *) e;
 				}
 			}
 		}
@@ -509,12 +511,12 @@ unsigned char* __cdecl sim_ClaimResident(char* who, int kind, int group)
 	}
 	c = gm_IsInRange((unsigned char) group);
 	for (i = 0; i < 0x300; i++) {
-		e = g_slot_table + i * 0x21c;
-		if (*(unsigned short*) e != 0xffff && !(*(int*) (e + 0x1c8) & 0x2000) && e[2] <= 1 && e[0x164] == group &&
-		    *(int*) (e + 0x16c) == 0 && (c == 2 || e[9] == c) &&
+		e = (ENTITY_SLOT*) (g_slot_table + i * 0x21c);
+		if (e->entity_index.u16 != 0xffff && !(e->f_1c8.s32 & 0x2000) && e->entity_state.u8 <= 1 && e->age.u8 == group &&
+		    e->home_building.s32 == 0 && (c == 2 || e->gender.u8 == c) &&
 		    (*(unsigned short*) (who + 0x27) == 0xffff || gm_GetRelationship(*(unsigned short*) (who + 0x27), i) > -30)) {
-			*(int*) (e + 0x1c8) |= 0x2000;
-			return e;
+			e->f_1c8.s32 |= 0x2000;
+			return (unsigned char *) e;
 		}
 	}
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */

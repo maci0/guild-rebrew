@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern unsigned char* g_entity_ptr;
 
 unsigned short __cdecl gm_RandomMod(int a0);
@@ -13,7 +14,7 @@ int __cdecl ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filt
 	int step;
 	int flag;
 	int found;
-	int ent;
+	BUILDING_RECORD* ent;
 	int i;
 	int idx;
 	float f;
@@ -32,15 +33,15 @@ int __cdecl ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filt
 	i = 0x100;
 	idx = gm_RandomMod(0x100);
 	while (found == 0 && i != 0) {
-		ent = (int) &g_entity_ptr[idx * 169];
-		if (*(char*) ent != 0 && ai_MatchesBuildingFilter(entity, buf, ent) != 0) {
+		ent = (BUILDING_RECORD*) &g_entity_ptr[idx * 169];
+		if (ent->type.c != 0 && ai_MatchesBuildingFilter(entity, buf, (int) ent) != 0) {
 			if (flag != 0) {
-				f = gm_CalcEntityFavor(*(unsigned short*) (ent + 0x27), *entity, 1);
+				f = gm_CalcEntityFavor(ent->slot_index.u16, *entity, 1);
 				if (f < *(float*) (buf + 17) || f > *(float*) (buf + 17)) {
 					goto next;
 				}
 			}
-			*resultId = *(int*) (ent + 1);
+			*resultId = ent->entity_id.s32;
 			found = 1;
 		}
 next:

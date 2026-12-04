@@ -1,10 +1,11 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int d3_CurrentContextIndex;
 extern char str_empty[];
 
 int __cdecl cm_GetCommandStatus(int);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 char* __cdecl gm_SearchTable67(int);
 int __cdecl gm_ApplyPromotionRoleChange(char*);
 int __cdecl cm_SendSetHE(int, char*);
@@ -32,7 +33,7 @@ void __cdecl he_RunBefoerdern(char* action)
 	int v7;
 	char name[0x80];
 	char* o;
-	char* ent;
+	ENTITY_SLOT* ent;
 	char* handle;
 	char* p;
 	int v30;
@@ -48,9 +49,9 @@ void __cdecl he_RunBefoerdern(char* action)
 		he_FreeAction(o);
 		return;
 	}
-	if (*(int*) (ent + 0x184) != 0) {
+	if (ent->f_184.s32 != 0) {
 		p = gm_SearchTable67(*(unsigned int*) (o + 0x10));
-		if (p != 0 && *(int*) (*(int*) (ent + 0x184) + 0x2c) != *(int*) (p + 1)) {
+		if (p != 0 && *(int*) (ent->f_184.s32 + 0x2c) != *(int*) (p + 1)) {
 			return;
 		}
 	}
@@ -58,7 +59,7 @@ void __cdecl he_RunBefoerdern(char* action)
 	switch (*(int*) (o + 0x70)) {
 	case 0:
 		if ((unsigned char) o[0x78] & 2) {
-			*(int*) (o + 0xb0) = gm_ApplyPromotionRoleChange(ent);
+			*(int*) (o + 0xb0) = gm_ApplyPromotionRoleChange((char *) ent);
 		}
 		*(int*) (o + 0x70) = *(int*) (o + 0x70) + 1;
 		return;
@@ -74,27 +75,27 @@ void __cdecl he_RunBefoerdern(char* action)
 		*(int*) (o + 0x84) = cm_SendSetHE(2, o);
 		return;
 	case 2:
-		if (*(int*) (ent + 0x184) == 0) {
+		if (ent->f_184.s32 == 0) {
 			if ((unsigned char) o[0x78] & 2) {
-				cm_RequestChangeBits(*(unsigned int*) (ent + 4), 0x1cc, 4, 0, 0x1000000);
+				cm_RequestChangeBits(ent->entity_id.u32, 0x1cc, 4, 0, 0x1000000);
 			}
 			he_FreeAction(o);
 			return;
 		}
-		handle = (char*) *(int*) (*(int*) (ent + 0x184) + 0x28);
+		handle = (char*) *(int*) (ent->f_184.s32 + 0x28);
 		if (handle != (char*) -1) {
 			evt_RequestScriptExit(evt_FindScriptById((int) handle));
 		}
 		*(int*) (o + 0x70) = *(int*) (o + 0x70) + 1;
 		return;
 	case 3:
-		v6 = *(int*) (ent + 0x184);
+		v6 = ent->f_184.s32;
 		if (*(int*) (v6 + 0x28) != -1) {
 			return;
 		}
 		if (v6 == 0) {
 			if ((unsigned char) o[0x78] & 2) {
-				cm_RequestChangeBits(*(unsigned int*) (ent + 4), 0x1cc, 4, 0, 0x1000000);
+				cm_RequestChangeBits(ent->entity_id.u32, 0x1cc, 4, 0, 0x1000000);
 			}
 			he_FreeAction(o);
 			return;
@@ -104,7 +105,7 @@ void __cdecl he_RunBefoerdern(char* action)
 		name[0] = str_empty[0];
 		memset(name + 1, 0, 0x7f);
 		d3_SelectSceneContext(v7, 1);
-		v6 = *(int*) (ent + 0x184);
+		v6 = ent->f_184.s32;
 		pos[0] = *(float*) (*(int*) (v6 + 0x34) + 0x4c);
 		pos[1] = *(float*) (*(int*) (v6 + 0x34) + 0x50);
 		pos[2] = *(float*) (*(int*) (v6 + 0x34) + 0x54);
@@ -115,15 +116,15 @@ void __cdecl he_RunBefoerdern(char* action)
 		v30 = *(int*) (v6 + 0x30);
 		strcpy(name, (char*) (v6 + 0x1a8));
 		ch_DestroyCharacter((char*) v6);
-		*(unsigned int*) (ent + 0x184) = 0;
-		*(char*) (ent + 0x1f4) = 0;
-		p = ch_SpawnEntityCharacter(ent, v7, pos, rot, 0, 0);
-		*(char**) (ent + 0x184) = p;
+		ent->f_184.u32 = 0;
+		ent->f_1f4.c = 0;
+		p = ch_SpawnEntityCharacter((char *) ent, v7, pos, rot, 0, 0);
+		ent->f_184.p = p;
 		if (p != 0) {
 			*(unsigned int*) (p + 0x2c) = v3;
-			*(int*) (*(int*) (ent + 0x184) + 0x30) = v30;
+			*(int*) (ent->f_184.s32 + 0x30) = v30;
 			if (name[0]) {
-				ch_SetBodyAttachment(*(int*) (ent + 0x184), 2, name);
+				ch_SetBodyAttachment(ent->f_184.s32, 2, name);
 			}
 			p = evt_LoadGfxScript((char*) 0x6a68bc);
 			if (p != 0) {
@@ -139,14 +140,14 @@ void __cdecl he_RunBefoerdern(char* action)
 		d3_SelectSceneContext(v15, 1);
 		o = action;
 		if ((unsigned char) o[0x78] & 2) {
-			cm_RequestChangeBits(*(unsigned int*) (ent + 4), 0x1cc, 4, 0, 0x1000000);
+			cm_RequestChangeBits(ent->entity_id.u32, 0x1cc, 4, 0, 0x1000000);
 		}
 		he_FreeAction(o);
 		return;
 	case -2:
 	case -1:
 		if ((unsigned char) o[0x78] & 2) {
-			cm_RequestChangeBits(*(unsigned int*) (ent + 4), 0x1cc, 4, 0, 0x1000000);
+			cm_RequestChangeBits(ent->entity_id.u32, 0x1cc, 4, 0, 0x1000000);
 		}
 		he_FreeAction(o);
 		return;

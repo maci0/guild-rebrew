@@ -13,6 +13,7 @@
 #include "../command_internal.h"
 #include "../../../Units/Error/error.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 int __cdecl gm_LookupEntityRecordById(int);
 int __cdecl FindStraftatIndexById(int);
 extern char gm_EntitySlotTable[];
@@ -26,7 +27,7 @@ extern char g_9a3816[];
 int __cdecl CountMatchingStraftatEntries(int arg0, int arg2)
 {
 	int count;
-	int* base;
+	ENTITY_SLOT* base;
 	int key;
 	int* row;
 	int r;
@@ -35,11 +36,11 @@ int __cdecl CountMatchingStraftatEntries(int arg0, int arg2)
 	if (gm_LookupEntityRecordById(arg0) == 0) {
 		return 0;
 	}
-	base = (int*) (gm_EntitySlotTable + (arg2 & 0xffff) * 540);
+	base = (ENTITY_SLOT*) (gm_EntitySlotTable + (arg2 & 0xffff) * 540);
 	if (base == 0) {
 		return 0;
 	}
-	key = *(int*) (base + 1);
+	key = base->entity_id.s32;
 	row = g_99f804;
 	do {
 		if (*(int*) (row - 1) == key) {

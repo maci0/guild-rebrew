@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_EntitySlotTable[];
 extern char gm_CityDisplayNames[];
 extern char gm_GameTime[];
@@ -26,7 +27,7 @@ extern int g_100f884;
 extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 int __cdecl gm_CompareGameTime(char*, char*);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void __cdecl d2_CloseActionPopup(char*);
 void __cdecl he_FreeAction(char*);
@@ -42,16 +43,16 @@ int __cdecl io_AppendText(char*, ...);
 /* ADDRESS: GOLDDE 0x0053b2b0 */
 void __cdecl he_RunTitleGrantEvent(char* obj)
 {
-	char* rec;
+	ENTITY_SLOT* rec;
 	char* h;
-	char* p;
+	ENTITY_SLOT* p;
 	char* s;
 	char* name;
 	unsigned short w;
 	int st;
 	unsigned char c;
 
-	rec = ((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (obj + 8)]);
+	rec = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (obj + 8)]);
 	if (gm_LocalPlayerSlot != *(unsigned short*) (obj + 8)) {
 		return;
 	}
@@ -64,7 +65,7 @@ void __cdecl he_RunTitleGrantEvent(char* obj)
 	}
 	p = gm_LookupEntityRecordById(*(int*) (obj + 0xb0));
 	st = *(int*) (obj + 0x70);
-	if (st == -2 || st == -1 || *(unsigned short*) rec == 0xffff || p == 0) {
+	if (st == -2 || st == -1 || rec->entity_index.u16 == 0xffff || p == 0) {
 		if (*(int*) (obj + 0x74) != 0) {
 			d2_CloseActionPopup(obj);
 		}
@@ -113,7 +114,7 @@ state_zero:
 	d2_SetForm(*(int*) (*(char**) (obj + 0x74) + 8), 1);
 	if (p == rec) {
 	if (*(int*) (obj + 0xb4) == 0) {
-		cm_BeginPacketFieldDelta(p, *(int*) (p + 4));
+		cm_BeginPacketFieldDelta((char *) p, p->entity_id.s32);
 		cm_AppendPacketFieldDelta(1, 1, 0xd, obj + 0xac);
 		cm_RequestChangeAttribute();
 		*(int*) (obj + 0xb4) = 1;
@@ -126,15 +127,15 @@ state_zero:
 	} else if (c == 7) {
 		io_AppendText((char*) (0x429f), name);
 	} else if (c == 2) {
-		io_AppendText((char*) (0x1618), gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, name, *(unsigned short*) p, ((*(char*) (p + 9) != 0) ? 0xa : 0) + 0x116);
+		io_AppendText((char*) (0x1618), gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, name, p->entity_index.u16, ((p->gender.c != 0) ? 0xa : 0) + 0x116);
 	} else {
-		io_AppendText((char*) (0x1617), gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, name, *(unsigned short*) p, (int) c + ((*(char*) (p + 9) != 0) ? 0x11e : 0x114));
+		io_AppendText((char*) (0x1617), gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, name, p->entity_index.u16, (int) c + ((p->gender.c != 0) ? 0x11e : 0x114));
 	}
 	c = *(unsigned char*) (obj + 0xac);
 	if (c == 2) {
 		d3snd_QueueSound(-7, 0, g_6a5e40, 0, 0x64);
 		d3snd_QueueSound(-8, 0, g_6a5e24, 0, 0xfa);
-		d3snd_QueueSound(-8, 0, (*(char*) (p + 9) == 0) ? g_6a5e10 : g_6a5e00, (int) c, 0x64);
+		d3snd_QueueSound(-8, 0, (p->gender.c == 0) ? g_6a5e10 : g_6a5e00, (int) c, 0x64);
 		d3snd_QueueSound(-7, 0, g_67d908, -1, 0);
 		goto tail;
 	}
@@ -148,7 +149,7 @@ state_zero:
 	d3snd_QueueSound(-7, 0, s, 0, 0x64);
 	if (c < 7) {
 		d3snd_QueueSound(-8, 0, g_6a5dcc, 0, 0xfa);
-		d3snd_QueueSound(-8, 0, (*(char*) (p + 9) == 0) ? g_6a5e10 : g_6a5e00, (int) c, 0x64);
+		d3snd_QueueSound(-8, 0, (p->gender.c == 0) ? g_6a5e10 : g_6a5e00, (int) c, 0x64);
 	} else if (c == 7) {
 		d3snd_QueueSound(-7, 0, g_6a5da8, -1, 0x64);
 	} else if (c == 8) {
@@ -161,24 +162,24 @@ state_zero:
 
 	}
 	c = *(unsigned char*) (obj + 0xac);
-	w = *(unsigned short*) p;
+	w = p->entity_index.u16;
 	if (c == 9) {
-		io_AppendText((char*) (0x42a4), (int) w, ((*(char*) (p + 9) != 0) ? 0xa : 0) + 0x11d, (int) w);
+		io_AppendText((char*) (0x42a4), (int) w, ((p->gender.c != 0) ? 0xa : 0) + 0x11d, (int) w);
 	} else if (c == 8) {
-		io_AppendText((char*) (0x42a2), (int) w, ((*(char*) (p + 9) != 0) ? 0xa : 0) + 0x11c, (int) w);
+		io_AppendText((char*) (0x42a2), (int) w, ((p->gender.c != 0) ? 0xa : 0) + 0x11c, (int) w);
 	} else if (c == 7) {
-		io_AppendText((char*) (0x42a0), (int) w, ((*(char*) (p + 9) != 0) ? 0xa : 0) + 0x11b, (int) w);
+		io_AppendText((char*) (0x42a0), (int) w, ((p->gender.c != 0) ? 0xa : 0) + 0x11b, (int) w);
 	} else if (c == 2) {
 		io_AppendText((char*) (0x161b), (int) w);
 	} else {
-		io_AppendText((char*) (0x161a), (int) w, (int) w, (int) c + ((*(char*) (p + 9) != 0) ? 0x11e : 0x114), (int) w);
+		io_AppendText((char*) (0x161a), (int) w, (int) w, (int) c + ((p->gender.c != 0) ? 0x11e : 0x114), (int) w);
 	}
 	c = *(unsigned char*) (obj + 0xac);
 	if (c == 2) {
 		d3snd_QueueSound(-8, 0, g_6a5d3c, 0, 0x64);
 	} else if (c < 7) {
 		d3snd_QueueSound(-8, 0, g_6a5d20, 0, 0x64);
-		d3snd_QueueSound(-8, 0, (*(char*) (p + 9) == 0) ? g_6a5e10 : g_6a5e00, (int) c, 0x64);
+		d3snd_QueueSound(-8, 0, (p->gender.c == 0) ? g_6a5e10 : g_6a5e00, (int) c, 0x64);
 	} else if (c == 7) {
 		d3snd_QueueSound(-7, 0, g_6a5d04, -1, 0x64);
 	} else if (c == 8) {

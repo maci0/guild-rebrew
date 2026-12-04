@@ -1,8 +1,9 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_EntityIdField[];
 #include "Develop/client_types.h"
 
 int __cdecl amt_GetRoleTemplate(int idx, Rec18_68da68* out);
-char* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 
 /* ADDRESS: GOLDTL 0x00508f80 */
 /* ADDRESS: GOLDDE 0x004f4100 */
@@ -10,7 +11,7 @@ int __cdecl gm_GetEntityOfficeRank(unsigned short slotId, int directOnly)
 {
 	Rec18_68da68 rec;
 	int value;
-	char* entity;
+	ENTITY_SLOT* entity;
 	int idx;
 
 	idx = slotId * 0x21c;
@@ -25,9 +26,9 @@ int __cdecl gm_GetEntityOfficeRank(unsigned short slotId, int directOnly)
 		return value;
 	entity = gm_LookupEntityRecordById(*(int*) (((int) &gm_EntityIdField + 0x5c) + idx));
 	if (entity != 0) {
-		if (value > gm_GetEntityOfficeRank(*(unsigned short*) entity, 1))
+		if (value > gm_GetEntityOfficeRank(entity->entity_index.u16, 1))
 			return value;
-		return gm_GetEntityOfficeRank(*(unsigned short*) entity, 1);
+		return gm_GetEntityOfficeRank(entity->entity_index.u16, 1);
 	}
 	return value;
 }

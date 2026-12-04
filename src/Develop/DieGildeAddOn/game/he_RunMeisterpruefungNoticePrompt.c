@@ -3,6 +3,7 @@
 // SIZE 0x2f4
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 extern trade_868080 gm_CityDisplayNames[];
 extern unsigned char gm_ActiveTownIndex;
@@ -14,7 +15,7 @@ extern char str_dollar_C[];
 int __cdecl gm_CompareGameTime(pos14_7f4c00*, char*);
 void __cdecl d2_CloseActionPopup(char*);
 void __cdecl he_FreeAction(char*);
-char* __cdecl he_StartHandlungSearch(int, ...);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, ...);
 int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
@@ -29,7 +30,7 @@ int __cdecl io_AppendText(char*, ...);
 /* ADDRESS: GOLDDE 0x005406c0 */
 void __cdecl he_RunMeisterpruefungNoticePrompt(char* u)
 {
-	char* o;
+	HE_ACTION_RECORD* o;
 
 	if (*(int*) (u + 0x70) != -1 && *(int*) (u + 0x70) != -2) {
 		switch (*(int*) (u + 0x70)) {
@@ -62,7 +63,7 @@ void __cdecl he_RunMeisterpruefungNoticePrompt(char* u)
 			}
 			if (d2_DialogButtonAction == MEISTER_DLG_ACCEPT_ACTION) {
 				o = he_StartHandlungSearch(2, 2, *(unsigned short*) (u + 8), 1, *(int*) (u + 0xb0));
-				*(int*) (o + 0xb0) = 1;
+				o->f_b0 = 1;
 				d2_CloseActionPopup(u);
 				he_FreeAction(u);
 				return;

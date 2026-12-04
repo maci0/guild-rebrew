@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct EvRec EvRec;
 struct EvRec {
 	unsigned char f00;
@@ -9,7 +10,7 @@ struct EvRec {
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 int __cdecl amt_GetRoleTemplate(int, int*);
 int __cdecl amt_FindOfficeSlotsByKind(int, int, EvRec*);
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 unsigned short __cdecl gm_RandomMod(unsigned short);
 int __cdecl amt_SendOfficeCommand(unsigned char, unsigned char*, unsigned char*, int, int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
@@ -47,7 +48,7 @@ void __cdecl he_RunOfficeAudit(char* action)
 	char buf[0x800];
 	unsigned char* p;
 	unsigned char* r;
-	unsigned char* v3;
+	ENTITY_SLOT* v3;
 
 	idx = *(int*) (action + 0x70);
 	if (idx == 0xc) {
@@ -78,28 +79,28 @@ void __cdecl he_RunOfficeAudit(char* action)
 								amt_SendOfficeCommand(*(unsigned char*) r, 0, 0, 4, 0xff);
 							}
 						}
-						if (*(unsigned char*) (v3 + 2) != 3) {
+						if (v3->entity_state.u8 != 3) {
 							n = 0;
 							p = (unsigned char*) ADDR_7F4CA4;
 							do {
 								if (*(unsigned int*) (p + 0x168) != 0
-								    && *(unsigned int*) p != *(unsigned int*) (v3 + 4)
-								    && *(unsigned short*) (*(unsigned int*) (p + 0x168) + 0x27) == *(unsigned short*) v3) {
+								    && *(unsigned int*) p != v3->entity_id.u32
+								    && *(unsigned short*) (*(unsigned int*) (p + 0x168) + 0x27) == v3->entity_index.u16) {
 									++n;
 									b = (unsigned char) tmp[2] * 3;
-									cm_RequestCopyEntityData(*(int*) (v3 + 4), *(int*) p,
+									cm_RequestCopyEntityData(v3->entity_id.s32, *(int*) p,
 									             -((unsigned short) gm_RandomMod(b) + (tmp[2] & 0xff) * 3), 1);
 								}
 								p += 0x21c;
 							} while ((int) p < ADDR_85A0A4);
 							if (n != 0) {
-								if ((*(unsigned char*) (v3 + 2) == 6 || *(unsigned char*) (v3 + 2) == 7)) {
+								if ((v3->entity_state.u8 == 6 || v3->entity_state.u8 == 7)) {
 									if (!(*(int*) (action + 0xac) != 0)) {
-										io_FormatTextBuffer(buf, 0x10bd, *(unsigned short*) v3);
-										he_PostEntityMessage(*(int*) (v3 + 4), -1, buf, 1, 0x5fd, (void*) ADDR_6B5C60);
+										io_FormatTextBuffer(buf, 0x10bd, v3->entity_index.u16);
+										he_PostEntityMessage(v3->entity_id.s32, -1, buf, 1, 0x5fd, (void*) ADDR_6B5C60);
 									} else {
-										io_FormatTextBuffer(buf, 0x10bf, *(unsigned short*) v3);
-										he_PostEntityMessage(*(int*) (v3 + 4), -1, (buf), 1, 0x5fd, (void*) ADDR_6B5C60);
+										io_FormatTextBuffer(buf, 0x10bf, v3->entity_index.u16);
+										he_PostEntityMessage(v3->entity_id.s32, -1, (buf), 1, 0x5fd, (void*) ADDR_6B5C60);
 									}
 								}
 							}

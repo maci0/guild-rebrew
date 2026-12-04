@@ -1,3 +1,6 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int d2_CurrentWindowId;
 extern char* d2_FileObjTable;
 extern char* d2_CurrentWindow;
@@ -12,10 +15,10 @@ void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl d2_InitWindowBounds(int);
 void __cdecl d2_SetOverlayAnimation(int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
-void* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-void* __cdecl gm_FindNextFilteredEntity(void);
-char* __cdecl gm_QueryEntities(int, ...);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, ...);
 int __cdecl d2_ClearWindowChildren(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_BuildPersonStatusDesc(void*);
@@ -54,7 +57,7 @@ void __cdecl d2_RunPlayerStammtischDialog(int building, int table)
 	int *p;
 	int *q;
 	unsigned int *ip;
-	unsigned short* ent;
+	ENTITY_SLOT* ent;
 
 	for (i = 0; i < 4; i++) {
 		for (n = 0; n < 0xe; n++) {
@@ -76,7 +79,7 @@ void __cdecl d2_RunPlayerStammtischDialog(int building, int table)
 		p = sel[0];
 		q = (int*) ip;
 		for (i = 0; i < 4; i++) {
-			ent = (unsigned short*) gm_LookupEntityRecordById(*q);
+			ent = gm_LookupEntityRecordById(*q);
 			if ((int) ent != p[0]) {
 				changed = 1;
 			}
@@ -84,7 +87,7 @@ void __cdecl d2_RunPlayerStammtischDialog(int building, int table)
 				p[0] = (int) ent;
 				n++;
 				p += 0xe;
-				if (*(int*) (ent + 2) == *(int*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4)) {
+				if (ent->entity_id.s32 == *(int*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4)) {
 					state = 1;
 				}
 			}

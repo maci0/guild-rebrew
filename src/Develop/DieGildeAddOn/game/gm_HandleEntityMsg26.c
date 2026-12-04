@@ -1,7 +1,8 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include <string.h>
 
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_HasActiveSpecialObject(void*, int);
 char* __cdecl he_StartHandlungSearch(int, int, int);
 char* __cdecl he_fn_Handlung(void);
@@ -23,7 +24,7 @@ int __cdecl gm_HandleEntityMsg26(int* request)
 	char* ys[8];
 	char* ss[8];
 	char buf[0x200];
-	unsigned short* e;
+	ENTITY_SLOT* e;
 	char* s;
 	int n;
 	int cnt;
@@ -37,7 +38,7 @@ int __cdecl gm_HandleEntityMsg26(int* request)
 		return 0x400;
 	for (s = he_StartHandlungSearch(1, 0, 0xf); s != 0 && n < 8; s = he_fn_Handlung()) {
 		gm_ResolveEntityById(0, (void**) (&y), 0, *(int*) (s + 0xac));
-		if (y != 0 && *(int*) (y + 0xa) == *e) {
+		if (y != 0 && *(int*) (y + 0xa) == e->entity_index.u16) {
 			gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
 			gm_ResolveEntityById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
 			if ((x1 != 0 && gm_CheckEntityType(x1) != 0) || (x2 != 0 && gm_CheckEntityType(x2) != 0)) {
@@ -59,7 +60,7 @@ int __cdecl gm_HandleEntityMsg26(int* request)
 	gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
 	if (x2 != 0 && x1 != 0) {
 		io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, x2, x1, cnt);
-		he_PostEntityMessage(*(int*) (e + 2), *(int*) (e + 2), buf, strlen(buf) > 0x100, 0x5ef, 0);
+		he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, buf, strlen(buf) > 0x100, 0x5ef, 0);
 	}
 	return 0;
 }

@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/Unassigned/video_list_node.h"
 __declspec(dllimport) long __stdcall DefWindowProcA(void* hwnd, unsigned int msg, unsigned int wp, long lp);
 __declspec(dllimport) int __stdcall DestroyWindow(void* hwnd);
 
@@ -17,12 +18,12 @@ struct VIDEO_CONTROL {
 
 long __cdecl PollVideoEvents(int id, long* p1, long* p2);
 int __cdecl CloseVideo(int id);
-char* __cdecl FindVideoByWindow(void* hwnd);
+VIDEO_LIST_NODE* __cdecl FindVideoByWindow(void* hwnd);
 
 /* ADDRESS: GOLDDE 0x0041bf80 */
 long __stdcall VideoWindowProc(void* hwnd, unsigned int msg, unsigned int wp, long lp)
 {
-	char* video;
+	VIDEO_LIST_NODE* video;
 	int id;
 	VIDEO_CONTROL* ctrl;
 
@@ -30,16 +31,16 @@ long __stdcall VideoWindowProc(void* hwnd, unsigned int msg, unsigned int wp, lo
 	case 2:
 		video = FindVideoByWindow(hwnd);
 		if (video != 0) {
-			CloseVideo(*(int*) (video + 8));
+			CloseVideo(video->f_8);
 		}
 		break;
 	case 0x100:
 		if (wp == 0x20 || wp == 0x1b) {
 			video = FindVideoByWindow(hwnd);
 			if (video != 0) {
-				ctrl = *(VIDEO_CONTROL**) (video + 0x120);
+				ctrl = *(VIDEO_CONTROL**) (((char *) video) + 0x120);
 				((void(__stdcall*)(VIDEO_CONTROL*)) ctrl->vt->fn[9])(ctrl);
-				CloseVideo(*(int*) (video + 8));
+				CloseVideo(video->f_8);
 				DestroyWindow(hwnd);
 				return 0;
 			}

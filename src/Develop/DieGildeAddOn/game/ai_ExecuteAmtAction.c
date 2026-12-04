@@ -3,6 +3,7 @@
 
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct Query {
 	int kind;
 	int a;
@@ -14,8 +15,8 @@ typedef struct Query {
 } Query;
 // SIZE 0x220
 
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 char* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl gm_CheckPrivilege(int k, char* e, Query* q);
 
@@ -23,7 +24,7 @@ int __cdecl gm_CheckPrivilege(int k, char* e, Query* q);
 int __cdecl ai_ExecuteAmtAction(char* entity, char* cmd, char* params)
 {
 	Query query;
-	char* r;
+	HE_ACTION_RECORD* r;
 	int k;
 
 	if (*cmd != 0x10) {
@@ -33,14 +34,14 @@ int __cdecl ai_ExecuteAmtAction(char* entity, char* cmd, char* params)
 	query.p = 0;
 	if ((*(int*) (entity + 0x1c8) & 0x100) && *(int*) (cmd + 8) == 4) {
 		for (r = he_StartHandlungSearch(1, 0, 0x45); r != 0; r = he_fn_Handlung()) {
-			if (*(int*) (r + 0xac) == *(int*) (entity + 4)) {
+			if (r->f_ac.s32 == *(int*) (entity + 4)) {
 				break;
 			}
 		}
 		if (r == 0) {
 			return 0;
 		}
-		query.p = gm_LookupEntityRecordById(*(int*) (r + 0xb0));
+		query.p = gm_LookupEntityRecordById(r->f_b0);
 	}
 	query.kind = *(int*) (cmd + 8);
 	k = *(int*) (cmd + 4);

@@ -70,7 +70,7 @@ void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 	int handles[4];
 	char text[224];
 	unsigned char* p;
-	unsigned char* vp;
+	D2_CONTROL_TL* vp;
 	char* ents;
 	int* q;
 	int h;
@@ -140,12 +140,12 @@ void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 		j = 0x19;
 		for (count = 0; count < n; count++) {
 			h = d2_AddElementToWindow(i, j, (int) ids[count] + 0xdf, d2_CurrentWindowId);
-			vp = (unsigned char*) &((D2_CONTROL_TL*)d2_Controls)[h];
-			*(int*)&((D2_CONTROL_TL*)vp)->value_05c = 1;
-			*(int*)&((D2_CONTROL_TL*)vp)->flags_1d0 = 3;
-			*(int*)&((D2_CONTROL_TL*)vp)->value_1dc = 100;
-			*(int*)&((D2_CONTROL_TL*)vp)->value_1e0 = 0x10;
-			*(int*)&((D2_CONTROL_TL*)vp)->font = 0x54;
+			vp = &((D2_CONTROL_TL*)d2_Controls)[h];
+			vp->value_05c = 1;
+			vp->flags_1d0 = 3;
+			vp->value_1dc = 100;
+			vp->value_1e0 = 0x10;
+			vp->font = 0x54;
 			d2_SetControlText(h, *(int*) (0x14a79c0 + (int) ids[count] * 8));
 			handles[count] = h;
 			d2_SetElementEnabled(h, 1);

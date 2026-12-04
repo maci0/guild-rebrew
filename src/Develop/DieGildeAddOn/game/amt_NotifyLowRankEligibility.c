@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 char str_fmt_s_dollar_A[] = "%s$A";
 extern char str_fmt_s_dollar_A[];
 
@@ -10,14 +11,14 @@ void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
 
 /* ADDRESS: GOLDDE 0x004d8ab0 */
-void __cdecl amt_NotifyLowRankEligibility(void* entity)
+void __cdecl amt_NotifyLowRankEligibility(ENTITY_SLOT* entity)
 {
 	char items[0x48];
 	char buf[0x800];
 	int n;
 	int i;
 
-	if (*(unsigned char*) ((char*) entity + 0xd) < 2) {
+	if (entity->is_active.u8 < 2) {
 		return;
 	}
 	n = amt_SelectOfficeCandidates(entity, 6, items);
@@ -32,5 +33,5 @@ void __cdecl amt_NotifyLowRankEligibility(void* entity)
 			    *(int*) (items + i * 0xc) + 0x253);
 		}
 	}
-	he_PostEntityMessage(*(int*) ((char*) entity + 4), -1, buf, 1, 0x5ec, (void*) 0);
+	he_PostEntityMessage(entity->entity_id.s32, -1, buf, 1, 0x5ec, (void*) 0);
 }

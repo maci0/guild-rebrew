@@ -3,11 +3,12 @@
 #include "game_data.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int cut_EventLoopFlags;
 extern int d2_SuppressOverlay;
 extern int cut_StartTick;
 
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl cut_RandMod(int);
 void __cdecl cut_StartSceneCutscene(char*);
 void __cdecl d3_InitSkyLayer(char*);
@@ -31,12 +32,12 @@ int __cdecl d3_BlendSceneLightingPreset(int, float, float, int);
 void __cdecl cut_PlayHinrichtung(int eventRecord)
 {
 	int mode;
-	unsigned short* p;
+	ENTITY_SLOT* p;
 	int ranges[5];
 	char buf[256];
-	unsigned short* q;
-	unsigned short* r;
-	unsigned short* s;
+	ENTITY_SLOT* q;
+	ENTITY_SLOT* r;
+	ENTITY_SLOT* s;
 	char* scene;
 	int id;
 	char* s_dst;
@@ -49,13 +50,13 @@ void __cdecl cut_PlayHinrichtung(int eventRecord)
 	ranges[2] = 12000;
 	ranges[3] = 15000;
 	ranges[4] = 10000;
-	p = (unsigned short*) gm_LookupEntityRecordById(*(int*) (eventRecord + 0x34));
+	p = gm_LookupEntityRecordById(*(int*) (eventRecord + 0x34));
 	if (p == 0) {
 		return;
 	}
-	q = (unsigned short*) gm_LookupEntityRecordById(*(int*) (eventRecord + 0x38));
-	r = (unsigned short*) gm_LookupEntityRecordById(*(int*) (eventRecord + 0x3c));
-	s = (unsigned short*) gm_LookupEntityRecordById(*(int*) (eventRecord + 0x40));
+	q = gm_LookupEntityRecordById(*(int*) (eventRecord + 0x38));
+	r = gm_LookupEntityRecordById(*(int*) (eventRecord + 0x3c));
+	s = gm_LookupEntityRecordById(*(int*) (eventRecord + 0x40));
 	cut_EventLoopFlags = 0x702c6;
 	d2_SuppressOverlay = 1;
 	cut_StartSceneCutscene((char*) ((int) &str_fmt_s + 0x13f50));
@@ -73,18 +74,18 @@ void __cdecl cut_PlayHinrichtung(int eventRecord)
 		d3_CreateSceneRain(500);
 	}
 	if (q != 0) {
-		id = gm_SelectEntityHeadSet(*q);
+		id = gm_SelectEntityHeadSet(q->entity_index.u16);
 	} else {
 		id = gm_FindOrAllocHeadSet(gm_RandomMod(2) & 0xffff, (gm_RandomMod(0x5e) & 0xffff) + 1);
 	}
 	sprintf(buf, (char*) ((int) &str_fmt_s + 0x13a78), id + 4);
 
 	r_dst = buf + strlen(buf);
-	sprintf(r_dst, (char*) ((int) &str_fmt_s + 0x13a78), gm_SelectEntityHeadSet(*p) + 4);
+	sprintf(r_dst, (char*) ((int) &str_fmt_s + 0x13a78), gm_SelectEntityHeadSet(p->entity_index.u16) + 4);
 
 	r_dst = buf + strlen(buf);
 	if (r != 0) {
-		id = gm_SelectEntityHeadSet(*r);
+		id = gm_SelectEntityHeadSet(r->entity_index.u16);
 	} else {
 		id = gm_FindOrAllocHeadSet(gm_RandomMod(2) & 0xffff, (gm_RandomMod(0x5e) & 0xffff) + 1);
 	}
@@ -92,7 +93,7 @@ void __cdecl cut_PlayHinrichtung(int eventRecord)
 
 	s_dst = buf + strlen(buf);
 	if (s != 0) {
-		id = gm_SelectEntityHeadSet(*s);
+		id = gm_SelectEntityHeadSet(s->entity_index.u16);
 	} else {
 		id = gm_FindOrAllocHeadSet(gm_RandomMod(2) & 0xffff, (gm_RandomMod(0x5e) & 0xffff) + 1);
 	}
@@ -100,7 +101,7 @@ void __cdecl cut_PlayHinrichtung(int eventRecord)
 	evt_StartGfxScript((char*) ((int) &str_fmt_s + 0x13f20), buf);
 	cut_WaitForScript(evt_StartGfxScript((char*) ((int) &str_fmt_s + 0x13ef4), (char*) ((int) &str_fmt_s + 0x3cc00)));
 	if (*(int*) (eventRecord + 0xc) == *(int*) (gm_LocalPlayerSlot * 0x21c + (int) &gm_EntityIdField)) {
-		gm_ApplyEntityHealthDelta(*p, (int) -(*(float*) ((char*) p + 0x1c) + 5.0f));
+		gm_ApplyEntityHealthDelta(p->entity_index.u16, (int) -(p->scale.f32 + 5.0f));
 	}
 	switch (*(char*) (eventRecord + 0x7c)) {
 	case 0:

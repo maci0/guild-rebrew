@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct
 {
 	int id;
@@ -22,22 +23,22 @@ extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
-char* __cdecl gm_StartFilteredEntitySearch(int a, int b, int kind);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a, int b, int kind);
 
 /* ADDRESS: GOLDDE 0x004db5c0 */
 int __cdecl gm_NotifyDomizilCallback(Set* p)
 {
 	int i;
 	int mode;
-	char* r;
+	BUILDING_RECORD* r;
 	char* e;
 
 	for (i = 0; i < 3; i++) {
 		if (p->n == i) {
 			r = gm_StartFilteredEntitySearch(1, 1, p->recs[i].id);
 			mode = 0;
-			if (r != 0 && *(unsigned short*) (r + 0x27) != 0xffff) {
-				e = ((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (r + 0x27)]);
+			if (r != 0 && r->slot_index.u16 != 0xffff) {
+				e = ((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[r->slot_index.u16]);
 				if (p->recs[i].kind == 1) {
 					mode = 2;
 					if (!(p->recs[i].f > 25.0f)) {

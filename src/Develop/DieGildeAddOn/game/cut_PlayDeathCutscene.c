@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #if defined(REBREW_GOLDDE)
 #define DEATH_TIME_WORD 0x79cca4
 #define DEATH_SCENE_FLAG 0x71b8e8
@@ -37,7 +38,7 @@
  * with id 8 through cut_RegisterEventCallbacks at 0x4e7299; frame is a 0x23EC-byte local
  * block (single `add esp,0x23EC; ret` exit at 0x4e3018/0x4e301e). */
 
-int __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl msx_StartMusicIfAllowed(char* s);
 int __cdecl sb_LoadLocalizedSampleBank(char* s, int a);
 void __cdecl cut_StartSceneCutscene(char* s);
@@ -77,7 +78,7 @@ void __cdecl cut_PlayDeathCutscene(void* arg)
 	int w[6];
 	char buf1[0x400];
 	char buf2[0x1fb8];
-	void* obj;
+	ENTITY_SLOT* obj;
 	int handle;
 	int i;
 	int state;
@@ -144,11 +145,11 @@ void __cdecl cut_PlayDeathCutscene(void* arg)
 	*(int*) DEATH_SCENE_FLAG = 0;
 	r = gm_CountChildren(obj, &yslot);
 	if (r != 0) {
-		if ((*(int*) ((char*) obj + 0x1cc) & 1) == 0)
+		if ((obj->entity_flags.s32 & 1) == 0)
 			goto dialog_fallback;
-		if ((*(int*) ((char*) obj + 0x1cc) & 2) != 0)
+		if ((obj->entity_flags.s32 & 2) != 0)
 			goto dialog_fallback;
-		idxval = *(unsigned short*) obj;
+		idxval = obj->entity_index.u16;
 		io_FormatTextBuffer(buf1, 0x40fb, 0x40f5, idxval);
 		if (d2_ShowMessageBox(buf1, 0x10) == 0) {
 		dialog_fallback:
@@ -156,37 +157,37 @@ void __cdecl cut_PlayDeathCutscene(void* arg)
 		} else {
 			int alo;
 			alo = 0;
-			r = *(int*) ((char*) obj + 4);
+			r = obj->entity_id.s32;
 			cm_BeginPacketFieldDelta(obj, r);
 			f10 = 100.0f;
 			cm_AppendPacketFieldDelta(4, 1, 0x1c, &f10);
 			cm_AppendPacketFieldDelta(4, 1, 0x24, &alo);
-			*(char*) ((char*) obj + 8) = 100;
+			obj->health.c = 100;
 			cm_RequestChangeAttribute();
-			cm_RequestChangeBits(*(int*) ((char*) obj + 4), 0x1cc, 4, 2, 0);
+			cm_RequestChangeBits(obj->entity_id.s32, 0x1cc, 4, 2, 0);
 		}
 	} else {
-		if ((*(int*) ((char*) obj + 0x1cc) & 1) != 0 && (*(int*) ((char*) obj + 0x1cc) & 2) == 0) {
+		if ((obj->entity_flags.s32 & 1) != 0 && (obj->entity_flags.s32 & 2) == 0) {
 			float alo;
-			idxval = *(unsigned short*) obj;
+			idxval = obj->entity_index.u16;
 			*(int*) &f10 = 0;
 			alo = 100.0f;
 			io_FormatTextBuffer(buf1, 0x40fc, 0x40f5, idxval);
 			d2_ShowMessageBox(buf1, 0x10);
-			cm_BeginPacketFieldDelta(obj, *(int*) ((char*) obj + 4));
+			cm_BeginPacketFieldDelta(obj, obj->entity_id.s32);
 			cm_AppendPacketFieldDelta(4, 1, 0x1c, &alo);
 			cm_AppendPacketFieldDelta(4, 1, 0x24, &f10);
 			cm_RequestChangeAttribute();
-			cm_RequestChangeBits(*(int*) ((char*) obj + 4), 0x1cc, 4, 2, 0);
-			*(char*) ((char*) obj + 8) = 100;
+			cm_RequestChangeBits(obj->entity_id.s32, 0x1cc, 4, 2, 0);
+			obj->health.c = 100;
 		} else if ((gm_ClientModeFlags & 8) != 0) {
-			*(char*) ((char*) obj + 8) = 0;
+			obj->health.c = 0;
 			idxval = yslot;
 			g_774954 = 1;
 			if (idxval != 0) {
 				io_FormatTextBuffer(buf1, 0x1ab4);
 			} else {
-				io_FormatTextBuffer(buf1, 0x1ab3, *(unsigned short*) obj);
+				io_FormatTextBuffer(buf1, 0x1ab3, obj->entity_index.u16);
 			}
 			d2_ShowMessageBox(buf1, 0);
 			main_ExitToFrameHandler(DEATH_FRAME_CALLBACK);

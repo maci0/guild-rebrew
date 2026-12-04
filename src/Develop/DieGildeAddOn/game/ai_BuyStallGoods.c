@@ -1,4 +1,6 @@
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern char* lpObjektePROT;
 extern float g_664138, g_662a7c, g_662a6c;
 extern char g_67e330[];
@@ -42,7 +44,7 @@ void __cdecl cm_SendCopyEntityData(void*);
 
 /* ADDRESS: GOLDTL 0x00487470 */
 /* ADDRESS: GOLDDE 0x00476420 */
-void __cdecl ai_BuyStallGoods(char* actor)
+void __cdecl ai_BuyStallGoods(ENTITY_SLOT* actor)
 {
 	unsigned int found;
 	int cand;
@@ -51,7 +53,7 @@ void __cdecl ai_BuyStallGoods(char* actor)
 	unsigned char pkt1[0xf8];
 	char* p;
 	BUILDING_PROTOTYPE* row;
-	char* building;
+	BUILDING_RECORD* building;
 	char* other;
 	int i;
 	int id;
@@ -62,33 +64,33 @@ void __cdecl ai_BuyStallGoods(char* actor)
 
 	found = 0;
 	cand = 0xfd;
-	if (*(unsigned char*) (actor + 0x1c8) & 8) {
+	if (actor->f_1c8.u8 & 8) {
 		return;
 	}
 	if ((short) gm_GameTimeHour != 7 && (short) gm_GameTimeHour != 0xc && (short) gm_GameTimeHour != 0x12) {
-		*(int*) (actor + 0x1b4) &= ~0x400;
+		actor->f_1b4.s32 &= ~0x400;
 		return;
 	}
-	if (*(int*) (actor + 0x1b4) & 0x400) {
+	if (actor->f_1b4.s32 & 0x400) {
 		return;
 	}
-	p = (char*) *(int*) (actor + 0x16c);
-	*(int*) (actor + 0x1b4) |= 0x400;
+	p = (char*) actor->home_building.s32;
+	actor->f_1b4.s32 |= 0x400;
 	kind = (char)((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (p + 0x27)].entity_state;
 	if (kind != 6 && kind != 7) {
 		return;
 	}
-	if (!(*(int*) (actor + 0x1b4) & 8)) {
+	if (!(actor->f_1b4.s32 & 8)) {
 		return;
 	}
 	if (gm_GetEntityMood((unsigned char*) p) < gm_RandomMod(0x14) + 0x4b) {
-		amountf = (float) gm_CalculateGebaeudeValue(*(int*)(actor + 0x16c), 100) * g_664138 * g_664138;
+		amountf = (float) gm_CalculateGebaeudeValue(actor->home_building.s32, 100) * g_664138 * g_664138;
 		if (g_662a7c > amountf) {
 			amountf = 128.0f;
 		}
-		if ((float) *(int*) (actor + 0x1b8) * g_662a6c > amountf) {
+		if ((float) actor->f_1b8 * g_662a6c > amountf) {
 			memset(pkt1, 0, 0xf8);
-			p = *(char**)(actor + 0x16c);
+			p = actor->home_building.p;
 			pkt1[4] = 0x1c;
 			*(int*) (pkt1 + 0xc) = -1;
 			pkt1[0x36] = 1;
@@ -96,22 +98,22 @@ void __cdecl ai_BuyStallGoods(char* actor)
 			*(int*) (pkt1 + 0x58) = *(int*) (p + 1);
 			*(int*) (pkt1 + 0x5c) = 100 - *(char*) (p + 0x5c);
 			cm_SendLogAction(g_67e330);
-			p = *(char**)(actor + 0x16c);
+			p = actor->home_building.p;
 			cm_RequestMoveCredits(-1,
 						 ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[*(unsigned short*) (p + 0x27)].entity_id,
 						 (char) gm_ActiveTownIndex,
 						 (int) amountf);
 			cm_SendCopyEntityData(pkt1);
 			cm_SendTraceEnd(g_67e330);
-			p = *(char**)(actor + 0x16c);
+			p = actor->home_building.p;
 			other = gm_GetEntityTableEntry(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (p + 0x27)]));
 			if (other != 0) {
 				*(int*) (other + 0x44) = (int) ((float) *(int*) (other + 0x44) + amountf);
 			}
-			*(int*) (actor + 0x1b8) = (int) ((float) *(int*) (actor + 0x1b8) - amountf);
+			actor->f_1b8 = (int) ((float) actor->f_1b8 - amountf);
 		}
 	}
-	p = (char*) *(int*) (actor + 0x16c);
+	p = (char*) actor->home_building.s32;
 	id = *(unsigned char*) p;
 	row = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[id];
 	if (row->component_count > 0) {
@@ -126,7 +128,7 @@ void __cdecl ai_BuyStallGoods(char* actor)
 				id = w & 0x7fff;
 				kind = *(char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]));
 				if (kind != 2 && kind != 6) {
-					if (cand != 0xfd && gm_QueryEntities(*(int*) (*(int*) (actor + 0x16c) + 0x5d), 2, 6, 0, id) == 0) {
+					if (cand != 0xfd && gm_QueryEntities(*(int*) (actor->home_building.s32 + 0x5d), 2, 6, 0, id) == 0) {
 						found = *entry & 0x7fff;
 					}
 				} else {
@@ -155,7 +157,7 @@ void __cdecl ai_BuyStallGoods(char* actor)
 			id = w & 0x7fff;
 			kind = *(char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]));
 			if (kind != 2 && kind != 6) {
-				if (cand == 0xfd && gm_QueryEntities(*(int*) (*(int*) (actor + 0x16c) + 0x5d), 2, 6, 0, id) == 0) {
+				if (cand == 0xfd && gm_QueryEntities(*(int*) (actor->home_building.s32 + 0x5d), 2, 6, 0, id) == 0) {
 					found = *entry & 0x7fff;
 				}
 			} else {
@@ -170,15 +172,15 @@ void __cdecl ai_BuyStallGoods(char* actor)
 	}
 
 have:
-	p = gm_QueryEntities(*(int*) (*(int*) (actor + 0x16c) + 0x5d), 1, 0, cand);
+	p = gm_QueryEntities(*(int*) (actor->home_building.s32 + 0x5d), 1, 0, cand);
 	if (p != 0) {
 		amount = (int) eval_ObjektPreis2Credits(found, 100);
-		if (*(int*) (actor + 0x1b8) > amount * 3) {
+		if (actor->f_1b8 > amount * 3) {
 			memset(pkt2, 0, 0xf8);
-			building = *(char**)(actor + 0x16c);
+			building = (BUILDING_RECORD*) actor->home_building.p;
 			pkt2[4] = 2;
-			*(int*) (pkt2 + 8) = ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[*(unsigned short*) (building + 0x25)].entity_id;
-			*(int*) (pkt2 + 0xc) = *(int*) (building + 1);
+			*(int*) (pkt2 + 8) = ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[building->filter_25].entity_id;
+			*(int*) (pkt2 + 0xc) = building->entity_id.s32;
 			*(int*) (pkt2 + 0x28) = gm_GameTime;
 			*(int*) (pkt2 + 0x2c) = gm_GameTimeHour;
 			*(int*) (pkt2 + 0x30) = gm_GameTimeSliceDword;
@@ -187,20 +189,20 @@ have:
 			*(unsigned short*) (pkt2 + 0x58) = (unsigned short) found;
 			*(int*) (pkt2 + 0x5c) = *(int*) (p + 2);
 			*(int*) (pkt2 + 0x64) = 1;
-			other = gm_GetEntityTableEntry(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (building + 0x25)]));
+			other = gm_GetEntityTableEntry(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[building->filter_25]));
 			if (other != 0) {
 				*(int*) (other + 0x40) = *(int*) (other + 0x40) + amount;
 			}
 			cm_SendLogAction((char*) 0x67e31c);
-			building = *(char**)(actor + 0x16c);
+			building = (BUILDING_RECORD*) actor->home_building.p;
 			cm_RequestMoveCredits(-1,
-						 ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[*(unsigned short*) (building + 0x25)].entity_id,
+						 ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[building->filter_25].entity_id,
 						 (char) gm_ActiveTownIndex,
 						 amount);
 			cm_SendCopyEntityData(pkt2);
 			cm_SendTraceEnd((char*) 0x67e31c);
-			*(int*) (actor + 0x1b8) = *(int*) (actor + 0x1b8) - amount;
+			actor->f_1b8 = actor->f_1b8 - amount;
 		}
 	}
-	*(int*) (actor + 0x1c8) |= 8;
+	actor->f_1c8.s32 |= 8;
 }

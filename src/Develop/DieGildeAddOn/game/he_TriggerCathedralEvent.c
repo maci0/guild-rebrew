@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char* gm_CityEntity;
 
 #pragma pack(2)
@@ -38,27 +40,27 @@ struct msg {
 
 
 
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl he_StartHandlungSearch(int, int, int, ...);
-char* __cdecl he_fn_Handlung(void);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, ...);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 void __cdecl cm_SendCopyEntityData(struct msg*);
 
 void __cdecl he_TriggerCathedralEvent(void)
 {
 	struct msg m;
-	char* e;
-	char* p;
+	BUILDING_RECORD* e;
+	HE_ACTION_RECORD* p;
 
 	e = gm_StartFilteredEntitySearch(1, 5, 0xf);
-	if (e != 0 && *(unsigned short*) (e + 0x27) != 0xffff) {
+	if (e != 0 && e->slot_index.u16 != 0xffff) {
 		for (p = he_StartHandlungSearch(1, 0, 0x22); p != 0; p = he_fn_Handlung()) {
-			if (*(int*) (p + 0x10) == *(int*) (e + 1)) {
+			if (p->f_10 == e->entity_id.s32) {
 				return;
 			}
 		}
 		m.b4 = 0x22;
-		m.f8 = ((ENTITY_RECORD_VIEW *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)])->entity_id;
-		m.fc = *(int*) (e + 1);
+		m.f8 = ((ENTITY_RECORD_VIEW *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[e->slot_index.u16])->entity_id;
+		m.fc = e->entity_id.s32;
 		m.b36 = 2;
 		m.b58 = 1;
 		cm_SendCopyEntityData(&m);

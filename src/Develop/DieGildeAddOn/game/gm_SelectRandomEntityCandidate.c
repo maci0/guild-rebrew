@@ -1,17 +1,19 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 unsigned short __cdecl gm_RandomMod(int n);
-char* __cdecl gm_StartFilteredEntitySearch(int mode, int kind, int type);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int mode, int kind, int type);
 char* __cdecl gm_AddObjekt(void);
-char* __cdecl gm_FindNextFilteredEntity(void);
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 
 /* ADDRESS: GOLDDE 0x004e68d0 */
-int __cdecl gm_SelectRandomEntityCandidate(char* o)
+int __cdecl gm_SelectRandomEntityCandidate(ENTITY_SLOT* o)
 {
 	int types[20];
 	int cand[16];
-	char* e;
+	BUILDING_RECORD* e;
 	int k;
 	int tries;
 	int t;
@@ -42,13 +44,13 @@ int __cdecl gm_SelectRandomEntityCandidate(char* o)
 	}
 	n = 0;
 	tries = 32;
-	e = *(char**) (o + 0x16c);
-	if (e != 0 && *(int*) (e + 0x61) != 0) {
-		cand[n++] = *(int*) (e + 1);
+	e = (BUILDING_RECORD*) o->home_building.p;
+	if (e != 0 && e->f_61.s32 != 0) {
+		cand[n++] = e->entity_id.s32;
 	}
-	e = *(char**) (o + 0x170);
-	if (e != 0 && *(int*) (e + 0x61) != 0) {
-		cand[n++] = *(int*) (e + 1);
+	e = (BUILDING_RECORD*) o->current_building.p;
+	if (e != 0 && e->f_61.s32 != 0) {
+		cand[n++] = e->entity_id.s32;
 	}
 	while (n < 16 && tries != 0) {
 		tries--;
@@ -59,7 +61,7 @@ int __cdecl gm_SelectRandomEntityCandidate(char* o)
 				break;
 			}
 			if (gm_RandomMod(4) < 3) {
-				cand[n++] = *(int*) (e + 1);
+				cand[n++] = e->entity_id.s32;
 				k++;
 			}
 		}

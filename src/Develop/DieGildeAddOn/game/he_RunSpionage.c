@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 extern char g_6a6578[];
 /* Spionage job.  Picks a spy target in the watched house's neighbourhood,
    books the operation and walks it through the spy states until the report
@@ -36,7 +38,7 @@ void __cdecl gm_AddTime(void*, int, int, int);
 void __cdecl gm_ResolveEntityById(void**, int, int, int);
 int __cdecl gm_CompareGameTime(void*, void*);
 int __cdecl gm_IsEntityAtBuilding(void*, void*);
-char* __cdecl gm_GetEntityTableEntry(char*);
+ENTITY_TABLE_ENTRY* __cdecl gm_GetEntityTableEntry(char*);
 
 /* ADDRESS: GOLD 0x0055a280 */
 /* ADDRESS: GOLDTL 0x005624a0 */
@@ -46,8 +48,8 @@ void __cdecl he_RunSpionage(char* ctx)
 	char text[0x400];
 	unsigned char* rec;
 	unsigned char* ent;
-	unsigned char* hit;
-	char* house;
+	BUILDING_RECORD* hit;
+	ENTITY_TABLE_ENTRY* house;
 
 	hit = 0;
 	if (*(int*) (ctx + 0x70) == -1 || *(int*) (ctx + 0x70) == -2) {
@@ -78,7 +80,7 @@ void __cdecl he_RunSpionage(char* ctx)
 			house = gm_GetEntityTableEntry(gm_EntitySlotTable
 			    + *(unsigned short*) (ctx + 8) * 0x21c);
 			if (house != 0) {
-				*(int*) (house + 0x28) += *(int*) (ctx + 0xe4);
+				house->f_28 += *(int*) (ctx + 0xe4);
 			}
 			*(int*) (ctx + 0xd8) = *(int*) (ent + 4);
 			cm_RequestTransferCurrencyNoKill(-1, *(int*) (gm_EntitySlotTable
@@ -103,8 +105,8 @@ void __cdecl he_RunSpionage(char* ctx)
 		idx = *(int*) (ctx + 0xbc);
 		tries = 0x100;
 		do {
-			hit = (unsigned char*) (lpGebaeudeINST + idx * 0xa9);
-			proto = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*hit];
+			hit = (BUILDING_RECORD*) (lpGebaeudeINST + idx * 0xa9);
+			proto = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[hit->type.u8];
 			mask = 0;
 			mask2 = 0;
 			if ((((BUILDING_PROTOTYPE*)proto)->category) > 0x1f) {
@@ -113,7 +115,7 @@ void __cdecl he_RunSpionage(char* ctx)
 				mask = 1 << (((BUILDING_PROTOTYPE*)proto)->category);
 			}
 			if (((mask & 0xa7fcc3a6) || (mask2 & 1))
-			    && *(int*) (hit + 1) != *(int*) (ctx + 0xac)) {
+			    && hit->entity_id.s32 != *(int*) (ctx + 0xac)) {
 				break;
 			}
 			hit = 0;
@@ -131,9 +133,9 @@ void __cdecl he_RunSpionage(char* ctx)
 		ent = gm_LookupEntityRecordById(*(int*) (ctx + 0xd8));
 		if (ent != 0) {
 			cm_SendCancelCharacterActions(*(int*) (ent + 4));
-			ch_StartMovement(*(int*) (ent + 4), *(int*) (hit + 1), -1, 0, 1, s_67ed14);
+			ch_StartMovement(*(int*) (ent + 4), hit->entity_id.s32, -1, 0, 1, s_67ed14);
 			gm_AddTime(ctx + 0x52, 0, 5, 0);
-			*(int*) (ctx + 0xb4) = *(int*) (hit + 1);
+			*(int*) (ctx + 0xb4) = hit->entity_id.s32;
 			*(int*) (ctx + 0x84) = cm_SendSetHE(2, ctx);
 			return;
 		}
@@ -161,10 +163,10 @@ void __cdecl he_RunSpionage(char* ctx)
 			return;
 		}
 		gm_ResolveEntityById((void**) &hit, 0, 0, *(int*) (ctx + 0xac));
-		if (hit != 0 && *(unsigned short*) (hit + 0x27) != 0xffff) {
+		if (hit != 0 && hit->slot_index.u16 != 0xffff) {
 			if (gm_CompareGameTime(ctx + 0xc8, &gm_GameTime) == -1) {
 				cm_SendCancelCharacterActions(*(int*) (ent + 4));
-				ch_StartMovement(*(int*) (ent + 4), *(int*) (hit + 1),
+				ch_StartMovement(*(int*) (ent + 4), hit->entity_id.s32,
 				    -1, 0, 1, s_67ed14);
 				*(int*) (ctx + 0x84) = cm_SendSetHE(3, ctx);
 				return;
@@ -177,7 +179,7 @@ void __cdecl he_RunSpionage(char* ctx)
 	case 3:
 		gm_AddTime(ctx + 0x52, 0, 5, 0);
 		gm_ResolveEntityById((void**) &hit, 0, 0, *(int*) (ctx + 0xac));
-		if (hit != 0 && *(unsigned short*) (hit + 0x27) != 0xffff) {
+		if (hit != 0 && hit->slot_index.u16 != 0xffff) {
 			ent = gm_LookupEntityRecordById(*(int*) (ctx + 0xd8));
 			if (ent != 0 && gm_IsEntityAtBuilding(ent, hit) == 0) {
 				*(int*) (ctx + 0x70) = 3;

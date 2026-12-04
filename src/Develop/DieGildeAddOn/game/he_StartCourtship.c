@@ -1,15 +1,17 @@
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl cm_BeginPacketFieldDelta(char*, int);
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, void*);
 void __cdecl cm_RequestChangeAttribute(void);
 int __cdecl cm_SendSetHE(int, char*);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
 void __cdecl he_RollTripletEventScores(char*, unsigned short*, unsigned short*);
 int __cdecl gm_CalcWerbungSteps(int, int);
 
@@ -17,9 +19,9 @@ int __cdecl gm_CalcWerbungSteps(int, int);
 /* ADDRESS: GOLDDE 0x00532ca0 */
 void __cdecl he_StartCourtship(char* e)
 {
-	char* a;
-	char* b;
-	char* f;
+	ENTITY_SLOT* a;
+	ENTITY_SLOT* b;
+	HE_ACTION_RECORD* f;
 
 	*(int*) (e + 0x70) = 0;
 	if ((e[0x78] & 2) == 0) {
@@ -27,29 +29,29 @@ void __cdecl he_StartCourtship(char* e)
 	}
 	a = gm_LookupEntityRecordById(*(int*) (e + 0xac));
 	b = gm_LookupEntityRecordById(*(int*) (e + 0xb0));
-	if (a == 0 || b == 0 || a[9] == b[9]) {
+	if (a == 0 || b == 0 || a->gender.c == b->gender.c) {
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
 		*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
 		return;
 	}
-	if (*(int*) (a + 0x5c) != -1) {
+	if (a->f_5c != -1) {
 		int v = -1;
 
-		cm_BeginPacketFieldDelta(a, *(int*) (a + 4));
+		cm_BeginPacketFieldDelta((char *) a, a->entity_id.s32);
 		cm_AppendPacketFieldDelta(4, 1, 0x5c, &v);
 		cm_RequestChangeAttribute();
 	}
-	if (*(int*) (b + 0x5c) != -1) {
+	if (b->f_5c != -1) {
 		int v = -1;
 
-		cm_BeginPacketFieldDelta(b, *(int*) (b + 4));
+		cm_BeginPacketFieldDelta((char *) b, b->entity_id.s32);
 		cm_AppendPacketFieldDelta(4, 1, 0x5c, &v);
 		cm_RequestChangeAttribute();
 	}
 	f = he_StartHandlungSearch(1, 0, 0x41);
 	for (; f != 0; f = he_fn_Handlung()) {
-		if (*(int*) (f + 0xb0) == *(int*) (a + 4)) {
+		if (f->f_b0 == a->entity_id.s32) {
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
 			*(int*) (e + 0x84) = cm_SendSetHE(-1, e);

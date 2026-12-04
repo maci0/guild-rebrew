@@ -1,8 +1,9 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* d3_ActiveScene;
 
 char* __cdecl gm_FindOrCreateEntitySlot(int, char*);
 char* __cdecl gm_GetEquippedCombatGear(char*);
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
 char __cdecl d3sm_3D2SuperMap(int, int, void*, void*, void*);
 #include "Develop/Units/d3/d3_object.h"
 void __cdecl io_FormatTextBuffer(char*, int, ...);
@@ -14,7 +15,7 @@ void __cdecl d2_ShowCombatSlotStatus(int slotId, char* entity)
 	char buf[0x100];
 	char* rec;
 	char* gear;
-	char* opponent;
+	ENTITY_SLOT* opponent;
 	int top;
 	int sceneObj;
 	int col;
@@ -34,14 +35,14 @@ void __cdecl d2_ShowCombatSlotStatus(int slotId, char* entity)
 		return;
 	case 2:
 		opponent = gm_LookupEntityRecordIn32SlotTable(*(int*) (rec + 0x10));
-		sceneObj = *(int*) (*(int*) (opponent + 0x184) + 0x34);
+		sceneObj = *(int*) (opponent->f_184.s32 + 0x34);
 		if (d3sm_3D2SuperMap(top, sceneObj + 0x4c, &col, &row, &height)) {
 			d3_SetObjectColorRgb(sceneObj, 0xff, 0, 0);
 		}
 		{
-			char* oppGear = gm_GetEquippedCombatGear(opponent);
+			char* oppGear = gm_GetEquippedCombatGear((char *) opponent);
 			io_FormatTextBuffer(buf, 0x1177, *(int*) (gear + 0x54), *(unsigned short*) entity,
-				*(int*) (oppGear + 0x54), *(unsigned short*) opponent);
+				*(int*) (oppGear + 0x54), opponent->entity_index.u16);
 		}
 		d2_ShowStatusBanner(buf);
 		return;

@@ -1,5 +1,7 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_training_rows.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/weapon_spec.h"
 extern Slot_778da0 g_778da0[16];
 extern Slot_778da0 g_7796e0[16];
 #include "Develop/DieGildeAddOn/game/client_data.h"
@@ -28,7 +30,7 @@ extern int main_LoopFlags;           /* 0x007e46ac */
 extern char s_6ac7b0[];        /* 0x006ac7b0 */
 
 int __cdecl d2_CheckOwnerBlocked(int);
-int __cdecl gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl d2_ShowModalMessageBox(int, int);
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -44,8 +46,8 @@ int __cdecl d2_SyncWareProduktionSlotGrid(int, int);
 int __cdecl d2_RefreshWorkshopInventoryGrids(int, int, int, int);
 int __cdecl d2_SyncProduktionSlotGrid(int, int);
 int __cdecl d2_GetControlValue(int);
-int* __cdecl gm_LookupWeaponSpec(int);
-int* __cdecl gm_GetEquippedCombatGear(int);
+WEAPON_SPEC* __cdecl gm_LookupWeaponSpec(int);
+WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(int);
 int __cdecl gm_CheckBuildingCategoryForItem(void*, int);
 int __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
 int __cdecl d2_CreateGuiWindow(int, int, int, int, int);
@@ -86,7 +88,7 @@ int __cdecl d2_RunEquipmentDialog(int objectArg)
 	int v23;
 	int v24;
 	int v25; int selected;
-	unsigned short* p;
+	OBJECT_INSTANCE* p;
 	char* def;
 	char* list;
 	int* p4;
@@ -105,9 +107,9 @@ int __cdecl d2_RunEquipmentDialog(int objectArg)
 
 
 
-	p = (unsigned short*) gm_QueryEntities(*(int*) (v7 + 0x5d), 2, 0, 0x2a, 6);
+	p = gm_QueryEntities(*(int*) (v7 + 0x5d), 2, 0, 0x2a, 6);
 	if (p == 0) {
-		p = (unsigned short*) gm_QueryEntities(*(int*) (v7 + 0x5d), 2, 0, 0x116, 6);
+		p = gm_QueryEntities(*(int*) (v7 + 0x5d), 2, 0, 0x116, 6);
 	}
 	if (p == 0) {
 		v15 = d2_ShowModalMessageBox(g_14aba98, 0);
@@ -125,11 +127,11 @@ int __cdecl d2_RunEquipmentDialog(int objectArg)
 	d2_CreateWindowScrollbar(0x270, 0x15c, d2_CurrentWindowId,
 			d2_GetFormWindow(win, 2, 0x78, v10, v9buf, &v8));
 	((D2_CONTROL_TL*) (d2_Controls))[v8].font = 0x54;
-	def = g_item_def_table + (unsigned int) *p * 0x41;
+	def = g_item_def_table + (unsigned int) p->type.u16 * 0x41;
 	v16 = win * 0xaf;
 label_5c7466:
 	v7 = objectArg;
-	if (*p != 0x116 && *def != 0x11) {
+	if (p->type.u16 != 0x116 && *def != 0x11) {
 		if (*def == 0x05) {
 			v15 = d2_SyncWareProduktionSlotGrid(objectArg, (int) p);
 			d2_RefreshWorkshopInventoryGrids(win, 1, 1, v7);
@@ -175,7 +177,7 @@ label_5c752a:
 				v13 = *(int*) (v7 + ((int) g_778da0 + 0x0));
 				v5 = gm_CheckBuildingCategoryForItem((void*) selected, v13);
 				if (v5 != 0) {
-					cm_SendSellObjekt(*(int*) (selected + 4), *(int*) &p[1], v13, 1,
+					cm_SendSellObjekt(*(int*) (selected + 4), p->entity_id.s32, v13, 1,
 							gm_ActiveTownIndex, 0);
 					v5 = d2_GetControlValue(*(int*) (v7 + ((int) g_778da0 + 0x10)));
 					d2_CreateGuiWindow(*(int*) (v7 + ((int) g_778da0 + 0x10)), 0,
@@ -207,7 +209,7 @@ label_5c7572:
 				v13 = *(int*) (v7 + ((int) g_7796e0 + 0x0));
 				v5 = gm_CheckBuildingCategoryForItem((void*) selected, v13);
 				if (v5 != 0) {
-					cm_SendSellObjekt(*(int*) (selected + 4), *(int*) &p[1], v13, 1,
+					cm_SendSellObjekt(*(int*) (selected + 4), p->entity_id.s32, v13, 1,
 							gm_ActiveTownIndex, 0);
 					v5 = d2_GetControlValue(*(int*) (v7 + ((int) g_7796e0 + 0x10)));
 					d2_CreateGuiWindow(*(int*) (v7 + ((int) g_7796e0 + 0x10)), 0,
@@ -244,7 +246,7 @@ label_5c76eb:
 				n = 6;
 				do {
 					if (*q != -1 && d2_GetControlValue(*q) != 0) {
-						cm_SendSellObjekt(*(int*) &p[1], *(int*) (*p4 + 4),
+						cm_SendSellObjekt(p->entity_id.s32, *(int*) (*p4 + 4),
 								q[1], 1,
 								gm_ActiveTownIndex,
 								0);

@@ -3,11 +3,12 @@
 
 /* Same by-value request struct as gs_FormatStraftatTextMid: caller 0x4f56b0 copies 0x2d bytes. */
 // SIZE 0x2d
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct tag_GS_STRAFTAT_REC_HIGH {
 	char raw[0x2d];
 } S2d;
 
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 
 int __cdecl main_GetLanguage(void);
@@ -18,7 +19,7 @@ int __cdecl gs_FormatStraftatTextHigh(int output, S2d request, int count)
 	char* buildingName;
 	char name[0x80] = "Geb\xe4ude";
 	unsigned short entityId;
-	unsigned char* victim;
+	ENTITY_SLOT* victim;
 	int formatOffset = (count <= 1);
 
 	gm_ResolveEntityById((void**) (&buildingName), 0, 0, *(int*) ((char*) &request + 0x21));
@@ -27,7 +28,7 @@ int __cdecl gs_FormatStraftatTextHigh(int output, S2d request, int count)
 	}
 	victim = gm_LookupEntityRecordById(*(int*) ((char*) &request + 0x12));
 	if (victim != 0) {
-		entityId = *(unsigned short*) victim;
+		entityId = victim->entity_index.u16;
 	} else {
 		entityId = 0xfffe;
 	}

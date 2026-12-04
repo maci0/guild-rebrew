@@ -2,6 +2,8 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma pack(1)
 /* message record handed to cm_RequestAllocWarEvent */
 typedef struct {
@@ -49,9 +51,9 @@ void __cdecl he_RunGebSpionage(char* action)
 	char* e;
 	char* q;
 	char* h;
-	char* h2;
-	char* r;
-	char* ent;
+	BUILDING_RECORD* h2;
+	ENTITY_SLOT* r;
+	ENTITY_SLOT* ent;
 	char* u;
 	int n;
 	int v;
@@ -147,7 +149,7 @@ void __cdecl he_RunGebSpionage(char* action)
 			*(int*)(action + 0x70) = -1;
 			return;
 		}
-		ent = (char*)gm_LookupEntityRecordById(((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)(h + 0x27)].entity_id);
+		ent = (ENTITY_SLOT*) gm_LookupEntityRecordById(((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)(h + 0x27)].entity_id);
 		q = (char*)gm_SetupEntityQuery((unsigned char*)h);
 		t = 0;
 		k = 0;
@@ -168,14 +170,14 @@ void __cdecl he_RunGebSpionage(char* action)
 		}
 		t = t / k;
 		t = (int)((42.0f > t) ? 42.0f : t);
-		h2 = (char*)gm_StartFilteredEntitySearch(1, 1, *(int*)(action + 0xac));
+		h2 = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*)(action + 0xac));
 		if (h2 == 0) {
 			*(int*)(action + 0x70) = -1;
 			return;
 		}
-		r = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)(h2 + 0x27)];
-		q = (char*)gm_QueryEntities(*(int*)(h2 + 0x5d), 2, 6, 0, 0x2a);
-		i = gm_CalcPersonWealth(*(unsigned short*)r);
+		r = (ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[h2->slot_index.u16];
+		q = (char*)gm_QueryEntities(h2->f_5d.s32, 2, 6, 0, 0x2a);
+		i = gm_CalcPersonWealth(r->entity_index.u16);
 		if (i >= 1600000) {
 			i = 1600000;
 		}
@@ -199,18 +201,18 @@ void __cdecl he_RunGebSpionage(char* action)
 			k = 2;
 		}
 		m.stamp = gm_GameTime;
-		m.f0e = *(int*)(h2 + 1);
+		m.f0e = h2->entity_id.s32;
 		m.f16 = v;
 		m.f1a = (char)gm_GetBuildingTechEffect((unsigned char*)h2, 7, 1);
 		m.f1b = (char)k;
 		cm_RequestAllocWarEvent(h, (char*)&m);
-		if (*(char*)(ent + 2) == 6 || *(char*)(ent + 2) == 7) {
+		if (ent->entity_state.c == 6 || ent->entity_state.c == 7) {
 			e = (char*)gm_FindBuildingOwner(h);
 			if (u != 0) {
 				if (e == 0 || (e[0x1b4] & 1) == 0) {
-					io_FormatTextBuffer(buf, 0x19f8, *(unsigned short*)u, *(unsigned short*)r, h2);
+					io_FormatTextBuffer(buf, 0x19f8, *(unsigned short*)u, r->entity_index.u16, h2);
 					i = gm_FindBuildingPrimarySlot((unsigned char*)h);
-					he_MessageBoxQuickjump(*(int*)(ent + 4), *(int*)(ent + 4), buf, 1, 0x5f0,
+					he_MessageBoxQuickjump(ent->entity_id.s32, ent->entity_id.s32, buf, 1, 0x5f0,
 						*(int*)(action + 0xb0), *(int*)((char*)i + 2), 0, "_NACHRICHTEN_HS_78");
 				}
 			}

@@ -1,8 +1,9 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_EntitySlotTable[]; extern unsigned char gm_ActiveTownIndex;
 
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* __cdecl gm_FindNextFilteredEntity(void);
 int __cdecl gm_GetBuildingTypeCategory(int);
@@ -17,7 +18,7 @@ int __cdecl gm_DamageRandomBuilding(int* noticeRequest)
 {
 	char buf[0x100];
 	char* ents[16];
-	unsigned short* entity;
+	ENTITY_SLOT* entity;
 	char* chosen;
 	char* found;
 	unsigned char* it;
@@ -35,7 +36,7 @@ int __cdecl gm_DamageRandomBuilding(int* noticeRequest)
 	if (entity == 0)
 		return 1;
 
-	for (it = gm_StartFilteredEntitySearch(1, 3, *entity); it != 0;
+	for (it = gm_StartFilteredEntitySearch(1, 3, entity->entity_index.u16); it != 0;
 	    it = gm_FindNextFilteredEntity()) {
 		if (n >= 8)
 			break;
@@ -78,7 +79,7 @@ int __cdecl gm_DamageRandomBuilding(int* noticeRequest)
 		    gm_ActiveTownIndex, 0);
 		io_FormatTextBuffer(buf, *(unsigned short*) (noticeRequest + 1) + 0x12e7,
 		    *(unsigned short*) found);
-		he_MessageBoxQuickjump(*(int*) (entity + 2), *(int*) (entity + 2), buf,
+		he_MessageBoxQuickjump(entity->entity_id.s32, entity->entity_id.s32, buf,
 		    strlen(buf) > 0x100, 0x603, *(int*) (chosen + 1), -1, 0, 0);
 		return 0;
 	}

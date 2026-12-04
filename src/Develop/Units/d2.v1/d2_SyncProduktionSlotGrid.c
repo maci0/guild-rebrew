@@ -1,9 +1,10 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-unsigned short* __cdecl gm_QueryEntities(int, int, ...);
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl gm_GetStorageSlotCapacity(char*, int);
 int __cdecl gm_GetMsgField(char*, char*);
-void* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 char* __cdecl gm_FindSlotById(int, int);
 int __cdecl CountDisplayCounters(void);
 void __cdecl cm_BeginPacketFieldDelta(void*, int);
@@ -33,8 +34,8 @@ int __cdecl d2_SyncProduktionSlotGrid(int ctx, char* panel)
     unsigned int layoutValues[68];
     unsigned int* v13;
 
-    unsigned short* v5;
-    unsigned short* v9;
+    OBJECT_INSTANCE* v5;
+    OBJECT_INSTANCE* v9;
     unsigned int* v6;
     int* v7;
     int v8;
@@ -126,7 +127,7 @@ int __cdecl d2_SyncProduktionSlotGrid(int ctx, char* panel)
         v10 = 0;
         v6 = (unsigned int*) ADDR_778DA0;
         do {
-            if (*v6 == (unsigned int) *v5) {
+            if (*v6 == (unsigned int) v5->type.u16) {
                 if (v10 < 0x10) {
                     *(unsigned int*) (v10 * 0x38 + 0x778dd0) =
                         gm_GetMsgField(v3, (char*) v5);
@@ -146,7 +147,7 @@ int __cdecl d2_SyncProduktionSlotGrid(int ctx, char* panel)
                         goto store_slot;
                     }
                     v8 = (int) gm_FindSlotById(*(unsigned int*) ((char*) ctx + 0x65),
-                                               (unsigned int) *v5);
+                                               (unsigned int) v5->type.u16);
                     if (!v8 || *(int*) (v8 + 4)) {
                         goto store_slot;
                     }
@@ -159,13 +160,13 @@ int __cdecl d2_SyncProduktionSlotGrid(int ctx, char* panel)
         goto next_match;
     store_slot:
         v10 *= 0x38;
-        v2 = *v5;
+        v2 = v5->type.u16;
         *(unsigned int*) (v10 + 0x778dcc) = 0;
         *(unsigned int*) (v10 + ADDR_778DA0) = (unsigned int) v2;
         *(unsigned int*) (v10 + 0x778dd0) = 0;
         *(unsigned int*) (v10 + 0x778dd4) = 0;
     next_match:
-        v5 = (unsigned short*) gm_NextEntityQueryMatch();
+        v5 = gm_NextEntityQueryMatch();
     }
 
     v13 = (unsigned int*) 0x778dd0;
@@ -173,16 +174,16 @@ int __cdecl d2_SyncProduktionSlotGrid(int ctx, char* panel)
         v9 = gm_QueryEntities(*(unsigned int*) (v3 + 0x14), 1, 0, v13[-0xc]);
         if (v9) {
             if (*(unsigned short*) v3 != 0x1db && *(unsigned short*) v3 != 0x1dc) {
-                v10 = gm_GetStorageSlotCapacity(v3, *v9);
-                v13[-1] = (unsigned int) (v10 * *(int*) (v9 + 0xe)) >> 2;
+                v10 = gm_GetStorageSlotCapacity(v3, v9->type.u16);
+                v13[-1] = (unsigned int) (v10 * v9->f_1c.s32) >> 2;
                 *v13 = gm_GetMsgField(v3, (char*) v9);
-                v2 = *v9;
+                v2 = v9->type.u16;
                 v13[1] = gm_GetStorageSlotCapacity(v3, v2);
             } else {
-                v10 = (int) gm_FindSlotById(*(unsigned int*) ((char*) ctx + 0x65), *v9);
+                v10 = (int) gm_FindSlotById(*(unsigned int*) ((char*) ctx + 0x65), v9->type.u16);
                 if (v10 && *(int*) (v10 + 4)) {
                     *v13 = gm_GetMsgField(v3, (char*) v9);
-                    v2 = *v9;
+                    v2 = v9->type.u16;
                     v13[1] = gm_GetStorageSlotCapacity(v3, v2);
                 }
             }

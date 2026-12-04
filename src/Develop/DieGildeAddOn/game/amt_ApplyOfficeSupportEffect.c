@@ -1,12 +1,13 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 int __cdecl amt_GetOfficeGroup(int);
 #include "Develop/DieGildeAddOn/game/aemter.h"
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x005bc0d0 */
@@ -17,7 +18,7 @@ void __cdecl amt_ApplyOfficeSupportEffect(unsigned short* who, char* e)
 	char a[0x200];
 	char b[0x200];
 	int i;
-	char* o;
+	ENTITY_SLOT* o;
 
 	n = amt_GetOfficeGroup(*(unsigned char*) (e + 0x166));
 	n = amt_FindOfficeSlotsByKind(n, 6, list);
@@ -35,9 +36,9 @@ void __cdecl amt_ApplyOfficeSupportEffect(unsigned short* who, char* e)
 			o = gm_LookupEntityRecordById(list[i].mplayerid);
 			if (o != 0) {
 				cm_RequestCopyEntityData(*(int*) (who + 2), list[i].mplayerid, -20, 1);
-				if (o[2] == 6 || o[2] == 7) {
+				if (o->entity_state.c == 6 || o->entity_state.c == 7) {
 					io_FormatTextBuffer(b, 0x1e0b, *who, *(unsigned short*) e, *who);
-					he_PostEntityMessage(*(int*) (o + 4), -1, b, 0, 0x5fb, "_NACHRICHTEN_NEU_06");
+					he_PostEntityMessage(o->entity_id.s32, -1, b, 0, 0x5fb, "_NACHRICHTEN_NEU_06");
 				}
 			}
 		}

@@ -23,6 +23,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/client_types.h"
 #include "he_tables.h"
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 extern HE_AP_EVENT he_ApEvents[256];	/* 0x007dcae0 */
 
 #pragma pack(2)
@@ -179,7 +180,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 	Ev evs[2];
 	Ev tm;
 	unsigned char arr[0x220];
-	unsigned char* v5;
+	ENTITY_TABLE_ENTRY* v5;
 	int season;
 	void* hp;
 	void* wait;
@@ -187,7 +188,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 	int n;
 	int w;
 
-	v5 = (unsigned char*) gm_GetEntityTableEntry(SLOTPTR(gm_LocalPlayerSlot & 0xffff));
+	v5 = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(SLOTPTR(gm_LocalPlayerSlot & 0xffff));
 	hp = 0;
 	gm_GetSeason((int*) &gm_GameTime);
 	pos.clock.a = gm_GameTime.a;
@@ -199,9 +200,9 @@ void __cdecl gm_BeginPlayerTurn(void)
 	}
 	season = gm_QuerySeason((pos14_7f4c00*) &pos);
 	ahm_DealPlayerPrototypes();
-	*(float*) (v5 + 0x58) = 0.5f;
-	*(float*) (v5 + 0x5c) = 1.0f;
-	*(float*) (v5 + 0x60) = 1.0f;
+	v5->f_58 = 0.5f;
+	v5->f_5c = 1.0f;
+	v5->f_60 = 1.0f;
 
 	if (g_6a3420 != 0) {
 		g_1040488 = 0;
@@ -482,7 +483,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 				}
 				if (ai_IsEntityTurnActive(SLOTPTR(i)) != 0 || *(unsigned char*) (SLOTPTR(i) + 2) == 1) {
 					if (gm_GetEntityMood(obj) < gm_RandomMod(0x5a)) {
-						int ent;
+						ENTITY_TABLE_ENTRY* ent;
 
 						cand = gm_CalculateGebaeudeValue(obj, 0x64);
 						*(float*) &agebits = (float) cand * g_664138;
@@ -502,10 +503,10 @@ void __cdecl gm_BeginPlayerTurn(void)
 								     (int) (*(float*) &agebits));
 							cm_SendCopyEntityData(&evs[0]);
 							cm_SendTraceEnd(0x67e330);
-							ent = (int) gm_GetEntityTableEntry(SLOTPTR(i));
+							ent = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry(SLOTPTR(i));
 							if (ent != 0) {
-								*(int*) (ent + 0x44) =
-									(int) ((float) *(int*) (ent + 0x44)
+								ent->f_44 =
+									(int) ((float) ent->f_44
 									       + *(float*) &agebits);
 							}
 							leftw = (int) (*(float*) &cand - *(float*) &agebits);

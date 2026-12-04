@@ -13,6 +13,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 extern char s_6ab6b8[];
 extern char s_6ab67c[];
 extern char s_6ab63c[];
@@ -35,7 +36,7 @@ void __cdecl d2_ShowScriptMemory(void)
 	int h;
 	int total;
 	int i;
-	char* e;
+	EVT_SCRIPT_RECORD* e;
 
 	h = d2_CreateWindow(0x20, 0x60, 0x280, 0x190, 0x414);
 	d2_SetElementFont(((D2_WIN*)d2_Windows)[h].slot, 0x54);
@@ -51,9 +52,9 @@ void __cdecl d2_ShowScriptMemory(void)
 		io_AppendText((char*) s_6ab63c);
 		total = 0;
 		for (i = 0; i < 128; i++) {
-			e = evt_ScriptSlots + i * 0xc98;
-			if ((e[0] != 0 && *(int*) (e + 0x100) != -1) || (e[0x124] & 1)) {
-				sprintf(buf, s_6ab624, *(int*) (e + 0x100), e, *(int*) (e + 0x110), *(int*) (e + 0x114), evt_CalcScriptMemSize(e));
+			e = (EVT_SCRIPT_RECORD*) (evt_ScriptSlots + i * 0xc98);
+			if ((((char *) e)[0] != 0 && e->f_100 != -1) || (e->f_124 & 1)) {
+				sprintf(buf, s_6ab624, e->f_100, e, e->f_110, e->f_114, evt_CalcScriptMemSize(e));
 				io_AppendText((char*) buf);
 				total += evt_CalcScriptMemSize(e);
 			}

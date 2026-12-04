@@ -13,9 +13,11 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern unsigned char gm_ActiveTownIndex;
 
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_GetEntityRelation(int, int);
 char* __cdecl gm_QueryEntities();
 char* __cdecl gm_FindBuildingPrimarySlot(char*);
@@ -32,10 +34,10 @@ int __cdecl main_GetLanguage(void);
 void __cdecl he_RunFriedhofStealAction(char* e)
 {
 	char* q;
-	char* o;
+	ENTITY_SLOT* o;
 	char* list[32];
 	char buf[0x400];
-	char* p;
+	BUILDING_RECORD* p;
 	char* r;
 	char* c;
 	char* sel;
@@ -52,16 +54,16 @@ void __cdecl he_RunFriedhofStealAction(char* e)
 		return;
 	}
 	o = gm_LookupEntityRecordById(*(int*) (e + 0xac));
-	if (o == 0 || (p = *(char**) (o + 0x16c)) == 0
-	    || gm_GetEntityRelation(*(unsigned short*) (p + 0x27), *(unsigned short*) o) > -26) {
+	if (o == 0 || (p = (BUILDING_RECORD*) o->home_building.p) == 0
+	    || gm_GetEntityRelation(p->slot_index.u16, o->entity_index.u16) > -26) {
 		he_FreeAction(e);
 		return;
 	}
-	r = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x2a);
+	r = gm_QueryEntities(p->f_5d.s32, 2, 6, 0, 0x2a);
 	if (r == 0) {
-		r = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, r, 0x116);
+		r = gm_QueryEntities(p->f_5d.s32, 2, 6, r, 0x116);
 	}
-	q = gm_FindBuildingPrimarySlot(p);
+	q = gm_FindBuildingPrimarySlot((char *) p);
 	if (r != 0) {
 		n = 0;
 		memset(list, 0, sizeof(list));
@@ -76,13 +78,13 @@ void __cdecl he_RunFriedhofStealAction(char* e)
 				switch (main_GetLanguage()) {
 				case 0:
 				case 2:
-					io_FormatTextBuffer(buf, 0x414b, 0x229, *(int*) (o + 0x16c), *(unsigned short*) sel * 2 + 0x9a8);
+					io_FormatTextBuffer(buf, 0x414b, 0x229, o->home_building.s32, *(unsigned short*) sel * 2 + 0x9a8);
 					break;
 				case 1:
-					io_FormatTextBuffer(buf, 0x414b, 0x229, *(unsigned short*) sel * 2 + 0x9a8, *(int*) (o + 0x16c));
+					io_FormatTextBuffer(buf, 0x414b, 0x229, *(unsigned short*) sel * 2 + 0x9a8, o->home_building.s32);
 					break;
 				}
-				he_MessageBoxQuickjump(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (e + 8)].entity_id, -1, buf, 0, 0x5f2, *(int*) (p + 1),
+				he_MessageBoxQuickjump(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (e + 8)].entity_id, -1, buf, 0, 0x5f2, p->entity_id.s32,
 				    *(int*) (q + 2), 0, "_NACHRICHTEN_FRIEDHOF_06");
 			}
 		}

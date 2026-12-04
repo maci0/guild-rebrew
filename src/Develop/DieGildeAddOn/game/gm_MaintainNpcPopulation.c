@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char g_slot_table[2];
 extern unsigned char gm_ActiveTownIndex;
 extern int cm_PacketDeltaBase;
@@ -5,7 +6,7 @@ extern int cm_PacketDeltaBase;
 int __cdecl gm_RandomMod(int);
 int __cdecl gm_IsEntityOrphaned(unsigned char*);
 float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
-int __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_CheckEntityAgeLimit(int);
 void __cdecl cm_BeginPacketFieldDelta(void*, int);
 int __cdecl cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
@@ -29,8 +30,8 @@ void __cdecl gm_MaintainNpcPopulation(void)
 {
 	unsigned char* s;
 	unsigned char* e;
-	unsigned char* p;
-	unsigned char* q;
+	ENTITY_SLOT* p;
+	ENTITY_SLOT* q;
 	int active;
 	int count;
 	int top;
@@ -67,9 +68,9 @@ void __cdecl gm_MaintainNpcPopulation(void)
 			continue;
 		if ((float) active > 652.8f) {
 			if (s[0] == 8) {
-				p = (unsigned char*) gm_LookupEntityRecordById(*(int*) (e + 0x60));
-				q = (unsigned char*) gm_LookupEntityRecordById(*(int*) (e + 0x64));
-				if ((!p || p[2] == 0x0f) && (!q || q[2] == 0x0f)) {
+				p = gm_LookupEntityRecordById(*(int*) (e + 0x60));
+				q = gm_LookupEntityRecordById(*(int*) (e + 0x64));
+				if ((!p || p->entity_state.u8 == 0x0f) && (!q || q->entity_state.u8 == 0x0f)) {
 					if (gm_IsEntityOrphaned(e)) {
 						val = (int) (-(*(float*) (s + 0x1a) + 1.0f));
 						gm_ApplyEntityHealthDelta(*(unsigned short*) e, val);
@@ -80,9 +81,9 @@ void __cdecl gm_MaintainNpcPopulation(void)
 			}
 		}
 		if (s[0] == 8 && !gm_CheckEntityAgeLimit(*(unsigned short*) e)) {
-			p = (unsigned char*) gm_LookupEntityRecordById(*(int*) (e + 0x60));
-			q = (unsigned char*) gm_LookupEntityRecordById(*(int*) (e + 0x64));
-			if ((p && p[2] != 0x0f) || (q && q[2] != 0x0f))
+			p = gm_LookupEntityRecordById(*(int*) (e + 0x60));
+			q = gm_LookupEntityRecordById(*(int*) (e + 0x64));
+			if ((p && p->entity_state.u8 != 0x0f) || (q && q->entity_state.u8 != 0x0f))
 				continue;
 			syncVal = 3;
 			initFlag = 2;

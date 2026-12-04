@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 int __cdecl cm_GetCommandStatus(int a0); int __cdecl cm_GetCommandResult(int a0);
 int __cdecl gm_GetEntityTableEntry(int a0);
 int __cdecl cm_RequestTransferCurrencyNoKill(int a0, int a1, unsigned char a2, int a3);
@@ -45,7 +46,7 @@ void __cdecl he_RunPruegel(int eventCursor)
 	int v10[4];
 	char v11[4];
 	char* pkt;
-	char* ep;
+	ENTITY_SLOT* ep;
 
 	eventBase = eventCursor;
 	state = *(int*) (eventCursor + 0x70);
@@ -160,7 +161,7 @@ label_562e74:
 		if (0 <= gm_CompareGameTime((int*) (eventBase + 0x52), (int) &gm_GameTime)) {
 			return;
 		}
-		ep = (char*) (*(unsigned short*) (eventBase + 8) * 0x21c + (unsigned long)&gm_EntitySlotTable);
+		ep = (ENTITY_SLOT*) (*(unsigned short*) (eventBase + 8) * 0x21c + (unsigned long)&gm_EntitySlotTable);
 		v7 = gm_LookupEntityRecordById(*(int*) (eventBase + 0xb4));
 		if (v7 == 0) {
 			*(int*) (eventBase + 0x70) = -1;
@@ -168,10 +169,10 @@ label_562e74:
 		}
 		v4 = gm_EvalSkill3PrivilegeCheck((int*) ep, v7, (int) v11);
 		if (gm_HasActiveSpecialObject(v7, 0x2c0)) {
-			gm_ModifyHealth(*(int*) (ep + 4), -1);
-			if (*(char*) (ep + 2) == 6 || *(char*) (ep + 2) == 7) {
+			gm_ModifyHealth(ep->entity_id.s32, -1);
+			if (ep->entity_state.c == 6 || ep->entity_state.c == 7) {
 				io_FormatTextBuffer(buf, 0x1012, *(unsigned short*) v7, 2);
-				he_PostEntityMessage(*(int*) (ep + 4), -1, buf, 0, 0x5fa, 0);
+				he_PostEntityMessage(ep->entity_id.s32, -1, buf, 0, 0x5fa, 0);
 			}
 			if (*(char*) (v7 + 2) == 6 || *(char*) (v7 + 2) == 7) {
 				io_FormatTextBuffer(buf, 0x1010);
@@ -180,9 +181,9 @@ label_562e74:
 			*(int*) (eventBase + 0x70) = *(int*) (eventBase + 0x70) + 1;
 			return;
 		} else if (gm_HasActiveSpecialObject(v7, 0x17c) != 0) {
-			if (*(char*) (ep + 2) == 6 || *(char*) (ep + 2) == 7) {
+			if (ep->entity_state.c == 6 || ep->entity_state.c == 7) {
 				io_FormatTextBuffer(buf, 0xff3);
-				he_PostEntityMessage(*(int*) (ep + 4), -1, buf, 0, 0x5fa, 0);
+				he_PostEntityMessage(ep->entity_id.s32, -1, buf, 0, 0x5fa, 0);
 			}
 			*(int*) (eventBase + 0x70) = *(int*) (eventBase + 0x70) + 1;
 			return;
@@ -193,9 +194,9 @@ label_562e74:
 					io_FormatTextBuffer(buf, 0x173b, 2);
 					he_PostEntityMessage(*(int*) (v7 + 4), -1, buf, 0, 0x5fb, (char*) ADDR_6A6538);
 				}
-				if (*(char*) (ep + 2) == 6 || *(char*) (ep + 2) == 7) {
+				if (ep->entity_state.c == 6 || ep->entity_state.c == 7) {
 					io_FormatTextBuffer(buf, 0x173a, *(unsigned short*) v7);
-					he_PostEntityMessage(*(int*) (ep + 4), -1, buf, 0, 0x5fa, 0);
+					he_PostEntityMessage(ep->entity_id.s32, -1, buf, 0, 0x5fa, 0);
 				}
 				if (gm_HasActiveSpecialObject(v7, 0x2b4)) {
 					gm_ModifyHealth(*(int*) (eventBase + 0xb4), -1);
@@ -207,15 +208,15 @@ label_562e74:
 					io_FormatTextBuffer(buf, 0x173d);
 					he_PostEntityMessage(*(int*) (v7 + 4), -1, buf, 0, 0x5fb, 0);
 				}
-				if (*(char*) (ep + 2) == 6 || *(char*) (ep + 2) == 7) {
+				if (ep->entity_state.c == 6 || ep->entity_state.c == 7) {
 					io_FormatTextBuffer(buf, 0x173c, *(unsigned short*) v7);
-					he_PostEntityMessage(*(int*) (ep + 4), -1, buf, 0, 0x5fa, 0);
+					he_PostEntityMessage(ep->entity_id.s32, -1, buf, 0, 0x5fa, 0);
 				}
 			}
 			gm_TryRecordCrime(0x15, 1, *(int*) (*(unsigned short*) (eventBase + 8) * 0x21c + (unsigned long)&gm_EntityIdField), *(int*) (eventBase + 0xb4), *(int*) (eventBase + 0xac));
 			targetType = *(char*) (v7 + 2);
 			if (targetType != 6 && targetType != 7) {
-				cm_RequestCopyEntityData(*(int*) (ep + 4), *(int*) (v7 + 4), -0x19, 1);
+				cm_RequestCopyEntityData(ep->entity_id.s32, *(int*) (v7 + 4), -0x19, 1);
 			}
 		}
 		*(int*) (eventBase + 0x70) = *(int*) (eventBase + 0x70) + 1;

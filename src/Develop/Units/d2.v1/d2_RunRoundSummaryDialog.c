@@ -1,5 +1,7 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 extern int gm_LocalPlayerSlot;
 extern int g_774968;
 extern int g_774978;
@@ -27,7 +29,7 @@ int __cdecl io_AppendText(char*, ...);
 char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
 void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
 int __cdecl main_RunFrameLoop(int, int);
-int __cdecl gm_GetEntityTableEntry(int);
+ENTITY_TABLE_ENTRY* __cdecl gm_GetEntityTableEntry(int);
 void __cdecl d3_SetNodePosition(char*, int*);
 void __cdecl d3_SetObjectRotation(char*, int*);
 void __cdecl d2_SetOverlayAnimation(int, int);
@@ -37,7 +39,7 @@ int __cdecl d2_CreateScrollPerga(void);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
 void __cdecl gm_PackGameTime(void*, void*);
-int __cdecl gm_StartFilteredEntitySearch(int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int);
 int __cdecl fcn_00503e80(void);
 int __cdecl gm_GetBuildingTypeCategory(int);
 int __cdecl gm_CalcBuildingRoundBalance(char*, int, int*);
@@ -91,7 +93,7 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 	int n;
 	int i;
 	int k;
-	int sel;
+	ENTITY_TABLE_ENTRY* sel;
 	int kind;
 	double dbl;
 
@@ -109,11 +111,11 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 		g1f4 = (int) win;
 	}
 
-	sel = (int) gm_GetEntityTableEntry((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + (int) (char*) gm_EntitySlotTable);
+	sel = gm_GetEntityTableEntry((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + (int) (char*) gm_EntitySlotTable);
 	k = (((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c;
-	*(int*) (sel + 0x3c) += *(int*) (k + 0x7f4e44) + *(int*) (k + 0x7f4e40);
-	d3_SetNodePosition((char*) d3_ActiveCamera, (int*) (sel + 0x8c));
-	d3_SetObjectRotation((char*) d3_ActiveCamera, (int*) (sel + 0x9c));
+	sel->f_3c += *(int*) (k + 0x7f4e44) + *(int*) (k + 0x7f4e40);
+	d3_SetNodePosition((char*) d3_ActiveCamera, (int*) (((int) sel) + 0x8c));
+	d3_SetObjectRotation((char*) d3_ActiveCamera, (int*) (((int) sel) + 0x9c));
 	if (g_6a3420 == 0) {
 		goto fold;
 	}
@@ -144,60 +146,60 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 		io_AppendText((char*) (0x2009), runningTotal);
 	}
 	runningTotal = c1fc;
-	if (*(int*) (sel + 0x40) != 0) {
-		io_AppendText((char*) (0x2014), *(int*) (sel + 0x40));
-		b200 = *(int*) (sel + 0x40);
+	if (sel->f_40 != 0) {
+		io_AppendText((char*) (0x2014), sel->f_40);
+		b200 = sel->f_40;
 		runningTotal = c1fc - b200;
 	}
-	if (*(int*) (sel + 0x44) != 0) {
-		io_AppendText((char*) (0x2016), *(int*) (sel + 0x44));
-		runningTotal -= *(int*) (sel + 0x44);
-		b200 += *(int*) (sel + 0x44);
+	if (sel->f_44 != 0) {
+		io_AppendText((char*) (0x2016), sel->f_44);
+		runningTotal -= sel->f_44;
+		b200 += sel->f_44;
 	}
-	if (*(int*) (sel + 0x48) != 0) {
-		io_AppendText((char*) (0x201b), *(int*) (sel + 0x48));
-		runningTotal -= *(int*) (sel + 0x48);
-		b200 += *(int*) (sel + 0x48);
+	if (sel->f_48 != 0) {
+		io_AppendText((char*) (0x201b), sel->f_48);
+		runningTotal -= sel->f_48;
+		b200 += sel->f_48;
 	}
-	if (*(int*) (sel + 0x4c) != 0) {
-		io_AppendText((char*) (0x201a), *(int*) (sel + 0x4c));
-		runningTotal -= *(int*) (sel + 0x4c);
-		b200 += *(int*) (sel + 0x4c);
+	if (sel->f_4c != 0) {
+		io_AppendText((char*) (0x201a), sel->f_4c);
+		runningTotal -= sel->f_4c;
+		b200 += sel->f_4c;
 	}
-	if (*(int*) (sel + 0x54) != 0) {
-		io_AppendText((char*) (0x2015), *(int*) (sel + 0x54));
-		runningTotal -= *(int*) (sel + 0x54);
-		b200 += *(int*) (sel + 0x54);
+	if (sel->f_54 != 0) {
+		io_AppendText((char*) (0x2015), sel->f_54);
+		runningTotal -= sel->f_54;
+		b200 += sel->f_54;
 	}
-	if (*(int*) (sel + 0x28) != 0) {
-		io_AppendText((char*) (0x201c), *(int*) (sel + 0x28));
-		runningTotal -= *(int*) (sel + 0x28);
-		b200 += *(int*) (sel + 0x28);
+	if (sel->f_28 != 0) {
+		io_AppendText((char*) (0x201c), sel->f_28);
+		runningTotal -= sel->f_28;
+		b200 += sel->f_28;
 	}
-	if (*(int*) (sel + 0x14) != 0) {
-		io_AppendText((char*) (0x200d), *(int*) (sel + 0x14));
-		runningTotal += *(int*) (sel + 0x14);
-		c1fc += *(int*) (sel + 0x14);
+	if (sel->f_14 != 0) {
+		io_AppendText((char*) (0x200d), sel->f_14);
+		runningTotal += sel->f_14;
+		c1fc += sel->f_14;
 	}
-	if (*(int*) (sel + 0x18) != 0) {
-		io_AppendText((char*) (0x200c), *(int*) (sel + 0x18));
-		runningTotal += *(int*) (sel + 0x18);
-		c1fc += *(int*) (sel + 0x18);
+	if (sel->f_18 != 0) {
+		io_AppendText((char*) (0x200c), sel->f_18);
+		runningTotal += sel->f_18;
+		c1fc += sel->f_18;
 	}
-	if (*(int*) (sel + 0x1c) != 0) {
-		io_AppendText((char*) (0x200b), *(int*) (sel + 0x1c));
-		runningTotal += *(int*) (sel + 0x1c);
-		c1fc += *(int*) (sel + 0x1c);
+	if (sel->f_1c != 0) {
+		io_AppendText((char*) (0x200b), sel->f_1c);
+		runningTotal += sel->f_1c;
+		c1fc += sel->f_1c;
 	}
-	if (*(int*) (sel + 0x20) != 0) {
-		io_AppendText((char*) (0x2010), *(int*) (sel + 0x20));
-		runningTotal += *(int*) (sel + 0x20);
-		c1fc += *(int*) (sel + 0x20);
+	if (sel->f_20 != 0) {
+		io_AppendText((char*) (0x2010), sel->f_20);
+		runningTotal += sel->f_20;
+		c1fc += sel->f_20;
 	}
-	if (*(int*) (sel + 0x50) != 0) {
-		io_AppendText((char*) (0x201d), *(int*) (sel + 0x50));
-		runningTotal -= *(int*) (sel + 0x50);
-		b200 += *(int*) (sel + 0x50);
+	if (sel->f_50 != 0) {
+		io_AppendText((char*) (0x201d), sel->f_50);
+		runningTotal -= sel->f_50;
+		b200 += sel->f_50;
 	}
 	if (runningTotal == 0) {
 		io_AppendText((char*) (0x201e));
@@ -326,22 +328,22 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 	}
 	d2_DestroyScrollPerga();
 fold:
-	*(int*) (sel + 0x2c) += *(int*) (sel + 0x14) + *(int*) (sel + 0x18);
-	*(int*) (sel + 0x14) = 0;
-	*(int*) (sel + 0x30) += *(int*) (sel + 0x1c);
-	*(int*) (sel + 0x18) = 0;
-	*(int*) (sel + 0x34) += *(int*) (sel + 0x20);
-	*(int*) (sel + 0x1c) = 0;
-	*(int*) (sel + 0x38) += *(int*) (sel + 0x24);
-	*(int*) (sel + 0x20) = 0;
-	*(int*) (sel + 0x24) = 0;
-	*(int*) (sel + 0x28) = 0;
-	*(int*) (sel + 0x40) = 0;
-	*(int*) (sel + 0x44) = 0;
-	*(int*) (sel + 0x48) = 0;
-	*(int*) (sel + 0x4c) = 0;
-	*(int*) (sel + 0x50) = 0;
-	*(int*) (sel + 0x54) = 0;
+	sel->f_2c += sel->f_14 + sel->f_18;
+	sel->f_14 = 0;
+	sel->f_30 += sel->f_1c;
+	sel->f_18 = 0;
+	sel->f_34 += sel->f_20;
+	sel->f_1c = 0;
+	sel->f_38 += sel->f_24;
+	sel->f_20 = 0;
+	sel->f_24 = 0;
+	sel->f_28 = 0;
+	sel->f_40 = 0;
+	sel->f_44 = 0;
+	sel->f_48 = 0;
+	sel->f_4c = 0;
+	sel->f_50 = 0;
+	sel->f_54 = 0;
 	if (g1f4 != 0) {
 		d2_ReleaseOverlaySprite((unsigned char*) g1f4);
 		g1f4 = 0;

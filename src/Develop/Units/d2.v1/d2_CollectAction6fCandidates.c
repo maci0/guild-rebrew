@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct {
 	unsigned short* house;
 	char pad4[0x28];
@@ -9,8 +10,8 @@ typedef struct {
 } Action6fCandidate;
 // SIZE 0x38
 
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 unsigned short* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl d2_BuildPersonStatusDesc(Action6fCandidate*);
 int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
@@ -20,15 +21,15 @@ int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char
 int __cdecl d2_CollectAction6fCandidates(unsigned short* who, unsigned int max, Action6fCandidate* out, int kind)
 {
 	unsigned short* ps[4];
-	char* t;
+	HE_ACTION_RECORD* t;
 	unsigned short* q;
 	int count;
 	int i;
 
 	count = 0;
 	for (t = he_StartHandlungSearch(1, 0, 0x6f); t != 0 && count < 4; t = he_fn_Handlung()) {
-		if (*(int*) (t + 0xac) == *(int*) (who + 2)) {
-			q = gm_LookupEntityRecordById(*(int*) (t + 0xb0));
+		if (t->f_ac.s32 == *(int*) (who + 2)) {
+			q = gm_LookupEntityRecordById(t->f_b0);
 			if (q != 0) {
 				ps[count++] = q;
 			}

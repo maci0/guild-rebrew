@@ -1,17 +1,19 @@
 
 
 
-unsigned short* __cdecl gm_QueryEntities(int, int, int, int, int);
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl gm_LookupSpecialObject(unsigned int);
 
 /* ADDRESS: GOLDDE 0x005a8540 */
-int __cdecl gm_HasActiveSpecialObjectOnEntity(char* entity, int objekt_id)
+int __cdecl gm_HasActiveSpecialObjectOnEntity(BUILDING_RECORD* entity, int objekt_id)
 {
-	unsigned short* obj;
+	OBJECT_INSTANCE* obj;
 
 	obj = gm_QueryEntities(0, 2, 7, 0, objekt_id);
-	if (obj != 0 && gm_LookupSpecialObject(*obj) != 0 && *(int*) ((char*) obj + 0x21) != 0 &&
-	    *(int*) ((char*) obj + 0x25) == *(int*) (entity + 1)) {
+	if (obj != 0 && gm_LookupSpecialObject(obj->type.u16) != 0 && obj->f_21.s32 != 0 &&
+	    obj->f_25.s32 == entity->entity_id.s32) {
 		return 1;
 	}
 	return 0;

@@ -1,8 +1,9 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char gm_ActiveTownIndex;
 
-char* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 unsigned short __cdecl gm_RandomMod(int a);
 int __cdecl gm_ConvertUnitsToAmount(int a, char b);
 void __cdecl io_FormatTextBuffer(char* buf, int fmt, ...);
@@ -14,7 +15,7 @@ void __cdecl gm_ModifyHealth(int a, int b);
 int __cdecl gm_HandleMsg21ModifyHealth(int* request)
 {
 	char buf[0x200];
-	char* p;
+	ENTITY_SLOT* p;
 	int n;
 
 	p = gm_LookupEntityRecordById(*request);
@@ -24,8 +25,8 @@ int __cdecl gm_HandleMsg21ModifyHealth(int* request)
 	io_FormatTextBuffer(buf, 0x12e7 + *(unsigned short*) ((char*) request + 4),
 		gm_ConvertUnitsToAmount(1, gm_ActiveTownIndex),
 		n = (unsigned short) gm_RandomMod(3) + 3);
-	he_PostEntityMessage(*(int*) (p + 4), *(int*) (p + 4), buf,
+	he_PostEntityMessage(p->entity_id.s32, p->entity_id.s32, buf,
 		strlen(buf) > 0x100, 0x603, 0);
-	gm_ModifyHealth(*(int*) (p + 4), n);
+	gm_ModifyHealth(p->entity_id.s32, n);
 	return 0;
 }

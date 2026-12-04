@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char ai_ResourceRequests[];
 extern char g_100b100[];
 extern char g_67e358[];
@@ -5,7 +7,7 @@ extern char g_67e358[];
    record whose owner pointer equals the driver's, resolves its type row
    through 0x100e764/0x100e724 and reports the 0x39 event. */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-int __cdecl gm_QueryEntities(int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
 int __cdecl gm_LookupWeaponSpec(int);
 int __cdecl gm_CheckBuildingCategoryForItem(void*, int);
 void __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
@@ -23,8 +25,8 @@ void __cdecl ai_ArmMeisterWorkers(char* meister, char* building)
 {
 	char buf[0x400];
 	int m;
-	char* p;
-	char* n;
+	ENTITY_SLOT* p;
+	OBJECT_INSTANCE* n;
 	char* a;
 	char* b;
 	char* found;
@@ -33,16 +35,16 @@ void __cdecl ai_ArmMeisterWorkers(char* meister, char* building)
 	int done;
 
 	for (m = 0; m < 0x300; m++) {
-		p = gm_EntitySlotTable + m * 0x21c;
-		if (*(unsigned short*) p == 0xffff
-		    || *(char**) (p + 0x16c) != *(char**) (meister + 0x16c)
-		    || *(char*) (p + 0x165) == 0
-		    || *(char**) (p + 0x184) == 0
-		    || *(int*) (*(char**) (p + 0x184) + 0x2c) != *(int*) (*(char**) (p + 0x16c) + 1)) {
+		p = (ENTITY_SLOT*) (gm_EntitySlotTable + m * 0x21c);
+		if (p->entity_index.u16 == 0xffff
+		    || p->home_building.p != *(char**) (meister + 0x16c)
+		    || p->active.c == 0
+		    || p->f_184.p == 0
+		    || *(int*) (p->f_184.p + 0x2c) != *(int*) (p->home_building.p + 1)) {
 			continue;
 		}
 		found = 0;
-		n = (char*) gm_QueryEntities(*(int*) (p + 0x178), 1, 4, 0xc);
+		n = gm_QueryEntities(p->linked_list_head, 1, 4, 0xc);
 		if (n == 0) {
 			return;
 		}
@@ -51,7 +53,7 @@ void __cdecl ai_ArmMeisterWorkers(char* meister, char* building)
 			if (*(int*) (b - 4) == 0 || *(int*) b == 0) {
 				break;
 			}
-			k = *(unsigned short*) n;
+			k = n->type.u16;
 			*(int*) (b - 4) = k;
 			if (k != 0) {
 				for (i = 0; !done && i < ai_ResourceCount; i++) {
@@ -67,7 +69,7 @@ void __cdecl ai_ArmMeisterWorkers(char* meister, char* building)
 				if (*(int*) (b - 4) == 0 || *(int*) b == 0) {
 					break;
 				}
-				k = *(unsigned short*) n;
+				k = n->type.u16;
 				*(int*) (b - 4) = k;
 				if (k != 0) {
 					for (i = 0; !done && i < ai_ResourceCount; i++) {
@@ -82,11 +84,11 @@ void __cdecl ai_ArmMeisterWorkers(char* meister, char* building)
 		if (found != 0 && *(int*) (found + 0x28) != 0
 		    && gm_LookupWeaponSpec(*(int*) found) != 0
 		    && gm_CheckBuildingCategoryForItem(meister, *(int*) found) != 0) {
-			sprintf(buf, "Meister %s bewaffnet %s mit %s", meister + 0x30, p + 0x30,
+			sprintf(buf, "Meister %s bewaffnet %s mit %s", meister + 0x30, ((char *) p) + 0x30,
 			        (char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(int*) found] + 1);
-			sprintf(buf, (char*) &g_67e358, *(int*) (p + 4),
+			sprintf(buf, (char*) &g_67e358, p->entity_id.s32,
 			        *(int*) (building + 2), *(int*) found, 1, gm_ActiveTownIndex, 0);
-			cm_SendSellObjekt(*(int*) (p + 4), *(int*) (building + 2), *(int*) found, 1,
+			cm_SendSellObjekt(p->entity_id.s32, *(int*) (building + 2), *(int*) found, 1,
 			             gm_ActiveTownIndex, 0);
 			*(int*) (found + 0x28) = *(int*) (found + 0x28) - 1;
 		}

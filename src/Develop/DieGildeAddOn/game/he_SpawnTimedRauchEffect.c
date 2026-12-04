@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 struct RGBA_COLOR;
 
 
@@ -15,7 +16,7 @@ void __cdecl d3_CreateObjectParticleEffect(int, char*, int, struct RGBA_COLOR, f
 
 /* ADDRESS: GOLDTL 0x00557f00 */
 /* ADDRESS: GOLDDE 0x0053e260 */
-void __cdecl he_SpawnTimedRauchEffect(char* o)
+void __cdecl he_SpawnTimedRauchEffect(BUILDING_RECORD* o)
 {
 	struct RGBA_COLOR c;
 	float v[4];
@@ -26,5 +27,5 @@ void __cdecl he_SpawnTimedRauchEffect(char* o)
 	v[0] = 0.0f;
 	v[1] = 200.0f;
 	v[2] = 0.0f;
-	d3_CreateObjectParticleEffect(*(int*) (o + 0x61), "Rauch", 1, c, v, 0x12c, 1, 30.0f, 2.0f, 7.5f, 0.4f, 1.0f);
+	d3_CreateObjectParticleEffect(o->f_61.s32, "Rauch", 1, c, v, 0x12c, 1, 30.0f, 2.0f, 7.5f, 0.4f, 1.0f);
 }

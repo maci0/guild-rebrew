@@ -2,6 +2,7 @@
 
 
 // SIZE 0x21c
+#include "Develop/DieGildeAddOn/game/building_record.h"
 struct house {
 	unsigned short id;
 	unsigned char type;
@@ -27,7 +28,7 @@ extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntitySlotTable[];
 extern unsigned char* lpGebaeudePROT;
 
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl cm_RequestCancelEntityEvent(int);
 int __cdecl gm_FindFallbackPublicBuilding(struct house*, int*, int*);
 int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
@@ -43,7 +44,7 @@ void __cdecl he_UpdateGebAbreissen(char* e)
 	int a;
 	int b;
 	char buf[0x400];
-	unsigned char* t;
+	BUILDING_RECORD* t;
 	int i;
 
 	switch (*(int*) (e + 0x70)) {
@@ -72,14 +73,14 @@ void __cdecl he_UpdateGebAbreissen(char* e)
 		return;
 	case 1:
 		t = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
-		if (t != 0 && ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*t].category != 0xf) {
+		if (t != 0 && ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[t->type.u8].category != 0xf) {
 			for (i = 0; i < 768; i++) {
-				if ((((struct house*)gm_EntitySlotTable)[i].type == 6 || ((struct house*)gm_EntitySlotTable)[i].type == 7) && ((struct house*)gm_EntitySlotTable)[i].id != *(unsigned short*) (t + 0x27)) {
-					io_FormatTextBuffer(buf, 0x1c52, *(unsigned short*) (t + 0x27), t);
+				if ((((struct house*)gm_EntitySlotTable)[i].type == 6 || ((struct house*)gm_EntitySlotTable)[i].type == 7) && ((struct house*)gm_EntitySlotTable)[i].id != t->slot_index.u16) {
+					io_FormatTextBuffer(buf, 0x1c52, t->slot_index.u16, t);
 					he_PostEntityMessage(((struct house*)gm_EntitySlotTable)[i].handle, -1, buf, 0, 0x5ed, "_NACHRICHTEN_HS_67");
 				}
 			}
-			cm_RequestDestroyBuilding(*(int*) (t + 1));
+			cm_RequestDestroyBuilding(t->entity_id.s32);
 		}
 		he_FreeAction(e);
 		return;

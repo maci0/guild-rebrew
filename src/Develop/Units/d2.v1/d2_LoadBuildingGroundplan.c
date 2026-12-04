@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char* lpGebaeudePROT;
 extern char* lpObjektePROT;
 extern int g_1040494;
@@ -10,8 +11,8 @@ void __cdecl d2_UnlockSurface(int);
 int __cdecl d2_LoadBmp24Surface(char*);
 char* __cdecl fcn_00475000(char*);
 int __cdecl gm_GetBuildingTypeCategory(int);
-int __cdecl gm_QueryEntities(int, int, ...);
-void* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl d2_LoadBmp24Surface(char*);
 int __cdecl d2_CompareRgb(void*, void*);
 void __cdecl d2_ReadSurfacePixel(int, int, int, void*);
@@ -81,7 +82,7 @@ void __cdecl d2_LoadBuildingGroundplan(void)
 	int v21;
 	int v22;
 	int v12;
-	short* v4;
+	OBJECT_INSTANCE* v4;
 	short* v7;
 	int v5;
 	int v6;
@@ -226,14 +227,14 @@ have_image:
 						goto next_pixel;
 					v21 = 0;
 					if (*r == 2) {
-						v4 = (short*) gm_QueryEntities(*(unsigned int*) (v20 + 0x5d), 1, 4, 2);
+						v4 = gm_QueryEntities(*(unsigned int*) (v20 + 0x5d), 1, 4, 2);
 						while (v4) {
-							if (*v4 != 0xfd) {
+							if (v4->type.s16 != 0xfd) {
 								if (v21 == i)
 									goto found;
 								v21++;
 							}
-							v4 = (short*) gm_NextEntityQueryMatch();
+							v4 = gm_NextEntityQueryMatch();
 						}
 						goto next_pixel;
 					}
@@ -259,7 +260,7 @@ have_image:
 			}
 			goto next_pixel;
 found2:
-			v4 = (short*) gm_QueryEntities(*(unsigned int*) (v20 + 0x5d), 1, 0, v5);
+			v4 = gm_QueryEntities(*(unsigned int*) (v20 + 0x5d), 1, 0, v5);
 found:
 			if (v4 != 0) {
 				v13 = gm_GetWareIconId(v4);

@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int __cdecl gm_QueryEntities(int handle, ...);
 extern int __cdecl gm_MatchCraftedItemKind(void* link);
 extern void* __cdecl gm_NextEntityQueryMatch(void);
@@ -12,7 +13,7 @@ int __cdecl gm_ScoreBuildingSlotChain(unsigned char* building)
 	unsigned char* base;
 	unsigned short* slot;
 	unsigned short* s;
-	unsigned short* p;
+	OBJECT_INSTANCE* p;
 	int chain_count;
 	int match_count;
 	int seen;
@@ -45,7 +46,7 @@ int __cdecl gm_ScoreBuildingSlotChain(unsigned char* building)
 			handle = gm_QueryEntities(*(int*) (building + 0x5d), 1, 0, id);
 			if (handle != 0) {
 				match_count += 1;
-				p = (unsigned short*) gm_QueryEntities(*(int*) (handle + 0x14), 1, 5);
+				p = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (handle + 0x14), 1, 5);
 				while (p != 0) {
 					want = gm_MatchCraftedItemKind(p);
 					repeats = 1;
@@ -58,14 +59,14 @@ int __cdecl gm_ScoreBuildingSlotChain(unsigned char* building)
 						if (*def2 == 2
 							|| *def2 == 6)
 							break;
-						if (id2 == *p) {
+						if (id2 == p->type.u16) {
 							match_count += repeats;
 							break;
 						}
 						if (want != 0 && *def2 == want)
 							repeats += 1;
 					}
-					p = (unsigned short*) gm_NextEntityQueryMatch();
+					p = gm_NextEntityQueryMatch();
 				}
 			}
 		}

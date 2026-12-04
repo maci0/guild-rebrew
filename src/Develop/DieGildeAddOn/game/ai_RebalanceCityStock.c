@@ -6,6 +6,8 @@
 #include <string.h>
 #include <stdio.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct {
 	int x0;
 	int n;
@@ -56,7 +58,7 @@ extern short gm_GameTimeTailWord;
 
 int __cdecl gm_CollectBuildingStock(char*, void*, int);
 int __cdecl gm_CalcEntityInventoryStats(char*, Stats*);
-char* __cdecl gm_QueryEntities(int, int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, ...);
 int __cdecl gm_GetStorageSlotCapacity(char*, int);
 float __cdecl gm_GetSeasonPrice(int, unsigned char);
 int __cdecl ai_GetMaxActiveTradeActions(void);
@@ -96,7 +98,7 @@ int __cdecl gm_QueryEntitySum(int, int);
 #endif
 /* ADDRESS: GOLDTL 0x0048cdb0 */
 /* ADDRESS: GOLDDE 0x0047bc80 */
-void __cdecl ai_RebalanceCityStock(char* o, char* req)
+void __cdecl ai_RebalanceCityStock(ENTITY_SLOT* o, OBJECT_INSTANCE* req)
 {
 	Msg m;
 	Stats st;
@@ -107,7 +109,7 @@ void __cdecl ai_RebalanceCityStock(char* o, char* req)
 	int i;
 	int n;
 	int k;
-	char* q;
+	OBJECT_INSTANCE* q;
 	int j;
 	char* e;
 	char* g;
@@ -121,14 +123,14 @@ void __cdecl ai_RebalanceCityStock(char* o, char* req)
 	k = 0;
 	if (*(float*) ADDR_100D0F4 <= 0.0f || *(int*) ADDR_100D10C == 0)
 		return;
-	gm_CollectBuildingStock(*(char**) (o + 0x16c), name, 0);
+	gm_CollectBuildingStock(o->home_building.p, name, 0);
 	for (i = 0; i < *(int*) ADDR_100E74C; i++) {
 		item = (char*) *(int*) (ADDR_100DBC0 + i * 4);
 		if (*(unsigned char*) (item + 0x12) < 0x21) {
 			memset(&m, 0, 0xf8);
 			m.type = 0x10;
-			m.state = *(int*) (*(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c + ADDR_7F4CA4);
-			m.f0c = *(int*) (*(int*) (o + 0x16c) + 1);
+			m.state = *(int*) (*(unsigned short*) (o->home_building.s32 + 0x27) * 0x21c + ADDR_7F4CA4);
+			m.f0c = *(int*) (o->home_building.s32 + 1);
 			m.p28 = gm_GameTime;
 			m.p2c = gm_GameTimeHour;
 			m.p30 = gm_GameTimeSliceDword;
@@ -159,31 +161,31 @@ void __cdecl ai_RebalanceCityStock(char* o, char* req)
 				for (; j < st.x0; j++) {
 					if (st.x48[j] == 0)
 						continue;
-					sprintf(line, (char*) REBALANCE_ADDR(0x67e918, 0x5ffcb0), *(int*) (o + 0x16c) + 5, st.x68[j], (char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[st.x48[j]] + 1);
+					sprintf(line, (char*) REBALANCE_ADDR(0x67e918, 0x5ffcb0), o->home_building.s32 + 5, st.x68[j], (char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[st.x48[j]] + 1);
 					for (e = 0, lim = REBALANCE_ADDR(0x100b0c0, 0xf86a40); lim < REBALANCE_ADDR(0x100d0c0, 0xf88a40) && !e; lim += 0x40) {
 						if (*(int*) lim == (int) st.x48[j])
 							e = (char*) lim;
 					}
 					if (st.x68[j] == 0)
 						continue;
-					sprintf(line, (char*) REBALANCE_ADDR(0x67e8c0, 0x5ffc58), *(int*) (o + 0x16c) + 5, st.x68[j], (char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[st.x48[j]] + 1);
-					sprintf(line, (char*) REBALANCE_ADDR(0x67e358, 0x5ff6f0), -1, *(int*) (q + 2),
+					sprintf(line, (char*) REBALANCE_ADDR(0x67e8c0, 0x5ffc58), o->home_building.s32 + 5, st.x68[j], (char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[st.x48[j]] + 1);
+					sprintf(line, (char*) REBALANCE_ADDR(0x67e358, 0x5ff6f0), -1, q->entity_id.s32,
 						(int) st.x48[j], st.x68[j], gm_ActiveTownIndex,
 						(double) (int) gm_GetSeasonPrice((int) st.x48[j], gm_ActiveTownIndex));
-					cm_SendSellObjekt(-1, *(int*) (q + 2), (short) st.x48[j], st.x68[j], (char) gm_ActiveTownIndex, (int) gm_GetSeasonPrice((int) st.x48[j], gm_ActiveTownIndex));
-					*(int*) (o + 0x1b8) = (int) (gm_GetSeasonPrice((int) st.x48[j], gm_ActiveTownIndex) + *(int*) (o + 0x1b8));
+					cm_SendSellObjekt(-1, q->entity_id.s32, (short) st.x48[j], st.x68[j], (char) gm_ActiveTownIndex, (int) gm_GetSeasonPrice((int) st.x48[j], gm_ActiveTownIndex));
+					o->f_1b8 = (int) (gm_GetSeasonPrice((int) st.x48[j], gm_ActiveTownIndex) + o->f_1b8);
 					st.x48[j] = 0;
 					st.x68[j] = 0;
 				}
 			}
-			amt = gm_GetStorageSlotCapacity(q, *(int*) REBALANCE_ADDR(0x100d0c0, 0xf88a40));
+			amt = gm_GetStorageSlotCapacity((char *) q, *(int*) REBALANCE_ADDR(0x100d0c0, 0xf88a40));
 			lim = *(int*) ADDR_100D10C;
 			if (amt < lim)
 				lim = amt;
-			sprintf(line, (char*) REBALANCE_ADDR(0x67e358, 0x5ff6f0), *(int*) (q + 2), *(int*) (req + 2), *(int*) REBALANCE_ADDR(0x100d0c0, 0xf88a40), lim, gm_ActiveTownIndex, 0);
+			sprintf(line, (char*) REBALANCE_ADDR(0x67e358, 0x5ff6f0), q->entity_id.s32, req->entity_id.s32, *(int*) REBALANCE_ADDR(0x100d0c0, 0xf88a40), lim, gm_ActiveTownIndex, 0);
 			if (*(int*) ADDR_100D10C <= amt)
 				amt = *(int*) ADDR_100D10C;
-			cm_SendSellObjekt(*(int*) (q + 2), *(int*) (req + 2), *(short*) REBALANCE_ADDR(0x100d0c0, 0xf88a40), amt, (char) gm_ActiveTownIndex, 0);
+			cm_SendSellObjekt(q->entity_id.s32, req->entity_id.s32, *(short*) REBALANCE_ADDR(0x100d0c0, 0xf88a40), amt, (char) gm_ActiveTownIndex, 0);
 			m.ids[n] = *(unsigned short*) REBALANCE_ADDR(0x100d0c0, 0xf88a40);
 			m.slots[n] = *(int*) (*(int*) REBALANCE_ADDR(0x100d0d4, 0xf88a54) + 1);
 			n++;
@@ -197,7 +199,7 @@ void __cdecl ai_RebalanceCityStock(char* o, char* req)
 					if (!(*(float*) (e + 0x34) <= 0.0f))
 						break;
 					if (*(int*) (*(int*) (e + 0x14) + 1) == m.slots[3] && *(int*) (e + 0x4c) != 0) {
-						lim = gm_GetStorageSlotCapacity(q, *(int*) e);
+						lim = gm_GetStorageSlotCapacity((char *) q, *(int*) e);
 						if (st.x0 > 0) {
 							for (idx = 0; idx < st.x0; idx++) {
 								if (st.x48[idx] != 0)
@@ -205,11 +207,11 @@ void __cdecl ai_RebalanceCityStock(char* o, char* req)
 								want = *(int*) (e + 0x4c);
 								if (lim < want)
 									want = lim;
-								sprintf(line, (char*) REBALANCE_ADDR(0x67e358, 0x5ff6f0), *(int*) (q + 2), *(int*) (req + 2), *(int*) e, want, gm_ActiveTownIndex, 0);
+								sprintf(line, (char*) REBALANCE_ADDR(0x67e358, 0x5ff6f0), q->entity_id.s32, req->entity_id.s32, *(int*) e, want, gm_ActiveTownIndex, 0);
 								want = *(int*) (e + 0x4c);
 								if (lim < want)
 									want = lim;
-								cm_SendSellObjekt(*(int*) (q + 2), *(int*) (req + 2), *(int*) e, want, (char) gm_ActiveTownIndex, 0);
+								cm_SendSellObjekt(q->entity_id.s32, req->entity_id.s32, *(int*) e, want, (char) gm_ActiveTownIndex, 0);
 								m.ids[n] = *(unsigned short*) e;
 								m.slots[n] = *(int*) (*(int*) (e + 0x14) + 1);
 								n++;
@@ -234,7 +236,7 @@ void __cdecl ai_RebalanceCityStock(char* o, char* req)
 						j++;
 						continue;
 					}
-					amt = gm_GetStorageSlotCapacity(q, *(int*) (e + 0x0c));
+					amt = gm_GetStorageSlotCapacity((char *) q, *(int*) (e + 0x0c));
 					if (g == 0) {
 						j++;
 						continue;
@@ -251,20 +253,20 @@ void __cdecl ai_RebalanceCityStock(char* o, char* req)
 				} while (k < 3);
 			}
 			for (k = 1; k < 4; k++) {
-				sum = gm_QueryEntitySum(*(int*) (REBALANCE_ADDR(0x7f4e18, 0x770cf8) + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), k);
+				sum = gm_QueryEntitySum(*(int*) (REBALANCE_ADDR(0x7f4e18, 0x770cf8) + *(unsigned short*) (o->home_building.s32 + 0x27) * 0x21c), k);
 				want = totals[k];
 				if (want > sum) {
 					want = (want * 9) / 8;
 					cm_SendLogAction((int) (char*) REBALANCE_ADDR(0x67e8b0, 0x5ffc48));
-					cm_RequestMoveCredits(*(int*) (ADDR_7F4CA4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), -1, (char) k, want);
-					cm_RequestMoveCredits(-1, *(int*) (ADDR_7F4CA4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), (char) gm_ActiveTownIndex, (int) ((double) want * 1.03));
+					cm_RequestMoveCredits(*(int*) (ADDR_7F4CA4 + *(unsigned short*) (o->home_building.s32 + 0x27) * 0x21c), -1, (char) k, want);
+					cm_RequestMoveCredits(-1, *(int*) (ADDR_7F4CA4 + *(unsigned short*) (o->home_building.s32 + 0x27) * 0x21c), (char) gm_ActiveTownIndex, (int) ((double) want * 1.03));
 					cm_SendTraceEnd((int) (char*) REBALANCE_ADDR(0x67e8b0, 0x5ffc48));
 				}
 				else if (want * 2 < sum) {
 					want = sum - (want * 9) / 8;
 					cm_SendLogAction((int) (char*) REBALANCE_ADDR(0x67e8b0, 0x5ffc48));
-					cm_RequestMoveCredits(*(int*) (ADDR_7F4CA4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), -1, (char) gm_ActiveTownIndex, want);
-					cm_RequestMoveCredits(-1, *(int*) (ADDR_7F4CA4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), (char) k, (int) ((double) want * 1.03));
+					cm_RequestMoveCredits(*(int*) (ADDR_7F4CA4 + *(unsigned short*) (o->home_building.s32 + 0x27) * 0x21c), -1, (char) gm_ActiveTownIndex, want);
+					cm_RequestMoveCredits(-1, *(int*) (ADDR_7F4CA4 + *(unsigned short*) (o->home_building.s32 + 0x27) * 0x21c), (char) k, (int) ((double) want * 1.03));
 					cm_SendTraceEnd((int) (char*) REBALANCE_ADDR(0x67e8b0, 0x5ffc48));
 				}
 			}
@@ -272,8 +274,8 @@ void __cdecl ai_RebalanceCityStock(char* o, char* req)
 			if (lim == -1)
 				lim = m.slots[3];
 			m.type = 0x0b;
-			m.state = *(int*) (*(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c + ADDR_7F4CA4);
-			m.f0c = *(int*) (*(int*) (o + 0x16c) + 1);
+			m.state = *(int*) (*(unsigned short*) (o->home_building.s32 + 0x27) * 0x21c + ADDR_7F4CA4);
+			m.f0c = *(int*) (o->home_building.s32 + 1);
 			m.p28 = gm_GameTime;
 			m.p2c = gm_GameTimeHour;
 			m.p30 = gm_GameTimeSliceDword;
@@ -281,7 +283,7 @@ void __cdecl ai_RebalanceCityStock(char* o, char* req)
 			m.flag2 = 1;
 			m.f58 = *(int*) (item + 2);
 			m.f5c = lim;
-			m.f60 = *(int*) (o + 4);
+			m.f60 = o->entity_id.s32;
 			if (*(int*) REBALANCE_ADDR(0x100b0a4, 0xf86a24) == 0) {
 				cm_SendCopyEntityData(&m);
 				*(int*) REBALANCE_ADDR(0x772620, 0x6f046c) = *(int*) REBALANCE_ADDR(0x772620, 0x6f046c) + 1;

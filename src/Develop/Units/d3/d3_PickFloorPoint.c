@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_floor_tl.h"
 typedef struct D3_PICK_VIEWPORT {
 	unsigned long x;
 	unsigned long y;
@@ -26,7 +27,7 @@ float* __stdcall fcn_005eb2e4(float*, float*, D3_PICK_VIEWPORT*, float*, float*,
 
 /* ADDRESS: GOLDTL 0x00441ab0 */
 /* ADDRESS: GOLDDE 0x0043a430 */
-int __cdecl d3_PickFloorPoint(char* floor, int mx, int my, float radius, float* out)
+int __cdecl d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, float* out)
 {
 	float world[16];
 	float view[16];
@@ -52,9 +53,9 @@ int __cdecl d3_PickFloorPoint(char* floor, int mx, int my, float radius, float* 
 	if (floor == 0) {
 		return -1;
 	}
-	fcn_005ec410(world, *(float*) (floor + 0x50) - *(float*) (((char*) d3_ActiveCamera) + 0x4c),
-	             *(float*) (floor + 0x54) - *(float*) (((char*) d3_ActiveCamera) + 0x50),
-	             *(float*) (floor + 0x58) - *(float*) (((char*) d3_ActiveCamera) + 0x54));
+	fcn_005ec410(world, floor->f_50.f32 - *(float*) (((char*) d3_ActiveCamera) + 0x4c),
+	             floor->f_54.f32 - *(float*) (((char*) d3_ActiveCamera) + 0x50),
+	             floor->f_58.f32 - *(float*) (((char*) d3_ActiveCamera) + 0x54));
 	fcn_005eb970(world, world, (float*) (((char*) d3_ActiveCamera) + 0x18c));
 	r2 = radius * radius;
 	view[14] = 0.0f;
@@ -78,25 +79,25 @@ int __cdecl d3_PickFloorPoint(char* floor, int mx, int my, float radius, float* 
 	vp = (D3_PICK_VIEWPORT*) g_1052be0;
 	for (b = 0; b < 8; b++) {
 		for (a = 0; a < 8; a++) {
-			if (((D3_PICK_CELL*) (floor + 0xa0))[b * 8 + a].on > 0) {
-				ib = *(int*) (floor + 4) * b;
-				ia = *(int*) (floor + 4) * a;
-				pos[0] = (float) ib * *(float*) (floor + 0x70);
-				pos[1] = (float) ib * *(float*) (floor + 0x74);
-				pos[2] = (float) ib * *(float*) (floor + 0x78);
-				pos[0] += (float) ia * *(float*) (floor + 0x60);
-				pos[1] += (float) ia * *(float*) (floor + 0x64);
-				pos[2] += (float) ia * *(float*) (floor + 0x68);
-				for (row = 0; row < *(int*) (floor + 4); row++) {
-					height = *(unsigned char**)(floor + 0x10) + (*(int*)(floor + 4) * b + row) * *(int*)floor + *(int*)(floor + 4) * a;
+			if (((D3_PICK_CELL*) (((char *) floor) + 0xa0))[b * 8 + a].on > 0) {
+				ib = floor->f_4 * b;
+				ia = floor->f_4 * a;
+				pos[0] = (float) ib * floor->f_70;
+				pos[1] = (float) ib * floor->f_74;
+				pos[2] = (float) ib * floor->f_78.f32;
+				pos[0] += (float) ia * floor->f_60.f32;
+				pos[1] += (float) ia * floor->f_64;
+				pos[2] += (float) ia * floor->f_68;
+				for (row = 0; row < floor->f_4; row++) {
+					height = floor->f_10.up + (floor->f_4 * b + row) * floor->f_0 + floor->f_4 * a;
 					cur[0] = pos[0];
 					cur[1] = pos[1];
 					cur[2] = pos[2];
-					for (col = 0; col < *(int*) (floor + 4); col++, height++) {
+					for (col = 0; col < floor->f_4; col++, height++) {
 						v[0] = cur[0];
 						v[2] = cur[2];
 						v[1] = cur[1] + (float) *height *
-						      *(float*) (floor + 0x84);
+						      floor->f_84.f32;
 						fcn_005eb2e4(p, v, vp, g_1052c00, view, world);
 						if (p[0] > (float) vp->x &&
 						    p[0] <= (float) (vp->x + vp->width) &&
@@ -108,24 +109,24 @@ int __cdecl d3_PickFloorPoint(char* floor, int mx, int my, float radius, float* 
 							if (dx * dx + dy * dy < r2) {
 								z = (float) sqrt(dx * dx + dy * dy) / radius *
 								    (p[2] / g_1043294);
-								if (z < best && (*(int*)(floor + 4) * b + row) < *(int*)floor &&
-								    (*(int*)(floor + 4) * a + col) < *(int*)floor) {
+								if (z < best && (floor->f_4 * b + row) < floor->f_0 &&
+								    (floor->f_4 * a + col) < floor->f_0) {
 									best = z;
-									packed = ((*(int*) (floor + 4) * b + row) << 16) |
-									         (*(int*) (floor + 4) * a + col);
+									packed = ((floor->f_4 * b + row) << 16) |
+									         (floor->f_4 * a + col);
 									out[0] = p[0];
 									out[1] = p[1];
 									out[2] = p[2];
 								}
 							}
 						}
-						cur[0] += *(float*) (floor + 0x60);
-						cur[1] += *(float*) (floor + 0x64);
-						cur[2] += *(float*) (floor + 0x68);
+						cur[0] += floor->f_60.f32;
+						cur[1] += floor->f_64;
+						cur[2] += floor->f_68;
 					}
-					pos[0] += *(float*) (floor + 0x70);
-					pos[1] += *(float*) (floor + 0x74);
-					pos[2] += *(float*) (floor + 0x78);
+					pos[0] += floor->f_70;
+					pos[1] += floor->f_74;
+					pos[2] += floor->f_78.f32;
 				}
 			}
 		}

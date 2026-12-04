@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char gm_EntitySlotTable[];
@@ -13,7 +14,7 @@ typedef struct {
 	char rest[0x213];
 } Entry5aa;
 
-int __cdecl gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl gm_CalcPersonWealth(unsigned short);
 int __cdecl gm_AccumulateTyped2(char*);
 int __cdecl d2_LoadForm(int, int, char*);
@@ -44,7 +45,7 @@ void __cdecl d2_RunKircheSpendenDialog(char* gebaeude)
 	char buf[512];
 	int dlg;
 	int ok;
-	int h;
+	OBJECT_INSTANCE* h;
 	int c;
 	int a;
 	int b;
@@ -117,7 +118,7 @@ void __cdecl d2_RunKircheSpendenDialog(char* gebaeude)
 				d = gm_ConvertUnitsToAmount(d, gm_ActiveTownIndex);
 				if (gm_CheckEntityStock((char*) (gm_LocalPlayerSlot * 0x21c + (int) gm_EntitySlotTable), d,
 					gm_ActiveTownIndex) != 0) {
-					cm_RequestMoveCredits(*(int*) (h + 2), *(int*) (gm_LocalPlayerSlot * 0x21c + (int) gm_EntityIdField),
+					cm_RequestMoveCredits(h->entity_id.s32, *(int*) (gm_LocalPlayerSlot * 0x21c + (int) gm_EntityIdField),
 						gm_ActiveTownIndex, d);
 					frac = (float) (d * 255) / total;
 					cm_RequestCopyEntityData(*(int*) (gm_LocalPlayerSlot * 0x21c + (int) gm_EntityIdField),

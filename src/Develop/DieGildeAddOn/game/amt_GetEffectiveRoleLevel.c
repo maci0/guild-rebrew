@@ -1,8 +1,9 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_EntityIdField[];
 #include "Develop/client_types.h"
 
 int __cdecl amt_GetRoleTemplate(int idx, Rec18_68da68* out);
-char* __cdecl gm_LookupEntityRecordById(int a1);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a1);
 
 /* ADDRESS: GOLDTL 0x00508eb0 */
 /* ADDRESS: GOLDDE 0x004f4030 */
@@ -10,7 +11,7 @@ int __cdecl amt_GetEffectiveRoleLevel(unsigned short id, int a1)
 {
 	Rec18_68da68 rec;
 	int level;
-	char* entity;
+	ENTITY_SLOT* entity;
 	int idx;
 
 	idx = id * 0x21c;
@@ -25,9 +26,9 @@ int __cdecl amt_GetEffectiveRoleLevel(unsigned short id, int a1)
 		return level;
 	entity = gm_LookupEntityRecordById(*(int*) (((int) &gm_EntityIdField + 0x5c) + idx));
 	if (entity != 0) {
-		if (level > amt_GetEffectiveRoleLevel(*(unsigned short*) entity, 1))
+		if (level > amt_GetEffectiveRoleLevel(entity->entity_index.u16, 1))
 			return level;
-		return amt_GetEffectiveRoleLevel(*(unsigned short*) entity, 1);
+		return amt_GetEffectiveRoleLevel(entity->entity_index.u16, 1);
 	}
 	return level;
 }

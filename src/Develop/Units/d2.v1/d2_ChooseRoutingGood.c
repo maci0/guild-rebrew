@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int d2_CurrentWindowId;
 extern char* d2_Controls;
 extern int d2_DialogButtonAction;
@@ -21,12 +23,12 @@ int __cdecl d2_AddElementToWindow(int, int, int, int);
 void __cdecl d2_ClearRadioGroup(int);
 void __cdecl d2_DestroyForm(int);
 void __cdecl io_ClearInputState(void);
-void* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl main_RunFrameLoop(void* fn, int arg);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x004bec20 */
 /* ADDRESS: GOLDDE 0x004ac7a0 */
-unsigned int __cdecl d2_ChooseRoutingGood(int a0, int a1, unsigned int a2)
+unsigned int __cdecl d2_ChooseRoutingGood(BUILDING_RECORD* a0, int a1, unsigned int a2)
 {
 	int handles[7];
 	int ids[7];
@@ -43,7 +45,7 @@ unsigned int __cdecl d2_ChooseRoutingGood(int a0, int a1, unsigned int a2)
 	int k;
 	int n;
 	char* p;
-	char* p2;
+	OBJECT_INSTANCE* p2;
 
 	selection = a2;
 	v2 = 1;
@@ -58,7 +60,7 @@ unsigned int __cdecl d2_ChooseRoutingGood(int a0, int a1, unsigned int a2)
 	g = d2_LoadForm(0, 0, "misc\\routing_choose_good_enhanced");
 	d2_CenterDialogWindows(g);
 	d2_SetForm(g, 1);
-	io_AppendText("$Z%2N3$A%1G", *(unsigned short*) (a0 + 0x27), a0);
+	io_AppendText("$Z%2N3$A%1G", a0->slot_index.u16, a0);
 	d2_SetForm(g, 4);
 	closeButton = d2_GetWindowListItem(g, 4, io_AppendText((char*) (0x7d)));
 	d2_SetForm(g, 3);
@@ -66,7 +68,7 @@ unsigned int __cdecl d2_ChooseRoutingGood(int a0, int a1, unsigned int a2)
 	for (i = 0; i < 7; i++) {
 		v6 = d2_CreateWindowTextButton(0, 4 + i * 0x1e, *(int*) (0x14a56e8 + i * 4));
 		handles[i] = v6;
-		v7 = gm_QueryEntities(*(int*) (a0 + 0x5d), 2, 6, 0, *(int*) (ids + i));
+		v7 = gm_QueryEntities(a0->f_5d.s32, 2, 6, 0, *(int*) (ids + i));
 		*(int*) (&((D2_CONTROL_TL*) (d2_Controls))[v6].associated_object) = v7;
 		d2_AddToRadioGroup(k, v6);
 	}
@@ -88,19 +90,19 @@ unsigned int __cdecl d2_ChooseRoutingGood(int a0, int a1, unsigned int a2)
 			if (v6 != 0) {
 				v7 = *(unsigned int*) (v6 + 0x14);
 			} else {
-				v7 = *(unsigned int*) (a0 + 0x5d);
+				v7 = a0->f_5d.u32;
 			}
 			p = gm_QueryEntities(v7, 1, 0, 0xff);
 			if (p != 0) {
-				p2 = gm_QueryEntities(*(unsigned int*) (p + 0x14), 1, 5, 0);
+				p2 = (OBJECT_INSTANCE*) gm_QueryEntities(*(unsigned int*) (p + 0x14), 1, 5, 0);
 				while (p2 != 0) {
-					v6 = d2_AddElementToWindow((i % 4) * 0x40, (i / 4) * 0x40, *(unsigned short*) p2 + 0xdf, d2_CurrentWindowId);
+					v6 = d2_AddElementToWindow((i % 4) * 0x40, (i / 4) * 0x40, p2->type.u16 + 0xdf, d2_CurrentWindowId);
 					list[i] = v6;
 					((D2_CONTROL_TL*) (d2_Controls))[v6].value_05c = 1;
 					((D2_CONTROL_TL*) (d2_Controls))[v6].flags_1d0 = 3;
 					((D2_CONTROL_TL*) (d2_Controls))[v6].value_1e4 = 0x525;
-					items[i] = *(unsigned short*) p2;
-					p2 = (char*) gm_NextEntityQueryMatch();
+					items[i] = p2->type.u16;
+					p2 = gm_NextEntityQueryMatch();
 					i++;
 				}
 			}

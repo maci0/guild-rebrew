@@ -1,8 +1,9 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_EntitySlotTable[];
 
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl atoi(char*);
 int __cdecl gm_IsSlotActivePerson(int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
@@ -13,7 +14,7 @@ void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 /* ADDRESS: GOLDDE 0x0049e900 */
 int __cdecl hst_HandleAnsehenBeiAmtstraegern(int* record, int index, char* text)
 {
-	char* e;
+	ENTITY_SLOT* e;
 	int n;
 	int i;
 
@@ -44,7 +45,7 @@ int __cdecl hst_HandleAnsehenBeiAmtstraegern(int* record, int index, char* text)
 	for (i = 0; i < 768; i++) {
 		if (gm_IsSlotActivePerson(i) != 0
 		    && (gm_EntitySlotTable[i * 540 + 0x166] != 0 || gm_EntitySlotTable[i * 540 + 0x169] != 0))
-			cm_RequestCopyEntityData(*(int*) (e + 4), *(int*) (gm_EntitySlotTable + i * 540 + 4), n, 1);
+			cm_RequestCopyEntityData(e->entity_id.s32, *(int*) (gm_EntitySlotTable + i * 540 + 4), n, 1);
 	}
 	return 1;
 }

@@ -1,8 +1,9 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char g_6629c8[];
 extern char gm_ActiveTownIndex[];
 #include <string.h>
 
-int __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 unsigned short __cdecl gm_RandomMod(int);
 int __cdecl gm_CalcPersonWealth(unsigned short);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
@@ -13,26 +14,26 @@ void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 /* ADDRESS: GOLDDE 0x004a4c90 */
 int __cdecl gm_HandleMsg03DebitWealth(int* request)
 {
-	unsigned char* f;
+	ENTITY_SLOT* f;
 	char buf[0x100];
 	double d;
 	double t;
 	int r;
 	int n;
 
-	f = (unsigned char*) gm_LookupEntityRecordById(request[0]);
+	f = gm_LookupEntityRecordById(request[0]);
 	if (f == 0) {
 		return 1;
 	}
-	if (f[0x166] == 0xe) {
+	if (f->f_166.u8 == 0xe) {
 		return 0x400;
 	}
 	r = gm_RandomMod(3);
 	d = (double) r + *(double*) &g_6629c8;
-	t = (double) gm_CalcPersonWealth(*(unsigned short*) f) * d;
+	t = (double) gm_CalcPersonWealth(f->entity_index.u16) * d;
 	n = (int) (t * 0.01);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
 	cm_RequestTransferCurrencyNoKill(request[0], -1, *(unsigned char*) &gm_ActiveTownIndex, n);
-	he_PostEntityMessage(*(int*) (f + 4), *(int*) (f + 4), buf, strlen(buf) > 0x100, 0x603, 0);
+	he_PostEntityMessage(f->entity_id.s32, f->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }

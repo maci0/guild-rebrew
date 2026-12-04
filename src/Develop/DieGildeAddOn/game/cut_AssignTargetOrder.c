@@ -1,6 +1,7 @@
 #include <string.h>
 
 /* SIZE 0x2c */
+#include "Develop/DieGildeAddOn/game/weapon_spec.h"
 typedef struct {
 	int f0;
 	int f4;
@@ -18,7 +19,7 @@ extern int g_14a9a04;
 extern int g_14a9a08;
 extern int g_14a9a0c;
 
-char* __cdecl gm_GetEquippedCombatGear(char* x);
+WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(char* x);
 char* __cdecl gm_FindEntityActiveItem(char* a1);
 char* __cdecl gm_FindOrCreateEntitySlot(char* rec, char* e);
 char __cdecl d3sm_3D2SuperMap(char* map, float* pos, int* col, int* row, float* height);
@@ -31,7 +32,7 @@ int __cdecl cut_AssignTargetOrder(char* context, char* e, char* obj, int col, in
 {
 	Msg2c m;
 	int kind;
-	char* x;
+	WEAPON_SPEC* x;
 	char* map;
 	char* node;
 	char* rec;
@@ -54,7 +55,7 @@ int __cdecl cut_AssignTargetOrder(char* context, char* e, char* obj, int col, in
 	if (x == 0) {
 		goto plain;
 	}
-	v = *(int*) x;
+	v = x->f_0;
 	if (v == 0x154 || v == 0x156 || v == 0x158 || v == 0x16e || v == 0x172 || v == 0) {
 plain:
 		m.f10 = *(int*) (obj + 4);

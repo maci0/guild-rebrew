@@ -1,5 +1,6 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #pragma pack(push, 1)
 
 
@@ -16,7 +17,7 @@ extern pos14_7f4c00 gm_GameTime;
 extern char g_6a5af4[];
 extern char g_6a5ae0[];
 
-char* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 void __cdecl gm_AddTime(pos14_7f4c00* s, int a2, int a3, int a4);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
@@ -38,8 +39,8 @@ void __cdecl he_StartDuellChallenge(char* t)
 	int pick[16];
 	int ids[32];
 	char buf[0x100];
-	char* firstEntity;
-	char* secondEntity;
+	ENTITY_SLOT* firstEntity;
+	ENTITY_SLOT* secondEntity;
 	int id;
 	int n;
 	int i;
@@ -50,7 +51,7 @@ void __cdecl he_StartDuellChallenge(char* t)
 		return;
 	firstEntity = gm_LookupEntityRecordById(*(int*) (t + 0xac));
 	secondEntity = gm_LookupEntityRecordById(*(int*) (t + 0xb0));
-	if (firstEntity == 0 || (*(int*) (firstEntity + 0x1c8) & 0x100) || secondEntity == 0 || (*(int*) (secondEntity + 0x1c8) & 0x200)) {
+	if (firstEntity == 0 || (firstEntity->f_1c8.s32 & 0x100) || secondEntity == 0 || (secondEntity->f_1c8.s32 & 0x200)) {
 		*(pos14_7f4c00*) (t + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
 		gm_AddTime((pos14_7f4c00*) (t + 0x52), 0, 2, 0);
 		*(int*) (t + 0x84) = cm_SendSetHE(-1, t);
@@ -59,37 +60,37 @@ void __cdecl he_StartDuellChallenge(char* t)
 	if (*(int*) (t + 0xb4) != 0) {
 		gm_AddTime((pos14_7f4c00*) (t + 0x52), 0x18, 0, 0);
 		*(int*) (t + 0x58) = 0;
-		if (secondEntity[2] == 6 || secondEntity[2] == 7) {
-			io_FormatTextBuffer(buf, 0x1e18, *(unsigned short*) firstEntity);
-			he_PostEntityMessage(*(int*) (secondEntity + 4), -1, buf, 0, 0x5fb, g_6a5af4);
+		if (secondEntity->entity_state.c == 6 || secondEntity->entity_state.c == 7) {
+			io_FormatTextBuffer(buf, 0x1e18, firstEntity->entity_index.u16);
+			he_PostEntityMessage(secondEntity->entity_id.s32, -1, buf, 0, 0x5fb, g_6a5af4);
 		}
 		impactValue = -4;
 	} else {
 		gm_AddTime((pos14_7f4c00*) (t + 0x52), 0x60, 0, 0);
 		*(int*) (t + 0x58) = 0;
 		impactValue = -2;
-		if (secondEntity[2] == 6 || secondEntity[2] == 7) {
-			io_FormatTextBuffer(buf, 0x1d5b, *(unsigned short*) firstEntity, *(unsigned short*) firstEntity);
-			he_PostEntityMessage(*(int*) (secondEntity + 4), -1, buf, 0, 0x5fb, g_6a5ae0);
+		if (secondEntity->entity_state.c == 6 || secondEntity->entity_state.c == 7) {
+			io_FormatTextBuffer(buf, 0x1d5b, firstEntity->entity_index.u16, firstEntity->entity_index.u16);
+			he_PostEntityMessage(secondEntity->entity_id.s32, -1, buf, 0, 0x5fb, g_6a5ae0);
 		}
 		id = -1;
-		if (*(char**) (firstEntity + 0x170) != 0)
-			id = *(int*) (*(char**) (firstEntity + 0x170) + 1);
-		else if (*(char**) (secondEntity + 0x170) != 0)
-			id = *(int*) (*(char**) (secondEntity + 0x170) + 1);
-		gm_TryRecordCrime(0x16, 1, *(int*) (firstEntity + 4), *(int*) (secondEntity + 4), id);
-		cm_RequestCopyEntityData(*(int*) (firstEntity + 4), *(int*) (secondEntity + 4), 0x34, 1);
-		n = gs_CollectEvidenceForTarget(*(int*) (secondEntity + 4), ids, *(unsigned short*) firstEntity);
+		if (firstEntity->current_building.p != 0)
+			id = *(int*) (firstEntity->current_building.p + 1);
+		else if (secondEntity->current_building.p != 0)
+			id = *(int*) (secondEntity->current_building.p + 1);
+		gm_TryRecordCrime(0x16, 1, firstEntity->entity_id.s32, secondEntity->entity_id.s32, id);
+		cm_RequestCopyEntityData(firstEntity->entity_id.s32, secondEntity->entity_id.s32, 0x34, 1);
+		n = gs_CollectEvidenceForTarget(secondEntity->entity_id.s32, ids, firstEntity->entity_index.u16);
 		gm_GenerateShuffledIndices(n < 0x10 ? n : 0x10, pick);
 		for (i = 0; i < 3; i++, n--) {
 			if (n == 0)
 				break;
-			cm_RequestClearEvidenceLink(ids[pick[i]], *(int*) (firstEntity + 4), 0);
+			cm_RequestClearEvidenceLink(ids[pick[i]], firstEntity->entity_id.s32, 0);
 		}
-		if (firstEntity[2] == 6)
-			gm_IncrementMissionActionCount(firstEntity, 0xb);
+		if (firstEntity->entity_state.c == 6)
+			gm_IncrementMissionActionCount((char *) firstEntity, 0xb);
 	}
-	cm_RequestChangeBits(*(int*) (firstEntity + 4), 0x1c8, 4, 0x100, 0);
-	cm_RequestChangeBits(*(int*) (secondEntity + 4), 0x1c8, 4, 0x200, 0);
-	cm_RequestModifyHealth(*(int*) (firstEntity + 4), impactValue);
+	cm_RequestChangeBits(firstEntity->entity_id.s32, 0x1c8, 4, 0x100, 0);
+	cm_RequestChangeBits(secondEntity->entity_id.s32, 0x1c8, 4, 0x200, 0);
+	cm_RequestModifyHealth(firstEntity->entity_id.s32, impactValue);
 }

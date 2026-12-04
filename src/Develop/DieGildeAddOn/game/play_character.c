@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/evt_script_record.h"
 extern char* evt_WaitingScriptTask;
 extern char* evt_CurrentScript;
 
@@ -8,7 +9,7 @@ extern char* evt_CurrentScript;
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 char* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(), unsigned char, int, ...);
 void __cdecl evt_LogScriptError(char*, int, const char*);
-int __cdecl evt_LoadGfxScript(const char* name);
+EVT_SCRIPT_RECORD* __cdecl evt_LoadGfxScript(const char* name);
 
 extern int evt_ActiveContextId;
 
@@ -80,12 +81,12 @@ int __cdecl PlayCharacterAniSound(char** ch, char** ani, int* kind, unsigned cha
 /* ADDRESS: GOLDDE 0x0040bdc0 */
 void __cdecl ch_RunAnimationScript(char* task)
 {
-	char* script;
+	EVT_SCRIPT_RECORD* script;
 
-	script = (char*) evt_LoadGfxScript(task + 0x90);
+	script = evt_LoadGfxScript(task + 0x90);
 	if (script != 0) {
-		evt_RunScript(script);
-		*(int*) (script + 0x104) = *(int*) (task + 0x17c);
+		evt_RunScript((char *) script);
+		script->f_104 = *(int*) (task + 0x17c);
 	}
 }
 

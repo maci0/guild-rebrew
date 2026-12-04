@@ -4,6 +4,8 @@
  */
 #include <string.h>
 #include <stdio.h>
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern float g_100b0e0;
 extern int g_100b0f4, g_100e74c, ai_ResourceCount, ai_ProductionGoodsCount;
 extern char* g_100dbc0[];
@@ -56,7 +58,7 @@ extern int ai_DispatchedTradeCount;
 
 int __cdecl gm_CollectBuildingStock(char*, void*, int);
 int __cdecl gm_CalcEntityInventoryStats(char*, Stats*);
-char* __cdecl gm_QueryEntities(int, int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, ...);
 int __cdecl gm_GetStorageSlotCapacity(char*, int);
 float __cdecl gm_GetSeasonPrice(int, unsigned char);
 int __cdecl ai_GetMaxActiveTradeActions(void);
@@ -71,13 +73,13 @@ int __cdecl gm_QueryEntitySum(int, int);
 
 /* ADDRESS: GOLDTL 0x0048c5b0 */
 /* ADDRESS: GOLDDE 0x0047b480 */
-int __cdecl ai_MeisterTradeFernEinkauf(char* meister, char* warehouse)
+int __cdecl ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 {
 	int i;
 	int n;
 	int currency;
 	int k;
-	char* cargo;
+	OBJECT_INSTANCE* cargo;
 	int tmp;
 	int i2;
 	char* ent;
@@ -92,7 +94,7 @@ int __cdecl ai_MeisterTradeFernEinkauf(char* meister, char* warehouse)
 	if (g_100b0e0 <= 0.0f || g_100b0f4 == 0) {
 		return 0;
 	}
-	gm_CollectBuildingStock(*(char**) (meister + 0x16c), &st2, 0);
+	gm_CollectBuildingStock(meister->home_building.p, &st2, 0);
 	for (i2 = 0; i2 < g_100e74c; i2++) {
 		if (k > 3) {
 			__asm { int 3 }
@@ -102,8 +104,8 @@ int __cdecl ai_MeisterTradeFernEinkauf(char* meister, char* warehouse)
 		if (*(unsigned char*) (ent + 0x12) < 0x21) {
 			m.type = 0x10;
 			m.state = *(int*) (0x7f4ca4
-			    + *(unsigned short*) (*(int*) (meister + 0x16c) + 0x27) * 0x21c);
-			m.f0c = *(int*) (*(int*) (meister + 0x16c) + 1);
+			    + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c);
+			m.f0c = *(int*) (meister->home_building.s32 + 1);
 			m.p28 = gm_GameTime;
 			m.p2c = gm_GameTimeHour;
 			m.p30 = gm_GameTimeSliceDword;
@@ -136,7 +138,7 @@ int __cdecl ai_MeisterTradeFernEinkauf(char* meister, char* warehouse)
 				if (st.x48[i] == 0) {
 					continue;
 				}
-				sprintf(line, (char*) 0x67e918, *(int*) (meister + 0x16c) + 5,
+				sprintf(line, (char*) 0x67e918, meister->home_building.s32 + 5,
 				    st.x68[i], st.x48[i] * 0x41 + 1 + lpObjektePROT);
 				for (tmp = 0x100b0c0; tmp < 0x100d0c0; tmp += 0x40) {
 					if (*(int*) tmp == (int) st.x48[i]) {
@@ -146,16 +148,16 @@ int __cdecl ai_MeisterTradeFernEinkauf(char* meister, char* warehouse)
 				if (st.x68[i] == 0) {
 					continue;
 				}
-				sprintf(line, (char*) 0x67e8c0, *(int*) (meister + 0x16c) + 5,
+				sprintf(line, (char*) 0x67e8c0, meister->home_building.s32 + 5,
 				    st.x68[i], st.x48[i] * 0x41 + 1 + lpObjektePROT);
 				tmp = (int) gm_GetSeasonPrice((int) st.x48[i], gm_ActiveTownIndex);
-				sprintf(line, (char*) 0x67e358, -1, *(int*) (cargo + 2),
+				sprintf(line, (char*) 0x67e358, -1, cargo->entity_id.s32,
 				    (int) st.x48[i], st.x68[i], gm_ActiveTownIndex, (double) tmp);
-				cm_SendSellObjekt(-1, *(int*) (cargo + 2), (short) st.x48[i],
+				cm_SendSellObjekt(-1, cargo->entity_id.s32, (short) st.x48[i],
 				    st.x68[i], (char) gm_ActiveTownIndex,
 				    (int) gm_GetSeasonPrice((int) st.x48[i], gm_ActiveTownIndex));
-				*(int*) (meister + 0x1b8) = (int) (gm_GetSeasonPrice((int) st.x48[i],
-				    gm_ActiveTownIndex) + *(int*) (meister + 0x1b8));
+				meister->f_1b8 = (int) (gm_GetSeasonPrice((int) st.x48[i],
+				    gm_ActiveTownIndex) + meister->f_1b8);
 				st.x48[i] = 0;
 				st.x68[i] = 0;
 			}
@@ -167,7 +169,7 @@ int __cdecl ai_MeisterTradeFernEinkauf(char* meister, char* warehouse)
 		n = 0;
 		i = 0;
 		if (*(int*) 0x100b0c0 != 0) {
-			tmp = gm_GetStorageSlotCapacity(cargo, *(int*) 0x100b0c0);
+			tmp = gm_GetStorageSlotCapacity((char *) cargo, *(int*) 0x100b0c0);
 			m.ids[3] = *(unsigned short*) 0x100b0c0;
 			m.slots[3] = *(int*) (*(int*) 0x100b0c8 + 1);
 			if (tmp > g_100b0f4) {
@@ -187,7 +189,7 @@ int __cdecl ai_MeisterTradeFernEinkauf(char* meister, char* warehouse)
 			if (*(int*) (0x100b0c0 + i * 0x40 + 0x34) == 0) {
 				continue;
 			}
-			tmp = gm_GetStorageSlotCapacity(cargo, *(int*) (0x100b0c0 + i * 0x40));
+			tmp = gm_GetStorageSlotCapacity((char *) cargo, *(int*) (0x100b0c0 + i * 0x40));
 			if (*(int*) (0x100b0c0 + i * 0x40 + 8) == 0) {
 				continue;
 			}
@@ -210,25 +212,25 @@ int __cdecl ai_MeisterTradeFernEinkauf(char* meister, char* warehouse)
 		{
 			for (currency = 1; currency < 4; currency++) {
 				tmp = gm_QueryEntitySum(*(int*) (0x7f4e18
-				    + *(unsigned short*) (*(int*) (meister + 0x16c) + 0x27) * 0x21c), currency);
+				    + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c), currency);
 				if (sums[currency] > tmp) {
 					i = sums[currency] * 9 / 8;
 					cm_SendLogAction((char*) 0x67e8b0);
 					cm_RequestMoveCredits(*(int*) (0x7f4ca4
-					    + *(unsigned short*) (*(int*) (meister + 0x16c) + 0x27) * 0x21c),
+					    + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c),
 					    -1, (char) currency, i);
 					cm_RequestMoveCredits(-1, *(int*) (0x7f4ca4
-					    + *(unsigned short*) (*(int*) (meister + 0x16c) + 0x27) * 0x21c),
+					    + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c),
 					    (char) gm_ActiveTownIndex, (int) ((double) i * 1.03));
 					cm_SendTraceEnd((char*) 0x67e8b0);
 				} else if (sums[currency] * 2 < tmp) {
 					i = tmp - sums[currency] * 9 / 8;
 					cm_SendLogAction((char*) 0x67e8b0);
 					cm_RequestMoveCredits(*(int*) (0x7f4ca4
-					    + *(unsigned short*) (*(int*) (meister + 0x16c) + 0x27) * 0x21c),
+					    + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c),
 					    -1, (char) gm_ActiveTownIndex, i);
 					cm_RequestMoveCredits(-1, *(int*) (0x7f4ca4
-					    + *(unsigned short*) (*(int*) (meister + 0x16c) + 0x27) * 0x21c),
+					    + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c),
 					    (char) currency, (int) ((double) i * 1.03));
 					cm_SendTraceEnd((char*) 0x67e8b0);
 				}
@@ -247,7 +249,7 @@ int __cdecl ai_MeisterTradeFernEinkauf(char* meister, char* warehouse)
 				if (*(int*) (0x100d0c0 + i * 0x58 + 0x4c) == 0) {
 					continue;
 				}
-				tmp = gm_GetStorageSlotCapacity(cargo, *(int*) (0x100d0c0 + i * 0x58));
+				tmp = gm_GetStorageSlotCapacity((char *) cargo, *(int*) (0x100d0c0 + i * 0x58));
 				k = 0;
 				if (st.x0 <= 0) {
 					continue;
@@ -256,12 +258,12 @@ int __cdecl ai_MeisterTradeFernEinkauf(char* meister, char* warehouse)
 					if (st.x48[k] != 0) {
 						continue;
 					}
-					sprintf(line, (char*) 0x67e358, *(int*) (cargo + 2),
-					    *(int*) (warehouse + 2), *(int*) (0x100d0c0 + i * 0x58),
+					sprintf(line, (char*) 0x67e358, cargo->entity_id.s32,
+					    warehouse->entity_id.s32, *(int*) (0x100d0c0 + i * 0x58),
 					    *(int*) (0x100d0c0 + i * 0x58 + 0x4c) > tmp
 					    ? tmp : *(int*) (0x100d0c0 + i * 0x58 + 0x4c),
 					    gm_ActiveTownIndex, 0);
-					cm_SendSellObjekt(*(int*) (cargo + 2), *(int*) (warehouse + 2),
+					cm_SendSellObjekt(cargo->entity_id.s32, warehouse->entity_id.s32,
 					    *(short*) (0x100d0c0 + i * 0x58),
 					    *(int*) (0x100d0c0 + i * 0x58 + 0x4c) > tmp
 					    ? tmp : *(int*) (0x100d0c0 + i * 0x58 + 0x4c),
@@ -283,8 +285,8 @@ int __cdecl ai_MeisterTradeFernEinkauf(char* meister, char* warehouse)
 		}
 		m.type = 0x0b;
 		m.state = *(int*) (0x7f4ca4
-		    + *(unsigned short*) (*(int*) (meister + 0x16c) + 0x27) * 0x21c);
-		m.f0c = *(int*) (*(int*) (meister + 0x16c) + 1);
+		    + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c);
+		m.f0c = *(int*) (meister->home_building.s32 + 1);
 		m.p28 = gm_GameTime;
 		m.p2c = gm_GameTimeHour;
 		m.p30 = gm_GameTimeSliceDword;
@@ -292,7 +294,7 @@ int __cdecl ai_MeisterTradeFernEinkauf(char* meister, char* warehouse)
 		m.flag2 = 1;
 		m.f58 = *(int*) (ent + 2);
 		m.f5c = tmp;
-		m.f60 = *(int*) (meister + 4);
+		m.f60 = meister->entity_id.s32;
 		if (*(int*) 0x100b0a4 == 0) {
 			cm_SendCopyEntityData(&m);
 			ai_DispatchedTradeCount++;

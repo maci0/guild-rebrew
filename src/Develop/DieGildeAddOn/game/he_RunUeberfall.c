@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 #if defined(REBREW_GOLDDE)
 #define UEBERFALL_MOVE_TAG (0x650d10)
 #define UEBERFALL_DOOR_TAG (0x64c290)
@@ -82,8 +84,8 @@ void __cdecl he_RunUeberfall(char* obj)
 	pos14_7f4c00 pos;
 	MsgBuf buf;
 	char* sel[3];
-	char* rec;
-	char* slot;
+	ENTITY_SLOT* rec;
+	BUILDING_RECORD* slot;
 	char* cur;
 	char* iter;
 	char* ent;
@@ -105,11 +107,11 @@ void __cdecl he_RunUeberfall(char* obj)
 			*(int*) (obj + 0xe4) = 0;
 			for (i = 8; i != 0; i--) {
 				if (*(int*) iter != -1) {
-					rec = gm_LookupEntityRecordById(*(int*) iter);
+					rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) iter);
 					if (rec != 0) {
-						he_AssignActionSlot(0, 0, *(unsigned short*) rec, obj);
+						he_AssignActionSlot(0, 0, rec->entity_index.u16, obj);
 						ch_StartMovement(*(int*) iter, -1, -1, obj + 0xac, 1, (char*) UEBERFALL_MOVE_TAG);
-						*(int*) (obj + 0xe4) += *(unsigned char*) (rec + 0x82);
+						*(int*) (obj + 0xe4) += rec->slot_name.u8[2];
 						count++;
 					}
 				}
@@ -159,11 +161,11 @@ void __cdecl he_RunUeberfall(char* obj)
 			iter = obj + 0x8c;
 			for (i = 8; i != 0; i--) {
 				if (*(int*) iter != -1) {
-					rec = gm_LookupEntityRecordById(*(int*) iter);
+					rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) iter);
 					if (rec != 0) {
 						if (ent != 0)
-							ch_StartMovement(*(int*) (rec + 4), *(int*) (ent + 1), -1, 0, 0, (char*) UEBERFALL_MOVE_TAG);
-						he_AssignActionSlot(0, 0, *(unsigned short*) rec, 0);
+							ch_StartMovement(rec->entity_id.s32, *(int*) (ent + 1), -1, 0, 0, (char*) UEBERFALL_MOVE_TAG);
+						he_AssignActionSlot(0, 0, rec->entity_index.u16, 0);
 					}
 				}
 				iter += 4;
@@ -275,7 +277,7 @@ label_56b858:
 		d3_SelectSceneContext(saved, 1);
 		if (door != 0 && cut_FindCutscene(3, -1) == 0 &&
 		    limit < (int) (gm_RandomMod(100) & 0xffff)) {
-			slot = gm_StartFilteredEntitySearch(1, 1, *(int*) (obj + 0x10));
+			slot = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*) (obj + 0x10));
 			if (slot != 0) {
 				memset(buf.msg, 0, sizeof(buf.msg));
 				buf.msg[8] = 3;
@@ -285,7 +287,7 @@ label_56b858:
 				buf.msg[0x30] = 2;
 				buf.msg[0x7c] = 1;
 				*(int*) (buf.msg + 0x38) = prev;
-				*(int*) (buf.msg + 0x34) = *(int*) ((unsigned int) *(unsigned short*) (slot + 0x27) * 0x21c + (unsigned long)&gm_EntityIdField);
+				*(int*) (buf.msg + 0x34) = *(int*) ((unsigned int) slot->slot_index.u16 * 0x21c + (unsigned long)&gm_EntityIdField);
 				if (door != 0 && strstr(door, (char*) UEBERFALL_DOOR_TAG) != 0)
 					buf.msg[0x7c] |= 8;
 				for (i = 0; i < 0x10; i++) {
@@ -307,7 +309,7 @@ label_56b858:
 						gm_EquipDuelist((char*) buf.msg, mode);
 					}
 				}
-				*(int*) (buf.msg + 0x10c) = *(int*) (slot + 1);
+				*(int*) (buf.msg + 0x10c) = slot->entity_id.s32;
 				memcpy(buf.msg + 0xc0, obj + 0x8c, 0x20);
 				*(pos14_7f4c00*) (buf.msg + 0x18) = gm_GameTime;
 				gm_AddTime((pos14_7f4c00*) (buf.msg + 0x18), 0xf, 0, 0);

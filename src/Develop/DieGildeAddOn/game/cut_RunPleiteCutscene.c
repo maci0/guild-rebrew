@@ -3,6 +3,7 @@
  * block with two `add esp,0x22D0; ret` exits at 0x4e329c/0x4e32a2 and
  * 0x4e32b8/0x4e32be. */
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	char path[0x100];    /* 0x18 sprintf path buffer */
 	char msg[0x200];     /* 0x118 message buffer */
@@ -17,7 +18,7 @@ extern pos14_7f4c00 gm_GameTime;
 extern unsigned char gm_ClientModeFlags;
 extern char g_5438c0[];
 
-int __cdecl gm_LookupEntityRecordById(void* p);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(void* p);
 int __cdecl sb_LoadLocalizedSampleBank(char* s, int a);
 void __cdecl msx_StartMusicIfAllowed(char* s);
 void __cdecl cut_StartSceneCutscene(char* s);
@@ -48,7 +49,7 @@ void __cdecl cut_RunPleiteCutscene(void* arg)
 {
 	int table[6];
 	PLEITE_CUTSCENE_FRAME f;
-	void* obj;
+	ENTITY_SLOT* obj;
 	int handle;
 	int h2;
 	int i;
@@ -108,9 +109,9 @@ void __cdecl cut_RunPleiteCutscene(void* arg)
 	flags = gm_ClientModeFlags;
 	d2_SuppressOverlay = 0;
 	if ((flags & 4) != 0) {
-		io_FormatTextBuffer(f.msg, 0x3fda, *(unsigned short*) obj);
+		io_FormatTextBuffer(f.msg, 0x3fda, obj->entity_index.u16);
 	} else {
-		io_FormatTextBuffer(f.msg, 0x1ab1, *(unsigned short*) obj);
+		io_FormatTextBuffer(f.msg, 0x1ab1, obj->entity_index.u16);
 	}
 	d2_ShowMessageBox(f.msg, 0);
 	cut_FadeToBlack();
@@ -125,7 +126,7 @@ void __cdecl cut_RunPleiteCutscene(void* arg)
 	flags = gm_ClientModeFlags;
 	cut_StartTick = 0;
 	if ((flags & 8) != 0) {
-		*(char*) ((char*) obj + 8) = 0;
+		obj->health.c = 0;
 		g_774954 = 1;
 		main_ExitToFrameHandler(g_5438c0);
 	} else {

@@ -1,3 +1,6 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
 extern unsigned char g_current_season;
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
@@ -371,7 +374,7 @@ int __cdecl gv_SpawnEntities(void* entity, int count)
 {
 	unsigned char type;
 	unsigned char* taddr;
-	void* slot;
+	GV_SLOT_ENTRY* slot;
 	int i;
 	int random_value;
 	int spawned;
@@ -384,27 +387,27 @@ int __cdecl gv_SpawnEntities(void* entity, int count)
 			slot = FindSlotEntryFiltered(0, entity, 0, (void*) gv_eval_SlotFrei, 0);
 			if (slot == 0)
 				break;
-			*(int*) *(int*) ((char*) slot + 0x10) = gm_NextObjectId;
+			*(int*) slot->f_10.s32 = gm_NextObjectId;
 			gm_NextObjectId++;
-			*(int*) ((char*) slot + 4) = *(int*) *(int*) ((char*) slot + 0x10);
-			*(unsigned short*) ((char*) slot + 8) = 0x7fff;
-			*(unsigned short*) ((char*) slot + 0xa) =
+			slot->f_4 = *(int*) slot->f_10.s32;
+			slot->f_8.u16 = 0x7fff;
+			slot->f_a.u16 =
 			    (unsigned short) (g_current_year + 5);
-			*(unsigned char*) ((char*) slot + 0xc) = 0xff;
+			slot->f_c = 0xff;
 			for (i = 0; i < 5; i++) {
 				random_value = gm_RandomMod(8) & 0xffff;
-				*(unsigned char*) (i + *(int*) ((char*) slot + 0x10) + 0x24) =
+				*(unsigned char*) (i + slot->f_10.s32 + 0x24) =
 				    (unsigned char) ((float) random_value * g_const_21_0 + g_const_42_0);
 			}
-			*(int*) (*(int*) ((char*) slot + 0x10) + 0x2c) =
+			*(int*) (slot->f_10.s32 + 0x2c) =
 			    (gm_RandomMod(9) & 0xffff) + 1;
-			*(int*) (*(int*) ((char*) slot + 0x10) + 0x30) =
+			*(int*) (slot->f_10.s32 + 0x30) =
 			    (gm_RandomMod(2) & 0xffff) + 1;
-			*(int*) (*(int*) ((char*) slot + 0x10) + 0x34) =
+			*(int*) (slot->f_10.s32 + 0x34) =
 			    (gm_RandomMod(0x5e) & 0xffff) + 1;
-			*(int*) (*(int*) ((char*) slot + 0x10) + 0x40) =
+			*(int*) (slot->f_10.s32 + 0x40) =
 			    g_current_year - (gm_RandomMod(4) & 0xffff) - 1;
-			*(int*) (*(int*) ((char*) slot + 0x10) + 0x38) =
+			*(int*) (slot->f_10.s32 + 0x38) =
 			    gm_RandomMod(2) & 0xffff;
 			gm_RandomMod(0x10);
 			gm_RandomMod(0x10);
@@ -430,7 +433,7 @@ extern void* __cdecl memset(void* dest, int c, unsigned int count);
 
 /* ADDRESS: GOLDDE 0x004ddde0 */
 /* ADDRESS: SERVERDE 0x1000f7e0 */
-int __cdecl gv_AllocGraveyardField(unsigned char* field)
+int __cdecl gv_AllocGraveyardField(BUILDING_RECORD* field)
 {
 	unsigned char* entry;
 	void* slot;
@@ -438,7 +441,7 @@ int __cdecl gv_AllocGraveyardField(unsigned char* field)
 	char* record_cursor;
 	int i;
 
-	entry = (unsigned char*) (g_entity_type_table + field[0] + field[0] * 588);
+	entry = (unsigned char*) (g_entity_type_table + field->type.u8 + field->type.u8 * 588);
 	if (entry[0] != 0x1d) {
 		return 0;
 	}
@@ -450,7 +453,7 @@ int __cdecl gv_AllocGraveyardField(unsigned char* field)
 		return 0;
 	}
 	memset(slot, 0, 0x24);
-	*(int*) slot = *(int*) (field + 1);
+	*(int*) slot = field->entity_id.s32;
 	*(int*) ((char*) slot + 4) = entry[0x247];
 	*(void**) ((char*) slot + 0x1c) = (char*) m_alloc(g_field_worker_count[entry[0x247]] * 20,
 	    "gv_Alloc:_all_graves");
@@ -568,12 +571,12 @@ cleanup:
 			entity_cursor += 0x14;
 		}
 	}
-	*(void**) (field + 0x65) = slot;
+	field->f_65.vp = slot;
 	return (int) slot;
 }
 
 
-int __cdecl gv_AllocGraveyardField(unsigned char* field);
+int __cdecl gv_AllocGraveyardField(BUILDING_RECORD* field);
 void __cdecl gv_Free3Fields(int* slot);
 
 /* Upgrades a graveyard field to the next maturity level: allocates a new
@@ -594,7 +597,7 @@ void __cdecl gv_Free3Fields(int* slot);
  *     preheader's two initializations.
  */
 #if defined(REBREW_SERVER)
-int __cdecl gv_UpgradeField(unsigned char* field)
+int __cdecl gv_UpgradeField(BUILDING_RECORD* field)
 {
 	unsigned char* entry;
 	void* old_alloc;
@@ -631,8 +634,8 @@ int __cdecl gv_UpgradeField(unsigned char* field)
 	 * `mov cl,[ebp]` at 0x10010d23 and pushes edi with the other
 	 * callee-saves, so the constant 0 lands in edi (0x10010d40). */
 	count10 = &slot[2];
-	type = field[0];
-	old_alloc = *(void**) (field + 0x65);
+	type = field->type.u8;
+	old_alloc = field->f_65.vp;
 	entry = (unsigned char*) (g_entity_type_table + type + type * 588);
 	if (entry[0] != 0x1d)
 		goto fail;
@@ -644,10 +647,10 @@ int __cdecl gv_UpgradeField(unsigned char* field)
 	maturity = entry[0x247];
 	if (maturity - level != 1)
 		goto fail;
-	*(void**) (field + 0x65) = 0;
+	field->f_65.vp = 0;
 	new_alloc = gv_AllocGraveyardField(field);
 	if (new_alloc == 0) {
-		*(void**) (field + 0x65) = old_alloc;
+		field->f_65.vp = old_alloc;
 		goto fail;
 	}
 	/* Re-read rather than reuse `maturity`: the target loads
@@ -743,7 +746,7 @@ int __cdecl gv_UpgradeField(unsigned char* field)
 	((char*) new_alloc)[0x1a] = ((char*) old_alloc)[0x1a];
 	((char*) new_alloc)[0x1b] = ((char*) old_alloc)[0x1b];
 	gv_Free3Fields((int*) old_alloc);
-	return *(int*) (field + 0x65);
+	return field->f_65.s32;
 
 fail:
 	return 0;
@@ -759,7 +762,7 @@ void __cdecl gv_FreeFieldAllocs(int* slot);
 /* ADDRESS: GOLDTL 0x004f2060 */
 /* ADDRESS: GOLD 0x004eff50 */
 /* ADDRESS: GOLDDE 0x004de120 */
-int __cdecl gv_UpgradeField(unsigned char* field)
+int __cdecl gv_UpgradeField(BUILDING_RECORD* field)
 {
 	unsigned char* entry;
 	void* old_alloc;
@@ -777,8 +780,8 @@ int __cdecl gv_UpgradeField(unsigned char* field)
 	int row;
 
 	count10 = &slot[2];
-	type = field[0];
-	old_alloc = *(void**) (field + 0x65);
+	type = field->type.u8;
+	old_alloc = field->f_65.vp;
 	entry = (unsigned char*) (g_entity_type_table + type + type * 588);
 	if (entry[0] != 0x1d)
 		goto fail;
@@ -790,10 +793,10 @@ int __cdecl gv_UpgradeField(unsigned char* field)
 	maturity = entry[0x247];
 	if (maturity - level != 1)
 		goto fail;
-	*(void**) (field + 0x65) = 0;
+	field->f_65.vp = 0;
 	new_alloc = gv_AllocGraveyardField(field);
 	if (new_alloc == 0) {
-		*(void**) (field + 0x65) = old_alloc;
+		field->f_65.vp = old_alloc;
 		goto fail;
 	}
 	last_n = 0x88;
@@ -876,7 +879,7 @@ int __cdecl gv_UpgradeField(unsigned char* field)
 	((char*) new_alloc)[0x1a] = ((char*) old_alloc)[0x1a];
 	((char*) new_alloc)[0x1b] = ((char*) old_alloc)[0x1b];
 	gv_FreeFieldAllocs((int*) old_alloc);
-	return *(int*) (field + 0x65);
+	return field->f_65.s32;
 
 fail:
 	return 0;
@@ -927,42 +930,42 @@ struct slot_tail {
 /* ADDRESS: SERVERDE 0x1000fda0 */
 int __cdecl AssignProductionSlot(void* req)
 {
-	void* building;
-	void* owner;
+	BUILDING_RECORD* building;
+	ENTITY_SLOT* owner;
 	void* workers;
-	void* slot;
+	GV_SLOT_ENTRY* slot;
 	int* entries;
 	int* selected;
 	int* walk;
 	int count;
 	int i;
 
-	gm_ResolveEntityById(&building, 0, 0, *(int*) ((char*) req + 8));
+	gm_ResolveEntityById((void**) &building, 0, 0, *(int*) ((char*) req + 8));
 	if (!building ||
-	    *(unsigned short*) ((char*) building + 0x27) == 0xffff ||
-	    (char*) &g_slot_table + *(unsigned short*) ((char*) building + 0x27) * 0x21c ==
+	    building->slot_index.u16 == 0xffff ||
+	    (char*) &g_slot_table + building->slot_index.u16 * 0x21c ==
 	        (char*) g_entity_table_end)
 		return -1;
-	if (g_entity_type_table[*(unsigned char*) building +
-	                   *(unsigned char*) building * 588] != 0x1d)
+	if (g_entity_type_table[building->type.u8 +
+	                   building->type.u8 * 588] != 0x1d)
 		return -2;
-	workers = *(void**) ((char*) building + 0x65);
+	workers = building->f_65.vp;
 	if (!workers)
 		return -3;
 	if (!gv_CheckSlotActive(workers, *(int*) ((char*) req + 0xc)))
 		return -4;
-	gm_ResolveEntityById(0, 0, &owner, *(int*) ((char*) req + 4));
+	gm_ResolveEntityById(0, 0, (void**) &owner, *(int*) ((char*) req + 4));
 	if (!owner)
 		return -6;
 	slot = gv_GetSlotEntry(workers, *(int*) ((char*) req + 0xc),
 	                    *(unsigned char*) ((char*) req + 0x10));
 	if (!slot ||
-	    *(unsigned short*) ((char*) slot + 8) !=
-	        *(unsigned short*) ((char*) owner + 0x50))
+	    slot->f_8.u16 !=
+	        owner->max_hp.u16)
 		return -7;
 
 	i = 0;
-	entries = *(int**) ((char*) slot + 0x10);
+	entries = slot->f_10.ip;
 	selected = entries;
 	count = g_worker_entry_count[*(int*) ((char*) req + 0xc)];
 	for (; i < count; i++) {
@@ -978,7 +981,7 @@ int __cdecl AssignProductionSlot(void* req)
 			selected = walk;
 	}
 
-	*selected = *(int*) ((char*) owner + 4);
+	*selected = owner->entity_id.s32;
 	strcpy((char*) selected + 4, (char*) owner + 0x30);
 	strcpy((char*) selected + 0x14, (char*) owner + 0x40);
 	*(struct slot_tail*) ((char*) selected + 0x24) =
@@ -992,7 +995,7 @@ int __cdecl AssignProductionSlot(void* req)
 	*(int*) ((char*) selected + 0x38) =
 	    (unsigned char) *((char*) owner + 9);
 	*(int*) ((char*) selected + 0x40) = g_current_year;
-	*(int*) ((char*) selected + 0x3c) = *(int*) ((char*) owner + 0x18c);
+	*(int*) ((char*) selected + 0x3c) = owner->target_id;
 	return 0;
 }
 
@@ -1012,10 +1015,10 @@ extern int __cdecl gm_AddObjekt(int a, int b, int c);
 /* ADDRESS: SERVERDE 0x1000ff90 */
 int __cdecl gv_HireProductionWorker(void* req)
 {
-	void* entity1;
-	void* entity2;
+	BUILDING_RECORD* entity1;
+	ENTITY_SLOT* entity2;
 	void* workers;
-	void* slot;
+	GV_SLOT_ENTRY* slot;
 	unsigned short grave_id;
 	unsigned char field_id;
 	unsigned short word1;
@@ -1023,23 +1026,23 @@ int __cdecl gv_HireProductionWorker(void* req)
 	int ftol_val;
 	int j;
 
-	gm_ResolveEntityById(&entity1, 0, 0, *(int*) ((char*) req + 8));
+	gm_ResolveEntityById((void**) &entity1, 0, 0, *(int*) ((char*) req + 8));
 	if (!entity1 ||
-	    *(unsigned short*) ((char*) entity1 + 0x27) == 0xffff ||
-	    (char*) &g_slot_table + *(unsigned short*) ((char*) entity1 + 0x27) * 0x21c == (char*) g_entity_table_end)
+	    entity1->slot_index.u16 == 0xffff ||
+	    (char*) &g_slot_table + entity1->slot_index.u16 * 0x21c == (char*) g_entity_table_end)
 		return -1;
-	field_id = *(unsigned char*) entity1;
+	field_id = entity1->type.u8;
 	if (g_entity_type_table[field_id + field_id * 588] != 0x1d) {
 		return -2;
 	}
-	workers = *(void**) ((char*) entity1 + 0x65);
+	workers = entity1->f_65.vp;
 	if (!workers) {
 		return -3;
 	}
 	if (!gv_CheckSlotActive(workers, *(int*) ((char*) req + 0xc))) {
 		return -4;
 	}
-	gm_ResolveEntityById(0, 0, &entity2, *(int*) ((char*) req + 4));
+	gm_ResolveEntityById(0, 0, (void**) &entity2, *(int*) ((char*) req + 4));
 	if (!entity2) {
 		return -6;
 	}
@@ -1050,20 +1053,20 @@ int __cdecl gv_HireProductionWorker(void* req)
 	if (!slot) {
 		return -7;
 	}
-	*(int*) ((char*) slot + 4) = *(int*) ((char*) entity2 + 4);
-	*(unsigned short*) ((char*) slot + 8) = *(unsigned short*) ((char*) entity2 + 0x50);
-	*(unsigned short*) ((char*) slot + 0xa) =
+	slot->f_4 = entity2->entity_id.s32;
+	slot->f_8.u16 = entity2->max_hp.u16;
+	slot->f_a.u16 =
 	    *(unsigned short*) ((char*) req + 0x11) + *(unsigned short*) ((char*) &g_current_year);
-	*(unsigned char*) ((char*) slot + 0xc) = 0xff;
+	slot->f_c = 0xff;
 	for (j = 0; j < g_worker_entry_count[*(int*) ((char*) req + 0xc)]; j++) {
-		*(int*) ((char*) *(void**) ((char*) slot + 0x10) + j * 0x44) = -1;
+		*(int*) ((char*) slot->f_10.vp + j * 0x44) = -1;
 	}
 	if (*(int*) ((char*) req + 0x13) > 0) {
 		word1 = (unsigned short) g_entity_slot_table[(unsigned int) *(unsigned char*) &g_current_season * 189];
-		gm_SubObjectNoKill(*(int*) ((char*) entity2 + 4), word1, *(int*) ((char*) req + 0x13));
+		gm_SubObjectNoKill(entity2->entity_id.s32, word1, *(int*) ((char*) req + 0x13));
 		word2 = (unsigned short) g_entity_slot_table[(unsigned int) *(unsigned char*) &g_current_season * 189];
 		ftol_val = (int) (*(int*) ((char*) req + 0x13) * g_output_share[*(int*) ((char*) req + 0xc)]);
-		gm_AddObjekt(*(int*) ((char*) &g_entity_id_field + *(unsigned short*) ((char*) entity1 + 0x27) * 0x21c),
+		gm_AddObjekt(*(int*) ((char*) &g_entity_id_field + entity1->slot_index.u16 * 0x21c),
 		    word2, ftol_val);
 	}
 	return 0;
@@ -1101,10 +1104,10 @@ extern int __cdecl _ftol(void);
 /* ADDRESS: GOLDDE 0x004de940 */
 unsigned int __cdecl gv_ExtendProductionTime(uint32_t* building)
 {
-	void* entity;
+	BUILDING_RECORD* entity;
 	void* workers;
-	void* object;
-	void* slot;
+	ENTITY_SLOT* object;
+	GV_SLOT_ENTRY* slot;
 	unsigned short grave_id;
 	unsigned char field_id;
 	unsigned short word1;
@@ -1112,23 +1115,23 @@ unsigned int __cdecl gv_ExtendProductionTime(uint32_t* building)
 	int obj4;
 	int ftol_val;
 
-	gm_ResolveEntityById(&entity, 0, 0, *(int*) ((char*) building + 8));
+	gm_ResolveEntityById((void**) &entity, 0, 0, *(int*) ((char*) building + 8));
 	if (entity) {
-		grave_id = *(unsigned short*) ((char*) entity + 0x27);
+		grave_id = entity->slot_index.u16;
 		if (grave_id != 0xffff) {
 			if (gv_ExtendValidGrave(grave_id)) {
-				field_id = *(unsigned char*) entity;
+				field_id = entity->type.u8;
 				if (gv_ExtendType(field_id) != 0x1d) {
 					return -2;
 				}
-				workers = *(void**) ((char*) entity + 0x65);
+				workers = entity->f_65.vp;
 				if (!workers) {
 					return -3;
 				}
 				if (!gv_CheckSlotActive(workers, *(int*) ((char*) building + 0xc))) {
 					return -4;
 				}
-				gm_ResolveEntityById(0, 0, &object, *(int*) ((char*) building + 4));
+				gm_ResolveEntityById(0, 0, (void**) &object, *(int*) ((char*) building + 4));
 				if (!object) {
 					return -6;
 				}
@@ -1137,22 +1140,22 @@ unsigned int __cdecl gv_ExtendProductionTime(uint32_t* building)
 				if (!slot) {
 					return -7;
 				}
-				*(short*) ((char*) slot + 0xa) += *(short*) ((char*) building + 0x11);
+				slot->f_a.s16 += *(short*) ((char*) building + 0x11);
 				if (*(int*) ((char*) building + 0x13) > 0) {
-					obj4 = *(int*) ((char*) object + 4);
+					obj4 = object->entity_id.s32;
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 					word1 = (unsigned short) g_entity_slot_table[(unsigned int) *(unsigned char*) &g_current_season * 189];
 					gm_SubObjectNoKill(obj4, word1, *(int*) ((char*) building + 0x13));
 					word2 = (unsigned short) g_entity_slot_table[(unsigned int) *(unsigned char*) &g_current_season * 189];
 					ftol_val = (int) (*(int*) ((char*) building + 0x13) * g_output_share[*(int*) ((char*) building + 0xc)]);
-					gm_AddObjekt(*(int*) ((char*) &g_entity_id_field + *(unsigned short*) ((char*) entity + 0x27) * 0x21c),
+					gm_AddObjekt(*(int*) ((char*) &g_entity_id_field + entity->slot_index.u16 * 0x21c),
 					    word2, ftol_val);
 #else
 					word1 = (unsigned short) g_entity_slot_table[(unsigned int) gm_ActiveTownIndex * 189];
 					gm_SubObjectNoKill(obj4, word1, *(int*) ((char*) building + 0x13));
 					word2 = (unsigned short) g_entity_slot_table[(unsigned int) gm_ActiveTownIndex * 189];
 					ftol_val = (int) (*(int*) ((char*) building + 0x13) * g_output_share[*(int*) ((char*) building + 0xc)]);
-					gm_AddObjekt(*(int*) (gm_EntitySlotTable + 4 + *(unsigned short*) ((char*) entity + 0x27) * 0x21c),
+					gm_AddObjekt(*(int*) (gm_EntitySlotTable + 4 + entity->slot_index.u16 * 0x21c),
 					    word2, ftol_val);
 #endif
 				}
@@ -1178,9 +1181,9 @@ void* __cdecl gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
 /* ADDRESS: SERVERDE 0x10010320 */
 int __cdecl gv_SetGraveHolder(void* a)
 {
-	void* rec;
-	void* rec2;
-	void* slot;
+	BUILDING_RECORD* rec;
+	ENTITY_SLOT* rec2;
+	GV_SLOT_ENTRY* slot;
 	unsigned short slot_off;
 	unsigned short limit;
 	int owner_id;
@@ -1190,33 +1193,33 @@ int __cdecl gv_SetGraveHolder(void* a)
 	owner_id = -1;
 	limit = 0xffff;
 	slot_off = limit;
-	gm_ResolveEntityById(&rec, 0, 0, *(int*) ((char*) a + 8));
+	gm_ResolveEntityById((void**) &rec, 0, 0, *(int*) ((char*) a + 8));
 	if (rec == 0 ||
-	    *(unsigned short*) ((char*) rec + 0x27) == limit ||
-	    (unsigned int) g_slot_table + (unsigned int) (*(unsigned short*) ((char*) rec + 0x27) & limit) * 540 ==
+	    rec->slot_index.u16 == limit ||
+	    (unsigned int) g_slot_table + (unsigned int) (rec->slot_index.u16 & limit) * 540 ==
 	        g_entity_table_end)
 		return -1;
-	type = *(unsigned char*) rec;
+	type = rec->type.u8;
 	if (*(unsigned char*) (g_entity_type_table + type + type * 0x24c) != 0x1d)
 		return -2;
-	worker = *(int*) ((char*) rec + 0x65);
+	worker = rec->f_65.s32;
 	if (worker == 0)
 		return -3;
 	if (!gv_CheckSlotActive((void*) worker, *(int*) ((char*) a + 0xc)))
 		return -4;
 	if (*(int*) ((char*) a + 4) != -1) {
-		gm_ResolveEntityById(0, 0, &rec2, *(int*) ((char*) a + 4));
+		gm_ResolveEntityById(0, 0, (void**) &rec2, *(int*) ((char*) a + 4));
 		if (rec2 == 0)
 			return -6;
 		owner_id = *(int*) ((char*) a + 4);
-		slot_off = *(unsigned short*) ((char*) rec2 + 0x50);
+		slot_off = rec2->max_hp.u16;
 	}
 	slot = gv_GetSlotEntry((void*) worker, *(int*) ((char*) a + 0xc),
 	                       *(unsigned char*) ((char*) a + 0x10));
 	if (slot == 0)
 		return -7;
-	*(unsigned short*) ((char*) slot + 8) = slot_off;
-	*(int*) ((char*) slot + 4) = owner_id;
+	slot->f_8.u16 = slot_off;
+	slot->f_4 = owner_id;
 	return 0;
 }
 #endif
@@ -1228,9 +1231,9 @@ extern char gm_EntitySlotTable[];
 /* ADDRESS: GOLDDE 0x004deb40 */
 int __cdecl gv_SetGraveHolder(void* a)
 {
-	void* rec;
-	void* rec2;
-	void* slot;
+	BUILDING_RECORD* rec;
+	ENTITY_SLOT* rec2;
+	GV_SLOT_ENTRY* slot;
 	unsigned short slot_off;
 	unsigned short limit;
 	int owner_id;
@@ -1240,33 +1243,33 @@ int __cdecl gv_SetGraveHolder(void* a)
 	owner_id = -1;
 	limit = 0xffff;
 	slot_off = limit;
-	gm_ResolveEntityById(&rec, 0, 0, *(int*) ((char*) a + 8));
+	gm_ResolveEntityById((void**) &rec, 0, 0, *(int*) ((char*) a + 8));
 	if (rec == 0 ||
-	    *(unsigned short*) ((char*) rec + 0x27) == limit ||
-	    gm_EntitySlotTable + (unsigned int) (*(unsigned short*) ((char*) rec + 0x27) & limit) * 540 ==
+	    rec->slot_index.u16 == limit ||
+	    gm_EntitySlotTable + (unsigned int) (rec->slot_index.u16 & limit) * 540 ==
 	        g_entity_table_end)
 		return -1;
-	type = *(unsigned char*) rec;
+	type = rec->type.u8;
 	if (*(unsigned char*) (((unsigned char*)g_entity_type_table) + type + type * 0x24c) != 0x1d)
 		return -2;
-	worker = *(int*) ((char*) rec + 0x65);
+	worker = rec->f_65.s32;
 	if (worker == 0)
 		return -3;
 	if (!gv_CheckSlotActive((void*) worker, *(int*) ((char*) a + 0xc)))
 		return -4;
 	if (*(int*) ((char*) a + 4) != -1) {
-		gm_ResolveEntityById(0, 0, &rec2, *(int*) ((char*) a + 4));
+		gm_ResolveEntityById(0, 0, (void**) &rec2, *(int*) ((char*) a + 4));
 		if (rec2 == 0)
 			return -6;
 		owner_id = *(int*) ((char*) a + 4);
-		slot_off = *(unsigned short*) ((char*) rec2 + 0x50);
+		slot_off = rec2->max_hp.u16;
 	}
 	slot = gv_GetSlotEntry((void*) worker, *(int*) ((char*) a + 0xc),
 	                       *(unsigned char*) ((char*) a + 0x10));
 	if (slot == 0)
 		return -7;
-	*(unsigned short*) ((char*) slot + 8) = slot_off;
-	*(int*) ((char*) slot + 4) = owner_id;
+	slot->f_8.u16 = slot_off;
+	slot->f_4 = owner_id;
 	return 0;
 }
 #endif
@@ -1283,23 +1286,23 @@ extern int __cdecl gm_ResolveEntityById(void** dynamic, void** existing, void** 
 /* ADDRESS: SERVERDE 0x10010440 */
 int __cdecl gv_ActivateSection(void* cmd)
 {
-	void* entity;
+	BUILDING_RECORD* entity;
 	void* workers;
 	void* resolved;
 	unsigned short grave_id;
 	unsigned char field_id;
 	int field_type;
 
-	gm_ResolveEntityById(&entity, 0, 0, *(int*) ((char*) cmd + 8));
+	gm_ResolveEntityById((void**) &entity, 0, 0, *(int*) ((char*) cmd + 8));
 	if (entity) {
-		grave_id = *(unsigned short*) ((char*) entity + 0x27);
+		grave_id = entity->slot_index.u16;
 		if (grave_id != 0xffff) {
 			if ((char*) &g_slot_table + grave_id * 0x21c != (char*) g_entity_table_end) {
-				field_id = *(unsigned char*) entity;
+				field_id = entity->type.u8;
 				if (g_entity_type_table[field_id + field_id * 588] != 0x1d) {
 					return -2;
 				}
-				workers = *(void**) ((char*) entity + 0x65);
+				workers = entity->f_65.vp;
 				if (!workers) {
 					return -3;
 				}
@@ -1351,23 +1354,23 @@ extern char gm_EntitySlotTable[];
 /* ADDRESS: GOLDDE 0x004decc0 */
 int __cdecl gv_ActivateSection(void* cmd)
 {
-	void* entity;
+	BUILDING_RECORD* entity;
 	void* workers;
 	void* resolved;
 	unsigned short grave_id;
 	unsigned char field_id;
 	int field_type;
 
-	gm_ResolveEntityById(&entity, 0, 0, *(int*) ((char*) cmd + 8));
+	gm_ResolveEntityById((void**) &entity, 0, 0, *(int*) ((char*) cmd + 8));
 	if (entity) {
-		grave_id = *(unsigned short*) ((char*) entity + 0x27);
+		grave_id = entity->slot_index.u16;
 		if (grave_id != 0xffff) {
 			if (((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[grave_id]) != (char*) g_entity_table_end) {
-				field_id = *(unsigned char*) entity;
+				field_id = entity->type.u8;
 				if (((unsigned char*)g_entity_type_table)[field_id + field_id * 588] != 0x1d) {
 					return -2;
 				}
-				workers = *(void**) ((char*) entity + 0x65);
+				workers = entity->f_65.vp;
 				if (!workers) {
 					return -3;
 				}
@@ -1420,24 +1423,24 @@ extern void* __cdecl gv_GetSlotEntry(void* worker, int worktype, unsigned char j
 /* ADDRESS: GOLDDE 0x004dee50 */
 int __cdecl gv_UpdateGraveCondition(void* building)
 {
-	void* entity;
+	BUILDING_RECORD* entity;
 	unsigned short grave_id;
 	unsigned char field_id;
 	void* workers;
-	void* slot;
+	GV_SLOT_ENTRY* slot;
 	int sum;
 	int neg;
 
-	gm_ResolveEntityById(&entity, 0, 0, *(int*) ((char*) building + 8));
+	gm_ResolveEntityById((void**) &entity, 0, 0, *(int*) ((char*) building + 8));
 	if (entity) {
-		grave_id = *(unsigned short*) ((char*) entity + 0x27);
+		grave_id = entity->slot_index.u16;
 		if (grave_id != 0xffff) {
 			if (gv_SlotTable + grave_id * 0x21c != gv_SlotTableEnd) {
-				field_id = *(unsigned char*) entity;
+				field_id = entity->type.u8;
 				if (g_entity_type_table[field_id + field_id * 588] != 0x1d) {
 					return -2;
 				}
-				workers = *(void**) ((char*) entity + 0x65);
+				workers = entity->f_65.vp;
 				if (!workers) {
 					return -3;
 				}
@@ -1448,7 +1451,7 @@ int __cdecl gv_UpdateGraveCondition(void* building)
 				if (!slot) {
 					return -7;
 				}
-				sum = *(unsigned char*) ((char*) slot + 0xc);
+				sum = slot->f_c;
 				sum = *(int*) ((char*) building + 0x13) + sum;
 				/* Spelling the negative clamp as an explicit setle/dec/and
 				 * mask, rather than a ternary, is what emits the target's
@@ -1458,7 +1461,7 @@ int __cdecl gv_UpdateGraveCondition(void* building)
 				if (sum >= 0xff) {
 					sum = 0xff;
 				}
-				*(unsigned char*) ((char*) slot + 0xc) = (unsigned char) sum;
+				slot->f_c = (unsigned char) sum;
 				return 0;
 			}
 		}
@@ -1559,10 +1562,10 @@ int __cdecl gv_MoveSlotEntry(void* a)
 {
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 	void* cmd;
-	void* rec2;
+	BUILDING_RECORD* rec2;
 	void* slot;
-	void* found2;
-	void* found;
+	GV_SLOT_ENTRY* found2;
+	GV_SLOT_ENTRY* found;
 	int* src_entry;
 	int* dst_entry;
 	int* dst_end;
@@ -1576,17 +1579,17 @@ int __cdecl gv_MoveSlotEntry(void* a)
 	gm_ResolveEntityById(0, 0, &a, *(int*) a);
 	if (a == 0)
 		return -6;
-	gm_ResolveEntityById(&rec2, 0, 0, *(int*) ((char*) cmd + 4));
+	gm_ResolveEntityById((void**) &rec2, 0, 0, *(int*) ((char*) cmd + 4));
 	/* The three -1 exits share one epilogue in the target (0x10011bd8),
 	 * reached by a far jump from each guard. */
-	if (rec2 == 0 || *(unsigned short*) ((char*) rec2 + 0x27) == 0xffff ||
-	    (unsigned int) g_slot_table + (*(unsigned short*) ((char*) rec2 + 0x27) & 0xffff) * 540 ==
+	if (rec2 == 0 || rec2->slot_index.u16 == 0xffff ||
+	    (unsigned int) g_slot_table + (rec2->slot_index.u16 & 0xffff) * 540 ==
 	        g_entity_table_end)
 		return -1;
-	if (*(unsigned char*) (g_entity_type_table + *(unsigned char*) rec2 +
-	    *(unsigned char*) rec2 * 588) != 0x1d)
+	if (*(unsigned char*) (g_entity_type_table + rec2->type.u8 +
+	    rec2->type.u8 * 588) != 0x1d)
 		return -2;
-	slot = *(void**) ((char*) rec2 + 0x65);
+	slot = rec2->f_65.vp;
 	if (slot == 0)
 		return -3;
 	if (!gv_CheckSlotActive(slot, *(int*) ((char*) cmd + 8)))
@@ -1597,10 +1600,10 @@ int __cdecl gv_MoveSlotEntry(void* a)
 	 * guards. */
 	if (found == 0)
 		goto fail7;
-	if (*(unsigned short*) ((char*) found + 8) != *(unsigned short*) ((char*) a + 0x50))
+	if (found->f_8.u16 != *(unsigned short*) ((char*) a + 0x50))
 		goto fail7;
 
-	src_entry = *(int**) ((char*) found + 0x10);
+	src_entry = found->f_10.ip;
 	/* The source bound is computed before the call (0x10011a4d) and spilled
 	 * to [esp+0x10]. */
 	src_count = g_worker_entry_count[*(int*) ((char*) cmd + 8)];
@@ -1608,7 +1611,7 @@ int __cdecl gv_MoveSlotEntry(void* a)
 	                               *(int*) ((char*) cmd + 0xd));
 	if (found2 == 0)
 		goto fail7;
-	dst_entry = *(int**) ((char*) found2 + 0x10);
+	dst_entry = found2->f_10.ip;
 	dst_end = dst_entry + g_worker_entry_count[*(int*) ((char*) cmd + 0xd)] * 17;
 	src_end = src_entry + src_count * 17;
 
@@ -1642,16 +1645,16 @@ done:
 
 	/* The move clears the source entry (found) and fills the destination
 	 * (found2): 0x10011b0d-0x10011b3e. */
-	*(int*) ((char*) found2 + 4) = *(int*) ((char*) found + 4);
-	*(int*) ((char*) found + 4) = -1;
-	*(unsigned short*) ((char*) found2 + 8) = *(unsigned short*) ((char*) found + 8);
-	*(unsigned short*) ((char*) found + 8) = 0xffff;
+	found2->f_4 = found->f_4;
+	found->f_4 = -1;
+	found2->f_8.u16 = found->f_8.u16;
+	found->f_8.u16 = 0xffff;
 	/* 0xff is materialized once in a 32-bit register (0x10011b32) and reused
 	 * by both the byte and the word store. */
 	clear = 0xff;
-	*(unsigned short*) ((char*) found2 + 0xa) = (unsigned short) (g_current_year + 0xa);
-	*(unsigned char*) ((char*) found2 + 0xc) = (unsigned char) clear;
-	*(unsigned short*) ((char*) found + 0xa) = (unsigned short) clear;
+	found2->f_a.u16 = (unsigned short) (g_current_year + 0xa);
+	found2->f_c = (unsigned char) clear;
+	found->f_a.u16 = (unsigned short) clear;
 	*(int*) ((char*) cmd + 0x15) = gm_NextObjectId;
 
 	count = *(int*) ((char*) cmd + 0x11);
@@ -1665,7 +1668,7 @@ done:
 		i = (int) ((float) *(int*) ((char*) cmd + 0x11) *
 		           g_output_share[*(int*) ((char*) cmd + 0xd)]);
 		gm_AddObjekt(*(int*) ((int) g_slot_table + 4 +
-		                                 (unsigned short) *(unsigned short*) ((char*) rec2 + 0x27) * 540),
+		                                 (unsigned short) rec2->slot_index.u16 * 540),
 		                         (unsigned int) *(unsigned short*) ((char*) g_entity_slot_table +
 		                                                             g_current_season * 756),
 		                         i);
@@ -1678,11 +1681,11 @@ fail7:
 fail1:
 	return -1;
 #elif defined(REBREW_SERVERDE)
-	void* entity;
-	void* rec2;
+	ENTITY_SLOT* entity;
+	BUILDING_RECORD* rec2;
 	void* slot;
-	void* found2;
-	void* found;
+	GV_SLOT_ENTRY* found2;
+	GV_SLOT_ENTRY* found;
 	int* src_entry;
 	int* dst_entry;
 	int* dst_end;
@@ -1692,18 +1695,18 @@ fail1:
 	int count;
 	int i;
 
-	gm_ResolveEntityById(0, 0, &entity, *(int*) a);
+	gm_ResolveEntityById(0, 0, (void**) &entity, *(int*) a);
 	if (entity == 0)
 		return -6;
-	gm_ResolveEntityById(&rec2, 0, 0, *(int*) ((char*) a + 4));
-	if (rec2 == 0 || *(unsigned short*) ((char*) rec2 + 0x27) == 0xffff ||
-	    (unsigned int) g_slot_table + (*(unsigned short*) ((char*) rec2 + 0x27) & 0xffff) * 540 ==
+	gm_ResolveEntityById((void**) &rec2, 0, 0, *(int*) ((char*) a + 4));
+	if (rec2 == 0 || rec2->slot_index.u16 == 0xffff ||
+	    (unsigned int) g_slot_table + (rec2->slot_index.u16 & 0xffff) * 540 ==
 	        g_entity_table_end)
 		goto fail1;
-	if (*(unsigned char*) (g_entity_type_table + *(unsigned char*) rec2 +
-	    *(unsigned char*) rec2 * 588) != 0x1d)
+	if (*(unsigned char*) (g_entity_type_table + rec2->type.u8 +
+	    rec2->type.u8 * 588) != 0x1d)
 		return -2;
-	slot = *(void**) ((char*) rec2 + 0x65);
+	slot = rec2->f_65.vp;
 	if (slot == 0)
 		return -3;
 	if (!gv_CheckSlotActive(slot, *(int*) ((char*) a + 8)))
@@ -1712,16 +1715,16 @@ fail1:
 	                     *(unsigned char*) ((char*) a + 0xc));
 	if (found == 0)
 		goto fail7;
-	if (*(unsigned short*) ((char*) found + 8) != *(unsigned short*) ((char*) entity + 0x50))
+	if (found->f_8.u16 != entity->max_hp.u16)
 		goto fail7;
 
-	src_entry = *(int**) ((char*) found + 0x10);
+	src_entry = found->f_10.ip;
 	src_count = g_worker_entry_count[*(int*) ((char*) a + 8)];
 	found2 = FindSlotEntryFiltered(entity, rec2, 0, (void*) gv_eval_SlotFrei,
 	                               *(int*) ((char*) a + 0xd));
 	if (found2 == 0)
 		goto fail7;
-	dst_entry = *(int**) ((char*) found2 + 0x10);
+	dst_entry = found2->f_10.ip;
 	dst_end = dst_entry + g_worker_entry_count[*(int*) ((char*) a + 0xd)] * 17;
 	src_end = src_entry + src_count * 17;
 
@@ -1748,26 +1751,26 @@ fail1:
 	}
 done:
 
-	*(int*) ((char*) found2 + 4) = *(int*) ((char*) found + 4);
-	*(int*) ((char*) found + 4) = -1;
-	*(unsigned short*) ((char*) found2 + 8) = *(unsigned short*) ((char*) found + 8);
-	*(unsigned short*) ((char*) found + 8) = 0xffff;
+	found2->f_4 = found->f_4;
+	found->f_4 = -1;
+	found2->f_8.u16 = found->f_8.u16;
+	found->f_8.u16 = 0xffff;
 	clear = 0xff;
-	*(unsigned short*) ((char*) found2 + 0xa) = (unsigned short) (g_current_year + 0xa);
-	*(unsigned char*) ((char*) found2 + 0xc) = (unsigned char) clear;
-	*(unsigned short*) ((char*) found + 0xa) = (unsigned short) clear;
+	found2->f_a.u16 = (unsigned short) (g_current_year + 0xa);
+	found2->f_c = (unsigned char) clear;
+	found->f_a.u16 = (unsigned short) clear;
 	*(int*) ((char*) a + 0x15) = gm_NextObjectId;
 
 	count = *(int*) ((char*) a + 0x11);
 	if (count > 0) {
-		gm_SubObjectNoKill(*(int*) ((char*) entity + 4),
+		gm_SubObjectNoKill(entity->entity_id.s32,
 		                   (unsigned int) *(unsigned short*) ((char*) g_entity_slot_table +
 		                                                       g_current_season * 756),
 		                   count);
 		i = (int) ((float) *(int*) ((char*) a + 0x11) *
 		           g_output_share[*(int*) ((char*) a + 0xd)]);
 		gm_AddObjekt(*(int*) ((int) g_slot_table + 4 +
-		                                 (unsigned short) *(unsigned short*) ((char*) rec2 + 0x27) * 540),
+		                                 (unsigned short) rec2->slot_index.u16 * 540),
 		                         (unsigned int) *(unsigned short*) ((char*) g_entity_slot_table +
 		                                                             g_current_season * 756),
 		                         i);
@@ -1781,11 +1784,11 @@ fail1:
 	return -1;
 #else
 	void* cmd;
-	void* entity;
-	void* rec2;
+	ENTITY_SLOT* entity;
+	BUILDING_RECORD* rec2;
 	void* slot;
-	void* found2;
-	void* found;
+	GV_SLOT_ENTRY* found2;
+	GV_SLOT_ENTRY* found;
 	int* src_entry;
 	int* dst_entry;
 	int* dst_end;
@@ -1794,18 +1797,18 @@ fail1:
 	int count;
 
 	cmd = a;
-	gm_ResolveEntityById(0, 0, &entity, *(int*) a);
+	gm_ResolveEntityById(0, 0, (void**) &entity, *(int*) a);
 	if (entity == 0)
 		return -6;
-	gm_ResolveEntityById(&rec2, 0, 0, *(int*) ((char*) cmd + 4));
-	if (rec2 == 0 || *(unsigned short*) ((char*) rec2 + 0x27) == 0xffff ||
-	    (char*) g_slot_table + (*(unsigned short*) ((char*) rec2 + 0x27)) * 540 ==
+	gm_ResolveEntityById((void**) &rec2, 0, 0, *(int*) ((char*) cmd + 4));
+	if (rec2 == 0 || rec2->slot_index.u16 == 0xffff ||
+	    (char*) g_slot_table + (rec2->slot_index.u16) * 540 ==
 	        gm_CityEntity)
 		return -1;
-	if (*(unsigned char*) (g_entity_type_table + *(unsigned char*) rec2 +
-	    *(unsigned char*) rec2 * 588) != 0x1d)
+	if (*(unsigned char*) (g_entity_type_table + rec2->type.u8 +
+	    rec2->type.u8 * 588) != 0x1d)
 		return -2;
-	slot = *(void**) ((char*) rec2 + 0x65);
+	slot = rec2->f_65.vp;
 	if (slot == 0)
 		return -3;
 	if (!gv_CheckSlotActive(slot, *(int*) ((char*) cmd + 8)))
@@ -1814,16 +1817,16 @@ fail1:
 	                     *(unsigned char*) ((char*) cmd + 0xc));
 	if (found == 0)
 		goto fail7;
-	if (*(unsigned short*) ((char*) found + 8) != *(unsigned short*) ((char*) entity + 0x50))
+	if (found->f_8.u16 != entity->max_hp.u16)
 		goto fail7;
 
-	src_entry = *(int**) ((char*) found + 0x10);
+	src_entry = found->f_10.ip;
 	src_count = g_worker_entry_count[*(int*) ((char*) cmd + 8)];
 	found2 = FindSlotEntryFiltered(entity, rec2, 0, (void*) gv_eval_SlotFrei,
 	                               *(int*) ((char*) cmd + 0xd));
 	if (found2 == 0)
 		goto fail7;
-	dst_entry = *(int**) ((char*) found2 + 0x10);
+	dst_entry = found2->f_10.ip;
 	dst_end = dst_entry + g_worker_entry_count[*(int*) ((char*) cmd + 0xd)] * 17;
 	src_end = src_entry + src_count * 17;
 
@@ -1850,23 +1853,23 @@ fail1:
 	}
 done:
 
-	*(int*) ((char*) found2 + 4) = *(int*) ((char*) found + 4);
-	*(int*) ((char*) found + 4) = -1;
-	*(unsigned short*) ((char*) found2 + 8) = *(unsigned short*) ((char*) found + 8);
-	*(unsigned short*) ((char*) found + 8) = 0xffff;
-	*(unsigned short*) ((char*) found2 + 0xa) = (unsigned short) (g_current_year + 0xa);
-	*(unsigned char*) ((char*) found2 + 0xc) = 0xff;
-	*(unsigned short*) ((char*) found + 0xa) = 0xff;
+	found2->f_4 = found->f_4;
+	found->f_4 = -1;
+	found2->f_8.u16 = found->f_8.u16;
+	found->f_8.u16 = 0xffff;
+	found2->f_a.u16 = (unsigned short) (g_current_year + 0xa);
+	found2->f_c = 0xff;
+	found->f_a.u16 = 0xff;
 	if (nt_ClientSocket != -1)
 		gm_NextEntityId = *(int*) ((char*) cmd + 0x15);
 
 	count = *(int*) ((char*) cmd + 0x11);
 	if (count > 0) {
-		gm_SubObjectNoKill(*(int*) ((char*) entity + 4),
+		gm_SubObjectNoKill(entity->entity_id.s32,
 		             *(unsigned short*) (gm_TownTable + (unsigned char) gm_ActiveTownIndex * 756 + 0x54),
 		             count);
 		gm_AddObjekt(*(int*) ((char*) g_slot_table + 4 +
-		                     *(unsigned short*) ((char*) rec2 + 0x27) * 540),
+		                     rec2->slot_index.u16 * 540),
 		             *(unsigned short*) (gm_TownTable + (unsigned char) gm_ActiveTownIndex * 756 + 0x54),
 		             (int) ((float) *(int*) ((char*) cmd + 0x11) *
 		                    g_output_share[*(int*) ((char*) cmd + 0xd)]));
@@ -1909,8 +1912,8 @@ void __cdecl ch_AssignHeadIcon(struct Figure*);
 uint __cdecl gv_ExAllocGraveyardWorker(void* req)
 {
 	void* entry;
-	void* entity;
-	void* slot;
+	BUILDING_RECORD* entity;
+	GV_SLOT_ENTRY* slot;
 	void* workers;
 	void* slot_ptr;
 	int grave_cursor;
@@ -1924,15 +1927,15 @@ uint __cdecl gv_ExAllocGraveyardWorker(void* req)
 
 	if (*(int*) ((char*) req + 0x15) != 0x1b && *(int*) ((char*) req + 0x15) != 0x1c)
 		return -6;
-	gm_ResolveEntityById(&entity, 0, 0, *(int*) ((char*) req + 8));
+	gm_ResolveEntityById((void**) &entity, 0, 0, *(int*) ((char*) req + 8));
 	if (!entity ||
-	    *(unsigned short*) ((char*) entity + 0x27) == 0xffff ||
-	    (char*) g_slot_table + *(unsigned short*) ((char*) entity + 0x27) * 0x21c == (char*) g_entity_table_end)
+	    entity->slot_index.u16 == 0xffff ||
+	    (char*) g_slot_table + entity->slot_index.u16 * 0x21c == (char*) g_entity_table_end)
 		return -1;
-	field_id = *(unsigned char*) entity;
+	field_id = entity->type.u8;
 	if (g_entity_type_table[field_id + field_id * 588] != 0x1d)
 		return -2;
-	workers = *(void**) ((char*) entity + 0x65);
+	workers = entity->f_65.vp;
 	if (!workers)
 		return -3;
 	if (!gv_CheckSlotActive(workers, *(int*) ((char*) req + 0xc)))
@@ -1940,7 +1943,7 @@ uint __cdecl gv_ExAllocGraveyardWorker(void* req)
 	slot = gv_GetSlotEntry(workers, *(int*) ((char*) req + 0xc), *(unsigned char*) ((char*) req + 0x10));
 	if (!slot)
 		return 0xffff;
-	slot_ptr = *(void**) ((char*) slot + 0x10);
+	slot_ptr = slot->f_10.vp;
 	j = 0;
 	count = g_worker_entry_count[*(int*) ((char*) req + 0xc)];
 	if (j >= count)
@@ -2103,19 +2106,19 @@ fail_ffff:
 		}
 	}
 #if GV_ADDON_CLIENT
-	init_SpawnBuildingCharacter(*(int*)(grave + 4), *(int*)((char*)entity + 1), -1, 0, 0);
+	init_SpawnBuildingCharacter(*(int*)(grave + 4), entity->entity_id.s32, -1, 0, 0);
 	ch_AssignHeadIcon((struct Figure*)grave);
 #endif
-	if (*(int*) entry == *(int*) ((char*) slot + 4)) {
+	if (*(int*) entry == slot->f_4) {
 		int n;
 		count = g_worker_entry_count[*(int*) ((char*) req + 0xc)];
 		if (count > 0) {
-			slot_ptr = *(void**) ((char*) slot + 0x10);
+			slot_ptr = slot->f_10.vp;
 #if GV_ADDON_CLIENT
 			n = 0;
 			do {
 				if (*(int*)slot_ptr != -1 && *(int*)slot_ptr != *(int*)entry) {
-					*(int*)((char*)slot + 4) = *(int*)slot_ptr;
+					slot->f_4 = *(int*)slot_ptr;
 					goto clear_entry;
 				}
 				++n;
@@ -2126,14 +2129,14 @@ fail_ffff:
 				if (*(int*) slot_ptr == -1)
 					continue;
 				if (*(int*) slot_ptr != *(int*) entry) {
-					*(int*) ((char*) slot + 4) = *(int*) slot_ptr;
+					slot->f_4 = *(int*) slot_ptr;
 					goto clear_entry;
 				}
 			}
 #endif
 		}
-		*(int*) ((char*) slot + 4) = -1;
-		*(unsigned short*) ((char*) slot + 8) = 0xffff;
+		slot->f_4 = -1;
+		slot->f_8.u16 = 0xffff;
 	}
 clear_entry:
 	memset(entry, 0, 0x44);

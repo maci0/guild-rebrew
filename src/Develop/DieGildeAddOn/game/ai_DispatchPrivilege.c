@@ -1,8 +1,9 @@
 #include <stdio.h>
 #include <string.h>
 
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 int __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_CheckPrivilege(int, void*, void*);
 
@@ -26,7 +27,7 @@ int __cdecl ai_DispatchPrivilege(unsigned short* a0, char* request, char* a2)
 	char text[0x40];
 	char msg[0x220];
 	char text2[0x100];
-	char* e;
+	HE_ACTION_RECORD* e;
 	int r;
 	char* format;
 
@@ -38,8 +39,8 @@ int __cdecl ai_DispatchPrivilege(unsigned short* a0, char* request, char* a2)
 	if ((*(int*) ((char*) a0 + 0x1c8) & 0x100) && *(int*) (request + 8) == 4) {
 		e = he_StartHandlungSearch(1, 0, 0x45);
 		while (e != 0) {
-			if (*(int*) (e + 0xac) == *(int*) ((char*) a0 + 4)) {
-				*(int*) (msg + 0x21c) = gm_LookupEntityRecordById(*(int*) (e + 0xb0));
+			if (e->f_ac.s32 == *(int*) ((char*) a0 + 4)) {
+				*(int*) (msg + 0x21c) = gm_LookupEntityRecordById(e->f_b0);
 				break;
 			}
 			e = he_fn_Handlung();

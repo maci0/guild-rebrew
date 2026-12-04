@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int gm_GameTime;
 extern char gm_ActiveTownIndex;
 extern float g_664188, g_664160, g_66417c, g_664178;
@@ -8,7 +9,7 @@ int __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl gm_GetLawEntry(int, int*);
 float __cdecl gm_GetBuildingLevelRatio(void);
 int __cdecl gm_GetGuildHall(int);
-int __cdecl gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl gm_SumQueryEntryValues(int, char);
 int __cdecl amt_CalcTotalOfficeSalaries(void);
 int __cdecl gm_RandomMod(int n);
@@ -23,7 +24,7 @@ int __cdecl ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 	int cnt;
 	int r;
 	int cur;
-	int p;
+	OBJECT_INSTANCE* p;
 	float f;
 	int d;
 	int owner;
@@ -57,7 +58,7 @@ int __cdecl ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 			}
 			owner = gm_GetGuildHall(1);
 			p = gm_QueryEntities(*(int*) ((char*) owner + 0x5d), 2, 6, 0, 0x115);
-			cur = gm_SumQueryEntryValues(*(int*) ((char*) p + 0x14), gm_ActiveTownIndex);
+			cur = gm_SumQueryEntryValues(p->children, gm_ActiveTownIndex);
 			if (cur < amt_CalcTotalOfficeSalaries() * 3) {
 				r = r + 1 + (gm_RandomMod(3) & 0xffff);
 			}

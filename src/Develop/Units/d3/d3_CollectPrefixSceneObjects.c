@@ -3,14 +3,15 @@
 
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern int g_774a40;
 extern char** g_779148;
 
 int __cdecl _strnicmp(const char*, const char*, size_t);
 void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
-char* __cdecl gm_StartFilteredEntitySearch(int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int);
 char* __cdecl gm_AddObjekt(void);
-char* __cdecl gm_FindNextFilteredEntity(void);
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 #include "Develop/Units/d3/client_scene_transform.h"
 
 /* ADDRESS: GOLDDE 0x0057d800 */
@@ -18,7 +19,7 @@ char __cdecl d3_CollectPrefixSceneObjects(char* e, char* pfx)
 {
 	float pa[4];
 	float pb[4];
-	char* p;
+	BUILDING_RECORD* p;
 	char* q;
 
 	if (pfx == 0) {
@@ -33,7 +34,7 @@ char __cdecl d3_CollectPrefixSceneObjects(char* e, char* pfx)
 	d3_TransformPoint(e, e + 0x4c, pa);
 	p = gm_StartFilteredEntitySearch(1, 6);
 	while (p != 0) {
-		q = *(char**) (p + 0x61);
+		q = p->f_61.p;
 		if (q != 0) {
 			d3_TransformPoint(q, q + 0x4c, pb);
 			if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {

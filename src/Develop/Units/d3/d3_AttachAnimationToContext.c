@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 
+#include "Develop/Units/d3/d3_anim.h"
 extern volatile int gm_GameTicks;
 
 void __cdecl d3_CalculateAnimNormals(char* anim, char* mesh);
@@ -24,7 +25,7 @@ char* __cdecl d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATIO
 /* ADDRESS: GOLDDE 0x0042df30 */
 char* __cdecl d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATION_OPTIONS options)
 {
-	char* object;
+	D3_ANIM* object;
 	char* base;
 	char* entry;
 	char* scan;
@@ -32,14 +33,14 @@ char* __cdecl d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATIO
 	int table;
 
 	if (context != 0) {
-		object = d3_FindAnimByName(name);
+		object = (D3_ANIM*) d3_FindAnimByName(name);
 		for (slot = 0, scan = context + 0x390; slot < 3; slot++, scan += 0x7c) {
 			if (*(int*) scan == 0) {
 				break;
 			}
 		}
 		if (object != 0) {
-			if (*(int*) (object + 0x140) == *(int*) (context + 0x310)) {
+			if (object->f_140 == *(int*) (context + 0x310)) {
 				if (slot < 3) {
 					d3_SceneRenderLock++;
 					entry = context + 0x328 + slot * 0x7c;
@@ -47,16 +48,16 @@ char* __cdecl d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATIO
 					base = (char*) table;
 					*(int*) (table + 0x40) = gm_GameTicks;
 					*(char*) (context + 0x4a0) = 1;
-					*(char**) (entry + 0x68) = object;
+					*(char**) (entry + 0x68) = (char *) object;
 					*(float*) (entry + 0x60) = 1.0f;
 					*(int*) (entry + 0x64) = 0;
 					*(int*) (entry + 0x3c) = 100;
-					*(int*) (object + 0x14c) += 1;
-					*(int*) (object + 0x158) = g_6b8008;
-					if (*(char*) (object + 0x168) == 0) {
+					object->f_14c += 1;
+					object->f_158 = g_6b8008;
+					if (object->f_168 == 0) {
 						if (*(int*) (context + 0x318) != 0) {
-							d3_CalculateAnimNormals(object, *(char**) (context + 0x318));
-							*(char*) (object + 0x168) = 1;
+							d3_CalculateAnimNormals((char *) object, *(char**) (context + 0x318));
+							object->f_168 = 1;
 						}
 					}
 					*(D3_ANIMATION_OPTIONS*) (entry + 0x6c) = options;
@@ -75,16 +76,16 @@ char* __cdecl d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATIO
 					*(float*) (entry + 0x44) = 1.0f;
 					*(float*) (entry + 0x40) = 1.0f;
 					*(int*) (entry + 0x10) = 0;
-					if (*(char*) (object + 0x169) != 0) {
+					if (object->f_169 != 0) {
 						*(int*) (entry + 0xc) = 0;
 					} else {
-						*(int*) (entry + 0xc) = *(int*) (object + 0x150);
+						*(int*) (entry + 0xc) = object->f_150;
 					}
 					if (*(unsigned char*) (entry + 0x6d) & 2) {
-						*(int*) entry = *(int*) (object + 0x148) - 1;
-						*(int*) (entry + 8) = *(int*) (*(int*) (object + 0x15c) + *(int*) entry * 0xc0 + 4) - 1;
+						*(int*) entry = object->f_148 - 1;
+						*(int*) (entry + 8) = *(int*) (object->f_15c.s32 + *(int*) entry * 0xc0 + 4) - 1;
 						*(int*) (entry + 4) = d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (entry + 0x6c), *(int*) entry,
-							*(int*) (object + 0x150), *(int*) (object + 0x154), *(int*) (object + 0x148));
+							object->f_150, object->f_154, object->f_148);
 					} else {
 						*(int*) (entry + 8) = 0;
 						*(int*) entry = 0;
