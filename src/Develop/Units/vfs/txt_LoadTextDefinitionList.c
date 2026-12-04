@@ -2,7 +2,12 @@
 #include <string.h>
 #include <windows.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern char str_rt[3];
+extern char str_Error[6];
+extern char str_line_comment[3];
+extern char str_hash_include[9];
 extern char str_empty[];
+extern char * txt_TextBuffer;
 
 int __cdecl txt_LoadTextPointerTable(const char*);
 
@@ -27,38 +32,38 @@ int __cdecl txt_LoadTextDefinitionList(const char* path)
     } else {
         *(char*) 0xfe7d40 = str_empty[0];
     }
-    stream = fopen(path, (char*) 0x5f831c);
+    stream = fopen(path, str_rt);
     if (stream == 0) {
-        MessageBoxA(0, (char*) 0x5f8b64, (char*) 0x5f8b88, 0x30);
-        m_FreeTracked(*(void**) 0x6333c0);
-        *(void**) 0x6333c0 = 0;
+        MessageBoxA(0, (char*) 0x5f8b64, str_Error, 0x30);
+        m_FreeTracked(*(void**) &txt_TextBuffer);
+        *(void**) &txt_TextBuffer = 0;
         return 0;
     }
     do {
         memset(line, 0, sizeof(line));
         fgets(line, 200, stream);
-        if (strstr(line, (char*) 0x5f89a4) == 0) {
-            start = strstr(line, (char*) 0x5f8954);
+        if (strstr(line, str_line_comment) == 0) {
+            start = strstr(line, str_hash_include);
             if (start != 0) {
                 start = strchr(start, '"');
                 if (start == 0) {
-                    m_FreeTracked(*(void**) 0x6333c0);
-                    *(void**) 0x6333c0 = 0;
+                    m_FreeTracked(*(void**) &txt_TextBuffer);
+                    *(void**) &txt_TextBuffer = 0;
                     return 0;
                 }
                 start++;
                 finish = strchr(start, '"');
                 if (finish == 0) {
-                    m_FreeTracked(*(void**) 0x6333c0);
-                    *(void**) 0x6333c0 = 0;
+                    m_FreeTracked(*(void**) &txt_TextBuffer);
+                    *(void**) &txt_TextBuffer = 0;
                     return 0;
                 }
                 *finish = 0;
                 *strrchr(start, '.') = 0;
                 strcpy(files[count++], start);
                 if (count > 128) {
-                    m_FreeTracked(*(void**) 0x6333c0);
-                    *(void**) 0x6333c0 = 0;
+                    m_FreeTracked(*(void**) &txt_TextBuffer);
+                    *(void**) &txt_TextBuffer = 0;
                     return 0;
                 }
             }

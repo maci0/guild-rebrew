@@ -67,16 +67,25 @@ struct Tile {
 };
 
 #pragma optimize("y", off)
+extern char str_d3fl_BestOverDrawSubMap[24];
+extern char str_d3fl_BlendAttributes[21];
+extern char str_d3fl_BlendIndices[18];
+extern char str_d3fl_BlendVertexIndices[24];
+extern char str_d3fl_MaterialSubMap[20];
+extern char str_d3fl_OverDrawSubMap[20];
+extern char str_d3fl_UniqueIndices[19];
+extern char str_d3fl_UniqueVertexIndices[25];
+extern char str_d3fl_VertexSubMap[18];
 #if defined(REBREW_GOLDDE)
-#define MESH_STR_67A694 ((const char*) 0x625274)
-#define MESH_STR_67A680 ((const char*) 0x625260)
-#define MESH_STR_67A668 ((const char*) 0x625248)
-#define MESH_STR_67A654 ((const char*) 0x625234)
-#define MESH_STR_67A638 ((const char*) 0x625218)
-#define MESH_STR_67A624 ((const char*) 0x625204)
-#define MESH_STR_67A60C ((const char*) 0x6251ec)
-#define MESH_STR_67A5F8 ((const char*) 0x6251d8)
-#define MESH_STR_67A5E0 ((const char*) 0x6251c0)
+#define MESH_STR_67A694 str_d3fl_MaterialSubMap
+#define MESH_STR_67A680 str_d3fl_OverDrawSubMap
+#define MESH_STR_67A668 str_d3fl_BestOverDrawSubMap
+#define MESH_STR_67A654 str_d3fl_VertexSubMap
+#define MESH_STR_67A638 str_d3fl_UniqueVertexIndices
+#define MESH_STR_67A624 str_d3fl_UniqueIndices
+#define MESH_STR_67A60C str_d3fl_BlendVertexIndices
+#define MESH_STR_67A5F8 str_d3fl_BlendIndices
+#define MESH_STR_67A5E0 str_d3fl_BlendAttributes
 #else
 #define MESH_STR_67A694 ((const char*) 0x67a694)
 #define MESH_STR_67A680 ((const char*) 0x67a680)

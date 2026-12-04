@@ -8,6 +8,7 @@ extern char gm_EntitySlotTable[];
 extern char gm_EntityIdField[];
 extern int d2_DialogCloseRequested;
 extern char g_67728c[];
+extern unsigned char g_slot_table[414720];
 
 typedef struct {
 	int d;
@@ -47,11 +48,11 @@ void __cdecl d2_SetElementValue(int, ...);
 #define SPEND_FORMAT ((char*)0x5f320c)
 #define SPEND_BOUNDS d2_UpdateWindowSpriteBounds
 #define SPEND_VALUE d2_SetElementValue
-#define SPEND_ENTITIES ((ENTITY_SLOT*)0x770b80)
+#define SPEND_ENTITIES ((ENTITY_SLOT*) g_slot_table)
 #define SPEND_ENTITY(n) ((char*)&SPEND_ENTITIES[n])
 #define SPEND_ID(n) (SPEND_ENTITIES[n].entity_id.s32)
 #define SPEND_SIDE(n) (SPEND_ENTITIES[n].side.u8)
-#define SPEND_ID_BASE ((char*)0x770b84)
+#define SPEND_ID_BASE gm_EntityIdField
 #define SPEND_REGIONS ((char*)0x7e3f94)
 #else
 #define SPEND_FORM "Locations\\Kirche\\Spenden"

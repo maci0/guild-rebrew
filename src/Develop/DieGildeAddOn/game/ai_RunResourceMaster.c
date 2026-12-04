@@ -9,6 +9,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #pragma pack(push, 1)
 #include "production_goods.h"
+extern char str_PFLANZBAR[10];
 
 
 
@@ -453,7 +454,7 @@ after:
 
 		ch = -1;
 		for (i = 0; i < 8; i++) {
-			if (strstr((char*) p2 + 0x7e24 + i * 0x40, (char*) 0x67dd10) != 0) {
+			if (strstr((char*) p2 + 0x7e24 + i * 0x40, str_PFLANZBAR) != 0) {
 				ch = i;
 			}
 		}

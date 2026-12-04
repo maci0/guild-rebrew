@@ -26,6 +26,15 @@ extern int g_1015ce0;
 extern int d2_ScreenHeight;
 extern int g_1040494;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char d2_FormsPath[256];
+extern char main_IniLanguage[64];
+extern int main_IsWindowsNT;
+extern int main_ScreensaverWasActive;
+extern char str_D3D8_1_failed[15];
+extern char str_forms[7];
+extern char str_gilde_add_on_s_gfx[20];
+extern char str_objects[9];
+extern char str_textures[10];
 extern int g_6acf80;
 extern int g_6acf84;
 extern HWND g_774940;
@@ -63,26 +72,8 @@ typedef struct D3_WINDOW_GFX_CONFIG {
 /* Creates the game window and the D3D8.1 device: work-area sizing, window
  * style round-trip, render-state defaults and the gfx file list. */
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x520050: addresses read from its body (D18) */
-#define ADDR_6A3904 0x64dca0
-#define ADDR_7E246C 0x78a7ec
-#define ADDR_774974 0x71da94
-#define ADDR_6A38F8 0x64dc94
-#define ADDR_6A38E0 0x64dc7c
-#define ADDR_6A38C4 0x64dc60
-#define ADDR_67D268 0x627a70
-#define ADDR_679888 0x624590
-#define ADDR_6A38B0 0x64dc4c
 #define ADDR_6A3550 0x64d920
 #else
-#define ADDR_6A3904 0x6a3904
-#define ADDR_7E246C 0x7e246c
-#define ADDR_774974 0x774974
-#define ADDR_6A38F8 0x6a38f8
-#define ADDR_6A38E0 0x6a38e0
-#define ADDR_6A38C4 0x6a38c4
-#define ADDR_67D268 0x67d268
-#define ADDR_679888 0x679888
-#define ADDR_6A38B0 0x6a38b0
 #define ADDR_6A3550 0x6a3550
 #endif
 /* ADDRESS: GOLDTL 0x00538850 */
@@ -175,7 +166,7 @@ int __cdecl main_CreateGameWindowAndDevice(int topmost)
 	g.f7c = (512.0 / (640.0 / (double) (unsigned int) g_6acf80));
 	d3_EnumerateDisplayAdapters(g_6acf80, g_6acf84, topmost == 1);
 	if (!d3_CreateGraphicsDevice((HWND) g_774940, (void*) d3_SelectDisplayMode, topmost == 1, 1)) {
-		ReportClientMessage((char*) ADDR_6A3904);
+		ReportClientMessage(str_D3D8_1_failed);
 		d3_ClearDisplayAdapterList();
 		m_ShutdownAllocator();
 		ShutdownClientLogAndErrorHandler();
@@ -188,9 +179,9 @@ int __cdecl main_CreateGameWindowAndDevice(int topmost)
 	while (ShowCursor(0) > 0)
 		;
 	if (topmost == 0) {
-		if (*(int*) ADDR_7E246C == 0) {
-			*(int*) ADDR_774974 = main_IsScreensaverActive();
-			if (*(int*) ADDR_774974 != 0)
+		if (main_IsWindowsNT == 0) {
+			main_ScreensaverWasActive = main_IsScreensaverActive();
+			if (main_ScreensaverWasActive != 0)
 				main_SetScreensaverActive(0);
 		}
 		io_InitDirectInputMouse((HWND) g_774940, main_Instance, 1);
@@ -199,14 +190,14 @@ int __cdecl main_CreateGameWindowAndDevice(int topmost)
 		io_InitDirectInputMouse((HWND) g_774940, main_Instance, 6);
 	}
 	gm_ApplyGameSettings();
-	d3_SetTextureRootPath((char*) ADDR_6A38F8);
+	d3_SetTextureRootPath(str_textures);
 	strcpy(g_67ac98, "animations/");
-	d3_SetObjectBasePath((char*) ADDR_6A38E0);
+	d3_SetObjectBasePath(str_objects);
 	strcpy(d3_GroupsPath, "groups/");
 	strcpy(g_6790c8, "scripts/");
-	sprintf((char*) ADDR_67D268, (char*) ADDR_6A38C4);
+	sprintf(d2_FormsPath, str_forms);
 	d3_ApplyGraphicsOptions();
-	sprintf(text, (char*) ADDR_6A38B0, (char*) ADDR_679888);
+	sprintf(text, str_gilde_add_on_s_gfx, main_IniLanguage);
 	if (!d2_Open((HWND) g_774940, g_6acf80, g_6acf84,
 			(char*) ADDR_6A3550, text))
 		return 0;

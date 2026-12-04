@@ -1,5 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
+extern char str_Locations_zigeuner_poker2[26];
 extern int d2_CurrentElementId;
 extern int d2_DialogCloseRequested;
 extern int io_RightButtonReleased;
@@ -20,7 +21,6 @@ int __cdecl main_RunFrameLoop(void *, int);
 void __cdecl d2_DestroyForm(int);
 
 #if defined(REBREW_GOLDDE)
-#define POKER_FORM 0x65710c
 #define POKER_BUTTON_TEXT 0x145aba4
 #define POKER_WINDOW_EXTENT 0xfbb5f4
 #define POKER_TEXT_0 0x145ab7c
@@ -32,7 +32,6 @@ void __cdecl d2_DestroyForm(int);
 #define POKER_TEXT_6 0x145ab94
 #define POKER_TEXT_7 0x145ab98
 #else
-#define POKER_FORM 0x6ad604
 #define POKER_BUTTON_TEXT 0x14b5c44
 #define POKER_WINDOW_EXTENT 0x1016194
 #define POKER_TEXT_0 0x14b5c1c
@@ -50,7 +49,7 @@ void __cdecl d2_DestroyForm(int);
 void __cdecl d2_ShowPokerHandsDialog(void)
 {
   int v2, v3, v4, v5, v6, v7, v8;
-  v2 = d2_LoadForm(0,0,(char *)POKER_FORM);
+  v2 = d2_LoadForm(0,0,str_Locations_zigeuner_poker2);
   if (v2 == -1)
     return;
   d2_SetOverlayAnimation(0,0);

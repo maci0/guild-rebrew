@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char str_sbs_AddSample[14];
 
 int __cdecl fcn_00423a50(unsigned int a0);
 int __cdecl sbs_GetLastRootSample(void);
@@ -24,7 +25,7 @@ unsigned int __cdecl sbs_AddSample(unsigned int bankName)
 	v2 = (char*) sbs_GetLastRootSample();
 	v4 = bankName;
 	if (v2 != 0) {
-		v3 = m_alloc(0x108, (char*) 0x679000);
+		v3 = m_alloc(0x108, str_sbs_AddSample);
 		*(char**) (v2 + 0x104) = v3;
 		if (v3 != 0) {
 			int fn;
@@ -56,7 +57,7 @@ unsigned int __cdecl sbs_AddSample(unsigned int bankName)
 			return 0;
 		}
 	} else {
-		v3 = m_alloc(0x108, (char*) 0x679000);
+		v3 = m_alloc(0x108, str_sbs_AddSample);
 		*(char**) (sbs_BankManager + 0x38) = v3;
 		v3 = *(char**) (sbs_BankManager + 0x38);
 		if (v3 != 0) {

@@ -9,6 +9,9 @@ extern int g_14cbc84;
 extern int (__stdcall* g_662384)(unsigned int s, char* buf, int len, int flags);
 extern int (__stdcall* g_662364)(void);
 extern int cm_LastSyncCount;
+extern char str_nt_Recv_Lost_a_Command_cmd_Count_is_li_nt_LastRe[70];
+extern char str_nt_Recv_Received_Sync_cmd_Count_is_li_LastRequCn[64];
+extern char str_nt_Recv_Received_a_Command_with_Count_cm_LastSyn[100];
 
 void __cdecl nt_CloseClientConnection(void);
 void __cdecl nt_LogWinsockError(int err);
@@ -17,9 +20,9 @@ void __cdecl nt_RecordPacketStats(char* buf, int len, int flag);
 
 #if defined(REBREW_GOLDDE)
 #define NT_RECV_SYNC_COUNT (*(int*)0xa949a0)
-#define NT_RECV_FORMAT_SYNC ((char*)0x6239b8)
-#define NT_RECV_FORMAT_TYPE_0E ((char*)0x623978)
-#define NT_RECV_FORMAT_SEQUENCE ((char*)0x623930)
+#define NT_RECV_FORMAT_SYNC str_nt_Recv_Received_a_Command_with_Count_cm_LastSyn
+#define NT_RECV_FORMAT_TYPE_0E str_nt_Recv_Received_Sync_cmd_Count_is_li_LastRequCn
+#define NT_RECV_FORMAT_SEQUENCE str_nt_Recv_Lost_a_Command_cmd_Count_is_li_nt_LastRe
 #else
 #define NT_RECV_SYNC_COUNT cm_LastSyncCount
 #define NT_RECV_FORMAT_SYNC ((char*)0x678ba0)

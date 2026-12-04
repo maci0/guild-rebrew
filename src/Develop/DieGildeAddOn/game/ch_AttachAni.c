@@ -4,6 +4,7 @@
 #include "Develop/Units/d3/d3_animation.h"
 
 extern int gv_00675318;
+extern int ch_AttachFrameValue;
 void __cdecl vfs_ToSlashes(char* name);
 int __cdecl d3_GetContextIndex(int object);
 
@@ -56,7 +57,7 @@ char* __cdecl ch_AttachAni(char* obj, char* name, unsigned char force)
             *(int*) (anim + 0x3c) = -1;
         } else {
 #if defined(REBREW_GOLDDE)
-            int frame = *(int*) 0x620290;
+            int frame = ch_AttachFrameValue;
 #else
             int frame = gv_00675318;
 #endif

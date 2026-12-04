@@ -53,6 +53,7 @@ extern unsigned short* g_7e431c;
 extern short io_ActiveCursorX;
 extern short io_ActiveCursorY;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char str_dummy_s[9];
 
 void __cdecl d3_SetObjectGreyTint(int, int);
 void* __cdecl evt_FindScriptById(int);
@@ -74,11 +75,6 @@ int __cdecl init_AllocateGebaeudeSceneSlot(unsigned char*);
 void __cdecl d3_BeginSelectionBox(void);
 void __cdecl d3_ClearSelectionBox(void);
 
-#if defined(REBREW_GOLD)
-#define SELECTION_OBJECT_FORMAT 0x6027d4
-#else
-#define SELECTION_OBJECT_FORMAT 0x68143c
-#endif
 /* ADDRESS: GOLDTL 0x00531620 */
 /* ADDRESS: GOLDDE 0x00519fa0 */
 void __cdecl sv_UpdateObjectSelection(void)
@@ -232,7 +228,7 @@ L192f:
 	if (map == 0 || g_14ce8cc == 0 || d2_HoveredWindow != -1) {
 		goto La50;
 	}
-	sprintf(u.buf, (char*) SELECTION_OBJECT_FORMAT, (char*) sv_ClickedObjekt + 8);
+	sprintf(u.buf, str_dummy_s, (char*) sv_ClickedObjekt + 8);
 	if (d3_FindSceneObject((char*) sv_ClickedObjekt, 0x100, 0, u.buf) == 0) {
 		strcpy(u.buf, (char*) sv_ClickedObjekt);
 	}

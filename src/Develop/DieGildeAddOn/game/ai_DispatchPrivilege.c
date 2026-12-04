@@ -2,26 +2,17 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+extern char str_NPC_s_i_waehlt_s[21];
+extern char str_prva_ANKLAGE_ERHEBEN[21];
+extern char str_prva_BELEIDIGUNG[17];
+extern char str_prva_ERPRESSUNG[16];
+extern char str_prva_FURCHT_EINFLOESSEN[24];
+extern char str_prva_WERBUNG[13];
 HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 int __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_CheckPrivilege(int, void*, void*);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x498890: addresses read from its body (D18) */
-#define ADDR_67FB1C 0x62a16c
-#define ADDR_67FB04 0x62a154
-#define ADDR_67FAF4 0x62a144
-#define ADDR_67FADC 0x62a12c
-#define ADDR_67FAC8 0x62a118
-#define ADDR_67FAB0 0x62a100
-#else
-#define ADDR_67FB1C 0x67fb1c
-#define ADDR_67FB04 0x67fb04
-#define ADDR_67FAF4 0x67faf4
-#define ADDR_67FADC 0x67fadc
-#define ADDR_67FAC8 0x67fac8
-#define ADDR_67FAB0 0x67fab0
-#endif
 /* ADDRESS: GOLDTL 0x004aa550 */
 /* ADDRESS: GOLDDE 0x00498890 */
 int __cdecl ai_DispatchPrivilege(unsigned short* a0, char* request, char* a2)
@@ -54,26 +45,26 @@ int __cdecl ai_DispatchPrivilege(unsigned short* a0, char* request, char* a2)
 	*(int*) msg = *(int*) (request + 8);
 	switch (*(int*) (request + 4)) {
 	case 0:
-		format = (char*) ADDR_67FB1C;
+		format = str_prva_WERBUNG;
 		break;
 	case 3:
-		format = (char*) ADDR_67FB04;
+		format = str_prva_ANKLAGE_ERHEBEN;
 		break;
 	case 4:
-		format = (char*) ADDR_67FAF4;
+		format = str_prva_ERPRESSUNG;
 		break;
 	case 7:
-		format = (char*) ADDR_67FADC;
+		format = str_prva_FURCHT_EINFLOESSEN;
 		break;
 	case 8:
-		format = (char*) ADDR_67FAC8;
+		format = str_prva_BELEIDIGUNG;
 		break;
 	default:
 		return 0;
 	}
 	sprintf(text, format);
 	*(int*) (msg + 0x214) = *(int*) (a2 + 4);
-	sprintf(text2, (char*) ADDR_67FAB0, a0 + 0x18, (int) *a0, text);
+	sprintf(text2, str_NPC_s_i_waehlt_s, a0 + 0x18, (int) *a0, text);
 	r = gm_CheckPrivilege(*(int*) (request + 4), a0, msg);
 	return (r & 0x60) == 0;
 }

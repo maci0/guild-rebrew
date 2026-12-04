@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+extern char g_6811b0[];
 void __cdecl d2_FormatWorkerFullName(void*, void*);
 void __cdecl d2_FormatCandidateRolePair(char*, char*);
 int __cdecl d2_EqualizeWindowButtonWidths(void*, int, void*, int);
@@ -43,8 +44,7 @@ void __cdecl fcn_0046c250(int, int);
 #define HIRE_HEIGHT(n) (g_f8f120[(n)].height)
 #define HIRE_SCROLL(n) (g_f8f120[(n)].scroll)
 #define g_6652f8 ((int*)0x5ee054)
-#define he_GraveSlotTextIds ((int*)0x5eecd0)
-#define str_dollar_C ((char*)0x602548)
+#define str_dollar_C g_6811b0
 typedef struct D2_CONTROL_TL {
 	char pad00[0x14];
 	short width;

@@ -8,25 +8,17 @@ int __cdecl _ftol(void);
 
 extern char* g_1052ba4;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char str_d3_anim_CreateMorph_TempWPoints[33];
+extern char str_d3_anim_CreateMorphAnim[24];
+extern char str_d3_anim_CreateMorphAnimFrame[29];
+extern char str_d3_anim_CreateMorphAnimPoints0[31];
+extern char str_d3_anim_CreateMorphAnimPoints1[31];
+extern char str_d3_anim_CreateMorphAnimWPoints0[32];
+extern char str_d3_anim_CreateMorphAnimWPoints1[32];
 
 /* The reference frame keeps EBP; /O2 /Gd omits the frame pointer, so restore
  * it here instead of overriding the locked CFLAGS. */
 #pragma optimize("y", off)
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x42d1a0: addresses read from its body (D18) */
-#define ADDR_67A1D4 0x624e38
-#define ADDR_67A1B4 0x624e18
-#define ADDR_67A194 0x624df8
-#define ADDR_67A174 0x624dd8
-#define ADDR_67A154 0x624db8
-#define ADDR_67A134 0x624d98
-#else
-#define ADDR_67A1D4 0x67a1d4
-#define ADDR_67A1B4 0x67a1b4
-#define ADDR_67A194 0x67a194
-#define ADDR_67A174 0x67a174
-#define ADDR_67A154 0x67a154
-#define ADDR_67A134 0x67a134
-#endif
 /* ADDRESS: GOLDTL 0x00433be0 */
 /* ADDRESS: GOLDDE 0x0042d1a0 */
 char* __cdecl d3_CreateMorphAnimation(char* a0, char* a1, char* a2, char* a3, char* a4, char* a5, char* name, int a7)
@@ -61,7 +53,7 @@ char* __cdecl d3_CreateMorphAnimation(char* a0, char* a1, char* a2, char* a3, ch
 	if (a2 == 0 || a0 == 0 || (a5 == 0 && (a3 == 0 || a4 == 0)) || a7 <= 1) {
 		goto out;
 	}
-	p = m_alloc(0x16c, (char*) ADDR_67A1D4);
+	p = m_alloc(0x16c, str_d3_anim_CreateMorphAnim);
 	*(int*) (p + 0x140) = *(int*) (a0 + 0x44);
 	*(int*) (p + 0x148) = 2;
 	r = name;
@@ -71,7 +63,7 @@ char* __cdecl d3_CreateMorphAnimation(char* a0, char* a1, char* a2, char* a3, ch
 		r++;
 	} while (c != 0);
 
-	*(char**) (p + 0x15c) = m_alloc(*(int*) (p + 0x148) * 0xc0, (char*) ADDR_67A1B4);
+	*(char**) (p + 0x15c) = m_alloc(*(int*) (p + 0x148) * 0xc0, str_d3_anim_CreateMorphAnimFrame);
 	**(int**) (p + 0x15c) = 0;
 	*(int*) (*(int*) (p + 0x15c) + 4) = a7 * 3;
 	*(int*) (*(int*) (p + 0x15c) + 0x20) = *(int*) (a2 + 0x20);
@@ -85,7 +77,7 @@ char* __cdecl d3_CreateMorphAnimation(char* a0, char* a1, char* a2, char* a3, ch
 		char* copy_src;
 		char* copy_dst;
 		*(char**) (*(int*) (p + 0x15c) + 0xbc) =
-		    m_alloc(*(int*) (p + 0x140) * 0xc, (char*) ADDR_67A194);
+		    m_alloc(*(int*) (p + 0x140) * 0xc, str_d3_anim_CreateMorphAnimPoints0);
 		copy_len = *(int*) (p + 0x140) * 0xc;
 		copy_src = *(char**) (a2 + 0xbc);
 		copy_dst = *(char**) (*(int*) (p + 0x15c) + 0xbc);
@@ -107,11 +99,11 @@ char* __cdecl d3_CreateMorphAnimation(char* a0, char* a1, char* a2, char* a3, ch
 			rep movsb
 		}
 		*(char**) (*(int*) (p + 0x15c) + 0x17c) =
-		    m_alloc(*(int*) (p + 0x140) * 0xc, (char*) ADDR_67A174);
+		    m_alloc(*(int*) (p + 0x140) * 0xc, str_d3_anim_CreateMorphAnimPoints1);
 	}
 	if (*(int*) (a2 + 0xb4) != 0) {
 		*(char**) (*(int*) (p + 0x15c) + 0xb4) =
-		    m_alloc(*(int*) (p + 0x140) * 3, (char*) ADDR_67A154);
+		    m_alloc(*(int*) (p + 0x140) * 3, str_d3_anim_CreateMorphAnimWPoints0);
 		copy_len = *(int*) (p + 0x140) * 3;
 		copy_src = *(char**) (a2 + 0xb4);
 		copy_dst = *(char**) (*(int*) (p + 0x15c) + 0xb4);
@@ -139,7 +131,7 @@ char* __cdecl d3_CreateMorphAnimation(char* a0, char* a1, char* a2, char* a3, ch
 		*(int*) (*(int*) (p + 0x15c) + 0x18) = *(int*) (a2 + 0x18);
 		*(int*) (*(int*) (p + 0x15c) + 0x1c) = *(int*) (a2 + 0x1c);
 		*(char**) (*(int*) (p + 0x15c) + 0x174) =
-		    m_alloc(*(int*) (p + 0x140) * 3, (char*) ADDR_67A134);
+		    m_alloc(*(int*) (p + 0x140) * 3, str_d3_anim_CreateMorphAnimWPoints1);
 	}
 	*(int*) (*(int*) (p + 0x15c) + 0xc0) = a7;
 	*(int*) (*(int*) (p + 0x15c) + 0xc4) = a7 * 3;
@@ -205,7 +197,7 @@ char* __cdecl d3_CreateMorphAnimation(char* a0, char* a1, char* a2, char* a3, ch
 			}
 		}
 		if (*(int*) (a2 + 0xb4) != 0) {
-			r = m_alloc(*(int*) (p + 0x140) << 4, (char*) 0x67a110);
+			r = m_alloc(*(int*) (p + 0x140) << 4, str_d3_anim_CreateMorph_TempWPoints);
 			minx = 1e10f;
 			miny = 1e10f;
 			minz = 1e10f;

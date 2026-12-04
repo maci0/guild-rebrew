@@ -3,6 +3,8 @@
 #pragma optimize("y", off)
 #include <stdlib.h>
 #include <string.h>
+extern unsigned int d3_DisplayAdapterCount;
+extern unsigned char d3_WindowedModeFlag;
 extern char d3d_PresentParams[]; extern void * g_6b5de0;
 typedef int (__cdecl *INDEXFN)(int count, int ptr);
 typedef int (__stdcall *VTBLFN)(void *self, int a, int b, int c, int d,
@@ -14,12 +16,8 @@ extern int __cdecl d3_RestoreDeviceResources(void);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4186b0: addresses read from its body (D18) */
 #define ADDR_6B5DDC 0x65f0fc
-#define ADDR_6B5DE8 0x65f108
-#define ADDR_6B5DEC 0x65f10c
 #else
 #define ADDR_6B5DDC 0x6b5ddc
-#define ADDR_6B5DE8 0x6b5de8
-#define ADDR_6B5DEC 0x6b5dec
 #endif
 /* ADDRESS: GOLDTL 0x0041a970 */
 /* ADDRESS: GOLDDE 0x004186b0 */
@@ -41,10 +39,10 @@ char __cdecl d3_CreateGraphicsDevice(int hwnd, INDEXFN indexCallback, unsigned c
 
 	ready = *(int *) ADDR_6B5DDC;
 	*(int *) 0x14ce730 = hwnd;
-	if (ready == 0 || *(unsigned int *) ADDR_6B5DE8 <= 0)
+	if (ready == 0 || d3_DisplayAdapterCount <= 0)
 		goto done;
 	slot = -1;
-	*(unsigned char *) ADDR_6B5DEC = (indexCallback != 0);
+	d3_WindowedModeFlag = (indexCallback != 0);
 	found = d3_LoadSavedDisplayConfig((unsigned int *) &slot, pos);
 	while (!found) {
 		if (!d3_ShowDisplaySetupDialog(0, hwnd))

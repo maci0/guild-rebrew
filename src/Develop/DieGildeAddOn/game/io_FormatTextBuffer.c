@@ -72,6 +72,14 @@ extern char g_6a2348[];
 extern char g_6a2354[];
 extern char g_699a68[];
 extern char gm_ActiveTownIndex[];
+extern char str_0_ii_2[6];
+extern char str_c[3];
+extern char str_i_c[5];
+extern char str_io_Text_Missing_Random_Text_e_g_r1[46];
+extern char str_s_i[6];
+extern char str_s_s[6];
+extern char str_s_s_3[8];
+extern char str_s_s_s[9];
 
 int __cdecl io_SelectDelimitedString(char*, int, int);
 int __cdecl atoi(char*);
@@ -99,14 +107,14 @@ int sprintf(char*, const char*, ...);
 #define g_6b25b0 (*(int*)0x65c0b0)
 #define g_6b23a4 (*(int*)0x65bea4)
 #define txt_EntryCount (*(int*)0x6612b8)
-#define g_6a22d8 ((char*)0x64c824)
-#define g_68b3f8 ((char*)0x635a48)
-#define g_6a2308 ((char*)0x64c854)
-#define g_6a2310 ((char*)0x64c85c)
-#define g_6a2318 ((char*)0x64c864)
-#define g_6a2348 ((char*)0x64c894)
-#define g_6a2354 ((char*)0x64c8a0)
-#define g_699a68 ((char*)0x643fe8)
+#define g_6a22d8 str_s_s_s
+#define g_68b3f8 str_s_s
+#define g_6a2308 str_s_s_3
+#define g_6a2310 str_s_i
+#define g_6a2318 str_io_Text_Missing_Random_Text_e_g_r1
+#define g_6a2348 str_c
+#define g_6a2354 str_0_ii_2
+#define g_699a68 str_i_c
 #define IO_FORMAT_ENTITY_BASE 0x810154
 #elif defined(REBREW_GOLD)
 #define IO_FORMAT_ENTITY_BASE 0x7e3f94

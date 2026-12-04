@@ -8,6 +8,7 @@ extern Handler main_FrameHandlerStack[];
 extern int g_774650;
 extern volatile unsigned int gm_GameTicks;
 extern char g_6811b0[];
+extern int d2_QuickChatLastTick;
 #if !defined(REBREW_GOLD)
 int d2_QuickChatLastTick = 0xffffffff;
 #endif
@@ -25,7 +26,7 @@ int __cdecl io_AppendText(char*, ...);
 #if defined(REBREW_GOLD)
 void __cdecl d2_FreeWindowSlot(int);
 #define QUICK_IN_CONSOLE (*(unsigned int*)(0x75f780 + *(int*)0x6f229c * 8) == 0x52fe40)
-#define QUICK_LAST_TICK (*(int*)0x623ecc)
+#define QUICK_LAST_TICK d2_QuickChatLastTick
 #define QUICK_FORM (*(int*)0x623ed0)
 #define QUICK_NAME ((char*)0x6244dc)
 #define QUICK_CENTER ((void (__cdecl*)(int, int))0x475840)

@@ -31,6 +31,9 @@ extern int io_RightButtonReleased;
 extern int d2_DialogCloseRequested;
 extern int gm_TargetPersonTypeMask, g_66601c;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+extern char str_Locations_zigeuner_blutrache[29];
+extern char str_RAUSWURF[9];
+extern char str_WAHRSAGERIN_FLUCH_0_d[23];
 extern int d2_CurrentElementId;
 int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
 void __cdecl d2_ShowGreenMessageBox(int, int, int);
@@ -57,9 +60,6 @@ int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5c6d10: addresses read from its body (D18) */
-#define ADDR_6AD46C 0x656f74
-#define ADDR_6AD434 0x656f3c
-#define ADDR_6AD454 0x656f5c
 #define ADDR_14B5A24 0x145a984
 #define ADDR_14B5A28 0x145a988
 #define ADDR_14B5A2C 0x145a98c
@@ -72,9 +72,6 @@ void __cdecl d2_DestroyForm(int);
 #define ADDR_14B5A80 0x145a9e0
 #define ADDR_14B5A84 0x145a9e4
 #else
-#define ADDR_6AD46C 0x6ad46c
-#define ADDR_6AD434 0x6ad434
-#define ADDR_6AD454 0x6ad454
 #define ADDR_14B5A24 0x14b5a24
 #define ADDR_14B5A28 0x14b5a28
 #define ADDR_14B5A2C 0x14b5a2c
@@ -103,7 +100,7 @@ void __cdecl d2_RunBlutracheDialog(char* entity)
 	int val;
 
 	if (*(unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_flags & 0x10) {
-		d3snd_PlaySoundEffect(-7, 0, (char*) ADDR_6AD46C, -1);
+		d3snd_PlaySoundEffect(-7, 0, str_RAUSWURF, -1);
 		d2_ShowGreenMessageBox(*(int*) ADDR_14B5A24, *(int*) ADDR_14B5A28, 0);
 		return;
 	}
@@ -119,7 +116,7 @@ void __cdecl d2_RunBlutracheDialog(char* entity)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	dialog = d2_LoadForm(0, 0, (char*) ADDR_6AD434);
+	dialog = d2_LoadForm(0, 0, str_Locations_zigeuner_blutrache);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dialog);
 	d2_SetForm(dialog, 0);
@@ -167,7 +164,7 @@ void __cdecl d2_RunBlutracheDialog(char* entity)
 					pkt.target_id = *(int*) (target + 4);
 					cm_SendCopyEntityData(&pkt);
 					io_FormatTextBuffer(text, 0x41da, 0x41c1);
-					sprintf(buf, (char*) ADDR_6AD454, val);
+					sprintf(buf, str_WAHRSAGERIN_FLUCH_0_d, val);
 					d3snd_PlaySoundEffect(-7, 0, buf, -1);
 					d2_ShowModalMessageBox(text, 0);
 					d2_DialogCloseRequested = 1;

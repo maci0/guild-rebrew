@@ -1,11 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
-#if defined(REBREW_GOLD)
-#define KRAEUTER_MOVEMENT_TEXT 0x6274b8
-#define KRAEUTER_TECH_SCALE 0x5eec08
-#else
-#define KRAEUTER_MOVEMENT_TEXT 0x6a6508
-#define KRAEUTER_TECH_SCALE 0x665eb0
-#endif
+extern double dbl_inv_90;
+extern char str_Kraeuter[8];
 
 #include <math.h>
 #include <string.h>
@@ -107,7 +102,7 @@ void __cdecl he_RunKraeuter(char* action)
 			for (i = 0; i < *(unsigned char*) (action + 0xac); i++) {
 				if (gm_LookupEntityRecordById(((int*) (action + 0x8c))[i])) {
 					cm_SendCancelCharacterActions(((int*) (action + 0x8c))[i]);
-					ch_StartMovement(((int*) (action + 0x8c))[i], nearest->entity_id.s32, -1, 0, 0, (char*) KRAEUTER_MOVEMENT_TEXT);
+					ch_StartMovement(((int*) (action + 0x8c))[i], nearest->entity_id.s32, -1, 0, 0, str_Kraeuter);
 				}
 			}
 			*(int*) (action + 0x70) = *(int*) (action + 0x70) + 1;
@@ -146,7 +141,7 @@ void __cdecl he_RunKraeuter(char* action)
 				if (gm_LookupEntityRecordById(((int*) (action + 0x8c))[i])) {
 					found |= 1;
 					cm_SendCancelCharacterActions(((int*) (action + 0x8c))[i]);
-					ch_StartMovement(((int*) (action + 0x8c))[i], e->entity_id.s32, *(int*) (action + 0xb0), 0, 0, (char*) KRAEUTER_MOVEMENT_TEXT);
+					ch_StartMovement(((int*) (action + 0x8c))[i], e->entity_id.s32, *(int*) (action + 0xb0), 0, 0, str_Kraeuter);
 				}
 			}
 			if (found) {
@@ -186,11 +181,11 @@ void __cdecl he_RunKraeuter(char* action)
 			}
 			win = gm_GetSeason(&gm_GameTime);
 			if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*v9].category == 0x20) {
-				scale = (double) gm_GetBuildingTechEffect(v9, 0x1e, 1) * *(double*) KRAEUTER_TECH_SCALE + 1.0;
+				scale = (double) gm_GetBuildingTechEffect(v9, 0x1e, 1) * dbl_inv_90 + 1.0;
 				t = gm_RandomMod(6) & 0xffff;
 				t = ((double) ((t + 9) * *(unsigned char*) (action + 0xac)) * scale);
 			} else {
-				scale = (double) gm_GetBuildingTechEffect(v9, 0xb, 1) * *(double*) KRAEUTER_TECH_SCALE + 1.0;
+				scale = (double) gm_GetBuildingTechEffect(v9, 0xb, 1) * dbl_inv_90 + 1.0;
 				t = gm_RandomMod(6) & 0xffff;
 				t = ((double) ((t + 9) * *(unsigned char*) (action + 0xac)) * scale);
 			}
@@ -227,7 +222,7 @@ void __cdecl he_RunKraeuter(char* action)
 			for (i = 0; i < *(unsigned char*) (action + 0xac); i++) {
 				if (gm_LookupEntityRecordById(((int*) (action + 0x8c))[i])) {
 					cm_SendCancelCharacterActions(((int*) (action + 0x8c))[i]);
-					ch_StartMovement(((int*) (action + 0x8c))[i], e->entity_id.s32, *(int*) (action + 0xb0), 0, 0, (char*) KRAEUTER_MOVEMENT_TEXT);
+					ch_StartMovement(((int*) (action + 0x8c))[i], e->entity_id.s32, *(int*) (action + 0xb0), 0, 0, str_Kraeuter);
 				}
 			}
 			break;

@@ -23,6 +23,7 @@ extern int g_1040494;
 extern short io_ActiveCursorY;
 extern int g_102d028;
 extern int g_102d02c;
+extern int d2_DefaultFontId;
 
 char* __cdecl d2_GetResourceData(int id);
 D2_POPUP_GLYPH* __cdecl d2_GetBankEntry(char* font, int c);
@@ -95,7 +96,7 @@ void __cdecl d2_DrawFieldSliderPopup(char* f, int surf)
 	*(int*) 0xfa5f08 = x;
 	*(int*) 0xfa5f0c = y;
 	if (*(int*) (f + 0x12c) < 100000 && *(int*) (f + 0x12c) > -100000) {
-		d2_SetCurrentFont(*(int*) 0x5fe73c + 1);
+		d2_SetCurrentFont(d2_DefaultFontId + 1);
 		_itoa(*(int*) (f + 0x12c), buf, 10);
 		d2_RenderWrappedText(*(int*) 0xfa5f08, *(int*) 0xfa5f0c, g3->w, g3->h, surf, buf, 8);
 	}

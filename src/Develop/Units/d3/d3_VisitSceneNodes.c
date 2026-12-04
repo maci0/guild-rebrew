@@ -3,6 +3,7 @@ extern int g_fc52f0, d3_SceneRootSentinelTail, g_fb98f4, g_fb9598;
 extern float d3_ProjectionDist;
 extern char d3_SceneRootSentinel[];
 extern float flt_1;
+extern float d3_ViewportCenterY;
 char __cdecl d3_MatchObjectTypeMask(int, unsigned int);
 
 /* ADDRESS: GOLD 0x00438e60 */
@@ -71,8 +72,8 @@ void __cdecl d3_ProjectObjectVertices(char* object)
             for (i = count; i != 0; --i, vertex += 0x50) {
                 if (*(signed char*)(vertex + 0x4c) < 0) {
                     inverse = flt_1 / *(float*)(vertex + 8);
-                    *(float*)(vertex + 0x10) = d3_ProjectionDist * *(float*)vertex * inverse + *(float*)0xfe75fc;
-                    *(float*)(vertex + 0x14) = *(float*)0xfc2944 * *(float*)(vertex + 4) * inverse + *(float*)0xfe7604;
+                    *(float*)(vertex + 0x10) = d3_ProjectionDist * *(float*)vertex * inverse + d3_ViewportCenterX;
+                    *(float*)(vertex + 0x14) = *(float*)0xfc2944 * *(float*)(vertex + 4) * inverse + d3_ViewportCenterY;
                     *(int*)(vertex + 0x40) = *(int*)(vertex + 0x44);
                     *(float*)(vertex + 0x1c) = inverse;
                     *(float*)0xfc294c = *(float*)vertex * *(float*)vertex
@@ -93,8 +94,8 @@ void __cdecl d3_ProjectObjectVertices(char* object)
             for (i = count; i != 0; --i, vertex += 0x50) {
                 if (*(signed char*)(vertex + 0x4c) < 0) {
                     inverse = flt_1 / *(float*)(vertex + 8);
-                    *(float*)(vertex + 0x10) = d3_ProjectionDist * *(float*)vertex * inverse + *(float*)0xfe75fc;
-                    *(float*)(vertex + 0x14) = *(float*)0xfc2944 * *(float*)(vertex + 4) * inverse + *(float*)0xfe7604;
+                    *(float*)(vertex + 0x10) = d3_ProjectionDist * *(float*)vertex * inverse + d3_ViewportCenterX;
+                    *(float*)(vertex + 0x14) = *(float*)0xfc2944 * *(float*)(vertex + 4) * inverse + d3_ViewportCenterY;
                     *(int*)(vertex + 0x40) = *(int*)(vertex + 0x44);
                     *(float*)(vertex + 0x1c) = inverse;
                 }
@@ -117,8 +118,8 @@ void __cdecl d3_ProjectObjectVertices(char* object)
             if (*(signed char*)(vertex + 0x4c) < 0) {
                 inverse = flt_1 / *(float*)(vertex + 8);
                 vertex[0x42] = (unsigned char)vertex[0x46] >> 2;
-                *(float*)(vertex + 0x10) = d3_ProjectionDist * *(float*)vertex * inverse + *(float*)0xfe75fc;
-                *(float*)(vertex + 0x14) = *(float*)0xfc2944 * *(float*)(vertex + 4) * inverse + *(float*)0xfe7604;
+                *(float*)(vertex + 0x10) = d3_ProjectionDist * *(float*)vertex * inverse + d3_ViewportCenterX;
+                *(float*)(vertex + 0x14) = *(float*)0xfc2944 * *(float*)(vertex + 4) * inverse + d3_ViewportCenterY;
                 *(float*)(vertex + 0x1c) = inverse;
             }
         }

@@ -3,6 +3,9 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+extern char str_panel_infopanel_marktstand[27];
+extern char str_Handel_Handel_Transport[24];
+extern char str_Z_s_2[5];
 extern char gm_EntitySlotTable[];
 extern char str_dollar_C[];
 extern unsigned char gm_ActiveTownIndex;
@@ -275,7 +278,7 @@ int __cdecl d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 	if (f.v80 != 0) {
 		int* tp;
 
-		f.vA4 = d2_LoadForm(*(int*) 0x1040494 - 0x68, 0x106, (char*) 0x6ac3b4);
+		f.vA4 = d2_LoadForm(*(int*) 0x1040494 - 0x68, 0x106, str_panel_infopanel_marktstand);
 		tp = (int*) 0x14a56e8;
 		for (i = 0; i < 7; i++) {
 			int d;
@@ -390,7 +393,7 @@ l_after:
 
 	/* 0x5bacd6: open the panel window and select its fourth page */
 	d2_DispatchTutorialInput(0x23, (char*) buildingArg, 0, 0);
-	f.v2c = d2_LoadForm(0, 0, (char*) 0x6aa5d0);
+	f.v2c = d2_LoadForm(0, 0, str_Handel_Handel_Transport);
 	d2_CenterDialogWindows(f.v2c);
 	d2_SetForm(f.v2c, 4);
 
@@ -757,7 +760,7 @@ l_slot:
 		} while (j < f.v158);
 	}
 	if ((*(char*) (idx + 0x13) & 0x20) != 0) {
-		io_AppendText((char*) (0xde), (char*) 0x6a2f5c);
+		io_AppendText((char*) (0xde), str_Z_s_2);
 	}
 	if (e->f14 != -1) {
 		d2_CreateGuiWindow(e->f14, 0, 0x64, (int) (*(unsigned char*) (idx + 0x12)));

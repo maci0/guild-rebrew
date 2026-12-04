@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char str_Sensenmann[11];
+extern char str_sensenmann_baf[16];
 extern float d3_UnitAxisVectors[3];
 extern volatile int gm_GameTicks;
 
@@ -17,13 +19,6 @@ typedef struct
     float w;
 } VEC;
 
-#if defined(REBREW_GOLD) /* Gold twin GOLD 0x5502c0: pushes at 0x5504ce and 0x550545 */
-#define ADDR_6A5FC4 0x626f74
-#define ADDR_6A5FB4 0x626f64
-#else
-#define ADDR_6A5FC4 0x6a5fc4
-#define ADDR_6A5FB4 0x6a5fb4
-#endif
 
 /* ADDRESS: GOLDTL 0x00558370 */
 /* ADDRESS: GOLDDE 0x0053e6d0 */
@@ -95,7 +90,7 @@ int __cdecl he_SpawnSensenmann(char* action)
             dir.y = pos.y - cur.y;
             dir.z = pos.z - cur.z;
         }
-        v5 = d3_CreateSceneModelObject(0, &cur.x, &rot.x, (char *)ADDR_6A5FC4);
+        v5 = d3_CreateSceneModelObject(0, &cur.x, &rot.x, str_Sensenmann);
         *(int *)(v3 + 0xc8) = v5;
         if (v5 == 0)
             goto fail;
@@ -109,7 +104,7 @@ int __cdecl he_SpawnSensenmann(char* action)
         *(unsigned char *)(v5 + 0x214) = *(unsigned char *)(v5 + 0x214) & 0x7f;
         *(unsigned char *)(*(int *)(v3 + 0xc8) + 0x216) = *(unsigned char *)(*(int *)(v3 + 0xc8) + 0x216) | 3;
         *(unsigned char *)(*(int *)(v3 + 0xc8) + 0x217) = *(unsigned char *)(*(int *)(v3 + 0xc8) + 0x217) & 0xfe;
-        d3_ApplyObjectAnimation(*(int *)(v3 + 0xc8), (char *)ADDR_6A5FB4, 1);
+        d3_ApplyObjectAnimation(*(int *)(v3 + 0xc8), str_sensenmann_baf, 1);
         *(int *)(v3 + 0xec) = gm_GameTicks;
         d3_SelectSceneContext(savedContext, 1);
         return 1;

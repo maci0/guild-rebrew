@@ -1,5 +1,9 @@
 #include <string.h>
 #include <math.h>
+extern char str_s_A_D_i[10];
+extern char str_02i_02i[10];
+extern char str_fmt_i[3];
+extern char str_STADTWAPPEN_s[16];
 
 /*
  * Town view refresh: element teardown/rebuild plus the label texts.
@@ -271,13 +275,13 @@ void __cdecl d2_RefreshTownView(unsigned char a0, int a1)
 	d2_SelectFont(0x55);
 	gm_PackGameTime(&gm_GameTime, (char*) &fr.pos);
 	if (main_GetLanguage() == 2) {
-		sprintf(fr.text, (char*) 0x6a2e5c,
+		sprintf(fr.text, str_s_A_D_i,
 			*(int*) (0x14a5450 + gm_GetSeasonFromDate((char*) &fr.pos) * 4),
 			*(short*) ((char*) &fr.pos + 2));
 		d2_DrawDefaultFontText(*(int*) (0x1015f44 + d2_HudTopBarWindowId * 0x3cc) + 0x181,
 			     0x17, d2_ScreenSurface, fr.text, 0);
 	} else {
-		sprintf(fr.text, (char*) 0x6a2e5c,
+		sprintf(fr.text, str_s_A_D_i,
 			*(int*) (0x14a5450 + gm_GetSeasonFromDate((char*) &fr.pos) * 4),
 			*(short*) ((char*) &fr.pos + 2));
 		d2_DrawDefaultFontText(*(int*) (0x1015f44 + d2_HudTopBarWindowId * 0x3cc) + 0x195,
@@ -296,7 +300,7 @@ void __cdecl d2_RefreshTownView(unsigned char a0, int a1)
 			    * *(double*) 0x665dd0) % 0x30);
 
 	if (g_67d8d4 == g_6a25a8) {
-		sprintf(fr.text, (char*) 0x6a2e50, *(int*) 0x7f4c04 & 0xffff,
+		sprintf(fr.text, str_02i_02i, *(int*) 0x7f4c04 & 0xffff,
 			*(int*) 0x7f4c06);
 		d2_SelectFont(0x54);
 		d2_DrawWordWrappedText(g_1040494 - 0x50, 2, 0x2e, 0x14, d2_ScreenSurface,
@@ -330,7 +334,7 @@ hidden:
 		strcpy(fr.text, fr.name);
 		d2_SetLabelText(g_6a25a0, fr.text);
 	}
-	sprintf(fr.text, (char*) 0x67d444,
+	sprintf(fr.text, str_fmt_i,
 		*(int*) (0x7f4e34 + gm_LocalPlayerSlot * 0x21c));
 	d2_DrawDefaultFontText(*(int*) (0x1015f44 + d2_HudTopBarWindowId * 0x3cc) + 0x23a, 0x17,
 		     d2_ScreenSurface, fr.text, 0);
@@ -348,7 +352,7 @@ hidden:
 		if (g_6a2580 == -1) {
 			strcpy(fr.name, (char*) (0x868060 + gm_ActiveTownIndex * 0x2f4));
 			strupr(fr.name);
-			sprintf(fr.buf, (char*) 0x6a2e38, fr.name);
+			sprintf(fr.buf, str_STADTWAPPEN_s, fr.name);
 			id = d2_FindResourceByName(fr.buf);
 			if (id != -1) {
 				g_6a2580 = d2_CreateElement(

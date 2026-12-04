@@ -79,7 +79,7 @@ int __cdecl ch_DownsamplePath(char* flags, PairRun* src, PathPt* dst, char* scal
 	if (flags != 0 && (flags[4] & 0x10) != 0) {
 		step = 2;
 	} else {
-		step = (int) (12.0f / *(float*) (scale + 0x10) + 0.5f);
+		step = (12.0f / *(float*) (scale + 0x10) + 0.5f);
 		if (step < i) {
 			step = i;
 		}
@@ -88,7 +88,7 @@ int __cdecl ch_DownsamplePath(char* flags, PairRun* src, PathPt* dst, char* scal
 		p = &src->pts[i];
 		y = p->y;
 		dst[n].x = p->x;
-		dst[n].y = (unsigned char) y;
+		dst[n].y = y;
 		n++;
 		i += step;
 	}

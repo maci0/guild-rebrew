@@ -22,6 +22,7 @@ extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
 extern int g_14ce8d8;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+extern char str_privillegien_werbung1[22];
 
 int __cdecl gm_FindWerbungCandidates(char*, int*, int*);
 int __cdecl d2_LoadForm(int, int, char*);
@@ -39,11 +40,6 @@ void __cdecl d2_SetGroupVisibility(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b4720: addresses read from its body (D18) */
-#define ADDR_6ACBD4 0x6566dc
-#else
-#define ADDR_6ACBD4 0x6acbd4
-#endif
 /* ADDRESS: GOLDTL 0x005d2ec0 */
 /* ADDRESS: GOLDDE 0x005b4720 */
 int __cdecl d2_RunWerbungSelectDialog(char* a0)
@@ -60,7 +56,7 @@ int __cdecl d2_RunWerbungSelectDialog(char* a0)
 
 	res = 2;
 	gm_FindWerbungCandidates(a0, &count, ids);
-	dlg = d2_LoadForm(0, 0, (char*) ADDR_6ACBD4);
+	dlg = d2_LoadForm(0, 0, str_privillegien_werbung1);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x1ce3));

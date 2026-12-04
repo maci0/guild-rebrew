@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+extern char str_upgrade_meister_ai[19];
 extern char* lpObjektePROT;
 extern float g_664138, g_662a7c, g_662a6c;
 extern char g_67e330[];
@@ -194,14 +195,14 @@ have:
 			if (other != 0) {
 				other->f_40 = other->f_40 + amount;
 			}
-			cm_SendLogAction((char*) 0x67e31c);
+			cm_SendLogAction(str_upgrade_meister_ai);
 			building = (BUILDING_RECORD*) actor->home_building.p;
 			cm_RequestMoveCredits(-1,
 						 ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[building->filter_25.u16].entity_id,
 						 gm_ActiveTownIndex,
 						 amount);
 			cm_SendCopyEntityData(pkt2);
-			cm_SendTraceEnd((char*) 0x67e31c);
+			cm_SendTraceEnd(str_upgrade_meister_ai);
 			actor->f_1b8 = actor->f_1b8 - amount;
 		}
 	}

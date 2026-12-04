@@ -16,6 +16,10 @@ extern char* lpGebaeudePROT;
 extern unsigned short* lpObjekteINST;
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+extern char str_ai_MeisterCollectTrans_Check_um_li_li_Uhr[47];
+extern char str_ai_MeisterCollectTrans_Transporter_fuer_s_gekauf[53];
+extern char str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche[81];
+extern char str_ai_MeisterCollectTrans_Verlorener_Transporter_wi[79];
 typedef struct BuildingRow489250 { unsigned char kind; char fields[0x246]; unsigned char capacity; char tail[5]; } BuildingRow489250;
 
 int __cdecl gm_RandomMod(unsigned short);
@@ -30,22 +34,6 @@ int __cdecl sprintf(char*, char*, ...);
 
 /* Master AI: counts the transports the master already runs, then reports a
    free transporter (job 0x135/0x136) to the server. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x478120: addresses read from its body (D18) */
-#define ADDR_67E488 0x628ad8
-#define ADDR_67E438 0x628a88
-#define ADDR_67E3FC 0x628a4c
-#define ADDR_67E3A8 0x6289f8
-#elif defined(REBREW_GOLD) /* GOLD 0x489ca0: native push addresses */
-#define ADDR_67E488 0x5ff820
-#define ADDR_67E438 0x5ff7d0
-#define ADDR_67E3FC 0x5ff794
-#define ADDR_67E3A8 0x5ff740
-#else
-#define ADDR_67E488 0x67e488
-#define ADDR_67E438 0x67e438
-#define ADDR_67E3FC 0x67e3fc
-#define ADDR_67E3A8 0x67e3a8
-#endif
 /* ADDRESS: GOLDTL 0x00489250 */
 /* ADDRESS: GOLDDE 0x00478120 */
 void __cdecl ai_MeisterCollectTrans(ENTITY_SLOT* e)
@@ -72,7 +60,7 @@ void __cdecl ai_MeisterCollectTrans(ENTITY_SLOT* e)
 			return;
 		}
 		e->f_1b4.s32 = flags | 0x80;
-		sprintf(buf, (char*) ADDR_67E488, *(unsigned short*) &gm_GameTimeHour,
+		sprintf(buf, str_ai_MeisterCollectTrans_Check_um_li_li_Uhr, *(unsigned short*) &gm_GameTimeHour,
 		        g_7f4c06);
 		count = 0;
 		n136 = 0;
@@ -128,7 +116,7 @@ void __cdecl ai_MeisterCollectTrans(ENTITY_SLOT* e)
 						*(int*) (pkt + 0x60) = *(int*) (e->home_building.p + 1);
 						*(int*) (pkt + 0xa0) = -1;
 						cm_SendCopyEntityData(pkt);
-						sprintf(buf, (char*) ADDR_67E438, (char*) found + 5, e->home_building.p + 5);
+						sprintf(buf, str_ai_MeisterCollectTrans_Verlorener_Transporter_wi, (char*) found + 5, e->home_building.p + 5);
 					}
 				}
 			}
@@ -145,7 +133,7 @@ next:
 				                         *(unsigned short*) (e->home_building.p + 0x27) * 0x21c),
 				             gm_ActiveTownIndex, t);
 				cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, 0x134, 1, gm_ActiveTownIndex, 0);
-				sprintf(buf, (char*) ADDR_67E3FC, e->home_building.p + 5);
+				sprintf(buf, str_ai_MeisterCollectTrans_Transporter_fuer_s_gekauf, e->home_building.p + 5);
 				return;
 			}
 			if (n136 == 0) {
@@ -167,7 +155,7 @@ next:
 				                         *(unsigned short*) (e->home_building.p + 0x27) * 0x21c),
 				             gm_ActiveTownIndex, t);
 				cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, 0x136, 1, gm_ActiveTownIndex, 0);
-				sprintf(buf, (char*) ADDR_67E3A8, *(unsigned short*) &gm_GameTimeHour,
+				sprintf(buf, str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche, *(unsigned short*) &gm_GameTimeHour,
 				        g_7f4c06, e->home_building.p + 5);
 				e->f_1c8.s32 |= 8;
 				return;
@@ -191,7 +179,7 @@ next:
 				                         *(unsigned short*) (e->home_building.p + 0x27) * 0x21c),
 				             gm_ActiveTownIndex, t);
 				cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, id, 1, gm_ActiveTownIndex, 0);
-				sprintf(buf, (char*) ADDR_67E3A8, *(unsigned short*) &gm_GameTimeHour,
+				sprintf(buf, str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche, *(unsigned short*) &gm_GameTimeHour,
 				        g_7f4c06, e->home_building.p + 5);
 				e->f_1c8.s32 |= 8;
 				return;
@@ -209,7 +197,7 @@ next:
 			                         *(unsigned short*) (e->home_building.p + 0x27) * 0x21c),
 			             gm_ActiveTownIndex, t);
 			cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, 0x134, 1, gm_ActiveTownIndex, 0);
-			sprintf(buf, (char*) ADDR_67E3FC, e->home_building.p + 5);
+			sprintf(buf, str_ai_MeisterCollectTrans_Transporter_fuer_s_gekauf, e->home_building.p + 5);
 			return;
 		}
 		if (*(gm_SlotTableKindView + *(unsigned short*) (e->home_building.p + 0x27) * 0x21c) == 6
@@ -235,7 +223,7 @@ next:
 		cm_RequestMoveCredits(-1, *(int*) (gm_EntityIdField + *(unsigned short*) (e->home_building.p + 0x27) * 0x21c),
 		             gm_ActiveTownIndex, t);
 		cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, 0x135, 1, gm_ActiveTownIndex, 0);
-		sprintf(buf, (char*) ADDR_67E3A8, *(unsigned short*) &gm_GameTimeHour,
+		sprintf(buf, str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche, *(unsigned short*) &gm_GameTimeHour,
 		        g_7f4c06, e->home_building.p + 5);
 		e->f_1c8.s32 |= 8;
 	} else {

@@ -1,3 +1,5 @@
+extern char str_d3_CloneObject[15];
+extern char str_d3_CloneObject_lightinfo[26];
 #ifdef REBREW_GOLD
 #include <string.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -43,9 +45,9 @@ char* __cdecl d3_CloneObject(char* object)
 	src = (Obj*)object;
 	r = 0;
 	if (src) {
-	o = m_alloc(0x228, (char*)0x5fb73c);
+	o = m_alloc(0x228, str_d3_CloneObject);
 	if (*(int*) ((char*) src + 0x218) >= 5) {
-		o->light = m_alloc(0x1ac, (char*)0x5fb720);
+		o->light = m_alloc(0x1ac, str_d3_CloneObject_lightinfo);
 	}
 	d3_InitSceneObject((char*)o);
 	strcpy(o->name, src->name);

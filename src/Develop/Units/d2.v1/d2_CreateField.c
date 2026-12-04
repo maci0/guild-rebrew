@@ -1,6 +1,9 @@
 #include <stdio.h>
 
 #include "Develop/client_types.h"
+extern char str_d2_OpenInputIcon_Too_many_inputs_on_screen[49];
+extern char str_FONT[6];
+extern char str_0_ii[7];
 typedef UI_FIELD D2_CREATED_FIELD;
 // SIZE 0x160
 
@@ -57,7 +60,7 @@ int __cdecl d2_CreateField(int x, int y, int def, unsigned char flags)
 			i++;
 		} while (((D2_CREATED_FIELD*) 0xfa6020)[i].used != 0);
 		if (i > 0x7f) {
-			ReportClientMessage((char*) 0x5fe808);
+			ReportClientMessage(str_d2_OpenInputIcon_Too_many_inputs_on_screen);
 			return -1;
 		}
 	}
@@ -75,7 +78,7 @@ int __cdecl d2_CreateField(int x, int y, int def, unsigned char flags)
 	f->digits = 3;
 	f->flags = flags | 0x100;
 	f->used = 1;
-	f->font = d2_FindResourceByName((char*) 0x5fe800);
+	f->font = d2_FindResourceByName(str_FONT);
 	d2_AddRefcount(def);
 	if (flags & 2) {
 		char buf[24];
@@ -88,7 +91,7 @@ int __cdecl d2_CreateField(int x, int y, int def, unsigned char flags)
 			v /= 10;
 		}
 		f->digits = n;
-		sprintf(buf, (char*) 0x5fe7f8, f->digits);
+		sprintf(buf, str_0_ii, f->digits);
 		sprintf(buf + 8, buf, f->f140 * f->f12c);
 	}
 	if (flags & 0x80) {

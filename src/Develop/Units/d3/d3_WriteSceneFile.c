@@ -2,6 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char str_wb[3];
 extern char* g_6338c4;
 extern int g_fc52f0;
 extern int d3_SceneAmbientColor;
@@ -30,7 +31,7 @@ void __cdecl d3_WriteSceneFile(char* path, int supplied)
 
     stream = supplied;
     if (!stream) {
-        stream = vfs_Tfopen(path, (char*) 0x5f8324, *(int*) &vfs_RootDir);
+        stream = vfs_Tfopen(path, str_wb, *(int*) &vfs_RootDir);
         if (!stream)
             return;
     }

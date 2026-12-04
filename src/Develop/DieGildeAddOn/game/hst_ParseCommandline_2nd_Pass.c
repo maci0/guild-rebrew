@@ -8,6 +8,7 @@ extern int* txt_TextEntries[];
 extern int g_680748;
 extern int g_68074d;
 extern int hst_HistoryTextBase;
+extern char str_SET_cmd[5];
 
 /* Inferred helper name; the operand-homed fill is the reviewed original
  * inline assembly (see .scratch/sol/RULES.md, inline fill/copy block). */
@@ -44,7 +45,7 @@ int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
 #if defined(REBREW_GOLDDE)
 #define g_1052de0 (*(int*) 0xff7ce0)
 #define txt_TextEntries ((int**) 0x144a280)
-#define g_680748 (*(int*) 0x62ad98)
+#define g_680748 (*(int*) str_SET_cmd)
 #define g_68074d (*(int*) 0x62ad9d)
 #define hst_HistoryTextBase (*(int*) 0x62a2f0)
 #define hst_CommandNames ((char (*)[64]) 0x62a308)

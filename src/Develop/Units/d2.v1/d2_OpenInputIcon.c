@@ -1,4 +1,7 @@
 #include <stdio.h>
+extern char str_d2_OpenInputIcon_Too_many_inputs_on_screen[49];
+extern char str_FONT[6];
+extern char str_0_ii[7];
 
 typedef struct
 {
@@ -69,7 +72,7 @@ int __cdecl d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 			i++;
 		}
 		if (i > 0x7f) {
-			ReportClientMessage((char*) 0x5fe808);
+			ReportClientMessage(str_d2_OpenInputIcon_Too_many_inputs_on_screen);
 			return -1;
 		}
 	}
@@ -87,7 +90,7 @@ int __cdecl d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 	f->digits = 3;
 	f->flags = flags;
 	f->used = 1;
-	f->font = d2_FindResourceByName((char*) 0x5fe800);
+	f->font = d2_FindResourceByName(str_FONT);
 	f->def = -1;
 	f->f154 = 0;
 	id = d2_AllocGuiElement();
@@ -100,7 +103,7 @@ int __cdecl d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 			v /= 10;
 		}
 		f->digits = n;
-		sprintf(buf, (char*) 0x5fe7f8, f->digits);
+		sprintf(buf, str_0_ii, f->digits);
 		sprintf(buf + 8, buf, f->f12c * f->f140);
 		f->w = d2_CalcTextWidth(buf + 8, f->font);
 	}

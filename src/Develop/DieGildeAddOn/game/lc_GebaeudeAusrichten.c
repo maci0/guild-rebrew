@@ -4,6 +4,12 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+extern char str_sgebaeude_s_ogr[19];
+extern char str_lc_GebaeudeAusrichten_Could_not_find_any_3D_Obje[85];
+extern char str_s_sp_BAU_WIMPEL_ogr[21];
+extern char str_sonstiges_sp_WIMPEL_baf[24];
+extern char str_space_lit[2];
+extern char str_lc_GebaeudeAusrichten_Could_not_load_3D_Object_G[64];
 #pragma intrinsic(sqrt)
 
 /* Key4 view: d3_ChangeObjectTransparency takes the 4-byte colour key by value. */
@@ -82,6 +88,7 @@ extern int d2_CurrentElementId;
 extern int g_6a2590;
 extern int g_6a2594;
 extern char str_empty;
+extern char d3_GroupsPath[256];
 
 int __cdecl gm_RandomMod(int);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
@@ -167,10 +174,10 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	pTemp = (char*) f.cGruppen;
 	for (f.fPruef = 0.0f; f.fPruef < 128.0f; f.fPruef += 1.0f) {
 		if (f.fPruef != 0.0f) {
-			sprintf(f.cPfad, (char*) ADDR_67F0C0, (char*) 0x7e1ae0, f.cName,
+			sprintf(f.cPfad, (char*) ADDR_67F0C0, d3_GroupsPath, f.cName,
 				(char) (f.fPruef + 65.0f - 1.0f));
 		} else {
-			sprintf(f.cPfad, (char*) 0x67f0ac, (char*) 0x7e1ae0, f.cName);
+			sprintf(f.cPfad, str_sgebaeude_s_ogr, d3_GroupsPath, f.cName);
 		}
 		if (vfs_ResolvePath(f.cPfad, vfs_RootDir, vfs_RootDir, f.cTmp) != 0) {
 			strcpy(pTemp, f.cPfad);
@@ -184,7 +191,7 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		}
 	}
 	if (f.iAnzahl == 0) {
-		sprintf(f.cName, (char*) 0x6aa240, f.cPfad);
+		sprintf(f.cName, str_lc_GebaeudeAusrichten_Could_not_find_any_3D_Obje, f.cPfad);
 		ReportClientMessage(f.cName);
 		return 0;
 	}
@@ -210,7 +217,7 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			continue;
 		}
 		d3_TransformPoint(pAktuell, (float*) (pAktuell + 0x4c), f.fPos);
-		sprintf(f.cBafPfad, (char*) 0x6aa228, (char*) 0x7e1ae0);
+		sprintf(f.cBafPfad, str_s_sp_BAU_WIMPEL_ogr, d3_GroupsPath);
 		pTemp = d3_LoadObjectFile(f.cBafPfad, 0, 0);
 		f.pObjekte[i] = pTemp;
 		d3_ObjectNoopStub(pTemp);
@@ -229,7 +236,7 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			f.fAbstand = fDistanz;
 			f.pPrev = pTemp;
 		}
-		d3_ApplyObjectAnimation(pTemp, (char*) 0x6a2eb8, 1);
+		d3_ApplyObjectAnimation(pTemp, str_sonstiges_sp_WIMPEL_baf, 1);
 	}
 	if (f.pPrev == 0) {
 		d2_ShowModalMessageBox((char*) g_14ab2e0, 0);
@@ -266,7 +273,7 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				d3_ComputeObjectYawToTarget(f.fObjektPos, pNaechster);
 				d3_SetObjectRotation(pAktuell, f.fObjektPos);
 				d3_AlignObjectToTerrain(pAktuell, f.iRot, 0);
-				d2_ShowStatusBanner((char*) 0x677c94);
+				d2_ShowStatusBanner(str_space_lit);
 				if (f.iRot != 1) {
 					d3_SetSubtreeColor(pAktuell, 0x40, 0xc0, 0x40);
 					f.iRot = 1;
@@ -325,7 +332,7 @@ platzieren:
 			}
 		}
 		else if (pNaechster == f.pPrev) {
-			d2_ShowStatusBanner((char*) 0x677c94);
+			d2_ShowStatusBanner(str_space_lit);
 			if (f.iRot != 1) {
 				d3_SetSubtreeColor(pAktuell, 0x40, 0xc0, 0x40);
 				f.iRot = 1;
@@ -412,7 +419,7 @@ platzieren:
 	return f.iErgebnis;
 
 laden_fehlgeschlagen:
-	sprintf(f.cName, (char*) 0x6aa1e8, f.cPfad);
+	sprintf(f.cName, str_lc_GebaeudeAusrichten_Could_not_load_3D_Object_G, f.cPfad);
 	ReportClientMessage(f.cName);
 	for (i = 0; i < f.iTreffer; i++) {
 		if (f.pObjekte[i] != 0) {

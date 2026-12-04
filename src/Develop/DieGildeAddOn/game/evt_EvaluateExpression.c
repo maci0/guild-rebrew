@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+extern char str_and[3];
 
 /* SIZE 0x64 */
 struct tok_428800 {
@@ -83,12 +84,12 @@ int __cdecl evt_EvaluateExpression(char* pEnd)
 				break;
 			}
 			if (pEnd != 0) {
-				p = evt_FindLogicalOp(*(char**) (evt_CurrentScript + 0x118), 0x679680, pEnd);
+				p = evt_FindLogicalOp(*(char**) (evt_CurrentScript + 0x118), (int) str_and, pEnd);
 				if (p != 0 && p < pEnd) {
 					value = n = evt_EvaluateExpression(p);
 				}
 			} else {
-				p = evt_FindLogicalOp(*(char**) (evt_CurrentScript + 0x118), 0x679680,
+				p = evt_FindLogicalOp(*(char**) (evt_CurrentScript + 0x118), (int) str_and,
 						*(char**) (evt_CurrentScript + 0x11c) + *(int*) (evt_CurrentScript + 0x120));
 				if (p != 0) {
 					value = n = evt_EvaluateExpression(p);

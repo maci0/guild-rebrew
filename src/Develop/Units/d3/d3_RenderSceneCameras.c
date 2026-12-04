@@ -1,4 +1,9 @@
 #include "Develop/Units/d3/client_lighting.h"
+extern char str_Pos_6_2f_6_2f_6_2f_Radius_i_s[41];
+extern char str_Pos_6_2f_6_2f_6_2f_Ang_3_2f_3_2f_3_2f_s[57];
+extern char str_Pos_6_2f_6_2f_6_2f_Radius_i_Intensity_i_FallOff[70];
+extern char str_Pos_6_2f_6_2f_6_2f_Ang_3_2f_3_2f_3_2f_Intensity[71];
+extern char str_Pos_6_2f_6_2f_6_2f_Intensity_i_s[44];
 extern int g_1041d0c;
 void __cdecl d3_SetViewport(float, float, float, float, int, int, int, unsigned int, unsigned int);
 int __cdecl d3_SetActiveCamera(int);
@@ -52,7 +57,7 @@ void __cdecl d3_RenderSceneCameras(void)
 			switch (p[0x86]) {
 			case 0:
 				displayValue = *((float*) p + 0x1a);
-				sprintf(formatBuffer, (char*) 0x67aa40, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15),
+				sprintf(formatBuffer, str_Pos_6_2f_6_2f_6_2f_Radius_i_s, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15),
 					displayValue, p);
 				*(char*) 0x6b85a1 = 0;
 				return;
@@ -60,14 +65,14 @@ void __cdecl d3_RenderSceneCameras(void)
 			case 2:
 			case 3:
 			case 4:
-				sprintf(formatBuffer, (char*) 0x67aab8, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15),
+				sprintf(formatBuffer, str_Pos_6_2f_6_2f_6_2f_Ang_3_2f_3_2f_3_2f_s, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15),
 					(double) (*((float*) p + 0x21) * 57.2957764f), (double) (*((float*) p + 0x22) * 57.2957764f), (double) (*((float*) p + 0x23) * 57.2957764f), p);
 				*(char*) 0x6b85a1 = 0;
 				return;
 			case 5:
 			case 6:
 				displayValue = *((float*) p + 0x24);
-				sprintf(formatBuffer, (char*) 0x67aa70,
+				sprintf(formatBuffer, str_Pos_6_2f_6_2f_6_2f_Radius_i_Intensity_i_FallOff,
 				             (double) *((float*) p + 0x13), (double) *((float*) p + 0x14),
 				             (double) *((float*) p + 0x15), displayValue,
 				             (int) *((float*) p + 0x25), (double) *((float*) p + 0x26), p);
@@ -75,18 +80,18 @@ void __cdecl d3_RenderSceneCameras(void)
 				return;
 			case 7:
 				displayValue = *((float*) p + 0x25);
-				sprintf(formatBuffer, (char*) 0x67a9f8, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15),
+				sprintf(formatBuffer, str_Pos_6_2f_6_2f_6_2f_Ang_3_2f_3_2f_3_2f_Intensity, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15),
 					(double) (*((float*) p + 0x21) * 57.2957764f), (double) (*((float*) p + 0x22) * 57.2957764f), (double) (*((float*) p + 0x23) * 57.2957764f), displayValue, p);
 				break;
 			case 8:
 				if (!(*((unsigned char*) p + 0x215) & 4)) {
 					displayValue = *((float*) p + 0x25);
-					sprintf(formatBuffer, (char*) 0x67a9cc, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15), displayValue, p);
+					sprintf(formatBuffer, str_Pos_6_2f_6_2f_6_2f_Intensity_i_s, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15), displayValue, p);
 					*(char*) 0x6b85a1 = 0;
 					return;
 				}
 				displayValue = *((float*) p + 0x25);
-				sprintf(formatBuffer, (char*) 0x67a9f8, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15),
+				sprintf(formatBuffer, str_Pos_6_2f_6_2f_6_2f_Ang_3_2f_3_2f_3_2f_Intensity, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15),
 					(double) (*((float*) p + 0x21) * 57.2957764f), (double) (*((float*) p + 0x22) * 57.2957764f), (double) (*((float*) p + 0x23) * 57.2957764f), displayValue, p);
 				*(char*) 0x6b85a1 = 0;
 				return;

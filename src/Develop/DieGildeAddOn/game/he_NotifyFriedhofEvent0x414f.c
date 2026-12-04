@@ -9,8 +9,7 @@ void __cdecl io_FormatTextBuffer(void*, int, int, int, int, int, int);
 void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
 
 #if defined(REBREW_GOLD)
-#define io_MessageFormatBuf ((char*) 0x6f26c8)
-#define GRAVE_LABEL ((char*) 0x631090)
+#define GRAVE_LABEL str_empty
 #define GRAVE_ACTION_NAME(i) (((int*) 0x5eecd0)[i])
 #else
 #define GRAVE_LABEL str_empty

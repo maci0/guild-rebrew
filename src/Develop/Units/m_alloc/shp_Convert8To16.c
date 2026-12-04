@@ -1,14 +1,8 @@
 #include <string.h>
+extern unsigned short shp_HalfPixelMask16;
+extern char str_d2_shp_NewShape[16];
+extern char str_shp_Convert8To16_Converting_of_NoReadAndSkip_Sha[70];
 
-#if defined(REBREW_GOLD)
-#define SHP_CONVERT_ERROR 0x5fee50
-#define SHP_CONVERT_TAG 0x5fee3c
-#define SHP_CONVERT_MASK 0xf8a11c
-#else
-#define SHP_CONVERT_ERROR 0x67da10
-#define SHP_CONVERT_TAG 0x67d9fc
-#define SHP_CONVERT_MASK 0x100eb6c
-#endif
 
 void __cdecl ReportClientMessage(char*);
 void* __cdecl m_alloc(unsigned int, char*);
@@ -36,10 +30,10 @@ int __cdecl shp_Convert8To16(char* raw)
 
 	src = (int*) raw;
 	if (*(int*) ((char*) src + 0x26) == -1) {
-		ReportClientMessage((char*) SHP_CONVERT_ERROR);
+		ReportClientMessage(str_shp_Convert8To16_Converting_of_NoReadAndSkip_Sha);
 		return 0;
 	}
-	res = m_alloc(*(unsigned int*) ((char*) src + 0x2e) + *src, (char*) SHP_CONVERT_TAG);
+	res = m_alloc(*(unsigned int*) ((char*) src + 0x2e) + *src, str_d2_shp_NewShape);
 	memcpy(res, src, 0x32);
 	*(int*) ((char*) res + 0x26) = 0;
 	*(int*) ((char*) res + 0x2e) = 0;
@@ -64,7 +58,7 @@ int __cdecl shp_Convert8To16(char* raw)
 				flag = *((char*) src + 0xd);
 				work[j] = pal[s[8 + j]];
 				if (flag == 1) {
-					work[j] = ((work[j] >> 1) & *(unsigned short*) SHP_CONVERT_MASK);
+					work[j] = ((work[j] >> 1) & shp_HalfPixelMask16);
 				}
 			}
 			memcpy(d2 + 8, work, count * 2);

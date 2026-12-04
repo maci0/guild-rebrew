@@ -1,4 +1,5 @@
 #include <stdio.h>
+extern char str_1N1_i[9];
 
 typedef struct {
 	int icon;
@@ -84,7 +85,7 @@ void __cdecl d2_UpdateCombatUnitHud(void)
 				} else {
 					d2_SetElementValue(q->icon, 0);
 				}
-				io_FormatTextBuffer(buf, (char*) 0x68b838, *(unsigned short*) q->unit,
+				io_FormatTextBuffer(buf, str_1N1_i, *(unsigned short*) q->unit,
 					(int) (gm_GetEntityHealthRatio(q->unit) * g_662c38));
 				d2_SetLabelText(q->text, buf);
 				r = (int*) gm_GetUnitWeaponSpec(q->unit);

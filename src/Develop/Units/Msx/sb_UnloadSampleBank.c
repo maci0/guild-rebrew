@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern char sb_LogBuffer[256];
 extern int g_0063319c;
 extern int* sb_BankListHead;
 char* __cdecl sb_FindVoiceBySample(int, int*);
@@ -36,7 +37,7 @@ int __cdecl sb_UnloadSampleBank(char* target)
             else
                 sb_BankListHead = *(int**)(bank + 0x13c);
             name = target + 0x32;
-            sprintf((char*)0x1460920, "Unloading Samplebank %s ... MemUsed before unloading %d bytes.", name, I32(0x633194));
+            sprintf(sb_LogBuffer, "Unloading Samplebank %s ... MemUsed before unloading %d bytes.", name, I32(0x633194));
             for (i = 0; i < I32(bank + 0x134); i++) {
                 row = *(char**)(bank + 0x138) + i * 0x40;
                 if (*(char**)(row + 0x38)) {
@@ -59,7 +60,7 @@ int __cdecl sb_UnloadSampleBank(char* target)
                 }
             }
             I32(0x633194) += -0x144 - I32(bank + 0x134) * 0x40;
-            sprintf((char*)0x1460920, "Finished unloading Samplebank %s ... MemUsed after unloading %d bytes.", name, I32(0x633194));
+            sprintf(sb_LogBuffer, "Finished unloading Samplebank %s ... MemUsed after unloading %d bytes.", name, I32(0x633194));
             m_FreeTracked(bank);
         }
     }

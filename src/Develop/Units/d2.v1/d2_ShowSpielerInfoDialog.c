@@ -51,23 +51,17 @@ int __cdecl d2_ShowChooseProfessionDialog2(void *, void *);
 int __cdecl _ftol(void);
 int __cdecl d2_ShowTxt(int, int, char *, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b2ff0: addresses read from its body (D18) */
-#define ADDR_679794 0x62449c
-#else
-#define ADDR_679794 0x679794
-#endif
+extern char str_minus[2];
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 #define PLAYER_INFO_FLAG(id) (((D2_CONTROL_GOLD*)g_00f8f080)[(id)].value_05c)
 #define PLAYER_INFO_WIDTH(id) (((D2_CONTROL_GOLD*)g_00f8f080)[(id)].width)
 #define PLAYER_INFO_WINDOW_WIDTH (g_f8f120[d2_CurrentWindowId].width)
-#define PLAYER_INFO_EMPTY_TEXT 0x5f89d8
 #define PLAYER_INFO_PARTNER_LABEL (*(int*)0x1441f24)
 #else
 #define PLAYER_INFO_FLAG(id) (((D2_CONTROL_TL*)d2_Controls)[(id)].value_06c)
 #define PLAYER_INFO_WIDTH(id) (((D2_CONTROL_TL*)d2_Controls)[(id)].width)
 #define PLAYER_INFO_WINDOW_WIDTH (((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width)
-#define PLAYER_INFO_EMPTY_TEXT ADDR_679794
 #define PLAYER_INFO_PARTNER_LABEL g_14ad084
 #endif
 
@@ -149,11 +143,11 @@ void __cdecl d2_ShowSpielerInfoDialog(void* raw_person, int read_only)
 		io_AppendText("$5<$R%s$0<$3>$L%T$A$0>", 0x1f58, gm_CalcPersonWealth(*person));
 	} else {
 		gm_CalcPersonWealth(*person);
-		io_AppendText("$5<$R%s$0<$3>$L%s$A$0>", 0x1f58, PLAYER_INFO_EMPTY_TEXT);
+		io_AppendText("$5<$R%s$0<$3>$L%s$A$0>", 0x1f58, (int) str_minus);
 	}
 	p = gm_LookupEntityRecordById(*(int *)((char *)person + 0x5c));
 	if (ok != 0) {
-		*(unsigned short *)buf12 = *(unsigned short *)PLAYER_INFO_EMPTY_TEXT;
+		*(unsigned short *)buf12 = *(unsigned short *)str_minus;
 		io_AppendText("$5<$R%s$0<$3>$L%s$A$0>", PLAYER_INFO_PARTNER_LABEL, buf12);
 	} else if (p != 0 && *((unsigned char *)p + 8) > 0) {
 		io_FormatTextBuffer(buf12, 0x1f5f, *(unsigned short *)p);

@@ -1,19 +1,15 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/rgb.h"
+extern unsigned char shp_KeyColorBlue[3];
+extern unsigned int shp_KeyColorRedMask;
+extern char str_shp_t_GrabBit24NoRS_ShapeHeader[32];
+extern char str_shp_t_ShapeHeader[18];
 
 extern RGB_COLOR g_100f1a0;
 #define SHP_KEY_RGB g_100f1a0
 #if defined(REBREW_GOLD)
-#define SHP_MARKER_A_ADDR 0x5fed54
-#define SHP_MARKER_B_ADDR 0x5fed58
-#define SHP_TAG_OUT_ADDR 0x5fedb0
-#define SHP_TAG_TMP_ADDR 0x5fede0
 #define SHP_PITCH(p) ((unsigned short) (p))
 #else
-#define SHP_MARKER_A_ADDR 0x67d95c
-#define SHP_MARKER_B_ADDR 0x67d960
-#define SHP_TAG_OUT_ADDR 0x67d970
-#define SHP_TAG_TMP_ADDR 0x67d9a0
 #define SHP_PITCH(p) (p)
 #endif
 
@@ -48,7 +44,7 @@ unsigned int* __cdecl shp_GrabBit24NoRS(int x, int y, int width,
 	xmin = width;
 	ymax = 0;
 	ymin = height;
-	v6 = m_alloc((width * 0xc + 4) * height + 0x32, (char*) SHP_TAG_TMP_ADDR);
+	v6 = m_alloc((width * 0xc + 4) * height + 0x32, str_shp_t_GrabBit24NoRS_ShapeHeader);
 	for (row = 0; row < height; row++) {
 		for (col = 0; col < width; col++) {
 			v20 = &pixels[((y + row) * SHP_PITCH(stride) + x + col) * 3];
@@ -80,16 +76,16 @@ unsigned int* __cdecl shp_GrabBit24NoRS(int x, int y, int width,
 	*(unsigned short*) ((char*) v6 + 0x10) = ymin;
 	*(unsigned short*) ((char*) v6 + 0x12) = (xmax + 1);
 	*(unsigned short*) ((char*) v6 + 0x14) = (ymax + 1);
-	if (d2_CompareRgb((char*) SHP_MARKER_A_ADDR, black)) {
+	if (d2_CompareRgb((char*) &shp_KeyColorRedMask, black)) {
 		for (row = 0; row < height; row++) {
 			for (col = 0; col < width; col++) {
 				v20 = &pixels[((y + row) * SHP_PITCH(stride) + x + col) * 3];
-				if (!d2_CompareRgb(v20, (char*) SHP_MARKER_B_ADDR)) {
+				if (!d2_CompareRgb(v20, (char*) shp_KeyColorBlue)) {
 					xmin = col;
 					ymin = row;
 					d2_WritePixelRgb(v20, SHP_KEY_RGB.r, SHP_KEY_RGB.g, SHP_KEY_RGB.b);
 				}
-				if (!d2_CompareRgb(v20, (char*) SHP_MARKER_A_ADDR)) {
+				if (!d2_CompareRgb(v20, (char*) &shp_KeyColorRedMask)) {
 					xmax = col;
 					ymax = row;
 					d2_WritePixelRgb(v20, SHP_KEY_RGB.r, SHP_KEY_RGB.g, SHP_KEY_RGB.b);
@@ -112,7 +108,7 @@ unsigned int* __cdecl shp_GrabBit24NoRS(int x, int y, int width,
 	*(unsigned int*) ((char*) v6 + 0x2a) = 0;
 	*((char*) v6 + 0xd) = a5;
 	*(unsigned int*) ((char*) v6 + 0x26) = 0xffffffff;
-	v8 = m_alloc(*v6, (char*) SHP_TAG_OUT_ADDR);
+	v8 = m_alloc(*v6, str_shp_t_ShapeHeader);
 	memcpy(v8, v6, *v6);
 	m_FreeTracked(v6);
 	return v8;

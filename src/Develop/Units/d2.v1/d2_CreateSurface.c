@@ -1,4 +1,5 @@
 #include <string.h>
+extern char str_gfx_gfx_CreateSurface_s[24];
 
 extern int g_14ce86c;
 extern signed char g_67d91c;
@@ -14,11 +15,6 @@ int __stdcall fcn_00610011(void* device, int width, int height, int kind, int st
 /* Texture wrapper: copies the source descriptor, derives the surface format,
  * rounds the size up to the power of two the device needs and allocates.
  * The descriptor filled by the resource callback is an inferred view. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x468e70: addresses read from its body (D18) */
-#define ADDR_67D944 0x6280dc
-#else
-#define ADDR_67D944 0x67d944
-#endif
 /* ADDRESS: GOLDTL 0x004770a0 */
 /* ADDRESS: GOLDDE 0x00468e70 */
 int __cdecl d2_CreateSurface(int* src, int flags)
@@ -44,7 +40,7 @@ int __cdecl d2_CreateSurface(int* src, int flags)
 	int* cb;
 	TexDesc desc;
 
-	tex = m_alloc(0x5c, (char*) ADDR_67D944);
+	tex = m_alloc(0x5c, str_gfx_gfx_CreateSurface_s);
 	if (tex == 0) {
 		return 0;
 	}

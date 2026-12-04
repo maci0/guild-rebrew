@@ -46,19 +46,17 @@ int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_ClearRadioGroup(int); void __cdecl d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+extern int d2_PlayerStatsActiveTab;
+extern char str_Panel_player_stats[19];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5aaaa0: addresses read from its body (D18) */
-#define ADDR_6AC890 0x6563ec
 #define PLAYER_STATS_BUTTON_TEXT 0x145a1f4
-#define ADDR_77533C 0x71e45c
 #define ADDR_776AA0 0x71f840
 #define ADDR_7F4E18 0x79ceb8
 #define ADDR_778900 0x720ea0
 #define ADDR_777D14 0x7202b4
 #define ADDR_778914 0x720eb4
 #else
-#define ADDR_6AC890 0x6ac890
 #define PLAYER_STATS_BUTTON_TEXT 0x14b5294
-#define ADDR_77533C 0x77533c
 #define ADDR_776AA0 0x776aa0
 #define ADDR_7F4E18 0x7f4e18
 #define ADDR_778900 0x778900
@@ -91,7 +89,7 @@ void __cdecl d2_OpenPlayerStats(void)
 		return;
 	}
 	d2_DispatchTutorialInput(0x13, 0, 0, 0);
-	save = d2_LoadForm(0, 0, (char*) ADDR_6AC890);
+	save = d2_LoadForm(0, 0, str_Panel_player_stats);
 	d2_CenterDialogWindows(save);
 	d2_SetForm(save, 0);
 	d2_InitWindowBounds(*&d2_CurrentWindowId);
@@ -104,7 +102,7 @@ void __cdecl d2_OpenPlayerStats(void)
 	idx = d2_CreateRadioGroup(3, out[0], out[1], out[2]);
 	ofs = idx * 0x8c;
 	*(int*) (ofs + (unsigned long)&d2_RadioGroups) = *(int*) (ofs + (unsigned long)&d2_RadioGroups) | 1;
-	d2_SelectRadioGroup(idx, *(int*) ADDR_77533C);
+	d2_SelectRadioGroup(idx, d2_PlayerStatsActiveTab);
 	if (v4 == -1) {
 		d2_SetElementEnabled(out[2], 0);
 	}
@@ -184,7 +182,7 @@ void __cdecl d2_OpenPlayerStats(void)
 		if (main_RunFrameLoop((int) d2_OpenPlayerStats, 0x657c7) != 0) {
 			continue;
 		}
-		*(int*) ADDR_77533C = *(int*) (ofs + (unsigned long)&d2_RadioGroupItems);
+		d2_PlayerStatsActiveTab = *(int*) (ofs + (unsigned long)&d2_RadioGroupItems);
 		d2_ClearRadioGroup(idx);
 		d2_DestroyForm(save);
 		if (firstWindow != -1) {

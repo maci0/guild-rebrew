@@ -12,15 +12,15 @@ void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
 int __cdecl ch_MoveCharacter2Universe(char* obj, void* universe);
 char __cdecl SelectTextureSet(void* obj, void* ctx, unsigned char a, char b);
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+extern char str_ch_Move2Universe_invalid_combination_of_ids_and_2[117];
+extern char str_ch_Move2Universe_invalid_combination_of_ids_and[117];
+extern char str_ch_Move2Universe_Could_not_change_universe[49];
+extern char str_dummy_EINGANG[14];
+extern char str_ch_Move2Universe_Invalid_universe_0[43];
 void __cdecl ch_SetPosition(char* obj, float* position, int flag);
 void __cdecl d3_SelectSceneContext(int a, int b);
 void __cdecl ch_SetVisible(char* obj, int shown);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x406530: addresses read from its body (D18) */
-#define ADDR_675A40 0x6209b8
-#else
-#define ADDR_675A40 0x675a40
-#endif
 /* ADDRESS: GOLDTL 0x00407390 */
 /* ADDRESS: GOLDDE 0x00406530 */
 void __cdecl ch_Move2Universe(char* a0)
@@ -37,22 +37,22 @@ void __cdecl ch_Move2Universe(char* a0)
 	contextIndex = *(int*) (a0 + 0x30);
 	character = *(char**) (a0 + 0x14);
 	if (contextIndex < 0) {
-		ReportClientMessage((char*) ADDR_675A40);
+		ReportClientMessage(str_ch_Move2Universe_Invalid_universe_0);
 		ch_RemoveQueueEntry(action);
 		return;
 	}
 	if ((contextIndex == 0) == (*(int*) (action + 0x34) != -1)) {
 		if (contextIndex == 0) {
-			ReportClientMessage((char*) 0x6759c8);
+			ReportClientMessage(str_ch_Move2Universe_invalid_combination_of_ids_and_2);
 		} else {
-			ReportClientMessage((char*) 0x675950);
+			ReportClientMessage(str_ch_Move2Universe_invalid_combination_of_ids_and);
 		}
 		ch_RemoveQueueEntry(action);
 		return;
 	}
 	v5 = ch_MoveCharacter2Universe(character, d3_Universes + contextIndex * 0x3dc);
 	if (v5 == 0) {
-		ReportClientMessage((char*) 0x675918);
+		ReportClientMessage(str_ch_Move2Universe_Could_not_change_universe);
 		ch_RemoveQueueEntry(action);
 		return;
 	}
@@ -81,8 +81,8 @@ void __cdecl ch_Move2Universe(char* a0)
 				memcpy(name, (void*) 0x675908, 14);
 			}
 			p = d3_FindSceneObject(0, 0x100, 0, name);
-			if (p != 0 || (p = d3_FindSceneObject(0, 0x100, 0, (char*) 0x675908)) != 0
-				|| (p = d3_FindSceneObject(0, 0x100, 0, (char*) 0x675908)) != 0) {
+			if (p != 0 || (p = d3_FindSceneObject(0, 0x100, 0, str_dummy_EINGANG)) != 0
+				|| (p = d3_FindSceneObject(0, 0x100, 0, str_dummy_EINGANG)) != 0) {
 				d3_TransformPoint(p, p + 0x4c, (float*) v8);
 				ch_SetPosition(character, (float*) v8, 0);
 			}

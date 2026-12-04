@@ -24,6 +24,8 @@ extern char s_68be9c[];
 extern char s_68bea4[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+extern char str_NACHRICHTEN_HS_77[19];
+extern char str_Z_T_A[7];
 extern int d2_ObjektNameTable[];
 
 
@@ -64,16 +66,6 @@ void __cdecl he_FreeAction(char*);
 void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
 int __cdecl gm_GetMsgField(int, int*);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x554e40: 0x555442, 0x555756, 0x55586e */
-#define ADDR_6A6A4C 0x650cbc
-#define RAUBZUG_FMT_ADDR 0x6364dc
-#elif defined(REBREW_GOLD) /* Gold twin GOLD 0x566ad0: 0x5670d2, 0x5673e6, 0x5674fe */
-#define ADDR_6A6A4C 0x6279fc
-#define RAUBZUG_FMT_ADDR 0x60d22c
-#else
-#define ADDR_6A6A4C 0x6a6a4c
-#define RAUBZUG_FMT_ADDR 0x68bea4
-#endif
 /* ADDRESS: GOLDTL 0x0056ee80 */
 /* ADDRESS: GOLDDE 0x00554e40 */
 void __cdecl he_RunRaubzug(char* actionRecord)
@@ -229,7 +221,7 @@ label_1bc:
 				io_FormatTextBuffer(buf, 0x19ea, rec1, ent, *(unsigned short*) row);
 				he_PostEntityMessage(*(int*) (val + 4), *(int*) (val + 4), buf, 1, 0x5f0, s_6a6a60);
 				io_FormatTextBuffer(buf, 0x19eb, rec1, ent);
-				he_PostEntityMessage(*(int*) (row + 4), *(int*) (row + 4), buf, 1, 0x5f0, (char*) ADDR_6A6A4C);
+				he_PostEntityMessage(*(int*) (row + 4), *(int*) (row + 4), buf, 1, 0x5f0, str_NACHRICHTEN_HS_77);
 				cm_RequestTransferCurrencyNoKill(*(int*) (row + 4), *(int*) (val + 4), gm_ActiveTownIndex, ent);
 			}
 			q = (int) gm_StartFilteredEntitySearch(1, 1, *(int*) (actionRecord + 0xbc));
@@ -302,7 +294,7 @@ label_1bc:
 		h = (int) gm_QueryEntities(rec1->f_5d.s32, 2, 6, 0, 0x2a);
 		gm_EvalEntityInventoryValue((char*) rec1, req);
 		val = (*req * 0.35);
-		io_FormatTextBuffer(str, RAUBZUG_FMT_ADDR, val);
+		io_FormatTextBuffer(str, (int) str_Z_T_A, val);
 		strcat(msg, str);
 		cm_RequestMoveCredits(*(int*) (ent + 4), *(int*) (row + 4), gm_ActiveTownIndex, val);
 		cm_BeginPacketFieldDelta((int) rec1, rec1->entity_id.s32);

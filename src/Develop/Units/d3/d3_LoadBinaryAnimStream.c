@@ -1,6 +1,15 @@
 #include <string.h>
 
 extern void* vfs_RootDir; extern float g_662c6c; extern float g_6628a4;
+extern char str_Expected_EXP_DONE_in_d3_LoadBinaryAnimStream_Rea[60];
+extern char str_Expected_EXP_DONE_in_d3_LoadBinaryAnimStream_Rea_2[61];
+extern char str_Expected_EXP_EOCHUNK_in_d3_LoadBinaryAnimStream[66];
+extern char str_Inconsistent_number_of_vertices_in_d3_LoadBinary[61];
+extern char str_d3_io_b_d3_LoadBinaryAnimation_tp_veranimstream[68];
+extern char str_d3_io_b_d3_LoadBinaryAnimation_tp_veranimstream_2[69];
+extern char str_d3_io_b_d3_LoadBinaryAnimation_tp_veranimstream_3[60];
+extern char str_d3_io_b_d3_LoadBinaryAnimation_tp_veranimstream_4[49];
+extern char str_rb[3];
 
 void* __cdecl vfs_Tfopen(const char*, const char*, void*);
 int __cdecl vfs_ReadData(char*, int, int, void*);
@@ -16,15 +25,15 @@ void __cdecl CloseVfsStream(void*);
 
 
 #if defined(REBREW_GOLDDE)
-#define ANIM_STR_RB     ((char*) 0x620094)
-#define ANIM_STR_ALLOC1 ((char*) 0x626320)
-#define ANIM_STR_ALLOC2 ((char*) 0x6262e4)
-#define ANIM_STR_MSG1   ((char*) 0x6262a4)
-#define ANIM_STR_ALLOC3 ((char*) 0x626260)
-#define ANIM_STR_MSG2   ((char*) 0x626220)
-#define ANIM_STR_MSG3   ((char*) 0x6261e4)
-#define ANIM_STR_MSG4   ((char*) 0x6261a0)
-#define ANIM_STR_ALLOC4 ((char*) 0x626158)
+#define ANIM_STR_RB str_rb
+#define ANIM_STR_ALLOC1 str_d3_io_b_d3_LoadBinaryAnimation_tp_veranimstream_4
+#define ANIM_STR_ALLOC2 str_d3_io_b_d3_LoadBinaryAnimation_tp_veranimstream_3
+#define ANIM_STR_MSG1 str_Inconsistent_number_of_vertices_in_d3_LoadBinary
+#define ANIM_STR_ALLOC3 str_d3_io_b_d3_LoadBinaryAnimation_tp_veranimstream
+#define ANIM_STR_MSG2 str_Expected_EXP_DONE_in_d3_LoadBinaryAnimStream_Rea_2
+#define ANIM_STR_MSG3 str_Expected_EXP_DONE_in_d3_LoadBinaryAnimStream_Rea
+#define ANIM_STR_MSG4 str_Expected_EXP_EOCHUNK_in_d3_LoadBinaryAnimStream
+#define ANIM_STR_ALLOC4 str_d3_io_b_d3_LoadBinaryAnimation_tp_veranimstream_2
 #else
 #define ANIM_STR_RB     ((char*) 0x6750e8)
 #define ANIM_STR_ALLOC1 ((char*) 0x67ba68)

@@ -10,6 +10,7 @@ extern float g_fc5348;
 extern float g_fc2944;
 extern float d3_ProjectionDist, d3_ProjectionScaleY, d3_ViewportCenterX, g_1052bc8;
 extern int g_1042570, g_1042574, d3_ViewportRight, d3_ViewportBottom;
+extern float d3_ViewportCenterY;
 
 void __cdecl d3_TransformPointToView(char* object, char* camera, float* position, float* out);
 void __cdecl d3_TransformPointToRef(char*, char*, Vec3*, Vec3*);
@@ -45,8 +46,8 @@ unsigned char __cdecl d3_GetObjectScreenRect(char* e, int* rect)
 	if (*(int*) (e + 0x218) == 0) {
 		d3_TransformPointToView(e, d3_ActiveCamera, (float*) (e + 0x4c), v);
 		inv = 1.0f / v[2];
-		x = g_fc5348 * v[0] * inv + *(float*) 0xfe75fc;
-		y = g_fc2944 * v[1] * inv + *(float*) 0xfe7604;
+		x = g_fc5348 * v[0] * inv + d3_ViewportCenterX;
+		y = g_fc2944 * v[1] * inv + d3_ViewportCenterY;
 		r = g_fc5348 * *(float*) (e + 0x68) * inv * 0.5f;
 		rect[0] = (x - r);
 		rect[2] = (r + x);
@@ -73,12 +74,12 @@ unsigned char __cdecl d3_GetObjectScreenRect(char* e, int* rect)
 	n = 8;
 	do {
 		inv = 1.0f / p[1];
-		px = (g_fc5348 * p[-1] * inv + *(float*) 0xfe75fc);
+		px = (g_fc5348 * p[-1] * inv + d3_ViewportCenterX);
 		x0 = rect[0] < px ? rect[0] : px;
 		rect[0] = x0;
 		x1 = rect[2] > px ? rect[2] : px;
 		rect[2] = x1;
-		py = (g_fc2944 * p[0] * inv + *(float*) 0xfe7604);
+		py = (g_fc2944 * p[0] * inv + d3_ViewportCenterY);
 		y0 = rect[1] < py ? rect[1] : py;
 		rect[1] = y0;
 		y1 = rect[3] > py ? rect[3] : py;

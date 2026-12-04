@@ -1,6 +1,10 @@
 #include <stdio.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char sb_LogBuffer[256];
+extern char str_sb_LoadEntry[13];
+extern char str_sb_LoadEntry_m_alloc_schlug_fehl_fuer_s[41];
+extern char str_Variation_s_loaded_MemUsed_is_now_d_bytes[47];
 
 extern int g_0063319c;
 extern volatile int g_006333cc;
@@ -68,7 +72,7 @@ int __cdecl sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
 								rc = -1;
 							}
 						} else {
-							sprintf((char*) 0x1460920, "sb_LoadEntry: m_alloc schlug fehl f\xfcr %s", loadState->name);
+							sprintf(sb_LogBuffer, "sb_LoadEntry: m_alloc schlug fehl f\xfcr %s", loadState->name);
 						}
 					} else {
 						rc = -1;
@@ -90,7 +94,7 @@ int __cdecl sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
 							}
 							MemUsed += *(int*) (hdr2 + 8) + 0xc;
 							loadState->mem = (g_006333cc * 2 + g_006333cc) * 4 + g_006333cc;
-							sprintf((char*) 0x1460920, "Variation %s loaded ! MemUsed is now %d bytes.", loadState->name, MemUsed);
+							sprintf(sb_LogBuffer, "Variation %s loaded ! MemUsed is now %d bytes.", loadState->name, MemUsed);
 						} else {
 							m_FreeTracked(blk);
 							blk = 0;
@@ -116,11 +120,7 @@ int __cdecl sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
 	return rc;
 }
 #else
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x41f950: addresses read from its body (D18) */
-#define ADDR_6750E8 0x620094
-#else
-#define ADDR_6750E8 0x6750e8
-#endif
+extern char str_rb[3];
 /* ADDRESS: GOLDTL 0x00422ad0 */
 /* ADDRESS: GOLDDE 0x0041f950 */
 int __cdecl sb_LoadEntry(char *a0, SB_LOAD *loadState)
@@ -142,7 +142,7 @@ int __cdecl sb_LoadEntry(char *a0, SB_LOAD *loadState)
         return 0;
     if (loadState->block != 0 || a0 == 0)
         return -1;
-    f = fopen(a0 + 0x32, (char *)ADDR_6750E8);
+    f = fopen(a0 + 0x32, str_rb);
     if (f == 0)
         return -1;
     if (fseek(f, loadState->offset, 0) != 0)
@@ -161,10 +161,10 @@ int __cdecl sb_LoadEntry(char *a0, SB_LOAD *loadState)
         count = *(int *)(hdr + 4);
         if (g_6b7d70 - MemUsed < count + 0xc)
             sb_EnsureSampleMemory(count + 0xc);
-        blk = m_alloc(count + 0xc, (char *)0x678e94);
+        blk = m_alloc(count + 0xc, str_sb_LoadEntry);
         if (blk == 0)
         {
-            sprintf((char *)0x14cbae0, (char *)0x678e68, loadState->name);
+            sprintf(sb_LogBuffer, str_sb_LoadEntry_m_alloc_schlug_fehl_fuer_s, loadState->name);
             fclose(f);
             loadState->block = 0;
             return 0;
@@ -200,7 +200,7 @@ int __cdecl sb_LoadEntry(char *a0, SB_LOAD *loadState)
     size = *(int *)(hdr2 + 8);
     if (g_6b7d70 - MemUsed < size + 0xc)
         rc = sb_EnsureSampleMemory(size + 0xc);
-    blk = m_alloc(size + 0xc, (char *)0x678e94);
+    blk = m_alloc(size + 0xc, str_sb_LoadEntry);
     if (blk == 0)
     {
         fclose(f);
@@ -228,7 +228,7 @@ int __cdecl sb_LoadEntry(char *a0, SB_LOAD *loadState)
     mem_first = gm_GameTicks;
     mem_second = gm_GameTicks;
     loadState->mem = (mem_first * 2 + mem_second) * 4 + gm_GameTicks;
-    sprintf((char *)0x14cbae0, (char *)0x678e38, loadState->name, MemUsed);
+    sprintf(sb_LogBuffer, str_Variation_s_loaded_MemUsed_is_now_d_bytes, loadState->name, MemUsed);
     loadState->block = blk;
     fclose(f);
     return rc;

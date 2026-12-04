@@ -6,6 +6,7 @@ extern int gm_LocalPlayerSlot;
 extern int g_774968;
 extern int g_774978;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+extern char str_N[3];
 extern int d2_InsideBuildingActive;
 extern int main_LoopFlags;
 extern int g_6a3420;
@@ -106,7 +107,6 @@ void __cdecl d2_CenterTopLevelWindows(int);
 #define SUMMARY_PAID 0x770d18
 #define SUMMARY_TITLE_A 0x770ce6
 #define SUMMARY_GENDER 0x770b89
-#define SUMMARY_SEPARATOR 0x6024c4
 #define SUMMARY_TAX_FORMAT 0x6253b8
 #else
 #define SUMMARY_BLACK "BLACK"
@@ -120,7 +120,6 @@ void __cdecl d2_CenterTopLevelWindows(int);
 #define SUMMARY_PAID 0x7f4e38
 #define SUMMARY_TITLE_A 0x7f4e06
 #define SUMMARY_GENDER 0x7f4ca9
-#define SUMMARY_SEPARATOR 0x68112c
 #define SUMMARY_TAX_FORMAT 0x6a4340
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x527eb0: addresses read from its body (D18) */
 #define ADDR_7F4E09 0xff2538
@@ -276,7 +275,7 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 #endif
 	io_AppendText((char*) (0x2005));
 	d2_SetForm(dlg, 1);
-	io_AppendText((char*) (SUMMARY_SEPARATOR));
+	io_AppendText(str_N);
 	ent = (char*) gm_StartFilteredEntitySearch(1, 6);
 	while (ent != 0) {
 		if (*(short*) (ent + 0x27) == (short) (((unsigned short)gm_LocalPlayerSlot) & 0xffff) ||

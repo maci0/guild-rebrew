@@ -30,7 +30,7 @@ void* __cdecl ch_Create(void)
 		return p;
 	}
 	m_FreeTracked(p);
-	ReportClientMessage((char*) 0x5f12d4);
+	ReportClientMessage(str_ch_Create_Too_many_characters);
 	return 0;
 }
 unsigned char _dpad_14683c2[1822] = {

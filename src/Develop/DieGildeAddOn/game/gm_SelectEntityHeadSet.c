@@ -2,6 +2,7 @@
 extern char gm_EntityAgeField[];
 extern char gm_EntityAgeLimitField[];
 extern int gm_SlotTableKindView[768];
+extern unsigned char g_entity_type_bytes[1];
 
 
 
@@ -33,7 +34,7 @@ HEAD_SET* __cdecl gm_SelectEntityHeadSet(unsigned int entityIndex)
 	headSet = 0;
 	idx = 0;
 	entOff = entityIndex * 0x21c;
-	roleId = *(unsigned char*) (entOff + 0x7f4e04);
+	roleId = *(entOff + g_entity_type_bytes);
 	if (!roleId && *(unsigned short*) (entOff + gm_EntityAgeField) < *(float*) (entOff + gm_EntityAgeLimitField)) {
 		if (*(char*) (entOff + 0x7f4ca9)) {
 			return (HEAD_SET*) 0x690600;

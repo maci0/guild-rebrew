@@ -31,6 +31,8 @@ extern char g_7f39c0[];
 #include "Develop/Units/vfs/vfs.h"
 extern struct VFS_DIR* vfs_RootDir;
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
+extern int ls_LoadedDifficultyLevel;
+extern char str_rb[3];
 
 void* __cdecl vfs_Tfopen(const char* cpath, const char* cmode, struct VFS_DIR* root);
 void __cdecl gm_KillAllSpieler(void);
@@ -102,14 +104,8 @@ void __cdecl ch_DestroyAllCharacters(void);
 #define g_7f3a5c ((char*)0x76f9bc)
 #define g_7f39c0 ((char*)0x76f920)
 #define vfs_RootDir (*(struct VFS_DIR**)0x6333fc)
-#define ADDR_6750E8 0x5f1084
-#define ADDR_7F3A58 0x76f9b8
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x50abf0: addresses read from its body (D18) */
-#define ADDR_6750E8 0x620094
-#define ADDR_7F3A58 0x79bb78
 #else
-#define ADDR_6750E8 0x6750e8
-#define ADDR_7F3A58 0x7f3a58
 #endif
 /* ADDRESS: GOLD 0x0051c980 */
 /* ADDRESS: GOLDTL 0x00521920 */
@@ -119,7 +115,7 @@ int __cdecl ls_LoadSavegame(char* cpath)
 	void* stream;
 	int version;
 
-	stream = vfs_Tfopen(cpath, (char*) ADDR_6750E8, vfs_RootDir);
+	stream = vfs_Tfopen(cpath, str_rb, vfs_RootDir);
 	if (stream == 0) {
 		return 0;
 	}
@@ -155,7 +151,7 @@ int __cdecl ls_LoadSavegame(char* cpath)
 	ls_ReadVfsDataChecked(&g_100dc00, 0x18, 1, stream);
 	gm_SyncGameTime = gm_GameTime;
 	if (!(g_7f39c0[4] & 2)) {
-		gm_DifficultyLevel = *(int*) ADDR_7F3A58;
+		gm_DifficultyLevel = ls_LoadedDifficultyLevel;
 	}
 	if (ls_SaveVersion >= 0x10030) {
 		ls_ReadVfsDataChecked(&cut_NextCutsceneId, 4, 1, stream);

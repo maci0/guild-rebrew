@@ -1,9 +1,5 @@
 extern unsigned char g_entity_base[];
-#if defined(REBREW_GOLDDE)
-#define LAW_TARGET_NAME_FORMAT (0x653824)
-#else
-#define LAW_TARGET_NAME_FORMAT (0x6a9680)
-#endif
+extern char str_1N3[5];
 
 int __cdecl main_RunFrameLoop(void* handler, int screen_id);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -220,7 +216,7 @@ int __cdecl d2_RunLawTargetSelectDialog(unsigned char* rec, unsigned char* a2, i
 					s->label = d2_AddElementToWindow(0x98, y + 1,
 					                        ((D2_LAW_HOUSE_SLOT*) gm_EntitySlotTable)[s->id].f18c,
 					                        d2_CurrentWindowId);
-					io_FormatTextBuffer(text, LAW_TARGET_NAME_FORMAT, s->id);
+					io_FormatTextBuffer(text, (int) str_1N3, s->id);
 					name = d2_ShowTxt(0x96 - (0xa0 - width) / 2,
 					                    dy + y - 0x46, text, d2_CurrentWindowId);
 					s->name = name;

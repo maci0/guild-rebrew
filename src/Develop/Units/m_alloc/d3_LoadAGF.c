@@ -1,5 +1,16 @@
 #include <string.h>
 #include <math.h>
+extern char str_rb[3];
+extern char str_d3_io_LoadAGI_obj[19];
+extern char str_d3_io_LoadAGF_poi[19];
+extern char str_d3_io_RemoveDoubleMaterials[28];
+extern char str_d3_io_RemoveUnusedMaterials[28];
+extern char str_d3_io_LoadAGF_pol[19];
+extern char str_d3_io_Materials_bool[22];
+extern char str_d3_io_TempMat_ReOrder[23];
+extern char str_d3_io_LoadAGF_texset[22];
+extern char str_d3_io_LoadAGF_texref[22];
+extern char str_BGF[5];
 
 extern void* __cdecl m_alloc(unsigned int size, const char* tag);
 extern void __cdecl m_FreeTracked(void* ptr);
@@ -96,11 +107,6 @@ typedef struct BGF_OBJ {
 BGF_OBJ* __cdecl d3_LoadFastChunk(char*, char*, char*, int, int);
 
 #pragma optimize("y", off)
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x441920: addresses read from its body (D18) */
-#define ADDR_67AF00 0x625970
-#else
-#define ADDR_67AF00 0x67af00
-#endif
 /* ADDRESS: GOLDTL 0x0044b480 */
 /* ADDRESS: GOLDDE 0x00441920 */
 BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep,
@@ -152,7 +158,7 @@ BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int nam
 	res = 0;
 	strcpy(buf, name);
 	_strupr(buf);
-	if (!strstr(buf, (char*) ADDR_67AF00)) {
+	if (!strstr(buf, str_BGF)) {
 		goto done;
 	}
 	ok = d3_CheckVfsHeaderFlag(buf);
@@ -186,7 +192,7 @@ BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int nam
 	    add ecx, ebx
 	    rep stosb
 	}
-	stream = vfs_Tfopen(buf, (char*) 0x6750e8, *(void**) 0x6b7fdc);
+	stream = vfs_Tfopen(buf, str_rb, *(void**) 0x6b7fdc);
 	if (stream == 0) {
 		goto done;
 	}
@@ -195,7 +201,7 @@ BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int nam
 	if (hdr.anzahl_pol <= 0 || hdr.anzahl_poi <= 0) {
 		goto cleanup;
 	}
-	obj = m_alloc(0x2a4, (char*) 0x67afe0);
+	obj = m_alloc(0x2a4, str_d3_io_LoadAGI_obj);
 	res = (int) obj;
 	strncpy(obj->name, objectName, 0x3f);
 	obj->name[0x3f] = 0;
@@ -239,7 +245,7 @@ BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int nam
 
 	/* Build the transformed point array, three floats per point. */
 	obj->anzahl_punkte = hdr.anzahl_poi;
-	obj->punkte = m_alloc((hdr.anzahl_poi * 3 + 0x18) * 8, (char*) 0x67afcc);
+	obj->punkte = m_alloc((hdr.anzahl_poi * 3 + 0x18) * 8, str_d3_io_LoadAGF_poi);
 	sb = sin(*(double*) 0x662d08);
 	cb = cos(*(double*) 0x662d08);
 	sa = sin(*(double*) 0x662cc8);
@@ -260,7 +266,7 @@ BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int nam
 
 	/* Drop duplicate texture records, remapping polygon materials. */
 	if (hdr.anzahl_tex > 0) {
-		seen = m_alloc(hdr.anzahl_tex, (char*) 0x67afb0);
+		seen = m_alloc(hdr.anzahl_tex, str_d3_io_RemoveDoubleMaterials);
 		if (hdr.anzahl_tex > 0) {
 			n = 1;
 			off = 0;
@@ -290,7 +296,7 @@ BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int nam
 		m_FreeTracked(seen);
 
 		/* Drop texture records no polygon refers to. */
-		list = m_alloc(hdr.anzahl_tex, (char*) 0x67af94);
+		list = m_alloc(hdr.anzahl_tex, str_d3_io_RemoveUnusedMaterials);
 		n = hdr.anzahl_tex;
 		for (k = 0; k < hdr.anzahl_pol; k++) {
 			idx = hdr.pol[k].material;
@@ -322,7 +328,7 @@ BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int nam
 	}
 
 	obj->anzahl_polys = hdr.anzahl_pol;
-	obj->polys = m_alloc(hdr.anzahl_pol * 0x38, (char*) 0x67af80);
+	obj->polys = m_alloc(hdr.anzahl_pol * 0x38, str_d3_io_LoadAGF_pol);
 	copy_dst = obj->polys;
 	copy_src = hdr.pol;
 	copy_size = hdr.anzahl_pol * 0x38;
@@ -345,8 +351,8 @@ BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int nam
 	}
 
 	/* Compact the used texture records to the front of the header block. */
-	seen = m_alloc(hdr.anzahl_tex, (char*) 0x67af68);
-	snapshot = m_alloc(hdr.anzahl_tex * 0xe0, (char*) 0x67af50);
+	seen = m_alloc(hdr.anzahl_tex, str_d3_io_Materials_bool);
+	snapshot = m_alloc(hdr.anzahl_tex * 0xe0, str_d3_io_TempMat_ReOrder);
 	copy_dst = snapshot;
 	copy_src = hdr.tex;
 	copy_size = hdr.anzahl_tex * 0xe0;
@@ -437,7 +443,7 @@ BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int nam
 	else {
 		obj->anzahl_texnamen = hdr.anzahl_tex;
 		obj->tex_stride = 1;
-		obj->texnamen = m_alloc(hdr.anzahl_tex << 6, (char*) 0x67af38);
+		obj->texnamen = m_alloc(hdr.anzahl_tex << 6, str_d3_io_LoadAGF_texset);
 		dst = obj->texnamen;
 		for (i = 0; i < hdr.anzahl_tex; i++) {
 			p = (char*) hdr.tex + i * 0xe0;
@@ -454,7 +460,7 @@ BGF_OBJ* __cdecl d3_LoadAGF(char* name, char* objectName, char* nametab, int nam
 		}
 	}
 
-	list = m_alloc(obj->anzahl_polys, (char*) 0x67af20);
+	list = m_alloc(obj->anzahl_polys, str_d3_io_LoadAGF_texref);
 	for (i = 0; i < obj->anzahl_texnamen; i++) {
 		info = 0;
 		((unsigned char*) &info)[0] = 0xff;

@@ -1,6 +1,7 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/client_types.h"
+extern char str_BAUEN_STADT_BAUEN[18];
 typedef struct { unsigned char kind, unknown01[0x24c]; } D2_STADT_BAUEN_PROTO;
 typedef struct {
     char unknown00[4]; unsigned char kind; char unknown05[3];
@@ -84,7 +85,7 @@ void __cdecl d2_RunStadtBauenDialog(void)
 	raw = gm_GetGuildHall(1);
 	raw = *(int*) (raw + 0x5d);
 	query = gm_QueryEntities(raw, 2, 6, 0, 0x115);
-	dlg = d2_LoadForm(0, 0, (char*) 0x6aa2a8);
+	dlg = d2_LoadForm(0, 0, str_BAUEN_STADT_BAUEN);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
 	i = d2_CurrentWindowId * 0x3cc;

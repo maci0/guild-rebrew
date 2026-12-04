@@ -1,5 +1,6 @@
+extern char str_tmp[4];
 #if defined(REBREW_GOLDDE)
-#define RAW_PACKET_ALLOC_TAG ((const char*) 0x6280d8)
+#define RAW_PACKET_ALLOC_TAG str_tmp
 #else
 #define RAW_PACKET_ALLOC_TAG ((const char*) 0x67d940)
 #endif

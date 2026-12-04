@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+extern char str_he_TransportStadtStadt_character_action_not_atta[90];
 extern int d3_CurrentContextIndex;
 extern char gm_EntityIdField[];
 extern int main_FrameHandlerStack[];
@@ -6,13 +7,11 @@ extern int main_FrameHandlerStack[];
 #define TRANSPORT_ADDR_5BA910 0x5af320
 #define TRANSPORT_ADDR_7746C4 0x6f2308
 #define TRANSPORT_ADDR_7746CC 0x6f2310
-#define TRANSPORT_ADDR_6A6380 0x627330
 #define TRANSPORT_ADDR_14A6558 0x143b3f8
 #else
 #define TRANSPORT_ADDR_5BA910 0x5ba910
 #define TRANSPORT_ADDR_7746C4 0x7746c4
 #define TRANSPORT_ADDR_7746CC 0x7746cc
-#define TRANSPORT_ADDR_6A6380 0x6a6380
 #define TRANSPORT_ADDR_14A6558 0x14a6558
 #endif
 
@@ -174,7 +173,7 @@ void __cdecl he_TransportStadtStadt(char *transportEvent)
 		if (!*(int *)(v6 + 0x128) && *(int *)(transportEvent + 0xd4) > 6 &&
 		    !CompareVector3WithinTolerance((float *)(*(int *)(v6 + 0x34) + 0x4c),
 				  (float *)(transportEvent + 0xd8), 100.0f))
-			sprintf(l_msg, (char *)TRANSPORT_ADDR_6A6380,
+			sprintf(l_msg, str_he_TransportStadtStadt_character_action_not_atta,
 				*(int *)(TRANSPORT_ADDR_14A6558 + v5->type.u8 * 0x38));
 	} else {
 		__asm { int 3 }

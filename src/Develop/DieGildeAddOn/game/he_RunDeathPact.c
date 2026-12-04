@@ -44,13 +44,12 @@ typedef struct Msg578 {
 } Msg578;
 /* SIZE 0xf8 */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char str_PAKT_MIT_DEM_TOD[17];
 /* Death-pact action state machine; resolves the target entity and reports the
  * chosen announcement to the message queue. */
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55eda0: addresses read from its body (D18) */
-#define ADDR_6A7F08 0x652178
 #define ADDR_7F4E6C 0x79cf0c
 #else
-#define ADDR_6A7F08 0x6a7f08
 #define ADDR_7F4E6C 0x7f4e6c
 #endif
 /* ADDRESS: GOLDTL 0x00578ed0 */
@@ -87,7 +86,7 @@ void __cdecl he_RunDeathPact(char* event)
 					*(int*) (event + 0x70) = -1;
 					return;
 				}
-				ch_StartMovement(*(int*) (event + 0xac), *(int*) (e + 1), -1, 0, 1, (char*) ADDR_6A7F08);
+				ch_StartMovement(*(int*) (event + 0xac), *(int*) (e + 1), -1, 0, 1, str_PAKT_MIT_DEM_TOD);
 				*(int*) (event + 0x70) += 1;
 				return;
 			case 2:
@@ -158,7 +157,7 @@ found_one:
 					return;
 				}
 				ch_StartMovement(*(int*) (event + 0xac), *(int*) (*(int*) (e + 0x16c) + 1), -1, 0, 0,
-					(char*) ADDR_6A7F08);
+					str_PAKT_MIT_DEM_TOD);
 				*(int*) (event + 0x70) += 1;
 				return;
 			case 4:

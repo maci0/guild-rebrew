@@ -10,25 +10,11 @@ int __cdecl gm_SumQueryEntryValues(int, char);
 int __cdecl amt_CalcTotalOfficeSalaries(void);
 int __cdecl gm_RandomMod(int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x47fb40: addresses read from its body (D18) */
-#define ADDR_664188 0x617078
-#define ADDR_664160 0x617050
-#define ADDR_664180 0x617070
-#define ADDR_66417C 0x61706c
-#define ADDR_664178 0x617068
-#elif defined(REBREW_GOLD)
-#define ADDR_664188 0x5ecf00
-#define ADDR_664160 0x5eced8
-#define ADDR_664180 0x5ecef8
-#define ADDR_66417C 0x5ecef0
-#define ADDR_664178 0x5eceec
-#else
-#define ADDR_664188 0x664188
-#define ADDR_664160 0x664160
-#define ADDR_664180 0x664180
-#define ADDR_66417C 0x66417c
-#define ADDR_664178 0x664178
-#endif
+extern double dbl_0_66;
+extern float flt_0_22;
+extern float flt_0_33;
+extern float flt_0_44;
+extern float flt_0_66;
 /* ADDRESS: GOLDTL 0x00490c90 */
 /* ADDRESS: GOLDDE 0x0047fb40 */
 int __cdecl ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
@@ -48,12 +34,12 @@ int __cdecl ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
 		gm_GetLawEntry(9, v5);
 		levelRatio = gm_GetBuildingLevelRatio();
 		rangeSpan = v5[2] - v5[1];
-		if (levelRatio < *(float*) ADDR_664188) {
-			scaledVal = (float) rangeSpan * *(float*) ADDR_664160 + v5[1];
-		} else if (levelRatio < *(double*) ADDR_664180) {
-			scaledVal = (float) rangeSpan * *(float*) ADDR_66417C + v5[1];
+		if (levelRatio < flt_0_33) {
+			scaledVal = (float) rangeSpan * flt_0_22 + v5[1];
+		} else if (levelRatio < dbl_0_66) {
+			scaledVal = (float) rangeSpan * flt_0_44 + v5[1];
 		} else {
-			scaledVal = (float) rangeSpan * *(float*) ADDR_664178 + v5[1];
+			scaledVal = (float) rangeSpan * flt_0_66 + v5[1];
 		}
 		targetVal = scaledVal;
 		if (mode != 1 && mode != 2 && mode != 3 && mode != 5) {

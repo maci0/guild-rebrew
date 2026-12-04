@@ -1,10 +1,4 @@
-#if defined(REBREW_GOLD)
-#define NETWORK_SAVE_READ_MODE 0x5f1084
-#elif defined(REBREW_GOLDDE)
-#define NETWORK_SAVE_READ_MODE 0x620094
-#else
-#define NETWORK_SAVE_READ_MODE 0x6750e8
-#endif
+extern char str_rb[3];
 
 /* Loads the network savegame header and publishes the net slot record. */
 
@@ -83,7 +77,7 @@ int __cdecl ls_LoadNetworkSaveHeader(void)
 
 	if (d2_RunLoadNetworkGameDialog()) {
 		sprintf(path, g_6a1ea4, g_7e21a0);
-		f = vfs_Tfopen(path, (char*) NETWORK_SAVE_READ_MODE, (struct VFS_DIR*) vfs_RootDir);
+		f = vfs_Tfopen(path, str_rb, (struct VFS_DIR*) vfs_RootDir);
 		if (f != 0) {
 			ls_LoadSavegameHeader(f, hdr);
 			gm_PlayerCount = hdr[0x31];

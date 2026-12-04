@@ -1,3 +1,4 @@
+extern char str_Panel_Panel_AP[15];
 extern int __cdecl d2_LoadForm(int a, int b, char *name);
 extern int d2_CurrentElementId;
 extern int d2_DialogButtonAction;
@@ -22,7 +23,7 @@ void __cdecl d2_ShowApPanel(void)
 	int* p;
 	int* q;
 
-	dlg = d2_LoadForm(0, 0, (char *) 0x6ac6b4);
+	dlg = d2_LoadForm(0, 0, str_Panel_Panel_AP);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x1ef9));

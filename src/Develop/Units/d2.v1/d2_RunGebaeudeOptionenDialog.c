@@ -110,6 +110,7 @@ void __cdecl d2_RunTechTreeDialog(int a, int b);
 void __cdecl d2_ShowSellGebaeudeDialog(char* a);
 void __cdecl d2_ShowRenovationDialog(unsigned char* a);
 #include "Develop/DieGildeAddOn/game/spiel.h"
+extern char str_Panel_gebaeude_optionen_pergament[34];
 void __cdecl d2_RunRoomUpgradeDialog(unsigned char* a);
 void __cdecl d2_RunBuildingUpgradeDialog(unsigned char* a);
 void __cdecl d2_RunSellGebaeudeDialog(char* a);
@@ -117,11 +118,6 @@ void __cdecl d2_ShowTechTreeEffects(int a);
 void __cdecl d2_RunFireExtinguishDialog(char* a);
 int __cdecl main_RunFrameLoop(void* fn, int message);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a6350: addresses read from its body (D18) */
-#define ADDR_6AC690 0x6561fc
-#else
-#define ADDR_6AC690 0x6ac690
-#endif
 /* ADDRESS: GOLDTL 0x005c3f10 */
 /* ADDRESS: GOLDDE 0x005a6350 */
 void __cdecl d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
@@ -172,7 +168,7 @@ void __cdecl d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 			return;
 	}
 	v.mode = gm_GetBuildingTypeCategory((unsigned char) ent->type.c);
-	dlg = d2_LoadForm(0, 0, (char*) ADDR_6AC690);
+	dlg = d2_LoadForm(0, 0, str_Panel_gebaeude_optionen_pergament);
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	v.ptr = gm_CalculateGebaeudeValue((char *) ent, ent->f_5c.c);

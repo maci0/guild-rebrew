@@ -1,21 +1,16 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+extern float flt_0_001;
+extern float flt_0_065;
+extern char str_NACHRICHTEN_HS_84[19];
+extern char str_NACHRICHTEN_HS_85[19];
+extern char str_Schutzgeld[11];
 #if defined(REBREW_GOLDDE)
-#define SCHUTZGELD_MOVEMENT_TAG (0x64fe94)
-#define SCHUTZGELD_PAID_TAG (0x64fe80)
-#define SCHUTZGELD_REFUSAL_TAG (0x64fe6c)
-#define SCHUTZGELD_VALUE_SCALE (0x618d70)
-#define SCHUTZGELD_CHANCE_SCALE (0x61594c)
 #define SCHUTZGELD_SLOT_CLASS (0x79ce70)
 #define SCHUTZGELD_SLOT_CHANCE (0x79ce54)
 #define SCHUTZGELD_SLOT_KIND (0x79cd42)
 #define SCHUTZGELD_OWNER_FIELD (0x79cd44)
 #else
-#define SCHUTZGELD_MOVEMENT_TAG (0x6a5c24)
-#define SCHUTZGELD_PAID_TAG (0x6a5c10)
-#define SCHUTZGELD_REFUSAL_TAG (0x6a5bfc)
-#define SCHUTZGELD_VALUE_SCALE (0x665e98)
-#define SCHUTZGELD_CHANCE_SCALE (0x662a2c)
 #define SCHUTZGELD_SLOT_CLASS (0x7f4dd0)
 #define SCHUTZGELD_SLOT_CHANCE (0x7f4db4)
 #define SCHUTZGELD_SLOT_KIND ((unsigned long)&gm_SlotTableKindView)
@@ -105,7 +100,7 @@ void __cdecl he_RunSchutzgeld(char* self)
 	case 1:
 		he_AssignActionSlot((char *) p, 0, ent->entity_index.u16, self);
 		cm_SendCancelCharacterActions(ent->entity_id.s32);
-		ch_StartMovement(ent->entity_id.s32, p->entity_id.s32, -1, 0, 1, (char*) SCHUTZGELD_MOVEMENT_TAG);
+		ch_StartMovement(ent->entity_id.s32, p->entity_id.s32, -1, 0, 1, str_Schutzgeld);
 		*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
 		gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, 10, 0);
 		*(int*) (self + 0x70) = 2;
@@ -119,7 +114,7 @@ void __cdecl he_RunSchutzgeld(char* self)
 			*(int*) (self + 0x84) = cm_SendSetHE(2, self);
 			return;
 		}
-		*(int*) (self + 0xb4) = (gm_CalculateGebaeudeValue((char *) p, 100) * *(float*) SCHUTZGELD_VALUE_SCALE);
+		*(int*) (self + 0xb4) = (gm_CalculateGebaeudeValue((char *) p, 100) * flt_0_065);
 		slotofs = p->slot_index.u16 * 0x21c;
 		kind = *(unsigned char*) (slotofs + SCHUTZGELD_SLOT_KIND);
 		if (kind != 6 && kind != 7) {
@@ -131,7 +126,7 @@ void __cdecl he_RunSchutzgeld(char* self)
 			} else {
 				slotofs = p->slot_index.u16 * 0x21c;
 				if (*(unsigned char*) (slotofs + SCHUTZGELD_SLOT_CLASS) == 11 ||
-				    (threshold = *(float*) (slotofs + SCHUTZGELD_SLOT_CHANCE) * *(float*) SCHUTZGELD_CHANCE_SCALE,
+				    (threshold = *(float*) (slotofs + SCHUTZGELD_SLOT_CHANCE) * flt_0_001,
 				     threshold > gm_RandomFloat01())) {
 					*(int*) (self + 0xb8) = 1;
 				} else {
@@ -173,7 +168,7 @@ void __cdecl he_RunSchutzgeld(char* self)
 			*(int*) (self + 0x84) = cm_SendSetHE(step, self);
 			io_FormatTextBuffer(buf, 0x1a8d, p->slot_index.u16, p, *(int*) (self + 0xb4));
 			i = *(int*) (*(unsigned short*) (self + 8) * 0x21c + SCHUTZGELD_OWNER_FIELD);
-			he_PostEntityMessage(i, i, buf, 0, 0x5f3, (char*) SCHUTZGELD_PAID_TAG);
+			he_PostEntityMessage(i, i, buf, 0, 0x5f3, str_NACHRICHTEN_HS_84);
 			return;
 		}
 		if (*(int*) (self + 0xb8) != 0) {
@@ -183,7 +178,7 @@ void __cdecl he_RunSchutzgeld(char* self)
 			*(int*) (self + 0x84) = cm_SendSetHE(step, self);
 			io_FormatTextBuffer(buf, 0x1a8f, p->slot_index.u16, p);
 			i = *(int*) (*(unsigned short*) (self + 8) * 0x21c + SCHUTZGELD_OWNER_FIELD);
-			he_PostEntityMessage(i, i, buf, 0, 0x5f3, (char*) SCHUTZGELD_REFUSAL_TAG);
+			he_PostEntityMessage(i, i, buf, 0, 0x5f3, str_NACHRICHTEN_HS_85);
 			return;
 		} else {
 			*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
@@ -192,7 +187,7 @@ void __cdecl he_RunSchutzgeld(char* self)
 			*(int*) (self + 0x84) = cm_SendSetHE(step, self);
 			io_FormatTextBuffer(buf, 0x1a8e, p->slot_index.u16, p);
 			i = *(int*) (*(unsigned short*) (self + 8) * 0x21c + SCHUTZGELD_OWNER_FIELD);
-			he_PostEntityMessage(i, i, buf, 0, 0x5f3, (char*) SCHUTZGELD_REFUSAL_TAG);
+			he_PostEntityMessage(i, i, buf, 0, 0x5f3, str_NACHRICHTEN_HS_85);
 			return;
 		}
 	case 4:
@@ -205,7 +200,7 @@ void __cdecl he_RunSchutzgeld(char* self)
 		}
 		he_AssignActionSlot((char *) p, 0, ent->entity_index.u16, 0);
 		cm_SendCancelCharacterActions(ent->entity_id.s32);
-		ch_StartMovement(ent->entity_id.s32, *(int*) (self + 0xbc), *(int*) (self + 0xc0), 0, 0, (char*) SCHUTZGELD_MOVEMENT_TAG);
+		ch_StartMovement(ent->entity_id.s32, *(int*) (self + 0xbc), *(int*) (self + 0xc0), 0, 0, str_Schutzgeld);
 		*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
 		gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, 2, 0);
 		*(int*) (self + 0x70) = -1;

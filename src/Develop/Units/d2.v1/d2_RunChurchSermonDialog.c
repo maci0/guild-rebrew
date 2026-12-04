@@ -60,6 +60,7 @@ extern volatile int gm_GameTicks;
 extern int d2_DialogButtonAction;
 extern int gm_TargetPersonTypeMask;
 extern int g_66601c;
+extern char g_6811b0[];
 
 unsigned short* __cdecl gm_QueryEntities(int container, int count, int arg, int arg2);
 char* __cdecl cm_GetCommandResult(int rc);
@@ -103,14 +104,14 @@ void __cdecl d2_SetElementEnabledVisibility(int, int);
 #define SERMON_ENABLED d2_SetElementEnabledVisibility
 #define SERMON_TIME gm_GameTime
 #define SERMON_CITY_ID ((*(ENTITY_SLOT**)0x6f1bf8)->entity_id.s32)
-#define SERMON_CLEAR ((char*)0x602548)
+#define SERMON_CLEAR g_6811b0
 /* Preserve the existing volatile clock contract at Gold's native address. */
-#define SERMON_TICKS (*(volatile int*)0x6333cc)
+#define SERMON_TICKS gm_GameTicks
 #define SERMON_WIDTH ((*(GOLD_GUI_WINDOW**)0x6ed980)->width)
-#define SERMON_FILES (*(char**)0x6ed918)
+#define SERMON_FILES d2_FileObjTable
 #define SERMON_PLAYER ((char*)&((ENTITY_SLOT*)0x770b80)[gm_LocalPlayerSlot])
 #define SERMON_PLAYER_ID (((ENTITY_SLOT*)0x770b80)[gm_LocalPlayerSlot].entity_id.s32)
-#define SERMON_MASK (*(int*)0x5eed68)
+#define SERMON_MASK gm_TargetPersonTypeMask
 #define SERMON_FILTER (*(int*)0x5eed6c)
 #else
 #define SERMON_FORM "Locations\\Kirche\\Predigt"

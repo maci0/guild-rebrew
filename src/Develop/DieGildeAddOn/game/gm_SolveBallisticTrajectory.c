@@ -1,4 +1,8 @@
 #include <math.h>
+extern float flt_0_0254;
+extern float flt_2_5;
+extern float flt_9_81;
+extern float flt_neg_2_5;
 extern float d3_UnitAxisVectors[3];
 extern float d3_BasisUpX;
 extern float d3_BasisUpY;
@@ -6,17 +10,6 @@ extern float d3_BasisUpZ;
 void __cdecl d3_NormalizeVector(float *);
 float __cdecl d3_WrapYawDelta(int, int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5caff0: addresses read from its body (D18) */
-#define ADDR_6660E8 0x618f78
-#define ADDR_6660E4 0x618f74
-#define ADDR_6629B0 0x6158d0
-#define ADDR_666108 0x618f98
-#else
-#define ADDR_6660E8 0x6660e8
-#define ADDR_6660E4 0x6660e4
-#define ADDR_6629B0 0x6629b0
-#define ADDR_666108 0x666108
-#endif
 /* ADDRESS: GOLDTL 0x005ea4d0 */
 /* ADDRESS: GOLDDE 0x005caff0 */
 int __cdecl gm_SolveBallisticTrajectory(void *a, void *b, void *c, void *d, void *e, void *f, void *g, void *h, void *i)
@@ -29,7 +22,7 @@ int __cdecl gm_SolveBallisticTrajectory(void *a, void *b, void *c, void *d, void
     angle = d; bearing = e; speed = f;
     velocity = g; direction = h; normal = i;
     dt = (bounds[1] - bounds[0]) * 0.5f;
-    gravity = *(float *)ADDR_6660E8;
+    gravity = flt_9_81;
     sign = 0;
     da = (bounds[3] - bounds[2]) * 0.5f;
     vector[0] = target[0] - origin[0];
@@ -40,8 +33,8 @@ int __cdecl gm_SolveBallisticTrajectory(void *a, void *b, void *c, void *d, void
     d3_NormalizeVector(vector);
     d3_NormalizeVector(horizontal);
     *bearing = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int)vector);
-    height = (float)fabs(target[1] - origin[1]) * *(float *)ADDR_6660E4;
-    distance *= *(float *)ADDR_6660E4;
+    height = (float)fabs(target[1] - origin[1]) * flt_0_0254;
+    distance *= flt_0_0254;
     if (origin[1] > target[1]) sign = 1;
     else if (origin[1] < target[1]) sign = -1;
     current_angle = bounds[3]; current_speed = bounds[0];
@@ -53,7 +46,7 @@ int __cdecl gm_SolveBallisticTrajectory(void *a, void *b, void *c, void *d, void
         if (sign == 1) time += (float)sqrt((apex + height) * (1.0f / gravity) * 2.0f);
         else if (sign == -1) time += (float)sqrt((apex - height) * (1.0f / gravity) * 2.0f);
         delta = time * cs * current_speed - distance;
-        if (delta > *(float *)ADDR_6629B0) {
+        if (delta > flt_2_5) {
             if (current_speed > bounds[0]) {
                 current_speed -= dt; dt *= 0.5f;
             } else if (current_angle > bounds[2]) {
@@ -61,7 +54,7 @@ int __cdecl gm_SolveBallisticTrajectory(void *a, void *b, void *c, void *d, void
             } else {
                 return -1;
             }
-        } else if (delta < *(float *)ADDR_666108) {
+        } else if (delta < flt_neg_2_5) {
             if (current_angle < bounds[3]) {
                 current_angle += da; da *= 0.5f;
             } else if (current_speed < bounds[1]) {

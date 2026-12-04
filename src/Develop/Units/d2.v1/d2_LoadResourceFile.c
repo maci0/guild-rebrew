@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
+extern char str_rb[3];
 typedef struct VfsEntry {
 	char name[0x30];
 	int offset;
@@ -39,7 +40,7 @@ int __cdecl d2_LoadResourceFile(char* path, char* name)
 	int save;
 	int i;
 
-	f = fopen(path, (char*) 0x6750e8);
+	f = fopen(path, str_rb);
 	fseek(f, 0, 2);
 	size = ftell(f);
 	buf = malloc(size);

@@ -3,6 +3,11 @@
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+extern char str_NACHRICHTEN_DOMIZIL_06[24];
+extern char str_NACHRICHTEN_DOMIZIL_09[24];
+extern char str_NACHRICHTEN_DOMIZIL_07[24];
+extern char str_NACHRICHTEN_DOMIZIL_08[24];
+extern char str_ASSASSIN[9];
 extern pos14_7f4c00 gm_GameTime;
 extern char* g_14b5304;
 
@@ -33,10 +38,8 @@ int __cdecl ai_FindEntityInFavorRange(unsigned short*, int, F8, float, float, in
 void __cdecl he_FreeAction(char*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55cbc0: addresses read from its body (D18) */
-#define ADDR_6A7E18 0x652088
 #define ADDR_6A7E3C 0x1000000
 #else
-#define ADDR_6A7E18 0x6a7e18
 #define ADDR_6A7E3C 0x6a7e3c
 #endif
 /* ADDRESS: GOLDTL 0x00576c90 */
@@ -80,7 +83,7 @@ void __cdecl he_RunAssassinAction(char* e)
 					*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
 					break;
 				}
-				*(int*) (e + 0xcc) = ch_StartMovement(*(int*) (p + 4), *(int*) (r + 1), -1, 0, 1, (char*) ADDR_6A7E18);
+				*(int*) (e + 0xcc) = ch_StartMovement(*(int*) (p + 4), *(int*) (r + 1), -1, 0, 1, str_ASSASSIN);
 				cm_SendSetHE(1, e);
 				break;
 			}
@@ -123,14 +126,14 @@ void __cdecl he_RunAssassinAction(char* e)
 			case 1:
 				if (gm_ApplyAssassinDamage((char *) h, (char *) q, *(int*) (e + 0xc0)) != 0) {
 					io_FormatTextBuffer(text, (char*) 0x4004, q->entity_index.u16);
-					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, (char*) 0x6a7e78);
+					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, str_NACHRICHTEN_DOMIZIL_06);
 					io_FormatTextBuffer(text, (char*) 0x4006, *(int*) (e + 0xc0) + 0x4007);
-					he_PostEntityMessage(q->entity_id.s32, -1, text, 1, 0x5fb, (char*) 0x6a7e60);
+					he_PostEntityMessage(q->entity_id.s32, -1, text, 1, 0x5fb, str_NACHRICHTEN_DOMIZIL_09);
 				} else {
 					io_FormatTextBuffer(text, (char*) 0x4005, q->entity_index.u16);
-					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, (char*) 0x6a7e48);
+					he_PostEntityMessage(h->entity_id.s32, -1, text, 1, 0x5fa, str_NACHRICHTEN_DOMIZIL_07);
 					io_FormatTextBuffer(text, (char*) 0x400a);
-					he_PostEntityMessage(q->entity_id.s32, -1, text, 1, 0x5fb, (char*) 0x6a7e60);
+					he_PostEntityMessage(q->entity_id.s32, -1, text, 1, 0x5fb, str_NACHRICHTEN_DOMIZIL_09);
 				}
 				break;
 			case 2:
@@ -162,7 +165,7 @@ void __cdecl he_RunAssassinAction(char* e)
 			*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
 			break;
 		}
-		*(int*) (e + 0xcc) = ch_StartMovement(*(int*) (e + 0xb8), *(int*) (e + 0xb0), -1, 0, 0, (char*) ADDR_6A7E18);
+		*(int*) (e + 0xcc) = ch_StartMovement(*(int*) (e + 0xb8), *(int*) (e + 0xb0), -1, 0, 0, str_ASSASSIN);
 		*(int*) (e + 0x84) = cm_SendSetHE(5, e);
 		break;
 	case 5:
@@ -275,7 +278,7 @@ state_minus:
 			cm_RequestKillSpieler(*(int*) (e + 0xb8), 1);
 		}
 		if (*(int*) (e + 0x70) == -1) {
-			he_PostEntityMessage(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (e + 8)].entity_id, -1, g_14b5304, 1, 0x5fa, (char*) 0x6a7e24);
+			he_PostEntityMessage(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (e + 8)].entity_id, -1, g_14b5304, 1, 0x5fa, str_NACHRICHTEN_DOMIZIL_08);
 		}
 	}
 	he_FreeAction(e);

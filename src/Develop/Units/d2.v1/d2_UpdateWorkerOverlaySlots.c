@@ -13,6 +13,7 @@ char* __cdecl gm_EntityAccumulate(int entity);
 void __cdecl io_FormatTextBuffer(char* buf, char* fmt, ...);
 void __cdecl d2_EnterBuildingObjekt(char* text, int a2, int a3);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int d2_WorkerOverlayCartCount;
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x4c];
@@ -26,10 +27,8 @@ typedef struct D2_CONTROL_TL {
 #endif
 extern char str_empty[];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x598930: addresses read from its body (D18) */
-#define ADDR_777CC0 0x720260
 #define ADDR_777CD0 0x720260
 #else
-#define ADDR_777CC0 0x777cc0
 #define ADDR_777CD0 0x777cd0
 #endif
 /* ADDRESS: GOLDTL 0x005b6130 */
@@ -46,7 +45,7 @@ void __cdecl d2_UpdateWorkerOverlaySlots(int panelState, int ownerName)
     int v7;
 
     v4 = 0;
-    if (*(int*) ADDR_777CC0 > 0) {
+    if (d2_WorkerOverlayCartCount > 0) {
         v7 = 0x5a;
         do {
             v3 = *(int*) (v4 * 4 + 0x777cc4);
@@ -87,7 +86,7 @@ void __cdecl d2_UpdateWorkerOverlaySlots(int panelState, int ownerName)
             }
             v4 += 1;
             v7 += 0x78;
-        } while (v4 < *(int*) ADDR_777CC0);
+        } while (v4 < d2_WorkerOverlayCartCount);
     }
 
     if (*(char*) (panelState + 0x270) == 2 && d2_DialogButtonAction == 5) {

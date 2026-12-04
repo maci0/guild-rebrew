@@ -1,4 +1,9 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+extern char str_GLOCKEN_r[10];
+extern char str_Sky_Schoen_02[14];
+extern char str_TOD_HS[8];
+extern char str_Tod_ed3[8];
+extern char str_cd2_AmKuehlenGrabe_mp3[23];
 extern int d2_SuppressOverlay;
 extern char gm_EntityIdField[];
 extern volatile int gm_GameTicks;
@@ -6,24 +11,14 @@ extern unsigned short gm_LocalPlayerSlot;
 extern char str_empty[];
 #if defined(REBREW_GOLDDE)
 #define DEATH_TIME_WORD 0x79cca4
-#define DEATH_MUSIC 0x63634c
 #define DEATH_SAMPLE_BANK 0x637900
-#define DEATH_SCENE_NAME 0x6378f8
-#define DEATH_SKY_NAME 0x6378e8
 #define DEATH_SCRIPT_NAME 0x6378cc
-#define DEATH_TRACK_NAME 0x6378c4
-#define DEATH_VOICE_NAME 0x6378b8
 #define DEATH_DIALOG_ARGUMENT 0x1450d48
 #define DEATH_FRAME_CALLBACK 0x52a150
 #else
 #define DEATH_TIME_WORD 0x7f4c04
-#define DEATH_MUSIC 0x68bd14
 #define DEATH_SAMPLE_BANK 0x68d2d0
-#define DEATH_SCENE_NAME 0x68d2c8
-#define DEATH_SKY_NAME 0x68d2b8
 #define DEATH_SCRIPT_NAME 0x68d29c
-#define DEATH_TRACK_NAME 0x68d294
-#define DEATH_VOICE_NAME 0x68d288
 #define DEATH_DIALOG_ARGUMENT 0x14abde8
 #define DEATH_FRAME_CALLBACK 0x5438c0
 #endif
@@ -102,21 +97,21 @@ void __cdecl cut_PlayDeathCutscene(void* arg)
 		}
 		i++;
 	}
-	msx_StartMusicIfAllowed((char*) DEATH_MUSIC);
+	msx_StartMusicIfAllowed(str_cd2_AmKuehlenGrabe_mp3);
 	handle = sb_LoadLocalizedSampleBank((char*) DEATH_SAMPLE_BANK, 1);
-	cut_StartSceneCutscene((char*) DEATH_SCENE_NAME);
-	d3_InitSkyLayer((char*) DEATH_SKY_NAME);
+	cut_StartSceneCutscene(str_Tod_ed3);
+	d3_InitSkyLayer(str_Sky_Schoen_02);
 	d3_BlendSceneLightingPreset(state, 0, 1.0f, 1);
 	d3_InterpolateSceneFog(0, 0, 0.0f);
 	xslot = evt_StartGfxScript((char*) DEATH_SCRIPT_NAME, str_empty);
 	r = cut_WaitForTimeoutOrInput(3000, 0, 0);
 	if (r == 0) {
-		d3snd_QueueSoundIfAllowed(-8, handle, (char*) DEATH_TRACK_NAME, 0, 0);
-		d3snd_QueueSoundIfAllowed(-8, handle, (char*) DEATH_TRACK_NAME, 2, 4000);
-		d3snd_QueueSoundIfAllowed(-8, handle, (char*) DEATH_TRACK_NAME, 3, 3000);
-		d3snd_QueueSoundIfAllowed(-8, handle, (char*) DEATH_TRACK_NAME, 4, 2000);
-		d3snd_QueueSoundIfAllowed(-8, handle, (char*) DEATH_TRACK_NAME, 5, 4000);
-		d3snd_QueueSoundIfAllowed(-8, handle, (char*) DEATH_TRACK_NAME, 6, 500);
+		d3snd_QueueSoundIfAllowed(-8, handle, str_TOD_HS, 0, 0);
+		d3snd_QueueSoundIfAllowed(-8, handle, str_TOD_HS, 2, 4000);
+		d3snd_QueueSoundIfAllowed(-8, handle, str_TOD_HS, 3, 3000);
+		d3snd_QueueSoundIfAllowed(-8, handle, str_TOD_HS, 4, 2000);
+		d3snd_QueueSoundIfAllowed(-8, handle, str_TOD_HS, 5, 4000);
+		d3snd_QueueSoundIfAllowed(-8, handle, str_TOD_HS, 6, 500);
 		state = cut_WaitForTimeoutOrInput(0x2af8, 0, 0);
 		if (state == 0) {
 			start = gm_GameTicks;
@@ -136,7 +131,7 @@ void __cdecl cut_PlayDeathCutscene(void* arg)
 			cut_WaitForTimeoutOrInput(0x2cec, 0, 0);
 		}
 	}
-	sb_PlayVoice(0, (char*) DEATH_VOICE_NAME, 1, 0x3f, 0x7f, 0, 0);
+	sb_PlayVoice(0, str_GLOCKEN_r, 1, 0x3f, 0x7f, 0, 0);
 	d2_SuppressOverlay = 0;
 	r = gm_CountChildren(obj, &yslot);
 	if (r != 0) {

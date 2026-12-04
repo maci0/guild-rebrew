@@ -5,6 +5,7 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/Error/error_message.h"
 #include "d2_plot_radius.h"
+extern char str_d2_Plot_Window_is_not_a_paintbox[34];
 
 typedef D2_FORM_RECORD Obj;
 
@@ -37,7 +38,7 @@ void __cdecl d2_Plot(int x, int y, int r, int g, int b)
 		return;
 	}
 	if (win->unk_028 == 0) {
-		ReportClientMessage((char*) 0x5feb18);
+		ReportClientMessage(str_d2_Plot_Window_is_not_a_paintbox);
 		return;
 	}
 	border = *(unsigned int*) 0x6ed97c & 0xff;

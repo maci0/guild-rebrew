@@ -1,5 +1,6 @@
 #include "Develop/Units/d3/d3_object_view_gold.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
+extern char str_d3_AddObjectDrawData[21];
 #ifdef REBREW_GOLD
 #include "Develop/Units/m_alloc/m_alloc.h"
 void __cdecl d3_ResetObjectAnimationContext(unsigned char*, int);
@@ -10,7 +11,7 @@ void __cdecl d3_AddObjectDrawData(D3_OBJECT_VIEW_GOLD* o)
     int i;
 
     if (o->f_1ec.p == 0) {
-        o->f_1ec.p = m_alloc(0x970, (char*)0x5fb708);
+        o->f_1ec.p = m_alloc(0x970, str_d3_AddObjectDrawData);
         for (i = 0; i <= 3; ++i) {
             d3_ResetObjectAnimationContext((unsigned char*)(o->f_1ec.p + i * 0x198 + 0xf4), (int)o);
         }

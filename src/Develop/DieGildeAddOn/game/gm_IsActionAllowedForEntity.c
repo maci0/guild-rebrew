@@ -4,12 +4,14 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern unsigned char* lpGebaeudePROT;
 extern char* gm_CityEntity;
+extern unsigned int gm_ActionClassMaskHi;
+extern unsigned int gm_ActionClassMaskLo;
 #if defined(REBREW_GOLD)
 #define g_action_class_lo (*(unsigned int*) 0x5eed80)
 #define g_action_class_hi (*(unsigned int*) 0x5eed84)
 #elif defined(REBREW_GOLDDE)
-#define g_action_class_lo (*(unsigned int*) 0x618f00)
-#define g_action_class_hi (*(unsigned int*) 0x618f04)
+#define g_action_class_lo gm_ActionClassMaskLo
+#define g_action_class_hi gm_ActionClassMaskHi
 #else
 #define g_action_class_lo (*(unsigned int*) 0x666030)
 #define g_action_class_hi (*(unsigned int*) 0x666034)

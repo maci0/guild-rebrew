@@ -21,16 +21,21 @@ extern int g_778d24;
 extern int g_778d20;
 extern int d2_MouseX;
 extern int d2_MouseY;
+extern int CursorOsBypass;
+extern short CursorX1;
+extern short CursorY1;
+extern short io_CursorXGold;
+extern short io_CursorYGold;
 
 void __cdecl io_SetMouseCursorPos(int x, int y);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 #define g_14ce8e8 (*(int*) 0x14673a8)
-#define io_ActiveCursorX (*(short*) 0x1467380)
-#define io_ActiveCursorY (*(short*) 0x1467382)
-#define io_PolledCursorState (*(short*) 0x14683c0)
-#define io_PolledCursorY (*(short*) 0x14683c2)
+#define io_ActiveCursorX io_CursorXGold
+#define io_ActiveCursorY io_CursorYGold
+#define io_PolledCursorState CursorX1
+#define io_PolledCursorY CursorY1
 #define g_774a74 (*(int*) 0x6f26bc)
 #define g_774a6c (*(int*) 0x6f26b4)
 #define g_774a70 (*(int*) 0x6f26b8)
@@ -40,7 +45,7 @@ void __cdecl io_SetMouseCursorPos(int x, int y);
 #define g_774a44 (*(int*) 0x6f268c)
 #define g_774a54 (*(int*) 0x6f269c)
 #define g_774a48 (*(int*) 0x6f2690)
-#define g_6772c4 (*(int*) 0x5f3240)
+#define g_6772c4 CursorOsBypass
 #define d2_MouseRightBoundary (*(int*) 0x5f3238)
 #define d2_MouseBottomBoundary (*(int*) 0x5f323c)
 #define g_6b5c80 (*(int*) 0x6310b0)

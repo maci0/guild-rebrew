@@ -139,9 +139,9 @@ unsigned char _dpad_6a2be8[4] = {
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
 void __cdecl d2_CenterTopLevelWindows(int);
-#define SCROLL_CREATE_FORM (*(int*)0x623ea8)
-#define SCROLL_CREATE_TOP (*(int*)0x623eac)
-#define SCROLL_CREATE_BOTTOM (*(int*)0x623eb0)
+#define SCROLL_CREATE_FORM d2_ScrollPergaForm
+#define SCROLL_CREATE_TOP d2_ScrollPergaTopElem
+#define SCROLL_CREATE_BOTTOM d2_ScrollPergaBottomElem
 #define SCROLL_CREATE_NAME ((char*)0x62449c)
 #define SCROLL_CREATE_CENTER d2_CenterTopLevelWindows
 #else

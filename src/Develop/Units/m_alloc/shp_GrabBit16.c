@@ -1,5 +1,7 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/rgb.h"
+extern char str_shp_t_GrabBit8_ShapeHeader[27];
+extern char str_shp_t_ShapeHeader[18];
 
 char* __cdecl m_alloc(unsigned int size, char* file);
 extern RGB_COLOR g_100f1a0;
@@ -7,14 +9,10 @@ extern RGB_COLOR g_100f1a0;
 #if defined(REBREW_GOLD)
 unsigned int __cdecl d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
 #define SHP_PACK_RGB d3_PackSurfaceRgb
-#define SHP_TAG_TMP_ADDR 0x5fee00
-#define SHP_TAG_OUT_ADDR 0x5fedb0
 #define SHP_PITCH(p) ((unsigned short) (p))
 #else
 short __cdecl d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
 #define SHP_PACK_RGB d2_PackColorForPixelFormat
-#define SHP_TAG_TMP_ADDR 0x67d9c0
-#define SHP_TAG_OUT_ADDR 0x67d970
 #define SHP_PITCH(p) (p)
 #endif
 void __cdecl m_FreeTracked(void* p);
@@ -43,7 +41,7 @@ unsigned int* __cdecl shp_GrabBit16(int x, int y, int width, int height, int src
 	y0 = 0;
 	y1 = height;
 	x1 = width;
-	shapeBuf = m_alloc(height * (width * 8 + 4) + 0x32, (char*) SHP_TAG_TMP_ADDR);
+	shapeBuf = m_alloc(height * (width * 8 + 4) + 0x32, str_shp_t_GrabBit8_ShapeHeader);
 	i = 0;
 	if (height > 0) {
 #if defined(REBREW_GOLD)
@@ -156,7 +154,7 @@ unsigned int* __cdecl shp_GrabBit16(int x, int y, int width, int height, int src
 	*(unsigned int*) (shapeBuf + 0x2a) = 0;
 	shapeBuf[0xd] = flags;
 	*(unsigned int*) (shapeBuf + 0x26) = 0xffffffff;
-	result = (unsigned int*) m_alloc(*(unsigned int*) shapeBuf, (char*) SHP_TAG_OUT_ADDR);
+	result = (unsigned int*) m_alloc(*(unsigned int*) shapeBuf, str_shp_t_ShapeHeader);
 	totalBytes = *(unsigned int*) shapeBuf;
 	memcpy(result, shapeBuf, totalBytes);
 	m_FreeTracked(shapeBuf);

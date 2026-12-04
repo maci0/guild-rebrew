@@ -36,11 +36,9 @@ void __cdecl cm_SendSetGebBesitzer(int a, int b, int c);
 void __cdecl d2_CloseActionPopup(char* e);
 
 #ifdef REBREW_GOLD
-#define OFFER_TIME 0x770ae0
 #define OFFER_OWNER_BUILDING(i) (((ENTITY_SLOT*)0x770b80)[(i)].current_building.up)
 #define OFFER_ACCEPT_ACTION 0
 #else
-#define OFFER_TIME 0x7f4c00
 #define OFFER_OWNER_BUILDING(i) (*(unsigned char**)((i)*0x21c+0x7f4e10))
 #define OFFER_ACCEPT_ACTION 2
 #endif
@@ -74,7 +72,7 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 			*(int*) (e + 0x70) = *(int*) (e + 0x70) + 1;
 			return;
 		}
-		if (gm_CompareGameTime((int*) (e + 0x52), OFFER_TIME) >= 0) {
+		if (gm_CompareGameTime((int*) (e + 0x52), (int) &gm_GameTime) >= 0) {
 			return;
 		}
 		f = 15.0f;

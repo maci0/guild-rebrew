@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/client_lighting.h"
+extern void *d3_RenderNodePool;
 
 float __cdecl d3_CalcFloorFogDistance();
 void __cdecl d3_SetFogRange(float, float);
@@ -252,7 +253,7 @@ void __cdecl d3_RenderScene(char a0, int a1)
 		if (*(int*) 0x6b8300) {
 			d3_RenderWaterFloorCells(*(int*) 0x6b8300, a1);
 		}
-		m_pool_clear(0x6b8064);
+		m_pool_clear((int) &d3_RenderNodePool);
 		g_6b8068 = 0;
 		d3_RenderSceneList();
 		d3_EndScenePass();

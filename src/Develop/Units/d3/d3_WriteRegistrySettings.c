@@ -1,4 +1,24 @@
 #include <string.h>
+extern char str_d3_screen_res_x[16];
+extern char str_d3_screen_res_y[16];
+extern char str_d3_screen_res_depth[20];
+extern char str_d3d_use_triple[15];
+extern char str_d3_max_polys[13];
+extern char str_d3_max_textures[16];
+extern char str_d3_max_mipmaps[15];
+extern char str_d3d_floortex_divider[21];
+extern char str_d3d_z_buffer_depth[19];
+extern char str_d3d_static_texture_fourcc[26];
+extern char str_d3d_windowed[13];
+extern char str_d3io_LODMode[13];
+extern char str_d3_window_width[16];
+extern char str_d3_window_height[17];
+extern char str_d3_window_x_offset[19];
+extern char str_d3_window_y_offset[19];
+extern char str_d3_window_near_z[17];
+extern char str_d3_window_far_z[16];
+extern char str_d3_window_viewdistance[23];
+extern char str_d3_registry_version[20];
 extern char str_empty[];
 int __cdecl io_OpenRegistryKey(int, int);
 void __cdecl io_WriteRegistryDword(int, char*, int);
@@ -19,17 +39,17 @@ void __cdecl d3_WriteRegistrySettings(int a1, int a2, int a3, int a4, int a5, in
 	if (sectionId == -1) {
 		return;
 	}
-	io_WriteRegistryDword(sectionId, (char*) 0x67b218, a1);
-	io_WriteRegistryDword(sectionId, (char*) 0x67b208, a2);
-	io_WriteRegistryDword(sectionId, (char*) 0x67b1f4, a3);
-	io_WriteRegistryDword(sectionId, (char*) 0x67b1e4, a4);
-	io_WriteRegistryDword(sectionId, (char*) 0x67b1d4, a6);
-	io_WriteRegistryDword(sectionId, (char*) 0x67b1c4, a7);
-	io_WriteRegistryDword(sectionId, (char*) 0x67b1b4, a8);
-	io_WriteRegistryDword(sectionId, (char*) 0x67b19c, a12);
-	io_WriteRegistryDword(sectionId, (char*) 0x67b188, a9);
-	io_WriteRegistryDword(sectionId, (char*) 0x67b16c, a10);
-	io_WriteRegistryDword(sectionId, (char*) 0x67b15c, a5);
+	io_WriteRegistryDword(sectionId, str_d3_screen_res_x, a1);
+	io_WriteRegistryDword(sectionId, str_d3_screen_res_y, a2);
+	io_WriteRegistryDword(sectionId, str_d3_screen_res_depth, a3);
+	io_WriteRegistryDword(sectionId, str_d3d_use_triple, a4);
+	io_WriteRegistryDword(sectionId, str_d3_max_polys, a6);
+	io_WriteRegistryDword(sectionId, str_d3_max_textures, a7);
+	io_WriteRegistryDword(sectionId, str_d3_max_mipmaps, a8);
+	io_WriteRegistryDword(sectionId, str_d3d_floortex_divider, a12);
+	io_WriteRegistryDword(sectionId, str_d3d_z_buffer_depth, a9);
+	io_WriteRegistryDword(sectionId, str_d3d_static_texture_fourcc, a10);
+	io_WriteRegistryDword(sectionId, str_d3d_windowed, a5);
 	lodText = buf;
 	switch (*(int*) 0x67ac90) {
 	case 1:
@@ -45,14 +65,14 @@ void __cdecl d3_WriteRegistrySettings(int a1, int a2, int a3, int a4, int a5, in
 		lodText[0] = str_empty[0];
 		break;
 	}
-	io_WriteRegistryString(sectionId, (char*) 0x67b11c, lodText);
-	io_WriteRegistryFloat(sectionId, (char*) 0x67b10c, a16);
-	io_WriteRegistryFloat(sectionId, (char*) 0x67b0f8, a17);
-	io_WriteRegistryFloat(sectionId, (char*) 0x67b0e4, a18);
-	io_WriteRegistryFloat(sectionId, (char*) 0x67b0d0, a19);
-	io_WriteRegistryFloat(sectionId, (char*) 0x67b0bc, a20);
-	io_WriteRegistryFloat(sectionId, (char*) 0x67b0ac, a21);
-	io_WriteRegistryFloat(sectionId, (char*) 0x67b094, a22);
-	io_WriteRegistryDword(sectionId, (char*) 0x67b080, 3);
+	io_WriteRegistryString(sectionId, str_d3io_LODMode, lodText);
+	io_WriteRegistryFloat(sectionId, str_d3_window_width, a16);
+	io_WriteRegistryFloat(sectionId, str_d3_window_height, a17);
+	io_WriteRegistryFloat(sectionId, str_d3_window_x_offset, a18);
+	io_WriteRegistryFloat(sectionId, str_d3_window_y_offset, a19);
+	io_WriteRegistryFloat(sectionId, str_d3_window_near_z, a20);
+	io_WriteRegistryFloat(sectionId, str_d3_window_far_z, a21);
+	io_WriteRegistryFloat(sectionId, str_d3_window_viewdistance, a22);
+	io_WriteRegistryDword(sectionId, str_d3_registry_version, 3);
 	io_CloseRegistryKey(sectionId);
 }

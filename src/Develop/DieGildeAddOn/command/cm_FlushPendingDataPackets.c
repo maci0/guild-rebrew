@@ -29,6 +29,7 @@ typedef COMMAND_STATUS_SLOT cell10;
 extern int g_aed330;
 extern CLIENT_QUEUED_PACKET g_aed740[0x8000];
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
+extern unsigned char cm_RawPacketPayloadBuf[1024];
 
 int __cdecl ahm_GetCommandPayloadSize(unsigned char*);
 
@@ -59,7 +60,7 @@ int __cdecl cm_FlushPendingDataPackets(void)
 #ifdef REBREW_GOLD
 		*(pkt99_payload*) p->data = *(pkt99_payload*) (0xa68800 + state.daten_offset);
 #elif defined(REBREW_GOLDDE)
-		*(pkt99_payload*) p->data = *(pkt99_payload*) (0xa949c0 + state.daten_offset);
+		*(pkt99_payload*) p->data = *(pkt99_payload*) (cm_RawPacketPayloadBuf + state.daten_offset);
 #else
 		*(pkt99_payload*) p->data = *(pkt99_payload*) (0xaece00 + state.daten_offset);
 #endif

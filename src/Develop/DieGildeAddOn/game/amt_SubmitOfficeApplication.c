@@ -1,6 +1,7 @@
 #include "Develop/game_structs.h"
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_data.h"
+extern char str_Amtsbewerbung[14];
 
 typedef struct { int v[6]; } OFFICE_APPLICATION_BLOCK;
 
@@ -65,16 +66,16 @@ int __cdecl amt_SubmitOfficeApplication(char* entityRecord, int officeKind)
 			} else {
 				info.owner = *(int*) (entityRecord + 4);
 				info.sel = amt_OfficeSlots[i].id;
-				cm_SendLogAction((char*) 0x60028c);
+				cm_SendLogAction(str_Amtsbewerbung);
 				res = cm_SendAssignOffice(&info);
-				cm_SendTraceEnd((char*) 0x60028c);
+				cm_SendTraceEnd(str_Amtsbewerbung);
 				return res;
 			}
 		}
 		if (flag) {
-			cm_SendLogAction((char*) 0x60028c);
+			cm_SendLogAction(str_Amtsbewerbung);
 			res = cm_SendAssignOffice(&info);
-			cm_SendTraceEnd((char*) 0x60028c);
+			cm_SendTraceEnd(str_Amtsbewerbung);
 			return res;
 		}
 	}
@@ -89,8 +90,8 @@ int __cdecl amt_SubmitOfficeApplication(char* entityRecord, int officeKind)
 	}
 	info.sel = amt_OfficeSlots[i].id;
 	info.owner = *(int*) (entityRecord + 4);
-	cm_SendLogAction((char*) 0x60028c);
+	cm_SendLogAction(str_Amtsbewerbung);
 	res = cm_SendAssignOffice(&info);
-	cm_SendTraceEnd((char*) 0x60028c);
+	cm_SendTraceEnd(str_Amtsbewerbung);
 	return res;
 }

@@ -8,6 +8,10 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 #include "Develop/DieGildeAddOn/game/game_player.h"
+extern char str_NACHRICHTEN_HS_11[19];
+extern char str_NACHRICHTEN_HS_12[19];
+extern char str_NACHRICHTEN_HS_15[19];
+extern char str_NACHRICHTEN_HS_16[19];
 extern char gm_EntityIdField[];
 
 int __cdecl cm_GetCommandStatus(int id);
@@ -17,17 +21,6 @@ void __cdecl gm_AddTime(pos14_7f4c00* when, int h, int m, int s);
 void __cdecl he_FreeAction(char* unit);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x531150: addresses read from its body (D18) */
-#define ADDR_6A59E8 0x64fc58
-#define ADDR_6A59D4 0x64fc44
-#define ADDR_6A59C0 0x64fc30
-#define ADDR_6A59AC 0x64fc1c
-#else
-#define ADDR_6A59E8 0x6a59e8
-#define ADDR_6A59D4 0x6a59d4
-#define ADDR_6A59C0 0x6a59c0
-#define ADDR_6A59AC 0x6a59ac
-#endif
 /* ADDRESS: GOLDTL 0x0054ac70 */
 /* ADDRESS: GOLDDE 0x00531150 */
 void __cdecl he_RunAction0x2c(char* action)
@@ -73,31 +66,31 @@ void __cdecl he_RunAction0x2c(char* action)
 							 *(unsigned short*) (action + 0x56), c->entity_index.u16,
 							 d->entity_index.u16, f->entity_index.u16);
 				he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, text, 0, 0x5f5,
-							 (char*) ADDR_6A59E8);
+							 str_NACHRICHTEN_HS_16);
 			}
 			if (b->entity_state.u8 == 6 || a->entity_state.u8 == 7) {
 				io_FormatTextBuffer(text, 0x1bbf, a->entity_index.u16, action + 0x52,
 							 *(unsigned short*) (action + 0x56), c->entity_index.u16,
 							 d->entity_index.u16, f->entity_index.u16);
 				he_PostEntityMessage(b->entity_id.s32, b->entity_id.s32, text, 1, 0x5f5,
-							 (char*) ADDR_6A59D4);
+							 str_NACHRICHTEN_HS_15);
 			}
 			io_FormatTextBuffer(text, 0x1bc1, b->entity_index.u16, a->entity_index.u16,
 						 action + 0x52, *(unsigned short*) (action + 0x56));
 			if (d->entity_state.u8 == 6 || d->entity_state.u8 == 7)
 				he_PostEntityMessage(d->entity_id.s32, d->entity_id.s32, text, 0, 0x5f5,
-							 (char*) ADDR_6A59C0);
+							 str_NACHRICHTEN_HS_11);
 			if (f->entity_state.u8 == 6 || f->entity_state.u8 == 7)
 				he_PostEntityMessage(f->entity_id.s32, f->entity_id.s32, text, 0, 0x5f5,
-							 (char*) ADDR_6A59C0);
+							 str_NACHRICHTEN_HS_11);
 			io_FormatTextBuffer(text, 0x1bc2, b->entity_index.u16, a->entity_index.u16,
 						 action + 0x52, *(unsigned short*) (action + 0x56));
 			if (c->entity_state.u8 == 6 || c->entity_state.u8 == 7)
 				he_PostEntityMessage(c->entity_id.s32, c->entity_id.s32, text, 0, 0x5f5,
-							 (char*) ADDR_6A59AC);
+							 str_NACHRICHTEN_HS_12);
 			if (g != 0 && (g->entity_state.u8 == 6 || g->entity_state.u8 == 7))
 				he_PostEntityMessage(g->entity_id.s32, g->entity_id.s32, text, 0, 0x5f5,
-							 (char*) ADDR_6A59AC);
+							 str_NACHRICHTEN_HS_12);
 			cm_SendSetHE(1, action);
 			return;
 		}

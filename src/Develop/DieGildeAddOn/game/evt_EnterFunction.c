@@ -1,4 +1,7 @@
 #include <string.h>
+extern char str_Could_not_allocate_symbol_out_of_memory[43];
+extern char str_evt_EnterFunction_Callstack_overflow[41];
+extern char str_evt_EnterFunction_Unknown_function[39];
 
 void __cdecl evt_LogScriptError(void*, int, char*);
 void* __cdecl evt_AllocateLocalVariable(void*, int, int, int*);
@@ -46,13 +49,6 @@ typedef struct EvtSymbol {
  * their parameters by type code (1 int, 2 byte, 6 string, 7 float) and resets
  * the interpreter's depth to the function's stack size. */
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4226a0: addresses read from its body (D18) */
-#define ADDR_679518 0x624220
-#define ADDR_6794EC 0x6241f4
-#else
-#define ADDR_679518 0x679518
-#define ADDR_6794EC 0x6794ec
-#endif
 /* ADDRESS: GOLDTL 0x00427c40 */
 /* ADDRESS: GOLDDE 0x004226a0 */
 void __cdecl evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
@@ -70,7 +66,7 @@ void __cdecl evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
 
 	pos = 0;
 	if (fn == 0) {
-		evt_LogScriptError(ip, ip->depth, (char*) ADDR_679518);
+		evt_LogScriptError(ip, ip->depth, str_evt_EnterFunction_Unknown_function);
 		return;
 	}
 	while (pos < 0x10) {
@@ -80,7 +76,7 @@ void __cdecl evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
 		pos++;
 	}
 	if (pos >= 0x10) {
-		evt_LogScriptError(ip, ip->depth, (char*) ADDR_6794EC);
+		evt_LogScriptError(ip, ip->depth, str_evt_EnterFunction_Callstack_overflow);
 		return;
 	}
 	if (pos > 0) {
@@ -116,7 +112,7 @@ void __cdecl evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
 	for (k = 0, param = fn->params, type = fn->types; k < fn->argc; k++, param++, type++) {
 		sym = evt_AllocateLocalVariable(ip, *type, 1, *param);
 		if (sym == 0) {
-			evt_LogScriptError(ip, ip->depth, (char*) 0x6794c0);
+			evt_LogScriptError(ip, ip->depth, str_Could_not_allocate_symbol_out_of_memory);
 			evt_RequestScriptExit((char*) ip);
 			return;
 		}

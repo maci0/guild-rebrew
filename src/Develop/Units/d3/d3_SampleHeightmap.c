@@ -1,5 +1,7 @@
 extern char* d3_ActiveCamera;
 extern float d3_ProjectionDist;
+extern float d3_ViewportCenterX;
+extern float d3_ViewportCenterY;
 /* ADDRESS: GOLD 0x0045f160 */
 char __cdecl d3_SampleHeightmap(float* tex, float* pt, int* outx, int* outy, float* out)
 {
@@ -53,8 +55,8 @@ char __cdecl d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* ou
 	px = (*(float*) (cam + 0x4c) - smap[0]) / smap[4];
 	py = (*(float*) (cam + 0x50) - smap[1]) / smap[5];
 	pz = (*(float*) (cam + 0x54) - smap[2]) / smap[6];
-	nx = ((float) sx - *(float*) 0xfe75fc) / d3_ProjectionDist;
-	ny = ((float) sy - *(float*) 0xfe7604) / *(float*) 0xfc2944;
+	nx = ((float) sx - d3_ViewportCenterX) / d3_ProjectionDist;
+	ny = ((float) sy - d3_ViewportCenterY) / *(float*) 0xfc2944;
 	d3_TransposeMatrix4x4((float*) (cam + 0x18c), m);
 	dx = (m[0] * nx + m[4] * ny + m[8]) / smap[4];
 	dy = (double) (m[1] * nx + m[5] * ny + m[9]) / (double) smap[5];

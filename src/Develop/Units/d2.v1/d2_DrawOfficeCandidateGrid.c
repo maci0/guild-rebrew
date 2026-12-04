@@ -1,6 +1,9 @@
 int __cdecl d2_AddWindowValueGauge();
 int __cdecl d2_AddElementToWindow();
 #include "d2_gui.h"
+extern char str_1N7[5];
+extern char str_s_1N7[8];
+extern char str_1N5[5];
 extern char str_fmt_s[];
 int __cdecl d2_SetElementEnabled();
 float __cdecl gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
@@ -110,15 +113,15 @@ label_5ca044:
 				} else {
 					v12 = -(unsigned int) ((v12 & 0x200) != 0) & 0x23;
 				}
-				io_FormatTextBuffer(caption, 0x6ac96c, *(unsigned short*) v15[-6]);
+				io_FormatTextBuffer(caption, (int) str_1N7, *(unsigned short*) v15[-6]);
 				d2_ShowCenteredText(caption, v6, v15[-1], 0xca, 0x56);
 				io_FormatTextBuffer(caption, "%s", (-(unsigned int) (*(char*) (v15[-6] + 9) != 0) & 0x28) + 0x253 + v12);
 				d2_ShowCenteredText(caption, v6, v15[-1] + 0xf, 0xca, 0x56);
 			} else {
 				v3 = (unsigned short*) v15[-6];
-				io_FormatTextBuffer(caption, 0x6ac964, (-(unsigned int) (*(char*) ((int) v3 + 9) != 0) & 10) + 0x114 + (unsigned int) *(unsigned char*) ((int) v3 + 0xd), *v3);
+				io_FormatTextBuffer(caption, (int) str_s_1N7, (-(unsigned int) (*(char*) ((int) v3 + 9) != 0) & 10) + 0x114 + (unsigned int) *(unsigned char*) ((int) v3 + 0xd), *v3);
 				d2_ShowCenteredText(caption, v6, v15[-1], 0xca, 0x56);
-				io_FormatTextBuffer(caption, 0x6ac95c, *(unsigned short*) v15[-6]);
+				io_FormatTextBuffer(caption, (int) str_1N5, *(unsigned short*) v15[-6]);
 				d2_ShowCenteredText(caption, v6, v15[-1] + 0xf, 0xca, 0x56);
 			}
 			v3 = a5;

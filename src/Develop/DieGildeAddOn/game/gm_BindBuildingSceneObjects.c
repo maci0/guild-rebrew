@@ -1,6 +1,7 @@
 #pragma intrinsic(strcpy, strcmpi)
 
 #include "Develop/Units/d3/d3_object.h"
+extern char str_f3_init_Gebaeude_des_Typs_s_allokiert[38];
 extern char gm_TownTable[];
 int __cdecl gm_AllocGebaeude(int a0, int a1);
 char* __cdecl strrchr(int a0, int a1);
@@ -12,12 +13,10 @@ int __cdecl sprintf(char* a0, const char* a1, ...);
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4fb6c0: addresses read from its body (D18) */
 #define ADDR_868354 0x8103f4
 #define ADDR_868C30 0x810cd0
-#define ADDR_6A1BDC 0x64c15c
 #define BUILDING_SCENE_NAME_TABLE 0x144b4b8
 #else
 #define ADDR_868354 0x868354
 #define ADDR_868C30 0x868c30
-#define ADDR_6A1BDC 0x6a1bdc
 #define BUILDING_SCENE_NAME_TABLE 0x14a6558
 #endif
 /* ADDRESS: GOLDTL 0x005109f0 */
@@ -58,7 +57,7 @@ void __cdecl gm_BindBuildingSceneObjects(int sceneObject)
 					v = gm_AllocGebaeude(id, 0xffff);
 				}
 				if (v != 0) {
-					sprintf(buf, (char*) ADDR_6A1BDC, *(int*) (BUILDING_SCENE_NAME_TABLE + id * 56));
+					sprintf(buf, str_f3_init_Gebaeude_des_Typs_s_allokiert, *(int*) (BUILDING_SCENE_NAME_TABLE + id * 56));
 					*(int*) (v + 0x61) = sceneObject;
 					*(int*) (sceneObject + 0x204) = v;
 				}

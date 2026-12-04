@@ -1,9 +1,9 @@
 /* Gold native settings/labels and two-button UI verified at 0x005d6120. */
+extern unsigned char main_ResolutionIndex;
+extern char str_menu_options_gfx[17];
 #if defined(REBREW_GOLD)
 #define GFX_OPTIONS_FRAME_FLAGS (0x760638)
-#define GFX_OPTIONS_FORM (0x62daf8)
 #define GFX_OPTIONS_WINDOW_ID (0x6ed938)
-#define GFX_OPTIONS_RESOLUTION (0x6f2f94)
 #define GFX_OPTIONS_CONTROL1_SETTING (0x6f35c4)
 #define GFX_OPTIONS_CONTROL2_SETTING (0x6f35c5)
 #define GFX_OPTIONS_CONTROL5_SETTING (0x6f35c6)
@@ -46,9 +46,7 @@
 #define GFX_OPTIONS_RESOLUTION_LIMIT (*(unsigned char*) 0x631227 ? 2 : (*(unsigned char*) 0x631226 ? 1 : 0))
 #elif defined(REBREW_GOLDDE)
 #define GFX_OPTIONS_FRAME_FLAGS (0x78c7f8)
-#define GFX_OPTIONS_FORM (0x656ddc)
 #define GFX_OPTIONS_WINDOW_ID (0x71b834)
-#define GFX_OPTIONS_RESOLUTION (0x71e46c)
 #define GFX_OPTIONS_CONTROL1_SETTING (0x71f784)
 #define GFX_OPTIONS_CONTROL2_SETTING (0x71f785)
 #define GFX_OPTIONS_CONTROL5_SETTING (0x71f786)
@@ -87,9 +85,7 @@
 #define GFX_OPTIONS_TOGGLE_STEP1 (0x1451470)
 #else
 #define GFX_OPTIONS_FRAME_FLAGS (0x7e46ac)
-#define GFX_OPTIONS_FORM (0x6ad2d4)
 #define GFX_OPTIONS_WINDOW_ID (0x772514)
-#define GFX_OPTIONS_RESOLUTION (0x77534c)
 #define GFX_OPTIONS_CONTROL1_SETTING (0x776664)
 #define GFX_OPTIONS_CONTROL2_SETTING (0x776665)
 #define GFX_OPTIONS_CONTROL5_SETTING (0x776666)
@@ -179,7 +175,7 @@ void __cdecl d2_ShowGraphicsOptions(void)
   unsigned int v4, v5, v6, v7, v8, v9, v10, v11, v12, v14, v15;
   v14 = *(unsigned int *)GFX_OPTIONS_FRAME_FLAGS & ~0x2000;
   v1 = 0;
-  v4 = d2_LoadForm(0,0,(char *)GFX_OPTIONS_FORM);
+  v4 = d2_LoadForm(0,0,str_menu_options_gfx);
   d2_UpdateViewportCenter(v14);
   d2_PositionFormWindows(v4,1);
   d2_CenterForm(v4,2);
@@ -199,7 +195,7 @@ void __cdecl d2_ShowGraphicsOptions(void)
   v10 = d2_GetWindowListItem(v4,1,6);
   v11 = d2_GetWindowListItem(v4,1,7);
   v12 = d2_GetWindowListItem(v4,1,8);
-  d2_SetElementValue(v15,0,GFX_OPTIONS_RESOLUTION_LIMIT,*(unsigned int *)GFX_OPTIONS_RESOLUTION & 0xff);
+  d2_SetElementValue(v15,0,GFX_OPTIONS_RESOLUTION_LIMIT,*(unsigned int *)&main_ResolutionIndex & 0xff);
   d2_SetValueGaugeFlags(v15,0x82);
   d2_SetValueGaugeLabel(v15,*(unsigned int *)GFX_OPTIONS_LABEL0);
   d2_SetValueGaugeStepLabels(v15,3,*(unsigned int *)GFX_OPTIONS_RESOLUTION_STEP0,*(unsigned int *)GFX_OPTIONS_RESOLUTION_STEP1,*(unsigned int *)GFX_OPTIONS_RESOLUTION_STEP2);
@@ -294,9 +290,9 @@ void __cdecl d2_ShowGraphicsOptions(void)
     }
   }
   v14 = d2_GetControlValue(v15);
-  if ((v14 != (*(unsigned int *)GFX_OPTIONS_RESOLUTION & 0xff)) && (v1)) {
+  if ((v14 != (*(unsigned int *)&main_ResolutionIndex & 0xff)) && (v1)) {
     v2 = d2_GetControlValue(v15);
-    *(unsigned char *)GFX_OPTIONS_RESOLUTION = v2;
+    main_ResolutionIndex = v2;
     io_SaveIniSettings();
     *(unsigned int *)GFX_OPTIONS_RESET_STATE = 0;
     *(unsigned int *)GFX_OPTIONS_RELOAD_STATE = 1;

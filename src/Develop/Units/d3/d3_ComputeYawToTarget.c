@@ -48,11 +48,7 @@ float __cdecl d3_ComputeYawToTarget(char* obj, float* target)
 #else
 
 extern float d3_UnitAxisVectors[3];
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x43c490: addresses read from its body (D18) */
-#define ADDR_662988 0x6158a8
-#else
-#define ADDR_662988 0x662988
-#endif
+extern double dbl_half_pi;
 /* ADDRESS: GOLDTL 0x00444700 */
 /* ADDRESS: GOLDDE 0x0043c490 */
 float __cdecl d3_ComputeYawToTarget(char* obj, float* target)
@@ -80,8 +76,8 @@ float __cdecl d3_ComputeYawToTarget(char* obj, float* target)
 	dot = y + td[0] * a[0] + td[2] * a[2];
 	dot = ((-1.0f) > dot) ? -1.0f : ((dot < 1.0f) ? (((-1.0f) > dot) ? -1.0f : dot) : 1.0f);
 	ang = acos(dot);
-	s = sin(*(double*) ADDR_662988);
-	c = cos(*(double*) ADDR_662988);
+	s = sin(dbl_half_pi);
+	c = cos(dbl_half_pi);
 	if (y + td[0] * (c * a[0] + s * a[2]) + td[2] * (c * a[2] - s * a[0]) > 0.0f) {
 		ang = -ang;
 	}

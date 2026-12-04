@@ -1,6 +1,10 @@
 extern int g_14cc5bc;
 #include <stdio.h>
 #include <string.h>
+extern char str_rb[3];
+extern char str_SetDDrawSurface_fehlgeschlagen_E_INVALIDARG[44];
+extern char str_SetDDrawSurface_fehlgeschlagen_DirectDraw_Error[51];
+extern char str_hwnd_ungueltig_filename_s_HWND_d[37];
 
 typedef struct Com Com;
 
@@ -50,7 +54,7 @@ int __cdecl OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int fl
 	unsigned short wname[0x104];
 
 	id = 0;
-	fp = fopen(name, (char*) 0x6750e8);
+	fp = fopen(name, str_rb);
 	if (fp == 0) {
 		return id;
 	}
@@ -114,9 +118,9 @@ int __cdecl OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int fl
 	res = (*(long (__stdcall**) (Com*, void*)) (com->vt + 0x14 / 4))(com, *(void**) (v + 0x140));
 	if (res < 0) {
 		if (res == 0x80070057L) {
-			sprintf(msg, (char*) 0x678124);
+			sprintf(msg, str_SetDDrawSurface_fehlgeschlagen_E_INVALIDARG);
 		} else {
-			sprintf(msg, (char*) 0x6780f0, res);
+			sprintf(msg, str_SetDDrawSurface_fehlgeschlagen_DirectDraw_Error, res);
 		}
 		goto fail;
 	}
@@ -228,7 +232,7 @@ fail:
 	FreeVideoListNode(v);
 	return 0;
 	} else {
-		sprintf(msg, (char*) 0x6780b8, name, hwnd);
+		sprintf(msg, str_hwnd_ungueltig_filename_s_HWND_d, name, hwnd);
 	}
 	return id;
 }

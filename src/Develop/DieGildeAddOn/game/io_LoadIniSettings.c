@@ -1,24 +1,29 @@
 __declspec(dllimport) unsigned int __stdcall GetPrivateProfileIntA(const char *, const char *, int, const char *);
 __declspec(dllimport) unsigned int __stdcall GetPrivateProfileStringA(const char *, const char *, const char *, char *, unsigned int, const char *);
 
+extern unsigned char main_ResolutionIndex;
+extern char io_GameIniPath[260];
+extern char str_Augsburg[9];
+extern char str_Game[5];
+extern char str_Gfx[4];
+extern char str_Sound[6];
+extern char str_cur_res[8];
 #if defined(REBREW_GOLDDE)
 #define INI_CFG(off)  (0x71f780 + (off))
 #define INI_KEY(off)  ((char *)(0x656b34 + (off)))
-#define INI_PATH      ((char *)0x78a640)
+#define INI_PATH io_GameIniPath
 #define INI_ARR(off)  (0x78a320 + (off))
-#define INI_RES_IDX   0x71e46c
 #define INI_RES_TBL   0x656a70
-#define INI_SEC_GFX   ((char *)0x64e988)
-#define INI_SEC_SND   ((char *)0x64e97c)
-#define INI_SEC_GAME  ((char *)0x65242c)
-#define INI_KEY_RES   ((char *)0x64e8c0)
-#define INI_DEF_STR   ((char *)0x64e8a8)
+#define INI_SEC_GFX str_Gfx
+#define INI_SEC_SND str_Sound
+#define INI_SEC_GAME str_Game
+#define INI_KEY_RES str_cur_res
+#define INI_DEF_STR str_Augsburg
 #else
 #define INI_CFG(off)  (0x776660 + (off))
 #define INI_KEY(off)  ((char *)(0x6ad02c + (off)))
 #define INI_PATH      ((char *)0x7e22c0)
 #define INI_ARR(off)  (0x7e1fa0 + (off))
-#define INI_RES_IDX   0x77534c
 #define INI_RES_TBL   0x6acf68
 #define INI_SEC_GFX   ((char *)0x6a471c)
 #define INI_SEC_SND   ((char *)0x6a4710)
@@ -56,8 +61,8 @@ void __cdecl io_LoadIniSettings(void)
     *(float *)INI_CFG(0x3c) = (GetPrivateProfileIntA(INI_SEC_GFX,INI_KEY(0x15c),100,INI_PATH) * 0.01f);
     *(unsigned char *)INI_CFG(0x00) = GetPrivateProfileIntA(INI_SEC_GFX,INI_KEY(0x228),0,INI_PATH);
     resIndex = GetPrivateProfileIntA(INI_SEC_GFX,INI_KEY_RES,0,INI_PATH);
-    *(unsigned char *)INI_RES_IDX = resIndex;
-    off = (*(unsigned int *)INI_RES_IDX & 255) * 8;
+    main_ResolutionIndex = resIndex;
+    off = (*(unsigned int *)&main_ResolutionIndex & 255) * 8;
     *(unsigned int *)(INI_RES_TBL + 0x18) = *(unsigned int *)((char *)INI_RES_TBL + off);
     *(unsigned int *)(INI_RES_TBL + 0x1c) = *(unsigned int *)((char *)(INI_RES_TBL + 4) + off);
     *(unsigned char *)INI_CFG(0x40) = GetPrivateProfileIntA(INI_SEC_SND,INI_KEY(0x150),0,INI_PATH);

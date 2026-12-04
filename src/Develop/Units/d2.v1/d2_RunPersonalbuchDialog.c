@@ -1,6 +1,11 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char str_Buch[5];
+extern char str_Buch_Personalbuch_2[20];
+extern char str_Buch_Personalbuch_3[20];
+extern char str_Buch_Personalbuch_4[20];
+extern char str_Buch_Soeldnerbuch_1[20];
 /*
  * Personnel book window builder.
  *
@@ -102,20 +107,10 @@ int __cdecl d2_CreateRadioGroup(int, ...);
 void __cdecl d2_AddToRadioGroup(int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x59b0b0: addresses read from its body (D18) */
-#define ADDR_6AC328 0x655ef8
-#define ADDR_6AC314 0x655ee4
-#define ADDR_6AC300 0x655ed0
-#define ADDR_6AC340 0x655f10
-#define ADDR_6A42C8 0x64e61c
 #define ADDR_100F1DC 0x13c840f
 #define ADDR_6AC2BC 0x71d095
 #define ADDR_7F4C04 0x108248c
 #else
-#define ADDR_6AC328 0x6ac328
-#define ADDR_6AC314 0x6ac314
-#define ADDR_6AC300 0x6ac300
-#define ADDR_6AC340 0x6ac340
-#define ADDR_6A42C8 0x6a42c8
 #define ADDR_100F1DC 0x100f1dc
 #define ADDR_6AC2BC 0x6ac2bc
 #define ADDR_7F4C04 0x7f4c04
@@ -166,8 +161,8 @@ void __cdecl d2_RunPersonalbuchDialog(char* building, char* winCtx)
 	hC = -1;
 	hD = -1;
 
-	win = d2_OpenJournalBook((unsigned int) winCtx, ADDR_6A42C8, 4, ADDR_6AC340, ADDR_6AC300, ADDR_6AC314,
-	                          ADDR_6AC328);
+	win = d2_OpenJournalBook((unsigned int) winCtx, (int) str_Buch, 4, (int) str_Buch_Soeldnerbuch_1, (int) str_Buch_Personalbuch_2, (int) str_Buch_Personalbuch_3,
+	                          (int) str_Buch_Personalbuch_4);
 	d2_UpdatePagedPanel(win);
 	gm_FormatEntityTitleAndName(*(unsigned short*) (building + 0x27), 1, 2, numA);
 	gm_FormatEntityTitleAndName(*(unsigned short*) (building + 0x25), 1, 2, numB);

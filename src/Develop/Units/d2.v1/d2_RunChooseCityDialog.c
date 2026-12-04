@@ -10,6 +10,11 @@ extern short io_ActiveCursorY;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+extern char main_CitiesDataPath[128];
+extern char str_STADTAUSWAHL_s_INFO_0[24];
+extern char str_dollar_A[3];
+extern char str_rb[3];
+extern char str_stadt_s[9];
 extern char* sv_ClickedObjekt;
 extern char* d2_HoveredSceneObject;
 extern int d2_DialogButtonAction;
@@ -65,22 +70,13 @@ void __cdecl d3_AnimateObjectTransform(char*, float*, float*, int, int);
 #if defined(REBREW_GOLD)
 #define ADDR_6A41B8 0x62526c
 #define ADDR_6A41B0 0x625264
-#define ADDR_6A3778 0x6248c0
-#define ADDR_6750E8 0x5f1084
-#define ADDR_6A22A8 0x62356c
 #else
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x525880: addresses read from its body (D18) */
 #define ADDR_6A41B8 0x64e50c
 #define ADDR_6A41B0 0x64e504
-#define ADDR_6A3778 0x64db48
-#define ADDR_6750E8 0x620094
-#define ADDR_6A22A8 0x64c7f4
 #else
 #define ADDR_6A41B8 0x6a41b8
 #define ADDR_6A41B0 0x6a41b0
-#define ADDR_6A3778 0x6a3778
-#define ADDR_6750E8 0x6750e8
-#define ADDR_6A22A8 0x6a22a8
 #endif
 #endif
 #if defined(REBREW_GOLD)
@@ -121,7 +117,6 @@ void __cdecl d2_FreeWindowSlot(int);
 #define d2_CurrentWindowId (*(int*)0x6ed938)
 #define g_7e1d00 ((char*)0x75dec0)
 #define CITY_ACCEPT_ACTION 0
-#define CITY_OBJECT_NAME_FORMAT 0x625258
 #define CITY_HIGHLIGHT_MODEL 0x625174
 #define CITY_HIGHLIGHT_ANIMATION 0x625154
 #define CITY_LEAVE_SCRIPT 0x625110
@@ -130,11 +125,9 @@ void __cdecl d2_FreeWindowSlot(int);
 #define CITY_OBJECT_PREFIX 0x625240
 #define CITY_CLEAR_TEXT 0x602548
 #define CITY_INFO_KEY_FORMAT 0x625224
-#define CITY_TEXT_SEPARATOR 0x60c6a0
 #define CITY_ANIMATION_SLOT 0x625210
 #else
 #define CITY_ACCEPT_ACTION 2
-#define CITY_OBJECT_NAME_FORMAT 0x6a41a4
 #define CITY_HIGHLIGHT_MODEL 0x6a40a0
 #define CITY_HIGHLIGHT_ANIMATION 0x6a4080
 #define CITY_LEAVE_SCRIPT 0x6a4024
@@ -143,7 +136,6 @@ void __cdecl d2_FreeWindowSlot(int);
 #define CITY_OBJECT_PREFIX 0x6a418c
 #define CITY_CLEAR_TEXT 0x6811b0
 #define CITY_INFO_KEY_FORMAT 0x6a4170
-#define CITY_TEXT_SEPARATOR 0x68b300
 #define CITY_ANIMATION_SLOT 0x6a415c
 #endif
 /* ADDRESS: GOLDTL 0x0053ed60 */
@@ -189,12 +181,12 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 	d3_SetObjectRotation(d3_ActiveCamera, (int*) (d3_ActiveCamera + 0x90));
 	d3_BlendSceneLightingPreset(0, 0, 1.0f, 0);
 	if (network == 0) {
-		count = vfs_ListFilesByExtension((char*) ADDR_6A3778, (char*) ADDR_6A41B8, data.names);
+		count = vfs_ListFilesByExtension(main_CitiesDataPath, (char*) ADDR_6A41B8, data.names);
 	} else {
-		count = vfs_ListFilesByExtension((char*) ADDR_6A3778, (char*) ADDR_6A41B0, data.names);
+		count = vfs_ListFilesByExtension(main_CitiesDataPath, (char*) ADDR_6A41B0, data.names);
 	}
 	for (i = 0; i < count; i++) {
-		h = vfs_Tfopen(data.names[i].path, (char*) ADDR_6750E8, vfs_RootDir);
+		h = vfs_Tfopen(data.names[i].path, str_rb, vfs_RootDir);
 		if (h == 0) {
 			return 0;
 		}
@@ -207,7 +199,7 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 		city = d3_SpawnCityMapMarker(data.hdr + 5);
 		data.cities[i] = city;
 		if (city != 0) {
-			sprintf(data.keybuf, (char*) ADDR_6A22A8, data.hdr + 5);
+			sprintf(data.keybuf, str_STADTAUSWAHL_s_INFO_0, data.hdr + 5);
 			_strupr(data.keybuf);
 			idx = txt_FindEntryIndex(data.keybuf);
 			if (idx != -1) {
@@ -215,7 +207,7 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 			} else {
 				strcpy(data.langName, data.hdr + 5);
 			}
-			sprintf(data.namebuf, (char*) CITY_OBJECT_NAME_FORMAT, data.hdr + 5);
+			sprintf(data.namebuf, str_stadt_s, data.hdr + 5);
 			strcpy(city, data.namebuf);
 			RegisterStatusText(data.namebuf, data.langName, 0);
 		}
@@ -294,7 +286,7 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 						if (idx != -1) {
 							d2_SetForm(win2, 1);
 							io_AppendText((char*) (idx));
-							io_AppendText((char*) (CITY_TEXT_SEPARATOR));
+							io_AppendText(str_dollar_A);
 							io_AppendText((char*) (idx + 1));
 						}
 						d3_SetObjectVisible(sel, 0);

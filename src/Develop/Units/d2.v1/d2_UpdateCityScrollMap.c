@@ -1,5 +1,6 @@
 extern int g_100f888;
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char d3_Universes[];
 extern char tp_ch_PathGrid[];
 extern int g_14ce8e8;
 extern char g_14cf7c8;
@@ -44,7 +45,6 @@ short* __cdecl gm_ResolveParentEntity(short*);
 #define ADDR_7F4CF4 0x770bd4
 #define ADDR_7F4CA0 0x770b80
 #define ADDR_14D0020 0x1468ae0
-#define ADDR_10432C0 0xfd7ba0
 #define ADDR_1038140 0xfb1020
 #define ADDR_14D0C20 0x14696e0
 #define tp_ch_PathGrid ((char*) 0xfd7c50)
@@ -91,7 +91,6 @@ short* __cdecl gm_ResolveParentEntity(short*);
 #define ADDR_7F4CF4 0x79cd94
 #define ADDR_7F4CA0 0x79cd40
 #define ADDR_14D0020 0x1474f20
-#define ADDR_10432C0 0xfe81c0
 #define ADDR_1038140 0xfdd5a0
 #define ADDR_14D0C20 0x1475b20
 #else
@@ -102,7 +101,6 @@ short* __cdecl gm_ResolveParentEntity(short*);
 #define ADDR_7F4CF4 0x7f4cf4
 #define ADDR_7F4CA0 0x7f4ca0
 #define ADDR_14D0020 0x14d0020
-#define ADDR_10432C0 0x10432c0
 #define ADDR_1038140 0x1038140
 #define ADDR_14D0C20 0x14d0c20
 #endif
@@ -195,7 +193,7 @@ void __cdecl d2_UpdateCityScrollMap(int* state)
 		if (obj == 0) {
 			goto next;
 		}
-		if (*(int*) (obj + 0x88) != ADDR_10432C0) {
+		if (*(int*) (obj + 0x88) != (int) d3_Universes) {
 			goto check;
 		}
 		e = *(char**) (obj + 0x34);
@@ -288,7 +286,7 @@ void __cdecl d2_UpdateCityScrollMap(int* state)
 check:
 		if (*slot != -1
 		    && (*(int*) (*(int*) (obj + 0x34) + 0x218) == 1
-		        || *(int*) (obj + 0x88) != ADDR_10432C0)
+		        || *(int*) (obj + 0x88) != (int) d3_Universes)
 		    && *(int*) (obj + 0x124) == 0) {
 			MAP_DESTROY(*slot);
 			*slot = -1;

@@ -1,16 +1,8 @@
-#if defined(REBREW_GOLDDE)
-#define GFX_ADV_FORM (0x656db8)
-#define GFX_ADV_HEADER_TEXT (0x656db0)
-#define GFX_ADV_AUX_TEXT (0x627d28)
-#define GFX_ADV_MASTER_BIAS (0x615834)
-#define GFX_ADV_NORMALIZE_SCALE (0x615c00)
-#else
-#define GFX_ADV_FORM (0x6ad2b0)
-#define GFX_ADV_HEADER_TEXT (0x6ad2a8)
-#define GFX_ADV_AUX_TEXT (0x67d520)
-#define GFX_ADV_MASTER_BIAS (0x662914)
-#define GFX_ADV_NORMALIZE_SCALE (0x662d04)
-#endif
+extern float flt_1_0000em4;
+extern float flt_50_0;
+extern char str_Z[5];
+extern char str_dollar_rbracket[3];
+extern char str_menu_options_advance_gfx[25];
 
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
@@ -65,16 +57,16 @@ void __cdecl d2_RunAdvancedGfxOptionsDialog(void)
     float x[3], y[3], z[3];
     accepted = 0;
     flags = main_LoopFlags & ~0x2000;
-    dialog = d2_LoadForm(0, 0, (char *)GFX_ADV_FORM);
+    dialog = d2_LoadForm(0, 0, str_menu_options_advance_gfx);
     d2_UpdateViewportCenter(flags);
     d2_PositionFormWindows(dialog, 1);
     d2_CenterForm(dialog, 2);
     d2_SetForm(dialog, 0);
     d2_InitWindowBounds(d2_CurrentWindowId);
     d2_SetForm(dialog, 2);
-    io_AppendText((char *)GFX_ADV_HEADER_TEXT);
+    io_AppendText(str_Z);
     io_AppendText((char *)0x3fe0);
-    io_AppendText((char *)GFX_ADV_AUX_TEXT);
+    io_AppendText(str_dollar_rbracket);
     d2_SetOverlayAnimation(0, 0);
     d2_SetForm(dialog, 3);
     d2_CreateButtonRow(d2_CurrentWindowId, 0, selection, 2, txt_TextEntries[0x1ca2], txt_TextEntries[0x1ca3]);
@@ -119,9 +111,9 @@ void __cdecl d2_RunAdvancedGfxOptionsDialog(void)
         }
         if (g_14ce8d0) {
             for (i = 0; i < 3; i++) {
-                x[i] = (float)(d2_GetControlValue(a[i]) + 50) * ((float)d2_GetControlValue(a[3]) + *(float *)GFX_ADV_MASTER_BIAS) * *(float *)GFX_ADV_NORMALIZE_SCALE - 0.5f;
-                y[i] = (float)d2_GetControlValue(b[i]) * (float)d2_GetControlValue(b[3]) * *(float *)GFX_ADV_NORMALIZE_SCALE;
-                z[i] = (float)d2_GetControlValue(c[i]) * (float)d2_GetControlValue(c[3]) * *(float *)GFX_ADV_NORMALIZE_SCALE;
+                x[i] = (float)(d2_GetControlValue(a[i]) + 50) * ((float)d2_GetControlValue(a[3]) + flt_50_0) * flt_1_0000em4 - 0.5f;
+                y[i] = (float)d2_GetControlValue(b[i]) * (float)d2_GetControlValue(b[3]) * flt_1_0000em4;
+                z[i] = (float)d2_GetControlValue(c[i]) * (float)d2_GetControlValue(c[3]) * flt_1_0000em4;
             }
             d3_SetGammaParams(x, y, z);
         }

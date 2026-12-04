@@ -1,6 +1,13 @@
 #include <math.h>
 
 #include "Develop/client_types.h"
+extern float flt_0_0002;
+extern float flt_0_005;
+extern float flt_0_03;
+extern float flt_0_1;
+extern float flt_0_2;
+extern float flt_0_25;
+extern float flt_10_0;
 extern float flt_100_0;
 
 extern pos14_7f4c00 gm_GameTime;
@@ -12,26 +19,12 @@ extern char* gm_CityEntity;
 extern char gm_EntityIdField[];
 #if defined(REBREW_GOLD)
 #define CANNON_SND_NAME ((char*) 0x5f36e0)
-#define CANNON_FLT_662A3C 0x5eb91c
-#define CANNON_FLT_664138 0x5eceb0
-#define CANNON_FLT_662B30 0x5eba04
-#define CANNON_FLT_6640CC 0x5ebb68
-#define CANNON_FLT_6628BC 0x5eb79c
-#define CANNON_FLT_6652C8 0x5ee024
 #define CANNON_FLT_662D34 0x5ee020
-#define CANNON_FLT_6629D0 0x5eb8b0
 #define CANNON_FLT_66414C 0x5ebb30
 #else
 extern char g_677640[];
 #define CANNON_SND_NAME g_677640
-#define CANNON_FLT_662A3C 0x662a3c
-#define CANNON_FLT_664138 0x664138
-#define CANNON_FLT_662B30 0x662b30
-#define CANNON_FLT_6640CC 0x6640cc
-#define CANNON_FLT_6628BC 0x6628bc
-#define CANNON_FLT_6652C8 0x6652c8
 #define CANNON_FLT_662D34 0x662d34
-#define CANNON_FLT_6629D0 0x6629d0
 #define CANNON_FLT_66414C 0x66414c
 #endif
 
@@ -139,7 +132,7 @@ void __cdecl gm_ApplyCannonImpact(int applyDamage, int impactId, int projectileP
 		rec = (char*) g_entity_ptr + off;
 		k = -1;
 		type = 0;
-		rr = *(float*) (in + 0x58) * *(float*) CANNON_FLT_662A3C;
+		rr = *(float*) (in + 0x58) * flt_0_1;
 		if (*(int*) (rec + 1) == -1) {
 			continue;
 		}
@@ -160,9 +153,9 @@ void __cdecl gm_ApplyCannonImpact(int applyDamage, int impactId, int projectileP
 			best = rec;
 		}
 		s1 = 1.0f /
-		     (dist * *(float*) CANNON_FLT_664138 + 1.0f);
+		     (dist * flt_0_005 + 1.0f);
 		s2 = 1.0f /
-		     ((dist * *(float*) CANNON_FLT_662B30 + *(float*) CANNON_FLT_664138) * dist +
+		     ((dist * flt_0_0002 + flt_0_005) * dist +
 		      1.0f);
 		d3_CalcObjectWorldBounds(&va.x, &vb.x, *(char**) (rec + 0x61));
 		vb.x = (vb.x - va.x) * 0.5f;
@@ -223,7 +216,7 @@ void __cdecl gm_ApplyCannonImpact(int applyDamage, int impactId, int projectileP
 			}
 		}
 	}
-	rr = *(float*) (in + 0x58) * *(float*) CANNON_FLT_662A3C;
+	rr = *(float*) (in + 0x58) * flt_0_1;
 	f1 = *(float*) (in + 0x4c);
 	col.r = 0xc0;
 	col.g = 0xc0;
@@ -232,20 +225,20 @@ void __cdecl gm_ApplyCannonImpact(int applyDamage, int impactId, int projectileP
 	xhi = f1 * *(float*) (in + 0x40);
 	zhi = f1 * *(float*) (in + 0x48);
 	yhi = 0.0f;
-	cy = cy + *(float*) CANNON_FLT_6640CC;
+	cy = cy + flt_10_0;
 	d3_CreateSmokeEmitter(0, &cx, 200, 25.0f, 70.0f,
-	             rr * *(float*) CANNON_FLT_6628BC, 900.0f, 100.0f, 70.0f, &xhi,
+	             rr * flt_0_25, 900.0f, 100.0f, 70.0f, &xhi,
 	             0x5dc, 7, *(int*) &col);
 	d3_SpawnRockDebrisEffect(0, &cx, 100, 5.0f, 2.5f, 1.0f, 3.0f, -3.0f, 4.0f,
 	                 7.0f, 8.0f, *(int*) &col);
 	if (count != 0) {
-		f1 = rr * *(float*) CANNON_FLT_6652C8;
+		f1 = rr * flt_0_03;
 		f2 = rr * *(float*) CANNON_FLT_662D34;
-		f3 = rr * *(float*) CANNON_FLT_6629D0;
+		f3 = rr * flt_0_2;
 	} else {
 		f1 = rr * 0.01f;
 		f2 = rr * *(float*) CANNON_FLT_66414C;
-		f3 = rr * *(float*) CANNON_FLT_662A3C;
+		f3 = rr * flt_0_1;
 	}
 	d3_CreateExplosionEmitter(0, &cx, 0x96, f3, f2, f1, 80.0f, 200);
 	p = (char*) sb_PrepareVoice(0, CANNON_SND_NAME);

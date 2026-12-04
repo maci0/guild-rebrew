@@ -1,5 +1,6 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+extern char str_DUELL_INTRO_EVENT_DUELLANTEN_HS_00[36];
 extern pos14_7f4c00 gm_GameTime;
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl gm_AddTime(char* sel, int a, int b, int c);
@@ -18,13 +19,6 @@ int __cdecl cm_RequestCopyEntityData(int a, int b, int c, int d);
 int __cdecl gm_AdvanceGameTime(char* p, int id, int a, int b, int c);
 int __cdecl cm_SendCopyEntityData(void* p);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x535db0: addresses read from its body (D18) */
-#define ADDR_6A5B08 0x64fd78
-#elif defined(REBREW_GOLD) /* Gold twin GOLD 0x5479a0: push at 0x547b57 */
-#define ADDR_6A5B08 0x626ab8
-#else
-#define ADDR_6A5B08 0x6a5b08
-#endif
 /* ADDRESS: GOLDTL 0x0054f910 */
 /* ADDRESS: GOLDDE 0x00535db0 */
 void __cdecl he_StartDuellCutscene(char* action)
@@ -99,7 +93,7 @@ void __cdecl he_StartDuellCutscene(char* action)
 			    target->entity_index.u16);
 			he_PostEntityMessage(challenger->entity_id.s32,
 			    challenger->entity_id.s32,
-			    text, 0, 0x5fa, (int) (char*) ADDR_6A5B08);
+			    text, 0, 0x5fa, (int) str_DUELL_INTRO_EVENT_DUELLANTEN_HS_00);
 		}
 		*(int*) (action + 0x84) = cm_SendSetHE(2, action);
 		return;

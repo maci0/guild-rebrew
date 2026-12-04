@@ -3,6 +3,7 @@ extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+extern char str_Z_s[9];
 extern int d2_DialogButtonAction;
 extern float flt_100_0;
 extern float g_664e88;
@@ -45,11 +46,6 @@ typedef struct {
 	int pad34;
 } D2_AMT_CANDIDATE_REC;
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5af2a0: addresses read from its body (D18) */
-#define ADDR_6A9AC4 0x653c68
-#else
-#define ADDR_6A9AC4 0x6a9ac4
-#endif
 /* ADDRESS: GOLDTL 0x005cd810 */
 /* ADDRESS: GOLDDE 0x005af2a0 */
 void __cdecl d2_RunAmtCandidatesDialog(int office)
@@ -81,7 +77,7 @@ void __cdecl d2_RunAmtCandidatesDialog(int office)
 			if (sel)
 				io_AppendText((char*) (0xa0), (unsigned short) *sel2);
 			else
-				io_AppendText((char*) (ADDR_6A9AC4), office + 0x12b2);
+				io_AppendText(str_Z_s, office + 0x12b2);
 			d2_SetForm(dlg, 3);
 			io_AppendText(str_dollar_C);
 			d2_SetForm(dlg, 1);

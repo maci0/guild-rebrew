@@ -1,4 +1,7 @@
 #include <string.h>
+extern char str_7A[4];
+extern char str_6A[4];
+extern char str_s_i[6];
 extern char str_empty[];
 extern unsigned short gm_LocalPlayerSlot;
 extern char str_dollar_C[];
@@ -143,19 +146,14 @@ void __cdecl d3_CloseBookPagerDialog(char*);
 void __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl gm_CheckEntityType(char*);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+extern char str_Buch[5];
+extern char str_Buch_Personalbuch_2[20];
+extern char str_Buch_Personalbuch_3[20];
+extern char str_Buch_Personalbuch_4[20];
+extern char str_Buch_Soeldnerbuch_1[20];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x59a080: addresses read from its body (D18) */
-#define ADDR_6AC328 0x655ef8
-#define ADDR_6AC314 0x655ee4
-#define ADDR_6AC300 0x655ed0
-#define ADDR_6AC340 0x655f10
-#define ADDR_6A42C8 0x64e61c
 #define ADDR_6AC2BC 0xc7cb8b
 #else
-#define ADDR_6AC328 0x6ac328
-#define ADDR_6AC314 0x6ac314
-#define ADDR_6AC300 0x6ac300
-#define ADDR_6AC340 0x6ac340
-#define ADDR_6A42C8 0x6a42c8
 #define ADDR_6AC2BC 0x6ac2bc
 #endif
 /* ADDRESS: GOLDTL 0x005b7880 */
@@ -179,8 +177,8 @@ void __cdecl d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 	f.hA = -1;
 	f.hRadio = -1;
 	f.ent = (unsigned char*) ((int) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[building[0]]);
-	f.win = d2_OpenJournalBook(buildingId, ADDR_6A42C8, 4, ADDR_6AC340, ADDR_6AC300,
-	                           ADDR_6AC314, ADDR_6AC328);
+	f.win = d2_OpenJournalBook(buildingId, (int) str_Buch, 4, (int) str_Buch_Soeldnerbuch_1, (int) str_Buch_Personalbuch_2,
+	                           (int) str_Buch_Personalbuch_3, (int) str_Buch_Personalbuch_4);
 	d2_UpdatePagedPanel(f.win);
 	gm_FormatEntityTitleAndName(*(unsigned short*) (building + 0x27), 1, 2, f.numA);
 	gm_FormatEntityTitleAndName(*(unsigned short*) (building + 0x25), 1, 2, f.numB);
@@ -191,8 +189,8 @@ void __cdecl d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 		gm_FormatEntityTitleAndName(*(unsigned short*) p, 1, 1, f.txtName);
 	}
 	d2_SetForm(*(int*) (f.win + 0x228), 3);
-	io_AppendText((char*) 0x68beac);
-	io_AppendText((char*) 0x6ac33c);
+	io_AppendText(str_7A);
+	io_AppendText(str_6A);
 	f.hE = d2_GetWindowListItem(*(int*) (f.win + 0x228), 3,
 	                    io_AppendText((char*) 0x1a20));
 	d2_SetForm(*(int*) (f.win + 0x228), 3);
@@ -204,7 +202,7 @@ void __cdecl d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 		} else {
 			d2_SetForm(*(int*) (f.win + 0x228 + i * 4), 4);
 		}
-		io_AppendText((char*) 0x6a2310, (char*) 0x1a37, i + 1);
+		io_AppendText(str_s_i, (char*) 0x1a37, i + 1);
 	}
 	d2_SetForm(*(int*) (f.win + 0x230), 3);
 

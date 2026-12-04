@@ -1,6 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_772e6c;
 #include "Develop/DieGildeAddOn/game/game_player.h"
+extern char str_ARBEITER_KOMMENTARE_BEFEHL_HANDWERK_sbf[40];
+extern char str_SCHLECHTE_GUNST[16];
+extern char str_GUTE_GUNST[11];
 
 double __cdecl gm_RandomFloat01(void);
 int __cdecl sb_LoadLocalizedSampleBank(char*, int);
@@ -36,7 +39,7 @@ void __cdecl d3snd_PlayWorkerOrderVoice(void)
 		return;
 	}
 	if (g_772e6c == 0) {
-		g_772e6c = sb_LoadLocalizedSampleBank((char*) 0x68a674, 0);
+		g_772e6c = sb_LoadLocalizedSampleBank(str_ARBEITER_KOMMENTARE_BEFEHL_HANDWERK_sbf, 0);
 	}
 	for (p = (int*) 0x7e4260; (int) p < 0x7e42e0; p++) {
 		if (*p == 0) {
@@ -73,7 +76,7 @@ void __cdecl d3snd_PlayWorkerOrderVoice(void)
 			return;
 		}
 		if (average == 0) {
-			d3snd_PlaySoundEffect(loudId, g_772e6c, (char*) 0x68a968, -1);
+			d3snd_PlaySoundEffect(loudId, g_772e6c, str_SCHLECHTE_GUNST, -1);
 			return;
 		}
 		if (average == 1) {
@@ -81,7 +84,7 @@ void __cdecl d3snd_PlayWorkerOrderVoice(void)
 			return;
 		}
 		if (average >= 2) {
-			d3snd_PlaySoundEffect(loudId, g_772e6c, (char*) 0x68a94c, -1);
+			d3snd_PlaySoundEffect(loudId, g_772e6c, str_GUTE_GUNST, -1);
 			return;
 		}
 		return;
@@ -93,7 +96,7 @@ no_representative:
 		return;
 	}
 	if (average == 0) {
-		d3snd_PlaySoundEffect(quietId, g_772e6c, (char*) 0x68a968, -1);
+		d3snd_PlaySoundEffect(quietId, g_772e6c, str_SCHLECHTE_GUNST, -1);
 		return;
 	}
 	if (average == 1) {
@@ -101,7 +104,7 @@ no_representative:
 		return;
 	}
 	if (average >= 2) {
-		d3snd_PlaySoundEffect(quietId, g_772e6c, (char*) 0x68a94c, -1);
+		d3snd_PlaySoundEffect(quietId, g_772e6c, str_GUTE_GUNST, -1);
 		return;
 	}
 	return;

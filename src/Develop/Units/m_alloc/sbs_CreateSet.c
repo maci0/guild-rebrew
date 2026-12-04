@@ -1,4 +1,5 @@
 #include <string.h>
+extern char str_sbs_AddVar[11];
 
 extern char* sbs_BankManager;
 extern int g_6b7d6c;
@@ -20,7 +21,7 @@ int __cdecl sbs_CreateSet(char* s)
 		return -1;
 	}
 	list = sbs_GetLastSet();
-	buf = m_alloc(0x40, (char*) 0x678fe0);
+	buf = m_alloc(0x40, str_sbs_AddVar);
 	if (list != 0) {
 		*(char**) (list + 0x3c) = buf;
 		if (buf == 0) {

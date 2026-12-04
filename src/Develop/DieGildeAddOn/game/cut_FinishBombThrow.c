@@ -3,6 +3,7 @@ extern int cut_BombSampleBank;
 extern unsigned short* cut_ActivePlayerEntity;
 extern int g_68b79c;
 extern int cm_PacketDeltaBase;
+extern int cut_CombatActive;
 
 WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(char*);
 void __cdecl d3_SpawnBombObject(char*);
@@ -17,7 +18,7 @@ void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl cut_FinishBombThrow(char* a0)
 {
 #if defined(REBREW_GOLDDE)
-#define g_68b79c (*(int*) 0x635dec)
+#define g_68b79c cut_CombatActive
 #define CUT_BOMB_SAMPLE_NAME 0x63649c
 #else
 #define CUT_BOMB_SAMPLE_NAME 0x68be64

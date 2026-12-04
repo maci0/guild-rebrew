@@ -1,4 +1,5 @@
 #include <string.h>
+extern char str_Locations_Friedhof_Friedhof[28];
 extern unsigned char g_entity_base[];
 extern char gm_EntityIdField[];
 
@@ -54,13 +55,6 @@ struct hand_s {
     void* a170;
 };
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x575360: addresses read from its body (D18) */
-#define ADDR_6A96D8 0x65387c
-#elif defined(REBREW_GOLD)
-#define ADDR_6A96D8 0x62a5bc
-#else
-#define ADDR_6A96D8 0x6a96d8
-#endif
 /* ADDRESS: GOLDTL 0x0058f6a0 */
 /* ADDRESS: GOLDDE 0x00575360 */
 void __cdecl d2_RunAlternLassenDialog(const unsigned char* entity)
@@ -91,7 +85,7 @@ void __cdecl d2_RunAlternLassenDialog(const unsigned char* entity)
         return;
     }
     d2_InitPlayerBar((int) entity, 0);
-    dlg = d2_LoadForm(0, 0, (char*) ADDR_6A96D8);
+    dlg = d2_LoadForm(0, 0, str_Locations_Friedhof_Friedhof);
     d2_SetOverlayAnimation(0, 0);
     d2_CenterDialogWindows(dlg);
     d2_SetForm(dlg, 0);

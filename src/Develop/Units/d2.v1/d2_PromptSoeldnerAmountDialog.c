@@ -32,9 +32,9 @@ void __cdecl d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 #define SOELDNER_FORM ((char*) 0x60ea48)
 #define SOELDNER_PLAYER ((Player*) &((ENTITY_RECORD_VIEW*) 0x770b80)[gm_LocalPlayerSlot])
-#define SOELDNER_LOOP (*(int*) 0x760638)
+#define SOELDNER_LOOP main_LoopFlags
 #define SOELDNER_MESSAGE (*(int*) 0x1440a94)
-#define SOELDNER_KEY (*(char*) 0x1468410)
+#define SOELDNER_KEY io_LastKeyScancode
 #define SOELDNER_ACCEPT 0
 #else
 #define SOELDNER_FORM s_68d704

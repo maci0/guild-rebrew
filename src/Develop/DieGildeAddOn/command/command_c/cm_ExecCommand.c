@@ -1,6 +1,7 @@
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern int cm_CommandQueueCount;
 extern int g_aecde0;
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 
@@ -16,13 +17,11 @@ void __cdecl main_ExitToFrameHandler(int);
 #define CM_EXEC_EXIT_HANDLER 0x52a150
 #define CM_EXEC_LAST_REQUEST 0xa94edc
 #define CM_EXEC_DISPATCH_TABLE 0x635030
-#define ADDR_1005760 0xfad320
 #else
 #define ADDR_FB5760 0xfb5760
 #define CM_EXEC_EXIT_HANDLER 0x5438c0
 #define CM_EXEC_LAST_REQUEST 0xaed31c
 #define CM_EXEC_DISPATCH_TABLE 0x68a9e0
-#define ADDR_1005760 0x1005760
 #endif
 /* ADDRESS: GOLDTL 0x004c4b00 */
 /* ADDRESS: GOLDDE 0x004b2510 */
@@ -57,7 +56,7 @@ int __cdecl cm_ExecCommand(void)
 		do {
 			*p = 2;
 			p += 10;
-		} while ((int) p < ADDR_1005760);
+		} while ((int) p < (int) &cm_CommandQueueCount);
 		if (!g_774954) {
 			g_774954 = 1;
 			main_ExitToFrameHandler(CM_EXEC_EXIT_HANDLER);

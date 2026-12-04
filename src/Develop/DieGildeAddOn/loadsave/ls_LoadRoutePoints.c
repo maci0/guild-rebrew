@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+extern char str_rt_load[8];
 typedef struct Rec24 {
 	int v[6];
 } Rec24;
@@ -22,7 +23,7 @@ OBJECT_INSTANCE* __cdecl gm_FindRecordById(int id);
 char* __cdecl rt_AllocRoutePoint(int head);
 
 #if defined(REBREW_GOLDDE)
-#define LS_ROUTE_ALLOC_TAG ((char*) 0x62bd98)
+#define LS_ROUTE_ALLOC_TAG str_rt_load
 #elif defined(REBREW_GOLD)
 #define LS_ROUTE_ALLOC_TAG ((char*) 0x602ae0)
 #else

@@ -5,6 +5,7 @@ extern unsigned char gm_ActiveTownIndex;
 
 #include <math.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char str_Handel_Handel_Lageroptionen[28];
 
 extern int d2_CurrentWindowId;
 
@@ -141,7 +142,7 @@ void __cdecl d2_ShowLagerOptions(unsigned char *a0,int a1)
   if (((!v4) && (v4 = (OBJECT_INSTANCE*) gm_QueryEntities(v3,2,0,0x116,6), !v4)) && (v4 = (OBJECT_INSTANCE*) gm_QueryEntities(*(unsigned int *)&v2[0x5d],2,0,0x2a,6), !v4))
     return;
   d2_DispatchTutorialInput(0x1d,v2,0,0);
-  dialogId = d2_LoadForm(0,0,(char *)0x6ac468);
+  dialogId = d2_LoadForm(0,0,str_Handel_Handel_Lageroptionen);
   d2_CenterDialogWindows(dialogId);
   d2_SetForm(dialogId,3);
   io_AppendText((char*) (0xfa));

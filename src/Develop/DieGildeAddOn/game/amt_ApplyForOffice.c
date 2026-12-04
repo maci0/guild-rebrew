@@ -1,6 +1,7 @@
 #include "Develop/game_structs.h"
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_data.h"
+extern char str_Amtsbewerbung[14];
 
 typedef struct { int v[6]; } Blk4e7d40;
 
@@ -20,11 +21,6 @@ typedef struct
 
 extern OFFICE_ROLE_TEMPLATE g_office_role_templates[40];
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4d4350: addresses read from its body (D18) */
-#define ADDR_67EEF4 0x629544
-#else
-#define ADDR_67EEF4 0x67eef4
-#endif
 /* ADDRESS: GOLDTL 0x004e7d40 */
 /* ADDRESS: GOLDDE 0x004d4350 */
 int __cdecl amt_ApplyForOffice(char* entityRecord, int officeKind)
@@ -70,16 +66,16 @@ int __cdecl amt_ApplyForOffice(char* entityRecord, int officeKind)
 			} else {
 				info.owner = *(int*) (entityRecord + 4);
 				info.sel = amt_OfficeSlots[i].id;
-				cm_SendLogAction((char*) ADDR_67EEF4);
+				cm_SendLogAction(str_Amtsbewerbung);
 				res = cm_SendAssignOffice(&info);
-				cm_SendTraceEnd((char*) ADDR_67EEF4);
+				cm_SendTraceEnd(str_Amtsbewerbung);
 				return res;
 			}
 		}
 		if (flag) {
-			cm_SendLogAction((char*) ADDR_67EEF4);
+			cm_SendLogAction(str_Amtsbewerbung);
 			res = cm_SendAssignOffice(&info);
-			cm_SendTraceEnd((char*) ADDR_67EEF4);
+			cm_SendTraceEnd(str_Amtsbewerbung);
 			return res;
 		}
 	}
@@ -94,8 +90,8 @@ int __cdecl amt_ApplyForOffice(char* entityRecord, int officeKind)
 	}
 	info.sel = amt_OfficeSlots[i].id;
 	info.owner = *(int*) (entityRecord + 4);
-	cm_SendLogAction((char*) ADDR_67EEF4);
+	cm_SendLogAction(str_Amtsbewerbung);
 	res = cm_SendAssignOffice(&info);
-	cm_SendTraceEnd((char*) ADDR_67EEF4);
+	cm_SendTraceEnd(str_Amtsbewerbung);
 	return res;
 }

@@ -1,5 +1,8 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int main_ExitGameLoopFlag;
+extern int main_QuitAppFlag;
+extern char str_menu_options[13];
 extern int d2_CurrentElementId;
 extern int d2_DialogCloseRequested;
 extern unsigned char d3snd_AmbientEnabled;
@@ -53,9 +56,6 @@ void __cdecl d2_ResumeTutorialUpdates(void);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5c5800: addresses read from its body (D18) */
 #define ADDR_7EA3C0 0x7924e0
-#define ADDR_6AD384 0x656e8c
-#define ADDR_774958 0x71da78
-#define ADDR_774954 0x71da74
 #define ADDR_7766A1 0x71f7c1
 #define ADDR_14AC490 0x14513f0
 #define ADDR_14AC494 0x14513f4
@@ -63,9 +63,6 @@ void __cdecl d2_ResumeTutorialUpdates(void);
 #define ADDR_14AC4A8 0x1451408
 #else
 #define ADDR_7EA3C0 0x7ea3c0
-#define ADDR_6AD384 0x6ad384
-#define ADDR_774958 0x774958
-#define ADDR_774954 0x774954
 #define ADDR_7766A1 0x7766a1
 #define ADDR_14AC490 0x14ac490
 #define ADDR_14AC494 0x14ac494
@@ -83,7 +80,7 @@ void __cdecl d2_RunPauseOptionsMenu(void)
     ls_CaptureSavePreview();
     memcpy(preview, (void *)ADDR_7EA3C0, 0x9600);
     d2_EnterMenuScreen();
-    dialog = d2_LoadForm(0, 0, (char *)ADDR_6AD384);
+    dialog = d2_LoadForm(0, 0, str_menu_options);
     d2_UpdateViewportCenter(0x24087);
     d2_PositionFormWindows(dialog, 1);
     d2_CenterForm(dialog, 2);
@@ -123,8 +120,8 @@ void __cdecl d2_RunPauseOptionsMenu(void)
                 if (current == a) {
                     d2_SetFormVisibility(dialog, 0);
                     if (d2_ShowLoadGameMenu()) {
-                        *(int *)ADDR_774958 = 1;
-                        *(int *)ADDR_774954 = 1;
+                        main_QuitAppFlag = 1;
+                        main_ExitGameLoopFlag = 1;
                         main_ExitToFrameHandler((int)main_RunGameLoop);
                     } else d2_SetFormVisibility(dialog, 1);
                 } else if (current == b) {
@@ -143,7 +140,7 @@ void __cdecl d2_RunPauseOptionsMenu(void)
                             }
                             cm_StepCommandQueue();
                         }
-                        *(int *)ADDR_774954 = 1;
+                        main_ExitGameLoopFlag = 1;
                         main_ExitToFrameHandler((int)main_RunGameLoop);
                     } else d2_SetFormVisibility(dialog, 1);
                 } else if (current == c) {
@@ -164,5 +161,5 @@ void __cdecl d2_RunPauseOptionsMenu(void)
     msx_SetAmbientVolume((void *)(unsigned int)*(unsigned char *)ADDR_7766A1);
     d3snd_AmbientEnabled = saved;
     snd_PlayMarketAmbient();
-    if ((*(signed char *)&gm_ClientModeFlags & 0x80) && !*(int *)ADDR_774954) d2_ResumeTutorialUpdates();
+    if ((*(signed char *)&gm_ClientModeFlags & 0x80) && !main_ExitGameLoopFlag) d2_ResumeTutorialUpdates();
 }

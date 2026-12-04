@@ -1,6 +1,8 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+extern char str_Taschendieb[12];
+extern char str_NACHRICHTEN_HS_19[19];
 extern char str_empty[];
 
 extern int gm_GameTimeSliceDword;
@@ -116,7 +118,7 @@ void __cdecl he_RunTaschendieb(int event)
 						ch_StartMovement(v14->entity_id.s32,
 						    *(int*) ((char*) v4 + 1),
 						    *(int*) ((char*) v5 + 2), 0, 0,
-						    (char*) 0x6a5bbc);
+						    str_Taschendieb);
 						he_AssignActionSlot(0, 0, v14->entity_index.u16, 0);
 					}
 					v16 += 1;
@@ -204,7 +206,7 @@ void __cdecl he_RunTaschendieb(int event)
 							    *(int*) (v4 + 4),
 							    *(int*) (v4 + 4), v12,
 							    0, 0x5f0,
-							    (char*) 0x6a5ba8);
+							    str_NACHRICHTEN_HS_19);
 						}
 					}
 				}
@@ -232,7 +234,7 @@ void __cdecl he_RunTaschendieb(int event)
 		he_AssignActionSlot(v9, 0, v14->entity_index.u16, event);
 		cm_SendCancelCharacterActions(v14->entity_id.s32);
 		ch_StartMovement(v14->entity_id.s32, *(int*) ((char*) v9 + 1),
-		    -1, 0, 1, (char*) 0x6a5bbc);
+		    -1, 0, 1, str_Taschendieb);
 		*(int*) (event + 0xac + v17 * 4) = *(int*) ((char*) v9 + 1);
 	}
 }

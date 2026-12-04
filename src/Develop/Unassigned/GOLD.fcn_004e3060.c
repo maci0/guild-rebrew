@@ -1,3 +1,4 @@
+extern char str_BLACK[6];
 int __cdecl d2_CreateOverlaySprite(int, int, int, int, int, int, int);
 void __cdecl main_RunFrameLoop(int, int);
 
@@ -12,7 +13,7 @@ void __cdecl fcn_004e3060(void)
 
 	if (cut_SkipMode != 0)
 		return;
-	r = d2_CreateOverlaySprite(0, 0, g_00fb9072, g_00fb9070, 0x5fea18, 0x5a, 1);
+	r = d2_CreateOverlaySprite(0, 0, g_00fb9072, g_00fb9070, (int) str_BLACK, 0x5a, 1);
 	*(int *)0x6f0da0 = r;
 	if ((*(unsigned char *)r & 4) == 0) {
 		do {

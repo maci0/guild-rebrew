@@ -1,3 +1,5 @@
+extern char str_fmt_i_pct[5];
+extern char str_fmt_i[3];
 /*
  * Value gauge / progress bar renderer for one HUD element.
  *
@@ -272,13 +274,13 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			py = ((*(unsigned short*) (e3 + 10) >> 1) - *(int*) 0xf8f084 / 2) + 2 + ((short*) elem)[9];
 			if (flags & 0x1000) {
 				val = elem[0xb9] * curVal;
-				fmt = (char*) 0x5fe7c8;
+				fmt = str_fmt_i_pct;
 			} else if (flags & 0x800) {
 				val = (((double) curVal * 100.0) / (double) maxVal + 0.5);
-				fmt = (char*) 0x5fe7c8;
+				fmt = str_fmt_i_pct;
 			} else {
 				val = elem[0xb9] * curVal;
-				fmt = (char*) 0x5fe7d0;
+				fmt = str_fmt_i;
 			}
 			sprintf(buf, fmt, val);
 			d2_RenderWrappedText(px, py, *(unsigned short*) (e3 + 6), *(unsigned short*) (e3 + 10), surface, buf, 8);
@@ -302,12 +304,12 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			d2_DrawDefaultFontText(px, py, surface, numBuf, 0);
 			d2_AddDirtyRect(px, py, *(int*) 0x6ed968, *(int*) 0x6ed96c);
 		}
-		sprintf(numBuf, (const char*) 0x5fe7d0, minVal);
+		sprintf(numBuf, str_fmt_i, minVal);
 		n = (*(int*) 0xf8f084 - (int) *(unsigned short*) (e0 + 10)) / 2 - 1;
 		tw = d2_CalcTextWidth(numBuf, *(int*) 0x5fe718);
 		d2_DrawDefaultFontText(((short*) elem)[8] - tw - 4, ((short*) elem)[9] - n, surface, numBuf, 0);
 		d2_AddDirtyRect(((short*) elem)[8] - 0x16, ((short*) elem)[9] + n, *(int*) 0x6ed968, *(int*) 0x6ed96c);
-		sprintf(numBuf, (const char*) 0x5fe7d0, maxVal);
+		sprintf(numBuf, str_fmt_i, maxVal);
 		d2_DrawDefaultFontText(((short*) elem)[8] + 4 + ((short*) elem)[10], ((short*) elem)[9] - n, surface, numBuf, 0);
 		d2_AddDirtyRect(((short*) elem)[8] + 4 + ((short*) elem)[10], ((short*) elem)[9] - n, *(int*) 0x6ed968, *(int*) 0x6ed96c);
 	}

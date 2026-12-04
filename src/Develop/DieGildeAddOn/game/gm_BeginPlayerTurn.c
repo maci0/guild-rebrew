@@ -100,6 +100,7 @@ int __cdecl gm_QuerySeason(pos14_7f4c00*);
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
+extern char str_BLACK[6];
 extern int d2_DialogCloseRequested;
 extern int (__stdcall *imp_timeGetTime)(void);
 extern int main_LoopFlags;
@@ -214,7 +215,6 @@ void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
 #define TURN_TRACE_NAME 0x5ff6c8
 #define TURN_WINDOW_STRIDE 0x3c4
 #define TURN_SUMMARY_BYTES 0x210
-#define ADDR_67D67C 0x5fea18
 #define imp_timeGetTime (*(int (__stdcall **)(void))0x5eb284)
 #define ADDR_10161B4 0xf8f384
 #define d2_DialogCloseRequested (*(int*)0x6f22a0)
@@ -227,10 +227,8 @@ void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
 #define TURN_WINDOW_STRIDE 972
 #define TURN_SUMMARY_BYTES 0x220
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x526b30: addresses read from its body (D18) */
-#define ADDR_67D67C 0x627e84
 #define ADDR_10161B4 0xfbb614
 #else
-#define ADDR_67D67C 0x67d67c
 #define ADDR_10161B4 0x10161b4
 #endif
 #endif
@@ -277,13 +275,13 @@ void __cdecl gm_BeginPlayerTurn(void)
 		g_1040484 = 0;
 		g_104048c = d2_ScreenHeight;
 		if (g_774978 == 0) {
-			hp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, ADDR_67D67C, 0, 1);
+			hp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, (int) str_BLACK, 0, 1);
 			while (!(*(unsigned char*) hp & 4)) {
 				main_RunFrameLoop(0, 0x24087);
 			}
 			d2_SetBackdropResource(0x79d);
 			d2_ReleaseOverlaySprite(hp);
-			d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, ADDR_67D67C, 0x32, 0xa);
+			d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, (int) str_BLACK, 0x32, 0xa);
 		}
 	}
 	if (gm_ClientModeFlags & 4) {
@@ -450,7 +448,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-		hp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, ADDR_67D67C, 0x1e, 1);
+		hp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, (int) str_BLACK, 0x1e, 1);
 		while (!(*(unsigned char*) hp & 4)) {
 			main_RunFrameLoop(0, main_LoopFlags | 0x80);
 		}
@@ -475,7 +473,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 		if (hp != 0) {
 			d2_ReleaseOverlaySprite(hp);
 		}
-		d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, ADDR_67D67C, 0x32, 0xa);
+		d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, (int) str_BLACK, 0x32, 0xa);
 	}
 	if (g_6a25b8 != -1) {
 		d2_SetFormVisibility(g_6a25b8, 1);

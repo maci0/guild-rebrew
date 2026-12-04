@@ -3,6 +3,7 @@ extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+extern unsigned char g_slot_table[414720];
 
 int __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
 int __cdecl d2_LoadForm(int, int, char*);
@@ -16,7 +17,7 @@ void __cdecl d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define KERKERPLAN_FORM ((char*)0x62bffc)
-#define KERKERPLAN_TABLE ((char*)0x770b80)
+#define KERKERPLAN_TABLE ((char*) g_slot_table)
 #define KERKERPLAN_END 0x7d5f80
 #else
 #define KERKERPLAN_FORM "locations\\kerker\\kerkerplan"

@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+extern char gm_LastStampedItemTime[];
 int __cdecl gm_GetElapsedMinutes(void*, void*);
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int);
 int __cdecl gm_LookupSpecialObject(int);
@@ -19,16 +20,15 @@ extern int g_775328;
 extern unsigned short g_77532c;
 extern int g_775330;
 extern unsigned char gm_ActiveTownIndex;
+extern char str_NACHRICHTEN_HS_37[19];
 
 /* Ages the transient scene objects of one 32-slot block of the object table:
  * each stamped object counts down, and expired ones are released with their
  * effect and sound. */
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a8590: addresses read from its body (D18) */
-#define ADDR_775320 0x71e440
-#define STAMPED_MESSAGE_TEXT ((char*)0x6562b4)
+#define STAMPED_MESSAGE_TEXT str_NACHRICHTEN_HS_37
 #else
-#define ADDR_775320 0x775320
 #define STAMPED_MESSAGE_TEXT ((char*)0x6ac758)
 #endif
 /* ADDRESS: GOLDTL 0x005c6310 */
@@ -47,7 +47,7 @@ void __cdecl gm_TickStampedItems(void)
 	if (gm_LocalPlayerSlot >= 0x300) {
 		return;
 	}
-	gm_GetElapsedMinutes((void*) ADDR_775320, &gm_GameTime);
+	gm_GetElapsedMinutes(gm_LastStampedItemTime, &gm_GameTime);
 	n = g_775330;
 	off = n * 0x21c;
 	for (; n < g_775330 + 0x20; n++) {

@@ -6,6 +6,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+extern char str_Meister_s_s_kauft_fuer_li_Credits_hat_li_li_Einh[65];
 typedef struct { unsigned char kind; unsigned char rest[0x24c]; } BuildingProto572ff0;
 typedef struct {
 	char pad0[4];
@@ -52,13 +53,6 @@ int __cdecl gm_GetSeasonTreasury(char*, unsigned char);
 void __cdecl he_FreeAction(char*);
 int __cdecl sprintf(char*, const char*, ...);
 
-#if defined(REBREW_GOLD)
-#define TRADE_FORMAT 0x628cb0
-#elif defined(REBREW_GOLDDE)
-#define TRADE_FORMAT 0x651f70
-#else
-#define TRADE_FORMAT 0x6a7d00
-#endif
 
 /* ADDRESS: GOLDTL 0x00572ff0 */
 /* ADDRESS: GOLDDE 0x00558f70 */
@@ -304,7 +298,7 @@ i1next:
 			    *(int*) (e2 + 2), r2->type.u16, m, gm_ActiveTownIndex, amt);
 		}
 		if (itm != 0 && itm->home_building.s32 != 0) {
-			sprintf(buf, (char*) TRADE_FORMAT, ((char *) itm) + 0x30,
+			sprintf(buf, str_Meister_s_s_kauft_fuer_li_Credits_hat_li_li_Einh, ((char *) itm) + 0x30,
 			    itm->home_building.s32 + 5, amt * m, left, m,
 			    (int) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[r2->type.u16]) + 1));
 		}

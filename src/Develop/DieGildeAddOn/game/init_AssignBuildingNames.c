@@ -4,6 +4,7 @@
 extern unsigned char* lpGebaeudePROT;
 extern unsigned char* lpGebaeudeINST;
 extern char str_empty[];
+extern char str_Building_name_too_long_s[27];
 
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
 unsigned char* __cdecl gm_FindNextFilteredEntity(void);
@@ -15,7 +16,7 @@ void __cdecl ReportClientMessage(char*);
 #define BUILDING_NAME_FORMAT ((char*)0x61ab0c)
 #elif defined(REBREW_GOLDDE)
 #define BUILDING_NAME_TABLE 0x144b4c0
-#define BUILDING_NAME_FORMAT ((char*)0x643dbc)
+#define BUILDING_NAME_FORMAT str_Building_name_too_long_s
 #else
 #define BUILDING_NAME_TABLE 0x14a6560
 #define BUILDING_NAME_FORMAT ((char*)0x69983c)

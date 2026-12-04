@@ -1,6 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
+extern int d2_DefaultFontId;
 #if defined(REBREW_GOLD)
 int __cdecl d2_GetResourceBankEntry(int, unsigned int);
 int __cdecl d2_CalcTextWidth(const char*, int);
@@ -23,7 +24,7 @@ void __cdecl d2_SetControlText(int id, char* text)
         data = (int) entry->data;
         left = (char*) d2_GetResourceBankEntry(data, 0);
         right = (char*) d2_GetResourceBankEntry(data, 1);
-        id = d2_CalcTextWidth(text, *(int*) 0x5fe73c)
+        id = d2_CalcTextWidth(text, d2_DefaultFontId)
             + *(unsigned short*) (right + 6) + 4
             + *(unsigned short*) (left + 6);
         strncpy((char*) entry + 0x7c, text, 0x3f);

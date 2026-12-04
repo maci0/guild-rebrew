@@ -43,14 +43,13 @@ void* __cdecl d3_GetObjectMesh(char* o, float* r);
 void __cdecl d3_SetRenderMaterialState(unsigned char a, unsigned char b, int c, unsigned char d, unsigned char e);
 void __cdecl d3_SelectActiveObjectLights(float a, float b, char* c, void* d, void* e);
 
+extern void* d3_RenderNodePool;
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x431830: addresses read from its body (D18) */
 #define ADDR_1043028 0xfe7f28
-#define ADDR_6B8064 0x661384
 #define ADDR_6B5DE0 0x65f100
 #define ADDR_6B8054 0xff7aac
 #else
 #define ADDR_1043028 0x1043028
-#define ADDR_6B8064 0x6b8064
 #define ADDR_6B5DE0 0x6b5de0
 #define ADDR_6B8054 0x6b8054
 #endif
@@ -92,7 +91,7 @@ unsigned char __cdecl d3_RenderRootSceneObjects(int a0)
 		if (v16 != m->f268
 		    && (*(unsigned char*) ((char*) rec + 0x58) < 0xff
 			|| (*(unsigned char*) ((char*) rec + 0x5a) & 1))) {
-			p = m_PoolAlloc((void*) ADDR_6B8064, 0x2c, 0x10);
+			p = m_PoolAlloc(&d3_RenderNodePool, 0x2c, 0x10);
 			p->f00 = a0;
 			p->f08 = v16;
 			p->f04 = *(int*) (a0 + 0x1ec) + 0x48;

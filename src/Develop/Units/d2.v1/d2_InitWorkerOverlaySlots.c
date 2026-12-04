@@ -3,6 +3,7 @@ extern char* gm_MarketEntity;  /* 0x773d78 */
 extern int g_14abc14;
 extern int d2_CurrentWindowId;    /* 0x772514 */
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int d2_WorkerOverlayCartCount;
 extern char str_dollar_C[];
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
@@ -28,12 +29,10 @@ void __cdecl io_FormatTextBuffer(char* buf, int fmt, ...);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5986b0: addresses read from its body (D18) */
 #define ADDR_777CDC 0x72027c
-#define ADDR_777CC0 0x720260
 #define ADDR_777CE8 0x720288
 #define ADDR_777CC4 0x720264
 #else
 #define ADDR_777CDC 0x777cdc
-#define ADDR_777CC0 0x777cc0
 #define ADDR_777CE8 0x777ce8
 #define ADDR_777CC4 0x777cc4
 #endif
@@ -50,7 +49,7 @@ void __cdecl d2_InitWorkerOverlaySlots(char* windowContext, char* entityName)
     int v;
     char* name;
 
-    *(int*) ADDR_777CC0 = 0;
+    d2_WorkerOverlayCartCount = 0;
     p = (int*) ADDR_777CDC;
     do {
         p[-3] = -1;
@@ -62,10 +61,10 @@ void __cdecl d2_InitWorkerOverlaySlots(char* windowContext, char* entityName)
     io_AppendText((char*) (0x1a1f));
     d2_SetForm(*(int*) (windowContext + 0x234), 3);
     v = gm_CollectEntityCarts(entityName, (void**) ADDR_777CC4);
-    *(int*) ADDR_777CC0 = v;
+    d2_WorkerOverlayCartCount = v;
     if (v > 3) {
         v = 3;
-        *(int*) ADDR_777CC0 = 3;
+        d2_WorkerOverlayCartCount = 3;
     }
     if (v <= 0) {
         return;
@@ -115,5 +114,5 @@ void __cdecl d2_InitWorkerOverlaySlots(char* windowContext, char* entityName)
         i++;
         y += 0x6e;
         x += 0x78;
-    } while (i < *(int*) ADDR_777CC0);
+    } while (i < d2_WorkerOverlayCartCount);
 }

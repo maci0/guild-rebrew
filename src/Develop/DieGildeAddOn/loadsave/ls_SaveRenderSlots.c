@@ -1,10 +1,7 @@
 unsigned int __cdecl vfs_fwrite(void* outBuffer, int elementSize, int elementCount, char* streamCtx);
 
+extern char gm_CannonLastUpdateTime[];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4db650: addresses read from its body (D18) */
-#define ADDR_772FE8 0x71c308
-#define ADDR_772FEC 0x71c30c
-#define ADDR_772FEE 0x71c30e
-#define ADDR_772FF2 0x71c312
 #define ADDR_9A9200 0x9512c0
 #define ADDR_9A9204 0x9512c4
 #define ADDR_9A9208 0x9512c8
@@ -14,10 +11,6 @@ unsigned int __cdecl vfs_fwrite(void* outBuffer, int elementSize, int elementCou
 #define ADDR_7731F0 0x7731f0
 #define ADDR_773D70 0x773d70
 #elif defined(REBREW_GOLD)
-#define ADDR_772FE8 0x6f0e38
-#define ADDR_772FEC 0x6f0e3c
-#define ADDR_772FEE 0x6f0e3e
-#define ADDR_772FF2 0x6f0e42
 #define ADDR_9A9200 0x925100
 #define ADDR_9A9204 0x925104
 #define ADDR_9A9208 0x925108
@@ -27,10 +20,6 @@ unsigned int __cdecl vfs_fwrite(void* outBuffer, int elementSize, int elementCou
 #define ADDR_7731F0 0x6f1040
 #define ADDR_773D70 0x6f1bc0
 #else
-#define ADDR_772FE8 0x772fe8
-#define ADDR_772FEC 0x772fec
-#define ADDR_772FEE 0x772fee
-#define ADDR_772FF2 0x772ff2
 #define ADDR_9A9200 0x9a9200
 #define ADDR_9A9204 0x9a9204
 #define ADDR_9A9208 0x9a9208
@@ -49,16 +38,16 @@ int __cdecl ls_SaveRenderSlots(int f)
 	int p;
 
 	stream = (char*) f;
-	if (vfs_fwrite((void*) ADDR_772FE8, 4, 1, stream) <= 0) {
+	if (vfs_fwrite(gm_CannonLastUpdateTime, 4, 1, stream) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) ADDR_772FEC, 2, 1, stream) <= 0) {
+	if (vfs_fwrite((gm_CannonLastUpdateTime + 0x4), 2, 1, stream) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) ADDR_772FEE, 4, 1, stream) <= 0) {
+	if (vfs_fwrite((gm_CannonLastUpdateTime + 0x6), 4, 1, stream) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) ADDR_772FF2, 4, 1, stream) <= 0) {
+	if (vfs_fwrite((gm_CannonLastUpdateTime + 0xa), 4, 1, stream) <= 0) {
 		return 0;
 	}
 	if (vfs_fwrite((void*) ADDR_9A9200, 4, 1, stream) <= 0) {

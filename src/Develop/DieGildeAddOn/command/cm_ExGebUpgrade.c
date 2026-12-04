@@ -2,6 +2,8 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
+extern char str_Effekte_geb_upgrade_esc[24];
+extern char str_sgebaeude_s_c_ogr[22];
 extern int gm_GameTime;
 
 extern int nt_ClientSocket;
@@ -58,13 +60,9 @@ void __cdecl gm_RefreshLocalMarketStock(int);
 
 /* Raw addresses per edition; GOLDDE values from the pushes in its native body. */
 #if defined(REBREW_GOLDDE)
-#define UPG_FMT_VARIANT 0x629710
-#define UPG_GFX_SCRIPT 0x635878
 #define UPG_SEASON_VISIT 0x4ff7f0
 #define UPG_SCENE_VISIT 0x43dab0
 #else
-#define UPG_FMT_VARIANT 0x67f0c0
-#define UPG_GFX_SCRIPT 0x68b228
 #define UPG_SEASON_VISIT 0x514d80
 #define UPG_SCENE_VISIT 0x445d20
 #endif
@@ -118,7 +116,7 @@ int __cdecl cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 				sprintf(path, "%sgebaeude/*%s_B.ogr", g_7e1ae0, name);
 			}
 		} else if (i != 0) {
-			sprintf(path, (char*)UPG_FMT_VARIANT, g_7e1ae0, name, (int)(char)(i + '@'));
+			sprintf(path, str_sgebaeude_s_c_ogr, g_7e1ae0, name, (int)(char)(i + '@'));
 		} else {
 			sprintf(path, g_67f0ac, g_7e1ae0, name);
 		}
@@ -156,7 +154,7 @@ int __cdecl cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 		d3_DestroyObject(upgradeBuilding->f_61.s32);
 		if (*(int*) (obj + 0x1ec) != 0 && d3_ComputeObjectBoundingSphere((char*) obj, (char*) d3_ActiveCamera, vec, &radius)) {
 			res = (radius * 1.8);
-			h = (int) evt_LoadGfxScript(UPG_GFX_SCRIPT);
+			h = (int) evt_LoadGfxScript((int) str_Effekte_geb_upgrade_esc);
 			if (h != 0) {
 				evt_CallScriptFunction((char*) h, 6, (int)vec[0], (int)vec[1], (int)vec[2],
 				             (int)radius, res, obj);

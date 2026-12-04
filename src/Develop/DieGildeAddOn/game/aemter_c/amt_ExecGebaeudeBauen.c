@@ -16,9 +16,13 @@ void __cdecl d3_ComputeObjectYawToTarget(float* out, int obj);
 void __cdecl cm_SendCopyEntityData(int a1);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char str_sgebaeude_s_c_ogr[22];
+extern char str_sgebaeude_s_ogr[19];
+extern char str_amt_ExecGebaeudeBauen_Keine_Group_fuer_s_gefunde[53];
 extern char* gm_CityEntity;
 extern char g_67f0ac[]; 
 extern char g_68de2c[]; 
+extern char d3_GroupsPath[256];
 
 void __cdecl ReportClientMessage(const char*);
 int __cdecl gm_RandomMod(int);
@@ -77,18 +81,18 @@ int __cdecl amt_ExecGebaeudeBauen(int a0, char* a1, char* a2)
 	v4 = 0;
 	for (;;) {
 		if (v4) {
-			sprintf(path, (char*) 0x67f0c0, (char*) 0x7e1ae0, buildingName,
+			sprintf(path, str_sgebaeude_s_c_ogr, d3_GroupsPath, buildingName,
 				(char) (v4 + '@'));
 		}
 		else {
-			sprintf(path, (char*) 0x67f0ac, (char*) 0x7e1ae0, buildingName);
+			sprintf(path, str_sgebaeude_s_ogr, d3_GroupsPath, buildingName);
 		}
 		v6 = vfs_ResolvePath(path, vfs_RootDir, vfs_RootDir, resolvedPath);
 		if (v6) {
 			break;
 		}
 		if (v4) {
-			sprintf(buildingName, (char*) 0x67f074,
+			sprintf(buildingName, str_amt_ExecGebaeudeBauen_Keine_Group_fuer_s_gefunde,
 				((char *)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(int*) (a1 + 4)] + 1));
 			return 0;
 		}

@@ -47,10 +47,10 @@ void __cdecl d2_FreeWindowSlot(int);
 #define RANSOM_MISSING (*(char**) 0x14408e0)
 #define RANSOM_NO_ACTION (*(char**) 0x14408e8)
 #define RANSOM_FORM ((char*) 0x62c170)
-#define RANSOM_OFFSET (*(double*) 0x5ece70)
+#define RANSOM_OFFSET dbl_0_75
 #define RANSOM_LIMIT (*(double*) 0x5eed10)
 #define RANSOM_ENTITY_ID(i) (((ENTITY_SLOT*) 0x770b80)[i].entity_id.s32)
-#define RANSOM_DELTA_BASE (*(char**) 0xa68d2c)
+#define RANSOM_DELTA_BASE cm_PacketDeltaBase
 #else
 #define RANSOM_MISSING ((char*) g_14aba40)
 #define RANSOM_NO_ACTION ((char*) g_14aba48)

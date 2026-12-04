@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_universe_view_gold.h"
+extern char str_MegaCam[8];
 extern char d3_SceneRootSentinel[];
 char* __cdecl fcn_0043c570(int, char*);
 void __cdecl d3_SetNodePosition(char*, float*);
@@ -12,7 +13,7 @@ char __cdecl d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
     char *camera, *slot;
     int i;
     if (!level || level->f_80.vp || level->f_a4) return 0;
-    camera = fcn_0043c570(3, (char*)0x5fbd8c);
+    camera = fcn_0043c570(3, str_MegaCam);
     level->f_8c = 0;
     level->f_90 = 0;
     level->f_94 = -256.0f;

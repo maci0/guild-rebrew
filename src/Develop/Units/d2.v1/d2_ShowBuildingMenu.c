@@ -35,6 +35,7 @@ extern int d2_DialogButtonAction;
 extern int g_6aa0a8;
 extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+extern unsigned char g_entity_type_bytes[1];
 extern int io_RightButtonReleased;
 extern int g_7746f8;
 extern unsigned char gm_ActiveTownIndex;
@@ -92,7 +93,6 @@ void __cdecl d2_FreeWindowSlot(int);
 #define ADDR_10162F0 0xf8f4c0
 #define ADDR_10162F4 0xf8f4c4
 #define ADDR_7F4E06 0x770ce6
-#define ADDR_7F4E04 0x770ce4
 #define BUILD_MENU_NAMES 0x143b3f8
 #define BUILD_MENU_NAMES_END 0x143c738
 #define D2_WIN_STRIDE 0x3c4
@@ -122,7 +122,6 @@ void __cdecl d2_FreeWindowSlot(int);
 #define ADDR_10162F0 0xfbb750
 #define ADDR_10162F4 0xfbb754
 #define ADDR_7F4E06 0x79cea6
-#define ADDR_7F4E04 0x79cea4
 #define BUILD_MENU_NAMES 0x144b4b8
 #define BUILD_MENU_NAMES_END 0x144c7f8
 #else
@@ -132,7 +131,6 @@ void __cdecl d2_FreeWindowSlot(int);
 #define ADDR_10162F0 0x10162f0
 #define ADDR_10162F4 0x10162f4
 #define ADDR_7F4E06 0x7f4e06
-#define ADDR_7F4E04 0x7f4e04
 #define BUILD_MENU_NAMES 0x14a6558
 #define BUILD_MENU_NAMES_END 0x14a7898
 #endif
@@ -215,7 +213,7 @@ void __cdecl d2_ShowBuildingMenu(void)
 			}
 		} else {
 			if (i == 7) {
-				v = *(unsigned char*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4E04);
+				v = *(gm_LocalPlayerSlot * 0x21c + g_entity_type_bytes);
 				if (v < 0x34 || v > 0x39) {
 					flag = 1;
 				}

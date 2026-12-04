@@ -3,14 +3,15 @@ extern int g_67fca4;
 extern unsigned char hst_HistoryTextActive;
 extern int gm_GameTime;
 extern int g_current_year;
+extern int hst_HistoryTextCursor;
+extern int hst_HistoryTextSize;
 
 int __cdecl hst_ParseDate(int pos, int n, int* out, int a1);
 void __cdecl hst_ParseText_Real(char* out, int pos);
 
 #if defined(REBREW_GOLD)
-#define g_67fca8 (*(int*)0x601040)
-#define g_67fca4 (*(int*)0x60103c)
-#define hst_HistoryTextActive (*(unsigned char*)0x6f0724)
+#define g_67fca8 hst_HistoryTextCursor
+#define g_67fca4 hst_HistoryTextSize
 #define gm_GameTime g_current_year
 #endif
 

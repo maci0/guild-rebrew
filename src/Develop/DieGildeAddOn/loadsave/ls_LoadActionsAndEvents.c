@@ -2,6 +2,8 @@ extern int he_LastEventSlot, g_7749d8, g_7dc424;
 void __cdecl he_FreeAllActions(void);
 int __cdecl ls_ReadVfsDataChecked(void *, int, int, void *);
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern char str_messagebox[11];
+extern char str_f3_alwin_t_d[13];
 extern int ls_SaveVersion;
 extern int he_ActionSlots;
 extern int he_EventDeals;
@@ -57,7 +59,7 @@ int __cdecl ls_LoadActionsAndEvents(void *S)
             if (!ls_ReadVfsDataChecked(rec + 0x80, 4, 1, S))
                 return 0;
             if (*(int *)(rec + 0x80) != 0) {
-                p = m_alloc(0x400, (char*)0x68af74);
+                p = m_alloc(0x400, str_messagebox);
                 *(unsigned char **)(rec + 0x7c) = p;
                 if (!ls_ReadVfsDataChecked(p, *(int *)(rec + 0x80), 1, S))
                     return 0;
@@ -66,7 +68,7 @@ int __cdecl ls_LoadActionsAndEvents(void *S)
                 if (!ls_ReadVfsDataChecked(rec + 0xac, c2, 1, S))
                     return 0;
                 *(unsigned char **)(rec + 0xbc) =
-                    m_alloc(0x58, (char*)0x6a24b4);
+                    m_alloc(0x58, str_f3_alwin_t_d);
             } else if (rec[0x00] == 0x0d) {
                 if (!ls_ReadVfsDataChecked(rec + 0xac, c2, 1, S))
                     return 0;

@@ -1,6 +1,7 @@
 #include <windows.h>
 #include <string.h>
 #include <stdlib.h>
+extern char str_rb[3];
 int __cdecl _wfopen(void*, int);
 void* __cdecl m_alloc(int, int);
 void __cdecl m_FreeTracked(void*);
@@ -14,7 +15,7 @@ unsigned char __cdecl d2_GetBMPData(void* path, void* pixels, unsigned char a3)
 	int v9;
 	int v12;
 
-	f = (void*) _wfopen(path, 0x6750e8);
+	f = (void*) _wfopen(path, (int) str_rb);
 	if (f) {
 		fseek(f, 0xe, 0);
 		fread(&hdr, 1, 0x28, f);

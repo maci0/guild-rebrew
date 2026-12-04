@@ -3,6 +3,8 @@ extern int* sb_BankListHead;
 extern char sb_NullSampleBank[];
 #include <stdio.h>
 #include <string.h>
+extern char sb_LogBuffer[256];
+extern int MemUsed;
 char* __cdecl sb_FindBankByPath(char*);
 char* __cdecl sb_GetLastBank(void);
 void* __cdecl m_alloc(unsigned int, char*);
@@ -45,8 +47,8 @@ char* __cdecl sb_LoadSampleBankFromFile(char* name, int load)
                         tail = sb_GetLastBank();
                         if (tail) *(char**) (tail + 0x13c) = bank;
                         else sb_BankListHead = (int*) bank;
-                        *(int*) 0x633194 += 0x144 + *(int*) (header + 0x134) * 0x40;
-                        sprintf((char*) 0x1460920, "Samplebank %s loaded. MemUsed is now %d bytes.", name, *(int*) 0x633194);
+                        MemUsed += 0x144 + *(int*) (header + 0x134) * 0x40;
+                        sprintf(sb_LogBuffer, "Samplebank %s loaded. MemUsed is now %d bytes.", name, MemUsed);
                         *(int*) (bank + 0x140) = 1;
                         if (load) {
                             for (i = 0; i < *(int*) (header + 0x134); ++i)

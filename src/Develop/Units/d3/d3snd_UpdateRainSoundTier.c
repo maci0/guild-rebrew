@@ -37,6 +37,7 @@ extern float flt_1_0;
 extern float g_662a18;
 extern float g_664e80;
 extern float g_664e88;
+extern float d3snd_WindSoundVol;
 
 #define dbl_2600 2600.0f
 #define flt_889 88.9f
@@ -58,7 +59,7 @@ extern float g_664e88;
 #elif defined(REBREW_GOLDDE)
 #define d3snd_WIND_NAMES 0x62bda8
 #define d3snd_WIND_PROB ((float*) 0x62be40)
-#define d3snd_WIND_VOL ((float*) 0x62be44)
+#define d3snd_WIND_VOL (&d3snd_WindSoundVol)
 #define d3snd_WIND_INT ((int*) 0x62be48)
 #else
 #define d3snd_WIND_NAMES 0x681758

@@ -8,6 +8,7 @@ extern char* d2_CurrentWindow;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_DialogButtonAction;
 extern unsigned char gm_ActiveTownIndex;
+extern unsigned char g_slot_table[414720];
 
 /* Slot row passed to d2_BuildPersonStatusDesc/d2_DrawPersonCard. */
 struct sel {
@@ -47,9 +48,7 @@ void __cdecl d2_RunDunkleEckeOwnerDialog(char* a, char* b, char* c);
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 void __cdecl d2_UpdateWindowSpriteBounds(int);
-#define gm_EntitySlotTable ((char*) 0x770b80)
-#define gm_EntityIdField ((char*) 0x770b84)
-#define d2_FileObjTable (*(char**) 0x6ed918)
+#define gm_EntitySlotTable ((char*) g_slot_table)
 #define d2_CurrentWindow (*(char**) 0x6ed980)
 #define EVIDENCE_FORM ((char*) 0x62b81c)
 #define EVIDENCE_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->width)

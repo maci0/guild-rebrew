@@ -1,11 +1,6 @@
 extern void * g_6b5de0;
-#if defined(REBREW_GOLDDE)
-#define PRIMARY_BUFFER_ADDR 0x65efd4
-#define SECONDARY_BUFFER_ADDR 0x65efd8
-#else
-#define PRIMARY_BUFFER_ADDR 0x6b5cb4
-#define SECONDARY_BUFFER_ADDR 0x6b5cb8
-#endif
+extern void* d3_RainVertexBuffer;
+extern void* d3_SnowVertexBuffer;
 
 
 typedef struct {
@@ -22,8 +17,8 @@ void __cdecl d3_CreateRenderVertexBuffers(void)
 
 	obj = g_6b5de0;
 	vt = (fcn_00418680_vtbl*) *(int**) obj;
-	vt->setup(obj, 0xa00, 0x208, 0x44, 0, PRIMARY_BUFFER_ADDR);
+	vt->setup(obj, 0xa00, 0x208, 0x44, 0, (int) &d3_RainVertexBuffer);
 	obj = g_6b5de0;
 	vt = (fcn_00418680_vtbl*) *(int**) obj;
-	vt->setup(obj, 0x1500, 0x208, 0x144, 0, SECONDARY_BUFFER_ADDR);
+	vt->setup(obj, 0x1500, 0x208, 0x144, 0, (int) &d3_SnowVertexBuffer);
 }

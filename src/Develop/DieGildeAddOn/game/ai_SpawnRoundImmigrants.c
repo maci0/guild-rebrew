@@ -13,6 +13,7 @@
  */
 
 #include <string.h>
+extern float flt_4_0;
 
 typedef int i32;
 typedef unsigned int u32;
@@ -65,10 +66,8 @@ int __cdecl gm_ReplenishPersonFunds();
     }
 
 #if defined(REBREW_GOLDDE)
-#define IMM_WEIGHT_TBL 0x618d44
 #define IMM_SLOT_F0C   0x79cd4c
 #else
-#define IMM_WEIGHT_TBL 0x665e68
 #define IMM_SLOT_F0C   0x7f4cac
 #endif
 
@@ -112,7 +111,7 @@ void __cdecl ai_SpawnRoundImmigrants(void)
     else if (wi <= 0)
         wi = 0;
     a = gm_GameTime / 4 + 1;
-    thr = (float)a / ((float)a + *(float *)(wi * 4 + IMM_WEIGHT_TBL));
+    thr = (float)a / ((float)a + *(float *)(wi * 4 + (char*) &flt_4_0));
     gm_ReplenishPersonFunds();
     memset(cnt, 0, 0x84);
     memset(cnt2, 0, 0x84);

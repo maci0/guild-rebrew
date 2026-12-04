@@ -1,10 +1,13 @@
 /* Reconstructed from native disassembly; frame slots follow the decompiler map. */
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/ch_action.h"
+extern char str_ch_GetNewPath[14];
 extern char d3_Universes[];
 extern void* g_6b5c5c; extern int d3_ActiveScene; extern char* d3_CurrentFloor;
 extern double g_662908; extern float g_662914;  extern float g_6628cc; extern const float flt_1_0;
 extern float flt_1;
+extern float flt_0_5;
+extern float flt_50_0;
 int __cdecl d3sm_GetObjectSuperMap();
 int __cdecl ch_RestoreGridRegion();
 int __cdecl ch_MarkGridDiamond();
@@ -32,19 +35,17 @@ char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #define CH_PATH_CONTEXT_STRIDE 0x3e0
 #define CH_PATH_RESULT 0x14696e0
 #define CH_PATH_STORAGE 0x14686e0
-#define CH_PATH_ALLOCATION_NAME 0x5f1a50
 #define CH_PATH_OFFSET_X 0x631068
 #define CH_PATH_OFFSET_Y 0x63106c
 #define CH_PATH_OFFSET_Z 0x631070
 #elif defined(REBREW_GOLDDE)
 #define CH_PATH_CONTEXT_STRIDE 0x3dc
 #define g_6b5c5c (*(void**)0x0065ef7c)
-#define g_662914 (*(float*)0x00615834)
-#define g_6628cc (*(float*)0x006157ec)
+#define g_662914 flt_50_0
+#define g_6628cc flt_0_5
 #define flt_1_0 (*(float*)0x006157c0)
 #define CH_PATH_RESULT 0x01475b20
 #define CH_PATH_STORAGE 0x01474b20
-#define CH_PATH_ALLOCATION_NAME 0x00620a40
 #define CH_PATH_OFFSET_X 0x0065ef58
 #define CH_PATH_OFFSET_Y 0x0065ef5c
 #define CH_PATH_OFFSET_Z 0x0065ef60
@@ -52,7 +53,6 @@ char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #define CH_PATH_CONTEXT_STRIDE 0x3dc
 #define CH_PATH_RESULT 0x014d0c20
 #define CH_PATH_STORAGE 0x014cfc20
-#define CH_PATH_ALLOCATION_NAME 0x00675ac8
 #define CH_PATH_OFFSET_X 0x006b5c38
 #define CH_PATH_OFFSET_Y 0x006b5c3c
 #define CH_PATH_OFFSET_Z 0x006b5c40
@@ -375,7 +375,7 @@ label_40892d:
         m_FreeTracked(*(int *)(v28 + 0xf4));
         *(unsigned int *)(v28 + 0xf4) = 0;
       }
-      v34 = m_alloc((v27 + v10) * 2,(char *)CH_PATH_ALLOCATION_NAME);
+      v34 = m_alloc((v27 + v10) * 2,str_ch_GetNewPath);
       *(unsigned int *)(v28 + 0xf4) = v34;
       v16 = ch_DownsamplePath(a0,CH_PATH_RESULT,v34,v13);
       v27 = 0;

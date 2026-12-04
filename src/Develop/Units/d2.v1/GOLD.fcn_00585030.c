@@ -91,7 +91,7 @@ void __cdecl d2_OpenTradeSearch(unsigned char* gebaeude)
 		ids[0] = 0x293;
 		ids[1] = 0x294;
 		n = 2;
-		if ((unsigned char) ents->level >= 2) {
+		if (ents->level >= 2) {
 			ids[2] = 0x295;
 			n = 3;
 		}
@@ -99,7 +99,7 @@ void __cdecl d2_OpenTradeSearch(unsigned char* gebaeude)
 		ids[0] = 0x225;
 		ids[1] = 0x226;
 		n = 2;
-		if ((unsigned char) ents->level >= 2) {
+		if (ents->level >= 2) {
 			ids[2] = 0x227;
 			n = 3;
 		}
@@ -139,7 +139,7 @@ void __cdecl d2_OpenTradeSearch(unsigned char* gebaeude)
 	d2_SetForm(menu, 2);
 	i = g_1015f40[d2_CurrentWindowId].width / 2 - 0xa8;
 	for (count = 0; count < n; count++) {
-		h = d2_AddElementToWindow((short) (i + 0x28), (short) (count * 0x50 + 0x19),
+		h = d2_AddElementToWindow((i + 0x28), (count * 0x50 + 0x19),
 				ids[count] + 0xdf, d2_CurrentWindowId);
 		((D2_CONTROL_GOLD*) g_00f8f080)[h].value_04c = 1;
 		((D2_CONTROL_GOLD*) g_00f8f080)[h].flags_1c0 = 3;
@@ -214,7 +214,7 @@ void __cdecl d2_OpenTradeSearch(unsigned char* gebaeude)
 				req.date1 = gm_GameTimeHour;
 				req.date2 = gm_GameTimeSliceDword;
 				req.date3 = gm_GameTimeTailWord;
-				req.good = (unsigned short) ids[sel];
+				req.good = ids[sel];
 				j = 0;
 				p = (unsigned char*) gm_EntityIdField;
 				do {

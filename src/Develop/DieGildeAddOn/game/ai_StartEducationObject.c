@@ -41,6 +41,7 @@ typedef struct UseObjectQuery {
 
 extern float g_1009638;
 extern float g_1009658;
+extern float flt_0_5;
 char* __cdecl gm_QueryEntities(int, int, int, int);
 int __cdecl gm_LookupSpecialObject(int);
 
@@ -53,7 +54,7 @@ int __cdecl ai_RunUseObjectAps(char* ctx, int* arg)
 #if defined(REBREW_GOLDDE)
 #define g_1009638 (*(float*) 0xfb1178)
 #define g_1009658 (*(float*) 0xfb1198)
-#define AI_USE_OBJECT_NEGATIVE_SCALE (*(float*) 0x6157ec)
+#define AI_USE_OBJECT_NEGATIVE_SCALE flt_0_5
 #else
 #define AI_USE_OBJECT_NEGATIVE_SCALE (*(float*) 0x6628cc)
 #endif

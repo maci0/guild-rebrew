@@ -1,15 +1,11 @@
 #include <string.h>
+extern int cm_ReassembledCommandLen;
 
 #pragma intrinsic(memcpy)
 
 extern char* cm_CommandQueueHead;
 extern unsigned char cm_IncomingPacketData[];
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b1c60: addresses read from its body (D18) */
-#define ADDR_1005764 0xfad324
-#else
-#define ADDR_1005764 0x1005764
-#endif
 /* ADDRESS: GOLDTL 0x004c4250 */
 /* ADDRESS: GOLDDE 0x004b1c60 */
 int __cdecl cm_ReassembleQueuedCommand(char* obj)
@@ -31,12 +27,12 @@ int __cdecl cm_ReassembleQueuedCommand(char* obj)
 		return 0;
 	}
 	*(int*) (obj + 0xc) = 0;
-	*(int*) ADDR_1005764 = *(unsigned short*) (e + 0x10);
+	cm_ReassembledCommandLen = *(unsigned short*) (e + 0x10);
 	memcpy(cm_IncomingPacketData, e + 0x12, 0x7e);
 	*e = 0;
 	i = 0x7e;
 	prev = e;
-	while (i < *(int*) ADDR_1005764) {
+	while (i < cm_ReassembledCommandLen) {
 		e = cm_CommandQueueHead;
 		if (e == 0) {
 			return 0;
@@ -55,6 +51,6 @@ int __cdecl cm_ReassembleQueuedCommand(char* obj)
 		prev = e;
 	}
 	*(int*) (e + 0xc) = 0;
-	return *(int*) ADDR_1005764;
+	return cm_ReassembledCommandLen;
 }
 unsigned char _dpad_9badd0[712560];

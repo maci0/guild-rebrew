@@ -30,6 +30,7 @@ extern int d2_CurrentWindowId;
 extern int g_772534;
 extern char* d2_Controls;
 extern char* txt_NoEntityName;
+extern char str_empty[];
 
 #ifdef REBREW_GOLD
 int __cdecl d2_AddElementToWindow(short, short, int, int);
@@ -99,7 +100,7 @@ int __cdecl gm_GetEntityRelation(int a1, int a2);
 
 #if defined(REBREW_GOLD)
 #define GAUGE_LABEL (*(char**) 0x1440ac8)
-#define GAUGE_EMPTY ((char*) 0x631090)
+#define GAUGE_EMPTY str_empty
 #define GAUGE_SAVED_WINDOW (*(int*) 0x6ed958)
 #define GAUGE_CONTROL(i) (((D2_CONTROL_GOLD*) g_00f8f080)[i])
 #define GAUGE_VISIBLE(i) GAUGE_CONTROL(i).value_04c

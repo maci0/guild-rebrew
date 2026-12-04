@@ -1,13 +1,11 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+extern char str_Ueberfall[9];
 #if defined(REBREW_GOLDDE)
-#define UEBERFALL_MOVE_TAG (0x650d10)
 #define UEBERFALL_DOOR_TAG (0x64c290)
 #elif defined(REBREW_GOLD)
-#define UEBERFALL_MOVE_TAG (0x627a50)
 #define UEBERFALL_DOOR_TAG (0x622fe0)
 #else
-#define UEBERFALL_MOVE_TAG (0x6a6aa0)
 #define UEBERFALL_DOOR_TAG (0x6a1d10)
 #endif
 
@@ -110,7 +108,7 @@ void __cdecl he_RunUeberfall(char* obj)
 					rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) iter);
 					if (rec != 0) {
 						he_AssignActionSlot(0, 0, rec->entity_index.u16, obj);
-						ch_StartMovement(*(int*) iter, -1, -1, obj + 0xac, 1, (char*) UEBERFALL_MOVE_TAG);
+						ch_StartMovement(*(int*) iter, -1, -1, obj + 0xac, 1, str_Ueberfall);
 						*(int*) (obj + 0xe4) += rec->slot_name.u8[2];
 						count++;
 					}
@@ -164,7 +162,7 @@ void __cdecl he_RunUeberfall(char* obj)
 					rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) iter);
 					if (rec != 0) {
 						if (ent != 0)
-							ch_StartMovement(rec->entity_id.s32, *(int*) (ent + 1), -1, 0, 0, (char*) UEBERFALL_MOVE_TAG);
+							ch_StartMovement(rec->entity_id.s32, *(int*) (ent + 1), -1, 0, 0, str_Ueberfall);
 						he_AssignActionSlot(0, 0, rec->entity_index.u16, 0);
 					}
 				}

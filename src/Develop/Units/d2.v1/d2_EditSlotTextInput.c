@@ -22,7 +22,6 @@ void __cdecl d2_DestroyElement(int);
 #define SLOT_INPUT_BILD_INDEX(h) (g_00f8f080[h].bild_offset)
 #define SLOT_INPUT_ARG1 ((char*) 0xfa6030)
 #define SLOT_INPUT_ARG2 ((char*) 0xfa617c)
-#define d2_FontHeight (*(int*) 0xf8f084)
 void __cdecl d2_AssignElementFont(int, int);
 void __cdecl d2_DestroyGuiElement(int);
 #define d2_SetElementFont d2_AssignElementFont

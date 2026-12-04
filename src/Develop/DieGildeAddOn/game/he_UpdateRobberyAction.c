@@ -5,6 +5,10 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+extern char str_Streife[8];
+extern char str_GOTO_START_i[15];
+extern char str_GOTO_TARGET_i[16];
+extern char str_GOTO_NEXT_i[14];
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char gm_ActiveTownIndex;
 extern float g_664168;
@@ -108,7 +112,7 @@ void __cdecl he_UpdateRobberyAction(char* action)
 					hits++;
 					cm_SendCancelCharacterActions(*(int*) memberPtr);
 					ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32, targetSlot->entity_id.s32,
-					    0, 0, (char*) 0x6a5ad0);
+					    0, 0, str_Streife);
 					he_AssignActionSlot(0, 0, actor->entity_index.u16, action);
 				} else {
 					*(int*) memberPtr = -1;
@@ -131,7 +135,7 @@ void __cdecl he_UpdateRobberyAction(char* action)
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime(action + 0x52, 0, 2, 0);
 		*(int*) (action + 0x84) = cm_SendSetHE(-1, action);
-		sprintf(text, (char*) 0x6a5ac0, ent->entity_id.s32);
+		sprintf(text, str_GOTO_START_i, ent->entity_id.s32);
 		return;
 	case 0:
 		ent = gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0xac));
@@ -150,14 +154,14 @@ ent0:
 					he_AssignActionSlot(0, 0, actor->entity_index.u16, action);
 					cm_SendCancelCharacterActions(*(int*) memberPtr);
 					ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32, -1, 0, 1,
-					    (char*) 0x6a5ad0);
+					    str_Streife);
 				} else {
 					*(int*) memberPtr = -1;
 				}
 			}
 			memberPtr += 4;
 		}
-		sprintf(text, (char*) 0x6a5ab0, ent->entity_id.s32);
+		sprintf(text, str_GOTO_TARGET_i, ent->entity_id.s32);
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime(action + 0x52, 0, 2, 0);
 		*(int*) (action + 0x84) = cm_SendSetHE(2, action);
@@ -232,7 +236,7 @@ ent0:
 						he_AssignActionSlot(0, 0, actor->entity_index.u16, action);
 						cm_SendCancelCharacterActions(*(int*) memberPtr);
 						ch_StartMovement(*(int*) memberPtr, ent->entity_id.s32,
-						    -1, 0, 1, (char*) 0x6a5ad0);
+						    -1, 0, 1, str_Streife);
 						cm_RequestPlayAnimation(*(int*) memberPtr,
 						    gest[gm_RandomMod(3) & 0xffff],
 						    (gm_RandomMod(2) & 0xffff) + 1);
@@ -245,7 +249,7 @@ ent0:
 			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 			gm_AddTime(action + 0x52, 0, 2, 0);
 			*(int*) (action + 0x84) = cm_SendSetHE(2, action);
-			sprintf(text, (char*) 0x6a5a8c, ent->entity_id.s32);
+			sprintf(text, str_GOTO_NEXT_i, ent->entity_id.s32);
 			return;
 		}
 		if (gm_GetElapsedMinutes(action + 0x44, (char*) &gm_GameTime) > 0x1e0) {

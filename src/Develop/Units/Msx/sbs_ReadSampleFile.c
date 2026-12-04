@@ -1,6 +1,7 @@
 
 
 #include <stdio.h>
+extern char str_rb[3];
 
 int __cdecl sbs_ReadSampleFile(char* path, int* d)
 {
@@ -8,7 +9,7 @@ int __cdecl sbs_ReadSampleFile(char* path, int* d)
 	FILE* f;
 
 	r = 0;
-	f = fopen(path, (char*) 0x6750e8);
+	f = fopen(path, str_rb);
 	if (d[1] != 0 && f != 0) {
 		if (fwrite((void*) d[2], d[1], 1, f) != 1) {
 			r = -1;

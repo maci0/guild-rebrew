@@ -3,6 +3,10 @@
 
 extern unsigned char g_6b7ff9;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char str_Aufklappen_s[13];
+extern char str_Buch_Seite_i_oben_ns_nm[24];
+extern char str_Buch_Seite_i_unten_ns_nm[25];
+extern char str_f3_sv_OpenBook_b[17];
 extern void *__cdecl m_alloc(unsigned int size, const char *tag);
 extern void __cdecl m_FreeTracked(void *p);
 extern int __cdecl d3_FindSceneObjectByName(int a0, int a1);
@@ -16,16 +20,8 @@ extern void __cdecl d3_SetFogEnabled(int a0);
 extern void __cdecl sb_PlayVoice(int a0, char *a1, int a2, int a3, int a4, int a5, int a6);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x51d530: addresses read from its body (D18) */
-#define ADDR_6A3180 0x64d6b8
-#define ADDR_6A3168 0x64d6a0
-#define ADDR_6A314C 0x64d684
-#define ADDR_6A313C 0x64d674
 #define D2_BOOK_FORM_TABLE_BASE 0xfdd744
 #else
-#define ADDR_6A3180 0x6a3180
-#define ADDR_6A3168 0x6a3168
-#define ADDR_6A314C 0x6a314c
-#define ADDR_6A313C 0x6a313c
 #define D2_BOOK_FORM_TABLE_BASE 0x10382e4
 #endif
 /* ADDRESS: GOLDTL 0x00534c40 */
@@ -45,7 +41,7 @@ int *__cdecl d2_OpenJournalBook(unsigned int a0, int a1, char a2, ...)
     unsigned int *v10;
     unsigned int *v1;
 
-    v3 = m_alloc(0x274, (char *)ADDR_6A3180);
+    v3 = m_alloc(0x274, str_f3_sv_OpenBook_b);
     if (v3 == 0)
         return 0;
     v4 = d3_FindSceneObjectByName(a0, 1);
@@ -83,8 +79,8 @@ int *__cdecl d2_OpenJournalBook(unsigned int a0, int a1, char a2, ...)
         if (*v10 == 0)
             break;
         v4 = index + 1;
-        sprintf(v8, (char *)ADDR_6A3168, v4);
-        sprintf(v9, (char *)ADDR_6A314C, v4);
+        sprintf(v8, str_Buch_Seite_i_oben_ns_nm, v4);
+        sprintf(v9, str_Buch_Seite_i_unten_ns_nm, v4);
         d2_CaptureFormPageTextures(*v10, v8, v9);
         for (i = 0; i < *(int *)(*(int *)(*(int *)(*v3 + 0x1cc) + 0x318) + 0x1e4); i++)
         {
@@ -121,6 +117,6 @@ finish:
         *((char *)v3 + 0x272) = (*(int *)&g_6b7ff9);
         d3_SetFogEnabled(0);
     }
-    sb_PlayVoice(g_7747c4, (char *)ADDR_6A313C, 1, 0x3f, 0x7f, 0, 0);
+    sb_PlayVoice(g_7747c4, str_Aufklappen_s, 1, 0x3f, 0x7f, 0, 0);
     return v3;
 }

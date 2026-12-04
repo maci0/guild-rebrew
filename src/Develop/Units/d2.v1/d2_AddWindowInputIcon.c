@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_win.h"
+extern char str_Too_many_objects_on_window[28];
 
 
 
@@ -69,7 +70,7 @@ int __cdecl d2_AddWindowInputIcon(int x, int y, int width, int height, int flags
 		return -1;
 	}
 	if (par->count >= 0x180) {
-		ReportClientMessage((char*) 0x5fe7ac);
+		ReportClientMessage(str_Too_many_objects_on_window);
 		return -1;
 	}
 	id = d2_OpenInputIcon(par->left + x, par->top - par->scroll_y + y, width, height, flags);

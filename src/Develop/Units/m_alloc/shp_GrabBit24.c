@@ -1,5 +1,8 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/rgb.h"
+extern unsigned char shp_KeyColorBlue[3];
+extern unsigned int shp_KeyColorRedMask;
+extern char str_shp_t_ShapeHeader[18];
 
 void* __cdecl m_alloc(unsigned int size, const char* tag);
 void __cdecl m_FreeTracked(void*);
@@ -10,15 +13,9 @@ void __cdecl d2_WritePixelRgb(char*, char, char, char);
 extern RGB_COLOR g_100f1a0;
 #define SHP_KEY_RGB g_100f1a0
 #if defined(REBREW_GOLD)
-#define SHP_MARKER_A_ADDR 0x5fed54
-#define SHP_MARKER_B_ADDR 0x5fed58
-#define SHP_TAG_OUT_ADDR 0x5fedb0
 #define SHP_TAG_TMP_ADDR 0x5fedc4
 #define SHP_PITCH(p) ((unsigned short) (p))
 #else
-#define SHP_MARKER_A_ADDR 0x67d95c
-#define SHP_MARKER_B_ADDR 0x67d960
-#define SHP_TAG_OUT_ADDR 0x67d970
 #define SHP_TAG_TMP_ADDR 0x67d984
 #define SHP_PITCH(p) (p)
 #endif
@@ -88,16 +85,16 @@ unsigned int* __cdecl shp_GrabBit24(int originX, int originY, unsigned int width
     *(unsigned short*) ((char*) buf + 0x10) = miny;
     *(unsigned short*) ((char*) buf + 0x12) = (maxx + 1);
     *(unsigned short*) ((char*) buf + 0x14) = (maxy + 1);
-    if (d2_CompareRgb((char*) SHP_MARKER_A_ADDR, ref)) {
+    if (d2_CompareRgb((char*) &shp_KeyColorRedMask, ref)) {
         for (y = 0; y < (int) height; y++) {
             for (x = 0; x < (int) width; x++) {
                 stride = pixels + ((originY + y) * SHP_PITCH(rowStride) + originX + x) * 3;
-                if (d2_CompareRgb((char*) SHP_MARKER_B_ADDR, ref) && !d2_CompareRgb((char*) stride, (char*) SHP_MARKER_B_ADDR)) {
+                if (d2_CompareRgb((char*) shp_KeyColorBlue, ref) && !d2_CompareRgb((char*) stride, (char*) shp_KeyColorBlue)) {
                     minx = x;
                     miny = y;
                     d2_WritePixelRgb((char*) stride, SHP_KEY_RGB.r, SHP_KEY_RGB.g, SHP_KEY_RGB.b);
                 }
-                if (!d2_CompareRgb((char*) stride, (char*) SHP_MARKER_A_ADDR)) {
+                if (!d2_CompareRgb((char*) stride, (char*) &shp_KeyColorRedMask)) {
                     maxx = x;
                     maxy = y;
                     d2_WritePixelRgb((char*) stride, SHP_KEY_RGB.r, SHP_KEY_RGB.g, SHP_KEY_RGB.b);
@@ -147,7 +144,7 @@ unsigned int* __cdecl shp_GrabBit24(int originX, int originY, unsigned int width
     shp_WriteFrameOffsets(tbl, (char*) buf);
     *((char*) buf + 0xd) = a5;
     *(int*) ((char*) buf + 0x26) = total;
-    out = m_alloc(buf[0], (char*) SHP_TAG_OUT_ADDR);
+    out = m_alloc(buf[0], str_shp_t_ShapeHeader);
     memcpy(out, buf, buf[0]);
     m_FreeTracked(buf);
     return out;

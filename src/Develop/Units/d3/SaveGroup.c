@@ -1,4 +1,5 @@
 #include "Develop/Units/vfs/vfs.h"
+extern char str_SaveGroup_is_not_possible_because_root_objects_h[72];
 typedef struct {
 	char pad_000[0x1fc];
 	void* kinder;
@@ -32,7 +33,7 @@ void __cdecl SaveGroup(void* name, int count, ITEM_448a00** list)
 		p = list[i];
 		if (found != 0) {
 			if (kinder != p->kinder) {
-				ReportClientMessage((char*) 0x67ac48);
+				ReportClientMessage(str_SaveGroup_is_not_possible_because_root_objects_h);
 				return;
 			}
 		} else {

@@ -15,6 +15,23 @@
 extern int evt_LastGfxScriptId;
 extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char str_dummy_NACHT_UND_NEBEL_MANN[27];
+extern char str_dieb_MANN2[11];
+extern char str_dummy_NACHT_UND_NEBEL_FRAU[27];
+extern char str_dummy_HANDWERKSKUNST_MANN[26];
+extern char str_handwerker_MANN[16];
+extern char str_dummy_HANDWERKSKUNST_FRAU[26];
+extern char str_dummy_KAMPF_MANN[17];
+extern char str_dummy_VERHANDELN_MANN[22];
+extern char str_buerger3_DICKER[16];
+extern char str_dummy_VERHANDELN_FRAU[22];
+extern char str_buergerin2_FRAU[16];
+extern char str_dummy_RHETORIK_MANN[20];
+extern char str_priester_KUTTE[15];
+extern char str_dummy_RHETORIK_FRAU[20];
+extern char str_Menu_CHOOSECITY_HEADER[23];
+extern char str_Sky_Mittel_02[14];
+extern char str_BLACK[6];
 extern int d3_ActiveCameraAnimation;
 extern int d2_ScreenHeight;
 extern int g_1040494;
@@ -127,18 +144,18 @@ int __cdecl d2_RunParentProfessionSelection(void)
 		*(unsigned char *) (base + 0x8036) =
 		    ((*(unsigned char *) (base + 0x8036) & 0xeb) | 8);
 	}
-	nnMann = ch_CreateCharacterAtSceneObject((char *) 0x6a3ecc, (char *) 0x6a3ee8, 0);
-	nnFrau = ch_CreateCharacterAtSceneObject((char *) 0x6a3eb0, (char *) 0x6a3c34, 8);
-	hwMann = ch_CreateCharacterAtSceneObject((char *) 0x6a3e84, (char *) 0x6a3ea0, 1);
-	hwFrau = ch_CreateCharacterAtSceneObject((char *) 0x6a3e68, (char *) 0x6a3ccc, 7);
-	kampfMann = ch_CreateCharacterAtSceneObject((char *) 0x6a3e54, (char *) 0x6a3d7c, 4);
-	vhMann = ch_CreateCharacterAtSceneObject((char *) 0x6a3e3c, (char *) 0x67fa28, 3);
-	vhFrau = ch_CreateCharacterAtSceneObject((char *) 0x6a3e24, (char *) 0x68d45c, 5);
-	rhMann = ch_CreateCharacterAtSceneObject((char *) 0x6a3e00, (char *) 0x6a3e14, 2);
-	rhFrau = ch_CreateCharacterAtSceneObject((char *) 0x6a3dec, (char *) 0x6a3c78, 6);
-	obj = d2_LoadForm(0, 0, (char *) 0x6a3dd4);
+	nnMann = ch_CreateCharacterAtSceneObject(str_dummy_NACHT_UND_NEBEL_MANN, str_dieb_MANN2, 0);
+	nnFrau = ch_CreateCharacterAtSceneObject(str_dummy_NACHT_UND_NEBEL_FRAU, (char *) 0x6a3c34, 8);
+	hwMann = ch_CreateCharacterAtSceneObject(str_dummy_HANDWERKSKUNST_MANN, str_handwerker_MANN, 1);
+	hwFrau = ch_CreateCharacterAtSceneObject(str_dummy_HANDWERKSKUNST_FRAU, (char *) 0x6a3ccc, 7);
+	kampfMann = ch_CreateCharacterAtSceneObject(str_dummy_KAMPF_MANN, (char *) 0x6a3d7c, 4);
+	vhMann = ch_CreateCharacterAtSceneObject(str_dummy_VERHANDELN_MANN, str_buerger3_DICKER, 3);
+	vhFrau = ch_CreateCharacterAtSceneObject(str_dummy_VERHANDELN_FRAU, str_buergerin2_FRAU, 5);
+	rhMann = ch_CreateCharacterAtSceneObject(str_dummy_RHETORIK_MANN, str_priester_KUTTE, 2);
+	rhFrau = ch_CreateCharacterAtSceneObject(str_dummy_RHETORIK_FRAU, (char *) 0x6a3c78, 6);
+	obj = d2_LoadForm(0, 0, str_Menu_CHOOSECITY_HEADER);
 	d2_CenterForm(obj, 1);
-	d3_InitSkyLayer((char *) 0x6a3dc4);
+	d3_InitSkyLayer(str_Sky_Mittel_02);
 	i = 4;
 	d3_BlendSceneLightingPreset(i, 0, 1.0f, 1);
 	if (*(int *) 0x6a37f8 != -1) {
@@ -236,7 +253,7 @@ slot_found:
 		} while (main_RunFrameLoop((int) d2_RunParentProfessionSelection, 0x12d6) != 0);
 		if (ret == 1) {
 			spr = d2_StartScreenFade(0, 0, g_1040494,
-			    d2_ScreenHeight, (char *) 0x67d67c, 0x5a, 1);
+			    d2_ScreenHeight, str_BLACK, 0x5a, 1);
 			while ((*(unsigned char *) spr & 4) == 0)
 				main_RunFrameLoop(0, 0xc6);
 		}

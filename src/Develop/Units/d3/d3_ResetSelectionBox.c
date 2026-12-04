@@ -81,12 +81,12 @@ void __cdecl d3_UpdateSelectionBoxHighlights(void)
                 c.y += v[i].y;
                 c.z += v[i].z;
             }
-            c.x = (float)(c.x * 0.125);
-            c.y = (float)(c.y * 0.125);
+            c.x = (c.x * 0.125);
+            c.y = (c.y * 0.125);
             /* Native52f081..52f090 converts the reciprocal to int before projection. */
-            reciprocal = (float)(int)(1.0 / (c.z * 0.125));
-            x = (int)(d3_ProjectionDist * reciprocal * c.x + d3_ViewportCenterX);
-            y = (int)(*(float*)0xfc2944 * reciprocal * c.y + d3_ViewportCenterY);
+            reciprocal = (int)(1.0 / (c.z * 0.125));
+            x = (d3_ProjectionDist * reciprocal * c.x + d3_ViewportCenterX);
+            y = (*(float*)0xfc2944 * reciprocal * c.y + d3_ViewportCenterY);
             if (x >= left && x <= right && y >= top && y <= bottom) character[0x188] = 1;
         }
     }
@@ -134,12 +134,12 @@ void __cdecl d3_UpdateControllableBoxHighlights(void)
                 c.y += v[i].y;
                 c.z += v[i].z;
             }
-            c.x = (float)(c.x * 0.125);
-            c.y = (float)(c.y * 0.125);
+            c.x = (c.x * 0.125);
+            c.y = (c.y * 0.125);
             /* Native52f26d..52f27c converts the reciprocal to int before projection. */
-            reciprocal = (float)(int)(1.0 / (c.z * 0.125));
-            x = (int)(d3_ProjectionDist * reciprocal * c.x + d3_ViewportCenterX);
-            y = (int)(*(float*)0xfc2944 * reciprocal * c.y + d3_ViewportCenterY);
+            reciprocal = (int)(1.0 / (c.z * 0.125));
+            x = (d3_ProjectionDist * reciprocal * c.x + d3_ViewportCenterX);
+            y = (*(float*)0xfc2944 * reciprocal * c.y + d3_ViewportCenterY);
             if (x >= left && x <= right && y >= top && y <= bottom) character[0x188] = 1;
         }
     }

@@ -7,6 +7,8 @@ extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+extern char str_cutscenes_sitzungen[20];
+extern char str_ia_1N3_A[12];
 
 int __cdecl amt_FindOfficeSlotByKey(char*, void*);
 int __cdecl amt_GetRoleTemplate(int, void*);
@@ -23,13 +25,6 @@ int __cdecl d2_UpdateProgressBar(int, int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4c8e70: addresses read from its body (D18) */
-#define ADDR_68C340 0x636970
-#define ADDR_68C354 0x636984
-#else
-#define ADDR_68C340 0x68c340
-#define ADDR_68C354 0x68c354
-#endif
 /* ADDRESS: GOLDTL 0x004dc3a0 */
 /* ADDRESS: GOLDDE 0x004c8e70 */
 int __cdecl cut_ShowSessionDialog(char* a0, ENTITY_SLOT* a1, int* entityIds, int* a3)
@@ -68,7 +63,7 @@ int __cdecl cut_ShowSessionDialog(char* a0, ENTITY_SLOT* a1, int* entityIds, int
 		return -1;
 	}
 	result = ai_SelectOfficeCandidate(a0, (int) a1, entityIds, &ret);
-	gui = d2_LoadForm(0, 0, (char*) ADDR_68C340);
+	gui = d2_LoadForm(0, 0, str_cutscenes_sitzungen);
 	d2_CenterForm(gui, 1);
 	d2_SetForm(gui, 0);
 	if (n < 2) {
@@ -80,7 +75,7 @@ int __cdecl cut_ShowSessionDialog(char* a0, ENTITY_SLOT* a1, int* entityIds, int
 	}
 	for (i = 0; i < found; i++) {
 		handles[i] = d2_GetWindowListItem(gui, 0,
-		    (char*) io_AppendText((char*) (ADDR_68C354), *(unsigned short*) ents[i]));
+		    (char*) io_AppendText(str_ia_1N3_A, *(unsigned short*) ents[i]));
 	}
 	for (i = found; i < 4; i++) {
 		handles[i] = -1;

@@ -124,6 +124,7 @@ extern void __cdecl main_RunGameLoop(int v);
 extern void __cdecl main_SetScreensaverActive(void* p);
 extern int d2_DialogCloseRequested;
 extern short nt_ServerPort;
+extern int main_IniTextureDivider;
 
 int __cdecl main_OpenEngine(void);
 #if defined(REBREW_GOLD)
@@ -133,16 +134,13 @@ int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int
     return 0;
 }
 #else
+extern char main_AppInstance[];
+extern int main_ShowIntroFlag;
+extern char str_BERUF[8];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x52b320: addresses read from its body (D18) */
-#define ADDR_7E1F80 0x78a300
-#define ADDR_6A4610 0x64e87c
-#define ADDR_77492C 0x71da4c
 #define ADDR_7E23E3 0x64e85c
 #define ADDR_7E2434 0x78a76e
 #else
-#define ADDR_7E1F80 0x7e1f80
-#define ADDR_6A4610 0x6a4610
-#define ADDR_77492C 0x77492c
 #define ADDR_7E23E3 0x7e23e3
 #define ADDR_7E2434 0x7e2434
 #endif
@@ -164,7 +162,7 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 	int val;
 
 	server = 0;
-	*(void**) ADDR_7E1F80 = instance;
+	*(void**) main_AppInstance = instance;
 	{
 	OSVERSIONINFOA os;
 	os.dwOSVersionInfoSize = sizeof(os);
@@ -172,7 +170,7 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 	*(int*) 0x7e246c = (os.dwPlatformId != 1);
 	}
 
-	GetModuleFileNameA(*(HMODULE*) ADDR_7E1F80, (char*) 0x7e22c0, 0x104);
+	GetModuleFileNameA(*(HMODULE*) main_AppInstance, (char*) 0x7e22c0, 0x104);
 	strcpy((char*) 0x7e2080, (char*) 0x7e22c0);
 	p = strrchr((char*) 0x7e2080, 0x5c);
 	*p = 0;
@@ -187,7 +185,7 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 	*p = 0;
 	_strupr(command);
 
-	*(int*) 0x7747e4 = GetPrivateProfileIntA("Gfx", "TextureDivider", 0, (char*) 0x7e22c0);
+	main_IniTextureDivider = GetPrivateProfileIntA("Gfx", "TextureDivider", 0, (char*) 0x7e22c0);
 	msx_MusicEnabled = GetPrivateProfileIntA("Sound", "msx", 0, (char*) 0x7e22c0);
 	*(int*) 0x6a3444 = GetPrivateProfileIntA("Sound", "ambient", 0, (char*) 0x7e22c0);
 	d3snd_SoundEnabled = GetPrivateProfileIntA("Sound", "sfx", 0, (char*) 0x7e22c0);
@@ -206,7 +204,7 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 	GetPrivateProfileStringA("General", "MoviePath", "\\project\\movie\\", (char*) 0x6a3658, 0x104, (char*) 0x7e22c0);
 	GetPrivateProfileStringA("General", "Language", "german", (char*) 0x679888, 0x40, (char*) 0x7e22c0);
 	main_SetLanguageByName((char*) 0x679888);
-	*(int*) ADDR_77492C = GetPrivateProfileIntA("General", "show_intro", 0, (char*) 0x7e22c0);
+	main_ShowIntroFlag = GetPrivateProfileIntA("General", "show_intro", 0, (char*) 0x7e22c0);
 	g_77534c = GetPrivateProfileIntA("Gfx", "cur_res", 0, (char*) 0x7e22c0);
 	i = g_77534c;
 	q = (char*) 0x6acf68 + i * 8;
@@ -231,7 +229,7 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 		*q = 0;
 	}
 
-	p = strstr(command, (char*) ADDR_6A4610);
+	p = strstr(command, str_BERUF);
 	if (p != 0) {
 		p += 7;
 		e = fcn_0064e790(p, 0x22);
@@ -283,7 +281,7 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 		main_ShutdownEngine();
 		return 0;
 	}
-	if (*(int*) ADDR_77492C != 0)
+	if (main_ShowIntroFlag != 0)
 		main_PlayIntroMovies();
 	if (main_CreateGameWindowAndDevice(windowed) == 0) {
 		main_ShutdownEngine();

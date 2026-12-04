@@ -1,5 +1,7 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/rgb.h"
+extern char str_shp_t_GrabBit8_ShapeHeader[27];
+extern char str_shp_t_ShapeHeader[18];
 
 int __cdecl m_alloc(int size, char* tag);
 void __cdecl m_FreeTracked(void* p);
@@ -7,15 +9,11 @@ extern RGB_COLOR g_100f1a0;
 #if defined(REBREW_GOLD)
 unsigned int __cdecl d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
 #define SHP_PACK_RGB d3_PackSurfaceRgb
-#define SHP_TAG_TMP_ADDR 0x5fee00
-#define SHP_TAG_OUT_ADDR 0x5fedb0
 #define SHP_PITCH(p) ((unsigned short) (p))
 #else
 unsigned int __cdecl d2_PackColorForPixelFormat(int r, int g, unsigned char b);
 #define SHP_PACK_RGB d2_PackColorForPixelFormat
 #define SHP_KEY_RGB_ADDR 0x100f1a0
-#define SHP_TAG_TMP_ADDR 0x67d9c0
-#define SHP_TAG_OUT_ADDR 0x67d970
 #define SHP_PITCH(p) (p)
 #endif
 void __cdecl shp_WriteFrameOffsets(const void* src, char* hdr);
@@ -52,7 +50,7 @@ char* __cdecl shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a
 	maxx = 0;
 	maxy = 0;
 	runs = 0;
-	b = (char*) m_alloc((width * 8 + 4) * height + 0x32, (char*) SHP_TAG_TMP_ADDR);
+	b = (char*) m_alloc((width * 8 + 4) * height + 0x32, str_shp_t_GrabBit8_ShapeHeader);
 	g = (char*) a5;
 	p = (char*) (a5 + (a1 + a2 * SHP_PITCH(a7)) * 2);
 	for (i = 0; i < height; i++) {
@@ -155,7 +153,7 @@ char* __cdecl shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a
 	shp_WriteFrameOffsets(&offs[0], b);
 	*(int*) (b + 0x26) = runs;
 	b[0xd] = a8;
-	out = (char*) m_alloc(*(int*) b, (char*) SHP_TAG_OUT_ADDR);
+	out = (char*) m_alloc(*(int*) b, str_shp_t_ShapeHeader);
 	q = out;
 	p = b;
 	memcpy(q, p, *(int*) b);

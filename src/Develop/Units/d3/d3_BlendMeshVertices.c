@@ -29,9 +29,11 @@
  * runs before the argument pop, so it is [esp+0x68] there); `first` holds it.
  */
 
+extern float flt_0_007843138;
+extern float flt_128_0;
 #if defined(REBREW_GOLDDE)
-#define F_STEP_BIAS (*(float*) 0x61599c)
-#define F_STEP_K    (*(float*) 0x615b78)
+#define F_STEP_BIAS flt_128_0
+#define F_STEP_K flt_0_007843138
 #else
 #define F_STEP_BIAS (*(float*) 0x662a7c)
 #define F_STEP_K    (*(float*) 0x662c78)

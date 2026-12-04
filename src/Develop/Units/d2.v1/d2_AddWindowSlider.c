@@ -1,3 +1,4 @@
+extern char str_Too_many_objects_on_window[28];
 typedef struct D2_SLIDER_WIN {
 	char pad0[0x4];
 	short x;
@@ -30,7 +31,7 @@ int __cdecl d2_AddWindowSlider(int x, int y, int a3, int a4, int a5, int a6, int
 		return -1;
 	}
 	if (win->count >= 0x180) {
-		ReportClientMessage((const char*) 0x005fe7ac);
+		ReportClientMessage(str_Too_many_objects_on_window);
 		return -1;
 	}
 	id = d2_CreateValueGauge(win->x + x, win->y - win->base + y, a3, a4, a5, a6, a7);

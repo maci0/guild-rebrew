@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char str_FONT[6];
+extern char str_fmt_i_pct[5];
 
 typedef struct
 {
@@ -14,6 +16,7 @@ typedef struct
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_77250c;
+extern int d2_DefaultFontId;
 #if defined(REBREW_GOLD)
 extern short g_00fb9070;
 extern short g_00fb9072;
@@ -248,7 +251,7 @@ void __cdecl d2_RenderAllElements(int clearAll)
 						if (f > 0.99f)
 							f = 0.99f;
 						sprintf(buf, "%d%%", (int) (f * 100.0));
-						d2_SetCurrentFont(*(int*) 0x5fe73c + 1);
+						d2_SetCurrentFont(d2_DefaultFontId + 1);
 						d2_RenderWrappedText(dx, dy + *(short*) (ent + 0x16) - 0xf,
 						                     *(unsigned short*) (*(char**) (ent + 0x0c) + 6),
 						                     *(short*) (ent + 0x16), surf, buf, 0x28);
@@ -342,7 +345,7 @@ void __cdecl d2_RenderAllElements(int clearAll)
 				d2_RenderWrappedText(dx, dy, *(short*) (ent + 0x14), *(short*) (ent + 0x16),
 				                     surf, *(char**) (ent + 0x78), flags);
 				d2_AddDirtyRect(dx, dy, *(short*) (ent + 0x14), *(short*) (ent + 0x16));
-				d2_SetCurrentFont(*(int*) 0x5fe73c);
+				d2_SetCurrentFont(d2_DefaultFontId);
 				break;
 			case 0x44:
 				d2_StepFadeOverlay(*(void**) (ent + 0x0c));
@@ -382,8 +385,8 @@ done_loop:
 	    && *(int*) 0x1467394)
 		d2_DrawFieldSliderPopup((char*) tp_d2_SelectedControl, g_77250c);
 	d2_SetClipRect(0, 0, g_00fb9072, g_00fb9070);
-	*(int*) 0x6ed948 = (int) d2_GetResourceData(d2_FindResourceByName((char*) 0x5fe800));
-	*(int*) 0xf8f084 = 0x18;
+	*(int*) 0x6ed948 = (int) d2_GetResourceData(d2_FindResourceByName(str_FONT));
+	d2_FontHeight = 0x18;
 	(*(int*) 0x6ed940)++;
 #else
 	struct { D2_RENDER_CLIP_RECT screen; float uv[2]; } loc;
@@ -567,7 +570,7 @@ label_46a7ab:
 						f = ((D2_CONTROL_TL*) ent)->value_1f4.real;
 						if (f > g_6629c8)
 							f = g_6629c8;
-						sprintf(u.buf, (char*) 0x67d43c, (int) (f * 100.0));
+						sprintf(u.buf, str_fmt_i_pct, (int) (f * 100.0));
 						d2_SelectFont(d2_DefaultFont + 1);
 						d2_DrawWordWrappedText(dx, dy + ((D2_CONTROL_TL*) ent)->height - 0xf,
 						             *(unsigned short*) (*(char**) &((D2_CONTROL_TL*) ent)->data + 6),
@@ -689,7 +692,7 @@ label_46aadd:
 	d2_DrawMouseCursor(g_772570, g_772574);
 	d2_FlushQueuedQuads(0, 0, 0);
 	d2_UpdateAllScreenFades();
-	d2_CurrentFontBank = (int) d2_GetResourceData(d2_FindResourceByName((char*) 0x67d474));
+	d2_CurrentFontBank = (int) d2_GetResourceData(d2_FindResourceByName(str_FONT));
 	d2_FontHeight = 0x18;
 	g_77251c++;
 #endif

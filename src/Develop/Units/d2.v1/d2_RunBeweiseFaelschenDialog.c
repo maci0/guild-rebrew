@@ -116,7 +116,7 @@ void __cdecl d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 	q.f0 = 1;
 	q.f4 = 0x400;
 	q.f10 = 6;
-	selectedEntity = (FORGE_ENTITY*) d2_OpenTargetPicker(&q, (int) txt_TextEntries[0x400d], 0, 0);
+	selectedEntity = d2_OpenTargetPicker(&q, (int) txt_TextEntries[0x400d], 0, 0);
 	if (selectedEntity == 0)
 		return;
 	total += gm_CalcPersonWealth(selectedEntity->slot);
@@ -175,7 +175,7 @@ void __cdecl d2_RunBeweiseFaelschenDialog(FORGE_BUILDING* building)
 				                 (unsigned int) gm_LocalPlayerSlot *
 				                     0x21c),
 				        amt[sel]) == 1 &&
-				    he_HasNoActiveAssassinAction((void*) building) != 0) {
+				    he_HasNoActiveAssassinAction(building) != 0) {
 					p = gm_GetEntityTableEntry(
 					    (gm_EntitySlotTable +
 					             (unsigned int) gm_LocalPlayerSlot *

@@ -33,15 +33,14 @@ void __cdecl d2_DestroyForm(int);
 int __cdecl d3_EndCameraAndUiMode(void);
 int __cdecl gm_ModifyHealth(int, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char str_misc_pamphlet_brett[20];
 #ifdef REBREW_GOLD
 extern volatile int gm_GameTicks;
 extern unsigned char d2_WindowElementIdView[];
 #endif
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a3550: addresses read from its body (D18) */
-#define ADDR_6AC514 0x656080
 #define ADDR_6811B0 0x68ffec
 #else
-#define ADDR_6AC514 0x6ac514
 #define ADDR_6811B0 0x6811b0
 #endif
 /* ADDRESS: GOLDTL 0x005c1110 */
@@ -71,7 +70,7 @@ void __cdecl d2_RunSchwarzesBrettDialog(void)
 	b[2] = -1;
 	b[3] = -1;
 	t = gm_GameTicks;
-	h = d2_LoadForm(0, 0, (char*) ADDR_6AC514);
+	h = d2_LoadForm(0, 0, str_misc_pamphlet_brett);
 	d2_CenterDialogWindows(h);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(h, 0);

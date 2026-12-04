@@ -20,6 +20,11 @@ extern int g_1005760;
 extern int g_1005768;
 extern unsigned int g_100581c;
 extern unsigned int g_aed204;
+extern int cm_CommandQueueCount;
+extern void * cm_CommandQueueFreeHead;
+extern unsigned int cm_CommandSyncEnd;
+extern unsigned int cm_CommandSyncStart;
+extern unsigned int cm_CommandTick;
 
 int __cdecl ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, void* streamCtx);
 
@@ -28,7 +33,6 @@ int __cdecl ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementC
 #define g_9bade0 ((char*) 0x9367e0)
 #define g_aed740 ((CLIENT_QUEUED_PACKET*) 0xa69140)
 #define g_aed200 (*(char**) 0xa68c00)
-#define ls_SaveVersion (*(int*) 0x623658)
 #define g_1005760 (*(int*) 0xf81160)
 #define g_1005768 (*(int*) 0xf81168)
 #define g_100581c (*(unsigned int*) 0xf8121c)
@@ -37,12 +41,11 @@ int __cdecl ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementC
 #define g_9bade0 ((char*) 0x9629a0)
 #define g_aed740 ((CLIENT_QUEUED_PACKET*) 0xa95300)
 #define cm_CommandStatusQueue ((COMMAND_STATUS_SLOT*) 0xf5d320)
-#define g_aed200 (*(char**) 0xa94dc0)
-#define ls_SaveVersion (*(int*) 0x64c8e0)
-#define g_1005760 (*(int*) 0xfad320)
-#define g_1005768 (*(int*) 0xfad328)
-#define g_100581c (*(unsigned int*) 0xfad3dc)
-#define g_aed204 (*(unsigned int*) 0xa94dc4)
+#define g_aed200 (*(char**) &cm_CommandQueueFreeHead)
+#define g_1005760 cm_CommandQueueCount
+#define g_1005768 (*(int*) &cm_CommandTick)
+#define g_100581c cm_CommandSyncStart
+#define g_aed204 cm_CommandSyncEnd
 #else
 #endif
 

@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <windows.h>
+extern char str_hwnd_ungueltig_filename_s_HWND_d[37];
 
 typedef struct Com Com;
 
@@ -98,7 +99,7 @@ int __cdecl OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, in
 		flags |= 0x100;
 	}
 	if (!IsWindow(hwnd)) {
-		sprintf(msg, (char*) 0x6780b8, name, hwnd);
+		sprintf(msg, str_hwnd_ungueltig_filename_s_HWND_d, name, hwnd);
 		return 0;
 	}
 	v = AllocVideoListNode();

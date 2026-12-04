@@ -31,7 +31,7 @@ int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_ResetUiInputAndBounds(void);
 void __cdecl d2_DestroyForm(int);
 
-void __cdecl ShowPersonTooltip(char* w)
+void __cdecl ShowPersonTooltip(ENTITY_SLOT* w)
 {
 	int h;
 	struct sel info;
@@ -41,45 +41,45 @@ void __cdecl ShowPersonTooltip(char* w)
 	int any;
 	int i;
 
-	if (*(unsigned char*) (w + 2) >= 10) {
+	if (w->entity_state.u8 >= 10) {
 		return;
 	}
 	h = d2_LoadForm(0, 0, "ToolTip\\ToolTip_Personen");
 	d2_CenterDialogWindows(h);
 	d2_SetForm(0, 1);
-	io_AppendText("$Z$[%1N3$]", *(unsigned short*) w);
+	io_AppendText("$Z$[%1N3$]", w->entity_index.u16);
 	d2_SetForm(0, 4);
 	memset(&info, 0, sizeof(info));
-	info.who = w;
+	info.who = (char *) w;
 	if (d2_BuildPersonStatusDesc(&info) != 0) {
 		d2_DrawPersonTile(0xa6, 5, d2_CurrentWindowId, &info);
 	}
 	d2_SetForm(0, 2);
-	if (w[2] != 0x14) {
-		io_AppendText((char*) (0x2b), (int) gm_GetEntityAge(*(unsigned short*) w));
+	if (w->entity_state.c != 0x14) {
+		io_AppendText((char*) (0x2b), (int) gm_GetEntityAge(w->entity_index.u16));
 	}
-	io_AppendText((char*) (0x2c), (w[9] != 0 ? 0x18f : 0x130) + *(unsigned char*) (w + 0x164),
-	    gm_GetOppositeStatIndex(*(unsigned char*) (w + 0x164)));
+	io_AppendText((char*) (0x2c), (w->gender.c != 0 ? 0x18f : 0x130) + w->age.u8,
+	    gm_GetOppositeStatIndex(w->age.u8));
 	io_AppendText((char*) (0x2d));
-	if (w[0x166] == 0 && w[0x169] == 0) {
+	if (w->f_166.c == 0 && w->grade.c == 0) {
 		io_AppendText("$3>%s$A", 0x253);
 	} else {
-		if (w[0x166] != 0) {
-			io_AppendText("$3>%s$A", (w[9] != 0 ? 0x27b : 0x253) + *(unsigned char*) (w + 0x166));
+		if (w->f_166.c != 0) {
+			io_AppendText("$3>%s$A", (w->gender.c != 0 ? 0x27b : 0x253) + w->f_166.u8);
 		}
-		if (w[0x169] != 0) {
-			io_AppendText("$3>%s$A", (w[9] != 0 ? 0x27b : 0x253) + *(unsigned char*) (w + 0x169));
+		if (w->grade.c != 0) {
+			io_AppendText("$3>%s$A", (w->gender.c != 0 ? 0x27b : 0x253) + w->grade.u8);
 		}
 	}
-	io_AppendText((char*) (0x37), (w[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (w + 0xd));
-	io_AppendText((char*) (0x2e), gm_CalcPersonWealth(*(unsigned short*) w));
+	io_AppendText((char*) (0x37), (w->gender.c != 0 ? 0x11e : 0x114) + w->is_active.u8);
+	io_AppendText((char*) (0x2e), gm_CalcPersonWealth(w->entity_index.u16));
 	io_AppendText((char*) (0x2f));
-	q = gm_LookupEntityRecordById(*(int*) (w + 0x5c));
+	q = gm_LookupEntityRecordById(w->f_5c);
 	if (q != 0 && q->health.u8 > 0) {
 		io_AppendText((char*) (0x30), q->entity_index.u16);
 	} else {
 		for (e = he_StartHandlungSearch(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
-			if (e->f_ac.s32 == *(int*) (w + 4)) {
+			if (e->f_ac.s32 == w->entity_id.s32) {
 				break;
 			}
 		}
@@ -89,11 +89,11 @@ void __cdecl ShowPersonTooltip(char* w)
 			io_AppendText((char*) (0x32));
 		}
 	}
-	io_AppendText((char*) (0x33), *(unsigned char*) (w + 0xc) + 0x486);
+	io_AppendText((char*) (0x33), w->side.u8 + 0x486);
 	any = 0;
 	io_AppendText((char*) (0x34));
 	for (i = 0; i < 5; i++) {
-		q = gm_LookupEntityRecordById(((int*) (w + 0x68))[i]);
+		q = gm_LookupEntityRecordById(((int*) (((char *) w) + 0x68))[i]);
 		if (q != 0) {
 			io_AppendText("$3>%1N1$A", q->entity_index.u16);
 			any = 1;
@@ -106,7 +106,7 @@ void __cdecl ShowPersonTooltip(char* w)
 	for (i = 0; i < 5; i++) {
 		io_FormatTextBuffer(buf, "%s:", i + 0x16b7);
 		d2_ShowTxt(0, i * 15, buf, d2_CurrentWindowId);
-		d2_DrawSkillBar(0x64, i * 15 + 2, w, i, 0x4df);
+		d2_DrawSkillBar(0x64, i * 15 + 2, (char *) w, i, 0x4df);
 	}
 	do {
 		if (io_RightButtonReleased != 0) {

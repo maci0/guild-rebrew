@@ -6,6 +6,7 @@ extern int cm_PacketDeltaBase;
 extern float flt_665ecc;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
+extern char str_Loesegeld[9];
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl io_FormatTextBuffer(char*, char*, ...);
@@ -24,13 +25,6 @@ void __cdecl cm_SendCopyEntityData(int);
  * clears the entity's event flag and frees its track. */
 /* Entity event handler: state 0 builds and posts the event message, state -1
  * clears the entity's event flag and frees its track. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x54f7a0: addresses read from its body (D18) */
-#define ADDR_6A69C8 0x650c38
-#elif defined(REBREW_GOLD) /* Gold twin GOLD 0x561480: 0x00561583 push 0x627978 */
-#define ADDR_6A69C8 0x627978
-#else
-#define ADDR_6A69C8 0x6a69c8
-#endif
 /* ADDRESS: GOLDTL 0x00569760 */
 /* ADDRESS: GOLDDE 0x0054f7a0 */
 void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
@@ -76,7 +70,7 @@ void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
 					int x;
 					int y;
 					if (he_GetEntityHomeTarget((char *) e, &x, &y, 0) != 0) {
-						ch_StartMovement(e->entity_id.s32, x, y, 0, 0, (int) ADDR_6A69C8);
+						ch_StartMovement(e->entity_id.s32, x, y, 0, 0, (int) str_Loesegeld);
 					}
 				}
 				cm_BeginPacketFieldDelta((char *) rec, rec->entity_id.s32);

@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+extern char str_Effekte_befoerdern_esc[23];
 extern int d3_CurrentContextIndex;
 extern char str_empty[];
 
@@ -21,11 +22,6 @@ void __cdecl evt_CallScriptFunction(char*, int, ...);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 void __cdecl he_FreeAction(char*);
 
-#if defined(REBREW_GOLD)
-#define PROMOTION_SCRIPT 0x62786c
-#else
-#define PROMOTION_SCRIPT 0x6a68bc
-#endif
 
 /* ADDRESS: GOLDTL 0x00566360 */
 /* ADDRESS: GOLDDE 0x0054c470 */
@@ -132,7 +128,7 @@ void __cdecl he_RunBefoerdern(char* action)
 			if (name[0]) {
 				ch_SetBodyAttachment(ent->f_184.s32, 2, name);
 			}
-			p = evt_LoadGfxScript((char*) PROMOTION_SCRIPT);
+			p = evt_LoadGfxScript(str_Effekte_befoerdern_esc);
 			if (p != 0) {
 				evt_CallScriptFunction(p, 5, (int) pos[0], (int) pos[1], (int) pos[2], 0x28, 0xb4);
 				if (v30 != -1) {

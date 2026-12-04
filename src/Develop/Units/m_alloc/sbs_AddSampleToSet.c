@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
+extern char str_sbs_AddSampleToV[17];
 
 char* __cdecl m_alloc(int size, char* tag);
 char* __cdecl sbs_FindSet(int id);
@@ -20,7 +21,7 @@ unsigned int __cdecl sbs_AddSampleToSet(unsigned int a0, unsigned int sampleName
 	if (v2) {
 		if (!sbs_FindSetSample(a0, sampleName)) {
 	v3 = sbs_GetLastSetSample(a0);
-	p = m_alloc(0x108, (char*) 0x678fec);
+	p = m_alloc(0x108, str_sbs_AddSampleToV);
 	if (v3) {
 		char* fill;
 		*(char**) (v3 + 0x104) = p;

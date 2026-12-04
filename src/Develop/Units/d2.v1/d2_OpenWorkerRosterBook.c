@@ -4,6 +4,7 @@
  * [esp+N] with the four saved registers pushed is frame offset N-0x10. */
 
 #include <string.h>
+extern char str_Buch[5];
 
 int __cdecl d2_OpenBook(int, int, int, int, int, int, int);
 void __cdecl d2_UpdatePagedPanel(int);
@@ -122,10 +123,10 @@ int __cdecl d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int
 	f.row = tbl + t * 0x24c;
 
 	if (f.row[0] != 4 && f.row[0] != 0x13 && f.row[0] != 0x10) {
-		book = (char*) d2_OpenBook(modelId, 0x62537c, 4, 0x62cc04,
+		book = (char*) d2_OpenBook(modelId, (int) str_Buch, 4, 0x62cc04,
 			0x62cc18, 0x62cc2c, 0x62cc40);
 	} else {
-		book = (char*) d2_OpenBook(modelId, 0x62537c, 4, 0x62cbe4,
+		book = (char*) d2_OpenBook(modelId, (int) str_Buch, 4, 0x62cbe4,
 			0x62cc18, 0x62cc2c, 0x62cc40);
 	}
 	f.book = book;

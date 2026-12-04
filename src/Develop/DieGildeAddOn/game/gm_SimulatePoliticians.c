@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+extern char str_Sim_Politicians[16];
 #if defined(REBREW_GOLDDE)
 #define POLITICIAN_RAIN_EFFECT ((*(int*) 0x78c7d8))
 #define POLITICIAN_SNOW_EFFECT ((*(int*) 0x78c7dc))
@@ -6,7 +7,6 @@
 #define POLITICIAN_BUILDING_INST ((*(unsigned char**) 0x8b6134))
 #define POLITICIAN_BUILDING_PROT ((*(unsigned char**) 0x8100f0))
 #define POLITICIAN_GAME_HOUR ((*(int*) 0x79cca4))
-#define POLITICIAN_MOVEMENT_TAG (0x6502a8)
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x5519d0: pushes at 0x551d74 and 0x551d99 */
 #define POLITICIAN_RAIN_EFFECT (d3_RainEffect)
 #define POLITICIAN_SNOW_EFFECT (d3_SnowEffect)
@@ -14,7 +14,6 @@
 #define POLITICIAN_BUILDING_INST (lpGebaeudeINST)
 #define POLITICIAN_BUILDING_PROT (lpGebaeudePROT)
 #define POLITICIAN_GAME_HOUR (gm_GameTimeHour)
-#define POLITICIAN_MOVEMENT_TAG (0x626fe8)
 #else
 #define POLITICIAN_RAIN_EFFECT (d3_RainEffect)
 #define POLITICIAN_SNOW_EFFECT (d3_SnowEffect)
@@ -22,7 +21,6 @@
 #define POLITICIAN_BUILDING_INST (lpGebaeudeINST)
 #define POLITICIAN_BUILDING_PROT (lpGebaeudePROT)
 #define POLITICIAN_GAME_HOUR (gm_GameTimeHour)
-#define POLITICIAN_MOVEMENT_TAG (0x6a6038)
 #endif
 
 #include "Develop/DieGildeAddOn/game/client_actions.h"
@@ -186,7 +184,7 @@ void __cdecl gm_SimulatePoliticians(struct job* job)
 	job->f8 = (job->f8 + 1);
 	type = ((GebProt_559aa0*) POLITICIAN_BUILDING_PROT)[(unsigned char) *record].type;
 	if (type != 0x16 && type != 7 && type != 0x0f)
-		ch_StartMovement(job->house, job->item, -1, 0, 1, (char*) POLITICIAN_MOVEMENT_TAG);
+		ch_StartMovement(job->house, job->item, -1, 0, 1, str_Sim_Politicians);
 	else
-		ch_StartMovement(job->house, job->item, -1, 0, 0, (char*) POLITICIAN_MOVEMENT_TAG);
+		ch_StartMovement(job->house, job->item, -1, 0, 0, str_Sim_Politicians);
 }

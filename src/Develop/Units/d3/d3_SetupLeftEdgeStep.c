@@ -1,3 +1,5 @@
+extern int d3_RasterLeftX;
+extern int d3_RasterLeftZ;
 #ifdef REBREW_GOLD
 #define ARR_X ((int*) 0xfc50d0)
 #define ARR_Y ((int*) 0xfc50e0)
@@ -12,8 +14,8 @@
 #define ARR_Z ((int*) 0xfe78f0)
 #define STEP_X (*(int*) 0xfe791c)
 #define STEP_Z (*(int*) 0xfe790c)
-#define CUR_X (*(int*) 0xfe8190)
-#define CUR_Z (*(int*) 0xfe7920)
+#define CUR_X d3_RasterLeftX
+#define CUR_Z d3_RasterLeftZ
 #else
 extern int g_1043030[];
 extern int g_1043040[];

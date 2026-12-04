@@ -7,17 +7,13 @@ extern float __cdecl gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int
 #include "d2_gui.h"
 extern int __cdecl d2_SetElementEnabled(int element, int a);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char str_s_1N7[8];
+extern char str_1N5[5];
+extern char str_1N7[5];
 /* Draw the trade-good detail window: create the frame and the four value
  * labels, format the two lines of text into the message buffer, draw the
  * unit icon plus its 0xca-wide gauges, then create the element and kick off
  * its animation. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5ac1d0: addresses read from its body (D18) */
-#define ADDR_6AC96C 0x6564b4
-#define ADDR_6AC95C 0x6564a4
-#else
-#define ADDR_6AC96C 0x6ac96c
-#define ADDR_6AC95C 0x6ac95c
-#endif
 /* ADDRESS: GOLDTL 0x005ca740 */
 /* ADDRESS: GOLDDE 0x005ac1d0 */
 int __cdecl d2_DrawPersonCard(int a0, int a1, int a2, int a3, int* row, int a5)
@@ -49,15 +45,15 @@ int __cdecl d2_DrawPersonCard(int a0, int a1, int a2, int a3, int* row, int a5)
 		             ((D2_BILD_GROESSE*)d2_FileObjTable)[0x5da].hoehe + 9 + a1, row[10],
 		             d2_CurrentWindowId);
 		if (a5 && *(unsigned char*) (row[0] + 0xd))
-			io_FormatTextBuffer(buf, (const char*) 0x6ac964,
+			io_FormatTextBuffer(buf, str_s_1N7,
 			             ((*(unsigned char*) (row[0] + 9) != 0) ? 10 : 0) + 0x114 +
 			                 *(unsigned char*) (row[0] + 0xd),
 			             *(unsigned short*) row[0]);
 		else
-			io_FormatTextBuffer(buf, (const char*) ADDR_6AC96C, *(unsigned short*) row[0]);
+			io_FormatTextBuffer(buf, (const char*) str_1N7, *(unsigned short*) row[0]);
 		v7 = a3;
 		d2_ShowCenteredText(buf, v10, row[5], 0xca, a3);
-		io_FormatTextBuffer(buf, (const char*) ADDR_6AC95C, *(unsigned short*) row[0]);
+		io_FormatTextBuffer(buf, (const char*) str_1N5, *(unsigned short*) row[0]);
 		d2_ShowCenteredText(buf, v10, row[5] + 0xe, 0xca, v7);
 		if (*(unsigned char*) (row[0] + 2) != 6) {
 			v6 = d2_AddWindowValueGauge(v10 - 0x23, ((D2_BILD_GROESSE*)d2_FileObjTable)[0x5da].hoehe + 0x1e + a1,

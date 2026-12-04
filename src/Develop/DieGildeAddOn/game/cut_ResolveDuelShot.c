@@ -8,6 +8,11 @@ extern char cut_DuelDamageReductionB;
 extern unsigned char g_772f58;
 extern unsigned char g_772f59;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char str_Schuss[7];
+extern char str_kampf_taumeln[14];
+extern char str_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_TREFFER[42];
+extern char str_kampf_stich_ausweichen[23];
+extern char str_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_DANEBEN[42];
 extern double g_664108;
 extern double dbl_1_5;
 extern double g_664180;
@@ -74,17 +79,17 @@ void __cdecl cut_ResolveDuelShot(char* task)
 	}
 
 
-	sb_PlayVoice(0, (char*) 0x68cbf4, 1, 0x3f, 0x7f, 0, 0);
+	sb_PlayVoice(0, str_Schuss, 1, 0x3f, 0x7f, 0, 0);
 	if (gm_CheckDuelKnockout(foe, n) == 0) {
 		if (hit) {
 			d3_SpawnBlutEffect(*(char**) (*(char**) (foe + 0x184) + 0x34), 0x40, 0.25f, 0.1f, 0.14f, 55.0f);
 			if (*(int*) (*(char**) (foe + 0x184) + 0x128) == 0) {
-				ch_QueuePlayAnimation(*(char**) (foe + 0x184), (char*) 0x68cbe4, 1);
+				ch_QueuePlayAnimation(*(char**) (foe + 0x184), str_kampf_taumeln, 1);
 			}
 			d2_SetForm(g_68bfc0, 0);
 			task = (char*) gm_NextCyclicShuffledIndex(6);
 			io_AppendText((char*) ((int) task + 0x1102), *(unsigned short*) foe);
-			d3snd_PlaySoundEffect(*(unsigned short*) foe, 0, (char*) 0x68cbb8, (int) task);
+			d3snd_PlaySoundEffect(*(unsigned short*) foe, 0, str_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_TREFFER, (int) task);
 			{
 				float x;
 				float y;
@@ -96,11 +101,11 @@ void __cdecl cut_ResolveDuelShot(char* task)
 			}
 		} else {
 			if (*(int*) (*(char**) (foe + 0x184) + 0x128) == 0) {
-				ch_QueuePlayAnimation(*(char**) (foe + 0x184), (char*) 0x68cba0, 1);
+				ch_QueuePlayAnimation(*(char**) (foe + 0x184), str_kampf_stich_ausweichen, 1);
 			}
 			task = (char*) gm_NextCyclicShuffledIndex(9);
 			io_AppendText((char*) ((int) task + 0x1109), *(unsigned short*) foe);
-			d3snd_PlaySoundEffect(*(unsigned short*) foe, 0, (char*) 0x68cb74, (int) task);
+			d3snd_PlaySoundEffect(*(unsigned short*) foe, 0, str_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_DANEBEN, (int) task);
 		}
 	} else {
 		g_772f44 = 1;

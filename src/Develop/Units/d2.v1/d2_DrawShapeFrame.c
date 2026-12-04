@@ -1,4 +1,5 @@
 #include <stdio.h>
+extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[53];
 
 void __cdecl d2_BlitShape(int a, int b, int c, void* shape);
 
@@ -11,7 +12,7 @@ int __cdecl d2_DrawShapeFrame(int a, int b, int c, char* shape, unsigned char fr
 		return 0;
 	}
 	if ((unsigned short) frame > *(unsigned short*) (shape + 0x2a)) {
-		sprintf(buf, (const char*) 0x005feea8, shape + 0xa);
+		sprintf(buf, str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank, shape + 0xa);
 		return 0;
 	}
 	d2_BlitShape(a, b, c, shape + *(int*) (shape + 0x45 + (unsigned int) frame * 4));

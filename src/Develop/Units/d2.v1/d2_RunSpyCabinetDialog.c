@@ -36,6 +36,7 @@ extern int d2_DialogButtonAction;
 extern int d2_CurrentElementId;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+extern char str_Locations_Domizil_kabinett_spy[31];
 extern char str_dollar_C[];
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char g_slot_table[2];
@@ -67,11 +68,6 @@ void __cdecl d3_EndCameraAndUiMode(void);
 
 /* Builds the stock-trade dialog for the selected building, pumps the dialog
  * message loop and hands the scene back to the shared frame function. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56ff10: addresses read from its body (D18) */
-#define ADDR_6A9514 0x6536b8
-#else
-#define ADDR_6A9514 0x6a9514
-#endif
 /* ADDRESS: GOLDTL 0x0058a250 */
 /* ADDRESS: GOLDDE 0x0056ff10 */
 void __cdecl d2_RunSpyCabinetDialog(int a0)
@@ -109,7 +105,7 @@ void __cdecl d2_RunSpyCabinetDialog(int a0)
 	ids[0] = n + 3;
 	ids[1] = n + 5;
 	ids[2] = n + 8;
-	dlg = d2_LoadForm(0, 0, (char*) ADDR_6A9514);
+	dlg = d2_LoadForm(0, 0, str_Locations_Domizil_kabinett_spy);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);

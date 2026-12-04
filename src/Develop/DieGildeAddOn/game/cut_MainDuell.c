@@ -1,3 +1,20 @@
+extern char str_cd2_satisfaktion_mp3[21];
+extern char str_cd2_DerSeuchenzug_mp3[22];
+extern char str_duell_sfx_sbf[14];
+extern char str_duell_sbf[10];
+extern char str_cutscenes_duell_enter_DUELL_esc[32];
+extern char str_ob_PISTOLE[11];
+extern char str_DUELL_INTRO_NEU_0_d[21];
+extern char str_dummy_DUELL_START_A[20];
+extern char str_dummy_DUELL_SCHUSS_A[21];
+extern char str_dummy_DUELL_START_B[20];
+extern char str_dummy_DUELL_SCHUSS_B[21];
+extern char str_dummy_DUELL_BETRUG_A[21];
+extern char str_dollar_A[3];
+extern char str_dummy_DUELL_BETRUG_B[21];
+extern char str_B[2];
+extern char str_A[2];
+extern char str_cut_MainDuell_Could_not_create_character[44];
 /* cut_MainDuell — duel cutscene driver: creates the two duelant entities from
    the 0x21c-byte entity snapshots, builds the intro dialog pages and scores the
    duel. */
@@ -152,15 +169,15 @@ void __cdecl cut_MainDuell(char* a0)
     d3_InterpolateSceneFog(0, 1, 0.0f);
     d3_ResetActionTimers();
     if (sel == 0)
-        msx_StartMusicIfAllowed((char*) 0x68ce24);
+        msx_StartMusicIfAllowed(str_cd2_satisfaktion_mp3);
     else if (sel == 1)
-        msx_StartMusicIfAllowed((char*) 0x68bd2c);
+        msx_StartMusicIfAllowed(str_cd2_DerSeuchenzug_mp3);
     else
         msx_StartMusicIfAllowed((char*) ADDR_68BD14);
 
-    snd = (int) sb_LoadSampleBank((char*) 0x68ce14, 0);
-    bank = sb_LoadLocalizedSampleBank((char*) 0x68ce08, 0);
-    event = cut_PlayEventScript((char*) 0x68cde8);
+    snd = (int) sb_LoadSampleBank(str_duell_sfx_sbf, 0);
+    bank = sb_LoadLocalizedSampleBank(str_duell_sbf, 0);
+    event = cut_PlayEventScript(str_cutscenes_duell_enter_DUELL_esc);
 
     e1 = gm_LookupEntityRecordById(*(int*) (a0 + 0x34));
     e2 = gm_LookupEntityRecordById(*(int*) (a0 + 0x38));
@@ -173,9 +190,9 @@ void __cdecl cut_MainDuell(char* a0)
     ch_SpawnEntityCharacter((char*) &sB, d3_CurrentContextIndex, 0, 0, 0, (int*) 0x68cdd0);
     ch_SpawnEntityCharacter((char*) &sA, d3_CurrentContextIndex, 0, 0, 0, (int*) 0x68cdb8);
     if (sB.entity != 0 && sA.entity != 0) {
-    ch_SetBodyAttachment((char*) sB.entity, 2, (char*) 0x68cdac);
+    ch_SetBodyAttachment((char*) sB.entity, 2, str_ob_PISTOLE);
     *(unsigned char*) (sB.entity + 0x240) = 4;
-    ch_SetBodyAttachment((char*) sA.entity, 2, (char*) 0x68cdac);
+    ch_SetBodyAttachment((char*) sA.entity, 2, str_ob_PISTOLE);
     *(unsigned char*) (sA.entity + 0x240) = 4;
 
     i = 0;
@@ -184,7 +201,7 @@ void __cdecl cut_MainDuell(char* a0)
         d2_SetForm(g_68bfc0, 0);
         io_AppendText(str_dollar_C);
         io_AppendText((char*) (lvl + i));
-        sprintf(buf1, (char*) 0x68cd94, i);
+        sprintf(buf1, str_DUELL_INTRO_NEU_0_d, i);
         p = (char*) d3snd_PlaySoundEffectIfAllowed(-7, 0, buf1, -1);
         if (p != 0) {
             while (sb_CheckVoicePlaying((int*) p) != 0)
@@ -193,10 +210,10 @@ void __cdecl cut_MainDuell(char* a0)
         i++;
     } while (i < 3);
 
-    ch_QueueWalkToDummy((char*) sB.entity, d3_FindSceneObject(0, 0x100, 0, (char*) 0x68cd80));
-    ch_CreateAction((char*) sB.entity, 0x35, d3_FindSceneObject(0, 0x100, 0, (char*) 0x68cd68));
-    ch_QueueWalkToDummy((char*) sA.entity, d3_FindSceneObject(0, 0x100, 0, (char*) 0x68cd54));
-    ch_CreateAction((char*) sA.entity, 0x35, d3_FindSceneObject(0, 0x100, 0, (char*) 0x68cd3c));
+    ch_QueueWalkToDummy((char*) sB.entity, d3_FindSceneObject(0, 0x100, 0, str_dummy_DUELL_START_A));
+    ch_CreateAction((char*) sB.entity, 0x35, d3_FindSceneObject(0, 0x100, 0, str_dummy_DUELL_SCHUSS_A));
+    ch_QueueWalkToDummy((char*) sA.entity, d3_FindSceneObject(0, 0x100, 0, str_dummy_DUELL_START_B));
+    ch_CreateAction((char*) sA.entity, 0x35, d3_FindSceneObject(0, 0x100, 0, str_dummy_DUELL_SCHUSS_B));
 
     d2_SetForm(g_68bfc0, 0);
     io_AppendText(str_dollar_C);
@@ -208,16 +225,16 @@ void __cdecl cut_MainDuell(char* a0)
     cut_RunTurnRound((unsigned int*) a0, 0);
     e = (char*) gm_FindPlayerById(sB.idx);
     if (*(unsigned char*) (e + 0x94) == 1)
-        p = d3_FindSceneObject(0, 0x100, 0, (char*) 0x68cd00);
+        p = d3_FindSceneObject(0, 0x100, 0, str_dummy_DUELL_BETRUG_A);
     else
-        p = d3_FindSceneObject(0, 0x100, 0, (char*) 0x68cd68);
+        p = d3_FindSceneObject(0, 0x100, 0, str_dummy_DUELL_SCHUSS_A);
     ch_QueueWalkToDummy((char*) sB.entity, p);
     ch_CreateAction((char*) sB.entity, 0x35, *(int*) (sA.entity + 0x34));
     if (*(unsigned char*) (e + 0x94) == 1) {
         t = gm_NextCyclicShuffledIndex(6);
         d2_SetForm(g_68bfc0, 0);
         io_AppendText((char*) (t + 0x10df));
-        io_AppendText((char*) (0x68b300));
+        io_AppendText(str_dollar_A);
         d3snd_PlaySoundEffect(sel0, bank, 0x68cce4, t);
         p = ch_CreateQueuedAction((char*) sB.entity, 0x4dff50, 6, 0x2e, 1);
         *(int*) (p + 0x180) = (int) &sB;
@@ -228,9 +245,9 @@ void __cdecl cut_MainDuell(char* a0)
 
     e = (char*) gm_FindPlayerById(sA.idx);
     if (*(unsigned char*) (e + 0x94) == 1)
-        p = d3_FindSceneObject(0, 0x100, 0, (char*) 0x68cccc);
+        p = d3_FindSceneObject(0, 0x100, 0, str_dummy_DUELL_BETRUG_B);
     else
-        p = d3_FindSceneObject(0, 0x100, 0, (char*) 0x68cd3c);
+        p = d3_FindSceneObject(0, 0x100, 0, str_dummy_DUELL_SCHUSS_B);
     ch_QueueWalkToDummy((char*) sA.entity, p);
     ch_CreateAction((char*) sA.entity, 0x35, *(int*) (sB.entity + 0x34));
     if (*(unsigned char*) (e + 0x94) == 1) {
@@ -258,11 +275,11 @@ void __cdecl cut_MainDuell(char* a0)
         cut_DuelDamageReductionA = 0;
         cut_DuelDamageReductionB = 0;
         if (*(unsigned char*) (e + 0x94) == 2 || *(unsigned char*) (e + 0x94) == 3) {
-            cut_PlayDuelIntroMove((char*) &sA, (char*) &sB, (char*) 0x68ccc4);
-            cut_PlayDuelIntroMove((char*) &sB, (char*) &sA, (char*) 0x68ccc8);
+            cut_PlayDuelIntroMove((char*) &sA, (char*) &sB, str_B);
+            cut_PlayDuelIntroMove((char*) &sB, (char*) &sA, str_A);
         } else {
-            cut_PlayDuelIntroMove((char*) &sB, (char*) &sA, (char*) 0x68ccc8);
-            cut_PlayDuelIntroMove((char*) &sA, (char*) &sB, (char*) 0x68ccc4);
+            cut_PlayDuelIntroMove((char*) &sB, (char*) &sA, str_A);
+            cut_PlayDuelIntroMove((char*) &sA, (char*) &sB, str_B);
         }
         if ((cut_DuelAccuracyBoostA != 0 || cut_DuelDamageReductionA != 0) && (cut_DuelAccuracyBoostB != 0 || cut_DuelDamageReductionB != 0)) {
             t = cut_RandMod(9);
@@ -374,7 +391,7 @@ void __cdecl cut_MainDuell(char* a0)
     d3_ClearActionTimers();
     msx_RestoreMusicIfAllowed(); return;
     }
-    ReportClientMessage((char*) 0x68cc70);
+    ReportClientMessage(str_cut_MainDuell_Could_not_create_character);
 fail:
     return;
 }

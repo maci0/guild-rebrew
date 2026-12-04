@@ -18,6 +18,8 @@ int __cdecl io_AppendText(char*, ...);
 extern void __cdecl gm_AddTime(void*, int, int, int);
 extern int __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char str_Berufe_Messagebox_Meisterpruefung[34];
+extern char str_NACHRICHTEN_HS_28[19];
 /* ADDRESS: GOLDTL 0x0054bc90 */
 /* ADDRESS: GOLDDE 0x00532130 */
 void __cdecl he_RunInvitation(char* action)
@@ -205,7 +207,7 @@ void __cdecl he_RunInvitation(char* action)
 		he_FreeAction(action);
 		return;
 	case 0:
-		d2_CreateActionPopupSlot(action, 0, 0, (char*) 0x6a5a10, 0x5ec);
+		d2_CreateActionPopupSlot(action, 0, 0, str_Berufe_Messagebox_Meisterpruefung, 0x5ec);
 		if (*(int*) (action + 0x74) == 0) {
 			he_FreeAction(action);
 			return;
@@ -219,7 +221,7 @@ void __cdecl he_RunInvitation(char* action)
 		*(pos14_7f4c00*) (action + 0x44) = gm_GameTime;
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime(action + 0x52, 0x18, 0, 0);
-		d3snd_PlaySoundEffect(-7, 0, (char*) 0x6a5a34, 0);
+		d3snd_PlaySoundEffect(-7, 0, str_NACHRICHTEN_HS_28, 0);
 		*(int*) (action + 0x70) = *(int*) (action + 0x70) + 1;
 		return;
 	}

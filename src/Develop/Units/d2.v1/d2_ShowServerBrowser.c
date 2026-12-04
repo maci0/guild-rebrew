@@ -18,6 +18,8 @@ extern int vfs_RootDir;            /* 0x006b7fdc */
 extern int d2_CurrentWindowId;            /* 0x00772514 */
 extern int d2_SuppressOverlay;            /* 0x007725c8 */
 #include "Develop/Units/d2.v1/client_dialog_state.h"            /* 0x00774654 */
+extern char nt_IniHostName[128];
+extern char str_rb[3];
 extern unsigned char gm_ClientModeFlags;  /* 0x007747b0 */
 extern int g_9badc0;            /* 0x009badc0 */
 extern int g_9badc4;            /* 0x009badc4 */
@@ -99,14 +101,12 @@ char* __cdecl _strupr(char*);
 #define s_6a3a54 ((char*)0x624b7c)
 #define s_6a3a6c ((char*)0x624b94)
 #define BROWSER_CALLBACK 0x532e10
-#define BROWSER_READ_MODE 0x5f1084
 #define BROWSER_CONTROL_STRIDE 0x2ec
 #define BROWSER_CONTROL_FLAGS 0x4c
 #define BROWSER_CONTROL_KIND 0x1c0
 #define BROWSER_WINDOW_STRIDE 0x3c4
 #define BROWSER_WINDOW_FONT 0xf8f38c
 #define BROWSER_RADIO_SELECTION 0xfa5aa8
-#define BROWSER_HOST_BUFFER 0x75e1c0
 #define BROWSER_SESSION_BUFFER 0x936460
 #define BROWSER_SAVE_BUFFER 0x75e70a
 #define ADDR_9BADA0 0x9367a0
@@ -120,14 +120,12 @@ char* __cdecl _strupr(char*);
 #endif
 #if !defined(REBREW_GOLD)
 #define BROWSER_CALLBACK 0x539930
-#define BROWSER_READ_MODE 0x6750e8
 #define BROWSER_CONTROL_STRIDE 0x2f4
 #define BROWSER_CONTROL_FLAGS 0x5c
 #define BROWSER_CONTROL_KIND 0x1d0
 #define BROWSER_WINDOW_STRIDE 0x3cc
 #define BROWSER_WINDOW_FONT 0x10161bc
 #define BROWSER_RADIO_SELECTION 0x102cbc8
-#define BROWSER_HOST_BUFFER 0x7e2000
 #define BROWSER_SESSION_BUFFER 0x9baa60
 #define BROWSER_SAVE_BUFFER 0x7e254a
 #endif
@@ -234,7 +232,7 @@ int __cdecl d2_ShowServerBrowser(int a0)
 						} else {
 							v13 = (int*) ((int) ((int*) ((char*) hosts + 0x5a)) + v32);
 							sprintf(path, s_6a3a54, &((unsigned char*) hosts + 0x36)[v32 + 4]);
-							v32 = vfs_Tfopen(path, BROWSER_READ_MODE, vfs_RootDir);
+							v32 = vfs_Tfopen(path, (int) str_rb, vfs_RootDir);
 							if (v32 != 0) {
 								v4 = 1;
 								d2_InitScreenControls(v32, header1);
@@ -312,10 +310,10 @@ label_539d27:
 						v7 = v8;
 						do {
 							v2 = *v7;
-							v7[BROWSER_HOST_BUFFER - (int) v8] = v2;
+							v7[(int) nt_IniHostName - (int) v8] = v2;
 							v7 = &v7[1];
 						} while (v2 != 0);
-						WritePrivateProfileStringA(s_6a1e4c, s_6a3a4c, (char*) BROWSER_HOST_BUFFER, g_7e22c0);
+						WritePrivateProfileStringA(s_6a1e4c, s_6a3a4c, nt_IniHostName, g_7e22c0);
 						d2_DialogCloseRequested = 1;
 						v38 = 1;
 						memcpy((void*) BROWSER_SESSION_BUFFER, v8, 0x80);
@@ -365,7 +363,7 @@ label_539d27:
 
 
 
-							v32 = vfs_Tfopen(savePath, BROWSER_READ_MODE, vfs_RootDir);
+							v32 = vfs_Tfopen(savePath, (int) str_rb, vfs_RootDir);
 							if (v32 != 0) {
 								d2_InitScreenControls(v32, (char*) ((int*) header2));
 								CloseVfsStream(v32);

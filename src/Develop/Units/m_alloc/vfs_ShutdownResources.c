@@ -149,10 +149,10 @@ void __cdecl vfs_ShutdownResources(void)
 		m_FreeTracked(p);
 		*(void**) 0x6ed99c = 0;
 	}
-	p = *(void**) 0x6ed9a0;
+	p = *(void**) &d2_DirtyRects;
 	if (p != 0) {
 		m_FreeTracked(p);
-		*(void**) 0x6ed9a0 = 0;
+		*(void**) &d2_DirtyRects = 0;
 	}
 #else
 	int* track;

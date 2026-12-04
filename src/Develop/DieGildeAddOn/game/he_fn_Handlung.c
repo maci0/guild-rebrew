@@ -4,6 +4,7 @@
 extern HE_ACTION* he_HandlungSearchCursor;
 extern char g_7749dc;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char str_he_fn_Handlung_invalid_Handlungen_LAST[42];
 extern unsigned char g_6a4758[4];
 extern int g_6a475c;
 extern unsigned short g_6a4760;
@@ -11,13 +12,6 @@ extern int g_6a4764;
 
 void __cdecl ReportClientMessage(const char* msg);
 
-#if defined(REBREW_GOLDDE)
-#define HANDLUNG_BAD_SLOT_MESSAGE 0x64f9f4
-#elif defined(REBREW_GOLD)
-#define HANDLUNG_BAD_SLOT_MESSAGE 0x626734
-#else
-#define HANDLUNG_BAD_SLOT_MESSAGE 0x6a5784
-#endif
 
 /* ADDRESS: GOLDTL 0x005462a0 */
 /* ADDRESS: GOLDDE 0x0052c920 */
@@ -34,7 +28,7 @@ HE_ACTION* __cdecl he_fn_Handlung(void)
 	matched = 0;
 	base = 0;
 	if (he_LastEventSlot < 0 || he_LastEventSlot >= 0x400) {
-		ReportClientMessage((const char*) HANDLUNG_BAD_SLOT_MESSAGE);
+		ReportClientMessage((const char*) str_he_fn_Handlung_invalid_Handlungen_LAST);
 	} else {
 		base = &he_ActionSlots[he_LastEventSlot];
 	}

@@ -89,18 +89,16 @@ struct DevData {
 
 #include "Develop/DieGildeAddOn/game/client_input.h"
 
+extern int io_InputSuspended;
+extern int io_RepeatKeyTick;
 #if defined(REBREW_GOLDDE)
-#define IO_SUSPENDED_ADDRESS 0x65efb0
 #define IO_KEY_DOWN_ADDRESS 0x1474600
 #define IO_KEY_UP_ADDRESS 0x1474860
 #define IO_REPEAT_KEY_ADDRESS 0x65efd0
-#define IO_REPEAT_STAMP_ADDRESS 0x65ef88
 #else
-#define IO_SUSPENDED_ADDRESS 0x6b5c90
 #define IO_KEY_DOWN_ADDRESS 0x14cf700
 #define IO_KEY_UP_ADDRESS 0x14cf960
 #define IO_REPEAT_KEY_ADDRESS 0x6b5cb0
-#define IO_REPEAT_STAMP_ADDRESS 0x6b5c68
 #endif
 
 
@@ -134,12 +132,12 @@ void __cdecl io_PollKeyboardInput(void)
 			break;
 		}
 		if (ev.data & 0x80) {
-			if (*(int*) IO_SUSPENDED_ADDRESS == 0) {
+			if (io_InputSuspended == 0) {
 				ofs = ev.ofs;
 				io_LastKeyScancode = ofs;
 				((unsigned char*) IO_KEY_DOWN_ADDRESS)[(unsigned char) ofs] = one;
 			}
-		} else if (*(int*) IO_SUSPENDED_ADDRESS == 0) {
+		} else if (io_InputSuspended == 0) {
 			ofs = ev.ofs;
 			((unsigned char*) IO_KEY_DOWN_ADDRESS)[ofs] = 0;
 			((unsigned char*) IO_KEY_UP_ADDRESS)[ofs] = one;
@@ -151,19 +149,19 @@ void __cdecl io_PollKeyboardInput(void)
 		stamp = tb_TimerTicks;
 		*(unsigned char*) IO_REPEAT_KEY_ADDRESS = key;
 		stamp = stamp + 9;
-		*(int*) IO_REPEAT_STAMP_ADDRESS = stamp;
+		io_RepeatKeyTick = stamp;
 	} else {
-		stamp = *(int*) IO_REPEAT_STAMP_ADDRESS;
+		stamp = io_RepeatKeyTick;
 		key = *(unsigned char*) IO_REPEAT_KEY_ADDRESS;
 	}
 	if (key != 0) {
 		if (cur == 0 && ((unsigned char*) IO_KEY_DOWN_ADDRESS)[*(int*) IO_REPEAT_KEY_ADDRESS & 0xff] != 0 && (unsigned int) tb_TimerTicks > (unsigned int) stamp + 5) {
 			io_LastKeyScancode = key;
-			*(int*) IO_REPEAT_STAMP_ADDRESS = tb_TimerTicks;
+			io_RepeatKeyTick = tb_TimerTicks;
 		}
 		if (((unsigned char*) IO_KEY_DOWN_ADDRESS)[*(int*) IO_REPEAT_KEY_ADDRESS & 0xff] == 0) {
 			*(unsigned char*) IO_REPEAT_KEY_ADDRESS = 0;
-			*(int*) IO_REPEAT_STAMP_ADDRESS = 0x4e729fff;
+			io_RepeatKeyTick = 0x4e729fff;
 		}
 	}
 }

@@ -79,15 +79,13 @@ int __cdecl cm_GetCommandStatus(int);
 void __cdecl d3snd_PlaySoundEffect(int, int, char*, int);
 void __cdecl d3_EndCameraAndUiMode(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char str_KOMMENTARE[11];
+extern char str_Locations_Domizil_kabinett_spy[31];
 extern int d2_DialogCloseRequested;
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56f5f0: addresses read from its body (D18) */
-#define ADDR_6A9514 0x6536b8
-#define ADDR_6A9508 0x6536ac
 #define CABINET_TEXT_TABLE 0x145a300
 #define CABINET_CALLBACK 0x56f5f0
 #else
-#define ADDR_6A9514 0x6a9514
-#define ADDR_6A9508 0x6a9508
 #define CABINET_TEXT_TABLE 0x14b53a0
 #define CABINET_CALLBACK 0x589930
 #endif
@@ -112,7 +110,7 @@ void __cdecl d2_ShowCabinetSpyDialog(char* building)
 	act.amt[0] = (f * 0.01f);
 	act.amt[1] = (f * 0.015f);
 	act.amt[2] = (f * 0.0199999996f);
-	dlg = d2_LoadForm(0, 0, (char*) ADDR_6A9514);
+	dlg = d2_LoadForm(0, 0, str_Locations_Domizil_kabinett_spy);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
@@ -189,7 +187,7 @@ void __cdecl d2_ShowCabinetSpyDialog(char* building)
 					while (i != -1 && !cm_GetCommandStatus(i)) {
 						main_RunFrameLoop(0, 0x20007);
 					}
-					d3snd_PlaySoundEffect(-7, 0, (char*) ADDR_6A9508, 0);
+					d3snd_PlaySoundEffect(-7, 0, str_KOMMENTARE, 0);
 					lst = act.item;
 					d2_DialogCloseRequested = 1;
 				}

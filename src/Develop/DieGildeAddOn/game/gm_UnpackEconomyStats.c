@@ -1,3 +1,4 @@
+extern unsigned char gm_CitySkillAverages[16];
 extern unsigned char g_slot_table[];
 void __cdecl gm_PostPeriodicCityReport(void);
 extern float gm_CityPopulation, gm_TargetCityPopulation;
@@ -43,7 +44,7 @@ int __cdecl gm_UnpackEconomyStats(char* src)
         }
     }
     for (i = 0; i < 5; i++)
-        ((unsigned char*) 0x91b460)[i] = (int) ((float) totals[i] / count);
+        gm_CitySkillAverages[i] = (int) ((float) totals[i] / count);
     *(unsigned char*) 0x91b465 = (int) ((float) sum / count);
     gm_PostPeriodicCityReport();
     return 0;

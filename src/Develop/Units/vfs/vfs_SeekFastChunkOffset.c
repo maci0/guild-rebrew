@@ -1,3 +1,4 @@
+extern char str_rb[3];
 extern int vfs_RootDir;
 void* __cdecl vfs_Tfopen(const char*, const char*, void*);
 int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
@@ -15,7 +16,7 @@ int __cdecl vfs_SeekFastChunkOffset(char* a1)
 	int result;
 	int marker;
 
-	stream = vfs_Tfopen(a1, (char*) 0x6750e8, *(void**) &vfs_RootDir);
+	stream = vfs_Tfopen(a1, str_rb, *(void**) &vfs_RootDir);
 	if (stream == 0)
 		return -1;
 	vfs_ReadData((char*) &local[1], 4, 1, stream);

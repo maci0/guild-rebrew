@@ -40,6 +40,7 @@ void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
 void __cdecl d2_ShowModalMessageBox(char* buf, int flag);
 void __cdecl d3_EndCameraAndUiMode(void);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+extern char str_HANDEL_HANDEL_SUCHEN[21];
 extern char gm_EntityIdField[];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5835c0: addresses read from its body (D18) */
 #define ADDR_679060 0x13c248c
@@ -107,7 +108,7 @@ void __cdecl d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a
 		}
 		entity = he_fn_Handlung();
 	}
-	dlg = d2_LoadForm(0, 0, (char*) 0x6a9750);
+	dlg = d2_LoadForm(0, 0, str_HANDEL_HANDEL_SUCHEN);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);
 	d2_DrawPanelFrame(d2_CurrentWindowId, 0x70f, 0x741);

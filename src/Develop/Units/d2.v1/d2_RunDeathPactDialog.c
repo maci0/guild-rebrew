@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+extern char str_Locations_Friedhof_Friedhof[28];
 extern unsigned char g_entity_base[];
 struct D2_DEATH_PACT_MSG {
 	char pad0[4];
@@ -36,11 +37,9 @@ void __cdecl sv_ClearObjectSelection(void);
 int __cdecl d3_EndCameraAndUiMode(void);
 void __cdecl d2_ShowModalMessageBox(int a1, int a2);
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x575890: addresses read from its body (D18) */
-#define ADDR_6A96D8 0x65387c
 #define ADDR_7F4E28 0x79cec8
 #define ADDR_14B556C 0x145a4cc
 #else
-#define ADDR_6A96D8 0x6a96d8
 #define ADDR_7F4E28 0x7f4e28
 #define ADDR_14B556C 0x14b556c
 #endif
@@ -57,7 +56,7 @@ int __cdecl d2_RunDeathPactDialog(char* gebaeude)
 	int sel;
 
 	d2_InitPlayerBar(gebaeude, 0);
-	dlg = d2_LoadForm(0, 0, (char*) ADDR_6A96D8);
+	dlg = d2_LoadForm(0, 0, str_Locations_Friedhof_Friedhof);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);

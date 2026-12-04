@@ -21,6 +21,7 @@ extern D2_RADIO_GROUP g_102cbc4[8];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char g_6ab1e4[];
+extern char g_6811b0[];
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -50,8 +51,8 @@ void __cdecl d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define GUILD_FORM ((char*) 0x62c0a4)
-#define GUILD_CLEAR ((char*) 0x602548)
-#define GUILD_WINDOW (*(int*) 0x6ed938)
+#define GUILD_CLEAR g_6811b0
+#define GUILD_WINDOW d2_CurrentWindowId
 #define GUILD_CHILD d2_GetWindowChildByIndex
 #define GUILD_CONTROL(i) (((D2_CONTROL_GOLD*) g_00f8f080)[i])
 #define GUILD_OBJECT(i) (*(unsigned char**) GUILD_CONTROL(i).unknown_2e8)

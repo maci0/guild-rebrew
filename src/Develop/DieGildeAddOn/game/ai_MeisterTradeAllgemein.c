@@ -12,6 +12,18 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+extern char str_Verkauf_wegen_guter_Gewinnspanne_von_li_Einheite[54];
+extern char str_Notverkauf_von_li_Einheiten_s[32];
+extern char str_Notverkauf_von_li_Einheiten_s_wegen_ueberfuellte[56];
+extern char str_ai_MeisterTradeAllgemein_Von_Auto_in_s_li_Einhei[71];
+extern char str_ai_MeisterTradeAllgemein_s_ist_in_s_schon_vorhan[59];
+extern char str_ai_MeisterTradeAllgemein_s_hat_leeren_Slot_fuer[56];
+extern char str_ai_MeisterTradeAllgemein_Fake_Verkauf_aus_Lager[80];
+extern char str_ai_MeisterTradeAllgemein_Fake_Verkauf_aus_Auto_i[79];
+extern char str_ai_MeisterTrade_Fake_Verkauf_in_s_von_li_Einheit[83];
+extern char str_Verkauf_von_s[15];
+extern char str_Einkauf_von_li_Einheiten_s[29];
+extern int ai_ResourceRequestCount;
 typedef struct {
 	int x0;
 	int n;
@@ -128,19 +140,16 @@ char* __cdecl he_fn_Handlung(void);
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x47a0f0: addresses read from its body (D18) */
-#define ADDR_100B0A8 0xfb2be8
 #define ADDR_100B0FC 0xfb2c3c
 #define ADDR_100B0AC 0xfb2bec
 #define ADDR_100B0C0 0xffff25
 #define ADDR_67E358 0x6a168b
 #elif defined(REBREW_GOLD)
-#define ADDR_100B0A8 0xf86a28
 #define ADDR_100B0FC 0xf86a7c
 #define ADDR_100B0AC 0xf86a2c
 #define ADDR_100B0C0 0xf86a40
 #define ADDR_67E358 0x67e358
 #else
-#define ADDR_100B0A8 0x100b0a8
 #define ADDR_100B0FC 0x100b0fc
 #define ADDR_100B0AC 0x100b0ac
 #define ADDR_100B0C0 0x100b0c0
@@ -182,7 +191,7 @@ int __cdecl ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 	} v;
 
 	/* 0x000-0x06e: producer records holding more than a third of demand */
-	for (i = 0; i < *(int*) ADDR_100B0A8; i++) {
+	for (i = 0; i < ai_ResourceRequestCount; i++) {
 		if ((*(int*) (ADDR_100B0C0 + i * 0x40 + 0x3c) & 6) != 0) {
 			continue;
 		}
@@ -224,7 +233,7 @@ int __cdecl ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 				if (((char *) o) != *(char**) 0x100e748) {
 					continue;
 				}
-				sprintf(v.line, (char*) 0x67e6cc, t->qty44,
+				sprintf(v.line, str_Verkauf_wegen_guter_Gewinnspanne_von_li_Einheite, t->qty44,
 				    lpObjektePROT + t->id * 0x40 +
 				    t->id + 1);
 			}
@@ -267,7 +276,7 @@ int __cdecl ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 					acc += tmp * price;
 					if (((char *) o) == *(char**) 0x100e748) {
 						sprintf(v.line,
-						    (char*) 0x67e6ac,
+						    str_Notverkauf_von_li_Einheiten_s,
 						    t->qty44,
 						    lpObjektePROT +
 						    t->id * 0x40 +
@@ -297,7 +306,7 @@ clear_stack:
 				}
 				t->qty44 = tmp;
 				if (((char *) o) == *(char**) 0x100e748) {
-					sprintf(v.line, (char*) 0x67e674,
+					sprintf(v.line, str_Notverkauf_von_li_Einheiten_s_wegen_ueberfuellte,
 					    tmp, lpObjektePROT +
 					    t->id * 0x40 + t->id + 1);
 				}
@@ -388,7 +397,7 @@ next_request:
 			if (*ip == 0) {
 				continue;
 			}
-			sprintf(v.line, (char*) 0x67e868,
+			sprintf(v.line, str_ai_MeisterTradeAllgemein_Von_Auto_in_s_li_Einhei,
 			    o->home_building.p + 5, *p,
 			    lpObjektePROT + *ip * 0x40 + *ip + 1);
 
@@ -415,7 +424,7 @@ next_request:
 				if (v.ids[j] != *ip) {
 					continue;
 				}
-				sprintf(v.line, (char*) 0x67e828,
+				sprintf(v.line, str_ai_MeisterTradeAllgemein_s_ist_in_s_schon_vorhan,
 				    lpObjektePROT + *ip * 0x40 + *ip + 1,
 				    o->home_building.p + 5);
 				tmp = v.a1[j] - v.a2[j];
@@ -445,7 +454,7 @@ next_request:
 				if (v.ids[j] != 0) {
 					continue;
 				}
-				sprintf(v.line, (char*) 0x67e7f0,
+				sprintf(v.line, str_ai_MeisterTradeAllgemein_s_hat_leeren_Slot_fuer,
 				    o->home_building.p + 5,
 				    lpObjektePROT + *ip * 0x40 + *ip + 1);
 				tmp = gm_GetStorageSlotCapacity(bld, *ip);
@@ -488,7 +497,7 @@ next_request:
 							continue;
 						}
 					}
-					sprintf(v.line, (char*) 0x67e7a0,
+					sprintf(v.line, str_ai_MeisterTradeAllgemein_Fake_Verkauf_aus_Lager,
 					    o->home_building.p + 5,
 					    v.a2[j],
 					    lpObjektePROT +
@@ -539,7 +548,7 @@ after_slot:
 fake_auto:
 			/* 0xa7b-0xbe0: cart without a market place */
 			if (*p != 0) {
-				sprintf(v.line, (char*) 0x67e750,
+				sprintf(v.line, str_ai_MeisterTradeAllgemein_Fake_Verkauf_aus_Auto_i,
 				    o->home_building.p + 5, *p,
 				    lpObjektePROT +
 				    (int) *ip * 0x40 + (int) *ip + 1);
@@ -582,7 +591,7 @@ after_auto:
 			}
 			found = 0;
 			for (j = 0, pr = (Prod*) ADDR_100B0C0;
-			    j < *(int*) ADDR_100B0A8 && !found;
+			    j < ai_ResourceRequestCount && !found;
 			    j++, pr = (Prod*) ((char*) pr + 0x40)) {
 				if (pr->id == id) {
 					found = 1;
@@ -671,7 +680,7 @@ next_collect:
 		}
 		if (cnt < 3) {
 			for (i = 0;
-			    i < *(int*) ADDR_100B0A8 && cnt < 3; i++) {
+			    i < ai_ResourceRequestCount && cnt < 3; i++) {
 				Prod* w = (Prod*) ADDR_100B0C0 + i;
 
 				if (w->qty18 == 0) {
@@ -679,7 +688,7 @@ next_collect:
 				}
 				if (!gm_FindCityItemHolder(w->id)) {
 					sprintf(v.line,
-					    (char*) 0x67e4e8,
+					    str_ai_MeisterTrade_Fake_Verkauf_in_s_von_li_Einheit,
 					    o->home_building.p + 5,
 					    w->qty18,
 					    lpObjektePROT +
@@ -734,7 +743,7 @@ next_collect:
 		/* 0x1483-0x14ff: leftover producer stock becomes a request */
 		cnt = 0;
 		sent = 0;
-		for (i = 0; i < *(int*) ADDR_100B0A8 && n < 3; i++) {
+		for (i = 0; i < ai_ResourceRequestCount && n < 3; i++) {
 			Prod* w = (Prod*) 0x100b0d4 + i;
 
 			if (*(int*) (char*) w == 0) {
@@ -762,7 +771,7 @@ next_collect:
 				for (i = 0; i < 3; i++) {
 					if (v.m.ids[i] != 0) {
 						sprintf(v.line,
-						    (char*) 0x67e4d8,
+						    str_Verkauf_von_s,
 						    lpObjektePROT +
 						    (int) v.m.ids[i] * 0x40 +
 						    (int) v.m.ids[i] + 1);
@@ -771,7 +780,7 @@ next_collect:
 				for (i = 0; i < 3; i++) {
 					if (v.m.ids[3 + i] != 0) {
 						sprintf(v.line,
-						    (char*) 0x67e4b8,
+						    str_Einkauf_von_li_Einheiten_s,
 						    v.m.f88[i],
 						    lpObjektePROT +
 						    (int) v.m.ids[3 + i] *

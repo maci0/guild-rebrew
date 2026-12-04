@@ -40,6 +40,7 @@ int __cdecl d3_ClearSceneState(void);
 int __cdecl main_GetLanguage(void);
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char str_BLACK[6];
 void __cdecl ReportClientMessage(char *);
 void __cdecl d3_SetViewport(float, float, int, int, int, int, int, int, int);
 void __cdecl d2_ClearScreen(void);
@@ -78,10 +79,8 @@ void __cdecl msx_StopTrack(int, int);
 #pragma optimize("y", off)
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x521c00: addresses read from its body (D18) */
-#define ADDR_67D67C 0x627e84
 #define ADDR_7747D0 0x10071b8
 #else
-#define ADDR_67D67C 0x67d67c
 #define ADDR_7747D0 0x7747d0
 #endif
 /* ADDRESS: GOLDTL 0x0053a400 */
@@ -112,7 +111,7 @@ void __cdecl main_Menue(void)
 	io_PopQueuedInputState();
 	*(unsigned char*) &io_LastKeyScancode = 0;
 	evt_ResetCurrentContextId();
-	v4 = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, (char *)ADDR_67D67C, 0, 1);
+	v4 = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, str_BLACK, 0, 1);
 	while ((*(unsigned char *)v4 & 4) == 0) {
 		main_RunFrameLoop(0, 0x24087);
 	}
@@ -194,7 +193,7 @@ void __cdecl main_Menue(void)
 		}
 	}
 	d2_ReleaseOverlaySprite((int)v4);
-	d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, (char *)ADDR_67D67C, 0x5a, 10);
+	d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, str_BLACK, 0x5a, 10);
 	*(unsigned char*) &io_LastKeyScancode = 0;
 	msx_SetFadeDuration(2000);
 	read_profile = GetPrivateProfileStringA;

@@ -11,18 +11,14 @@ void __cdecl evt_EnterFunction(int a0, int a1);
 int __cdecl sprintf(char* a0, const char* a1, ...);
 char* __cdecl strcpy(char* a0, const char* a1);
 
+extern char str_Run_script_s[15];
+extern char str_evt_RunScript_No_entrypoint_main_found_in_script[53];
+extern char str_evt_RunScript_Wrong_parameter_count[39];
+extern char str_main[5];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x422da0: addresses read from its body (D18) */
-#define ADDR_679608 0x624310
-#define ADDR_6795D0 0x6242d8
-#define ADDR_679610 0x624318
 #define ADDR_14CB540 0x14704c0
-#define ADDR_6795C0 0x6242c8
 #else
-#define ADDR_679608 0x679608
-#define ADDR_6795D0 0x6795d0
-#define ADDR_679610 0x679610
 #define ADDR_14CB540 0x14cb540
-#define ADDR_6795C0 0x6795c0
 #endif
 /* ADDRESS: GOLDTL 0x00428340 */
 /* ADDRESS: GOLDDE 0x00422da0 */
@@ -39,13 +35,13 @@ int __cdecl evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 	if (evt_ParseScript((int) scriptCtx) == 0) {
 		return 0;
 	}
-	obj = evt_FindDefinition((int) scriptCtx, (char*) ADDR_679608);
+	obj = evt_FindDefinition((int) scriptCtx, str_main);
 	if (obj == 0) {
-		evt_LogScriptError((int) scriptCtx, 0, (char*) ADDR_6795D0);
+		evt_LogScriptError((int) scriptCtx, 0, str_evt_RunScript_No_entrypoint_main_found_in_script);
 		return 0;
 	}
 	if (argCount != *(char*) (obj + 0x24)) {
-		evt_LogScriptError((int) scriptCtx, 0, (char*) ADDR_679610);
+		evt_LogScriptError((int) scriptCtx, 0, str_evt_RunScript_Wrong_parameter_count);
 		evt_RequestScriptExit((int) scriptCtx);
 		return 0;
 	}
@@ -70,7 +66,7 @@ int __cdecl evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 	evt_EnterFunction((int) scriptCtx, obj);
 	*(int*) (scriptCtx + 0x124) = *(int*) (scriptCtx + 0x124) | 1;
 	*(int*) (scriptCtx + 0xc28) = (int) scriptCtx + 0x128;
-	sprintf((char*) &evt_ScriptErrorLog[g_6b7eb0 * 0x21 + 1], (char*) ADDR_6795C0, scriptCtx);
+	sprintf((char*) &evt_ScriptErrorLog[g_6b7eb0 * 0x21 + 1], str_Run_script_s, scriptCtx);
 	evt_ScriptErrorLog[g_6b7eb0 * 0x21] = 0;
 	g_6b7eb0 = g_6b7eb0 + 1;
 	if (g_6b7eb0 > 0x1e) {

@@ -1,5 +1,13 @@
 #include <stdio.h>
 #include <string.h>
+extern char str_EF_WASS_06A_2T_W_AN0[21];
+extern char str_WASSER[7];
+extern char str_d3_fl_Water_CalcRegions[25];
+extern char str_d3_fl_Water_Regions[21];
+extern char str_d3_fl_Water_height[20];
+extern char str_d3_fl_Water_strips[20];
+extern char str_d3_fl_Water_water_mask[24];
+extern char str_d3fl_TileRegions[17];
 
 /*
  * Floor-water layer build for one tile.
@@ -38,25 +46,6 @@ extern unsigned long d3_LastReleaseRefCount;
 
 #pragma optimize("y", off)
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x436740: addresses read from its body */
-#define ADDR_67A790 0x625370
-#define ADDR_67A778 0x625358
-#define ADDR_67A764 0x625344
-#define ADDR_67A748 0x625328
-#define ADDR_67A730 0x625310
-#define ADDR_67A718 0x6252f8
-#define ADDR_67A704 0x6252e4
-#define ADDR_67A6F0 0x6252d0
-#else
-#define ADDR_67A790 0x67a790
-#define ADDR_67A778 0x67a778
-#define ADDR_67A764 0x67a764
-#define ADDR_67A748 0x67a748
-#define ADDR_67A730 0x67a730
-#define ADDR_67A718 0x67a718
-#define ADDR_67A704 0x67a704
-#define ADDR_67A6F0 0x67a6f0
-#endif
 /* ADDRESS: GOLDTL 0x0043db70 */
 /* ADDRESS: GOLDDE 0x00436740 */
 void __cdecl PrepareFloorWater(char* e)
@@ -76,7 +65,7 @@ void __cdecl PrepareFloorWater(char* e)
 		for (v14 = 0; v14 < 8; v14++) {
 			strcpy(buf, e + 0x7e24 + v14 * 0x40);
 			strupr(buf);
-			if (strstr(buf, (char*) ADDR_67A790) != 0) {
+			if (strstr(buf, str_WASSER) != 0) {
 				*(unsigned char*) (e + 0x8034) = v14;
 				break;
 			}
@@ -91,7 +80,7 @@ void __cdecl PrepareFloorWater(char* e)
 		goto teardown;
 	}
 
-	waterMask = m_alloc(*(int*) e * *(int*) e, (char*) ADDR_67A778);
+	waterMask = m_alloc(*(int*) e * *(int*) e, str_d3_fl_Water_water_mask);
 	v9 = 0;
 	flag = 0;
 	if (*(int*) e - 4 > 0) {
@@ -152,7 +141,7 @@ void __cdecl PrepareFloorWater(char* e)
 			}
 		}
 	} else {
-		*(int*) (e + 0x18) = (int) m_alloc(*(int*) e * *(int*) e, (char*) ADDR_67A764);
+		*(int*) (e + 0x18) = (int) m_alloc(*(int*) e * *(int*) e, str_d3_fl_Water_height);
 		memcpy((void*) *(int*) (e + 0x18), waterMask, *(int*) e * *(int*) e);
 	}
 
@@ -244,7 +233,7 @@ void __cdecl PrepareFloorWater(char* e)
 		} while (v13 < *(int*) e);
 	}
 
-	v7 = m_alloc(*(int*) e * *(int*) e, (char*) ADDR_67A748);
+	v7 = m_alloc(*(int*) e * *(int*) e, str_d3_fl_Water_CalcRegions);
 	memset(v7, 0xff, *(int*) e * *(int*) e);
 	v13 = 0;
 	do {
@@ -276,16 +265,16 @@ void __cdecl PrepareFloorWater(char* e)
 	} while (v13 < *(int*) e - 1);
 
 	if (*(unsigned char*) (e + 0x8035) != v4) {
-	v10 = (int) m_alloc(*(unsigned char*) (e + 0x8035) * 0x158, (char*) ADDR_67A730);
+	v10 = (int) m_alloc(*(unsigned char*) (e + 0x8035) * 0x158, str_d3_fl_Water_Regions);
 	if (!(v4 > *(unsigned char*) (e + 0x8035))) {
 		v9 = 0;
 		if (v4 > 0) {
 			memcpy((void*) v10, (void*) *(int*) (e + 0x7da0), v4 * 0x158);
 			v9 = v4;
 		}
-		v16 = (int) d3_FindTextureByName((const char*) ADDR_67A718);
+		v16 = (int) d3_FindTextureByName((const char*) str_EF_WASS_06A_2T_W_AN0);
 		if (v16 == 0) {
-			v16 = d3_LoadOrReuseTexture((char*) ADDR_67A718, 0xac, 0, 0);
+			v16 = d3_LoadOrReuseTexture(str_EF_WASS_06A_2T_W_AN0, 0xac, 0, 0);
 			if (v16 != 0) {
 				d3_LoadTextureSurfaceTl((void*) v16);
 			}
@@ -343,7 +332,7 @@ void __cdecl PrepareFloorWater(char* e)
 				v6 = (v5 + 0x1b8);
 				if (*(int*) v6 == 0) {
 					*(int*) v6 = (int) m_alloc(
-					    *(int*) (e + 4) * *(int*) (e + 4) / 2 * 20, (char*) ADDR_67A704);
+					    *(int*) (e + 4) * *(int*) (e + 4) / 2 * 20, str_d3_fl_Water_strips);
 				}
 				v8 = 0;
 				v11 = 0;
@@ -451,7 +440,7 @@ void __cdecl PrepareFloorWater(char* e)
 				}
 				*(int*) (v5 + 0x1a8) = v16;
 				if (*(int*) (v5 + 0x1b4) == 0) {
-					*(int*) (v5 + 0x1b4) = (int) m_alloc(v16 * 20, (char*) ADDR_67A6F0);
+					*(int*) (v5 + 0x1b4) = (int) m_alloc(v16 * 20, str_d3fl_TileRegions);
 				}
 				/* Per water label: two cell triangles, base and span
 				 * of the corner region indices. */

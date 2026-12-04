@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_win.h"
+extern char str_Too_many_objects_on_window[28];
 
 
 
@@ -63,7 +64,7 @@ int __cdecl d2_AddWindowField(int x, int y, int def, int flags, int win)
 		return -1;
 	}
 	if (w->count >= 0x180) {
-		ReportClientMessage((char*) 0x5fe7ac);
+		ReportClientMessage(str_Too_many_objects_on_window);
 		return -1;
 	}
 	id = d2_CreateField(w->left + x, w->top - w->scroll_y + y, def, flags);

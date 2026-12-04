@@ -1,3 +1,19 @@
+extern char str_Update_He_on[13];
+extern char str_Update_He_off[14];
+extern char str_main_update_sim_on[19];
+extern char str_main_update_sim_off[20];
+extern char str_main_update_ai_on[18];
+extern char str_main_update_ai_off[19];
+extern char str_main_update_d2_on[18];
+extern char str_main_update_d2_off[19];
+extern char str_update_character_on[20];
+extern char str_update_character_off[21];
+extern char str_update_script_on[17];
+extern char str_update_script_off[18];
+extern char str_update_d3_on[13];
+extern char str_update_d3_off[14];
+extern char str_update_panel_on[16];
+extern char str_update_panel_off[17];
 void __cdecl d2_ShowStatusBanner(char *);
 void __cdecl d2_BroadcastCutscene0xa2(char *);
 int __cdecl d2_RunTradeRouteEditor(char *);
@@ -24,9 +40,9 @@ void __cdecl gm_DispatchDebugSubsystemKeys(void)
         break;
     case 35:
         if (*(int *)0x6a3438 = (*(int *)0x6a3438 == 0)) {
-            d2_ShowStatusBanner((char *)0x6a3330);
+            d2_ShowStatusBanner(str_Update_He_on);
         } else
-            d2_ShowStatusBanner((char *)0x6a3320);
+            d2_ShowStatusBanner(str_Update_He_off);
         break;
     case 19:
         object_entry = *(void **) &d2_SelectedItem;
@@ -37,27 +53,27 @@ void __cdecl gm_DispatchDebugSubsystemKeys(void)
         break;
     case 23:
         if (*(int *)0x6a3434 = (*(int *)0x6a3434 == 0)) {
-            d2_ShowStatusBanner((char *)0x6a330c);
+            d2_ShowStatusBanner(str_main_update_sim_on);
         } else
-            d2_ShowStatusBanner((char *)0x6a32f8);
+            d2_ShowStatusBanner(str_main_update_sim_off);
         break;
     case 30:
         if (*(int *)0x6a3430 = (*(int *)0x6a3430 == 0)) {
-            d2_ShowStatusBanner((char *)0x6a32e4);
+            d2_ShowStatusBanner(str_main_update_ai_on);
         } else
-            d2_ShowStatusBanner((char *)0x6a32d0);
+            d2_ShowStatusBanner(str_main_update_ai_off);
         break;
     case 32:
         if (*(int *)0x6a343c = (*(int *)0x6a343c == 0)) {
-            d2_ShowStatusBanner((char *)0x6a32bc);
+            d2_ShowStatusBanner(str_main_update_d2_on);
         } else
-            d2_ShowStatusBanner((char *)0x6a32a8);
+            d2_ShowStatusBanner(str_main_update_d2_off);
         break;
     case 46:
         if (*(int *)0x6a2c04 = (*(int *)0x6a2c04 == 0)) {
-            d2_ShowStatusBanner((char *)0x6a3294);
+            d2_ShowStatusBanner(str_update_character_on);
         } else
-            d2_ShowStatusBanner((char *)0x6a327c);
+            d2_ShowStatusBanner(str_update_character_off);
         break;
     case 20:
         gm_ApplyEntityHealthDelta(gm_LocalPlayerSlot, -1000);
@@ -72,21 +88,21 @@ void __cdecl gm_DispatchDebugSubsystemKeys(void)
         break;
     case 18:
         if (*(int *)0x6a2c10 = (*(int *)0x6a2c10 == 0)) {
-            d2_ShowStatusBanner((char *)0x6a3268);
+            d2_ShowStatusBanner(str_update_script_on);
         } else
-            d2_ShowStatusBanner((char *)0x6a3254);
+            d2_ShowStatusBanner(str_update_script_off);
         break;
     case 4:
         if (*(int *)0x6a2c08 = (*(int *)0x6a2c08 == 0)) {
-            d2_ShowStatusBanner((char *)0x6a3244);
+            d2_ShowStatusBanner(str_update_d3_on);
         } else
-            d2_ShowStatusBanner((char *)0x6a3234);
+            d2_ShowStatusBanner(str_update_d3_off);
         break;
     case 25:
         if (*(int *)0x6a2c0c = (*(int *)0x6a2c0c == 0)) {
-            d2_ShowStatusBanner((char *)0x6a3224);
+            d2_ShowStatusBanner(str_update_panel_on);
         } else
-            d2_ShowStatusBanner((char *)0x6a3210);
+            d2_ShowStatusBanner(str_update_panel_off);
         break;
     default:
         break;

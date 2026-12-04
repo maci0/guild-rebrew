@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+extern char str_fmt_i[3];
 extern char d2_DisplayCounters[];
 
 int __cdecl d2_LockSurface(void*);
@@ -64,9 +65,9 @@ void __cdecl d2_DrawSpriteGridSlot(char* obj, int x, int y)
                 if (entry[1] == -1)
                     strcpy(label, *(char**) 0x143a51c);
                 else
-                    sprintf(label, (char*) 0x5fe7d0, entry[1]);
+                    sprintf(label, str_fmt_i, entry[1]);
             } else
-                sprintf(label, (char*) 0x5fe7d0, entry[1]);
+                sprintf(label, str_fmt_i, entry[1]);
             d2_RenderWrappedText(px - 8, py + 24, 0x28, *(int*) 0xf8f084, obj, label, 8);
         }
         index++;

@@ -1,6 +1,7 @@
 
 
 #include <stdio.h>
+extern char str_rb[3];
 
 long __cdecl sbs_GetFileSize(char* path)
 {
@@ -8,7 +9,7 @@ long __cdecl sbs_GetFileSize(char* path)
 	long r;
 
 	r = 0;
-	f = fopen(path, (char*) 0x6750e8);
+	f = fopen(path, str_rb);
 	if (f != 0) {
 		fseek(f, 0, 2);
 		r = ftell(f);

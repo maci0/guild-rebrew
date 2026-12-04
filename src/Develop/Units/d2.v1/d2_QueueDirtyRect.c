@@ -1,5 +1,6 @@
 extern int d2_ClipLeft;
 extern int d2_ClipRight;
+extern void * d2_DirtyRects;
 /* ADDRESS: GOLD 0x00468fa0 */
 void __cdecl d2_QueueDirtyRect(int x, int y, int w, int h, char* obj)
 {
@@ -43,7 +44,7 @@ void __cdecl d2_QueueDirtyRect(int x, int y, int w, int h, char* obj)
 	if (h < 0) {
 		h = 1;
 	}
-	base = *(char**) 0x6ed9a0;
+	base = *(char**) &d2_DirtyRects;
 	slot = base;
 	i = 0;
 	while (*(int*) (slot + 8) != 0) {
@@ -57,8 +58,8 @@ void __cdecl d2_QueueDirtyRect(int x, int y, int w, int h, char* obj)
 		return;
 	}
 	*(int*) (base + i * 0x14) = x;
-	*(int*) (*(char**) 0x6ed9a0 + i * 0x14 + 4) = y;
-	*(int*) (*(char**) 0x6ed9a0 + i * 0x14 + 0xc) = w;
-	*(int*) (*(char**) 0x6ed9a0 + i * 0x14 + 0x10) = h;
-	*(int*) (*(char**) 0x6ed9a0 + i * 0x14 + 8) = (int) obj;
+	*(int*) (*(char**) &d2_DirtyRects + i * 0x14 + 4) = y;
+	*(int*) (*(char**) &d2_DirtyRects + i * 0x14 + 0xc) = w;
+	*(int*) (*(char**) &d2_DirtyRects + i * 0x14 + 0x10) = h;
+	*(int*) (*(char**) &d2_DirtyRects + i * 0x14 + 8) = (int) obj;
 }

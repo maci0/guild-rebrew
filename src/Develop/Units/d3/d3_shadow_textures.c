@@ -1,4 +1,5 @@
 #include <string.h>
+extern int d3_RasterHeightParam;
 
 #ifdef REBREW_GOLD
 #define VA_456590 0x45abb0
@@ -591,7 +592,7 @@ char __cdecl d3_SubmitShadowDecal(int* decal, void* lodMap)
 			vertBase = *(int*) (drawData + 0xfc) * 0x50 + outMesh[0];
 			pos = (int*) (vertBaseBuf + vertUsed * 0x18);
 			face[0] = vertBase;
-			face[4] = 0xfb9200;
+			face[4] = (int) &d3_RasterHeightParam;
 			face[2] = vertBase + 0xa0;
 			face[1] = vertBase + 0x50;
 			face[5] = tex;

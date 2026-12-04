@@ -1,10 +1,4 @@
-#if defined(REBREW_GOLD)
-#define KANONE_PROGRESS_RANGE_VA 0x5eec6c
-#elif defined(REBREW_GOLDDE)
-#define KANONE_PROGRESS_RANGE_VA 0x618dec
-#else
-#define KANONE_PROGRESS_RANGE_VA 0x665f14
-#endif
+extern float flt_quarter_pi;
 
 /* Normalize cannon progress between the configured limits. */
 
@@ -15,6 +9,6 @@
 /* ADDRESS: GOLDDE 0x0056e3b0 */
 float __cdecl d2_CalcKanoneProgress(float* a)
 {
-	return (a[4] - *(float*) (KANONE_PROGRESS_RANGE_VA + 4)) /
-	       (*(float*) KANONE_PROGRESS_RANGE_VA - *(float*) (KANONE_PROGRESS_RANGE_VA + 4));
+	return (a[4] - *(float*) ((char*) &flt_quarter_pi + 4)) /
+	       (flt_quarter_pi - *(float*) ((char*) &flt_quarter_pi + 4));
 }
