@@ -23,7 +23,7 @@ extern char g_9a3816[];
 int CountMatchingStraftatEntries(int arg0, int arg2)
 {
 	int count;
-	int* base;
+	ENTITY_SLOT* base;
 	int key;
 	int* row;
 	int r;
@@ -32,7 +32,7 @@ int CountMatchingStraftatEntries(int arg0, int arg2)
 	if (gm_LookupEntityRecordById(arg0) == 0) {
 		return 0;
 	}
-	base = (int*) (gm_EntitySlotTable + (arg2 & 0xffff) * 540);
+	base = (ENTITY_SLOT*) (gm_EntitySlotTable + (arg2 & 0xffff) * 540);
 	if (base == 0) {
 		return 0;
 	}

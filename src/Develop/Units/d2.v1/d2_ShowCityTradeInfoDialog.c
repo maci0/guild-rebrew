@@ -92,9 +92,9 @@ void d2_ShowCityTradeInfoDialog(char* building)
 				io_AppendText((char*) 0x1a12);
 				it = (unsigned short*) gm_QueryEntities(((OBJECT_INSTANCE*) slot)->children, 1, 5);
 				while (it != 0) {
-					p = (int) gm_FindSlotById(*(int*) (building + 0x65), *it);
+					p = (int) gm_FindSlotById(*(int*) (building + 0x65), it->type.u16);
 					if (p != 0 && *(int*) (p + 4) != 0) {
-						d2_DrawPricedItemSlot((n % 4) * 0x3c + 0xe, (n / 4) * 0x50 + 0x1e, d2_CurrentWindowId, *it, *(int*) (building + 0x65));
+						d2_DrawPricedItemSlot((n % 4) * 0x3c + 0xe, (n / 4) * 0x50 + 0x1e, d2_CurrentWindowId, it->type.u16, *(int*) (building + 0x65));
 						n++;
 					}
 					it = gm_NextEntityQueryMatch();
@@ -104,9 +104,9 @@ void d2_ShowCityTradeInfoDialog(char* building)
 				io_AppendText((char*) 0x1a13);
 				it = (unsigned short*) gm_QueryEntities(win2->children, 1, 5);
 				while (it != 0) {
-					p = (int) gm_FindSlotById(*(int*) (building + 0x65), *it);
+					p = (int) gm_FindSlotById(*(int*) (building + 0x65), it->type.u16);
 					if (p != 0 && *(int*) (p + 4) != 0) {
-						d2_DrawPricedItemSlot((n % 4) * 0x3c + 0xe, (n / 4) * 0x50 + 0x1e, d2_CurrentWindowId, *it, *(int*) (building + 0x65));
+						d2_DrawPricedItemSlot((n % 4) * 0x3c + 0xe, (n / 4) * 0x50 + 0x1e, d2_CurrentWindowId, it->type.u16, *(int*) (building + 0x65));
 						n++;
 					}
 					it = gm_NextEntityQueryMatch();

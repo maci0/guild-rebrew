@@ -14,7 +14,7 @@ char* gm_StartFilteredEntitySearch(int a, int b, int c);
 /* ADDRESS: GOLDDE 0x004f8320 */
 int he_GetActiveKrediteByBorrower(int id, char* owner, char** out)
 {
-	char* action;
+	HE_ACTION_RECORD* action;
 	int count;
 
 	count = 0;
@@ -36,7 +36,7 @@ int he_GetActiveKrediteByBorrower(int id, char* owner, char** out)
 /* ADDRESS: GOLDDE 0x004f8390 */
 int he_GetActiveKrediteByLender(int key, char* obj, unsigned int id, char** out)
 {
-	char* action;
+	HE_ACTION_RECORD* action;
 	char* lender;
 	int count;
 

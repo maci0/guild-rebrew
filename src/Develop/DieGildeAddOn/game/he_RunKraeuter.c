@@ -156,7 +156,7 @@ void he_RunKraeuter(char* action)
 		}
 		case 4: {
 			double scale;
-			char* q;
+			OBJECT_INSTANCE* q;
 			unsigned char* v9;
 			unsigned short* id;
 
@@ -195,7 +195,7 @@ void he_RunKraeuter(char* action)
 			if (win == 3 && !(*(v9 + 0x5b) & 0x20)) {
 				t = ((double) t * 0.5);
 			}
-			rec = gm_eval_SlotVoll(q, *(unsigned short*) (action + 0xae), t);
+			rec = gm_eval_SlotVoll((char *) q, *(unsigned short*) (action + 0xae), t);
 			if (!*(unsigned short*) (action + 0xae)) {
 				break;
 			}

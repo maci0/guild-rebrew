@@ -5,6 +5,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char g_entity_base[];
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	unsigned short demand;
 	unsigned short supply;

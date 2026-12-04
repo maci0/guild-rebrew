@@ -35,8 +35,8 @@ int d2_SyncProduktionSlotGrid(int ctx, char* panel)
     unsigned int layoutValues[68];
     unsigned int* v13;
 
-    unsigned short* v5;
-    unsigned short* v9;
+    OBJECT_INSTANCE* v5;
+    OBJECT_INSTANCE* v9;
     unsigned int* v6;
     int* v7;
     int v8;
@@ -128,7 +128,7 @@ int d2_SyncProduktionSlotGrid(int ctx, char* panel)
         v10 = 0;
         v6 = (unsigned int*) ADDR_778DA0;
         do {
-            if (*v6 == (unsigned int) *v5) {
+            if (*v6 == (unsigned int) v5->type.u16) {
                 if (v10 < 0x10) {
                     *(unsigned int*) (v10 * 0x38 + 0x778dd0) =
                         gm_GetMsgField(v3, (char*) v5);
@@ -148,7 +148,7 @@ int d2_SyncProduktionSlotGrid(int ctx, char* panel)
                         goto store_slot;
                     }
                     v8 = (int) gm_FindSlotById(*(unsigned int*) ((char*) ctx + 0x65),
-                                               (unsigned int) *v5);
+                                               (unsigned int) v5->type.u16);
                     if (!v8 || *(int*) (v8 + 4)) {
                         goto store_slot;
                     }
@@ -161,7 +161,7 @@ int d2_SyncProduktionSlotGrid(int ctx, char* panel)
         goto next_match;
     store_slot:
         v10 *= 0x38;
-        v2 = *v5;
+        v2 = v5->type.u16;
         *(unsigned int*) (v10 + 0x778dcc) = 0;
         *(unsigned int*) (v10 + ADDR_778DA0) = v2;
         *(unsigned int*) (v10 + 0x778dd0) = 0;
@@ -178,13 +178,13 @@ int d2_SyncProduktionSlotGrid(int ctx, char* panel)
                 v10 = gm_GetStorageSlotCapacity(v3, *v9);
                 v13[-1] = (unsigned int) (v10 * ((OBJECT_INSTANCE*) v9)->f_1c.s32) >> 2;
                 *v13 = gm_GetMsgField(v3, (char*) v9);
-                v2 = *v9;
+                v2 = v9->type.u16;
                 v13[1] = gm_GetStorageSlotCapacity(v3, v2);
             } else {
-                v10 = (int) gm_FindSlotById(*(unsigned int*) ((char*) ctx + 0x65), *v9);
+                v10 = (int) gm_FindSlotById(*(unsigned int*) ((char*) ctx + 0x65), v9->type.u16);
                 if (v10 && *(int*) (v10 + 4)) {
                     *v13 = gm_GetMsgField(v3, (char*) v9);
-                    v2 = *v9;
+                    v2 = v9->type.u16;
                     v13[1] = gm_GetStorageSlotCapacity(v3, v2);
                 }
             }

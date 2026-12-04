@@ -72,6 +72,10 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include <stdio.h>
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern int gm_GameTime, gm_GameTimeHour, gm_GameTimeSliceDword, ai_DispatchedTradeCount; extern short gm_GameTimeTailWord;
 /* Request message, 0xf8 bytes. */
 typedef struct {

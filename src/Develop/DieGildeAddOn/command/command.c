@@ -1,5 +1,10 @@
 #include "command_internal.h"
 #include "../../Units/Error/error.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/command/cm_employ_worker_cmd.h"
+#include "Develop/DieGildeAddOn/command/cm_sell_objekt_cmd.h"
 #if !defined(REBREW_SERVER)
 #include "../game/entity_record.h"
 extern char* gm_CityEntity;
@@ -1508,38 +1513,38 @@ int cm_ChkSellObjekt(char* cmd)
 {
 	char* t_a;
 	char* t_b;
-	char* t_c;
+	BUILDING_RECORD* t_c;
 	char* t_d;
-	char* query_result;
+	OBJECT_INSTANCE* query_result;
 	char* list_head;
 	int field;
 	unsigned short slot_index;
 
-	if (*(int *) (cmd + 0x14) != -1) {
-		*(int *) (cmd + 0x14) = gm_GetFieldByType(cmd, *(int *) (cmd + 0x14));
-		if (!gm_ResolveEntityById((void **) &t_b, (void **) &t_d, (void **) &t_a, *(int *) (cmd + 0x14))) {
+	if (cmd->f_14 != -1) {
+		cmd->f_14 = gm_GetFieldByType((char *) cmd, cmd->f_14);
+		if (!gm_ResolveEntityById((void **) &t_b, (void **) &t_d, (void **) &t_a, cmd->f_14)) {
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x236b, "cm_ChkSellObjekt() Invalid 'quell_besitzer_id'", 8);
 			return 1;
 		}
 		list_head = t_b ? t_b + 0x5d : (t_d ? t_d + 0x14 : t_a + 0x178);
-		query_result = (char *) gm_ff_Objekt(*(int *) list_head, 1, 0, *(unsigned short *) (cmd + 0x18));
+		query_result = (OBJECT_INSTANCE*) gm_ff_Objekt(*(int *) list_head, 1, 0, cmd->f_18);
 		if (query_result == 0) {
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2383, "cm_ChkSellObjekt() No Objekts at source", 8);
 			return 1;
 		}
-		if (*(int *) (query_result + 0xe) < *(int *) (cmd + 0x1f)) {
+		if (query_result->f_e < cmd->f_1f) {
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x238f, "cm_ChkSellObjekt() Not enough Objekts at source", 8);
 			return 1;
 		}
 	}
-	if (*(int *) (cmd + 0x10) != -1) {
-		*(int *) (cmd + 0x10) = gm_GetFieldByType(cmd, *(int *) (cmd + 0x10));
-		if (!gm_ResolveEntityById((void **) &t_c, (void **) &t_d, (void **) &t_a, *(int *) (cmd + 0x10))) {
+	if (cmd->f_10 != -1) {
+		cmd->f_10 = gm_GetFieldByType((char *) cmd, cmd->f_10);
+		if (!gm_ResolveEntityById((void **) &t_c, (void **) &t_d, (void **) &t_a, cmd->f_10)) {
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x23ab, "cm_ChkSellObjekt() Invalid 'ziel_besitzer_id'", 8);
 			return 1;
 		}
 		if (t_c) {
-			slot_index = *(unsigned short *) (t_c + 0x27);
+			slot_index = t_c->slot_index.u16;
 			if (slot_index != 0xffff) {
 				list_head = (char *) ((int) g_slot_table + slot_index * 0x21c);
 			} else {
@@ -1548,14 +1553,14 @@ int cm_ChkSellObjekt(char* cmd)
 		} else if (t_d) {
 			slot_index = *(unsigned short *) t_d;
 			if (slot_index == 0x2a || slot_index == 0x116 || slot_index == 0x1dd) {
-				if (gm_eval_SlotVoll(t_d, *(unsigned short *) (cmd + 0x18), *(int *) (cmd + 0x1f)) < *(int *) (cmd + 0x1f)) {
+				if (gm_eval_SlotVoll(t_d, cmd->f_18, cmd->f_1f) < cmd->f_1f) {
 					LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x23cd, "cm_ChkSellObjekt() Lager voll", 8);
 					return 1;
 				}
 			}
 			list_head = gm_ResolveParentEntity(t_d);
 		} else {
-			if (gm_CheckInventoryCapacity(t_a, *(unsigned short *) (cmd + 0x18), *(int *) (cmd + 0x1f)) < *(int *) (cmd + 0x1f)) {
+			if (gm_CheckInventoryCapacity(t_a, cmd->f_18, cmd->f_1f) < cmd->f_1f) {
 				LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x23e3, "cm_ChkSellObjekt() Inventory voll", 8);
 				return 1;
 			}
@@ -1582,14 +1587,14 @@ int cm_ChkChangeAttribute(int cmd, char* result)
 {
 	char* t_a;
 	char* t_b;
-	char* t_d;
+	ENTITY_SLOT* t_d;
 	unsigned int i;
 	char* field_cursor;
 	char* base;
 	int addr;
 	int kind;
 	int n;
-	char* rec;
+	ENTITY_SLOT* rec;
 	int entity_id;
 
 	*(int *) (cmd + 0x10) = gm_GetFieldByType((char *) cmd, *(int *) (cmd + 0x10));
@@ -1602,7 +1607,7 @@ int cm_ChkChangeAttribute(int cmd, char* result)
 	else if (t_a)
 		base = t_a;
 	else
-		base = t_d;
+		base = (char *) t_d;
 	field_cursor = (char *) cmd + 0x15;
 	for (i = 0; i < *(unsigned char *) (cmd + 0x14); i++) {
 		kind = *(signed char *) field_cursor;
@@ -1617,13 +1622,13 @@ int cm_ChkChangeAttribute(int cmd, char* result)
 				return 1;
 			}
 			if (addr == (int) t_d + 0x5c) {
-				entity_id = *(int *) field_cursor + *(int *) (t_d + 0x5c);
-				rec = (char *) gm_LookupEntityRecordById(entity_id);
+				entity_id = *(int *) field_cursor + t_d->f_5c;
+				rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(entity_id);
 				if (rec == 0) {
 					LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x249b, "cm_ChkChangeAttribute() Invalid action on player <<ID does not exist>>", 1);
 					return 1;
 				}
-				if (*(int *) (rec + 0x5c) != -1 && *(int *) (rec + 0x5c) != *(int *) (t_d + 4)) {
+				if (rec->f_5c != -1 && rec->f_5c != t_d->entity_id.s32) {
 					LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x24a5, "cm_ChkChangeAttribute() Invalid action on player <<PartnerID already set>>", 1);
 					return 1;
 				}
@@ -1812,7 +1817,7 @@ int cm_ChkJoinLeaveElection(int* cmd)
 	int player;
 	int i;
 	unsigned short slot_index;
-	char* rec;
+	ENTITY_SLOT* rec;
 
 	action = *(int *) ((char *) cmd + 0x10);
 	if (action == 0x6a6f696e) {
@@ -1848,11 +1853,11 @@ int cm_ChkJoinLeaveElection(int* cmd)
 		if (query_result == 0) return 1;
 		slot_index = *(unsigned short *) (query_result + 0x27);
 		if (slot_index != 0xffff) {
-			rec = (char *) ((int) g_slot_table + slot_index * 0x21c);
+			rec = (ENTITY_SLOT*) ((int) g_slot_table + slot_index * 0x21c);
 			if (rec == 0) goto cler_query;
-			if (rec == (char *) g_entity_table_end) goto cler_query;
-			if (*(unsigned char *) (rec + 8) == 0) goto cler_query;
-			if (*(unsigned char *) (rec + 2) != 0xf) return 1;
+			if (((char *) rec) == (char *) g_entity_table_end) goto cler_query;
+			if (rec->health.u8 == 0) goto cler_query;
+			if (rec->entity_state.u8 != 0xf) return 1;
 		}
 		goto cler_query;
 	}
@@ -1872,7 +1877,7 @@ int cm_ChkJoinLeaveElection(int* cmd)
 	int player;
 	int i;
 	unsigned short slot_index;
-	char* rec;
+	ENTITY_SLOT* rec;
 
 	action = *(int *) ((char *) cmd + 0x10);
 	if (action == 0x6a6f696e) {
@@ -1910,9 +1915,9 @@ int cm_ChkJoinLeaveElection(int* cmd)
 		if (slot_index != 0xffff) {
 			rec = (((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[slot_index]));
 			if (rec == 0) goto cler_query;
-			if (rec == (char *) ((unsigned short*) (*(unsigned int*)&gm_CityEntity))) goto cler_query;
-			if (*(unsigned char *) (rec + 8) == 0) goto cler_query;
-			if (*(unsigned char *) (rec + 2) != 0xf) return 1;
+			if (((char *) rec) == (char *) ((unsigned short*) (*(unsigned int*)&gm_CityEntity))) goto cler_query;
+			if (rec->health.u8 == 0) goto cler_query;
+			if (rec->entity_state.u8 != 0xf) return 1;
 		}
 		goto cler_query;
 	}
@@ -2434,7 +2439,7 @@ int cm_ExTransferCurrencyNoKill(int cmd, char* result)
 
 /* ADDRESS: GOLDTL 0x004c7c50 */
 /* ADDRESS: GOLDDE 0x004b5430 */
-uint cm_ExSellObjekt(char* cmd, uchar* result)
+uint cm_ExSellObjekt(CM_SELL_OBJEKT_CMD* cmd, uchar* result)
 {
 #ifdef REBREW_SERVER
 	int amount;
@@ -2445,10 +2450,10 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 	short* source_owner_entity;
 	int* linked_list_ptr;
 	short* dest_owner_entity;
-	short* resolved_dynamic;
-	short* source_dynamic_entity;
+	OBJECT_INSTANCE* resolved_dynamic;
+	OBJECT_INSTANCE* source_dynamic_entity;
 	char* dest_existing_entity;
-	short* dest_dynamic_entity;
+	OBJECT_INSTANCE* dest_dynamic_entity;
 	short* source_static_entity;
 	char** source_container_ptr;
 	ushort* dest_game_object;
@@ -2458,20 +2463,20 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 	char obj_category;
 
 	source_owner_entity = (short*)0;
-	*(int*)(cmd + 0x1a) = gm_NextObjectId;
+	cmd->f_1a = gm_NextObjectId;
 	dest_owner_entity = (short*)0;
-	resolved_dynamic = (short*)0;
+	resolved_dynamic = 0;
 	dest_game_object = (ushort*)0;
-	source_dynamic_entity = (short*)0;
+	source_dynamic_entity = 0;
 	source_object = (ushort*)0;
-	dest_dynamic_entity = (short*)0;
+	dest_dynamic_entity = 0;
 	source_container_ptr = (char**)0;
 	source_existing_entity = (void*)0;
 	dest_existing_entity = (char*)0;
 	source_static_entity = (short*)0;
-	if (*(int*)(cmd + 0x14) != -1) {
-		resolve_result = gm_GetFieldByType(cmd, *(int*)(cmd + 0x14));
-		*(int*)(cmd + 0x14) = resolve_result;
+	if (cmd->f_14 != -1) {
+		resolve_result = gm_GetFieldByType((char *) cmd, cmd->f_14);
+		cmd->f_14 = resolve_result;
 		resolve_result = gm_ResolveEntityById(
 			&source_existing_entity,
 			(void**)&resolved_dynamic,
@@ -2490,15 +2495,15 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 			} else {
 				source_owner_entity = (short*)0;
 			}
-		} else if (resolved_dynamic != (short*)0) {
-			entity_type = *resolved_dynamic;
+		} else if (resolved_dynamic != 0) {
+			entity_type = resolved_dynamic->type.s16;
 			if (entity_type == 0x2a || entity_type == 0x1db ||
 				entity_type == 0x1dc || entity_type == 0x116 ||
 				entity_type == 0x1dd) {
 				source_dynamic_entity = resolved_dynamic;
 			}
-			source_container_ptr = (char**)(resolved_dynamic + 10);
-			source_owner_entity = gm_ResolveParentEntity(resolved_dynamic);
+			source_container_ptr = (char**)(((short *) resolved_dynamic) + 10);
+			source_owner_entity = gm_ResolveParentEntity((short *) resolved_dynamic);
 			if (source_owner_entity == (short*)0) {
 				LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2c2f, "cm_ExSellObjekt() Invalid 'gm_eval_ObjektBesitzer'", 8);
 				return 1;
@@ -2507,40 +2512,40 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 			source_owner_entity = source_static_entity;
 			source_container_ptr = (char**)(source_static_entity + 0xbc);
 		}
-		source_object = (ushort*)gm_ff_Objekt((int)*source_container_ptr, 1, 0, (uint)*(ushort*)(cmd + 0x18));
+		source_object = (ushort*)gm_ff_Objekt((int)*source_container_ptr, 1, 0, (uint)*(ushort*)(((char *) cmd) + 0x18));
 		if (source_object == (ushort*)0) {
 			sprintf(
 				log_buffer,
 				"cm_ExSellObjekt(): Object not found: ObjProt:%i Menge:%i CmdCnt:",
-				(uint)*(ushort*)(cmd + 0x18),
-				*(int*)(cmd + 0x1f),
-				*(int*)(cmd + 8)
+				(uint)*(ushort*)(((char *) cmd) + 0x18),
+				cmd->f_1f,
+				cmd->f_8
 			);
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2c53, log_buffer, 8);
 			return 1;
 		}
-		if (source_dynamic_entity != (short*)0) {
-			resolve_result = *(int*)(cmd + 0x1f);
+		if (source_dynamic_entity != 0) {
+			resolve_result = cmd->f_1f;
 			amount = gm_GetMsgField((int)source_dynamic_entity, (int)source_object);
 			if (amount < resolve_result) {
 				sprintf(
 					log_buffer,
 					"cm_ExSellObjekt() Not enough Objekts at source: ObjProt:%i Menge:%i CmdCnt:%i",
-					(uint)*(ushort*)(cmd + 0x18),
+					(uint)*(ushort*)(((char *) cmd) + 0x18),
 					resolve_result,
-					*(int*)(cmd + 8)
+					cmd->f_8
 				);
 				LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2c75, log_buffer, 8);
 				return 1;
 			}
 		}
-		if (*(int*)(source_object + 7) < *(int*)(cmd + 0x1f)) {
+		if (*(int*)(source_object + 7) < cmd->f_1f) {
 			sprintf(
 				log_buffer,
 				"cm_ExSellObjekt() Not enough Objekts at source: ObjProt:%i Menge:%i CmdCnt:%i",
-				(uint)*(ushort*)(cmd + 0x18),
-				*(int*)(cmd + 0x1f),
-				*(int*)(cmd + 8)
+				(uint)*(ushort*)(((char *) cmd) + 0x18),
+				cmd->f_1f,
+				cmd->f_8
 			);
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2c97, log_buffer, 8);
 			return 1;
@@ -2549,9 +2554,9 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 			((int (*)(int, unsigned char))gm_QueryEntitySum)(*(int*)(source_owner_entity + 0xbc), cmd[0x1e]);
 		}
 	}
-	if (*(int*)(cmd + 0x10) != -1) {
-		resolve_result = gm_GetFieldByType(cmd, *(int*)(cmd + 0x10));
-		*(int*)(cmd + 0x10) = resolve_result;
+	if (cmd->f_10 != -1) {
+		resolve_result = gm_GetFieldByType((char *) cmd, cmd->f_10);
+		cmd->f_10 = resolve_result;
 		resolve_result = gm_ResolveEntityById(
 			(void**)&dest_existing_entity,
 			(void**)&resolved_dynamic,
@@ -2570,33 +2575,33 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 			} else {
 				dest_owner_entity = (short*)0;
 			}
-		} else if (resolved_dynamic != (short*)0) {
-			entity_type = *resolved_dynamic;
+		} else if (resolved_dynamic != 0) {
+			entity_type = resolved_dynamic->type.s16;
 			if (entity_type == 0x2a || entity_type == 0x1db ||
 				entity_type == 0x1dc || entity_type == 0x116) {
 				dest_dynamic_entity = resolved_dynamic;
 			}
-			if (dest_dynamic_entity != (short*)0 || entity_type == 0x1dd) {
+			if (dest_dynamic_entity != 0 || entity_type == 0x1dd) {
 				resolve_result = gm_eval_SlotVoll(
 					(char*)resolved_dynamic,
-					(uint)*(ushort*)(cmd + 0x18),
-					*(int*)(cmd + 0x1f)
+					(uint)*(ushort*)(((char *) cmd) + 0x18),
+					cmd->f_1f
 				);
-				if (resolve_result < *(int*)(cmd + 0x1f)) {
+				if (resolve_result < cmd->f_1f) {
 					LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2d1b, "cm_ExSellObjekt() Lager voll", 8);
 					return 1;
 				}
 			}
-			linked_list_ptr = (int*)(resolved_dynamic + 10);
-			dest_owner_entity = gm_ResolveParentEntity(resolved_dynamic);
+			linked_list_ptr = (int*)(((short *) resolved_dynamic) + 10);
+			dest_owner_entity = gm_ResolveParentEntity((short *) resolved_dynamic);
 		} else {
 			linked_list_ptr = (int*)(source_static_entity + 0xbc);
 			dest_owner_entity = source_static_entity;
 		}
-		if (*(g_item_def_table + (uint)*(ushort*)(cmd + 0x18) * 0x41) == '\x1d') {
+		if (*(g_item_def_table + (uint)*(ushort*)(((char *) cmd) + 0x18) * 0x41) == '\x1d') {
 			dest_game_object = (ushort*)0;
 		} else {
-			dest_game_object = (ushort*)gm_ff_Objekt(*linked_list_ptr, 1, 0, (uint)*(ushort*)(cmd + 0x18));
+			dest_game_object = (ushort*)gm_ff_Objekt(*linked_list_ptr, 1, 0, (uint)*(ushort*)(((char *) cmd) + 0x18));
 		}
 		if (*(int*)(cmd + 0x23) != 0 && dest_owner_entity != (short*)0) {
 			resolve_result = ((int (*)(int, unsigned char))gm_QueryEntitySum)(*(int*)(dest_owner_entity + 0xbc), cmd[0x1e]);
@@ -2606,7 +2611,7 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 			}
 		}
 	}
-	if (source_dynamic_entity != (short*)0) {
+	if (source_dynamic_entity != 0) {
 		if (dest_owner_entity != (short*)0) {
 			parent_check = gm_ResolveParentEntity((short*)source_object);
 			if (parent_check != dest_owner_entity && *(int*)(source_object + 0xe) != 0) {
@@ -2623,14 +2628,14 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 	finalize_transfer:
 		if (dest_owner_entity != (short*)0 &&
 			dest_existing_entity == (char*)0 &&
-			dest_dynamic_entity == (short*)0 &&
-			resolved_dynamic == (short*)0) {
+			dest_dynamic_entity == 0 &&
+			resolved_dynamic == 0) {
 			resolve_result = gm_CheckInventoryCapacity(
 				(char*)dest_owner_entity,
 				*(ushort*)(cmd + 0x18),
 				*(int*)(cmd + 0x1f)
 			);
-			*(int*)(cmd + 0x1f) = resolve_result;
+			cmd->f_1f = resolve_result;
 			if (resolve_result == 0) {
 				return 1;
 			}
@@ -2641,24 +2646,24 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 			*resolved_dynamic == 0x1dd) {
 			capacity_check = gm_FindSlotById(g_current_season, *(ushort*)(cmd + 0x18));
 			if (capacity_check != (char*)0) {
-				*(int*)(capacity_check + 0x18) = *(int*)(capacity_check + 0x18) + *(int*)(cmd + 0x1f);
+				*(int*)(capacity_check + 0x18) = *(int*)(capacity_check + 0x18) + cmd->f_1f;
 			}
 		}
 		if (source_dynamic_entity != (short*)0 && *source_dynamic_entity == 0x1dd) {
 			capacity_check = gm_FindSlotById(g_current_season, *(ushort*)(cmd + 0x18));
 			if (capacity_check != (char*)0) {
-				*(int*)(capacity_check + 0x1c) = *(int*)(capacity_check + 0x1c) + *(int*)(cmd + 0x1f);
+				*(int*)(capacity_check + 0x1c) = *(int*)(capacity_check + 0x1c) + cmd->f_1f;
 			}
 		}
 	}
-	if (*(int*)(cmd + 0x14) != -1) {
-		*(int*)(source_object + 7) = *(int*)(source_object + 7) - *(int*)(cmd + 0x1f);
+	if (cmd->f_14 != -1) {
+		*(int*)(source_object + 7) = *(int*)(source_object + 7) - cmd->f_1f;
 		amount = *(int*)(source_object + 7);
 		if (amount <= 0) {
-			obj_category = *(g_item_def_table + (uint)*(ushort*)(cmd + 0x18) * 0x41);
+			obj_category = *(g_item_def_table + (uint)*(ushort*)(((char *) cmd) + 0x18) * 0x41);
 			if (obj_category == '\x02' || obj_category == '\x06') {
 				if (source_existing_entity != (void*)0) {
-					gm_RemoveObjectWrapper((int)source_existing_entity, (uint)*(ushort*)(cmd + 0x18));
+					gm_RemoveObjectWrapper((int)source_existing_entity, (uint)*(ushort*)(((char *) cmd) + 0x18));
 				} else {
 					LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2def, "cm_ExSellObjekt(): Quell-Besitzer ist kein Geb\344ude", 8);
 					return 1;
@@ -2667,37 +2672,37 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 				gm_RemoveObjectByType(source_container_ptr, *(ushort*)(cmd + 0x18));
 			}
 		}
-		if (*(int*)(cmd + 0x23) != 0) {
+		if (cmd->f_23 != 0) {
 			gm_AddObjekt(
 				*(int*)(source_owner_entity + 2),
 				(unsigned short) g_entity_slot_table[(unsigned char) cmd[0x1e] * 189],
 				*(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f)
 			);
-			if (source_dynamic_entity != (short*)0) {
-				if (*source_dynamic_entity == 0x1db) {
+			if (source_dynamic_entity != 0) {
+				if (source_dynamic_entity->type.s16 == 0x1db) {
 					*(int*)(source_owner_entity + 0xd2) =
-						*(int*)(source_owner_entity + 0xd2) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
-				} else if (*source_dynamic_entity == 0x1dc) {
+						*(int*)(source_owner_entity + 0xd2) + cmd->f_23 * cmd->f_1f;
+				} else if (source_dynamic_entity->type.s16 == 0x1dc) {
 					*(int*)(source_owner_entity + 0xd0) =
-						*(int*)(source_owner_entity + 0xd0) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
+						*(int*)(source_owner_entity + 0xd0) + cmd->f_23 * cmd->f_1f;
 				} else {
 					goto LAB_1000def2;
 				}
 			} else {
 			LAB_1000def2:
 				*(int*)(source_owner_entity + 0xce) =
-					*(int*)(source_owner_entity + 0xce) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
+					*(int*)(source_owner_entity + 0xce) + cmd->f_23 * cmd->f_1f;
 			}
 		}
 	}
-	if (*(int*)(cmd + 0x10) != -1) {
+	if (cmd->f_10 != -1) {
 		if (dest_game_object != (ushort*)0) {
-			*(int*)(dest_game_object + 7) = *(int*)(dest_game_object + 7) + *(int*)(cmd + 0x1f);
+			*(int*)(dest_game_object + 7) = *(int*)(dest_game_object + 7) + cmd->f_1f;
 		} else {
-			obj_category = *(g_item_def_table + (uint)*(ushort*)(cmd + 0x18) * 0x41);
+			obj_category = *(g_item_def_table + (uint)*(ushort*)(((char *) cmd) + 0x18) * 0x41);
 			if (obj_category == '\x02' || obj_category == '\x06') {
 				if (dest_existing_entity != (char*)0) {
-					dest_game_object = (ushort*)gm_AllocRaum(dest_existing_entity, (uint)*(ushort*)(cmd + 0x18));
+					dest_game_object = (ushort*)gm_AllocRaum(dest_existing_entity, (uint)*(ushort*)(((char *) cmd) + 0x18));
 					if (dest_game_object == (ushort*)0) {
 						LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2e39, "cm_ExSellObjekt(): gm_AllocRaum failed", 8);
 						return 1;
@@ -2707,16 +2712,16 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 					return 1;
 				}
 			} else {
-				dest_game_object = (ushort*)gm_AllocObjekt(*(int*)(cmd + 0x10), (uint)*(ushort*)(cmd + 0x18), *(int*)(cmd + 0x1f));
+				dest_game_object = (ushort*)gm_AllocObjekt(cmd->f_10, (uint)*(ushort*)(((char *) cmd) + 0x18), cmd->f_1f);
 				if (dest_game_object == (ushort*)0) {
 					LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2e5d, "cm_ExSellObjekt(): gm_AllocObjekt failed", 8);
 					return 1;
 				}
-				if (dest_dynamic_entity != (short*)0) {
-					capacity_check = g_item_def_table + (uint)*(ushort*)(cmd + 0x18) * 0x41;
+				if (dest_dynamic_entity != 0) {
+					capacity_check = g_item_def_table + (uint)*(ushort*)(((char *) cmd) + 0x18) * 0x41;
 					*(int*)(dest_game_object + 7) = *(int*)(dest_game_object + 7) + 1;
 					if ((*capacity_check == '\x17' || *capacity_check == '%') &&
-						(*dest_dynamic_entity == 0x2a || *dest_dynamic_entity == 0x116) &&
+						(dest_dynamic_entity->type.s16 == 0x2a || dest_dynamic_entity->type.s16 == 0x116) &&
 						dest_owner_entity != (short*)0 &&
 						((char)dest_owner_entity[1] == '\x06' || (char)dest_owner_entity[1] == '\a')) {
 						*(int*)(dest_game_object + 0xe) = 4;
@@ -2724,33 +2729,33 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 				}
 			}
 		}
-		*(int*)(((PlayerSlot*)g_connections)[(unsigned char)cmd[3]].data + 0x264200) = *(int*)(dest_game_object + 1);
-		if (*(int*)(cmd + 0x23) != 0 && dest_owner_entity != (short*)0) {
+		*(int*)(((PlayerSlot*)g_connections)[(unsigned char)((char *) cmd)[3]].data + 0x264200) = *(int*)(dest_game_object + 1);
+		if (cmd->f_23 != 0 && dest_owner_entity != (short*)0) {
 			gm_SubObjekt(
 				*(void**)(dest_owner_entity + 2),
 				(unsigned short) g_entity_slot_table[(unsigned char) cmd[0x1e] * 189],
 				*(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f)
 			);
-			if (dest_dynamic_entity != (short*)0) {
-				if (*dest_dynamic_entity == 0x1db) {
+			if (dest_dynamic_entity != 0) {
+				if (dest_dynamic_entity->type.s16 == 0x1db) {
 					*(int*)(dest_owner_entity + 0xd0) =
-						*(int*)(dest_owner_entity + 0xd0) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
+						*(int*)(dest_owner_entity + 0xd0) + cmd->f_23 * cmd->f_1f;
 					goto LAB_1000e0e7;
 				}
-				if (*dest_dynamic_entity == 0x1dc) {
+				if (dest_dynamic_entity->type.s16 == 0x1dc) {
 					*(int*)(dest_owner_entity + 0xd2) =
-						*(int*)(dest_owner_entity + 0xd2) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
+						*(int*)(dest_owner_entity + 0xd2) + cmd->f_23 * cmd->f_1f;
 					goto LAB_1000e0e7;
 				}
 			}
 			*(int*)(dest_owner_entity + 0xcc) =
-				*(int*)(dest_owner_entity + 0xcc) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
+				*(int*)(dest_owner_entity + 0xcc) + cmd->f_23 * cmd->f_1f;
 		}
 	}
 LAB_1000e0e7:
 	if (result != (uchar*)0) {
 		*result = 1;
-		if (*(int*)(cmd + 0x10) != -1) {
+		if (cmd->f_10 != -1) {
 			result[1] = 3;
 			*(ushort**)(result + 6) = dest_game_object;
 		}
@@ -2766,13 +2771,13 @@ LAB_1000e0e7:
 	extern void d2_ShowStatusBanner();
 	extern int sb_PlayVoice();
 
-	short* source_dynamic_entity;
+	OBJECT_INSTANCE* source_dynamic_entity;
 	short* source_owner_entity;
-	short* resolved_dynamic;
-	short* dest_dynamic_entity;
+	OBJECT_INSTANCE* resolved_dynamic;
+	OBJECT_INSTANCE* dest_dynamic_entity;
 	char* dest_existing_entity;
 	short* source_static_entity;
-	void* source_existing_entity;
+	BUILDING_RECORD* source_existing_entity;
 	char** source_container_ptr;
 	ushort* dest_game_object;
 	short* dest_owner_entity;
@@ -2792,19 +2797,19 @@ LAB_1000e0e7:
 	source_object = (ushort*)0;
 	dest_owner_entity = (short*)0;
 	source_owner_entity = (short*)0;
-	resolved_dynamic = (short*)0;
+	resolved_dynamic = 0;
 	dest_game_object = (ushort*)0;
-	source_dynamic_entity = (short*)0;
-	dest_dynamic_entity = (short*)0;
+	source_dynamic_entity = 0;
+	dest_dynamic_entity = 0;
 	source_container_ptr = (char**)0;
-	source_existing_entity = (void*)0;
+	source_existing_entity = 0;
 	dest_existing_entity = (char*)0;
 	source_static_entity = (short*)0;
 	if (resolve_result != -1) {
 #if defined(REBREW_GOLDDE)
-		*(int*) 0x6438e4 = *(int*) (cmd + 0x1a);
+		*(int*) 0x6438e4 = cmd->f_1a;
 #else
-		gm_NextEntityId = *(int*) (cmd + 0x1a);
+		gm_NextEntityId = cmd->f_1a;
 #endif
 	}
 	if (*(int*)(cmd + 0x14) != -1) {
@@ -2814,7 +2819,7 @@ LAB_1000e0e7:
 				(void**)&source_static_entity, resolve_result) == 0) {
 			return 1;
 		}
-		if (source_existing_entity != (void*)0) {
+		if (source_existing_entity != 0) {
 			source_container_ptr = (char**)((int)source_existing_entity + 0x5d);
 			if (*(ushort*)((int)source_existing_entity + 0x27) != 0xffff) {
 				source_owner_entity = (short*)(g_slot_table +
@@ -2822,15 +2827,15 @@ LAB_1000e0e7:
 			} else {
 				source_owner_entity = (short*)0;
 			}
-		} else if (resolved_dynamic != (short*)0) {
-			entity_type = *resolved_dynamic;
+		} else if (resolved_dynamic != 0) {
+			entity_type = resolved_dynamic->type.s16;
 			if (entity_type == 0x2a || entity_type == 0x1db ||
 				entity_type == 0x1dc || entity_type == 0x116 ||
 				entity_type == 0x1dd) {
 				source_dynamic_entity = resolved_dynamic;
 			}
-			source_container_ptr = (char**)(resolved_dynamic + 10);
-			source_owner_entity = gm_ResolveParentEntity(resolved_dynamic);
+			source_container_ptr = (char**)(((short *) resolved_dynamic) + 10);
+			source_owner_entity = gm_ResolveParentEntity((short *) resolved_dynamic);
 			if (source_owner_entity == (short*)0) {
 				return 1;
 			}
@@ -2839,26 +2844,26 @@ LAB_1000e0e7:
 			source_container_ptr = (char**)(source_static_entity + 0xbc);
 		}
 		source_object = (ushort*)gm_ff_Objekt((int)*source_container_ptr, 1, 0,
-			(uint)*(ushort*)(cmd + 0x18));
+			(uint)*(ushort*)(((char *) cmd) + 0x18));
 		if (source_object == (ushort*)0) {
 			((int (*)(char*, char*, unsigned short, int, int))sprintf)(log_buffer,
 				"cm_ExSellObjekt(): Object not found: ObjProt:%i Menge:%i CmdCnt:",
-				*(ushort*)(cmd + 0x18), *(int*)(cmd + 0x1f), *(int*)(cmd + 8));
+				*(ushort*)(((char *) cmd) + 0x18), cmd->f_1f, cmd->f_8);
 			return 1;
 		}
-		if (source_dynamic_entity != (short*)0) {
+		if (source_dynamic_entity != 0) {
 			if (gm_GetMsgField((int)source_dynamic_entity, (int)source_object) <
-				*(int*)(cmd + 0x1f)) {
+				cmd->f_1f) {
 				sprintf(log_buffer,
 					"cm_ExSellObjekt() Not enough Objekts at source: ObjProt:%i Menge:%i CmdCnt:%i",
-					(uint)*(ushort*)(cmd + 0x18), *(int*)(cmd + 0x1f), *(int*)(cmd + 8));
+					(uint)*(ushort*)(((char *) cmd) + 0x18), cmd->f_1f, cmd->f_8);
 				return 1;
 			}
 		}
-		if (*(int*)(source_object + 7) < *(int*)(cmd + 0x1f)) {
+		if (*(int*)(source_object + 7) < cmd->f_1f) {
 			sprintf(log_buffer,
 				"cm_ExSellObjekt() Not enough Objekts at source: ObjProt:%i Menge:%i CmdCnt:%i",
-				(uint)*(ushort*)(cmd + 0x18), *(int*)(cmd + 0x1f), *(int*)(cmd + 8));
+				(uint)*(ushort*)(((char *) cmd) + 0x18), cmd->f_1f, cmd->f_8);
 			return 1;
 		}
 		if (*(int*)(cmd + 0x23) != 0 && source_owner_entity != (short*)0) {
@@ -2866,9 +2871,9 @@ LAB_1000e0e7:
 				*(int*)(source_owner_entity + 0xbc), cmd[0x1e]);
 		}
 	}
-	if (*(int*)(cmd + 0x10) != -1) {
-		resolve_result = gm_GetFieldByType(cmd, *(int*)(cmd + 0x10));
-		*(int*)(cmd + 0x10) = resolve_result;
+	if (cmd->f_10 != -1) {
+		resolve_result = gm_GetFieldByType((char *) cmd, cmd->f_10);
+		cmd->f_10 = resolve_result;
 		if (gm_ResolveEntityById((void**)&dest_existing_entity, (void**)&resolved_dynamic,
 				(void**)&source_static_entity, resolve_result) == 0) {
 			return 1;
@@ -2881,8 +2886,8 @@ LAB_1000e0e7:
 			} else {
 				dest_owner_entity = (short*)0;
 			}
-		} else if (resolved_dynamic != (short*)0) {
-			entity_type = *resolved_dynamic;
+		} else if (resolved_dynamic != 0) {
+			entity_type = resolved_dynamic->type.s16;
 			if (entity_type == 0x2a || entity_type == 0x1db ||
 				entity_type == 0x1dc || entity_type == 0x116) {
 				dest_dynamic_entity = resolved_dynamic;
@@ -2894,17 +2899,17 @@ LAB_1000e0e7:
 					return 1;
 				}
 			}
-			dest_container = (char*)(resolved_dynamic + 10);
-			dest_owner_entity = gm_ResolveParentEntity(resolved_dynamic);
+			dest_container = (char*)(((short *) resolved_dynamic) + 10);
+			dest_owner_entity = gm_ResolveParentEntity((short *) resolved_dynamic);
 		} else {
 			dest_container = (char*)(source_static_entity + 0xbc);
 			dest_owner_entity = source_static_entity;
 		}
-		if (*(g_item_def_table + (uint)*(ushort*)(cmd + 0x18) * 0x41) == '\x1d') {
+		if (*(g_item_def_table + (uint)*(ushort*)(((char *) cmd) + 0x18) * 0x41) == '\x1d') {
 			dest_game_object = (ushort*)0;
 		} else {
 			dest_game_object = (ushort*)gm_ff_Objekt(*(int*)dest_container, 1, 0,
-				(uint)*(ushort*)(cmd + 0x18));
+				(uint)*(ushort*)(((char *) cmd) + 0x18));
 		}
 		if (*(int*)(cmd + 0x23) != 0 && dest_owner_entity != (short*)0) {
 			if (((int (*)(int, unsigned char))gm_QueryEntitySum)(
@@ -2914,7 +2919,7 @@ LAB_1000e0e7:
 			}
 		}
 	}
-	if (source_dynamic_entity != (short*)0) {
+	if (source_dynamic_entity != 0) {
 		if (dest_owner_entity != (short*)0) {
 			if (gm_ResolveParentEntity((short*)source_object) != dest_owner_entity &&
 				*(int*)(source_object + 0xe) != 0) {
@@ -2930,14 +2935,14 @@ LAB_1000e0e7:
 	finalize_transfer:
 		if (dest_owner_entity != (short*)0 &&
 			dest_existing_entity == (char*)0 &&
-			dest_dynamic_entity == (short*)0 &&
-			resolved_dynamic == (short*)0) {
+			dest_dynamic_entity == 0 &&
+			resolved_dynamic == 0) {
 			resolve_result = gm_CheckInventoryCapacity(
 				(char*)dest_owner_entity,
 				*(ushort*)(cmd + 0x18),
 				*(int*)(cmd + 0x1f)
 			);
-			*(int*)(cmd + 0x1f) = resolve_result;
+			cmd->f_1f = resolve_result;
 			if (resolve_result == 0) {
 				return 1;
 			}
@@ -2948,24 +2953,24 @@ LAB_1000e0e7:
 			*resolved_dynamic == 0x1dd) {
 			capacity_check = gm_FindSlotById(gm_ActiveTownIndex, *(ushort*)(cmd + 0x18));
 			if (capacity_check != (char*)0) {
-				*(int*)(capacity_check + 0x18) = *(int*)(capacity_check + 0x18) + *(int*)(cmd + 0x1f);
+				*(int*)(capacity_check + 0x18) = *(int*)(capacity_check + 0x18) + cmd->f_1f;
 			}
 		}
 		if (source_dynamic_entity != (short*)0 && *source_dynamic_entity == 0x1dd) {
 			capacity_check = gm_FindSlotById(gm_ActiveTownIndex, *(ushort*)(cmd + 0x18));
 			if (capacity_check != (char*)0) {
-				*(int*)(capacity_check + 0x1c) = *(int*)(capacity_check + 0x1c) + *(int*)(cmd + 0x1f);
+				*(int*)(capacity_check + 0x1c) = *(int*)(capacity_check + 0x1c) + cmd->f_1f;
 			}
 		}
 	}
-	if (*(int*)(cmd + 0x14) != -1) {
-		*(int*)(source_object + 7) = *(int*)(source_object + 7) - *(int*)(cmd + 0x1f);
+	if (cmd->f_14 != -1) {
+		*(int*)(source_object + 7) = *(int*)(source_object + 7) - cmd->f_1f;
 		amount = *(int*)(source_object + 7);
 		if (amount <= 0) {
-			obj_category = *(g_item_def_table + (uint)*(ushort*)(cmd + 0x18) * 0x41);
+			obj_category = *(g_item_def_table + (uint)*(ushort*)(((char *) cmd) + 0x18) * 0x41);
 			if (obj_category == '\x02' || obj_category == '\x06') {
-				if (source_existing_entity != (void*)0) {
-					gm_RemoveObjectWrapper((int)source_existing_entity, (uint)*(ushort*)(cmd + 0x18));
+				if (source_existing_entity != 0) {
+					gm_RemoveObjectWrapper((int)source_existing_entity, (uint)*(ushort*)(((char *) cmd) + 0x18));
 				} else {
 					return 1;
 				}
@@ -2973,53 +2978,53 @@ LAB_1000e0e7:
 				gm_RemoveObjectByType(source_container_ptr, *(ushort*)(cmd + 0x18));
 			}
 		}
-		if (*(int*)(cmd + 0x23) != 0) {
+		if (cmd->f_23 != 0) {
 			gm_AddObjekt(
 				*(int*)(source_owner_entity + 2),
 				(unsigned short) g_entity_slot_table[(unsigned char) cmd[0x1e] * 189],
 				*(int*)(cmd + 0x1f) * *(int*)(cmd + 0x23)
 			);
-			if (source_dynamic_entity != (short*)0) {
-				if (*source_dynamic_entity == 0x1db) {
+			if (source_dynamic_entity != 0) {
+				if (source_dynamic_entity->type.s16 == 0x1db) {
 					*(int*)(source_owner_entity + 0xd2) =
-						*(int*)(source_owner_entity + 0xd2) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
-				} else if (*source_dynamic_entity == 0x1dc) {
+						*(int*)(source_owner_entity + 0xd2) + cmd->f_23 * cmd->f_1f;
+				} else if (source_dynamic_entity->type.s16 == 0x1dc) {
 					*(int*)(source_owner_entity + 0xd0) =
-						*(int*)(source_owner_entity + 0xd0) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
+						*(int*)(source_owner_entity + 0xd0) + cmd->f_23 * cmd->f_1f;
 				} else {
 					goto LAB_1000def2;
 				}
 			} else {
 			LAB_1000def2:
 				*(int*)(source_owner_entity + 0xce) =
-					*(int*)(source_owner_entity + 0xce) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
+					*(int*)(source_owner_entity + 0xce) + cmd->f_23 * cmd->f_1f;
 			}
 		}
 	}
-	if (*(int*)(cmd + 0x10) != -1) {
+	if (cmd->f_10 != -1) {
 		if (dest_game_object != (ushort*)0) {
-			*(int*)(dest_game_object + 7) = *(int*)(dest_game_object + 7) + *(int*)(cmd + 0x1f);
+			*(int*)(dest_game_object + 7) = *(int*)(dest_game_object + 7) + cmd->f_1f;
 		} else {
-			obj_category = *(g_item_def_table + (uint)*(ushort*)(cmd + 0x18) * 0x41);
+			obj_category = *(g_item_def_table + (uint)*(ushort*)(((char *) cmd) + 0x18) * 0x41);
 			if (obj_category == '\x02' || obj_category == '\x06') {
 				if (dest_existing_entity == (char*)0) {
 					goto alloc_failed;
 				}
-				dest_game_object = (ushort*)gm_AllocRaum(dest_existing_entity, (uint)*(ushort*)(cmd + 0x18));
+				dest_game_object = (ushort*)gm_AllocRaum(dest_existing_entity, (uint)*(ushort*)(((char *) cmd) + 0x18));
 				if (dest_game_object == (ushort*)0) {
 					return 1;
 				}
 			} else {
-				dest_game_object = (ushort*)gm_AllocObjekt(*(int*)(cmd + 0x10), (uint)*(ushort*)(cmd + 0x18), *(int*)(cmd + 0x1f));
+				dest_game_object = (ushort*)gm_AllocObjekt(cmd->f_10, (uint)*(ushort*)(((char *) cmd) + 0x18), cmd->f_1f);
 				if (dest_game_object == (ushort*)0) {
 				alloc_failed:
 					return 1;
 				}
-				if (dest_dynamic_entity != (short*)0) {
-					capacity_check = g_item_def_table + (uint)*(ushort*)(cmd + 0x18) * 0x41;
+				if (dest_dynamic_entity != 0) {
+					capacity_check = g_item_def_table + (uint)*(ushort*)(((char *) cmd) + 0x18) * 0x41;
 					*(int*)(dest_game_object + 7) = *(int*)(dest_game_object + 7) + 1;
 					if ((*capacity_check == '\x17' || *capacity_check == '%') &&
-						(*dest_dynamic_entity == 0x2a || *dest_dynamic_entity == 0x116) &&
+						(dest_dynamic_entity->type.s16 == 0x2a || dest_dynamic_entity->type.s16 == 0x116) &&
 						dest_owner_entity != (short*)0 &&
 						((char)dest_owner_entity[1] == '\x06' || (char)dest_owner_entity[1] == '\a')) {
 						*(int*)(dest_game_object + 0xe) = 4;
@@ -3028,46 +3033,46 @@ LAB_1000e0e7:
 			}
 		}
 		*(int*)cm_LastObjectId = *(int*)(dest_game_object + 1);
-		if (*(int*)(cmd + 0x23) != 0 && dest_owner_entity != (short*)0) {
+		if (cmd->f_23 != 0 && dest_owner_entity != (short*)0) {
 			gm_SubObjekt(
 				*(void**)(dest_owner_entity + 2),
 				(unsigned short) g_entity_slot_table[(unsigned char) cmd[0x1e] * 189],
 				*(int*)(cmd + 0x1f) * *(int*)(cmd + 0x23)
 			);
-			if (dest_dynamic_entity != (short*)0) {
-				if (*dest_dynamic_entity == 0x1db) {
+			if (dest_dynamic_entity != 0) {
+				if (dest_dynamic_entity->type.s16 == 0x1db) {
 					*(int*)(dest_owner_entity + 0xd0) =
-						*(int*)(dest_owner_entity + 0xd0) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
+						*(int*)(dest_owner_entity + 0xd0) + cmd->f_23 * cmd->f_1f;
 					goto LAB_1000e0e7;
 				}
-				if (*dest_dynamic_entity == 0x1dc) {
+				if (dest_dynamic_entity->type.s16 == 0x1dc) {
 					*(int*)(dest_owner_entity + 0xd2) =
-						*(int*)(dest_owner_entity + 0xd2) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
+						*(int*)(dest_owner_entity + 0xd2) + cmd->f_23 * cmd->f_1f;
 					goto LAB_1000e0e7;
 				}
 			}
 			*(int*)(dest_owner_entity + 0xcc) =
-				*(int*)(dest_owner_entity + 0xcc) + *(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f);
+				*(int*)(dest_owner_entity + 0xcc) + cmd->f_23 * cmd->f_1f;
 		}
 	}
 LAB_1000e0e7:
-	if (source_dynamic_entity != (short*)0 &&
-		(*source_dynamic_entity == 0x2a || *source_dynamic_entity == 0x116) &&
+	if (source_dynamic_entity != 0 &&
+		(source_dynamic_entity->type.s16 == 0x2a || source_dynamic_entity->type.s16 == 0x116) &&
 		source_owner_entity != (short*)0 &&
-		*(int*)(cmd + 0x23) != 0 &&
+		cmd->f_23 != 0 &&
 		*source_owner_entity == gm_LocalPlayerSlot) {
-		source_existing_entity = gm_SearchTable67(*(int*)(source_dynamic_entity + 3));
-		if (source_existing_entity != (void*)0) {
+		source_existing_entity = gm_SearchTable67(source_dynamic_entity->f_6.s32);
+		if (source_existing_entity != 0) {
 			io_FormatTextBuffer(log_buffer, 0x7c,
-				14 * (int)*(unsigned char*)source_existing_entity + 0x48e,
-				*(int*)(cmd + 0x23));
+				14 * (int)source_existing_entity->type.u8 + 0x48e,
+				cmd->f_23);
 			d2_ShowStatusBanner(log_buffer);
 			sb_PlayVoice(0, "RollenKurz_s_01", 1, 0x3f, 0x7f, 0, 0);
 		}
 	}
 	if (result != (uchar*)0) {
 		*result = 1;
-		if (*(int*)(cmd + 0x10) != -1) {
+		if (cmd->f_10 != -1) {
 			result[1] = 3;
 			*(ushort**)(result + 6) = dest_game_object;
 		}
@@ -3415,7 +3420,7 @@ int cm_ExMoveObjekt(int cmd, char* result)
 int cm_ExClearLagerslot(short* cmd, uchar* result)
 {
 	int field;
-	short* resolved;
+	OBJECT_INSTANCE* resolved;
 	unsigned short* query_result;
 
 	field = gm_GetFieldByType((char*) cmd, *(int*) (cmd + 8));
@@ -3426,8 +3431,8 @@ int cm_ExClearLagerslot(short* cmd, uchar* result)
 		                   "cm_ExClearLagerslot() Invalid 'LagerId'", 1);
 		return 1;
 	}
-	if ((*resolved == 0x2a) || (*resolved == 0x116)) {
-		query_result = gm_ff_Objekt(*(int*) ((char*) resolved + 0x14), 1, 0,
+	if ((resolved->type.s16 == 0x2a) || (resolved->type.s16 == 0x116)) {
+		query_result = gm_ff_Objekt(resolved->children, 1, 0,
 		                        (uint) (ushort) cmd[0x14 / 2]);
 		if (query_result == 0) {
 			return 1;
@@ -4543,7 +4548,7 @@ int cm_ExAddStraftat(char* src, char* out)
 	STRAFTAT_RECORD* rec;
 	unsigned int v13;
 	unsigned int v14;
-	char* p;
+	BUILDING_RECORD* p;
 	Straftat* ent;
 	Area area;
 	char msg[0x200];
@@ -4587,10 +4592,10 @@ int cm_ExAddStraftat(char* src, char* out)
 		if (p == 0) {
 			cm_CrimeGridCellToWorld(v13, v14, &area);
 		} else {
-			if (*(int*) (p + 0x61) != 0) {
-				area.a = *(unsigned int*) (*(char**) (p + 0x61) + 0x4c);
-				area.b = *(unsigned int*) (*(char**) (p + 0x61) + 0x50);
-				area.c = *(unsigned int*) (*(char**) (p + 0x61) + 0x54);
+			if (p->f_61.s32 != 0) {
+				area.a = *(unsigned int*) (p->f_61.p + 0x4c);
+				area.b = *(unsigned int*) (p->f_61.p + 0x50);
+				area.c = *(unsigned int*) (p->f_61.p + 0x54);
 			}
 		}
 		for (ent = (Straftat*) he_StartHandlungSearch(1, 0, 0x18); ent != 0;
@@ -4775,7 +4780,7 @@ ok:
 int cm_ChainRecordLookup(int cmd, char* result)
 {
 	char status;
-	void* entity;
+	BUILDING_RECORD* entity;
 	char* rec;
 	char* found;
 	int needs_create;
@@ -4785,13 +4790,13 @@ int cm_ChainRecordLookup(int cmd, char* result)
 	needs_create = 0;
 
 	*(int*) (cmd + 0x10) = g_dynamic_count;
-	entity = gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x14));
-	if (entity != (void*) 0x0) {
+	entity = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x14));
+	if (entity != 0) {
 		rec = plt_FindPlantInfo(*(unsigned short*) (cmd + 0x1a));
 
 		if ((rec == (char*) 0x0) || (*(unsigned char*) (cmd + 0x1c) != 0) ||
 			(plt_CheckZoneAvailability(
-				 *(void**) ((char*) entity + 0x71),
+				 entity->f_71.vp,
 				 *(unsigned char*) (cmd + 0x18),
 				 *(unsigned char*) (cmd + 0x19),
 				 (unsigned char) rec[0x42]
@@ -4801,7 +4806,7 @@ int cm_ChainRecordLookup(int cmd, char* result)
 
 		if (*(unsigned char*) (cmd + 0x1c) != 0) {
 			found = plt_FindRecord(
-				*(void**) ((char*) entity + 0x71),
+				entity->f_71.vp,
 				*(unsigned char*) (cmd + 0x18),
 				*(unsigned char*) (cmd + 0x19)
 			);
@@ -4811,7 +4816,7 @@ int cm_ChainRecordLookup(int cmd, char* result)
 		}
 		else if (*(int*) (cmd + 0x1d) != -1) {
 			found = plt_FindRecord(
-				*(void**) ((char*) entity + 0x71),
+				entity->f_71.vp,
 				*(unsigned char*) (cmd + 0x18),
 				*(unsigned char*) (cmd + 0x19)
 			);
@@ -4826,7 +4831,7 @@ int cm_ChainRecordLookup(int cmd, char* result)
 
 		if (needs_create != 0) {
 			found = plt_SetPlantMap(
-				*(void**) ((char*) entity + 0x71),
+				entity->f_71.vp,
 				*(unsigned char*) (cmd + 0x18),
 				*(unsigned char*) (cmd + 0x19),
 				*(unsigned short*) (cmd + 0x1a),
@@ -4836,7 +4841,7 @@ int cm_ChainRecordLookup(int cmd, char* result)
 
 		if (found != (char*) 0x0) {
 			status = '\x01';
-			*(int*) (found + 4) = *(int*) ((char*) entity + 1);
+			*(int*) (found + 4) = entity->entity_id.s32;
 			if (*(unsigned char*) (cmd + 0x1c) != 0) {
 				*(int*) (found + 0x10) = *(int*) (cmd + 0x1d);
 			}
@@ -5242,19 +5247,19 @@ int cm_ExEmployWorker(int cmd, char* result)
 	char worker_type;
 
 	workplace_entity = (ushort*) 0;
-	*(int*) (cmd + 0x1f) = gm_NextObjectId;
+	cmd->f_1f = gm_NextObjectId;
 	random_seed = rand();
-	*(int*) (cmd + 0x23) = random_seed;
+	cmd->f_23 = random_seed;
 	srv_SeedRandom(random_seed);
-	building_entity = (ushort*) gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x10));
+	building_entity = (ushort*) gm_StartFilteredEntitySearch(1, 1, cmd->f_10);
 	if (building_entity == (ushort*) 0) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x4d3a,
 			"cm_ExEmployWorker(): Illegal geb_id!", 1);
 		return 1;
 	}
-	citizen_entity = (char*) gm_LookupEntityRecordById(*(int*) (cmd + 0x19));
-	if (*(int*) (cmd + 0x14) != -1) {
-		workplace_entity = (ushort*) gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x14));
+	citizen_entity = (char*) gm_LookupEntityRecordById(cmd->f_19);
+	if (cmd->f_14 != -1) {
+		workplace_entity = (ushort*) gm_StartFilteredEntitySearch(1, 1, cmd->f_14);
 		if (workplace_entity == (ushort*) 0) {
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x4d50,
 				"cm_ExEmployWorker(): Illegal gw_id!", 1);
@@ -5270,10 +5275,10 @@ int cm_ExEmployWorker(int cmd, char* result)
 	if (citizen_entity == (char*) 0 || *(int*) (citizen_entity + 0x16c) != 0) {
 		citizen_entity = sim_CreateCitizen(
 			'\x06',
-			(uint) *(unsigned char*) (cmd + 0x18),
+			(uint) cmd->f_18.u8,
 			0x12,
-			*(uchar*) (cmd + 0x1e),
-			*(uchar*) (cmd + 0x1d),
+			*(uchar*) (((int) cmd) + 0x1e),
+			*(uchar*) (((int) cmd) + 0x1d),
 			workplace_entity
 		);
 	}
@@ -5286,20 +5291,20 @@ int cm_ExEmployWorker(int cmd, char* result)
 		}
 		return 2;
 	}
-	if (*(char*) (cmd + 0x1d) != '\0') {
-		citizen_entity[0x165] = *(char*) (cmd + 0x1d);
+	if (cmd->f_1d != '\0') {
+		citizen_entity[0x165] = cmd->f_1d;
 	}
-	if (*(char*) (cmd + 0x1e) != '\0') {
-		citizen_entity[0x164] = *(char*) (cmd + 0x1e);
+	if (cmd->f_1e != '\0') {
+		citizen_entity[0x164] = cmd->f_1e;
 	}
 	else {
 		citizen_entity[0x164] = '\0';
 	}
-	citizen_entity[2] = *(char*) (cmd + 0x18);
+	citizen_entity[2] = cmd->f_18.c;
 	if (*(int*) (citizen_entity + 0x184) == 0 && workplace_entity != (ushort*) 0) {
 		sim_StartEntityQueryByType((uchar*) workplace_entity);
 	}
-	worker_type = *(char*) (cmd + 0x1d);
+	worker_type = cmd->f_1d;
 	if (worker_type == '\x02' || worker_type == '\x01' || worker_type == '\x10' ||
 		worker_type == '\x0f' || worker_type == '\x14' || worker_type == '\x13') {
 		building_type_ptr = ahm_QueryEntityBuildingType((int) citizen_entity);
@@ -5321,7 +5326,7 @@ int cm_ExEmployWorker(int cmd, char* result)
 	*(uint*) (citizen_entity + 0x1c8) = *(uint*) (citizen_entity + 0x1c8) & 0xffffdfff;
 	ahm_ResetEntityState(citizen_entity);
 	*(coords_16*) (citizen_entity + 0x1b4) = *(coords_16*) ((int) building_entity + 0x99);
-	if (*(char*) (cmd + 0x1e) != '\0') {
+	if (cmd->f_1e != '\0') {
 		*(int*) (citizen_entity + 0x1b8) = *(int*) ((int) building_entity + 0x39);
 	}
 	if (result != (char*) 0) {
@@ -5569,13 +5574,13 @@ int cm_ExCreateGeb(char* request, char* out)
 		int count;
 	} list;
 	unsigned char* geb;
-	unsigned char* model;
+	ENTITY_SLOT* model;
 	int saved;
 	int i;
 	int handle;
 	unsigned int kind;
 
-	model = (unsigned char*) gm_LookupEntityRecordById(*(int*) (request + 0x10));
+	model = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (request + 0x10));
 	if (model == 0)
 		return 1;
 	if (nt_ClientSocket != -1)
@@ -5804,7 +5809,7 @@ int cm_ExJoinLeaveElection(int cmd, char* result)
 	int player;
 	int i;
 	unsigned short slot_index;
-	char* rec;
+	ENTITY_SLOT* rec;
 
 	if (result) {
 		result[0] = 2;
@@ -5848,11 +5853,11 @@ int cm_ExJoinLeaveElection(int cmd, char* result)
 		if (query_result == 0) return 1;
 		slot_index = *(unsigned short *) (query_result + 0x27);
 		if (slot_index != 0xffff) {
-			rec = (char *) ((int) g_slot_table + slot_index * 0x21c);
+			rec = (ENTITY_SLOT*) ((int) g_slot_table + slot_index * 0x21c);
 			if (rec == 0) goto cler_query;
-			if (rec == (char *) g_entity_table_end) goto cler_query;
-			if (*(unsigned char *) (rec + 8) == 0) goto cler_query;
-			if (*(unsigned char *) (rec + 2) != 0xf) return 1;
+			if (((char *) rec) == (char *) g_entity_table_end) goto cler_query;
+			if (rec->health.u8 == 0) goto cler_query;
+			if (rec->entity_state.u8 != 0xf) return 1;
 		}
 		goto cler_query;
 	}
@@ -5983,14 +5988,14 @@ int cm_ExModifyHealth(int cmd)
 
 int cm_ExModifyStamina(int cmd)
 {
-	int entity;
+	ENTITY_SLOT* entity;
 	unsigned int stamina;
 
-	entity = gm_LookupEntityRecordById(*(int*) (cmd + 0x10));
+	entity = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (cmd + 0x10));
 	if (entity == 0) {
 		return 1;
 	}
-	stamina = *(int*) (cmd + 0x14) + (unsigned int) *(unsigned char*) (entity + 0x1b1);
+	stamina = *(int*) (cmd + 0x14) + (unsigned int) entity->f_1b1.u8;
 	stamina = stamina & ((int) stamina < 0) - 1;
 	if ((int) stamina >= 0xff) {
 		stamina = 0xff;
@@ -6097,10 +6102,10 @@ store:
 
 int cm_ExAllocWarEvent(int cmd, char* result)
 {
-	void* attacker;
-	void* target;
+	BUILDING_RECORD* attacker;
+	BUILDING_RECORD* target;
 	unsigned short* query_result;
-	char* obj;
+	OBJECT_INSTANCE* obj;
 	unsigned int slot_idx;
 	unsigned int clamped;
 
@@ -6115,22 +6120,22 @@ int cm_ExAllocWarEvent(int cmd, char* result)
 	if (target == 0) {
 		return 1;
 	}
-	query_result = gm_ff_Objekt(*(int*) ((char*) target + 0x5d), 1, 0, 0xca);
+	query_result = gm_ff_Objekt(target->f_5d.s32, 1, 0, 0xca);
 	while (query_result != 0) {
-		if (*(int*) ((char*) query_result + 0x2a) == *(int*) ((char*) attacker + 1)) {
+		if (*(int*) ((char*) query_result + 0x2a) == attacker->entity_id.s32) {
 			break;
 		}
 		query_result = gm_NextEntityQueryMatch();
 	}
 	if (query_result == 0) {
-		obj = gm_AllocObjekt(*(int*) ((char*) target + 1), 0xca, 1);
+		obj = (OBJECT_INSTANCE*) gm_AllocObjekt(target->entity_id.s32, 0xca, 1);
 		if (obj == 0) {
 			return 1;
 		}
 		slot_idx = *(unsigned char*) (cmd + 3);
 		*(int*) (g_connections + slot_idx * 0x264264 + 0x264208) = *(int*) (obj + 2);
 	} else {
-		obj = (char*) query_result;
+		obj = query_result;
 	}
 	{
 		*(war_event_fields*) (obj + 0x1c) = *(war_event_fields*) ((char*) cmd + 0x18);
@@ -6140,10 +6145,10 @@ int cm_ExAllocWarEvent(int cmd, char* result)
 	*(unsigned char*) (obj + 0x36) = *(unsigned char*) (cmd + 0x32);
 	*(unsigned char*) (obj + 0x37) = (*(unsigned char*) (obj + 0x37) +
 	                                                  *(unsigned char*) (cmd + 0x33));
-	if (*(unsigned char*) (obj + 0x37) > 100) {
+	if (obj->f_37 > 100) {
 		clamped = 100;
 	} else {
-		clamped = *(unsigned char*) (obj + 0x37);
+		clamped = obj->f_37;
 	}
 	*(unsigned char*) (obj + 0x37) = clamped;
 	return 0;
@@ -6323,12 +6328,12 @@ int cm_ExAllocAlchemist(int cmd, char* result)
 /* ADDRESS: SERVERDE 0x1000f1c0 */
 int cm_ExSimSpecialAction(int cmd, char* result)
 {
-	char* record;
+	ENTITY_SLOT* record;
 	uint action_type;
 	char* src;
 
-	record = (char*) gm_LookupEntityRecordById(*(int*) (cmd + 0x14));
-	if (record == (char*) 0) {
+	record = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (cmd + 0x14));
+	if (record == 0) {
 		return -1;
 	}
 	if (ahm_CheckFlag(record) == 0) {
@@ -6338,22 +6343,22 @@ int cm_ExSimSpecialAction(int cmd, char* result)
 	src = (char*) (cmd + 0x10);
 	switch (action_type) {
 	case 0x61535263:
-		ahm_SearchAndSet(src, *(char**) (*(int*) (record + 0x16c) + 0x65));
+		ahm_SearchAndSet(src, *(char**) (record->home_building.s32 + 0x65));
 		return 0;
 	case 0x61536d53:
-		ahm_ClampFloatValue(src, *(char**) (*(int*) (record + 0x16c) + 0x65));
+		ahm_ClampFloatValue(src, *(char**) (record->home_building.s32 + 0x65));
 		return 0;
 	case 0x46697245:
-		ahm_FireEntityAndCleanup(src, *(char**) (*(int*) (record + 0x16c) + 0x65), *(char**) (record + 0x16c));
+		ahm_FireEntityAndCleanup(src, *(char**) (record->home_building.s32 + 0x65), record->home_building.p);
 		return 0;
 	case 0x61437353:
-		ahm_ApplyColorComponent(src, *(char**) (*(int*) (record + 0x16c) + 0x65));
+		ahm_ApplyColorComponent(src, *(char**) (record->home_building.s32 + 0x65));
 		return 0;
 	case 0x61616452:
-		ahm_AllocateEntitySlot(src, *(char**) (*(int*) (record + 0x16c) + 0x65), *(char**) (record + 0x16c));
+		ahm_AllocateEntitySlot(src, *(char**) (record->home_building.s32 + 0x65), record->home_building.p);
 		return 0;
 	case 0x61736452:
-		ahm_SlotClearMatch(src, *(char**) (*(int*) (record + 0x16c) + 0x65), *(char**) (record + 0x16c));
+		ahm_SlotClearMatch(src, *(char**) (record->home_building.s32 + 0x65), record->home_building.p);
 		return 0;
 	default:
 		return -3;
@@ -6362,7 +6367,7 @@ int cm_ExSimSpecialAction(int cmd, char* result)
 #else
 int cm_ExSimSpecialAction(int cmd, char* result)
 {
-	char* record;
+	ENTITY_SLOT* record;
 	uint action_type;
 	char* src;
 	int flag_ok;
@@ -6376,8 +6381,8 @@ int cm_ExSimSpecialAction(int cmd, char* result)
 		*(int*) (result + 6) = 0;
 	}
 #endif
-	record = (char*) gm_LookupEntityRecordById(*(int*) (cmd + 0x14));
-	if (record == (char*) 0) {
+	record = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (cmd + 0x14));
+	if (record == 0) {
 		return -1;
 	}
 	flag_ok = ahm_CheckFlag(record);
@@ -6388,22 +6393,22 @@ int cm_ExSimSpecialAction(int cmd, char* result)
 	src = (char*) (cmd + 0x10);
 	switch (action_type) {
 	case 0x61535263:
-		ahm_SearchAndSet(src, *(char**) (*(int*) (record + 0x16c) + 0x65));
+		ahm_SearchAndSet(src, *(char**) (record->home_building.s32 + 0x65));
 		return 0;
 	case 0x61536d53:
-		ahm_ClampFloatValue(src, *(char**) (*(int*) (record + 0x16c) + 0x65));
+		ahm_ClampFloatValue(src, *(char**) (record->home_building.s32 + 0x65));
 		return 0;
 	case 0x46697245:
-		ahm_FireEntityAndCleanup(src, *(char**) (*(int*) (record + 0x16c) + 0x65), *(char**) (record + 0x16c));
+		ahm_FireEntityAndCleanup(src, *(char**) (record->home_building.s32 + 0x65), record->home_building.p);
 		return 0;
 	case 0x61437353:
-		ahm_ApplyColorComponent(src, *(char**) (*(int*) (record + 0x16c) + 0x65));
+		ahm_ApplyColorComponent(src, *(char**) (record->home_building.s32 + 0x65));
 		return 0;
 	case 0x61616452:
-		ahm_AllocateEntitySlot(src, *(char**) (*(int*) (record + 0x16c) + 0x65), *(char**) (record + 0x16c));
+		ahm_AllocateEntitySlot(src, *(char**) (record->home_building.s32 + 0x65), record->home_building.p);
 		return 0;
 	case 0x61736452:
-		ahm_SlotClearMatch(src, *(char**) (*(int*) (record + 0x16c) + 0x65), *(char**) (record + 0x16c));
+		ahm_SlotClearMatch(src, *(char**) (record->home_building.s32 + 0x65), record->home_building.p);
 		return 0;
 	default:
 		return -3;

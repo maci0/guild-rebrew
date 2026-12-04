@@ -108,7 +108,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	int sel;
 	int result;
 	int i;
-	int n;
+	D3_OBJECT_VIEW_TL* n;
 	int p;
 	char redraw;
 	char* s;

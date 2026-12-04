@@ -16,8 +16,8 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 /* ADDRESS: GOLDDE 0x0054ee30 */
 void he_StartEntfuehren(char* o)
 {
-	char* p;
-	char* e;
+	HE_ACTION_RECORD* p;
+	BUILDING_RECORD* e;
 	char* x;
 
 	for (p = he_StartHandlungSearch(1, 0, 0x3c); p != 0; p = he_fn_Handlung()) {

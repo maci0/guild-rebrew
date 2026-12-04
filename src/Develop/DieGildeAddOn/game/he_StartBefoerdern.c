@@ -18,7 +18,7 @@ void cm_RequestChangeBits(int, int, int, int, int);
 void he_StartBefoerdern(char* o)
 {
 	char* p;
-	char* e;
+	ENTITY_SLOT* e;
 
 	for (p = he_StartHandlungSearch(1, 0, 0x32); p != 0; p = he_fn_Handlung()) {
 		if (p != o && ((HE_ACTION_RECORD*) o)->f_ac.s32 == ((HE_ACTION_RECORD*) p)->f_ac.s32) {

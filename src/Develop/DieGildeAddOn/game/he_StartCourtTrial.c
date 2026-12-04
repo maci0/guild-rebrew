@@ -48,10 +48,10 @@ void he_StartCourtTrial(char* action)
 			((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
 			return;
 		}
-		if (*(int*) (action + 0xc5) > *(int*) (existing + 0xc5)) {
+		if (*(int*) (action + 0xc5) > *(int*) (((char *) existing) + 0xc5)) {
 			continue;
 		}
-		*stamp = *(pos14_7f4c00*) (existing + 0xc5);
+		*stamp = *(pos14_7f4c00*) (((char *) existing) + 0xc5);
 		gm_AddTime(stamp, 0x18, 0, 0);
 		*(short*) (action + 0xc9) = 0xa;
 		*(int*) (action + 0xcb) = 0;
