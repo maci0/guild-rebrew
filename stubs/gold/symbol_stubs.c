@@ -463,7 +463,6 @@ float g_662950 = 0;
 float flt_0_04 = 0;
 float flt_0_06 = 0;
 float flt_0_7 = 0;
-float g_6629d0 = 0;
 float flt_60_0_ai = 0;
 double dbl_0_1 = 0;
 double dbl_0_001 = 0;

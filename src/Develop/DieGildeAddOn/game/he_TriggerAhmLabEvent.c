@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char* lpGebaeudePROT;
-extern float g_6629d0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 extern float flt_0_05;
@@ -49,7 +48,7 @@ void he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode)
 	if (mode != 2) {
 		for (i = 0; i < 6; i++) {
 			if (*(int*) (vertices + 0xc + i * 8) != 0
-			    && *(float*) (vertices + 0x10 + i * 8) > g_6629d0) {
+			    && *(float*) (vertices + 0x10 + i * 8) > 0.2f) {
 				flags[4] = 1;
 				break;
 			}
@@ -121,7 +120,7 @@ void he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode)
 		index = gm_RandomMod(6) & 0xffff;
 		for (i = 6; i != 0; i--) {
 			if (*(int*) (vertices + 0xc + index * 8) != 0
-			    && *(float*) (vertices + 0x10 + index * 8) > g_6629d0) {
+			    && *(float*) (vertices + 0x10 + index * 8) > 0.2f) {
 				float f;
 
 				f = *(float*) (vertices + 0x10 + index * 8)

@@ -103,7 +103,6 @@ void d3_RebuildSkyDomeMesh(int self)
 }
 #else
 extern float d3_FrustumCornerRays[];
-extern float g_6629d0;
 extern const float d3_UnitAxisVectors[3];
 #include <math.h>
 
@@ -168,7 +167,7 @@ void d3_RebuildSkyDomeMesh(int self)
 	vp = (float*) (p + 0x94);
 	i = 0;
 	for (r = 0; r < 6; r++) {
-		u = (float) r * g_6629d0;
+		u = (float) r * 0.2f;
 		d3_LerpVec3(dr, br, u, o1);
 		d3_LerpVec3(cr, ar, u, o2);
 		for (c = 0; c < 8; c++) {

@@ -5,7 +5,6 @@
 #include "spiel.h"
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern float g_6629d0;
 
 extern void* txt_TargetBuildingPrompt;
 
@@ -60,9 +59,9 @@ int gm_ObjForceSellBuildingStock(char* actor, char* action)
 		f = (OBJECT_INSTANCE*) gm_QueryEntities(e->children, one, 5);
 		while (f != 0) {
 			if (f->f_e > one) {
-				quantity = (((int) (((float) gm_RandomFloat01() * g_6629d0 + 0.1f)
+				quantity = (((int) (((float) gm_RandomFloat01() * 0.2f + 0.1f)
 				    * f->f_e)) < one) ? one
-				    : (int) (((float) gm_RandomFloat01() * g_6629d0 + 0.1f)
+				    : (int) (((float) gm_RandomFloat01() * 0.2f + 0.1f)
 				    * f->f_e);
 				cm_SendSellObjekt(-1, e->entity_id.s32,
 				    f->type.u16, quantity, gm_ActiveTownIndex, 0);

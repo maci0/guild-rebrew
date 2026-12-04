@@ -860,7 +860,6 @@ float flt_1_9 = 0;
 float flt_1_7 = 0;
 float flt_0_7 = 0;
 const double dbl_1_0_alt = 0;
-float g_6629d0 = 0;
 float flt_60_0_ai = 0;
 double dbl_0_1 = 0;
 const double g_662a08 = 0;
