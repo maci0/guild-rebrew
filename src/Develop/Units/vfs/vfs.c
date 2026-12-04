@@ -176,7 +176,7 @@ void vfs_ToSlashes(char* p)
 	if (p == 0) {
 		return;
 	}
-	n = (int) strlen(p);
+	n = strlen(p);
 	if (n <= 0) {
 		return;
 	}
@@ -200,7 +200,7 @@ void vfs_ToBackslashes(char* p)
 	if (p == 0) {
 		return;
 	}
-	n = (int) strlen(p);
+	n = strlen(p);
 	if (n <= 0) {
 		return;
 	}
@@ -229,7 +229,7 @@ VFS_DIR* vfs_GetSubDir(char* name, VFS_DIR* parent)
 			}
 		}
 	}
-	n = (VFS_DIR*) m_alloc(sizeof(VFS_DIR), "vfs:IGetSubDir");
+	n = m_alloc(sizeof(VFS_DIR), "vfs:IGetSubDir");
 	strcpy(n->name, name);
 	n->loaded = 0;
 	n->parent = parent;
@@ -366,7 +366,7 @@ void vfs_AddFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, int packe
 				for (i = 0; i < dir->count; i++) {
 					len += strlen(dir->files[i].name) + 1;
 				}
-				mem = (VFS_FILE*) m_alloc(len + (dir->count + 1) * sizeof(VFS_FILE), "vfs:AddFile(sorted, insert)");
+				mem = m_alloc(len + (dir->count + 1) * sizeof(VFS_FILE), "vfs:AddFile(sorted, insert)");
 				dst = (char*) mem;
 				names = (char*) (mem + dir->count + 1);
 				for (i = 0; i < dir->count; i++) {
@@ -418,7 +418,7 @@ void vfs_AddFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, int packe
 				f = (VFS_FILE*) ((char*) mem + off);
 			} else {
 				dir->count = 0;
-				dir->files = (VFS_FILE*) m_alloc(strlen(name) + 1 + sizeof(VFS_FILE), "vfs:AddFile(sorted, first)");
+				dir->files = m_alloc(strlen(name) + 1 + sizeof(VFS_FILE), "vfs:AddFile(sorted, first)");
 				names = (char*) (dir->files + 1);
 				f = dir->files;
 			}
@@ -483,10 +483,10 @@ void vfs_AddFile(char* name, VFS_DIR* dir, VFS_DIR* source, int stamp, int packe
 		prev = it;
 	}
 	if (dir->items == 0) {
-		it = (VFS_ITEM*) m_PoolAlloc(g_vfs_item_pool, sizeof(VFS_ITEM), 0x80);
+		it = m_PoolAlloc(g_vfs_item_pool, sizeof(VFS_ITEM), 0x80);
 		dir->items = it;
 	} else {
-		it = (VFS_ITEM*) m_PoolAlloc(g_vfs_item_pool, sizeof(VFS_ITEM), 0x80);
+		it = m_PoolAlloc(g_vfs_item_pool, sizeof(VFS_ITEM), 0x80);
 		prev->next = it;
 	}
 	strncpy(it->name, name, 0xff);
@@ -545,11 +545,11 @@ void vfs_AddFilePath(char* path, void* parent, int a3, int a4, int a5, int a6, i
 		while (p != 0) {
 			strcpy(part, s);
 			strchr(part, '/')[1] = 0;
-			node = vfs_GetSubDir(part, (VFS_DIR*) node);
+			node = vfs_GetSubDir(part, node);
 			s = p + 1;
 			p = strchr(s, '/');
 		}
-		vfs_AddFile(s, (VFS_DIR*) node, (VFS_DIR*) a3, a4, a5, a6, a7);
+		vfs_AddFile(s, node, (VFS_DIR*) a3, a4, a5, a6, a7);
 	}
 }
 #endif
@@ -594,7 +594,7 @@ void vfs_FinishFiles(VFS_DIR* dir, char recurse)
 			len += strlen(e->name) + 1;
 		}
 		dir->count = n;
-		dir->files = (VFS_FILE*) m_alloc(len + n * sizeof(VFS_FILE), "vfs:FinishedFiles");
+		dir->files = m_alloc(len + n * sizeof(VFS_FILE), "vfs:FinishedFiles");
 		names = (char*) (dir->files + dir->count);
 		for (e = dir->items, i = 0; e != 0; e = next) {
 			strcpy(names, e->name);
@@ -1472,7 +1472,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 				if (err != 0) {
 					goto close;
 				}
-				stream = (char*) m_PoolAlloc(g_stream_pool, 0x140, 0x10);
+				stream = m_PoolAlloc(g_stream_pool, 0x140, 0x10);
 				((vfs_mode_bits*) (stream + 0x13c))->b2 = 1;
 				((vfs_mode_bits*) (stream + 0x13c))->b4 = 1;
 				*(char**) (stream + 0x100) = zip;
@@ -1507,7 +1507,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 		if (h == 0) {
 			goto not_found;
 		}
-		stream = (char*) m_PoolAlloc(g_stream_pool, 0x140, 0x10);
+		stream = m_PoolAlloc(g_stream_pool, 0x140, 0x10);
 		*(void**) (stream + 0x100) = h;
 		((vfs_mode_bits*) (stream + 0x13c))->b4 = 0;
 	opened:
@@ -1560,7 +1560,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 		REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1234, "vfs_Tfopen(): Can't open file for writing", 1);
 		goto done;
 	}
-	stream = (char*) m_PoolAlloc(g_stream_pool, 0x140, 0x10);
+	stream = m_PoolAlloc(g_stream_pool, 0x140, 0x10);
 	*(void**) (stream + 0x100) = h;
 	strcpy(stream, path);
 	((vfs_mode_bits*) (stream + 0x13c))->read = 0;
@@ -1669,7 +1669,7 @@ void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root)
 						if (unzOpenCurrentFile(zip) != 0)
 							goto close_zip;
 allocate_member:
-						stream = (char*) m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
+						stream = m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
 						((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b2 = 1;
 						((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b4 = 1;
 						*(char**) (stream + 0x100) = zip;
@@ -1710,7 +1710,7 @@ not_found:
 		}
 		if (h == 0)
 			goto not_found;
-		stream = (char*) m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
+		stream = m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
 		*(void**) (stream + 0x100) = h;
 		((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b4 = 0;
 opened:
@@ -1752,7 +1752,7 @@ opened:
 			}
 			if (h == 0)
 				return stream;
-			stream = (char*) m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
+			stream = m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
 			*(void**) (stream + 0x100) = h;
 			strcpy(stream, path);
 			((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->read = 0;
@@ -1791,14 +1791,14 @@ int CloseVfsStream(void* stream)
 						value = *(unsigned int*) ((char*) stream + 0x138);
 						n = 4;
 						do {
-							*write_cursor = (char) value;
+							*write_cursor = value;
 							value >>= 8;
 							write_cursor++;
 						} while (--n != 0);
 						value = *(unsigned int*) ((char*) stream + 0x108);
 						n = 4;
 						do {
-							*write_cursor = (char) value;
+							*write_cursor = value;
 							value >>= 8;
 							write_cursor++;
 						} while (--n != 0);
@@ -1855,14 +1855,14 @@ int CloseVfsStream(void* stream)
 						value = *(unsigned int*) ((char*) stream + 0x138);
 						n = 4;
 						do {
-							*write_cursor = (char) value;
+							*write_cursor = value;
 							value >>= 8;
 							write_cursor++;
 						} while (--n != 0);
 						value = *(unsigned int*) ((char*) stream + 0x108);
 						n = 4;
 						do {
-							*write_cursor = (char) value;
+							*write_cursor = value;
 							value >>= 8;
 							write_cursor++;
 						} while (--n != 0);
@@ -1941,7 +1941,7 @@ int vfs_ReadData(char* buf, int size, int count, char* stream)
 
 		avail = *(unsigned int*) (stream + 0x104);
 		if (avail < (unsigned int) total) {
-			total = (int) avail;
+			total = avail;
 		}
 	}
 	if (total == 0) {
@@ -2005,9 +2005,9 @@ int vfs_ReadData(char* buf, int size, int count, char* stream)
 	}
 	if (flags & 0x10) {
 #if defined(REBREW_SERVERDE)
-		result = unzReadCurrentFile((int) src, buf, (unsigned int) total);
+		result = unzReadCurrentFile((int) src, buf, total);
 #else
-		result = unzReadCurrentFile(*(int*) zstrm, buf, (unsigned int) total);
+		result = unzReadCurrentFile(*(int*) zstrm, buf, total);
 #endif
 		flags = *(unsigned char*) (stream + 0x13c);
 		if (!(flags & 4)) {
@@ -2016,9 +2016,9 @@ int vfs_ReadData(char* buf, int size, int count, char* stream)
 		if ((unsigned int) result < 2) {
 			goto done;
 		}
-		*(unsigned char*) (stream + 0x13c) = (unsigned char) (flags & ~4);
-		if ((unsigned int) *(unsigned char*) buf != *(unsigned int*) &g_gzip_magic_1f ||
-		    (unsigned int) *(unsigned char*) (buf + 1) != *(unsigned int*) &g_gzip_magic_8b) {
+		*(unsigned char*) (stream + 0x13c) = (flags & ~4);
+		if ((unsigned int) *(unsigned char*) buf != *&g_gzip_magic_1f ||
+		    (unsigned int) *(unsigned char*) (buf + 1) != *&g_gzip_magic_8b) {
 			goto done;
 		}
 		sprintf(name, "vfs: gz-compressed file (\"%s\") in zip found!", stream);
@@ -2062,7 +2062,7 @@ int vfs_ReadData(char* buf, int size, int count, char* stream)
 	if (stream == 0) {
 		goto done;
 	}
-	flags = (unsigned char) stream[0x13c];
+	flags = stream[0x13c];
 	if (!(flags & 1)) {
 		goto done;
 	}
@@ -2078,7 +2078,7 @@ int vfs_ReadData(char* buf, int size, int count, char* stream)
 
 		avail = *(unsigned int*) (stream + 0x104);
 		if (avail < (unsigned int) total) {
-			total = (int) avail;
+			total = avail;
 		}
 	}
 	if (total == 0) {
@@ -2128,8 +2128,8 @@ int vfs_ReadData(char* buf, int size, int count, char* stream)
 		goto done;
 	}
 	if (flags & 0x10) {
-		result = unzReadCurrentFile((int) src, buf, (unsigned int) total);
-		flags = (unsigned char) stream[0x13c];
+		result = unzReadCurrentFile((int) src, buf, total);
+		flags = stream[0x13c];
 		if (!(flags & 4)) {
 			goto done;
 		}
@@ -2137,7 +2137,7 @@ int vfs_ReadData(char* buf, int size, int count, char* stream)
 			goto done;
 		}
 		*(unsigned char*) (stream + 0x13c) =
-		    (unsigned char) (flags & ~4);
+		    (flags & ~4);
 		if (*(unsigned char*) buf != *(int*) &g_gzip_magic_1f ||
 		    *((unsigned char*) buf + 1) != *(int*) &g_gzip_magic_8b) {
 			goto done;
@@ -2146,7 +2146,7 @@ int vfs_ReadData(char* buf, int size, int count, char* stream)
 		goto done;
 	}
 	if (flags & 8) {
-		result = gzread((void*) src, buf, (unsigned int) total);
+		result = gzread((void*) src, buf, total);
 		goto done;
 	}
 	result = fread(buf, size, count, (FILE*) src);
@@ -2168,10 +2168,10 @@ int vfs_ReadData(char* buffer, int size, int count, char* file)
     void* copySrc;
     char text[0x100];
 
-    result = (unsigned int) -1;
+    result = -1;
     if (!file)
         goto done;
-    flags = (unsigned char) file[0x13c];
+    flags = file[0x13c];
     if (!(flags & 1) || (!*(void**) (file + 0x100) && !(flags & 0x20)))
         goto done;
     bytes = (unsigned int) size * (unsigned int) count;
@@ -2241,7 +2241,7 @@ int vfs_ReadData(char* buffer, int size, int count, char* file)
     }
     result = fread(buffer, (unsigned int) size, (unsigned int) count, *(FILE**) (file + 0x100));
 done:
-    return (int) result;
+    return result;
 }
 #endif
 
@@ -2293,7 +2293,7 @@ char* vfs_fgets(char* buf, int max, char* stream)
 	p = buf;
 	i = 0;
 	while (c != '\r' && c != '\n' && c != -1 && i < max) {
-		*p++ = (char) c;
+		*p++ = c;
 		i++;
 		c = vfs_fgetc(stream);
 	}
@@ -2421,7 +2421,7 @@ int vfs_fseek(char* s, int off, int whence)
 						} else {
 							off -= pos;
 							buf = m_alloc(off, "vfs:fseek(inzip,SEEK_SET,skip)");
-							if (unzReadCurrentFile(*(int*) (s + 0x100), (char*) buf, off) == off) {
+							if (unzReadCurrentFile(*(int*) (s + 0x100), buf, off) == off) {
 								r = 0;
 							}
 							m_FreeTracked(buf);
@@ -2430,7 +2430,7 @@ int vfs_fseek(char* s, int off, int whence)
 						unzCloseCurrentFile(*(char**) (s + 0x100));
 						if (unzOpenCurrentFile(*(char**) (s + 0x100)) == 0) {
 							buf = m_alloc(off, "vfs:fseek(inzip,SEEK_SET,skip)");
-							if (unzReadCurrentFile(*(int*) (s + 0x100), (char*) buf, off) == off) {
+							if (unzReadCurrentFile(*(int*) (s + 0x100), buf, off) == off) {
 								r = 0;
 							}
 							m_FreeTracked(buf);
@@ -2442,7 +2442,7 @@ int vfs_fseek(char* s, int off, int whence)
 							r = 0;
 						} else {
 							buf = m_alloc(off, "vfs:fseek(inzip,SEEK_CUR,skip)");
-							if (unzReadCurrentFile(*(int*) (s + 0x100), (char*) buf, off) == off) {
+							if (unzReadCurrentFile(*(int*) (s + 0x100), buf, off) == off) {
 								r = 0;
 							}
 							m_FreeTracked(buf);
@@ -2595,8 +2595,8 @@ void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 			break;
 		}
 	}
-	stream = (char*) m_PoolAlloc((void*) &g_stream_pool, 0x140, 0x10);
-	*(unsigned char*) (stream + 0x13c) = (unsigned char) ((*(unsigned char*) (stream + 0x13c) & 0xeb) | 0x22);
+	stream = m_PoolAlloc((void*) &g_stream_pool, 0x140, 0x10);
+	*(unsigned char*) (stream + 0x13c) = ((*(unsigned char*) (stream + 0x13c) & 0xeb) | 0x22);
 	if (*(unsigned char*) &mode14 != 0) {
 		if (mode13 != 0) {
 			if (size <= 10) {
@@ -2731,8 +2731,8 @@ void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 			break;
 		}
 	}
-	stream = (char*) m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
-	*(unsigned char*) (stream + 0x13c) = (unsigned char) ((*(unsigned char*) (stream + 0x13c) & 0xeb) | 0x22);
+	stream = m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
+	*(unsigned char*) (stream + 0x13c) = ((*(unsigned char*) (stream + 0x13c) & 0xeb) | 0x22);
 	if (*(unsigned char*) &mode14 != 0) {
 		if (mode13 != 0) {
 			if (size <= 10) {
@@ -2919,10 +2919,10 @@ void vfs_exit(char verbose)
 		ReportMessage(buf);
 	}
 	if (*(void**) g_stream_pool != 0) {
-		s = (char*) m_pool_first((struct M_POOL_BLOCK*) *(void**) g_stream_pool, it);
+		s = m_pool_first((struct M_POOL_BLOCK*) *(void**) g_stream_pool, it);
 		while (s != 0) {
 			CloseVfsStream(s);
-			s = (char*) m_pool_next(it);
+			s = m_pool_next(it);
 		}
 	}
 	vfs_OpenStreamCount = 0;

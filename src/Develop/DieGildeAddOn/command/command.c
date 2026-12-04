@@ -1908,7 +1908,7 @@ int cm_ChkJoinLeaveElection(int* cmd)
 		if (query_result == 0) return 1;
 		slot_index = *(unsigned short *) (query_result + 0x27);
 		if (slot_index != 0xffff) {
-			rec = (char *) (((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[slot_index]));
+			rec = (((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[slot_index]));
 			if (rec == 0) goto cler_query;
 			if (rec == (char *) ((unsigned short*) (*(unsigned int*)&gm_CityEntity))) goto cler_query;
 			if (*(unsigned char *) (rec + 8) == 0) goto cler_query;
@@ -2196,8 +2196,8 @@ int cm_ExAllocClientSpieler(int cmd, char* result)
 		entity = gm_AllocSpieler(kind,
 			*(int*)(c + 0x14), *(int*)(c + 0x18),
 			*(unsigned short*)(c + 0x1c), 0,
-			(unsigned char)*(char*)(c + 0x1e), 0,
-			(unsigned char)*(char*)(c + 0x23));
+			(unsigned char)c[0x1e], 0,
+			(unsigned char)c[0x23]);
 	}
 	entity = entity & 0xffff;
 	if (entity == 0xffff) {
@@ -2219,7 +2219,7 @@ int cm_ExAllocClientSpieler(int cmd, char* result)
 			strncpy(r2 + 0x40, (char*)cmd + 0x35, 0x10);
 	}
 	*(int*)(g_slot_table + off + 0x54) = *(int*)(cmd + 0x1f);
-	*(unsigned char*)(g_slot_table + off + 0xc) = *(unsigned char*)(cmd + 0x24);
+	*(g_slot_table + off + 0xc) = *(unsigned char*)(cmd + 0x24);
 	if (result != (char*)0) {
 		result[0] = 1;
 		result[1] = 1;
@@ -2269,8 +2269,8 @@ int cm_ExFree(int cmd, char* result)
 	int field;
 	int rc;
 
-	field = gm_GetFieldByType((char*) cmd, (unsigned short) *(unsigned short*) (cmd + 0x10));
-	*(unsigned short*) (cmd + 0x10) = (unsigned short) field;
+	field = gm_GetFieldByType((char*) cmd, *(unsigned short*) (cmd + 0x10));
+	*(unsigned short*) (cmd + 0x10) = field;
 	field &= 0xffff;
 	rc = gm_ResolveEntityById(&dyn, &exist, &static_rec, field);
 	if (rc == 0) {
@@ -2278,7 +2278,7 @@ int cm_ExFree(int cmd, char* result)
 		return 1;
 	}
 	if (dyn != 0) {
-		rc = gm_CleanupBuildingEntity((unsigned char*) dyn);
+		rc = gm_CleanupBuildingEntity(dyn);
 		if (rc != 0) {
 			return 1;
 		}
@@ -2287,7 +2287,7 @@ int cm_ExFree(int cmd, char* result)
 			LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2a21, "cm_ExFree(): Can't free Objects", 1);
 			return 1;
 		}
-		gm_KillSpieler((unsigned short) *(unsigned short*) static_rec, 1);
+		gm_KillSpieler(*(unsigned short*) static_rec, 1);
 	}
 	if (result != 0) {
 		*result = 1;
@@ -2314,7 +2314,7 @@ int cm_ExMoveCredits(int cmd, char* result)
 		*(void**) (cmd + 0x14) = entity_ptr;
 		field_result = gm_SubObjekt(
 			entity_ptr,
-			(unsigned int) *(unsigned short*) ((char*) g_entity_slot_table +
+			*(unsigned short*) ((char*) g_entity_slot_table +
 											   (unsigned int) *(unsigned char*) (cmd + 0x1c) * 0x2f4),
 			*(int*) (cmd + 0x1d)
 		);
@@ -2328,7 +2328,7 @@ int cm_ExMoveCredits(int cmd, char* result)
 		*(int*) (cmd + 0x10) = field_result;
 		entity_ptr = gm_AddObjekt(
 			field_result,
-			(unsigned int) *(unsigned short*) ((char*) g_entity_slot_table +
+			*(unsigned short*) ((char*) g_entity_slot_table +
 											   (unsigned int) *(unsigned char*) (cmd + 0x1c) * 0x2f4),
 			*(int*) (cmd + 0x1d)
 		);
@@ -2354,7 +2354,7 @@ int cm_ExTransferCurrencyNoKill(int cmd, char* result)
 		*(int*) (cmd + 0x14) = field_result;
 		gm_SubObjectNoKill(
 			field_result,
-			(unsigned int) (unsigned short) g_entity_slot_table[(unsigned int) *(unsigned char*) (cmd + 0x1c) * 189],
+			(unsigned short) g_entity_slot_table[(unsigned int) *(unsigned char*) (cmd + 0x1c) * 189],
 			*(int*) (cmd + 0x1d)
 		);
 	}
@@ -2363,7 +2363,7 @@ int cm_ExTransferCurrencyNoKill(int cmd, char* result)
 		*(int*) (cmd + 0x10) = field_result;
 		gm_AddObjekt(
 			field_result,
-			(unsigned int) (unsigned short) g_entity_slot_table[(unsigned int) *(unsigned char*) (cmd + 0x1c) * 189],
+			(unsigned short) g_entity_slot_table[(unsigned int) *(unsigned char*) (cmd + 0x1c) * 189],
 			*(int*) (cmd + 0x1d)
 		);
 	}
@@ -2611,7 +2611,7 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 			parent_check = gm_ResolveParentEntity((short*)source_object);
 			if (parent_check != dest_owner_entity && *(int*)(source_object + 0xe) != 0) {
 				if ((uint)gm_GetMsgField((int)source_dynamic_entity, (int)source_object) -
-					((uint)(compute_size((char*)source_dynamic_entity, (int)*(ushort*)source_object) * *(int*)(source_object + 0xe)) >> 2) <
+					((uint)(compute_size((char*)source_dynamic_entity, *source_object) * *(int*)(source_object + 0xe)) >> 2) <
 					(uint)*(int*)(cmd + 0x1f)) {
 					LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x2d79, "cm_ExSellObjekt() Verkaufslimit \374berschritten", 8);
 					return 1;
@@ -2627,7 +2627,7 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 			resolved_dynamic == (short*)0) {
 			resolve_result = gm_CheckInventoryCapacity(
 				(char*)dest_owner_entity,
-				(uint)*(ushort*)(cmd + 0x18),
+				*(ushort*)(cmd + 0x18),
 				*(int*)(cmd + 0x1f)
 			);
 			*(int*)(cmd + 0x1f) = resolve_result;
@@ -2639,13 +2639,13 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 	if (*(int*)(cmd + 0x23) != 0) {
 		if (dest_dynamic_entity == (short*)0 && resolved_dynamic != (short*)0 &&
 			*resolved_dynamic == 0x1dd) {
-			capacity_check = gm_FindSlotById((uint)g_current_season, (uint)*(ushort*)(cmd + 0x18));
+			capacity_check = gm_FindSlotById(g_current_season, *(ushort*)(cmd + 0x18));
 			if (capacity_check != (char*)0) {
 				*(int*)(capacity_check + 0x18) = *(int*)(capacity_check + 0x18) + *(int*)(cmd + 0x1f);
 			}
 		}
 		if (source_dynamic_entity != (short*)0 && *source_dynamic_entity == 0x1dd) {
-			capacity_check = gm_FindSlotById((uint)g_current_season, (uint)*(ushort*)(cmd + 0x18));
+			capacity_check = gm_FindSlotById(g_current_season, *(ushort*)(cmd + 0x18));
 			if (capacity_check != (char*)0) {
 				*(int*)(capacity_check + 0x1c) = *(int*)(capacity_check + 0x1c) + *(int*)(cmd + 0x1f);
 			}
@@ -2664,13 +2664,13 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 					return 1;
 				}
 			} else {
-				gm_RemoveObjectByType(source_container_ptr, (uint)*(ushort*)(cmd + 0x18));
+				gm_RemoveObjectByType(source_container_ptr, *(ushort*)(cmd + 0x18));
 			}
 		}
 		if (*(int*)(cmd + 0x23) != 0) {
 			gm_AddObjekt(
 				*(int*)(source_owner_entity + 2),
-				(uint) (unsigned short) g_entity_slot_table[(unsigned char) cmd[0x1e] * 189],
+				(unsigned short) g_entity_slot_table[(unsigned char) cmd[0x1e] * 189],
 				*(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f)
 			);
 			if (source_dynamic_entity != (short*)0) {
@@ -2728,7 +2728,7 @@ uint cm_ExSellObjekt(char* cmd, uchar* result)
 		if (*(int*)(cmd + 0x23) != 0 && dest_owner_entity != (short*)0) {
 			gm_SubObjekt(
 				*(void**)(dest_owner_entity + 2),
-				(uint) (unsigned short) g_entity_slot_table[(unsigned char) cmd[0x1e] * 189],
+				(unsigned short) g_entity_slot_table[(unsigned char) cmd[0x1e] * 189],
 				*(int*)(cmd + 0x23) * *(int*)(cmd + 0x1f)
 			);
 			if (dest_dynamic_entity != (short*)0) {
@@ -2810,7 +2810,7 @@ LAB_1000e0e7:
 	if (*(int*)(cmd + 0x14) != -1) {
 		resolve_result = gm_GetFieldByType(cmd, *(int*)(cmd + 0x14));
 		*(int*)(cmd + 0x14) = resolve_result;
-		if (gm_ResolveEntityById((void**)&source_existing_entity, (void**)&resolved_dynamic,
+		if (gm_ResolveEntityById(&source_existing_entity, (void**)&resolved_dynamic,
 				(void**)&source_static_entity, resolve_result) == 0) {
 			return 1;
 		}
@@ -2874,7 +2874,7 @@ LAB_1000e0e7:
 			return 1;
 		}
 		if (dest_existing_entity != (char*)0) {
-			dest_container = (char*)(dest_existing_entity + 0x5d);
+			dest_container = (dest_existing_entity + 0x5d);
 			if (*(ushort*)(dest_existing_entity + 0x27) != 0xffff) {
 				dest_owner_entity = (short*)(g_slot_table +
 					(uint)*(ushort*)(dest_existing_entity + 0x27) * 0x21c);
@@ -2888,7 +2888,7 @@ LAB_1000e0e7:
 				dest_dynamic_entity = resolved_dynamic;
 			}
 			if (dest_dynamic_entity != (short*)0 || entity_type == 0x1dd) {
-				if ((int)gm_eval_SlotVoll((char*)resolved_dynamic,
+				if (gm_eval_SlotVoll((char*)resolved_dynamic,
 						(uint)*(ushort*)(cmd + 0x18), *(int*)(cmd + 0x1f)) <
 					*(int*)(cmd + 0x1f)) {
 					return 1;
@@ -2919,7 +2919,7 @@ LAB_1000e0e7:
 			if (gm_ResolveParentEntity((short*)source_object) != dest_owner_entity &&
 				*(int*)(source_object + 0xe) != 0) {
 				if ((uint)gm_GetMsgField((int)source_dynamic_entity, (int)source_object) -
-					((uint)(compute_size((char*)source_dynamic_entity, (int)*(ushort*)source_object) * *(int*)(source_object + 0xe)) >> 2) <
+					((uint)(compute_size((char*)source_dynamic_entity, *source_object) * *(int*)(source_object + 0xe)) >> 2) <
 					(uint)*(int*)(cmd + 0x1f)) {
 					return 1;
 				}
@@ -2934,7 +2934,7 @@ LAB_1000e0e7:
 			resolved_dynamic == (short*)0) {
 			resolve_result = gm_CheckInventoryCapacity(
 				(char*)dest_owner_entity,
-				(uint)*(ushort*)(cmd + 0x18),
+				*(ushort*)(cmd + 0x18),
 				*(int*)(cmd + 0x1f)
 			);
 			*(int*)(cmd + 0x1f) = resolve_result;
@@ -2946,13 +2946,13 @@ LAB_1000e0e7:
 	if (*(int*)(cmd + 0x23) != 0) {
 		if (dest_dynamic_entity == (short*)0 && resolved_dynamic != (short*)0 &&
 			*resolved_dynamic == 0x1dd) {
-			capacity_check = gm_FindSlotById((uint)gm_ActiveTownIndex, (uint)*(ushort*)(cmd + 0x18));
+			capacity_check = gm_FindSlotById(gm_ActiveTownIndex, *(ushort*)(cmd + 0x18));
 			if (capacity_check != (char*)0) {
 				*(int*)(capacity_check + 0x18) = *(int*)(capacity_check + 0x18) + *(int*)(cmd + 0x1f);
 			}
 		}
 		if (source_dynamic_entity != (short*)0 && *source_dynamic_entity == 0x1dd) {
-			capacity_check = gm_FindSlotById((uint)gm_ActiveTownIndex, (uint)*(ushort*)(cmd + 0x18));
+			capacity_check = gm_FindSlotById(gm_ActiveTownIndex, *(ushort*)(cmd + 0x18));
 			if (capacity_check != (char*)0) {
 				*(int*)(capacity_check + 0x1c) = *(int*)(capacity_check + 0x1c) + *(int*)(cmd + 0x1f);
 			}
@@ -2970,13 +2970,13 @@ LAB_1000e0e7:
 					return 1;
 				}
 			} else {
-				gm_RemoveObjectByType(source_container_ptr, (uint)*(ushort*)(cmd + 0x18));
+				gm_RemoveObjectByType(source_container_ptr, *(ushort*)(cmd + 0x18));
 			}
 		}
 		if (*(int*)(cmd + 0x23) != 0) {
 			gm_AddObjekt(
 				*(int*)(source_owner_entity + 2),
-				(uint) (unsigned short) g_entity_slot_table[(unsigned char) cmd[0x1e] * 189],
+				(unsigned short) g_entity_slot_table[(unsigned char) cmd[0x1e] * 189],
 				*(int*)(cmd + 0x1f) * *(int*)(cmd + 0x23)
 			);
 			if (source_dynamic_entity != (short*)0) {
@@ -3031,7 +3031,7 @@ LAB_1000e0e7:
 		if (*(int*)(cmd + 0x23) != 0 && dest_owner_entity != (short*)0) {
 			gm_SubObjekt(
 				*(void**)(dest_owner_entity + 2),
-				(uint) (unsigned short) g_entity_slot_table[(unsigned char) cmd[0x1e] * 189],
+				(unsigned short) g_entity_slot_table[(unsigned char) cmd[0x1e] * 189],
 				*(int*)(cmd + 0x1f) * *(int*)(cmd + 0x23)
 			);
 			if (dest_dynamic_entity != (short*)0) {
@@ -3184,7 +3184,7 @@ int cm_ExProdObjekt(int msg, char* result)
 		);
 		return 1;
 	}
-	recipe_idx = (uint)*(ushort*)(msg + 0x14);
+	recipe_idx = *(ushort*)(msg + 0x14);
 	quantity = *(int*)(msg + 0x16);
 	recipe_shift = g_item_def_table + (recipe_idx << 6);
 	recipe_def = recipe_shift + recipe_idx;
@@ -3245,12 +3245,12 @@ int cm_ExProdObjekt(int msg, char* result)
 				return 1;
 			}
 			*(uint*)(obj_entry + 7) = *(int*)(obj_entry + 7) - (uint)material_iter[-4] * quantity;
-			recipe = gm_FindSlotById((uint)g_current_season, (uint)*material_iter);
+			recipe = gm_FindSlotById(g_current_season, *material_iter);
 			if (recipe != (char*)0) {
 				*(uint*)(recipe + 0x14) = *(int*)(recipe + 0x14) + (uint)*(ushort*)(recipe_def + 0x36) * quantity;
 			}
 			if (*(int*)(obj_entry + 7) == 0) {
-				gm_RemoveObjectByType((char**)(lager + 10), (uint)*material_iter);
+				gm_RemoveObjectByType((char**)(lager + 10), *material_iter);
 			}
 		}
 	}
@@ -3280,12 +3280,12 @@ int cm_ExProdObjekt(int msg, char* result)
 			*(int*)(material_iter + 0xe) = 4;
 		}
 	}
-	production_value = (long)(eval_ObjektPreis2Credits((uint)*(ushort*)(msg + 0x14), 100) * quantity);
+	production_value = (eval_ObjektPreis2Credits((uint)*(ushort*)(msg + 0x14), 100) * quantity);
 	production_cap = gm_EntityAccumulate(lager);
 	if (production_cap != 0) {
 		*(int*)(production_cap + 0x4d) = *(int*)(production_cap + 0x4d) + (int)production_value;
 	}
-	recipe = gm_FindSlotById((uint)g_current_season, (uint)*(ushort*)(msg + 0x14));
+	recipe = gm_FindSlotById(g_current_season, *(ushort*)(msg + 0x14));
 	if (recipe != (char*)0) {
 		*(uint*)(recipe + 0x10) = *(int*)(recipe + 0x10) + (uint)*(ushort*)(recipe_def + 0x36) * quantity;
 	}
@@ -3435,7 +3435,7 @@ int cm_ExClearLagerslot(short* cmd, uchar* result)
 		if (*(int*) (query_result + 7) != 1) {
 			return 1;
 		}
-		gm_RemoveObjectByType((void**) ((char*) resolved + 0x14), (uint) (ushort) cmd[0x14 / 2]);
+		gm_RemoveObjectByType((void**) ((char*) resolved + 0x14), (ushort) cmd[0x14 / 2]);
 		if (result != 0) {
 			*result = 1;
 		}
@@ -3465,7 +3465,7 @@ int cm_ExAllocObjekt(int cmd, char* result)
 	if (game_obj == (char*) 0) {
 		return 1;
 	}
-	slot_idx = (unsigned int) *(unsigned char*) (cmd + 3);
+	slot_idx = *(unsigned char*) (cmd + 3);
 	*(int*) (g_connections + slot_idx * 0x264264 + 0x264208) = *(int*) (game_obj + 2);
 	entity = game_obj + 0x1c;
 	memcpy(entity, (char*) cmd + 0x16, 0x1f);
@@ -3522,9 +3522,9 @@ int cm_ExChangeAttribute(int cmd, char* result)
 	if (resolved != 0)
 		entity = (char*) resolved;
 	else if (entity_or_node != 0)
-		entity = (char*) entity_or_node;
+		entity = entity_or_node;
 	else
-		entity = (char*) ent_c;
+		entity = ent_c;
 	src = (char*) (base + 0x15);
 	i = 0;
 	if (*(unsigned char*) (base + 0x14) > 0) {
@@ -3610,9 +3610,9 @@ int cm_ExSetAttribute(int cmd, char* result)
 	if (resolved != 0)
 		entity = (char*) resolved;
 	else if (entity_or_node != 0)
-		entity = (char*) entity_or_node;
+		entity = entity_or_node;
 	else
-		entity = (char*) ent_c;
+		entity = ent_c;
 	src = (char*) (base + 0x15);
 	i = 0;
 	if (*(unsigned char*) (base + 0x14) > 0) {
@@ -3773,9 +3773,9 @@ int cm_ExChangeDesire(uchar* cmd, uchar* result)
 		                   "cm_ExChangeDesire() Invalid Id", 1);
 		return 1;
 	}
-	src = (uchar*) (cmd + 0x15);
+	src = (cmd + 0x15);
 	i = 0;
-	if (*(uchar*) (cmd + 0x14) > 0) {
+	if (cmd[0x14] > 0) {
 		do {
 			idx = *src;
 			src++;
@@ -3794,9 +3794,9 @@ int cm_ExChangeDesire(uchar* cmd, uchar* result)
 			}
 			clamped = STAT(off);
 		store:
-			STAT(off) = (float) clamped;
+			STAT(off) = clamped;
 			i++;
-		} while (i < (unsigned int) *(uchar*) (cmd + 0x14));
+		} while (i < (unsigned int) cmd[0x14]);
 	}
 	if (result != 0) {
 		*result = 1;
@@ -3833,7 +3833,7 @@ int cm_ExChangeDesire(char* x, char* out)
 		q++;
 		((tri12*) (e + 0x90))[k].a += *(float*) q;
 		q += 4;
-		((tri12*) (e + 0x90))[k].a = (float)(MIN(MAX(((tri12*) (e + 0x90))[k].a, 0.0), 1000.0));
+		((tri12*) (e + 0x90))[k].a = (MIN(MAX(((tri12*) (e + 0x90))[k].a, 0.0), 1000.0));
 	}
 	if (out != 0)
 		*out = 1;
@@ -3883,22 +3883,22 @@ int cm_ExChangeBits(int cmd, char* result)
 	if (resolved != 0)
 		node_ptr = (unsigned int*) resolved;
 	else if (ent_a != 0)
-		node_ptr = (unsigned int*) ent_a;
+		node_ptr = ent_a;
 	else
-		node_ptr = (unsigned int*) ent_c;
+		node_ptr = ent_c;
 	node_ptr = (unsigned int*) ((char*) node_ptr + *(int*) (base + 0x14));
 	size = *(int*) (base + 0x18);
 	switch (size) {
 	case 1:
 		*(unsigned char*) node_ptr = *(unsigned char*) node_ptr &
 			(unsigned char) ~*(unsigned char*) (base + 0x20);
-		*(unsigned char*) node_ptr = (unsigned char) (*(unsigned char*) (base + 0x1c) |
+		*(unsigned char*) node_ptr = (*(unsigned char*) (base + 0x1c) |
 			*(unsigned char*) node_ptr);
 		break;
 	case 2:
 		*(unsigned short*) node_ptr = *(unsigned short*) node_ptr &
 			(unsigned short) ~*(unsigned short*) (base + 0x20);
-		*(unsigned short*) node_ptr = (unsigned short) (*(unsigned short*) (base + 0x1c) |
+		*(unsigned short*) node_ptr = (*(unsigned short*) (base + 0x1c) |
 			*(unsigned short*) node_ptr);
 		break;
 	case 4:
@@ -4000,7 +4000,7 @@ int cm_ExCopyEntityData(char* cmd_ptr, char* response)
 #if defined(REBREW_SERVERDE)
 #define cmd cmd_ptr
 #else
-		char* cmd = (char*) cmd_ptr;
+		char* cmd = cmd_ptr;
 #endif
 		rel_value = gm_GetFieldByType(cmd, *(int*) (cmd + 0x10));
 		*(int*) (cmd + 0x10) = rel_value;
@@ -4083,7 +4083,7 @@ level_done:
 
 		for (outer_idx = 0; outer_idx < 0x300; outer_idx++) {
 			for (inner_idx = 0; inner_idx < 0x300; inner_idx++) {
-				val = (int) g_relationship_matrix_primary[outer_idx * 0x300 + inner_idx];
+				val = g_relationship_matrix_primary[outer_idx * 0x300 + inner_idx];
 				if (outer_idx != inner_idx &&
 					*(ushort*) (g_slot_table + outer_idx * 0x21c) != (ushort) 0xffff &&
 					*(ushort*) (g_slot_table + inner_idx * 0x21c) != (ushort) 0xffff) {
@@ -4102,7 +4102,7 @@ level_done:
 					else {
 						clamped = 0x7f;
 					}
-					g_relationship_matrix_primary[outer_idx * 0x300 + inner_idx] = (char) clamped;
+					g_relationship_matrix_primary[outer_idx * 0x300 + inner_idx] = clamped;
 				}
 			}
 		}
@@ -4129,8 +4129,8 @@ level_done:
 			owner_id = *(int*) (g_slot_table + dst_slot * 0x21c + 0x210);
 			for (idx = 0; idx < 0x300; idx++) {
 				if (*(int*) (g_slot_table + idx * 0x21c + 4) != owner_id) {
-					temp = (int) g_relationship_matrix_secondary[idx * 0x300 + dst_slot];
-					g_relationship_matrix_secondary[idx * 0x300 + dst_slot] = (char) (int) ((float) temp * *(float*) (cmd_ptr + 0x20));
+					temp = g_relationship_matrix_secondary[idx * 0x300 + dst_slot];
+					g_relationship_matrix_secondary[idx * 0x300 + dst_slot] = (int) ((float) temp * *(float*) (cmd_ptr + 0x20));
 				}
 			}
 		}
@@ -4146,7 +4146,7 @@ level_done:
 			}
 			if (ebx_type == 2) {
 				dst_slot = dst_slot + src_slot * 0x300;
-				temp = (int) (signed char) g_relationship_matrix_primary[dst_slot];
+				temp = (signed char) g_relationship_matrix_primary[dst_slot];
 				g_relationship_matrix_secondary[dst_slot] = 0;
 				rel_value = *(int*) (cmd_ptr + 0x18) + temp;
 				if (rel_value >= -0x7f && rel_value < 0x7f) {
@@ -4158,7 +4158,7 @@ level_done:
 				else {
 					clamped = 0x7f;
 				}
-				g_relationship_matrix_primary[dst_slot] = (char) clamped;
+				g_relationship_matrix_primary[dst_slot] = clamped;
 			}
 			else if (ebx_type == 1) {
 				temp = *(int*) (cmd_ptr + 0x18);
@@ -4173,7 +4173,7 @@ level_done:
 				else {
 					clamped = 0x7f;
 				}
-				g_relationship_matrix_primary[dst_slot] = (char) clamped;
+				g_relationship_matrix_primary[dst_slot] = clamped;
 				if (*(int*) (cmd_ptr + 0x18) >= 0) {
 					clamped = clamped / 2;
 				}
@@ -4187,10 +4187,10 @@ level_done:
 				else {
 					rel_value = 0x7f;
 				}
-				g_relationship_matrix_secondary[dst_slot] = (char) rel_value;
+				g_relationship_matrix_secondary[dst_slot] = rel_value;
 			}
 			else if (ebx_type == 0) {
-				temp = (int) (signed char) g_relationship_matrix_primary[src_slot * 0x300 + dst_slot];
+				temp = (signed char) g_relationship_matrix_primary[src_slot * 0x300 + dst_slot];
 				scan_ptr = &g_relationship_matrix_primary[src_slot * 0x300 + dst_slot];
 				temp = *(int*) (cmd_ptr + 0x18) + temp;
 				if (temp >= -0x7f && temp < 0x7f) {
@@ -4202,7 +4202,7 @@ level_done:
 				else {
 					rel_value = 0x7f;
 				}
-				*scan_ptr = (char) rel_value;
+				*scan_ptr = rel_value;
 			}
 		}
 	}
@@ -4324,7 +4324,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 
 		memset(&t, 0, sizeof t);
 		t.day = *(int*) (buf + 0x11);
-		srv_SeedRandom((unsigned int)*(int*) (buf + 0x15));
+		srv_SeedRandom(*(int*) (buf + 0x15));
 		gm_UpdateWeatherAndSky(&t, 1);
 		break;
 	}
@@ -4366,7 +4366,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 		*(int*) SYSMSG_ADDRESS(0x14cbcb4, 0x1470bb4, 0x1460af4) = *(int*) (buf + 0x11);
 		break;
 	case 6:
-		*(char*) SYSMSG_ADDRESS(0x6a375c, 0x64db2c, 0x6248a4) = (char) (cmd >> 8);
+		*(char*) SYSMSG_ADDRESS(0x6a375c, 0x64db2c, 0x6248a4) = (cmd >> 8);
 		break;
 	case 8:
 		if (gm_ActiveMissionEntityId != -1)
@@ -4377,7 +4377,7 @@ int cm_ExSysMessage(char* pkt, char* out)
 		gm_ActiveMissionEntityId = v;
 		break;
 	case 9:
-		*(char*) SYSMSG_ADDRESS(0x6a3440, 0x64d810, 0x624588) = (char) (cmd >> 8);
+		*(char*) SYSMSG_ADDRESS(0x6a3440, 0x64d810, 0x624588) = (cmd >> 8);
 		*(unsigned int*) SYSMSG_ADDRESS(0x7e1f60, 0x78a2e0, 0x75e120) = *(unsigned int*) (buf + 0x15);
 		break;
 	case 10:
@@ -4454,7 +4454,7 @@ done:
 	sprintf(buf, "cm_ExSysMessage() type: %i", cmd & 0xff);
 	if (out != 0) {
 		out[1] = 0;
-		out[0] = (char) status;
+		out[0] = status;
 		*(int*) (out + 6) = 0;
 	}
 	return 0;
@@ -4559,7 +4559,7 @@ int cm_ExAddStraftat(char* src, char* out)
 	idx = cm_FindFreeCrimeSlot();
 	if (idx != -1) {
 		ent = (Straftat*) gm_LookupEntityRecordById(*(int*) (src + 0x26));
-		if (ent != 0 && *(char*) ((char*) ent + 2) == 6) {
+		if (ent != 0 && *((char*) ent + 2) == 6) {
 			gm_IncrementMissionActionCount((char*) ent, 0x17);
 		}
 		rec = &cm_CrimeRecords[idx];
@@ -4582,7 +4582,7 @@ int cm_ExAddStraftat(char* src, char* out)
 				srv_SeedRandom(*(int*) (src + 0x39));
 			}
 		}
-		gm_AddNeighborhoodLawEffect(taeter, *(char*) (src + 0x2c), &v13, &v14);
+		gm_AddNeighborhoodLawEffect(taeter, src[0x2c], &v13, &v14);
 		gm_ResolveEntityById((void**) &p, 0, 0, taeter);
 		if (p == 0) {
 			cm_CrimeGridCellToWorld(v13, v14, &area);
@@ -4599,7 +4599,7 @@ int cm_ExAddStraftat(char* src, char* out)
 				continue;
 			}
 			slot = *(unsigned short*) ((char*) ent + 8);
-			if (gs_AddBeweis(rec->id, *(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[slot].entity_id) == 0) {
+			if (gs_AddBeweis(rec->id, *&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[slot].entity_id) == 0) {
 				break;
 			}
 			if (out != 0) {
@@ -4997,8 +4997,8 @@ int cm_ExSetGebBesitzer(int cmd, char* result)
 		return 2;
 	}
 
-	old_owner_value = *(ushort*) old_owner;
-	new_owner_value = *(ushort*) new_owner;
+	old_owner_value = *old_owner;
+	new_owner_value = *new_owner;
 	gm_AssignBuildingOwner((char*) building, new_owner_value, old_owner_value);
 
 	if (result != (char*) 0) {
@@ -5040,8 +5040,8 @@ int cm_ExSetWohnsitz(int cmd, char* result)
 		return 1;
 	}
 
-	type_id = (uint) * (uchar*) building;
-	if (*(char*) (g_entity_type_table + type_id * 0x24d) == '\x01') {
+	type_id = * (uchar*) building;
+	if (*(g_entity_type_table + type_id * 0x24d) == '\x01') {
 		plt_TableLookup(type_id, caps);
 		if ((ushort) * (uchar*) ((int) building + 0x65) >= caps[0]) {
 			LogMessageInternal(
@@ -5052,11 +5052,11 @@ int cm_ExSetWohnsitz(int cmd, char* result)
 			);
 			return 1;
 		}
-		*(uchar*) ((int) building + 0x65) = (uchar) (*(uchar*) ((int) building + 0x65) + 1);
+		*(uchar*) ((int) building + 0x65) = (*(uchar*) ((int) building + 0x65) + 1);
 	}
 
 	old_home = *(uchar**) (resident + 0x170);
-	if ((old_home != (uchar*) 0) && (*(char*) (g_entity_type_table + (uint) *old_home * 0x24d) == '\x01') &&
+	if ((old_home != (uchar*) 0) && (*(g_entity_type_table + (uint) *old_home * 0x24d) == '\x01') &&
 		(old_home[0x65] > 0)) {
 		old_home[0x65] = old_home[0x65] - 1;
 	}
@@ -5096,14 +5096,14 @@ int cm_ExSetGebUpgrade(int cmd, char* result)
 		return 1;
 	}
 
-	type_id = (uint) * (uchar*) building;
-	entry = (char*) (g_entity_type_table + type_id + type_id * 0x24c);
+	type_id = * (uchar*) building;
+	entry = (g_entity_type_table + type_id + type_id * 0x24c);
 	if ((uchar) entry[0x247] >= (uchar) entry[0x248]) {
 		ReportMessage("cm_ExSetGebUpgrade(): already highest level");
 		return 1;
 	}
 
-	*(uchar*) building = (uchar) (*(uchar*) building + 1);
+	*(uchar*) building = (*(uchar*) building + 1);
 	*(char*) (building + 0x2e) = (char) ((100 - (char) building[0x2e]) / 2) + (char) building[0x2e];
 
 	gm_SetBuildingWorkerLimits((uchar*) building);
@@ -5207,11 +5207,11 @@ int cm_ExDestroyBuilding(int cmd, char* result)
 	if (d3_SceneCellTree != 0) {
 		d3_RemoveSubTreeFromCellTree(*(int*) ((char*) building + 0x61), (int*) d3_SceneCellTree);
 	}
-	d3_DestroyObject((D3_OBJECT*) (*(void**) ((char*) building + 0x61)));
+	d3_DestroyObject((*(void**) ((char*) building + 0x61)));
 	if (*(int*) ((char*) building + 0x95) != -1) {
 		handle = evt_FindScriptById(*(int*) ((char*) building + 0x95));
 		if (handle != 0) {
-			evt_RequestScriptExit((char*) handle);
+			evt_RequestScriptExit(handle);
 		}
 		*(int*) ((char*) building + 0x95) = -1;
 	}
@@ -5310,7 +5310,7 @@ int cm_ExEmployWorker(int cmd, char* result)
 	else {
 		building_type_ptr = ahm_QueryEntityBuildingType((int) citizen_entity);
 		if (*building_type_ptr != 0) {
-			gm_SubObjekt(*(void**) (citizen_entity + 4), (uint) *building_type_ptr, 1);
+			gm_SubObjekt(*(void**) (citizen_entity + 4), *building_type_ptr, 1);
 		}
 	}
 	*(ushort**) (citizen_entity + 0x16c) = building_entity;
@@ -5580,7 +5580,7 @@ int cm_ExCreateGeb(char* request, char* out)
 		return 1;
 	if (nt_ClientSocket != -1)
 		gm_NextEntityId = *(int*) (request + 0x14);
-	geb = (unsigned char*) gm_AllocGebaeude(*(char*) (request + 0x18),
+	geb = (unsigned char*) gm_AllocGebaeude(request[0x18],
 	                                        *(unsigned short*) model);
 	if (geb == 0)
 		return 1;
@@ -5995,14 +5995,14 @@ int cm_ExModifyStamina(int cmd)
 	if ((int) stamina >= 0xff) {
 		stamina = 0xff;
 	}
-	*(char*) (entity + 0x1b1) = (char) stamina;
+	*(char*) (entity + 0x1b1) = stamina;
 	if ((unsigned char) stamina > '\0') {
 		stamina = stamina & 0xff;
 	}
 	else {
 		stamina = 0;
 	}
-	*(char*) (entity + 0x1b1) = (char) stamina;
+	*(char*) (entity + 0x1b1) = stamina;
 	amt_UpdateEntityLinks(entity, *(int*) (cmd + 0x18));
 	return 0;
 }
@@ -6074,12 +6074,12 @@ int cm_ExModifyStat(int* cmd)
 retest:
 	new_stat_value = (float) (int) CM_STAT_SUM;
 	if (new_stat_value < g_color_scale) goto store;
-	*(char*) (stat_index + 0x80 + entity_record) = (char) (long) g_color_scale;
+	*(char*) (stat_index + 0x80 + entity_record) = (long) g_color_scale;
 	return 0;
 use_min:
 	new_stat_value = g_const_0_0;
 store:
-	*(char*) (stat_index + 0x80 + entity_record) = (char) (long) new_stat_value;
+	*(char*) (stat_index + 0x80 + entity_record) = (long) new_stat_value;
 	return 0;
 #undef CM_STAT_SUM
 }
@@ -6127,25 +6127,25 @@ int cm_ExAllocWarEvent(int cmd, char* result)
 		if (obj == 0) {
 			return 1;
 		}
-		slot_idx = (unsigned int) *(unsigned char*) (cmd + 3);
+		slot_idx = *(unsigned char*) (cmd + 3);
 		*(int*) (g_connections + slot_idx * 0x264264 + 0x264208) = *(int*) (obj + 2);
 	} else {
 		obj = (char*) query_result;
 	}
 	{
-		*(war_event_fields*) ((char*) obj + 0x1c) = *(war_event_fields*) ((char*) cmd + 0x18);
+		*(war_event_fields*) (obj + 0x1c) = *(war_event_fields*) ((char*) cmd + 0x18);
 	}
 	*(int*) (obj + 0x2a) = *(int*) (cmd + 0x26);
 	*(int*) (obj + 0x32) = *(int*) (cmd + 0x2e);
 	*(unsigned char*) (obj + 0x36) = *(unsigned char*) (cmd + 0x32);
-	*(unsigned char*) (obj + 0x37) = (unsigned char) (*(unsigned char*) (obj + 0x37) +
+	*(unsigned char*) (obj + 0x37) = (*(unsigned char*) (obj + 0x37) +
 	                                                  *(unsigned char*) (cmd + 0x33));
 	if (*(unsigned char*) (obj + 0x37) > 100) {
 		clamped = 100;
 	} else {
 		clamped = *(unsigned char*) (obj + 0x37);
 	}
-	*(unsigned char*) (obj + 0x37) = (unsigned char) clamped;
+	*(unsigned char*) (obj + 0x37) = clamped;
 	return 0;
 }
 

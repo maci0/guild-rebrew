@@ -206,12 +206,12 @@ void he_RunPlagueEvent(char* ev)
 				gm_ApplyPlagueInfection(slot);
 			}
 			if (left) {
-				he_NotifyPlagueInfection(slot, (char*) rec);
+				he_NotifyPlagueInfection(slot, rec);
 			}
 			for (n = 0; n < count; n++) {
 				if (scores[n] < g_6640b4) {
 					he_ResolveAccidentOutcome(ev, (char*) g_slot_table + picks[n] * 0x21c,
-						slot, (char*) rec, 1, scores[n]);
+						slot, rec, 1, scores[n]);
 				}
 			}
 			if (best < g_6640b4) {

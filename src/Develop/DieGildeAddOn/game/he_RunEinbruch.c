@@ -261,7 +261,7 @@ void he_RunEinbruch(char* e)
 		}
 		q = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b0);
 		if (q != 0) {
-			pc = (char*) gm_SetupEntityQuery(q);
+			pc = gm_SetupEntityQuery(q);
 			{
 				int* p;
 
@@ -294,7 +294,7 @@ void he_RunEinbruch(char* e)
 			return;
 		}
 		if (pb != 0) {
-			q = (char*) gm_SetupEntityQuery(pb);
+			q = gm_SetupEntityQuery(pb);
 			num = gm_QueryEntities(*(int*) (pb + 0x5d), 2, 6, 0, 0x116);
 			{
 				int* p;
@@ -423,7 +423,7 @@ void he_RunEinbruch(char* e)
 				strcpy(b400, *(char**) EINBRUCH_EMPTY_LOOT_TEXT);
 			}
 		}
-		q = (char*) gm_GetEntityTableEntry(q);
+		q = gm_GetEntityTableEntry(q);
 		if (q != 0) {
 			*(int*) (q + 0x14) += flag;
 		}
@@ -454,7 +454,7 @@ void he_RunEinbruch(char* e)
 	case -1:
 		pb = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b0);
 		if (pb != 0) {
-			px = (char*) gm_SetupEntityQuery(pb);
+			px = gm_SetupEntityQuery(pb);
 		}
 		{
 			int* p;

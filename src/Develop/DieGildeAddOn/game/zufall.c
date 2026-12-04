@@ -28,7 +28,7 @@ int gm_RandomMod(unsigned short n)
 /* ADDRESS: GOLDTL 0x0042e430 */
 int gm_RandomRange(int n)
 {
-	return gm_RandomMod((unsigned short) (n + n + 1)) - n;
+	return gm_RandomMod((n + n + 1)) - n;
 }
 
 /* Returns a random float in [0, 1): rand() scaled by 1/32767. */
@@ -45,7 +45,7 @@ float gm_RandomQuadratic(void)
 {
 	float rand_val;
 
-	rand_val = (float) gm_RandomFloat01();
+	rand_val = gm_RandomFloat01();
 	rand_val = (rand_val + rand_val) - 1.0f;
 	return (rand_val < g_const_0_0 ? g_const_neg_1_0 : 1.0f) * rand_val * rand_val;
 }

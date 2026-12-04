@@ -374,7 +374,7 @@ void gm_PackGameTime(int* src, char* dst)
 void gm_UnpackGameTime(char* src, char* dst)
 {
 	*(int*) dst = *(short*) (src + 2) - 0x578;
-	*(unsigned short*) (dst + 4) = (unsigned short) *(char*) (src + 4);
+	*(unsigned short*) (dst + 4) = src[4];
 	*(int*) (dst + 6) = *(signed char*) (src + 5);
 	*(int*) (dst + 0xa) = *(int*) (src + 6);
 }
@@ -661,7 +661,7 @@ void gm_InitObjektHersteller(void)
 
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x46d, "gm_InitObjektHersteller(): Initialisiere gm_ObjektNr2MinimalHersteller[Objekte_MAX]", 1);
 
-	record_base = *(char**) &g_entity_type_table;
+	record_base = *&g_entity_type_table;
 
 	/* Fill ObjektNr2MinimalHersteller with 0x58 (732 ints) */
 	table_cursor = (int*) &g_minimum_manufacturer;
@@ -710,7 +710,7 @@ void gm_InitObjektHersteller(void)
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x490, "gm_InitObjektHersteller(): // ---- Alle Objekte im Geb\344ude-Prototypen durchgehen... ----", 1);
 
 		comp_count = 0;
-		record_base = *(char**) &g_entity_type_table;
+		record_base = *&g_entity_type_table;
 
 		/* Unsigned `> 0` gives the target's `test al,al; jbe`, where a plain
 		 * `!= 0` emits `je`; the loop-bottom compare stays signed (`jl`). */
@@ -869,8 +869,8 @@ int gm_Open(char* map_id)
 	   text sits in a relocation slot, so a wrong string still scores RELOC;
 	   see docs/msvc6-c-shapes.md section 36. */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x4d6, "gm_Open(): St\344dte", 1);
-	src_player_ptr = (unsigned int*) &g_player_record_src;
-	dst_player_ptr = (unsigned int*) &g_player_record_dst;
+	src_player_ptr = &g_player_record_src;
+	dst_player_ptr = &g_player_record_dst;
 	do {
 		unsigned int* copy_dst;
 		unsigned int* base;
@@ -881,19 +881,19 @@ int gm_Open(char* map_id)
 		base[-2] = 1000;
 		base[-1] = player_field;
 		copy_dst[-1] = 1000;
-		memcpy((void*) copy_dst, (void*) &g_producer_id_table, 0x2a80);
+		memcpy(copy_dst, (void*) &g_producer_id_table, 0x2a80);
 		src_player_ptr = src_player_ptr + 0xbd;
 		dst_player_ptr = dst_player_ptr + 0xaa4;
 	} while ((int) src_player_ptr < (int) ((char*) &g_player_record_src + 0xec4));
 	/* 0x100311f0 is "gm_Open(): Geb\344ude" (Latin-1 a-umlaut, byte 0xe4). */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x4e3, "gm_Open(): Geb\344ude", 1);
-	g_entity_type_table = (char*) m_alloc(0xca78, "f3_gm:lpGebaeudePROT");
+	g_entity_type_table = m_alloc(0xca78, "f3_gm:lpGebaeudePROT");
 	if (g_entity_type_table == 0) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x4e8, "Memory could not be allocated!", 1);
 		return -1;
 	}
-	g_entity_ptr = (unsigned char*) m_alloc(0xa900, "f3_gm:lpGebaeudeINST");
-	memset((void*) g_entity_ptr, 0, 0xa900);
+	g_entity_ptr = m_alloc(0xa900, "f3_gm:lpGebaeudeINST");
+	memset(g_entity_ptr, 0, 0xa900);
 	if (g_entity_ptr == 0) {
 		return -2;
 	}
@@ -905,15 +905,15 @@ int gm_Open(char* map_id)
 	}
 	fread((void*) g_entity_type_table, 0x24d, 0x58, file_handle);
 	fclose(file_handle);
-	g_item_def_table = (char*) m_alloc(0xb9dc, "f3_gm:lpObjektePROT");
+	g_item_def_table = m_alloc(0xb9dc, "f3_gm:lpObjektePROT");
 	if (g_item_def_table == 0) {
 		return -4;
 	}
-	g_query_base = (unsigned short*) m_alloc(0x14f218, "f3_gm:lpObjekteINST");
+	g_query_base = m_alloc(0x14f218, "f3_gm:lpObjekteINST");
 	if (g_query_base == 0) {
 		return -5;
 	}
-	memset((void*) g_query_base, 0, 0x14f218);
+	memset(g_query_base, 0, 0x14f218);
 	sprintf((char*) path_buf, "%s%s", map_id, "A_Obj.dat");
 	file_handle = fopen((char*) path_buf, s_gzip_mode_rb);
 	if (file_handle == 0) {
@@ -961,8 +961,8 @@ int gm_Open(char* map_id)
 			slot_ptr = slot_ptr + 1;
 			slot_counter = slot_counter + -1;
 		} while (slot_counter != 0);
-		*(char*) (g_entity_type_table + row_index * 0x24d + 0x21) =
-			*(char*) (g_entity_type_table + row_index * 0x24d + 0x21) + producible_count;
+		*(g_entity_type_table + row_index * 0x24d + 0x21) =
+			*(g_entity_type_table + row_index * 0x24d + 0x21) + producible_count;
 		row_index = row_index + 1;
 	} while (row_index < 0x58);
 	/* Original seeds the RNG from the system timer before the exit log
@@ -1212,7 +1212,7 @@ void gm_ObjectsAvailble(int season)
 
 	entity = gm_StartFilteredEntitySearch(1, 6);
 	while (entity != 0) {
-		if (*(char*) (g_entity_type_table + *(unsigned char*) entity * 0x24d) != '\n') {
+		if (*(g_entity_type_table + *(unsigned char*) entity * 0x24d) != '\n') {
 			query = gm_ff_Objekt(*(int*) ((char*) entity + 0x5d), 1, 0, 0xff);
 			for (i = 0; query != 0 && i < 0x55; i++) {
 				if (*(unsigned short*) (slots + i * 0x80) != 0 &&
@@ -1233,10 +1233,10 @@ void gm_ObjectsAvailble(int season)
 	}
 
 	for (i = 0; i < 0x55; i++) {
-		result = (unsigned short*) gm_ff_Objekt(*(int*) ((char*) g_active_player_count + 0x5d), 1, 0,
+		result = gm_ff_Objekt(*(int*) ((char*) g_active_player_count + 0x5d), 1, 0,
 			*(unsigned short*) (slots + i * 0x80 + 0x3c));
 		if (result != 0) {
-			result = (unsigned short*) gm_ff_Objekt(*(int*) ((char*) result + 0x14), 1, 0, 0xff);
+			result = gm_ff_Objekt(*(int*) ((char*) result + 0x14), 1, 0, 0xff);
 			if (*(int*) (slots + i * 0x80 + 4) != 0) {
 				if (gm_ff_Objekt(*(int*) ((char*) result + 0x14), 1, 0, *(unsigned short*) (slots + i * 0x80)) == 0) {
 					gm_AllocObjekt(*(int*) ((char*) result + 2), *(unsigned short*) (slots + i * 0x80), 1);
@@ -1247,18 +1247,18 @@ void gm_ObjectsAvailble(int season)
 
 	for (i = 0; ids[i] != 0; i++) {
 		count = 0;
-		result = (unsigned short*) gm_ff_Objekt(*(int*) ((char*) g_active_player_count + 0x5d), 1, 0, ids[i]);
+		result = gm_ff_Objekt(*(int*) ((char*) g_active_player_count + 0x5d), 1, 0, ids[i]);
 		if (result != 0) {
-			r2 = (unsigned short*) gm_ff_Objekt(*(int*) ((char*) result + 0x14), 1, 0, 0xff);
+			r2 = gm_ff_Objekt(*(int*) ((char*) result + 0x14), 1, 0, 0xff);
 			if (r2 != 0) {
-				r2 = (unsigned short*) gm_ff_Objekt(*(int*) ((char*) r2 + 0x14), 1, 5);
+				r2 = gm_ff_Objekt(*(int*) ((char*) r2 + 0x14), 1, 5);
 				while (r2 != 0) {
 					count++;
-					r2 = (unsigned short*) gm_NextEntityQueryMatch();
+					r2 = gm_NextEntityQueryMatch();
 				}
-				result = (unsigned short*) gm_ff_Objekt(*(int*) ((char*) result + 0x14), 1, 4, 0x11);
+				result = gm_ff_Objekt(*(int*) ((char*) result + 0x14), 1, 4, 0x11);
 				if (result != 0 && *(unsigned char*) ((char*) result + 0x1c) != count)
-					*(unsigned char*) ((char*) result + 0x1c) = (unsigned char) count;
+					*(unsigned char*) ((char*) result + 0x1c) = count;
 			}
 		}
 	}
@@ -1338,10 +1338,10 @@ int gm_GetSlotBase(int season, int slot)
 		return 0;
 	}
 	if (season == 0) {
-		return (int) (*(float*) g_gap_10035410 * *(float*) ((char*) &g_slot_array + 8 + slot * 0x80) * 0.0025 +
+		return (*(float*) g_gap_10035410 * *(float*) ((char*) &g_slot_array + 8 + slot * 0x80) * 0.0025 +
 					  g_const_half);
 	}
-	return (int) (*(int*) ((char*) &g_slot_array - 0x10 + season * 0x2a90) * *(float*) (cell + 8) * 0.0005);
+	return (*(int*) ((char*) &g_slot_array - 0x10 + season * 0x2a90) * *(float*) (cell + 8) * 0.0005);
 }
 
 /* Client-only (TL 0x5016f0, discarded): refreshes season's 0x55 slots from g_producer_id_table (fields
@@ -1365,9 +1365,9 @@ void gm_RefreshSeasonSlots(int season)
 		}
 		else {
 			v = gm_GetSlotBase(season, slot);
-			*(float*) (cell + 0x20) = (float) v;
+			*(float*) (cell + 0x20) = v;
 		}
-		*(float*) (cell + 0x38) = (float) eval_ObjektPreis2Credits(*(unsigned short*) cell, 100);
+		*(float*) (cell + 0x38) = eval_ObjektPreis2Credits(*(unsigned short*) cell, 100);
 		*(int*) (cell + 0x24) = *(int*) (cell + 0x20);
 	}
 }
@@ -1390,13 +1390,13 @@ int gm_GetSlotProduction(int player, int slot)
 		if (cell[0x40 + j * 8] != 0) {
 			for (e = (unsigned char*) gm_StartFilteredEntitySearch(1, 5, *(unsigned char*) (cell + 0x40 + j * 8)); e != 0;
 			     e = gm_FindNextFilteredEntity()) {
-				sum = (int) (sum + *(float*) (cell + 0x44 + j * 8));
+				sum = (sum + *(float*) (cell + 0x44 + j * 8));
 			}
 		}
 	}
-	sum = (int) (sum * 0.5);
+	sum = (sum * 0.5);
 	if (*(float*) (cell + 0x24) != g_const_0_0) {
-		sum = (int) (*(float*) (cell + 0x24) / *(float*) (cell + 0x20) * sum);
+		sum = (*(float*) (cell + 0x24) / *(float*) (cell + 0x20) * sum);
 	}
 	return sum;
 }
@@ -1427,7 +1427,7 @@ float gm_GetSlotPrice(int season, int slot)
 	def = g_item_def_table + id * 0x40 + id;
 	store = gm_FindTavernServing(id);
 	if (store == 0 && season != g_current_season) {
-		e = (char*) gm_FindKind47ByOwner(season);
+		e = gm_FindKind47ByOwner(season);
 		if (e != 0) {
 			store = (char*) gm_ff_Objekt(*(int*) (e + 0x5d), 2, 0, 0x1db, 6);
 		}
@@ -1436,7 +1436,7 @@ float gm_GetSlotPrice(int season, int slot)
 	if (store != 0) {
 		e = (char*) gm_ff_Objekt(*(int*) (store + 0x14), 1, 0, id);
 		if (e != 0) {
-			stock = (float) *(int*) (e + 0xe);
+			stock = *(int*) (e + 0xe);
 		}
 		x = *(float*) &gm_SEASON_TABLES[season][0x34 + slot * 0x80] /
 			*(float*) &gm_SEASON_TABLES[season][0x30 + slot * 0x80];
@@ -1450,15 +1450,15 @@ float gm_GetSlotPrice(int season, int slot)
 		x *= factor;
 		ratio = x > 0.25 ? x : 0.25;
 		scale = ratio < 5.0 ? ratio : 5.0;
-		x = ((float) eval_ObjektPreis2Credits(id, 100) * (stock = (float) scale) - last) * 0.4f +
+		x = ((float) eval_ObjektPreis2Credits(id, 100) * (stock = scale) - last) * 0.4f +
 			*(float*) &gm_SEASON_TABLES[season][0x48 + slot * 0x80];
 		if (*(float*) &gm_SEASON_TABLES[season][0x48 + slot * 0x80] <= g_const_0_0) {
 			return (float) eval_ObjektPreis2Credits(id, 100) < 512.0f ? 512.0f
 																		 : (float) eval_ObjektPreis2Credits(id, 100);
 		}
-		return (float) x;
+		return x;
 	}
-	return (float) eval_ObjektPreis2Credits(id, 100);
+	return eval_ObjektPreis2Credits(id, 100);
 }
 
 #undef gm_SEASON_TABLES
@@ -1542,7 +1542,7 @@ void* gm_NextEntityQueryMatch(void)
     matched_ent = (unsigned short*)0;
     is_match = 0;
     if (current == (unsigned short*)0) {
-        return (void*)current;
+        return current;
     }
     if (gm_QueryActive != 0) {
         gm_QueryActive = 0;
@@ -1599,7 +1599,7 @@ lab_395:
         if (gm_QueryFilterState != 0xff) {
             unsigned int eid;
             char* tbl;
-            eid = (unsigned int)*current;
+            eid = *current;
             tbl = g_item_def_table;
             tbl += eid * 0x40;
             is_match = (unsigned char) tbl[eid] == gm_QueryFilterState;
@@ -1642,7 +1642,7 @@ lab_43e:
             }
         }
     }
-    return (void*)matched_ent;
+    return matched_ent;
 }
 /* Client-only: the item-list variant of gm_NextEntityQueryMatch.  It walks
  * the query's 0x43-byte item records (g_query_flag1) or their +0x3f links,
@@ -2125,7 +2125,7 @@ char* gm_AllocObjekt(int parent_id, int type, int param3)
 	}
 
 	entry = g_item_def_table + (type << 6) + type;
-	*(unsigned short*) slot = (unsigned short) type;
+	*(unsigned short*) slot = type;
 	sprintf(buffer, "----->ObjID= %i ObjProt= %i", OBJ_NEXT_ID, type & 0xffff);
 #ifdef REBREW_SERVER
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0xcee, buffer, 8);
@@ -2172,7 +2172,7 @@ char* gm_AllocObjekt(int parent_id, int type, int param3)
 			*(int*) (slot + 0xa) = *(int*) ((char*) &OBJ_ENTITY_ID_FIELD
 				+ *(unsigned short*) ((char*) dynamic + 0x27) * 0x21c);
 		} else if (existing != NULL) {
-			*(int*) (slot + 0xa) = *(int*) ((char*) gm_ResolveParentEntity((short*) existing) + 4);
+			*(int*) (slot + 0xa) = *(int*) ((char*) gm_ResolveParentEntity(existing) + 4);
 		} else if (static_ptr != NULL) {
 			*(int*) (slot + 0xa) = *(int*) ((char*) static_ptr + 4);
 		}
@@ -2201,14 +2201,14 @@ char* gm_AllocObjekt(int parent_id, int type, int param3)
 		universe = 0;
 #endif
 		*(int*) (child + 0xe) = (int) *(unsigned short*) slot - 0x133;
-		child[0x1c] = (char) (*slot - 0x33);
+		child[0x1c] = (*slot - 0x33);
 #ifndef REBREW_SERVER
 		existing = gm_StartFilteredEntitySearch(1, 1, parent_id);
-		if (existing != NULL && gm_CheckEntityType((unsigned char*) existing) != 0)
-			universe = init_AllocateGebaeudeSceneSlot((unsigned char*) existing);
+		if (existing != NULL && gm_CheckEntityType(existing) != 0)
+			universe = init_AllocateGebaeudeSceneSlot(existing);
 		saved_mode = d3_CurrentContextIndex;
 		d3_SelectSceneContext(universe, 1);
-		if (gm_CheckEntityType((unsigned char*) existing) != 0)
+		if (gm_CheckEntityType(existing) != 0)
 			found = OBJ_FIND_SCENE(NULL, 0x100, NULL, "dummy_TRANSPORTER");
 		else
 			found = OBJ_FIND_SCENE(*(char**) ((char*) existing + 0x61), 0x100, NULL, "dummy_TRANSPORTER");
@@ -2254,23 +2254,23 @@ char* gm_AllocObjekt(int parent_id, int type, int param3)
 			scene->flags0 &= ~0x80;
 #endif
 			ch_AttachTransport(model, scene);
-			owner_entity = (char*) static_ptr;
+			owner_entity = static_ptr;
 			if (owner_entity == NULL && dynamic != NULL && *(unsigned short*) ((char*) dynamic + 0x27) != 0xffff)
 				owner_entity = g_slot_table + *(unsigned short*) ((char*) dynamic + 0x27) * 0x21c;
 			if (owner_entity != NULL && *(int*) (owner_entity + 0x54) != 0 &&
 				(owner_entity[2] == 5 || owner_entity[2] == 6 || owner_entity[2] == 7)) {
-				lod = (unsigned char) (owner_entity[0x54] + 0x67);
+				lod = (owner_entity[0x54] + 0x67);
 				if (lod != 0)
 					SelectTextureSet(scene, scene->kontext, lod, 1);
 			}
 			scene->unbekannt_224 = 1;
 			OBJ_BIND_SCENE((char*) scene, (unsigned char*) slot, 1);
 		}
-		if (existing != NULL && gm_CheckEntityType((unsigned char*) existing) == 0) {
+		if (existing != NULL && gm_CheckEntityType(existing) == 0) {
 			ch_SetVisible(model, 0);
 			*(int*) (model + 0x30) = -1;
 			*(int*) (model + 0x2c) = -1;
-		} else if (existing != NULL && gm_CheckEntityType((unsigned char*) existing) != 0) {
+		} else if (existing != NULL && gm_CheckEntityType(existing) != 0) {
 			owner_ref = *(int*) ((char*) existing + 1);
 			*(int*) (model + 0x30) = -1;
 			*(int*) (model + 0x2c) = owner_ref;
@@ -2337,7 +2337,7 @@ int gm_AddObjekt(int a, int b, int c)
 	else if (exi != 0) list_head = (char*) exi + 0x14;
 	else if (sta != 0) list_head = (char*) sta + 0x178;
 	else return 0;
-	exi = (void*) gm_ff_Objekt(*(int*) list_head, 1, 0, b);
+	exi = gm_ff_Objekt(*(int*) list_head, 1, 0, b);
 	if (exi == 0) {
 		return (int) gm_AllocObjekt(a, b, c);
 	}
@@ -2408,7 +2408,7 @@ int gm_SubObjekt(int a, int b, int c)
 	else if (exi != 0) list_head = (char*) exi + 0x14;
 	else if (sta != 0) list_head = (char*) sta + 0x178;
 	else return 0;
-	exi = (void*) gm_ff_Objekt(*(int*) list_head, 1, 0, b);
+	exi = gm_ff_Objekt(*(int*) list_head, 1, 0, b);
 	if (exi == 0) {
 		return 0;
 	}
@@ -2453,9 +2453,9 @@ int gm_SubObjectNoKill(int a, int b, int c)
 	else if (exi != 0) list_head = (char*) exi + 0x14;
 	else if (sta != 0) list_head = (char*) sta + 0x178;
 	else return 0;
-	exi = (void*) gm_ff_Objekt(*(int*) list_head, 1, 0, b);
+	exi = gm_ff_Objekt(*(int*) list_head, 1, 0, b);
 	if (exi == 0) {
-		exi = (void*) gm_AllocObjekt(a, b, 1);
+		exi = gm_AllocObjekt(a, b, 1);
 		*(int*) ((char*) exi + 0xe) = 0;
 	}
 	*(int*) ((char*) exi + 0xe) -= c;
@@ -2547,7 +2547,7 @@ void* gm_FindNextFilteredEntity(void)
 	unsigned char match;
 
 	match = 0;
-	end = (unsigned char*) g_entity_ptr + 0xa900;
+	end = g_entity_ptr + 0xa900;
 	if (g_entity_type_table == 0) {
 		return 0;
 	}
@@ -2608,7 +2608,7 @@ void* gm_FindNextFilteredEntity(void)
 			}
 		}
 		if (g_query_filter_extra4 != 0xff) {
-			match = (*(unsigned char*) ((char*) g_entity_type_table + *list_head + *list_head * 588) ==
+			match = (*(unsigned char*) (g_entity_type_table + *list_head + *list_head * 588) ==
 			         g_query_filter_extra4);
 		}
 	counted:
@@ -2704,7 +2704,7 @@ unsigned short* gm_StartFilteredEntitySearch(int arg_count, ...)
 	}
 
 	g_query_filter_base = g_entity_ptr;
-	return (unsigned short*) gm_FindNextFilteredEntity();
+	return gm_FindNextFilteredEntity();
 }
 /* ADDRESS: GOLDDE 0x004ef480 */
 /* ADDRESS: SERVERDE 0x10015990 */
@@ -2851,8 +2851,8 @@ void gm_SetBuildingWorkerLimits(unsigned char* building)
 		if (entry[0x23d] == 0 && entry[0x23e] == 0 && entry[0x23f] != 0) {
 			query_result[0x1c] = entry[0x23f];
 		} else {
-			query_result[0x1c] = (unsigned char) (entry[0x23d] < 2 ? 2 : entry[0x23d]);
-			query_result[0x1d] = (unsigned char) (entry[0x23e] < 2 ? 2 : entry[0x23e]);
+			query_result[0x1c] = (entry[0x23d] < 2 ? 2 : entry[0x23d]);
+			query_result[0x1d] = (entry[0x23e] < 2 ? 2 : entry[0x23e]);
 		}
 	}
 	query_result = (unsigned char*) gm_ff_Objekt(*(int*) (building + 0x5d), 2, 0, 0x116, 6);
@@ -2882,7 +2882,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		return NULL;
 	}
 	s.flag = 0;
-	geb = (char*) gm_SearchStruct();
+	geb = gm_SearchStruct();
 	if (geb == NULL) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x10cb, "gm_AllocGebaeude(): geb overflow HELP !!!!!!", 1);
 		return NULL;
@@ -2890,9 +2890,9 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	{
 		char* rec;
 		int nid;
-		rec = g_entity_type_table + (unsigned char) geb_type * 0x24d;
-		geb[0] = (char) geb_type;
-		s.type_id = (unsigned char) geb_type;
+		rec = g_entity_type_table + geb_type * 0x24d;
+		geb[0] = geb_type;
+		s.type_id = geb_type;
 		/* The named global, not `*(int*) 0x10030b6c`: a literal address may
 		 * alias the address-taken `s`, which pins the load behind the
 		 * `s.type_id` store and makes `nid` a coloured candidate.  Through the
@@ -2908,8 +2908,8 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x10d8, s.msg, 8);
 	*(int*) (geb + 1) = gm_NextObjectId;
 	gm_NextObjectId = gm_NextObjectId + 1;
-	*(unsigned short*) (geb + 0x25) = (unsigned short) owner;
-	*(unsigned short*) (geb + 0x27) = (unsigned short) owner;
+	*(unsigned short*) (geb + 0x25) = owner;
+	*(unsigned short*) (geb + 0x27) = owner;
 	*(int*) (geb + 0x3d) = 0x64;
 	*(int*) (geb + 0x45) = 0x64;
 	geb[0x5c] = 0x64;
@@ -2975,7 +2975,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 			if (comp == 0xffff) {
 				continue;
 			}
-			comp_rec = (char*) g_item_def_table + (comp & 0x7fff) * 0x41;
+			comp_rec = g_item_def_table + (comp & 0x7fff) * 0x41;
 			/* A volatile read is not folded into `[eax+ebx]`: the reference
 			 * materialises the address (`mov ecx,eax; add ecx,ebx; mov cl,[ecx]`,
 			 * 0x1001765d), and those 3 bytes push the loop's `je` to rel32. */
@@ -3004,7 +3004,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 				*(unsigned short*) (geb + 0x29) = *q;
 				break;
 			}
-			q = (unsigned short*) gm_NextEntityQueryMatch();
+			q = gm_NextEntityQueryMatch();
 		}
 		q = gm_SetupEntityQuery((unsigned char*) geb);
 		if (q != NULL)
@@ -3021,7 +3021,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		*(struct blk14*) (geb + 0x69) = *(struct blk14*) &gm_CurrentYear;
 		if ((unsigned short) owner != 0xffff)
 			*(int*) (geb + 0x65) =
-			    *(int*) ((char*) g_slot_table + 4 + (unsigned short) owner * 0x21c);
+			    *(int*) ((char*) g_slot_table + 4 + owner * 0x21c);
 		else
 			*(int*) (geb + 0x65) = -1;
 		break;
@@ -3035,11 +3035,11 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 			 * address is never taken cannot be aliased by a store through
 			 * itself; an address-taken struct member can, which is why the
 			 * previous `s.record` spelling reloaded [ebp-8] three times. */
-			char* rec = (char*) gm_AllocObjekt(*(int*) (geb + 1), 0x1b5, 1);
+			char* rec = gm_AllocObjekt(*(int*) (geb + 1), 0x1b5, 1);
 			if (rec != NULL) {
 				rec[0x22] = 0;
-				rec[0x1c] = (char) -1;
-				rec[0x1d] = (char) -1;
+				rec[0x1c] = -1;
+				rec[0x1d] = -1;
 				*(int*) (rec + 0x1e) = -1;
 			}
 		}
@@ -3058,7 +3058,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		/* 0x40 entries of 0x18 bytes, indexed: c2 strength-reduces the index
 		 * and emits the reference's `[eax+edx-0xb]` operand order. */
 		for (count = 0; count < 0x40; count++) {
-			*((char*) *(int*) (geb + 0x71) + count * 0x18 + 0xd) = (char) 0xff;
+			*((char*) *(int*) (geb + 0x71) + count * 0x18 + 0xd) = 0xff;
 			*(int*) ((char*) *(int*) (geb + 0x71) + count * 0x18 + 0x14) = 0;
 		}
 		/* fall through into 0x1f/0x20 stores */
@@ -3097,7 +3097,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	case 0x4c:
 	case 0x4d:
 		{
-			char* rec = (char*) m_alloc(0x3c, "AHM_INFO");
+			char* rec = m_alloc(0x3c, "AHM_INFO");
 			*(int*) (geb + 0x65) = (int) rec;
 			*(int*) rec = -1;
 		}
@@ -3175,16 +3175,16 @@ unsigned short* gm_SetupEntityQuery(unsigned char* entity)
 	int result;
 	unsigned short* query_cursor;
 
-	gm_GetBuildingTypeCategory((int) *entity);
-	type_entry = (char*) (g_entity_type_table + (unsigned int) *entity * 0x24d);
+	gm_GetBuildingTypeCategory(*entity);
+	type_entry = (g_entity_type_table + (unsigned int) *entity * 0x24d);
 	result = gm_CheckEntityType(entity);
 	if (result != 0) {
-		return (unsigned short*) gm_ff_Objekt(*(int*) (entity + 0x5d), 1, 0, 0xfd);
+		return gm_ff_Objekt(*(int*) (entity + 0x5d), 1, 0, 0xfd);
 	}
 	if (*type_entry == 4) {
-		return (unsigned short*) gm_ff_Objekt(*(int*) (entity + 0x5d), 1, 0, 0x54);
+		return gm_ff_Objekt(*(int*) (entity + 0x5d), 1, 0, 0x54);
 	}
-	query_cursor = (unsigned short*) gm_ff_Objekt(*(int*) (entity + 0x5d), 1, 4, 2);
+	query_cursor = gm_ff_Objekt(*(int*) (entity + 0x5d), 1, 4, 2);
 	while (query_cursor != (unsigned short*) 0 && *query_cursor == 0xfd) {
 		query_cursor = gm_NextEntityQueryMatch();
 	}
@@ -3272,7 +3272,7 @@ unsigned char* gm_FindNearestOfKind(unsigned char* self, int kind)
 		dx = a[0x13] - b[0x13];
 		dy = a[0x14] - b[0x14];
 		dz = a[0x15] - b[0x15];
-		d = (float) sqrt(dz * dz + dy * dy + dx * dx);
+		d = sqrt(dz * dz + dy * dy + dx * dx);
 		if (d < best) {
 			best = d;
 			found = e;
@@ -3295,13 +3295,13 @@ void* gm_SearchTable67(int id)
 	i = 0;
 	query_cursor = (char*) g_entity_ptr;
 	for (; i < 256; i++, query_cursor += 0xa9) {
-		if (*(char*) query_cursor == 0) {
+		if (*query_cursor == 0) {
 			continue;
 		}
 		if (*(int*) (query_cursor + 1) != id) {
 			continue;
 		}
-		return (void*) (g_entity_ptr + i * 0xa9);
+		return (g_entity_ptr + i * 0xa9);
 	}
 	return 0;
 }
@@ -3358,7 +3358,7 @@ int gm_CheckEntityType(unsigned char* entity_ptr)
 	if (entity_ptr == NULL) {
 		return 0;
 	}
-	type_entry = (char*) g_entity_type_table + (unsigned int) *entity_ptr * 0x24d;
+	type_entry = g_entity_type_table + (unsigned int) *entity_ptr * 0x24d;
 	if (*type_entry == 0x0b || *type_entry == 0x0d || *type_entry == 0x0c ||
 	    *type_entry == 0x10 || *type_entry == 0x1c || *type_entry == 0x1d ||
 	    *type_entry == 0x1f) {
@@ -3434,7 +3434,7 @@ void gm_AssignBuildingOwner(unsigned char* building, unsigned short new_owner, u
 		if ((prev_owner != 0xffff) && (PTR_10035A10(prev_owner) == (unsigned char**) building)) {
 			PTR_10035A10(prev_owner) = 0;
 		}
-		*(unsigned short*) (building + 0x27) = (unsigned short) owner_slot;
+		*(unsigned short*) (building + 0x27) = owner_slot;
 		if (*type_entry == '\x02') {
 			owner_building = (unsigned char*) PTR_10035A10(owner_slot & 0xffff);
 			if ((owner_building == 0) || (*owner_building <= *building)) {
@@ -3452,10 +3452,10 @@ void gm_AssignBuildingOwner(unsigned char* building, unsigned short new_owner, u
 			}
 		}
 		loop_count = 0x5008;
-		obj_iter = (unsigned short*) g_query_base;
+		obj_iter = g_query_base;
 		do {
-			if (((*(unsigned short*) obj_iter != 0) &&
-				 (*(g_item_def_table + *(unsigned short*) obj_iter * 0x41) == '\x1d')) &&
+			if (((*obj_iter != 0) &&
+				 (*(g_item_def_table + *obj_iter * 0x41) == '\x1d')) &&
 				(*(unsigned int*) ((unsigned char*) obj_iter + 0x1c) == *(unsigned int*) (building + 1))) {
 				*(unsigned int*) ((unsigned char*) obj_iter + 0xa) = DWORD_100358A4(owner_index);
 				if (*(unsigned int*) ((unsigned char*) obj_iter + 0x14) != 0) {
@@ -3565,7 +3565,7 @@ unsigned char d3_CollectEntityStageMeshNode(char* obj, char* list)
 	char ch;
 
 	idx = *(unsigned int*) (obj + 0x48) & 0xffffff;
-	ch = *(char*) (obj + 0x4b);
+	ch = obj[0x4b];
 	if (ch == 1 && (*(char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[idx].kind) == 0x21) {
 		*(unsigned int*) (list + 0x100 + *(unsigned int*) (list + 0x200) * 4) = idx;
 		*(char**) (list + *(unsigned int*) (list + 0x200) * 4) = obj;
@@ -3642,7 +3642,7 @@ void gm_AssignBuildingOwner(Estate* building, unsigned short owner, int slot)
 			if (model->body->visible == 0) {
 				ch_EnsureCharacterMeshes((char*) model);
 			}
-			SelectTextureSet((D3_OBJECT*)*model->parts, (void*)(*model->parts)->visible, (unsigned char)sc, 1);
+			SelectTextureSet((D3_OBJECT*)*model->parts, (void*)(*model->parts)->visible, sc, 1);
 			d3_SelectSceneContext(saved, 1);
 		}
 		obj++;
@@ -3686,7 +3686,7 @@ char* gm_AllocRaum(char* geb, int obj_id)
 	/* The volatile read pins the geb+1 load below the callee-save pushes, so
 	 * obj_id claims esi and geb claims edi as the reference has them
 	 * (prologue IDX 12-18, 672 -> 677). */
-	obj = (char*) gm_AllocObjekt(*(volatile int*) (geb + 1), obj_id, 1);
+	obj = gm_AllocObjekt(*(volatile int*) (geb + 1), obj_id, 1);
 	/* `row` before `i` is required: it frees ebp for the row base, which is
 	 * the byte that the advance-first scan below otherwise costs. */
 	row = g_entity_type_table + (unsigned char) geb[0] * 0x24d;
@@ -3735,8 +3735,8 @@ char* gm_AllocRaum(char* geb, int obj_id)
 			query_result[0x1c] = row[0x23f];
 		}
 		else {
-			query_result[0x1c] = (char) ((unsigned char) row[0x23d] < 2 ? 2 : (unsigned char) row[0x23d]);
-			query_result[0x1d] = (char) ((unsigned char) row[0x23e] < 2 ? 2 : (unsigned char) row[0x23e]);
+			query_result[0x1c] = ((unsigned char) row[0x23d] < 2 ? 2 : (unsigned char) row[0x23d]);
+			query_result[0x1d] = ((unsigned char) row[0x23e] < 2 ? 2 : (unsigned char) row[0x23e]);
 		}
 	}
 
@@ -3745,11 +3745,11 @@ char* gm_AllocRaum(char* geb, int obj_id)
 		*(int*) (query_result + 6) = *(int*) (obj + 2);
 		*(int*) (query_result + 0xe) = 2;
 		if (row[0x23d] == 0 && row[0x23e] == 0 && row[0x23f] != 0) {
-			query_result[0x1c] = (char) ((unsigned char) row[0x23f] < 6 ? 6 : (unsigned char) row[0x23f]);
+			query_result[0x1c] = ((unsigned char) row[0x23f] < 6 ? 6 : (unsigned char) row[0x23f]);
 		}
 		else {
-			query_result[0x1c] = (char) ((unsigned char) row[0x23d] < 6 ? 6 : (unsigned char) row[0x23d]);
-			query_result[0x1d] = (char) ((unsigned char) row[0x23e] < 6 ? 6 : (unsigned char) row[0x23e]);
+			query_result[0x1c] = ((unsigned char) row[0x23d] < 6 ? 6 : (unsigned char) row[0x23d]);
+			query_result[0x1d] = ((unsigned char) row[0x23e] < 6 ? 6 : (unsigned char) row[0x23e]);
 		}
 	}
 
@@ -3766,7 +3766,7 @@ char* gm_AllocRaum(char* geb, int obj_id)
 			ReportMessage("gm_AllocRaum(): ob_LAGERFLAECHE_ALLGEMEIN is missing in ob_MARKTSTAND!");
 		}
 
-		sub = (char*) gm_AllocObjekt(*(int*) (obj + 2), 0xff, 1);
+		sub = gm_AllocObjekt(*(int*) (obj + 2), 0xff, 1);
 		alloc_count = 0;
 		prod = (char*) &g_producer_id_table;
 		slot += 4;
@@ -3820,7 +3820,7 @@ void gm_RemoveEntityLink(int entity)
 {
 	int parent_entity;
 
-	parent_entity = (int) gm_EntityAccumulate((void*) entity);
+	parent_entity = gm_EntityAccumulate((void*) entity);
 	if (parent_entity != 0) {
 		gm_RemoveLinkedNodeById((int*) (parent_entity + 0x5d), *(int*) (entity + 2));
 	}
@@ -3861,7 +3861,7 @@ void gm_KillSpieler(unsigned int index, int arg2)
 		if (*(unsigned short*) entity != 0xffff) {
 			g_citizen_count--;
 		}
-		base = (int*) &g_entity_ref_table;
+		base = &g_entity_ref_table;
 		do {
 			base_cursor = base;
 			for (j = 0; j < 8; j++) {
@@ -4040,7 +4040,7 @@ void gm_KillAllSpieler(void)
 	ptr = (char*) g_entity_base;
 	do {
 		memset(ptr, 0, 0xAC);
-		*(short*) ptr = (short) 0xFFFF;
+		*(short*) ptr = 0xFFFF;
 		ptr = ptr + 0xAC;
 	} while ((int) ptr < (int) g_entity_end);
 
@@ -4494,7 +4494,7 @@ int gm_CheckStatLevel(int entity_idx, int stat_id)
 	int result;
 
 	idx = entity_idx * 0x21c;
-	val = gm_MapEntityStatRange((int) g_entity_type_bytes[idx]);
+	val = gm_MapEntityStatRange(g_entity_type_bytes[idx]);
 	if (val == stat_id) {
 		return (unsigned int) g_entity_type_bytes[idx];
 	}
@@ -4882,8 +4882,8 @@ void gm_ShuffleBytes(unsigned char n, unsigned char* arr)
 	i = 0;
 	cnt = n / 2 + k;
 	while (i < cnt) {
-		a = (unsigned char) gm_RandomMod(n);
-		b = (unsigned char) gm_RandomMod(n);
+		a = gm_RandomMod(n);
+		b = gm_RandomMod(n);
 		if (a != b) {
 			t = arr[a];
 			arr[a] = arr[b];
@@ -4912,7 +4912,7 @@ char gm_RandomStatModifier(char stat_value)
 	 * dword load. */
 	result = *(volatile char*) &stat_value;
 	if (result == 0) {
-		result = (char) (gm_RandomMod(0x2a) + 0x15);
+		result = (gm_RandomMod(0x2a) + 0x15);
 	} else {
 		result += (char) gm_RandomMod(
 		    (float) (*(int*) &stat_value & 0xff) >= g_const_42_0 ? 0xb : 6);
@@ -4955,7 +4955,7 @@ int gm_LookupEntityRecordById(int id)
 
 	for (i = 0, a = (int) gm_EntityIdField; a < (int) (gm_EntityIdField + 0x65400); a += 0x21c, i++) {
 		if (*(unsigned short*) (a - 4) != 0xffff && *(int*) a == id) {
-			return (int) ((int) (gm_EntityIdField - 4) + i * 540);
+			return ((int) (gm_EntityIdField - 4) + i * 540);
 		}
 	}
 	return 0;
@@ -4968,7 +4968,7 @@ float gm_GetEntityAge(int slot)
 {
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetEntityAge(): enter", 1);
-	return (float) *(unsigned short*) (g_slot_table + 0xa + (slot & 0xffff) * 0x21c);
+	return *(unsigned short*) (g_slot_table + 0xa + (slot & 0xffff) * 0x21c);
 }
 #endif
 
@@ -5064,8 +5064,8 @@ void gm_GetEntityDate(char* entity, PACKED_TIME* out)
 	time.a = year;
 	gm_PackGameTime(&time.a, (char*) &packed);
 	seed = *(unsigned int*) (entity + 0x30) ^ packed.year;
-	packed.month = (unsigned char) (((seed >> 3) % 13 + year % 11) % 12 + 1);
-	packed.day = (unsigned char) ((seed >> 5) % 28 + 1);
+	packed.month = (((seed >> 3) % 13 + year % 11) % 12 + 1);
+	packed.day = ((seed >> 5) % 28 + 1);
 	*out = packed;
 }
 #endif
@@ -5087,8 +5087,8 @@ int gm_GetBirthday(char* entity, unsigned char* out)
 	time[0] = age;
 	gm_PackGameTime(time, packed);
 	seed = *(unsigned int*) (entity + 0x30) ^ *(short*) (packed + 2);
-	out[1] = (unsigned char) (((seed >> 3) % 7 + age % 19) % 12 + 1);
-	out[0] = (unsigned char) ((seed >> 5) % 28 + 1);
+	out[1] = (((seed >> 3) % 7 + age % 19) % 12 + 1);
+	out[0] = ((seed >> 5) % 28 + 1);
 	*(short*) (out + 2) = *(short*) (packed + 2);
 	return 1;
 }
@@ -5395,12 +5395,12 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 	}
 	if (idx == 0x300) {
 		for (idx = 0; idx < 0x300; idx++) {
-			if (*(unsigned char*) (g_slot_table + 0x2 + idx * 0x21c) == 0xf) {
+			if (*(g_slot_table + 0x2 + idx * 0x21c) == 0xf) {
 				break;
 			}
 		}
 	}
-	if (*(unsigned char*) (g_slot_table + 0x2 + idx * 0x21c) == 0xf) {
+	if (*(g_slot_table + 0x2 + idx * 0x21c) == 0xf) {
 		g_citizen_count--;
 	}
 	if (idx == 0x300) {
@@ -5442,8 +5442,8 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 	for (i = 0; i < 8; i++) {
 		*(int*) (g_slot_table + 0x5c + idx * 0x21c + i * 4) = -1;
 	}
-	*(unsigned short*) slot = (unsigned short) idx;
-	slot[2] = (char) type;
+	*(unsigned short*) slot = idx;
+	slot[2] = type;
 	*(int*) (slot + 0x170) = 0;
 	*(int*) (slot + 0x16c) = 0;
 	*(int*) (slot + 0x1f0) = 0;
@@ -5458,11 +5458,11 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 	*(int*) (slot + 4) = gm_NextObjectId;
 	gm_NextObjectId++;
 	*(int*) (slot + 0x1e4) = 0x3f800000; /* 1.0f */
-	slot[0x164] = (char) arg6;
+	slot[0x164] = arg6;
 	slot[8] = 0x64;
-	*(unsigned short*) (slot + 0xa) = (unsigned short) arg4;
+	*(unsigned short*) (slot + 0xa) = arg4;
 	slot[0x166] = 0;
-	slot[0x165] = (char) arg7;
+	slot[0x165] = arg7;
 	slot[0x1f4] = 0;
 	*(int*) (slot + 0x190) = 4;
 	*(int*) (slot + 0x194) = 0;
@@ -5491,18 +5491,18 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 			*(struct traits5*) (slot + 0x80) = *(struct traits5*) (ent + 0x24);
 			memcpy(slot + 0x88, ent + 0x2c, 0xa8);
 			*(float*) (slot + 0x1d0) =
-			    (float) ((float) gm_RandomFloat01() * 0.5f) +
+			    ((float) gm_RandomFloat01() * 0.5f) +
 			    g_const_0_25;
 			n = g_next_family_index;
 			*(int*) (slot + 0x1c) = 0x447a0000; /* 1000.0f */
-			*(unsigned short*) (slot + 0x50) = (unsigned short) n;
+			*(unsigned short*) (slot + 0x50) = n;
 			g_next_family_index = n + 1;
 			blend = gm_RandomQuadratic() * 7.0f;
 			*(int*) (slot + 0x20) = 0x41400000; /* 12.0f */
 			*(float*) (slot + 0x14) = (float) blend + 30.0f;
 			*(float*) (slot + 0x10) =
-			    (float) ((double) (*(float*) (slot + 0x1c) * 0.33f) +
-			             (double) (unsigned short) gm_RandomMod((unsigned short) (int) (*(float*) (slot + 0x1c) *
+			    ((double) (*(float*) (slot + 0x1c) * 0.33f) +
+			             (double) (unsigned short) gm_RandomMod((int) (*(float*) (slot + 0x1c) *
 			                                            g_const_0_2)) -
 			             (double) (*(float*) (slot + 0x1c) * 0.1f));
 			*(float*) (slot + 0x18) = *(float*) (slot + 0x1c);
@@ -5512,11 +5512,11 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 				slot[0x217] = 0x5c;
 			}
 			*(unsigned char*) (slot + 0x217) = idx < 6 ? 0xc2 : 0x3c;
-			age = (float) *(unsigned short*) (slot + 0xa);
+			age = *(unsigned short*) (slot + 0xa);
 			if (age > *(float*) (slot + 0x20)) {
 				decay_citizen = *(float*) (slot + 0x14);
 				acc = *(float*) (slot + 0x1c);
-				for (n = (int) (age - *(float*) (slot + 0x20)); n > 0; n--) {
+				for (n = (age - *(float*) (slot + 0x20)); n > 0; n--) {
 					acc = acc - decay_citizen + decay_citizen / acc;
 				}
 				if (acc <= 1.0f) {
@@ -5530,7 +5530,7 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 		/* ahm_InitRandomEntity returned NULL: fall through */
 	}
 	if (slot[2] == 0x15 || slot[2] == 0x16) {
-		InitNewDynastyEntity(slot[2] & 0xff, (void*) mother_id, (unsigned short) arg4,
+		InitNewDynastyEntity(slot[2] & 0xff, (void*) mother_id, arg4,
 		                     slot);
 		return *(unsigned short*) slot;
 	}
@@ -5553,23 +5553,23 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 	}
 	slot[0xd] = slot[0x166] != 0 ? 2 : 1;
 	if (type != 6 && type != 7 && type < 0xa) {
-		slot[0x1b0] = (char) gm_RandomMod(8);
+		slot[0x1b0] = gm_RandomMod(8);
 	}
 	if (arg8 == 2) {
-		slot[9] = (char) gm_RandomMod((unsigned short) arg8);
+		slot[9] = gm_RandomMod(arg8);
 	} else {
-		slot[9] = (char) arg8;
+		slot[9] = arg8;
 	}
 	if (type < 4 || type == 0xb) {
 		if (arg7 != 0) {
 			location = gm_EntityClassCheck(arg7);
 			if (location != 2) {
-				slot[9] = (char) location;
+				slot[9] = location;
 			}
 		} else if (arg6 != 0) {
 			location = gm_IsInRange(arg6);
 			if (location != 2) {
-				slot[9] = (char) location;
+				slot[9] = location;
 			}
 		}
 	}
@@ -5577,9 +5577,9 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 	father = (char*) gm_LookupEntityRecordById(father_id);
 	if (mother == (char*) 0 || father == (char*) 0) {
 		/* no usable parent pair: generate the traits from the type tables */
-		slot[0x164] = (char) arg6;
+		slot[0x164] = arg6;
 		slot[0x166] = 0;
-		slot[0x165] = (char) arg7;
+		slot[0x165] = arg7;
 		n = gm_MapEntityStatRange(arg6 & 0xff);
 		rnd = gm_RandomMod(8) & 0xffff;
 		/* four-way class/rank pick (reference 0x10019228..0x100192b3).
@@ -5617,32 +5617,32 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 		dst = (float*) (slot + 0x88);
 		src = (float*) ((int) g_player_trait_ranges + n * 0x70);
 		for (i = 0xe; i != 0; i--) {
-			dst[0] = (float) (gm_RandomFloat01() * (double) (src[1] - src[0]) +
+			dst[0] = (gm_RandomFloat01() * (double) (src[1] - src[0]) +
 			                  src[0]);
-			dst[2] = (float) ((double) (gm_RandomMod(0xa) & 0xffff) +
+			dst[2] = ((double) (gm_RandomMod(0xa) & 0xffff) +
 			                  g_const_900);
-			dst[1] = (float) ((double) dst[0] * g_const_0_001);
+			dst[1] = ((double) dst[0] * g_const_0_001);
 			src += 2;
 			dst += 3;
 		}
 		*(float*) (slot + 0x124) =
-		    (float) ((gm_RandomFloat01() + g_const_2) *
+		    ((gm_RandomFloat01() + g_const_2) *
 		             g_const_8);
 		*(float*) (slot + 0x128) =
-		    (float) ((double) *(float*) (slot + 0x124) *
+		    ((double) *(float*) (slot + 0x124) *
 		             g_const_0_001);
 		/* symmetric sympathy-matrix init: both [j][id] and [id][j] */
 		for (j = 0; j < 0x300; j++) {
-			*(char*) (g_relationship_matrix_primary + *(unsigned short*) slot + j * 0x300) =
-			    (char) (gm_RandomMod(0x40) - 0x20);
-			*(char*) (g_relationship_matrix_secondary + *(unsigned short*) slot + j * 0x300) = 0;
-			*(char*) (g_relationship_matrix_primary + ((*(unsigned short*) slot * 3) << 8) + j) =
-			    (char) (gm_RandomMod(0x40) - 0x20);
-			*(char*) (g_relationship_matrix_secondary + ((*(unsigned short*) slot * 3) << 8) + j) = 0;
+			*(g_relationship_matrix_primary + *(unsigned short*) slot + j * 0x300) =
+			    (gm_RandomMod(0x40) - 0x20);
+			*(g_relationship_matrix_secondary + *(unsigned short*) slot + j * 0x300) = 0;
+			*(g_relationship_matrix_primary + ((*(unsigned short*) slot * 3) << 8) + j) =
+			    (gm_RandomMod(0x40) - 0x20);
+			*(g_relationship_matrix_secondary + ((*(unsigned short*) slot * 3) << 8) + j) = 0;
 		}
-		slot[0xc] = (char) gm_RandomMod(2);
+		slot[0xc] = gm_RandomMod(2);
 		*(float*) (slot + 0x1d0) =
-		    (float) ((float) gm_RandomFloat01() * 0.5f) +
+		    ((float) gm_RandomFloat01() * 0.5f) +
 		    g_const_0_25;
 		/* Stat modifiers through the second draw belong to this path only:
 		 * the two-parent path's mutual block jumps past them to the shared
@@ -5650,12 +5650,12 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 		 * counters, parent ids and 1000.0f fields already. */
 		if (arg7 != 0 && arg6 == 0) {
 			for (i = 0; i < 5; i++) {
-				slot[0x80 + i] = (char) gm_RandomStatModifier(
+				slot[0x80 + i] = gm_RandomStatModifier(
 				    g_stat_table_30dda[*(unsigned char*) (slot + 0x165) * 6 + i]);
 			}
 		} else {
 			for (i = 0; i < 5; i++) {
-				slot[0x80 + i] = (char) gm_RandomStatModifier(
+				slot[0x80 + i] = gm_RandomStatModifier(
 				    g_stat_table[*(unsigned char*) (slot + 0x164) * 6 + i]);
 			}
 		}
@@ -5669,7 +5669,7 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 		*(int*) (slot + 0x64) = father_id;
 		slot[0x58] = 1;
 		if (father != (char*) 0) {
-			slot[0x58] = (char) (father[0x58] + 1);
+			slot[0x58] = (father[0x58] + 1);
 			for (i = 3; i < 8; i++) {
 				if (*(int*) (father + i * 4 + 0x5c) == -1) {
 					*(int*) (father + i * 4 + 0x5c) = *(int*) (slot + 4);
@@ -5690,24 +5690,24 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 				                   "gm_AllocSpieler(): gm_CurrentHumanFamilyCount overflow", 1);
 				return 0xffff;
 			}
-			*(unsigned short*) (slot + 0x50) = (unsigned short) (n | 0x8000);
+			*(unsigned short*) (slot + 0x50) = (n | 0x8000);
 			gm_CurrentHumanFamilyCount = n + 1;
 		} else if (type >= 0xa) {
 			*(unsigned short*) (slot + 0x50) = 0x7fff;
 		} else {
 			/* Same single-load shape on the other counter (0x100194d8). */
 			location = g_next_family_index;
-			*(unsigned short*) (slot + 0x50) = (unsigned short) location;
+			*(unsigned short*) (slot + 0x50) = location;
 			g_next_family_index = location + 1;
 		}
 		*(int*) (slot + 0x1c) = 0x447a0000; /* 1000.0f */
 		*(float*) (slot + 0x14) =
-		    (float) (gm_RandomQuadratic() * 7.0f) +
+		    (gm_RandomQuadratic() * 7.0f) +
 		    30.0f;
 		*(int*) (slot + 0x20) = 0x41400000; /* 12.0f */
 		*(float*) (slot + 0x10) =
-		    (float) ((double) (*(float*) (slot + 0x1c) * 0.33f) +
-		             (double) (unsigned short) gm_RandomMod((unsigned short) (int) (*(float*) (slot + 0x1c) *
+		    ((double) (*(float*) (slot + 0x1c) * 0.33f) +
+		             (double) (unsigned short) gm_RandomMod((int) (*(float*) (slot + 0x1c) *
 		                                            g_const_0_2)) -
 		             (double) (*(float*) (slot + 0x1c) * 0.1f));
 		*(float*) (slot + 0x18) = *(float*) (slot + 0x1c);
@@ -5766,14 +5766,14 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 
 		rnd01 = gm_RandomFloat01();
 		*(float*) (slot + 0x88 + i * 0xc) =
-		    (float) ((float) (1.0 - rnd01) *
+		    ((float) (1.0 - rnd01) *
 		                 *(float*) (father + 0x88 + i * 0xc) +
 		             rnd01 * *(float*) (mother + 0x88 + i * 0xc));
 		*(float*) (slot + 0x90 + i * 0xc) =
-		    (float) ((double) (gm_RandomMod(0xa) & 0xffff) +
+		    ((double) (gm_RandomMod(0xa) & 0xffff) +
 		             g_const_900);
 		*(float*) (slot + 0x8c + i * 0xc) =
-		    (float) ((double) *(float*) (slot + 0x88 + i * 0xc) *
+		    ((double) *(float*) (slot + 0x88 + i * 0xc) *
 		             g_const_0_001);
 	}
 	/* The reference draws this pair at 0x10018e77, AFTER the 14-iteration
@@ -5781,8 +5781,8 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 	 * its own loop, and that asymmetry is what exposed the difference.
 	 * Defined above the loop, [0x124] pins its schedule across it. */
 	scale = (gm_RandomFloat01() + g_const_2) * g_const_8;
-	*(float*) (slot + 0x124) = (float) scale;
-	*(float*) (slot + 0x128) = (float) (scale * g_const_0_001);
+	*(float*) (slot + 0x124) = scale;
+	*(float*) (slot + 0x128) = (scale * g_const_0_001);
 	/* find the best trait index of each parent (quirky +1 indexing) */
 	best_mother = 0;
 	best_father = 0;
@@ -5803,13 +5803,13 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 	for (i = 0; i < 5; i++) {
 		float weight;
 
-		weight = (float) gm_RandomFloat01();
+		weight = gm_RandomFloat01();
 		if (i == best_father) {
-			slot[0x80 + i] = (char) (
+			slot[0x80 + i] = (
 			    (double) (*(unsigned char*) (father + 0x80 + i) *
 			    0.5f));
 		} else if (i == best_mother) {
-			slot[0x80 + i] = (char) (
+			slot[0x80 + i] = (
 			    (double) (*(unsigned char*) (mother + 0x80 + i) *
 			    0.5f));
 		} else {
@@ -5818,7 +5818,7 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 			 * (double) casts the mother term compiles to fild + fmul [weight]
 			 * and all three arms share the reference's tail fmul (0x10018f5e). */
 			*trait_home = *(unsigned char*) (father + 0x80 + i);
-			slot[0x80 + i] = (char) ((float) ((1.0 - weight) * trait_byte +
+			slot[0x80 + i] = ((float) ((1.0 - weight) * trait_byte +
 			                          *(unsigned char*) (mother + 0x80 + i) * weight) *
 			                         0.5f);
 		}
@@ -5862,24 +5862,24 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 	*(int*) (slot + 0x7c) = 0;
 	if (father[2] == 6 || father[2] == 7 || father[2] == 5) {
 		*(unsigned short*) (slot + 0x50) = *(unsigned short*) (father + 0x50);
-		slot[0x58] = (char) (father[0x58] + 1);
+		slot[0x58] = (father[0x58] + 1);
 		*(int*) (slot + 0x54) = *(int*) (father + 0x54);
 	} else {
 		*(unsigned short*) (slot + 0x50) = *(unsigned short*) (mother + 0x50);
-		slot[0x58] = (char) (mother[0x58] + 1);
+		slot[0x58] = (mother[0x58] + 1);
 		*(int*) (slot + 0x54) = *(int*) (mother + 0x54);
 	}
 	*(int*) (slot + 0x1c) = 0x447a0000; /* 1000.0f */
 	*(float*) (slot + 0x14) =
-	    (float) ((gm_RandomQuadratic() * 7.0f +
+	    ((gm_RandomQuadratic() * 7.0f +
 	              30.0f) *
 	                 g_const_0_6 +
 	             (*(float*) (father + 0x14) + *(float*) (mother + 0x14)) *
 	                 g_const_0_2);
 	*(int*) (slot + 0x20) = 0x41400000; /* 12.0f */
 	*(float*) (slot + 0x10) =
-	    (float) ((double) (*(float*) (slot + 0x1c) * 0.33f) +
-	             (double) (unsigned short) gm_RandomMod((unsigned short) (int) (*(float*) (slot + 0x1c) *
+	    ((double) (*(float*) (slot + 0x1c) * 0.33f) +
+	             (double) (unsigned short) gm_RandomMod((int) (*(float*) (slot + 0x1c) *
 	                                            g_const_0_2)) -
 	             (double) (*(float*) (slot + 0x1c) * 0.1f));
 	*(float*) (slot + 0x18) = *(float*) (slot + 0x1c);
@@ -5890,35 +5890,35 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 	 * (0x100190fc).  A named index local takes the id load directly and adds,
 	 * 2 bytes shorter per loop. */
 	for (j = 0; j < 0x300; j++) {
-		*(char*) (g_relationship_matrix_primary + *(unsigned short*) slot + j * 0x300) =
-		    (char) (gm_RandomMod(0x40) - 0x20);
-		*(char*) (g_relationship_matrix_secondary + *(unsigned short*) slot + j * 0x300) = 0;
-		*(char*) (g_relationship_matrix_primary + ((*(unsigned short*) slot * 3) << 8) + j) =
-		    (char) (gm_RandomMod(0x40) - 0x20);
-		*(char*) (g_relationship_matrix_secondary + ((*(unsigned short*) slot * 3) << 8) + j) = 0;
+		*(g_relationship_matrix_primary + *(unsigned short*) slot + j * 0x300) =
+		    (gm_RandomMod(0x40) - 0x20);
+		*(g_relationship_matrix_secondary + *(unsigned short*) slot + j * 0x300) = 0;
+		*(g_relationship_matrix_primary + ((*(unsigned short*) slot * 3) << 8) + j) =
+		    (gm_RandomMod(0x40) - 0x20);
+		*(g_relationship_matrix_secondary + ((*(unsigned short*) slot * 3) << 8) + j) = 0;
 	}
 	/* mutual sympathy between the new entity and each parent.  The value is a
 	 * char: the reference computes it with `mov cl,0x7f; sub cl,al` and
 	 * stores cl, where an int temporary adds a movsx per store. */
-	*(char*) (g_relationship_matrix_primary + ((*(unsigned short*) slot * 3) << 8) +
+	*(g_relationship_matrix_primary + ((*(unsigned short*) slot * 3) << 8) +
 	          *(unsigned short*) mother) =
-	    (char) (0x7f - gm_RandomMod(0x20));
-	*(char*) (g_relationship_matrix_primary + ((*(unsigned short*) mother * 3) << 8) +
+	    (0x7f - gm_RandomMod(0x20));
+	*(g_relationship_matrix_primary + ((*(unsigned short*) mother * 3) << 8) +
 	          *(unsigned short*) slot) =
-	    (char) (0x7f - gm_RandomMod(0x20));
-	*(char*) (g_relationship_matrix_primary + ((*(unsigned short*) slot * 3) << 8) +
+	    (0x7f - gm_RandomMod(0x20));
+	*(g_relationship_matrix_primary + ((*(unsigned short*) slot * 3) << 8) +
 	          *(unsigned short*) father) =
-	    (char) (0x7f - gm_RandomMod(0x20));
-	*(char*) (g_relationship_matrix_primary + ((*(unsigned short*) father * 3) << 8) +
+	    (0x7f - gm_RandomMod(0x20));
+	*(g_relationship_matrix_primary + ((*(unsigned short*) father * 3) << 8) +
 	          *(unsigned short*) slot) =
-	    (char) (0x7f - gm_RandomMod(0x20));
+	    (0x7f - gm_RandomMod(0x20));
 draw_tail:
 	gm_RandomMod(0x10);
-	age = (float) *(unsigned short*) (slot + 0xa);
+	age = *(unsigned short*) (slot + 0xa);
 	if (age > *(float*) (slot + 0x20)) {
 		acc = *(float*) (slot + 0x14);
 		decay = *(float*) (slot + 0x1c);
-		for (n = (int) (age - *(float*) (slot + 0x20)); n > 0; n--) {
+		for (n = (age - *(float*) (slot + 0x20)); n > 0; n--) {
 			decay = decay - acc + acc / decay;
 		}
 		if (decay <= 1.0f) {
@@ -5934,7 +5934,7 @@ draw_tail:
 		 * with lea and stores separately (0x10019619..0x1001962a); an
 		 * indexed `+= 0x2a` folds into one add byte ptr, 10 bytes shorter */
 		stat = slot + 0x82 + rnd;
-		*stat = (char) (*stat + 0x2a);
+		*stat = (*stat + 0x2a);
 	}
 	if (idx == 0xffff) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x286c, "gm_AllocSpieler: bug",
@@ -5956,7 +5956,7 @@ int gm_AmountToUnits(int amount, unsigned char type)
 
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_AmountToUnits(): enter", 1);
-	return (int) ((float) amount / g_spiel_space_fill[*(unsigned short*) &g_entity_slot_table[type * 189] - 61] + 0.5);
+	return ((float) amount / g_spiel_space_fill[*(unsigned short*) &g_entity_slot_table[type * 189] - 61] + 0.5);
 }
 #endif
 
@@ -6068,7 +6068,7 @@ double eval_ObjektPreis2Credits(int entity_index, int param2)
 	double p2_wide;
 	double acc;
 
-	entity = (char*) g_item_def_table + entity_index * 0x41;
+	entity = g_item_def_table + entity_index * 0x41;
 	if (*(int*) (entity + 0x38) != 0) {
 		double cached;
 		volatile int* p2_alias;
@@ -6083,7 +6083,7 @@ double eval_ObjektPreis2Credits(int entity_index, int param2)
 		p2_alias = (volatile int*) &param2;
 		*p2_alias = param2 & 0xff;
 		kind = *(volatile char*) (entity + 0x21);
-		cached = cached * (int) *p2_alias;
+		cached = cached * *p2_alias;
 		cached = cached * g_const_0_01;
 		if (kind == 3) {
 			cached = cached * g_const_1_5;
@@ -6096,18 +6096,18 @@ double eval_ObjektPreis2Credits(int entity_index, int param2)
 	   alias keeps it memory-resident, so msvc6 emits `fild qword` on the homed
 	   numerator followed by `fidiv <mem>` rather than fild + fdivrp.
 	   See docs/msvc6-c-shapes.md. */
-	quot = (double) (unsigned int) *(volatile int*) (entity + 0x22);
+	quot = (unsigned int) *(volatile int*) (entity + 0x22);
 	divisor = (*(unsigned short*) (entity + 0x36) == 0) + *(unsigned short*) (entity + 0x36);
 	divisor_ptr = &divisor;
 	quot = quot / *divisor_ptr;
-	quot_f = (float) quot;
+	quot_f = quot;
 	min_val = *(int*) (entity_index * 4 + (int) g_minimum_manufacturer);
 	record = g_entity_type_table + min_val * 0x24d;
 	if (min_val != 0) {
 		mod_value = g_const_0_0;
 		for (i = 0; i < 2; i++) {
 			weight = *(unsigned char*) (record + i + 0x233);
-			mod_value = (float) ((double) weight * g_const_896_0 * g_const_1_over_720 + mod_value);
+			mod_value = ((double) weight * g_const_896_0 * g_const_1_over_720 + mod_value);
 		}
 	} else {
 		mod_value = 4.0f;
@@ -6123,9 +6123,9 @@ double eval_ObjektPreis2Credits(int entity_index, int param2)
 	   A double copy (`acc = quot`) adds a copy node the hold waits on and
 	   puts the compare after the `fstp`; scaling `mod_value` instead leaves
 	   the fetch behind the compare.  The float rounding emits no code. */
-	quot_f = (float) (quot_f * ((double) mod_value * g_const_half));
+	quot_f = (quot_f * ((double) mod_value * g_const_half));
 	value = quot_f;
-	if (*(char*) entity == 0x17) {
+	if (*entity == 0x17) {
 		mod_value = value;
 		return (float) ((double) mod_value * g_const_2_2);
 	}
@@ -6151,12 +6151,12 @@ double eval_ObjektPreis2Credits(int entity_index, int param2)
 			slot_v = (volatile int*) &slot;
 			sub = &quot;
 			*sub = eval_ObjektPreis2Credits(comp, param2);
-			*slot_p = (int) ingredient_cursor[-4];
+			*slot_p = ingredient_cursor[-4];
 			*sub = *sub * *slot_p;
-			*slot_v = (int) *(unsigned short*) (entity + 0x36);
+			*slot_v = *(unsigned short*) (entity + 0x36);
 			*sub = *sub / *slot_v;
 			*sub = *sub + value;
-			value = (float) *sub;
+			value = *sub;
 		}
 		i++;
 		ingredient_cursor++;
@@ -6171,7 +6171,7 @@ double eval_ObjektPreis2Credits(int entity_index, int param2)
 	   frame does not grow another slot. */
 	p2_home = &param2;
 	mod_value = value;
-	*(int*) (entity + 0x38) = (int) (mod_value * g_const_0_06875);
+	*(int*) (entity + 0x38) = (mod_value * g_const_0_06875);
 	*p2_home = param2 & 0xff;
 	p2_wide = *p2_home;
 	acc = p2_wide;
@@ -6216,7 +6216,7 @@ float gm_GetHappinessFactor(int slot)
 	if (v <= g_const_42_0) {
 		return 1.0f;
 	}
-	return (float) (v * (1.0 / 1008.0) + 1.0);
+	return (v * (1.0 / 1008.0) + 1.0);
 }
 
 /* Client-only (TL 0x50bc10, discarded): formats amount of item type in trade units as
@@ -6240,7 +6240,7 @@ void gm_FormatPrice(int amount, unsigned char type, char* out)
 			if (units >= 1000) {
 				itoa(units, digits, 10);
 				k = -1;
-				len = (int) ((strlen(digits) - 1) * (1.0f / 3) + strlen(digits));
+				len = ((strlen(digits) - 1) * (1.0f / 3) + strlen(digits));
 				i = strlen(digits);
 				if (i >= 0) {
 					p = text + len;
@@ -6263,7 +6263,7 @@ void gm_FormatPrice(int amount, unsigned char type, char* out)
 		if (units >= 1000) {
 			itoa(units, digits, 10);
 			k = -1;
-			len = (int) ((strlen(digits) - 1) * (1.0f / 3) + strlen(digits));
+			len = ((strlen(digits) - 1) * (1.0f / 3) + strlen(digits));
 			i = strlen(digits);
 			if (i >= 0) {
 				p = text + len;
@@ -6389,7 +6389,7 @@ int gm_ListGuildHouses(char* player, void** out)
 			}
 			n++;
 		}
-		house = (char*) gm_NextEntityQueryMatch();
+		house = gm_NextEntityQueryMatch();
 	}
 	return n;
 }
@@ -6452,7 +6452,7 @@ int gm_GetBuildingWorth(unsigned char* building, int* out)
 	type = (unsigned char*) g_entity_type_table + building[0] * 0x24d;
 	v = g_const_0_0;
 	if (*(unsigned short*) (building + 0x27) != 0xffff) {
-		v = (float) gm_CalcPersonWealth(*(unsigned short*) (building + 0x27));
+		v = gm_CalcPersonWealth(*(unsigned short*) (building + 0x27));
 		if (2048000.0f < v) {
 			v = 2048000.0f;
 		}
@@ -6466,19 +6466,19 @@ int gm_GetBuildingWorth(unsigned char* building, int* out)
 	if (g_const_0_0 > v) {
 		v = g_const_0_0;
 	}
-	out[0] = (int) v;
+	out[0] = v;
 	sum = 0;
 	store = (char*) gm_ff_Objekt(*(int*) (building + 0x5d), 2, 6, 0, 0x2a);
 	if (store != 0) {
-		for (e = gm_ff_Objekt(*(int*) (store + 0x14), 1, 5); e != 0; e = (unsigned short*) gm_NextEntityQueryMatch()) {
-			c = (int) (gm_GetMsgField(store, (char*) e) * 0.3);
+		for (e = gm_ff_Objekt(*(int*) (store + 0x14), 1, 5); e != 0; e = gm_NextEntityQueryMatch()) {
+			c = (gm_GetMsgField(store, (char*) e) * 0.3);
 			if (c < 1) {
 				c = 1;
 			}
 			sum += (float) eval_ObjektPreis2Credits(*e, 100) * c;
 		}
 	}
-	out[1] = (int) sum;
+	out[1] = sum;
 	return 0;
 }
 
@@ -6498,7 +6498,7 @@ int gm_SumProductPoints(unsigned char* building, int kind, int scaled)
 		}
 	}
 	if (scaled) {
-		return (int) (sum * (gm_GetEntityMood((char*) building) * 0.01) + 0.5);
+		return (sum * (gm_GetEntityMood((char*) building) * 0.01) + 0.5);
 	}
 	return sum;
 }
@@ -6538,9 +6538,9 @@ int gm_DaytimeMinutesBetween(char* from, char* to)
 	*(int*) (cur + 8) = *(int*) (from + 8);
 	*(short*) (cur + 0xc) = *(short*) (from + 0xc);
 	if (*(int*) cur < *(int*) to) {
-		m = (float) (*(unsigned short*) (cur + 4) * 60 + *(int*) (cur + 6));
+		m = (*(unsigned short*) (cur + 4) * 60 + *(int*) (cur + 6));
 		m = m < 360.0f ? 360.0f : (m > 1380.0f ? 1380.0f : m);
-		total = (int) (1380.0f - (int) m);
+		total = (1380.0f - (int) m);
 		(*(int*) cur)++;
 		sim_SetSyncParams(cur, 6, 0, 0);
 	}
@@ -6548,12 +6548,12 @@ int gm_DaytimeMinutesBetween(char* from, char* to)
 		total = 0;
 	}
 	for (days = *(int*) to - *(int*) cur; days > 0; days--) {
-		total = (int) (total + 1020.0f);
+		total = (total + 1020.0f);
 	}
-	m = (float) (*(unsigned short*) (to + 4) * 60 + *(int*) (to + 6));
+	m = (*(unsigned short*) (to + 4) * 60 + *(int*) (to + 6));
 	m = m < 360.0f ? 360.0f : (m > 1380.0f ? 1380.0f : m);
 	total += (int) m;
-	m = (float) (*(unsigned short*) (cur + 4) * 60 + *(int*) (cur + 6));
+	m = (*(unsigned short*) (cur + 4) * 60 + *(int*) (cur + 6));
 	m = m < 360.0f ? 360.0f : (m > 1380.0f ? 1380.0f : m);
 	return total - (int) m;
 }
@@ -6578,7 +6578,7 @@ int gm_GetBuildingStock(char* building, void* stock, int producers)
 	unsigned short* e;
 	char* def;
 
-	out = (STOCK*) stock;
+	out = stock;
 	memset(out, 0, sizeof(STOCK));
 	if (gm_ff_Objekt(*(int*) (building + 0x5d), 1, 0, 0xfd) == 0) {
 		return 0;
@@ -6604,7 +6604,7 @@ int gm_GetBuildingStock(char* building, void* stock, int producers)
 			out->max = (unsigned char) store[0x1c];
 		}
 	}
-	for (e = gm_ff_Objekt(*(int*) (store + 0x14), 1, 5); e != 0; e = (unsigned short*) gm_NextEntityQueryMatch()) {
+	for (e = gm_ff_Objekt(*(int*) (store + 0x14), 1, 5); e != 0; e = gm_NextEntityQueryMatch()) {
 		def = g_item_def_table + *e * 0x41;
 		if (((*def == 0x17 || *def == 0x25) && producers) || (*def != 0x17 && *def != 0x25 && !producers) ||
 		    *(unsigned short*) store == 0x116) {
@@ -6634,7 +6634,7 @@ int gm_GetBuildingFoodStock(char* building, void* stock, int producers)
 	unsigned short* e;
 	char* def;
 
-	out = (STOCK*) stock;
+	out = stock;
 	memset(out, 0, sizeof(STOCK));
 	if (gm_ff_Objekt(*(int*) (building + 0x5d), 1, 0, 0xfd) == 0) {
 		return 0;
@@ -6660,7 +6660,7 @@ int gm_GetBuildingFoodStock(char* building, void* stock, int producers)
 			out->max = (unsigned char) store[0x1c];
 		}
 	}
-	for (e = gm_ff_Objekt(*(int*) (store + 0x14), 1, 5); e != 0; e = (unsigned short*) gm_NextEntityQueryMatch()) {
+	for (e = gm_ff_Objekt(*(int*) (store + 0x14), 1, 5); e != 0; e = gm_NextEntityQueryMatch()) {
 		def = g_item_def_table + *e * 0x41;
 		if ((*def == 0x17 && producers) || (*def != 0x17 && !producers)) {
 			out->vals[out->n] = gm_GetMsgField(store, (char*) e);
@@ -6724,7 +6724,7 @@ int gm_SumBuildingProductionValues(char* obj, int param2)
 	int q_slot;
 	char* comp_record;
 
-	record = (char*) g_entity_type_table + (unsigned char) obj[0] * 0x24d;
+	record = g_entity_type_table + (unsigned char) obj[0] * 0x24d;
 	total = *(int*) (record + 0x249) * 0xf00;
 	query_result = NULL;
 	have_query = 0;
@@ -6735,16 +6735,16 @@ int gm_SumBuildingProductionValues(char* obj, int param2)
 		if (comp == 0) {
 			break;
 		}
-		comp_record = (char*) g_item_def_table + (comp & 0x7fff) * 0x41;
+		comp_record = g_item_def_table + (comp & 0x7fff) * 0x41;
 		if (have_query == 0) {
 			if (*comp_record == 2 || *comp_record == 6) {
 				query_result = gm_ff_Objekt(*(int*) (obj + 0x5d), 1, 0, comp & 0x7fff);
 				if (query_result != NULL) {
 					q_slot = *query_result;
-					total = (int) (eval_ObjektPreis2Credits(q_slot, *(unsigned char*) ((char*) query_result + 0x12)) + (double) total);
+					total = (eval_ObjektPreis2Credits(q_slot, *(unsigned char*) ((char*) query_result + 0x12)) + (double) total);
 					if (i < 0x3f) {
 						next_comp = *comp_ptr;
-						if (((char*) g_item_def_table)[(next_comp & 0x7fff) * 0x41] != 2 && ((char*) g_item_def_table)[(next_comp & 0x7fff) * 0x41] != 6) {
+						if ((g_item_def_table)[(next_comp & 0x7fff) * 0x41] != 2 && (g_item_def_table)[(next_comp & 0x7fff) * 0x41] != 6) {
 							have_query = 1;
 						}
 					}
@@ -6753,11 +6753,11 @@ int gm_SumBuildingProductionValues(char* obj, int param2)
 		} else if (query_result != NULL) {
 			sub = gm_ff_Objekt(*(int*) ((char*) query_result + 0x14), 1, 0, comp & 0x7fff);
 			if (sub != NULL) {
-				total = (int) (eval_ObjektPreis2Credits(*sub, *(unsigned char*) ((char*) sub + 0x12)) + (double) total);
+				total = (eval_ObjektPreis2Credits(*sub, *(unsigned char*) ((char*) sub + 0x12)) + (double) total);
 			}
 			if (i < 0x3f) {
 				next_comp = *comp_ptr;
-				if (((char*) g_item_def_table)[(next_comp & 0x7fff) * 0x41] == 2 || ((char*) g_item_def_table)[(next_comp & 0x7fff) * 0x41] == 6) {
+				if ((g_item_def_table)[(next_comp & 0x7fff) * 0x41] == 2 || (g_item_def_table)[(next_comp & 0x7fff) * 0x41] == 6) {
 					have_query = 0;
 				}
 			}
@@ -6765,7 +6765,7 @@ int gm_SumBuildingProductionValues(char* obj, int param2)
 		i++;
 		comp_ptr++;
 	}
-	return (int) ((param2 * g_const_0_01) * total);
+	return ((param2 * g_const_0_01) * total);
 }
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
@@ -6788,7 +6788,7 @@ int gm_GetTypeProductValue(int type_index)
 		}
 		item = g_item_def_table + (w & 0x7fff) * 0x40 + (w & 0x7fff);
 		if (w & 0x8000) {
-			total = (int) (eval_ObjektPreis2Credits(*(unsigned char*) item, 100) + total);
+			total = (eval_ObjektPreis2Credits(*(unsigned char*) item, 100) + total);
 		}
 	}
 	return total;
@@ -6803,7 +6803,7 @@ int gm_AccumulateTyped2(char* entity)
 	int result;
 	unsigned int idx;
 	sum = 0;
-	idx = (unsigned int) (unsigned char) g_current_season * 189;
+	idx = (unsigned int) g_current_season * 189;
 	result = (int) gm_ff_Objekt(
 	    *(int*) (entity + 0x178), 1, 0, (int) (unsigned short) g_entity_slot_table[idx]);
 	if (result) {
@@ -6832,7 +6832,7 @@ int gm_SumTreasury(char* entity)
 	if (r) {
 		do {
 			sum += *(int*) (r + 0xe);
-			r = (char*) gm_NextEntityQueryMatch();
+			r = gm_NextEntityQueryMatch();
 		} while (r);
 	}
 	return sum;
@@ -6875,7 +6875,7 @@ int gm_SumSlotTreasury(int slot)
 	if (r) {
 		do {
 			sum += *(int*) (r + 0xe);
-			r = (char*) gm_NextEntityQueryMatch();
+			r = gm_NextEntityQueryMatch();
 		} while (r);
 	}
 	return sum;
@@ -6895,7 +6895,7 @@ int gm_EntityQuerySum(int arg1)
 		query_result = gm_ff_Objekt(*(int*) ((char*) head + 0x14), 1, 5);
 		if (query_result != NULL) {
 			do {
-				sum = (int) (eval_ObjektPreis2Credits(*(unsigned short*) query_result, *(unsigned char*) ((char*) query_result + 0x12)) + (double) sum);
+				sum = (eval_ObjektPreis2Credits(*query_result, *(unsigned char*) ((char*) query_result + 0x12)) + (double) sum);
 				query_result = gm_NextEntityQueryMatch();
 			} while (query_result != NULL);
 		}
@@ -6993,7 +6993,7 @@ int gm_EntityAccumulate(void* entity)
 
 	entity_id = *(int*) ((int) entity + 6);
 	while (entity_id != -1) {
-		result = gm_ResolveEntityById((void**) &entity, &static_ent, &existing_ent, entity_id);
+		result = gm_ResolveEntityById(&entity, &static_ent, &existing_ent, entity_id);
 		if (result == 0) {
 			return 0;
 		}
@@ -7022,7 +7022,7 @@ int gm_CalcPersonWealth(unsigned short raw_idx)
 	int slot;
 	int ent;
 	int total;
-	idx = (unsigned short) raw_idx;
+	idx = raw_idx;
 	if (idx >= 0x300) {
 		return -1;
 	}
@@ -7034,7 +7034,7 @@ int gm_CalcPersonWealth(unsigned short raw_idx)
 	ent = (int) gm_StartFilteredEntitySearch(1, 3, (int) idx);
 	if (ent) {
 		do {
-			total += gm_SumBuildingProductionValues((char*) ent, (int) *(signed char*) (ent + 0x5c));
+			total += gm_SumBuildingProductionValues((char*) ent, *(signed char*) (ent + 0x5c));
 			total += gm_EntityQuerySum(ent);
 			ent = (int) gm_FindNextFilteredEntity();
 		} while (ent);
@@ -7095,15 +7095,15 @@ int gm_CalcFortuneTax(int fortune, int rate)
 		}
 	}
 	if (rate == 1) {
-		tax = (int) (fortune * 0.05f);
+		tax = (fortune * 0.05f);
 	}
 	else if (rate == 2) {
-		tax = (int) (fortune * 0.1f);
+		tax = (fortune * 0.1f);
 	}
 	else if (rate == 3) {
-		tax = (int) (fortune * 0.15f);
+		tax = (fortune * 0.15f);
 	}
-	return (int) (tax + 0.5);
+	return (tax + 0.5);
 }
 
 /* Client-only (TL 0x50de80, discarded): a building's workshop store (0x1dd): its +0x1c capacity and per
@@ -7125,7 +7125,7 @@ int gm_GetWorkshopStock(char* building, void* stock)
 	char* store;
 	unsigned short* e;
 
-	out = (STOCK*) stock;
+	out = stock;
 	memset(out, 0, sizeof(STOCK));
 	store = (char*) gm_ff_Objekt(*(int*) (building + 0x14), 1, 0, 0x1dd);
 	if (store == 0) {
@@ -7140,8 +7140,8 @@ int gm_GetWorkshopStock(char* building, void* stock)
 		out->val_sum += *(int*) ((char*) e + 0xe);
 		out->ids[out->n] = *e;
 		out->n++;
-		out->value = (int) (eval_ObjektPreis2Credits(*e, 100) * *(int*) ((char*) e + 0xe) + out->value);
-		e = (unsigned short*) gm_NextEntityQueryMatch();
+		out->value = (eval_ObjektPreis2Credits(*e, 100) * *(int*) ((char*) e + 0xe) + out->value);
+		e = gm_NextEntityQueryMatch();
 	}
 	out->store = store;
 	return 1;
@@ -7206,7 +7206,7 @@ int gm_eval_SlotVoll(char* obj, int item_id, int requested)
 	int q_id;
 
 	pkt = obj;
-	ent = (char*) gm_EntityAccumulate((void*) pkt);
+	ent = (char*) gm_EntityAccumulate(pkt);
 	if (ent == NULL) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x31de, "gm_eval_SlotVoll(): Lager ist in keinem Geb\344ude", 1);
 		return 0;
@@ -7215,13 +7215,13 @@ int gm_eval_SlotVoll(char* obj, int item_id, int requested)
 	size = compute_size(pkt, item_id);
 	query_result = gm_ff_Objekt(*(int*) (pkt + 0x14), 1, 0, item_id);
 	if (query_result != NULL) {
-		msg_field = gm_GetMsgField(pkt, (char*) query_result);
+		msg_field = gm_GetMsgField(pkt, query_result);
 		if (size - msg_field > requested) {
 			return requested;
 		}
 		return size - msg_field;
 	}
-	record = (char*) g_item_def_table + item_id * 0x41;
+	record = g_item_def_table + item_id * 0x41;
 	if (is_cat2) {
 		is_producer = (*record == 0x17);
 	} else {
@@ -7237,7 +7237,7 @@ int gm_eval_SlotVoll(char* obj, int item_id, int requested)
 		if (query_result != NULL) {
 			do {
 				q_id = *(unsigned short*) query_result;
-				record = (char*) g_item_def_table + q_id * 0x41;
+				record = g_item_def_table + q_id * 0x41;
 				if (is_cat2) {
 					if (is_producer) {
 						if (*record == 0x17) {
@@ -7314,7 +7314,7 @@ int gm_eval_SlotVoll(char* obj, int item_id, int requested)
 	int q_id;
 
 	pkt = obj;
-	ent = (char*) gm_EntityAccumulate((void*) pkt);
+	ent = (char*) gm_EntityAccumulate(pkt);
 	if (ent == NULL) {
 		return 0;
 	}
@@ -7322,7 +7322,7 @@ int gm_eval_SlotVoll(char* obj, int item_id, int requested)
 	size = gm_GetStorageSlotCapacity(pkt, item_id);
 	query_result = gm_QueryEntities(*(int*) (pkt + 0x14), 1, 0, item_id);
 	if (query_result != NULL) {
-		msg_field = gm_GetMsgField(pkt, (char*) query_result);
+		msg_field = gm_GetMsgField(pkt, query_result);
 		if (size - msg_field > requested) {
 			return requested;
 		}
@@ -7412,7 +7412,7 @@ int gm_GetStoreRoom(char* store, int item, int limit)
 		return free_room > limit ? limit : free_room;
 	}
 	n = 0;
-	for (entry = (char*) gm_ff_Objekt(*(int*) (store + 0x14), 1, 5); entry != 0; entry = (char*) gm_NextEntityQueryMatch()) {
+	for (entry = (char*) gm_ff_Objekt(*(int*) (store + 0x14), 1, 5); entry != 0; entry = gm_NextEntityQueryMatch()) {
 		n++;
 	}
 	if (n >= (unsigned char) store[0x1c]) {
@@ -7459,7 +7459,7 @@ int gm_CheckInventoryCapacity(char* obj, int entity_index, int requested)
 	list[5] = 0x20;
 	list[6] = 0x27;
 	list[7] = 0;
-	entity = (char*) g_item_def_table + entity_index * 0x41;
+	entity = g_item_def_table + entity_index * 0x41;
 	if (*entity == 9) {
 		return requested;
 	}
@@ -7494,7 +7494,7 @@ int gm_CheckInventoryCapacity(char* obj, int entity_index, int requested)
 		query_result = gm_ff_Objekt(*(int*) (obj + 0x178), 1, 5);
 		if (query_result != NULL) {
 			do {
-				if (*(char*) ((char*) g_item_def_table + *(unsigned short*) query_result * 0x41) != 9) {
+				if (*(g_item_def_table + *(unsigned short*) query_result * 0x41) != 9) {
 					count++;
 				}
 				query_result = gm_NextEntityQueryMatch();

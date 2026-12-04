@@ -318,14 +318,14 @@ SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 	sleep_count = 0;
 #endif
 
-	module_path = (char*) g_module_path;
+	module_path = g_module_path;
 	GetModuleFileNameA(0, module_path, 0x104);
 	ini_tail = strrchr(module_path, 0x5c);
 	*(unsigned int*) (ini_tail + 0) = *(unsigned int*) "\\game.ini";
 	*(unsigned int*) (ini_tail + 4) = *(unsigned int*) ("\\game.ini" + 4);
 	*(unsigned short*) (ini_tail + 8) = *(unsigned short*) ("\\game.ini" + 8);
 
-	srv_ListenPort = (int) GetPrivateProfileIntA("Config", "Port", 0x1d6b, module_path);
+	srv_ListenPort = GetPrivateProfileIntA("Config", "Port", 0x1d6b, module_path);
 	srv_MaxPlayers = 2;
 	GetPrivateProfileStringA(
 		"General",
@@ -348,7 +348,7 @@ SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 	}
 
 	srv_Init();
-	sprintf(log_buffer, "Waiting for %li Connection(s)\n", *(int*) &srv_MaxPlayers);
+	sprintf(log_buffer, "Waiting for %li Connection(s)\n", *&srv_MaxPlayers);
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x131, log_buffer, 1);
 
 	srand(timeGetTime());
@@ -357,7 +357,7 @@ SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 #endif
 	phase_complete = 0;
 	while (phase_complete == 0) {
-		if (*(int*) &srv_ShutdownRequested != 0) {
+		if (*&srv_ShutdownRequested != 0) {
 			break;
 		}
 		connected_players = 0;
@@ -386,7 +386,7 @@ SERVER_THREAD_RET SERVER_THREAD_CC ServerMainThread(void* lpThreadParameter)
 	lobby_check_announce:
 		now_tick = timeGetTime();
 		if ((3000 < now_tick - last_announce_tick) || phase_complete) {
-			*((unsigned char*) startup_cfg_words + 0x27) = (unsigned char) connected_players;
+			*((unsigned char*) startup_cfg_words + 0x27) = connected_players;
 			SendBroadcastPacket((unsigned char*) 0x3039, (int) startup_cfg_words);
 			last_announce_tick = timeGetTime();
 		}
@@ -447,7 +447,7 @@ send_start_commands:
 			cmd_buffer_primary[3] = 0xff;
 			*(unsigned int*) (cmd_buffer_primary + 4) = 0xffffffff;
 			*(unsigned int*) (cmd_buffer_primary + 0xc) = 0;
-			cmd_buffer_primary[0x10] = (unsigned char) ((((host_flags_word & 8) != 0) ? 9 : 2));
+			cmd_buffer_primary[0x10] = ((((host_flags_word & 8) != 0) ? 9 : 2));
 			if (srv_PutConnSCommand(player_slot, cmd_buffer_primary) == -1) {
 				goto cleanup_and_exit;
 			}
@@ -457,7 +457,7 @@ send_start_commands:
 			*(unsigned int*) (cmd_buffer_primary + 4) = 0xffffffff;
 			*(unsigned int*) (cmd_buffer_primary + 0xc) = 0;
 			cmd_buffer_primary[0x10] = 7;
-			*(unsigned int*) (cmd_buffer_primary + 0x11) = (unsigned int) i;
+			*(unsigned int*) (cmd_buffer_primary + 0x11) = i;
 			i = i + 1;
 			if (srv_PutConnSCommand(player_slot, cmd_buffer_primary) == -1) {
 				goto cleanup_and_exit;
@@ -469,7 +469,7 @@ send_start_commands:
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x1ca, "Receiving Data\n", 1);
 	phase_complete = 0;
 	while (phase_complete == 0) {
-		if (*(int*) &srv_ShutdownRequested != 0) {
+		if (*&srv_ShutdownRequested != 0) {
 			break;
 		}
 
@@ -509,7 +509,7 @@ send_start_commands:
 	sleep_count = 0;
 #endif
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x1f9, "Initializing Client(s)\n", 1);
-	if ((*(unsigned char*) &g_host_flags & 4) == 0) {
+	if ((*&g_host_flags & 4) == 0) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x1ff, "Sending data...", 1);
 		phase_complete = 0;
 		while (phase_complete == 0) {
@@ -583,7 +583,7 @@ send_start_commands:
 	}
 
 	m_FreeTracked(*(void**) &g_download_buffer);
-	host_flags = *(unsigned char*) &g_host_flags;
+	host_flags = *&g_host_flags;
 
 	/* the reference stores 0x101deae8 before 0x101deac0 (0x10009931,
 	 * 0x10009937); the store order follows the source order here */
@@ -645,8 +645,8 @@ send_start_commands:
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x2a8, "Let's go!\n", 1);
 
 	for (;;) {
-		if (*(int*) &srv_ShutdownRequested != 0) {
-			*(int*) &srv_ShutdownRequested = 0;
+		if (*&srv_ShutdownRequested != 0) {
+			*&srv_ShutdownRequested = 0;
 #if defined(REBREW_SERVERDE)
 			return;
 #else
@@ -691,21 +691,21 @@ send_start_commands:
 		} while ((int) player_slot < (int) (g_connections + 0x1321320));
 
 	check_transfer_state:
-		if (*(int*) &g_players_synced == 0) {
+		if (*&g_players_synced == 0) {
 			if (phase_complete) {
 				goto game_loop_network_io;
 			}
 
-			*(int*) &g_players_synced = 1;
+			*&g_players_synced = 1;
 			player_slot = (unsigned int*) g_connections;
 			do {
 				if ((*player_slot != 0) && ((*player_slot & 0x20) == 0)) {
-					*(int*) &g_players_synced = 0;
+					*&g_players_synced = 0;
 				}
 				player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
 			} while ((int) player_slot < (int) (g_connections + 0x1321320));
 
-			if (*(int*) &g_players_synced == 0) {
+			if (*&g_players_synced == 0) {
 				goto game_loop_network_io;
 			}
 
@@ -716,9 +716,9 @@ send_start_commands:
 				}
 				player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
 			} while ((int) player_slot < (int) (g_connections + 0x1321320));
-			*(unsigned int*) &g_next_tick_time = current_tick;
+			*&g_next_tick_time = current_tick;
 		}
-		else if (phase_complete || (*(unsigned int*) &g_next_tick_time > current_tick)) {
+		else if (phase_complete || (*&g_next_tick_time > current_tick)) {
 			goto game_loop_network_io;
 		}
 
@@ -749,7 +749,7 @@ send_start_commands:
 			player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
 		} while ((int) player_slot < (int) (g_connections + 0x1321320));
 
-		if (*(unsigned short*) &g_current_hour >= 0x17) {
+		if (*&g_current_hour >= 0x17) {
 			phase_complete = 1;
 			player_slot = (unsigned int*) g_connections;
 			do {
@@ -769,7 +769,7 @@ send_start_commands:
 					if (srv_PutConnSCommand(player_slot, cmd_buffer_secondary) == -1) {
 						goto cleanup_and_exit;
 					}
-					*(int*) &g_players_synced = 0;
+					*&g_players_synced = 0;
 				}
 				player_slot = (unsigned int*) ((char*) player_slot + 0x264264);
 			} while ((int) player_slot < (int) (g_connections + 0x1321320));
@@ -779,7 +779,7 @@ send_start_commands:
 			sim_SetSyncParams(&gm_CurrentYear, 6, 0, 0);
 		}
 
-		*(unsigned int*) &g_next_tick_time += *(unsigned int*) &g_game_speed_value;
+		*&g_next_tick_time += *(unsigned int*) &g_game_speed_value;
 
 	game_loop_network_io:
 		if ((unsigned int) srv_LoadBuf() == 0xffffffff) {
@@ -827,12 +827,12 @@ int srv_Init(void)
 	}
 	gm_KillAllSpieler();
 	srv_InitBuildingTypeTable();
-	g_net_socket = srv_CreateListenSocket(*(int*) &srv_ListenPort);
+	g_net_socket = srv_CreateListenSocket(*&srv_ListenPort);
 	if (g_net_socket == -1) {
 		LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 0x3db, "***ERROR: Initialization of Socket failed!\n", 1);
 		goto srv_done;
 	}
-	*(int*) &g_players_synced = 0;
+	*&g_players_synced = 0;
 srv_done:
 	;
 }
@@ -1149,13 +1149,13 @@ int srv_ReceivePacketHeader(unsigned int* conn)
 		n = *(volatile int*) &conn;
 	}
 
-	*(unsigned short*) ((char*) conn + 0x14a) = (unsigned short) (*(unsigned short*) ((char*) conn + 0x14a) + n);
+	*(unsigned short*) ((char*) conn + 0x14a) = (*(unsigned short*) ((char*) conn + 0x14a) + n);
 	if (*(unsigned short*) ((char*) conn + 0x14a) < 3)
 		return 0;
 
 	n = recv_fn(*(unsigned int*) ((char*) conn + 0x14),
 		    (char*) conn + 0x18 + *(unsigned short*) ((char*) conn + 0x14a),
-		    (unsigned short) *(unsigned short*) ((char*) conn + 0x19) - *(unsigned short*) ((char*) conn + 0x14a), 0);
+		    *(unsigned short*) ((char*) conn + 0x19) - *(unsigned short*) ((char*) conn + 0x14a), 0);
 	if (n == 0) {
 		if (*(unsigned int*) ((char*) conn + 0x150) >= GetTickCount())
 			return 0;
@@ -1172,7 +1172,7 @@ int srv_ReceivePacketHeader(unsigned int* conn)
 		return -1;
 	}
 
-	*(unsigned short*) ((char*) conn + 0x14a) = (unsigned short) (*(unsigned short*) ((char*) conn + 0x14a) + n);
+	*(unsigned short*) ((char*) conn + 0x14a) = (*(unsigned short*) ((char*) conn + 0x14a) + n);
 	*(unsigned int*) ((char*) conn + 0x150) = GetTickCount() + 0x493e0;
 	if (*(unsigned short*) ((char*) conn + 0x14a) == *(unsigned short*) ((char*) conn + 0x19)) {
 		unsigned int flags;
@@ -1181,7 +1181,7 @@ int srv_ReceivePacketHeader(unsigned int* conn)
 		 * volatile clear pins it between the load and the OR. */
 		flags = *(volatile unsigned int*) conn;
 		*(volatile unsigned short*) ((char*) conn + 0x14a) = 0;
-		*(unsigned int*) conn = flags | 0x80;
+		*conn = flags | 0x80;
 	}
 	return 0;
 }/* Sends queued data to a client socket. Transmits buffered
@@ -1372,14 +1372,14 @@ int srv_LoadBuf(void)
 				 * srv_QueueCommandForProcessing prefix, so each arm keeps the
 				 * original's own `mov [ebp+0x1b],bl` / `lea` / `push` / `call`. */
 				if (status & 0x10) {
-					*LB_SLOT(0x1b) = (unsigned char) i;
+					*LB_SLOT(0x1b) = i;
 					if (srv_QueueCommandForProcessing(conn, LB_SLOT(0x18)) != 0) {
 						return -1;
 					}
 					status = *conn & 0xffffff6f;
 					goto set_status;
 				}
-				*LB_SLOT(0x1b) = (unsigned char) i;
+				*LB_SLOT(0x1b) = i;
 				if (srv_QueueCommandForProcessing(conn, LB_SLOT(0x18)) != 0) {
 					return -1;
 				}
@@ -1401,14 +1401,14 @@ int srv_LoadBuf(void)
 	 * off the same `mov al`. All three exits of this loop share the single
 	 * `xor eax,eax` epilogue below. */
 	while ((*(unsigned char*) &g_player_slot_overflow & 1) != 0) {
-		if (srv_ReceivePacketHeader((unsigned int*) &g_player_slot_overflow) == -1) {
+		if (srv_ReceivePacketHeader(&g_player_slot_overflow) == -1) {
 			goto done;
 		}
 		admin_flags = *(unsigned char*) &g_player_slot_overflow;
 		if ((admin_flags & 0x80) != 0) {
 			pktbuf[0] = 2;
-			srv_PutConnSCommand((unsigned int*) &g_player_slot_overflow, pktbuf);
-			cm_ClosePlayerConnection((unsigned int*) &g_player_slot_overflow);
+			srv_PutConnSCommand(&g_player_slot_overflow, pktbuf);
+			cm_ClosePlayerConnection(&g_player_slot_overflow);
 			goto done;
 		}
 	}
@@ -1661,7 +1661,7 @@ int cm_ProcessCommandQueue(void* a)
 					memcpy((char*) g_connections + 0x264154 + (unsigned int) *(unsigned char*) (pkt + 3) * 0x264264, pkt, 0x99);
 					goto advance;
 				}
-				t2 = ((unsigned char*) g_connections)[(unsigned int) *(unsigned char*) (pkt + 3) * 0x264264];
+				t2 = (g_connections)[(unsigned int) *(unsigned char*) (pkt + 3) * 0x264264];
 				slot = (char*) g_connections + (unsigned int) *(unsigned char*) (pkt + 3) * 0x264264;
 				if ((t2 & 1) != 0) {
 					if (srv_PutConnSCommand((unsigned int*) slot, (unsigned char*) pkt) == -1) {
@@ -2256,7 +2256,7 @@ void srv_InitBuildingTypeTable(void)
 	i = 0;
 	slot_cursor = g_office_slots + 4;
 	do {
-		*(slot_cursor - 4) = (char) i;
+		*(slot_cursor - 4) = i;
 		*(int*) slot_cursor = -1;
 		*(int*) (slot_cursor + 0x10) = -1;
 		slot_cursor += 0x18;
@@ -2347,7 +2347,7 @@ float amt_CalcOfficeFavor(int actor, int target, unsigned int buildingQual, int 
 			if (gm_MapEntityStatRange(*(unsigned char*) (actor + 0x164)) == *tbl) {
 				v = *(float*) ((i + j * 10) * 4 + OFFICE_STAT_VALUE);
 				if (buildingQual >= 2) {
-					v = v + (float) abs((int) v);
+					v = v + (float) abs(v);
 				}
 				break;
 			}

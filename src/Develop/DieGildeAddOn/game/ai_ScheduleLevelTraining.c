@@ -90,7 +90,7 @@ void ai_ScheduleLevelTraining(void)
 				candidateCount = 0;
 				ap = (int*) (rec + 0x66);
 				for (i = 5; i != 0; i--, ap++) {
-					e1 = (unsigned char*) gm_LookupEntityRecordById(*ap);
+					e1 = gm_LookupEntityRecordById(*ap);
 
 					if (!e1) {
 						continue;

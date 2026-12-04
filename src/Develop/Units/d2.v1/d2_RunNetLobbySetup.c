@@ -266,7 +266,7 @@ int d2_RunNetLobbySetup(void)
 				d = lb_RequestToggleReady(*(int*)(d2_LobbyLocalPlayerEntry + 4) == 0);
 				while (cm_GetCommandStatus(d) == 0)
 					cm_StepCommandQueue();
-				*(int*)((char*)d2_Controls + *(int*)0x6a9b90 * 0x2f4 + 0x38) = *(int*)(d2_LobbyLocalPlayerEntry + 4);
+				*(int*)(d2_Controls + *(int*)0x6a9b90 * 0x2f4 + 0x38) = *(int*)(d2_LobbyLocalPlayerEntry + 4);
 				if (gm_AreAllMultiplayerReady())
 					d2_DialogCloseRequested = 1;
 			} else if (key == *(int*)0x6a9b94) {
@@ -274,7 +274,7 @@ int d2_RunNetLobbySetup(void)
 					d = lb_RequestToggleReady(0);
 					while (cm_GetCommandStatus(d) == 0)
 						cm_StepCommandQueue();
-					*(int*)((char*)d2_Controls + *(int*)0x6a9b90 * 0x2f4 + 0x38) = *(int*)(d2_LobbyLocalPlayerEntry + 4);
+					*(int*)(d2_Controls + *(int*)0x6a9b90 * 0x2f4 + 0x38) = *(int*)(d2_LobbyLocalPlayerEntry + 4);
 				}
 				if (*(int*)(d2_LobbyLocalPlayerEntry + 4) == 0 && d2_RunPlayerEditorDialog(0x24087, 1)) {
 					strcpy((char*)0x779c72, (char*)ADDR_7E23EA);
@@ -310,7 +310,7 @@ int d2_RunNetLobbySetup(void)
 						int k;
 						for (k = 0; k < *lb_LobbyPlayerList; k++) {
 							if (i != k)
-								*(int*)((char*)d2_Controls + ((int*)0x779cc0)[k] * 0x2f4 + 0x38) = 0;
+								*(int*)(d2_Controls + ((int*)0x779cc0)[k] * 0x2f4 + 0x38) = 0;
 						}
 					}
 				}

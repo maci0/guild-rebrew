@@ -54,7 +54,7 @@ int gv_RentGravePlot(char* req)
 	if (!gv_CheckSlotActive(workers, *(int*) (req + 0xc))) {
 		return -4;
 	}
-	gm_ResolveEntityById(0, 0, (void**) (&entity2), *(int*) (req + 4));
+	gm_ResolveEntityById(0, 0, (&entity2), *(int*) (req + 4));
 	if (entity2 == 0) {
 		return -6;
 	}

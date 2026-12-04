@@ -36,7 +36,7 @@ int gm_HandleStenchFavorLoss(void* a1)
 	if (gm_FindEntityCandidatesInRange(actor, 1, &d2, 0.0f, 100.0f, &w1) == 0) {
 		return 0x400;
 	}
-	target = (void*) (((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[w1]));
+	target = (((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[w1]));
 	n = 2 * gm_RandomMod(8) + 4;
 	cm_RequestCopyEntityData(actor->entity_id.s32, target->entity_id.s32, -n, 1);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) a1 + 4) + 0x12e7,
