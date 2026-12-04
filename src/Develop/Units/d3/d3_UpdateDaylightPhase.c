@@ -32,22 +32,22 @@ extern int g_6a290c;
 extern int g_6a2916;
 extern int g_6a2920;
 extern int g_6a292a;
-extern int g_6a2934;
-extern unsigned char* g_7e4548;
+extern int d3_DaylightNightStartSec;
+extern unsigned char* d3_CloudSkyLayer;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 extern Slot_1043340 g_1043340[64];
 extern int g_7e4468;
 extern int g_7e446c;
 extern volatile int gm_GameTicks;
-extern int g_77472c;
-extern float g_7e42e0;
-extern int g_7e4380;
-extern int g_7e2a60;
-extern int g_6a2bd8;
-extern char g_7746fc;
-extern int g_774728;
-extern float g_6a2bec;
+extern int d3_DaylightLightingFrozen;
+extern float d3_DaylightCloudFactor;
+extern int d3_LastDaylightTimelinePos;
+extern int d3_LastDaylightContextIndex;
+extern int d3_LastDaylightPhaseIndex;
+extern char d3_DaylightLampStage;
+extern int d3_DaylightPhaseIndex;
+extern float d3_DaylightPhaseFraction;
 
 double __cdecl fabs(double);
 int __cdecl abs(int);
@@ -82,51 +82,51 @@ void __cdecl d3_UpdateDaylightPhase(char* now)
 		v = (s - g_6a2916) * 200 / (g_6a2920 - g_6a2916) + 200;
 	} else if (s < g_6a292a) {
 		v = (s - g_6a2920) * 100 / (g_6a292a - g_6a2920) + 400;
-	} else if (s < g_6a2934) {
-		v = (s - g_6a292a) * 100 / (g_6a2934 - g_6a292a) + 500;
+	} else if (s < d3_DaylightNightStartSec) {
+		v = (s - g_6a292a) * 100 / (d3_DaylightNightStartSec - g_6a292a) + 500;
 	} else {
 		v = 600;
 	}
-	if (g_7e4548 != 0) {
-		light = g_7e4548[DAYLIGHT_CUR_BYTE_OFF] * 0.003921569f;
+	if (d3_CloudSkyLayer != 0) {
+		light = d3_CloudSkyLayer[DAYLIGHT_CUR_BYTE_OFF] * 0.003921569f;
 	}
 	if (((Slot_52a960*)g_1043340)[d3_CurrentContextIndex].f2c != 0 && (unsigned int) gm_GameTicks < (unsigned int) (g_7e4468 + g_7e446c)) {
 		d3_InterpolateSceneFog(0, 2, 1.0f);
-		g_77472c = 1;
+		d3_DaylightLightingFrozen = 1;
 		return;
 	}
-	if (g_77472c != 0) {
+	if (d3_DaylightLightingFrozen != 0) {
 		d3_InterpolateSceneFog(0, 1, light);
-		g_77472c = 0;
+		d3_DaylightLightingFrozen = 0;
 	}
-	if ((fabs(g_7e42e0 - 1.0f) < 0.1 && abs(g_7e4380 - v) < 10 && g_7e2a60 == d3_CurrentContextIndex) || d3_ActiveCameraAnimation != 0) {
+	if ((fabs(d3_DaylightCloudFactor - 1.0f) < 0.1 && abs(d3_LastDaylightTimelinePos - v) < 10 && d3_LastDaylightContextIndex == d3_CurrentContextIndex) || d3_ActiveCameraAnimation != 0) {
 		d3_InterpolateSceneFog(0, 1, light);
 		return;
 	}
-	if (!(fabs(g_7e42e0 - 1.0f) > 0.2) && abs(g_7e4380 - v) < 100) {
-		changed = g_7e2a60 != d3_CurrentContextIndex;
+	if (!(fabs(d3_DaylightCloudFactor - 1.0f) > 0.2) && abs(d3_LastDaylightTimelinePos - v) < 100) {
+		changed = d3_LastDaylightContextIndex != d3_CurrentContextIndex;
 	} else {
 		changed = 1;
 	}
-	g_7e2a60 = d3_CurrentContextIndex;
-	g_7e4380 = v;
-	g_7e42e0 = 1.0f;
+	d3_LastDaylightContextIndex = d3_CurrentContextIndex;
+	d3_LastDaylightTimelinePos = v;
+	d3_DaylightCloudFactor = 1.0f;
 	x = (v * 0.01);
 	v = x;
 	idx = v % 7;
-	if (g_6a2bd8 != idx && ((Slot_52a960*)g_1043340)[d3_CurrentContextIndex].f2c != 0) {
-		if (idx >= 0 && g_7746fc == 0) {
+	if (d3_LastDaylightPhaseIndex != idx && ((Slot_52a960*)g_1043340)[d3_CurrentContextIndex].f2c != 0) {
+		if (idx >= 0 && d3_DaylightLampStage == 0) {
 			d3_VisitSceneObjects(d3_ActiveScene, 0, 6, d3_ToggleSceneObjFlag, 0);
-			g_7746fc++;
-		} else if (idx >= 3 && g_7746fc == 1) {
+			d3_DaylightLampStage++;
+		} else if (idx >= 3 && d3_DaylightLampStage == 1) {
 			d3_VisitSceneObjects(d3_ActiveScene, 0, 6, d3_ToggleSceneObjFlag, 1);
-			g_7746fc++;
+			d3_DaylightLampStage++;
 		}
-		g_6a2bd8 = idx;
+		d3_LastDaylightPhaseIndex = idx;
 	}
-	g_774728 = idx;
+	d3_DaylightPhaseIndex = idx;
 	frac = x - v;
-	g_6a2bec = frac;
+	d3_DaylightPhaseFraction = frac;
 	d3_BlendSceneLightingPreset(idx, frac, 1.0f, changed);
 	d3_InterpolateSceneFog(0, 1, light);
 }

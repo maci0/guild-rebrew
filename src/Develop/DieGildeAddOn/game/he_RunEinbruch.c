@@ -7,7 +7,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 extern char str_empty;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern double g_665ed0;
+extern double dbl_0_35;
 extern int d2_ObjektNameTable[];
 extern int gm_GameTime;
 extern unsigned short gm_GameTimeHour;
@@ -336,7 +336,7 @@ void __cdecl he_RunEinbruch(char* e)
 			}
 			num = gm_GetBuildingTechEffect((char *) pa, 7, 1);
 			*(float*) &num = (float) num * flt_0_01;
-			fv = fv - *(float*) &num * g_665ed0;
+			fv = fv - *(float*) &num * dbl_0_35;
 			if (fv > gm_RandomFloat01()) {
 				flag = 1;
 			} else {

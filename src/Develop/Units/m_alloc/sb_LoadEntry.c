@@ -7,9 +7,9 @@ extern char str_sb_LoadEntry[13];
 extern char str_sb_LoadEntry_m_alloc_schlug_fehl_fuer_s[41];
 extern char str_Variation_s_loaded_MemUsed_is_now_d_bytes[47];
 
-extern int g_0063319c;
-extern volatile int g_006333cc;
-extern int g_6b7d70;
+extern int sb_WaveDriver;
+extern volatile int gm_GameTicks;
+extern int sb_MaxSampleMemory;
 extern int sb_WaveDriver;
 extern volatile int gm_GameTicks;
 extern int __cdecl sb_EnsureSampleMemory(int need);
@@ -49,7 +49,7 @@ int __cdecl sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
 	blk = 0;
 	sum = 0;
 	rc = 0;
-	if (g_0063319c == 0)
+	if (sb_WaveDriver == 0)
 		return 0;
 	if (loadState->block == 0 && a0 != 0) {
 		f = fopen(a0 + 0x32, "rb");
@@ -57,7 +57,7 @@ int __cdecl sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
 			if (fseek(f, loadState->offset, 0) == 0) {
 				if (loadState->type == 1) {
 					if (fread(hdr, 0xc, 1, f) == 1) {
-						if (g_6b7d70 - MemUsed < *(int*) (hdr + 4) + 0xc)
+						if (sb_MaxSampleMemory - MemUsed < *(int*) (hdr + 4) + 0xc)
 							sb_EnsureSampleMemory(*(int*) (hdr + 4) + 0xc);
 						blk = m_alloc(*(int*) (hdr + 4) + 0xc, "sb_LoadEntry");
 						if (blk != 0) {
@@ -65,7 +65,7 @@ int __cdecl sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
 							blk->f_4.s32 = *(int*) (hdr + 4);
 							blk->f_8.vp = (char*) blk + 0xc;
 							if (fread(blk->f_8.vp, blk->f_4.s32, 1, f) == 1) {
-								loadState->mem = (g_006333cc * 2 + g_006333cc) * 4 + g_006333cc;
+								loadState->mem = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
 								MemUsed += *(int*) (hdr + 4) + 0xc;
 							} else {
 								m_FreeTracked(blk);
@@ -80,7 +80,7 @@ int __cdecl sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
 					}
 					loadState->block = blk;
 				} else if (loadState->type == 2 && fread(hdr2, 0xc, 1, f) == 1) {
-					if (g_6b7d70 - MemUsed < *(int*) (hdr2 + 8) + 0xc)
+					if (sb_MaxSampleMemory - MemUsed < *(int*) (hdr2 + 8) + 0xc)
 						rc = sb_EnsureSampleMemory(*(int*) (hdr2 + 8) + 0xc);
 					blk = m_alloc(*(int*) (hdr2 + 8) + 0xc, "sb_LoadEntry");
 					if (blk != 0) {
@@ -94,7 +94,7 @@ int __cdecl sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
 								sum += *(int*) (blk->f_4.p + i * 0xc + 4);
 							}
 							MemUsed += *(int*) (hdr2 + 8) + 0xc;
-							loadState->mem = (g_006333cc * 2 + g_006333cc) * 4 + g_006333cc;
+							loadState->mem = (gm_GameTicks * 2 + gm_GameTicks) * 4 + gm_GameTicks;
 							sprintf(sb_LogBuffer, "Variation %s loaded ! MemUsed is now %d bytes.", loadState->name, MemUsed);
 						} else {
 							m_FreeTracked(blk);
@@ -160,7 +160,7 @@ int __cdecl sb_LoadEntry(char *a0, SB_LOAD *loadState)
             return -1;
         }
         count = *(int *)(hdr + 4);
-        if (g_6b7d70 - MemUsed < count + 0xc)
+        if (sb_MaxSampleMemory - MemUsed < count + 0xc)
             sb_EnsureSampleMemory(count + 0xc);
         blk = m_alloc(count + 0xc, str_sb_LoadEntry);
         if (blk == 0)
@@ -199,7 +199,7 @@ int __cdecl sb_LoadEntry(char *a0, SB_LOAD *loadState)
         return -1;
     }
     size = *(int *)(hdr2 + 8);
-    if (g_6b7d70 - MemUsed < size + 0xc)
+    if (sb_MaxSampleMemory - MemUsed < size + 0xc)
         rc = sb_EnsureSampleMemory(size + 0xc);
     blk = m_alloc(size + 0xc, str_sb_LoadEntry);
     if (blk == 0)

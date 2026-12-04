@@ -46,10 +46,10 @@ __declspec(dllimport) int __stdcall closesocket(unsigned int s);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/net/net.h"
-extern char* g_14cbca4;
-extern unsigned char* g_14cbca8;
-extern unsigned short g_14cbcac;
-extern unsigned short g_14cbcae;
+extern char* nt_RecvBuffer;
+extern unsigned char* nt_SendBuffer;
+extern unsigned short nt_RecvOffset;
+extern unsigned short nt_SendOffset;
 
 
 /* Opens a non-blocking TCP connection to host:port, waiting up to 16
@@ -72,10 +72,10 @@ int __cdecl nt_ConnectTcp(char* host, int port)
 
 	nt_ResetPacketStats();
 	nt_ClientSocket = -1;
-	g_14cbca4 = 0;
-	g_14cbca8 = 0;
-	g_14cbcac = 0;
-	g_14cbcae = 0;
+	nt_RecvBuffer = 0;
+	nt_SendBuffer = 0;
+	nt_RecvOffset = 0;
+	nt_SendOffset = 0;
 	nt_ConnectionClosed = 0;
 	if (host == 0) {
 		return -1;

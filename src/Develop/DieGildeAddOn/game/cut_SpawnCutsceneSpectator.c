@@ -1,6 +1,6 @@
 #include <string.h>
 
-extern char* g_9b0dc0[];
+extern char* cut_CutsceneSpectators[];
 
 char* __cdecl d3_FindSceneObject(int, int, int, char*);
 void __cdecl d3_TransformPoint(char*, char*, float*);
@@ -42,7 +42,7 @@ char* __cdecl cut_SpawnCutsceneSpectator(unsigned short* entity, char* prefix, i
 		strcpy(name, r + 4);
 	}
 	o = cut_CreateCharacterAtPosition(name, pos);
-	g_9b0dc0[idx] = o;
+	cut_CutsceneSpectators[idx] = o;
 	if (o != 0) {
 		ch_SetToDummy(o, w);
 		sprintf(name, "sp_%i", *(int*) (entity + 2));

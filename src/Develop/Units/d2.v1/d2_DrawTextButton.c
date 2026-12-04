@@ -50,10 +50,10 @@ void __cdecl d2_DrawTextButton(int slotIndex, int surface)
 	int color;
 	int i;
 
-	glyphBase = 0; color = 8; slot = (char*) &g_00f8f080[slotIndex];
+	glyphBase = 0; color = 8; slot = (char*) &d2_Controls[slotIndex];
 	flags = *(int*) (slot + 0x1c0);
 	if ((flags & 2) && *(int*) 0x6ed9dc == 0) {
-		if (!(((char*) &g_00f8f080[*(int*) 0x5fe710] != slot) && *(int*) (slot + 0x28) == 0)
+		if (!(((char*) &d2_Controls[*(int*) 0x5fe710] != slot) && *(int*) (slot + 0x28) == 0)
 		    && *(int*) (slot + 0x3c) == 0) {
 			if (flags & 1) {
 				*(int*) (slot + 0x2c) = 1;
@@ -140,7 +140,7 @@ void __cdecl d2_DrawTextButton(int slotIndex, int surface)
 	d2_DrawSpriteFromSet((*&slot->width - rightGlyph->w) + *&slot->x,
 	    *&slot->y, surface, font, glyphBase + 1);
 
-	d2_SetClipRect(*&slot->x + leftGlyph->w - 1, g_7725fc, *&slot->x + leftGlyph->w + innerWidth, d2_ClipBottom);
+	d2_SetClipRect(*&slot->x + leftGlyph->w - 1, d2_ClipTop, *&slot->x + leftGlyph->w + innerWidth, d2_ClipBottom);
 	i = 0;
 	if (0.0 < (double) (innerWidth / middleGlyph->w) + 0.5) {
 		do {

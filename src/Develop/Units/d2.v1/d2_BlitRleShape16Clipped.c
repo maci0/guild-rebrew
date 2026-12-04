@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int g_67d96c;
+extern int d2_RenderSurfaceWidth;
 void __cdecl d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 {
 	int pitch;
@@ -22,7 +22,7 @@ void __cdecl d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 	if (y + (int) sh <= *(int*) 0x6f045c || y >= *(int*) 0x5fed60) {
 		return;
 	}
-	pitch = g_67d96c;
+	pitch = d2_RenderSurfaceWidth;
 	rowStep = ((pitch & ~0xffff) | ((unsigned short) ((short) pitch - ((short*) shape)[3]))) * 2;
 	*(int*) 0xf8a114 = rowStep;
 	*(unsigned int*) 0xf8a118 = sh;

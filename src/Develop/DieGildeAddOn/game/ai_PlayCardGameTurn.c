@@ -1,7 +1,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern Card_1007ce0 g_1007ce0[24];
+extern Card_1007ce0 gm_CardGameSlots[24];
 
 int __cdecl gm_RandomMod(int);
 void __cdecl gm_ReplaceCardSlot(void*, int);
@@ -39,7 +39,7 @@ void __cdecl ai_PlayCardGameTurn(void)
 		for (i = 0; i < 6; i++) {
 			count = 0;
 			for (j = 0; j < 4; j++) {
-				if (g_1007ce0[i * 4 + j].count == k) {
+				if (gm_CardGameSlots[i * 4 + j].count == k) {
 					count++;
 				}
 			}
@@ -56,7 +56,7 @@ void __cdecl ai_PlayCardGameTurn(void)
 		for (j = 0; j < 4; j++) {
 			count = 0;
 			for (i = 0; i < 6; i++) {
-				if (g_1007ce0[i * 4 + j].count == k) {
+				if (gm_CardGameSlots[i * 4 + j].count == k) {
 					count++;
 				}
 			}
@@ -66,25 +66,25 @@ void __cdecl ai_PlayCardGameTurn(void)
 			}
 			cnt[j] = count;
 		}
-		seat = g_1007cd4 + 4 + k * 0x34;
+		seat = gm_CardGameState + 4 + k * 0x34;
 		switch (*(int*) (seat + 0x2c)) {
 		case 0:
 			move = gm_RandomMod(3) & 0xffff;
 			break;
 		case 1:
 			if (pairs == 1) {
-				if (g_1007ce0[*(int*) (seat + 8)].rank != best_row) {
+				if (gm_CardGameSlots[*(int*) (seat + 8)].rank != best_row) {
 					move = 0;
-				} else if (g_1007ce0[*(int*) (seat + 0xc)].rank == best_row) {
+				} else if (gm_CardGameSlots[*(int*) (seat + 0xc)].rank == best_row) {
 					break;
 				} else {
 					move = 1;
 				}
 			} else if (pairs == 2) {
-				if (g_1007ce0[*(int*) (seat + 8)].rank == best_row
-				    || g_1007ce0[*(int*) (seat + 8)].rank == best_row2) {
-					if (g_1007ce0[*(int*) (seat + 0xc)].rank == best_row
-					    || g_1007ce0[*(int*) (seat + 0xc)].rank == best_row2) {
+				if (gm_CardGameSlots[*(int*) (seat + 8)].rank == best_row
+				    || gm_CardGameSlots[*(int*) (seat + 8)].rank == best_row2) {
+					if (gm_CardGameSlots[*(int*) (seat + 0xc)].rank == best_row
+					    || gm_CardGameSlots[*(int*) (seat + 0xc)].rank == best_row2) {
 						break;
 					}
 					move = 1;
@@ -94,9 +94,9 @@ void __cdecl ai_PlayCardGameTurn(void)
 			}
 			break;
 		case 2:
-			if (g_1007ce0[*(int*) (seat + 8)].suit != best_col) {
+			if (gm_CardGameSlots[*(int*) (seat + 8)].suit != best_col) {
 				move = 0;
-			} else if (g_1007ce0[*(int*) (seat + 0xc)].suit == best_col) {
+			} else if (gm_CardGameSlots[*(int*) (seat + 0xc)].suit == best_col) {
 				break;
 			} else {
 				move = 1;
@@ -104,9 +104,9 @@ void __cdecl ai_PlayCardGameTurn(void)
 			break;
 		case 3:
 			if (pairs == 1) {
-				if (g_1007ce0[*(int*) (seat + 8)].rank == best_row) {
+				if (gm_CardGameSlots[*(int*) (seat + 8)].rank == best_row) {
 					move = 0;
-				} else if (g_1007ce0[*(int*) (seat + 0xc)].rank != best_row) {
+				} else if (gm_CardGameSlots[*(int*) (seat + 0xc)].rank != best_row) {
 					move = 1;
 				}
 			}

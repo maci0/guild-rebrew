@@ -3,20 +3,20 @@
 
 #include "Develop/Units/d2.v1/text_log_record.h"
 
-extern int g_772e88;
-extern int g_772e8c;
-extern int g_9ba9f4;
-extern TEXT_LOG_RECORD g_9ba3a0[15];
+extern int lb_ChatLogCount;
+extern int d2_ChatLogReadCursor;
+extern int lb_ChatLogWriteIndex;
+extern TEXT_LOG_RECORD lb_ChatLogRecords[15];
 
 /* ADDRESS: GOLDDE 0x004bb7e0 */
 char* __cdecl d2_GetCurrentTextLogRecord(void)
 {
-	if (g_772e88 != 0) {
-		g_772e8c = g_9ba9f4 - g_772e88;
-		if (g_772e8c < 0) {
-			g_772e8c = g_9ba9f4 + 1;
+	if (lb_ChatLogCount != 0) {
+		d2_ChatLogReadCursor = lb_ChatLogWriteIndex - lb_ChatLogCount;
+		if (d2_ChatLogReadCursor < 0) {
+			d2_ChatLogReadCursor = lb_ChatLogWriteIndex + 1;
 		}
-		return (char*) g_9ba3a0 + g_772e8c * 0x6c;
+		return (char*) lb_ChatLogRecords + d2_ChatLogReadCursor * 0x6c;
 	}
 	return 0;
 }

@@ -1,6 +1,6 @@
-extern char g_681130[];
-extern char g_68112c[];
-extern char g_681110[];
+extern char str_special_mission[];
+extern char str_N[];
+extern char str_AUFTRAEGE_VERGABE_HS_2d[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
@@ -28,15 +28,15 @@ int __cdecl d2_ShowMissionBriefingDialog(int a1, int flags)
 
 	result = 0;
 	r = gm_LookupMissionSpec(a1);
-	h = d2_LoadForm(0, 0, g_681130);
+	h = d2_LoadForm(0, 0, str_special_mission);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (*(int*) (r + 8) + 1));
-	io_AppendText((char*) ((int) g_68112c));
+	io_AppendText((char*) ((int) str_N));
 	io_AppendText((char*) (0x7d));
-	io_AppendText((char*) ((int) g_68112c));
+	io_AppendText((char*) ((int) str_N));
 	io_AppendText((char*) (0x7e));
-	sprintf(buf, g_681110, *(int*) (r + 0xc));
+	sprintf(buf, str_AUFTRAEGE_VERGABE_HS_2d, *(int*) (r + 0xc));
 	w = d3snd_PlaySoundEffect(-7, 0, buf, -1);
 	while (main_RunFrameLoop(d2_ShowMissionBriefingDialog, flags) != 0) {
 		if (io_RightButtonReleased != 0 || d2_DialogButtonAction == 1)

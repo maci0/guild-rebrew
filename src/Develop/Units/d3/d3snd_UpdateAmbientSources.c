@@ -35,17 +35,17 @@ extern float* d3snd_ProbeSinTable;
 char* d3sndw_SlotWaterIds = 0;
 char* d3sndw_SlotStates = 0;
 #endif
-extern unsigned short g_6b5d18;
+extern unsigned short d3sndw_SlotCount;
 extern int d3_ActiveScene;
-extern int g_6b5dcc;
-extern int g_6b5d54;
-extern int g_6b5da8;
+extern int d3snd_AmbientLastScene;
+extern int d3snd_AmbientVoiceSlotA;
+extern int d3snd_AmbientVoiceSlotB;
 extern volatile int gm_GameTicks;
-extern int g_6b5dc8;
+extern int d3snd_AmbientLastUpdateTick;
 extern float flt_1_0;
 extern float flt_0_0;
-extern float g_662a80;
-extern float g_662b60;
+extern float flt_0_0005;
+extern float flt_63_0;
 extern float d3_TwoPi;
 extern float d3_UnitAxisVectors[3];
 extern float flt_677688;
@@ -83,16 +83,16 @@ void* __cdecl d3snd_GetObjectVoiceStatus(char* voice);
 #define d3snd_ProbeSinTable (*(float**)0x631134)
 #define d3sndw_SlotWaterIds (*(char**)0x631138)
 #define d3sndw_SlotStates (*(char**)0x63113c)
-#define g_6b5d18 (*(unsigned short*)0x631140)
+#define d3sndw_SlotCount (*(unsigned short*)0x631140)
 #define d3_ActiveScene (*(int*)0x5fb5b0)
-#define g_6b5dcc (*(int*)0x6311f4)
-#define g_6b5d54 (*(int*)0x63117c)
-#define g_6b5da8 (*(int*)0x6311d0)
-#define g_6b5dc8 (*(int*)0x6311f0)
+#define d3snd_AmbientLastScene (*(int*)0x6311f4)
+#define d3snd_AmbientVoiceSlotA (*(int*)0x63117c)
+#define d3snd_AmbientVoiceSlotB (*(int*)0x6311d0)
+#define d3snd_AmbientLastUpdateTick (*(int*)0x6311f0)
 extern float flt_1;
 #define flt_1_0 flt_1
-#define g_662a80 (*(float*)0x5eb960)
-#define g_662b60 (*(float*)0x5eba30)
+#define flt_0_0005 (*(float*)0x5eb960)
+#define flt_63_0 (*(float*)0x5eba30)
 #define d3_TwoPi (*(float*)0x5eb7a8)
 #define d3_UnitAxisVectors ((float*)0x5ebb74)
 #define flt_677688 (*(float*)0x5f38a8)
@@ -145,10 +145,10 @@ void __cdecl d3snd_UpdateAmbientSources(void)
 	if (d3_CurrentFloor == 0 || d3snd_ProbeSinTable == 0 || d3_ActiveCamera == 0 || d3snd_AmbientEnabled == 0) {
 		goto stop;
 	}
-	if (g_6b5dcc == 0) {
-		g_6b5dcc = d3_ActiveScene;
-	} else if (d3_ActiveScene != g_6b5dcc) {
-		g_6b5dcc = d3_ActiveScene;
+	if (d3snd_AmbientLastScene == 0) {
+		d3snd_AmbientLastScene = d3_ActiveScene;
+	} else if (d3_ActiveScene != d3snd_AmbientLastScene) {
+		d3snd_AmbientLastScene = d3_ActiveScene;
 		goto stop;
 	}
 	center[0] = *(float*) (d3_ActiveCamera + 0x4c);
@@ -180,15 +180,15 @@ void __cdecl d3snd_UpdateAmbientSources(void)
 		entries[0].id = id;
 		entries[0].volume = (((double) (unsigned int) int_67769c[id] -
 			(double) (unsigned int) int_67769c[id] * 0.0f / (flt_677684[id] * flt_677684[id])) *
-			(2000 - hint) * g_662a80);
+			(2000 - hint) * flt_0_0005);
 		entries[0].pan = 63;
 		count = 1;
-		for (i = 0; i < g_6b5d18; i++) {
+		for (i = 0; i < d3sndw_SlotCount; i++) {
 			((int*) d3sndw_SlotStates)[i] = 3;
 		}
 	} else {
 fill_one:
-		for (i = 0; i < g_6b5d18; i++) {
+		for (i = 0; i < d3sndw_SlotCount; i++) {
 			((int*) d3sndw_SlotStates)[i] = 1;
 		}
 	}
@@ -199,7 +199,7 @@ fill_one:
 		pos[0] = dir[0] * radius + center[0];
 		pos[1] = dir[1] * radius + center[1];
 		pos[2] = dir[2] * radius + center[2];
-		for (slot = 0; slot < g_6b5d18; slot++) {
+		for (slot = 0; slot < d3sndw_SlotCount; slot++) {
 			if (((int*) d3sndw_SlotStates)[slot] != 0) {
 				if (d3_GetFloorHeight(d3_CurrentFloor, pos, 0, &raw_x, &raw_y, &height)) {
 					run = d3_GetFloorWaterType(d3_CurrentFloor, raw_x, raw_y);
@@ -226,7 +226,7 @@ fill_one:
 			dx = (double) pos[0] - center[0];
 			dy = (double) pos[1] - center[1];
 			dz = (double) pos[2] - center[2];
-			angle = d3_TwoPi / (float) g_6b5d18;
+			angle = d3_TwoPi / (float) d3sndw_SlotCount;
 			sine = sin(angle);
 			cosine = cos(angle);
 			rotated[0] = (dx * cosine + dz * sine);
@@ -235,7 +235,7 @@ fill_one:
 			pos[1] = (dy + center[1]);
 			pos[2] = rotated[2] + center[2];
 		}
-		for (slot = 0; slot < g_6b5d18; slot++) {
+		for (slot = 0; slot < d3sndw_SlotCount; slot++) {
 			if (count >= 2) {
 				break;
 			}
@@ -244,7 +244,7 @@ fill_one:
 			}
 			volume = 1;
 			sum = d3snd_ProbeSinTable[slot];
-			for (i = 0; i < g_6b5d18; i++) {
+			for (i = 0; i < d3sndw_SlotCount; i++) {
 				if (i != slot && ((int*) d3sndw_SlotWaterIds)[i] == ((int*) d3sndw_SlotWaterIds)[slot]) {
 					((int*) d3sndw_SlotWaterIds)[i] = 0;
 					volume++;
@@ -256,20 +256,20 @@ fill_one:
 				entries[count].id = id;
 				entries[count].volume = (((double) (unsigned int) int_67769c[id] -
 					(double) ((unsigned int) int_67769c[id] * steps * steps) / (flt_677684[id] * flt_677684[id])) *
-					(2000 - hint) * g_662a80);
-				entries[count].pan = ((sum / volume + flt_1_0) * g_662b60);
+					(2000 - hint) * flt_0_0005);
+				entries[count].pan = ((sum / volume + flt_1_0) * flt_63_0);
 				count++;
 			} else {
-				elapsed = (unsigned int) gm_GameTicks * 13 - g_6b5dc8;
+				elapsed = (unsigned int) gm_GameTicks * 13 - d3snd_AmbientLastUpdateTick;
 				if (elapsed > 60000 && elapsed < 120000) {
-					pan = ((sum / volume + flt_1_0) * g_662b60);
+					pan = ((sum / volume + flt_1_0) * flt_63_0);
 					volume = (((double) (unsigned int) int_67769c[id] -
 						(double) ((unsigned int) int_67769c[id] * steps * steps) / (flt_677684[id] * flt_677684[id])) *
-						(2000 - hint) * g_662a80);
+						(2000 - hint) * flt_0_0005);
 					sb_PlayVoice(0, str_6776b8 + id * 25, 1, pan, volume, 0, 0);
-					g_6b5dc8 = (unsigned int) gm_GameTicks * 13;
+					d3snd_AmbientLastUpdateTick = (unsigned int) gm_GameTicks * 13;
 				} else if (elapsed > 120000) {
-					g_6b5dc8 = (unsigned int) gm_GameTicks * 13;
+					d3snd_AmbientLastUpdateTick = (unsigned int) gm_GameTicks * 13;
 				}
 			}
 		}
@@ -281,11 +281,11 @@ fill_one:
 	state = -1;
 	switch (count) {
 	case 0:
-		if (g_6b5d54 != 0) {
-			sb_StopVoice((int*) g_6b5d54, 0);
+		if (d3snd_AmbientVoiceSlotA != 0) {
+			sb_StopVoice((int*) d3snd_AmbientVoiceSlotA, 0);
 		}
-		if (g_6b5da8 != 0) {
-			sb_StopVoice((int*) g_6b5da8, 0);
+		if (d3snd_AmbientVoiceSlotB != 0) {
+			sb_StopVoice((int*) d3snd_AmbientVoiceSlotB, 0);
 		}
 		return;
 	case 1:
@@ -299,7 +299,7 @@ fill_one:
 				d3snd_PlaySource((char*) voice, 0, 0, 0);
 			}
 		}
-		id = ((Slot_419990*) &g_6b5d54)[state == 0].id;
+		id = ((Slot_419990*) &d3snd_AmbientVoiceSlotA)[state == 0].id;
 		if (id != 0) {
 			sb_StopVoice((int*) id, 0);
 		}
@@ -321,14 +321,14 @@ fill_one:
 	}
 	return;
 stop:
-	if (g_6b5d54 != 0) {
-		sb_StopVoice((int*) g_6b5d54, 0);
-		d3snd_SetVoiceFlag0x10((char*) g_6b5d54, 0);
-		g_6b5d54 = 0;
+	if (d3snd_AmbientVoiceSlotA != 0) {
+		sb_StopVoice((int*) d3snd_AmbientVoiceSlotA, 0);
+		d3snd_SetVoiceFlag0x10((char*) d3snd_AmbientVoiceSlotA, 0);
+		d3snd_AmbientVoiceSlotA = 0;
 	}
-	if (g_6b5da8 != 0) {
-		sb_StopVoice((int*) g_6b5da8, 0);
-		d3snd_SetVoiceFlag0x10((char*) g_6b5da8, 0);
-		g_6b5da8 = 0;
+	if (d3snd_AmbientVoiceSlotB != 0) {
+		sb_StopVoice((int*) d3snd_AmbientVoiceSlotB, 0);
+		d3snd_SetVoiceFlag0x10((char*) d3snd_AmbientVoiceSlotB, 0);
+		d3snd_AmbientVoiceSlotB = 0;
 	}
 }

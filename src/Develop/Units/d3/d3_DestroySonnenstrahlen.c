@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_633444;
+extern int d3_CurrentContextIndex;
 
 int __cdecl d3_GetSceneContextIndex(char*);
 char __cdecl d3_SelectSceneContext(int, char);
@@ -12,7 +12,7 @@ void __cdecl d3_DestroySonnenstrahlen(void* obj)
 	int handle;
 	int sun;
 
-	sun = g_633444;
+	sun = d3_CurrentContextIndex;
 	found = -1;
 	handle = *(int*) ((char*) obj + 0x208);
 	if (handle != d3_ActiveScene) {

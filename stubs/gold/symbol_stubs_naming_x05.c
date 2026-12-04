@@ -14,14 +14,14 @@ int g_6a290c = 0;
 int g_6a2916 = 0;
 int g_6a2920 = 0;
 int g_6a292a = 0;
-int g_6a2934 = 0;
-int g_6a2bd8 = 0;
-float g_6a2bec = 0;
-int g_774728 = 0;
-int g_77472c = 0;
-int g_7e2a60 = 0;
-float g_7e42e0 = 0;
-unsigned char * g_7e4548 = 0;
+int d3_DaylightNightStartSec = 0;
+int d3_LastDaylightPhaseIndex = 0;
+float d3_DaylightPhaseFraction = 0;
+int d3_DaylightPhaseIndex = 0;
+int d3_DaylightLightingFrozen = 0;
+int d3_LastDaylightContextIndex = 0;
+float d3_DaylightCloudFactor = 0;
+unsigned char * d3_CloudSkyLayer = 0;
 char str_Home_Sweet_Home[1] = {0};
 
 /* String literal globals */

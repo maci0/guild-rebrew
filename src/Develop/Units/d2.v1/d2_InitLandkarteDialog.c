@@ -16,7 +16,7 @@ typedef struct
 // SIZE 0x60
 
 extern char* d2_CurrentWindow;
-extern int g_774a64;
+extern int d2_CityMapPreviewSurface;
 extern char s_6ab3e4[];
 
 int __cdecl d2_LoadForm(int, int, char*);
@@ -54,7 +54,7 @@ int __cdecl d2_InitLandkarteDialog(MsgBox* m)
 #if defined(REBREW_GOLD)
 	LANDKARTE_WINDOW_MODE = 1;
 #else
-	LANDKARTE_WINDOW_MODE = g_774a64;
+	LANDKARTE_WINDOW_MODE = d2_CityMapPreviewSurface;
 #endif
 	d2_SetForm(m->dlg, 0);
 	if (m->msg == 0) {

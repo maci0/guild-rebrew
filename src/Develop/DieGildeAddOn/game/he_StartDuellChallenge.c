@@ -15,8 +15,8 @@
 
 
 extern pos14_7f4c00 gm_GameTime;
-extern char g_6a5af4[];
-extern char g_6a5ae0[];
+extern char str_NACHRICHTEN_NEU_04[];
+extern char str_NACHRICHTEN_HS_21[];
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 void __cdecl gm_AddTime(pos14_7f4c00* s, int a2, int a3, int a4);
@@ -63,7 +63,7 @@ void __cdecl he_StartDuellChallenge(char* t)
 		((HE_ACTION_RECORD*) t)->f_58 = 0;
 		if (secondEntity->entity_state.c == 6 || secondEntity->entity_state.c == 7) {
 			io_FormatTextBuffer(buf, 0x1e18, firstEntity->entity_index.u16);
-			he_PostEntityMessage(secondEntity->entity_id.s32, -1, buf, 0, 0x5fb, g_6a5af4);
+			he_PostEntityMessage(secondEntity->entity_id.s32, -1, buf, 0, 0x5fb, str_NACHRICHTEN_NEU_04);
 		}
 		impactValue = -4;
 	} else {
@@ -72,7 +72,7 @@ void __cdecl he_StartDuellChallenge(char* t)
 		impactValue = -2;
 		if (secondEntity->entity_state.c == 6 || secondEntity->entity_state.c == 7) {
 			io_FormatTextBuffer(buf, 0x1d5b, firstEntity->entity_index.u16, firstEntity->entity_index.u16);
-			he_PostEntityMessage(secondEntity->entity_id.s32, -1, buf, 0, 0x5fb, g_6a5ae0);
+			he_PostEntityMessage(secondEntity->entity_id.s32, -1, buf, 0, 0x5fb, str_NACHRICHTEN_HS_21);
 		}
 		id = -1;
 		if (firstEntity->current_building.p != 0)

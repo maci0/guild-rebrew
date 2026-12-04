@@ -21,7 +21,7 @@ int __cdecl ai_CollectMatchingBuildings(unsigned short* actor, int arg1, int arg
 	int idx;
 	float favor;
 
-	step = g_6643d8[gm_RandomMod(0x10)];
+	step = ai_SmallCellSearchSteps[gm_RandomMod(0x10)];
 	flag = 0;
 	buf[5] = 0;
 	buf[2] = arg2;

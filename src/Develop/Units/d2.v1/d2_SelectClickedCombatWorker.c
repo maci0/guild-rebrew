@@ -3,8 +3,8 @@ extern int sv_ClickedObjekt;
 extern char* ch_ContextCharacters[32];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned short* cut_CombatDefenderEntity;
-extern int g_772ed4;
-extern int g_772ed8;
+extern int cut_AttackerClickSampleBank;
+extern int cut_DefenderClickSampleBank;
 
 int __cdecl gm_GetEntityControlMask(int, char*);
 int* __cdecl d3snd_QueueSound(int, int, char*, int, int);
@@ -35,7 +35,7 @@ void __cdecl d2_SelectClickedCombatWorker(void)
 		    && *(int*) (e + 0x184) != 0 && e[8] != 0)
 			break;
 	}
-	if (g_14ce8cc == 0 || d2_CurrentElementId != -1)
+	if (io_LeftButtonClicked == 0 || d2_CurrentElementId != -1)
 		return;
 	x = d2_HoveredSceneObject;
 	if (x != 0 && *(int*) (x + 0x220) == 2) {
@@ -45,9 +45,9 @@ void __cdecl d2_SelectClickedCombatWorker(void)
 			cut_ClearStatusOverlaySlots();
 			t[0x188] = 1;
 			if (*(int*) (t + 0x16c) == (*(int*)&cut_CombatDefenderEntity))
-				d3snd_QueueSound(*(unsigned short*) t, g_772ed4, "_ARBEITER_KOMMENTARE_KLICK", -1, 0);
+				d3snd_QueueSound(*(unsigned short*) t, cut_AttackerClickSampleBank, "_ARBEITER_KOMMENTARE_KLICK", -1, 0);
 			else
-				d3snd_QueueSound(*(unsigned short*) t, g_772ed8, "_ARBEITER_KOMMENTARE_KLICK", -1, 0);
+				d3snd_QueueSound(*(unsigned short*) t, cut_DefenderClickSampleBank, "_ARBEITER_KOMMENTARE_KLICK", -1, 0);
 			x = d2_HoveredSceneObject;
 		}
 	}

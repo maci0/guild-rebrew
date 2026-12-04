@@ -5,7 +5,7 @@
 void __cdecl d2_SetBildArgument(int i, int v)
 {
 #ifdef REBREW_GOLD
-	*(int*) (d2_BildArgument2 + g_00f8f080[i].bild_offset * 0x160) = v;
+	*(int*) (d2_BildArgument2 + d2_Controls[i].bild_offset * 0x160) = v;
 #else
 	*(int*) (d2_BildArgument2 + *(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[i].value_088)) * 0x160) = v;
 #endif

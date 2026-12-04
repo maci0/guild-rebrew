@@ -1,9 +1,9 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned short g_7e1f74;
+extern unsigned short gm_LastGameTimeHour;
 extern unsigned short gm_GameTimeHour;
-extern int g_7766a8;
-extern int g_6a3774;
+extern int io_OptGameSpeed;
+extern int gm_BaseGameSpeedStep;
 extern pos14_7f4c00 gm_SyncGameTime;
 
 
@@ -16,8 +16,8 @@ void __cdecl gm_AdvanceGameClock(void)
 	int h;
 	int m;
 
-	if ((g_7e1f74 < 0x17 && gm_GameTimeHour < 0x17) || (gm_ClientModeFlags & 0x80) != 0) {
-		t = ((g_7766a8 * 0.00625f + 0.5) * g_6a3774);
+	if ((gm_LastGameTimeHour < 0x17 && gm_GameTimeHour < 0x17) || (gm_ClientModeFlags & 0x80) != 0) {
+		t = ((io_OptGameSpeed * 0.00625f + 0.5) * gm_BaseGameSpeedStep);
 		h = t / 3600;
 		m = (t - h * 3600) / 60;
 		gm_AddTime((char*)&gm_SyncGameTime, h, m, t - (h * 60 + m) * 60);

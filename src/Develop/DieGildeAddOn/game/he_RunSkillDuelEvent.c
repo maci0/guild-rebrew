@@ -2,8 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char g_6a59fc[];
-extern char g_7f4c00[];
+extern char str_NACHRICHTEN_HS_20[];
 #include "Develop/client_types.h"
 
 unsigned short* __cdecl gm_LookupEntityRecordById(int);
@@ -46,7 +45,7 @@ void __cdecl he_RunSkillDuelEvent(char* a0)
 		((HE_ACTION_RECORD*) a)->f_70 = 2;
 	switch (((HE_ACTION_RECORD*) a)->f_70) {
 	case 0:
-		d2_CreateActionPopupSlot(a, 0, 0, (char*) ((int) &g_6a59fc + 0x14), 0x5ec);
+		d2_CreateActionPopupSlot(a, 0, 0, (char*) ((int) &str_NACHRICHTEN_HS_20 + 0x14), 0x5ec);
 		if (*(int*) (a + 0x74) == 0) {
 			he_FreeAction(a);
 			return;
@@ -56,16 +55,16 @@ void __cdecl he_RunSkillDuelEvent(char* a0)
 		*(pos14_7f4c00*) (a + 0x44) = gm_GameTime;
 		*(pos14_7f4c00*) (a + 0x52) = gm_GameTime;
 		gm_AddTime(a + 0x52, 0x18, 0, 0);
-		d3snd_PlaySoundEffect(-7, 0, (char*) &g_6a59fc, 0);
+		d3snd_PlaySoundEffect(-7, 0, (char*) &str_NACHRICHTEN_HS_20, 0);
 		(((HE_ACTION_RECORD*) a)->f_70)++;
 		return;
 	case 1:
-		if (gm_CompareGameTime((void*) &g_7f4c00, a0 + 0x52) > 0) {
+		if (gm_CompareGameTime((void*) &gm_GameTime, a0 + 0x52) > 0) {
 			d2_CloseActionPopup(a);
 			((HE_ACTION_RECORD*) a)->f_70 = 2;
 			return;
 		}
-		if (g_100f884 == *(int*) (*(int*) (a + 0x74) + 8) &&
+		if (he_ActivePromptActorId == *(int*) (*(int*) (a + 0x74) + 8) &&
 		    *&d2_DialogButtonAction != -1) {
 			if (*&d2_DialogButtonAction == 2) {
 				io_FormatTextBuffer((int) buf, 0x1764, entityC->entity_index.u16,

@@ -11,8 +11,12 @@ typedef struct Slot {
 
 #include "Develop/client_types.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+#ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
+#endif
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
@@ -40,7 +44,7 @@ int __cdecl d2_ClearWindowChildren(int win, int keep)
 		} else if (((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i] == ((GOLD_GUI_WINDOW*) d2_Windows)[win].child[2]) {
 			((GOLD_GUI_WINDOW*) d2_Windows)[win].child[2] = -1;
 		}
-		if (g_00f8f080[((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i]].kind != d2_CONTROL_WINDOW || keep) {
+		if (d2_Controls[((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i]].kind != d2_CONTROL_WINDOW || keep) {
 			d2_DestroyElement(((GOLD_GUI_WINDOW*) d2_Windows)[win].list[i]);
 		}
 	}

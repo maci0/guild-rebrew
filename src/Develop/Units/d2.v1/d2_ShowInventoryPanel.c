@@ -7,10 +7,14 @@ typedef D2_ITEM_BUTTON Btn;
 // SIZE 0x3c4
 
 extern int d2_InventoryPanelWindowId;
-extern short g_fb9070;
-extern short g_fb9072;
+#ifdef REBREW_GOLD
+extern short d2_ScreenHeight;
+#endif
+#ifdef REBREW_GOLD
+extern short d2_ViewportWidth;
+#endif
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern D2_ITEM_BUTTON g_776c60[6];
+extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 extern int g_14a92bc;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6ac77c[];
@@ -44,12 +48,12 @@ void __cdecl d2_ShowInventoryPanel(void)
 		return;
 	}
 	d2_DispatchTutorialInput(0x14, 0, 0, 0);
-	dlg = d2_LoadForm(g_fb9072 - 0x158, g_fb9070 - 0x108, s_6ac77c);
+	dlg = d2_LoadForm(d2_ViewportWidth - 0x158, d2_ScreenHeight - 0x108, s_6ac77c);
 	d2_SetForm(dlg, 0);
-	g_f8f120[d2_CurrentWindowId].margin[0] = 0x18;
-	g_f8f120[d2_CurrentWindowId].margin[1] = 0x18;
-	g_f8f120[d2_CurrentWindowId].margin[2] = 0x18;
-	g_f8f120[d2_CurrentWindowId].margin[3] = 0x18;
+	d2_Windows[d2_CurrentWindowId].margin[0] = 0x18;
+	d2_Windows[d2_CurrentWindowId].margin[1] = 0x18;
+	d2_Windows[d2_CurrentWindowId].margin[2] = 0x18;
+	d2_Windows[d2_CurrentWindowId].margin[3] = 0x18;
 	d2_SetForm(dlg, 0);
 	d2_SetOverlayAnimation(0, 0);
 	d2_OpenEntityQuickSlots(d2_CurrentWindowId, 0, 0, gm_LocalPlayerSlot, 0x1f3b);
@@ -58,11 +62,11 @@ void __cdecl d2_ShowInventoryPanel(void)
 			d2_UpdateActiveItemSlots();
 			if (d2_DialogButtonAction != -1 || CountDisplayCounters() != 0) {
 				for (i = 0; i < 6; i++) {
-					if (g_776c60[i].item != 0 && d2_CurrentElementId == g_776c60[i].btn) {
-						if (gm_LookupSpecialObject(*(unsigned short*) g_776c60[i].item) != 0) {
+					if (d2_InventoryItemButtons[i].item != 0 && d2_CurrentElementId == d2_InventoryItemButtons[i].btn) {
+						if (gm_LookupSpecialObject(*(unsigned short*) d2_InventoryItemButtons[i].item) != 0) {
 							d2_SetFormVisibility(dlg, 0);
-							d2_ConfirmUseObjekt(g_776c60[i].item);
-							d2_SetElementValue(g_776c60[i].btn, 0, 0x3e7, 0);
+							d2_ConfirmUseObjekt(d2_InventoryItemButtons[i].item);
+							d2_SetElementValue(d2_InventoryItemButtons[i].btn, 0, 0x3e7, 0);
 							ResetDisplayCounters();
 							d2_SetFormVisibility(dlg, 1);
 						}
@@ -75,8 +79,8 @@ void __cdecl d2_ShowInventoryPanel(void)
 			if (io_RightButtonReleased != 0) {
 				if (CountDisplayCounters() != 0) {
 					for (i = 0; i < 6; i++) {
-						if (g_776c60[i].item != 0 && d2_GetControlValue(g_776c60[i].btn) != 0) {
-							d2_SetElementValue(g_776c60[i].btn, 0, 0x3e7, 0);
+						if (d2_InventoryItemButtons[i].item != 0 && d2_GetControlValue(d2_InventoryItemButtons[i].btn) != 0) {
+							d2_SetElementValue(d2_InventoryItemButtons[i].btn, 0, 0x3e7, 0);
 						}
 					}
 					ResetDisplayCounters();

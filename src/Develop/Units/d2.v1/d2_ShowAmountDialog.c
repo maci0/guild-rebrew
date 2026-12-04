@@ -18,10 +18,10 @@ void __cdecl d2_ShowAmountDialog(void)
 	int w;
 	int t;
 
-	g_1040488 = 0;
-	g_1040480 = 1;
-	g_1040484 = 1;
-	g_104048c = 2;
+	d2_DirtyMinX = 0;
+	d2_DirtyMaxX = 1;
+	d2_DirtyMaxY = 1;
+	d2_DirtyMinY = 2;
 	w = d2_CreateWindow(0x20, 0x60, 0x26c, 0x190, 0x15);
 	t = d2_GetWindowListItem(-1, w, io_AppendText("$3ABetrag:%m"));
 	d2_SetElementValue(t, 0, 0x2710, 0);

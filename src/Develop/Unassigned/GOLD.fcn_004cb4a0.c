@@ -2,8 +2,8 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern int g_633444;
-extern char g_631090[];
+extern int d3_CurrentContextIndex;
+extern char str_empty[];
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl d3_GetSceneContextIndex(int);
@@ -26,7 +26,7 @@ int __cdecl cm_ExReplaceCharacterModel(char* cmd, char* result)
 	o = gm_LookupEntityRecordById(*(int*) (cmd + 0x10));
 	if (o == 0 || o->f_184.p == 0)
 		return 1;
-	saved = g_633444;
+	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(d3_GetSceneContextIndex(*(int*) (o->f_184.p + 0x88)), 1);
 	{
 		float pos[4];
@@ -66,7 +66,7 @@ int __cdecl cm_ExReplaceCharacterModel(char* cmd, char* result)
 				p[-1] = 0;
 				strcpy(o->f_184.p + 0x170, buf);
 			} else {
-				*(o->f_184.p + 0x130) = g_631090[0];
+				*(o->f_184.p + 0x130) = str_empty[0];
 			}
 		}
 		d3_SelectSceneContext(saved, 1);

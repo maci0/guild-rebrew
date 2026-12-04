@@ -3,8 +3,8 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/m_alloc/shp_shape_header.h"
-extern RGB_COLOR g_100f1a0;
-#define SHP_KEY_RGB g_100f1a0
+extern RGB_COLOR shp_KeyColor;
+#define SHP_KEY_RGB shp_KeyColor
 #if defined(REBREW_GOLD)
 #define SHP_PALETTE ((char*) 0xf8a120)
 #define SHP_MARKER_A_ADDR 0x5fed54
@@ -13,8 +13,8 @@ extern RGB_COLOR g_100f1a0;
 #define SHP_TAG_OUT_ADDR 0x5fedb0
 #define SHP_PITCH(p) ((unsigned short) (p))
 #else
-extern char g_100eb80[];
-#define SHP_PALETTE g_100eb80
+extern char shp_ActivePalette[];
+#define SHP_PALETTE shp_ActivePalette
 #define SHP_MARKER_A_ADDR 0x67d95c
 #define SHP_MARKER_B_ADDR 0x67d960
 #define SHP_TAG_TMP_ADDR 0x67d9dc

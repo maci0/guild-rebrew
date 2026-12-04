@@ -19,7 +19,7 @@ char __cdecl d3_CheckVfsHeaderFlag(char* name)
 	void* h;
 
 	ok = 1;
-	h = vfs_Tfopen(name, g_6750e8, vfs_RootDir);
+	h = vfs_Tfopen(name, str_rb, vfs_RootDir);
 	if (h != 0) {
 		vfs_ReadData((char*) &magic, 4, 1, h);
 		vfs_ReadByte(h, &c);

@@ -3,7 +3,6 @@
 #define g_vfs_item_pool vfs_ItemPool
 #define g_vfs_case_sensitive vfs_CaseSensitive
 #define g_stream_pool vfs_StreamPool
-#define vfs_OpenStreamCount g_6b7fec
 #endif
 #include "vfs.h"
 extern char g_zlib_version[];
@@ -1720,7 +1719,7 @@ opened:
 		((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->read = 1;
 		((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b1 = binary;
 		((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->compressed = packed;
-		g_6b7fec = g_6b7fec + 1;
+		vfs_OpenStreamCount = vfs_OpenStreamCount + 1;
 		return stream;
 	} else {
 		for (p = path; *p && (*p == '\\' || *p == '/'); p++) {
@@ -1760,7 +1759,7 @@ opened:
 			((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b5 = 0;
 			((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b1 = binary;
 			((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->compressed = packed;
-			g_6b7fec = g_6b7fec + 1;
+			vfs_OpenStreamCount = vfs_OpenStreamCount + 1;
 			return stream;
 		}
 		sprintf(entry, "vfs_Tfopen: Could write to \"%s\"!!", path);
@@ -2886,7 +2885,7 @@ int __cdecl vfs_init(char* name, char flag)
 /* Existing client storage and native callees; these declarations allocate nothing. */
 #ifndef REBREW_SERVER
 extern VFS_DIR* vfs_RootDir;
-extern int g_6b7fec;
+extern int vfs_OpenStreamCount;
 extern char vfs_StreamPool[];
 extern char vfs_CaseSensitive;
 #include "Develop/Units/Error/error_message.h"

@@ -15,15 +15,16 @@ typedef struct {
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_win.h"
+#ifndef REBREW_GOLD
 extern char d2_Windows[];
+#endif
 extern char str_empty[];
-extern char g_6aac84[];
-extern char g_6aac7c[];
-extern char g_6aacac[];
+extern char str_locations_geldleihe_Wechsel[];
+extern char str_kredit[];
+extern char str_locations_geldleihe_geldleihe_WechselGebuehren[];
 extern int g_14ab710;
 extern int g_14ab718;
 extern int g_14ab6fc;
-extern char d2_HoverTextBuffer;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
@@ -97,16 +98,16 @@ void __cdecl d2_ResetSelectedControl(void);
 #define EXCH_FRAME d2_DrawPanelFrame
 #define EXCH_VISIBLE d2_SetSlotVisibility
 #define EXCH_CLEAR d2_ClearSelectedControl
-#define EXCH_FORM g_6aac84
+#define EXCH_FORM str_locations_geldleihe_Wechsel
 #define EXCH_EMPTY str_empty
 #define EXCH_TOOLTIP g_14ab6fc
 #define EXCH_SAME_CURRENCY g_14ab710
 #define EXCH_SUCCESS g_14ab718
-#define EXCH_LOG g_6aac7c
+#define EXCH_LOG str_kredit
 #define EXCH_REGIONS ADDR_8680B4
 #define EXCH_PLAYER_ID (*(int*)(gm_LocalPlayerSlot * 0x21c + gm_EntityIdField))
 #define EXCH_PLAYER_LIST (*(int*)(gm_LocalPlayerSlot * 0x21c + ADDR_7F4E18))
-#define EXCH_HOVER d2_HoverTextBuffer
+#define EXCH_HOVER (d2_HoverTextBuffer[0])
 #define EXCH_X(id) (((D2_CONTROL_TL*)d2_Controls)[id].x)
 #define EXCH_Y(id) (((D2_CONTROL_TL*)d2_Controls)[id].y)
 #define EXCH_HEIGHT(id) (((D2_CONTROL_TL*)d2_Controls)[id].height)

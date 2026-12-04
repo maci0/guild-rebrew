@@ -7,7 +7,7 @@ typedef struct Link {
 	struct Link* next;
 } Link;
 
-extern char g_6b89a0[];
+extern char d3_QuadtreeNodePool[];
 
 void __cdecl m_pool_free(void*, void*);
 void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
@@ -19,14 +19,14 @@ char* __cdecl d3_BuildSceneQuadtree(int node, int mask, int split_limit, int max
 	char* ctx;
 	Link* l;
 
-	ctx = m_PoolAlloc(g_6b89a0, 0x48, 0x40);
+	ctx = m_PoolAlloc(d3_QuadtreeNodePool, 0x48, 0x40);
 	((D3_QUADTREE_RECORD*) ctx)->f_44 = mask;
 	((D3_QUADTREE_RECORD*) ctx)->f_34 = split_limit;
 	((D3_QUADTREE_RECORD*) ctx)->f_38 = max_depth;
 	d3_VisitSceneObjects(d3_ActiveScene, node, mask, d3_CollectActiveMeshObjects, ctx);
 	d3_SplitQuadtreeNode(ctx, split_limit, 1, max_depth);
 	if (((D3_QUADTREE_RECORD*) ctx)->f_30 == 0) {
-		m_pool_free(g_6b89a0, ctx);
+		m_pool_free(d3_QuadtreeNodePool, ctx);
 		return 0;
 	}
 	for (l = *(Link**) (ctx + 0x3c); l != 0; l = l->next) {

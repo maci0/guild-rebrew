@@ -33,8 +33,8 @@ typedef struct {
 	int age;
 } Particle;
 
-extern float g_6660fc;
-extern float g_666100;
+extern float flt_0_1_2;
+extern float flt_60_0;
 extern float flt_0_0;
 extern volatile int gm_GameTicks;
 
@@ -71,13 +71,13 @@ int __cdecl d3_SpawnPhysicsParticle(Particle* o, V3* pos, V3* dir, float speed, 
 	c = d3_GetDefaultParticleColor();
 	d3_CalcParticleSphereMass(a, b, info);
 	*(V3*) &o->cur = *dir;
-	o->cur.w = speed / info[4] * g_6660fc;
+	o->cur.w = speed / info[4] * flt_0_1_2;
 	o->cur.x *= o->cur.w;
 	o->cur.y *= o->cur.w;
 	o->cur.z *= o->cur.w;
 	o->start = o->cur;
 	o->color = *c;
-	v = MAX(MIN(o->color.w, g_666100), flt_0_0);
+	v = MAX(MIN(o->color.w, flt_60_0), flt_0_0);
 	o->color.w = v;
 	o->color.x *= v;
 	o->color.y *= v;

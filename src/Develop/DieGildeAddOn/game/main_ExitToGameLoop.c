@@ -7,6 +7,6 @@ int __cdecl main_RunGameLoop(void);
 /* ADDRESS: GOLDDE 0x004a3db0 */
 void __cdecl main_ExitToGameLoop(void* fn)
 {
-	g_774954 = 1;
+	main_ExitGameLoopFlag = 1;
 	main_ExitToFrameHandler(main_RunGameLoop);
 }

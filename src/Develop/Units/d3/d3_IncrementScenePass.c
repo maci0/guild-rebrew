@@ -5,6 +5,6 @@
 void __cdecl d3_IncrementScenePass(char a)
 {
 	if (a) {
-		++g_6b8008;
+		++d3_CurrentTick;
 	}
 }

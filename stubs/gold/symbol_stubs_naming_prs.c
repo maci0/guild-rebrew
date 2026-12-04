@@ -9,6 +9,5 @@
 /* Global variable stubs */
 #include <time.h>
 
-int g_67a590 = 0;
 
 /* Function stubs */

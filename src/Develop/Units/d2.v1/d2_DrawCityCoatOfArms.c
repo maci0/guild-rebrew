@@ -19,7 +19,7 @@ struct netslot {
 };
 
 extern int d2_NetLobbyForm;
-extern struct netslot g_9baa70;
+extern struct netslot nt_PublishedSessionSlot;
 extern char s_6a2e24[];
 extern char s_6a2e38[];
 
@@ -35,7 +35,7 @@ int __cdecl d2_AddElementToWindow(int, int, int, int);
 #elif defined(REBREW_GOLD)
 #define ADDR_14B5D34 0x144abd4
 #define ADDR_6A9BB8 0x62aaa4
-#define D2_CTRL_ARR ((D2_CONTROL_GOLD*) g_00f8f080)
+#define D2_CTRL_ARR ((D2_CONTROL_GOLD*) d2_Controls)
 #else
 #define ADDR_14B5D34 0x14b5d34
 #define ADDR_6A9BB8 0x6a9bb8
@@ -55,16 +55,16 @@ void __cdecl d2_DrawCityCoatOfArms(void)
 
 	d2_SetForm(d2_NetLobbyForm, 2);
 	io_AppendText(str_dollar_C);
-	if (g_9baa70.x == 0x3f) {
-		strcpy(s1, g_9baa70.info.name);
-		strcpy(s2, g_9baa70.info.name);
+	if (nt_PublishedSessionSlot.x == 0x3f) {
+		strcpy(s1, nt_PublishedSessionSlot.info.name);
+		strcpy(s2, nt_PublishedSessionSlot.info.name);
 		strupr(s1);
-		flag = g_9baa70.info.mode;
+		flag = nt_PublishedSessionSlot.info.mode;
 	} else {
-		strcpy(s1, g_9baa70.info.name);
-		strcpy(s2, g_9baa70.info.name);
+		strcpy(s1, nt_PublishedSessionSlot.info.name);
+		strcpy(s2, nt_PublishedSessionSlot.info.name);
 		strupr(s1);
-		flag = g_9baa70.info.mode;
+		flag = nt_PublishedSessionSlot.info.mode;
 	}
 	sprintf(s3, s_6a2e38, s1);
 	slot = d2_FindResourceByName(s3);

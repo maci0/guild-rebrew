@@ -14,7 +14,7 @@ typedef struct {
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char g_6a58ac[];
+extern char str_clear_dunkle_ecke[];
 
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
 char* __cdecl gm_AddObjekt(void);
@@ -46,9 +46,9 @@ void __cdecl he_ClearDunkleEcke(void)
 			msg.id = e->entity_id.s32;
 			msg.a = -1;
 			msg.b = -1;
-			cm_SendLogAction(g_6a58ac);
+			cm_SendLogAction(str_clear_dunkle_ecke);
 			cm_RequestElectionOrTrade(&msg);
-			cm_SendTraceEnd(g_6a58ac);
+			cm_SendTraceEnd(str_clear_dunkle_ecke);
 		}
 	}
 }

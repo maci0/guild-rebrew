@@ -2,9 +2,9 @@
 
 #include "octree.h"
 
-extern COLOR_OCTREE_NODE* g_6b6f20[6];
-extern OctRef* g_6b6f40;
-extern unsigned int g_6b6f38;
+extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
+extern OctRef* d3_OctreeHeap;
+extern unsigned int d3_OctreeHeapSize;
 
 /* ADDRESS: GOLDDE 0x00419e30 */
 void __cdecl d3_SiftDownOctreeHeap(unsigned int half, int unused)
@@ -17,21 +17,21 @@ void __cdecl d3_SiftDownOctreeHeap(unsigned int half, int unused)
 
 	/* the parameter slot holds the midpoint, as in the reference frame */
 	i = half;
-	half = g_6b6f38 >> 1;
-	lvl = g_6b6f40[i].lvl;
-	idx = g_6b6f40[i].idx;
-	key = g_6b6f20[lvl][idx].key;
+	half = d3_OctreeHeapSize >> 1;
+	lvl = d3_OctreeHeap[i].lvl;
+	idx = d3_OctreeHeap[i].idx;
+	key = d3_OctreeLevels[lvl][idx].key;
 	while (i <= half) {
 		j = i * 2;
-		if (j < g_6b6f38 && g_6b6f20[g_6b6f40[j].lvl][g_6b6f40[j].idx].key > g_6b6f20[g_6b6f40[j + 1].lvl][g_6b6f40[j + 1].idx].key) {
+		if (j < d3_OctreeHeapSize && d3_OctreeLevels[d3_OctreeHeap[j].lvl][d3_OctreeHeap[j].idx].key > d3_OctreeLevels[d3_OctreeHeap[j + 1].lvl][d3_OctreeHeap[j + 1].idx].key) {
 			j++;
 		}
-		if (key <= g_6b6f20[g_6b6f40[j].lvl][g_6b6f40[j].idx].key) {
+		if (key <= d3_OctreeLevels[d3_OctreeHeap[j].lvl][d3_OctreeHeap[j].idx].key) {
 			break;
 		}
-		g_6b6f40[i] = g_6b6f40[j];
+		d3_OctreeHeap[i] = d3_OctreeHeap[j];
 		i = j;
 	}
-	g_6b6f40[i].lvl = lvl;
-	g_6b6f40[i].idx = idx;
+	d3_OctreeHeap[i].lvl = lvl;
+	d3_OctreeHeap[i].idx = idx;
 }

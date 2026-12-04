@@ -1,11 +1,13 @@
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct TradeProto { unsigned char kind; unsigned char rest[0x24c]; } TradeProto;
 extern int d2_CurrentWindowId;
 extern int d2_DialogButtonAction;
 extern int d2_CurrentElementId;
 extern int d2_ActiveRouteListHead;
-extern int g_772900;
+extern int d2_RouteRadioSlotCount;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int d2_RouteRadioGroupId;
 extern int io_RightButtonReleased;
@@ -66,7 +68,7 @@ void __cdecl d2_ClearRouteMarkerGroup(void);
 #define g_14b5e88 (*(char**)0x144ad28)
 #define g_14b5e8c (*(char**)0x144ad2c)
 #define d2_ActiveRouteListHead (*(int*)0x6f0758)
-#define g_772900 (*(int*)0x6f0750)
+#define d2_RouteRadioSlotCount (*(int*)0x6f0750)
 #define d2_RouteRadioGroupId (*(int*)0x602a70)
 #define d2_RadioSlots ((int*)0xf812a0)
 #define POINT_FIELD(index, field, offset) (*(int*)(*(char**)0xf8f080 + (index)*0x2ec + (offset)))
@@ -259,7 +261,7 @@ void __cdecl d2_EditRoutePointDialog(int* route_point, int* uiContext)
 						POINT_CLEAR_SLOT(i);
 					}
 				}
-				g_772900 = 0;
+				d2_RouteRadioSlotCount = 0;
 				POINT_CLEAR_GROUP();
 				route_point = (int*) d2_ActiveRouteListHead;
 				while (route_point != 0) {

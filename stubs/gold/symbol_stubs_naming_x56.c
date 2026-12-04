@@ -9,10 +9,10 @@
 /* Global variable stubs */
 #include <time.h>
 
-char g_6a5a10[1] = {0};
-char g_6a6234[1] = {0};
-char g_6a6248[1] = {0};
-char g_6a6278[1] = {0};
+char str_Berufe_Messagebox_Meisterpruefung[1] = {0};
+char str_NACHRICHTEN_HS_54[1] = {0};
+char str_NACHRICHTEN_HS_53[1] = {0};
+char str_NACHRICHTEN_HS_03[1] = {0};
 char gm_CityDisplayNames[1] = {0};
 
 /* Function stubs */

@@ -1,11 +1,11 @@
-extern int g_00f81168;
-extern int g_00a68c04;
+extern int cm_CommandTick;
+extern int cm_CommandSyncEnd;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004c3b40 */
 void __cdecl cm_EndCommandSync(void)
 {
-    g_00a68c04 = g_00f81168 + 1;
+    cm_CommandSyncEnd = cm_CommandTick + 1;
 }
 #else
 #if defined(REBREW_GOLDDE)

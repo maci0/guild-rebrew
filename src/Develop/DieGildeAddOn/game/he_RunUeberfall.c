@@ -34,7 +34,7 @@ typedef union
 	unsigned char msg[0x114];
 } MsgBuf;
 #include "Develop/DieGildeAddOn/game/client_data.h"
-extern float g_664168;
+extern float flt_inv_42;
 extern char* __cdecl gm_LookupEntityRecordById(int);
 extern void __cdecl he_AssignActionSlot(int, int, int, char*);
 extern int __cdecl ch_StartMovement(int, int, int, char*, int, char*);
@@ -71,7 +71,7 @@ void __cdecl he_RunUeberfall(char* obj)
 #if defined(REBREW_GOLD)
 #define gm_GameTime (*(pos14_7f4c00*) 0x770ae0)
 #define d3_CurrentContextIndex (*(int*) 0x633444)
-#define g_664168 (*(float*) 0x5ecedc)
+#define flt_inv_42 (*(float*) 0x5ecedc)
 #endif
 	int count;
 	int i;
@@ -218,7 +218,7 @@ label_56b858:
 					code = buf.stats.xb0;
 					if (code <= 0)
 						goto next;
-					v11 = ((double) *(unsigned int*) (obj + 0xe4) * g_664168);
+					v11 = ((double) *(unsigned int*) (obj + 0xe4) * flt_inv_42);
 					if (v11 == 0) {
 						if (code <= 100 || code >= 500) {
 							if (!r)
@@ -331,6 +331,6 @@ label_56b858:
 #if defined(REBREW_GOLD)
 #undef gm_GameTime
 #undef d3_CurrentContextIndex
-#undef g_664168
+#undef flt_inv_42
 #endif
 }

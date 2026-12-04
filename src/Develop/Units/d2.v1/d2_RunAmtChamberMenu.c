@@ -59,8 +59,8 @@ void __cdecl d2_RunAmtChamberMenu(void* cb, int textId, int enableFirst)
 		if (i != 0 || enableFirst != 0) {
 			id = btn[i];
 #if defined(REBREW_GOLD)
-			g_00f8f080[id].f4c = 1;
-			g_00f8f080[id].flags = 3;
+			d2_Controls[id].f4c = 1;
+			d2_Controls[id].flags = 3;
 #else
 			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_05c)) = 1;
 			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)) = 3;
@@ -68,10 +68,10 @@ void __cdecl d2_RunAmtChamberMenu(void* cb, int textId, int enableFirst)
 		}
 		id = btn[i];
 #if defined(REBREW_GOLD)
-		g_00f8f080[id].font = 0x55;
+		d2_Controls[id].font = 0x55;
 		d2_ShowCenteredText(CHAMBER_TITLES[btn[i + 7]],
-			g_00f8f080[id].x - *(short*)(d2_CurrentWindow + 4) + 0x20,
-			g_00f8f080[id].y - *(short*)(d2_CurrentWindow + 6) - 0x19,
+			d2_Controls[id].x - *(short*)(d2_CurrentWindow + 4) + 0x20,
+			d2_Controls[id].y - *(short*)(d2_CurrentWindow + 6) - 0x19,
 			200, 0x55);
 #else
 		*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].font)) = 0x55;

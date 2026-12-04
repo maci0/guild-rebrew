@@ -1,12 +1,12 @@
 __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
-extern int g_772f78;
-extern int g_772f7c;
-extern int g_772f80;
-extern int g_772f84;
-extern int g_772f88;
-extern int g_772f8c;
-extern int g_68dec0[];
+extern int ahm_DrawSlotYCursor;
+extern int ahm_DrawSlotYStep;
+extern int ahm_DrawSlotXCursor;
+extern int ahm_DrawSlotXStep;
+extern int ahm_PlayerPrototypeDrawIdx;
+extern int ahm_AlchemyRngSeed;
+extern int ahm_DrawStepCandidates[];
 
 void __cdecl srand(unsigned int seed);
 unsigned short __cdecl gm_RandomMod(unsigned short n);
@@ -18,7 +18,7 @@ extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 
 unsigned short __cdecl gm_RandomMod(unsigned short n);
 
-extern int g_772fe0;
+extern int ahm_RecipePrototypeCount;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 
 unsigned short __cdecl gm_RandomMod(unsigned short n);
@@ -31,16 +31,16 @@ int __cdecl ahm_FindRecipeSlot(int p, int id);
 void __cdecl ahm_ResetAlchemyState(int reseed)
 {
 	if (reseed) {
-		*(unsigned short*) &g_772f8c = (timeGetTime() % 0x7fff + 1);
+		*(unsigned short*) &ahm_AlchemyRngSeed = (timeGetTime() % 0x7fff + 1);
 	}
-	srand((unsigned short) g_772f8c);
+	srand((unsigned short) ahm_AlchemyRngSeed);
 	ahm_ShufflePlayerPrototypes();
 	if (reseed) {
-		g_772f78 = gm_RandomMod(0x19);
-		g_772f7c = g_68dec0[gm_RandomMod(8)];
-		g_772f80 = gm_RandomMod(0x19);
-		g_772f84 = g_68dec0[gm_RandomMod(8)];
-		g_772f88 = 0;
+		ahm_DrawSlotYCursor = gm_RandomMod(0x19);
+		ahm_DrawSlotYStep = ahm_DrawStepCandidates[gm_RandomMod(8)];
+		ahm_DrawSlotXCursor = gm_RandomMod(0x19);
+		ahm_DrawSlotXStep = ahm_DrawStepCandidates[gm_RandomMod(8)];
+		ahm_PlayerPrototypeDrawIdx = 0;
 	}
 }
 
@@ -77,18 +77,18 @@ ALCHEMY_RECIPE_PROTOTYPE* __cdecl ahm_PickRandomUnknownRecipe(int player)
 	int n;
 
 	if (ahm_HasRecipeSlotCapacity(player)) {
-		step = gm_RandomMod(g_772fe0) + 1;
-		while (step % g_772fe0 == 0) {
+		step = gm_RandomMod(ahm_RecipePrototypeCount) + 1;
+		while (step % ahm_RecipePrototypeCount == 0) {
 			step++;
 		}
-		idx = gm_RandomMod(g_772fe0);
-		n = g_772fe0;
+		idx = gm_RandomMod(ahm_RecipePrototypeCount);
+		n = ahm_RecipePrototypeCount;
 		while (n != 0) {
 			if (!ahm_FindRecipeSlot(player, ahm_RecipePrototypes[idx].key)) {
 				return &ahm_RecipePrototypes[idx];
 			}
 			n--;
-			idx = (idx + step) % g_772fe0;
+			idx = (idx + step) % ahm_RecipePrototypeCount;
 		}
 	}
 	return 0;

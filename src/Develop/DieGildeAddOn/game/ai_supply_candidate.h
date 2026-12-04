@@ -11,6 +11,6 @@ typedef struct {
 	int unk_14;
 } AI_SUPPLY_CANDIDATE;
 
-extern AI_SUPPLY_CANDIDATE g_868c40[];
+extern AI_SUPPLY_CANDIDATE ai_SupplyCandidates[];
 
 #endif

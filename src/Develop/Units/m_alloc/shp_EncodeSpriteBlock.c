@@ -7,7 +7,7 @@ extern char str_shp_t_ShapeHeader[18];
 
 int __cdecl m_alloc(int size, char* tag);
 void __cdecl m_FreeTracked(void* p);
-extern RGB_COLOR g_100f1a0;
+extern RGB_COLOR shp_KeyColor;
 #if defined(REBREW_GOLD)
 unsigned int __cdecl d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
 #define SHP_PACK_RGB d3_PackSurfaceRgb
@@ -100,7 +100,7 @@ char* __cdecl shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a
 	((SHP_SHAPE_HEADER*) b)->f_1c.u16 = maxy;
 	((SHP_SHAPE_HEADER*) b)->f_0.s32 = 0x32;
 #if defined(REBREW_GOLD)
-	color = SHP_PACK_RGB(g_100f1a0.r, g_100f1a0.g, g_100f1a0.b);
+	color = SHP_PACK_RGB(shp_KeyColor.r, shp_KeyColor.g, shp_KeyColor.b);
 #else
 	color = SHP_PACK_RGB(*(unsigned char*) SHP_KEY_RGB_ADDR,
 	                     *(unsigned short*) (SHP_KEY_RGB_ADDR + 1),

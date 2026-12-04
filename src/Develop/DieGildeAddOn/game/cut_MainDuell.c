@@ -33,20 +33,20 @@ typedef struct {
 } Chunk24;
 
 extern int cut_SkipMode;
-extern unsigned char g_772f58;
-extern unsigned char g_772f59;
+extern unsigned char cut_DuelHitPointsDeltaB;
+extern unsigned char cut_DuelHitPointsDeltaA;
 extern unsigned char cut_DuelAccuracyBoostA;
 extern unsigned char cut_DuelAccuracyBoostB;
 extern unsigned char cut_DuelDamageReductionA;
 extern unsigned char cut_DuelDamageReductionB;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_68bfc0;
+extern int cut_DuelHudFormId;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/Units/d3/d3_object.h"
-extern int g_9afde0;
+extern int cut_DuelFighterA;
 extern int cut_DuelFighterB;
 extern int gm_GameTime;
 extern int gm_SlotTableKindView[768];
@@ -200,9 +200,9 @@ void __cdecl cut_MainDuell(char* a0)
     sB = *(Snap*) e1;
     sA = *(Snap*) e2;
     cut_DuelFighterB = (int) &sB;
-    g_9afde0 = (int) &sA;
-    g_772f58 = 0;
-    g_772f59 = 0;
+    cut_DuelFighterA = (int) &sA;
+    cut_DuelHitPointsDeltaB = 0;
+    cut_DuelHitPointsDeltaA = 0;
     ch_SpawnEntityCharacter((char*) &sB, d3_CurrentContextIndex, 0, 0, 0, (int*) DUEL_SPAWN_B);
     ch_SpawnEntityCharacter((char*) &sA, d3_CurrentContextIndex, 0, 0, 0, (int*) DUEL_SPAWN_A);
     if (sB.entity != 0 && sA.entity != 0) {
@@ -214,7 +214,7 @@ void __cdecl cut_MainDuell(char* a0)
     i = 0;
     lvl = lvl * 3 + 0x10cb;
     do {
-        d2_SetForm(g_68bfc0, 0);
+        d2_SetForm(cut_DuelHudFormId, 0);
         io_AppendText(str_dollar_C);
         io_AppendText((char*) (lvl + i));
         sprintf(buf1, str_DUELL_INTRO_NEU_0_d, i);
@@ -231,7 +231,7 @@ void __cdecl cut_MainDuell(char* a0)
     ch_QueueWalkToDummy((char*) sA.entity, d3_FindSceneObject(0, 0x100, 0, str_dummy_DUELL_START_B));
     ch_CreateAction((char*) sA.entity, 0x35, d3_FindSceneObject(0, 0x100, 0, str_dummy_DUELL_SCHUSS_B));
 
-    d2_SetForm(g_68bfc0, 0);
+    d2_SetForm(cut_DuelHudFormId, 0);
     io_AppendText(str_dollar_C);
     io_AppendText((char*) (0x10dd));
     cut_WaitTicks(4);
@@ -248,7 +248,7 @@ void __cdecl cut_MainDuell(char* a0)
     ch_CreateAction((char*) sB.entity, 0x35, *(int*) (sA.entity + 0x34));
     if (*(unsigned char*) (e + 0x94) == 1) {
         t = gm_NextCyclicShuffledIndex(6);
-        d2_SetForm(g_68bfc0, 0);
+        d2_SetForm(cut_DuelHudFormId, 0);
         io_AppendText((char*) (t + 0x10df));
         io_AppendText(str_dollar_A);
         d3snd_PlaySoundEffect(sel0, bank, DUEL_BETRUG, t);
@@ -268,7 +268,7 @@ void __cdecl cut_MainDuell(char* a0)
     ch_CreateAction((char*) sA.entity, 0x35, *(int*) (sB.entity + 0x34));
     if (*(unsigned char*) (e + 0x94) == 1) {
         t = gm_NextCyclicShuffledIndex(6);
-        d2_SetForm(g_68bfc0, 0);
+        d2_SetForm(cut_DuelHudFormId, 0);
         io_AppendText((char*) (t + 0x10df));
         d3snd_PlaySoundEffect(sel0, bank, DUEL_BETRUG, t);
         p = ch_CreateQueuedAction((char*) sA.entity, DUEL_QUEUED, 6, 0x2e, 1);
@@ -280,9 +280,9 @@ void __cdecl cut_MainDuell(char* a0)
 
     cut_WaitTicks(6);
     j = 0;
-    g_772f44 = 0;
+    cut_DuelFinishedFlag = 0;
     while (j < 3) {
-        if (g_772f44 != 0)
+        if (cut_DuelFinishedFlag != 0)
             break;
         cut_RunTurnRound((unsigned int*) a0, (int) a0);
         e = (char*) gm_FindPlayerById(sA.idx);
@@ -299,70 +299,70 @@ void __cdecl cut_MainDuell(char* a0)
         }
         if ((cut_DuelAccuracyBoostA != 0 || cut_DuelDamageReductionA != 0) && (cut_DuelAccuracyBoostB != 0 || cut_DuelDamageReductionB != 0)) {
             t = cut_RandMod(9);
-            d2_SetForm(g_68bfc0, 0);
+            d2_SetForm(cut_DuelHudFormId, 0);
             io_AppendText((char*) (t + 0x1113));
             d3snd_PlaySoundEffect(-5, 0, DUEL_BOTH, t);
             cut_WaitTicks(5);
         }
-        d2_SetForm(g_68bfc0, 0);
+        d2_SetForm(cut_DuelHudFormId, 0);
         io_AppendText(str_dollar_C);
         j++;
     }
-    if (g_772f44 != 0) {
+    if (cut_DuelFinishedFlag != 0) {
         if (gm_GetEntityHealthRatio((char*) &sB) > gm_GetEntityHealthRatio((char*) &sA))
             p = (char*) &sA;
         else {
             other = p = (char*) &sB;
         }
-        d2_SetForm(g_68bfc0, 0);
+        d2_SetForm(cut_DuelHudFormId, 0);
         io_AppendText(str_dollar_C);
         n = *(unsigned short*) p;
         io_AppendText((char*) (0x111d), n, n);
         cut_WaitTicks(5);
     } else {
-        d2_SetForm(g_68bfc0, 0);
+        d2_SetForm(cut_DuelHudFormId, 0);
         io_AppendText(str_dollar_C);
         io_AppendText((char*) (0x111c));
         p = other;
     }
 
-    d2_SetForm(g_68bfc0, 0);
+    d2_SetForm(cut_DuelHudFormId, 0);
     io_AppendText(str_dollar_C);
     if (keepA == 0) {
-        if (g_772f58 != 0) {
+        if (cut_DuelHitPointsDeltaB != 0) {
             io_AppendText((char*) (0x111e), sB.id & 0xffff);
-            gm_ApplyEntityHealthDelta(sB.id, ((g_772f58 & 0xff) * 5.0));
-            sB.acc = ((g_772f58 & 0xff) * 5.0 + sB.acc);
+            gm_ApplyEntityHealthDelta(sB.id, ((cut_DuelHitPointsDeltaB & 0xff) * 5.0));
+            sB.acc = ((cut_DuelHitPointsDeltaB & 0xff) * 5.0 + sB.acc);
         } else {
             io_AppendText((char*) (0x111f), sB.id & 0xffff, sB.id & 0xffff);
         }
     } else {
-        if (g_772f58 != 0)
+        if (cut_DuelHitPointsDeltaB != 0)
             io_AppendText((char*) (0x1120), sB.id & 0xffff);
         else
             io_AppendText((char*) (0x1121), sB.id & 0xffff);
     }
     cut_WaitTicks(4);
 
-    d2_SetForm(g_68bfc0, 0);
+    d2_SetForm(cut_DuelHudFormId, 0);
     io_AppendText(str_dollar_C);
     if (keepB == 0) {
-        if (g_772f59 != 0) {
+        if (cut_DuelHitPointsDeltaA != 0) {
             io_AppendText((char*) (0x111e), sA.id & 0xffff);
-            gm_ApplyEntityHealthDelta(sA.id, ((g_772f59 & 0xff) * 5.0));
-            sA.acc = ((g_772f59 & 0xff) * 5.0 + sA.acc);
+            gm_ApplyEntityHealthDelta(sA.id, ((cut_DuelHitPointsDeltaA & 0xff) * 5.0));
+            sA.acc = ((cut_DuelHitPointsDeltaA & 0xff) * 5.0 + sA.acc);
         } else {
             io_AppendText((char*) (0x111f), sA.id & 0xffff, sA.id & 0xffff);
         }
     } else {
-        if (g_772f59 != 0)
+        if (cut_DuelHitPointsDeltaA != 0)
             io_AppendText((char*) (0x1120), sA.id & 0xffff);
         else
             io_AppendText((char*) (0x1121), sA.id & 0xffff);
     }
     cut_WaitTicks(4);
 
-    d2_SetForm(g_68bfc0, 0);
+    d2_SetForm(cut_DuelHudFormId, 0);
     io_AppendText(str_dollar_C);
     if (p != 0) {
         if (*(unsigned char*) (p + 0x166) != 0) {

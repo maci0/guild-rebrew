@@ -1,6 +1,6 @@
 #include "Develop/Units/d2.v1/d2_cannon_state.h"
 extern char g_14b54c0[];
-extern char g_6a9480[];
+extern char str_T_a[];
 extern char g_14b54c4[];
 extern char g_9a9214[];
 extern char g_9a9218[];
@@ -30,7 +30,6 @@ typedef struct D2_CONTROL_TL {
 	int value_06c;
 	char pad60[0x2ec - 0x60];
 } D2_CONTROL_TL;
-#define d2_Controls g_00f8f080
 #endif
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
@@ -95,7 +94,7 @@ void __cdecl d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
 	    *(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long)&d2_WindowMetricsView) / 2;
 	d2_SetElementFont(rec, 0x54);
-	io_FormatTextBuffer(text, (char*) &g_6a9480, v2, v1);
+	io_FormatTextBuffer(text, (char*) &str_T_a, v2, v1);
 	rec = d2_EqualizeWindowButtonWidths(0, 0x23, text, *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
@@ -107,7 +106,7 @@ void __cdecl d2_UpdateKanoneDialog(char* obj, D2_CANNON_STATE* panel, char* a2)
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
 	    *(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long)&d2_WindowMetricsView) / 2;
 	d2_SetElementFont(rec, 0x54);
-	io_FormatTextBuffer(text, (char*) &g_6a9480,
+	io_FormatTextBuffer(text, (char*) &str_T_a,
 	             gm_GetSeasonTreasury((char*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntitySlotTable),
 	                          *&gm_ActiveTownIndex),
 	             *(int*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntitySlotTable + 0x194));

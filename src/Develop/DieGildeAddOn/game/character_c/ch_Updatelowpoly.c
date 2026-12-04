@@ -266,7 +266,7 @@ void __cdecl ch_Updatelowpoly(char* obj)
 				if (*(int*) (*(char**) (obj + 0x34) + 0x218) != 1) {
 					d3_SetObjectVisible(*(char**) (obj + 0x34), 0);
 				}
-				if ((*(int*) (obj + 0x2c) == g_67530c && *(int*) (obj + 0x30) == g_675310) || *(int*) (obj + 0x30) == 0) {
+				if ((*(int*) (obj + 0x2c) == ch_RenderSceneId && *(int*) (obj + 0x30) == ch_RenderSectorId) || *(int*) (obj + 0x30) == 0) {
 					if (*(int*) (*(char**) (obj + 0x22c) + 0x218) == 1 && (obj[0x8c] & 0x20) == 0) {
 						d3_SetObjectVisible(*(char**) (obj + 0x22c), 1);
 					}
@@ -337,7 +337,7 @@ void __cdecl ch_Updatelowpoly(char* obj)
 			}
 			return;
 		}
-		if ((*(int*) (obj + 0x2c) == g_67530c && *(int*) (obj + 0x30) == g_675310) || *(int*) (obj + 0x30) == 0) {
+		if ((*(int*) (obj + 0x2c) == ch_RenderSceneId && *(int*) (obj + 0x30) == ch_RenderSectorId) || *(int*) (obj + 0x30) == 0) {
 			if (*(int*) (*(char**) (obj + 0x34) + 0x218) == 1 && (flags & 0x20) == 0) {
 				d3_SetObjectVisible(*(char**) (obj + 0x34), 1);
 			}

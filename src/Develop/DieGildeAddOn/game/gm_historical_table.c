@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/g_67fbb0.h"
 
-extern int g_67fba8;
-extern Entry2c* g_67fbb0;
-extern Entry2c* g_67fbb4;
+extern int hst_HistoricalEntryCount;
+extern Entry2c* hst_HistoricalOfficeEntries;
+extern Entry2c* hst_HistoricalRulerEntries;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl ai_LoadHistoricalDfn(int*);
 
-extern int g_67fbac;
+extern int hst_HistoricalRulerEntryCount;
 
 /* ADDRESS: GOLDTL 0x004acbb0 */
 /* ADDRESS: GOLDDE 0x0049aef0 */
@@ -15,15 +15,15 @@ int __cdecl gm_LoadHistoricalTable(void)
 {
 	int r;
 
-	g_7728c0 = -1;
-	g_7728c8 = -1;
-	g_7728c4 = -1;
-	g_7728cc = -1;
-	g_7728d0 = -1;
-	r = ai_LoadHistoricalDfn(&g_67fba8);
+	gm_CurrentHistoricalOfficeId = -1;
+	gm_CurrentHistoricalRulerId = -1;
+	gm_NextHistoricalOfficeId = -1;
+	gm_NextHistoricalRulerId = -1;
+	amt_SelectedSpecialOfficeIdx = -1;
+	r = ai_LoadHistoricalDfn(&hst_HistoricalEntryCount);
 	if (r == 0) {
-		g_7728c4 = g_67fbb0->key;
-		g_7728cc = g_67fbb4->key;
+		gm_NextHistoricalOfficeId = hst_HistoricalOfficeEntries->key;
+		gm_NextHistoricalRulerId = hst_HistoricalRulerEntries->key;
 	}
 	return r;
 }
@@ -33,8 +33,8 @@ int __cdecl gm_LoadHistoricalTable(void)
 /* ADDRESS: GOLDDE 0x0049b220 */
 void __cdecl gm_ResetHistoricalCursors(void)
 {
-	g_7728c4 = g_67fbb0->key;
-	g_7728cc = g_67fbb4->key;
+	gm_NextHistoricalOfficeId = hst_HistoricalOfficeEntries->key;
+	gm_NextHistoricalRulerId = hst_HistoricalRulerEntries->key;
 }
 
 /* ADDRESS: GOLD 0x004ad010 */
@@ -44,18 +44,18 @@ char* __cdecl gm_LookupHistoricalEntry(int id, int* kind)
 {
 	int i;
 
-	for (i = 0; i < g_67fba8; i++) {
-		if (*(int*) ((char*) g_67fbb0 + i * 0x2c) == id) {
+	for (i = 0; i < hst_HistoricalEntryCount; i++) {
+		if (*(int*) ((char*) hst_HistoricalOfficeEntries + i * 0x2c) == id) {
 			if (kind != 0)
 				*kind = 0x27;
-			return (char*) g_67fbb0 + i * 0x2c;
+			return (char*) hst_HistoricalOfficeEntries + i * 0x2c;
 		}
 	}
-	for (i = 0; i < g_67fbac; i++) {
-		if (*(int*) ((char*) g_67fbb4 + i * 0x2c) == id) {
+	for (i = 0; i < hst_HistoricalRulerEntryCount; i++) {
+		if (*(int*) ((char*) hst_HistoricalRulerEntries + i * 0x2c) == id) {
 			if (kind != 0)
 				*kind = 0x26;
-			return (char*) g_67fbb4 + i * 0x2c;
+			return (char*) hst_HistoricalRulerEntries + i * 0x2c;
 		}
 	}
 	return 0;

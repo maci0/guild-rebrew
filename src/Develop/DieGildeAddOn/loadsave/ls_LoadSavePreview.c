@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
-extern char g_6a23b0[];
+extern char str_ls_tmp[];
 
 void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 unsigned char* __cdecl m_alloc(int, char*);
@@ -23,9 +23,9 @@ void __cdecl ls_LoadSavePreview(char* name)
 	int y;
 
 	n = 0;
-	fh = vfs_Tfopen(name, g_6750e8, vfs_RootDir);
+	fh = vfs_Tfopen(name, str_rb, vfs_RootDir);
 	if (fh != 0) {
-		buf = m_alloc(0xe100, g_6a23b0);
+		buf = m_alloc(0xe100, str_ls_tmp);
 		ls_ReadVfsDataChecked(buf, 0xe100, 1, fh);
 		for (y = 0; y < 120; y++) {
 			for (x = 0; x < 160; x++) {

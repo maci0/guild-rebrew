@@ -14,14 +14,13 @@ void __cdecl d2_MoveElement(short x, short y, int slot);
 #define CENTER_ID(w) ((w)->id)
 #define CENTER_ORIGIN (*(int*) 0xf8f08c)
 #define CENTER_SCALE (*(float*) 0x5fe708)
-#define CENTER_SCREEN_WIDTH g_00fb9072
-#define CENTER_SCREEN_HEIGHT g_00fb9070
+#define CENTER_SCREEN_WIDTH d2_ViewportWidth
+#define CENTER_SCREEN_HEIGHT d2_ScreenHeight
 #define CENTER_MOVE d2_MoveElement
 #else
-extern char g_1015eac[];
-extern char g_67d368[];
-extern int g_1040494;
-extern char g_1040490[];
+extern char d2_ScreenHalfWidth[];
+extern char d2_UiCenterScale[];
+extern int d2_ViewportWidth;
 void __cdecl d2_PositionControl(int, int, int);
 #include "Develop/client_types.h"
 typedef D2_FORM_RECORD Obj;
@@ -30,7 +29,7 @@ extern D2_FORM_RECORD d2_Forms[];
 
 void __cdecl d2_CenterWindow(int win, unsigned char flags);
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int g_772534;
+extern int d2_CurrentFormIndex;
 extern Win_1015f40 d2_Windows[0x60];
 typedef struct Slot {
 	int id;
@@ -63,10 +62,10 @@ typedef int CenterWindow;
 #define CENTER_W(w) ((w)[3])
 #define CENTER_H(w) ((w)[4])
 #define CENTER_ID(w) (*(int*) ((char*) (w) + 0x27c))
-#define CENTER_ORIGIN (*(int*) &g_1015eac)
-#define CENTER_SCALE (*(float*) &g_67d368)
-#define CENTER_SCREEN_WIDTH (*(int*) &g_1040494)
-#define CENTER_SCREEN_HEIGHT (*(int*) &g_1040490)
+#define CENTER_ORIGIN (*(int*) &d2_ScreenHalfWidth)
+#define CENTER_SCALE (*(float*) &d2_UiCenterScale)
+#define CENTER_SCREEN_WIDTH (*(int*) &d2_ViewportWidth)
+#define CENTER_SCREEN_HEIGHT (*(int*) &d2_ScreenHeight)
 #define CENTER_MOVE d2_PositionControl
 #endif
 
@@ -115,7 +114,7 @@ void __cdecl d2_CenterForm(int k, int flags)
 /* ADDRESS: GOLDTL 0x00471ee0 */
 void __cdecl d2_SetControlValue(int i, int v)
 {
-	*(&((D2_CONTROL_TL*)d2_Controls)[(*(int*) (((char*)d2_Forms) + g_772534 * 0x2bc + 0x194) + i)].value_038) = v;
+	*(&((D2_CONTROL_TL*)d2_Controls)[(*(int*) (((char*)d2_Forms) + d2_CurrentFormIndex * 0x2bc + 0x194) + i)].value_038) = v;
 }
 
 /* ADDRESS: GOLDTL 0x00471f20 */
@@ -123,7 +122,7 @@ char* __cdecl d2_GetFormControl(int j, int k)
 {
 	D2_WIN* m;
 
-	m = (D2_WIN*) (((char*)d2_Windows) + ((int*) (((char*)d2_Forms) + g_772534 * 0x2bc + 4))[k] * 0x3cc);
+	m = (D2_WIN*) (((char*)d2_Windows) + ((int*) (((char*)d2_Forms) + d2_CurrentFormIndex * 0x2bc + 4))[k] * 0x3cc);
 	if (j > m->count) {
 		return 0;
 	}
@@ -135,7 +134,7 @@ int __cdecl d2_GetFormControlValue(int j, int k)
 {
 	D2_WIN* m;
 
-	m = (D2_WIN*) (((char*)d2_Windows) + ((int*) (((char*)d2_Forms) + g_772534 * 0x2bc + 4))[k] * 0x3cc);
+	m = (D2_WIN*) (((char*)d2_Windows) + ((int*) (((char*)d2_Forms) + d2_CurrentFormIndex * 0x2bc + 4))[k] * 0x3cc);
 	if (j > m->count) {
 		return 0;
 	}

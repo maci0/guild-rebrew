@@ -20,7 +20,7 @@ typedef struct
 
 #include "Develop/client_types.h"
 extern GAME_TIMESTAMP ai_LastTurnTimestamp;
-extern int g_100dc00;
+extern int ai_NextTurnEntityIndex;
 extern int ai_TurnCarryAccumulator;
 extern int gm_DifficultyLevel;
 float ai_DifficultyFactor = 1.0f;
@@ -74,8 +74,8 @@ void __cdecl ai_StepEntityTurns(void)
 			n++;
 		}
 	}
-	sprintf(buf, "Player count: %i, Starting with: %i Count: %i Deltatime: %i", n, g_100dc00, n, d);
-	idx = g_100dc00;
+	sprintf(buf, "Player count: %i, Starting with: %i Count: %i Deltatime: %i", n, ai_NextTurnEntityIndex, n, d);
+	idx = ai_NextTurnEntityIndex;
 	for (k = n; k != 0; k--) {
 		if ((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx].entity_index) != 0xffff) {
 			e = ((AI_STEP_ENTITY*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx]);
@@ -94,13 +94,13 @@ void __cdecl ai_StepEntityTurns(void)
 		}
 		idx = (idx + 1) % 0x300;
 	}
-	g_100dc00 = idx;
-	if (g_100dc00 == 0x300) {
-		g_100dc00 = 0;
+	ai_NextTurnEntityIndex = idx;
+	if (ai_NextTurnEntityIndex == 0x300) {
+		ai_NextTurnEntityIndex = 0;
 		ai_LastTurnTimestamp.hour++;
 		ai_LastTurnTimestamp.minute = 0;
 		ai_LastTurnTimestamp.second = 0;
 		(*(float *)&ai_TurnCarryAccumulator) = 0;
 	}
-	sprintf(buf, "Next Player: %i", g_100dc00);
+	sprintf(buf, "Next Player: %i", ai_NextTurnEntityIndex);
 }

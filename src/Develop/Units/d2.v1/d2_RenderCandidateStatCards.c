@@ -13,11 +13,10 @@ typedef struct D2_CONTROL_TL {
 	int flags_1d0;
 	char pad1c4[0x2ec - 0x1c4];
 } D2_CONTROL_TL;
-#define d2_Controls g_00f8f080
 #endif
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern float flt_100_0; extern int g_6652f8[];
+extern float flt_100_0; extern int gm_PowerOfTwoMasks[];
 
 int __cdecl d2_SetForm(int win, int layer);
 #if defined(REBREW_GOLD)
@@ -79,7 +78,7 @@ void __cdecl d2_RenderCandidateStatCards(int* ctx)
 
 	n = 0;
 	v1 = (int*) ctx[7];
-	i = g_6652f8[v1[0]];
+	i = gm_PowerOfTwoMasks[v1[0]];
 	if (i > 0) {
 		e = 0;
 		r = ctx + 0xc;

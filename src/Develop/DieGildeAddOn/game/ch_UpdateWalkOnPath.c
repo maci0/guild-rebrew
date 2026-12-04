@@ -1,18 +1,18 @@
 extern char d3_Universes[];
-extern char g_6b5c24[];
-extern char g_662928[];
+extern char ch_UpdateTime[];
+extern char flt_64_0[];
 extern char d3_ActiveScene[];
-extern float g_66293c;
-extern float g_662938;
+extern float flt_30_0;
+extern float flt_15_0_alt;
 extern double dbl_3_0;
-extern float g_662914;
+extern float flt_50_0;
 extern float g_662918;
 extern char ch_SceneDebugSwitch[];
-extern float g_6b5c38[3];
-extern float g_66292c;
+extern float ch_WalkPathWorldOffset[3];
+extern float flt_24_0;
 extern float g_662924;
-extern float g_662920;
-extern float g_66291c;
+extern float flt_45_0;
+extern float flt_75_0;
 #include <math.h>
 #include <string.h>
 
@@ -63,14 +63,14 @@ unsigned int __cdecl ch_UpdateWalkOnPath(int a0, int a1)
         if (!*(int *)(character + 0x70))
             goto Lafter;
     if (*(int *)(character + 4) & 8)
-        v13 = *&g_66293c;
+        v13 = *&flt_30_0;
     else if (*(int *)(character + 4) & 0x10)
-        v13 = *&g_66293c;
+        v13 = *&flt_30_0;
     else
-        v13 = *&g_662938;
+        v13 = *&flt_15_0_alt;
     if (*(int *)(*(int *)(character + 0x88) + 0xac))
         v13 = (v13 * *&dbl_3_0);
-    v14 = *&g_662914 / *(float *)(v5 + 0x10);
+    v14 = *&flt_50_0 / *(float *)(v5 + 0x10);
     ct = *&g_662918;
     if (ct < v14)
         v14 = v13;
@@ -92,7 +92,7 @@ unsigned int __cdecl ch_UpdateWalkOnPath(int a0, int a1)
     } else if (v8 == -1) {
         if (*(int *)(character + 0x70))
             *(int *)(*(int *)(character + 0x70) + 0x60) = 0x3c23d70a;
-        *(int *)(eventEntry + 0x154) = *(int *) &g_6b5c24;
+        *(int *)(eventEntry + 0x154) = *(int *) &ch_UpdateTime;
         return 0;
     } else if (v8 == -2) {
         ch_FinishAni(character);
@@ -171,11 +171,11 @@ Lafter:
     v2 = (float *)(eventEntry + 0x124);
     d3_GridPointToWorld(v5, *(unsigned char *)(*(int *)(eventEntry + 0xf4) + v9 * 2),
         *(unsigned char *)(*(int *)(eventEntry + 0xf4) + 1 + v9 * 2), v2);
-    v14 = *(float *) &g_6b5c38;
+    v14 = *(float *) &ch_WalkPathWorldOffset;
     *v2 = v14 + *v2;
-    v14 = *(float *)((int) &g_6b5c38 + 0x4);
+    v14 = *(float *)((int) &ch_WalkPathWorldOffset + 0x4);
     *(float *)(eventEntry + 0x128) = v14 + *(float *)(eventEntry + 0x128);
-    v14 = *(float *)((int) &g_6b5c38 + 0x8);
+    v14 = *(float *)((int) &ch_WalkPathWorldOffset + 0x8);
     *(float *)(eventEntry + 0x12c) = v14 + *(float *)(eventEntry + 0x12c);
     *(float *)(eventEntry + 0x108) = d3_ComputeYawToTarget(*(int *)(character + 0x34), v2);
     v8 = *(int *)(*(int *)(eventEntry + 0x14) + 0x34);
@@ -188,17 +188,17 @@ Lafter:
         if (*(int *)(eventEntry + 0xf8) >= *(int *)(eventEntry + 0xf0) - 1 &&
             *(int *)(eventEntry + 0xf0) > 1) {
             if (*(int *)(character + 4) & 8)
-                v13 = *&g_66292c;
+                v13 = *&flt_24_0;
             else if (*(int *)(character + 4) & 0x10)
-                v13 = *(float *) &g_662928;
+                v13 = *(float *) &flt_64_0;
             else
                 v13 = *&g_662924;
         } else if (*(int *)(character + 4) & 8)
-            v13 = *&g_662920;
+            v13 = *&flt_45_0;
         else if (*(int *)(character + 4) & 0x10)
-            v13 = *&g_66291c;
+            v13 = *&flt_75_0;
         else
-            v13 = *&g_662938;
+            v13 = *&flt_15_0_alt;
         if (*(int *)(*(int *)(character + 0x88) + 0xac))
             v13 = (v13 * *&dbl_3_0);
         *(int *)(*(int *)(character + 0x70) + 0x4c) = *(int *)v2;

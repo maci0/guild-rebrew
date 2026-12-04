@@ -15,7 +15,7 @@ typedef struct {
 #include "Develop/client_types.h"
 extern Pt5d36_99ec2c g_99ec2c[16];
 
-extern float g_6640cc;
+extern float flt_10_0;
 
 void __cdecl d2_DrawLine(int, int, int, int, int, int, int);
 
@@ -41,7 +41,7 @@ void __cdecl d2_DrawMoodHistoryGraph(MOOD_GRAPH_VALUES s, int w, int h)
 	}
 	x0 = 0x2d;
 	sy = (h - 0x1e);
-	by = (float) (h - 0x20) + g_6640cc;
+	by = (float) (h - 0x20) + flt_10_0;
 	for (i = 0; i < 15; i++) {
 		x1 = x0 + step;
 		t = ((MOOD_GRAPH_SAMPLE*)g_99ec2c)[i].v;

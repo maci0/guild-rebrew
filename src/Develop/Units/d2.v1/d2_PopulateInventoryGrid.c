@@ -40,7 +40,7 @@ typedef struct {
 extern char* d2_CurrentWindow;
 extern char str_empty[];
 extern int d2_ObjektNameTable[];
-extern char g_6aac70[];
+extern char str_I_s[];
 
 unsigned short* __cdecl gm_QueryEntities(int, int, int, ...);
 unsigned short* __cdecl gm_NextEntityQueryMatch(void);
@@ -121,7 +121,7 @@ int __cdecl d2_PopulateInventoryGrid(int list, Row* rows, int a3, int a4, char s
 		if (q != 0 && gm_AmountToTradeUnits(q->f_e, r->key) != 0) {
 			amount = gm_AmountToTradeUnits(q->f_e, r->key);
 			d2_SetElementValue(r->icon, 0, amount, ent);
-			io_FormatTextBuffer(buf, (int) g_6aac70, amount, d2_ObjektNameTable[r->key * 2]);
+			io_FormatTextBuffer(buf, (int) str_I_s, amount, d2_ObjektNameTable[r->key * 2]);
 			d2_SetLabelText(r->label, buf);
 			(*&((D2_CONTROL_TL*)d2_Controls)[r->label].width) = 0xbe;
 			r->count = amount;

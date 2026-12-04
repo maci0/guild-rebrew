@@ -2,13 +2,13 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int sv_ClickedObjekt;
 extern int g_14ab9d0;
-extern char g_6ab158[];
+extern char str_ob_KERKERPLAN[];
 
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
 extern char gm_InWorldHud;
 extern char io_LastKeyScancode;
-extern char g_6a2e68[];
+extern char str_Pause[];
 extern char str_empty[];
 
 void __cdecl d2_ShowStatusBanner(char*);
@@ -22,7 +22,7 @@ void __cdecl d2_RunKerkerplanHotspot(int a)
 
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunKerkerplanHotspot, 0x67fff) != 0) {
-		x = RegisterStatusText(g_6ab158, g_14ab9d0, 0x16);
+		x = RegisterStatusText(str_ob_KERKERPLAN, g_14ab9d0, 0x16);
 		if (sv_ClickedObjekt != 0 && sv_ClickedObjekt == x) {
 			d2_RunKerkerplanDialog(a);
 		}
@@ -38,7 +38,7 @@ void __cdecl d2_PauseGameLoop(void)
 
 	flags = (main_LoopFlags & ~0x2000) | 0x100000;
 	tb_TimerPaused = 1;
-	d2_ShowStatusBanner(g_6a2e68);
+	d2_ShowStatusBanner(str_Pause);
 	(*(unsigned char*)&gm_InWorldHud) = 0;
 	while (main_RunFrameLoop(0, flags) != 0) {
 		if (io_LastKeyScancode == 0x39) {

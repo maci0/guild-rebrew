@@ -12,7 +12,7 @@ typedef struct Slot {
 typedef Anim_100e7a0 Anim;
 // SIZE 0x14
 
-extern Anim_100e7a0 g_100e7a0[0x30];
+extern Anim_100e7a0 d2_AnimationSlots[0x30];
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x00473030 */
 void __cdecl d2_SetControlAnimationState(int slot, char mode)
@@ -27,10 +27,10 @@ void __cdecl d2_SetControlAnimationState(int slot, char mode)
 		return;
 	}
 	if (mode == 0) {
-		g_100e7a0[((D2_CONTROL_TL*) s)->value_088].frame = 0;
-		g_100e7a0[((D2_CONTROL_TL*) s)->value_088].running = 0;
+		d2_AnimationSlots[((D2_CONTROL_TL*) s)->value_088].frame = 0;
+		d2_AnimationSlots[((D2_CONTROL_TL*) s)->value_088].running = 0;
 	} else if (mode == 1) {
-		g_100e7a0[((D2_CONTROL_TL*) s)->value_088].frame = g_100e7a0[((D2_CONTROL_TL*) s)->value_088].seq[0x16] - 1;
-		g_100e7a0[((D2_CONTROL_TL*) s)->value_088].running = 1;
+		d2_AnimationSlots[((D2_CONTROL_TL*) s)->value_088].frame = d2_AnimationSlots[((D2_CONTROL_TL*) s)->value_088].seq[0x16] - 1;
+		d2_AnimationSlots[((D2_CONTROL_TL*) s)->value_088].running = 1;
 	}
 }

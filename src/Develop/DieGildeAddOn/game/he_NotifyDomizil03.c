@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_6ab528[];
+extern char str_NACHRICHTEN_DOMIZIL_03[];
 
 
 void __cdecl io_FormatTextBuffer(void*, int, void*, void*, int);
@@ -20,6 +20,6 @@ void __cdecl he_NotifyDomizil03(ENTITY_SLOT* recipient, ENTITY_SLOT* subject, OB
 		    2 * recipeId + 0x9a8);
 		he_MessageBoxQuickjump(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5ec,
 		    *(int*) ((char*) subject->home_building.s32 + 1),
-		    targetObj->entity_id.s32, 0, g_6ab528);
+		    targetObj->entity_id.s32, 0, str_NACHRICHTEN_DOMIZIL_03);
 	}
 }

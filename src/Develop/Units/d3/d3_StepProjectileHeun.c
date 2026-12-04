@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_projectile_entry.h"
-extern float g_6ad620;
-extern float g_6660f0;
-extern float g_6660e8;
+extern float d3_ProjectileTimeScale;
+extern float flt_inv_148;
+extern float flt_9_81;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int tp_ch_PathGrid;
 
@@ -39,8 +39,8 @@ int __cdecl d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 	int map;
 
 	map = tp_ch_PathGrid;
-	step = g_6660f0 * g_6660e8;
-	inv = g_6660f0 / obj->f_54;
+	step = flt_inv_148 * flt_9_81;
+	inv = flt_inv_148 / obj->f_54;
 	if (obj->f_5c != 1) {
 		return 0;
 	}
@@ -50,26 +50,26 @@ int __cdecl d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 		obj->f_58.s32 = 0;
 		return 0;
 	}
-	f[0] = obj->f_50 * obj->f_40 * obj->f_40 * (obj->f_40 > 0.0f ? 1.0f : -1.0f) * g_6ad620 * 1.2f * 0.5f;
-	f[1] = ((obj->f_44 > 0.0f ? 1.0f : -1.0f) * obj->f_50 * g_6ad620 * 1.2f) * obj->f_44 * obj->f_44 * 0.5f;
-	f[2] = obj->f_50 * (obj->f_48 > 0.0f ? 1.0f : -1.0f) * g_6ad620 * 1.2f * obj->f_48 * obj->f_48 * 0.5f;
+	f[0] = obj->f_50 * obj->f_40 * obj->f_40 * (obj->f_40 > 0.0f ? 1.0f : -1.0f) * d3_ProjectileTimeScale * 1.2f * 0.5f;
+	f[1] = ((obj->f_44 > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * obj->f_44 * obj->f_44 * 0.5f;
+	f[2] = obj->f_50 * (obj->f_48 > 0.0f ? 1.0f : -1.0f) * d3_ProjectileTimeScale * 1.2f * obj->f_48 * obj->f_48 * 0.5f;
 	n = 0;
 	while (n < remain) {
 		v[0] = obj->f_10;
 		v[1] = obj->f_14;
 		v[2] = obj->f_18;
-		q[0] = ((v[0] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * g_6ad620 * 1.2f) * v[0] * v[0] * 0.5f;
-		q[1] = ((v[1] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * g_6ad620 * 1.2f) * v[1] * v[1] * 0.5f;
-		q[2] = ((v[2] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * g_6ad620 * 1.2f) * v[2] * v[2] * 0.5f;
+		q[0] = ((v[0] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * v[0] * v[0] * 0.5f;
+		q[1] = ((v[1] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * v[1] * v[1] * 0.5f;
+		q[2] = ((v[2] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * v[2] * v[2] * 0.5f;
 		m[0] = (q[0] + f[0]) * inv;
 		m[1] = (q[1] + f[1]) * inv - step;
 		m[2] = (q[2] + f[2]) * inv;
 		v[0] += m[0];
 		v[1] += m[1];
 		v[2] += m[2];
-		r[0] = ((v[0] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * g_6ad620 * 1.2f) * v[0] * v[0] * 0.5f;
-		r[1] = ((v[1] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * g_6ad620 * 1.2f) * v[1] * v[1] * 0.5f;
-		r[2] = ((v[2] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * g_6ad620 * 1.2f) * v[2] * v[2] * 0.5f;
+		r[0] = ((v[0] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * v[0] * v[0] * 0.5f;
+		r[1] = ((v[1] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * v[1] * v[1] * 0.5f;
+		r[2] = ((v[2] > 0.0f ? 1.0f : -1.0f) * obj->f_50 * d3_ProjectileTimeScale * 1.2f) * v[2] * v[2] * 0.5f;
 		pf[0] = obj->f_30;
 		pf[1] = obj->f_34;
 		pf[2] = obj->f_38;
@@ -84,9 +84,9 @@ int __cdecl d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 		obj->f_10 = v[0];
 		obj->f_14 = v[1];
 		obj->f_18 = v[2];
-		pf[0] += v[0] * 39.37008f * g_6660f0;
-		pf[1] += v[1] * 39.37008f * g_6660f0;
-		pf[2] += v[2] * 39.37008f * g_6660f0;
+		pf[0] += v[0] * 39.37008f * flt_inv_148;
+		pf[1] += v[1] * 39.37008f * flt_inv_148;
+		pf[2] += v[2] * 39.37008f * flt_inv_148;
 		nx = ox;
 		ny = oy;
 		if (d3_TraceTerrainSegment(map, (float*) (((char *) obj) + 0x30), pf, ox, oy, &nx, &ny) != 0 && obj->f_64.u32 > 0x32) {

@@ -1,6 +1,6 @@
 #include <string.h>
 
-extern float g_664320;
+extern float flt_neg_0_25;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 float __cdecl gm_RandomFloat01(void);
@@ -24,7 +24,7 @@ int __cdecl gm_EvalSkill3PrivilegeCheck(int actor, int entity, int* level_out, i
 		memset(buf, 0, sizeof(buf));
 		buf[0] = 1;
 		if ((gm_CheckPrivilege(0xd, (char*) entity, (int) buf) & 2) != 0) {
-			f = g_664320;
+			f = flt_neg_0_25;
 			level = 0xd;
 		}
 		else if ((gm_CheckPrivilege(0xa, (char*) entity, (int) buf) & 2) != 0) {

@@ -29,7 +29,9 @@ typedef struct {
 	House* house;
 } Slot;
 
-extern char* g_f8f080;
+#ifndef REBREW_GOLD
+extern char* d2_Controls;
+#endif
 extern char s_6acc18[];
 extern char s_6acc08[];
 extern char s_6a9680[];
@@ -93,9 +95,9 @@ void __cdecl d2_RunCompareDialog(void)
 		fl = (list[i].f1c * 100.0f);
 		h = d2_AddElementToWindow(0x28, (count <= 4 ? 0x50 : 0x3a) * i + (count <= 4 ? 0x14 : 2),
 			((House*)gm_EntitySlotTable)[list[i].id].f54, d2_CurrentWindowId);
-		((Slot*)g_f8f080)[h].shown = 1;
-		((Slot*)g_f8f080)[h].style = 3;
-		((Slot*)g_f8f080)[h].house = &((House*)gm_EntitySlotTable)[list[i].id];
+		((Slot*)d2_Controls)[h].shown = 1;
+		((Slot*)d2_Controls)[h].style = 3;
+		((Slot*)d2_Controls)[h].house = &((House*)gm_EntitySlotTable)[list[i].id];
 		sprintf(text, s_6a9680, list[i].id);
 		d2_ShowCenteredText(text, 0x36, (count <= 4 ? 0x50 : 0x3a) * i + (count <= 4 ? 0x14 : 2) + 0x22, 0x12c, 0x56);
 		v = MIN(MAX(((House*)gm_EntitySlotTable)[list[i].id].f54 - 0x59a, 0), 7);

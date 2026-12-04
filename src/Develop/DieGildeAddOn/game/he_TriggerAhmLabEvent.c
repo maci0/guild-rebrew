@@ -7,7 +7,7 @@ extern char* lpGebaeudePROT;
 extern float g_6629d0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
-extern float g_662b10;
+extern float flt_0_05;
 
 unsigned short __cdecl gm_RandomMod(int range);
 float __cdecl gm_RandomFloat01(void);
@@ -125,7 +125,7 @@ void __cdecl he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode
 				float f;
 
 				f = *(float*) (vertices + 0x10 + index * 8)
-				    - (gm_RandomFloat01() * 0.1f + g_662b10);
+				    - (gm_RandomFloat01() * 0.1f + flt_0_05);
 				ahm_RequestSetMatchingSlotValue(city, *(int*) (vertices + 0xc + index * 8), f);
 				he_NotifyDomizilSkillGain((char*) (((BUILDING_RECORD*) object)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable),
 				    city, object, *(int*) (vertices + 0xc + index * 8));

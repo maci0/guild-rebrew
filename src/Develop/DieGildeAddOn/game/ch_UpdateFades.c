@@ -28,7 +28,7 @@ typedef struct {
 } Fade_4027b0;
 // SIZE 0xc
 
-extern int g_1551f40[0x30];
+extern int ch_FadeSlots[0x30];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl d3_ChangeObjectTransparency(char* node, char* m, Key4_4027b0 k);
@@ -47,10 +47,10 @@ void __cdecl ch_UpdateFades(void)
 	int i;
 
 	for (i = 0; i < 16; i++) {
-		obj = ((Fade_4027b0*)g_1551f40)[i].obj;
+		obj = ((Fade_4027b0*)ch_FadeSlots)[i].obj;
 		if (obj != 0) {
-			t = ((float) ch_UpdateTime - ((Fade_4027b0*)g_1551f40)[i].start) * 0.02f;
-			if (!((Fade_4027b0*)g_1551f40)[i].fade_in) {
+			t = ((float) ch_UpdateTime - ((Fade_4027b0*)ch_FadeSlots)[i].start) * 0.02f;
+			if (!((Fade_4027b0*)ch_FadeSlots)[i].fade_in) {
 				t = 1.0f - t;
 			}
 			if (!(t > 0.0f)) {
@@ -80,7 +80,7 @@ void __cdecl ch_UpdateFades(void)
 				} else if (a == 255.0f) {
 					ch_SetVisible(obj, 1);
 				}
-				((Fade_4027b0*)g_1551f40)[i].obj = 0;
+				((Fade_4027b0*)ch_FadeSlots)[i].obj = 0;
 			}
 		}
 	}

@@ -11,7 +11,7 @@ void __cdecl ReportClientMessage(char*);
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x01468ae0 */
-extern void* g_1468ae0[];
+extern void* ch_CharacterSlots[];
 
 /* ADDRESS: GOLD 0x004029c0 */
 void* __cdecl ch_Create(void)
@@ -21,12 +21,12 @@ void* __cdecl ch_Create(void)
 
 	p = m_alloc(0x244, (char*) 0x5f12f4);
 	memset(p, 0, 0x244);
-	if (g_1468ae0[i] != 0) {
-		while (i < 0x300 && g_1468ae0[++i] != 0) {
+	if (ch_CharacterSlots[i] != 0) {
+		while (i < 0x300 && ch_CharacterSlots[++i] != 0) {
 		}
 	}
 	if (i < 0x300) {
-		g_1468ae0[i] = p;
+		ch_CharacterSlots[i] = p;
 		((CH_CHARACTER_RECORD*) p)->f_0 = i;
 		return p;
 	}

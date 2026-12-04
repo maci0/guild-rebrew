@@ -10,7 +10,7 @@
 extern int d3_CurrentContextIndex;
 extern char* lpObjektePROT;
 extern char gm_InWorldHud;
-extern int g_774670;
+extern int d2_SceneOverlayModalCount;
 extern int main_LoopFlags;
 extern char gm_ClientModeFlags;
 extern char init_SceneContextIndices[];
@@ -68,12 +68,12 @@ void __cdecl init_LoadObjektScene(int objectTypeIndex)
 	name = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[objectTypeIndex]);
 	progress = 0;
 	paused = 0;
-	if (gm_InWorldHud && g_774670 <= 0) {
+	if (gm_InWorldHud && d2_SceneOverlayModalCount <= 0) {
 		unsigned int flags;
 		unsigned char* ch;
 
 		flags = (main_LoopFlags & 0xfffffff7) | 0x100080;
-		ch = (unsigned char*) d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, s_67d67c, 0x32, 1);
+		ch = (unsigned char*) d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, s_67d67c, 0x32, 1);
 		while ((*ch & 4) == 0) {
 			main_RunFrameLoop(0, flags);
 		}

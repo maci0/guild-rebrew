@@ -9,8 +9,8 @@
 
 
 
-extern float g_664458;
-extern float g_6629e8;
+extern float flt_77_0;
+extern float flt_60_0_ai;
 
 unsigned short __cdecl gm_RandomMod(int n);
 int __cdecl ai_SelectRankedCandidates(char* e, int a, int* b, float c, float r, unsigned short* out);
@@ -26,12 +26,12 @@ int __cdecl ai_CheckAction02aPredicate(char* unused1, char* e, char* ctx, char* 
 
 	mask[0] = 0xf00500;
 	mask[1] = 0xf00500;
-	if (ai_SelectRankedCandidates(e, 2, mask, 33.0f, gm_RandomMod(0x18) + g_664458, idx) == 0) {
+	if (ai_SelectRankedCandidates(e, 2, mask, 33.0f, gm_RandomMod(0x18) + flt_77_0, idx) == 0) {
 		return 0;
 	}
 	d1 = gm_CalcEntityFavor(idx[0], idx[1], 1);
 	d2 = gm_CalcEntityFavor(idx[1], idx[0], 1);
-	if (!(d1 > g_6629e8) || !(d2 > g_6629e8)) {
+	if (!(d1 > flt_60_0_ai) || !(d2 > flt_60_0_ai)) {
 		out[0] = 7;
 		*(int*) (out + 4) = ((ENTITY_RECORD*)gm_EntitySlotTable)[idx[0]].entity_id;
 		*(int*) (out + 8) = ((ENTITY_RECORD*)gm_EntitySlotTable)[idx[1]].entity_id;

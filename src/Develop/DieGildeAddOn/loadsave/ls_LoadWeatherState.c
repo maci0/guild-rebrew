@@ -1,7 +1,7 @@
 
 
 
-extern int g_7763a0;
+extern int gm_WeatherWave;
 extern int g_7763a4;
 extern int g_7763a8;
 extern float g_7763ac[];
@@ -16,7 +16,7 @@ extern float g_77658c;
 /* ADDRESS: GOLDDE 0x005c9fb0 */
 int __cdecl ls_LoadWeatherState(void* fh)
 {
-	if (ls_ReadVfsDataChecked(&g_7763a0, 4, 1, fh) == 0) {
+	if (ls_ReadVfsDataChecked(&gm_WeatherWave, 4, 1, fh) == 0) {
 		return 0;
 	}
 	if (ls_ReadVfsDataChecked(&g_7763a4, 4, 1, fh) == 0) {

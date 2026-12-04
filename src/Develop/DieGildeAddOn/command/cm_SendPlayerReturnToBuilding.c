@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_675908[];
+extern char str_dummy_EINGANG[];
 extern char str_empty[];
 
 
@@ -39,7 +39,7 @@ void __cdecl cm_SendPlayerReturnToBuilding(int unused)
 		return;
 	}
 	if (he_GetEntityReturnTarget((char *) slot, &posX, &posY)) {
-		cm_RequestChrMoveToUniverse(slot->entity_id.s32, posX, posY, g_675908);
+		cm_RequestChrMoveToUniverse(slot->entity_id.s32, posX, posY, str_dummy_EINGANG);
 		cm_RequestChrWalkToDummy(slot->entity_id.s32, posX, posY, str_empty);
 	}
 }

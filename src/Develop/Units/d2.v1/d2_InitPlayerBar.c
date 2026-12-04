@@ -36,15 +36,17 @@ typedef struct {
 	char pad189[0x21c - 0x189];
 } Obj;
 
-extern int g_6a25b4;
-extern char g_774724;
-extern unsigned char g_77534c;
-extern int g_1040494;
-extern char g_6a2e94[];
-extern char g_6a2ea8[];
+extern int d2_PlayerBarFormId;
+extern char d2_PlayerBarEntityFilterMode;
+extern unsigned char main_ResolutionIndex;
+#ifndef REBREW_GOLD
+extern int d2_ViewportWidth;
+#endif
+extern char str_Misc_PlayerBar_1[];
+extern char str_Misc_PlayerBar[];
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
-extern Row g_7e30c0[32];
+extern Row d2_PlayerBarWorkerSlots[32];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 int __cdecl d2_LoadForm(int a, int b, char* s);
@@ -60,40 +62,40 @@ void __cdecl d2_InitPlayerBar(int unused, char arg)
 	int id;
 	int i;
 
-	if (g_6a25b4 == -1) {
-		g_774724 = arg;
-		if ((*(char*)&g_77534c) == 0) {
-			g_6a25b4 = d2_LoadForm(g_1040494 - 0x68, 0x106, g_6a2ea8);
+	if (d2_PlayerBarFormId == -1) {
+		d2_PlayerBarEntityFilterMode = arg;
+		if ((*(char*)&main_ResolutionIndex) == 0) {
+			d2_PlayerBarFormId = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, str_Misc_PlayerBar);
 		} else {
-			g_6a25b4 = d2_LoadForm(g_1040494 - 0x68, 0x106, g_6a2e94);
+			d2_PlayerBarFormId = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, str_Misc_PlayerBar_1);
 		}
-		d2_SetForm(g_6a25b4, 1);
+		d2_SetForm(d2_PlayerBarFormId, 1);
 		owner = d2_CurrentWindowId;
-		d2_SetForm(g_6a25b4, 2);
-		id = d2_GetWindowListItem(g_6a25b4, 2, 0);
+		d2_SetForm(d2_PlayerBarFormId, 2);
+		id = d2_GetWindowListItem(d2_PlayerBarFormId, 2, 0);
 		((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0 = 3;
 		*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3a8[0x10] = id;
 		((D2_CONTROL_TL*) d2_Controls)[id].value_1f0 = owner;
-		id = d2_GetWindowListItem(g_6a25b4, 2, 1);
+		id = d2_GetWindowListItem(d2_PlayerBarFormId, 2, 1);
 		((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0 = 3;
 		*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3a8[0x14] = id;
 		((D2_CONTROL_TL*) d2_Controls)[id].value_1f0 = owner;
 		*(int*) &((D2_WIN*)d2_Windows)[owner].pad3c[0x238] = 0x4e;
-		if (g_6a25b4 != -1) {
-			if (g_6a25b8 != -1) {
-				d2_SetFormVisibility(g_6a25b8, 0);
+		if (d2_PlayerBarFormId != -1) {
+			if (d2_InfoPanelFormId != -1) {
+				d2_SetFormVisibility(d2_InfoPanelFormId, 0);
 			}
-			d2_SetForm(g_6a25b4, 1);
+			d2_SetForm(d2_PlayerBarFormId, 1);
 			for (i = 0; i < 32; i++) {
-				g_7e30c0[i].a = -1;
-				g_7e30c0[i].b = -1;
-				g_7e30c0[i].c = -1;
-				g_7e30c0[i].d = 0xffff;
-				g_7e30c0[i].e = -1;
-				g_7e30c0[i].f = -1;
-				g_7e30c0[i].g = 0;
+				d2_PlayerBarWorkerSlots[i].a = -1;
+				d2_PlayerBarWorkerSlots[i].b = -1;
+				d2_PlayerBarWorkerSlots[i].c = -1;
+				d2_PlayerBarWorkerSlots[i].d = 0xffff;
+				d2_PlayerBarWorkerSlots[i].e = -1;
+				d2_PlayerBarWorkerSlots[i].f = -1;
+				d2_PlayerBarWorkerSlots[i].g = 0;
 			}
-			d2_SetForm(g_6a25b4, 2);
+			d2_SetForm(d2_PlayerBarFormId, 2);
 			id = d2_AddWindowImage(0x11, 4, 0x51d, d2_CurrentWindowId, -2);
 			((D2_CONTROL_TL*) d2_Controls)[id].value_05c = 1;
 			((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0 = 3;

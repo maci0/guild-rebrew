@@ -10,11 +10,11 @@ extern pos14_7f4c00 gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern float g_696540[];
-extern float g_696550[];
+extern float gm_BuildingOpenHours[];
+extern float gm_BuildingCloseHours[];
 extern float flt_1_0;
 extern float g_662918;
-extern float g_665ec4;
+extern float flt_7000_0;
 extern char* lpGebaeudePROT;
 extern char str_empty[];
 extern unsigned char gm_ClientModeFlags;
@@ -129,12 +129,12 @@ void __cdecl he_RunDailyRoutine(char* action)
 								    (v10[0] - v11[0]) * (v10[0] - v11[0])
 								    + (v10[1] - v11[1]) * (v10[1] - v11[1])
 								    + (v10[2] - v11[2]) * (v10[2] - v11[2]));
-								if (!(dist < g_665ec4)) {
+								if (!(dist < flt_7000_0)) {
 									((HE_ACTION_RECORD*) action)->f_ac.s32 = idx;
 									goto next0;
 								}
 							}
-							if ((float) (gm_GameTimeHour & 0xffff) < g_696540[hour] - 1.0f) {
+							if ((float) (gm_GameTimeHour & 0xffff) < gm_BuildingOpenHours[hour] - 1.0f) {
 								cm_RequestCancelEntityEvent(*(int*) (p - 0x168));
 								ch_StartMovement(*(int*) (p - 0x168), out1, out2, 0, 0, "Go to work");
 								found += 1;
@@ -156,7 +156,7 @@ next0:
 			((HE_ACTION_RECORD*) action)->f_5e.u16 = gm_GameTimeTailWord;
 			gm_AddTime(action + 0x52, 0, 5, 0);
 		}
-		if ((float) (gm_GameTimeHour & 0xffff) < g_696540[hour]) {
+		if ((float) (gm_GameTimeHour & 0xffff) < gm_BuildingOpenHours[hour]) {
 			return;
 		}
 		p = (char*) DAILY_7F4E04;
@@ -177,7 +177,7 @@ next0:
 		*(int*) (action + 0x56) = gm_GameTimeHour;
 		*(int*) (action + 0x5a) = gm_GameTimeSliceDword;
 		((HE_ACTION_RECORD*) action)->f_5e.u16 = gm_GameTimeTailWord;
-		sim_SetSyncParams((int*) (action + 0x52), g_696550[hour], 0, 0);
+		sim_SetSyncParams((int*) (action + 0x52), gm_BuildingCloseHours[hour], 0, 0);
 		((HE_ACTION_RECORD*) action)->f_70 = 1;
 		((HE_ACTION_RECORD*) action)->f_ac.s32 = 0;
 		return;
@@ -290,7 +290,7 @@ after1:
 			((HE_ACTION_RECORD*) action)->f_5e.u16 = gm_GameTimeTailWord;
 			gm_AddTime(action + 0x52, 0, 5, 0);
 		}
-		if ((float) (gm_GameTimeHour & 0xffff) <= g_696550[hour] + 2.0f) {
+		if ((float) (gm_GameTimeHour & 0xffff) <= gm_BuildingCloseHours[hour] + 2.0f) {
 			return;
 		}
 		p = (char*) DAILY_7F4E04;

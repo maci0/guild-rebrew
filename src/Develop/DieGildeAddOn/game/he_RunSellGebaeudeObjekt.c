@@ -13,7 +13,7 @@ typedef struct Req {
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char g_6a6248[];
+extern char str_NACHRICHTEN_HS_53[];
 
 typedef struct Ent {
 	unsigned short id;
@@ -70,7 +70,7 @@ void __cdecl he_RunSellGebaeudeObjekt(char* o)
 					}
 				}
 				he_MessageBoxQuickjump(((Ent*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) o)->house].handle, ((Ent*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) o)->house].handle, buf, 0, kind, e->entity_id.s32,
-					p->entity_id.s32, 0, g_6a6248);
+					p->entity_id.s32, 0, str_NACHRICHTEN_HS_53);
 			}
 			if (gm_CheckEntityType((unsigned char *) e)) {
 				Req m;

@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-extern char g_662da0[];
-extern unsigned int g_10405fc;
-extern char g_10405f8[];
-extern char g_1040601[];
+extern char d3_ShadowSizeThresholds[];
+extern unsigned int d3_ShadowMaxTextureSize;
+extern char d3_ShadowMapEnabled[];
+extern char d3_ShadowFormatFlag[];
 extern char dbl_0_0[];
 extern char d3_UnitAxisVectors[];
 typedef struct D3_SHADOW_MAP_ITEM D3_SHADOW_MAP_ITEM;
@@ -113,7 +113,7 @@ char __cdecl d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE
 	int r;
 
 	rec = 0;
-	if (*(int*) &g_104061c != 0
+	if (*(int*) &d3_ShadowTextureSize != 0
 	    && node->f218 < 5
 	    && (node->f215 & 1) != 0
 	    && node->p1ec != 0
@@ -165,24 +165,24 @@ alloc:
 				float v;
 
 				q = node->p1cc;
-				lim = *(unsigned int*) ((int) &g_104061c);
+				lim = *(unsigned int*) ((int) &d3_ShadowTextureSize);
 				e = q->p318;
-				if (e != 0 && *(char*) &g_10405f8 != 0) {
+				if (e != 0 && *(char*) &d3_ShadowMapEnabled != 0) {
 					v = *(float*) ((char*) e + 0x1d8);
 					off = 0;
 					do {
-						if (v < *(float*) ((int) &g_662da0 + off)) {
+						if (v < *(float*) ((int) &d3_ShadowSizeThresholds + off)) {
 							break;
 						}
 						off += 4;
 						lim += lim;
 					} while (off < 8);
-					if (lim >= *&g_10405fc) {
-						lim = *&g_10405fc;
+					if (lim >= *&d3_ShadowMaxTextureSize) {
+						lim = *&d3_ShadowMaxTextureSize;
 					}
 				}
 				rec->f0 = (D3_SHADOW_MAP_TEX*) d3_AcquireCachedShadowTexture(rec,
-				    *(char*) &g_1040601, lim, *(unsigned int*) ((int) &g_6b8008),
+				    *(char*) &d3_ShadowFormatFlag, lim, *(unsigned int*) ((int) &d3_CurrentTick),
 				    (int) &rec->fc);
 			}
 		}
@@ -196,7 +196,7 @@ alloc:
 			goto end;
 		}
 		if (rec->fc != 0) {
-			*(int*) (rec->fc + 8) = *&g_6b8008;
+			*(int*) (rec->fc + 8) = *&d3_CurrentTick;
 		}
 		m = node->p1ec;
 		p1 = (char*) node->p1cc;
@@ -255,7 +255,7 @@ alloc:
 		}
 submit:
 		d3_RenderProjectedShadow((char*) node, (char*) q, p1, a2, va, vb, (char*) other, rec, a3);
-		d3_SubmitShadowPatch(rec, *(unsigned int*) ((int) &g_6b8008 + 0x2f8));
+		d3_SubmitShadowPatch(rec, *(unsigned int*) ((int) &d3_CurrentTick + 0x2f8));
 	}
 end:
 	return 0;

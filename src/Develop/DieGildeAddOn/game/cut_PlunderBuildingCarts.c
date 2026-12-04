@@ -2,10 +2,10 @@
  * entries and books the result on the player's record. */
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern unsigned short* g_772e98;
+extern unsigned short* cut_CombatAttackerEntity;
 extern char* cut_CombatDefenderEntity;
 extern unsigned char gm_ActiveTownIndex;
-extern double g_662908;
+extern double dbl_0_5;
 extern float flt_1_0;
 
 char* __cdecl gm_QueryEntities(int, ...);
@@ -31,7 +31,7 @@ int __cdecl cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacke
 	int* p;
 
 	total = 0;
-	if (cut_CombatDefenderEntity == 0 || g_772e98 == 0) {
+	if (cut_CombatDefenderEntity == 0 || cut_CombatAttackerEntity == 0) {
 		return 0;
 	}
 	rec = gm_QueryEntities(*(int*) (building + 0x5d), 2, 6, 0, 0x116);

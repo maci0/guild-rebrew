@@ -1,6 +1,6 @@
 #include "Develop/Units/d3/d3_object_view_tl.h"
 extern char* lb_LobbyPlayerList;
-extern int g_779ce0;
+extern int d2_NetLobbySelectedPlayerIdx;
 extern int g_779c6c;
 extern int d2_NetLobbyForm;
 extern int d2_CurrentWindowId;
@@ -24,8 +24,8 @@ int __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 #if defined(REBREW_GOLD)
-#define D2_CTRL_WIDTH(idx) (((D2_CONTROL_GOLD*) g_00f8f080)[(idx)].width)
-#define D2_CTRL_HEIGHT(idx) (((D2_CONTROL_GOLD*) g_00f8f080)[(idx)].height)
+#define D2_CTRL_WIDTH(idx) (((D2_CONTROL_GOLD*) d2_Controls)[(idx)].width)
+#define D2_CTRL_HEIGHT(idx) (((D2_CONTROL_GOLD*) d2_Controls)[(idx)].height)
 #define D2_SHOW_TXT_CALL d2_ShowTxt
 #else
 int __cdecl d2_EqualizeWindowButtonWidths(int, int, char*, int);
@@ -47,7 +47,7 @@ void __cdecl d2_DrawNetLobbyPlayerInfo(void)
 	int y;
 	int z;
 
-	rec = d3_GetSceneEntry(*(int*) (lb_LobbyPlayerList + g_779ce0 * 4 + 4));
+	rec = d3_GetSceneEntry(*(int*) (lb_LobbyPlayerList + d2_NetLobbySelectedPlayerIdx * 4 + 4));
 	if (rec != 0)
 		g_779c6c = rec->f_c;
 	d2_SetForm(d2_NetLobbyForm, 3);

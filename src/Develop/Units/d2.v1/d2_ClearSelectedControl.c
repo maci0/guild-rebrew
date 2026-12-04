@@ -1,8 +1,10 @@
 extern int tp_d2_SelectedControl;
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern int g_67d8e8;
-extern int g_100f1d8;
-extern int g_100f1e0;
+extern int d2_SavedMouseBottomBound;
+extern int d2_SavedMouseTopBound;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x00473fe0 */
@@ -14,8 +16,8 @@ void __cdecl d2_ClearSelectedControl(void)
 		(*(char**)&tp_d2_SelectedControl) = 0;
 		if (g_67d8e8 != -1) {
 			g_67d8e8 = -1;
-			d2_MouseBottomBoundary = g_100f1d8;
-			d2_MouseTopBoundary = g_100f1e0;
+			d2_MouseBottomBoundary = d2_SavedMouseBottomBound;
+			d2_MouseTopBoundary = d2_SavedMouseTopBound;
 		}
 	}
 }

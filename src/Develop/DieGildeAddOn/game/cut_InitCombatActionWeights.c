@@ -1,6 +1,6 @@
 #include <string.h>
 
-extern int g_9b43e0[];
+extern int cut_CombatActionWeights[];
 
 /* Seed the 6x6 control-point lattice, run the cumulative edge interpolation
  * and clear the duplicate corners where the rows meet. */
@@ -14,8 +14,8 @@ void __cdecl cut_InitCombatActionWeights(void)
 	int n;
 	float (*g)[5][6];
 
-	g = (float (*)[5][6]) g_9b43e0;
-	memset(g_9b43e0, 0, 0x2d0);
+	g = (float (*)[5][6]) cut_CombatActionWeights;
+	memset(cut_CombatActionWeights, 0, 0x2d0);
 	g[0][0][0] = 10.0f;
 	g[0][0][1] = 10.0f;
 	g[0][0][4] = 30.0f;

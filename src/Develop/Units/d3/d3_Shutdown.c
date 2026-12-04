@@ -109,14 +109,14 @@ typedef struct {
 
 typedef void (__cdecl* node_fn_439490)(char* node);
 
-extern char g_6b8018;
+extern char d3_Initialized;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 extern Slot_1043340 g_1043340[64];
 extern int d3_MegaCamera;
 extern int d3_CurrentFloor;
 extern int d3_ActiveScene;
-extern int g_6b8064;
+extern int d3_RenderNodePool;
 
 void __cdecl d3_SelectSceneContext(int a, int b);
 void __cdecl d3_DisposeObject(char* p);
@@ -141,11 +141,11 @@ void __cdecl d3_Shutdown(void)
 	int saved;
 	int i;
 
-	if (g_6b8018 == 0) {
+	if (d3_Initialized == 0) {
 		return;
 	}
 	saved = d3_CurrentContextIndex;
-	g_6b8018 = 0;
+	d3_Initialized = 0;
 	for (i = 0; i < 64; i++) {
 		if (i != saved && ((Slot_439490*)g_1043340)[i].used != 0) {
 			d3_SelectSceneContext(i, 1);
@@ -153,16 +153,16 @@ void __cdecl d3_Shutdown(void)
 				d3_DisposeObject(d3_ObjectListHead);
 			}
 			d3_MegaCamera = 0;
-			while (d3_SceneRenderListHead != g_1040640) {
+			while (d3_SceneRenderListHead != d3_SceneRenderListTailSentinel) {
 				d3_FreeMeshObject(d3_SceneRenderListHead);
 			}
 			if (d3_CurrentFloor != 0) {
 				d3_ReleaseRenderDeviceContext(d3_CurrentFloor);
 				d3_CurrentFloor = 0;
 			}
-			if (g_6b89c0 != 0) {
-				d3_FreeSkyDome(g_6b89c0);
-				g_6b89c0 = 0;
+			if (d3_ActiveSky != 0) {
+				d3_FreeSkyDome(d3_ActiveSky);
+				d3_ActiveSky = 0;
 			}
 			if (*(void**) (((char*)d3_ActiveScene) + 0x3c8) != 0) {
 				m_FreeTracked(*(void**) (((char*)d3_ActiveScene) + 0x3c8));
@@ -180,28 +180,28 @@ void __cdecl d3_Shutdown(void)
 		d3_ReleaseRenderDeviceContext(d3_CurrentFloor);
 		d3_CurrentFloor = 0;
 	}
-	if (g_6b89c0 != 0) {
-		d3_FreeSkyDome(g_6b89c0);
-		g_6b89c0 = 0;
+	if (d3_ActiveSky != 0) {
+		d3_FreeSkyDome(d3_ActiveSky);
+		d3_ActiveSky = 0;
 	}
 	d3_ReleaseRenderVertexBuffer();
 	if (*(void**) (((char*)d3_ActiveScene) + 0x3c8) != 0) {
 		m_FreeTracked(*(void**) (((char*)d3_ActiveScene) + 0x3c8));
 		*(void**) (((char*)d3_ActiveScene) + 0x3c8) = 0;
 	}
-	while (g_1042c38 != g_1042d00) {
+	while (g_1042c38 != d3_ModelListSentinel) {
 		(*(node_fn_439490*) (g_1042c38 + 0x1ec))(g_1042c38);
 	}
-	while (g_1042320 != g_1052a40) {
+	while (g_1042320 != d3_AnimListSentinel) {
 		d3_ReleaseAnim(g_1042320, 1);
 	}
-	m_pool_free_all(&g_6b8064);
+	m_pool_free_all(&d3_RenderNodePool);
 	d3_DestroySkySystem();
 	d3s_ReleaseCache();
 	d3_ShutdownNoop();
 	d3_ReleaseAllRenderTextures();
 	d3_ResetLightBuffers();
-	g_1041d08 = 0;
+	d3_ObjectBasePathDir = 0;
 	d3_ShutdownFinalNoop();
 }
 

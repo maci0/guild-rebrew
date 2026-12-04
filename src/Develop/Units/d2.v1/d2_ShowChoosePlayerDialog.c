@@ -1,9 +1,11 @@
 extern int d2_CurrentWindowId;
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern int d2_DialogButtonAction;
 extern int tp_d2_HoveredControl;
 extern char d2_WindowMetricsView[];
-extern char g_7e23e0[];
+extern char d2_MenuPlayerSetup[];
 extern unsigned char g_7e23e1;
 extern unsigned char g_7e23e2;
 extern int g_7e23e4;
@@ -52,7 +54,7 @@ unsigned int __cdecl d2_ShowChoosePlayerDialog(int a0)
 	win = d2_LoadForm(0, 0, "Menu\\CHOOSEPLAYER_NEW");
 	d2_CenterDialogWindows(win);
 	d2_SetForm(win, 1);
-	io_AppendText((char*) (0x1acf), g_7e1d00);
+	io_AppendText((char*) (0x1acf), d2_SelectedPlayerName);
 	d2_SetForm(win, 2);
 	n = (*(int*) (d2_WindowMetricsView + d2_CurrentWindowId * 0x3cc) - 0x20) / 0x30;
 	for (i = 0; i < 8; i++) {
@@ -107,12 +109,12 @@ unsigned int __cdecl d2_ShowChoosePlayerDialog(int a0)
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_DialogButtonAction == 2) {
-			g_7e23e0[0] = 0;
-			g_7e23e0[1] = 0;
-			g_7e23e0[2] = 0x12;
-			*(int*) (g_7e23e0 + 4) = ((D2_CONTROL_TL*) d2_Controls)[sel].value_008;
-			g_7e23e0[8] = (d2_GetControlValue(r3) + 'w');
-			g_7e23e0[9] = (d2_GetControlValue(r4) + 'z');
+			d2_MenuPlayerSetup[0] = 0;
+			d2_MenuPlayerSetup[1] = 0;
+			d2_MenuPlayerSetup[2] = 0x12;
+			*(int*) (d2_MenuPlayerSetup + 4) = ((D2_CONTROL_TL*) d2_Controls)[sel].value_008;
+			d2_MenuPlayerSetup[8] = (d2_GetControlValue(r3) + 'w');
+			d2_MenuPlayerSetup[9] = (d2_GetControlValue(r4) + 'z');
 			src = (char*) d2_GetControlValue(w3);
 			dst = g_7e23ea;
 			do {

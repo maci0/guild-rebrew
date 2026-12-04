@@ -4,8 +4,8 @@
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d3/d3_object.h"
-extern Slot_778da0 g_778da0[16];
-extern Slot_778da0 g_7796e0[16];
+extern Slot_778da0 d2_StockUiSlots[16];
+extern Slot_778da0 d2_TradeCartUiSlots[16];
 #include "Develop/DieGildeAddOn/game/client_data.h"
 /*
  * Open the trade-goods dialogue for the object a0 and run its modal loop.
@@ -18,16 +18,18 @@ extern int g_14aba94;          /* 0x014aba94 */
 extern int g_14aba98;          /* 0x014aba98 */
 extern int g_14aba9c;          /* 0x014aba9c */
 extern int g_14abaa0;          /* 0x014abaa0 */
-extern int g_14ce8cc;          /* 0x014ce8cc */
+extern int io_LeftButtonClicked;          /* 0x014ce8cc */
 extern int io_RightButtonReleased;          /* 0x014ce8e0 */
 extern int d2_HoveredWindow;          /* 0x0100f894 */
 extern int d2_DialogButtonAction;          /* 0x0100f1dc */
+#ifndef REBREW_GOLD
 extern char* d2_Controls;          /* 0x01015ea0 */
+#endif
 extern int d2_CurrentElementId;           /* 0x0067d370 */
 extern int d2_CurrentWindowId;           /* 0x00772514 */
 extern unsigned char gm_ActiveTownIndex; /* 0x00773d75 */
 #include "Develop/Units/d2.v1/client_dialog_state.h"           /* 0x00774654 */
-extern int g_775334;           /* 0x00775334 */
+extern int d2_TrainingRowCount;           /* 0x00775334 */
 extern int main_LoopFlags;           /* 0x007e46ac */
 extern char s_6ac7b0[];        /* 0x006ac7b0 */
 
@@ -143,18 +145,18 @@ label_5c7466:
 					cm_BeginCommandSync();
 					d2_ClearSelectedControl();
 					for (v7 = 0; v7 < 16; v7++) {
-						if (g_778da0[v7].x10 != -1 && d2_GetControlValue(g_778da0[v7].x10) != 0) {
-							if (gm_LookupWeaponSpec(g_778da0[v7].x0) != 0) {
+						if (d2_StockUiSlots[v7].x10 != -1 && d2_GetControlValue(d2_StockUiSlots[v7].x10) != 0) {
+							if (gm_LookupWeaponSpec(d2_StockUiSlots[v7].x0) != 0) {
 								if (*gm_GetEquippedCombatGear(selected) != 0) {
 									d2_ShowModalMessageBox(g_14aba9c, 4);
 									continue;
 								}
-								v13 = g_778da0[v7].x0;
+								v13 = d2_StockUiSlots[v7].x0;
 								if (gm_CheckBuildingCategoryForItem((void*) selected, v13) != 0) {
 									cm_SendSellObjekt(*(int*) (selected + 4), p->entity_id.s32,
 											v13, 1, gm_ActiveTownIndex, 0);
-									d2_CreateGuiWindow(g_778da0[v7].x10, 0, g_778da0[v7].x30,
-											d2_GetControlValue(g_778da0[v7].x10) - 1, 0);
+									d2_CreateGuiWindow(d2_StockUiSlots[v7].x10, 0, d2_StockUiSlots[v7].x30,
+											d2_GetControlValue(d2_StockUiSlots[v7].x10) - 1, 0);
 									break;
 								}
 								d2_ShowModalMessageBox(g_14abaa0, 4);
@@ -166,14 +168,14 @@ label_5c7466:
 						}
 					}
 					for (v7 = 0; v7 < 8; v7++) {
-						if (g_7796e0[v7].x10 != -1 && d2_GetControlValue(g_7796e0[v7].x10) != 0) {
-							if (gm_LookupWeaponSpec(g_7796e0[v7].x0) != 0) {
-								v13 = g_7796e0[v7].x0;
+						if (d2_TradeCartUiSlots[v7].x10 != -1 && d2_GetControlValue(d2_TradeCartUiSlots[v7].x10) != 0) {
+							if (gm_LookupWeaponSpec(d2_TradeCartUiSlots[v7].x0) != 0) {
+								v13 = d2_TradeCartUiSlots[v7].x0;
 								if (gm_CheckBuildingCategoryForItem((void*) selected, v13) != 0) {
 									cm_SendSellObjekt(*(int*) (selected + 4), p->entity_id.s32,
 											v13, 1, gm_ActiveTownIndex, 0);
-									d2_CreateGuiWindow(g_7796e0[v7].x10, 0, g_7796e0[v7].x30,
-											d2_GetControlValue(g_7796e0[v7].x10) - 1, 0);
+									d2_CreateGuiWindow(d2_TradeCartUiSlots[v7].x10, 0, d2_TradeCartUiSlots[v7].x30,
+											d2_GetControlValue(d2_TradeCartUiSlots[v7].x10) - 1, 0);
 									break;
 								}
 								d2_ShowModalMessageBox(g_14abaa0, 0);
@@ -200,7 +202,7 @@ label_5c7466:
 		}
 	}
 	v7 = d2_UpdateTrainingRows(win, 2);
-	if (d2_HoveredWindow == d2_Forms[win].wins[1] && v7 != 0 && g_14ce8cc != 0) {
+	if (d2_HoveredWindow == d2_Forms[win].wins[1] && v7 != 0 && io_LeftButtonClicked != 0) {
 		cm_BeginCommandSync();
 		p4 = (int*) ((int) d2_TrainingRows + 0x0);
 		do {
@@ -236,7 +238,7 @@ label_5c7466:
 			p4 += 0x10;
 		} while ((int) p4 < ((int) d2_TrainingRows + 0x800));
 	}
-	__itoa(g_775334, v11, 10);
+	__itoa(d2_TrainingRowCount, v11, 10);
 	d2_SetLabelText(v8, v11);
 	if (io_RightButtonReleased != 0) {
 		if (CountDisplayCounters() == 0) {
@@ -244,22 +246,22 @@ label_5c7466:
 		} else {
 			int* q;
 			ResetDisplayCounters();
-			q = (int*) ((int) g_778da0 + 0x10);
+			q = (int*) ((int) d2_StockUiSlots + 0x10);
 			do {
 				v7 = *q;
 				if (v7 != -1 && d2_GetControlValue(v7) != 0) {
 					d2_CreateGuiWindow(*q, 0, q[8], 0, 0);
 				}
 				q += 0xe;
-			} while ((int) q < ((int) g_778da0 + 0x390));
-			q = (int*) ((int) g_7796e0 + 0x10);
+			} while ((int) q < ((int) d2_StockUiSlots + 0x390));
+			q = (int*) ((int) d2_TradeCartUiSlots + 0x10);
 			do {
 				v7 = *q;
 				if (v7 != -1 && d2_GetControlValue(v7) != 0) {
 					d2_CreateGuiWindow(*q, 0, q[8], 0, 0);
 				}
 				q += 0xe;
-			} while ((int) q < ((int) g_7796e0 + 0x1d0));
+			} while ((int) q < ((int) d2_TradeCartUiSlots + 0x1d0));
 			p4 = (int*) ((int) d2_TrainingRows + 0x10);
 			do {
 				if (p4[-4] != 0) {

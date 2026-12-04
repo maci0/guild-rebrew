@@ -11,11 +11,11 @@ void __cdecl d2_EqualizeWindowButtonWidths(int win)
 	int maxw;
 	int i;
 
-	w = &g_f8f120[win];
+	w = &d2_Windows[win];
 	maxw = 0;
 	for (i = 0; i < w->count; i++) {
-		if (g_00f8f080[w->list[i]].kind == 9 && g_00f8f080[w->list[i]].w > maxw) {
-			maxw = g_00f8f080[w->list[i]].w;
+		if (d2_Controls[w->list[i]].kind == 9 && d2_Controls[w->list[i]].w > maxw) {
+			maxw = d2_Controls[w->list[i]].w;
 		}
 	}
 	maxw += 8;
@@ -23,8 +23,8 @@ void __cdecl d2_EqualizeWindowButtonWidths(int win)
 		maxw = 0x80;
 	}
 	for (i = 0; i < w->count; i++) {
-		if (g_00f8f080[w->list[i]].kind == 9) {
-			*(int*) ((char*) &g_00f8f080[w->list[i]] + 0x5c) = 1;
+		if (d2_Controls[w->list[i]].kind == 9) {
+			*(int*) ((char*) &d2_Controls[w->list[i]] + 0x5c) = 1;
 			d2_SetElementWidth(w->list[i], maxw);
 		}
 	}

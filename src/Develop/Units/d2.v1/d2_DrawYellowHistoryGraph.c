@@ -14,7 +14,7 @@ typedef struct {
 	char pad10[0x18];
 } GRAPH_VALUE;
 
-extern GRAPH_SAMPLE g_99ec20[16];
+extern GRAPH_SAMPLE gm_CityHistorySamples[16];
 
 void __cdecl d2_DrawLine(int, int, int, int, int, int, int);
 
@@ -37,13 +37,13 @@ void __cdecl d2_DrawYellowHistoryGraph(GRAPH_VALUE cur, int w, int h)
 	base = (h - 0x16);
 	x = 0x2d;
 	for (i = 1; i < 16; i++) {
-		previous = (CLAMP0(g_99ec20[i - 1].a));
-		sample = (CLAMP0(g_99ec20[i].a));
+		previous = (CLAMP0(gm_CityHistorySamples[i - 1].a));
+		sample = (CLAMP0(gm_CityHistorySamples[i].a));
 		nx = x + step;
 		d2_DrawLine(x, (base - previous * scale), nx, (base - sample * scale), 0xee, 0xee, 0x10);
 		x = nx;
 	}
-	previous = (CLAMP0(g_99ec20[15].a));
+	previous = (CLAMP0(gm_CityHistorySamples[15].a));
 	sample = (CLAMP0(cur.a));
 	d2_DrawLine(step * 15 + 0x2d, (base - previous * scale), step * 16 + 0x2d, (base - sample * scale), 0xee, 0xee, 0x10);
 }

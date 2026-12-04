@@ -46,11 +46,11 @@ void __cdecl d2_HandleErnten(char* building, int plant_table)
 		return;
 	}
 	entry = plt_FindRecordByOwner(plant_table, (*(int*)&d2_HoveredSceneObject));
-	if (g_7746f0 != 0) {
+	if (sv_SelectedPersonCount != 0) {
 		if (entry == 0) {
 			return;
 		}
-		if ((entry->f_d.c > 1 || gm_AllEntitiesControllable != 0) && g_14ce8cc != 0) {
+		if ((entry->f_d.c > 1 || gm_AllEntitiesControllable != 0) && io_LeftButtonClicked != 0) {
 			for (i = 0; i < 768; i++) {
 				if ((*(char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].selected)) {
 					char msg[0xf8];

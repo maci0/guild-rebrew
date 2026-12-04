@@ -14,7 +14,7 @@ typedef struct Ctx {
 	float y;
 } Ctx;
 
-extern Ctx g_6b8318;
+extern Ctx d3_ScreenPickContext;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
@@ -24,13 +24,13 @@ Ctx* __cdecl d3_FindObjectsAtScreenPoint(float a, float b, int flags, int mask, 
 	unsigned int i;
 
 	for (i = 0; i < 9; i++) {
-		g_6b8318.hits[i].d = 1.0e10f;
-		g_6b8318.hits[i].e = 0;
+		d3_ScreenPickContext.hits[i].d = 1.0e10f;
+		d3_ScreenPickContext.hits[i].e = 0;
 	}
-	g_6b8318.cam = cam;
-	g_6b8318.mask = mask;
-	g_6b8318.x = d3_ViewportCenterX - a;
-	g_6b8318.y = g_1052bc8 - b;
-	d3_VisitSceneObjects(d3_ActiveScene, 0, flags, d3_PickClosestObjectCallback, &g_6b8318);
-	return &g_6b8318;
+	d3_ScreenPickContext.cam = cam;
+	d3_ScreenPickContext.mask = mask;
+	d3_ScreenPickContext.x = d3_ViewportCenterX - a;
+	d3_ScreenPickContext.y = d3_ViewportCenterY - b;
+	d3_VisitSceneObjects(d3_ActiveScene, 0, flags, d3_PickClosestObjectCallback, &d3_ScreenPickContext);
+	return &d3_ScreenPickContext;
 }

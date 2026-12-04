@@ -1,27 +1,25 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 #pragma intrinsic(memcpy)
-extern int g_772848;
-extern int g_77284c;
-extern int g_772890;
-extern int g_772894;
-extern int g_772898;
-extern int g_77289c;
-extern int g_7728b4;
-extern int g_7728b8;
-extern float g_772850;
-extern float g_772854;
-extern float g_772858;
-extern float g_772860;
+extern int gm_CachedCannonActorId;
+extern int gm_CachedCannonBuildingId;
+extern int gm_CannonTrajectoryPtr;
+extern int gm_CannonAmmoKind;
+extern int gm_CannonShotPower;
+extern int gm_CannonFxIndex;
+extern int gm_CannonShotCost;
+extern int gm_CannonShotDamage;
+extern float gm_CannonOriginX;
+extern float gm_CannonOriginY;
+extern float gm_CannonOriginZ;
 extern float g_772864;
 extern float g_772868;
-extern float g_772870;
-extern float g_772874;
-extern float g_772878;
-extern float g_772880;
+extern float gm_CannonSpreadAxisX;
+extern float gm_CannonSpreadAxisY;
+extern float gm_CannonSpreadAxisZ;
 extern float g_772884;
 extern float g_772888;
-extern float g_6660f4;
+extern float flt_7874_0;
 extern unsigned char gm_ActiveTownIndex;
 
 int __cdecl gm_LookupSlot170ByKey(int);
@@ -79,8 +77,8 @@ int __cdecl gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 	int* p;
 
 
-	g_772848 = -1;
-	g_77284c = -1;
+	gm_CachedCannonActorId = -1;
+	gm_CachedCannonBuildingId = -1;
 	p = (int*) gm_LookupSlot170ByKey(*(int*) (building + 1));
 	if (p == 0) return 0;
 	if (gm_GetCannonShotEndpoints(building, origin, targetEnt, target) != 0) return 0;
@@ -90,7 +88,7 @@ int __cdecl gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 	if (*(int*) (actor + 0x194) < profile[1]) return 0;
 	value.level = gm_GetCannonPowerScale(building);
 	row = gm_RandomMod(row + 1) & 0xffff;
-	d3_CalcParticleSphereMass(g_6660f4, *(float*) (col * 0xc + ADDR_665290), entry);
+	d3_CalcParticleSphereMass(flt_7874_0, *(float*) (col * 0xc + ADDR_665290), entry);
 	off = col * 0xc;
 	d3_CalcSpeedRangeFromMass(*(float*) (off + ADDR_665288),
 		value.level * *(float*) (off + ADDR_66528C), (char*) entry, range);
@@ -106,26 +104,26 @@ int __cdecl gm_ComputeCannonShot(char* actor, char* building, int targetEnt)
 	if (gm_CanFireCannonShot((int) actor, col, state, row + 1, &res.amount, &res.cost) == 0) return 0;
 	value.cash = gm_SumQueryEntryValues(*(int*) (actor + 0x178), gm_ActiveTownIndex);
 	if ((int) (value.cash * 0.25f) < res.cost) return 0;
-	g_772850 = origin[0];
-	g_772854 = origin[1];
-	g_772858 = origin[2];
-	g_772860 = velocity[0];
+	gm_CannonOriginX = origin[0];
+	gm_CannonOriginY = origin[1];
+	gm_CannonOriginZ = origin[2];
+	gm_CannonShotVelocity[0] = velocity[0];
 	g_772864 = velocity[1];
 	g_772868 = velocity[2];
-	g_772880 = direction[0];
+	gm_CannonShotDirection[0] = direction[0];
 	g_772884 = direction[1];
 	g_772888 = direction[2];
-	g_772870 = normal[0];
-	g_772874 = normal[1];
-	g_772878 = normal[2];
-	g_772848 = *(int*) (actor + 4);
-	g_77284c = *(int*) (building + 1);
-	g_7728b8 = res.amount;
-	g_7728b4 = res.cost;
-	g_772894 = row + 1;
-	g_772890 = *(int*) &trajectory;
-	g_772898 = state;
-	g_77289c = col;
+	gm_CannonSpreadAxisX = normal[0];
+	gm_CannonSpreadAxisY = normal[1];
+	gm_CannonSpreadAxisZ = normal[2];
+	gm_CachedCannonActorId = *(int*) (actor + 4);
+	gm_CachedCannonBuildingId = *(int*) (building + 1);
+	gm_CannonShotDamage = res.amount;
+	gm_CannonShotCost = res.cost;
+	gm_CannonAmmoKind = row + 1;
+	gm_CannonTrajectoryPtr = *(int*) &trajectory;
+	gm_CannonShotPower = state;
+	gm_CannonFxIndex = col;
 	memcpy((void*) ADDR_7728A0, entry, sizeof(entry));
 
 	return 1;

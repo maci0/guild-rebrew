@@ -3,7 +3,7 @@
 #include "Develop/Units/d3/d3_object_view_tl.h"
 extern char s_67a3a0[];
 extern char s_67a384[];
-extern char g_6b8004;
+extern char d3_EditorModeEnabled;
 
 char* __cdecl m_alloc(int size, char* tag);
 void __cdecl strncpy(char* dst, char* src, int n);
@@ -35,7 +35,7 @@ char* __cdecl d3_SpawnObject(int kind, char* name)
 			((D3_OBJECT_VIEW_TL*) o)->flags2.s32 = 5;
 			break;
 		}
-		if (g_6b8004 != 0 && ((D3_OBJECT_VIEW_TL*) o)->flags2.s32 == 6) {
+		if (d3_EditorModeEnabled != 0 && ((D3_OBJECT_VIEW_TL*) o)->flags2.s32 == 6) {
 			((D3_OBJECT_VIEW_TL*) o)->flags2.s32 = 5;
 		}
 	} else {

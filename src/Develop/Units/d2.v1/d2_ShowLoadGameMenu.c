@@ -12,15 +12,17 @@ typedef struct {
 	char name[0x207];
 } SaveItem;
 
-extern int g_14ce8d8;
+extern int io_LeftButtonPressed;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern char gm_InWorldHud;
 extern int g_14ac644;
-extern char g_7e21a0[];
+extern char ls_NetworkSavePath[];
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_PositionFormWindows(int, int);
@@ -37,12 +39,12 @@ void __cdecl d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* Gold native hover test: window stride 0x3c4/id +0x26c, control stride 0x2ec/parent +0x30. */
 #if defined(REBREW_GOLD)
-#define d2_Controls ((char*) g_00f8f080)
+#define d2_Controls ((char*) d2_Controls)
 #define LOAD_MENU_HOVER_PARENT ((char*) ((GuiEnt*) d2_Controls)[((GuiWin*) 0xf8f120)[d2_HoveredWindow].id].parent)
 #define LOAD_MENU_WINDOW(slot) ((char*) &((GuiWin*) 0xf8f120)[slot])
-#define g_14ce8d8 (*(int*) 0x1467398)
+#define io_LeftButtonPressed (*(int*) 0x1467398)
 #define g_14ac644 (*(int*) 0x14414e4)
-#define g_7e21a0 ((char*) 0x75e360)
+#define ls_NetworkSavePath ((char*) 0x75e360)
 #else
 #define LOAD_MENU_HOVER_PARENT (*(char**) (&((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*) d2_Windows)[d2_HoveredWindow].slot].parent))
 #define LOAD_MENU_WINDOW(slot) ((char*) &((D2_WIN*) d2_Windows)[slot])
@@ -79,7 +81,7 @@ int __cdecl d2_ShowLoadGameMenu(void)
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (g_14ce8d8 != 0) {
+		if (io_LeftButtonPressed != 0) {
 			for (i = 0; i < 16; i++) {
 				if (items[i].used != 0 && items[i].slot != -1
 				    && (d2_CurrentElementId == items[i].id || d2_HoveredWindow == items[i].slot
@@ -92,7 +94,7 @@ int __cdecl d2_ShowLoadGameMenu(void)
 found:
 			if (gm_InWorldHud == 0 || d2_ConfirmTextIdMessageBox(g_14ac644, 0x101) != 0) {
 				sprintf(text, "Gamedata\\Saves\\%s.SAV", items[i].name);
-				strcpy(g_7e21a0, text);
+				strcpy(ls_NetworkSavePath, text);
 				(*(int*)&gm_ClientModeFlags) = 0xa;
 				d2_DialogCloseRequested = 1;
 				result = 1;

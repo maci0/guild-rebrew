@@ -116,7 +116,7 @@ unsigned int __cdecl d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsi
 	dst = (unsigned short*) (*(int*) (s + 0x1c)
 	 + (*(int*) (s + 0x10) * (int) y + x) * 2);
 	height = *(unsigned short*) ((char*) spr + 0xa);
-	if ((int) (height + y) < g_7725fc) {
+	if ((int) (height + y) < d2_ClipTop) {
 		return 0;
 	}
 	h = *(unsigned short*) ((char*) spr + 6);
@@ -131,7 +131,7 @@ unsigned int __cdecl d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsi
 	}
 	off = 0;
 	row = 0;
-	if ((int) y >= g_7725fc) {
+	if ((int) y >= d2_ClipTop) {
 		while (row < (int) height) {
 			first = (row % (int) zoom) == 0;
 			end = q;
@@ -186,7 +186,7 @@ unsigned int __cdecl d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsi
 					n = (q[1] + off) / zoom;
 					if (n > 0) {
 						do {
-							if (g_7725fc <= (row / (int) zoom + (int) y)) {
+							if (d2_ClipTop <= (row / (int) zoom + (int) y)) {
 								*d = *(unsigned short*) src;
 							}
 							src = (unsigned int*) ((char*) src + zoom * 2);

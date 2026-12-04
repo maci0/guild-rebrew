@@ -37,7 +37,7 @@ typedef struct PRIVILEGE_INCOME_INFO {
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-extern float g_665264[];
+extern float flt_1_1_2[];
 extern int gm_QueuedCommandCount;
 
 int __cdecl amt_GetRoleTemplate(int idx, Rec18* out);
@@ -83,7 +83,7 @@ int __cdecl amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr
 	    && ((((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].class_166) != 0 || (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].grade) != 0 ||
 	    	((*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].flags_1cc) & 0xe00) != 0)) {
 		gm_GetLawEntry(0xf, info);
-		mult = g_665264[info[6]];
+		mult = flt_1_1_2[info[6]];
 		amt_GetRoleTemplate((((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].grade), &q);
 		out->vb = ((q.xc << 5) * mult);
 		amt_GetRoleTemplate((((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].class_166), &q);

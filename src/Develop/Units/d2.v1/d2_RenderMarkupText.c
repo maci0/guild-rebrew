@@ -25,7 +25,7 @@ int __cdecl _isctype(int c, int type);
 /* These native entries have no active Gold source binding. */
 #define MARKUP_RESIZE ((void (__cdecl *)(short, short, int)) 0x4727f0)
 #define MARKUP_INPUT_ICON ((int (__cdecl *)(int, int, int, int, int, int)) 0x46a350)
-#define MARKUP_ITEMS ((D2_CONTROL_GOLD*) g_00f8f080)
+#define MARKUP_ITEMS ((D2_CONTROL_GOLD*) d2_Controls)
 #define MARKUP_MOVE d2_MoveElement
 #define MARKUP_FONT d2_SetCurrentFont
 #define MARKUP_MEASURE d2_CalcTextWidth
@@ -46,8 +46,8 @@ int __cdecl _isctype(int c, int type);
 #define MARKUP_Y (*(int*) 0xfa5f04)
 #define MARKUP_HEIGHT (*(int*) 0xf8f084)
 #define MARKUP_BANK (*(char**) 0x6ed948)
-#define MARKUP_SCREEN_HEIGHT g_00fb9070
-#define MARKUP_SCREEN_WIDTH g_00fb9072
+#define MARKUP_SCREEN_HEIGHT d2_ScreenHeight
+#define MARKUP_SCREEN_WIDTH d2_ViewportWidth
 #define MARKUP_GAP (*(int*) 0x5fe724)
 #define MARKUP_DEFAULT_FONT (*(int*) 0x5fe73c)
 #define MARKUP_ICON_ID (*(int*) 0x5fe74c)
@@ -120,23 +120,23 @@ int __cdecl _isctype(int c, int type);
 #undef d2_Controls
 #undef d2_GetResourceData
 #undef d2_FileObjTable
-extern int d2_Controls; extern int d2_FontHeight; extern int g_102d020; extern int g_102d024; extern int d2_ScreenHeight; extern int g_1040494; extern int d2_CurrentFont;
-extern int g_67d380;
-extern int g_67d390;
+extern int d2_Controls; extern int d2_FontHeight; extern int d2_SharedTempX; extern int d2_SharedTempY; extern int d2_ScreenHeight; extern int d2_ViewportWidth; extern int d2_CurrentFont;
+extern int d2_DefaultFontSpaceWidth;
+extern int d2_WinIconsResourceId;
 extern int d2_DefaultFont;
-extern int g_67d3a8;
-extern int g_67d3b4;
+extern int d2_MiscResourceId;
+extern int d2_HeadlineGoldBigResourceId;
 extern int d2_ClipRight;
 extern int d2_ClipBottom;
-extern int g_6b23a4;
-extern int g_6b25b0;
+extern int crt_CtypeTablePtr;
+extern int crt_MbCurMax;
 extern int d2_FileObjTable;
 extern char* d2_CurrentFontBank;
-extern int g_772530;
-extern int g_772554;
-extern int g_7725b4;
+extern int d2_MarkupRunCount;
+extern int d2_SuppressTextOutput;
+extern int d2_MarkupTextColor;
 extern int d2_ClipLeft;
-extern int g_7725fc;
+extern int d2_ClipTop;
 extern int txt_TextEntries;
 
 int __cdecl d2_FindResourceByName(char* name);
@@ -175,21 +175,21 @@ int __cdecl d2_GetResourceData(int table, int index);
 #define MARKUP_ITEM_FIELD(id, gold, tl) (MARKUP_ITEMS[id].tl)
 #define MARKUP_COORD(p, gold, tl) (*(int*) ((p) + (tl)))
 #define MARKUP_RECORD_WIDTH *(int*)
-#define MARKUP_X g_102d020
-#define MARKUP_Y g_102d024
+#define MARKUP_X d2_SharedTempX
+#define MARKUP_Y d2_SharedTempY
 #define MARKUP_HEIGHT d2_FontHeight
 #define MARKUP_BANK d2_CurrentFontBank
 #define MARKUP_SCREEN_HEIGHT d2_ScreenHeight
-#define MARKUP_SCREEN_WIDTH g_1040494
-#define MARKUP_GAP g_67d380
+#define MARKUP_SCREEN_WIDTH d2_ViewportWidth
+#define MARKUP_GAP d2_DefaultFontSpaceWidth
 #define MARKUP_DEFAULT_FONT d2_DefaultFont
-#define MARKUP_ICON_ID g_67d3a8
-#define MARKUP_CTYPE g_6b23a4
-#define MARKUP_MB_CUR_MAX g_6b25b0
+#define MARKUP_ICON_ID d2_MiscResourceId
+#define MARKUP_CTYPE crt_CtypeTablePtr
+#define MARKUP_MB_CUR_MAX crt_MbCurMax
 #define MARKUP_FILE_TABLE d2_FileObjTable
-#define MARKUP_RUNS g_772530
-#define MARKUP_SKIP_DRAW g_772554
-#define MARKUP_COLOR g_7725b4
+#define MARKUP_RUNS d2_MarkupRunCount
+#define MARKUP_SKIP_DRAW d2_SuppressTextOutput
+#define MARKUP_COLOR d2_MarkupTextColor
 #define MARKUP_TEXT 0x10119e0
 #define MARKUP_TEXT_END 0x10119e2
 #define MARKUP_RGB 0x1011ae0
@@ -412,7 +412,7 @@ void __cdecl d2_RenderMarkupText(int a0, int a1)
 	if (*(int*) (slot + MARKUP_FLAGS_OFFSET) & 0x20) {
 		yr = (MARKUP_POS(slot, 0x8, 0xc) + MARKUP_POS(slot, 0x4, 0x4)) - 0xc;
 	}
-	sv74 = g_7725fc;
+	sv74 = d2_ClipTop;
 	sv78 = d2_ClipRight;
 	sv68 = d2_ClipLeft;
 #endif
@@ -852,7 +852,7 @@ void __cdecl d2_RenderMarkupText(int a0, int a1)
 				tmp += 1;
 				MARKUP_RECORD_WIDTH (span + MARKUP_WIDTH) = 0;
 #else
-				len = (d2_CurrentFont - MARKUP_DEFAULT_FONT) + g_67d3b4 * 2;
+				len = (d2_CurrentFont - MARKUP_DEFAULT_FONT) + d2_HeadlineGoldBigResourceId * 2;
 				tmp += 1;
 				len = len * 21;
 				MARKUP_RECORD_WIDTH (span + MARKUP_WIDTH) = *(short*) (MARKUP_FILE_TABLE + len * 4 + 0x50);
@@ -1152,7 +1152,7 @@ void __cdecl d2_RenderMarkupText(int a0, int a1)
 	d2_SetClipRect(sv68, sv74, sv78, sv70);
 	if ((*(char*) (slot + MARKUP_FLAGS_OFFSET) & 0x20) && !MARKUP_SKIP_DRAW) {
 		tmp = ((v6c - v38) - 0x10) / *(int*) (slot + MARKUP_LIMIT_OFFSET) + v38;
-		span = d2_GetResourceData(g_67d390, 5);
+		span = d2_GetResourceData(d2_WinIconsResourceId, 5);
 		d2_DrawSpriteFromSet(yr + 1, tmp, a0, span);
 	}
 #endif

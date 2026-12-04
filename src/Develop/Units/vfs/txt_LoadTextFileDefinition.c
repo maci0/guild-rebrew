@@ -2,7 +2,7 @@
 #include <string.h>
 
 extern char str_empty[];
-extern char g_1052f00[];
+extern char txt_TextSourceDir[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/vfs.h"
 extern void* txt_TextBuffer;
@@ -31,10 +31,10 @@ int __cdecl txt_LoadTextFileDefinition(char* path)
 	p = strrchr(path, '\\');
 	if (p) {
 		len = (p - path);
-		memcpy(g_1052f00, path, len + 1);
-		g_1052f00[len + 1] = 0;
+		memcpy(txt_TextSourceDir, path, len + 1);
+		txt_TextSourceDir[len + 1] = 0;
 	} else {
-		g_1052f00[0] = str_empty[0];
+		txt_TextSourceDir[0] = str_empty[0];
 	}
 	f = fcn_0064e2f9(path, "rt");
 	n = 0;
@@ -70,7 +70,7 @@ int __cdecl txt_LoadTextFileDefinition(char* path)
 		if (!txt_loadTextFile(names[i]))
 			return 0;
 	}
-	g_1052de0 = 1;
+	hst_CommandlineErrorFlag = 1;
 	return 1;
 
 

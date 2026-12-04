@@ -8,7 +8,7 @@ typedef struct Link {
 	struct Link* next;
 } Link;
 
-extern char g_633db4[];
+extern char d3_QuadtreeLinkPool[];
 
 
 char __cdecl d3_CollectQuadtreeNode(char* e, char* ctx)
@@ -19,7 +19,7 @@ char __cdecl d3_CollectQuadtreeNode(char* e, char* ctx)
 	d = *(char**) (e + 0x1ec);
 	if (d != 0 && *(int*) (d + 0x104) != 0 && (e[0x213] & 4) != 0) {
 		(*(int*) (ctx + 0x30))++;
-		n = m_PoolAlloc(g_633db4, 8, 0x80);
+		n = m_PoolAlloc(d3_QuadtreeLinkPool, 8, 0x80);
 		n->e = e;
 		if (*(Link**) (ctx + 0x40) != 0) {
 			(*(Link**) (ctx + 0x40))->next = n;

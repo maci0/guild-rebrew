@@ -18,11 +18,10 @@ typedef struct D2_CONTROL_TL {
 	char pad70[0x2f0 - 0x70];
 	void *associated_object;
 } D2_CONTROL_TL;
-extern char* d2_Controls;
 #endif
 extern char* g_entity_type_table;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_empty[]; extern int g_6a25b4; extern char g_774724;
+extern char str_empty[]; extern int d2_PlayerBarFormId; extern char d2_PlayerBarEntityFilterMode;
 
 int d2_CreateChildWindow(int x, int y, int cx, int cy, int a5, int win);
 void d2_CloseWindow(int id);
@@ -88,9 +87,9 @@ void __cdecl d2_UpdateBuildingWorkerSlots(char* building)
 	char v8[256];
 	char v9[120];
 
-	if (g_6a25b4 != -1) {
+	if (d2_PlayerBarFormId != -1) {
 		v12 = (g_entity_type_table + (unsigned int) (unsigned char) *building * 0x24d);
-		d2_SetForm(g_6a25b4, 1);
+		d2_SetForm(d2_PlayerBarFormId, 1);
 		ResetDisplayCounters();
 		v13 = (int*) (WORKER_SLOTS_BASE + 0xc);
 		do {
@@ -124,12 +123,12 @@ void __cdecl d2_UpdateBuildingWorkerSlots(char* building)
 		v11 = (char*) (WORKER_ENTITY_BASE + 0x165);
 		do {
 			if (*(char**) (v11 + 7) == building && *(int*) (v11 + 0x1f) && v11[-0x15d]) {
-				if (!(unsigned char) g_774724) {
+				if (!(unsigned char) d2_PlayerBarEntityFilterMode) {
 					if ((*v11 != v12[0x22f] && *v11 != v12[0x230]) || v11[-1]) {
 						goto label_529c64;
 					}
 				}
-				else if ((unsigned char) g_774724 == 1) {
+				else if ((unsigned char) d2_PlayerBarEntityFilterMode == 1) {
 					v6 = gm_MapEntityToCategorySlot((unsigned char) *v11);
 					if (v11[-1] || (v6 != 10 && v6 != 0xb && v6 != 0xc)) {
 						goto label_529c64;
@@ -160,7 +159,7 @@ void __cdecl d2_UpdateBuildingWorkerSlots(char* building)
 					break;
 				}
 				gm_FormatEntityTitleAndName(v3, 1, 1, v8);
-				d2_SetForm(g_6a25b4, 1);
+				d2_SetForm(d2_PlayerBarFormId, 1);
 				v5 = v6 * 0x4e;
 				v6 *= 0x28;
 				v4 = d2_AddElementToWindow(6, v5, 0x5dc, d2_CurrentWindowId);
@@ -185,7 +184,7 @@ void __cdecl d2_UpdateBuildingWorkerSlots(char* building)
 				*(unsigned int*) (v6 + (WORKER_SLOTS_BASE + 0x1c)) = 0;
 				v1 = *v12;
 				if (v1 == 0x10 || v1 == 0x13 || v1 == 0x04) {
-					d2_SetForm(g_6a25b4, 1);
+					d2_SetForm(d2_PlayerBarFormId, 1);
 					v16 = d2_CreateChildWindow(6, v5 + 0x3f, 0x50, 0xf, 0,
 						d2_CurrentWindowId);
 					*(unsigned int*) (v6 + (WORKER_SLOTS_BASE + 0x18)) = v16;
@@ -258,7 +257,7 @@ label_529d30:
 					d2_DestroyElement(v13[1]);
 					v13[1] = -1;
 				}
-				d2_SetForm(g_6a25b4, 1);
+				d2_SetForm(d2_PlayerBarFormId, 1);
 				if (v13[3] != -1) {
 					v16 = (gm_GetEntityHealthRatio(
 						(char*) (v13[2] * 0x21c + WORKER_ENTITY_BASE))

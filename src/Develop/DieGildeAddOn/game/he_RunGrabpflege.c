@@ -29,8 +29,8 @@ typedef struct Place579 {
 } Place579;
 
 extern pos14_7f4c00 gm_GameTime;
-extern float g_696540[];
-extern float g_696550[];
+extern float gm_BuildingOpenHours[];
+extern float gm_BuildingCloseHours[];
 
 int __cdecl gm_GetSeason(int* pos);
 void __cdecl gm_AddTime(pos14_7f4c00* pos, int a, int b, int c);
@@ -68,7 +68,7 @@ void __cdecl he_RunGrabpflege(char* a0)
 
 	win = gm_GetSeason((int*) &gm_GameTime);
 	value = *&gm_GameTime.b & 0xffff;
-	if (((float) value >= g_696550[win] || (float) value < g_696540[win])
+	if (((float) value >= gm_BuildingCloseHours[win] || (float) value < gm_BuildingOpenHours[win])
 		&& ((Place579*) a0)->status != -1
 		&& ((Place579*) a0)->status != -2) {
 		((Place579*) a0)->posBC = gm_GameTime;
@@ -95,10 +95,10 @@ void __cdecl he_RunGrabpflege(char* a0)
 	}
 	if (place->status == 0) {
 		v = gm_GetElapsedMinutes(&place->posBC, &gm_GameTime);
-		f = (float) (4 - slot->f_0) * v * *&g_662a3c;
+		f = (float) (4 - slot->f_0) * v * *&flt_0_1;
 		if ((entity->active.c == 0x1b || entity->active.c == 0x1c)
 			&& (entity->f_1b4.u8 & 1)) {
-			f *= *&g_6628bc;
+			f *= *&flt_0_25;
 		}
 		place->add += f;
 		place->pos52 = gm_GameTime;

@@ -17,6 +17,6 @@ typedef struct pkt99 {
 } CLIENT_QUEUED_PACKET;
 #pragma pack(pop)
 
-extern CLIENT_QUEUED_PACKET g_aed740[0x8000];
+extern CLIENT_QUEUED_PACKET cm_ClientPacketPool[0x8000];
 
 #endif

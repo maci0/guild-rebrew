@@ -53,22 +53,22 @@ char __cdecl d3_DisposeSceneContext(int idx)
 				while (((void*)d3_ObjectListHead) != &(*d3_SceneObjectSentinel)) {
 					d3_DisposeObject((d3_ObjectListHead));
 				}
-				while (((void*)d3_SceneRenderListHead) != &(*g_1040640)) {
+				while (((void*)d3_SceneRenderListHead) != &(*d3_SceneRenderListTailSentinel)) {
 					d3_FreeMeshObject((d3_SceneRenderListHead));
 				}
 				if (d3_CurrentFloor != 0) {
 					d3_ReleaseRenderDeviceContext(d3_CurrentFloor);
 					d3_CurrentFloor = 0;
 				}
-				if (g_6b89c0 != 0) {
-					d3_FreeSkyDome(g_6b89c0);
-					g_6b89c0 = 0;
+				if (d3_ActiveSky != 0) {
+					d3_FreeSkyDome(d3_ActiveSky);
+					d3_ActiveSky = 0;
 				}
 				if (((Slot*)g_1043340)[idx].res != 0) {
 					m_FreeTracked(((Slot*)g_1043340)[idx].res);
 					((Slot*)g_1043340)[idx].res = 0;
 				}
-				g_6b8058 = 0;
+				d3_UniverseStateFlags = 0;
 				d3_MegaCamera = 0;
 				if (prev != d3_CurrentContextIndex) {
 					d3_SelectSceneContext(prev, 1);

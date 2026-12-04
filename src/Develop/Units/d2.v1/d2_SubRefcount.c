@@ -1,6 +1,6 @@
 #include "Develop/Units/d2.v1/d2_file_obj.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_67d4e0[];
+extern char str_d2_SubRefcount_invalid_refcount[];
 
 #include "Develop/Units/Error/error_message.h"
 
@@ -20,5 +20,5 @@ void __cdecl d2_SubRefcount(int i)
 		*p -= 1;
 		return;
 	}
-	ReportClientMessage(g_67d4e0);
+	ReportClientMessage(str_d2_SubRefcount_invalid_refcount);
 }

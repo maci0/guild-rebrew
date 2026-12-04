@@ -44,10 +44,10 @@ typedef struct GOLDTL_TileUv {
 	float dv;                   /* 0x0c */
 } GOLDTL_TileUv;
 
-extern unsigned char g_6b89bc;
-extern unsigned char g_1040600;
+extern unsigned char d3_ShadowFormatHasAlpha;
+extern unsigned char d3_ShadowRenderEnabled;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_6628a4;
+extern float flt_255_0;
 extern unsigned long d3_LastReleaseRefCount;
 
 void* __cdecl d3_BuildShadowPatchFromMap(void* vb, void* ib, void* map, int step, int* rect,
@@ -100,13 +100,13 @@ char __cdecl d3_SubmitShadowPatch(void* obj, void* map)
 	}
 
 	entity = ((D3_SHADOW_PATCH*) s)->f8;
-	if (g_6b89bc == 0) {
+	if (d3_ShadowFormatHasAlpha == 0) {
 		scale = *(float*) (entity + 0x94) * 0.5f * 0.0039215689f;
-		c[2] = (unsigned char) (int) ((g_6628a4
+		c[2] = (unsigned char) (int) ((flt_255_0
 			- *(float*) (entity + 0x5c)) * scale);
-		c[1] = (unsigned char) (int) ((g_6628a4
+		c[1] = (unsigned char) (int) ((flt_255_0
 			- *(float*) (entity + 0x60)) * scale);
-		c[0] = (unsigned char) (int) ((g_6628a4
+		c[0] = (unsigned char) (int) ((flt_255_0
 			- *(float*) (entity + 0x64)) * scale);
 		c[3] = 0xff;
 	} else {
@@ -120,7 +120,7 @@ char __cdecl d3_SubmitShadowPatch(void* obj, void* map)
 	((D3_SHADOW_PATCH*) s)->f4 = color;
 	((D3_SHADOW_PATCH*) s)->f_90.s32 = 0;
 
-	if (g_1040600 != 0 && ((D3_SHADOW_PATCH*) s)->f10 != 0
+	if (d3_ShadowRenderEnabled != 0 && ((D3_SHADOW_PATCH*) s)->f10 != 0
 		&& ((D3_SHADOW_PATCH*) s)->f14 != 0 && ((D3_SHADOW_PATCH*) s)->f98 == 0) {
 		x0 = ((D3_SHADOW_PATCH*) s)->f_60;
 		if (x0 >= ((D3_SHADOW_PATCH*) s)->f14) {
@@ -149,7 +149,7 @@ char __cdecl d3_SubmitShadowPatch(void* obj, void* map)
 
 		/* texture inset: one half vertex of the still-integer texture
 		 * dimension, spread over the cell rectangle */
-		q = g_6628cc / (float) (unsigned long) *(int*) (((D3_SHADOW_PATCH*) s)->f0 + 0x64);
+		q = flt_0_5 / (float) (unsigned long) *(int*) (((D3_SHADOW_PATCH*) s)->f0 + 0x64);
 		u0 = q;
 		texV = 1.0f - q;
 		fw = (float) w;

@@ -1,6 +1,5 @@
 
 
-extern int g_006b7e98; /* 0x006b7e98 */
 
 extern char* evt_CurrentScript;
 

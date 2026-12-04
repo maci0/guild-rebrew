@@ -21,13 +21,17 @@ typedef struct D2_CENTER_ELEMENT_SLOT {
 } D2_CENTER_ELEMENT_SLOT;
 // SIZE 0x2f4
 
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
-extern int g_1040494;
+#endif
+#ifndef REBREW_GOLD
+extern int d2_ViewportWidth;
+#endif
 
 void __cdecl d2_PositionControl(int x, int y, int slot);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
-extern short g_00fb9072;
+extern short d2_ViewportWidth;
 void __cdecl d2_MoveElement(int x, int y, int slot);
 #endif
 /* ADDRESS: GOLDDE 0x0045ca10 */
@@ -39,14 +43,14 @@ void __cdecl d2_CenterElement(int slot)
 	char* r;
 	int x, y;
 
-	s = (char*) &g_00f8f080[slot];
+	s = (char*) &d2_Controls[slot];
 	if (*(int*) (s + 0x5c) != 0) {
 		r = *(char**) (s + 0x30);
 		if (r != 0) {
 			x = *(short*)(r + 8) / 2 - *(short*)(s + 0x14) / 2 + *(short*)(r + 4);
 			y = *(short*)(s + 0x12);
 		} else {
-			x = g_00fb9072 / 2 - *(short*)(s + 0x14) / 2;
+			x = d2_ViewportWidth / 2 - *(short*)(s + 0x14) / 2;
 			y = *(short*)(s + 0x12);
 		}
 		d2_MoveElement(x, y, slot);
@@ -64,7 +68,7 @@ void __cdecl d2_CenterElement(int slot)
 			x = r->width / 2 - ((D2_CONTROL_TL*) s)->width / 2 + r->left;
 			y = ((D2_CONTROL_TL*) s)->y;
 		} else {
-			x = g_1040494 / 2 - ((D2_CONTROL_TL*) s)->width / 2;
+			x = d2_ViewportWidth / 2 - ((D2_CONTROL_TL*) s)->width / 2;
 			y = ((D2_CONTROL_TL*) s)->y;
 		}
 		d2_PositionControl(x, y, slot);

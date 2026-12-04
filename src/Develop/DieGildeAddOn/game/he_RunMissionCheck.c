@@ -64,7 +64,7 @@ void __cdecl he_RunMissionCheck(char* u)
 		return;
 	case 1:
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
-		if (((rec24*)gm_MissionJobs)[i].f20 == 1 && (unsigned short) gm_GameTime.b < 0x16 && g_6a3760 == -1) {
+		if (((rec24*)gm_MissionJobs)[i].f20 == 1 && (unsigned short) gm_GameTime.b < 0x16 && gm_ActiveMissionEntityId == -1) {
 			q.who = ((rec24*)gm_MissionJobs)[i].f4;
 			((HE_ACTION_RECORD*) u)->f_ac.s32 = cm_RequestSysMessage(8, &q);
 			((HE_ACTION_RECORD*) u)->f_70 = 2;

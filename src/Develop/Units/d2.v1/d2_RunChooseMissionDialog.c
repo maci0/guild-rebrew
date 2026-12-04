@@ -1,6 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char g_68116c[];
-extern char g_681164[];
+extern char str_Menu_CHOOSEHISTORY[];
+extern char str_it_s[];
 extern unsigned char gm_PlayerCount;
 signed char gm_SelectedMissionIndex = 254;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -36,7 +36,7 @@ int __cdecl d2_RunChooseMissionDialog(void)
 
 	result = 0;
 	b6 = -1;
-	h = d2_LoadForm(0, 0, g_68116c);
+	h = d2_LoadForm(0, 0, str_Menu_CHOOSEHISTORY);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
 	t = io_AppendText((char*) (0x1ac5), 0x1ac7, 0x1ac8, 0x1ac9, 0x1aca, 0x1acb, 0x1acc);
@@ -47,7 +47,7 @@ int __cdecl d2_RunChooseMissionDialog(void)
 	b4 = d2_GetWindowListItem(h, 0, t + 4);
 	b5 = d2_GetWindowListItem(h, 0, t + 5);
 	if (gm_PlayerCount > 1)
-		b6 = d2_GetWindowListItem(h, 0, io_AppendText((char*) ((int) g_681164), 2, 0x1acd));
+		b6 = d2_GetWindowListItem(h, 0, io_AppendText((char*) ((int) str_it_s), 2, 0x1acd));
 	lst = d2_CreateRadioGroup(6, b0, b1, b2, b3, b4, b5);
 	d2_SelectRadioGroup(lst, 0);
 	d2_AddToRadioGroup(lst, d2_GetWindowListItem(h, 0, io_AppendText((char*) (0x7e))));

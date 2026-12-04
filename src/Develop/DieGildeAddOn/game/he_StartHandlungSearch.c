@@ -12,12 +12,12 @@
 #include "Develop/client_types.h"
 
 extern HE_ACTION* he_HandlungSearchCursor;
-extern char g_7749dc;
-extern int g_7749e0;
-extern unsigned char g_6a4758[4];
-extern int g_6a475c;
-extern unsigned short g_6a4760;
-extern int g_6a4764;
+extern char he_HandlungSearchInitFlag;
+extern int he_HandlungSearchCounter;
+extern unsigned char he_HandlungFilterKind[4];
+extern int he_HandlungFilterId;
+extern unsigned short he_HandlungFilterHouse;
+extern int he_HandlungFilterTarget;
 
 HE_ACTION* __cdecl he_fn_Handlung(void);
 
@@ -27,26 +27,26 @@ HE_ACTION* __cdecl he_StartHandlungSearch(int n, ...)
 	va_list ap;
 	int i;
 
-	g_6a4758[0] = 0xff;
-	g_6a475c = -1;
-	g_6a4760 = 0xffff;
-	g_6a4764 = -1;
-	g_7749dc = 1;
-	g_7749e0 = 0;
+	he_HandlungFilterKind[0] = 0xff;
+	he_HandlungFilterId = -1;
+	he_HandlungFilterHouse = 0xffff;
+	he_HandlungFilterTarget = -1;
+	he_HandlungSearchInitFlag = 1;
+	he_HandlungSearchCounter = 0;
 	va_start(ap, n);
 	for (i = 0; i < n; i++) {
 		switch (va_arg(ap, unsigned char)) {
 		case 0:
-			g_6a4758[0] = va_arg(ap, unsigned char);
+			he_HandlungFilterKind[0] = va_arg(ap, unsigned char);
 			break;
 		case 1:
-			g_6a475c = va_arg(ap, int);
+			he_HandlungFilterId = va_arg(ap, int);
 			break;
 		case 2:
-			g_6a4760 = va_arg(ap, unsigned short);
+			he_HandlungFilterHouse = va_arg(ap, unsigned short);
 			break;
 		case 3:
-			g_6a4764 = va_arg(ap, int);
+			he_HandlungFilterTarget = va_arg(ap, int);
 			break;
 		}
 	}

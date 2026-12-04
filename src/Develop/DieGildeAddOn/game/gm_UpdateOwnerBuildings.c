@@ -17,7 +17,7 @@ extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 
-extern void (__stdcall* g_662068)(unsigned int);
+extern void (__stdcall* imp_Sleep)(unsigned int);
 
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 void __cdecl cm_AppendCommandSyncField(int, int, int, void*);
@@ -375,7 +375,7 @@ void __cdecl gm_UpdateOwnerBuildings(unsigned int arg)
 
 	if (count > 0x20) {
 		cm_StepCommandQueue();
-		g_662068(0x14);
+		imp_Sleep(0x14);
 		count = 0;
 	}
 	p = gm_StartFilteredEntitySearch(1, 4, idx);
@@ -405,7 +405,7 @@ void __cdecl gm_UpdateOwnerBuildings(unsigned int arg)
 		p = gm_FindNextFilteredEntity();
 		if (count > 0x20) {
 			cm_StepCommandQueue();
-			g_662068(0x14);
+			imp_Sleep(0x14);
 			count = 0;
 		}
 	}

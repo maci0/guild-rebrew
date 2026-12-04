@@ -30,7 +30,7 @@ typedef struct {
 
 extern Item g_10382e0[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_6a3194[];
+extern char str_Zuklappen_s[];
 
 void __cdecl d3_RemoveObjectAnim(char* o);
 void __cdecl d3_SetObjectVisible(char* o, int v);
@@ -77,6 +77,6 @@ void __cdecl d3_CloseBookPagerDialog(Pager* p)
 			d3_SetFogEnabled(1);
 		}
 		m_FreeTracked(p);
-		sb_PlayVoice(g_7747c4, g_6a3194, 1, 0x3f, 0x7f, 0, 0);
+		sb_PlayVoice(d3snd_BookSampleBank, str_Zuklappen_s, 1, 0x3f, 0x7f, 0, 0);
 	}
 }

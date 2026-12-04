@@ -10,7 +10,7 @@ void __cdecl d3_ParseMeshRecordByte(int unused, int obj)
 	int base;
 
 	(void) unused;
-	v = atoi(strtok(0, (int) g_662d18));
+	v = atoi(strtok(0, (int) str_space));
 	idx = *(int*) (obj + 8);
 	base = *(int*) (obj + 0x10);
 	*(unsigned char*) (base + idx * 224 + 0xc8) = v;

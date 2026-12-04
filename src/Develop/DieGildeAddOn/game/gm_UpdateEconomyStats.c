@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_99ec14, gm_LastCityPopTime[];
+extern float gm_CityPopulationSlope, gm_LastCityPopTime[];
 void __cdecl gm_CollectOccupancyStats(void*);
 void* __cdecl memcpy(void* dst, const void* src, unsigned int n);
 
@@ -41,7 +41,7 @@ void __cdecl gm_UpdateEconomyStats(void)
 	}
 	((ECON_STATS*) gm_CityStatsBuffer)->f14 = gm_TargetCityPopulation;
 	((ECON_STATS*) gm_CityStatsBuffer)->f18 = gm_CityPopulation;
-	g_99ec14 = ((gm_TargetCityPopulation - gm_CityPopulation) * 0.0007336182331406322);
+	gm_CityPopulationSlope = ((gm_TargetCityPopulation - gm_CityPopulation) * 0.0007336182331406322);
 	*(pos14_7f4c00*) gm_LastCityPopTime = gm_GameTime;
 	pkt.stats.f00 = ((ECON_STATS*) gm_CityStatsBuffer)->f00;
 	pkt.stats.f04 = ((ECON_STATS*) gm_CityStatsBuffer)->f04;
@@ -53,7 +53,7 @@ void __cdecl gm_UpdateEconomyStats(void)
 	pkt.stats.f1c = ((ECON_STATS*) gm_CityStatsBuffer)->f1c;
 	pkt.stats.f20 = ((ECON_STATS*) gm_CityStatsBuffer)->f20;
 	pkt.stats.f24 = ((ECON_STATS*) gm_CityStatsBuffer)->f24;
-	pkt.slope = g_99ec14;
+	pkt.slope = gm_CityPopulationSlope;
 	pkt.time = gm_GameTime;
 	cm_RequestUpdateEconomyStats(&pkt);
 }

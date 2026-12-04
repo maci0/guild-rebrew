@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_particle_emitter.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern double g_662ae0;
-extern double g_662ae8;
+extern double dbl_2_div_9;
+extern double dbl_2_div_7;
 
 int __cdecl rand(void);
 
@@ -26,7 +26,7 @@ unsigned char __cdecl d3_UpdateParticleEmitter(D3_PARTICLE_EMITTER* obj, int now
 			dt = (unsigned int) now - *(unsigned int*) (rec + 0x30);
 			*(int*) (rec + 0x30) = now;
 			span = dt;
-			f1 = span * g_662a68;
+			f1 = span * flt_one_third;
 			*(float*) (rec + 0x38) = (f1 * *(float*) rec + *(float*) (rec + 0x38));
 			*(float*) (rec + 0x3c) = (f1 * *(float*) (rec + 4) + *(float*) (rec + 0x3c));
 			*(float*) (rec + 0x40) = (f1 * *(float*) (rec + 8) + *(float*) (rec + 0x40));
@@ -37,27 +37,27 @@ unsigned char __cdecl d3_UpdateParticleEmitter(D3_PARTICLE_EMITTER* obj, int now
 				*(unsigned char*) (rec + 0x51) = flags & 0xfe;
 			}
 		} else {
-			v = ((double) obj->f_e4.f32 * g_662ae8 + (double) obj->f_e4.f32 * g_662ae8)
-			    * ((double) rand() * g_662a18)
-			    - (double) obj->f_e4.f32 * g_662ae8;
+			v = ((double) obj->f_e4.f32 * dbl_2_div_7 + (double) obj->f_e4.f32 * dbl_2_div_7)
+			    * ((double) rand() * flt_inv_32767)
+			    - (double) obj->f_e4.f32 * dbl_2_div_7;
 			*(float*) (rec + 0x38) = v;
-			v = ((double) obj->f_e4.f32 * g_662ae0 + (double) obj->f_e4.f32 * g_662ae0)
-			    * ((double) rand() * g_662a18)
-			    - (double) obj->f_e4.f32 * g_662ae0;
+			v = ((double) obj->f_e4.f32 * dbl_2_div_9 + (double) obj->f_e4.f32 * dbl_2_div_9)
+			    * ((double) rand() * flt_inv_32767)
+			    - (double) obj->f_e4.f32 * dbl_2_div_9;
 			*(float*) (rec + 0x3c) = v;
-			v = ((double) obj->f_e4.f32 * g_662ae8 + (double) obj->f_e4.f32 * g_662ae8)
-			    * ((double) rand() * g_662a18)
-			    - (double) obj->f_e4.f32 * g_662ae8;
+			v = ((double) obj->f_e4.f32 * dbl_2_div_7 + (double) obj->f_e4.f32 * dbl_2_div_7)
+			    * ((double) rand() * flt_inv_32767)
+			    - (double) obj->f_e4.f32 * dbl_2_div_7;
 			*(float*) (rec + 0x40) = v;
-			*(float*) rec = (((double) obj->f_0 * g_662ad8 + (double) obj->f_0 * g_662ad8) * ((double) rand() * g_662a18) - (double) obj->f_0 * g_662ad8);
-			*(float*) (rec + 4) = ((double) rand() * g_662a18 - g_662908 + obj->f_0);
-			*(float*) (rec + 8) = (((double) obj->f_0 * g_662ad8 + (double) obj->f_0 * g_662ad8) * ((double) rand() * g_662a18) - (double) obj->f_0 * g_662ad8);
+			*(float*) rec = (((double) obj->f_0 * dbl_0_25 + (double) obj->f_0 * dbl_0_25) * ((double) rand() * flt_inv_32767) - (double) obj->f_0 * dbl_0_25);
+			*(float*) (rec + 4) = ((double) rand() * flt_inv_32767 - dbl_0_5 + obj->f_0);
+			*(float*) (rec + 8) = (((double) obj->f_0 * dbl_0_25 + (double) obj->f_0 * dbl_0_25) * ((double) rand() * flt_inv_32767) - (double) obj->f_0 * dbl_0_25);
 			*(unsigned char*) (rec + 0x4e) = (rand() & 0x3f);
 			*(unsigned char*) (rec + 0x4d) = (rand() & 0x3f);
 			*(unsigned char*) (rec + 0x4c) = (rand() & 0x3f);
 			*(float*) (rec + 0x10) = (rand() & 0x3f);
 			fv = obj->f_e4.f32 - 2.0f;
-			*(float*) (rec + 0x48) = (((double) fv + (double) fv) * ((double) rand() * g_662a18) - (double) fv + obj->f_e4.f32);
+			*(float*) (rec + 0x48) = (((double) fv + (double) fv) * ((double) rand() * flt_inv_32767) - (double) fv + obj->f_e4.f32);
 			*(int*) (rec + 0x30) = now;
 			*(unsigned char*) (rec + 0x51) = *(unsigned char*) (rec + 0x51) | 1;
 		}

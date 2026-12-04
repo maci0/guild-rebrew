@@ -8,8 +8,8 @@
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-extern int g_77493c;
-extern char g_774944;
+extern int main_WindowMinimized;
+extern char main_WindowActivated;
 
 void __cdecl io_AcquireKeyboard(int);
 void __cdecl io_AcquireMouse(int);
@@ -49,9 +49,9 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 		 * spelled with gotos so the blocks are shared directly instead of
 		 * tail-merged or duplicated. */
 		if (wParam != 0) {
-			if (!g_77493c)
+			if (!main_WindowMinimized)
 				goto exit0;
-			if (!g_774944)
+			if (!main_WindowActivated)
 				goto cleared;
 			hr = d3_TestCooperativeLevel();
 			if (hr == E_FAIL)
@@ -82,13 +82,13 @@ LRESULT CALLBACK main_WindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPa
 			io_AcquireKeyboard(1);
 			io_AcquireMouse(1);
 		cleared:
-			g_77493c = 0;
+			main_WindowMinimized = 0;
 			return 0;
 		}
-		if (g_77493c == 1)
+		if (main_WindowMinimized == 1)
 			goto exit0;
-		active = g_774944;
-		g_77493c = 1;
+		active = main_WindowActivated;
+		main_WindowMinimized = 1;
 		if (active) {
 			io_AcquireKeyboard(0);
 			io_AcquireMouse(0);

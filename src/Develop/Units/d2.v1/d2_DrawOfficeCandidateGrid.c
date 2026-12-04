@@ -11,7 +11,7 @@ int __cdecl io_FormatTextBuffer();
 int __cdecl d2_ShowCenteredText();
 int __cdecl gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
-extern char * d2_Controls; extern char * d2_FileObjTable; extern int d2_CurrentWindowId; extern unsigned short gm_LocalPlayerSlot;
+extern char * d2_FileObjTable; extern int d2_CurrentWindowId; extern unsigned short gm_LocalPlayerSlot;
 /* ADDRESS: GOLDTL 0x005c9f10 */
 /* ADDRESS: GOLDDE 0x005ab9a0 */
 int __cdecl d2_DrawOfficeCandidateGrid(int a0, int a1, int a2, int a3, int a4, unsigned short* a5)
@@ -136,7 +136,7 @@ label_5ca044:
 				}
 				d2_SetElementEnabled(v15[-4], 1);
 #if defined(REBREW_GOLD)
-				((D2_CONTROL_GOLD*) g_00f8f080)[v15[-4]].value_04c = 1;
+				((D2_CONTROL_GOLD*) d2_Controls)[v15[-4]].value_04c = 1;
 #else
 				((D2_CONTROL_TL*) ((int) d2_Controls))[v15[-4]].value_05c = 1;
 #endif
@@ -146,9 +146,9 @@ label_5ca044:
 			}
 			if (a2 == 0 || gm_MatchesTargetFilter(gm_LocalPlayerSlot, *(unsigned short*) v15[-6], a2, 0) != 0) {
 #if defined(REBREW_GOLD)
-				((D2_CONTROL_GOLD*) g_00f8f080)[v15[-5]].value_04c = 1;
-				((D2_CONTROL_GOLD*) g_00f8f080)[v15[-5]].flags_1c0 = 3;
-				*(int*) (&((D2_CONTROL_GOLD*) g_00f8f080)[v15[-5]].unknown_2e8) = v15[-6];
+				((D2_CONTROL_GOLD*) d2_Controls)[v15[-5]].value_04c = 1;
+				((D2_CONTROL_GOLD*) d2_Controls)[v15[-5]].flags_1c0 = 3;
+				*(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[v15[-5]].unknown_2e8) = v15[-6];
 #else
 				((D2_CONTROL_TL*) ((int) d2_Controls))[v15[-5]].value_05c = 1;
 				((D2_CONTROL_TL*) ((int) d2_Controls))[v15[-5]].flags_1d0 = 3;
@@ -160,8 +160,8 @@ label_5ca044:
 			io_FormatTextBuffer(caption, "%s", v15[-3] + 0x253);
 			d2_ShowCenteredText(caption, v6, v15[-1], 0xca, 0x56);
 #if defined(REBREW_GOLD)
-			((D2_CONTROL_GOLD*) g_00f8f080)[v15[-5]].value_04c = 1;
-			*(int*) (&((D2_CONTROL_GOLD*) g_00f8f080)[v15[-5]].unknown_2e8) = 0;
+			((D2_CONTROL_GOLD*) d2_Controls)[v15[-5]].value_04c = 1;
+			*(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[v15[-5]].unknown_2e8) = 0;
 #else
 			((D2_CONTROL_TL*) ((int) d2_Controls))[v15[-5]].value_05c = 1;
 			*(int*) (&((D2_CONTROL_TL*) ((int) d2_Controls))[v15[-5]].associated_object) = 0;

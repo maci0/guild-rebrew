@@ -7,7 +7,7 @@ typedef struct
 } Ent21c;
 // SIZE 0x21c
 
-extern int g_9b4a40[];
+extern int gm_SmallEntityTable[];
 
 void __cdecl d2_OpenEntityStatusPopup(int, Ent21c*);
 
@@ -17,7 +17,7 @@ void __cdecl d2_UpdateEntityOverlays(int context)
 	Ent21c* entity;
 
 	d2_CloseAllEntityStatusPopups();
-	for (entity = (Ent21c*) g_9b4a40; (int) entity < (int) ((Ent21c*) g_9b4a40 + 32); entity++) {
+	for (entity = (Ent21c*) gm_SmallEntityTable; (int) entity < (int) ((Ent21c*) gm_SmallEntityTable + 32); entity++) {
 		if (entity->active != 0) {
 			d2_OpenEntityStatusPopup(context, entity);
 		}

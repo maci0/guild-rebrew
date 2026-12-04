@@ -5,10 +5,16 @@
 #include "Develop/DieGildeAddOn/game/g_7f4ca2.h"
 
 /* Client data views; declarations allocate no storage. */
+#ifdef REBREW_GOLD
+#include "Develop/Units/d2.v1/gold_window.h"
+#else
 extern Win_1015f40 d2_Windows[0x60];
+#endif
 extern s_1015f4c d2_WindowMetricsView[];
 extern List8c_102cbc8 d2_RadioGroupItems[];
+#ifndef REBREW_GOLD
 extern D2_FORM_RECORD d2_Forms[];
+#endif
 extern Page_1038144 d2_FormPageWindows[];
 extern Slot_779d00 main_CameraBookmarks[];
 extern pos14_7f4c00 gm_GameTime;

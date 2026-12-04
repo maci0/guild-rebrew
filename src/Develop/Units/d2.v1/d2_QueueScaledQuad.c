@@ -53,7 +53,7 @@ int __cdecl d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 		rec = (base + (char*) &d2_QueuedQuads);
 		if ((float) w * scale + (float) x < (float) d2_ClipLeft ||
 		    x > d2_ClipRight ||
-		    (float) h * scale + (float) y < (float) g_7725fc ||
+		    (float) h * scale + (float) y < (float) d2_ClipTop ||
 		    y > d2_ClipBottom)
 			return 0;
 		if (x < d2_ClipLeft) {
@@ -61,9 +61,9 @@ int __cdecl d2_QueueScaledQuad(int x, int y, D2_SHAPE_ENTRY* image, float scale)
 			x = d2_ClipLeft;
 			w = ((float) image->f_2.u16 - ox);
 		}
-		if (y < g_7725fc) {
-			oy = (g_7725fc - y);
-			y = g_7725fc;
+		if (y < d2_ClipTop) {
+			oy = (d2_ClipTop - y);
+			y = d2_ClipTop;
 			h = ((float) image->f_6.u16 - oy);
 		}
 		if ((float) w * scale + (float) x > (float) d2_ClipRight)

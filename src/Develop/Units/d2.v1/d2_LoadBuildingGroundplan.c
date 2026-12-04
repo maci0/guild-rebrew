@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char* lpGebaeudePROT;
 extern char* lpObjektePROT;
-extern int g_1040494;
+extern int d2_ViewportWidth;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 void __cdecl d2_ReleaseSurface(int);
 void __cdecl d2_LockSurface(int);

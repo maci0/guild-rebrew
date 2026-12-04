@@ -3,10 +3,10 @@
 #include "octree.h"
 #include "Develop/Units/d3/d3_object.h"
 
-extern COLOR_OCTREE_NODE* g_6b6f20[6];
-extern unsigned short g_6b5e08[256];
-extern unsigned short g_6b6b18[256];
-extern unsigned short g_6b6d20[256];
+extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
+extern unsigned short d3_OctreeMortonG[256];
+extern unsigned short d3_OctreeMortonB[256];
+extern unsigned short d3_OctreeMortonR[256];
 
 
 /* ADDRESS: GOLDTL 0x0041c470 */
@@ -47,7 +47,7 @@ unsigned int __cdecl d3_QuantizeImagePixels(unsigned char* input, char* output, 
 			return 0;
 		}
 		for (; i < 32768; i++) {
-			if (g_6b6f20[5][i].count) {
+			if (d3_OctreeLevels[5][i].count) {
 				map[i] = d3_FindNearestPaletteColor(
 				    (unsigned char)((i >> 7) & 128) | (unsigned char)((unsigned char)(i & 4) * 2) | ((unsigned char)(i >> 1) & 16) | ((unsigned char)(i >> 3) & 32) | ((unsigned char)(i >> 5) & 64),
 				    (unsigned char)((i >> 6) & 128) | (unsigned char)((i >> 4) & 64) | (unsigned char)((i >> 2) & 32) | (unsigned char)((unsigned char)(i & 2) << 2) | ((unsigned char)i & 16),
@@ -55,7 +55,7 @@ unsigned int __cdecl d3_QuantizeImagePixels(unsigned char* input, char* output, 
 			}
 		}
 		for (i = 0; i < count; i++, input += 3) {
-			output[i] = map[g_6b6d20[input[0]] + g_6b5e08[input[1]] + g_6b6b18[input[2]]];
+			output[i] = map[d3_OctreeMortonR[input[0]] + d3_OctreeMortonG[input[1]] + d3_OctreeMortonB[input[2]]];
 		}
 		free(map);
 		return 1;

@@ -27,7 +27,9 @@ typedef struct
 	int x58;
 } Gauge;
 
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern char str_empty[];
 
 #ifdef REBREW_GOLD
@@ -49,7 +51,6 @@ typedef struct D2_CONTROL_TL {
 	char pad60[0x2e8 - 0x60];
 	void *associated_object;
 } D2_CONTROL_TL;
-#define d2_Controls g_00f8f080
 #endif
 typedef struct
 {
@@ -79,7 +80,7 @@ typedef struct
 } fcn_005b59c0_Gauge;
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char g_68c1c8[];
+extern char str_i_s[];
 
 void __cdecl d2_SetForm(int, int);
 #ifdef REBREW_GOLD
@@ -97,13 +98,13 @@ int __cdecl gm_GetEntityRelation(int a1, int a2);
 #define GAUGE_LABEL (*(char**) 0x1440ac8)
 #define GAUGE_EMPTY str_empty
 #define GAUGE_SAVED_WINDOW (*(int*) 0x6ed958)
-#define GAUGE_CONTROL(i) (((D2_CONTROL_GOLD*) g_00f8f080)[i])
+#define GAUGE_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
 #define GAUGE_VISIBLE(i) GAUGE_CONTROL(i).value_04c
 #define GAUGE_TEXT_FLAG(i) GAUGE_CONTROL(i).value_05c
 #else
 #define GAUGE_LABEL txt_NoEntityName
 #define GAUGE_EMPTY ""
-#define GAUGE_SAVED_WINDOW g_772534
+#define GAUGE_SAVED_WINDOW d2_CurrentFormIndex
 #define GAUGE_CONTROL(i) (((D2_CONTROL_TL*) d2_Controls)[i])
 #define GAUGE_VISIBLE(i) GAUGE_CONTROL(i).value_05c
 #define GAUGE_TEXT_FLAG(i) GAUGE_CONTROL(i).value_06c
@@ -167,9 +168,9 @@ void __cdecl d2_UpdateGauge(int eArg, int gArg, int full)
 	((D2_CONTROL_TL*) d2_Controls)[g->icon].associated_object = (char*) e;
 	if (*(int*) (e + 0x174) != 0 && e[0x164] == 0) {
 		if (g->obj[0x165] == rec->role_230)
-			io_FormatTextBuffer(buf, g_68c1c8, *(int*) (e + 0x174), 0x1a39);
+			io_FormatTextBuffer(buf, str_i_s, *(int*) (e + 0x174), 0x1a39);
 		else if (g->obj[0x165] == rec->role_22f)
-			io_FormatTextBuffer(buf, g_68c1c8, *(int*) (e + 0x174), 0x1a3a);
+			io_FormatTextBuffer(buf, str_i_s, *(int*) (e + 0x174), 0x1a3a);
 		d2_SetLabelText(g->value, buf);
 		((D2_CONTROL_TL*) d2_Controls)[g->value].value_06c = 1;
 		((D2_CONTROL_TL*) d2_Controls)[g->value].width = 0xa0;

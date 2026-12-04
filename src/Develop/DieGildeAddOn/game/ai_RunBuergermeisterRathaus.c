@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char g_67eb10[];
+extern char str_upgr_rathaus[];
 #include <string.h>
 
 #include "Develop/client_types.h"
@@ -49,9 +49,9 @@ int __cdecl ai_RunBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, 
 	((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
 	((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
 	*(int*) (msg + 0x58) = *(int*) (out + 4);
-	cm_SendLogAction((char*) &g_67eb10);
+	cm_SendLogAction((char*) &str_upgr_rathaus);
 	cm_RequestMoveCredits(-1, ((OBJECT_INSTANCE*) dialog)->entity_id.s32, (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (obj + 4)) * 0.3f));
 	cm_SendCopyEntityData(msg);
-	cm_SendTraceEnd((char*) &g_67eb10);
+	cm_SendTraceEnd((char*) &str_upgr_rathaus);
 	return 0x31;
 }

@@ -33,8 +33,8 @@ typedef struct D2_WIN {
 	short val27c;
 	char pad27e[0x3c4 - 0x27e];
 } D2_WIN;
-#define D2_WIN_F1(w) ((D2_WIN*)g_1015f40)[w].val14
-#define D2_WIN_F2(w) ((D2_WIN*)g_1015f40)[w].val27c
+#define D2_WIN_F1(w) ((D2_WIN*)d2_Windows)[w].val14
+#define D2_WIN_F2(w) ((D2_WIN*)d2_Windows)[w].val27c
 #else
 #define D2_WIN_F1(w) (*(int*) &((D2_WIN*)d2_Windows)[w].pad14[0xc])
 #define D2_WIN_F2(w) (*(int*) &((D2_WIN*)d2_Windows)[w].pad280[12])
@@ -49,10 +49,12 @@ typedef struct Game {
 
 extern GUI_ENTRY d2_CombatUnitCards[6];
 extern char str_empty[];
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 #include "Develop/client_types.h"
 #ifdef REBREW_GOLD
-extern Win_1015f40 g_1015f40[0x60];
+extern Win_1015f40 d2_Windows[0x60];
 #else
 extern Win_1015f40 d2_Windows[0x60];
 #endif

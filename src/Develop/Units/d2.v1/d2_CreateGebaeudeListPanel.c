@@ -2,7 +2,7 @@
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_775338;
+extern int d2_PlayerStatsBuildingCount;
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -31,7 +31,7 @@ int __cdecl d2_CreateGebaeudeListPanel(void)
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0xb2));
 	d2_SetForm(h, 2);
-	g_775338 = d2_PopulateOwnerBuildingList(p, 0x80, (int*) ((int) &g_775338 + 0x35c8));
+	d2_PlayerStatsBuildingCount = d2_PopulateOwnerBuildingList(p, 0x80, (int*) ((int) &d2_PlayerStatsBuildingCount + 0x35c8));
 	d2_SetForm(h, 0);
 	d2_CreateWindowScrollbar(0x206, 0x167, d2_CurrentWindowId,
 				 d2_GetFormWindow(h, 2), 0x40, &c, &b, &a);

@@ -72,7 +72,7 @@ void __cdecl he_RunPlagueSpread(Order_551f90* o)
 		p = &((Player_551f90*)lpGebaeudeINST)[i];
 		if (((char) ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[p->kind].category) == 7) {
 			o->rnd = gm_RandomMod(0x100);
-			o->value = g_6643d8[gm_RandomMod(0x10)];
+			o->value = ai_SmallCellSearchSteps[gm_RandomMod(0x10)];
 			n = sizeof(m);
 			fill = m;
 			/* align-up block fill: recorded C probes did not emit it

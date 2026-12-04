@@ -11,13 +11,13 @@ typedef struct {
 	char data[0x48];
 } Slot;
 
-extern int g_67a960;
+extern int d3_ActiveFogPaletteIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_10425fc;
-extern float g_104329c;
+extern float d3_SceneFogStart;
+extern float d3_SceneFogEnd;
 #include "Develop/client_types.h"
-extern Pal_1041d20 g_1041d20[6];
-extern char g_1041d80[];
+extern Pal_1041d20 d3_ActiveFogPalette[6];
+extern char d3_CurrentLightingPreset[];
 
 
 /* ADDRESS: GOLDTL 0x00445e40 */
@@ -26,13 +26,13 @@ void __cdecl d3_SaveSceneLightingPreset(int idx)
 	char* dst;
 	int n;
 
-	if (g_67a960 >= 0) {
-		((Trip*)g_1041d20)[g_67a960].a = d3_FogColor;
-		((Trip*)g_1041d20)[g_67a960].b = (*(int*)&g_10425fc);
-		((Trip*)g_1041d20)[g_67a960].c = (*(int*)&g_104329c);
+	if (d3_ActiveFogPaletteIndex >= 0) {
+		((Trip*)d3_ActiveFogPalette)[d3_ActiveFogPaletteIndex].a = d3_FogColor;
+		((Trip*)d3_ActiveFogPalette)[d3_ActiveFogPaletteIndex].b = (*(int*)&d3_SceneFogStart);
+		((Trip*)d3_ActiveFogPalette)[d3_ActiveFogPaletteIndex].c = (*(int*)&d3_SceneFogEnd);
 	}
 	n = 0x48;
-	dst = (char*)((D3_SCENE_SLOT*)g_1041d80)[idx].pal;
+	dst = (char*)((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[idx].pal;
 	/*
 	 * TODO: replace this inline-asm copy with proper C once a spelling is
 	 * found; recorded C copy probes did not emit the prelude
@@ -40,7 +40,7 @@ void __cdecl d3_SaveSceneLightingPreset(int idx)
 	 */
 	__asm {
 		mov edi, dst
-		mov esi, offset g_1041d20
+		mov esi, offset d3_ActiveFogPalette
 		mov ebx, n
 		lea ecx, [edi+edi*2]
 		and ecx, 3

@@ -29,9 +29,9 @@ void __cdecl d3_ClearScene(void)
 		d3_DestroySky(*(void**) 0x633dd4);
 		*(void**) 0x633dd4 = 0;
 	}
-	if (*(void**) (g_5fb5b0 + 0x3c8) != 0) {
-		m_FreeTracked(*(void**) (g_5fb5b0 + 0x3c8));
-		*(void**) (g_5fb5b0 + 0x3c8) = 0;
+	if (*(void**) (d3_ActiveScene + 0x3c8) != 0) {
+		m_FreeTracked(*(void**) (d3_ActiveScene + 0x3c8));
+		*(void**) (d3_ActiveScene + 0x3c8) = 0;
 	}
 	*(void**) 0xfc52f0 = d3_SceneRootSentinel;
 	d3_SceneRootSentinelTail = (char*) 0xfc5100;

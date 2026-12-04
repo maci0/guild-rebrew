@@ -158,7 +158,7 @@ int __cdecl ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
 		return 0;
 	}
 	a0 = r - 80000;
-	if ((int) (a0 * g_6628cc) < t + 0x20) {
+	if ((int) (a0 * flt_0_5) < t + 0x20) {
 		return 0;
 	}
 	o1->kind = 1;

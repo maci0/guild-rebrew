@@ -1,6 +1,8 @@
 #include <string.h>
 
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_102d150[];
 extern char g_102d29c[];
@@ -16,7 +18,7 @@ void __cdecl d2_DestroyElement(int);
 
 /* Gold native bitmap-index/argument/state operands at 0x005d4610. */
 #if defined(REBREW_GOLD)
-#define SLOT_INPUT_BILD_INDEX(h) (g_00f8f080[h].bild_offset)
+#define SLOT_INPUT_BILD_INDEX(h) (d2_Controls[h].bild_offset)
 #define SLOT_INPUT_ARG1 ((char*) 0xfa6030)
 #define SLOT_INPUT_ARG2 ((char*) 0xfa617c)
 void __cdecl d2_AssignElementFont(int, int);
@@ -43,7 +45,7 @@ int __cdecl d2_EditSlotTextInput(int a, int b, char* text)
 #if defined(REBREW_GOLD)
 	{
 		int* index;
-		index = &g_00f8f080[h].bild_offset;
+		index = &d2_Controls[h].bild_offset;
 		*(int*) (SLOT_INPUT_ARG1 + *index * 0x160) = 0x80;
 		*(int*) (SLOT_INPUT_ARG2 + *index * 0x160) = 0x110;
 	}

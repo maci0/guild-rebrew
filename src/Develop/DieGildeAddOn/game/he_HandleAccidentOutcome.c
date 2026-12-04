@@ -22,7 +22,7 @@ typedef struct ACCIDENT_DEATH_MSG {
 } ACCIDENT_DEATH_MSG;
 
 extern float flt_0_0;
-extern float g_6628cc;
+extern float flt_0_5;
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -99,7 +99,7 @@ void __cdecl he_HandleAccidentOutcome(int action, char* subject, char* owner,
 		}
 		return;
 	}
-	if (gm_GetEntityMaxHealth((unsigned short*) p) * g_6628cc > health) {
+	if (gm_GetEntityMaxHealth((unsigned short*) p) * flt_0_5 > health) {
 		if (he_GetEntityHomeTarget((unsigned short*) p, &v9, &v8, 0)) {
 			if (*(int*) (p + 0x184) != 0) {
 				he_AssignActionSlot(0, 0, *(unsigned short*) p, 0);

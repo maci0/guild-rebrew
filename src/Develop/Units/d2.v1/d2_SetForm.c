@@ -10,17 +10,29 @@
 
 typedef D2_FORM_RECORD Obj;
 
-extern GOLD_GUI_WINDOW g_00f8f120[]; /* 0x00f8f120 */
-extern GuiObj g_00fb1020[]; /* 0x00fb1020 */
-extern int g_006ed958; /* 0x006ed958 */
-extern int g_006ed938; /* 0x006ed938 */
-extern GOLD_GUI_WINDOW* g_006ed980; /* 0x006ed980 */
+#ifdef REBREW_GOLD
+extern GOLD_GUI_WINDOW d2_Windows[]; /* 0x00f8f120 */
+#endif
+#ifdef REBREW_GOLD
+extern GuiObj d2_Forms[]; /* 0x00fb1020 */
+#endif
+extern int d2_CurrentFormIndex; /* 0x006ed958 */
+extern int d2_CurrentWindowId; /* 0x006ed938 */
+#ifdef REBREW_GOLD
+extern GOLD_GUI_WINDOW* d2_CurrentWindow; /* 0x006ed980 */
+#endif
 extern char s_005feaf4[]; /* 0x005feaf4 */
 
+#ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
+#endif
 extern char s_67d54c[];
+#ifndef REBREW_GOLD
 extern D2_FORM_RECORD d2_Forms[];
+#endif
+#ifndef REBREW_GOLD
 extern char* d2_CurrentWindow;
+#endif
 extern char s_67d7d0[];
 
 void __cdecl d3_SafeReleaseSceneResource(void* tex);
@@ -34,16 +46,16 @@ void __cdecl d2_UnlockSurface(void*);
 int __cdecl d2_SetForm(int k, int i)
 {
 	if (k) {
-		g_006ed958 = k;
+		d2_CurrentFormIndex = k;
 	} else {
-		k = g_006ed958;
+		k = d2_CurrentFormIndex;
 	}
-	if (i > g_00fb1020[k].count || i < 0) {
+	if (i > d2_Forms[k].count || i < 0) {
 		ReportClientMessage(s_005feaf4);
 		return 0;
 	}
-	g_006ed938 = g_00fb1020[k].wins[i];
-	g_006ed980 = &g_00f8f120[g_006ed938];
+	d2_CurrentWindowId = d2_Forms[k].wins[i];
+	d2_CurrentWindow = &d2_Windows[d2_CurrentWindowId];
 	return 1;
 }
 #else
@@ -52,9 +64,9 @@ int __cdecl d2_SetForm(int k, int i)
 int __cdecl d2_SetForm(int k, int i)
 {
 	if (k) {
-		g_772534 = k;
+		d2_CurrentFormIndex = k;
 	} else {
-		k = g_772534;
+		k = d2_CurrentFormIndex;
 	}
 	if (i > d2_Forms[k].count || i < 0) {
 		ReportClientMessage(s_67d7d0);

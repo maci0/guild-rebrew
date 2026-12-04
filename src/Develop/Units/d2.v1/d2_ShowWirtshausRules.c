@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char g_6aa8d0[];
+extern char str_locations_Wirtshaus_WS_regeln[];
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -18,7 +18,7 @@ void __cdecl d2_ShowWirtshausRules(void)
 	int h;
 	int a;
 
-	h = d2_LoadForm(0, 0, g_6aa8d0);
+	h = d2_LoadForm(0, 0, str_locations_Wirtshaus_WS_regeln);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);

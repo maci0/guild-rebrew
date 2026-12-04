@@ -3,14 +3,14 @@
 #include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 void __cdecl gv_IsGraveSlotFree();
-extern char g_7f4c00[];
+extern char gm_GameTime[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 GV_SLOT_ENTRY* __cdecl FindSlotEntryFiltered(char* a1, char* a2, int a3, int a4, int a5);
 int __cdecl gm_GetSeasonTreasury(int a, char b);
 int __cdecl gm_GetEntitySlotIndex(int a, int* b);
 int __cdecl gm_RandomMod(int a);
-extern unsigned char* lpGebaeudeINST; extern unsigned char gm_ActiveTownIndex; extern float g_664160;
+extern unsigned char* lpGebaeudeINST; extern unsigned char gm_ActiveTownIndex; extern float flt_0_22;
 /* ADDRESS: GOLDTL 0x0048fe70 */
 /* ADDRESS: GOLDDE 0x0047ed40 */
 int __cdecl ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* out1, int* out2, int* out3)
@@ -34,10 +34,10 @@ int __cdecl ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* o
 	if (*(unsigned short*) (actorEntity + 0x50) == 0x7fff) {
 		return 0;
 	}
-	if ((*(int*) ((int) &g_7f4c00 + 0x4) & 0xffff) % 6 != (unsigned) (*(int*) (actorEntity + 4)) % 6) {
+	if ((*(int*) ((int) &gm_GameTime + 0x4) & 0xffff) % 6 != (unsigned) (*(int*) (actorEntity + 4)) % 6) {
 		return 0;
 	}
-	if (*(int*) &g_7f4c00 % 3 != (unsigned) (*(int*) (actorEntity + 4)) % 3) {
+	if (*(int*) &gm_GameTime % 3 != (unsigned) (*(int*) (actorEntity + 4)) % 3) {
 		return 0;
 	}
 	if (actorEntity[2] != 5) {
@@ -91,7 +91,7 @@ int __cdecl ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* o
 		if (targetSlot != 0) {
 			out = gv_CalcGraveUpgradePrice((int) actorEntity, *graveSlot, targetSlot->f_0, &busy);
 			treasury = gm_GetSeasonTreasury((int) actorEntity, gm_ActiveTownIndex);
-			if ((int) ((float) treasury * g_664160) <= out) {
+			if ((int) ((float) treasury * flt_0_22) <= out) {
 				return 0;
 			}
 			out1[4] = 5;
@@ -110,7 +110,7 @@ int __cdecl ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* o
 			int price, dummy;
 			price = gv_CalcGravePrice((int) actorEntity, 0xff, targetSlot->f_0, 1, &dummy);
 			treasury = gm_GetSeasonTreasury((int) actorEntity, gm_ActiveTownIndex);
-			if ((int) ((float) treasury * g_664160) < price) {
+			if ((int) ((float) treasury * flt_0_22) < price) {
 				return 0;
 			}
 			out1[4] = 4;

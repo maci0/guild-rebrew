@@ -1,16 +1,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_6b7e98[];
-extern char g_676b38[];
+extern char str_SetEmitterRndVelocity_invalid_handle[];
 extern float flt_0_01;
 int __cdecl m_is_tracked(void*);
 void __cdecl evt_LogScriptError(void*, int, char*);
 
+extern char* evt_CurrentScript;
 #if defined(REBREW_GOLD)
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-extern char* evt_CurrentScript;
-#define g_6b7e98 evt_CurrentScript
-#define g_676b38 (*(char*) 0x5f2ab8)
-#define flt_0_01 g_662910
+#define str_SetEmitterRndVelocity_invalid_handle (*(char*) 0x5f2ab8)
 #define m_is_tracked m_is_tracked
 #define EMITTER_RANDOM_VELOCITY 0x84
 #else
@@ -28,9 +25,9 @@ int __cdecl SetEmitterRndVelocity(void** emitter, int* a2, int* a3, int* a4)
 
 	p = *emitter;
 	if (!m_is_tracked(p)) {
-		evt_LogScriptError(*(void**) &g_6b7e98,
-			*(int*) ((char*) *(void**) &g_6b7e98 + 0x118),
-			(char*) &g_676b38);
+		evt_LogScriptError(*(void**) &evt_CurrentScript,
+			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
+			(char*) &str_SetEmitterRndVelocity_invalid_handle);
 		return 0;
 	}
 	x = (float) *a3 * *(float*) &flt_0_01;

@@ -7,8 +7,8 @@
 extern pos14_7f4c00 gm_GameTime;
 extern char* g_entity_type_table;
 extern char d3_Universes[];
-extern float g_696540[];
-extern float g_696550[];
+extern float gm_BuildingOpenHours[];
+extern float gm_BuildingCloseHours[];
 extern char s_6a2e68[];
 extern char s_6a2e70[];
 extern char s_6a2e78[];
@@ -89,7 +89,7 @@ void __cdecl he_AssignActionSlot(BUILDING_RECORD* activeRec, char* sceneObj, int
 		}
 		cls = gm_GetSeason((int*) &gm_GameTime);
 		tick = (*(int*) &gm_GameTimeHour) & 0xffff;
-		if ((((float) (int) tick < g_696550[cls] && g_696540[cls] <= (float) (int) tick)
+		if ((((float) (int) tick < gm_BuildingCloseHours[cls] && gm_BuildingOpenHours[cls] <= (float) (int) tick)
 		     || rec->type == 4 || rec->type == 0x13 || rec->type == 0x1d)
 		    && contextIdx >= 0 && (owner = slot->ptr_184) != 0
 		    && (d3_Universes + contextIdx * 0x3dc) != (char*) owner->field88) {

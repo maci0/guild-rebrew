@@ -2,9 +2,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-extern short g_7725f0;
-extern short g_7725f2;
-extern char g_67da68[];
+extern short d2_LastDrawnShapeWidth;
+extern short d2_LastDrawnShapeHeight;
+extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[];
 
 int __cdecl gfx_CreateSurface(int a1, int a2, char* a3, char* e, int s);
 int __cdecl d2_DrawScaledRleSprite(int a1, int a2, char* a3, char* e, int s);
@@ -22,7 +22,7 @@ int __cdecl shp_ShowScaledShapeFromBank(int x, int y, char* surface, char* bank,
 		return 0;
 	}
 	if (shapeIndex > *(unsigned short*) (bank + 0x2a)) {
-		sprintf(buf, g_67da68, bank + 0xa);
+		sprintf(buf, str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank, bank + 0xa);
 		return 0;
 	}
 	entry = bank + *(int*) (bank + shapeIndex * 4 + 0x45);
@@ -47,7 +47,7 @@ int __cdecl shp_ShowScaledShapeFromBank(int x, int y, char* surface, char* bank,
 		d2_RenderSurfaceWidth = save;
 	}
 	absScale = abs(scale);
-	g_7725f0 = *(unsigned short*) (entry + 6) / absScale;
-	g_7725f2 = *(unsigned short*) (entry + 0xa) / absScale;
+	d2_LastDrawnShapeWidth = *(unsigned short*) (entry + 6) / absScale;
+	d2_LastDrawnShapeHeight = *(unsigned short*) (entry + 0xa) / absScale;
 	return result;
 }

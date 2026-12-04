@@ -1,9 +1,9 @@
 #include <string.h>
 #include "Develop/Units/Msx/sbs_set_record.h"
-extern void* g_6b7d80;
-extern void* g_6b7d84;
+extern void* sbs_ActivePreviewSample;
+extern void* sbs_PreviewSampleData;
 extern int sb_WaveDriver;
-extern char g_679010[];
+extern char str_pct_lang[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 char* __cdecl _wfopen(char* path, char* mode);
@@ -32,18 +32,18 @@ int __cdecl sbs_PlaySample(char* name, char* ext)
 	result = 0;
 	file = strstr(name, ".");
 	if (file != 0) {
-		if ((int) g_6b7d80 == 0) {
-			if (msx_AllocateSampleHandle(sb_WaveDriver, &g_6b7d80) == -1) {
+		if ((int) sbs_ActivePreviewSample == 0) {
+			if (msx_AllocateSampleHandle(sb_WaveDriver, &sbs_ActivePreviewSample) == -1) {
 				goto fail;
 			}
 		}
-		msx_InitSample((int) g_6b7d80);
-		if (g_6b7d84 != 0) {
-			m_FreeTracked(g_6b7d84);
-			g_6b7d84 = 0;
+		msx_InitSample((int) sbs_ActivePreviewSample);
+		if (sbs_PreviewSampleData != 0) {
+			m_FreeTracked(sbs_PreviewSampleData);
+			sbs_PreviewSampleData = 0;
 		}
 		strcpy(path, name);
-		found = strstr(path, g_679010);
+		found = strstr(path, str_pct_lang);
 		if (found != 0) {
 			*found = 0;
 			strcat(path, ext);
@@ -53,15 +53,15 @@ int __cdecl sbs_PlaySample(char* name, char* ext)
 		if (size == 0) {
 			goto fail;
 		}
-		g_6b7d84 = m_alloc(size, "sbs_PlaySample");
-		if (g_6b7d84 == 0) {
+		sbs_PreviewSampleData = m_alloc(size, "sbs_PlaySample");
+		if (sbs_PreviewSampleData == 0) {
 			goto fail;
 		}
-		file = _wfopen(path, g_6750e8);
+		file = _wfopen(path, str_rb);
 		if (file == 0) {
 			goto free_failed;
 		}
-		if (fread(g_6b7d84, size, 1, file) != 1) {
+		if (fread(sbs_PreviewSampleData, size, 1, file) != 1) {
 			goto close_failed;
 		}
 		if (sbs_GetAudioFormat(name) == 1) {
@@ -69,21 +69,21 @@ int __cdecl sbs_PlaySample(char* name, char* ext)
 		} else {
 			found = ".mp3";
 		}
-		result = msx_SetSampleData((int) g_6b7d80, found, g_6b7d84, size);
+		result = msx_SetSampleData((int) sbs_ActivePreviewSample, found, sbs_PreviewSampleData, size);
 		if (result == 0) {
-			msx_StartSample((int) g_6b7d80);
+			msx_StartSample((int) sbs_ActivePreviewSample);
 			fclose(file);
 			return result;
 		}
 close_failed:
-		m_FreeTracked(g_6b7d84);
-		g_6b7d84 = 0;
+		m_FreeTracked(sbs_PreviewSampleData);
+		sbs_PreviewSampleData = 0;
 		result = -1;
 		fclose(file);
 		return result;
 free_failed:
-		m_FreeTracked(g_6b7d84);
-		g_6b7d84 = 0;
+		m_FreeTracked(sbs_PreviewSampleData);
+		sbs_PreviewSampleData = 0;
 fail:
 		result = -1;
 		return result;

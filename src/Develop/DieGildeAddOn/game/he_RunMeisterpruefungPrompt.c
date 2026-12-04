@@ -10,8 +10,8 @@ extern pos14_7f4c00 gm_GameTime;
 extern unsigned char gm_ActiveTownIndex;
 extern char* gm_CityEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_6652c8;
-extern char g_6a5a10[];
+extern float flt_0_03;
+extern char str_Berufe_Messagebox_Meisterpruefung[];
 
 int __cdecl gm_CompareGameTime(pos14_7f4c00*, char*);
 void __cdecl he_FreeAction(char*);
@@ -32,9 +32,9 @@ void __cdecl he_RunMeisterpruefungPrompt(char* u)
 		}
 		switch (((HE_ACTION_RECORD*) u)->f_70) {
 		case 0:
-			v = (gm_CalcPersonWealth(((HE_ACTION_RECORD*) u)->house) * g_6652c8);
+			v = (gm_CalcPersonWealth(((HE_ACTION_RECORD*) u)->house) * flt_0_03);
 			if (*(char**) (u + 0x74) == 0) {
-				d2_CreateActionPopupSlot(u, 0, 0, g_6a5a10, 0x5ec);
+				d2_CreateActionPopupSlot(u, 0, 0, str_Berufe_Messagebox_Meisterpruefung, 0x5ec);
 			}
 			d2_SetForm(*(int*) (*(char**) (u + 0x74) + 8), 0);
 			io_AppendText((char*) ((int) str_dollar_C));
@@ -46,12 +46,12 @@ void __cdecl he_RunMeisterpruefungPrompt(char* u)
 				((HE_ACTION_RECORD*) u)->f_70 = 0;
 				return;
 			}
-			if (g_100f884 != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
+			if (he_ActivePromptActorId != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
 				return;
 			}
 			if (d2_DialogButtonAction == 2) {
 				cm_RequestMoveCredits(*(int*) (gm_CityEntity + 4), ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id, gm_ActiveTownIndex,
-				    (gm_CalcPersonWealth(((HE_ACTION_RECORD*) u)->house) * g_6652c8));
+				    (gm_CalcPersonWealth(((HE_ACTION_RECORD*) u)->house) * flt_0_03));
 				gm_AdjustOfficeHoldersFavor(((HE_ACTION_RECORD*) u)->house, 8);
 				d2_CloseActionPopup(u);
 				he_FreeAction(u);

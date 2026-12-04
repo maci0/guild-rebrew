@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_6b5c94;
+extern int io_SwapMouseButtonsFlag;
 
 /* ADDRESS: GOLDDE 0x004112d0 */
 void __cdecl io_ClearInputButtonFlags(unsigned char mask)
 {
-	if (g_6b5c94 != 0) {
+	if (io_SwapMouseButtonsFlag != 0) {
 		if (mask & 0x1) {
 			((int*)&io_ActiveCursorX)[11] = 0;
 			io_PolledCursorState[11] = 0;

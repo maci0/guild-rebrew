@@ -12,7 +12,7 @@ typedef struct
 int __cdecl d2_AllocGuiElement(void);
 int __cdecl d2_CalcTextWidth(const char*, int);
 
-#define SHOWTXT_ENTRY(i) (((D2_CONTROL_GOLD*) g_00f8f080)[i])
+#define SHOWTXT_ENTRY(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
 #define SHOWTXT_FIELD(i, member) (SHOWTXT_ENTRY(i).member)
 #define SHOWTXT_TEXT(i) SHOWTXT_FIELD(i, value_078)
 #define SHOWTXT_ALLOCATE d2_AllocGuiElement
@@ -22,14 +22,14 @@ extern int d2_DefaultFontId;
 #define SHOWTXT_FONT d2_DefaultFontId
 extern int d2_FontHeight;
 #define SHOWTXT_HEIGHT d2_FontHeight
-#define SHOWTXT_SCREEN_HEIGHT g_00fb9070
-#define SHOWTXT_SCREEN_WIDTH g_00fb9072
+#define SHOWTXT_SCREEN_HEIGHT d2_ScreenHeight
+#define SHOWTXT_SCREEN_WIDTH d2_ViewportWidth
 #define SHOWTXT_MEASURE d2_CalcTextWidth
 #else
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_ScreenHeight;
-extern int g_1040494;
-extern char g_67d5bc[];
+extern int d2_ViewportWidth;
+extern char str_d2_ShowTxt[];
 
 int __cdecl d2_AllocateElement(void);
 int __cdecl m_alloc(int, char*);
@@ -39,11 +39,11 @@ int __cdecl d2_MeasureTextWidth(char*, int);
 #define SHOWTXT_FIELD(i, member) (*(int*) &SHOWTXT_ENTRY(i).member)
 #define SHOWTXT_TEXT(i) SHOWTXT_FIELD(i, value_088)
 #define SHOWTXT_ALLOCATE d2_AllocateElement
-#define SHOWTXT_TAG g_67d5bc
+#define SHOWTXT_TAG str_d2_ShowTxt
 #define SHOWTXT_FONT d2_DefaultFont
 #define SHOWTXT_HEIGHT d2_FontHeight
 #define SHOWTXT_SCREEN_HEIGHT d2_ScreenHeight
-#define SHOWTXT_SCREEN_WIDTH g_1040494
+#define SHOWTXT_SCREEN_WIDTH d2_ViewportWidth
 #define SHOWTXT_MEASURE d2_MeasureTextWidth
 #endif
 

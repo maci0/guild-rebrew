@@ -2,10 +2,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int io_ActiveInputState[];
 extern short io_MouseY;
-extern short g_14ce924;
+extern short io_MouseWheelDelta;
 extern short io_ActiveCursorY;
-extern int g_14ce8e8;
-extern int g_6b5c88;
+extern int io_MiddleButtonHeld;
+extern int io_MouseAcquireFlags;
 
 typedef struct {
 	int dwOfs;
@@ -31,14 +31,13 @@ typedef struct {
 #include "Develop/Units/d2.v1/client_cursor.h"
 #define io_ActiveInputState (*(int (*)[19]) &io_ActiveInputCursorX)
 #define io_MouseY CursorY2
-#define g_14ce924 (*(short*) 0x14673e4)
-#define g_14ce8e8 (*(int*) 0x14673a8)
-#define g_6b5c88 (*(int*) 0x6310b8)
-#define g_6b5c80 (*(int*) 0x6310b0)
+#define io_MouseWheelDelta (*(short*) 0x14673e4)
+#define io_MiddleButtonHeld (*(int*) 0x14673a8)
+#define io_MouseAcquireFlags (*(int*) 0x6310b8)
+#define io_MouseLeftBound (*(int*) 0x6310b0)
 #define d2_MouseRightBoundary (*(int*) 0x5f3238)
 #define d2_MouseTopBoundary (*(int*) 0x6310b4)
 #define d2_MouseBottomBoundary (*(int*) 0x5f323c)
-#define g_6772c4 CursorOsBypass
 #define io_ActiveCursorX io_CursorXGold
 #define io_ActiveCursorY io_CursorYGold
 #endif
@@ -96,7 +95,7 @@ void __cdecl io_PollMouseInput(void)
 			} else if (v < 0) {
 				io_ActiveInputState[16] = 1;
 			}
-			g_14ce924 += (short) v;
+			io_MouseWheelDelta += (short) v;
 			((short*) io_ActiveInputState)[5] = v;
 			io_UpdateMouseClickState();
 			break;
@@ -105,7 +104,7 @@ void __cdecl io_PollMouseInput(void)
 			if (v & 0x80) {
 				io_ActiveInputState[4] = 1;
 				io_ActiveInputState[3] = 0;
-				if (g_14ce8e8 == 0) {
+				if (io_MiddleButtonHeld == 0) {
 					io_ActiveInputState[6] = 1;
 				}
 				io_SwapMouseButtons();
@@ -152,8 +151,8 @@ void __cdecl io_PollMouseInput(void)
 			break;
 		}
 	}
-	if ((int) *(short*) io_ActiveInputState < g_6b5c80) {
-		*(short*) io_ActiveInputState = (short) g_6b5c80;
+	if ((int) *(short*) io_ActiveInputState < io_MouseLeftBound) {
+		*(short*) io_ActiveInputState = (short) io_MouseLeftBound;
 	}
 	if ((int) *(short*) io_ActiveInputState > d2_MouseRightBoundary) {
 		*(short*) io_ActiveInputState = (short) d2_MouseRightBoundary;
@@ -164,11 +163,11 @@ void __cdecl io_PollMouseInput(void)
 	if ((int) io_MouseY > d2_MouseBottomBoundary) {
 		io_MouseY = (short) d2_MouseBottomBoundary;
 	}
-	if (g_6b5c88 & 4) {
+	if (io_MouseAcquireFlags & 4) {
 		POINT pt;
 		GetCursorPos(&pt);
 		ScreenToClient(io_InputHwnd, &pt);
-		if (g_6772c4 == 0) {
+		if (CursorOsBypass == 0) {
 			*(short*) io_ActiveInputState = (short) (*(short*) io_ActiveInputState + pt.x - *(int*) &io_ActiveCursorX);
 			io_MouseY = (short) (io_MouseY + (short) pt.y - io_ActiveCursorY);
 			pt.x = (short) *(int*) &io_ActiveCursorX;
@@ -178,7 +177,7 @@ void __cdecl io_PollMouseInput(void)
 			io_UpdateMouseClickState();
 			return;
 		}
-		*(short*) io_ActiveInputState = (short) MAX411FE0(g_6b5c80, MIN411FE0(pt.x, d2_MouseRightBoundary));
+		*(short*) io_ActiveInputState = (short) MAX411FE0(io_MouseLeftBound, MIN411FE0(pt.x, d2_MouseRightBoundary));
 		io_MouseY = (short) MAX411FE0(d2_MouseTopBoundary, MIN411FE0(pt.y, d2_MouseBottomBoundary));
 	}
 	io_UpdateMouseClickState();

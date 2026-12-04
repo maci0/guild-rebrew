@@ -4,9 +4,9 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-extern GOLD_GUI_WINDOW g_00f8f120[]; /* 0x00f8f120 */
-extern short g_00f8f084; /* 0x00f8f084 */
-extern short g_005fe73c; /* 0x005fe73c */
+#ifdef REBREW_GOLD
+extern GOLD_GUI_WINDOW d2_Windows[]; /* 0x00f8f120 */
+#endif
 extern char s_005fe7ac[]; /* 0x005fe7ac */
 
 void __cdecl ReportClientMessage(const char* msg);
@@ -18,7 +18,7 @@ int __cdecl d2_AppendWindowText(int x, int y, char* text, int win)
 	GOLD_GUI_WINDOW* w;
 	int id;
 
-	w = &g_00f8f120[win];
+	w = &d2_Windows[win];
 	if (w->active == 0) {
 		return -1;
 	}
@@ -27,25 +27,25 @@ int __cdecl d2_AppendWindowText(int x, int y, char* text, int win)
 		return -1;
 	}
 	id = d2_AllocGuiElement();
-	strcpy(g_00f8f080[id].u.text, text);
+	strcpy(d2_Controls[id].u.text, text);
 	if (w->font != 0) {
-		g_00f8f080[id].font = w->font;
+		d2_Controls[id].font = w->font;
 	} else {
-		g_00f8f080[id].font = g_005fe73c;
+		d2_Controls[id].font = d2_DefaultFontId;
 	}
-	g_00f8f080[id].kind = 0x46;
-	g_00f8f080[id].x = w->x + x;
-	g_00f8f080[id].y = w->y - (short) w->scroll + y;
-	g_00f8f080[id].w = d2_CalcTextWidth(text, g_00f8f080[id].font) + 0x60;
-	g_00f8f080[id].f16 = g_00f8f084;
-	g_00f8f080[id].f1c = 2;
-	g_00f8f080[id].parent = (void*) w;
-	g_00f8f080[id].data = (char*) w;
-	g_00f8f080[id].f22 = 0;
-	g_00f8f080[id].f24 = g_00fb9070;
-	g_00f8f080[id].f1e = 0;
-	g_00f8f080[id].f20 = g_00fb9072;
-	g_00f8f080[id].f40 = g_00f8f080[w->id].f40;
+	d2_Controls[id].kind = 0x46;
+	d2_Controls[id].x = w->x + x;
+	d2_Controls[id].y = w->y - (short) w->scroll + y;
+	d2_Controls[id].w = d2_CalcTextWidth(text, d2_Controls[id].font) + 0x60;
+	d2_Controls[id].f16 = d2_FontHeight;
+	d2_Controls[id].f1c = 2;
+	d2_Controls[id].parent = (void*) w;
+	d2_Controls[id].data = (char*) w;
+	d2_Controls[id].f22 = 0;
+	d2_Controls[id].f24 = d2_ScreenHeight;
+	d2_Controls[id].f1e = 0;
+	d2_Controls[id].f20 = d2_ViewportWidth;
+	d2_Controls[id].f40 = d2_Controls[w->id].f40;
 	d2_ReorderControlInWindow(id, (void*) w);
 	w->list[w->count] = id;
 	w->count++;

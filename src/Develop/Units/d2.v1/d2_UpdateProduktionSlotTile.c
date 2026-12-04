@@ -3,7 +3,9 @@
 extern int d2_CurrentWindowId;
 extern unsigned int d2_SelectedEntityUiFlags;
 extern unsigned char gm_ActiveTownIndex;
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* Private layout views inferred from native accesses; they allocate no
@@ -69,17 +71,17 @@ void __cdecl d2_DestroyGuiElement(int);
 #define D2_SET_ELEM_FONT d2_AssignElementFont
 #define D2_POS_CONTROL d2_MoveElement
 #define D2_DESTROY_ELEM d2_DestroyGuiElement
-#define D2_CTL_V05C(i) (((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].value_04c)
-#define D2_CTL_WIDTH(i) (((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].width)
-#define D2_CTL_FONT(i) (((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].font)
-#define D2_CTL_V070(i) (*(int*) &((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].unk_060[0])
-#define D2_CTL_V060(i) (*(int*) &((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].unk_050[0])
-#define D2_CTL_V1F4_REAL(i) (((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].value_1e4.real)
-#define D2_CTL_V1F4_BITS(i) (((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].value_1e4.bits)
-#define D2_CTL_FLAGS1D0(i) (((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].flags_1c0)
-#define D2_CTL_V1DC(i) (((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].value_1cc)
-#define D2_CTL_V1E0(i) (((D2_CONTROL_GOLD*) (g_00f8f080))[(i)].value_1d0)
-#define D2_CTL_NAME(i) ((char*) &((D2_CONTROL_GOLD*) g_00f8f080)[(i)] + 0xbc)
+#define D2_CTL_V05C(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_04c)
+#define D2_CTL_WIDTH(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].width)
+#define D2_CTL_FONT(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].font)
+#define D2_CTL_V070(i) (*(int*) &((D2_CONTROL_GOLD*) (d2_Controls))[(i)].unk_060[0])
+#define D2_CTL_V060(i) (*(int*) &((D2_CONTROL_GOLD*) (d2_Controls))[(i)].unk_050[0])
+#define D2_CTL_V1F4_REAL(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_1e4.real)
+#define D2_CTL_V1F4_BITS(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_1e4.bits)
+#define D2_CTL_FLAGS1D0(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].flags_1c0)
+#define D2_CTL_V1DC(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_1cc)
+#define D2_CTL_V1E0(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_1d0)
+#define D2_CTL_NAME(i) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[(i)] + 0xbc)
 #else
 #define D2_WIN_TYPE D2_WIN
 #define D2_WIN_LEFT(w) ((w)->left)

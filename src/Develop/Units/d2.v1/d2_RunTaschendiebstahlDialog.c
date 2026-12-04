@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char g_7e4260[];
+extern char ch_ContextCharacters[];
 #include "Develop/client_types.h"
 
 
@@ -108,7 +108,7 @@ int __cdecl d2_RunTaschendiebstahlDialog(int unused, char* param)
 					for (n = 0; n < 8; n++)
 						pkt.ids[n] = -1;
 					n = 0;
-					for (p = (char*) &g_7e4260; (int) p < ((int) &g_7e4260 + 0x80); p += 4) {
+					for (p = (char*) &ch_ContextCharacters; (int) p < ((int) &ch_ContextCharacters + 0x80); p += 4) {
 						if (n >= 6)
 							break;
 						player = *(Player**) p;
@@ -125,7 +125,7 @@ int __cdecl d2_RunTaschendiebstahlDialog(int unused, char* param)
 						cm_SendCopyEntityData(&pkt);
 						d3snd_PlayWorkerOrderVoice();
 						count = 0;
-						for (p = (char*) &g_7e4260; (int) p < ((int) &g_7e4260 + 0x80); p += 4) {
+						for (p = (char*) &ch_ContextCharacters; (int) p < ((int) &ch_ContextCharacters + 0x80); p += 4) {
 							player = *(Player**) p;
 							if (player != 0 && player->x188 != 0)
 								count++;
@@ -140,7 +140,7 @@ int __cdecl d2_RunTaschendiebstahlDialog(int unused, char* param)
 				else {
 					flag = 1;
 					d2_DialogCloseRequested = 2;
-					for (p = (char*) &g_7e4260; (int) p < ((int) &g_7e4260 + 0x80); p += 4) {
+					for (p = (char*) &ch_ContextCharacters; (int) p < ((int) &ch_ContextCharacters + 0x80); p += 4) {
 						player = *(Player**) p;
 						if (player != 0 && player->x188 != 0)
 							he_AssignActionSlot(0, 0, *(unsigned short*) player, dlg2);

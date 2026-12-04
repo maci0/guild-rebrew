@@ -28,7 +28,7 @@ typedef struct AM_METHOD_DATA {
 
 extern VFS_DIR* vfs_RootDir;
 extern AM_METHOD_DATA am_Methods[];
-extern char* g_77481c;
+extern char* am_MethodInitScriptBuffer;
 
 void* __cdecl vfs_Tfopen(const char* name, const char* mode, VFS_DIR* root);
 unsigned int __cdecl vfs_fwrite(void* data, int size, int count, char* f);
@@ -50,21 +50,21 @@ int __cdecl am_InitMethods(void)
 	count = 0x49;
 	memset(am_Methods, 0, sizeof(AM_METHOD_DATA) * 0x49);
 	sig = 0x6144466e;
-	if (g_77481c != 0) {
+	if (am_MethodInitScriptBuffer != 0) {
 		nmeth = 0x49;
 		GetModuleFileNameA((HMODULE) main_Instance, am_MethodIniPath, 0x104);
 		strrchr(am_MethodIniPath, '\\')[1] = 0;
 		strcat(am_MethodIniPath, "ai_method_addon.ini");
-		if (am_RegisterGameMethods(g_77481c) == 0) {
+		if (am_RegisterGameMethods(am_MethodInitScriptBuffer) == 0) {
 			goto bad;
 		}
-		if (ai_RegisterGraveyardMethods(g_77481c) == 0) {
+		if (ai_RegisterGraveyardMethods(am_MethodInitScriptBuffer) == 0) {
 			goto bad;
 		}
-		if (ai_RegisterDomizilMethods(g_77481c) == 0) {
+		if (ai_RegisterDomizilMethods(am_MethodInitScriptBuffer) == 0) {
 			goto bad;
 		}
-		if (ai_RegisterSocialMethods(g_77481c) == 0) {
+		if (ai_RegisterSocialMethods(am_MethodInitScriptBuffer) == 0) {
 			goto bad;
 		}
 		f = vfs_Tfopen("/gamedata/ai/ai_data_2.dfn", "wb", vfs_RootDir);
@@ -156,19 +156,19 @@ int __cdecl am_InitMethods(void)
 	if (f == 0) {
 		goto bad;
 	}
-	if (am_RegisterGameMethods(g_77481c) == 0) {
+	if (am_RegisterGameMethods(am_MethodInitScriptBuffer) == 0) {
 		CloseVfsStream(f);
 		goto bad;
 	}
-	if (ai_RegisterGraveyardMethods(g_77481c) == 0) {
+	if (ai_RegisterGraveyardMethods(am_MethodInitScriptBuffer) == 0) {
 		CloseVfsStream(f);
 		goto bad;
 	}
-	if (ai_RegisterDomizilMethods(g_77481c) == 0) {
+	if (ai_RegisterDomizilMethods(am_MethodInitScriptBuffer) == 0) {
 		CloseVfsStream(f);
 		goto bad;
 	}
-	if (ai_RegisterSocialMethods(g_77481c) == 0) {
+	if (ai_RegisterSocialMethods(am_MethodInitScriptBuffer) == 0) {
 		CloseVfsStream(f);
 		goto bad;
 	}

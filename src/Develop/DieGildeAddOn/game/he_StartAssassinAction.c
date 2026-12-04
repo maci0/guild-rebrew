@@ -14,7 +14,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-extern char g_6a7e18[];
+extern char str_ASSASSIN[];
 
 char* __cdecl he_StartHandlungSearch(int, ...);
 char* __cdecl he_fn_Handlung(void);
@@ -46,6 +46,6 @@ void __cdecl he_StartAssassinAction(char* u)
 	*(pos14_7f4c00*) (u + 0x44) = gm_GameTime;
 	*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
-	((HE_ACTION_RECORD*) u)->f_cc.s32 = cm_SendAllocCharacter(0xd, ((HE_ACTION_RECORD*) u)->f_b0, -1, 0x2d, 0, 0, g_6a7e18);
+	((HE_ACTION_RECORD*) u)->f_cc.s32 = cm_SendAllocCharacter(0xd, ((HE_ACTION_RECORD*) u)->f_b0, -1, 0x2d, 0, 0, str_ASSASSIN);
 	((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(0, u);
 }

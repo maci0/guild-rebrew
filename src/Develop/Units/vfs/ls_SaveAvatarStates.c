@@ -20,10 +20,10 @@ int __cdecl ls_SaveAvatarStates(int stream)
 		return 0;
 	}
 	for (i = 0; i < n; i++) {
-		if (!vfs_fwrite((char*) g_68e020 + i * 244, 4, 1, stream)) {
+		if (!vfs_fwrite((char*) gm_PresetCharacterSlots + i * 244, 4, 1, stream)) {
 			return 0;
 		}
-		if (!vfs_fwrite((char*) g_68e020 + 0xf2 + i * 244, 1, 1, stream)) {
+		if (!vfs_fwrite((char*) gm_PresetCharacterSlots + 0xf2 + i * 244, 1, 1, stream)) {
 			return 0;
 		}
 	}

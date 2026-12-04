@@ -49,7 +49,7 @@ extern int ai_ResourceCount;			/* resource entry count */
 extern char g_100b0e8[];
 extern int ai_MeisterDebugState;			/* owner production building */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_100dc3c;
+extern int ai_MeisterDebugProdCount;
 extern int ai_TrackedGoodPlanCounts[];
 extern int* g_100dc48;
 extern unsigned short gm_GameTimeHour;
@@ -309,25 +309,25 @@ after_start:
 		}
 	}
 
-	if (ai_MeisterDebugState == e->root && g_100dc38 < 4) {
+	if (ai_MeisterDebugState == e->root && ai_TrackedGoodPlanCount < 4) {
 		i = 0;
 		do {
 			if (ai_ProductionGoodsCount <= i) {
 				break;
 			}
-			memcpy((char*) WORKSHOP_GOODS_SNAPSHOT + g_100dc38 * 0x58, &ai_ProductionGoodsPlans[i], 0x58);
+			memcpy((char*) WORKSHOP_GOODS_SNAPSHOT + ai_TrackedGoodPlanCount * 0x58, &ai_ProductionGoodsPlans[i], 0x58);
 			for (k = 0; k < 4; k++) {
 				id = *(int*) ((char*) &ai_ProductionGoodsPlans[i] + 4 + k * 4);
 				if (id >= 0) {
 					memcpy((char*) WORKSHOP_RESOURCE_SNAPSHOT +
-						   (ai_TrackedGoodPlanCounts[g_100dc38] + g_100dc38 * 4) * 0x40,
+						   (ai_TrackedGoodPlanCounts[ai_TrackedGoodPlanCount] + ai_TrackedGoodPlanCount * 4) * 0x40,
 					       (char*) WORKSHOP_RESOURCE_BASE + id * 0x40, 0x40);
-					ai_TrackedGoodPlanCounts[g_100dc38]++;
+					ai_TrackedGoodPlanCounts[ai_TrackedGoodPlanCount]++;
 				}
 			}
-			g_100dc38++;
+			ai_TrackedGoodPlanCount++;
 			i++;
-		} while (g_100dc38 < 4);
+		} while (ai_TrackedGoodPlanCount < 4);
 	}
 
 	ai_CancelBlockedActions(e, 4);
@@ -363,7 +363,7 @@ after_start:
 		built++;
 	}
 	if (ai_MeisterDebugState == e->root) {
-		g_100dc34 = built;
+		ai_MeisterHelperCount = built;
 	}
 
 	n = 0;
@@ -399,9 +399,9 @@ after_start:
 		} else {
 			continue;
 		}
-		if (ai_MeisterDebugState == e->root && g_100dc3c < 4) {
-			memcpy((char*) WORKSHOP_DISPATCH_SNAPSHOT + g_100dc3c * 0x58, prod, 0x58);
-			g_100dc3c++;
+		if (ai_MeisterDebugState == e->root && ai_MeisterDebugProdCount < 4) {
+			memcpy((char*) WORKSHOP_DISPATCH_SNAPSHOT + ai_MeisterDebugProdCount * 0x58, prod, 0x58);
+			ai_MeisterDebugProdCount++;
 		}
 	}
 	ai_MeisterCollectTrans(e);

@@ -68,7 +68,7 @@ void __cdecl d2_ShowMemoryStats(void)
 		total += v;
 		io_AppendText((char*) ((int) s_6ab748), v);
 		n = 0;
-		for (p = g_1042320; p != g_1052a40; p = *(char**) (p + 0x160)) {
+		for (p = g_1042320; p != d3_AnimListSentinel; p = *(char**) (p + 0x160)) {
 			n += d3_GetAnimSize(p);
 		}
 		io_AppendText((char*) ((int) s_6ab728), n);

@@ -1,5 +1,5 @@
 #include "Develop/Units/d3/client_scene_resources.h"
-extern unsigned int g_fb91a8;
+extern unsigned int d3_TextureCount;
 void __cdecl d3_ReleaseSceneResourceData(SCENE_RESOURCE*);
 
 /* ADDRESS: GOLD 0x0045fbb0 */
@@ -44,5 +44,5 @@ void __cdecl d3_ReleaseSceneResourceRef(SCENE_RESOURCE* p)
             d3_ReleaseSceneResourceData(p);
     }
     p->level = 0;
-    --g_fb91a8;
+    --d3_TextureCount;
 }

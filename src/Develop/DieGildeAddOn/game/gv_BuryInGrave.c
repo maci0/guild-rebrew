@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* lpGebaeudePROT;
 extern char* gm_CityEntity;
-extern int g_6652f8[];
+extern int gm_PowerOfTwoMasks[];
 extern int gm_GameTime;
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -63,7 +63,7 @@ int __cdecl gv_BuryInGrave(char* e)
 		return -7;
 	}
 	base = (int*) slot->f_10;
-	n = g_6652f8[slot_index];
+	n = gm_PowerOfTwoMasks[slot_index];
 	best = base;
 	cur = base;
 	for (i = 0; i < n; i++, cur += 0x11) {

@@ -4,7 +4,7 @@
 
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_10425a0[];
+extern float d3_FrustumCornerRays[];
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
@@ -166,7 +166,7 @@ float __cdecl d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot
 	plane[3][3] = plane[3][2]*t[2] + plane[3][1]*t[1] + plane[3][0]*t[0];
 	mn = MIN(plane[0][3], MIN(plane[1][3], MIN(plane[2][3], plane[3][3])));
 	best = 1e10;
-	tp = g_10425a0;
+	tp = d3_FrustumCornerRays;
 	for (j = 0; j < 5; j++) {
 		for (i = 0; i < 4; i++) {
 			d = plane[i][0]*tp[0] + plane[i][2]*tp[2] + tp[1]*plane[i][1];

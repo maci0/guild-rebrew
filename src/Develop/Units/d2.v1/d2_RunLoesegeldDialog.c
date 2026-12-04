@@ -16,8 +16,8 @@ extern int g_14aba48;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern double dbl_0_75;
-extern double g_665fc0;
-extern char g_6ab2e0[];
+extern double dbl_1600000_0;
+extern char str_locations_diebesgilde_diebesgilde_loesegeld[];
 
 int __cdecl d2_CheckOwnerBlocked(char*);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
@@ -55,9 +55,9 @@ void __cdecl d2_FreeWindowSlot(int);
 #else
 #define RANSOM_MISSING ((char*) g_14aba40)
 #define RANSOM_NO_ACTION ((char*) g_14aba48)
-#define RANSOM_FORM g_6ab2e0
+#define RANSOM_FORM str_locations_diebesgilde_diebesgilde_loesegeld
 #define RANSOM_OFFSET dbl_0_75
-#define RANSOM_LIMIT g_665fc0
+#define RANSOM_LIMIT dbl_1600000_0
 #define RANSOM_ENTITY_ID(i) (*(int*) (gm_EntityIdField + (i) * 0x21c))
 #define RANSOM_DELTA_BASE cm_PacketDeltaBase
 #endif

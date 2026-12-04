@@ -16,10 +16,10 @@ typedef struct D2_WIN {
 	int slot;
 	char pad270[0x3c4 - 0x270];
 } D2_WIN;
-extern short g_1040494;
+extern short d2_ViewportWidth;
 #define D2_FORM_STRIDE 684
 #else
-extern int g_1040494;
+extern int d2_ViewportWidth;
 #define D2_FORM_STRIDE 700
 #endif
 extern D2_FORM_RECORD d2_Forms[];
@@ -58,8 +58,8 @@ int __cdecl d2_OpenObjektUpgradeTooltip(int id)
 	dlg = d2_LoadForm(0, 0, "ToolTip\\ToolTip_Objekte_Upgrades");
 	d2_CenterDialogWindows(dlg);
 	p = &((D2_WIN*)d2_Windows)[*(int*) (((char*)d2_Forms) + dlg * D2_FORM_STRIDE + 4)];
-	if (p->left + p->width > g_1040494 - 16) {
-		d2_PositionControl(g_1040494 - p->width - 16, p->top, p->slot);
+	if (p->left + p->width > d2_ViewportWidth - 16) {
+		d2_PositionControl(d2_ViewportWidth - p->width - 16, p->top, p->slot);
 	}
 	d2_SetForm(0, 2);
 	d2_AddElementToWindow(0, 0, id + 0xdf, d2_CurrentWindowId);

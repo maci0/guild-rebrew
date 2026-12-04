@@ -18,7 +18,7 @@ void __cdecl cut_FinishPotThrow(char* e)
 	char* q;
 
 	o = *(char**) (e + 0x17c);
-	if (*(int*) (((char*)cut_ActivePlayerEntity) + 4) == g_68b79c) {
+	if (*(int*) (((char*)cut_ActivePlayerEntity) + 4) == cut_CombatActive) {
 		q = gm_FindEntityActiveItem(o);
 		if (q != 0) {
 			int v = -1;

@@ -20,24 +20,22 @@ typedef struct {
 	char pad280[0x3cc - 0x280];
 } Window;
 
-extern int g_774818;
-extern unsigned char g_77534c;
+extern int main_SoundEnabledInitFlag;
+extern unsigned char main_ResolutionIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_6a3550[];
+extern char str_project_game[];
 #include "Develop/client_types.h"
 extern Page_1038144 d2_FormPageWindows[];
 extern Win_1015f40 d2_Windows[0x60];
-extern int d2_ScreenHeight;
-extern int g_1040494;
 extern char g_7e25a0[];
-extern char* g_7747b8;
-extern char g_7e2080[];
-extern int g_774820;
-extern int g_774824;
-extern char g_7e23e0[];
-extern char g_774944;
-extern int g_67a590;
-extern unsigned int g_67a0d8;
+extern char* d3snd_SystemSampleBank;
+extern char main_IniDirPath[];
+extern int ahm_ReloadProtoParam;
+extern int ahm_ReloadProtoFlag;
+extern char d2_MenuPlayerSetup[];
+extern char main_WindowActivated;
+extern int d3e_EventHandlerResolver;
+extern unsigned int d3_AnimCacheBudget;
 
 void __cdecl txt_OpenText(char*, int);
 int __cdecl txt_LoadTextFileDefinition(char*);
@@ -186,8 +184,8 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 	GetPrivateProfileStringA("General", "Language", "german", main_IniLanguage, 0x40, (char*) 0x7e22c0);
 	main_SetLanguageByName(main_IniLanguage);
 	main_ShowIntroFlag = GetPrivateProfileIntA("General", "show_intro", 0, (char*) 0x7e22c0);
-	g_77534c = GetPrivateProfileIntA("Gfx", "cur_res", 0, (char*) 0x7e22c0);
-	i = g_77534c;
+	main_ResolutionIndex = GetPrivateProfileIntA("Gfx", "cur_res", 0, (char*) 0x7e22c0);
+	i = main_ResolutionIndex;
 	q = (char*) 0x6acf68 + i * 8;
 	*(int*) 0x6acf80 = *(int*) q;
 	*(int*) 0x6acf84 = *(int*) (q + 4);

@@ -13,8 +13,8 @@ typedef struct {
 
 extern float flt_0_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_665bf0;
-extern double g_664f18;
+extern float flt_0_07;
+extern double dbl_0_07;
 
 int __cdecl gm_AccumulateTyped2(Entity*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -43,8 +43,8 @@ int __cdecl gm_CheckAndCollectEntityDebt(Entity* e, int extra)
 		}
 		return 0;
 	}
-	amount = (g_665bf0 * d);
-	if (!(abs(v) / d > g_664f18)) {
+	amount = (flt_0_07 * d);
+	if (!(abs(v) / d > dbl_0_07)) {
 		return 0;
 	}
 	io_FormatTextBuffer(msg, 0x42c3);

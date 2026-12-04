@@ -6,8 +6,8 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char g_699874[];
-extern char g_6a6b70[];
+extern char str_NACHRICHTEN_HS_30[];
+extern char str_InitBetrieb[];
 
 char* __cdecl cm_GetCommandResult(int);
 BUILDING_RECORD* __cdecl gm_SearchTable67(int);
@@ -52,13 +52,13 @@ void __cdecl he_RunInitBetrieb(char* u)
 		if (h != 0) {
 			if (h->entity_state == 6 || h->entity_state == 7) {
 				io_FormatTextBuffer(text, 0x17e6, t, *(unsigned short*) p, ((HE_ACTION_RECORD*) u)->f_bc);
-				he_MessageBoxQuickjump(h->entity_id, -1, text, 0, 0x5ec, t->entity_id.s32, -1, 0, g_699874);
+				he_MessageBoxQuickjump(h->entity_id, -1, text, 0, 0x5ec, t->entity_id.s32, -1, 0, str_NACHRICHTEN_HS_30);
 			}
 			cm_RequestMoveCredits(h->entity_id, -1, gm_ActiveTownIndex, ((HE_ACTION_RECORD*) u)->f_bc);
 		}
 		cm_SendSetGebBesitzer(t->entity_id.s32, *(int*) (p + 4), *(int*) (p + 4));
 		if (he_GetEntityReturnTarget(p, &site, &target) != 0) {
-			ch_StartMovement(*(int*) (p + 4), site, target, 0, 0, g_6a6b70);
+			ch_StartMovement(*(int*) (p + 4), site, target, 0, 0, str_InitBetrieb);
 		}
 	case -2:
 	case -1:

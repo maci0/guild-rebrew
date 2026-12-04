@@ -12,7 +12,7 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern int gm_CityEntity;
-extern char g_6a5998[];
+extern char str_stammtisch_clear_HE[];
 
 void __cdecl he_FreeAction(char*);
 int __cdecl cm_GetCommandStatus(int);
@@ -109,9 +109,9 @@ void __cdecl he_RunElectionCampaign(char* action)
         loc[0] = 0x636c6572;
         loc[1] = none;
         loc[2] = *(int*) (action + 1);
-        cm_SendLogAction(g_6a5998);
+        cm_SendLogAction(str_stammtisch_clear_HE);
         cm_RequestJoinLeaveElection(loc);
-        cm_SendTraceEnd(g_6a5998);
+        cm_SendTraceEnd(str_stammtisch_clear_HE);
         *(int*) (o + 0xc0) = *(int*) (o + 0xc0) + 1;
     }
     *(pos14_7f4c00*) (o + 0x52) = gm_GameTime;

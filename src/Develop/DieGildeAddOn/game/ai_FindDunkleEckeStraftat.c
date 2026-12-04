@@ -1,6 +1,6 @@
 extern char gm_GameTimeHour[];
-extern float g_662b10;
-extern float g_6628cc;
+extern float flt_0_05;
+extern float flt_0_5;
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 typedef struct Rec18 {
@@ -90,12 +90,12 @@ int __cdecl ai_FindDunkleEckeStraftat(unsigned short* subject, Blk24* firstMessa
 						if (gm_GetStraftatEvidenceOffer(*(unsigned int*) (obj + 0x1c + i * 4),
 								 (void*) ((unsigned int) *(unsigned short*) (ent + 0x27) * 0x21c + ((int) &gm_GameTimeHour + 0x9c)),
 								 &val, &out2, &out1) != 0 &&
-						    !((float) total * *&g_662b10 < (float) val)) {
+						    !((float) total * *&flt_0_05 < (float) val)) {
 							amt_GetRoleTemplate(*(unsigned char*) ((out2 & 0xffff) * 0x21c + ((int) &gm_GameTimeHour + 0x202)), &rec);
 							if (gm_RandomMod(0xc) > (unsigned short) rec.x8) {
 								return 0;
 							}
-							if ((float) gm_RandomFloat01() < *&g_6628cc) {
+							if ((float) gm_RandomFloat01() < *&flt_0_5) {
 								memset(firstMessage, 0, 0x18);
 								memset(secondMessage, 0, 0x18);
 							} else {

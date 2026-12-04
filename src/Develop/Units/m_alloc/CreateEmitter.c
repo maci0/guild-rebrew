@@ -28,7 +28,7 @@ struct EMITTER_CONFIG {
 	unsigned char pada1[3];
 };
 
-extern EMITTER_CONFIG g_14cfb60;
+extern EMITTER_CONFIG evt_DefaultEmitterConfig;
 extern int d3_BasisUpX;
 extern int d3_BasisUpY;
 extern int d3_BasisUpZ;
@@ -53,7 +53,7 @@ void __cdecl CreateEmitter(union word4 u, int* emitterKind, int* count, int* sca
 
 	len = 0xa4;
 	__asm {
-		mov edi, offset g_14cfb60
+		mov edi, offset evt_DefaultEmitterConfig
 		mov ebx, len
 		xor eax, eax
 		lea ecx, [edi+edi*2]
@@ -69,28 +69,28 @@ void __cdecl CreateEmitter(union word4 u, int* emitterKind, int* count, int* sca
 		add ecx, ebx
 		rep stosb
 	}
-	g_14cfb60.head = *u.p;
-	g_14cfb60.f10 = 10.0f;
-	g_14cfb60.f50 = 50.0f;
-	g_14cfb60.f30 = 30.0f;
-	g_14cfb60.v60 = d3_BasisUpX;
-	g_14cfb60.v64 = d3_BasisUpY;
-	g_14cfb60.v68 = d3_BasisUpZ;
-	g_14cfb60.one = 1.0f;
-	g_14cfb60.f255 = 255.0f;
-	g_14cfb60.n14 = 0x14;
-	g_14cfb60.na0 = 0xa0;
-	g_14cfb60.nb4 = 0xb4;
-	g_14cfb60.b9e = 0xff;
-	g_14cfb60.b9d = 0xff;
-	g_14cfb60.b9c = 0xff;
-	g_14cfb60.b9f = 0;
-	g_14cfb60.flags |= 0x20;
+	evt_DefaultEmitterConfig.head = *u.p;
+	evt_DefaultEmitterConfig.f10 = 10.0f;
+	evt_DefaultEmitterConfig.f50 = 50.0f;
+	evt_DefaultEmitterConfig.f30 = 30.0f;
+	evt_DefaultEmitterConfig.v60 = d3_BasisUpX;
+	evt_DefaultEmitterConfig.v64 = d3_BasisUpY;
+	evt_DefaultEmitterConfig.v68 = d3_BasisUpZ;
+	evt_DefaultEmitterConfig.one = 1.0f;
+	evt_DefaultEmitterConfig.f255 = 255.0f;
+	evt_DefaultEmitterConfig.n14 = 0x14;
+	evt_DefaultEmitterConfig.na0 = 0xa0;
+	evt_DefaultEmitterConfig.nb4 = 0xb4;
+	evt_DefaultEmitterConfig.b9e = 0xff;
+	evt_DefaultEmitterConfig.b9d = 0xff;
+	evt_DefaultEmitterConfig.b9c = 0xff;
+	evt_DefaultEmitterConfig.b9f = 0;
+	evt_DefaultEmitterConfig.flags |= 0x20;
 	/* Blend bit 0 of byte 2 with *tagFlag, then set bit 1. The xor form keeps
 	 * the old byte in al so it cannot rise above the 0xff stores. */
 	u.b[2] = (((u.b[2] ^ *tagFlag) & 1) ^ u.b[2]);
 	u.b[2] = (u.b[2] | 2);
 	u.b[0] = *tagLow;
-	d3_CreateParticleEmitter(*emitterKind, d3_ZeroVec4, *count, *parentNode, u.bits, *scale, &g_14cfb60);
+	d3_CreateParticleEmitter(*emitterKind, d3_ZeroVec4, *count, *parentNode, u.bits, *scale, &evt_DefaultEmitterConfig);
 }
 #pragma optimize("", on)

@@ -2,10 +2,10 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/Units/d3/d3_object.h"
-extern int g_6f2688;
-extern char** g_6f5308;
-extern int g_774a40;
-extern char** g_779148;
+extern int d3_PrefixObjectCount;
+extern char** d3_PrefixObjectList;
+extern int d3_PrefixObjectCount;
+extern char** d3_PrefixObjectList;
 extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -31,11 +31,11 @@ void __cdecl d3_CollectUnusedSceneObjects(int a1, char** list)
 	BUILDING_RECORD* p;
 	char* q;
 
-	g_6f2688 = 0;
-	g_6f5308 = list;
-	d3_VisitSceneObjectsUntilStopped((int) g_5fb5b0, 0, 0x180, (void*) d3_CollectPrefixSceneObjects, a1);
-	for (i = 0; i < g_6f2688; i++) {
-		e = g_6f5308[i];
+	d3_PrefixObjectCount = 0;
+	d3_PrefixObjectList = list;
+	d3_VisitSceneObjectsUntilStopped((int) d3_ActiveScene, 0, 0x180, (void*) d3_CollectPrefixSceneObjects, a1);
+	for (i = 0; i < d3_PrefixObjectCount; i++) {
+		e = d3_PrefixObjectList[i];
 		if (e == 0) {
 			continue;
 		}
@@ -48,7 +48,7 @@ void __cdecl d3_CollectUnusedSceneObjects(int a1, char** list)
 				if (q != 0) {
 					d3_TransformPoint(q, q + 0x4c, pb);
 					if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {
-						g_6f5308[i] = 0;
+						d3_PrefixObjectList[i] = 0;
 						break;
 					}
 				}
@@ -64,7 +64,7 @@ void __cdecl d3_CollectUnusedSceneObjects(int a1, char** list)
 					if (q != 0) {
 						d3_TransformPoint(q, q + 0x4c, pb);
 						if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {
-							g_6f5308[i] = 0;
+							d3_PrefixObjectList[i] = 0;
 							goto next;
 						}
 					}
@@ -88,11 +88,11 @@ void __cdecl d3_CollectUnusedSceneObjects(int a1, char** list)
 	BUILDING_RECORD* p;
 	char* q;
 
-	g_774a40 = 0;
-	g_779148 = list;
+	d3_PrefixObjectCount = 0;
+	d3_PrefixObjectList = list;
 	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x180, (void*) d3_CollectPrefixSceneObjects, a1);
-	for (i = 0; i < g_774a40; i++) {
-		e = g_779148[i];
+	for (i = 0; i < d3_PrefixObjectCount; i++) {
+		e = d3_PrefixObjectList[i];
 		if (e == 0) {
 			continue;
 		}
@@ -105,7 +105,7 @@ void __cdecl d3_CollectUnusedSceneObjects(int a1, char** list)
 				if (q != 0) {
 					d3_TransformPoint(q, q + 0x4c, pb);
 					if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {
-						g_779148[i] = 0;
+						d3_PrefixObjectList[i] = 0;
 						break;
 					}
 				}
@@ -121,7 +121,7 @@ void __cdecl d3_CollectUnusedSceneObjects(int a1, char** list)
 					if (q != 0) {
 						d3_TransformPoint(q, q + 0x4c, pb);
 						if (CompareVector3WithinTolerance(pb, pa, 100.0f)) {
-							g_779148[i] = 0;
+							d3_PrefixObjectList[i] = 0;
 							goto next;
 						}
 					}

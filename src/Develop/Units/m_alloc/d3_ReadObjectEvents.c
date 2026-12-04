@@ -1,7 +1,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 typedef int (__cdecl* fcn_0043b7b0_f)(char*, int, char*);
 
-extern int g_67a590;
+extern int d3e_EventHandlerResolver;
 
 #ifdef REBREW_GOLD
 int __cdecl vfs_ReadDword(void* a, void* b);
@@ -31,7 +31,7 @@ void __cdecl d3_ReadObjectEvents(void* r, char* o)
 		id = d3_FindSceneEventId(name);
 		vfs_ReadCString(r, val);
 		if (o != 0) {
-			d3_SetObjectEvent(o, id, (*(fcn_0043b7b0_f*)&g_67a590)(o, id, val), val);
+			d3_SetObjectEvent(o, id, (*(fcn_0043b7b0_f*)&d3e_EventHandlerResolver)(o, id, val), val);
 		}
 	}
 }

@@ -2,7 +2,7 @@
 typedef Card_1007ce0 Card;
 // SIZE 0x10
 
-extern Card_1007ce0 g_1007ce0[24];
+extern Card_1007ce0 gm_CardGameSlots[24];
 
 /* ADDRESS: GOLD 0x004a7650 */
 /* ADDRESS: GOLDTL 0x004a7770 */
@@ -21,7 +21,7 @@ int __cdecl gm_FindCardRankGroup(int* h, int requireOwner, int skip, int* out)
 		for (g = 0; g < 6; g++) {
 			c = 0;
 			for (j = 0; j < 4; j++) {
-				if (g_1007ce0[g * 4 + j].count == k && (!requireOwner || g_1007ce0[g * 4 + j].owner != 0)) {
+				if (gm_CardGameSlots[g * 4 + j].count == k && (!requireOwner || gm_CardGameSlots[g * 4 + j].owner != 0)) {
 					c++;
 				}
 			}

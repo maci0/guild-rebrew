@@ -8,7 +8,7 @@ typedef struct Slot {
 // SIZE 0x44
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_680ae0[]; /* hst_ParseText_Fake_2nd_Pass() failed: Syntax Error in Label %i < %s > */
+extern char str_hst_ParseText_Fake_2nd_Pass_failed_Syntax_Er[]; /* hst_ParseText_Fake_2nd_Pass() failed: Syntax Error in Label %i < %s > */
 
 int __cdecl sprintf(char*, const char*, ...);
 Slot* __cdecl hst_ParseCommandline_1st_Pass(int id);
@@ -130,7 +130,7 @@ int __cdecl hst_ParseText_Fake_2nd_Pass(char* out, int id)
 				*p++ = c;
 				s++;
 				if (dashes > 2) {
-					sprintf(msg, g_680ae0, id - hst_HistoryTextBase - 1, work.label);
+					sprintf(msg, str_hst_ParseText_Fake_2nd_Pass_failed_Syntax_Er, id - hst_HistoryTextBase - 1, work.label);
 					return 0;
 				}
 				continue;
@@ -142,7 +142,7 @@ int __cdecl hst_ParseText_Fake_2nd_Pass(char* out, int id)
 			}
 			if (dashes == 2) {
 				if (isdigit(c) == 0) {
-					sprintf(msg, g_680ae0, id - hst_HistoryTextBase - 1, work.label);
+					sprintf(msg, str_hst_ParseText_Fake_2nd_Pass_failed_Syntax_Er, id - hst_HistoryTextBase - 1, work.label);
 					return 0;
 				}
 				while (isdigit(*s) && *s != 0) {
@@ -186,7 +186,7 @@ int __cdecl hst_ParseText_Fake_2nd_Pass(char* out, int id)
 	}
 	if (in_label != 0 && dashes < 2) {
 syntax_error:
-		sprintf(msg, g_680ae0, id - hst_HistoryTextBase - 1, work.label);
+		sprintf(msg, str_hst_ParseText_Fake_2nd_Pass_failed_Syntax_Er, id - hst_HistoryTextBase - 1, work.label);
 		return 0;
 	}
 	if (in_label == 1 && dashes == 2) {

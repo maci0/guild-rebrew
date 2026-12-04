@@ -1,6 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
-extern Anim_100e7a0 g_100e7a0[0x30];
+extern Anim_100e7a0 d2_AnimationSlots[0x30];
 /* SIZE 0x2f4, g_1015ea0 entries */
 typedef struct {
 	char p00[0x10];
@@ -72,7 +72,7 @@ void __cdecl d2_PositionControl(int a1, int a2, int index)
 		e->clip_top = 0;
 		e->clip_bottom = d2_ScreenHeight;
 		e->clip_left = 0;
-		e->clip_right = g_1040494;
+		e->clip_right = d2_ViewportWidth;
 	} else {
 		e->clip_top = a2;
 		e->clip_bottom = a2 + e->height;
@@ -101,15 +101,15 @@ void __cdecl d2_PositionControl(int a1, int a2, int index)
 
 
 		e->clip_right = t;
-		if (t >= g_1040494) {
-			t = g_1040494;
+		if (t >= d2_ViewportWidth) {
+			t = d2_ViewportWidth;
 		}
 		e->clip_right = t;
 	}
 	switch (kind) {
 	case 4:
-		*(unsigned short *) ((char*) g_100e7a0 + 0xe + e->value_088 * 20) = e->x;
-		*(unsigned short *) ((char*) g_100e7a0 + 0x10 + e->value_088 * 20) = e->y;
+		*(unsigned short *) ((char*) d2_AnimationSlots + 0xe + e->value_088 * 20) = e->x;
+		*(unsigned short *) ((char*) d2_AnimationSlots + 0x10 + e->value_088 * 20) = e->y;
 		break;
 	case 0x40:
 		w = &d2_Windows[e->value_088];
@@ -117,8 +117,8 @@ void __cdecl d2_PositionControl(int a1, int a2, int index)
 		yo = w->y;
 		w->x = a1;
 		w->y = a2;
-		if (e->clip_right > g_1040494) {
-			e->clip_right = g_1040494;
+		if (e->clip_right > d2_ViewportWidth) {
+			e->clip_right = d2_ViewportWidth;
 		}
 		if (e->clip_bottom > d2_ScreenHeight) {
 			e->clip_bottom = d2_ScreenHeight;

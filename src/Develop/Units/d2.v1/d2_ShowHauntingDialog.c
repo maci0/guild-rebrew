@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/game/he_message_88.h"
-extern char g_6a96d8[];
+extern char str_Locations_Friedhof_Friedhof[];
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern int d2_CurrentWindowId;
@@ -86,7 +86,7 @@ int __cdecl d2_ShowHauntingDialog(char* subject)
 		return d3_EndCameraAndUiMode();
 	}
 	d2_InitPlayerBar(subject, 0);
-	h = d2_LoadForm(0, 0, (char*) &g_6a96d8);
+	h = d2_LoadForm(0, 0, (char*) &str_Locations_Friedhof_Friedhof);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);

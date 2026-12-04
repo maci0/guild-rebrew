@@ -1,7 +1,7 @@
 #include <string.h>
 
-extern int g_6b5d54;
-extern int g_6b5da8;
+extern int d3snd_AmbientVoiceSlotA;
+extern int d3snd_AmbientVoiceSlotB;
 extern char str_6776b8[];
 
 int __cdecl d3snd_GetObjectVoiceStatus(char*);
@@ -12,8 +12,8 @@ int __cdecl sb_PrepareVoice(int, char*);
 /* Native Gold ambient slots, handles, sample names and direct callees. */
 #define D3_AMBIENT_SLOT_A 0x631148
 #define D3_AMBIENT_SLOT_B 0x63119c
-#define g_6b5d54 (*(int*)0x63117c)
-#define g_6b5da8 (*(int*)0x6311d0)
+#define d3snd_AmbientVoiceSlotA (*(int*)0x63117c)
+#define d3snd_AmbientVoiceSlotB (*(int*)0x6311d0)
 #define str_6776b8 ((char*)0x5f38d8)
 void __cdecl d3snd_SetVoiceFlag0x10(int*, int);
 #define fcn_004225e0(voice, enabled) d3snd_SetVoiceFlag0x10((int*)(voice), enabled)
@@ -35,17 +35,17 @@ unsigned int __cdecl d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 	switch (which) {
 	case 1:
 		if (!d3snd_GetObjectVoiceStatus((char*) D3_AMBIENT_SLOT_A)) {
-			if (g_6b5d54 != 0) {
-				fcn_004225e0(g_6b5d54, 0);
+			if (d3snd_AmbientVoiceSlotA != 0) {
+				fcn_004225e0(d3snd_AmbientVoiceSlotA, 0);
 			}
-			g_6b5d54 = sb_PrepareVoice(0, (str_6776b8 + sampleIndex * 0x19));
-			if (g_6b5d54 == 0 || *(int*) (g_6b5d54 + 4) == 0) {
+			d3snd_AmbientVoiceSlotA = sb_PrepareVoice(0, (str_6776b8 + sampleIndex * 0x19));
+			if (d3snd_AmbientVoiceSlotA == 0 || *(int*) (d3snd_AmbientVoiceSlotA + 4) == 0) {
 				*cacheSlot = 0;
 				goto done;
 			}
-			fcn_004225e0(g_6b5d54, 1);
+			fcn_004225e0(d3snd_AmbientVoiceSlotA, 1);
 			strncpy((char*) D3_AMBIENT_SLOT_A,
-				(char*) (*(int*) (g_6b5d54 + 4) + 4), 0x32);
+				(char*) (*(int*) (d3snd_AmbientVoiceSlotA + 4) + 4), 0x32);
 			*cacheSlot = 0;
 			r = D3_AMBIENT_SLOT_A;
 			goto done;
@@ -64,16 +64,16 @@ unsigned int __cdecl d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 			r = D3_AMBIENT_SLOT_B;
 			goto done;
 		}
-		if (g_6b5da8 != 0) {
-			fcn_004225e0(g_6b5da8, 0);
+		if (d3snd_AmbientVoiceSlotB != 0) {
+			fcn_004225e0(d3snd_AmbientVoiceSlotB, 0);
 		}
-		g_6b5da8 = sb_PrepareVoice(0, (str_6776b8 + sampleIndex * 0x19));
-		if (g_6b5da8 == 0 || *(int*) (g_6b5da8 + 4) == 0) {
+		d3snd_AmbientVoiceSlotB = sb_PrepareVoice(0, (str_6776b8 + sampleIndex * 0x19));
+		if (d3snd_AmbientVoiceSlotB == 0 || *(int*) (d3snd_AmbientVoiceSlotB + 4) == 0) {
 			goto done;
 		}
-		fcn_004225e0(g_6b5da8, 1);
+		fcn_004225e0(d3snd_AmbientVoiceSlotB, 1);
 		strncpy((char*) D3_AMBIENT_SLOT_B,
-			(char*) (*(int*) (g_6b5da8 + 4) + 4), 0x32);
+			(char*) (*(int*) (d3snd_AmbientVoiceSlotB + 4) + 4), 0x32);
 		*cacheSlot = 1;
 		r = D3_AMBIENT_SLOT_B;
 		goto done;
@@ -86,16 +86,16 @@ unsigned int __cdecl d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 				return r;
 			}
 			if (!d3snd_GetObjectVoiceStatus((char*) D3_AMBIENT_SLOT_B)) {
-				if (g_6b5da8 != 0) {
-					fcn_004225e0(g_6b5da8, 0);
+				if (d3snd_AmbientVoiceSlotB != 0) {
+					fcn_004225e0(d3snd_AmbientVoiceSlotB, 0);
 				}
-				g_6b5da8 = sb_PrepareVoice(0, (str_6776b8 + sampleIndex * 0x19));
-				if (g_6b5da8 == 0 || *(int*) (g_6b5da8 + 4) == 0) {
+				d3snd_AmbientVoiceSlotB = sb_PrepareVoice(0, (str_6776b8 + sampleIndex * 0x19));
+				if (d3snd_AmbientVoiceSlotB == 0 || *(int*) (d3snd_AmbientVoiceSlotB + 4) == 0) {
 					goto done;
 				}
-				fcn_004225e0(g_6b5da8, 1);
+				fcn_004225e0(d3snd_AmbientVoiceSlotB, 1);
 				strncpy((char*) D3_AMBIENT_SLOT_B,
-					(char*) (*(int*) (g_6b5da8 + 4) + 4), 0x32);
+					(char*) (*(int*) (d3snd_AmbientVoiceSlotB + 4) + 4), 0x32);
 				*cacheSlot = 1;
 				r = D3_AMBIENT_SLOT_B;
 				goto done;
@@ -107,16 +107,16 @@ unsigned int __cdecl d3snd_AcquireAmbientVoice(int sampleIndex, int* cacheSlot)
 			r = D3_AMBIENT_SLOT_B;
 			goto done;
 		}
-		if (g_6b5d54 != 0) {
-			fcn_004225e0(g_6b5d54, 0);
+		if (d3snd_AmbientVoiceSlotA != 0) {
+			fcn_004225e0(d3snd_AmbientVoiceSlotA, 0);
 		}
-		g_6b5d54 = sb_PrepareVoice(0, (str_6776b8 + sampleIndex * 0x19));
-		if (g_6b5d54 == 0 || *(int*) (g_6b5d54 + 4) == 0) {
+		d3snd_AmbientVoiceSlotA = sb_PrepareVoice(0, (str_6776b8 + sampleIndex * 0x19));
+		if (d3snd_AmbientVoiceSlotA == 0 || *(int*) (d3snd_AmbientVoiceSlotA + 4) == 0) {
 			goto done;
 		}
-		fcn_004225e0(g_6b5d54, 1);
+		fcn_004225e0(d3snd_AmbientVoiceSlotA, 1);
 		strncpy((char*) D3_AMBIENT_SLOT_A,
-			(char*) (*(int*) (g_6b5d54 + 4) + 4), 0x32);
+			(char*) (*(int*) (d3snd_AmbientVoiceSlotA + 4) + 4), 0x32);
 		*cacheSlot = 0;
 		r = D3_AMBIENT_SLOT_A;
 		goto done;

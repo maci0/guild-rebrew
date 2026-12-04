@@ -6,7 +6,7 @@ typedef Slot_1043340 D3_SCENE_CONTEXT_SLOT;
 
 typedef void (__cdecl* D3_NODE_CLEANUP_FN)(char* node);
 
-extern char g_6b8018;
+extern char d3_Initialized;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern Slot_1043340 g_1043340[64];
 extern int d3_MegaCamera;
@@ -23,7 +23,7 @@ void __cdecl d3_ResetScene(void)
 	int saved;
 	int i;
 
-	if (g_6b8018 == 0) {
+	if (d3_Initialized == 0) {
 		return;
 	}
 	saved = d3_CurrentContextIndex;
@@ -34,16 +34,16 @@ void __cdecl d3_ResetScene(void)
 				d3_DisposeObject(d3_ObjectListHead);
 			}
 			d3_MegaCamera = 0;
-			while (d3_SceneRenderListHead != g_1040640) {
+			while (d3_SceneRenderListHead != d3_SceneRenderListTailSentinel) {
 				d3_FreeMeshObject(d3_SceneRenderListHead);
 			}
 			if (d3_CurrentFloor != 0) {
 				d3_ReleaseRenderDeviceContext(d3_CurrentFloor);
 				d3_CurrentFloor = 0;
 			}
-			if (g_6b89c0 != 0) {
-				d3_FreeSkyDome(g_6b89c0);
-				g_6b89c0 = 0;
+			if (d3_ActiveSky != 0) {
+				d3_FreeSkyDome(d3_ActiveSky);
+				d3_ActiveSky = 0;
 			}
 			if (*(void**) (((char*)d3_ActiveScene) + 0x3c8) != 0) {
 				m_FreeTracked(*(void**) (((char*)d3_ActiveScene) + 0x3c8));
@@ -61,9 +61,9 @@ void __cdecl d3_ResetScene(void)
 		d3_ReleaseRenderDeviceContext(d3_CurrentFloor);
 		d3_CurrentFloor = 0;
 	}
-	if (g_6b89c0 != 0) {
-		d3_FreeSkyDome(g_6b89c0);
-		g_6b89c0 = 0;
+	if (d3_ActiveSky != 0) {
+		d3_FreeSkyDome(d3_ActiveSky);
+		d3_ActiveSky = 0;
 	}
 	if (*(void**) (((char*)d3_ActiveScene) + 0x3c8) != 0) {
 		m_FreeTracked(*(void**) (((char*)d3_ActiveScene) + 0x3c8));
@@ -71,10 +71,10 @@ void __cdecl d3_ResetScene(void)
 	}
 	d3_ReleaseRenderVertexBuffer();
 	d3_InitRenderVertexBuffer();
-	while (g_1042c38 != g_1042d00) {
+	while (g_1042c38 != d3_ModelListSentinel) {
 		(*(D3_NODE_CLEANUP_FN*) (g_1042c38 + 0x1ec))(g_1042c38);
 	}
-	while (g_1042320 != g_1052a40) {
+	while (g_1042320 != d3_AnimListSentinel) {
 		d3_ReleaseAnim(g_1042320, 1);
 	}
 	d3_ShutdownTextures();

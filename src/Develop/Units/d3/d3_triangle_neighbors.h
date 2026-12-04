@@ -7,6 +7,6 @@ typedef struct {
 } D3_TRIANGLE_NEIGHBORS;
 /* SIZE 0x08 */
 
-extern D3_TRIANGLE_NEIGHBORS g_662c7c[];
+extern D3_TRIANGLE_NEIGHBORS d3_TriangleVertexNeighbors[];
 
 #endif

@@ -69,9 +69,9 @@ extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern float g_662a3c;
-extern float g_665c0c;
-extern double g_662908;
+extern float flt_0_1;
+extern float flt_9_0;
+extern double dbl_0_5;
 
 void __cdecl d2_DispatchTutorialInput(int a, int b, int c, int d);
 int __cdecl gm_GetBuildingTypeCategory(int a);
@@ -215,8 +215,8 @@ void __cdecl d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 			    == gm_LocalPlayerSlot) {
 				goto build_other;
 			}
-			n2 = ((double) v.len * g_662a3c
-			    - g_665c0c + 0.5);
+			n2 = ((double) v.len * flt_0_1
+			    - flt_9_0 + 0.5);
 			io_AppendText(
 			    (v.rec[0] == 0x21) ? 0x17fb : 0x17a0,
 			    ent->filter_25.u16,
@@ -236,8 +236,8 @@ void __cdecl d2_RunGebaeudeOptionenDialog(BUILDING_RECORD* ent)
 			}
 			goto after_build;
 build_other:
-			n2 = ((double) v.len * g_662a3c
-			    - g_665c0c + 0.5);
+			n2 = ((double) v.len * flt_0_1
+			    - flt_9_0 + 0.5);
 			io_AppendText(
 			    (v.rec[0] == 0x21) ? 0x17f9 : 0x179e,
 			    (int) ent, n2 + 0x17b1, n2 + 0x17bb, v.ptr);

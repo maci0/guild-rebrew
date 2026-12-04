@@ -1,7 +1,7 @@
 extern char gm_ActiveTownIndex[];
 extern float flt_0_01;
-extern float g_664150;
-extern float g_6628ac;
+extern float flt_0_015;
+extern float flt_0_02;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
@@ -58,8 +58,8 @@ int __cdecl ai_SetupSecretRoomMode2(char* actor, char* thresholdOut, char* resul
 	total = gm_CalcPersonWealth(*(unsigned short*) actor);
 	total += gm_CalcPersonWealth(target->entity_index);
 	tot[0] = ((float) total * *&flt_0_01);
-	tot[1] = ((float) total * *&g_664150);
-	tot[2] = ((float) total * *&g_6628ac);
+	tot[1] = ((float) total * *&flt_0_015);
+	tot[2] = ((float) total * *&flt_0_02);
 	if (total >= thr[2]) {
 		nv = 2;
 	} else if (total >= thr[1]) {

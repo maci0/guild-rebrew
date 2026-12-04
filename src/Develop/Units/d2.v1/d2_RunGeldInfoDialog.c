@@ -22,10 +22,10 @@ typedef struct {
 } D2_GELD_INFO_ENTITY;
 // SIZE 0x21c
 
-extern D2_GELD_INFO_TAB g_776aa0[16];
+extern D2_GELD_INFO_TAB d2_GeldInfoSlots[16];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char g_6ac820[];
+extern char str_Panel_geld_info_2[];
 extern char* d2_CurrentWindow;
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_win.h"
@@ -71,15 +71,15 @@ int __cdecl d2_RunGeldInfoDialog(void)
 	id2 = -1;
 	id3 = -1;
 	for (k = 0; k < 16; k++) {
-		g_776aa0[k].f0 = -1;
-		g_776aa0[k].fc = 0;
+		d2_GeldInfoSlots[k].f0 = -1;
+		d2_GeldInfoSlots[k].fc = 0;
 	}
 	for (k = 0; k < 9; k++) {
 		lines[k].bar = -1;
 		lines[k].btn = -1;
 		lines[k].e = 0;
 	}
-	h = d2_LoadForm(0, 0, g_6ac820);
+	h = d2_LoadForm(0, 0, str_Panel_geld_info_2);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
@@ -90,7 +90,7 @@ int __cdecl d2_RunGeldInfoDialog(void)
 	d2_SetForm(h, 5);
 	io_AppendText((char*) (0x1f40));
 	d2_SetForm(h, 1);
-	d2_PopulateInventoryGrid((*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].object_list), g_776aa0, h, 1, 0);
+	d2_PopulateInventoryGrid((*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].object_list), d2_GeldInfoSlots, h, 1, 0);
 	for (k = 0; k < 9; k++) {
 		if (lines[k].bar != -1) {
 			d2_CloseWindow(lines[k].bar);

@@ -182,7 +182,7 @@ unsigned int __cdecl d2_RunProduktionDialog(unsigned char* building)
 		if (!entry) {
 			return 0;
 		}
-		if (d2_DialogButtonAction != -1 && g_100f884 == window) {
+		if (d2_DialogButtonAction != -1 && he_ActivePromptActorId == window) {
 			any = 0;
 			r = (int*) PROD_WORKER_SELECTED;
 			do {

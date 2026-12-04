@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_699adc[];
-extern char g_699af0[];
+extern char str_NACHRICHTEN_HS_66[];
+extern char str_NACHRICHTEN_HS_67[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 void __cdecl cm_AppendPacketFieldValue(int a, int b, int off, char* v);
@@ -35,10 +35,10 @@ void __cdecl gm_AdjustGebaeudeCondition(char* o, int delta)
 				if (*(unsigned char*) (p - 2) == 6 || *(unsigned char*) (p - 2) == 7) {
 					if (*(unsigned short*) (p - 4) != *(unsigned short*) (o + 0x27)) {
 						io_FormatTextBuffer(other, 0x1c52, *(unsigned short*) (o + 0x27), o);
-						he_PostEntityMessage(*(int*) p, -1, other, 0, 0x5fe, g_699af0);
+						he_PostEntityMessage(*(int*) p, -1, other, 0, 0x5fe, str_NACHRICHTEN_HS_67);
 					} else {
 						io_FormatTextBuffer(same, 0x1c53, o);
-						he_PostEntityMessage(*(int*) p, -1, same, 0, 0x5fe, g_699adc);
+						he_PostEntityMessage(*(int*) p, -1, same, 0, 0x5fe, str_NACHRICHTEN_HS_66);
 					}
 				}
 			}

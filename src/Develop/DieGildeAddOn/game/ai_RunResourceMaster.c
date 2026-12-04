@@ -76,7 +76,7 @@ extern short gm_GameTimeTailWord;
 extern int ai_ProductionGoodsCount;
 extern int ai_ResourceCount;
 extern int ai_MeisterDebugState;
-extern int g_100dc34;
+extern int ai_MeisterHelperCount;
 
 char* __cdecl gm_QueryEntities(int, int, int, ...);
 char* __cdecl gm_NextEntityQueryMatch(void);
@@ -399,7 +399,7 @@ after:
 		}
 	}
 	if (ai_MeisterDebugState == meister->home_building.s32) {
-		g_100dc34 = st.avail;
+		ai_MeisterHelperCount = st.avail;
 	}
 	st.want = 0;
 	{

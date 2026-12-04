@@ -1,5 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#ifndef REBREW_GOLD
 extern char* d2_Controls; /* 0x1015ea0, GUI pool, stride 0x2f4 */
+#endif
 extern char* gm_MarketEntity;   /* 0x773d78 */
 extern int g_14abc14;    /* 0x14abc14 */
 
@@ -21,7 +23,6 @@ typedef struct D2_CONTROL_TL {
 	char pad1c4[0x2e8 - 0x1c4];
 	void *associated_object;
 } D2_CONTROL_TL;
-#define d2_Controls g_00f8f080
 #endif
 extern char str_empty[];
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x598930: addresses read from its body (D18) */

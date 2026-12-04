@@ -61,36 +61,36 @@ typedef struct {
 
 extern int gm_LocalPlayerSlot;			/* 0x00774970 */
 extern unsigned char gm_ClientModeFlags;		/* 0x007747b0 */
-extern int g_774950;			/* 0x00774950 */
-extern int g_774978;			/* 0x00774978 */
-extern int g_7747f0;			/* 0x007747f0 */
-extern unsigned char g_77670b;		/* 0x0077670b */
+extern int gm_TurnTickCounter;			/* 0x00774950 */
+extern int gm_RoundSummaryShown;			/* 0x00774978 */
+extern int he_Event0x85Enabled;			/* 0x007747f0 */
+extern unsigned char io_OptHints;		/* 0x0077670b */
 extern signed char gm_SelectedMissionIndex;		/* 0x006a3440 */
-extern int g_6a3420;			/* 0x006a3420 */
-extern int g_6a25b8;			/* 0x006a25b8 */
+extern int cut_PendingCutscenesReady;			/* 0x006a3420 */
+extern int d2_InfoPanelFormId;			/* 0x006a25b8 */
 extern int d2_CurrentWindowId;			/* 0x00772514 */
 extern unsigned char gm_ActiveTownIndex;		/* 0x00773d75 */
-extern int g_7e4314;			/* 0x007e4314 */
-extern int g_1007cd0;			/* 0x01007cd0 */
+extern int gm_CachedSeasonIndex;			/* 0x007e4314 */
+extern int hst_DueHistoryScrollActive;			/* 0x01007cd0 */
 extern pos14_7f4c00 gm_GameTime;		/* 0x007f4c00 */
 extern char gm_EntitySlotTable[];			/* slot table, stride 0x21c */
 extern unsigned char* lpGebaeudePROT;		/* entity type table */
-extern float g_696540[];
-extern float g_696550[];
-extern float g_664138;
-extern float g_664154;
-extern float g_662a6c;
-extern int g_1040480;
-extern int g_1040484;
-extern int g_1040488;
-extern int g_104048c;
+extern float gm_BuildingOpenHours[];
+extern float gm_BuildingCloseHours[];
+extern float flt_0_005;
+extern float flt_32_0;
+extern float flt_0_75;
+extern int d2_DirtyMaxX;
+extern int d2_DirtyMaxY;
+extern int d2_DirtyMinX;
+extern int d2_DirtyMinY;
 extern int d2_ScreenHeight;
-extern int g_1040494;
-extern int g_6a3764;
-extern int g_6a3768;
-extern int g_6a376c;
-extern int g_6a3770;
-extern int g_6a42f8;
+extern int d2_ViewportWidth;
+extern int d3_ViewportLeft_2;
+extern int d3_ViewportTop_2;
+extern int d3_ViewportRight_2;
+extern int d3_ViewportBottom_2;
+extern int str_Beamed_home;
 extern int g_6a42fc;
 extern int g_6a4300;
 extern int d2_DialogButtonAction;
@@ -176,36 +176,36 @@ void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
 #define fcn_00503e80 ((void* (__cdecl*)(void))0x501030)
 #define gm_LocalPlayerSlot (*(int*)0x6f25b8)
 #define gm_ClientModeFlags (*(unsigned char*)0x6f23f8)
-#define g_774950 (*(int*)0x6f2598)
-#define g_774978 (*(int*)0x6f25c0)
-#define g_7747f0 (*(int*)0x6f2438)
-#define g_77670b (*(unsigned char*)0x6f366b)
+#define gm_TurnTickCounter (*(int*)0x6f2598)
+#define gm_RoundSummaryShown (*(int*)0x6f25c0)
+#define he_Event0x85Enabled (*(int*)0x6f2438)
+#define io_OptHints (*(unsigned char*)0x6f366b)
 #define gm_SelectedMissionIndex (*(signed char*)0x624588)
-#define g_6a3420 (*(int*)0x624568)
-#define g_6a25b8 (*(int*)0x623868)
+#define cut_PendingCutscenesReady (*(int*)0x624568)
+#define d2_InfoPanelFormId (*(int*)0x623868)
 #define d2_CurrentWindowId (*(int*)0x6ed938)
 #define gm_ActiveTownIndex (*(unsigned char*)0x6f1bc5)
-#define g_7e4314 (*(int*)0x760454)
-#define g_1007cd0 (*(int*)0xf83650)
+#define gm_CachedSeasonIndex (*(int*)0x760454)
+#define hst_DueHistoryScrollActive (*(int*)0xf83650)
 #define gm_GameTime (*(pos14_7f4c00*)0x770ae0)
 #define gm_EntitySlotTable ((char*)0x770b80)
 #define lpGebaeudePROT (*(unsigned char**)0x7e3f30)
 #define he_ApEvents ((HE_AP_EVENT*)0x758ca0)
-#define g_696540 ((float*)0x617810)
-#define g_696550 ((float*)0x617820)
-#define g_664138 (*(float*)0x5eceb0)
-#define g_662a6c (*(float*)0x5eb94c)
-#define g_1040480 (*(int*)0xfb9060)
-#define g_1040484 (*(int*)0xfb9064)
-#define g_1040488 (*(int*)0xfb9068)
-#define g_104048c (*(int*)0xfb906c)
+#define gm_BuildingOpenHours ((float*)0x617810)
+#define gm_BuildingCloseHours ((float*)0x617820)
+#define flt_0_005 (*(float*)0x5eceb0)
+#define flt_0_75 (*(float*)0x5eb94c)
+#define d2_DirtyMaxX (*(int*)0xfb9060)
+#define d2_DirtyMaxY (*(int*)0xfb9064)
+#define d2_DirtyMinX (*(int*)0xfb9068)
+#define d2_DirtyMinY (*(int*)0xfb906c)
 #define d2_ScreenHeight (*(short*)0xfb9070)
-#define g_1040494 (*(short*)0xfb9072)
-#define g_6a3764 (*(int*)0x6248ac)
-#define g_6a3768 (*(int*)0x6248b0)
-#define g_6a376c (*(int*)0x6248b4)
-#define g_6a3770 (*(int*)0x6248b8)
-#define g_6a42f8 (*(int*)0x6253ac)
+#define d2_ViewportWidth (*(short*)0xfb9072)
+#define d3_ViewportLeft_2 (*(int*)0x6248ac)
+#define d3_ViewportTop_2 (*(int*)0x6248b0)
+#define d3_ViewportRight_2 (*(int*)0x6248b4)
+#define d3_ViewportBottom_2 (*(int*)0x6248b8)
+#define str_Beamed_home (*(int*)0x6253ac)
 #define g_6a42fc (*(int*)0x6253b0)
 #define g_6a4300 (*(int*)0x6253b4)
 #define d2_DialogButtonAction (*(int*)0xf8a668)
@@ -267,7 +267,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 	pos.clock.b = gm_GameTime.b;
 	pos.clock.c = gm_GameTime.c;
 	pos.clock.d = gm_GameTime.d;
-	if ((gm_ClientModeFlags & 4) && (g_774950 > 1)) {
+	if ((gm_ClientModeFlags & 4) && (gm_TurnTickCounter > 1)) {
 		pos.clock.a++;
 	}
 	season = gm_QuerySeason((pos14_7f4c00*) &pos);
@@ -276,19 +276,19 @@ void __cdecl gm_BeginPlayerTurn(void)
 	v5->f_5c = 1.0f;
 	v5->f_60 = 1.0f;
 
-	if (g_6a3420 != 0) {
-		g_1040488 = 0;
-		g_1040480 = g_1040494;
-		g_1040484 = 0;
-		g_104048c = d2_ScreenHeight;
-		if (g_774978 == 0) {
-			hp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, (int) str_BLACK, 0, 1);
+	if (cut_PendingCutscenesReady != 0) {
+		d2_DirtyMinX = 0;
+		d2_DirtyMaxX = d2_ViewportWidth;
+		d2_DirtyMaxY = 0;
+		d2_DirtyMinY = d2_ScreenHeight;
+		if (gm_RoundSummaryShown == 0) {
+			hp = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) str_BLACK, 0, 1);
 			while (!(*(unsigned char*) hp & 4)) {
 				main_RunFrameLoop(0, 0x24087);
 			}
 			d2_SetBackdropResource(0x79d);
 			d2_ReleaseOverlaySprite(hp);
-			d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, (int) str_BLACK, 0x32, 0xa);
+			d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) str_BLACK, 0x32, 0xa);
 		}
 	}
 	if (gm_ClientModeFlags & 4) {
@@ -297,7 +297,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 
 	gm_BuildDealSummary(gm_LocalPlayerSlot & 0xffff, arr);
 	gm_UpdateDaylightSchedule((pos14_7f4c00*) &pos);
-	g_7e4314 = gm_QuerySeason((pos14_7f4c00*) &pos);
+	gm_CachedSeasonIndex = gm_QuerySeason((pos14_7f4c00*) &pos);
 	gm_FindRichestEntity(&pos.out, &i);
 	i = 0;
 	tm.stamp = pos.clock.a;
@@ -346,7 +346,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 			cm_SendCopyEntityData(&evs[0]);
 		}
 	}
-	if (g_7747f0 != 0) {
+	if (he_Event0x85Enabled != 0) {
 		if (he_StartHandlungSearch(1, 0, 0x85) == 0) {
 			memset(evs, 0, sizeof(evs));
 			evs[0].ent = SLOT4(gm_LocalPlayerSlot & 0xffff);
@@ -384,7 +384,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 		evs[0].wd = gm_GameTime.d;
 		cm_SendCopyEntityData(&evs[0]);
 	}
-	if (he_StartHandlungSearch(1, 0, 0x84) == 0 && g_77670b != 0) {
+	if (he_StartHandlungSearch(1, 0, 0x84) == 0 && io_OptHints != 0) {
 		memset(evs, 0, sizeof(evs));
 		evs[0].ent = SLOT4(gm_LocalPlayerSlot & 0xffff);
 		evs[0].year = gm_GameTime.a;
@@ -397,19 +397,19 @@ void __cdecl gm_BeginPlayerTurn(void)
 		cm_SendCopyEntityData(&evs[0]);
 	}
 
-	if (g_6a25b8 != -1) {
-		d2_SetFormVisibility(g_6a25b8, 0);
+	if (d2_InfoPanelFormId != -1) {
+		d2_SetFormVisibility(d2_InfoPanelFormId, 0);
 	}
 	d2_ToggleActionPopupBar(0xffff);
-	if (g_6a3420 != 0) {
+	if (cut_PendingCutscenesReady != 0) {
 		w = d2_CreateScrollPerga();
 		d2_SetForm(w, 2);
 		io_AppendText(0x7d);
 		d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, d2_GetFormWindow(w, 1), 0x767);
 		*(int*) (ADDR_10161B4 + d2_GetFormWindow(w, 1) * TURN_WINDOW_STRIDE) = 0x18;
 		d2_SetForm(w, 1);
-		io_AppendText(0x2051, &pos, (int) g_696540[season],
-			     (int) g_696550[season] % 12);
+		io_AppendText(0x2051, &pos, (int) gm_BuildingOpenHours[season],
+			     (int) gm_BuildingCloseHours[season] % 12);
 		io_AppendText(0x1ef9);
 		io_AppendText(0x1eff, *(int*) (SLOTPTR(gm_LocalPlayerSlot & 0xffff) + 0x190));
 		i = 0;
@@ -455,7 +455,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-		hp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, (int) str_BLACK, 0x1e, 1);
+		hp = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) str_BLACK, 0x1e, 1);
 		while (!(*(unsigned char*) hp & 4)) {
 			main_RunFrameLoop(0, main_LoopFlags | 0x80);
 		}
@@ -469,21 +469,21 @@ void __cdecl gm_BeginPlayerTurn(void)
 	if (gm_ClientModeFlags & 4) {
 		sv_WaitForNetworkSync(0x24087);
 	}
-	g_1040488 = g_6a376c;
-	g_1040480 = g_6a3764;
-	g_1040484 = g_6a3768;
-	g_104048c = g_6a3770;
+	d2_DirtyMinX = d3_ViewportRight_2;
+	d2_DirtyMaxX = d3_ViewportLeft_2;
+	d2_DirtyMaxY = d3_ViewportTop_2;
+	d2_DirtyMinY = d3_ViewportBottom_2;
 	d3_ResetWorldSceneState();
 	d2_UpdateHudVisibility(1);
 	d2_RestoreHudPanels();
-	if (g_6a3420 != 0) {
+	if (cut_PendingCutscenesReady != 0) {
 		if (hp != 0) {
 			d2_ReleaseOverlaySprite(hp);
 		}
-		d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, (int) str_BLACK, 0x32, 0xa);
+		d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) str_BLACK, 0x32, 0xa);
 	}
-	if (g_6a25b8 != -1) {
-		d2_SetFormVisibility(g_6a25b8, 1);
+	if (d2_InfoPanelFormId != -1) {
+		d2_SetFormVisibility(d2_InfoPanelFormId, 1);
 	}
 	if (gm_SelectedMissionIndex != 5 && gm_SelectedMissionIndex > -1) {
 		if (he_StartHandlungSearch(2, 0, 0x4c, 2, gm_LocalPlayerSlot & 0xffff) == 0) {
@@ -558,11 +558,11 @@ void __cdecl gm_BeginPlayerTurn(void)
 						ENTITY_TABLE_ENTRY* ent;
 
 						cand = gm_CalculateGebaeudeValue(obj, 0x64);
-						*(float*) &agebits = (float) cand * g_664138;
+						*(float*) &agebits = (float) cand * flt_0_005;
 						if (32.0f > *(float*) &agebits) {
 							*(float*) &agebits = 32.0f;
 						}
-						if ((*(float*) &cand = left) * g_662a6c > *(float*) &agebits) {
+						if ((*(float*) &cand = left) * flt_0_75 > *(float*) &agebits) {
 							memset(evs, 0, sizeof(evs));
 							evs[0].id = 0x1c;
 							evs[0].kind = -1;
@@ -676,7 +676,7 @@ next2:
 
 				if (r != 0) {
 					r += 0x70;
-					*(int*) r = g_6a42f8;
+					*(int*) r = str_Beamed_home;
 					*(int*) (r + 4) = g_6a42fc;
 					*(int*) (r + 8) = g_6a4300;
 				}
@@ -688,7 +688,7 @@ next2:
 		}
 	}
 
-	g_1007cd0 = 1;
+	hst_DueHistoryScrollActive = 1;
 	amt_NotifyLowRankEligibility(SLOTPTR(gm_LocalPlayerSlot & 0xffff));
 	msx_FadeMasterVolumeIfTrackActive(1.0f, 0x7d0);
 }

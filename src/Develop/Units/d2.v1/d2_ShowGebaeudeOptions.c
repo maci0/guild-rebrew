@@ -5,7 +5,7 @@ extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char g_6ac690[];
+extern char str_Panel_gebaeude_optionen_pergament[];
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -48,7 +48,7 @@ void __cdecl d2_ShowGebaeudeOptions(unsigned char* p)
 	h4 = -1;
 	tbl = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[p[0]];
 	id = *(int*) (p + 1);
-	d = d2_LoadForm(0, 0, g_6ac690);
+	d = d2_LoadForm(0, 0, str_Panel_gebaeude_optionen_pergament);
 	d2_CenterDialogWindows(d);
 	d2_SetOverlayAnimation(0, 0);
 	r = gm_CalculateGebaeudeValue(p, (char) p[0x5c]);
@@ -132,5 +132,5 @@ void __cdecl d2_ShowGebaeudeOptions(unsigned char* p)
 		}
 	} while (main_RunFrameLoop(d2_ShowGebaeudeOptions, 0x677c7) != 0);
 	d2_DestroyForm(d);
-	g_7746f8 = 0;
+	d2_HudTreasuryCitySlot = 0;
 }

@@ -1,6 +1,6 @@
 #include "d2_capacity.h"
 extern int __cdecl d2_FindFreeElementSlot(void);
-extern int d2_ZOrderStack, g_772528, d2_Controls;
+extern int d2_ZOrderStack, d2_MaxAllocatedElementId, d2_Controls;
 /* ADDRESS: GOLDTL 0x00469890 */
 /* ADDRESS: GOLDDE 0x0045d1b0 */
 int __cdecl d2_AllocateElement(void)
@@ -28,8 +28,8 @@ int __cdecl d2_AllocateElement(void)
 		i = 0;
 	}
 	tbl[i] = (int) rec;
-	if (id > g_772528) {
-		g_772528 = id;
+	if (id > d2_MaxAllocatedElementId) {
+		d2_MaxAllocatedElementId = id;
 	}
 	*(int*) (d2_Controls + base * 12 + 4) = 1;
 	return id;

@@ -78,7 +78,7 @@ typedef struct {
 	char *unk90;
 } Lines;
 
-extern VBuf *g_6b5cb8;
+extern VBuf *d3_SnowVertexBuffer;
 
 void __cdecl d3_UpdateSnowFlakes(Lines *, float);
 void __cdecl d3_BeginScenePass(int, int, int);
@@ -126,12 +126,12 @@ void __cdecl d3_RenderSnowLines(Lines *l)
 	d3_BeginScenePass(0, 0, 0);
 	d3_SetRenderMaterialState(0x7f, 1, 0, 0, 0);
 	((Device*)d3_Direct3DDevice8)->vtbl->SetVertexShader((d3_Direct3DDevice8), 0x144);
-	((Device*)d3_Direct3DDevice8)->vtbl->SetStreamSource((d3_Direct3DDevice8), 0, g_6b5cb8, 0x1c);
+	((Device*)d3_Direct3DDevice8)->vtbl->SetStreamSource((d3_Direct3DDevice8), 0, d3_SnowVertexBuffer, 0x1c);
 	((Device*)d3_Direct3DDevice8)->vtbl->SetIndices((d3_Direct3DDevice8), 0, *(unsigned int *)(l->unk90 + 0x50));
 	k = 0;
 	for (i = 0, s = l->segs; i < l->count; s++, i++) {
 			if (k == 0) {
-				g_6b5cb8->vtbl->Lock(g_6b5cb8, 0, 0, &buf, 0x2000);
+				d3_SnowVertexBuffer->vtbl->Lock(d3_SnowVertexBuffer, 0, 0, &buf, 0x2000);
 			}
 			z = (1.0f - s->fade) * 0.025f;
 			buf[k].x = (s->x0 + s->x1) * 0.5f;
@@ -159,13 +159,13 @@ void __cdecl d3_RenderSnowLines(Lines *l)
 			buf[k].color = 0x50646464;
 			k++;
 			if (k >= 0xc0) {
-				g_6b5cb8->vtbl->Unlock(g_6b5cb8);
+				d3_SnowVertexBuffer->vtbl->Unlock(d3_SnowVertexBuffer);
 				((Device*)d3_Direct3DDevice8)->vtbl->DrawPrimitive((d3_Direct3DDevice8), 4, 0, k / 3);
 				k = 0;
 			}
 		}
 	if (k != 0) {
-		g_6b5cb8->vtbl->Unlock(g_6b5cb8);
+		d3_SnowVertexBuffer->vtbl->Unlock(d3_SnowVertexBuffer);
 		((Device*)d3_Direct3DDevice8)->vtbl->DrawPrimitive((d3_Direct3DDevice8), 4, 0, k / 3);
 	}
 	d3_EndScenePass();

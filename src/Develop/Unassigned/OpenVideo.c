@@ -1,5 +1,5 @@
 #include "Develop/Unassigned/unassigned.h"
-extern int g_14cc5bc;
+extern int main_NextVideoId;
 #include <stdio.h>
 #include <string.h>
 extern char str_rb[3];
@@ -219,8 +219,8 @@ int __cdecl OpenVideo(char* name, void* hwnd, int x, int y, int w, int h, int fl
 	if ((*(long (__stdcall**) (Com*, int, int, int, int)) (com->vt + 0x9c / 4))(com, rc.left, rc.top, rc.right - rc.left, rc.bottom - rc.top) < 0) {
 		goto fail;
 	}
-	*(int*) (v + 8) = g_14cc5bc;
-	id = g_14cc5bc++;
+	*(int*) (v + 8) = main_NextVideoId;
+	id = main_NextVideoId++;
 	if (flags & 8) {
 		com = *(Com**) (v + 0x124);
 		(*(long (__stdcall**) (Com*, void*, int, int)) (com->vt + 0x34 / 4))(com, hwnd, 0x9021, id);

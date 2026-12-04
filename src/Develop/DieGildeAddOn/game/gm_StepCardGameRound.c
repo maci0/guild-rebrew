@@ -11,56 +11,56 @@ typedef struct Seq {
 /* ADDRESS: GOLDDE 0x00495950 */
 short __cdecl gm_StepCardGameRound(void)
 {
-	switch (((Seq*)g_1007cd4)->state) {
+	switch (((Seq*)gm_CardGameState)->state) {
 	case 0:
-		((Seq*)g_1007cd4)->state = 1;
-		return ((Seq*)g_1007cd4)->xb0 ? 0x10 : 0x21;
+		((Seq*)gm_CardGameState)->state = 1;
+		return ((Seq*)gm_CardGameState)->xb0 ? 0x10 : 0x21;
 	case 1:
 		gm_CollectCardGameAnte();
-		((Seq*)g_1007cd4)->state++;
+		((Seq*)gm_CardGameState)->state++;
 		gm_DealInitialCards();
 		gm_EvaluateCardGameBoard();
 		gm_PickCardGameBet();
 		return 0;
 	case 2:
-		((Seq*)g_1007cd4)->state = 3;
-		return (((Seq*)g_1007cd4)->xb0 ? 0 : 0x20) | 9;
+		((Seq*)gm_CardGameState)->state = 3;
+		return (((Seq*)gm_CardGameState)->xb0 ? 0 : 0x20) | 9;
 	case 3:
 		gm_EvaluateCardGameBoard();
 		ai_EvaluateCardGameFold();
-		((Seq*)g_1007cd4)->state++;
+		((Seq*)gm_CardGameState)->state++;
 		gm_DealFourthCard();
 		gm_CollectCardGameBets();
 		return 0;
 	case 4:
-		((Seq*)g_1007cd4)->state = 5;
+		((Seq*)gm_CardGameState)->state = 5;
 		gm_EvaluateCardGameBoard();
 		gm_PickCardGameBet();
-		return (((Seq*)g_1007cd4)->xb0 ? 0 : 0x20) | 9;
+		return (((Seq*)gm_CardGameState)->xb0 ? 0 : 0x20) | 9;
 	case 5:
 		ai_EvaluateCardGameFold();
 		gm_CollectCardGameBets();
-		((Seq*)g_1007cd4)->state++;
+		((Seq*)gm_CardGameState)->state++;
 		return 0x1c;
 	case 6:
 		ai_PlayCardGameTurn();
-		((Seq*)g_1007cd4)->state++;
+		((Seq*)gm_CardGameState)->state++;
 		return 0x10;
 	case 7:
 		gm_DealFifthCard();
-		((Seq*)g_1007cd4)->state++;
+		((Seq*)gm_CardGameState)->state++;
 		break;
 	case 8:
 		gm_EvaluateCardGameBoard();
-		((Seq*)g_1007cd4)->state++;
-		return (((Seq*)g_1007cd4)->xb0 ? 0 : 0x20) | 9;
+		((Seq*)gm_CardGameState)->state++;
+		return (((Seq*)gm_CardGameState)->xb0 ? 0 : 0x20) | 9;
 	case 9:
 		ai_EvaluateCardGameFold();
 		gm_CollectCardGameBets();
-		((Seq*)g_1007cd4)->state++;
+		((Seq*)gm_CardGameState)->state++;
 		return 0;
 	case 10:
-		((Seq*)g_1007cd4)->state = 11;
+		((Seq*)gm_CardGameState)->state = 11;
 		gm_SettleCardGameRound();
 		return 0x10;
 	}

@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char g_6a6578[];
+extern char str_Spionage_next_target_G[];
 /* Spionage job.  Picks a spy target in the watched house's neighbourhood,
    books the operation and walks it through the spy states until the report
    is delivered.  State 1 scans the residential descriptors for a matching
@@ -129,7 +129,7 @@ void __cdecl he_RunSpionage(char* ctx)
 			((HE_ACTION_RECORD*) ctx)->f_84 = cm_SendSetHE(-1, ctx);
 			return;
 		}
-		io_FormatTextBuffer(text, (int) &g_6a6578, hit);
+		io_FormatTextBuffer(text, (int) &str_Spionage_next_target_G, hit);
 		ent = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) ctx)->f_d8);
 		if (ent != 0) {
 			cm_SendCancelCharacterActions(*(int*) (ent + 4));

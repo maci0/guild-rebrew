@@ -41,7 +41,7 @@ char __cdecl d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, c
 	} else {
 		if (scene == ((char*)d3_ActiveScene)) {
 			*(int*) (scene + 0x80) = (*(int*)&d3_ObjectListHead);
-			*(int*) (scene + 0x84) = (*(int*)&g_1042538);
+			*(int*) (scene + 0x84) = (*(int*)&d3_SceneRootSentinelTail);
 			*(int*) (scene + 0xa4) = (*(int*)&d3_SceneRenderListHead);
 			*(int*) (scene + 0xa8) = (*(int*)&g_1040958);
 		}

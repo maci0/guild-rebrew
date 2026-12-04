@@ -9,7 +9,7 @@ typedef struct Val {
 // SIZE 0x10
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_67fcb0;
+extern int hst_DueEventEndOffset;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
@@ -28,8 +28,8 @@ int __cdecl hst_TriggerDueEvent(void)
 	char buf[0x10];
 	int pos;
 
-	pos = g_67fcb4;
-	if (g_67fcac <= -1 && (g_67fcb4 < g_67fcac || g_67fcb4 >= g_67fcb0)) {
+	pos = hst_DueEventReadOffset;
+	if (hst_DueEventStartOffset <= -1 && (hst_DueEventReadOffset < hst_DueEventStartOffset || hst_DueEventReadOffset >= hst_DueEventEndOffset)) {
 		return 0;
 	}
 	{
@@ -61,12 +61,12 @@ int __cdecl hst_TriggerDueEvent(void)
 		int len;
 		char* p;
 
-		len = strlen(g_1007ba0);
+		len = strlen(hst_EventHistoryFlags);
 		p = key;
 		/* block-copy prelude, see docs/codegen-walls.md section 6b */
 		__asm {
 			mov edi, p
-			mov esi, offset g_1007ba0
+			mov esi, offset hst_EventHistoryFlags
 			mov ebx, len
 			lea ecx, [edi+edi*2]
 			and ecx, 3
@@ -112,12 +112,12 @@ int __cdecl hst_TriggerDueEvent(void)
 	}
 	do {
 		if (memcmp(key, buf, strlen(buf)) == 0) {
-			g_67fcb4 = pos + 6;
+			hst_DueEventReadOffset = pos + 6;
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x52;
 			*(int*) (msg + 8) = *(int*) (gm_CityEntity + 4);
 			*(int*) (msg + 0xc) = -1;
-			*(int*) (msg + 0x58) = pos - g_67fcac;
+			*(int*) (msg + 0x58) = pos - hst_DueEventStartOffset;
 			msg[0x36] = 0x12;
 			cm_SendCopyEntityData(msg);
 			return 1;
@@ -129,6 +129,6 @@ int __cdecl hst_TriggerDueEvent(void)
 		if (hst_ParseDate(pos, 4, &v, buf) == 0) {
 			return 0;
 		}
-	} while (g_67fcb4 < g_67fcb0);
+	} while (hst_DueEventReadOffset < hst_DueEventEndOffset);
 	return 0;
 }

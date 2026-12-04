@@ -6,9 +6,9 @@ extern void __cdecl fclose(void *);
 extern void __cdecl m_FreeTracked(unsigned long);
 #include "txt_text_buffer.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_1052f00[];
-extern char g_1053000[][0x50];
-extern char g_679888[];
+extern char txt_TextSourceDir[];
+extern char txt_TextRecords[][0x50];
+extern char main_IniLanguage[];
 __declspec(dllimport) int __stdcall MessageBoxA(void*, const char*, const char*, unsigned int);
 
 /* ADDRESS: GOLDTL 0x0042dac0 */
@@ -20,8 +20,8 @@ int __cdecl txt_SaveTextFile(int a)
     int *first, *last;
 
 
-    sprintf(buf, 0x679de4, (unsigned long) g_1052f00, (unsigned long) g_679888, txt_TextBanks[a]);
-    f = _wfopen(buf, (unsigned long) g_6790b0);
+    sprintf(buf, 0x679de4, (unsigned long) txt_TextSourceDir, (unsigned long) main_IniLanguage, txt_TextBanks[a]);
+    f = _wfopen(buf, (unsigned long) str_wb);
     if (f == 0) {
         MessageBoxA(0, "Could not write ResourceFile!", "txt_SaveTextFile", 0x30);
         m_FreeTracked((unsigned long) txt_TextBuffer);
@@ -40,10 +40,10 @@ int __cdecl txt_SaveTextFile(int a)
         fwrite(&v, 4, 1, f);
     }
     for (n = *first; n < *last + 1; n++) {
-        fwrite(g_1053000[n], 0x50, 1, f);
+        fwrite(txt_TextRecords[n], 0x50, 1, f);
     }
     for (n = *first; n < *last + 1; n++) {
-        fwrite(g_11bb000 + n, 1, 1, f);
+        fwrite(txt_EntryVariantKinds + n, 1, 1, f);
     }
 
     fwrite(txt_TextBanks[a] + 0x6c, 4, 1, f);

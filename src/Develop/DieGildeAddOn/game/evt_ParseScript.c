@@ -3,12 +3,12 @@
 #include <string.h>
 
 extern char* evt_CurrentScript;
-extern char g_6795b4[];
-extern char g_6795a8[];
-extern char g_679584[];
-extern char g_679564[];
-extern char g_679554[];
-extern char g_679540[];
+extern char str_evt_t_funcs[];
+extern char str_evt_t_vars[];
+extern char str_Syntax_Error_Wrong_braces_count[];
+extern char str_Syntax_Error_too_many[];
+extern char str_evt_sc_Vars[];
+extern char str_evt_sc_Functions[];
 
 void* __cdecl m_alloc(int size, char* tag);
 void __cdecl m_FreeTracked(void* p);
@@ -28,12 +28,12 @@ int __cdecl evt_ParseScript(char* g)
 	int depth;
 
 	depth = 0;
-	a = m_alloc(0x5300, g_6795b4);
-	b = m_alloc(0x1800, g_6795a8);
+	a = m_alloc(0x5300, str_evt_t_funcs);
+	b = m_alloc(0x1800, str_evt_t_vars);
 	*a = 0;
 	*b = 0;
-	*(void**) (g + 0x108) = m_alloc(0x1800, g_6795a8);
-	*(void**) (g + 0x10c) = m_alloc(0x5300, g_6795b4);
+	*(void**) (g + 0x108) = m_alloc(0x1800, str_evt_t_vars);
+	*(void**) (g + 0x10c) = m_alloc(0x5300, str_evt_t_funcs);
 	saved = evt_CurrentScript;
 	evt_CurrentScript = g;
 	*(int*) (g + 0x118) = *(int*) (g + 0x11c);
@@ -59,7 +59,7 @@ int __cdecl evt_ParseScript(char* g)
 			}
 		}
 		if (depth < 0) {
-			evt_LogScriptError(g, *(int*) (g + 0x118), g_679564);
+			evt_LogScriptError(g, *(int*) (g + 0x118), str_Syntax_Error_too_many);
 			m_FreeTracked(a);
 			m_FreeTracked(b);
 			m_FreeTracked(*(void**) (g + 0x108));
@@ -77,7 +77,7 @@ int __cdecl evt_ParseScript(char* g)
 		}
 	}
 	if (depth != 0) {
-		evt_LogScriptError(g, 0, g_679584);
+		evt_LogScriptError(g, 0, str_Syntax_Error_Wrong_braces_count);
 		m_FreeTracked(a);
 		m_FreeTracked(b);
 		m_FreeTracked(*(void**) (g + 0x108));
@@ -90,7 +90,7 @@ int __cdecl evt_ParseScript(char* g)
 		memcpy(b, *(void**) (g + 0x108), *(int*) (g + 0x114) * 0x30);
 		m_FreeTracked(*(void**) (g + 0x108));
 		*(void**) (g + 0x108) = 0;
-		*(void**) (g + 0x108) = m_alloc(*(int*) (g + 0x114) * 0x30, g_679554);
+		*(void**) (g + 0x108) = m_alloc(*(int*) (g + 0x114) * 0x30, str_evt_sc_Vars);
 		memcpy(*(void**) (g + 0x108), b, *(int*) (g + 0x114) * 0x30);
 	} else {
 		m_FreeTracked(*(void**) (g + 0x108));
@@ -100,7 +100,7 @@ int __cdecl evt_ParseScript(char* g)
 		memcpy(a, *(void**) (g + 0x10c), *(int*) (g + 0x110) * 0x14c);
 		m_FreeTracked(*(void**) (g + 0x10c));
 		*(void**) (g + 0x10c) = 0;
-		*(void**) (g + 0x10c) = m_alloc(*(int*) (g + 0x110) * 0x14c, g_679540);
+		*(void**) (g + 0x10c) = m_alloc(*(int*) (g + 0x110) * 0x14c, str_evt_sc_Functions);
 		memcpy(*(void**) (g + 0x10c), a, *(int*) (g + 0x110) * 0x14c);
 	} else {
 		m_FreeTracked(*(void**) (g + 0x10c));

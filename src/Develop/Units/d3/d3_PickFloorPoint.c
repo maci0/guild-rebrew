@@ -14,9 +14,9 @@ typedef struct D3_PICK_CELL {
 } D3_PICK_CELL;
 
 extern void* d3_ActiveCamera;
-extern char g_1052be0[];
-extern float g_1052c00[16];
-extern float g_1043294;
+extern char d3_D3DViewport[];
+extern float d3_ProjectionMatrix[16];
+extern float d3_FrameMaxDepth;
 extern float flt_1_0;
 extern float flt_0_0;
 
@@ -76,7 +76,7 @@ int __cdecl d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, 
 	view[0] = 1.0f;
 	best = 1.0f;
 	packed = -1;
-	vp = (D3_PICK_VIEWPORT*) g_1052be0;
+	vp = (D3_PICK_VIEWPORT*) d3_D3DViewport;
 	for (b = 0; b < 8; b++) {
 		for (a = 0; a < 8; a++) {
 			if (((D3_PICK_CELL*) (((char *) floor) + 0xa0))[b * 8 + a].on > 0) {
@@ -98,7 +98,7 @@ int __cdecl d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, 
 						v[2] = cur[2];
 						v[1] = cur[1] + (float) *height *
 						      floor->f_84.f32;
-						fcn_005eb2e4(p, v, vp, g_1052c00, view, world);
+						fcn_005eb2e4(p, v, vp, d3_ProjectionMatrix, view, world);
 						if (p[0] > (float) vp->x &&
 						    p[0] <= (float) (vp->x + vp->width) &&
 						    p[1] > (float) vp->y &&
@@ -108,7 +108,7 @@ int __cdecl d3_PickFloorPoint(D3_FLOOR_TL* floor, int mx, int my, float radius, 
 							dy = (float) my - p[1];
 							if (dx * dx + dy * dy < r2) {
 								z = (float) sqrt(dx * dx + dy * dy) / radius *
-								    (p[2] / g_1043294);
+								    (p[2] / d3_FrameMaxDepth);
 								if (z < best && (floor->f_4 * b + row) < floor->f_0 &&
 								    (floor->f_4 * a + col) < floor->f_0) {
 									best = z;

@@ -1,4 +1,4 @@
-extern int g_77250c;
+extern int d2_ScreenSurface;
 #if defined(REBREW_GOLD)
 int __cdecl d2_FindResourceByName(const char* name);
 int __cdecl d2_GetResourceData(int idx);
@@ -9,11 +9,11 @@ void __cdecl d2_DrawSpriteGridSlot(int a, int x, int y, int w, int h);
 #define CURSOR_BANK (*(char**) 0x6ed9cc)
 #define CURSOR_BANK_NAME ((const char*) 0x5fe988)
 #define CURSOR_MODE (*(int*) 0x1467390)
-#define CURSOR_SURFACE g_77250c
+#define CURSOR_SURFACE d2_ScreenSurface
 #define CURSOR_DRAW d2_DrawSpriteGridSlot
 #else
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* g_7725c0;
+extern char* d2_CursorShapeBank;
 extern char s_67d5ec[];
 
 int __cdecl d2_FindResourceByName(const char* name);
@@ -22,9 +22,9 @@ void __cdecl d2_DrawCursorAndCounters(int a, int x, int y, int w, int h);
 
 #define CURSOR_X d2_MouseX
 #define CURSOR_Y d2_MouseY
-#define CURSOR_BANK g_7725c0
+#define CURSOR_BANK d2_CursorShapeBank
 #define CURSOR_BANK_NAME s_67d5ec
-#define CURSOR_MODE g_14ce8d0
+#define CURSOR_MODE io_LeftButtonHeld
 #define CURSOR_SURFACE d2_ScreenSurface
 #define CURSOR_DRAW d2_DrawCursorAndCounters
 #endif

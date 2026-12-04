@@ -1,8 +1,8 @@
 
 #include "Develop/DieGildeAddOn/game/script_flags.h"
-extern void* g_6b7ea0;
+extern void* evt_CommandLineArgs;
 extern int* evt_ScriptErrorLog;
-extern int g_6b7eb0;
+extern int evt_ScriptErrorCount;
 
 int __cdecl evt_ParseScript(int a0);
 int __cdecl evt_FindDefinition(int a0, char* a1);
@@ -55,10 +55,10 @@ int __cdecl evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 			strcpy(text, (char*) *(argp + 1));
 			argp++;
 		} else if (kind == 1) {
-			((int*) g_6b7ea0)[kinds - (int*) (obj + 0x28)] = *(argp + 1);
+			((int*) evt_CommandLineArgs)[kinds - (int*) (obj + 0x28)] = *(argp + 1);
 			argp++;
 		} else if (kind == 2) {
-			((int*) g_6b7ea0)[kinds - (int*) (obj + 0x28)] = *(char*) (argp + 1);
+			((int*) evt_CommandLineArgs)[kinds - (int*) (obj + 0x28)] = *(char*) (argp + 1);
 			argp++;
 		}
 		kinds++;
@@ -67,11 +67,11 @@ int __cdecl evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 	evt_EnterFunction((int) scriptCtx, obj);
 	*(int*) (scriptCtx + 0x124) = *(int*) (scriptCtx + 0x124) | evt_SCRIPT_RUNNING;
 	*(int*) (scriptCtx + 0xc28) = (int) scriptCtx + 0x128;
-	sprintf((char*) &evt_ScriptErrorLog[g_6b7eb0 * 0x21 + 1], str_Run_script_s, scriptCtx);
-	evt_ScriptErrorLog[g_6b7eb0 * 0x21] = 0;
-	g_6b7eb0 = g_6b7eb0 + 1;
-	if (g_6b7eb0 > 0x1e) {
-		g_6b7eb0 = 0;
+	sprintf((char*) &evt_ScriptErrorLog[evt_ScriptErrorCount * 0x21 + 1], str_Run_script_s, scriptCtx);
+	evt_ScriptErrorLog[evt_ScriptErrorCount * 0x21] = 0;
+	evt_ScriptErrorCount = evt_ScriptErrorCount + 1;
+	if (evt_ScriptErrorCount > 0x1e) {
+		evt_ScriptErrorCount = 0;
 	}
 	return 1;
 }

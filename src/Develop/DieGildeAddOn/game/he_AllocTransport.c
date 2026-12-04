@@ -6,8 +6,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #if defined(REBREW_GOLD)
-extern char g_770b80[];
-#define TRANSPORT_ENTITY_ID_BASE (g_770b80 + 4)
+extern char gm_EntitySlotTable[];
+#define TRANSPORT_ENTITY_ID_BASE (gm_EntitySlotTable + 4)
 #else
 extern char gm_EntityIdField[];
 #define TRANSPORT_ENTITY_ID_BASE gm_EntityIdField

@@ -4,8 +4,8 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern int g_774a40;
-extern char** g_779148;
+extern int d3_PrefixObjectCount;
+extern char** d3_PrefixObjectList;
 
 int __cdecl _strnicmp(const char*, const char*, size_t);
 void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
@@ -43,7 +43,7 @@ char __cdecl d3_CollectPrefixSceneObjects(char* e, char* pfx)
 		}
 		p = gm_FindNextFilteredEntity();
 	}
-	g_779148[g_774a40] = e;
-	g_774a40++;
+	d3_PrefixObjectList[d3_PrefixObjectCount] = e;
+	d3_PrefixObjectCount++;
 	return 1;
 }

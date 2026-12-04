@@ -7,7 +7,7 @@ int __cdecl ch_CountSceneCharacters(int id, int flag)
 	int e;
 
 	n = 0;
-	for (p = (int) g_1468ae0; p < ((int) g_1468ae0 + 0xc00); p += 4) {
+	for (p = (int) ch_CharacterSlots; p < ((int) ch_CharacterSlots + 0xc00); p += 4) {
 		e = *(int *)p;
 		if (e == 0)
 			continue;

@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern double g_664360;
+extern double dbl_0_4_f32;
 
 float __cdecl gm_GetCityStatsSummary(char* p);
 int __cdecl ai_ComputeBaseActionScore(float* a0, float* a1, int a2, char* a3, int a4,
@@ -23,12 +23,12 @@ int __cdecl ai_ScoreBuergermeister(float* scoreFirst, float* scoreSecond, int a2
     *scoreFirst = 0.0f;
     *scoreSecond = 0.0f;
     gm_GetCityStatsSummary((char*) buf);
-    if ((float) ((*(float*) (candidateRecord + 0x100) - 2.0) * g_664360) < buf[3]) {
+    if ((float) ((*(float*) (candidateRecord + 0x100) - 2.0) * dbl_0_4_f32) < buf[3]) {
         ai_CalculateMatchingMethodEffects(scoreFirst, scoreSecond, a2, candidateRecord, a4, a5, a6);
         t = *scoreFirst;
-        *scoreFirst = t * g_6628b0;
+        *scoreFirst = t * flt_3_0;
         t = *scoreSecond;
-        *scoreSecond = t * g_6628b0;
+        *scoreSecond = t * flt_3_0;
         return 1;
     }
     return ai_ComputeBaseActionScore(scoreFirst, scoreSecond, a2, candidateRecord, a4, a5, a6);

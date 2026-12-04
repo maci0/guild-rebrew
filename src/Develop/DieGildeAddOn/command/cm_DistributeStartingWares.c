@@ -7,8 +7,8 @@ typedef struct {
 	unsigned char skills[5];
 } Figure;
 
-extern int g_7e1fa0[];
-extern int g_7747f8;
+extern int cm_StartingBonusChoices[];
+extern int gm_BonusStartEnabled;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
@@ -64,8 +64,8 @@ void __cdecl cm_DistributeStartingWares(int count, int size, int* faces)
 			start = (step + start) % size;
 		}
 		ids[i] = cm_RequestAllocSpieler(5, -1, -1, 0x10, -1, face, 0, 2);
-		cm_RequestMoveCredits(-2, -1, (*(char*)&gm_ActiveTownIndex), gm_ConvertUnitsToAmount(price[g_7e1fa0[i]], (*(char*)&gm_ActiveTownIndex)));
-		if (g_7747f8 != 0) {
+		cm_RequestMoveCredits(-2, -1, (*(char*)&gm_ActiveTownIndex), gm_ConvertUnitsToAmount(price[cm_StartingBonusChoices[i]], (*(char*)&gm_ActiveTownIndex)));
+		if (gm_BonusStartEnabled != 0) {
 			cm_RequestMoveCredits(-2, -1, (*(char*)&gm_ActiveTownIndex), gm_ConvertUnitsToAmount(gm_RandomMod(5000) + 5000, (*(char*)&gm_ActiveTownIndex)));
 		}
 	}
@@ -78,12 +78,12 @@ void __cdecl cm_DistributeStartingWares(int count, int size, int* faces)
 	cm_BeginCommandSync();
 	for (i = 0; i < count; i++) {
 		p = cm_GetCommandResult(ids[i]);
-		if (g_7e1fa0[i] != 2) {
+		if (cm_StartingBonusChoices[i] != 2) {
 			cm_BeginPacketFieldDelta((char*) p, p->id);
 			for (j = 0; j < 5; j++) {
 				unsigned char b;
 
-				v = (p->skills[j] + bonus[g_7e1fa0[i]]);
+				v = (p->skills[j] + bonus[cm_StartingBonusChoices[i]]);
 				n = (252.0f < v ? 252.0f : v);
 				b = n < 0 ? 0 : n;
 				cm_AppendCommandSyncField(1, 1, (short) (&p->skills[j] - cm_PacketDeltaBase), &b);

@@ -1,8 +1,8 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 
-extern int g_14ce860;
-extern int g_14ce864;
+extern int d3_ScreenWidth;
+extern int d3_ScreenHeight;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 extern void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
@@ -67,11 +67,11 @@ unsigned char __cdecl d3_PickObjectSurfaceUV(float x, float y, int obj, int inde
 	if (!index)
 		return 0;
 	fr.ctx.obj = index;
-	fr.ctx.edge[0].x = g_14ce860 - 1;
-	fr.ctx.edge[0].y = g_14ce864 - 1;
+	fr.ctx.edge[0].x = d3_ScreenWidth - 1;
+	fr.ctx.edge[0].y = d3_ScreenHeight - 1;
 	fr.ctx.edge[1].x = 0;
-	fr.ctx.edge[1].y = g_14ce864 - 1;
-	fr.ctx.edge[2].x = g_14ce860 - 1;
+	fr.ctx.edge[1].y = d3_ScreenHeight - 1;
+	fr.ctx.edge[2].x = d3_ScreenWidth - 1;
 	fr.ctx.edge[2].y = 0;
 	fr.ctx.edge[3].x = 0;
 	fr.ctx.edge[3].y = 0;
@@ -137,7 +137,7 @@ unsigned char __cdecl d3_PickObjectSurfaceUV(float x, float y, int obj, int inde
 	fr.w1 = fr.e2x * fr.e1y;
 	n3 = fr.t1 - fr.w1;
 	fr.dx = x - d3_ViewportCenterX;
-	fr.dy = -(y - g_1052bc8);
+	fr.dy = -(y - d3_ViewportCenterY);
 	fr.dz = d3_ProjectionDist;
 	den = fr.dz * n3 + fr.dy * n2 + fr.dx * n1;
 	if (!((float) fabs(den) > 1e-7))

@@ -1,6 +1,6 @@
 #include "Develop/Units/d2.v1/d2_shape_bank.h"
-extern volatile int g_6b7fb0;
-extern int g_772600;
+extern volatile int tb_AnimationTicks;
+extern int d2_AnimLastTick;
 
 #if defined(REBREW_GOLD)
 void __cdecl d2_FreeAnimationSlot(int index);
@@ -30,11 +30,11 @@ void __cdecl d2_UpdateAnimations(void)
 	signed char c;
 
 	flag = 1;
-	if (g_6b7fb0 - g_772600 == 0) {
+	if (tb_AnimationTicks - d2_AnimLastTick == 0) {
 		return;
 	}
-	delta = (unsigned int) (g_6b7fb0 - g_772600) < 1U ? 1 : g_6b7fb0 - g_772600;
-	g_772600 = g_6b7fb0;
+	delta = (unsigned int) (tb_AnimationTicks - d2_AnimLastTick) < 1U ? 1 : tb_AnimationTicks - d2_AnimLastTick;
+	d2_AnimLastTick = tb_AnimationTicks;
 	index = 0;
 	for (p = (char*) 0xf8a524; (int) p < 0xf8a634; index++, p += 0x11) {
 		obj = *(char**) (p - 4);
@@ -102,11 +102,11 @@ void __cdecl d2_UpdateAnimations(void)
 	unsigned short ax;
 
 	ebp = 1;
-	if (g_6b7fb0 - g_772600 == 0) {
+	if (tb_AnimationTicks - d2_AnimLastTick == 0) {
 		return;
 	}
-	delta = (unsigned int) (g_6b7fb0 - g_772600) < 1U ? 1 : g_6b7fb0 - g_772600;
-	g_772600 = g_6b7fb0;
+	delta = (unsigned int) (tb_AnimationTicks - d2_AnimLastTick) < 1U ? 1 : tb_AnimationTicks - d2_AnimLastTick;
+	d2_AnimLastTick = tb_AnimationTicks;
 	index = 0;
 	for (p = (char*) ADDR_100E7A4; (int) p < ADDR_100EB64; p += 0x14, index++) {
 		obj = *(char**) (p - 4);

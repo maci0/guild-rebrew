@@ -16,7 +16,7 @@ typedef struct Spec {
 // SIZE 0x18
 
 extern char gm_InWorldHud;
-extern int g_7728d8;
+extern int gm_MissionCheckTriggerFlag;
 extern signed char gm_SelectedMissionIndex;
 
 Spec* __cdecl gm_LookupMissionSpec(int op);
@@ -50,8 +50,8 @@ int __cdecl gm_CheckMissionCondition(Cmd* c)
 	if (gm_InWorldHud == 0 || s == 0) {
 		return 0;
 	}
-	if (g_7728d8 == 1 && gm_SelectedMissionIndex >= 0 && gm_SelectedMissionIndex <= 5) {
-		g_7728d8 = 0;
+	if (gm_MissionCheckTriggerFlag == 1 && gm_SelectedMissionIndex >= 0 && gm_SelectedMissionIndex <= 5) {
+		gm_MissionCheckTriggerFlag = 0;
 		return 1;
 	}
 	t = gm_LookupEntityRecordById(c->id);

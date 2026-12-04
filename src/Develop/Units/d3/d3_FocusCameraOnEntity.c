@@ -80,7 +80,7 @@ void __cdecl d3_FocusCameraOnEntity(Ent* entity)
 	q[1] = p[1] + off[1];
 	q[2] = p[2] + off[2];
 	h = d3_SampleAverageTerrainHeight(q);
-	q[1] = ((g_6a2560 - g_6a2558) * d3_CameraHeightFraction + g_6a2558) + h;
+	q[1] = ((d3_CameraMaxHeight - d3_CameraMinHeight) * d3_CameraHeightFraction + d3_CameraMinHeight) + h;
 	d[1] = q[1] - p[1];
 	d3_GetObjectVerticalBounds(obj, &lo, &hi);
 	n = off[1] / ((hi - lo) * 0.5f + d[1]);
@@ -94,14 +94,14 @@ void __cdecl d3_FocusCameraOnEntity(Ent* entity)
 	d3_ActiveCameraAnimation = 0;
 	d3_CameraAnimating = 0;
 	h = d3_SampleAverageTerrainHeight(q);
-	q[1] = ((g_6a2560 - g_6a2558) * d3_CameraHeightFraction + g_6a2558) + h;
+	q[1] = ((d3_CameraMaxHeight - d3_CameraMinHeight) * d3_CameraHeightFraction + d3_CameraMinHeight) + h;
 	cam = d3_ActiveCamera;
 	dx = q[0] - *(float*) (cam + 0x4c);
 	dy = q[1] - *(float*) (cam + 0x50);
 	dz = q[2] - *(float*) (cam + 0x54);
-	n = g_6a256c;
+	n = d3_CameraAnimDuration;
 	len = (float) sqrt(dz * dz + dy * dy + dx * dx) * n * 0.0005f;
-	d3_AnimateObjectTransform(cam, q, rot, (int) MINV(MAXV(n, len), (float) (g_6a256c * 3)), 0x68);
+	d3_AnimateObjectTransform(cam, q, rot, (int) MINV(MAXV(n, len), (float) (d3_CameraAnimDuration * 3)), 0x68);
 	d3_CameraTargetRotation[0] = rot[0];
 	d3_CameraTargetRotation[1] = rot[1];
 	d3_CameraTargetRotation[2] = rot[2];

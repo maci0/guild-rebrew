@@ -23,14 +23,14 @@ extern int d3_ActiveScene;
 extern int main_LoopFlags;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char g_6abad8[];
-extern char g_6ababc[];
-extern char g_6abaa8[];
-extern char g_6aba94[];
-extern char g_6aba80[];
-extern char g_6aba70[];
-extern char g_6aba5c[];
-extern char g_6aba48[];
+extern char str_misc_scenechecker[];
+extern char str_ib_Dummies_checken_N[];
+extern char str_ib_Script_Info_N[];
+extern char str_ib_Memory_Info_N[];
+extern char str_ib_Market_Info_N[];
+extern char str_ib_Theatre_N[];
+extern char str_ib_Show_potions_N[];
+extern char str_ib_Show_player_N[];
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -66,16 +66,16 @@ void __cdecl d2_RunSceneChecker(void)
 
 	frame = 0;
 	t = main_LoopFlags;
-	d = d2_LoadForm(0, 0, g_6abad8);
+	d = d2_LoadForm(0, 0, str_misc_scenechecker);
 	d2_CenterDialogWindows(d);
 	d2_SetForm(d, 0);
-	h1 = d2_GetWindowListItem(d, 0, io_AppendText(g_6ababc, 2));
-	h2 = d2_GetWindowListItem(d, 0, io_AppendText(g_6abaa8, 2));
-	h3 = d2_GetWindowListItem(d, 0, io_AppendText(g_6aba94, 2));
-	h4 = d2_GetWindowListItem(d, 0, io_AppendText(g_6aba80, 2));
-	h5 = d2_GetWindowListItem(d, 0, io_AppendText(g_6aba70, 2));
-	h6 = d2_GetWindowListItem(d, 0, io_AppendText(g_6aba5c, 2));
-	h7 = d2_GetWindowListItem(d, 0, io_AppendText(g_6aba48, 2));
+	h1 = d2_GetWindowListItem(d, 0, io_AppendText(str_ib_Dummies_checken_N, 2));
+	h2 = d2_GetWindowListItem(d, 0, io_AppendText(str_ib_Script_Info_N, 2));
+	h3 = d2_GetWindowListItem(d, 0, io_AppendText(str_ib_Memory_Info_N, 2));
+	h4 = d2_GetWindowListItem(d, 0, io_AppendText(str_ib_Market_Info_N, 2));
+	h5 = d2_GetWindowListItem(d, 0, io_AppendText(str_ib_Theatre_N, 2));
+	h6 = d2_GetWindowListItem(d, 0, io_AppendText(str_ib_Show_potions_N, 2));
+	h7 = d2_GetWindowListItem(d, 0, io_AppendText(str_ib_Show_player_N, 2));
 	while (main_RunFrameLoop(d2_RunSceneChecker, t) != 0) {
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == h1) {

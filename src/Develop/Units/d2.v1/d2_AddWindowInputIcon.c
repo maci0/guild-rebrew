@@ -19,13 +19,19 @@ typedef struct
 // SIZE 0x160
 
 #include "Develop/client_types.h"
+#ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
+#endif
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern Tex_102d278 g_102d278[];
 extern char s_67d420[];
 
 #include "Develop/Units/Error/error_message.h"
-extern int g_1015f40[96];
+#ifdef REBREW_GOLD
+extern int d2_Windows[96];
+#endif
 #if !defined(REBREW_GOLD)
 void __cdecl d2_InsertControlAfterWindow(int slot, D2_WIN* parent);
 #endif
@@ -65,7 +71,7 @@ int __cdecl d2_AddWindowInputIcon(int x, int y, int width, int height, int flags
 	D2_WIN_GOLD* par;
 	int id;
 
-	par = &((D2_WIN_GOLD*) g_1015f40)[win];
+	par = &((D2_WIN_GOLD*) d2_Windows)[win];
 	if (par->active == 0) {
 		return -1;
 	}
@@ -75,14 +81,14 @@ int __cdecl d2_AddWindowInputIcon(int x, int y, int width, int height, int flags
 	}
 	id = d2_OpenInputIcon(par->left + x, par->top - par->scroll_y + y, width, height, flags);
 	d2_ReorderControlInWindow(id, par);
-	*(int*) ((char*) &g_00f8f080[id] + 0x30) = (int) par;
-	*(int*) ((char*) &g_00f8f080[id] + 0x40) = *(int*) ((char*) &g_00f8f080[par->slot] + 0x40);
-	*(short*) ((char*) &g_00f8f080[id] + 0x22) = par->top;
-	*(short*) ((char*) &g_00f8f080[id] + 0x24) = (par->height + par->top);
-	*(short*) ((char*) &g_00f8f080[id] + 0x1e) = par->left;
-	*(short*) ((char*) &g_00f8f080[id] + 0x20) = (par->left + par->width);
-	((D2_INPUT_ICON_TEX*) 0xfa6158)[*(int*) ((char*) &g_00f8f080[id] + 0x78)].i[0] = par->f27c;
-	((D2_INPUT_ICON_TEX*) 0xfa6158)[*(int*) ((char*) &g_00f8f080[id] + 0x78)].i[0x24 / 4] = par->left - *(short*) ((char*) &g_00f8f080[id] + 0x10) - par->f12 + par->width;
+	*(int*) ((char*) &d2_Controls[id] + 0x30) = (int) par;
+	*(int*) ((char*) &d2_Controls[id] + 0x40) = *(int*) ((char*) &d2_Controls[par->slot] + 0x40);
+	*(short*) ((char*) &d2_Controls[id] + 0x22) = par->top;
+	*(short*) ((char*) &d2_Controls[id] + 0x24) = (par->height + par->top);
+	*(short*) ((char*) &d2_Controls[id] + 0x1e) = par->left;
+	*(short*) ((char*) &d2_Controls[id] + 0x20) = (par->left + par->width);
+	((D2_INPUT_ICON_TEX*) 0xfa6158)[*(int*) ((char*) &d2_Controls[id] + 0x78)].i[0] = par->f27c;
+	((D2_INPUT_ICON_TEX*) 0xfa6158)[*(int*) ((char*) &d2_Controls[id] + 0x78)].i[0x24 / 4] = par->left - *(short*) ((char*) &d2_Controls[id] + 0x10) - par->f12 + par->width;
 	par->children[par->count] = id;
 	par->count++;
 	return id;

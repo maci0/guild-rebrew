@@ -104,9 +104,9 @@ void __cdecl amt_InitRulerEntity(int mode, int unused, unsigned short owner, RUL
 		int tmp;
 
 		if (mode == 0x15) {
-			p = gm_LookupHistoricalEntry(g_7728cc, &tmp);
+			p = gm_LookupHistoricalEntry(gm_NextHistoricalRulerId, &tmp);
 		} else {
-			p = gm_LookupHistoricalEntry(g_7728c4, &tmp);
+			p = gm_LookupHistoricalEntry(gm_NextHistoricalOfficeId, &tmp);
 		}
 	}
 	strcpy(g->name, p + 0xc);

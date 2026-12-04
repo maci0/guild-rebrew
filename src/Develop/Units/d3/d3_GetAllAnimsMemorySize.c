@@ -10,7 +10,7 @@ int __cdecl d3_GetAllAnimsMemorySize(void)
 
 	n = 0;
 	d3_ResetMemoryCountFlags(0x104);
-	for (p = g_1042320; p != g_1052a40; p = *(char**) (p + 0x160)) {
+	for (p = g_1042320; p != d3_AnimListSentinel; p = *(char**) (p + 0x160)) {
 		n += d3_GetAnimMemorySize(p);
 	}
 	return n;

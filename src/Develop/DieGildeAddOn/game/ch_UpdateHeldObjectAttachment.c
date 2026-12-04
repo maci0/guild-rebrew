@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 extern char* lpObjektePROT;
-extern char g_68b7ac[];
+extern char str_ob_s[];
 
 int* __cdecl gm_GetEquippedCombatGear(char*);
 
@@ -19,7 +19,7 @@ void __cdecl ch_UpdateHeldObjectAttachment(char* entity)
 		name = lpObjektePROT + obj_kind * 0x40 + obj_kind;
 		if (*(char**) (entity + 0x184) == 0)
 			return;
-		sprintf(buf, g_68b7ac, _strupr(name + 1));
+		sprintf(buf, str_ob_s, _strupr(name + 1));
 		if (*(char**) (*(char**) (entity + 0x184) + 0x64) != 0 &&
 		    strcmpi(*(char**) (*(char**) (entity + 0x184) + 0x64), buf) == 0)
 			return;

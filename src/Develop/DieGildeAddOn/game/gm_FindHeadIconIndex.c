@@ -4,9 +4,9 @@
 #include <stdio.h>
 #include <string.h>
 
-extern char g_69649c[];
-extern char g_6964b4[];
-extern char g_696488[];
+extern char str_s_HEAD_i_s_ICON_bmp[];
+extern char str_zigeunermeister[];
+extern char str_s_HEAD_i_ICON_bmp[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl _strcmpi(const char* a, const char* b);
@@ -30,15 +30,15 @@ int __cdecl gm_FindHeadIconIndex(char* name)
 		*p = 0;
 	}
 	for (i = 0; i < 4 && result == 0xff; i++) {
-		sprintf(full, g_69649c, base, i, suffix);
-		if (strstr(base, g_6964b4) != 0) {
-			sprintf(full, g_696488, base, i);
+		sprintf(full, str_s_HEAD_i_s_ICON_bmp, base, i, suffix);
+		if (strstr(base, str_zigeunermeister) != 0) {
+			sprintf(full, str_s_HEAD_i_ICON_bmp, base, i);
 		}
-		for (j = 0; j < g_773d40; j++) {
-			if (g_773d44[j * 0x30] == 0) {
+		for (j = 0; j < gm_HeadIconCount; j++) {
+			if (gm_HeadIconEntries[j * 0x30] == 0) {
 				break;
 			}
-			if (_strcmpi(full, g_773d44 + j * 0x30) == 0) {
+			if (_strcmpi(full, gm_HeadIconEntries + j * 0x30) == 0) {
 				result = j;
 				break;
 			}

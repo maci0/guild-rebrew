@@ -37,7 +37,7 @@ void __cdecl d2_DestroyGuiElement(int);
 int __cdecl d2_CreateElementAt(short, short, int);
 void __cdecl d2_MoveElement(short, short, int);
 
-#define SELECT_SLOTS ((Slot0474cf0*) g_00f8f080)
+#define SELECT_SLOTS ((Slot0474cf0*) d2_Controls)
 #define SELECT_CURRENT (*(Item0474cf0**) &tp_d2_SelectedControl)
 #define SELECT_ITEM(s) ((Item0474cf0*) (s).data)
 #define SELECT_ACTIVE(s) ((s).value_02c)
@@ -68,23 +68,23 @@ typedef struct Slot0474cf0 {
 
 extern int d2_Controls;
 extern int tp_d2_SelectedControl;
-extern int g_100f1cc;
-extern int g_100f898;
-extern int g_100f89c;
-extern int g_67d8ec;
-extern int g_67d3b0;
+extern int d2_ComboCycleIndex;
+extern int d2_EditCursorPosX;
+extern int d2_EditCursorPosY;
+extern int d2_TextCaretElementId;
+extern int d2_ExtraSymbolsResourceId;
 
 #define SELECT_SLOTS (*(Slot0474cf0**) &d2_Controls)
 #define SELECT_CURRENT (*(Item0474cf0**) &tp_d2_SelectedControl)
 #define SELECT_ITEM(s) ((s).item)
 #define SELECT_ACTIVE(s) ((s).active)
 #define SELECT_LIST(s) ((s).list)
-#define SELECT_CHILD_INDEX g_100f1cc
-#define SELECT_TEXT_X g_100f898
-#define SELECT_TEXT_Y g_100f89c
-#define SELECT_CURSOR_SLOT g_67d8ec
+#define SELECT_CHILD_INDEX d2_ComboCycleIndex
+#define SELECT_TEXT_X d2_EditCursorPosX
+#define SELECT_TEXT_Y d2_EditCursorPosY
+#define SELECT_CURSOR_SLOT d2_TextCaretElementId
 #define SELECT_CURSOR_OFFSET 7
-#define SELECT_CURSOR_IMAGE (g_67d3b0 + 8)
+#define SELECT_CURSOR_IMAGE (d2_ExtraSymbolsResourceId + 8)
 #define SELECT_MEASURE d2_MeasureTextWidth
 #define SELECT_DESTROY d2_DestroyElement
 #define SELECT_CREATE d2_CreateElement

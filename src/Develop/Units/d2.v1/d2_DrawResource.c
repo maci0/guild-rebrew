@@ -1,6 +1,6 @@
 #if !defined(REBREW_GOLD)
-extern int g_772504;
-extern signed char g_772510;
+extern int d2_ResourceCount;
+extern signed char d2_ResourceResolutionTier;
 #endif
 
 // SIZE 0x54
@@ -85,7 +85,7 @@ int __cdecl d2_DrawResource(int x, int y, int idx, int surface)
 	/* Gold callers discard EAX; native has no result return. */
 #else
 	result = 0;
-	if (idx <= g_772504) {
+	if (idx <= d2_ResourceCount) {
 		base = -1;
 		if ((((Rec*)d2_FileObjTable)[idx].type == 5 || ((Rec*)d2_FileObjTable)[idx].type == 8) && ((Rec*)d2_FileObjTable)[idx].x30 == 0) {
 			if (((Rec*)d2_FileObjTable)[((Rec*)d2_FileObjTable)[idx].link].x34 == 0) {
@@ -97,7 +97,7 @@ int __cdecl d2_DrawResource(int x, int y, int idx, int surface)
 			result = d2_GetResourceData(idx);
 		}
 		if (((Rec*)d2_FileObjTable)[idx].flags & 2) {
-			idx += g_772510;
+			idx += d2_ResourceResolutionTier;
 		}
 		if (result == 0) {
 			result = ((Rec*)d2_FileObjTable)[idx].x34;

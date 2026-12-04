@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern int g_68b79c;
+extern int cut_CombatActive;
 extern int cm_PacketDeltaBase;
 
 WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(char*);
@@ -17,7 +17,6 @@ void __cdecl cm_RequestChangeAttribute(void);
 void __cdecl cut_FinishBombThrow(char* a0)
 {
 #if defined(REBREW_GOLDDE)
-#define g_68b79c cut_CombatActive
 #define CUT_BOMB_SAMPLE_NAME 0x63649c
 #else
 #define CUT_BOMB_SAMPLE_NAME 0x68be64
@@ -30,7 +29,7 @@ void __cdecl cut_FinishBombThrow(char* a0)
 	rec = gm_GetEquippedCombatGear(obj);
 	d3_SpawnBombObject((char*) (*(int*) (*(int*) (obj + 0x184) + 0x34) + 0x4c));
 	sb_PlayVoice(cut_BombSampleBank, (char*) CUT_BOMB_SAMPLE_NAME, 3, 0x3f, 0x7f, 0, 0);
-	if (*(int*) ((char*) cut_ActivePlayerEntity + 4) == g_68b79c) {
+	if (*(int*) ((char*) cut_ActivePlayerEntity + 4) == cut_CombatActive) {
 		if (rec->f_58 == 1 || rec->f_58 == 2) {
 			e = (char*) gm_FindEntityActiveItem(obj);
 			if (e != 0) {
@@ -46,7 +45,7 @@ void __cdecl cut_FinishBombThrow(char* a0)
 #if defined(REBREW_GOLDDE)
 #undef cut_BombSampleBank
 #undef cut_ActivePlayerEntity
-#undef g_68b79c
+#undef cut_CombatActive
 #undef cm_PacketDeltaBase
 #endif
 }

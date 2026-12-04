@@ -2,7 +2,7 @@
 typedef Card_1007ce0 Card;
 // SIZE 0x10
 
-extern Card_1007ce0 g_1007ce0[24];
+extern Card_1007ce0 gm_CardGameSlots[24];
 
 /* ADDRESS: GOLDTL 0x004a7340 */
 int __cdecl gm_FindCardThreeOfAKind(int* h, int* out, int startAtTwo)
@@ -19,14 +19,14 @@ int __cdecl gm_FindCardThreeOfAKind(int* h, int* out, int startAtTwo)
 		p = &h[s];
 		i = s + 1;
 		do {
-			rank = g_1007ce0[*p].rank;
+			rank = gm_CardGameSlots[*p].rank;
 			out[0] = *p;
 			n = 1;
 			for (k = i; k < 5; k++) {
 				if (h[k] < 0) {
 					return 0;
 				}
-				if (g_1007ce0[h[k]].rank == rank) {
+				if (gm_CardGameSlots[h[k]].rank == rank) {
 					out[n++] = h[k];
 					if (n == 3) {
 						return 1;

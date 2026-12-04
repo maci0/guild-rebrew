@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern char sb_LogBuffer[256];
-extern int g_0063319c;
+extern int sb_WaveDriver;
 extern int* sb_BankListHead;
 char* __cdecl sb_FindVoiceBySample(int, int*);
 void __cdecl sb_StopVoice(void*, int);
@@ -19,7 +19,7 @@ int __cdecl sb_UnloadSampleBank(char* target)
     int rc;
     rc = 0;
     previous = 0;
-    if (!g_0063319c)
+    if (!sb_WaveDriver)
         return 1;
     if (!I32(0x633194) || !target) {
         rc = -1;

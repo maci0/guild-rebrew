@@ -21,12 +21,12 @@ extern int d2_SuppressOverlay;            /* 0x007725c8 */
 #include "Develop/Units/d2.v1/client_dialog_state.h"            /* 0x00774654 */
 extern char str_rb[3];
 extern unsigned char gm_ClientModeFlags;  /* 0x007747b0 */
-extern int g_9badc0;            /* 0x009badc0 */
-extern int g_9badc4;            /* 0x009badc4 */
-extern int g_9badc8;            /* 0x009badc8 */
-extern int g_9badcc;            /* 0x009badcc */
+extern int lb_NetSessionFlags;            /* 0x009badc0 */
+extern int lb_NetSessionDifficulty;            /* 0x009badc4 */
+extern int lb_NetSessionMapOrSpeed;            /* 0x009badc8 */
+extern int lb_NetSessionStartYear;            /* 0x009badcc */
 
-extern char g_7e22c0[], g_7e21a0[], g_7e1d00[];
+extern char io_GameIniPath[], ls_NetworkSavePath[], d2_SelectedPlayerName[];
 extern char s_6a1e4c[]; /* "Network" */
 extern char s_6a2e24[]; /* "_STADTWAPPEN_BERLIN" */
 extern char s_6a2e38[]; /* "_STADTWAPPEN_%s" */
@@ -87,13 +87,13 @@ char* __cdecl _strupr(char*);
 #define g_14ac614 (*(int*)0x14414b4)
 #define g_14ac618 (*(int*)0x14414b8)
 #define g_14ac61c (*(int*)0x14414bc)
-#define g_9badc0 (*(int*)0x9367c0)
-#define g_9badc4 (*(int*)0x9367c4)
-#define g_9badc8 (*(int*)0x9367c8)
-#define g_9badcc (*(int*)0x9367cc)
-#define g_7e22c0 ((char*)0x75e480)
-#define g_7e21a0 ((char*)0x75e360)
-#define g_7e1d00 ((char*)0x75dec0)
+#define lb_NetSessionFlags (*(int*)0x9367c0)
+#define lb_NetSessionDifficulty (*(int*)0x9367c4)
+#define lb_NetSessionMapOrSpeed (*(int*)0x9367c8)
+#define lb_NetSessionStartYear (*(int*)0x9367cc)
+#define io_GameIniPath ((char*)0x75e480)
+#define ls_NetworkSavePath ((char*)0x75e360)
+#define d2_SelectedPlayerName ((char*)0x75dec0)
 #define s_6a1e4c ((char*)0x623110)
 #define s_6a2e24 ((char*)0x6240d4)
 #define s_6a2e38 ((char*)0x6240e8)
@@ -307,7 +307,7 @@ label_539d27:
 							v7[(int) nt_IniHostName - (int) v8] = v2;
 							v7 = &v7[1];
 						} while (v2 != 0);
-						WritePrivateProfileStringA(s_6a1e4c, s_6a3a4c, nt_IniHostName, g_7e22c0);
+						WritePrivateProfileStringA(s_6a1e4c, s_6a3a4c, nt_IniHostName, io_GameIniPath);
 						d2_DialogCloseRequested = 1;
 						v38 = 1;
 						memcpy((void*) BROWSER_SESSION_BUFFER, v8, 0x80);
@@ -316,7 +316,7 @@ label_539d27:
 						if (a0 != 0 && ((int*) ((char*) hosts + 0x7c))[v32 * 0x20] == 0x7f) {
 							unsigned char* v10;
 							v8 = &((char*) hosts + 0x16)[v12];
-							v32 = (int) g_7e1d00 - (int) v8;
+							v32 = (int) d2_SelectedPlayerName - (int) v8;
 							do {
 								v2 = *v8;
 								v8[v32] = v2;
@@ -327,7 +327,7 @@ label_539d27:
 							v9 = v10;
 							do {
 								v3 = *v9;
-								v9[v32 + (int) g_7e21a0] = v3;
+								v9[v32 + (int) ls_NetworkSavePath] = v3;
 								v9 = &v9[1];
 							} while (v3 != 0);
 							do {
@@ -336,7 +336,7 @@ label_539d27:
 								v10 = &v10[1];
 							} while (v3 != 0);
 							*(int*) &gm_ClientModeFlags |= 0x40;
-							sprintf(savePath, s_6a3a54, g_7e21a0);
+							sprintf(savePath, s_6a3a54, ls_NetworkSavePath);
 							memset(header2, 0, sizeof(header2));
 
 
@@ -348,8 +348,8 @@ label_539d27:
 							memset((void*) ADDR_9BADA0, 0, 0x30);
 
 
-							g_9badc0 = (*(unsigned int*) (header2 + 0x60)) & 0xff;
-							g_9badc4 = (*(unsigned int*) (header2 + 0x6c)) & 0xff;
+							lb_NetSessionFlags = (*(unsigned int*) (header2 + 0x60)) & 0xff;
+							lb_NetSessionDifficulty = (*(unsigned int*) (header2 + 0x6c)) & 0xff;
 							v32 = 0;
 							do {
 								v2 = header2[0x40 + v32];
@@ -363,8 +363,8 @@ label_539d27:
 									((char*) ADDR_9BADB0)[v32] = v2;
 									v32 += 1;
 								} while (v2 != 0);
-								g_9badc8 = ((*(unsigned int*) (header2 + 0x63)) & 0xff);
-								g_9badcc = (*(unsigned int*) (header2 + 0x64));
+								lb_NetSessionMapOrSpeed = ((*(unsigned int*) (header2 + 0x63)) & 0xff);
+								lb_NetSessionStartYear = (*(unsigned int*) (header2 + 0x64));
 							}
 						}
 					}

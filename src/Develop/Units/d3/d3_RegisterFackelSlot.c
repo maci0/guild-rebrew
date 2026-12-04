@@ -1,5 +1,5 @@
-extern int g_773de0;
-extern char* g_7f3e60[];
+extern int d3_FackelSlotCount;
+extern char* d3_FackelSlots[];
 
 
 
@@ -7,7 +7,7 @@ extern char* g_7f3e60[];
 
 void __cdecl d3_RegisterFackelSlot(char* s)
 {
-	if (strstr(s, "ub_FACKEL_") != 0 && g_773de0 < 0x20) {
-		g_7f3e60[g_773de0++] = s;
+	if (strstr(s, "ub_FACKEL_") != 0 && d3_FackelSlotCount < 0x20) {
+		d3_FackelSlots[d3_FackelSlotCount++] = s;
 	}
 }

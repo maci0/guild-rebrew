@@ -1,20 +1,20 @@
-extern int g_68bfc0;
+extern int cut_DuelHudFormId;
 extern char* cut_DuelFighterB;
-extern int g_9afde0;
+extern int cut_DuelFighterA;
 extern char cut_DuelAccuracyBoostA;
 extern char cut_DuelAccuracyBoostB;
 extern char cut_DuelDamageReductionA;
 extern char cut_DuelDamageReductionB;
-extern unsigned char g_772f58;
-extern unsigned char g_772f59;
+extern unsigned char cut_DuelHitPointsDeltaB;
+extern unsigned char cut_DuelHitPointsDeltaA;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_Schuss[7];
 extern char str_kampf_taumeln[14];
 extern char str_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_TREFFER[42];
 extern char str_kampf_stich_ausweichen[23];
 extern char str_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_DANEBEN[42];
-extern double g_664108;
-extern double g_664180;
+extern double dbl_0_8;
+extern double dbl_0_66;
 
 void __cdecl d2_SetForm(int, int);
 int __cdecl gm_HasActiveSpecialObject(void*, int);
@@ -40,32 +40,32 @@ void __cdecl cut_ResolveDuelShot(char* task)
 	int n;
 	int hit;
 
-	d2_SetForm(g_68bfc0, 0);
+	d2_SetForm(cut_DuelHudFormId, 0);
 	e = *(char**) (task + 0x180);
 	foe = *(char**) (task + 0x17c);
 	a = gm_GetEntitySkill(e, 3);
 	gm_GetEntitySkill(foe, 3);
-	a = a * g_664108;
+	a = a * dbl_0_8;
 	if (gm_HasActiveSpecialObject(e, 0x16f) != 0) {
 		a = a * dbl_1_5;
 	}
-	if ((e == cut_DuelFighterB && cut_DuelAccuracyBoostB) || (e == (*(char * *)&g_9afde0) && cut_DuelAccuracyBoostA)) {
-		a = a * g_664180;
+	if ((e == cut_DuelFighterB && cut_DuelAccuracyBoostB) || (e == (*(char * *)&cut_DuelFighterA) && cut_DuelAccuracyBoostA)) {
+		a = a * dbl_0_66;
 	}
 	if (cut_RandFloat() < a) {
 		hit = 1;
-		if ((e == cut_DuelFighterB && cut_DuelDamageReductionB) || (e == (*(char * *)&g_9afde0) && cut_DuelDamageReductionA)) {
+		if ((e == cut_DuelFighterB && cut_DuelDamageReductionB) || (e == (*(char * *)&cut_DuelFighterA) && cut_DuelDamageReductionA)) {
 			n = cut_RandMod(0xf) + 5;
 		} else {
 			n = cut_RandMod(0x1e) + 0xf;
 		}
 		if (gm_HasActiveSpecialObject(foe, 0x2b5) != 0) {
-			n = ((float) n * g_662a6c);
+			n = ((float) n * flt_0_75);
 		}
 		if (foe == cut_DuelFighterB) {
-			g_772f58 = g_772f58 + n;
+			cut_DuelHitPointsDeltaB = cut_DuelHitPointsDeltaB + n;
 		} else {
-			g_772f59 = g_772f59 + n;
+			cut_DuelHitPointsDeltaA = cut_DuelHitPointsDeltaA + n;
 		}
 		d3_ScheduleActionTimer(foe, (*(float*) (foe + 0x1c) * 0.01 * n), 0);
 	} else {
@@ -81,7 +81,7 @@ void __cdecl cut_ResolveDuelShot(char* task)
 			if (*(int*) (*(char**) (foe + 0x184) + 0x128) == 0) {
 				ch_QueuePlayAnimation(*(char**) (foe + 0x184), str_kampf_taumeln, 1);
 			}
-			d2_SetForm(g_68bfc0, 0);
+			d2_SetForm(cut_DuelHudFormId, 0);
 			task = (char*) gm_NextCyclicShuffledIndex(6);
 			io_AppendText((char*) ((int) task + 0x1102), *(unsigned short*) foe);
 			d3snd_PlaySoundEffect(*(unsigned short*) foe, 0, str_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_TREFFER, (int) task);
@@ -103,6 +103,6 @@ void __cdecl cut_ResolveDuelShot(char* task)
 			d3snd_PlaySoundEffect(*(unsigned short*) foe, 0, str_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_DANEBEN, (int) task);
 		}
 	} else {
-		g_772f44 = 1;
+		cut_DuelFinishedFlag = 1;
 	}
 }

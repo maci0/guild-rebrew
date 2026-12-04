@@ -22,21 +22,21 @@ struct D3D_VIEWPORT8 {
 };
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_1052c00[16];
-extern float g_67a28c;
-extern float g_67a290;
-extern float g_67a294;
-extern float g_67a298;
-extern float g_67a29c;
-extern float g_67a2a0;
-extern float g_67a2a4;
-extern float g_67a2a8;
+extern float d3_ProjectionMatrix[16];
+extern float d3_CachedViewportWidth;
+extern float d3_CachedViewportHeight;
+extern float d3_CachedViewportX;
+extern float d3_CachedViewportY;
+extern float d3_CachedProjZNear;
+extern float d3_CachedProjZFar;
+extern float d3_CachedProjFov;
+extern float d3_CachedProjAspect;
 
 float* __stdcall D3DXMatrixPerspectiveFovLH(float*, float, float, float, float);
 typedef int(__stdcall* Fn3)(void* self, int a, int b);
 
-extern int g_14ce764;
-extern unsigned char g_6b7ff9;
+extern int d3d_CapsRasterCaps;
+extern unsigned char d3_WBufferEnabled;
 
 /* Sets the viewport and the perspective projection, skipping whichever of
  * the two did not change since the last call. */
@@ -50,26 +50,26 @@ void __cdecl d3_SetViewportAndProjection(float fov, float aspect, float width, f
 	if (dev == 0) {
 		return;
 	}
-	if (width != g_67a28c || height != g_67a290 || x != g_67a294 || y != g_67a298) {
-		((struct D3D_VIEWPORT8*) g_1052be0)->width = width;
-		((struct D3D_VIEWPORT8*) g_1052be0)->height = height;
-		((struct D3D_VIEWPORT8*) g_1052be0)->min_z = 0.0f;
-		((struct D3D_VIEWPORT8*) g_1052be0)->max_z = 1.0f;
-		((struct D3D_VIEWPORT8*) g_1052be0)->x = x;
-		((struct D3D_VIEWPORT8*) g_1052be0)->y = y;
-		dev->vtbl->SetViewport(dev, g_1052be0);
-		g_67a28c = width;
-		g_67a290 = height;
-		g_67a294 = x;
-		g_67a298 = y;
+	if (width != d3_CachedViewportWidth || height != d3_CachedViewportHeight || x != d3_CachedViewportX || y != d3_CachedViewportY) {
+		((struct D3D_VIEWPORT8*) d3_D3DViewport)->width = width;
+		((struct D3D_VIEWPORT8*) d3_D3DViewport)->height = height;
+		((struct D3D_VIEWPORT8*) d3_D3DViewport)->min_z = 0.0f;
+		((struct D3D_VIEWPORT8*) d3_D3DViewport)->max_z = 1.0f;
+		((struct D3D_VIEWPORT8*) d3_D3DViewport)->x = x;
+		((struct D3D_VIEWPORT8*) d3_D3DViewport)->y = y;
+		dev->vtbl->SetViewport(dev, d3_D3DViewport);
+		d3_CachedViewportWidth = width;
+		d3_CachedViewportHeight = height;
+		d3_CachedViewportX = x;
+		d3_CachedViewportY = y;
 	}
-	if (fov != g_67a2a4 || aspect != g_67a2a8 || znear != g_67a29c || zfar != g_67a2a0) {
-		D3DXMatrixPerspectiveFovLH(g_1052c00, fov, aspect, znear, zfar);
-		((struct D3D_DEV_CTX*)d3_Direct3DDevice8)->vtbl->SetTransform((d3_Direct3DDevice8), 3, g_1052c00);
-		g_67a29c = znear;
-		g_67a2a0 = zfar;
-		g_67a2a8 = aspect;
-		g_67a2a4 = fov;
+	if (fov != d3_CachedProjFov || aspect != d3_CachedProjAspect || znear != d3_CachedProjZNear || zfar != d3_CachedProjZFar) {
+		D3DXMatrixPerspectiveFovLH(d3_ProjectionMatrix, fov, aspect, znear, zfar);
+		((struct D3D_DEV_CTX*)d3_Direct3DDevice8)->vtbl->SetTransform((d3_Direct3DDevice8), 3, d3_ProjectionMatrix);
+		d3_CachedProjZNear = znear;
+		d3_CachedProjZFar = zfar;
+		d3_CachedProjAspect = aspect;
+		d3_CachedProjFov = fov;
 	}
 }
 
@@ -77,8 +77,8 @@ void __cdecl d3_SetViewportAndProjection(float fov, float aspect, float width, f
 /* ADDRESS: GOLDDE 0x00430490 */
 void __cdecl d3_SetFogEnabled(char on)
 {
-	if (((void**)d3_Direct3DDevice8) != 0 && (g_14ce764 & 0x40000) != 0 && on != (*(char *)&g_6b7ff9)) {
+	if (((void**)d3_Direct3DDevice8) != 0 && (d3d_CapsRasterCaps & 0x40000) != 0 && on != (*(char *)&d3_WBufferEnabled)) {
 		((Fn3) ((void**) *((void**)d3_Direct3DDevice8))[0xc8 / 4])(((void**)d3_Direct3DDevice8), 7, (on != 0) + 1);
-		(*(char *)&g_6b7ff9) = on;
+		(*(char *)&d3_WBufferEnabled) = on;
 	}
 }

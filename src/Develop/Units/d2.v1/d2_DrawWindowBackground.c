@@ -99,7 +99,7 @@ void __cdecl d2_DrawWindowBackground(D2_BG_WINDOW* w, int dst)
 		d2_DrawSprite(w->x - w->sx, w->y - w->sy, dst, w->img);
 	if (w->tex != -1 && (tex = d2_GetResourceData(w->tex)) != 0) {
 		clipLeft = d2_ClipLeft;
-		clipTop = g_7725fc;
+		clipTop = d2_ClipTop;
 		clipRight = d2_ClipRight;
 		clipBottom = d2_ClipBottom;
 		d2_SetClipRect(w->x, w->y, w->w + w->x, w->h + w->y);

@@ -13,7 +13,7 @@
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 
-extern int g_7747f0;
+extern int he_Event0x85Enabled;
 extern char gm_InWorldHud;
 extern char* gm_MarketEntity;
 extern char str_empty[];
@@ -36,7 +36,7 @@ void __cdecl he_RunEvent0x85(char* u)
 	char* p;
 
 	n = 0;
-	if (g_7747f0 == 0) {
+	if (he_Event0x85Enabled == 0) {
 		((HE_ACTION_RECORD*) u)->f_70 = -1;
 	}
 	switch (((HE_ACTION_RECORD*) u)->f_70) {

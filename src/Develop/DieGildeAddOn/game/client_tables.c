@@ -9,7 +9,7 @@
 /* ADDRESS: GOLDTL 0x0068e020 */
 /* ADDRESS: GOLD 0x0060f2f0 */
 /* ADDRESS: GOLDDE 0x006385a0 */
-Entry68e020 g_68e020[32] = {
+Entry68e020 gm_PresetCharacterSlots[32] = {
 	{ /* mVen */
 		0x6d56656e, "Maven", "of Reading", {0x40, 0x20, 0x60, 0x60, 0x40, 0x00, 0x00, 0x00},
 		{
@@ -431,7 +431,7 @@ Entry68e020 g_68e020[32] = {
 /* ADDRESS: GOLDTL 0x00690648 */
 /* ADDRESS: GOLD 0x00611918 */
 /* ADDRESS: GOLDDE 0x0063abc8 */
-HEAD_SET g_690648[35] = {
+HEAD_SET gm_WorkerMaleHeadSets[35] = {
 	{12, "bergmann3_MANN", {255, 255, 255, 255}},
 	{10, "bergmann2_MANN", {255, 255, 255, 255}},
 	{11, "bergmann3_MANN", {255, 255, 255, 255}},
@@ -470,7 +470,7 @@ HEAD_SET g_690648[35] = {
 /* ADDRESS: GOLDTL 0x00690f98 */
 /* ADDRESS: GOLD 0x00612268 */
 /* ADDRESS: GOLDDE 0x0063b518 */
-HEAD_SET g_690f98[35] = {
+HEAD_SET gm_WorkerFemaleHeadSets[35] = {
 	{14, "buergerin_FRAU", {255, 255, 255, 255}},
 	{13, "handwerkerin2_FRAU", {255, 255, 255, 255}},
 	{5, "handwerkerin_FRAU", {255, 255, 255, 255}},
@@ -730,7 +730,7 @@ Entry680bd0 gm_MissionSpecs[48] = {
 /* ADDRESS: GOLDTL 0x00699398 */
 /* ADDRESS: GOLD 0x0061a668 */
 /* ADDRESS: GOLDDE 0x00643918 */
-CharacterStatRecord g_699398[95] = {
+CharacterStatRecord gm_CharacterStatRecords[95] = {
 	STAT_RECORD(0x00, 0x00, 0x00, 0x00, 0x00, 0x00),
 	STAT_RECORD(0x69, 0x69, 0xe7, 0xe7, 0x69, 0x04),
 	STAT_RECORD(0x3f, 0x3f, 0xbd, 0xbd, 0x3f, 0x03),
@@ -831,7 +831,7 @@ CharacterStatRecord g_699398[95] = {
 /* ADDRESS: GOLDTL 0x006995d8 */
 /* ADDRESS: GOLD 0x0061a8a8 */
 /* ADDRESS: GOLDDE 0x00643b58 */
-CharacterStatRecord g_6995d8[35] = {
+CharacterStatRecord gm_CategoryStatTemplates[35] = {
 	STAT_RECORD(0x00, 0x00, 0x00, 0x00, 0x00, 0x00),
 	STAT_RECORD(0x2a, 0x00, 0x7e, 0x7e, 0x15, 0x00),
 	STAT_RECORD(0x15, 0x00, 0x54, 0x54, 0x00, 0x00),
@@ -1063,7 +1063,7 @@ char hst_ContextNames[15][64] = {
 /* ADDRESS: GOLDTL 0x00699b18 */
 /* ADDRESS: GOLD 0x0061ade8 */
 /* ADDRESS: GOLDDE 0x00644098 */
-BuildingMotionSet g_699b18[19] = {
+BuildingMotionSet ch_BuildingMotionSets[19] = {
 	{20, {
 		"bewegung/dreh_90_links", "bewegung/dreh_90_rechts", "bewegung/gehen",
 		"gestik/kinn_kratzen", "gestik/kopf_kratzen", "gestik/bein_kratzen",
@@ -1222,7 +1222,7 @@ BuildingMotionSet g_699b18[19] = {
 /* ADDRESS: GOLDTL 0x006819b8 */
 /* ADDRESS: GOLD 0x00602d50 */
 /* ADDRESS: GOLDDE 0x0062c008 */
-MSX_LOCATION_TRACK_MAP g_6819b8[45] = {
+MSX_LOCATION_TRACK_MAP msx_LocationTrackTable[45] = {
 	{7, 0, -1, {"cd1\\LichtUndGnade.mp3", "cd1\\Moenchsgesang.mp3", "cd1\\Sakral.mp3", "cd2\\AmKuehlenGrabe.mp3"}},
 	{2, 23, -1, {"cd1\\AufDemBall.mp3"}},
 	{2, 20, -1, {"cd1\\FinsterePlaene.mp3", "cd1\\RuestetEuch.mp3", "cd1\\FinstererPriester.mp3"}},
@@ -1305,7 +1305,7 @@ IdGroup msx_LocationTrackGroups[26] = {
 /* ADDRESS: GOLDTL 0x006aa0b0 */
 /* ADDRESS: GOLD 0x0062afa0 */
 /* ADDRESS: GOLDDE 0x00654258 */
-BuildingHours g_6aa0b0[19] = {
+BuildingHours gm_BuildingHoursTable[19] = {
 	{5, 9, 20, 0},
 	{6, 7, 22, 0},
 	{8, 9, 20, 0},
@@ -1339,7 +1339,7 @@ HEAD_SET g_SpyHeadSets[3] = {
 /* ADDRESS: GOLDTL 0x00696540 */
 /* ADDRESS: GOLD 0x00617810 */
 /* ADDRESS: GOLDDE 0x00640ac0 */
-float g_696540[4] = {
+float gm_BuildingOpenHours[4] = {
 	8.0f,
 	7.0f,
 	8.0f,
@@ -1349,7 +1349,7 @@ float g_696540[4] = {
 /* ADDRESS: GOLDTL 0x00696550 */
 /* ADDRESS: GOLD 0x00617820 */
 /* ADDRESS: GOLDDE 0x00640ad0 */
-float g_696550[4] = {
+float gm_BuildingCloseHours[4] = {
 	20.0f,
 	21.0f,
 	20.0f,
@@ -1359,7 +1359,7 @@ float g_696550[4] = {
 /* ADDRESS: GOLDTL 0x00696560 */
 /* ADDRESS: GOLD 0x00617830 */
 /* ADDRESS: GOLDDE 0x00640ae0 */
-SeasonKindRecord g_696560[10] = {
+SeasonKindRecord gm_SeasonKindRecords[10] = {
 	{0, 0.0f, 0x1},
 	{1, 40.0f, 0x10},
 	{2, 15.0f, 0x10},
@@ -1375,7 +1375,7 @@ SeasonKindRecord g_696560[10] = {
 /* ADDRESS: GOLDTL 0x006a2528 */
 /* ADDRESS: GOLD 0x006237d8 */
 /* ADDRESS: GOLDDE 0x0064ca60 */
-CameraPreset g_6a2528[3] = {
+CameraPreset d3_CameraPosPresets[3] = {
 	{1200.0f, -0.9f},
 	{650.0f, -0.4712389f},
 	{190.0f, -0.10471976f},
@@ -1384,7 +1384,7 @@ CameraPreset g_6a2528[3] = {
 /* ADDRESS: GOLDTL 0x006a2540 */
 /* ADDRESS: GOLD 0x006237f0 */
 /* ADDRESS: GOLDDE 0x0064ca78 */
-CameraPreset g_6a2540[3] = {
+CameraPreset d3_CameraDirPresets[3] = {
 	{1200.0f, -0.9f},
 	{1800.0f, -1.0821041f},
 	{2400.0f, -1.0471976f},

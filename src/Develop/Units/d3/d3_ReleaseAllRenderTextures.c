@@ -40,9 +40,9 @@ void __cdecl d3_ReleaseAllRenderTextures(void)
 
 extern char* d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
-extern int g_10405cc;
+extern int d3_TextureRootDir;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_67bd2c;
+extern int d3_DefaultMipLevels;
 
 void __cdecl d3_ReleaseTexture(char* p);
 
@@ -61,9 +61,9 @@ void __cdecl d3_ReleaseAllRenderTextures(void)
 	}
 	m_FreeTracked(d3_TextureBank);
 	d3_TextureBank = 0;
-	g_10405cc = 0;
-	g_10405c4 = 0;
-	g_67bd2c = 0;
+	d3_TextureRootDir = 0;
+	d3_TextureCount = 0;
+	d3_DefaultMipLevels = 0;
 }
 
 #endif

@@ -1,4 +1,4 @@
-extern char g_6ac95c[];
+extern char str_1N5[];
 /* Item cell used by the gold-trade grid. */
 typedef struct D2_PERSON_CARD_ITEM {
 	int* obj;		/* +0x00 */
@@ -133,14 +133,14 @@ int __cdecl d2_DrawPersonCardGrid(int a0, int mode, int filter, int itemCount, D
 			}
 			d2_AddElementToWindow((int) *(short*) (d2_FileObjTable + 0x1ebd8) - 0x10 + (left), (int) *(short*) (d2_FileObjTable + 0x1ebda) - 0x13 + y, item->cw28, d2_CurrentWindowId);
 			if (mode == 7) {
-				io_FormatTextBuffer(buf, ((int) &g_6ac95c + 0x8), (*(char*) ((int) item->obj + 9) ? 0x11e : 0x114) + (unsigned int) *(unsigned char*) ((int) item->obj + 0xd), *(unsigned short*) item->obj);
+				io_FormatTextBuffer(buf, ((int) &str_1N5 + 0x8), (*(char*) ((int) item->obj + 9) ? 0x11e : 0x114) + (unsigned int) *(unsigned char*) ((int) item->obj + 0xd), *(unsigned short*) item->obj);
 				d2_ShowCenteredText(buf, x, item->y, 0xca, 0x56);
 				io_FormatTextBuffer(buf, (int) &str_fmt_s, (*(char*) ((int) item->obj + 9) ? 0x27b : 0x253) + (unsigned int) *(unsigned char*) ((int) item->obj + 0x169));
 				d2_ShowCenteredText(buf, x, item->y + 0xf, 0xca, 0x56);
 			} else {
-				io_FormatTextBuffer(buf, ((int) &g_6ac95c + 0x8), (*(char*) ((int) item->obj + 9) ? 0x11e : 0x114) + (unsigned int) *(unsigned char*) ((int) item->obj + 0xd), *(unsigned short*) item->obj);
+				io_FormatTextBuffer(buf, ((int) &str_1N5 + 0x8), (*(char*) ((int) item->obj + 9) ? 0x11e : 0x114) + (unsigned int) *(unsigned char*) ((int) item->obj + 0xd), *(unsigned short*) item->obj);
 				d2_ShowCenteredText(buf, x, item->y, 0xca, 0x56);
-				io_FormatTextBuffer(buf, (int) &g_6ac95c, *(unsigned short*) item->obj);
+				io_FormatTextBuffer(buf, (int) &str_1N5, *(unsigned short*) item->obj);
 				d2_ShowCenteredText(buf, x, item->y + 0xf, 0xca, 0x56);
 			}
 			if (item->obj != (int*) owner && *(char*) ((int) item->obj + 2) != 6) {
@@ -152,7 +152,7 @@ int __cdecl d2_DrawPersonCardGrid(int a0, int mode, int filter, int itemCount, D
 				}
 				d2_SetElementEnabled(item->win2, 1);
 #ifdef REBREW_GOLD
-				((D2_CONTROL_GOLD*)g_00f8f080)[item->win2].value_04c = 1;
+				((D2_CONTROL_GOLD*)d2_Controls)[item->win2].value_04c = 1;
 #else
 				((D2_CONTROL_TL*)(*(int*)&d2_Controls))[item->win2].value_05c = 1;
 #endif
@@ -162,9 +162,9 @@ int __cdecl d2_DrawPersonCardGrid(int a0, int mode, int filter, int itemCount, D
 			}
 			if (filter == 0 || gm_MatchesTargetFilter(*&gm_LocalPlayerSlot, *(unsigned short*) item->obj, filter, 0) != 0) {
 #ifdef REBREW_GOLD
-				((D2_CONTROL_GOLD*)g_00f8f080)[item->win].value_04c = 1;
-				((D2_CONTROL_GOLD*)g_00f8f080)[item->win].flags_1c0 = 3;
-				*(int*)&((D2_CONTROL_GOLD*)g_00f8f080)[item->win].unknown_2e8 = (int) item->obj;
+				((D2_CONTROL_GOLD*)d2_Controls)[item->win].value_04c = 1;
+				((D2_CONTROL_GOLD*)d2_Controls)[item->win].flags_1c0 = 3;
+				*(int*)&((D2_CONTROL_GOLD*)d2_Controls)[item->win].unknown_2e8 = (int) item->obj;
 #else
 				((D2_CONTROL_TL*)(*(int*)&d2_Controls))[item->win].value_05c = 1;
 				((D2_CONTROL_TL*)(*(int*)&d2_Controls))[item->win].flags_1d0 = 3;

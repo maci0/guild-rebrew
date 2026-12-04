@@ -28,7 +28,7 @@ extern unsigned char* lpGebaeudePROT;
 extern char gm_TownTable[];
 extern Slot21c gm_EntitySlotTable[];
 extern int main_FrameHandlerStack[][2];
-extern int g_774650;
+extern int main_FrameLoopDepth;
 extern char* d2_InteriorBuilding;
 extern int d3_CurrentContextIndex;
 
@@ -86,7 +86,7 @@ void __cdecl he_StepTransportCarrier(char* e)
 		((HE_ACTION_RECORD*) e)->f_ec = cm_RequestMoveObjekt(c->entity_id.s32, s44->entity_id.s32, r->entity_id.s32);
 		if (c->type.u8 == 0x47) {
 			io_FormatTextBuffer(msg, 0x1c3b, 1, 0x1c39, gm_TownTable + c->f_65.s32 * 0x2f4);
-			if ((main_FrameHandlerStack[g_774650][0] != (int) d2_RunTradeInventoryPanel || d2_InteriorBuilding != ((char *) c)) &&
+			if ((main_FrameHandlerStack[main_FrameLoopDepth][0] != (int) d2_RunTradeInventoryPanel || d2_InteriorBuilding != ((char *) c)) &&
 			    !(r->f_20.c & 1) && e[0xf2] == 0) {
 				he_MessageBoxQuickjump(gm_EntitySlotTable[((HE_ACTION_RECORD*) e)->house].id, r->entity_id.s32, msg, 0,
 				    0x609, c->entity_id.s32, -1, 0, "_NACHRICHTEN_HS_60");
@@ -94,7 +94,7 @@ void __cdecl he_StepTransportCarrier(char* e)
 		} else if (((BUILDING_RECORD*) b)->type.u8 == 0x47) {
 			io_FormatTextBuffer(msg, 0x1c3d, 1, 0x1c39, gm_TownTable + ((BUILDING_RECORD*) b)->f_65.s32 * 0x2f4,
 			    c->slot_index.u16, c);
-			if ((main_FrameHandlerStack[g_774650][0] != (int) d2_RunTradeInventoryPanel || d2_InteriorBuilding != ((char *) c)) &&
+			if ((main_FrameHandlerStack[main_FrameLoopDepth][0] != (int) d2_RunTradeInventoryPanel || d2_InteriorBuilding != ((char *) c)) &&
 			    !(r->f_20.c & 1) && e[0xf2] == 0) {
 				he_MessageBoxQuickjump(gm_EntitySlotTable[((HE_ACTION_RECORD*) e)->house].id, r->entity_id.s32, msg, 0,
 				    0x609, c->entity_id.s32, -1, 0, "_NACHRICHTEN_HS_59");
@@ -121,7 +121,7 @@ void __cdecl he_StepTransportCarrier(char* e)
 					io_FormatTextBuffer(msg, 0x1c44, c);
 				}
 			}
-			if ((main_FrameHandlerStack[g_774650][0] != (int) d2_RunTradeInventoryPanel || d2_InteriorBuilding != ((char *) c)) &&
+			if ((main_FrameHandlerStack[main_FrameLoopDepth][0] != (int) d2_RunTradeInventoryPanel || d2_InteriorBuilding != ((char *) c)) &&
 			    !(r->f_20.c & 1) && e[0xf2] == 0) {
 				if (text[0] != 0) {
 					he_MessageBoxQuickjump(gm_EntitySlotTable[((HE_ACTION_RECORD*) e)->house].id, r->entity_id.s32,

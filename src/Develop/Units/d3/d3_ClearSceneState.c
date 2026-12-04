@@ -30,13 +30,13 @@ typedef struct {
 	int x3c8;
 } Cfg;
 
-extern char g_1043060;
+extern char d3_SceneObjectHeadSentinel;
 extern int d3_CurrentFloor;
 extern int d3_ActiveScene;
 extern VECTOR3 d3_SceneLightingVec;
 VECTOR3 d3_SceneAmbientColor = { 200.0f };
-extern Pal_1041d20 g_1041d20[6];
-extern char g_1041d80[];
+extern Pal_1041d20 d3_ActiveFogPalette[6];
+extern char d3_CurrentLightingPreset[];
 extern int d3_MegaCamera;
 extern char* d3_SideViewCamera;
 extern char* d3_FrontViewCamera;
@@ -64,23 +64,23 @@ void __cdecl d3_ClearSceneState(void)
 	while ((*(void**)&d3_ObjectListHead) != &(*d3_SceneObjectSentinel)) {
 		d3_DisposeObject((*(void**)&d3_ObjectListHead));
 	}
-	while (((void*)d3_SceneRenderListHead) != &(*g_1040640)) {
+	while (((void*)d3_SceneRenderListHead) != &(*d3_SceneRenderListTailSentinel)) {
 		d3_FreeMeshObject((d3_SceneRenderListHead));
 	}
 	if (d3_CurrentFloor != 0) {
 		d3_ReleaseRenderDeviceContext(d3_CurrentFloor);
 		d3_CurrentFloor = 0;
 	}
-	if (g_6b89c0 != 0) {
-		d3_FreeSkyDome(g_6b89c0);
-		g_6b89c0 = 0;
+	if (d3_ActiveSky != 0) {
+		d3_FreeSkyDome(d3_ActiveSky);
+		d3_ActiveSky = 0;
 	}
 	if (((Cfg*)d3_ActiveScene)->x3c8 != 0) {
 		m_FreeTracked(((Cfg*)d3_ActiveScene)->x3c8);
 		((Cfg*)d3_ActiveScene)->x3c8 = 0;
 	}
 	(*(void**)&d3_ObjectListHead) = &(*d3_SceneObjectSentinel);
-	(*(void**)&g_1042538) = &g_1043060;
+	(*(void**)&d3_SceneRootSentinelTail) = &d3_SceneObjectHeadSentinel;
 	d3_SceneLightingVec.x = 0.0f;
 	d3_SceneLightingVec.y = 0.0f;
 	d3_SceneLightingVec.z = 0.0f;
@@ -88,19 +88,19 @@ void __cdecl d3_ClearSceneState(void)
 	d3_SceneAmbientColor.y = 200.0f;
 	d3_SceneAmbientColor.z = 200.0f;
 	for (i = 0; i < 6; i++) {
-		g_1041d20[i].color = 0;
-		g_1041d20[i].f8 = 0.0f;
-		g_1041d20[i].f4 = 0.0f;
+		d3_ActiveFogPalette[i].color = 0;
+		d3_ActiveFogPalette[i].f8 = 0.0f;
+		d3_ActiveFogPalette[i].f4 = 0.0f;
 	}
 	n = 0x48;
 	for (i = 0; i < 7; i++) {
-		((D3_SCENE_SLOT*)g_1041d80)[i].a.x = d3_SceneAmbientColor.x;
-		((D3_SCENE_SLOT*)g_1041d80)[i].a.y = d3_SceneAmbientColor.y;
-		((D3_SCENE_SLOT*)g_1041d80)[i].a.z = d3_SceneAmbientColor.z;
-		((D3_SCENE_SLOT*)g_1041d80)[i].b.x = d3_SceneLightingVec.x;
-		((D3_SCENE_SLOT*)g_1041d80)[i].b.y = d3_SceneLightingVec.y;
-		((D3_SCENE_SLOT*)g_1041d80)[i].b.z = d3_SceneLightingVec.z;
-		d = (char*) ((D3_SCENE_SLOT*)g_1041d80)[i].pal;
+		((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].a.x = d3_SceneAmbientColor.x;
+		((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].a.y = d3_SceneAmbientColor.y;
+		((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].a.z = d3_SceneAmbientColor.z;
+		((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].b.x = d3_SceneLightingVec.x;
+		((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].b.y = d3_SceneLightingVec.y;
+		((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].b.z = d3_SceneLightingVec.z;
+		d = (char*) ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].pal;
 		/*
 		 * TODO: replace this inline-asm copy with proper C once a spelling is
 		 * found; recorded C copy probes did not emit the prelude
@@ -108,7 +108,7 @@ void __cdecl d3_ClearSceneState(void)
 		 */
 		__asm {
 			mov edi, d
-			mov esi, offset g_1041d20
+			mov esi, offset d3_ActiveFogPalette
 			mov ebx, n
 			lea ecx, [edi+edi*2]
 			and ecx, 3
@@ -129,7 +129,7 @@ void __cdecl d3_ClearSceneState(void)
 	(*(int*)&d3_FrontViewCamera) = 0;
 	(*(int*)&d3_TopViewCamera) = 0;
 	d3_CreateSceneCameras();
-	g_6b8058 = 0;
+	d3_UniverseStateFlags = 0;
 	g_67a37c = 4;
 	g_67a380 = 0xf;
 	((Level*)d3_Universes)[d3_CurrentContextIndex].x84 = 0;

@@ -20,7 +20,7 @@ void __cdecl gm_HandleCannonAimInput(void)
 	cut_UpdateActiveBombs();
 	if (io_RightShiftKeyDown != 0) {
 		d2_CursorStateId = 0x21;
-		if (g_14ce8d8 != 0) {
+		if (io_LeftButtonPressed != 0) {
 			sb_PlayVoice(0, "schuss_s", 1, 0x3f, 0x7f, 0, 0);
 			if ((*(int*)&sv_HoveredCharacter) != 0) {
 				cut_PlayHitReaction((*(int*)&sv_HoveredCharacter));

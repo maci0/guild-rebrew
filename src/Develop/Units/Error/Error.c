@@ -22,12 +22,9 @@ extern unsigned int g_6b6f50;
 extern char g_14cc600[];
 extern HWND g_14ce600;
 extern char g_14ce620[];
-extern char g_677918[];
-extern char g_677948[];
-extern char g_677ac8[];
-extern char g_677adc[];
-extern char g_677ca8[];
-extern char g_677cc8[];
+extern char s_fmt_path_join[];
+extern char s_LogFile_has_been_deleted[];
+extern char s_error_log_banner[];
 #endif
 
 void __cdecl DispatchLogOutput(const char* text, int output_mask, int severity);
@@ -1242,33 +1239,33 @@ void __cdecl InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned
 	GetWindowTextA((HWND) c, path, 0x100);
 	GetModuleFileNameA(0, g_14ce620, 0x104);
 	*strrchr(g_14ce620, 0x5c) = 0;
-	sprintf(g_14cc600, g_677cc8, path, ctime((long*) &now));
+	sprintf(g_14cc600, s_error_log_banner, path, ctime((long*) &now));
 	if (g_log_mode_flags & 1) {
-		string_cursor = g_677948;
+		string_cursor = g_log_format_table;
 		do {
-			sprintf(buf, g_677adc, g_14ce620, string_cursor);
+			sprintf(buf, s_fmt_path_join, g_14ce620, string_cursor);
 			file = fopen(buf, "at");
 			if (file != 0) {
 				fseek(file, 0, 2);
 				if (ftell(file) > 0x10000) {
 					fclose(file);
 					file = fopen(buf, "wt");
-					fputs(g_677ca8, file);
+					fputs(s_LogFile_has_been_deleted, file);
 				}
 				fclose(file);
 			}
 			string_cursor += 0x20;
-		} while ((int) string_cursor < (int) g_677ac8);
+		} while ((int) string_cursor < (int) g_log_newline);
 	}
 	if (g_log_mode_flags & 8) {
 		AllocConsole();
 		g_log_file_handle = (int) GetStdHandle(STD_OUTPUT_HANDLE);
 	}
-	string_cursor = g_677918;
+	string_cursor = (char*) g_log_level_table;
 	do {
 		DispatchLogOutput(g_14cc600, g_log_mode_flags, *(int*) string_cursor);
 		string_cursor += 4;
-	} while ((int) string_cursor < (int) g_677948);
+	} while ((int) string_cursor < (int) g_log_format_table);
 }
 #endif
 
@@ -1299,7 +1296,7 @@ void __cdecl ShutdownClientLogAndErrorHandler(void)
 {
 	int a;
 
-	for (a = (int) &g_677918; a < ((int) &g_677918 + 0x30); a += 4) {
+	for (a = (int) &g_log_level_table; a < ((int) &g_log_level_table + 0x30); a += 4) {
 		DispatchLogOutput("Error-Handler closed.\n", *(int*) &g_6b6f50, *(int*) a);
 	}
 	if (*(unsigned char*) &g_6b6f50 & 8) {

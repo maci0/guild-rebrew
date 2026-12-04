@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_68d6d0[];
+extern char str_cut_rnd_i[];
 
 int __cdecl sprintf(char*, char*, ...);
 
@@ -11,7 +11,7 @@ unsigned int __cdecl cut_RandMod(unsigned int n)
 	if (n == 0)
 		return 0;
 	cut_RandomSeed = cut_RandomSeed * 0x41c64e6d + 0x3039;
-	sprintf(buf, g_68d6d0, ((unsigned short*) &cut_RandomSeed)[1] % 0x7fffu);
+	sprintf(buf, str_cut_rnd_i, ((unsigned short*) &cut_RandomSeed)[1] % 0x7fffu);
 	return ((unsigned short*) &cut_RandomSeed)[1] % 0x7fffu % n;
 }
 unsigned char _dpad_9afde4[2620];

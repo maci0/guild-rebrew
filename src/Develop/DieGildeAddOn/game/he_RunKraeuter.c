@@ -12,10 +12,10 @@ extern char str_Kraeuter[8];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern unsigned char* lpGebaeudePROT;
 typedef struct { unsigned char kind; unsigned char unknown01[0x24c]; } Building560290;
-extern float g_696540[];
-extern float g_696550[];
-extern double g_6629c8;
-extern double g_662908;
+extern float gm_BuildingOpenHours[];
+extern float gm_BuildingCloseHours[];
+extern double dbl_1_0_alt;
+extern double dbl_0_5;
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern unsigned char gm_ActiveTownIndex;
@@ -59,7 +59,7 @@ void __cdecl he_RunKraeuter(char* action)
 	win = gm_GetSeason(&gm_GameTime);
 	value = gm_GameTimeHour & 0xffff;
 	nearest = 0;
-	if ((g_696550[win] <= (float) value || (float) value < g_696540[win]) && ((HE_ACTION_RECORD*) action)->f_70 != -1 && ((HE_ACTION_RECORD*) action)->f_70 != -2) {
+	if ((gm_BuildingCloseHours[win] <= (float) value || (float) value < gm_BuildingOpenHours[win]) && ((HE_ACTION_RECORD*) action)->f_70 != -1 && ((HE_ACTION_RECORD*) action)->f_70 != -2) {
 		gm_AddTime((int) (action + 0x52), 0, 5, 0);
 		return;
 	}

@@ -1,7 +1,7 @@
 #include "Develop/Units/vfs/vfs.h"
-extern int g_772d30;
+extern int snd_MarketAmbientVoice;
 extern char* gm_MarketEntity;
-extern char g_68a9a8[];
+extern char str_Athmo_Marktplatz_Mono_4Bit[];
 
 int __cdecl sb_PrepareVoice(int, char*);
 int __cdecl d3snd_AttachSoundSource(int, int, int, float);
@@ -18,14 +18,14 @@ void __cdecl snd_PlayMarketAmbient(void)
 	int h;
 	int t;
 
-	if (g_772d30 == 0) {
+	if (snd_MarketAmbientVoice == 0) {
 		h = *(int*) (gm_MarketEntity + 0x61);
 		if (h != 0) {
-			t = sb_PrepareVoice(0, g_68a9a8);
-			g_772d30 = d3snd_AttachSoundSource(t, h, 0x7f, 2200.0f);
-			if (g_772d30 != 0) {
-				SetSoundControlValue(g_772d30, 1);
-				d3snd_PlaySource(g_772d30, 0, 0, 0);
+			t = sb_PrepareVoice(0, str_Athmo_Marktplatz_Mono_4Bit);
+			snd_MarketAmbientVoice = d3snd_AttachSoundSource(t, h, 0x7f, 2200.0f);
+			if (snd_MarketAmbientVoice != 0) {
+				SetSoundControlValue(snd_MarketAmbientVoice, 1);
+				d3snd_PlaySource(snd_MarketAmbientVoice, 0, 0, 0);
 			}
 		}
 	}
@@ -47,11 +47,11 @@ void __cdecl snd_StopMarketAmbient(void)
 /* ADDRESS: GOLDDE 0x004b14c0 */
 void __cdecl snd_StopMarketAmbient(void)
 {
-	if (g_772d30 != 0) {
-		SetSoundControlValue(g_772d30, 0);
-		d3snd_StopObjectVoice(g_772d30, 1);
-		d3snd_StopSourceVoice(g_772d30);
-		g_772d30 = 0;
+	if (snd_MarketAmbientVoice != 0) {
+		SetSoundControlValue(snd_MarketAmbientVoice, 0);
+		d3snd_StopObjectVoice(snd_MarketAmbientVoice, 1);
+		d3snd_StopSourceVoice(snd_MarketAmbientVoice);
+		snd_MarketAmbientVoice = 0;
 	}
 }
 #endif

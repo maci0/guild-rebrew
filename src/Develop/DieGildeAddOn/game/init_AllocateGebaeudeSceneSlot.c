@@ -5,8 +5,8 @@
 
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern signed char g_76fa60[];
-extern unsigned char* g_6f230c;
+extern signed char d3_BuildingCategorySceneIndices[];
+extern unsigned char* d2_InteriorBuilding;
 
 /* SIZE 0x3e0 */
 struct s_fd7ba0 {
@@ -15,7 +15,7 @@ struct s_fd7ba0 {
 	char pad[0xa];
 };
 
-extern struct s_fd7ba0 g_fd7ba0[];
+extern struct s_fd7ba0 d3_Universes[];
 
 void __cdecl init_LoadBuildingScene(int);
 
@@ -26,22 +26,22 @@ int __cdecl init_AllocateGebaeudeSceneSlot(unsigned char* e)
 	int k;
 	int r;
 
-	k = ((BUILDING_PROTOTYPE*)g_7e3f30)[*e].category;
-	if ((g_76fa60)[k] == -1) {
-		if (e == g_6f230c || *e == 0x1e) {
+	k = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*e].category;
+	if ((d3_BuildingCategorySceneIndices)[k] == -1) {
+		if (e == d2_InteriorBuilding || *e == 0x1e) {
 			init_LoadBuildingScene(*e);
 		} else {
 			r = d3_FindFreeSceneContext();
 			if (r == -1) {
 				return r;
 			}
-			(g_76fa60)[k] = r;
-			g_fd7ba0[r].used = 1;
-			strcpy((char*)&g_fd7ba0[r],
-				(char*)&((BUILDING_PROTOTYPE*)g_7e3f30)[*e] + 1);
+			(d3_BuildingCategorySceneIndices)[k] = r;
+			d3_Universes[r].used = 1;
+			strcpy((char*)&d3_Universes[r],
+				(char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*e] + 1);
 		}
 	}
-	return (g_76fa60)[k];
+	return (d3_BuildingCategorySceneIndices)[k];
 }
 #else
 typedef struct D3_UNIVERSE_VIEW {

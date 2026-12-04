@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char g_6a4120[];
-extern unsigned char g_77670a;
+extern char str_menu_choosecharacter_intro[];
+extern unsigned char io_OptDifficultyLevel;
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
@@ -19,8 +19,8 @@ void __cdecl d2_CenterTopLevelWindows(int);
 void __cdecl d2_FreeWindowSlot(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
-#define g_6a4120 ((char*)0x6251d4)
-#define g_77670a (*(unsigned char*)0x6f366a)
+#define str_menu_choosecharacter_intro ((char*)0x6251d4)
+#define io_OptDifficultyLevel (*(unsigned char*)0x6f366a)
 #define INTRO_MENU_ACCEPT_ACTION 0
 #else
 #define INTRO_MENU_ACCEPT_ACTION 2
@@ -40,9 +40,9 @@ int __cdecl d2_RunChooseIntroMenu(void)
 	int list;
 
 	result = 0;
-	h = d2_LoadForm(0, 0, g_6a4120);
+	h = d2_LoadForm(0, 0, str_menu_choosecharacter_intro);
 	d2_CenterDialogWindows(h);
-	gm_DifficultyLevel = g_77670a;
+	gm_DifficultyLevel = io_OptDifficultyLevel;
 	s = io_AppendText((char*) (0x1abf));
 	option0 = d2_GetWindowListItem(h, 0, s);
 	option1 = d2_GetWindowListItem(h, 0, s + 1);
@@ -75,7 +75,7 @@ int __cdecl d2_RunChooseIntroMenu(void)
 			d2_DialogCloseRequested = 1;
 		}
 	}
-	g_77670a = gm_DifficultyLevel;
+	io_OptDifficultyLevel = gm_DifficultyLevel;
 	d2_ClearRadioGroup(list);
 	d2_DestroyForm(h);
 	return result;

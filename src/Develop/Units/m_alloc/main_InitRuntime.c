@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef void* HWND;
 
-extern HWND g_774940;
-extern char g_6a3448[];
+extern HWND main_GameWindow;
+extern char main_GfxPath[];
 
 
 int sprintf(char*, const char*, ...);
@@ -18,12 +18,12 @@ int __cdecl main_InitRuntime(void)
 {
 	char path[0x104];
 
-	InitializeLogAndErrorHandler((void*) main_ShutdownEngine, (void*) main_NoopCrashCallback, (int) g_774940, 0x10);
+	InitializeLogAndErrorHandler((void*) main_ShutdownEngine, (void*) main_NoopCrashCallback, (int) main_GameWindow, 0x10);
 	m_init(0xbb80);
 	tr_AllocTraceBuffer(0x80);
-	sprintf(path, "%sgamedata\\Screenshots", g_6a3448);
+	sprintf(path, "%sgamedata\\Screenshots", main_GfxPath);
 	CreateDirectoryA(path, 0);
-	vfs_init(g_6a3448, 0);
+	vfs_init(main_GfxPath, 0);
 	tb_StartTimer(0xe, 0);
 	return 1;
 }

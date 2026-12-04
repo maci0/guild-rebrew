@@ -1,7 +1,7 @@
 
 
 
-extern float g_665370;
+extern float flt_0_0125;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
@@ -24,5 +24,5 @@ float __cdecl gv_CalcSeanceBonus(char* p)
 	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x223)) {
 		v = v + 25.0f;
 	}
-	return v * 0.0125f * g_6628cc + 0.5f;
+	return v * 0.0125f * flt_0_5 + 0.5f;
 }

@@ -1,8 +1,8 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 
-extern unsigned short g_6b5d18;
-extern char g_67779c[];
+extern unsigned short d3sndw_SlotCount;
+extern char str_d3sndw_Init[];
 void* __cdecl m_alloc(int size, char* tag);
 void __cdecl m_FreeTracked(void* p);
 
@@ -18,12 +18,12 @@ int __cdecl d3sndw_Init(unsigned short n)
 	unsigned short i;
 
 	if (n > 4) {
-		g_6b5d18 = n;
+		d3sndw_SlotCount = n;
 		cnt = n;
 		size = n * 4;
-		d3snd_ProbeSinTable = m_alloc(size, g_67779c);
+		d3snd_ProbeSinTable = m_alloc(size, str_d3sndw_Init);
 		if (d3snd_ProbeSinTable != 0) {
-			d3sndw_SlotWaterIds = m_alloc(size, g_67779c);
+			d3sndw_SlotWaterIds = m_alloc(size, str_d3sndw_Init);
 			if (d3sndw_SlotWaterIds != 0) {
 				len = size;
 				__asm {
@@ -43,7 +43,7 @@ int __cdecl d3sndw_Init(unsigned short n)
 					add ecx, ebx
 					rep stosb
 				}
-				d3sndw_SlotStates = m_alloc(size, g_67779c);
+				d3sndw_SlotStates = m_alloc(size, str_d3sndw_Init);
 				if (d3sndw_SlotStates != 0) {
 					a = 0;
 					step = 6.2831855f / (float) cnt;

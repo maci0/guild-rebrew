@@ -22,8 +22,8 @@ extern char str_sgebaeude_s_c_ogr[22];
 extern char str_sgebaeude_s_ogr[19];
 extern char str_amt_ExecGebaeudeBauen_Keine_Group_fuer_s_gefunde[53];
 extern char* gm_CityEntity;
-extern char g_67f0ac[]; 
-extern char g_68de2c[]; 
+extern char str_sgebaeude_s_ogr[]; 
+extern char str_amt_calc_zuenfte_could_not_find_a_free_place[]; 
 extern char d3_GroupsPath[256];
 
 void __cdecl ReportClientMessage(const char*);
@@ -77,7 +77,7 @@ int __cdecl amt_ExecGebaeudeBauen(int a0, char* a1, char* a2)
 		return 0;
 	}
 	v3 = *(unsigned int*) (a2 + 4);
-	*(int*) buildingName = g_6798d4;
+	*(int*) buildingName = str_gb_prefix;
 	strcat(buildingName, ((char *)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(int*) (a1 + 4)] + 1));
 	_strupr(buildingName + 2);
 	v4 = 0;

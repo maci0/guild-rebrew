@@ -7,8 +7,8 @@ typedef struct {
 	char pad[9];
 } Slot10;
 
-extern unsigned int g_100581c;
-extern unsigned int g_aed204;
+extern unsigned int cm_CommandSyncStart;
+extern unsigned int cm_CommandSyncEnd;
 #include "Develop/client_types.h"
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 
@@ -19,8 +19,8 @@ int __cdecl cm_AreQueuedCommandsDone(void)
 	unsigned int end;
 	int r;
 
-	i = g_100581c;
-	end = g_aed204;
+	i = cm_CommandSyncStart;
+	end = cm_CommandSyncEnd;
 	r = 1;
 	while (i != end) {
 		if (i >= end) {

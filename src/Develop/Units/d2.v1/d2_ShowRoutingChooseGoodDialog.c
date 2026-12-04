@@ -1,10 +1,12 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern unsigned char* lpGebaeudePROT;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern unsigned short g_7f3ee4;
+extern unsigned short gm_CollectedTradeItemCount;
 extern int g_90d520[];
 extern int d2_ObjektNameTable[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -34,7 +36,7 @@ extern char* g_entity_type_table;
 #undef ADDR_6816E8
 #define ADDR_6816E8 0x602a80
 #define lpGebaeudePROT (*(unsigned char**) &g_entity_type_table)
-#define g_7f3ee4 (*(unsigned short*)0x76fdc4)
+#define gm_CollectedTradeItemCount (*(unsigned short*)0x76fdc4)
 #define g_90d520 ((int*)0x889400)
 #define d2_ObjektNameTable ((int*)0x143c860)
 #define ROUTE_VALUE(t, field, offset) (*(unsigned int*)(*(char**)0xf8f080 + (t)*0x2ec + (offset)))
@@ -117,7 +119,7 @@ unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, i
 		gm_CollectTradeItemsByKind((int) building);
 		q = gm_QueryEntities(building->f_5d.s32, 2, 0, 0xff, 6);
 		n = 0;
-		for (i = 0; i < g_7f3ee4; i++) {
+		for (i = 0; i < gm_CollectedTradeItemCount; i++) {
 			e = gm_QueryEntities(q->children, 1, 0, g_90d520[n]);
 			if (e && e->f_e > 1) {
 				t = d2_AddElementToWindow((n % 4) * 0x40, (n / 4) * 0x40,
@@ -135,7 +137,7 @@ unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, i
 		}
 	}
 tail:
-	g_7f3ee4 = n;
+	gm_CollectedTradeItemCount = n;
 	g_90d520[n] = 0;
 	t = d2_AddElementToWindow((n % 4) * 0x40 + 7, (n / 4) * 0x40 + 7, 0x527, d2_CurrentWindowId);
 	items[n] = t;
@@ -146,7 +148,7 @@ tail:
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_DialogButtonAction != -1) {
-			for (t = 0; t < g_7f3ee4 + 1; t++) {
+			for (t = 0; t < gm_CollectedTradeItemCount + 1; t++) {
 				if (d2_CurrentElementId == items[t]) {
 					ret = g_90d520[t];
 					d2_DialogCloseRequested = 1;

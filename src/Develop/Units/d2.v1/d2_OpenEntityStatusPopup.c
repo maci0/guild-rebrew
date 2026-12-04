@@ -14,7 +14,7 @@
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_9ba2e0[0x20];
+extern int d2_EntityStatusPopupWinIds[0x20];
 
 char __cdecl d3_GetObjectScreenRect(int, int*);
 void __cdecl gm_FindOrCreateEntitySlot(int, int);
@@ -51,12 +51,12 @@ void __cdecl d2_OpenEntityStatusPopup(int owner, Ent21c* targetEntity)
 	}
 	h = rect[3] - rect[1] + 0x20;
 	for (slot = 0; slot < 0x20; slot++) {
-		if (g_9ba2e0[slot] == -1) {
+		if (d2_EntityStatusPopupWinIds[slot] == -1) {
 			int scaledValue;
 			int rectValue;
 
 			gm_FindOrCreateEntitySlot(owner, (int) targetEntity);
-			g_9ba2e0[slot] = d2_CreateWindow(x0, y0, w, h, 0x10);
+			d2_EntityStatusPopupWinIds[slot] = d2_CreateWindow(x0, y0, w, h, 0x10);
 			d2_AddElementToWindow(0, 0, 0x7b0, d2_CurrentWindowId);
 			d2_AddElementToWindow(w - 0x18, 0, 0x7b1, d2_CurrentWindowId);
 			*(D2_POPUP_WINDOW_VALUE_TYPE*) (D2_POPUP_WINDOW_VALUE_ADDRESS + d2_CurrentWindowId * D2_POPUP_WINDOW_STRIDE) = 0x54;

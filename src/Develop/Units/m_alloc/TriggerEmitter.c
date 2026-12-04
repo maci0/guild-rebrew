@@ -1,4 +1,4 @@
-extern char g_6b7e98[];
+extern char evt_CurrentScript[];
 
 
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
@@ -11,7 +11,7 @@ int __cdecl TriggerEmitter(char** emitterRef)
 
 	p = *emitterRef;
 	if (m_is_tracked(p) == 0) {
-		evt_LogScriptError(*(void**) &g_6b7e98, *(int*) ((char*) *(void**) &g_6b7e98 + 0x118), "TriggerEmitter: invalid handle...");
+		evt_LogScriptError(*(void**) &evt_CurrentScript, *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118), "TriggerEmitter: invalid handle...");
 		return 0;
 	}
 	p[0xd5] |= 2;

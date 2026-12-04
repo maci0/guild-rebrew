@@ -35,8 +35,8 @@ void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
 /* ADDRESS: GOLDDE 0x00496ac0 */
 void __cdecl gm_CollectCardGameAnte(void)
 {
-	((CARD_GAME_ANTE_CTX*)g_1007cd4)->fa0 = ((CARD_GAME_ANTE_CTX*)g_1007cd4)->fac * 3;
-	cm_RequestTransferCurrencyNoKill(-1, ((CARD_GAME_ANTE_CTX*)g_1007cd4)->f4[1], (*(char*)&gm_ActiveTownIndex), ((CARD_GAME_ANTE_CTX*)g_1007cd4)->fac);
+	((CARD_GAME_ANTE_CTX*)gm_CardGameState)->fa0 = ((CARD_GAME_ANTE_CTX*)gm_CardGameState)->fac * 3;
+	cm_RequestTransferCurrencyNoKill(-1, ((CARD_GAME_ANTE_CTX*)gm_CardGameState)->f4[1], (*(char*)&gm_ActiveTownIndex), ((CARD_GAME_ANTE_CTX*)gm_CardGameState)->fac);
 }
 
 /* ADDRESS: GOLDTL 0x004a87b0 */
@@ -45,9 +45,9 @@ void __cdecl gm_SettleCardGameRound(void)
 {
 	int i;
 
-	((CARD_GAME_SETTLE_CTX*)g_1007cd4)->fb8 = gm_ResolveCardGameWinner();
-	if (((CARD_GAME_SETTLE_CTX*)g_1007cd4)->fb8 == 0)
-		cm_RequestTransferCurrencyNoKill(((CARD_GAME_SETTLE_CTX*)g_1007cd4)->f4[1], -1, (*(char*)&gm_ActiveTownIndex), ((CARD_GAME_SETTLE_CTX*)g_1007cd4)->fa0);
+	((CARD_GAME_SETTLE_CTX*)gm_CardGameState)->fb8 = gm_ResolveCardGameWinner();
+	if (((CARD_GAME_SETTLE_CTX*)gm_CardGameState)->fb8 == 0)
+		cm_RequestTransferCurrencyNoKill(((CARD_GAME_SETTLE_CTX*)gm_CardGameState)->f4[1], -1, (*(char*)&gm_ActiveTownIndex), ((CARD_GAME_SETTLE_CTX*)gm_CardGameState)->fa0);
 	for (i = 0; i < 24; i++) {
 		((CARD_GAME_SLOT_STATE*)g_1007ce8)[i].state = 3;
 		((CARD_GAME_SLOT_STATE*)g_1007ce8)[i].flag = 0;

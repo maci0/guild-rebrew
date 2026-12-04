@@ -21,10 +21,10 @@ struct netslot {
 	int x;
 };
 
-extern struct netslot g_9baa70;
+extern struct netslot nt_PublishedSessionSlot;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_6a3a28[];
-extern char g_6a3778[];
+extern char str_s_slash_s_dot_net[];
+extern char main_CitiesDataPath[];
 extern unsigned char gm_PlayerCount;
 extern short nt_ServerPort;
 extern float d3_ViewportZFar;
@@ -34,7 +34,6 @@ struct shortpair {
 	short hi;
 };
 
-extern short g_fb9070;
 
 void __cdecl d2_ClearBackdropResource(void);
 int __cdecl sprintf(char*, const char*, ...);
@@ -47,19 +46,19 @@ int __cdecl d2_HostNetworkGame(void)
 	if (d2_ChoosePlayerCount() != 0) {
 		d2_ClearBackdropResource();
 		if (d2_RunChooseCityDialog(1, 1) != 0) {
-			sprintf(g_7e21a0, g_6a3a28, g_6a3778, g_7e1d00);
-			strcpy(g_7e2000, "127.0.0.1");
+			sprintf(ls_NetworkSavePath, str_s_slash_s_dot_net, main_CitiesDataPath, d2_SelectedPlayerName);
+			strcpy(nt_IniHostName, "127.0.0.1");
 			(*(int*)&gm_ClientModeFlags) |= 0x10;
 			nt_LocalSessionInfo.mode = *(char*) &(*(int*)&gm_PlayerCount);
 			nt_LocalSessionInfo.size = 0x6a;
 			nt_LocalSessionInfo.a = 1;
 			nt_LocalSessionInfo.b = 1;
 			nt_LocalSessionInfo.port = nt_ServerPort;
-			strcpy(nt_LocalSessionInfo.name, g_7e1d00);
-			g_9baa70.info = nt_LocalSessionInfo;
-			g_9baa70.x = 0x3f;
-			d3_SetViewport((g_6a376c - g_6a3764), (g_6a3770 - g_6a3768), g_6a3764,
-			    g_6a3768, (*(int*)&d3_ViewportZNear), (*(int*)&d3_ViewportZFar), (*(int*)&d3_ProjectionDist), (*(struct shortpair*)&g_fb9070).hi, (*(struct shortpair*)&g_fb9070).lo);
+			strcpy(nt_LocalSessionInfo.name, d2_SelectedPlayerName);
+			nt_PublishedSessionSlot.info = nt_LocalSessionInfo;
+			nt_PublishedSessionSlot.x = 0x3f;
+			d3_SetViewport((d3_ViewportRight_2 - d3_ViewportLeft_2), (d3_ViewportBottom_2 - d3_ViewportTop_2), d3_ViewportLeft_2,
+			    d3_ViewportTop_2, (*(int*)&d3_ViewportZNear), (*(int*)&d3_ViewportZFar), (*(int*)&d3_ProjectionDist), (*(struct shortpair*)&d2_ScreenHeight).hi, (*(struct shortpair*)&d2_ScreenHeight).lo);
 			return 1;
 		}
 	}

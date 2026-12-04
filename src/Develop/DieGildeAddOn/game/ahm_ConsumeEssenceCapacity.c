@@ -3,7 +3,7 @@
 
 extern float flt_0_0;
 extern float flt_1_0;
-extern float g_665284;
+extern float flt_14400_0;
 
 float __cdecl ahm_GetEssenceValue(int entityId, int which);
 
@@ -20,7 +20,7 @@ float __cdecl ahm_ConsumeEssenceCapacity(int entityId, int which, int* cap)
 		return flt_0_0;
 	}
 	d = flt_1_0 - v;
-	n = (g_665284 * d);
+	n = (flt_14400_0 * d);
 	m = *cap < n ? *cap : n;
 	*cap = m;
 	return d * ((float) m / n);

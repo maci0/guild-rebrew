@@ -4,9 +4,9 @@
 #include <stdio.h>
 #include <windows.h>
 
-extern char g_6a3658[];
+extern char main_MoviePath[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_7747d4;
+extern int main_IntroMovieHandle;
 
 void __cdecl main_InitComMovieState(void);
 int __cdecl OpenMovieWindow(char*, int, int, int, int, int, int, int);
@@ -20,24 +20,24 @@ void __cdecl main_PlayIntroMovies(void)
 
 	Sleep(400);
 	main_InitComMovieState();
-	sprintf(path, "%sjowood.mpg", g_6a3658);
-	g_7747d4 = OpenMovieWindow(path, 0, main_Instance, 10, 10, 0xdc, 0xdc, 0x8a);
+	sprintf(path, "%sjowood.mpg", main_MoviePath);
+	main_IntroMovieHandle = OpenMovieWindow(path, 0, main_Instance, 10, 10, 0xdc, 0xdc, 0x8a);
 	Sleep(100);
-	PlayVideo(g_7747d4);
+	PlayVideo(main_IntroMovieHandle);
 	Sleep(400);
-	sprintf(path, "%s4head.mpg", g_6a3658);
-	g_7747d4 = OpenMovieWindow(path, 0, main_Instance, 10, 10, 0xdc, 0xdc, 0x8a);
+	sprintf(path, "%s4head.mpg", main_MoviePath);
+	main_IntroMovieHandle = OpenMovieWindow(path, 0, main_Instance, 10, 10, 0xdc, 0xdc, 0x8a);
 	main_PumpWindowMessages();
 	Sleep(100);
-	PlayVideo(g_7747d4);
+	PlayVideo(main_IntroMovieHandle);
 	Sleep(400);
-	sprintf(path, "%sintro.mpg", g_6a3658);
-	g_7747d4 = OpenMovieWindow(path, 0, main_Instance, 10, 10, 0xdc, 0xdc, 0x8a);
+	sprintf(path, "%sintro.mpg", main_MoviePath);
+	main_IntroMovieHandle = OpenMovieWindow(path, 0, main_Instance, 10, 10, 0xdc, 0xdc, 0x8a);
 	Sleep(100);
-	PlayVideo(g_7747d4);
-	sprintf(path, "%sintro_addon.mpg", g_6a3658);
-	g_7747d4 = OpenMovieWindow(path, 0, main_Instance, 10, 10, 0xdc, 0xdc, 0x8a);
+	PlayVideo(main_IntroMovieHandle);
+	sprintf(path, "%sintro_addon.mpg", main_MoviePath);
+	main_IntroMovieHandle = OpenMovieWindow(path, 0, main_Instance, 10, 10, 0xdc, 0xdc, 0x8a);
 	Sleep(100);
-	PlayVideo(g_7747d4);
+	PlayVideo(main_IntroMovieHandle);
 	main_PumpWindowMessages();
 }

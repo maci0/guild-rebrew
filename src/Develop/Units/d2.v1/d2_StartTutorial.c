@@ -2,10 +2,10 @@ typedef char* (__cdecl* pagefn)(void);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int g_774a18;
-extern char* g_774a10;
-extern int g_6a81dc[5];
-extern pagefn g_6a81f0[5];
+extern int d2_TutorialPaused;
+extern char* d2_TutorialNodeList;
+extern int d2_CompletedTutorialFlags[5];
+extern pagefn d2_TutorialChapterInitFns[5];
 extern int* d2_TutorialState;
 extern volatile int gm_GameTicks;
 
@@ -27,24 +27,24 @@ int __cdecl d2_StartTutorial(void)
 	}
 	n = 0;
 	for (i = 0; i < 5; i++) {
-		if (g_6a81dc[i] == 1) {
+		if (d2_CompletedTutorialFlags[i] == 1) {
 			n++;
 		}
 	}
 	if (n == 0) {
 		return -2;
 	}
-	g_774a10 = d2_InitTutorialMainIntro();
-	if (g_774a10 == 0) {
+	d2_TutorialNodeList = d2_InitTutorialMainIntro();
+	if (d2_TutorialNodeList == 0) {
 		goto fail;
 	}
-	p = g_774a10;
+	p = d2_TutorialNodeList;
 	while (*(char**) (p + 0x70) != 0) {
 		p = *(char**) (p + 0x70);
 	}
 	for (i = 0; i < 5; i++) {
-		if (g_6a81dc[i] == 1) {
-			*(char**) (p + 0x70) = g_6a81f0[i]();
+		if (d2_CompletedTutorialFlags[i] == 1) {
+			*(char**) (p + 0x70) = d2_TutorialChapterInitFns[i]();
 			if (*(char**) (p + 0x70) == 0) {
 				goto fail;
 			}
@@ -65,7 +65,7 @@ fail:
 	d2_TutorialState[3] = gm_GameTicks;
 	d2_TutorialState[4] = 0;
 	d2_TutorialState[5] = 0;
-	d2_TutorialState[6] = (int) g_774a10;
+	d2_TutorialState[6] = (int) d2_TutorialNodeList;
 	d2_TutorialState[5] = 0;
 	d2_TutorialState[7] = 0;
 	d2_TutorialState[8] = -1;
@@ -87,6 +87,6 @@ fail:
 	d2_TutorialState[26] = -1;
 	d2_TutorialState[27] = -1;
 	d2_TutorialActive = 1;
-	g_774a18 = 1;
+	d2_TutorialPaused = 1;
 	return 0;
 }

@@ -1,4 +1,4 @@
-extern float g_6628d8;
+extern float flt_0_4;
 extern float d3_ZeroVec4;
 extern float g_662d74;
 extern float g_662d78;

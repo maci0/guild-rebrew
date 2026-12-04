@@ -6,7 +6,7 @@
 #include "Develop/Units/d3/d3_object.h"
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_67728c[];
+extern char str_s_s_2[];
 extern unsigned char g_slot_table[414720];
 
 typedef struct {
@@ -54,7 +54,7 @@ void __cdecl d2_SetElementValue(int, ...);
 #define SPEND_REGIONS ((char*)0x7e3f94)
 #else
 #define SPEND_FORM "Locations\\Kirche\\Spenden"
-#define SPEND_FORMAT g_67728c
+#define SPEND_FORMAT str_s_s_2
 #define SPEND_BOUNDS d2_InitWindowBounds
 #define SPEND_VALUE d2_CreateGuiWindow
 #define SPEND_ENTITY(n) ((char*)((n) * 0x21c + (int)gm_EntitySlotTable))

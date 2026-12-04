@@ -20,6 +20,6 @@ typedef struct MSX_LOCATION_TRACK_MAP {
     char names[6][0x60];
 } MSX_LOCATION_TRACK_MAP;
 
-extern MSX_LOCATION_TRACK_MAP g_6819b8[45];
+extern MSX_LOCATION_TRACK_MAP msx_LocationTrackTable[45];
 
 #endif

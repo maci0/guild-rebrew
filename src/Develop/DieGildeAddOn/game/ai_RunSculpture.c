@@ -28,10 +28,10 @@ int __cdecl ai_RunSculpture(char* a1, char* a2, char* a3)
 		((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (a3 + 4);
-		cm_SendLogAction(g_67e968);
+		cm_SendLogAction(str_building_upgrade);
 		cm_RequestMoveCredits(-1, *(int*) (a1 + 4), (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f));
 		cm_SendCopyEntityData(msg);
-		cm_SendTraceEnd(g_67e968);
+		cm_SendTraceEnd(str_building_upgrade);
 		return 0x43;
 	}
 	return amt_ExecGebaeudeBauen(a1, a2, a3) ? 0x43 : 0;

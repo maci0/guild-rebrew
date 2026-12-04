@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char g_77666a;
+extern char d3_TerrainDetailSetting;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern int g_772f4c;
-extern int g_68bfc4;
-extern unsigned char* g_772f50;
+extern int cut_SceneCutsceneDepth;
+extern int cut_SceneScriptId;
+extern unsigned char* cut_BlackFadeOverlay;
 
 typedef void(__cdecl* CutsceneUiCallback)(char*, int, char*, int);
 
@@ -44,7 +44,7 @@ void __cdecl cut_StartSceneCutscene(char* sceneName)
 		d3_SelectSceneContext(s, 0);
 	}
 	if (((char*)d3_CurrentFloor) != 0) {
-		if (g_77666a == 0) {
+		if (d3_TerrainDetailSetting == 0) {
 			n = 2;
 			((char*)d3_CurrentFloor)[0x8036] = (((char*)d3_CurrentFloor)[0x8036] & 0xeb) | 8;
 		} else {
@@ -58,17 +58,17 @@ void __cdecl cut_StartSceneCutscene(char* sceneName)
 	if (gm_GetSeason(&(*(int*)&gm_GameTime)) == 3)
 		d3_ApplySceneLightingPreset();
 	evt_ActiveContextId = -2;
-	g_772f4c++;
+	cut_SceneCutsceneDepth++;
 	if (((char*)d3_ActiveScene) != 0) {
 		ui = *(char**) (((char*)d3_ActiveScene) + 0x3c8);
 		if (ui != 0 && *(CutsceneUiCallback*) (ui + 0x210) != 0)
 			(*(CutsceneUiCallback*) (ui + 0x210))(((char*)d3_ActiveScene), 4, ui + 0x214, 0);
 	}
-	g_68bfc4 = evt_LastGfxScriptId;
+	cut_SceneScriptId = evt_LastGfxScriptId;
 	d3_PrecacheAllSceneTextures(1);
-	if ((*(int*)&g_772f50) != 0) {
-		d2_ReleaseOverlaySprite((*(int*)&g_772f50));
-		(*(int*)&g_772f50) = 0;
+	if ((*(int*)&cut_BlackFadeOverlay) != 0) {
+		d2_ReleaseOverlaySprite((*(int*)&cut_BlackFadeOverlay));
+		(*(int*)&cut_BlackFadeOverlay) = 0;
 	}
-	d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, "BLACK", 0x5a, 0xa);
+	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x5a, 0xa);
 }

@@ -1,10 +1,10 @@
 #include "Develop/Units/d3/d3_object.h"
 extern short io_ActiveCursorX;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_7e4304;
-extern int g_7e4308;
-extern int g_7e430c;
-extern int g_7e4310;
+extern int d3_SelectionBoxStartX;
+extern int d3_SelectionBoxStartY;
+extern int d3_SelectionBoxEndX;
+extern int d3_SelectionBoxEndY;
 
 
 #define MAX_(a, b) ((a) > (b) ? (a) : (b))
@@ -18,9 +18,9 @@ void __cdecl d3_BeginSelectionBox(void)
 
 	a = MIN_(MAX_(g_1042570, io_ActiveCursorX), d3_ViewportRight - 1);
 	b = MIN_(MAX_(g_1042574, io_ActiveCursorY), d3_ViewportBottom - 1);
-	g_7e4304 = a;
-	g_7e430c = a;
+	d3_SelectionBoxStartX = a;
+	d3_SelectionBoxEndX = a;
 	d3_SelectionBoxActive = 1;
-	g_7e4308 = b;
-	g_7e4310 = b;
+	d3_SelectionBoxStartY = b;
+	d3_SelectionBoxEndY = b;
 }

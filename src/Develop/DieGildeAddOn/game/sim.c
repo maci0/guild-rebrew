@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* g_773d44;
+extern char* gm_HeadIconEntries;
 #include "../../Units/Error/error.h"
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
@@ -29,15 +29,15 @@ extern unsigned char* lpGebaeudeINST;
 #endif
 extern char gm_EntityAgeField[];
 extern char gm_EntityAgeLimitField[];
-extern int g_773d64;
-extern int g_773d3c;
-extern char g_67bd30[];
-extern char g_67a930[];
-extern RGB_COLOR g_100f1a0;
-extern char g_1015da0[];
-extern char g_696528[];
-extern char g_67d940[];
-extern char g_99f620[];
+extern int gm_HeadIconAllocCursor;
+extern int gm_ShapeBankIndex;
+extern char str_dot_BMP_upper[];
+extern char str_dot_bmp_lower[];
+extern RGB_COLOR shp_KeyColor;
+extern char d2_ResourceBaseDir[];
+extern char str_sCharacter_Names_dat[];
+extern char str_tmp[];
+extern char gm_SimCityStatsRecord[];
 extern int g_99f624[9];
 extern float g_99f644;
 extern float g_99f648[8];
@@ -670,12 +670,12 @@ char* __cdecl gm_FindFallbackPublicBuilding(char* entity, int* id, int* sub)
 		*id = *(int*) (*(char**) (entity + 0x170) + 1);
 		return *(char**) (entity + 0x170);
 	}
-	idx = g_773d64;
+	idx = gm_HeadIconAllocCursor;
 	do {
 		if (((char*)lpGebaeudeINST)[idx * 169] != 0) {
 			proto = (char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned char)((char*)lpGebaeudeINST)[idx * 169]];
 			if (*proto == 3 || *proto == 0x16 || *proto == 0xf) {
-				g_773d64 = idx + 1;
+				gm_HeadIconAllocCursor = idx + 1;
 				*sub = -1;
 				*id = *(int*) (((char*)lpGebaeudeINST) + idx * 169 + 1);
 				return ((char*)lpGebaeudeINST) + idx * 169;
@@ -852,8 +852,8 @@ void __cdecl sim_WalkDirectoryClient(char* dir, int arg, void (__cdecl* visit)(c
 /* ADDRESS: GOLDTL 0x005007f0 */
 void __cdecl sim_CountBmpFiles(char* path)
 {
-	if (strstr(path, g_67bd30) != 0 || strstr(path, g_67a930) != 0) {
-		g_773d40++;
+	if (strstr(path, str_dot_BMP_upper) != 0 || strstr(path, str_dot_bmp_lower) != 0) {
+		gm_HeadIconCount++;
 	}
 }
 
@@ -875,14 +875,14 @@ void __cdecl sim_LoadBmpShape(char* path)
 	}
 	o = shp_CreateSpriteFromSurface(0, 0, k & 0xffff, k >> 16, h, 0, 1);
 	if (o != 0) {
-		d2_AppendShapeToBank(o, g_773d3c);
+		d2_AppendShapeToBank(o, gm_ShapeBankIndex);
 		m_FreeTracked((void*) o);
-		strcpy(g_773d44 + g_773d40 * 0x30, strrchr(path, '\\') + 1);
-		d = strrchr(g_773d44 + g_773d40 * 0x30, '.');
+		strcpy(gm_HeadIconEntries + gm_HeadIconCount * 0x30, strrchr(path, '\\') + 1);
+		d = strrchr(gm_HeadIconEntries + gm_HeadIconCount * 0x30, '.');
 		if (d != 0) {
 			*d = 0;
 		}
-		g_773d40++;
+		gm_HeadIconCount++;
 	}
 	d2_ReleaseSurface(h);
 }
@@ -898,26 +898,26 @@ void __cdecl init_LoadCharacterNames(void)
 	char line[260];
 	FILE* f;
 
-	g_100f1a0.g = 0xff;
-	g_100f1a0.r = 0;
-	g_100f1a0.b = 0;
-	g_773d40 = 0;
-	sprintf(path, g_696528, g_1015da0);
-	f = fopen(path, g_6750e8);
+	shp_KeyColor.g = 0xff;
+	shp_KeyColor.r = 0;
+	shp_KeyColor.b = 0;
+	gm_HeadIconCount = 0;
+	sprintf(path, str_sCharacter_Names_dat, d2_ResourceBaseDir);
+	f = fopen(path, str_rb);
 	if (f != 0) {
 		do {
 			fread(line, 0x80, 1, f);
-			g_773d40++;
+			gm_HeadIconCount++;
 		} while (!feof(f));
 		fclose(f);
 	}
-	g_773d44 = m_alloc(g_773d40 * 48, g_67d940);
-	g_773d40 = 0;
-	f = fopen(path, g_6750e8);
+	gm_HeadIconEntries = m_alloc(gm_HeadIconCount * 48, str_tmp);
+	gm_HeadIconCount = 0;
+	f = fopen(path, str_rb);
 	if (f != 0) {
 		do {
 			fread(line, 0x80, 1, f);
-			strcpy(g_773d44 + g_773d40++ * 48, line);
+			strcpy(gm_HeadIconEntries + gm_HeadIconCount++ * 48, line);
 		} while (!feof(f));
 		fclose(f);
 	}
@@ -929,9 +929,9 @@ void __cdecl init_LoadCharacterNames(void)
 /* ADDRESS: GOLDDE 0x004ec190 */
 void __cdecl gm_FreeBuffer773d44(void)
 {
-	if (*(int*) &g_773d44 != 0) {
-		m_FreeTracked((void*) *(int*) &g_773d44);
-		*(int*) &g_773d44 = 0;
+	if (*(int*) &gm_HeadIconEntries != 0) {
+		m_FreeTracked((void*) *(int*) &gm_HeadIconEntries);
+		*(int*) &gm_HeadIconEntries = 0;
 	}
 }
 #endif
@@ -964,13 +964,13 @@ void __cdecl gm_CollectPopulationStats(void)
 #endif
 
 	p = gm_EntitySlotTable;
-	memset(g_99f620, 0, 0x68);
+	memset(gm_SimCityStatsRecord, 0, 0x68);
 	i = 0;
 	do {
 		if (*(short*) p != -1
 		    && *(unsigned char*) (p + 8) > 0
 		    && *(unsigned char*) (p + 2) < 0xa) {
-			*(int*) &g_99f620[0] += 1;
+			*(int*) &gm_SimCityStatsRecord[0] += 1;
 			idx = (int) MAX(MIN(gm_GetEntityAge(i) * 0.1f, 7.0f), 0.0f);
 			g_99f624[idx] += 1;
 			if (gm_CheckEntityAgeLimit(i) != 0)
@@ -981,11 +981,11 @@ void __cdecl gm_CollectPopulationStats(void)
 		p += 0x21c;
 		i++;
 	} while ((int) p < entityTableEnd);
-	for (p = g_99f620 + 0x48; (int) p < (int) (g_99f620 + 0x68); p += 4) {
+	for (p = gm_SimCityStatsRecord + 0x48; (int) p < (int) (gm_SimCityStatsRecord + 0x68); p += 4) {
 		*(float*) (p - 0x20) = (*(float*) (p - 0x20) / *(float*) p) * flt_100_0;
 		*(float*) p = *(float*) p / (float) *(int*) (p - 0x44);
 	}
-	g_99f644 = (g_99f644 / (float) *(int*) &g_99f620[0]) * flt_100_0;
+	g_99f644 = (g_99f644 / (float) *(int*) &gm_SimCityStatsRecord[0]) * flt_100_0;
 }
 #endif
 

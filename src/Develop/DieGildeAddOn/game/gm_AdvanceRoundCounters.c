@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 extern unsigned char g_entity_base[];
-extern char g_99f6a0[];
+extern char gm_RoundTaxStatHistory[];
 extern int g_99f6e0;
 extern int g_99f724;
 extern int g_99f768;
@@ -36,11 +36,11 @@ int __cdecl gm_AdvanceRoundCounters(int flag)
 	int i;
 	int n;
 
-	memcpy(g_99f6a0, g_99f6a0 + 4, 0x40);
-	memcpy(g_99f6a0 + 0x44, g_99f6a0 + 0x48, 0x40);
-	memcpy(g_99f6a0 + 0x88, g_99f6a0 + 0x8c, 0x40);
-	memcpy(g_99f6a0 + 0xcc, g_99f6a0 + 0xd0, 0x40);
-	memcpy(g_99f6a0 + 0x110, g_99f6a0 + 0x114, 0x40);
+	memcpy(gm_RoundTaxStatHistory, gm_RoundTaxStatHistory + 4, 0x40);
+	memcpy(gm_RoundTaxStatHistory + 0x44, gm_RoundTaxStatHistory + 0x48, 0x40);
+	memcpy(gm_RoundTaxStatHistory + 0x88, gm_RoundTaxStatHistory + 0x8c, 0x40);
+	memcpy(gm_RoundTaxStatHistory + 0xcc, gm_RoundTaxStatHistory + 0xd0, 0x40);
+	memcpy(gm_RoundTaxStatHistory + 0x110, gm_RoundTaxStatHistory + 0x114, 0x40);
 	g_99f6e0 = 0;
 	g_99f724 = 0;
 	g_99f768 = 0;

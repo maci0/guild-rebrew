@@ -6,14 +6,14 @@ extern float flt_0_1;
 #define ART_MUL (*(float*) 0x5eb9fc)
 #else
 extern float flt_0_0;
-extern float g_6628bc;
-extern float g_6628cc;
-extern float g_662da8;
-extern float g_662a3c;
-extern float g_662b28;
+extern float flt_0_25;
+extern float flt_0_5;
+extern float flt_25_0;
+extern float flt_0_1;
+extern float flt_0_002;
 #define ART_ZERO flt_0_0
-#define ART_ADD g_662a3c
-#define ART_MUL g_662b28
+#define ART_ADD flt_0_1
+#define ART_MUL flt_0_002
 #endif
 
 /* ADDRESS: GOLD 0x004eef50 */

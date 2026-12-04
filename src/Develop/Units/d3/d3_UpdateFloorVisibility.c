@@ -4,18 +4,18 @@
 #include "Develop/Units/d3/d3_object.h"
 extern char* d3_ActiveCamera;
 
-extern float g_1042150;
-extern float g_1042154;
-extern float g_1042158;
+extern float d3_FloorCellAxisYX;
+extern float d3_FloorCellAxisYY;
+extern float d3_FloorCellAxisYZ;
 extern float g_1042160;
 extern float g_1042164;
 extern float g_1042168;
-extern float g_1042180;
-extern float g_1042184;
-extern float g_1042188;
-extern float g_1042190;
-extern float g_1042194;
-extern float g_1042198;
+extern float d3_FloorCellOriginX;
+extern float d3_FloorCellOriginY;
+extern float d3_FloorCellOriginZ;
+extern float d3_FloorCellAxisXX;
+extern float d3_FloorCellAxisXY;
+extern float d3_FloorCellAxisXZ;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 extern unsigned int __cdecl d3_ProjectFloorCellBounds(int, int, int, int);
@@ -56,20 +56,20 @@ int __cdecl d3_UpdateFloorVisibility(D3_FLOOR_TL* floor)
 	dy = floor->f_54.f32 - m[0x14];
 	dz = floor->f_58.f32 - m[0x15];
 	count = 0;
-	g_1042180 = dy * m[0x67] + dz * m[0x6b] + dx * m[0x63];
-	g_1042184 = dx * m[0x64] + dy * m[0x68] + dz * m[0x6c];
-	g_1042188 = dy * m[0x69] + dz * m[0x6d] + dx * m[0x65];
-	g_1042190 = floor->f_64 * m[0x67] + floor->f_68 * m[0x6b]
+	d3_FloorCellOriginX = dy * m[0x67] + dz * m[0x6b] + dx * m[0x63];
+	d3_FloorCellOriginY = dx * m[0x64] + dy * m[0x68] + dz * m[0x6c];
+	d3_FloorCellOriginZ = dy * m[0x69] + dz * m[0x6d] + dx * m[0x65];
+	d3_FloorCellAxisXX = floor->f_64 * m[0x67] + floor->f_68 * m[0x6b]
 		+ m[0x63] * floor->f_60.f32;
-	g_1042194 = m[0x64] * floor->f_60.f32 + m[0x68] * floor->f_64
+	d3_FloorCellAxisXY = m[0x64] * floor->f_60.f32 + m[0x68] * floor->f_64
 		+ m[0x6c] * floor->f_68;
-	g_1042198 = floor->f_64 * m[0x69] + floor->f_68 * m[0x6d]
+	d3_FloorCellAxisXZ = floor->f_64 * m[0x69] + floor->f_68 * m[0x6d]
 		+ m[0x65] * floor->f_60.f32;
-	g_1042150 = floor->f_74 * m[0x67] + floor->f_78.f32 * m[0x6b]
+	d3_FloorCellAxisYX = floor->f_74 * m[0x67] + floor->f_78.f32 * m[0x6b]
 		+ m[0x63] * floor->f_70;
-	g_1042154 = m[0x64] * floor->f_70 + m[0x68] * floor->f_74
+	d3_FloorCellAxisYY = m[0x64] * floor->f_70 + m[0x68] * floor->f_74
 		+ m[0x6c] * floor->f_78.f32;
-	g_1042158 = floor->f_74 * m[0x69] + floor->f_78.f32 * m[0x6d]
+	d3_FloorCellAxisYZ = floor->f_74 * m[0x69] + floor->f_78.f32 * m[0x6d]
 		+ m[0x65] * floor->f_70;
 	g_1042160 = floor->f_84.f32 * m[0x67] + floor->f_88 * m[0x6b]
 		+ m[0x63] * floor->f_80;

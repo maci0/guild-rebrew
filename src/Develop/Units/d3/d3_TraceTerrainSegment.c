@@ -19,7 +19,7 @@ typedef struct {
 	float w;
 } V4;
 
-extern float g_6ad624;
+extern float d3_TerrainTraceClearance;
 extern float flt_1_0;
 
 void __cdecl d3sm_3D2SuperMap(void*, V3*, int*, int*, float*);
@@ -41,7 +41,7 @@ int __cdecl d3_TraceTerrainSegment(void* map, V3* from, V3* to, int gx, int gy, 
 	dx = abs(*ox - gx);
 	dy = abs(*oy - gy);
 	if (dx <= 1 && dy <= 1) {
-		if (g_6ad624 + h > to->y) {
+		if (d3_TerrainTraceClearance + h > to->y) {
 			return 1;
 		}
 		return 0;
@@ -62,7 +62,7 @@ int __cdecl d3_TraceTerrainSegment(void* map, V3* from, V3* to, int gx, int gy, 
 		cur.y = d.y + cur.y;
 		cur.z = d.z + cur.z;
 		d3sm_3D2SuperMap(map, (V3*) &cur, &cx, &cy, &h);
-		if (g_6ad624 + h > cur.y) {
+		if (d3_TerrainTraceClearance + h > cur.y) {
 			to->x = cur.x;
 			to->y = cur.y;
 			to->z = cur.z;

@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_77250c;
+extern int d2_ScreenSurface;
 #if defined(REBREW_GOLD)
 int __cdecl d2_SetCurrentFont(int font);
 int __cdecl d2_LockSurface(char* s);
@@ -53,7 +53,7 @@ void __cdecl d2_DrawElementTooltip(char* e)
 		}
 		d2_SetCurrentFont(*(int*) (e + 0x1bc) != 0 ? *(int*) (e + 0x1bc) : *(int*) 0x5fe73c + 1);
 		if (*(int*) (e + 0x1c0) & 0x20) {
-			d3_UnlockSurfaceHandle(*(void**) &g_77250c);
+			d3_UnlockSurfaceHandle(*(void**) &d2_ScreenSurface);
 			tex = *(char**) 0x6ed960;
 			((void (__cdecl *)(char*, int, int, int, float, float, float)) 0x448270)(
 				tex,
@@ -63,12 +63,12 @@ void __cdecl d2_DrawElementTooltip(char* e)
 				(float) *(int*) (e + 0x1c4) / (float) *(unsigned int*) (tex + 0x74),
 				(float) *(int*) (e + 0x1c8) / (float) *(unsigned int*) (tex + 0x74),
 				0.5f);
-			d2_LockSurface(*(char**) &g_77250c);
+			d2_LockSurface(*(char**) &d2_ScreenSurface);
 		}
 		if (*(int*) (e + 0x1c0) & 4) {
-			d2_RenderWrappedText(*(short*) (e + 0x10) - 0x30, *(short*) (e + 0x12) + *(short*) (e + 0x16), *(int*) (e + 0x1c4) + 0x60, *(short*) (e + 0x16), g_77250c, name, fl);
+			d2_RenderWrappedText(*(short*) (e + 0x10) - 0x30, *(short*) (e + 0x12) + *(short*) (e + 0x16), *(int*) (e + 0x1c4) + 0x60, *(short*) (e + 0x16), d2_ScreenSurface, name, fl);
 		} else {
-			d2_RenderWrappedText(x - 0x30, y, *(int*) (e + 0x1c4) + 0x60, *(short*) (e + 0x16), g_77250c, name, fl);
+			d2_RenderWrappedText(x - 0x30, y, *(int*) (e + 0x1c4) + 0x60, *(short*) (e + 0x16), d2_ScreenSurface, name, fl);
 		}
 	}
 #else

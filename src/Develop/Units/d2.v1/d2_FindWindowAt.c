@@ -24,7 +24,7 @@ typedef struct Slot {
 } Slot;
 // SIZE 0x2f4
 
-extern int g_772528;
+extern int d2_MaxAllocatedElementId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x0046b210 */
@@ -33,7 +33,7 @@ int __cdecl d2_FindWindowAt(int x, int y)
 	int i;
 	Slot* s;
 
-	for (i = g_772528; i >= 0; i--) {
+	for (i = d2_MaxAllocatedElementId; i >= 0; i--) {
 		s = &((Slot*)d2_Controls)[i];
 		if (x >= s->x && x <= s->x + s->w && y >= s->y && y <= s->y + s->h && s->type == 0x40) {
 			if (s->used == 0) {

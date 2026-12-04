@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned int g_6a9654;
+extern unsigned int d3_FriedhofChatLastTick;
 extern volatile int gm_GameTicks;
 extern int gm_AllEntitiesControllable;
-extern float g_664090;
+extern float flt_0_9;
 extern char s_6a99c4[];
 
 double __cdecl gm_RandomFloat01(void);
@@ -28,11 +28,11 @@ void __cdecl d3_TriggerFriedhofChatScript(void)
 	n = 0;
 	vb = -1;
 	va = 0;
-	if ((unsigned int) gm_GameTicks < g_6a9654 + 4500) {
+	if ((unsigned int) gm_GameTicks < d3_FriedhofChatLastTick + 4500) {
 		return;
 	}
-	g_6a9654 = gm_GameTicks;
-	if (gm_AllEntitiesControllable == 0 && (float) gm_RandomFloat01() < g_664090) {
+	d3_FriedhofChatLastTick = gm_GameTicks;
+	if (gm_AllEntitiesControllable == 0 && (float) gm_RandomFloat01() < flt_0_9) {
 		return;
 	}
 	for (i = 0; i < 32; i++) {

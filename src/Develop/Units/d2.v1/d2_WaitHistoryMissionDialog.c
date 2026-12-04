@@ -1,10 +1,10 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char g_681130[];
+extern char str_special_mission[];
 extern int gm_MissionJobs;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char gm_EntitySlotTable[];
-extern int g_6a3760;
-extern int g_774954;
+extern int gm_ActiveMissionEntityId;
+extern int main_ExitGameLoopFlag;
 extern char gm_SelectedMissionIndex;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -32,7 +32,7 @@ void __cdecl d2_WaitHistoryMissionDialog(int flags)
 	r = 0;
 	tab = (unsigned short*) ((int) &gm_EntitySlotTable + (unsigned int) gm_LocalPlayerSlot * 0x21c);
 	tag = gm_LookupMissionSpec(gm_MissionJobs);
-	obj = d2_LoadForm(0, 0, (char*) &g_681130);
+	obj = d2_LoadForm(0, 0, (char*) &str_special_mission);
 	d2_CenterDialogWindows(obj);
 	d2_SetForm(obj, 0);
 	v = (flags & 0xfffffff6) | 0x100;
@@ -41,8 +41,8 @@ void __cdecl d2_WaitHistoryMissionDialog(int flags)
 	io_AppendText((char*) (0x1b95), *tab);
 	d2_DialogButtonAction = -1;
 	for (;;) {
-		if (g_6a3760 == -1) {
-			if (g_774954 != 0) {
+		if (gm_ActiveMissionEntityId == -1) {
+			if (main_ExitGameLoopFlag != 0) {
 				r = 3;
 			} else {
 				r = (gm_SelectedMissionIndex != 5) + 1;

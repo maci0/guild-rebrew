@@ -1,14 +1,14 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char he_GraveSlotTextIds[];
-extern char g_6ab49c[];
+extern char str_NACHRICHTEN_FRIEDHOF_08[];
 
 
 void __cdecl io_FormatTextBuffer(void*, int, int, int, int, int, int);
 void __cdecl he_PostEntityMessage(int, int, void*, int, int, void*);
 
 #if defined(REBREW_GOLD)
-#define g_6ab49c ((char*) 0x62c32c)
+#define str_NACHRICHTEN_FRIEDHOF_08 ((char*) 0x62c32c)
 #define GRAVE_ACTION_NAME(i) (((int*) 0x5eecd0)[i])
 #else
 #define GRAVE_ACTION_NAME(i) (*(int*) ((int) &he_GraveSlotTextIds + (i) * 4))
@@ -33,6 +33,6 @@ void __cdecl he_NotifyFriedhofEvent08(char* entity, ENTITY_SLOT* otherEntity, vo
 			    GRAVE_ACTION_NAME(actionKind), (int) targetPtr, amount, bonus);
 			break;
 		}
-		he_PostEntityMessage(((ENTITY_SLOT*) entity)->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fc, g_6ab49c);
+		he_PostEntityMessage(((ENTITY_SLOT*) entity)->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5fc, str_NACHRICHTEN_FRIEDHOF_08);
 	}
 }

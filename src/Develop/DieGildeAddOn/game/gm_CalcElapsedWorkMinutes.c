@@ -1,8 +1,8 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_696540[4];
-extern float g_696550[4];
+extern float gm_BuildingOpenHours[4];
+extern float gm_BuildingCloseHours[4];
 
 #pragma pack(push, 2)
 typedef struct
@@ -50,8 +50,8 @@ int __cdecl gm_CalcElapsedWorkMinutes(Time* start, Time* end, char* building)
 	int res1;
 
 	idx = gm_GetSeason((int*) start);
-	f1 = g_696540[idx];
-	f2 = g_696550[idx];
+	f1 = gm_BuildingOpenHours[idx];
+	f2 = gm_BuildingCloseHours[idx];
 	if ((gm_ClientModeFlags & 0x80) != 0) {
 		return gm_GetElapsedMinutes((TimeKey*) start, (TimeKey*) end);
 	}

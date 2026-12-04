@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_772514[];
 
 
 // SIZE 0x2f4
@@ -20,7 +19,7 @@ void __cdecl d2_CreateRightAlignedText(int text, int b, int c, int d, int e)
 {
 	int idx;
 
-	idx = d2_ShowTxt(b - d, c, (char*) text, *(int*) &g_772514);
+	idx = d2_ShowTxt(b - d, c, (char*) text, *(int*) &d2_CurrentWindowId);
 	((D2_CONTROL_TL*) d2_Controls)[idx].value_070 = 1;
 	((D2_CONTROL_TL*) d2_Controls)[idx].width = d;
 	d2_SetElementFont(idx, e);

@@ -27,12 +27,12 @@ int __cdecl ls_LoadHistoryState(void* file)
 	hst_LoadHistoryText();
 	if (!ls_ReadVfsDataChecked(&v, 4, 1, file))
 		return 0;
-	g_67fca8 = hst_HistoryTextBase + v;
+	hst_HistoryTextCursor = hst_HistoryTextBase + v;
 	if (!ls_ReadVfsDataChecked(&v, 4, 1, file))
 		return 0;
-	g_67fcb4 = g_67fcac + v;
+	hst_DueEventReadOffset = hst_DueEventStartOffset + v;
 	for (i = 0; i < 16; i++) {
-		if (!ls_ReadVfsDataChecked(&((unsigned char*)g_1007ba0)[i], 1, 1, file))
+		if (!ls_ReadVfsDataChecked(&((unsigned char*)hst_EventHistoryFlags)[i], 1, 1, file))
 			return 0;
 	}
 	for (i = 0; i < 4; i++) {

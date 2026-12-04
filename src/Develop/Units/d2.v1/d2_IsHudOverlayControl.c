@@ -1,37 +1,37 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_6a259c;
-extern int g_6a25a4;
+extern int d2_HudTreasuryLabelId;
 
 
 /* ADDRESS: GOLDTL 0x00527240 */
 int __cdecl d2_IsHudOverlayControl(int x)
 {
-	if (g_6a2578 == x) {
+	if (d2_HudFamilyTreeButtonId == x) {
 		return 1;
 	}
-	if (g_6a257c == x) {
+	if (d2_HudRankingButtonId == x) {
 		return 1;
 	}
-	if (g_6a2580 == x) {
+	if (d2_HudCityStatsButtonId == x) {
 		return 1;
 	}
-	if (g_6a2584 == x) {
+	if (d2_HudInventoryButtonId == x) {
 		return 1;
 	}
-	if (g_6a2588 == x) {
+	if (d2_HudPlayerStatsButtonId == x) {
 		return 1;
 	}
 	if (g_6a259c == x) {
 		return 1;
 	}
-	if (g_6a2590 == x) {
+	if (d2_HudCityMapButtonId == x) {
 		return 1;
 	}
-	if (g_6a2594 == x) {
+	if (d2_HudCompassButtonId == x) {
 		return 1;
 	}
-	if (g_6a25a0 == x) {
+	if (d2_HudPlayerTitleButtonId == x) {
 		return 1;
 	}
-	return g_6a25a4 == x;
+	return d2_HudTreasuryLabelId == x;
 }

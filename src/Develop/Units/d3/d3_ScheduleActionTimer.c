@@ -9,7 +9,7 @@ typedef struct
 } Timer14;
 // SIZE 0x14
 
-extern Timer14 g_9b4900[16];
+extern Timer14 d3_ActionTimers[16];
 
 /* ADDRESS: GOLDDE 0x004bd120 */
 void __cdecl d3_ScheduleActionTimer(char* owner, int duration, int arg)
@@ -17,11 +17,11 @@ void __cdecl d3_ScheduleActionTimer(char* owner, int duration, int arg)
 	int i;
 
 	for (i = 0; i < 16; i++) {
-		if (g_9b4900[i].ticks == 0) {
-			g_9b4900[i].ticks = (duration / (*(float*) (owner + 0x1c) * 0.01));
-			g_9b4900[i].owner = owner;
-			g_9b4900[i].speed = 64.0f;
-			g_9b4900[i].arg = arg;
+		if (d3_ActionTimers[i].ticks == 0) {
+			d3_ActionTimers[i].ticks = (duration / (*(float*) (owner + 0x1c) * 0.01));
+			d3_ActionTimers[i].owner = owner;
+			d3_ActionTimers[i].speed = 64.0f;
+			d3_ActionTimers[i].arg = arg;
 			return;
 		}
 	}

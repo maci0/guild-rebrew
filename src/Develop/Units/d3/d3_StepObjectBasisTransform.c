@@ -8,7 +8,7 @@ extern float __cdecl d3_WrapYawDelta(float*, float*);
 extern void __cdecl d3_BuildEulerRotationMatrix(float*, float*);
 extern float* __stdcall fcn_005eb970(float*, const float*, const float*);
 extern void __cdecl d3_MatrixToEulerAngles(float*, float*);
-extern char g_6b85a0;
+extern char d3_QuadViewEnabled;
 extern float flt_0_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern const float d3_UnitAxisVectors[3];
@@ -67,7 +67,7 @@ int __cdecl d3_StepObjectBasisTransform(D3_OBJECT_VIEW_TL* self, float* dir, flo
 			flag = 1;
 		}
 		if (same) {
-			if (((unsigned char *) self) == *(unsigned char**) 0x6b8484 && g_6b85a0 == 0) {
+			if (((unsigned char *) self) == *(unsigned char**) 0x6b8484 && d3_QuadViewEnabled == 0) {
 				t[0] = m[0] * d3_UnitAxisVectors[0] + m[4] * d3_UnitAxisVectors[1]
 				    + m[8] * d3_UnitAxisVectors[2];
 				t[2] = m[2] * d3_UnitAxisVectors[0] + m[6] * d3_UnitAxisVectors[1]

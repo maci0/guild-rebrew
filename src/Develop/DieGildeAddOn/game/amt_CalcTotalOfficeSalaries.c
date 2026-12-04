@@ -19,7 +19,7 @@ typedef struct
 
 extern Rec18 g_9a9224[42];
 extern Tab18 g_68da6c[];
-extern float g_665264[];
+extern float flt_1_1_2[];
 
 void __cdecl gm_GetLawEntry(int kind, int* out);
 
@@ -32,7 +32,7 @@ int __cdecl amt_CalcTotalOfficeSalaries(void)
 	int i;
 
 	gm_GetLawEntry(0xf, buf);
-	mult = g_665264[buf[6]];
+	mult = flt_1_1_2[buf[6]];
 	total = 0;
 	for (i = 0; i < 42; i++) {
 		if (g_9a9224[i].id != -1) {

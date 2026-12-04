@@ -11,7 +11,7 @@ void __cdecl d2_SetMouseTooltip(char* text);
 void __cdecl io_ClearInputAxes(unsigned char mask);
 int __cdecl d2_CalcTextWidth(const char* text, int font);
 
-#define ACTIVE_CONTROL(i) (((D2_CONTROL_GOLD*) g_00f8f080)[i])
+#define ACTIVE_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
 #define ACTIVE_CONTROL_MARK(i) (ACTIVE_CONTROL(i).value_02c)
 #define ACTIVE_CONTROL_KIND 0x18
 #define ACTIVE_TOOLTIP_FLAG 0x1c0
@@ -59,19 +59,19 @@ extern int __cdecl d2_GetValueStep(void *p);
 extern void __cdecl io_ClearInputButtonFlags(int a);
 extern int __cdecl d2_MeasureTextWidth(void *p, int a);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_100f1cc;
-extern int g_100f1d4;
-extern int g_100f1d8;
-extern int g_100f1e0;
-extern int g_100f898;
-extern int g_100f89c;
-extern int g_100f940;
-extern int g_100f950;
-extern int g_14ce8dc;
-extern int g_67d3b0;
-extern int g_67d8ec;
-extern int g_7725e4;
-extern int g_7725e8;
+extern int d2_ComboCycleIndex;
+extern int d2_ActiveSliderOffsetY;
+extern int d2_SavedMouseBottomBound;
+extern int d2_SavedMouseTopBound;
+extern int d2_EditCursorPosX;
+extern int d2_EditCursorPosY;
+extern int d2_ActiveControlMaxLen;
+extern int d2_ActiveControlIdleState;
+extern int io_LeftButtonDragLock;
+extern int d2_ExtraSymbolsResourceId;
+extern int d2_TextCaretElementId;
+extern int d2_ActiveButtonLatch;
+extern int d2_ActiveDragState;
 #define ACTIVE_CONTROL(i) (((D2_CONTROL_TL*) *(int*) &d2_Controls)[i])
 #define ACTIVE_CONTROL_MARK(i) (ACTIVE_CONTROL(i).value_03c)
 #define ACTIVE_CONTROL_KIND 0x20
@@ -80,7 +80,7 @@ extern int g_7725e8;
 #define ACTIVE_CHILD_COUNT(w) (*(int*) ((w) + 0x2c))
 #define ACTIVE_CHILDREN(w) (*(int**) ((w) + 0x28))
 #define ACTIVE_TOOLTIP_OFFSET 7
-#define ACTIVE_TOOLTIP_IMAGE (g_67d3b0 + 8)
+#define ACTIVE_TOOLTIP_IMAGE (d2_ExtraSymbolsResourceId + 8)
 #define ACTIVE_RESET d2_ClearSelectedControl
 #define ACTIVE_DESTROY d2_DestroyElement
 #define ACTIVE_MOVE d2_PositionControl
@@ -90,23 +90,23 @@ extern int g_7725e8;
 #define ACTIVE_MEASURE d2_MeasureTextWidth
 #define ACTIVE_SELECTION (*(unsigned int **) &tp_d2_SelectedControl)
 #define ACTIVE_ID (d2_CurrentElementId)
-#define ACTIVE_DRAG (g_7725e8)
-#define ACTIVE_DRAG_LOCK (g_14ce8dc)
-#define ACTIVE_BUTTON (g_14ce8d0)
+#define ACTIVE_DRAG (d2_ActiveDragState)
+#define ACTIVE_DRAG_LOCK (io_LeftButtonDragLock)
+#define ACTIVE_BUTTON (io_LeftButtonHeld)
 #define ACTIVE_BOTTOM (d2_MouseBottomBoundary)
 #define ACTIVE_TOP (d2_MouseTopBoundary)
-#define ACTIVE_SAVED_BOTTOM (g_100f1d8)
-#define ACTIVE_SAVED_TOP (g_100f1e0)
+#define ACTIVE_SAVED_BOTTOM (d2_SavedMouseBottomBound)
+#define ACTIVE_SAVED_TOP (d2_SavedMouseTopBound)
 #define ACTIVE_MOUSE_Y ((short) *(short *) &io_ActiveCursorY)
-#define ACTIVE_BUTTON_LATCH (g_7725e4)
-#define ACTIVE_CURSOR_ID (g_67d8ec)
-#define ACTIVE_VALUE (g_100f940)
-#define ACTIVE_IDLE (g_100f950)
-#define ACTIVE_RELATIVE_Y (g_100f1d4)
-#define ACTIVE_CHILD_INDEX (g_100f1cc)
-#define ACTIVE_TEXT_X (g_100f898)
-#define ACTIVE_TEXT_Y (g_100f89c)
-#define ACTIVE_REPEAT (g_14ce8d8)
+#define ACTIVE_BUTTON_LATCH (d2_ActiveButtonLatch)
+#define ACTIVE_CURSOR_ID (d2_TextCaretElementId)
+#define ACTIVE_VALUE (d2_ActiveControlMaxLen)
+#define ACTIVE_IDLE (d2_ActiveControlIdleState)
+#define ACTIVE_RELATIVE_Y (d2_ActiveSliderOffsetY)
+#define ACTIVE_CHILD_INDEX (d2_ComboCycleIndex)
+#define ACTIVE_TEXT_X (d2_EditCursorPosX)
+#define ACTIVE_TEXT_Y (d2_EditCursorPosY)
+#define ACTIVE_REPEAT (io_LeftButtonPressed)
 #define ACTIVE_RELEASE (io_RightButtonReleased)
 #endif
 

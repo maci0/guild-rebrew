@@ -1,9 +1,9 @@
-extern char g_11cd000[0x47ff][0x50];
-extern int g_14b7320[];
+extern char txt_LabelNames[0x47ff][0x50];
+extern int txt_LabelEntryIndices[];
 #include <stdio.h>
 #include <string.h>
 
-extern char g_1052f00[];
+extern char txt_TextSourceDir[];
 
 int __cdecl txt_FindLabelIndex(const char* name);
 
@@ -12,9 +12,9 @@ int __cdecl txt_FindLabelIndex(const char* name)
 {
 	int i;
 
-	for (i = 0; g_11cd000[i] != 0 && i < 0x47ff; i++) {
-		if (strcmpi(g_11cd000[i], name) == 0) {
-			return g_14b7320[i];
+	for (i = 0; txt_LabelNames[i] != 0 && i < 0x47ff; i++) {
+		if (strcmpi(txt_LabelNames[i], name) == 0) {
+			return txt_LabelEntryIndices[i];
 		}
 	}
 	return -1;
@@ -38,7 +38,7 @@ void __cdecl txt_GenerateTextIndexHeader(void)
 
 	i = 0;
 	do {
-		c = g_1052f00[i];
+		c = txt_TextSourceDir[i];
 		path[i] = c;
 		i++;
 	} while (c != 0);
@@ -46,7 +46,7 @@ void __cdecl txt_GenerateTextIndexHeader(void)
 	out = fopen(path, "wt");
 	i = 0;
 	do {
-		c = g_1052f00[i];
+		c = txt_TextSourceDir[i];
 		path[i] = c;
 		i++;
 	} while (c != 0);
@@ -79,7 +79,7 @@ void __cdecl txt_GenerateTextIndexHeader(void)
 	fclose(in);
 	i = 0;
 	do {
-		c = g_1052f00[i];
+		c = txt_TextSourceDir[i];
 		path[i] = c;
 		i++;
 	} while (c != 0);

@@ -1,7 +1,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
 
-extern int g_775348;
+extern int d2_ProdSettingsFocusMode;
 extern int d2_CurrentWindowId;
 extern char gm_ActiveTownIndex;
 extern int d2_DialogButtonAction;
@@ -80,7 +80,7 @@ void __cdecl d2_RunProdSettingsDialog(int building, unsigned short* actor)
 		v27 = hp_AddProdSetting(building);
 	}
 	if (!v27) {
-		g_775348 = 0;
+		d2_ProdSettingsFocusMode = 0;
 		v20 = 0;
 	} else {
 		hp_SyncProdSetting(building);
@@ -93,7 +93,7 @@ void __cdecl d2_RunProdSettingsDialog(int building, unsigned short* actor)
 	v15 = gm_AmountToUnits(*(unsigned int*) ((char*) building + 0x39), gm_ActiveTownIndex);
 	cfgp = (Ce800Config*) &actor[0xda];
 	cfg = *cfgp;
-	if (!g_775348) {
+	if (!d2_ProdSettingsFocusMode) {
 		d2_InitProdSettingControls(v28, &v16, &v15, v14, (unsigned char*) building, *actor,
 			*cfgp, &v13, (int) v27);
 	} else {
@@ -109,8 +109,8 @@ void __cdecl d2_RunProdSettingsDialog(int building, unsigned short* actor)
 	for (;;) {
 		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = 1;
-		} else if (g_14ce8d0) {
-			if (g_775348 == 1) {
+		} else if (io_LeftButtonHeld) {
+			if (d2_ProdSettingsFocusMode == 1) {
 				v23 = 0;
 				do {
 					if (d2_CurrentElementId == v12[v23]) {
@@ -135,12 +135,12 @@ void __cdecl d2_RunProdSettingsDialog(int building, unsigned short* actor)
 					}
 					v23 += 1;
 				} while (v23 < 7);
-			} else if (!g_775348 && v13 != -1 && d2_CurrentElementId == v13) {
+			} else if (!d2_ProdSettingsFocusMode && v13 != -1 && d2_CurrentElementId == v13) {
 				v18[0] = d2_GetControlValue(v13);
 				hp_SetProdSettingScale(building, (float) v18[0] * 0.01f);
 			}
 		}
-		if (g_14ce8d8 && d2_CurrentElementId != -1) {
+		if (io_LeftButtonPressed && d2_CurrentElementId != -1) {
 			v21 = (char*) v27 + 5;
 			v8 = 0;
 			do {
@@ -149,7 +149,7 @@ void __cdecl d2_RunProdSettingsDialog(int building, unsigned short* actor)
 					v2 = *v21;
 					*v21 = (v2 == 0);
 #if defined(REBREW_GOLD)
-					*(unsigned int*) &g_00f8f080[v23].f28
+					*(unsigned int*) &d2_Controls[v23].f28
 						= (*v21 == 0);
 #else
 					*(unsigned int*) &((D2_CONTROL_TL*) d2_Controls)[v23].value_038
@@ -164,11 +164,11 @@ void __cdecl d2_RunProdSettingsDialog(int building, unsigned short* actor)
 		}
 		v23 = d2_CurrentElementId;
 		if (d2_DialogButtonAction != -1) {
-			if (g_775348 == 1) {
+			if (d2_ProdSettingsFocusMode == 1) {
 				if (v23 == v29) {
 					d2_InitProdSettingControls(v28, &v16, &v15, v14,
 						(unsigned char*) building, *actor, cfg, &v13, (int) v27);
-					g_775348 = 0;
+					d2_ProdSettingsFocusMode = 0;
 					d2_CurrentElementId = -1;
 				} else {
 					v22 = 0;
@@ -194,11 +194,11 @@ void __cdecl d2_RunProdSettingsDialog(int building, unsigned short* actor)
 						v22 += 1;
 					} while (v22 < 7);
 				}
-			} else if (!g_775348) {
+			} else if (!d2_ProdSettingsFocusMode) {
 				v15 = d2_GetControlValue(v16);
 				if (d2_CurrentElementId == v30) {
 					d2_PopulateProdSettingBars(v28, v27, v12, v17);
-					g_775348 = 1;
+					d2_ProdSettingsFocusMode = 1;
 					d2_CurrentElementId = -1;
 				} else {
 					v24 = 0;
@@ -262,7 +262,7 @@ void __cdecl d2_RunProdSettingsDialog(int building, unsigned short* actor)
 			}
 		}
 		if (!main_RunFrameLoop((void*) d2_RunProdSettingsDialog, 0x677c7)) {
-			if (!g_775348) {
+			if (!d2_ProdSettingsFocusMode) {
 				v15 = d2_GetControlValue(v16);
 			}
 			v15 = gm_ConvertUnitsToAmount(v15, gm_ActiveTownIndex);

@@ -11,14 +11,14 @@ extern volatile int gm_GameTicks;
 extern char* lpObjektePROT;
 #endif
 typedef struct JobProto { unsigned char kind; unsigned char rest[0x24c]; } JobProto;
-extern unsigned int g_6a2520;
+extern unsigned int d3_LastSceneScriptTick;
 
-extern float g_696540[];
-extern float g_696550[];
+extern float gm_BuildingOpenHours[];
+extern float gm_BuildingCloseHours[];
 extern int vfs_RootDir;
 
 extern pos14_7f4c00 gm_GameTime;
-extern s_7e2ac0 g_7e2ac0[48];
+extern s_7e2ac0 he_ActionJobNames[48];
 
 int __cdecl gm_GetSeason(int*);
 int __cdecl cm_GetCommandStatus(unsigned int);
@@ -67,14 +67,14 @@ void __cdecl d3_UpdateBuildingSceneScripts(unsigned char* building)
 		itemdef = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(unsigned short*) sv_SelectedBuilding]);
 	}
 	type_row = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*building];
-	if ((unsigned int)gm_GameTicks > g_6a2520 + 500) {
+	if ((unsigned int)gm_GameTicks > d3_LastSceneScriptTick + 500) {
 		if (d3_ActiveScene != 0) {
 			info = *(char**) (d3_ActiveScene + 0x3c8);
 			if (info != 0 && *(int*) (info + 0x318) != 0) {
 				((void (__cdecl*) (int, int, int, int)) *(int*) (info + 0x318)) (d3_ActiveScene, 6, (int) (info + 0x31c), 0);
 			}
 		}
-		g_6a2520 = gm_GameTicks;
+		d3_LastSceneScriptTick = gm_GameTicks;
 	}
 	hour = gm_GetSeason((int*) &gm_GameTime);
 	i = 0;
@@ -221,7 +221,7 @@ void __cdecl d3_UpdateBuildingSceneScripts(unsigned char* building)
 				    && (info = *(char**) (ent + 0x184)) != 0
 				    && (id = *(int*) (info + 0x28)) != -1) {
 					if (ent[0x180] == 0
-					    || (float) (gm_GameTime.b & 0xffff) > g_696550[hour]) {
+					    || (float) (gm_GameTime.b & 0xffff) > gm_BuildingCloseHours[hour]) {
 						stop = 1;
 					}
 					p = *(char**) (ent + 0x17c);
@@ -233,8 +233,8 @@ void __cdecl d3_UpdateBuildingSceneScripts(unsigned char* building)
 								if (hit) {
 									break;
 								}
-								if (g_7e2ac0[j].key != 0 && *(char*) g_7e2ac0[j].pad != 0
-								    && strstr(h, (char*) g_7e2ac0[j].pad) != 0) {
+								if (he_ActionJobNames[j].key != 0 && *(char*) he_ActionJobNames[j].pad != 0
+								    && strstr(h, (char*) he_ActionJobNames[j].pad) != 0) {
 									hit = 1;
 								}
 							}

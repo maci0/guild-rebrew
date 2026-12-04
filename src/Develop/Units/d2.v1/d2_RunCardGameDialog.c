@@ -69,7 +69,7 @@ int __cdecl d2_RunCardGameDialog(void)
     if (!entry) return 0;
     money = gm_AmountToUnits(gm_CalcPersonWealth(gm_LocalPlayerSlot), gm_ActiveTownIndex);
     if (gm_RandomFloat01() < entry->f_60 && W(CARDGAME_TIME) > 11 && money >= 10000) {
-    entry->f_60 = entry->f_60 * F(CARDGAME_CHANCE_SCALE) - g_662a3c;
+    entry->f_60 = entry->f_60 * F(CARDGAME_CHANCE_SCALE) - flt_0_1;
     B(CARDGAME_RESET_INPUT) = 0;
     if (!d2_OpenPokerDialog()) return 0;
     if (!gm_InitCardGame(gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c, (void *)CARDGAME_ROUND)) {

@@ -7,7 +7,7 @@ typedef struct { unsigned char kind, unknown01[0x24c]; } BuildingProto5167c0;
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char* lpGebaeudePROT;
 extern char* g_7f3b24;
-extern char* g_7f3ee0;
+extern char* d3_ViewedBuildingRecord;
 extern char gm_EntitySlotTable[];
 extern char s_6a1fdc[];
 extern char* d2_VisitedBuilding;
@@ -15,11 +15,11 @@ extern char* d2_InteriorBuilding;
 extern char* sv_SelectedBuilding;
 extern char d3_GfxDetails;
 extern char d3_CurrentSeason;
-extern char g_6b8061;
+extern char d3_FloorFogClampEnabled;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
-extern int g_6b86d8;
-extern float g_67a964;
+extern int d3_MaxLightingUpdateVerts;
+extern float d3_FogDistanceScale;
 
 int __cdecl gm_GetSeason(char*);
 int __cdecl gm_GetBuildingTypeCategory(int);
@@ -82,7 +82,7 @@ void __cdecl d3_UpdateBuildingView(unsigned char* building, int queryId)
 			d3_SetSubtreeVisible((int) obj, 1);
 		}
 	}
-	g_67530c = *(int*) (building + 1);
+	ch_RenderSceneId = *(int*) (building + 1);
 	if (sv_SelectedBuilding != 0) {
 		evt_ActiveContextId = *(int*) (sv_SelectedBuilding + 2);
 	} else {
@@ -97,9 +97,9 @@ void __cdecl d3_UpdateBuildingView(unsigned char* building, int queryId)
 	} else if (mode == 3) {
 		d3_CurrentSeason = 3;
 	}
-	g_6b8061 = 0;
-	g_67a964 = 1.0f;
-	g_6b86d8 = 0x800;
+	d3_FloorFogClampEnabled = 0;
+	d3_FogDistanceScale = 1.0f;
+	d3_MaxLightingUpdateVerts = 0x800;
 	if (gm_CheckEntityType((char*) building)) {
 		d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, d3_ApplyVegetationTextureSet);
 		d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, d3_ApplySeasonTextureSet);
@@ -107,7 +107,7 @@ void __cdecl d3_UpdateBuildingView(unsigned char* building, int queryId)
 	if (*building == 0x1e && queryId == 0xfd) {
 		d3_ShowPflanzenMapEntries(*(int*) (building + 0x71));
 	}
-	g_7f3ee0 = (char*) building;
+	d3_ViewedBuildingRecord = (char*) building;
 	ch_CollectContextCharacters((char*) building);
 	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1e0, d3_UpdateBuildingSlotVisibility);
 	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x20, d3_InitGateNodeFlags);

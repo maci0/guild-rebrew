@@ -1,7 +1,7 @@
 
 
 
-extern double g_665e30;
+extern double dbl_1_47;
 
 typedef struct {
 	float x;
@@ -17,7 +17,7 @@ void __cdecl d3_AnimateBuildStage(char* obj, char* buildAction)
 {
 	D3_VEC3_BUILD offset;
 
-	offset.x = *(float*) (obj + 0x84) + g_665e30;
+	offset.x = *(float*) (obj + 0x84) + dbl_1_47;
 	offset.y = *(int*) (obj + 0x88);
 	offset.z = *(int*) (obj + 0x8c);
 	d3_AnimateObjectTransform(obj, obj + 0x4c, &offset, 0x46, 0x20);

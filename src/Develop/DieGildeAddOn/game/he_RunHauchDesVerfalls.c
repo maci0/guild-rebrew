@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
-extern double g_6629c8;
+extern double dbl_1_0_alt;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
@@ -78,7 +78,7 @@ int __cdecl he_RunHauchDesVerfalls(char* event)
 		m = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b4.s32);
 		t = gm_CalcSkillDuelScore(m, n, 2);
 		if (n != 0) {
-			if (t + gm_RandomFloat01() > g_6629c8) {
+			if (t + gm_RandomFloat01() > dbl_1_0_alt) {
 				o = ((ENTITY_SLOT*) m)->home_building.p;
 				c = ((BUILDING_RECORD*) o)->type.u8;
 				((HE_ACTION_RECORD*) event)->f_bc = 1;
@@ -119,7 +119,7 @@ int __cdecl he_RunHauchDesVerfalls(char* event)
 		}
 		if (((HE_ACTION_RECORD*) event)->f_bc != 0) {
 			t = 1.0f - gm_GetEntitySkill(m, 1);
-			he_NotifyHauchDesVerfalls(tbl, m, n, t + gm_RandomFloat01() > g_6629c8 ? 0 : 1);
+			he_NotifyHauchDesVerfalls(tbl, m, n, t + gm_RandomFloat01() > dbl_1_0_alt ? 0 : 1);
 			((HE_ACTION_RECORD*) event)->f_70 = -1;
 			return;
 		}

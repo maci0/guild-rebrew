@@ -1,7 +1,7 @@
 int __cdecl sprintf(char* buf, const char* fmt, ...);
 
-extern int g_100ef80;
-extern int g_67d96c;
+extern int shp_SuppressDraw;
+extern int d2_RenderSurfaceWidth;
 extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[53];
 int __cdecl d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsigned int frameIdx)
 {
@@ -10,7 +10,7 @@ int __cdecl d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsi
 	char kind;
 	char buf[128];
 
-	savedPitch = g_67d96c;
+	savedPitch = d2_RenderSurfaceWidth;
 	if (bank == 0) {
 		return 0;
 	}
@@ -19,10 +19,10 @@ int __cdecl d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsi
 		return 0;
 	}
 	entry = *(int*) ((char*) bank + (frameIdx & 0xff) * 4 + 0x45) + (int) bank;
-	if (g_100ef80 != 0) {
+	if (shp_SuppressDraw != 0) {
 		return 1;
 	}
-	g_67d96c = ((int*) surf)[4];
+	d2_RenderSurfaceWidth = ((int*) surf)[4];
 	kind = *(char*) (entry + 0xc);
 	if (kind == 0) {
 		return 0;
@@ -34,6 +34,6 @@ int __cdecl d2_DrawShapeFrameDispatch(int x, int y, void* surf, void* bank, unsi
 	if (kind == 2) {
 		return 1;
 	}
-	g_67d96c = savedPitch;
+	d2_RenderSurfaceWidth = savedPitch;
 	return 1;
 }

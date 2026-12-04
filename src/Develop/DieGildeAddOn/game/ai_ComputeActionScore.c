@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 extern AM_METHOD am_Methods[];
 extern float g_662918;
-extern float g_662914;
+extern float flt_50_0;
 extern const float flt_100_0;
-extern float g_662c98;
+extern float flt_40_0;
 int __cdecl gm_SumStraftatSeverity(int);
 
 /* ADDRESS: GOLDTL 0x004a4680 */
@@ -34,11 +34,11 @@ int __cdecl ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, int* p
 	*o0 = 0.0f;
 	method = &am_Methods[idx];
 	if ((unsigned char) method->flags & *(unsigned char*) (s + 0x218)) {
-		v10 = g_662c98;
-		v8 = g_662914;
+		v10 = flt_40_0;
+		v8 = flt_50_0;
 		found = 1;
 	} else {
-		v10 = g_662914;
+		v10 = flt_50_0;
 		v8 = flt_100_0;
 		found = 0;
 	}

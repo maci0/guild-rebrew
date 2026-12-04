@@ -5,12 +5,12 @@
 #include "Develop/Units/d3/d3_object.h"
 
 extern char ch_MorphAnimFmt[]; /* morph_%i */
-extern char g_675584[]; /* character/%s/%s.baf */
-extern char g_675548[]; /* could not attach CurrentAnimStream */
-extern char g_675598[]; /* huston we got a problem */
+extern char str_character_s_s_baf[]; /* character/%s/%s.baf */
+extern char str_ch_CheckAniMorph_Could_not_attach_CurrentAnimStr[]; /* could not attach CurrentAnimStream */
+extern char str_ch_CheckAniMorph_huston_we_got_a_problem[]; /* huston we got a problem */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_675314;
-extern int g_675318;
+extern int ch_MorphFrameValue;
+extern int ch_AttachFrameValue;
 
 int __cdecl d3_GetContextIndex(char*);
 int __cdecl d3_CreateMorphAnimation(char*, char*, int, int, int, int, char*, int);
@@ -22,12 +22,11 @@ void __cdecl ReportClientMessage(const char*);
 #define MORPH_MODEL_STREAM 0x10
 #define MORPH_MODEL_FIELD1 0x84
 #define MORPH_MODEL_FIELD2 0x100
-#define g_675584 ((char*)0x5f150c)
-#define g_675548 ((char*)0x5f14d0)
-#define g_675598 ((char*)0x5f1520)
-#define g_675314 ch_MorphFrameValue
-#define g_675318 (*(int*)0x5f12a0)
-#define g_6628cc (*(float*)0x5eb7ac)
+#define str_character_s_s_baf ((char*)0x5f150c)
+#define str_ch_CheckAniMorph_Could_not_attach_CurrentAnimStr ((char*)0x5f14d0)
+#define str_ch_CheckAniMorph_huston_we_got_a_problem ((char*)0x5f1520)
+#define ch_AttachFrameValue (*(int*)0x5f12a0)
+#define flt_0_5 (*(float*)0x5eb7ac)
 int __cdecl d3_GetSceneContextIndex(char*);
 #define d3_GetContextIndex d3_GetSceneContextIndex
 #else
@@ -100,7 +99,7 @@ void __cdecl ch_CheckAniMorph(char* obj)
 			    *(int*) (*(char**) (frames + 0x15c) + *(int*) src * 0xc0);
 			prev = *(int*) (*(char**) (frames + 0x15c) +
 			                (*(int*) (frames + 0x148) - 1) * 0xc0);
-			interp = ((float) ((prev + d) / 2) + g_6628cc);
+			interp = ((float) ((prev + d) / 2) + flt_0_5);
 			name = *(char**) (entity + 0x1cc);
 			if (name != 0) {
 				if (d3_CreateMorphAnimation(*(char**) (name + MORPH_MODEL_STREAM), frames,
@@ -118,7 +117,7 @@ void __cdecl ch_CheckAniMorph(char* obj)
 					*(char**) (obj + 0x7c) = anim;
 					if (anim != 0) {
 						if (d3_GetContextIndex(*(char**) (obj + 0x88)) != 0) {
-							*(int*) (*(char**) (obj + 0x7c) + 0x3c) = g_675314;
+							*(int*) (*(char**) (obj + 0x7c) + 0x3c) = ch_MorphFrameValue;
 						} else {
 							*(int*) (*(char**) (obj + 0x7c) + 0x3c) = -1;
 						}
@@ -136,7 +135,7 @@ void __cdecl ch_CheckAniMorph(char* obj)
 			name = *(char**) (entity + 0x1cc);
 			if (name != 0 && *(int*) (name + MORPH_MODEL_FIELD1) != 0 &&
 			    *(int*) (name + MORPH_MODEL_FIELD2) != 0) {
-				ReportClientMessage(g_675598);
+				ReportClientMessage(str_ch_CheckAniMorph_huston_we_got_a_problem);
 			}
 			*(char**) (obj + 0x70) = 0;
 			return;
@@ -150,7 +149,7 @@ void __cdecl ch_CheckAniMorph(char* obj)
 			opt.queue = 1;
 			*(int*) (anim + 0x14c) = *(int*) (anim + 0x14c) - 1;
 			if (d3_FindAnimByName(*(char**) (obj + 0x80)) == 0) {
-				sprintf(path, g_675584, obj + 0x130, *(char**) (obj + 0x80), obj + 0x130);
+				sprintf(path, str_character_s_s_baf, obj + 0x130, *(char**) (obj + 0x80), obj + 0x130);
 				d3_LoadAnimStream(path, *(char**) (obj + 0x80), 0);
 			}
 			anim = d3_AttachAnimationToContext(*(char**) (entity + 0x1ec) + 0xf4, *(char**) (obj + 0x80), opt);
@@ -158,7 +157,7 @@ void __cdecl ch_CheckAniMorph(char* obj)
 			obj[0x85] = -1;
 			if (anim != 0) {
 				if (d3_GetContextIndex(*(char**) (obj + 0x88)) != 0) {
-					*(int*) (*(char**) (obj + 0x70) + 0x3c) = g_675318;
+					*(int*) (*(char**) (obj + 0x70) + 0x3c) = ch_AttachFrameValue;
 				} else {
 					*(int*) (*(char**) (obj + 0x70) + 0x3c) = -1;
 				}
@@ -169,7 +168,7 @@ void __cdecl ch_CheckAniMorph(char* obj)
 					d3_UpdateObjectAnimPose(*(char**) (obj + 0x34));
 				}
 			} else {
-				sprintf(path, g_675548, *(char**) (obj + 0x80));
+				sprintf(path, str_ch_CheckAniMorph_Could_not_attach_CurrentAnimStr, *(char**) (obj + 0x80));
 			}
 			*(char**) (obj + 0x80) = 0;
 		}

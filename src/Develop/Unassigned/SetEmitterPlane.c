@@ -1,15 +1,13 @@
-extern char g_6b7e98[];
-extern char g_676b64[];
+extern char str_SetEmitterPlane_invalid_handle[];
 
 
 int __cdecl m_is_tracked(void* p);
 void __cdecl evt_LogScriptError(void* vm, int line, char* file);
 
+extern char* evt_CurrentScript;
 #if defined(REBREW_GOLD)
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
-extern char* evt_CurrentScript;
-#define g_6b7e98 evt_CurrentScript
-#define g_676b64 (*(char*) 0x5f2ae4)
+#define str_SetEmitterPlane_invalid_handle (*(char*) 0x5f2ae4)
 #define m_is_tracked m_is_tracked
 #define EMITTER_PLANE 0x9c
 #else
@@ -27,8 +25,8 @@ int __cdecl SetEmitterPlane(void** pp, int* normalX, int* normalY, int* normalZ,
 
 	obj = *pp;
 	if (!m_is_tracked(obj)) {
-		evt_LogScriptError(*(void**) &g_6b7e98,
-			*(int*) ((char*) *(void**) &g_6b7e98 + 0x118), (char*) &g_676b64);
+		evt_LogScriptError(*(void**) &evt_CurrentScript,
+			*(int*) ((char*) *(void**) &evt_CurrentScript + 0x118), (char*) &str_SetEmitterPlane_invalid_handle);
 		return 0;
 	}
 	scaledY = (float) *normalY * 0.01f;

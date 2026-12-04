@@ -1,6 +1,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern int vfs_RootDir;
-extern char g_6b85c0[];
+extern char d3_ResolvedAssetPath[];
 
 char* __cdecl d3_AppendVfsAssetPath(char*, char*);
 void* __cdecl vfs_Tfopen(const char*, const char*, void*);

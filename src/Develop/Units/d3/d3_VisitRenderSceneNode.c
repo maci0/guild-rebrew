@@ -38,10 +38,9 @@ typedef struct AlphaRenderNode {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 
-extern int g_6b8064;
-extern void* g_6b8068;
-extern float g_1040c80[16];
-extern float g_1040cc0[16];
+extern void* d3_AlphaRenderListHead;
+extern float d3_ReflectionNormalMatrix[16];
+extern float d3_ReflectionMatrix[16];
 
 D3MeshObject* __cdecl d3_GetObjectMesh(char* o, float* r);
 void __cdecl d3_UpdateObjectCameraTransform(char* e, char* cam, int force);
@@ -88,7 +87,7 @@ char __cdecl d3_VisitRenderSceneNode(char* e, void* parent)
 			for (i = 0; i < *(int*) (detail + 0x1e4); detail = *(char**) (o + 0x318), i++) {
 				mat = (*(unsigned char***) (o + 0x31c))[*(int*) (detail + 0x1e4) + i];
 				if (mesh != *(D3MeshObject**) (detail + 0x268) && (mat[0x58] < 0xff || (mat[0x5a] & 1))) {
-					node = m_PoolAlloc(&g_6b8064, 0x2c, 0x10);
+					node = m_PoolAlloc(&d3_RenderNodePool, 0x2c, 0x10);
 					node->e = e;
 					node->world = *(char**) (e + 0x1ec) + 0x15fc;
 					node->mesh = mesh;
@@ -103,12 +102,12 @@ char __cdecl d3_VisitRenderSceneNode(char* e, void* parent)
 						node->next = prev->next;
 						prev = node;
 					} else {
-						node->next = (AlphaRenderNode*) g_6b8068;
-						g_6b8068 = node;
+						node->next = (AlphaRenderNode*) d3_AlphaRenderListHead;
+						d3_AlphaRenderListHead = node;
 					}
 				} else {
 					if (!set) {
-						d3_SelectActiveObjectLights(f, g, o + 0x280, (SceneMatrix*) g_1040cc0, (SceneMatrix*) g_1040c80);
+						d3_SelectActiveObjectLights(f, g, o + 0x280, (SceneMatrix*) d3_ReflectionMatrix, (SceneMatrix*) d3_ReflectionNormalMatrix);
 						((SetTransformFn) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetTransform)(d3_Direct3DDevice8, 0x100, *(char**) (e + 0x1ec) + 0x15fc);
 						set = 1;
 					}

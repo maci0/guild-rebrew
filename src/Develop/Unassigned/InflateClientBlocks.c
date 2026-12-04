@@ -13,8 +13,8 @@ struct inflate_codes_state {int dummy;}; /* for buggy compilers */
 #define bits word.what.Bits
 
 /* border (order of the bit length code lengths) lives at 0x67d0b0 */
-extern const uInt g_67d0b0[];
-#define border g_67d0b0
+extern const uInt zlib_InflateBitMasks[];
+#define border zlib_InflateBitMasks
 
 /*
    Notes beyond the 1.93a appnote.txt:

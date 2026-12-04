@@ -2,7 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 
 
-extern float g_6819b0;
+extern float msx_MusicFrequency;
 extern float flt_0_0;
 extern int d3snd_AmbientEnabled;
 
@@ -15,7 +15,7 @@ void __cdecl msx_OverrideMusicTrack(char* snd)
 		*(char*) &d3snd_AmbientEnabled = 0;
 		msx_MusicOverrideActive = 1;
 	}
-	if (msx_MusicEnabled != 0 && g_6819b0 != flt_0_0) {
+	if (msx_MusicEnabled != 0 && msx_MusicFrequency != flt_0_0) {
 		if (snd != 0) {
 			if (tp_msx_CurrentTrack != 0)
 				msx_StopTrack(tp_msx_CurrentTrack, 1);

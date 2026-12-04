@@ -17,6 +17,6 @@ typedef struct {
 } Entry68e020;
 /* Size 0xf4. */
 
-extern Entry68e020 g_68e020[32];
+extern Entry68e020 gm_PresetCharacterSlots[32];
 
 #endif

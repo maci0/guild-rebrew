@@ -71,10 +71,10 @@ found:
 	table = m_alloc(a * 4, "txt_txt:txt_loadTextFile:PointerTable");
 	vfs_ReadData(table, 4, a, stream);
 	for (i = 0; i < a; i++)
-		vfs_ReadData(((*(int*) (rec + 0x60) + i) * 0x50 + txt_TextRecords),
+		vfs_ReadData(((*(int*) (rec + 0x60) + i) * 0x50 + (char*) txt_TextRecords),
 		    0x50, 1, stream);
 	for (i = 0; i < a; i++)
-		vfs_ReadData((char*) &g_11bb000[*(int*) (rec + 0x60) + i],
+		vfs_ReadData((char*) &txt_EntryVariantKinds[*(int*) (rec + 0x60) + i],
 		    1, 1, stream);
 	vfs_ReadData((char*) &b, 4, 1, stream);
 	*(int*) (rec + 0x68) = (int) m_alloc(b, "txt_txt:txt_loadTextFile:Pointer");

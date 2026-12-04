@@ -12,7 +12,7 @@ void __cdecl fcn_004e3060(void)
 
 	if (cut_SkipMode != 0)
 		return;
-	r = d2_CreateOverlaySprite(0, 0, g_00fb9072, g_00fb9070, (int) str_BLACK, 0x5a, 1);
+	r = d2_CreateOverlaySprite(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) str_BLACK, 0x5a, 1);
 	*(int *)0x6f0da0 = r;
 	if ((*(unsigned char *)r & 4) == 0) {
 		do {

@@ -4,12 +4,12 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* d2_CurrentFontBank;
 extern char* d2_BlackTexture;
-extern int g_772544;
-extern int g_772548;
-extern int g_77254c;
-extern int g_772550;
+extern int d2_LastTextWidth;
+extern int d2_LastTextHeight;
+extern int d2_LastTextMinX;
+extern int d2_LastTextMinY;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_67d384;
+extern int d2_DefaultFontSpacing;
 
 int __cdecl d2_FindResourceByName(char* name);
 int __cdecl d2_MeasureTextWidth(char* text, int font);
@@ -57,10 +57,10 @@ int __cdecl d2_DrawWordWrappedText(int x, int y, int width, int height, int surf
     origin_x = x;
     origin_y = y;
     used_width = 0;
-    g_772544 = 0;
-    g_772548 = 0;
-    g_77254c = 9999;
-    g_772550 = y;
+    d2_LastTextWidth = 0;
+    d2_LastTextHeight = 0;
+    d2_LastTextMinX = 9999;
+    d2_LastTextMinY = y;
     if (!d2_CurrentFontBank)
         d2_CurrentFontBank = d2_GetResourceData(d2_FindResourceByName("_FONT"));
     d2_FontHeight = *(unsigned short*)(d2_CurrentFontBank + 8);
@@ -68,39 +68,39 @@ int __cdecl d2_DrawWordWrappedText(int x, int y, int width, int height, int surf
     if (surface && (flags & 0xa0)) {
         visible = 1;
         d2_DrawWordWrappedText(x, y, width, height, 0, text_address, flags);
-        bg_x = g_772544 - g_77254c + x;
-        bg_width = g_77254c;
-        bg_height = g_772548;
-        bg_y = g_772550;
+        bg_x = d2_LastTextWidth - d2_LastTextMinX + x;
+        bg_width = d2_LastTextMinX;
+        bg_height = d2_LastTextHeight;
+        bg_y = d2_LastTextMinY;
         if (flags & 0x80) {
-            if (bg_width + bg_x > g_1040494) {
-                bg_width = g_1040494 - bg_x;
-                x = g_1040494 - g_772544;
+            if (bg_width + bg_x > d2_ViewportWidth) {
+                bg_width = d2_ViewportWidth - bg_x;
+                x = d2_ViewportWidth - d2_LastTextWidth;
                 origin_x = x;
-                g_77254c = x;
+                d2_LastTextMinX = x;
             }
             if (bg_y + bg_height > d2_ScreenHeight) {
                 bg_y = d2_ScreenHeight - bg_height;
                 y = bg_y;
                 origin_y = bg_y;
-                g_772550 = bg_y;
+                d2_LastTextMinY = bg_y;
             }
         }
-        if (bg_y + bg_height < g_7725fc)
+        if (bg_y + bg_height < d2_ClipTop)
             visible = 0;
         if (bg_y > d2_ClipBottom)
             visible = 0;
-        if (bg_y < g_7725fc) {
-            bg_height = g_7725fc - bg_y;
-            bg_y = g_7725fc;
+        if (bg_y < d2_ClipTop) {
+            bg_height = d2_ClipTop - bg_y;
+            bg_y = d2_ClipTop;
         }
         if (bg_y + bg_height > d2_ClipBottom)
             bg_height = d2_ClipBottom - bg_y;
         if (visible)
             d2_DrawTexturedQuad(bg_width, bg_y, bg_x, bg_height,
                          *(int*)(d2_BlackTexture + 0x50), 0.7f);
-        g_772544 = bg_x;
-        g_772548 = bg_height;
+        d2_LastTextWidth = bg_x;
+        d2_LastTextHeight = bg_height;
     }
     offset = 0;
     word_count = 0;
@@ -124,8 +124,8 @@ int __cdecl d2_DrawWordWrappedText(int x, int y, int width, int height, int surf
             x += last_width;
             used_width += last_width;
             if (offset <= length) {
-                used_width += g_67d380;
-                x += g_67d380;
+                used_width += d2_DefaultFontSpaceWidth;
+                x += d2_DefaultFontSpaceWidth;
             }
             next_count = word_count + 1;
             if (x >= right || offset >= length || end[-1] == '~') {
@@ -149,25 +149,25 @@ int __cdecl d2_DrawWordWrappedText(int x, int y, int width, int height, int surf
                         used_width = 0;
                         word = words[0];
                         for (i = next_count; i > 0; i--) {
-                            used_width += d2_MeasureTextWidth(word, d2_CurrentFont) + g_67d380;
+                            used_width += d2_MeasureTextWidth(word, d2_CurrentFont) + d2_DefaultFontSpaceWidth;
                             word += 0x60;
                         }
-                        used_width -= g_67d380;
+                        used_width -= d2_DefaultFontSpaceWidth;
                     } else if (next_count >= 2) {
                         offset += -1 - last_length;
                         next_count = word_count;
                         used_width = 0;
                         word = words[0];
                         for (i = next_count; i > 0; i--) {
-                            used_width += d2_MeasureTextWidth(word, d2_CurrentFont) + g_67d380;
+                            used_width += d2_MeasureTextWidth(word, d2_CurrentFont) + d2_DefaultFontSpaceWidth;
                             word += 0x60;
                         }
-                        used_width -= g_67d380;
+                        used_width -= d2_DefaultFontSpaceWidth;
                     } else {
                         used_width += last_width;
                     }
                 } else {
-                    used_width -= g_67d380;
+                    used_width -= d2_DefaultFontSpaceWidth;
                 }
                 if ((flags & 8) && used_width <= width)
                     draw_x = (width - used_width) / 2 + origin_x;
@@ -177,8 +177,8 @@ int __cdecl d2_DrawWordWrappedText(int x, int y, int width, int height, int surf
                         draw_x = origin_x - used_width + width;
                 }
                 draw_y = y;
-                if (draw_x <= g_77254c)
-                    g_77254c = draw_x;
+                if (draw_x <= d2_LastTextMinX)
+                    d2_LastTextMinX = draw_x;
                 word = words[0];
                 for (i = next_count; i > 0; i--) {
                     p = word;
@@ -197,18 +197,18 @@ int __cdecl d2_DrawWordWrappedText(int x, int y, int width, int height, int surf
                                     else if (draw(draw_x, draw_y, surface, d2_CurrentFontBank, c))
                                         d2_DrawDepthIndex--;
                                 }
-                                draw_x += glyph->f_15 + g_67d384;
+                                draw_x += glyph->f_15 + d2_DefaultFontSpacing;
                             }
                         }
-                        if (draw_x > right + g_67d384) {
+                        if (draw_x > right + d2_DefaultFontSpacing) {
                             draw_y += d2_FontHeight;
                             draw_x = origin_x;
                         }
                         p++;
                     }
-                    if (g_772544 < draw_x - origin_x)
-                        g_772544 = draw_x - origin_x;
-                    draw_x += g_67d380;
+                    if (d2_LastTextWidth < draw_x - origin_x)
+                        d2_LastTextWidth = draw_x - origin_x;
+                    draw_x += d2_DefaultFontSpaceWidth;
                     word += 0x60;
                 }
                 x = origin_x;
@@ -220,7 +220,7 @@ int __cdecl d2_DrawWordWrappedText(int x, int y, int width, int height, int surf
             word_count = next_count;
         } while (offset < length);
     }
-    if (g_772548 <= y - origin_y)
-        g_772548 = y - origin_y;
+    if (d2_LastTextHeight <= y - origin_y)
+        d2_LastTextHeight = y - origin_y;
     return y - origin_y;
 }

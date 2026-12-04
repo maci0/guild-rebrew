@@ -250,8 +250,8 @@ extern char gm_EntitySlotTable[];
 extern char gm_TownTable[];
 extern char* gm_CityEntity;
 extern unsigned char gm_ActiveTownIndex;
-extern char g_665328[];
-#define gv_SlotWorkerCount(worktype, index) (((int*) (g_665328 + (worktype) * 0x10))[(index)])
+extern char gv_SlotWorkerCountTable[];
+#define gv_SlotWorkerCount(worktype, index) (((int*) (gv_SlotWorkerCountTable + (worktype) * 0x10))[(index)])
 #define gv_SlotTable (gm_EntitySlotTable)
 #define gv_SlotTableEnd (gm_CityEntity)
 #endif

@@ -12,11 +12,11 @@ struct slot {
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 
-extern unsigned char* g_7d1980[];
+extern unsigned char* he_ActiveActions[];
 #include "Develop/client_types.h"
 
-extern int g_7749d8;
-extern int g_7dc424;
+extern int he_MaxActiveEventIndex;
+extern int he_ActiveActionCount;
 
 void __cdecl d2_CloseActionPopup(HE_ACTION*);
 
@@ -35,27 +35,27 @@ void __cdecl he_FreeAction(HE_ACTION* u)
 	}
 	if (u->flags & 8) {
 		for (i = 0; i < 256; i++) {
-			if (((HE_ACTION**)g_7d1980)[i] == u) {
+			if (((HE_ACTION**)he_ActiveActions)[i] == u) {
 				break;
 			}
 		}
-		if (((HE_ACTION**)g_7d1980)[i] != u) {
+		if (((HE_ACTION**)he_ActiveActions)[i] != u) {
 			return;
 		}
-		if (((HE_ACTION**)g_7d1980)[i]->slot != 0 && ((struct slot*) ((HE_ACTION**)g_7d1980)[i]->slot)->dlg != -1) {
-			d2_CloseActionPopup(((HE_ACTION**)g_7d1980)[i]);
+		if (((HE_ACTION**)he_ActiveActions)[i]->slot != 0 && ((struct slot*) ((HE_ACTION**)he_ActiveActions)[i]->slot)->dlg != -1) {
+			d2_CloseActionPopup(((HE_ACTION**)he_ActiveActions)[i]);
 		}
-		((HE_ACTION**)g_7d1980)[i] = 0;
-		if (i == g_7749d8) {
-			for (n = g_7749d8; n >= 0; n--) {
-				if (((HE_ACTION**)g_7d1980)[n] != 0) {
+		((HE_ACTION**)he_ActiveActions)[i] = 0;
+		if (i == he_MaxActiveEventIndex) {
+			for (n = he_MaxActiveEventIndex; n >= 0; n--) {
+				if (((HE_ACTION**)he_ActiveActions)[n] != 0) {
 					break;
 				}
 			}
-			g_7749d8 = n < 0 ? 0 : n;
+			he_MaxActiveEventIndex = n < 0 ? 0 : n;
 		}
 	}
-	g_7dc424--;
+	he_ActiveActionCount--;
 	memset(u, 0, sizeof(HE_ACTION));
 	if (u == &he_ActionSlots[he_LastEventSlot]) {
 		for (n = he_LastEventSlot; n >= 0; n--) {

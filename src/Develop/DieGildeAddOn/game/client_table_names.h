@@ -11,6 +11,6 @@ typedef struct {
     char names[36][48];
 } BuildingMotionSet;
 
-extern BuildingMotionSet g_699b18[19];
+extern BuildingMotionSet ch_BuildingMotionSets[19];
 
 #endif

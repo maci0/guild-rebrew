@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern double g_664f10;
-extern char g_68bdc4[];
-extern char g_68bda8[];
-extern char g_68bdd4[];
+extern double dbl_inv_180;
+extern char str_ub_Blutlache[];
+extern char str_sonstiges_ub_Blutlache_baf[];
+extern char str_Koerperfaellt[];
 
 unsigned int __cdecl cut_RandMod(int n);
 int __cdecl sb_PlayVoice(int, char*, int, int, int, int, int);
@@ -19,8 +19,8 @@ int __cdecl ch_RunDeathFallAction(char* e)
 	rot[0] = 0.0f;
 	rot[1] = 0.0f;
 	rot[2] = 0.0f;
-	rot[1] = cut_RandMod(0x168) * g_6628fc * g_664f10;
-	sb_PlayVoice(0, g_68bdd4, 1, 63, 127, 0, 0);
-	h = d3_CreateSceneModelObject(0, *(char**) (*(char**) (e + 0x14) + 0x34) + 0x4c, rot, g_68bdc4);
-	return d3_ApplyObjectAnimation(h, g_68bda8, 0x12);
+	rot[1] = cut_RandMod(0x168) * flt_pi * dbl_inv_180;
+	sb_PlayVoice(0, str_Koerperfaellt, 1, 63, 127, 0, 0);
+	h = d3_CreateSceneModelObject(0, *(char**) (*(char**) (e + 0x14) + 0x34) + 0x4c, rot, str_ub_Blutlache);
+	return d3_ApplyObjectAnimation(h, str_sonstiges_ub_Blutlache_baf, 0x12);
 }

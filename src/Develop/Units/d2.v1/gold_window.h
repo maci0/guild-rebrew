@@ -31,6 +31,8 @@ typedef struct {
 } GOLD_GUI_WINDOW;
 /* SIZE 0x3c4 */
 
-extern GOLD_GUI_WINDOW g_f8f120[];
+#ifdef REBREW_GOLD
+extern GOLD_GUI_WINDOW d2_Windows[];
+#endif
 
 #endif

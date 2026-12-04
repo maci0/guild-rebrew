@@ -13,11 +13,11 @@ typedef struct {
 } D2_TRIAL_CRIME_KIND;
 
 #include "Develop/client_types.h"
+extern char str_privillegien_Beweise_Details[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 #include "Develop/Units/d2.v1/crime_description.h"
-extern char g_6ac4c8[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int __cdecl gs_CollectEvidenceIndicesForTarget(int, int*, unsigned short);
@@ -38,7 +38,7 @@ void __cdecl d2_SetElementEnabled(int, int);
 int __cdecl gs_StartCourtTrial(unsigned short*, unsigned short*, int, int);
 
 #if defined(REBREW_GOLD)
-#define g_6ac4c8 ((char*) 0x62cd7c)
+#define str_privillegien_Beweise_Details ((char*) 0x62cd7c)
 #define g_14aa314 ((CRIME_DESCRIPTION_VIEW*) 0x143f1b4)
 #define d2_ShowWrappedText ((void (__cdecl *)(int, int, int, int, int)) 0x5bd340)
 #define d2_SetElementEnabled ((void (__cdecl *)(int, int)) 0x475e30)
@@ -79,7 +79,7 @@ int __cdecl d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
 		flag = 0;
 	}
 	d2_SortCrimeRecordsByKind(n, rows);
-	dlg = d2_LoadForm(0, 0, g_6ac4c8);
+	dlg = d2_LoadForm(0, 0, str_privillegien_Beweise_Details);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 2);
 	w = d2_CurrentWindowId;

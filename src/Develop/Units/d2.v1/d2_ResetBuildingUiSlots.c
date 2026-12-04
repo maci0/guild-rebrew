@@ -31,12 +31,12 @@ typedef Slot_778da0 Slot;
 // SIZE 0x38
 
 extern Pair g_778d48[4];
-extern Pair g_779128[2];
+extern Pair d2_WareOutputLanes[2];
 extern Panel d2_ProductionPanels[16];
-extern int g_7798a0;
-extern Slot g_7798c0[16];
-extern Slot_778da0 g_778da0[16];
-extern Slot_778da0 g_7796e0[16];
+extern int d2_ProduktionCategoryFilter;
+extern Slot d2_WareProdSlots[16];
+extern Slot_778da0 d2_StockUiSlots[16];
+extern Slot_778da0 d2_TradeCartUiSlots[16];
 
 /* ADDRESS: GOLDDE 0x00579e00 */
 void __cdecl d2_ResetBuildingUiSlots(void)
@@ -49,8 +49,8 @@ void __cdecl d2_ResetBuildingUiSlots(void)
 		g_778d48[i].x8 = -1;
 	}
 	for (i = 0; i < 2; i++) {
-		g_779128[i].x0 = 0;
-		g_779128[i].x8 = -1;
+		d2_WareOutputLanes[i].x0 = 0;
+		d2_WareOutputLanes[i].x8 = -1;
 	}
 	for (i = 0; i < 16; i++) {
 		d2_ProductionPanels[i].x0 = 0;
@@ -69,48 +69,48 @@ void __cdecl d2_ResetBuildingUiSlots(void)
 		}
 		d2_ProductionPanels[i].x4c = -1;
 	}
-	g_7798a0 = 0;
+	d2_ProduktionCategoryFilter = 0;
 	for (i = 0; i < 16; i++) {
-		g_7798c0[i].x0 = 0;
-		g_7798c0[i].x4 = -1;
-		g_7798c0[i].x8 = 26;
-		g_7798c0[i].xc = i * 69 + 16;
-		g_7798c0[i].x10 = -1;
-		g_7798c0[i].x14 = -1;
-		g_7798c0[i].x18 = -1;
-		g_7798c0[i].x1c = -1;
-		g_7798c0[i].x28 = -1;
-		g_7798c0[i].x20 = -1;
-		g_7798c0[i].x24 = -1;
-		g_7798c0[i].x34 = -1;
+		d2_WareProdSlots[i].x0 = 0;
+		d2_WareProdSlots[i].x4 = -1;
+		d2_WareProdSlots[i].x8 = 26;
+		d2_WareProdSlots[i].xc = i * 69 + 16;
+		d2_WareProdSlots[i].x10 = -1;
+		d2_WareProdSlots[i].x14 = -1;
+		d2_WareProdSlots[i].x18 = -1;
+		d2_WareProdSlots[i].x1c = -1;
+		d2_WareProdSlots[i].x28 = -1;
+		d2_WareProdSlots[i].x20 = -1;
+		d2_WareProdSlots[i].x24 = -1;
+		d2_WareProdSlots[i].x34 = -1;
 	}
 	for (i = 0; i < 16; i++) {
-		g_778da0[i].x0 = 0;
-		g_778da0[i].x4 = -1;
-		g_778da0[i].x8 = i % 4 * 64 + 16;
-		g_778da0[i].xc = i / 4 * 64 + 16;
-		g_778da0[i].x10 = -1;
-		g_778da0[i].x14 = -1;
-		g_778da0[i].x18 = -1;
-		g_778da0[i].x1c = -1;
-		g_778da0[i].x28 = -1;
-		g_778da0[i].x20 = -1;
-		g_778da0[i].x24 = -1;
-		g_778da0[i].x34 = -1;
+		d2_StockUiSlots[i].x0 = 0;
+		d2_StockUiSlots[i].x4 = -1;
+		d2_StockUiSlots[i].x8 = i % 4 * 64 + 16;
+		d2_StockUiSlots[i].xc = i / 4 * 64 + 16;
+		d2_StockUiSlots[i].x10 = -1;
+		d2_StockUiSlots[i].x14 = -1;
+		d2_StockUiSlots[i].x18 = -1;
+		d2_StockUiSlots[i].x1c = -1;
+		d2_StockUiSlots[i].x28 = -1;
+		d2_StockUiSlots[i].x20 = -1;
+		d2_StockUiSlots[i].x24 = -1;
+		d2_StockUiSlots[i].x34 = -1;
 	}
 	for (i = 0; i < 16; i++) {
-		g_7796e0[i].x0 = 0;
-		g_7796e0[i].x4 = -1;
-		g_7796e0[i].x8 = i % 4 * 64 + 16;
-		g_7796e0[i].xc = i / 4 * 64 + 208;
-		g_7796e0[i].x10 = -1;
-		g_7796e0[i].x14 = -1;
-		g_7796e0[i].x18 = -1;
-		g_7796e0[i].x1c = -1;
-		g_7796e0[i].x28 = -1;
-		g_7796e0[i].x20 = -1;
-		g_7796e0[i].x24 = -1;
-		g_7796e0[i].x34 = -1;
+		d2_TradeCartUiSlots[i].x0 = 0;
+		d2_TradeCartUiSlots[i].x4 = -1;
+		d2_TradeCartUiSlots[i].x8 = i % 4 * 64 + 16;
+		d2_TradeCartUiSlots[i].xc = i / 4 * 64 + 208;
+		d2_TradeCartUiSlots[i].x10 = -1;
+		d2_TradeCartUiSlots[i].x14 = -1;
+		d2_TradeCartUiSlots[i].x18 = -1;
+		d2_TradeCartUiSlots[i].x1c = -1;
+		d2_TradeCartUiSlots[i].x28 = -1;
+		d2_TradeCartUiSlots[i].x20 = -1;
+		d2_TradeCartUiSlots[i].x24 = -1;
+		d2_TradeCartUiSlots[i].x34 = -1;
 	}
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)

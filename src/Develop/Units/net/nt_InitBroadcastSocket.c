@@ -1,7 +1,7 @@
 #include "g_1552000.h"
 #include "Develop/Units/net/net.h"
 
-extern struct sin_402220 g_1552010;
+extern struct sin_402220 nt_BroadcastBindAddr;
 
 __declspec(dllimport) int __stdcall WSAStartup(unsigned short, void*);
 __declspec(dllimport) int __stdcall socket(int, int, int);
@@ -39,10 +39,10 @@ void __cdecl nt_InitBroadcastSocket(unsigned short port)
 		return;
 	}
 	setsockopt(nt_BroadcastSocket, 0xffff, 0x20, (const char*) &one, 4);
-	g_1552010.family = 2;
-	g_1552010.addr = htonl(0);
-	g_1552010.port = htons(0);
-	bind(nt_BroadcastSocket, &g_1552010, 0x10);
+	nt_BroadcastBindAddr.family = 2;
+	nt_BroadcastBindAddr.addr = htonl(0);
+	nt_BroadcastBindAddr.port = htons(0);
+	bind(nt_BroadcastSocket, &nt_BroadcastBindAddr, 0x10);
 	nt_BroadcastAddr.family = 2;
 	nt_BroadcastAddr.addr = htonl(0xffffffff);
 	nt_BroadcastAddr.port = htons(port);

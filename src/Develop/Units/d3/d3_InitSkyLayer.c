@@ -7,9 +7,9 @@ typedef struct {
 } D3_SKY_COLOR;
 
 extern int cut_SkipMode;
-extern int g_772f68;
+extern int d3_CutsceneSkyDome;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_772f64;
+extern int d3_CutsceneSkyLayer;
 
 int __cdecl d3_CreateSky(float a, float b, float c);
 int __cdecl d3_CreateSkyLayer(int h, int a, int b, D3_SKY_COLOR c, float d, int e, float f, float g);
@@ -24,11 +24,11 @@ void __cdecl d3_InitSkyLayer(int textureName)
 	D3_SKY_COLOR c;
 
 	if (cut_SkipMode == 0) {
-		g_6b89c0 = g_772f68 = d3_CreateSky(-2.25f, -0.2f, 600.0f);
+		d3_ActiveSky = d3_CutsceneSkyDome = d3_CreateSky(-2.25f, -0.2f, 600.0f);
 		*(int*) &c = 0;
 		c.b = 0;
-		g_772f64 = d3_CreateSkyLayer(g_772f68, 0, textureName, c, 3.0f, 0, 0.8f, -0.25f);
-		d3_SetSkyLayerScrollSpeed(g_772f68, g_772f64, 0);
-		d3_SetSkyLayerTransition(g_772f68, g_772f64, 0xff, 10.0f);
+		d3_CutsceneSkyLayer = d3_CreateSkyLayer(d3_CutsceneSkyDome, 0, textureName, c, 3.0f, 0, 0.8f, -0.25f);
+		d3_SetSkyLayerScrollSpeed(d3_CutsceneSkyDome, d3_CutsceneSkyLayer, 0);
+		d3_SetSkyLayerTransition(d3_CutsceneSkyDome, d3_CutsceneSkyLayer, 0xff, 10.0f);
 	}
 }

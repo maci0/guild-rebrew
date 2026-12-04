@@ -21,7 +21,7 @@ typedef struct {
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-extern float g_774730;
+extern float d3_CameraHeightStep;
 
 void __cdecl d3_SetNodePosition(View* v, Vec4* p);
 
@@ -36,7 +36,7 @@ void __cdecl d3_AdjustCameraHeight(void)
 	if (((View*)d3_ActiveCamera) != 0) {
 		d = d3_SampleAverageTerrainHeight(&((View*)d3_ActiveCamera)->x);
 		v = ((View*)d3_ActiveCamera);
-		d = d + ((g_6a2560 - g_6a2558) * d3_CameraHeightFraction + g_6a2558) - (v->height + v->y);
+		d = d + ((d3_CameraMaxHeight - d3_CameraMinHeight) * d3_CameraHeightFraction + d3_CameraMinHeight) - (v->height + v->y);
 		if (fabs(d) > 5.0) {
 			step = d * 0.06666667f;
 			if (step > 0.0f) {
@@ -55,9 +55,9 @@ void __cdecl d3_AdjustCameraHeight(void)
 			if (d3_ActiveCameraAnimation == 0) {
 				d3_SetNodePosition(v, &p);
 			}
-			g_774730 = step;
+			d3_CameraHeightStep = step;
 		} else {
-			g_774730 = 0.0f;
+			d3_CameraHeightStep = 0.0f;
 		}
 	}
 }

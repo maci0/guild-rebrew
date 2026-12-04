@@ -103,8 +103,8 @@ typedef struct D3_SHADOW_H_CTX {
 	D3_SHADOW_H_API* api;
 } D3_SHADOW_H_CTX;
 
-extern float g_5ebaa4;
-extern float g_662c94;
+extern float flt_1_0000ep10;
+extern float flt_1_0000ep10;
 
 void __cdecl d3_TransformPoint(void* o, int* p, void* out);
 
@@ -148,7 +148,7 @@ float __cdecl d3_GetShadowPlaneHeight(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx)
 			return pos.y - ctx->api->base + o->ov->height;
 		}
 		b = ctx->api->query(o, ctx, (char*)o->ov + 8);
-		m = g_5ebaa4;
+		m = flt_1_0000ep10;
 		for (i = 0; i < 8; i++) {
 			if (!(m < b[i].y)) {
 				m = b[i].y;
@@ -393,7 +393,7 @@ float __cdecl d3_GetShadowPlaneHeight(D3_SHADOW_H_OBJ* node, D3_SHADOW_H_CTX* ct
 			return pos.y - ctx->api->base + node->ov->height;
 		}
 		b = ctx->api->query(node, ctx, (char*)node->ov + 8);
-		m = g_662c94;
+		m = flt_1_0000ep10;
 		for (i = 0; i < 8; i++) {
 			if (!(m < b[i].y)) {
 				m = b[i].y;

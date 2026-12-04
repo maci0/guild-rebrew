@@ -5,9 +5,11 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int d2_CurrentWindowId;
 extern char d2_ProductionPanels[];
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern int d2_DialogButtonAction;
-extern int g_100f884;
+extern int he_ActivePromptActorId;
 extern int d2_CurrentElementId;
 extern int sv_SelectedBuilding;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -129,7 +131,7 @@ int __cdecl d2_RunProductionTradeDialog(char* building)
 		r = gm_QueryEntities(*(unsigned int*) (building + 0x5d), 2, 6, 0, 0x2a);
 		if (!r)
 			return 0;
-		if ((d2_DialogButtonAction != -1) && (g_100f884 == h)) {
+		if ((d2_DialogButtonAction != -1) && (he_ActivePromptActorId == h)) {
 			any = 0;
 			p = (int*) 0x7e30e0;
 			do {

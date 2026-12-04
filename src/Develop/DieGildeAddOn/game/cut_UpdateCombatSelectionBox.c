@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 extern unsigned short* cut_CombatDefenderEntity;
-extern int g_772ee4;
-extern int g_772ee8;
-extern char g_68b844[];
+extern int cut_AttackerOrderSampleBank;
+extern int cut_DefenderOrderSampleBank;
+extern char str_K_C2C_BEFEHL_ERHALTEN[];
 
 int __cdecl gm_GetEntityControlMask(int, char*);
 char __cdecl cut_DispatchTacticalOrder(int, char*);
@@ -27,17 +27,17 @@ void __cdecl cut_UpdateCombatSelectionBox(int a0)
 	char sel;
 	unsigned char flags;
 
-	if (g_14ce8d4 == 0) {
+	if (io_LeftButtonDoubleClicked == 0) {
 		if (d3_SelectionBoxActive != 0)
 			d3_ClearSelectionBox();
 	}
-	if (g_14ce8d4 != 0 && g_14ce8e4 == 0) {
-		if (d3_SelectionBoxActive == 0 && g_6772c4 != 0 && d2_CurrentElementId == -1) {
+	if (io_LeftButtonDoubleClicked != 0 && io_RightButtonHeld == 0) {
+		if (d3_SelectionBoxActive == 0 && CursorOsBypass != 0 && d2_CurrentElementId == -1) {
 			cut_ClearStatusOverlaySlots();
 			d3_BeginSelectionBox();
 		}
 	} else {
-		if (g_14ce8cc != 0) {
+		if (io_LeftButtonClicked != 0) {
 			for (q = ch_ContextCharacters; (int) q < (int) (ch_ContextCharacters + 32); q++) {
 				o = *q;
 				if (o == 0)
@@ -53,9 +53,9 @@ void __cdecl cut_UpdateCombatSelectionBox(int a0)
 				if (!cut_DispatchTacticalOrder(a0, o))
 					continue;
 				if (cut_ActivePlayerEntity == cut_CombatDefenderEntity)
-					d3snd_PlaySoundEffect(*(unsigned short*) o, g_772ee4, (int) g_68b844, -1);
+					d3snd_PlaySoundEffect(*(unsigned short*) o, cut_AttackerOrderSampleBank, (int) str_K_C2C_BEFEHL_ERHALTEN, -1);
 				else
-					d3snd_PlaySoundEffect(*(unsigned short*) o, g_772ee8, (int) g_68b844, -1);
+					d3snd_PlaySoundEffect(*(unsigned short*) o, cut_DefenderOrderSampleBank, (int) str_K_C2C_BEFEHL_ERHALTEN, -1);
 				o[0x188] = 0;
 			}
 		}

@@ -1,4 +1,4 @@
-extern char g_6b7e98[];
+extern char evt_CurrentScript[];
 
 
 // SIZE 0xd5
@@ -18,7 +18,7 @@ int __cdecl SetEmitterInitFill(S4105a0** a1, char* fill)
 
 	emitter = *a1;
 	if (m_is_tracked(emitter) == 0) {
-		evt_LogScriptError(*(void**) &g_6b7e98, *(int*) ((char*) *(void**) &g_6b7e98 + 0x118), "SetEmitterInitFill: invalid handle...");
+		evt_LogScriptError(*(void**) &evt_CurrentScript, *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118), "SetEmitterInitFill: invalid handle...");
 		return 0;
 	}
 	emitter->b5 = *fill;

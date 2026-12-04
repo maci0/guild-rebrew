@@ -3,7 +3,7 @@
 #include <string.h>
 
 #include "Develop/Units/d3/d3_object_view_tl.h"
-extern char g_7e22c0[];      /* ini file path */
+extern char io_GameIniPath[];      /* ini file path */
 extern char g_7e23ea[];      /* first name buffer (0x20) */
 extern char g_7e240a[];      /* family name buffer (0x20) */
 extern char io_LastKeyScancode;       /* last pressed key */
@@ -16,7 +16,7 @@ extern char* tp_d2_HoveredControl;      /* element of the current player */
 extern int d2_RadioGroupItems[];
 extern int g_102cbcc[];
 extern char d2_WindowMetricsView[];
-extern char g_7e23e0[];
+extern char d2_MenuPlayerSetup[];
 extern unsigned char g_7e23e1; extern unsigned char g_7e23e2;
 extern int g_7e23e4;
 extern char g_7e23e8;
@@ -56,14 +56,14 @@ void __cdecl d2_FreeWindowSlot(int);
 #define D2_SET_SLOT_VISIBILITY d2_ApplyElementEnabled
 #define D2_DESTROY_FORM d2_FreeWindowSlot
 #define D2_WIN_WIDTH_VIEW(id) (*(short*) ((id) * 0x3c4 + (int) d2_WindowMetricsView))
-#define D2_CTL_PTR(idx) ((char*)&((D2_CONTROL_GOLD*)g_00f8f080)[(idx)])
-#define D2_CTL_V008(idx) (((D2_CONTROL_GOLD*)g_00f8f080)[(idx)].resource_id)
-#define D2_CTL_V038(idx) (((D2_CONTROL_GOLD*)g_00f8f080)[(idx)].value_028)
-#define D2_CTL_V03C(idx) (((D2_CONTROL_GOLD*)g_00f8f080)[(idx)].value_02c)
-#define D2_CTL_DISABLED(idx) (((D2_CONTROL_GOLD*)g_00f8f080)[(idx)].hidden)
-#define D2_CTL_V058(idx) (((D2_CONTROL_GOLD*)g_00f8f080)[(idx)].value_048)
-#define D2_CTL_V060(idx) (*(int*)&((D2_CONTROL_GOLD*)g_00f8f080)[(idx)].unk_050[0])
-#define D2_CTL_FLAGS1D0(idx) (((D2_CONTROL_GOLD*)g_00f8f080)[(idx)].flags_1c0)
+#define D2_CTL_PTR(idx) ((char*)&((D2_CONTROL_GOLD*)d2_Controls)[(idx)])
+#define D2_CTL_V008(idx) (((D2_CONTROL_GOLD*)d2_Controls)[(idx)].resource_id)
+#define D2_CTL_V038(idx) (((D2_CONTROL_GOLD*)d2_Controls)[(idx)].value_028)
+#define D2_CTL_V03C(idx) (((D2_CONTROL_GOLD*)d2_Controls)[(idx)].value_02c)
+#define D2_CTL_DISABLED(idx) (((D2_CONTROL_GOLD*)d2_Controls)[(idx)].hidden)
+#define D2_CTL_V058(idx) (((D2_CONTROL_GOLD*)d2_Controls)[(idx)].value_048)
+#define D2_CTL_V060(idx) (*(int*)&((D2_CONTROL_GOLD*)d2_Controls)[(idx)].unk_050[0])
+#define D2_CTL_FLAGS1D0(idx) (((D2_CONTROL_GOLD*)d2_Controls)[(idx)].flags_1c0)
 #else
 #define D2_CENTER_DIALOG_WINDOWS d2_CenterDialogWindows
 #define D2_SET_SLOT_VISIBILITY d2_SetSlotVisibility
@@ -121,11 +121,11 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 	redraw = 1;
 	result = 0;
 	sel = 0;
-	GetPrivateProfileStringA("Network", "Name", "Vorname", g_7e23ea, 0x20, g_7e22c0);
-	GetPrivateProfileStringA("Network", "Familienname", "Nachname", g_7e240a, 0x20, g_7e22c0);
-	g_7e23e4 = GetPrivateProfileIntA("Network", "Wappen", 0, g_7e22c0) + 0x59a;
-	g_7e23e8 = GetPrivateProfileIntA("Network", "Geschlecht", 0, g_7e22c0);
-	g_7e23e9 = GetPrivateProfileIntA("Network", "Glauben", 0, g_7e22c0);
+	GetPrivateProfileStringA("Network", "Name", "Vorname", g_7e23ea, 0x20, io_GameIniPath);
+	GetPrivateProfileStringA("Network", "Familienname", "Nachname", g_7e240a, 0x20, io_GameIniPath);
+	g_7e23e4 = GetPrivateProfileIntA("Network", "Wappen", 0, io_GameIniPath) + 0x59a;
+	g_7e23e8 = GetPrivateProfileIntA("Network", "Geschlecht", 0, io_GameIniPath);
+	g_7e23e9 = GetPrivateProfileIntA("Network", "Glauben", 0, io_GameIniPath);
 	h = d2_LoadForm(0, 0, "Menu\\CHOOSEPLAYER");
 	D2_CENTER_DIALOG_WINDOWS(h);
 	txt_GetCitySelectInfo((char*) ADDR_9BAA76, text);
@@ -303,7 +303,7 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 			}
 		}
 		else if (sel == 5) {
-			g_7e23e0[0] = 0;
+			d2_MenuPlayerSetup[0] = 0;
 			(*(char *)&g_7e23e1) = 0;
 			(*(char *)&g_7e23e2) = 0x12;
 			g_7e23e4 = D2_CTL_V008(g_102cbcc[group * 35 + d2_RadioGroupItems[group * 35]]);
@@ -319,14 +319,14 @@ int __cdecl d2_RunPlayerEditorDialog(int msg, int param)
 			d2_ClearRadioGroup(w24);
 			d2_ClearRadioGroup(group);
 			D2_DESTROY_FORM(h);
-			WritePrivateProfileStringA("Network", "Name", g_7e23ea, g_7e22c0);
-			WritePrivateProfileStringA("Network", "Familienname", g_7e240a, g_7e22c0);
+			WritePrivateProfileStringA("Network", "Name", g_7e23ea, io_GameIniPath);
+			WritePrivateProfileStringA("Network", "Familienname", g_7e240a, io_GameIniPath);
 			itoa(g_7e23e4 - 0x59a, digit, 10);
-			WritePrivateProfileStringA("Network", "Wappen", digit, g_7e22c0);
+			WritePrivateProfileStringA("Network", "Wappen", digit, io_GameIniPath);
 			itoa((*(int*) &g_7e23e8) & 0xff, digit, 10);
-			WritePrivateProfileStringA("Network", "Geschlecht", digit, g_7e22c0);
+			WritePrivateProfileStringA("Network", "Geschlecht", digit, io_GameIniPath);
 			itoa(g_7e23e9 & 0xff, digit, 10);
-			WritePrivateProfileStringA("Network", "Glauben", digit, g_7e22c0);
+			WritePrivateProfileStringA("Network", "Glauben", digit, io_GameIniPath);
 			return result;
 		}
 	}

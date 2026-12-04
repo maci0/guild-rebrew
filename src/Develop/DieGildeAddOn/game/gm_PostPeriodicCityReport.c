@@ -1,4 +1,4 @@
-extern char g_67728c[];
+extern char str_s_s_2[];
 extern int gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_99ed10;
@@ -102,7 +102,7 @@ void __cdecl gm_PostPeriodicCityReport(void)
 		else {
 			index = table[index + 4];
 		}
-		io_FormatTextBuffer((char*) &table[4], (int) &g_67728c, index, index + 1);
+		io_FormatTextBuffer((char*) &table[4], (int) &str_s_s_2, index, index + 1);
 		have = 1;
 	}
 	if (sum3 > g_dbl_6653e0) {

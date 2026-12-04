@@ -1,6 +1,6 @@
 #include "msx.h"
 
-extern int g_678168;
+extern int msx_TrackFadeDuration;
 extern volatile int gm_GameTicks;
 
 int __cdecl msx_SetStreamVolume(int h, int v);
@@ -12,7 +12,7 @@ int __cdecl fcn_0042c010(int handle, int paused);
 int __cdecl fcn_0042c050(int handle, int volume);
 #define msx_PauseStream fcn_0042c010
 #define msx_SetStreamVolume fcn_0042c050
-#define g_678168 (*(int*) 0x005f74c0)
+#define msx_TrackFadeDuration (*(int*) 0x005f74c0)
 #endif
 
 /* ADDRESS: GOLDDE 0x0041d170 */
@@ -63,9 +63,9 @@ void __cdecl msx_UpdateTracks(void)
 					c->f10c = c->f110;
 				}
 				if (c->f120 != 0) {
-					n = c->f120 * g_678168 / c->f118;
+					n = c->f120 * msx_TrackFadeDuration / c->f118;
 				} else {
-					n = g_678168;
+					n = msx_TrackFadeDuration;
 				}
 				if (n != 0 && n > c->f10c - c->f110) {
 					c->f11c = (c->f10c - c->f110) * c->f118 / n;
@@ -82,7 +82,7 @@ void __cdecl msx_UpdateTracks(void)
 				if (c->f10c < c->f110) {
 					c->f10c = c->f110;
 				}
-				n = c->f120 * g_678168 / c->f118;
+				n = c->f120 * msx_TrackFadeDuration / c->f118;
 				v = 0;
 				if (n != 0 && n > c->f10c - c->f110) {
 					v = (c->f110 - c->f10c + n) * c->f118 / n;

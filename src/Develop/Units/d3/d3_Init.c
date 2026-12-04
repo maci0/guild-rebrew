@@ -27,15 +27,15 @@ typedef struct
 } D3_INIT_CONFIG;
 // SIZE 0x58
 
-extern D3_INIT_CONFIG g_10529e0;
-extern char g_6b8004;
+extern D3_INIT_CONFIG d3_InitConfig;
+extern char d3_EditorModeEnabled;
 extern char g_1042fc4;
 extern char g_1042fc5;
-extern unsigned char g_1042557;
+extern unsigned char d3_SceneObjectTailSentinelFlags;
 extern unsigned char g_1043277;
-extern int g_1042fc0;
-extern char g_1043060;
-extern unsigned int g_14ce7e0;
+extern int d3_DefaultEffectMaterial;
+extern char d3_SceneObjectHeadSentinel;
+extern unsigned int d3d_CapsMaxActiveLights;
 #include "Develop/Units/d3/d3_camera.h"
 extern int g_1042ef8;
 extern int g_1042c3c;
@@ -43,17 +43,17 @@ extern char* g_1042efc;
 extern char g_1042a40[];
 extern int g_1052ba0;
 extern int g_1042324;
-extern char* g_1052ba4;
+extern char* d3_AnimListTail;
 extern char g_10421c0[];
-extern int g_67a374;
-extern unsigned char g_6b7ff8;
-extern char g_6b8018;
+extern int d3_DefaultRenderStateFlags;
+extern unsigned char d3_TextureMipSkip;
+extern char d3_Initialized;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-extern float g_1052bbc;
-extern float g_1052bc4;
-extern float g_1052bb4;
-extern float g_1052bb8;
+extern float d3_ViewportHalfWidth;
+extern float d3_ViewportHalfFovX;
+extern float d3_ViewportHalfHeight;
+extern float d3_ViewportHalfFovY;
 extern char d3_Universes[];
 
 void __cdecl d3_SetFogEnabled(char on);
@@ -65,13 +65,13 @@ char __cdecl d3_Init(D3_INIT_CONFIG* cfg)
 {
 	unsigned int n;
 
-	g_6b8004 = 0;
+	d3_EditorModeEnabled = 0;
 	{
 		int len;
 
 		len = 0x58;
 		__asm {
-			mov edi, offset g_10529e0
+			mov edi, offset d3_InitConfig
 			mov esi, cfg
 			mov ebx, len
 			lea ecx, [edi+edi*2]
@@ -88,48 +88,48 @@ char __cdecl d3_Init(D3_INIT_CONFIG* cfg)
 			rep movsb
 		}
 	}
-	if (g_10529e0.cw + g_10529e0.x > g_10529e0.w)
-		g_10529e0.x = g_10529e0.w - g_10529e0.cw;
-	if (g_10529e0.ch + g_10529e0.y > g_10529e0.h)
-		g_10529e0.y = g_10529e0.h - g_10529e0.ch;
+	if (d3_InitConfig.cw + d3_InitConfig.x > d3_InitConfig.w)
+		d3_InitConfig.x = d3_InitConfig.w - d3_InitConfig.cw;
+	if (d3_InitConfig.ch + d3_InitConfig.y > d3_InitConfig.h)
+		d3_InitConfig.y = d3_InitConfig.h - d3_InitConfig.ch;
 	g_1042fc4 = 0;
 	g_1042fc5 = 0;
 	d3_RenderedFaceCount = 0;
-	g_1042fc0 = 6;
-	g_1042557 |= 2;
+	d3_DefaultEffectMaterial = 6;
+	d3_SceneObjectTailSentinelFlags |= 2;
 	g_1043277 |= 2;
-	d3_InitSceneObject((&g_1043060));
+	d3_InitSceneObject((&d3_SceneObjectHeadSentinel));
 	d3_InitSceneObject(d3_SceneObjectSentinel);
-	n = g_14ce7e0;
+	n = d3d_CapsMaxActiveLights;
 	d3_ObjectListHead = d3_SceneObjectSentinel;
-	g_1042538 = (&g_1043060);
+	d3_SceneRootSentinelTail = (&d3_SceneObjectHeadSentinel);
 	d3_ActiveCamera = 0;
-	g_1042c38 = g_1042d00;
+	g_1042c38 = d3_ModelListSentinel;
 	g_1042ef8 = 0;
 	g_1042c3c = 0;
 	g_1042efc = g_1042a40;
 	g_1052ba0 = 0;
 	g_1042324 = 0;
-	g_1042320 = g_1052a40;
-	g_1052ba4 = g_10421c0;
-	g_1041d08 = 0;
+	g_1042320 = d3_AnimListSentinel;
+	d3_AnimListTail = g_10421c0;
+	d3_ObjectBasePathDir = 0;
 	if (n > 8)
 		n = 8;
 	d3_InitLightBuffers(0x200, n);
-	g_6b8008 = 0;
-	d3_InitTextures(g_10529e0.a18, g_10529e0.a1c);
-	d3_ResetRenderStates(&g_67a374);
+	d3_CurrentTick = 0;
+	d3_InitTextures(d3_InitConfig.a18, d3_InitConfig.a1c);
+	d3_ResetRenderStates(&d3_DefaultRenderStateFlags);
 	d3_SetFogEnabled(1);
 	d3_FogColor = 0;
-	g_6b7ff8 = g_10529e0.b34;
-	d3_SetFloorRenderFlags(g_10529e0.b30, g_10529e0.b28);
-	d3_SelectShadowTextureFormat(g_10529e0.bpp, 0x80, 0x100, 0x20, 0, 1, 0x20);
+	d3_TextureMipSkip = d3_InitConfig.b34;
+	d3_SetFloorRenderFlags(d3_InitConfig.b30, d3_InitConfig.b28);
+	d3_SelectShadowTextureFormat(d3_InitConfig.bpp, 0x80, 0x100, 0x20, 0, 1, 0x20);
 	InitColorTable();
-	g_6b8018 = 1;
-	d3_SetViewport(g_10529e0.x, g_10529e0.y, g_10529e0.cw, g_10529e0.ch, g_10529e0.f4c, g_10529e0.f50, g_10529e0.f54, g_10529e0.w, g_10529e0.h);
+	d3_Initialized = 1;
+	d3_SetViewport(d3_InitConfig.x, d3_InitConfig.y, d3_InitConfig.cw, d3_InitConfig.ch, d3_InitConfig.f4c, d3_InitConfig.f50, d3_InitConfig.f54, d3_InitConfig.w, d3_InitConfig.h);
 	d3_CurrentContextIndex = 0;
-	g_1052bc4 = atan2(g_1052bbc, d3_ProjectionDist);
-	g_1052bb8 = atan2(g_1052bb4, d3_ProjectionScaleY);
+	d3_ViewportHalfFovX = atan2(d3_ViewportHalfWidth, d3_ProjectionDist);
+	d3_ViewportHalfFovY = atan2(d3_ViewportHalfHeight, d3_ProjectionScaleY);
 	{
 		int len;
 

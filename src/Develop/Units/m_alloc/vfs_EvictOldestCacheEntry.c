@@ -13,8 +13,8 @@ typedef struct VfsEntry {
 } VfsEntry;
 // SIZE 0x54
 
-extern int g_772504;
-extern int g_772508;
+extern int d2_ResourceCount;
+extern int d2_ResourceCacheBytes;
 extern volatile int gm_GameTicks;
 
 void __cdecl d2_FreeAnimTrackList(void* p);
@@ -47,7 +47,7 @@ int __cdecl vfs_EvictOldestCacheEntry(void)
 #else
 	best = -1;
 	stamp = gm_GameTicks;
-	for (i = 1; i < g_772504; i++) {
+	for (i = 1; i < d2_ResourceCount; i++) {
 		if (((VfsEntry*)d2_FileObjTable)[i].stamp < stamp && ((VfsEntry*)d2_FileObjTable)[i].refs <= 0 && !(((VfsEntry*)d2_FileObjTable)[i].flags & 1)
 		    && ((VfsEntry*)d2_FileObjTable)[i].data != 0 && ((VfsEntry*)d2_FileObjTable)[i].size != 0) {
 			stamp = ((VfsEntry*)d2_FileObjTable)[i].stamp;
@@ -71,7 +71,7 @@ int __cdecl vfs_EvictOldestCacheEntry(void)
 		((VfsEntry*)d2_FileObjTable)[best].data = 0;
 	}
 	((VfsEntry*)d2_FileObjTable)[best].data = 0;
-	g_772508 -= ((VfsEntry*)d2_FileObjTable)[best].size;
+	d2_ResourceCacheBytes -= ((VfsEntry*)d2_FileObjTable)[best].size;
 #endif
 	return 1;
 }

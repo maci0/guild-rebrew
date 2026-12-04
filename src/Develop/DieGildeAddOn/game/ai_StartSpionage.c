@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern double dbl_10;
-extern float g_664138;
-extern float g_664160;
+extern float flt_0_005;
+extern float flt_0_22;
 extern float g_664188;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -35,9 +35,9 @@ int __cdecl ai_StartSpionage(int code, short* target, int zero, char* out1, char
 		return 0;
 	}
 	p = (ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned short) idx];
-	first = (float) gm_CalcPersonWealth(*target) * g_664138;
-	score = ((float) (int) ((float) gm_CalcPersonWealth(p->entity_index.u16) * g_664138 + first) * ((float) rnd * g_664188 + 1.0f));
-	if ((float) thr * g_664160 < (float) score) {
+	first = (float) gm_CalcPersonWealth(*target) * flt_0_005;
+	score = ((float) (int) ((float) gm_CalcPersonWealth(p->entity_index.u16) * flt_0_005 + first) * ((float) rnd * g_664188 + 1.0f));
+	if ((float) thr * flt_0_22 < (float) score) {
 		return 0;
 	}
 	if (he_StartHandlungSearch(2, 0, 0x18, 2, *(unsigned short*) target) != 0) {

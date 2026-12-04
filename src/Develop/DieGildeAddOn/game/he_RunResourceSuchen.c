@@ -2,9 +2,9 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char g_7f4c00[];
+extern char gm_GameTime[];
 extern char* lpObjektePROT;
-extern unsigned short g_7f3ee4;
+extern unsigned short gm_CollectedTradeItemCount;
 extern int g_90d520[];
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 unsigned short __cdecl gm_RandomMod(unsigned short);
@@ -44,7 +44,7 @@ void __cdecl he_RunResourceSuchen(char* obj)
 		return;
 	case 1:
 		if (((HE_ACTION_RECORD*) obj)->f_14 != 0 || ((HE_ACTION_RECORD*) obj)->f_18 != 0) {
-			if (gm_CompareGameTime(obj + 0x52, (int) &g_7f4c00) >= 0) {
+			if (gm_CompareGameTime(obj + 0x52, (int) &gm_GameTime) >= 0) {
 				return;
 			}
 			gm_ResolveEntityById((void**) &ref1, 0, 0, ((HE_ACTION_RECORD*) obj)->f_ac.s32);
@@ -64,7 +64,7 @@ void __cdecl he_RunResourceSuchen(char* obj)
 				cm_SendSellObjekt(ref2->entity_id.s32, -1, ent->type.u16,
 					1, gm_ActiveTownIndex, 0);
 				gm_CollectTradeItemsByKind((int) ref1);
-				for (count = 0; count < (int) g_7f3ee4; count++) {
+				for (count = 0; count < (int) gm_CollectedTradeItemCount; count++) {
 					n = g_90d520[count];
 					rec = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[n]);
 					if (*rec == 0x17) {
@@ -105,7 +105,7 @@ void __cdecl he_RunResourceSuchen(char* obj)
 					-1, msg, 0, 0x5f1, ref1->entity_id.s32, -1, 0,
 					"_NACHRICHTEN_HS_08");
 			}
-			for (p = (unsigned short*) ((int) &g_7f4c00 + 0xa0); (int) p < ((int) &g_7f4c00 + 0x654a0);
+			for (p = (unsigned short*) ((int) &gm_GameTime + 0xa0); (int) p < ((int) &gm_GameTime + 0x654a0);
 				p += 0x10e) {
 				if (*(int*) ((char*) p + 0x17c) == (int) obj) {
 					he_AssignActionSlot((int) ref1, 0, *p, 0);
@@ -117,7 +117,7 @@ void __cdecl he_RunResourceSuchen(char* obj)
 		break;
 	case -2:
 	case -1:
-		for (p = (unsigned short*) ((int) &g_7f4c00 + 0xa0); (int) p < ((int) &g_7f4c00 + 0x654a0);
+		for (p = (unsigned short*) ((int) &gm_GameTime + 0xa0); (int) p < ((int) &gm_GameTime + 0x654a0);
 			p += 0x10e) {
 			if (*(int*) ((char*) p + 0x17c) == (int) obj) {
 				he_AssignActionSlot(0, 0, *p, 0);

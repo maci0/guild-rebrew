@@ -1,5 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern unsigned int g_7e1f60;
+extern unsigned int gm_RandomSeed;
 extern signed char gm_SelectedMissionIndex;
 extern unsigned char gm_PlayerCount;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -20,7 +20,7 @@ int __cdecl d2_RunChooseMissionWarning(void)
 	int r;
 	int h;
 
-	g_7e1f60 = timeGetTime();
+	gm_RandomSeed = timeGetTime();
 	r = gm_PickRandomMissionEntry(gm_SelectedMissionIndex);
 	if (gm_PlayerCount > 1) {
 		h = d2_LoadForm(0, 0, "Menu\\GET_MISSION_WARNING");

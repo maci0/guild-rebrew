@@ -21,9 +21,11 @@ typedef struct {
 
 extern pos14_7f4c00 gm_GameTime;
 extern char* d2_CurrentWindow;
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern char gm_InWorldHud;
-extern char* g_7747b8;
+extern char* d3snd_SystemSampleBank;
 
 int __cdecl he_StartHandlungSearch(int, int, int);
 char* __cdecl gm_LookupEntityRecordById(int);
@@ -84,7 +86,7 @@ void __cdecl he_RunDuellIntro(char* o)
 				he_FreeAction(o);
 				return;
 			}
-			if (g_100f884 != *(int*) (*(int*) (o + 0x74) + 8)) {
+			if (he_ActivePromptActorId != *(int*) (*(int*) (o + 0x74) + 8)) {
 				return;
 			}
 			if (d2_DialogButtonAction == -1) {
@@ -102,7 +104,7 @@ void __cdecl he_RunDuellIntro(char* o)
 			d2_CreateActionPopupSlot(o, 0, 0, "_DUELL_INTRO_EVENT_DUELLANTEN_HS_00", 0x5ec);
 			if (*(int*) (o + 0x74) != 0) {
 				if (gm_InWorldHud != 2) {
-					sb_PlayVoice(g_7747b8, "NeueMessage_s_01", 1, 0x3f, 0x7f, 0, 0);
+					sb_PlayVoice(d3snd_SystemSampleBank, "NeueMessage_s_01", 1, 0x3f, 0x7f, 0, 0);
 				}
 				d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 1);
 				io_AppendText((char*) (0x1d6c));

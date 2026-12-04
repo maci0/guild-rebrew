@@ -9,7 +9,7 @@ struct s_7e6060 {
 	char name[0x100];
 };
 
-extern struct s_7e6060 g_7e6060[64];
+extern struct s_7e6060 d2_HoverTooltipEntries[64];
 
 
 #include <string.h>
@@ -30,12 +30,12 @@ void __cdecl d2_SetHoverTooltip(char* obj, int text_id, char* name)
 		return;
 	}
 	for (i = 0; i < 64; i++) {
-		if (g_7e6060[i].o == obj) {
+		if (d2_HoverTooltipEntries[i].o == obj) {
 			return;
 		}
 	}
 	for (k = 0; k < 64; k++) {
-		if (g_7e6060[k].o == 0) {
+		if (d2_HoverTooltipEntries[k].o == 0) {
 			break;
 		}
 	}
@@ -45,7 +45,7 @@ void __cdecl d2_SetHoverTooltip(char* obj, int text_id, char* name)
 		now = gm_GameTicks;
 		k = -1;
 		for (i = 0; i < 64; i++) {
-			if (g_7e6060[i].t < now) {
+			if (d2_HoverTooltipEntries[i].t < now) {
 				k = i;
 			}
 		}
@@ -53,7 +53,7 @@ void __cdecl d2_SetHoverTooltip(char* obj, int text_id, char* name)
 			return;
 		}
 	}
-	slot = &g_7e6060[k];
+	slot = &d2_HoverTooltipEntries[k];
 	slot->t = gm_GameTicks;
 	slot->o = obj;
 	slot->a = text_id;

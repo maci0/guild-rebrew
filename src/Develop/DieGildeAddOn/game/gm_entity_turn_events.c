@@ -9,7 +9,7 @@ typedef int(__cdecl* fcn_004bbbd0_handler)(fcn_004bbbd0_msg*);
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern fcn_004bbbd0_handler g_6811b8[];
+extern fcn_004bbbd0_handler gm_EntityTurnEventHandlers[];
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 #include <string.h>
@@ -19,7 +19,7 @@ ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 
 
 
-extern int g_7728e0;
+extern int gm_LocalPrngState;
 
 __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 void __cdecl cm_SendCopyEntityData(void*);
@@ -38,7 +38,7 @@ int __cdecl gm_DispatchEntityMessage(fcn_004bbbd0_msg* msg)
 	if (entity == 0 || entity->f_1b1.u8 > 0)
 		return 0x400;
 	if (msg->op < 0x45)
-		return g_6811b8[msg->op](msg);
+		return gm_EntityTurnEventHandlers[msg->op](msg);
 	return -2;
 }
 
@@ -52,7 +52,7 @@ int __cdecl gm_SendRandomTurnEvents(int maxExtra, int entityId)
 	int i;
 
 	count = gm_NextRandMod(maxExtra + 1);
-	g_7728e0 = GetTickCount();
+	gm_LocalPrngState = GetTickCount();
 	memset(packet, 0, sizeof(packet));
 	packet[4] = 0x42;
 	((HE_MESSAGE_HEADER*) packet)->f_8.s32 = entityId;
@@ -73,6 +73,6 @@ unsigned int __cdecl gm_NextRandMod(unsigned int n)
 {
 	if (n == 0)
 		return 0;
-	(*(unsigned int*)&g_7728e0) = (*(unsigned int*)&g_7728e0) * 0x41c64e6d + 0x3039;
-	return *((unsigned short*) &(*(unsigned int*)&g_7728e0) + 1) % 0x7fffu % n;
+	(*(unsigned int*)&gm_LocalPrngState) = (*(unsigned int*)&gm_LocalPrngState) * 0x41c64e6d + 0x3039;
+	return *((unsigned short*) &(*(unsigned int*)&gm_LocalPrngState) + 1) % 0x7fffu % n;
 }

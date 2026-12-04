@@ -20,11 +20,11 @@ typedef struct {
 	char pad[0x74];
 } Hello;
 
-extern Peer g_7f3ac0[8];
+extern Peer ls_NetSavePeerChecksums[8];
 extern char* g_14ac60c;
 extern unsigned char gm_PlayerCount;
 
-extern char g_7e2480[];
+extern char ls_CurrentSaveTitle[];
 extern char ls_SaveSlotIndex;
 typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
@@ -55,7 +55,7 @@ void __cdecl ls_SaveNetworkGame(char* name, char* title)
 	crc = 0;
 	main_LoopFlags |= 0x20000;
 	for (i = 0; i < 8; i++) {
-		g_7f3ac0[i].id = -1;
+		ls_NetSavePeerChecksums[i].id = -1;
 	}
 	if (gm_ClientModeFlags & 4) {
 		cm_SaveGameAndWait(main_LoopFlags, g_14ac60c);
@@ -65,7 +65,7 @@ void __cdecl ls_SaveNetworkGame(char* name, char* title)
 				gm_PlayerCount++;
 			}
 		}
-		strcpy(g_7e2480, title);
+		strcpy(ls_CurrentSaveTitle, title);
 		ls_SaveSlotIndex = (*(char *)&cm_SaveRequestSlot);
 		ls_LoadSavePreview("Gamedata/cities/standard.scr");
 		sprintf(path, "Gamedata\\network\\%s.SAV", name);
@@ -88,7 +88,7 @@ void __cdecl ls_SaveNetworkGame(char* name, char* title)
 		while (n < gm_PlayerCount) {
 			n = 0;
 			for (i = 0; i < 8; i++) {
-				if (g_7f3ac0[i].id != -1) {
+				if (ls_NetSavePeerChecksums[i].id != -1) {
 					n++;
 				}
 			}

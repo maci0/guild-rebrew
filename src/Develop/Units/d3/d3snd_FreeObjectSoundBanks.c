@@ -1,30 +1,30 @@
 
 
 
-extern int g_772e6c;
-extern int g_772e70;
-extern int g_772e74;
-extern int g_772e7c;
+extern int d3snd_WorkerOrderSampleBank;
+extern int d3snd_ObjectClickSampleBank;
+extern int d3snd_WorkerClickNoiseBank;
+extern int d3snd_ShopGreetingSampleBank;
 
 void __cdecl sb_ReleaseSampleBank(int);
 
 /* ADDRESS: GOLDDE 0x004b0f80 */
 void __cdecl d3snd_FreeObjectSoundBanks(void)
 {
-	if (g_772e6c != 0) {
-		sb_ReleaseSampleBank(g_772e6c);
-		g_772e6c = 0;
+	if (d3snd_WorkerOrderSampleBank != 0) {
+		sb_ReleaseSampleBank(d3snd_WorkerOrderSampleBank);
+		d3snd_WorkerOrderSampleBank = 0;
 	}
-	if (g_772e70 != 0) {
-		sb_ReleaseSampleBank(g_772e70);
-		g_772e70 = 0;
+	if (d3snd_ObjectClickSampleBank != 0) {
+		sb_ReleaseSampleBank(d3snd_ObjectClickSampleBank);
+		d3snd_ObjectClickSampleBank = 0;
 	}
-	if (g_772e74 != 0) {
-		sb_ReleaseSampleBank(g_772e74);
-		g_772e74 = 0;
+	if (d3snd_WorkerClickNoiseBank != 0) {
+		sb_ReleaseSampleBank(d3snd_WorkerClickNoiseBank);
+		d3snd_WorkerClickNoiseBank = 0;
 	}
-	if (g_772e7c != 0) {
-		sb_ReleaseSampleBank(g_772e7c);
-		g_772e7c = 0;
+	if (d3snd_ShopGreetingSampleBank != 0) {
+		sb_ReleaseSampleBank(d3snd_ShopGreetingSampleBank);
+		d3snd_ShopGreetingSampleBank = 0;
 	}
 }

@@ -1,5 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char g_6a4120[];
+extern char str_menu_choosecharacter_intro[];
 extern signed char gm_SelectedMissionIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
@@ -21,7 +21,7 @@ void __cdecl d2_FreeWindowSlot(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_CreateRadioGroup ((int (__cdecl*)(int, ...))0x46c480)
-#define g_6a4120 ((char*)0x6251d4)
+#define str_menu_choosecharacter_intro ((char*)0x6251d4)
 #define gm_SelectedMissionIndex (*(signed char*)0x624588)
 #define io_LastKeyScancode (*(char*)0x1468410)
 #define io_RightButtonReleased (*(int*)0x14673a0)
@@ -42,7 +42,7 @@ int __cdecl d2_RunChooseCharacterIntroDialog(void)
 	int list;
 
 	result = 0;
-	h = d2_LoadForm(0, 0, g_6a4120);
+	h = d2_LoadForm(0, 0, str_menu_choosecharacter_intro);
 	d2_CenterDialogWindows(h);
 	io_AppendText((char*) (0x1adf));
 	if ((*(char*)&gm_SelectedMissionIndex) != -1) {

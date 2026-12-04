@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern unsigned char g_7766bb;
+extern unsigned char io_OptShowGebInfo;
 #include <stdio.h>
 #include "he_tables.h"
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern Rec7dc6e0 g_7dc6e0[64];
+extern Rec7dc6e0 he_EntityMarkerSlots[64];
 
 void __cdecl d3_SelectSceneContext(int, int);
 char* __cdecl d3_FindSceneObject(char*, int, char*, char*);
@@ -21,15 +21,15 @@ void __cdecl he_CreateGfxInfo(HE_ACTION_RECORD* p, char* name, char* entity)
 	int i;
 
 	saved = d3_CurrentContextIndex;
-	if (*&g_7766bb == 0)
+	if (*&io_OptShowGebInfo == 0)
 		goto done;
 	for (i = 0; i < 0x40; i++) {
-		if (*(int*) (((int) &g_7dc6e0 + 0x4) + i * 0x10) == 0)
+		if (*(int*) (((int) &he_EntityMarkerSlots + 0x4) + i * 0x10) == 0)
 			break;
 	}
 	if (i == 0x40)
 		goto done;
-	slot = &g_7dc6e0[i];
+	slot = &he_EntityMarkerSlots[i];
 	d3_SelectSceneContext(0, 1);
 	created = d3_FindSceneObject(0, 0x40, entity, 0);
 	if (created == 0) {

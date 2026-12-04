@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char g_68aed0[];
+extern char str_RollenKurz_s_01[];
 
-extern double g_664ef8;
+extern double dbl_1_1;
 #include "Develop/client_types.h"
-extern Slot_778da0 g_778da0[16];
-extern Slot_778da0 g_7796e0[16];
+extern Slot_778da0 d2_StockUiSlots[16];
+extern Slot_778da0 d2_TradeCartUiSlots[16];
 /*
  * Move the selected goods from the warehouse for every stock slot that covers
  * the requested amount, refresh the slot display and report the remainder.
@@ -66,7 +66,7 @@ int __cdecl ob_TransportFromLager(int a0, char* a1, char* a2, int a3, int a4,
 		float countf;
 		float prod;
 		float scale;
-	stockSlot = (int*) &g_7796e0;
+	stockSlot = (int*) &d2_TradeCartUiSlots;
 	do {
 		if (stockSlot[4] != -1 && d2_GetControlValue(stockSlot[4])) {
 			count = d2_GetControlValue(stockSlot[4]);
@@ -80,7 +80,7 @@ int __cdecl ob_TransportFromLager(int a0, char* a1, char* a2, int a3, int a4,
 			if (count > 0) {
 				if (a3) {
 					if (*type == '\n') {
-						unitPrice = gm_GetSeasonPrice(*stockSlot, a6) * *&g_664ef8;
+						unitPrice = gm_GetSeasonPrice(*stockSlot, a6) * *&dbl_1_1;
 					} else {
 						unitPrice = gm_GetSeasonPrice(*stockSlot, a6) * *(float*)(a2 + 0x49);
 					}
@@ -129,7 +129,7 @@ int __cdecl ob_TransportFromLager(int a0, char* a1, char* a2, int a3, int a4,
 					if (unitPrice != flt_0_0 && a5 != dbl_1_0) {
 						io_FormatTextBuffer(buf, 0xec, (prod * a5 - prod));
 						d2_ShowStatusBanner(buf);
-						sb_PlayVoice(0, (char*) &g_68aed0, 1, 0x3f, 0x7f, 0, 0);
+						sb_PlayVoice(0, (char*) &str_RollenKurz_s_01, 1, 0x3f, 0x7f, 0, 0);
 					}
 					d2_SetElementValue(stockSlot[4], 0, stockSlot[0xc],
 					                   d2_GetControlValue(stockSlot[4]) - count, 0);
@@ -138,8 +138,8 @@ int __cdecl ob_TransportFromLager(int a0, char* a1, char* a2, int a3, int a4,
 		}
 next:
 		stockSlot += 0xe;
-	} while ((int)stockSlot < ((int) &g_7796e0 + 0x1c0));
-	stockSlot = (int*) &g_778da0;
+	} while ((int)stockSlot < ((int) &d2_TradeCartUiSlots + 0x1c0));
+	stockSlot = (int*) &d2_StockUiSlots;
 	do {
 		if (stockSlot[4] != -1 && d2_GetControlValue(stockSlot[4])) {
 			count = d2_GetControlValue(stockSlot[4]);
@@ -193,7 +193,7 @@ next:
 					if (unitPrice != flt_0_0 && a5 != dbl_1_0) {
 						io_FormatTextBuffer(buf, 0xec, (prod * a5 - prod));
 						d2_ShowStatusBanner(buf);
-						sb_PlayVoice(0, (char*) &g_68aed0, 1, 0x3f, 0x7f, 0, 0);
+						sb_PlayVoice(0, (char*) &str_RollenKurz_s_01, 1, 0x3f, 0x7f, 0, 0);
 					}
 					d2_SetElementValue(stockSlot[4], 0, stockSlot[0xc],
 					                   d2_GetControlValue(stockSlot[4]) - count, 0);
@@ -202,7 +202,7 @@ next:
 		}
 next2:
 		stockSlot += 0xe;
-	} while ((int)stockSlot < ((int) &g_778da0 + 0x380));
+	} while ((int)stockSlot < ((int) &d2_StockUiSlots + 0x380));
 	}
 	cm_EndCommandSync();
 	while (!cm_AreQueuedCommandsDone()) {

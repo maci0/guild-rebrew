@@ -1,5 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
-extern char g_6b8018;
+extern char d3_Initialized;
 
 
 void __cdecl d3_RenderFrame(int, int, int);
@@ -7,14 +7,14 @@ void __cdecl d3_RenderFrame(int, int, int);
 #if defined(REBREW_GOLD)
 void __cdecl d3_ClearViewport(void*);
 void __cdecl d3_ClearSoftwareViewport(void*, unsigned char, unsigned char, unsigned char);
-#define g_6b8018 (*(char*)0x633451)
+#define d3_Initialized (*(char*)0x633451)
 #endif
 
 /* ADDRESS: GOLD 0x00448a50 */
 /* ADDRESS: GOLDDE 0x0043c460 */
 void __cdecl d3_RenderDefaultFrame(void)
 {
-	if (g_6b8018 == 0) {
+	if (d3_Initialized == 0) {
 		return;
 	}
 	if (*&d3_SceneRenderLock > 0) {

@@ -9,35 +9,35 @@
 /* Global variable stubs */
 #include <time.h>
 
-int g_1007e60[2] = {0};
-float g_662b10 = 0;
-float g_662c98 = 0;
-float g_664158 = 0;
-int g_664418[1] = {0};
+int gm_CardGamePlayers[2] = {0};
+float flt_0_05 = 0;
+float flt_40_0 = 0;
+float flt_neg_0_5 = 0;
+int ai_SmallPrimeSteps[1] = {0};
 int g_664440[1] = {0};
-int g_66602c = 0;
-float g_6660f4 = 0;
-int g_772848 = 0;
-int g_77284c = 0;
-float g_772850 = 0;
-float g_772854 = 0;
-float g_772858 = 0;
-float g_772860 = 0;
+int gm_ResidenceBuildingMaskHi = 0;
+float flt_7874_0 = 0;
+int gm_CachedCannonActorId = 0;
+int gm_CachedCannonBuildingId = 0;
+float gm_CannonOriginX = 0;
+float gm_CannonOriginY = 0;
+float gm_CannonOriginZ = 0;
+float gm_CannonShotVelocity = 0;
 float g_772864 = 0;
 float g_772868 = 0;
-float g_772870 = 0;
-float g_772874 = 0;
-float g_772878 = 0;
-float g_772880 = 0;
+float gm_CannonSpreadAxisX = 0;
+float gm_CannonSpreadAxisY = 0;
+float gm_CannonSpreadAxisZ = 0;
+float gm_CannonShotDirection = 0;
 float g_772884 = 0;
 float g_772888 = 0;
-int g_772890 = 0;
-int g_772894 = 0;
-int g_772898 = 0;
-int g_77289c = 0;
-int g_7728b4 = 0;
-int g_7728b8 = 0;
-char * g_77481c = 0;
+int gm_CannonTrajectoryPtr = 0;
+int gm_CannonAmmoKind = 0;
+int gm_CannonShotPower = 0;
+int gm_CannonFxIndex = 0;
+int gm_CannonShotCost = 0;
+int gm_CannonShotDamage = 0;
+char * am_MethodInitScriptBuffer = 0;
 
 /* Function stubs */
 

@@ -39,10 +39,10 @@ extern void (__cdecl* he_EventCreateHandlers[])(HE_ACTION*);
 extern char he_EventDispatchHandlers[];
 #include "Develop/client_types.h"
 
-extern unsigned char* g_7d1980[];
-extern int g_7749d0;
-extern int g_7749d8;
-extern int g_7dc424;
+extern unsigned char* he_ActiveActions[];
+extern int he_NextEventSerial;
+extern int he_MaxActiveEventIndex;
+extern int he_ActiveActionCount;
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 
@@ -86,20 +86,20 @@ HE_ACTION* __cdecl he_CreateEventFromRequest(struct spawn* t)
 	}
 	if (t->flags & 8) {
 		for (j = 0; j < 256; j++) {
-			if (((HE_ACTION**)g_7d1980)[j] == 0) {
+			if (((HE_ACTION**)he_ActiveActions)[j] == 0) {
 				break;
 			}
 		}
 		if (j == 256) {
 			return 0;
 		}
-		((HE_ACTION**)g_7d1980)[j] = u;
-		if (j > g_7749d8) {
-			g_7749d8 = j;
+		((HE_ACTION**)he_ActiveActions)[j] = u;
+		if (j > he_MaxActiveEventIndex) {
+			he_MaxActiveEventIndex = j;
 		}
 	}
 	u->kind = t->kind;
-	u->serial = g_7749d0++;
+	u->serial = he_NextEventSerial++;
 	u->unk_10 = t->value;
 	for (k = 0; k < 12; k++) {
 		u->unk_14[k] = t->params[k];
@@ -115,6 +115,6 @@ HE_ACTION* __cdecl he_CreateEventFromRequest(struct spawn* t)
 	}
 	memcpy(u->unk_ac, &t->blob, sizeof(t->blob));
 	he_EventCreateHandlers[t->kind](u);
-	g_7dc424++;
+	he_ActiveActionCount++;
 	return u;
 }

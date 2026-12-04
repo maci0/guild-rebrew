@@ -10,7 +10,7 @@ struct RT_POINT_NODE {
 };
 // SIZE 0x40
 
-extern char g_6816dc[];
+extern char str_rt_point[];
 
 RT_POINT_NODE* __cdecl m_alloc(int, char*);
 
@@ -33,7 +33,7 @@ RT_POINT_NODE* __cdecl rt_AllocRoutePoint(RT_POINT_NODE* head)
 	}
 	if (head != 0 && n >= 8)
 		return 0;
-	q = m_alloc(0x40, g_6816dc);
+	q = m_alloc(0x40, str_rt_point);
 	memset(q, 0, sizeof(*q));
 	if (last != 0)
 		last->next = q;

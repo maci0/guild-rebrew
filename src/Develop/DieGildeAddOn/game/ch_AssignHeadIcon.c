@@ -17,9 +17,9 @@ typedef struct Figure {
  
  
 extern char d3_Universes;
-extern char g_69649c[];
-extern char g_6964b4[];
-extern char g_696488[];
+extern char str_s_HEAD_i_s_ICON_bmp[];
+extern char str_zigeunermeister[];
+extern char str_s_HEAD_i_ICON_bmp[];
 
 HEAD_SET* __cdecl gm_SelectEntityHeadSet(int id);
 
@@ -36,7 +36,7 @@ void __cdecl ch_AssignHeadIcon(Figure* f)
 	if (f == 0) {
 		return;
 	}
-	if (f->model != 0 && g_773d44 != 0) {
+	if (f->model != 0 && gm_HeadIconEntries != 0) {
 		int lod;
 		char* o;
 		char* lst;
@@ -56,11 +56,11 @@ void __cdecl ch_AssignHeadIcon(Figure* f)
 			if (strstr(name, "kopf") != 0 || strstr(name, "KOPF") != 0 || strstr(name, "HEAD") != 0
 			    || strstr(name, "head") != 0) {
 				sprintf(icon, "%s_ICON.bmp", name);
-				for (j = 0; j < g_773d40; j++) {
-					if (g_773d44[j * 0x30] == 0) {
+				for (j = 0; j < gm_HeadIconCount; j++) {
+					if (gm_HeadIconEntries[j * 0x30] == 0) {
 						break;
 					}
-					if (strcmpi(icon, &g_773d44[j * 0x30]) == 0) {
+					if (strcmpi(icon, &gm_HeadIconEntries[j * 0x30]) == 0) {
 						found = 1;
 						f->icon = j + 0x639;
 						break;
@@ -89,16 +89,16 @@ void __cdecl ch_AssignHeadIcon(Figure* f)
 			}
 			hs->head[0] = 0;
 			for (i = 0; i < 4; i++) {
-				sprintf(icon, g_69649c, base, i, kind);
-				if (strstr(base, g_6964b4) != 0) {
-					sprintf(icon, g_696488, base, i);
+				sprintf(icon, str_s_HEAD_i_s_ICON_bmp, base, i, kind);
+				if (strstr(base, str_zigeunermeister) != 0) {
+					sprintf(icon, str_s_HEAD_i_ICON_bmp, base, i);
 				}
 				hs->head[i] = 0xff;
-				for (j = 0; j < g_773d40; j++) {
-					if (g_773d44[j * 0x30] == 0) {
+				for (j = 0; j < gm_HeadIconCount; j++) {
+					if (gm_HeadIconEntries[j * 0x30] == 0) {
 						break;
 					}
-					if (strcmpi(icon, &g_773d44[j * 0x30]) == 0) {
+					if (strcmpi(icon, &gm_HeadIconEntries[j * 0x30]) == 0) {
 						hs->head[i] = j;
 						break;
 					}

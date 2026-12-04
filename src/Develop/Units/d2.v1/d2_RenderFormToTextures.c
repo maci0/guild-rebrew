@@ -3,11 +3,16 @@
 
 extern D2_FORM_RECORD d2_Forms[];
 extern Win_1015f40 d2_Windows[0x60];
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
+#ifndef REBREW_GOLD
 extern int d2_ScreenHeight;
-extern int g_1040494;
+#endif
+#ifndef REBREW_GOLD
+extern int d2_ViewportWidth;
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_7725ec;
 extern char s_67d7a0[];
 
 void __cdecl ReportClientMessage(char* text);
@@ -167,7 +172,7 @@ void __cdecl d2_RenderFormToTextures(int k)
 						break;
 					case 0x43:
 						if ((*obj).mode > 0) {
-							d2_SetClipRect(0, 0, g_1040494, d2_ScreenHeight);
+							d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 							d2_SelectFont((*obj).font);
 							flags = 0;
 							if ((*obj).value_03c) {
@@ -197,10 +202,10 @@ void __cdecl d2_RenderFormToTextures(int k)
 						break;
 					}
 				}
-				d2_SetClipRect(0, 0, g_1040494, d2_ScreenHeight);
+				d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 			}
 		}
-		d2_FlushQueuedQuads(saved, g_7725ec, surf);
+		d2_FlushQueuedQuads(saved, d2_RenderToSurface, surf);
 		ybase -= 0x100;
 		pp++;
 	} while (ybase > -0x200);

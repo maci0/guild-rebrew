@@ -5,8 +5,8 @@ extern char str_shp_t_GrabBit8_ShapeHeader[27];
 extern char str_shp_t_ShapeHeader[18];
 
 char* __cdecl m_alloc(unsigned int size, char* file);
-extern RGB_COLOR g_100f1a0;
-#define SHP_KEY_RGB g_100f1a0
+extern RGB_COLOR shp_KeyColor;
+#define SHP_KEY_RGB shp_KeyColor
 #if defined(REBREW_GOLD)
 unsigned int __cdecl d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
 #define SHP_PACK_RGB d3_PackSurfaceRgb

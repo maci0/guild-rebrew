@@ -6,7 +6,7 @@ char* __cdecl m_alloc(unsigned int size, char* file);
 void __cdecl m_FreeTracked(void* p);
 int __cdecl _ftol(void);
 
-extern char* g_1052ba4;
+extern char* d3_AnimListTail;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_d3_anim_CreateMorph_TempWPoints[33];
 extern char str_d3_anim_CreateMorphAnim[24];
@@ -335,9 +335,9 @@ char* __cdecl d3_CreateMorphAnimation(char* a0, char* a1, char* a2, char* a3, ch
 			*(int*) (*(int*) (p + 0x15c) + 0xdc) = *(int*) (a4 + 0x1c);
 		}
 	}
-	*(char**) (p + 0x164) = g_1052ba4;
-	g_1052ba4 = p;
-	*(char**) (p + 0x160) = g_1052a40;
+	*(char**) (p + 0x164) = d3_AnimListTail;
+	d3_AnimListTail = p;
+	*(char**) (p + 0x160) = d3_AnimListSentinel;
 	*(char**) (*(char**) (p + 0x164) + 0x160) = p;
 	res = p;
 out:

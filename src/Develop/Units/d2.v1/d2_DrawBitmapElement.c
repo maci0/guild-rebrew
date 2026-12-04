@@ -19,7 +19,9 @@ typedef struct Rect4 {
 } Rect4;
 // SIZE 0x10
 
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 
 void* __cdecl d2_QueueTexturedQuad(int x, int y, int w, int h, int a5, Rect4* r);
 void __cdecl d2_SetQuadVertexColor(void* p, int r, int g, int b);
@@ -38,7 +40,7 @@ void __cdecl d2_DrawBitmapElement(int slot, int surface)
 	int y1;
 	int i;
 
-	e = (char*) &g_00f8f080[slot];
+	e = (char*) &d2_Controls[slot];
 	y0 = 0;
 	y1 = *(short*) (e + 0x16);
 	if (*(short*) (e + 0x12) + y1 > *(short*) (e + 0x24)) {

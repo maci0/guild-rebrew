@@ -1,8 +1,8 @@
-extern unsigned short g_6b6d20[256];
-extern unsigned short g_6b5e08[256];
-extern unsigned short g_6b6b18[256];
-extern int g_6b6714[];
-extern unsigned int* g_6b6d18;
+extern unsigned short d3_OctreeMortonR[256];
+extern unsigned short d3_OctreeMortonG[256];
+extern unsigned short d3_OctreeMortonB[256];
+extern int d3_OctreeSqDistCenter[];
+extern unsigned int* d3_OctreeSqDiffTable;
 
 /* ADDRESS: GOLDTL 0x0041bdc0 */
 /* ADDRESS: GOLDDE 0x00419a60 */
@@ -11,12 +11,12 @@ void __cdecl d3_InitOctreeTables(void)
 	int i;
 
 	for (i = 0; i < 0x100; i++) {
-		g_6b6d20[i] = ((((((((i & 0x80) << 2) | (i & 0x40)) << 2) | (i & 0x20)) * 4 | (i & 0x10)) * 2) | ((i >> 1) & 4));
-		g_6b5e08[i] = (((i >> 2) & 2) | (((((i & 0x80) << 2) | (i & 0x40)) << 2) | (i & 0x20)) * 4 | (i & 0x10));
-		g_6b6b18[i] = (((i >> 3) & 1) | (((((i & 0x80) << 2) | (i & 0x40)) << 2) | (i & 0x20)) * 2 | ((i >> 1) & 8));
+		d3_OctreeMortonR[i] = ((((((((i & 0x80) << 2) | (i & 0x40)) << 2) | (i & 0x20)) * 4 | (i & 0x10)) * 2) | ((i >> 1) & 4));
+		d3_OctreeMortonG[i] = (((i >> 2) & 2) | (((((i & 0x80) << 2) | (i & 0x40)) << 2) | (i & 0x20)) * 4 | (i & 0x10));
+		d3_OctreeMortonB[i] = (((i >> 3) & 1) | (((((i & 0x80) << 2) | (i & 0x40)) << 2) | (i & 0x20)) * 2 | ((i >> 1) & 8));
 	}
 	for (i = -0xff; i <= 0xff; i++) {
-		g_6b6714[i] = i * i;
+		d3_OctreeSqDistCenter[i] = i * i;
 	}
-	(*(int * *)&g_6b6d18) = g_6b6714;
+	(*(int * *)&d3_OctreeSqDiffTable) = d3_OctreeSqDistCenter;
 }

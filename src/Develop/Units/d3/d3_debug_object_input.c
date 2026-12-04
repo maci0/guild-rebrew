@@ -2,20 +2,20 @@
 
 typedef unsigned char u8;
 
-extern int g_1041d0c;
-extern int g_1041d68;
+extern int d3_DebugSelectedNode;
+extern int d3_DebugLightAxisMode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_14ce860;
-extern int g_14ce864;
+extern int d3_ScreenWidth;
+extern int d3_ScreenHeight;
 extern char io_ShiftKeyDown;
 extern char g_14cf71d;
-extern char g_67ab48;
-extern char g_67ab49;
-extern char g_6b85a0;
-extern int g_6b85b0;
-extern int g_6b85b4;
-extern int g_6b85b8;
-extern int g_6b85bc;
+extern char d3_DebugMouseAxisXEnabled;
+extern char d3_DebugMouseAxisYEnabled;
+extern char d3_QuadViewEnabled;
+extern int d3_DebugObjLastMouseX;
+extern int d3_DebugObjLastMouseY;
+extern int d3_DebugObjLeftDragActive;
+extern int d3_DebugObjRightDragActive;
 extern int d3_TopViewCamera;
 extern int d3_FrontViewCamera;
 extern int d3_SideViewCamera;
@@ -69,16 +69,16 @@ int __cdecl d3_HandleDebugObjectInput(void)
 	float s;
 	u8 ok;
 
-	h = g_1041d0c;
+	h = d3_DebugSelectedNode;
 	dirty = 0;
 	changed = 0;
 	if (h == 0)
 		return 0;
-	handle = d3_SelectDebugLightAxis(g_1041d68);
+	handle = d3_SelectDebugLightAxis(d3_DebugLightAxisMode);
 	ang = flt_0_0;
 	mx = io_ActiveCursorX;
-	ht = g_14ce864;
-	w = g_14ce860;
+	ht = d3_ScreenHeight;
+	w = d3_ScreenWidth;
 	my = io_ActiveCursorY;
 	p28[0] = 0.0f;
 	p28[1] = 0.0f;
@@ -89,55 +89,55 @@ int __cdecl d3_HandleDebugObjectInput(void)
 	f04 = 0.0f;
 	f10 = 0.0f;
 	f14 = 0.0f;
-	if (g_14ce8d0 != 0) {
-		if (g_6b85b8 == 0) {
-			g_6b85b0 = mx;
-			g_6b85b8 = 1;
-			g_6b85b4 = my;
+	if (io_LeftButtonHeld != 0) {
+		if (d3_DebugObjLeftDragActive == 0) {
+			d3_DebugObjLastMouseX = mx;
+			d3_DebugObjLeftDragActive = 1;
+			d3_DebugObjLastMouseY = my;
 		}
 		else if (*(int*) (h + 0x218) != 0 && h != d3_TopViewCamera
 			&& h != d3_FrontViewCamera && h != d3_SideViewCamera) {
-			if (g_67ab48 != 0) {
+			if (d3_DebugMouseAxisXEnabled != 0) {
 				changed = 1;
-				dx = (int) mx - g_6b85b0;
+				dx = (int) mx - d3_DebugObjLastMouseX;
 			}
 			else
 				dx = 0;
-			if (g_67ab49 != 0) {
+			if (d3_DebugMouseAxisYEnabled != 0) {
 				changed = 1;
-				dy = (int) my - g_6b85b4;
+				dy = (int) my - d3_DebugObjLastMouseY;
 			}
 			else
 				dy = 0;
-			g_6b85b0 = mx;
-			g_6b85b4 = my;
-			ang = (float) dx / (float) w * g_6628fc;
-			f14 = (float) dy / (float) ht * g_6628fc;
-			h = g_1041d0c;
+			d3_DebugObjLastMouseX = mx;
+			d3_DebugObjLastMouseY = my;
+			ang = (float) dx / (float) w * flt_pi;
+			f14 = (float) dy / (float) ht * flt_pi;
+			h = d3_DebugSelectedNode;
 		}
 	}
-	if (g_14ce8e4 != 0) {
-		if (g_6b85bc == 0) {
-			g_6b85bc = 1;
-			g_6b85b0 = mx;
-			g_6b85b4 = my;
+	if (io_RightButtonHeld != 0) {
+		if (d3_DebugObjRightDragActive == 0) {
+			d3_DebugObjRightDragActive = 1;
+			d3_DebugObjLastMouseX = mx;
+			d3_DebugObjLastMouseY = my;
 			goto check;
 		}
-		if (g_67ab48 != 0) {
-			dx = (int) mx - g_6b85b0;
+		if (d3_DebugMouseAxisXEnabled != 0) {
+			dx = (int) mx - d3_DebugObjLastMouseX;
 			dirty = 1;
 		}
 		else
 			dx = 0;
-		if (g_67ab49 != 0) {
-			dy = (int) my - g_6b85b4;
+		if (d3_DebugMouseAxisYEnabled != 0) {
+			dy = (int) my - d3_DebugObjLastMouseY;
 			dirty = 1;
 		}
 		else
 			dy = 0;
 		f04 = dx / (double) w;
-		g_6b85b4 = my;
-		g_6b85b0 = mx;
+		d3_DebugObjLastMouseY = my;
+		d3_DebugObjLastMouseX = mx;
 		f10 = ht;
 		a18[0] = (double) dy / f10;
 		r = ((float) fabs((float) dx) + 1.0f) * 30.0f / (double) w;
@@ -186,18 +186,18 @@ call:
 	dirty = (ok & 1);
 	changed = (ok >> 1);
 	if (dirty != 0)
-		d3_SetNodePosition(g_1041d0c, p44);
-	if (changed != 0 && g_1041d0c != d3_TopViewCamera
-		&& g_1041d0c != d3_FrontViewCamera && g_1041d0c != d3_SideViewCamera)
-		d3_SetObjectRotation(g_1041d0c, a18);
+		d3_SetNodePosition(d3_DebugSelectedNode, p44);
+	if (changed != 0 && d3_DebugSelectedNode != d3_TopViewCamera
+		&& d3_DebugSelectedNode != d3_FrontViewCamera && d3_DebugSelectedNode != d3_SideViewCamera)
+		d3_SetObjectRotation(d3_DebugSelectedNode, a18);
 out:
-	if (g_6b85b8 != 0 && g_14ce8cc != 0) {
-		g_6b85b8 = 0;
+	if (d3_DebugObjLeftDragActive != 0 && io_LeftButtonClicked != 0) {
+		d3_DebugObjLeftDragActive = 0;
 		UpdateSceneLighting(1);
 		dirty = 1;
 	}
-	if (g_6b85bc != 0 && io_RightButtonReleased != 0) {
-		g_6b85bc = 0;
+	if (d3_DebugObjRightDragActive != 0 && io_RightButtonReleased != 0) {
+		d3_DebugObjRightDragActive = 0;
 		UpdateSceneLighting(1);
 		dirty = 1;
 	}

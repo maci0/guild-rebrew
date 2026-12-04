@@ -1,19 +1,19 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <math.h>
 
-extern char g_14cf718;
+extern char d2_KanoneShiftSpeedKey;
 extern int d2_ScreenHeight;
-extern int g_1040494;
+extern int d2_ViewportWidth;
 extern float flt_1_0;
 extern float flt_0_0;
-extern float g_662948;
+extern float flt_0_8;
 
-extern float g_665f14;
-extern float g_665f18;
-extern float g_665f48;
-extern float g_665f4c;
-extern float g_665f50;
-extern double g_662958;
+extern float flt_quarter_pi;
+extern float flt_neg_twelfth_pi;
+extern float flt_inv_90_0;
+extern float flt_inv_120_0;
+extern float flt_1_6;
+extern double dbl_two_pi;
 
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -31,7 +31,7 @@ void __cdecl d2_UpdateKanoneCamera(char* o, float dt)
 	h = 0;
 	if (*(int*) (o + 0x7c) != 0)
 		return;
-	if (g_14cf718 != 0)
+	if (d2_KanoneShiftSpeedKey != 0)
 		*(float*) (o + 0x20) += dt * 0.8f;
 	else
 		*(float*) (o + 0x20) -= dt * 1.6f;
@@ -39,7 +39,7 @@ void __cdecl d2_UpdateKanoneCamera(char* o, float dt)
 		*(float*) (o + 0x20) = (*(float*) (o + 0x20) > flt_1_0) ? flt_1_0 : *(float*) (o + 0x20);
 	else
 		*(float*) (o + 0x20) = flt_0_0;
-	if (g_14ce8d0 != 0) {
+	if (io_LeftButtonHeld != 0) {
 		if (io_ActiveCursorY < 0x50 || (int) io_ActiveCursorY > d2_ScreenHeight - 0x50) {
 			*(int*) (o + 0x88) = 0;
 			goto tail;
@@ -60,8 +60,8 @@ void __cdecl d2_UpdateKanoneCamera(char* o, float dt)
 		*(int*) (o + 0x80) = io_ActiveCursorX;
 		dcol = (int) io_ActiveCursorY - *(int*) (o + 0x84);
 		*(int*) (o + 0x84) = io_ActiveCursorY;
-		*(float*) (o + 0x10) = *(float*) (o + 0x10) - (float) dcol * g_665f4c;
-		*(float*) (o + 0x14) = *(float*) (o + 0x14) - (float) drow * g_665f48;
+		*(float*) (o + 0x10) = *(float*) (o + 0x10) - (float) dcol * flt_inv_120_0;
+		*(float*) (o + 0x14) = *(float*) (o + 0x14) - (float) drow * flt_inv_90_0;
 		goto tail;
 	}
 	if (*(int*) (o + 0x88) != 1)
@@ -70,39 +70,39 @@ void __cdecl d2_UpdateKanoneCamera(char* o, float dt)
 	goto tail;
 
 no_track:
-	if (g_14cf7c8 != 0 || io_ActiveCursorY <= 5)
+	if (io_UpKeyDown != 0 || io_ActiveCursorY <= 5)
 		v = 1;
-	if (g_14cf7d0 != 0 || (int) io_ActiveCursorY >= d2_ScreenHeight - 5)
+	if (io_DownKeyDown != 0 || (int) io_ActiveCursorY >= d2_ScreenHeight - 5)
 		v--;
-	if (g_14cf7cb != 0 || io_ActiveCursorX <= 5)
+	if (io_LeftKeyDown != 0 || io_ActiveCursorX <= 5)
 		h = 1;
-	if (g_14cf7cd != 0 || (int) io_ActiveCursorX >= g_1040494 - 10)
+	if (io_RightKeyDown != 0 || (int) io_ActiveCursorX >= d2_ViewportWidth - 10)
 		h--;
 	if (*(float*) (o + 0x54) != flt_0_0 || h != 0) {
 		if (h == 0) {
 			if (*(float*) (o + 0x54) < flt_0_0) {
-				*(float*) (o + 0x54) += dt * g_662948;
+				*(float*) (o + 0x54) += dt * flt_0_8;
 				if (*(float*) (o + 0x54) >= flt_0_0)
 					*(float*) (o + 0x54) = flt_0_0;
 			}
 			else {
-				*(float*) (o + 0x54) -= dt * g_662948;
+				*(float*) (o + 0x54) -= dt * flt_0_8;
 				if (*(float*) (o + 0x54) <= flt_0_0)
 					*(float*) (o + 0x54) = flt_0_0;
 			}
 		}
 		else if (h > 0) {
 			if (*(float*) (o + 0x54) < flt_0_0)
-				*(float*) (o + 0x54) += dt * g_662948;
+				*(float*) (o + 0x54) += dt * flt_0_8;
 			else
-				*(float*) (o + 0x54) += dt * g_6628bc;
+				*(float*) (o + 0x54) += dt * flt_0_25;
 			*(float*) (o + 0x54) = MIN(*(float*) (o + 0x54), flt_1_0);
 		}
 		else {
 			if (*(float*) (o + 0x54) > flt_0_0)
-				*(float*) (o + 0x54) -= dt * g_662948;
+				*(float*) (o + 0x54) -= dt * flt_0_8;
 			else
-				*(float*) (o + 0x54) -= dt * g_6628bc;
+				*(float*) (o + 0x54) -= dt * flt_0_25;
 			*(float*) (o + 0x54) = *(float*) (o + 0x54) > (-1.0f) ? *(float*) (o + 0x54) : (-1.0f);
 		}
 		*(float*) (o + 0x5c) = dt * *(float*) (o + 0x54) * 1.5f;
@@ -110,39 +110,39 @@ no_track:
 	if (*(float*) (o + 0x58) != flt_0_0 || v != 0) {
 		if (v == 0) {
 			if (*(float*) (o + 0x58) < flt_0_0) {
-				*(float*) (o + 0x58) += dt * g_662948;
+				*(float*) (o + 0x58) += dt * flt_0_8;
 				if (*(float*) (o + 0x58) >= flt_0_0)
 					*(float*) (o + 0x58) = flt_0_0;
 			}
 			else {
-				*(float*) (o + 0x58) -= dt * g_662948;
+				*(float*) (o + 0x58) -= dt * flt_0_8;
 				if (*(float*) (o + 0x58) <= flt_0_0)
 					*(float*) (o + 0x58) = flt_0_0;
 			}
 		}
 		else if (v > 0) {
 			if (*(float*) (o + 0x58) < flt_0_0)
-				*(float*) (o + 0x58) += dt * g_662948;
+				*(float*) (o + 0x58) += dt * flt_0_8;
 			else
-				*(float*) (o + 0x58) += dt * g_6628bc;
+				*(float*) (o + 0x58) += dt * flt_0_25;
 			*(float*) (o + 0x58) = MIN(*(float*) (o + 0x58), flt_1_0);
 		}
 		else {
 			if (*(float*) (o + 0x58) > flt_0_0)
-				*(float*) (o + 0x58) -= dt * g_662948;
+				*(float*) (o + 0x58) -= dt * flt_0_8;
 			else
-				*(float*) (o + 0x58) -= dt * g_6628bc;
+				*(float*) (o + 0x58) -= dt * flt_0_25;
 			*(float*) (o + 0x58) = *(float*) (o + 0x58) > (-1.0f) ? *(float*) (o + 0x58) : (-1.0f);
 		}
-		*(float*) (o + 0x60) = dt * *(float*) (o + 0x58) * g_662948;
+		*(float*) (o + 0x60) = dt * *(float*) (o + 0x58) * flt_0_8;
 	}
 	*(float*) (o + 0x10) = *(float*) (o + 0x60) + *(float*) (o + 0x10);
 	*(float*) (o + 0x14) = *(float*) (o + 0x5c) + *(float*) (o + 0x14);
 
 tail:
-	if (*(float*) (o + 0x10) < g_665f18 || *(float*) (o + 0x10) > g_665f14) {
-		*(float*) (o + 0x10) = MIN(MAX(*(float*) (o + 0x10), g_665f18), g_665f14);
+	if (*(float*) (o + 0x10) < flt_neg_twelfth_pi || *(float*) (o + 0x10) > flt_quarter_pi) {
+		*(float*) (o + 0x10) = MIN(MAX(*(float*) (o + 0x10), flt_neg_twelfth_pi), flt_quarter_pi);
 		*(float*) (o + 0x58) = 0;
 	}
-	*(float*) (o + 0x14) = fmod(*(float*) (o + 0x14), g_662958);
+	*(float*) (o + 0x14) = fmod(*(float*) (o + 0x14), dbl_two_pi);
 }

@@ -29,7 +29,7 @@ typedef struct {
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 #include "Develop/Units/d2.v1/crime_description.h"
-extern char g_6ac4c8[];
+extern char str_privillegien_Beweise_Details[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int __cdecl gs_CollectEvidenceIndicesForTarget(int, int*, unsigned short);
@@ -70,7 +70,7 @@ void __cdecl d2_ShowBeweiseDetails(unsigned short* who, unsigned short* e)
 		recs[i] = ((Rec5bfd*)cm_CrimeRecords)[list[i]];
 	}
 	d2_SortCrimeRecordsByKind(n, recs);
-	h = d2_LoadForm(0, 0, g_6ac4c8);
+	h = d2_LoadForm(0, 0, str_privillegien_Beweise_Details);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 2);
 	w = d2_CurrentWindowId;

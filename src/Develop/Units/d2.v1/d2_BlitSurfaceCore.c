@@ -1,6 +1,6 @@
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include <string.h>
-extern void * d3_Direct3DDevice8; extern int tp_d2_QuadVertexBuffer; extern int g_7725ec;
+extern void * d3_Direct3DDevice8; extern int tp_d2_QuadVertexBuffer; extern int d2_RenderToSurface;
 int __cdecl d2_BuildQuadVertices(int a1, int a2, int a3, int a4, void* out);
 void __cdecl d3_SetRenderMaterialState(int a1, int a2, int a3, int a4, int a5);
 
@@ -43,7 +43,7 @@ int __cdecl d2_BlitSurfaceCore(int left, int top, int width, int height, char* s
 	int surface_dest;
 	int locked;
 
-	if ((*(unsigned char*) dest & 0x10) != 0 && *(void**) &g_7725ec != 0) {
+	if ((*(unsigned char*) dest & 0x10) != 0 && *(void**) &d2_RenderToSurface != 0) {
 		if (d2_BuildQuadVertices(left, top, width, height, frame) == 0) {
 			return 0;
 		}
@@ -73,7 +73,7 @@ int __cdecl d2_BlitSurfaceCore(int left, int top, int width, int height, char* s
 		area[4] = 0;
 		area[5] = 0x3f800000;
 		if ((*(int (__stdcall**) (int, int, void*))
-			 (*(char**) *(void**) &g_7725ec + 0x14))(*&g_7725ec,
+			 (*(char**) *(void**) &d2_RenderToSurface + 0x14))(*&d2_RenderToSurface,
 													*(int*) (dest + 0x24), area) >= 0) {
 			(*(int (__stdcall**) (int, int, int))
 			 (*(char**) *&d3_Direct3DDevice8 + 0xc8))(*(int*) &d3_Direct3DDevice8, 7, 0);
@@ -86,7 +86,7 @@ int __cdecl d2_BlitSurfaceCore(int left, int top, int width, int height, char* s
 			(*(int (__stdcall**) (int, int, int, int))
 			 (*(char**) *&d3_Direct3DDevice8 + 0x118))(*(int*) &d3_Direct3DDevice8, 4, 0, 2);
 			(*(int (__stdcall**) (int))
-			 (*(char**) *(void**) &g_7725ec + 0x18))(*&g_7725ec);
+			 (*(char**) *(void**) &d2_RenderToSurface + 0x18))(*&d2_RenderToSurface);
 		}
 		(*(int (__stdcall**) (int, int, int))
 		 (*(char**) *&d3_Direct3DDevice8 + 0xc8))(*(int*) &d3_Direct3DDevice8, 7, 1);

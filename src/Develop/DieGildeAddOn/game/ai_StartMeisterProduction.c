@@ -43,10 +43,10 @@ extern int ai_ResourceCount;        /* ware count */
 extern int ai_ProductionGoodsCount;        /* building count */
 extern int ai_MeisterDebugState;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_100dc3c;
+extern int ai_MeisterDebugProdCount;
 extern char ai_TrackedGoodPlanCounts[];
-extern char g_100dc60[];
-extern char g_100ddc0[];
+extern char ai_TrackedMeisterGoodsPlans[];
+extern char ai_MeisterDebugProdRecords[];
 extern char ai_TrackedGoodPlanEntries[];
 extern unsigned short gm_GameTimeHour;
 
@@ -280,19 +280,19 @@ done:
 			}
 		}
 	}
-	if (ai_MeisterDebugState == bld->x16c && g_100dc38 < 4) {
+	if (ai_MeisterDebugState == bld->x16c && ai_TrackedGoodPlanCount < 4) {
 		i = 0;
-		while (i < ai_ProductionGoodsCount && g_100dc38 < 4) {
+		while (i < ai_ProductionGoodsCount && ai_TrackedGoodPlanCount < 4) {
 			rec = (PRODUCTION_GOODS_RECORD*) ((char*) ai_ProductionGoodsPlans + i * 0x58);
-			memcpy(g_100dc60 + g_100dc38 * 0x58, rec, 0x58);
+			memcpy(ai_TrackedMeisterGoodsPlans + ai_TrackedGoodPlanCount * 0x58, rec, 0x58);
 			for (j = 0; j < 4; j++) {
 				if (rec->building_indices[j] >= 0) {
-					n = *(int*) (ai_TrackedGoodPlanCounts + g_100dc38 * 4);
-					memcpy(ai_TrackedGoodPlanEntries + (n + g_100dc38 * 4) * 0x40, &ai_ResourceRequests[rec->building_indices[j]], 0x40);
-					*(int*) (ai_TrackedGoodPlanCounts + g_100dc38 * 4) = *(int*) (ai_TrackedGoodPlanCounts + g_100dc38 * 4) + 1;
+					n = *(int*) (ai_TrackedGoodPlanCounts + ai_TrackedGoodPlanCount * 4);
+					memcpy(ai_TrackedGoodPlanEntries + (n + ai_TrackedGoodPlanCount * 4) * 0x40, &ai_ResourceRequests[rec->building_indices[j]], 0x40);
+					*(int*) (ai_TrackedGoodPlanCounts + ai_TrackedGoodPlanCount * 4) = *(int*) (ai_TrackedGoodPlanCounts + ai_TrackedGoodPlanCount * 4) + 1;
 				}
 			}
-			g_100dc38 = g_100dc38 + 1;
+			ai_TrackedGoodPlanCount = ai_TrackedGoodPlanCount + 1;
 			i = i + 1;
 		}
 	}
@@ -323,7 +323,7 @@ done:
 		put.count = put.count + 1;
 	}
 	if (ai_MeisterDebugState == bld->x16c)
-		g_100dc34 = put.count;
+		ai_MeisterHelperCount = put.count;
 	put.flags = 0;
 	if (ai_ProductionGoodsCount > 0) {
 		for (i = 0; i < ai_ProductionGoodsCount; i++) {
@@ -371,9 +371,9 @@ done:
 			}
 			else
 				continue;
-			if (ai_MeisterDebugState == bld->x16c && g_100dc3c < 4) {
-				memcpy(g_100ddc0 + g_100dc3c * 0x58, (void*) put.rec, 0x58);
-				g_100dc3c = g_100dc3c + 1;
+			if (ai_MeisterDebugState == bld->x16c && ai_MeisterDebugProdCount < 4) {
+				memcpy(ai_MeisterDebugProdRecords + ai_MeisterDebugProdCount * 0x58, (void*) put.rec, 0x58);
+				ai_MeisterDebugProdCount = ai_MeisterDebugProdCount + 1;
 			}
 		}
 	}

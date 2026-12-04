@@ -17,11 +17,13 @@ typedef struct Screen {
 // SIZE 0x30
 
 extern volatile int gm_GameTicks;
-extern char g_77470c;
+extern char d2_ModalMsgBoxActiveLock;
 extern int main_LoopFlags;
 extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
@@ -65,7 +67,7 @@ int __cdecl d2_ShowModalMessageBox(char* text, int flags)
 	start = (*(unsigned int*)&gm_GameTicks);
 	timer = -1;
 	result = 0;
-	if (g_77470c != 0) {
+	if (d2_ModalMsgBoxActiveLock != 0) {
 		return 0;
 	}
 	wait = main_LoopFlags & ~0x38;
@@ -87,7 +89,7 @@ int __cdecl d2_ShowModalMessageBox(char* text, int flags)
 	io_AppendText(text);
 	screen = d2_CurrentWindowId;
 	d2_CenterDialogWindows(dlg);
-	g_77470c = 1;
+	d2_ModalMsgBoxActiveLock = 1;
 	list = d2_CreateRadioGroup(0);
 	for (i = 0; i < ((Screen*)d2_CurrentWindow)->count; i++) {
 		id = ((Screen*)d2_CurrentWindow)->ids[i];
@@ -123,7 +125,7 @@ int __cdecl d2_ShowModalMessageBox(char* text, int flags)
 			d2_DialogCloseRequested = 1;
 		}
 	}
-	g_77470c = 0;
+	d2_ModalMsgBoxActiveLock = 0;
 	d2_ClearRadioGroup(list);
 	d2_DestroyForm(dlg);
 	return result;

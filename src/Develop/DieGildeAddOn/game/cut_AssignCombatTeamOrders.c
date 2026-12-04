@@ -29,16 +29,16 @@ void __cdecl cut_AssignCombatTeamOrders(char* teamActor)
 	auswahl = 0;
 	rec = 0;
 	w = cut_GetCombatActionWeights(teamActor);
-	for (i = 0; i < ((unsigned char*) g_772eb4)[0x30]; i++) {
-		if (*(int*) (g_772eb4 + 0x34 + i * 4) == ((ENTITY_SLOT*) teamActor)->entity_id.s32) {
+	for (i = 0; i < ((unsigned char*) cut_ActiveBattleContext)[0x30]; i++) {
+		if (*(int*) (cut_ActiveBattleContext + 0x34 + i * 4) == ((ENTITY_SLOT*) teamActor)->entity_id.s32) {
 			rec = cut_ParticipantSlots + i * 0x35c;
 			break;
 		}
 	}
 	if (teamActor == (char*) cut_CombatDefenderEntity) {
-		base = g_772eb4 + 0xc0;
+		base = cut_ActiveBattleContext + 0xc0;
 	} else {
-		base = g_772eb4 + 0x80;
+		base = cut_ActiveBattleContext + 0x80;
 	}
 	for (i = 0; i < 16; i++) {
 		if (*(int*) (base + i * 4) != -1) {

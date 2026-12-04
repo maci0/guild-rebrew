@@ -3,10 +3,10 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern int cut_SkipMode;
-extern int g_68bfc0;
+extern int cut_DuelHudFormId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern float g_662b28;
+extern float flt_0_002;
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 extern char g_9b1210[];
 extern char g_9b156c[];
@@ -139,7 +139,7 @@ int __cdecl cut_RunProzess(int a0)
 		i = 4;
 	}
 	f = tbl.f[i];
-	d2_SetFormVisibilityIfAllowed(g_68bfc0, 0);
+	d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 0);
 	cut_StartSceneCutscene("Gericht.ed3");
 	msg.state = 0;
 	msg.f04 = 0.0f;
@@ -215,21 +215,21 @@ int __cdecl cut_RunProzess(int a0)
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-beisitzer2.esc", (int) "2");
 	cut_WaitForScript(evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-intro.esc", (int) ""));
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-richter-reden.esc", (int) "");
-	d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
-	d2_SetForm(g_68bfc0, 0);
+	d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
+	d2_SetForm(cut_DuelHudFormId, 0);
 	io_AppendText((char*) (0x1491));
 	hWait = d3snd_PlaySoundEffectIfAllowed(p3c->entity_index.u16, h2, "_PROZESS_NEU", 5);
 	while (hWait != 0 && sb_CheckVoicePlaying(hWait) != 0) {
 		cut_WaitTicks(1);
 	}
 	cut_WaitTicks(1);
-	d2_SetForm(g_68bfc0, 0);
+	d2_SetForm(cut_DuelHudFormId, 0);
 	io_AppendText((char*) (0x6811b0));
 	io_AppendText((char*) (0x1492), p34->entity_index.u16, p38->entity_index.u16,
 		p34->entity_index.u16);
 	cut_WaitTicks(4);
 	h = evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-klaeger.esc", (int) "1");
-	d2_SetForm(g_68bfc0, 0);
+	d2_SetForm(cut_DuelHudFormId, 0);
 	io_AppendText((char*) (0x6811b0));
 	io_AppendText((char*) (0x1499), p38->entity_index.u16);
 	hWait = d3snd_PlaySoundEffectIfAllowed(p34->entity_index.u16, h2, "_PROZESS_NEU",
@@ -280,7 +280,7 @@ int __cdecl cut_RunProzess(int a0)
 				fsum += (float) tbl.i[3] * f;
 				h = evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-klaeger.esc", (int) "1");
 				gs_FormatStraftatText((int) work, *(S2d*) rec.c, flags[j]);
-				d2_SetForm(g_68bfc0, 0);
+				d2_SetForm(cut_DuelHudFormId, 0);
 				io_AppendText((char*) (0x68c998));
 				io_AppendText((char*) ((int) work));
 				hWait = d3snd_PlaySoundEffectIfAllowed(p34->entity_index.u16, h2, "_PROZESS_GESETZ",
@@ -308,10 +308,10 @@ int __cdecl cut_RunProzess(int a0)
 		cut_WaitTicks(1);
 	}
 	cut_WaitTicks(1);
-	d2_SetForm(g_68bfc0, 0);
+	d2_SetForm(cut_DuelHudFormId, 0);
 	io_AppendText((char*) (0x6811b0));
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-angeklagter.esc", (int) "0");
-	d2_SetFormVisibilityIfAllowed(g_68bfc0, 0);
+	d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 0);
 	{
 		int id;
 		int idx;
@@ -343,8 +343,8 @@ int __cdecl cut_RunProzess(int a0)
 		v1 = *(int*) (cut_TrialVerdicts + idx * 0x35c);
 		v2 = *(int*) (0x9b0eb8 + idx * 0x35c);
 		msg.f0c = *(float*) &v2;
-		d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
-		d2_SetForm(g_68bfc0, 0);
+		d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
+		d2_SetForm(cut_DuelHudFormId, 0);
 		io_AppendText((char*) (0x6811b0));
 		msg.state = 4;
 		if (v1 == 1) {
@@ -353,7 +353,7 @@ int __cdecl cut_RunProzess(int a0)
 			fm = gm_CalcEntityFavor(p38->entity_index.u16, p34->entity_index.u16, 1);
 			msg.i08 = v1;
 			fm *= fsum;
-			fm *= g_662b28;
+			fm *= flt_0_002;
 			msg.f04 = fsum - fm;
 			h = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_3_SCHULDIG.sbf", 0);
 			d3snd_QueueSoundIfAllowed(p38->entity_index.u16, h, "_PROZESS_3_SCHULDIG", 0, 0);
@@ -377,14 +377,14 @@ int __cdecl cut_RunProzess(int a0)
 	/* ---- 0x4dd976: msg.state == 1 follow-up ---- */
 	if (msg.state == 1) {
 		msg.pad[1] = gm_CalcTrialTortureFee((int) p34, (int) p38);
-		d2_SetForm(g_68bfc0, 0);
+		d2_SetForm(cut_DuelHudFormId, 0);
 		io_AppendText((char*) (0x6811b0));
 		io_AppendText((char*) (0x14ca), p34->entity_index.u16, p38->entity_index.u16, msg.pad[1]);
 		cut_WaitTicks(4);
 		h = evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-folter-1.esc", (int) "");
-		d2_SetForm(g_68bfc0, 0);
+		d2_SetForm(cut_DuelHudFormId, 0);
 		io_AppendText((char*) (0x6811b0));
-		d2_SetFormVisibilityIfAllowed(g_68bfc0, 0);
+		d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 0);
 		cut_RunTurnRound((unsigned int*) a0, (int) &msg);
 		cut_WaitForScript(h);
 		{
@@ -400,8 +400,8 @@ int __cdecl cut_RunProzess(int a0)
 			}
 		}
 		st = *(int*) (cut_TrialVerdicts + i * 0x35c);
-		d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
-		d2_SetForm(g_68bfc0, 0);
+		d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
+		d2_SetForm(cut_DuelHudFormId, 0);
 		io_AppendText((char*) (0x6811b0));
 		if (st == 1) {
 			rnd = cut_RandMod(6);
@@ -457,11 +457,11 @@ int __cdecl cut_RunProzess(int a0)
 			memcpy(work, "cutscenes\\prozess\\folter\\", 26);
 			pend = work + strlen(work);
 			pent = gm_LookupEntityRecordById(*(int*) (a0 + 0x48));
-			d2_SetForm(g_68bfc0, 0);
+			d2_SetForm(cut_DuelHudFormId, 0);
 			io_AppendText((char*) (0x6811b0));
 			h = evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-klaeger.esc", (int) "0");
 			msg.state = 2;
-			d2_SetFormVisibilityIfAllowed(g_68bfc0, 0);
+			d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 0);
 			cut_RunTurnRound((unsigned int*) a0, (int) &msg);
 			st = 0;
 			{
@@ -495,18 +495,18 @@ int __cdecl cut_RunProzess(int a0)
 			msg.hnd[1] = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_5_FOLTER2_WEITER.sbf", 0);
 			msg.hnd[0] = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_5_FOLTER2_UNSCHULDSBETEUERUNG.sbf", 0);
 			sprintf(buf, "_PROZESS_5_FOLTER2_%s", folterName[msg.pad[3]]);
-			d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
-			d2_SetForm(g_68bfc0, 0);
+			d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
+			d2_SetForm(cut_DuelHudFormId, 0);
 			io_AppendText((char*) (0x6811b0));
 			io_AppendText((char*) (0x14dd), p34->entity_index.u16, msg.pad[3] * 2 + 0xb20);
 			cut_WaitTicks(4);
-			d2_SetForm(g_68bfc0, 0);
+			d2_SetForm(cut_DuelHudFormId, 0);
 			io_AppendText((char*) (0x6811b0));
-			d2_SetFormVisibilityIfAllowed(g_68bfc0, 0);
+			d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 0);
 			cut_WaitTicks(2);
 			cut_WaitForScript(h);
 			msg.state = 3;
-			d2_SetFormVisibilityIfAllowed(g_68bfc0, 0);
+			d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 0);
 			cut_RunTurnRound((unsigned int*) a0, (int) &msg);
 			st = 0;
 			{
@@ -531,8 +531,8 @@ int __cdecl cut_RunProzess(int a0)
 			msg.hnd[6] = d3_CurrentContextIndex;
 			cut_StartSceneCutscene("ob_GEFAENGNIS_FOLTERKAMMER.ed3");
 			evt_StartGfxScript((int) "cutscenes\\prozess\\folter-create.esc", (int) str);
-			d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
-			d2_SetForm(g_68bfc0, 0);
+			d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
+			d2_SetForm(cut_DuelHudFormId, 0);
 			io_AppendText((char*) (0x6811b0));
 			io_AppendText((char*) (0x14e4));
 			hWait = d3snd_PlaySoundEffectIfAllowed(p3c->entity_index.u16, h2, "_PROZESS_NEU", 4);
@@ -544,29 +544,29 @@ int __cdecl cut_RunProzess(int a0)
 			do {
 				pend[i] = folterFile[msg.pad[3]][i];
 			} while (folterFile[msg.pad[3]][i++] != 0);
-			d2_SetFormVisibilityIfAllowed(g_68bfc0, 0);
-			d2_SetForm(g_68bfc0, 0);
+			d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 0);
+			d2_SetForm(cut_DuelHudFormId, 0);
 			io_AppendText((char*) (0x6811b0));
 			h = evt_StartGfxScript((int) work, (int) "");
 			cut_WaitTicks(5);
-			d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
-			d2_SetForm(g_68bfc0, 0);
+			d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
+			d2_SetForm(cut_DuelHudFormId, 0);
 			rnd = cut_RandMod(5);
 			d3snd_QueueSoundIfAllowed(p34->entity_index.u16, msg.hnd[3], buf, rnd, 0x320);
 			io_AppendText((char*) (0x6811b0));
 			io_AppendText((char*) (0x14ec), tbl.i[msg.pad[3]] + rnd);
 			cut_WaitTicks(5);
-			d2_SetFormVisibilityIfAllowed(g_68bfc0, 0);
+			d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 0);
 			cut_EvaluateTortureStep(&msg);
 			cut_WaitForScript(h);
-			d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
-			d2_SetForm(g_68bfc0, 0);
+			d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
+			d2_SetForm(cut_DuelHudFormId, 0);
 			if (msg.pad[7] != 0) {
 				rnd = cut_RandMod(0xa);
 				d3snd_QueueSoundIfAllowed(p38->entity_index.u16, msg.hnd[4], "_PROZESS_5_FOLTER2_GESTEHEN", rnd, 0);
 				d3snd_QueueSoundIfAllowed(p38->entity_index.u16, msg.hnd[1], "_PROZESS_5_FOLTER2_WEITER", 0, 0x1f4);
-				d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
-				d2_SetForm(g_68bfc0, 0);
+				d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
+				d2_SetForm(cut_DuelHudFormId, 0);
 				io_AppendText((char*) (0x6811b0));
 				io_AppendText((char*) (rnd + 0x1514));
 				io_AppendText((char*) (0x68112c));
@@ -576,8 +576,8 @@ int __cdecl cut_RunProzess(int a0)
 			} else {
 				didFolter = 0;
 				rnd = cut_RandMod(6);
-				d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
-				d2_SetForm(g_68bfc0, 0);
+				d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
+				d2_SetForm(cut_DuelHudFormId, 0);
 				io_AppendText((char*) (0x6811b0));
 				io_AppendText((char*) (rnd + 0x14e6));
 				d3snd_QueueSoundIfAllowed(p38->entity_index.u16, msg.hnd[0], "_PROZESS_5_FOLTER2_UNSCHULDSBETEUERUNG", rnd, 0x1f4);
@@ -590,8 +590,8 @@ int __cdecl cut_RunProzess(int a0)
 
 	/* ---- 0x4de60f ---- */
 	if (msg.pad[6] != 0) {
-		d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
-		d2_SetForm(g_68bfc0, 0);
+		d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
+		d2_SetForm(cut_DuelHudFormId, 0);
 		io_AppendText((char*) (0x6811b0));
 		if (msg.pad[7] != 0) {
 			io_AppendText((char*) (0x151e), p38->entity_index.u16, p34->entity_index.u16);
@@ -613,8 +613,8 @@ int __cdecl cut_RunProzess(int a0)
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-richter.esc", (int) "1");
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-beisitzer1.esc", (int) "1");
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-beisitzer2.esc", (int) "1");
-	d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
-	d2_SetForm(g_68bfc0, 0);
+	d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
+	d2_SetForm(cut_DuelHudFormId, 0);
 	io_AppendText((char*) (0x6811b0));
 	if (msg.pad[6] != 0) {
 		h0 = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_6_FOLTERERGEBNIS.sbf", 0);
@@ -632,14 +632,14 @@ int __cdecl cut_RunProzess(int a0)
 	hAnk = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_6_ANKUENDIGUNG.sbf", 0);
 	d3snd_QueueSoundIfAllowed(p34->entity_index.u16, hAnk, "_PROZESS_6_ANKUENDIGUNG", 0, 0);
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-richter-reden.esc", (int) "");
-	d2_SetForm(g_68bfc0, 0);
+	d2_SetForm(cut_DuelHudFormId, 0);
 	io_AppendText((char*) (0x6811b0));
 	io_AppendText((char*) (0x1523));
 	cut_WaitTicks(4);
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-richter.esc", (int) "1");
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-beisitzer1.esc", (int) "1");
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-beisitzer2.esc", (int) "1");
-	d2_SetFormVisibilityIfAllowed(g_68bfc0, 0);
+	d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 0);
 	cut_RunTurnRound((unsigned int*) a0, (int) &msg);
 	cut_UnloadSampleBank(hAnk);
 	st = 0;
@@ -656,8 +656,8 @@ int __cdecl cut_RunProzess(int a0)
 	}
 	hStrafe = sb_LoadLocalizedSampleBankIfAllowed("PROZESS_6_ABSTIMMUNG_ERGEBNISSE.sbf", 0);
 	evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-abstimmen-3.esc", (int) "");
-	d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
-	d2_SetForm(g_68bfc0, 0);
+	d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
+	d2_SetForm(cut_DuelHudFormId, 0);
 	io_AppendText((char*) (0x6811b0));
 	io_AppendText((char*) (0x1528), p3c->entity_index.u16);
 	cut_WaitTicks(2);
@@ -672,7 +672,7 @@ int __cdecl cut_RunProzess(int a0)
 	if (msg.id[3] >= 0) {
 		x74 = *(int*) (g_9b1210 + i * 0x35c);
 		evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-abstimmen-1.esc", (int) "");
-		d2_SetForm(g_68bfc0, 0);
+		d2_SetForm(cut_DuelHudFormId, 0);
 		nam = gm_LookupEntityRecordById(msg.id[3]);
 		io_AppendText((char*) (0x68112c));
 		io_AppendText((char*) (0x1528), *(unsigned short*) nam);
@@ -687,7 +687,7 @@ int __cdecl cut_RunProzess(int a0)
 	if (msg.id[4] != -1) {
 		x74 = *(int*) (g_9b156c + i * 0x35c);
 		evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-abstimmen-2.esc", (int) "");
-		d2_SetForm(g_68bfc0, 0);
+		d2_SetForm(cut_DuelHudFormId, 0);
 		nam = gm_LookupEntityRecordById(msg.id[4]);
 		io_AppendText((char*) (0x68112c));
 		io_AppendText((char*) (0x1528), *(unsigned short*) nam);
@@ -710,7 +710,7 @@ int __cdecl cut_RunProzess(int a0)
 		msg.state = 5;
 		evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-abstimmen-3.esc", (int) "");
 		evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-richter-reden.esc", (int) "");
-		d2_SetFormVisibilityIfAllowed(g_68bfc0, 0);
+		d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 0);
 		cut_RunTurnRound((unsigned int*) a0, (int) &msg);
 		st = 0;
 		cnt = *(unsigned char*) (a0 + 0x30);
@@ -727,8 +727,8 @@ int __cdecl cut_RunProzess(int a0)
 		if ((unsigned int) st >= 4 && p34->entity_state.c == 6 && p38->f_166.c != 0) {
 			gm_IncrementMissionActionCount((int) p34, 0x13);
 		}
-		d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
-		d2_SetForm(g_68bfc0, 0);
+		d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
+		d2_SetForm(cut_DuelHudFormId, 0);
 		io_AppendText((char*) (0x6811b0));
 		io_AppendText((char*) (0x152f), p38->entity_index.u16);
 		io_AppendText((char*) (0x1530));
@@ -737,8 +737,8 @@ int __cdecl cut_RunProzess(int a0)
 		d3snd_QueueSoundIfAllowed(p3c->entity_index.u16, hStrafe, "_PROZESS_7_SCHULDIG", 2, 0xfa);
 		cut_WaitTicks(3);
 		gm_ValidateProzessCharge((int) p38, st);
-		d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
-		d2_SetForm(g_68bfc0, 0);
+		d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
+		d2_SetForm(cut_DuelHudFormId, 0);
 		cut_FormatProzessPunishment((int) p38, st, buf);
 		io_AppendText((char*) ((int) buf));
 		if (p38->f_166.c != 0) {
@@ -781,8 +781,8 @@ int __cdecl cut_RunProzess(int a0)
 		d3snd_QueueSoundIfAllowed(p3c->entity_index.u16, h14, "_PROZESS_8",
 			2 + ((p34->gender.c == 1) & 1), 0xc8);
 		evt_StartGfxScript((int) "cutscenes\\prozess\\prozess-abstimmen-3.esc", (int) "");
-		d2_SetFormVisibilityIfAllowed(g_68bfc0, 1);
-		d2_SetForm(g_68bfc0, 0);
+		d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 1);
+		d2_SetForm(cut_DuelHudFormId, 0);
 		io_AppendText((char*) (0x6811b0));
 		io_AppendText((char*) (0x152e), p38->entity_index.u16);
 		cut_WaitTicks(4);

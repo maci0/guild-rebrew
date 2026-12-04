@@ -3,7 +3,7 @@
 
 #include "Develop/DieGildeAddOn/game/g_68e020.h"
 
-extern double g_662a20;
+extern double dbl_0_001;
 
 unsigned short __cdecl gm_RandomMod(unsigned short n);
 
@@ -19,7 +19,7 @@ char* __cdecl gm_PickUnusedPresetCharacter(void)
 	idx = gm_RandomMod(0x20);
 	counter = 0x20;
 	while (counter != 0) {
-		if (((char*) g_68e020)[0xf2 + idx * 244] == 0) {
+		if (((char*) gm_PresetCharacterSlots)[0xf2 + idx * 244] == 0) {
 			goto found;
 		}
 		counter--;
@@ -28,13 +28,13 @@ char* __cdecl gm_PickUnusedPresetCharacter(void)
 	return 0;
 found:
 	off = idx * 244;
-	cursor = (float*) ((char*) g_68e020 + 0x30 + off);
+	cursor = (float*) ((char*) gm_PresetCharacterSlots + 0x30 + off);
 	n = 0xe;
 	do {
-		*cursor = (cursor[-1] * g_662a20);
+		*cursor = (cursor[-1] * dbl_0_001);
 		cursor += 3;
 		n--;
 	} while (n != 0);
-	((char*) g_68e020)[0xf2 + off] = 1;
-	return (char*) g_68e020 + off;
+	((char*) gm_PresetCharacterSlots)[0xf2 + off] = 1;
+	return (char*) gm_PresetCharacterSlots + off;
 }

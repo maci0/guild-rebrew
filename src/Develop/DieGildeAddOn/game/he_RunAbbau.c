@@ -36,8 +36,8 @@ extern char gm_GameTime[];
 extern char* gm_CityEntity;
 extern unsigned char gm_ActiveTownIndex;
 extern char* lpObjektePROT;
-extern double g_6629c8;
-extern double g_662908;
+extern double dbl_1_0_alt;
+extern double dbl_0_5;
 
 /* ADDRESS: GOLDTL 0x00571240 */
 /* ADDRESS: GOLDDE 0x005571f0 */
@@ -81,7 +81,7 @@ void __cdecl he_RunAbbau(char* self)
 			return;
 		}
 		gm_ResolveEntityById(&node, 0, 0, ((HE_ACTION_RECORD*) self)->f_b8);
-		total = gm_GetBuildingTechEffect(node, 1, 1) * 0.01 + g_6629c8;
+		total = gm_GetBuildingTechEffect(node, 1, 1) * 0.01 + dbl_1_0_alt;
 		if (((HE_ACTION_RECORD*) self)->f_c8.u8 >= 0x3c) {
 			for (i = 0; i < 8; i++) {
 				if (map == 0)
@@ -93,7 +93,7 @@ void __cdecl he_RunAbbau(char* self)
 				}
 			}
 			((HE_ACTION_RECORD*) self)->f_c4.f32 = ((gm_CalcAvgEntityFavor(map->entity_index.u16, 8, self + 0x8c)
-				- g_662908) * 0.25);
+				- dbl_0_5) * 0.25);
 skip_map:
 			((HE_ACTION_RECORD*) self)->f_c8.u8 = 0;
 		}

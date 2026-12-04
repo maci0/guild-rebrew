@@ -4,13 +4,13 @@
 
 int __cdecl d2_DrawAnimatedSprite(int, int);
 
-extern int g_77250c;
+extern int d2_ScreenSurface;
 void __cdecl d2_DrawAllSprites(void)
 {
 	int p;
 	for (p = (int) d2_OverlaySprites; p < ((int) d2_OverlaySprites + 0x80); p += 4) {
 		if (*(int*) p != 0) {
-			d2_DrawAnimatedSprite(*(int*) p, g_77250c);
+			d2_DrawAnimatedSprite(*(int*) p, d2_ScreenSurface);
 		}
 	}
 }

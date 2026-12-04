@@ -18,7 +18,7 @@ typedef struct Obj {
 /* SIZE 0x2bc */
 
 extern D2_FORM_RECORD d2_Forms[];
-extern int g_14ce86c;
+extern int d3_RenderPixelFormat;
 
 char* __cdecl d3_FindTextureByName(const char* name);
 void __cdecl d2_BlitBufferToSurface(int a, int b, int c, int d, int e, int f, int g, int h);
@@ -79,7 +79,7 @@ void __cdecl d2_CaptureFormPageTextures(int slot, char* upperName, char* lowerNa
 		strcpy(form->name1, upperName);
 		upperTex = d3_FindTextureByName(upperName);
 		if (upperTex) {
-			d3_SetTextureFormatAndReload(upperTex, g_14ce86c);
+			d3_SetTextureFormatAndReload(upperTex, d3_RenderPixelFormat);
 			d2_BlitBufferToSurface(0, 0, ((D3_TEXTURE_TL*) upperTex)->f_64, ((D3_TEXTURE_TL*) upperTex)->f_64, ((D3_TEXTURE_TL*) upperTex)->f_50.s32, 0, 0, form->h1);
 		}
 	}
@@ -87,7 +87,7 @@ void __cdecl d2_CaptureFormPageTextures(int slot, char* upperName, char* lowerNa
 		strcpy(form->name2, lowerName);
 		lowerTex = d3_FindTextureByName(lowerName);
 		if (lowerTex) {
-			d3_SetTextureFormatAndReload(lowerTex, g_14ce86c);
+			d3_SetTextureFormatAndReload(lowerTex, d3_RenderPixelFormat);
 			d2_BlitBufferToSurface(0, 0, ((D3_TEXTURE_TL*) lowerTex)->f_64, *(int*) (form->h2 + 8), ((D3_TEXTURE_TL*) lowerTex)->f_50.s32, 0, ((D3_TEXTURE_TL*) upperTex)->f_64, (int) form->h2);
 		}
 	}

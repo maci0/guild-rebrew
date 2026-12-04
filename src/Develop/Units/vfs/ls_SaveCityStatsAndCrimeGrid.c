@@ -3,16 +3,16 @@ extern int g_99f5e4;
 extern int g_99f5e8;
 extern int g_99f5ec;
 extern int g_99f604;
-extern float g_99ec14;
+extern float gm_CityPopulationSlope;
 extern char gm_LastCityPopTime[];
 #include "Develop/client_types.h"
 extern Rec24_99f5a0 gm_DisasterState;
-extern char g_99f6a0[];
+extern char gm_RoundTaxStatHistory[];
 unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
 
 #include "Develop/client_types.h"
 
-extern GRAPH_SAMPLE g_99ec20[16];
+extern GRAPH_SAMPLE gm_CityHistorySamples[16];
 extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
 
 /* ADDRESS: GOLD 0x0051b940 */
@@ -53,7 +53,7 @@ int __cdecl ls_SaveCityStatsAndCrimeGrid(char* fp)
 	if (vfs_fwrite(&g_99f604, 4, 1, fp) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite(&g_99ec14, 4, 1, fp) <= 0) {
+	if (vfs_fwrite(&gm_CityPopulationSlope, 4, 1, fp) <= 0) {
 		return 0;
 	}
 	if (vfs_fwrite((void*) &gm_LastCityPopTime, 4, 1, fp) <= 0) {
@@ -102,35 +102,35 @@ int __cdecl ls_SaveCityStatsAndCrimeGrid(char* fp)
 		return 0;
 	}
 	for (i = 0; i < 16; i++) {
-		if (vfs_fwrite(&g_99ec20[i].a, 4, 1, fp) <= 0) {
+		if (vfs_fwrite(&gm_CityHistorySamples[i].a, 4, 1, fp) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(&g_99ec20[i].b, 4, 1, fp) <= 0) {
+		if (vfs_fwrite(&gm_CityHistorySamples[i].b, 4, 1, fp) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(&g_99ec20[i].c, 4, 1, fp) <= 0) {
+		if (vfs_fwrite(&gm_CityHistorySamples[i].c, 4, 1, fp) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(&g_99ec20[i].d, 4, 1, fp) <= 0) {
+		if (vfs_fwrite(&gm_CityHistorySamples[i].d, 4, 1, fp) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(&g_99ec20[i].e, 4, 1, fp) <= 0) {
+		if (vfs_fwrite(&gm_CityHistorySamples[i].e, 4, 1, fp) <= 0) {
 			return 0;
 		}
 	}
-	if (vfs_fwrite((void*) &g_99f6a0, 0x44, 1, fp) <= 0) {
+	if (vfs_fwrite((void*) &gm_RoundTaxStatHistory, 0x44, 1, fp) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) ((int) &g_99f6a0 + 0x44), 0x44, 1, fp) <= 0) {
+	if (vfs_fwrite((void*) ((int) &gm_RoundTaxStatHistory + 0x44), 0x44, 1, fp) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) ((int) &g_99f6a0 + 0x88), 0x44, 1, fp) <= 0) {
+	if (vfs_fwrite((void*) ((int) &gm_RoundTaxStatHistory + 0x88), 0x44, 1, fp) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) ((int) &g_99f6a0 + 0xcc), 0x44, 1, fp) <= 0) {
+	if (vfs_fwrite((void*) ((int) &gm_RoundTaxStatHistory + 0xcc), 0x44, 1, fp) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) ((int) &g_99f6a0 + 0x110), 0x44, 1, fp) <= 0) {
+	if (vfs_fwrite((void*) ((int) &gm_RoundTaxStatHistory + 0x110), 0x44, 1, fp) <= 0) {
 		return 0;
 	}
 	for (r = 0; r < 8; r++) {

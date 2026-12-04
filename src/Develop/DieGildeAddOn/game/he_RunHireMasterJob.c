@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char g_6a6278[];
-extern char g_675908[];
+extern char str_NACHRICHTEN_HS_03[];
+extern char str_dummy_EINGANG[];
 /*
  * Kugel (ball) packet state machine, one step per frame.
  *
@@ -25,7 +25,7 @@ typedef struct S55cc80Packet {
 } S55cc80Packet;
 #pragma pack(pop)
 #include "Develop/DieGildeAddOn/game/client_data.h"
-extern int g_7746d4;
+extern int d2_BuildingUiRefreshNeeded;
 int __cdecl gm_CompareGameTime(char*, char*);
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 float __cdecl gm_GetHireWage(char*, int, int, int);
@@ -108,7 +108,7 @@ void __cdecl he_RunHireMasterJob(char* self)
 			he_FreeAction(self);
 			return;
 		}
-		g_7746d4 = 1;
+		d2_BuildingUiRefreshNeeded = 1;
 		((HE_ACTION_RECORD*) self)->f_bc = *(int*) (answer + 2);
 		packet = (S55cc80Packet*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) self)->f_10);
 		if (packet == 0) {
@@ -131,7 +131,7 @@ void __cdecl he_RunHireMasterJob(char* self)
 			    *(unsigned char*) ((unsigned long)&gm_SlotTableKindView + (((HE_ACTION_RECORD*) self)->house) * 0x21c) == 7) {
 				io_FormatTextBuffer(buf, 0x1bb1, t, (unsigned int)answer[0], (char*) packet);
 				he_MessageBoxQuickjump(*(int*)((unsigned long)&gm_EntityIdField+(((HE_ACTION_RECORD*) self)->house) * 0x21c), packet->handle, buf, 0, 0x5f2, packet->handle,
-					((HE_ACTION_RECORD*) self)->f_b4.s32, 0, (int) &g_6a6278);
+					((HE_ACTION_RECORD*) self)->f_b4.s32, 0, (int) &str_NACHRICHTEN_HS_03);
 			}
 			cm_RequestTransferCurrencyNoKill(*(int*) (answer + 2), *(int*) ((unsigned long)&gm_EntityIdField + (((HE_ACTION_RECORD*) self)->house) * 0x21c), *&gm_ActiveTownIndex, t);
 			break;
@@ -151,7 +151,7 @@ void __cdecl he_RunHireMasterJob(char* self)
 			t = -1;
 		}
 	send:
-		cm_RequestChrMoveToUniverse(((HE_ACTION_RECORD*) self)->f_bc, ((HE_ACTION_RECORD*) self)->f_10, t, (char*) &g_675908);
+		cm_RequestChrMoveToUniverse(((HE_ACTION_RECORD*) self)->f_bc, ((HE_ACTION_RECORD*) self)->f_10, t, (char*) &str_dummy_EINGANG);
 		for (count = 0; count < 1; count++) {
 			if (((int*) (self + 0xb0))[count] > 0) break;
 		}

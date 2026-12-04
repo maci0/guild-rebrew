@@ -1,5 +1,5 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern char g_677750[];
+extern char str_d3snd_Init[];
 #include <string.h>
 #include "Develop/Units/Msx/client_sound.h"
 
@@ -19,7 +19,7 @@ int __cdecl d3snd_InitSources(int a0)
 		else
 			a0 = d3snd_SourceCount;
 		n = (unsigned int) a0 * 0x54;
-		tp_SoundSources = m_alloc(n, (const char*) &g_677750);
+		tp_SoundSources = m_alloc(n, (const char*) &str_d3snd_Init);
 		if (tp_SoundSources != 0) {
 			a0 = d3snd_SourceCount * 0x54;
 	__asm {

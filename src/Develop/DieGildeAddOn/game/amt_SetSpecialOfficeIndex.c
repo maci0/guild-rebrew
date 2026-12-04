@@ -1,10 +1,10 @@
-extern int g_006f0720; /* 0x006f0720 */
+extern int amt_SelectedSpecialOfficeIdx; /* 0x006f0720 */
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004ad1b0 */
 void __cdecl amt_SetSpecialOfficeIndex(int value)
 {
-    g_006f0720 = value;
+    amt_SelectedSpecialOfficeIdx = value;
 }
 #else
 #if defined(REBREW_GOLDDE)

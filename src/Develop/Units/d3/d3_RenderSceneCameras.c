@@ -4,7 +4,7 @@ extern char str_Pos_6_2f_6_2f_6_2f_Ang_3_2f_3_2f_3_2f_s[57];
 extern char str_Pos_6_2f_6_2f_6_2f_Radius_i_Intensity_i_FallOff[70];
 extern char str_Pos_6_2f_6_2f_6_2f_Ang_3_2f_3_2f_3_2f_Intensity[71];
 extern char str_Pos_6_2f_6_2f_6_2f_Intensity_i_s[44];
-extern int g_1041d0c;
+extern int d3_DebugSelectedNode;
 void __cdecl d3_SetViewport(float, float, float, float, int, int, int, unsigned int, unsigned int);
 int __cdecl d3_SetActiveCamera(int);
 void __cdecl d3_RenderScene(int, int);
@@ -45,14 +45,14 @@ void __cdecl d3_RenderSceneCameras(void)
 		} else {
 			d3_SetViewport(*(unsigned int*) 0x10529e0, *(unsigned int*) 0x10529e4, 0, 0,
 				*(int*) 0x1052a2c, *(int*) 0x1052a30, *(int*) 0x1052a34, *(int*) 0x10529e0, *(int*) 0x10529e4);
-			v4 = g_1041d0c;
-			if (g_1041d0c && *(int*) (g_1041d0c + 0x218) == 3) {
-				v4 = d3_SetActiveCamera(g_1041d0c);
+			v4 = d3_DebugSelectedNode;
+			if (d3_DebugSelectedNode && *(int*) (d3_DebugSelectedNode + 0x218) == 3) {
+				v4 = d3_SetActiveCamera(d3_DebugSelectedNode);
 			}
 			d3_RenderScene(0x17e, *(char*) 0x6b8488);
 			d3_UpdateScene(0x17e, *(char*) 0x6b8488, 1, 1);
 		}
-		p = (int*) g_1041d0c;
+		p = (int*) d3_DebugSelectedNode;
 		if (p) {
 			switch (p[0x86]) {
 			case 0:

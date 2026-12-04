@@ -8,9 +8,9 @@
 #define ALPHA(c) ((unsigned char) ((c) >> 24))
 
 extern unsigned char msx_AudioVolumeSettings[4];
-extern unsigned char g_7766a4[4];
-extern float g_681750;
-extern float g_6819b0;
+extern unsigned char msx_AudioExtraSettings[4];
+extern float d3snd_VoiceVolumeScale;
+extern float msx_MusicFrequency;
 
 void __cdecl SetMasterVolume(int);
 void __cdecl msx_SetAmbientVolume(int);
@@ -24,6 +24,6 @@ void __cdecl msx_ApplyAudioSettings(void)
 	sb_SetMasterVolume((int) (GREEN((*(unsigned long*)msx_AudioVolumeSettings)) * s));
 	SetMasterVolume((BLUE((*(unsigned long*)msx_AudioVolumeSettings)) * s));
 	msx_SetAmbientVolume((GREEN((*(unsigned long*)msx_AudioVolumeSettings)) * s));
-	g_681750 = ALPHA((*(unsigned long*)msx_AudioVolumeSettings)) * (1.0f / 127.0f);
-	g_6819b0 = RED((*(unsigned long*)g_7766a4)) * 0.25f;
+	d3snd_VoiceVolumeScale = ALPHA((*(unsigned long*)msx_AudioVolumeSettings)) * (1.0f / 127.0f);
+	msx_MusicFrequency = RED((*(unsigned long*)msx_AudioExtraSettings)) * 0.25f;
 }

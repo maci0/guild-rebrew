@@ -22,7 +22,7 @@ float __cdecl gm_CalcCrimeReportChance(unsigned short* key)
 		if (rec[0] != 0 && *(unsigned short*) (rec + 0x27) == *key && ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[rec[0]].category == 7) {
 			v = gm_GetBuildingTechEffect(rec, 10, 1);
 			if (v == 0x4b) {
-				return g_662a6c;
+				return flt_0_75;
 			}
 			if (v > best) {
 				best = v;

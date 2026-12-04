@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int* d2_TutorialState;
-extern char g_6a8354[];
-extern char g_6a2f5c[];
+extern char str_tutorial_main[];
+extern char str_Z_s_2[];
 
 void __cdecl d2_CreateActionPopupSlot(int, int, int, char*, int);
 void __cdecl d2_CenterForm(int, int);
@@ -24,7 +24,7 @@ int __cdecl d2_OpenTutorialMainDialog(void)
 	if (*(int*) (o + 0x74) != 0) {
 		return -4;
 	}
-	d2_CreateActionPopupSlot(o, 0, 0, g_6a8354, 0x5ec);
+	d2_CreateActionPopupSlot(o, 0, 0, str_tutorial_main, 0x5ec);
 	v = *(int*) (d2_TutorialState[7] + 0x74);
 	if (v == 0) {
 		return -1;
@@ -34,6 +34,6 @@ int __cdecl d2_OpenTutorialMainDialog(void)
 	d2_SetForm(*(int*) (*(int*) (d2_TutorialState[7] + 0x74) + 8), 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(*(int*) (*(int*) (d2_TutorialState[7] + 0x74) + 8), 3);
-	d2_TutorialState[8] = d2_GetWindowListItem(*(int*) (*(int*) (d2_TutorialState[7] + 0x74) + 8), 3, io_AppendText(g_6a2f5c, 0x7d));
+	d2_TutorialState[8] = d2_GetWindowListItem(*(int*) (*(int*) (d2_TutorialState[7] + 0x74) + 8), 3, io_AppendText(str_Z_s_2, 0x7d));
 	return 0;
 }

@@ -26,7 +26,7 @@ extern char* g_14b58f0;
 extern char* g_14b58f4;
 extern char* g_14b5f04;
 char str_fmt_s[] = "%s";
-extern char g_6a93c0[];
+extern char str_Locations_Domizil_Alchemistry3[];
 
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -44,7 +44,6 @@ typedef struct D2_WIN {
 	short width;
 	char pad0a[0x3c4 - 0x0a];
 } D2_WIN;
-#define d2_Controls g_00f8f080
 #endif
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
@@ -92,7 +91,7 @@ void __cdecl d2_RunAlchemistryWorkshopDialog(char* e)
 	stamp = gm_GameTicks;
 	d2_DialogButtonAction = -1;
 	memset(ids, -1, 0x24);
-	ids[0] = d2_LoadForm(0, 0, g_6a93c0);
+	ids[0] = d2_LoadForm(0, 0, str_Locations_Domizil_Alchemistry3);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(ids[0]);
 	d2_SetForm(ids[0], 0);
@@ -117,7 +116,7 @@ void __cdecl d2_RunAlchemistryWorkshopDialog(char* e)
 	d2_AddElementToWindow(((D2_WIN*) d2_CurrentWindow)->width / 2 - 0x16, 0x20, *(int*) (data + 0x18c), ids[1]);
 	ids[2] = d2_AddWindowValueGauge((((D2_WIN*) d2_CurrentWindow)->width - 0x32) / 2, 0x55, 0x32, 0, 0x64, 0x75, 0x42, d2_CurrentWindowId);
 	d2_SetElementValue(ids[2], 0, 0x64, (int) (*(float*) (src + 1) * 100.0f));
-	io_FormatTextBuffer(buf, g_68b3f8, data + 0x30, data + 0x40);
+	io_FormatTextBuffer(buf, str_s_s, data + 0x30, data + 0x40);
 	item = d2_ShowTxt(0, 0, buf, ids[1]);
 	((D2_CONTROL_TL*)d2_Controls)[item].width = ((D2_WIN*)d2_Windows)[ids[1]].width;
 	((D2_CONTROL_TL*)d2_Controls)[item].value_06c = 1;
@@ -191,7 +190,7 @@ void __cdecl d2_RunAlchemistryWorkshopDialog(char* e)
 			d2_AddElementToWindow(((D2_WIN*) d2_CurrentWindow)->width / 2 - 0x16, 0x20, *(int*) (data + 0x18c), ids[1]);
 			ids[2] = d2_AddWindowValueGauge((((D2_WIN*) d2_CurrentWindow)->width - 0x32) / 2, 0x55, 0x32, 0, 0x64, 0x75, 0x42, d2_CurrentWindowId);
 			d2_SetElementValue(ids[2], 0, 0x64, (int) (*(float*) (src + 1) * 100.0f));
-			io_FormatTextBuffer(buf, g_68b3f8, data + 0x30, data + 0x40);
+			io_FormatTextBuffer(buf, str_s_s, data + 0x30, data + 0x40);
 #if defined(REBREW_GOLD)
 			item = d2_ShowTxt(0, 0, buf, ids[1]);
 			((D2_CONTROL_TL*)d2_Controls)[item].width = ((D2_WIN*)d2_Windows)[ids[1]].width;

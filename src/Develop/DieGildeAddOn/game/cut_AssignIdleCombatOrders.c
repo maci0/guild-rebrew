@@ -27,16 +27,16 @@ void __cdecl cut_AssignIdleCombatOrders(char* team)
 	ent2c* unitSlot;
 
 	teamSlot = 0;
-	for (i = 0; i < ((unsigned char*)g_772eb4)[0x30]; i++) {
-		if (*(int*) (((unsigned char*)g_772eb4) + 0x34 + i * 4) == *(int*) (team + 4)) {
+	for (i = 0; i < ((unsigned char*)cut_ActiveBattleContext)[0x30]; i++) {
+		if (*(int*) (((unsigned char*)cut_ActiveBattleContext) + 0x34 + i * 4) == *(int*) (team + 4)) {
 			teamSlot = cut_ParticipantSlots + i * 0x35c;
 			break;
 		}
 	}
 	if (team == ((char*)cut_CombatDefenderEntity))
-		base = (int*) (((unsigned char*)g_772eb4) + 0xc0);
+		base = (int*) (((unsigned char*)cut_ActiveBattleContext) + 0xc0);
 	else
-		base = (int*) (((unsigned char*)g_772eb4) + 0x80);
+		base = (int*) (((unsigned char*)cut_ActiveBattleContext) + 0x80);
 	for (i = 0; i < 16; i++) {
 		if (base[i] == -1)
 			continue;

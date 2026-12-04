@@ -40,7 +40,7 @@ extern int io_RightButtonReleased;
 extern unsigned char gm_ClientModeFlags;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/client_types.h"
-extern D2_ITEM_BUTTON g_776c60[6];
+extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 extern char* d2_InventoryPanelEntity;
 extern unsigned char gm_ActiveTownIndex;
 
@@ -109,9 +109,9 @@ int __cdecl d2_ConfirmUseObjekt(unsigned short* item)
 					d2_SetFormVisibility(dlg, 0);
 					if (d2_ShowModalMessageBox(text, 1) != 0) {
 						for (i = 0; i < 6; i++) {
-							if (((Btn*)g_776c60)[i].item != 0 && (id = d2_GetControlValue(((Btn*)g_776c60)[i].btn)) != 0) {
-								cm_SendSellObjekt(-1, ((Player*)d2_InventoryPanelEntity)->handle, *((Btn*)g_776c60)[i].item, id, gm_ActiveTownIndex, 0);
-								d2_SetElementValue(((Btn*)g_776c60)[i].btn, 0, 0x3e7, 0);
+							if (((Btn*)d2_InventoryItemButtons)[i].item != 0 && (id = d2_GetControlValue(((Btn*)d2_InventoryItemButtons)[i].btn)) != 0) {
+								cm_SendSellObjekt(-1, ((Player*)d2_InventoryPanelEntity)->handle, *((Btn*)d2_InventoryItemButtons)[i].item, id, gm_ActiveTownIndex, 0);
+								d2_SetElementValue(((Btn*)d2_InventoryItemButtons)[i].btn, 0, 0x3e7, 0);
 							}
 						}
 						ResetDisplayCounters();

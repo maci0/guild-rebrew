@@ -15,7 +15,9 @@ typedef struct {
 
 extern char* d2_CurrentWindow;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern char str_empty[];
 
 char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);

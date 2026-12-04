@@ -1,8 +1,8 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_draw_part_tl.h"
-extern int g_6b8050;
+extern int d3_FrameUpdatedObjectCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_662a34;
+extern float flt_0_125;
 
 int __cdecl d3_SelectObjectLod(unsigned int a0);
 void __cdecl d3_UpdateObjectCameraTransform(unsigned int a0, char* a1, int a2);
@@ -23,7 +23,7 @@ unsigned char __cdecl d3_UpdateSceneObjectLodAndBounds(char* o)
 	int i;
 
 	result = *(unsigned char*) &o | 0x40;
-	g_6b8050 = g_6b8050 + 1;
+	d3_FrameUpdatedObjectCount = d3_FrameUpdatedObjectCount + 1;
 	transformObject = d3_SelectObjectLod((unsigned int) o);
 	if (transformObject != 0) {
 		d3_FrameFaceCount = d3_FrameFaceCount + ((D3_DRAW_PART_TL*) transformObject)->f_314;
@@ -33,7 +33,7 @@ unsigned char __cdecl d3_UpdateSceneObjectLodAndBounds(char* o)
 		sel = (*(unsigned char*) (o + 0x214) >> 2) & 1;
 		flags = (((sel & 1) << 3) ^ (*(unsigned char*) (o + 0x214) & 0xf3));
 		*(unsigned char*) (o + 0x214) = flags;
-		if (*(int*) (p + 0xb0) == g_6b8008) {
+		if (*(int*) (p + 0xb0) == d3_CurrentTick) {
 			anim = (*(unsigned char*) (p + 0x163d) | 0x40);
 			*(unsigned char*) (p + 0x163d) = anim;
 			return anim;

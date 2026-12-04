@@ -1,8 +1,8 @@
 
 
 
-extern char g_6a9288[];
-extern char g_6a9274[];
+extern char str_FTInitMainOutro[];
+extern char str_TUTORIAL_MAIN_OUTRO[];
 
 int* __cdecl m_alloc(int size, char* tag);
 void __cdecl d2_FreeTutorialNodes(int);
@@ -15,7 +15,7 @@ int* __cdecl d2_InitTutorialMainOutro(void)
 	char* fdest;
 	int flen;
 
-	p = m_alloc(0x74, g_6a9288);
+	p = m_alloc(0x74, str_FTInitMainOutro);
 	fdest = (char*) p;
 	if (p == 0) {
 		d2_FreeTutorialNodes(0);
@@ -53,7 +53,7 @@ int* __cdecl d2_InitTutorialMainOutro(void)
 	p[1] = 0x4f555452;
 	p[2] = 5;
 	p[3] = 0x3f27;
-	p[4] = (int) g_6a9274;
+	p[4] = (int) str_TUTORIAL_MAIN_OUTRO;
 	p[0xb] = -1;
 	p[0x12] = 0xb;
 	p[0x1a] = -9;

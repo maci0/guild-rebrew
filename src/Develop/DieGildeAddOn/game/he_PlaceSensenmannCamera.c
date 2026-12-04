@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char d3_UnitAxisVectors[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_665ea0;
+extern float flt_80_0;
 
 void __cdecl d3_SelectSceneContext(int, int);
 int __cdecl gm_ResolveEntityById(int*, int, int, int);
@@ -68,7 +68,7 @@ unsigned int __cdecl he_PlaceSensenmannCamera(HE_ACTION_RECORD* eventRecord)
 	d3_TransformPoint(view, view + 0x4c, from);
 
 	from[1] = from[1] + *(float*) (*(char**) (*(char**) (ent->f_61.p + 0x1cc) + he_VIEW_RENDER_OFFSET) + 0x1d4);
-	from[1] = from[1] + g_665ea0;
+	from[1] = from[1] + flt_80_0;
 
 	d3_TransformPoint(eventRecord->f_c8.p, eventRecord->f_c8.p + 0x4c, to);
 	delta[0] = from[0] - to[0];

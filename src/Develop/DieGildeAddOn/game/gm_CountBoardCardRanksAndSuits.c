@@ -5,7 +5,7 @@ void __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char k, int
 #include "Develop/client_types.h"
 typedef Card_1007ce0 Card;
 
-extern Card_1007ce0 g_1007ce0[24];
+extern Card_1007ce0 gm_CardGameSlots[24];
 
 /* ADDRESS: GOLDTL 0x004a7f90 */
 /* ADDRESS: GOLDDE 0x004962e0 */
@@ -16,10 +16,10 @@ void __cdecl gm_CountBoardCardRanksAndSuits(int* h, int* rank_n, int* rank, int*
 	int n;
 	int i;
 
-	n = ((unsigned char*)g_1007cd4)[0xb5];
+	n = ((unsigned char*)gm_CardGameState)[0xb5];
 	for (i = 2; i < n; i++) {
-		suits[g_1007ce0[h[i + 2]].suit]++;
-		ranks[g_1007ce0[h[i + 2]].rank]++;
+		suits[gm_CardGameSlots[h[i + 2]].suit]++;
+		ranks[gm_CardGameSlots[h[i + 2]].rank]++;
 	}
 	*rank_n = ranks[0];
 	*rank = 0;

@@ -13,12 +13,12 @@ extern char* d2_VisitedBuilding;
 extern char* d2_InteriorBuilding;
 extern char* sv_SelectedBuilding;
 extern int tp_d2_ActiveHudSlot;
-extern char g_7749e8;
+extern char d2_UiActionModalActive;
 extern unsigned char gm_ClientModeFlags;
-extern char* g_7747b8;
-extern int g_100f884;
-extern int g_14ce8d8;
-extern int g_6b5c8c;
+extern char* d3snd_SystemSampleBank;
+extern int he_ActivePromptActorId;
+extern int io_LeftButtonPressed;
+extern int io_MessageBoxClickPending;
 extern pos14_7f4c00 gm_GameTime;
 extern Slot7f4ca2 gm_SlotTableKindView[768];
 extern int gm_EntityIdField;
@@ -122,7 +122,7 @@ done:
         d2_SetForm(*(int*) (*(int*) (e + 0x74) + 8), 0);
         io_AppendText((int) str_fmt_s, *(int*) (e + 0x7c));
         if (gm_InWorldHud != 2)
-            sb_PlayVoice((int) g_7747b8, "NeueMessage_s_01", 1, 0x3f, 0x7f, 0, 0);
+            sb_PlayVoice((int) d3snd_SystemSampleBank, "NeueMessage_s_01", 1, 0x3f, 0x7f, 0, 0);
         if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 8)
             d2_HighlightSelectedControl(*(int*) (e + 0x74));
         if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 0x10) {
@@ -174,14 +174,14 @@ done:
 tail:
         if (*(int*) (e + 0x74) == 0)
             return;
-        if (g_100f884 != *(int*) (*(int*) (e + 0x74) + 8)) {
-            if (!g_7749e8)
+        if (he_ActivePromptActorId != *(int*) (*(int*) (e + 0x74) + 8)) {
+            if (!d2_UiActionModalActive)
                 return;
             if (tp_d2_ActiveHudSlot != *(int*) (e + 0x74))
                 return;
         }
         if (d2_DialogButtonAction == -1) {
-            if (!g_7749e8)
+            if (!d2_UiActionModalActive)
                 return;
             if (tp_d2_ActiveHudSlot != *(int*) (e + 0x74))
                 return;
@@ -191,7 +191,7 @@ tail:
             if (d2_DialogButtonAction == 1)
                 goto body1;
 test_dl:
-            if (!g_7749e8)
+            if (!d2_UiActionModalActive)
                 goto exit_a;
 body1:
             {
@@ -220,14 +220,14 @@ body1:
                         *(int*) &tb_TimerPaused = 0;
                 }
             }
-            if (g_14ce8d8 != 0) {
-                g_6b5c8c = 1;
+            if (io_LeftButtonPressed != 0) {
+                io_MessageBoxClickPending = 1;
                 io_ClearInputState();
             }
             d2_CloseActionPopup(e);
             he_FreeAction(e);
 exit_a:
-            g_7749e8 = 0;
+            d2_UiActionModalActive = 0;
             return;
         } else {
             if (((HE_ACTION_RECORD*) e)->f_f0.u8 & 4) {
@@ -251,8 +251,8 @@ exit_a:
                 if (!(*&gm_ClientModeFlags & 4))
                     *(int*) &tb_TimerPaused = 0;
             }
-            if (g_14ce8d8 != 0) {
-                g_6b5c8c = 1;
+            if (io_LeftButtonPressed != 0) {
+                io_MessageBoxClickPending = 1;
                 io_ClearInputState();
             }
             goto exit_b;

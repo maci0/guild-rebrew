@@ -1,10 +1,10 @@
-extern void* g_6b5c5c;
+extern void* ch_PathGridMap;
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
 #if defined(REBREW_GOLD)
 /* Native Gold loads the current character-grid pointer from63108c. */
-#define g_6b5c5c (*(void**)0x63108c)
+#define ch_PathGridMap (*(void**)0x63108c)
 #endif
 
 
@@ -25,12 +25,12 @@ int __cdecl ch_CollectCharacterOccupiedCells(int a0, char* a1, int* a2)
 	c = *(int**) (a1 + 0x124);
 	b = *(char**) (a1 + 0x128);
 	if (c != 0) {
-		ch_WorldToGridCoordinates((float*) g_6b5c5c,
+		ch_WorldToGridCoordinates((float*) ch_PathGridMap,
 			(float*) ((char*) (*c) + 0x4c), p, p + 1);
 		p[2] = 8;
 		p += 3;
 	}
-	ch_WorldToGridCoordinates((float*) g_6b5c5c, (float*) (*(char**) (a1 + 0x34) + 0x4c), (int*) &a2, (int*) &a1);
+	ch_WorldToGridCoordinates((float*) ch_PathGridMap, (float*) (*(char**) (a1 + 0x34) + 0x4c), (int*) &a2, (int*) &a1);
 	p[0] = (int) a2;
 	p[1] = (int) a1;
 	p[2] = 1;
@@ -41,7 +41,7 @@ int __cdecl ch_CollectCharacterOccupiedCells(int a0, char* a1, int* a2)
 		end = n + (c != 0 ? 2 : 1);
 		while (n < end && n < *(int*) (b + 0xf0)) {
 			s = (unsigned char*) (*(int*) (b + 0xf4) + n * 2);
-			ch_ConvertGridPointToCharacterGrid(a0, s[0], s[1], (int) g_6b5c5c, (int) p, (int) (p + 1));
+			ch_ConvertGridPointToCharacterGrid(a0, s[0], s[1], (int) ch_PathGridMap, (int) p, (int) (p + 1));
 			p[2] = 2;
 			p += 3;
 			n++;

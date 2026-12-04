@@ -3,13 +3,13 @@
 
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_6819b0;
+extern float msx_MusicFrequency;
 extern float flt_0_0;
 
 
 void __cdecl msx_PlayOrFadeTrack(char* snd)
 {
-	if (msx_MusicEnabled != 0 && g_6819b0 != flt_0_0) {
+	if (msx_MusicEnabled != 0 && msx_MusicFrequency != flt_0_0) {
 		if (snd != 0) {
 			if (tp_msx_CurrentTrack != 0)
 				msx_StopTrack(tp_msx_CurrentTrack, 1);

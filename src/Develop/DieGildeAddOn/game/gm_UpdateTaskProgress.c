@@ -20,7 +20,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int cut_CombatCancelledEntity;		/* 0x00772ea4 */
-extern int d3_ActiveScene, g_68b79c, cut_ActivePlayerEntity; extern double dbl_0_01, g_664128; extern float g_664144;
+extern int d3_ActiveScene, cut_CombatActive, cut_ActivePlayerEntity; extern double dbl_0_01, dbl_0_9; extern float flt_1_25;
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 int __cdecl cm_GetCommandStatus(int);
 int __cdecl cm_SendCutCommand55(void*, int, void*);
@@ -301,8 +301,8 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 					p->f20 = v24;
 					if (v24 && *(int*)(obj + 0x16c)
 					    && gm_HasActiveSpecialObject((void*)*(int*)(obj + 0x16c), 0x2b9))
-						p->f24 = (p->f24 * g_664144);
-					if (*(int*)(cut_ActivePlayerEntity + 4) == g_68b79c
+						p->f24 = (p->f24 * flt_1_25);
+					if (*(int*)(cut_ActivePlayerEntity + 4) == cut_CombatActive
 					    && ent->f_58 == 0 && tgt) {
 						n = *((unsigned char*)*(int*)ADDR_772EB4 + 0x30);
 						v80 = 0;
@@ -362,7 +362,7 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 				if (gm_FindBestBalancedTile(obj, p->f14, p->f18,
 					(ent->f_c
 					/ *(float*)(base + 0x10)
-					* g_664128), &v10, &v14))
+					* dbl_0_9), &v10, &v14))
 					p->timer = cm_RequestChTalkAction((char*)ent34(obj),
 					    v10, v14, 0);
 			}

@@ -10,7 +10,7 @@ typedef struct
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 extern Win_1015f40 d2_Windows[0x60];
-extern int g_77259c;
+extern int d2_OpenWindowCount;
 
 void __cdecl d2_DestroyElement(int id);
 void __cdecl m_FreeTracked(int p);
@@ -58,6 +58,6 @@ int __cdecl d2_DestroyWindow(int win)
 	memset(w, 0, sizeof(fcn_0046f390_Win));
 	w->i[0] = win;
 	w->i[0x3c0 / 4] = -1;
-	g_77259c--;
+	d2_OpenWindowCount--;
 	return 1;
 }

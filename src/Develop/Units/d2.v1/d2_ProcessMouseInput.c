@@ -18,7 +18,7 @@ SOUND_VOICE* __cdecl sb_PlayVoice(char* bank, const char* name, int loop, int pa
 
 #define MOUSE_RECT_TABLE ((MouseRect*) 0xf8a680)
 #define MOUSE_RADIO ((D2_RADIO_GROUP*) 0xfa5aa4)
-#define MOUSE_CONTROL(i) (((D2_CONTROL_GOLD*) g_00f8f080)[i])
+#define MOUSE_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
 #define MOUSE_WINDOW(i) (((GOLD_GUI_WINDOW*) 0xf8f120)[i])
 #define MOUSE_CHILDREN(w) ((w).list)
 #define MOUSE_CONTROL_TOGGLE(s) ((s).value_028)
@@ -52,23 +52,23 @@ SOUND_VOICE* __cdecl sb_PlayVoice(char* bank, const char* name, int loop, int pa
 #include "Develop/Units/d2.v1/g_100f200.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/d2_win.h"
-extern int io_PolledCursorState[]; extern short io_PolledCursorY; extern char g_67d908[];
+extern int io_PolledCursorState[]; extern short io_PolledCursorY; extern char str_MausclickLinks_s_01[];
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
 extern D2_RADIO_GROUP g_102cbc4[8];
-extern Slot100f200 g_100f200[];
+extern Slot100f200 d2_HudRectSlots[];
 /* Refreshes the current selection/building view state. */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_100f890;
-extern int g_100f800;
-extern int g_67d388;
-extern int g_6b5c8c;
-extern int g_772578;
-extern int g_100f84c;
-extern int g_100f1d0;
+extern int d2_HoveredControlId;
+extern int d2_MouseChildIndex;
+extern int d2_HitWindowResult;
+extern int io_MessageBoxClickPending;
+extern int d2_MouseSoundBank;
+extern int d2_MousePreviousButton;
+extern int d2_MousePressedChildId;
 extern int tp_d2_HoveredControl;
-extern int g_67d8d0;
+extern int d2_MousePressedRectId;
 
 void __cdecl d2_UpdateSelectedControl(void);
 void __cdecl sb_PlayVoice(int handle, char* text, int a, int b, int c, int d, int e);
@@ -77,7 +77,7 @@ void __cdecl d2_WindowScrollChangedNoop(int index);
 
 typedef Slot100f200 MouseRect;
 
-#define MOUSE_RECT_TABLE g_100f200
+#define MOUSE_RECT_TABLE d2_HudRectSlots
 #define MOUSE_RADIO g_102cbc4
 #define MOUSE_CONTROL(i) (((D2_CONTROL_TL*) d2_Controls)[i])
 #define MOUSE_WINDOW(i) (((D2_WIN*) d2_Windows)[i])
@@ -90,24 +90,24 @@ typedef Slot100f200 MouseRect;
 #define MOUSE_SCROLL_CHANGED d2_WindowScrollChangedNoop
 #define MOUSE_X (d2_MouseX)
 #define MOUSE_Y (d2_MouseY)
-#define MOUSE_ACTION (g_100f890)
-#define MOUSE_HIT_WINDOW (g_67d388)
+#define MOUSE_ACTION (d2_HoveredControlId)
+#define MOUSE_HIT_WINDOW (d2_HitWindowResult)
 #define MOUSE_WINDOW_ID (d2_HoveredWindow)
-#define MOUSE_CHILD_INDEX (g_100f800)
+#define MOUSE_CHILD_INDEX (d2_MouseChildIndex)
 #define MOUSE_CONTROL_ID (d2_CurrentElementId)
-#define MOUSE_CLICK (g_14ce8d8)
-#define MOUSE_DOWN (g_14ce8d0)
+#define MOUSE_CLICK (io_LeftButtonPressed)
+#define MOUSE_DOWN (io_LeftButtonHeld)
 #define MOUSE_BUTTON (d2_DialogButtonAction)
-#define MOUSE_HANDLED (g_6b5c8c)
-#define MOUSE_FORM_ID (g_100f884)
-#define MOUSE_SOUND_BANK (g_772578)
-#define MOUSE_CLICK_SOUND (g_67d908)
+#define MOUSE_HANDLED (io_MessageBoxClickPending)
+#define MOUSE_FORM_ID (he_ActivePromptActorId)
+#define MOUSE_SOUND_BANK (d2_MouseSoundBank)
+#define MOUSE_CLICK_SOUND (str_MausclickLinks_s_01)
 #define MOUSE_ALTERNATE_SOUND ((char*) 0x67d8f0)
-#define MOUSE_PREVIOUS_BUTTON (g_100f84c)
-#define MOUSE_PRESSED_CHILD (g_100f1d0)
+#define MOUSE_PREVIOUS_BUTTON (d2_MousePreviousButton)
+#define MOUSE_PRESSED_CHILD (d2_MousePressedChildId)
 #define MOUSE_HOVERED_CONTROL (tp_d2_HoveredControl)
-#define MOUSE_PRESSED_RECT (g_67d8d0)
-#define MOUSE_HOVERED_RECT (g_67d8d4)
+#define MOUSE_PRESSED_RECT (d2_MousePressedRectId)
+#define MOUSE_HOVERED_RECT (sv_ActiveSceneDialogId)
 #define MOUSE_FONT_HEIGHT (d2_FontHeight)
 #endif
 
@@ -126,7 +126,7 @@ void __cdecl d2_ProcessMouseInput(void)
 	MouseRect* rect;
 
 #if !defined(REBREW_GOLD)
-	if (g_6772c4 != 0) {
+	if (CursorOsBypass != 0) {
 		MOUSE_X = *(short*) io_PolledCursorState;
 		MOUSE_Y = io_PolledCursorY;
 	}

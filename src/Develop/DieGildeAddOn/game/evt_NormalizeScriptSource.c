@@ -1,6 +1,6 @@
 #include <string.h>
 
-extern char g_6792a8[];
+extern char str_comment_end[];
 
 
 /* ADDRESS: GOLD 0x004282a0 */
@@ -36,7 +36,7 @@ int __cdecl evt_NormalizeScriptSource(char* src, char* dst, int* lines)
 			break;
 		case '/':
 			if (dst[i + 1] == '*') {
-				q = strstr(dst + i + 1, g_6792a8);
+				q = strstr(dst + i + 1, str_comment_end);
 				if (q != 0) {
 					memset(dst + i, ' ', q - (dst + i) + 2);
 				}

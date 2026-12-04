@@ -2,8 +2,8 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern char g_675908[];
-extern char g_6753fc[];
+extern char str_dummy_EINGANG[];
+extern char str_bewegung_gehen[];
 
 char* __cdecl gm_LookupEntityRecordById(int id);
 char* __cdecl gm_StartFilteredEntitySearch(int mode, int kind, int type);
@@ -58,13 +58,13 @@ char* __cdecl init_SpawnBuildingCharacter(int id, int type, int sub, int x, int 
 		if (m != 0) {
 			ch_SpawnEntityCharacter((char *) o, h, x, y, 0, m);
 		} else {
-			ch_SpawnEntityCharacter((char *) o, h, x, y, 0, g_675908);
+			ch_SpawnEntityCharacter((char *) o, h, x, y, 0, str_dummy_EINGANG);
 		}
 	} else {
 		ch_SpawnEntityCharacter((char *) o, h, 0, 0, ((BUILDING_RECORD*) b)->f_61.s32, str_dummy_TUER);
 	}
 	if (o->f_184.p != 0) {
-		ch_PreloadCharacterMotions(o->f_184.p, 1, g_6753fc);
+		ch_PreloadCharacterMotions(o->f_184.p, 1, str_bewegung_gehen);
 	}
 	d3_SelectSceneContext(old, 1);
 	if (o->f_184.p == 0) {

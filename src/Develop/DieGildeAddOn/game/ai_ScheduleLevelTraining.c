@@ -24,7 +24,7 @@ typedef struct AI_LEVEL_TRAINING_MSG {
 	char pad64[0x94];
 } AI_LEVEL_TRAINING_MSG;                /* SIZE 0xf8 */
 
-extern float g_664150;
+extern float flt_0_015;
 extern char gm_SlotTableKindView[1];
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(unsigned int);
@@ -112,10 +112,10 @@ void __cdecl ai_ScheduleLevelTraining(void)
 					rec -= 2;
 					v6 = gm_MapEntityStatRange(rec[0x164]);
 					v28 = gm_CalcPersonWealth(*(unsigned short*) rec);
-					v29 = ((float) v28 * g_664150);
+					v29 = ((float) v28 * flt_0_015);
 					v8 = gm_MapEntityStatRange(e0->age.u8);
 					v28 = gm_CalcPersonWealth(e0->entity_index.u16);
-					v7 = ((float) v28 * g_664150);
+					v7 = ((float) v28 * flt_0_015);
 					if (v6 && !v8) {
 						chosen = rec;
 						stat = v29;

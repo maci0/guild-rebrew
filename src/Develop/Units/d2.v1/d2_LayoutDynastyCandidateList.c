@@ -4,7 +4,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
-#define DYNASTY_WINDOWS g_f8f120
+#define DYNASTY_WINDOWS d2_Windows
 #define DYNASTY_TITLE (*(int*)0x0143fc00)
 #define DYNASTY_LABELS ((int*)0x0143fc04)
 #else
@@ -25,7 +25,9 @@ typedef struct
 } Item;
 // SIZE 0x38
 
+#ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
+#endif
 extern int g_14aad60;
 extern int g_14aad64[];
 
@@ -55,8 +57,8 @@ int __cdecl d2_LayoutDynastyCandidateList(int a1, int a2, int a3, unsigned int n
 	}
 	d2_EnableDialogItems(n, items);
 #if defined(REBREW_GOLD)
-	g_f8f120[d2_CurrentWindowId].scroll = y;
-	g_f8f120[d2_CurrentWindowId].step = 0x70;
+	d2_Windows[d2_CurrentWindowId].scroll = y;
+	d2_Windows[d2_CurrentWindowId].step = 0x70;
 #else
 	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x21c] = y;
 	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x238] = 0x70;

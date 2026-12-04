@@ -3,22 +3,22 @@
 
 extern int d3_TextureBank;
 extern int g_662ea8[];
-extern double g_662958;
-extern double g_662cd8;
-extern double g_662cd0;
-extern double g_662cc8;
-extern double g_662cc0;
-extern double g_662cb8;
-extern double g_662cb0;
+extern double dbl_two_pi;
+extern double dbl_2_7;
+extern double dbl_2_4;
+extern double dbl_pi;
+extern double dbl_2_5;
+extern double dbl_2_2;
+extern double dbl_2_6;
 
 int __cdecl d3_FindTextureVariant(int, int);
 
 #if defined(REBREW_GOLD)
 char* __cdecl d3_FindTextureFrame(int, char);
 #define g_662ea8 ((unsigned int*)0x5ebc60)
-#define g_662cd0 (*(double*)0x5ebb08)
-#define g_662cc0 (*(double*)0x5ebaf8)
-#define g_662cb0 (*(double*)0x5ebae8)
+#define dbl_2_4 (*(double*)0x5ebb08)
+#define dbl_2_5 (*(double*)0x5ebaf8)
+#define dbl_2_6 (*(double*)0x5ebae8)
 #define d3_FindTextureVariant(index, frame) ((int)d3_FindTextureFrame((index), (char)(frame)))
 #define FLOOR_TEXTURE_FRAME_COUNT 0x70
 #define FLOOR_TEXTURE_FRAME_RATE 0x72
@@ -67,9 +67,9 @@ void __cdecl d3_UpdateAnimatedFloorMaterials(unsigned int time, unsigned int cou
 				di = i;
 				o = (float*) (matList + 0x38 + ((i & 3) + (i >> 2) * 4) * 0x10);
 				t[0] = sin((cos(2.7 * di) * 6.2831854820251465 + *(float*) (matList + 0x138)) + di);
-				t[1] = cos((sin(3.1415927410125732 - g_662cd0 * di) * 6.2831854820251465 + *(float*) (matList + 0x13c)) + di);
-				t[2] = sin(di - cos(g_662cc0 * di) * 6.2831854820251465 + *(float*) (matList + 0x140) + 2.2);
-				t[3] = cos(di - sin(g_662cb0 * di + 3.1415927410125732) * 6.2831854820251465 + *(float*) (matList + 0x144) + 4.0);
+				t[1] = cos((sin(3.1415927410125732 - dbl_2_4 * di) * 6.2831854820251465 + *(float*) (matList + 0x13c)) + di);
+				t[2] = sin(di - cos(dbl_2_5 * di) * 6.2831854820251465 + *(float*) (matList + 0x140) + 2.2);
+				t[3] = cos(di - sin(dbl_2_6 * di + 3.1415927410125732) * 6.2831854820251465 + *(float*) (matList + 0x144) + 4.0);
 				o[0] = t[0] * *(float*) (matList + 0x28);
 				o[1] = t[1] * *(float*) (matList + 0x2c);
 				o[2] = t[2] * *(float*) (matList + 0x30);

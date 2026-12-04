@@ -2,7 +2,7 @@
 #include <math.h>
 #include <stdlib.h>
 
-extern float g_6652d8[];
+extern float g_output_share[];
 
 int __cdecl gm_CalcPersonWealth(unsigned short raw_idx);
 int __cdecl gm_AmountToUnits(int a, unsigned char k);
@@ -37,6 +37,6 @@ int __cdecl gv_CalcGravePrice(int handle, int value, int mode, int flag, int* ou
 		v = bright * (v * 0.75f);
 	}
 	r = gm_ConvertUnitsToAmount(v, gm_ActiveTownIndex);
-	*out = (r * g_6652d8[mode]);
+	*out = (r * g_output_share[mode]);
 	return r;
 }

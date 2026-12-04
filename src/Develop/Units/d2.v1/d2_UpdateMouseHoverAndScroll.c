@@ -17,7 +17,7 @@ int __cdecl d2_SetCurrentFont(int idx);
 #define HOVER_DOWN(w) ((w)->child[0])
 #define HOVER_SCROLL(w) (*(int*) ((char*) (w) + 0x250))
 #define HOVER_SCROLL_LIMIT(w) (*((unsigned char*) (w) + 0x260))
-#define HOVER_CONTROL_WINDOW(i) (((D2_CONTROL_GOLD*) g_00f8f080)[i].value_1e0)
+#define HOVER_CONTROL_WINDOW(i) (((D2_CONTROL_GOLD*) d2_Controls)[i].value_1e0)
 #define HOVER_BUTTON (*(int*) 0x14673a8)
 #define HOVER_CURRENT (*(int*) 0xf8aacc)
 #define HOVER_PREVIOUS (*(int*) 0xf8ab64)
@@ -70,24 +70,24 @@ typedef struct Slot {
 } Slot;
 // SIZE 0x2f4
 
-extern int g_100f890;
-extern int g_100f944;
+extern int d2_HoveredControlId;
+extern int d2_HoverPreviousControlId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_67d8e0;
-extern int g_67d8e4;
-extern volatile int g_6b7fb0;
-extern int g_100f888;
-extern int g_100f1c8;
-extern int g_7725d8;
-extern int g_100f1c0;
-extern int g_100f1c4;
+extern int d2_HoverAnchorX;
+extern int d2_HoverAnchorY;
+extern volatile int tb_AnimationTicks;
+extern int d2_HoverLatchedFlag;
+extern int d2_HoverStartTime;
+extern int d2_HoverPendingFlag;
+extern int d2_HoverPreviousX;
+extern int d2_HoverPreviousY;
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern int tp_d2_SelectedControl;
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int g_67d38c;
-extern int g_14ce900;
-extern int g_14ce904;
+extern int d2_HoverWheelWindow;
+extern int io_MouseWheelUp;
+extern int io_MouseWheelDown;
 
 void __cdecl io_ClearInputButtonFlags(unsigned char mask);
 char* __cdecl d2_SelectFont(int idx);
@@ -104,26 +104,26 @@ char* __cdecl d2_SelectFont(int idx);
 #define HOVER_SCROLL_LIMIT(w) ((w)->scroll_max)
 #define HOVER_CONTROL_WINDOW(i) (*(int*) &((D2_CONTROL_TL*) d2_Controls)[i].value_1f0)
 #define HOVER_BUTTON btn
-#define HOVER_CURRENT g_100f890
-#define HOVER_PREVIOUS g_100f944
+#define HOVER_CURRENT d2_HoveredControlId
+#define HOVER_PREVIOUS d2_HoverPreviousControlId
 #define HOVER_MOUSE_X d2_MouseX
 #define HOVER_MOUSE_Y d2_MouseY
-#define HOVER_ANCHOR_X g_67d8e0
-#define HOVER_ANCHOR_Y g_67d8e4
-#define HOVER_MODE g_14ce8d0
-#define HOVER_LATCHED g_100f888
-#define HOVER_TIME g_100f1c8
-#define HOVER_TICK (*(int*)&g_6b7fb0)
-#define HOVER_PENDING g_7725d8
-#define HOVER_PREVIOUS_X g_100f1c0
-#define HOVER_PREVIOUS_Y g_100f1c4
+#define HOVER_ANCHOR_X d2_HoverAnchorX
+#define HOVER_ANCHOR_Y d2_HoverAnchorY
+#define HOVER_MODE io_LeftButtonHeld
+#define HOVER_LATCHED d2_HoverLatchedFlag
+#define HOVER_TIME d2_HoverStartTime
+#define HOVER_TICK (*(int*)&tb_AnimationTicks)
+#define HOVER_PENDING d2_HoverPendingFlag
+#define HOVER_PREVIOUS_X d2_HoverPreviousX
+#define HOVER_PREVIOUS_Y d2_HoverPreviousY
 #define HOVER_FONT d2_CurrentFont
 #define HOVER_ACTIVE_WINDOW d2_HoveredWindow
 #define HOVER_SELECTION tp_d2_SelectedControl
 #define HOVER_ELEMENT d2_CurrentElementId
-#define HOVER_WHEEL_WINDOW g_67d38c
-#define HOVER_WHEEL_DOWN g_14ce904
-#define HOVER_WHEEL_UP g_14ce900
+#define HOVER_WHEEL_WINDOW d2_HoverWheelWindow
+#define HOVER_WHEEL_DOWN io_MouseWheelDown
+#define HOVER_WHEEL_UP io_MouseWheelUp
 #define HOVER_WINDOW_ID(w) ((w)->id)
 #endif
 
@@ -139,7 +139,7 @@ void __cdecl d2_UpdateMouseHoverAndScroll(void)
 	int i;
 
 #if !defined(REBREW_GOLD)
-	btn = g_14ce8e8;
+	btn = io_MiddleButtonHeld;
 #endif
 	sel = -1;
 	if (HOVER_CURRENT != HOVER_PREVIOUS ||

@@ -6,9 +6,15 @@
 typedef D2_FORM_RECORD Obj;
 // SIZE 0x2bc
 
-extern GuiObj g_00fb1020[];
-extern GOLD_GUI_WINDOW g_00f8f120[];
+#ifdef REBREW_GOLD
+extern GuiObj d2_Forms[];
+#endif
+#ifdef REBREW_GOLD
+extern GOLD_GUI_WINDOW d2_Windows[];
+#endif
+#ifndef REBREW_GOLD
 extern D2_FORM_RECORD d2_Forms[];
+#endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00475b70 */
@@ -17,9 +23,9 @@ int __cdecl d2_GetWindowListItem(int group, int item, int index)
 	GOLD_GUI_WINDOW* p;
 
 	if (group != -1) {
-		p = &g_00f8f120[g_00fb1020[group].wins[item]];
+		p = &d2_Windows[d2_Forms[group].wins[item]];
 	} else {
-		p = &g_00f8f120[item];
+		p = &d2_Windows[item];
 	}
 	if (index > p->count)
 		return -1;

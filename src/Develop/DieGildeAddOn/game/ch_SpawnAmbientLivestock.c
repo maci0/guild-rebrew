@@ -3,7 +3,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include "Develop/DieGildeAddOn/game/ch_character_record.h"
-extern char g_6812d0[][32];
+extern char ch_AmbientLivestockNames[][32];
 
 void __cdecl d3_TransformPoint(char*, char*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
@@ -20,7 +20,7 @@ void __cdecl ch_SpawnAmbientLivestock(AMBIENT_ANIMAL_SLOT* entry, int kind)
 	char* ent;
 	char* obj;
 
-	sprintf(buf, "dummy_%s", g_6812d0[kind]);
+	sprintf(buf, "dummy_%s", ch_AmbientLivestockNames[kind]);
 	ent = d3_PickRandomSceneObjectByName(buf);
 	if (ent == 0)
 		return;

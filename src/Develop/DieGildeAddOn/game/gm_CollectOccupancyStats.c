@@ -14,12 +14,12 @@ extern unsigned char g_entity_base[];
 #define g_696180 (*(unsigned short*) 0x617450)
 #define g_99ef90 ((float*) 0x91ae70)
 #define g_99ef94 ((float*) 0x91ae74)
-#define g_6629c0 (*(float*) 0x5eb8a0)
-#define g_6629c8 (*(double*) 0x5eb8a8)
-#define g_664e60 (*(double*) 0x5edbc8)
+#define flt_0_7 (*(float*) 0x5eb8a0)
+#define dbl_1_0_alt (*(double*) 0x5eb8a8)
+#define dbl_0_3 (*(double*) 0x5edbc8)
 #define flt_1_0 1.0f
-#define g_6628bc (*(float*) 0x5eb79c)
-#define g_662a68 (*(float*) 0x5eb948)
+#define flt_0_25 (*(float*) 0x5eb79c)
+#define flt_one_third (*(float*) 0x5eb948)
 #define ADDR_99F590 0x91b470
 #else
 extern int g_7f4e0c[];          /* record array base + 0x16c, stride 0x21c */
@@ -28,9 +28,9 @@ extern unsigned short g_696180;
 extern float g_99ef90[];         /* cell table, 6 floats per entry */
 extern float g_99ef94[];
 extern float gm_LastCityPopTime[];
-extern float g_6629c0;
-extern double g_6629c8;
-extern double g_664e60;
+extern float flt_0_7;
+extern double dbl_1_0_alt;
+extern double dbl_0_3;
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4e6cb0: addresses read from its body (D18) */
 #define ADDR_99F590 0x6157c0
 #else
@@ -159,7 +159,7 @@ void __cdecl gm_CollectOccupancyStats(float* out)
 	oi[4] = total;
 	oi[8] = weight_a;
 	out[5] = ((((double) sum_a / (double) sum_b)
-	    * ((double) sum_d / (double) slot0_e) + g_662908)
+	    * ((double) sum_d / (double) slot0_e) + dbl_0_5)
 	    * ((double) f / (double) weight_a) * (double) sum_c);
 	out[0] = gm_GetJusticeRating();
 	out[3] = flt_1_0 - (double) slot1_count / f;
@@ -180,12 +180,12 @@ void __cdecl gm_CollectOccupancyStats(float* out)
 	}
 	lit = gm_CalcWeightedLawFactor(buf_a);
 	w = gm_CalcLaw00And01Factor(buf_a);
-	out[2] = ((g_6629c8 - ((double) lit * (double) g_6629c0
-	    + w * g_664e60)) * (double) accum);
+	out[2] = ((dbl_1_0_alt - ((double) lit * (double) flt_0_7
+	    + w * dbl_0_3)) * (double) accum);
 	f = flt_1_0 - out[2];
 	cell = f * out[0] * (flt_1_0 - out[1]) * (flt_1_0 - out[3]);
 	out[9] = (cell + cell + (f + out[0] + (flt_1_0 - out[1])
-	    + (flt_1_0 - out[3])) * g_6628bc) * g_662a68;
+	    + (flt_1_0 - out[3])) * flt_0_25) * flt_one_third;
 }
 #if !defined(REBREW_GOLD)
 unsigned short gm_BuildingSlotLimits[1] = { 0 };

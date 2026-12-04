@@ -9,7 +9,7 @@
 #include "Develop/DieGildeAddOn/game/production_goods.h"
 
 
-extern int g_86805c;
+extern int gm_ItemSupplierCount;
 
 int __cdecl ai_PlanGoodIngredients(char* actor, int* goodsPlan);
 
@@ -69,7 +69,7 @@ int __cdecl ai_PlanGoodIngredients(char* actor, int* goodsPlan)
 			w = *(unsigned short*) (g_item_def_table + goodsPlan[0] * 0x41 + off);
 			if (seg->stock + seg->allocated < w * 4) {
 				gm_CollectItemSuppliers(seg->goods_id);
-				for (idx = 0, rec = g_868c40; idx < g_86805c; idx++, rec++) {
+				for (idx = 0, rec = ai_SupplyCandidates; idx < gm_ItemSupplierCount; idx++, rec++) {
 					if (rec->entity != *(char**) (actor + 0x16c)
 					    && gm_GetBuildingTypeCategory((unsigned char) *rec->entity) != 2
 					    && rec->unk_08 != 0) {

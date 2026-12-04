@@ -18,7 +18,7 @@ extern int LightingUpdateCount;
 extern unsigned char d3_LightingUpdatePending;
 /* Preserve the existing byte declaration's signedness. */
 /* ADDRESS: GOLD 0x00633438 */
-extern char g_633438;
+extern char d3_EditorModeEnabled;
 #endif
 
 /* Gold uses the byte flag; TL's native implementation ignores it. */

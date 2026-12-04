@@ -1,26 +1,26 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/net/net.h"
-extern char g_14d0020[];
+extern char ch_CharacterSlots[];
 /* Global shutdown of the game runtime. */
 
 extern int str_empty;
 extern int g_538060;
 extern int cut_SkipMode;
-extern int g_7749cc;
+extern int gm_BookSceneModelId;
 extern int d3snd_SoundEnabled;
-extern int g_7747bc;
-extern int g_7747c0;
-extern int g_7747c4;
-extern int g_7747c8;
-extern int g_7747cc;
-extern int g_6b5c2c;
+extern int d3snd_RainSampleBank;
+extern int d3snd_ThunderSampleBank;
+extern int d3snd_BookSampleBank;
+extern int d3snd_DoorRoomSampleBank;
+extern int d3snd_CartSampleBank;
+extern int d3snd_FootstepSampleBank;
 extern int d3_SnowEffect;
 extern int d3_RainEffect;
-extern int g_6b89c0;
-extern char g_6b8061;
+extern int d3_ActiveSky;
+extern char d3_FloorFogClampEnabled;
 extern int SonnenstrahlenObjekt;
-extern int g_77497c;
+extern int gm_GameSessionRunning;
 extern int d2_SelectedBuilding;
 extern int sv_SelectedBuilding;
 extern int d2_VisitedBuilding;
@@ -69,25 +69,25 @@ void __cdecl gm_ShutdownGameRuntime(void)
 	tb_CloseFunction(&g_538060);
 	cut_SkipMode = 0;
 	evt_CloseAllScripts();
-	if (g_7749cc != 0) {
-		gv_SpawnIfPending(g_7749cc);
+	if (gm_BookSceneModelId != 0) {
+		gv_SpawnIfPending(gm_BookSceneModelId);
 	}
 	if (d3snd_SoundEnabled != 0) {
 		d3snd_StopTrackedVoices();
 		d3snd_StopAllObjectSounds();
-		if (g_7747bc != 0) {
-			sb_ReleaseSampleBank(g_7747bc);
-			g_7747bc = 0;
-			sb_ReleaseSampleBank(g_7747c0);
-			g_7747c0 = 0;
-			sb_ReleaseSampleBank(g_7747c4);
-			g_7747c4 = 0;
-			sb_ReleaseSampleBank(g_7747c8);
-			g_7747c8 = 0;
-			sb_ReleaseSampleBank(g_7747cc);
-			g_7747cc = 0;
-			sb_ReleaseSampleBank(g_6b5c2c);
-			g_6b5c2c = 0;
+		if (d3snd_RainSampleBank != 0) {
+			sb_ReleaseSampleBank(d3snd_RainSampleBank);
+			d3snd_RainSampleBank = 0;
+			sb_ReleaseSampleBank(d3snd_ThunderSampleBank);
+			d3snd_ThunderSampleBank = 0;
+			sb_ReleaseSampleBank(d3snd_BookSampleBank);
+			d3snd_BookSampleBank = 0;
+			sb_ReleaseSampleBank(d3snd_DoorRoomSampleBank);
+			d3snd_DoorRoomSampleBank = 0;
+			sb_ReleaseSampleBank(d3snd_CartSampleBank);
+			d3snd_CartSampleBank = 0;
+			sb_ReleaseSampleBank(d3snd_FootstepSampleBank);
+			d3snd_FootstepSampleBank = 0;
 		}
 	}
 	hst_ResetHistoryState();
@@ -99,7 +99,7 @@ void __cdecl gm_ShutdownGameRuntime(void)
 	gm_KillAllSpieler();
 	gm_ResetAllEntities();
 	gm_CleanupObjectEntities();
-	for (entry = (int*) &g_14d0020; (int) entry < ((int) &g_14d0020 + 0xc00); entry++) {
+	for (entry = (int*) &ch_CharacterSlots; (int) entry < ((int) &ch_CharacterSlots + 0xc00); entry++) {
 		if (*entry != 0) {
 			ch_DestroyCharacter(*entry);
 		}
@@ -112,19 +112,19 @@ void __cdecl gm_ShutdownGameRuntime(void)
 		d3_DestroyRain(d3_RainEffect);
 		d3_RainEffect = 0;
 	}
-	if (g_6b89c0 != 0) {
-		int ctx = g_6b89c0;
+	if (d3_ActiveSky != 0) {
+		int ctx = d3_ActiveSky;
 		for (entry = (int*) ((int) &d3_SnowEffect + 0x4); (int) entry < ((int) &d3_SnowEffect + 0x1c); entry++) {
 			if (*entry != 0) {
 				d3_RemoveSkyLayer(ctx, *entry);
-				ctx = g_6b89c0;
+				ctx = d3_ActiveSky;
 				*entry = 0;
 			}
 		}
 		d3_FreeSkyDome(ctx);
-		g_6b89c0 = 0;
+		d3_ActiveSky = 0;
 	}
-	g_6b8061 = 0;
+	d3_FloorFogClampEnabled = 0;
 	if (SonnenstrahlenObjekt != 0) {
 		d3_DestroySunRayObject(SonnenstrahlenObjekt);
 		SonnenstrahlenObjekt = 0;
@@ -136,7 +136,7 @@ void __cdecl gm_ShutdownGameRuntime(void)
 	cm_InitCommandQueue();
 	nt_CloseBroadcastSocket();
 	nt_CloseClientConnection();
-	g_77497c = 0;
+	gm_GameSessionRunning = 0;
 	d2_SetOverlayAnimation(0, 0);
 	d2_SelectedBuilding = 0;
 	sv_SelectedBuilding = 0;

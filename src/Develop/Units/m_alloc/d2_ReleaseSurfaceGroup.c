@@ -14,8 +14,8 @@ typedef struct Group {
 } Group;
 // SIZE 0x34
 
-extern int g_772610;
-extern int g_77260c;
+extern int d2_TextureMemoryBytes;
+extern int d2_TextureSurfaceCount;
 
 void __cdecl d2_ReleaseSurface(Item* p);
 void __cdecl m_FreeTracked(void* p);
@@ -29,9 +29,9 @@ void __cdecl d2_ReleaseSurfaceGroup(Group* g)
 	for (i = 0; i < g->count; i++) {
 		g->items[i]->refs--;
 		if (g->items[i]->refs <= 0) {
-			g_772610 -= g->items[i]->size;
+			d2_TextureMemoryBytes -= g->items[i]->size;
 			d2_ReleaseSurface(g->items[i]);
-			g_77260c--;
+			d2_TextureSurfaceCount--;
 		}
 	}
 	m_FreeTracked(g->extra);

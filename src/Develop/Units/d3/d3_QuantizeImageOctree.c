@@ -1,14 +1,14 @@
 #include "Develop/Units/d3/d3_object.h"
 
 
-extern int g_6b6f3c;
+extern int d3_OctreeTablesInitialized;
 int __cdecl d3_QuantizeImagePixels(void* dst, void* src, int w, int h, int pitch);
 
 /* ADDRESS: GOLDDE 0x00419970 */
 int __cdecl d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode, int pitch, int fmt)
 {
-	if (g_6b6f3c == 0) {
-		g_6b6f3c = 1;
+	if (d3_OctreeTablesInitialized == 0) {
+		d3_OctreeTablesInitialized = 1;
 		d3_InitOctreeTables();
 	}
 	if (!d3_AllocOctreeNodes()) {

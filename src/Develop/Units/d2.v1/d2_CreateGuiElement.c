@@ -19,7 +19,7 @@ int __cdecl d2_CreateGuiElement(int x, int y, int type)
 	if (*(int*) 0x6ed91c < type)
 		return -1;
 	id = d2_AllocGuiElement();
-	s = &g_00f8f080[id];
+	s = &d2_Controls[id];
 	if (id >= 0x300)
 		return -1;
 	d2_ResolveResourceData(type, &data, &type);
@@ -41,36 +41,36 @@ int __cdecl d2_CreateGuiElement(int x, int y, int type)
 	*(int*) ((char*) s + 0x1dc) = 0;
 	switch (s->kind) {
 	case 1:
-		resource = g_00f8f080[id].data;
+		resource = d2_Controls[id].data;
 		s->w = *(short*) (resource + 0x2c);
 		s->f16 = *(short*) (resource + 0x2e);
 		return id;
 	case 4:
-		handle = d2_AllocAnimSlot(x, y, g_00f8f080[id].data, 0);
-		g_00f8f080[id].bild_offset = handle;
-		resource = g_00f8f080[id].data;
-		g_00f8f080[id].w = *(short*) (resource + 0x2c);
-		g_00f8f080[id].f16 = *(short*) (resource + 0x2e);
+		handle = d2_AllocAnimSlot(x, y, d2_Controls[id].data, 0);
+		d2_Controls[id].bild_offset = handle;
+		resource = d2_Controls[id].data;
+		d2_Controls[id].w = *(short*) (resource + 0x2c);
+		d2_Controls[id].f16 = *(short*) (resource + 0x2e);
 		return id;
 	case 17:
-		resource = g_00f8f080[id].data;
-		g_00f8f080[id].w = *(short*) (resource + 0xc);
-		g_00f8f080[id].f16 = *(short*) (resource + 0xe);
-		g_00f8f080[id].bild_offset = 2;
+		resource = d2_Controls[id].data;
+		d2_Controls[id].w = *(short*) (resource + 0xc);
+		d2_Controls[id].f16 = *(short*) (resource + 0xe);
+		d2_Controls[id].bild_offset = 2;
 		return id;
 	case 5:
 	case 8:
 		s->bild_offset = d2_ResourceOffset;
-		resource = g_00f8f080[id].data;
-		shape = d2_GetResourceBankEntry(resource, g_00f8f080[id].bild_offset);
+		resource = d2_Controls[id].data;
+		shape = d2_GetResourceBankEntry(resource, d2_Controls[id].bild_offset);
 		s->w = ((SHP_SHAPE_HEADER*) shape)->f_6.s16;
 		s->f16 = ((SHP_SHAPE_HEADER*) shape)->f_a.s16;
 		*(int*) ((char*) s + 0x1cc) = -1;
 		*(int*) ((char*) s + 0x1d0) = -1;
 		*(int*) ((char*) s + 0x1c4) = *(unsigned short*) (resource + 0x2c);
 		*(int*) ((char*) s + 0x1c8) = *(unsigned short*) (resource + 0x2e);
-		*((char*) &g_00f8f080[id] + 0x6c) = 8;
-		*((char*) &g_00f8f080[id] + 0x6d) = 8;
+		*((char*) &d2_Controls[id] + 0x6c) = 8;
+		*((char*) &d2_Controls[id] + 0x6d) = 8;
 		break;
 	}
 	return id;

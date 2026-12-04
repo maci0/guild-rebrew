@@ -1,7 +1,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern Card_1007ce0 g_1007ce0[24];
+extern Card_1007ce0 gm_CardGameSlots[24];
 
 
 /* Collects the distinct cards named by a[0..3] into b[2..3] when their ranks
@@ -23,13 +23,13 @@ int __cdecl gm_FindCardTwoPair(int* a, int* b, int c)
 	if (gm_FindCardPair(a, b, 0) == 0) {
 		return 0;
 	}
-	card = g_1007ce0[b[0]].rank;
+	card = gm_CardGameSlots[b[0]].rank;
 	if (gm_FindCardRankGroup(a, 0, card, &out) != 2) {
 		return 0;
 	}
 	j = 2;
 	for (i = 0; i < 5; i++) {
-		if (g_1007ce0[a[i]].rank == out) {
+		if (gm_CardGameSlots[a[i]].rank == out) {
 			b[j] = a[i];
 			j++;
 			if (j == 4) {

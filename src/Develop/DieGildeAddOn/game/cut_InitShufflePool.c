@@ -1,6 +1,6 @@
 extern char g_9afe00[];
-extern char g_68bfc8[];
-extern char g_772f60[];
+extern char cut_ShufflePoolLimit[];
+extern char cut_ShufflePoolPos[];
 /* cut_InitShufflePool — register the name and clear the pending flag. */
 
 void __cdecl gm_GenerateShuffledIndices(int, int);
@@ -10,6 +10,6 @@ void __cdecl gm_GenerateShuffledIndices(int, int);
 void __cdecl cut_InitShufflePool(int count)
 {
 	gm_GenerateShuffledIndices(count, (int) &g_9afe00);
-	*(int*) &g_68bfc8 = count;
-	*(int*) &g_772f60 = 0;
+	*(int*) &cut_ShufflePoolLimit = count;
+	*(int*) &cut_ShufflePoolPos = 0;
 }

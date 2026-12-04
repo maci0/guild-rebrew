@@ -3,10 +3,10 @@
 
 #include <string.h>
 
-extern int g_10405cc;
+extern int d3_TextureRootDir;
 typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
-extern char g_6b89f0[];
+extern char d3_ResolvedTexturePathBuf[];
 
 int __cdecl vfs_ResolvePath(char*, int, int, char*);
 
@@ -18,5 +18,5 @@ void __cdecl d3_ResolveTexturePath(char* name)
 	strcpy(buf, "*");
 	strcat(buf, name);
 	strcat(buf, ".BMP");
-	vfs_ResolvePath(buf, g_10405cc, (int) vfs_RootDir, g_6b89f0);
+	vfs_ResolvePath(buf, d3_TextureRootDir, (int) vfs_RootDir, d3_ResolvedTexturePathBuf);
 }

@@ -12,7 +12,7 @@ char __cdecl d3_MarkGebaeudeGateFlagsCb(char* sceneObj)
 	if (strncmp(sceneObj, "gb_", 3) == 0) {
 		proto = 0;
 		if (sceneObj[0x4b] == 2) {
-			proto = g_7e3f30 + (*(int*) (sceneObj + 0x48) & 0xffffff) * 0x24d;
+			proto = lpGebaeudePROT + (*(int*) (sceneObj + 0x48) & 0xffffff) * 0x24d;
 		}
 		if (proto == 0) {
 			if (strstr(sceneObj, "_TOR_") == 0) {

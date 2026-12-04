@@ -2,21 +2,25 @@
 
 #include "Develop/Units/d3/d3_object_view_tl.h"
 extern char* d3_CurrentFloor;
-extern int g_1040494;
-extern int g_6a25b8;
+#ifndef REBREW_GOLD
+extern int d2_ViewportWidth;
+#endif
+extern int d2_InfoPanelFormId;
 extern int d2_CurrentWindowId;
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern short io_ActiveCursorX;
 extern short io_ActiveCursorY;
 extern char* d3_ActiveCamera;
-extern int g_14ce8cc;
+extern int io_LeftButtonClicked;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int d2_CurrentElementId;
 #include "game_player.h"
 extern char gm_ActiveTownIndex;
 extern char io_LastKeyScancode;
-extern double g_662908;
+extern double dbl_0_5;
 
 unsigned short* __cdecl gm_QueryEntities(int a, int b, int c, int d);
 unsigned short* __cdecl gm_NextEntityQueryMatch(void);
@@ -56,7 +60,6 @@ typedef struct D2_CONTROL_TL {
 	int value_03c;
 	char pad30[0x2ec - 0x30];
 } D2_CONTROL_TL;
-#define d2_Controls g_00f8f080
 #endif
 extern int d2_RadioGroupItems[1];
 extern char gm_EntityIdField[];
@@ -158,12 +161,12 @@ void __cdecl ob_HandleBepflanzung(char* gebaeude)
 		} while (v4);
 		v25 = v16;
 	}
-	v38 = d2_LoadForm(g_1040494 - 0x5f, 0x10a, "Misc\\PlantBar");
+	v38 = d2_LoadForm(d2_ViewportWidth - 0x5f, 0x10a, "Misc\\PlantBar");
 	if (v38 == -1) {
 		return;
 	}
-	if (g_6a25b8 != -1) {
-		d2_SetFormVisibility(g_6a25b8, 0);
+	if (d2_InfoPanelFormId != -1) {
+		d2_SetFormVisibility(d2_InfoPanelFormId, 0);
 	}
 	d2_SetForm(v38, 1);
 	v17 = 0;
@@ -223,7 +226,7 @@ void __cdecl ob_HandleBepflanzung(char* gebaeude)
 			}
 		}
 		v4 = v26;
-		if (g_14ce8cc && v18 != 0xffffffff && v1) {
+		if (io_LeftButtonClicked && v18 != 0xffffffff && v1) {
 			v20 = cm_SendChainRecordLookup(*(unsigned int*) (gebaeude + 1),
 				v34, v37, *v26, 0, 0xffffffff);
 			v17 = cm_GetCommandStatus(v20);
@@ -255,7 +258,7 @@ void __cdecl ob_HandleBepflanzung(char* gebaeude)
 		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (g_14ce8cc) {
+		if (io_LeftButtonClicked) {
 			v17 = 0;
 			if (v16 > 0) {
 				do {
@@ -315,8 +318,8 @@ void __cdecl ob_HandleBepflanzung(char* gebaeude)
 				d3_DestroyObject(v6);
 			}
 			d2_ClearRadioGroup(v24);
-			if (g_6a25b8 != -1) {
-				d2_SetFormVisibility(g_6a25b8, 1);
+			if (d2_InfoPanelFormId != -1) {
+				d2_SetFormVisibility(d2_InfoPanelFormId, 1);
 			}
 			d2_DestroyForm(v38);
 			return;

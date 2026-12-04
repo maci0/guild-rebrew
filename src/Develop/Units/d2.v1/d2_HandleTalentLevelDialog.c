@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_7f4c00[];
+extern char gm_GameTime[];
 /* panel/slot record edited by this handler */
 typedef struct {
 	char p0[8];
@@ -19,7 +19,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char gm_InWorldHud;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char g_7749e8;
+extern char d2_UiActionModalActive;
 extern int tp_d2_ActiveHudSlot;
 
 int __cdecl gm_CompareGameTime(char* name, char* list);
@@ -53,7 +53,7 @@ void __cdecl d2_HandleTalentLevelDialog(Panel* p)
 	if (gm_InWorldHud == 0) {
 		return;
 	}
-	if (gm_CompareGameTime(p->name, (char*) &g_7f4c00) == 1) {
+	if (gm_CompareGameTime(p->name, (char*) &gm_GameTime) == 1) {
 		return;
 	}
 	if (p->state == -2 || p->state == -1) {
@@ -74,7 +74,7 @@ void __cdecl d2_HandleTalentLevelDialog(Panel* p)
 		p->state = 0;
 		return;
 	}
-	if ((g_100f884 != *(int*) (p->handle + 8) && g_7749e8 == 0) && d2_DialogButtonAction == -1) {
+	if ((he_ActivePromptActorId != *(int*) (p->handle + 8) && d2_UiActionModalActive == 0) && d2_DialogButtonAction == -1) {
 		return;
 	}
 	if (d2_DialogButtonAction == TALENT_DLG_CLOSE_ACTION) {
@@ -82,13 +82,13 @@ void __cdecl d2_HandleTalentLevelDialog(Panel* p)
 		he_FreeAction(p);
 		return;
 	}
-	if (g_7749e8 == 0) {
+	if (d2_UiActionModalActive == 0) {
 		return;
 	}
 	if (tp_d2_ActiveHudSlot != (int) p->handle) {
 		return;
 	}
-	g_7749e8 = 0;
+	d2_UiActionModalActive = 0;
 	d2_CloseActionPopup(p);
 	he_FreeAction(p);
 	return;

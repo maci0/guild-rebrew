@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_6a5a10[];
+extern char str_Berufe_Messagebox_Meisterpruefung[];
 extern char str_empty[];
 
 int __cdecl gm_CompareGameTime(pos14_7f4c00*, char*);
@@ -40,7 +40,7 @@ void __cdecl he_RunMeisterpruefungNotice(char* u)
 	}
 	switch (((HE_ACTION_RECORD*) u)->f_70) {
 	case 0:
-		d2_CreateActionPopupSlot(u, 0, 0, g_6a5a10, 0x5fd);
+		d2_CreateActionPopupSlot(u, 0, 0, str_Berufe_Messagebox_Meisterpruefung, 0x5fd);
 		if (*(char**) (u + 0x74) == 0) {
 			he_FreeAction(u);
 			return;
@@ -70,7 +70,7 @@ void __cdecl he_RunMeisterpruefungNotice(char* u)
 		(((HE_ACTION_RECORD*) u)->f_70)++;
 		break;
 	case 1:
-		if (g_100f884 != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
+		if (he_ActivePromptActorId != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
 			break;
 		}
 		if (d2_DialogButtonAction == NOTICE_ACCEPT_ACTION) {

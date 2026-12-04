@@ -27,11 +27,11 @@ char* __cdecl d3_FindNearestEscapeNode(ENTITY_SLOT* e)
 
 	res = 0;
 	best = 1000000.0f;
-	g_772f10 = 0;
+	d3_CollectedNodeCount = 0;
 	d3_VisitSceneObjects(((char*)d3_ActiveScene), 0, 0xc0, d3_CollectEscapePointsCallback, list);
 	c = *(char**) (e->f_184.p + 0x34);
 	d3_TransformPoint(c, c + 0x4c, pos);
-	for (i = 0; i < g_772f10; i++) {
+	for (i = 0; i < d3_CollectedNodeCount; i++) {
 		c = list[i];
 		dx = pos[0] - *(float*) (c + 0x4c);
 		dy = pos[1] - *(float*) (c + 0x50);

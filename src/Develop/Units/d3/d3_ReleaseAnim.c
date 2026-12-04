@@ -3,7 +3,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include "Develop/Units/d3/d3_anim.h"
-extern unsigned int g_67a0d8;
+extern unsigned int d3_AnimCacheBudget;
 
 unsigned int __cdecl d3_GetAnimSize(char*);
 
@@ -48,10 +48,10 @@ void __cdecl d3_ReleaseAnim(char* a, char force)
 			}
 		}
 		size = d3_GetAnimSize(a);
-		if (size + n <= g_5f927c) {
+		if (size + n <= d3_AnimCacheBudget) {
 			return;
 		}
-		if (d3_ReleaseUnusedAnimations(g_5f927c - size, n)) {
+		if (d3_ReleaseUnusedAnimations(d3_AnimCacheBudget - size, n)) {
 			return;
 		}
 		force = 1;
@@ -91,16 +91,16 @@ void __cdecl d3_ReleaseAnim(char* a, char force)
 			return;
 		}
 		((D3_ANIM*) a)->f_14c = 0;
-		for (e = *(char**) ((char*)&g_1042320); e != g_1052a40; e = *(char**) (e + 0x160)) {
+		for (e = *(char**) ((char*)&g_1042320); e != d3_AnimListSentinel; e = *(char**) (e + 0x160)) {
 			if (*(int*) (e + 0x14c) == 0) {
 				n += d3_GetAnimSize(e);
 			}
 		}
 		size = d3_GetAnimSize(a);
-		if (size + n <= g_67a0d8) {
+		if (size + n <= d3_AnimCacheBudget) {
 			return;
 		}
-		if (d3_ReleaseUnusedAnimations(g_67a0d8 - size, n)) {
+		if (d3_ReleaseUnusedAnimations(d3_AnimCacheBudget - size, n)) {
 			return;
 		}
 		force = 1;

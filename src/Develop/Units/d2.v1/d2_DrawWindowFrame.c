@@ -9,9 +9,9 @@
 
 #include "Develop/client_types.h"
 extern Slot_f8f110 g_f8f110[];
-extern int g_6ed938;
-extern unsigned char* g_6f2308;
-extern unsigned char* g_6f230c;
+extern int d2_CurrentWindowId;
+extern unsigned char* d2_VisitedBuilding;
+extern unsigned char* d2_InteriorBuilding;
 
 void __cdecl d2_AddElementToWindow(int, int, int, int);
 
@@ -23,9 +23,9 @@ void __cdecl d2_DrawWindowFrame(int wnd, int page, int icon)
 	if (icon != 0) {
 		d2_AddElementToWindow(0xb, 9, icon, wnd);
 	} else {
-		p = g_6f2308;
+		p = d2_VisitedBuilding;
 		if (p == 0) {
-			p = g_6f230c;
+			p = d2_InteriorBuilding;
 		}
 		if (p == 0) {
 			d2_AddElementToWindow(0xb, 9, 0x520, wnd);
@@ -33,9 +33,9 @@ void __cdecl d2_DrawWindowFrame(int wnd, int page, int icon)
 			d2_AddElementToWindow(0xb, 9, *p + 0x427, wnd);
 		}
 	}
-	p = g_6f2308;
+	p = d2_VisitedBuilding;
 	if (p == 0) {
-		p = g_6f230c;
+		p = d2_InteriorBuilding;
 	}
 	if (p == 0) {
 		d2_AddElementToWindow(0x257, 9, 0x444, wnd);
@@ -56,8 +56,8 @@ void __cdecl d2_DrawWindowFrame(int wnd, int page, int icon)
 		d2_AddElementToWindow(0x1f7, 0x43, 0x73e, wnd);
 		d2_AddElementToWindow(0, 0x1a8, 0x73c, wnd);
 	}
-	((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[g_6ed938].margin[0] = 0x18;
-	((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[g_6ed938].margin[1] = 0x18;
-	((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[g_6ed938].margin[2] = 0x18;
-	((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[g_6ed938].margin[3] = 0x18;
+	((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[d2_CurrentWindowId].margin[0] = 0x18;
+	((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[d2_CurrentWindowId].margin[1] = 0x18;
+	((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[d2_CurrentWindowId].margin[2] = 0x18;
+	((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[d2_CurrentWindowId].margin[3] = 0x18;
 }

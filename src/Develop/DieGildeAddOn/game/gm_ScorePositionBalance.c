@@ -28,11 +28,11 @@ float __cdecl gm_ScorePositionBalance(char* self, int x, int z, float range)
 	g = *(void**) ((char*) d3_ActiveScene + 0xb0);
 	best = 0.0f;
 	if (*(int*) (self + 0x16c) == (int) cut_CombatDefenderEntity) {
-		listB = (int*) (g_772eb4 + 0xc0);
-		listA = (int*) (g_772eb4 + 0x80);
+		listB = (int*) (cut_ActiveBattleContext + 0xc0);
+		listA = (int*) (cut_ActiveBattleContext + 0x80);
 	} else {
-		listB = (int*) (g_772eb4 + 0x80);
-		listA = (int*) (g_772eb4 + 0xc0);
+		listB = (int*) (cut_ActiveBattleContext + 0x80);
+		listA = (int*) (cut_ActiveBattleContext + 0xc0);
 	}
 	d3_GridPointToWorld(g, x, z, pos);
 	for (i = 0; i < 16; i++) {

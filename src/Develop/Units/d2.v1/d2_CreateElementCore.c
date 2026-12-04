@@ -1,5 +1,5 @@
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
-extern int g_772504,d2_ClipLeft,d2_ClipRight,g_7725fc,d2_ClipBottom,d2_DefaultFont,d2_ResourceOffset;
+extern int d2_ResourceCount,d2_ClipLeft,d2_ClipRight,d2_ClipTop,d2_ClipBottom,d2_DefaultFont,d2_ResourceOffset;
 #include "Develop/Units/d2.v1/d2_gui.h"
 int __cdecl d2_ResolveResourceEntry(int, int*, int*);
 int __cdecl d2_AllocAnimationSlot(int, int, int, int);
@@ -24,7 +24,7 @@ int __cdecl d2_CreateElementCore(unsigned int x, int y, int resourceId)
 	D2_SHAPE_ENTRY* r;
 
 	v4 = 0;
-	if (resourceId > g_772504) {
+	if (resourceId > d2_ResourceCount) {
 		return -1;
 	}
 	idx = d2_AllocateElement();
@@ -41,7 +41,7 @@ int __cdecl d2_CreateElementCore(unsigned int x, int y, int resourceId)
 	*&slot->y = y;
 	*&slot->clip_left = d2_ClipLeft;
 	*&slot->clip_right = d2_ClipRight;
-	*&slot->clip_top = g_7725fc;
+	*&slot->clip_top = d2_ClipTop;
 	*&slot->clip_bottom = d2_ClipBottom;
 	*&slot->mode = 2;
 	*&slot->font = d2_DefaultFont;

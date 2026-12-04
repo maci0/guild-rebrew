@@ -30,7 +30,9 @@ typedef struct
 } Rec65;
 // SIZE 0x41
 
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern char* lpObjektePROT;
 
 void __cdecl d2_SetForm(int, int);
@@ -58,16 +60,16 @@ void __cdecl d2_PopulateProdSettingBars(int dlg, int* rawList, int* bars, int* i
 		if (list[i].id != 0) {
 			h = d2_AddElementToWindow(0xf, i * 0x30, list[i].id + 0xdf, d2_CurrentWindowId);
 #if defined(REBREW_GOLD)
-			g_00f8f080[h].flags = 3;
-			*(char**)((char*)&g_00f8f080[h] + 0x2e8) = (char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[list[i].id].kind;
+			d2_Controls[h].flags = 3;
+			*(char**)((char*)&d2_Controls[h] + 0x2e8) = (char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[list[i].id].kind;
 #else
 			((D2_CONTROL_TL*) d2_Controls)[h].flags_1d0 = 3;
 			((D2_CONTROL_TL*) d2_Controls)[h].associated_object = (char *)&((OBJECT_PROTOTYPE*)lpObjektePROT)[list[i].id].kind;
 #endif
 			d2_SetElementEnabled(h, 1);
 #if defined(REBREW_GOLD)
-			g_00f8f080[h].f4c = 1;
-			g_00f8f080[h].f28 = list[i].b5 == 0;
+			d2_Controls[h].f4c = 1;
+			d2_Controls[h].f28 = list[i].b5 == 0;
 #else
 			((D2_CONTROL_TL*) d2_Controls)[h].value_05c = 1;
 			((D2_CONTROL_TL*) d2_Controls)[h].value_038 = list[i].b5 == 0;

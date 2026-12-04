@@ -3,12 +3,12 @@
 #include "Develop/Units/d3/d3_object.h"
 /* Scene camera; inferred owner in d3_camera.h. */
 
-extern double g_662958;
-extern double g_662cc0;
-extern double g_662a50;
+extern double dbl_two_pi;
+extern double dbl_2_5;
+extern double dbl_neg_1_0;
 extern float flt_0_0;
 extern char g_14cf70f;
-extern float g_662a70;
+extern float flt_0_0025;
 
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
 void __cdecl d3_SetObjectRotation(char*, float*);
@@ -32,30 +32,30 @@ int __cdecl d3_UpdateMouseDragCamera(void)
 	mx = *(short*) io_PolledCursorState;
 	my = io_PolledCursorY;
 	r = 0;
-	i = g_14ce8e8;
+	i = io_MiddleButtonHeld;
 	if (i != 0 && *(int*) 0x774740 == 0) {
 		*(int*) 0x774738 = mx;
 		*(int*) 0x774740 = 1;
 		*(int*) 0x77473c = my;
 	}
-	if (g_14ce8d0 != 0 && d3_ActiveCamera != 0) {
+	if (io_LeftButtonHeld != 0 && d3_ActiveCamera != 0) {
 		p = d3_ActiveCamera;
 		if (i != 0) {
 			if (g_14cf70f != 0) {
-				d[0] = (float) ((int) my - *(int*) 0x77473c) * g_662a70 + *(float*) (p + 0x84);
+				d[0] = (float) ((int) my - *(int*) 0x77473c) * flt_0_0025 + *(float*) (p + 0x84);
 				*(float*) 0x7e26f0 = d[0];
 				*(float*) 0x7e26f4 = *(float*) (p + 0x88);
 				*(float*) 0x7e26f8 = *(float*) (p + 0x8c);
 				*(float*) 0x7e26f0 = fmod(*(float*) 0x7e26f0, 6.2831854820251465);
 			} else {
 				*(float*) 0x7e26f0 = *(float*) (p + 0x84);
-				*(float*) 0x7e26f4 = *(float*) (p + 0x88) - (float) ((int) mx - *(int*) 0x774738) * g_662a70;
+				*(float*) 0x7e26f4 = *(float*) (p + 0x88) - (float) ((int) mx - *(int*) 0x774738) * flt_0_0025;
 				*(float*) 0x7e26f8 = *(float*) (p + 0x8c);
 				*(float*) 0x7e26f4 = fmod(*(float*) 0x7e26f4, 6.2831854820251465);
 			}
 			d3_SetObjectRotation(p, (float*) 0x7e26f0);
 			p = d3_ActiveCamera;
-			if (g_774650 == g_774658 && (*(int*) &d2_VisitedBuilding == 0 || *(int*) &d2_InteriorBuilding != 0)) {
+			if (main_FrameLoopDepth == main_BaseFrameLoopDepth && (*(int*) &d2_VisitedBuilding == 0 || *(int*) &d2_InteriorBuilding != 0)) {
 				*(int*) &d3_CameraTargetRotation = *(int*) (p + 0x84);
 				*(int*) &d3_CameraTargetRotY = *(int*) (p + 0x88);
 				*(int*) &d3_CameraTargetRotZ = *(int*) (p + 0x8c);
@@ -65,7 +65,7 @@ int __cdecl d3_UpdateMouseDragCamera(void)
 			}
 			*(int*) 0x774738 = *(short*) io_PolledCursorState;
 			*(int*) 0x77473c = io_PolledCursorY;
-			i = g_14ce8e8;
+			i = io_MiddleButtonHeld;
 			r = 1;
 		}
 	}
@@ -82,7 +82,7 @@ int __cdecl d3_UpdateMouseDragCamera(void)
 	if (i == 0) {
 		return r;
 	}
-	if (g_14ce8d0 != 0) {
+	if (io_LeftButtonHeld != 0) {
 		return r;
 	}
 	D3DXMatrixTranspose(m, (const float*) (p + 0x18c));
@@ -93,7 +93,7 @@ int __cdecl d3_UpdateMouseDragCamera(void)
 	v[1] = m[9] * d[2] + m[5] * d[1] + m[1] * d[0];
 	v[2] = m[10] * d[2] + m[6] * d[1] + m[2] * d[0];
 	if (g_14cf70f != 0) {
-		b[1] = ((double) (*(int*) 0x77473c - (int) io_PolledCursorY) * g_662cc0);
+		b[1] = ((double) (*(int*) 0x77473c - (int) io_PolledCursorY) * dbl_2_5);
 		b[0] = ((double) b[1] * 0.0);
 		b[2] = ((double) b[1] * 0.0);
 		v[0] = v[0] + b[0];
@@ -103,10 +103,10 @@ int __cdecl d3_UpdateMouseDragCamera(void)
 		v[1] = v[1] + *(float*) (p + 0x50);
 		v[2] = v[2] + *(float*) (p + 0x54);
 	} else {
-		y = ((double) ((int) io_PolledCursorY - *(int*) 0x77473c) * g_662cc0);
+		y = ((double) ((int) io_PolledCursorY - *(int*) 0x77473c) * dbl_2_5);
 		d[0] = ((double) y * 0.0);
 		d[1] = ((double) y * 0.0);
-		d[2] = ((double) y * g_662a50);
+		d[2] = ((double) y * dbl_neg_1_0);
 		b[0] = m[8] * d[2] + m[4] * d[1] + m[0] * d[0];
 		b[1] = m[9] * d[2] + m[5] * d[1] + m[1] * d[0];
 		b[2] = m[10] * d[2] + m[6] * d[1] + m[2] * d[0];
@@ -125,7 +125,7 @@ int __cdecl d3_UpdateMouseDragCamera(void)
 	r = CompareVector3WithinTolerance((float*) 0x773e04, v, 0.1f);
 	if (r == 0) {
 		d3_SetNodePosition(d3_ActiveCamera, v);
-		if (g_774650 == g_774658 && (*(int*) &d2_VisitedBuilding == 0 || *(int*) &d2_InteriorBuilding != 0)) {
+		if (main_FrameLoopDepth == main_BaseFrameLoopDepth && (*(int*) &d2_VisitedBuilding == 0 || *(int*) &d2_InteriorBuilding != 0)) {
 			p = d3_ActiveCamera;
 			*(int*) &d3_CameraTargetRotation = *(int*) (p + 0x84);
 			*(int*) &d3_CameraTargetRotY = *(int*) (p + 0x88);

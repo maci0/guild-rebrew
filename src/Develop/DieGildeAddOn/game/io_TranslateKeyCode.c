@@ -1,7 +1,7 @@
 
 
 
-extern unsigned short g_14cf300[];
+extern unsigned short io_KeyTranslateTable[];
 
 /* ADDRESS: GOLDDE 0x00410270 */
 char __cdecl io_TranslateKeyCode(int shift, int ctrl, int alt, char key)
@@ -56,7 +56,7 @@ char __cdecl io_TranslateKeyCode(int shift, int ctrl, int alt, char key)
 		k |= 0x400;
 	}
 	for (i = 0; i < 0x100; i++) {
-		if (g_14cf300[i] == k) {
+		if (io_KeyTranslateTable[i] == k) {
 			return i;
 		}
 	}

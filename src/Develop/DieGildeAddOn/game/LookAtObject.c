@@ -3,7 +3,7 @@
 
 
 extern char* evt_CurrentScript;
-extern float g_6628dc;
+extern float flt_rad_to_deg;
 void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
 float __cdecl d3_ComputeYawToTarget(int h, float* pos);
 char* __cdecl ch_CreateAction(char* e, int kind, ...);
@@ -20,7 +20,7 @@ int __cdecl LookAtObject(char** a, char** b)
 		return 1;
 	}
 	d3_TransformPoint(*b, *b + 0x4c, pos);
-	f = d3_ComputeYawToTarget(*(int*) (*a + 0x34), pos) * g_6628dc;
+	f = d3_ComputeYawToTarget(*(int*) (*a + 0x34), pos) * flt_rad_to_deg;
 	ch_CreateAction(*a, 7, (int) f, 0);
 	return 0;
 }

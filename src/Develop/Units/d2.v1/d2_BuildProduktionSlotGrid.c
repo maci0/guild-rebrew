@@ -28,8 +28,10 @@ typedef struct {
 #include "Develop/client_types.h"
 
 extern Lane g_778d4c[4];
-extern Slot_778da0 g_778da0[16];
+extern Slot_778da0 d2_StockUiSlots[16];
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 
 unsigned short* __cdecl gm_QueryEntities(int, int, int, ...);
 unsigned short* __cdecl gm_NextEntityQueryMatch(void);
@@ -107,7 +109,7 @@ int __cdecl d2_BuildProduktionSlotGrid(char* arg0, char* arg1)
 	found = 0;
 	for (i = 0; found == 0 && i < 16; i++) {
 		idx = *(int*) (0x6f4f70 + i * 0x38);
-		if (idx != -1 && g_00f8f080[idx].kind == 0x41 && d2_GetControlValue(idx) != 0) {
+		if (idx != -1 && d2_Controls[idx].kind == 0x41 && d2_GetControlValue(idx) != 0) {
 			found = 1;
 		}
 	}
@@ -199,37 +201,37 @@ int __cdecl d2_BuildProduktionSlotGrid(char* msg, char* src)
 	p = gm_QueryEntities(*(int*) (src + 0x14), 1, 5);
 	while (p != 0) {
 		for (i = 0, key = *p; i < 16; i++) {
-			if (((Watch*) g_778da0)[i].id == key) {
+			if (((Watch*) d2_StockUiSlots)[i].id == key) {
 				break;
 			}
 		}
 		if (i >= 16) {
 			for (i = 0; i < 16; i++) {
-				if (((Watch*) g_778da0)[i].id == 0) {
+				if (((Watch*) d2_StockUiSlots)[i].id == 0) {
 					break;
 				}
 			}
 			if (i < 16) {
-				((Watch*) g_778da0)[i].id = key;
-				((Watch*) g_778da0)[i].f2c = 0;
-				((Watch*) g_778da0)[i].field = 0;
-				((Watch*) g_778da0)[i].value = 0;
+				((Watch*) d2_StockUiSlots)[i].id = key;
+				((Watch*) d2_StockUiSlots)[i].f2c = 0;
+				((Watch*) d2_StockUiSlots)[i].field = 0;
+				((Watch*) d2_StockUiSlots)[i].value = 0;
 			}
 		} else {
-			((Watch*) g_778da0)[i].field = 0;
+			((Watch*) d2_StockUiSlots)[i].field = 0;
 		}
 		p = gm_NextEntityQueryMatch();
 	}
 	for (i = 0; i < 16; i++) {
-		q = gm_QueryEntities(*(int*) (msg + 0x14), 1, 0, ((Watch*) g_778da0)[i].id);
+		q = gm_QueryEntities(*(int*) (msg + 0x14), 1, 0, ((Watch*) d2_StockUiSlots)[i].id);
 		if (q != 0) {
-			((Watch*) g_778da0)[i].field = gm_GetMsgField(msg, q);
-			((Watch*) g_778da0)[i].value = gm_GetStorageSlotCapacity(msg, *q);
+			((Watch*) d2_StockUiSlots)[i].field = gm_GetMsgField(msg, q);
+			((Watch*) d2_StockUiSlots)[i].value = gm_GetStorageSlotCapacity(msg, *q);
 		}
 	}
 	result = 0;
 	for (i = 0; result == 0 && i < 16; i++) {
-		id = ((Watch*) g_778da0)[i].ent;
+		id = ((Watch*) d2_StockUiSlots)[i].ent;
 		if (id != -1 && ((D2_CONTROL_TL*) d2_Controls)[id].kind == 0x41 && d2_GetControlValue(id) != 0) {
 			result = 1;
 		}

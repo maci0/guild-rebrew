@@ -9,7 +9,7 @@ typedef struct Card {
 // SIZE 0x10
 
 #include "Develop/client_types.h"
-extern Card_1007ce0 g_1007ce0[24];
+extern Card_1007ce0 gm_CardGameSlots[24];
 
 int __cdecl gm_FindCardPair(int* h, int* out, int skipFirst)
 {
@@ -22,13 +22,13 @@ int __cdecl gm_FindCardPair(int* h, int* out, int skipFirst)
 		return 0;
 	}
 	for (; i < 4; i++) {
-		v = ((Card*)g_1007ce0)[h[i]].v;
+		v = ((Card*)gm_CardGameSlots)[h[i]].v;
 		out[0] = h[i];
 		for (j = i + 1; j < 5; j++) {
 			if (h[j] < 0) {
 				return 0;
 			}
-			if (((Card*)g_1007ce0)[h[j]].v == v) {
+			if (((Card*)gm_CardGameSlots)[h[j]].v == v) {
 				out[1] = h[j];
 				return 1;
 			}

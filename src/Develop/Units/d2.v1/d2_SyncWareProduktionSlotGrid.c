@@ -16,9 +16,9 @@ typedef struct {
 } Pair;
 
 extern Pair g_778d48[4];
-extern Pair g_779128[2];
-extern Slot_778da0 g_778da0[16];
-extern Slot_778da0 g_7796e0[16];
+extern Pair d2_WareOutputLanes[2];
+extern Slot_778da0 d2_StockUiSlots[16];
+extern Slot_778da0 d2_TradeCartUiSlots[16];
 
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, ...);
 OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
@@ -66,7 +66,7 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 		g_778d48[i].x4 = tbl1[*(unsigned char*) (a1 + 0x1c)][i];
 	}
 	for (i = 0; i < 2; i++) {
-		g_779128[i].x4 = tbl2[*(unsigned char*) (a1 + 0x1d)][i];
+		d2_WareOutputLanes[i].x4 = tbl2[*(unsigned char*) (a1 + 0x1d)][i];
 	}
 
 	ent = gm_QueryEntities(*(int*) (a1 + 0x14), 1, 5);
@@ -76,82 +76,82 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 		        && (((OBJECT_PROTOTYPE*) lpObjektePROT)[ent->type.u16].kind == 0x17
 		            || ((OBJECT_PROTOTYPE*) lpObjektePROT)[ent->type.u16].kind == 0x25))) {
 			for (i = 0; i < 16; i++) {
-				if (g_778da0[i].x0 == ent->type.u16)
+				if (d2_StockUiSlots[i].x0 == ent->type.u16)
 					break;
 			}
 			if (i >= 16) {
 				for (i = 0; i < 16; i++) {
-					if (g_778da0[i].x0 == 0)
+					if (d2_StockUiSlots[i].x0 == 0)
 						break;
 				}
 				if (i < 16) {
-					g_778da0[i].x0 = ent->type.u16;
-					g_778da0[i].x2c =
+					d2_StockUiSlots[i].x0 = ent->type.u16;
+					d2_StockUiSlots[i].x2c =
 					    (unsigned int) (gm_GetStorageSlotCapacity(a1, ent->type.u16) * ent->f_1c.s32) >> 2;
-					g_778da0[i].x30 = gm_GetMsgField(a1, ent);
-					g_778da0[i].x34 = gm_GetStorageSlotCapacity(a1, ent->type.u16);
+					d2_StockUiSlots[i].x30 = gm_GetMsgField(a1, ent);
+					d2_StockUiSlots[i].x34 = gm_GetStorageSlotCapacity(a1, ent->type.u16);
 				}
 			} else {
-				g_778da0[i].x2c =
+				d2_StockUiSlots[i].x2c =
 				    (unsigned int) (gm_GetStorageSlotCapacity(a1, ent->type.u16) * ent->f_1c.s32) >> 2;
-				g_778da0[i].x30 = gm_GetMsgField(a1, ent);
-				g_778da0[i].x34 = gm_GetStorageSlotCapacity(a1, ent->type.u16);
+				d2_StockUiSlots[i].x30 = gm_GetMsgField(a1, ent);
+				d2_StockUiSlots[i].x34 = gm_GetStorageSlotCapacity(a1, ent->type.u16);
 			}
 		} else {
 			for (i = 0; i < 8; i++) {
-				if (g_7796e0[i].x0 == ent->type.u16)
+				if (d2_TradeCartUiSlots[i].x0 == ent->type.u16)
 					break;
 			}
 			if (i >= 8) {
 				for (i = 0; i < 8; i++) {
-					if (g_7796e0[i].x0 == 0)
+					if (d2_TradeCartUiSlots[i].x0 == 0)
 						break;
 				}
 				if (i < 8) {
-					g_7796e0[i].x0 = ent->type.u16;
-					g_7796e0[i].x2c =
+					d2_TradeCartUiSlots[i].x0 = ent->type.u16;
+					d2_TradeCartUiSlots[i].x2c =
 					    (unsigned int) (gm_GetStorageSlotCapacity(a1, ent->type.u16) * ent->f_1c.s32) >> 2;
-					g_7796e0[i].x30 = gm_GetMsgField(a1, ent);
-					g_7796e0[i].x34 = gm_GetStorageSlotCapacity(a1, ent->type.u16);
+					d2_TradeCartUiSlots[i].x30 = gm_GetMsgField(a1, ent);
+					d2_TradeCartUiSlots[i].x34 = gm_GetStorageSlotCapacity(a1, ent->type.u16);
 				}
 			} else {
-				g_7796e0[i].x2c =
+				d2_TradeCartUiSlots[i].x2c =
 				    (unsigned int) (gm_GetStorageSlotCapacity(a1, ent->type.u16) * ent->f_1c.s32) >> 2;
-				g_7796e0[i].x30 = gm_GetMsgField(a1, ent);
-				g_7796e0[i].x34 = gm_GetStorageSlotCapacity(a1, ent->type.u16);
+				d2_TradeCartUiSlots[i].x30 = gm_GetMsgField(a1, ent);
+				d2_TradeCartUiSlots[i].x34 = gm_GetStorageSlotCapacity(a1, ent->type.u16);
 			}
 		}
 		ent = gm_NextEntityQueryMatch();
 	}
 
 	for (i = 0; i < 16; i++) {
-		if (!gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, g_778da0[i].x0))
-			g_778da0[i].x0 = 0;
+		if (!gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, d2_StockUiSlots[i].x0))
+			d2_StockUiSlots[i].x0 = 0;
 	}
 	for (i = 0; i < 8; i++) {
-		if (!gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, g_7796e0[i].x0))
-			g_7796e0[i].x0 = 0;
+		if (!gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, d2_TradeCartUiSlots[i].x0))
+			d2_TradeCartUiSlots[i].x0 = 0;
 	}
 
 	found = 0;
 	for (i = 0; !found && i < 16; i++) {
-		if (g_778da0[i].x10 != -1
-		    && *(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[g_778da0[i].x10].kind)) == 0x41
-		    && d2_GetControlValue(g_778da0[i].x10))
+		if (d2_StockUiSlots[i].x10 != -1
+		    && *(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_StockUiSlots[i].x10].kind)) == 0x41
+		    && d2_GetControlValue(d2_StockUiSlots[i].x10))
 			found = 1;
 	}
 	for (i = 0; !found && i < 8; i++) {
-		if (g_7796e0[i].x10 != -1
-		    && *(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[g_7796e0[i].x10].kind)) == 0x41
-		    && d2_GetControlValue(g_7796e0[i].x10))
+		if (d2_TradeCartUiSlots[i].x10 != -1
+		    && *(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_TradeCartUiSlots[i].x10].kind)) == 0x41
+		    && d2_GetControlValue(d2_TradeCartUiSlots[i].x10))
 			found = 1;
 	}
 
-	if ((d2_SelectedEntityUiFlags & 0x200) != 0 && g_14ce8d8 != 0 && !CountDisplayCounters()) {
+	if ((d2_SelectedEntityUiFlags & 0x200) != 0 && io_LeftButtonPressed != 0 && !CountDisplayCounters()) {
 		for (i = 0; i < 16; i++) {
-			if (g_778da0[i].x20 == -1 || g_778da0[i].x20 != d2_CurrentElementId)
+			if (d2_StockUiSlots[i].x20 == -1 || d2_StockUiSlots[i].x20 != d2_CurrentElementId)
 				continue;
-			ent = gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, g_778da0[i].x0);
+			ent = gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, d2_StockUiSlots[i].x0);
 			if (ent == 0)
 				break;
 			if (ent->f_1c.u32 >= 4)
@@ -164,9 +164,9 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 			ent->f_1c.s32 = cat;
 		}
 		for (i = 0; i < 8; i++) {
-			if (g_7796e0[i].x20 == -1 || g_7796e0[i].x20 != d2_CurrentElementId)
+			if (d2_TradeCartUiSlots[i].x20 == -1 || d2_TradeCartUiSlots[i].x20 != d2_CurrentElementId)
 				continue;
-			ent = gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, g_7796e0[i].x0);
+			ent = gm_QueryEntities(*(int*) (a1 + 0x14), 1, 0, d2_TradeCartUiSlots[i].x0);
 			if (ent == 0)
 				break;
 			if (ent->f_1c.u32 >= 4)

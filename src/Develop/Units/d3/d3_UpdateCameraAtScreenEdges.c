@@ -1,8 +1,8 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int g_6b5c80;
+extern int io_MouseLeftBound;
 extern int d3_CameraHorizontalIndex;
 extern int d3_CameraVerticalStep;
-extern int g_774734;
+extern int d3_CameraEdgeScrollCooldown;
 extern short io_ActiveCursorX;
 extern short io_ActiveCursorY;
 extern char* d3_ActiveCamera;
@@ -13,7 +13,7 @@ extern int d3_CameraTargetRotation;
 extern int d3_CameraTargetRotY;
 extern int d3_CameraTargetRotZ;
 extern int d3_CameraAnimating;
-extern int g_6a256c;
+extern int d3_CameraAnimDuration;
 
 int __cdecl CompareVector3WithinTolerance(float*, float*, float);
 void __cdecl d3_FreeObjectAnimation(char*);
@@ -32,7 +32,7 @@ void __cdecl d3_UpdateCameraAtScreenEdges(void)
 	int next[4];
 	int cur[4];
 
-	minx = g_6b5c80 + 1;
+	minx = io_MouseLeftBound + 1;
 	miny = d2_MouseTopBoundary + 1;
 	maxx = d2_MouseRightBoundary - 1;
 	maxy = d2_MouseBottomBoundary - 1;
@@ -41,7 +41,7 @@ void __cdecl d3_UpdateCameraAtScreenEdges(void)
 	ref[2] = 0.0f;
 	ref[3] = 0.0f;
 
-	if (g_774734) {
+	if (d3_CameraEdgeScrollCooldown) {
 		if (io_ActiveCursorX < minx) {
 			return;
 		}
@@ -54,7 +54,7 @@ void __cdecl d3_UpdateCameraAtScreenEdges(void)
 		if (io_ActiveCursorY > maxy) {
 			return;
 		}
-		g_774734 = 0;
+		d3_CameraEdgeScrollCooldown = 0;
 		return;
 	}
 
@@ -157,7 +157,7 @@ void __cdecl d3_UpdateCameraAtScreenEdges(void)
 	d3_FreeObjectAnimation(d3_ActiveCamera);
 	d3_CameraAnimating = 0;
 	d3_ActiveCameraAnimation = 0;
-	d3_AnimateObjectTransform(d3_ActiveCamera, cur, next, g_6a256c, 8);
-	g_774734 = 1;
+	d3_AnimateObjectTransform(d3_ActiveCamera, cur, next, d3_CameraAnimDuration, 8);
+	d3_CameraEdgeScrollCooldown = 1;
 }
 unsigned char _dpad_6b8014[748];

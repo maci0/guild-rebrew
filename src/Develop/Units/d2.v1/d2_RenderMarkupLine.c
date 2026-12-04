@@ -69,7 +69,7 @@ typedef int (__cdecl *D2_MARKUP_DRAW)(int, int, int, void*, int);
 #define MARKUP_WINDOW(n) ((D2_MARKUP_WINDOW*) (0xf8f120 + (n) * 0x3c4))
 #define MARKUP_FLAGS(w) ((w)->flags)
 #define MARKUP_CHILD_BASE(f) (((f) & 8) >> 3)
-#define MARKUP_TILES ((D2_MARKUP_TILE*) g_00f8f080)
+#define MARKUP_TILES ((D2_MARKUP_TILE*) d2_Controls)
 #define MARKUP_SKIP(t) (*(int*) ((char*) (t) + 0x68))
 #define MARKUP_X(t) ((t)->x)
 #define MARKUP_Y(t) ((t)->y)
@@ -92,8 +92,8 @@ typedef D2_WIN D2_MARKUP_WINDOW;
 extern char* d2_CurrentFontBank;
 extern char* d2_Controls;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_67d384;
-extern int g_772554;
+extern int d2_DefaultFontSpacing;
+extern int d2_SuppressTextOutput;
 extern D2_WIN d2_Windows[0x60];
 
 int __cdecl d2_GetResourceData(int);
@@ -123,10 +123,10 @@ typedef int (__cdecl *D2_MARKUP_DRAW)(int, int, int, char*, int);
 #define MARKUP_COUNT (*(int*) 0x772530)
 #define MARKUP_TOKEN(i) ((D2_MARKUP_TOKEN*) (0x10119e0 + (i) * 0x10c))
 #define MARKUP_TOKEN_F108(i) (*(int*) (ADDR_1011AE8 + (i) * 0x10c))
-#define MARKUP_GAP g_67d380
-#define MARKUP_SPACING g_67d384
+#define MARKUP_GAP d2_DefaultFontSpaceWidth
+#define MARKUP_SPACING d2_DefaultFontSpacing
 #define MARKUP_FONT_HEIGHT d2_FontHeight
-#define MARKUP_SKIP_DRAW g_772554
+#define MARKUP_SKIP_DRAW d2_SuppressTextOutput
 #define MARKUP_FONT_BANK d2_CurrentFontBank
 #define MARKUP_GLYPH(bank, index) ((D2_MARKUP_GLYPH*) d2_GetBankEntry((bank), (index)))
 #define MARKUP_DRAW_PLAIN d2_DrawSpriteFromSet

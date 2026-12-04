@@ -64,7 +64,7 @@ void __cdecl d3_UpdateConquerFlag(int* orderRecord)
 			rotation[2] = 0.0f;
 			d3_TransformPoint(info, (float*) (info + 0x4c), position);
 			obj = d3_CreateSceneModelObject(0, position, rotation, "ub_FLUCHTFLAGGE");
-			d3_CombatFlagObjects[g_772f08] = d3_CreateSceneModelObject(0, position, rotation, str_empty);
+			d3_CombatFlagObjects[cut_CombatUnitCount] = d3_CreateSceneModelObject(0, position, rotation, str_empty);
 			d3_ApplyObjectAnimation(obj, "sonstiges/anim_FLUCHTFLAGGE.baf", 1);
 			mode = (BUILDING_RECORD*) ent->home_building.ip;
 			if (mode != 0 && *(int*) ((char*) mode + 0x54) != 0) {

@@ -36,7 +36,7 @@ void __cdecl d2_ShowOptionsMenu(void)
 			d2_DialogCloseRequested = 1;
 		}
 		d2_UpdateRadioGroup(p);
-		if (g_14ce8d8 != 0 && d2_CurrentElementId != -1) {
+		if (io_LeftButtonPressed != 0 && d2_CurrentElementId != -1) {
 			if (d2_CurrentElementId == b1) {
 				d2_SetFormVisibility(h, 0);
 				d2_ShowGameOptions();

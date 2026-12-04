@@ -14,7 +14,7 @@ typedef struct Ctx {
 	float y;
 } Ctx;
 
-extern char g_6b85a0;
+extern char d3_QuadViewEnabled;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl d3_VisitSceneObjects(int, int, int, void*, void*);
@@ -33,12 +33,12 @@ char* __cdecl d3_PickObject(int cam, float a, float b, int flags)
 	}
 	ctx.mask = 0;
 	ctx.cam = cam;
-	if (g_6b85a0 != 0) {
+	if (d3_QuadViewEnabled != 0) {
 		ctx.x = (d3_ViewportRight - g_1042570) * 0.5f - a;
 		ctx.y = (d3_ViewportBottom - g_1042574) * 0.5f - b;
 	} else {
 		ctx.x = d3_ViewportCenterX - a;
-		ctx.y = g_1052bc8 - b;
+		ctx.y = d3_ViewportCenterY - b;
 	}
 	d3_VisitSceneObjects(d3_ActiveScene, 0, flags, d3_PickClosestObjectCallback, &ctx);
 	for (i = 0; i < 9; i++) {

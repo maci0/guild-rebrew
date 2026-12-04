@@ -1,5 +1,5 @@
-extern int g_6b25b0;
-extern int g_6b23a4;
+extern int crt_MbCurMax;
+extern int crt_CtypeTablePtr;
 #include <stdio.h>
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -72,8 +72,8 @@ void __cdecl d3_UpdateBuildStageMeshes(int action)
 			*(int*) (slot + 0x220) = 5;
 			slot = (int) list.items[idx];
 			if ((*(unsigned char*) (slot + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK)
-			    && g_773dd8 != 0)
-				d3_RemoveSubTreeFromCellTree(slot, g_773dd8);
+			    && d3_SceneCellTree != 0)
+				d3_RemoveSubTreeFromCellTree(slot, d3_SceneCellTree);
 			slot = (int) list.items[idx];
 			*(unsigned char*) (slot + BUILD_MESH_FLAG_OFFSET) &= BUILD_MESH_CLEAR_MASK;
 next_mark:
@@ -98,8 +98,8 @@ next_mark:
 		if (*(int*) (item + 0x220) != 5
 		    || (*(unsigned char*) (item + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK)) {
 			if ((*(unsigned char*) (item + BUILD_MESH_FLAG_OFFSET) & BUILD_MESH_FLAG_MASK)
-			    && g_773dd8 != 0)
-				d3_RemoveSubTreeFromCellTree(item, g_773dd8);
+			    && d3_SceneCellTree != 0)
+				d3_RemoveSubTreeFromCellTree(item, d3_SceneCellTree);
 			item = (int) list.items[idx];
 			*(int*) (item + 0x220) = 5;
 			item = (int) list.items[idx];
@@ -127,10 +127,10 @@ next_mark:
 				strncpy((char*) digits, p + 1, 2);
 				digits[2] = 0;
 				leader = 0;
-				if (g_6b25b0 > 1)
+				if (crt_MbCurMax > 1)
 					flag = _isctype((signed char) digits[0], 4);
 				else
-					flag = *((unsigned char*) g_6b23a4
+					flag = *((unsigned char*) crt_CtypeTablePtr
 					     + (signed char) digits[0] * 2) & 4;
 				if (flag)
 					range[num++] = atoi((char*) digits);
@@ -157,8 +157,8 @@ release:
 	if (slot != 0 && *(int*) (slot + 0x61) != 0)
 		d3_SetSubtreeVisible(*(int*) (slot + 0x61), 1);
 	if (obj != 0) {
-		if (g_773dd8 != 0)
-			d3_RemoveSubTreeFromCellTree(obj, g_773dd8);
+		if (d3_SceneCellTree != 0)
+			d3_RemoveSubTreeFromCellTree(obj, d3_SceneCellTree);
 		d3_DestroyObject(obj);
 	}
 done:

@@ -32,18 +32,22 @@ typedef struct {
 	char pad60[0x2f4 - 0x60];
 } Control;
 
+#ifndef REBREW_GOLD
 extern int d2_ScreenHeight;
-extern int g_1040494;
-extern int g_6a25a8;
+#endif
+#ifndef REBREW_GOLD
+extern int d2_ViewportWidth;
+#endif
+extern int d2_HudClockRectSlot;
 extern int d2_HudTopBarWindowId;
-extern int g_14ce860;
-extern int g_14ce864;
-extern int g_774674;
-extern int g_774678;
-extern int g_77467c;
-extern unsigned char g_77534c;
-extern int g_6a24d8[];
-extern int g_7ea380[15];
+extern int d3_ScreenWidth;
+extern int d3_ScreenHeight;
+extern int d2_HudRightBarSurface;
+extern int d2_HudBottomRightSurface;
+extern int d2_HudTopBarSurface;
+extern unsigned char main_ResolutionIndex;
+extern int d2_HudTopBarXOffsets[];
+extern int d2_GroundplanElements[15];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int tp_d2_GroundplanSurface;
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -72,8 +76,8 @@ void __cdecl d2_InitHudPanels(char* name)
 	char* data;
 	Surface* s;
 
-	d2_SetClipRect(0, 0, g_1040494, d2_ScreenHeight);
-	g_6a25a8 = d2_AllocHudRectSlot(g_1040494 - 0x50, 0x11, 0x30, 0x30, 0);
+	d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
+	d2_HudClockRectSlot = d2_AllocHudRectSlot(d2_ViewportWidth - 0x50, 0x11, 0x30, 0x30, 0);
 	d2_HudTopBarWindowId = d2_CreateWindow(4, 0xa, 0x288, 0x30, 0);
 	d2_CenterWindow(d2_HudTopBarWindowId, 1);
 	data = d2_LoadObj(name, 0);
@@ -100,8 +104,8 @@ void __cdecl d2_InitHudPanels(char* name)
 		add ecx, ebx
 		rep stosb
 	}
-	desc.width = g_14ce860;
-	desc.height = g_14ce864;
+	desc.width = d3_ScreenWidth;
+	desc.height = d3_ScreenHeight;
 	desc.format = 0x15;
 	s = d2_CreateSurface(&desc, 0x20);
 	if (s != 0) {
@@ -109,25 +113,25 @@ void __cdecl d2_InitHudPanels(char* name)
 			d2_DrawShapeToArgbSurface(0, 0, data + *(int*) (data + 0x45), s);
 			d2_UnlockSurface(s);
 		}
-		g_774674 = d2_CreateTiledSurface(s->width - 0x80, 0, 0x80, s->height - 0x80, s, 0);
-		g_774678 = d2_CreateTiledSurface(s->width - 0x100, s->height - 0x80, 0x100, 0x80, s, 0);
-		g_77467c = d2_CreateTiledSurface(g_6a24d8[g_77534c], 0, 0x288, 0x40, s, 0);
+		d2_HudRightBarSurface = d2_CreateTiledSurface(s->width - 0x80, 0, 0x80, s->height - 0x80, s, 0);
+		d2_HudBottomRightSurface = d2_CreateTiledSurface(s->width - 0x100, s->height - 0x80, 0x100, 0x80, s, 0);
+		d2_HudTopBarSurface = d2_CreateTiledSurface(d2_HudTopBarXOffsets[main_ResolutionIndex], 0, 0x288, 0x40, s, 0);
 		d2_ReleaseSurface(s);
 	}
 	m_FreeTracked(data);
-	memset(g_7ea380, 0xff, sizeof(g_7ea380));
-	(*(char**)&g_6a25ac) = name;
-	((Rect*)&g_1040480)->right = ((Rect*)&g_6a3764)->right;
-	((Rect*)&g_1040480)->left = ((Rect*)&g_6a3764)->left;
-	((Rect*)&g_1040480)->top = ((Rect*)&g_6a3764)->top;
-	((Rect*)&g_1040480)->bottom = ((Rect*)&g_6a3764)->bottom;
+	memset(d2_GroundplanElements, 0xff, sizeof(d2_GroundplanElements));
+	(*(char**)&d2_HudThemeResourceId) = name;
+	((Rect*)&d2_DirtyMaxX)->right = ((Rect*)&d3_ViewportLeft_2)->right;
+	((Rect*)&d2_DirtyMaxX)->left = ((Rect*)&d3_ViewportLeft_2)->left;
+	((Rect*)&d2_DirtyMaxX)->top = ((Rect*)&d3_ViewportLeft_2)->top;
+	((Rect*)&d2_DirtyMaxX)->bottom = ((Rect*)&d3_ViewportLeft_2)->bottom;
 	memset(&desc2, 0, sizeof(desc2));
 	desc2.width = 0x68;
 	desc2.height = 0x6e;
 	desc2.format = 0x15;
 	(*(Surface**)&tp_d2_GroundplanSurface) = d2_CreateSurface(&desc2, 3);
 	d2_ClearSurface((*(Surface**)&tp_d2_GroundplanSurface));
-	g_6a25fc = d2_CreateElement(0x286, 0x23c, 0x544);
-	((D2_CONTROL_TL*)d2_Controls)[g_6a25fc].value_05c = 1;
-	d2_SetSlotVisibility(g_6a25fc, 0);
+	d2_EventBarToggleButtonId = d2_CreateElement(0x286, 0x23c, 0x544);
+	((D2_CONTROL_TL*)d2_Controls)[d2_EventBarToggleButtonId].value_05c = 1;
+	d2_SetSlotVisibility(d2_EventBarToggleButtonId, 0);
 }

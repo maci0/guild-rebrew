@@ -13,7 +13,7 @@ int __cdecl ch_CountCharactersNear(int a1, int a2, float* position, float tolera
 	void* e;
 
 	count = 0;
-	p = g_1468ae0;
+	p = ch_CharacterSlots;
 	do {
 		e = *p;
 		if (e != 0) {
@@ -29,7 +29,7 @@ int __cdecl ch_CountCharactersNear(int a1, int a2, float* position, float tolera
 			}
 		}
 		p++;
-	} while ((int) p < ((int) g_1468ae0 + 0xc00));
+	} while ((int) p < ((int) ch_CharacterSlots + 0xc00));
 	return count;
 }
 #else

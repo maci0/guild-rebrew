@@ -1,4 +1,4 @@
-extern char g_67adf0[];
+extern char str_fmt_s_i[];
 #include <stdio.h>
 #include <string.h>
 
@@ -29,9 +29,9 @@ char __cdecl d3_FormatModelVariantName(char* baseName, int altName, int mode, ch
 			i = 2;
 			do {
 				if (i > 0) {
-					sprintf(key, (char*) &g_67adf0, baseName, i - 1);
+					sprintf(key, (char*) &str_fmt_s_i, baseName, i - 1);
 					if (altName != 0 && val != 0) {
-						sprintf(val, (char*) &g_67adf0, (char*) altName, i - 1);
+						sprintf(val, (char*) &str_fmt_s_i, (char*) altName, i - 1);
 					}
 				} else {
 					strcpy(key, baseName);
@@ -55,9 +55,9 @@ char __cdecl d3_FormatModelVariantName(char* baseName, int altName, int mode, ch
 		} else {
 			i = mode;
 		}
-		sprintf(key, (char*) &g_67adf0, baseName, i - 1);
+		sprintf(key, (char*) &str_fmt_s_i, baseName, i - 1);
 		if (altName != 0 && val != 0) {
-			sprintf(val, (char*) &g_67adf0, (char*) altName, i - 1);
+			sprintf(val, (char*) &str_fmt_s_i, (char*) altName, i - 1);
 		}
 	}
 	return 1;

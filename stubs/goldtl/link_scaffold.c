@@ -115,28 +115,27 @@ int __cdecl fcn_4d03e0(void) { return 0; }
 int __cdecl fcn_5e43f0(void) { return 0; }
 int __cdecl fcn_64d41a(void) { return 0; }
 char** g_14a5310 = 0;
-int __cdecl g_662068(void) { return 0; }
-int __cdecl g_662274(void) { return 0; }
+int __cdecl imp_Sleep(void) { return 0; }
+int __cdecl imp_SystemParametersInfoA(void) { return 0; }
 int __cdecl g_66234c(void) { return 0; }
-int __cdecl g_662350(void) { return 0; }
+int __cdecl imp_sendto(void) { return 0; }
 int __cdecl g_662360(void) { return 0; }
-int __cdecl g_662364(void) { return 0; }
+int __cdecl imp_WSAGetLastError(void) { return 0; }
 int __cdecl g_662374(void) { return 0; }
-int __cdecl g_662384(void) { return 0; }
-int __cdecl g_6623a8(void) { return 0; }
-int __cdecl g_68b7a0(void) { return 0; }
-int g_6a3420 = 0;
-int g_773df0 = 0;
-int g_773df8 = 0;
-int g_773e00 = 0;
-int g_773e34 = 0;
-int g_773e38 = 0;
-int g_77464c = 0;
-int g_774754 = 0;
-int g_774758 = 0;
-int g_774774 = 0;
-int g_774968 = 0;
-int __cdecl g_output_share(void) { return 0; }
+int __cdecl imp_recv(void) { return 0; }
+int __cdecl imp_AIL_waveOutClose(void) { return 0; }
+int __cdecl d2_CombatCommandFormId(void) { return 0; }
+int cut_PendingCutscenesReady = 0;
+int d3_CamDragSavedMouseBottom = 0;
+int d3_CamDragLastMouseY = 0;
+int d3_CamDragSavedMouseRight = 0;
+int d3_CamDragSavedMouseLeft = 0;
+int d3_CamDragLastMouseX = 0;
+int d3_CamDragSavedMouseTop = 0;
+int d3_CamDragRestoreCursorX = 0;
+int d3_CamDragRestoreCursorY = 0;
+int d3_CamPanDragActive = 0;
+int d2_RoundSummaryPendingFlag = 0;
 int __cdecl g_panic_callback(void) { return 0; }
 int __cdecl plt_TableLookup(void) { return 0; }
 int __cdecl sub_00576750(void) { return 0; }
@@ -207,12 +206,11 @@ int __cdecl fcn_0064dfda(void) { return 0; }
 int __cdecl fcn_0064e790(void) { return 0; }
 int g_14b5af8 = 0;
 int g_14b5afc = 0;
-short g_14cc5b8 = 0;
-int g_14cc5bc = 0;
-float g_6660e8 = 0;
-float g_6660f0 = 0;
-int g_6777a8 = 0;
-float g_6ad620 = 0;
+short main_MovieWindowClassAtom = 0;
+int main_NextVideoId = 0;
+float flt_inv_148 = 0;
+int d3_DisplaySetupLastAdapter = 0;
+float d3_ProjectileTimeScale = 0;
 /* Calls still name the pre-merge interior VAs; the extent merges folded these
    spans into their owners, and the call sites need a reviewed name binding
    before they can target the owner's symbol. Placeholders keep the link whole
@@ -240,7 +238,7 @@ float flt_lit1_42;
 float flt_lit1_252;
 double dbl_lit1;
 double dbl_lit2;
-int g_662264;
+int imp_SetFocus;
 
 void __cdecl fcn_004f2880(void) { }
 void __cdecl fcn_004f2a80(void) { }
@@ -252,7 +250,7 @@ void __cdecl fcn_00411340(void) { }
 
 void __cdecl fcn_004f18d0(void) { }
 void __cdecl fcn_004e8ad0(void) { }
-int g_7728dc;
+int d2_HistoryMissionVoiceBank;
 
 /* Callees of shim definitions whose bodies are GOLD-side only; the call
    operands are relocations the byte comparison masks. */

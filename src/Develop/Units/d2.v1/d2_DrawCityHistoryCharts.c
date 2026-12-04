@@ -1,14 +1,16 @@
-extern char g_67d444[];
+extern char str_fmt_i[];
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_WindowMetricsView;
 extern int g_1015f50;
+#ifndef REBREW_GOLD
 extern unsigned char *d2_Controls;
+#endif
 extern short gm_GameTimeTailWord;
-extern float g_6628bc;
+extern float flt_0_25;
 extern float g_662924;
-extern float g_66293c;
-extern float g_662a98;
+extern float flt_30_0;
+extern float flt_5_0;
 extern float flt_0_25;
 extern char str_fmt_i[3];
 
@@ -37,10 +39,9 @@ void __cdecl io_FormatTextBuffer(char *, char *, ...);
 #define CHART_VALUE (*(int*) ((char*) d2_Controls + id * 0x2ec + 0x60))
 #define CHART_WINDOW_WIDTH (*(short*) (0xf8f128 + win * 0x3c4))
 #define CHART_WINDOW_HEIGHT (*(short*) (0xf8f12a + win * 0x3c4))
-#define g_66293c (*(float*) 0x5eb81c)
-#define g_6628bc flt_0_25
+#define flt_30_0 (*(float*) 0x5eb81c)
 #define g_662924 (*(float*) 0x5eb804)
-#define g_67d444 (str_fmt_i[0])
+#define str_fmt_i (str_fmt_i[0])
 #define CHART_PERCENT ((char*) 0x62d43c)
 #define d2_EqualizeWindowButtonWidths ((int (__cdecl *)(int, int, char*, int)) 0x473640)
 #define d2_MeasureTextWidth ((int (__cdecl *)(char*, int)) 0x46ea00)
@@ -92,14 +93,14 @@ void __cdecl d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int win)
 	d2_PlotRadius = 0;
 	d2_DrawLine(0x2d, 8, 0x2d, h - 0x13, 0x10, 0x10, 0x10);
 	d2_DrawLine(0x2d, h - 0x13, w - 0x3b, h - 0x13, 0x10, 0x10, 0x10);
-	y = (float) h - g_66293c;
+	y = (float) h - flt_30_0;
 	for (i = 0; i < 4; i++) {
-		n = ((float) i * g_6628bc * y + g_662924);
+		n = ((float) i * flt_0_25 * y + g_662924);
 		d2_DrawLine(0x28, n, 0x2d, n, 0x10, 0x10, 0x10);
 	}
 	for (i = 0, n = 0x64; n > 0; i++, n -= 0x19) {
 		io_FormatTextBuffer(loc.buf, CHART_PERCENT, n);
-		id = d2_EqualizeWindowButtonWidths(3, ((float) i * g_6628bc * y + 5.0f), loc.buf, d2_CurrentWindowId);
+		id = d2_EqualizeWindowButtonWidths(3, ((float) i * flt_0_25 * y + 5.0f), loc.buf, d2_CurrentWindowId);
 		CHART_WIDTH = 0x23;
 		CHART_VALUE = 1;
 	}
@@ -109,12 +110,12 @@ void __cdecl d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int win)
 		x2 = w - 0x37;
 		d2_DrawLine(x2, 8, x1, 8, 0x10, 0x10, 0x10);
 		d2_DrawLine(x2, (h - 0x1e) / 2 + 8, x1, (h - 0x1e) / 2 + 8, 0x10, 0x10, 0x10);
-		io_FormatTextBuffer(loc.buf, (char *) &g_67d444, m);
+		io_FormatTextBuffer(loc.buf, (char *) &str_fmt_i, m);
 		d = d2_MeasureTextWidth(loc.buf, 0x55) + 2;
 		id = d2_EqualizeWindowButtonWidths(x1, 5, loc.buf, d2_CurrentWindowId);
 		CHART_WIDTH = d;
 		CHART_VALUE = 1;
-		io_FormatTextBuffer(loc.buf, (char *) &g_67d444, m / 2);
+		io_FormatTextBuffer(loc.buf, (char *) &str_fmt_i, m / 2);
 		id = d2_EqualizeWindowButtonWidths(x1, (h - 0x1e) / 2 + 5, loc.buf, d2_CurrentWindowId);
 		CHART_WIDTH = d;
 		CHART_VALUE = 1;
@@ -125,7 +126,7 @@ void __cdecl d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int win)
 	*(short *) ((char *) loc.src + 0xc) = gm_GameTimeTailWord;
 	gm_PackGameTime(loc.src, loc.out);
 	if (loc.out[1] == 1) {
-		io_FormatTextBuffer(loc.buf, (char *) &g_67d444, *(short *) (loc.out + 2));
+		io_FormatTextBuffer(loc.buf, (char *) &str_fmt_i, *(short *) (loc.out + 2));
 		d = d2_MeasureTextWidth(loc.buf, 0x55);
 		id = d2_EqualizeWindowButtonWidths(step * 16 + 0x2d, h - 0xd, loc.buf, d2_CurrentWindowId);
 		CHART_WIDTH = d;
@@ -136,7 +137,7 @@ void __cdecl d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int win)
 		n = step * i + 0x2d;
 		d2_DrawLine(n, h - 0x13, n, h - 0x10, 0x10, 0x10, 0x10);
 		if (loc.out[1] == 1) {
-			io_FormatTextBuffer(loc.buf, (char *) &g_67d444, *(short *) (loc.out + 2));
+			io_FormatTextBuffer(loc.buf, (char *) &str_fmt_i, *(short *) (loc.out + 2));
 			d = d2_MeasureTextWidth(loc.buf, 0x55);
 			id = d2_EqualizeWindowButtonWidths(n, h - 0xd, loc.buf, d2_CurrentWindowId);
 			CHART_WIDTH = d;
@@ -146,7 +147,7 @@ void __cdecl d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int win)
 		gm_PackGameTime(loc.src, loc.out);
 	}
 	if (loc.out[1] == 1) {
-		io_FormatTextBuffer(loc.buf, (char *) &g_67d444, *(short *) (loc.out + 2));
+		io_FormatTextBuffer(loc.buf, (char *) &str_fmt_i, *(short *) (loc.out + 2));
 		d = d2_MeasureTextWidth(loc.buf, 0x55);
 		id = d2_EqualizeWindowButtonWidths(0x2d, h - 0xd, loc.buf, d2_CurrentWindowId);
 		CHART_WIDTH = d;

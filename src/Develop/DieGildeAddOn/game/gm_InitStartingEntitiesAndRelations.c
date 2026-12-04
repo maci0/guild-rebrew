@@ -61,7 +61,7 @@ extern unsigned char *lpGebaeudeINST;
 extern unsigned char *gm_CityEntity;
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char gm_ActiveTownIndex;
-extern int g_6a3424;
+extern int gm_DebugSetupLogFlag;
 extern unsigned char gm_SelectedMissionIndex;
 
 int __cdecl gm_RandomMod(int);
@@ -286,7 +286,7 @@ void __cdecl gm_InitStartingEntitiesAndRelations(void)
 		counts[0x10]++;
 	}
 
-	if (g_6a3424) {
+	if (gm_DebugSetupLogFlag) {
 		outer = 0;
 		for (inner = 0; inner < 0xa900; inner += 0xa9) {
 			p = (Player *)(lpGebaeudeINST + inner);
@@ -393,7 +393,7 @@ handles_done:
 				e = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[slot];
 				if (*(unsigned char *)(e + 2) == 5
 						|| *(unsigned char *)(e + 2) == 4) {
-					if (g_6a3424) {
+					if (gm_DebugSetupLogFlag) {
 						if (kind != 9 && kind != 5) {
 							if (kind != 4 && kind != 0x10 && kind != 0x13) {
 								cm_RequestAssignWorker((unsigned char *)p, 0, o->role_22f, 0);

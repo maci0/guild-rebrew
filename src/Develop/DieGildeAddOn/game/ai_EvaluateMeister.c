@@ -42,11 +42,11 @@ typedef struct {
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* g_100e748;
+extern char* ai_CurrentMeisterBuilding;
 extern LightState ai_MeisterDebugState;
-extern Master47de* g_100dc28;
-extern Ent47de* g_100dc2c;
-extern int g_100dc30;
+extern Master47de* ai_EvaluatedMeister;
+extern Ent47de* ai_EvaluatedMeisterOwner;
+extern int ai_EvaluatedMeisterBudget;
 
 int __cdecl gm_CanEvaluateMaster(char*);
 int __cdecl gm_AccumulateTyped2(void*);
@@ -78,9 +78,9 @@ void __cdecl ai_EvaluateMeister(char* ent)
 	if (!(m->flags & 1)) {
 		return;
 	}
-	if (m == (Master47de*)g_100e748) {
-		sprintf(buf, "Evaluation von Meister %s in %s beginnt...", ((Master47de*)g_100e748)->name, ((Master47de*)g_100e748)->bld->name);
-		sprintf(buf, "Aktuelles Budget: %li", ((Master47de*)g_100e748)->budget);
+	if (m == (Master47de*)ai_CurrentMeisterBuilding) {
+		sprintf(buf, "Evaluation von Meister %s in %s beginnt...", ((Master47de*)ai_CurrentMeisterBuilding)->name, ((Master47de*)ai_CurrentMeisterBuilding)->bld->name);
+		sprintf(buf, "Aktuelles Budget: %li", ((Master47de*)ai_CurrentMeisterBuilding)->budget);
 		sprintf(buf, "Tats\xe4" "chlich verf\xfcgbares Budget: %li", gm_AccumulateTyped2(&((Ent47de*)gm_EntitySlotTable)[m->bld->owner]));
 	}
 	if (m->bld->owner == m->id) {
@@ -88,9 +88,9 @@ void __cdecl ai_EvaluateMeister(char* ent)
 	}
 	if (m->bld == ((Bld47de*)d2_VisitedBuilding) || m->bld == ((Bld47de*)d2_InteriorBuilding)) {
 		ai_MeisterDebugState.owner = (char*) m->bld;
-		g_100dc28 = m;
-		g_100dc2c = &((Ent47de*)gm_EntitySlotTable)[m->bld->owner];
-		g_100dc30 = m->budget;
+		ai_EvaluatedMeister = m;
+		ai_EvaluatedMeisterOwner = &((Ent47de*)gm_EntitySlotTable)[m->bld->owner];
+		ai_EvaluatedMeisterBudget = m->budget;
 	}
 	if (gm_GetBuildingTypeCategory(m->bld->office) == 1 || gm_GetBuildingTypeCategory(m->bld->office) == 4) {
 		k = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[m->bld->office].category;

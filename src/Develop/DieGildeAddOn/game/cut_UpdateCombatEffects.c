@@ -14,15 +14,15 @@ typedef struct {
 } V43a3f0;
 
 extern char* cut_ActivePlayerEntity;
-extern int g_68b79c;
+extern int cut_CombatActive;
 extern volatile int gm_GameTicks;
 extern char* ch_ContextCharacters[32];
-extern float g_6628a4;
+extern float flt_255_0;
 
 extern float flt_100_0;
 extern double dbl_0_01;
-extern double g_664ee8;
-extern double g_662ad8;
+extern double dbl_0_08;
+extern double dbl_0_25;
 
 char* __cdecl gm_LookupWeaponSpec(int);
 unsigned int __cdecl cut_RandMod(unsigned int);
@@ -59,7 +59,7 @@ void __cdecl cut_UpdateCombatEffects(void)
 	int found;
 	int t;
 
-	if (*(int*) (cut_ActivePlayerEntity + 4) == g_68b79c) {
+	if (*(int*) (cut_ActivePlayerEntity + 4) == cut_CombatActive) {
 		if ((unsigned int) gm_GameTicks % 350 == 0) {
 			for (p = ch_ContextCharacters; (int) p < (int) &ch_ContextCharacters[32]; p++) {
 				e = *p;
@@ -164,7 +164,7 @@ void __cdecl cut_UpdateCombatEffects(void)
 					o = *(char**) (e + 0x184);
 					s = (char*) *(int*) (o + 0x128);
 					if (s == 0 || (s[9] != 0x2d && s[9] != 0x3a)) {
-						if (g_664ee8 < fabs(v)) {
+						if (dbl_0_08 < fabs(v)) {
 							e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
 							d3_SetObjectEulerRotation(e34, *(int*) (e34 + 0x84), *(float*) (e34 + 0x88) + v * 0.25, *(int*) (e34 + 0x8c));
 						}

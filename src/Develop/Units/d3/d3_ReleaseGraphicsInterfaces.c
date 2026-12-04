@@ -14,8 +14,8 @@ struct unk_41b4b0 {
 	struct unkvtbl_41b4b0* vtbl;
 };
 
-extern void* g_6b5de4;
-extern void* g_6b5ddc;
+extern void* d3_OverlayFont;
+extern void* d3_Direct3D8;
 extern unsigned long d3_LastReleaseRefCount;
 
 
@@ -25,16 +25,16 @@ extern unsigned long d3_LastReleaseRefCount;
 void __cdecl d3_ReleaseGraphicsInterfaces(void)
 {
 	d3_InvalidateDeviceResources();
-	if ((*(struct unk_41b4b0**)&g_6b5de4) != 0) {
-		d3_LastReleaseRefCount = (*(struct unk_41b4b0**)&g_6b5de4)->vtbl->Release((*(struct unk_41b4b0**)&g_6b5de4));
-		(*(struct unk_41b4b0**)&g_6b5de4) = 0;
+	if ((*(struct unk_41b4b0**)&d3_OverlayFont) != 0) {
+		d3_LastReleaseRefCount = (*(struct unk_41b4b0**)&d3_OverlayFont)->vtbl->Release((*(struct unk_41b4b0**)&d3_OverlayFont));
+		(*(struct unk_41b4b0**)&d3_OverlayFont) = 0;
 	}
 	if ((*(struct unk_41b4b0**)&d3_Direct3DDevice8) != 0) {
 		d3_LastReleaseRefCount = (*(struct unk_41b4b0**)&d3_Direct3DDevice8)->vtbl->Release((*(struct unk_41b4b0**)&d3_Direct3DDevice8));
 		(*(struct unk_41b4b0**)&d3_Direct3DDevice8) = 0;
 	}
-	if ((*(struct unk_41b4b0**)&g_6b5ddc) != 0) {
-		d3_LastReleaseRefCount = (*(struct unk_41b4b0**)&g_6b5ddc)->vtbl->Release((*(struct unk_41b4b0**)&g_6b5ddc));
-		(*(struct unk_41b4b0**)&g_6b5ddc) = 0;
+	if ((*(struct unk_41b4b0**)&d3_Direct3D8) != 0) {
+		d3_LastReleaseRefCount = (*(struct unk_41b4b0**)&d3_Direct3D8)->vtbl->Release((*(struct unk_41b4b0**)&d3_Direct3D8));
+		(*(struct unk_41b4b0**)&d3_Direct3D8) = 0;
 	}
 }

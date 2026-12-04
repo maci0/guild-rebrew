@@ -15,7 +15,7 @@ typedef struct
 extern char s_67d420[];
 
 #if defined(REBREW_GOLD)
-extern GOLD_GUI_WINDOW g_00f8f120[];
+extern GOLD_GUI_WINDOW d2_Windows[];
 void __cdecl d2_ReorderControlInWindow(int slot, GuiWin* parent);
 #else
 extern Win_1015f40 d2_Windows[0x60];
@@ -36,7 +36,7 @@ int __cdecl d2_AddWindowChild(int id, int win)
 	if (win < 0 || win > 0x60) {
 		return 0;
 	}
-	w = &g_00f8f120[win];
+	w = &d2_Windows[win];
 	if (w->active == 0) {
 		return 0;
 	}
@@ -45,14 +45,14 @@ int __cdecl d2_AddWindowChild(int id, int win)
 		return 0;
 	}
 	d2_ReorderControlInWindow(id, (GuiWin*) w);
-	g_00f8f080[id].parent = (GuiWin*) w;
-	g_00f8f080[id].f40 = g_00f8f080[w->id].f40;
-	g_00f8f080[id].f22 = w->y;
-	g_00f8f080[id].f24 = w->height + w->y;
-	g_00f8f080[id].f1e = w->x;
-	g_00f8f080[id].f20 = w->width + w->x;
-	*(int*) ((char*) &g_00f8f080[id] + 0x38) = *(int*) ((char*) &g_00f8f080[w->id] + 0x38);
-	bottom = g_00f8f080[id].f16 + g_00f8f080[id].y - w->y;
+	d2_Controls[id].parent = (GuiWin*) w;
+	d2_Controls[id].f40 = d2_Controls[w->id].f40;
+	d2_Controls[id].f22 = w->y;
+	d2_Controls[id].f24 = w->height + w->y;
+	d2_Controls[id].f1e = w->x;
+	d2_Controls[id].f20 = w->width + w->x;
+	*(int*) ((char*) &d2_Controls[id] + 0x38) = *(int*) ((char*) &d2_Controls[w->id] + 0x38);
+	bottom = d2_Controls[id].f16 + d2_Controls[id].y - w->y;
 	if (bottom > w->limit) {
 		w->limit = bottom + 4;
 	}

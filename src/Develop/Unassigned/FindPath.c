@@ -1,6 +1,6 @@
-extern int g_6b7d64;
-extern int g_678c08;
-extern int g_678c0c;
+extern int ch_PathUseForwardSearch;
+extern int ch_PathGridMask;
+extern int ch_PathGridShift;
 
 // SIZE 0xc
 struct path_421350 {
@@ -31,12 +31,12 @@ unsigned short __cdecl FindPath(struct path_421350* path, char* map, int x0, int
 		return 0xffff;
 	}
 	path->n = 0;
-	if (g_6b7d64 != 0) {
+	if (ch_PathUseForwardSearch != 0) {
 		r = RunForwardPathSearch(map, x0, y0, x1, y1, flags);
 		if (r != 0xffff) {
 			for (c = r; path->n < path->max && c != 0xffff; c = (*(struct PATH_CELL_REF**) (map + 0x24))[c].prev) {
-				path->cells[path->n * 2] = *(unsigned char*) &g_678c08 & (unsigned char) c;
-				path->cells[path->n * 2 + 1] = (c >> *(unsigned short*) &g_678c0c);
+				path->cells[path->n * 2] = *(unsigned char*) &ch_PathGridMask & (unsigned char) c;
+				path->cells[path->n * 2 + 1] = (c >> *(unsigned short*) &ch_PathGridShift);
 				path->n++;
 			}
 		}
@@ -44,8 +44,8 @@ unsigned short __cdecl FindPath(struct path_421350* path, char* map, int x0, int
 		r = RunBidirectionalPathSearch(map, x0, y0, x1, y1, flags);
 		if (r != 0xffff) {
 			for (c = r; path->n < path->max && c != 0xffff; c = (*(struct PATH_CELL_REF**) (map + 0x24))[c].prev) {
-				path->cells[path->n * 2] = *(unsigned char*) &g_678c08 & (unsigned char) c;
-				path->cells[path->n * 2 + 1] = (c >> *(unsigned short*) &g_678c0c);
+				path->cells[path->n * 2] = *(unsigned char*) &ch_PathGridMask & (unsigned char) c;
+				path->cells[path->n * 2 + 1] = (c >> *(unsigned short*) &ch_PathGridShift);
 				path->n++;
 			}
 		}

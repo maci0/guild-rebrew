@@ -29,9 +29,9 @@ typedef struct Msg4ad6a0 {
 	char pad70[0x88];     /* +0x70 */
 } Msg4ad6a0;
 
-extern int g_7728d0;
+extern int amt_SelectedSpecialOfficeIdx;
 extern int g_664e10[];
-extern int g_664e34[];
+extern int amt_SpecialOfficeFlagMasks[];
 extern char gm_EntitySlotTable[];
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
@@ -51,9 +51,9 @@ void __cdecl amt_SendSpecialOfficeSlot(int a1);
 /* Rates every listed entity against the office record, then hands the highest
  * scoring owner to the office and notifies the other guild masters. */
 #if defined(REBREW_GOLD)
-#define g_7728d0 (*(int*)0x6f0720)
+#define amt_SelectedSpecialOfficeIdx (*(int*)0x6f0720)
 #define g_664e10 ((int*)0x5edb78)
-#define g_664e34 ((int*)0x5edb9c)
+#define amt_SpecialOfficeFlagMasks ((int*)0x5edb9c)
 #define gm_EntitySlotTable ((char*) g_slot_table)
 #define gm_GameTime gm_CurrentYear
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x49b9e0: addresses read from its body (D18) */
@@ -76,11 +76,11 @@ void __cdecl amt_AssignSpecialOffices(void)
 	int selectedOwnerId;
 	float highestScore;
 
-	if ((unsigned int) g_7728d0 >= 3) {
+	if ((unsigned int) amt_SelectedSpecialOfficeIdx >= 3) {
 		return;
 	}
-	id = g_664e10[g_7728d0];
-	mask = g_664e34[g_7728d0];
+	id = g_664e10[amt_SelectedSpecialOfficeIdx];
+	mask = amt_SpecialOfficeFlagMasks[amt_SelectedSpecialOfficeIdx];
 	if (amt_FindOfficeSlotByType(id, info) == 0) {
 		return;
 	}

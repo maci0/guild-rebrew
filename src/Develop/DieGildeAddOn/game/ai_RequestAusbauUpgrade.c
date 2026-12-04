@@ -7,7 +7,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char g_67e348[];
+extern char str_AI_kapazitaet[];
 
 unsigned short __cdecl gm_RandomMod(int n);
 struct unit;
@@ -49,10 +49,10 @@ void __cdecl ai_RequestAusbauUpgrade(char* slot, ENTITY_SLOT* entity, int chance
 	*(int*) (msg + 0x58) = *(int*) (slot + 2);
 	*(int*) (msg + 0x5c) = 1;
 	*(int*) (msg + 0x64) = 1;
-	cm_SendLogAction((int) g_67e348);
+	cm_SendLogAction((int) str_AI_kapazitaet);
 	cm_SendCopyEntityData((int) msg);
 	cm_RequestMoveCredits(-1, *(int*) (gm_EntityIdField + *(unsigned short*) (entity->home_building.p + 0x27) * 0x21c), gm_ActiveTownIndex, 0x3200);
 	entity->f_1b8 += -0x3200;
-	cm_SendTraceEnd((int) g_67e348);
+	cm_SendTraceEnd((int) str_AI_kapazitaet);
 	entity->f_1c8.u32 |= 8;
 }

@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_6a2f5c[];
-extern char g_681140[];
+extern char str_Z_s_2[];
+extern char str_ia_s_N[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char io_LastKeyScancode;
-extern int g_6a81dc[5];
+extern int d2_CompletedTutorialFlags[5];
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
@@ -15,7 +15,7 @@ typedef struct D2_CONTROL_TL {
 	int flags_1d0;
 	char pad1c4[0x2ec - 0x1c4];
 } D2_CONTROL_TL;
-#define d2_Controls ((char*)g_00f8f080)
+#define d2_Controls ((char*)d2_Controls)
 #endif
 char* __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(char*);
@@ -46,20 +46,20 @@ int __cdecl d2_ChooseTutorial(void)
 	menu = d2_LoadForm(0, 0, "tutorial\\CHOOSE_tutorial");
 	d2_CenterDialogWindows(menu);
 	d2_SetForm(menu, 1);
-	io_AppendText((char*) &g_6a2f5c, 0x3f1a);
+	io_AppendText((char*) &str_Z_s_2, 0x3f1a);
 	d2_SetForm(menu, 2);
 	for (; i < 5; i++) {
-		item = io_AppendText((char*) &g_681140, 0x3f1b + i);
+		item = io_AppendText((char*) &str_ia_s_N, 0x3f1b + i);
 		item = d2_GetWindowListItem(menu, 2, item);
 		ids[i] = (int) item;
 		index = (int) item;
 		(*&((D2_CONTROL_TL*)d2_Controls)[index].value_058) = 1;
-		(*&((D2_CONTROL_TL*)d2_Controls)[index].value_038) = g_6a81dc[i];
+		(*&((D2_CONTROL_TL*)d2_Controls)[index].value_038) = d2_CompletedTutorialFlags[i];
 		(*&((D2_CONTROL_TL*)d2_Controls)[index].flags_1d0) &= -3;
 	}
-	item = io_AppendText((char*) &g_681140, 0x3f20);
+	item = io_AppendText((char*) &str_ia_s_N, 0x3f20);
 	result = d2_GetWindowListItem(menu, 2, item);
-	item = io_AppendText((char*) &g_681140, 0x3f21);
+	item = io_AppendText((char*) &str_ia_s_N, 0x3f21);
 	result2 = d2_GetWindowListItem(menu, 2, item);
 	d2_SetForm(menu, 2);
 
@@ -102,9 +102,9 @@ int __cdecl d2_ChooseTutorial(void)
 #endif
 						if (*&((D2_CONTROL_TL*)(d2_Controls + index))->value_038 != 0) {
 							n++;
-							g_6a81dc[k] = 1;
+							d2_CompletedTutorialFlags[k] = 1;
 						} else {
-							g_6a81dc[k] = 0;
+							d2_CompletedTutorialFlags[k] = 0;
 						}
 					}
 					if (n != 0) {

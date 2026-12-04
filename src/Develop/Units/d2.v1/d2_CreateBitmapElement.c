@@ -41,8 +41,12 @@ typedef struct {
 	char p90[0x264];
 } Tile;
 
+#ifndef REBREW_GOLD
 extern int d2_ScreenHeight;
-extern int g_1040494;
+#endif
+#ifndef REBREW_GOLD
+extern int d2_ViewportWidth;
+#endif
 
 int __cdecl d2_AllocateElement(void);
 Surf* __cdecl d2_CreateSurface(Desc*, int);
@@ -100,7 +104,7 @@ int __cdecl d2_CreateBitmapElement(int x, int y, int w, int h, char* src)
 	((D2_CONTROL_TL*) d2_Controls)[idx].clip_top = 0;
 	((D2_CONTROL_TL*) d2_Controls)[idx].clip_bottom = d2_ScreenHeight;
 	((D2_CONTROL_TL*) d2_Controls)[idx].clip_left = 0;
-	((D2_CONTROL_TL*) d2_Controls)[idx].clip_right = g_1040494;
+	((D2_CONTROL_TL*) d2_Controls)[idx].clip_right = d2_ViewportWidth;
 	fill0((char*) &desc, 0x5c);
 	desc.h = h;
 	desc.w = w;

@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char g_85a0a2[];
-extern char g_6653a0[];
+extern char gm_TitleWealthThresholds[];
 extern char gm_SlotTableKindView[];
 #include <string.h>
 
@@ -64,7 +64,7 @@ void __cdecl gm_AdvanceTitle(unsigned int entityIndex)
 	if (limit > 0xa) {
 		limit = 0xa;
 	}
-	if (v > *(int*) ((char*) &g_6653a0 + limit * 4) && count == 1) {
+	if (v > *(int*) ((char*) &gm_TitleWealthThresholds + limit * 4) && count == 1) {
 		found = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 5, 0xf);
 		if (found == 0) {
 			return;
@@ -82,7 +82,7 @@ void __cdecl gm_AdvanceTitle(unsigned int entityIndex)
 		}
 		return;
 	}
-	if (v > *(int*) ((char*) &g_6653a0 + limit * 4) && count < 9) {
+	if (v > *(int*) ((char*) &gm_TitleWealthThresholds + limit * 4) && count < 9) {
 		*((unsigned char*)&entityIndex + 3) = count + 1;
 		if (slot->entity_state.c != 6 && slot->entity_state.c != 7) {
 			cm_BeginPacketFieldDelta((char *) slot, slot->entity_id.s32);

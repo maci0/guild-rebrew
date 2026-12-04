@@ -1,7 +1,9 @@
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-extern GuiEnt* g_00f8f080; /* 0x00f8f080 */
+#ifdef REBREW_GOLD
+extern GuiEnt* d2_Controls; /* 0x00f8f080 */
+#endif
 
 typedef struct Slot {
 	int id;
@@ -32,7 +34,7 @@ int __cdecl d2_GetControlValue(int slot)
 	GuiEnt* s;
 	char* d;
 
-	s = &g_00f8f080[slot];
+	s = &d2_Controls[slot];
 	if (s->kind == 0x41) {
 		d = s->data;
 		if (*(int*) (d + 0x28) & 0x10) {

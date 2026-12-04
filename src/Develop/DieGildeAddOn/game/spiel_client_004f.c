@@ -6,8 +6,8 @@
 #include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
 extern char* gm_CityEntity;
 extern unsigned char* lpGebaeudePROT;
-extern int g_6652f8[];
-extern float g_6652d8[];
+extern int gm_PowerOfTwoMasks[];
+extern float g_output_share[];
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
@@ -69,7 +69,7 @@ int __cdecl gv_RentGravePlot(char* req)
 	slot->f_8.u16 = entity2->max_hp.u16;
 	slot->f_a.u16 = *(unsigned short*) (req + 0x11) + (unsigned short) gm_GameTime.a;
 	slot->f_c = 0xff;
-	for (j = 0; j < g_6652f8[*(int*) (req + 0xc)]; j++) {
+	for (j = 0; j < gm_PowerOfTwoMasks[*(int*) (req + 0xc)]; j++) {
 		*(int*) (slot->f_10 + j * 0x44) = -1;
 	}
 	if (*(int*) (req + 0x13) > 0) {
@@ -77,12 +77,12 @@ int __cdecl gv_RentGravePlot(char* req)
 			*(int*) (req + 0x13));
 		gm_AddObjekt(*(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[entity1->slot_index.u16] + 4),
 			(unsigned short) ((int*)g_8680b4)[gm_ActiveTownIndex * 189],
-			(int) (*(int*) (req + 0x13) * g_6652d8[*(int*) (req + 0xc)]));
+			(int) (*(int*) (req + 0x13) * g_output_share[*(int*) (req + 0xc)]));
 		off = entity1->slot_index.u16 * (int)sizeof(ENTITY_RECORD);
 		player = gm_EntitySlotTable + off;
 		if ((char*) entity2 != player && gm_EntitySlotTable[off + 2] == 6) {
 			he_NotifyFriedhofEvent08(player, entity2, entity1, *(int*) (req + 0xc), *(int*) (req + 0x13),
-				(*(int*) (req + 0x13) * g_6652d8[*(int*) (req + 0xc)]));
+				(*(int*) (req + 0x13) * g_output_share[*(int*) (req + 0xc)]));
 		}
 	}
 	return 0;

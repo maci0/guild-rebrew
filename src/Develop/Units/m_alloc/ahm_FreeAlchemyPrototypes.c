@@ -4,7 +4,7 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
-extern int g_772fe0;
+extern int ahm_RecipePrototypeCount;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 
 void __cdecl m_FreeTracked(int);
@@ -21,6 +21,6 @@ void __cdecl ahm_FreeAlchemyPrototypes(void)
 		m_FreeTracked((int) ahm_RecipePrototypes);
 		ahm_RecipePrototypes = 0;
 	}
-	g_772fe0 = 0;
+	ahm_RecipePrototypeCount = 0;
 	ahm_PlayerPrototypeCount = 0;
 }

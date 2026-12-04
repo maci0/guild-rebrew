@@ -19,8 +19,8 @@ void __cdecl d2_CloseWindow(int);
 
 #if defined(REBREW_GOLD)
 
-extern short g_fb9070;
-extern short g_fb9072;
+extern short d2_ScreenHeight;
+extern short d2_ViewportWidth;
 
 /* ADDRESS: GOLD 0x005d7cf0 */
 void __cdecl d2_ShowCreditsScreen(void)
@@ -31,25 +31,25 @@ void __cdecl d2_ShowCreditsScreen(void)
 	int i;
 
 	speed = 4;
-	fade = d2_StartScreenFade(0, 0, g_fb9072, g_fb9070, s_67d67c, 0x3c, 1);
+	fade = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, s_67d67c, 0x3c, 1);
 	while ((*fade & 4) == 0) {
 		main_RunFrameLoop(0, 0x24087);
 	}
 	d2_ReleaseOverlaySprite(fade);
-	d2_StartScreenFade(0, 0, g_fb9072, g_fb9070, s_67d67c, 0x3c, 10);
+	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, s_67d67c, 0x3c, 10);
 	d2_ClearScreen();
 	d2_SetBackdropResource(0x7ad);
-	win = d2_CreateWindow(100, 0, 0x258, g_fb9070, 0x10);
+	win = d2_CreateWindow(100, 0, 0x258, d2_ScreenHeight, 0x10);
 	d2_CenterWindow(win, 1);
 	io_AppendText((char*) (0x2004));
-	(*(GOLD_GUI_WINDOW**)&d2_CurrentWindow)->scroll = -g_fb9070;
+	(*(GOLD_GUI_WINDOW**)&d2_CurrentWindow)->scroll = -d2_ScreenHeight;
 	i = 0;
 	d2_SuppressOverlay = 1;
 	while (main_RunFrameLoop(d2_ShowCreditsScreen, 0x24087)) {
 		if (io_RightButtonReleased || io_LastKeyScancode) {
 			d2_DialogCloseRequested = 1;
 		}
-		(*(GOLD_GUI_WINDOW**)&d2_CurrentWindow) = &g_f8f120[win];
+		(*(GOLD_GUI_WINDOW**)&d2_CurrentWindow) = &d2_Windows[win];
 		if (i % speed == 0) {
 			(*(GOLD_GUI_WINDOW**)&d2_CurrentWindow)->scroll++;
 		}
@@ -65,10 +65,10 @@ void __cdecl d2_ShowCreditsScreen(void)
 			speed = 1;
 		}
 	}
-	fade = d2_StartScreenFade(0, 0, g_fb9072, g_fb9070, s_67d67c, 0x3c, 1);
+	fade = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, s_67d67c, 0x3c, 1);
 	while ((*fade & 4) == 0) {
 		main_RunFrameLoop(0, 0x24087);
-		(*(GOLD_GUI_WINDOW**)&d2_CurrentWindow) = &g_f8f120[win];
+		(*(GOLD_GUI_WINDOW**)&d2_CurrentWindow) = &d2_Windows[win];
 		if (i % speed == 0) {
 			(*(GOLD_GUI_WINDOW**)&d2_CurrentWindow)->scroll++;
 		}
@@ -84,14 +84,14 @@ void __cdecl d2_ShowCreditsScreen(void)
 	d2_CloseWindow(win);
 	d2_SetBackdropResource(0x797);
 	d2_ReleaseOverlaySprite(fade);
-	d2_StartScreenFade(0, 0, g_fb9072, g_fb9070, s_67d67c, 0x3c, 10);
+	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, s_67d67c, 0x3c, 10);
 	d2_SuppressOverlay = 0;
 }
 
 #else
 
 extern int d2_ScreenHeight;
-extern int g_1040494;
+extern int d2_ViewportWidth;
 extern Win_1015f40 d2_Windows[0x60];
 
 /* ADDRESS: GOLDTL 0x005e4970 */
@@ -104,12 +104,12 @@ void __cdecl d2_ShowCreditsScreen(void)
 	int i;
 
 	speed = 4;
-	fade = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, s_67d67c, 0x3c, 1);
+	fade = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, s_67d67c, 0x3c, 1);
 	while ((*fade & 4) == 0) {
 		main_RunFrameLoop(0, 0x24087);
 	}
 	d2_ReleaseOverlaySprite(fade);
-	d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, s_67d67c, 0x3c, 10);
+	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, s_67d67c, 0x3c, 10);
 	d2_ClearScreen();
 	d2_SetBackdropResource(0x7ad);
 	win = d2_CreateWindow(100, 0, 0x258, d2_ScreenHeight, 0x10);
@@ -139,7 +139,7 @@ void __cdecl d2_ShowCreditsScreen(void)
 			speed = 1;
 		}
 	}
-	fade = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, s_67d67c, 0x3c, 1);
+	fade = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, s_67d67c, 0x3c, 1);
 	while ((*fade & 4) == 0) {
 		main_RunFrameLoop(0, 0x24087);
 		(*(D2_WIN**)&d2_CurrentWindow) = &((D2_WIN*)d2_Windows)[win];
@@ -158,7 +158,7 @@ void __cdecl d2_ShowCreditsScreen(void)
 	d2_CloseWindow(win);
 	d2_SetBackdropResource(0x797);
 	d2_ReleaseOverlaySprite(fade);
-	d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, s_67d67c, 0x3c, 10);
+	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, s_67d67c, 0x3c, 10);
 	d2_SuppressOverlay = 0;
 }
 

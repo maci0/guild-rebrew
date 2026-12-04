@@ -19,7 +19,7 @@ int __cdecl ai_FindEntityInFavorRange(unsigned short* entity, int kind, int filt
 	int idx;
 	float f;
 
-	step = g_6643d8[gm_RandomMod(0x10)];
+	step = ai_SmallCellSearchSteps[gm_RandomMod(0x10)];
 	flag = 0;
 	buf[2] = filterLo;
 	buf[5] = 0;

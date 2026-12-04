@@ -13,7 +13,9 @@ typedef struct
 } Slot;
 // SIZE 0x2f4
 
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern char s_6ac948[];
 extern char s_68be7c[];
 
@@ -58,9 +60,9 @@ int __cdecl d2_PopulateOwnerBuildingList(unsigned short* who, int n, int* arr)
 		d2_ShowTxt(0x80, cnt * 0x40 + 0x1b, buf, d2_CurrentWindowId);
 		if (flag == 1 && cnt < n) {
 #if defined(REBREW_GOLD)
-			((D2_CONTROL_GOLD*) g_00f8f080)[h].value_04c = 1;
-			((D2_CONTROL_GOLD*) g_00f8f080)[h].flags_1c0 = 3;
-			*(char**) ((D2_CONTROL_GOLD*) g_00f8f080)[h].unknown_2e8 = e;
+			((D2_CONTROL_GOLD*) d2_Controls)[h].value_04c = 1;
+			((D2_CONTROL_GOLD*) d2_Controls)[h].flags_1c0 = 3;
+			*(char**) ((D2_CONTROL_GOLD*) d2_Controls)[h].unknown_2e8 = e;
 #else
 			((D2_CONTROL_TL*) d2_Controls)[h].value_05c = 1;
 			((D2_CONTROL_TL*) d2_Controls)[h].flags_1d0 = 3;

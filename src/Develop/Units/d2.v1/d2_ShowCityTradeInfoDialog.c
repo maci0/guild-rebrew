@@ -6,8 +6,8 @@ extern char g_103814c[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char d2_Windows[];
 #include "Develop/DieGildeAddOn/game/season_slots.h"
-extern double g_665ed0;
-extern char g_6a40b0[];
+extern double dbl_0_35;
+extern char str_dummy_Kartentisch_RECHTS_UNTEN[];
 
 char* __cdecl d3_FindSceneObject(int, int, int, char*);
 void __cdecl d3_AnimateCameraToNode(int, int);
@@ -46,9 +46,9 @@ void __cdecl d2_ShowCityTradeInfoDialog(char* building)
 	if (building[0] != 'G') {
 		return;
 	}
-	p = (int) d3_FindSceneObject(0, 0x100, 0, g_6a40b0);
+	p = (int) d3_FindSceneObject(0, 0x100, 0, str_dummy_Kartentisch_RECHTS_UNTEN);
 	if (p != 0) {
-		d3_AnimateCameraToNode(p, g_6a256c);
+		d3_AnimateCameraToNode(p, d3_CameraAnimDuration);
 	}
 	object = (int) d3_FindSceneObject(0, 0x40, 0, "ob_KARTENTISCH");
 	idx = -1;
@@ -114,8 +114,8 @@ void __cdecl d2_ShowCityTradeInfoDialog(char* building)
 				k = 1;
 			}
 			dt = (double) ((unsigned int)gm_GameTicks - flag) * (1.0 / 650.0);
-			if (!(dt < g_665ed0)) {
-				dt = g_665ed0;
+			if (!(dt < dbl_0_35)) {
+				dt = dbl_0_35;
 			}
 			((D2_WIN_VIEW_TL*) windowData)->alpha.f32 = dt;
 		} while (main_RunFrameLoop((void*) d2_ShowCityTradeInfoDialog, 0x677c7));
@@ -124,6 +124,6 @@ void __cdecl d2_ShowCityTradeInfoDialog(char* building)
 		}
 	}
 	if (object != 0) {
-		d3_AnimateCameraToNode(object, g_6a256c);
+		d3_AnimateCameraToNode(object, d3_CameraAnimDuration);
 	}
 }

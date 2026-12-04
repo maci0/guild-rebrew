@@ -38,7 +38,7 @@ int __cdecl d2_CollectPromotionPeers(char* entity, unsigned int capacity, char* 
 				}
 			}
 			ent += 0x21c;
-		} while ((int) ent < ((int) &g_85a0a0 + 0x168));
+		} while ((int) ent < ((int) &ls_DynamicEntitySaveEntries + 0x168));
 		return count;
 	}
 	i = 0;
@@ -63,7 +63,7 @@ int __cdecl d2_CollectPromotionPeers(char* entity, unsigned int capacity, char* 
 					}
 				}
 				ent += 0x21c;
-			} while ((int) ent < (int) &g_85a0a0);
+			} while ((int) ent < (int) &ls_DynamicEntitySaveEntries);
 			i++;
 		} while (i < n);
 	}

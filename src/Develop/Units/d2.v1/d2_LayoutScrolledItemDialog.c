@@ -37,7 +37,7 @@ int __cdecl d2_LayoutScrolledItemDialog(int dialogId, int formId, int altFormId,
 		return 0;
 	}
 	y = d2_ClearAndScrollSubform(dialogId, formId, altFormId);
-	half = g_f8f120[d2_CurrentWindowId].width / 2;
+	half = d2_Windows[d2_CurrentWindowId].width / 2;
 	io_FormatTextBuffer(buf, 0x16a7, items[0].x34 + 0x253);
 	d2_ShowCenteredText((int) buf, half, 8, half * 2, 0x55);
 	for (i = 0; i < n; i++) {
@@ -47,7 +47,7 @@ int __cdecl d2_LayoutScrolledItemDialog(int dialogId, int formId, int altFormId,
 		d2_CreateRightAlignedText(g_14aadc0[items[i].x2c], 0x14a, i * 0x70 + 0x28 + 0x1e, 200, 0x55);
 	}
 	d2_EnableDialogItems(n, items);
-	g_f8f120[d2_CurrentWindowId].scroll = y;
-	g_f8f120[d2_CurrentWindowId].step = 0x70;
+	d2_Windows[d2_CurrentWindowId].scroll = y;
+	d2_Windows[d2_CurrentWindowId].step = 0x70;
 	return 1;
 }

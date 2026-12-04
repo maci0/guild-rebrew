@@ -11,7 +11,7 @@ void __cdecl d3_DetachEntitySceneSubtree(int a1)
 	int handle;
 
 	d3_ReleaseSceneSlotById(a1);
-	handle = *&g_773dd8;
+	handle = *&d3_SceneCellTree;
 	if (handle != 0) {
 		d3_RemoveSubTreeFromCellTree(a1, handle);
 	}

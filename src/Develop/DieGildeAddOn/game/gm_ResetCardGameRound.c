@@ -30,7 +30,7 @@ typedef struct {
 } Slot10;
 
 #include "Develop/client_types.h"
-extern Card_1007ce0 g_1007ce0[24];
+extern Card_1007ce0 gm_CardGameSlots[24];
 
 int __cdecl gm_RandomMod(int id);
 
@@ -50,8 +50,8 @@ int __cdecl gm_ResetCardGameRound(State* game_state)
 	*(int*) ((char*) game_state + 0xb0) = (unsigned short) gm_RandomMod(3);
 	*(int*) ((char*) game_state + 0xbc) = 0;
 	for (i = 0; i < 24; i++) {
-		((Slot10*)g_1007ce0)[i].c = 3;
-		((Slot10*)g_1007ce0)[i].d = 0;
+		((Slot10*)gm_CardGameSlots)[i].c = 3;
+		((Slot10*)gm_CardGameSlots)[i].d = 0;
 	}
 	for (i = 0; i < 3; i++) {
 		for (j = 0; j < 5; j++) {

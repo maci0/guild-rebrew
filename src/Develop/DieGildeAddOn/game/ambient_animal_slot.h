@@ -14,6 +14,6 @@ typedef struct AMBIENT_ANIMAL_SLOT {
     char unk_24[0x100];
 } AMBIENT_ANIMAL_SLOT;
 
-extern AMBIENT_ANIMAL_SLOT* g_7728e8;
+extern AMBIENT_ANIMAL_SLOT* gm_AmbientAnimals;
 
 #endif

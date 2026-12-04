@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int g_7766a8;
+extern int io_OptGameSpeed;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
 extern int tp_d2_SelectedControl;
@@ -13,7 +13,7 @@ void __cdecl main_HandleHotkeyAction(void)
 {
 	int lvl;
 
-	lvl = (g_7766a8 / 40 + g_6628cc);
+	lvl = (io_OptGameSpeed / 40 + flt_0_5);
 	if (io_LastKeyScancode == 0 || d2_InsideBuildingActive == 1) {
 		return;
 	}
@@ -28,14 +28,14 @@ void __cdecl main_HandleHotkeyAction(void)
 			cm_RequestIncreaseGameSpeed();
 			if (lvl < 4) {
 				lvl++;
-				g_7766a8 = lvl * 40;
+				io_OptGameSpeed = lvl * 40;
 				gm_ApplyGameSettings();
 			}
 		}
 		if (io_LastKeyScancode == 0x4a) {
 			cm_SendDecreaseGameSpeed();
 			if (lvl > 0) {
-				g_7766a8 = (lvl - 1) * 40;
+				io_OptGameSpeed = (lvl - 1) * 40;
 				gm_ApplyGameSettings();
 			}
 		}

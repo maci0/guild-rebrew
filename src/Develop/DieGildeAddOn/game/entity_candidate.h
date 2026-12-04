@@ -8,12 +8,12 @@ typedef struct ENTITY_CANDIDATE {
 } ENTITY_CANDIDATE;
 // SIZE 0x0c
 
-extern ENTITY_CANDIDATE g_10082a0[];
+extern ENTITY_CANDIDATE ai_ActionCandidates[];
 
 typedef struct {
 	ENTITY_CANDIDATE* cur;
 	int step;
 } ENTITY_CANDIDATE_RING;
-extern ENTITY_CANDIDATE_RING* g_664448;
+extern ENTITY_CANDIDATE_RING* ai_CandidateRingPtr;
 
 #endif

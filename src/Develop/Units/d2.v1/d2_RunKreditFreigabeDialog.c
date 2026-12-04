@@ -2,7 +2,7 @@
 extern char g_8680b4[];
 extern char gm_EntitySlotTable[];
 extern int io_RightButtonReleased;
-extern int g_774698;
+extern int d2_PendingTradeCartCostDelta;
 typedef unsigned char  u8;
 typedef unsigned short u16;
 typedef unsigned int   u32;
@@ -37,7 +37,7 @@ void __cdecl d2_SetElementValue(int element, ...);
 #else
 #define FREIGABE_FORM "locations\\geldleihe\\geldleihe_KreditFreigabe"
 #define FREIGABE_REGIONS ((int)&g_8680b4)
-#define FREIGABE_PENDING g_774698
+#define FREIGABE_PENDING d2_PendingTradeCartCostDelta
 #define FREIGABE_ACCEPT 2
 #define FREIGABE_CONTROL d2_CreateGuiWindow
 #define FREIGABE_ENTITIES ((int)&gm_EntitySlotTable)

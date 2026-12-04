@@ -1,7 +1,7 @@
 
 
 
-extern int g_772f2c;
+extern int cut_DuelTurnCounter;
 
 unsigned int __cdecl cut_RandMod(unsigned int);
 
@@ -10,7 +10,7 @@ void __cdecl cut_SelectDuellResponse(char* state)
 {
 	int r;
 
-	if (g_772f2c == 0) {
+	if (cut_DuelTurnCounter == 0) {
 		if (cut_RandMod(10) > 7)
 			state[0x94] = 1;
 		else

@@ -6,8 +6,8 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
-extern float g_696550[];
-extern float g_696540[];
+extern float gm_BuildingCloseHours[];
+extern float gm_BuildingOpenHours[];
 
 int __cdecl gm_GetSeason(pos14_7f4c00*);
 char* __cdecl gm_LookupEntityRecordById(int);
@@ -39,7 +39,7 @@ void __cdecl he_RunAhmBoostEssence(char* u)
 	}
 	if (((HE_ACTION_RECORD*) u)->f_70 != -2 && ((HE_ACTION_RECORD*) u)->f_70 != -1) {
 		t = (unsigned short) gm_GameTime.b;
-		if (!(t >= g_696550[k]) && !(t < g_696540[k])) {
+		if (!(t >= gm_BuildingCloseHours[k]) && !(t < gm_BuildingOpenHours[k])) {
 			if (((HE_ACTION_RECORD*) u)->f_70 == 1) {
 				q = gm_QueryEntities(*(int*) (((ENTITY_SLOT*) h)->home_building.p + 0x5d), 2, 6, 0, 0x24b);
 				o = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->owner);

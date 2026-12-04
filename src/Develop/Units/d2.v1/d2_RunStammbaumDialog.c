@@ -19,11 +19,15 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#ifndef REBREW_GOLD
 extern char* d2_FileObjTable;			/* 0x00772500 */
+#endif
 extern int d2_CurrentWindowId;			/* 0x00772514 */
 #include "Develop/DieGildeAddOn/game/client_data.h"
 extern int d2_DialogButtonAction;			/* 0x0100f1dc */
+#ifndef REBREW_GOLD
 extern char* d2_Controls;		/* 0x01015ea0 */
+#endif
 extern int io_RightButtonReleased;			/* 0x014ce8e0 */
 extern int d2_DialogCloseRequested;			/* 0x00774654 */
 extern int d2_CurrentElementId;			/* 0x0067d370 */
@@ -56,11 +60,11 @@ typedef struct TreeRec {
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
-#define TREE_CONTROL(id) ((char*)&g_00f8f080[(id)])
+#define TREE_CONTROL(id) ((char*)&d2_Controls[(id)])
 #define TREE_FLAGS_OFFSET 0x1c0
 #define TREE_OBJECT_OFFSET 0x2e8
 #define TREE_ENABLED_OFFSET 0x4c
-#define TREE_WINDOW_ROWS (g_f8f120[d2_CurrentWindowId].width)
+#define TREE_WINDOW_ROWS (d2_Windows[d2_CurrentWindowId].width)
 #else
 #define TREE_CONTROL(id) ((char*)&((D2_CONTROL_TL*)d2_Controls)[(id)])
 #define TREE_FLAGS_OFFSET 0x1d0

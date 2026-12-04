@@ -33,8 +33,8 @@ void __cdecl d2_AddDirtyRect(int x, int y, int w, int h, char* owner)
 	if (x + w > d2_ClipRight) {
 		w = d2_ClipRight - x;
 	}
-	if (y < g_7725fc) {
-		y = g_7725fc;
+	if (y < d2_ClipTop) {
+		y = d2_ClipTop;
 	}
 	if (x < d2_ClipLeft) {
 		x = d2_ClipLeft;

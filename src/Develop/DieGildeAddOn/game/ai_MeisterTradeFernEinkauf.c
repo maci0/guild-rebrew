@@ -7,8 +7,8 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern float g_100b0e0;
-extern int g_100b0f4, g_100e74c, ai_ResourceCount, ai_ProductionGoodsCount;
-extern char* g_100dbc0[];
+extern int g_100b0f4, ai_TradeCartCount, ai_ResourceCount, ai_ProductionGoodsCount;
+extern char* ai_TradeCartList[];
 typedef struct {
 	int x0;
 	int n;
@@ -117,11 +117,11 @@ int __cdecl ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* wa
 		return 0;
 	}
 	gm_CollectBuildingStock(meister->home_building.p, &st2, 0);
-	for (i2 = 0; i2 < g_100e74c; i2++) {
+	for (i2 = 0; i2 < ai_TradeCartCount; i2++) {
 		if (k > 3) {
 			__asm { int 3 }
 		}
-		ent = g_100dbc0[i2];
+		ent = ai_TradeCartList[i2];
 		memset(&m, 0, 0xf8);
 		if (*(unsigned char*) (ent + 0x12) < 0x21) {
 			m.type = 0x10;

@@ -8,10 +8,10 @@
 
 #ifndef REBREW_SERVER
 #include "memtrack.h"
-extern int g_6b6f78;
+extern int m_AllocationBalance;
 extern int m_TrackedSlotCapacity;
 extern TRACKED_MEMORY_BLOCK* m_TrackedSlotArray;
-extern int g_6b6f6c;
+extern int m_AllocatedBlockCount;
 extern int g_6b6f68;
 #endif
 
@@ -499,16 +499,13 @@ void* __cdecl m_alloc(unsigned int size, const char* file_and_line);
 
 /* Client bindings refer to existing tracker storage. */
 #ifndef REBREW_SERVER
-extern int g_6b6f70;
+extern int m_PeakBytes;
 extern int g_6b6f74;
-extern struct ALLOC_GROUP_NODE g_14cc5c0;
+extern struct ALLOC_GROUP_NODE m_AllocRoot;
 #define g_array_ptr m_TrackedSlotArray
 #define m_TrackedCapacity m_TrackedSlotCapacity
-#define m_AllocationBalance g_6b6f78
-#define g_alloc_root_name g_14cc5c0
+#define g_alloc_root_name m_AllocRoot
 #define g_stat1 g_6b6f68
-#define m_AllocatedBlockCount g_6b6f6c
-#define m_PeakBytes g_6b6f70
 #define g_stat4 g_6b6f74
 #endif
 
@@ -800,7 +797,7 @@ void __cdecl m_FreeTracked(void* ptr)
 	}
 
 	s = m_TrackedSlotArray;
-	g_6b6f78--;
+	m_AllocationBalance--;
 	for (i = 0; i < m_TrackedSlotCapacity; i++) {
 		if (s->ptr == ptr) {
 			break;
@@ -813,7 +810,7 @@ void __cdecl m_FreeTracked(void* ptr)
 	size = s->size;
 	s->ptr = 0;
 	free(ptr);
-	g_6b6f6c--;
+	m_AllocatedBlockCount--;
 	s->pool->count_total--;
 	g_6b6f68 -= size;
 	s->pool->size_total -= size;
@@ -913,14 +910,12 @@ extern void __cdecl LogMessageInternal(const char*, int, const char*, int);
 
 /* Client spellings name the same tracker state; these aliases allocate no storage. */
 #ifndef REBREW_SERVER
-extern int g_6b6f70;
+extern int m_PeakBytes;
 extern int g_6b6f74;
-extern struct ALLOC_GROUP_NODE g_14cc5c0;
+extern struct ALLOC_GROUP_NODE m_AllocRoot;
 #define g_stat1 g_6b6f68
-#define m_AllocatedBlockCount g_6b6f6c
-#define m_PeakBytes g_6b6f70
 #define g_stat4 g_6b6f74
-#define g_alloc_root_name g_14cc5c0
+#define g_alloc_root_name m_AllocRoot
 #define g_array_ptr m_TRACKED_SLOTS
 #define m_TrackedCapacity m_TRACKED_SLOT_COUNT
 #endif
@@ -1011,8 +1006,6 @@ extern int g_6b6f7c;
 extern char* g_14cc5e4;
 #include "Develop/Units/Error/error_message.h"
 #define g_stat1 g_6b6f68
-#define m_AllocatedBlockCount g_6b6f6c
-#define m_PeakBytes g_6b6f70
 #define g_stat4 g_6b6f74
 #define g_array_ptr m_TRACKED_SLOTS
 #define m_TrackedCapacity m_TRACKED_SLOT_COUNT

@@ -121,9 +121,9 @@ void __cdecl d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 	io_AppendText((char*) (broadcastSlot + 0x16c3));
 	d2_SetForm(h, 2);
 	x = ((struct s_1015f4c*) d2_WindowMetricsView)[d2_CurrentWindowId].x;
-	f = (float) *(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x80 + broadcastSlot) * g_664168;
-	if (!(f < g_662a98)) {
-		f = g_662a98;
+	f = (float) *(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x80 + broadcastSlot) * flt_inv_42;
+	if (!(f < flt_5_0)) {
+		f = flt_5_0;
 	}
 	found = d2_AddElementToWindow(x / 2 - 0x18, 4, ((float) yoff[broadcastSlot] + f), d2_CurrentWindowId);
 	d2_DrawSegmentedBar(x / 2 - 0x23, 0x3c, *(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x80 + broadcastSlot), 0x4df);

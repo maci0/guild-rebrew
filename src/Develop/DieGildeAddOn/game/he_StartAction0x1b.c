@@ -20,7 +20,7 @@ struct good {
 extern pos14_7f4c00 gm_GameTime;
 
 extern char str_empty[];
-extern char g_6a65a4[];
+extern char str_NACHRICHTEN_HS_43[];
 
 unsigned short __cdecl gm_RandomMod(int);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
@@ -57,7 +57,7 @@ void __cdecl he_StartGebVerkaufen(char* u)
 						if ((((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 6 || ((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 7) &&
 							((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_id != h->entity_id) {
 							io_FormatTextBuffer(text, 0x17f4, h->entity_index, e, ((HE_ACTION_RECORD*) u)->f_b0);
-							he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_id, -1, text, 0, 0x5ec, e->entity_id.s32, -1, str_empty, g_6a65a4);
+							he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_id, -1, text, 0, 0x5ec, e->entity_id.s32, -1, str_empty, str_NACHRICHTEN_HS_43);
 						}
 					}
 				}

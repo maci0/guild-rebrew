@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern int d3_RenderedVertexCount, d3_RenderedFaceCount; extern void* g_6b8068;
+extern int d3_RenderedVertexCount, d3_RenderedFaceCount; extern void* d3_AlphaRenderListHead;
 typedef struct {
 	char pad0[0x1dc];
 	float f1dc;
@@ -108,8 +108,8 @@ unsigned char __cdecl d3_RenderRootSceneObjects(int a0)
 				p->f28 = *(int*) (v17 + 0x28);
 				v17 = (int) p;
 			} else {
-				p->f28 = (int) g_6b8068;
-				g_6b8068 = p;
+				p->f28 = (int) d3_AlphaRenderListHead;
+				d3_AlphaRenderListHead = p;
 			}
 		} else {
 			if (!flag) {

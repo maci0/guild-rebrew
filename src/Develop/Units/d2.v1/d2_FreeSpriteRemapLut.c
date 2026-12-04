@@ -3,11 +3,11 @@
 
 int __cdecl m_FreeTracked(int);
 
-extern int g_100ef80;
+extern int shp_SuppressDraw;
 void __cdecl d2_FreeSpriteRemapLut(void)
 {
 	int h;
-	if (g_100ef80 != 0) {
+	if (shp_SuppressDraw != 0) {
 		return;
 	}
 	h = *(int*) 0x6f0460;

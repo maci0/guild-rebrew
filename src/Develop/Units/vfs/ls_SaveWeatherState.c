@@ -1,7 +1,7 @@
 
 
 
-extern int g_7763a0;
+extern int gm_WeatherWave;
 extern int g_7763a4;
 extern int g_7763a8;
 extern float g_7763ac[];
@@ -16,7 +16,7 @@ unsigned int __cdecl vfs_fwrite(void*, int, int, int);
 /* ADDRESS: GOLDDE 0x005c9eb0 */
 int __cdecl ls_SaveWeatherState(int fh)
 {
-	if (vfs_fwrite(&g_7763a0, 4, 1, fh) <= 0) {
+	if (vfs_fwrite(&gm_WeatherWave, 4, 1, fh) <= 0) {
 		return 0;
 	}
 	if (vfs_fwrite(&g_7763a4, 4, 1, fh) <= 0) {

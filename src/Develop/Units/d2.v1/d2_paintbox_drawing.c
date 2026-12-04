@@ -7,8 +7,8 @@ void __cdecl d2_ClearSurface(int a);
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 
-extern GOLD_GUI_WINDOW g_00f8f120[]; /* 0x00f8f120 */
-extern int g_006ed938; /* 0x006ed938 */
+extern GOLD_GUI_WINDOW d2_Windows[]; /* 0x00f8f120 */
+extern int d2_CurrentWindowId; /* 0x006ed938 */
 extern char s_005feb68[]; /* 0x005feb68 */
 extern char s_005feb3c[]; /* 0x005feb3c */
 
@@ -77,7 +77,7 @@ void __cdecl d2_ClearPaintbox(void)
 {
 	GOLD_GUI_WINDOW* m;
 
-	m = &g_00f8f120[g_006ed938];
+	m = &d2_Windows[d2_CurrentWindowId];
 	if (m->active == 0) {
 		ReportClientMessage(s_005feb68);
 		return;

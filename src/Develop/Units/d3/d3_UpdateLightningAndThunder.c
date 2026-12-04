@@ -6,17 +6,17 @@ extern int d3_SnowEffect;
 extern unsigned short gm_GameTimeHour;
 extern int g_7f4c06;
 extern int g_7e4408[];
-extern int g_7e43a4[];
+extern int gm_SnowProbability[];
 extern int g_7e4468;
 extern int g_7e446c;
 extern volatile int gm_GameTicks;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* SonnenstrahlenObjekt;
-extern int g_6a2c24;
-extern int g_7747c0;
-extern float g_699b0c;
-extern float g_664e80;
-extern char g_6a33a4[];
+extern int d3_LastStormHour;
+extern int d3snd_ThunderSampleBank;
+extern float d3snd_AmbientVolumeScale;
+extern float flt_127_0;
+extern char str_DonnerMittel_s[];
 
 void __cdecl d3_RenderRainLines(int);
 void __cdecl d3_RenderSnowLines(int);
@@ -37,23 +37,23 @@ void __cdecl d3_UpdateLightningAndThunder(void)
 		if (gm_RandomMod(300) == 0 || (g_7e4408[(unsigned short) (*(int*)&gm_GameTimeHour)] == 3 && gm_RandomMod(100) == 0)) {
 			g_7e4468 = gm_GameTicks;
 			g_7e446c = gm_RandomMod(8) + 8;
-			sb_PlayVoice(g_7747c0, g_6a33a4, 1, 0x3f, (g_664e80 * g_699b0c), 0, 0);
+			sb_PlayVoice(d3snd_ThunderSampleBank, str_DonnerMittel_s, 1, 0x3f, (flt_127_0 * d3snd_AmbientVolumeScale), 0, 0);
 		}
 	}
 	if (d3_CurrentContextIndex == 0) {
-		if ((unsigned short) (*(int*)&gm_GameTimeHour) >= 0xb && (unsigned short) (*(int*)&gm_GameTimeHour) <= 0x11 && g_7e43a4[(unsigned short) (*(int*)&gm_GameTimeHour)] != 0
-		    && g_7e43a4[(unsigned short) (*(int*)&gm_GameTimeHour) + 1] == 0
+		if ((unsigned short) (*(int*)&gm_GameTimeHour) >= 0xb && (unsigned short) (*(int*)&gm_GameTimeHour) <= 0x11 && gm_SnowProbability[(unsigned short) (*(int*)&gm_GameTimeHour)] != 0
+		    && gm_SnowProbability[(unsigned short) (*(int*)&gm_GameTimeHour) + 1] == 0
 		    && g_7f4c06 > 0x1e) {
 			if (gm_RandomMod(0x80) > 0x60 && (*(int*)&SonnenstrahlenObjekt) == 0) {
 				CreateSonnenstrahlen();
 			}
-			g_6a2c24 = (unsigned short) (*(int*)&gm_GameTimeHour);
+			d3_LastStormHour = (unsigned short) (*(int*)&gm_GameTimeHour);
 		}
-		if (g_6a2c24 != -1 && (unsigned short) (*(int*)&gm_GameTimeHour) > g_6a2c24 && g_7f4c06 > 0x1e) {
+		if (d3_LastStormHour != -1 && (unsigned short) (*(int*)&gm_GameTimeHour) > d3_LastStormHour && g_7f4c06 > 0x1e) {
 			if ((*(int*)&SonnenstrahlenObjekt) != 0) {
 				StopSonnenstrahlen(SonnenstrahlenObjekt, 1);
 			}
-			g_6a2c24 = -1;
+			d3_LastStormHour = -1;
 		}
 	}
 }

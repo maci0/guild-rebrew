@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char g_69059c[];
-extern char g_690584[];
-extern char g_690568[];
+extern char str_privillegien_prv_small[];
+extern char str_privillegien_prv_big[];
+extern char str_privillegien_prv_very_big[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
@@ -18,11 +18,11 @@ void __cdecl d2_ShowPrivilegMessage(char* x, int mode, int y)
 	int h;
 
 	if (mode == 0) {
-		h = d2_LoadForm(0, 0, g_69059c);
+		h = d2_LoadForm(0, 0, str_privillegien_prv_small);
 	} else if (mode == 1) {
-		h = d2_LoadForm(0, 0, g_690584);
+		h = d2_LoadForm(0, 0, str_privillegien_prv_big);
 	} else {
-		h = d2_LoadForm(0, 0, g_690568);
+		h = d2_LoadForm(0, 0, str_privillegien_prv_very_big);
 	}
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);

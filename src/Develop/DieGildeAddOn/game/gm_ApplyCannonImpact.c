@@ -24,8 +24,8 @@ extern char gm_EntityIdField[];
 #define CANNON_FLT_662D34 0x5ee020
 #define CANNON_FLT_66414C 0x5ebb30
 #else
-extern char g_677640[];
-#define CANNON_SND_NAME g_677640
+extern char str_Explosion[];
+#define CANNON_SND_NAME str_Explosion
 #define CANNON_FLT_662D34 0x662d34
 #define CANNON_FLT_66414C 0x66414c
 #endif

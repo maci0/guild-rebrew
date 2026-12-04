@@ -1,7 +1,7 @@
 #include <string.h>
 
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern GuiEnt** g_006ed964;
+extern GuiEnt** d2_ZOrderStack;
 
 /* ADDRESS: GOLD 0x004730d0 */
 void __cdecl d2_ReorderControlInWindow(int index, char* owner)
@@ -10,17 +10,17 @@ void __cdecl d2_ReorderControlInWindow(int index, char* owner)
 	char* p;
 
 	for (i = 0; i < 0x2ff; i++) {
-		if (((char**) g_006ed964)[i] == (char*) g_00f8f080 + index * 0x2ec) {
+		if (((char**) d2_ZOrderStack)[i] == (char*) d2_Controls + index * 0x2ec) {
 			if (i == 0x2ff) {
-				((char**) g_006ed964)[0x2ff] = 0;
+				((char**) d2_ZOrderStack)[0x2ff] = 0;
 			} else if (i < 0x2ff) {
-				memmove(&((char**) g_006ed964)[i], &((char**) g_006ed964)[i + 1], 0xbf8 - i * 4);
+				memmove(&((char**) d2_ZOrderStack)[i], &((char**) d2_ZOrderStack)[i + 1], 0xbf8 - i * 4);
 			}
 			break;
 		}
 	}
 	for (i = 0x2ff; i >= 0; i--) {
-		p = ((char**) g_006ed964)[i];
+		p = ((char**) d2_ZOrderStack)[i];
 		if (p != 0 && ((*(char**) (p + 0x30) == owner && *(int*) (p + 0x18) != 0x40)
 			|| *(int*) p == *(int*) (owner + 0x26c))) {
 			break;
@@ -28,8 +28,8 @@ void __cdecl d2_ReorderControlInWindow(int index, char* owner)
 	}
 	if (i >= 0) {
 		if (i < 0x2ff) {
-			memmove(&((char**) g_006ed964)[i + 2], &((char**) g_006ed964)[i + 1], 0xbf8 - i * 4);
+			memmove(&((char**) d2_ZOrderStack)[i + 2], &((char**) d2_ZOrderStack)[i + 1], 0xbf8 - i * 4);
 		}
-		((char**) g_006ed964)[i + 1] = (char*) g_00f8f080 + index * 0x2ec;
+		((char**) d2_ZOrderStack)[i + 1] = (char*) d2_Controls + index * 0x2ec;
 	}
 }

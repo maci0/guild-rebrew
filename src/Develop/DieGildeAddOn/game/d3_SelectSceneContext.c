@@ -1,9 +1,9 @@
 void __cdecl d3_ClearAuxSlotState();
-extern float g_10425fc;
-extern float g_104329c;
+extern float d3_SceneFogStart;
+extern float d3_SceneFogEnd;
 extern char d3_InteriorSupermap[];
-extern int g_6b89b0;
-extern char g_6b859b;
+extern int d3_ShadowSupermapDepth;
+extern char d3_SceneContextSwitched;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
@@ -18,11 +18,11 @@ extern void __cdecl gv_Free3Fields(int);
 extern int __cdecl d3_SetFog(int, int, int);
 
 extern char d3_Universes[];
-extern char g_1041d80[];
+extern char d3_CurrentLightingPreset[];
 #include "Develop/client_types.h"
-extern Pal_1041d20 g_1041d20[6];
+extern Pal_1041d20 d3_ActiveFogPalette[6];
 extern int d3_MegaCamera;
-extern int g_1041d0c;
+extern int d3_DebugSelectedNode;
 extern int g_67a37c;
 extern int g_67a380;
 extern float d3_SceneLightingVec;
@@ -74,7 +74,7 @@ char __cdecl d3_SelectSceneContext(int contextIndex, char a1)
 		return 0;
 	if (contextIndex != d3_CurrentContextIndex) {
 		CTX_TABLE[d3_CurrentContextIndex].f80 = d3_ObjectListHead;
-		CTX_TABLE[d3_CurrentContextIndex].f84 = g_1042538;
+		CTX_TABLE[d3_CurrentContextIndex].f84 = d3_SceneRootSentinelTail;
 		if (CTX_TABLE[d3_CurrentContextIndex].f80 == d3_SceneObjectSentinel
 			&& CTX_TABLE[d3_CurrentContextIndex].f84 == d3_SceneObjectSentinel) {
 			CTX_TABLE[d3_CurrentContextIndex].f84 = 0;
@@ -82,14 +82,14 @@ char __cdecl d3_SelectSceneContext(int contextIndex, char a1)
 		}
 		CTX_TABLE[d3_CurrentContextIndex].fa4 = d3_SceneRenderListHead;
 		CTX_TABLE[d3_CurrentContextIndex].fa8 = g_1040958;
-		if (CTX_TABLE[d3_CurrentContextIndex].fa4 == g_1040640
-			&& CTX_TABLE[d3_CurrentContextIndex].fa8 == g_1040640) {
+		if (CTX_TABLE[d3_CurrentContextIndex].fa4 == d3_SceneRenderListTailSentinel
+			&& CTX_TABLE[d3_CurrentContextIndex].fa8 == d3_SceneRenderListTailSentinel) {
 			CTX_TABLE[d3_CurrentContextIndex].fa8 = 0;
 			CTX_TABLE[d3_CurrentContextIndex].fa4 = 0;
 		}
 		CTX_TABLE[d3_CurrentContextIndex].fac = d3_CurrentFloor;
-		CTX_TABLE[d3_CurrentContextIndex].fb8 = g_6b89c0;
-		CTX_TABLE[d3_CurrentContextIndex].f3d8 = g_6b8058;
+		CTX_TABLE[d3_CurrentContextIndex].fb8 = d3_ActiveSky;
+		CTX_TABLE[d3_CurrentContextIndex].f3d8 = d3_UniverseStateFlags;
 		CTX_TABLE[d3_CurrentContextIndex].fbc = d3_SceneAmbientColor.x;
 		CTX_TABLE[d3_CurrentContextIndex].fc0 = d3_SceneAmbientColor.y;
 		CTX_TABLE[d3_CurrentContextIndex].fc4 = d3_SceneAmbientColor.z;
@@ -101,7 +101,7 @@ char __cdecl d3_SelectSceneContext(int contextIndex, char a1)
 			int cn = 0x2a0;
 			__asm {
 				mov edi, cp
-				mov esi, offset g_1041d80
+				mov esi, offset d3_CurrentLightingPreset
 				mov ebx, cn
 				lea ecx, [edi+edi*2]
 				and ecx, 3
@@ -117,15 +117,15 @@ char __cdecl d3_SelectSceneContext(int contextIndex, char a1)
 				rep movsb
 			}
 		}
-		CTX_TABLE[d3_CurrentContextIndex].fd4 = *(int*) ((int) &g_6b8058 + 0x4);
-		CTX_TABLE[d3_CurrentContextIndex].fd8 = *(int*) &g_10425fc;
-		CTX_TABLE[d3_CurrentContextIndex].fdc = *(int*) &g_104329c;
+		CTX_TABLE[d3_CurrentContextIndex].fd4 = *(int*) ((int) &d3_UniverseStateFlags + 0x4);
+		CTX_TABLE[d3_CurrentContextIndex].fd8 = *(int*) &d3_SceneFogStart;
+		CTX_TABLE[d3_CurrentContextIndex].fdc = *(int*) &d3_SceneFogEnd;
 		{
 			char* cp = CTX_TABLE[d3_CurrentContextIndex].fe0;
 			int cn = 0x48;
 			__asm {
 				mov edi, cp
-				mov esi, offset g_1041d20
+				mov esi, offset d3_ActiveFogPalette
 				mov ebx, cn
 				lea ecx, [edi+edi*2]
 				and ecx, 3
@@ -161,14 +161,14 @@ char __cdecl d3_SelectSceneContext(int contextIndex, char a1)
 		if (CTX_TABLE[contextIndex].f80 == 0)
 			d3_InitSceneLevel(&CTX_TABLE[contextIndex]);
 		d3_ObjectListHead = CTX_TABLE[contextIndex].f80;
-		g_1042538 = CTX_TABLE[contextIndex].f84;
+		d3_SceneRootSentinelTail = CTX_TABLE[contextIndex].f84;
 		d3_SceneRenderListHead = CTX_TABLE[contextIndex].fa4;
 		g_1040958 = CTX_TABLE[contextIndex].fa8;
 		d3_CurrentFloor = CTX_TABLE[contextIndex].fac;
-		g_6b89c0 = CTX_TABLE[contextIndex].fb8;
+		d3_ActiveSky = CTX_TABLE[contextIndex].fb8;
 		g_67a37c = CTX_TABLE[contextIndex].f3cc;
 		g_67a380 = CTX_TABLE[contextIndex].f3d0;
-		g_6b8058 = CTX_TABLE[contextIndex].f3d8;
+		d3_UniverseStateFlags = CTX_TABLE[contextIndex].f3d8;
 		d3_SceneAmbientColor.x = CTX_TABLE[contextIndex].fbc;
 		d3_SceneAmbientColor.y = CTX_TABLE[contextIndex].fc0;
 		d3_SceneAmbientColor.z = CTX_TABLE[contextIndex].fc4;
@@ -180,7 +180,7 @@ char __cdecl d3_SelectSceneContext(int contextIndex, char a1)
 			int cn = 0x48;
 			char* cp = CTX_TABLE[contextIndex].fe0;
 			__asm {
-				mov edi, offset g_1041d20
+				mov edi, offset d3_ActiveFogPalette
 				mov esi, cp
 				mov ebx, cn
 				lea ecx, [edi+edi*2]
@@ -201,7 +201,7 @@ char __cdecl d3_SelectSceneContext(int contextIndex, char a1)
 			char* cp = CTX_TABLE[contextIndex].f128;
 			int cn = 0x2a0;
 			__asm {
-				mov edi, offset g_1041d80
+				mov edi, offset d3_CurrentLightingPreset
 				mov esi, cp
 				mov ebx, cn
 				lea ecx, [edi+edi*2]
@@ -220,8 +220,8 @@ char __cdecl d3_SelectSceneContext(int contextIndex, char a1)
 		}
 		d3_CurrentContextIndex = contextIndex;
 		d3_ActiveScene = (int) &CTX_TABLE[contextIndex];
-		if (g_1041d0c == d3_MegaCamera)
-			g_1041d0c = CTX_TABLE[contextIndex].f88;
+		if (d3_DebugSelectedNode == d3_MegaCamera)
+			d3_DebugSelectedNode = CTX_TABLE[contextIndex].f88;
 		d3_MegaCamera = CTX_TABLE[contextIndex].f88;
 		if (d3_MegaCamera != 0) {
 			d3_SetNodePosition(d3_MegaCamera, &CTX_TABLE[contextIndex].f8c);
@@ -234,7 +234,7 @@ char __cdecl d3_SelectSceneContext(int contextIndex, char a1)
 					d3sm_Rebuild(*(int*) &d3_InteriorSupermap, 0);
 				}
 				else {
-					*(int*) &d3_InteriorSupermap = d3sm_CreateMap(0, -*&g_6b89b0, 1);
+					*(int*) &d3_InteriorSupermap = d3sm_CreateMap(0, -*&d3_ShadowSupermapDepth, 1);
 					d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, (int) d3_ClearAuxSlotState);
 				}
 			}
@@ -245,12 +245,12 @@ char __cdecl d3_SelectSceneContext(int contextIndex, char a1)
 			d3_RenderedFaceCount = 0;
 			d3_SetFog(CTX_TABLE[contextIndex].fd8,
 				CTX_TABLE[contextIndex].fdc, CTX_TABLE[contextIndex].fd4);
-			g_6b859b = 1;
+			d3_SceneContextSwitched = 1;
 		}
 		return 1;
 	}
 	if (a1 == 0)
-		g_6b859b = 1;
+		d3_SceneContextSwitched = 1;
 	return 1;
 }
 #pragma optimize("", on)

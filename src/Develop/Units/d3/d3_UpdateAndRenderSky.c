@@ -52,7 +52,7 @@ struct D3_SKY_DEV {
 
 extern char* d3_Direct3DDevice8;
 extern unsigned char d3_LightingEnabled;
-extern unsigned char g_6b7ff9;
+extern unsigned char d3_WBufferEnabled;
 int __cdecl d3_RebuildSkyDomeMesh(D3_SKY_DOME_STATE*);
 void __cdecl d3_RenderSkyLayer(D3_SKY_DOME_STATE*, D3_SKY_LAYER_NODE*);
 
@@ -111,7 +111,7 @@ char __cdecl d3_UpdateAndRenderSky(D3_SKY_DOME_STATE* e)
 		} while (found);
 		((D3_SKY_DEV*) d3_Direct3DDevice8)->vtbl->SetRenderState((D3_SKY_DEV*) d3_Direct3DDevice8, 0x88, 1);
 		if (d3_LightingEnabled) {
-			arg = (g_6b7ff9 != 0) + 1;
+			arg = (d3_WBufferEnabled != 0) + 1;
 		}
 		else {
 			arg = 0;

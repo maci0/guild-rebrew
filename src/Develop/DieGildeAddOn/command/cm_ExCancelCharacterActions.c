@@ -16,7 +16,7 @@ int __cdecl cm_ExCancelCharacterActions(CM_CANCEL_CHARACTER_ACTIONS_CMD* x, char
 	char buf[0x80];
 	char* o;
 
-	sprintf(buf, g_68b0d8, x->f_10);
+	sprintf(buf, str_sp_fmt_i, x->f_10);
 	o = ch_FindCharacterByName(buf);
 	if (o == 0)
 		return 2;

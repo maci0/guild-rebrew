@@ -6,8 +6,8 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern char g_67eb38[];
-extern char g_67eb2c[];
+extern char str_upgr_brunnen[];
+extern char str_bau_brunnen[];
 extern char* gm_CityEntity;
 extern float g_100a0a0;
 extern float g_100a0c0[];
@@ -40,25 +40,25 @@ int __cdecl ai_RunBaumeister(char* entity, char* a2, char* a3)
 		((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (a3 + 4);
-		cm_SendLogAction(g_67eb38);
+		cm_SendLogAction(str_upgr_brunnen);
 		cm_RequestMoveCredits(-1, ((OBJECT_INSTANCE*) b)->entity_id.s32, (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f));
 		cm_SendCopyEntityData(msg);
-		cm_SendTraceEnd(g_67eb38);
+		cm_SendTraceEnd(str_upgr_brunnen);
 		if (*(int*) (a2 + 0x10) > 0 && *(int*) (a2 + 0x10) < 4) {
 			g_100a0c0[*(int*) (a2 + 0x10) * 2] = g_100a0a0 + g_100a0a0;
 		}
 		return 0x2f;
 	} else {
-		cm_SendLogAction(g_67eb2c);
+		cm_SendLogAction(str_bau_brunnen);
 		if (amt_ExecGebaeudeBauen(gm_CityEntity, a2, a3)) {
 			cm_RequestMoveCredits(-1, ((OBJECT_INSTANCE*) b)->entity_id.s32, (*(char*)&gm_ActiveTownIndex), gm_GetTypeProductValue(*(int*) (a2 + 4)));
-			cm_SendTraceEnd(g_67eb2c);
+			cm_SendTraceEnd(str_bau_brunnen);
 			if (*(int*) (a2 + 0x10) > 0 && *(int*) (a2 + 0x10) < 4) {
 				g_100a0c0[*(int*) (a2 + 0x10) * 2] = g_100a0a0 + g_100a0a0;
 			}
 			return 0x2f;
 		} else {
-			cm_SendTraceEnd(g_67eb2c);
+			cm_SendTraceEnd(str_bau_brunnen);
 			return 0;
 		}
 	}

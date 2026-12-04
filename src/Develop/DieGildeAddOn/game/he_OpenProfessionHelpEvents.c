@@ -3,7 +3,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char g_77e0a0[];
+extern char he_HelpEvents[];
 extern short g_77e0a4;
 extern int g_77e0a8;
 
@@ -31,7 +31,7 @@ void __cdecl he_OpenProfessionHelpEvents(char* o)
 		he_OpenHelpEvents("help_events_dieb");
 	}
 	*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
-	*(int*) (o + 0x52) = (*(int*)g_77e0a0);
+	*(int*) (o + 0x52) = (*(int*)he_HelpEvents);
 	*(short*) (o + 0x56) = g_77e0a4;
 	*(int*) (o + 0x58) = g_77e0a8;
 }

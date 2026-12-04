@@ -3,7 +3,7 @@
 
 #include <windows.h>
 
-extern unsigned short g_14cf300[];
+extern unsigned short io_KeyTranslateTable[];
 
 /* ADDRESS: GOLDDE 0x004101f0 */
 int __cdecl io_BuildKeyTranslateTable(void)
@@ -17,9 +17,9 @@ int __cdecl io_BuildKeyTranslateTable(void)
 			if ((k & 0xff00) == 0x600) {
 				k = (k & 0xff) | 0x400;
 			}
-			g_14cf300[i] = (((MapVirtualKeyA(k & 0xff, 0) ^ k) & 0xff) ^ k);
+			io_KeyTranslateTable[i] = (((MapVirtualKeyA(k & 0xff, 0) ^ k) & 0xff) ^ k);
 		} else {
-			g_14cf300[i] = 0xffff;
+			io_KeyTranslateTable[i] = 0xffff;
 		}
 	}
 	return 1;

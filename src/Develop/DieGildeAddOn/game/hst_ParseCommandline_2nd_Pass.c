@@ -3,10 +3,9 @@
 #include <stdlib.h>
 extern char hst_HistoryGroups[];
 
-extern int g_1052de0;
+extern int hst_CommandlineErrorFlag;
 extern int* txt_TextEntries[];
-extern int g_680748;
-extern int g_68074d;
+extern int hst_CommandTagFourcc;
 extern int hst_HistoryTextBase;
 extern char str_SET_cmd[5];
 
@@ -43,10 +42,9 @@ static __inline void fill0(char* dst, int size)
 int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
 {
 #if defined(REBREW_GOLDDE)
-#define g_1052de0 (*(int*) 0xff7ce0)
+#define hst_CommandlineErrorFlag (*(int*) 0xff7ce0)
 #define txt_TextEntries ((int**) 0x144a280)
-#define g_680748 (*(int*) str_SET_cmd)
-#define g_68074d (*(int*) 0x62ad9d)
+#define hst_CommandTagFourcc (*(int*) 0x62ad9d)
 #define hst_HistoryTextBase (*(int*) 0x62a2f0)
 #define hst_CommandNames ((char (*)[64]) 0x62a308)
 #define HST_COMMAND_CALLBACKS 0x62ade8
@@ -68,7 +66,7 @@ int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
 	rec = 0;
 	wp = buf;
 
-	if (g_1052de0 == 0) {
+	if (hst_CommandlineErrorFlag == 0) {
 		return 0;
 	}
 	fill0(label, 0x17d0);
@@ -88,7 +86,7 @@ int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
 		strcpy(label, (char*) textRef);
 	}
 
-	if (*(int*) (label + 1) != g_680748 && *(int*) (label + 1) != g_68074d) {
+	if (*(int*) (label + 1) != *(int*) str_SET_cmd && *(int*) (label + 1) != hst_CommandTagFourcc) {
 		p = label;
 	} else {
 		buf[0] = label[6];
@@ -113,7 +111,7 @@ int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
 		if (c == ' ') {
 			if (inToken) {
 				len = 8;
-				if (*(int*) (buf + 1) == g_68074d) {
+				if (*(int*) (buf + 1) == hst_CommandTagFourcc) {
 					len = atoi(buf);
 					start = buf + 8;
 				} else {
@@ -145,7 +143,7 @@ int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
 
 	if (inToken) {
 		textRef = 8;
-		if (*(int*) (buf + 1) == g_68074d) {
+		if (*(int*) (buf + 1) == hst_CommandTagFourcc) {
 			textRef = atoi(buf);
 			start = buf + 8;
 		} else {
@@ -164,10 +162,10 @@ int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
 	return 1;
 #undef HST_COMMAND_CALLBACKS
 #if defined(REBREW_GOLDDE)
-#undef g_1052de0
+#undef hst_CommandlineErrorFlag
 #undef txt_TextEntries
-#undef g_680748
-#undef g_68074d
+#undef str_SET_cmd
+#undef hst_CommandTagFourcc
 #undef hst_HistoryTextBase
 #undef hst_CommandNames
 #endif

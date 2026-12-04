@@ -3,7 +3,6 @@
 extern char g_14aac34[];
 extern char g_14aac38[];
 extern char g_14aac3c[];
-extern char g_67d370[];
 extern int g_14aad38;
 extern int d2_DialogCloseRequested;
 extern unsigned char g_slot_table[414720];
@@ -26,7 +25,7 @@ int __cdecl d2_ShowModalMessageBox(void*, int);
 int __cdecl d2_CreateButtonRow(int, int, int*, int, ...);
 void __cdecl d2_InitWindowBounds(int);
 int __cdecl main_RunFrameLoop(void*, int);
-extern int d2_DialogButtonAction; extern char * d2_Controls; extern int d2_CurrentWindowId; extern unsigned short gm_LocalPlayerSlot; extern char gm_EntitySlotTable[];
+extern int d2_DialogButtonAction; extern int d2_CurrentWindowId; extern unsigned short gm_LocalPlayerSlot; extern char gm_EntitySlotTable[];
 #if defined(REBREW_GOLD)
 void __cdecl d2_UpdateWindowSpriteBounds(int);
 extern int d2_CurrentElementId;
@@ -50,7 +49,7 @@ extern int d2_CurrentElementId;
 #define ZUNFT_BUTTON2 (*(char**)&g_14aac38)
 #define ZUNFT_BUTTON3 (*(char**)&g_14aac3c)
 #define ZUNFT_BOUNDS d2_InitWindowBounds
-#define ZUNFT_CURRENT (*(int*)&g_67d370)
+#define ZUNFT_CURRENT (*(int*)&d2_CurrentElementId)
 #define ZUNFT_FLAG(id) (((D2_CONTROL_TL*)*(void**)&d2_Controls)[id].value_05c)
 #define ZUNFT_SELECTED(id) (((D2_CONTROL_TL*)*(void**)&d2_Controls)[id].value_03c)
 #define ZUNFT_GENDER(n) (((ENTITY_RECORD*)gm_EntitySlotTable)[n].gender)

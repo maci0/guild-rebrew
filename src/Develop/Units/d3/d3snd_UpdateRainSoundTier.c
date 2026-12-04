@@ -5,23 +5,23 @@
 #include "Develop/Units/d3/d3_object.h"
 extern int d3_CurrentFloor;
 extern char d3snd_AmbientEnabled;
-extern int g_772d3c;
-extern int g_772d40;
+extern int d3snd_RainLastSeason;
+extern int d3snd_WindGustLastTick;
 extern volatile int gm_GameTicks;
 extern char* d3_ActiveCamera;
 extern int* d3_RainEffect;
-extern int g_7747bc;
-extern int* g_1005854;
-extern int* g_100585c;
-extern int* g_1005864;
-extern int* g_100586c;
-extern int* g_1005874;
-extern int* g_100587c;
-extern int* g_1005884;
-extern int g_1005840;
-extern int g_1005844;
-extern int g_1005848;
-extern short g_100584c;
+extern int d3snd_RainSampleBank;
+extern int* d3snd_RainDripVoice;
+extern int* d3snd_RainLightNearVoice;
+extern int* d3snd_RainMediumNearVoice;
+extern int* d3snd_RainHeavyNearVoice;
+extern int* d3snd_RainLightFarVoice;
+extern int* d3snd_RainMediumFarVoice;
+extern int* d3snd_RainHeavyFarVoice;
+extern int d3snd_RainLastUpdateTime;
+extern int d3snd_RainLastUpdateHour;
+extern int d3snd_RainLastUpdateSlice;
+extern short d3snd_RainLastUpdateTail;
 extern short gm_GameTimeTailWord;
 extern int gm_GameTime, gm_GameTimeHour, gm_GameTimeSliceDword;
 int __cdecl gm_GetSeason(int* p);
@@ -32,11 +32,11 @@ void __cdecl sb_StopVoice(int* voice, int a2);
 int __cdecl _ftol(void);
 int __cdecl rand(void);
 
-extern float g_664330;
+extern float flt_500_0;
 extern float flt_1_0;
-extern float g_662a18;
-extern float g_664e80;
-extern float g_664e88;
+extern float flt_inv_32767;
+extern float flt_127_0;
+extern float flt_350_0;
 
 #define dbl_2600 2600.0f
 #define flt_889 88.9f
@@ -76,227 +76,227 @@ void __cdecl d3snd_UpdateRainSoundTier(void)
     int pick;
 
     if (d3_CurrentFloor != 0 && d3snd_AmbientEnabled != 0
-        && g_772d3c == gm_GetSeason(&gm_GameTime)) {
+        && d3snd_RainLastSeason == gm_GetSeason(&gm_GameTime)) {
         scaled = 0;
         d = *(float*) (d3_ActiveCamera + 0x50)
             - d3_SampleAverageTerrainHeight((float*) (d3_ActiveCamera + 0x4c));
-        g_1005840 = gm_GameTime;
-        g_1005844 = gm_GameTimeHour;
-        g_1005848 = gm_GameTimeSliceDword;
-        g_100584c = gm_GameTimeTailWord;
+        d3snd_RainLastUpdateTime = gm_GameTime;
+        d3snd_RainLastUpdateHour = gm_GameTimeHour;
+        d3snd_RainLastUpdateSlice = gm_GameTimeSliceDword;
+        d3snd_RainLastUpdateTail = gm_GameTimeTailWord;
         if (d3_RainEffect != 0 && (count = *d3_RainEffect) != 0) {
             scaled = count * 8;
             if (count >= 999) {
-                if (g_100586c == 0) {
+                if (d3snd_RainHeavyNearVoice == 0) {
                     vol = (int) (((dbl_2600 - d) * flt_889) / 2600.0f);
-                    g_100586c = sb_PlayVoice((char*) g_7747bc, "StarkNah_l_01",
+                    d3snd_RainHeavyNearVoice = sb_PlayVoice((char*) d3snd_RainSampleBank, "StarkNah_l_01",
                         0, 0x3f, vol, 0, 0);
                 } else {
                     vol = (int) (((dbl_2600 - d) * flt_889) / 2600.0f);
-                    sb_SetVoiceVolume(g_100586c, vol);
+                    sb_SetVoiceVolume(d3snd_RainHeavyNearVoice, vol);
                 }
-                if (g_1005884 == 0) {
-                    g_1005884 = sb_PlayVoice((char*) g_7747bc, "StarkFern_l_01",
+                if (d3snd_RainHeavyFarVoice == 0) {
+                    d3snd_RainHeavyFarVoice = sb_PlayVoice((char*) d3snd_RainSampleBank, "StarkFern_l_01",
                         0, 0x3f, (int) ((d * flt_889) / 2600.0f), 0, 0);
                 } else {
-                    sb_SetVoiceVolume(g_1005884, (int) ((d * flt_889) / 2600.0f));
+                    sb_SetVoiceVolume(d3snd_RainHeavyFarVoice, (int) ((d * flt_889) / 2600.0f));
                 }
-                if (g_1005854 == 0) {
-                    g_1005854 = sb_PlayVoice((char*) g_7747bc, "Tropfen_s",
+                if (d3snd_RainDripVoice == 0) {
+                    d3snd_RainDripVoice = sb_PlayVoice((char*) d3snd_RainSampleBank, "Tropfen_s",
                         0, 0x3f, vol, 0, 0x3e8);
                 } else {
-                    sb_SetVoiceVolume(g_1005854, vol);
+                    sb_SetVoiceVolume(d3snd_RainDripVoice, vol);
                 }
-                if (g_1005864 != 0) {
-                    sb_StopVoice(g_1005864, 0);
-                    g_1005864 = 0;
+                if (d3snd_RainMediumNearVoice != 0) {
+                    sb_StopVoice(d3snd_RainMediumNearVoice, 0);
+                    d3snd_RainMediumNearVoice = 0;
                 }
-                if (g_100585c != 0) {
-                    sb_StopVoice(g_100585c, 0);
-                    g_100585c = 0;
+                if (d3snd_RainLightNearVoice != 0) {
+                    sb_StopVoice(d3snd_RainLightNearVoice, 0);
+                    d3snd_RainLightNearVoice = 0;
                 }
-                if (g_100587c != 0) {
-                    sb_StopVoice(g_100587c, 0);
-                    g_100587c = 0;
+                if (d3snd_RainMediumFarVoice != 0) {
+                    sb_StopVoice(d3snd_RainMediumFarVoice, 0);
+                    d3snd_RainMediumFarVoice = 0;
                 }
-                if (g_1005874 != 0) {
-                    sb_StopVoice(g_1005874, 0);
-                    g_1005874 = 0;
+                if (d3snd_RainLightFarVoice != 0) {
+                    sb_StopVoice(d3snd_RainLightFarVoice, 0);
+                    d3snd_RainLightFarVoice = 0;
                 }
             } else if (count >= 499) {
                 s = (float) (count - 0x1f3);
-                if (g_100586c == 0) {
+                if (d3snd_RainHeavyNearVoice == 0) {
                     vol = (int) ((((dbl_2600 - d) * s) * flt_889) / 1300000.0f);
-                    g_100586c = sb_PlayVoice((char*) g_7747bc, "StarkNah_l_01",
+                    d3snd_RainHeavyNearVoice = sb_PlayVoice((char*) d3snd_RainSampleBank, "StarkNah_l_01",
                         0, 0x3f, vol, 0, 0);
                 } else {
                     vol = (int) ((((dbl_2600 - d) * s) * flt_889) / 1300000.0f);
-                    sb_SetVoiceVolume(g_100586c, vol);
+                    sb_SetVoiceVolume(d3snd_RainHeavyNearVoice, vol);
                 }
-                if (g_1005884 == 0) {
-                    g_1005884 = sb_PlayVoice((char*) g_7747bc, "StarkFern_l_01",
+                if (d3snd_RainHeavyFarVoice == 0) {
+                    d3snd_RainHeavyFarVoice = sb_PlayVoice((char*) d3snd_RainSampleBank, "StarkFern_l_01",
                         0, 0x3f, (int) (((s * d) * flt_889) * flt_inv1300k), 0, 0);
                 } else {
-                    sb_SetVoiceVolume(g_1005884,
+                    sb_SetVoiceVolume(d3snd_RainHeavyFarVoice,
                         (int) (((s * d) * flt_889) * flt_inv1300k));
                 }
                 r = flt_500 - s;
-                if (g_1005864 == 0) {
-                    g_1005864 = sb_PlayVoice((char*) g_7747bc, "MittelNah_l_01",
+                if (d3snd_RainMediumNearVoice == 0) {
+                    d3snd_RainMediumNearVoice = sb_PlayVoice((char*) d3snd_RainSampleBank, "MittelNah_l_01",
                         0, 0x3f, (int) ((((dbl_2600 - d) * r) * flt_889) / 1300000.0f), 0, 0);
                 } else {
-                    sb_SetVoiceVolume(g_1005864,
+                    sb_SetVoiceVolume(d3snd_RainMediumNearVoice,
                         (int) ((((dbl_2600 - d) * r) * flt_889) / 1300000.0f));
                 }
-                if (g_100587c == 0) {
-                    g_100587c = sb_PlayVoice((char*) g_7747bc, "MittelFern_l_01",
+                if (d3snd_RainMediumFarVoice == 0) {
+                    d3snd_RainMediumFarVoice = sb_PlayVoice((char*) d3snd_RainSampleBank, "MittelFern_l_01",
                         0, 0x3f, (int) (((r * d) * flt_889) / 1300000.0f), 0, 0);
                 } else {
-                    sb_SetVoiceVolume(g_100587c,
+                    sb_SetVoiceVolume(d3snd_RainMediumFarVoice,
                         (int) (((r * d) * flt_889) / 1300000.0f));
                 }
-                if (g_1005854 == 0) {
-                    g_1005854 = sb_PlayVoice((char*) g_7747bc, "Tropfen_s",
+                if (d3snd_RainDripVoice == 0) {
+                    d3snd_RainDripVoice = sb_PlayVoice((char*) d3snd_RainSampleBank, "Tropfen_s",
                         0, 0x3f, vol, 0, 0xa28);
                 } else {
-                    *(int*) ((char*) g_1005854 + 0x18) = 0x7d0;
-                    sb_SetVoiceVolume(g_1005854, vol);
+                    *(int*) ((char*) d3snd_RainDripVoice + 0x18) = 0x7d0;
+                    sb_SetVoiceVolume(d3snd_RainDripVoice, vol);
                 }
-                if (g_1005874 != 0) {
-                    sb_StopVoice(g_1005874, 0);
-                    g_1005874 = 0;
+                if (d3snd_RainLightFarVoice != 0) {
+                    sb_StopVoice(d3snd_RainLightFarVoice, 0);
+                    d3snd_RainLightFarVoice = 0;
                 }
-                if (g_100585c != 0) {
-                    sb_StopVoice(g_100585c, 0);
-                    g_100585c = 0;
+                if (d3snd_RainLightNearVoice != 0) {
+                    sb_StopVoice(d3snd_RainLightNearVoice, 0);
+                    d3snd_RainLightNearVoice = 0;
                 }
             } else if (count >= 0x95) {
                 s = (float) (count - 0x95);
-                if (g_1005864 == 0) {
+                if (d3snd_RainMediumNearVoice == 0) {
                     vol = (int) ((((dbl_2600 - d) * s) * flt_889) / 910000.0f);
-                    g_1005864 = sb_PlayVoice((char*) g_7747bc, "MittelNah_l_01",
+                    d3snd_RainMediumNearVoice = sb_PlayVoice((char*) d3snd_RainSampleBank, "MittelNah_l_01",
                         0, 0x3f, vol, 0, 0);
                 } else {
                     vol = (int) ((((dbl_2600 - d) * s) * flt_889) / 910000.0f);
-                    sb_SetVoiceVolume(g_1005864, vol);
+                    sb_SetVoiceVolume(d3snd_RainMediumNearVoice, vol);
                 }
-                if (g_100587c == 0) {
-                    g_100587c = sb_PlayVoice((char*) g_7747bc, "MittelFern_l_01",
+                if (d3snd_RainMediumFarVoice == 0) {
+                    d3snd_RainMediumFarVoice = sb_PlayVoice((char*) d3snd_RainSampleBank, "MittelFern_l_01",
                         0, 0x3f, (int) (((s * d) * flt_889) / 910000.0f), 0, 0);
                 } else {
-                    sb_SetVoiceVolume(g_100587c,
+                    sb_SetVoiceVolume(d3snd_RainMediumFarVoice,
                         (int) (((s * d) * flt_889) / 910000.0f));
                 }
                 r = flt_350 - s;
-                if (g_100585c == 0) {
-                    g_100585c = sb_PlayVoice((char*) g_7747bc, "LeichtNah_l_01",
+                if (d3snd_RainLightNearVoice == 0) {
+                    d3snd_RainLightNearVoice = sb_PlayVoice((char*) d3snd_RainSampleBank, "LeichtNah_l_01",
                         0, 0x3f, (int) ((((dbl_2600 - d) * r) * flt_889) / 910000.0f), 0, 0);
                 } else {
-                    sb_SetVoiceVolume(g_100585c,
+                    sb_SetVoiceVolume(d3snd_RainLightNearVoice,
                         (int) ((((dbl_2600 - d) * r) * flt_889) / 910000.0f));
                 }
-                if (g_1005874 == 0) {
-                    g_1005874 = sb_PlayVoice((char*) g_7747bc, "LeichtFern_l_01",
+                if (d3snd_RainLightFarVoice == 0) {
+                    d3snd_RainLightFarVoice = sb_PlayVoice((char*) d3snd_RainSampleBank, "LeichtFern_l_01",
                         0, 0x3f, (int) (((r * d) * flt_889) / 910000.0f), 0, 0);
                 } else {
-                    sb_SetVoiceVolume(g_1005874,
+                    sb_SetVoiceVolume(d3snd_RainLightFarVoice,
                         (int) (((r * d) * flt_889) / 910000.0f));
                 }
-                if (g_1005854 == 0) {
-                    g_1005854 = sb_PlayVoice((char*) g_7747bc, "Tropfen_s",
+                if (d3snd_RainDripVoice == 0) {
+                    d3snd_RainDripVoice = sb_PlayVoice((char*) d3snd_RainSampleBank, "Tropfen_s",
                         1, 0x3f, (int) (((dbl_2600 - d) * flt_889) / 2600.0f), 0, 0xbb8);
                 } else {
-                    *(int*) ((char*) g_1005854 + 0x18) = 0xbb8;
-                    sb_SetVoiceVolume(g_1005854, vol);
+                    *(int*) ((char*) d3snd_RainDripVoice + 0x18) = 0xbb8;
+                    sb_SetVoiceVolume(d3snd_RainDripVoice, vol);
                 }
-                if (g_1005884 != 0) {
-                    sb_StopVoice(g_1005884, 0);
-                    g_1005884 = 0;
+                if (d3snd_RainHeavyFarVoice != 0) {
+                    sb_StopVoice(d3snd_RainHeavyFarVoice, 0);
+                    d3snd_RainHeavyFarVoice = 0;
                 }
-                if (g_100586c != 0) {
-                    sb_StopVoice(g_100586c, 0);
-                    g_100586c = 0;
+                if (d3snd_RainHeavyNearVoice != 0) {
+                    sb_StopVoice(d3snd_RainHeavyNearVoice, 0);
+                    d3snd_RainHeavyNearVoice = 0;
                 }
             } else {
                 s = (float) count;
-                if (g_100585c == 0) {
+                if (d3snd_RainLightNearVoice == 0) {
                     vol = (int) ((((dbl_2600 - d) * s) * flt_889) / 387400.0f);
-                    g_100585c = sb_PlayVoice((char*) g_7747bc, "LeichtNah_l_01",
+                    d3snd_RainLightNearVoice = sb_PlayVoice((char*) d3snd_RainSampleBank, "LeichtNah_l_01",
                         0, 0x3f, vol, 0, 0);
                 } else {
                     vol = (int) ((((dbl_2600 - d) * s) * flt_889) / 387400.0f);
-                    sb_SetVoiceVolume(g_100585c, vol);
+                    sb_SetVoiceVolume(d3snd_RainLightNearVoice, vol);
                 }
-                if (g_1005874 == 0) {
-                    g_1005874 = sb_PlayVoice((char*) g_7747bc, "LeichtFern_l_01",
+                if (d3snd_RainLightFarVoice == 0) {
+                    d3snd_RainLightFarVoice = sb_PlayVoice((char*) d3snd_RainSampleBank, "LeichtFern_l_01",
                         0, 0x3f, (int) (((s * d) * flt_889) / 387400.0f), 0, 0);
                 } else {
-                    sb_SetVoiceVolume(g_1005874,
+                    sb_SetVoiceVolume(d3snd_RainLightFarVoice,
                         (int) (((s * d) * flt_889) / 387400.0f));
                 }
-                if (g_1005854 == 0) {
-                    g_1005854 = sb_PlayVoice((char*) g_7747bc, "Tropfen_s",
+                if (d3snd_RainDripVoice == 0) {
+                    d3snd_RainDripVoice = sb_PlayVoice((char*) d3snd_RainSampleBank, "Tropfen_s",
                         0, 0x3f, vol, 0, 0xfa0);
                 } else {
-                    *(int*) ((char*) g_1005854 + 0x18) = 0xfa0;
-                    sb_SetVoiceVolume(g_1005854, vol);
+                    *(int*) ((char*) d3snd_RainDripVoice + 0x18) = 0xfa0;
+                    sb_SetVoiceVolume(d3snd_RainDripVoice, vol);
                 }
-                if (g_1005884 != 0) {
-                    sb_StopVoice(g_1005884, 0);
-                    g_1005884 = 0;
+                if (d3snd_RainHeavyFarVoice != 0) {
+                    sb_StopVoice(d3snd_RainHeavyFarVoice, 0);
+                    d3snd_RainHeavyFarVoice = 0;
                 }
-                if (g_100586c != 0) {
-                    sb_StopVoice(g_100586c, 0);
-                    g_100586c = 0;
+                if (d3snd_RainHeavyNearVoice != 0) {
+                    sb_StopVoice(d3snd_RainHeavyNearVoice, 0);
+                    d3snd_RainHeavyNearVoice = 0;
                 }
-                if (g_100587c != 0) {
-                    sb_StopVoice(g_100587c, 0);
-                    g_100587c = 0;
+                if (d3snd_RainMediumFarVoice != 0) {
+                    sb_StopVoice(d3snd_RainMediumFarVoice, 0);
+                    d3snd_RainMediumFarVoice = 0;
                 }
-                if (g_1005864 != 0) {
-                    sb_StopVoice(g_1005864, 0);
-                    g_1005864 = 0;
+                if (d3snd_RainMediumNearVoice != 0) {
+                    sb_StopVoice(d3snd_RainMediumNearVoice, 0);
+                    d3snd_RainMediumNearVoice = 0;
                 }
             }
         } else {
-            if (g_1005884 != 0) {
-                sb_StopVoice(g_1005884, 0);
-                g_1005884 = 0;
+            if (d3snd_RainHeavyFarVoice != 0) {
+                sb_StopVoice(d3snd_RainHeavyFarVoice, 0);
+                d3snd_RainHeavyFarVoice = 0;
             }
-            if (g_100586c != 0) {
-                sb_StopVoice(g_100586c, 0);
-                g_100586c = 0;
+            if (d3snd_RainHeavyNearVoice != 0) {
+                sb_StopVoice(d3snd_RainHeavyNearVoice, 0);
+                d3snd_RainHeavyNearVoice = 0;
             }
-            if (g_100587c != 0) {
-                sb_StopVoice(g_100587c, 0);
-                g_100587c = 0;
+            if (d3snd_RainMediumFarVoice != 0) {
+                sb_StopVoice(d3snd_RainMediumFarVoice, 0);
+                d3snd_RainMediumFarVoice = 0;
             }
-            if (g_1005864 != 0) {
-                sb_StopVoice(g_1005864, 0);
-                g_1005864 = 0;
+            if (d3snd_RainMediumNearVoice != 0) {
+                sb_StopVoice(d3snd_RainMediumNearVoice, 0);
+                d3snd_RainMediumNearVoice = 0;
             }
-            if (g_1005874 != 0) {
-                sb_StopVoice(g_1005874, 0);
-                g_1005874 = 0;
+            if (d3snd_RainLightFarVoice != 0) {
+                sb_StopVoice(d3snd_RainLightFarVoice, 0);
+                d3snd_RainLightFarVoice = 0;
             }
-            if (g_100585c != 0) {
-                sb_StopVoice(g_100585c, 0);
-                g_100585c = 0;
+            if (d3snd_RainLightNearVoice != 0) {
+                sb_StopVoice(d3snd_RainLightNearVoice, 0);
+                d3snd_RainLightNearVoice = 0;
             }
-            if (g_1005854 != 0) {
-                sb_StopVoice(g_1005854, 0);
-                g_1005854 = 0;
+            if (d3snd_RainDripVoice != 0) {
+                sb_StopVoice(d3snd_RainDripVoice, 0);
+                d3snd_RainDripVoice = 0;
             }
         }
         if (d3_CurrentFloor != 0 && d3snd_AmbientEnabled != 0
             && (unsigned int) ((gm_GameTicks
                         + gm_GameTicks * 2) * 4
-                    - g_772d40 + scaled + gm_GameTicks)
-                >= (unsigned int) d3snd_WIND_INT[g_772d3c * 3]) {
-            g_772d40 = (gm_GameTicks
+                    - d3snd_WindGustLastTick + scaled + gm_GameTicks)
+                >= (unsigned int) d3snd_WIND_INT[d3snd_RainLastSeason * 3]) {
+            d3snd_WindGustLastTick = (gm_GameTicks
                     + gm_GameTicks * 2) * 4
                 + gm_GameTicks;
-            if (d3snd_WIND_PROB[g_772d3c * 3]
+            if (d3snd_WIND_PROB[d3snd_RainLastSeason * 3]
                     + (float) rand() * flt_inv32768
                 > flt_1) {
                 pick = 0;
@@ -306,39 +306,39 @@ void __cdecl d3snd_UpdateRainSoundTier(void)
                     pick = rand() % 2;
                 }
                 sb_PlayVoice(0, (char*) (d3snd_WIND_NAMES + pick * 0x32), 1, 0x3f,
-                    (d3snd_WIND_VOL[g_772d3c * 3] * flt_127),
+                    (d3snd_WIND_VOL[d3snd_RainLastSeason * 3] * flt_127),
                     0, 0);
             }
         }
     } else {
-        g_772d3c = gm_GetSeason(&gm_GameTime);
-        if (g_1005884 != 0) {
-            sb_StopVoice(g_1005884, 0);
-            g_1005884 = 0;
+        d3snd_RainLastSeason = gm_GetSeason(&gm_GameTime);
+        if (d3snd_RainHeavyFarVoice != 0) {
+            sb_StopVoice(d3snd_RainHeavyFarVoice, 0);
+            d3snd_RainHeavyFarVoice = 0;
         }
-        if (g_100586c != 0) {
-            sb_StopVoice(g_100586c, 0);
-            g_100586c = 0;
+        if (d3snd_RainHeavyNearVoice != 0) {
+            sb_StopVoice(d3snd_RainHeavyNearVoice, 0);
+            d3snd_RainHeavyNearVoice = 0;
         }
-        if (g_100587c != 0) {
-            sb_StopVoice(g_100587c, 0);
-            g_100587c = 0;
+        if (d3snd_RainMediumFarVoice != 0) {
+            sb_StopVoice(d3snd_RainMediumFarVoice, 0);
+            d3snd_RainMediumFarVoice = 0;
         }
-        if (g_1005864 != 0) {
-            sb_StopVoice(g_1005864, 0);
-            g_1005864 = 0;
+        if (d3snd_RainMediumNearVoice != 0) {
+            sb_StopVoice(d3snd_RainMediumNearVoice, 0);
+            d3snd_RainMediumNearVoice = 0;
         }
-        if (g_1005874 != 0) {
-            sb_StopVoice(g_1005874, 0);
-            g_1005874 = 0;
+        if (d3snd_RainLightFarVoice != 0) {
+            sb_StopVoice(d3snd_RainLightFarVoice, 0);
+            d3snd_RainLightFarVoice = 0;
         }
-        if (g_100585c != 0) {
-            sb_StopVoice(g_100585c, 0);
-            g_100585c = 0;
+        if (d3snd_RainLightNearVoice != 0) {
+            sb_StopVoice(d3snd_RainLightNearVoice, 0);
+            d3snd_RainLightNearVoice = 0;
         }
-        if (g_1005854 != 0) {
-            sb_StopVoice(g_1005854, 0);
-            g_1005854 = 0;
+        if (d3snd_RainDripVoice != 0) {
+            sb_StopVoice(d3snd_RainDripVoice, 0);
+            d3snd_RainDripVoice = 0;
         }
     }
 }

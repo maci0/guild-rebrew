@@ -1,4 +1,4 @@
-extern char g_6b7e98[];
+extern char evt_CurrentScript[];
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 int __cdecl d3_FindSceneObject(int, int, int, int);
 void __cdecl evt_LogScriptError(void*, int, char*);
@@ -10,8 +10,8 @@ int __cdecl CharacterSitting(char** object)
 
     p = (unsigned char*) *object;
     if (p == 0) {
-        evt_LogScriptError(*(void**) &g_6b7e98,
-            *(int*) ((char*) *(void**) &g_6b7e98 + 0x118),
+        evt_LogScriptError(*(void**) &evt_CurrentScript,
+            *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
             "CharacterSitting(): invalid character");
         return 0;
     }
@@ -31,7 +31,7 @@ int __cdecl GetCharacterSubObjectHandle(char** character, int* selector)
 
 	p = *character;
 	if (p == 0) {
-		evt_LogScriptError(*(void**) &g_6b7e98, *(int*) ((char*) *(void**) &g_6b7e98 + 0x118), "GetCharacterSubObjectHandle(): invalid character");
+		evt_LogScriptError(*(void**) &evt_CurrentScript, *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118), "GetCharacterSubObjectHandle(): invalid character");
 		return 0;
 	}
 	return d3_FindSceneObject(*(int*) (p + 0x34), 0x140, 0, *selector);

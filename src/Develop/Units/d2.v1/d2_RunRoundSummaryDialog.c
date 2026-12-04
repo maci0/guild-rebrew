@@ -4,23 +4,21 @@
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int gm_LocalPlayerSlot;
-extern int g_774968;
-extern int g_774978;
+extern int d2_RoundSummaryPendingFlag;
+extern int gm_RoundSummaryShown;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_N[3];
 extern int d2_InsideBuildingActive;
 extern int main_LoopFlags;
-extern int g_6a3420;
+extern int cut_PendingCutscenesReady;
 extern int d3_ActiveCamera;
 extern int d2_CurrentWindowId;
 extern int d2_ScreenSurface;
 extern int d2_CurrentWindow;
-extern int g_1040480;
-extern int g_1040484;
-extern int g_1040488;
-extern int g_104048c;
-extern int d2_ScreenHeight;
-extern int g_1040494;
+extern int d2_DirtyMaxX;
+extern int d2_DirtyMaxY;
+extern int d2_DirtyMinX;
+extern int d2_DirtyMinY;
 extern int d2_DialogButtonAction;
 extern char io_LastKeyScancode;
 extern char gm_GameTime[];
@@ -70,21 +68,21 @@ void __cdecl d2_CenterTopLevelWindows(int);
 #define d2_SetBackdropResource ((void (__cdecl*)(int))0x46cfc0)
 #define d2_UpdateScrollPerga ((void (__cdecl*)(void))0x52fb00)
 #define gm_LocalPlayerSlot (*(int*)0x6f25b8)
-#define g_774968 (*(int*)0x6f25b0)
-#define g_774978 (*(int*)0x6f25c0)
+#define d2_RoundSummaryPendingFlag (*(int*)0x6f25b0)
+#define gm_RoundSummaryShown (*(int*)0x6f25c0)
 #define d2_InsideBuildingActive (*(int*)0x75e8c0)
 #define main_LoopFlags (*(int*)0x760638)
-#define g_6a3420 (*(int*)0x624568)
+#define cut_PendingCutscenesReady (*(int*)0x624568)
 #define d3_ActiveCamera (*(int*)0xfc2dec)
 #define d2_CurrentWindowId (*(int*)0x6ed938)
 #define d2_ScreenSurface (*(int*)0x6ed924)
 #define d2_CurrentWindow (*(int*)0x6ed980)
-#define g_1040480 (*(int*)0xfb9060)
-#define g_1040484 (*(int*)0xfb9064)
-#define g_1040488 (*(int*)0xfb9068)
-#define g_104048c (*(int*)0xfb906c)
+#define d2_DirtyMaxX (*(int*)0xfb9060)
+#define d2_DirtyMaxY (*(int*)0xfb9064)
+#define d2_DirtyMinX (*(int*)0xfb9068)
+#define d2_DirtyMinY (*(int*)0xfb906c)
 #define d2_ScreenHeight (*(short*)0xfb9070)
-#define g_1040494 (*(short*)0xfb9072)
+#define d2_ViewportWidth (*(short*)0xfb9072)
 #define d2_DialogButtonAction (*(int*)0xf8a668)
 #define io_LastKeyScancode (*(char*)0x1468410)
 #define d2_DialogCloseRequested (*(int*)0x6f22a0)
@@ -168,8 +166,8 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 	g1f4 = 0;
 	e1ec = 0;
 	*(int*) (char*) &d2_InsideBuildingActive = 0;
-	if (g_6a3420 != 0) {
-		win = (unsigned char*) d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, SUMMARY_BLACK, 0x1e, 1);
+	if (cut_PendingCutscenesReady != 0) {
+		win = (unsigned char*) d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, SUMMARY_BLACK, 0x1e, 1);
 		while ((*win & 4) == 0) {
 			main_RunFrameLoop(0, main_LoopFlags);
 		}
@@ -181,7 +179,7 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 	sel->f_3c += *(int*) (k + SUMMARY_INCOME_A) + *(int*) (k + SUMMARY_INCOME_B);
 	d3_SetNodePosition((char*) d3_ActiveCamera, (int*) (((int) sel) + 0x8c));
 	d3_SetObjectRotation((char*) d3_ActiveCamera, (int*) (((int) sel) + 0x9c));
-	if (g_6a3420 == 0) {
+	if (cut_PendingCutscenesReady == 0) {
 		goto fold;
 	}
 	d1f8 = 0;
@@ -194,7 +192,7 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 		d2_ReleaseOverlaySprite((unsigned char*) g1f4);
 		g1f4 = 0;
 	}
-	d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, SUMMARY_BLACK, 0x1e, 10);
+	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, SUMMARY_BLACK, 0x1e, 10);
 	d2_SetForm(dlg, 2);
 	io_AppendText((char*) (0x7d));
 	gm_PackGameTime(gm_GameTime, stamp);
@@ -375,11 +373,11 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 	d2_ToggleActionPopupBar(0xffff);
 	d2_ClearSurface(d2_ScreenSurface);
 	d2_SetBackdropResource(0x79d);
-	g_774978 = 1;
-	g_1040488 = 0;
-	g_1040480 = g_1040494;
-	g_1040484 = 0;
-	g_104048c = d2_ScreenHeight;
+	gm_RoundSummaryShown = 1;
+	d2_DirtyMinX = 0;
+	d2_DirtyMaxX = d2_ViewportWidth;
+	d2_DirtyMaxY = 0;
+	d2_DirtyMinY = d2_ScreenHeight;
 	d2_SetForm(dlg, 1);
 	k = d2_CurrentWindowId;
 	d2_SetForm(dlg, 2);
@@ -431,9 +429,9 @@ fold:
 			d2_ReleaseOverlaySprite((unsigned char*) g1f4);
 		}
 		cut_ExecuteCutscene(panel);
-		if (g_774968 != 0) {
+		if (d2_RoundSummaryPendingFlag != 0) {
 			gm_ResetDynastySlot(((unsigned short)gm_LocalPlayerSlot) & 0xffff);
 		}
-		g_774968 = 0;
+		d2_RoundSummaryPendingFlag = 0;
 	}
 }

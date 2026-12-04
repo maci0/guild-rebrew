@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_6ab44c[];
+extern char str_KATASTROPHE_PEST_HS_i[];
 
 
 unsigned short __cdecl gm_RandomMod(int);
@@ -15,7 +15,7 @@ void __cdecl he_BroadcastReaperEvent(void)
 	int p;
 
 	id = gm_RandomMod(2);
-	sprintf(buf, g_6ab44c, id + 0x12);
+	sprintf(buf, str_KATASTROPHE_PEST_HS_i, id + 0x12);
 	io_FormatTextBuffer(io_MessageFormatBuf, id + 0x20cd);
 	for (p = (int) gm_EntityIdField; p < (int) gm_EntityIdField + 0x65400; p += 0x21c) {
 		if (*(char*) (p - 2) == 6) {

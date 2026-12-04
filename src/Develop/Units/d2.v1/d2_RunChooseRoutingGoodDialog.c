@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_6816e8[];
+extern char str_misc_routing_choose_good_enhanced[];
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 int __cdecl d2_SetForm(int, int);
@@ -9,15 +9,17 @@ int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_DestroyForm(int);
 int __cdecl main_RunFrameLoop(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #if defined(REBREW_GOLD)
 #define ROUTE_FORM ((char*)0x602a80)
-#define ROUTE_ENABLED(entry) (((D2_CONTROL_GOLD*)g_00f8f080)[entry].value_04c)
-#define ROUTE_STYLE(entry) (((D2_CONTROL_GOLD*)g_00f8f080)[entry].flags_1c0)
-#define ROUTE_VALUE(entry) (((D2_CONTROL_GOLD*)g_00f8f080)[entry].value_1d4)
+#define ROUTE_ENABLED(entry) (((D2_CONTROL_GOLD*)d2_Controls)[entry].value_04c)
+#define ROUTE_STYLE(entry) (((D2_CONTROL_GOLD*)d2_Controls)[entry].flags_1c0)
+#define ROUTE_VALUE(entry) (((D2_CONTROL_GOLD*)d2_Controls)[entry].value_1d4)
 #else
-#define ROUTE_FORM ((char*)&g_6816e8)
+#define ROUTE_FORM ((char*)&str_misc_routing_choose_good_enhanced)
 #define ROUTE_FIELD(entry, tl_offset, gold_offset) (*(int*)((char*)&((D2_CONTROL_TL*)d2_Controls)[entry] + (tl_offset)))
 #endif
 #if !defined(REBREW_GOLD)

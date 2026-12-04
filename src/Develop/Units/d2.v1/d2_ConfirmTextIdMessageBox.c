@@ -13,7 +13,7 @@ typedef struct Obj2f4 {
 // SIZE 0x2f4
 
 extern volatile int gm_GameTicks;
-extern char g_77534d;
+extern char d2_ConfirmTextMsgBoxLock;
 extern int main_LoopFlags;
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -41,10 +41,10 @@ void __cdecl d2_DestroyForm(int);
 #define s_68d730 ((char*) 0x60ea74)
 #define s_68d714 ((char*) 0x60ea58)
 #define s_68d704 ((char*) 0x60ea48)
-#define g_77534d (*(char*) 0x6f2f95)
+#define d2_ConfirmTextMsgBoxLock (*(char*) 0x6f2f95)
 #define CONFIRM_COUNT (*(short*) (d2_CurrentWindow + 0x1c))
 #define CONFIRM_IDS (*(int**) (d2_CurrentWindow + 0x18))
-#define CONFIRM_KIND (*(int*) ((char*) g_00f8f080 + id * 0x2ec + 0x18))
+#define CONFIRM_KIND (*(int*) ((char*) d2_Controls + id * 0x2ec + 0x18))
 #define d2_CreateRadioGroup ((int (__cdecl *)(int)) 0x46c480)
 #define d2_UpdateRadioGroup ((void (__cdecl *)(int)) 0x46c6b0)
 #else
@@ -67,7 +67,7 @@ int __cdecl d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 
 	start = gm_GameTicks;
 	result = 0;
-	if (g_77534d) {
+	if (d2_ConfirmTextMsgBoxLock) {
 		return 0;
 	}
 	wflags = main_LoopFlags & ~0x38;
@@ -88,7 +88,7 @@ int __cdecl d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 	}
 	io_AppendText((char*) (arg));
 	d2_CenterDialogWindows(h);
-	g_77534d = 1;
+	d2_ConfirmTextMsgBoxLock = 1;
 	ctx = d2_CreateRadioGroup(0);
 	for (i = 0; i < CONFIRM_COUNT; i++) {
 		id = CONFIRM_IDS[i];
@@ -117,7 +117,7 @@ int __cdecl d2_ConfirmTextIdMessageBox(int arg, unsigned int flags)
 			d2_DialogCloseRequested = 1;
 		}
 	}
-	g_77534d = 0;
+	d2_ConfirmTextMsgBoxLock = 0;
 	d2_ClearRadioGroup(ctx);
 	d2_DestroyForm(h);
 	return result;

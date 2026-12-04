@@ -12,7 +12,7 @@ extern short gm_GameTimeTailWord;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern int gm_RichterKatholisch;
 extern int gm_RichterEvangelisch;
-extern float g_6652c8;
+extern float flt_0_03;
 extern char gm_EntityIdField[];
 
 int __cdecl gm_CalcPersonWealth(unsigned short);
@@ -66,7 +66,7 @@ void __cdecl cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 		gm_AddTime((GAME_TIMESTAMP*) (msg + 0x28), 1, 0, 0);
 		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = entity->entity_id.s32;
 		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
-		*(int*) (msg + 0x58) = ((float) n * g_6652c8);
+		*(int*) (msg + 0x58) = ((float) n * flt_0_03);
 		*(int*) (msg + 0x5c) = 1;
 		cm_SendCopyEntityData(msg);
 		return;
@@ -94,7 +94,7 @@ void __cdecl cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 		gm_AddTime((GAME_TIMESTAMP*) (msg + 0x28), 1, 0, 0);
 		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = entity->entity_id.s32;
 		((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
-		*(int*) (msg + 0x58) = ((float) n * g_6652c8);
+		*(int*) (msg + 0x58) = ((float) n * flt_0_03);
 		*(int*) (msg + 0x5c) = 4;
 		cm_SendCopyEntityData(msg);
 		return;

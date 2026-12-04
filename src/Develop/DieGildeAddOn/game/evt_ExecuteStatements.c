@@ -30,7 +30,7 @@ struct stack_4291c0 {
 	struct frame_4291c0 f[1];
 };
 
-extern int g_6b7ec4;
+extern int evt_BraceDepth;
 
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
 void __cdecl evt_RequestScriptExit(char* g);
@@ -50,7 +50,7 @@ int __cdecl evt_ExecuteStatements(char* g)
 	struct stack_4291c0* s;
 	int n;
 
-	g_6b7ec4 = 0;
+	evt_BraceDepth = 0;
 	do {
 		evt_ReadToken(*(char**) (g + 0x118), &t);
 		if (t.type == evt_TOKEN_DELIMITER) {

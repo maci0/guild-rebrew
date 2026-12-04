@@ -27,7 +27,7 @@ typedef struct {
 	int f154;
 } FLOOR_PART_REC;
 
-extern char g_631090[];
+extern char str_empty[];
 extern char str_empty[];
 
 void* __cdecl m_alloc(int size, const char* tag);
@@ -86,7 +86,7 @@ void __cdecl d3_SaveFloor(int stream, char* model)
                     object = *(char**) row;
                     fcn_004011f0(stream, object[0x68] & 1);
                 } else {
-                    vfs_WriteCString(stream, g_631090);
+                    vfs_WriteCString(stream, str_empty);
                     fcn_004011f0(stream, 0);
                     fcn_004011f0(stream, 0);
                     fcn_004011f0(stream, 0);

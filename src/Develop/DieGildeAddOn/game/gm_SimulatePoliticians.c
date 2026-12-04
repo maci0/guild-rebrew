@@ -10,14 +10,14 @@ extern char str_Sim_Politicians[16];
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x5519d0: pushes at 0x551d74 and 0x551d99 */
 #define POLITICIAN_RAIN_EFFECT (d3_RainEffect)
 #define POLITICIAN_SNOW_EFFECT (d3_SnowEffect)
-#define POLITICIAN_CHANCE (g_6628cc)
+#define POLITICIAN_CHANCE (flt_0_5)
 #define POLITICIAN_BUILDING_INST (lpGebaeudeINST)
 #define POLITICIAN_BUILDING_PROT (lpGebaeudePROT)
 #define POLITICIAN_GAME_HOUR (gm_GameTimeHour)
 #else
 #define POLITICIAN_RAIN_EFFECT (d3_RainEffect)
 #define POLITICIAN_SNOW_EFFECT (d3_SnowEffect)
-#define POLITICIAN_CHANCE (g_6628cc)
+#define POLITICIAN_CHANCE (flt_0_5)
 #define POLITICIAN_BUILDING_INST (lpGebaeudeINST)
 #define POLITICIAN_BUILDING_PROT (lpGebaeudePROT)
 #define POLITICIAN_GAME_HOUR (gm_GameTimeHour)
@@ -42,7 +42,7 @@ typedef struct {
 
 extern int d3_RainEffect;
 extern int d3_SnowEffect;
-extern float g_6628cc;
+extern float flt_0_5;
 extern unsigned char* lpGebaeudePROT;
 extern unsigned char* lpGebaeudeINST;
 

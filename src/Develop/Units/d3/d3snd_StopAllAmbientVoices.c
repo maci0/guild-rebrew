@@ -1,5 +1,5 @@
-extern int g_773de4;
-extern int g_7f3e20[];
+extern int d3snd_ActiveAmbientVoiceCount;
+extern int d3snd_ActiveAmbientVoices[];
 
 
 
@@ -10,9 +10,9 @@ void __cdecl d3snd_StopAllAmbientVoices(void)
 {
 	int i;
 
-	for (i = 0; i < g_773de4; i++) {
-		sb_StopVoice(g_7f3e20[i], 1);
-		g_7f3e20[i] = 0;
+	for (i = 0; i < d3snd_ActiveAmbientVoiceCount; i++) {
+		sb_StopVoice(d3snd_ActiveAmbientVoices[i], 1);
+		d3snd_ActiveAmbientVoices[i] = 0;
 	}
-	g_773de4 = 0;
+	d3snd_ActiveAmbientVoiceCount = 0;
 }

@@ -10,7 +10,7 @@ typedef struct Gfx {
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* lpGebaeudePROT;
 extern unsigned char gm_ActiveTownIndex;
-extern int g_100f884;
+extern int he_ActivePromptActorId;
 extern int gm_GameTime;
 extern double dbl_1_5;
 extern float flt_0_01;
@@ -132,7 +132,7 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 		he_FreeAction(e);
 		return;
 	case 1:
-		if (g_100f884 != *(int*) (*(char**) (e + 0x74) + 8)) {
+		if (he_ActivePromptActorId != *(int*) (*(char**) (e + 0x74) + 8)) {
 			return;
 		}
 		if (d2_DialogButtonAction == -1) {

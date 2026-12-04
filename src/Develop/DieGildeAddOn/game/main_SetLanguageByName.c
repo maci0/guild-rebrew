@@ -1,5 +1,5 @@
-extern int g_6a23a8;
-extern char g_665c18[5][64];
+extern int main_LanguageId;
+extern char str_GERMAN[5][64];
 
 
 
@@ -14,10 +14,10 @@ int __cdecl main_SetLanguageByName(char* s)
 
 	strcpy(buf, s);
 	_strupr(buf);
-	g_6a23a8 = 0xffff;
+	main_LanguageId = 0xffff;
 	for (i = 0; i < 5; i++) {
-		if (strcmp(g_665c18[i], buf) == 0) {
-			g_6a23a8 = i;
+		if (strcmp(str_GERMAN[i], buf) == 0) {
+			main_LanguageId = i;
 			return i;
 		}
 	}

@@ -13,7 +13,7 @@ typedef struct
 } Rec18;
 /* SIZE 0x18 */
 
-extern int g_664418[];
+extern int ai_SmallPrimeSteps[];
 extern int g_664440[];
 extern int gm_EntityCandidateCount;
 
@@ -51,7 +51,7 @@ void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 	subjectEnt = (ENTITY_SLOT*) subjectArg;
 	n = 0;
 	gm_EntityCandidateCount = 0;
-	memset(g_10082a0, 0, 0x180);
+	memset(ai_ActionCandidates, 0, 0x180);
 	if (0 == subjectEnt->f_166.u8) {
 		cnt = amt_CollectOfficeSlotsByGroup(1, 6, out);
 		for (i = 0; i < cnt; i++) {
@@ -60,9 +60,9 @@ void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 			e = gm_LookupEntityRecordById(out[i].id);
 			if (!e || e == ((char *) subjectEnt))
 				continue;
-			g_10082a0[n].flags = 0x40;
-			g_10082a0[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
-			g_10082a0[n].entity = e;
+			ai_ActionCandidates[n].flags = 0x40;
+			ai_ActionCandidates[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
+			ai_ActionCandidates[n].entity = e;
 			n++;
 		}
 		cnt = amt_CollectOfficeSlotsByGroup(2, 6, out);
@@ -72,9 +72,9 @@ void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 			e = gm_LookupEntityRecordById(out[i].id);
 			if (!e || e == ((char *) subjectEnt))
 				continue;
-			g_10082a0[n].flags = 0x40;
-			g_10082a0[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
-			g_10082a0[n].entity = e;
+			ai_ActionCandidates[n].flags = 0x40;
+			ai_ActionCandidates[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
+			ai_ActionCandidates[n].entity = e;
 			n++;
 		}
 		cnt = amt_CollectOfficeSlotsByGroup(3, 6, out);
@@ -84,9 +84,9 @@ void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 			e = gm_LookupEntityRecordById(out[i].id);
 			if (!e || e == ((char *) subjectEnt))
 				continue;
-			g_10082a0[n].flags = 0x40;
-			g_10082a0[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
-			g_10082a0[n].entity = e;
+			ai_ActionCandidates[n].flags = 0x40;
+			ai_ActionCandidates[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
+			ai_ActionCandidates[n].entity = e;
 			n++;
 		}
 	}
@@ -136,9 +136,9 @@ void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 			e = gm_LookupEntityRecordById(out[i].id);
 			if (!e || e == ((char *) subjectEnt))
 				continue;
-			g_10082a0[n].flags = 0x10;
-			g_10082a0[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
-			g_10082a0[n].entity = e;
+			ai_ActionCandidates[n].flags = 0x10;
+			ai_ActionCandidates[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
+			ai_ActionCandidates[n].entity = e;
 			n++;
 		}
 		cnt = amt_CollectOfficeSlotsByGroup(flag, 6, out);
@@ -148,9 +148,9 @@ void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 			e = gm_LookupEntityRecordById(out[i].id);
 			if (!e || e == ((char *) subjectEnt))
 				continue;
-			g_10082a0[n].flags = 1;
-			g_10082a0[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
-			g_10082a0[n].entity = e;
+			ai_ActionCandidates[n].flags = 1;
+			ai_ActionCandidates[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
+			ai_ActionCandidates[n].entity = e;
 			n++;
 		}
 		cnt = amt_CollectOfficeSlotsByGroup(grp, 6, out);
@@ -160,9 +160,9 @@ void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 			e = gm_LookupEntityRecordById(out[i].id);
 			if (!e || e == ((char *) subjectEnt))
 				continue;
-			g_10082a0[n].flags = 1;
-			g_10082a0[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
-			g_10082a0[n].entity = e;
+			ai_ActionCandidates[n].flags = 1;
+			ai_ActionCandidates[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
+			ai_ActionCandidates[n].entity = e;
 			n++;
 		}
 		if (cls == 3 || cls == 6) {
@@ -175,9 +175,9 @@ void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 				e = gm_LookupEntityRecordById(out[i].id);
 				if (!e || e == ((char *) subjectEnt))
 					continue;
-				g_10082a0[n].flags = 0x40;
-				g_10082a0[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
-				g_10082a0[n].entity = e;
+				ai_ActionCandidates[n].flags = 0x40;
+				ai_ActionCandidates[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
+				ai_ActionCandidates[n].entity = e;
 				n++;
 			}
 			cnt = amt_CollectOfficeSlotsByGroup(arr[1], 6, out);
@@ -189,9 +189,9 @@ void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 				e = gm_LookupEntityRecordById(out[i].id);
 				if (!e || e == ((char *) subjectEnt))
 					continue;
-				g_10082a0[n].flags = 0x40;
-				g_10082a0[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
-				g_10082a0[n].entity = e;
+				ai_ActionCandidates[n].flags = 0x40;
+				ai_ActionCandidates[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
+				ai_ActionCandidates[n].entity = e;
 				n++;
 			}
 		}
@@ -205,9 +205,9 @@ void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 				e = gm_LookupEntityRecordById(out[i].id);
 				if (!e || e == ((char *) subjectEnt))
 					continue;
-				g_10082a0[n].flags = 0x80;
-				g_10082a0[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
-				g_10082a0[n].entity = e;
+				ai_ActionCandidates[n].flags = 0x80;
+				ai_ActionCandidates[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
+				ai_ActionCandidates[n].entity = e;
 				n++;
 			}
 			cnt = amt_CollectOfficeSlotsByGroup(arr[3], 6, out);
@@ -219,9 +219,9 @@ void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 				e = gm_LookupEntityRecordById(out[i].id);
 				if (!e || e == ((char *) subjectEnt))
 					continue;
-				g_10082a0[n].flags = 0x80;
-				g_10082a0[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
-				g_10082a0[n].entity = e;
+				ai_ActionCandidates[n].flags = 0x80;
+				ai_ActionCandidates[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
+				ai_ActionCandidates[n].entity = e;
 				n++;
 			}
 			cnt = amt_CollectOfficeSlotsByGroup(arr[4], 6, out);
@@ -233,9 +233,9 @@ void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 				e = gm_LookupEntityRecordById(out[i].id);
 				if (!e || e == ((char *) subjectEnt))
 					continue;
-				g_10082a0[n].flags = 0x80;
-				g_10082a0[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
-				g_10082a0[n].entity = e;
+				ai_ActionCandidates[n].flags = 0x80;
+				ai_ActionCandidates[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
+				ai_ActionCandidates[n].entity = e;
 				n++;
 			}
 		}
@@ -248,8 +248,8 @@ void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 				continue;
 			
 			for (j = 0; j < n; j++) {
-				if (g_10082a0[j].entity == e) {
-					g_10082a0[j].flags |= 2;
+				if (ai_ActionCandidates[j].entity == e) {
+					ai_ActionCandidates[j].flags |= 2;
 					
 					break;
 				}
@@ -258,9 +258,9 @@ void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 				continue;
 			if (n >= 32)
 				continue;
-			g_10082a0[n].flags = 2;
-			g_10082a0[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
-			g_10082a0[n].entity = e;
+			ai_ActionCandidates[n].flags = 2;
+			ai_ActionCandidates[n].score = gm_CalcEntityFavor(*(unsigned short*) e, subjectEnt->entity_index.u16, 1);
+			ai_ActionCandidates[n].entity = e;
 			n++;
 		}
 	}
@@ -280,8 +280,8 @@ void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 				continue;
 			
 			for (j = 0; j < n; j++) {
-				if (g_10082a0[j].entity == q) {
-					g_10082a0[j].flags |= flag;
+				if (ai_ActionCandidates[j].entity == q) {
+					ai_ActionCandidates[j].flags |= flag;
 					
 					break;
 				}
@@ -290,17 +290,17 @@ void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 				continue;
 			if (n >= 32)
 				continue;
-			g_10082a0[n].flags = flag;
-			g_10082a0[n].score = gm_CalcEntityFavor(*(unsigned short*) q, subjectEnt->entity_index.u16, 1);
-			g_10082a0[n].entity = q;
+			ai_ActionCandidates[n].flags = flag;
+			ai_ActionCandidates[n].score = gm_CalcEntityFavor(*(unsigned short*) q, subjectEnt->entity_index.u16, 1);
+			ai_ActionCandidates[n].entity = q;
 			n++;
 		}
 	}
 	flag = (4 - gm_DifficultyLevel) * 5;
 	for (i = 0; i < n; i++) {
-		if (*(unsigned char*) (g_10082a0[i].entity + 2) == 6
-		    || *(unsigned char*) (g_10082a0[i].entity + 2) == 7)
-			g_10082a0[i].score += (float) flag;
+		if (*(unsigned char*) (ai_ActionCandidates[i].entity + 2) == 6
+		    || *(unsigned char*) (ai_ActionCandidates[i].entity + 2) == 7)
+			ai_ActionCandidates[i].score += (float) flag;
 	}
 	gm_EntityCandidateCount = n;
 	if (n > 3) {
@@ -312,19 +312,19 @@ void __cdecl ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 			divisor--;
 			pv--;
 		}
-		g_664448->cur = &g_10082a0[gm_RandomMod(n) & 0xffff];
-		g_664448->step = g_664418[gm_RandomMod(divisor) & 0xffff];
-		if (g_664448->step > 1) {
-			if (gm_EntityCandidateCount % g_664448->step == 0) {
+		ai_CandidateRingPtr->cur = &ai_ActionCandidates[gm_RandomMod(n) & 0xffff];
+		ai_CandidateRingPtr->step = ai_SmallPrimeSteps[gm_RandomMod(divisor) & 0xffff];
+		if (ai_CandidateRingPtr->step > 1) {
+			if (gm_EntityCandidateCount % ai_CandidateRingPtr->step == 0) {
 				i = ((unsigned short) gm_RandomMod(2) != 0) ? 1 : -1;
-				g_664448->step += i;
+				ai_CandidateRingPtr->step += i;
 				return;
 			}
 			return;
 		}
 		return;
 	}
-	g_664448->cur = &g_10082a0[0];
-	g_664448->step = 1;
+	ai_CandidateRingPtr->cur = &ai_ActionCandidates[0];
+	ai_CandidateRingPtr->step = 1;
 	return;
 }

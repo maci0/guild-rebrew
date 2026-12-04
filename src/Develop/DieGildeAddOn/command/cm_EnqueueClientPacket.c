@@ -9,9 +9,9 @@ typedef COMMAND_STATUS_SLOT cell10;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-extern unsigned char* g_14cbca8;
-extern int g_aecde0;
-extern int g_aed330;
+extern unsigned char* nt_SendBuffer;
+extern int cm_LastSyncCount;
+extern int cm_StagedRawPacketLen;
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 
 unsigned short __cdecl ahm_GetCommandPayloadSize(CLIENT_QUEUED_PACKET*);
@@ -29,38 +29,38 @@ int __cdecl cm_EnqueueClientPacket(CLIENT_QUEUED_PACKET* queuedInput)
 
 	if (nt_ConnectionClosed != 0)
 		return -1;
-	n = g_1005768 + 1;
+	n = cm_CommandTick + 1;
 	seq = n & 0x7fff;
-	p = &g_aed740[seq];
-	if (nt_ClientSocket != -1 && (*(CLIENT_QUEUED_PACKET**)&g_14cbca8) == p)
+	p = &cm_ClientPacketPool[seq];
+	if (nt_ClientSocket != -1 && (*(CLIENT_QUEUED_PACKET**)&nt_SendBuffer) == p)
 		return -1;
-	for (q = (*(CLIENT_QUEUED_PACKET**)&g_1005760); q != 0; q = q->next) {
+	for (q = (*(CLIENT_QUEUED_PACKET**)&cm_CommandQueueCount); q != 0; q = q->next) {
 		if (q == p)
 			return -1;
 	}
-	g_1005768 = n;
+	cm_CommandTick = n;
 	*p = *queuedInput;
 	p->crc = ahm_GetCommandPayloadSize(p);
 	p->flag = 0;
 	p->seq = seq;
-	p->cur = g_1005768;
+	p->cur = cm_CommandTick;
 	p->nextseq = 0;
 	if (queuedInput->type == 0x20 && queuedInput->data[0] == 0xe)
-		g_aecde0 = p->cur;
+		cm_LastSyncCount = p->cur;
 	cm_CommandStatusQueue[seq].f0 = 0;
 	cm_CommandStatusQueue[seq].f2 = seq;
-	last = (*(CLIENT_QUEUED_PACKET**)&g_1005760);
+	last = (*(CLIENT_QUEUED_PACKET**)&cm_CommandQueueCount);
 	if (last != 0) {
 		while (last->next != 0)
 			last = last->next;
 		p->prev = last;
 		last->next = p;
 	} else {
-		(*(CLIENT_QUEUED_PACKET**)&g_1005760) = p;
+		(*(CLIENT_QUEUED_PACKET**)&cm_CommandQueueCount) = p;
 		p->prev = 0;
 	}
 	p->next = 0;
-	if (g_aed330 != 0)
+	if (cm_StagedRawPacketLen != 0)
 		p->nextseq = cm_FlushPendingDataPackets();
 	return seq;
 }

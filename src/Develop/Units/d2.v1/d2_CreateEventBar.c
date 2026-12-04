@@ -1,17 +1,25 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#ifndef REBREW_GOLD
 extern int d2_ScreenHeight;
-extern int g_1040494;
+#endif
+#ifndef REBREW_GOLD
+extern int d2_ViewportWidth;
+#endif
 
 // SIZE 0xc
 
 #include "Develop/client_types.h"
-extern D2_ACTION_POPUP_SLOT g_77e8c0[16];
+extern D2_ACTION_POPUP_SLOT d2_ActionPopupSlots[16];
 
 // SIZE 0x3cc
 
 extern s_1015f4c d2_WindowMetricsView[];
-extern short g_00fb9070;
-extern short g_00fb9072;
+#ifdef REBREW_GOLD
+extern short d2_ScreenHeight;
+#endif
+#ifdef REBREW_GOLD
+extern short d2_ViewportWidth;
+#endif
 
 
 int __cdecl d2_LoadForm(int, int, char*);
@@ -21,10 +29,8 @@ void __cdecl d2_SetFormVisibility(int, int);
 
 #if defined(REBREW_GOLD)
 void __cdecl d2_MoveElement(short, short, int);
-#define g_77e8a0 (*(int*)0x6faa60)
-#define g_77e8c0 ((D2_ACTION_POPUP_SLOT*)0x6faa80)
-#define d2_ScreenHeight g_00fb9070
-#define g_1040494 g_00fb9072
+#define d2_ActionPopupFormId (*(int*)0x6faa60)
+#define d2_ActionPopupSlots ((D2_ACTION_POPUP_SLOT*)0x6faa80)
 #define EVENT_BAR_FORM ((char*)0x6266ec)
 #define EVENT_BAR_WINDOW_HANDLE (*(int*)(0xf8f38c + d2_CurrentWindowId * 0x3c4))
 #define d2_PositionControl d2_MoveElement
@@ -39,11 +45,11 @@ void __cdecl d2_CreateEventBar(void)
 {
 	int i;
 
-	g_77e8a0 = d2_LoadForm(0, 0, EVENT_BAR_FORM);
-	d2_SetForm(g_77e8a0, 0);
-	d2_PositionControl(g_1040494 - 0x7d, d2_ScreenHeight - 0x21, EVENT_BAR_WINDOW_HANDLE);
+	d2_ActionPopupFormId = d2_LoadForm(0, 0, EVENT_BAR_FORM);
+	d2_SetForm(d2_ActionPopupFormId, 0);
+	d2_PositionControl(d2_ViewportWidth - 0x7d, d2_ScreenHeight - 0x21, EVENT_BAR_WINDOW_HANDLE);
 	for (i = 0; i < 16; i++) {
-		g_77e8c0[i].h = -1;
+		d2_ActionPopupSlots[i].h = -1;
 	}
-	d2_SetFormVisibility(g_77e8a0, 0);
+	d2_SetFormVisibility(d2_ActionPopupFormId, 0);
 }

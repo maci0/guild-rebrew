@@ -17,8 +17,8 @@ typedef struct D2_AMT_TARGET_ROW {
 
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern float g_664e88;
-extern float g_6660d4;
+extern float flt_350_0;
+extern float flt_650_0;
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -154,9 +154,9 @@ char* __cdecl d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int 
 					f = gm_GetEntityHealth(ent);
 					if (f < flt_100_0)
 						rec[i].text4 = 0x6d2;
-					else if (f < g_664e88)
+					else if (f < flt_350_0)
 						rec[i].text4 = 0x6d1;
-					else if (f < g_6660d4)
+					else if (f < flt_650_0)
 						rec[i].text4 = 0x6d0;
 					else
 						rec[i].text4 = 0x6cf;
@@ -174,7 +174,7 @@ char* __cdecl d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int 
 			d2_DialogCloseRequested = 1;
 			goto loopend;
 		}
-		if (!(g_14ce8e8)) {
+		if (!(io_MiddleButtonHeld)) {
 			if (sel == 0)
 				goto select;
 			sel = 0;
@@ -208,7 +208,7 @@ char* __cdecl d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int 
 			}
 		}
 select:
-		if (g_14ce8d8 && (d2_DialogButtonAction != -1)) {
+		if (io_LeftButtonPressed && (d2_DialogButtonAction != -1)) {
 			res = 0;
 			if (count > 0) {
 				j = 0;

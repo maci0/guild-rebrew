@@ -14,7 +14,7 @@
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-extern char g_67eb48[];
+extern char str_AI_Kredit[];
 
 
 void __cdecl cm_SendLogAction(char* s);
@@ -52,7 +52,7 @@ int __cdecl ai_RunKreditNehmen(char* actor, char* action, char* terms)
 			((HE_MESSAGE_23*) msg)->f_64 = *(int*) (terms + 8);
 			((HE_MESSAGE_23*) msg)->f_6c = *(int*) (terms + 0x10);
 			v = *(int*) (terms + 4);
-			cm_SendLogAction(g_67eb48);
+			cm_SendLogAction(str_AI_Kredit);
 			cm_RequestMoveCredits(*(int*) (actor + 4), p1->entity_id.s32, (*(char*)&gm_ActiveTownIndex), *(int*) (terms + 4));
 			cm_SendCopyEntityData(msg);
 			if (p2 != 0) {
@@ -60,7 +60,7 @@ int __cdecl ai_RunKreditNehmen(char* actor, char* action, char* terms)
 				cm_AppendPacketFieldValue(4, 1, p2 - cm_PacketDeltaBase + 0x39, &v);
 				cm_RequestChangeAttribute();
 			}
-			cm_SendTraceEnd(g_67eb48);
+			cm_SendTraceEnd(str_AI_Kredit);
 		}
 	}
 	return 0;

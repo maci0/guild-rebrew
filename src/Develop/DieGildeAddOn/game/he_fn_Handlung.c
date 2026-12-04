@@ -2,13 +2,13 @@
 
 #include "Develop/DieGildeAddOn/game/he_action.h"
 extern HE_ACTION* he_HandlungSearchCursor;
-extern char g_7749dc;
+extern char he_HandlungSearchInitFlag;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_he_fn_Handlung_invalid_Handlungen_LAST[42];
-extern unsigned char g_6a4758[4];
-extern int g_6a475c;
-extern unsigned short g_6a4760;
-extern int g_6a4764;
+extern unsigned char he_HandlungFilterKind[4];
+extern int he_HandlungFilterId;
+extern unsigned short he_HandlungFilterHouse;
+extern int he_HandlungFilterTarget;
 
 void __cdecl ReportClientMessage(const char* msg);
 
@@ -36,16 +36,16 @@ HE_ACTION* __cdecl he_fn_Handlung(void)
 	if (e == 0 || e == base || (unsigned int) e > (unsigned int) base) {
 		return 0;
 	}
-	if (g_7749dc != 0) {
-		g_7749dc = 0;
+	if (he_HandlungSearchInitFlag != 0) {
+		he_HandlungSearchInitFlag = 0;
 	} else {
 		e++;
 		he_HandlungSearchCursor = e;
 	}
-	kind = g_6a4758[0];
-	id = g_6a475c;
-	house = g_6a4760;
-	target = g_6a4764;
+	kind = he_HandlungFilterKind[0];
+	id = he_HandlungFilterId;
+	house = he_HandlungFilterHouse;
+	target = he_HandlungFilterTarget;
 	for (;;) {
 		if (e->kind != 0) {
 			if (kind != 0xff) {

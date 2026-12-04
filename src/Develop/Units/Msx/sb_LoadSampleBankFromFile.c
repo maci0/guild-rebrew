@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_0063319c;
+extern int sb_WaveDriver;
 extern int* sb_BankListHead;
 extern char sb_NullSampleBank[];
 #include <stdio.h>
@@ -20,7 +20,7 @@ char* __cdecl sb_LoadSampleBankFromFile(char* name, int load)
     FILE* file;
     int i;
     char c;
-    if (!g_0063319c) return sb_NullSampleBank;
+    if (!sb_WaveDriver) return sb_NullSampleBank;
     bank = sb_FindBankByPath(name);
     if (bank == 0) {
         i = 0;

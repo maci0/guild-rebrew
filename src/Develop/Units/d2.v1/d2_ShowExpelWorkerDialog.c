@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char g_6a59fc[];
-extern char g_6acd8c[];
+extern char str_NACHRICHTEN_HS_20[];
+extern char str_privillegien_arbeiter_ausweisen[];
 #include <string.h>
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/client_actions.h"
@@ -98,7 +98,7 @@ unsigned int __cdecl d2_ShowExpelWorkerDialog(char* entity, int* action)
 		    ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (rec + 0x27)].entity_type == 7) {
 			io_FormatTextBuffer(text, 0x1ddf, *(unsigned short*) entity, rec, ent->entity_index.u16);
 			he_PostEntityMessage(*(unsigned short*) (rec + 0x27), *(unsigned short*) (rec + 0x27),
-				text, 0, 0x5fb, (char*) &g_6a59fc);
+				text, 0, 0x5fb, (char*) &str_NACHRICHTEN_HS_20);
 		}
 		gm_TransferEntityBuildings((char *) ent, (int) gm_CityEntity);
 		cm_RequestKillSpieler(ent->entity_id.s32, 1);
@@ -134,7 +134,7 @@ unsigned int __cdecl d2_ShowExpelWorkerDialog(char* entity, int* action)
 	if (*(unsigned short*) (rec + 0x27) == 0xffff)
 		return 0;
 	state_ptr = (ENTITY_SLOT*) ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (rec + 0x27)]);
-	j = d2_LoadForm(0, 0, (char*) &g_6acd8c);
+	j = d2_LoadForm(0, 0, (char*) &str_privillegien_arbeiter_ausweisen);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(j);
 	d2_SetForm(j, 1);
@@ -172,7 +172,7 @@ unsigned int __cdecl d2_ShowExpelWorkerDialog(char* entity, int* action)
 							io_FormatTextBuffer(text, 0x1ddf, *(unsigned short*) entity, rec,
 								ent->entity_index.u16);
 							he_PostEntityMessage(state_ptr->entity_id.s32, state_ptr->entity_id.s32,
-								text, 0, 0x5fb, (char*) &g_6a59fc);
+								text, 0, 0x5fb, (char*) &str_NACHRICHTEN_HS_20);
 						}
 						gm_TransferEntityBuildings((char *) ent, (int) gm_CityEntity);
 						cm_RequestKillSpieler(ent->entity_id.s32, 1);

@@ -27,7 +27,7 @@ void __cdecl he_RunNeueVorkommenSuchen(char* e)
 		((HE_ACTION_RECORD*) e)->f_70 = ((HE_ACTION_RECORD*) e)->f_70 + 1;
 		return;
 	case 1:
-		if (g_100f884 != *(int*) (*(char**) (e + 0x74) + 8) || d2_DialogButtonAction == -1 || d2_DialogButtonAction != NEW_RESOURCE_DISMISS) {
+		if (he_ActivePromptActorId != *(int*) (*(char**) (e + 0x74) + 8) || d2_DialogButtonAction == -1 || d2_DialogButtonAction != NEW_RESOURCE_DISMISS) {
 			return;
 		}
 		/* fall through */

@@ -1,5 +1,5 @@
 #include "Develop/Units/Msx/msx.h"
-extern char g_68d00c[];
+extern char str_cutscenes_hochzeit_hochzeit_exit_esc[];
 extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -22,7 +22,7 @@ int __cdecl cut_ReleaseSceneContexts(int* scene)
 		d2_DestroyForm(scene[1]);
 	if (scene[0] != -1)
 		evt_StopScriptIfActive(scene[0]);
-	scene[0] = evt_StartGfxScript(g_68d00c, str_empty);
+	scene[0] = evt_StartGfxScript(str_cutscenes_hochzeit_hochzeit_exit_esc, str_empty);
 	cut_WaitForScript(scene[0]);
 	scene[0] = -1;
 	scene[1] = -1;

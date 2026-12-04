@@ -9,7 +9,7 @@
 
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char g_772c10[];
+extern char msx_LocationTrackLogBuf[];
 extern char s_68a14c[];
 extern char s_68a130[];
 
@@ -78,15 +78,15 @@ void __cdecl msx_StartLocationTrack(void)
 			msx_LocationTrackGroups[n].score += 0x14;
 		}
 		track = msx_StartTrack(name, 0);
-		tp_msx_CurrentTrack = g_772d20 = track;
-		sprintf(g_772c10, s_68a14c, name);
+		tp_msx_CurrentTrack = tp_msx_BackgroundTrack = track;
+		sprintf(msx_LocationTrackLogBuf, s_68a14c, name);
 		return;
 	}
-	if (g_6819b8[0].kind == 0) {
+	if (msx_LocationTrackTable[0].kind == 0) {
 		return;
 	}
-	for (k = 0; g_6819b8[k].kind != 0; k++) {
-		p = &g_6819b8[k];
+	for (k = 0; msx_LocationTrackTable[k].kind != 0; k++) {
+		p = &msx_LocationTrackTable[k];
 		if (p->kind == kind && (p->owner == 0 || p->owner == *(unsigned short*) sv_SelectedBuilding) && (cls == p->season || p->season == -1)) {
 			for (c = 0; c < 6; c++) {
 				if (p->names[c][0] == 0) {
@@ -109,8 +109,8 @@ void __cdecl msx_StartLocationTrack(void)
 				msx_LocationTrackGroups[n].score += 0x14;
 			}
 			track = msx_StartTrack(name, 0);
-			tp_msx_CurrentTrack = g_772d20 = track;
-			sprintf(g_772c10, s_68a130, name);
+			tp_msx_CurrentTrack = tp_msx_BackgroundTrack = track;
+			sprintf(msx_LocationTrackLogBuf, s_68a130, name);
 			return;
 		}
 	}

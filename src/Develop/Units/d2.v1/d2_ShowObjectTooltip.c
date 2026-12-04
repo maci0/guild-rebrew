@@ -12,13 +12,13 @@ typedef struct D2_WIN {
 	int slot;
 	char pad270[0x3c4 - 0x270];
 } D2_WIN;
-extern short g_1040494;
+extern short d2_ViewportWidth;
 #define D2_FORM_WIN0(w) (*(int*) ((char*) d2_FormPageWindows + (w) * 0x2ac))
 #define ADDR_7F4CA0 0x770b80
 #define ADDR_699058 0x61a328
 #define ADDR_699059 0x61a329
 #else
-extern int g_1040494;          /* 0x01040494 */
+extern int d2_ViewportWidth;          /* 0x01040494 */
 #define D2_FORM_WIN0(w) (d2_FormPageWindows[(w)].i[0])
 #define ADDR_7F4CA0 0x7f4ca0
 #define ADDR_699058 0x699058
@@ -83,8 +83,8 @@ int __cdecl d2_ShowObjectTooltip(int itemId)
 	d2_CenterDialogWindows(win);
 	n = D2_FORM_WIN0(win);
 	val = ((D2_WIN*) d2_Windows)[n].width;
-	if (((D2_WIN*) d2_Windows)[n].left + val > g_1040494 - 0x10) {
-		d2_PositionControl(g_1040494 - 0x10 - val,
+	if (((D2_WIN*) d2_Windows)[n].left + val > d2_ViewportWidth - 0x10) {
+		d2_PositionControl(d2_ViewportWidth - 0x10 - val,
 				((D2_WIN*) d2_Windows)[n].top,
 				((D2_WIN*) d2_Windows)[n].slot);
 	}

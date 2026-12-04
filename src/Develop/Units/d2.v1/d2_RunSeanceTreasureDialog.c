@@ -18,9 +18,9 @@ struct house {
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern char g_6a96d8[];
-extern char g_6a9828[];
-extern char g_6a9814[];
+extern char str_Locations_Friedhof_Friedhof[];
+extern char str_GEIST_KOMMT[];
+extern char str_GEIST_KOMMT_NICHT[];
 extern float flt_1_0;
 
 float __cdecl gm_RandomFloat01(void);
@@ -80,7 +80,7 @@ void __cdecl d2_RunSeanceTreasureDialog(char* e, char* res)
 		cm_SendCopyEntityData(ev);
 		gm_IncreaseEntityStat(&((struct house*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 3);
 	}
-	h = d2_LoadForm(0, 0, g_6a96d8);
+	h = d2_LoadForm(0, 0, str_Locations_Friedhof_Friedhof);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
@@ -88,11 +88,11 @@ void __cdecl d2_RunSeanceTreasureDialog(char* e, char* res)
 	d2_DialogButtonAction = -1;
 	d2_SetForm(h, 1);
 	if (mode == 0) {
-		d3snd_QueueSound(t, 0, g_6a9828, gm_RandomMod(8), 0xfa);
+		d3snd_QueueSound(t, 0, str_GEIST_KOMMT, gm_RandomMod(8), 0xfa);
 		io_AppendText((char*) (0x40f1), 0x40cc, amt);
 	}
 	else {
-		d3snd_QueueSound(t, 0, g_6a9814, gm_RandomMod(8), 0xfa);
+		d3snd_QueueSound(t, 0, str_GEIST_KOMMT_NICHT, gm_RandomMod(8), 0xfa);
 		io_AppendText((char*) (0x40d3), 0x40cc);
 	}
 	do {

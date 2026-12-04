@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
 extern char ai_ResourceRequests[];
 extern char g_100b100[];
-extern char g_67e358[];
+extern char str_cm_RequestSellObjekt_i_i_i_i_i_i[];
 /* 0x21c-stride entity-table sweep from 0x7f4ca0 to 0x85a0a0: matches the
    record whose owner pointer equals the driver's, resolves its type row
    through 0x100e764/0x100e724 and reports the 0x39 event. */
@@ -86,7 +86,7 @@ void __cdecl ai_ArmMeisterWorkers(char* meister, char* building)
 		    && gm_CheckBuildingCategoryForItem(meister, *(int*) found) != 0) {
 			sprintf(buf, "Meister %s bewaffnet %s mit %s", meister + 0x30, ((char *) p) + 0x30,
 			        (char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(int*) found] + 1);
-			sprintf(buf, (char*) &g_67e358, p->entity_id.s32,
+			sprintf(buf, (char*) &str_cm_RequestSellObjekt_i_i_i_i_i_i, p->entity_id.s32,
 			        *(int*) (building + 2), *(int*) found, 1, gm_ActiveTownIndex, 0);
 			cm_SendSellObjekt(p->entity_id.s32, *(int*) (building + 2), *(int*) found, 1,
 			             gm_ActiveTownIndex, 0);

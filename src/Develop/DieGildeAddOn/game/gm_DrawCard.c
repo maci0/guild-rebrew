@@ -2,7 +2,7 @@
 typedef Card_1007ce0 Card;
 // SIZE 0x10
 
-extern Card_1007ce0 g_1007ce0[24];
+extern Card_1007ce0 gm_CardGameSlots[24];
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -15,21 +15,21 @@ int __cdecl gm_DrawCard(int owner)
 {
 	int i;
 
-	if (!g_1007cd4[0xb4]) {
+	if (!gm_CardGameState[0xb4]) {
 		return -1;
 	}
-	if ((unsigned char) g_1007cd4[0xb4] > 10) {
+	if ((unsigned char) gm_CardGameState[0xb4] > 10) {
 		do {
 			i = gm_RandomMod(0x18);
-		} while (g_1007ce0[i].count != 3);
+		} while (gm_CardGameSlots[i].count != 3);
 	} else {
 		for (i = 0; i < 24; i++) {
-			if (g_1007ce0[i].count == 3) {
+			if (gm_CardGameSlots[i].count == 3) {
 				break;
 			}
 		}
 	}
-	g_1007ce0[i].count = owner;
-	g_1007cd4[0xb4]--;
+	gm_CardGameSlots[i].count = owner;
+	gm_CardGameState[0xb4]--;
 	return i;
 }

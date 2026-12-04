@@ -19,7 +19,7 @@
 #else
 #define TRANSPORT_GAME_TIME (gm_GameTime)
 #define TRANSPORT_ENTITY_SLOTS (gm_EntitySlotTable)
-#define TRANSPORT_VOICE_HANDLE (g_7747cc)
+#define TRANSPORT_VOICE_HANDLE (d3snd_CartSampleBank)
 #define TRANSPORT_VISITED_BUILDING (d2_VisitedBuilding)
 #define TRANSPORT_INTERIOR_BUILDING (d2_InteriorBuilding)
 #define TRANSPORT_ACTIVE_TOWN (gm_ActiveTownIndex)
@@ -27,10 +27,10 @@
 #define TRANSPORT_SNOW_EFFECT (d3_SnowEffect)
 #define TRANSPORT_RAIN_EFFECT (d3_RainEffect)
 #define TRANSPORT_BASE_CHANCE (flt_100_0)
-#define TRANSPORT_SNOW_PENALTY (g_662938)
-#define TRANSPORT_RAIN_PENALTY (g_6640cc)
-#define TRANSPORT_ERROR_TEXT (g_6a63ec)
-#define TRANSPORT_VOICE_TAG (g_6a63dc)
+#define TRANSPORT_SNOW_PENALTY (flt_15_0_alt)
+#define TRANSPORT_RAIN_PENALTY (flt_10_0)
+#define TRANSPORT_ERROR_TEXT (str_he_RunTransport_invalid_type)
+#define TRANSPORT_VOICE_TAG (str_Karrenrumpeln_r)
 #endif
 
 #include "Develop/client_types.h"
@@ -46,7 +46,7 @@ typedef struct Slot21c {
 
 extern pos14_7f4c00 gm_GameTime;
 extern Slot21c gm_EntitySlotTable[];
-extern int g_7747cc;
+extern int d3snd_CartSampleBank;
 extern char *d2_VisitedBuilding;
 extern char *d2_InteriorBuilding;
 extern unsigned char gm_ActiveTownIndex;
@@ -54,11 +54,11 @@ extern unsigned short *gm_CityEntity;
 extern int *d3_SnowEffect;
 extern int *d3_RainEffect;
 extern float flt_100_0;
-extern float g_662938;
-extern float g_6640cc;
+extern float flt_15_0_alt;
+extern float flt_10_0;
 extern double dbl_0_01;
-extern char g_6a63ec[];
-extern char g_6a63dc[];
+extern char str_he_RunTransport_invalid_type[];
+extern char str_Karrenrumpeln_r[];
 
 char *__cdecl gm_StartFilteredEntitySearch(int, ...);
 OBJECT_INSTANCE*__cdecl gm_FindRecordById(int);

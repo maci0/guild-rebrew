@@ -1,5 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char g_6a3a80[];
+extern char str_Menu_CHOOSENETWORK[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -27,7 +27,7 @@ int __cdecl d2_ShowChooseNetworkDialog(void)
 	int a;
 
 	result = 0;
-	h = d2_LoadForm(0, 0, g_6a3a80);
+	h = d2_LoadForm(0, 0, str_Menu_CHOOSENETWORK);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
 	io_AppendText((char*) (0x1ca5));

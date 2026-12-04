@@ -19,9 +19,9 @@ typedef struct Tex {
 	int pad6c;
 } Tex;
 
-extern unsigned char g_6b7ff8;
+extern unsigned char d3_TextureMipSkip;
 extern char* d3_TextureBank;
-extern int g_67bd2c;
+extern int d3_DefaultMipLevels;
 
 int __cdecl d3_ResolveTexturePath(char* name);
 void __cdecl d3_SyncClonedTextureHandles(Tex* a0);
@@ -39,18 +39,18 @@ void __cdecl d3_LoadTextureSurfaceTl(Tex* texture)
 		if (texture->flags & 2) {
 			texture = (Tex*) d3_TextureBank + texture->parent;
 		}
-		saved = g_6b7ff8;
+		saved = d3_TextureMipSkip;
 		if (texture->x50 == 0 && texture->parent != 0 && texture->name[0] != '*') {
 			obj = d3_ResolveTexturePath(texture->name);
 			if (obj != 0) {
-				int val = g_67bd2c;
-				g_6b7ff8 = (texture->flags & 0x20) ? 0 : saved;
+				int val = d3_DefaultMipLevels;
+				d3_TextureMipSkip = (texture->flags & 0x20) ? 0 : saved;
 				d3_LoadTextureFromFile(obj, texture->x60, &texture->x50, val, texture->x68, texture->x68);
-				texture->x64 = (unsigned int) texture->x68 >> g_6b7ff8;
+				texture->x64 = (unsigned int) texture->x68 >> d3_TextureMipSkip;
 			}
 		}
 		d3_SyncClonedTextureHandles(texture);
-		g_6b7ff8 = saved;
+		d3_TextureMipSkip = saved;
 		if (texture->x5c > 1 && texture->x5d == 0) {
 			p = (Tex*) d3_TextureBank;
 			for (i = 0; i < d3_TextureBankCount; i++, p++) {

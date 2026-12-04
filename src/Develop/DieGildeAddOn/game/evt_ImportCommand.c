@@ -10,7 +10,7 @@ struct cmd_429ed0 {
 	int flags;
 };
 
-extern void* g_6b7e9c;
+extern void* evt_CommandEntryTable;
 
 #include "Develop/Units/Error/error_message.h"
 int __cdecl evt_FindCommand(const char*);
@@ -35,7 +35,7 @@ int __cdecl evt_ImportCommand(const char* name, void* fn, int flags, int nargs, 
 		return 0;
 	}
 	for (; i < 0x100; i++) {
-		if (((struct cmd_429ed0*)g_6b7e9c)[i].fn == 0) {
+		if (((struct cmd_429ed0*)evt_CommandEntryTable)[i].fn == 0) {
 			break;
 		}
 	}
@@ -43,14 +43,14 @@ int __cdecl evt_ImportCommand(const char* name, void* fn, int flags, int nargs, 
 		ReportClientMessage("evt_ImportCommand: Too many commands!");
 		return 0;
 	}
-	((struct cmd_429ed0*)g_6b7e9c)[i].fn = fn;
-	((struct cmd_429ed0*)g_6b7e9c)[i].nargs = nargs;
-	((struct cmd_429ed0*)g_6b7e9c)[i].flags = flags;
+	((struct cmd_429ed0*)evt_CommandEntryTable)[i].fn = fn;
+	((struct cmd_429ed0*)evt_CommandEntryTable)[i].nargs = nargs;
+	((struct cmd_429ed0*)evt_CommandEntryTable)[i].flags = flags;
 	va_start(ap, nargs);
 	for (k = 0; k < nargs; k++) {
-		((struct cmd_429ed0*)g_6b7e9c)[i].types[k] = va_arg(ap, int);
+		((struct cmd_429ed0*)evt_CommandEntryTable)[i].types[k] = va_arg(ap, int);
 	}
 	va_end(ap);
-	strcpy(((struct cmd_429ed0*)g_6b7e9c)[i].name, name);
+	strcpy(((struct cmd_429ed0*)evt_CommandEntryTable)[i].name, name);
 	return 1;
 }

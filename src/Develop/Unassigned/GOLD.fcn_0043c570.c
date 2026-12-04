@@ -33,7 +33,7 @@ char* __cdecl fcn_0043c570(int kind, char* name)
 			((D3_OBJECT_VIEW_GOLD*) o)->f_218.s32 = 5;
 			break;
 		}
-		if (g_633438 != 0 && ((D3_OBJECT_VIEW_GOLD*) o)->f_218.s32 == 6) {
+		if (d3_EditorModeEnabled != 0 && ((D3_OBJECT_VIEW_GOLD*) o)->f_218.s32 == 6) {
 			((D3_OBJECT_VIEW_GOLD*) o)->f_218.s32 = 5;
 		}
 	} else {
@@ -49,6 +49,6 @@ char* __cdecl fcn_0043c570(int kind, char* name)
 	}
 	((D3_OBJECT_VIEW_GOLD*) o)->f_21c = ((D3_OBJECT_VIEW_GOLD*) o)->f_218.s32;
 	strncpy(o, name, 0x40);
-	*(int*) (o + 0x208) = (int) g_5fb5b0;
+	*(int*) (o + 0x208) = (int) d3_ActiveScene;
 	return o;
 }

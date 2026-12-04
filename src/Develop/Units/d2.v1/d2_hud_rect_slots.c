@@ -1,8 +1,8 @@
 #include "Develop/Units/d2.v1/g_100f200.h"
 
-extern int g_100f804;
+extern int d2_HudRectSlotCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern Slot100f200 g_100f200[];
+extern Slot100f200 d2_HudRectSlots[];
 #include <string.h>
 
 #if defined(REBREW_GOLD)
@@ -20,9 +20,9 @@ typedef struct {
 #define HUD_RECT_HOVERED (*(int*) 0x5febb4)
 #else
 #define HUD_RECT_SLOT Slot100f200
-#define HUD_RECT_TABLE g_100f200
-#define HUD_RECT_COUNT g_100f804
-#define HUD_RECT_HOVERED g_67d8d4
+#define HUD_RECT_TABLE d2_HudRectSlots
+#define HUD_RECT_COUNT d2_HudRectSlotCount
+#define HUD_RECT_HOVERED sv_ActiveSceneDialogId
 #endif
 
 /* ADDRESS: GOLD 0x00478880 */

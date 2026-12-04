@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char g_6629c8[];
+extern char dbl_1_0_alt[];
 #include <string.h>
 
 extern unsigned char gm_ActiveTownIndex;
@@ -33,7 +33,7 @@ int __cdecl gm_HandleMsg39DebitWealth(int* request)
 		return 0x400;
 	}
 	v = gm_RandomMod(3) & 0xffff;
-	d = (double) v + *(double*) &g_6629c8;
+	d = (double) v + *(double*) &dbl_1_0_alt;
 	v = (((double) gm_CalcPersonWealth(ent->entity_index.s16) * d) * 0.01);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, v);
 	he_PostEntityMessage(ent->entity_id.s32, ent->entity_id.s32, buf, 0x100 < strlen(buf), 0x603, 0);

@@ -28,7 +28,7 @@ int __cdecl d3sm_GetObjectSuperMap(char* obj)
 	flags = 0;
 	supermap = *(int*) (scene + 0xb0);
 	if (supermap == 0) {
-		ctx_flags = g_6b8058;
+		ctx_flags = d3_UniverseStateFlags;
 		if (scene != (*(char**)&d3_ActiveScene)) {
 			ctx_flags = *(int*) (scene + 0x3d8);
 		}
@@ -66,7 +66,7 @@ int __cdecl d3sm_GetSceneSuperMap(char* scene)
 	flags = 0;
 	supermap = *(int*) (scene + 0xb0);
 	if (supermap == 0) {
-		ctx_flags = g_6b8058;
+		ctx_flags = d3_UniverseStateFlags;
 		if (scene != (*(char**)&d3_ActiveScene)) {
 			ctx_flags = *(int*) (scene + 0x3d8);
 		}

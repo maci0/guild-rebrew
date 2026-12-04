@@ -9,7 +9,7 @@
  * 0x7e23e2 INI image have no managed data rows yet, so they are addressed
  * directly; the pointer globals are declared with their evidenced types. */
 extern unsigned* lb_LobbyPlayerList;
-extern int g_779c40;
+extern int d2_NetLobbySelectedPlayerId;
 extern char* d2_LobbyLocalPlayerEntry;
 extern int* tp_d3_SceneState;
 extern void* d2_NetLobbyForm;
@@ -61,7 +61,7 @@ extern int tp_d2_SelectedControl;
 #define ADDR_6A1E54 0x64c398
 #define ADDR_6A81D8 0x64e394
 #elif defined(REBREW_GOLD)
-#define d2_Controls ((char*) g_00f8f080)
+#define d2_Controls ((char*) d2_Controls)
 #define ADDR_779C60 0x6f5e20
 #define ADDR_6A3FF4 0x6250e0
 #define ADDR_6A1E4C 0x623110
@@ -125,7 +125,7 @@ int __cdecl d2_RunNetLobbySetup(void)
 		rep stosb
 	}
 	lb_LobbyPlayerList = (unsigned*)0;
-	g_779c40 = -1;
+	d2_NetLobbySelectedPlayerId = -1;
 	tp_d3_SceneState = d3_GetSceneState();
 	if (tp_d3_SceneState == 0) {
 		h = d2_LoadForm(0, 0, (char*)ADDR_68D714);
@@ -235,8 +235,8 @@ int __cdecl d2_RunNetLobbySetup(void)
 				strcpy(inputText, (char*)d2_GetControlValue(h));
 				d2_CreateGuiWindow(h, str_empty);
 				if (strlen(inputText) != 0) {
-					if (g_779c40 != -1)
-						cm_SendChatMessage(g_779c40, inputText);
+					if (d2_NetLobbySelectedPlayerId != -1)
+						cm_SendChatMessage(d2_NetLobbySelectedPlayerId, inputText);
 					else
 						cm_SendChatMessage(0, inputText);
 				}
@@ -303,9 +303,9 @@ int __cdecl d2_RunNetLobbySetup(void)
 					int id = ((int*)0x779cc0)[i];
 					*(int*)((char*)d2_Controls + id * 0x2f4 + 0x38) = (*(int*)((char*)d2_Controls + id * 0x2f4 + 0x38) == 0);
 					if (*(int*)((char*)d2_Controls + id * 0x2f4 + 0x38) != 0)
-						g_779c40 = lb_LobbyPlayerList[i + 1];
+						d2_NetLobbySelectedPlayerId = lb_LobbyPlayerList[i + 1];
 					else
-						g_779c40 = -1;
+						d2_NetLobbySelectedPlayerId = -1;
 					if (i >= 0) {
 						int k;
 						for (k = 0; k < *lb_LobbyPlayerList; k++) {

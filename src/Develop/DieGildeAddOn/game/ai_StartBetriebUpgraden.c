@@ -20,7 +20,7 @@ int __cdecl ai_FindMissingBuildingUpgrade(int* a, int* b, char* q, int c);
 int __cdecl ai_SelectBestMethod(int kind, int id, int n, Blk24* b1, Blk24* b2);
 void __cdecl gm_ResolveEntityById(void** out, int, int, int id);
 
-extern float g_66417c;
+extern float flt_0_44;
 
 /* ADDRESS: GOLDTL 0x00498e20 */
 /* ADDRESS: GOLDDE 0x00487870 */
@@ -61,7 +61,7 @@ int __cdecl ai_StartBetriebUpgraden(int actionKind, char* actor, int busy, Blk24
 	b1.kind = 2;
 	b1.a = v0;
 	b1.b = one;
-	b1.f = g_66417c;
+	b1.f = flt_0_44;
 	if (v1 != -1) {
 		b2.kind = one;
 		b2.a = v1;

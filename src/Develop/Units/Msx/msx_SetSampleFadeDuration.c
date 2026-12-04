@@ -1,6 +1,6 @@
-extern int g_678de8;
+extern int sb_SampleFadeDuration;
 
 void __cdecl msx_SetSampleFadeDuration(int value)
 {
-	g_678de8 = value;
+	sb_SampleFadeDuration = value;
 }

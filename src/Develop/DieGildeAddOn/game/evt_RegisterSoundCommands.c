@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_677188;
-extern int g_67718c;
-extern int g_677190;
-extern int g_677194;
-extern int g_677198;
-extern int g_67719c;
-extern int g_6771a0;
-extern int g_6771a4;
+extern int evt_SoundVarW2;
+extern int evt_SoundVarW1;
+extern int evt_SoundVarM3;
+extern int evt_SoundVarM2;
+extern int evt_SoundVarM1;
+extern int evt_SoundVarHS;
+extern int evt_SoundVarNone;
+extern int evt_SoundVarVar;
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int __cdecl KillSampleBank();
@@ -34,12 +34,12 @@ void __cdecl evt_RegisterSoundCommands(void)
 	evt_ImportCommand("GetSampleHandle", GetSampleHandle, 1, 2, 1, 6);
 	evt_ImportCommand("SpeechQueued", SpeechQueued, 1, 5, 1, 1, 6, 1, 1);
 	evt_ImportCommand("WaitForSample", WaitForSample, 5, 1, 1);
-	evt_RegisterVariable("SND_W2", &g_677188, 1);
-	evt_RegisterVariable("SND_W1", &g_67718c, 1);
-	evt_RegisterVariable("SND_M1", &g_677198, 1);
-	evt_RegisterVariable("SND_M2", &g_677194, 1);
-	evt_RegisterVariable("SND_M3", &g_677190, 1);
-	evt_RegisterVariable("SND_HS", &g_67719c, 1);
-	evt_RegisterVariable("SND_NONE", &g_6771a0, 1);
-	evt_RegisterVariable("SND_VAR", &g_6771a4, 1);
+	evt_RegisterVariable("SND_W2", &evt_SoundVarW2, 1);
+	evt_RegisterVariable("SND_W1", &evt_SoundVarW1, 1);
+	evt_RegisterVariable("SND_M1", &evt_SoundVarM1, 1);
+	evt_RegisterVariable("SND_M2", &evt_SoundVarM2, 1);
+	evt_RegisterVariable("SND_M3", &evt_SoundVarM3, 1);
+	evt_RegisterVariable("SND_HS", &evt_SoundVarHS, 1);
+	evt_RegisterVariable("SND_NONE", &evt_SoundVarNone, 1);
+	evt_RegisterVariable("SND_VAR", &evt_SoundVarVar, 1);
 }

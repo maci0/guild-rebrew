@@ -17,7 +17,7 @@ struct unk_436ff0 {
 
 extern unsigned long d3_LastReleaseRefCount;
 extern struct VFS_DIR* vfs_RootDir;
-extern unsigned char g_6b7ff8;
+extern unsigned char d3_TextureMipSkip;
 
 char* __cdecl m_alloc(int size, const char* tag);
 void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
@@ -56,7 +56,7 @@ void __cdecl d3_LoadTextureFromFile(char* name, int format, struct unk_436ff0** 
 		}
 		CloseVfsStream(f);
 	}
-	fcn_006129e7(d3_Direct3DDevice8, buf, read, width >> (unsigned char) (*(unsigned int*)&g_6b7ff8), height >> (unsigned char) (*(unsigned int*)&g_6b7ff8), mips, 0,
+	fcn_006129e7(d3_Direct3DDevice8, buf, read, width >> (unsigned char) (*(unsigned int*)&d3_TextureMipSkip), height >> (unsigned char) (*(unsigned int*)&d3_TextureMipSkip), mips, 0,
 	    format, 1, 0xffffffff, 0xffffffff, 0xff000000, 0, 0, tex);
 	m_FreeTracked(buf);
 }

@@ -3,7 +3,7 @@
 extern void* txt_TextBuffer;
 #include "Develop/Units/vfs/vfs.h"
 extern int g_14b731c[];
-extern char g_1053000[][0x50], g_1335120[][0x50];
+extern char txt_FullLabelNames[][0x50];
 #include <string.h>
 
 #pragma intrinsic(memset, strlen, strcpy, strcat)
@@ -114,18 +114,18 @@ int __cdecl txt_ParseTextVariants(char* text, int index)
 	for (i = 0; i < 4; i++) {
 		strcat(v20[i], "|");
 		strcat((char*) ((int) txt_TextBuffer + (txt_EntryCount << 12)), v20[i]);
-		g_6b7fa4 = g_6b7fa4 + strlen(v20[i]);
+		txt_TextBufferSize = txt_TextBufferSize + strlen(v20[i]);
 	}
 	for (i = 0; i < 4; i++) {
 		strcat(v21[i], "|");
 		strcat((char*) ((int) txt_TextBuffer + (txt_EntryCount << 12)), v21[i]);
-		g_6b7fa4 = g_6b7fa4 + strlen(v21[i]);
+		txt_TextBufferSize = txt_TextBufferSize + strlen(v21[i]);
 	}
-	g_11bb000[txt_EntryCount] = kind;
-	sprintf(g_1053000[txt_EntryCount], "%s+%i",
-	    g_1335120[index - 1],
+	txt_EntryVariantKinds[txt_EntryCount] = kind;
+	sprintf(txt_TextRecords[txt_EntryCount], "%s+%i",
+	    txt_FullLabelNames[index - 1],
 	    txt_EntryCount - g_14b731c[index]);
-	g_6b7fa4 = g_6b7fa4 + 1;
+	txt_TextBufferSize = txt_TextBufferSize + 1;
 	txt_EntryCount = txt_EntryCount + 1;
 	return 1;
 }

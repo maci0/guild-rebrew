@@ -1,6 +1,6 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern int g_7728f8;
+extern int plt_NextPlantSlotId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* lpGebaeudePROT;
 
@@ -15,7 +15,7 @@ void __cdecl init_SetPflanzenMap(char*, int);
 
 
 #if defined(REBREW_GOLD)
-#define g_7728f8 (*(int*)0x006f0748)
+#define plt_NextPlantSlotId (*(int*)0x006f0748)
 #define lpGebaeudePROT (*(unsigned char**)0x007e3f30)
 #endif
 
@@ -37,7 +37,7 @@ int __cdecl plt_ExecutePlantSlotCommand(int cmd, char* result)
 	needs_create = 0;
 
 	if (nt_ClientSocket != -1)
-		g_7728f8 = *(int*) (cmd + 0x10);
+		plt_NextPlantSlotId = *(int*) (cmd + 0x10);
 	entity = gm_StartFilteredEntitySearch(1, 1, *(int*) (cmd + 0x14));
 	if (entity != 0) {
 		rec = plt_FindPlantInfo(*(unsigned short*) (cmd + 0x1a));

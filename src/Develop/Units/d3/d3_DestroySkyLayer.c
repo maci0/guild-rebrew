@@ -2,8 +2,8 @@
 
 
 extern int cut_SkipMode;
-extern int g_772f64;
-extern int g_772f68;
+extern int d3_CutsceneSkyLayer;
+extern int d3_CutsceneSkyDome;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl d3_RemoveSkyLayer(int, int);
@@ -13,10 +13,10 @@ void __cdecl d3_FreeSkyDome(int);
 void __cdecl d3_DestroySkyLayer(void)
 {
 	if (cut_SkipMode == 0) {
-		if (g_772f64 != 0) {
-			d3_RemoveSkyLayer(g_772f68, g_772f64);
+		if (d3_CutsceneSkyLayer != 0) {
+			d3_RemoveSkyLayer(d3_CutsceneSkyDome, d3_CutsceneSkyLayer);
 		}
-		d3_FreeSkyDome(g_772f68);
-		g_6b89c0 = 0;
+		d3_FreeSkyDome(d3_CutsceneSkyDome);
+		d3_ActiveSky = 0;
 	}
 }

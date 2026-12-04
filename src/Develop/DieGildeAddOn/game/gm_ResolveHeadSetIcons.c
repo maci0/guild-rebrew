@@ -32,8 +32,8 @@ void __cdecl gm_ResolveHeadSetIcons(HEAD_SET* hs)
 	for (i = 0, slot = hs->head; i < 4; slot++, i++) {
 		sprintf(icon, str_s_HEAD_i_s_ICON_bmp, base, i, kind);
 		*slot = 0xff;
-		for (j = 0, off = 0; j < g_773d40; j++, off += 0x30) {
-			p = g_773d44 + off;
+		for (j = 0, off = 0; j < gm_HeadIconCount; j++, off += 0x30) {
+			p = gm_HeadIconEntries + off;
 			if (*p == 0) {
 				break;
 			}
@@ -43,8 +43,8 @@ void __cdecl gm_ResolveHeadSetIcons(HEAD_SET* hs)
 		}
 		sprintf(icon, str_s_HEAD_i_ICON_bmp, base, i);
 		*slot = 0xff;
-		for (j = 0, off = 0; j < g_773d40; j++, off += 0x30) {
-			p = g_773d44 + off;
+		for (j = 0, off = 0; j < gm_HeadIconCount; j++, off += 0x30) {
+			p = gm_HeadIconEntries + off;
 			if (*p == 0) {
 				break;
 			}

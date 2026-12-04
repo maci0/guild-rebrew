@@ -220,10 +220,10 @@ char __cdecl d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* o, D3SM_VIEWPORT_CTX* c)
 				}
 			}
 			best = mini;
-			if (fabs(pts[arrays->index[i * 3 + g_662c7c[mini].next]].y +
-			    pts[arrays->index[i * 3 + g_662c7c[mini].previous]].y - dmin * 2.0f) <
-			    fabs(pts[arrays->index[i * 3 + g_662c7c[maxi].next]].y +
-			    pts[arrays->index[i * 3 + g_662c7c[maxi].previous]].y - dmax * 2.0f)) {
+			if (fabs(pts[arrays->index[i * 3 + d3_TriangleVertexNeighbors[mini].next]].y +
+			    pts[arrays->index[i * 3 + d3_TriangleVertexNeighbors[mini].previous]].y - dmin * 2.0f) <
+			    fabs(pts[arrays->index[i * 3 + d3_TriangleVertexNeighbors[maxi].next]].y +
+			    pts[arrays->index[i * 3 + d3_TriangleVertexNeighbors[maxi].previous]].y - dmax * 2.0f)) {
 				best = maxi;
 			}
 			du = plane[0] * 0.875f;

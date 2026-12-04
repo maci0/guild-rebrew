@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern void* vfs_RootDir;
-extern unsigned char g_6b85a4;
+extern unsigned char d3_MissingLodFlag;
 
 void* __cdecl vfs_Tfopen(const char*, const char*, void*);
 int __cdecl fcn_004011f0(void* stream, void* dst);
@@ -31,7 +31,7 @@ int __cdecl d3_LoadObjectFile(char* path, void* stream, char* parent)
 		fcn_004011f0(s, &magic);
 		if ((magic & 0xffff0000) == 0x3a6c0000) {
 			if (magic >= 0x3a6c00ae) {
-				g_6b85a4 = 0;
+				d3_MissingLodFlag = 0;
 				fcn_004011f0(s, &count);
 				for (i = 0; i < count; i++) {
 					object = rd_object(s, parent, magic, 1);

@@ -8,7 +8,7 @@ typedef struct {
 } stamp14;
 // SIZE 0xe
 
-extern stamp14 g_68bf38;
+extern stamp14 cut_DefaultStamp14;
 
 char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
 char* __cdecl ch_CreateQueuedAction(int, void*, int, int, int);
@@ -25,5 +25,5 @@ void __cdecl cut_QueueHideCharacter(int* a)
 	e = gm_LookupEntityRecordIn32SlotTable(a[0]);
 	o = ch_CreateQueuedAction(((ENTITY_SLOT*) e)->f_184.s32, ch_HideAttachedCharacter, 5, 0x2e, 1);
 	((CH_ACTION_RECORD*) o)->f_17c.p = e;
-	*(stamp14*) (o + 0xf0) = g_68bf38;
+	*(stamp14*) (o + 0xf0) = cut_DefaultStamp14;
 }

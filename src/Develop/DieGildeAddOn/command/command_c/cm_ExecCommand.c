@@ -2,7 +2,7 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-extern int g_aecde0;
+extern int cm_LastSyncCount;
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 
 int __cdecl sprintf(char*, const char*, ...);
@@ -57,8 +57,8 @@ int __cdecl cm_ExecCommand(void)
 			*p = 2;
 			p += 10;
 		} while ((int) p < (int) &cm_CommandQueueCount);
-		if (!g_774954) {
-			g_774954 = 1;
+		if (!main_ExitGameLoopFlag) {
+			main_ExitGameLoopFlag = 1;
 			main_ExitToFrameHandler(CM_EXEC_EXIT_HANDLER);
 			node = cm_CommandQueueHead;
 		}
@@ -91,8 +91,8 @@ int __cdecl cm_ExecCommand(void)
 						*(char**) (*(char**) slot + 0x91) = *(char**) (node + 0x91);
 				}
 				*(int*) (node + 0x91) = 0;
-				*(char**) slot = g_aed200;
-				g_aed200 = node;
+				*(char**) slot = cm_CommandQueueFreeHead;
+				cm_CommandQueueFreeHead = node;
 				cm_ReassembleQueuedCommand(node);
 				if ((unsigned char) *node < 0x6a) {
 					if (*(int*) (node + 4) == -1) {
@@ -106,7 +106,7 @@ int __cdecl cm_ExecCommand(void)
 						seq = *(int*) (node + 8);
 						if (seq == lastreq + 1) {
 							*(int*) CM_EXEC_LAST_REQUEST = seq;
-						} else if (seq == g_aecde0) {
+						} else if (seq == cm_LastSyncCount) {
 							sprintf(buf1,
 								"cm_ExecCommand(): Received a Command with Count == cm_LastSyncCount, cmd->Count is %li, LastRequCnt is %li",
 								seq, lastreq);

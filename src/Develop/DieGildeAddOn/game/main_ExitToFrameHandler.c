@@ -8,9 +8,9 @@ void __cdecl main_ExitToFrameHandler(int handler_fn)
 {
 	int i;
 
-	for (i = g_774650; i >= 0; i--) {
+	for (i = main_FrameLoopDepth; i >= 0; i--) {
 		if (main_FrameHandlerStack[i * 2] == handler_fn) {
-			d2_DialogCloseRequested = g_774650 - i;
+			d2_DialogCloseRequested = main_FrameLoopDepth - i;
 			return;
 		}
 	}

@@ -154,7 +154,7 @@ Tex* __cdecl d3_LoadOrReuseTexture(char* name, Col c, unsigned int flags, unsign
 				t->field5e = c21;
 				t->refs = 1;
 				t->color48 = -1;
-				g_10405c4++;
+				d3_TextureCount++;
 				d3_LoadAnimatedTextureFrames(t, *(unsigned int*) &c, flags, flags2);
 				return t;
 	}
@@ -213,7 +213,7 @@ Tex* __cdecl d3_LoadOrReuseTexture(char* name, Col c, unsigned int flags, unsign
 		t->field5e = c21;
 		t->refs = 1;
 		t->color48 = -1;
-		g_10405c4++;
+		d3_TextureCount++;
 		d3_LoadAnimatedTextureFrames(t, *(unsigned int*) &c, flags, flags2);
 		return t;
 	}

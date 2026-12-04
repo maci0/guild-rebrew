@@ -12,8 +12,8 @@ typedef struct {
 } Grid;
 
 extern char tp_ch_PathGrid[];
-extern int g_14d1f40[];
-extern int g_1511f40[];
+extern int ch_GridBackupLayerA[];
+extern int ch_GridBackupLayerB[];
 
 /* ADDRESS: GOLDDE 0x00404b90 */
 void __cdecl ch_BackupGrid(Grid* grid)
@@ -23,9 +23,9 @@ void __cdecl ch_BackupGrid(Grid* grid)
 	int j;
 
 	if ((*(Grid**)tp_ch_PathGrid) == grid) {
-		dst = g_14d1f40;
+		dst = ch_GridBackupLayerA;
 	} else if (*(Grid**) (((char*)d3_ActiveScene) + 0xb0) == grid) {
-		dst = g_1511f40;
+		dst = ch_GridBackupLayerB;
 	} else {
 		return;
 	}

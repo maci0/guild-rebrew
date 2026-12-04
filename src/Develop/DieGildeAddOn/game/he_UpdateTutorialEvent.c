@@ -19,7 +19,7 @@ void __cdecl he_UpdateTutorialEvent(char* o)
 			d2_CleanupTutorialAction();
 			d2_ResetTutorialStep();
 			he_FreeAction(o);
-			g_774954 = 1;
+			main_ExitGameLoopFlag = 1;
 			main_ExitToFrameHandler((void*) main_RunGameLoop);
 			break;
 		case 1:

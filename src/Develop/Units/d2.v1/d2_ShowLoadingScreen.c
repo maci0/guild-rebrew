@@ -14,12 +14,16 @@ struct ctlinfo {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+#ifndef REBREW_GOLD
 extern int d2_ScreenHeight;
-extern int g_1040494;
+#endif
+#ifndef REBREW_GOLD
+extern int d2_ViewportWidth;
+#endif
 extern float d3_ViewportZFar;
-extern char g_6a41d4[];
-extern char g_6a41c0[];
-extern int g_7e1d40;
+extern char str_Misc_Loading_net[];
+extern char str_Misc_Loading_game[];
+extern int d2_LoadingScreenFormId;
 #include "Develop/client_types.h"
 extern Page_1038144 d2_FormPageWindows[];
 extern struct ctlinfo g_1015f50[];
@@ -36,8 +40,12 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 void __cdecl d2_RenderAndPresentFrame(void);
 #include "Develop/DieGildeAddOn/game/client_timer.h"
-extern short g_00fb9070;
-extern short g_00fb9072;
+#ifdef REBREW_GOLD
+extern short d2_ScreenHeight;
+#endif
+#ifdef REBREW_GOLD
+extern short d2_ViewportWidth;
+#endif
 void __cdecl d2_LoadingScreenTimerCallback(void);
 
 #if defined(REBREW_GOLD)
@@ -52,16 +60,14 @@ int __cdecl d2_AddWindowSlider(int,int,int,int,int,int,int,int);
 void __cdecl d2_UpdateUiAndPresent(void);
 #define d2_RenderAndPresentFrame d2_UpdateUiAndPresent
 #define d2_LoadingScreenTimerCallback ((TIMER_CALLBACK)0x541cb0)
-#define g_1040480 (*(int*)0xfb9060)
-#define g_1040488 (*(int*)0xfb9068)
-#define g_1040484 (*(int*)0xfb9064)
-#define g_104048c (*(int*)0xfb906c)
-#define d2_ScreenHeight g_00fb9070
-#define g_1040494 g_00fb9072
-#define g_6a41d4 ((char*)0x625288)
-#define g_6a41c0 ((char*)0x625274)
-#define g_7e1d40 (*(int*)0x75df00)
-#define LOADING_WINDOW_INDEX (*(int*)(0xfb1024 + g_7e1d40 * 0x2ac))
+#define d2_DirtyMaxX (*(int*)0xfb9060)
+#define d2_DirtyMinX (*(int*)0xfb9068)
+#define d2_DirtyMaxY (*(int*)0xfb9064)
+#define d2_DirtyMinY (*(int*)0xfb906c)
+#define str_Misc_Loading_net ((char*)0x625288)
+#define str_Misc_Loading_game ((char*)0x625274)
+#define d2_LoadingScreenFormId (*(int*)0x75df00)
+#define LOADING_WINDOW_INDEX (*(int*)(0xfb1024 + d2_LoadingScreenFormId * 0x2ac))
 #endif
 
 /* ADDRESS: GOLDDE 0x00525fd0 */
@@ -71,24 +77,26 @@ void __cdecl d2_ShowLoadingScreen(void)
 	d2_ClearScreen();
 	d2_UpdateViewportCenter(0x24087);
 	d2_SetBackdropResource(gm_RandomMod(2) == 1 ? 0x78e : 0x791);
-	g_1040480 = -1;
-	g_1040488 = -1;
-	g_1040484 = -1;
-	g_104048c = -1;
-	d3_SetViewport((float) g_1040494, (float) d2_ScreenHeight, 0.0f, 0.0f, (*(int*)&d3_ViewportZNear), (*(int*)&d3_ViewportZFar), (*(int*)&d3_ProjectionDist), g_1040494, d2_ScreenHeight);
+	d2_DirtyMaxX = -1;
+	d2_DirtyMinX = -1;
+	d2_DirtyMaxY = -1;
+	d2_DirtyMinY = -1;
+	d3_SetViewport((float) d2_ViewportWidth, (float) d2_ScreenHeight, 0.0f, 0.0f, (*(int*)&d3_ViewportZNear), (*(int*)&d3_ViewportZFar), (*(int*)&d3_ProjectionDist), d2_ViewportWidth, d2_ScreenHeight);
 	if (gm_ClientModeFlags & 4) {
-		g_7e1d40 = d2_LoadForm(0, 0, g_6a41d4);
+		d2_LoadingScreenFormId = d2_LoadForm(0, 0, str_Misc_Loading_net);
 	} else {
-		g_7e1d40 = d2_LoadForm(0, 0, g_6a41c0);
+		d2_LoadingScreenFormId = d2_LoadForm(0, 0, str_Misc_Loading_game);
 	}
 #if defined(REBREW_GOLD)
 	d2_MoveElement(0, (d2_ScreenHeight - *(short*)(0xf8f12a + LOADING_WINDOW_INDEX * 0x3c4) - 0x30), *(int*)(0xf8f38c + LOADING_WINDOW_INDEX * 0x3c4));
 	d2_CenterWindowAxes(LOADING_WINDOW_INDEX, 1);
 #else
-	d2_PositionControl(0, d2_ScreenHeight - g_1015f50[((struct dlgslot*)d2_FormPageWindows)[g_7e1d40].ctl].y - 0x30, g_1015f50[((struct dlgslot*)d2_FormPageWindows)[g_7e1d40].ctl].h);
-	d2_PositionWindow(((struct dlgslot*)d2_FormPageWindows)[g_7e1d40].ctl, 1);
+	d2_PositionControl(0,
+		d2_ScreenHeight - g_1015f50[((struct dlgslot*)d2_FormPageWindows)[d2_LoadingScreenFormId].ctl].y - 0x30,
+		g_1015f50[((struct dlgslot*)d2_FormPageWindows)[d2_LoadingScreenFormId].ctl].h);
+	d2_PositionWindow(((struct dlgslot*)d2_FormPageWindows)[d2_LoadingScreenFormId].ctl, 1);
 #endif
-	d2_SetForm(g_7e1d40, 1);
+	d2_SetForm(d2_LoadingScreenFormId, 1);
 	d2_AddWindowValueGauge(0, 0, 0x246, 0, 0x246, 0x83, 0x42, d2_CurrentWindowId);
 	d2_RenderAndPresentFrame();
 	tb_OpenFunction(d2_LoadingScreenTimerCallback, 7);

@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_664398[];
+extern char ai_SlotSearchStepTable[];
 typedef unsigned char  u8;
 typedef unsigned short u16;
 typedef unsigned int   u32;
@@ -76,7 +76,7 @@ void __cdecl he_StartPamphlet(u8* action)
     }
 
     *((u32*)(action + 0xc4)) = (gm_RandomMod(0x300) & 0xffff);
-    *((u32*)(action + 0xc8)) = *((u32*)((int) &g_664398 +
+    *((u32*)(action + 0xc8)) = *((u32*)((int) &ai_SlotSearchStepTable +
                               4 * (u32)(gm_RandomMod(0x10) & 0xffff)));
     *((float*)(action + 0xd0)) = gm_GetEntitySkill(
         (char*)((int) &gm_EntitySlotTable + 540 * (u32)*(u16*)(action + 8)), 4);

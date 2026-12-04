@@ -11,10 +11,10 @@ int __cdecl d3_BuildSceneQuadtree(int, int, int, int);
 /* ADDRESS: GOLD 0x00511870 */
 void __cdecl d3_RebuildSceneQuadtree(void)
 {
-	if (g_773dd8) {
-		d3_FreeQuadtreeNode(g_773dd8);
-		g_773dd8 = 0;
+	if (d3_SceneCellTree) {
+		d3_FreeQuadtreeNode(d3_SceneCellTree);
+		d3_SceneCellTree = 0;
 	}
 	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x40, d3_MarkSceneObjectForQuadtree);
-	g_773dd8 = d3_BuildSceneQuadtree(0, 0x40, 8, 7);
+	d3_SceneCellTree = d3_BuildSceneQuadtree(0, 0x40, 8, 7);
 }

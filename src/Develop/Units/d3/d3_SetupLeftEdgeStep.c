@@ -16,20 +16,20 @@
 #define CUR_X d3_RasterLeftX
 #define CUR_Z d3_RasterLeftZ
 #else
-extern int g_1043030[];
-extern int g_1043040[];
-extern int g_10425f0[];
-extern int g_1042a0c;
-extern int g_1042a1c;
-extern int g_1042a20;
-extern int g_1043290;
-#define ARR_X g_1043030
-#define ARR_Y g_1043040
-#define ARR_Z g_10425f0
-#define STEP_X g_1042a1c
-#define STEP_Z g_1042a0c
-#define CUR_X g_1043290
-#define CUR_Z g_1042a20
+extern int d3_RasterVertexX[];
+extern int d3_RasterVertexY[];
+extern int d3_RasterVertexZ[];
+extern int d3_RasterLeftZStep;
+extern int d3_RasterLeftXStep;
+extern int d3_RasterLeftZ;
+extern int d3_RasterLeftX;
+#define ARR_X d3_RasterVertexX
+#define ARR_Y d3_RasterVertexY
+#define ARR_Z d3_RasterVertexZ
+#define STEP_X d3_RasterLeftXStep
+#define STEP_Z d3_RasterLeftZStep
+#define CUR_X d3_RasterLeftX
+#define CUR_Z d3_RasterLeftZ
 #endif
 
 /* ADDRESS: GOLD 0x00459e40 */

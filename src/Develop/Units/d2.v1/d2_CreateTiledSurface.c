@@ -37,12 +37,12 @@ typedef struct Tiles {
 } Tiles;
 // SIZE 0x38
 
-extern int g_67dac0;
-extern int g_67dabc;
-extern int g_67dab8;
-extern int g_77260c;
-extern int g_772610;
-extern RGB_COLOR g_100f1a0;
+extern int d2_MaxTextureSize;
+extern int d2_UseDxt5Textures;
+extern int d2_DefaultShapeSurfaceFmt;
+extern int d2_TextureSurfaceCount;
+extern int d2_TextureMemoryBytes;
+extern RGB_COLOR shp_KeyColor;
 
 Tiles* __cdecl d2_AllocShapeBuffer(int, int);
 Tex* __cdecl d2_CreateSurface(TexDesc* d, int fmt);
@@ -75,8 +75,8 @@ Tiles* __cdecl d2_CreateTiledSurface(int x, int y, int w, int h, Img* img, int s
 	if (size) {
 		tile = size;
 	}
-	if (tile >= g_67dac0) {
-		tile = g_67dac0;
+	if (tile >= d2_MaxTextureSize) {
+		tile = d2_MaxTextureSize;
 	}
 	cols = (w / (float) tile + 0.99f);
 	rows = (h / (float) tile + 0.99f);
@@ -95,16 +95,16 @@ Tiles* __cdecl d2_CreateTiledSurface(int x, int y, int w, int h, Img* img, int s
 		d.h = tile;
 		d.fmt = img->fmt;
 		t = d2_CreateSurface(&d, 0);
-		g_77260c++;
+		d2_TextureSurfaceCount++;
 		d2_BlitSurfaceToSurface(i % cols * tile + x, i / cols * tile + y, tile, tile, img, 0, 0, t);
-		if (g_100f1a0.r || g_100f1a0.g || g_100f1a0.b) {
+		if (shp_KeyColor.r || shp_KeyColor.g || shp_KeyColor.b) {
 			RGB_COLOR px;
 
 			d2_LockSurface(t);
 			for (px_y = 0; px_y < tile; px_y++) {
 				for (px_x = 0; px_x < tile; px_x++) {
 					d2_ReadSurfacePixel(px_x, px_y, t, &px);
-					if (px.r == g_100f1a0.r && px.g == g_100f1a0.g && px.b == g_100f1a0.b) {
+					if (px.r == shp_KeyColor.r && px.g == shp_KeyColor.g && px.b == shp_KeyColor.b) {
 						d2_WriteSurfacePixel(px_x, px_y, 0, 0, 0, t);
 					}
 				}
@@ -114,16 +114,16 @@ Tiles* __cdecl d2_CreateTiledSurface(int x, int y, int w, int h, Img* img, int s
 		memset(&d, 0, sizeof(d));
 		d.w = tile;
 		d.h = tile;
-		if (g_67dabc) {
+		if (d2_UseDxt5Textures) {
 			d.fmt = 0x35545844;
 		} else {
-			d.fmt = g_67dab8;
+			d.fmt = d2_DefaultShapeSurfaceFmt;
 		}
 		t2 = d2_CreateSurface(&d, 0);
 		D3DXLoadSurfaceFromSurface(t2->surf, 0, 0, t->surf, 0, 0, -1, 0xff000000);
 		d2_ReleaseSurface(t);
 		d2_UpdateTextureBytes(t2);
-		g_772610 += t2->bytes;
+		d2_TextureMemoryBytes += t2->bytes;
 		res->tex[i] = t2;
 	}
 	return res;

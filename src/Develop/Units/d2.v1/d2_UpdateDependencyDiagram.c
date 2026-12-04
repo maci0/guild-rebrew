@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern int g_7f4c10;
+extern int d2_DependencyDiagramFormId;
 #include "Develop/Units/d2.v1/d2_dependency_node.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
@@ -16,7 +16,6 @@ typedef struct D2_CONTROL_TL {
 	int value_1f4;
 	char pad1e8[0x2ec - 0x1e8];
 } D2_CONTROL_TL;
-extern char* d2_Controls;
 extern unsigned char* lpObjektePROT;
 #endif
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
@@ -88,8 +87,8 @@ void __cdecl d2_UpdateDependencyDiagram(unsigned char* a, OBJECT_INSTANCE* b)
 	int k;
 
 	i = 0;
-	v1 = *(int*) (ADDR_1038150 + g_7f4c10 * ITEM_STRIDE);
-	for (; i < g_85ab60; i++) {
+	v1 = *(int*) (ADDR_1038150 + d2_DependencyDiagramFormId * ITEM_STRIDE);
+	for (; i < d2_DependencyNodeCount; i++) {
 		st = 0;
 		if (((OBJECT_PROTOTYPE *)lpObjektePROT)[((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id].kind == 6) {
 			if (gm_QueryEntities(*(int*) (a + 0x5d), 1, 0, ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id) != 0) {

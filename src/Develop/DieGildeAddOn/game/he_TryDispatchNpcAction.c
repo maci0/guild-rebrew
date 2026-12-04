@@ -91,7 +91,7 @@ int __cdecl he_TryDispatchNpcAction(char* s, int n, int m)
 		if (h->flag != 0) {
 			s[9] = 0x29;
 		}
-		s[0xa] = g_6643d8[gm_RandomMod(0x10)];
+		s[0xa] = ai_SmallCellSearchSteps[gm_RandomMod(0x10)];
 		s[0xb] = idx;
 		s[0xc] = -1;
 		return cm_RequestSpawnBuildingCharacter(h->handle, tgt, -1);

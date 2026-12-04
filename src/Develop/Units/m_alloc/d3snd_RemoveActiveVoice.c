@@ -19,12 +19,12 @@ void __cdecl d3snd_RemoveActiveVoice(int* key)
 	ACTIVE_VOICE_NODE* p;
 
 	prev = 0;
-	for (p = (*(ACTIVE_VOICE_NODE**)&g_772d34); p != 0; p = p->next) {
+	for (p = (*(ACTIVE_VOICE_NODE**)&d3snd_TrackedVoiceListHead); p != 0; p = p->next) {
 		if (p->f0 == key) {
 			if (prev != 0)
 				prev->next = p->next;
 			else
-				(*(ACTIVE_VOICE_NODE**)&g_772d34) = p->next;
+				(*(ACTIVE_VOICE_NODE**)&d3snd_TrackedVoiceListHead) = p->next;
 			d3snd_SetVoiceFlag0x10(p->f0, 0);
 			m_FreeTracked(p);
 			return;

@@ -21,7 +21,7 @@ int __cdecl d2_CalculateDependencyDepth(int i)
 	if (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].parent_a == 0) {
 		return 0;
 	}
-	n = g_85ab60;
+	n = d2_DependencyNodeCount;
 	for (k = 0; k < n; k++) {
 		if (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].parent_a == ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[k].item_id) {
 			a = d2_CalculateDependencyDepth(k) + 1;

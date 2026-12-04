@@ -13,8 +13,10 @@ typedef struct {
 /* SIZE 0x1c */
 
 extern char gm_TownTable[];
-extern char g_6aac84[];
+extern char str_locations_geldleihe_Wechsel[];
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern int g_10162e8;
 extern int g_10162ec;
 extern int g_10162f0;
@@ -86,7 +88,7 @@ void __cdecl d2_SetElementEnabledVisibility(int, int);
 #define WECHSEL_MARGIN(n) (((GOLD_GUI_WINDOW*)0xf8f120)[i].margin[n])
 #define WECHSEL_SELF ((void*)0x59d730)
 #else
-#define WECHSEL_FORM g_6aac84
+#define WECHSEL_FORM str_locations_geldleihe_Wechsel
 #define WECHSEL_EMPTY str_empty
 #define WECHSEL_BUTTON1 g_14ab738
 #define WECHSEL_BUTTON2 g_14b5278

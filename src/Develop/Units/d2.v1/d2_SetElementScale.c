@@ -12,7 +12,9 @@ typedef struct {
 } D2_ELEMENT_SCALE_SLOT;
 // SIZE 0x2f4
 
-extern GuiEnt* g_00f8f080;
+#ifdef REBREW_GOLD
+extern GuiEnt* d2_Controls;
+#endif
 
 int __cdecl d2_GetElementResourceSize(int, int*, int*);
 
@@ -36,15 +38,15 @@ void __cdecl d2_SetElementScale(int id, int scale)
 	}
 	ch = id;
 	cw = w;
-	*(int*) ((char*) &g_00f8f080[idx] + 0x70) = scale;
+	*(int*) ((char*) &d2_Controls[idx] + 0x70) = scale;
 	if (scale > 1) {
-		g_00f8f080[idx].w = (cw * scale);
-		g_00f8f080[idx].f16 = (ch * scale);
+		d2_Controls[idx].w = (cw * scale);
+		d2_Controls[idx].f16 = (ch * scale);
 	}
 	if (scale < -1) {
 		d = abs(scale);
-		g_00f8f080[idx].w = (cw / d);
-		g_00f8f080[idx].f16 = (ch / d);
+		d2_Controls[idx].w = (cw / d);
+		d2_Controls[idx].f16 = (ch / d);
 	}
 }
 #else

@@ -31,7 +31,7 @@ typedef struct GOLDTL_TileUv {
 } GOLDTL_TileUv;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char g_6b7ff9;
+extern unsigned char d3_WBufferEnabled;
 
 /* ADDRESS: GOLDTL 0x00457f40 */
 /* ADDRESS: GOLDDE 0x0044d700 */
@@ -79,7 +79,7 @@ int __cdecl d3_BuildShadowPatchFromHeightGrid(void* vb, void* ib, int* rect, int
 	}
 
 	fx = (float) rect[0] * scale[0] + offset[0];
-	fy = (g_6b7ff9 ? 2.5f : 1.5f) + offset[1];
+	fy = (d3_WBufferEnabled ? 2.5f : 1.5f) + offset[1];
 	y = rect[2];
 	fz = (float) y * scale[2] + offset[2];
 	u2 = uv->v;

@@ -18,10 +18,12 @@ struct icon {
 	char pad[0x41];
 };
 
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern char* lpObjektePROT;
-extern int g_665f58[4];
-extern int g_665f84[4];
+extern int d2_GraveSlotIconIds[4];
+extern int d2_GraveSlotObjektIds[4];
 extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -46,7 +48,6 @@ typedef struct D2_CONTROL_TL {
 	char pad1c4[0x2e8 - 0x1c4];
 	void *associated_object;
 } D2_CONTROL_TL;
-#define d2_Controls g_00f8f080
 #endif
 /* ADDRESS: GOLDDE 0x005721b0 */
 void __cdecl d2_RefreshRentAGraveOptions(char* a, int dlg, int mode, int* ids, int* sel)
@@ -58,10 +59,10 @@ void __cdecl d2_RefreshRentAGraveOptions(char* a, int dlg, int mode, int* ids, i
 	d2_SetForm(dlg, mode);
 	io_AppendText((char*) ((int) str_dollar_C));
 	for (i = 0; i < 4; i++) {
-		ids[i] = d2_AddElementToWindow(6 + i * 0x6c, 0, g_665f58[i], d2_CurrentWindowId);
+		ids[i] = d2_AddElementToWindow(6 + i * 0x6c, 0, d2_GraveSlotIconIds[i], d2_CurrentWindowId);
 		((D2_CONTROL_TL*) d2_Controls)[ids[i]].value_05c = 1;
 		((D2_CONTROL_TL*) d2_Controls)[ids[i]].flags_1d0 = 3;
-		((D2_CONTROL_TL*) d2_Controls)[ids[i]].associated_object = (char*) &((OBJECT_PROTOTYPE*)lpObjektePROT)[g_665f84[i]];
+		((D2_CONTROL_TL*) d2_Controls)[ids[i]].associated_object = (char*) &((OBJECT_PROTOTYPE*)lpObjektePROT)[d2_GraveSlotObjektIds[i]];
 	}
 	d2_SetElementEnabled(ids[1], (unsigned char) s[0x19]);
 	d2_SetElementEnabled(ids[2], (unsigned char) s[0x1a]);

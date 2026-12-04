@@ -1,6 +1,6 @@
 #include "Develop/client_types.h"
 
-extern Card_1007ce0 g_1007ce0[24];
+extern Card_1007ce0 gm_CardGameSlots[24];
 
 /* Pattern match of the 32-bit value against the static group tables. */
 /* ADDRESS: GOLDTL 0x004a8070 */
@@ -25,7 +25,7 @@ int __cdecl gm_EvaluateCardHand(int value, int* out1, int* out2, int* out3, int*
 	for (first = 0; first < 6; first++) {
 		n = 0;
 		for (i = 0; i < 4; i++) {
-			if (g_1007ce0[first * 4 + i].count == value) {
+			if (gm_CardGameSlots[first * 4 + i].count == value) {
 				n++;
 			}
 		}
@@ -45,7 +45,7 @@ int __cdecl gm_EvaluateCardHand(int value, int* out1, int* out2, int* out3, int*
 	for (first = 0; first < 4; first++) {
 		n = 0;
 		for (i = 0; i < 6; i++) {
-			if (g_1007ce0[i * 4 + first].count == value) {
+			if (gm_CardGameSlots[i * 4 + first].count == value) {
 				n++;
 			}
 		}
@@ -84,10 +84,10 @@ int __cdecl gm_EvaluateCardHand(int value, int* out1, int* out2, int* out3, int*
 		*out1 = next;
 		*out2 = second;
 		for (i = 3; i >= 0; i--) {
-			if (g_1007ce0[next * 4 + i].count == value) {
+			if (gm_CardGameSlots[next * 4 + i].count == value) {
 				*out3 = i;
 			}
-			if (g_1007ce0[second * 4 + i].count == value) {
+			if (gm_CardGameSlots[second * 4 + i].count == value) {
 				*out4 = i;
 			}
 		}
@@ -95,7 +95,7 @@ int __cdecl gm_EvaluateCardHand(int value, int* out1, int* out2, int* out3, int*
 	} else if (groups2 == 1 && max1 == 2) {
 		*out1 = next;
 		for (i = 3; i >= 0; i--) {
-			if (g_1007ce0[next * 4 + i].count == value) {
+			if (gm_CardGameSlots[next * 4 + i].count == value) {
 				*out3 = i;
 				return 1;
 			}

@@ -9,7 +9,6 @@
 extern int d2_WindowMetricsView[1];
 extern char str_KOMMENTARE[11];
 #ifdef REBREW_GOLD
-#define d2_Controls g_00f8f080
 #endif
 
 typedef struct F8 {

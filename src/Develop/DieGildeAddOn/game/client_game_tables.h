@@ -1,8 +1,8 @@
 #ifndef CLIENT_GAME_TABLES_H
 #define CLIENT_GAME_TABLES_H
 
-extern float g_696540[4]; /* Season-indexed opening hours. */
-extern float g_696550[4]; /* Season-indexed closing hours. */
+extern float gm_BuildingOpenHours[4]; /* Season-indexed opening hours. */
+extern float gm_BuildingCloseHours[4]; /* Season-indexed closing hours. */
 
 typedef struct {
     int kind;
@@ -10,7 +10,7 @@ typedef struct {
     int flags;
 } SeasonKindRecord;
 
-extern SeasonKindRecord g_696560[10];
+extern SeasonKindRecord gm_SeasonKindRecords[10];
 
 typedef struct {
     int key;
@@ -19,14 +19,14 @@ typedef struct {
     short pad;
 } BuildingHours;
 
-extern BuildingHours g_6aa0b0[19];
+extern BuildingHours gm_BuildingHoursTable[19];
 
 typedef struct {
     float height;
     float angle;
 } CameraPreset;
 
-extern CameraPreset g_6a2528[3];
-extern CameraPreset g_6a2540[3];
+extern CameraPreset d3_CameraPosPresets[3];
+extern CameraPreset d3_CameraDirPresets[3];
 
 #endif

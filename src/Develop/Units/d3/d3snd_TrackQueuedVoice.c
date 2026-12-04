@@ -54,7 +54,7 @@ int __cdecl d3snd_TrackQueuedVoice(char* a0, int a1)
 			*(void**) ((char*) q + 0xc) = p;
 			return 1;
 		}
-		g_772d34 = p;
+		d3snd_TrackedVoiceListHead = p;
 		return 1;
 	}
 	}

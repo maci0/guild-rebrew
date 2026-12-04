@@ -10,9 +10,13 @@ typedef struct Group {
 // SIZE 0x8c
 
 extern Group g_00fa5aa4[8]; /* 0x00fa5aa4 */
-extern GuiEnt* g_00f8f080; /* 0x00f8f080 */
+#ifdef REBREW_GOLD
+extern GuiEnt* d2_Controls; /* 0x00f8f080 */
+#endif
 extern D2_RADIO_GROUP g_102cbc4[8];
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 
 
 #if defined(REBREW_GOLD)
@@ -20,8 +24,8 @@ extern char* d2_Controls;
 void __cdecl d2_AddToRadioGroup(int g, int id)
 {
 	g_00fa5aa4[g].ids[g_00fa5aa4[g].count] = id;
-	g_00f8f080[id].dirty = 1;
-	g_00f8f080[id].flags &= ~2;
+	d2_Controls[id].dirty = 1;
+	d2_Controls[id].flags &= ~2;
 	g_00fa5aa4[g].count++;
 	if (g_00fa5aa4[g].sel == -1) {
 		d2_SelectRadioGroup(g, 0);

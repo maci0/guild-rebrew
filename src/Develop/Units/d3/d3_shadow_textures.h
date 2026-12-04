@@ -11,6 +11,6 @@ typedef struct
 	char pad11[0x14 - 0x11];
 } D3_SHADOW_TEX_CACHE_SLOT;
 
-extern D3_SHADOW_TEX_CACHE_SLOT* g_6b89b4;
+extern D3_SHADOW_TEX_CACHE_SLOT* d3s_ShadowCacheEntries;
 
 #endif

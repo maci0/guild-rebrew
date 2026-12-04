@@ -8,7 +8,9 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 extern int d2_ScrollPergaForm;
 extern char* d2_CurrentWindow;
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 
 void __cdecl d2_SetForm(int, int);
 
@@ -191,8 +193,8 @@ void __cdecl d2_UpdateScrollPerga(void)
 			v = 0;
 		}
 #if defined(REBREW_GOLD)
-		((D2_CONTROL_GOLD*)g_00f8f080)[SCROLL_CREATE_TOP].value_078 = v;
-		((D2_CONTROL_GOLD*)g_00f8f080)[SCROLL_CREATE_BOTTOM].value_078 = v;
+		((D2_CONTROL_GOLD*)d2_Controls)[SCROLL_CREATE_TOP].value_078 = v;
+		((D2_CONTROL_GOLD*)d2_Controls)[SCROLL_CREATE_BOTTOM].value_078 = v;
 #else
 		((D2_CONTROL_TL*) (d2_Controls))[SCROLL_CREATE_TOP].value_088 = v;
 		((D2_CONTROL_TL*) (d2_Controls))[SCROLL_CREATE_BOTTOM].value_088 = v;

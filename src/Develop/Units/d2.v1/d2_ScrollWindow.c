@@ -1,6 +1,8 @@
 
 
-extern int g_1015f40[96];
+#ifdef REBREW_GOLD
+extern int d2_Windows[96];
+#endif
 #if defined(REBREW_GOLD)
 typedef struct D2_SCROLL_WINDOW {
 	char pad0[0xa];
@@ -14,7 +16,7 @@ typedef struct D2_SCROLL_WINDOW {
 	char pad258[0x3c4 - 0x258];
 } D2_SCROLL_WINDOW;
 
-#define SCROLL_WINDOWS ((D2_SCROLL_WINDOW*) g_1015f40)
+#define SCROLL_WINDOWS ((D2_SCROLL_WINDOW*) d2_Windows)
 #else
 typedef struct D2_SCROLL_WINDOW {
 	char pad0[0x10];

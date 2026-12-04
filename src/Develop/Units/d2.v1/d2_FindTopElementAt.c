@@ -24,9 +24,11 @@ typedef struct Slot {
 } Slot;
 // SIZE 0x2f4
 
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern void** d2_ZOrderStack;
-extern int g_67d388;
+extern int d2_HitWindowResult;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x0046b140 */
@@ -37,7 +39,7 @@ int __cdecl d2_FindTopElementAt(int x, int y)
 	Slot* s;
 	int id;
 
-	g_67d388 = -1;
+	d2_HitWindowResult = -1;
 	for (i = 0x3ff; i >= 0; i--) {
 		hidden = 0;
 		s = ((Slot**)d2_ZOrderStack)[i];
@@ -49,11 +51,11 @@ int __cdecl d2_FindTopElementAt(int x, int y)
 				id = s->id;
 				d2_CurrentElementId = id;
 				if (((D2_CONTROL_TL*) d2_Controls)[id].kind == d2_CONTROL_WINDOW) {
-					g_67d388 = s->result;
-					return g_67d388;
+					d2_HitWindowResult = s->result;
+					return d2_HitWindowResult;
 				}
 				if (s->link) {
-					g_67d388 = *(int*) (s->link + 0x27c);
+					d2_HitWindowResult = *(int*) (s->link + 0x27c);
 				}
 				return s->value;
 			}

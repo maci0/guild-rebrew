@@ -1,6 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#ifndef REBREW_GOLD
 extern int d2_ScreenHeight;
-extern int g_1040494;
+#endif
+#ifndef REBREW_GOLD
+extern int d2_ViewportWidth;
+#endif
 extern int d3_ViewportZFar;
 extern int d3_ProjectionDist;
 extern int d3_ViewportZNear;
@@ -8,7 +12,7 @@ extern int g_14ac498;
 extern int g_14ac49c;
 extern int g_14ac4a0;
 extern int d2_DialogCloseRequested;
-extern int g_77496c;
+extern int main_QuitRequested;
 extern char str_scenes_spielerauswahl_ed3[27];
 extern char str_main_Menue_Could_not_load_3D_scene[38];
 extern char str_MENU_MAIN_MENU[15];
@@ -25,7 +29,7 @@ extern char str_s_s_2[5];
 extern char str_A_ALLGEMEIN[14];
 extern char str_Stadtname[10];
 extern char str_Unknown[8];
-extern char g_7e23e0[];
+extern char d2_MenuPlayerSetup[];
 #include <string.h>
 #include <windows.h>
 
@@ -112,7 +116,7 @@ void __cdecl main_Menue(void)
 	io_PopQueuedInputState();
 	*(unsigned char*) &io_LastKeyScancode = 0;
 	evt_ResetCurrentContextId();
-	v4 = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, str_BLACK, 0, 1);
+	v4 = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, str_BLACK, 0, 1);
 	while ((*(unsigned char *)v4 & 4) == 0) {
 		main_RunFrameLoop(0, 0x24087);
 	}
@@ -130,12 +134,12 @@ void __cdecl main_Menue(void)
 	if (!d3_LoadScene(str_scenes_spielerauswahl_ed3, 0, 0)) {
 		ReportClientMessage(str_main_Menue_Could_not_load_3D_scene);
 	}
-	d3_SetViewport(g_1040494, d2_ScreenHeight, 0, 0, d3_ViewportZNear, d3_ViewportZFar, d3_ProjectionDist, g_1040494, d2_ScreenHeight);
-	g_774658 = g_774650 + 1;
+	d3_SetViewport(d2_ViewportWidth, d2_ScreenHeight, 0, 0, d3_ViewportZNear, d3_ViewportZFar, d3_ProjectionDist, d2_ViewportWidth, d2_ScreenHeight);
+	main_BaseFrameLoopDepth = main_FrameLoopDepth + 1;
 	*(int*) &gm_ClientModeFlags = 0;
 	v28 = 0x8c;
 	__asm {
-		mov edi, offset g_7e23e0
+		mov edi, offset d2_MenuPlayerSetup
 		mov ebx, v28
 		xor eax, eax
 		lea ecx, [edi+edi*2]
@@ -151,11 +155,11 @@ void __cdecl main_Menue(void)
 		add ecx, ebx
 		rep stosb
 	}
-	g_1040480 = g_1040494;
+	d2_DirtyMaxX = d2_ViewportWidth;
 	d2_SuppressOverlay = 0;
-	g_1040488 = 0;
-	g_1040484 = 0;
-	g_104048c = d2_ScreenHeight;
+	d2_DirtyMinX = 0;
+	d2_DirtyMaxY = 0;
+	d2_DirtyMinY = d2_ScreenHeight;
 	d2_ClearScreen();
 	d2_SetBackdropResource(0x797);
 	v29 = 0;
@@ -194,7 +198,7 @@ void __cdecl main_Menue(void)
 		}
 	}
 	d2_ReleaseOverlaySprite((int)v4);
-	d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, str_BLACK, 0x5a, 10);
+	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, str_BLACK, 0x5a, 10);
 	*(unsigned char*) &io_LastKeyScancode = 0;
 	msx_SetFadeDuration(2000);
 	read_profile = GetPrivateProfileStringA;
@@ -204,7 +208,7 @@ void __cdecl main_Menue(void)
 			d2_SetBackdropResource(0x797);
 			v29 = 0;
 		}
-		if (g_14ce8d8 != 0 && d2_CurrentElementId != -1) {
+		if (io_LeftButtonPressed != 0 && d2_CurrentElementId != -1) {
 			if (d2_CurrentElementId == b[4]) {
 				d2_SetSlotVisibility(v5, 0);
 				d2_ClearBackdropResource();
@@ -220,7 +224,7 @@ void __cdecl main_Menue(void)
 				if (d2_ChooseTutorial()) {
 					d2_InitDefaultMenueProfile();
 					*&gm_PlayerCount = 1;
-					strcpy(g_7e1d00, "Tutorial");
+					strcpy(d2_SelectedPlayerName, "Tutorial");
 					*(int*) &gm_ClientModeFlags = 0x89;
 					d2_DialogCloseRequested = 1;
 				} else {
@@ -274,8 +278,8 @@ label_53a8e3:
 				d2_ShowGameOptions();
 				d2_SetSlotVisibility(v5, 1);
 			} else if (d2_CurrentElementId == b[6]) {
-				g_774954 = 1;
-				g_77496c = 1;
+				main_ExitGameLoopFlag = 1;
+				main_QuitRequested = 1;
 				d2_DialogCloseRequested = 1;
 			} else if (d2_CurrentElementId == b[0]) {
 				d2_ShowAmountDialog();
@@ -294,7 +298,7 @@ label_53a8e3:
 			}
 		}
 		if (*(unsigned char*) &io_LastKeyScancode == 1) {
-			g_77496c = 1;
+			main_QuitRequested = 1;
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop((int)(void *)main_Menue, 0x24087) != 0);

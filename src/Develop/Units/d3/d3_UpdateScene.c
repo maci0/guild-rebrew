@@ -24,7 +24,7 @@ extern int d3_ActiveScene;
 extern volatile int gm_GameTicks;
 extern int d3_CurrentContextIndex;
 extern int d3_ActiveCamera;
-extern char g_6b8018;
+extern char d3_Initialized;
 
 char __cdecl d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (__cdecl* cb)(char*, void*), void* ctx);
 void __cdecl d3_IncrementScenePass(int mode);
@@ -54,7 +54,7 @@ void __cdecl d3_UpdateScene(unsigned int flags, char force, unsigned int mode, c
 	if (d3_SceneRenderLock < 0) {
 		d3_SceneRenderLock = 0;
 	}
-	if (!g_6b8018 || d3_SceneRenderLock != 0 || !d3_ActiveCamera) {
+	if (!d3_Initialized || d3_SceneRenderLock != 0 || !d3_ActiveCamera) {
 		return;
 	}
 	d3_SceneRenderLock = 1;

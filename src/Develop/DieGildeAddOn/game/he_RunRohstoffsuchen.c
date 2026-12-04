@@ -7,7 +7,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern float g_665ef8;
+extern float flt_0_01667;
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -68,8 +68,8 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 	mode = 0;
 	valid = 0;
 	value = (gm_GameTimeHour & 0xffff);
-	if ((*(float*) (handle * 4 + (int) g_696550) <= (float) value
-			|| (float) value < *(float*) (handle * 4 + (int) g_696540))
+	if ((*(float*) (handle * 4 + (int) gm_BuildingCloseHours) <= (float) value
+			|| (float) value < *(float*) (handle * 4 + (int) gm_BuildingOpenHours))
 		&& ((HE_ACTION_RECORD*) event)->f_70 != -1 && ((HE_ACTION_RECORD*) event)->f_70 != -2) {
 		gm_AddTime(event + 0x52, 0, 5, 0);
 		return;
@@ -111,7 +111,7 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 			if (handle == 3 && (search->f_5a.u8[1] & 0x20) == 0)
 				fvalue = fvalue - 0.5f;
 		}
-		increment = (fvalue + 1.0f) * (float) value * g_665ef8;
+		increment = (fvalue + 1.0f) * (float) value * flt_0_01667;
 		if (valid >= 1) {
 			v23 = *(float*) (event + 0xb0);
 			for (i = 0; i < valid; i++) {

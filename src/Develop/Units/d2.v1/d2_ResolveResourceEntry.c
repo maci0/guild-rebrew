@@ -25,7 +25,7 @@ int __cdecl d2_ResolveResourceEntry(int idx, void** out, int* out_idx)
 
 	d2_ResourceOffset = 0;
 	if (((VfsEntry*)d2_FileObjTable)[idx].flags & 2) {
-		idx += g_772510;
+		idx += d2_ResourceResolutionTier;
 	}
 	j = idx;
 	if ((((VfsEntry*)d2_FileObjTable)[idx].kind == 5 || ((VfsEntry*)d2_FileObjTable)[idx].kind == 8) && ((VfsEntry*)d2_FileObjTable)[idx].offset == 0) {

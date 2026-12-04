@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern float g_6652d8[];
+extern float g_output_share[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 // SIZE 0x21c
@@ -36,7 +36,7 @@ void __cdecl he_ApplyAction0x92Favor(char* o)
 			                       ((struct s_7f4ca0*)gm_EntitySlotTable)[e->slot_index.u16].kind == 7)) {
 				a = ((HE_ACTION_RECORD*) o)->f_b0;
 				b = ((HE_ACTION_RECORD*) o)->f_b8;
-				he_NotifyFriedhofEvent0x414f(r, x, (unsigned char *) e, a, b, (int) (b * g_6652d8[a]));
+				he_NotifyFriedhofEvent0x414f(r, x, (unsigned char *) e, a, b, (int) (b * g_output_share[a]));
 			}
 		}
 	}

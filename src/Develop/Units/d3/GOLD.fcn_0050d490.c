@@ -1,6 +1,6 @@
-extern int g_6f1c28;
-extern signed char g_76faa0[];
-extern signed char g_76fa60[];
+extern int d3_SceneCellTree;
+extern signed char init_SceneContextIndices[];
+extern signed char d3_BuildingCategorySceneIndices[];
 
 // SIZE 0x3e0
 struct GOLD_SCENE_CONTEXT_SLOT {
@@ -23,23 +23,23 @@ void __cdecl fcn_0050d490(void)
 	int i;
 
 	d3_SelectSceneContext(0, 0);
-	if (g_6f1c28 != 0) {
-		d3_FreeQuadtreeNode(g_6f1c28);
-		g_6f1c28 = 0;
+	if (d3_SceneCellTree != 0) {
+		d3_FreeQuadtreeNode(d3_SceneCellTree);
+		d3_SceneCellTree = 0;
 	}
 	d3_ClearScene();
 	for (i = 0; i < 0x2dc; i++) {
-		if (g_76faa0[i] > 0) {
-			d3_SelectSceneContext(g_76faa0[i], 0);
+		if (init_SceneContextIndices[i] > 0) {
+			d3_SelectSceneContext(init_SceneContextIndices[i], 0);
 			d3_ClearScene();
-			g_76faa0[i] = -1;
+			init_SceneContextIndices[i] = -1;
 		}
 	}
 	for (i = 0; i < 0x22; i++) {
-		if (g_76fa60[i] > 0) {
-			d3_SelectSceneContext(g_76fa60[i], 0);
+		if (d3_BuildingCategorySceneIndices[i] > 0) {
+			d3_SelectSceneContext(d3_BuildingCategorySceneIndices[i], 0);
 			d3_ClearScene();
-			g_76fa60[i] = -1;
+			d3_BuildingCategorySceneIndices[i] = -1;
 		}
 	}
 	for (i = 0; i < 64; i++) {

@@ -44,7 +44,7 @@ extern char cm_AttributePacketData[];
 void __cdecl cm_BeginCommandSync(void);
 void __cdecl cm_BeginSecondaryPacketDelta(int* p);
 extern int cm_CommandQueueCount;
-extern void * cm_CommandQueueFreeHead;
+extern char * cm_CommandQueueFreeHead;
 extern char * cm_CommandQueueHead;
 extern unsigned int cm_CommandSyncEnd;
 extern unsigned int cm_CommandSyncStart;

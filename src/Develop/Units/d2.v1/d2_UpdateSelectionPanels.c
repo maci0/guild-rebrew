@@ -8,16 +8,16 @@ typedef struct SelectProto { unsigned char kind; unsigned char rest[0x24c]; } Se
 extern char gm_InWorldHud;
 extern char* lpObjektePROT;
 #endif
-extern int g_6a25b4;
-extern int g_6a25e0;
-extern int g_6a25e4;
-extern int g_6a2524;
+extern int d2_PlayerBarFormId;
+extern int d2_InfoPanelPickerBtnId;
+extern int d2_InfoPanelInventoryBtnId;
+extern int d2_SelectionPanelDirty;
 extern char* d2_SelectedBuilding;
 extern int* d2_SelectedItem;
 extern char* d3_FocusedEntityObject;
 extern int d2_SelectedEntityUiFlags;
-extern int g_7746dc;
-extern char g_7746f4;
+extern int d2_ScratchEntityUiFlags;
+extern char sv_SelectionGuardFlag;
 extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 void* __cdecl gm_QueryEntities(int, int, int, ...);
@@ -56,47 +56,47 @@ void __cdecl d2_UpdateSelectionPanels(void)
     char* pick;
 
     pick = 0;
-    if (g_6a25b4 != -1 || gm_InWorldHud == 0)
+    if (d2_PlayerBarFormId != -1 || gm_InWorldHud == 0)
         return;
     if (d2_SelectedBuilding != 0 && gm_QueryEntities(*(int*)(d2_SelectedBuilding + 0x5d), 2, 6, 0, 0x2a) == 0
         && gm_QueryEntities(*(int*)(d2_SelectedBuilding + 0x5d), 2, 6, 0, 0x116) == 0)
-        d2_SetElementEnabled(g_6a25e4, 0);
+        d2_SetElementEnabled(d2_InfoPanelInventoryBtnId, 0);
     else
-        d2_SetElementEnabled(g_6a25e4, 1);
+        d2_SetElementEnabled(d2_InfoPanelInventoryBtnId, 1);
     selected = d2_SelectedBuilding;
     flags = main_LoopFlags & 0x2000;
     if (flags && d2_DialogButtonAction != -1) {
-        if (g_6a25ec != -1 && d2_CurrentElementId == g_6a25ec) {
+        if (d2_InfoPanelTopButtonId != -1 && d2_CurrentElementId == d2_InfoPanelTopButtonId) {
             if (d2_VisitedBuilding != 0) {
-                g_7746dc = gm_GetEntityUiFlags(gm_LocalPlayerSlot, (u8*)d2_VisitedBuilding, 0, 0);
+                d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, (u8*)d2_VisitedBuilding, 0, 0);
             } else if (d2_InteriorBuilding != 0) {
                 if (sv_SelectedBuilding != 0) {
                     item = gm_QueryEntities(*(int*)(d2_InteriorBuilding + 0x5d),
                         1, 0, *(unsigned short*)(d2_InteriorBuilding + 0x29));
-                    g_7746dc = gm_GetEntityUiFlags(gm_LocalPlayerSlot, 0, item, 0);
+                    d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, 0, item, 0);
                 } else {
-                    g_7746dc = gm_GetEntityUiFlags(gm_LocalPlayerSlot, d2_InteriorBuilding, 0, 0);
+                    d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, d2_InteriorBuilding, 0, 0);
                 }
             } else {
                 if (selected == 0)
                     goto refresh;
-                g_7746dc = gm_GetEntityUiFlags(gm_LocalPlayerSlot, (u8*)selected, 0, 0);
+                d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, (u8*)selected, 0, 0);
             }
-            if (d2_VisitedBuilding != 0 && (g_7746dc & 0x10)) {
+            if (d2_VisitedBuilding != 0 && (d2_ScratchEntityUiFlags & 0x10)) {
                 d2_RunTechTreeDialog(d2_VisitedBuilding, *(unsigned short*)(d2_VisitedBuilding + 0x29));
             } else if (d2_InteriorBuilding != 0 && sv_SelectedBuilding == 0) {
                 d2_RunGebaeudeOptionenDialog((char*)d2_InteriorBuilding);
-            } else if (d2_InteriorBuilding != 0 && (g_7746dc & 0x10)) {
+            } else if (d2_InteriorBuilding != 0 && (d2_ScratchEntityUiFlags & 0x10)) {
                 d2_RunTechTreeDialog((char*)d2_InteriorBuilding, *(unsigned short*)sv_SelectedBuilding);
             } else if (d2_SelectedBuilding != 0) {
                 kind = gm_GetBuildingTypeCategory(*(u8*)d2_SelectedBuilding);
-                g_7746dc = gm_GetEntityUiFlags(gm_LocalPlayerSlot, (u8*)d2_SelectedBuilding, 0, 0);
-                if ((kind == 3 || kind == 5) && (g_7746dc & 0x10))
+                d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, (u8*)d2_SelectedBuilding, 0, 0);
+                if ((kind == 3 || kind == 5) && (d2_ScratchEntityUiFlags & 0x10))
                     d2_ShowGebaeudeOptions(d2_SelectedBuilding);
                 else
                     d2_RunGebaeudeOptionenDialog(d2_SelectedBuilding);
             }
-        } else if (g_6a25e4 != -1 && d2_CurrentElementId == g_6a25e4) {
+        } else if (d2_InfoPanelInventoryBtnId != -1 && d2_CurrentElementId == d2_InfoPanelInventoryBtnId) {
             if (selected != 0 && *(u8*)selected != 0x47) {
                 kind = gm_GetBuildingTypeCategory(*(u8*)selected);
                 if (kind == 1 || kind == 2 || kind == 4 || kind == 7 || kind == 8 ||
@@ -112,7 +112,7 @@ void __cdecl d2_UpdateSelectionPanels(void)
                     }
                 }
             }
-        } else if (g_6a25e0 != -1 && d2_CurrentElementId == g_6a25e0) {
+        } else if (d2_InfoPanelPickerBtnId != -1 && d2_CurrentElementId == d2_InfoPanelPickerBtnId) {
             if (d2_TutorialAllowsFlag(0x80) == 1) {
                 memset(query, 0, sizeof(query));
                 query[1] = 0;
@@ -132,20 +132,20 @@ refresh:
         sv_SelectedBuilding == *(char**)0x774784 &&
         d2_SelectedItem == *(int**)ADDR_774788 &&
         d2_SelectedPerson == *(int*)0x77478c &&
-        (unsigned char)g_7746f4 == *(int*)0x774790 &&
-        g_7746f0 == *(int*)0x774794 && g_6a2524 == 0)
+        (unsigned char)sv_SelectionGuardFlag == *(int*)0x774790 &&
+        sv_SelectedPersonCount == *(int*)0x774794 && d2_SelectionPanelDirty == 0)
         return;
-    g_6a2524 = 0;
+    d2_SelectionPanelDirty = 0;
     d2_DestroySelectionPanel();
     item = (unsigned short*)d2_SelectedItem;
     focus = d2_SelectedPerson;
-    count = g_7746f0;
+    count = sv_SelectedPersonCount;
     if (item != 0 && ((OBJECT_PROTOTYPE*)lpObjektePROT)[*item].kind == 0x1d &&
         count == 0 && focus == 0) {
         d2_OpenTransporterInfoPanel(item);
         goto reload;
     }
-    if (d3_FocusedEntityObject == 0 && g_7746f4 == 0 && count == 0) {
+    if (d3_FocusedEntityObject == 0 && sv_SelectionGuardFlag == 0 && count == 0) {
         if (sv_SelectedBuilding != 0 || focus != 0)
             goto snapshot;
         d2_OpenBuildingInfoPanel();
@@ -165,10 +165,10 @@ refresh:
 reload:
     focus = d2_SelectedPerson;
     item = (unsigned short*)d2_SelectedItem;
-    count = g_7746f0;
+    count = sv_SelectedPersonCount;
 snapshot:
     record = sv_SelectedBuilding;
-    *(int*)0x774790 = (unsigned char)g_7746f4;
+    *(int*)0x774790 = (unsigned char)sv_SelectionGuardFlag;
     *(int*)0x774794 = count;
     if (d3_FocusedEntityObject == 0 && d2_InteriorBuilding == 0 && d2_VisitedBuilding == 0) {
         *(unsigned short**)ADDR_774788 = item;
@@ -188,7 +188,7 @@ snapshot:
     *(int*)0x77478c = focus;
     *(unsigned short**)ADDR_774788 = item;
     *(char**)ADDR_774780 = selected;
-    if ((item != 0 || record != 0) && g_6a25b8 == -1) {
+    if ((item != 0 || record != 0) && d2_InfoPanelFormId == -1) {
         *(char**)ADDR_774648 = d3_FocusedEntityObject;
         if (item != 0) {
             d2_ShowGebaeudeItemInfoPanel(item);

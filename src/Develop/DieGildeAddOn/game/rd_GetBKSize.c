@@ -4,7 +4,7 @@
 extern int g_10058e0;
 typedef struct BoxRec BoxRec;
 extern BoxRec* g_10058e4;
-extern char g_6816ac[];
+extern char str_rd_GetBKSize_Unbekannter_Bauplatz_s[];
 
 int __cdecl strcmpi(char*, char*);
 int __cdecl sprintf(char*, char*, ...);
@@ -19,6 +19,6 @@ char* __cdecl rd_GetBKSize(char* name)
 		if (strcmpi(name, (char*) g_10058e4 + i * 0x60) == 0)
 			return (char*) g_10058e4 + i * 0x60;
 	}
-	sprintf(buf, g_6816ac, name);
+	sprintf(buf, str_rd_GetBKSize_Unbekannter_Bauplatz_s, name);
 	return 0;
 }

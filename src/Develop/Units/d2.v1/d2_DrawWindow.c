@@ -19,13 +19,13 @@
 #define DRAW_CONTROL_KIND 0x20
 #define DRAW_CONTROL_WINDOW 0x88
 #endif
-extern int g_772554;
+extern int d2_SuppressTextOutput;
 extern char* d2_Controls;
 extern char* d2_FileObjTable;
 extern int d2_ScreenHeight;
-extern int g_1040494;
-extern int g_67d3a0;
-extern int g_67d3a4;
+extern int d2_ViewportWidth;
+extern int d2_WinBorderResourceId;
+extern int d2_WinBorderPergaResourceId;
 
 void __cdecl d2_RenderMarkupText(int, int);
 void __cdecl d2_UpdateWindowScroll(int);
@@ -66,8 +66,8 @@ void __cdecl d2_DrawWindow(int windowIndex, int a1)
 	if (!*(int*) (b + DRAW_WINDOW_ACTIVE)) {
 		return;
 	}
-	saved = g_772554;
-	g_772554 = 1;
+	saved = d2_SuppressTextOutput;
+	d2_SuppressTextOutput = 1;
 	n = DRAW_WINDOW_COUNT(b);
 	if (n > 0) {
 		i = 0;
@@ -86,7 +86,7 @@ void __cdecl d2_DrawWindow(int windowIndex, int a1)
 		d2_RenderMarkupText(0, windowIndex);
 	}
 	rec = *(int*) (b + 0x274);
-	g_772554 = saved;
+	d2_SuppressTextOutput = saved;
 	if (rec) {
 		if (rec % 8 == 0) {
 			b[0x270] = 8;
@@ -128,7 +128,7 @@ void __cdecl d2_DrawWindow(int windowIndex, int a1)
 	}
 	d2_UpdateWindowScroll(windowIndex);
 	vert = a1;
-	if (!g_772554) {
+	if (!d2_SuppressTextOutput) {
 		if ((*(unsigned char*) (b + 0x14) & 1) || *(int*) (b + 0x3a0)) {
 			d2_FlushQueuedQuads(0, 0, 0);
 		}
@@ -138,10 +138,10 @@ void __cdecl d2_DrawWindow(int windowIndex, int a1)
 		d2_RenderMarkupText(vert, windowIndex);
 	}
 	d2_SetClipRect(*(int*) (b + 4), *(int*) (b + 8), *(int*) (b + 0xc) + *(int*) (b + 4), *(int*) (b + 0x10) + *(int*) (b + 8));
-	if ((*(unsigned char*) (b + 0x14) & 4) && !g_772554) {
+	if ((*(unsigned char*) (b + 0x14) & 4) && !d2_SuppressTextOutput) {
 		surf = d2_GetResourceData(*(unsigned int*) (b + 0x288));
 		rec = *(int*) (b + 0x288);
-		if (rec != g_67d3a0 && rec != g_67d3a4) {
+		if (rec != d2_WinBorderResourceId && rec != d2_WinBorderPergaResourceId) {
 			horiz = *(short*) (d2_FileObjTable + 0x50 + rec * 0x54);
 			cornerHeight = *(short*) (d2_FileObjTable + 0x52 + rec * 0x54);
 			d2_DrawSpriteFromSet(*(int*) (b + 4), *(int*) (b + 8), a1, surf, 0);
@@ -219,5 +219,5 @@ void __cdecl d2_DrawWindow(int windowIndex, int a1)
 	if (*(int*) (b + 0x280)) {
 		*(int*) (b + 0x280) = *(int*) (b + 0x280) - 1;
 	}
-	d2_SetClipRect(0, 0, g_1040494, d2_ScreenHeight);
+	d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 }

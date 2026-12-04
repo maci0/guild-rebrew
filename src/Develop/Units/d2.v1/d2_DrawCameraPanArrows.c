@@ -1,17 +1,20 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-extern char g_664ef0[];
+extern char flt_525_0[];
 /* Draws the four direction arrows of the camera pad: each mode is 1 or 2
  * depending on whether the camera vector already sits at its limit. */
 
 extern char* d3_ActiveCamera;
 extern float d3_ZeroVec4[4];
-extern int d2_ScreenHeight;
-extern int g_1040494;
-extern float g_66293c;
-extern float g_66291c;
-extern short g_00fb9072;
-extern int g_77250c;
+#ifndef REBREW_GOLD
+extern int d2_ViewportWidth;
+#endif
+extern float flt_30_0;
+extern float flt_75_0;
+#ifdef REBREW_GOLD
+extern short d2_ViewportWidth;
+#endif
+extern int d2_ScreenSurface;
 
 void __cdecl d2_SetClipRect(int, int, int, int);
 int __cdecl d2_DrawShapeFrame(int, int, int, void*, int);
@@ -76,28 +79,28 @@ void __cdecl d2_DrawCameraPanArrows(void)
 			d = 1;
 		}
 	}
-	d2_SetClipRect(0, 0, ((int*) g_77250c)[1], ((int*) g_77250c)[2]);
+	d2_SetClipRect(0, 0, ((int*) d2_ScreenSurface)[1], ((int*) d2_ScreenSurface)[2]);
 	if (c == 2) {
 		d2_DrawShapeFrame(HALF_H - 0x14, (*(float*) 0x5fe708 * *(float*) 0x5edc50 - *(float*) 0x5eb81c),
-			     g_77250c, rec, 0);
+			     d2_ScreenSurface, rec, 0);
 	} else if (c == 1) {
 		d2_DrawShapeFrame(HALF_H - 0x14, (*(float*) 0x5fe708 * *(float*) 0x5edc50 - *(float*) 0x5eb81c),
-			     g_77250c, rec, c);
+			     d2_ScreenSurface, rec, c);
 	}
 	if (b == 2) {
-		d2_DrawShapeFrame(8, HALF_W + 0x14, g_77250c, rec, b);
+		d2_DrawShapeFrame(8, HALF_W + 0x14, d2_ScreenSurface, rec, b);
 	} else if (b == 1) {
-		d2_DrawShapeFrame(8, HALF_W + 0x14, g_77250c, rec, 3);
+		d2_DrawShapeFrame(8, HALF_W + 0x14, d2_ScreenSurface, rec, 3);
 	}
 	if (a == 2) {
-		d2_DrawShapeFrame(g_00fb9072 - 0x28, HALF_W + 0x14, g_77250c, rec, 4);
+		d2_DrawShapeFrame(d2_ViewportWidth - 0x28, HALF_W + 0x14, d2_ScreenSurface, rec, 4);
 	} else if (a == 1) {
-		d2_DrawShapeFrame(g_00fb9072 - 0x28, HALF_W + 0x14, g_77250c, rec, 5);
+		d2_DrawShapeFrame(d2_ViewportWidth - 0x28, HALF_W + 0x14, d2_ScreenSurface, rec, 5);
 	}
 	if (d == 2) {
-		d2_DrawShapeFrame(HALF_H - 0x14, (*(float*) 0x5fe708 * *(float*) 0x5eb7fc), g_77250c, rec, 6);
+		d2_DrawShapeFrame(HALF_H - 0x14, (*(float*) 0x5fe708 * *(float*) 0x5eb7fc), d2_ScreenSurface, rec, 6);
 	} else if (d == 1) {
-		d2_DrawShapeFrame(HALF_H - 0x14, (*(float*) 0x5fe708 * *(float*) 0x5eb7fc), g_77250c, rec, 7);
+		d2_DrawShapeFrame(HALF_H - 0x14, (*(float*) 0x5fe708 * *(float*) 0x5eb7fc), d2_ScreenSurface, rec, 7);
 	}
 }
 #else
@@ -146,22 +149,22 @@ void __cdecl d2_DrawCameraPanArrows(void)
     }
     d2_SetClipRect(0, 0, *(int*) (d2_ScreenSurface + 4), *(int*) (d2_ScreenSurface + 8));
     if (up == 2)
-        d2_DrawSpriteFromSet(g_1040494 / 2 - 0x14, (d2_UiScale * *(float*) &g_664ef0 - g_66293c),
+        d2_DrawSpriteFromSet(d2_ViewportWidth / 2 - 0x14, (d2_UiScale * *(float*) &flt_525_0 - flt_30_0),
                      d2_ScreenSurface, res, 0);
     else if (up == 1)
-        d2_DrawSpriteFromSet(g_1040494 / 2 - 0x14, (d2_UiScale * *(float*) &g_664ef0 - g_66293c),
+        d2_DrawSpriteFromSet(d2_ViewportWidth / 2 - 0x14, (d2_UiScale * *(float*) &flt_525_0 - flt_30_0),
                      d2_ScreenSurface, res, 1);
     if (left == 2)
         d2_DrawSpriteFromSet(8, d2_ScreenHeight / 2 + 0x14, d2_ScreenSurface, res, 2);
     else if (left == 1)
         d2_DrawSpriteFromSet(8, d2_ScreenHeight / 2 + 0x14, d2_ScreenSurface, res, 3);
     if (right == 2)
-        d2_DrawSpriteFromSet(g_1040494 - 0x28, d2_ScreenHeight / 2 + 0x14, d2_ScreenSurface, res, 4);
+        d2_DrawSpriteFromSet(d2_ViewportWidth - 0x28, d2_ScreenHeight / 2 + 0x14, d2_ScreenSurface, res, 4);
     else if (right == 1)
-        d2_DrawSpriteFromSet(g_1040494 - 0x28, d2_ScreenHeight / 2 + 0x14, d2_ScreenSurface, res, 5);
+        d2_DrawSpriteFromSet(d2_ViewportWidth - 0x28, d2_ScreenHeight / 2 + 0x14, d2_ScreenSurface, res, 5);
     if (down == 2)
-        d2_DrawSpriteFromSet(g_1040494 / 2 - 0x14, (d2_UiScale * g_66291c), d2_ScreenSurface, res, 6);
+        d2_DrawSpriteFromSet(d2_ViewportWidth / 2 - 0x14, (d2_UiScale * flt_75_0), d2_ScreenSurface, res, 6);
     else if (down == 1)
-        d2_DrawSpriteFromSet(g_1040494 / 2 - 0x14, (d2_UiScale * g_66291c), d2_ScreenSurface, res, 7);
+        d2_DrawSpriteFromSet(d2_ViewportWidth / 2 - 0x14, (d2_UiScale * flt_75_0), d2_ScreenSurface, res, 7);
 }
 #endif

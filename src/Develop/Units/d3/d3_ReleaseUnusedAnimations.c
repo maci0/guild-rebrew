@@ -15,8 +15,8 @@ char __cdecl d3_ReleaseUnusedAnimations(int need, int have)
 	}
 	while (have > need) {
 		best = 0;
-		bestv = (*(unsigned int*)&g_6b8008);
-		for (p = g_1042320; p != g_1052a40; p = *(char**) (p + 0x160)) {
+		bestv = (*(unsigned int*)&d3_CurrentTick);
+		for (p = g_1042320; p != d3_AnimListSentinel; p = *(char**) (p + 0x160)) {
 			if (*(int*) (p + 0x14c) == 0 && *(unsigned int*) (p + 0x158) <= bestv) {
 				bestv = *(unsigned int*) (p + 0x158);
 				best = p;

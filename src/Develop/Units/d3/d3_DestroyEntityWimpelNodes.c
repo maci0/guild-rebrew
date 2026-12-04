@@ -46,8 +46,8 @@ void __cdecl d3_DestroyEntityWimpelNodes(char* e)
 			d3_VisitSceneObjects(d3_ActiveScene, o, 0x40, (void*) d3_CollectWimpelNodes, &l);
 		}
 		for (i = 0; i < l.n; i++) {
-			if (g_773dd8 != 0) {
-				d3_RemoveSubTreeFromCellTree(l.a[i], g_773dd8);
+			if (d3_SceneCellTree != 0) {
+				d3_RemoveSubTreeFromCellTree(l.a[i], d3_SceneCellTree);
 			}
 			d3_DestroyObject((D3_OBJECT*) (l.a[i]));
 		}

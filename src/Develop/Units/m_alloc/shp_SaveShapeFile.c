@@ -11,7 +11,7 @@ int __cdecl shp_SaveShapeFile(const char* name, char* data)
 {
 	void* f;
 
-	f = _wfopen(name, g_6790b0);
+	f = _wfopen(name, str_wb);
 	if (f == 0)
 		return 0;
 	fseek(f, 0, 0);

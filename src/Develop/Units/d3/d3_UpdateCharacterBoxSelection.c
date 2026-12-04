@@ -25,13 +25,13 @@ typedef float* (__cdecl* BoundsFn)(char*, char*, int);
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_7e4304;
-extern int g_7e4308;
-extern int g_7e430c;
-extern int g_7e4310;
+extern int d3_SelectionBoxStartX;
+extern int d3_SelectionBoxStartY;
+extern int d3_SelectionBoxEndX;
+extern int d3_SelectionBoxEndY;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d3/d3_camera.h"
-extern float g_1052c00[16];
+extern float d3_ProjectionMatrix[16];
 
 int __cdecl gm_GetEntityUiFlags(int, int, int, char*);
 void __cdecl d3_UpdateObjectCameraTransform(char*, char*, int);
@@ -56,12 +56,12 @@ void __cdecl d3_UpdateCharacterBoxSelection(void)
 	int i;
 
 	if (d3_SelectionBoxActive != 0) {
-		g_7e430c = MIN(MAX(g_1042570, io_ActiveCursorX), d3_ViewportRight - 1);
-		g_7e4310 = MIN(MAX(g_1042574, io_ActiveCursorY), d3_ViewportBottom - 1);
-		x0 = MIN(g_7e4304, g_7e430c);
-		y0 = MIN(g_7e4308, g_7e4310);
-		x1 = MAX(g_7e4304, g_7e430c);
-		y1 = MAX(g_7e4308, g_7e4310);
+		d3_SelectionBoxEndX = MIN(MAX(g_1042570, io_ActiveCursorX), d3_ViewportRight - 1);
+		d3_SelectionBoxEndY = MIN(MAX(g_1042574, io_ActiveCursorY), d3_ViewportBottom - 1);
+		x0 = MIN(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
+		y0 = MIN(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
+		x1 = MAX(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
+		y1 = MAX(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
 		for (k = 0; k < 32; k++) {
 			e = ch_ContextCharacters[k];
 			if (e == 0 || e[8] == 0) {
@@ -104,7 +104,7 @@ void __cdecl d3_UpdateCharacterBoxSelection(void)
 			v.y = c.y;
 			v.z = c.z;
 			if (v.z >= 0.0f) {
-				fcn_005eb2e4(&v, &v, g_1052be0, (Mat4*) g_1052c00, &m, &m);
+				fcn_005eb2e4(&v, &v, d3_D3DViewport, (Mat4*) d3_ProjectionMatrix, &m, &m);
 				if (v.z >= 0.0f && v.z <= 1.0f && x0 <= v.x && x1 >= v.x && y0 <= v.y && y1 >= v.y) {
 					e[0x188] = 1;
 				}

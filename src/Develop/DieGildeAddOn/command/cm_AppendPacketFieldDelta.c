@@ -1,4 +1,4 @@
-extern unsigned int g_aed208;
+extern unsigned int cm_AttributePacketBytes;
 struct msgbuf_4c4570 {
 	unsigned char n;
 	unsigned char data[0x77];
@@ -20,11 +20,11 @@ int __cdecl cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, u
 
 	if (size != 1 && size != 2 && size != 4)
 		return 1;
-	need = count * size + g_aed208 + 4;
+	need = count * size + cm_AttributePacketBytes + 4;
 	if (need >= 0x77)
 		return 1;
-	p = (*(struct msgbuf_4c4570*)&g_aed224).data + g_aed208;
-	g_aed208 = need;
+	p = (*(struct msgbuf_4c4570*)&g_aed224).data + cm_AttributePacketBytes;
+	cm_AttributePacketBytes = need;
 	(*(struct msgbuf_4c4570*)&g_aed224).n++;
 	*p++ = size;
 	*p++ = count;

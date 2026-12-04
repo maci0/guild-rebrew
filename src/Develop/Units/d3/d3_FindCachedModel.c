@@ -8,7 +8,7 @@ char* __cdecl d3_FindCachedModel(const char* name)
 {
 	char* p;
 
-	for (p = g_1042c38; p != g_1042d00; p = *(char**) (p + 0x1f8)) {
+	for (p = g_1042c38; p != d3_ModelListSentinel; p = *(char**) (p + 0x1f8)) {
 		if (_strnicmp(name, p, 0x3f) == 0) {
 			return p;
 		}

@@ -39,17 +39,17 @@ char* __cdecl he_PickRandomTransporterDummy(char*);
 char* __cdecl strupr(char*);
 void __cdecl ReportClientMessage(char*);
 
-extern char g_6756b8[];
-extern char g_675908[];
-extern char g_68b1f8[];
-extern char g_68b214[];
-extern char g_68b1e0[];
-extern char g_68b108[];
-extern char g_68b13c[];
-extern char g_68b174[];
-extern char g_68b1ac[];
+extern char str_sitzend_aufstehen[];
+extern char str_dummy_EINGANG[];
+extern char str_dummy_gate_ob_AUSSEN_RAUM[];
+extern char str_dummy_gate_ob_fmt_s[];
+extern char str_dummy_TRANSPORTER_ENTRY[];
+extern char str_cm_ExChrGotoBuilding_Could_not_find_universe[];
+extern char str_cm_ExChrGotoBuilding_invalid_room_id_raum_NULL[];
+extern char str_cm_ExChrGotoBuilding_invalid_room_id_cm_ID_NONE[];
+extern char str_cm_ExChrGotoBuilding_start_D3Object_is_NULL[];
 TLBLK11 str_dummy_TUER = { 0x6d6d7564, 0x55545f79, 0x5245, 0 };
-extern TLBLK18 g_68b0f4;
+extern TLBLK18 str_dummy_TRANSPORTER;
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* tp_ch_PathGrid[];
@@ -85,7 +85,7 @@ int __cdecl cm_ExChrGotoBuilding(char* e, char* out)
 	/* chunk 0: native ins 0-99 */
 	C = 0;
 	u = 0;
-	sprintf(buf2, g_68b0d8, *(int*) (e + 0x10));
+	sprintf(buf2, str_sp_fmt_i, *(int*) (e + 0x10));
 	o = ch_FindCharacterByName(buf2);
 	if (o == 0)
 		return 1;
@@ -111,12 +111,12 @@ int __cdecl cm_ExChrGotoBuilding(char* e, char* out)
 			q = (OBJECT_INSTANCE*) gm_QueryEntities(C->f_5d.s32, 1, 1, ((CH_CHARACTER_RECORD*) o)->f_30);
 			if (q != 0 && q->type.u16 != 0xfd) {
 				name = (char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[q->type.u16];
-				sprintf(buf, g_68b214, strupr(name + 1));
+				sprintf(buf, str_dummy_gate_ob_fmt_s, strupr(name + 1));
 				q = (OBJECT_INSTANCE*) gm_QueryEntities(C->f_5d.s32, 1, 0, 0xfd);
 				k = init_AllocateGebaeudeSceneSlot((char *) C);
 				if (k >= 0 && q != 0) {
-					ch_QueueStandUpAnimation(o, g_6756b8);
-					r = ch_UseGate(o, buf, g_68b1f8, k, C->entity_id.s32,
+					ch_QueueStandUpAnimation(o, str_sitzend_aufstehen);
+					r = ch_UseGate(o, buf, str_dummy_gate_ob_AUSSEN_RAUM, k, C->entity_id.s32,
 					    q->entity_id.s32);
 					if (r != 0)
 						strcpy(r + 0x70, e + 0x3d);
@@ -130,7 +130,7 @@ int __cdecl cm_ExChrGotoBuilding(char* e, char* out)
 			if (k < 0)
 				goto end;
 			d3_SelectSceneContext(k, 1);
-			u = d3_FindSceneObject(0, 0x100, 0, g_68b1e0);
+			u = d3_FindSceneObject(0, 0x100, 0, str_dummy_TRANSPORTER_ENTRY);
 			if (u != 0) {
 				m = tp_ch_PathGrid[k * PATHGRID_STRIDE];
 				d3_TransformPoint(u, u + 0x4c, pos);
@@ -176,8 +176,8 @@ int __cdecl cm_ExChrGotoBuilding(char* e, char* out)
 			if (k < 0)
 				goto end;
 			d3_SelectSceneContext(k, 1);
-			ch_QueueStandUpAnimation(o, g_6756b8);
-			u = d3_FindSceneObject(0, 0x100, 0, g_675908);
+			ch_QueueStandUpAnimation(o, str_sitzend_aufstehen);
+			u = d3_FindSceneObject(0, 0x100, 0, str_dummy_EINGANG);
 			if (u != 0) {
 				m = tp_ch_PathGrid[k * PATHGRID_STRIDE];
 				d3_TransformPoint(u, u + 0x4c, pos);
@@ -205,7 +205,7 @@ int __cdecl cm_ExChrGotoBuilding(char* e, char* out)
 			} else if (C->f_61.s32 != 0) {
 				d3_TransformPoint(C->f_61.p, C->f_61.p + 0x4c, pos);
 			} else {
-				ReportClientMessage(g_68b1ac);
+				ReportClientMessage(str_cm_ExChrGotoBuilding_start_D3Object_is_NULL);
 			}
 			r[0x17c] = 1;
 			*(float*) (r + 0x180) = pos[0];
@@ -254,9 +254,9 @@ after:
 		}
 		if (k >= 0) {
 			if (*(int*) (e + 0x18) == -1) {
-				ReportClientMessage(g_68b174);
+				ReportClientMessage(str_cm_ExChrGotoBuilding_invalid_room_id_cm_ID_NONE);
 			} else if (gm_QueryEntities(B->f_5d.s32, 1, 1, *(int*) (e + 0x18)) == 0) {
-				ReportClientMessage(g_68b13c);
+				ReportClientMessage(str_cm_ExChrGotoBuilding_invalid_room_id_raum_NULL);
 			}
 			ch_CreateAction(o, 0x38, 0);
 			r = ch_CreateAction(o, 0x33, k, B->entity_id.s32, *(int*) (e + 0x18));
@@ -264,7 +264,7 @@ after:
 				strcpy(r + 0x70, e + 0x3d);
 			ch_CreateAction(o, 0x38, 1);
 		} else {
-			ReportClientMessage(g_68b108);
+			ReportClientMessage(str_cm_ExChrGotoBuilding_Could_not_find_universe);
 		}
 		r = ch_CreateAction(o, 0x39, k);
 		if (r != 0)
@@ -303,7 +303,7 @@ after:
 			r = ch_CreateAction(o, 0x33, k, B->entity_id.s32, -1);
 			if (r != 0) {
 				strcpy(r + 0x70, e + 0x3d);
-				memcpy(r + 0xf0, &g_68b0f4, 18);
+				memcpy(r + 0xf0, &str_dummy_TRANSPORTER, 18);
 			}
 			ch_CreateAction(o, 0x38, 1);
 		} else if (q->type.u16 == 0xfd) {
@@ -316,14 +316,14 @@ after:
 			r = ch_CreateAction(o, 0x33, k, B->entity_id.s32, q->entity_id.s32);
 			if (r != 0) {
 				strcpy(r + 0x70, e + 0x3d);
-				memcpy(r + 0xf0, g_68b1e0, 0x18);
+				memcpy(r + 0xf0, str_dummy_TRANSPORTER_ENTRY, 0x18);
 			}
 			ch_CreateAction(o, 0x38, 1);
 			d3_SelectSceneContext(k, 1);
 			if (((CH_CHARACTER_RECORD*) o)->f_124 != 0)
-				u = d3_FindSceneObject(0, 0x100, 0, (char*) &g_68b0f4);
+				u = d3_FindSceneObject(0, 0x100, 0, (char*) &str_dummy_TRANSPORTER);
 			else
-				u = d3_FindSceneObject(0, 0x100, 0, g_675908);
+				u = d3_FindSceneObject(0, 0x100, 0, str_dummy_EINGANG);
 			if (u == 0)
 				goto saved_exit;
 			m = tp_ch_PathGrid[k * PATHGRID_STRIDE];
@@ -336,9 +336,9 @@ after:
 		} else {
 			k = init_EnsureObjektSceneContext((char *) q);
 			name = (char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[q->type.u16];
-			sprintf(buf, g_68b214, strupr(name + 1));
+			sprintf(buf, str_dummy_gate_ob_fmt_s, strupr(name + 1));
 			if (C != 0) {
-				r = ch_UseGate(o, g_675908, buf, k, C->entity_id.s32,
+				r = ch_UseGate(o, str_dummy_EINGANG, buf, k, C->entity_id.s32,
 				    q->entity_id.s32);
 				if (r != 0)
 					strcpy(r + 0x70, e + 0x3d);

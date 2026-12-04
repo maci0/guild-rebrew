@@ -31,7 +31,7 @@ int __cdecl sbs_RemoveSetSamples(char* set, char* name)
 					scope->f_34 -= e->f_100;
 					*(int*) (sbs_BankManager + 0x34) -= e->f_100;
 					m_FreeTracked(e);
-					g_6b7d6c++;
+					sbs_BankCount++;
 					break;
 				}
 				prev = e;
@@ -43,7 +43,7 @@ int __cdecl sbs_RemoveSetSamples(char* set, char* name)
 				scope->f_34 -= e->f_100;
 				*(int*) (sbs_BankManager + 0x34) -= e->f_100;
 				m_FreeTracked(e);
-				g_6b7d6c++;
+				sbs_BankCount++;
 				e = next;
 			}
 			scope->f_38.p = 0;

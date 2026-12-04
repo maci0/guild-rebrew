@@ -53,7 +53,7 @@ char* __cdecl d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATIO
 					*(int*) (entry + 0x64) = 0;
 					*(int*) (entry + 0x3c) = 100;
 					object->f_14c += 1;
-					object->f_158 = g_6b8008;
+					object->f_158 = d3_CurrentTick;
 					if (object->f_168 == 0) {
 						if (*(int*) (context + 0x318) != 0) {
 							d3_CalculateAnimNormals((char *) object, *(char**) (context + 0x318));

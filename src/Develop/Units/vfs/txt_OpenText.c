@@ -10,20 +10,20 @@ typedef struct {
 	char pad6c[8];
 } TextBank_42bf20;
 
-extern char g_1052e00[];
-extern char g_1052f00[];
-extern char g_1335000[];
+extern char txt_ResourceOutputDir[];
+extern char txt_TextSourceDir[];
+extern char txt_HeaderFileName[];
 extern char g_13350d0[];
-extern char g_1053000[][0x50];
-extern char g_11cd000[][0x50];
-extern char g_1335120[][0x50];
+extern char txt_TextRecords[][0x50];
+extern char txt_LabelNames[][0x50];
+extern char txt_FullLabelNames[][0x50];
 extern char* txt_TextEntries[];
-extern int g_14b7320[];
+extern int txt_LabelEntryIndices[];
 extern int g_14b731c[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char g_14a0b20[];
+extern unsigned char txt_LabelDepths[];
 extern char str_empty[];
-extern int g_6b7f9c;
+extern int txt_LabelCount;
 #include "txt_text_buffer.h"
 #include "Develop/Units/vfs/vfs.h"
 
@@ -104,38 +104,38 @@ int __cdecl txt_OpenText(char* definitionPath, char* writeHeader)
 		MessageBoxA((HWND) 0, "Konnte speicher nicht reservieren!", "txt_OpenText", 0x30);
 		return 0;
 	}
-	memset(g_1335120, 0, 0x168000);
+	memset(txt_FullLabelNames, 0, 0x168000);
 	memset(p, 0, 0x4800000);
-	memset(g_1053000, 0, 0x168000);
-	memset(g_11cd000, 0, 0x168000);
+	memset(txt_TextRecords, 0, 0x168000);
+	memset(txt_LabelNames, 0, 0x168000);
 	memset(txt_TextEntries, 0, 0x12000);
 	memset(txt_TextBanks, 0, 0x3a00);
-	for (p = (char*) g_11bb000; p < (char*) (g_11bb000 + 0x4800); p += 4) *(int*) p = 0xff;
+	for (p = (char*) txt_EntryVariantKinds; p < (char*) (txt_EntryVariantKinds + 0x4800); p += 4) *(int*) p = 0xff;
 
 	txt_EntryCount = 0;
-	g_6b7fa4 = 0;
+	txt_TextBufferSize = 0;
 	v10 = 0x4800;
 	p = strrchr(definitionPath, '\\');
 	if (p != 0) {
-		memset(g_1052e00, 0, 0x100);
+		memset(txt_ResourceOutputDir, 0, 0x100);
 		memset(path, 0, 0x104);
 		memcpy(path, definitionPath, p - definitionPath + 1);
-		strcpy(g_1052f00, path);
-		strcat(g_1052f00, "text\\");
-		strcpy(g_1052e00, definitionPath);
-		p = strrchr(g_1052e00, '\\');
+		strcpy(txt_TextSourceDir, path);
+		strcat(txt_TextSourceDir, "text\\");
+		strcpy(txt_ResourceOutputDir, definitionPath);
+		p = strrchr(txt_ResourceOutputDir, '\\');
 		if (p != 0) {
 			*p = 0;
 		}
-		p = strrchr(g_1052e00, '\\');
+		p = strrchr(txt_ResourceOutputDir, '\\');
 		if (p != 0) {
 			*p = 0;
 		}
 		sprintf(path, "%s\\resources\\textbin_%s\\", "german");
-		strcpy(g_1052e00, path);
+		strcpy(txt_ResourceOutputDir, path);
 	} else {
-		strcpy(g_1052f00, "text\\");
-		strcpy(g_1052e00, "\\project\\DieGilde\\gfx\\textbin\\");
+		strcpy(txt_TextSourceDir, "text\\");
+		strcpy(txt_ResourceOutputDir, "\\project\\DieGilde\\gfx\\textbin\\");
 	}
 
 	fp = (FILE*) fcn_0064e2f9(definitionPath, "rt");
@@ -169,7 +169,7 @@ int __cdecl txt_OpenText(char* definitionPath, char* writeHeader)
 				return 0;
 			}
 			*q = 0;
-			strcpy(g_1052e00, p);
+			strcpy(txt_ResourceOutputDir, p);
 		}
 		p = strstr(line, "#headerfile");
 		if (p != 0) {
@@ -187,7 +187,7 @@ int __cdecl txt_OpenText(char* definitionPath, char* writeHeader)
 				return 0;
 			}
 			*q = 0;
-			strcpy(g_1335000, p);
+			strcpy(txt_HeaderFileName, p);
 		}
 		p = strstr(line, "#include");
 		if (p != 0) {
@@ -219,7 +219,7 @@ pass1_done:
 
 	/* Pass 2: compile every listed text file into its binary resource. */
 	for (fileIndex = 0; fileIndex < fileCount; fileIndex++) {
-		strcpy(line, g_1052f00);
+		strcpy(line, txt_TextSourceDir);
 		fileName = inc[fileIndex];
 		strcat(line, fileName);
 		fp = (FILE*) fcn_0064e2f9(line, "rt");
@@ -299,20 +299,20 @@ pass1_done:
 						fclose(fp);
 						return 0;
 					}
-					g_14b7320[v18] = txt_EntryCount;
+					txt_LabelEntryIndices[v18] = txt_EntryCount;
 					endPos = v10;
 					while ((unsigned int) endPos < strlen(line) && line[endPos] != 0xa && line[endPos] != 0x20 && line[endPos] != 9) {
 						endPos++;
 					}
-					memset(g_11cd000[v18], 0, 0x50);
-					strncpy(g_11cd000[v18], line + v10, endPos - v10);
+					memset(txt_LabelNames[v18], 0, 0x50);
+					strncpy(txt_LabelNames[v18], line + v10, endPos - v10);
 					for (k = 0; k < 8; k++) {
 						if (v14 <= starts[k]) {
-							g_14a0b20[v18] = k;
+							txt_LabelDepths[v18] = k;
 							memset(rec[k], 0, 0x80);
 							starts[k] = v14;
 							starts[k + 1] = v14 + 0xa;
-							memset(g_1335120[v18], 0, 0x50);
+							memset(txt_FullLabelNames[v18], 0, 0x50);
 							if (k == 0) {
 								strncpy(rec[0], line + v10, endPos - v10);
 								strcpy(buf250, rec[0]);
@@ -326,7 +326,7 @@ pass1_done:
 								strcpy(buf250, rec[k - 1]);
 								strcat(buf250, rec[k]);
 							}
-							strcpy(g_1335120[v18], rec[k]);
+							strcpy(txt_FullLabelNames[v18], rec[k]);
 							v18++;
 							if (v18 > 0x4800) {
 								sprintf(msg, "Zuviele Label! Zeile:%i", lineNo);
@@ -399,7 +399,7 @@ pass1_done:
 						v10 += k + 1;
 						v14 += k + 1;
 					}
-					g_6b7fa4 += k;
+					txt_TextBufferSize += k;
 					v44 = 1;
 					if (line[v10] == ',') {
 						do {
@@ -421,7 +421,7 @@ pass1_done:
 								return 0;
 							}
 							strncat(&txt_TextBuffer[txt_EntryCount * 0x1000], msg, strlen(msg));
-							g_6b7fa4 += (int) strlen(msg);
+							txt_TextBufferSize += (int) strlen(msg);
 							v10 += k + 1;
 							v14 += k + 1;
 						} while (line[v10] == ',');
@@ -430,11 +430,11 @@ pass1_done:
 					v14--;
 					break;
 				case ';':
-					strcpy(g_1053000[txt_EntryCount], g_1335120[v18 - 1]);
-					strcat(g_1053000[txt_EntryCount], "+");
-					itoa(txt_EntryCount - g_14b7320[v18 - 1], u140, 10);
-					strcat(g_1053000[txt_EntryCount], u140);
-					g_6b7fa4 = g_6b7fa4 + 1;
+					strcpy(txt_TextRecords[txt_EntryCount], txt_FullLabelNames[v18 - 1]);
+					strcat(txt_TextRecords[txt_EntryCount], "+");
+					itoa(txt_EntryCount - txt_LabelEntryIndices[v18 - 1], u140, 10);
+					strcat(txt_TextRecords[txt_EntryCount], u140);
+					txt_TextBufferSize = txt_TextBufferSize + 1;
 					txt_EntryCount = txt_EntryCount + 1;
 					if (txt_EntryCount > 0x4800) {
 						MessageBoxA((HWND) 0, "Zuviele Textenums!", "txt_OpenText", 0x30);
@@ -452,7 +452,7 @@ pass1_done:
 			}
 		} while ((STREAM_FLAG(fp) & 0x10) == 0);
 		fclose(fp);
-		p = m_alloc(g_6b7fa4, "txt_txt:txt_textbuffer");
+		p = m_alloc(txt_TextBufferSize, "txt_txt:txt_textbuffer");
 		BANK(fileIndex).text = p;
 		if (p == 0) {
 			MessageBoxA((HWND) 0, "Memory could not be allocated!", "txt_openText", 0x30);
@@ -462,14 +462,14 @@ pass1_done:
 			}
 			return 0;
 		}
-		memset(p, 0, g_6b7fa4);
+		memset(p, 0, txt_TextBufferSize);
 		offset = 0;
 		for (v10 = startEntry; v10 < txt_EntryCount; v10++) {
 			memcpy(BANK(fileIndex).text + offset, &txt_TextBuffer[v10 * 0x1000],
 				strlen(&txt_TextBuffer[v10 * 0x1000]) + 1);
 			txt_TextEntries[v10] = BANK(fileIndex).text + offset;
 			offset += (int) strlen(&txt_TextBuffer[v10 * 0x1000]) + 1;
-			if (offset > g_6b7fa4) {
+			if (offset > txt_TextBufferSize) {
 				ReportClientMessage("txt_OpenText():Zugriffsverletzung!");
 			}
 			len = strlen(&txt_TextBuffer[v10 * 0x1000]);
@@ -479,7 +479,7 @@ pass1_done:
 				}
 			}
 		}
-		strcpy(line, g_1052e00);
+		strcpy(line, txt_ResourceOutputDir);
 		strcat(line, fileName);
 		q = strrchr(line, '.');
 		if (q != 0) {
@@ -510,15 +510,15 @@ pass1_done:
 			fwrite(&k, 4, 1, fp);
 		}
 		for (v10 = startEntry; v10 < txt_EntryCount; v10++) {
-			fwrite(g_1053000[v10], 0x50, 1, fp);
+			fwrite(txt_TextRecords[v10], 0x50, 1, fp);
 		}
 		for (v10 = startEntry; v10 < txt_EntryCount; v10++) {
-			fwrite(&g_11bb000[v10], 1, 1, fp);
+			fwrite(&txt_EntryVariantKinds[v10], 1, 1, fp);
 		}
-		fwrite(&g_6b7fa4, 4, 1, fp);
-		fwrite(BANK(fileIndex).text, g_6b7fa4, 1, fp);
+		fwrite(&txt_TextBufferSize, 4, 1, fp);
+		fwrite(BANK(fileIndex).text, txt_TextBufferSize, 1, fp);
 		fclose(fp);
-		g_6b7fa4 = 0;
+		txt_TextBufferSize = 0;
 		sprintf(msg, "txt_OpenText(): %s compiled!", fileName);
 		startEntry = txt_EntryCount;
 	}
@@ -527,8 +527,8 @@ pass1_done:
 	if (writeHeader == 0) {
 		goto success;
 	}
-	strcpy(line, g_1052f00);
-	strcat(line, g_1335000);
+	strcpy(line, txt_TextSourceDir);
+	strcat(line, txt_HeaderFileName);
 	fp = (FILE*) fcn_0064e2f9(line, "wt");
 	if (fp == 0) {
 		MessageBoxA((HWND) 0, "Could not write HeaderFile!", "txt_OpenText", 0x30);
@@ -541,9 +541,9 @@ pass1_done:
 		for (v10 = 0; v10 < v18; v10++) {
 			memset(line, 0, 0xc8);
 			strcpy(line, "#define ");
-			strcat(line, g_1335120[v10]);
+			strcat(line, txt_FullLabelNames[v10]);
 			strcat(line, "  ");
-			itoa(g_14b7320[v10], u140, 10);
+			itoa(txt_LabelEntryIndices[v10], u140, 10);
 			strcat(line, u140);
 			strcat(line, "\n");
 			fputs(line, fp);
@@ -559,7 +559,7 @@ success:
 		m_FreeTracked(txt_TextBuffer);
 		txt_TextBuffer = 0;
 	}
-	g_6b7f9c = v18;
-	g_1052de0 = 1;
+	txt_LabelCount = v18;
+	hst_CommandlineErrorFlag = 1;
 	return 1;
 }

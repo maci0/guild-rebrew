@@ -172,7 +172,7 @@ void __cdecl cut_PlayDeathCutscene(void* arg)
 		} else if ((gm_ClientModeFlags & 8) != 0) {
 			obj->health.c = 0;
 			idxval = yslot;
-			g_774954 = 1;
+			main_ExitGameLoopFlag = 1;
 			if (idxval != 0) {
 				io_FormatTextBuffer(buf1, 0x1ab4);
 			} else {

@@ -2,7 +2,7 @@
 typedef Card_1007ce0 Card;
 // SIZE 0x10
 
-extern Card_1007ce0 g_1007ce0[24];
+extern Card_1007ce0 gm_CardGameSlots[24];
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -17,13 +17,13 @@ void __cdecl gm_DealInitialCards(void)
 
 	for (j = 0; j < 3; j++) {
 		for (p = 0; p < 3; p++) {
-			*(int*) (g_1007cd4 + 0xc + j * 4 + p * 0x34) = gm_DrawCard(p);
+			*(int*) (gm_CardGameState + 0xc + j * 4 + p * 0x34) = gm_DrawCard(p);
 			if (j > 1) {
-				g_1007ce0[*(int*) (g_1007cd4 + 0xc + j * 4 + p * 0x34)].owner = 1;
+				gm_CardGameSlots[*(int*) (gm_CardGameState + 0xc + j * 4 + p * 0x34)].owner = 1;
 			} else {
-				g_1007ce0[*(int*) (g_1007cd4 + 0xc + j * 4 + p * 0x34)].owner = 0;
+				gm_CardGameSlots[*(int*) (gm_CardGameState + 0xc + j * 4 + p * 0x34)].owner = 0;
 			}
 		}
 	}
-	g_1007cd4[0xb5] += 3;
+	gm_CardGameState[0xb5] += 3;
 }

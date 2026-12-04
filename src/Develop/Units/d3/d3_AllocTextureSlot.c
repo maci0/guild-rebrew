@@ -14,9 +14,9 @@ typedef struct Col {
 #if defined(REBREW_GOLD)
 #include "tex_slot.h"
 
-extern TexSlot* g_fb9074;
-extern unsigned int g_fb9084;
-extern unsigned int g_fb91a8;
+extern TexSlot* d3_TextureBank;
+extern unsigned int d3_TextureBankCount;
+extern unsigned int d3_TextureCount;
 
 /* ADDRESS: GOLD 0x00460120 */
 TexSlot* __cdecl d3_AllocTextureSlot(Col c, int* out)
@@ -24,17 +24,17 @@ TexSlot* __cdecl d3_AllocTextureSlot(Col c, int* out)
 	TexSlot* t;
 	int i;
 
-	if (g_fb91a8 == g_fb9084) {
+	if (d3_TextureCount == d3_TextureBankCount) {
 		if (out != 0) {
 			*out = -1;
 		}
 		return 0;
 	}
 	if (c.a >= 0xff && !c.c0) {
-		for (i = 0, t = g_fb9074; t->refs > 0; i++, t++) {
+		for (i = 0, t = d3_TextureBank; t->refs > 0; i++, t++) {
 		}
 	} else {
-		for (i = g_fb9084 - 1, t = &g_fb9074[i]; t->refs > 0; i--, t--) {
+		for (i = d3_TextureBankCount - 1, t = &d3_TextureBank[i]; t->refs > 0; i--, t--) {
 		}
 	}
 	if (out != 0) {
@@ -61,7 +61,7 @@ Tex* __cdecl d3_AllocTextureSlot(Col c, int* out)
 	Tex* t;
 	int i;
 
-	if ((*(unsigned int*)&g_10405c4) == d3_TextureBankCount) {
+	if ((*(unsigned int*)&d3_TextureCount) == d3_TextureBankCount) {
 		if (out != 0) {
 			*out = -1;
 		}

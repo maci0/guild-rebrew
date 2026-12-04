@@ -9,8 +9,8 @@
 /* Global variable stubs */
 #include <time.h>
 
-int g_100f884 = 0;
-char g_6a5998[1] = {0};
+int he_ActivePromptActorId = 0;
+char str_stammtisch_clear_HE[1] = {0};
 
 /* Function stubs */
 int __cdecl d2_ShowMissionBriefingDialog(int a, int b)

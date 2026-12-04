@@ -66,7 +66,7 @@ typedef struct {
 	int v;
 } Pair;
 
-extern D2_ITEM_BUTTON g_776c60[6];
+extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 extern char* d2_InventoryPanelEntity;
 extern char* d2_CurrentWindow;
 extern int g_10161cc[];
@@ -236,8 +236,8 @@ void __cdecl d2_OpenEntityQuickSlots(int layer, int x, int y, unsigned short who
 
 	if (d2_InventoryPanelWindowId == -1) {
 		for (i = 0; i < 6; i++) {
-			((Pair*)g_776c60)[i].id = -1;
-			((Pair*)g_776c60)[i].v = 0;
+			((Pair*)d2_InventoryItemButtons)[i].id = -1;
+			((Pair*)d2_InventoryItemButtons)[i].v = 0;
 		}
 		d2_InventoryPanelEntity = gm_EntitySlotTable + who * 540;
 		d2_InventoryPanelWindowId = d2_CreateChildWindow(x, y, 0xcd, 0xc4, 0x10, layer);

@@ -1,6 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int g_100ef80;
-extern int g_100f1bc;
+extern int shp_SuppressDraw;
+extern int shp_ShapeBlendMode;
 #if defined(REBREW_GOLD)
 #include <stdio.h>
 
@@ -21,8 +21,8 @@ int __cdecl shp_InitRenderState(int suppressDraw, int blendMode)
 
 	if (suppressDraw == 0)
 		shp_BuildLightTable(0x30);
-	g_100f1bc = blendMode;
-	g_100ef80 = suppressDraw;
+	shp_ShapeBlendMode = blendMode;
+	shp_SuppressDraw = suppressDraw;
 	blueShift = *(unsigned char*) 0x1464fbc;
 	greenShift = *(unsigned char*) 0x1463578;
 	redShift = *(unsigned char*) 0x1463579;

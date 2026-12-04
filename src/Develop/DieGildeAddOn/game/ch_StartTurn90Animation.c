@@ -45,7 +45,7 @@ int __cdecl ch_StartTurn90Animation(char* owner, float angle)
 	char* stream;
 	char* frame;
 
-	if (!(angle >= g_6628f0)) {
+	if (!(angle >= dbl_0_2)) {
 		if (angle < *(double*) 0x6628e8) {
 			*(char**) (owner + 0x70) = ch_AttachAni(owner, "bewegung/dreh_90_rechts", 1);
 		}

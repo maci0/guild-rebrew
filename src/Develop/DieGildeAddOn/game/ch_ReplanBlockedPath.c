@@ -3,8 +3,8 @@
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 extern char str_ch_GetNewPath[14];
 extern char d3_Universes[];
-extern void* g_6b5c5c; extern int d3_ActiveScene; extern char* d3_CurrentFloor;
-extern double g_662908; extern float g_662914;  extern float g_6628cc; extern const float flt_1_0;
+extern void* ch_PathGridMap; extern int d3_ActiveScene; extern char* d3_CurrentFloor;
+extern double dbl_0_5; extern float flt_50_0;  extern float flt_0_5; extern const float flt_1_0;
 extern float flt_1;
 extern float flt_0_5;
 extern float flt_50_0;
@@ -28,9 +28,9 @@ char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #define d3sm_3D2SuperMap(map, pos, x, y, height) d3_SampleHeightmap((float*)(map), (float*)(pos), (int*)(x), (int*)(y), (float*)(height))
 #define m_alloc(size, tag) ((unsigned int)m_alloc(size, tag))
 #define m_FreeTracked(ptr) m_FreeTracked((void*)(ptr))
-#define g_6b5c5c (*(void**)0x63108c)
-#define g_662914 (*(float*)0x5eb7f4)
-#define g_6628cc (*(float*)0x5eb7ac)
+#define ch_PathGridMap (*(void**)0x63108c)
+#define flt_50_0 (*(float*)0x5eb7f4)
+#define flt_0_5 (*(float*)0x5eb7ac)
 #define flt_1_0 flt_1
 #define CH_PATH_CONTEXT_STRIDE 0x3e0
 #define CH_PATH_RESULT 0x14696e0
@@ -40,9 +40,7 @@ char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #define CH_PATH_OFFSET_Z 0x631070
 #elif defined(REBREW_GOLDDE)
 #define CH_PATH_CONTEXT_STRIDE 0x3dc
-#define g_6b5c5c (*(void**)0x0065ef7c)
-#define g_662914 flt_50_0
-#define g_6628cc flt_0_5
+#define ch_PathGridMap (*(void**)0x0065ef7c)
 #define flt_1_0 (*(float*)0x006157c0)
 #define CH_PATH_RESULT 0x01475b20
 #define CH_PATH_STORAGE 0x01474b20
@@ -106,19 +104,19 @@ int __cdecl ch_ReplanBlockedPath(int a0,int a1,int *a2)
   if (*(char *)(v28 + 9) != '-')
     return -1;
   v35 = d3sm_GetObjectSuperMap(v27);
-  ch_CopyMapBounds(((int)g_6b5c5c),v35);
-  v36 = (0.5 + (g_662914 / *(float *)(v35 + 0x10)));
+  ch_CopyMapBounds(((int)ch_PathGridMap),v35);
+  v36 = (0.5 + (flt_50_0 / *(float *)(v35 + 0x10)));
   if (v36 > 10)
     v36 = 10;
   v10 = *(int *)(v28 + 0xf8);
   if (*(int *)(d3_ActiveScene + 0xac + v6 * CH_PATH_CONTEXT_STRIDE))
-    *(unsigned int *)(((int)g_6b5c5c) + 0x10) = 0x42700000;
+    *(unsigned int *)(((int)ch_PathGridMap) + 0x10) = 0x42700000;
   else {
-    *(unsigned int *)(((int)g_6b5c5c) + 0x10) = 0x42700000;
+    *(unsigned int *)(((int)ch_PathGridMap) + 0x10) = 0x42700000;
   }
   v9 = (unsigned char *)(*(int *)(v28 + 0xf4) + v10 * 2);
-  ch_ConvertGridPointToCharacterGrid(v35,*v9,v9[1],((int)g_6b5c5c),&v15,&v14);
-  v28 = ((int)g_6b5c5c);
+  ch_ConvertGridPointToCharacterGrid(v35,*v9,v9[1],((int)ch_PathGridMap),&v15,&v14);
+  v28 = ((int)ch_PathGridMap);
   if (*(int **)(v27 + 0x124))
     ch_WorldToGridCoordinates(v28,**(int **)(v27 + 0x124) + 0x4c,&v17,&v16);
   ch_WorldToGridCoordinates(v28,*(int *)(v27 + 0x34) + 0x4c,&v19,&v18);
@@ -187,7 +185,7 @@ label_40874a:
             v31 = *(float *)(v10 + 0x4c) - *(float *)(v2 + 0x4c);
             v32 = *(float *)(v10 + 0x50) - *(float *)(v2 + 0x50);
             v33 = *(float *)(v10 + 0x54) - *(float *)(v2 + 0x54);
-            v31 = sqrt(v31 * v31 + v32 * v32 + v33 * v33) * 0.01f * g_6628cc;
+            v31 = sqrt(v31 * v31 + v32 * v32 + v33 * v33) * 0.01f * flt_0_5;
             *(float *)(v27 + 0x1a4) = v31;
             if (flt_1_0 < v31)
               v31 = flt_1_0;
@@ -214,7 +212,7 @@ label_408870:
   v31 = *(float *)(v28 + 0x4c) - *(float *)(v6 + 0x4c);
   v32 = *(float *)(v28 + 0x50) - *(float *)(v6 + 0x50);
   v33 = *(float *)(v28 + 0x54) - *(float *)(v6 + 0x54);
-  v31 = sqrt(v31 * v31 + v32 * v32 + v33 * v33) * 0.01f * g_6628cc;
+  v31 = sqrt(v31 * v31 + v32 * v32 + v33 * v33) * 0.01f * flt_0_5;
   *(float *)(v27 + 0x1a4) = v31;
   if (flt_1_0 < v31)
     v31 = flt_1_0;

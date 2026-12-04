@@ -33,7 +33,7 @@ typedef struct {
 	int f3c;
 } Rain;
 
-extern char g_67756c[];
+extern char str_d3t_RainDropList[];
 
 void* __cdecl m_alloc(int size, char* tag);
 void __cdecl m_FreeTracked(void* p);
@@ -71,7 +71,7 @@ void __cdecl d3_SetRainEffectOptions(Rain* r, int n, ...)
 			else {
 				if (va_arg(args, int) >= r->cap) {
 					k = *((int*)args - 1) + 100;
-					buf = m_alloc(k * sizeof(Drop), g_67756c);
+					buf = m_alloc(k * sizeof(Drop), str_d3t_RainDropList);
 					if (buf == 0) {
 						va_end(args);
 						return;

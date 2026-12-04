@@ -4,9 +4,9 @@ extern char d3_ActiveScene[];
 
 #include <string.h>
 
-extern int g_6b5c2c;
-extern int g_67530c;
-extern int g_6b5c30;
+extern int d3snd_FootstepSampleBank;
+extern int ch_RenderSceneId;
+extern int ch_FootstepVoicesThisFrame;
 
 /* Surface name pools referenced by the reference body. */
 extern char s_675ae8[]; /* "Pfuetze_s" */
@@ -34,13 +34,13 @@ void __cdecl ch_PlayFootstepSound(char* obj, int surface)
 	if (*(int*) (e + 0x70) == 0) {
 		return;
 	}
-	if (g_6b5c2c == 0) {
+	if (d3snd_FootstepSampleBank == 0) {
 		return;
 	}
 	if (*(int*) &d3_ActiveScene != *(int*) (e + 0x88)) {
 		return;
 	}
-	if (g_67530c != *(int*) (e + 0x2c)) {
+	if (ch_RenderSceneId != *(int*) (e + 0x2c)) {
 		return;
 	}
 	stepType = **(int**) (e + 0x70);
@@ -50,7 +50,7 @@ void __cdecl ch_PlayFootstepSound(char* obj, int surface)
 	if (stepType != 4 && stepType != 0xc && stepType != 0x12 && stepType != 0x18) {
 		return;
 	}
-	if ((*(unsigned char*) (e + 4) & 1) && g_6b5c30 < 3
+	if ((*(unsigned char*) (e + 4) & 1) && ch_FootstepVoicesThisFrame < 3
 	    && d3_GetContextIndex(*(int*) (e + 0x88)) != 0) {
 		if (*(int*) (*(int*) (e + 0x88) + 0xac) != 0) {
 			memcpy(name, s_675b0c, 9);
@@ -65,13 +65,13 @@ void __cdecl ch_PlayFootstepSound(char* obj, int surface)
 			} else if (surface == 0xa) {
 				memcpy(name, s_675ae8, 10);
 			}
-			r = sb_PrepareVoice(g_6b5c2c, (int) name);
+			r = sb_PrepareVoice(d3snd_FootstepSampleBank, (int) name);
 		} else {
-			r = sb_PrepareVoice(g_6b5c2c, (int) s_6752a8);
+			r = sb_PrepareVoice(d3snd_FootstepSampleBank, (int) s_6752a8);
 		}
 		if (r != 0) {
 			d3snd_PlayObjectSound(r, *(void**) (e + 0x34), 0x28, 500.0f);
-			g_6b5c30++;
+			ch_FootstepVoicesThisFrame++;
 		}
 	}
 	*(unsigned char*) (obj + 0x100) = *(unsigned char*) *(int**) (e + 0x70);

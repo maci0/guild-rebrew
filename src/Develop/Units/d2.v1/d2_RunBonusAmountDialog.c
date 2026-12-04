@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char gm_ActiveTownIndex[];
-extern char g_68d704[];
-extern char g_7e46ac[];
+extern char str_misc_Messagebox[];
+extern char main_LoopFlags[];
 extern char g_14b5828[];
 extern char gm_EntitySlotTable[];
 extern int io_RightButtonReleased;
@@ -23,7 +23,7 @@ extern int __cdecl d2_DestroyForm(void *);
 int __cdecl d2_RunBonusAmountDialog(void)
 {
     int ebp = 0;
-    int x = *(int *) &g_7e46ac;
+    int x = *(int *) &main_LoopFlags;
     int v;
     int keep;
     void *edi, *esi;
@@ -33,7 +33,7 @@ int __cdecl d2_RunBonusAmountDialog(void)
                     0x140, *(unsigned char *) &gm_ActiveTownIndex))
         return 0;
 
-    edi = d2_LoadForm(0, 0, (int) &g_68d704);
+    edi = d2_LoadForm(0, 0, (int) &str_misc_Messagebox);
     v = io_AppendText(0x4141, *(unsigned char *) &gm_ActiveTownIndex);
     esi = d2_GetWindowListItem(edi, 0, v);
     v = gm_AccumulateTyped2((int *) &gm_EntitySlotTable + gm_LocalPlayerSlot * 135);

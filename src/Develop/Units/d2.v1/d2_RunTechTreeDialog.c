@@ -17,10 +17,10 @@ typedef struct {
 extern char* lpObjektePROT;
 extern char* d2_VisitedBuilding;
 extern int d2_InteriorBuilding;
-extern int g_7746f8;
+extern int d2_HudTreasuryCitySlot;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int gm_DifficultyLevel;
-extern int g_85ab60;
+extern int d2_DependencyNodeCount;
 extern int io_RightButtonReleased;
 extern char* gm_CityEntity;
 extern unsigned char gm_ActiveTownIndex;
@@ -109,12 +109,12 @@ void __cdecl d2_RunTechTreeDialog(char* a0, int a1)
 		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == h)
 			d2_ShowTechTreeEffects(a0);
 		if (d2_DialogButtonAction >= 0xdf && d2_DialogButtonAction <= 0x3bb) {
-			for (i = 0; i < g_85ab60; i++) {
+			for (i = 0; i < d2_DependencyNodeCount; i++) {
 				p = &g_7f3f24[i * 0x34];
 				if (*(int*) p != -1 && d2_CurrentElementId == *(int*) p)
 					break;
 			}
-			if (i < g_85ab60) {
+			if (i < d2_DependencyNodeCount) {
 				sel = d2_DialogButtonAction - 0xdf;
 				memset(msg, 0, sizeof msg);
 				if (!d2_DispatchTutorialEvent(0x2b, (int) a0, 0, sel)) continue; {
@@ -220,7 +220,7 @@ tail:
 		d2_UpdateDependencyDiagram(a0, (void *) q);
 	}
 	d2_CloseDependencyDiagram();
-	g_7746f8 = 0;
+	d2_HudTreasuryCitySlot = 0;
 	if (a0 == d2_VisitedBuilding)
 		d2_DispatchTutorialInput(0x11, (int) a0, 1, a1);
 }

@@ -42,7 +42,9 @@ struct msg {
 
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char* g_f8f080;
+#ifndef REBREW_GOLD
+extern char* d2_Controls;
+#endif
 extern char s_6ace6c[];
 extern char s_679060[];
 extern char s_68be7c[];
@@ -81,8 +83,8 @@ int __cdecl d2_RunStudiumDialog(int unused, unsigned short* p)
 	d2_SetForm(dlg, 2);
 	for (i = 0; i < 3; i++) {
 		ids[i] = d2_AddElementToWindow(0x14, i * 0x5a + 10, 0x4c6, d2_CurrentWindowId);
-		((Slot*)g_f8f080)[ids[i]].shown = 1;
-		((Slot*)g_f8f080)[ids[i]].style = 3;
+		((Slot*)d2_Controls)[ids[i]].shown = 1;
+		((Slot*)d2_Controls)[ids[i]].style = 3;
 		io_FormatTextBuffer(text, s_679060, ((Player*)gm_TownTable)[i + 1].name);
 		d2_ShowTxt(0xbe, i * 0x5a + 10, text, d2_CurrentWindowId);
 		io_FormatTextBuffer(text, s_679060, shares[i].kind + 0x16b7);

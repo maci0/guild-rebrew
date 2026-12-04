@@ -4,7 +4,7 @@
 extern char s_6a5b84[];
 extern char s_6a5b8c[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_662948;
+extern float flt_0_8;
 extern float g_6640b4;
 extern char* lpGebaeudePROT;
 extern char* lpGebaeudeINST;
@@ -185,7 +185,7 @@ void __cdecl he_RunPlagueEvent(char* ev)
 				goto after_scan;
 			}
 			f = gm_RandomFloat01Squared();
-			if (f > g_662948) {
+			if (f > flt_0_8) {
 				f = 1.0f;
 			}
 			f = f * nent;

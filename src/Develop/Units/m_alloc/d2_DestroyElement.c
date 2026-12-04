@@ -4,9 +4,11 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include "Develop/Units/d2.v1/control_kinds.h"
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern void** d2_ZOrderStack;
-extern int g_772528;
+extern int d2_MaxAllocatedElementId;
 extern UI_FIELD* tp_d2_SelectedControl;
 extern UI_FIELD g_102d140[];
 
@@ -103,8 +105,8 @@ void __cdecl d2_DestroyElement(int id)
 			break;
 		}
 	}
-	if (id == g_772528) {
-		g_772528 = id - 1;
+	if (id == d2_MaxAllocatedElementId) {
+		d2_MaxAllocatedElementId = id - 1;
 	}
 	memset((char*) &((D2_CONTROL_TL*) d2_Controls)[id], 0, 0x2f4);
 	*(int*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[id]) = id;

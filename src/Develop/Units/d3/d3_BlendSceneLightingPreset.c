@@ -7,14 +7,14 @@ extern float flt_0_0;
 extern float flt_1_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern VECTOR3 d3_SceneLightingVec;
-extern Pal_1041d20 g_1041d20[6];
+extern Pal_1041d20 d3_ActiveFogPalette[6];
 typedef struct {
 	VECTOR3 a;
 	VECTOR3 b;
 	Pal_1041d20 pal[6];
 } Slot445f50;
 
-extern char g_1041d80[];
+extern char d3_CurrentLightingPreset[];
 
 void __cdecl d3_VisitSceneObjects(int a, int b, int c, void* cb, void* q);
 void __cdecl UpdateSceneLighting(int a);
@@ -45,25 +45,25 @@ char __cdecl d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale
 	if (scale != flt_1_0)
 		d3_VisitSceneObjects(d3_ActiveScene, 0, 8, (void*) d3_ScaleNodeIntensityCallback, &scale);
 	n = (slot + 1) % 7;
-	c[0] = ((D3_SCENE_SLOT*)g_1041d80)[n].a.x - ((D3_SCENE_SLOT*)g_1041d80)[slot].a.x;
-	c[1] = ((D3_SCENE_SLOT*)g_1041d80)[n].a.y - ((D3_SCENE_SLOT*)g_1041d80)[slot].a.y;
-	c[2] = ((D3_SCENE_SLOT*)g_1041d80)[n].a.z - ((D3_SCENE_SLOT*)g_1041d80)[slot].a.z;
-	d3_SceneAmbientColor.x = c[0] * t + ((D3_SCENE_SLOT*)g_1041d80)[slot].a.x;
-	d3_SceneAmbientColor.y = c[1] * t + ((D3_SCENE_SLOT*)g_1041d80)[slot].a.y;
-	d3_SceneAmbientColor.z = c[2] * t + ((D3_SCENE_SLOT*)g_1041d80)[slot].a.z;
+	c[0] = ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[n].a.x - ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[slot].a.x;
+	c[1] = ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[n].a.y - ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[slot].a.y;
+	c[2] = ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[n].a.z - ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[slot].a.z;
+	d3_SceneAmbientColor.x = c[0] * t + ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[slot].a.x;
+	d3_SceneAmbientColor.y = c[1] * t + ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[slot].a.y;
+	d3_SceneAmbientColor.z = c[2] * t + ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[slot].a.z;
 	d3_SceneAmbientColor.x *= scale;
 	d3_SceneAmbientColor.y *= scale;
 	d3_SceneAmbientColor.z *= scale;
-	c[0] = ((D3_SCENE_SLOT*)g_1041d80)[n].b.x - ((D3_SCENE_SLOT*)g_1041d80)[slot].b.x;
-	c[1] = ((D3_SCENE_SLOT*)g_1041d80)[n].b.y - ((D3_SCENE_SLOT*)g_1041d80)[slot].b.y;
-	c[2] = ((D3_SCENE_SLOT*)g_1041d80)[n].b.z - ((D3_SCENE_SLOT*)g_1041d80)[slot].b.z;
-	d3_SceneLightingVec.x = c[0] * t + ((D3_SCENE_SLOT*)g_1041d80)[slot].b.x;
-	d3_SceneLightingVec.y = c[1] * t + ((D3_SCENE_SLOT*)g_1041d80)[slot].b.y;
-	d3_SceneLightingVec.z = c[2] * t + ((D3_SCENE_SLOT*)g_1041d80)[slot].b.z;
+	c[0] = ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[n].b.x - ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[slot].b.x;
+	c[1] = ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[n].b.y - ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[slot].b.y;
+	c[2] = ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[n].b.z - ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[slot].b.z;
+	d3_SceneLightingVec.x = c[0] * t + ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[slot].b.x;
+	d3_SceneLightingVec.y = c[1] * t + ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[slot].b.y;
+	d3_SceneLightingVec.z = c[2] * t + ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[slot].b.z;
 	inv = flt_1_0 - t;
-	pc = (Pal_1041d20*)((D3_SCENE_SLOT*)g_1041d80)[slot].pal;
-	pn = (Pal_1041d20*)((D3_SCENE_SLOT*)g_1041d80)[n].pal;
-	for (dst = g_1041d20; dst < g_1041d20 + 6; dst++) {
+	pc = (Pal_1041d20*)((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[slot].pal;
+	pn = (Pal_1041d20*)((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[n].pal;
+	for (dst = d3_ActiveFogPalette; dst < d3_ActiveFogPalette + 6; dst++) {
 		((unsigned char*) &dst->color)[2] = (int) (((unsigned char*) &pc->color)[2] * inv + ((unsigned char*) &pn->color)[2] * t);
 		((unsigned char*) &dst->color)[1] = (int) (((unsigned char*) &pn->color)[1] * t + ((unsigned char*) &pc->color)[1] * inv);
 		((unsigned char*) &dst->color)[0] = (int) (((unsigned char*) &pc->color)[0] * inv + ((unsigned char*) &pn->color)[0] * t);
@@ -74,12 +74,12 @@ char __cdecl d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale
 	}
 	UpdateSceneLighting(updateLighting);
 	*(int*) 0x67a95c = slot;
-	if (g_6b89c0 != 0) {
-		*((unsigned char*) (g_6b89c0 + 0x0a)) =
+	if (d3_ActiveSky != 0) {
+		*((unsigned char*) (d3_ActiveSky + 0x0a)) =
 			(int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 2] * inv + ((unsigned char*) d3_SceneLightingColors)[n * 4 + 2] * t);
-		*((unsigned char*) (g_6b89c0 + 0x09)) =
+		*((unsigned char*) (d3_ActiveSky + 0x09)) =
 			(int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 1] * inv + ((unsigned char*) d3_SceneLightingColors)[n * 4 + 1] * t);
-		*((unsigned char*) (g_6b89c0 + 0x08)) =
+		*((unsigned char*) (d3_ActiveSky + 0x08)) =
 			(int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 0] * inv + ((unsigned char*) d3_SceneLightingColors)[n * 4 + 0] * t);
 	}
 	return 1;

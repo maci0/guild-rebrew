@@ -2,8 +2,8 @@
 #include <string.h>
 
 int hst_HistoryTextBase = 0xffffffff;
-extern char g_6808b0[]; /* hst_ParseText_Fake_1st_Pass() failed: Syntax Error in Label %i */
-extern char g_6808f0[]; /* hst_ParseText_Fake_1st_Pass() failed: Label %i is too long */
+extern char str_hst_ParseText_Fake_1st_Pass_failed_Syntax_Er[]; /* hst_ParseText_Fake_1st_Pass() failed: Syntax Error in Label %i */
+extern char str_hst_ParseText_Fake_1st_Pass_failed_Label_i_i[]; /* hst_ParseText_Fake_1st_Pass() failed: Label %i is too long */
 
 int __cdecl sprintf(char*, const char*, ...);
 
@@ -22,7 +22,7 @@ int __cdecl hst_ParseText_Fake_1st_Pass(char* out, int id)
 
 	open = 0;
 	hash = 0;
-	if (g_1052de0 == 0) {
+	if (hst_CommandlineErrorFlag == 0) {
 		return 0;
 	}
 	fill_len = sizeof(buf);
@@ -50,7 +50,7 @@ int __cdecl hst_ParseText_Fake_1st_Pass(char* out, int id)
 			return 0;
 		}
 		if (strlen(p) > 0x17c0) {
-			sprintf(msg, g_6808f0, id);
+			sprintf(msg, str_hst_ParseText_Fake_1st_Pass_failed_Label_i_i, id);
 			return 0;
 		}
 		strncpy(buf, p, 0x17c0);
@@ -61,21 +61,21 @@ int __cdecl hst_ParseText_Fake_1st_Pass(char* out, int id)
 	while (*p != 0) {
 		if (*p == '[') {
 			if (open != 0) {
-				sprintf(msg, g_6808b0, id - hst_HistoryTextBase);
+				sprintf(msg, str_hst_ParseText_Fake_1st_Pass_failed_Syntax_Er, id - hst_HistoryTextBase);
 				return 0;
 			}
 			open = p;
 			p++;
 		} else if (*p == '#') {
 			if (open == 0 || hash != 0) {
-				sprintf(msg, g_6808b0, id - hst_HistoryTextBase);
+				sprintf(msg, str_hst_ParseText_Fake_1st_Pass_failed_Syntax_Er, id - hst_HistoryTextBase);
 				return 0;
 			}
 			hash = p;
 			p++;
 		} else if (*p == ']') {
 			if (open == 0 || hash == 0) {
-				sprintf(msg, g_6808b0, id - hst_HistoryTextBase);
+				sprintf(msg, str_hst_ParseText_Fake_1st_Pass_failed_Syntax_Er, id - hst_HistoryTextBase);
 				return 0;
 			}
 			memmove(p, p + 1, strlen(p + 1) + 1);
@@ -88,7 +88,7 @@ int __cdecl hst_ParseText_Fake_1st_Pass(char* out, int id)
 		}
 	}
 	if (open != 0 || hash != 0) {
-		sprintf(msg, g_6808b0, id - hst_HistoryTextBase);
+		sprintf(msg, str_hst_ParseText_Fake_1st_Pass_failed_Syntax_Er, id - hst_HistoryTextBase);
 		return 0;
 	}
 	sprintf(out, "%s", buf);

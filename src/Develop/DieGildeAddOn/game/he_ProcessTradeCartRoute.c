@@ -8,8 +8,8 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern int gm_GameTime;
 extern int cm_PacketDeltaBase;
-extern float g_665ee8;
-extern void* g_7749f0;
+extern float flt_0_008;
+extern void* he_TradeCartSearchList;
 
 extern char* __cdecl gm_ResolveParentEntity(void* record);
 extern int __cdecl gm_RandomMod(int range);
@@ -88,7 +88,7 @@ void __cdecl he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 		job.f64 = 5;
 		job.f84 = 0;
 		job.f5c = 100 - (unsigned char) rec->f_12.c;
-		price = eval_ObjektPreis2Credits(rec->type.u16, 100) * g_665ee8;
+		price = eval_ObjektPreis2Credits(rec->type.u16, 100) * flt_0_008;
 		value = (price * (float) (100 - (unsigned char) rec->f_12.c));
 		cm_RequestMoveCredits(-1, ((ENTITY_SLOT*) entity)->entity_id.u32, gm_ActiveTownIndex, value);
 		cm_SendCopyEntityData((int) &job);
@@ -114,7 +114,7 @@ void __cdecl he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 		}
 		if (ch_IsEntityNearBuildingDoor(rec, entry) != 0
 			&& (gm_IsWarehouse(entry) == 0
-				|| rec->f_6.s32 == *(int*) ((char*) g_7749f0 + 1))) {
+				|| rec->f_6.s32 == *(int*) ((char*) he_TradeCartSearchList + 1))) {
 			int next_idx;
 			next = rt_CountRoutePoints(rec->f_29.u32);
 			next_idx = rec->f_2d.s32 + 1;
@@ -146,7 +146,7 @@ void __cdecl he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 }
 
 extern char gm_InWorldHud;
-extern void* g_7749f0;
+extern void* he_TradeCartSearchList;
 extern int __cdecl cm_GetCommandStatus(int);
 extern void __cdecl he_FreeAction(char*);
 extern void* __cdecl gm_StartFilteredEntitySearch(int, ...);
@@ -171,7 +171,7 @@ void __cdecl he_RunRouteSupervisor(char* h)
 	if (phase >= -2) {
 		if (phase >= 0) {
 			if (phase == 0) {
-				g_7749f0 = gm_StartFilteredEntitySearch(1, 0, 0x44);
+				he_TradeCartSearchList = gm_StartFilteredEntitySearch(1, 0, 0x44);
 				e = gm_QueryEntities(0, 2, 7, 4, 0x1d);
 				if (e) {
 					do {

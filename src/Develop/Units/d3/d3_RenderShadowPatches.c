@@ -36,9 +36,9 @@ struct Device {
 	DeviceVtbl* vtbl;
 };
 
-extern unsigned char g_6b89bc;
-extern char* g_6b86ec;
-extern char* g_1041d00;
+extern unsigned char d3_ShadowFormatHasAlpha;
+extern char* d3_VisibleObjectListHead;
+extern char* d3_CulledObjectListHead;
 
 Mat* __stdcall fcn_005ec410(Mat*, float, float, float);
 Mat* __stdcall fcn_005eb970(Mat*, Mat*, Mat*);
@@ -58,21 +58,21 @@ void __cdecl d3_RenderShadowPatches(Ent* n)
 	((Device*)d3_Direct3DDevice8)->vtbl->SetTransform((d3_Direct3DDevice8), 0x100, &m);
 	((Device*)d3_Direct3DDevice8)->vtbl->SetVertexShader((d3_Direct3DDevice8), 0x142);
 	d3_SetRenderMaterialState(0x7f, 0, 0, 1, 0);
-	if (!(*(char *)&g_6b89bc)) {
+	if (!(*(char *)&d3_ShadowFormatHasAlpha)) {
 		((Device*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x13, 1);
 		((Device*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x14, 4);
 	}
-	for (e = ((Ent*)g_6b86ec); e != 0; e = e->next) {
+	for (e = ((Ent*)d3_VisibleObjectListHead); e != 0; e = e->next) {
 		if (e->flags & 0x80) {
 			d3_DrawObjectShadowPatches(e);
 		}
 	}
-	for (e = ((Ent*)g_1041d00); e != 0; e = e->next) {
+	for (e = ((Ent*)d3_CulledObjectListHead); e != 0; e = e->next) {
 		if (e->flags & 0x80) {
 			d3_DrawObjectShadowPatches(e);
 		}
 	}
-	if (!(*(char *)&g_6b89bc)) {
+	if (!(*(char *)&d3_ShadowFormatHasAlpha)) {
 		((Device*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x13, 5);
 		((Device*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x14, 6);
 	}

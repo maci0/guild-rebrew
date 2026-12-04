@@ -7,7 +7,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern int gm_GameTime;
-extern char g_7749e8;
+extern char d2_UiActionModalActive;
 extern int tp_d2_ActiveHudSlot;
 
 int __cdecl d2_CreateActionPopupSlot(char*, short, short, char*, int);
@@ -56,18 +56,18 @@ void __cdecl d2_ShowTitleAward(char* o)
 			((HE_ACTION_RECORD*) o)->f_70 = 0;
 			return;
 		}
-		if (g_100f884 != *(int*) (id + 8) && g_7749e8 == 0)
+		if (he_ActivePromptActorId != *(int*) (id + 8) && d2_UiActionModalActive == 0)
 			return;
 		if (d2_DialogButtonAction == 2) {
 			d2_CloseActionPopup(o);
 			he_FreeAction(o);
 			return;
 		}
-		if (g_7749e8 == 0)
+		if (d2_UiActionModalActive == 0)
 			return;
 		if (tp_d2_ActiveHudSlot != id)
 			return;
-		g_7749e8 = 0;
+		d2_UiActionModalActive = 0;
 		d2_CloseActionPopup(o);
 		he_FreeAction(o);
 		return;

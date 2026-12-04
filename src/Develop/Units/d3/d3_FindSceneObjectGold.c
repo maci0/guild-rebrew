@@ -22,7 +22,7 @@ char* __cdecl d3_FindSceneObjectGold(char* o, int flags, char* ptr, char* name)
 		saved = *(int*) (o + 0x1f0);
 		*(int*) (o + 0x1f0) = 0;
 	}
-	d3_VisitSceneObjectsUntilStopped((int) g_5fb5b0, o, flags | 0x200, d3_MatchSceneObjectCallback, st);
+	d3_VisitSceneObjectsUntilStopped((int) d3_ActiveScene, o, flags | 0x200, d3_MatchSceneObjectCallback, st);
 	if (o != 0) {
 		*(int*) (o + 0x1f0) = saved;
 	}

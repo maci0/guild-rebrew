@@ -89,7 +89,7 @@ void __cdecl he_RunEvent0x84Rumors();
 void __cdecl he_StartEvent0x85();
 void __cdecl he_RunEvent0x85();
 void __cdecl he_StartTradeCartRoutes();
-extern char g_77e020[];
+extern char he_RumorMessageOrder[];
 extern char s_6a6510[];
 extern char s_6a6ed8[];
 extern char s_6a6ed0[];
@@ -281,6 +281,6 @@ unsigned int __cdecl he_RegisterActionHandlers(void)
 	if (he_RegisterHandler(0xa6, (int) he_StartTradeCartRoutes, (int) he_RunRouteSupervisor)) {
 		return 1;
 	}
-	gm_GenerateShuffledIndices(0x1a, (int) &g_77e020);
+	gm_GenerateShuffledIndices(0x1a, (int) &he_RumorMessageOrder);
 	return 0;
 }

@@ -37,7 +37,7 @@ typedef struct Bank {
 // SIZE 0x35
 
 extern char s_67d8bc[];
-extern char g_100eb80[];
+extern char shp_ActivePalette[];
 
 
 /* d2_SetShapeBankPalette must stay in this file: msvc6's same-TU callee analysis sees
@@ -57,7 +57,7 @@ int __cdecl d2_AppendShapeToBank(Shape* shape, Bank* bank)
 		bank->ver = 1;
 		bank->type = shape->type;
 		if (!bank->type) {
-			d2_SetShapeBankPalette((char*) bank, g_100eb80);
+			d2_SetShapeBankPalette((char*) bank, shp_ActivePalette);
 		}
 	}
 	if (bank->type != shape->type) {

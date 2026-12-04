@@ -3,7 +3,7 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/cm_change_player_he_cmd.h"
-extern char g_68b2d8[];
+extern char str_cm_ExChangePlayerHe_invalid_sp_id[];
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 #include "Develop/Units/Error/error_message.h"
@@ -16,7 +16,7 @@ int __cdecl cm_ExChangePlayerHe(CM_CHANGE_PLAYER_HE_CMD* x, char* out)
 
 	e = gm_LookupEntityRecordById(x->f_10);
 	if (e == 0)
-		ReportClientMessage(g_68b2d8);
+		ReportClientMessage(str_cm_ExChangePlayerHe_invalid_sp_id);
 	if (e->entity_index.u16 != 0xffff)
 		he_AssignActionSlot(e->home_building.s32, x->f_14, e->entity_index.u16, 0);
 	if (out != 0) {

@@ -1,7 +1,9 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 
+#ifdef REBREW_GOLD
 extern GOLD_GUI_WINDOW d2_Windows[0x60];
+#endif
 
 /* ADDRESS: GOLD 0x0046cd90 */
 void __cdecl d2_MoveElement(short x, short y, int id)
@@ -16,7 +18,7 @@ void __cdecl d2_MoveElement(short x, short y, int id)
 	int i;
 	int child;
 
-	rec = &g_00f8f080[id];
+	rec = &d2_Controls[id];
 	kind = rec->kind;
 	rec->x = x;
 	rec->y = y;
@@ -24,9 +26,9 @@ void __cdecl d2_MoveElement(short x, short y, int id)
 	*((char*) rec + 0x6d) = 8;
 	if (kind != 0x40) {
 		rec->f22 = 0;
-		rec->f24 = g_00fb9070;
+		rec->f24 = d2_ScreenHeight;
 		rec->f1e = 0;
-		rec->f20 = g_00fb9072;
+		rec->f20 = d2_ViewportWidth;
 	} else {
 		rec->f22 = y;
 		rec->f24 = rec->f16 + y;
@@ -38,10 +40,10 @@ void __cdecl d2_MoveElement(short x, short y, int id)
 		rec->f22 = box->y > rec->f22 ? box->y : rec->f22;
 		h = box->height + box->y;
 		rec->f24 = h < rec->f24 ? h : rec->f24;
-		rec->f24 = rec->f24 < g_00fb9070 ? rec->f24 : g_00fb9070;
+		rec->f24 = rec->f24 < d2_ScreenHeight ? rec->f24 : d2_ScreenHeight;
 		rec->f1e = box->x > rec->f1e ? box->x : rec->f1e;
 		rec->f20 = (box->x + box->width) < rec->f20 ? (box->x + box->width) : rec->f20;
-		rec->f20 = rec->f20 < g_00fb9072 ? rec->f20 : g_00fb9072;
+		rec->f20 = rec->f20 < d2_ViewportWidth ? rec->f20 : d2_ViewportWidth;
 	}
 	switch (kind) {
 	case 4:
@@ -54,17 +56,17 @@ void __cdecl d2_MoveElement(short x, short y, int id)
 		old_y = win->y;
 		win->y = y;
 		win->x = x;
-		if (rec->f20 > g_00fb9072) {
-			rec->f20 = g_00fb9072;
+		if (rec->f20 > d2_ViewportWidth) {
+			rec->f20 = d2_ViewportWidth;
 		}
-		if (rec->f24 > g_00fb9070) {
-			rec->f24 = g_00fb9070;
+		if (rec->f24 > d2_ScreenHeight) {
+			rec->f24 = d2_ScreenHeight;
 		}
 		for (i = 0; i < win->count; i++) {
 			child = win->list[i];
 			d2_MoveElement(
-				(g_00f8f080[child].x - old_x + win->x),
-				(g_00f8f080[child].y - old_y + win->y),
+				(d2_Controls[child].x - old_x + win->x),
+				(d2_Controls[child].y - old_y + win->y),
 				child);
 		}
 		return;

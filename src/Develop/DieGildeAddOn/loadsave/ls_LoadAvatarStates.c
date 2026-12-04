@@ -5,8 +5,8 @@
 
 #include "Develop/DieGildeAddOn/game/g_68e020.h"
 
-extern char g_68fedc[];
-extern char g_68fea0[];
+extern char str_Inconsistent_Avatar_count_fmt[];
+extern char str_Avatar_not_found_in_savegame[];
 
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
@@ -28,10 +28,10 @@ int __cdecl ls_LoadAvatarStates(void* file)
 		return 0;
 	}
 	if (n != 32) {
-		sprintf(buf, g_68fedc, 32, n);
+		sprintf(buf, str_Inconsistent_Avatar_count_fmt, 32, n);
 	}
 	for (k = 0; k < 32; k++) {
-		g_68e020[k].state = 0xff;
+		gm_PresetCharacterSlots[k].state = 0xff;
 	}
 	for (i = 0; i < n; i++) {
 		if (!ls_ReadVfsDataChecked(&key, 4, 1, file)) {
@@ -41,8 +41,8 @@ int __cdecl ls_LoadAvatarStates(void* file)
 			return 0;
 		}
 		for (k = 0; k < 32; k++) {
-			if (g_68e020[k].key == key) {
-				g_68e020[k].state = val;
+			if (gm_PresetCharacterSlots[k].key == key) {
+				gm_PresetCharacterSlots[k].state = val;
 				goto next;
 			}
 		}
@@ -52,13 +52,13 @@ int __cdecl ls_LoadAvatarStates(void* file)
 		fc[4] = 0;
 		fc[1] = ((unsigned int) key >> 16);
 		fc[0] = ((unsigned int) key >> 24);
-		sprintf(buf, g_68fea0, fc);
+		sprintf(buf, str_Avatar_not_found_in_savegame, fc);
 next:;
 	}
 	for (k = 0; k < 32; k++) {
-		if (g_68e020[k].state == 0xff) {
-			sprintf(buf, g_68fea0, g_68e020[k].name);
-			g_68e020[k].state = 0;
+		if (gm_PresetCharacterSlots[k].state == 0xff) {
+			sprintf(buf, str_Avatar_not_found_in_savegame, gm_PresetCharacterSlots[k].name);
+			gm_PresetCharacterSlots[k].state = 0;
 		}
 	}
 	return 1;

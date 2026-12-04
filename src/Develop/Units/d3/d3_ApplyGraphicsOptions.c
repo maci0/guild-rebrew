@@ -20,23 +20,23 @@ extern int d3_GfxDetails;
 extern unsigned char g_776665;
 extern unsigned char g_776666;
 extern unsigned char g_776667;
-extern unsigned char g_776668;
-extern unsigned char g_776669;
-extern unsigned char g_77666b;
-extern int g_77666c;
-extern float g_776670[3];
-extern float g_77667c;
-extern float g_776680[3];
-extern float g_77668c;
-extern float g_776690[3];
-extern float g_77669c;
+extern unsigned char d3_OptFloorMipmapping;
+extern unsigned char d3_OptCameraLimits;
+extern unsigned char d3_OptCharacterDetail;
+extern int d3_FogDensitySetting;
+extern float io_OptGfxOffsetChannels[3];
+extern float io_OptGfxOffsetMaster;
+extern float io_OptGfxScaleChannels[3];
+extern float io_OptGfxScaleMaster;
+extern float io_OptGfxGammaChannels[3];
+extern float io_OptGfxGammaMaster;
 extern unsigned char ch_DefaultMirrorFlag;
 extern int g_104336c;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_67a964;
+extern float d3_FogDistanceScale;
 extern char d3_Universes[];
-extern float g_774694;
-extern unsigned char g_6b8304;
+extern float d3_CameraPitchFraction;
+extern unsigned char d3_FloorMipmapEnabled;
 
 void __cdecl d3_UpdateSceneDetailLevel(int, int);
 void __cdecl d3_SelectSceneContext(int, int);
@@ -61,7 +61,7 @@ void __cdecl d3_ApplyGraphicsOptions(void)
 	float s;
 
 	depth = 0;
-	width = (*(int*)&g_104061c);
+	width = (*(int*)&d3_ShadowTextureSize);
 	hi = 0;
 	if (g_776667 == 0) {
 		hi = g_776667;
@@ -89,23 +89,23 @@ void __cdecl d3_ApplyGraphicsOptions(void)
 		d3_ReloadSceneResources(0x40, 3, 0);
 		d3_SelectSceneContext(saved, 0);
 	}
-	d3_ConfigureSceneRenderQuality(g_776668, 0, 2 - g_776665, hi * width, 0);
+	d3_ConfigureSceneRenderQuality(d3_OptFloorMipmapping, 0, 2 - g_776665, hi * width, 0);
 	if ((*(int*)&d2_VisitedBuilding) == 0 && (*(int*)&d2_InteriorBuilding) == 0) {
-		g_67a964 = (1.0 - (g_77666c & 0xff) * 0.01);
+		d3_FogDistanceScale = (1.0 - (d3_FogDensitySetting & 0xff) * 0.01);
 	}
 	for (i = 0; i < 768; i++) {
 		if (((Node**)ch_CharacterSlots)[i] != 0 && ((Node**)ch_CharacterSlots)[i]->owner == &(*d3_Universes)) {
 			((Node**)ch_CharacterSlots)[i]->flags->mirror = ch_DefaultMirrorFlag;
 		}
 	}
-	ch_SetLowPolyMode(g_77666b);
-	(*(CameraPreset*)&g_6a2558) = g_6a2528[g_776669];
-	(*(CameraPreset*)&g_6a2560) = g_6a2540[g_776669];
+	ch_SetLowPolyMode(d3_OptCharacterDetail);
+	(*(CameraPreset*)&d3_CameraMinHeight) = d3_CameraPosPresets[d3_OptCameraLimits];
+	(*(CameraPreset*)&d3_CameraMaxHeight) = d3_CameraDirPresets[d3_OptCameraLimits];
 	if ((*(unsigned char*)&gm_InWorldHud)) {
-		d3_SetCameraHeightFraction((*(int*)&g_774694));
+		d3_SetCameraHeightFraction((*(int*)&d3_CameraPitchFraction));
 	}
-	if (g_6b8304 != g_776668) {
-		d3_SetFloorMipmapping(g_776668);
+	if (d3_FloorMipmapEnabled != d3_OptFloorMipmapping) {
+		d3_SetFloorMipmapping(d3_OptFloorMipmapping);
 	}
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
@@ -116,11 +116,11 @@ void __cdecl d3_ApplyGraphicsOptions(void)
 		d3_SetHighlightMode(1);
 	}
 	d3_SelectSceneContext(saved, 1);
-	s = (g_77667c + 0.5f) * 0.5f;
+	s = (io_OptGfxOffsetMaster + 0.5f) * 0.5f;
 	for (i = 0; i < 3; i++) {
-		a[i] = s + g_776670[i] - 0.5f;
-		b[i] = g_77668c * g_776680[i];
-		c[i] = g_77669c * g_776690[i];
+		a[i] = s + io_OptGfxOffsetChannels[i] - 0.5f;
+		b[i] = io_OptGfxScaleMaster * io_OptGfxScaleChannels[i];
+		c[i] = io_OptGfxGammaMaster * io_OptGfxGammaChannels[i];
 	}
 	d3_SetGammaParams(a, b, c);
 }

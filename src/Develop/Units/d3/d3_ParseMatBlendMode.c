@@ -1,6 +1,6 @@
 #include <string.h>
 
-extern char g_662d1c[];
+extern char str_dquote[];
 
 
 /* ADDRESS: GOLDTL 0x0044d080 */
@@ -9,7 +9,7 @@ void __cdecl d3_ParseMatBlendMode(int a1, int* o)
 {
 	char* s;
 
-	s = strtok(0, g_662d1c);
+	s = strtok(0, str_dquote);
 	*((char*) o[4] + o[2] * 0xe0 + 0xc0) = 0;
 	if (strcmp(s, "MIX") == 0) {
 		*((char*) o[4] + o[2] * 0xe0 + 0xc0) = 1;

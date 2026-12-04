@@ -110,21 +110,21 @@ int __cdecl d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 		f->max = 0x20;
 	}
 	if (flags & 0x30) {
-		*(int*) ((char*) &g_00f8f080[id] + 0x68) = 1;
+		*(int*) ((char*) &d2_Controls[id] + 0x68) = 1;
 	}
-	*(int*) ((char*) &g_00f8f080[id] + 0x18) = 0x41;
-	*(short*) ((char*) &g_00f8f080[id] + 0x10) = f->x;
-	*(short*) ((char*) &g_00f8f080[id] + 0x12) = f->y;
-	*(short*) ((char*) &g_00f8f080[id] + 0x14) = f->w;
-	*(short*) ((char*) &g_00f8f080[id] + 0x16) = f->h;
-	*(int*) ((char*) &g_00f8f080[id] + 0x08) = 0;
-	*(int*) ((char*) &g_00f8f080[id] + 0x78) = f->idx;
-	*(short*) ((char*) &g_00f8f080[id] + 0x1c) = 2;
-	*(short*) ((char*) &g_00f8f080[id] + 0x22) = f->y;
-	*(short*) ((char*) &g_00f8f080[id] + 0x1e) = f->x;
-	*(short*) ((char*) &g_00f8f080[id] + 0x20) = (f->x + f->w);
-	*(short*) ((char*) &g_00f8f080[id] + 0x24) = (f->y + f->h);
-	*(int*) ((char*) &g_00f8f080[id] + 0x0c) = (int) f;
+	*(int*) ((char*) &d2_Controls[id] + 0x18) = 0x41;
+	*(short*) ((char*) &d2_Controls[id] + 0x10) = f->x;
+	*(short*) ((char*) &d2_Controls[id] + 0x12) = f->y;
+	*(short*) ((char*) &d2_Controls[id] + 0x14) = f->w;
+	*(short*) ((char*) &d2_Controls[id] + 0x16) = f->h;
+	*(int*) ((char*) &d2_Controls[id] + 0x08) = 0;
+	*(int*) ((char*) &d2_Controls[id] + 0x78) = f->idx;
+	*(short*) ((char*) &d2_Controls[id] + 0x1c) = 2;
+	*(short*) ((char*) &d2_Controls[id] + 0x22) = f->y;
+	*(short*) ((char*) &d2_Controls[id] + 0x1e) = f->x;
+	*(short*) ((char*) &d2_Controls[id] + 0x20) = (f->x + f->w);
+	*(short*) ((char*) &d2_Controls[id] + 0x24) = (f->y + f->h);
+	*(int*) ((char*) &d2_Controls[id] + 0x0c) = (int) f;
 	f->ent = id;
 	return id;
 #else

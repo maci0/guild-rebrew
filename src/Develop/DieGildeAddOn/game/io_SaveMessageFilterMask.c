@@ -1,7 +1,7 @@
 
 
 
-extern int g_7749f4;
+extern int main_MessageFilterMask;
 extern char g_77df20[];
 
 int __cdecl sprintf(char*, const char*, ...);
@@ -12,6 +12,6 @@ void __cdecl io_SaveMessageFilterMask(void)
 {
 	char buf[12];
 
-	sprintf(buf, "%d", g_7749f4);
+	sprintf(buf, "%d", main_MessageFilterMask);
 	WritePrivateProfileStringA("Game", "message_filter_mask", buf, g_77df20);
 }

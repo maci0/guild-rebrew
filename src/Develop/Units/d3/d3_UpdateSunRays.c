@@ -105,14 +105,14 @@ void __cdecl d3_UpdateSunRays(char* object)
 	}
 }
 #else
-extern int g_6b5cfc;
+extern int SonnenstrahlenAktiv;
 extern float flt_1;
 extern float flt_0_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_662a7c;
-extern float g_662b28;
-extern double g_662958;
-extern double g_662b38;
+extern float flt_128_0;
+extern float flt_0_002;
+extern double dbl_two_pi;
+extern double dbl_0_01f;
 extern double dbl_1_0;
 D3_OBJECT_VIEW_TL* __cdecl d3_FindSceneObject(char*, int, char*, char*);
 void __cdecl d3_DestroySunRayObject(char*);
@@ -156,27 +156,27 @@ void __cdecl d3_UpdateSunRays(char* obj)
 	{
 		char* camera;
 		camera = d3_ActiveCamera;
-		a = fmod(*(float*) (obj + 0x88) - *(float*) (camera + 0x88), g_662958);
+		a = fmod(*(float*) (obj + 0x88) - *(float*) (camera + 0x88), dbl_two_pi);
 		if (a < flt_0_0) {
 			a += 6.2831855f;
 		}
-		a = fmod(a, g_662958);
-		if (a > g_6628fc) {
-			a = g_6628fc - (a - g_6628fc);
+		a = fmod(a, dbl_two_pi);
+		if (a > flt_pi) {
+			a = flt_pi - (a - flt_pi);
 		}
 		x = d3_Smoothstep(1.0995574f, 3.1415927f, a);
-		a = fmod(*(float*) (camera + 0x84), g_662958);
-		result = d3_Smoothstep(-1.1780972f, 0.0f, fmod(a, g_662958));
+		a = fmod(*(float*) (camera + 0x84), dbl_two_pi);
+		result = d3_Smoothstep(-1.1780972f, 0.0f, fmod(a, dbl_two_pi));
 	}
-	if (g_6b5cfc == 1) {
-		a = (((double) (unsigned int) gm_GameTicks - SonnenstrahlenStartZeit) * g_662b28);
+	if (SonnenstrahlenAktiv == 1) {
+		a = (((double) (unsigned int) gm_GameTicks - SonnenstrahlenStartZeit) * flt_0_002);
 		if (a >= dbl_1_0) {
-			g_6b5cfc = 0;
+			SonnenstrahlenAktiv = 0;
 		}
-	} else if (g_6b5cfc == -1) {
-		a = flt_1 - (float) (((double) (unsigned int) gm_GameTicks - SonnenstrahlenStartZeit) * g_662b28);
+	} else if (SonnenstrahlenAktiv == -1) {
+		a = flt_1 - (float) (((double) (unsigned int) gm_GameTicks - SonnenstrahlenStartZeit) * flt_0_002);
 		if (a <= 0.0) {
-			g_6b5cfc = 0;
+			SonnenstrahlenAktiv = 0;
 			d3_DestroySunRayObject(obj);
 			SonnenstrahlenObjekt = 0;
 			return;
@@ -189,7 +189,7 @@ void __cdecl d3_UpdateSunRays(char* obj)
 
 		memset(&color, 0, sizeof(color));
 		color.c = 1;
-		color.a = (a * result * x * g_662a7c);
+		color.a = (a * result * x * flt_128_0);
 		d3_ChangeObjectTransparency(obj, *(char**) (obj + 0x1cc), color);
 	}
 }

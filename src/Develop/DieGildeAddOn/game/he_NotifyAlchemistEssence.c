@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_6ab528[];
+extern char str_NACHRICHTEN_DOMIZIL_03[];
 
 
 void __cdecl io_FormatTextBuffer(void*, int, void*, void*, int);
@@ -18,6 +18,6 @@ void __cdecl he_NotifyAlchemistEssence(ENTITY_SLOT* slot, ENTITY_SLOT* actor, OB
 		    essenceId + 0x4172);
 		he_MessageBoxQuickjump(slot->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x5ec,
 		    *(int*) ((char*) actor->home_building.s32 + 1),
-		    building->entity_id.s32, 0, g_6ab528);
+		    building->entity_id.s32, 0, str_NACHRICHTEN_DOMIZIL_03);
 	}
 }

@@ -2019,11 +2019,11 @@ int __cdecl cm_MarkAndReturn(int cmd, char* result)
 }
 
 #ifdef REBREW_GOLD
-extern int g_6f2594;
+extern int nt_NetSyncFlags;
 
 int __cdecl fcn_004c6a60(char* cmd, char* result)
 {
-	g_6f2594 |= (unsigned char) cmd[0x10];
+	nt_NetSyncFlags |= (unsigned char) cmd[0x10];
 	if (result != 0) {
 		*result = 1;
 	}
@@ -4267,7 +4267,7 @@ typedef struct {
 	unsigned short hour;
 } Stamp;
 #pragma pack()
-extern int g_1007cd0, g_6a3760, g_774954;
+extern int hst_DueHistoryScrollActive, gm_ActiveMissionEntityId, main_ExitGameLoopFlag;
 void __cdecl gm_AdvanceGameClock(void);
 int __cdecl tb_IsCallbackPaused(void* fn);
 int __cdecl tb_SetCallbackPaused(void* fn, int flag);
@@ -4360,7 +4360,7 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 		break;
 	case 5:
 		srv_SeedRandom((unsigned int)*(int*) (buf + 0x11));
-		g_1007cd0 = 0;
+		hst_DueHistoryScrollActive = 0;
 		break;
 	case 7:
 		*(int*) SYSMSG_ADDRESS(0x14cbcb4, 0x1470bb4, 0x1460af4) = *(int*) (buf + 0x11);
@@ -4369,24 +4369,24 @@ int __cdecl cm_ExSysMessage(char* pkt, char* out)
 		*(char*) SYSMSG_ADDRESS(0x6a375c, 0x64db2c, 0x6248a4) = (char) (cmd >> 8);
 		break;
 	case 8:
-		if (g_6a3760 != -1)
+		if (gm_ActiveMissionEntityId != -1)
 			goto bad;
 		v = *(int*) (buf + 0x11);
 		if (gm_LookupEntityRecordById(v) == 0)
 			goto bad;
-		g_6a3760 = v;
+		gm_ActiveMissionEntityId = v;
 		break;
 	case 9:
 		*(char*) SYSMSG_ADDRESS(0x6a3440, 0x64d810, 0x624588) = (char) (cmd >> 8);
 		*(unsigned int*) SYSMSG_ADDRESS(0x7e1f60, 0x78a2e0, 0x75e120) = *(unsigned int*) (buf + 0x15);
 		break;
 	case 10:
-		if (g_6a3760 != *(int*) (buf + 0x11))
+		if (gm_ActiveMissionEntityId != *(int*) (buf + 0x11))
 			goto bad;
 		v = *(int*) (buf + 0x21);
-		g_6a3760 = -1;
+		gm_ActiveMissionEntityId = -1;
 		if (v == 1)
-			g_774954 = 1;
+			main_ExitGameLoopFlag = 1;
 		if (*(char*) SYSMSG_ADDRESS(0x6a3440, 0x64d810, 0x624588) == 5)
 			gm_SetFirstMissionJob(
 			    *(int*) (SYSMSG_ADDRESS(0x7f4ca4, ADDR_79CD44, 0x770b84) + (unsigned int) *(unsigned short*) SYSMSG_ADDRESS(0x774970, ADDR_71DA90, 0x6f25b8) * 0x21c),
@@ -5131,7 +5131,7 @@ int __cdecl cm_ExSetGebUpgrade(int cmd, char* result)
 #ifndef REBREW_SERVER
 extern int d3_CurrentContextIndex;
 extern char* d2_SelectedBuilding;
-extern int g_773dd8;
+extern int d3_SceneCellTree;
 void __cdecl sv_ResetSelectionState(void);
 unsigned short* __cdecl gm_QueryEntities(int, int, ...);
 void __cdecl gm_RemoveClientEntityLink(char*);
@@ -5204,8 +5204,8 @@ int __cdecl cm_ExDestroyBuilding(int cmd, char* result)
 
 #ifndef REBREW_SERVER
 	d3_SelectSceneContext(0, 1);
-	if (g_773dd8 != 0) {
-		d3_RemoveSubTreeFromCellTree(*(int*) ((char*) building + 0x61), (int*) g_773dd8);
+	if (d3_SceneCellTree != 0) {
+		d3_RemoveSubTreeFromCellTree(*(int*) ((char*) building + 0x61), (int*) d3_SceneCellTree);
 	}
 	d3_DestroyObject((D3_OBJECT*) (*(void**) ((char*) building + 0x61)));
 	if (*(int*) ((char*) building + 0x95) != -1) {
@@ -5625,8 +5625,8 @@ load:
 		memset(&list, 0, sizeof list);
 		d3_VisitSceneObjects(d3_ActiveScene, *(int*)(shortname + 0x50), 0x2c0, (int) lc_CollectVegetationObjects, &list);
 		for (i = 0; i < list.count; i++) {
-			if (g_773dd8 != 0)
-				d3_RemoveSubTreeFromCellTree(list.items[i], (int*) g_773dd8);
+			if (d3_SceneCellTree != 0)
+				d3_RemoveSubTreeFromCellTree(list.items[i], (int*) d3_SceneCellTree);
 			sprintf(msg, "cm_ExCreateGeb(): killing objectname: %s",
 			        list.items[i]);
 			sprintf(msg, "cm_ExCreateGeb(): killing objectptr: %s",

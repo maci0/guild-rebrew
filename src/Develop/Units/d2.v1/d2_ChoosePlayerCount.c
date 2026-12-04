@@ -1,11 +1,11 @@
-extern unsigned char g_6a375c;
+extern unsigned char gm_PlayerCount;
 #if !defined(REBREW_GOLD)
 unsigned char gm_PlayerCount = 1;
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char g_6a3a04[];
-extern char g_6a2300[];
+extern char str_Menu_CHOOSE_PLAYERCOUNT[];
+extern char str_s_A_s[];
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -22,9 +22,8 @@ void __cdecl d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 void __cdecl d2_CenterTopLevelWindows(int);
 void __cdecl d2_FreeWindowSlot(int);
-#define gm_PlayerCount g_6a375c
-#define g_6a3a04 ((char*)0x624b2c)
-#define g_6a2300 ((char*)0x6235c4)
+#define str_Menu_CHOOSE_PLAYERCOUNT ((char*)0x624b2c)
+#define str_s_A_s ((char*)0x6235c4)
 #define COUNT_CENTER d2_CenterTopLevelWindows
 #define COUNT_DESTROY d2_FreeWindowSlot
 #define COUNT_ACCEPT_ACTION 0
@@ -45,7 +44,7 @@ int __cdecl d2_ChoosePlayerCount(void)
 	unsigned char mode;
 
 	result = 0;
-	h = d2_LoadForm(0, 0, g_6a3a04);
+	h = d2_LoadForm(0, 0, str_Menu_CHOOSE_PLAYERCOUNT);
 	COUNT_CENTER(h);
 	d = d2_GetWindowListItem(h, 0, 0);
 	mode = *(unsigned char*) &(*(int*)&gm_PlayerCount);
@@ -58,7 +57,7 @@ int __cdecl d2_ChoosePlayerCount(void)
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1ab5));
 	d2_SetForm(h, 2);
-	io_AppendText((char*) ((int) g_6a2300), 0x7d, 0x7e);
+	io_AppendText((char*) ((int) str_s_A_s), 0x7d, 0x7e);
 	while (main_RunFrameLoop(d2_ChoosePlayerCount, 0x24087) != 0) {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;

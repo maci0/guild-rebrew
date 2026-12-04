@@ -8,19 +8,19 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 
 
-extern unsigned int g_aed328;
+extern unsigned int cm_LoadBufSize;
 extern int ls_SaveVersion;
 extern int gm_NextEntityId;
-extern int g_7749d0;
+extern int he_NextEventSerial;
 extern pos14_7f4c00 gm_GameTime;
 extern pos14_7f4c00 gm_SyncGameTime;
 extern unsigned char gm_ActiveTownIndex;
 extern char* gm_CityEntity;
 extern int g_773d68;
-extern int g_773d6c;
+extern int gm_CurrentHumanFamilyCount;
 extern int gm_EntityCount;
 extern int g_773d7c;
-extern int g_100dc00;
+extern int ai_NextTurnEntityIndex;
 
 
 void __cdecl main_PumpWindowMessages(void);
@@ -43,11 +43,11 @@ int __cdecl ls_WaitAndLoadNetSave(void)
 	void* f;
 	int i;
 
-	while (cm_LoadBuf == 0 || cm_LoadBufOffset < g_aed328) {
+	while (cm_LoadBuf == 0 || cm_LoadBufOffset < cm_LoadBufSize) {
 		main_PumpWindowMessages();
 		cm_StepCommandQueue();
 	}
-	f = vfs_OpenStream((unsigned char*) cm_LoadBuf, g_aed328, "rb");
+	f = vfs_OpenStream((unsigned char*) cm_LoadBuf, cm_LoadBufSize, "rb");
 	if (f == 0) {
 		m_FreeTracked(cm_LoadBuf);
 		cm_LoadBuf = 0;
@@ -62,12 +62,12 @@ int __cdecl ls_WaitAndLoadNetSave(void)
 		return 0;
 	}
 	if (ls_ReadVfsDataChecked(&gm_NextEntityId, 4, 1, f) == 0
-	    || ls_ReadVfsDataChecked(&g_7749d0, 4, 1, f) == 0
+	    || ls_ReadVfsDataChecked(&he_NextEventSerial, 4, 1, f) == 0
 	    || ls_ReadVfsDataChecked(&gm_GameTime, 0xe, 1, f) == 0
 	    || ls_ReadVfsDataChecked(&gm_ActiveTownIndex, 1, 1, f) == 0
 	    || ls_ReadVfsDataChecked(&gm_CityEntity, 4, 1, f) == 0
 	    || ls_ReadVfsDataChecked(&g_773d68, 4, 1, f) == 0
-	    || ls_ReadVfsDataChecked(&g_773d6c, 4, 1, f) == 0
+	    || ls_ReadVfsDataChecked(&gm_CurrentHumanFamilyCount, 4, 1, f) == 0
 	    || ls_ReadVfsDataChecked(&gm_EntityCount, 4, 1, f) == 0) {
 		CloseVfsStream(f);
 		m_FreeTracked(cm_LoadBuf);
@@ -76,7 +76,7 @@ int __cdecl ls_WaitAndLoadNetSave(void)
 	}
 	gm_SyncGameTime = gm_GameTime;
 	ls_ReadVfsDataChecked(&g_773d7c, 4, 1, f);
-	ls_ReadVfsDataChecked(&g_100dc00, 0x18, 1, f);
+	ls_ReadVfsDataChecked(&ai_NextTurnEntityIndex, 0x18, 1, f);
 	if (ls_SaveVersion >= 0x10030) {
 		ls_ReadVfsDataChecked(&cut_NextCutsceneId, 4, 1, f);
 	}

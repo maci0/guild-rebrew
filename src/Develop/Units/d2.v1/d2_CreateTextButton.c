@@ -22,16 +22,32 @@ typedef struct
 } D2_TEXT_BTN_DEF;
 // SIZE 0x54
 
-extern GuiEnt* g_00f8f080; /* 0x00f8f080 */
-extern D2_RES_DEF* g_006ed918; /* 0x006ed918 */
-extern short g_00fb9070; /* 0x00fb9070 */
-extern short g_00fb9072; /* 0x00fb9072 */
-extern short g_005fe73c; /* 0x005fe73c */
+#ifdef REBREW_GOLD
+extern GuiEnt* d2_Controls; /* 0x00f8f080 */
+#endif
+#ifdef REBREW_GOLD
+extern D2_RES_DEF* d2_FileObjTable; /* 0x006ed918 */
+#endif
+#ifdef REBREW_GOLD
+extern short d2_ScreenHeight; /* 0x00fb9070 */
+#endif
+#ifdef REBREW_GOLD
+extern short d2_ViewportWidth; /* 0x00fb9072 */
+#endif
+extern short d2_DefaultFontId; /* 0x005fe73c */
 
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
+#ifndef REBREW_GOLD
 extern char* d2_FileObjTable;
+#endif
+#ifndef REBREW_GOLD
 extern int d2_ScreenHeight;
-extern int g_1040494;
+#endif
+#ifndef REBREW_GOLD
+extern int d2_ViewportWidth;
+#endif
 
 int __cdecl d2_AllocGuiElement(void);
 int __cdecl d2_AllocateElement(void);
@@ -46,19 +62,19 @@ int __cdecl d2_CreateTextButton(int x, int y, int a3, int a4)
 	int idx;
 
 	idx = d2_AllocGuiElement();
-	g_00f8f080[idx].kind = d2_CONTROL_TEXT_BUTTON;
-	g_00f8f080[idx].f4c = 1;
-	g_00f8f080[idx].flags = 3;
-	g_00f8f080[idx].x = x;
-	g_00f8f080[idx].f16 = g_006ed918[a3].f52;
-	g_00f8f080[idx].y = y;
-	g_00f8f080[idx].f08 = a3;
-	g_00f8f080[idx].f22 = 0;
-	g_00f8f080[idx].f24 = g_00fb9070;
-	g_00f8f080[idx].f1e = 0;
-	g_00f8f080[idx].f20 = g_00fb9072;
-	g_00f8f080[idx].font = g_005fe73c;
-	g_00f8f080[idx].data = (char*) d2_GetResourceData(a3);
+	d2_Controls[idx].kind = d2_CONTROL_TEXT_BUTTON;
+	d2_Controls[idx].f4c = 1;
+	d2_Controls[idx].flags = 3;
+	d2_Controls[idx].x = x;
+	d2_Controls[idx].f16 = d2_FileObjTable[a3].f52;
+	d2_Controls[idx].y = y;
+	d2_Controls[idx].f08 = a3;
+	d2_Controls[idx].f22 = 0;
+	d2_Controls[idx].f24 = d2_ScreenHeight;
+	d2_Controls[idx].f1e = 0;
+	d2_Controls[idx].f20 = d2_ViewportWidth;
+	d2_Controls[idx].font = d2_DefaultFontId;
+	d2_Controls[idx].data = (char*) d2_GetResourceData(a3);
 	d2_SetControlText(idx, a4);
 	d2_AddRefcount(a3);
 	return idx;
@@ -81,7 +97,7 @@ int __cdecl d2_CreateTextButton(int x, int y, int resourceId, int text)
 	((D2_TEXT_BTN_ENT*)d2_Controls)[idx].i[0x30 / 4] = 0;
 	((D2_TEXT_BTN_ENT*)d2_Controls)[idx].i[0x34 / 4] = d2_ScreenHeight;
 	((D2_TEXT_BTN_ENT*)d2_Controls)[idx].i[0x28 / 4] = 0;
-	((D2_TEXT_BTN_ENT*)d2_Controls)[idx].i[0x2c / 4] = g_1040494;
+	((D2_TEXT_BTN_ENT*)d2_Controls)[idx].i[0x2c / 4] = d2_ViewportWidth;
 	((D2_TEXT_BTN_ENT*)d2_Controls)[idx].i[0x84 / 4] = d2_DefaultFont;
 	((D2_TEXT_BTN_ENT*)d2_Controls)[idx].i[0xc / 4] = d2_GetResourceData(resourceId);
 	d2_SetControlText(idx, text);

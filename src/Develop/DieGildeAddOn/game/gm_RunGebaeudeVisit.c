@@ -72,7 +72,7 @@ void __cdecl d2_RunAlchemistMenu(int, void*);
 void __cdecl d2_RunSchneiderMenu(int, void*);
 void __cdecl d2_RunDomizilKabinettMenu(int, void*);
 void __cdecl d2_RunDomizilKanoneMenu(int, void*);
-extern unsigned int g_6a2520;
+extern unsigned int d3_LastSceneScriptTick;
 extern char ch_StepSampleName[];
 char* __cdecl strcpy(char*, const char*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -109,7 +109,7 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
     }
     d2_ResetUiInputAndBounds();
     main_RunFrameLoop((void*) gm_RunGebaeudeVisit, 0x20007);
-    g_6a2520 = 0;
+    d3_LastSceneScriptTick = 0;
     sv_ResetSelectionState();
     sv_ClearObjectSelection();
     x = *&d3_CurrentContextIndex;
@@ -124,16 +124,16 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
     if (p2 == 0)
         *(int*) &d2_VisitedBuilding = 0;
     if (*(u16*) (o + 0x27) == *(u16*) &gm_LocalPlayerSlot)
-        sb_PlayVoice(g_7747c8, "EigenesGebaeudeBetreten_s", 1, 0x3f, 0x7f, 0, 0);
+        sb_PlayVoice(d3snd_DoorRoomSampleBank, "EigenesGebaeudeBetreten_s", 1, 0x3f, 0x7f, 0, 0);
     else
-        sb_PlayVoice(g_7747c8, "FremdesGeschaeftBetreten_s", 1, 0x3f, 0x7f, 0, 0);
+        sb_PlayVoice(d3snd_DoorRoomSampleBank, "FremdesGeschaeftBetreten_s", 1, 0x3f, 0x7f, 0, 0);
     strcpy(ch_StepSampleName, "normal_s");
 
     gm_QueryEntities(*(int*) (o + 0x5d), 1, 0, *(u16*) (o + 0x29));
     sb_LoadBuildingVoiceBanks(o);
 
     do {
-        g_774658 = g_774650 + 1;
+        main_BaseFrameLoopDepth = main_FrameLoopDepth + 1;
         msg = (char*) gm_QueryEntities(*(int*) (o + 0x5d), 1, 0, *(u16*) (o + 0x29));
         if (msg != 0) {
             c = ((u8*) &init_SceneContextIndices)[*(u16*) msg];
@@ -151,8 +151,8 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
                 *(int*) &d2_VisitedBuilding = (int) o;
                 *(int*) &sv_SelectedBuilding = (int) msg;
                 *&evt_ActiveContextId = *(int*) (msg + 2);
-                g_67530c = *(int*) (o + 1);
-                g_675310 = *(int*) (msg + 2);
+                ch_RenderSceneId = *(int*) (o + 1);
+                ch_RenderSectorId = *(int*) (msg + 2);
                 *(u16*) (o + 0x29) = *(u16*) msg;
                 d3_SelectSceneContext((signed char) ((u8*) &init_SceneContextIndices)[*(u16*) msg], 0);
                 d3_InitUniverse(3);
@@ -356,7 +356,7 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
             if (i != -1)
                 evt_WaitForScriptExit(i);
             d3_CleanupBuildingScene(o);
-            g_774670 = 1;
+            d2_SceneOverlayModalCount = 1;
             if (*(int*) &d2_VisitedBuilding == 0) {
                 d2_DialogCloseRequested = 1;
                 d3_DeinitUniverse(3);
@@ -370,8 +370,8 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
     d3snd_FreeObjectSoundBanks();
     d3_SelectSceneContext(x, 0);
     *&evt_ActiveContextId = 0;
-    g_67530c = -1;
-    g_675310 = -1;
+    ch_RenderSceneId = -1;
+    ch_RenderSectorId = -1;
     *(int*) &d2_VisitedBuilding = 0;
     *(int*) &sv_SelectedBuilding = 0;
     d3_ResetWorldSceneState();
@@ -381,5 +381,5 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
     *(int*) &d3_CameraTargetRotation = *(int*) &saved.rot[0];
     *(int*) &d3_CameraTargetRotY = *(int*) &saved.rot[1];
     *(int*) &d3_CameraTargetRotZ = *(int*) &saved.rot[2];
-    return sb_PlayVoice(g_7747c8, "GebaeudeVerlassen_s", 1, 0x3f, 0x7f, 0, 0);
+    return sb_PlayVoice(d3snd_DoorRoomSampleBank, "GebaeudeVerlassen_s", 1, 0x3f, 0x7f, 0, 0);
 }

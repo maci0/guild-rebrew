@@ -3,7 +3,7 @@
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char g_6aae08[];
+extern char str_locations_zunfthaus_gildenkasse[];
 
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl gm_SumQueryEntryValues(int, char);
@@ -23,7 +23,7 @@ void __cdecl d2_ShowGildenkasseDialog(char* e)
 
 	r = gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x115);
 	v = gm_SumQueryEntryValues(r->children, (*(char*)&gm_ActiveTownIndex));
-	h = d2_LoadForm(0, 0, g_6aae08);
+	h = d2_LoadForm(0, 0, str_locations_zunfthaus_gildenkasse);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1a0f), v);

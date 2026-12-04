@@ -11,7 +11,7 @@ char __cdecl d3_TransferObjectSceneCallback(char* node, char** moveCtx)
 
 	*(int*) (node + 0x20c) = (int) moveCtx[1];
 	p = *(char**) (moveCtx[0] + 0xa4);
-	while (p != g_1040640) {
+	while (p != d3_SceneRenderListTailSentinel) {
 		n = *(char**) (p + 0x314);
 		if (*(char**) (p + 0x2e4) == node) {
 			d3_FreeMeshObject(p);

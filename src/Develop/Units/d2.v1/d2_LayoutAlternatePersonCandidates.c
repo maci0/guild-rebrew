@@ -25,15 +25,15 @@ int __cdecl d2_LayoutAlternatePersonCandidates(int dialog, int selectedForm, int
         return 0;
     }
     y = d2_ClearAndScrollSubform(dialog, selectedForm, alternateForm);
-    half = g_f8f120[d2_CurrentWindowId].width / 2;
+    half = d2_Windows[d2_CurrentWindowId].width / 2;
     d2_ShowCenteredText(*(int*)0x0143fc34, half, 8, half * 2, 0x55);
     for (i = 0; i < n; i++) {
-        items[i].x10 = (g_f8f120[d2_CurrentWindowId].width - *(short*)(d2_FileObjTable + 0x1ebd8)) / 2;
+        items[i].x10 = (d2_Windows[d2_CurrentWindowId].width - *(short*)(d2_FileObjTable + 0x1ebd8)) / 2;
         items[i].x14 = i * 0x70 + 0x28;
         d2_DrawPersonCard(items[i].x10, i * 0x70 + 0x28, d2_CurrentWindowId, 0x56, &items[i], 1);
     }
     d2_EnableDialogItems(n, items);
-    g_f8f120[d2_CurrentWindowId].scroll = y;
-    g_f8f120[d2_CurrentWindowId].step = 0x70;
+    d2_Windows[d2_CurrentWindowId].scroll = y;
+    d2_Windows[d2_CurrentWindowId].step = 0x70;
     return 1;
 }

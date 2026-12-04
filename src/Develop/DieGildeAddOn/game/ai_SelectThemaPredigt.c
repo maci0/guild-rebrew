@@ -61,7 +61,7 @@ int __cdecl ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 				if (pick != 0) {
 					f = gm_CalcEntityFavor(*(unsigned short*) actorEntity, ((ENTITY_SLOT*) pick)->entity_index.u16, 1);
 					r = gm_RandomMod(0x1e);
-					if ((float) r + g_662c98 > f) {
+					if ((float) r + flt_40_0 > f) {
 						break;
 					}
 					pick = 0;
@@ -73,7 +73,7 @@ int __cdecl ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 	} else if (kind == 0xa) {
 		code = 0xc00;
 		if (gm_FindEntityCandidatesInRange((unsigned short*) actorEntity, 1, &code, 0.0f,
-				 (float) gm_RandomMod(0x1e) + g_662c98, (unsigned short*) &pos) == 0) {
+				 (float) gm_RandomMod(0x1e) + flt_40_0, (unsigned short*) &pos) == 0) {
 			goto other;
 		}
 		pick = ((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[(pos & 0xffff)]);

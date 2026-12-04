@@ -151,7 +151,7 @@ void __cdecl d3_DisposeObject(D3_OBJECT_VIEW_TL* obj)
 	if (obj->flags2.s32 == 1 && obj->art != d3_OBJECT_HIDDEN) {
 		obj->flags2.s32 = obj->art;
 	}
-	for (p = *(char**) (u + 0xa4); p != g_1040640; p = next) {
+	for (p = *(char**) (u + 0xa4); p != d3_SceneRenderListTailSentinel; p = next) {
 		next = *(char**) (p + 0x314);
 		if (*(char**) (p + 0x2e4) == ((char *) obj)) {
 			d3_FreeMeshObject(p);

@@ -3,7 +3,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 
-extern unsigned short* g_7e431c;
+extern unsigned short* sv_SelectedObjekt;
 typedef struct
 {
 	char type;
@@ -17,7 +17,7 @@ extern unsigned char* d2_InteriorBuilding;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_EnteredBuildingObjekt;
 extern unsigned char* d2_EnteredBuildingEntity;
-extern int g_7746b8;
+extern int sv_SelectedInteriorItem;
 
 int __cdecl gm_GetEntityUiFlags(int, unsigned char*, unsigned short*, int);
 int __cdecl gm_QueryEntities(int, int, int, int, int);
@@ -32,14 +32,14 @@ void __cdecl d3_UpdateBuildingInteriorState(void)
 	unsigned char* e;
 	char* r;
 
-	if (g_7e431c != 0) {
-		r = (char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*g_7e431c].kind;
-		if ((*r == 6 || *r == 2) && (gm_GetEntityUiFlags(gm_LocalPlayerSlot, d2_InteriorBuilding, g_7e431c, 0) & 0x4000)) {
+	if (sv_SelectedObjekt != 0) {
+		r = (char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*sv_SelectedObjekt].kind;
+		if ((*r == 6 || *r == 2) && (gm_GetEntityUiFlags(gm_LocalPlayerSlot, d2_InteriorBuilding, sv_SelectedObjekt, 0) & 0x4000)) {
 			x = gm_QueryEntities(*(int*) (d2_InteriorBuilding + 0x5d), 2, 6, 0, 0xfd);
-			d2_EnterObjektInterior((int) g_7e431c);
+			d2_EnterObjektInterior((int) sv_SelectedObjekt);
 			d3_UpdateBuildingView(d2_InteriorBuilding, 0xfd);
 			d3_SetupInteriorScene(d2_InteriorBuilding, x);
-			g_774658 = g_774650;
+			main_BaseFrameLoopDepth = main_FrameLoopDepth;
 		}
 	}
 	if (d2_InsideBuildingActive != 0 && d2_EnteredBuildingObjekt != 0 && d2_EnteredBuildingEntity == d2_InteriorBuilding) {
@@ -54,9 +54,9 @@ void __cdecl d3_UpdateBuildingInteriorState(void)
 			d2_EnteredBuildingEntity = 0;
 		}
 	}
-	if (g_7746b8 != 0 && g_7746f0 == 0) {
+	if (sv_SelectedInteriorItem != 0 && sv_SelectedPersonCount == 0) {
 		x = gm_QueryEntities(*(int*) (d2_InteriorBuilding + 0x5d), 2, 6, 0, 0xfd);
-		d2_EnterObjektInterior(g_7746b8);
+		d2_EnterObjektInterior(sv_SelectedInteriorItem);
 		d3_UpdateBuildingView(d2_InteriorBuilding, 0xfd);
 		d3_SetupInteriorScene(d2_InteriorBuilding, x);
 	}

@@ -7,12 +7,12 @@ extern int d2_InteriorBuilding;
 extern int d2_VisitedBuilding;
 extern int d3_ActiveCamera;
 extern volatile int gm_GameTicks;
-extern int g_6b5c80;
+extern int io_MouseLeftBound;
 extern int d3_ActiveScene;
-extern char g_14cf7d0;
-extern char g_14cf7cd;
-extern char g_14cf7cb;
-extern char g_14cf7c8;
+extern char io_DownKeyDown;
+extern char io_RightKeyDown;
+extern char io_LeftKeyDown;
+extern char io_UpKeyDown;
 #include <math.h>
 
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
@@ -91,9 +91,9 @@ int __cdecl d3_PanCameraFromInput(void)
 	*(int*) ADDR_774750 = gm_GameTicks;
 	typ = io_ActiveCursorY;
 	if ((typ == d2_MouseTopBoundary
-	    && pos < g_6b5c80 + 0x40)
+	    && pos < io_MouseLeftBound + 0x40)
 	    || (typ < d2_MouseTopBoundary + 0x40
-	    && pos == g_6b5c80)) {
+	    && pos == io_MouseLeftBound)) {
 		if (*(float*) ADDR_77474C == 0.0f) {
 			*(float*) ADDR_77474C = 10.0f;
 		}
@@ -148,9 +148,9 @@ int __cdecl d3_PanCameraFromInput(void)
 		goto done;
 	}
 	if ((typ == d2_MouseBottomBoundary
-	    && pos < g_6b5c80 + 0x40)
+	    && pos < io_MouseLeftBound + 0x40)
 	    || (typ > d2_MouseBottomBoundary - 0x40
-	    && pos == g_6b5c80)) {
+	    && pos == io_MouseLeftBound)) {
 		if (*(float*) ADDR_77474C == 0.0f) {
 			*(float*) ADDR_77474C = -10.0f;
 		}
@@ -166,7 +166,7 @@ int __cdecl d3_PanCameraFromInput(void)
 		d2_CursorStateId = 7;
 		goto done;
 	}
-	if (pos == g_6b5c80 || g_14cf7cb != 0) {
+	if (pos == io_MouseLeftBound || io_LeftKeyDown != 0) {
 		if (*(float*) ADDR_774744 == 0.0f) {
 			*(float*) ADDR_774744 = -10.0f;
 		}
@@ -176,7 +176,7 @@ int __cdecl d3_PanCameraFromInput(void)
 		d2_CursorStateId = 4;
 		goto xdamp;
 	}
-	if (pos == d2_MouseRightBoundary || g_14cf7cd != 0) {
+	if (pos == d2_MouseRightBoundary || io_RightKeyDown != 0) {
 		if (*(float*) ADDR_774744 == 0.0f) {
 			*(float*) ADDR_774744 = 10.0f;
 		}
@@ -186,7 +186,7 @@ int __cdecl d3_PanCameraFromInput(void)
 		d2_CursorStateId = 3;
 		goto xdamp;
 	}
-	if (typ == d2_MouseBottomBoundary || g_14cf7d0 != 0) {
+	if (typ == d2_MouseBottomBoundary || io_DownKeyDown != 0) {
 		if (*(float*) ADDR_77474C == 0.0f) {
 			*(float*) ADDR_77474C = -10.0f;
 		}
@@ -195,7 +195,7 @@ int __cdecl d3_PanCameraFromInput(void)
 		}
 		skipx = 1;
 		d2_CursorStateId = 1;
-	} else if (typ == d2_MouseTopBoundary || g_14cf7c8 != 0) {
+	} else if (typ == d2_MouseTopBoundary || io_UpKeyDown != 0) {
 		if (*(float*) ADDR_77474C == 0.0f) {
 			*(float*) ADDR_77474C = 10.0f;
 		}

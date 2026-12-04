@@ -24,17 +24,17 @@ extern short gm_GameTimeTailWord;
 extern char gm_EntityIdField[];
 extern char str_empty[];
 extern char str_dummy_TUER[];
-extern char g_6a2edc[];
-extern char g_6a2f08[];
-extern char g_6a6b50[];
-extern char g_6a6ad0[];
-extern char g_6a6ae0[];
-extern char g_6a6af4[];
-extern char g_6a6afc[];
-extern char g_6a6b0c[];
-extern char g_6a6b28[];
-extern char g_6a6b38[];
-extern char g_6a6b48[];
+extern char str_dummy_FAHNE[];
+extern char str_dummy_RAUCH_0[];
+extern char str_dummy_BRAND[];
+extern char str_Brand_Zerstoert[];
+extern char str_arbeit_schoepfen[];
+extern char str_Brand[];
+extern char str_brand_he_i_i[];
+extern char str_specialEvents_hausbrand_esc[];
+extern char str_Brand_Betroffen[];
+extern char str_Stichflamme_s[];
+extern char str_Brand_l[];
 
 int __cdecl cm_GetCommandStatus(int);
 BUILDING_RECORD*__cdecl gm_StartFilteredEntitySearch(int, ...);
@@ -69,15 +69,15 @@ void __cdecl cm_RequestPlayAnimation(int, char *, int);
 
 /* Gold native pushes name these existing string views and lookup callee. */
 #if defined(REBREW_GOLD)
-#define g_6a2edc ((char*) 0x62418c)
-#define g_6a6ad0 ((char*) 0x627a80)
-#define g_6a6ae0 ((char*) 0x627a90)
-#define g_6a6af4 ((char*) 0x627aa4)
-#define g_6a6afc ((char*) 0x627aac)
-#define g_6a6b0c ((char*) 0x627abc)
-#define g_6a6b28 ((char*) 0x627ad8)
-#define g_6a6b38 ((char*) 0x627ae8)
-#define g_6a6b48 ((char*) 0x627af8)
+#define str_dummy_FAHNE ((char*) 0x62418c)
+#define str_Brand_Zerstoert ((char*) 0x627a80)
+#define str_arbeit_schoepfen ((char*) 0x627a90)
+#define str_Brand ((char*) 0x627aa4)
+#define str_brand_he_i_i ((char*) 0x627aac)
+#define str_specialEvents_hausbrand_esc ((char*) 0x627abc)
+#define str_Brand_Betroffen ((char*) 0x627ad8)
+#define str_Stichflamme_s ((char*) 0x627ae8)
+#define str_Brand_l ((char*) 0x627af8)
 char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
 #define d3_FindSceneObject d3_FindSceneObjectGold
 #endif
@@ -122,16 +122,16 @@ void __cdecl he_RunHausbrand(char *action)
 				if (e->f_61.s32 != 0) {
 					d3_SelectSceneContext(0, 1);
 					if (action[0xb4] == 1) {
-						r = sb_PrepareVoice(0, g_6a6b48);
+						r = sb_PrepareVoice(0, str_Brand_l);
 						if (r != 0 &&
 						    (r = (char *)d3snd_AttachSoundSource((int)r, e->f_61.s32, 0x6b, 2200.0f)) != 0)
 							d3snd_PlaySource((int)r, 0, 0, 0);
 					} else if (action[0xb4] == 0) {
-						r = sb_PrepareVoice(0, g_6a6b38);
+						r = sb_PrepareVoice(0, str_Stichflamme_s);
 						if (r != 0)
 							d3snd_PlayObjectSound((int)r, e->f_61.s32, 0x6b, 2200.0f);
 						if (e->slot_index.u16 == gm_LocalPlayerSlot) {
-							d3snd_QueueSound(-8, 0, g_6a6b28, 0, 100);
+							d3snd_QueueSound(-8, 0, str_Brand_Betroffen, 0, 100);
 							if (action[0x104]) {
 								io_FormatTextBuffer(text, 0x42d6, e);
 								he_MessageBoxQuickjump(
@@ -147,16 +147,16 @@ void __cdecl he_RunHausbrand(char *action)
 						d3_TransformPoint(r, r + 0x4c, pos);
 					} else {
 						r = d3_FindSceneObject((char *)e->f_61.s32, 0x100, 0,
-								 g_6a2edc);
+								 str_dummy_FAHNE);
 					}
 					if (r != 0) {
 						d3_TransformPoint(r, r + 0x4c, pos);
 						pos[0] = (float)(gm_RandomMod(0x40) & 0xffff) + pos[0] - 32.0f;
 						pos[2] = (float)(gm_RandomMod(0x40) & 0xffff) + pos[2] - 32.0f;
 						pos[1] = pos[1] - 20.0;
-						m = evt_LoadGfxScript(g_6a6b0c);
+						m = evt_LoadGfxScript(str_specialEvents_hausbrand_esc);
 						if (m != 0) {
-							sprintf(m, g_6a6afc, ((HE_ACTION_RECORD*) action)->serial,
+							sprintf(m, str_brand_he_i_i, ((HE_ACTION_RECORD*) action)->serial,
 								((HE_ACTION_RECORD*) action)->f_b4.u8);
 							evt_CallScriptFunction((int)m, 3, pos[0], pos[1],
 								     pos[2]);
@@ -202,8 +202,8 @@ inc_step:
 						*q = (int)m;
 						cm_RequestChangePlayerHe((int)m, 0, 0);
 						cm_SendCancelCharacterActions(*q);
-						ch_StartMovement(*q, *(int *)(n + 1), -1, 0, 1, g_6a6af4);
-						cm_RequestPlayAnimation(*q, g_6a6ae0,
+						ch_StartMovement(*q, *(int *)(n + 1), -1, 0, 1, str_Brand);
+						cm_RequestPlayAnimation(*q, str_arbeit_schoepfen,
 							     (gm_RandomMod(2) & 0xffff) + 1);
 						i++;
 						q++;
@@ -241,13 +241,13 @@ inc_step:
 				    ((HE_ACTION_RECORD*) action)->f_fc.u32 + 0x20d < (unsigned int)tb_TimerTicks) {
 					d = e->f_5c.c - n;
 					if (d <= 0) {
-						d3snd_QueueSound(-8, 0, g_6a6ad0, 2, 100);
+						d3snd_QueueSound(-8, 0, str_Brand_Zerstoert, 2, 100);
 						((HE_ACTION_RECORD*) action)->f_fc.s32 = tb_TimerTicks;
 					} else if (d <= 0xa) {
-						d3snd_QueueSound(-8, 0, g_6a6ad0, 1, 100);
+						d3snd_QueueSound(-8, 0, str_Brand_Zerstoert, 1, 100);
 						((HE_ACTION_RECORD*) action)->f_fc.s32 = tb_TimerTicks;
 					} else if (d <= 0x19) {
-						d3snd_QueueSound(-8, 0, g_6a6ad0, 0, 100);
+						d3snd_QueueSound(-8, 0, str_Brand_Zerstoert, 0, 100);
 						((HE_ACTION_RECORD*) action)->f_fc.s32 = tb_TimerTicks;
 					}
 				}
@@ -283,11 +283,11 @@ inc_step:
 								    (float *)(*(int *)(*(int *)(r + 0x184) + 0x34) + 0x4c),
 								    pos, 80.0f) != 0)) {
 								ch_StartMovement(*p, e->entity_id.s32, -1, 0, 1,
-									     g_6a6af4);
+									     str_Brand);
 							} else {
 								if (i != 0)
 									ch_StartMovement(*p, *(int *)(i + 1), -1, 0, 1,
-										     g_6a6af4);
+										     str_Brand);
 							}
 						}
 					}
@@ -310,13 +310,13 @@ inc_step:
 			do {
 				if (*p != -1) {
 					cm_SendCancelCharacterActions(*p);
-					ch_StartMovement(*p, e->entity_id.s32, -1, 0, 0, g_6a6af4);
+					ch_StartMovement(*p, e->entity_id.s32, -1, 0, 0, str_Brand);
 				}
 				p++;
 			} while (--i);
 		}
 		for (i = 0; i < 3; i++) {
-			sprintf(buf, g_6a6afc, ((HE_ACTION_RECORD*) action)->serial, i);
+			sprintf(buf, str_brand_he_i_i, ((HE_ACTION_RECORD*) action)->serial, i);
 			n = evt_FindScriptByName(buf);
 			if (n != 0)
 				evt_RequestScriptExit((char *)n);

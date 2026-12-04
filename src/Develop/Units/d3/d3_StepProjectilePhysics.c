@@ -23,13 +23,13 @@ int __cdecl d3_StepProjectilePhysics(D3_PROJECTILE_ENTRY* obj)
     }
     fx = (((obj->f_40 > flt_0_0) ? flt_1_0 : *(float *)0x662a94) *
          (obj->f_50 * obj->f_40 * obj->f_40)) *
-         *(float *)0x6ad620 * *(float *)0x6660f8 * g_6628cc;
+         *(float *)0x6ad620 * *(float *)0x6660f8 * flt_0_5;
     fy = (((obj->f_44 > flt_0_0) ? flt_1_0 : *(float *)0x662a94) *
          (obj->f_44 * obj->f_44 * obj->f_50)) *
-         *(float *)0x6ad620 * *(float *)0x6660f8 * g_6628cc;
+         *(float *)0x6ad620 * *(float *)0x6660f8 * flt_0_5;
     fz = (((obj->f_48 > flt_0_0) ? flt_1_0 : *(float *)0x662a94) *
          (obj->f_50 * obj->f_48 * obj->f_48)) *
-         *(float *)0x6ad620 * *(float *)0x6660f8 * g_6628cc;
+         *(float *)0x6ad620 * *(float *)0x6660f8 * flt_0_5;
     inv = flt_1_0 / obj->f_54;
     initial[0] = inv * fx * *(float *)0x6660ec;
     initial[1] = inv * fy * *(float *)0x6660ec;
@@ -38,13 +38,13 @@ int __cdecl d3_StepProjectilePhysics(D3_PROJECTILE_ENTRY* obj)
     while (n < remain) {
         fx = (((obj->f_10 > flt_0_0) ? flt_1_0 : *(float *)0x662a94) *
              (obj->f_10 * obj->f_10 * obj->f_50)) *
-             *(float *)0x6ad620 * *(float *)0x6660f8 * g_6628cc;
+             *(float *)0x6ad620 * *(float *)0x6660f8 * flt_0_5;
         fy = (((obj->f_14 > flt_0_0) ? flt_1_0 : *(float *)0x662a94) *
              (obj->f_50 * obj->f_14 * obj->f_14)) *
-             *(float *)0x6ad620 * *(float *)0x6660f8 * g_6628cc;
+             *(float *)0x6ad620 * *(float *)0x6660f8 * flt_0_5;
         fz = (((obj->f_18 > flt_0_0) ? flt_1_0 : *(float *)0x662a94) *
              (obj->f_50 * obj->f_18 * obj->f_18)) *
-             *(float *)0x6ad620 * *(float *)0x6660f8 * g_6628cc;
+             *(float *)0x6ad620 * *(float *)0x6660f8 * flt_0_5;
         inv = flt_1_0 / obj->f_54;
         step[0] = inv * fx * *(float *)0x6660ec;
         step[1] = inv * fy * *(float *)0x6660ec;
@@ -65,7 +65,7 @@ int __cdecl d3_StepProjectilePhysics(D3_PROJECTILE_ENTRY* obj)
             obj->f_5c = 2;
             obj->f_58.f32 = (((obj->f_18 * obj->f_18 +
                 obj->f_14 * obj->f_14) +
-                obj->f_10 * obj->f_10) * g_6628cc +
+                obj->f_10 * obj->f_10) * flt_0_5 +
                 flt_100_0) * obj->f_54;
             return 0;
         }

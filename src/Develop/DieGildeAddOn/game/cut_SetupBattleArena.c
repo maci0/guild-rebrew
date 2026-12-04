@@ -35,12 +35,12 @@ int __cdecl gm_CheckEntityType(void *);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #ifdef REBREW_GOLD
 extern char d3_ActiveBombs[];
-extern int g_68b79c;
+extern int cut_CombatActive;
 extern int cut_BombSampleBank;
 extern unsigned short *cut_CombatDefenderEntity;
 #endif
-extern double g_664ef8;
-extern int g_6b89c0; extern char g_6a2574[];
+extern double dbl_1_1;
+extern int d3_ActiveSky; extern char cut_CameraUpdateEnabled[];
 typedef struct BuildingRow4d1ff0 { unsigned char kind; char fields[0x24c]; } BuildingRow4d1ff0;
 typedef struct COMBAT_CUTSCENE_DLG COMBAT_CUTSCENE_DLG;
 #if defined(REBREW_GOLD)
@@ -229,9 +229,9 @@ void __cdecl cut_SetupBattleArena(COMBAT_CUTSCENE_DLG *arg)
 	d3_UpdateSeasonTextures();
 	if (*&d3_CurrentFloor != 0) {
 		*(int *) (*&d3_CurrentContextIndex * SCENE_CTX_STRIDE + ADDR_1043378) = *(int *) ADDR_1043378;
-		g_6b89c0 = *(int *) ADDR_1043378;
+		d3_ActiveSky = *(int *) ADDR_1043378;
 		d3_UpdateWeatherAndSkyBlend();
-		d3_ResetSkyDomeNormals(g_6b89c0, 1);
+		d3_ResetSkyDomeNormals(d3_ActiveSky, 1);
 	}
 	for (p = (int *) ADDR_9BA2E0, i = 0x20; i != 0; i--)
 		*p++ = -1;
@@ -318,14 +318,14 @@ void __cdecl cut_SetupBattleArena(COMBAT_CUTSCENE_DLG *arg)
 		*(int *) (*&d3_ActiveScene + 0xb0) = cur;
 		cur = *(int *) (*&d3_ActiveScene + 0xb0);
 	}
-	*(float *) ADDR_9BA2C0 = (*(float *) (cur + 0x10) * g_664ef8);
+	*(float *) ADDR_9BA2C0 = (*(float *) (cur + 0x10) * dbl_1_1);
 	*(int *) ADDR_6A2570 = 0x3e19999a;
-	g_6a2574[0] = 0;
+	cut_CameraUpdateEnabled[0] = 0;
 	*(void **) ADDR_772EB4 = arg;
 	d3_CollectCombatArenaMarkers();
 	*(int *) &cut_CombatDefenderEntity = gm_LookupEntityRecordById(*(int *) ((unsigned char *) arg + 0x34));
 	*(int *) ADDR_772E98 = gm_LookupEntityRecordById(*(int *) ((unsigned char *) arg + 0x38));
-	if (*(int *) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField) == g_68b79c && (((unsigned char *) arg)[0x7c] & 1) != 0) {
+	if (*(int *) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField) == cut_CombatActive && (((unsigned char *) arg)[0x7c] & 1) != 0) {
 		cm_BeginCommandSync();
 		for (p = (int *) ((unsigned char *) arg + 0x100), i = 3; i != 0; i--, p++) {
 			if (*p != -1)
@@ -403,13 +403,13 @@ void __cdecl cut_SetupBattleArena(COMBAT_CUTSCENE_DLG *arg)
 					d3_TransformPoint(h, h + 0x4c, pathbuf);
 					switch (*(short *) ent) {
 					case 0x134:
-						sprintf(buf, "%s*ob_KARREN_KLEIN_KAMPF.ogr", g_7e1ae0);
+						sprintf(buf, "%s*ob_KARREN_KLEIN_KAMPF.ogr", d3_GroupsPath);
 						break;
 					case 0x135:
-						sprintf(buf, "%s*ob_KARREN_MITTEL_KAMPF.ogr", g_7e1ae0);
+						sprintf(buf, "%s*ob_KARREN_MITTEL_KAMPF.ogr", d3_GroupsPath);
 						break;
 					case 0x136:
-						sprintf(buf, "%s*ob_KARREN_GROSS_KAMPF.ogr", g_7e1ae0);
+						sprintf(buf, "%s*ob_KARREN_GROSS_KAMPF.ogr", d3_GroupsPath);
 						break;
 					default:
 						break;

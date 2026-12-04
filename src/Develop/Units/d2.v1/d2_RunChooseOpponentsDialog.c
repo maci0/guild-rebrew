@@ -1,4 +1,4 @@
-extern char g_6a4144[];
+extern char str_menu_choose_opponents[];
 extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
 extern char* g_14b5e38;
@@ -7,12 +7,12 @@ extern int g_14b5e40;
 extern int g_14b5e44;
 extern int g_14b5e48;
 extern int g_14b5e4c;
-extern int g_7e1fa0[];
+extern int cm_StartingBonusChoices[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern float g_6640cc;
-extern float g_66292c;
+extern float flt_10_0;
+extern float flt_24_0;
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -41,7 +41,7 @@ void __cdecl d2_UpdateWindowSpriteBounds(int);
 #define d2_SetValueGaugeFlags ((void (__cdecl*)(int,int))0x46bdc0)
 #define d2_SetValueGaugeLabel ((void (__cdecl*)(int,char*))0x46bc60)
 #define d2_SetValueGaugeStepLabels ((void (__cdecl*)(int,int,int,int,int,int,int))0x46bc90)
-#define g_6a4144 ((char*)0x6251f8)
+#define str_menu_choose_opponents ((char*)0x6251f8)
 #define d2_CurrentWindow (*(char**)0x6ed980)
 #define g_14b5e38 (*(char**)0x144acd8)
 #define g_14b5e3c (*(int*)0x144acdc)
@@ -49,9 +49,9 @@ void __cdecl d2_UpdateWindowSpriteBounds(int);
 #define g_14b5e44 (*(int*)0x144ace4)
 #define g_14b5e48 (*(int*)0x144ace8)
 #define g_14b5e4c (*(int*)0x144acec)
-#define g_7e1fa0 ((int*)0x75e160)
-#define g_6640cc (*(float*)0x5ebb68)
-#define g_66292c (*(float*)0x5eb80c)
+#define cm_StartingBonusChoices ((int*)0x75e160)
+#define flt_10_0 (*(float*)0x5ebb68)
+#define flt_24_0 (*(float*)0x5eb80c)
 #define OPPONENTS_WINDOW_HEIGHT (*(short*)(d2_CurrentWindow + 0xa))
 #define OPPONENTS_NAME_FORMAT ((char*)0x6251f0)
 #define OPPONENTS_ACCEPT_ACTION 0
@@ -72,19 +72,19 @@ void __cdecl d2_RunChooseOpponentsDialog(int n)
 	int i;
 	int ok;
 
-	h = d2_LoadForm(0, 0, g_6a4144);
+	h = d2_LoadForm(0, 0, str_menu_choose_opponents);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x42c5));
 	d2_SetForm(h, 3);
-	w = (g_6640cc / n * g_66292c);
+	w = (flt_10_0 / n * flt_24_0);
 	x = (OPPONENTS_WINDOW_HEIGHT - w * n) / 2 + 0xe;
 	for (i = 0; i < n; i++) {
 		sprintf(buf, OPPONENTS_NAME_FORMAT, g_14b5e38, i + 0x41);
 		ids[i] = d2_AddWindowValueGauge(0x80, x + i * w, 0xc8, 0, 0x64, 0x7b, 0x802, d2_CurrentWindowId);
-		d2_SetElementValue(ids[i], 0, 4, g_7e1fa0[i]);
+		d2_SetElementValue(ids[i], 0, 4, cm_StartingBonusChoices[i]);
 		d2_SetValueGaugeFlags(ids[i], 0x82);
 		d2_SetValueGaugeLabel(ids[i], buf);
 		d2_SetValueGaugeStepLabels(ids[i], 5, g_14b5e3c, g_14b5e40, g_14b5e44, g_14b5e48, g_14b5e4c);
@@ -97,7 +97,7 @@ void __cdecl d2_RunChooseOpponentsDialog(int n)
 		}
 	}
 	for (i = 0; i < n; i++) {
-		g_7e1fa0[i] = d2_GetControlValue(ids[i]);
+		cm_StartingBonusChoices[i] = d2_GetControlValue(ids[i]);
 	}
 	d2_DestroyForm(h);
 }

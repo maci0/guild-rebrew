@@ -2,9 +2,9 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_CityDisplayNames[];
 extern char g_85a0a4[];
-extern char g_7f4c00[];
+extern char gm_GameTime[];
 extern char gm_EntityIdField[];
-extern int g_100f884; extern char g_7749e8;
+extern int he_ActivePromptActorId; extern char d2_UiActionModalActive;
 extern unsigned char** tp_d2_ActiveHudSlot;
 #include <stdio.h>
 
@@ -56,7 +56,7 @@ void __cdecl he_RunMeisterpruefungPassed(int action)
 		return;
 	if (!gm_InWorldHud)
 		return;
-	if (0 < gm_CompareGameTime((void*) (action + 0x44), (void*) &g_7f4c00))
+	if (0 < gm_CompareGameTime((void*) (action + 0x44), (void*) &gm_GameTime))
 		return;
 	if (!*(unsigned char*) (action + 0xb1)) {
 		v = gm_LookupEntityRecordById(*(unsigned int*) (action + 0xac));
@@ -79,7 +79,7 @@ void __cdecl he_RunMeisterpruefungPassed(int action)
 		x = gm_MapEntityStatRange(*(unsigned char*) (action + 0xb0));
 		z = gm_GetOppositeStatIndex(*(unsigned char*) (action + 0xb0)) + 1;
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 1);
-		io_AppendText((char*) (0x15c3), gm_ActiveTownIndex * 0x2f4 + (int) &gm_CityDisplayNames, (int) &g_7f4c00,
+		io_AppendText((char*) (0x15c3), gm_ActiveTownIndex * 0x2f4 + (int) &gm_CityDisplayNames, (int) &gm_GameTime,
 			*(unsigned char*) (action + 0xb1) + y, (int) ((float) ((z - 1) * 0.5) + (3 * x + 0x155a)), x + 0x158a);
 		cm_RequestSetEntityLevel(ent->entity_id.s32, *(unsigned char*) (action + 0xb1));
 		kind = ent->entity_state.c;
@@ -147,14 +147,14 @@ void __cdecl he_RunMeisterpruefungPassed(int action)
 		*(unsigned int*) (action + 0x70) = 0;
 		return;
 	}
-	if (g_100f884 != slot[2]) {
-		if (!g_7749e8)
+	if (he_ActivePromptActorId != slot[2]) {
+		if (!d2_UiActionModalActive)
 			return;
 		if ((int) tp_d2_ActiveHudSlot != (int) slot)
 			return;
 	}
 	if (d2_DialogButtonAction == -1) {
-		if (!g_7749e8)
+		if (!d2_UiActionModalActive)
 			return;
 		if ((int) tp_d2_ActiveHudSlot != (int) slot)
 			return;
@@ -167,13 +167,13 @@ void __cdecl he_RunMeisterpruefungPassed(int action)
 		if (d2_DialogButtonAction == 1) {
 			d2_CloseActionPopup(action);
 			he_FreeAction((char*) action);
-			g_7749e8 = 0;
+			d2_UiActionModalActive = 0;
 			return;
 		}
 	}
-	if (!g_7749e8)
+	if (!d2_UiActionModalActive)
 		return;
 	d2_CloseActionPopup(action);
 	he_FreeAction((char*) action);
-	g_7749e8 = 0;
+	d2_UiActionModalActive = 0;
 }

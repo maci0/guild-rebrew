@@ -9,7 +9,7 @@ typedef struct Event {
 	char name[0x80];
 } Event;
 
-extern char g_67a59c[];
+extern char str_d3e_RegisterEvent_eventtable[];
 
 void* __cdecl m_alloc(int, void*);
 void __cdecl m_FreeTracked(void*);
@@ -26,7 +26,7 @@ char __cdecl d3_SetObjectEvent(char* o, int idx, int id, char* name)
 	if (idx != 0) {
 		if (id != 0) {
 			if (*(Event**) (o + 0x1d4) == 0) {
-				*(Event**) (o + 0x1d4) = m_alloc(0x39c, g_67a59c);
+				*(Event**) (o + 0x1d4) = m_alloc(0x39c, str_d3e_RegisterEvent_eventtable);
 			}
 			(*(Event**) (o + 0x1d4))[idx].name[0x7f] = 0;
 			strncpy((*(Event**) (o + 0x1d4))[idx].name, name, 0x7f);

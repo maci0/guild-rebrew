@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-extern float g_662aac;
-extern float g_662ab0;
-extern float g_662ab4;
-extern float g_662ab8;
-extern double g_662ac0;
+extern float flt_0_59;
+extern float flt_0_61;
+extern float flt_neg_0_37;
+extern float flt_4_8;
+extern double dbl_9_6;
 
 int __cdecl rand(void);
 
@@ -64,7 +64,7 @@ unsigned char __cdecl d3_UpdateLensFlareParticles(LENS_FLARE_EMITTER* e, unsigne
                 p->f40 = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_4_0) - 2.0f;
                 p->f00 = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_10) - 5.0f;
                 p->f04 = (float) rand() * 3.0518509447574615e-05f * flt_4 + 0.5f;
-                p->f08 = (float) ((float) rand() * 3.0518509447574615e-05f * g_662ac0) - 4.8f;
+                p->f08 = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_9_6) - 4.8f;
                 p->f10 = ((rand() & 0x7f) + 0x7f);
                 p->f30 = t;
                 p->flags = p->flags | 1;

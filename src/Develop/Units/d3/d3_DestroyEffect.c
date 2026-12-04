@@ -10,7 +10,7 @@ void __cdecl d3_DestroyEffect(char* object)
 	char* owner;
 
 	owner = *(char**) (object + 0x2f0);
-	if (owner == g_5fb5b0) {
+	if (owner == d3_ActiveScene) {
 		*(char**) (*(char**) (object + 0x314) + 0x318) = *(char**) (object + 0x318);
 		*(char**) (*(char**) (object + 0x318) + 0x314) = *(char**) (object + 0x314);
 		if (object == *(char**) (owner + 0xa4))

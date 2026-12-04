@@ -20,8 +20,8 @@ typedef struct Query {
 
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_67ed14[];
-extern char g_6a656c[];
+extern char str_Spionage[];
+extern char str_SPIONAGE[];
 
 unsigned char* __cdecl gm_LookupEntityRecordById(int id);
 unsigned short __cdecl gm_RandomMod(int);
@@ -63,7 +63,7 @@ void __cdecl he_InitSpionage(char* u)
 		return;
 	}
 	((HE_ACTION_RECORD*) u)->f_bc = gm_RandomMod(0x100);
-	((HE_ACTION_RECORD*) u)->f_c0 = g_6643d8[gm_RandomMod(0x10)];
+	((HE_ACTION_RECORD*) u)->f_c0 = ai_SmallCellSearchSteps[gm_RandomMod(0x10)];
 	((HE_ACTION_RECORD*) u)->f_b8 = 0;
 	((HE_ACTION_RECORD*) u)->f_b4.s32 = -1;
 	*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
@@ -101,14 +101,14 @@ void __cdecl he_InitSpionage(char* u)
 	} else if (p[2] == 6 || p[2] == 7 || count < 8) {
 		close = 1;
 	}
-	cm_SendLogAction(g_67ed14);
+	cm_SendLogAction(str_Spionage);
 	if (close != 0) {
-		((HE_ACTION_RECORD*) u)->f_d8 = cm_SendAllocCharacter(0x11, o->entity_id.s32, -1, 0, 0, 0, g_6a656c);
+		((HE_ACTION_RECORD*) u)->f_d8 = cm_SendAllocCharacter(0x11, o->entity_id.s32, -1, 0, 0, 0, str_SPIONAGE);
 		r = cm_SendSetHE(0, u);
 	} else {
 		*(pos14_7f4c00*) (u + 0x52) = *(pos14_7f4c00*) (u + 0xc8);
 		r = cm_SendSetHE(4, u);
 	}
 	((HE_ACTION_RECORD*) u)->f_84 = r;
-	cm_SendTraceEnd(g_67ed14);
+	cm_SendTraceEnd(str_Spionage);
 }

@@ -2,11 +2,11 @@
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 extern int d2_ActiveRouteListHead;
-extern int g_772900;
+extern int d2_RouteRadioSlotCount;
 extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_6ab3dc;
-extern char* g_772904;
+extern int d2_CityScrollMapDragEnabled;
+extern char* d2_SelectedRoutePointObj;
 #include <string.h>
 
 void *__cdecl rt_CloneRoutePoints(void *);
@@ -49,7 +49,7 @@ int __cdecl d2_RunTradeRouteEditor(char *obj)
 	int v; int form0, form1, form2;
 
 
-	g_772904 = 0;
+	d2_SelectedRoutePointObj = 0;
 	if (obj == 0) {
 		return 0;
 	}
@@ -64,7 +64,7 @@ int __cdecl d2_RunTradeRouteEditor(char *obj)
 	strcpy(town + 0x5c, *(char **) 0x14b5e84);
 	d2_InitLandkarteDialog(town);
 	d2_BuildCityScrollMap(town);
-	g_772900 = 0;
+	d2_RouteRadioSlotCount = 0;
 	for (i = 0; i < 8; i++) {
 		*(int *) (0x10058a0 + i * 8) = -1;
 		*(int *) (0x10058a4 + i * 8) = 0;
@@ -80,7 +80,7 @@ int __cdecl d2_RunTradeRouteEditor(char *obj)
 		*(int *) head = *(int *) (obj + 2);
 		d2_AddRoutePointMarker(town, obj, (void *) head, (void *) head);
 		d2_SelectRadioGroup(d2_RouteRadioGroupId, 0);
-		g_772904 = 0;
+		d2_SelectedRoutePointObj = 0;
 	} else {
 		for (p = (char *) head; p != 0; p = *(char **) (p + 0x3c)) {
 			d2_AddRoutePointMarker(town, obj, (void *) d2_ActiveRouteListHead, p);
@@ -94,7 +94,7 @@ int __cdecl d2_RunTradeRouteEditor(char *obj)
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		g_6ab3dc = (tp_d2_SelectedControl == 0);
+		d2_CityScrollMapDragEnabled = (tp_d2_SelectedControl == 0);
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == form2) {
 				d2_RunRoutingSettingsDialog(obj, town);
@@ -105,36 +105,36 @@ int __cdecl d2_RunTradeRouteEditor(char *obj)
 						d2_EditRoutePointDialog(*(int *) (0x10058a4 + v * 8), town);
 					}
 				}
-			} else if (d2_CurrentElementId == form1 && g_772904 != 0) {
+			} else if (d2_CurrentElementId == form1 && d2_SelectedRoutePointObj != 0) {
 				p = rt_AllocRoutePoint((void *) d2_ActiveRouteListHead);
-				*(int *) (p + 4) = *(int *) (g_772904 + 1);
+				*(int *) (p + 4) = *(int *) (d2_SelectedRoutePointObj + 1);
 				*(int *) p = *(int *) (obj + 2);
 				d2_AddRoutePointMarker(town, obj, (void *) d2_ActiveRouteListHead, p);
-				d2_SelectRadioGroup(d2_RouteRadioGroupId, g_772900 - 1);
-				g_772904 = 0;
+				d2_SelectRadioGroup(d2_RouteRadioGroupId, d2_RouteRadioSlotCount - 1);
+				d2_SelectedRoutePointObj = 0;
 			}
 		}
 		d2_UpdateCityScrollMap(town);
-		if (g_14ce8d8 != 0 && d2_CurrentElementId != -1 &&
+		if (io_LeftButtonPressed != 0 && d2_CurrentElementId != -1 &&
 		    *(int *) (town + 0x27a4) > 0) {
 			n = *(int *) (town + 0x27a4);
 			for (i = 0; i < n; i++) {
 				slot = (int *) (town + 0xdc + i * 0x18);
 				if (slot[0] == d2_CurrentElementId) {
-					g_772904 = (char *) slot[1];
+					d2_SelectedRoutePointObj = (char *) slot[1];
 					for (j = 0; j < 8; j++) {
 						v = *(int *) (0x10058a4 + j * 8);
 						if (v != 0 && (v = *(int *) (v + 4)) != -1 &&
-						    gm_SearchTable67(v) == (int) g_772904) {
+						    gm_SearchTable67(v) == (int) d2_SelectedRoutePointObj) {
 							d2_SelectRadioGroup(d2_RouteRadioGroupId, j);
-							g_772904 = 0;
+							d2_SelectedRoutePointObj = 0;
 						}
 					}
 					break;
 				}
 			}
 		}
-		if (g_772904 != 0) {
+		if (d2_SelectedRoutePointObj != 0) {
 			d2_SetElementEnabled(form1, 1);
 			d2_SetElementEnabled(form0, 0);
 		} else {

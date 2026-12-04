@@ -9,7 +9,7 @@ extern int d3_CurrentContextIndex;
 extern unsigned char gm_ClientModeFlags;
 extern unsigned char* lpGebaeudePROT;
 extern char gm_InWorldHud;
-extern int g_774670;
+extern int d2_SceneOverlayModalCount;
 extern int main_LoopFlags;
 extern int d3_ActiveScene;
 extern char* d3_CurrentFloor;
@@ -82,9 +82,9 @@ void __cdecl init_LoadGebaeudeScene(int prototypeIndex)
 	}
 	p = (char*) (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[prototypeIndex].category + d3_BuildingCategorySceneIndices);
 	if (*p == (char) 0xff) {
-		if (gm_InWorldHud != 0 && (g_774670 <= 0 || d2_InsideBuildingActive != 0)) {
+		if (gm_InWorldHud != 0 && (d2_SceneOverlayModalCount <= 0 || d2_InsideBuildingActive != 0)) {
 			flags = (main_LoopFlags & 0xfffffff7) | 0x80;
-			mode = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, "BLACK", 0x32, 1);
+			mode = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x32, 1);
 			while (!(*mode & 4)) {
 				main_RunFrameLoop(0, flags);
 			}
@@ -118,9 +118,9 @@ void __cdecl init_LoadGebaeudeScene(int prototypeIndex)
 	if (!*(char*) (*p * 0x3dc + ADDR_1043695)) {
 		goto done;
 	}
-	if (gm_InWorldHud != 0 && g_774670 <= 0) {
+	if (gm_InWorldHud != 0 && d2_SceneOverlayModalCount <= 0) {
 		flags = (main_LoopFlags & 0xfffffff7) | 0x80;
-		mode = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, "BLACK", 0x32, 1);
+		mode = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x32, 1);
 		while (!(*mode & 4)) {
 			main_RunFrameLoop(0, flags);
 		}

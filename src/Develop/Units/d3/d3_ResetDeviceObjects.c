@@ -31,7 +31,7 @@ char __cdecl d3_ResetDeviceObjects(void)
 
 	r = 0;
 	d3_ReleaseVertexBufferPtr();
-	for (o = g_1042c38; o != g_1042d00; o = *(char**) (o + 0x1f8)) {
+	for (o = g_1042c38; o != d3_ModelListSentinel; o = *(char**) (o + 0x1f8)) {
 		if (*(IRes**) (o + 0x268) != 0) {
 			d3_LastReleaseRefCount = (*(IRes**) (o + 0x268))->v->Release(*(IRes**) (o + 0x268));
 			*(IRes**) (o + 0x268) = 0;
@@ -40,8 +40,8 @@ char __cdecl d3_ResetDeviceObjects(void)
 	if (d3_CurrentFloor != 0) {
 		d3_ReleaseTerrainSurfaces(d3_CurrentFloor);
 	}
-	if (g_6b89c0 != 0) {
-		d3_ReleaseSkyDomeBuffers(g_6b89c0);
+	if (d3_ActiveSky != 0) {
+		d3_ReleaseSkyDomeBuffers(d3_ActiveSky);
 	}
 	d3_ResetSceneAuxSlots();
 	saved = d3_CurrentContextIndex;
@@ -51,8 +51,8 @@ char __cdecl d3_ResetDeviceObjects(void)
 			if (d3_CurrentFloor != 0) {
 				d3_ReleaseTerrainSurfaces(d3_CurrentFloor);
 			}
-			if (g_6b89c0 != 0) {
-				d3_ReleaseSkyDomeBuffers(g_6b89c0);
+			if (d3_ActiveSky != 0) {
+				d3_ReleaseSkyDomeBuffers(d3_ActiveSky);
 			}
 			d3_ResetSceneAuxSlots();
 		}
@@ -68,8 +68,8 @@ char __cdecl d3_ResetDeviceObjects(void)
 		if (d3_CurrentFloor != 0) {
 			d3_RebuildFloorMeshes(d3_CurrentFloor);
 		}
-		if (g_6b89c0 != 0) {
-			d3_CreateSkyDomeBuffers(g_6b89c0);
+		if (d3_ActiveSky != 0) {
+			d3_CreateSkyDomeBuffers(d3_ActiveSky);
 		}
 		d3_AllocShadowTextures();
 		for (i = 0; i < 0x40; i++) {
@@ -79,8 +79,8 @@ char __cdecl d3_ResetDeviceObjects(void)
 					d3_RebuildFloorMeshes(d3_CurrentFloor);
 					UpdateSceneLighting(1);
 				}
-				if (g_6b89c0 != 0) {
-					d3_CreateSkyDomeBuffers(g_6b89c0);
+				if (d3_ActiveSky != 0) {
+					d3_CreateSkyDomeBuffers(d3_ActiveSky);
 				}
 			}
 		}

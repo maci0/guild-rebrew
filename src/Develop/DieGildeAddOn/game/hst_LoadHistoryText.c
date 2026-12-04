@@ -21,8 +21,8 @@ typedef struct Text {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/vfs.h"
-extern int g_67fca4;
-extern int g_67fcb0;
+extern int hst_HistoryTextSize;
+extern int hst_DueEventEndOffset;
 extern char hst_HistoryTextActive;
 
 int __cdecl sprintf(char* buf, const char* fmt, ...);
@@ -45,7 +45,7 @@ void __cdecl hst_LoadHistoryText(void)
 		}
 	}
 	hst_HistoryTextBase = -1;
-	g_67fca4 = -1;
+	hst_HistoryTextSize = -1;
 	sprintf(buf, "historie\\text_H_%s", ((char(*)[0x2f4])gm_TownTable)[gm_ActiveTownIndex]);
 	if (((Text*)txt_TextBanks)[txt_FindTextBank(buf)].x68 == 0 && txt_ReloadTextFile(buf) == 0) {
 		hst_HistoryTextActive = 0;
@@ -54,11 +54,11 @@ void __cdecl hst_LoadHistoryText(void)
 	i = txt_FindTextBank(buf);
 	n = 0x10;
 	hst_HistoryTextBase = ((Text*)txt_TextBanks)[i].x60;
-	g_67fca4 = ((Text*)txt_TextBanks)[i].x64;
-	g_67fca8 = ((Text*)txt_TextBanks)[i].x60;
+	hst_HistoryTextSize = ((Text*)txt_TextBanks)[i].x64;
+	hst_HistoryTextCursor = ((Text*)txt_TextBanks)[i].x60;
 	/* block-fill prelude, see docs/codegen-walls.md section 6b */
 	__asm {
-		mov edi, offset g_1007ba0
+		mov edi, offset hst_EventHistoryFlags
 		mov ebx, n
 		xor eax, eax
 		lea ecx, [edi+edi*2]
@@ -74,6 +74,6 @@ void __cdecl hst_LoadHistoryText(void)
 		add ecx, ebx
 		rep stosb
 	}
-	g_67fcac = -1;
-	g_67fcb0 = -1;
+	hst_DueEventStartOffset = -1;
+	hst_DueEventEndOffset = -1;
 }

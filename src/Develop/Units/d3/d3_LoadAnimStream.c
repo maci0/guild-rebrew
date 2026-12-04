@@ -1,12 +1,12 @@
-extern char g_1052a40[];
+extern char d3_AnimListSentinel[];
 
 
 #include <stdio.h>
 #include <string.h>
 
-extern char g_67ac98[];
-extern char g_67b04c[];
-extern char* g_1052ba4;
+extern char d3_AnimationBaseDir[];
+extern char str_d3_LoadAnimStream_already_in_stock[];
+extern char* d3_AnimListTail;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/Units/d3/d3_animation.h"
@@ -27,18 +27,18 @@ char* __cdecl d3_LoadAnimStream(char* name, char* a, int b)
 	char buf[0x100];
 	char* o;
 
-	strcpy(buf, g_67ac98);
+	strcpy(buf, d3_AnimationBaseDir);
 	strcat(buf, name);
 	o = d3_FindAnimByName(a);
 	if (o != 0) {
-		sprintf(buf, g_67b04c, name);
+		sprintf(buf, str_d3_LoadAnimStream_already_in_stock, name);
 		return o;
 	}
 	o = d3_LoadBinaryAnimStream(buf, a, b);
 	if (o != 0) {
-		*(char**) (o + 0x164) = *&g_1052ba4;
-		*&g_1052ba4 = o;
-		*(char**) (o + 0x160) = (char*) &g_1052a40;
+		*(char**) (o + 0x164) = *&d3_AnimListTail;
+		*&d3_AnimListTail = o;
+		*(char**) (o + 0x160) = (char*) &d3_AnimListSentinel;
 		*(char**) (*(char**) (o + 0x164) + 0x160) = o;
 	}
 	return o;

@@ -1,15 +1,13 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_67fca4;
+extern int hst_HistoryTextSize;
 extern unsigned char hst_HistoryTextActive;
 int __cdecl hst_ParseDate(int, int, int*, int);
 int __cdecl hst_ParseTextPasses(char*, int, int);
 
 #if defined(REBREW_GOLD)
 extern int hst_HistoryTextCursor;
-#define g_67fca8 hst_HistoryTextCursor
 extern int hst_HistoryTextSize;
-#define g_67fca4 hst_HistoryTextSize
 #define gm_GameTime (*(pos14_7f4c00*) &gm_CurrentYear)
 #endif
 
@@ -22,7 +20,7 @@ int __cdecl hst_ReadNextChronicleEntry(int a0, char* outputText, int a2)
 	int diff;
 	int slot[4];
 
-	pos = g_67fca8;
+	pos = hst_HistoryTextCursor;
 	do {
 		if (hst_HistoryTextActive == 0) {
 			return 3;
@@ -33,7 +31,7 @@ int __cdecl hst_ReadNextChronicleEntry(int a0, char* outputText, int a2)
 		}
 		diff = gm_GameTime.a - slot[0];
 		if (diff == 1) {
-			pos = hst_ParseTextPasses(outputText, g_67fca8, a2);
+			pos = hst_ParseTextPasses(outputText, hst_HistoryTextCursor, a2);
 			result = 1;
 			if (pos == 0) {
 				result = 5;
@@ -47,9 +45,9 @@ int __cdecl hst_ReadNextChronicleEntry(int a0, char* outputText, int a2)
 			}
 			result = 0;
 		}
-		pos = g_67fca8 + 3;
-		g_67fca8 = pos;
-		if (g_67fca4 < pos) {
+		pos = hst_HistoryTextCursor + 3;
+		hst_HistoryTextCursor = pos;
+		if (hst_HistoryTextSize < pos) {
 			hst_HistoryTextActive = 0;
 		}
 	} while (result == 0 || result == 6 || result == 5);

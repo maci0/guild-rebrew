@@ -31,14 +31,14 @@ void __cdecl io_PollDirectInputMouse(void)
 			io_FormatInputError(0, err, "Data not available");
 	}
 	if (state.rgbButtons[0] & 0x80)
-		g_14ce8d0 = 1;
+		io_LeftButtonHeld = 1;
 	if ((state.rgbButtons[0] & 0x80) == 0) {
-		g_14ce8d8 = 0;
-		g_14ce8d0 = 0;
+		io_LeftButtonPressed = 0;
+		io_LeftButtonHeld = 0;
 	}
 	dx = (short) (*(short*) io_ActiveInputState + state.lX);
 	dy = (short) (io_MouseY + state.lY);
-	g_6772c4 = 1;
+	CursorOsBypass = 1;
 	io_ActiveCursorX = dx;
 	*(short*) io_PolledCursorState = dx;
 	io_ActiveCursorY = dy;

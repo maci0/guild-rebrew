@@ -64,12 +64,12 @@ void __cdecl ch_Move2Universe(char* a0)
 
 		d3_SelectSceneContext(*(int*) (action + 0x30), 1);
 		if (*(int*) (action + 0x30) == 0) {
-			if (g_67530c == *(int*) (character + 0x2c))
+			if (ch_RenderSceneId == *(int*) (character + 0x2c))
 				SelectTextureSet(*(void**) (character + 0x34),
 					(char*) *(int*) (*(int*) (character + 0x34) + 0x1ec) + 0xf4,
 					0, 0);
 		} else {
-			if (g_67530c == *(int*) (character + 0x2c))
+			if (ch_RenderSceneId == *(int*) (character + 0x2c))
 				SelectTextureSet(*(void**) (character + 0x34),
 					(char*) *(int*) (*(int*) (character + 0x34) + 0x1ec) + 0xf4,
 					*(unsigned char*) (character + 0x23a), 1);
@@ -97,8 +97,8 @@ void __cdecl ch_Move2Universe(char* a0)
 		*(int*) (character + 0x40) = 0;
 		ch_SetVisible(character, 1);
 		if (saved == *(int*) (action + 0x30)) {
-			if ((*(int*) (character + 0x2c) != -1 && g_67530c != *(int*) (character + 0x2c))
-				|| (g_675310 != -1 && g_675310 != *(int*) (character + 0x30)))
+			if ((*(int*) (character + 0x2c) != -1 && ch_RenderSceneId != *(int*) (character + 0x2c))
+				|| (ch_RenderSectorId != -1 && ch_RenderSectorId != *(int*) (character + 0x30)))
 				ch_SetVisible(character, 0);
 		}
 		if (*(int*) (action + 0x28) != 0

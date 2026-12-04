@@ -2,8 +2,8 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int gm_GameTime;
 extern char gm_ActiveTownIndex;
-extern float g_664188, g_664160, g_66417c, g_664178;
-extern double g_664180;
+extern float g_664188, flt_0_22, flt_0_44, flt_0_66;
+extern double dbl_0_66;
 
 int __cdecl gm_MapEntityStatRange(int);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
@@ -48,11 +48,11 @@ int __cdecl ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 			f = gm_GetBuildingLevelRatio();
 			d = lawInfo[2] - lawInfo[1];
 			if (f < g_664188) {
-				r = ((float) d * g_664160 + lawInfo[1]);
-			} else if (f < g_664180) {
-				r = ((float) d * g_66417c + lawInfo[1]);
+				r = ((float) d * flt_0_22 + lawInfo[1]);
+			} else if (f < dbl_0_66) {
+				r = ((float) d * flt_0_44 + lawInfo[1]);
 			} else {
-				r = ((float) d * g_664178 + lawInfo[1]);
+				r = ((float) d * flt_0_66 + lawInfo[1]);
 			}
 			if (mode == 1 || mode == 2 || mode == 3 || mode == 5) {
 				r--;

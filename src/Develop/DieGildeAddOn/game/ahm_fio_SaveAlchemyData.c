@@ -3,7 +3,7 @@ struct VFS_DIR;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/vfs.h"
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
-extern int g_772fe0;
+extern int ahm_RecipePrototypeCount;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 extern struct VFS_DIR* vfs_RootDir;
 unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
@@ -18,7 +18,7 @@ int __cdecl ahm_fio_SaveAlchemyData(void)
 
 
 	magic = 0x61486d52;
-	f = vfs_Tfopen("/gamedata/ai/alchemy.dfn", g_6790b0, vfs_RootDir);
+	f = vfs_Tfopen("/gamedata/ai/alchemy.dfn", str_wb, vfs_RootDir);
 	if (f == 0) {
 		goto no_file;
 	}
@@ -50,10 +50,10 @@ int __cdecl ahm_fio_SaveAlchemyData(void)
 			goto fail;
 		}
 	}
-	if (vfs_fwrite(&g_772fe0, 4, 1, f) <= 0) {
+	if (vfs_fwrite(&ahm_RecipePrototypeCount, 4, 1, f) <= 0) {
 		goto fail;
 	}
-	for (i = 0; i < g_772fe0; i++) {
+	for (i = 0; i < ahm_RecipePrototypeCount; i++) {
 
 
 		if (vfs_fwrite(&ahm_RecipePrototypes[i].key, 4, 1, f) <= 0) {

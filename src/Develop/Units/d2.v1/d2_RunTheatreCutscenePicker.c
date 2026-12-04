@@ -129,7 +129,7 @@ void __cdecl d2_RunTheatreCutscenePicker(void)
 				m[0x26] = 0x20;
 				m_record->f_14 = -1;
 				cut_ExecuteCutscene(m);
-				g_774954 = 0;
+				main_ExitGameLoopFlag = 0;
 			} else if (k == item[10]) {
 				memset(m, 0, sizeof(m));
 				m[8] = 7;
@@ -141,7 +141,7 @@ void __cdecl d2_RunTheatreCutscenePicker(void)
 				m[0x26] = 0x20;
 				m_record->f_14 = -1;
 				cut_ExecuteCutscene(m);
-				g_774954 = 0;
+				main_ExitGameLoopFlag = 0;
 			} else if (k == item[6]) {
 				types[0] = 0xb;
 				types[1] = 0xd;
@@ -168,7 +168,7 @@ void __cdecl d2_RunTheatreCutscenePicker(void)
 					gm_AddTime(m + 0x18, 0, 0x1e, 0);
 					cm_EnqueueStagedPacket(m);
 				}
-				g_774954 = 0;
+				main_ExitGameLoopFlag = 0;
 			} else if (k == item[0]) {
 				msg[4] = 0x59;
 				((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (gm_CityEntity + 4);

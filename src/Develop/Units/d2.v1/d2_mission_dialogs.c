@@ -48,7 +48,7 @@ int __cdecl d2_DispatchMissionBriefing(void)
 int __cdecl d2_HandleMissionTurnEnd(void)
 {
 	if (nt_ClientSocket != -1) {
-		if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id == g_6a3760)
+		if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id == gm_ActiveMissionEntityId)
 			return d2_DispatchMissionDialog();
 		return d2_DispatchMissionBriefing();
 	}

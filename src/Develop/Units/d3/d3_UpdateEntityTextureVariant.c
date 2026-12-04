@@ -41,6 +41,6 @@ void __cdecl d3_UpdateEntityTextureVariant(int* a0)
 #endif
         obj[0x23a] = idx;
     }
-    if (g_67530c == *(int*) (obj + 0x2c))
+    if (ch_RenderSceneId == *(int*) (obj + 0x2c))
         SelectTextureSet(ctx, res, idx, 1);
 }

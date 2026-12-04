@@ -40,8 +40,8 @@ void __cdecl amt_RetireExpiredRulers(void)
 		return;
 	e1 = gm_LookupEntityRecordById(a.id);
 	e2 = gm_LookupEntityRecordById(b.id);
-	if (a.id != -1 && g_7728c8 != -1) {
-		r = gm_LookupHistoricalEntry(g_7728c8, &out);
+	if (a.id != -1 && gm_CurrentHistoricalRulerId != -1) {
+		r = gm_LookupHistoricalEntry(gm_CurrentHistoricalRulerId, &out);
 		if (r != 0 && r[2] <= lim) {
 			amt_SendOfficeCommand(a.kind, 0, 0, 1, 0xff);
 			cm_RequestKillSpieler(a.id, 1);
@@ -54,8 +54,8 @@ void __cdecl amt_RetireExpiredRulers(void)
 			}
 		}
 	}
-	if (b.id != -1 && g_7728c0 != -1) {
-		r = gm_LookupHistoricalEntry(g_7728c0, &out);
+	if (b.id != -1 && gm_CurrentHistoricalOfficeId != -1) {
+		r = gm_LookupHistoricalEntry(gm_CurrentHistoricalOfficeId, &out);
 		if (r != 0 && r[2] <= lim) {
 			amt_SendOfficeCommand(b.kind, 0, 0, 1, 0xff);
 			cm_RequestKillSpieler(b.id, 1);

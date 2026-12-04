@@ -27,14 +27,14 @@ int __cdecl ls_SaveHistoryState(void* file)
 
 	if (vfs_fwrite(&(*(unsigned char*)&hst_HistoryTextActive), 1, 1, file) <= 0)
 		return 0;
-	v = g_67fca8 - hst_HistoryTextBase;
+	v = hst_HistoryTextCursor - hst_HistoryTextBase;
 	if (vfs_fwrite(&v, 4, 1, file) <= 0)
 		return 0;
-	v = g_67fcb4 - g_67fcac;
+	v = hst_DueEventReadOffset - hst_DueEventStartOffset;
 	if (vfs_fwrite(&v, 4, 1, file) <= 0)
 		return 0;
 	for (i = 0; i < 16; i++) {
-		if (vfs_fwrite(&((unsigned char*)g_1007ba0)[i], 1, 1, file) <= 0)
+		if (vfs_fwrite(&((unsigned char*)hst_EventHistoryFlags)[i], 1, 1, file) <= 0)
 			return 0;
 	}
 	for (i = 0; i < 4; i++) {

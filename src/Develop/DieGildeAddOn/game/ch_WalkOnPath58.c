@@ -10,8 +10,8 @@ extern int __cdecl sprintf(char* buf, const char* fmt, ...);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char ch_SceneDebugSwitch;
-extern int g_6b5c2c;
-extern int g_6b5c30;
+extern int d3snd_FootstepSampleBank;
+extern int ch_FootstepVoicesThisFrame;
 
 extern int __cdecl d3sm_GetObjectSuperMap(char*);
 extern void __cdecl d3_RemoveObjectAnim(char*);
@@ -174,16 +174,16 @@ void __cdecl ch_WalkOnPath58(char* obj)
 	}
 	state = ch_AdjustHeightToGround(obj);
 	p = *(char**) (inst + 0x70);
-	if (p != 0 && g_6b5c2c != 0 && d3_ActiveScene == *(int*) (inst + 0x88) &&
-	    g_67530c == *(int*) (inst + 0x2c) &&
+	if (p != 0 && d3snd_FootstepSampleBank != 0 && d3_ActiveScene == *(int*) (inst + 0x88) &&
+	    ch_RenderSceneId == *(int*) (inst + 0x2c) &&
 	    *(int*) p != *(unsigned char*) (obj + 0x100) &&
 	    (*(int*) p == 4 || *(int*) p == 0x0c || *(int*) p == 0x12 ||
 	     *(int*) p == 0x18)) {
-		if ((*(unsigned char*) (inst + 4) & 1) && g_6b5c30 < 3 &&
+		if ((*(unsigned char*) (inst + 4) & 1) && ch_FootstepVoicesThisFrame < 3 &&
 		    d3_GetContextIndex(*(int*) (inst + 0x88)) != 0) {
 			o = *(char**) (inst + 0x88);
 			if (*(int*) (o + 0xac) == 0) {
-				r = sb_PrepareVoice(g_6b5c2c, "normal_s");
+				r = sb_PrepareVoice(d3snd_FootstepSampleBank, "normal_s");
 			} else {
 				strcpy(buf, "Normal_s");
 				switch (state) {
@@ -204,11 +204,11 @@ void __cdecl ch_WalkOnPath58(char* obj)
 					strcpy(buf, "Pfuetze_s");
 					break;
 				}
-				r = sb_PrepareVoice(g_6b5c2c, buf);
+				r = sb_PrepareVoice(d3snd_FootstepSampleBank, buf);
 			}
 			if (r != 0) {
 				d3snd_PlayObjectSound(r, *(char**) (inst + 0x34), 0x28, 500.0f);
-				g_6b5c30++;
+				ch_FootstepVoicesThisFrame++;
 			}
 			*(unsigned char*) (obj + 0x100) = *p;
 		}

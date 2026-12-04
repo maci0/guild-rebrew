@@ -143,7 +143,7 @@ void __cdecl he_TransportStadtStadt(char *transportEvent)
 			io_FormatTextBuffer(l_text, 0x1c43);
 		else
 			io_FormatTextBuffer(l_text, 0x1c44, v5);
-		v10 = g_774650;
+		v10 = main_FrameLoopDepth;
 		if ((*(int *)((int) main_FrameHandlerStack + v10 * 8) != TRANSPORT_ADDR_5BA910 ||
 		     (*(int *)TRANSPORT_ADDR_7746C4 != (int)v5 &&
 		      (!gm_IsWarehouse((unsigned char *)v5) || !*(int *)TRANSPORT_ADDR_7746CC ||

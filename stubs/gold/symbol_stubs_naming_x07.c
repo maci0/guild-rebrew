@@ -9,31 +9,31 @@
 /* Global variable stubs */
 #include <time.h>
 
-int g_1005840 = 0;
-int g_1005844 = 0;
-int g_1005848 = 0;
-short g_100584c = 0;
-int * g_1005854 = 0;
-int * g_100585c = 0;
-int * g_1005864 = 0;
-int * g_100586c = 0;
-int * g_1005874 = 0;
-int * g_100587c = 0;
-int * g_1005884 = 0;
-int g_100f1cc = 0;
-int g_100f1d4 = 0;
-int g_100f898 = 0;
-int g_100f89c = 0;
-int g_100f940 = 0;
-int g_100f950 = 0;
-int g_678de8 = 0;
-int g_678dec = 0;
-int g_67d3b0 = 0;
-int g_67d8ec = 0;
-int g_6b7e90 = 0;
-int g_7725e4 = 0;
-int g_772d3c = 0;
-int g_772d40 = 0;
+int d3snd_RainLastUpdateTime = 0;
+int d3snd_RainLastUpdateHour = 0;
+int d3snd_RainLastUpdateSlice = 0;
+short d3snd_RainLastUpdateTail = 0;
+int * d3snd_RainDripVoice = 0;
+int * d3snd_RainLightNearVoice = 0;
+int * d3snd_RainMediumNearVoice = 0;
+int * d3snd_RainHeavyNearVoice = 0;
+int * d3snd_RainLightFarVoice = 0;
+int * d3snd_RainMediumFarVoice = 0;
+int * d3snd_RainHeavyFarVoice = 0;
+int d2_ComboCycleIndex = 0;
+int d2_ActiveSliderOffsetY = 0;
+int d2_EditCursorPosX = 0;
+int d2_EditCursorPosY = 0;
+int d2_ActiveControlMaxLen = 0;
+int d2_ActiveControlIdleState = 0;
+int sb_SampleFadeDuration = 0;
+int sb_StopAllFadeDuration = 0;
+int d2_ExtraSymbolsResourceId = 0;
+int d2_TextCaretElementId = 0;
+int sb_VoicesFadingOut = 0;
+int d2_ActiveButtonLatch = 0;
+int d3snd_RainLastSeason = 0;
+int d3snd_WindGustLastTick = 0;
 char io_RightShiftKeyDown = 0;
 
 /* Function stubs */

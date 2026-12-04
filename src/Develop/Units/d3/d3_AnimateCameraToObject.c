@@ -52,7 +52,7 @@ void __cdecl d3_AnimateCameraToObject(char* entity)
 	w[1] = p[1] + r[1];
 	w[2] = p[2] + r[2];
 	h = d3_SampleAverageTerrainHeight(w);
-	w[1] = h + ((g_6a2560 - g_6a2558) * d3_CameraHeightFraction + g_6a2558);
+	w[1] = h + ((d3_CameraMaxHeight - d3_CameraMinHeight) * d3_CameraHeightFraction + d3_CameraMinHeight);
 	dir[1] = w[1] - p[1];
 	d3_GetObjectVerticalBounds(entity, &lo, &hi);
 	n = r[1] / ((hi - lo) * 0.5f + dir[1]);
@@ -66,12 +66,12 @@ void __cdecl d3_AnimateCameraToObject(char* entity)
 	d3_ActiveCameraAnimation = 0;
 	d3_CameraAnimating = 0;
 	h = d3_SampleAverageTerrainHeight(w);
-	w[1] = h + ((g_6a2560 - g_6a2558) * d3_CameraHeightFraction + g_6a2558);
+	w[1] = h + ((d3_CameraMaxHeight - d3_CameraMinHeight) * d3_CameraHeightFraction + d3_CameraMinHeight);
 	cam = d3_ActiveCamera;
 	dx = w[0] - *(float*) (cam + 0x4c);
 	dy = w[1] - *(float*) (cam + 0x50);
 	dz = w[2] - *(float*) (cam + 0x54);
-	n = g_6a256c;
+	n = d3_CameraAnimDuration;
 	len = (float) sqrt(dz * dz + dy * dy + dx * dx) * n * 0.0005f;
-	d3_AnimateObjectTransform(cam, w, t, (int) MINV(MAXV(n, len), (float) (g_6a256c * 3)), 0x68);
+	d3_AnimateObjectTransform(cam, w, t, (int) MINV(MAXV(n, len), (float) (d3_CameraAnimDuration * 3)), 0x68);
 }

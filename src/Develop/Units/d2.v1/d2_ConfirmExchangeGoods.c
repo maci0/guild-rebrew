@@ -18,9 +18,9 @@ typedef struct {
 // SIZE 0x2f4
 
 
-extern char g_6aacdc[];
+extern char str_locations_geldleihe_geldleihe_WechselGeldbote[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern double g_665fb0;
+extern double dbl_0_03;
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -37,8 +37,8 @@ void __cdecl d2_DestroyForm(int);
 #define CONFIRM_ACCEPT 0
 #define CONFIRM_OWNER_ID (((ENTITY_SLOT*)g_slot_table)[((BUILDING_RECORD*)who)->slot_index.u16].entity_id.s32)
 #else
-#define CONFIRM_FORM g_6aacdc
-#define CONFIRM_FEE g_665fb0
+#define CONFIRM_FORM str_locations_geldleihe_geldleihe_WechselGeldbote
+#define CONFIRM_FEE dbl_0_03
 #define CONFIRM_ACCEPT 2
 #define CONFIRM_OWNER_ID (((ENTITY_RECORD*)gm_EntitySlotTable)[((BUILDING_RECORD*)who)->slot_index.u16].entity_id)
 #endif

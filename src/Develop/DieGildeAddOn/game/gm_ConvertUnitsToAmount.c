@@ -1,4 +1,4 @@
-extern char g_699398[];
+extern char gm_CharacterStatRecords[];
 #if defined(REBREW_GOLDDE)
 #define GM_UNIT_DESC_BASE 0x810154
 #elif defined(REBREW_GOLD)
@@ -16,5 +16,5 @@ int __cdecl gm_ConvertUnitsToAmount(int value, int index)
 
 	index &= 0xff;
 	e = *(unsigned short*) (GM_UNIT_DESC_BASE + index * 756);
-	return *(int*) (((int) g_699398 + 0x224) + e * 4) * value;
+	return *(int*) (((int) gm_CharacterStatRecords + 0x224) + e * 4) * value;
 }

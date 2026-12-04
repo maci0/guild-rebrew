@@ -43,8 +43,8 @@ void __cdecl d2_SetSlotVisibility(int, int);
 #endif
 
 #ifdef REBREW_GOLD
-#define HUD_CONTROL_SELECTION(id) (g_00f8f080[id].f28)
-#define HUD_CONTROL_VALUE(id) (g_00f8f080[id].f08)
+#define HUD_CONTROL_SELECTION(id) (d2_Controls[id].f28)
+#define HUD_CONTROL_VALUE(id) (d2_Controls[id].f08)
 #else
 #define HUD_CONTROL_SELECTION(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_038)
 #define HUD_CONTROL_VALUE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_008)
@@ -90,7 +90,7 @@ void __cdecl d2_UpdateCombatUnitHud(void)
 					d2_SetElementValue(q->icon, 0);
 				}
 				io_FormatTextBuffer(buf, str_1N1_i, *(unsigned short*) q->unit,
-					(int) (gm_GetEntityHealthRatio(q->unit) * g_662c38));
+					(int) (gm_GetEntityHealthRatio(q->unit) * dbl_100_0));
 				d2_SetLabelText(q->text, buf);
 				r = (int*) gm_GetUnitWeaponSpec(q->unit);
 				if (r != 0 && *r != 0) {

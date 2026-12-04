@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int sb_WaveDriver;
 extern int sb_Voices;
-extern int g_6b7e90;
-extern int g_678de8;
-extern int g_678dec;
+extern int sb_VoicesFadingOut;
+extern int sb_SampleFadeDuration;
+extern int sb_StopAllFadeDuration;
 extern volatile int gm_GameTicks;
 
 extern int __cdecl msx_GetSampleStatus(int a0);
@@ -40,9 +40,9 @@ void __cdecl sb_UpdateVoices(void)
 
     if (sb_WaveDriver == 0)
         return;
-    if (g_6b7e90 == 0)
+    if (sb_VoicesFadingOut == 0)
     {
-        if (g_678de8 == 0)
+        if (sb_SampleFadeDuration == 0)
             return;
         now = gm_GameTicks * 8 + gm_GameTicks * 4 + gm_GameTicks;
         i = 0;
@@ -62,12 +62,12 @@ void __cdecl sb_UpdateVoices(void)
                 {
                     if (p->flags14 & 3)
                     {
-                        if ((unsigned int)(now - p->start10) < (unsigned int)g_678de8)
+                        if ((unsigned int)(now - p->start10) < (unsigned int)sb_SampleFadeDuration)
                         {
                             if (p->flags14 & 1)
-                                msx_SetSampleVolume(p->obj, ((float)(unsigned int)(now - p->start10) / (unsigned int)g_678de8 * (unsigned int)p->speed24));
+                                msx_SetSampleVolume(p->obj, ((float)(unsigned int)(now - p->start10) / (unsigned int)sb_SampleFadeDuration * (unsigned int)p->speed24));
                             else
-                                msx_SetSampleVolume(p->obj, ((float)(unsigned int)(p->start10 - now + g_678de8) / (unsigned int)g_678de8 * (unsigned int)p->speed24));
+                                msx_SetSampleVolume(p->obj, ((float)(unsigned int)(p->start10 - now + sb_SampleFadeDuration) / (unsigned int)sb_SampleFadeDuration * (unsigned int)p->speed24));
                         }
                         else if (p->flags14 & 2)
                         {
@@ -123,15 +123,15 @@ void __cdecl sb_UpdateVoices(void)
                 {
                     value = 0;
                     now = gm_GameTicks * 8 + gm_GameTicks * 4 + gm_GameTicks;
-                    if ((unsigned int)(now - p->start10) < (unsigned int)g_678dec)
+                    if ((unsigned int)(now - p->start10) < (unsigned int)sb_StopAllFadeDuration)
                         msx_SetSampleVolume(p->obj,
-                            ((float)(unsigned int)(now - p->start10) / (unsigned int)g_678dec * (unsigned int)p->speed24));
+                            ((float)(unsigned int)(now - p->start10) / (unsigned int)sb_StopAllFadeDuration * (unsigned int)p->speed24));
                     else
                         sb_StopVoice(p, 0);
                 }
                 i++;
             } while (i < sb_VoiceCount);
         }
-        g_6b7e90 = value == 0 ? 1 : 0;
+        sb_VoicesFadingOut = value == 0 ? 1 : 0;
     }
 }

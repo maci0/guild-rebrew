@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern char g_774944;
+extern char main_WindowActivated;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
@@ -13,7 +13,7 @@ void __cdecl d3_FreeSlotBufferTables(void);
 #define SHUTDOWN_ACTIVE_FLAG (*(char*)0x6f258c)
 #define SHUTDOWN_FREE_BUFFERS d3_FreeSlotBufferTables
 #else
-#define SHUTDOWN_ACTIVE_FLAG g_774944
+#define SHUTDOWN_ACTIVE_FLAG main_WindowActivated
 #define SHUTDOWN_FREE_BUFFERS d3_FreeRenderVertexBuffers
 #endif
 /* ADDRESS: GOLDDE 0x0051fa30 */

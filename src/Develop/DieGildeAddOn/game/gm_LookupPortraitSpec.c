@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
-extern char g_770b80[];
+extern char gm_EntitySlotTable[];
 extern unsigned char g_entity_type_bytes[];
-extern char g_690648[];
-extern char g_690f98[];
+extern char gm_WorkerMaleHeadSets[];
+extern char gm_WorkerFemaleHeadSets[];
 extern char g_SpyHeadSets[];
 extern char gm_FemaleHeadSets[];
 extern char gm_MaleHeadSets[];
@@ -34,15 +34,15 @@ CHARACTER_PORTRAIT_SPEC* __cdecl gm_LookupPortraitSpec(unsigned int player)
     kind = g_entity_type_bytes[off];
     if (!kind && (float) *(unsigned short*) (gm_EntityAgeField + off)
         < *(float*) (gm_EntityAgeLimitField + off)) {
-        if (g_770b80[off + 9])
+        if (gm_EntitySlotTable[off + 9])
             return (CHARACTER_PORTRAIT_SPEC*) 0x6118d0;
         return (CHARACTER_PORTRAIT_SPEC*) 0x611888;
     }
-    if (g_770b80[off + 0x1f4] && *(int*) (g_770b80 + off + 0x18c) != -1) {
-        value = *(int*) (g_770b80 + off + 0x18c);
+    if (gm_EntitySlotTable[off + 0x1f4] && *(int*) (gm_EntitySlotTable + off + 0x18c) != -1) {
+        value = *(int*) (gm_EntitySlotTable + off + 0x18c);
         *(int*) 0x6f1bb0 = (*(int*) 0x6f1bb0 + 1) % 8;
         result = (CHARACTER_PORTRAIT_SPEC*) 0x91ac40 + *(int*) 0x6f1bb0;
-        strcpy(result->name, g_770b80 + off + 0x1f4);
+        strcpy(result->name, gm_EntitySlotTable + off + 0x1f4);
         value -= 0x639;
         result->value[0] = value;
         result->value[1] = value;
@@ -50,12 +50,12 @@ CHARACTER_PORTRAIT_SPEC* __cdecl gm_LookupPortraitSpec(unsigned int player)
         result->value[3] = value;
         return result;
     }
-    if (g_770b80[off + 2] == 0x11)
+    if (gm_EntitySlotTable[off + 2] == 0x11)
         return (CHARACTER_PORTRAIT_SPEC*) g_SpyHeadSets + (unsigned short) gm_RandomMod(3);
     if (kind) {
-        if (g_770b80[off + 9] == 0)
+        if (gm_EntitySlotTable[off + 9] == 0)
             table = (CHARACTER_PORTRAIT_SPEC*) gm_MaleHeadSets;
-        else if (g_770b80[off + 9] == 1)
+        else if (gm_EntitySlotTable[off + 9] == 1)
             table = (CHARACTER_PORTRAIT_SPEC*) gm_FemaleHeadSets;
         current = table;
         do {
@@ -71,12 +71,12 @@ CHARACTER_PORTRAIT_SPEC* __cdecl gm_LookupPortraitSpec(unsigned int player)
         } while (i < 0x5f);
         return table + i;
     }
-    kind = *(unsigned char*) (g_770b80 + off + 0x165);
+    kind = *(unsigned char*) (gm_EntitySlotTable + off + 0x165);
     if (kind) {
-        if (g_770b80[off + 9] == 0)
-            table = (CHARACTER_PORTRAIT_SPEC*) g_690648;
-        else if (g_770b80[off + 9] == 1)
-            table = (CHARACTER_PORTRAIT_SPEC*) g_690f98;
+        if (gm_EntitySlotTable[off + 9] == 0)
+            table = (CHARACTER_PORTRAIT_SPEC*) gm_WorkerMaleHeadSets;
+        else if (gm_EntitySlotTable[off + 9] == 1)
+            table = (CHARACTER_PORTRAIT_SPEC*) gm_WorkerFemaleHeadSets;
         current = table;
         do {
             if (!current->id) {
@@ -93,9 +93,9 @@ CHARACTER_PORTRAIT_SPEC* __cdecl gm_LookupPortraitSpec(unsigned int player)
             current++;
         } while (i < 0x23);
     }
-    if (g_770b80[off + 9] == 0)
-        table = (CHARACTER_PORTRAIT_SPEC*) g_690648;
-    else if (g_770b80[off + 9] == 1)
-        table = (CHARACTER_PORTRAIT_SPEC*) g_690f98;
+    if (gm_EntitySlotTable[off + 9] == 0)
+        table = (CHARACTER_PORTRAIT_SPEC*) gm_WorkerMaleHeadSets;
+    else if (gm_EntitySlotTable[off + 9] == 1)
+        table = (CHARACTER_PORTRAIT_SPEC*) gm_WorkerFemaleHeadSets;
     return table;
 }

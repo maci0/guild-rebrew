@@ -17,9 +17,9 @@ void __cdecl d2_ResetUiInputAndBounds(void)
 	io_ClearInputState();
 	d2_ShowStatusBanner(str_empty);
 	d2_SetMouseTooltip(str_empty);
-	g_6772c4 = 1;
-	g_6b5c80 = 0;
+	CursorOsBypass = 1;
+	io_MouseLeftBound = 0;
 	d2_MouseTopBoundary = 0;
-	d2_MouseRightBoundary = g_1040494 - 8;
+	d2_MouseRightBoundary = d2_ViewportWidth - 8;
 	d2_MouseBottomBoundary = d2_ScreenHeight;
 }

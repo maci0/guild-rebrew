@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/cut_entity_slot.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char* g_772eb4; extern int g_772f2c; extern unsigned short* cut_CombatDefenderEntity; extern int d3_ActiveScene;
+extern char* cut_ActiveBattleContext; extern int cut_DuelTurnCounter; extern unsigned short* cut_CombatDefenderEntity; extern int d3_ActiveScene;
 char* __cdecl gm_LookupEntityRecordIn32SlotTable(int id);
 unsigned short __cdecl gm_RandomMod(int code);
 CUT_ENTITY_SLOT* __cdecl gm_FindOrCreateEntitySlot(int a, char* s);
@@ -34,11 +34,11 @@ int __cdecl cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 	double ratio;
 	double val;
 
-	level = g_772f2c;
+	level = cut_DuelTurnCounter;
 	if (level < 1) {
 		return level;
 	}
-	list = g_772eb4;
+	list = cut_ActiveBattleContext;
 	if (teamPtr == (int) cut_CombatDefenderEntity) {
 		base = list + 0xc0;
 	} else {

@@ -1,4 +1,4 @@
-extern char g_6b7e98[];
+extern char evt_CurrentScript[];
 extern char evt_WaitingScriptTask[];
 void __cdecl free(void* p);
 
@@ -14,7 +14,7 @@ int __cdecl evt_InvokeExternalCommand(char* ctx)
 	cb = *(char**) (ctx + 0xc5c);
 	*(char**) &evt_WaitingScriptTask = cb;
 	*(int*) (ctx + 0xc5c) = 0;
-	*(int*) (*(char**) &g_6b7e98 + 0xc60) = 0;
+	*(int*) (*(char**) &evt_CurrentScript + 0xc60) = 0;
 	switch (*(int*) (cb + 0x20)) {
 	case 0:
 		result = ((int (__cdecl*) (void)) * (void**) (cb + 0x44))();

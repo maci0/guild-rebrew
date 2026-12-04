@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int g_774960;
+extern int main_RoundEndRequested;
 
 
 
@@ -29,7 +29,7 @@ void __cdecl d2_ShowEndRoundDialog(void)
 	} while (main_RunFrameLoop((void*) d2_ShowEndRoundDialog, 0x67fff) != 0);
 	d2_DestroyForm(h);
 	if (q != 0) {
-		g_774960 = 1;
+		main_RoundEndRequested = 1;
 		main_ExitToFrameHandler((void*) main_RunGameLoop);
 	}
 }

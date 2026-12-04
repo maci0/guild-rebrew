@@ -6,7 +6,7 @@
 /* ADDRESS: GOLD 0x00478860 */
 void __cdecl d2_SetMouseTooltip(char* text)
 {
-	strcpy(g_f8aae0, text);
+	strcpy(d2_HoverTextBuffer, text);
 }
 #else
 extern char d2_HoverTextBuffer[];

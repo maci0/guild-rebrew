@@ -2,7 +2,7 @@
 #include "Develop/Units/d2.v1/control_kinds.h"
 #if !defined(REBREW_GOLD)
 extern D2_RADIO_GROUP g_102cbc4[8];
-extern int g_14ce904, g_14ce900, d2_CurrentElementId, g_67d38c, g_14ce8d8, g_14ce8cc;
+extern int io_MouseWheelDown, io_MouseWheelUp, d2_CurrentElementId, d2_HoverWheelWindow, io_LeftButtonPressed, io_LeftButtonClicked;
 #endif
 void __cdecl d2_SelectRadioGroup(int, int);
 int __cdecl io_SetMouseCursorPos(int, int);
@@ -99,7 +99,7 @@ scan:
 		sel %= count;
 		if (*(int*) 0x14673c4) {
 			id = grp[groupIndex].ids[sel];
-			el = &((RadioCtrlGold*) g_00f8f080)[id];
+			el = &((RadioCtrlGold*) d2_Controls)[id];
 			io_SetMouseCursorPos(
 				(el->width * 0.5f + el->x),
 				(el->height * 0.5f + el->y));
@@ -116,7 +116,7 @@ scan:
 		sel %= count;
 		if (*(int*) 0x14673c0) {
 			id = grp[groupIndex].ids[sel];
-			el = &((RadioCtrlGold*) g_00f8f080)[id];
+			el = &((RadioCtrlGold*) d2_Controls)[id];
 			io_SetMouseCursorPos(
 				(el->width * 0.5f + el->x),
 				(el->height * 0.5f + el->y));
@@ -135,7 +135,7 @@ scan:
 			io_LastKeyScancode = 0;
 			id = grp[groupIndex].ids[sel];
 			d2_CurrentElementId = id;
-			el = &((RadioCtrlGold*) g_00f8f080)[id];
+			el = &((RadioCtrlGold*) d2_Controls)[id];
 			if (el->kind != 9) {
 				d2_DialogButtonAction = el->value_008;
 			}
@@ -173,7 +173,7 @@ scan:
 			for (i = 0; i < count; i++) {
 				if (g_102cbc4[groupIndex].ids[i] == d2_CurrentElementId
 					&& (!(*(unsigned char*) (groupIndex * 0x8c + (unsigned long)&d2_RadioGroups) & 1)
-						|| g_14ce8cc)) {
+						|| io_LeftButtonClicked)) {
 					sel = i;
 				}
 			}
@@ -183,14 +183,14 @@ scan:
 		}
 	}
 	key = io_LastKeyScancode;
-	id = g_67d38c;
-	if (key == (char) 0xc8 || (g_14ce904 && id == -1)) {
+	id = d2_HoverWheelWindow;
+	if (key == (char) 0xc8 || (io_MouseWheelDown && id == -1)) {
 		sel--;
-		alt = g_14ce904;
+		alt = io_MouseWheelDown;
 	}
-	else if (key == (char) 0xd0 || (g_14ce900 && id == -1)) {
+	else if (key == (char) 0xd0 || (io_MouseWheelUp && id == -1)) {
 		sel++;
-		alt = g_14ce900;
+		alt = io_MouseWheelUp;
 	}
 	else {
 		goto skip;
@@ -228,7 +228,7 @@ skip:
 	if (io_LastKeyScancode != 0x1c) {
 		return;
 	}
-	g_14ce8d8 = 1;
+	io_LeftButtonPressed = 1;
 	io_LastKeyScancode = 0;
 	id = g_102cbc4[groupIndex].ids[sel];
 	d2_CurrentElementId = id;

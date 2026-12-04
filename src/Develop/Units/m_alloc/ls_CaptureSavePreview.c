@@ -28,7 +28,7 @@ typedef struct {
 	void* surf;
 } Tex;
 
-extern int g_14ce86c;
+extern int d3_RenderPixelFormat;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 Tex* __cdecl d2_CreateSurface(TexDesc*, int);
@@ -56,19 +56,19 @@ void __cdecl ls_CaptureSavePreview(void)
 	d.fmt = 0x17;
 	small = d2_CreateSurface(&d, 0);
 	memset(&d, 0, sizeof(d));
-	d.w = g_1040494;
+	d.w = d2_ViewportWidth;
 	d.h = d2_ScreenHeight;
-	d.fmt = g_14ce86c;
+	d.fmt = d3_RenderPixelFormat;
 	big = d2_CreateSurface(&d, 0);
 	src.left = 0;
 	src.top = 0x40;
-	src.right = g_1040494 - 0xa0;
+	src.right = d2_ViewportWidth - 0xa0;
 	src.bottom = d2_ScreenHeight - 0x40;
 	dst.left = 0;
 	dst.right = 0xa0;
 	dst.top = 0;
 	dst.bottom = 0x78;
-	d2_BlitSurfaceToSurface(0, 0, g_1040494, d2_ScreenHeight, d2_ScreenSurface, 0, 0, big);
+	d2_BlitSurfaceToSurface(0, 0, d2_ViewportWidth, d2_ScreenHeight, d2_ScreenSurface, 0, 0, big);
 	D3DXLoadSurfaceFromSurface(small->surf, 0, &dst, big->surf, 0, &src, 4, 0xff000000);
 	d2_LockSurface(small);
 	k = 0;

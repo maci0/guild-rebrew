@@ -1,6 +1,6 @@
-extern char g_677c94[];
-extern int g_6b23a4;
-extern int g_6b25b0;
+extern char str_space_lit[];
+extern int crt_CtypeTablePtr;
+extern int crt_MbCurMax;
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 
@@ -28,7 +28,7 @@ void __cdecl evt_RunScriptLine(char* o, char* line)
 	int i;
 	int num;
 
-	*(unsigned short*) delim = *(const unsigned short*) &g_677c94;
+	*(unsigned short*) delim = *(const unsigned short*) &str_space_lit;
 	count = 0;
 	strcpy(buf, line);
 	p = strtok(buf, delim);
@@ -48,10 +48,10 @@ void __cdecl evt_RunScriptLine(char* o, char* line)
 	}
 	for (i = 0; i < count; i++) {
 		p = tokens + i * 0x40;
-		if (*&g_6b25b0 > 1) {
+		if (*&crt_MbCurMax > 1) {
 			num = _isctype(*p, 4);
 		} else {
-			num = *(*(unsigned char**) (int) &g_6b23a4 + *p * 2) & 4;
+			num = *(*(unsigned char**) (int) &crt_CtypeTablePtr + *p * 2) & 4;
 		}
 		if (num != 0) {
 			values[i] = atoi(p);

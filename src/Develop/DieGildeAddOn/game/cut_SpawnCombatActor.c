@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/game/entity.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
-extern int g_9b4a40[];
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl ch_SpawnEntityCharacter(char*, int, int*, int*, int, int*);
@@ -28,7 +27,7 @@ void* __cdecl cut_SpawnCombatActor(int entityId, int dummyName)
 
 	src = (char*) gm_LookupEntityRecordById(entityId);
 	i = 0;
-	pool = (EntityStruct*) g_9b4a40;
+	pool = (EntityStruct*) gm_SmallEntityTable;
 	scan = pool;
 	do {
 		if (scan->entity_index == 0xffff)
@@ -39,21 +38,21 @@ void* __cdecl cut_SpawnCombatActor(int entityId, int dummyName)
 found:
 	rec = (char*) &pool[i];
 	pool[i] = *(EntityStruct*) src;
-	*(int*) ((char*) g_9b4a40 + i * 0x21c + 0x1ac) = 0;
-	*(int*) ((char*) g_9b4a40 + i * 0x21c + 0x184) = 0;
+	*(int*) ((char*) gm_SmallEntityTable + i * 0x21c + 0x1ac) = 0;
+	*(int*) ((char*) gm_SmallEntityTable + i * 0x21c + 0x184) = 0;
 	ch_SpawnEntityCharacter(rec, d3_CurrentContextIndex, 0, 0, 0, (int*) dummyName);
-	obj = *(char**) ((char*) g_9b4a40 + i * 0x21c + 0x184);
+	obj = *(char**) ((char*) gm_SmallEntityTable + i * 0x21c + 0x184);
 	*(unsigned char*) (obj + 0x240) = 4;
-	obj = *(char**) ((char*) g_9b4a40 + i * 0x21c + 0x184);
+	obj = *(char**) ((char*) gm_SmallEntityTable + i * 0x21c + 0x184);
 	*(unsigned char*) (obj + 0x8d) |= 0x80;
 	ch_UpdateHeldObjectAttachment(rec);
 	gear = gm_GetEquippedCombatGear(src);
-	obj = *(char**) ((char*) g_9b4a40 + i * 0x21c + 0x184);
+	obj = *(char**) ((char*) gm_SmallEntityTable + i * 0x21c + 0x184);
 	*(float*) (obj + 0x1a0) =
 	    ((double) gear->f_9 * (2.0 / 7.0));
-	obj = *(char**) ((char*) g_9b4a40 + i * 0x21c + 0x184);
+	obj = *(char**) ((char*) gm_SmallEntityTable + i * 0x21c + 0x184);
 	nameBuf = *(int*) (obj + 0x34);
-	sprintf((char*) nameBuf, "cmb_%i", *(int*) ((char*) g_9b4a40 + i * 0x21c + 4));
+	sprintf((char*) nameBuf, "cmb_%i", *(int*) ((char*) gm_SmallEntityTable + i * 0x21c + 4));
 	activeItem = gm_FindEntityActiveItem(src);
 	if (activeItem != 0) {
 		if (gear->f_58 == 2) {

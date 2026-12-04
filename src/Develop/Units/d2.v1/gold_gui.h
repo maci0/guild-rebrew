@@ -172,7 +172,7 @@ typedef struct D2_CONTROL_GOLD {
 } D2_CONTROL_GOLD;
 
 /* Existing GOLD table pointer; this declaration does not allocate storage. */
-extern GuiEnt *g_00f8f080;
+extern GuiEnt *d2_Controls;
 #endif /* REBREW_GOLD */
 
 #endif

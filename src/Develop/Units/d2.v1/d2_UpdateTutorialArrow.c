@@ -1,6 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* d2_TutorialState;
-extern int g_774650;
+extern int main_FrameLoopDepth;
 extern volatile unsigned int gm_GameTicks;
 
 int __cdecl d2_SetSlotVisibility(int, int);
@@ -53,7 +53,7 @@ void __cdecl d2_UpdateTutorialArrow(int a0)
 	if (handle != -1) {
 		d2_ReorderControlStack(handle);
 		o = d2_TutorialState;
-		if (*(int*) (o + 0x64) != g_774650) {
+		if (*(int*) (o + 0x64) != main_FrameLoopDepth) {
 			d2_SetSlotVisibility(*(int*) (o + 0x60), 0);
 		} else {
 			d2_SetSlotVisibility(*(int*) (o + 0x60), 1);
@@ -62,7 +62,7 @@ void __cdecl d2_UpdateTutorialArrow(int a0)
 	}
 
 	if (a0 == 0) {
-		*(int*) (o + 0x64) = g_774650;
+		*(int*) (o + 0x64) = main_FrameLoopDepth;
 		*(unsigned int*) (d2_TutorialState + 0x5c) = gm_GameTicks;
 		*(int*) (d2_TutorialState + 0x58) = 2;
 		o = d2_TutorialState;

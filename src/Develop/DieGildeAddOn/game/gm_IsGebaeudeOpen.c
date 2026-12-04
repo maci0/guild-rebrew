@@ -12,16 +12,16 @@ int __cdecl gm_IsGebaeudeOpen(unsigned char* p, int* lo, int* hi)
 	int i;
 
 	t = &((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*p];
-	for (i = 0; g_6aa0b0[i].key != 0; i++) {
-		if (t->category == g_6aa0b0[i].key) {
+	for (i = 0; gm_BuildingHoursTable[i].key != 0; i++) {
+		if (t->category == gm_BuildingHoursTable[i].key) {
 			if (lo != 0) {
-				*lo = g_6aa0b0[i].lo;
+				*lo = gm_BuildingHoursTable[i].lo;
 			}
 			if (hi != 0) {
-				*hi = g_6aa0b0[i].hi;
+				*hi = gm_BuildingHoursTable[i].hi;
 			}
-			if (gm_GameTimeHour >= (unsigned short) g_6aa0b0[i].lo &&
-			    gm_GameTimeHour < (unsigned short) g_6aa0b0[i].hi) {
+			if (gm_GameTimeHour >= (unsigned short) gm_BuildingHoursTable[i].lo &&
+			    gm_GameTimeHour < (unsigned short) gm_BuildingHoursTable[i].hi) {
 				return 1;
 			}
 			return 0;

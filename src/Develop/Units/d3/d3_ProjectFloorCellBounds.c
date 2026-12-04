@@ -1,19 +1,19 @@
 #include "Develop/Units/d3/d3_floor_tl.h"
-extern float g_1042150;
-extern float g_1042154;
-extern float g_1042158;
+extern float d3_FloorCellAxisYX;
+extern float d3_FloorCellAxisYY;
+extern float d3_FloorCellAxisYZ;
 extern float g_1042160;
 extern float g_1042164;
 extern float g_1042168;
-extern float g_1042180;
-extern float g_1042184;
-extern float g_1042188;
-extern float g_1042190;
-extern float g_1042194;
-extern float g_1042198;
+extern float d3_FloorCellOriginX;
+extern float d3_FloorCellOriginY;
+extern float d3_FloorCellOriginZ;
+extern float d3_FloorCellAxisXX;
+extern float d3_FloorCellAxisXY;
+extern float d3_FloorCellAxisXZ;
 
 /* Eight projected corners, 0x50 bytes each, 0x6b8080..0x6b8300. */
-float g_6b8080[8][20];
+float d3_FloorCellProjectedCorners[8][20];
 
 /* Camera/projection matrix builder: combines a translation step with the
    basis rows from the constant block at 0x1042180 and stores the four
@@ -27,12 +27,12 @@ typedef struct {
 
 /* Project one corner of the cell box. */
 #define PROJECT_CORNER(out, xs, ys) \
-    q.x = g_1042190 * xs + g_1042180; \
-    q.y = g_1042194 * xs + g_1042184; \
-    q.z = g_1042198 * xs + g_1042188; \
-    t.x = g_1042150 * ys + q.x; \
-    t.y = g_1042154 * ys + q.y; \
-    t.z = g_1042158 * ys + q.z; \
+    q.x = d3_FloorCellAxisXX * xs + d3_FloorCellOriginX; \
+    q.y = d3_FloorCellAxisXY * xs + d3_FloorCellOriginY; \
+    q.z = d3_FloorCellAxisXZ * xs + d3_FloorCellOriginZ; \
+    t.x = d3_FloorCellAxisYX * ys + q.x; \
+    t.y = d3_FloorCellAxisYY * ys + q.y; \
+    t.z = d3_FloorCellAxisYZ * ys + q.z; \
     out[0] = g_1042160 * z + t.x; \
     out[1] = g_1042164 * z + t.y; \
     out[2] = g_1042168 * z + t.z
@@ -54,14 +54,14 @@ unsigned int __cdecl d3_ProjectFloorCellBounds(D3_FLOOR_TL* floor, int cell, int
     y0 = (floor->f_4 * gridY);
     y1 = ((gridY + 1) * floor->f_4);
     z = *(unsigned char*) (cell + 0x1ec);
-    PROJECT_CORNER(g_6b8080[0], x0, y0);
-    PROJECT_CORNER(g_6b8080[1], x1, y0);
-    PROJECT_CORNER(g_6b8080[2], x1, y1);
-    PROJECT_CORNER(g_6b8080[3], x0, y1);
+    PROJECT_CORNER(d3_FloorCellProjectedCorners[0], x0, y0);
+    PROJECT_CORNER(d3_FloorCellProjectedCorners[1], x1, y0);
+    PROJECT_CORNER(d3_FloorCellProjectedCorners[2], x1, y1);
+    PROJECT_CORNER(d3_FloorCellProjectedCorners[3], x0, y1);
     z = *(unsigned char*) (((int) floor) + 0x28d + (gridX + gridY * 8) * 500);
-    PROJECT_CORNER(g_6b8080[4], x0, y0);
-    PROJECT_CORNER(g_6b8080[5], x1, y0);
-    PROJECT_CORNER(g_6b8080[6], x1, y1);
-    PROJECT_CORNER(g_6b8080[7], x0, y1);
-    return (unsigned int) g_6b8080;
+    PROJECT_CORNER(d3_FloorCellProjectedCorners[4], x0, y0);
+    PROJECT_CORNER(d3_FloorCellProjectedCorners[5], x1, y0);
+    PROJECT_CORNER(d3_FloorCellProjectedCorners[6], x1, y1);
+    PROJECT_CORNER(d3_FloorCellProjectedCorners[7], x0, y1);
+    return (unsigned int) d3_FloorCellProjectedCorners;
 }

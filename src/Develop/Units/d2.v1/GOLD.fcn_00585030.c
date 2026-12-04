@@ -8,9 +8,9 @@
 #include "Develop/Units/vfs/vfs.h"
 
 extern char* g_entity_type_table;
-extern GuiWin g_1015f40[];
+extern GuiWin d2_Windows[];
 extern int gm_GameTimeHour;
-extern char g_679060[];
+extern char str_fmt_s[];
 
 int __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl d2_CheckOwnerBlocked(int);
@@ -123,15 +123,15 @@ void __cdecl d2_OpenTradeSearch(unsigned char* gebaeude)
 	d2_ResetBuildingUiSlots();
 	d2_CenterTopLevelWindows(menu);
 	d2_SetForm(menu, 2);
-	i = g_1015f40[d2_CurrentWindowId].width / 2 - 0xa8;
+	i = d2_Windows[d2_CurrentWindowId].width / 2 - 0xa8;
 	for (count = 0; count < n; count++) {
 		h = d2_AddElementToWindow((i + 0x28), (count * 0x50 + 0x19),
 				ids[count] + 0xdf, d2_CurrentWindowId);
-		((D2_CONTROL_GOLD*) g_00f8f080)[h].value_04c = 1;
-		((D2_CONTROL_GOLD*) g_00f8f080)[h].flags_1c0 = 3;
-		((D2_CONTROL_GOLD*) g_00f8f080)[h].value_1cc = 100;
-		((D2_CONTROL_GOLD*) g_00f8f080)[h].value_1d0 = 0x10;
-		((D2_CONTROL_GOLD*) g_00f8f080)[h].font = 0x54;
+		((D2_CONTROL_GOLD*) d2_Controls)[h].value_04c = 1;
+		((D2_CONTROL_GOLD*) d2_Controls)[h].flags_1c0 = 3;
+		((D2_CONTROL_GOLD*) d2_Controls)[h].value_1cc = 100;
+		((D2_CONTROL_GOLD*) d2_Controls)[h].value_1d0 = 0x10;
+		((D2_CONTROL_GOLD*) d2_Controls)[h].font = 0x54;
 		d2_SetControlText(h, *(int*) (0x143c860 + ids[count] * 8));
 		handles[count] = h;
 		d2_SetElementEnabledVisibility(h, 1);
@@ -169,7 +169,7 @@ void __cdecl d2_OpenTradeSearch(unsigned char* gebaeude)
 				} else if (counts[i] > 1) {
 					io_FormatTextBuffer(text, 0x4220, counts[i], 0x22d, ids[i] * 2 + 0x9a8);
 				} else {
-					io_FormatTextBuffer(text, (int) g_679060, ids[i] * 2 + 0x9a8);
+					io_FormatTextBuffer(text, (int) str_fmt_s, ids[i] * 2 + 0x9a8);
 				}
 			} else {
 				if (counts[i] == 1) {
@@ -177,7 +177,7 @@ void __cdecl d2_OpenTradeSearch(unsigned char* gebaeude)
 				} else if (counts[i] > 1) {
 					io_FormatTextBuffer(text, 0x412a, counts[i], 0x228, ids[i] * 2 + 0x9a8);
 				} else {
-					io_FormatTextBuffer(text, (int) g_679060, ids[i] * 2 + 0x9a8);
+					io_FormatTextBuffer(text, (int) str_fmt_s, ids[i] * 2 + 0x9a8);
 				}
 			}
 			d2_SetControlText(handles[i], (int) text);

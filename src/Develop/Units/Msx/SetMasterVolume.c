@@ -2,7 +2,7 @@
 #include <windows.h>
 #include "Develop/Units/Msx/msx.h"
 
-extern char g_6b7090[];
+extern char msx_VolumeLogBuffer[];
 
 /* ADDRESS: GOLDDE 0x0041cc90 */
 void __cdecl SetMasterVolume(int vol)
@@ -19,5 +19,5 @@ void __cdecl SetMasterVolume(int vol)
 	msx_SetMasterVolume(msx_TrackDriver, (int) (vol * msx_MasterFadeScale));
 	LeaveCriticalSection(&msx_TrackLock);
 	msx_MasterVolume = vol;
-	sprintf(g_6b7090, "Fademodifier is %f, Mastervolume is %d", msx_MasterFadeScale, vol);
+	sprintf(msx_VolumeLogBuffer, "Fademodifier is %f, Mastervolume is %d", msx_MasterFadeScale, vol);
 }

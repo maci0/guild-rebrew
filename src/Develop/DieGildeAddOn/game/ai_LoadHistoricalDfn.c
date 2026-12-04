@@ -20,7 +20,7 @@ typedef struct Table {
 } Table;
 
 extern struct VFS_DIR* vfs_RootDir;
-extern char g_67fbe8[];
+extern char str_hmt_CreateBinaryFile[];
 
 void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 unsigned int __cdecl vfs_ReadData(char* buf, int size, int count, char* stream);
@@ -64,11 +64,11 @@ int __cdecl ai_LoadHistoricalDfn(Table* t)
 		m_FreeTracked(t->first);
 		t->first = 0;
 	}
-	t->second = m_alloc(t->n_second * sizeof(Rec), g_67fbe8);
+	t->second = m_alloc(t->n_second * sizeof(Rec), str_hmt_CreateBinaryFile);
 	if (t->second == 0) {
 		goto fail_close;
 	}
-	t->first = m_alloc(t->n_first * sizeof(Rec), g_67fbe8);
+	t->first = m_alloc(t->n_first * sizeof(Rec), str_hmt_CreateBinaryFile);
 	if (t->first == 0) {
 		goto fail_close;
 	}

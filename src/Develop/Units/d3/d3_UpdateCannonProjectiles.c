@@ -1,5 +1,5 @@
 extern const float d3_ZeroVec4[4];
-extern char g_662d80[];
+extern char d3_ZeroRotationVec4[];
 /*
  * Per frame update of the eight "kugel" sprite slots.
  *
@@ -42,9 +42,8 @@ typedef struct D3_PROJECTILE_SLOT {
 } D3_PROJECTILE_SLOT;
 
 extern int gm_CannonTowers[];
-extern pos14_7f4c00 g_772fe8;
 extern pos14_7f4c00 gm_GameTime;
-extern float g_6652c4;
+extern float flt_inv_60;
 int __cdecl gm_GetElapsedMinutes(char*, char*);
 void __cdecl d3_SelectSceneContext(int, int);
 int __cdecl d3_StepBallisticProjectile(Sefde0Entry*);
@@ -66,13 +65,13 @@ void __cdecl d3_UpdateCannonProjectiles(void)
 	int state;
 	float step;
 
-	elapsed = gm_GetElapsedMinutes((char*) &g_772fe8, (char*) &gm_GameTime);
+	elapsed = gm_GetElapsedMinutes((char*) &gm_CannonLastUpdateTime, (char*) &gm_GameTime);
 	if (elapsed < 0) {
 		elapsed = 0;
 	}
-	step = (float) elapsed * g_6652c4;
-	g_772fe8 = gm_GameTime;
-	step *= g_662a3c;
+	step = (float) elapsed * flt_inv_60;
+	*(pos14_7f4c00*) gm_CannonLastUpdateTime = gm_GameTime;
+	step *= flt_0_1;
 	save = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
 	for (slot = 0; slot < 8; slot++) {
@@ -108,7 +107,7 @@ void __cdecl d3_UpdateCannonProjectiles(void)
 						}
 						if (runs != 0) {
 							if (SLOTS[slot].objects[i] == 0) {
-								SLOTS[slot].objects[i] = d3_CreateSceneModelObject(0, (float*) &d3_ZeroVec4, (float*) &g_662d80, "kugel");
+								SLOTS[slot].objects[i] = d3_CreateSceneModelObject(0, (float*) &d3_ZeroVec4, (float*) &d3_ZeroRotationVec4, "kugel");
 #if defined(REBREW_GOLD)
 								*(unsigned char*) (SLOTS[slot].objects[i] + 0x211) |= 4;
 								*(unsigned char*) (SLOTS[slot].objects[i] + 0x212) |= 0xc;

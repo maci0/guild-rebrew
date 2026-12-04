@@ -93,10 +93,10 @@ HEAD_SET* __cdecl gm_SelectEntityHeadSet(unsigned int entityIndex)
 	if (*(unsigned char*) (entOff + HEAD_SPECIAL)) {
 		if (*(char*) (entOff + HEAD_GENDER)) {
 			if (*(char*) (entOff + HEAD_GENDER) == 1) {
-				headSet = g_690f98;
+				headSet = gm_WorkerFemaleHeadSets;
 			}
 		} else {
-			headSet = g_690648;
+			headSet = gm_WorkerMaleHeadSets;
 		}
 		headEntry = (int*) headSet;
 		do {
@@ -115,10 +115,10 @@ HEAD_SET* __cdecl gm_SelectEntityHeadSet(unsigned int entityIndex)
 		} while (idx < 0x23);
 	}
 	if (!*(char*) (entOff + HEAD_GENDER)) {
-		return g_690648;
+		return gm_WorkerMaleHeadSets;
 	}
 	if (*(char*) (entOff + HEAD_GENDER) != 1) {
 		return headSet;
 	}
-	return g_690f98;
+	return gm_WorkerFemaleHeadSets;
 }

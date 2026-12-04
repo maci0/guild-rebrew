@@ -2,10 +2,10 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern char* d3_ActiveCamera;
 extern float flt_1_0;
-extern int g_14ce860;
-extern int g_14ce864;
+extern int d3_ScreenWidth;
+extern int d3_ScreenHeight;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_1052c00[];
+extern float d3_ProjectionMatrix[];
 
 extern void __cdecl d3_UpdateObjectCameraTransform(int scene, char* data, int flag);
 extern void __cdecl d3_BlendMeshVertices(int device, unsigned int* flags, void* bbox, int mode);
@@ -91,7 +91,7 @@ unsigned char __cdecl d3_CollectObjectScreenCorners(int sceneObject, int* select
 				f = verts + i * 6;
 				fcn_005eb225(f + 3, src, (void*) (*(int*) (sceneObject + 0x1ec) + 0x48));
 				f[0] = d3_ProjectionDist * (flt_1_0 / f[5]) * f[3] + d3_ViewportCenterX;
-				f[1] = d3_ProjectionScaleY * f[4] * (flt_1_0 / f[5]) + g_1052bc8;
+				f[1] = d3_ProjectionScaleY * f[4] * (flt_1_0 / f[5]) + d3_ViewportCenterY;
 			}
 		}
 		m_FreeTracked(bbox);
@@ -102,7 +102,7 @@ unsigned char __cdecl d3_CollectObjectScreenCorners(int sceneObject, int* select
 				src[1] = *(unsigned int*) (*(int*) (model + 0x27c) + i * 0xc + 4);
 				src[2] = *(unsigned int*) (*(int*) (model + 0x27c) + i * 0xc + 8);
 				f = verts + i * 6;
-				fcn_005eb2e4(f, src, g_1052be0, g_1052c00, view,
+				fcn_005eb2e4(f, src, d3_D3DViewport, d3_ProjectionMatrix, view,
 					(void*) (*(int*) (sceneObject + 0x1ec) + 0x48));
 				fcn_005eb225(f + 3, src,
 					(void*) (*(int*) (sceneObject + 0x1ec) + 0x48));
@@ -131,8 +131,8 @@ unsigned char __cdecl d3_CollectObjectScreenCorners(int sceneObject, int* select
 				selectionBounds[2] = *(int*) (f + 4);
 				selectionBounds[3] = *(int*) (f + 5);
 			}
-			if ((unsigned int) ((g_14ce860 - px) - 1 + py)
-				< (unsigned int) ((selectionBounds[0x1c] - selectionBounds[0x1b]) - 1 + g_14ce860)) {
+			if ((unsigned int) ((d3_ScreenWidth - px) - 1 + py)
+				< (unsigned int) ((selectionBounds[0x1c] - selectionBounds[0x1b]) - 1 + d3_ScreenWidth)) {
 				selectionBounds[0x1b] = px;
 				selectionBounds[0x1c] = py;
 				selectionBounds[0x13] = *(int*) (*(int*) (model + 0x28c) + m * 8);
@@ -141,8 +141,8 @@ unsigned char __cdecl d3_CollectObjectScreenCorners(int sceneObject, int* select
 				selectionBounds[6] = *(int*) (f + 4);
 				selectionBounds[7] = *(int*) (f + 5);
 			}
-			if ((unsigned int) ((g_14ce864 - py) - 1 + px)
-				< (unsigned int) ((selectionBounds[0x1d] - selectionBounds[0x1e]) - 1 + g_14ce864)) {
+			if ((unsigned int) ((d3_ScreenHeight - py) - 1 + px)
+				< (unsigned int) ((selectionBounds[0x1d] - selectionBounds[0x1e]) - 1 + d3_ScreenHeight)) {
 				selectionBounds[0x1d] = px;
 				selectionBounds[0x1e] = py;
 				selectionBounds[0x15] = *(int*) (*(int*) (model + 0x28c) + m * 8);
@@ -151,8 +151,8 @@ unsigned char __cdecl d3_CollectObjectScreenCorners(int sceneObject, int* select
 				selectionBounds[10] = *(int*) (f + 4);
 				selectionBounds[0x0b] = *(int*) (f + 5);
 			}
-			if ((unsigned int) (((g_14ce864 - py) - px) - 2 + g_14ce860)
-				< (unsigned int) (((g_14ce864 - selectionBounds[0x20]) - selectionBounds[0x1f]) - 2 + g_14ce860)) {
+			if ((unsigned int) (((d3_ScreenHeight - py) - px) - 2 + d3_ScreenWidth)
+				< (unsigned int) (((d3_ScreenHeight - selectionBounds[0x20]) - selectionBounds[0x1f]) - 2 + d3_ScreenWidth)) {
 				selectionBounds[0x1f] = px;
 				selectionBounds[0x20] = py;
 				selectionBounds[0x17] = *(int*) (*(int*) (model + 0x28c) + m * 8);

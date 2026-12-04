@@ -2,7 +2,7 @@
 
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/client_lighting.h"
-extern char* g_6b86e0; extern float d3_UnitAxisVectors[3];
+extern char* d3_ShadowLightListHead; extern float d3_UnitAxisVectors[3];
 typedef struct D3_SHADOW_PROJ_VEC4 {
 	float x;
 	float y;
@@ -127,7 +127,7 @@ void __cdecl d3_ProjectNodeShadows(char* node)
 	if (!(*(unsigned char*) (node + 0x216) & 0x20)) {
 		d3_UpdateObjectCameraTransform(node, (*(unsigned char*) (node + 0x214) & 0x20) ? 0 : d3_ActiveCamera, 0);
 	}
-	for (s = g_6b86e0; s != 0; s = *(char**) (s + 0x1f0)) {
+	for (s = d3_ShadowLightListHead; s != 0; s = *(char**) (s + 0x1f0)) {
 		ctx = *(char**) (node + 0x1cc);
 		if (ctx == 0) {
 			break;

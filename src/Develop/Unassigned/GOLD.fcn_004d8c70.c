@@ -1,4 +1,4 @@
-extern int g_6ed938;
+extern int d2_CurrentWindowId;
 
 void __cdecl d2_AddElementToWindow(int, unsigned short, int, int);
 
@@ -8,6 +8,6 @@ void __cdecl fcn_004d8c70(int unused, void* a2)
 {
 	(void) unused;
 	d2_AddElementToWindow(0x8c, (short) (0x44 - *(short*) ((char*) a2 + 0x2c) * 10),
-	    0x4df, g_6ed938);
+	    0x4df, d2_CurrentWindowId);
 	(*(int*) ((char*) a2 + 0x2c))++;
 }

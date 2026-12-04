@@ -57,7 +57,7 @@ typedef struct Font {
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* g_14a5adc[15];
-extern int g_14ce8d8;
+extern int io_LeftButtonPressed;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -75,13 +75,13 @@ void __cdecl d2_DestroyForm(int);
 #define PROFESSION_FORM ((char*) 0x62d660)
 #define PROFESSION_WIDTH (*(short*) (0xf8f128 + d2_CurrentWindowId * 0x3c4))
 #define PROFESSION_HEIGHT (*(short*) (0xf8f12a + d2_CurrentWindowId * 0x3c4))
-#define PROFESSION_CONTROL ((char*) g_00f8f080 + id * 0x2ec)
+#define PROFESSION_CONTROL ((char*) d2_Controls + id * 0x2ec)
 #define PROFESSION_SHOWN (*(int*) (PROFESSION_CONTROL + 0x4c))
 #define PROFESSION_FLAGS (*(int*) (PROFESSION_CONTROL + 0x1c0))
 #define PROFESSION_TEXT (PROFESSION_CONTROL + 0xbc)
 #define PROFESSION_COLOR (*(int*) (PROFESSION_CONTROL + 0x1bc))
 #define g_14a5adc ((char**) 0x143a97c)
-#define g_14ce8d8 (*(int*) 0x1467398)
+#define io_LeftButtonPressed (*(int*) 0x1467398)
 #else
 #define PROFESSION_FORM "privillegien\\CHOOSEPROFESSION2"
 #define PROFESSION_WIDTH (((D2_WIN*) d2_Windows)[d2_CurrentWindowId].width)
@@ -134,7 +134,7 @@ int __cdecl d2_ShowChooseProfessionDialog2(void* actor, void* request)
 	while (main_RunFrameLoop(d2_ShowChooseProfessionDialog2, main_LoopFlags) != 0) {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (g_14ce8d8 != 0) {
+		} else if (io_LeftButtonPressed != 0) {
 			result = 1;
 			for (i = 0; i <= 15; i++) {
 				if (d2_DialogButtonAction == i + 0x5a2) {

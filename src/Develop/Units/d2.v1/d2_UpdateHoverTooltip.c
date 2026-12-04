@@ -15,8 +15,8 @@ extern int d2_VisitedBuilding;
 extern int d2_InteriorBuilding;
 extern short* sv_SelectedBuilding;
 extern int sv_HoveredObjekt;
-extern int g_14ce8cc;
-extern int g_67fcb4;
+extern int io_LeftButtonClicked;
+extern int hst_DueEventReadOffset;
 extern char* g_14a5310[];
 extern char str_empty[];
 
@@ -60,7 +60,7 @@ void __cdecl d2_UpdateHoverTooltip(void)
 		if (sv_HoveredObjekt != 0)
 			return;
 	}
-	if (g_14ce8cc == 0)
+	if (io_LeftButtonClicked == 0)
 		return;
 	sel = 0;
 	kind = 0;
@@ -271,16 +271,16 @@ void __cdecl d2_UpdateHoverTooltip(void)
 		obj += gm_RandomMod(3) & 0xffff;
 		break;
 	case 5:
-		if (g_67fcb4 != -1) {
+		if (hst_DueEventReadOffset != -1) {
 			n = 1;
-			names = (char**) (g_67fcb4 * 4 + (int) g_14a5310);
+			names = (char**) (hst_DueEventReadOffset * 4 + (int) g_14a5310);
 			do {
 				if (**names == 0)
 					break;
 				n++;
 				names++;
 			} while (n < 5);
-			obj = ((gm_RandomMod(n - 1) & 0xffff) - 5) + g_67fcb4;
+			obj = ((gm_RandomMod(n - 1) & 0xffff) - 5) + hst_DueEventReadOffset;
 		}
 		break;
 	}

@@ -2,8 +2,12 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-extern GuiObj g_00fb1020[]; /* 0x00fb1020 */
+#ifdef REBREW_GOLD
+extern GuiObj d2_Forms[]; /* 0x00fb1020 */
+#endif
+#ifndef REBREW_GOLD
 extern D2_FORM_RECORD d2_Forms[];
+#endif
 
 
 #if defined(REBREW_GOLD)
@@ -12,8 +16,8 @@ void __cdecl d2_BringFormToFront(int k)
 {
 	int j;
 
-	for (j = 0; j < g_00fb1020[k].count; j++) {
-		d2_BringWindowToFront(g_00fb1020[k].wins[j]);
+	for (j = 0; j < d2_Forms[k].count; j++) {
+		d2_BringWindowToFront(d2_Forms[k].wins[j]);
 	}
 }
 #else

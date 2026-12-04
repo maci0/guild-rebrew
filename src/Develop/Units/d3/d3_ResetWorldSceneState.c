@@ -57,10 +57,10 @@ extern char gm_EntitySlotTable[];
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char d3_CurrentSeason;
-extern int g_77666c;
-extern char g_6b8061;
-extern float g_67a964;
-extern char g_6b859b;
+extern int d3_FogDensitySetting;
+extern char d3_FloorFogClampEnabled;
+extern float d3_FogDistanceScale;
+extern char d3_SceneContextSwitched;
 
 int __cdecl gm_GetSeason(char*);
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -124,11 +124,11 @@ void __cdecl d3_ResetWorldSceneState(void)
 	}
 	d3_UpdateTerrainSeasonTextures();
 	d3_UpdateSceneDetailLevel(d3_CurrentFloor, 0);
-	g_6b8061 = 1;
+	d3_FloorFogClampEnabled = 1;
 	evt_ActiveContextId = 0;
-	g_67a964 = 1.0f - (unsigned char) g_77666c * 0.01f;
+	d3_FogDistanceScale = 1.0f - (unsigned char) d3_FogDensitySetting * 0.01f;
 	d3_UpdateDaylightPhase(&(*(char*)&gm_GameTime));
-	if (g_6b859b != 0) {
+	if (d3_SceneContextSwitched != 0) {
 		d3_PrecacheAllSceneTextures(0);
 	} else {
 		d3_PrecacheAllSceneTextures(1);

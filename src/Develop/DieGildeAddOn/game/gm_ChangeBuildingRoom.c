@@ -2,7 +2,7 @@ extern char* d2_VisitedBuilding;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d3/d3_camera.h"
-extern char g_6a30d4[];
+extern char str_RaumWechseln_s[];
 
 short* __cdecl gm_QueryEntities(int, int, int, int);
 short* __cdecl gm_NextEntityQueryMatch(void);
@@ -32,10 +32,10 @@ void __cdecl gm_ChangeBuildingRoom(int n, short v)
 	else {
 		*(short*) (d2_VisitedBuilding + 0x29) = v;
 	}
-	d2_DialogCloseRequested = g_774650 - g_774658 + 1;
+	d2_DialogCloseRequested = main_FrameLoopDepth - main_BaseFrameLoopDepth + 1;
 	d3_SetNodePosition(d3_ActiveCamera, ((char*)d3_SavedCameraPos));
 	d3_SetObjectRotation(d3_ActiveCamera, ((char*)d3_CameraTargetRotation));
 	d3_CameraHorizontalIndex = 0;
 	d3_CameraVerticalStep = 0;
-	sb_PlayVoice(g_7747c8, g_6a30d4, 1, 0x3f, 0x7f, 0, 0);
+	sb_PlayVoice(d3snd_DoorRoomSampleBank, str_RaumWechseln_s, 1, 0x3f, 0x7f, 0, 0);
 }

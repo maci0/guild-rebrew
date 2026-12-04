@@ -11,22 +11,22 @@ extern char* cm_LoadBuf;
 extern int ls_SaveVersion;
 extern int gm_NextEntityId;
 extern int cut_NextCutsceneId;
-extern int g_7749d0;
+extern int he_NextEventSerial;
 extern pos14_7f4c00 gm_GameTime;
 extern pos14_7f4c00 gm_SyncGameTime;
 extern unsigned char gm_ActiveTownIndex;
 extern char* gm_CityEntity;
 extern int g_773d68;
-extern int g_773d6c;
+extern int gm_CurrentHumanFamilyCount;
 extern int gm_EntityCount;
 extern int g_773d7c;
 extern int cm_LastCrimeId;
-extern int g_100dc00;
+extern int ai_NextTurnEntityIndex;
 extern char* gm_RichterKatholisch;
 extern char* gm_RichterEvangelisch;
 extern int gm_DifficultyLevel;
 extern int d3_CurrentFloor;
-extern char g_7e2480[];
+extern char ls_CurrentSaveTitle[];
 extern char g_7f3a5c[];
 extern char g_7f39c0[];
 
@@ -70,22 +70,22 @@ void __cdecl ch_DestroyAllCharacters(void);
 #define ls_SaveVersion (*(int*)0x623658)
 #define gm_NextEntityId (*(int*)0x61a634)
 #define cut_NextCutsceneId (*(int*)0x61a638)
-#define g_7749d0 (*(int*)0x6f2618)
+#define he_NextEventSerial (*(int*)0x6f2618)
 #define gm_GameTime (*(pos14_7f4c00*)0x770ae0)
 #define gm_SyncGameTime (*(pos14_7f4c00*)0x75e130)
 #define gm_ActiveTownIndex (*(unsigned char*)0x6f1bc5)
 #define gm_CityEntity (*(char**)0x6f1bf8)
 #define g_773d68 (*(int*)0x6f1bb8)
-#define g_773d6c (*(int*)0x6f1bbc)
+#define gm_CurrentHumanFamilyCount (*(int*)0x6f1bbc)
 #define gm_EntityCount (*(int*)0x6f1bc0)
 #define g_773d7c (*(int*)0x6f1bcc)
 #define cm_LastCrimeId (*(int*)0x6f1b88)
-#define g_100dc00 (*(int*)0xf89580)
+#define ai_NextTurnEntityIndex (*(int*)0xf89580)
 #define gm_RichterKatholisch (*(char**)0x6f1bfc)
 #define gm_RichterEvangelisch (*(char**)0x6f1c00)
 #define gm_DifficultyLevel (*(int*)0x6f23fc)
 #define d3_CurrentFloor (*(int*)0x633738)
-#define g_7e2480 ((char*)0x75e640)
+#define ls_CurrentSaveTitle ((char*)0x75e640)
 #define g_7f3a5c ((char*)0x76f9bc)
 #define g_7f39c0 ((char*)0x76f920)
 #define vfs_RootDir (*(struct VFS_DIR**)0x6333fc)
@@ -120,12 +120,12 @@ int __cdecl ls_LoadSavegame(char* cpath)
 		return 0;
 	}
 	if (ls_ReadVfsDataChecked(&gm_NextEntityId, 4, 1, stream) == 0
-	    || ls_ReadVfsDataChecked(&g_7749d0, 4, 1, stream) == 0
+	    || ls_ReadVfsDataChecked(&he_NextEventSerial, 4, 1, stream) == 0
 	    || ls_ReadVfsDataChecked(&gm_GameTime, 0xe, 1, stream) == 0
 	    || ls_ReadVfsDataChecked(&gm_ActiveTownIndex, 1, 1, stream) == 0
 	    || ls_ReadVfsDataChecked(&gm_CityEntity, 4, 1, stream) == 0
 	    || ls_ReadVfsDataChecked(&g_773d68, 4, 1, stream) == 0
-	    || ls_ReadVfsDataChecked(&g_773d6c, 4, 1, stream) == 0
+	    || ls_ReadVfsDataChecked(&gm_CurrentHumanFamilyCount, 4, 1, stream) == 0
 	    || ls_ReadVfsDataChecked(&gm_EntityCount, 4, 1, stream) == 0) {
 		CloseVfsStream(stream);
 		return 0;
@@ -133,7 +133,7 @@ int __cdecl ls_LoadSavegame(char* cpath)
 	if (ls_SaveVersion >= 0x10022) {
 		ls_ReadVfsDataChecked(&g_773d7c, 4, 1, stream);
 	}
-	ls_ReadVfsDataChecked(&g_100dc00, 0x18, 1, stream);
+	ls_ReadVfsDataChecked(&ai_NextTurnEntityIndex, 0x18, 1, stream);
 	gm_SyncGameTime = gm_GameTime;
 	if (!(g_7f39c0[4] & 2)) {
 		gm_DifficultyLevel = ls_LoadedDifficultyLevel;
@@ -281,6 +281,6 @@ int __cdecl ls_LoadSavegame(char* cpath)
 	d3_RebuildWorldScene();
 	d3_ResetWorldSceneState();
 	d3_UpdateSceneDetailLevel(d3_CurrentFloor, 1);
-	strcpy(g_7e2480, g_7f3a5c);
+	strcpy(ls_CurrentSaveTitle, g_7f3a5c);
 	return 1;
 }

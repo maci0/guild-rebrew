@@ -10,7 +10,7 @@ void __cdecl gm_PauseGameSimulation(void)
 {
 	int p;
 	tb_SetCallbackPaused((int) gm_AdvanceGameClock, 1);
-	for (p = (int) g_1468ae0; p < ((int) g_1468ae0 + 0xc00); p += 4) {
+	for (p = (int) ch_CharacterSlots; p < ((int) ch_CharacterSlots + 0xc00); p += 4) {
 		int n;
 		n = *(int*) p;
 		if (n != 0 && (*(char*) (n + 0x8c) & 4) == 0) {

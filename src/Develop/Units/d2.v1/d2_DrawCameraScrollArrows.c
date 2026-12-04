@@ -5,22 +5,22 @@ extern int d2_VisitedBuilding;
 extern int d2_InteriorBuilding;
 extern int sv_SelectedBuilding;
 extern int d2_SelectedEntityUiFlags;
-extern int g_7746dc;
+extern int d2_ScratchEntityUiFlags;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char *d3_ActiveCamera;
 extern int d2_ScreenSurface;
 extern int d2_CenterX;
 extern int d2_DialogCenterY;
 #ifdef REBREW_GOLD
-extern short g_00fb9070;
-extern short g_00fb9072;
-#define SCREEN_H g_00fb9070
-#define SCREEN_W g_00fb9072
+extern short d2_ScreenHeight;
+extern short d2_ViewportWidth;
+#define SCREEN_H d2_ScreenHeight
+#define SCREEN_W d2_ViewportWidth
 #else
 extern int d2_ScreenHeight;
-extern int g_1040494;
+extern int d2_ViewportWidth;
 #define SCREEN_H d2_ScreenHeight
-#define SCREEN_W g_1040494
+#define SCREEN_W d2_ViewportWidth
 #endif
 
 extern int __cdecl gm_GetEntityUiFlags(int a0, int a1, int a2, int a3);
@@ -48,8 +48,8 @@ void __cdecl d2_DrawCameraScrollArrows(void)
         {
             if (sv_SelectedBuilding != 0 || d2_InteriorBuilding != 0)
             {
-                g_7746dc = gm_GetEntityUiFlags(gm_LocalPlayerSlot, selection, sv_SelectedBuilding, 0);
-                if (!(g_7746dc & 0x1000))
+                d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, selection, sv_SelectedBuilding, 0);
+                if (!(d2_ScratchEntityUiFlags & 0x1000))
                     return;
             }
         }

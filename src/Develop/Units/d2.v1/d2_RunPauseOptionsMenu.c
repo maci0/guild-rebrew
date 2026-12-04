@@ -6,7 +6,7 @@
 #include "Develop/Units/sound/sound.h"
 extern char str_menu_options[13];
 
-extern char g_774966;
+extern char main_PauseMenuOpen;
 extern int g_14ac498;
 extern int g_14ac49c;
 extern int g_14ac4a0;
@@ -75,7 +75,7 @@ void __cdecl d2_RunPauseOptionsMenu(void)
         d2_SetElementEnabled(a, 0);
         d2_SetElementEnabled(b, 0);
     }
-    g_774966 = 1;
+    main_PauseMenuOpen = 1;
     c = d2_AddMenuOptionButton(2, g_14ac498, d2_CurrentWindowId);
     d = d2_AddMenuOptionButton(3, g_14ac49c, d2_CurrentWindowId);
     e = d2_AddMenuOptionButton(4, g_14ac4a0, d2_CurrentWindowId);
@@ -90,7 +90,7 @@ void __cdecl d2_RunPauseOptionsMenu(void)
     while (main_RunFrameLoop((void *)d2_RunPauseOptionsMenu, 0x24087)) {
         d2_UpdateRadioGroup(group);
         if (io_RightButtonReleased || *(unsigned char *) &io_LastKeyScancode == 1) d2_DialogCloseRequested = 1;
-        if (g_14ce8d8) {
+        if (io_LeftButtonPressed) {
             current = d2_CurrentElementId;
             if (current != -1) {
                 if (current == a) {
@@ -131,7 +131,7 @@ void __cdecl d2_RunPauseOptionsMenu(void)
     }
     d2_RestoreHudAfterPause();
     if (!(gm_ClientModeFlags & 4)) tb_TimerPaused = 0;
-    g_774966 = 0;
+    main_PauseMenuOpen = 0;
     d2_ClearRadioGroup(group);
     d2_DestroyForm(dialog);
     msx_SetAmbientVolume((void *)(unsigned int)*(unsigned char *)ADDR_7766A1);

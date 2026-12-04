@@ -10,7 +10,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char g_6aae08[];
+extern char str_locations_zunfthaus_gildenkasse[];
 
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl gm_SumQueryEntryValues(int a, char b);
@@ -67,7 +67,7 @@ void __cdecl d2_RunGildenkasseDialog(unsigned char* p)
 	else {
 		ok = 0;
 	}
-	d = d2_LoadForm(0, 0, g_6aae08);
+	d = d2_LoadForm(0, 0, str_locations_zunfthaus_gildenkasse);
 	d2_CenterDialogWindows(d);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(d, 1);

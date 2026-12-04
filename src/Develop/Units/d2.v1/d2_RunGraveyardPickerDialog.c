@@ -66,7 +66,7 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char g_6a969c[];
+extern char str_Locations_Friedhof_Graves[];
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int, int);
@@ -104,7 +104,7 @@ void __cdecl d2_RunGraveyardPickerDialog(PickResult* result, char* graveyard, in
 		result->item = 0;
 		result->item2 = 0;
 	}
-	st.handle = d2_LoadForm(0, 0, g_6a969c);
+	st.handle = d2_LoadForm(0, 0, str_Locations_Friedhof_Graves);
 
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(st.handle);

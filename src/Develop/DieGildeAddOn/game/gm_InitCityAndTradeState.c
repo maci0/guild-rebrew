@@ -28,7 +28,7 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-extern int g_7747e8;
+extern int gm_TradeRouteInitGateFlag;
 
 extern unsigned char gm_PlayerCount;
 
@@ -52,7 +52,7 @@ int __cdecl gm_InitCityAndTradeState(int variant)
 		srand(timeGetTime());
 	}
 	gm_InitCityOfficialsAndCitizens(0);
-	if (g_7747e8 != 0) {
+	if (gm_TradeRouteInitGateFlag != 0) {
 		for (i = 0; i < 768; i++) {
 			if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 6) {
 				gm_InitCivicBuildings(i);

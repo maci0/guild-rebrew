@@ -8,7 +8,7 @@
 #include "Develop/Units/d3/d3_object_view_gold.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
 extern float flt_0_0;
-extern float g_1042a10;
+extern float d3_InvViewportZFar;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0043a000 */
@@ -93,7 +93,7 @@ int __cdecl d3_SelectObjectLod(D3_OBJECT_VIEW_TL* obj)
 		dz = obj->f_54.f32 - *(float*) (d3_ActiveCamera + 0x54);
 		fn = *(unsigned char*) (ext + 0x163c);
 		dist = sqrt(dz * dz + dy * dy + dx * dx);
-		dist = dist * fn * g_1042a10;
+		dist = dist * fn * d3_InvViewportZFar;
 		idx = dist;
 		if (idx >= *(unsigned char*) (ext + 0x163c)) {
 			dist = fn - 1.0f;

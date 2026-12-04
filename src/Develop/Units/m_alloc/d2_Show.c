@@ -12,13 +12,13 @@ typedef struct
 } fcn_004659c0_Def;
 // SIZE 0x54
 
-extern int g_772508;
-extern int g_67d36c;
-extern FILE* g_772564;
-extern char g_102d040[];
-extern int g_7725b0;
+extern int d2_ResourceCacheBytes;
+extern int d2_ResourceCacheLimit;
+extern FILE* d2_ResourceFile;
+extern char d2_ResourceFilePath[];
+extern int d2_ExcludedShapeCount;
 extern char* d2_ExcludedShapeNames;
-extern int g_67dabc;
+extern int d2_UseDxt5Textures;
 extern char s_67d410[];
 extern char s_67d3d4[];
 
@@ -37,7 +37,7 @@ int __cdecl d2_Show(int idx, char* path)
 	char buf[0x80];
 
 	if (((fcn_004659c0_Def*)d2_FileObjTable)[idx].data == 0) {
-		while (((fcn_004659c0_Def*)d2_FileObjTable)[idx].size + g_772508 > g_67d36c) {
+		while (((fcn_004659c0_Def*)d2_FileObjTable)[idx].size + d2_ResourceCacheBytes > d2_ResourceCacheLimit) {
 			if (vfs_EvictOldestCacheEntry() == 0) {
 				break;
 			}
@@ -48,30 +48,30 @@ int __cdecl d2_Show(int idx, char* path)
 			return 0;
 		}
 		if (path != 0) {
-			g_772564 = fopen(path, "rb");
+			d2_ResourceFile = fopen(path, "rb");
 		} else {
-			g_772564 = fopen(g_102d040, "rb");
+			d2_ResourceFile = fopen(d2_ResourceFilePath, "rb");
 		}
-		if (g_772564 == 0) {
+		if (d2_ResourceFile == 0) {
 			return 0;
 		}
-		fseek(g_772564, ((fcn_004659c0_Def*)d2_FileObjTable)[idx].ofs, 0);
-		fread(((fcn_004659c0_Def*)d2_FileObjTable)[idx].data, ((fcn_004659c0_Def*)d2_FileObjTable)[idx].size, 1, g_772564);
+		fseek(d2_ResourceFile, ((fcn_004659c0_Def*)d2_FileObjTable)[idx].ofs, 0);
+		fread(((fcn_004659c0_Def*)d2_FileObjTable)[idx].data, ((fcn_004659c0_Def*)d2_FileObjTable)[idx].size, 1, d2_ResourceFile);
 		if (((fcn_004659c0_Def*)d2_FileObjTable)[idx].fmt < 0x10) {
-			save = g_67dabc;
-			for (i = 0; i < g_7725b0; i++) {
+			save = d2_UseDxt5Textures;
+			for (i = 0; i < d2_ExcludedShapeCount; i++) {
 				if (strcmpi(d2_ExcludedShapeNames + i * 0x30, ((fcn_004659c0_Def*)d2_FileObjTable)[idx].name) == 0) {
-					g_67dabc = 0;
+					d2_UseDxt5Textures = 0;
 					break;
 				}
 			}
 			old = ((fcn_004659c0_Def*)d2_FileObjTable)[idx].data;
 			((fcn_004659c0_Def*)d2_FileObjTable)[idx].data = d2_BuildShapeBank(old);
 			m_FreeTracked(old);
-			g_67dabc = save;
+			d2_UseDxt5Textures = save;
 		}
-		g_772508 += ((fcn_004659c0_Def*)d2_FileObjTable)[idx].size;
+		d2_ResourceCacheBytes += ((fcn_004659c0_Def*)d2_FileObjTable)[idx].size;
 	}
-	fclose(g_772564);
+	fclose(d2_ResourceFile);
 	return 1;
 }

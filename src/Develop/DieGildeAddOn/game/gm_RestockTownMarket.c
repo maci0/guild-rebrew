@@ -22,11 +22,11 @@ void __cdecl gm_RestockTownMarket(int idx)
 		if (h != 0) {
 			if (*(unsigned char*) p == 0x17 || *(unsigned char*) p == 0x25) {
 				cm_SendSellObjekt(((OBJECT_INSTANCE*) h)->entity_id.s32, -1, *(unsigned short*) rec,
-				    ((gm_RandomFloat01(gm_ActiveTownIndex, 0) + *&g_662908)
+				    ((gm_RandomFloat01(gm_ActiveTownIndex, 0) + *&dbl_0_5)
 				    * *(float*) (rec + 0x20)));
 			} else {
 				cm_SendSellObjekt(((OBJECT_INSTANCE*) h)->entity_id.s32, -1, *(unsigned short*) rec,
-				    ((gm_RandomFloat01(gm_ActiveTownIndex, 0) + *&g_6628f0)
+				    ((gm_RandomFloat01(gm_ActiveTownIndex, 0) + *&dbl_0_2)
 				    * *(float*) (rec + 0x20)));
 			}
 		}

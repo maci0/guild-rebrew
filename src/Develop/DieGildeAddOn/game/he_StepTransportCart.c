@@ -33,7 +33,7 @@ extern unsigned char* lpGebaeudePROT;
 extern int d3_CurrentContextIndex;
 extern Slot21c gm_EntitySlotTable[];
 extern int main_FrameHandlerStack[];
-extern int g_774650;
+extern int main_FrameLoopDepth;
 extern char* d2_VisitedBuilding;
 extern unsigned short* sv_SelectedBuilding;
 
@@ -107,7 +107,7 @@ void __cdecl he_StepTransportCart(char* e)
 			}
 			k = gm_EntitySlotTable[((HE_ACTION_RECORD*) e)->house].kind;
 			if (k == 6 || k == 7) {
-				if (((Handler*) main_FrameHandlerStack)[g_774650].fn == d2_RunTradeInventoryPanel) {
+				if (((Handler*) main_FrameHandlerStack)[main_FrameLoopDepth].fn == d2_RunTradeInventoryPanel) {
 					if (d2_VisitedBuilding == c) {
 						goto done;
 					}

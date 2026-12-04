@@ -27,7 +27,7 @@ void __cdecl amt_InitRulerEntity(int type, int a, int b, char* rec);
 
 /* Native Gold views; none allocate additional storage. */
 #define CHARACTER_SKILL_RANGES 0x5ee160
-#define CHARACTER_CLASS_DEFAULT_KIND ((char*)g_699398 + 5)
+#define CHARACTER_CLASS_DEFAULT_KIND ((char*)gm_CharacterStatRecords + 5)
 #define CHARACTER_ENTITIES g_slot_table
 #define CHARACTER_TYPE_BYTES (g_slot_table + 2)
 #define CHARACTER_ICON_FIELDS (g_slot_table + 0x54)
@@ -270,12 +270,12 @@ short __cdecl gm_CreateCharacterEntity(int type, int mother_id, int father_id, i
         if (arg7 != 0 && arg6 == 0) {
             for (n = 0; n < 5; n++) {
                 B(slot, 0x80 + n) = gm_RandomStatModifier(
-                    B((char*) g_6995d8 + B(slot, 0x165) * 6, n));
+                    B((char*) gm_CategoryStatTemplates + B(slot, 0x165) * 6, n));
             }
         } else {
             for (n = 0; n < 5; n++) {
                 B(slot, 0x80 + n) = gm_RandomStatModifier(
-                    B((char*) g_699398 + B(slot, 0x164) * 6, n));
+                    B((char*) gm_CharacterStatRecords + B(slot, 0x164) * 6, n));
             }
         }
         if (type != 6 && type != 7) {

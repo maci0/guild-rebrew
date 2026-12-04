@@ -33,7 +33,7 @@ typedef struct D3_SCENE_SLOT {
 
 /* Enable only in converted TUs after removing incompatible local externs. */
 #ifdef D3_SCENE_DECLARE_BYTE_VIEW
-extern char g_1041d80[];
+extern char d3_CurrentLightingPreset[];
 #endif
 
 /* Inferred names. Native extents are proven; unknown regions retain their bytes. */
@@ -575,14 +575,13 @@ char __cdecl dd_LockDrawingBuffer(void);
 void __cdecl dd_PresentDrawingBuffer(void);
 void __cdecl dd_UnlockDrawingBuffer(void);
 int __cdecl ecmd_KillObject(void* objectRef);
-extern char g_633438;
-extern char g_662d18[];
+extern char d3_EditorModeEnabled;
+extern char str_space[];
 extern int g_6b8af0;
 extern char init_SceneContextIndices[];
 extern short io_ActiveCursorY;
 extern short io_PolledCursorY;
 extern char str_D_develop_Units_d3_d3_d3d_c[];
-extern char str_space[];
 #endif
 
 #endif

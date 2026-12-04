@@ -15,7 +15,7 @@ typedef struct VfsEntry {
 extern char* d2_FileObjTable;
 extern char* d2_CurrentFontBank;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_67d384;
+extern int d2_DefaultFontSpacing;
 
 char* __cdecl d2_GetResourceData(int idx);
 
@@ -30,13 +30,13 @@ char* __cdecl d2_SelectFont(int idx)
 	d2_CurrentFont = idx;
 	d2_FontHeight = *(unsigned short*) (d2_CurrentFontBank + 8);
 	if (idx == d2_DefaultFont) {
-		g_67d380 = 8;
+		d2_DefaultFontSpaceWidth = 8;
 	} else {
-		g_67d380 = 4;
+		d2_DefaultFontSpaceWidth = 4;
 		if (idx == d2_DefaultFont + 2) {
-			g_67d380 = 8;
+			d2_DefaultFontSpaceWidth = 8;
 		}
 	}
-	g_67d384 = 2;
+	d2_DefaultFontSpacing = 2;
 	return d2_CurrentFontBank;
 }

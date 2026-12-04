@@ -6,7 +6,7 @@ typedef struct {
 } D2_SPRITE_BANK_SET;
 // SIZE 0x1c
 
-extern RGB_COLOR g_100f1b8;
+extern RGB_COLOR d2_ActiveTextColorRgb;
 
 int __cdecl d2_DrawTintedSprite(int, int, int, float, unsigned char, unsigned char, unsigned char);
 
@@ -17,5 +17,5 @@ int __cdecl d2_DrawBankSpriteColored(int x, int y, int surface, D2_SPRITE_BANK_S
 {
 	if (bank == 0)
 		return 0;
-	return d2_DrawTintedSprite(x, y, bank->items[idx], 1.0f, g_100f1b8.r, g_100f1b8.g, g_100f1b8.b) != 0;
+	return d2_DrawTintedSprite(x, y, bank->items[idx], 1.0f, d2_ActiveTextColorRgb.r, d2_ActiveTextColorRgb.g, d2_ActiveTextColorRgb.b) != 0;
 }

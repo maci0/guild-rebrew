@@ -1,7 +1,7 @@
-extern int g_666028;
+extern int gm_ResidenceBuildingMaskLo;
 extern char g_85a0a2[];
 extern char g_10085d0[];
-extern char g_90e094[];
+extern char lpGebaeudeINST[];
 extern char gm_SlotTableKindView[];
 extern int g_7f4c06;
 extern char ai_FeudTargetEntity[];
@@ -74,7 +74,7 @@ void __cdecl ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 		return;
 	}
 	remaining = 0x100;
-	building = *(AI_TURN_BUILDING**) &g_90e094;
+	building = *(AI_TURN_BUILDING**) &lpGebaeudeINST;
 	do {
 		if (building->kind) {
 			proto = &((AI_TURN_PROTO*) lpGebaeudePROT)[building->kind];
@@ -87,7 +87,7 @@ void __cdecl ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 				lo = 1 << proto->kind;
 			}
 			if (building->x27 == entity->id && !(building->x5a & 1)
-			 && ((*(unsigned int*) &g_666028 & lo) || (*(unsigned int*) ((int) &g_666028 + 0x4) & hi))) {
+			 && ((*(unsigned int*) &gm_ResidenceBuildingMaskLo & lo) || (*(unsigned int*) ((int) &gm_ResidenceBuildingMaskLo + 0x4) & hi))) {
 				found = 0;
 				candidate = (char*) &gm_SlotTableKindView;
 				do {

@@ -1,5 +1,5 @@
-extern int g_6acf80;
-extern int g_6acf84;
+extern int main_ScreenWidth;
+extern int main_ScreenHeight;
 
 /* ADDRESS: GOLDTL 0x005387c0 */
 /* ADDRESS: GOLDDE 0x0051ffc0 */
@@ -18,7 +18,7 @@ int __cdecl d3_SelectDisplayMode(int count, char* list)
 	ids[4] = 0;
 	for (p = ids; *p != 0; p++) {
 		for (i = 0; i < count; i++) {
-			if (*(int*) (list + i * 0x10) == g_6acf80 && *(int*) (list + i * 0x10 + 4) == g_6acf84) {
+			if (*(int*) (list + i * 0x10) == main_ScreenWidth && *(int*) (list + i * 0x10 + 4) == main_ScreenHeight) {
 				if (found == -1) {
 					found = i;
 				}

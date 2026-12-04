@@ -22,16 +22,16 @@ void __cdecl ai_EvaluateCardGameFold(void)
 	off = 0x34;
 	row = 1;
 	do {
-		p = g_1007cd4 + off + 4;
+		p = gm_CardGameState + off + 4;
 		if (*(int*) (p + 0x2c) == 0
 		    && *(int*) (p + 0x20) == 0
-		    && *(unsigned char*) (g_1007cd4 + 0xb5) >= 4) {
-			*(int*) (p + 0x28) = *(int*) g_1007cd4;
+		    && *(unsigned char*) (gm_CardGameState + 0xb5) >= 4) {
+			*(int*) (p + 0x28) = *(int*) gm_CardGameState;
 		}
 		i = 0;
 		j = 0;
 		do {
-			q = g_1007cd4 + j;
+			q = gm_CardGameState + j;
 			if (i != row && *(int*) (q + 0x2c) < 0) {
 				gm_CountBoardCardRanksAndSuits((int*) (q + 4), &rank_n, &rank, (int*) suit_n, (int*) suit);
 				switch (*(int*) (p + 0x2c)) {
@@ -47,20 +47,20 @@ void __cdecl ai_EvaluateCardGameFold(void)
 				case 1:
 					if (*(int*) (p + 0x20) != 0) {
 						if (gm_FindCardRankGroup((int*) (p + 8), 0, 7, &unused_rank) < rank_n
-						    && *(int*) g_1007cd4 >= 6
-						    && *(unsigned char*) (g_1007cd4 + 0xb5) >= 5) {
+						    && *(int*) gm_CardGameState >= 6
+						    && *(unsigned char*) (gm_CardGameState + 0xb5) >= 5) {
 							goto set_g;
 						}
 					} else {
 						n = gm_FindCardRankGroup((int*) (p + 8), 0, 7, &suit_rank);
-						if (*(int*) g_1007cd4 >= 6 && n <= rank_n && (n < rank_n || suit_rank < rank)) {
+						if (*(int*) gm_CardGameState >= 6 && n <= rank_n && (n < rank_n || suit_rank < rank)) {
 							goto set_g;
 						}
 					}
 					break;
 				case 2:
 					if (*(int*) (p + 0x20) == 0
-					    && (n = gm_FindCardRankGroup((int*) (p + 8), 0, 7, &unused_rank), *(unsigned char*) (g_1007cd4 + 0xb5) < 5)
+					    && (n = gm_FindCardRankGroup((int*) (p + 8), 0, 7, &unused_rank), *(unsigned char*) (gm_CardGameState + 0xb5) < 5)
 					    && n == 3
 					    && (unsigned short) gm_RandomMod(4) == 1) {
 						goto set_g;
@@ -68,7 +68,7 @@ void __cdecl ai_EvaluateCardGameFold(void)
 					break;
 				case 3:
 					if (*(int*) (p + 0x20) == 0
-					    && (n = gm_FindCardRankGroup((int*) (p + 8), 0, 7, &unused_rank), *(unsigned char*) (g_1007cd4 + 0xb5) < 5)
+					    && (n = gm_FindCardRankGroup((int*) (p + 8), 0, 7, &unused_rank), *(unsigned char*) (gm_CardGameState + 0xb5) < 5)
 					    && n == 3
 					    && (unsigned short) gm_RandomMod(5) == 1) {
 						goto set_g;
@@ -77,7 +77,7 @@ void __cdecl ai_EvaluateCardGameFold(void)
 				}
 				goto next_opponent;
 set_g:
-				*(int*) (p + 0x28) = *(int*) g_1007cd4;
+				*(int*) (p + 0x28) = *(int*) gm_CardGameState;
 next_opponent:;
 			}
 			j += 0x34;

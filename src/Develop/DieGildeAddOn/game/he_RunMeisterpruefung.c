@@ -1,8 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char g_7f4c00[];
-extern char g_6a5a10[];
+extern char str_Berufe_Messagebox_Meisterpruefung[];
 #include "Develop/client_types.h"
 
 extern pos14_7f4c00 gm_GameTime;
@@ -30,13 +29,13 @@ void __cdecl he_RunMeisterpruefung(char* a)
 	}
 	switch (state) {
 	case 1:
-		if (gm_CompareGameTime((void*) &g_7f4c00, a + 0x52) > 0)
+		if (gm_CompareGameTime((void*) &gm_GameTime, a + 0x52) > 0)
 			goto activate;
 		if (*(int*) (a + 0x74) == 0) {
 			((HE_ACTION_RECORD*) a)->f_70 = 0;
 			return;
 		}
-		if (*&g_100f884 != *(int*) (*(int*) (a + 0x74) + 8))
+		if (*&he_ActivePromptActorId != *(int*) (*(int*) (a + 0x74) + 8))
 			return;
 		if (*&d2_DialogButtonAction == -1)
 			return;
@@ -55,7 +54,7 @@ void __cdecl he_RunMeisterpruefung(char* a)
 		return;
 	case 0:
 		if (*(int*) (a + 0x74) == 0)
-			d2_CreateActionPopupSlot(a, 0, 0, (char*) &g_6a5a10, 0x5ec);
+			d2_CreateActionPopupSlot(a, 0, 0, (char*) &str_Berufe_Messagebox_Meisterpruefung, 0x5ec);
 	if (*(int*) (a + 0x74) == 0) {
 		he_FreeAction(a);
 		return;

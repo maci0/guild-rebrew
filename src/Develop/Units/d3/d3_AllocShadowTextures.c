@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
-extern unsigned int g_10405fc;
-extern int g_6b89b8;
-extern void** g_1040610[];
+extern unsigned int d3_ShadowMaxTextureSize;
+extern int d3_ShadowTextureFormat;
+extern void** d3_ShadowRenderToSurfaces[];
 
 long __stdcall D3DXCreateRenderToSurface(void*, unsigned int, unsigned int, int, int, int, void**);
 
@@ -12,19 +12,19 @@ void __cdecl d3_AllocShadowTextures(void)
 	unsigned int s;
 	unsigned int i;
 
-	s = g_104061c;
-	if (s > 0 && g_10405fc > 0) {
-		for (i = 0; s <= g_10405fc; s += s) {
+	s = d3_ShadowTextureSize;
+	if (s > 0 && d3_ShadowMaxTextureSize > 0) {
+		for (i = 0; s <= d3_ShadowMaxTextureSize; s += s) {
 			if (i > 2) {
 				return;
 			}
-			D3DXCreateRenderToSurface(d3_Direct3DDevice8, s, s, g_6b89b8, 0, 0, &((void**)g_1040610)[i]);
+			D3DXCreateRenderToSurface(d3_Direct3DDevice8, s, s, d3_ShadowTextureFormat, 0, 0, &((void**)d3_ShadowRenderToSurfaces)[i]);
 			i++;
 		}
 	} else {
 		i = 0;
 	}
 	for (; i <= 2; i++) {
-		((void**)g_1040610)[i] = 0;
+		((void**)d3_ShadowRenderToSurfaces)[i] = 0;
 	}
 }

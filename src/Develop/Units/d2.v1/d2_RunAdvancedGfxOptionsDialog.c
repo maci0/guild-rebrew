@@ -9,19 +9,19 @@ extern char str_menu_options_advance_gfx[25];
 
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
-extern float g_776670[3];
-extern float g_77667c;
-extern float g_776680[3];
-extern float g_77668c;
-extern float g_776690[3];
-extern float g_77669c;
+extern float io_OptGfxOffsetChannels[3];
+extern float io_OptGfxOffsetMaster;
+extern float io_OptGfxScaleChannels[3];
+extern float io_OptGfxScaleMaster;
+extern float io_OptGfxGammaChannels[3];
+extern float io_OptGfxGammaMaster;
 
-#define GFX_ADV_OFFSET_CHANNELS g_776670
-#define GFX_ADV_SCALE_CHANNELS g_776680
-#define GFX_ADV_GAMMA_CHANNELS g_776690
-#define GFX_ADV_OFFSET_MASTER g_77667c
-#define GFX_ADV_SCALE_MASTER g_77668c
-#define GFX_ADV_GAMMA_MASTER g_77669c
+#define GFX_ADV_OFFSET_CHANNELS io_OptGfxOffsetChannels
+#define GFX_ADV_SCALE_CHANNELS io_OptGfxScaleChannels
+#define GFX_ADV_GAMMA_CHANNELS io_OptGfxGammaChannels
+#define GFX_ADV_OFFSET_MASTER io_OptGfxOffsetMaster
+#define GFX_ADV_SCALE_MASTER io_OptGfxScaleMaster
+#define GFX_ADV_GAMMA_MASTER io_OptGfxGammaMaster
 
 int __cdecl d2_LoadForm(int, int, char *);
 void __cdecl d2_CenterForm(int, int);
@@ -97,7 +97,7 @@ void __cdecl d2_RunAdvancedGfxOptionsDialog(void)
                 d2_DialogCloseRequested = 1;
             }
         }
-        if (g_14ce8d0) {
+        if (io_LeftButtonHeld) {
             for (i = 0; i < 3; i++) {
                 x[i] = (float)(d2_GetControlValue(a[i]) + 50) * ((float)d2_GetControlValue(a[3]) + flt_50_0) * flt_1_0000em4 - 0.5f;
                 y[i] = (float)d2_GetControlValue(b[i]) * (float)d2_GetControlValue(b[3]) * flt_1_0000em4;

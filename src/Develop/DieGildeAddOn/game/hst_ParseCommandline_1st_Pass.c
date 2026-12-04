@@ -1,5 +1,5 @@
 #include <string.h>
-extern char g_1007bc0[272];
+extern char hst_HistoryGroups[272];
 
 typedef struct Slot {
 	int x0;
@@ -27,7 +27,7 @@ Slot* __cdecl hst_ParseCommandline_1st_Pass(int id)
 	Slot* slot;
 
 	set = 0;
-	if (g_1052de0 == 0) {
+	if (hst_CommandlineErrorFlag == 0) {
 		return 0;
 	}
 	{
@@ -152,7 +152,7 @@ int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
             sprintf(token, (char*)0x601de8, textRef-*(int*)0x601038);
             return 0;
         }
-        group = (int) g_1007bc0 + slot*0x44;
+        group = (int) hst_HistoryGroups + slot*0x44;
         if (*(int*)group == 0) return 0;
         p = label+7;
     } else p = label;

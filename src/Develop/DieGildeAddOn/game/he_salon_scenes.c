@@ -22,14 +22,12 @@ void __cdecl cut_CleanupCutscene(void);
 extern int cut_SkipMode;
 extern unsigned char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
-extern unsigned char* g_772f50;
+extern unsigned char* cut_BlackFadeOverlay;
 extern unsigned char* lpGebaeudePROT;
-extern int g_6b8058;
-extern int g_772f48;
+extern int d3_UniverseStateFlags;
+extern int he_SalonSceneFlags;
 extern char g_1043695[];
-extern int d2_ScreenHeight;
-extern int g_1040494;
-extern char g_67d67c[];
+extern char str_BLACK[];
 
 int __cdecl d2_ClearSurface(int);
 void __cdecl d2_ReleaseOverlaySprite(unsigned char*);
@@ -89,10 +87,10 @@ void __cdecl cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 		if (*((unsigned char*) cut_ActiveCutscene + 0x26) & 0x20) {
 			d2_ClearSurface(d2_ScreenSurface);
 		}
-		if (g_772f50) {
-			d2_ReleaseOverlaySprite(g_772f50);
-			g_772f50 = 0;
-			d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, g_67d67c, 0x5a, 0xa);
+		if (cut_BlackFadeOverlay) {
+			d2_ReleaseOverlaySprite(cut_BlackFadeOverlay);
+			cut_BlackFadeOverlay = 0;
+			d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, str_BLACK, 0x5a, 0xa);
 		}
 	}
 	else {
@@ -118,19 +116,19 @@ void __cdecl cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 				}
 			}
 		}
-		flags = g_6b8058;
+		flags = d3_UniverseStateFlags;
 		if (flags) {
-			g_772f48 = flags;
+			he_SalonSceneFlags = flags;
 			d3_InitUniverse(flags & 0xfd);
-			g_772f48 &= 0xfffffffd;
+			he_SalonSceneFlags &= 0xfffffffd;
 		}
 		if (*((unsigned char*) cut_ActiveCutscene + 0x26) & 0x20) {
 			d2_ClearSurface(d2_ScreenSurface);
 		}
-		if (g_772f50) {
-			d2_ReleaseOverlaySprite(g_772f50);
-			g_772f50 = 0;
-			d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, g_67d67c, 0x5a, 0xa);
+		if (cut_BlackFadeOverlay) {
+			d2_ReleaseOverlaySprite(cut_BlackFadeOverlay);
+			cut_BlackFadeOverlay = 0;
+			d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, str_BLACK, 0x5a, 0xa);
 		}
 	}
 }

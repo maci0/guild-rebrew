@@ -90,7 +90,7 @@ void __cdecl d2_RunTagesordnungDialog(int a0, int a1, int level)
 						k += 1;
 					}
 					h = (unsigned short*) ((char*) h + 0x21c);
-				} while ((int) h < (int) &g_85a0a0);
+				} while ((int) h < (int) &ls_DynamicEntitySaveEntries);
 				if (found == 0) {
 					io_AppendText((char*) (0x139d));
 				}
@@ -115,7 +115,7 @@ void __cdecl d2_RunTagesordnungDialog(int a0, int a1, int level)
 		i = 0;
 		h = (unsigned short*) gm_EntitySlotTable;
 		do {
-			if ((int) h >= (int) &g_85a0a0) {
+			if ((int) h >= (int) &ls_DynamicEntitySaveEntries) {
 				break;
 			}
 			if ((*(unsigned int*) ((char*) h + 0x1cc) & v9) != 0) {

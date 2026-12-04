@@ -54,7 +54,7 @@ int __cdecl d2_AddWindowText(int x, int y, char* text, int win)
 	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_top) = 0;
 	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_bottom) = d2_ScreenHeight;
 	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_left) = 0;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_right) = g_1040494;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_right) = d2_ViewportWidth;
 	(*&((D2_CONTROL_TL*)d2_Controls)[id].value_050) = (*&((D2_CONTROL_TL*)d2_Controls)[w->slot].value_050);
 	d2_InsertControlAfterWindow(id, w);
 	w->children[w->count] = id;

@@ -1,15 +1,15 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int g_7ea380[15];
+extern int d2_GroundplanElements[15];
 extern int d2_GroundplanMaskSurface;
 extern int tp_d2_GroundplanSurface;
-extern int g_774674;
-extern int g_774678;
-extern int g_77467c;
+extern int d2_HudRightBarSurface;
+extern int d2_HudBottomRightSurface;
+extern int d2_HudTopBarSurface;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern int g_6a25a8;
+extern int d2_HudClockRectSlot;
 int d2_HudTopBarWindowId = 0xffffffff;
-extern int g_6a2524;
+extern int d2_SelectionPanelDirty;
 
 void __cdecl d2_ReleaseSurface(int h);
 void __cdecl d2_CloseWindow(int h);
@@ -20,9 +20,9 @@ void __cdecl d2_DestroyAllHudPanels(void)
 	int i;
 
 	for (i = 0; i < 15; i++) {
-		if (g_7ea380[i] != -1) {
-			d2_DestroyElement(g_7ea380[i]);
-			g_7ea380[i] = -1;
+		if (d2_GroundplanElements[i] != -1) {
+			d2_DestroyElement(d2_GroundplanElements[i]);
+			d2_GroundplanElements[i] = -1;
 		}
 	}
 	if (d2_GroundplanMaskSurface != 0) {
@@ -34,39 +34,39 @@ void __cdecl d2_DestroyAllHudPanels(void)
 		tp_d2_GroundplanSurface = 0;
 	}
 #if defined(REBREW_GOLD)
-	if (g_774674 != 0) {
-		m_FreeTracked((void*) g_774674);
-		g_774674 = 0;
+	if (d2_HudRightBarSurface != 0) {
+		m_FreeTracked((void*) d2_HudRightBarSurface);
+		d2_HudRightBarSurface = 0;
 	}
 #else
-	if (g_774674 != 0) {
-		d2_ReleaseSurfaceGroup(g_774674, 0);
-		g_774674 = 0;
+	if (d2_HudRightBarSurface != 0) {
+		d2_ReleaseSurfaceGroup(d2_HudRightBarSurface, 0);
+		d2_HudRightBarSurface = 0;
 	}
-	if (g_774678 != 0) {
-		d2_ReleaseSurfaceGroup(g_774678, 0);
-		g_774678 = 0;
+	if (d2_HudBottomRightSurface != 0) {
+		d2_ReleaseSurfaceGroup(d2_HudBottomRightSurface, 0);
+		d2_HudBottomRightSurface = 0;
 	}
-	if (g_77467c != 0) {
-		d2_ReleaseSurfaceGroup(g_77467c, 0);
-		g_77467c = 0;
+	if (d2_HudTopBarSurface != 0) {
+		d2_ReleaseSurfaceGroup(d2_HudTopBarSurface, 0);
+		d2_HudTopBarSurface = 0;
 	}
 #endif
-	if (g_6a25fc != -1) {
-		d2_DestroyElement(g_6a25fc);
-		g_6a25fc = -1;
+	if (d2_EventBarToggleButtonId != -1) {
+		d2_DestroyElement(d2_EventBarToggleButtonId);
+		d2_EventBarToggleButtonId = -1;
 	}
-	if (g_6a25a8 != -1) {
-		d2_FreeHudRectSlot(g_6a25a8);
+	if (d2_HudClockRectSlot != -1) {
+		d2_FreeHudRectSlot(d2_HudClockRectSlot);
 	}
 	d2_DestroyHudOverlay();
-	g_6a25ac = -1;
+	d2_HudThemeResourceId = -1;
 	if (d2_HudTopBarWindowId != -1) {
 		d2_CloseWindow(d2_HudTopBarWindowId);
 		d2_HudTopBarWindowId = -1;
 	}
 	d2_DestroySelectionPanel();
-	g_6a2524 = 1;
+	d2_SelectionPanelDirty = 1;
 }
 unsigned char _dpad_699368[48] = {
     0x01,

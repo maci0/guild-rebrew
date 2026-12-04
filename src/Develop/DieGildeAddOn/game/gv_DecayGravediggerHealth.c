@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* gm_CityEntity;
-extern float g_662914;
+extern float flt_50_0;
 extern float flt_0_0;
 
 void __cdecl cm_RequestChangeFloat(int id, int kind, float v);
@@ -17,7 +17,7 @@ int __cdecl gm_DecayServantHealth(char* entity)
 	}
 	graveyard = *(char**) (entity + 0x16c);
 	if (graveyard != 0 && *(unsigned short*) (graveyard + 0x27) != 0xffff && *(unsigned short*) (graveyard + 0x27) != *((unsigned short*)gm_CityEntity)) {
-		decay = *(float*) (entity + 0x14) - gv_CalcDecayReduction(graveyard) * g_662914;
+		decay = *(float*) (entity + 0x14) - gv_CalcDecayReduction(graveyard) * flt_50_0;
 		remaining = *(float*) (entity + 0x1c) - decay;
 		cm_RequestChangeFloat(*(int*) (entity + 4), 0x1c, -decay);
 		if (!(remaining <= flt_0_0)) {

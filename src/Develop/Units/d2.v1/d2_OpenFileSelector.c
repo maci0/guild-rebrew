@@ -32,9 +32,11 @@ typedef struct {
 extern char s_6acf98[];
 extern char s_6acf90[];
 extern char* g_14ac654;
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern char* d2_CurrentWindow;
-extern int g_14ce8d8;
+extern int io_LeftButtonPressed;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int __cdecl d2_LoadForm(int, int, char*);
@@ -58,7 +60,7 @@ void __cdecl d2_DestroyForm(int);
 #define s_6acf98 ((char*) 0x62d7e8)
 #define s_6acf90 ((char*) 0x62d7e0)
 #define g_14ac654 (*(char**) 0x14414f4)
-#define g_14ce8d8 (*(int*) 0x1467398)
+#define io_LeftButtonPressed (*(int*) 0x1467398)
 #define SELECT_CONTROL (d2_Controls + recs[i].id * 0x2ec)
 #define SELECT_SHOWN (*(int*) (SELECT_CONTROL + 0x4c))
 #define SELECT_VALUE (*(int*) (SELECT_CONTROL + 0x5c))
@@ -129,7 +131,7 @@ int __cdecl d2_OpenFileSelector(int wait, int mode, int title, int a4, int a5, c
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (g_14ce8d8 != 0) {
+		if (io_LeftButtonPressed != 0) {
 			for (i = 0; i < count; i++) {
 				if (d2_CurrentElementId == recs[i].id) {
 					if (flag) {

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
 
 
-extern int g_7728e4;
+extern int gm_ActiveAmbientAnimalCount;
 extern volatile int gm_GameTicks;
 
 
@@ -13,12 +13,12 @@ AMBIENT_ANIMAL_SLOT* __cdecl gm_AllocAmbientAnimalSlot(void)
 	int i;
 
 	for (i = 0; i < 32; i++) {
-		if (g_7728e8[i].objekt == 0)
+		if (gm_AmbientAnimals[i].objekt == 0)
 			break;
 	}
 	if (i == 32)
 		return 0;
-	g_7728e4++;
-	g_7728e8[i].created_tick = gm_GameTicks;
-	return &g_7728e8[i];
+	gm_ActiveAmbientAnimalCount++;
+	gm_AmbientAnimals[i].created_tick = gm_GameTicks;
+	return &gm_AmbientAnimals[i];
 }

@@ -13,8 +13,8 @@ struct helpev {
 	int label;
 };
 
-extern char g_77e0a0[];
-extern char g_6a3550[];
+extern char he_HelpEvents[];
+extern char str_project_game[];
 
 int __cdecl txt_FindEntryIndex(char*);
 int __cdecl atoi(const char*);
@@ -32,8 +32,8 @@ void __cdecl he_OpenHelpEvents(char* name)
 	char* tok;
 	int i;
 
-	sprintf(path, "%s\\tutorial\\%s.ini", g_6a3550, name);
-	memset(((struct helpev*)g_77e0a0), 0, sizeof(struct helpev[0x80]));
+	sprintf(path, "%s\\tutorial\\%s.ini", str_project_game, name);
+	memset(((struct helpev*)he_HelpEvents), 0, sizeof(struct helpev[0x80]));
 	f = fopen(path, "rt");
 	if (f == 0) {
 		MessageBoxA(0, "he_OpenHelpEvents(): Could not open help-definition!", "Error", 0x30);
@@ -48,16 +48,16 @@ void __cdecl he_OpenHelpEvents(char* name)
 			for (tok = strtok(line, delim); tok != 0; tok = strtok(0, delim)) {
 				if (i == 0) {
 					strcpy(label, tok);
-					((struct helpev*)g_77e0a0)[n].label = txt_FindEntryIndex(label);
-					if (((struct helpev*)g_77e0a0)[n].label == -1) {
+					((struct helpev*)he_HelpEvents)[n].label = txt_FindEntryIndex(label);
+					if (((struct helpev*)he_HelpEvents)[n].label == -1) {
 						sprintf(msg, "he_OpenHelpEvents(): invalid textlabel:%s", label);
 					}
 				} else if (i == 1) {
-					((struct helpev*)g_77e0a0)[n].a = atoi(tok);
+					((struct helpev*)he_HelpEvents)[n].a = atoi(tok);
 				} else if (i == 2) {
-					((struct helpev*)g_77e0a0)[n].b = atoi(tok);
+					((struct helpev*)he_HelpEvents)[n].b = atoi(tok);
 				} else if (i == 3) {
-					((struct helpev*)g_77e0a0)[n].c = atoi(tok);
+					((struct helpev*)he_HelpEvents)[n].c = atoi(tok);
 				}
 				i++;
 			}

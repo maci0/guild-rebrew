@@ -9,7 +9,7 @@ typedef Rec15_699058 Rec15;
 
 extern char* lpObjektePROT;
 extern Rec15_699058 g_699058[37];
-extern unsigned short g_7f3ee4;
+extern unsigned short gm_CollectedTradeItemCount;
 extern int g_90d520[];
 
 /* ADDRESS: GOLDDE 0x004eed60 */
@@ -32,10 +32,10 @@ int __cdecl gm_CollectTradeItemsByKind(unsigned char* p)
 	if (r == 0) {
 		return 1;
 	}
-	g_7f3ee4 = 0;
+	gm_CollectedTradeItemCount = 0;
 	for (j = 0; j < 10; j++) {
 		if (r->ids[j] != 0) {
-			g_90d520[g_7f3ee4++] = r->ids[j];
+			g_90d520[gm_CollectedTradeItemCount++] = r->ids[j];
 		}
 	}
 	return 0;

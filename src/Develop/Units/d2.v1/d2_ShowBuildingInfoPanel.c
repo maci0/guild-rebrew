@@ -32,19 +32,19 @@ typedef struct {
 	char pad0[0x2f4];
 } DYNASTY_REC_VIEW;
 
-extern int g_6a25b8;
-extern int g_6a25bc;
+extern int d2_InfoPanelFormId;
+extern int d2_InfoPanelBuildingIconId;
 extern int d2_CurrentValueBar;
-extern int g_6a25c4[4];
-extern int g_6a25e4;
-extern int g_6a25ec;
+extern int d2_InfoPanelSlotIconIds[4];
+extern int d2_InfoPanelInventoryBtnId;
+extern int d2_InfoPanelTopButtonId;
 #ifndef REBREW_GOLD
-extern int g_1040494;
+extern int d2_ViewportWidth;
 #endif
-extern char g_6a2f40[];
-extern char g_6a2f30[];
-extern char g_6a2f24[];
-extern char g_6a2f18[];
+extern char str_panel_infopanel_gebaeude[];
+extern char str_Z_s_A_s_A_s[];
+extern char str_Z_s_A_s[];
+extern char str_Transport[];
 extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
@@ -75,12 +75,11 @@ typedef struct D2_WIN {
 	short width;
 	char pad0a[0x3c4 - 0x0a];
 } D2_WIN;
-extern Win_1015f40 g_1015f40[];
-#define INFOPANEL_SCREEN_W g_00fb9072
-#define INFOPANEL_WINDOWS g_1015f40
-#define INFOPANEL_CONTROLS g_00f8f080
+#define INFOPANEL_SCREEN_W d2_ViewportWidth
+#define INFOPANEL_WINDOWS d2_Windows
+#define INFOPANEL_CONTROLS d2_Controls
 #else
-#define INFOPANEL_SCREEN_W g_1040494
+#define INFOPANEL_SCREEN_W d2_ViewportWidth
 #define INFOPANEL_WINDOWS d2_Windows
 #define INFOPANEL_CONTROLS d2_Controls
 #endif
@@ -98,24 +97,24 @@ void __cdecl d2_ShowBuildingInfoPanel(unsigned char* building)
 	unsigned char r;
 
 	pct = gm_GetEntityMood(building);
-	if (g_6a25b8 == -1) {
-		g_6a25b8 = d2_LoadForm(INFOPANEL_SCREEN_W - 0x68, 0x106, g_6a2f40);
-		d2_SetForm(g_6a25b8, 1);
+	if (d2_InfoPanelFormId == -1) {
+		d2_InfoPanelFormId = d2_LoadForm(INFOPANEL_SCREEN_W - 0x68, 0x106, str_panel_infopanel_gebaeude);
+		d2_SetForm(d2_InfoPanelFormId, 1);
 		if (*building != 0x47) {
 			io_FormatEntityNameMarkup(*(unsigned short*) (building + 0x27), 2, 1, name);
 			if (building[5] != 0) {
-				io_AppendText(g_6a2f30, name, *building * 14 + 0x48e, building + 5);
+				io_AppendText(str_Z_s_A_s_A_s, name, *building * 14 + 0x48e, building + 5);
 			} else {
-				io_AppendText(g_6a2f24, name, *building * 14 + 0x48e);
+				io_AppendText(str_Z_s_A_s, name, *building * 14 + 0x48e);
 			}
 		} else {
-			io_AppendText(g_6a2f24, 0x870, &gm_TownTable[*(int*) (building + 0x65)]);
+			io_AppendText(str_Z_s_A_s, 0x870, &gm_TownTable[*(int*) (building + 0x65)]);
 		}
-		d2_SetForm(g_6a25b8, 0);
-		g_6a25bc = d2_AddElementToWindow((((D2_WIN*) INFOPANEL_WINDOWS)[d2_CurrentWindowId].width - 0x30) >> 1, 0x48, *building + 0x427, d2_CurrentWindowId);
-		((D2_CTRL_VIEW*)INFOPANEL_CONTROLS)[g_6a25bc].shown = 1;
+		d2_SetForm(d2_InfoPanelFormId, 0);
+		d2_InfoPanelBuildingIconId = d2_AddElementToWindow((((D2_WIN*) INFOPANEL_WINDOWS)[d2_CurrentWindowId].width - 0x30) >> 1, 0x48, *building + 0x427, d2_CurrentWindowId);
+		((D2_CTRL_VIEW*)INFOPANEL_CONTROLS)[d2_InfoPanelBuildingIconId].shown = 1;
 		if (*(unsigned short*) (building + 0x27) != 0xffff && *(unsigned short*) (building + 0x27) != *(unsigned short*) gm_CityEntity) {
-			((D2_CTRL_VIEW*)INFOPANEL_CONTROLS)[g_6a25bc].link = &gm_EntitySlotTable[*(unsigned short*) (building + 0x27)];
+			((D2_CTRL_VIEW*)INFOPANEL_CONTROLS)[d2_InfoPanelBuildingIconId].link = &gm_EntitySlotTable[*(unsigned short*) (building + 0x27)];
 		}
 		if (*building == 0x47 || *building == 0x1d || *building == 0x57) {
 			d2_CurrentValueBar = -1;
@@ -124,25 +123,25 @@ void __cdecl d2_ShowBuildingInfoPanel(unsigned char* building)
 			d2_SetElementValue(d2_CurrentValueBar, 0, 0x64, pct);
 		}
 		if ((building[0x5a] & 1) != 0 || *building == 0x47 || *building == 0x1d || *building == 0x57) {
-			g_6a25ec = -1;
-			g_6a25e4 = -1;
+			d2_InfoPanelTopButtonId = -1;
+			d2_InfoPanelInventoryBtnId = -1;
 		} else {
 			kind = gm_GetBuildingTypeCategory(*building);
 			t = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building];
 			r = gm_GetEntityUiFlags(gm_LocalPlayerSlot, building, 0, 0);
 			if (*(unsigned short*) (building + 0x27) == gm_LocalPlayerSlot || *(unsigned short*) (building + 0x25) == gm_LocalPlayerSlot || (r & 0x10) != 0) {
-				g_6a25ec = d2_CreateWindowTextButton(0, 0x8c, g_14ad0cc);
+				d2_InfoPanelTopButtonId = d2_CreateWindowTextButton(0, 0x8c, g_14ad0cc);
 			} else {
-				g_6a25ec = d2_CreateWindowTextButton(0, 0x8c, g_14ad0d4);
+				d2_InfoPanelTopButtonId = d2_CreateWindowTextButton(0, 0x8c, g_14ad0d4);
 			}
 			if ((kind == 1 || kind == 2 || kind == 4 || kind == 7 || kind == 8 || *t == 0x10 || *t == 0x1e || *t == 0x1f || *t == 0x1d) && *t != 5) {
 				if (d2_InteriorBuilding == 0) {
-					g_6a25e4 = d2_CreateWindowTextButton(0, 0xa6, (int) g_6a2f18);
+					d2_InfoPanelInventoryBtnId = d2_CreateWindowTextButton(0, 0xa6, (int) str_Transport);
 				}
 			} else {
-				g_6a25e4 = -1;
+				d2_InfoPanelInventoryBtnId = -1;
 			}
 		}
-		g_6a25c4[0] = -1;
+		d2_InfoPanelSlotIconIds[0] = -1;
 	}
 }

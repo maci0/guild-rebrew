@@ -16,33 +16,33 @@
  * Separate source buffers retain the native independent string/record uses.
  *
  */
-extern int g_1052de0;
+extern int hst_CommandlineErrorFlag;
 extern char* txt_TextEntries[];
-extern int g_11bb000[];
+extern int txt_EntryVariantKinds[];
 extern char* g_14a5400[];
 extern char* g_14a540c[];
 extern char* g_14a5418[];
 extern char* g_14a5450[];
 extern char* g_14a7bb0[];
-extern int g_6b25b0;
-extern int g_6b23a4;
-extern char g_6a239c[];
-extern int g_6a2390;
+extern int crt_MbCurMax;
+extern int crt_CtypeTablePtr;
+extern char str_XXXXXXXXX[];
+extern int str_Spielername;
 extern int g_6a2394;
 extern int g_6a2398;
-extern char g_67d444[];
-extern char g_6a2308[];
-extern char g_6a2310[];
-extern char g_6a2318[];
-extern char g_6a2348[];
-extern char g_6a2354[];
-extern char g_6a235c[];
-extern char g_68b3f8[];
-extern char g_6a22d8[];
-extern char g_699a68[];
-extern char g_677c94[];
-extern char g_6a2388[];
-extern char g_6a238c[];
+extern char str_fmt_i[];
+extern char str_s_s_3[];
+extern char str_s_i[];
+extern char str_io_Text_Missing_Random_Text_e_g_r1[];
+extern char str_c[];
+extern char str_0_ii_2[];
+extern char str_io_Text_too_many_icons_before_redraw[];
+extern char str_s_s[];
+extern char str_s_s_s[];
+extern char str_i_c[];
+extern char str_space_lit[];
+extern char str_char_i[];
+extern char str_pct_0[];
 extern char g_6a238e[];
 
 int sprintf(char*, const char*, ...);
@@ -92,7 +92,7 @@ int __cdecl d2_AppendPlaceholderMarkup(int id)
 	int j;
 
 	st.w54 = 0;
-	memcpy(st.tmpl, g_6a239c, 10);
+	memcpy(st.tmpl, str_XXXXXXXXX, 10);
 	memset(st.z42, 0, 6);
 	memset(st.dt, 0, 0xc);
 	state = 0;
@@ -103,7 +103,7 @@ int __cdecl d2_AppendPlaceholderMarkup(int id)
 	memset(rec, 0, 0xa9);
 	rec[0] = 0x0b;
 	*(short*) (rec + 0x27) = -1;
-	if (g_1052de0 == 0) {
+	if (hst_CommandlineErrorFlag == 0) {
 		return -1;
 	}
 	base = d2_CurrentWindowId * 0x3cc;
@@ -178,11 +178,11 @@ body:
 			}
 			e = i - k - 1;
 			while (e >= 0) {
-				if (g_6b25b0 > 1) {
+				if (crt_MbCurMax > 1) {
 					res = __isctype(buf[e], 4);
 				} else {
 					res = ((unsigned char*)
-					       g_6b23a4)[buf[e] * 2] & 4;
+					       crt_CtypeTablePtr)[buf[e] * 2] & 4;
 				}
 				if (res != 0) {
 					break;
@@ -200,10 +200,10 @@ body:
 					res = io_SelectDelimitedString(g_14a540c[0], r, 8);
 				}
 				if (e < 0) {
-					sprintf(tmp, g_68b3f8, res, st.tmpl);
+					sprintf(tmp, str_s_s, res, st.tmpl);
 				} else {
 					k = i - io_CopyTrailingDigits(buf, e, b3);
-					sprintf(tmp, g_6a22d8, res, b3, st.tmpl);
+					sprintf(tmp, str_s_s_s, res, b3, st.tmpl);
 				}
 				if (main_GetLanguage() == 0 && state == 2) {
 					tmp[0] = toupper(tmp[0]);
@@ -217,9 +217,9 @@ body:
 				}
 				if (e > -1) {
 					k = i - io_CopyTrailingDigits(buf, e, b1);
-					sprintf(tmp, g_6a22d8, res, b1, st.tmpl);
+					sprintf(tmp, str_s_s_s, res, b1, st.tmpl);
 				} else {
-					sprintf(tmp, g_68b3f8, res, st.tmpl);
+					sprintf(tmp, str_s_s, res, st.tmpl);
 				}
 				if (main_GetLanguage() == 0 && state == 4) {
 					tmp[0] = toupper(tmp[0]);
@@ -233,9 +233,9 @@ body:
 				}
 				if (e > -1) {
 					k = i - io_CopyTrailingDigits(buf, e, b2);
-					sprintf(tmp, g_6a22d8, res, b2, st.tmpl);
+					sprintf(tmp, str_s_s_s, res, b2, st.tmpl);
 				} else {
-					sprintf(tmp, g_68b3f8, res, st.tmpl);
+					sprintf(tmp, str_s_s, res, st.tmpl);
 				}
 				if (main_GetLanguage() == 0 && state == 6) {
 					tmp[0] = toupper(tmp[0]);
@@ -267,7 +267,7 @@ body:
 			break;
 		case 'T':
 			if (buf[i - 1] == '%') {
-				sprintf(tmp, g_699a68, 0x3e8, 0x11);
+				sprintf(tmp, str_i_c, 0x3e8, 0x11);
 				memmove(buf + i - 1 + strlen(tmp), buf + i + 1,
 					strlen(buf) - i + 1);
 				strcpy(buf + i - 1, tmp);
@@ -284,7 +284,7 @@ body:
 			    buf[i + 1] == 'b' || buf[i + 1] == 'a' ||
 			    buf[i + 1] == 'n' || buf[i + 1] == 't') {
 				if (*(int*) ((char*) base + 0x10162d4) > 0x40) {
-					ReportClientMessage(g_6a235c);
+					ReportClientMessage(str_io_Text_too_many_icons_before_redraw);
 					i += 2;
 					break;
 				}
@@ -379,7 +379,7 @@ body:
 			break;
 		case 'I':
 			if (r != -1) {
-				sprintf(num, g_6a2354, r);
+				sprintf(num, str_0_ii_2, r);
 				sprintf(tmp, num, 0x270f);
 				memmove(buf + i - 3 + strlen(tmp), buf + i,
 					strlen(buf) - i + 1);
@@ -425,7 +425,7 @@ body:
 			if (strlen(p) + strlen(buf) < 0x17cf) {
 				strncpy(p, buf, i);
 				*(short*) (p + strlen(p)) =
-					*(short*) g_677c94;
+					*(short*) str_space_lit;
 				*(int*) ((char*) base + 0x10161b8) = 2;
 			}
 			memmove(buf, buf + i + 2, strlen(buf) - i);
@@ -497,18 +497,18 @@ body:
 			}
 			*(int*) (tmp + 4) = g_6a2394;
 			*(int*) (tmp + 8) = g_6a2398;
-			*(int*) tmp = g_6a2390;
+			*(int*) tmp = str_Spielername;
 			memmove(buf + i + strlen(tmp) - 4, buf + i,
 				strlen(buf) + 2 - i);
 			memcpy(buf + i - 3, tmp, strlen(tmp));
 			break;
 		case 'a':
 			if (buf[i - 1] == '%') {
-				sprintf(tmp, g_699a68, 4, 0x14);
+				sprintf(tmp, str_i_c, 4, 0x14);
 				memmove(buf + i - 1 + strlen(tmp), buf + i + 1,
 					strlen(buf) - i + 1);
 			} else {
-				sprintf(tmp, g_6a2348, 0x14);
+				sprintf(tmp, str_c, 0x14);
 				memmove(buf + i - 1 + strlen(tmp), buf + i + 1,
 					strlen(buf) - i + 1);
 			}
@@ -523,11 +523,11 @@ body:
 			}
 			k = i + 3;
 			while (1) {
-				if (g_6b25b0 > 1) {
+				if (crt_MbCurMax > 1) {
 					res = __isctype(buf[k], 4);
 				} else {
 					res = ((unsigned char*)
-					       g_6b23a4)[buf[k] * 2] & 4;
+					       crt_CtypeTablePtr)[buf[k] * 2] & 4;
 				}
 				if (res == 0) {
 					break;
@@ -537,12 +537,12 @@ body:
 			strncpy((char*) tab78, buf + i + 3, k - i - 4);
 			res = atoi((char*) tab78);
 			for (j = id; j < txt_EntryCount; j++) {
-				if (g_11bb000[j] == e) {
+				if (txt_EntryVariantKinds[j] == e) {
 					break;
 				}
 			}
 			if (j >= txt_EntryCount) {
-				ReportClientMessage(g_6a2318);
+				ReportClientMessage(str_io_Text_Missing_Random_Text_e_g_r1);
 				break;
 			}
 			res = gm_RandomMod(res) & 0xffff;
@@ -557,7 +557,7 @@ body:
 		case 'D':
 			gm_PackGameTime(st.dt, rec58);
 			res = gm_GetSeasonFromDate(rec58, *(short*) (rec58 + 2));
-			sprintf(tmp, g_6a2310, g_14a5450[res]);
+			sprintf(tmp, str_s_i, g_14a5450[res]);
 			memmove(buf + i - 2 + strlen(tmp), buf + i, strlen(buf) + 2 - i);
 			memcpy(buf + i - 1, tmp, strlen(tmp));
 			break;
@@ -568,7 +568,7 @@ body:
 			if (e > 0x4800) {
 				p = (char*) e;
 			} else {
-				(*(int*) (num + 0xc)) = g_11bb000[e];
+				(*(int*) (num + 0xc)) = txt_EntryVariantKinds[e];
 				p = txt_TextEntries[e];
 			}
 			if (r != -1) {
@@ -579,7 +579,7 @@ body:
 				p = txt_TextEntries[e];
 			}
 			if (rec[5] != 0) {
-				sprintf(s98, g_6a2308, p, rec + 5);
+				sprintf(s98, str_s_s_3, p, rec + 5);
 			} else {
 				strcpy(s98, p);
 			}
@@ -600,21 +600,21 @@ body:
 				break;
 			}
 			if (state == 1 || state == 2) {
-				sprintf(tmp, g_68b3f8,
+				sprintf(tmp, str_s_s,
 					io_SelectDelimitedString(g_14a540c[(*(int*) (num + 0xc))], r, 4),
 					s98);
 				if (main_GetLanguage() == 0 && state == 2) {
 					tmp[0] = toupper((unsigned char) tmp[0]);
 				}
 			} else if (state == 3 || state == 4) {
-				sprintf(tmp, g_68b3f8,
+				sprintf(tmp, str_s_s,
 					io_SelectDelimitedString(g_14a5400[(*(int*) (num + 0xc))], r, 4),
 					s98);
 				if (main_GetLanguage() == 0 && state == 4) {
 					tmp[0] = toupper((unsigned char) tmp[0]);
 				}
 			} else {
-				sprintf(tmp, g_68b3f8,
+				sprintf(tmp, str_s_s,
 					io_SelectDelimitedString(g_14a5418[(*(int*) (num + 0xc))], r, 4),
 					s98);
 				if (main_GetLanguage() == 0 && state == 6) {

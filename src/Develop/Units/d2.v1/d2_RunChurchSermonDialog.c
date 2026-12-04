@@ -57,7 +57,7 @@ char str_dollar_C[] = "$C";
 extern volatile int gm_GameTicks;
 extern int gm_TargetPersonTypeMask;
 extern int g_66601c;
-extern char g_6811b0[];
+extern char str_dollar_C[];
 
 unsigned short* __cdecl gm_QueryEntities(int container, int count, int arg, int arg2);
 char* __cdecl cm_GetCommandResult(int rc);
@@ -98,7 +98,7 @@ void __cdecl d2_SetElementEnabledVisibility(int, int);
 #define SERMON_ENABLED d2_SetElementEnabledVisibility
 #define SERMON_TIME gm_GameTime
 #define SERMON_CITY_ID ((*(ENTITY_SLOT**)0x6f1bf8)->entity_id.s32)
-#define SERMON_CLEAR g_6811b0
+#define SERMON_CLEAR str_dollar_C
 /* Preserve the existing volatile clock contract at Gold's native address. */
 #define SERMON_TICKS gm_GameTicks
 #define SERMON_WIDTH ((*(GOLD_GUI_WINDOW**)0x6ed980)->width)

@@ -100,7 +100,7 @@ void __cdecl d3_SnapCameraToEntity(Ent* entity)
 	q.y = p.y + off.y;
 	q.z = p.z + off.z;
 	h = d3_SampleAverageTerrainHeight((float*) &q);
-	q.y = ((g_6a2560 - g_6a2558) * d3_CameraHeightFraction + g_6a2558) + h;
+	q.y = ((d3_CameraMaxHeight - d3_CameraMinHeight) * d3_CameraHeightFraction + d3_CameraMinHeight) + h;
 	d.y = q.y - p.y;
 	d3_GetObjectVerticalBounds(obj, &lo, &hi);
 	r = off.y / ((hi - lo) * 0.5f + d.y);
@@ -113,7 +113,7 @@ void __cdecl d3_SnapCameraToEntity(Ent* entity)
 	d3_ActiveCameraAnimation = 0;
 	d3_CameraAnimating = 0;
 	h2 = d3_SampleAverageTerrainHeight((float*) &q);
-	q.y = ((g_6a2560 - g_6a2558) * d3_CameraHeightFraction + g_6a2558) + h2;
+	q.y = ((d3_CameraMaxHeight - d3_CameraMinHeight) * d3_CameraHeightFraction + d3_CameraMinHeight) + h2;
 	d3_CameraTargetRotation[0] = rot.x;
 	d3_CameraTargetRotation[1] = rot.y;
 	d3_CameraTargetRotation[2] = rot.z;

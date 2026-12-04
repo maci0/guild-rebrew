@@ -27,13 +27,13 @@ typedef struct Chat {
 	char text[0x60];
 } Chat;
 
-extern unsigned char g_6a2c14[8];
+extern unsigned char d2_ChatFilterChannelFlags[8];
 extern int d2_QuickChatLastTick;
 extern int g_14ac628;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_empty[];
-extern char g_7e3a60[];
+extern char lb_QuickChatBuffer[];
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterForm(int, int);
@@ -78,7 +78,7 @@ void __cdecl d2_RunChatConsole(void)
 			ids[n] = d2_AddElementToWindow(n * 0x30 + 0x64, 4, ((House*) gm_EntitySlotTable)[i].f54, d2_CurrentWindowId);
 			((Ctl*) d2_Controls)[ids[n]].f58 = 1;
 			((Ctl*) d2_Controls)[ids[n]].house = &((House*) gm_EntitySlotTable)[i];
-			d2_SetElementValue(ids[n], g_6a2c14[n]);
+			d2_SetElementValue(ids[n], d2_ChatFilterChannelFlags[n]);
 			n++;
 		}
 	}
@@ -90,7 +90,7 @@ void __cdecl d2_RunChatConsole(void)
 	while (main_RunFrameLoop(d2_RunChatConsole, 0x657c7)) {
 		d2_SetForm(dlg, 1);
 		io_AppendText((char*) ((int) "$C"));
-		io_AppendText((char*) ((int) g_7e3a60));
+		io_AppendText((char*) ((int) lb_QuickChatBuffer));
 		if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
 			d2_DialogCloseRequested = 1;
 		}
@@ -111,7 +111,7 @@ void __cdecl d2_RunChatConsole(void)
 	}
 	for (i = 0; i < 8; i++) {
 		if (ids[i] != -1) {
-			g_6a2c14[i] = (unsigned char) d2_GetControlValue(ids[i]);
+			d2_ChatFilterChannelFlags[i] = (unsigned char) d2_GetControlValue(ids[i]);
 		}
 	}
 	d2_DestroyForm(dlg);

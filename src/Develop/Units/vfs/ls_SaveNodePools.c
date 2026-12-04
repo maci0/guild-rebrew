@@ -47,8 +47,8 @@ int __cdecl ls_SaveNodePools(void* fp)
 	if (vfs_fwrite(&index, 4, 1, fp) <= 0) {
 		return 0;
 	}
-	if ((unsigned int) g_aed200) {
-		index = ((unsigned int) g_aed200 - 0x9bade0) / 0x99;
+	if ((unsigned int) cm_CommandQueueFreeHead) {
+		index = ((unsigned int) cm_CommandQueueFreeHead - 0x9bade0) / 0x99;
 	} else {
 		index = 0xffffffff;
 	}
@@ -64,8 +64,8 @@ int __cdecl ls_SaveNodePools(void* fp)
 			return 0;
 		}
 	}
-	if ((unsigned int) g_1005760) {
-		index = ((unsigned int) g_1005760 - 0xaed740) / 0x99;
+	if ((unsigned int) cm_CommandQueueCount) {
+		index = ((unsigned int) cm_CommandQueueCount - 0xaed740) / 0x99;
 	} else {
 		index = 0xffffffff;
 	}

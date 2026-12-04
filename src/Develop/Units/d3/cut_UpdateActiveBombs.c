@@ -3,9 +3,9 @@ extern volatile unsigned int gm_GameTicks;    /* 0x6b7fac */
 extern char* cut_BombSampleBank;           /* 0x772ec4 */
 extern unsigned short* cut_CombatDefenderEntity; /* 0x772e9c, entity pointer */
 extern double dbl_0_01;          /* 0.01 */
-extern float g_664ed0;           /* 1/170 */
-extern float g_664ed4;           /* 170.0 */
-extern double g_6629c8;          /* 1.0 */
+extern float flt_inv_170;           /* 1/170 */
+extern float flt_170_0;           /* 170.0 */
+extern double dbl_1_0_alt;          /* 1.0 */
 
 WEAPON_SPEC* __cdecl gm_LookupWeaponSpec(int a1);
 int* __cdecl sb_PlayVoice(char* bank, const char* name, int loop, int pan,

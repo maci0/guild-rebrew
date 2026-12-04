@@ -1,15 +1,14 @@
 #if defined(REBREW_GOLD)
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 extern char* evt_CurrentScript;
-#define g_6b7e98 evt_CurrentScript
-#define g_676b0c (*(char*) 0x5f2a8c)
-#define g_662a2c (*(float*) 0x5eb90c)
+#define str_SetEmitterAcceleration_invalid_handle (*(char*) 0x5f2a8c)
+#define flt_0_001 (*(float*) 0x5eb90c)
 #define m_is_tracked m_is_tracked
 #define EMITTER_ACCELERATION_OFFSET 0x90
 #else
-extern char g_6b7e98[];
-extern char g_676b0c[];
-extern float g_662a2c;
+extern char evt_CurrentScript[];
+extern char str_SetEmitterAcceleration_invalid_handle[];
+extern float flt_0_001;
 int __cdecl m_is_tracked(void*);
 #define EMITTER_ACCELERATION_OFFSET 0x98
 #endif
@@ -26,14 +25,14 @@ int __cdecl SetEmitterAcceleration(void** emitter, int* x, int* y, int* z)
 
     p = *emitter;
     if (!m_is_tracked(p)) {
-        evt_LogScriptError(*(void**) &g_6b7e98,
-            *(int*) ((char*) *(void**) &g_6b7e98 + 0x118),
-            (char*) &g_676b0c);
+        evt_LogScriptError(*(void**) &evt_CurrentScript,
+            *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
+            (char*) &str_SetEmitterAcceleration_invalid_handle);
         return 0;
     }
-    scaledY = (float) *y * *(float*) &g_662a2c;
-    scaledZ = (float) *z * *(float*) &g_662a2c;
-    scaledX = (float) *x * *(float*) &g_662a2c;
+    scaledY = (float) *y * *(float*) &flt_0_001;
+    scaledZ = (float) *z * *(float*) &flt_0_001;
+    scaledX = (float) *x * *(float*) &flt_0_001;
     *(float*) (p + EMITTER_ACCELERATION_OFFSET) = scaledX;
     *(float*) (p + EMITTER_ACCELERATION_OFFSET + 4) = scaledY;
     *(float*) (p + EMITTER_ACCELERATION_OFFSET + 8) = scaledZ;

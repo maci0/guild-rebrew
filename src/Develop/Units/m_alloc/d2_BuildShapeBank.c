@@ -11,12 +11,12 @@
 typedef struct { int left, top, right, bottom; } SHAPE_PACK_RECT;
 typedef struct { int word[6]; } SHAPE_PACK_HDR;
 
-extern int g_67dab8;
-extern int g_67dabc;
-extern int g_67dac0;
+extern int d2_DefaultShapeSurfaceFmt;
+extern int d2_UseDxt5Textures;
+extern int d2_MaxTextureSize;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_77260c;
-extern int g_772610;
+extern int d2_TextureSurfaceCount;
+extern int d2_TextureMemoryBytes;
 extern char g_772c44[];
 
 void* __cdecl m_alloc(int, char*);
@@ -110,13 +110,13 @@ char* __cdecl d2_BuildShapeBank(char* list)
 		    2.0f < (float) maxh / (float) minh)
 			flag = 1;
 	}
-	if ((int) *(unsigned short*) (bank + 6) > g_67dac0 || *(unsigned short*) (bank + 6) > 0x200 || flag) {
+	if ((int) *(unsigned short*) (bank + 6) > d2_MaxTextureSize || *(unsigned short*) (bank + 6) > 0x200 || flag) {
 		for (i = 0; i < (int) *(unsigned short*) (list + 0x2a); i++) {
 			shape = d2_GetShapeListEntry(list, i);
 			sz = d2_NextPowerOfTwo(*(unsigned short*) (shape + 6) < *(unsigned short*) (shape + 0xa)
 			                  ? *(unsigned short*) (shape + 6) : *(unsigned short*) (shape + 0xa));
-			if (sz > g_67dac0)
-				sz = g_67dac0;
+			if (sz > d2_MaxTextureSize)
+				sz = d2_MaxTextureSize;
 			if (sz < 0x40)
 				sz = 0x40;
 			cols = ((float) *(unsigned short*) (shape + 6) / (float) sz + 0.5f);
@@ -129,7 +129,7 @@ char* __cdecl d2_BuildShapeBank(char* list)
 			split = cells;
 			sheets = cells;
 			if (cells >= 4) {
-				n = g_67dac0;
+				n = d2_MaxTextureSize;
 				if (n > 0x200)
 					n = 0x200;
 				if (sz < n) {
@@ -166,10 +166,10 @@ char* __cdecl d2_BuildShapeBank(char* list)
 					n = sizes[j];
 					hdr[1] = n;
 					hdr[2] = n;
-					if (g_67dabc != 0)
+					if (d2_UseDxt5Textures != 0)
 						hdr[0xa] = 0x35545844;
 					else
-						hdr[0xa] = g_67dab8;
+						hdr[0xa] = d2_DefaultShapeSurfaceFmt;
 					surf = d2_CreateSurface(hdr, 0);
 					srcRect.top = (j / sourceCols) * sz;
 					srcRect.bottom = srcRect.top + sz;
@@ -208,8 +208,8 @@ char* __cdecl d2_BuildShapeBank(char* list)
 					}
 					*(int*) (node->f_28.s32 + j * 4) = (int) surf;
 					d2_UpdateTextureBytes(surf);
-					g_772610 = g_772610 + *(int*) (surf + 0x4c);
-					g_77260c = g_77260c + 1;
+					d2_TextureMemoryBytes = d2_TextureMemoryBytes + *(int*) (surf + 0x4c);
+					d2_TextureSurfaceCount = d2_TextureSurfaceCount + 1;
 					j++;
 				} while (j < sheets);
 			}
@@ -242,11 +242,11 @@ char* __cdecl d2_BuildShapeBank(char* list)
 			firstShape = x;
 			memset(hdr, 0, 0x17 * 4);
 			sz = sizes[sheets];
-			hdr[0xa] = g_67dab8;
+			hdr[0xa] = d2_DefaultShapeSurfaceFmt;
 			hdr[1] = sz;
 			hdr[2] = sz;
 			surf = d2_CreateSurface(hdr, 0);
-			g_77260c = g_77260c + 1;
+			d2_TextureSurfaceCount = d2_TextureSurfaceCount + 1;
 			if (surf == 0) {
 				m_FreeTracked(bank);
 				return 0;
@@ -261,8 +261,8 @@ char* __cdecl d2_BuildShapeBank(char* list)
 						y = (int) *(unsigned short*) (bank + 6) * (j % cols);
 						n = (int) *(unsigned short*) (bank + 8) * (j / cols);
 						shape = d2_GetShapeListEntry(list, x);
-						if (g_67dab8 != 0x15) {
-							if (g_67dab8 == 0x19)
+						if (d2_DefaultShapeSurfaceFmt != 0x15) {
+							if (d2_DefaultShapeSurfaceFmt == 0x19)
 								d2_BlitRgb24ShapeToSurface(y, n, shape, surf);
 						}
 						else {
@@ -288,8 +288,8 @@ char* __cdecl d2_BuildShapeBank(char* list)
 					}
 				}
 				d2_UnlockSurface(surf);
-				sprintf(path, "d:\\develop\\d2_test\\textures\\surf%02i.bmp", g_77260c);
-				if (g_67dabc != 0 && *(int*) (bank + 0x1c) != 0) {
+				sprintf(path, "d:\\develop\\d2_test\\textures\\surf%02i.bmp", d2_TextureSurfaceCount);
+				if (d2_UseDxt5Textures != 0 && *(int*) (bank + 0x1c) != 0) {
 					memset(hdr, 0, 0x17 * 4);
 					hdr[1] = *(int*) (surf + 4);
 					hdr[2] = *(int*) (surf + 8);
@@ -305,10 +305,10 @@ char* __cdecl d2_BuildShapeBank(char* list)
 					}
 					d2_ReleaseSurface(surf);
 					d2_UpdateTextureBytes(base);
-					g_772610 = g_772610 + *(int*) (base + 0x4c);
+					d2_TextureMemoryBytes = d2_TextureMemoryBytes + *(int*) (base + 0x4c);
 				}
 				else {
-					g_772610 = g_772610 + *(int*) (surf + 0x4c);
+					d2_TextureMemoryBytes = d2_TextureMemoryBytes + *(int*) (surf + 0x4c);
 				}
 			}
 			sheets++;

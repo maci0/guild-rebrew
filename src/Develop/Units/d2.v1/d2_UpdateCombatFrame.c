@@ -12,12 +12,12 @@ typedef struct {
 // SIZE 0x2c
 
 #include "Develop/DieGildeAddOn/game/cutscene_clock.h"
-extern int g_68bfbc;
-extern int g_68b7a4;
+extern int cut_TurnDurationTicks;
+extern int d2_CombatTurnTimerGaugeId;
 extern int cut_CombatCancelledEntity;
 extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_68b7a8;
+extern int d2_CombatSpecialActionBtnId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -33,7 +33,7 @@ void __cdecl d2_UpdateCombatFrame(char* rec)
 {
 	ent2c l;
 
-	d2_SetElementValue(g_68b7a4, 0, g_68bfbc, cut_ClockDeadline - cut_CurrentTick + 1);
+	d2_SetElementValue(d2_CombatTurnTimerGaugeId, 0, cut_TurnDurationTicks, cut_ClockDeadline - cut_CurrentTick + 1);
 	d3_UpdateCameraAtScreenEdges();
 	d2_UpdateCombatUnitHud();
 	cut_UpdateCombatHoverTarget();
@@ -47,7 +47,7 @@ void __cdecl d2_UpdateCombatFrame(char* rec)
 		d2_DialogCloseRequested = 1;
 		return;
 	}
-	if (d2_DialogButtonAction == -1 || d2_CurrentElementId != g_68b7a8)
+	if (d2_DialogButtonAction == -1 || d2_CurrentElementId != d2_CombatSpecialActionBtnId)
 		return;
 	l = *gm_FindOrCreateEntitySlot(rec, ((char*)cut_ActivePlayerEntity));
 	l.id = *(int*) (((char*)cut_ActivePlayerEntity) + 4);

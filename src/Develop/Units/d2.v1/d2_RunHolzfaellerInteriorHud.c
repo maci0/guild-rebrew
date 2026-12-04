@@ -5,7 +5,7 @@ extern int d2_SelectedEntityUiFlags;
 extern int g_14ad288;
 extern int g_14ad0e8;
 extern int sv_ClickedObjekt;
-extern int g_6a25f0;
+extern int d2_InfoPanelPlantingBtnId;
 
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
@@ -59,7 +59,7 @@ void __cdecl d2_RunHolzfaellerInteriorHud(char* e)
 				d2_RunWorkerTrainingDialog(e);
 			}
 		}
-		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == g_6a25f0) {
+		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == d2_InfoPanelPlantingBtnId) {
 			ob_HandleBepflanzung(e);
 		}
 	}

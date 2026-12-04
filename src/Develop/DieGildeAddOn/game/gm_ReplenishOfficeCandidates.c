@@ -2,8 +2,8 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 
 
-extern int g_664e1c[3];
-extern int g_664e28[3];
+extern int gm_OfficeCandidateIncludeMasks[3];
+extern int gm_OfficeCandidateExcludeMasks[3];
 extern int g_6653bc;
 extern unsigned char gm_ActiveTownIndex;
 
@@ -76,7 +76,7 @@ void __cdecl gm_ReplenishOfficeCandidates(void)
 			k = 3;
 			do {
 				j = k - 1;
-				if ((p->entity_flags & g_664e28[j]) == 0 && (p->entity_flags & g_664e1c[j]) != 0) {
+				if ((p->entity_flags & gm_OfficeCandidateExcludeMasks[j]) == 0 && (p->entity_flags & gm_OfficeCandidateIncludeMasks[j]) != 0) {
 					if (p->entity_id != owner[(j + 1) % 3] && p->entity_id != owner[(j + 2) % 3]) {
 						score[j] += 0.67f;
 						owner[j] = p->entity_id;
@@ -111,9 +111,9 @@ void __cdecl gm_ReplenishOfficeCandidates(void)
 			cm_AppendPacketFieldDelta(1, 1, 0xd, &seven);
 			cm_AppendPacketFieldDelta(1, 1, 0x167, &kind);
 			cm_RequestChangeAttribute();
-			mask = g_664e1c[j];
+			mask = gm_OfficeCandidateIncludeMasks[j];
 			if (j == 2) {
-				mask |= g_664e1c[(unsigned short) gm_RandomMod(j)];
+				mask |= gm_OfficeCandidateIncludeMasks[(unsigned short) gm_RandomMod(j)];
 			}
 			cm_RequestChangeBits(*(int *) (candidate + 4), 0x1cc, 4, mask, 0);
 		}

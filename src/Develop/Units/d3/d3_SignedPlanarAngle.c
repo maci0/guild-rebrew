@@ -38,7 +38,7 @@ float __cdecl d3_SignedPlanarAngle(float* a, float* b)
     return (acos(second[2] * first[2] + second[1] * first[1] + second[0] * first[0]) - 6.2831854820251465);
 }
 #else
-extern double g_662958;
+extern double dbl_two_pi;
 extern float d3_BasisUpX;
 extern float d3_BasisUpY;
 extern float d3_BasisUpZ;
@@ -77,6 +77,6 @@ float __cdecl d3_SignedPlanarAngle(float* vecA, float* vecB)
 	if (cross > 0.0f) {
 		return (-asin(vb[2] * va[2] + va[1] * vb[1] + vb[0] * va[0]));
 	}
-	return (asin(vb[2] * va[2] + va[1] * vb[1] + vb[0] * va[0]) - g_662958);
+	return (asin(vb[2] * va[2] + va[1] * vb[1] + vb[0] * va[0]) - dbl_two_pi);
 }
 #endif

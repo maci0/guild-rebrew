@@ -42,8 +42,7 @@ typedef struct {
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short *lpObjekteINST;
 extern char *lpObjektePROT;
-extern int g_100e74c;
-extern char *g_100dbc0[16];
+extern int ai_TradeCartCount;
 extern unsigned char *lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_100b0f4;
@@ -94,7 +93,7 @@ void __cdecl ai_CalcMeisterLager(char *meister)
 				flag = 0;
 			}
 		}
-		g_100e74c = 0;
+		ai_TradeCartCount = 0;
 		bld = *(char **) (meister + 0x16c);
 		for (cart = gm_QueryEntities(((BUILDING_RECORD*) bld)->f_5d.s32, 3, 6, 4, 0x1d, 3, ((BUILDING_RECORD*) bld)->slot_index.u16); cart != 0;
 		     cart = gm_NextEntityQueryMatch()) {
@@ -106,11 +105,11 @@ void __cdecl ai_CalcMeisterLager(char *meister)
 					break;
 				}
 			}
-			if (e == 0 && g_100e74c < 0x10) {
-				g_100dbc0[g_100e74c++] = cart;
+			if (e == 0 && ai_TradeCartCount < 0x10) {
+				ai_TradeCartList[ai_TradeCartCount++] = cart;
 			}
 		}
-		if (g_100e74c == 0) {
+		if (ai_TradeCartCount == 0) {
 			ai_MeisterCollectTrans(meister);
 			return;
 		}

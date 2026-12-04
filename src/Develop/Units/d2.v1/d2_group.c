@@ -1,8 +1,8 @@
 #include "Develop/Units/d2.v1/control_kinds.h"
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 extern volatile int gm_GameTicks;
-extern unsigned int g_772f70;
-extern int g_68bfcc;
+extern unsigned int d2_ProgressBarStartTick;
+extern int d2_ProgressBarTotalDuration;
 void __cdecl d2_SetElementEnabled(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct {
@@ -21,10 +21,12 @@ typedef struct {
 #include "Develop/client_types.h"
 typedef List8c_102cbc8 List8c;
 
-extern char g_772f74;
+extern char d2_MessageBoxActiveLock;
 extern int main_LoopFlags;
 extern char* d2_CurrentWindow;
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern List8c_102cbc8 d2_RadioGroupItems[];
 extern char io_LastKeyScancode;
@@ -50,11 +52,11 @@ int __cdecl d2_UpdateProgressBar(int h, int total, int reset)
 
 	pct = 100;
 	if (reset != 0) {
-		g_772f70 = (*(unsigned int*)&gm_GameTicks);
-		g_68bfcc = total;
+		d2_ProgressBarStartTick = (*(unsigned int*)&gm_GameTicks);
+		d2_ProgressBarTotalDuration = total;
 		d2_SetElementEnabled(h, 0);
 	} else {
-		v = ((1.0f - (float) ((*(unsigned int*)&gm_GameTicks) - g_772f70) / g_68bfcc) * 100.0f);
+		v = ((1.0f - (float) ((*(unsigned int*)&gm_GameTicks) - d2_ProgressBarStartTick) / d2_ProgressBarTotalDuration) * 100.0f);
 		pct = MAX(v, 0);
 	}
 	d2_SetElementValue(h, 0, 100, pct);
@@ -79,7 +81,7 @@ int __cdecl d2_ShowMessageBox(char *text, unsigned int flags)
 	start = (*(unsigned int*)&gm_GameTicks);
 	id = -1;
 	result = 0;
-	if (g_772f74 != 0) {
+	if (d2_MessageBoxActiveLock != 0) {
 		return 0;
 	}
 	mode = main_LoopFlags & ~0x38;
@@ -101,7 +103,7 @@ int __cdecl d2_ShowMessageBox(char *text, unsigned int flags)
 	io_AppendText(text);
 	me = d2_CurrentWindowId;
 	d2_CenterDialogWindows(h);
-	g_772f74 = 1;
+	d2_MessageBoxActiveLock = 1;
 	list = d2_CreateRadioGroup(0);
 	for (i = 0; i < ((Screen*)d2_CurrentWindow)->count; i++) {
 		k = ((Screen*)d2_CurrentWindow)->ids[i];
@@ -141,7 +143,7 @@ int __cdecl d2_ShowMessageBox(char *text, unsigned int flags)
 			d2_DialogCloseRequested = 1;
 		}
 	}
-	g_772f74 = 0;
+	d2_MessageBoxActiveLock = 0;
 	d2_ClearRadioGroup(list);
 	d2_DestroyForm(h);
 	return result;

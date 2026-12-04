@@ -13,9 +13,9 @@ int __cdecl d3_BuildSceneQuadtree(int, int, int, int);
 void __cdecl d3_RebuildSceneQuadtreeAndLighting(void)
 {
 	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, d3_ReparentFackelLights);
-	if (g_773dd8) {
-		d3_FreeQuadtreeNode(g_773dd8);
-		g_773dd8 = d3_BuildSceneQuadtree(0, 0x40, 8, 7);
+	if (d3_SceneCellTree) {
+		d3_FreeQuadtreeNode(d3_SceneCellTree);
+		d3_SceneCellTree = d3_BuildSceneQuadtree(0, 0x40, 8, 7);
 	}
 	UpdateSceneLighting(1);
 }

@@ -7,7 +7,7 @@ typedef struct {
 	char padf8[0x194 - 0xf8];
 } Slot;
 
-extern void* g_6b5c5c;
+extern void* ch_PathGridMap;
 char* ch_ActionQueuePool = 0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -20,8 +20,8 @@ void __cdecl ch_ShutdownCharacters(void)
 	char** p;
 	void** d;
 
-	if (g_6b5c5c != 0) {
-		ch_FreeMap(g_6b5c5c);
+	if (ch_PathGridMap != 0) {
+		ch_FreeMap(ch_PathGridMap);
 	}
 	if ((*(Slot**)&ch_ActionQueuePool) != 0) {
 		for (i = 0; i < 2000; i++) {

@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_772514[];
 
 
 // SIZE 0x2f4
@@ -20,10 +19,10 @@ void __cdecl d2_ShowWrappedText(int text, int x, int y, int d, int e)
 {
 	int idx;
 
-	idx = d2_ShowTxt(x, y, (char*) text, *(int*) &g_772514);
+	idx = d2_ShowTxt(x, y, (char*) text, *(int*) &d2_CurrentWindowId);
 #if defined(REBREW_GOLD)
-	*(int*) ((D2_CONTROL_GOLD*)g_00f8f080)[idx].unk_060 = 0;
-	((D2_CONTROL_GOLD*)g_00f8f080)[idx].width = d;
+	*(int*) ((D2_CONTROL_GOLD*)d2_Controls)[idx].unk_060 = 0;
+	((D2_CONTROL_GOLD*)d2_Controls)[idx].width = d;
 #else
 	((D2_CONTROL_TL*)d2_Controls)[idx].value_070 = 0;
 	((D2_CONTROL_TL*)d2_Controls)[idx].width = d;

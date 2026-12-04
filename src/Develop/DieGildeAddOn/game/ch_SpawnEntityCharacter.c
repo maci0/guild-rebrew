@@ -61,7 +61,7 @@ int __cdecl ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int
 			v6 = (char*) (v5 + 4);
 			*(char**) (entity + 0x184) = ch_CreateAtPosition(v6, opt);
 			if (*(char**) (entity + 0x184) != 0) {
-				sprintf(*(char**) (*(char**) (entity + 0x184) + 0x34), g_68b0d8, *(int*) (entity + 4));
+				sprintf(*(char**) (*(char**) (entity + 0x184) + 0x34), str_sp_fmt_i, *(int*) (entity + 4));
 				*(void**) (*(char**) (*(char**) (entity + 0x184) + 0x34) + 0x204) = entity;
 				*(int*) (*(char**) (*(char**) (entity + 0x184) + 0x34) + 0x48) = *(unsigned short*) entity | 0x3000000;
 				if (rotPtr != 0) {

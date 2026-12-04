@@ -15,9 +15,9 @@ typedef struct Flags {
 
 #include "Develop/client_types.h"
 extern Slot_1043340 g_1043340[64];
-extern unsigned int g_10405fc;
+extern unsigned int d3_ShadowMaxTextureSize;
 extern Flags d3_RenderQualityFlags;
-extern unsigned char g_6b7ff8;
+extern unsigned char d3_TextureMipSkip;
 
 void __cdecl d3_SelectSceneContext(int, int);
 #include "Develop/Units/d3/client_scene_loader.h"
@@ -38,14 +38,14 @@ void __cdecl d3_ConfigureSceneRenderQuality(unsigned char a1, int a2, unsigned c
 		}
 	}
 	d3_SelectSceneContext(save, 1);
-	t = g_10405fc;
+	t = d3_ShadowMaxTextureSize;
 	d3_ReleaseAllShadowTextures();
 	d3_RenderQualityFlags.on = a4 > 0;
-	g_104061c = t < a4 ? t : a4;
+	d3_ShadowTextureSize = t < a4 ? t : a4;
 	d3_AllocShadowTextures();
 	d3_SetFloorMipmapping(a1);
-	if (g_6b7ff8 != a3) {
-		g_6b7ff8 = a3;
+	if (d3_TextureMipSkip != a3) {
+		d3_TextureMipSkip = a3;
 		d3_ReloadSceneTextureSurfaces(progress);
 	}
 }

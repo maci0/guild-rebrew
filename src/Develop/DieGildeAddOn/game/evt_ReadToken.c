@@ -2,10 +2,10 @@
 #include <string.h>
 #include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/script_token_kinds.h"
-extern char g_14cb3b0[]; extern int g_6b25b0, g_6b23a4;
+extern char g_14cb3b0[]; extern int crt_MbCurMax, crt_CtypeTablePtr;
 extern char* evt_CurrentScript;
-extern int g_6b7eb4;
-extern int g_6b7ec4;
+extern int evt_LastTokenKind;
+extern int evt_BraceDepth;
 #define LEX_426680 (*(char**) (evt_CurrentScript + 0x118))
 
 /* SIZE 0x64 */
@@ -63,10 +63,10 @@ void __cdecl evt_ReadToken(char* s, void* t_arg)
 		for (j = 1; j < 0x1e; j++) {
 			if (s[i] == *(char*) (((int) &g_14cb3b0 + 0x490) + j * 5)) {
 				if (j == 0x1d) {
-					if (g_6b25b0 > 1) {
+					if (crt_MbCurMax > 1) {
 						r = _isctype(s[i - 1], 4);
 					} else {
-						r = *((unsigned char*) g_6b23a4 + s[i - 1] * 2) & 4;
+						r = *((unsigned char*) crt_CtypeTablePtr + s[i - 1] * 2) & 4;
 					}
 					if (r != 0) {
 						continue;
@@ -111,22 +111,22 @@ void __cdecl evt_ReadToken(char* s, void* t_arg)
 				t->type = evt_TOKEN_STRING;
 				LEX_426680 = q + 1;
 			}
-			g_6b7eb4 = j;
+			evt_LastTokenKind = j;
 			if (j == 0xc) {
-				g_6b7ec4 += 1;
+				evt_BraceDepth += 1;
 				return;
 			}
 			if (j == 0xd) {
-				g_6b7ec4 -= 1;
+				evt_BraceDepth -= 1;
 				return;
 			}
 			return;
 		}
 	}
-	if (g_6b25b0 > 1) {
+	if (crt_MbCurMax > 1) {
 		r = _isctype(c, 4);
 	} else {
-		r = *((unsigned char*) g_6b23a4 + c * 2) & 4;
+		r = *((unsigned char*) crt_CtypeTablePtr + c * 2) & 4;
 	}
 	if (r != 0) {
 		if (strchr(buf, '.')) {

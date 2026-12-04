@@ -1,7 +1,7 @@
 #include <string.h>
-extern char g_6a9ae8[];
-extern char g_6a9ad0[];
-extern char g_6a9ac4[];
+extern char str_HILFE_s_0[];
+extern char str_ToolTip_ToolTip_Contact[];
+extern char str_Z_s[];
 
 char* __cdecl strcpy(char*, const char*);
 #pragma intrinsic(strcpy)
@@ -21,15 +21,15 @@ int __cdecl d2_ShowContactTooltip(char* name)
 
 	strcpy(base, name);
 	_strupr(base);
-	sprintf(path, g_6a9ae8, base);
+	sprintf(path, str_HILFE_s_0, base);
 	idx = txt_FindEntryIndex(path);
 	if (idx == -1) {
 		return -1;
 	}
-	h = d2_LoadForm(0, 0, g_6a9ad0);
+	h = d2_LoadForm(0, 0, str_ToolTip_ToolTip_Contact);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(0, 1);
-	io_AppendText(g_6a9ac4, idx);
+	io_AppendText(str_Z_s, idx);
 	d2_SetForm(0, 2);
 	io_AppendText((char*) (idx + 1));
 	return h;

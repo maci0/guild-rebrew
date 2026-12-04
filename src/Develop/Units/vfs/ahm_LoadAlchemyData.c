@@ -5,7 +5,7 @@ struct VFS_DIR;
 extern struct VFS_DIR* vfs_RootDir;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
-extern int g_772fe0;
+extern int ahm_RecipePrototypeCount;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 
 void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
@@ -71,21 +71,21 @@ int __cdecl ahm_LoadAlchemyData(void)
 			goto fail;
 		}
 	}
-	if (vfs_ReadData((char*) &g_772fe0, 4, 1, f) <= 0) {
+	if (vfs_ReadData((char*) &ahm_RecipePrototypeCount, 4, 1, f) <= 0) {
 		goto fail;
 	}
-	if (g_772fe0 < 1 || g_772fe0 > 100) {
+	if (ahm_RecipePrototypeCount < 1 || ahm_RecipePrototypeCount > 100) {
 		goto fail;
 	}
 	if (ahm_RecipePrototypes != 0) {
 		m_FreeTracked(ahm_RecipePrototypes);
 		ahm_RecipePrototypes = 0;
 	}
-	ahm_RecipePrototypes = (ALCHEMY_RECIPE_PROTOTYPE*) m_alloc(g_772fe0 * 12, "ahm_AllocRecipePrototypes");
+	ahm_RecipePrototypes = (ALCHEMY_RECIPE_PROTOTYPE*) m_alloc(ahm_RecipePrototypeCount * 12, "ahm_AllocRecipePrototypes");
 	if (ahm_RecipePrototypes == 0) {
 		goto fail;
 	}
-	for (i = 0; i < g_772fe0; i++) {
+	for (i = 0; i < ahm_RecipePrototypeCount; i++) {
 		off = i * 12;
 		if (vfs_ReadData((char*) ahm_RecipePrototypes + off, 4, 1, f) <= 0) {
 			goto fail;
@@ -111,7 +111,7 @@ done:
 		m_FreeTracked(ahm_RecipePrototypes);
 		ahm_RecipePrototypes = 0;
 	}
-	g_772fe0 = 0;
+	ahm_RecipePrototypeCount = 0;
 	ahm_PlayerPrototypeCount = 0;
 	return 0;
 }

@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
-extern int g_14ce8cc;
+extern int io_LeftButtonClicked;
 extern int sv_ClickedObjekt;
 extern char io_RightShiftKeyDown;
 extern int d3_ActiveScene;
@@ -48,7 +48,7 @@ char __cdecl cut_DispatchTacticalOrder(char* context, char* targetEntity)
 	char r;
 
 	r = 0;
-	if (g_14ce8cc) {
+	if (io_LeftButtonClicked) {
 		if (sv_ClickedObjekt) {
 			if (*(int*) ((char*) sv_ClickedObjekt + 0x220) == 2) {
 				obj = *(int*) ((char*) sv_ClickedObjekt + CLICKED_OBJ_ENTITY_OFF);

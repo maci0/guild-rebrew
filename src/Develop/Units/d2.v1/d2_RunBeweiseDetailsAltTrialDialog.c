@@ -16,7 +16,7 @@ typedef struct {
 #include "Develop/client_types.h"
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern D2_ALT_TRIAL_CRIME_KIND g_14aa314[];
-extern char g_6ac4c8[];
+extern char str_privillegien_Beweise_Details[];
 extern int d2_CurrentWindowId;
 extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
@@ -74,7 +74,7 @@ int __cdecl d2_RunBeweiseDetailsAltTrialDialog(unsigned short* viewer, unsigned 
 		flag = 0;
 	}
 	d2_SortCrimeRecordsByKind(n, rows);
-	dlg = d2_LoadForm(0, 0, g_6ac4c8);
+	dlg = d2_LoadForm(0, 0, str_privillegien_Beweise_Details);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 2);
 	w = d2_CurrentWindowId;

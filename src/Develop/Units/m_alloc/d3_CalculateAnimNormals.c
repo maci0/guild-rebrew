@@ -7,7 +7,7 @@ extern char s_67a1ec[];
 extern char s_67a218[];
 extern char s_67a238[];
 extern char s_67a260[];
-extern double g_662c70;
+extern double dbl_127_5;
 
 float __cdecl d3_GetMaxVertexDistance(float* v, int n);
 
@@ -104,9 +104,9 @@ void __cdecl d3_CalculateAnimNormals(D3_ANIM* anim, D3_MESH* mesh)
 			sum[0] = sum[0] + flt_1_0;
 			sum[1] = sum[1] + flt_1_0;
 			sum[2] = sum[2] + flt_1_0;
-			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 0) = (sum[0] * g_662c70);
-			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 1) = (sum[1] * g_662c70);
-			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 2) = (sum[2] * g_662c70);
+			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 0) = (sum[0] * dbl_127_5);
+			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 1) = (sum[1] * dbl_127_5);
+			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 2) = (sum[2] * dbl_127_5);
 		}
 		*(float*) (frame + 0x3c) = pmin[0];
 		*(float*) (frame + 0x40) = pmin[1];

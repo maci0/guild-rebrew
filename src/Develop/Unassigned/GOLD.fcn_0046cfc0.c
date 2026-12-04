@@ -3,8 +3,8 @@ typedef struct fcn_0046eda0_Surf fcn_0046eda0_Surf;
 void __cdecl d2_BlitSurfaceToSurface(int a1, int a2, int w, int h, fcn_0046eda0_Surf* src, int a6, int a7, fcn_0046eda0_Surf* dst);
 extern void __cdecl fcn_0046d030(int, int, int, fcn_0046eda0_Surf *);
 extern void __cdecl RunBidirectionalPathSearch(void);
-extern int g_77250c;
-#define FRONT (*(fcn_0046eda0_Surf **) &g_77250c)
+extern int d2_ScreenSurface;
+#define FRONT (*(fcn_0046eda0_Surf **) &d2_ScreenSurface)
 #define BACK (*(fcn_0046eda0_Surf **)0x6ed92c)
 /* ADDRESS: GOLD 0x0046cfc0 */
 void __cdecl d2_DrawSpritesWithSurfaceRestore(int arg)

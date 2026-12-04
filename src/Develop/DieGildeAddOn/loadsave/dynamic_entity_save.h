@@ -38,5 +38,5 @@ typedef struct {
 	int fa8;
 } DYNAMIC_ENTITY_SAVE_ENTRY;
 
-extern DYNAMIC_ENTITY_SAVE_ENTRY g_85a0a0[16];
+extern DYNAMIC_ENTITY_SAVE_ENTRY ls_DynamicEntitySaveEntries[16];
 #endif

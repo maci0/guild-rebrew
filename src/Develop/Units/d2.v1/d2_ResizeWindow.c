@@ -58,10 +58,10 @@ void __cdecl d2_DestroySurface(int surface);
 #define RESIZE_CREATE(d) ((fcn_0046eda0_Surf*) gfx_CreateSurface((int*) (d), 0xb))
 #define RESIZE_RELEASE(surface) d2_DestroySurface((int) (surface))
 #define RESIZE_WINDOWS ((fcn_0046eda0_Win*) 0xf8f120)
-#define RESIZE_CONTROLS ((ResizeControl*) g_00f8f080)
+#define RESIZE_CONTROLS ((ResizeControl*) d2_Controls)
 #define RESIZE_SIZE(v) ((short) (v))
-#define RESIZE_SCREEN_HEIGHT g_00fb9070
-#define RESIZE_SCREEN_WIDTH g_00fb9072
+#define RESIZE_SCREEN_HEIGHT d2_ScreenHeight
+#define RESIZE_SCREEN_WIDTH d2_ViewportWidth
 #else
 // SIZE 0x2f4
 typedef struct
@@ -122,7 +122,7 @@ extern Win_1015f40 d2_Windows[0x60];
 extern char* d2_Controls;
 extern char* d2_FileObjTable;
 extern int d2_ScreenHeight;
-extern int g_1040494;
+extern int d2_ViewportWidth;
 
 fcn_0046eda0_Surf* __cdecl d2_CreateSurface(fcn_0046eda0_Desc* d, int kind);
 void __cdecl d2_BlitSurfaceToSurface(int a1, int a2, int w, int h, fcn_0046eda0_Surf* src, int a6, int a7, fcn_0046eda0_Surf* dst);
@@ -137,7 +137,7 @@ typedef D2_CONTROL_TL ResizeControl;
 #define RESIZE_CONTROLS ((ResizeControl*) d2_Controls)
 #define RESIZE_SIZE(v) (v)
 #define RESIZE_SCREEN_HEIGHT d2_ScreenHeight
-#define RESIZE_SCREEN_WIDTH g_1040494
+#define RESIZE_SCREEN_WIDTH d2_ViewportWidth
 #endif
 
 

@@ -1,7 +1,7 @@
 #include <math.h>
 #include <string.h>
 
-extern int g_67dac0;
+extern int d2_MaxTextureSize;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
@@ -48,8 +48,8 @@ int __cdecl d2_ComputeShapeSheetSizes(int shapeCount, int cellW, int cellH, int*
 	if (size < n) {
 		size += size;
 	}
-	if (g_67dac0 < size) {
-		size = g_67dac0;
+	if (d2_MaxTextureSize < size) {
+		size = d2_MaxTextureSize;
 	}
 	if ((float) n / (float) size < 0.9f && size > 0x40 && allowSplit != 0
 	    && size / 2 > cellW && size / 2 > cellH) {

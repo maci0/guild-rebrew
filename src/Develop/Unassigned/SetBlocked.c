@@ -1,4 +1,4 @@
-extern char g_6b7e98[];
+extern char evt_CurrentScript[];
 
 
 // SIZE 0x217
@@ -17,7 +17,7 @@ int __cdecl SetBlocked(S40fe00** a1, char* blocked)
 
 	p = *a1;
 	if (p == 0) {
-		evt_LogScriptError(*(void**) &g_6b7e98, *(int*) ((char*) *(void**) &g_6b7e98 + 0x118), "SetBlocked: Illegal object...");
+		evt_LogScriptError(*(void**) &evt_CurrentScript, *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118), "SetBlocked: Illegal object...");
 		return 0;
 	}
 	p->b2 = *blocked;

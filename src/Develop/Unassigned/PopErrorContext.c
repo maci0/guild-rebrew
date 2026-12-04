@@ -1,6 +1,6 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* g_6b7fd8;
+extern char* err_TraceStackBase;
 
 static __inline void fill0_42e180(char* dst, int size)
 {
@@ -31,11 +31,11 @@ static __inline void fill0_42e180(char* dst, int size)
 /* ADDRESS: GOLDTL 0x0042e180 */
 void __cdecl PopErrorContext(void)
 {
-	if (g_6b7fd0 != 0 && g_6b7fd0 > g_6b7fd8) {
-		g_6b7fd0 -= 0x84;
-		fill0_42e180(g_6b7fd0 + 0xe, 0x30);
-		fill0_42e180(g_6b7fd0 + 0x3e, 0x30);
-		*(int*) (g_6b7fd0 + 0x70) = 0;
+	if (err_TraceStackTop != 0 && err_TraceStackTop > err_TraceStackBase) {
+		err_TraceStackTop -= 0x84;
+		fill0_42e180(err_TraceStackTop + 0xe, 0x30);
+		fill0_42e180(err_TraceStackTop + 0x3e, 0x30);
+		*(int*) (err_TraceStackTop + 0x70) = 0;
 	} else {
 		__asm { int 3 }
 	}

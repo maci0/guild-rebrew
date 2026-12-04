@@ -69,22 +69,22 @@ typedef struct {
 
 extern unsigned char* lpGebaeudePROT;
 extern int d3_ActiveScene;
-extern int g_6798d4;
+extern int str_gb_prefix;
 extern int vfs_RootDir;
 extern int d3_ActiveCamera;
-extern char* g_774a68;
+extern char* d2_CityScrollMapObjects;
 extern unsigned short gm_LocalPlayerSlot;
 extern char gm_EntitySlotTable[];
 extern char io_LastKeyScancode;
 extern short io_ActiveCursorX;
-extern int g_14ce8cc;
-extern int g_14ce8d8;
+extern int io_LeftButtonClicked;
+extern int io_LeftButtonPressed;
 extern int io_RightButtonReleased;
 extern int g_14ab2e0;
 extern int g_14ab2e4;
 extern int g_14ab2d0;
-extern int g_6a2590;
-extern int g_6a2594;
+extern int d2_HudCityMapButtonId;
+extern int d2_HudCompassButtonId;
 extern char str_empty;
 extern char d3_GroupsPath[256];
 
@@ -161,7 +161,7 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 	}
 	memset(f.pListe, 0, sizeof(f.pListe));
 	memset(f.pObjekte, 0, sizeof(f.pObjekte));
-	*(int*) f.cName = g_6798d4;
+	*(int*) f.cName = str_gb_prefix;
 	strcat(f.cName, (char*) (lpGebaeudePROT + f.iTypOffset + 1));
 	_strupr(f.cName + 2);
 	pTemp = (char*) f.cGruppen;
@@ -196,7 +196,7 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		return 0;
 	}
 	f.iTreffer = d3_CollectUnusedSceneObjects(f.cOgrName, (void**) f.pListe);
-	g_774a68 = (char*) f.pListe;
+	d2_CityScrollMapObjects = (char*) f.pListe;
 	f.fObjektPos[0] = 0.0f;
 	f.fObjektPos[1] = 0.0f;
 	f.fObjektPos[2] = 0.0f;
@@ -295,10 +295,10 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			f.iFlag48 = 0;
 		}
 		if (io_LastKeyScancode != 0x32) {
-			if (g_14ce8d8 == 0) {
+			if (io_LeftButtonPressed == 0) {
 				goto platzieren;
 			}
-			if (d2_CurrentElementId != g_6a2590 && d2_CurrentElementId != g_6a2594) {
+			if (d2_CurrentElementId != d2_HudCityMapButtonId && d2_CurrentElementId != d2_HudCompassButtonId) {
 				goto platzieren;
 			}
 		}
@@ -375,7 +375,7 @@ platzieren:
 			f.fVec[1] = f.fVec[1] + 3.1415927f;
 			d3_BuildEulerRotationMatrix(f.fVec, f.fMatrix);
 		}
-		if (g_14ce8cc != 0 && pNaechster != 0) {
+		if (io_LeftButtonClicked != 0 && pNaechster != 0) {
 			i = gm_CalcBuildingCost((int) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c), gebaeudetyp);
 			io_FormatTextBuffer(f.cText, 0x17ef, i, gebaeudetyp * 14 + 0x48e,
 				*(int*) (lpGebaeudePROT + f.iTypOffset + 0x243));

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/g_67fbb0.h"
 
-extern int g_67fbac;
-extern Entry2c* g_67fbb4;
+extern int hst_HistoricalRulerEntryCount;
+extern Entry2c* hst_HistoricalRulerEntries;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
@@ -11,13 +11,13 @@ void __cdecl gm_AdvanceRulerHistoricalEntry(void)
 {
 	int i;
 
-	for (i = 0; i < g_67fbac; i++) {
-		if (g_67fbb4[i].key == g_7728cc) {
-			g_7728c8 = g_7728cc;
-			if (i < g_67fbac - 1)
-				g_7728cc = g_67fbb4[i + 1].key;
+	for (i = 0; i < hst_HistoricalRulerEntryCount; i++) {
+		if (hst_HistoricalRulerEntries[i].key == gm_NextHistoricalRulerId) {
+			gm_CurrentHistoricalRulerId = gm_NextHistoricalRulerId;
+			if (i < hst_HistoricalRulerEntryCount - 1)
+				gm_NextHistoricalRulerId = hst_HistoricalRulerEntries[i + 1].key;
 			else
-				g_7728cc = -1;
+				gm_NextHistoricalRulerId = -1;
 			return;
 		}
 	}

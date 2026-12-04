@@ -17,8 +17,6 @@ typedef struct D2_WIN {
 	int slot;
 	char pad270[0x3c4 - 0x270];
 } D2_WIN;
-extern int g_1040494;
-extern int d2_ScreenHeight;
 #endif
 typedef struct { char pad00[0x5c]; int f5c; char pad60[0x1d0-0x60]; int f1d0; char pad1d4[0x2f4-0x1d4]; } GUI_ROW_5893D0;
 int __cdecl d2_CreateElement(int x, int y, int a3);
@@ -33,9 +31,8 @@ void __cdecl d2_SetValueGaugeLabel(int id, int value);
 void __cdecl d2_SetValueGaugeStepLabels(int slot, int n, ...);
 int __cdecl d2_AddWindowValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7, int win);
 float __cdecl gm_GetNormalizedWeatherStrength(int a0);
-extern char * d2_Controls; extern char d2_WindowElementIdView[]; extern float flt_100_0; extern int gm_GameTicks; extern char * d2_FileObjTable; extern int d2_CurrentWindowId;
+extern char d2_WindowElementIdView[]; extern float flt_100_0; extern int gm_GameTicks; extern char * d2_FileObjTable; extern int d2_CurrentWindowId;
 #ifdef REBREW_GOLD
-#define d2_Controls g_00f8f080
 #endif
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56f090: addresses read from its body (D18) */
 #define ADDR_9A9214 0xb08689
@@ -88,7 +85,7 @@ void __cdecl d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
 	int id;
 	int id2;
 
-	width = g_1040494;
+	width = d2_ViewportWidth;
 	height = d2_ScreenHeight;
 	half = (height - (width >> 4) * 9) >> 1;
 	v = height - half;

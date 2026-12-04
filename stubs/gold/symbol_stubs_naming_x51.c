@@ -12,25 +12,24 @@
 int d3_CombatFlagObjects[1] = {0};
 double dbl_6629c8 = 0;
 double dbl_6640e8 = 0;
-int g_102d020 = 0;
-int g_102d024 = 0;
+int d2_SharedTempX = 0;
+int d2_SharedTempY = 0;
 char * g_14a97d4 = 0;
 char g_14a9a14[1] = {0};
 char * g_14a9aa8 = 0;
 char * g_14a9ab4 = 0;
 char * g_14a9ac0 = 0;
 char * g_14b52c0 = 0;
-double g_6628d0 = 0;
-int g_664128 = 0;
-float g_664330 = 0;
-char g_68bfd0[1] = {0};
-char g_68c340[1] = {0};
-char g_68ce48[1] = {0};
-char g_772514[1] = {0};
-int g_772e94 = 0;
-unsigned char g_772f58 = 0;
-unsigned char g_772f59 = 0;
-int g_9afde0 = 0;
+double dbl_15_0 = 0;
+int dbl_0_9 = 0;
+float flt_500_0 = 0;
+char str_2i_2i_3i_ms[1] = {0};
+char str_cutscenes_sitzungen[1] = {0};
+char str_cutscenes_duell[1] = {0};
+int cut_TacticalCombatPaused = 0;
+unsigned char cut_DuelHitPointsDeltaB = 0;
+unsigned char cut_DuelHitPointsDeltaA = 0;
+int cut_DuelFighterA = 0;
 int str_bewegung_zu_boden_sinken = 0;
 
 /* String literal globals */

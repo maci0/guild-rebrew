@@ -11,7 +11,7 @@ int __cdecl sbs_RenameCurrentSet(char* s)
 
 	if (*(char**) 0x6b7d68 != 0) {
 		strncpy(*(char**) 0x6b7d68, s, 0x32);
-		g_6b7d6c++;
+		sbs_BankCount++;
 	} else {
 		r = -1;
 	}
@@ -27,7 +27,7 @@ int __cdecl sbs_RenameNamedSet(char* a1, char* s)
 	p = sbs_FindSet(a1);
 	if (p != 0) {
 		strncpy(p, s, 0x32);
-		g_6b7d6c++;
+		sbs_BankCount++;
 	} else {
 		r = -1;
 	}

@@ -1,22 +1,22 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern int g_14ce86c;
-extern int g_6b89b0, g_6b89b8;
+extern int d3_RenderPixelFormat;
+extern int d3_ShadowSupermapDepth, d3_ShadowTextureFormat;
 /* Chooses a display mode through the device vtable, stores the accepted mode
    and the flag bytes, then lets d3_AllocShadowTextures build the surfaces. */
 
-extern unsigned int g_14ce798, g_10405fc;
-extern unsigned char g_1040600;
-extern void* g_6b5ddc;
-extern unsigned char g_6b89bc;
-extern char g_6b89bd;
+extern unsigned int d3_MaxTextureWidth, d3_ShadowMaxTextureSize;
+extern unsigned char d3_ShadowRenderEnabled;
+extern void* d3_Direct3D8;
+extern unsigned char d3_ShadowFormatHasAlpha;
+extern char d3_ShadowFormatSupported;
 
 #define SET_MODE(f) \
 	(*(int (__stdcall **)(int, int, int, int, int, int, int)) \
-	    (*(int*) g_6b5ddc + 0x28))( \
-	    (int) g_6b5ddc, *(int*) SHADOW_MODE_WIDTH, *(int*) SHADOW_MODE_HEIGHT, \
-	    g_14ce86c, 1, 3, (f))
+	    (*(int*) d3_Direct3D8 + 0x28))( \
+	    (int) d3_Direct3D8, *(int*) SHADOW_MODE_WIDTH, *(int*) SHADOW_MODE_HEIGHT, \
+	    d3_RenderPixelFormat, 1, 3, (f))
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x44bf10: addresses read from its body (D18) */
 #define ADDR_10405F8 0xfe5a38
@@ -38,82 +38,82 @@ void __cdecl d3_SelectShadowTextureFormat(unsigned int minSize, unsigned int max
 	unsigned int h;
 
 	h = maxSize;
-	if (h >= g_14ce798) {
-		maxSize = g_14ce798;
+	if (h >= d3_MaxTextureWidth) {
+		maxSize = d3_MaxTextureWidth;
 	}
-	g_10405fc = maxSize;
-	g_104061c = minSize;
+	d3_ShadowMaxTextureSize = maxSize;
+	d3_ShadowTextureSize = minSize;
 	if (minSize >= maxSize) {
-		g_104061c = maxSize;
+		d3_ShadowTextureSize = maxSize;
 	}
-	g_6b89b0 = shadowDepth;
-	g_1040600 = 1;
+	d3_ShadowSupermapDepth = shadowDepth;
+	d3_ShadowRenderEnabled = 1;
 	*(char*) SHADOW_FORMAT_FLAG = formatFlag;
 	*(char*) ADDR_10405F8 = 1;
 	d3s_AllocCache(unused2, unused3);
 	r = 0;
-	g_6b89b8 = r;
+	d3_ShadowTextureFormat = r;
 	if (tryAdditionalModes) {
 		r = SET_MODE(0x1c);
 		if (r >= 0) {
 			r = 0x1c;
-			g_6b89b8 = r;
+			d3_ShadowTextureFormat = r;
 			goto chosen;
 		}
-		r = g_6b89b8;
+		r = d3_ShadowTextureFormat;
 		if (r != 0) {
 			goto chosen;
 		}
 		r = SET_MODE(0x19);
 		if (r >= 0) {
 			r = 0x19;
-			g_6b89b8 = r;
+			d3_ShadowTextureFormat = r;
 			goto chosen;
 		}
-		r = g_6b89b8;
+		r = d3_ShadowTextureFormat;
 		if (r != 0) {
 			goto chosen;
 		}
 		r = SET_MODE(0x1a);
 		if (r >= 0) {
 			r = 0x1a;
-			g_6b89b8 = r;
+			d3_ShadowTextureFormat = r;
 			goto chosen;
 		}
-		r = g_6b89b8;
+		r = d3_ShadowTextureFormat;
 		if (r != 0) {
 			goto chosen;
 		}
 		r = SET_MODE(0x1d);
 		if (r >= 0) {
 			r = 0x1d;
-			g_6b89b8 = r;
+			d3_ShadowTextureFormat = r;
 			goto chosen;
 		}
-		r = g_6b89b8;
+		r = d3_ShadowTextureFormat;
 		if (r != 0) {
 			goto chosen;
 		}
 		r = SET_MODE(0x15);
 		if (r >= 0) {
 			r = 0x15;
-			g_6b89b8 = r;
+			d3_ShadowTextureFormat = r;
 			goto chosen;
 		}
-		r = g_6b89b8;
+		r = d3_ShadowTextureFormat;
 		if (r != 0) {
 			goto chosen;
 		}
 		r = SET_MODE(0x1f);
 		if (r >= 0) {
 			r = 0x1f;
-			g_6b89b8 = r;
+			d3_ShadowTextureFormat = r;
 			goto chosen;
 		}
-		r = g_6b89b8;
+		r = d3_ShadowTextureFormat;
 	}
 chosen:
-	g_6b89bc = r != 0;
+	d3_ShadowFormatHasAlpha = r != 0;
 	if (r != 0) {
 		goto second;
 	}
@@ -122,7 +122,7 @@ chosen:
 		r = 0x1b;
 		goto store;
 	}
-	r = g_6b89b8;
+	r = d3_ShadowTextureFormat;
 	if (r != 0) {
 		goto second;
 	}
@@ -131,7 +131,7 @@ chosen:
 		r = 0x17;
 		goto store;
 	}
-	r = g_6b89b8;
+	r = d3_ShadowTextureFormat;
 	if (r != 0) {
 		goto second;
 	}
@@ -140,7 +140,7 @@ chosen:
 		r = 0x18;
 		goto store;
 	}
-	r = g_6b89b8;
+	r = d3_ShadowTextureFormat;
 	if (r != 0) {
 		goto second;
 	}
@@ -149,7 +149,7 @@ chosen:
 		r = 0x1e;
 		goto store;
 	}
-	r = g_6b89b8;
+	r = d3_ShadowTextureFormat;
 	if (r != 0) {
 		goto second;
 	}
@@ -158,7 +158,7 @@ chosen:
 		r = 0x14;
 		goto store;
 	}
-	r = g_6b89b8;
+	r = d3_ShadowTextureFormat;
 	if (r != 0) {
 		goto second;
 	}
@@ -167,15 +167,15 @@ chosen:
 		r = 0x16;
 		goto store;
 	}
-	r = g_6b89b8;
+	r = d3_ShadowTextureFormat;
 	if (r != 0) {
 		goto second;
 	}
-	r = g_14ce86c;
+	r = d3_RenderPixelFormat;
 store:
-	g_6b89b8 = r;
+	d3_ShadowTextureFormat = r;
 second:
 	r = SET_MODE(r);
-	g_6b89bd = r >= 0;
+	d3_ShadowFormatSupported = r >= 0;
 	d3_AllocShadowTextures();
 }

@@ -31,8 +31,8 @@ void __cdecl gm_DealFourthCard(void)
 	int i;
 
 	for (i = 0; i < 3; i++) {
-		((FOURTH_CARD_GAME*)g_1007cd4)->e[i].h = gm_DrawCard(i);
-		((FOURTH_CARD_SLOT*)g_1007ce8)[((FOURTH_CARD_GAME*)g_1007cd4)->e[i].h].flag = 1;
+		((FOURTH_CARD_GAME*)gm_CardGameState)->e[i].h = gm_DrawCard(i);
+		((FOURTH_CARD_SLOT*)g_1007ce8)[((FOURTH_CARD_GAME*)gm_CardGameState)->e[i].h].flag = 1;
 	}
-	((FOURTH_CARD_GAME*)g_1007cd4)->count++;
+	((FOURTH_CARD_GAME*)gm_CardGameState)->count++;
 }

@@ -40,8 +40,7 @@ typedef struct {
 	signed char count;
 } Book;
 
-extern char g_631090[];
-extern char* g_6f240c;
+extern char str_empty[];
 extern char str_empty[];
 
 void __cdecl d2_UpdateFormPageTextures(int, char*, char*);
@@ -104,7 +103,7 @@ int __cdecl d2_TurnBookPages(Book* book, signed char dir)
 			d2_UpdateFormPageTextures(book->widgets[i], top, bottom);
 			d2_SetFormVisible(book->widgets[i], 1);
 		} else {
-			d2_UpdateFormPageTextures(book->widgets[i], &(*g_631090), &(*g_631090));
+			d2_UpdateFormPageTextures(book->widgets[i], &(*str_empty), &(*str_empty));
 			d2_SetFormVisible(book->widgets[i], 0);
 		}
 	}
@@ -115,7 +114,7 @@ int __cdecl d2_TurnBookPages(Book* book, signed char dir)
 	}
 	book->page += dir;
 	d2_HandleBookPageButton(book);
-	sb_PlayVoice(g_6f240c, "Umblaettern_s", 1, 0x3f, 0x7f, 0, 0);
+	sb_PlayVoice((char*) d3snd_BookSampleBank, "Umblaettern_s", 1, 0x3f, 0x7f, 0, 0);
 	return 1;
 }
 #else
@@ -182,7 +181,7 @@ int __cdecl d2_TurnBookPages(Book* b, signed char dir)
 	}
 	b->page += dir;
 	d2_HandleBookPageButton(b);
-	sb_PlayVoice(((char*)g_7747c4), "Umblaettern_s", 1, 0x3f, 0x7f, 0, 0);
+	sb_PlayVoice(((char*)d3snd_BookSampleBank), "Umblaettern_s", 1, 0x3f, 0x7f, 0, 0);
 	return 1;
 }
 #endif

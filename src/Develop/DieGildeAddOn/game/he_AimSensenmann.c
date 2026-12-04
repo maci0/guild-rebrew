@@ -12,7 +12,7 @@ struct vec4 {
 };
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_665ea0;
+extern float flt_80_0;
 
 void __cdecl d3_SelectSceneContext(int, int);
 
@@ -43,7 +43,7 @@ int __cdecl he_AimSensenmann(HE_ACTION_RECORD* u)
 		if (x != 0 && x->f_61.p != 0 && *(char**) (x->f_61.p + 0x1cc) != 0
 		    && *(char**) (*(char**) (x->f_61.p + 0x1cc) + SENSEN_MODEL_READY_OFF) != 0) {
 			d3_TransformPoint(x->f_61.p, x->f_61.p + 0x4c, &a);
-			a.y = (a.y + *(float*) (*(char**) (*(char**) (x->f_61.p + 0x1cc) + SENSEN_MODEL_READY_OFF) + 0x1d4)) + g_665ea0;
+			a.y = (a.y + *(float*) (*(char**) (*(char**) (x->f_61.p + 0x1cc) + SENSEN_MODEL_READY_OFF) + 0x1d4)) + flt_80_0;
 			d3_TransformPoint(u->f_c8.p, u->f_c8.p + 0x4c, &b);
 			d.x = a.x - b.x;
 			d.y = a.y - b.y;

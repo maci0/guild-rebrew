@@ -1,4 +1,4 @@
-extern int g_665d58[][6];
+extern int gm_DaylightScheduleTable[][6];
 
 #pragma pack(1)
 // SIZE 0xa
@@ -10,7 +10,7 @@ struct hm_6a2900 {
 };
 #pragma pack()
 
-extern struct hm_6a2900 g_6a2900[5];
+extern struct hm_6a2900 gm_DaylightPhaseSchedule[5];
 
 
 
@@ -25,8 +25,8 @@ void __cdecl gm_UpdateDaylightSchedule(int date)
 
 	season = gm_GetSeason(date);
 	for (i = 0; i < 5; i++) {
-		g_6a2900[i].h = g_665d58[season][i] / 60;
-		g_6a2900[i].m = g_665d58[season][i] - g_6a2900[i].h * 60;
-		g_6a2900[i].v = (g_6a2900[i].h * 60 + g_6a2900[i].m) * 60;
+		gm_DaylightPhaseSchedule[i].h = gm_DaylightScheduleTable[season][i] / 60;
+		gm_DaylightPhaseSchedule[i].m = gm_DaylightScheduleTable[season][i] - gm_DaylightPhaseSchedule[i].h * 60;
+		gm_DaylightPhaseSchedule[i].v = (gm_DaylightPhaseSchedule[i].h * 60 + gm_DaylightPhaseSchedule[i].m) * 60;
 	}
 }

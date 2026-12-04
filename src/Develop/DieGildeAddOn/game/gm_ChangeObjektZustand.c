@@ -1,7 +1,7 @@
 
 
 
-extern char g_699aa4[];
+extern char str_gm_ChangeObjektZustand_Could_not_find_Object[];
 
 unsigned char* __cdecl gm_QueryEntities(int list, int a, int b, int c, int d);
 int __cdecl sprintf(char* buf, const char* fmt, ...);
@@ -19,7 +19,7 @@ void __cdecl gm_ChangeObjektZustand(int id, int delta)
 	v = delta;
 	r = gm_QueryEntities(0, 2, 7, 1, id);
 	if (r == 0) {
-		sprintf(buf, g_699aa4, id);
+		sprintf(buf, str_gm_ChangeObjektZustand_Could_not_find_Object, id);
 		return;
 	}
 	if (r[0x12] + delta < 0) {

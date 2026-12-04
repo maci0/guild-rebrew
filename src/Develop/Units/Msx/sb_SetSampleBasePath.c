@@ -3,15 +3,15 @@
 
 #include <string.h>
 
-extern char g_6b7d88[];
+extern char sb_SampleBasePath[];
 
 /* ADDRESS: GOLDDE 0x0041f530 */
 void __cdecl sb_SetSampleBasePath(char* path)
 {
 	if (path != 0) {
-		strcpy(g_6b7d88, path);
+		strcpy(sb_SampleBasePath, path);
 		if (path[strlen(path) - 1] != '\\') {
-			strcat(g_6b7d88, "\\");
+			strcat(sb_SampleBasePath, "\\");
 		}
 	}
 }

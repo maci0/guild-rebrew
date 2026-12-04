@@ -16,7 +16,7 @@ typedef struct Screen {
 /* SIZE 0x30 */
 
 extern volatile int gm_GameTicks;
-extern char g_77470e;
+extern char d2_RunMsgBoxActiveLock;
 extern int main_LoopFlags;
 extern int d2_CurrentWindowId;
 extern Screen* d2_CurrentWindow;
@@ -59,7 +59,7 @@ int __cdecl d2_RunMessageBox(int parent, int flags)
 	saved = gm_GameTicks;
 	h = -1;
 	n = 0;
-	if (g_77470e != 0) {
+	if (d2_RunMsgBoxActiveLock != 0) {
 		return 0;
 	}
 	style = main_LoopFlags & ~0x38;
@@ -77,7 +77,7 @@ int __cdecl d2_RunMessageBox(int parent, int flags)
 	}
 	io_AppendText((char*) (parent));
 	d2_CenterDialogWindows(dlg);
-	g_77470e = 1;
+	d2_RunMsgBoxActiveLock = 1;
 	list = d2_CreateRadioGroup(0);
 	for (i = 0; i < d2_CurrentWindow->count; i++) {
 		id = d2_CurrentWindow->ids[i];
@@ -116,7 +116,7 @@ int __cdecl d2_RunMessageBox(int parent, int flags)
 			}
 		}
 	}
-	g_77470e = 0;
+	d2_RunMsgBoxActiveLock = 0;
 	d2_ClearRadioGroup(list);
 	d2_DestroyForm(dlg);
 	return n;

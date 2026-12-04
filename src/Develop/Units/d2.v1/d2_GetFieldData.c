@@ -40,7 +40,9 @@ typedef D2_FORM_RECORD Obj;
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 
+#ifndef REBREW_GOLD
 extern D2_FORM_RECORD d2_Forms[];
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x00472100 */
@@ -49,7 +51,7 @@ char* __cdecl d2_GetFieldData(int slot_idx, int win_idx)
 	D2_WIN* w;
 	D2_CONTROL_TL* s;
 
-	w = &((D2_WIN*)d2_Windows)[d2_Forms[g_772534].wins[win_idx]];
+	w = &((D2_WIN*)d2_Windows)[d2_Forms[d2_CurrentFormIndex].wins[win_idx]];
 	if (slot_idx > w->count) {
 		return 0;
 	}

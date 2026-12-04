@@ -6,7 +6,7 @@
 #include "d2_capacity.h"
 
 #ifdef REBREW_GOLD
-#define d2_GUI_POOL g_00f8f080
+#define d2_GUI_POOL d2_Controls
 #define d2_GUI_ID_LIMIT 0x300
 #define d2_GUI_NUMBER_OFFSET 0x80
 #define d2_GUI_DIRTY_OFFSET 0x48

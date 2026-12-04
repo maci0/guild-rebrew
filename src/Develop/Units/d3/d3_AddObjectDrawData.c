@@ -38,7 +38,7 @@ void __cdecl d3_AddObjectDrawData(D3_OBJECT_VIEW_GOLD* o)
 #include "Develop/Units/d3/d3_object.h"
 
 
-extern char g_67a3e4[];
+extern char str_d3_AddObjectDrawData[];
 
 void* __cdecl m_alloc(int, void*);
 
@@ -48,7 +48,7 @@ void __cdecl d3_AddObjectDrawData(D3_OBJECT_VIEW_TL* o)
 	int i;
 
 	if (o->zeichendaten.p == 0) {
-		o->zeichendaten.p = m_alloc(0x1640, g_67a3e4);
+		o->zeichendaten.p = m_alloc(0x1640, str_d3_AddObjectDrawData);
 		for (i = 0; i <= 3; i++) {
 			d3_ResetMorphExt(o->zeichendaten.p + i * 0x4a4 + 0xf4, (char *) o);
 		}

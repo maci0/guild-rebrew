@@ -49,7 +49,7 @@ unsigned int __cdecl sbs_AddSampleToSet(unsigned int a0, unsigned int sampleName
 		*(int*) (*(char**) (v3 + 0x104) + 0x100) = sbs_GetFileSize(sampleName);
 		*(int*) (v2 + 0x34) += *(int*) (*(char**) (v3 + 0x104) + 0x100);
 		*(int*) (sbs_BankManager + 0x34) += *(int*) (*(char**) (v3 + 0x104) + 0x100);
-		g_6b7d6c++;
+		sbs_BankCount++;
 		return 0;
 		}
 	} else {
@@ -80,7 +80,7 @@ unsigned int __cdecl sbs_AddSampleToSet(unsigned int a0, unsigned int sampleName
 		*(int*) (*(char**) (v2 + 0x38) + 0x100) = sbs_GetFileSize(sampleName);
 		*(int*) (v2 + 0x34) += *(int*) (*(char**) (v2 + 0x38) + 0x100);
 		*(int*) (sbs_BankManager + 0x34) += *(int*) (*(char**) (v2 + 0x38) + 0x100);
-		g_6b7d6c++;
+		sbs_BankCount++;
 		return 0;
 		}
 	}

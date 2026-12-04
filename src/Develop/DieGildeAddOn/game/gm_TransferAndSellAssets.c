@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern double g_662a20;
-extern double g_664f18;
+extern double dbl_0_001;
+extern double dbl_0_07;
 
 char* __cdecl gm_QueryEntities(int, int, int, ...);
 int __cdecl gm_AccumulateTyped2(char* entity);
@@ -32,7 +32,7 @@ int __cdecl gm_TransferAndSellAssets(char* bld1, char* bld2, char* entity, char*
 	if (v >= 0x9c400) {
 		v = 0x9c400;
 	}
-	v = (((double) cut_RandMod(0x32) * g_662a20 + g_664f18) * v);
+	v = (((double) cut_RandMod(0x32) * dbl_0_001 + dbl_0_07) * v);
 	cm_RequestMoveCredits(*(int*) (entity + 4), *(int*) (otherEntity + 4), gm_ActiveTownIndex, v);
 	if (p2 != 0 && p1 != 0) {
 		match = (OBJECT_INSTANCE*) gm_QueryEntities(p2->children, 1, 5);

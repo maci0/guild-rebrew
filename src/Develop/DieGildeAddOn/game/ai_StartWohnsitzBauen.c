@@ -9,8 +9,8 @@ typedef struct Cmd {
 } Cmd;
 
 extern unsigned char* g_entity_ptr;
-extern int g_666028;
-extern int g_66602c;
+extern int gm_ResidenceBuildingMaskLo;
+extern int gm_ResidenceBuildingMaskHi;
 
 
 /* SIZE 0x24d: building prototype row of lpGebaeudePROT (0x868050) */
@@ -69,7 +69,7 @@ int __cdecl ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, C
 				lo = 1U << rec[0];
 			}
 			if (*(unsigned short*) (p + 0x27) == *(unsigned short*) entity
-				&& ((g_666028 & lo) || (g_66602c & hi))) {
+				&& ((gm_ResidenceBuildingMaskLo & lo) || (gm_ResidenceBuildingMaskHi & hi))) {
 				int need;
 				int rem;
 				int v;

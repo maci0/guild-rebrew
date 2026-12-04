@@ -6,7 +6,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern pos14_7f4c00 gm_GameTime;
 extern trade_868080 gm_CityDisplayNames[];
-extern char g_6a5a10[];
+extern char str_Berufe_Messagebox_Meisterpruefung[];
 
 int __cdecl gm_CompareGameTime(pos14_7f4c00*, char*);
 void __cdecl he_FreeAction(char*);
@@ -31,7 +31,7 @@ void __cdecl he_RunMeisterpruefungNoticePrompt(char* u)
 		switch (((HE_ACTION_RECORD*) u)->f_70) {
 		case 0:
 			if (*(char**) (u + 0x74) == 0) {
-				d2_CreateActionPopupSlot(u, 0, 0, g_6a5a10, 0x5ec);
+				d2_CreateActionPopupSlot(u, 0, 0, str_Berufe_Messagebox_Meisterpruefung, 0x5ec);
 			}
 			if (*(char**) (u + 0x74) == 0) {
 				he_FreeAction(u);
@@ -53,7 +53,7 @@ void __cdecl he_RunMeisterpruefungNoticePrompt(char* u)
 				((HE_ACTION_RECORD*) u)->f_70 = 0;
 				return;
 			}
-			if (g_100f884 != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
+			if (he_ActivePromptActorId != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
 				return;
 			}
 			if (d2_DialogButtonAction == MEISTER_DLG_ACCEPT_ACTION) {

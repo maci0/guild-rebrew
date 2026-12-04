@@ -23,23 +23,23 @@ typedef struct {
 #include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/Units/d2.v1/client_sprites.h"
 
-extern int g_6f2460;
-extern int g_6ed9d4;
-extern char g_624698[];
+extern int main_SoundEnabledInitFlag;
+extern int d2_SuppressOverlay;
+extern char str_project_game[];
 extern Screen g_fb1024[];
 extern Slot_f8f110 g_f8f110[];
-extern short g_fb9070;
-extern short g_fb9072;
+extern short d2_ScreenHeight;
+extern short d2_ViewportWidth;
 extern char g_75e760[];
-extern int g_6f257c;
-extern int g_6f2578;
-extern int g_6f2400;
-extern char g_75e240[];
-extern int g_6f2468;
-extern int g_6f246c;
-extern char g_75e5a0[];
-extern unsigned char g_6f258c;
-extern int g_5fb920;
+extern int d3snd_SoundEnabled;
+extern int msx_MusicEnabled;
+extern int d3snd_SystemSampleBank;
+extern char main_IniDirPath[];
+extern int ahm_ReloadProtoParam_2;
+extern int ahm_ReloadProtoFlag;
+extern char d2_MenuPlayerSetup[];
+extern unsigned char main_WindowActivated;
+extern int d3e_EventHandlerResolver;
 #include "Develop/Units/d3/d3_animation.h"
 
 void __cdecl fcn_0042cbc0(char*, int);
@@ -80,12 +80,12 @@ int __cdecl main_OpenEngine(void)
 	int screen;
 	unsigned char* fade;
 
-	g_6ed9d4 = 1;
-	if (g_6f2460 != 0) {
-		sprintf(path, "%s%s", g_624698, "die_gilde_add_on_text.def");
+	d2_SuppressOverlay = 1;
+	if (main_SoundEnabledInitFlag != 0) {
+		sprintf(path, "%s%s", str_project_game, "die_gilde_add_on_text.def");
 		fcn_0042cbc0(path, 0);
 	} else {
-		sprintf(path, "%s%s", g_624698, "die_gilde_add_on_text.def");
+		sprintf(path, "%s%s", str_project_game, "die_gilde_add_on_text.def");
 		if (txt_LoadTextDefinitionList(path) == 0) {
 			ReportClientMessage("main_OpenEngine(): could not open txt-engine!");
 		}
@@ -94,14 +94,14 @@ int __cdecl main_OpenEngine(void)
 	d2_ResetDisplaySurface();
 	screen = d2_LoadForm(0, 0, "Misc\\Loading_main");
 	d2_CenterWindowAxes(g_fb1024[screen].image, 3);
-	d2_MoveElement(0, g_fb9070 - ((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[g_fb1024[screen].window].height - 0x30,
+	d2_MoveElement(0, d2_ScreenHeight - ((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[g_fb1024[screen].window].height - 0x30,
 		((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[g_fb1024[screen].window].id);
 	d2_CenterWindowAxes(g_fb1024[screen].window, 1);
 	io_AppendText(0x73, g_75e760);
 	nt_ConnectToHost(0, 0);
 	cm_ResetCommandQueue();
 	main_ClearStartupBuffer();
-	sprintf(path, "%sdata\\", g_624698);
+	sprintf(path, "%sdata\\", str_project_game);
 	gm_InitializeGameTables(path);
 	gm_ResetSlot170Table();
 	init_LoadCharacterNames();
@@ -113,23 +113,23 @@ int __cdecl main_OpenEngine(void)
 	eval_ObjektPreis2Credits(0x1d9, 100);
 	eval_ObjektPreis2Credits(0x1d6, 100);
 	eval_ObjektPreis2Credits(0x1d8, 100);
-	if (g_6f257c != 0) {
+	if (d3snd_SoundEnabled != 0) {
 		msx_InitAIL();
 		if (sb_Init(10000000, 0x30, 2, 0x10, 44100) != 0) {
-			g_6f257c = 0;
-			g_6f2578 = 0;
+			d3snd_SoundEnabled = 0;
+			msx_MusicEnabled = 0;
 		}
 		d3snd_InitSoundSources(0x40);
 		d3sndw_Init(0x30);
-		sprintf(path, "%ssfx\\", g_624698);
+		sprintf(path, "%ssfx\\", str_project_game);
 		sb_SetSampleBasePath(path);
-		g_6f2400 = sb_LoadSampleBankFromFile("system.sbf", 0);
-		sprintf(ini, "%s\\include_sfx.ini", g_75e240);
+		d3snd_SystemSampleBank = sb_LoadSampleBankFromFile("system.sbf", 0);
+		sprintf(ini, "%s\\include_sfx.ini", main_IniDirPath);
 		main_PreloadSound(ini);
 	}
-	if (g_6f2578 != 0) {
+	if (msx_MusicEnabled != 0) {
 		msx_InitDrivers(2, 0x10, 44100);
-		sprintf(path, "%smsx\\", g_624698);
+		sprintf(path, "%smsx\\", str_project_game);
 		SetTrackPath(path);
 	}
 	msx_ApplyAudioSettings();
@@ -138,15 +138,15 @@ int __cdecl main_OpenEngine(void)
 	ch_InitActionQueue();
 	d3_InitSnowMipMaps();
 	ai_InitGoodsAndContext();
-	ahm_ReloadAlchemyPrototypes(g_6f2468);
-	if (g_6f246c != 0) {
+	ahm_ReloadAlchemyPrototypes(ahm_ReloadProtoParam_2);
+	if (ahm_ReloadProtoFlag != 0) {
 		hmt_CreateBinaryFile();
 	}
-	g_6f246c = 0;
+	ahm_ReloadProtoFlag = 0;
 	gm_LoadHistoricalTable();
 	cut_InitCombatActionWeights();
 	d2_FreeWindowSlot(screen);
-	fade = d2_CreateOverlaySprite(0, 0, g_fb9072, g_fb9070, "BLACK", 0x5a, 1);
+	fade = d2_CreateOverlaySprite(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x5a, 1);
 	while ((*fade & 4) == 0) {
 		main_RunFrameLoop(0, 0x24087);
 	}
@@ -157,7 +157,7 @@ int __cdecl main_OpenEngine(void)
 	 * msvc6 C spelling emits (archived docs/codegen-walls.md 6b).
 	 */
 	__asm {
-		mov edi, offset g_75e5a0
+		mov edi, offset d2_MenuPlayerSetup
 		mov ebx, n
 		xor eax, eax
 		lea ecx, [edi+edi*2]
@@ -173,14 +173,14 @@ int __cdecl main_OpenEngine(void)
 		add ecx, ebx
 		rep stosb
 	}
-	g_6f258c = 1;
+	main_WindowActivated = 1;
 	evt_InitScriptEngine();
 	evt_RegisterCoreCommands();
 	evt_RegisterSceneCommands();
 	ch_RegisterScriptCommands();
 	evt_RegisterSoundCommands();
-	g_5fb920 = (int) fcn_0042b700;
-	g_5f927c = 0x400000;
+	d3e_EventHandlerResolver = (int) fcn_0042b700;
+	d3_AnimCacheBudget = 0x400000;
 	gm_ApplyGameSettings();
 	main_DrainWindowMessages();
 	return 1;
@@ -198,21 +198,21 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Error/error_message.h"
 
-extern int g_774818;
-extern char g_6a3550[];
+extern int main_SoundEnabledInitFlag;
+extern char str_project_game[];
 extern Page_1038144 d2_FormPageWindows[];
 extern Win_1015f40 d2_Windows[0x60];
 extern int d2_ScreenHeight;
-extern int g_1040494;
+extern int d2_ViewportWidth;
 extern char g_7e25a0[];
-extern char* g_7747b8;
-extern char g_7e2080[];
-extern int g_774820;
-extern int g_774824;
-extern char g_7e23e0[];
-extern char g_774944;
-extern int g_67a590;
-extern unsigned int g_67a0d8;
+extern char* d3snd_SystemSampleBank;
+extern char main_IniDirPath[];
+extern int ahm_ReloadProtoParam;
+extern int ahm_ReloadProtoFlag;
+extern char d2_MenuPlayerSetup[];
+extern char main_WindowActivated;
+extern int d3e_EventHandlerResolver;
+extern unsigned int d3_AnimCacheBudget;
 
 void __cdecl txt_OpenText(char*, int);
 int __cdecl txt_LoadTextFileDefinition(char*);
@@ -254,11 +254,11 @@ int __cdecl main_OpenEngine(void)
 	unsigned char* fade;
 
 	d2_SuppressOverlay = 1;
-	if (g_774818 != 0) {
-		sprintf(path, "%s%s", g_6a3550, "die_gilde_add_on_text.def");
+	if (main_SoundEnabledInitFlag != 0) {
+		sprintf(path, "%s%s", str_project_game, "die_gilde_add_on_text.def");
 		txt_OpenText(path, 0);
 	} else {
-		sprintf(path, "%s%s", g_6a3550, "die_gilde_add_on_text.def");
+		sprintf(path, "%s%s", str_project_game, "die_gilde_add_on_text.def");
 		if (txt_LoadTextFileDefinition(path) == 0) {
 			ReportClientMessage("main_OpenEngine(): could not open txt-engine!");
 		}
@@ -278,7 +278,7 @@ int __cdecl main_OpenEngine(void)
 	nt_ConnectTcp(0, 0);
 	cm_ResetCommandQueue();
 	main_ClearStartupBuffer();
-	sprintf(path, "%sdata\\", g_6a3550);
+	sprintf(path, "%sdata\\", str_project_game);
 	gm_InitGameData(path);
 	gm_ResetSlot170Table();
 	init_LoadCharacterNames();
@@ -298,15 +298,15 @@ int __cdecl main_OpenEngine(void)
 		}
 		d3snd_InitSources(0x40);
 		d3sndw_Init(0x30);
-		sprintf(path, "%ssfx\\", g_6a3550);
+		sprintf(path, "%ssfx\\", str_project_game);
 		sb_SetSampleBasePath(path);
-		(*(int*)&g_7747b8) = sb_LoadSampleBank("system.sbf", 0);
-		sprintf(ini, "%s\\include_sfx.ini", g_7e2080);
+		(*(int*)&d3snd_SystemSampleBank) = sb_LoadSampleBank("system.sbf", 0);
+		sprintf(ini, "%s\\include_sfx.ini", main_IniDirPath);
 		main_PreloadSound(ini);
 	}
 	if (msx_MusicEnabled != 0) {
 		msx_InitDrivers(2, 0x10, 44100);
-		sprintf(path, "%smsx\\", g_6a3550);
+		sprintf(path, "%smsx\\", str_project_game);
 		SetTrackPath(path);
 	}
 	msx_ApplyAudioSettings();
@@ -315,15 +315,15 @@ int __cdecl main_OpenEngine(void)
 	ch_InitActionQueue();
 	d3_InitRenderVertexBuffers();
 	ai_InitContextAndGoodsLists();
-	ahm_ReloadAlchemyPrototypes(g_774820);
-	if (g_774824 != 0) {
+	ahm_ReloadAlchemyPrototypes(ahm_ReloadProtoParam);
+	if (ahm_ReloadProtoFlag != 0) {
 		hmt_CreateBinaryFile();
 	}
-	g_774824 = 0;
+	ahm_ReloadProtoFlag = 0;
 	gm_LoadHistoricalTable();
 	cut_InitCombatActionWeights();
 	d2_DestroyForm(screen);
-	fade = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, "BLACK", 0x5a, 1);
+	fade = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0x5a, 1);
 	while ((*fade & 4) == 0) {
 		main_RunFrameLoop(0, 0x24087);
 	}
@@ -334,7 +334,7 @@ int __cdecl main_OpenEngine(void)
 	 * msvc6 C spelling emits (archived docs/codegen-walls.md 6b).
 	 */
 	__asm {
-		mov edi, offset g_7e23e0
+		mov edi, offset d2_MenuPlayerSetup
 		mov ebx, n
 		xor eax, eax
 		lea ecx, [edi+edi*2]
@@ -350,14 +350,14 @@ int __cdecl main_OpenEngine(void)
 		add ecx, ebx
 		rep stosb
 	}
-	(*(unsigned char*)&g_774944) = 1;
+	(*(unsigned char*)&main_WindowActivated) = 1;
 	evt_AllocScriptEngineBuffers();
 	evt_RegisterCoreCommands();
 	evt_RegisterSceneCommands();
 	ch_RegisterScriptCommands();
 	evt_RegisterSoundCommands();
-	g_67a590 = (int) evt_GetLoadAndRunGfxScriptFunc;
-	(*(int*)&g_67a0d8) = 0x400000;
+	d3e_EventHandlerResolver = (int) evt_GetLoadAndRunGfxScriptFunc;
+	(*(int*)&d3_AnimCacheBudget) = 0x400000;
 	gm_ApplyGameSettings();
 	main_PumpWindowMessages();
 	return 1;

@@ -59,7 +59,7 @@ extern int g_14abc44;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int d3_FocusedEntityObject;
 extern char* sv_SelectedBuilding;
-extern int g_7746f0;
+extern int sv_SelectedPersonCount;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern int d2_SelectedPerson;
 

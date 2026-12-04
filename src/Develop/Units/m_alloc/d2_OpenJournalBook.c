@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 
-extern unsigned char g_6b7ff9;
+extern unsigned char d3_WBufferEnabled;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_Aufklappen_s[13];
 extern char str_Buch_Seite_i_oben_ns_nm[24];
@@ -109,11 +109,11 @@ int *__cdecl d2_OpenJournalBook(unsigned int a0, int a1, char a2, ...)
     m_FreeTracked(v3);
     return 0;
 finish:
-    if ((unsigned char)(*(int *)&g_6b7ff9) != 0)
+    if ((unsigned char)(*(int *)&d3_WBufferEnabled) != 0)
     {
-        *((char *)v3 + 0x272) = (*(int *)&g_6b7ff9);
+        *((char *)v3 + 0x272) = (*(int *)&d3_WBufferEnabled);
         d3_SetFogEnabled(0);
     }
-    sb_PlayVoice(g_7747c4, str_Aufklappen_s, 1, 0x3f, 0x7f, 0, 0);
+    sb_PlayVoice(d3snd_BookSampleBank, str_Aufklappen_s, 1, 0x3f, 0x7f, 0, 0);
     return v3;
 }

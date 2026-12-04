@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 
-extern int g_7e1d60[0x80];
+extern int main_PreloadedSampleBanks[0x80];
 
 int __cdecl sb_LoadSampleBank(char*, int);
 
@@ -16,13 +16,13 @@ int __cdecl main_PreloadSound(char* path)
 	char* s;
 	char* e;
 
-	memset(g_7e1d60, 0, sizeof(g_7e1d60));
+	memset(main_PreloadedSampleBanks, 0, sizeof(main_PreloadedSampleBanks));
 	f = fopen(path, "rt");
 	if (f == 0) {
 		MessageBoxA(0, "main_PreloadSound(): Could not open sound-definition!", "Error", 0x30);
 		return 0;
 	}
-	slot = g_7e1d60;
+	slot = main_PreloadedSampleBanks;
 	do {
 		memset(line, 0, sizeof(line));
 		fgets(line, 0x100, f);
@@ -46,7 +46,7 @@ int __cdecl main_PreloadSound(char* path)
 					*slot = sb_LoadSampleBank(s, 0);
 				}
 				slot++;
-				if ((int) slot > (int) &g_7e1d60[0x80]) {
+				if ((int) slot > (int) &main_PreloadedSampleBanks[0x80]) {
 					return 0;
 				}
 			}

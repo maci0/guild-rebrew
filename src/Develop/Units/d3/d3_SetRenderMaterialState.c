@@ -4,16 +4,16 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/d3/d3_object.h"
 
-extern float g_1052bd8;
-extern int g_1052bdc;
-extern char g_1052c40;
+extern float d3_CachedMaterialAlpha;
+extern int d3_CachedMaterialColor;
+extern char d3_CachedMaterialFlags;
 extern char d3_RenderAmbientOnly;
-extern unsigned char g_6b7ffb;
-extern unsigned char g_6b7ffc;
-extern unsigned char g_6b7ffd;
-extern unsigned char g_6b7ffe;
-extern unsigned char g_6b7fff;
-extern char g_6b8000;
+extern unsigned char d3_AdditiveBlendActive;
+extern unsigned char d3_AlphaTestActive;
+extern unsigned char d3_ScenePassFogActive;
+extern unsigned char d3_CullDisabled;
+extern unsigned char d3_SphereEnvMapActive;
+extern char d3_ReflectionPassActive;
 char d3_LightingEnabled = 1;
 
 
@@ -33,20 +33,20 @@ void __cdecl d3_SetRenderMaterialState(unsigned char alpha, unsigned char flags,
 			((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x1b, 1);
 			d3_RenderAmbientOnly = 1;
 		}
-		if ((flags & 1) != 0 && g_6b7ffb == 0) {
+		if ((flags & 1) != 0 && d3_AdditiveBlendActive == 0) {
 			((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x14, 2);
 			((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x13, 2);
-			if (g_6b7ffd) {
+			if (d3_ScenePassFogActive) {
 				((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x1c, 0);
 			}
-			g_6b7ffb = 1;
+			d3_AdditiveBlendActive = 1;
 		} else if ((flags & 1) == 0) {
 			((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x14, 6);
 			((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x13, 5);
-			if (g_6b7ffd) {
+			if (d3_ScenePassFogActive) {
 				((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x1c, 1);
 			}
-			g_6b7ffb = 0;
+			d3_AdditiveBlendActive = 0;
 		}
 	} else if (d3_RenderAmbientOnly != 0) {
 		if (d3_LightingEnabled) {
@@ -57,30 +57,30 @@ void __cdecl d3_SetRenderMaterialState(unsigned char alpha, unsigned char flags,
 		((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x14, 1);
 		((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x13, 2);
 		d3_RenderAmbientOnly = 0;
-		g_6b7ffb = 0;
+		d3_AdditiveBlendActive = 0;
 	}
-	if (f != g_1052bd8 || color != g_1052bdc) {
+	if (f != d3_CachedMaterialAlpha || color != d3_CachedMaterialColor) {
 		d3_SetScaledMaterial((float) alpha * (1.0f / 255.0f), (char*)&d3_SceneAmbientColor, color, flags & 1);
-		g_1052bd8 = f;
-		g_1052c40 = flags;
-		g_1052bdc = color;
+		d3_CachedMaterialAlpha = f;
+		d3_CachedMaterialFlags = flags;
+		d3_CachedMaterialColor = color;
 	}
-	if (test != g_6b7ffc) {
+	if (test != d3_AlphaTestActive) {
 		((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0xf, test);
 		((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetTextureStageState(d3_Direct3DDevice8, 0, 4, test ? 4 : 3);
-		g_6b7ffc = test;
+		d3_AlphaTestActive = test;
 	}
 	if (test) {
 		((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x18, d3_RenderAmbientOnly ? 0 : 0xbf);
 	}
-	if (cull != g_6b7ffe) {
-		((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x16, cull ? 1 : (g_6b8000 ? 2 : 3));
-		g_6b7ffe = cull;
+	if (cull != d3_CullDisabled) {
+		((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState(d3_Direct3DDevice8, 0x16, cull ? 1 : (d3_ReflectionPassActive ? 2 : 3));
+		d3_CullDisabled = cull;
 	}
 	b = (flags >> 1) & 1;
-	if (b != g_6b7fff) {
-		g_6b7fff = b;
+	if (b != d3_SphereEnvMapActive) {
+		d3_SphereEnvMapActive = b;
 		((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetTextureStageState(d3_Direct3DDevice8, 0, 0xb, b ? 0x30000 : 0);
-		((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetTextureStageState(d3_Direct3DDevice8, 0, 0x18, g_6b7fff ? 2 : 0);
+		((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetTextureStageState(d3_Direct3DDevice8, 0, 0x18, d3_SphereEnvMapActive ? 2 : 0);
 	}
 }

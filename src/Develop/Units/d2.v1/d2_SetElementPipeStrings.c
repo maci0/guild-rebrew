@@ -9,7 +9,7 @@ void __cdecl d2_SetElementPipeStrings(int index, int count, ...)
 	GuiEnt* p;
 	int i;
 	va_list args;
-	p = &g_00f8f080[index];
+	p = &d2_Controls[index];
 	p->u.text[0x5c] = 0;
 	va_start(args, count);
 	for (i = 0; i < count; i++) {

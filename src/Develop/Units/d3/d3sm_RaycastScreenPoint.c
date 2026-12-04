@@ -4,7 +4,7 @@
 extern char* d3_ActiveCamera;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float flt_0_0;
-extern double g_662e68;
+extern double dbl_0_0001f;
 
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 
@@ -37,7 +37,7 @@ char __cdecl d3sm_RaycastScreenPoint(char* e, int gx, int gy, int* ox, int* oy)
 	o[1] = o[1] / *(float*) (e + 0x14);
 	o[2] = o[2] / *(float*) (e + 0x18);
 	u = ((float) gx - d3_ViewportCenterX) / d3_ProjectionDist;
-	v = ((float) gy - g_1052bc8) / d3_ProjectionScaleY;
+	v = ((float) gy - d3_ViewportCenterY) / d3_ProjectionScaleY;
 	D3DXMatrixTranspose(m, (float*) (d3_ActiveCamera + 0x18c));
 	px = m[4] * v + m[0] * u + m[8];
 	py = m[5] * v + m[1] * u + m[9];
@@ -45,7 +45,7 @@ char __cdecl d3sm_RaycastScreenPoint(char* e, int gx, int gy, int* ox, int* oy)
 	px = px / *(float*) (e + 0x10);
 	py = py / *(float*) (e + 0x14);
 	pz = pz / *(float*) (e + 0x18);
-	if (fabs(px) < g_662e68 && fabs(pz) < g_662e68) {
+	if (fabs(px) < dbl_0_0001f && fabs(pz) < dbl_0_0001f) {
 		ix = o[0];
 		iz = o[2];
 		if (py > flt_0_0) {

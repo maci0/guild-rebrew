@@ -7,9 +7,9 @@
 typedef struct { int values[3]; } LOAN_OFFER;
 
 extern unsigned char gm_ActiveTownIndex;
-extern double g_6628f0;
-extern double dbl_0_01, g_6629c8, g_662ad8, g_662908, g_6653f8, dbl_1_5;
-extern float g_662914, g_662a98;
+extern double dbl_0_2;
+extern double dbl_0_01, dbl_1_0_alt, dbl_0_25, dbl_0_5, dbl_0_7, dbl_1_5;
+extern float flt_50_0, flt_5_0;
 
 int __cdecl gm_QueryEntitySum(int, unsigned char);
 int __cdecl gm_CalcPersonWealth(unsigned short);
@@ -101,18 +101,18 @@ unsigned int __cdecl gm_GenerateLoanOffers(BUILDING_RECORD* bank, unsigned short
 				ratio = 0.45000002f;
 			}
 			ratio = (float) total * ratio;
-			cap = (double) v21 * g_662908;
+			cap = (double) v21 * dbl_0_5;
 			total = (ratio < cap ? ratio : cap);
 			for (loopIndex = 0; loopIndex < maxOffers; loopIndex++) {
 				price = -gm_RandomMod(0x1e);
-				price = (((double) price * 0.01 + g_6629c8) * (float) total);
+				price = (((double) price * 0.01 + dbl_1_0_alt) * (float) total);
 				if (loopIndex == 0) {
 					price = ((double) price * 0.25);
 				} else if (loopIndex == 1) {
-					price = ((double) price * g_662908);
+					price = ((double) price * dbl_0_5);
 				}
 				v6 = gm_RandomMod(6) + 2;
-				cap = bank->f_65.s32 * g_6653f8;
+				cap = bank->f_65.s32 * dbl_0_7;
 				v18 = (cap + (bank->f_65.s32 * dbl_1_5 - cap)
 				              * ((float) v6 * 0.16666667f));
 				v2 = *((unsigned int) bank->slot_index.u16 *
@@ -122,8 +122,8 @@ unsigned int __cdecl gm_GenerateLoanOffers(BUILDING_RECORD* bank, unsigned short
 				    ((char) borrower[1] == 6 || (char) borrower[1] == 7)) {
 					offer = v18;
 					v18 = (offer -
-					    (float) (((double) (gm_CalcEntityFavor(*borrower, bank->slot_index.u16, 1) - g_662914)
-					    * 0.01) * g_662a98));
+					    (float) (((double) (gm_CalcEntityFavor(*borrower, bank->slot_index.u16, 1) - flt_50_0)
+					    * 0.01) * flt_5_0));
 				}
 				outOffers[loopIndex * 3 + 2] = v18;
 				outOffers[loopIndex * 3] = price;

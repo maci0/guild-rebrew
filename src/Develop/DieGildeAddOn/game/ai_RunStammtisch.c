@@ -8,8 +8,8 @@ typedef struct Small3i {
 } Small3i;
 // SIZE 0xc
 
-extern char g_67eb6c[];
-extern char g_67eb54[];
+extern char str_stammtisch_join_AI_Plr[];
+extern char str_stammtisch_leave_AI_Plr[];
 
 void __cdecl cm_SendLogAction(char* s);
 void __cdecl cm_SendTraceEnd(char* s);
@@ -25,20 +25,20 @@ int __cdecl ai_RunStammtisch(char* a1, char* a2)
 		msg.code = *(int*) (a2 + 8);
 		msg.a = *(int*) (a1 + 4);
 		msg.b = *(int*) (a2 + 4);
-		cm_SendLogAction(g_67eb6c);
+		cm_SendLogAction(str_stammtisch_join_AI_Plr);
 		cm_RequestJoinLeaveElection(&msg);
 		cm_RequestChangeBits(*(int*) (a1 + 4), 0x1c8, 4, 0x2000000, 0);
-		cm_SendTraceEnd(g_67eb6c);
+		cm_SendTraceEnd(str_stammtisch_join_AI_Plr);
 		return 0x35;
 	}
 	if (*(int*) (a2 + 8) == 0x6c656176) {
 		msg.code = *(int*) (a2 + 8);
 		msg.a = *(int*) (a1 + 4);
 		msg.b = *(int*) (a2 + 4);
-		cm_SendLogAction(g_67eb54);
+		cm_SendLogAction(str_stammtisch_leave_AI_Plr);
 		cm_RequestJoinLeaveElection(&msg);
 		cm_RequestChangeBits(*(int*) (a1 + 4), 0x1c8, 4, 0x2000000, 0);
-		cm_SendTraceEnd(g_67eb54);
+		cm_SendTraceEnd(str_stammtisch_leave_AI_Plr);
 		return 0x35;
 	}
 	if (*(int*) (a2 + 8) == 0x6e6f6f70) {

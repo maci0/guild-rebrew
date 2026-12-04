@@ -41,10 +41,10 @@ extern char* lpObjektePROT;  /* +0x41 stride goods records: type byte, name */
 extern int ai_ProductionGoodsCount;       /* building count */
 extern int ai_MeisterDebugState;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_100dc3c;
+extern int ai_MeisterDebugProdCount;
 extern char ai_TrackedGoodPlanCounts[];
-extern char g_100dc60[];
-extern char g_100ddc0[];
+extern char ai_TrackedMeisterGoodsPlans[];
+extern char ai_MeisterDebugProdRecords[];
 extern char ai_TrackedGoodPlanEntries[];
 extern unsigned short gm_GameTimeHour;
 
@@ -252,21 +252,21 @@ done:
 	ai_PlanResourceRestock(bld, craft);
 	if (ai_MeisterDebugState == bld->x16c) {
 		i = 0;
-		if (g_100dc38 < 4) {
+		if (ai_TrackedGoodPlanCount < 4) {
 			do {
 				if (i >= ai_ProductionGoodsCount)
 					break;
-				((PRODUCTION_GOODS_RECORD*) g_100dc60)[g_100dc38] = (ai_ProductionGoodsPlans)[i];
+				((PRODUCTION_GOODS_RECORD*) ai_TrackedMeisterGoodsPlans)[ai_TrackedGoodPlanCount] = (ai_ProductionGoodsPlans)[i];
 				for (j = 0; j < 4; j++) {
 					if ((ai_ProductionGoodsPlans)[i].building_indices[j] >= 0) {
-						memcpy(ai_TrackedGoodPlanEntries + (*(int*) (ai_TrackedGoodPlanCounts + g_100dc38 * 4) + g_100dc38 * 4) * 0x40,
+						memcpy(ai_TrackedGoodPlanEntries + (*(int*) (ai_TrackedGoodPlanCounts + ai_TrackedGoodPlanCount * 4) + ai_TrackedGoodPlanCount * 4) * 0x40,
 							&ai_ResourceRequests[(ai_ProductionGoodsPlans)[i].building_indices[j]], 0x40);
-						*(int*) (ai_TrackedGoodPlanCounts + g_100dc38 * 4) = *(int*) (ai_TrackedGoodPlanCounts + g_100dc38 * 4) + 1;
+						*(int*) (ai_TrackedGoodPlanCounts + ai_TrackedGoodPlanCount * 4) = *(int*) (ai_TrackedGoodPlanCounts + ai_TrackedGoodPlanCount * 4) + 1;
 					}
 				}
-				g_100dc38 = g_100dc38 + 1;
+				ai_TrackedGoodPlanCount = ai_TrackedGoodPlanCount + 1;
 				i = i + 1;
-			} while (g_100dc38 < 4);
+			} while (ai_TrackedGoodPlanCount < 4);
 		}
 	}
 	ai_CancelBlockedActions(bld, 4);
@@ -290,7 +290,7 @@ done:
 		put.count = put.count + 1;
 	}
 	if (ai_MeisterDebugState == bld->x16c)
-		g_100dc34 = put.count;
+		ai_MeisterHelperCount = put.count;
 	put.flags = 0;
 	if (ai_ProductionGoodsCount > 0) {
 		for (i = 0; i < ai_ProductionGoodsCount; i++) {
@@ -318,9 +318,9 @@ done:
 			put.kind = 4;
 			put.rec = (int) &(ai_ProductionGoodsPlans)[i];
 			ai_DispatchMeisterAction(&put);
-			if (ai_MeisterDebugState == bld->x16c && g_100dc3c < 4) {
-				((PRODUCTION_GOODS_RECORD*) g_100ddc0)[g_100dc3c] = *(PRODUCTION_GOODS_RECORD*) put.rec;
-				g_100dc3c = g_100dc3c + 1;
+			if (ai_MeisterDebugState == bld->x16c && ai_MeisterDebugProdCount < 4) {
+				((PRODUCTION_GOODS_RECORD*) ai_MeisterDebugProdRecords)[ai_MeisterDebugProdCount] = *(PRODUCTION_GOODS_RECORD*) put.rec;
+				ai_MeisterDebugProdCount = ai_MeisterDebugProdCount + 1;
 			}
 		}
 	}

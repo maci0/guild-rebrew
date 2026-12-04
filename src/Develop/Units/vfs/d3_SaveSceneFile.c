@@ -19,9 +19,9 @@ extern char s_6790b0[];
 #include "Develop/client_types.h"
 extern VECTOR3 d3_SceneLightingVec;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_10425fc;
-extern float g_104329c;
-extern char g_1041d80[];
+extern float d3_SceneFogStart;
+extern float d3_SceneFogEnd;
+extern char d3_CurrentLightingPreset[];
 
 void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 void __cdecl vfs_WriteInt(void* s, int v);
@@ -51,15 +51,15 @@ void __cdecl d3_SaveSceneFile(char* name, void* stream)
 	vfs_WriteVec3(s, ((int*)&d3_SceneAmbientColor));
 	vfs_WriteVec3(s, ((int*)&d3_SceneLightingVec));
 	vfs_WriteInt(s, d3_FogColor);
-	vfs_WriteInt32(s, (*(int*)&g_10425fc));
-	vfs_WriteInt32(s, (*(int*)&g_104329c));
+	vfs_WriteInt32(s, (*(int*)&d3_SceneFogStart));
+	vfs_WriteInt32(s, (*(int*)&d3_SceneFogEnd));
 	for (i = 0; i < 7; i++) {
-		vfs_WriteVec3(s, (int*)&((D3_SCENE_SLOT*)g_1041d80)[i].a);
-		vfs_WriteVec3(s, (int*)&((D3_SCENE_SLOT*)g_1041d80)[i].b);
+		vfs_WriteVec3(s, (int*)&((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].a);
+		vfs_WriteVec3(s, (int*)&((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].b);
 		for (j = 0; j < 6; j++) {
-			vfs_WriteInt(s, ((D3_SCENE_SLOT*)g_1041d80)[i].pal[j].color);
-			vfs_WriteInt32(s, *(int*)&((D3_SCENE_SLOT*)g_1041d80)[i].pal[j].f4);
-			vfs_WriteInt32(s, *(int*)&((D3_SCENE_SLOT*)g_1041d80)[i].pal[j].f8);
+			vfs_WriteInt(s, ((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].pal[j].color);
+			vfs_WriteInt32(s, *(int*)&((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].pal[j].f4);
+			vfs_WriteInt32(s, *(int*)&((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].pal[j].f8);
 		}
 	}
 	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x18, (void*) d3_WriteSceneObjectCallback, s);

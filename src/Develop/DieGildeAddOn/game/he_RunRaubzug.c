@@ -10,10 +10,10 @@
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char gm_ActiveTownIndex;
-extern char g_6a58ec[];
-extern char g_6a6ddc[];
-extern char g_6a6dcc[];
-extern char g_6a6d78[];
+extern char str_gestik_mit_faust_droh[];
+extern char str_gestikg_herranwinken[];
+extern char str_spezial_meckern[];
+extern char str_Leider_besitzt_Ihr_keinen_Lagerraum_und_mues[];
 extern char str_empty[];
 extern char s_6a6dc4[];
 extern char s_6a6a60[];
@@ -80,11 +80,11 @@ void __cdecl he_RunRaubzug(char* actionRecord)
 	int i;
 	int cnt;
 
-	memcpy(gestik[0], g_6a58ec, 0x16);
+	memcpy(gestik[0], str_gestik_mit_faust_droh, 0x16);
 	memset(gestik[0] + 0x16, 0, 0x2a);
-	memcpy(gestik[1], g_6a6ddc, 0x15);
+	memcpy(gestik[1], str_gestikg_herranwinken, 0x15);
 	memset(gestik[1] + 0x15, 0, 0x2b);
-	memcpy(gestik[2], g_6a6dcc, 0x10);
+	memcpy(gestik[2], str_spezial_meckern, 0x10);
 	memset(gestik[2] + 0x10, 0, 0x30);
 	i = 0;
 	count = 0;
@@ -313,7 +313,7 @@ label_1bc:
 					q = (int) gm_NextEntityQueryMatch();
 				}
 			} else {
-				memcpy(msg, g_6a6d78, 0x4c);
+				memcpy(msg, str_Leider_besitzt_Ihr_keinen_Lagerraum_und_mues, 0x4c);
 			}
 		}
 		q = (int) gm_GetEntityTableEntry((char*) ent);

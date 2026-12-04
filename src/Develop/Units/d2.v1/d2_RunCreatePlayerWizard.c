@@ -17,7 +17,7 @@ int __cdecl d2_RunCreatePlayerWizard(char* p, char* s)
 {
 	strcpy(g_7e23ea, p + 0x30);
 	strcpy(g_7e240a, s);
-	strcpy(g_7e1d00, "Eurer Stadt");
+	strcpy(d2_SelectedPlayerName, "Eurer Stadt");
 	d2_RunChoosePlayerDialog(0xc6, 1);
 	d2_ShowChooseProfessionDialog(0xc6);
 	strcpy(p + 0x30, g_7e23ea);

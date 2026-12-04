@@ -126,7 +126,7 @@ unsigned int __cdecl d2_RunProfessionSelectDialog(unsigned short* actor)
         if (io_RightButtonReleased) {
             d2_DialogCloseRequested = 1;
         }
-        if (g_14ce8d8 && d2_CurrentElementId != -1) {
+        if (io_LeftButtonPressed && d2_CurrentElementId != -1) {
             if (he_StartHandlungSearch(2, 2, gm_LocalPlayerSlot, 0, 0x26)) {
                 int base;
                 if (*(PROFESSION_ENTITY_TABLE + gm_LocalPlayerSlot * 0x21c + 9)) {

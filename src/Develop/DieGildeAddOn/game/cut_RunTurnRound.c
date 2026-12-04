@@ -34,11 +34,11 @@ typedef struct {
 
 extern unsigned char gm_ClientModeFlags;   /* 0x007747b0 */
 extern int cut_EventLoopFlags;             /* 0x0068bfb8 */
-extern int g_68bfbc;             /* 0x0068bfbc */
+extern int cut_TurnDurationTicks;             /* 0x0068bfbc */
 extern int str_empty;             /* 0x006b5c60 */
 extern int cut_ActivePlayerEntity;             /* 0x00772f24 */
-extern int g_772f28;             /* 0x00772f28 */
-extern int g_772f2c;             /* 0x00772f2c */
+extern int cut_DuelTurnPhase;             /* 0x00772f28 */
+extern int cut_DuelTurnCounter;             /* 0x00772f2c */
 extern int cut_CurrentTick;             /* 0x00772f30 */
 extern int cut_ClockDeadline;             /* 0x00772f34 */
 extern int cut_ClockExpired;             /* 0x00772f38 */
@@ -115,7 +115,7 @@ label_4e526f:
 	d2_ShowStatusBanner((int) &str_empty);
 	if (gm_ClientModeFlags & 8) {
 		for (i = 0; i < (int) cutscene[0x30]; i++) {
-			g_772f28 = i;
+			cut_DuelTurnPhase = i;
 			if (*(int*) (cutscene + 0x34 + i * 4) == -1) {
 				continue;
 			}
@@ -126,7 +126,7 @@ label_4e526f:
 			}
 			rec = &((rec35c*) cut_ParticipantSlots)[i];
 			if (*(unsigned char*) (cut_ActivePlayerEntity + 2) == 6) {
-				cut_ClockDeadline = g_68bfbc + cut_CurrentTick;
+				cut_ClockDeadline = cut_TurnDurationTicks + cut_CurrentTick;
 				cut_ClockExpired = 0;
 				(g_9b0844)[cutscene[8]].f0(rec, id);
 			} else if ((g_9b0844)[cutscene[8]].f4 != 0) {
@@ -172,7 +172,7 @@ label_4e526f:
 			for (i = 0; i < (int) cutscene[0x30]; i++) {
 				if (*(int*) (cutscene + 0x34 + i * 4) == ent) {
 					c1 = ((rec35c*) cut_ParticipantSlots)[i];
-					cut_ClockDeadline = g_68bfbc + cut_CurrentTick;
+					cut_ClockDeadline = cut_TurnDurationTicks + cut_CurrentTick;
 					cut_ClockExpired = 0;
 					(g_9b0844)[cutscene[8]].f0(&c1, id);
 					c1.f8 = 1;
@@ -208,11 +208,11 @@ label_4e526f:
 				if (pos != -1
 						&& (pos == 0 || ((rec35c*) cut_ParticipantSlots)[found].f8 == 1)
 						&& ((rec35c*) cut_ParticipantSlots)[pos].f8 == 0) {
-					g_772f28 = pos;
+					cut_DuelTurnPhase = pos;
 					c1 = ((rec35c*) cut_ParticipantSlots)[pos];
 					cut_ActivePlayerEntity = gm_LookupEntityRecordById(*(int*) (cutscene + 0x34 + pos * 4));
 					d2_AppendPendingPlayerNames(cutscene);
-					cut_ClockDeadline = g_68bfbc + cut_CurrentTick;
+					cut_ClockDeadline = cut_TurnDurationTicks + cut_CurrentTick;
 					cut_ClockExpired = 0;
 					(g_9b0844)[cutscene[8]].f0(&c1, id);
 					c1.f8 = 1;
@@ -233,7 +233,7 @@ label_4e526f:
 								&& *(unsigned char*) (ent + 2) != 7
 								&& (i == 0 || ((rec35c*) cut_ParticipantSlots)[cut_FindPrevActiveSlot(cutscene, i)].f8 == 1)
 								&& ((rec35c*) cut_ParticipantSlots)[i].f8 == 0) {
-							g_772f28 = i;
+							cut_DuelTurnPhase = i;
 							c2 = ((rec35c*) cut_ParticipantSlots)[i];
 							cut_ActivePlayerEntity = ent;
 							if ((g_9b0844)[cutscene[8]].f4 != 0) {
@@ -255,6 +255,6 @@ label_4e526f:
 			main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000);
 		}
 	}
-	g_772f2c += 1;
+	cut_DuelTurnCounter += 1;
 	cut_SetRandSeed(saved);
 }

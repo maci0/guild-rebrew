@@ -1,6 +1,6 @@
 #include "Develop/Unassigned/unassigned.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern volatile int g_6b7fbc;
+extern volatile int tb_TimerInCallback;
 
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 
@@ -12,10 +12,10 @@ extern volatile int g_6b7fbc;
 
 
 extern volatile int gm_GameTicks;
-extern volatile int g_6b7fb0;
-extern volatile int g_6b7fb4;
-extern volatile char g_6b7fc8;
-extern volatile int g_6b7fcc;
+extern volatile int tb_AnimationTicks;
+extern volatile int tb_HalfRateTicks;
+extern volatile char tb_SlowMotionEnabled;
+extern volatile int tb_SlowMotionSubTicks;
 extern unsigned int tb_TimeCaps[2];
 
 typedef void (__stdcall* MM_TIMER_CALLBACK)(unsigned int, unsigned int, unsigned long, unsigned long, unsigned long);
@@ -33,11 +33,11 @@ void __stdcall tb_TimerCallback(unsigned int id, unsigned int msg, unsigned long
 	int i;
 	int tick;
 
-	if (g_6b7fbc != 0) {
+	if (tb_TimerInCallback != 0) {
 		return;
 	}
 	tick = tb_TimerTicks;
-	g_6b7fbc = 1;
+	tb_TimerInCallback = 1;
 	tb_TimerTicks = tick + 1;
 	if (tb_TimerPaused == 0) {
 		for (i = 0; i < 32; i++) {
@@ -47,14 +47,14 @@ void __stdcall tb_TimerCallback(unsigned int id, unsigned int msg, unsigned long
 			}
 		}
 		if ((unsigned int) gm_GameTicks % 3 == 0) {
-			g_6b7fb0++;
+			tb_AnimationTicks++;
 		}
 		if ((unsigned int) gm_GameTicks & 1) {
-			g_6b7fb4++;
+			tb_HalfRateTicks++;
 		}
-		if (g_6b7fc8 != 0) {
-			tick = g_6b7fcc;
-		g_6b7fcc = ++tick;
+		if (tb_SlowMotionEnabled != 0) {
+			tick = tb_SlowMotionSubTicks;
+		tb_SlowMotionSubTicks = ++tick;
 		if (tick % 20 == 0) {
 				gm_GameTicks = (unsigned int) gm_GameTicks + 1;
 			}
@@ -65,7 +65,7 @@ void __stdcall tb_TimerCallback(unsigned int id, unsigned int msg, unsigned long
 	if (tb_TimerOneshot != 0) {
 		(*(unsigned int*)&tb_TimerId) = timeSetEvent(tb_TimerDelay, (*tb_TimeCaps) + 5, tb_TimerCallback, 0, 0);
 	}
-	g_6b7fbc = 0;
+	tb_TimerInCallback = 0;
 }
 unsigned char _dpad_fe7a20[128] = {
     0x00,

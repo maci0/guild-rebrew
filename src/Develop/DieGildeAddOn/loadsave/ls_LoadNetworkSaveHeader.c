@@ -26,43 +26,43 @@ struct netslot {
 };
 
 extern struct netinfo nt_LocalSessionInfo;
-extern struct netslot g_9baa70;
+extern struct netslot nt_PublishedSessionSlot;
 
-extern char g_7e21a0[];
-extern char g_7e2000[];
-extern char g_6a1ea4[];
-extern char g_6a3a1c[];
-extern char g_9bada0[];
-extern char g_9badb0[];
+extern char ls_NetworkSavePath[];
+extern char nt_IniHostName[];
+extern char str_gamedata_network_s_SAV[];
+extern char str_127_0_0_1[];
+extern char lb_SavedPlayerFirstName[];
+extern char lb_SavedPlayerLastName[];
 extern int vfs_RootDir;
 extern int gm_ClientModeFlags;
 extern unsigned char gm_PlayerCount;
 extern short nt_ServerPort;
-extern int g_9badc0;
-extern int g_9badc4;
-extern int g_9badc8;
-extern int g_9badcc;
+extern int lb_NetSessionFlags;
+extern int lb_NetSessionDifficulty;
+extern int lb_NetSessionMapOrSpeed;
+extern int lb_NetSessionStartYear;
 
 void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 int __cdecl CloseVfsStream(void* stream);
 
 #if defined(REBREW_GOLD)
 #define nt_LocalSessionInfo (*(struct netinfo*)0x75e6e0)
-#define g_9baa70 (*(struct netslot*)0x936470)
-#define g_7e21a0 ((char*)0x75e360)
-#define g_7e2000 ((char*)0x75e1c0)
-#define g_6a1ea4 ((char*)0x623168)
-#define g_6a3a1c ((char*)0x624b44)
-#define g_9bada0 ((char*)0x9367a0)
-#define g_9badb0 ((char*)0x9367b0)
+#define nt_PublishedSessionSlot (*(struct netslot*)0x936470)
+#define ls_NetworkSavePath ((char*)0x75e360)
+#define nt_IniHostName ((char*)0x75e1c0)
+#define str_gamedata_network_s_SAV ((char*)0x623168)
+#define str_127_0_0_1 ((char*)0x624b44)
+#define lb_SavedPlayerFirstName ((char*)0x9367a0)
+#define lb_SavedPlayerLastName ((char*)0x9367b0)
 #define vfs_RootDir (*(int*)0x6333fc)
 #define gm_ClientModeFlags (*(int*)0x6f23f8)
 #define gm_PlayerCount (*(unsigned char*)0x6248a4)
 #define nt_ServerPort (*(short*)0x75e6c4)
-#define g_9badc0 (*(int*)0x9367c0)
-#define g_9badc4 (*(int*)0x9367c4)
-#define g_9badc8 (*(int*)0x9367c8)
-#define g_9badcc (*(int*)0x9367cc)
+#define lb_NetSessionFlags (*(int*)0x9367c0)
+#define lb_NetSessionDifficulty (*(int*)0x9367c4)
+#define lb_NetSessionMapOrSpeed (*(int*)0x9367c8)
+#define lb_NetSessionStartYear (*(int*)0x9367cc)
 #endif
 /* ADDRESS: GOLDTL 0x00539600 */
 /* ADDRESS: GOLDDE 0x00520e00 */
@@ -76,12 +76,12 @@ int __cdecl ls_LoadNetworkSaveHeader(void)
 	char c;
 
 	if (d2_RunLoadNetworkGameDialog()) {
-		sprintf(path, g_6a1ea4, g_7e21a0);
+		sprintf(path, str_gamedata_network_s_SAV, ls_NetworkSavePath);
 		f = vfs_Tfopen(path, str_rb, (struct VFS_DIR*) vfs_RootDir);
 		if (f != 0) {
 			ls_LoadSavegameHeader(f, hdr);
 			gm_PlayerCount = hdr[0x31];
-			memcpy(g_7e2000, g_6a3a1c, 10);
+			memcpy(nt_IniHostName, str_127_0_0_1, 10);
 			gm_ClientModeFlags |= 0x50;
 			nt_LocalSessionInfo.mode = gm_PlayerCount;
 			nt_LocalSessionInfo.size = 0x6a;
@@ -96,31 +96,31 @@ int __cdecl ls_LoadNetworkSaveHeader(void)
 			} while (c != 0);
 			i = 0;
 			do {
-				c = g_7e21a0[i];
+				c = ls_NetworkSavePath[i];
 				nt_LocalSessionInfo.rest[i] = c;
 				i++;
 			} while (c != 0);
 			memcpy(nt_LocalSessionInfo.rest + 0x20, hdr + 0x78, 0x20);
-			g_9baa70.info = nt_LocalSessionInfo;
-			memset(g_9bada0, 0, 0x30);
-			g_9baa70.x = 0x7f;
-			g_9badc0 = *(int*) (hdr + 0x60) & 0xff;
-			g_9badc4 = *(int*) (hdr + 0x6c) & 0xff;
+			nt_PublishedSessionSlot.info = nt_LocalSessionInfo;
+			memset(lb_SavedPlayerFirstName, 0, 0x30);
+			nt_PublishedSessionSlot.x = 0x7f;
+			lb_NetSessionFlags = *(int*) (hdr + 0x60) & 0xff;
+			lb_NetSessionDifficulty = *(int*) (hdr + 0x6c) & 0xff;
 			i = 0;
 			do {
 				c = hdr[0x40 + i];
-				g_9bada0[i] = c;
+				lb_SavedPlayerFirstName[i] = c;
 				i++;
 			} while (c != 0);
 			if (*(int*) hdr >= 0x10054) {
 				i = 0;
 				do {
 					c = hdr[0x50 + i];
-					g_9badb0[i] = c;
+					lb_SavedPlayerLastName[i] = c;
 					i++;
 				} while (c != 0);
-				g_9badc8 = *(int*) (hdr + 0x63) & 0xff;
-				g_9badcc = *(int*) (hdr + 0x64);
+				lb_NetSessionMapOrSpeed = *(int*) (hdr + 0x63) & 0xff;
+				lb_NetSessionStartYear = *(int*) (hdr + 0x64);
 			}
 			CloseVfsStream(f);
 			return 1;

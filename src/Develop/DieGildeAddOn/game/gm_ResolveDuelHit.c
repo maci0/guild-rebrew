@@ -66,7 +66,7 @@ void __cdecl gm_ResolveDuelHit(int ctx)
         v22 = 0;
         v5 = 0;
     }
-    if (*(int*)((char*)cut_ActivePlayerEntity + 4) == g_68b79c &&
+    if (*(int*)((char*)cut_ActivePlayerEntity + 4) == cut_CombatActive &&
         (v7->f_58 == 1 || v7->f_58 == 2)) {
         v8 = (int) gm_FindEntityActiveItem(v3);
         if (v8) {

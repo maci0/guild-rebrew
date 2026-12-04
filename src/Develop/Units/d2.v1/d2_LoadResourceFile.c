@@ -22,8 +22,8 @@ typedef struct VfsEntry {
 } VfsEntry;
 // SIZE 0x54
 
-extern int g_772504;
-extern int g_67d8c8;
+extern int d2_ResourceCount;
+extern int str_ellipsis;
 
 int __cdecl d2_GetResourceKind(char* p);
 D2_SHAPE_ENTRY* __cdecl d2_GetBankEntry(char* p, int i);
@@ -46,7 +46,7 @@ int __cdecl d2_LoadResourceFile(char* path, char* name)
 	buf = malloc(size);
 	fseek(f, 0, 0);
 	fread(buf, size, 1, f);
-	save = index = g_772504;
+	save = index = d2_ResourceCount;
 	((VfsEntry*) d2_FileObjTable)[index].kind = d2_GetResourceKind(buf) & 0xff;
 	i = ((VfsEntry*) d2_FileObjTable)[index].kind;
 	if (i == 1 || i == 5 || i == 4 || i == 8) {
@@ -71,7 +71,7 @@ int __cdecl d2_LoadResourceFile(char* path, char* name)
 			index++;
 			i++;
 			((VfsEntry*) d2_FileObjTable)[index].offset = 0;
-			*(int*) ((VfsEntry*) d2_FileObjTable)[index].name = g_67d8c8;
+			*(int*) ((VfsEntry*) d2_FileObjTable)[index].name = str_ellipsis;
 			p = d2_GetBankEntry(buf, i);
 			((VfsEntry*) d2_FileObjTable)[index].w50 = p->f_2.s16;
 			((VfsEntry*) d2_FileObjTable)[index].w52 = p->f_6.s16;
@@ -81,7 +81,7 @@ int __cdecl d2_LoadResourceFile(char* path, char* name)
 	}
 	free(buf);
 	fclose(f);
-	g_772504 = index;
+	d2_ResourceCount = index;
 	return d2_Show(save, path);
 }
 unsigned char _dpad_770ae8[6680];

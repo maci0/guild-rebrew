@@ -10,10 +10,10 @@
 
 #include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
-extern unsigned char g_1040600;
+extern unsigned char d3_ShadowRenderEnabled;
 extern float* d3_InteriorSupermap;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern void** g_1040610[];
+extern void** d3_ShadowRenderToSurfaces[];
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 extern unsigned long d3_LastReleaseRefCount;
 
@@ -116,7 +116,7 @@ void __cdecl d3_RenderProjectedShadow(char* object, char* subObj, char* renderOb
     rec[0x1c] = -1;
     rec[4] = 0;
     rec[5] = 0;
-    if (g_1040600 != 0) {
+    if (d3_ShadowRenderEnabled != 0) {
         if (map != 0 && *(unsigned char*) &rec[0x26] == 0) {
             rec[0x18] = ((minx - map->f_50.f32) / map->f_60.f32);
             rec[0x19] = ((maxx - map->f_50.f32) / map->f_60.f32 + 1.0);
@@ -224,10 +224,10 @@ void __cdecl d3_RenderProjectedShadow(char* object, char* subObj, char* renderOb
     (*(int (__stdcall**) (void*, int, void**)) (**(char***) (tex + 0x50) + 0x3c))(
         *(void**) (tex + 0x50), 0, &surf);
     idx = 0;
-    for (n = g_104061c; n != *(unsigned int*) (tex + 0x64); n += n)
+    for (n = d3_ShadowTextureSize; n != *(unsigned int*) (tex + 0x64); n += n)
         idx++;
-    if ((*(int (__stdcall**) (void*, void*, int*)) ((char*) *g_1040610[idx] + 0x14))(
-            g_1040610[idx], surf, vp) >= 0) {
+    if ((*(int (__stdcall**) (void*, void*, int*)) ((char*) *d3_ShadowRenderToSurfaces[idx] + 0x14))(
+            d3_ShadowRenderToSurfaces[idx], surf, vp) >= 0) {
         (*(int (__stdcall**) (void*, int, float*)) ((char*) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl + 0x94))(
             d3_Direct3DDevice8, 0x100, m);
         fcn_005ed39b(t, minx, maxx, minz, maxz, 0.5f, 1.5f);
@@ -238,7 +238,7 @@ void __cdecl d3_RenderProjectedShadow(char* object, char* subObj, char* renderOb
         mesh = d3_GetObjectMesh(renderObj, 0);
         for (n = 0; n < *(unsigned int*) (*(char**) (renderObj + 0x318) + 0x1e4); n++)
             (*(int (__stdcall**) (void*, unsigned int)) (*(char**) mesh + 0xc))(mesh, n);
-        (*(int (__stdcall**) (void*)) ((char*) *g_1040610[idx] + 0x18))(g_1040610[idx]);
+        (*(int (__stdcall**) (void*)) ((char*) *d3_ShadowRenderToSurfaces[idx] + 0x18))(d3_ShadowRenderToSurfaces[idx]);
     }
     d3_LastReleaseRefCount = (*(unsigned long (__stdcall**) (void*)) (*(char**) surf + 8))(surf);
     if (*(unsigned char*) ((char*) rec[3] + 0x10) != 0)

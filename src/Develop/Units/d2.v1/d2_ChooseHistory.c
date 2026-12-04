@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char g_68116c[];
-extern char g_6a4078[];
-extern int g_776704;
+extern char str_Menu_CHOOSEHISTORY[];
+extern char str_pct_ia_brackets_s[];
+extern int d2_HistorySelectedMission;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int __cdecl d2_LoadForm(int, int, char*);
@@ -30,7 +30,7 @@ int __cdecl d2_ChooseHistory(void)
 	int radioGroup;
 
 	result = 0;
-	dialogHandle = d2_LoadForm(0, 0, g_68116c);
+	dialogHandle = d2_LoadForm(0, 0, str_Menu_CHOOSEHISTORY);
 	d2_CenterDialogWindows(dialogHandle);
 	d2_SetForm(dialogHandle, 0);
 	textStart = io_AppendText((char*) (0x1ac5), 0x1ac7, 0x1ac8, 0x1ac9, 0x1aca, 0x1acb, 0x1acc);
@@ -40,13 +40,13 @@ int __cdecl d2_ChooseHistory(void)
 	option3 = d2_GetWindowListItem(dialogHandle, 0, textStart + 3);
 	option4 = d2_GetWindowListItem(dialogHandle, 0, textStart + 4);
 	option5 = d2_GetWindowListItem(dialogHandle, 0, textStart + 5);
-	option6 = d2_GetWindowListItem(dialogHandle, 0, io_AppendText((char*) ((int) g_6a4078), 0x1acd));
-	if (g_776704 <= -1) {
-		g_776704 = -1;
+	option6 = d2_GetWindowListItem(dialogHandle, 0, io_AppendText((char*) ((int) str_pct_ia_brackets_s), 0x1acd));
+	if (d2_HistorySelectedMission <= -1) {
+		d2_HistorySelectedMission = -1;
 	}
 	radioGroup = d2_CreateRadioGroup(7, option0, option1, option2, option3, option4, option5, option6);
-	if (g_776704 != -1) {
-		d2_SelectRadioGroup(radioGroup, g_776704 + 1);
+	if (d2_HistorySelectedMission != -1) {
+		d2_SelectRadioGroup(radioGroup, d2_HistorySelectedMission + 1);
 	} else {
 		d2_SelectRadioGroup(radioGroup, 0);
 	}
@@ -71,9 +71,9 @@ int __cdecl d2_ChooseHistory(void)
 			} else if (d2_CurrentElementId == option6) {
 				(*(char*)&gm_SelectedMissionIndex) = 5;
 			}
-			g_776704 = (*(char*)&gm_SelectedMissionIndex);
-			if (g_776704 != -1) {
-				d2_SelectRadioGroup(radioGroup, g_776704 + 1);
+			d2_HistorySelectedMission = (*(char*)&gm_SelectedMissionIndex);
+			if (d2_HistorySelectedMission != -1) {
+				d2_SelectRadioGroup(radioGroup, d2_HistorySelectedMission + 1);
 			} else {
 				d2_SelectRadioGroup(radioGroup, 0);
 			}

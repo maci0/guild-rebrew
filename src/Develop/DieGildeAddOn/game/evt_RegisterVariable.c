@@ -10,7 +10,7 @@ struct var_425d90 {
 	void* ptr;
 };
 
-extern unsigned int g_14cb8e8;
+extern unsigned int evt_GlobalVariableCapacity;
 
 void* __cdecl m_alloc(int size, const char* tag);
 void __cdecl m_FreeTracked(void*);
@@ -24,14 +24,14 @@ struct var_425d90* __cdecl evt_RegisterVariable(char* name, void* ptr, int type)
 {
 	struct var_425d90* vars;
 
-	if (g_14cb8e8 < (unsigned int) (evt_GlobalVariableCount + 0x30)) {
+	if (evt_GlobalVariableCapacity < (unsigned int) (evt_GlobalVariableCount + 0x30)) {
 		vars = m_alloc((evt_GlobalVariableCount + 0x10) * sizeof(struct var_425d90), "evt:t");
 		if ((*(struct var_425d90**)&evt_GlobalVariables) != 0) {
 			memcpy(vars, (*(struct var_425d90**)&evt_GlobalVariables), evt_GlobalVariableCount * sizeof(struct var_425d90));
 			m_FreeTracked((*(struct var_425d90**)&evt_GlobalVariables));
 		}
 		(*(struct var_425d90**)&evt_GlobalVariables) = vars;
-		g_14cb8e8 += 0x300;
+		evt_GlobalVariableCapacity += 0x300;
 	}
 	strcpy((*(struct var_425d90**)&evt_GlobalVariables)[evt_GlobalVariableCount].name, name);
 	(*(struct var_425d90**)&evt_GlobalVariables)[evt_GlobalVariableCount].type = type;

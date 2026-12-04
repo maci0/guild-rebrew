@@ -20,11 +20,11 @@ typedef struct {
 } Ev_4d89c0;
 
 extern int d3_ActiveScene;
-extern char* g_772eb4;
+extern char* cut_ActiveBattleContext;
 extern int cut_ActivePlayerEntity;
-extern int g_68b79c;
+extern int cut_CombatActive;
 extern double dbl_0_01;
-extern float g_664144;
+extern float flt_1_25;
 
 int __cdecl gm_RandomMod(int);
 unsigned char __cdecl d3sm_3D2SuperMap(int, int, int*, int*, int*);
@@ -109,13 +109,13 @@ unsigned int __cdecl cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int
 		    + *((unsigned char*) p + 5)) * *(float*) (targetEnt + 0x1c) * 0.01);
 	}
 	if (v9 != 0 && gm_HasActiveSpecialObject(v9, 0x2b9))
-		ev.amount = (ev.amount * g_664144);
+		ev.amount = (ev.amount * flt_1_25);
 	ev.done = 1;
 	ev.hit = hit;
-	if (*(int*) (cut_ActivePlayerEntity + 4) == g_68b79c && p->f_58 == 0) {
+	if (*(int*) (cut_ActivePlayerEntity + 4) == cut_CombatActive && p->f_58 == 0) {
 		v9 = 0;
-		for (i = 0; i < *(unsigned char*) (g_772eb4 + 0x30); i++) {
-			if (*(int*) (g_772eb4 + 0x34 + i * 4) != -1 && ctx != ADDR_9B0E20 + i * 0x35c) {
+		for (i = 0; i < *(unsigned char*) (cut_ActiveBattleContext + 0x30); i++) {
+			if (*(int*) (cut_ActiveBattleContext + 0x34 + i * 4) != -1 && ctx != ADDR_9B0E20 + i * 0x35c) {
 				v9 = ADDR_9B0E20 + i * 0x35c;
 				break;
 			}

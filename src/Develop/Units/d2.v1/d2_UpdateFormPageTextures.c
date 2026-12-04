@@ -1,6 +1,6 @@
 #include "Develop/Units/d2.v1/gold_gui.h"
 
-extern GuiObj g_00fb1020[];
+extern GuiObj d2_Forms[];
 void __cdecl d2_RestoreFormPageTextures(int index);
 void __cdecl d2_CaptureFormPageTextures(int index, void* a, void* b);
 void __cdecl d2_RenderFormToTextures(int index);
@@ -9,7 +9,7 @@ void __cdecl d2_RenderFormToTextures(int index);
 int __cdecl d2_UpdateFormPageTextures(int index, void* a, void* b)
 {
 	char* record;
-	record = (char*) &g_00fb1020[index];
+	record = (char*) &d2_Forms[index];
 	if (*(int*) (record + 0x190) == 0) {
 		return 0;
 	}

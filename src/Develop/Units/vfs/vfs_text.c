@@ -17,7 +17,7 @@ typedef struct {
 	char pad6c[8];
 } TEXT_BANK_ENTRY;
 
-extern char g_1053000[][0x50];
+extern char txt_TextRecords[][0x50];
 extern char* txt_TextEntries[];
 typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
@@ -75,10 +75,10 @@ int __cdecl txt_ReloadTextFile(const char* name)
 	ofs = m_alloc(n * 4, "txt_txt:txt_ReloadTextFile:PointerTable");
 	vfs_ReadData((char*)ofs, n * 4, 1, f);
 	for (i = 0; i < n; i++) {
-		vfs_ReadData(g_1053000[((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].first + i], 0x50, 1, f);
+		vfs_ReadData(txt_TextRecords[((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].first + i], 0x50, 1, f);
 	}
 	for (i = 0; i < n; i++) {
-		vfs_ReadData((char*)&g_11bb000[((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].first + i], 1, 1, f);
+		vfs_ReadData((char*)&txt_EntryVariantKinds[((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].first + i], 1, 1, f);
 	}
 	vfs_ReadData((char*)&size, 4, 1, f);
 	((TEXT_BANK_ENTRY*)txt_TextBanks)[idx].text = (char*) m_alloc(size, "txt_txt:txt_ReloadTextFile:Pointer");

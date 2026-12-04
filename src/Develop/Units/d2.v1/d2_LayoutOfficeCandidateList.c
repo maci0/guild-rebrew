@@ -15,12 +15,14 @@ typedef struct
 // SIZE 0x38
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
+#endif
 extern int g_14aadc8;
 #include "Develop/DieGildeAddOn/game/aemter.h"
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
-#define OFFICE_WINDOWS g_f8f120
+#define OFFICE_WINDOWS d2_Windows
 #define OFFICE_TITLE (*(int*)0x0143fc68)
 #define OFFICE_NAMES amt_OfficeNames
 #else
@@ -64,8 +66,8 @@ int __cdecl d2_LayoutOfficeCandidateList(int dialog, int selectedForm, int alter
 	}
 	d2_EnableDialogItems(n, items);
 #if defined(REBREW_GOLD)
-	g_f8f120[d2_CurrentWindowId].scroll = y;
-	g_f8f120[d2_CurrentWindowId].step = 0x70;
+	d2_Windows[d2_CurrentWindowId].scroll = y;
+	d2_Windows[d2_CurrentWindowId].step = 0x70;
 #else
 	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x21c] = y;
 	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x238] = 0x70;

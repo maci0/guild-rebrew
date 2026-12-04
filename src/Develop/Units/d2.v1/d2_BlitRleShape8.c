@@ -1,5 +1,5 @@
 #include <string.h>
-extern int g_67d96c;
+extern int d2_RenderSurfaceWidth;
 
 void __cdecl d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 {
@@ -19,7 +19,7 @@ void __cdecl d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 		return;
 	}
 	sw = ((short*) shape)[3];
-	pitch = g_67d96c;
+	pitch = d2_RenderSurfaceWidth;
 	*(unsigned int*) 0xf8a118 = sh;
 	*(int*) 0x5feee0 = 0x32;
 	clipTop = *(int*) 0x6f045c - y;

@@ -24,7 +24,7 @@ extern char* gm_CityEntity;
 extern int gm_DifficultyLevel;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int ai_MeisterDebugState;
-extern int g_100dc24;
+extern int ai_MeisterAssignedEntityId;
 
 unsigned short __cdecl gm_RandomMod(int);
 double __cdecl gm_RandomFloat01(void);
@@ -153,9 +153,9 @@ void __cdecl ai_CalcMeisterRaeuber(Master47de* master)
 			}
 		}
 		if (ai_MeisterDebugState == meister->home_building.s32) {
-			g_100dc34 = freehits;
+			ai_MeisterHelperCount = freehits;
 			if (meister->f_1c0 != -1) {
-				g_100dc24 = gm_AccumulateTyped2((char*) meister->f_1c0);
+				ai_MeisterAssignedEntityId = gm_AccumulateTyped2((char*) meister->f_1c0);
 			}
 		}
 		half = hits >> 1;

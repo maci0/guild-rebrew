@@ -15,7 +15,7 @@ typedef struct Corner {
 } Corner;
 // SIZE 0x50
 
-extern Corner g_6b8720[8];
+extern Corner d3_TransformedBoundsCorners[8];
 
 /* ADDRESS: GOLDDE 0x0044a540 */
 Corner* __cdecl d3_TransformBoundsCorners(Box* b, float* o, float* m)
@@ -31,29 +31,29 @@ Corner* __cdecl d3_TransformBoundsCorners(Box* b, float* o, float* m)
 	d[0] = b->max[0] - o[0];
 	d[1] = b->max[1] - o[1];
 	d[2] = b->max[2] - o[2];
-	g_6b8720[0].x = x0 * m[0] + y0 * m[4] + z0 * m[8] + m[12];
-	g_6b8720[0].y = x0 * m[1] + y0 * m[5] + z0 * m[9] + m[13];
-	g_6b8720[0].z = x0 * m[2] + y0 * m[6] + z0 * m[10] + m[14];
-	g_6b8720[1].x = d[0] * m[0] + y0 * m[4] + z0 * m[8];
-	g_6b8720[1].y = d[0] * m[1] + y0 * m[5] + z0 * m[9];
-	g_6b8720[1].z = d[0] * m[2] + y0 * m[6] + z0 * m[10];
-	g_6b8720[2].x = x0 * m[0] + d[1] * m[4] + z0 * m[8];
-	g_6b8720[2].y = x0 * m[1] + d[1] * m[5] + z0 * m[9];
-	g_6b8720[2].z = x0 * m[2] + d[1] * m[6] + z0 * m[10];
-	g_6b8720[3].x = d[0] * m[0] + d[1] * m[4] + z0 * m[8];
-	g_6b8720[3].y = d[0] * m[1] + d[1] * m[5] + z0 * m[9];
-	g_6b8720[3].z = d[0] * m[2] + d[1] * m[6] + z0 * m[10];
-	g_6b8720[4].x = x0 * m[0] + y0 * m[4] + d[2] * m[8];
-	g_6b8720[4].y = x0 * m[1] + y0 * m[5] + d[2] * m[9];
-	g_6b8720[4].z = x0 * m[2] + y0 * m[6] + d[2] * m[10];
-	g_6b8720[5].x = d[0] * m[0] + y0 * m[4] + d[2] * m[8];
-	g_6b8720[5].y = d[0] * m[1] + y0 * m[5] + d[2] * m[9];
-	g_6b8720[5].z = d[0] * m[2] + y0 * m[6] + d[2] * m[10];
-	g_6b8720[6].x = x0 * m[0] + d[1] * m[4] + d[2] * m[8];
-	g_6b8720[6].y = x0 * m[1] + d[1] * m[5] + d[2] * m[9];
-	g_6b8720[6].z = x0 * m[2] + d[1] * m[6] + d[2] * m[10];
-	g_6b8720[7].x = d[0] * m[0] + d[1] * m[4] + d[2] * m[8];
-	g_6b8720[7].y = d[0] * m[1] + d[1] * m[5] + d[2] * m[9];
-	g_6b8720[7].z = d[0] * m[2] + d[1] * m[6] + d[2] * m[10];
-	return g_6b8720;
+	d3_TransformedBoundsCorners[0].x = x0 * m[0] + y0 * m[4] + z0 * m[8] + m[12];
+	d3_TransformedBoundsCorners[0].y = x0 * m[1] + y0 * m[5] + z0 * m[9] + m[13];
+	d3_TransformedBoundsCorners[0].z = x0 * m[2] + y0 * m[6] + z0 * m[10] + m[14];
+	d3_TransformedBoundsCorners[1].x = d[0] * m[0] + y0 * m[4] + z0 * m[8];
+	d3_TransformedBoundsCorners[1].y = d[0] * m[1] + y0 * m[5] + z0 * m[9];
+	d3_TransformedBoundsCorners[1].z = d[0] * m[2] + y0 * m[6] + z0 * m[10];
+	d3_TransformedBoundsCorners[2].x = x0 * m[0] + d[1] * m[4] + z0 * m[8];
+	d3_TransformedBoundsCorners[2].y = x0 * m[1] + d[1] * m[5] + z0 * m[9];
+	d3_TransformedBoundsCorners[2].z = x0 * m[2] + d[1] * m[6] + z0 * m[10];
+	d3_TransformedBoundsCorners[3].x = d[0] * m[0] + d[1] * m[4] + z0 * m[8];
+	d3_TransformedBoundsCorners[3].y = d[0] * m[1] + d[1] * m[5] + z0 * m[9];
+	d3_TransformedBoundsCorners[3].z = d[0] * m[2] + d[1] * m[6] + z0 * m[10];
+	d3_TransformedBoundsCorners[4].x = x0 * m[0] + y0 * m[4] + d[2] * m[8];
+	d3_TransformedBoundsCorners[4].y = x0 * m[1] + y0 * m[5] + d[2] * m[9];
+	d3_TransformedBoundsCorners[4].z = x0 * m[2] + y0 * m[6] + d[2] * m[10];
+	d3_TransformedBoundsCorners[5].x = d[0] * m[0] + y0 * m[4] + d[2] * m[8];
+	d3_TransformedBoundsCorners[5].y = d[0] * m[1] + y0 * m[5] + d[2] * m[9];
+	d3_TransformedBoundsCorners[5].z = d[0] * m[2] + y0 * m[6] + d[2] * m[10];
+	d3_TransformedBoundsCorners[6].x = x0 * m[0] + d[1] * m[4] + d[2] * m[8];
+	d3_TransformedBoundsCorners[6].y = x0 * m[1] + d[1] * m[5] + d[2] * m[9];
+	d3_TransformedBoundsCorners[6].z = x0 * m[2] + d[1] * m[6] + d[2] * m[10];
+	d3_TransformedBoundsCorners[7].x = d[0] * m[0] + d[1] * m[4] + d[2] * m[8];
+	d3_TransformedBoundsCorners[7].y = d[0] * m[1] + d[1] * m[5] + d[2] * m[9];
+	d3_TransformedBoundsCorners[7].z = d[0] * m[2] + d[1] * m[6] + d[2] * m[10];
+	return d3_TransformedBoundsCorners;
 }

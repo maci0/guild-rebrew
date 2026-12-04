@@ -1,7 +1,7 @@
 
 
 
-extern float g_665370;
+extern float flt_0_0125;
 
 char* __cdecl gm_QueryEntities(int obj, int mode, ...);
 
@@ -32,5 +32,5 @@ float __cdecl gv_CalcDecayReduction(char* graveyard)
 	if (gm_QueryEntities(*(int*) (graveyard + 0x5d), 2, 6, 0, 0x219) != 0) {
 		sum += 15;
 	}
-	return sum * g_665370;
+	return sum * flt_0_0125;
 }

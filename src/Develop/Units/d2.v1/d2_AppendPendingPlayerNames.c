@@ -13,7 +13,7 @@ typedef struct
 // SIZE 0x35c
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_68b300[];
+extern char str_dollar_A[];
 
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
@@ -27,7 +27,7 @@ void __cdecl d2_AppendPendingPlayerNames(unsigned char* ctx)
 		if (((Player35c*)cut_ParticipantSlots)[i].xc == 0 && ((Player35c*)cut_ParticipantSlots)[i].x8 != 0) {
 			d2_SetForm(*(int*) (ctx + 0x2c), 0);
 			io_AppendText(((Player35c*)cut_ParticipantSlots)[i].name);
-			io_AppendText(g_68b300);
+			io_AppendText(str_dollar_A);
 			((Player35c*)cut_ParticipantSlots)[i].xc = 1;
 		}
 	}

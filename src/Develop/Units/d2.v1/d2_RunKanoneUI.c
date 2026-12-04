@@ -5,12 +5,13 @@
 #include "Develop/Units/d2.v1/d2_cannon_state.h"
 typedef unsigned char u8;
 #if !defined(REBREW_GOLD)
-extern int d2_ScreenHeight, g_1040494;
+extern int d2_ScreenHeight, d2_ViewportWidth;
 #endif
-extern int d2_DialogButtonAction, g_1040480, g_1040484, g_1040488, g_104048c, io_RightButtonReleased,
-	d2_CurrentElementId, g_6a3764, g_6a3768, g_6a376c, g_6a3770, gm_GameTicks, d3_CurrentContextIndex, d3_ActiveCamera, g_6b89c0, d2_ScreenSurface, d2_DialogCloseRequested,
+extern int d2_DialogButtonAction, d2_DirtyMaxX, d2_DirtyMaxY, d2_DirtyMinX, d2_DirtyMinY, io_RightButtonReleased,
+	d2_CurrentElementId, d3_ViewportLeft_2, d3_ViewportTop_2, d3_ViewportRight_2, d3_ViewportBottom_2,
+	gm_GameTicks, d3_CurrentContextIndex, d3_ActiveCamera, d3_ActiveSky, d2_ScreenSurface, d2_DialogCloseRequested,
 		d2_InsideBuildingActive, main_LoopFlags;
-extern int g_9a9200[8]; extern char d2_KanoneHitTable[]; extern char* d3_CurrentFloor; extern char d2_HoverTextBuffer[];
+extern int d2_ActiveCannonUiState[8]; extern char d2_KanoneHitTable[]; extern char* d3_CurrentFloor; extern char d2_HoverTextBuffer[];
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern float d3_ProjectionDist;
 extern float d3_ViewportZFar;
@@ -27,9 +28,6 @@ typedef struct D2_CONTROL_TL {
 	int value_050;
 	char pad44[0x2ec - 0x44];
 } D2_CONTROL_TL;
-#define d2_Controls g_00f8f080
-#define g_1040494 g_00fb9072
-#define d2_ScreenHeight g_00fb9070
 #define KANONE_ELEM_CAP 0x300
 #else
 #define KANONE_ELEM_CAP d2_ELEMENT_CAPACITY
@@ -173,10 +171,10 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
     v[0] = *(float*) ((char*) g + 0x84);
     v[1] = *(float*) ((char*) g + 0x88);
     v[2] = *(float*) ((char*) g + 0x8c);
-    saved[2] = g_1040488;
-    saved[0] = g_1040480;
-    saved[1] = g_1040484;
-    saved[3] = g_104048c;
+    saved[2] = d2_DirtyMinX;
+    saved[0] = d2_DirtyMaxX;
+    saved[1] = d2_DirtyMaxY;
+    saved[3] = d2_DirtyMinY;
     g28 = d3_CurrentContextIndex;
 
     d2_SetOverlayAnimation(0, 0);
@@ -185,7 +183,7 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
     d2_ResetUiInputAndBounds();
     d2_InsideBuildingActive = 0;
     d2_HoverTextBuffer[0] = 0;
-    sp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, KANONE_FADE_TAG, 0x5a, 1);
+    sp = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, KANONE_FADE_TAG, 0x5a, 1);
     while (!(*(u8*) sp & 4))
         main_RunFrameLoop(0, flags | 0x100);
 
@@ -207,16 +205,16 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
         }
     }
 
-    d3_SetViewport(g_1040494,
+    d3_SetViewport(d2_ViewportWidth,
                  (float) d2_ScreenHeight - 150.0f,
                  0.0f, 75.0f,
                  d3_ViewportZNear, d3_ViewportZFar, d3_ProjectionDist,
-                 g_1040494, d2_ScreenHeight);
+                 d2_ViewportWidth, d2_ScreenHeight);
     i = 0;
-    g_1040488 = 0;
-    g_1040480 = g_1040494;
-    g_1040484 = 0x4b;
-    g_104048c = d2_ScreenHeight - 0x4b;
+    d2_DirtyMinX = 0;
+    d2_DirtyMaxX = d2_ViewportWidth;
+    d2_DirtyMaxY = 0x4b;
+    d2_DirtyMinY = d2_ScreenHeight - 0x4b;
     d2_UpdateHudVisibility(0);
     g = (int*) d3_ActiveCamera;
     p[0] = *(float*) ((char*) g + 0x4c);
@@ -226,25 +224,25 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
     v[1] = *(float*) ((char*) g + 0x88);
     v[2] = *(float*) ((char*) g + 0x8c);
     d3_SelectSceneContext(0, 0);
-    if (g_6b89c0 != 0)
-        d3_ResetSkyDomeNormals((char*) g_6b89c0, 1);
+    if (d3_ActiveSky != 0)
+        d3_ResetSkyDomeNormals((char*) d3_ActiveSky, 1);
 
     d3_ComputeObjectWorldBounds(f0, f1, (char*) obj->f_61.s32);
-    if (g_9a9200[0] != obj->entity_id.s32) {
-        g_9a9200[0] = obj->entity_id.s32;
-        g_9a9200[5] = 0;
-        g_9a9200[6] = 0;
-        g_9a9200[7] = 0;
-        g_9a9200[2] = *(int*) &v[0];
-        g_9a9200[3] = *(int*) &v[1];
-        g_9a9200[4] = *(int*) &v[2];
+    if (d2_ActiveCannonUiState[0] != obj->entity_id.s32) {
+        d2_ActiveCannonUiState[0] = obj->entity_id.s32;
+        d2_ActiveCannonUiState[5] = 0;
+        d2_ActiveCannonUiState[6] = 0;
+        d2_ActiveCannonUiState[7] = 0;
+        d2_ActiveCannonUiState[2] = *(int*) &v[0];
+        d2_ActiveCannonUiState[3] = *(int*) &v[1];
+        d2_ActiveCannonUiState[4] = *(int*) &v[2];
     }
 
     d3_TransformPoint((char*) obj->f_61.s32, (float*) (obj->f_61.p + 0x4c), (float*) S);
     dt = (f1[1] - f0[1]) * 0.800000012f;
-    S_record->f_10.s32 = g_9a9200[2];
-    S_record->f_14.s32 = g_9a9200[3];
-    S_record->f_18.s32 = g_9a9200[4];
+    S_record->f_10.s32 = d2_ActiveCannonUiState[2];
+    S_record->f_14.s32 = d2_ActiveCannonUiState[3];
+    S_record->f_18.s32 = d2_ActiveCannonUiState[4];
     S_record->f_4 += dt;
     {
         float anchor[3];
@@ -256,7 +254,7 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
     *(char**) ((char*) S + 0x8c) = d3_CreateSceneModelObject((int) S_record->f_98, d3_ZeroVec4, (float*) ADDR_662D80, (char*) KANONE_STR_8C);
     S_record->f_90.p = d3_CreateSceneModelObject((int) S_record->f_98, d3_ZeroVec4, (float*) ADDR_662D80, (char*) KANONE_STR_90);
     S_record->f_94.p = d3_CreateSceneModelObject((int) S_record->f_98, d3_ZeroVec4, (float*) ADDR_662D80, (char*) KANONE_STR_94);
-    S_record->f_a0 = g_9a9200[7];
+    S_record->f_a0 = d2_ActiveCannonUiState[7];
     S_record->f_20 = 0.0f;
     d3_SetNodePosition(S_record->f_98, (float*) S);
     d3_SetObjectRotation(S_record->f_98, (float*) ((char*) S + 0x10));
@@ -276,7 +274,7 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
     d2_ClearSurface((void*) d2_ScreenSurface);
     d2_ReleaseOverlaySprite(sp);
 
-    sp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, KANONE_FADE_TAG, 0x5a, 0xa);
+    sp = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, KANONE_FADE_TAG, 0x5a, 0xa);
     d2_CreateCannonControls((int) S, (int) res);
     d2_UpdateKanoneDialog((char*) obj, (char*) S, res);
     if (S_record->f_a0 > S_record->f_dc)
@@ -327,7 +325,7 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
     }
 
     d2_ShowStatusBanner(str_empty);
-    sp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, KANONE_FADE_TAG, 0x5a, 1);
+    sp = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, KANONE_FADE_TAG, 0x5a, 1);
     while (!(*(u8*) sp & 4))
         main_RunFrameLoop(0, flags);
     d2_DestroyForm(S_record->f_a4);
@@ -349,25 +347,25 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
     he_SetGfxInfoEnabledByKey(obj->f_61.s32, 1);
     for (i = 0; i < count; i++)
         ((D2_CONTROL_TL*)d2_Controls)[idx[i]].value_048 = 0;
-    d3_SetViewport((g_6a376c - g_6a3764),
-                 (g_6a3770 - g_6a3768),
-                 g_6a3764, g_6a3768,
+    d3_SetViewport((d3_ViewportRight_2 - d3_ViewportLeft_2),
+                 (d3_ViewportBottom_2 - d3_ViewportTop_2),
+                 d3_ViewportLeft_2, d3_ViewportTop_2,
                  d3_ViewportZNear, d3_ViewportZFar, d3_ProjectionDist,
-                 g_1040494, d2_ScreenHeight);
-    g_1040488 = saved[2];
-    g_1040480 = saved[0];
-    g_1040484 = saved[1];
-    g_104048c = saved[3];
+                 d2_ViewportWidth, d2_ScreenHeight);
+    d2_DirtyMinX = saved[2];
+    d2_DirtyMaxX = saved[0];
+    d2_DirtyMaxY = saved[1];
+    d2_DirtyMinY = saved[3];
     d2_UpdateHudVisibility(1);
     d2_RestoreHudPanels();
     d3_SelectSceneContext(g28, 0);
-    if (g_6b89c0 != 0)
-        d3_ResetSkyDomeNormals((char*) g_6b89c0, 1);
+    if (d3_ActiveSky != 0)
+        d3_ResetSkyDomeNormals((char*) d3_ActiveSky, 1);
     d3_SetNodePosition((char*) d3_ActiveCamera, p);
     d3_SetObjectRotation((char*) d3_ActiveCamera, v);
     d3_UpdateSceneDetailLevel(d3_CurrentFloor, 0);
     d3_PrecacheAllSceneTextures(1);
     d2_ReleaseOverlaySprite(sp);
-    d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, KANONE_FADE_TAG, 0x5a, 0xa);
+    d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, KANONE_FADE_TAG, 0x5a, 0xa);
     gm_SetSlotCallback(obj->entity_id.s32, 0, 0);
 }

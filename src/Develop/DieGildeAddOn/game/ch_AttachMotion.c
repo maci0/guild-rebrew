@@ -13,7 +13,7 @@ struct kind_404150 {
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/Units/vfs/vfs.h"
-extern int g_675318;
+extern int ch_AttachFrameValue;
 
 int __cdecl d3_GetContextIndex(int);
 
@@ -53,7 +53,7 @@ char* __cdecl ch_AttachMotion(char* obj, int kind)
 	if (d3_GetContextIndex(*(int*) (obj + 0x88)) == 0) {
 		((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = -1;
 	} else {
-		((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = g_675318;
+		((D3_BUILDING_ANIM_SLOT*) anim)->f_3c.s32 = ch_AttachFrameValue;
 	}
 	return anim;
 }

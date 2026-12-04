@@ -8,7 +8,7 @@ typedef struct Slots {
 // SIZE 0xb8
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_664174;
+extern float flt_1_1;
 
 int* __cdecl gm_GetChainNodeAtIndex(int, int);
 char* __cdecl gm_SearchTable67(int);
@@ -77,7 +77,7 @@ void __cdecl he_UnloadTransportCargoAtStop(OBJECT_INSTANCE* route, int difficult
 					if (pkt->slot_index.u16 != ((ENTITY_SLOT*) v4)->entity_index.u16) {
 						if (((char)(((BUILDING_PROTOTYPE*)t)->category)) == 0xa) {
 							val = (gm_GetSeasonPrice(((OBJECT_INSTANCE*) item)->type.u16, gm_ActiveTownIndex) *
-								     g_664174);
+								     flt_1_1);
 						} else {
 							val = (gm_GetSeasonPrice(((OBJECT_INSTANCE*) item)->type.u16, gm_ActiveTownIndex) *
 								     pkt->f_49.f32);

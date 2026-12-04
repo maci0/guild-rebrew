@@ -23,7 +23,7 @@ struct deal {
 
 
 extern char* gm_CityEntity;
-extern int g_774a1c;
+extern int d2_DealSummaryDirty;
 extern volatile int gm_GameTicks;
 
 void __cdecl d2_SetForm(int, int);
@@ -50,7 +50,7 @@ void __cdecl d2_UpdateDealSummaryLog(char* w)
 		if (((struct deal*)d2_KanoneHitTable)[i].state != i) {
 			continue;
 		}
-		g_774a1c = 1;
+		d2_DealSummaryDirty = 1;
 		for (j = 0; j < 3; j++) {
 			gm_ResolveEntityById((void**) (&o), 0, 0, ((struct deal*)d2_KanoneHitTable)[i].e[j].id);
 			if (o == 0) {
@@ -76,13 +76,13 @@ void __cdecl d2_UpdateDealSummaryLog(char* w)
 			cnt++;
 		}
 		if (cnt != 0) {
-			g_774a1c = 0;
+			d2_DealSummaryDirty = 0;
 			((struct deal*)d2_KanoneHitTable)[i].state = -1;
 			d2_SetFormVisibility(*(int*) (w + 0x74), 1);
 			return;
 		}
-		if (g_774a1c != 0) {
-			g_774a1c = 0;
+		if (d2_DealSummaryDirty != 0) {
+			d2_DealSummaryDirty = 0;
 			((struct deal*)d2_KanoneHitTable)[i].state = -1;
 			io_AppendText((char*) ((int) "$C"));
 			io_AppendText((char*) (0x406e));
@@ -91,5 +91,5 @@ void __cdecl d2_UpdateDealSummaryLog(char* w)
 		}
 	}
 	d2_SetFormVisibility(*(int*) (w + 0x74), 0);
-	g_774a1c = 0;
+	d2_DealSummaryDirty = 0;
 }

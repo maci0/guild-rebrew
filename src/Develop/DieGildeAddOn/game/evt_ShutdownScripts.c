@@ -11,9 +11,9 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern void* g_6b7e9c;
-extern void* g_6b7ea0;
-extern void* g_6b7ea4;
+extern void* evt_CommandEntryTable;
+extern void* evt_CommandLineArgs;
+extern void* evt_ConsoleBuffer;
 extern void* evt_ScriptErrorLog;
 
 /* ADDRESS: GOLDDE 0x00424220 */
@@ -27,23 +27,23 @@ void __cdecl evt_ShutdownScripts(void)
 		}
 	}
 	for (i = 0; i < 0x100; i++) {
-		(*(Var**)&g_6b7e9c)[i].name[0] = 0;
+		(*(Var**)&evt_CommandEntryTable)[i].name[0] = 0;
 	}
 	if (evt_GlobalVariables != 0) {
 		m_FreeTracked(evt_GlobalVariables);
 		evt_GlobalVariables = 0;
 	}
-	if ((*(Var**)&g_6b7e9c) != 0) {
-		m_FreeTracked((*(Var**)&g_6b7e9c));
-		(*(Var**)&g_6b7e9c) = 0;
+	if ((*(Var**)&evt_CommandEntryTable) != 0) {
+		m_FreeTracked((*(Var**)&evt_CommandEntryTable));
+		(*(Var**)&evt_CommandEntryTable) = 0;
 	}
-	if (g_6b7ea0 != 0) {
-		m_FreeTracked(g_6b7ea0);
-		g_6b7ea0 = 0;
+	if (evt_CommandLineArgs != 0) {
+		m_FreeTracked(evt_CommandLineArgs);
+		evt_CommandLineArgs = 0;
 	}
-	if (g_6b7ea4 != 0) {
-		m_FreeTracked(g_6b7ea4);
-		g_6b7ea4 = 0;
+	if (evt_ConsoleBuffer != 0) {
+		m_FreeTracked(evt_ConsoleBuffer);
+		evt_ConsoleBuffer = 0;
 	}
 	if (evt_ScriptErrorLog != 0) {
 		m_FreeTracked(evt_ScriptErrorLog);

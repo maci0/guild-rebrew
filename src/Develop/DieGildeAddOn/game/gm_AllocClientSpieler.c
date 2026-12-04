@@ -287,12 +287,12 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
         if (arg7 != 0 && arg6 == 0) {
             for (n = 0; n < 5; n++) {
                 B(slot, 0x80 + n) = gm_RandomStatModifier(
-                    B((char*) g_6995d8 + B(slot, 0x165) * 6, n));
+                    B((char*) gm_CategoryStatTemplates + B(slot, 0x165) * 6, n));
             }
         } else {
             for (n = 0; n < 5; n++) {
                 B(slot, 0x80 + n) = gm_RandomStatModifier(
-                    B((char*) g_699398 + B(slot, 0x164) * 6, n));
+                    B((char*) gm_CharacterStatRecords + B(slot, 0x164) * 6, n));
             }
         }
         if (type != 6 && type != 7) {

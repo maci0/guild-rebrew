@@ -75,7 +75,7 @@ void __cdecl d3_LoadAnimatedTextureFrames(SCENE_RESOURCE* t, unsigned int style,
 
 extern char* d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
-extern int g_10405c0;
+extern int d3_NextTextureId;
 
 /* SIZE 0x70 */
 typedef struct Tex {
@@ -155,7 +155,7 @@ void __cdecl d3_LoadAnimatedTextureFrames(Tex* t, Col c, unsigned int flags, uns
 		if (n == 0 || (c.fl & 4) != 0) {
 			out = c;
 			out.fl |= 4;
-			t->color48 = g_10405c0;
+			t->color48 = d3_NextTextureId;
 			t->field5d = n;
 			buf1[i + 1] = 0;
 			p = (char*) d3_ResolveTexturePath(buf0);
@@ -173,7 +173,7 @@ void __cdecl d3_LoadAnimatedTextureFrames(Tex* t, Col c, unsigned int flags, uns
 					k = 0;
 					while (k < d3_TextureBankCount) {
 						if (e->refs > 0
-						    && e->color48 == g_10405c0) {
+						    && e->color48 == d3_NextTextureId) {
 							if (strstr((char*) e, buf1) != 0) {
 								e->field5c = (n + 1);
 							}
@@ -181,7 +181,7 @@ void __cdecl d3_LoadAnimatedTextureFrames(Tex* t, Col c, unsigned int flags, uns
 						k++;
 						e = (Tex*) ((char*) e + 0x70);
 					}
-					g_10405c0++;
+					d3_NextTextureId++;
 				}
 			}
 		}

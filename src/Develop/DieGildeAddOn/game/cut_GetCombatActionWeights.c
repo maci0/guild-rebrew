@@ -1,10 +1,10 @@
 #include <string.h>
-extern char* g_772eb4;
+extern char* cut_ActiveBattleContext;
 extern int cut_CombatDefenderEntity;
-extern unsigned short* g_772e98;
-extern int g_772f08;
+extern unsigned short* cut_CombatAttackerEntity;
+extern int cut_CombatUnitCount;
 extern int d3_CombatFlagObjects[];
-extern int g_9b43e0[];
+extern int cut_CombatActionWeights[];
 
 #ifdef REBREW_GOLD
 #define COMBAT_FLAG_OWNER_OFF 0x200
@@ -32,24 +32,24 @@ int __cdecl cut_GetCombatActionWeights(int id)
 	int cnt;
 	int ent;
 
-	flags = *(unsigned char*) (g_772eb4 + 0x7c);
+	flags = *(unsigned char*) (cut_ActiveBattleContext + 0x7c);
 	mode = 6;
 	if ((flags & 1) != 0 && cut_CombatDefenderEntity == id) {
 		mode = 0;
-	} else if ((flags & 1) != 0 && (int) g_772e98 == id) {
+	} else if ((flags & 1) != 0 && (int) cut_CombatAttackerEntity == id) {
 		mode = 1;
 	} else if ((flags & 2) != 0 && cut_CombatDefenderEntity == id) {
 		mode = 2;
-	} else if ((flags & 2) != 0 && (int) g_772e98 == id) {
+	} else if ((flags & 2) != 0 && (int) cut_CombatAttackerEntity == id) {
 		mode = 3;
 	} else if ((flags & 4) != 0 && cut_CombatDefenderEntity == id) {
 		mode = 4;
-	} else if ((flags & 4) != 0 && (int) g_772e98 == id) {
+	} else if ((flags & 4) != 0 && (int) cut_CombatAttackerEntity == id) {
 		mode = 5;
 	}
 	sum_lo = 0.0f;
 	for (i = 0x20; i < 0x30; i++) {
-		ent = *(int*) (g_772eb4 + i * 4);
+		ent = *(int*) (cut_ActiveBattleContext + i * 4);
 		if (ent != -1) {
 			e = gm_LookupEntityRecordIn32SlotTable(ent);
 			if (e[8] != 0 && e[8] != 4) {
@@ -59,7 +59,7 @@ int __cdecl cut_GetCombatActionWeights(int id)
 	}
 	sum_hi = 0.0f;
 	for (i = 0x30; i < 0x40; i++) {
-		ent = *(int*) (g_772eb4 + i * 4);
+		ent = *(int*) (cut_ActiveBattleContext + i * 4);
 		if (ent != -1) {
 			e = gm_LookupEntityRecordIn32SlotTable(ent);
 			if (e[8] != 0 && e[8] != 4) {
@@ -68,7 +68,7 @@ int __cdecl cut_GetCombatActionWeights(int id)
 		}
 	}
 	cnt = 0;
-	for (i = 0; i < g_772f08; i++) {
+	for (i = 0; i < cut_CombatUnitCount; i++) {
 		if (strstr((char*) *(int*) ((char*) d3_CombatFlagObjects + i * 4), "sp_CONQUER")) {
 			ent = *(int*) ((char*) d3_CombatFlagObjects + i * 4);
 			d3_TransformPoint((char*) ent, (char*) (ent + 0x4c), pos);
@@ -94,7 +94,7 @@ int __cdecl cut_GetCombatActionWeights(int id)
 	} else {
 		band = 0;
 	}
-	if (id == (int) g_772e98) {
+	if (id == (int) cut_CombatAttackerEntity) {
 		if (cnt == 1) {
 			band = cnt;
 		} else {
@@ -103,5 +103,5 @@ int __cdecl cut_GetCombatActionWeights(int id)
 			}
 		}
 	}
-	return (band + mode * 5) * 0x18 + (int) g_9b43e0;
+	return (band + mode * 5) * 0x18 + (int) cut_CombatActionWeights;
 }

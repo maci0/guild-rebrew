@@ -10,7 +10,7 @@ struct D3_FLOOR_HEADER {
 };
 
 extern char tp_ch_PathGrid[];
-extern char g_699b08;
+extern char d3_FloorDetailStep;
 
 
 void __cdecl d3_SelectSceneContext(int, int);
@@ -84,7 +84,7 @@ int __cdecl d3_LoadSceneAndTerrain(void* stream)
 	save = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 0);
 	if (((struct D3_FLOOR_HEADER*)d3_CurrentFloor) != 0) {
-		((struct D3_FLOOR_HEADER*)d3_CurrentFloor)->mode = g_699b08;
+		((struct D3_FLOOR_HEADER*)d3_CurrentFloor)->mode = d3_FloorDetailStep;
 	}
 	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1c0, (void*) d3_BindBuildingSceneObjects);
 	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xc0, (void*) d3_ClearSceneObjectActiveFlag);

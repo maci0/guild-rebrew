@@ -21,8 +21,8 @@ extern unsigned short gm_LocalPlayerSlot;
 #endif
 #define SND_INDEX (*(unsigned short*) SND_INDEX_ADDR)
 #define SND_TABLE ((char*) SND_TABLE_ADDR)
-extern float g_664e88;
-extern float g_6660d4;
+extern float flt_350_0;
+extern float flt_650_0;
 
 HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
@@ -76,11 +76,11 @@ int __cdecl d2_BuildPersonStatusDesc(Sel* s)
 			s->x28 = 0x6d2;
 			return 1;
 		}
-		if (v < g_664e88) {
+		if (v < flt_350_0) {
 			s->x28 = 0x6d1;
 			return 1;
 		}
-		if (v < g_6660d4) {
+		if (v < flt_650_0) {
 			s->x28 = 0x6d0;
 			return 1;
 		}

@@ -9,8 +9,8 @@ void __cdecl d2_UpdateWindowScroll(int);
 
 extern void* d2_Controls;
 extern char g_1016198[];
-extern int g_665f68[4];
-extern int g_665f58[4];
+extern int d2_GraveyardActiveSlotIcons[4];
+extern int d2_GraveSlotIconIds[4];
 extern char str_dollar_C[];
 
 typedef struct SlotItem {
@@ -74,7 +74,7 @@ void __cdecl d2_PopulateBuildingSlotList(char* building, DialogState* st, unsign
 			de->item = item;
 			de->id = item->id;
 			de->kind = gm_GetEntitySlotIndex(*(int*) (building + 0x65), (int*) item);
-			de->btn = d2_AddElementToWindow(1, y, (item->flag == -1) ? g_665f58[st->type] : g_665f68[st->type], st->slot);
+			de->btn = d2_AddElementToWindow(1, y, (item->flag == -1) ? d2_GraveSlotIconIds[st->type] : d2_GraveyardActiveSlotIcons[st->type], st->slot);
 			if (he_HasActiveGrabpflege(building, item->id, de->kind)) {
 				d2_AddElementToWindow(0xf, y + 7, 0x7de, st->slot);
 			}

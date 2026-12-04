@@ -1,13 +1,15 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#ifndef REBREW_GOLD
 extern int d2_ScreenHeight;
-extern int g_1040494;
-extern int g_6a4768;
-extern int g_6a476c;
+extern int d2_ViewportWidth;
+#endif
+extern int d2_ActionPopupCount;
+extern int d2_ActionPopupSelectedIndex;
 
 // SIZE 0xc
 
 #include "Develop/client_types.h"
-extern D2_ACTION_POPUP_SLOT g_77e8c0[16];
+extern D2_ACTION_POPUP_SLOT d2_ActionPopupSlots[16];
 
 // SIZE 0x3cc
 
@@ -22,12 +24,10 @@ void __cdecl d2_SetFormVisibility(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 void __cdecl d2_MoveElement(short, short, int);
-#define g_77e8a0 (*(int*)0x6faa60)
-#define g_77e8c0 ((D2_ACTION_POPUP_SLOT*)0x6faa80)
-#define g_6a4768 (*(int*)0x625718)
-#define g_6a476c (*(int*)0x62571c)
-#define d2_ScreenHeight g_00fb9070
-#define g_1040494 g_00fb9072
+#define d2_ActionPopupFormId (*(int*)0x6faa60)
+#define d2_ActionPopupSlots ((D2_ACTION_POPUP_SLOT*)0x6faa80)
+#define d2_ActionPopupCount (*(int*)0x625718)
+#define d2_ActionPopupSelectedIndex (*(int*)0x62571c)
 #define POPUP_BAR_WINDOW_HANDLE (((GOLD_GUI_WINDOW*)0xf8f120)[d2_CurrentWindowId].id)
 #define d2_PositionControl d2_MoveElement
 #else
@@ -40,27 +40,27 @@ void __cdecl d2_ToggleActionPopupBar(int a)
 {
 	int i;
 
-	if (g_6a476c != -1) {
+	if (d2_ActionPopupSelectedIndex != -1) {
 		for (i = 0; i < 16; i++) {
-			if (g_77e8c0[i].h != -1 && g_77e8c0[i].x8 != -1) {
-				d2_SetFormVisibility(g_77e8c0[i].x8, 0);
+			if (d2_ActionPopupSlots[i].h != -1 && d2_ActionPopupSlots[i].x8 != -1) {
+				d2_SetFormVisibility(d2_ActionPopupSlots[i].x8, 0);
 			}
 		}
-		d2_SetForm(g_77e8a0, 0);
-		d2_PositionControl(g_1040494 - 0x7d, d2_ScreenHeight - 0x21, POPUP_BAR_WINDOW_HANDLE);
-		d2_SetFormVisibility(g_77e8a0, 0);
+		d2_SetForm(d2_ActionPopupFormId, 0);
+		d2_PositionControl(d2_ViewportWidth - 0x7d, d2_ScreenHeight - 0x21, POPUP_BAR_WINDOW_HANDLE);
+		d2_SetFormVisibility(d2_ActionPopupFormId, 0);
 	}
 	if (a != 0xffff) {
-		d2_SetFormVisibility(g_77e8a0, 1);
+		d2_SetFormVisibility(d2_ActionPopupFormId, 1);
 		for (i = 0; i < 16; i++) {
-			if (g_77e8c0[i].h == -1) {
+			if (d2_ActionPopupSlots[i].h == -1) {
 				break;
 			}
 		}
-		g_6a4768 = i;
-		g_6a476c = g_77e8a0;
+		d2_ActionPopupCount = i;
+		d2_ActionPopupSelectedIndex = d2_ActionPopupFormId;
 	} else {
-		g_6a4768 = -1;
-		g_6a476c = -1;
+		d2_ActionPopupCount = -1;
+		d2_ActionPopupSelectedIndex = -1;
 	}
 }

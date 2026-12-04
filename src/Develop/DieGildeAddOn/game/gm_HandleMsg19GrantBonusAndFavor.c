@@ -11,7 +11,7 @@ extern int __cdecl gm_CalcPersonWealth(unsigned short v);
 extern void __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, char c, int d);
 extern void __cdecl io_FormatTextBuffer(char* buf, int a, int b, int c);
 extern void __cdecl he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
-extern double g_6629c8;
+extern double dbl_1_0_alt;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x004b8130 */
@@ -54,7 +54,7 @@ int __cdecl gm_HandleMsg19GrantBonusAndFavor(int* request)
                      (gm_RandomMod(8) & 0xffff) + 1, 1);
     }
     t = gm_RandomMod(4) & 0xffff;
-    d = (double) t + g_6629c8;
+    d = (double) t + dbl_1_0_alt;
     v = gm_CalcPersonWealth(rec->entity_index.u16);
     r = (0.01 * ((double) v * d));
     cm_RequestTransferCurrencyNoKill(-1, request[0], gm_ActiveTownIndex, r);

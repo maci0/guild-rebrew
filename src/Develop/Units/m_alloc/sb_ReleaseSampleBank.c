@@ -2,9 +2,9 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern int MemUsed;
 extern char* sb_BankListHead;
-extern char g_14cbae0[];
-extern char g_678f70[]; /* Unloading Samplebank %s ... MemUsed before unloading %d bytes. */
-extern char g_678f28[]; /* Finished unloading Samplebank %s ... MemUsed after unloading %d bytes. */
+extern char sb_LogBuffer[];
+extern char str_Unloading_Samplebank_s_MemUsed_before_unloading[]; /* Unloading Samplebank %s ... MemUsed before unloading %d bytes. */
+extern char str_Finished_unloading_Samplebank_s_MemUsed_after_un[]; /* Finished unloading Samplebank %s ... MemUsed after unloading %d bytes. */
 
 char* __cdecl sb_FindVoiceBySample(int, int*);
 void __cdecl sb_StopVoice(char*, int);
@@ -12,9 +12,9 @@ void __cdecl sb_StopVoice(char*, int);
 #if defined(REBREW_GOLDDE)
 #include <stdio.h>
 #define MemUsed (*(int*)0x00661094)
-#define g_14cbae0 ((char*)0x014709e0)
-#define g_678f70 ((char*)0x00623d88)
-#define g_678f28 ((char*)0x00623d40)
+#define sb_LogBuffer ((char*)0x014709e0)
+#define str_Unloading_Samplebank_s_MemUsed_before_unloading ((char*)0x00623d88)
+#define str_Finished_unloading_Samplebank_s_MemUsed_after_un ((char*)0x00623d40)
 #define sprintf sprintf
 #endif
 
@@ -62,7 +62,7 @@ found:
 		sb_BankListHead = *(char**) (bank + 0x13c);
 	}
 	name = a0 + 0x32;
-	sprintf(g_14cbae0, g_678f70, name, MemUsed);
+	sprintf(sb_LogBuffer, str_Unloading_Samplebank_s_MemUsed_before_unloading, name, MemUsed);
 	i = 0;
 	if (*(int*) (bank + 0x134) > 0) {
 		do {
@@ -87,7 +87,7 @@ found:
 		} while (i < *(int*) (bank + 0x134));
 	}
 	MemUsed += -0x144 - *(int*) (bank + 0x134) * 0x40;
-	sprintf(g_14cbae0, g_678f28, name, MemUsed);
+	sprintf(sb_LogBuffer, str_Finished_unloading_Samplebank_s_MemUsed_after_un, name, MemUsed);
 	m_FreeTracked(bank);
 done: return r;
 }

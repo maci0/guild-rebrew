@@ -3,7 +3,7 @@
 
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char g_6997e8[];
+extern char str_gm_AddObjekt_Parent_not_found_ObjProt_i_Meng[];
 
 
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int list, int a, int b, int c);

@@ -2,8 +2,8 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char g_7f4c00[];
-extern char g_6a5a10[];
+extern char gm_GameTime[];
+extern char str_Berufe_Messagebox_Meisterpruefung[];
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_CompareGameTime(void*, int);
 void __cdecl d2_CreateActionPopupSlot(int, int, int, int, int);
@@ -35,7 +35,7 @@ void __cdecl he_RunCaptiveReleaseOffer(int action)
 		return;
 	}
 	if (b->entity_state.c != 6 && b->entity_state.c != 7) {
-		if (gm_CompareGameTime((char*) action + 0x52, (int) &g_7f4c00) > 0) {
+		if (gm_CompareGameTime((char*) action + 0x52, (int) &gm_GameTime) > 0) {
 			return;
 		}
 		((HE_ACTION_RECORD*) action)->f_70 = 2;
@@ -43,14 +43,14 @@ void __cdecl he_RunCaptiveReleaseOffer(int action)
 	state = ((HE_ACTION_RECORD*) action)->f_70;
 	switch (state) {
 	case 0:
-		d2_CreateActionPopupSlot(action, 0, 0, (int) &g_6a5a10, 0x5ec);
+		d2_CreateActionPopupSlot(action, 0, 0, (int) &str_Berufe_Messagebox_Meisterpruefung, 0x5ec);
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 0);
 		entityId = a->entity_index.u16;
 		io_AppendText((char*) (0x19b2), entityId, ((HE_ACTION_RECORD*) action)->f_b4.s32, entityId, entityId);
 		((HE_ACTION_RECORD*) action)->f_70 = ((HE_ACTION_RECORD*) action)->f_70 + 1;
 		return;
 	case 1:
-		if (g_100f884 != *(int*) (*(int*) (action + 0x74) + 8)) {
+		if (he_ActivePromptActorId != *(int*) (*(int*) (action + 0x74) + 8)) {
 			return;
 		}
 		selection = *&d2_DialogButtonAction;

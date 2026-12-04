@@ -27,9 +27,9 @@ typedef struct Vm {
 // SIZE 0xc88
 
 extern char* evt_CurrentScript;
-extern int g_6b7eb4;
+extern int evt_LastTokenKind;
 extern char g_14cb440[];
-extern int g_14cb8ec;
+extern int evt_NativeMathResultBits;
 
 int __cdecl evt_EvaluateExpression(int);
 void __cdecl evt_LogScriptError(Vm* g, int h, const char* msg);
@@ -72,7 +72,7 @@ int __cdecl evt_ExecuteCommand(Cmd* c)
 			args[i] = (int) strs[i];
 		}
 	}
-	if (c->argc != 0 && g_6b7eb4 != 0xd) {
+	if (c->argc != 0 && evt_LastTokenKind != 0xd) {
 		evt_LogScriptError((Vm*) evt_CurrentScript, ((Vm*) evt_CurrentScript)->line, "Expecting ')'...possible wrong parameter-count");
 		evt_RequestScriptExit((Vm*) evt_CurrentScript);
 		return 0;
@@ -107,7 +107,7 @@ int __cdecl evt_ExecuteCommand(Cmd* c)
 		break;
 	}
 	if (c->ret == 7) {
-		result = g_14cb8ec;
+		result = evt_NativeMathResultBits;
 	}
 	if ((((Vm*) evt_CurrentScript)->waiting == 1 && ((Vm*) evt_CurrentScript)->wait != 0) || ((Vm*) evt_CurrentScript)->wait == ecmd_Sleep) {
 		for (i = 0; i < c->argc; i++) {

@@ -32,7 +32,7 @@ typedef struct
 
 #include "Develop/client_types.h"
 extern Slot170_7731b8 gm_CannonTowers[8];
-extern Set g_772ff8[8];
+extern Set gm_CannonTowerSlotStates[8];
 
 Slot170* __cdecl gm_FindSlot170Entry(int id);
 int __cdecl gm_NotifyDomizilCallback(Set* p);
@@ -54,6 +54,6 @@ void __cdecl gm_SetSlotCallback(int id, void* fn, void* ctx)
 		slot->ctx = ctx;
 	} else {
 		slot->fn = (void*) gm_NotifyDomizilCallback;
-		slot->ctx = &g_772ff8[slot - ((Slot170*)gm_CannonTowers)];
+		slot->ctx = &gm_CannonTowerSlotStates[slot - ((Slot170*)gm_CannonTowers)];
 	}
 }

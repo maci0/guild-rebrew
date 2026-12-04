@@ -32,57 +32,57 @@ typedef struct {
 } Entity;
 
 extern int d3_CameraAnimating;
-extern int g_14ce8e8;
-extern int g_774774;
+extern int io_MiddleButtonHeld;
+extern int d3_CamPanDragActive;
 extern short io_ActiveCursorX;
 extern short io_ActiveCursorY;
-extern int g_6b5c80;
-extern int g_6772c4;
-extern int g_774754;
-extern int g_773e38;
-extern int g_774758;
-extern int g_773df8;
-extern int g_773e00;
-extern int g_773df0;
-extern int g_773e34;
-extern int g_77464c;
+extern int io_MouseLeftBound;
+extern int CursorOsBypass;
+extern int d3_CamDragRestoreCursorX;
+extern int d3_CamDragLastMouseX;
+extern int d3_CamDragRestoreCursorY;
+extern int d3_CamDragLastMouseY;
+extern int d3_CamDragSavedMouseRight;
+extern int d3_CamDragSavedMouseBottom;
+extern int d3_CamDragSavedMouseLeft;
+extern int d3_CamDragSavedMouseTop;
 extern int d3_ActiveCamera;
 extern short io_PolledCursorState;
 extern short io_PolledCursorY;
-extern int g_14ce8d0;
-extern int g_14ce900;
-extern int g_14ce904;
-extern int g_77475c;
-extern int g_774760;
-extern int g_774644;
-extern int g_773e3c;
-extern int g_7766b4;
+extern int io_LeftButtonHeld;
+extern int io_MouseWheelUp;
+extern int io_MouseWheelDown;
+extern int d3_CamOrbitDragActive;
+extern int d3_CamMovedThisFrame;
+extern int d3_CamOrbitAnchorX;
+extern int d3_CamOrbitAnchorY;
+extern int io_OptScrollSpeed;
 extern float d3_CameraHeightFraction;
-extern float g_774764;
-extern float g_774694;
-extern float g_774770;
-extern float g_774768;
-extern float g_77476c;
-extern float g_6a2558;
-extern float g_6a255c;
-extern float g_6a2560;
-extern float g_6a2564;
+extern float d3_CamOrbitStartHeightFrac;
+extern float d3_CameraPitchFraction;
+extern float d3_CamOrbitBaseY;
+extern float d3_CamOrbitStartPitchFrac;
+extern float d3_CamOrbitStartYaw;
+extern float d3_CameraMinHeight;
+extern float d3_CameraMinPitch;
+extern float d3_CameraMaxHeight;
+extern float d3_CameraMaxPitch;
 extern float d3_UnitAxisVectors[3];
 extern float flt_0_0;
-extern float g_662a3c;
-extern float g_662a98;
-extern float g_66430c;
-extern double g_665df8;
-extern double g_665e08;
-extern double g_6629c8;
-extern float g_665e00;
-extern float g_665e04;
-extern float g_665e10;
+extern float flt_0_1;
+extern float flt_5_0;
+extern float flt_20_0;
+extern double dbl_2_div_33;
+extern double dbl_0_004;
+extern double dbl_1_0_alt;
+extern float flt_0_0035;
+extern float flt_0_0015;
+extern float flt_neg_2000_div_3;
 extern char* d3_ActiveScene;
 extern unsigned short gm_LocalPlayerSlot;
-extern float g_773e14;
-extern float g_773e18;
-extern float g_773e1c;
+extern float d3_CamLastTrackedPosX;
+extern float d3_CamLastTrackedPosY;
+extern float d3_CamLastTrackedPosZ;
 
 void __cdecl io_SetMouseCursorPos(int, int);
 int __cdecl CompareVector3WithinTolerance(float*, float*, float);
@@ -119,67 +119,67 @@ int __cdecl d3_UpdateCameraFromMouse(void)
 	}
 	cam = (View*) d3_ActiveCamera;
 	s902 = io_PolledCursorY;
-	if (g_14ce8e8 != 0) {
-		if (g_774774 == 0) {
-			g_774754 = io_ActiveCursorX;
-			g_774758 = io_ActiveCursorY;
-			g_773e38 = io_ActiveCursorX;
-			g_773df8 = io_ActiveCursorY;
-			g_774774 = 1;
-			g_6772c4 = 0;
-			g_773e00 = d2_MouseRightBoundary;
-			g_773df0 = d2_MouseBottomBoundary;
-			g_773e34 = g_6b5c80;
-			g_77464c = d2_MouseTopBoundary;
+	if (io_MiddleButtonHeld != 0) {
+		if (d3_CamPanDragActive == 0) {
+			d3_CamDragRestoreCursorX = io_ActiveCursorX;
+			d3_CamDragRestoreCursorY = io_ActiveCursorY;
+			d3_CamDragLastMouseX = io_ActiveCursorX;
+			d3_CamDragLastMouseY = io_ActiveCursorY;
+			d3_CamPanDragActive = 1;
+			CursorOsBypass = 0;
+			d3_CamDragSavedMouseRight = d2_MouseRightBoundary;
+			d3_CamDragSavedMouseBottom = d2_MouseBottomBoundary;
+			d3_CamDragSavedMouseLeft = io_MouseLeftBound;
+			d3_CamDragSavedMouseTop = d2_MouseTopBoundary;
 			d2_MouseRightBoundary = 0x7d00;
 			d2_MouseBottomBoundary = 0x7d00;
-			g_6b5c80 = -0x7d00;
+			io_MouseLeftBound = -0x7d00;
 			d2_MouseTopBoundary = -0x7d00;
 		}
-		if (g_14ce8d0 == 0) {
+		if (io_LeftButtonHeld == 0) {
 			goto L4;
 		}
-		if (g_77475c == 0) {
-			g_77475c = 1;
-			g_774764 = d3_CameraHeightFraction;
-			g_774644 = io_PolledCursorState;
-			g_773e3c = s902;
-			g_774768 = g_774694;
-			g_774770 = cam->pos.y - ((g_6a2560 - g_6a2558) * g_774764 + g_6a255c);
-			d2_MouseBottomBoundary = g_773e3c - (int) ((1.0 - g_774768) * g_665e10);
-			d2_MouseTopBoundary = g_773e3c - (int) (-g_774768 * g_665e10);
-			g_77476c = cam->rot.y;
+		if (d3_CamOrbitDragActive == 0) {
+			d3_CamOrbitDragActive = 1;
+			d3_CamOrbitStartHeightFrac = d3_CameraHeightFraction;
+			d3_CamOrbitAnchorX = io_PolledCursorState;
+			d3_CamOrbitAnchorY = s902;
+			d3_CamOrbitStartPitchFrac = d3_CameraPitchFraction;
+			d3_CamOrbitBaseY = cam->pos.y - ((d3_CameraMaxHeight - d3_CameraMinHeight) * d3_CamOrbitStartHeightFrac + d3_CameraMinPitch);
+			d2_MouseBottomBoundary = d3_CamOrbitAnchorY - (int) ((1.0 - d3_CamOrbitStartPitchFrac) * flt_neg_2000_div_3);
+			d2_MouseTopBoundary = d3_CamOrbitAnchorY - (int) (-d3_CamOrbitStartPitchFrac * flt_neg_2000_div_3);
+			d3_CamOrbitStartYaw = cam->rot.y;
 		}
 	}
 L2:
-	if (g_14ce8d0 != 0 && g_14ce8e8 != 0) {
+	if (io_LeftButtonHeld != 0 && io_MiddleButtonHeld != 0) {
 		goto main;
 	}
 L4:
-	if (g_77475c != 0) {
-		g_77475c = 0;
-		g_773df8 = s902;
-		n = g_773df8 - g_773e3c;
+	if (d3_CamOrbitDragActive != 0) {
+		d3_CamOrbitDragActive = 0;
+		d3_CamDragLastMouseY = s902;
+		n = d3_CamDragLastMouseY - d3_CamOrbitAnchorY;
 		d2_MouseRightBoundary = 0x7d00;
 		d2_MouseBottomBoundary = 0x7d00;
-		g_774764 = g_774764 + n * 0.004;
-		g_773e38 = io_PolledCursorState;
-		g_6b5c80 = -0x7d00;
+		d3_CamOrbitStartHeightFrac = d3_CamOrbitStartHeightFrac + n * 0.004;
+		d3_CamDragLastMouseX = io_PolledCursorState;
+		io_MouseLeftBound = -0x7d00;
 		d2_MouseTopBoundary = -0x7d00;
 	}
-	if (g_14ce8e8 != 0) {
+	if (io_MiddleButtonHeld != 0) {
 		goto main;
 	}
-	if (g_774774 != 0) {
-		d2_MouseBottomBoundary = g_773df0;
-		g_6b5c80 = g_773e34;
-		d2_MouseRightBoundary = g_773e00;
-		d2_MouseTopBoundary = g_77464c;
-		g_6772c4 = 1;
-		g_774774 = 0;
-		io_SetMouseCursorPos(g_774754, g_774758);
-		g_774754 = 0;
-		g_774758 = 0;
+	if (d3_CamPanDragActive != 0) {
+		d2_MouseBottomBoundary = d3_CamDragSavedMouseBottom;
+		io_MouseLeftBound = d3_CamDragSavedMouseLeft;
+		d2_MouseRightBoundary = d3_CamDragSavedMouseRight;
+		d2_MouseTopBoundary = d3_CamDragSavedMouseTop;
+		CursorOsBypass = 1;
+		d3_CamPanDragActive = 0;
+		io_SetMouseCursorPos(d3_CamDragRestoreCursorX, d3_CamDragRestoreCursorY);
+		d3_CamDragRestoreCursorX = 0;
+		d3_CamDragRestoreCursorY = 0;
 		return 0;
 	}
 
@@ -187,38 +187,38 @@ main:
 	if (cam == 0) {
 		goto tail;
 	}
-	if (g_14ce8e8 == 0) {
+	if (io_MiddleButtonHeld == 0) {
 		goto afterFirst;
 	}
-	if (g_14ce8d0 == 0) {
+	if (io_LeftButtonHeld == 0) {
 		goto afterFirst;
 	}
-	if (g_77475c == 0) {
+	if (d3_CamOrbitDragActive == 0) {
 		goto afterFirst;
 	}
-	dt = g_14ce904 - g_14ce900;
+	dt = io_MouseWheelDown - io_MouseWheelUp;
 	f = (float) dt * 5.0f;
 	f = f + s902;
-	f = f - g_773e3c;
-	f = f * g_665e04;
-	d3_CameraHeightFraction = g_774764 + f;
+	f = f - d3_CamOrbitAnchorY;
+	f = f * flt_0_0015;
+	d3_CameraHeightFraction = d3_CamOrbitStartHeightFrac + f;
 	pos.x = cam->pos.x;
 	pos.y = cam->pos.y;
 	pos.z = cam->pos.z;
-	pos.y = (g_6a2560 - g_6a2558) * d3_CameraHeightFraction + g_774770;
-	g_774694 = g_774768 + f;
+	pos.y = (d3_CameraMaxHeight - d3_CameraMinHeight) * d3_CameraHeightFraction + d3_CamOrbitBaseY;
+	d3_CameraPitchFraction = d3_CamOrbitStartPitchFrac + f;
 	rot.x = cam->rot.x;
 	rot.y = cam->rot.y;
 	rot.z = cam->rot.z;
-	rot.x = (g_6a2564 - g_6a255c) * g_774694 + g_6a255c;
-	rot.y = g_77476c - ((int) io_PolledCursorState - g_774644) * g_665e00;
+	rot.x = (d3_CameraMaxPitch - d3_CameraMinPitch) * d3_CameraPitchFraction + d3_CameraMinPitch;
+	rot.y = d3_CamOrbitStartYaw - ((int) io_PolledCursorState - d3_CamOrbitAnchorX) * flt_0_0035;
 	if (CompareVector3WithinTolerance((float*) &cam->pos, (float*) &pos, 0.1f) == 0
 	    || CompareVector3WithinTolerance((float*) &cam->rot, (float*) &rot, 0.001f) == 0) {
 		d3_SetNodePosition((void*) d3_ActiveCamera, &pos);
 		d3_SetObjectRotation((void*) d3_ActiveCamera, &rot);
 		ent = gm_GetEntityTableEntry(((Entity *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]));
 		if (ent != 0) {
-			*(float*) (ent + 0x88) = g_774694;
+			*(float*) (ent + 0x88) = d3_CameraPitchFraction;
 			*(int*) (ent + 0x8c) = *(int*) &((View*) d3_ActiveCamera)->pos.x;
 			*(int*) (ent + 0x90) = *(int*) &((View*) d3_ActiveCamera)->pos.y;
 			*(int*) (ent + 0x94) = *(int*) &((View*) d3_ActiveCamera)->pos.z;
@@ -232,10 +232,10 @@ afterFirst:
 	if (cam == 0) {
 		goto tail;
 	}
-	if (g_77475c != 0) {
+	if (d3_CamOrbitDragActive != 0) {
 		goto predict;
 	}
-	dt = g_14ce904 - g_14ce900;
+	dt = io_MouseWheelDown - io_MouseWheelUp;
 	if (dt == 0) {
 		goto predict;
 	}
@@ -249,7 +249,7 @@ afterFirst:
 	d3_SetCameraHeightFraction(d3_CameraHeightFraction);
 	ent = gm_GetEntityTableEntry(((Entity *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot]));
 	if (ent != 0) {
-		*(float*) (ent + 0x88) = g_774694;
+		*(float*) (ent + 0x88) = d3_CameraPitchFraction;
 		*(int*) (ent + 0x8c) = *(int*) &((View*) d3_ActiveCamera)->pos.x;
 		*(int*) (ent + 0x90) = *(int*) &((View*) d3_ActiveCamera)->pos.y;
 		*(int*) (ent + 0x94) = *(int*) &((View*) d3_ActiveCamera)->pos.z;
@@ -262,17 +262,17 @@ predict:
 	if (cam == 0) {
 		goto tail;
 	}
-	if (g_14ce8e8 == 0) {
+	if (io_MiddleButtonHeld == 0) {
 		goto tail;
 	}
-	if (g_14ce8d0 != 0) {
+	if (io_LeftButtonHeld != 0) {
 		goto tail;
 	}
 	D3DXMatrixTranspose(mat, cam->mat);
 	q.y = 0.0f;
-	t = (float) g_7766b4 * g_665df8;
-	d.x = (float) ((int) io_PolledCursorState - g_773e38) * t;
-	d.y = -((float) ((int) io_PolledCursorY - g_773df8)) * t;
+	t = (float) io_OptScrollSpeed * dbl_2_div_33;
+	d.x = (float) ((int) io_PolledCursorState - d3_CamDragLastMouseX) * t;
+	d.y = -((float) ((int) io_PolledCursorY - d3_CamDragLastMouseY)) * t;
 	q.x = mat[8] * d3_UnitAxisVectors[2] + mat[4] * d3_UnitAxisVectors[1] + mat[0] * d3_UnitAxisVectors[0];
 	q.z = mat[10] * d3_UnitAxisVectors[2] + mat[6] * d3_UnitAxisVectors[1] + mat[2] * d3_UnitAxisVectors[0];
 	if ((float) sqrt((q.x * q.x + q.z * q.z)) < 0.1f) {
@@ -292,10 +292,10 @@ predict:
 	v.x = cam->pos.x + q.x;
 	v.y = cam->pos.y;
 	v.z = cam->pos.z + q.z;
-	if (CompareVector3WithinTolerance(&g_773e14, (float*) &v, 0.1f) == 0) {
+	if (CompareVector3WithinTolerance(&d3_CamLastTrackedPosX, (float*) &v, 0.1f) == 0) {
 		if (*(int*) (d3_ActiveScene + 0xb0) != 0) {
 			ent = *(char**) (d3_ActiveScene + 0xb0);
-			t = *(float*) ent + *(float*) (ent + 0x10) * g_66430c;
+			t = *(float*) ent + *(float*) (ent + 0x10) * flt_20_0;
 			if (v.x < t) {
 				v.x = t;
 			}
@@ -304,7 +304,7 @@ predict:
 			if (v.x > t) {
 				v.x = t;
 			}
-			t = *(float*) (ent + 8) + *(float*) (ent + 0x18) * g_66430c;
+			t = *(float*) (ent + 8) + *(float*) (ent + 0x18) * flt_20_0;
 			n = *(int*) (ent + 0x20) - 20;
 			t2 = *(float*) (ent + 8) + (float) n * *(float*) (ent + 0x18);
 			if (v.z <= t2) {
@@ -325,13 +325,13 @@ predict:
 			*(int*) (ent + 0xa4) = *(int*) &((View*) d3_ActiveCamera)->rot.z;
 		}
 	}
-	g_773e14 = v.x;
-	g_773e18 = v.y;
-	g_773e1c = v.z;
-	g_773e38 = io_PolledCursorState;
-	g_773df8 = io_PolledCursorY;
-	g_774760 = 1;
+	d3_CamLastTrackedPosX = v.x;
+	d3_CamLastTrackedPosY = v.y;
+	d3_CamLastTrackedPosZ = v.z;
+	d3_CamDragLastMouseX = io_PolledCursorState;
+	d3_CamDragLastMouseY = io_PolledCursorY;
+	d3_CamMovedThisFrame = 1;
 tail:
-	ret = g_774760 - g_14ce900 + g_14ce904 + g_77475c;
+	ret = d3_CamMovedThisFrame - io_MouseWheelUp + io_MouseWheelDown + d3_CamOrbitDragActive;
 	return ret;
 }

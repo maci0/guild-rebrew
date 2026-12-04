@@ -15,7 +15,7 @@ struct vec3 {
 	float z;
 };
 
-extern struct modelent g_6a6ee8[];
+extern struct modelent he_BuildingSceneModels[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 
@@ -41,20 +41,20 @@ char* __cdecl he_CreateGebaeudeSceneModel(float* rot, struct vec3* pos, unsigned
 
 	i = 0;
 	found = 0;
-	for (; g_6a6ee8[i].k[0] != 0; i++) {
+	for (; he_BuildingSceneModels[i].k[0] != 0; i++) {
 		if (found) {
 			break;
 		}
 		for (j = 0; j < 4; j++) {
-			if (*kind == g_6a6ee8[i].k[j]) {
-				strcpy(name, g_6a6ee8[i].name);
+			if (*kind == he_BuildingSceneModels[i].k[j]) {
+				strcpy(name, he_BuildingSceneModels[i].name);
 				found = 1;
 				break;
 			}
 		}
 	}
 	if (!found) {
-		strcpy(name, g_6a6ee8[i].name);
+		strcpy(name, he_BuildingSceneModels[i].name);
 	}
 	saved = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);

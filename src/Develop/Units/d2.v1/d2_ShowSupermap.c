@@ -19,8 +19,8 @@ typedef struct {
 } Map5b52;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_6a2c04;
-extern char g_6abaec[];
+extern int ch_UpdateCharactersEnabled;
+extern char str_misc_ShowSupermap[];
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterForm(int, int);
@@ -42,10 +42,10 @@ void __cdecl d2_ShowSupermap(Map5b52* m, int x0, int y0, int x1, int y1)
 	int k;
 
 	frame = 0;
-	h = d2_LoadForm(0, 0, g_6abaec);
+	h = d2_LoadForm(0, 0, str_misc_ShowSupermap);
 	d2_CenterForm(h, 3);
 	tb_TimerPaused = 1;
-	g_6a2c04 = 0;
+	ch_UpdateCharactersEnabled = 0;
 	while (main_RunFrameLoop((void*) d2_ShowSupermap, 0x277c7) != 0) {
 		d2_SetForm(h, 1);
 		if (m != 0) {
@@ -93,5 +93,5 @@ void __cdecl d2_ShowSupermap(Map5b52* m, int x0, int y0, int x1, int y1)
 	}
 	d2_DestroyForm(h);
 	tb_TimerPaused = 0;
-	g_6a2c04 = 1;
+	ch_UpdateCharactersEnabled = 1;
 }

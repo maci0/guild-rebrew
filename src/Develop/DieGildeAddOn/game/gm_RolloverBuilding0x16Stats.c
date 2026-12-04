@@ -13,7 +13,7 @@
 
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern char g_6a58c0[];
+extern char str_NACHRICHTEN_HS_82[];
 extern char str_empty[];
 
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
@@ -46,7 +46,7 @@ void __cdecl gm_RolloverBuilding0x16Stats(void)
 					char text[0x200];
 
 					io_FormatTextBuffer(text, 0x18a1, e, e->f_69.s16, e->f_65.s32);
-					he_MessageBoxQuickjump((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[e->slot_index.u16])->entity_id, -1, text, 0, 0x5fc, e->entity_id.s32, -1, 0, g_6a58c0);
+					he_MessageBoxQuickjump((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[e->slot_index.u16])->entity_id, -1, text, 0, 0x5fc, e->entity_id.s32, -1, 0, str_NACHRICHTEN_HS_82);
 				} else {
 					char text2[0x200];
 

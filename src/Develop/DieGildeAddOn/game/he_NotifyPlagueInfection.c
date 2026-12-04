@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char g_6ab430[];
+extern char str_KATASTROPHE_PEST_HS_0_i[];
 
 
 
@@ -19,7 +19,7 @@ void __cdecl he_NotifyPlagueInfection(ENTITY_SLOT* recipient)
 	id = gm_RandomMod(2);
 	t = recipient->entity_state.c;
 	if (t == 6 || t == 7) {
-		sprintf(buf, g_6ab430, id + 3);
+		sprintf(buf, str_KATASTROPHE_PEST_HS_0_i, id + 3);
 		io_FormatTextBuffer(io_MessageFormatBuf, id + 0x20ca);
 		he_PostEntityMessage(recipient->entity_id.s32, -1, io_MessageFormatBuf, 0, 0x600, buf);
 	}

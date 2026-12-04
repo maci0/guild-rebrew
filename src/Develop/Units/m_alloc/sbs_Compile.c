@@ -1,8 +1,8 @@
 #pragma optimize("y", off)
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* sb_BankListHead;
-extern char g_679010[]; /* %lang */
-extern char g_679018[]; /* sbs_Compile */
+extern char str_pct_lang[]; /* %lang */
+extern char str_sbs_Compile[]; /* sbs_Compile */
 
 int __cdecl sb_ReleaseSampleBank(char*);
 char* __cdecl sbs_CalcCompiledSize(void);
@@ -45,7 +45,7 @@ int __cdecl sbs_Compile(char* name)
 			return -1;
 		}
 		text = sbs_CalcCompiledSize();
-		root = (int) m_alloc(text, g_679018);
+		root = (int) m_alloc(text, str_sbs_Compile);
 		if (root != 0) {
 	sb_BankListHead = (char*) root;
 	MemUsed += (int) text;
@@ -92,7 +92,7 @@ int __cdecl sbs_Compile(char* name)
 								if (*p != 0) {
 									*(char**) (p + 8) = (char*) (root + offset + 0xc);
 									strcpy(buf, node);
-									if ((m = strstr(buf, g_679010)) != 0) {
+									if ((m = strstr(buf, str_pct_lang)) != 0) {
 										*m = 0;
 										strcat(buf, name);
 										strcat(buf, &node[5 + (m - buf)]);
@@ -143,7 +143,7 @@ int __cdecl sbs_Compile(char* name)
 											*(int*) (*(int*) (p + 4) + i + 8) = root + *(int*) p * 12 + sum + offset;
 											sum += *(int*) (child + 0x100);
 											strcpy(buf, child);
-											if ((m = strstr(buf, g_679010)) != 0) {
+											if ((m = strstr(buf, str_pct_lang)) != 0) {
 												*m = 0;
 												strcat(buf, name);
 												strcat(buf, &child[5 + (m - buf)]);

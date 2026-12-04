@@ -5,7 +5,7 @@ void __cdecl cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char k, int
 #include "Develop/client_types.h"
 typedef Card_1007ce0 Card;
 
-extern Card_1007ce0 g_1007ce0[24];
+extern Card_1007ce0 gm_CardGameSlots[24];
 
 /* The 0x180-byte native table is addressed literally; no data row owns it. */
 #ifdef REBREW_GOLD
@@ -63,11 +63,11 @@ void __cdecl gm_EvaluateCardGameBoard(void)
 			}
 			counts[g] = c;
 		}
-		if ((unsigned char) g_1007cd4[0xb5] < 5 && duplicateRows <= 1 && maxRowCount < 2) {
-			*(int*) (g_1007cd4 + 0x30 + off) = 3;
-		} else if ((unsigned char) g_1007cd4[0xb5] == best) {
-			*(int*) (g_1007cd4 + 0x30 + off) = 2;
-		} else if (*(int*) g_1007cd4 < 6 && (unsigned char) g_1007cd4[0xb5] - best <= 1) {
+		if ((unsigned char) gm_CardGameState[0xb5] < 5 && duplicateRows <= 1 && maxRowCount < 2) {
+			*(int*) (gm_CardGameState + 0x30 + off) = 3;
+		} else if ((unsigned char) gm_CardGameState[0xb5] == best) {
+			*(int*) (gm_CardGameState + 0x30 + off) = 2;
+		} else if (*(int*) gm_CardGameState < 6 && (unsigned char) gm_CardGameState[0xb5] - best <= 1) {
 			for (c = 0; c < 6; c++) {
 				if (((int*) CARD_TABLE_C)[bestColumn * 4 + c * 16 - 1] != i &&
 				    ((int*) CARD_TABLE_C)[bestColumn * 4 + c * 16] == 0) {
@@ -75,16 +75,16 @@ void __cdecl gm_EvaluateCardGameBoard(void)
 				}
 			}
 			if (c == 6) {
-				*(int*) (g_1007cd4 + 0x30 + off) = 2;
-			} else if ((unsigned char) g_1007cd4[0xb5] == 5 && maxRowCount < 2) {
-				*(int*) (g_1007cd4 + 0x30 + off) = 0;
+				*(int*) (gm_CardGameState + 0x30 + off) = 2;
+			} else if ((unsigned char) gm_CardGameState[0xb5] == 5 && maxRowCount < 2) {
+				*(int*) (gm_CardGameState + 0x30 + off) = 0;
 			} else {
-				*(int*) (g_1007cd4 + 0x30 + off) = 1;
+				*(int*) (gm_CardGameState + 0x30 + off) = 1;
 			}
-		} else if ((unsigned char) g_1007cd4[0xb5] == 5 && maxRowCount < 2) {
-			*(int*) (g_1007cd4 + 0x30 + off) = 0;
+		} else if ((unsigned char) gm_CardGameState[0xb5] == 5 && maxRowCount < 2) {
+			*(int*) (gm_CardGameState + 0x30 + off) = 0;
 		} else {
-			*(int*) (g_1007cd4 + 0x30 + off) = 1;
+			*(int*) (gm_CardGameState + 0x30 + off) = 1;
 		}
 		off += 0x34;
 		i++;

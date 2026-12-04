@@ -24,16 +24,16 @@ unsigned short __cdecl gm_RandomMod(short);
 /* ADDRESS: GOLDDE 0x00496b60 */
 void __cdecl gm_PickCardGameBet(void)
 {
-	if (((CardGameState*)g_1007cd4)->activeSlot != 0) {
-		if (((CardGameState*)g_1007cd4)->slots[((CardGameState*)g_1007cd4)->activeSlot].canFullBet != 0)
-			((CardGameState*)g_1007cd4)->currentBet =
-				gm_RandomMod((short) ((CardGameState*)g_1007cd4)->maxBet -
-					     (short) ((CardGameState*)g_1007cd4)->minBet) +
-				((CardGameState*)g_1007cd4)->minBet;
+	if (((CardGameState*)gm_CardGameState)->activeSlot != 0) {
+		if (((CardGameState*)gm_CardGameState)->slots[((CardGameState*)gm_CardGameState)->activeSlot].canFullBet != 0)
+			((CardGameState*)gm_CardGameState)->currentBet =
+				gm_RandomMod((short) ((CardGameState*)gm_CardGameState)->maxBet -
+					     (short) ((CardGameState*)gm_CardGameState)->minBet) +
+				((CardGameState*)gm_CardGameState)->minBet;
 		else
-			((CardGameState*)g_1007cd4)->currentBet =
-				gm_RandomMod(((((CardGameState*)g_1007cd4)->maxBet -
-						       ((CardGameState*)g_1007cd4)->minBet) >> 1)) +
-				((CardGameState*)g_1007cd4)->minBet;
+			((CardGameState*)gm_CardGameState)->currentBet =
+				gm_RandomMod(((((CardGameState*)gm_CardGameState)->maxBet -
+						       ((CardGameState*)gm_CardGameState)->minBet) >> 1)) +
+				((CardGameState*)gm_CardGameState)->minBet;
 	}
 }

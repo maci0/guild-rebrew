@@ -16,7 +16,7 @@ typedef struct {
 
 
 
-extern D2_DEAL_SUMMARY_BTN g_776ca0[256];
+extern D2_DEAL_SUMMARY_BTN d2_DealSummaryButtons[256];
 
 
 void __cdecl d2_SetForm(int, int);
@@ -32,15 +32,15 @@ void __cdecl d2_PopulateDealSummaryList(int win, int sub, int idx, int unused)
 	char* r;
 
 	d2_SetForm(win, sub);
-	memset(g_776ca0, 0, sizeof(g_776ca0));
+	memset(d2_DealSummaryButtons, 0, sizeof(d2_DealSummaryButtons));
 	gm_BuildDealSummary(idx, buf);
 	io_AppendText((char*) (0x1efa), ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx].value_194);
 	k = 0;
 	while (*(int*) (buf + 0x35 + k * 0x1e) != 0 && k < 256) {
 		r = buf + 0x35 + k * 0x1e;
-		g_776ca0[k].w = d2_GetWindowListItem(win, sub, io_AppendText((char*) (0x1efb), 2, *(int*) (r + 8), *(int*) (r + 0xc)));
-		g_776ca0[k].p = *(char**) (r + 4);
-		d2_SetElementValue(g_776ca0[k].w, *(int*) (g_776ca0[k].p + 8));
+		d2_DealSummaryButtons[k].w = d2_GetWindowListItem(win, sub, io_AppendText((char*) (0x1efb), 2, *(int*) (r + 8), *(int*) (r + 0xc)));
+		d2_DealSummaryButtons[k].p = *(char**) (r + 4);
+		d2_SetElementValue(d2_DealSummaryButtons[k].w, *(int*) (d2_DealSummaryButtons[k].p + 8));
 		k++;
 	}
 }

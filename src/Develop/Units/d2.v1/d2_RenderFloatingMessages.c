@@ -4,7 +4,7 @@ void __cdecl d2_SetCurrentFont(int);
 unsigned char __cdecl d3_GetObjectScreenRect(char*, int*);
 void __cdecl d2_RenderWrappedText(int, int, int, int, int, char*, int);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
-extern int g_77250c;
+extern int d2_ScreenSurface;
 typedef struct {
     int textId;
     unsigned int time;
@@ -44,9 +44,9 @@ void __cdecl d2_RenderFloatingMessages(void)
         y = rect[1] - 0x40;
         x = (rect[2] - rect[0]) / 2 + rect[0] - 0x50;
         if (slots[i].text[0])
-            d2_RenderWrappedText(x, y, 0xa0, 0x60, g_77250c, slots[i].text, 0x28);
+            d2_RenderWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface, slots[i].text, 0x28);
         else
-            d2_RenderWrappedText(x, y, 0xa0, 0x60, g_77250c, ((char**) 0x143a1c0)[slots[i].textId], 0x28);
+            d2_RenderWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface, ((char**) 0x143a1c0)[slots[i].textId], 0x28);
         d2_AddSlotDirtyRect(x, y, *(int*) 0x6ed968, *(int*) 0x6ed96c);
     }
 }

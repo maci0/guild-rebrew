@@ -11,7 +11,7 @@ typedef struct {
 	char name[0x207];
 } SaveItem;
 
-extern int g_14ce8d8;
+extern int io_LeftButtonPressed;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
@@ -19,7 +19,7 @@ extern int g_14ce8d8;
 extern Win_1015f40 d2_Windows[0x60];
 extern char gm_InWorldHud;
 extern int g_14ac644;
-extern char g_7e21a0[];
+extern char ls_NetworkSavePath[];
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterForm(int, int);
@@ -35,11 +35,11 @@ void __cdecl d2_DestroyForm(int);
 
 /* Gold hover/window accesses and state views verified at 0x005d4400. */
 #if defined(REBREW_GOLD)
-#define NETWORK_MENU_HOVER_PARENT ((char*) g_00f8f080[((GuiWin*) 0xf8f120)[d2_HoveredWindow].id].parent)
+#define NETWORK_MENU_HOVER_PARENT ((char*) d2_Controls[((GuiWin*) 0xf8f120)[d2_HoveredWindow].id].parent)
 #define NETWORK_MENU_WINDOW(slot) ((char*) &((GuiWin*) 0xf8f120)[slot])
-#define g_14ce8d8 (*(int*) 0x1467398)
+#define io_LeftButtonPressed (*(int*) 0x1467398)
 #define g_14ac644 (*(int*) 0x14414e4)
-#define g_7e21a0 ((char*) 0x75e360)
+#define ls_NetworkSavePath ((char*) 0x75e360)
 #else
 #define NETWORK_MENU_HOVER_PARENT (*(char**) (&((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*) d2_Windows)[d2_HoveredWindow].slot].parent))
 #define NETWORK_MENU_WINDOW(slot) ((char*) &((D2_WIN*) d2_Windows)[slot])
@@ -75,7 +75,7 @@ int __cdecl d2_RunLoadNetworkGameDialog(void)
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (g_14ce8d8 != 0) {
+		if (io_LeftButtonPressed != 0) {
 			for (i = 0; i < 16; i++) {
 				if (items[i].used != 0 && items[i].slot != -1
 				    && (d2_CurrentElementId == items[i].id || d2_HoveredWindow == items[i].slot
@@ -87,7 +87,7 @@ int __cdecl d2_RunLoadNetworkGameDialog(void)
 			continue;
 found:
 			if (gm_InWorldHud == 0 || d2_ConfirmTextIdMessageBox(g_14ac644, 0x101) != 0) {
-				strcpy(g_7e21a0, items[i].name);
+				strcpy(ls_NetworkSavePath, items[i].name);
 				d2_DialogCloseRequested = 1;
 				result = 1;
 			}

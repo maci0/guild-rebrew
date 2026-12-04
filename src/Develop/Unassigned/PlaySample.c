@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_6b7e98[];
+extern char evt_CurrentScript[];
 void* __cdecl sb_PrepareVoice(int, int);
 #include "Develop/Units/Msx/msx.h"
 void __cdecl sb_StartVoice(void*, int, int);
@@ -10,7 +10,7 @@ void* __cdecl PlaySample(int* sampleId, int* playbackControl)
 {
 	void* h;
 
-	if (*(int*) ((char*) *(void**) &g_6b7e98 + 0x104) != *&evt_ActiveContextId)
+	if (*(int*) ((char*) *(void**) &evt_CurrentScript + 0x104) != *&evt_ActiveContextId)
 		return 0;
 	h = sb_PrepareVoice(0, *sampleId);
 	if (h != 0) {

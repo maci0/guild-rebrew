@@ -10,8 +10,8 @@ typedef struct {
 
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern double g_665b80;
-extern double g_665b78;
+extern double dbl_0_0025;
+extern double dbl_0_0005;
 
 /* ADDRESS: GOLDTL 0x00502450 */
 /* ADDRESS: GOLDDE 0x004eda90 */
@@ -26,9 +26,9 @@ int __cdecl gm_CalcTownSlotTargetStock(int a, int b)
 		return 0;
 	}
 	if (a == 0) {
-		return (gm_CityPopulation * g_85ab80[0].slots[b].unk_08 * g_665b80 + 0.5);
+		return (gm_CityPopulation * g_85ab80[0].slots[b].unk_08 * dbl_0_0025 + 0.5);
 	}
-	return (g_85ab80[a].unk_00 * g_85ab80[a].slots[b].unk_08 * g_665b78);
+	return (g_85ab80[a].unk_00 * g_85ab80[a].slots[b].unk_08 * dbl_0_0005);
 }
 
 extern float flt_0_0;

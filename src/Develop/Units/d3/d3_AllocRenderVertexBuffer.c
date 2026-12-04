@@ -1,16 +1,19 @@
 typedef int(__stdcall* D3_VB_CREATE_FN)(void* self, int len, int usage, int fvf, int pool, void** out);
 
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
-extern unsigned int g_6b8710;
-extern unsigned int g_6b8714;
-extern int g_67bc4c;
+extern unsigned int d3_RenderVertexFvf;
+extern unsigned int d3_RenderVertexStride;
+extern int d3_RenderVertexBufferCapacity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_6b8718;
+extern int d3_RenderVertexBufferCursor;
 
 /* ADDRESS: GOLDTL 0x00452360 */
 /* ADDRESS: GOLDDE 0x00447c10 */
 void __cdecl d3_AllocRenderVertexBuffer(void)
 {
-	((D3_VB_CREATE_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_00[23])(((void**)d3_Direct3DDevice8), g_67bc4c * (*(int*)&g_6b8714), 0x248, (*(int*)&g_6b8710), 0, &tp_d3_RenderVertexBuffer);
-	g_6b8718 = 0;
+	((D3_VB_CREATE_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_00[23])(
+		((void**)d3_Direct3DDevice8),
+		d3_RenderVertexBufferCapacity * (*(int*)&d3_RenderVertexStride),
+		0x248, (*(int*)&d3_RenderVertexFvf), 0, &tp_d3_RenderVertexBuffer);
+	d3_RenderVertexBufferCursor = 0;
 }

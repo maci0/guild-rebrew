@@ -9,21 +9,23 @@ extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern char* g_entity_type_table;
 extern char* g_item_def_table;
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern char gm_EntitySlotTable[];
 extern char gm_EntityIdField[];
 extern int d2_CurrentWindowId;
 extern int gm_DifficultyLevel;
-extern double g_662ad8;
-extern double g_662908;
+extern double dbl_0_25;
+extern double dbl_0_5;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char gm_ActiveTownIndex;
 extern int d2_CurrentElementId;
 extern int io_RightButtonReleased;
 extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char g_6ac628[];
-extern char g_6ac618[];
+extern char str_Panel_Gebaeude_Raum_Erweitern[];
+extern char str_room_upgrade[];
 
 int __cdecl he_StartHandlungSearch(int, int, int, int, int);
 int __cdecl he_fn_Handlung(void);
@@ -69,7 +71,6 @@ typedef struct D2_CONTROL_TL {
 	union { float real; int bits; } value_1f4;
 	char pad1e8[0x2ec - 0x1e8];
 } D2_CONTROL_TL;
-#define d2_Controls g_00f8f080
 #endif
 /* ADDRESS: GOLDTL 0x005c2a40 */
 /* ADDRESS: GOLDDE 0x005a4e80 */
@@ -141,7 +142,7 @@ void __cdecl d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 		}
 		p = gm_NextEntityQueryMatch();
 	}
-	han = d2_LoadForm(0, 0, g_6ac628);
+	han = d2_LoadForm(0, 0, str_Panel_Gebaeude_Raum_Erweitern);
 	d2_CenterDialogWindows(han);
 	d2_SetForm(han, 1);
 	io_AppendText((char*) (0x17ce));
@@ -206,13 +207,13 @@ void __cdecl d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 						*(short*) (msg + 0x5c) =
 						    slots[sel * 3];
 						*(int*) (msg + 0x58) = *(int*) (productionBuilding + 1);
-						cm_SendLogAction(g_6ac618);
+						cm_SendLogAction(str_room_upgrade);
 						cm_RequestMoveCredits(-1,
 						             *(int*) (gm_EntityIdField +
 						                     (int) gm_LocalPlayerSlot * 0x21c),
 						             gm_ActiveTownIndex, val);
 						cm_SendCopyEntityData(msg);
-						cm_SendTraceEnd(g_6ac618);
+						cm_SendTraceEnd(str_room_upgrade);
 					}
 					break;
 				}

@@ -1,5 +1,7 @@
 extern char* d2_CurrentWindow;
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern int d2_CurrentWindowId;
 extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"

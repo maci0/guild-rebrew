@@ -10,16 +10,16 @@ extern int d3_CurrentContextIndex;    /* scripted-motion mode */
 
 /* Shared float pool reached through raw .rdata addresses. */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern double g_6629c8;
-extern float g_6629c0;
-extern float g_6629bc;
-extern float g_6629b8;
+extern double dbl_1_0_alt;
+extern float flt_0_7;
+extern float flt_1_7;
+extern float flt_1_9;
 extern float g_6629b4;
-extern float g_6629b0;
-extern float g_675308;
+extern float flt_2_5;
+extern float ch_GameWalkSpeedScale;
 
-extern char g_675504[]; /* "%s_%s" */
-extern char g_6753fc[]; /* "bewegung/gehen" */
+extern char str_s_s_4[]; /* "%s_%s" */
+extern char str_bewegung_gehen[]; /* "bewegung/gehen" */
 
 int __cdecl d3sm_GetObjectSuperMap(char*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
@@ -37,15 +37,15 @@ void __cdecl ch_WalkOnPath(char* obj)
 {
 #if defined(REBREW_GOLD)
 #define CH_WALK_MODEL_FIELD 0x200
-#define g_6629c8 1.0
-#define g_6629c0 (*(float*) 0x5eb8a0)
-#define g_6629bc (*(float*) 0x5eb89c)
-#define g_6629b8 (*(float*) 0x5eb898)
+#define dbl_1_0_alt 1.0
+#define flt_0_7 (*(float*) 0x5eb8a0)
+#define flt_1_7 (*(float*) 0x5eb89c)
+#define flt_1_9 (*(float*) 0x5eb898)
 #define g_6629b4 (*(float*) 0x5eb894)
-#define g_6629b0 (*(float*) 0x5eb890)
-#define g_675308 (*(float*) 0x5f1290)
-#define g_675504 ((char*) 0x5f148c)
-#define g_6753fc ((char*) 0x5f1384)
+#define flt_2_5 (*(float*) 0x5eb890)
+#define ch_GameWalkSpeedScale (*(float*) 0x5f1290)
+#define str_s_s_4 ((char*) 0x5f148c)
+#define str_bewegung_gehen ((char*) 0x5f1384)
 #else
 #define CH_WALK_MODEL_FIELD 0x204
 #endif
@@ -69,7 +69,7 @@ void __cdecl ch_WalkOnPath(char* obj)
 		return;
 	}
 	if (obj[0x190] != 0) {
-		sprintf(buf, g_675504, g_6753fc, inst + 0x130);
+		sprintf(buf, str_s_s_4, str_bewegung_gehen, inst + 0x130);
 		vfs_ToSlashes(buf);
 		anim = *(char**) (inst + 0x70);
 		if (anim != 0) {
@@ -166,7 +166,7 @@ void __cdecl ch_WalkOnPath(char* obj)
 		}
 		cell = ch_AdjustHeightToGround(obj);
 		ch_PlayFootstepSound(obj, cell);
-		if (*(float*) (inst + 0x1a4) < g_6629c8) {
+		if (*(float*) (inst + 0x1a4) < dbl_1_0_alt) {
 			speed = *(float*) (inst + 0x1a4);
 			*(float*) (inst + 0x1a4) = speed + 0.01f;
 		}
@@ -195,21 +195,21 @@ void __cdecl ch_WalkOnPath(char* obj)
 		if (anim == 0) {
 			return;
 		}
-		speed = g_6629c0;
+		speed = flt_0_7;
 		if (*(int*) (inst + 0x2c) == -1 &&
 		    *(int*) (*(char**) (inst + 0x34) + CH_WALK_MODEL_FIELD) != 0) {
-			speed = g_675308;
+			speed = ch_GameWalkSpeedScale;
 		}
 		if (*(unsigned int*) (inst + 4) & 8) {
 			if (cell != 0xb && cell != 6) {
 				*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) *
 				                            *(float*) (inst + 0x1a4)) * speed) *
-				                          g_6629bc;
+				                          flt_1_7;
 				return;
 			}
 			*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) *
 			                            *(float*) (inst + 0x1a4)) * speed) *
-			                          g_6629b8;
+			                          flt_1_9;
 			return;
 		}
 		if (cell != 0xb && cell != 6) {
@@ -220,21 +220,21 @@ void __cdecl ch_WalkOnPath(char* obj)
 		}
 		*(float*) (anim + 0x60) = ((*(float*) (inst + 0x1a0) *
 		                            *(float*) (inst + 0x1a4)) * speed) *
-		                          g_6629b0;
+		                          flt_2_5;
 	}
 #undef CH_WALK_MODEL_FIELD
 #if defined(REBREW_GOLD)
 #undef ch_UpdateTime
 #undef d3_CurrentContextIndex
-#undef g_6629c8
-#undef g_6629c0
-#undef g_6629bc
-#undef g_6629b8
+#undef dbl_1_0_alt
+#undef flt_0_7
+#undef flt_1_7
+#undef flt_1_9
 #undef g_6629b4
-#undef g_6629b0
-#undef g_675308
-#undef g_675504
-#undef g_6753fc
+#undef flt_2_5
+#undef ch_GameWalkSpeedScale
+#undef str_s_s_4
+#undef str_bewegung_gehen
 #endif
 }
 char ch_SceneDebugSwitch = 0;

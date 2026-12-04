@@ -1,8 +1,8 @@
-extern char g_7e2a80[];
+extern char main_WindowMsg[];
 typedef void* HWND;
 
-extern HWND g_774940;
-extern int g_77496c;
+extern HWND main_GameWindow;
+extern int main_QuitRequested;
 
 
 
@@ -15,12 +15,12 @@ __declspec(dllimport) int __stdcall DispatchMessageA(void*);
 /* ADDRESS: GOLDDE 0x0051df40 */
 int __cdecl main_PumpWindowMessages(void)
 {
-	while (PeekMessageA(g_7e2a80, g_774940, 0, 0, 0) != 0) {
-		if (GetMessageA(g_7e2a80, g_774940, 0, 0) == 0) {
-			g_77496c = 1;
+	while (PeekMessageA(main_WindowMsg, main_GameWindow, 0, 0, 0) != 0) {
+		if (GetMessageA(main_WindowMsg, main_GameWindow, 0, 0) == 0) {
+			main_QuitRequested = 1;
 		} else {
-			TranslateMessage(g_7e2a80);
-			DispatchMessageA(g_7e2a80);
+			TranslateMessage(main_WindowMsg);
+			DispatchMessageA(main_WindowMsg);
 		}
 	}
 	return 1;

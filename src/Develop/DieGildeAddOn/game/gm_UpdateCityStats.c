@@ -15,7 +15,7 @@ typedef struct
 
 extern Blob14 gm_LastCityPopTime;
 extern pos14_7f4c00 gm_GameTime;
-extern float g_773d54, g_99ec14;
+extern float gm_PrevCityPopulation, gm_CityPopulationSlope;
 
 #pragma intrinsic(memcpy)
 
@@ -31,15 +31,15 @@ int __cdecl gm_UpdateCityStats(void)
 	v = gm_GetCityStatsSummary((char*) buf);
 	if (gm_CityPopulation == 0.0f) {
 		memcpy(gm_CityStatsBuffer, buf, 40);
-		d = ((double) v + 1.0) * g_773d54;
+		d = ((double) v + 1.0) * gm_PrevCityPopulation;
 		gm_TargetCityPopulation = d;
 		gm_CityPopulation = (d * 0.95);
 	} else {
 		memcpy(gm_CityStatsBuffer, buf, 40);
-		d = ((double) v + 1.0) * g_773d54;
-		gm_TargetCityPopulation = ((d - gm_TargetCityPopulation) * g_6628cc + gm_TargetCityPopulation);
+		d = ((double) v + 1.0) * gm_PrevCityPopulation;
+		gm_TargetCityPopulation = ((d - gm_TargetCityPopulation) * flt_0_5 + gm_TargetCityPopulation);
 	}
 	gm_LastCityPopTime = *(Blob14*) &gm_GameTime;
-	g_99ec14 = (gm_TargetCityPopulation - gm_CityPopulation) * 0.0007336182331406322;
+	gm_CityPopulationSlope = (gm_TargetCityPopulation - gm_CityPopulation) * 0.0007336182331406322;
 	return gm_TargetCityPopulation;
 }

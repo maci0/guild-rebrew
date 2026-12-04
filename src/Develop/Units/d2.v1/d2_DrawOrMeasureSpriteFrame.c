@@ -3,11 +3,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-extern int g_00f8a630; /* 0x00f8a630 */
-extern int g_005fed64; /* 0x005fed64 */
-extern short g_006f044c; /* 0x006f044c */
-extern short g_006f044e; /* 0x006f044e */
-extern char g_005feea8[]; /* 0x005feea8 */
+extern int shp_SuppressDraw; /* 0x00f8a630 */
+extern int d2_RenderSurfaceWidth; /* 0x005fed64 */
+extern short d2_LastDrawnShapeWidth; /* 0x006f044c */
+extern short d2_LastDrawnShapeHeight; /* 0x006f044e */
+extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[]; /* 0x005feea8 */
 
 int __cdecl d2_DrawScaledRemappedRleSprite(int x, int y, char* surface, char* e, int s);
 int __cdecl d2_DrawScaledRleSprite(int x, int y, char* surface, char* e, int s);
@@ -25,13 +25,13 @@ int __cdecl d2_DrawOrMeasureSpriteFrame(int x, int y, char* context, char* h, un
 		return 0;
 	}
 	if (idx > *(unsigned short*) (h + 0x2a)) {
-		sprintf(buf, g_005feea8, h + 0xa);
+		sprintf(buf, str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank, h + 0xa);
 		return 0;
 	}
 	e = h + *(int*) (h + idx * 4 + 0x45);
-	if (g_00f8a630 == 0) {
-		save = g_005fed64;
-		g_005fed64 = *(int*) (context + 0x10);
+	if (shp_SuppressDraw == 0) {
+		save = d2_RenderSurfaceWidth;
+		d2_RenderSurfaceWidth = *(int*) (context + 0x10);
 		switch (*(unsigned char*) (e + 0xc)) {
 		case 0:
 			return 0;
@@ -47,10 +47,10 @@ int __cdecl d2_DrawOrMeasureSpriteFrame(int x, int y, char* context, char* h, un
 		case 2:
 			return r;
 		}
-		g_005fed64 = save;
+		d2_RenderSurfaceWidth = save;
 	}
 	s = abs(scale);
-	g_006f044c = *(unsigned short*) (e + 6) / s;
-	g_006f044e = *(unsigned short*) (e + 0xa) / s;
+	d2_LastDrawnShapeWidth = *(unsigned short*) (e + 6) / s;
+	d2_LastDrawnShapeHeight = *(unsigned short*) (e + 0xa) / s;
 	return r;
 }

@@ -14,9 +14,9 @@ HEAD_SET* __cdecl gm_PickRandomWorkerHeadSet(void)
 {
 	switch (gm_RandomMod(4)) {
 	case 0:
-		return &g_690648[gm_RandomMod(0x19)];
+		return &gm_WorkerMaleHeadSets[gm_RandomMod(0x19)];
 	case 1:
-		return &g_690f98[gm_RandomMod(5)];
+		return &gm_WorkerFemaleHeadSets[gm_RandomMod(5)];
 	case 2:
 		return &gm_MaleHeadSets[gm_RandomMod(0x46)];
 	case 3:

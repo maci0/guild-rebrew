@@ -5,8 +5,8 @@
 #include "Develop/Units/vfs/vfs.h"
 void __cdecl m_ShutdownAllocator(void);
 
-extern short g_00fb9070;
-extern short g_00fb9072;
+extern short d2_ScreenHeight;
+extern short d2_ViewportWidth;
 /* ADDRESS: GOLDDE 0x0051ff90 */
 /* ADDRESS: GOLD 0x00531c80 */
 void __cdecl main_ShutdownClientSubsystems(void)
@@ -163,8 +163,8 @@ int __cdecl main_InitGraphicsAndUi(int mode)
     sprintf(text, (char*)0x6249e8, (char*)0x5f8ad0);
     if (!d2_Open(*(int*)0x6f2588, *(int*)0x62d7d0, *(int*)0x62d7d4, (char*)0x624698, text)) return 0;
     *(int*)0xf8eee0 = *(int*)0x6f2588;
-    *(int*)0x5f3238 = g_00fb9072 - 8;
-    *(int*)0x5f323c = g_00fb9070;
+    *(int*)0x5f3238 = d2_ViewportWidth - 8;
+    *(int*)0x5f323c = d2_ScreenHeight;
     d2_InitOverlayState();
     main_DrainWindowMessages();
     return 1;

@@ -10,15 +10,15 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern float flt_1_0;
-extern float g_664154;
+extern float flt_32_0;
 
 
 extern int lpGebaeudePROT;
-extern char g_6a6560[];
-extern char g_6a654c[];
-extern char g_6a6538[];
+extern char str_Sabotage[];
+extern char str_NACHRICHTEN_HS_18[];
+extern char str_NACHRICHTEN_HS_17[];
 extern char ch_PickupAnimName[];
-extern char g_677640[];
+extern char str_Explosion[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 int __cdecl cm_GetCommandResult(int);
@@ -117,7 +117,7 @@ void __cdecl he_RunSabotage(void *action)
 				((HE_ACTION_RECORD*) p)->f_70 = -1;
 				return;
 			}
-			((HE_ACTION_RECORD*) p)->f_c8.s32 = ch_StartMovement(((HE_ACTION_RECORD*) p)->f_c4.s32, *(int *)(r + 1), -1, 0, 1, g_6a6560);
+			((HE_ACTION_RECORD*) p)->f_c8.s32 = ch_StartMovement(((HE_ACTION_RECORD*) p)->f_c4.s32, *(int *)(r + 1), -1, 0, 1, str_Sabotage);
 			((HE_ACTION_RECORD*) p)->f_70 = ((HE_ACTION_RECORD*) p)->f_70 + 1;
 			return;
 		}
@@ -162,7 +162,7 @@ void __cdecl he_RunSabotage(void *action)
 				return;
 			}
 			cm_RequestPlayAnimation(((HE_ACTION_RECORD*) p)->f_c4.s32, ch_PickupAnimName, 1);
-			ch_StartMovement(((HE_ACTION_RECORD*) p)->f_c4.s32, ((HE_ACTION_RECORD*) p)->f_10, -1, 0, 1, g_6a6560);
+			ch_StartMovement(((HE_ACTION_RECORD*) p)->f_c4.s32, ((HE_ACTION_RECORD*) p)->f_10, -1, 0, 1, str_Sabotage);
 			((HE_ACTION_RECORD*) p)->f_70 = ((HE_ACTION_RECORD*) p)->f_70 + 1;
 			return;
 		}
@@ -200,7 +200,7 @@ void __cdecl he_RunSabotage(void *action)
 				gm_AddTime((p + 0x52), 0, 6, 0);
 				return;
 			}
-			ch_StartMovement(((HE_ACTION_RECORD*) p)->f_c4.s32, ((HE_ACTION_RECORD*) p)->f_10, -1, 0, 1, g_6a6560);
+			ch_StartMovement(((HE_ACTION_RECORD*) p)->f_c4.s32, ((HE_ACTION_RECORD*) p)->f_10, -1, 0, 1, str_Sabotage);
 			*(MSGCOLOR *)(p + 0x52) = *(MSGCOLOR *)&gm_GameTime;
 			gm_AddTime((p + 0x52), 0, 4, 0);
 			((HE_ACTION_RECORD*) p)->f_70 = 6;
@@ -235,7 +235,7 @@ void __cdecl he_RunSabotage(void *action)
 					cm_RequestCopyEntityData(recB->entity_id.s32, recA->entity_id.s32, -0x19, 1);
 				else {
 					io_FormatTextBuffer(text, 0x1736, r);
-					he_MessageBoxQuickjump(recA->entity_id.s32, -1, text, 0, 0x5f0, *(int *)(r + 1), -1, 0, g_6a654c);
+					he_MessageBoxQuickjump(recA->entity_id.s32, -1, text, 0, 0x5f0, *(int *)(r + 1), -1, 0, str_NACHRICHTEN_HS_18);
 				}
 				gm_TryRecordCrime(0x18, 1,
 					*(int *)((unsigned char*)&((ENTITY_RECORD*)ADDR_7F4CA0)[((HE_ACTION_RECORD*) p)->house] + 4),
@@ -268,7 +268,7 @@ void __cdecl he_RunSabotage(void *action)
 				}
 				if (recA->entity_state.u8 == 6 || recA->entity_state.u8 == 7) {
 					io_FormatTextBuffer(text, 0x1011, r);
-					he_PostEntityMessage(recA->entity_id.s32, -1, text, 0, 0x5fb, g_6a6538);
+					he_PostEntityMessage(recA->entity_id.s32, -1, text, 0, 0x5fb, str_NACHRICHTEN_HS_17);
 				}
 			label_561b4d:
 				((HE_ACTION_RECORD*) p)->f_70 = ((HE_ACTION_RECORD*) p)->f_70 + 1;
@@ -321,7 +321,7 @@ void __cdecl he_RunSabotage(void *action)
 				return;
 			}
 			if (p[0xc2] == 0 && d3_CurrentContextIndex == 0) {
-				n = sb_PrepareVoice(0, g_677640);
+				n = sb_PrepareVoice(0, str_Explosion);
 				if (n != 0)
 					d3snd_PlayObjectSound(n, *(int *)(r + 0x61), 0x6b, 0x463ea000);
 				v24 = 3.0f;

@@ -1,16 +1,16 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 extern char g_773d70[];
-extern char g_7e2480[];
+extern char ls_CurrentSaveTitle[];
 extern int gm_NextEntityId;
-extern int g_7749d0;
+extern int he_NextEventSerial;
 extern char gm_GameTime[];
 extern char gm_ActiveTownIndex[];
 extern char gm_CityEntity[];
 extern int g_773d68;
-extern int g_773d6c;
+extern int gm_CurrentHumanFamilyCount;
 extern int g_773d7c;
-extern int g_100dc00;
+extern int ai_NextTurnEntityIndex;
 #include <string.h>
 #include "Develop/Units/vfs/vfs.h"
 
@@ -40,21 +40,21 @@ int __cdecl ls_SaveGame(char* name, char* slot, int flags)
 	stream = vfs_Tfopen(name, "wb", vfs_RootDir);
 	if (stream == 0)
 		return 0;
-	strcpy((char*) &g_7e2480, slot);
+	strcpy((char*) &ls_CurrentSaveTitle, slot);
 	ls_PrepareSavedSceneRefs();
 	if (ls_WriteSaveHeader(stream, flags) == 0) {
 		goto failure;
 	}
 	vfs_fwrite((void*) &gm_NextEntityId, 4, 1, stream);
-	vfs_fwrite((void*) &g_7749d0, 4, 1, stream);
+	vfs_fwrite((void*) &he_NextEventSerial, 4, 1, stream);
 	vfs_fwrite((void*) &gm_GameTime, 0xe, 1, stream);
 	vfs_fwrite((void*) &gm_ActiveTownIndex, 1, 1, stream);
 	vfs_fwrite(*(char**) &gm_CityEntity + 4, 4, 1, stream);
 	vfs_fwrite((void*) &g_773d68, 4, 1, stream);
-	vfs_fwrite((void*) &g_773d6c, 4, 1, stream);
+	vfs_fwrite((void*) &gm_CurrentHumanFamilyCount, 4, 1, stream);
 	vfs_fwrite((void*) &g_773d70, 4, 1, stream);
 	vfs_fwrite((void*) &g_773d7c, 4, 1, stream);
-	vfs_fwrite((void*) &g_100dc00, 0x18, 1, stream);
+	vfs_fwrite((void*) &ai_NextTurnEntityIndex, 0x18, 1, stream);
 	vfs_fwrite((void*) &cut_NextCutsceneId, 4, 1, stream);
 	vfs_fwrite((void*) &cm_LastCrimeId, 4, 1, stream);
 	if (ls_fio_SaveObjekteINST(stream) == 0) {

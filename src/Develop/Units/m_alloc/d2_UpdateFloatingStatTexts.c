@@ -12,7 +12,7 @@ typedef struct
 } Timer14;
 // SIZE 0x14
 
-extern Timer14 g_9b4900[16];
+extern Timer14 d3_ActionTimers[16];
 
 char __cdecl d3_GetObjectScreenRect(void*, int*);
 void __cdecl d2_PositionControl(int x, int y, int slot);
@@ -30,39 +30,39 @@ void __cdecl d2_UpdateFloatingStatTexts(void)
 	char* owner;
 
 	for (i = 0; i < 16; i++) {
-		if (g_9b4900[i].ticks == 0) {
+		if (d3_ActionTimers[i].ticks == 0) {
 			continue;
 		}
-		owner = g_9b4900[i].owner;
+		owner = d3_ActionTimers[i].owner;
 		if (!d3_GetObjectScreenRect((void*) *(int*) (*(char**) (owner + 0x184) + 0x34), r)) {
-			if (g_9b4900[i].handle != -1) {
-				d2_SetSlotVisibility(g_9b4900[i].handle, 0);
+			if (d3_ActionTimers[i].handle != -1) {
+				d2_SetSlotVisibility(d3_ActionTimers[i].handle, 0);
 			}
 			return;
 		}
 		px = r[0] + 0x10;
 		py = r[1] - 0x30;
-		if (g_9b4900[i].handle == -1) {
-			if (g_9b4900[i].arg == 1) {
-				sprintf(buf, "%c-%i%c", 0x5c, g_9b4900[i].ticks, 0x5d);
-			} else if (g_9b4900[i].arg == 2) {
-				sprintf(buf, "%c-%i%c", 0x5e, g_9b4900[i].ticks, 0x5f);
+		if (d3_ActionTimers[i].handle == -1) {
+			if (d3_ActionTimers[i].arg == 1) {
+				sprintf(buf, "%c-%i%c", 0x5c, d3_ActionTimers[i].ticks, 0x5d);
+			} else if (d3_ActionTimers[i].arg == 2) {
+				sprintf(buf, "%c-%i%c", 0x5e, d3_ActionTimers[i].ticks, 0x5f);
 			} else {
-				sprintf(buf, "%i", g_9b4900[i].ticks);
+				sprintf(buf, "%i", d3_ActionTimers[i].ticks);
 			}
-			g_9b4900[i].handle = d2_CreateShowTxtElement(px, ((float) py + g_9b4900[i].speed), buf);
+			d3_ActionTimers[i].handle = d2_CreateShowTxtElement(px, ((float) py + d3_ActionTimers[i].speed), buf);
 		} else {
-			d2_PositionControl(px, ((float) py + g_9b4900[i].speed), g_9b4900[i].handle);
+			d2_PositionControl(px, ((float) py + d3_ActionTimers[i].speed), d3_ActionTimers[i].handle);
 		}
-		if (g_9b4900[i].handle != -1) {
-			d2_SetSlotVisibility(g_9b4900[i].handle, 1);
+		if (d3_ActionTimers[i].handle != -1) {
+			d2_SetSlotVisibility(d3_ActionTimers[i].handle, 1);
 		}
-		g_9b4900[i].speed = g_9b4900[i].speed - 0.5;
-		if (g_9b4900[i].speed <= 0.0f) {
-			d2_DestroyElement(g_9b4900[i].handle);
-			g_9b4900[i].ticks = 0;
-			g_9b4900[i].handle = -1;
-			g_9b4900[i].owner = 0;
+		d3_ActionTimers[i].speed = d3_ActionTimers[i].speed - 0.5;
+		if (d3_ActionTimers[i].speed <= 0.0f) {
+			d2_DestroyElement(d3_ActionTimers[i].handle);
+			d3_ActionTimers[i].ticks = 0;
+			d3_ActionTimers[i].handle = -1;
+			d3_ActionTimers[i].owner = 0;
 		}
 	}
 }

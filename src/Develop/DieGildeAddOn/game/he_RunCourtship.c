@@ -11,7 +11,7 @@ extern char gm_EntityIdField[];
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
-extern char g_6a5a48[];
+extern char str_werbung[];
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl cm_GetCommandStatus(int);
@@ -167,7 +167,7 @@ void __cdecl he_RunCourtship(char* e)
 		cm_SendSetHE(0, e);
 		return;
 	case 1:
-		cm_SendLogAction(g_6a5a48);
+		cm_SendLogAction(str_werbung);
 		cm_BeginPacketFieldDelta(b, b->entity_id.s32);
 		cm_AppendPacketFieldDelta(4, 1, 0x5c, ((unsigned char *) a) + 4);
 		cm_AppendPacketFieldDelta(2, 1, 0x50, ((unsigned char *) a) + 0x50);
@@ -177,7 +177,7 @@ void __cdecl he_RunCourtship(char* e)
 		cm_RequestChangeAttribute();
 		cm_RequestChangeBits(b->entity_id.s32, 0x1c8, 4, 0x40000, 0);
 		cm_RequestChangeBits(a->entity_id.s32, 0x1c8, 4, 0x40000, 0);
-		cm_SendTraceEnd(g_6a5a48);
+		cm_SendTraceEnd(str_werbung);
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 1, 0);
 		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(5, e);

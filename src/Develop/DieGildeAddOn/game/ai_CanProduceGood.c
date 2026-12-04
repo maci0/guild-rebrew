@@ -8,7 +8,7 @@
 
 #include "Develop/DieGildeAddOn/game/production_goods.h"
 
-extern int g_86805c;
+extern int gm_ItemSupplierCount;
 
 int __cdecl ai_CanProduceGood(char* bld, int* goodsPlan, int directOnly);
 
@@ -64,9 +64,9 @@ int __cdecl ai_CanProduceGood(char* bld, int* goodsPlan, int directOnly)
 					found = 0;
 					idx = 0;
 					i = 0x26;
-					rec = g_868c40;
+					rec = ai_SupplyCandidates;
 					do {
-						if (idx >= g_86805c) {
+						if (idx >= gm_ItemSupplierCount) {
 							return 0;
 						}
 						if (rec->entity != *(char**) (bld + 0x16c)

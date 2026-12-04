@@ -12,7 +12,7 @@ void __cdecl d2_ApplyElementEnabled(int id, int flag);
 void __cdecl d2_MoveElement(short x, short y, int id);
 
 #define SCROLL_WINDOW(win) (&((D2_SCROLL_STEP_WIN*) 0xf8f120)[win])
-#define SCROLL_ELEMENTS ((D2_SCROLL_STEP_ENT*) g_00f8f080)
+#define SCROLL_ELEMENTS ((D2_SCROLL_STEP_ENT*) d2_Controls)
 #define SCROLL_X(w) ((w)->scroll)
 #define SCROLL_PREVIOUS_X(w) (*(int*) ((char*) (w) + 0x24c))
 #define SCROLL_VX(w) (*(int*) ((char*) (w) + 0x250))
@@ -140,7 +140,7 @@ y_axis:
 	if (slot != -1) {
 		pos = d2_GetControlValue(slot);
 		if (*((unsigned char*) &SCROLL_ELEMENTS[slot] + 0x88) & 1) {
-			SCROLL_X(w) = ((double) (w->limit - w->height) * (100 - pos) * g_662910);
+			SCROLL_X(w) = ((double) (w->limit - w->height) * (100 - pos) * flt_0_01);
 		}
 		if (w->limit < w->height) {
 			d2_ApplyElementEnabled(slot, 0);

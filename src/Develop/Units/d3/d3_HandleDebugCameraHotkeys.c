@@ -3,7 +3,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 void __cdecl d3_ClearAuxSlotState(void);
-extern char io_LastKeyScancode; extern unsigned char g_1040600; extern char* d3_ObjectListHead;
+extern char io_LastKeyScancode; extern unsigned char d3_ShadowRenderEnabled; extern char* d3_ObjectListHead;
 int __cdecl d3_SetFogEnabled(int enable);
 void *__cdecl d3_NextVisibleSceneNode(void *node);
 int __cdecl d3_TraverseSceneObjects(int a, int b, int c, const char *s);
@@ -64,12 +64,12 @@ char __cdecl d3_HandleDebugCameraHotkeys(void)
 			return 0;
 		case 0x1f:
 			if (flags[0] & 0x1c) {
-				if (g_1040600)
+				if (d3_ShadowRenderEnabled)
 					flags[0] &= 0xe3;
 				else
-					g_1040600 = 1;
+					d3_ShadowRenderEnabled = 1;
 			} else {
-				g_1040600 = 0;
+				d3_ShadowRenderEnabled = 0;
 				flags[0] = (flags[0] & 0xe7) | 4;
 			}
 			d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1ff,

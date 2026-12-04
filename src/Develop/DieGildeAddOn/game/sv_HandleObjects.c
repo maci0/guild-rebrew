@@ -5,44 +5,44 @@
 extern char* d2_SelectedPerson;
 extern char* sv_ClickedObjekt;
 extern char* d2_HoveredSceneObject;
-extern char* g_7746a8;
+extern char* d2_ActiveCameraSceneObject;
 extern char* sv_HoveredObjekt;
 extern char* sv_HoveredBuilding;
 extern char* sv_HoveredCharacter;
-extern int g_7746b8;
+extern int sv_SelectedInteriorItem;
 extern int sv_HoveredInteriorItem;
 extern char* d3_FocusedEntityObject;
 extern char* d2_VisitedBuilding;
 extern char* d2_InteriorBuilding;
 extern char* sv_SelectedBuilding;
-extern int g_7746f0;
-extern char g_7746f4;
-extern unsigned short* g_7e431c;
-extern char* g_7e4320;
-extern int g_7e4318;
+extern int sv_SelectedPersonCount;
+extern char sv_SelectionGuardFlag;
+extern unsigned short* sv_SelectedObjekt;
+extern char* sv_ActiveSceneCharacter;
+extern int he_StreifeTargetGroup;
 extern int d2_InsideBuildingActive;
 extern char* d2_EnteredBuildingEntity;
 extern char* d2_EnteredBuildingObjekt;
-extern char g_7e2714[];
+extern char d2_EnteredBuildingObjektName[];
 extern char* d2_SelectedItem;
 extern char* d2_SelectedBuilding;
-extern int g_14ce8cc;
+extern int io_LeftButtonClicked;
 extern short io_ActiveCursorX;
-extern int g_6a3764;
-extern int g_6a376c;
-extern int g_6a3768;
-extern int g_6a3770;
-extern int g_67d8d4;
+extern int d3_ViewportLeft_2;
+extern int d3_ViewportRight_2;
+extern int d3_ViewportTop_2;
+extern int d3_ViewportBottom_2;
+extern int sv_ActiveSceneDialogId;
 extern char* lpObjektePROT;
-extern char* g_77479c;
-extern int g_774650;
-extern int g_77465c;
+extern char* sv_SelectedCharacter;
+extern int main_FrameLoopDepth;
+extern int d2_CameraUiFrameLoopDepth;
 extern int g_6b5c48;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char gm_EntitySlotTable[];
 extern char s_6a3004[];
 extern char s_6a301c[];
-extern int g_6a256c;
+extern int d3_CameraAnimDuration;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char* __cdecl d3_FindSceneObject(int, int, int, char*);
 extern int __cdecl gm_GetEntityUiFlags(int, int, int, void*);
@@ -71,11 +71,11 @@ void __cdecl sv_HandleObjects(void)
 
 	match = 0;
 	p = 0;
-	g_7e4318 = 0;
-	g_7e431c = 0;
+	he_StreifeTargetGroup = 0;
+	sv_SelectedObjekt = 0;
 	sv_ClickedObjekt = 0;
-	g_7e4320 = 0;
-	g_7746b8 = 0;
+	sv_ActiveSceneCharacter = 0;
+	sv_SelectedInteriorItem = 0;
 	created = 0;
 	list = 0;
 	if (d2_SelectedPerson != 0 && d2_SelectedPerson[0x188] == 0) {
@@ -102,8 +102,8 @@ void __cdecl sv_HandleObjects(void)
 		goto L6cd;
 	}
 L66a:
-	if (g_7e2714[0] != 0) {
-		p = d3_FindSceneObject(0, 0x60, 0, g_7e2714);
+	if (d2_EnteredBuildingObjektName[0] != 0) {
+		p = d3_FindSceneObject(0, 0x60, 0, d2_EnteredBuildingObjektName);
 		if (p != 0) {
 			selected = p;
 			d2_HoveredSceneObject = p;
@@ -111,7 +111,7 @@ L66a:
 			d2_InsideBuildingActive = 0;
 			goto L6d3;
 		}
-		sprintf(buf, s_6a301c, g_7e2714);
+		sprintf(buf, s_6a301c, d2_EnteredBuildingObjektName);
 	}
 	selected = d2_HoveredSceneObject;
 	d2_InsideBuildingActive = 0;
@@ -125,8 +125,8 @@ L6d3:
 	if (d2_EnteredBuildingObjekt != 0 && *(short*) d2_EnteredBuildingObjekt != 0xfd) {
 		goto L744;
 	}
-	if (g_7e2714[0] != 0) {
-		p = d3_FindSceneObject(0, 0x60, 0, g_7e2714);
+	if (d2_EnteredBuildingObjektName[0] != 0) {
+		p = d3_FindSceneObject(0, 0x60, 0, d2_EnteredBuildingObjektName);
 		if (p != 0) {
 			selected = p;
 			created = 1;
@@ -134,15 +134,15 @@ L6d3:
 			d2_InsideBuildingActive = 0;
 			goto L744;
 		}
-		sprintf(buf, s_6a301c, g_7e2714);
+		sprintf(buf, s_6a301c, d2_EnteredBuildingObjektName);
 		selected = d2_HoveredSceneObject;
 	}
 	d2_InsideBuildingActive = 0;
 L744:
-	if (g_14ce8cc == 0 || d3_ActiveCameraAnimation != 0
-	    || io_ActiveCursorX <= g_6a3764 || io_ActiveCursorX >= g_6a376c
-	    || io_ActiveCursorY <= g_6a3768 || io_ActiveCursorY >= g_6a3770
-	    || d2_HoveredWindow != -1 || g_67d8d4 != -1) {
+	if (io_LeftButtonClicked == 0 || d3_ActiveCameraAnimation != 0
+	    || io_ActiveCursorX <= d3_ViewportLeft_2 || io_ActiveCursorX >= d3_ViewportRight_2
+	    || io_ActiveCursorY <= d3_ViewportTop_2 || io_ActiveCursorY >= d3_ViewportBottom_2
+	    || d2_HoveredWindow != -1 || sv_ActiveSceneDialogId != -1) {
 		if (created == 0) {
 			return;
 		}
@@ -161,14 +161,14 @@ L744:
 	} else {
 		match = 1;
 	}
-	g_7e4318 = (int) sv_HoveredBuilding;
-	g_7e431c = (unsigned short*) sv_HoveredObjekt;
-	g_7e4320 = sv_HoveredCharacter;
-	g_7746b8 = sv_HoveredInteriorItem;
+	he_StreifeTargetGroup = (int) sv_HoveredBuilding;
+	sv_SelectedObjekt = (unsigned short*) sv_HoveredObjekt;
+	sv_ActiveSceneCharacter = sv_HoveredCharacter;
+	sv_SelectedInteriorItem = sv_HoveredInteriorItem;
 	sv_ClickedObjekt = selected;
 	if ((*(unsigned char*) (selected + 0x214) & 0x40) != 0 && match == 0) {
-		d3_AnimateCameraToNode(selected, g_6a256c);
-		g_7746a8 = d2_HoveredSceneObject;
+		d3_AnimateCameraToNode(selected, d3_CameraAnimDuration);
+		d2_ActiveCameraSceneObject = d2_HoveredSceneObject;
 		selected = d2_HoveredSceneObject;
 		if (selected != 0) {
 			p = *(char**) (selected + 0x1d4);
@@ -177,10 +177,10 @@ L744:
 				selected = d2_HoveredSceneObject;
 			}
 		}
-		g_77465c = g_774650;
+		d2_CameraUiFrameLoopDepth = main_FrameLoopDepth;
 		list = sv_HoveredObjekt;
 	}
-	g_77479c = selected;
+	sv_SelectedCharacter = selected;
 	if (sv_HoveredCharacter != 0 && sv_HoveredCharacter[8] != 0) {
 		r = gm_GetEntityUiFlags(gm_LocalPlayerSlot, 0, 0, sv_HoveredCharacter);
 		sv_ClearObjectSelection();
@@ -189,7 +189,7 @@ L744:
 		    && (p[0x165] != 0x1c || (*(unsigned char*) (p + 0x1b4) & 1) == 0)) {
 			d2_SelectedPerson = p;
 			*(char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) p].unk_17c[12] = 1;
-			g_7746f0 = 1;
+			sv_SelectedPersonCount = 1;
 			g_6b5c48 = *(int*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) p].unk_17c[8];
 			d3snd_PlayObjectClickSound(p);
 			p = sv_HoveredCharacter;
@@ -198,7 +198,7 @@ L744:
 		selected = d2_HoveredSceneObject;
 		list = sv_HoveredObjekt;
 	}
-	if (g_7746f0 == 0 && g_7746f4 == 0 && sv_HoveredBuilding != 0 && d2_SelectedItem == 0) {
+	if (sv_SelectedPersonCount == 0 && sv_SelectionGuardFlag == 0 && sv_HoveredBuilding != 0 && d2_SelectedItem == 0) {
 		d3_FocusedEntityObject = selected;
 	}
 	d2_SelectedBuilding = sv_HoveredBuilding;
@@ -212,7 +212,7 @@ L744:
 				sv_ClearObjectSelection();
 			}
 		}
-	} else if (g_7746f4 == 0) {
+	} else if (sv_SelectionGuardFlag == 0) {
 		sv_ResetSelectionState();
 	}
 }

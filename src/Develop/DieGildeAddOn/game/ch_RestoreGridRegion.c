@@ -12,12 +12,12 @@ typedef struct {
 } Grid;
 
 extern char tp_ch_PathGrid[];
-extern int g_14d1f40[];
-extern int g_1511f40[];
-extern int g_675320;
-extern int g_675324;
-extern int g_6b5c4c;
-extern int g_6b5c50;
+extern int ch_GridBackupLayerA[];
+extern int ch_GridBackupLayerB[];
+extern int ch_DirtyGridMinX;
+extern int ch_DirtyGridMinY;
+extern int ch_DirtyGridMaxX;
+extern int ch_DirtyGridMaxY;
 
 /* ADDRESS: GOLDDE 0x00404c00 */
 void __cdecl ch_RestoreGridRegion(Grid* m)
@@ -27,27 +27,27 @@ void __cdecl ch_RestoreGridRegion(Grid* m)
 	int j;
 
 	if ((*(Grid**)tp_ch_PathGrid) == m) {
-		dst = g_14d1f40;
+		dst = ch_GridBackupLayerA;
 	} else if (*(Grid**) (((char*)d3_ActiveScene) + 0xb0) == m) {
-		dst = g_1511f40;
+		dst = ch_GridBackupLayerB;
 	} else {
 		return;
 	}
-	g_675320 = g_675320 < 0 ? 0 : g_675320;
-	if (m->n < g_6b5c4c) {
-		g_6b5c4c = m->n;
+	ch_DirtyGridMinX = ch_DirtyGridMinX < 0 ? 0 : ch_DirtyGridMinX;
+	if (m->n < ch_DirtyGridMaxX) {
+		ch_DirtyGridMaxX = m->n;
 	}
-	g_675324 = g_675324 < 0 ? 0 : g_675324;
-	if (m->n < g_6b5c50) {
-		g_6b5c50 = m->n;
+	ch_DirtyGridMinY = ch_DirtyGridMinY < 0 ? 0 : ch_DirtyGridMinY;
+	if (m->n < ch_DirtyGridMaxY) {
+		ch_DirtyGridMaxY = m->n;
 	}
-	for (i = g_675320; i < g_6b5c4c; i++) {
-		for (j = g_675324; j < g_6b5c50; j++) {
+	for (i = ch_DirtyGridMinX; i < ch_DirtyGridMaxX; i++) {
+		for (j = ch_DirtyGridMinY; j < ch_DirtyGridMaxY; j++) {
 			m->cells[m->n * j + i].v = dst[m->n * j + i];
 		}
 	}
-	g_675320 = m->n;
-	g_6b5c4c = 0;
-	g_675324 = m->n;
-	g_6b5c50 = 0;
+	ch_DirtyGridMinX = m->n;
+	ch_DirtyGridMaxX = 0;
+	ch_DirtyGridMinY = m->n;
+	ch_DirtyGridMaxY = 0;
 }

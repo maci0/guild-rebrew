@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-extern char g_6813dc[];
+extern char str_katze_KATZE[];
 
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 void __cdecl ch_CreateAction(char*, int, int);
@@ -14,7 +14,7 @@ void __cdecl gm_SpawnAmbientCat(AMBIENT_ANIMAL_SLOT* s)
 
 	if (gm_PickRandomBuildingPoint(v) == 0)
 		return;
-	s->objekt = ch_CreateAtPosition(g_6813dc, v);
+	s->objekt = ch_CreateAtPosition(str_katze_KATZE, v);
 	if (s->objekt == 0)
 		return;
 	*(float*) (s->objekt + 0x1a0) = 1.0f;

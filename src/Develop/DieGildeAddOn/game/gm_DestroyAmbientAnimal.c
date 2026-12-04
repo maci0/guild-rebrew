@@ -7,7 +7,7 @@
 
 
 
-extern int g_7728e4;
+extern int gm_ActiveAmbientAnimalCount;
 
 void __cdecl ch_DestroyCharacter(char*);
 
@@ -19,5 +19,5 @@ void __cdecl gm_DestroyAmbientAnimal(AMBIENT_ANIMAL_SLOT* s)
 {
 	ch_DestroyCharacter(s->objekt);
 	memset(s, 0, sizeof(*s));
-	g_7728e4--;
+	gm_ActiveAmbientAnimalCount--;
 }

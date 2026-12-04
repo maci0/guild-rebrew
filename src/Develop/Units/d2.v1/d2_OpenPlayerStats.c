@@ -14,9 +14,9 @@
 #if defined(REBREW_GOLD)
 extern char d2_RadioGroups[];
 #endif
-extern int g_777ca0;
-extern int g_776c90;
-extern int g_775338;
+extern int d2_ScrollbarUpButtonId;
+extern int d2_ScrollbarDownButtonId;
+extern int d2_PlayerStatsBuildingCount;
 extern int d2_DialogCloseRequested;
 int __cdecl d2_TutorialAllowsFlag(int); void __cdecl d2_DispatchTutorialInput(int, int, int, int);
 int __cdecl d2_LoadForm(int, int, char*);
@@ -134,11 +134,11 @@ void __cdecl d2_OpenPlayerStats(void)
 			d2_PopulateInventoryGrid(*(int*) (ADDR_7F4E18 + (*&gm_LocalPlayerSlot) * 0x21c), (char*) ADDR_776AA0, firstWindow, 1, 0);
 		}
 		if (v3 != -1 && *&d2_DialogButtonAction != -1) {
-			for (i = 0; i < g_775338; i++) {
+			for (i = 0; i < d2_PlayerStatsBuildingCount; i++) {
 				if (d2_CurrentElementId == *(int*) (ADDR_778900 + i * 4)) {
 					d2_SetGroupVisibility(vars[0], 0);
 #if defined(REBREW_GOLD)
-					d2_ShowBuildingStatsDetail(*(int*) (&((D2_CONTROL_GOLD*) g_00f8f080)[d2_CurrentElementId].unknown_2e8));
+					d2_ShowBuildingStatsDetail(*(int*) (&((D2_CONTROL_GOLD*) d2_Controls)[d2_CurrentElementId].unknown_2e8));
 #else
 					d2_ShowBuildingStatsDetail(*(int*) (&((D2_CONTROL_TL*) (*(int*) &d2_Controls))[d2_CurrentElementId].associated_object));
 #endif
@@ -152,10 +152,10 @@ void __cdecl d2_OpenPlayerStats(void)
 			if (*&d2_DialogButtonAction != -1) {
 				t1 = d2_GetFormWindow(v4, 3);
 				t2 = d2_GetFormWindow(v4, 2);
-				if (d2_CurrentElementId == g_776c90) {
+				if (d2_CurrentElementId == d2_ScrollbarDownButtonId) {
 					d2_ScrollWindow(0, 0x3e, t1);
 					d2_ScrollWindow(0, 0x3e, t2);
-				} else if (d2_CurrentElementId == g_777ca0) {
+				} else if (d2_CurrentElementId == d2_ScrollbarUpButtonId) {
 					d2_ScrollWindow(0, -0x3e, t1);
 					d2_ScrollWindow(0, -0x3e, t2);
 				}

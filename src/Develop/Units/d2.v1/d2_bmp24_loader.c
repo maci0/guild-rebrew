@@ -29,7 +29,7 @@ typedef struct TexDesc {
 	int rest[0x11];
 } TexDesc;
 
-extern int g_67d920;
+extern int d2_MaxBmpTextureSize;
 
 void* __cdecl d2_CreateSurface(TexDesc* d, int fmt);
 void __cdecl d2_LockSurface(void* t);
@@ -80,7 +80,7 @@ void* __cdecl d2_LoadBmp24Surface(const char* name)
 	d.w = w;
 	d.h = h;
 	d.bpp = 0x18;
-	if (w <= g_67d920 && h <= g_67d920) {
+	if (w <= d2_MaxBmpTextureSize && h <= d2_MaxBmpTextureSize) {
 		t = d2_CreateSurface(&d, 2);
 	} else {
 		t = d2_CreateSurface(&d, 0x22);

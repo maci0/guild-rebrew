@@ -28,7 +28,7 @@ void __cdecl d2_SetFormElementValue(int idx, int slot, int value1, int value2, i
 	D2_CONTROL_TL* e;
 	char* sub;
 
-	w = &((D2_FORM_WINDOW*)d2_Windows)[d2_FormPageWindows[g_772534].i[slot]];
+	w = &((D2_FORM_WINDOW*)d2_Windows)[d2_FormPageWindows[d2_CurrentFormIndex].i[slot]];
 	if (idx > w->i[0x2c / 4]) {
 		return;
 	}

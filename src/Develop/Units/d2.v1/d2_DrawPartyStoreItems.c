@@ -34,7 +34,9 @@ typedef struct Slot {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_empty[];
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern char* g_14b52c0;
 
 Group* __cdecl gm_QueryEntities(int a, int b, int c, ...);
@@ -72,10 +74,10 @@ int __cdecl d2_DrawPartyStoreItems(int x, int y, int mode)
 	n = 0;
 	total = 0;
 	for (k = 0; k < 3; k++) {
-		if (((Party*)g_772eb4)->stores[k] == -1) {
+		if (((Party*)cut_ActiveBattleContext)->stores[k] == -1) {
 			continue;
 		}
-		e = (Item*) gm_QueryEntities(0, 2, 7, 1, ((Party*)g_772eb4)->stores[k]);
+		e = (Item*) gm_QueryEntities(0, 2, 7, 1, ((Party*)cut_ActiveBattleContext)->stores[k]);
 		e = (Item*) gm_QueryEntities(((Group*) e)->first, 1, 0, 0x1dd);
 		e = (Item*) gm_QueryEntities(((Group*) e)->first, 1, 5);
 		for (; e != 0; e = gm_NextEntityQueryMatch()) {

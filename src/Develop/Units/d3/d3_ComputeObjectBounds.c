@@ -1,4 +1,3 @@
-extern char g_6b8014[];
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #ifdef REBREW_GOLD
@@ -21,7 +20,7 @@ char __cdecl d3_ComputeObjectBounds(char* e, float* lo, float* hi)
 	int h;
 
 	if (!d3_HAS_CAMERA_TRANSFORM(e))
-		d3_UpdateObjectCameraTransform(e, *(char**) &g_6b8014, 0);
+		d3_UpdateObjectCameraTransform(e, *(char**) &d3_ActiveCamera, 0);
 	h = *(int*) (e + 0x1ec);
 	q = (float*) d3_ComputeNodeBoundsBox(e, h + 0xf4, (char*) (h + 8));
 	if (q != 0) {

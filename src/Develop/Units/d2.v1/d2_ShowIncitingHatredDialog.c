@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_6a59fc[];
+extern char str_NACHRICHTEN_HS_20[];
 
 #include <string.h>
 
@@ -89,7 +89,7 @@ int __cdecl d2_ShowIncitingHatredDialog(char* actor, char* request)
 		}
 		bsum = gm_CalcPersonWealth(secondEntity->id);
 		bsum = bsum + gm_CalcPersonWealth(firstEntity->id);
-		bv = (bsum * g_6628ac);
+		bv = (bsum * flt_0_02);
 		if (gm_AccumulateTyped2(actor) < bv) {
 			return 0x20;
 		}
@@ -103,11 +103,11 @@ int __cdecl d2_ShowIncitingHatredDialog(char* actor, char* request)
 		cm_RequestModifyHealth(*(int*) (actor + 4), -4);
 		if (firstEntity->type == 6 || firstEntity->type == 7) {
 			io_FormatTextBuffer(buf, 0x1dd3, secondEntity->id, secondEntity->id);
-			he_PostEntityMessage(firstEntity->handle, firstEntity->handle, buf, 0, 0x5fb, (char*) &g_6a59fc);
+			he_PostEntityMessage(firstEntity->handle, firstEntity->handle, buf, 0, 0x5fb, (char*) &str_NACHRICHTEN_HS_20);
 		}
 		if (secondEntity->type == 6 || secondEntity->type == 7) {
 			io_FormatTextBuffer(buf, 0x1dd3, firstEntity->id, firstEntity->id);
-			he_PostEntityMessage(secondEntity->handle, secondEntity->handle, buf, 0, 0x5fb, (char*) &g_6a59fc);
+			he_PostEntityMessage(secondEntity->handle, secondEntity->handle, buf, 0, 0x5fb, (char*) &str_NACHRICHTEN_HS_20);
 		}
 		return 0x10;
 	}
@@ -128,7 +128,7 @@ int __cdecl d2_ShowIncitingHatredDialog(char* actor, char* request)
 	}
 	sum = gm_CalcPersonWealth(secondEntity->id);
 	sum = sum + gm_CalcPersonWealth(firstEntity->id);
-	v = (sum * g_6628ac);
+	v = (sum * flt_0_02);
 	dialog = d2_LoadForm(0, 0, "privillegien\\hass_erzeugen");
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dialog);
@@ -158,12 +158,12 @@ int __cdecl d2_ShowIncitingHatredDialog(char* actor, char* request)
 					if (firstEntity->type == 6 || firstEntity->type == 7) {
 						io_FormatTextBuffer(buf, 0x1dd3, secondEntity->id, secondEntity->id);
 						he_PostEntityMessage(firstEntity->handle, firstEntity->handle, buf,
-							     0, 0x5fb, (char*) &g_6a59fc);
+							     0, 0x5fb, (char*) &str_NACHRICHTEN_HS_20);
 					}
 					if (secondEntity->type == 6 || secondEntity->type == 7) {
 						io_FormatTextBuffer(buf, 0x1dd3, firstEntity->id, firstEntity->id);
 						he_PostEntityMessage(secondEntity->handle, secondEntity->handle, buf,
-							     0, 0x5fb, (char*) &g_6a59fc);
+							     0, 0x5fb, (char*) &str_NACHRICHTEN_HS_20);
 					}
 					d2_DialogCloseRequested = 1;
 					rc = 1;

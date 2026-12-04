@@ -17,10 +17,10 @@ typedef struct
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_77250c;
+extern int d2_ScreenSurface;
 #if defined(REBREW_GOLD)
-extern short g_00fb9070;
-extern short g_00fb9072;
+extern short d2_ScreenHeight;
+extern short d2_ViewportWidth;
 extern int tp_d2_SelectedControl;
 extern int d2_CurrentElementId;
 
@@ -43,23 +43,23 @@ int __cdecl d2_QueryElementResourceSize(int id, int* out, int* out2);
 void __cdecl d2_StepFadeOverlay(void* s);
 #else
 extern int d2_ScreenHeight;
-extern int g_1040494;
+extern int d2_ViewportWidth;
 extern unsigned g_1052be4;
 extern unsigned g_1052bec;
-extern int g_77251c;
+extern int d2_RenderedFrameCounter;
 extern int d2_CurrentFontBank;
 extern int d2_ZOrderStack;
-extern int g_772548;
+extern int d2_LastTextHeight;
 extern int d2_ResourceOffset;
-extern int g_772570;
-extern int g_772574;
-extern int g_7725a0;
-extern int g_7725a4;
-extern void* g_7725a8;
+extern int d2_CursorHotspotOffsetX;
+extern int d2_CursorHotspotOffsetY;
+extern int d2_TooltipTargetElemId;
+extern int d2_TooltipTargetElement;
+extern void* d2_BackdropSurface;
 extern int tp_d2_SelectedControl;
 extern float flt_0_0;
-extern double g_6629c8;
-extern float g_67d3c0[];
+extern double dbl_1_0_alt;
+extern float d2_SpriteQuadScaleTable[];
 
 void __cdecl d2_SetClipRect(int left, int top, int right, int bottom);
 void __cdecl d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
@@ -139,7 +139,7 @@ void __cdecl d2_RenderAllElements(int clearAll)
 					entry = (char*) d2_GetResourceBankEntry((int) bank, 6);
 					bx = ((SHP_SHAPE_HEADER*) entry)->f_6.u16;
 				}
-				e2 = (char*) g_00f8f080 + *(int*) (child + 0x26c) * 0x2ec;
+				e2 = (char*) d2_Controls + *(int*) (child + 0x26c) * 0x2ec;
 				if (left <= ((D2_CONTROL_VIEW_GOLD*) e2)->f_1e + bx)
 					left = ((D2_CONTROL_VIEW_GOLD*) e2)->f_1e + bx;
 				if (right >= ((D2_CONTROL_VIEW_GOLD*) e2)->f_20 - bx)
@@ -151,13 +151,13 @@ void __cdecl d2_RenderAllElements(int clearAll)
 				child = ((D2_CONTROL_VIEW_GOLD*) e2)->f_30.p;
 			}
 			if (*(int*) 0x6ed9bc && (((D2_CONTROL_VIEW_GOLD*) ent)->f_30.s32 != *(int*) 0x6ed9b8 || !*(int*) (*(char**) 0x6ed9bc + 0x30))) {
-				d2_SetClipRect(0, 0, g_00fb9072, g_00fb9070);
+				d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 				d2_DrawElementTooltip(*(char**) 0x6ed9bc);
 				*(int*) 0x6ed9b8 = ((D2_CONTROL_VIEW_GOLD*) ent)->f_30.s32;
 				*(int*) 0x6ed9bc = 0;
 			}
 			d2_SetClipRect(left, top, right, bottom);
-			surf = g_77250c;
+			surf = d2_ScreenSurface;
 			switch (((D2_CONTROL_VIEW_GOLD*) ent)->f_18) {
 			case 1:
 				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1d4 != -1) {
@@ -166,7 +166,7 @@ void __cdecl d2_RenderAllElements(int clearAll)
 					                  surf, font, *(unsigned char*) &d2_ResourceOffset);
 				}
 				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c0 & 2) {
-					if ((char*) g_00f8f080 + d2_CurrentElementId * 0x2ec == ent || !((D2_CONTROL_VIEW_GOLD*) ent)->f_28) {
+					if ((char*) d2_Controls + d2_CurrentElementId * 0x2ec == ent || !((D2_CONTROL_VIEW_GOLD*) ent)->f_28) {
 						if (!((D2_CONTROL_VIEW_GOLD*) ent)->f_3c) {
 							if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c0 & 1)
 								((D2_CONTROL_VIEW_GOLD*) ent)->f_2c = 1;
@@ -202,7 +202,7 @@ void __cdecl d2_RenderAllElements(int clearAll)
 					d2_DrawShapeFrame(dx + ((D2_CONTROL_VIEW_GOLD*) ent)->f_1d8, dy + ((D2_CONTROL_VIEW_GOLD*) ent)->f_1dc,
 					                  surf, font, *(unsigned char*) &d2_ResourceOffset);
 				}
-				if ((char*) g_00f8f080 + d2_CurrentElementId * 0x2ec != ent && ((D2_CONTROL_VIEW_GOLD*) ent)->f_28) {
+				if ((char*) d2_Controls + d2_CurrentElementId * 0x2ec != ent && ((D2_CONTROL_VIEW_GOLD*) ent)->f_28) {
 					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c0 & 1)
 						((D2_CONTROL_VIEW_GOLD*) ent)->f_2c = 0;
 				}
@@ -248,7 +248,7 @@ void __cdecl d2_RenderAllElements(int clearAll)
 					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_30.s32)
 						d2_SetClipRect(left, top, right, bottom);
 					else
-						d2_SetClipRect(0, 0, g_00fb9072, g_00fb9070);
+						d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 					flags = 0;
 					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_2c)
 						flags = 2;
@@ -271,7 +271,7 @@ void __cdecl d2_RenderAllElements(int clearAll)
 					                     surf, ent + 0x7c, flags);
 				}
 				if (ent[0xbc]) {
-					if ((char*) g_00f8f080 + d2_CurrentElementId * 0x2ec == ent && !tp_d2_SelectedControl
+					if ((char*) d2_Controls + d2_CurrentElementId * 0x2ec == ent && !tp_d2_SelectedControl
 					    && !(((D2_CONTROL_VIEW_GOLD*) ent)->f_1c0 & 0x40) && !((D2_CONTROL_VIEW_GOLD*) ent)->f_3c) {
 						*(int*) 0x6ed9bc = (int) ent;
 						*(int*) 0x6ed9b8 = ((D2_CONTROL_VIEW_GOLD*) ent)->f_30.s32;
@@ -295,7 +295,7 @@ void __cdecl d2_RenderAllElements(int clearAll)
 				}
 				d2_DrawWindow(((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32, surf);
 				d2_AddDirtyRect(dx, dy, ((D2_CONTROL_VIEW_GOLD*) ent)->f_14, ((D2_CONTROL_VIEW_GOLD*) ent)->f_16);
-				fcn_00479cc0(0, 0, g_00fb9072, g_00fb9070, (char*) surf);
+				fcn_00479cc0(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) surf);
 				break;
 			case 0x41:
 				d2_DrawField(((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32, surf);
@@ -304,7 +304,7 @@ void __cdecl d2_RenderAllElements(int clearAll)
 				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c <= 0 || ((D2_CONTROL_VIEW_GOLD*) ent)->f_68)
 					break;
 				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c0 & 2) {
-					if ((char*) g_00f8f080 + d2_CurrentElementId * 0x2ec == ent || ((D2_CONTROL_VIEW_GOLD*) ent)->f_28) {
+					if ((char*) d2_Controls + d2_CurrentElementId * 0x2ec == ent || ((D2_CONTROL_VIEW_GOLD*) ent)->f_28) {
 						if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c0 & 1)
 							((D2_CONTROL_VIEW_GOLD*) ent)->f_2c = 1;
 					}
@@ -342,7 +342,7 @@ void __cdecl d2_RenderAllElements(int clearAll)
 				}
 				d2_DrawValueGauge(((D2_CONTROL_VIEW_GOLD*) ent)->f_0, surf);
 				d2_AddDirtyRect(dx, dy, ((D2_CONTROL_VIEW_GOLD*) ent)->f_14, ((D2_CONTROL_VIEW_GOLD*) ent)->f_16);
-				fcn_00479cc0(0, 0, g_00fb9072, g_00fb9070, (char*) surf);
+				fcn_00479cc0(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) surf);
 				break;
 			case 0x47:
 				((D2_CONTROL_VIEW_GOLD*) ent)->f_22 = top;
@@ -352,14 +352,14 @@ void __cdecl d2_RenderAllElements(int clearAll)
 				break;
 			}
 		}
-		d2_SetClipRect(0, 0, g_00fb9072, g_00fb9070);
+		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 		i++;
 		if (!(*(char***) 0x6ed964)[i])
 			break;
 	}
 done_loop:
 	if (*(int*) 0x6ed9bc) {
-		d2_SetClipRect(0, 0, g_00fb9072, g_00fb9070);
+		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 		d2_DrawElementTooltip(*(char**) 0x6ed9bc);
 		*(int*) 0x6ed9b8 = 0;
 		*(int*) 0x6ed9bc = 0;
@@ -368,8 +368,8 @@ done_loop:
 	    && *(int*) (tp_d2_SelectedControl + 0x12c) != -1
 	    && *(int*) (tp_d2_SelectedControl + 0x1c) < *(int*) (tp_d2_SelectedControl + 0x18)
 	    && *(int*) 0x1467394)
-		d2_DrawFieldSliderPopup((char*) tp_d2_SelectedControl, g_77250c);
-	d2_SetClipRect(0, 0, g_00fb9072, g_00fb9070);
+		d2_DrawFieldSliderPopup((char*) tp_d2_SelectedControl, d2_ScreenSurface);
+	d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 	*(int*) 0x6ed948 = (int) d2_GetResourceData(d2_FindResourceByName(str_FONT));
 	d2_FontHeight = 0x18;
 	(*(int*) 0x6ed940)++;
@@ -397,12 +397,12 @@ done_loop:
 	float f;
 
 	i = 0;
-	g_7725a0 = 0;
-	g_7725a4 = 0;
+	d2_TooltipTargetElemId = 0;
+	d2_TooltipTargetElement = 0;
 	d2_UpdateAnimations();
 	loc.screen.left = 0;
 	loc.screen.top = 0;
-	loc.screen.right = g_1040494;
+	loc.screen.right = d2_ViewportWidth;
 	loc.screen.bottom = d2_ScreenHeight;
 	loc.uv[0] = 0.0f;
 	loc.uv[1] = 1.0f;
@@ -415,14 +415,14 @@ done_loop:
 		if (g_1052be4 > 0) {
 			u.clip[0].left = 0;
 			u.clip[0].top = 0;
-			u.clip[0].right = g_1040494;
+			u.clip[0].right = d2_ViewportWidth;
 			u.clip[0].bottom = g_1052be4;
 			n = 1;
 		}
 		if (g_1052bec < d2_ScreenHeight - g_1052be4) {
 			u.clip[n].left = 0;
 			u.clip[n].top = g_1052bec + g_1052be4;
-			u.clip[n].right = g_1040494;
+			u.clip[n].right = d2_ViewportWidth;
 			u.clip[n].bottom = d2_ScreenHeight;
 			n++;
 		}
@@ -430,9 +430,9 @@ done_loop:
 			(*(void (__stdcall **)(void*, int, void*, int, int, float, int)) ((int) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl + 0x90))(d3_Direct3DDevice8, n, u.clip, 1, 0, 1.0f, 0);
 		}
 	}
-	if ((*(int *)&g_7725a8)) {
-		d2_SetClipRect(0, 0, g_1040494, d2_ScreenHeight);
-		d2_DrawSpriteFromSet(0, 0, d2_ScreenSurface, (char*) (*(int *)&g_7725a8), 0);
+	if ((*(int *)&d2_BackdropSurface)) {
+		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
+		d2_DrawSpriteFromSet(0, 0, d2_ScreenSurface, (char*) (*(int *)&d2_BackdropSurface), 0);
 	}
 	if (!*(char**) d2_ZOrderStack)
 		goto label_46aadd;
@@ -463,11 +463,11 @@ done_loop:
 					child = *(char**) (&(*(D2_CONTROL_TL*) e2).parent);
 				} while (child);
 			}
-			if (g_7725a4 && (*(int*) &((D2_CONTROL_TL*) ent)->parent != g_7725a0 || !*(int*) (g_7725a4 + 0x40))) {
-				d2_SetClipRect(0, 0, g_1040494, d2_ScreenHeight);
-				d2_DrawElementTooltip((char*) g_7725a4);
-				g_7725a0 = *(int*) &((D2_CONTROL_TL*) ent)->parent;
-				g_7725a4 = 0;
+			if (d2_TooltipTargetElement && (*(int*) &((D2_CONTROL_TL*) ent)->parent != d2_TooltipTargetElemId || !*(int*) (d2_TooltipTargetElement + 0x40))) {
+				d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
+				d2_DrawElementTooltip((char*) d2_TooltipTargetElement);
+				d2_TooltipTargetElemId = *(int*) &((D2_CONTROL_TL*) ent)->parent;
+				d2_TooltipTargetElement = 0;
 			}
 			d2_SetClipRect(left, top, right, bottom);
 			switch (((D2_CONTROL_TL*) ent)->kind) {
@@ -491,7 +491,7 @@ done_loop:
 				}
 				v = ((D2_CONTROL_TL*) ent)->value_080;
 				if (v != 0 && v != 1 && v != -1) {
-					f = g_67d3c0[v];
+					f = d2_SpriteQuadScaleTable[v];
 					if (((D2_CONTROL_TL*) ent)->value_03c)
 						d2_DrawScaledSpriteQuad(dx, dy, d2_ScreenSurface, ((D2_CONTROL_TL*) ent)->data, 0, f, 1);
 					else
@@ -526,7 +526,7 @@ done_loop:
 					((D2_CONTROL_TL*) ent)->value_03c = 1;
 				v = ((D2_CONTROL_TL*) ent)->value_080;
 				if (v != 0 && v != 1 && v != -1) {
-					f = g_67d3c0[v];
+					f = d2_SpriteQuadScaleTable[v];
 					if (((D2_CONTROL_TL*) ent)->value_03c)
 						d2_DrawScaledSpriteQuad(dx, dy, d2_ScreenSurface, ((D2_CONTROL_TL*) ent)->data, ((D2_CONTROL_TL*) ent)->value_088, f, 1);
 					else
@@ -553,8 +553,8 @@ label_46a7ab:
 					d2_SetClipRect(left, top, right, bottom);
 					if (d2_CurrentElementId != ((D2_CONTROL_TL*) ent)->value_000) {
 						f = ((D2_CONTROL_TL*) ent)->value_1f4.real;
-						if (f > g_6629c8)
-							f = g_6629c8;
+						if (f > dbl_1_0_alt)
+							f = dbl_1_0_alt;
 						sprintf(u.buf, str_fmt_i_pct, (int) (f * 100.0));
 						d2_SelectFont(d2_DefaultFont + 1);
 						d2_DrawWordWrappedText(dx, dy + ((D2_CONTROL_TL*) ent)->height - 0xf,
@@ -593,8 +593,8 @@ label_46a7ab:
 				if (ent[0xcc]) {
 					if (((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId]) == ent && !tp_d2_SelectedControl
 					    && !(((D2_CONTROL_TL*) ent)->flags_1d0 & 0x40) && !((D2_CONTROL_TL*) ent)->disabled) {
-						g_7725a4 = (int) ent;
-						g_7725a0 = *(int*) &((D2_CONTROL_TL*) ent)->parent;
+						d2_TooltipTargetElement = (int) ent;
+						d2_TooltipTargetElemId = *(int*) &((D2_CONTROL_TL*) ent)->parent;
 					}
 				}
 				break;
@@ -638,7 +638,7 @@ label_46a7ab:
 					flags |= 4;
 				d2_DrawWordWrappedText(dx, dy, ((D2_CONTROL_TL*) ent)->width, ((D2_CONTROL_TL*) ent)->height,
 				             d2_ScreenSurface, (char*) ((D2_CONTROL_TL*) ent)->value_088, flags);
-				((D2_CONTROL_TL*) ent)->height = g_772548;
+				((D2_CONTROL_TL*) ent)->height = d2_LastTextHeight;
 				d2_SelectFont(d2_CurrentFont);
 				break;
 			case 0x45:
@@ -649,7 +649,7 @@ label_46a7ab:
 					             (char*) d2_ScreenSurface);
 				}
 				d2_DrawValueGauge(((D2_CONTROL_TL*) ent)->value_000, d2_ScreenSurface);
-				d2_SetSurfaceClipRect(0, 0, g_1040494, d2_ScreenHeight, (char*) d2_ScreenSurface);
+				d2_SetSurfaceClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) d2_ScreenSurface);
 				break;
 			case 0x47:
 				((D2_CONTROL_TL*) ent)->clip_top = top;
@@ -658,27 +658,27 @@ label_46a7ab:
 				break;
 			}
 		}
-		d2_SetClipRect(0, 0, g_1040494, d2_ScreenHeight);
+		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 		i++;
 		if (!*(char**) ((char*) d2_ZOrderStack + i * 4))
 			break;
 	}
 label_46aadd:
-	if (g_7725a4) {
-		d2_SetClipRect(0, 0, g_1040494, d2_ScreenHeight);
-		d2_DrawElementTooltip((char*) g_7725a4);
-		g_7725a0 = 0;
-		g_7725a4 = 0;
+	if (d2_TooltipTargetElement) {
+		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
+		d2_DrawElementTooltip((char*) d2_TooltipTargetElement);
+		d2_TooltipTargetElemId = 0;
+		d2_TooltipTargetElement = 0;
 	}
 	if (tp_d2_SelectedControl && *(signed char*) (tp_d2_SelectedControl + 0x28) < 0 && *(int*) (tp_d2_SelectedControl + 0x12c) != -1
-	    && *(int*) (tp_d2_SelectedControl + 0x1c) < *(int*) (tp_d2_SelectedControl + 0x18) && g_14ce8d4)
+	    && *(int*) (tp_d2_SelectedControl + 0x1c) < *(int*) (tp_d2_SelectedControl + 0x18) && io_LeftButtonDoubleClicked)
 		d2_DrawFieldSliderPopup((char*) tp_d2_SelectedControl, d2_ScreenSurface);
-	d2_SetClipRect(0, 0, g_1040494, d2_ScreenHeight);
-	d2_DrawMouseCursor(g_772570, g_772574);
+	d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
+	d2_DrawMouseCursor(d2_CursorHotspotOffsetX, d2_CursorHotspotOffsetY);
 	d2_FlushQueuedQuads(0, 0, 0);
 	d2_UpdateAllScreenFades();
 	d2_CurrentFontBank = (int) d2_GetResourceData(d2_FindResourceByName(str_FONT));
 	d2_FontHeight = 0x18;
-	g_77251c++;
+	d2_RenderedFrameCounter++;
 #endif
 }

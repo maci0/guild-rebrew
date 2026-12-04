@@ -102,7 +102,7 @@ void __cdecl d3_RebuildSkyDomeMesh(int self)
 	*(int*) (p + 0xaac) = count;
 }
 #else
-extern float g_10425a0[];
+extern float d3_FrustumCornerRays[];
 extern float g_10425b0[];
 extern float g_10425c0[];
 extern float g_10425d0[];
@@ -175,9 +175,9 @@ void __cdecl d3_RebuildSkyDomeMesh(int self)
 	br[0] = *(float*) ADDR_10425B4 * m[4] + *(float*) ADDR_10425B8 * m[8] + g_10425b0[0] * m[0];
 	br[1] = *(float*) ADDR_10425B4 * m[5] + *(float*) ADDR_10425B8 * m[9] + g_10425b0[0] * m[1];
 	br[2] = *(float*) ADDR_10425B4 * m[6] + *(float*) ADDR_10425B8 * m[10] + g_10425b0[0] * m[2];
-	ar[0] = g_10425a0[1] * m[4] + g_10425a0[2] * m[8] + g_10425a0[0] * m[0];
-	ar[1] = g_10425a0[1] * m[5] + g_10425a0[2] * m[9] + g_10425a0[0] * m[1];
-	ar[2] = g_10425a0[1] * m[6] + g_10425a0[2] * m[10] + g_10425a0[0] * m[2];
+	ar[0] = d3_FrustumCornerRays[1] * m[4] + d3_FrustumCornerRays[2] * m[8] + d3_FrustumCornerRays[0] * m[0];
+	ar[1] = d3_FrustumCornerRays[1] * m[5] + d3_FrustumCornerRays[2] * m[9] + d3_FrustumCornerRays[0] * m[1];
+	ar[2] = d3_FrustumCornerRays[1] * m[6] + d3_FrustumCornerRays[2] * m[10] + d3_FrustumCornerRays[0] * m[2];
 	vp = (float*) (p + 0x94);
 	i = 0;
 	for (r = 0; r < 6; r++) {

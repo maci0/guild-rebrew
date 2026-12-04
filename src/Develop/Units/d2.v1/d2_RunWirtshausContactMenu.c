@@ -29,7 +29,7 @@ extern char* g_14ab4ec;
 extern char* g_14ab54c;
 extern char* g_14ab5cc;
 extern char* sv_ClickedObjekt;
-extern int g_774808;
+extern int main_DebugHotkeysEnabled;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern pos14_7f4c00 gm_GameTime;
 
@@ -67,7 +67,7 @@ void __cdecl d2_RunWirtshausContactMenu(char* target, char* actor)
 				d2_OpenDunkleEcke(target, actor);
 			}
 		}
-		if (g_774808) {
+		if (main_DebugHotkeysEnabled) {
 			if (io_LastKeyScancode == 0x12) {
 				{
 					void* fill_dst;

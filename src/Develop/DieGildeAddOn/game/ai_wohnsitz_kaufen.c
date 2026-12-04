@@ -4,11 +4,11 @@ extern char* lpGebaeudePROT;
 typedef struct { unsigned char kind; unsigned char unknown01[0x246]; unsigned char level; unsigned char unknown248[5]; } BUILDING_ROW;
 extern char* lpGebaeudeINST;
 extern char gm_ActiveTownIndex;
-extern int g_666028;
-extern int g_66602c;
-extern float g_664178;
-extern float g_664158;
-extern float g_6628bc;
+extern int gm_ResidenceBuildingMaskLo;
+extern int gm_ResidenceBuildingMaskHi;
+extern float flt_0_66;
+extern float flt_neg_0_5;
+extern float flt_0_25;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, ...);
 HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
@@ -69,7 +69,7 @@ int __cdecl ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char*
 				bits_lo = (1U << b);
 			}
 			if (*(unsigned short*) entityRec == *(unsigned short*) (e + 0x27)) {
-				if ((g_666028 & bits_lo) != 0 || (g_66602c & bits_hi) != 0) {
+				if ((gm_ResidenceBuildingMaskLo & bits_lo) != 0 || (gm_ResidenceBuildingMaskHi & bits_hi) != 0) {
 					goto found;
 				}
 			}
@@ -78,7 +78,7 @@ int __cdecl ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char*
 	}
 	return 0;
 found:
-	A = (gm_GetSeasonTreasury(entityRec, gm_ActiveTownIndex) * g_664178);
+	A = (gm_GetSeasonTreasury(entityRec, gm_ActiveTownIndex) * flt_0_66);
 	r = gm_CheckPrivilege(1, (int) entityRec, (int) buf);
 	q[0] = (r == 2 || r == 4);
 	r = gm_CheckPrivilege(5, (int) entityRec, (int) buf);
@@ -187,7 +187,7 @@ ret16:
 	return 0x10;
 fraction:
 	r = gm_CalculateGebaeudeValue((char*) e, *(signed char*) (e + 0x5c));
-	if ((double) (B - A) / (double) B < (double) (B - r) / (double) r * g_664158 + 0.25f) {
+	if ((double) (B - A) / (double) B < (double) (B - r) / (double) r * flt_neg_0_5 + 0.25f) {
 		*(int*) (decisionMsg + 8) = B - A;
 		*decisionMsg = 0x12;
 		return ai_StartKreditNehmen(0x10, entityRec, phaseFlag, decisionMsg, a5);

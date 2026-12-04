@@ -2,15 +2,15 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_empty[];
 /* ADDRESS: GOLD 0x005f3240 */
-extern int g_5f3240;
-extern int g_6310b0;
-extern int g_6310b4;
-extern int g_5f3238;
-extern int g_5f323c;
+extern int CursorOsBypass;
+extern int io_MouseLeftBound;
+extern int io_MouseTopBound;
+extern int io_MouseRightBound;
+extern int io_MouseBottomBound;
 /* ADDRESS: GOLD 0x00fb9072 */
-extern short g_fb9072;
+extern short d2_ViewportWidth;
 /* ADDRESS: GOLD 0x00fb9070 */
-extern short g_fb9070;
+extern short d2_ScreenHeight;
 void __cdecl d2_SetOverlayAnimation(int a, int b);
 void __cdecl d2_SetMouseTooltip(char* text);
 extern void __cdecl d2_ShowStatusBanner(char *);
@@ -22,9 +22,9 @@ void __cdecl d2_ResetScreenInputState(void)
     io_ClearInputState();
     d2_ShowStatusBanner(str_empty);
     d2_SetMouseTooltip(str_empty);
-    g_5f3240 = 1;
-    g_6310b0 = 0;
-    g_6310b4 = 0;
-    g_5f3238 = g_fb9072 - 8;
-    g_5f323c = g_fb9070;
+    CursorOsBypass = 1;
+    io_MouseLeftBound = 0;
+    io_MouseTopBound = 0;
+    io_MouseRightBound = d2_ViewportWidth - 8;
+    io_MouseBottomBound = d2_ScreenHeight;
 }

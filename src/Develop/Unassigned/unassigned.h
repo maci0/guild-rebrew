@@ -64,7 +64,6 @@ void __cdecl fcn_00458900(void* a1, int a2);
 int __cdecl fcn_0046bf00(int a, int b, int c, int d, int i);
 void __cdecl fcn_0046c250(int element, int breite);
 void __cdecl fcn_00479cc0(int a, int b, int c, int d, char* e);
-extern void * g_1468ae0[];
 void __cdecl main_Menue(void);
 int __cdecl msx_FindSampleIndex(int key);
 extern int * msx_SampleHandles[16];

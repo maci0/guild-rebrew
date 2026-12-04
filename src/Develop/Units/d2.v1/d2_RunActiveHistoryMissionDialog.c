@@ -4,7 +4,7 @@
 extern int gm_MissionJobs[9];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char gm_SelectedMissionIndex;
-extern int g_7728dc;
+extern int d2_HistoryMissionVoiceBank;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern char gm_EntitySlotTable[];
@@ -122,8 +122,8 @@ void __cdecl d2_RunActiveHistoryMissionDialog(int mode)
 	else if (arena_done) {
 		main_ExitToGameLoop(flags);
 	}
-	if (g_7728dc != 0) {
-		sb_ReleaseSampleBank(g_7728dc);
+	if (d2_HistoryMissionVoiceBank != 0) {
+		sb_ReleaseSampleBank(d2_HistoryMissionVoiceBank);
 	}
-	g_7728dc = 0;
+	d2_HistoryMissionVoiceBank = 0;
 }

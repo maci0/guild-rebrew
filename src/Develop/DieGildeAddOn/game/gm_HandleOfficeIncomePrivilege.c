@@ -11,7 +11,7 @@ typedef struct {
 	int fc;
 } Info;
 
-extern char g_690560[];
+extern char str_Z_s_N[];
 
 void __cdecl io_FormatTextBuffer(void*, int, ...);
 int __cdecl d2_ShowPrivilegMessage(void*, int, int);
@@ -33,7 +33,7 @@ int __cdecl gm_HandleOfficeIncomePrivilege(unsigned char* entity, int* context)
 		amt_ProcessPrivilegeIncome(*(short*) entity, 0, &info);
 		memset(buf, 0, sizeof(buf));
 		base = (entity[9] != 0 ? 0x28 : 0) + 0x253;
-		io_FormatTextBuffer(buf, (int) g_690560, 0x1d96);
+		io_FormatTextBuffer(buf, (int) str_Z_s_N, 0x1d96);
 		if (entity[0x166] != 0)
 			io_FormatTextBuffer(buf + strlen(buf), 0x1d97, entity[0x166] + base, info.f4);
 		if (entity[0x169] != 0)

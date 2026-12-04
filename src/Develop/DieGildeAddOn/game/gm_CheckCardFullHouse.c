@@ -8,7 +8,7 @@ typedef struct {
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern Card_1007ce0 g_1007ce0[24];
+extern Card_1007ce0 gm_CardGameSlots[24];
 
 
 int __cdecl gm_CheckCardFullHouse(int* ids, int* out, int kind)
@@ -26,14 +26,14 @@ int __cdecl gm_CheckCardFullHouse(int* ids, int* out, int kind)
 	if (gm_FindCardThreeOfAKind(ids, out, 0) == 0) {
 		return 0;
 	}
-	v = ((Slot10*)g_1007ce0)[out[0]].a;
+	v = ((Slot10*)gm_CardGameSlots)[out[0]].a;
 	if (gm_FindCardRankGroup(ids, 0, v, &kind) != 2) {
 		return 0;
 	}
 	n = 3;
 	for (i = 0; i < 5; i++) {
 		v = ids[i];
-		if (((Slot10*)g_1007ce0)[v].a == kind) {
+		if (((Slot10*)gm_CardGameSlots)[v].a == kind) {
 			out[n] = v;
 			n++;
 			if (n == 5) {

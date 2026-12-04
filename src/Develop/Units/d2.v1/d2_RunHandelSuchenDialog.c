@@ -74,11 +74,11 @@ void __cdecl d2_FreeWindowSlot(int);
 #define D2_SET_ENABLED d2_SetElementEnabledVisibility
 #define D2_DESTROY_FORM d2_FreeWindowSlot
 #define D2_WIN_WIDTH(id) (*(short*) ((char*) d2_WindowMetricsView + (id) * 0x3c4))
-#define D2_CTL_V05C(h) (((D2_CONTROL_GOLD*)g_00f8f080)[(h)].value_04c)
-#define D2_CTL_FLAGS1D0(h) (((D2_CONTROL_GOLD*)g_00f8f080)[(h)].flags_1c0)
-#define D2_CTL_V1DC(h) (((D2_CONTROL_GOLD*)g_00f8f080)[(h)].value_1cc)
-#define D2_CTL_V1E0(h) (((D2_CONTROL_GOLD*)g_00f8f080)[(h)].value_1d0)
-#define D2_CTL_FONT(h) (((D2_CONTROL_GOLD*)g_00f8f080)[(h)].font)
+#define D2_CTL_V05C(h) (((D2_CONTROL_GOLD*)d2_Controls)[(h)].value_04c)
+#define D2_CTL_FLAGS1D0(h) (((D2_CONTROL_GOLD*)d2_Controls)[(h)].flags_1c0)
+#define D2_CTL_V1DC(h) (((D2_CONTROL_GOLD*)d2_Controls)[(h)].value_1cc)
+#define D2_CTL_V1E0(h) (((D2_CONTROL_GOLD*)d2_Controls)[(h)].value_1d0)
+#define D2_CTL_FONT(h) (((D2_CONTROL_GOLD*)d2_Controls)[(h)].font)
 #else
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x583b40: addresses read from its body (D18) */
 #define ADDR_6A9750 0x6538f4

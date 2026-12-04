@@ -1,4 +1,4 @@
-extern char g_77e020[];
+extern char he_RumorMessageOrder[];
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
@@ -23,5 +23,5 @@ void __cdecl he_InitEvent0x84Rumors(char* action)
 	}
 	*(short*) (action + 0x56) = 8;
 	*(int*) (action + 0x58) = 0;
-	gm_GenerateShuffledIndices(0x1a, g_77e020);
+	gm_GenerateShuffledIndices(0x1a, he_RumorMessageOrder);
 }

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/event_deal.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern Rec7dc6e0 g_7dc6e0[64];
+extern Rec7dc6e0 he_EntityMarkerSlots[64];
 
 
 #include <string.h>
@@ -44,6 +44,6 @@ int __cdecl he_InitEventSystem(void)
 	}
 	memset(he_EventDeals, 0, sizeof(he_EventDeals));
 	memset(he_ApEvents, 0, sizeof(he_ApEvents));
-	memset(g_7dc6e0, 0, sizeof(g_7dc6e0));
+	memset(he_EntityMarkerSlots, 0, sizeof(he_EntityMarkerSlots));
 	return 0;
 }

@@ -24,16 +24,16 @@ char __cdecl d3_SpawnCombatFlagObjects(char* dummy)
 		dir[2] = 0.0f;
 		d3_TransformPoint(dummy, (float*) (dummy + 0x4c), pos);
 		obj = d3_CreateSceneModelObject(0, pos, dir, "ub_FLUCHTFLAGGE");
-		d3_CombatFlagObjects[g_772f08] = obj;
+		d3_CombatFlagObjects[cut_CombatUnitCount] = obj;
 		strcpy(obj, "sp_ESCAPE");
-		*(int*) (d3_CombatFlagObjects[g_772f08] + 0x220) = 4;
-		*(int*) (d3_CombatFlagObjects[g_772f08] + 0x224) = 1;
-		*(unsigned char*) (d3_CombatFlagObjects[g_772f08] + 0x216) =
-			(*(unsigned char*) (d3_CombatFlagObjects[g_772f08] + 0x216) & 0xfd) | 1;
-		*(unsigned char*) (d3_CombatFlagObjects[g_772f08] + 0x216) |= 0x10;
-		d3_ApplyObjectAnimation(d3_CombatFlagObjects[g_772f08],
+		*(int*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x220) = 4;
+		*(int*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x224) = 1;
+		*(unsigned char*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x216) =
+			(*(unsigned char*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x216) & 0xfd) | 1;
+		*(unsigned char*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x216) |= 0x10;
+		d3_ApplyObjectAnimation(d3_CombatFlagObjects[cut_CombatUnitCount],
 		             "sonstiges/anim_FLUCHTFLAGGE.baf", 1);
-		g_772f08++;
+		cut_CombatUnitCount++;
 		return 1;
 	}
 	if (strstr(dummy, "dummy_CONQUER") != 0) {
@@ -42,15 +42,15 @@ char __cdecl d3_SpawnCombatFlagObjects(char* dummy)
 		dir[2] = 0.0f;
 		d3_TransformPoint(dummy, (float*) (dummy + 0x4c), pos);
 		obj = d3_CreateSceneModelObject(0, pos, dir, "ub_CONQUER");
-		d3_CombatFlagObjects[g_772f08] = obj;
+		d3_CombatFlagObjects[cut_CombatUnitCount] = obj;
 		SelectTextureSet(obj, ((D3_OBJECT_VIEW_TL*) obj)->kontext.vp, 1, 1);
-		sprintf(d3_CombatFlagObjects[g_772f08], "sp_CONQUER_%i", g_772f08);
-		*(int*) (d3_CombatFlagObjects[g_772f08] + 0x204) = 0;
-		*(int*) (d3_CombatFlagObjects[g_772f08] + 0x220) = 4;
-		*(int*) (d3_CombatFlagObjects[g_772f08] + 0x224) = 1;
-		*(unsigned char*) (d3_CombatFlagObjects[g_772f08] + 0x216) =
-			(*(unsigned char*) (d3_CombatFlagObjects[g_772f08] + 0x216) & 0xfd) | 1;
-		g_772f08++;
+		sprintf(d3_CombatFlagObjects[cut_CombatUnitCount], "sp_CONQUER_%i", cut_CombatUnitCount);
+		*(int*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x204) = 0;
+		*(int*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x220) = 4;
+		*(int*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x224) = 1;
+		*(unsigned char*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x216) =
+			(*(unsigned char*) (d3_CombatFlagObjects[cut_CombatUnitCount] + 0x216) & 0xfd) | 1;
+		cut_CombatUnitCount++;
 	}
 	return 1;
 }

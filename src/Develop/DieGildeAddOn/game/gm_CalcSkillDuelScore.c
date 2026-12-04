@@ -15,5 +15,5 @@ float __cdecl gm_CalcSkillDuelScore(char* attacker, char* defender, int skillId)
 	atkSkill = gm_GetEntitySkill(attacker, skillId);
 	defSkill = gm_GetEntitySkill(defender, skillId);
 	diff = (atkSkill - defSkill * defSkill) * flt_0_6 + 0.4f;
-	return (diff + ((atkSkill * atkSkill - defSkill) * 0.4f + flt_0_6)) * g_6628cc;
+	return (diff + ((atkSkill * atkSkill - defSkill) * 0.4f + flt_0_6)) * flt_0_5;
 }

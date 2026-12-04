@@ -1,12 +1,12 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int cut_CombatResolved;
-extern unsigned short* g_772e98;
+extern unsigned short* cut_CombatAttackerEntity;
 extern unsigned short* cut_CombatDefenderEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int cut_PlunderedAmount;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern double dbl_0_75;
-extern double g_664108;
+extern double dbl_0_8;
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterForm(int, int);
@@ -85,9 +85,9 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 	d2_SetForm(win, 1);
 	if (*((char*) cut_CombatDefenderEntity + 2) == 6) {
 		if (*(unsigned char*) (dialogState + 0x7c) & 2) {
-			io_AppendText((char*) (0x1138), k + 0x1125, rec, *g_772e98, id);
+			io_AppendText((char*) (0x1138), k + 0x1125, rec, *cut_CombatAttackerEntity, id);
 			d2_SetForm(win, 2);
-			sel = io_AppendText((char*) (0x113a), *g_772e98, id);
+			sel = io_AppendText((char*) (0x113a), *cut_CombatAttackerEntity, id);
 		} else if (*(unsigned char*) (dialogState + 0x7c) & 1) {
 			p = (int*) (dialogState + 0x100);
 			i = 3;
@@ -99,7 +99,7 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 				i--;
 			} while (i);
 			v = gm_GetEntitySkill((char*) cut_CombatDefenderEntity, 3);
-			io_AppendText((char*) (0x112e), rec, *g_772e98);
+			io_AppendText((char*) (0x112e), rec, *cut_CombatAttackerEntity);
 			d2_SetForm(win, 2);
 			io_AppendText((char*) (0x112f), count, 0xc10);
 			if (v >= 0.5) {
@@ -110,22 +110,22 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 				}
 			}
 			if (v >= dbl_0_75) {
-				t = gm_GetScaledEntitySkill((char*) g_772e98, 3);
+				t = gm_GetScaledEntitySkill((char*) cut_CombatAttackerEntity, 3);
 				t = ((float) t * 0.023809524f);
 				if (t > 4) {
 					t = 4;
 				}
 				io_AppendText((char*) (0x1131), (t < 0 ? 0 : t) + 0x1128);
 			}
-			if (!*((char*) g_772e98 + 9)) {
+			if (!*((char*) cut_CombatAttackerEntity + 9)) {
 				sel = io_AppendText((char*) (0x1133), 0x1136);
 			} else {
 				sel = io_AppendText((char*) (0x1133), 0x1137);
 			}
 		} else if (*(unsigned char*) (dialogState + 0x7c) & 4) {
-			io_AppendText((char*) (0x113b), rec, *g_772e98);
+			io_AppendText((char*) (0x113b), rec, *cut_CombatAttackerEntity);
 			d2_SetForm(win, 2);
-			sel = io_AppendText((char*) (0x113c), *g_772e98, id);
+			sel = io_AppendText((char*) (0x113c), *cut_CombatAttackerEntity, id);
 		}
 		d2_SetForm(win, 1);
 		io_AppendText((char*) (0x1132));
@@ -152,7 +152,7 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 			t = main_RunFrameLoop((int) cut_RunCombatStartDialog, 0x7d6c6);
 		}
 	}
-	if ((*(unsigned char*) (dialogState + 0x7c) & 1) && *((char*) g_772e98 + 2) == 6 && !cut_CombatResolved) {
+	if ((*(unsigned char*) (dialogState + 0x7c) & 1) && *((char*) cut_CombatAttackerEntity + 2) == 6 && !cut_CombatResolved) {
 
 		items.count_a = 0;
 		total = 0;
@@ -191,7 +191,7 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 				io_AppendText((char*) (0x113d), count, 0xc10, sel, *cut_CombatDefenderEntity, r);
 			}
 		}
-		t = gm_GetScaledEntitySkill((char*) g_772e98, 3);
+		t = gm_GetScaledEntitySkill((char*) cut_CombatAttackerEntity, 3);
 		t = ((float) t * 0.023809524f);
 		if (t > 4) {
 			t = 4;
@@ -223,7 +223,7 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 		} while (i);
 		d2_SetForm(win, 2);
 		io_AppendText((char*) ((int) &str_dollar_C));
-		t = io_AppendText((char*) (0x1141), (int) (total * 0.1), (int) (total * 0.5), (int) (total * g_664108));
+		t = io_AppendText((char*) (0x1141), (int) (total * 0.1), (int) (total * 0.5), (int) (total * dbl_0_8));
 		sel = d2_GetWindowListItem(win, 2, t);
 		r = d2_GetWindowListItem(win, 2, t + 1);
 		n = d2_GetWindowListItem(win, 2, t + 2);
@@ -268,7 +268,7 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 						d2_DialogCloseRequested = 1;
 						answer = 0;
 						cut_CombatResolved = 1;
-						cut_PlunderedAmount = cut_PlunderBuildingCarts((int) g_772eb4, rec, (char*) cut_CombatDefenderEntity, (char*) g_772e98, (float) count * 0.01);
+						cut_PlunderedAmount = cut_PlunderBuildingCarts((int) cut_ActiveBattleContext, rec, (char*) cut_CombatDefenderEntity, (char*) cut_CombatAttackerEntity, (float) count * 0.01);
 					} else {
 						io_FormatTextBuffer(str, 0x1143);
 						d2_ShowMessageBox(str, 0);
@@ -279,7 +279,7 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 			}
 			t = main_RunFrameLoop((int) cut_RunCombatStartDialog, 0x7d6c6);
 		}
-	} else if ((*(unsigned char*) (dialogState + 0x7c) & 1) && *((char*) g_772e98 + 2) != 6 && !cut_CombatResolved) {
+	} else if ((*(unsigned char*) (dialogState + 0x7c) & 1) && *((char*) cut_CombatAttackerEntity + 2) != 6 && !cut_CombatResolved) {
 
 		clicked = 0;
 		p = (int*) (dialogState + 0x80);
@@ -305,7 +305,7 @@ unsigned int __cdecl cut_RunCombatStartDialog(int dialogState)
 				rec = (int) gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (dialogState + 0x10c));
 				answer = 0;
 				cut_CombatResolved = 1;
-				cut_PlunderedAmount = cut_PlunderBuildingCarts((int) g_772eb4, rec, (char*) cut_CombatDefenderEntity, (char*) g_772e98, (float) count * 0.01);
+				cut_PlunderedAmount = cut_PlunderBuildingCarts((int) cut_ActiveBattleContext, rec, (char*) cut_CombatDefenderEntity, (char*) cut_CombatAttackerEntity, (float) count * 0.01);
 			} else {
 				cut_PlunderedAmount = -1;
 				answer = 1;

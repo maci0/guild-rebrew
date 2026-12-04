@@ -1,6 +1,6 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/gold_gui.h"
-extern GuiObj g_00fb1020[];
+extern GuiObj d2_Forms[];
 int __cdecl d2_CloseWindow(int);
 void __cdecl d2_DestroySurface(int);
 
@@ -13,11 +13,11 @@ void __cdecl d2_FreeWindowSlot(int index)
     if (index > 0x30 && index < 1)
         return;
 
-    object = &g_00fb1020[index];
-    if (g_00fb1020[index].used == 0)
+    object = &d2_Forms[index];
+    if (d2_Forms[index].used == 0)
         return;
-    for (i = g_00fb1020[index].count - 1; i >= 0; i--)
-        d2_CloseWindow(g_00fb1020[index].wins[i]);
+    for (i = d2_Forms[index].count - 1; i >= 0; i--)
+        d2_CloseWindow(d2_Forms[index].wins[i]);
     if (*(int*) ((char*) object + 0x1a4) != 0)
         d2_DestroySurface(*(int*) ((char*) object + 0x1a4));
     if (*(int*) ((char*) object + 0x1a8) != 0)

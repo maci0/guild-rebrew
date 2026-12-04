@@ -28,12 +28,12 @@ extern Player gm_EntitySlotTable[];
 extern unsigned char* lpGebaeudePROT;
 extern char str_empty[];
 extern float flt_100_0;
-extern float g_665370;
-extern float g_66430c;
-extern float g_6628ac;
-extern double g_662908;
-extern double g_664f08;
-extern float g_662a6c;
+extern float flt_0_0125;
+extern float flt_20_0;
+extern float flt_0_02;
+extern double dbl_0_5;
+extern double dbl_25_0;
+extern float flt_0_75;
 
 int __cdecl gm_RandomMod(unsigned short);
 double __cdecl gm_RandomFloat01(void);
@@ -109,12 +109,12 @@ void __cdecl RunSimKrankheiten(char* s)
 			x = 0.0f;
 			if (home != 0) {
 				if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) home].category == 2) {
-					x = (float) gm_GetBuildingTechEffect(home, 8, 1) * g_665370 * g_66430c;
+					x = (float) gm_GetBuildingTechEffect(home, 8, 1) * flt_0_0125 * flt_20_0;
 				} else {
-					x = (float) gm_GetBuildingTechEffect(home, 8, 1) * 0.02f * g_66430c;
+					x = (float) gm_GetBuildingTechEffect(home, 8, 1) * 0.02f * flt_20_0;
 				}
 			} else {
-				y = g_664f08 - gm_RandomFloat01() * g_66430c * 0.5;
+				y = dbl_25_0 - gm_RandomFloat01() * flt_20_0 * 0.5;
 			}
 			m = gm_HasActiveSpecialObject((char*) p, 0x2b3) != 0 ? y * 0.75f : y;
 			if (f < m - x) {

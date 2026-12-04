@@ -1,6 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
-extern int g_6b5c8c;
+extern int io_MessageBoxClickPending;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* Watch the cursor and the two button click latches, then publish the new
  * /selection state into the shared UI state block. */
@@ -9,7 +9,7 @@ extern int g_6b5c8c;
 #define io_ActiveInputState (*(int (*)[19]) &io_ActiveInputCursorX)
 #define io_PolledCursorState (*(int (*)[19]) &io_PolledCursorX)
 #define io_MouseY CursorY2
-#define g_6b5c8c (*(int*) 0x6310bc)
+#define io_MessageBoxClickPending (*(int*) 0x6310bc)
 #define IO_CLICK_ADDRESS(tl, gold, de) gold
 #elif defined(REBREW_GOLDDE)
 #define IO_CLICK_ADDRESS(tl, gold, de) de
@@ -50,9 +50,9 @@ void __cdecl io_UpdateMouseClickState(void)
 	}
 	armed = *(int*) IO_CLICK_ADDRESS(0x6b5cac, 0x6310dc, 0x65efcc);
 after_check:
-	if (io_ActiveInputState[3] && g_6b5c8c) {
+	if (io_ActiveInputState[3] && io_MessageBoxClickPending) {
 		*(int*) IO_CLICK_ADDRESS(0x6b5c98, 0x6310c8, 0x65efb8) = 0;
-		g_6b5c8c = 0;
+		io_MessageBoxClickPending = 0;
 		io_ActiveInputState[4] = 0;
 		goto label_411cbe;
 	}

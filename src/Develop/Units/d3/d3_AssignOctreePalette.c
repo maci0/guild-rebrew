@@ -1,8 +1,8 @@
 #include "octree.h"
 #include "Develop/Units/d3/d3_object.h"
 
-extern COLOR_OCTREE_NODE* g_6b6f20[6];
-extern int g_6b6308;
+extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
+extern int d3_OctreePaletteCount;
 
 /* ADDRESS: GOLDDE 0x0041a050 */
 void __cdecl d3_AssignOctreePalette(int node_idx, int level)
@@ -13,22 +13,22 @@ void __cdecl d3_AssignOctreePalette(int node_idx, int level)
 	unsigned int bb;
 	COLOR_OCTREE_NODE* node;
 
-	if (g_6b6f20[level][node_idx].mask != 0) {
+	if (d3_OctreeLevels[level][node_idx].mask != 0) {
 		for (i = 7; i >= 0; i--) {
-			if (g_6b6f20[level][node_idx].mask & (1 << i)) {
+			if (d3_OctreeLevels[level][node_idx].mask & (1 << i)) {
 				d3_AssignOctreePalette(node_idx * 8 + i, level + 1);
 			}
 		}
 	}
-	node = &g_6b6f20[level][node_idx];
+	node = &d3_OctreeLevels[level][node_idx];
 	if (node->count != 0) {
-		node->idx = g_6b6308;
-		cnt = g_6b6f20[level][node_idx].count;
-		gg = g_6b6f20[level][node_idx].g;
-		bb = g_6b6f20[level][node_idx].b;
-		d3_OctreePalette[0][g_6b6308] = ((g_6b6f20[level][node_idx].r + cnt / 2) / cnt);
-		d3_OctreePalette[1][g_6b6308] = ((cnt / 2 + gg) / cnt);
-		d3_OctreePalette[2][g_6b6308++] = ((cnt / 2 + bb) / cnt);
+		node->idx = d3_OctreePaletteCount;
+		cnt = d3_OctreeLevels[level][node_idx].count;
+		gg = d3_OctreeLevels[level][node_idx].g;
+		bb = d3_OctreeLevels[level][node_idx].b;
+		d3_OctreePalette[0][d3_OctreePaletteCount] = ((d3_OctreeLevels[level][node_idx].r + cnt / 2) / cnt);
+		d3_OctreePalette[1][d3_OctreePaletteCount] = ((cnt / 2 + gg) / cnt);
+		d3_OctreePalette[2][d3_OctreePaletteCount++] = ((cnt / 2 + bb) / cnt);
 	}
 }
 unsigned char _dpad_6b5df8[520] = {

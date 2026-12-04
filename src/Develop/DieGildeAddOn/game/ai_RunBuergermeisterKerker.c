@@ -6,7 +6,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern char g_67eb20[];
+extern char str_upgr_kerker[];
 
 char* __cdecl gm_FindPublicTreasury(int k);
 void __cdecl cm_SendLogAction(char* s);
@@ -40,9 +40,9 @@ int __cdecl ai_RunBuergermeisterKerker(char* actor, char* a2, char* target)
 	((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
 	((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
 	*(int*) (msg + 0x58) = *(int*) (target + 4);
-	cm_SendLogAction(g_67eb20);
+	cm_SendLogAction(str_upgr_kerker);
 	cm_RequestMoveCredits(-1, ((OBJECT_INSTANCE*) p)->entity_id.s32, (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f));
 	cm_SendCopyEntityData(msg);
-	cm_SendTraceEnd(g_67eb20);
+	cm_SendTraceEnd(str_upgr_kerker);
 	return 0x3c;
 }

@@ -79,7 +79,7 @@ void __cdecl gm_ResetDynastySlot(int idx)
 		}
 	}
 	if (found == 0xffff) {
-		g_774954 = 1;
+		main_ExitGameLoopFlag = 1;
 		return;
 	}
 	if (((struct house*)gm_EntitySlotTable)[idx].type == 6 && ((struct house*)gm_EntitySlotTable)[idx].active == 0) {

@@ -1,6 +1,6 @@
 extern int nt_NetSyncFlags;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_1007cd0;
+extern int hst_DueHistoryScrollActive;
 extern char hst_HistoryTextActive;
 
 __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
@@ -16,7 +16,7 @@ void __cdecl hst_ShowDueHistoryScroll(int mode)
 		buf[0] = GetTickCount();
 		cm_RequestSysMessage(5, buf);
 	}
-	while (g_1007cd0 != 0 && nt_ConnectionClosed == 0)
+	while (hst_DueHistoryScrollActive != 0 && nt_ConnectionClosed == 0)
 		cm_StepCommandQueue();
 	if (nt_ConnectionClosed == 0 && hst_HistoryTextActive != 0) {
 		if (hst_HistoryTextActive == 1)

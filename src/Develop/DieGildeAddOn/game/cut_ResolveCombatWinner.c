@@ -15,7 +15,7 @@ typedef struct CUTSCENE_ENTITY_SLOT {
 } CUTSCENE_ENTITY_SLOT; /* SIZE 0x2c */
 
 extern int cut_CombatCancelledEntity;               /* 0x772ea4 */
-extern unsigned short* g_772e98;   /* 0x772e98, entity pointer */
+extern unsigned short* cut_CombatAttackerEntity;   /* 0x772e98, entity pointer */
 extern unsigned short* cut_CombatDefenderEntity;   /* 0x772e9c, entity pointer */
 extern char* d3_CombatFlagObjects[];           /* 0x9b9e40, object pointer table */
 
@@ -79,11 +79,11 @@ char* __cdecl cut_ResolveCombatWinner(COMBAT_WORLD* world)
     if (nB <= 0) {
         result = (char*) cut_CombatDefenderEntity;
     } else if (countA <= 0) {
-        result = (char*) g_772e98;
+        result = (char*) cut_CombatAttackerEntity;
     }
 
     i = 0;
-    if (g_772f08 > 0) {
+    if (cut_CombatUnitCount > 0) {
         do {
             if (strstr(d3_CombatFlagObjects[i], "sp_CONQUER") != 0) {
                 d3_TransformPoint(d3_CombatFlagObjects[i],
@@ -96,18 +96,18 @@ char* __cdecl cut_ResolveCombatWinner(COMBAT_WORLD* world)
                 }
             }
             i++;
-        } while (i < g_772f08);
+        } while (i < cut_CombatUnitCount);
         if (countB != 0 && countC == countB) {
-            result = (char*) g_772e98;
+            result = (char*) cut_CombatAttackerEntity;
         }
     }
 
     if (result != 0) {
         i = 0;
         i = 0;
-        n = *(unsigned char*) (g_772eb4 + 0x30);
+        n = *(unsigned char*) (cut_ActiveBattleContext + 0x30);
         if (n > 0) {
-            p = (int*) (g_772eb4 + 0x34);
+            p = (int*) (cut_ActiveBattleContext + 0x34);
             do {
                 if (*p != -1) {
                     break;

@@ -9,8 +9,8 @@
 extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern double g_6629c8;
-extern double g_6653f8;
+extern double dbl_1_0_alt;
+extern double dbl_0_7;
 extern char* cm_PacketDeltaBase;
 
 int __cdecl gm_RandomMod(unsigned short);
@@ -45,9 +45,9 @@ int __cdecl gm_HasActiveSpecialObject(char*, int);
 #define ENTFUEHREN_FAILURE_TAG (0x627908)
 #define ENTFUEHREN_PLAYER_ID_BASE (0x770b84)
 #define ENTFUEHREN_PLAYER_ID_END (0x7d5f84)
-#define g_6629c8 (*(double*) 0x5eb8a8)
-#define g_6653f8 (*(double*) 0x5ee150)
-#define g_6628cc (*(float*) 0x5eb7ac)
+#define dbl_1_0_alt (*(double*) 0x5eb8a8)
+#define dbl_0_7 (*(double*) 0x5ee150)
+#define flt_0_5 (*(float*) 0x5eb7ac)
 #define flt_1_0 (*(float*) 0x5eb780)
 #elif defined(REBREW_GOLDDE)
 #define ENTFUEHREN_MOVE_TAG (0x650c2c)
@@ -193,11 +193,11 @@ void __cdecl he_RunEntfuehren(char* action)
 		} while (--n != 0);
 		countf = cnt;
 		t = gm_GetBuildingTechEffect((unsigned char*) ent, 0xf, 1);
-		if ((float) ((((float) t * 0.01f + g_6629c8) *
+		if ((float) ((((float) t * 0.01f + dbl_1_0_alt) *
 		              (countf * 0.1f + flt_1_0) *
 		              (total / countf)) /
 		             (float) *(unsigned char*) (obj + 0x83)) >
-		    (gm_RandomFloat01() + g_6628cc)) {
+		    (gm_RandomFloat01() + flt_0_5)) {
 			sel = 1;
 		}
 		if (gm_HasActiveSpecialObject(obj, 0x17c) != 0) {
@@ -278,7 +278,7 @@ void __cdecl he_RunEntfuehren(char* action)
 					r = (char*) gm_LookupEntityRecordById(*(int*) p);
 					upto = (unsigned short) gm_RandomMod((int) *(float*) (r + 0x1c));
 					gm_ApplyEntityHealthDelta(*(unsigned short*) r,
-					             -((double) upto * g_6653f8 +
+					             -((double) upto * dbl_0_7 +
 					                     (double) *(float*) (r + 0x1c) * 0.5));
 				}
 				p += 4;

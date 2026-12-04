@@ -1,5 +1,5 @@
 #include "Develop/Units/d3/d3_object_animation.h"
-extern char g_6750e8[];
+extern char str_rb[];
 extern char vfs_RootDir[];
 extern char gm_GameTicks[];
 void __cdecl d3_FreeObjectAnimation(void*);
@@ -35,7 +35,7 @@ char* __cdecl d3_LoadObjectAnim(char* path, char* object, char loop)
 	}
 	p = d3_AppendVfsAssetPath(path, ".oam");
 	if ((p && *(int*) (object + 0x218) == 4) || *(int*) (object + 0x218) == 3) {
-		h = vfs_Tfopen(p, (char*) &g_6750e8, *(void**) &vfs_RootDir);
+		h = vfs_Tfopen(p, (char*) &str_rb, *(void**) &vfs_RootDir);
 		fcn_004011f0(h, &hdr);
 		if (hdr == 0x3a610001) {
 			r = m_alloc(0x44, "d3_io:ObjAnim");

@@ -2,7 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include "Develop/DieGildeAddOn/game/plant_info.h"
-extern int g_7728f8;
+extern int plt_NextPlantSlotId;
 
 typedef struct PLANT_SLOT {
 	int counter;
@@ -53,8 +53,8 @@ char* __cdecl plt_SetPlantMapSlot(void* tab, unsigned int a2, unsigned int a3, i
 		}
 		return 0;
 available:
-		table[i].counter = g_7728f8;
-		g_7728f8 += 1;
+		table[i].counter = plt_NextPlantSlotId;
+		plt_NextPlantSlotId += 1;
 
 	}
 selected:

@@ -2,7 +2,7 @@
 #include <math.h>
 
 extern char tp_ch_PathGrid[];
-extern float g_6ab3e0;
+extern float flt_5_33;
 
 /* ADDRESS: GOLDTL 0x005b00f0 */
 /* ADDRESS: GOLDDE 0x00594af0 */
@@ -15,10 +15,10 @@ void __cdecl d2_ProjectMapCoordToScreen(char* obj, int offsetX, int offsetY)
 	float w;
 
 	t = (double) *(int*) (*(char**) tp_ch_PathGrid + 0x20) * 0.5;
-	a = ((*(int*) (obj + 8) - t) * g_6ab3e0);
-	b = ((*(int*) (obj + 0xc) - t) * g_6ab3e0);
-	v = fabs(a) / ((float) g_778d24 * 0.5f);
-	w = (float) fabs(b) / ((float) g_778d20 * 0.5f);
+	a = ((*(int*) (obj + 8) - t) * flt_5_33);
+	b = ((*(int*) (obj + 0xc) - t) * flt_5_33);
+	v = fabs(a) / ((float) d2_CityMapWidth * 0.5f);
+	w = (float) fabs(b) / ((float) d2_CityMapHeight * 0.5f);
 	if (a < 0.0f) {
 		v = a - v * 51.0f;
 	} else {
@@ -29,6 +29,6 @@ void __cdecl d2_ProjectMapCoordToScreen(char* obj, int offsetX, int offsetY)
 	} else {
 		w = w * 51.0f + b;
 	}
-	*(float*) (obj + 0x10) = (float) offsetX + (float) g_778d24 * 0.5f + v;
-	*(float*) (obj + 0x14) = (float) g_778d20 * 0.5f + (float) offsetY + w;
+	*(float*) (obj + 0x10) = (float) offsetX + (float) d2_CityMapWidth * 0.5f + v;
+	*(float*) (obj + 0x14) = (float) d2_CityMapHeight * 0.5f + (float) offsetY + w;
 }

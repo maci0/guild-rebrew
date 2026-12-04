@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char g_6811b0[];
+extern char str_dollar_C[];
 void __cdecl d2_FormatWorkerFullName(void*, void*);
 void __cdecl d2_FormatCandidateRolePair(char*, char*);
 int __cdecl d2_EqualizeWindowButtonWidths(void*, int, void*, int);
@@ -22,7 +22,7 @@ int __cdecl io_FormatTextBuffer(void*, ...);
 extern int d2_WindowMetricsView[1];
 extern int he_GraveSlotTextIds[];
 extern char str_dollar_C[];
-extern int g_6652f8[];
+extern int gm_PowerOfTwoMasks[];
 #if defined(REBREW_GOLD)
 #define HIRE_BTN_TEXT_ADDR 0x144ad84
 #elif defined(REBREW_GOLDDE)
@@ -40,11 +40,10 @@ void __cdecl fcn_0046c250(int, int);
 #define d2_CreateWindowScrollbar d2_AddSpinControl
 #define d2_AddWindowTextButton fcn_0046bf00
 #define d2_SetElementWidth fcn_0046c250
-#define HIRE_WIDTH(n) (g_f8f120[(n)].width)
-#define HIRE_HEIGHT(n) (g_f8f120[(n)].height)
-#define HIRE_SCROLL(n) (g_f8f120[(n)].scroll)
-#define g_6652f8 ((int*)0x5ee054)
-#define str_dollar_C g_6811b0
+#define HIRE_WIDTH(n) (d2_Windows[(n)].width)
+#define HIRE_HEIGHT(n) (d2_Windows[(n)].height)
+#define HIRE_SCROLL(n) (d2_Windows[(n)].scroll)
+#define gm_PowerOfTwoMasks ((int*)0x5ee054)
 typedef struct D2_CONTROL_TL {
 	char pad00[0x14];
 	short width;
@@ -57,7 +56,6 @@ typedef struct D2_CONTROL_TL {
 	char pad1c4[0x2ec - 0x1c4];
 } D2_CONTROL_TL;
 #define HIRE_CONTROL_WIDTH(n) (((D2_CONTROL_TL*)d2_Controls)[(n)].width)
-#define d2_Controls g_00f8f080
 #endif
 /* Fill and draw the eight trade-goods rows of the market window: compact the
    non-empty entries from the supplier record, build one icon plus five price
@@ -98,7 +96,7 @@ void __cdecl d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int
     {
         int count;
         int i;
-        count = g_6652f8[*v1];
+        count = gm_PowerOfTwoMasks[*v1];
         v4 = &a1[0x51];
         for (i = 0; i < count; i++) {
             if (*(int*) (v1[4] + i * 0x44) != -1) {

@@ -13,7 +13,7 @@
 #endif
 
 #include <math.h>
-extern const double g_6629c8;
+extern const double dbl_1_0_alt;
 
 typedef struct LightIter {
 	char* obj;
@@ -35,8 +35,8 @@ typedef struct Scene {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLD)
-#define g_6629c8 1.0
-#define g_6628cc (*(float*) 0x5eb7ac)
+#define dbl_1_0_alt 1.0
+#define flt_0_5 (*(float*) 0x5eb7ac)
 #endif
 
 void __cdecl d3_TransformPoint(char* object, float* in, float* out);
@@ -94,9 +94,9 @@ char __cdecl d3_CollectFloorLightCallback(char* node, LightIter* it)
 	scale = sqrt(t) / (*(float*) D3_FLOOR_LIGHT_SCALE_BASE + sc->f60);
 	w = sc->width;
 	offset = w * centerY + centerX;
-	if (scale > g_6629c8) {
+	if (scale > dbl_1_0_alt) {
 		r = scale;
-		r2 = (scale * scale + g_6628cc);
+		r2 = (scale * scale + flt_0_5);
 		y0 = centerY - r;
 		if (y0 < 0) {
 			y0 = 0;

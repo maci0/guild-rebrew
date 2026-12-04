@@ -15,7 +15,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern char g_6ac494[];
+extern char str_misc_perga_rolle[];
 
 int __cdecl he_HasNoActiveAction0x88(unsigned short*, void*);
 int __cdecl d2_CheckActionBlocker(void*, int);
@@ -69,7 +69,7 @@ int __cdecl d2_RunAction0x35Dialog(unsigned short* obj)
 	if (d2_CheckActionBlocker(((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), 1) == 0) {
 		return 0;
 	}
-	d = d2_LoadForm(0, 0, g_6ac494);
+	d = d2_LoadForm(0, 0, str_misc_perga_rolle);
 	d2_CenterDialogWindows(d);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(d, 1);

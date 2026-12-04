@@ -5,30 +5,30 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
 extern int g_677508;
-extern int g_773ddc;
+extern int d3_FloorGeometryDirty;
 extern int d3_CurrentFloor;
-extern int g_6b5c80;
+extern int io_MouseLeftBound;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char gm_ClientModeFlags;
 extern unsigned char d3snd_AmbientEnabled;
 extern char gm_InWorldHud;
-extern int g_774950;
+extern int gm_TurnTickCounter;
 extern int gm_GameTimeHour;
 extern int g_7f4e10;
 extern char gm_EntitySlotTable[];
 extern char str_empty[];
 extern int gm_GameTime;
-extern int g_774650;
-extern int g_774658;
-extern int g_14ce8d4;
-extern int g_14ce8e4;
+extern int main_FrameLoopDepth;
+extern int main_BaseFrameLoopDepth;
+extern int io_LeftButtonDoubleClicked;
+extern int io_RightButtonHeld;
 extern int sv_HoveredBuilding;
-extern int g_6a25dc;
+extern int d2_InfoPanelBuildBtnId;
 extern int d2_SelectedBuilding;
-extern int g_14ce8dc;
-extern int g_14ce8cc;
+extern int io_LeftButtonDragLock;
+extern int io_LeftButtonClicked;
 extern unsigned short d2_CursorStateId;
-extern int g_6772c4;
+extern int CursorOsBypass;
 extern int gm_MarketEntity;
 extern int d2_InsideBuildingActive;
 extern int d2_EnteredBuildingEntity;
@@ -80,13 +80,13 @@ void __cdecl d2_RunWorldHudLoop(void)
 	v7 = gm_GetSeason((char*) &gm_GameTime);
 	g_677508 = -1;
 	d3_ResetWorldSceneState();
-	if (g_773ddc) {
+	if (d3_FloorGeometryDirty) {
 		d3_BuildFloorGeometry((int*) d3_CurrentFloor);
-		g_773ddc = 0;
+		d3_FloorGeometryDirty = 0;
 	}
 	savedRight = d2_MouseRightBoundary;
 	savedBottom = d2_MouseBottomBoundary;
-	v5 = g_6b5c80;
+	v5 = io_MouseLeftBound;
 	v6 = d2_MouseTopBoundary;
 	d3snd_AmbientEnabled = 1;
 	gm_InWorldHud = 1;
@@ -103,7 +103,7 @@ void __cdecl d2_RunWorldHudLoop(void)
 			}
 		}
 	}
-	if ((gm_ClientModeFlags & 1) && g_774950 == 1) {
+	if ((gm_ClientModeFlags & 1) && gm_TurnTickCounter == 1) {
 		v8 = gm_StartFilteredEntitySearch(1, 4, gm_LocalPlayerSlot);
 		while (v8) {
 			if (((int) v8) != *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x170)) {
@@ -118,14 +118,14 @@ void __cdecl d2_RunWorldHudLoop(void)
 	tb_SetCallbackPaused((int) gm_AdvanceGameClock, 0);
 	v9 = main_RunFrameLoop((int) d2_RunWorldHudLoop, 0x67fff);
 	while (v9) {
-		g_774658 = g_774650;
+		main_BaseFrameLoopDepth = main_FrameLoopDepth;
 		if (*(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].unk_198[0x19]) > 0)
 			lc_PlayerInJail();
 		d3_UpdateCameraController();
 
 		if (state == 0) {
-			if ((float) (gm_GameTimeHour & 0xffff) < *(float*) (v7 * 4 + (int) g_696540)
-				|| *(float*) (v7 * 4 + (int) g_696550) <= (float) (gm_GameTimeHour & 0xffff)) {
+			if ((float) (gm_GameTimeHour & 0xffff) < *(float*) (v7 * 4 + (int) gm_BuildingOpenHours)
+				|| *(float*) (v7 * 4 + (int) gm_BuildingCloseHours) <= (float) (gm_GameTimeHour & 0xffff)) {
 				v8 = gm_StartFilteredEntitySearch(1, 6);
 				while (v8) {
 					if (v8->f_95 != -1) {
@@ -139,8 +139,8 @@ void __cdecl d2_RunWorldHudLoop(void)
 				state = 1;
 			}
 		} else if (state == 1) {
-			if ((float) (gm_GameTimeHour & 0xffff) >= *(float*) (v7 * 4 + (int) g_696540)
-				&& (float) (gm_GameTimeHour & 0xffff) < *(float*) (v7 * 4 + (int) g_696550)) {
+			if ((float) (gm_GameTimeHour & 0xffff) >= *(float*) (v7 * 4 + (int) gm_BuildingOpenHours)
+				&& (float) (gm_GameTimeHour & 0xffff) < *(float*) (v7 * 4 + (int) gm_BuildingCloseHours)) {
 				v8 = gm_StartFilteredEntitySearch(1, 6);
 				while (v8) {
 					if (v8->f_95 == -1)
@@ -150,8 +150,8 @@ void __cdecl d2_RunWorldHudLoop(void)
 				state = 2;
 			}
 		} else if (state == 2) {
-			if ((float) (gm_GameTimeHour & 0xffff) < *(float*) (v7 * 4 + (int) g_696540)
-				|| *(float*) (v7 * 4 + (int) g_696550) <= (float) (gm_GameTimeHour & 0xffff)) {
+			if ((float) (gm_GameTimeHour & 0xffff) < *(float*) (v7 * 4 + (int) gm_BuildingOpenHours)
+				|| *(float*) (v7 * 4 + (int) gm_BuildingCloseHours) <= (float) (gm_GameTimeHour & 0xffff)) {
 				v8 = gm_StartFilteredEntitySearch(1, 6);
 				while (v8) {
 					if (v8->f_95 != -1) {
@@ -166,16 +166,16 @@ void __cdecl d2_RunWorldHudLoop(void)
 			}
 		}
 		d3_HandleCameraLevelKey();
-		if (g_14ce8d4 && !g_14ce8e4 && sv_HoveredBuilding && !d3_ActiveCameraAnimation)
+		if (io_LeftButtonDoubleClicked && !io_RightButtonHeld && sv_HoveredBuilding && !d3_ActiveCameraAnimation)
 			d3_FocusCameraOnEntity(sv_HoveredBuilding);
-		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == g_6a25dc)
+		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == d2_InfoPanelBuildBtnId)
 			d2_ShowBuildingMenu();
 		if (d2_SelectedBuilding) {
 			v10 = gm_GetEntityUiFlags(gm_LocalPlayerSlot, d2_SelectedBuilding, 0, 0);
 			v9 = d2_SelectedBuilding;
 			if (v9 && sv_HoveredBuilding == v9
-				&& (g_14ce8dc
-					|| (g_14ce8cc && d2_CursorStateId == 0xb))
+				&& (io_LeftButtonDragLock
+					|| (io_LeftButtonClicked && d2_CursorStateId == 0xb))
 				&& (v10 & 1)
 				&& !(*(unsigned char*) (v9 + 0x5a) & 1)) {
 				v11 = gm_CheckEntityType((void*) v9);
@@ -232,7 +232,7 @@ label_59a83a:
 	sv_ResetSelectionState();
 	d2_CursorStateId = 0;
 	d2_SuppressOverlay = 0;
-	g_6772c4 = 1;
+	CursorOsBypass = 1;
 	#ifdef REBREW_GOLD
 	io_SetMouseCursorPos((short)d2_MouseX, (short)d2_MouseY);
 #else
@@ -240,7 +240,7 @@ label_59a83a:
 #endif
 	d2_MouseRightBoundary = savedRight;
 	d2_MouseBottomBoundary = savedBottom;
-	g_6b5c80 = v5;
+	io_MouseLeftBound = v5;
 	d2_MouseTopBoundary = v6;
 	main_RunFrameLoop(0, 0x67fff);
 }

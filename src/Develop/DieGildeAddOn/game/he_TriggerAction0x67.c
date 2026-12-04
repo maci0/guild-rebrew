@@ -27,7 +27,7 @@ struct stats {
 extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
 
-extern float g_6629c0;
+extern float flt_0_7;
 extern float flt_1_0;
 
 unsigned short __cdecl gm_RandomMod(int);
@@ -80,7 +80,7 @@ void __cdecl he_TriggerLeaseOffer(void)
 	idx = gm_RandomMod(n);
 	gm_GetLawEntry(7, &info);
 	pick = cand[idx];
-	amount = ((*(int*) (pick + 0x65) + *(int*) (pick + 0x69)) * (((5 - info.level) * 0.1f + g_6629c0) * g_6628cc));
+	amount = ((*(int*) (pick + 0x65) + *(int*) (pick + 0x69)) * (((5 - info.level) * 0.1f + flt_0_7) * flt_0_5));
 	m.kind = 0x67;
 	m.when = gm_GameTime;
 	m.player = *(int*) (gm_CityEntity + 4);

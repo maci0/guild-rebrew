@@ -163,17 +163,17 @@ double __cdecl atan2(double, double);
 double __cdecl sin(double);
 double __cdecl cos(double);
 
-extern float g_1052bbc;
-extern float g_1052bb4;
+extern float d3_ViewportHalfWidth;
+extern float d3_ViewportHalfHeight;
 extern float d3_ProjectionDist;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_1042ce8;
-extern float g_1042fa4;
+extern float d3_FrustumHalfFovX;
+extern float d3_FrustumHalfFovY;
 extern float d3_ViewportZNear;
 extern float d3_ViewportZFar;
 extern float flt_0_0;
-extern float g_1042fc8[24];
-extern float g_10425a0[19];
+extern float d3_FrustumPlanes[24];
+extern float d3_FrustumCornerRays[19];
 
 typedef struct {
 	unsigned char b0 : 1;
@@ -191,8 +191,8 @@ typedef union {
 	MaskBits s;
 } Mask;
 
-extern float g_10432a0;
-extern float g_1043294;
+extern float d3_FrameMinDepth;
+extern float d3_FrameMaxDepth;
 
 /* Rebuilds the view frustum: the four side planes from the half-angles of the
  * viewport, the four corner rays and the near and far planes. */
@@ -207,69 +207,69 @@ void __cdecl d3_UpdateViewFrustum(void)
 	float a[3];
 	float m[16];
 
-	angle_x = atan2(g_1052bbc, d3_ProjectionDist);
-	g_1042ce8 = angle_x;
+	angle_x = atan2(d3_ViewportHalfWidth, d3_ProjectionDist);
+	d3_FrustumHalfFovX = angle_x;
 	s = sin(angle_x);
 	c = cos(angle_x);
-	g_1042fc8[0] = c;
-	g_1042fc8[1] = 0.0f;
-	g_1042fc8[2] = s;
-	g_1042fc8[3] = -1e-7f;
-	g_1042fc8[4] = -c;
-	g_1042fc8[5] = 0.0f;
-	g_1042fc8[6] = s;
-	g_1042fc8[7] = 1e-7f;
-	angle_y = atan2(g_1052bb4, -d3_ProjectionScaleY);
-	g_1042fa4 = angle_y;
-	g_1042fc8[8] = 0.0f;
+	d3_FrustumPlanes[0] = c;
+	d3_FrustumPlanes[1] = 0.0f;
+	d3_FrustumPlanes[2] = s;
+	d3_FrustumPlanes[3] = -1e-7f;
+	d3_FrustumPlanes[4] = -c;
+	d3_FrustumPlanes[5] = 0.0f;
+	d3_FrustumPlanes[6] = s;
+	d3_FrustumPlanes[7] = 1e-7f;
+	angle_y = atan2(d3_ViewportHalfHeight, -d3_ProjectionScaleY);
+	d3_FrustumHalfFovY = angle_y;
+	d3_FrustumPlanes[8] = 0.0f;
 	s = sin(angle_y);
 	c = cos(angle_y);
-	g_1042fc8[9] = c;
-	g_1042fc8[10] = s;
-	g_1042fc8[11] = 1e-7f;
-	g_1042fc8[12] = 0.0f;
-	g_1042fc8[13] = -c;
-	g_1042fc8[14] = s;
-	g_1042fc8[15] = -1e-7f;
+	d3_FrustumPlanes[9] = c;
+	d3_FrustumPlanes[10] = s;
+	d3_FrustumPlanes[11] = 1e-7f;
+	d3_FrustumPlanes[12] = 0.0f;
+	d3_FrustumPlanes[13] = -c;
+	d3_FrustumPlanes[14] = s;
+	d3_FrustumPlanes[15] = -1e-7f;
 	a[0] = -angle_y;
 	a[1] = -angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	g_10425a0[0] = (m[0] + m[4]) * flt_0_0 + m[8];
-	g_10425a0[1] = (m[1] + m[5]) * flt_0_0 + m[9];
-	g_10425a0[2] = (m[2] + m[6]) * flt_0_0 + m[10];
+	d3_FrustumCornerRays[0] = (m[0] + m[4]) * flt_0_0 + m[8];
+	d3_FrustumCornerRays[1] = (m[1] + m[5]) * flt_0_0 + m[9];
+	d3_FrustumCornerRays[2] = (m[2] + m[6]) * flt_0_0 + m[10];
 	a[0] = -angle_y;
 	a[1] = angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	g_10425a0[4] = (m[0] + m[4]) * flt_0_0 + m[8];
-	g_10425a0[5] = (m[1] + m[5]) * flt_0_0 + m[9];
-	g_10425a0[6] = (m[2] + m[6]) * flt_0_0 + m[10];
+	d3_FrustumCornerRays[4] = (m[0] + m[4]) * flt_0_0 + m[8];
+	d3_FrustumCornerRays[5] = (m[1] + m[5]) * flt_0_0 + m[9];
+	d3_FrustumCornerRays[6] = (m[2] + m[6]) * flt_0_0 + m[10];
 	a[0] = angle_y;
 	a[1] = -angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	g_10425a0[8] = (m[0] + m[4]) * flt_0_0 + m[8];
-	g_10425a0[9] = (m[1] + m[5]) * flt_0_0 + m[9];
-	g_10425a0[10] = (m[2] + m[6]) * flt_0_0 + m[10];
+	d3_FrustumCornerRays[8] = (m[0] + m[4]) * flt_0_0 + m[8];
+	d3_FrustumCornerRays[9] = (m[1] + m[5]) * flt_0_0 + m[9];
+	d3_FrustumCornerRays[10] = (m[2] + m[6]) * flt_0_0 + m[10];
 	a[0] = angle_y;
 	a[1] = angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	g_10425a0[16] = 0.0f;
-	g_10425a0[17] = 0.0f;
-	g_10425a0[18] = 1.0f;
-	g_1042fc8[16] = 0.0f;
-	g_1042fc8[17] = 0.0f;
-	g_1042fc8[18] = 1.0f;
-	g_1042fc8[19] = d3_ViewportZNear;
-	g_1042fc8[20] = 0.0f;
-	g_10425a0[12] = (m[0] + m[4]) * flt_0_0 + m[8];
-	g_10425a0[13] = (m[1] + m[5]) * flt_0_0 + m[9];
-	g_10425a0[14] = (m[2] + m[6]) * flt_0_0 + m[10];
-	g_1042fc8[21] = 0.0f;
-	g_1042fc8[22] = -1.0f;
-	g_1042fc8[23] = -d3_ViewportZFar;
+	d3_FrustumCornerRays[16] = 0.0f;
+	d3_FrustumCornerRays[17] = 0.0f;
+	d3_FrustumCornerRays[18] = 1.0f;
+	d3_FrustumPlanes[16] = 0.0f;
+	d3_FrustumPlanes[17] = 0.0f;
+	d3_FrustumPlanes[18] = 1.0f;
+	d3_FrustumPlanes[19] = d3_ViewportZNear;
+	d3_FrustumPlanes[20] = 0.0f;
+	d3_FrustumCornerRays[12] = (m[0] + m[4]) * flt_0_0 + m[8];
+	d3_FrustumCornerRays[13] = (m[1] + m[5]) * flt_0_0 + m[9];
+	d3_FrustumCornerRays[14] = (m[2] + m[6]) * flt_0_0 + m[10];
+	d3_FrustumPlanes[21] = 0.0f;
+	d3_FrustumPlanes[22] = -1.0f;
+	d3_FrustumPlanes[23] = -d3_ViewportZFar;
 }
 
 /* Tests the eight corner rays against the four side planes and the near/far
@@ -291,14 +291,14 @@ unsigned char __cdecl d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pma
 	common.b = 0x3f;
 	q = p + 2;
 	for (i = 0; i < 8; i++) {
-		f.b = (g_1042fc8[0] * q[-2] + g_1042fc8[1] * q[-1]
-			+ g_1042fc8[2] * q[0] < g_1042fc8[3]) & 1;
-		f.s.b1 = (g_1042fc8[4] * q[-2] + g_1042fc8[5] * q[-1]
-			+ g_1042fc8[6] * q[0] < g_1042fc8[7]);
-		f.s.b2 = (g_1042fc8[8] * q[-2] + g_1042fc8[9] * q[-1]
-			+ g_1042fc8[10] * q[0] < g_1042fc8[11]);
-		f.s.b3 = (g_1042fc8[12] * q[-2] + g_1042fc8[13] * q[-1]
-			+ g_1042fc8[14] * q[0] < g_1042fc8[15]);
+		f.b = (d3_FrustumPlanes[0] * q[-2] + d3_FrustumPlanes[1] * q[-1]
+			+ d3_FrustumPlanes[2] * q[0] < d3_FrustumPlanes[3]) & 1;
+		f.s.b1 = (d3_FrustumPlanes[4] * q[-2] + d3_FrustumPlanes[5] * q[-1]
+			+ d3_FrustumPlanes[6] * q[0] < d3_FrustumPlanes[7]);
+		f.s.b2 = (d3_FrustumPlanes[8] * q[-2] + d3_FrustumPlanes[9] * q[-1]
+			+ d3_FrustumPlanes[10] * q[0] < d3_FrustumPlanes[11]);
+		f.s.b3 = (d3_FrustumPlanes[12] * q[-2] + d3_FrustumPlanes[13] * q[-1]
+			+ d3_FrustumPlanes[14] * q[0] < d3_FrustumPlanes[15]);
 		f.s.b4 = (q[0] < d3_ViewportZNear);
 		f.s.b5 = (q[0] > d3_ViewportZFar);
 		flags.b |= f.b;
@@ -319,13 +319,13 @@ unsigned char __cdecl d3_TestBoxAgainstFrustum(float* p, float* pmin, float* pma
 		}
 		if (pmin) {
 			*pmin = lo;
-			if (!(g_10432a0 < lo))
-				g_10432a0 = lo;
+			if (!(d3_FrameMinDepth < lo))
+				d3_FrameMinDepth = lo;
 		}
 		if (pmax) {
 			*pmax = hi;
-			if (!(g_1043294 > hi))
-				g_1043294 = hi;
+			if (!(d3_FrameMaxDepth > hi))
+				d3_FrameMaxDepth = hi;
 		}
 	}
 	return flags.b;

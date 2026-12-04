@@ -20,7 +20,7 @@ void __cdecl UpdateSceneLighting(unsigned char flag)
 #if defined(REBREW_GOLD)
     LightingUpdateCount++;
     if (flag == 0) {
-        if (g_633438 == 0) {
+        if (d3_EditorModeEnabled == 0) {
             goto update_terrain;
         }
     } else if (flag > 1) {

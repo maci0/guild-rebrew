@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/rgb.h"
 
-extern int g_100f1a8;
-extern RGB_COLOR g_100f1b8;
+extern int d2_ActiveTextColorPacked16;
+extern RGB_COLOR d2_ActiveTextColorRgb;
 
 int __cdecl d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);
 
@@ -12,8 +12,8 @@ void __cdecl d2_SetActiveTextColor(unsigned char r, unsigned char g, unsigned ch
 	int c;
 
 	c = d2_PackColorForPixelFormat(r, g, b);
-	g_100f1a8 = (c << 16) | c;
-	g_100f1b8.r = r;
-	g_100f1b8.g = g;
-	g_100f1b8.b = b;
+	d2_ActiveTextColorPacked16 = (c << 16) | c;
+	d2_ActiveTextColorRgb.r = r;
+	d2_ActiveTextColorRgb.g = g;
+	d2_ActiveTextColorRgb.b = b;
 }

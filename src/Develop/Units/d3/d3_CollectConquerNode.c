@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_68b820[];
-extern char* g_9b46c0[];
+extern char str_sp_CONQUER[];
+extern char* d3_CollectedNodes[];
 /* d3_CollectConquerNode — register the game in the pending table unless it exists. */
 
 int __cdecl strncmp(int, int, int);
@@ -12,10 +12,10 @@ char __cdecl d3_CollectConquerNode(int node)
 {
 	int index;
 
-	if (strncmp(node, (int) &g_68b820, 0xa) == 0) {
-		index = *&g_772f10;
-		*(int*) ((int) &g_9b46c0 + index * 4) = node;
-		*&g_772f10 = index + 1;
+	if (strncmp(node, (int) &str_sp_CONQUER, 0xa) == 0) {
+		index = *&d3_CollectedNodeCount;
+		*(int*) ((int) &d3_CollectedNodes + index * 4) = node;
+		*&d3_CollectedNodeCount = index + 1;
 	}
 	return 1;
 }

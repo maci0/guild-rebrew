@@ -30,7 +30,7 @@ extern D2_RADIO_GROUP g_102cbc4[8];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-extern char g_6ac80c[];
+extern char str_misc_choosewappen[];
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -70,7 +70,7 @@ void __cdecl d2_ChooseWappen(void)
 	int found;
 	int r;
 
-	d = d2_LoadForm(0, 0, g_6ac80c);
+	d = d2_LoadForm(0, 0, str_misc_choosewappen);
 	d2_CenterDialogWindows(d);
 	d2_SetForm(d, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);

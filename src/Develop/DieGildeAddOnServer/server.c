@@ -214,7 +214,7 @@ int __cdecl srv_LoadBuf(void);
 #if !defined(REBREW_SERVER)
 #include "../DieGildeAddOn/game/aemter.h"
 
-extern char g_68d960[];
+extern char str_stat_id_name_fmt[];
 extern char* g_14a6554;
 
 char* __cdecl gm_LookupEntityRecordById(int);
@@ -1944,9 +1944,9 @@ void __cdecl srv_FormatStatFamily(char* x, char* out)
 	for (i = 0; i < 8; i++, p++) {
 		e = gm_LookupEntityRecordById(*p);
 		if (e != 0)
-			sprintf(buf, g_68d960, *(int*) (e + 4), e + 0x30);
+			sprintf(buf, str_stat_id_name_fmt, *(int*) (e + 4), e + 0x30);
 		else
-			sprintf(buf, g_68d960, -1, g_14a6554);
+			sprintf(buf, str_stat_id_name_fmt, -1, g_14a6554);
 		strcat(out, buf);
 	}
 }

@@ -17,7 +17,7 @@ void __cdecl he_SendCmdMessage(char*, char*, char*, char*);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
 extern int tp_d2_SelectedControl;
-extern int g_7747f0;
+extern int he_Event0x85Enabled;
 
 char* __cdecl gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
@@ -139,7 +139,7 @@ void __cdecl cut_PlayBirthCutscene(char* event)
 				break;
 			d2_SelectControl(w);
 		}
-		if (main_RunFrameLoop(0, cut_EventLoopFlags) == 0 || g_7747f0 != 0)
+		if (main_RunFrameLoop(0, cut_EventLoopFlags) == 0 || he_Event0x85Enabled != 0)
 			break;
 	}
 	cm_BeginPacketFieldDelta(child, ((ENTITY_SLOT*) child)->entity_id.s32);

@@ -12,10 +12,10 @@ void __cdecl d3_RegisterSceneObjectTl(char* o)
 		d3_SetObjectRotation(o, o + 0x84);
 	}
 	if (*(int*) (o + 0x218) != 0) {
-		*(char**) (o + 0x1f8) = g_1042538;
+		*(char**) (o + 0x1f8) = d3_SceneRootSentinelTail;
 		*(char**) (o + 0x1f4) = d3_SceneObjectSentinel;
-		*(char**) (g_1042538 + 0x1f4) = o;
-		g_1042538 = o;
+		*(char**) (d3_SceneRootSentinelTail + 0x1f4) = o;
+		d3_SceneRootSentinelTail = o;
 		o[0x214] |= 3;
 	}
 	*(int*) (o + 0x20c) = d3_ActiveScene;

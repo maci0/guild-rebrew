@@ -25,17 +25,17 @@ int __cdecl shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, un
 #define DEFAULT_FONT_ADVANCE_OFFSET 0x1a
 #define DEFAULT_FONT_SPACING d2_DefaultFontSpacing
 #define DEFAULT_FONT_SPACE (*(int*) 0x5fe724)
-#define DEFAULT_FONT_LIMIT g_00fb9072
+#define DEFAULT_FONT_LIMIT d2_ViewportWidth
 #define DEFAULT_TEXT_HEIGHT d2_LastTextHeight
 #define DEFAULT_TEXT_WIDTH d2_LastTextWidth
 #define DEFAULT_TEXT_LENGTH(text) strlen(text)
 #else
 extern char* d2_CurrentFontBank;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_1040494;
-extern int g_67d384;
-extern int g_772548;
-extern int g_772544;
+extern int d2_ViewportWidth;
+extern int d2_DefaultFontSpacing;
+extern int d2_LastTextHeight;
+extern int d2_LastTextWidth;
 extern char s_67d474[];
 
 int __cdecl d2_FindResourceByName(char* name);
@@ -52,11 +52,11 @@ void __cdecl d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
 #define DEFAULT_FONT_HEIGHT_OFFSET 8
 #define DEFAULT_FONT_BEARING_OFFSET 0x11
 #define DEFAULT_FONT_ADVANCE_OFFSET 0x15
-#define DEFAULT_FONT_SPACING g_67d384
-#define DEFAULT_FONT_SPACE g_67d380
-#define DEFAULT_FONT_LIMIT g_1040494
-#define DEFAULT_TEXT_HEIGHT g_772548
-#define DEFAULT_TEXT_WIDTH g_772544
+#define DEFAULT_FONT_SPACING d2_DefaultFontSpacing
+#define DEFAULT_FONT_SPACE d2_DefaultFontSpaceWidth
+#define DEFAULT_FONT_LIMIT d2_ViewportWidth
+#define DEFAULT_TEXT_HEIGHT d2_LastTextHeight
+#define DEFAULT_TEXT_WIDTH d2_LastTextWidth
 #define DEFAULT_TEXT_LENGTH(text) ((int) strlen(text))
 #endif
 

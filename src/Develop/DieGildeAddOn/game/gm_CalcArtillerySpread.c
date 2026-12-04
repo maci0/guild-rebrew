@@ -1,10 +1,10 @@
 
 
 
-extern float g_6652d4;
-extern float g_6652c8;
-extern float g_6652d0;
-extern float g_662960;
+extern float flt_0_003;
+extern float flt_0_03;
+extern float flt_0_004;
+extern float flt_0_04;
 
 int __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
 
@@ -21,12 +21,12 @@ void __cdecl gm_CalcArtillerySpread(char* p, float* o1, float* o2)
 		y = 0.17f;
 	}
 	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x25f)) {
-		x -= g_6652d4;
-		y -= g_6652c8;
+		x -= flt_0_003;
+		y -= flt_0_03;
 	}
 	if (gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x260)) {
-		x -= g_6652d0;
-		y -= g_662960;
+		x -= flt_0_004;
+		y -= flt_0_04;
 	}
 	*o1 = x;
 	*o2 = y;

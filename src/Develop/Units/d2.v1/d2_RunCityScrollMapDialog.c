@@ -25,10 +25,10 @@ typedef struct MsgCtx {
 /* SIZE 0x27ac */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_6ab3dc;
+extern int d2_CityScrollMapDragEnabled;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_empty[];
-extern char* g_774a68;
+extern char* d2_CityScrollMapObjects;
 
 int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_InitLandkarteDialog(MsgCtx*);
@@ -65,10 +65,10 @@ int __cdecl d2_RunCityScrollMapDialog(int flags, void* state, char* name, void (
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		g_6ab3dc = (tp_d2_SelectedControl == 0);
+		d2_CityScrollMapDragEnabled = (tp_d2_SelectedControl == 0);
 		d2_UpdateCityScrollMap(&ctx);
 		if (flags & 4) {
-			if (g_14ce8d8 != 0 && d2_CurrentElementId != -1) {
+			if (io_LeftButtonPressed != 0 && d2_CurrentElementId != -1) {
 				for (i = 0; i < 0x10; i++) {
 					if (ctx.ids10[i] != -1 && d2_CurrentElementId == ctx.ids10[i]) {
 						v = *(int*) (&((D2_CONTROL_TL*) (d2_Controls))[ctx.ids10[i]].associated_object);
@@ -87,17 +87,17 @@ int __cdecl d2_RunCityScrollMapDialog(int flags, void* state, char* name, void (
 				}
 			}
 		}
-		else if ((flags & 8) && g_14ce8d8 != 0 && d2_CurrentElementId != -1) {
+		else if ((flags & 8) && io_LeftButtonPressed != 0 && d2_CurrentElementId != -1) {
 			for (i = 0; i < 0x100; i++) {
 				if (ctx.ids[i] != -1 && ctx.ids[i] == d2_CurrentElementId) {
-					v = *(int*) (g_774a68 + i * 4);
+					v = *(int*) (d2_CityScrollMapObjects + i * 4);
 					d2_DialogCloseRequested = 1;
 					break;
 				}
 			}
 		}
 		for (i = 0; i < ctx.count; i++) {
-			if (d2_CurrentElementId != -1 && d2_CurrentElementId == ctx.queue[i].id && g_14ce8d8 != 0) {
+			if (d2_CurrentElementId != -1 && d2_CurrentElementId == ctx.queue[i].id && io_LeftButtonPressed != 0) {
 				v = 0;
 				if (flags & 1) {
 					v = ctx.queue[i].value;

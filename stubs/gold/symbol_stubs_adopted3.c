@@ -9,7 +9,6 @@
 /* Global variable stubs */
 #include <time.h>
 
-int g_1015f40[96] = {0};
-int g_772554 = 0;
+int d2_SuppressTextOutput = 0;
 
 /* Function stubs */

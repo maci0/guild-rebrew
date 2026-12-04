@@ -34,7 +34,7 @@ void* __cdecl d2_GetResourceData(int resource_id)
 
 	d2_ResourceOffset = 0;
 	if (((VfsEntry*)d2_FileObjTable)[resource_id].flags & 2) {
-		resource_id += g_772510;
+		resource_id += d2_ResourceResolutionTier;
 	}
 	if ((((VfsEntry*)d2_FileObjTable)[resource_id].kind == 5 || ((VfsEntry*)d2_FileObjTable)[resource_id].kind == 8) && ((VfsEntry*)d2_FileObjTable)[resource_id].offset == 0) {
 		if (((VfsEntry*)d2_FileObjTable)[((VfsEntry*)d2_FileObjTable)[resource_id].link].data == 0) {

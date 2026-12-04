@@ -9,7 +9,7 @@ extern char g_7e2430[5];
 extern char g_7e23e3;
 extern int g_14abee0[];
 extern int d2_DialogCloseRequested;
-extern int g_1040494;
+extern int d2_ViewportWidth;
 extern int d2_ScreenHeight;
 int __cdecl d3_SelectSceneContext();
 int __cdecl d2_CreateRadioGroup();
@@ -166,7 +166,7 @@ int __cdecl d2_RunChooseHistoryMenu(void)
 	d2_ClearRadioGroup(group);
 	d2_DestroyForm(dialog);
 	if (v12 != 0) {
-		v3 = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, (int) str_BLACK, 100, 1);
+		v3 = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, (int) str_BLACK, 100, 1);
 		*&main_LoopFlags = 0x12d6;
 		cut_EventLoopFlags = 0x12d6;
 		cut_WaitForScript(cut_PlayEventScript(0x6a4060));

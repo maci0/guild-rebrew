@@ -14,7 +14,7 @@ typedef struct
 extern Blob14 gm_LastCityPopTime;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern float g_99ec14;
+extern float gm_CityPopulationSlope;
 extern float flt_0_0;
 
 int __cdecl gm_GetElapsedMinutes(Blob14* a, Blob14* b);
@@ -31,7 +31,7 @@ void __cdecl gm_StepCityPopulation(void)
 		return;
 	}
 	if (gm_TargetCityPopulation != flt_0_0 && (*(Blob14*)&gm_GameTime).b > 6 && (*(Blob14*)&gm_GameTime).b < 0x15) {
-		gm_CityPopulation += r * g_99ec14;
+		gm_CityPopulation += r * gm_CityPopulationSlope;
 		lim = gm_TargetCityPopulation * 0.25;
 		if (gm_CityPopulation < lim) {
 			gm_CityPopulation = lim;

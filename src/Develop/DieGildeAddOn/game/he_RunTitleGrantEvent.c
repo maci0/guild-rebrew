@@ -3,24 +3,24 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_CityDisplayNames[];
 extern char gm_GameTime[];
-extern char g_6a5e78[];
-extern char g_6a5e60[];
-extern char g_6a5e40[];
-extern char g_6a5e24[];
-extern char g_6a5e10[];
-extern char g_6a5e00[];
-extern char g_6a438c[];
-extern char g_6a5de0[];
-extern char g_6a5dcc[];
-extern char g_6a5da8[];
-extern char g_6a5d3c[];
-extern char g_6a5d20[];
-extern char g_6a5d04[];
-extern char g_6a5ce8[];
-extern char g_6a5ccc[];
-extern char g_67d908[];
+extern char str_SPECIAL_TITEL[];
+extern char str_SPECIAL_TITEL_ANDERE[];
+extern char str_FanfarePositivHeldenhaftKurz[];
+extern char str_VERLEIHUNG_BUERGERRECHT[];
+extern char str_TITEL_MAENNLICH[];
+extern char str_TITEL_WEIBLICH[];
+extern char str_FanfarePositivHeldenhaftLang[];
+extern char str_FanfarePositivHeldenhaftMittel[];
+extern char str_VERLEIHUNG_TITEL[];
+extern char str_VERLEIHUNG_TITEL_ERHALTEN_HS_02[];
+extern char str_VERLEIHUNG_BUERGERRECHT_KONKURENT[];
+extern char str_VERLEIHUNG_TITEL_KONKURENT[];
+extern char str_VERLEIHUNG_TITEL_FB_HS_02[];
+extern char str_VERLEIHUNG_TITEL_FB_HS_03[];
+extern char str_VERLEIHUNG_TITEL_FB_HS_04[];
+extern char str_MausclickLinks_s_01[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char g_7749e8;
+extern char d2_UiActionModalActive;
 extern int tp_d2_ActiveHudSlot;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 int __cdecl gm_CompareGameTime(char*, char*);
@@ -67,9 +67,9 @@ void __cdecl he_RunTitleGrantEvent(char* obj)
 	case 0:
 		if (*(char**) (obj + 0x74) == 0) {
 			if (p == rec) {
-				d2_CreateActionPopupSlot(obj, 0, 0, g_6a5e78, 0x5fd);
+				d2_CreateActionPopupSlot(obj, 0, 0, str_SPECIAL_TITEL, 0x5fd);
 			} else {
-				d2_CreateActionPopupSlot(obj, 0, 0, g_6a5e60, 0x5fe);
+				d2_CreateActionPopupSlot(obj, 0, 0, str_SPECIAL_TITEL_ANDERE, 0x5fe);
 			}
 		}
 
@@ -107,29 +107,29 @@ void __cdecl he_RunTitleGrantEvent(char* obj)
 					(p->gender != 0) ? 0x120 : 0x116);
 			}
 			if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 2) {
-				d3snd_QueueSound(-7, 0, g_6a5e40, 0, 0x64);
-				d3snd_QueueSound(-8, 0, g_6a5e24, 0, 0xfa);
-				d3snd_QueueSound(-8, 0, (p->gender == 0) ? g_6a5e10 : g_6a5e00, ((HE_ACTION_RECORD*) obj)->f_ac.u8[0], 0x64);
-				d3snd_QueueSound(-7, 0, g_67d908, -1, 0);
+				d3snd_QueueSound(-7, 0, str_FanfarePositivHeldenhaftKurz, 0, 0x64);
+				d3snd_QueueSound(-8, 0, str_VERLEIHUNG_BUERGERRECHT, 0, 0xfa);
+				d3snd_QueueSound(-8, 0, (p->gender == 0) ? str_TITEL_MAENNLICH : str_TITEL_WEIBLICH, ((HE_ACTION_RECORD*) obj)->f_ac.u8[0], 0x64);
+				d3snd_QueueSound(-7, 0, str_MausclickLinks_s_01, -1, 0);
 			} else {
 				if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] <= 3) {
-					d3snd_QueueSound(-7, 0, g_6a5e40, 0, 0x64);
+					d3snd_QueueSound(-7, 0, str_FanfarePositivHeldenhaftKurz, 0, 0x64);
 				} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] < 6) {
-					d3snd_QueueSound(-7, 0, g_6a5de0, 0, 0x64);
+					d3snd_QueueSound(-7, 0, str_FanfarePositivHeldenhaftMittel, 0, 0x64);
 				} else {
-					d3snd_QueueSound(-7, 0, g_6a438c, 0, 0x64);
+					d3snd_QueueSound(-7, 0, str_FanfarePositivHeldenhaftLang, 0, 0x64);
 				}
 				if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] < 7) {
-					d3snd_QueueSound(-8, 0, g_6a5dcc, 0, 0xfa);
-					d3snd_QueueSound(-8, 0, (p->gender == 0) ? g_6a5e10 : g_6a5e00, ((HE_ACTION_RECORD*) obj)->f_ac.u8[0], 0x64);
+					d3snd_QueueSound(-8, 0, str_VERLEIHUNG_TITEL, 0, 0xfa);
+					d3snd_QueueSound(-8, 0, (p->gender == 0) ? str_TITEL_MAENNLICH : str_TITEL_WEIBLICH, ((HE_ACTION_RECORD*) obj)->f_ac.u8[0], 0x64);
 				} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 7) {
-					d3snd_QueueSound(-7, 0, g_6a5da8, -1, 0x64);
+					d3snd_QueueSound(-7, 0, str_VERLEIHUNG_TITEL_ERHALTEN_HS_02, -1, 0x64);
 				} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 8) {
 					d3snd_QueueSound(-7, 0, "_VERLEIHUNG_TITEL_ERHALTEN_HS_03", -1, 0x64);
 				} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 9) {
 					d3snd_QueueSound(-7, 0, "_VERLEIHUNG_TITEL_ERHALTEN_HS_04", -1, 0x64);
 				}
-				d3snd_QueueSound(-7, 0, g_67d908, -1, 0);
+				d3snd_QueueSound(-7, 0, str_MausclickLinks_s_01, -1, 0);
 			}
 		} else {
 			if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 9) {
@@ -148,16 +148,16 @@ void __cdecl he_RunTitleGrantEvent(char* obj)
 				io_AppendText((char*) (0x161b), p->entity_index);
 			}
 			if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 2) {
-				d3snd_QueueSound(-8, 0, g_6a5d3c, 0, 0x64);
+				d3snd_QueueSound(-8, 0, str_VERLEIHUNG_BUERGERRECHT_KONKURENT, 0, 0x64);
 			} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] < 7) {
-				d3snd_QueueSound(-8, 0, g_6a5d20, 0, 0x64);
-				d3snd_QueueSound(-8, 0, (p->gender == 0) ? g_6a5e10 : g_6a5e00, ((HE_ACTION_RECORD*) obj)->f_ac.u8[0], 0x64);
+				d3snd_QueueSound(-8, 0, str_VERLEIHUNG_TITEL_KONKURENT, 0, 0x64);
+				d3snd_QueueSound(-8, 0, (p->gender == 0) ? str_TITEL_MAENNLICH : str_TITEL_WEIBLICH, ((HE_ACTION_RECORD*) obj)->f_ac.u8[0], 0x64);
 			} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 7) {
-				d3snd_QueueSound(-7, 0, g_6a5d04, -1, 0x64);
+				d3snd_QueueSound(-7, 0, str_VERLEIHUNG_TITEL_FB_HS_02, -1, 0x64);
 			} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 8) {
-				d3snd_QueueSound(-7, 0, g_6a5ce8, -1, 0x64);
+				d3snd_QueueSound(-7, 0, str_VERLEIHUNG_TITEL_FB_HS_03, -1, 0x64);
 			} else if (((HE_ACTION_RECORD*) obj)->f_ac.u8[0] == 9) {
-				d3snd_QueueSound(-7, 0, g_6a5ccc, -1, 0x64);
+				d3snd_QueueSound(-7, 0, str_VERLEIHUNG_TITEL_FB_HS_04, -1, 0x64);
 			}
 		}
 
@@ -171,7 +171,7 @@ void __cdecl he_RunTitleGrantEvent(char* obj)
 			((HE_ACTION_RECORD*) obj)->f_70 = 0;
 			return;
 		}
-		if (g_100f884 != *(int*) (h + 8) && g_7749e8 == 0) {
+		if (he_ActivePromptActorId != *(int*) (h + 8) && d2_UiActionModalActive == 0) {
 			return;
 		}
 		if (d2_DialogButtonAction == 2) {
@@ -179,13 +179,13 @@ void __cdecl he_RunTitleGrantEvent(char* obj)
 			he_FreeAction(obj);
 			return;
 		}
-		if (g_7749e8 == 0) {
+		if (d2_UiActionModalActive == 0) {
 			return;
 		}
 		if (tp_d2_ActiveHudSlot != (int) h) {
 			return;
 		}
-		g_7749e8 = 0;
+		d2_UiActionModalActive = 0;
 		d2_CloseActionPopup(obj);
 		he_FreeAction(obj);
 		break;

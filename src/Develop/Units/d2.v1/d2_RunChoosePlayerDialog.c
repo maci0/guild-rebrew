@@ -8,19 +8,21 @@ extern int g_14abe74;
 extern int g_14abe78;
 extern int g_14abe80;
 extern int g_14abe84;
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
 extern int d2_CurrentWindowId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/vfs/vfs.h"
-extern char g_7e22c0[];
+extern char io_GameIniPath[];
 extern char g_7e23ea[];
 extern char g_7e240a[];
 extern int g_7e23e4;
 extern char g_7e23e8;
 extern char g_7e23e9; extern unsigned char g_7e23e1; extern unsigned char g_7e23e2;
-extern char g_7e23e0[];
+extern char d2_MenuPlayerSetup[];
 
 extern char s_6a1e4c[]; /* "Network" */
 extern char s_6a1e54[]; /* "Name" */
@@ -83,16 +85,16 @@ void __cdecl d2_SelectControl(int);
 #define g_14abe78 (*(int*)0x1440d18)
 #define g_14abe80 (*(int*)0x1440d20)
 #define g_14abe84 (*(int*)0x1440d24)
-#define g_7e22c0 ((char*)0x75e480)
+#define io_GameIniPath ((char*)0x75e480)
 #define g_7e23ea ((char*)0x75e5aa)
 #define g_7e240a ((char*)0x75e5ca)
 #define g_7e23e4 (*(int*)0x75e5a4)
 #define g_7e23e8 (*(char*)0x75e5a8)
 #define g_7e23e9 (*(char*)0x75e5a9)
-#define g_7e23e0 ((char*)0x75e5a0)
+#define d2_MenuPlayerSetup ((char*)0x75e5a0)
 #define g_7e23e1 (*(unsigned char*)0x75e5a1)
 #define g_7e23e2 (*(unsigned char*)0x75e5a2)
-#define g_7e1d00 ((char*)0x75dec0)
+#define d2_SelectedPlayerName ((char*)0x75dec0)
 #define s_6a1e4c ((char*)0x623110)
 #define s_6a1e54 ((char*)0x623118)
 #define s_6a1e3c ((char*)0x623100)
@@ -170,15 +172,15 @@ int __cdecl d2_RunChoosePlayerDialog(int a0, int a1)
 	list = 0;
 	v9 = 0;
 	GetPrivateProfileStringA(s_6a1e4c, s_6a1e54, s_6a401c, g_7e23ea, 0x20,
-	    g_7e22c0);
+	    io_GameIniPath);
 	GetPrivateProfileStringA(s_6a1e4c, s_6a1e3c, s_6a4010, g_7e240a, 0x20,
-	    g_7e22c0);
-	g_7e23e4 = GetPrivateProfileIntA(s_6a1e4c, s_6a4008, 0, g_7e22c0) + 0x59a;
-	g_7e23e8 = GetPrivateProfileIntA(s_6a1e4c, s_6a3ffc, 0, g_7e22c0);
-	g_7e23e9 = GetPrivateProfileIntA(s_6a1e4c, s_6a3ff4, 0, g_7e22c0);
+	    io_GameIniPath);
+	g_7e23e4 = GetPrivateProfileIntA(s_6a1e4c, s_6a4008, 0, io_GameIniPath) + 0x59a;
+	g_7e23e8 = GetPrivateProfileIntA(s_6a1e4c, s_6a3ffc, 0, io_GameIniPath);
+	g_7e23e9 = GetPrivateProfileIntA(s_6a1e4c, s_6a3ff4, 0, io_GameIniPath);
 	dlg = d2_LoadForm(0, 0, s_6a3fe0);
 	d2_CenterDialogWindows(dlg);
-	txt_GetCitySelectInfo(g_7e1d00, buf);
+	txt_GetCitySelectInfo(d2_SelectedPlayerName, buf);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x1acf), buf);
 	firstNameField = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) (0x1ad0), 0x1ad2));
@@ -313,7 +315,7 @@ int __cdecl d2_RunChoosePlayerDialog(int a0, int a1)
 				v9++;
 			}
 		} else if (v9 == 5) {
-			g_7e23e0[0] = 0;
+			d2_MenuPlayerSetup[0] = 0;
 			g_7e23e1 = 0;
 			g_7e23e2 = 0x12;
 			g_7e23e4 = PLAYER_CONTROL_RESOURCE(
@@ -331,18 +333,18 @@ int __cdecl d2_RunChoosePlayerDialog(int a0, int a1)
 		d2_ClearRadioGroup(list);
 		d2_DestroyForm(dlg);
 		WritePrivateProfileStringA(s_6a1e4c, s_6a1e54, g_7e23ea,
-		    g_7e22c0);
+		    io_GameIniPath);
 		WritePrivateProfileStringA(s_6a1e4c, s_6a1e3c, g_7e240a,
-		    g_7e22c0);
+		    io_GameIniPath);
 		itoa(g_7e23e4 - 0x59a, itoa_buf, 10);
 		WritePrivateProfileStringA(s_6a1e4c, s_6a4008, itoa_buf,
-		    g_7e22c0);
+		    io_GameIniPath);
 		itoa(g_7e23e8 & 0xff, itoa_buf, 10);
 		WritePrivateProfileStringA(s_6a1e4c, s_6a3ffc, itoa_buf,
-		    g_7e22c0);
+		    io_GameIniPath);
 		itoa((unsigned char) g_7e23e9, itoa_buf, 10);
 		WritePrivateProfileStringA(s_6a1e4c, s_6a3ff4, itoa_buf,
-		    g_7e22c0);
+		    io_GameIniPath);
 		return result;
 	}
 }

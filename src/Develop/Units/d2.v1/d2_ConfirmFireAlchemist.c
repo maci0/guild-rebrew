@@ -1,5 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char g_6a93e0[];
+extern char str_Locations_Domizil_skill[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
@@ -29,7 +29,7 @@ int __cdecl d2_ConfirmFireAlchemist(char* a, int* unused)
 	if (ahm_GetWorkshopOwner(a) == 0) {
 		return 0;
 	}
-	h = d2_LoadForm(0, 0, g_6a93e0);
+	h = d2_LoadForm(0, 0, str_Locations_Domizil_skill);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);

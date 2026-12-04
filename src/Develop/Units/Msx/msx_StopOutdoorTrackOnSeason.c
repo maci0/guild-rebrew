@@ -6,21 +6,21 @@
 
 extern volatile int gm_GameTicks;
 extern char gm_InWorldHud;
-extern float g_6819b0;
+extern float msx_MusicFrequency;
 extern float flt_0_0;
 #ifdef REBREW_GOLD
 extern float flt_1_0;
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_664ea4;
-extern int g_772e64;
-extern int g_772e68;
-extern int g_772e60;
-extern char* g_772e5c;
-extern char* g_772e58;
-extern int g_689d20;
-extern char g_772a10[];
-extern char g_772d58[];
+extern float flt_240000_0;
+extern int msx_LastMusicSeason;
+extern int msx_LastLocationCheckTick;
+extern int msx_PauseLengthMs;
+extern char* msx_LastSelectedBuilding;
+extern char* msx_LastVisitedBuilding;
+extern int msx_PauseStartTime;
+extern char msx_SeasonTrackLogBuf[];
+extern char msx_LastOutdoorTrackName[];
 extern char* d2_InteriorBuilding;
 extern pos14_7f4c00 gm_GameTime;
 
@@ -82,27 +82,27 @@ void __cdecl msx_StopOutdoorTrackOnSeason(void)
 	if (gm_InWorldHud == 0) {
 		return;
 	}
-	if (!(g_6819b0 > flt_0_0)) {
+	if (!(msx_MusicFrequency > flt_0_0)) {
 		return;
 	}
-	if (g_772e64 != gm_GetSeason((int*) &gm_GameTime)) {
-		if (g_772e64 != 0) {
+	if (msx_LastMusicSeason != gm_GetSeason((int*) &gm_GameTime)) {
+		if (msx_LastMusicSeason != 0) {
 			slot = msx_FindGroupByKey(0x2694);
-			g_772e64 = gm_GetSeason((int*) &gm_GameTime);
+			msx_LastMusicSeason = gm_GetSeason((int*) &gm_GameTime);
 			if (slot < 0) {
 				return;
 			}
 			idx = slot * 0x114;
 			if (*(char*) (ADDR_68822A + idx) != 0) {
-				sprintf(g_772a10, (char*) ADDR_68A448, (char*) (ADDR_688128 + idx));
+				sprintf(msx_SeasonTrackLogBuf, (char*) ADDR_68A448, (char*) (ADDR_688128 + idx));
 				p = tp_msx_CurrentTrack;
 				*(short*) (ADDR_688228 + idx) = (*(short*) (ADDR_688228 + idx) - 0x1e);
 				*(char*) (ADDR_68822A + idx) = 0;
 				if (p != 0) {
 					msx_StopTrack((int) p, 1);
-					strcpy(g_772d58, (char*) tp_msx_CurrentTrack);
+					strcpy(msx_LastOutdoorTrackName, (char*) tp_msx_CurrentTrack);
 					p = 0;
-					g_689d20 = 1;
+					msx_PauseStartTime = 1;
 					tp_msx_CurrentTrack = p;
 				}
 			} else {
@@ -110,11 +110,11 @@ void __cdecl msx_StopOutdoorTrackOnSeason(void)
 			}
 			*(char*) (ADDR_688128 + idx) = 0;
 			if (p != 0) {
-				sprintf(g_772a10, (char*) ADDR_68A418, (char*) p);
+				sprintf(msx_SeasonTrackLogBuf, (char*) ADDR_68A418, (char*) p);
 			}
 			return;
 		}
-		g_772e64 = gm_GetSeason((int*) &gm_GameTime);
+		msx_LastMusicSeason = gm_GetSeason((int*) &gm_GameTime);
 		return;
 	}
 	p = tp_msx_CurrentTrack;
@@ -129,71 +129,71 @@ void __cdecl msx_StopOutdoorTrackOnSeason(void)
 			if (p->f108 - p->f10c < 0x4e20) {
 				*(char*) (ADDR_688128 + idx) = 0;
 			}
-			sprintf(g_772a10, (char*) ADDR_68A3F8, (char*) (ADDR_688128 + idx));
+			sprintf(msx_SeasonTrackLogBuf, (char*) ADDR_68A3F8, (char*) (ADDR_688128 + idx));
 		}
-		strcpy(g_772d58, (char*) p);
+		strcpy(msx_LastOutdoorTrackName, (char*) p);
 		tp_msx_CurrentTrack = 0;
-		g_689d20 = now;
-		g_772e60 = ((flt_1_0 - g_6819b0) * g_664ea4);
-		sprintf(g_772a10, (char*) ADDR_68A3CC, now, g_772e60);
+		msx_PauseStartTime = now;
+		msx_PauseLengthMs = ((flt_1_0 - msx_MusicFrequency) * flt_240000_0);
+		sprintf(msx_SeasonTrackLogBuf, (char*) ADDR_68A3CC, now, msx_PauseLengthMs);
 		return;
 	}
 	goto noptr;
 check:
 	cc = sv_SelectedBuilding;
-	if ((unsigned int) (now - g_772e68) > 0x9c40 && tp_msx_CurrentTrack != tp_msx_MusicTrack) {
-		if ((d2_VisitedBuilding != 0 && g_772e58 != d2_VisitedBuilding) ||
-		    (d2_InteriorBuilding != 0 && g_772e58 != d2_InteriorBuilding) ||
-		    (d2_VisitedBuilding == 0 && d2_InteriorBuilding == 0 && g_772e58 != 0)) {
+	if ((unsigned int) (now - msx_LastLocationCheckTick) > 0x9c40 && tp_msx_CurrentTrack != tp_msx_MusicTrack) {
+		if ((d2_VisitedBuilding != 0 && msx_LastVisitedBuilding != d2_VisitedBuilding) ||
+		    (d2_InteriorBuilding != 0 && msx_LastVisitedBuilding != d2_InteriorBuilding) ||
+		    (d2_VisitedBuilding == 0 && d2_InteriorBuilding == 0 && msx_LastVisitedBuilding != 0)) {
 			goto restart;
 		}
 	}
-	if (g_772e5c == cc) {
+	if (msx_LastSelectedBuilding == cc) {
 		return;
 	}
-	if (g_772e58 == 0) {
+	if (msx_LastVisitedBuilding == 0) {
 		return;
 	}
-	if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[(unsigned char)*g_772e58].category != 2) {
+	if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[(unsigned char)*msx_LastVisitedBuilding].category != 2) {
 		return;
 	}
 restart:
 	slot = msx_FindActiveGroup();
-	g_772e58 = d2_VisitedBuilding != 0 ? d2_VisitedBuilding : d2_InteriorBuilding;
-	g_772e5c = cc;
+	msx_LastVisitedBuilding = d2_VisitedBuilding != 0 ? d2_VisitedBuilding : d2_InteriorBuilding;
+	msx_LastSelectedBuilding = cc;
 	thr = msx_LocationTrackGroups[slot].score;
 	roll = gm_RandomMod(0x80);
 	if ((int) roll < thr) {
-		kind = g_772e58 != 0 ? ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[(unsigned char)*g_772e58].category : 0x2694;
+		kind = msx_LastVisitedBuilding != 0 ? ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[(unsigned char)*msx_LastVisitedBuilding].category : 0x2694;
 		for (j = 0; msx_LocationTrackGroups[slot].ids[j] != 0; j++) {
 			if (msx_LocationTrackGroups[slot].ids[j] == kind) {
 				break;
 			}
 		}
 		if (msx_LocationTrackGroups[slot].ids[j] == 0) {
-			sprintf(g_772a10, (char*) ADDR_68A388, msx_LocationTrackGroups[slot].name, thr);
-			g_772e68 = now;
+			sprintf(msx_SeasonTrackLogBuf, (char*) ADDR_68A388, msx_LocationTrackGroups[slot].name, thr);
+			msx_LastLocationCheckTick = now;
 			goto play;
 		}
 		return;
 	}
-	g_772e68 = now - 0x3a98;
+	msx_LastLocationCheckTick = now - 0x3a98;
 	return;
 noptr:
-	if (g_689d20 != 0) {
-		if ((unsigned int) (g_772e60 + g_689d20) >= (unsigned int) now) {
+	if (msx_PauseStartTime != 0) {
+		if ((unsigned int) (msx_PauseLengthMs + msx_PauseStartTime) >= (unsigned int) now) {
 			return;
 		}
 	}
 	cc = d2_VisitedBuilding;
-	g_689d20 = 0;
+	msx_PauseStartTime = 0;
 	if (cc == 0) {
 		cc = d2_InteriorBuilding;
 	}
-	g_772e58 = cc;
-	g_772e68 = now;
+	msx_LastVisitedBuilding = cc;
+	msx_LastLocationCheckTick = now;
 play:
-	if (g_772e58 != 0) {
+	if (msx_LastVisitedBuilding != 0) {
 		msx_StartLocationTrack();
 	} else {
 		msx_SelectOutdoorTrack();

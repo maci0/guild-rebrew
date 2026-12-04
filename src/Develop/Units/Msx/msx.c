@@ -3,8 +3,8 @@
 #include <string.h>
 #include "msx.h"
 
-extern int g_6b719c;
-extern char g_6b6f90[];
+extern int msx_LastReportedDelayPeak;
+extern char msx_TrackLogBuffer[];
 int __cdecl msx_GetTimerHighestDelay(void);
 
 /* ADDRESS: GOLDDE 0x0041cc20 */
@@ -61,11 +61,11 @@ int __cdecl msx_StartTrackInternal(Chan_14cc460* c, int restart)
 		return 0;
 	}
 	EnterCriticalSection(&msx_TrackLock);
-	if (g_6b719c != 0) {
-		sprintf(g_6b6f90, "Reporting last delaypeak: %d", msx_GetTimerHighestDelay());
+	if (msx_LastReportedDelayPeak != 0) {
+		sprintf(msx_TrackLogBuffer, "Reporting last delaypeak: %d", msx_GetTimerHighestDelay());
 	}
 	else {
-		g_6b719c = msx_GetTimerHighestDelay();
+		msx_LastReportedDelayPeak = msx_GetTimerHighestDelay();
 	}
 	if (c->active == 0) {
 		strcpy(path, msx_TrackPath);
@@ -116,13 +116,13 @@ int __cdecl msx_StartTrackInternal(Chan_14cc460* c, int restart)
 		}
 		cur = msx_FindActiveTrack();
 		if (c->bAmbient == 0 && cur != 0) {
-			sprintf(g_6b6f90, "Queuing Track %s after Track %s !", c->name, cur->name);
+			sprintf(msx_TrackLogBuffer, "Queuing Track %s after Track %s !", c->name, cur->name);
 			cur->next = c;
 			c->b105 = 1;
 			msx_StartTrackFade(cur, 2);
 		}
 		else {
-			sprintf(g_6b6f90, "Starting Track %s !", c->name);
+			sprintf(msx_TrackLogBuffer, "Starting Track %s !", c->name);
 			c->b105 = 0;
 			msx_PauseStream(c->handle, 0);
 			c->active = 1;

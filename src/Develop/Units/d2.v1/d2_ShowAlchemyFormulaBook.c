@@ -72,7 +72,6 @@ typedef struct D2_WIN {
 	short width;
 	char pad0a[0x3c4 - 0x0a];
 } D2_WIN;
-#define d2_Controls g_00f8f080
 #endif
 #include "Develop/DieGildeAddOn/game/spiel.h"
 

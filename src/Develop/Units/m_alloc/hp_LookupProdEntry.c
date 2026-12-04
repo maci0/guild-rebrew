@@ -7,7 +7,7 @@ typedef struct {
 	char rest[0x14];
 } Entry;
 
-extern Entry g_666044[];
+extern Entry hp_SpecialProdEntries[];
 #include "Develop/client_types.h"
 extern Rec15_699058 g_699058[37];
 
@@ -18,8 +18,8 @@ Entry* __cdecl hp_LookupProdEntry(char* c)
 
 	if (*c == 0x20 || *c == 0x1e || *c == 0x1f) {
 		for (i = 0; i < 3; i++) {
-			if (g_666044[i].key == *c) {
-				return &g_666044[i];
+			if (hp_SpecialProdEntries[i].key == *c) {
+				return &hp_SpecialProdEntries[i];
 			}
 		}
 	}

@@ -6,7 +6,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern int ai_MeisterDebugState;
-extern int g_100dc24;
+extern int ai_MeisterAssignedEntityId;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 void *__cdecl gm_QueryEntities(int, int, int, int, int);
@@ -133,9 +133,9 @@ void __cdecl ai_CalcMeisterWache(Master47de* master)
 		}
 	}
 	if (ai_MeisterDebugState == meister->home_building.s32) {
-		g_100dc34 = count;
+		ai_MeisterHelperCount = count;
 		if (meister->f_1c0 != -1) {
-			g_100dc24 = (int) gm_SearchTable67(meister->f_1c0);
+			ai_MeisterAssignedEntityId = (int) gm_SearchTable67(meister->f_1c0);
 		}
 	}
 	i = seen >> 1;

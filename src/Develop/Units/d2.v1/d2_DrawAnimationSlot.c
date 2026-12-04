@@ -13,7 +13,7 @@ typedef struct Anim {
 // SIZE 0x14
 
 #include "Develop/client_types.h"
-extern Anim_100e7a0 g_100e7a0[0x30];
+extern Anim_100e7a0 d2_AnimationSlots[0x30];
 
 void __cdecl d2_DrawDimmedSpriteFrame(int x, int y, int tex, void* seq, int frame);
 void __cdecl d2_DrawSpriteFromSet(int x, int y, int tex, void* seq, int frame);
@@ -25,12 +25,12 @@ void __cdecl d2_DrawAnimationSlot(int i, int tex)
 	short x;
 	short y;
 
-	if (((Anim*)g_100e7a0)[i].seq) {
-		x = ((Anim*)g_100e7a0)[i].x;
-		y = ((Anim*)g_100e7a0)[i].y;
-		if (((Anim*)g_100e7a0)[i].looping) {
-			d2_DrawDimmedSpriteFrame(x + 6, y + 6, tex, ((Anim*)g_100e7a0)[i].seq, ((Anim*)g_100e7a0)[i].w6);
+	if (((Anim*)d2_AnimationSlots)[i].seq) {
+		x = ((Anim*)d2_AnimationSlots)[i].x;
+		y = ((Anim*)d2_AnimationSlots)[i].y;
+		if (((Anim*)d2_AnimationSlots)[i].looping) {
+			d2_DrawDimmedSpriteFrame(x + 6, y + 6, tex, ((Anim*)d2_AnimationSlots)[i].seq, ((Anim*)d2_AnimationSlots)[i].w6);
 		}
-		d2_DrawSpriteFromSet(x, y, tex, ((Anim*)g_100e7a0)[i].seq, ((Anim*)g_100e7a0)[i].w6);
+		d2_DrawSpriteFromSet(x, y, tex, ((Anim*)d2_AnimationSlots)[i].seq, ((Anim*)d2_AnimationSlots)[i].w6);
 	}
 }

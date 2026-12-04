@@ -27,11 +27,19 @@ typedef struct Slot {
 } Slot;
 /* SIZE 0x2f4 */
 
-extern GuiObj g_00fb1020[];
-extern GuiEnt* g_00f8f080;
+#ifdef REBREW_GOLD
+extern GuiObj d2_Forms[];
+#endif
+#ifdef REBREW_GOLD
+extern GuiEnt* d2_Controls;
+#endif
 
+#ifndef REBREW_GOLD
 extern D2_FORM_RECORD d2_Forms[];
+#endif
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00475580 */
@@ -40,11 +48,11 @@ void __cdecl d2_SetFormVisibility(int index, int value)
     GuiObj* object;
     int i;
 
-    object = &g_00fb1020[index];
+    object = &d2_Forms[index];
     if (object->used != 0) {
         for (i = 0; i < 0x300; i++) {
-            if (g_00f8f080[i].kind != 0 &&
-                g_00f8f080[i].f40 == (int) object) {
+            if (d2_Controls[i].kind != 0 &&
+                d2_Controls[i].f40 == (int) object) {
                 d2_ApplyElementEnabled(i, value);
             }
         }

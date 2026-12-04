@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char g_6a6620[];
-extern char g_699a88[];
+extern char str_he_RunKredit_Could_not_find_GebaeudeId_i[];
+extern char str_NACHRICHTEN_HS_69[];
 extern char str_empty[];
 /* Run the credit window state machine: validate the open request, refresh the
  * slot message and record the activity time stamp. */
@@ -76,7 +76,7 @@ void __cdecl he_RunKredit(int loanEvent)
 				obj->f_55 = (obj->f_55 + f);
 			}
 			} else {
-				sprintf(info, (char*) &g_6a6620, ((HE_ACTION_RECORD*) loanEvent)->f_ac.s32);
+				sprintf(info, (char*) &str_he_RunKredit_Could_not_find_GebaeudeId_i, ((HE_ACTION_RECORD*) loanEvent)->f_ac.s32);
 				he_FreeAction(loanEvent);
 				return;
 			}
@@ -100,7 +100,7 @@ void __cdecl he_RunKredit(int loanEvent)
 				gm_CollectPaymentOrLiquidate(obj->entity_id.s32, n,
 				           ((HE_ACTION_RECORD*) loanEvent)->f_b4.s32, buf);
 				if (time < ((HE_ACTION_RECORD*) loanEvent)->f_b4.s32)
-					he_PostEntityMessage(((HE_ACTION_RECORD*) loanEvent)->f_b0, -1, buf, 0, 0x5ff, (char*) &g_699a88);
+					he_PostEntityMessage(((HE_ACTION_RECORD*) loanEvent)->f_b0, -1, buf, 0, 0x5ff, (char*) &str_NACHRICHTEN_HS_69);
 				else
 					he_PostEntityMessage(((HE_ACTION_RECORD*) loanEvent)->f_b0, -1, buf, 0, 0x5ff, (char*) &str_empty);
 				if (slot->entity_state.u8 == 6 ||

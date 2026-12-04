@@ -2,9 +2,9 @@
 #include <string.h>
 #include "Develop/Units/d3/display_adapter_info.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern DISPLAY_ADAPTER_INFO* g_6b5dd0;
-extern void* g_6b5ddc;
-extern unsigned int g_6b5de8;
+extern DISPLAY_ADAPTER_INFO* d3_DisplayAdapterTable;
+extern void* d3_Direct3D8;
+extern unsigned int d3_DisplayAdapterCount;
 
 /* Display mode record enumerated for one adapter. */
 typedef struct {
@@ -30,9 +30,9 @@ typedef int (__stdcall* GETCAPSFN)(void*, unsigned int, unsigned int, void*);
 extern void* __stdcall Direct3DCreate8(unsigned int version);
 extern int __cdecl d3_CompareDisplayModes(const void* a, const void* b);
 
-#define D3D g_6b5ddc
-#define ADAPTERS ((char*)g_6b5dd0)
-#define ADAPTERCOUNT g_6b5de8
+#define D3D d3_Direct3D8
+#define ADAPTERS ((char*)d3_DisplayAdapterTable)
+#define ADAPTERCOUNT d3_DisplayAdapterCount
 #define VTBL(off) (*(int*) (*(int*) D3D + (off)))
 #define MODES ((int*) (*(int*) (ADAPTERS + offset + 0x504)))
 #define MODECOUNT (*(unsigned int*) (ADAPTERS + offset + 0x500))
@@ -61,7 +61,7 @@ int __cdecl d3_EnumerateDisplayAdapters(unsigned int minWidth, unsigned int minH
 	while (ADAPTERCOUNT > 0)
 		d3_RemoveDisplayAdapter(0);
 	ADAPTERCOUNT = ((ADAPTERCOUNTFN) VTBL(0x10))((void*) D3D);
-	g_6b5dd0 = m_alloc(ADAPTERCOUNT * 0x508, "dd:AdapterInfo");
+	d3_DisplayAdapterTable = m_alloc(ADAPTERCOUNT * 0x508, "dd:AdapterInfo");
 	i = 0;
 	if (i < ADAPTERCOUNT) {
 	offset = 0;

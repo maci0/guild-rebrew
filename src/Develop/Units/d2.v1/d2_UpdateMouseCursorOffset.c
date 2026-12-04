@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_772570;
-extern int g_772574;
+extern int d2_CursorHotspotOffsetX;
+extern int d2_CursorHotspotOffsetY;
 
 
 #if defined(REBREW_GOLD)
@@ -31,7 +31,7 @@ void __cdecl d2_UpdateMouseCursorOffset(void)
 #if defined(REBREW_GOLD)
 	d2_DrawMouseCursor(a, b);
 #else
-	g_772570 = a;
-	g_772574 = b;
+	d2_CursorHotspotOffsetX = a;
+	d2_CursorHotspotOffsetY = b;
 #endif
 }

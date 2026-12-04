@@ -5,13 +5,13 @@ typedef struct {
 // SIZE 0x18
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_68bfc0;
+extern int cut_DuelHudFormId;
 extern char* cut_DuelFighterB;
 extern char cut_DuelAccuracyBoostA;
 extern char cut_DuelAccuracyBoostB;
 extern char cut_DuelDamageReductionA;
 extern char cut_DuelDamageReductionB;
-extern DuelActionAnim g_68cc34;
+extern DuelActionAnim str_kampf_schiessen_pistole;
 
 unsigned char* __cdecl gm_FindPlayerById(int);
 int __cdecl d2_SetForm(int, int);
@@ -35,13 +35,13 @@ void __cdecl cut_PlayDuelIntroMove(char* e, char* foe)
 	float a;
 	float b;
 
-	if (g_772f44 == 0) {
+	if (cut_DuelFinishedFlag == 0) {
 		d = gm_FindPlayerById(*(int*) (e + 4));
-		d2_SetForm(g_68bfc0, 0);
+		d2_SetForm(cut_DuelHudFormId, 0);
 		io_AppendText((char*) ((int) "$C"));
 		switch (d[0x94]) {
 		case 4:
-			d2_SetForm(g_68bfc0, 0);
+			d2_SetForm(cut_DuelHudFormId, 0);
 			t = gm_NextCyclicShuffledIndex(7);
 			io_AppendText((char*) (t + 0x10fa), *(unsigned short*) e);
 			d3snd_PlaySoundEffect(*(unsigned short*) e, 0, "_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN", t);
@@ -50,10 +50,10 @@ void __cdecl cut_PlayDuelIntroMove(char* e, char* foe)
 			o = ch_CreateQueuedAction(*(char**) (e + 0x184), (void*) cut_ResolveDuelShot, 6, 0x2e, 1);
 			o->f_17c.p = foe;
 			o->f_180.p = e;
-			*(DuelActionAnim*) (((char *) o) + 0xf0) = g_68cc34;
+			*(DuelActionAnim*) (((char *) o) + 0xf0) = str_kampf_schiessen_pistole;
 			break;
 		case 3:
-			d2_SetForm(g_68bfc0, 0);
+			d2_SetForm(cut_DuelHudFormId, 0);
 			a = gm_GetEntitySkill(e, 2);
 			if (cut_RandFloat() < a) {
 				if (e[2] == 6 || e[2] == 7) {
@@ -76,7 +76,7 @@ void __cdecl cut_PlayDuelIntroMove(char* e, char* foe)
 			io_AppendText((char*) ((int) "$N"));
 			break;
 		case 2:
-			d2_SetForm(g_68bfc0, 0);
+			d2_SetForm(cut_DuelHudFormId, 0);
 			io_AppendText((char*) (0x10e8), *(unsigned short*) e);
 			t = gm_NextCyclicShuffledIndex(8);
 			io_AppendText((char*) (t + 0x10e9));
@@ -88,7 +88,7 @@ void __cdecl cut_PlayDuelIntroMove(char* e, char* foe)
 			b = gm_GetEntitySkill(foe, 4);
 			a += cut_RandFloat();
 			if (cut_RandFloat() + b < a) {
-				d2_SetForm(g_68bfc0, 0);
+				d2_SetForm(cut_DuelHudFormId, 0);
 				if (foe[2] == 6 || foe[2] == 7) {
 					io_AppendText((char*) (0x10f2), *(unsigned short*) foe);
 				} else {
@@ -100,7 +100,7 @@ void __cdecl cut_PlayDuelIntroMove(char* e, char* foe)
 					cut_DuelAccuracyBoostB = 1;
 				}
 			} else {
-				d2_SetForm(g_68bfc0, 0);
+				d2_SetForm(cut_DuelHudFormId, 0);
 				if (foe[2] == 6 || foe[2] == 7) {
 					io_AppendText((char*) (0x10f4), *(unsigned short*) foe);
 				} else {

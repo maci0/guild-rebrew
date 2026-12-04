@@ -15,10 +15,18 @@ typedef struct
 	char pad44[0x2f4 - 0x44];
 } D2_ZORDER_ELEMENT;
 
-extern GOLD_GUI_WINDOW g_00f8f120[];
-extern GuiEnt** g_006ed964;
+#ifdef REBREW_GOLD
+extern GOLD_GUI_WINDOW d2_Windows[];
+#endif
+#ifdef REBREW_GOLD
+extern GuiEnt** d2_ZOrderStack;
+#endif
+#ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
+#endif
+#ifndef REBREW_GOLD
 extern void** d2_ZOrderStack;
+#endif
 
 
 #if defined(REBREW_GOLD)
@@ -34,13 +42,13 @@ void __cdecl d2_BringWindowToFront(int win)
 
 	first = -1;
 	last = -1;
-	w = &g_00f8f120[win];
+	w = &d2_Windows[win];
 	for (i = 0x2ff; i >= 0; i--) {
-		if (g_006ed964[i] != 0 && g_006ed964[i]->id == w->id) {
+		if (d2_ZOrderStack[i] != 0 && d2_ZOrderStack[i]->id == w->id) {
 			last = i;
 			break;
 		}
-		if (g_006ed964[i] != 0 && g_006ed964[i]->parent == (void*) w && first == -1) {
+		if (d2_ZOrderStack[i] != 0 && d2_ZOrderStack[i]->parent == (void*) w && first == -1) {
 			first = i;
 		}
 	}
@@ -48,14 +56,14 @@ void __cdecl d2_BringWindowToFront(int win)
 		first = last;
 	}
 	n = (first - last) * 4 + 4;
-	memcpy(tmp, &g_006ed964[last], n);
-	memmove(&g_006ed964[last], &g_006ed964[first + 1], 0xbf8 - first * 4);
+	memcpy(tmp, &d2_ZOrderStack[last], n);
+	memmove(&d2_ZOrderStack[last], &d2_ZOrderStack[first + 1], 0xbf8 - first * 4);
 	for (i = 0x2ff; i >= 0; i--) {
-		if (g_006ed964[i] != 0) {
+		if (d2_ZOrderStack[i] != 0) {
 			break;
 		}
 	}
-	memcpy(&g_006ed964[i + 1], tmp, n);
+	memcpy(&d2_ZOrderStack[i + 1], tmp, n);
 	for (i = 0; i < w->count; i++) {
 		d2_ReorderControlStack(w->list[i]);
 	}

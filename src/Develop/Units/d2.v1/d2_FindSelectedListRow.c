@@ -14,7 +14,7 @@ int __cdecl d2_FindSelectedListRow(Slot* tbl)
 {
 	int i;
 
-	if (g_14ce8d8 != 0) {
+	if (io_LeftButtonPressed != 0) {
 		for (i = 0; i < 16; i++) {
 			if (tbl[i].id != -1 && d2_CurrentElementId == tbl[i].id) {
 				return i;

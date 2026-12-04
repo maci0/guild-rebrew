@@ -13,7 +13,7 @@ typedef struct {
 	int step;
 } FadeOverlay;
 
-extern int g_77250c;
+extern int d2_ScreenSurface;
 
 void __cdecl fcn_0047cec0(void*, void*, void*, short, short, short);
 
@@ -28,7 +28,7 @@ void __cdecl d2_StepFadeOverlay(FadeOverlay* s)
 	s->step += 8;
 	if (s->step <= 0xff) {
 		fcn_0047cec0(
-			(short*) *(int*) (g_77250c + 0x1c) + s->y * *(int*) 0x14661a0 + s->x,
+			(short*) *(int*) (d2_ScreenSurface + 0x1c) + s->y * *(int*) 0x14661a0 + s->x,
 			s->src,
 			s->buf0,
 			s->w,
@@ -37,7 +37,7 @@ void __cdecl d2_StepFadeOverlay(FadeOverlay* s)
 	} else {
 		for (row = 0; row < s->h; row++) {
 			memcpy(
-				(short*) *(int*) (g_77250c + 0x1c) + (s->y + row) * *(int*) 0x14661a0 + s->x,
+				(short*) *(int*) (d2_ScreenSurface + 0x1c) + (s->y + row) * *(int*) 0x14661a0 + s->x,
 				(short*) s->src + row * s->w,
 				s->w * 2);
 		}

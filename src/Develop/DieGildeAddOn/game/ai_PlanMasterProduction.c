@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int ai_MeisterDebugState;
-extern int g_100dc3c;
+extern int ai_MeisterDebugProdCount;
 int __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl ai_CollectBuildingGoodsPlan(int, int, int);
 void __cdecl ai_TryHireWorker(int);
@@ -331,13 +331,13 @@ tail:
 		int *pp;
 
 		pp = (int *) ((int) ai_ProductionGoodsPlans + 4);
-		for (i = 0; i < ai_ProductionGoodsCount && g_100dc38 < 4; i++) {
+		for (i = 0; i < ai_ProductionGoodsCount && ai_TrackedGoodPlanCount < 4; i++) {
 			int dst;
 			int *src;
 			int j;
 
 			src = pp - 1;
-			dst = g_100dc38 * 0x58 + PLAN_ADDR(0x100dc60, 0xf895e0, 0xfb57a0);
+			dst = ai_TrackedGoodPlanCount * 0x58 + PLAN_ADDR(0x100dc60, 0xf895e0, 0xfb57a0);
 			*(PRODUCTION_GOODS_RECORD *) dst = *(PRODUCTION_GOODS_RECORD *) src;
 			for (j = 0; j < 4; j++) {
 				int id;
@@ -348,13 +348,13 @@ tail:
 					int *d2;
 
 					s2 = (int *) ((char *) ai_ResourceRequests + id * 0x40);
-					d2 = (int *) ((*(int *) (g_100dc38 * 4 + ADDR_100DC40) +
-						       g_100dc38 * 4) * 0x40 + PLAN_ADDR(0x100df20, 0xf898a0, 0xfb5a60));
+					d2 = (int *) ((*(int *) (ai_TrackedGoodPlanCount * 4 + ADDR_100DC40) +
+						       ai_TrackedGoodPlanCount * 4) * 0x40 + PLAN_ADDR(0x100df20, 0xf898a0, 0xfb5a60));
 					*(MEISTER_COPY_BLK64 *) d2 = *(MEISTER_COPY_BLK64 *) s2;
-					*(int *) (g_100dc38 * 4 + ADDR_100DC40) += 1;
+					*(int *) (ai_TrackedGoodPlanCount * 4 + ADDR_100DC40) += 1;
 				}
 			}
-			g_100dc38 += 1;
+			ai_TrackedGoodPlanCount += 1;
 			pp += 0x16;
 		}
 	}
@@ -378,7 +378,7 @@ tail:
 		sp = ((char *) sp + 0x21c);
 	}
 	if (ai_MeisterDebugState == ((ENTITY_SLOT*) entityRecord)->home_building.s32) {
-		g_100dc34 = arg.cur;
+		ai_MeisterHelperCount = arg.cur;
 	}
 	ai_StartGrabpflege(entityRecord);
 	arg.k = 0;
@@ -422,24 +422,24 @@ tail:
 				arg.kind = 4;
 				arg.entry = ((char *) fl - 0x54);
 				ai_DispatchMeisterAction(&arg);
-				if (ai_MeisterDebugState == ((ENTITY_SLOT*) entityRecord)->home_building.s32 && g_100dc3c < 4) {
+				if (ai_MeisterDebugState == ((ENTITY_SLOT*) entityRecord)->home_building.s32 && ai_MeisterDebugProdCount < 4) {
 					int dst;
 
-					dst = g_100dc3c * 0x58 + PLAN_ADDR(0x100ddc0, 0x100ddc0, 0xfb5900);
+					dst = ai_MeisterDebugProdCount * 0x58 + PLAN_ADDR(0x100ddc0, 0x100ddc0, 0xfb5900);
 					*(PRODUCTION_GOODS_RECORD *) dst = *(PRODUCTION_GOODS_RECORD *) arg.entry;
-					g_100dc3c += 1;
+					ai_MeisterDebugProdCount += 1;
 				}
 			}
 		} else if ((fv & 0x400) != 0) {
 			arg.kind = 0x8c;
 			arg.entry = ((char *) fl - 0x54);
 			ai_DispatchMeisterAction(&arg);
-			if (ai_MeisterDebugState == ((ENTITY_SLOT*) entityRecord)->home_building.s32 && g_100dc3c < 4) {
+			if (ai_MeisterDebugState == ((ENTITY_SLOT*) entityRecord)->home_building.s32 && ai_MeisterDebugProdCount < 4) {
 				int dst;
 
-				dst = g_100dc3c * 0x58 + PLAN_ADDR(0x100ddc0, 0x100ddc0, 0xfb5900);
+				dst = ai_MeisterDebugProdCount * 0x58 + PLAN_ADDR(0x100ddc0, 0x100ddc0, 0xfb5900);
 				*(PRODUCTION_GOODS_RECORD *) dst = *(PRODUCTION_GOODS_RECORD *) arg.entry;
-				g_100dc3c += 1;
+				ai_MeisterDebugProdCount += 1;
 			}
 		}
 	}

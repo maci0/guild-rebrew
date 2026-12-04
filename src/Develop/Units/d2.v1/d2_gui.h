@@ -29,9 +29,9 @@ typedef struct D2_BILD_GROESSE {
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/gold_gui.h"
 typedef GuiEnt D2_GUI_ITEM;
-extern GuiEnt* g_00f8f080;
-extern short g_00fb9070;
-extern short g_00fb9072;
+extern GuiEnt* d2_Controls;
+extern short d2_ScreenHeight;
+extern short d2_ViewportWidth;
 #else
 /* // SIZE 0x2f4 */
 typedef struct D2_CONTROL_TL {
@@ -135,7 +135,7 @@ typedef struct D2_GUI_ITEM {
 } D2_GUI_ITEM;
 extern char* d2_Controls;
 extern int d2_ScreenHeight;
-extern int g_1040494;
+extern int d2_ViewportWidth;
 #endif
 
 extern char* d2_FileObjTable;
@@ -753,7 +753,7 @@ extern char d2_WindowActiveView[];
 extern int d2_WorkerOverlayCartCount;
 void __cdecl d2_WritePixelRgb(char* pixel, char r, char g, char b);
 extern int d3_ActiveCameraAnimation;
-extern char g_f8aae0[];
+extern char d2_HoverTextBuffer[];
 extern unsigned char gm_EntityBlockedField[];
 extern short io_CursorXGold;
 extern short io_CursorYGold;

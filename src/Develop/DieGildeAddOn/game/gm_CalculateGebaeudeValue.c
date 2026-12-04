@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #if defined(REBREW_GOLD)
-extern unsigned char* g_7e3f30;
+extern unsigned char* lpGebaeudePROT;
 
 extern char* g_item_def_table;
 unsigned short* __cdecl gm_QueryEntities(int container_id, int arg_count, ...);
@@ -19,7 +19,7 @@ int __cdecl gm_CalculateGebaeudeValue(unsigned char* a0, int scale)
 	int id;
 	char seen;
 
-	row = g_7e3f30 + *a0 * 0x24d;
+	row = lpGebaeudePROT + *a0 * 0x24d;
 	acc = *(int*) (row + 0x249) * 0xf00;
 	ent = 0;
 	seen = 0;

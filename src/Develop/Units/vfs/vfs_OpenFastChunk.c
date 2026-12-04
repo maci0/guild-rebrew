@@ -18,7 +18,7 @@ int __cdecl vfs_ReadDword(void*, void*);
 #define FAST_CHUNK_MODE str_rb
 #define FAST_CHUNK_ROOT vfs_RootDir
 #else
-#define FAST_CHUNK_MODE g_6750e8
+#define FAST_CHUNK_MODE str_rb
 #define FAST_CHUNK_ROOT vfs_RootDir
 #endif
 

@@ -26,12 +26,12 @@ void __cdecl ch_PreloadBuildingMotions(unsigned char* home)
 	int i;
 
 	rec = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*home];
-	for (k = 0; g_699b18[k].key != 0; k++) {
-		if (g_699b18[k].key == (((BUILDING_PROTOTYPE*)rec)->category)) {
+	for (k = 0; ch_BuildingMotionSets[k].key != 0; k++) {
+		if (ch_BuildingMotionSets[k].key == (((BUILDING_PROTOTYPE*)rec)->category)) {
 			break;
 		}
 	}
-	s = &g_699b18[k];
+	s = &ch_BuildingMotionSets[k];
 	ch_CollectContextCharacters(home);
 	for (i = 0; i < 768; i++) {
 		if ((*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_184) != 0 &&

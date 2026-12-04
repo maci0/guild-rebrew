@@ -2,7 +2,7 @@
 #include <string.h>
 
 #include "Develop/Units/d3/d3_anim.h"
-extern void* vfs_RootDir; extern float g_662c6c; extern float g_6628a4;
+extern void* vfs_RootDir; extern float flt_neg_1e10; extern float flt_255_0;
 extern char str_Expected_EXP_DONE_in_d3_LoadBinaryAnimStream_Rea[60];
 extern char str_Expected_EXP_DONE_in_d3_LoadBinaryAnimStream_Rea_2[61];
 extern char str_Expected_EXP_EOCHUNK_in_d3_LoadBinaryAnimStream[66];
@@ -425,7 +425,7 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 					v36 = 1e+10f;
 					v39 = -1e+10f;
 					v40 = -1e+10f;
-					v28 = g_662c6c;
+					v28 = flt_neg_1e10;
 					if (v22 > 0) {
 						v4 = *(int*) (v11 * 0xc0 + 0xbc + (int) ((D3_ANIM*) animation)->f_15c);
 						if (v22 > 0) {
@@ -480,13 +480,13 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 							v25[1] = *(float*) (*(int*) ((int) ((D3_ANIM*) animation)->f_15c + 0xbc + v27) + 4 + (int) stream) - v35;
 							v25[2] = *(float*) (*(int*) ((int) ((D3_ANIM*) animation)->f_15c + 0xbc + v27) + 8 + (int) stream) - v36;
 							*(char*) (v29 + *(int*) ((int) ((D3_ANIM*) animation)->f_15c + 0xb4 + v27))
-								= (int) (v25[0] * g_6628a4 / v23[0]);
+								= (int) (v25[0] * flt_255_0 / v23[0]);
 							*(char*) (*(int*) (v11 * 0xc0 + 0xb4 + (int) ((D3_ANIM*) animation)->f_15c) + 1 + v29)
-								= (int) (v25[1] * g_6628a4 / v23[1]);
+								= (int) (v25[1] * flt_255_0 / v23[1]);
 							stream = (char*) ((int) stream + 0xc);
 							v29 += 3;
 							*(char*) (*(int*) (v11 * 0xc0 + 0xb4 + (int) ((D3_ANIM*) animation)->f_15c) + -1 + v29)
-								= (int) (v25[2] * g_6628a4 / v23[2]);
+								= (int) (v25[2] * flt_255_0 / v23[2]);
 							v30++;
 						} while (v30 < v22);
 						stream = (char*) v31;

@@ -83,7 +83,7 @@ static __inline void copy0(char* d, char* s, int n)
 int __cdecl hst_ParseDate(int key, int flags, int* out, char* text)
 {
 #if defined(REBREW_GOLDDE)
-#define g_1052de0 (*(int*) 0xff7ce0)
+#define hst_CommandlineErrorFlag (*(int*) 0xff7ce0)
 #define hst_HistoryTextBase (*(int*) 0x62a2f0)
 #define txt_TextEntries ((char**) 0x144a280)
 #define gm_CityDisplayNames ((char*) 0x810120)
@@ -97,7 +97,7 @@ int __cdecl hst_ParseDate(int key, int flags, int* out, char* text)
 #define HST_DATE_FORMAT_YEAR 0x680b7c
 #define HST_DATE_FORMAT_MONTH 0x680b70
 #define HST_DATE_FORMAT_DAY 0x680b60
-#define HST_DATE_CACHE_ADDRESS offset g_1007ba0
+#define HST_DATE_CACHE_ADDRESS offset hst_EventHistoryFlags
 #endif
 	char buf[0x17d0];
 	Parts parts;
@@ -112,7 +112,7 @@ int __cdecl hst_ParseDate(int key, int flags, int* out, char* text)
 
 	mode = 0;
 	do {
-		if (g_1052de0 == 0) {
+		if (hst_CommandlineErrorFlag == 0) {
 			break;
 		}
 		if (hst_HistoryTextBase == -1) {
@@ -240,7 +240,7 @@ int __cdecl hst_ParseDate(int key, int flags, int* out, char* text)
 #undef HST_DATE_CACHE_ADDRESS
 #undef c
 #if defined(REBREW_GOLDDE)
-#undef g_1052de0
+#undef hst_CommandlineErrorFlag
 #undef hst_HistoryTextBase
 #undef txt_TextEntries
 #undef gm_ActiveTownIndex

@@ -2,8 +2,8 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char gm_ActiveTownIndex;
-extern float g_66433c;
-extern float g_664160;
+extern float flt_0_0085;
+extern float flt_0_22;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int ai_FeudTargetEntity;
 
@@ -57,11 +57,11 @@ int __cdecl ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, 
 	}
 	memset(buf, 0, sizeof(buf));
 	buf[0] = 1;
-	vb = ((float) gm_CalcPersonWealth(*(unsigned short*) e) * g_66433c);
+	vb = ((float) gm_CalcPersonWealth(*(unsigned short*) e) * flt_0_0085);
 	if ((gm_CheckPrivilege(0x1b, e, buf) & 2) != 0) {
 		vb /= 2;
 	}
-	if ((float) va * g_664160 < (float) vb) {
+	if ((float) va * flt_0_22 < (float) vb) {
 		goto fail;
 	}
 	kind = e[2];

@@ -44,7 +44,9 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 extern Win_1015f40 d2_Windows[0x60];
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern char s_6acfdc[];
 extern char s_6acff0[];
 extern char s_6a3a54[];
@@ -52,7 +54,7 @@ extern int vfs_RootDir;
 extern int d2_HoveredWindow;
 extern char* g_14ac64c;
 extern char* g_14ac604;
-extern int g_14ce8d8;
+extern int io_LeftButtonPressed;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int __cdecl d2_LoadForm(int, int, char*);
@@ -79,12 +81,12 @@ void __cdecl d2_DestroyForm(int);
 /* Gold native window/control/string operands verified at 0x005d4a70. */
 #if defined(REBREW_GOLD)
 #define NETWORK_SAVE_WINDOW_STATE(id) (*(int*) (0xf8f370 + (id) * 0x3c4))
-#define NETWORK_SAVE_HOVER_PARENT (g_00f8f080[((GuiWin*) 0xf8f120)[d2_HoveredWindow].id].parent)
+#define NETWORK_SAVE_HOVER_PARENT (d2_Controls[((GuiWin*) 0xf8f120)[d2_HoveredWindow].id].parent)
 #define NETWORK_SAVE_WINDOW(id) (&((GuiWin*) 0xf8f120)[id])
-#define NETWORK_SAVE_CONTROL_X(id) (g_00f8f080[id].x)
-#define NETWORK_SAVE_CONTROL_Y(id) (g_00f8f080[id].y)
+#define NETWORK_SAVE_CONTROL_X(id) (d2_Controls[id].x)
+#define NETWORK_SAVE_CONTROL_Y(id) (d2_Controls[id].y)
 #define d2_HoveredWindow (*(int*) 0xf8aad0)
-#define g_14ce8d8 (*(int*) 0x1467398)
+#define io_LeftButtonPressed (*(int*) 0x1467398)
 #define s_6acfdc ((char*) 0x62d82c)
 #define s_6acff0 ((char*) 0x62d840)
 #define s_6a3a54 ((char*) 0x624b7c)
@@ -139,7 +141,7 @@ int __cdecl d2_ShowNetworkLoadGame(void)
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (g_14ce8d8 != 0 && NETWORK_SAVE_WINDOW_STATE(sel) == 0) {
+		if (io_LeftButtonPressed != 0 && NETWORK_SAVE_WINDOW_STATE(sel) == 0) {
 			for (i = 2; i < 16; i++) {
 				if (d2_CurrentElementId != slots[i].h && d2_HoveredWindow != slots[i].f8) {
 					if (d2_HoveredWindow == -1) {

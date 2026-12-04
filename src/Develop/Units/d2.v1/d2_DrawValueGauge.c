@@ -338,17 +338,17 @@ extern char* d2_Controls;			/* 0x01015ea0 element table */
 extern float flt_0_0;			/* 0x006628a8 */
 extern float flt_1_0;			/* 0x006628a0 */
 extern float flt_100_0;			/* 0x00662cf8 */
-extern double g_662908;			/* 0x00662908 */
+extern double dbl_0_5;			/* 0x00662908 */
 extern int d2_FontHeight;			/* 0x01015ea4 */
 extern int d2_CurrentElementId;			/* 0x0067d370 */
 extern int d2_CurrentFont;			/* 0x0067d378 */
 extern int d2_DefaultFont;			/* 0x0067d398 */
-extern int g_102d020;			/* 0x0102d020 */
-extern int g_102d024;			/* 0x0102d024 */
-extern int g_102d028;			/* 0x0102d028 */
+extern int d2_SharedTempX;			/* 0x0102d020 */
+extern int d2_SharedTempY;			/* 0x0102d024 */
+extern int d2_SliderCaptureX;			/* 0x0102d028 */
 extern int d2_MouseX;			/* 0x0100f1e8 */
 extern int d2_ScreenHeight;			/* 0x01040490 */
-extern int g_1040494;			/* 0x01040494 */
+extern int d2_ViewportWidth;			/* 0x01040494 */
 
 #include "Develop/Units/d2.v1/d2_surface.h"
 
@@ -423,12 +423,12 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surface)
 #define d2_CurrentElementId (*(int*) 0x627b78)
 #define d2_CurrentFont (*(int*) 0x627b80)
 #define d2_DefaultFont (*(int*) 0x627ba0)
-#define g_102d020 (*(int*) 0xfd2480)
-#define g_102d024 (*(int*) 0xfd2484)
-#define g_102d028 (*(int*) 0xfd2488)
+#define d2_SharedTempX (*(int*) 0xfd2480)
+#define d2_SharedTempY (*(int*) 0xfd2484)
+#define d2_SliderCaptureX (*(int*) 0xfd2488)
 #define d2_MouseX (*(int*) 0xfb66e0)
 #define d2_ScreenHeight (*(int*) 0xfe58f0)
-#define g_1040494 (*(int*) 0xfe58f4)
+#define d2_ViewportWidth (*(int*) 0xfe58f4)
 #define str_67d43c ((char*) 0x627c44)
 #define str_67d444 ((char*) 0x627c4c)
 #define d2_WhiteSurface (*(D2_SURFACE**) 0x71b88c)
@@ -488,12 +488,12 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surface)
 		if (f.w8.f - f.v18 > 0.0f && !(f.v20 & 8)) {
 			f.w0.idx = GLYPH_W(h1);
 			n = (f.w8.f / (float) f.w0.idx + flt_1_0);
-			g_102d020 = n;
+			d2_SharedTempX = n;
 			if (f.v10 == f.v38) {
-				g_102d020 = 1;
+				d2_SharedTempX = 1;
 			}
 			if (!(*(D2_CONTROL_TL*) e).disabled) {
-				for (f.w0.idx = 0; f.w0.idx < g_102d020;
+				for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX;
 				     f.w0.idx++) {
 					x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0)
 					    + GLYPH_W(h1) * f.w0.idx;
@@ -504,7 +504,7 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surface)
 				}
 			}
 			else {
-				for (f.w0.idx = 0; f.w0.idx < g_102d020;
+				for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX;
 				     f.w0.idx++) {
 					x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0)
 					    + GLYPH_W(h1) * f.w0.idx;
@@ -529,9 +529,9 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surface)
 					f.w8.i = GLYPH_W(h1);
 					n = (f.wc.f / (float) f.w8.i
 						   + flt_1_0);
-					g_102d020 = n;
+					d2_SharedTempX = n;
 					for (f.w0.idx = 0;
-					     f.w0.idx < g_102d020;
+					     f.w0.idx < d2_SharedTempX;
 					     f.w0.idx++) {
 						x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0)
 						    + GLYPH_W(h1) * f.w0.idx;
@@ -559,10 +559,10 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surface)
 					f.w8.i = GLYPH_W(h1);
 					n = (f.v18 / (float) f.w8.i
 						   + flt_1_0);
-					g_102d020 = n;
+					d2_SharedTempX = n;
 					if ((*(D2_CONTROL_TL*) e).disabled) {
 						for (f.w0.idx = 0;
-						     f.w0.idx < g_102d020;
+						     f.w0.idx < d2_SharedTempX;
 						     f.w0.idx++) {
 							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0)
 							    + GLYPH_W(h1) * f.w0.idx;
@@ -576,7 +576,7 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surface)
 					}
 					else {
 						for (f.w0.idx = 0;
-						     f.w0.idx < g_102d020;
+						     f.w0.idx < d2_SharedTempX;
 						     f.w0.idx++) {
 							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0)
 							    + GLYPH_W(h1) * f.w0.idx;
@@ -602,10 +602,10 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surface)
 					f.w8.i = GLYPH_W(h1);
 					n = (f.v18 / (float) f.w8.i
 						   + flt_1_0);
-					g_102d020 = n;
+					d2_SharedTempX = n;
 					if ((*(D2_CONTROL_TL*) e).disabled) {
 						for (f.w0.idx = 0;
-						     f.w0.idx < g_102d020;
+						     f.w0.idx < d2_SharedTempX;
 						     f.w0.idx++) {
 							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0)
 							    + GLYPH_W(h1) * f.w0.idx;
@@ -619,7 +619,7 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surface)
 					}
 					else {
 						for (f.w0.idx = 0;
-						     f.w0.idx < g_102d020;
+						     f.w0.idx < d2_SharedTempX;
 						     f.w0.idx++) {
 							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0)
 							    + GLYPH_W(h1) * f.w0.idx;
@@ -706,7 +706,7 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surface)
 		/* 0x4681f0: icon hit test */
 		if (d2_CurrentElementId == (*(D2_CONTROL_TL*) e).value_000 && !(f.v20 & 0x40)) {
 			if ((*(D2_CONTROL_TL*) e).value_050 && FLD((*(D2_CONTROL_TL*) e).value_050, 0x198)) {
-				n = g_102d028;
+				n = d2_SliderCaptureX;
 			}
 			else {
 				n = d2_MouseX;
@@ -831,7 +831,7 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surface)
 							: d2_DefaultFont + 1));
 			if ((*(D2_CONTROL_TL*) e).value_074) {
 				itoa(f.v30, f.v3c, 10);
-				d2_SetClipRect(0, 0, g_1040494, d2_ScreenHeight);
+				d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 				d2_DrawDefaultFontText((*(D2_CONTROL_TL*) e).x + (int) f.v18, (*(D2_CONTROL_TL*) e).y - 0x10,
 					     (int) b, f.v3c, 0);
 			}
@@ -874,8 +874,8 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surface)
 	f.w8.f = f.v24;
 	if (f.w8.f - f.v18 > 0.0f && !(f.v20 & 8)) {
 		f.v10 = GLYPH_H(h1);
-		g_102d024 = (f.w8.f / (float) f.v10 + flt_1_0);
-		for (f.w0.idx = 0; f.w0.idx < g_102d024; f.w0.idx++) {
+		d2_SharedTempY = (f.w8.f / (float) f.v10 + flt_1_0);
+		for (f.w0.idx = 0; f.w0.idx < d2_SharedTempY; f.w0.idx++) {
 			y = (*(D2_CONTROL_TL*) e).y + GLYPH_H(h0)
 			    + GLYPH_H(h1) * (f.w0.idx - 1);
 			x = (*(D2_CONTROL_TL*) e).x + (GLYPH_W(H3) - GLYPH_W(h1)) / 2;
@@ -887,8 +887,8 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surface)
 		d2_SetClipRect((*(D2_CONTROL_TL*) e).x, (*(D2_CONTROL_TL*) e).y + GLYPH_H(h0),
 			     (*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width, (*(D2_CONTROL_TL*) e).y + (*(D2_CONTROL_TL*) e).height - GLYPH_H(h0));
 		f.v10 = GLYPH_H(h1);
-		g_102d024 = (f.wc.f / (float) f.v10 + flt_1_0);
-		for (f.w0.idx = 0; f.w0.idx < g_102d024; f.w0.idx++) {
+		d2_SharedTempY = (f.wc.f / (float) f.v10 + flt_1_0);
+		for (f.w0.idx = 0; f.w0.idx < d2_SharedTempY; f.w0.idx++) {
 			f.v10 = GLYPH_H(h0);
 			f.w8.i = (*(D2_CONTROL_TL*) e).y + GLYPH_H(h1) * f.w0.idx;
 			y = ((float) (*(D2_CONTROL_TL*) e).height - f.wc.f - (float) f.v10
@@ -903,8 +903,8 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surface)
 		d2_SetClipRect((*(D2_CONTROL_TL*) e).x, ((float) f.v10 - f.v18),
 			     (*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width, f.v10);
 		f.v10 = GLYPH_H(h1);
-		g_102d024 = (f.v18 / (float) f.v10 + flt_1_0);
-		for (f.w0.idx = 0; f.w0.idx < g_102d024; f.w0.idx++) {
+		d2_SharedTempY = (f.v18 / (float) f.v10 + flt_1_0);
+		for (f.w0.idx = 0; f.w0.idx < d2_SharedTempY; f.w0.idx++) {
 			f.v10 = GLYPH_H(h0);
 			f.w8.i = (*(D2_CONTROL_TL*) e).y + GLYPH_H(h1) * f.w0.idx;
 			y = ((float) (*(D2_CONTROL_TL*) e).height - f.v18 - (float) f.v10
@@ -926,12 +926,12 @@ void __cdecl d2_DrawValueGauge(int slotIndex, int surface)
 #undef d2_CurrentElementId
 #undef d2_CurrentFont
 #undef d2_DefaultFont
-#undef g_102d020
-#undef g_102d024
-#undef g_102d028
+#undef d2_SharedTempX
+#undef d2_SharedTempY
+#undef d2_SliderCaptureX
 #undef d2_MouseX
 #undef d2_ScreenHeight
-#undef g_1040494
+#undef d2_ViewportWidth
 #undef str_67d43c
 #undef str_67d444
 #undef d2_WhiteSurface

@@ -2,7 +2,7 @@
 extern char g_86834c[];
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
 extern char* tp_ch_PathGrid;
-extern int g_772900;
+extern int d2_RouteRadioSlotCount;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern D2_RADIO_SLOT d2_RadioSlots[8];
 
@@ -56,21 +56,21 @@ int __cdecl d2_AddRoutePointMarker(int* town, char* building, char* routeHead, c
 	d2_ProjectMapCoordToScreen((char*) &p, a, b);
 	v = d2_FindLinkedRecordIndex(routeHead, rec) + 0x7bb;
 	v = d2_AddElementToWindow((int) p.x - 0x20, (int) p.y - 0x20, v, town[2]);
-	n = g_772900;
+	n = d2_RouteRadioSlotCount;
 	d2_RadioSlots[n].id = v;
 #if defined(REBREW_GOLD)
-	g_00f8f080[v].dirty = 1;
+	d2_Controls[v].dirty = 1;
 #else
 	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[v].value_058)) = 1;
 #endif
 	if (d2_RouteRadioGroupId == -1) {
-		d2_RouteRadioGroupId = d2_CreateRadioGroup(1, d2_RadioSlots[g_772900].id);
+		d2_RouteRadioGroupId = d2_CreateRadioGroup(1, d2_RadioSlots[d2_RouteRadioSlotCount].id);
 	} else {
-		d2_AddToRadioGroup(d2_RouteRadioGroupId, d2_RadioSlots[g_772900].id);
+		d2_AddToRadioGroup(d2_RouteRadioGroupId, d2_RadioSlots[d2_RouteRadioSlotCount].id);
 	}
-	n = g_772900;
+	n = d2_RouteRadioSlotCount;
 	d2_RadioSlots[n].b = (int) rec;
 	v = d2_RadioSlots[n].id;
-	g_772900++;
+	d2_RouteRadioSlotCount++;
 	return v;
 }

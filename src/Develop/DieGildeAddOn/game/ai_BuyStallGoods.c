@@ -5,8 +5,8 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char str_upgrade_meister_ai[19];
 extern char* lpObjektePROT;
-extern float g_664138, g_662a7c, g_662a6c;
-extern char g_67e330[];
+extern float flt_0_005, flt_128_0, flt_0_75;
+extern char str_renovieren[];
 #pragma pack(push, 1)
 typedef struct {
     unsigned char unknown000[0x22], count;
@@ -87,11 +87,11 @@ void __cdecl ai_BuyStallGoods(ENTITY_SLOT* actor)
 		return;
 	}
 	if (gm_GetEntityMood((unsigned char*) p) < gm_RandomMod(0x14) + 0x4b) {
-		amountf = (float) gm_CalculateGebaeudeValue(actor->home_building.s32, 100) * g_664138 * g_664138;
-		if (g_662a7c > amountf) {
+		amountf = (float) gm_CalculateGebaeudeValue(actor->home_building.s32, 100) * flt_0_005 * flt_0_005;
+		if (flt_128_0 > amountf) {
 			amountf = 128.0f;
 		}
-		if ((float) actor->f_1b8 * g_662a6c > amountf) {
+		if ((float) actor->f_1b8 * flt_0_75 > amountf) {
 			memset(pkt1, 0, 0xf8);
 			p = actor->home_building.p;
 			pkt1[4] = 0x1c;
@@ -100,14 +100,14 @@ void __cdecl ai_BuyStallGoods(ENTITY_SLOT* actor)
 			((HE_MESSAGE_HEADER*) pkt1)->f_8.s32 = ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[*(unsigned short*) (p + 0x27)].entity_id;
 			*(int*) (pkt1 + 0x58) = *(int*) (p + 1);
 			*(int*) (pkt1 + 0x5c) = 100 - p[0x5c];
-			cm_SendLogAction(g_67e330);
+			cm_SendLogAction(str_renovieren);
 			p = actor->home_building.p;
 			cm_RequestMoveCredits(-1,
 						 ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[*(unsigned short*) (p + 0x27)].entity_id,
 						 gm_ActiveTownIndex,
 						 amountf);
 			cm_SendCopyEntityData(pkt1);
-			cm_SendTraceEnd(g_67e330);
+			cm_SendTraceEnd(str_renovieren);
 			p = actor->home_building.p;
 			other = gm_GetEntityTableEntry(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (p + 0x27)]));
 			if (other != 0) {

@@ -52,7 +52,7 @@ int __cdecl sbs_CreateSet(char* s)
 			}
 		}
 		strncpy(buf, s, 0x32);
-		g_6b7d6c++;
+		sbs_BankCount++;
 		return 0;
 	}
 	fp = buf;
@@ -79,6 +79,6 @@ int __cdecl sbs_CreateSet(char* s)
 	}
 	strncpy(buf, s, 0x32);
 	*(char**) (sbs_BankManager + 0x3c) = buf;
-	g_6b7d6c++;
+	sbs_BankCount++;
 	return 0;
 }

@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern unsigned char d3_CurrentSeason;
-extern char* g_7747b8;
+extern char* d3snd_SystemSampleBank;
 #pragma pack(push, 1)
 typedef struct { unsigned char unknown00[0x243]; unsigned int period; unsigned char unknown247[6]; } Building5744c0;
 #pragma pack(pop)
@@ -322,8 +322,8 @@ LfailB:
 		}
 		d3_VisitSceneObjects(d3_ActiveScene, *(int*) (v16 + 0x50), 0x2c0, HAUSBAU_VISITOR, v18);
 		for (v11 = 0; v11 < v18[32]; v11++) {
-			if (g_773dd8) {
-				d3_RemoveSubTreeFromCellTree(v18[v11], g_773dd8);
+			if (d3_SceneCellTree) {
+				d3_RemoveSubTreeFromCellTree(v18[v11], d3_SceneCellTree);
 			}
 			d3_DestroyObject(v18[v11]);
 		}
@@ -434,8 +434,8 @@ LfailB:
 				}
 				d3_ApplySeasonTextureSet(((BUILDING_RECORD*) v15)->f_61.s32);
 			}
-			if (g_773dd8) {
-				d3_PopulateQuadtreeNode(((BUILDING_RECORD*) v15)->f_61.s32, g_773dd8);
+			if (d3_SceneCellTree) {
+				d3_PopulateQuadtreeNode(((BUILDING_RECORD*) v15)->f_61.s32, d3_SceneCellTree);
 			}
 			v8 = ((BUILDING_RECORD*) v15)->f_61.s32;
 			if (v8 && *(int*) (v8 + 0x218) == 1) {
@@ -482,7 +482,7 @@ LfailB:
 							((HE_ACTION_RECORD*) buildAction)->f_10, messageText, 0, 0x5f6, ((BUILDING_RECORD*) v15)->entity_id.s32, -1, 0,
 							(char*) HAUSBAU_MESSAGE);
 					}
-					sb_PlayVoice((int) g_7747b8, HAUSBAU_VOICE, 1, 0x3f, 0x7f, 0, 0);
+					sb_PlayVoice((int) d3snd_SystemSampleBank, HAUSBAU_VOICE, 1, 0x3f, 0x7f, 0, 0);
 				}
 				v9 = gm_SlotTableKindView[((BUILDING_RECORD*) v15)->slot_index.u16].kind;
 				if (v9 == 6 || v9 == 5) {

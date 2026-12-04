@@ -11,8 +11,8 @@
 
 char * g_14abbb0 = 0;
 int g_14abc14 = 0;
-char g_68c1c8[1] = {0};
-int g_772534 = 0;
+char str_i_s[1] = {0};
+int d2_CurrentFormIndex = 0;
 char str_D_develop_Units_d3_d3_d3d_c[1] = {0};
 char * txt_NoEntityName = 0;
 

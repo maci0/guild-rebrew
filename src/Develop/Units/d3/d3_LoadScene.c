@@ -7,14 +7,14 @@
 struct VFS_DIR;
 
 extern struct VFS_DIR* vfs_RootDir;
-extern unsigned char g_6b85a4;
+extern unsigned char d3_MissingLodFlag;
 extern VECTOR3 d3_SceneLightingVec;
 extern char* d3_ActiveScene;
-extern char g_1041d80[];
+extern char d3_CurrentLightingPreset[];
 extern char* d3_MegaCamera;
 extern char* d3_CurrentFloor;
 extern char* d3_InteriorSupermap;
-extern int g_6b89b0;
+extern int d3_ShadowSupermapDepth;
 
 void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 int __cdecl CloseVfsStream(void* stream);
@@ -67,7 +67,7 @@ char __cdecl d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS pro
 	char* universe;
 	unsigned char present;
 
-	g_6b85a4 = 0;
+	d3_MissingLodFlag = 0;
 	if (stream != 0) {
 		s = stream;
 	} else {
@@ -114,12 +114,12 @@ char __cdecl d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS pro
 		 * and never reads it back. */
 		index = 7;
 		for (index = 0; index < 7; index++) {
-			((D3_SCENE_SLOT*)g_1041d80)[index].a.x = d3_SceneAmbientColor.x;
-			((D3_SCENE_SLOT*)g_1041d80)[index].a.y = d3_SceneAmbientColor.y;
-			((D3_SCENE_SLOT*)g_1041d80)[index].a.z = d3_SceneAmbientColor.z;
-			*(int*)&((D3_SCENE_SLOT*)g_1041d80)[index].b.x = 0;
-			*(int*)&((D3_SCENE_SLOT*)g_1041d80)[index].b.y = 0;
-			*(int*)&((D3_SCENE_SLOT*)g_1041d80)[index].b.z = 0;
+			((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].a.x = d3_SceneAmbientColor.x;
+			((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].a.y = d3_SceneAmbientColor.y;
+			((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].a.z = d3_SceneAmbientColor.z;
+			*(int*)&((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].b.x = 0;
+			*(int*)&((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].b.y = 0;
+			*(int*)&((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].b.z = 0;
 		}
 		if (version >= 0x3a6c00a2) {
 			rows = d3_GetSceneVersionSlotCount(version);
@@ -127,15 +127,15 @@ char __cdecl d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS pro
 			if (rows > 0) {
 				do {
 					vfs_ReadVec3(s, &vec);
-					((D3_SCENE_SLOT*)g_1041d80)[index].a.x = vec.x;
-					((D3_SCENE_SLOT*)g_1041d80)[index].a.y = vec.y;
-					((D3_SCENE_SLOT*)g_1041d80)[index].a.z = vec.z;
+					((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].a.x = vec.x;
+					((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].a.y = vec.y;
+					((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].a.z = vec.z;
 					if (version >= 0x3a6c00b3) {
 						if (version >= 0x3a6c00b5) {
 							vfs_ReadVec3(s, &vec);
-							((D3_SCENE_SLOT*)g_1041d80)[index].b.x = vec.x;
-							((D3_SCENE_SLOT*)g_1041d80)[index].b.y = vec.y;
-							((D3_SCENE_SLOT*)g_1041d80)[index].b.z = vec.z;
+							((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].b.x = vec.x;
+							((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].b.y = vec.y;
+							((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].b.z = vec.z;
 						}
 						/* count is the per-row entry counter and later the
 						 * object count read after the geometry block. */
@@ -143,10 +143,10 @@ char __cdecl d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS pro
 						do {
 							fcn_004011f0(s, &color);
 							vfs_ReadDword(s, &discarded);
-							((D3_SCENE_SLOT*)g_1041d80)[index].pal[count].color = color;
-							((D3_SCENE_SLOT*)g_1041d80)[index].pal[count].f4 = discarded;
+							((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].pal[count].color = color;
+							((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].pal[count].f4 = discarded;
 							vfs_ReadDword(s, &discarded);
-							((D3_SCENE_SLOT*)g_1041d80)[index].pal[count].f8 = discarded;
+							((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[index].pal[count].f8 = discarded;
 							count = count + 1;
 						} while (count < 6);
 					}
@@ -211,7 +211,7 @@ char __cdecl d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS pro
 		if (d3_InteriorSupermap != 0) {
 			d3sm_Rebuild(d3_InteriorSupermap, 0);
 		} else {
-			d3_InteriorSupermap = d3sm_CreateMap(0, -g_6b89b0, 1);
+			d3_InteriorSupermap = d3sm_CreateMap(0, -d3_ShadowSupermapDepth, 1);
 		}
 	} else if (d3_InteriorSupermap != 0) {
 		gv_Free3Fields((int*) d3_InteriorSupermap);

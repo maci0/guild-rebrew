@@ -32,8 +32,8 @@ extern int sb_WaveDriver;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 extern Bank* sb_BankListHead;
-extern char g_6b7d88[];
-extern char g_14cbae0[];
+extern char sb_SampleBasePath[];
+extern char sb_LogBuffer[];
 
 void __cdecl sb_LoadEntry(Bank* bank, Sample* sample);
 void* __cdecl m_alloc(int size, char* tag);
@@ -56,7 +56,7 @@ Bank* __cdecl sb_LoadSampleBank(char* name, int init)
 	}
 	bank = sb_FindBankByPath(name);
 	if (bank == 0) {
-		strcpy(path, g_6b7d88);
+		strcpy(path, sb_SampleBasePath);
 		strcat(path, name);
 		fp = fopen(path, "rb");
 		if (fp != 0) {
@@ -76,7 +76,7 @@ Bank* __cdecl sb_LoadSampleBank(char* name, int init)
 							sb_BankListHead = bank;
 						}
 						MemUsed = MemUsed + hdr.count * 0x40 + 0x144;
-						sprintf(g_14cbae0, "Samplebank %s loaded. MemUsed is now %d bytes.", name, MemUsed);
+						sprintf(sb_LogBuffer, "Samplebank %s loaded. MemUsed is now %d bytes.", name, MemUsed);
 						bank->loaded = 1;
 						if (init != 0) {
 							for (i = 0; i < hdr.count; i++) {

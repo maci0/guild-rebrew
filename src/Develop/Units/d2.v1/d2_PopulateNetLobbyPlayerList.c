@@ -23,10 +23,10 @@ extern int d2_NetLobbyForm;
 extern char* txt_MaleTitleFirst;
 extern char* txt_FemaleTitleFirst;
 extern char* g_14b5d54;
-extern int g_779cc0[];
+extern int d2_LobbyPlayerSlotButtons[];
 extern char* d2_LobbyLocalPlayerEntry;
-extern int g_779ce0;
-extern int g_779c40;
+extern int d2_NetLobbySelectedPlayerIdx;
+extern int d2_NetLobbySelectedPlayerId;
 
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
@@ -34,7 +34,7 @@ int __cdecl sprintf(char*, const char*, ...);
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
-#define D2_CTRL_ARR ((D2_CONTROL_GOLD*) g_00f8f080)
+#define D2_CTRL_ARR ((D2_CONTROL_GOLD*) d2_Controls)
 #define D2_CTRL_F5C(h) (D2_CTRL_ARR[(h)].value_04c)
 #define D2_CTRL_FLAGS(h) (D2_CTRL_ARR[(h)].flags_1c0)
 #define D2_CTRL_F38(h) (D2_CTRL_ARR[(h)].value_028)
@@ -67,14 +67,14 @@ void __cdecl d2_PopulateNetLobbyPlayerList(void)
 			}
 			d2_ShowTxt(D2_CTRL_ARR[h].width + 10, y, buf, d2_CurrentWindowId);
 			y = y + D2_CTRL_ARR[h].height + 5;
-			g_779cc0[i] = h;
+			d2_LobbyPlayerSlotButtons[i] = h;
 			if (p == d2_LobbyLocalPlayerEntry) {
-				g_779ce0 = i;
+				d2_NetLobbySelectedPlayerIdx = i;
 			} else {
 				D2_CTRL_F5C(h) = 1;
 				D2_CTRL_FLAGS(h) = 3;
 			}
-			if (g_779c40 == ((D3_OBJECT_VIEW_TL*) p)->f_0.s32) {
+			if (d2_NetLobbySelectedPlayerId == ((D3_OBJECT_VIEW_TL*) p)->f_0.s32) {
 				D2_CTRL_F38(h) = 1;
 			}
 		}

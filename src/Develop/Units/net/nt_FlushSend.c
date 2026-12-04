@@ -5,8 +5,8 @@ __declspec(dllimport) int __stdcall send(int s, const char* buf, int len, int fl
 __declspec(dllimport) int __stdcall WSAGetLastError(void);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char* g_14cbca8;
-extern unsigned short g_14cbcae;
+extern unsigned char* nt_SendBuffer;
+extern unsigned short nt_SendOffset;
 extern unsigned int nt_SentBytes;
 void __cdecl nt_LogWinsockError(int err);
 void __cdecl nt_CloseClientConnection(void);
@@ -21,10 +21,10 @@ int __cdecl nt_FlushSend(void)
 	if (nt_ClientSocket == -1) {
 		return 1;
 	}
-	if (g_14cbca8 == 0) {
+	if (nt_SendBuffer == 0) {
 		return 0;
 	}
-	n = send(nt_ClientSocket, (char*) g_14cbca8 + g_14cbcae, *(unsigned short*) (g_14cbca8 + 1) - g_14cbcae, 0);
+	n = send(nt_ClientSocket, (char*) nt_SendBuffer + nt_SendOffset, *(unsigned short*) (nt_SendBuffer + 1) - nt_SendOffset, 0);
 	if (n == -1) {
 		err = WSAGetLastError();
 		if (err == 10035) {
@@ -34,12 +34,12 @@ int __cdecl nt_FlushSend(void)
 		nt_CloseClientConnection();
 		return 1;
 	}
-	g_14cbcae += n;
+	nt_SendOffset += n;
 	(*(int *)&nt_SentBytes) += n;
-	if (g_14cbcae == *(unsigned short*) (g_14cbca8 + 1)) {
-		nt_RecordPacketStats(g_14cbca8, g_14cbcae, 0);
-		g_14cbca8 = 0;
-		g_14cbcae = 0;
+	if (nt_SendOffset == *(unsigned short*) (nt_SendBuffer + 1)) {
+		nt_RecordPacketStats(nt_SendBuffer, nt_SendOffset, 0);
+		nt_SendBuffer = 0;
+		nt_SendOffset = 0;
 	}
 	return 0;
 }

@@ -18,7 +18,7 @@ typedef struct {
 
 extern struct VFS_DIR* vfs_RootDir;
 extern VECTOR3 d3_SceneLightingVec;
-extern char g_1041d80[];
+extern char d3_CurrentLightingPreset[];
 
 void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 int __cdecl fcn_004011f0(void* stream, void* dst);
@@ -63,13 +63,13 @@ void __cdecl d3_LoadSceneHeaderAndObjects(const char* name, void* stream)
 		vfs_ReadDword(s, &g);
 		d3_SetFog(f, g, color);
 		for (i = 0; i < n; i++) {
-			vfs_ReadVec3(s, &((D3_SCENE_SLOT*)g_1041d80)[i].a);
-			vfs_ReadVec3(s, &((D3_SCENE_SLOT*)g_1041d80)[i].b);
+			vfs_ReadVec3(s, &((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].a);
+			vfs_ReadVec3(s, &((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].b);
 			for (k = 0; k < 6; k++) {
 				fcn_004011f0(s, &col);
-				((D3_SCENE_SLOT*)g_1041d80)[i].pal[k].color = col;
-				vfs_ReadDword(s, &((D3_SCENE_SLOT*)g_1041d80)[i].pal[k].f4);
-				vfs_ReadDword(s, &((D3_SCENE_SLOT*)g_1041d80)[i].pal[k].f8);
+				((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].pal[k].color = col;
+				vfs_ReadDword(s, &((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].pal[k].f4);
+				vfs_ReadDword(s, &((D3_SCENE_SLOT*)d3_CurrentLightingPreset)[i].pal[k].f8);
 			}
 		}
 		vfs_ReadByte(s, &more);

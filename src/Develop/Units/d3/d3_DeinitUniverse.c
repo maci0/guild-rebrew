@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_67a42c[];
+extern char str_du_universe_fmt[];
 
 int __cdecl sprintf(char*, char*, ...);
 #ifdef REBREW_GOLD
@@ -16,7 +16,7 @@ char __cdecl d3_DeinitUniverse(int flags)
 {
 	char buf[0x100];
 
-	sprintf(buf, g_67a42c, g_6b8008, d3_ActiveScene, d3_CurrentContextIndex, g_6b8058, flags);
+	sprintf(buf, str_du_universe_fmt, d3_CurrentTick, d3_ActiveScene, d3_CurrentContextIndex, d3_UniverseStateFlags, flags);
 #ifdef REBREW_GOLD
 	if ((flags & 2) != 0 && d3_CurrentFloor != 0) {
 		fcn_00441db0(d3_CurrentFloor);
@@ -32,6 +32,6 @@ char __cdecl d3_DeinitUniverse(int flags)
 		d3_ReleaseTerrainSurfaces(d3_CurrentFloor);
 	}
 #endif
-	g_6b8058 = flags;
+	d3_UniverseStateFlags = flags;
 	return 1;
 }

@@ -22,7 +22,7 @@ extern int g_14b5ec4;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern ROUTING_NODE* d2_ActiveRouteListHead;
 extern D2_RADIO_SLOT d2_RadioSlots[8];
-extern int g_772900;
+extern int d2_RouteRadioSlotCount;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
 int __cdecl d2_LoadForm(int, int, char*);
@@ -95,7 +95,7 @@ void __cdecl d2_RunRoutingSettingsDialog(char* p, int arg)
 					d2_ClearRoutePointSlot(i);
 				}
 			}
-			g_772900 = 0;
+			d2_RouteRadioSlotCount = 0;
 			d2_ResetRouteRadioGroup();
 			d2_ActiveRouteListHead = rt_AllocRoutePoint(0);
 			d2_ActiveRouteListHead->f4 = *(int*) (p + 0x1c);

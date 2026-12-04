@@ -31,7 +31,7 @@ typedef struct
 
 extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_1043060;
+extern char d3_SceneObjectHeadSentinel;
 extern char d3_SceneRootSentinel[];
 extern char* d3_SceneRootSentinelTail;
 
@@ -45,11 +45,11 @@ unsigned char __cdecl d3_RefreshObjectEffects(int, int*);
 char __cdecl d3_InitializeSceneLevel(char*);
 void __cdecl d3_InflateObject(char*);
 #define d3_ObjectListHead (*(int*)0xfc52f0)
-#define g_1042538 (*(int*) &d3_SceneRootSentinelTail)
+#define d3_SceneRootSentinelTail (*(int*) &d3_SceneRootSentinelTail)
 #define d3_SceneRenderListHead (*(int*)0xfb98f4)
 #define g_1040958 (*(int*)0xfb9598)
 #define d3_SceneObjectSentinel d3_SceneRootSentinel
-#define g_1043060 (*(char*)0xfc5100)
+#define d3_SceneObjectHeadSentinel (*(char*)0xfc5100)
 #define d3_VisitSceneObjects(s, o, mask, fn, ctx) d3_VisitSceneObjectsUntilStopped((char*)(s), (char*)(o), (mask), (char (__cdecl*)(char*, void*))(fn), (ctx))
 #define d3_TransferObjectSceneCallback d3_RefreshObjectEffects
 #define d3_InitSceneLevel(ctx) d3_InitializeSceneLevel((char*)(ctx))
@@ -71,7 +71,7 @@ char __cdecl d3_MoveObjectToScene(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_
 	}
 	if (from == ((D3_SCENE_CTX*)d3_ActiveScene)) {
 		from->head = (*(D3_SCENE_OBJ**)&d3_ObjectListHead);
-		from->tail = (*(D3_SCENE_OBJ**)&g_1042538);
+		from->tail = (*(D3_SCENE_OBJ**)&d3_SceneRootSentinelTail);
 		from->fa4 = (*(void**)&d3_SceneRenderListHead);
 		from->fa8 = (*(void**)&g_1040958);
 	}
@@ -83,7 +83,7 @@ char __cdecl d3_MoveObjectToScene(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_
 	if (p != o) {
 		return 0;
 	}
-	if (o->prev == &(*(D3_SCENE_OBJ*)&g_1043060)) {
+	if (o->prev == &(*(D3_SCENE_OBJ*)&d3_SceneObjectHeadSentinel)) {
 		from->head = o->next;
 	} else {
 		o->prev->next = o->next;
@@ -95,7 +95,7 @@ char __cdecl d3_MoveObjectToScene(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_
 	}
 	if (from == ((D3_SCENE_CTX*)d3_ActiveScene)) {
 		(*(D3_SCENE_OBJ**)&d3_ObjectListHead) = from->head;
-		(*(D3_SCENE_OBJ**)&g_1042538) = from->tail;
+		(*(D3_SCENE_OBJ**)&d3_SceneRootSentinelTail) = from->tail;
 		(*(void**)&d3_SceneRenderListHead) = from->fa4;
 		(*(void**)&g_1040958) = from->fa8;
 	}
@@ -104,7 +104,7 @@ char __cdecl d3_MoveObjectToScene(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_
 	d3_VisitSceneObjects(from, o, 0x3ff, (void*) d3_TransferObjectSceneCallback, &ctx);
 	if (to == ((D3_SCENE_CTX*)d3_ActiveScene)) {
 		to->head = (*(D3_SCENE_OBJ**)&d3_ObjectListHead);
-		to->tail = (*(D3_SCENE_OBJ**)&g_1042538);
+		to->tail = (*(D3_SCENE_OBJ**)&d3_SceneRootSentinelTail);
 		to->fa4 = (*(void**)&d3_SceneRenderListHead);
 		to->fa8 = (*(void**)&g_1040958);
 	} else if (to->head == 0) {
@@ -120,7 +120,7 @@ char __cdecl d3_MoveObjectToScene(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_
 #endif
 	if (to == ((D3_SCENE_CTX*)d3_ActiveScene)) {
 		(*(D3_SCENE_OBJ**)&d3_ObjectListHead) = to->head;
-		(*(D3_SCENE_OBJ**)&g_1042538) = to->tail;
+		(*(D3_SCENE_OBJ**)&d3_SceneRootSentinelTail) = to->tail;
 		(*(void**)&d3_SceneRenderListHead) = to->fa4;
 		(*(void**)&g_1040958) = to->fa8;
 	}

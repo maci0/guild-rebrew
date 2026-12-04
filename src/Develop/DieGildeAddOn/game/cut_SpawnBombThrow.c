@@ -39,7 +39,7 @@ typedef struct {
 	int map;
 } Game4cf450;
 
-extern Slot4cf450 g_9b9ec0[32];
+extern Slot4cf450 cut_BombThrowSlots[32];
 
 char* __cdecl d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);
 char __cdecl d3_GridPointToWorld(int map, int x, int y, float* out);
@@ -64,7 +64,7 @@ Slot4cf450* __cdecl cut_SpawnBombThrow(float* pos, int x, int y)
 	d[2] = 0.0f;
 	map = ((Game4cf450*)d3_ActiveScene)->map;
 	for (i = 0; i < 32; i++) {
-		if (g_9b9ec0[i].obj == 0) {
+		if (cut_BombThrowSlots[i].obj == 0) {
 			goto found;
 		}
 	}
@@ -74,7 +74,7 @@ found:
 	p[1] = pos[1] + 60.0;
 	p[2] = pos[2];
 	o = d3_CreateSceneModelObject(0, p, d, "ob_BOMBE");
-	g_9b9ec0[i].obj = o;
+	cut_BombThrowSlots[i].obj = o;
 	o[0x215] |= 1;
 	d3_GridPointToWorld(map, x, y, w);
 	w[0] -= pos[0];
@@ -135,8 +135,8 @@ found:
 	ents[0].type = 0x12;
 	ents[1].type = 0x12;
 	ents[2].type = 1;
-	g_9b9ec0[i].handle = d3_CreateObjectAnimation(g_9b9ec0[i].obj, fl, 4, ents);
-	g_9b9ec0[i].a = x;
-	g_9b9ec0[i].b = y;
-	return &g_9b9ec0[i];
+	cut_BombThrowSlots[i].handle = d3_CreateObjectAnimation(cut_BombThrowSlots[i].obj, fl, 4, ents);
+	cut_BombThrowSlots[i].a = x;
+	cut_BombThrowSlots[i].b = y;
+	return &cut_BombThrowSlots[i];
 }

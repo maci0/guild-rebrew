@@ -1,7 +1,7 @@
 
 
 
-extern char g_662d1c[];
+extern char str_dquote[];
 
 char* __cdecl strtok(char*, char*);
 char* __cdecl strrchr(char*, int);
@@ -16,7 +16,7 @@ void __cdecl d3_ParseMatBumpMap(int unused, int* o)
 	char c;
 	char* q;
 
-	s = strtok(0, g_662d1c);
+	s = strtok(0, str_dquote);
 	p = strrchr(s, '.');
 	if (p != 0) {
 		*p = 0;

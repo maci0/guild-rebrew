@@ -17,7 +17,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern char* lpObjektePROT;
 extern unsigned char d2_WindowElementIdView[];
-extern int g_775334;
+extern int d2_TrainingRowCount;
 
 void __cdecl d2_SetForm(int, int);
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
@@ -49,11 +49,11 @@ unsigned int __cdecl d2_UpdateTrainingRows(unsigned int dialog, unsigned int for
 
 	built = 0;
 	d2_SetForm(dialog, form);
-	g_775334 = 0;
+	d2_TrainingRowCount = 0;
 	for (i = 0; i < 32; i++) {
 		if (!d2_TrainingRows[i].entity)
 			continue;
-		g_775334++;
+		d2_TrainingRowCount++;
 		found = 0;
 		for (list = (int*) TRAINING_ENTITY_LIST; (int) list < TRAINING_ENTITY_LIST_END; list++) {
 			if (d2_TrainingRows[i].entity == *list) {

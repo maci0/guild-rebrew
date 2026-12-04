@@ -42,7 +42,7 @@ int __cdecl sbs_WriteSampleBank(const char* file)
 		}
 		fprintf(fp, "{EndOfSampleBank}");
 		fclose(fp);
-		g_6b7d6c = 0;
+		sbs_BankCount = 0;
 	} else {
 		r = -1;
 	}

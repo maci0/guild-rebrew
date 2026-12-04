@@ -35,7 +35,7 @@ char* __cdecl d3_FindSceneObjectAtScreenPoint(float a, float b, int flags, int m
 	ctx.x = d3_ViewportCenterX - a;
 	ctx.cam = d3_ActiveCamera;
 	ctx.mask = mask;
-	ctx.y = g_1052bc8 - b;
+	ctx.y = d3_ViewportCenterY - b;
 	d3_VisitSceneObjects(d3_ActiveScene, 0, flags, d3_PickClosestObjectCallback, &ctx);
 	for (i = 0; i < 9; i++) {
 		if (ctx.hits[i].e != 0 && ctx.hits[i].d < best) {

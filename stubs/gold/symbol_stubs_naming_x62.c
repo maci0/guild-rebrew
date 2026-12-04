@@ -9,14 +9,13 @@
 /* Global variable stubs */
 #include <time.h>
 
-char g_14a5320[1] = {0};
 char * g_14a7898[1] = {0};
 int g_14abc88 = 0;
 int g_14abc90 = 0;
 int g_14abc94 = 0;
 int g_677508 = 0;
-int g_6aa0a8 = 0;
-int g_773ddc = 0;
+int d2_BuildMenuSelectedCategory = 0;
+int d3_FloorGeometryDirty = 0;
 
 /* Function stubs */
 void __cdecl d2_HandleMarketSquareObjects(int a0)

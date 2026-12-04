@@ -20,7 +20,7 @@ void __cdecl d3_UnlinkEffect(char* node)
 	} else {
 		*(int*) (prev + 0x318) = *(int*) (node + 0x318);
 	}
-	if (owner == g_5fb5b0) {
+	if (owner == d3_ActiveScene) {
 		g_fb98f4 = *(int*) (owner + 0xa4);
 		g_fb9598 = *(int*) (owner + 0xa8);
 	}

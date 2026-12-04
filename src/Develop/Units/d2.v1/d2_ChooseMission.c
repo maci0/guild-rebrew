@@ -1,5 +1,5 @@
-extern char g_68114c[];
-extern char g_681140[];
+extern char str_special_CHOOSE_MISSION[];
+extern char str_ia_s_N[];
 extern int d2_CurrentWindowId;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -30,8 +30,8 @@ void __cdecl d2_DestroyForm(int);
 #define MISSION_TEXT ((char*)0x6024d8)
 #define MISSION_OBJECT(k) (*(int**)(*(char**)0xf8f080 + (k)*0x2ec + 0x2e8))
 #else
-#define MISSION_FORM g_68114c
-#define MISSION_TEXT g_681140
+#define MISSION_FORM str_special_CHOOSE_MISSION
+#define MISSION_TEXT str_ia_s_N
 #define MISSION_OBJECT(k) (*(int**)&((D2_CONTROL_TL*)d2_Controls)[k].associated_object)
 #endif
 

@@ -50,9 +50,9 @@ typedef struct {
 } LoadFlags;
 
 #include "Develop/Units/d3/d3_camera.h"
-extern char g_677618[];
-extern char g_677604[];
-extern char g_6775f4[];
+extern char str_d3t_SnowInfo[];
+extern char str_d3t_SnowFlakeList[];
+extern char str_Schneeflocke[];
 
 void* __cdecl m_alloc(int size, char* tag);
 void __cdecl m_FreeTracked(void* p);
@@ -69,7 +69,7 @@ Snow* __cdecl d3_CreateSnowEffect(int count)
 	LoadFlags flags;
 	LoadFlags* fill;
 
-	s = m_alloc(0x94, g_677618);
+	s = m_alloc(0x94, str_d3t_SnowInfo);
 	i = 0;
 	if (s == 0) {
 		return 0;
@@ -112,7 +112,7 @@ Snow* __cdecl d3_CreateSnowEffect(int count)
 	if (count < 1) {
 		count = 1;
 	}
-	s->flakes = m_alloc(count * sizeof(Flake), g_677604);
+	s->flakes = m_alloc(count * sizeof(Flake), str_d3t_SnowFlakeList);
 	if (s->flakes == 0) {
 		m_FreeTracked(s);
 		return 0;
@@ -154,7 +154,7 @@ Snow* __cdecl d3_CreateSnowEffect(int count)
 		rep stosb
 	}
 	flags.b2 |= 2;
-	s->handle = d3_LoadOrReuseTexture(g_6775f4, flags, 0, 0);
+	s->handle = d3_LoadOrReuseTexture(str_Schneeflocke, flags, 0, 0);
 	if (s->handle != 0) {
 		d3_LoadTextureSurfaceTl(s->handle);
 	}

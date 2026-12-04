@@ -18,8 +18,8 @@ typedef long (__stdcall* SetStreamSourceFn)(D3D_DEVICE_VIEW*, unsigned int, void
 
 
 
-extern unsigned int g_6b8714;
-extern unsigned int g_6b8710;
+extern unsigned int d3_RenderVertexStride;
+extern unsigned int d3_RenderVertexFvf;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl d3_UpdateAndRenderEffect(char*);
@@ -31,9 +31,9 @@ void __cdecl d3_RenderSceneList(void)
 	char* next;
 
 	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x8d, 1);
-	((SetStreamSourceFn) ((void**)((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0x14c / 4])(((D3D_DEVICE_VIEW*)d3_Direct3DDevice8), 0, tp_d3_RenderVertexBuffer, g_6b8714);
-	((SetVertexShaderFn) ((void**)((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0x130 / 4])((d3_Direct3DDevice8), g_6b8710);
-	for (p = d3_SceneRenderListHead; p != g_1040640; p = next) {
+	((SetStreamSourceFn) ((void**)((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0x14c / 4])(((D3D_DEVICE_VIEW*)d3_Direct3DDevice8), 0, tp_d3_RenderVertexBuffer, d3_RenderVertexStride);
+	((SetVertexShaderFn) ((void**)((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl)[0x130 / 4])((d3_Direct3DDevice8), d3_RenderVertexFvf);
+	for (p = d3_SceneRenderListHead; p != d3_SceneRenderListTailSentinel; p = next) {
 		next = *(char**) (p + 0x314);
 		d3_UpdateAndRenderEffect(p);
 	}

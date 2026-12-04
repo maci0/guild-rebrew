@@ -9,7 +9,7 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern char g_67eb84[];
+extern char str_upgr_ai_zunfthaus[];
 
 
 void __cdecl cm_SendLogAction(char* s);
@@ -51,10 +51,10 @@ int __cdecl ai_RunUpgradeZunft(char* a1, char* a2, char* a3)
 		((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (a2 + 0xc);
-		cm_SendLogAction(g_67eb84);
+		cm_SendLogAction(str_upgr_ai_zunfthaus);
 		cm_RequestMoveCredits(-1, resolved->entity_id.s32, (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f));
 		cm_SendCopyEntityData(msg);
-		cm_SendTraceEnd(g_67eb84);
+		cm_SendTraceEnd(str_upgr_ai_zunfthaus);
 		return 0x39;
 	}
 	return 0;

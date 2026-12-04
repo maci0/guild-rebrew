@@ -3,7 +3,9 @@
 extern int main_LoopFlags;
 extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#ifndef REBREW_GOLD
 extern char *d2_Controls;
+#endif
 
 
 extern int g_14ad084;
@@ -54,9 +56,9 @@ int __cdecl d2_ShowTxt(int, int, char *, int);
 extern char str_minus[2];
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
-#define PLAYER_INFO_FLAG(id) (((D2_CONTROL_GOLD*)g_00f8f080)[(id)].value_05c)
-#define PLAYER_INFO_WIDTH(id) (((D2_CONTROL_GOLD*)g_00f8f080)[(id)].width)
-#define PLAYER_INFO_WINDOW_WIDTH (g_f8f120[d2_CurrentWindowId].width)
+#define PLAYER_INFO_FLAG(id) (((D2_CONTROL_GOLD*)d2_Controls)[(id)].value_05c)
+#define PLAYER_INFO_WIDTH(id) (((D2_CONTROL_GOLD*)d2_Controls)[(id)].width)
+#define PLAYER_INFO_WINDOW_WIDTH (d2_Windows[d2_CurrentWindowId].width)
 #define PLAYER_INFO_PARTNER_LABEL (*(int*)0x1441f24)
 #else
 #define PLAYER_INFO_FLAG(id) (((D2_CONTROL_TL*)d2_Controls)[(id)].value_06c)

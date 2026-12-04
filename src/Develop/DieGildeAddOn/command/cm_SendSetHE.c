@@ -8,7 +8,7 @@ typedef struct {
 } stamp14;
 // SIZE 0xe
 
-extern char g_6a4870[];
+extern char he_ActionNames[];
 
 int __cdecl cm_EnqueueClientPacket(char*);
 void __cdecl cm_StageRawPacketPayload(int, void*);
@@ -24,7 +24,7 @@ int __cdecl cm_SendSetHE(char mode, unsigned char* e)
 	*(stamp14*) (buf + 0x22) = *(stamp14*) (e + 0x52);
 	*(stamp14*) (buf + 0x30) = *(stamp14*) (e + 0x60);
 	buf[0x3e] = mode;
-	strcpy(buf + 0x3f, g_6a4870 + *e * 0x20);
+	strcpy(buf + 0x3f, he_ActionNames + *e * 0x20);
 	cm_StageRawPacketPayload(0xa0, e + 0xac);
 	return cm_EnqueueClientPacket(buf);
 }

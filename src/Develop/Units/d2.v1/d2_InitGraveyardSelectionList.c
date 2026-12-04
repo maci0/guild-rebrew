@@ -28,10 +28,12 @@ struct seldlg {
 	int sel;
 };
 
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern char* lpObjektePROT;
-extern int g_665f58[4];
-extern int g_665f84[4];
+extern int d2_GraveSlotIconIds[4];
+extern int d2_GraveSlotObjektIds[4];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void __cdecl d2_SetForm(int, int);
@@ -55,7 +57,6 @@ typedef struct D2_CONTROL_TL {
 	char pad1c4[0x2e8 - 0x1c4];
 	void *associated_object;
 } D2_CONTROL_TL;
-#define d2_Controls g_00f8f080
 #endif
 /* ADDRESS: GOLDDE 0x00570cf0 */
 void __cdecl d2_InitGraveyardSelectionList(char* a, struct seldlg* d)
@@ -67,10 +68,10 @@ void __cdecl d2_InitGraveyardSelectionList(char* a, struct seldlg* d)
 	d2_SetForm(d->dlg, 6);
 	io_AppendText((char*) ((int) str_dollar_C));
 	for (i = 0; i < 4; i++) {
-		d->ids[i] = d2_AddElementToWindow(6 + i * 0x6c, 0, g_665f58[i], d->font);
+		d->ids[i] = d2_AddElementToWindow(6 + i * 0x6c, 0, d2_GraveSlotIconIds[i], d->font);
 		((D2_CONTROL_TL*) d2_Controls)[d->ids[i]].value_05c = 1;
 		((D2_CONTROL_TL*) d2_Controls)[d->ids[i]].flags_1d0 = 3;
-		((D2_CONTROL_TL*) d2_Controls)[d->ids[i]].associated_object = (char*) &((OBJECT_PROTOTYPE*)lpObjektePROT)[g_665f84[i]];
+		((D2_CONTROL_TL*) d2_Controls)[d->ids[i]].associated_object = (char*) &((OBJECT_PROTOTYPE*)lpObjektePROT)[d2_GraveSlotObjektIds[i]];
 	}
 	d2_SetElementEnabled(d->ids[1], (unsigned char) s[0x19]);
 	d2_SetElementEnabled(d->ids[2], (unsigned char) s[0x1a]);

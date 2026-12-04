@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* d2_EnteredBuildingEntity;
 extern char* d2_EnteredBuildingObjekt;
-extern char g_7e2714[];
+extern char d2_EnteredBuildingObjektName[];
 extern char* lpGebaeudePROT;
 
 /* SIZE 0x24d: building prototype row of lpGebaeudePROT */
@@ -63,7 +63,7 @@ void __cdecl d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* en
 	if (*buildingRecord == 0x47) {
 		d2_EnteredBuildingObjekt = gm_QueryEntities(*(int*) (buildingRecord + 0x5d), 1, 0, 0xfd);
 	}
-	strcpy(g_7e2714, entryText);
+	strcpy(d2_EnteredBuildingObjektName, entryText);
 	d2_InsideBuildingActive = 1;
 	if (d2_EnteredBuildingObjekt != 0 && *(unsigned short*) d2_EnteredBuildingObjekt != 0) {
 		if (d2_EnteredBuildingObjekt != sv_SelectedBuilding) {
@@ -71,33 +71,33 @@ void __cdecl d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* en
 				if (gm_CheckEntityType(hit) != 0) {
 					*(unsigned short*) (buildingRecord + 0x29) = *(unsigned short*) d2_EnteredBuildingObjekt;
 					if (sv_SelectedBuilding != 0) {
-						d2_DialogCloseRequested = g_774650 - g_774658 + 1;
+						d2_DialogCloseRequested = main_FrameLoopDepth - main_BaseFrameLoopDepth + 1;
 						return;
 					}
-					d2_DialogCloseRequested = g_774650 - g_774658;
+					d2_DialogCloseRequested = main_FrameLoopDepth - main_BaseFrameLoopDepth;
 					return;
 				}
 			}
 			*(unsigned short*) (buildingRecord + 0x29) = *(unsigned short*) d2_EnteredBuildingObjekt;
 			old = sv_SelectedBuilding;
-			saved = g_774670;
+			saved = d2_SceneOverlayModalCount;
 			if (gm_CheckEntityType(buildingRecord) == 0 && gm_IsWarehouse(buildingRecord) == 0) {
 				sv_SelectedBuilding = d2_EnteredBuildingObjekt;
 				d2_InsideBuildingActive = 0;
-				g_774670 = 0;
+				d2_SceneOverlayModalCount = 0;
 				n = init_EnsureObjektSceneContext(d2_EnteredBuildingObjekt);
 				if (g_1043690[n * 988 + 5] != 0) {
 					init_LoadObjektScene(*(unsigned short*) d2_EnteredBuildingObjekt);
 				}
 				sv_SelectedBuilding = old;
 				d2_InsideBuildingActive = 1;
-				g_774670 = saved;
+				d2_SceneOverlayModalCount = saved;
 			}
 			main_ExitToFrameHandler(ENTER_BUILDING_HUD);
 			return;
 		}
-		if (g_774650 > g_774658) {
-			d2_DialogCloseRequested = g_774650 - g_774658;
+		if (main_FrameLoopDepth > main_BaseFrameLoopDepth) {
+			d2_DialogCloseRequested = main_FrameLoopDepth - main_BaseFrameLoopDepth;
 			return;
 		}
 		d2_InsideBuildingActive = 0;

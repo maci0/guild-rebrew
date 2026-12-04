@@ -14,7 +14,7 @@ struct gadget {
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* g_14a5ad8[];
 extern int d2_CurrentWindowId;
-extern char g_6a3f8c[];
+extern char str_Menu_CHOOSEPROFESSION[];
 extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_7e23e3;
@@ -47,7 +47,7 @@ void __cdecl d2_FreeWindowSlot(int);
 #define d2_DialogCloseRequested (*(int*)0x6f22a0)
 #define d2_CurrentElementId (*(int*)0x5fe710)
 #define g_14a5ad8 ((char**)0x143a978)
-#define g_6a3f8c ((char*)0x6250b4)
+#define str_Menu_CHOOSEPROFESSION ((char*)0x6250b4)
 #define g_7e23e3 (*(char*)0x75e5a3)
 #define PROFESSION_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].value_04c)
 #define PROFESSION_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].flags_1c0)
@@ -84,7 +84,7 @@ int __cdecl d2_ShowChooseProfessionDialog(int flags)
 	types[8] = 0xd;
 	types[9] = 0xe;
 	types[10] = 0xf;
-	h = d2_LoadForm(0, 0, g_6a3f8c);
+	h = d2_LoadForm(0, 0, str_Menu_CHOOSEPROFESSION);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 0);
 	io_AppendText((char*) (0x1afa));

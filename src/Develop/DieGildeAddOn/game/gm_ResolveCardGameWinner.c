@@ -17,12 +17,12 @@ short __cdecl gm_ResolveCardGameWinner(void)
 	int x;
 	int y;
 
-	tbl = g_1007cd4;
+	tbl = gm_CardGameState;
 	for (i = 0; i < 3; i++) {
 		if (*(int*) (tbl + i * 0x34 + 0x2c) < 0) {
 			res[i] = gm_EvaluateCardHand(i, &a[i], &c[i], &b[i], &d[i]);
 			*(int*) (tbl + i * 0x34 + 0x34) = res[i];
-			tbl = g_1007cd4;
+			tbl = gm_CardGameState;
 		} else {
 			flag[i] = 1;
 		}

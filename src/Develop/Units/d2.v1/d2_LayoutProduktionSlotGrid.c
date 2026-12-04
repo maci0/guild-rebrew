@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char d2_FormPageWindows[];
-extern char g_778d40[];
+extern char d2_WareInputLanes[];
 #include "Develop/client_types.h"
-extern Slot_778da0 g_778da0[16];
+extern Slot_778da0 d2_StockUiSlots[16];
 #include "Develop/Units/d2.v1/d2_gui.h"
 int __cdecl d2_SetForm(int k, int i);
 int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
@@ -27,16 +27,16 @@ void __cdecl d2_LayoutProduktionSlotGrid(int a0, int a1, int a2, unsigned int a3
     width = r[3];
     d2_SetForm(a0, a1);
 
-    p = (int*) ((int) &g_778d40 + 0x10);
+    p = (int*) ((int) &d2_WareInputLanes + 0x10);
     do {
         if (*p == -1) {
             *p = d2_AddElementToWindow(0, 0, 0x743, *&d2_CurrentWindowId);
         }
         p += 5;
-    } while ((int) p < ((int) &g_778d40 + 0x60));
+    } while ((int) p < ((int) &d2_WareInputLanes + 0x60));
 
     i = 0;
-    p = (int*) ((int) &g_778d40 + 0x10);
+    p = (int*) ((int) &d2_WareInputLanes + 0x10);
     n = *(int*) &d2_FileObjTable;
     /* col carries the 0x778d4c lane address; it is the loop's induction base */
     col = (int) (p - 1);
@@ -54,11 +54,11 @@ void __cdecl d2_LayoutProduktionSlotGrid(int a0, int a1, int a2, unsigned int a3
         p += 5;
         i += 1;
         col += 0x14;
-    } while (col < ((int) &g_778d40 + 0x5c));
+    } while (col < ((int) &d2_WareInputLanes + 0x5c));
 
     d2_SetForm(a0, a1);
 
-    p = (int*) ((int) &g_778d40 + 0x10);
+    p = (int*) ((int) &d2_WareInputLanes + 0x10);
     do {
         if (p[-2] >= 2) {
             *(unsigned int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[p[0]].value_048)) = 0;
@@ -67,48 +67,48 @@ void __cdecl d2_LayoutProduktionSlotGrid(int a0, int a1, int a2, unsigned int a3
             *(unsigned int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[p[0]].value_048)) = 1;
         }
         p += 5;
-    } while ((int) p < ((int) &g_778d40 + 0x60));
+    } while ((int) p < ((int) &d2_WareInputLanes + 0x60));
 
     col = 0;
     i = 0;
-    p = (int*) &g_778da0;
+    p = (int*) &d2_StockUiSlots;
     /* n carries the 0x778dac lane address, the second loop's induction base */
     n = (int) (p + 3);
     do {
         col += 1;
-        if (col > *(int*) (i * 0x14 + ((int) &g_778d40 + 0x8))) {
+        if (col > *(int*) (i * 0x14 + ((int) &d2_WareInputLanes + 0x8))) {
             col = 1;
             do {
                 i += 1;
-            } while (*(int*) (i * 0x14 + ((int) &g_778d40 + 0x8)) < 1);
+            } while (*(int*) (i * 0x14 + ((int) &d2_WareInputLanes + 0x8)) < 1);
         }
-        p[2] = *(int*) (i * 0x14 + (int) &g_778d40) - 0x44 + col * 0x44;
-        p[3] = *(int*) (i * 0x14 + ((int) &g_778d40 + 0x4));
+        p[2] = *(int*) (i * 0x14 + (int) &d2_WareInputLanes) - 0x44 + col * 0x44;
+        p[3] = *(int*) (i * 0x14 + ((int) &d2_WareInputLanes + 0x4));
         d2_UpdateProduktionSlotTile(a0, a1, p, a2, 3, a3);
         p += 0xe;
         n += 0x38;
-    } while (n < ((int) &g_778d40 + 0x3ec));
+    } while (n < ((int) &d2_WareInputLanes + 0x3ec));
 
     if (!a2) {
         return;
     }
     ResetDisplayCounters();
 
-    p = (int*) ((int) &g_778d40 + 0x70);
+    p = (int*) ((int) &d2_WareInputLanes + 0x70);
     do {
         if (*p != -1) {
             value = d2_GetControlValue(*p);
             d2_SetDisplayCounter(p[-4] + 0xdf, value);
         }
         p += 0xe;
-    } while ((int) p < ((int) &g_778d40 + 0x3f0));
+    } while ((int) p < ((int) &d2_WareInputLanes + 0x3f0));
 
-    p = (int*) ((int) &g_778d40 + 0x9b0);
+    p = (int*) ((int) &d2_WareInputLanes + 0x9b0);
     do {
         if (*p != -1) {
             value = d2_GetControlValue(*p);
             d2_SetDisplayCounter(p[-4] + 0xdf, value);
         }
         p += 0xe;
-    } while ((int) p < ((int) &g_778d40 + 0xb70));
+    } while ((int) p < ((int) &d2_WareInputLanes + 0xb70));
 }

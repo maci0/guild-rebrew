@@ -12,23 +12,21 @@
 int d2_FormPageWindows[1] = {0};
 char * d2_InventoryPanelEntity = 0;
 char * d2_LobbyLocalPlayerEntry = 0;
-int g_100f888 = 0;
+int d2_HoverLatchedFlag = 0;
 char g_14b5828[1] = {0};
-char g_68d704[1] = {0};
-char g_6a97b8[1] = {0};
-char g_6a97d4[1] = {0};
-char g_6a97f8[1] = {0};
-float g_6ab3e0 = 0;
-char g_6ac3d0[1] = {0};
-char g_6ac80c[1] = {0};
-int g_774a64 = 0;
-int g_775320 = 0;
+char str_misc_Messagebox[1] = {0};
+char str_SEANCE_FORMEL_PART_i_0_i[1] = {0};
+char str_LOCATIONS_KRYPTA_SEANCE_KRYPTA_esc[1] = {0};
+char str_Locations_Friedhof_Seance2[1] = {0};
+float flt_5_33 = 0;
+char str_fmt_s_bmp_maps_s_bmp[1] = {0};
+char str_misc_choosewappen[1] = {0};
+int d2_CityMapPreviewSurface = 0;
 int g_775324 = 0;
 int g_775328 = 0;
 unsigned short g_77532c = 0;
-int g_775330 = 0;
-int g_779c40 = 0;
-char g_7e46ac[1] = {0};
+int gm_StampedItemScanCursor = 0;
+int d2_NetLobbySelectedPlayerId = 0;
 int * tp_d3_SceneState = 0;
 
 /* String literal globals */

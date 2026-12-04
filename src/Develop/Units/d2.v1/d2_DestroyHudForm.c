@@ -1,4 +1,4 @@
-extern int g_68b7a0;
+extern int d2_CombatCommandFormId;
 int __cdecl d2_FreeWindowSlot(int);
 void __cdecl d2_DestroyForm(int);
 
@@ -18,9 +18,9 @@ void __cdecl d2_DestroyHudForm(void)
 /* ADDRESS: GOLDDE 0x004bd340 */
 void __cdecl d2_DestroyHudForm(void)
 {
-	if (*&g_68b7a0 != -1) {
-		d2_DestroyForm(*&g_68b7a0);
-		*&g_68b7a0 = -1;
+	if (*&d2_CombatCommandFormId != -1) {
+		d2_DestroyForm(*&d2_CombatCommandFormId);
+		*&d2_CombatCommandFormId = -1;
 	}
 }
 #endif

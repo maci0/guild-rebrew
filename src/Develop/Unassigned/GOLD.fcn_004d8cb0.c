@@ -1,7 +1,7 @@
-extern int g_6ed938;
-extern int g_6f0d6c;
-extern int g_6f0d68;
-extern int g_6f0d70;
+extern int d2_CurrentWindowId;
+extern int d2_VoteRow0Count;
+extern int d2_VoteRow1Count;
+extern int d2_VoteRow2Count;
 
 void __cdecl d2_ClearWindowChildren(int, int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
@@ -18,33 +18,33 @@ void __cdecl d2_UpdateVoteTallyMarkers(int a1, int a2, int a3)
 	int h;
 
 	if (a2 != 0) {
-		d2_ClearWindowChildren(g_6ed938, 1);
+		d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 		io_FormatTextBuffer(buf, 0x12d3);
-		h = d2_ShowTxt(0, 0x20, buf, g_6ed938);
+		h = d2_ShowTxt(0, 0x20, buf, d2_CurrentWindowId);
 		d2_AssignElementFont(h, 0x54);
 		io_FormatTextBuffer(buf, 0x12d4);
-		h = d2_ShowTxt(0, 0x3e, buf, g_6ed938);
+		h = d2_ShowTxt(0, 0x3e, buf, d2_CurrentWindowId);
 		d2_AssignElementFont(h, 0x54);
 		io_FormatTextBuffer(buf, 0x12d5);
-		h = d2_ShowTxt(0, 0x2f, buf, g_6ed938);
+		h = d2_ShowTxt(0, 0x2f, buf, d2_CurrentWindowId);
 		d2_AssignElementFont(h, 0x54);
-		g_6f0d6c = 0;
-		g_6f0d68 = 0;
-		g_6f0d70 = 0;
+		d2_VoteRow0Count = 0;
+		d2_VoteRow1Count = 0;
+		d2_VoteRow2Count = 0;
 		return;
 	}
 	if (a3 == 0) {
-		d2_AddElementToWindow((g_6f0d6c * 5 + 40) * 2, 0x20, 0x4df, g_6ed938);
-		g_6f0d6c++;
+		d2_AddElementToWindow((d2_VoteRow0Count * 5 + 40) * 2, 0x20, 0x4df, d2_CurrentWindowId);
+		d2_VoteRow0Count++;
 		return;
 	}
 	if (a3 == 1) {
-		d2_AddElementToWindow((g_6f0d68 * 5 + 40) * 2, 0x3e, 0x4df, g_6ed938);
-		g_6f0d68++;
+		d2_AddElementToWindow((d2_VoteRow1Count * 5 + 40) * 2, 0x3e, 0x4df, d2_CurrentWindowId);
+		d2_VoteRow1Count++;
 		return;
 	}
 	if (a3 == 2) {
-		d2_AddElementToWindow((g_6f0d70 * 5 + 40) * 2, 0x2f, 0x4df, g_6ed938);
-		g_6f0d70++;
+		d2_AddElementToWindow((d2_VoteRow2Count * 5 + 40) * 2, 0x2f, 0x4df, d2_CurrentWindowId);
+		d2_VoteRow2Count++;
 	}
 }

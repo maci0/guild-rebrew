@@ -1,4 +1,4 @@
-extern int g_67a960;
+extern int d3_ActiveFogPaletteIndex;
 
 // SIZE 0x4
 typedef struct {
@@ -19,8 +19,8 @@ typedef struct {
 } Pal;
 
 #include "Develop/client_types.h"
-extern Pal_1041d20 g_1041d20[6];
-extern float g_67a964;
+extern Pal_1041d20 d3_ActiveFogPalette[6];
+extern float d3_FogDistanceScale;
 
 void __cdecl d3_SetFog(float, float, Col);
 
@@ -34,11 +34,11 @@ char __cdecl d3_InterpolateSceneFog(unsigned int slotA, unsigned int slotB, floa
 	if (slotA >= 6 || slotB >= 6 || !(t >= 0.0f) || !(t <= 1.0f)) {
 		return 0;
 	}
-	col.c2 = (int) ((((Pal*)g_1041d20)[slotB].c2 - ((Pal*)g_1041d20)[slotA].c2) * t + ((Pal*)g_1041d20)[slotA].c2);
-	col.c1 = (int) ((((Pal*)g_1041d20)[slotB].c1 - ((Pal*)g_1041d20)[slotA].c1) * t + ((Pal*)g_1041d20)[slotA].c1);
-	col.c0 = (int) ((((Pal*)g_1041d20)[slotB].c0 - ((Pal*)g_1041d20)[slotA].c0) * t + ((Pal*)g_1041d20)[slotA].c0);
-	d3_SetFog(((((Pal*)g_1041d20)[slotB].f4 - ((Pal*)g_1041d20)[slotA].f4) * t + ((Pal*)g_1041d20)[slotA].f4) * g_67a964,
-	    ((((Pal*)g_1041d20)[slotB].f8 - ((Pal*)g_1041d20)[slotA].f8) * t + ((Pal*)g_1041d20)[slotA].f8) * g_67a964, col);
-	g_67a960 = slotA;
+	col.c2 = (int) ((((Pal*)d3_ActiveFogPalette)[slotB].c2 - ((Pal*)d3_ActiveFogPalette)[slotA].c2) * t + ((Pal*)d3_ActiveFogPalette)[slotA].c2);
+	col.c1 = (int) ((((Pal*)d3_ActiveFogPalette)[slotB].c1 - ((Pal*)d3_ActiveFogPalette)[slotA].c1) * t + ((Pal*)d3_ActiveFogPalette)[slotA].c1);
+	col.c0 = (int) ((((Pal*)d3_ActiveFogPalette)[slotB].c0 - ((Pal*)d3_ActiveFogPalette)[slotA].c0) * t + ((Pal*)d3_ActiveFogPalette)[slotA].c0);
+	d3_SetFog(((((Pal*)d3_ActiveFogPalette)[slotB].f4 - ((Pal*)d3_ActiveFogPalette)[slotA].f4) * t + ((Pal*)d3_ActiveFogPalette)[slotA].f4) * d3_FogDistanceScale,
+	    ((((Pal*)d3_ActiveFogPalette)[slotB].f8 - ((Pal*)d3_ActiveFogPalette)[slotA].f8) * t + ((Pal*)d3_ActiveFogPalette)[slotA].f8) * d3_FogDistanceScale, col);
+	d3_ActiveFogPaletteIndex = slotA;
 	return 1;
 }

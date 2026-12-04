@@ -1,4 +1,4 @@
-extern int g_9ba2e0[0x20];
+extern int d2_EntityStatusPopupWinIds[0x20];
 
 
 void __cdecl d2_CloseWindow(int);
@@ -9,7 +9,7 @@ void __cdecl d2_CloseAllEntityStatusPopups(void)
 	int a;
 	int v;
 
-	for (a = (int) &g_9ba2e0; a < ((int) &g_9ba2e0 + 0x80); a += 4) {
+	for (a = (int) &d2_EntityStatusPopupWinIds; a < ((int) &d2_EntityStatusPopupWinIds + 0x80); a += 4) {
 		v = *(int*) a;
 		if (v != -1) {
 			d2_CloseWindow(v);

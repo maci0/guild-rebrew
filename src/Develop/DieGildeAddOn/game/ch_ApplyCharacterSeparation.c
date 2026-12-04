@@ -93,7 +93,7 @@ next:
 		direction[1] = -direction[1];
 		direction[2] = -direction[2];
 		d3_NormalizeVector(direction);
-		k = t * g_6628b0;
+		k = t * flt_3_0;
 		s = *(char**) (character + 0x34);
 		pt[0] = *(float*) (s + 0x4c) + k * direction[0];
 		pt[1] = *(float*) (s + 0x50);

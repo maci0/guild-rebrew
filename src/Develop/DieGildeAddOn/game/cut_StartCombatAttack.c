@@ -28,13 +28,13 @@ int __cdecl gm_RandomMod(unsigned short);
 
 extern int d3_ActiveScene;
 extern char* cut_CombatDefenderEntity;
-extern int g_772edc;
-extern int g_772ee0;
+extern int cut_AttackerAttackSampleBank;
+extern int cut_DefenderAttackSampleBank;
 extern int cut_BombSampleBank;
 extern unsigned short* cut_ActivePlayerEntity;
-extern int g_68b79c;
-extern int g_102d020;
-extern int g_102d024;
+extern int cut_CombatActive;
+extern int d2_SharedTempX;
+extern int d2_SharedTempY;
 
 /* Dispatches the message task of one order record: looks up the order and its
    entity, picks the dialog page by order kind and entity state, and creates the
@@ -90,9 +90,9 @@ void __cdecl cut_StartCombatAttack(int* p)
 make_task:
 	if ((unsigned short) gm_RandomMod(10) > 8) {
 		if (*(int*) (save + 4) == *(int*) (cut_CombatDefenderEntity + 4)) {
-			d3snd_QueueSound(rec->entity_index.u16, g_772edc, "_K_C2C_ANGRIFF", -1, 500);
+			d3snd_QueueSound(rec->entity_index.u16, cut_AttackerAttackSampleBank, "_K_C2C_ANGRIFF", -1, 500);
 		} else {
-			d3snd_QueueSound(rec->entity_index.u16, g_772ee0, "_K_C2C_ANGRIFF", -1, 500);
+			d3snd_QueueSound(rec->entity_index.u16, cut_DefenderAttackSampleBank, "_K_C2C_ANGRIFF", -1, 500);
 		}
 	}
 	i = p[8];
@@ -137,14 +137,14 @@ block_174:
 	task->f_184 = p[5];
 	task->f_188 = p[6];
 	*(blk24*) (((char *) task) + 0xf0) = ch_PickupAnimName;
-	if (*(int*) (((char*) cut_ActivePlayerEntity) + 4) == g_68b79c) {
+	if (*(int*) (((char*) cut_ActivePlayerEntity) + 4) == cut_CombatActive) {
 		unsigned int tileX;
 		q = rec->f_184.p;
 		if (!d3sm_3D2SuperMap(map, (float*) (*(int*) (q + 0x34) + 0x4c),
-		                  &g_102d020, &g_102d024, &height)) {
+		                  &d2_SharedTempX, &d2_SharedTempY, &height)) {
 			return;
 		}
-		gm_FindBestBalancedTile((char*) rec, g_102d020, g_102d024, 8, &tileX,
+		gm_FindBestBalancedTile((char*) rec, d2_SharedTempX, d2_SharedTempY, 8, &tileX,
 		             (unsigned int*) &ent);
 		q = rec->f_184.p; cm_RequestChTalkAction((char*) *(int*) (q + 0x34), tileX, (int) ent, 0);
 		p[0] = -1;

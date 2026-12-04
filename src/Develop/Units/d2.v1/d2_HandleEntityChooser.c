@@ -15,7 +15,7 @@ typedef struct
 
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_7746f4;
+extern char sv_SelectionGuardFlag;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 unsigned char* __cdecl d2_RunCityScrollMapDialog(int, Query*, int, int, int);
@@ -31,10 +31,10 @@ void __cdecl d2_HandleEntityChooser(void)
 	unsigned char* e;
 
 	if (io_LastKeyScancode != 0x32) {
-		if (g_14ce8d8 == 0) {
+		if (io_LeftButtonPressed == 0) {
 			return;
 		}
-		if (d2_CurrentElementId != g_6a2590 && d2_CurrentElementId != g_6a2594) {
+		if (d2_CurrentElementId != d2_HudCityMapButtonId && d2_CurrentElementId != d2_HudCompassButtonId) {
 			return;
 		}
 	}
@@ -43,7 +43,7 @@ void __cdecl d2_HandleEntityChooser(void)
 	q.x8 = 0;
 	q.x4c = 0x71f;
 	e = d2_RunCityScrollMapDialog(1, &q, 0, 0, 0);
-	if (e == 0 || g_7746f4 != 0) {
+	if (e == 0 || sv_SelectionGuardFlag != 0) {
 		return;
 	}
 	if ((*(int*)&d2_InteriorBuilding) != 0) {

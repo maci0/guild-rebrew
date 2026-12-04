@@ -14,7 +14,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-extern char g_6a7e18[];
+extern char str_ASSASSIN[];
 
 HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, ...);
 HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);

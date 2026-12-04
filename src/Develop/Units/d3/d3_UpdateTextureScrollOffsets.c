@@ -1,5 +1,5 @@
-extern int g_10405c8;
-extern const float g_662e70[15];
+extern int d3_TextureScrollLastTick;
+extern const float d3_TextureScrollSpeeds[15];
 extern float g_1040544[15];
 extern float g_10404c4[15];
 extern float g_1040584[15];
@@ -14,13 +14,13 @@ void __cdecl d3_UpdateTextureScrollOffsets(unsigned int now)
 	float d;
 	int i;
 
-	if (now - (*(unsigned int*)&g_10405c8) == 0) {
+	if (now - (*(unsigned int*)&d3_TextureScrollLastTick) == 0) {
 		return;
 	}
-	dt = (now - (*(unsigned int*)&g_10405c8));
-	(*(unsigned int*)&g_10405c8) = now;
+	dt = (now - (*(unsigned int*)&d3_TextureScrollLastTick));
+	(*(unsigned int*)&d3_TextureScrollLastTick) = now;
 	for (i = 0; i < 15; i++) {
-		d = dt * g_662e70[i];
+		d = dt * d3_TextureScrollSpeeds[i];
 		g_1040544[i] += d;
 		if (g_1040544[i] > 1.0f) {
 			g_1040544[i] -= 1.0f;
@@ -31,7 +31,7 @@ void __cdecl d3_UpdateTextureScrollOffsets(unsigned int now)
 		}
 	}
 	for (i = 0; i < 15; i++) {
-		d = dt * g_662e70[i];
+		d = dt * d3_TextureScrollSpeeds[i];
 		g_1040584[i] -= d;
 		if (g_1040584[i] < 0.0f) {
 			g_1040584[i] += 1.0f;

@@ -3,9 +3,9 @@
 extern char* d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_10404c0[32];
-extern int g_10405c0;
-extern int g_10405c8;
+extern int d3_TextureScrollUOffsets[32];
+extern int d3_NextTextureId;
+extern int d3_TextureScrollLastTick;
 extern int g_6b8af0;
 
 void __cdecl d3_ReleaseTexture(char* p);
@@ -41,12 +41,12 @@ void __cdecl d3_ShutdownTextures(void)
 		add ecx, ebx
 		rep stosb
 	}
-	g_10405c4 = 0;
-	g_10404c0[3] = 0;
-	g_10404c0[2] = 0;
-	g_10404c0[1] = 0;
-	g_10404c0[0] = 0;
-	g_10405c0 = 0;
-	g_10405c8 = gm_GameTicks;
+	d3_TextureCount = 0;
+	d3_TextureScrollUOffsets[3] = 0;
+	d3_TextureScrollUOffsets[2] = 0;
+	d3_TextureScrollUOffsets[1] = 0;
+	d3_TextureScrollUOffsets[0] = 0;
+	d3_NextTextureId = 0;
+	d3_TextureScrollLastTick = gm_GameTicks;
 	g_6b8af0 = 0;
 }

@@ -2,7 +2,7 @@
 #include <math.h>
 
 extern float d3_BasisUpY;
-extern float g_662ce8;
+extern float flt_1em7;
 extern float d3_UnitAxisVectors[3];
 
 
@@ -29,17 +29,17 @@ void __cdecl d3_BuildBasisMatrixFromDir(float* dir, float angle, float* mat)
 	mat[4] = dotOffset * mat[8] + v[0];
 	mat[5] = dotOffset * mat[9] + v[1];
 	mat[6] = dotOffset * mat[10] + v[2];
-	if ((float) sqrt(mat[6] * mat[6] + mat[4] * mat[4] + mat[5] * mat[5]) < g_662ce8) {
+	if ((float) sqrt(mat[6] * mat[6] + mat[4] * mat[4] + mat[5] * mat[5]) < flt_1em7) {
 		t = -mat[9];
 		mat[4] = t * mat[8] + d3_BasisUpX;
 		mat[5] = t * mat[9] + d3_BasisUpY;
 		mat[6] = t * mat[10] + d3_BasisUpZ;
-		if ((float) sqrt(mat[6] * mat[6] + mat[4] * mat[4] + mat[5] * mat[5]) < g_662ce8) {
+		if ((float) sqrt(mat[6] * mat[6] + mat[4] * mat[4] + mat[5] * mat[5]) < flt_1em7) {
 			t = -mat[10];
 			mat[4] = t * mat[8] + d3_UnitAxisVectors[0];
 			mat[5] = t * mat[9] + d3_UnitAxisVectors[1];
 			mat[6] = t * mat[10] + d3_UnitAxisVectors[2];
-			if ((float) sqrt(mat[6] * mat[6] + mat[4] * mat[4] + mat[5] * mat[5]) < g_662ce8) {
+			if ((float) sqrt(mat[6] * mat[6] + mat[4] * mat[4] + mat[5] * mat[5]) < flt_1em7) {
 				mat[0xe] = 0.0f;
 				mat[0xd] = 0.0f;
 				mat[0xc] = 0.0f;

@@ -166,7 +166,7 @@ char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				}
 				max = ((D3_ANIM*) owner)->f_148;
 				SB(slot + 0x6d) = (flags & ~0x20);
-				((D3_ANIM*) owner)->f_158 = g_6b8008;
+				((D3_ANIM*) owner)->f_158 = d3_CurrentTick;
 				d3_InvalidateSubTreeFlags(o, 1);
 
 				/* interval to clock fraction */

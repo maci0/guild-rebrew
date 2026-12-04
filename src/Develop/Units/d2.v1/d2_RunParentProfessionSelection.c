@@ -34,7 +34,7 @@ extern char str_Menu_CHOOSECITY_HEADER[23];
 extern char str_Sky_Mittel_02[14];
 extern char str_BLACK[6];
 extern int d2_ScreenHeight;
-extern int g_1040494;
+extern int d2_ViewportWidth;
 extern int d2_DialogCloseRequested;
 extern int sv_ClickedObjekt;
 extern char g_7e23e3;
@@ -259,7 +259,7 @@ slot_found:
 			}
 		} while (main_RunFrameLoop((int) d2_RunParentProfessionSelection, 0x12d6) != 0);
 		if (ret == 1) {
-			spr = d2_StartScreenFade(0, 0, g_1040494,
+			spr = d2_StartScreenFade(0, 0, d2_ViewportWidth,
 			    d2_ScreenHeight, str_BLACK, 0x5a, 1);
 			while ((*(unsigned char *) spr & 4) == 0)
 				main_RunFrameLoop(0, 0xc6);

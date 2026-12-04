@@ -20,9 +20,9 @@ typedef struct
 
 #include "Develop/client_types.h"
 extern Slot170_7731b8 gm_CannonTowers[8];
-extern pos14_7f4c00 g_772fe8;
+extern pos14_7f4c00 gm_CannonLastUpdateTime;
 extern pos14_7f4c00 gm_GameTime;
-extern int g_9a9200[8];
+extern int d2_ActiveCannonUiState[8];
 
 /* ADDRESS: GOLDDE 0x004dbfc0 */
 void __cdecl gm_ResetSlot170Table(void)
@@ -36,7 +36,7 @@ void __cdecl gm_ResetSlot170Table(void)
 		((Slot170*)gm_CannonTowers)[i].s[1] = 1.0f;
 		((Slot170*)gm_CannonTowers)[i].s[2] = 1.0f;
 	}
-	g_772fe8 = gm_GameTime;
-	memset(g_9a9200, 0, sizeof(g_9a9200));
-	g_9a9200[0] = -1;
+	gm_CannonLastUpdateTime = gm_GameTime;
+	memset(d2_ActiveCannonUiState, 0, sizeof(d2_ActiveCannonUiState));
+	d2_ActiveCannonUiState[0] = -1;
 }

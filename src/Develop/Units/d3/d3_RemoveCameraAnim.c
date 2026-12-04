@@ -1,5 +1,5 @@
-extern char g_6b5cc0[];
-extern char g_6b5cbc[];
+extern char d3_ActiveCameraAnimation[];
+extern char d3_CameraAnimating[];
 #include "Develop/Units/d3/d3_camera.h"
 
 
@@ -9,6 +9,6 @@ void __cdecl d3_FreeObjectAnimation(void*);
 void __cdecl d3_RemoveCameraAnim(void)
 {
 	d3_FreeObjectAnimation(d3_ActiveCamera);
-	*(int*) &g_6b5cc0 = 0;
-	*(int*) &g_6b5cbc = 0;
+	*(int*) &d3_ActiveCameraAnimation = 0;
+	*(int*) &d3_CameraAnimating = 0;
 }

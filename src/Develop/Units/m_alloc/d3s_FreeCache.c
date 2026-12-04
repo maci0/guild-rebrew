@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_shadow_textures.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern unsigned int g_6b89ac;
-extern unsigned int g_6b89a8;
+extern unsigned int d3s_ShadowCacheSlotSize;
+extern unsigned int d3s_ShadowCacheCapacity;
 
 #if defined(REBREW_GOLD)
 
@@ -25,11 +25,11 @@ void __cdecl d3s_FreeCache(void)
 {
 	void* p;
 
-	p = *(void**) &g_6b89b4;
-	*(int*) &g_6b89ac = 0;
-	*(int*) &g_6b89a8 = 0;
+	p = *(void**) &d3s_ShadowCacheEntries;
+	*(int*) &d3s_ShadowCacheSlotSize = 0;
+	*(int*) &d3s_ShadowCacheCapacity = 0;
 	m_FreeTracked(p);
-	*(int*) &g_6b89b4 = 0;
+	*(int*) &d3s_ShadowCacheEntries = 0;
 }
 
 #endif

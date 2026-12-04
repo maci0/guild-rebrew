@@ -3,7 +3,7 @@ int* __cdecl gm_GetEquippedCombatGear(char*);
 // SIZE 0x20
 
 #include "Develop/client_types.h"
-extern s_7e2ac0 g_7e2ac0[48];
+extern s_7e2ac0 he_ActionJobNames[48];
 
 
 
@@ -21,10 +21,10 @@ int __cdecl d2_GetEntityGearIcons(char* entity, int* out)
 	s = *(unsigned char**) (entity + 0x17c);
 	if (s != 0 && *s != 0) {
 		for (i = 0; i < 48; i++) {
-			if (g_7e2ac0[i].key == *s) {
-				out[n++] = g_7e2ac0[i].v;
-				if (g_7e2ac0[i].w != -1) {
-					out[n++] = *(unsigned short*) (s + g_7e2ac0[i].w) + 0xdf;
+			if (he_ActionJobNames[i].key == *s) {
+				out[n++] = he_ActionJobNames[i].v;
+				if (he_ActionJobNames[i].w != -1) {
+					out[n++] = *(unsigned short*) (s + he_ActionJobNames[i].w) + 0xdf;
 					break;
 				}
 			}

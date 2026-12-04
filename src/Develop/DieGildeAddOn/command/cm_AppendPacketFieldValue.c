@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-extern unsigned int g_aed208;
+extern unsigned int cm_AttributePacketBytes;
 extern unsigned char g_aed224;
 extern char g_aed225[];
 
@@ -15,11 +15,11 @@ int __cdecl cm_AppendPacketFieldValue(unsigned char type, unsigned char count, s
 
 	if (type != 1 && type != 2 && type != 4)
 		return 1;
-	n = g_aed208 + type * count + 4;
+	n = cm_AttributePacketBytes + type * count + 4;
 	if (n >= 0x77)
 		return 1;
-	p = g_aed225 + g_aed208;
-	g_aed208 = n;
+	p = g_aed225 + cm_AttributePacketBytes;
+	cm_AttributePacketBytes = n;
 	g_aed224++;
 	*p++ = type;
 	*p++ = count;

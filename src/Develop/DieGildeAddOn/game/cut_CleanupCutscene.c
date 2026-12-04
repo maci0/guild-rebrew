@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 extern int cut_SkipMode;
-extern int g_772f4c;
-extern int g_68bfc4;
+extern int cut_SceneCutsceneDepth;
+extern int cut_SceneScriptId;
 extern int d3_ActiveScene;
 int evt_LastGfxScriptId = 0xffffffff;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -26,10 +26,10 @@ void __cdecl cut_CleanupCutscene(void)
 
 	if (cut_SkipMode != 0)
 		return;
-	if (g_772f4c <= 0)
+	if (cut_SceneCutsceneDepth <= 0)
 		return;
-	if (g_68bfc4 != -1) {
-		w = evt_FindScriptById(g_68bfc4);
+	if (cut_SceneScriptId != -1) {
+		w = evt_FindScriptById(cut_SceneScriptId);
 		if (w != 0)
 			evt_RequestScriptExit(w);
 	}
@@ -44,8 +44,8 @@ void __cdecl cut_CleanupCutscene(void)
 	}
 	cut_ExitPendingEvtScripts();
 	cut_WaitForPendingScripts();
-	if (g_68bfc4 != -1) {
-		for (w = evt_FindScriptById(g_68bfc4); w != 0 && (w[0x124] & 1) != 0; w = evt_FindScriptById(g_68bfc4))
+	if (cut_SceneScriptId != -1) {
+		for (w = evt_FindScriptById(cut_SceneScriptId); w != 0 && (w[0x124] & 1) != 0; w = evt_FindScriptById(cut_SceneScriptId))
 			main_RunFrameLoop(0, cut_EventLoopFlags | 0x80);
 	}
 	if (*(int*) (((char*)d3_ActiveScene) + 0xb0) != 0) {
@@ -56,7 +56,7 @@ void __cdecl cut_CleanupCutscene(void)
 	d3_ActiveCameraAnimation = 0;
 	d3_CameraAnimating = 0;
 	d3_ClearSceneState();
-	g_772f4c--;
+	cut_SceneCutsceneDepth--;
 }
 unsigned char _dpad_6791d0[4316] = {
     0xff, 0xff, 0xff, 0xff, 0x25, 0x73, 0x20, 0x69, 0x6e, 0x20, 0x4c, 0x69, 0x6e, 0x65, 0x3a, 0x20,

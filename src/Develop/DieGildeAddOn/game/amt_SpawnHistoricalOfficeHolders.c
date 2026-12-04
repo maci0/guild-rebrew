@@ -24,14 +24,14 @@ void __cdecl amt_SpawnHistoricalOfficeHolders(void)
 		return;
 	if (amt_FindOfficeSlotByType(0x27, b) == 0)
 		return;
-	if (a[1] == -1 && g_7728cc != -1) {
-		p = gm_LookupHistoricalEntry(g_7728cc, &kind);
+	if (a[1] == -1 && gm_NextHistoricalRulerId != -1) {
+		p = gm_LookupHistoricalEntry(gm_NextHistoricalRulerId, &kind);
 		if (p != 0 && *(int*) (p + 4) <= limit)
-			cm_RequestAllocSpieler(0x15, g_7728cc, -1, gm_RandomMod(8) + 0x19, -1, 0, 0, 0);
+			cm_RequestAllocSpieler(0x15, gm_NextHistoricalRulerId, -1, gm_RandomMod(8) + 0x19, -1, 0, 0, 0);
 	}
-	if (b[1] == -1 && g_7728c4 != -1) {
-		p = gm_LookupHistoricalEntry(g_7728c4, &kind);
+	if (b[1] == -1 && gm_NextHistoricalOfficeId != -1) {
+		p = gm_LookupHistoricalEntry(gm_NextHistoricalOfficeId, &kind);
 		if (p != 0 && *(int*) (p + 4) <= limit)
-			cm_RequestAllocSpieler(0x16, g_7728c4, -1, gm_RandomMod(8) + 0x19, -1, 0, 0, 0);
+			cm_RequestAllocSpieler(0x16, gm_NextHistoricalOfficeId, -1, gm_RandomMod(8) + 0x19, -1, 0, 0, 0);
 	}
 }

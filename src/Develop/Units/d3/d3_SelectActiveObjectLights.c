@@ -38,9 +38,9 @@ typedef struct {
 typedef int (__stdcall* D3D8_ENABLE_LIGHT_FN)(D3D_DEVICE_VIEW*, int, int);
 
 
-extern float g_67bc1c;
-extern float g_67bc20;
-extern char g_67bc24;
+extern float d3_DirLightPowerScale;
+extern float d3_PointLightPowerScale;
+extern char d3_DynamicLightSortEnabled;
 
 extern void* d3_DirectionalLightList;
 extern void* d3_SceneLightListHead;
@@ -68,13 +68,13 @@ void __cdecl d3_SelectActiveObjectLights(float radius, float scale, char* probes
 	if (!(scale > -scale)) {
 		scale = -scale;
 	}
-	if (!g_67bc24) {
+	if (!d3_DynamicLightSortEnabled) {
 		return;
 	}
 	d3_LightSortCount = 0;
 	for (light = d3_DirectionalLightList; light != 0 && d3_LightSortCount < d3_MaxLightListCount; light = light->next) {
 		((D3_LIGHT_SORT_ENTRY*) d3_LightSortList)[d3_LightSortCount].e = (char*) light;
-		((D3_LIGHT_SORT_ENTRY*) d3_LightSortList)[d3_LightSortCount].value = g_67bc1c * light->power * scale + 3.402823466e+38F;
+		((D3_LIGHT_SORT_ENTRY*) d3_LightSortList)[d3_LightSortCount].value = d3_DirLightPowerScale * light->power * scale + 3.402823466e+38F;
 		((D3_LIGHT_SORT_ENTRY*) d3_LightSortList)[d3_LightSortCount].pad = 0;
 		d3_LightSortCount++;
 	}
@@ -95,7 +95,7 @@ void __cdecl d3_SelectActiveObjectLights(float radius, float scale, char* probes
 			if (dist <= light->range) {
 				v = 1.0f / (dist * light->atten);
 				v = v * light->power;
-				v = v * g_67bc20;
+				v = v * d3_PointLightPowerScale;
 				v = v * scale;
 				v = v * (light->b + light->g + light->r);
 				acc += v * 0.0013071895809844136f;

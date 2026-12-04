@@ -14,7 +14,7 @@
 
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char g_77531c;
+extern char cm_LastCartEscortCount;
 
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 char* __cdecl he_fn_Handlung(void);
@@ -50,7 +50,7 @@ int __cdecl cm_DispatchCartTransfer(int playerIdx, char* cart, char* origin, cha
 		*(int*) (msg + 0x5c) = *(int*) (origin + 1);
 		*(int*) (msg + 0x60) = *(int*) (dest + 1);
 		*(int*) (msg + 0x78) = cart[0x28];
-		g_77531c = *(int*) (msg + 0x78);
+		cm_LastCartEscortCount = *(int*) (msg + 0x78);
 		cm_SendCopyEntityData(msg);
 		if (cart[0x28] != 0) {
 			gm_CalcEntityInventoryStats(cart, info);

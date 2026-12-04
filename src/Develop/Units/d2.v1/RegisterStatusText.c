@@ -13,9 +13,9 @@ typedef struct {
 } Cache;
 
 #include "Develop/client_types.h"
-extern s_7e46c0 g_7e46c0[32];
-extern char g_6a3110[];
-extern char g_6a30e4[];
+extern s_7e46c0 d2_StatusTextObjectCache[32];
+extern char str_RegisterStatusText_Too_many_Objects_s[];
+extern char str_RegisterStatusText_Object_not_found_s[];
 
 char* __cdecl d3_FindSceneObjectByName(char* name, int mode);
 
@@ -26,30 +26,30 @@ char* __cdecl RegisterStatusText(char* name, char* path, int arg)
 	int i;
 
 	for (i = 0; i < 32; i++) {
-		if (((Cache*)g_7e46c0)[i].obj != 0 && strcmp(((Cache*)g_7e46c0)[i].name, name) == 0) {
-			*(int*) (((Cache*)g_7e46c0)[i].obj + 0x224) = 1;
-			return ((Cache*)g_7e46c0)[i].obj;
+		if (((Cache*)d2_StatusTextObjectCache)[i].obj != 0 && strcmp(((Cache*)d2_StatusTextObjectCache)[i].name, name) == 0) {
+			*(int*) (((Cache*)d2_StatusTextObjectCache)[i].obj + 0x224) = 1;
+			return ((Cache*)d2_StatusTextObjectCache)[i].obj;
 		}
 	}
 	for (i = 0; i < 32; i++) {
-		if (((Cache*)g_7e46c0)[i].obj == 0) {
+		if (((Cache*)d2_StatusTextObjectCache)[i].obj == 0) {
 			break;
 		}
 	}
 	if (i >= 32) {
-		sprintf(buf, g_6a3110, name);
+		sprintf(buf, str_RegisterStatusText_Too_many_Objects_s, name);
 		return 0;
 	}
-	((Cache*)g_7e46c0)[i].obj = d3_FindSceneObjectByName(name, 2);
-	if (((Cache*)g_7e46c0)[i].obj == 0) {
-		sprintf(buf, g_6a30e4, name);
+	((Cache*)d2_StatusTextObjectCache)[i].obj = d3_FindSceneObjectByName(name, 2);
+	if (((Cache*)d2_StatusTextObjectCache)[i].obj == 0) {
+		sprintf(buf, str_RegisterStatusText_Object_not_found_s, name);
 		return 0;
 	}
-	((Cache*)g_7e46c0)[i].arg = arg;
-	strncpy(((Cache*)g_7e46c0)[i].path, path, 0x80);
-	strncpy(((Cache*)g_7e46c0)[i].name, name, 0x40);
-	((Cache*)g_7e46c0)[i].path[0x7f] = 0;
-	((Cache*)g_7e46c0)[i].name[0x3f] = 0;
-	*(int*) (((Cache*)g_7e46c0)[i].obj + 0x224) = 1;
-	return ((Cache*)g_7e46c0)[i].obj;
+	((Cache*)d2_StatusTextObjectCache)[i].arg = arg;
+	strncpy(((Cache*)d2_StatusTextObjectCache)[i].path, path, 0x80);
+	strncpy(((Cache*)d2_StatusTextObjectCache)[i].name, name, 0x40);
+	((Cache*)d2_StatusTextObjectCache)[i].path[0x7f] = 0;
+	((Cache*)d2_StatusTextObjectCache)[i].name[0x3f] = 0;
+	*(int*) (((Cache*)d2_StatusTextObjectCache)[i].obj + 0x224) = 1;
+	return ((Cache*)d2_StatusTextObjectCache)[i].obj;
 }

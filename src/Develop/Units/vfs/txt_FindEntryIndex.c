@@ -19,7 +19,7 @@ int __cdecl txt_FindEntryIndex(char* name)
 	return -1;
 }
 #else
-extern char g_1053000[][0x50];
+extern char txt_TextRecords[][0x50];
 
 
 /* ADDRESS: GOLDTL 0x0042dc90 */
@@ -29,7 +29,7 @@ int __cdecl txt_FindEntryIndex(const char* name)
 	int i;
 
 	for (i = 0; i < 0x4800; i++) {
-		if (strcmpi(name, g_1053000[i]) == 0) {
+		if (strcmpi(name, txt_TextRecords[i]) == 0) {
 			return i;
 		}
 	}

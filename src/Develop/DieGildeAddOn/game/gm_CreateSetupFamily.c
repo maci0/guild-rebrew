@@ -41,7 +41,7 @@ typedef struct {
 	char motto[0x14];
 } Figure;
 
-extern char g_7e23e0[];
+extern char d2_MenuPlayerSetup[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern signed char gm_SelectedMissionIndex;
 
@@ -77,27 +77,27 @@ void __cdecl gm_CreateSetupFamily(void)
 #else
 	gm_ClearMissionTable();
 #endif
-	if ((*(Setup*)g_7e23e0).enabled == 0) {
+	if ((*(Setup*)d2_MenuPlayerSetup).enabled == 0) {
 		return;
 	}
 	cm_BeginCommandSync();
-	h = cm_SendAllocClientSpieler(-1, -1, 0x10, (*(Setup*)g_7e23e0).look, (*(Setup*)g_7e23e0).face, (*(Setup*)g_7e23e0).hair, (*(Setup*)g_7e23e0).body,
-		(*(Setup*)g_7e23e0).name, (*(Setup*)g_7e23e0).family);
+	h = cm_SendAllocClientSpieler(-1, -1, 0x10, (*(Setup*)d2_MenuPlayerSetup).look, (*(Setup*)d2_MenuPlayerSetup).face, (*(Setup*)d2_MenuPlayerSetup).hair, (*(Setup*)d2_MenuPlayerSetup).body,
+		(*(Setup*)d2_MenuPlayerSetup).name, (*(Setup*)d2_MenuPlayerSetup).family);
 	cm_EndCommandSync();
 	while (cm_AreQueuedCommandsDone() == 0) {
 		cm_StepCommandQueue();
 	}
 	p = cm_GetCommandResult(h);
 	cm_BeginCommandSync();
-	h = cm_RequestAllocSpieler(9, -1, -1, gm_RandomMod(4) + 0x20, -1, (*(Setup*)g_7e23e0).child_look, 0, 1);
-	i = cm_RequestAllocSpieler(9, -1, -1, gm_RandomMod(4) + 0x20, -1, (*(Setup*)g_7e23e0).spouse_look, 0, 0);
+	h = cm_RequestAllocSpieler(9, -1, -1, gm_RandomMod(4) + 0x20, -1, (*(Setup*)d2_MenuPlayerSetup).child_look, 0, 1);
+	i = cm_RequestAllocSpieler(9, -1, -1, gm_RandomMod(4) + 0x20, -1, (*(Setup*)d2_MenuPlayerSetup).spouse_look, 0, 0);
 	cm_EndCommandSync();
 	while (cm_AreQueuedCommandsDone() == 0) {
 		cm_StepCommandQueue();
 	}
 	child = cm_GetCommandResult(h);
 	spouse = cm_GetCommandResult(i);
-	strncpy(spouse->family, (*(Setup*)g_7e23e0).family, 0x10);
+	strncpy(spouse->family, (*(Setup*)d2_MenuPlayerSetup).family, 0x10);
 	child->look = p->look;
 	child->home = p->home;
 	child->parent = p->id;
@@ -114,8 +114,8 @@ void __cdecl gm_CreateSetupFamily(void)
 	p->child = child->id;
 	child->parent = p->id;
 	spouse->parent = p->id;
-	strcpy(p->motto, (*(Setup*)g_7e23e0).motto);
-	p->emblem = (*(Setup*)g_7e23e0).emblem;
+	strcpy(p->motto, (*(Setup*)d2_MenuPlayerSetup).motto);
+	p->emblem = (*(Setup*)d2_MenuPlayerSetup).emblem;
 	cm_RequestCopyEntityData(p->id, spouse->id, 0x7f, 0);
 	cm_RequestCopyEntityData(spouse->id, p->id, 0x7f, 0);
 	cm_RequestCopyEntityData(p->id, child->id, 0x7f, 0);
@@ -125,10 +125,10 @@ void __cdecl gm_CreateSetupFamily(void)
 	cm_RequestMoveCredits(spouse->id, -1, (*(char*)&gm_ActiveTownIndex), (gm_RandomMod(0x200) + 0x1f4) << 5);
 	cm_RequestMoveCredits(child->id, -1, (*(char*)&gm_ActiveTownIndex), (gm_RandomMod(0x200) + 0x1f4) << 5);
 	if (gm_SelectedMissionIndex > -1) {
-		gm_AllocMissionJob(p->id, (*(Setup*)g_7e23e0).dynasty, 0);
+		gm_AllocMissionJob(p->id, (*(Setup*)d2_MenuPlayerSetup).dynasty, 0);
 	}
 	for (i = 0; i < 5; i++) {
-		p->skills[i] = (*(Setup*)g_7e23e0).skills[i];
+		p->skills[i] = (*(Setup*)d2_MenuPlayerSetup).skills[i];
 	}
 }
 unsigned char _dpad_7e1f70[1136];

@@ -21,11 +21,13 @@ typedef List8c_102cbc8 List8c;
 // SIZE 0x8c
 
 extern volatile int gm_GameTicks;
-extern char g_77470d;
+extern char d2_GreenMsgBoxActiveLock;
 extern int main_LoopFlags;
 extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern int d2_DialogButtonAction;
 extern List8c_102cbc8 d2_RadioGroupItems[];
 extern char io_LastKeyScancode;
@@ -63,7 +65,7 @@ int __cdecl d2_ShowGreenMessageBox(char *title, char *text, unsigned int flags)
 	start = (*(unsigned int*)&gm_GameTicks);
 	id = -1;
 	result = 0;
-	if (g_77470d != 0) {
+	if (d2_GreenMsgBoxActiveLock != 0) {
 		return 0;
 	}
 	mode = main_LoopFlags & ~0x38;
@@ -80,7 +82,7 @@ int __cdecl d2_ShowGreenMessageBox(char *title, char *text, unsigned int flags)
 	d2_SetForm(h, 2);
 	io_AppendText(text);
 	d2_CenterDialogWindows(h);
-	g_77470d = 1;
+	d2_GreenMsgBoxActiveLock = 1;
 	list = d2_CreateRadioGroup(0);
 	for (i = 0; i < ((Screen*)d2_CurrentWindow)->count; i++) {
 		k = ((Screen*)d2_CurrentWindow)->ids[i];
@@ -118,7 +120,7 @@ int __cdecl d2_ShowGreenMessageBox(char *title, char *text, unsigned int flags)
 			d2_DialogCloseRequested = 1;
 		}
 	}
-	g_77470d = 0;
+	d2_GreenMsgBoxActiveLock = 0;
 	d2_ClearRadioGroup(list);
 	d2_DestroyForm(h);
 	return result;

@@ -31,7 +31,9 @@ extern int g_14b59fc, g_14b5a00, io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int d2_DialogButtonAction, d2_CurrentElementId, gm_TargetPersonTypeMask, g_66601c;
 extern volatile unsigned int gm_GameTicks;
+#ifndef REBREW_GOLD
 extern char *d2_FileObjTable, *d2_Controls;
+#endif
 extern char d2_WindowMetricsView[], str_dollar_C[];
 extern char *g_14b59f0[2];
 

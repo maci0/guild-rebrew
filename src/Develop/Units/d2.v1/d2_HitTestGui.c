@@ -17,7 +17,7 @@ typedef GuiWin HitParent;
 #define HIT_PARENT_RESULT(p) (*(int*) (p))
 #define HIT_STACK (*(Slot***) 0x006ed964)
 #define HIT_CAPACITY 0x300
-#define HIT_ITEMS ((Slot*) g_00f8f080)
+#define HIT_ITEMS ((Slot*) d2_Controls)
 #define HIT_WINDOW_ENABLED(id) (*(int*) (0xf8f120 + (id) * 0x3c4 + 0x264))
 #define HIT_WINDOW (*(int*) 0x005fe730)
 #define HIT_CONTROL (*(int*) 0x005fe714)
@@ -71,9 +71,9 @@ extern char* d2_Controls;
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern void** d2_ZOrderStack;
-extern int g_67d38c;
-extern int g_67d388;
-extern int g_67d374;
+extern int d2_HoverWheelWindow;
+extern int d2_HitWindowResult;
+extern int d2_HitControlId;
 #define HIT_FIELD(s, gold, tl) ((s)->tl)
 #define HIT_POS(v) (v)
 #define HIT_OWNER(s) ((s)->owner)
@@ -89,9 +89,9 @@ extern int g_67d374;
 #define HIT_CAPACITY d2_ELEMENT_CAPACITY
 #define HIT_ITEMS ((Slot*) d2_Controls)
 #define HIT_WINDOW_ENABLED(id) (*(int*) &((D2_WIN*) d2_Windows)[id].pad3c[0x238])
-#define HIT_WINDOW g_67d38c
-#define HIT_CONTROL g_67d374
-#define HIT_RESULT g_67d388
+#define HIT_WINDOW d2_HoverWheelWindow
+#define HIT_CONTROL d2_HitControlId
+#define HIT_RESULT d2_HitWindowResult
 #define HIT_INPUT_RESULT(s) (((s)->flags1d0 & 0x10) ? 1 : 2)
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"

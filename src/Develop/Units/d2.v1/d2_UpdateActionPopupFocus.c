@@ -14,10 +14,10 @@ struct gadget {
 	char pad40[0x2b4];
 };
 
-extern int g_6a476c;
+extern int d2_ActionPopupSelectedIndex;
 extern unsigned char** tp_d2_ActiveHudSlot;
 #include "Develop/client_types.h"
-extern D2_ACTION_POPUP_SLOT g_77e8c0[16];
+extern D2_ACTION_POPUP_SLOT d2_ActionPopupSlots[16];
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 void __cdecl d2_SetFormVisibility(int, int);
@@ -28,7 +28,7 @@ void __cdecl d2_UpdateActionPopupFocus(void)
 	int i;
 	unsigned char* o;
 
-	if (g_6a476c == -1) {
+	if (d2_ActionPopupSelectedIndex == -1) {
 		return;
 	}
 	if ((*(struct slot**)&tp_d2_ActiveHudSlot) != 0 && (*(struct slot**)&tp_d2_ActiveHudSlot)->ctl != -1 &&
@@ -43,8 +43,8 @@ void __cdecl d2_UpdateActionPopupFocus(void)
 		(*(struct slot**)&tp_d2_ActiveHudSlot) = 0;
 	}
 	for (i = 0; i < 16; i++) {
-		if (((struct slot*)g_77e8c0)[i].ctl != -1 && (*(struct slot**)&tp_d2_ActiveHudSlot) != &((struct slot*)g_77e8c0)[i] &&
-			(*&((D2_CONTROL_TL*)d2_Controls)[((struct slot*)g_77e8c0)[i].ctl].value_038) != 0) {
+		if (((struct slot*)d2_ActionPopupSlots)[i].ctl != -1 && (*(struct slot**)&tp_d2_ActiveHudSlot) != &((struct slot*)d2_ActionPopupSlots)[i] &&
+			(*&((D2_CONTROL_TL*)d2_Controls)[((struct slot*)d2_ActionPopupSlots)[i].ctl].value_038) != 0) {
 			if ((*(struct slot**)&tp_d2_ActiveHudSlot) != 0 && (*(struct slot**)&tp_d2_ActiveHudSlot)->dlg != -1) {
 				if ((*(struct slot**)&tp_d2_ActiveHudSlot)->dlg != 0) {
 					d2_SetFormVisibility((*(struct slot**)&tp_d2_ActiveHudSlot)->dlg, 0);
@@ -61,11 +61,11 @@ void __cdecl d2_UpdateActionPopupFocus(void)
 			/* literal address: c2 must assume it may alias the slot read below,
 			 * which schedules the store ahead of the load as the original does */
 #if defined(REBREW_GOLDDE)
-			*(struct slot**) 0x71db04 = &((struct slot*)g_77e8c0)[i];
+			*(struct slot**) 0x71db04 = &((struct slot*)d2_ActionPopupSlots)[i];
 #else
-			*(struct slot**) 0x7749e4 = &((struct slot*)g_77e8c0)[i];
+			*(struct slot**) 0x7749e4 = &((struct slot*)d2_ActionPopupSlots)[i];
 #endif
-			d2_SetFormVisibility(((struct slot*)g_77e8c0)[i].dlg, 1);
+			d2_SetFormVisibility(((struct slot*)d2_ActionPopupSlots)[i].dlg, 1);
 			d2_BringFormToFront((*(struct slot**)&tp_d2_ActiveHudSlot)->dlg);
 			o = (*(struct slot**)&tp_d2_ActiveHudSlot)->obj;
 			if (o != 0 && ((o[0] == 0x11 && (o[0xf0] & 0x40) != 0) || o[0] == 0x87) && (gm_ClientModeFlags & 4) == 0) {

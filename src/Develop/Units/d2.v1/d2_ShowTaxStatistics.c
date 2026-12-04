@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_696470[];
-extern char g_69645c[];
+extern char str_misc_statistics_taxes[];
+extern char str_Runde_i_T_N[];
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char g_99f6a0[];
+extern char gm_RoundTaxStatHistory[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int __cdecl d2_LoadForm(int a, int b, char* s);
@@ -20,12 +20,12 @@ void __cdecl d2_ShowTaxStatistics(void)
 	int h;
 	int i;
 
-	h = d2_LoadForm(0, 0, g_696470);
+	h = d2_LoadForm(0, 0, str_misc_statistics_taxes);
 	d2_CenterDialogWindows(h);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(h, 0);
 	for (i = 0; i < 0x11; i++) {
-		io_AppendText(g_69645c, (*(int*)&gm_GameTime) + i - 0x10, ((int*)g_99f6a0)[i]);
+		io_AppendText(str_Runde_i_T_N, (*(int*)&gm_GameTime) + i - 0x10, ((int*)gm_RoundTaxStatHistory)[i]);
 	}
 	do {
 		if (io_RightButtonReleased) {

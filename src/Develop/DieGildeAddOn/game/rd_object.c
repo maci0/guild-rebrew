@@ -23,12 +23,12 @@ void __cdecl d3_AttachCachedModelParts(char* object, void* part, char* name);
 int __cdecl d3_LoadModel(char* a, char* b);
 void __cdecl d3_LoadTextureSurfaceTl(void* resource);
 
-extern unsigned char g_6b85a4;
+extern unsigned char d3_MissingLodFlag;
 
 #define RD_COPY_NINE(dst, src) \
 	do { \
 
-extern unsigned char g_6b85a4;
+extern unsigned char d3_MissingLodFlag;
 
 #define RD_DRAW(o) (*(char**) ((o) + 0x1ec))
 #define RD_LIGHTS(o) (*(char**) ((o) + 0x1e8))
@@ -166,7 +166,7 @@ char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsign
 						d3_AttachCachedModelParts(object, 0, name);
 					} else {
 						sprintf(tmp, "Missing LOD for Object \"%s\": [\"%s.bgf\"].", object, name);
-						g_6b85a4 = 1;
+						d3_MissingLodFlag = 1;
 					}
 				}
 			} else {

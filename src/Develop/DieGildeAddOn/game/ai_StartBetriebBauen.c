@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma optimize("y", off)
 
-extern float g_66414c;
+extern float flt_0_3;
 
 int __cdecl gm_MapBuildingCatToGuildSlot(int);
 int __cdecl gm_CheckStatLevel(int, int);

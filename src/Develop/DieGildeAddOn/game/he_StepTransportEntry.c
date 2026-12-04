@@ -97,7 +97,7 @@ void __cdecl he_StepTransportEntry(char* ev)
 		if (v8->type.c == 0x47) {
 			io_FormatTextBuffer(buf, 0x1c3b, 1, 0x1c39,
 				v8->f_65.s32 * 0x2f4 + (int) gm_TownTable);
-			if ((*(int*) ((char*) main_FrameHandlerStack + g_774650 * 8) != (int) d2_RunTradeInventoryPanel
+			if ((*(int*) ((char*) main_FrameHandlerStack + main_FrameLoopDepth * 8) != (int) d2_RunTradeInventoryPanel
 				|| d2_InteriorBuilding != ((unsigned char *) v8)) && !(e->f_20.u8 & 1)
 				&& !ev[0xf2]) {
 				he_MessageBoxQuickjump(
@@ -111,7 +111,7 @@ void __cdecl he_StepTransportEntry(char* ev)
 			io_FormatTextBuffer(buf, 0x1c3d, 1, 0x1c39,
 				v7->f_65.s32 * 0x2f4 + (int) gm_TownTable,
 				v8->slot_index.u16, v8);
-			if ((*(int*) ((char*) main_FrameHandlerStack + g_774650 * 8) != (int) d2_RunTradeInventoryPanel
+			if ((*(int*) ((char*) main_FrameHandlerStack + main_FrameLoopDepth * 8) != (int) d2_RunTradeInventoryPanel
 				|| d2_InteriorBuilding != ((unsigned char *) v8)) && !(e->f_20.u8 & 1)
 				&& !ev[0xf2]) {
 				he_MessageBoxQuickjump(
@@ -160,7 +160,7 @@ void __cdecl he_StepTransportEntry(char* ev)
 			else {
 				io_FormatTextBuffer(buf, 0x1c44, v8);
 			}
-			if ((*(int*) ((char*) main_FrameHandlerStack + g_774650 * 8) != (int) d2_RunTradeInventoryPanel
+			if ((*(int*) ((char*) main_FrameHandlerStack + main_FrameLoopDepth * 8) != (int) d2_RunTradeInventoryPanel
 				|| d2_InteriorBuilding != ((unsigned char *) v8)) && !(e->f_20.u8 & 1)
 				&& !ev[0xf2]) {
 				if (key[0]) {

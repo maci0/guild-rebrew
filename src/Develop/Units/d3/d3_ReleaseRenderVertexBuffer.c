@@ -9,7 +9,7 @@ extern unsigned long d3_LastReleaseRefCount;
 /* ADDRESS: GOLDDE 0x00447bb0 */
 void __cdecl d3_ReleaseRenderVertexBuffer(void)
 {
-	while (d3_SceneRenderListHead != g_1040640) {
+	while (d3_SceneRenderListHead != d3_SceneRenderListTailSentinel) {
 		d3_FreeMeshObject(d3_SceneRenderListHead);
 	}
 	(*(int*)&d3_LastReleaseRefCount) = ((Fn1) ((void**) *(*(void***)&tp_d3_RenderVertexBuffer))[2])((*(void***)&tp_d3_RenderVertexBuffer));

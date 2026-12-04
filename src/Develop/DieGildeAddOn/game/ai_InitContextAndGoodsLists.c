@@ -1,4 +1,4 @@
-extern int g_100dc00;
+extern int ai_NextTurnEntityIndex;
 extern int ai_LastTurnTimestamp;
 extern int ai_TurnCarryAccumulator;
 extern int g_100e774;
@@ -20,7 +20,7 @@ int __cdecl am_InitMethods(void);
 /* ADDRESS: GOLDDE 0x0046be50 */
 int __cdecl ai_InitContextAndGoodsLists(void)
 {
-	g_100dc00 = 0;
+	ai_NextTurnEntityIndex = 0;
 	ai_LastTurnTimestamp = 0;
 	sim_SetSyncParams(&ai_LastTurnTimestamp, 6, 0, 0);
 	ai_TurnCarryAccumulator = 0;

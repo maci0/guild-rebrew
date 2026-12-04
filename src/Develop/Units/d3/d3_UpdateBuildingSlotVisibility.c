@@ -6,7 +6,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
 extern char* g_7f3b24;
-extern char* g_7f3ee0;
+extern char* d3_ViewedBuildingRecord;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern unsigned char d3_CurrentSeason;
@@ -42,7 +42,7 @@ void __cdecl d3_UpdateBuildingSlotVisibility(char* record)
 	if (g_7f3b24 != 0)
 		list = (char*) *(int*) (g_7f3b24 + 0x14);
 	else
-		list = (char*) *(int*) (g_7f3ee0 + 0x5d);
+		list = (char*) *(int*) (d3_ViewedBuildingRecord + 0x5d);
 	if (k0 == 1) {
 		entry = (unsigned char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[id];
 		if (*entry == 2)
@@ -84,7 +84,7 @@ void __cdecl d3_UpdateBuildingSlotVisibility(char* record)
 
 								best = -1;
 								second = -1;
-								row = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) g_7f3ee0];
+								row = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) d3_ViewedBuildingRecord];
 								for (i = 0; i < row->component_count; i++) {
 									if ((row->components[i] & 0x7fff) != 0) {
 										if (itemId == (row->components[i] & 0x7fff))
@@ -145,12 +145,12 @@ void __cdecl d3_UpdateBuildingSlotVisibility(char* record)
 		goto label_5aab;
 label_59eb:
 		if (*entry != 0x1d) {
-			slot = gm_QueryEntities((int) *(void**) (g_7f3ee0 + 0x5d), 2, 6, 0, id);
+			slot = gm_QueryEntities((int) *(void**) (d3_ViewedBuildingRecord + 0x5d), 2, 6, 0, id);
 			if (slot != 0) {
 				d3_SetSubtreeVisible(record, 1);
 				((D3_OBJECT_VIEW_TL*) record)->f_204.p = (char *) slot;
 				if ((*entry == 6 || *entry == 2) && d2_InteriorBuilding != 0) {
-					if (gm_GetEntityUiFlags(gm_LocalPlayerSlot, g_7f3ee0, slot, 0) & 0x4000) {
+					if (gm_GetEntityUiFlags(gm_LocalPlayerSlot, d3_ViewedBuildingRecord, slot, 0) & 0x4000) {
 						((D3_OBJECT_VIEW_TL*) record)->unbekannt_220.u32 = 1;
 						slot->f_18.p = record;
 						goto label_5aab;
@@ -190,7 +190,7 @@ label_5aab:
 		idx = gm_FindObjektPrototypeByName(record + 6);
 		if (idx != -1) {
 			if (((OBJECT_PROTOTYPE*) lpObjektePROT)[idx].kind == 2) {
-				if (gm_QueryEntities(*(int*) (g_7f3ee0 + 0x5d), 1, 0, idx) != 0)
+				if (gm_QueryEntities(*(int*) (d3_ViewedBuildingRecord + 0x5d), 1, 0, idx) != 0)
 					d3_SetSubtreeVisible(record, 0);
 				else
 					d3_SetSubtreeVisible(record, 1);

@@ -11,8 +11,8 @@
 extern char gm_EntityIdField[];
 extern char gm_EntityRelationMatrix[0x300][0x300];
 extern unsigned short gm_LocalPlayerSlot;
-#define g_664174 1.1f
-#define g_6a5a48 "werbung"
+#define flt_1_1 1.1f
+#define str_werbung "werbung"
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl cm_GetCommandStatus(int);
@@ -168,7 +168,7 @@ void __cdecl he_StepCourtshipAction(char* e)
 		he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, line, 1, 0x5f4, 0);
 		goto Lneg;
 	case 1:
-		cm_SendLogAction(g_6a5a48);
+		cm_SendLogAction(str_werbung);
 		cm_BeginPacketFieldDelta(b, b->entity_id.s32);
 		cm_AppendPacketFieldDelta(4, 1, 0x5c, ((unsigned char *) a) + 4);
 		cm_AppendPacketFieldDelta(2, 1, 0x50, ((unsigned char *) a) + 0x50);
@@ -178,7 +178,7 @@ void __cdecl he_StepCourtshipAction(char* e)
 		cm_RequestChangeAttribute();
 		cm_RequestChangeBits(b->entity_id.s32, 0x1c8, 4, 0x40000, 0);
 		cm_RequestChangeBits(a->entity_id.s32, 0x1c8, 4, 0x40000, 0);
-		cm_SendTraceEnd(g_6a5a48);
+		cm_SendTraceEnd(str_werbung);
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 1, 0);
 		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(5, e);
@@ -201,7 +201,7 @@ void __cdecl he_StepCourtshipAction(char* e)
 			}
 			io_FormatTextBuffer(buf, 0x1d31, b->entity_index.u16);
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5f4, 0);
-			cm_RequestChangeFloat(pb->entity_id.s32, 0x7c, g_664174 - pb->f_7c.f32);
+			cm_RequestChangeFloat(pb->entity_id.s32, 0x7c, flt_1_1 - pb->f_7c.f32);
 		}
 		if (gv_FindGraveyardWorkerSlot((int) b, &rec, &hit) != 0) {
 			v = gv_GetEntryIndexByKind(*(int*) (rec + 0x65), hit);

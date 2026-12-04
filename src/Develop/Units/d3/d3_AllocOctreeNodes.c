@@ -3,8 +3,8 @@
 
 #include "octree.h"
 
-extern COLOR_OCTREE_NODE* g_6b6f20[6];
-extern int g_6b6308;
+extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
+extern int d3_OctreePaletteCount;
 void* __cdecl calloc(int n, int size);
 
 /* ADDRESS: GOLDDE 0x00419b10 */
@@ -12,17 +12,17 @@ int __cdecl d3_AllocOctreeNodes(void)
 {
 	COLOR_OCTREE_NODE** p;
 
-	g_6b6f20[0] = calloc(0x18, 1);
-	g_6b6f20[1] = calloc(0x18, 8);
-	g_6b6f20[2] = calloc(0x18, 0x40);
-	g_6b6f20[3] = calloc(0x18, 0x200);
-	g_6b6f20[4] = calloc(0x18, 0x1000);
-	g_6b6f20[5] = calloc(0x18, 0x8000);
-	for (p = g_6b6f20; (int) p <= (int) &g_6b6f20[5]; p++) {
+	d3_OctreeLevels[0] = calloc(0x18, 1);
+	d3_OctreeLevels[1] = calloc(0x18, 8);
+	d3_OctreeLevels[2] = calloc(0x18, 0x40);
+	d3_OctreeLevels[3] = calloc(0x18, 0x200);
+	d3_OctreeLevels[4] = calloc(0x18, 0x1000);
+	d3_OctreeLevels[5] = calloc(0x18, 0x8000);
+	for (p = d3_OctreeLevels; (int) p <= (int) &d3_OctreeLevels[5]; p++) {
 		if (*p == 0) {
 			return 0;
 		}
 	}
-	g_6b6308 = 0;
+	d3_OctreePaletteCount = 0;
 	return 1;
 }

@@ -9,11 +9,10 @@
 /* Global variable stubs */
 #include <time.h>
 
-double g_662cc0 = 0;
-int g_6652f8[1] = {0};
-char g_67728c[1] = {0};
-int g_6a3420 = 0;
-char g_6ac95c[1] = {0};
+double dbl_2_5 = 0;
+int gm_PowerOfTwoMasks[1] = {0};
+char str_s_s_2[1] = {0};
+int cut_PendingCutscenesReady = 0;
 char g_773d70[1] = {0};
 char g_85a0a4[1] = {0};
 float g_99ed10 = 0;
@@ -32,7 +31,7 @@ float g_99ed4c = 0;
 float g_99ed50 = 0;
 float g_99ed54 = 0;
 float g_99ed58 = 0;
-int g_9b43e0[1] = {0};
+int cut_CombatActionWeights[1] = {0};
 double g_dbl_6628f0 = 0;
 double g_dbl_662908 = 0;
 double g_dbl_662950 = 0;

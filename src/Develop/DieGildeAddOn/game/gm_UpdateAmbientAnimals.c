@@ -5,9 +5,9 @@
 extern char gm_GameTime[];
 extern unsigned char d3_GfxDetails;
 extern volatile unsigned int gm_GameTicks;
-extern unsigned int g_7728f0;
-extern int g_7728e4;
-extern int g_7728ec;
+extern unsigned int gm_AmbientAnimalSpawnTick;
+extern int gm_ActiveAmbientAnimalCount;
+extern int gm_AmbientAnimalRetireCursor;
 
 int __cdecl gm_GetSeason(char*);
 void __cdecl d3_SelectSceneContext(int, int);
@@ -44,8 +44,8 @@ void __cdecl gm_UpdateAmbientAnimals(void)
 	} else {
 		lim = d3_GfxDetails == 1 ? 0x10 : 0x20;
 	}
-	if (gm_GameTicks > g_7728f0 + 0x15e) {
-		if ((int) gm_RandomMod(lim * 2) - lim > g_7728e4 && r != 3) {
+	if (gm_GameTicks > gm_AmbientAnimalSpawnTick + 0x15e) {
+		if ((int) gm_RandomMod(lim * 2) - lim > gm_ActiveAmbientAnimalCount && r != 3) {
 			s = gm_AllocAmbientAnimalSlot();
 			if (s != 0) {
 				switch (gm_RandomMod(100) > 30 ? gm_RandomMod(5) + 3 : gm_RandomMod(2)) {
@@ -70,9 +70,9 @@ void __cdecl gm_UpdateAmbientAnimals(void)
 				}
 			}
 		}
-		g_7728f0 = gm_GameTicks;
+		gm_AmbientAnimalSpawnTick = gm_GameTicks;
 	}
-	s = &g_7728e8[g_7728ec];
+	s = &gm_AmbientAnimals[gm_AmbientAnimalRetireCursor];
 	if (s->objekt != 0) {
 		switch (s->kind) {
 		case 0:
@@ -91,24 +91,24 @@ void __cdecl gm_UpdateAmbientAnimals(void)
 			break;
 		}
 		if (r == 3) {
-			g_7728e8[g_7728ec].done = 1;
+			gm_AmbientAnimals[gm_AmbientAnimalRetireCursor].done = 1;
 		}
-		if (gm_GameTicks > g_7728e8[g_7728ec].created_tick + 0x834 &&
-		    gm_RandomFloat01() > (g_7728e8[g_7728ec].created_tick + 0x834) / (gm_GameTicks - (g_7728e8[g_7728ec].created_tick + 0x834))) {
-			g_7728e8[g_7728ec].done = 1;
+		if (gm_GameTicks > gm_AmbientAnimals[gm_AmbientAnimalRetireCursor].created_tick + 0x834 &&
+		    gm_RandomFloat01() > (gm_AmbientAnimals[gm_AmbientAnimalRetireCursor].created_tick + 0x834) / (gm_GameTicks - (gm_AmbientAnimals[gm_AmbientAnimalRetireCursor].created_tick + 0x834))) {
+			gm_AmbientAnimals[gm_AmbientAnimalRetireCursor].done = 1;
 		}
-		s = &g_7728e8[g_7728ec];
+		s = &gm_AmbientAnimals[gm_AmbientAnimalRetireCursor];
 		if (s->done != 0 &&
 #if defined(REBREW_GOLD)
 		    ((*(unsigned char*) (*(char**) (*(char**) (s->objekt + 0x34) + 0x1ec) + 0x096d) & 0x40) || r == 3 ||
 #else
 		    ((*(unsigned char*) (*(char**) (*(char**) (s->objekt + 0x34) + 0x1ec) + 0x163d) & 0x40) || r == 3 ||
 #endif
-		     g_7728e4 > lim)) {
+		     gm_ActiveAmbientAnimalCount > lim)) {
 			gm_DestroyAmbientAnimal(s);
 		}
 	}
 	d3_SelectSceneContext(saved, 1);
-	g_7728ec = (g_7728ec + 1) % 32;
+	gm_AmbientAnimalRetireCursor = (gm_AmbientAnimalRetireCursor + 1) % 32;
 }
 unsigned char _dpad_775318[4940];

@@ -12,7 +12,7 @@ extern char gm_EntitySlotTable[];
 extern char gm_EntityIdField[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern double g_6629c8;
+extern double dbl_1_0_alt;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 char* __cdecl gm_LookupEntityRecordById(int);
@@ -207,7 +207,7 @@ label_54e6a1:
 			own = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_ac.s32);
 			ownrow = (ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[own->slot_index.u16];
 			p = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) e)->house];
-			limit = (gm_GetBuildingTechEffect((char *) own, 5, 1) * 0.01 + g_6629c8);
+			limit = (gm_GetBuildingTechEffect((char *) own, 5, 1) * 0.01 + dbl_1_0_alt);
 			other = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) e)->f_b0);
 			rec = gm_QueryEntities(((BUILDING_RECORD*) other)->f_5d.s32, 1, 0, 0xca);
 			while (rec != 0) {

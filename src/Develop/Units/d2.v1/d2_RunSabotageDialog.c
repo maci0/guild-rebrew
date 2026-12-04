@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-extern float g_662b10;
-extern char g_6ac494[];
-extern char g_67eac4[];
+extern float flt_0_05;
+extern char str_misc_perga_rolle[];
+extern char str_sabotage[];
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 
@@ -55,8 +55,8 @@ int __cdecl d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 	memset(slots, 0, sizeof(slots));
 	idx = *(unsigned short*) ((int) &gm_LocalPlayerSlot);
 	slots[0] = 1;
-	value = ((float) gm_CalcPersonWealth(*(unsigned short*) ((int) &gm_EntitySlotTable + idx * 0x21c)) * *&g_6628ac
-		+ (float) gm_CalculateGebaeudeValue(record, 100) * *&g_662b10);
+	value = ((float) gm_CalcPersonWealth(*(unsigned short*) ((int) &gm_EntitySlotTable + idx * 0x21c)) * *&flt_0_02
+		+ (float) gm_CalculateGebaeudeValue(record, 100) * *&flt_0_05);
 	if (gm_CheckPrivilege(0x1b, (void*) ((int) &gm_EntitySlotTable + *(unsigned short*) ((int) &gm_LocalPlayerSlot) * 0x21c), slots) & 2) {
 		value = value / 2;
 	}
@@ -92,7 +92,7 @@ int __cdecl d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 		d2_ShowModalMessageBox(text, 0);
 		return 0;
 	}
-	dlg = d2_LoadForm(0, 0, (char*) &g_6ac494);
+	dlg = d2_LoadForm(0, 0, (char*) &str_misc_perga_rolle);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	d2_SetOverlayAnimation(0, 0);
@@ -120,9 +120,9 @@ int __cdecl d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 			ev[0x36] = 1;
 			*(int*) (ev + 0x7c) = value;
 			*(int*) (ev + 0x58) = *(int*) (record + 1);
-			cm_SendLogAction((char*) &g_67eac4);
+			cm_SendLogAction((char*) &str_sabotage);
 			cm_SendCopyEntityData(ev);
-			cm_SendTraceEnd((char*) &g_67eac4);
+			cm_SendTraceEnd((char*) &str_sabotage);
 			io_FormatTextBuffer(text2, 0x1701, *(unsigned short*) (record + 0x25),
 				*record * 0xe + 0x48e);
 			d2_ShowModalMessageBox(text2, 0);

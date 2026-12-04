@@ -1,6 +1,6 @@
 #include "Develop/Units/d2.v1/d2_capacity.h"
 
-extern char* g_f8f080;
+extern char* d2_Controls;
 extern char * d2_Controls;
 
 #if defined(REBREW_GOLD)
@@ -12,7 +12,7 @@ int __cdecl d2_FindFreeElementSlot(void)
 	int i;
 	char* p;
 
-	for (i = 0, p = (char*) ((*(int*)&g_f8f080) + 4); i < 0x2ff; i++, p += 0x2ec) {
+	for (i = 0, p = (char*) ((*(int*)&d2_Controls) + 4); i < 0x2ff; i++, p += 0x2ec) {
 		if (*(int*) p == 0) {
 			return i;
 		}

@@ -118,7 +118,7 @@ extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern int ai_DispatchedTradeCount;
 extern float flt_1_0;
-extern float g_664144;
+extern float flt_1_25;
 
 double __cdecl gm_RandomFloat01(void);
 int __cdecl ai_GetMaxActiveTradeActions(void);
@@ -247,7 +247,7 @@ int __cdecl ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 				if (!(fr < flt_1_0)) {
 					continue;
 				}
-				if (!(gm_RandomFloat01() * g_664144 >= fr)) {
+				if (!(gm_RandomFloat01() * flt_1_25 >= fr)) {
 					continue;
 				}
 				t->qty44 = t->qty3c;

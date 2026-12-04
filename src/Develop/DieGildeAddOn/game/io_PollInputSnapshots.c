@@ -1,8 +1,8 @@
 #include "Develop/Units/d2.v1/client_cursor.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_01467390;
-extern int g_0146739c;
-extern int g_14673a0;
+extern int io_LeftButtonHeld;
+extern int io_LeftButtonDragLock;
+extern int io_RightButtonReleased;
 /* Inferred 0x4c queued snapshot view; remaining storage ownership is unknown. */
 typedef struct GOLD_INPUT_SNAPSHOT {
     short coordinate[6];
@@ -23,7 +23,7 @@ void __cdecl io_PollInputSnapshots(void)
     }
     current->value[0] = 0;
     current->value[3] = 0;
-    g_14673a0 = 0;
+    io_RightButtonReleased = 0;
     current->value[8] = 0;
     current->value[9] = 0;
     current->value[12] = 0;
@@ -31,11 +31,11 @@ void __cdecl io_PollInputSnapshots(void)
         if (snapshots[i].pending) {
             snapshots[i].pending = 0;
             current->value[0] = snapshots[i].value[0];
-            g_01467390 = snapshots[i].value[1];
+            io_LeftButtonHeld = snapshots[i].value[1];
             current->value[2] = snapshots[i].value[2];
             current->value[3] = snapshots[i].value[3];
-            g_0146739c = snapshots[i].value[4];
-            g_14673a0 = snapshots[i].value[5];
+            io_LeftButtonDragLock = snapshots[i].value[4];
+            io_RightButtonReleased = snapshots[i].value[5];
             current->value[6] = snapshots[i].value[6];
             current->value[7] = snapshots[i].value[7];
             current->value[8] = snapshots[i].value[8];

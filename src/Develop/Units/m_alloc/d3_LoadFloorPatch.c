@@ -90,7 +90,7 @@ int* __cdecl d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 		v6[4] = (int) dst;
 		copy_43fa10(dst, floorSpec->f_40, *v6 * *v6);
 	} else {
-		vfs_BuildDirPath(FLOOR_PATCH_VALUE(g_1041d08, *(int*) ((char*) cm_CommandStatusQueue + 0x319e8)), FLOOR_PATCH_VALUE(vfs_RootDir, *(int*) 0x6612fc), path);
+		vfs_BuildDirPath(FLOOR_PATCH_VALUE(d3_ObjectBasePathDir, *(int*) ((char*) cm_CommandStatusQueue + 0x319e8)), FLOOR_PATCH_VALUE(vfs_RootDir, *(int*) 0x6612fc), path);
 		strcat(path, "boden/");
 		{ int j = 0; do { prefix[j] = path[j]; } while (path[j++]); }
 		strcat(path, (char *) floorSpec);
@@ -149,9 +149,9 @@ int* __cdecl d3_LoadFloorPatch(D3_FLOOR_SPEC* floorSpec)
 		d3_ReleaseRenderDeviceContext(v6);
 		return 0;
 	}
-	*(float*) (raw + 0x50) = (float) (-*v6) * floorSpec->f_90 * FLOOR_PATCH_VALUE(g_6628cc, *(float*) 0x6157ec);
+	*(float*) (raw + 0x50) = (float) (-*v6) * floorSpec->f_90 * FLOOR_PATCH_VALUE(flt_0_5, *(float*) 0x6157ec);
 	*(float*) (raw + 0x54) = floorSpec->f_94 * -64.0f;
-	*(float*) (raw + 0x58) = (float) *v6 * floorSpec->f_90 * FLOOR_PATCH_VALUE(g_6628cc, *(float*) 0x6157ec);
+	*(float*) (raw + 0x58) = (float) *v6 * floorSpec->f_90 * FLOOR_PATCH_VALUE(flt_0_5, *(float*) 0x6157ec);
 	*(float*) (raw + 0x60) = floorSpec->f_90;
 	*(int*) (raw + 0x64) = 0;
 	*(int*) (raw + 0x68) = 0;

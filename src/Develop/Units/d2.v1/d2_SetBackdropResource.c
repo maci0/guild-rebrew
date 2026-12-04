@@ -1,6 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern void* g_7725a8;
-extern int g_67d3cc;
+extern void* d2_BackdropSurface;
+extern int d2_BackdropResourceId;
 
 void __cdecl d2_ClearBackdropResource(void);
 int __cdecl d2_ResolveResourceEntry(int idx, void** out, int* out_idx);
@@ -9,9 +9,9 @@ int __cdecl d2_ResolveResourceEntry(int idx, void** out, int* out_idx);
 /* ADDRESS: GOLDDE 0x0045d750 */
 void __cdecl d2_SetBackdropResource(int idx)
 {
-	if (g_7725a8) {
+	if (d2_BackdropSurface) {
 		d2_ClearBackdropResource();
 	}
-	d2_ResolveResourceEntry(idx, &g_7725a8, &g_67d3cc);
-	d2_AddRefcount(g_67d3cc);
+	d2_ResolveResourceEntry(idx, &d2_BackdropSurface, &d2_BackdropResourceId);
+	d2_AddRefcount(d2_BackdropResourceId);
 }

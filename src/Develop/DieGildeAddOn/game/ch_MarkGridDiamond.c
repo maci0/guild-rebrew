@@ -14,18 +14,18 @@ typedef struct {
 } Grid;
 
 extern char tp_ch_PathGrid[];
-extern int g_675320;
-extern int g_675324;
-extern int g_6b5c4c;
-extern int g_6b5c50;
+extern int ch_DirtyGridMinX;
+extern int ch_DirtyGridMinY;
+extern int ch_DirtyGridMaxX;
+extern int ch_DirtyGridMaxY;
 
 #if defined(REBREW_GOLD)
 /* Gold404fd2..404fe3 select a 992-byte scene record, TL uses988. */
 #define GRID_CONTEXT_POINTER_STRIDE 248
-#define g_675320 (*(int*)0x5f12a8)
-#define g_675324 (*(int*)0x5f12ac)
-#define g_6b5c4c (*(int*)0x63107c)
-#define g_6b5c50 (*(int*)0x631080)
+#define ch_DirtyGridMinX (*(int*)0x5f12a8)
+#define ch_DirtyGridMinY (*(int*)0x5f12ac)
+#define ch_DirtyGridMaxX (*(int*)0x63107c)
+#define ch_DirtyGridMaxY (*(int*)0x631080)
 #else
 #define GRID_CONTEXT_POINTER_STRIDE 247
 #endif
@@ -72,17 +72,17 @@ int __cdecl ch_MarkGridDiamond(int a, int b, int id, int value, int radius)
 			}
 		}
 	}
-	if (a - radius < g_675320) {
-		g_675320 = a - radius;
+	if (a - radius < ch_DirtyGridMinX) {
+		ch_DirtyGridMinX = a - radius;
 	}
-	if (a + radius > g_6b5c4c) {
-		g_6b5c4c = a + radius + 1;
+	if (a + radius > ch_DirtyGridMaxX) {
+		ch_DirtyGridMaxX = a + radius + 1;
 	}
-	if (b - radius < g_675324) {
-		g_675324 = b - radius;
+	if (b - radius < ch_DirtyGridMinY) {
+		ch_DirtyGridMinY = b - radius;
 	}
-	if (b + radius > g_6b5c50) {
-		g_6b5c50 = b + radius + 1;
+	if (b + radius > ch_DirtyGridMaxY) {
+		ch_DirtyGridMaxY = b + radius + 1;
 	}
 	return 1;
 }

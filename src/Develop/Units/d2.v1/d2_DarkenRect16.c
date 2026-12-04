@@ -1,4 +1,4 @@
-extern int g_67d96c;
+extern int d2_RenderSurfaceWidth;
 void __cdecl d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
 {
 	unsigned int cnt;
@@ -17,7 +17,7 @@ void __cdecl d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
 			dst++;
 			cnt--;
 		}
-		pitch = *(unsigned int*) &g_67d96c;
+		pitch = *(unsigned int*) &d2_RenderSurfaceWidth;
 		dst = (unsigned int*) ((char*) dst + (pitch - *(unsigned int*) 0xf8a634) * 2);
 		height--;
 	} while (height != 0);

@@ -15,14 +15,14 @@ typedef struct node99 {
 typedef COMMAND_STATUS_SLOT cell10;
 /* SIZE 0xa */
 
-extern int g_68a9dc;
-extern char g_9bade0[];
+extern int cm_SessionQuitEntityId;
+extern char cm_CommandQueuePool[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_1005780;
+extern char cm_RecvCommandSlot;
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
-extern char* g_14cbca4;
+extern char* nt_RecvBuffer;
 extern volatile int gm_GameTicks;
-extern unsigned int g_aecde4;
+extern unsigned int cm_NextLocalTickDeadline;
 
 
 /* ADDRESS: GOLDDE 0x004b1800 */
@@ -30,30 +30,30 @@ void __cdecl cm_ResetCommandQueue(void)
 {
 	int i;
 
-	g_68a9dc = -1;
+	cm_SessionQuitEntityId = -1;
 	for (i = 0; i < 0x2000; i++) {
-		((node99*)g_9bade0)[i].f0 = 0;
+		((node99*)cm_CommandQueuePool)[i].f0 = 0;
 		if (i == 0)
-			((node99*)g_9bade0)[0].prev = 0;
+			((node99*)cm_CommandQueuePool)[0].prev = 0;
 		else
-			((node99*)g_9bade0)[i].prev = &((node99*)g_9bade0)[i - 1];
+			((node99*)cm_CommandQueuePool)[i].prev = &((node99*)cm_CommandQueuePool)[i - 1];
 		if (i < 0x1fff)
-			((node99*)g_9bade0)[i].next = &((node99*)g_9bade0)[i + 1];
+			((node99*)cm_CommandQueuePool)[i].next = &((node99*)cm_CommandQueuePool)[i + 1];
 		else
-			((node99*)g_9bade0)[i].next = 0;
+			((node99*)cm_CommandQueuePool)[i].next = 0;
 	}
-	(*(node99**)&g_aed200) = ((node99*)g_9bade0);
+	(*(node99**)&cm_CommandQueueFreeHead) = ((node99*)cm_CommandQueuePool);
 	(*(int*)&cm_CommandQueueHead) = 0;
-	g_1005780 = 0;
-	g_1005768 = 0;
-	g_1005760 = 0;
+	cm_RecvCommandSlot = 0;
+	cm_CommandTick = 0;
+	cm_CommandQueueCount = 0;
 	for (i = 0; i < 0x8000; i++) {
 		cm_CommandStatusQueue[i].f2 = -1;
 		cm_CommandStatusQueue[i].f0 = 1;
 	}
-	g_14cbca4 = &g_1005780;
+	nt_RecvBuffer = &cm_RecvCommandSlot;
 	cm_SendCommandQueueInit();
 	if (cm_RecvSceneInitPacket() != 0)
 		nt_CloseClientConnection();
-	(*(int *)&g_aecde4) = gm_GameTicks;
+	(*(int *)&cm_NextLocalTickDeadline) = gm_GameTicks;
 }

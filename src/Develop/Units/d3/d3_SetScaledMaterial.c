@@ -1,4 +1,4 @@
-extern float g_67bbec;
+extern float d3_DefaultMaterialDiffuseR;
 
 // SIZE 0x44
 typedef struct {
@@ -21,8 +21,8 @@ typedef int (__stdcall* Material450b20Fn)(D3D_DEVICE_VIEW*, Material*);
 
 
 
-extern float g_67bbf0;
-extern float g_67bbf4;
+extern float d3_DefaultMaterialDiffuseG;
+extern float d3_DefaultMaterialDiffuseB;
 
 
 
@@ -32,9 +32,9 @@ void __cdecl d3_SetScaledMaterial(float scale, float* v, unsigned int color, cha
 {
 	Material m;
 
-	m.diffuse[0] = g_67bbec;
-	m.diffuse[1] = g_67bbf0;
-	m.diffuse[2] = g_67bbf4;
+	m.diffuse[0] = d3_DefaultMaterialDiffuseR;
+	m.diffuse[1] = d3_DefaultMaterialDiffuseG;
+	m.diffuse[2] = d3_DefaultMaterialDiffuseB;
 	m.diffuse[3] = scale;
 	m.ambient[0] = scale * v[0] * (1.0f / 255.0f);
 	m.ambient[1] = scale * v[1] * (1.0f / 255.0f);

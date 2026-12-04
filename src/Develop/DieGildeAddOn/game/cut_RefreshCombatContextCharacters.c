@@ -9,7 +9,6 @@ typedef struct
 } Ent21c;
 // SIZE 0x21c
 
-extern int g_9b4a40[];
 
 /* ADDRESS: GOLDDE 0x004bed70 */
 void __cdecl cut_RefreshCombatContextCharacters(void)
@@ -25,8 +24,8 @@ void __cdecl cut_RefreshCombatContextCharacters(void)
 		if (n >= 31) {
 			break;
 		}
-		if (((Ent21c*) g_9b4a40)[i].ref != 0 && *(int*) (((Ent21c*) g_9b4a40)[i].ref + 0x88) == self) {
-			((Ent21c**)ch_ContextCharacters)[n] = &((Ent21c*) g_9b4a40)[i];
+		if (((Ent21c*) gm_SmallEntityTable)[i].ref != 0 && *(int*) (((Ent21c*) gm_SmallEntityTable)[i].ref + 0x88) == self) {
+			((Ent21c**)ch_ContextCharacters)[n] = &((Ent21c*) gm_SmallEntityTable)[i];
 			n++;
 		}
 	}

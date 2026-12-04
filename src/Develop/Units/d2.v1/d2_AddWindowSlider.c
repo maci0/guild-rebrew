@@ -16,7 +16,7 @@ void __cdecl ReportClientMessage(const char* msg);
 int __cdecl d2_CreateValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7);
 void __cdecl d2_AddWindowChild(int child, int win_id);
 
-extern int g_1015f40[96];
+extern int d2_Windows[96];
 /* ADDRESS: GOLD 0x0046a950 */
 int __cdecl d2_AddWindowSlider(int x, int y, int a3, int a4, int a5, int a6, int a7, int win_id)
 {
@@ -26,7 +26,7 @@ int __cdecl d2_AddWindowSlider(int x, int y, int a3, int a4, int a5, int a6, int
 	if (win_id < 0 || win_id > 0x60) {
 		return -1;
 	}
-	win = &((D2_SLIDER_WIN*) g_1015f40)[win_id];
+	win = &((D2_SLIDER_WIN*) d2_Windows)[win_id];
 	if (win->active == 0) {
 		return -1;
 	}

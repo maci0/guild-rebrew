@@ -1,8 +1,8 @@
 
 
-extern int g_0062e108; /* 0x0062e108 */
+extern int crt_HoldRand; /* 0x0062e108 */
 
 void __cdecl fcn_005de77a(int value)
 {
-    g_0062e108 = value;
+    crt_HoldRand = value;
 }

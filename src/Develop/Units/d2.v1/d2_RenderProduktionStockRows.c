@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern char* lpObjektePROT;
-extern int g_7798a0;
+extern int d2_ProduktionCategoryFilter;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
@@ -18,7 +18,7 @@ void __cdecl d2_SetElementFont(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_GetSeason(int*);
 #include <stdlib.h>
-extern const double g_6629c8;
+extern const double dbl_1_0_alt;
 extern int gm_GameTime;
 
 /* One stock row as produced by gm_CollectBuildingStock. */
@@ -44,15 +44,15 @@ extern int gm_GameTimeHour;
 void __cdecl d2_DestroyGuiElement(int);
 #define g_row(i) ((char*) (0x6f5320 + (i) * 0x58))
 #define D2_WIN_FONT(idx) (*(short*) ((idx) * 0x3c4 + 0xf8f39c))
-#define D2_CTL_V008(i) (*&((D2_CONTROL_GOLD*)g_00f8f080)[(i)].resource_id)
-#define D2_CTL_V03C(i) (*&((D2_CONTROL_GOLD*)g_00f8f080)[(i)].value_02c)
-#define D2_CTL_V05C(i) (*&((D2_CONTROL_GOLD*)g_00f8f080)[(i)].value_04c)
-#define D2_CTL_V1DC(i) (*&((D2_CONTROL_GOLD*)g_00f8f080)[(i)].value_1cc)
-#define D2_CTL_V1E0(i) (*&((D2_CONTROL_GOLD*)g_00f8f080)[(i)].value_1d0)
-#define D2_CTL_V1E4(i) (*&((D2_CONTROL_GOLD*)g_00f8f080)[(i)].value_1d4)
-#define D2_CTL_V1E8(i) (*&((D2_CONTROL_GOLD*)g_00f8f080)[(i)].value_1d8)
-#define D2_CTL_V1EC(i) (*&((D2_CONTROL_GOLD*)g_00f8f080)[(i)].value_1dc)
-#define D2_CTL_V1F4(i) (*&((D2_CONTROL_GOLD*)g_00f8f080)[(i)].value_1e4.real)
+#define D2_CTL_V008(i) (*&((D2_CONTROL_GOLD*)d2_Controls)[(i)].resource_id)
+#define D2_CTL_V03C(i) (*&((D2_CONTROL_GOLD*)d2_Controls)[(i)].value_02c)
+#define D2_CTL_V05C(i) (*&((D2_CONTROL_GOLD*)d2_Controls)[(i)].value_04c)
+#define D2_CTL_V1DC(i) (*&((D2_CONTROL_GOLD*)d2_Controls)[(i)].value_1cc)
+#define D2_CTL_V1E0(i) (*&((D2_CONTROL_GOLD*)d2_Controls)[(i)].value_1d0)
+#define D2_CTL_V1E4(i) (*&((D2_CONTROL_GOLD*)d2_Controls)[(i)].value_1d4)
+#define D2_CTL_V1E8(i) (*&((D2_CONTROL_GOLD*)d2_Controls)[(i)].value_1d8)
+#define D2_CTL_V1EC(i) (*&((D2_CONTROL_GOLD*)d2_Controls)[(i)].value_1dc)
+#define D2_CTL_V1F4(i) (*&((D2_CONTROL_GOLD*)d2_Controls)[(i)].value_1e4.real)
 #define D2_DESTROY_ELEM d2_DestroyGuiElement
 #define ADDR_6AA164 0x62b054
 #define ADDR_6AA17C 0x62b06c
@@ -125,9 +125,9 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 		row = g_row(0);
 		for (i = rowCount; i > 0; i--) {
 			g_row_sel(row) = -1;
-			if (g_7798a0) {
+			if (d2_ProduktionCategoryFilter) {
 				for (j = 0; j < 4; j++) {
-					if (g_row_cat(row, j) == g_7798a0) {
+					if (g_row_cat(row, j) == d2_ProduktionCategoryFilter) {
 						g_row_sel(row) = j;
 					}
 				}
@@ -235,8 +235,8 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 			state = 0;
 			idx = gm_GetSeason(&gm_GameTime);
 			key = *(int*) &gm_GameTimeHour & 0xffff;
-			if ((float) key >= *(float*) (idx * 4 + (int) g_696540)
-			    && (float) key < *(float*) (idx * 4 + (int) g_696550)) {
+			if ((float) key >= *(float*) (idx * 4 + (int) gm_BuildingOpenHours)
+			    && (float) key < *(float*) (idx * 4 + (int) gm_BuildingCloseHours)) {
 				if (found->kind.c == 4 && found->f_c8.s32 == 0) {
 					state = 0x4fc;
 				} else if (found->kind.c == 4) {
@@ -262,10 +262,10 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 			delta = found->f_18 + found->f_14;
 			if (found->kind.c == 4) {
 				D2_CTL_V1F4(g_row_sub(g_row(i))) =
-					g_6629c8 - found->f_b4.f32 / *(float*) (((char *) found) + 0xb8);
+					dbl_1_0_alt - found->f_b4.f32 / *(float*) (((char *) found) + 0xb8);
 			} else if (found->kind.c == 3) {
 				D2_CTL_V1F4(g_row_sub(g_row(i))) =
-					g_6629c8 - (float) found->f_b0 / found->f_b4.f32;
+					dbl_1_0_alt - (float) found->f_b0 / found->f_b4.f32;
 			}
 		} else {
 			if (g_row_extra(g_row(i)) != -1) {

@@ -6,14 +6,14 @@
 extern float flt_1_0; /* 1.0f */
 extern float flt_0_0; /* 0.0f */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_662ca8;
-extern double g_662ca0;
+extern float flt_neg_4_0;
+extern double dbl_neg_1023_0;
 extern float d3_UnitAxisVectors[3];
 extern float d3_SceneAmbientColor;
 extern float d3_SceneLightingVec;
 extern float g_6b86c8;
 extern float g_6b86cc;
-extern float g_1040d00[0x400];
+extern float d3_FloorLightFalloffTable[0x400];
 
 void __cdecl d3_TransformDirection(char* node, float* in, float* out);
 char __cdecl d3_VisitSceneObjects(char* scene, char* node, unsigned int flags,
@@ -116,7 +116,7 @@ void __cdecl d3_UpdateFloorLighting(char* a0)
 			grad += grad;
 			lum = *(char**) (self + 0x10);
 			bmp = *(char**) (self + 0x1c);
-			ka = *(float*) (self + 0x78) * *(float*) (self + 0x60) * g_662ca8;
+			ka = *(float*) (self + 0x78) * *(float*) (self + 0x60) * flt_neg_4_0;
 			kb = *(float*) (self + 0x84) * *(float*) (self + 0x60);
 			kb += kb;
 			if (w > 0) {
@@ -137,8 +137,8 @@ void __cdecl d3_UpdateFloorLighting(char* a0)
 						nrm = flt_1_0 / (float) sqrt(s2 * s2 + s1 * s1 + kaa);
 						tot = u[0] * (nrm * s1) + u[1] * (ka * nrm) + u[2] * (nrm * s2);
 						if (tot < flt_0_0) {
-							idx = (tot * g_662ca0);
-							chan = f27 * g_1040d00[idx];
+							idx = (tot * dbl_neg_1023_0);
+							chan = f27 * d3_FloorLightFalloffTable[idx];
 							val = (int) chan;
 							if (val > 0x7f) {
 								val = 0x7f;

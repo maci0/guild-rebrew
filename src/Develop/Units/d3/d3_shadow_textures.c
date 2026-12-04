@@ -25,9 +25,9 @@ typedef struct Tex {
 	char flag;
 } Tex;
 
-extern int g_6b89b8;
-extern char g_6b89bd;
-extern char g_67bcb0[];
+extern int d3_ShadowTextureFormat;
+extern char d3_ShadowFormatSupported;
+extern char str_shadow_star[];
 
 #if defined(REBREW_GOLD)
 void __cdecl d3_ReleaseSceneResourceRef(int);
@@ -37,8 +37,8 @@ void __cdecl d3_ReleaseTexture(int);
 int __cdecl d3_CreateTexture(char*, unsigned int, int, int, Col, int, int, char);
 #endif
 #include "d3_shadow_textures.h"
-extern unsigned int g_6b89a8;
-extern unsigned int g_6b89ac;
+extern unsigned int d3s_ShadowCacheCapacity;
+extern unsigned int d3s_ShadowCacheSlotSize;
 
 int __cdecl d3_BindShadowMapTexture(D3_SHADOW_TEX_CACHE_SLOT* s, int a, char b, unsigned int key, unsigned int stamp);
 
@@ -80,7 +80,7 @@ int __cdecl d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int 
 #if defined(REBREW_GOLD)
 		t->h = d3_CreateSceneTexture((char*) 0x5fcdec, id, 1, *(int*) &c, 0, 0, 2, 0x5ebbe0, flag);
 #else
-		t->h = d3_CreateTexture(g_67bcb0, id, g_6b89b8, g_6b89bd != 0, c, 0, 0, flag);
+		t->h = d3_CreateTexture(str_shadow_star, id, d3_ShadowTextureFormat, d3_ShadowFormatSupported != 0, c, 0, 0, flag);
 #endif
 	}
 	return t->h;
@@ -98,8 +98,8 @@ int __cdecl d3_AcquireCachedShadowTexture(int a, char b, unsigned int key, unsig
 
 	best = 0;
 	bs = stamp;
-	s = g_6b89b4;
-	for (i = 0; i < g_6b89a8; i++, s++) {
+	s = d3s_ShadowCacheEntries;
+	for (i = 0; i < d3s_ShadowCacheCapacity; i++, s++) {
 		if (s->key == key && s->b == b && s->stamp < bs) {
 			bs = s->stamp;
 			best = s;
@@ -108,13 +108,13 @@ int __cdecl d3_AcquireCachedShadowTexture(int a, char b, unsigned int key, unsig
 			return d3_BindShadowMapTexture(s, a, b, key, stamp);
 		}
 	}
-	if (best != 0 && stamp - bs > g_6b89ac) {
+	if (best != 0 && stamp - bs > d3s_ShadowCacheSlotSize) {
 		return d3_BindShadowMapTexture(best, a, b, key, stamp);
 	}
 	best = 0;
 	bs = stamp;
-	s = g_6b89b4;
-	for (i = g_6b89a8; i > 0; i--, s++) {
+	s = d3s_ShadowCacheEntries;
+	for (i = d3s_ShadowCacheCapacity; i > 0; i--, s++) {
 		if (s->key > 0 && s->b == b && s->stamp < bs) {
 			bs = s->stamp;
 			best = s;

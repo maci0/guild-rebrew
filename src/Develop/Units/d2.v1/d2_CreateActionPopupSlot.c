@@ -1,7 +1,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_6a4768;
-extern D2_ACTION_POPUP_SLOT g_77e8c0[16];
+extern int d2_ActionPopupCount;
+extern D2_ACTION_POPUP_SLOT d2_ActionPopupSlots[16];
 
 int __cdecl d2_AddElementToWindow(int, int, int, int);
 int __cdecl d2_LoadForm(int, int, int);
@@ -21,7 +21,7 @@ int __cdecl d2_CreateActionPopupSlot(char* e, short a2, short a3, int a4, int a5
 		*(int*) (e + 0x74) = 0;
 		return 1;
 	}
-	for (i = 0, a = ((int) &g_77e8c0 + 0x4); a < ((int) &g_77e8c0 + 0xc4); a += 0xc, i++) {
+	for (i = 0, a = ((int) &d2_ActionPopupSlots + 0x4); a < ((int) &d2_ActionPopupSlots + 0xc4); a += 0xc, i++) {
 		if (*(int*) a == -1) {
 			goto found_slot;
 		}
@@ -36,11 +36,11 @@ allocate_slot:
 		*(int*) (e + 0x74) = 0;
 		return 2;
 	}
-	if (i > g_6a4768) {
-		g_6a4768 = i;
+	if (i > d2_ActionPopupCount) {
+		d2_ActionPopupCount = i;
 	}
-	d2_SetForm(g_77e8a0, 0);
-	*(int*) (e + 0x74) = (int) &g_77e8c0[i];
+	d2_SetForm(d2_ActionPopupFormId, 0);
+	*(int*) (e + 0x74) = (int) &d2_ActionPopupSlots[i];
 	*(int*) ((char*) *(int*) (e + 0x74)) = (int) e;
 	*(int*) ((char*) *(int*) (e + 0x74) + 4) = d2_AddElementToWindow(i << 5, 0, a5, d2_CurrentWindowId);
 	v = *(int*) ((char*) *(int*) (e + 0x74) + 4);

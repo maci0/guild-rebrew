@@ -6,7 +6,7 @@ void __cdecl d2_SetElementImage(int element, int bild)
     D2_GUI_ITEM* eintrag;
 
 #ifdef REBREW_GOLD
-    eintrag = &g_00f8f080[element];
+    eintrag = &d2_Controls[element];
     if (eintrag->f08 == bild) {
         return;
     }
@@ -23,13 +23,13 @@ void __cdecl d2_SetElementImage(int element, int bild)
     eintrag->f16 = ((D2_BILD_GROESSE*) d2_FileObjTable)[bild].hoehe;
     eintrag->f22 = 0;
 #ifdef REBREW_GOLD
-    eintrag->f24 = g_00fb9070;
+    eintrag->f24 = d2_ScreenHeight;
     eintrag->f1e = 0;
-    eintrag->f20 = g_00fb9072;
+    eintrag->f20 = d2_ViewportWidth;
 #else
     eintrag->f24 = d2_ScreenHeight;
     eintrag->f1e = 0;
-    eintrag->f20 = g_1040494;
+    eintrag->f20 = d2_ViewportWidth;
 #endif
     if (eintrag->kind < 0x40) {
         d2_AddRefcount(eintrag->f08);

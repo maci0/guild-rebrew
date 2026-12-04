@@ -4,8 +4,8 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/ch_character_record.h"
-extern char g_68b1f8[];
-extern char g_68b214[];
+extern char str_dummy_gate_ob_AUSSEN_RAUM[];
+extern char str_dummy_gate_ob_fmt_s[];
 extern char* lpObjektePROT;
 char* __cdecl ch_FindCharacterByName(char*);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int, ...);
@@ -29,7 +29,7 @@ int __cdecl cm_ExUseGate(char* command, char* result)
 	char* name;
 	int id;
 	int k;
-	sprintf(search, g_68b0d8, *(int*) (command + 0x10));
+	sprintf(search, str_sp_fmt_i, *(int*) (command + 0x10));
 	o = ch_FindCharacterByName(search);
 	if (!o)
 		return 1;
@@ -42,14 +42,14 @@ int __cdecl cm_ExUseGate(char* command, char* result)
 		v4 = gm_QueryEntities(s->f_5d.s32, 1, 0, 0xfd);
 	if (d->type.u16 == 0xfd) {
 		k = init_AllocateGebaeudeSceneSlot((char *) s);
-		sprintf(gate, g_68b1f8);
+		sprintf(gate, str_dummy_gate_ob_AUSSEN_RAUM);
 	} else {
 		name = (char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[d->type.u16];
 		k = init_EnsureObjektSceneContext((char *) d);
-		sprintf(gate, g_68b214, strupr(name + 1));
+		sprintf(gate, str_dummy_gate_ob_fmt_s, strupr(name + 1));
 	}
 	name = (char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[v4->type.u16];
-	sprintf(gate2, g_68b214, strupr(name + 1));
+	sprintf(gate2, str_dummy_gate_ob_fmt_s, strupr(name + 1));
 	if (k >= 0)
 		ch_UseGate(o, gate2, gate, k, s->entity_id.s32, d->entity_id.s32);
 	if (result) {

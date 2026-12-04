@@ -33,7 +33,7 @@ int __cdecl d2_MeasureTextWidth(char* inputText, int fontId)
 			if (c != ' ')
 				total += entry->f_15 + MEASURE_TRACKING;
 			else
-				total += entry->f_15 + g_67d380 + MEASURE_TRACKING;
+				total += entry->f_15 + d2_DefaultFontSpaceWidth + MEASURE_TRACKING;
 		}
 	}
 	return MEASURE_TRACKING + total;

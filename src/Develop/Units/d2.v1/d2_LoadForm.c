@@ -6,15 +6,16 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-extern GOLD_GUI_WINDOW g_00f8f120[];
+#ifdef REBREW_GOLD
+extern GOLD_GUI_WINDOW d2_Windows[];
+#endif
 extern float flt_0_0;
 extern char str_empty[];
-extern int g_772560;
+extern int d2_LoadFormDirectFlag;
 extern int g_1038580;
-extern int g_772528;
-extern int g_67d3a0;
+extern int d2_MaxAllocatedElementId;
+extern int d2_WinBorderResourceId;
 extern int vfs_RootDir;
-extern int g_1040494;
 extern char s_67d268[];
 extern char s_67d774[];
 extern char s_67d474[];
@@ -134,7 +135,7 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
                 parentID = I32(v1 + 0xe94);
                 if (parentID) {
                     int pWin = I32((dialogWords + parentID) * 4 + 0xfb1020);
-                    parent = (char*)&g_00f8f120[pWin];
+                    parent = (char*)&d2_Windows[pWin];
                     parentID = pWin;
                 }
                 if (I32(v1 + 0xe94)) {
@@ -147,7 +148,7 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
             } else if (ver == 2) {
                 if (I32(v2)) {
                     parentID = I32((dialogWords + I32(v2)) * 4 + 0xfb1020);
-                    parent = (char*)&g_00f8f120[parentID];
+                    parent = (char*)&d2_Windows[parentID];
                     windowID = d2_CreateChildWindow((S16(record) - S16(parent + 4)),
                         (S16(v2 - 0xece) - S16(parent + 6)), S16(v2 - 0xecc), S16(v2 - 0xeca),
                         I32(v2 - 0xec8), parentID);
@@ -158,14 +159,14 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
                 if (v2[0x7c]) {
                     d2_LoadBackgroundTexture(v2 + 0x7c, d2_CurrentWindowId);
                 }
-                current = (char*)&g_00f8f120[d2_CurrentWindowId];
+                current = (char*)&d2_Windows[d2_CurrentWindowId];
                 if ((U8(current + 0xc) & 1) && F32(v2 + 0xbc) == flt_0_0) {
                     I32(current + 0x394) = 0x3f266666;
                 } else {
                     I32(current + 0x394) = I32(v2 + 0xbc);
                 }
             }
-            window = (char*)&g_00f8f120[*winSlot];
+            window = (char*)&d2_Windows[*winSlot];
             if (ver == 2) {
                 S16(window + 0x27c) = d2_FindResourceByName(record[0xe90] ? record + 0xe90 : "_FONT");
                 if (record[0xed4]) {
@@ -185,7 +186,7 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
                     }
                 }
             }
-            g_00f8f080[I32(window + 0x26c)].f40 = dialogOff + 0xfb1020;
+            d2_Controls[I32(window + 0x26c)].f40 = dialogOff + 0xfb1020;
             windowID = *winSlot;
             I32(dialogOff + 0xfb11a4)++;
             j = 0;
@@ -199,34 +200,34 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
                         if (resource != -1) {
                             element = d2_AddElementToWindow(S16(coords), S16(coords + 0x60), resource, windowID);
                             if (*typePtr == 0x12) {
-                                g_00f8f080[element].dirty = 1;
-                                g_00f8f080[element].f4c = 0;
+                                d2_Controls[element].dirty = 1;
+                                d2_Controls[element].f4c = 0;
                             }
                             if (*typePtr == 8) {
-                                g_00f8f080[element].dirty = 0;
-                                g_00f8f080[element].f4c = 1;
+                                d2_Controls[element].dirty = 0;
+                                d2_Controls[element].f4c = 1;
                             }
-                            g_00f8f080[element].f40 = dialogOff + 0xfb1020;
+                            d2_Controls[element].f40 = dialogOff + 0xfb1020;
                         }
                     }
                     if (typePtr[-0x330] == 'C' && strcmp(imageName, str_empty) != 0) {
                         resource = txt_FindEntryIndex(imageName);
                         if (resource != -1) {
                             element = d2_ShowTxt(S16(coords), S16(coords + 0x60), ((char**)0x143a1c0)[resource], windowID);
-                            g_00f8f080[element].f08 = txt_FindEntryIndex(imageName);
-                            g_00f8f080[element].f40 = dialogOff + 0xfb1020;
+                            d2_Controls[element].f08 = txt_FindEntryIndex(imageName);
+                            d2_Controls[element].f40 = dialogOff + 0xfb1020;
                         }
                     } else if (typePtr[-0x330] == 'A') {
                         aux = (unsigned char*)typePtr;
                         aux0 = aux[0];
                         element = d2_AttachWindowInputIcon(S16(coords), S16(coords + 0x60), aux[1], aux[2], aux0, windowID);
-                        g_00f8f080[element].f40 = dialogOff + 0xfb1020;
+                        d2_Controls[element].f40 = dialogOff + 0xfb1020;
                     } else if (typePtr[-0x330] == 'E') {
                         aux = (unsigned char*)typePtr;
                         aux0 = aux[0];
                         resource = d2_FindResourceByName(imageName);
                         element = d2_AddWindowSlider(S16(coords), S16(coords + 0x60), U8(record + 0xf1c + j), 0, 100, resource, aux0, windowID);
-                        g_00f8f080[element].f40 = dialogOff + 0xfb1020;
+                        d2_Controls[element].f40 = dialogOff + 0xfb1020;
                     }
                     j++;
                     coords += 2;
@@ -270,7 +271,7 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
     I32(0x6ed958) = slot;
     I32(0x6ed984) = 0;
     strcpy((char*)(dialogOff + 0xfb124c), name);
-    window = (char*)&g_00f8f120[I32(dialogOff + 0xfb1024)];
+    window = (char*)&d2_Windows[I32(dialogOff + 0xfb1024)];
     if (x != 0 && y != 0) {
         d2_MoveElement(x, y, I32(window + 0x26c));
     }
@@ -346,7 +347,7 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 	memset(formPath + 1, 0, 255);
 
 	strcpy(formPath, formName);
-	if (!g_772560) {
+	if (!d2_LoadFormDirectFlag) {
 		strcpy(formPath, s_67d268);
 		strcat(formPath, formName);
 		strcat(formPath, ".form");
@@ -384,7 +385,7 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 	}
 	v44 = 0;
 	v15 = v35 * 700;
-	*(int*) (v15 + FORM_ADDR(0x10382d4, 0xfdd734)) = g_772528 - 1;
+	*(int*) (v15 + FORM_ADDR(0x10382d4, 0xfdd734)) = d2_MaxAllocatedElementId - 1;
 	if (formCount > 0) {
 		v39 = (int*) FORM_ADDR(0x6b8b00, 0x661e20);
 		v36 = (int*) FORM_ADDR(0x712950, 0x6bbc70);
@@ -488,7 +489,7 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 					*(int*) (v41 + 0x288) = v13;
 					if (v13 == -1)
 						*(unsigned int*) (v41 + 0x288)
-							= g_67d3a0;
+							= d2_WinBorderResourceId;
 				}
 			}
 			v38 = 0;
@@ -614,16 +615,16 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 	*(unsigned int*) (v15 + FORM_ADDR(0x10382dc, 0xfdd73c)) = 1;
 	*(unsigned int*) (v15 + FORM_ADDR(0x10382e0, 0xfdd740)) = 1;
 	*(int*) (v15 + FORM_ADDR(0x1038140, 0xfdd5a0)) = v35;
-	g_772534 = v35;
-	g_772560 = 0;
+	d2_CurrentFormIndex = v35;
+	d2_LoadFormDirectFlag = 0;
 	strcpy((char*) (v15 + FORM_ADDR(0x1038374, 0xfdd7d4)), formName);
 	v41 = *(int*) (v15 + FORM_ADDR(0x1038144, 0xfdd5a4)) * 0x3cc + FORM_ADDR(0x1015f40, 0xfbb3a0);
 	if (posX || posY)
 		d2_PositionControl(posX, posY,
 			*(int*) (v41 + 0x27c));
 	if (*(int*) (v41 + 4) + *(int*) (v41 + 0xc)
-		> g_1040494)
-		d2_PositionControl(g_1040494 - *(int*) (v41 + 0xc),
+		> d2_ViewportWidth)
+		d2_PositionControl(d2_ViewportWidth - *(int*) (v41 + 0xc),
 			*(int*) (v41 + 8),
 			*(int*) (v41 + 0x27c));
 	return v13;

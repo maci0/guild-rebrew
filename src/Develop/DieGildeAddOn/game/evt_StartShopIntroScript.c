@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char g_6a1f54[];
+extern char str_slocations_s_Einkauf_s_esc[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "game_data.h"
-extern int g_699b10;
+extern int evt_ShopIntroScriptId;
 extern void* vfs_RootDir;
-extern char g_6790c8[];
+extern char evt_ScriptPath[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 int __cdecl gm_FindBuildingOwner(void*);
@@ -69,18 +69,18 @@ found:
 			v3 = zv[0];
 fmt:
 			v3++;
-			sprintf(path, (char*) &g_6a1f54, g_6790c8, v3, v3);
+			sprintf(path, (char*) &str_slocations_s_Einkauf_s_esc, evt_ScriptPath, v3, v3);
 		}
 		else {
 			v3++;
-			sprintf(path, (char*) &g_6a1f54, g_6790c8, v3, v3);
+			sprintf(path, (char*) &str_slocations_s_Einkauf_s_esc, evt_ScriptPath, v3, v3);
 		}
 	}
 	r = (int) vfs_LookupPath(path, vfs_RootDir, (VFS_DIR**) &zv[1]);
 	if (!r) {
 		return;
 	}
-	sprintf(v7, g_68b0d8, *(int*) (v8 + 4));
+	sprintf(v7, str_sp_fmt_i, *(int*) (v8 + 4));
 	r = evt_LoadScript(path);
 	if (r) {
 		v3 = *(int*) (*(int*) (v8 + 0x184) + 0x28);
@@ -93,9 +93,9 @@ fmt:
 		evt_CallScriptFunction(r, 2, *(int*) (v8 + 0x184), (int) d3snd_PlayShopFavorGreeting);
 		*(int*) (r + 0xc94) = *(int*) (v8 + 0x184);
 		*(int*) (*(int*) (v8 + 0x184) + 0x28) = *(int*) (r + 0x100);
-		g_699b10 = *(int*) (r + 0x100);
+		evt_ShopIntroScriptId = *(int*) (r + 0x100);
 	}
 	else {
-		g_699b10 = -1;
+		evt_ShopIntroScriptId = -1;
 	}
 }

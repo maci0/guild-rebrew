@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_66413c;
-extern float g_66416c;
+extern float flt_inv_252;
 extern float g_6629d0;
 extern float flt_1_0;
 extern float g_665368;
@@ -20,7 +20,7 @@ int __cdecl gm_IncreaseEntitySkill(unsigned char* e, int idx)
 		return 0;
 	}
 	{
-		t1 = (g_66413c - e[idx + 0x80]) * g_66416c;
+		t1 = (g_66413c - e[idx + 0x80]) * flt_inv_252;
 		t2 = t1;
 		t2 *= 0.6f;
 		t2 += g_6629d0;

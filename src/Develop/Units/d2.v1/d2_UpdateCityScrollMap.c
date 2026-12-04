@@ -1,23 +1,23 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern int g_100f888;
+extern int d2_HoverLatchedFlag;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char d3_Universes[];
 extern char tp_ch_PathGrid[];
-extern int g_14ce8e8;
-extern char g_14cf7c8;
-extern char g_14cf7cb;
-extern char g_14cf7cd;
-extern char g_14cf7d0;
+extern int io_MiddleButtonHeld;
+extern char io_UpKeyDown;
+extern char io_LeftKeyDown;
+extern char io_RightKeyDown;
+extern char io_DownKeyDown;
 extern int d2_CurrentElementId;
-extern int g_6a99e8;
-extern int g_6ab3dc;
-extern float g_6ab3e0;
+extern int d2_SceneTooltipFormId;
+extern int d2_CityScrollMapDragEnabled;
+extern float flt_5_33;
 extern volatile int gm_GameTicks;
 extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
-extern int g_778d20;
-extern int g_778d24;
+extern int d2_CityMapHeight;
+extern int d2_CityMapWidth;
 
 int __cdecl d2_UpdateWindowDrag(char*);
 void __cdecl d2_RunPersonDialog(char*);
@@ -45,21 +45,21 @@ short* __cdecl gm_ResolveParentEntity(short*);
 #define ADDR_1038140 0xfb1020
 #define ADDR_14D0C20 0x14696e0
 #define tp_ch_PathGrid ((char*) 0xfd7c50)
-#define g_100f888 (*(int*) 0xf8aac8)
-#define g_14ce8e8 (*(int*) 0x14673a8)
-#define g_14cf7c8 (*(char*) 0x1468288)
-#define g_14cf7cb (*(char*) 0x146828b)
-#define g_14cf7cd (*(char*) 0x146828d)
-#define g_14cf7d0 (*(char*) 0x1468290)
+#define d2_HoverLatchedFlag (*(int*) 0xf8aac8)
+#define io_MiddleButtonHeld (*(int*) 0x14673a8)
+#define io_UpKeyDown (*(char*) 0x1468288)
+#define io_LeftKeyDown (*(char*) 0x146828b)
+#define io_RightKeyDown (*(char*) 0x146828d)
+#define io_DownKeyDown (*(char*) 0x1468290)
 #define d2_CurrentElementId (*(int*) 0x5fe710)
-#define g_6a99e8 (*(int*) 0x62a8cc)
-#define g_6ab3dc (*(int*) 0x62c26c)
-#define g_6ab3e0 (*(float*) 0x62c270)
+#define d2_SceneTooltipFormId (*(int*) 0x62a8cc)
+#define d2_CityScrollMapDragEnabled (*(int*) 0x62c26c)
+#define flt_5_33 (*(float*) 0x62c270)
 #define gm_GameTicks (*(volatile int*) 0x6333cc)
 #define d2_CurrentWindowId (*(int*) 0x6ed938)
 #define d2_CurrentWindow (*(char**) 0x6ed980)
-#define g_778d20 (*(int*) 0x6f4ee4)
-#define g_778d24 (*(int*) 0x6f4ee8)
+#define d2_CityMapHeight (*(int*) 0x6f4ee4)
+#define d2_CityMapWidth (*(int*) 0x6f4ee8)
 #define MAP_WINDOW_STRIDE 0x3c4
 #define MAP_FORM_STRIDE 684
 #define MAP_RELATED_OFFSET 0x200
@@ -75,11 +75,11 @@ short* __cdecl gm_ResolveParentEntity(short*);
 #define MAP_WIN_HEIGHT (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->height)
 #define MAP_SCROLL_X (*(short*) &((GOLD_GUI_WINDOW*)d2_CurrentWindow)->unk_24c[0x0c])
 #define MAP_SCROLL_Y (*(short*) &((GOLD_GUI_WINDOW*)t)->scroll)
-#define MAP_CLIP_LEFT (((D2_CONTROL_GOLD*) g_00f8f080)[*slot].clip_left)
-#define MAP_CLIP_RIGHT (((D2_CONTROL_GOLD*) g_00f8f080)[*slot].clip_right)
-#define MAP_CLIP_TOP (((D2_CONTROL_GOLD*) g_00f8f080)[*slot].clip_top)
-#define MAP_CLIP_BOTTOM (((D2_CONTROL_GOLD*) g_00f8f080)[*slot].clip_bottom)
-#define MAP_FORM (*(char**) &((D2_CONTROL_GOLD*) g_00f8f080)[*slot].value_040)
+#define MAP_CLIP_LEFT (((D2_CONTROL_GOLD*) d2_Controls)[*slot].clip_left)
+#define MAP_CLIP_RIGHT (((D2_CONTROL_GOLD*) d2_Controls)[*slot].clip_right)
+#define MAP_CLIP_TOP (((D2_CONTROL_GOLD*) d2_Controls)[*slot].clip_top)
+#define MAP_CLIP_BOTTOM (((D2_CONTROL_GOLD*) d2_Controls)[*slot].clip_bottom)
+#define MAP_FORM (*(char**) &((D2_CONTROL_GOLD*) d2_Controls)[*slot].value_040)
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x595bf0: addresses read from its body (D18) */
 #define ADDR_86834C 0x8103ec
 #define ADDR_868350 0x8103f0
@@ -156,7 +156,7 @@ void __cdecl d2_UpdateCityScrollMap(int* state)
 	d2_CurrentWindowId = state[2];
 	d2_CurrentWindow = (char*) (state[2] * MAP_WINDOW_STRIDE + ADDR_1015F40);
 	t = d2_CurrentWindow;
-	if (g_6ab3dc) {
+	if (d2_CityScrollMapDragEnabled) {
 		state[0x9e7] = 0;
 		state[0x9e7] = d2_UpdateWindowDrag((char*) (state[2] * MAP_WINDOW_STRIDE + ADDR_1015F40));
 		state[0x9e7] |= MAP_SCROLL((char*) (state[2] * MAP_WINDOW_STRIDE + ADDR_1015F40));
@@ -164,8 +164,8 @@ void __cdecl d2_UpdateCityScrollMap(int* state)
 			state[0x9e8] = gm_GameTicks;
 		}
 	}
-	if (g_100f888 != -1 && (unsigned int) gm_GameTicks > (unsigned int) (state[0x9e8] + 0x4b)
-	    && g_14ce8e8 && g_6a99e8 == -1 && state[0x9e9] > 0) {
+	if (d2_HoverLatchedFlag != -1 && (unsigned int) gm_GameTicks > (unsigned int) (state[0x9e8] + 0x4b)
+	    && io_MiddleButtonHeld && d2_SceneTooltipFormId == -1 && state[0x9e9] > 0) {
 		n = 0;
 		p = (char*) (state + 0x38);
 		i = d2_CurrentElementId;
@@ -197,12 +197,12 @@ void __cdecl d2_UpdateCityScrollMap(int* state)
 		d3_TransformPoint(e, e + 0x4c, pos);
 		x = (((double) pos[0] - *(float*) t) / *(float*) (t + 0x10)
 		    - *(int*) (view + 0x20) * 0.5);
-		x = x * g_6ab3e0;
+		x = x * flt_5_33;
 		y = (((double) pos[2] - *(float*) (t + 8)) / *(float*) (t + 0x18)
 		    - *(int*) (view + 0x20) * 0.5);
-		y = y * g_6ab3e0;
-		q = (fabs(x) / (g_778d24 * 0.5f));
-		qy = (fabs(y) / (g_778d20 * 0.5f));
+		y = y * flt_5_33;
+		q = (fabs(x) / (d2_CityMapWidth * 0.5f));
+		qy = (fabs(y) / (d2_CityMapHeight * 0.5f));
 		if (x < 0) {
 			x = x - q * 51.0f;
 		} else {
@@ -213,8 +213,8 @@ void __cdecl d2_UpdateCityScrollMap(int* state)
 		} else {
 			y = qy * 51.0f + y;
 		}
-		sy = ((float) (g_778d20 / 2) + (float) oy + y);
-		sx = ((float) (g_778d24 / 2) + (float) ox + x);
+		sy = ((float) (d2_CityMapHeight / 2) + (float) oy + y);
+		sx = ((float) (d2_CityMapWidth / 2) + (float) ox + x);
 		if (*slot == -1) {
 			e = *(char**) (obj + 0x34);
 			if (*(int*) (e + 0x218) == 1 && *(int*) (obj + 0x124) == 0) {
@@ -295,19 +295,19 @@ next:
 			break;
 		}
 	}
-	if (g_14cf7c8) {
+	if (io_UpKeyDown) {
 		d2_ScrollWindow(0, -4, d2_CurrentWindowId);
 		return;
 	}
-	if (g_14cf7d0) {
+	if (io_DownKeyDown) {
 		d2_ScrollWindow(0, 4, d2_CurrentWindowId);
 		return;
 	}
-	if (g_14cf7cb) {
+	if (io_LeftKeyDown) {
 		d2_ScrollWindow(-4, 0, d2_CurrentWindowId);
 		return;
 	}
-	if (g_14cf7cd) {
+	if (io_RightKeyDown) {
 		d2_ScrollWindow(4, 0, d2_CurrentWindowId);
 	}
 }

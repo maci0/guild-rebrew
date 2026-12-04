@@ -16,13 +16,19 @@ typedef struct
 typedef Tex_102d278 D2_WIN_FIELD_TEX;
 // SIZE 0x160
 
+#ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
+#endif
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern Tex_102d278 g_102d278[];
 extern char s_67d420[];
 
 #include "Develop/Units/Error/error_message.h"
-extern int g_1015f40[96];
+#ifdef REBREW_GOLD
+extern int d2_Windows[96];
+#endif
 #if !defined(REBREW_GOLD)
 void __cdecl d2_InsertControlAfterWindow(int slot, D2_WIN* parent);
 #endif
@@ -59,7 +65,7 @@ int __cdecl d2_AddWindowField(int x, int y, int def, int flags, int win)
 	D2_WIN_GOLD* w;
 	int id;
 
-	w = &((D2_WIN_GOLD*) g_1015f40)[win];
+	w = &((D2_WIN_GOLD*) d2_Windows)[win];
 	if (w->active == 0) {
 		return -1;
 	}
@@ -69,9 +75,9 @@ int __cdecl d2_AddWindowField(int x, int y, int def, int flags, int win)
 	}
 	id = d2_CreateField(w->left + x, w->top - w->scroll_y + y, def, flags);
 	d2_ReorderControlInWindow(id, w);
-	*(int*) ((char*) &g_00f8f080[id] + 0x30) = (int) w;
-	*(int*) ((char*) &g_00f8f080[id] + 0x40) = *(int*) ((char*) &g_00f8f080[w->slot] + 0x40);
-	((D2_WIN_FIELD_TEX*) 0xfa6158)[*(int*) ((char*) &g_00f8f080[id] + 0x78)].i[0] = w->f27c;
+	*(int*) ((char*) &d2_Controls[id] + 0x30) = (int) w;
+	*(int*) ((char*) &d2_Controls[id] + 0x40) = *(int*) ((char*) &d2_Controls[w->slot] + 0x40);
+	((D2_WIN_FIELD_TEX*) 0xfa6158)[*(int*) ((char*) &d2_Controls[id] + 0x78)].i[0] = w->f27c;
 	w->children[w->count] = id;
 	w->count++;
 	if (y > w->max_y) {

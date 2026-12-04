@@ -1,5 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern GuiEnt** g_006ed964;
+extern GuiEnt** d2_ZOrderStack;
 
 /* ADDRESS: GOLD 0x0046c9e0 */
 int __cdecl d2_AllocGuiElement(void)
@@ -12,9 +12,9 @@ int __cdecl d2_AllocGuiElement(void)
 	if (index == -1) {
 		return index;
 	}
-	element = &g_00f8f080[index];
+	element = &d2_Controls[index];
 	for (i = 0x2ff; i >= 0; i--) {
-		if (g_006ed964[i] != 0) {
+		if (d2_ZOrderStack[i] != 0) {
 			i++;
 			break;
 		}
@@ -22,10 +22,10 @@ int __cdecl d2_AllocGuiElement(void)
 	if (i < 0) {
 		i = 0;
 	}
-	g_006ed964[i] = element;
+	d2_ZOrderStack[i] = element;
 	if (index > *(int*) 0x6ed94c) {
 		*(int*) 0x6ed94c = index;
 	}
-	*(int*) ((char*) &g_00f8f080[index] + 4) = 1;
+	*(int*) ((char*) &d2_Controls[index] + 4) = 1;
 	return index;
 }

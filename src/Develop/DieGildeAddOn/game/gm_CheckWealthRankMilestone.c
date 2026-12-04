@@ -6,7 +6,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-extern char g_770b80[];
+extern char gm_EntitySlotTable[];
 extern int gm_GameTimeHour;
 
 extern int __cdecl gm_CalcPersonWealth(int);
@@ -21,7 +21,7 @@ extern void __cdecl cm_RequestChangeAttribute(void);
 extern void __cdecl cm_SendCopyEntityData(void*);
 extern unsigned short __cdecl gm_RandomMod(int);
 extern void __cdecl gm_AddTime(void*, int, int, int);
-extern unsigned char g_6a375c;
+extern unsigned char gm_PlayerCount;
 extern char g_7f4ca2[1];
 
 
@@ -38,7 +38,7 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
 	int v;
 	int limit;
 
-	slot = (ENTITY_SLOT*) (g_770b80 + (packedId & 0xffff) * 0x21c);
+	slot = (ENTITY_SLOT*) (gm_EntitySlotTable + (packedId & 0xffff) * 0x21c);
 	if (slot->entity_index.u16 == 0xffff) {
 		return;
 	}
@@ -122,7 +122,7 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
 		other = g_7f4ca2;
 		v = 0;
 		do {
-			if (v >= g_6a375c) {
+			if (v >= gm_PlayerCount) {
 				return;
 			}
 			if ((*other == 6 || *other == 7) && other - 2 != ((char *) slot)) {

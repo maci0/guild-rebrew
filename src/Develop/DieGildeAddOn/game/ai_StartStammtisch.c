@@ -22,7 +22,7 @@ typedef struct Act {
 // SIZE 0xc
 
 extern unsigned char* lpGebaeudeINST;
-extern int g_6643d8[];
+extern int ai_SmallCellSearchSteps[];
 extern int gm_EntityIdField[];
 
 unsigned short __cdecl gm_RandomMod(int n);
@@ -51,7 +51,7 @@ int __cdecl ai_StartStammtisch(int busy, unsigned short* self, int pending, Act*
 	Rec* e;
 	char* r;
 
-	step = g_6643d8[gm_RandomMod(0x10)];
+	step = ai_SmallCellSearchSteps[gm_RandomMod(0x10)];
 	sel = -1;
 	if ((*(int*) ((char*) self + 0x1c8) & 0x2000000) != 0) {
 		return 0;

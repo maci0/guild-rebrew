@@ -5,17 +5,17 @@
 #include <windows.h>
 
 extern char g_7e25a0[];
-extern HWND g_774940;
-extern int g_6acf80;
-extern int g_6acf84;
+extern HWND main_GameWindow;
+extern int main_ScreenWidth;
+extern int main_ScreenHeight;
 
 LRESULT CALLBACK main_WindowProc(HWND, UINT, WPARAM, LPARAM);
 
 #if defined(REBREW_GOLD)
 #define g_7e25a0 ((char*)0x75e760)
-#define g_774940 (*(HWND*)0x6f2588)
-#define g_6acf80 (*(int*)0x62d7d0)
-#define g_6acf84 (*(int*)0x62d7d4)
+#define main_GameWindow (*(HWND*)0x6f2588)
+#define main_ScreenWidth (*(int*)0x62d7d0)
+#define main_ScreenHeight (*(int*)0x62d7d4)
 #define CREATE_WINDOW_PROC ((WNDPROC)0x5317b0)
 #define WINDOW_FULLSCREEN_MODE 3
 #else
@@ -67,21 +67,21 @@ int __cdecl main_CreateWindow(HINSTANCE inst, int unused, int windowed)
 		style = WS_CLIPSIBLINGS | WS_CLIPCHILDREN;
 		ex_style = 0;
 	}
-	g_774940 = CreateWindowExA(ex_style, "Die Gilde", title, style, work.left, work.top, w, h, 0, 0, inst, 0);
-	if (g_774940 == 0) {
+	main_GameWindow = CreateWindowExA(ex_style, "Die Gilde", title, style, work.left, work.top, w, h, 0, 0, inst, 0);
+	if (main_GameWindow == 0) {
 		return 0;
 	}
-	ShowWindow(g_774940, SW_SHOW);
-	UpdateWindow(g_774940);
-	SetFocus(g_774940);
+	ShowWindow(main_GameWindow, SW_SHOW);
+	UpdateWindow(main_GameWindow);
+	SetFocus(main_GameWindow);
 	if (windowed != WINDOW_FULLSCREEN_MODE) {
-		GetClientRect(g_774940, &client);
-		nw = g_6acf80 - client.right + w;
-		nh = g_6acf84 - client.bottom + h;
-		MoveWindow(g_774940, abs(w - nw) / 2, abs(h - nh) / 2, nw, nh, TRUE);
-		SetWindowPos(g_774940, HWND_TOP, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE);
+		GetClientRect(main_GameWindow, &client);
+		nw = main_ScreenWidth - client.right + w;
+		nh = main_ScreenHeight - client.bottom + h;
+		MoveWindow(main_GameWindow, abs(w - nw) / 2, abs(h - nh) / 2, nw, nh, TRUE);
+		SetWindowPos(main_GameWindow, HWND_TOP, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE);
 	} else {
-		SetWindowPos(g_774940, HWND_TOPMOST, 0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN), 0);
+		SetWindowPos(main_GameWindow, HWND_TOPMOST, 0, 0, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN), 0);
 	}
 	return 1;
 }

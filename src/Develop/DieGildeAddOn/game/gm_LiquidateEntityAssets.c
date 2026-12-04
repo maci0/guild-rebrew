@@ -30,8 +30,8 @@ typedef struct
 
 
 extern char* gm_CityEntity;
-extern int g_666028;
-extern int g_66602c;
+extern int gm_ResidenceBuildingMaskLo;
+extern int gm_ResidenceBuildingMaskHi;
 extern int cm_PacketDeltaBase;
 extern char s_6999a8[];
 #include "Develop/client_types.h"
@@ -108,7 +108,7 @@ void __cdecl gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportTe
 		}
 		send = 0;
 		cur = 0;
-		if ((g_666028 & mask) != 0 || (g_66602c & bit) != 0) {
+		if ((gm_ResidenceBuildingMaskLo & mask) != 0 || (gm_ResidenceBuildingMaskHi & bit) != 0) {
 			score = gm_CalculateGebaeudeValue((int) p, (char) p[0x5c]);
 			if (score > best) {
 				if (prev != 0) {

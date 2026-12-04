@@ -25,7 +25,7 @@ typedef struct Race {
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern char g_67e33c[];
+extern char str_AI_Slots[];
 
 unsigned short __cdecl gm_RandomMod(int n);
 HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
@@ -92,7 +92,7 @@ void __cdecl gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, 
 	*(int*) (msg + 0x5c) = dx != 0;
 	*(int*) (msg + 0x60) = dy != 0;
 	n = *(int*) (msg + 0x5c) + *(int*) (msg + 0x60);
-	cm_SendLogAction(g_67e33c);
+	cm_SendLogAction(str_AI_Slots);
 	cm_SendCopyEntityData(msg);
 	cm_RequestMoveCredits(-1, ((Ent*)gm_EntitySlotTable)[*(unsigned short*) (owner->home_building.p + 0x27)].handle, (*(char*)&gm_ActiveTownIndex), 0x1f40);
 	switch (main_GetLanguage()) {
@@ -116,6 +116,6 @@ void __cdecl gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, 
 	h = (BUILDING_RECORD*) owner->home_building.p;
 	he_MessageBoxQuickjump(((Ent*)gm_EntitySlotTable)[h->slot_index.u16].handle, ((Ent*)gm_EntitySlotTable)[h->slot_index.u16].handle, buf, 0, 0x60b, h->entity_id.s32, -1, 0, 0);
 	owner->f_1b8 -= n * 8000;
-	cm_SendTraceEnd(g_67e33c);
+	cm_SendTraceEnd(str_AI_Slots);
 	owner->f_1c8.s32 |= 8;
 }

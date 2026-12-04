@@ -16,13 +16,13 @@ void __cdecl d3_ResetMemoryCountFlags(unsigned int flags)
 	unsigned int i;
 
 	if ((flags & 4) == 0) {
-		for (p = g_1042c38; p != g_1042d00; p = *(char**) (p + 0x1f8)) {
+		for (p = g_1042c38; p != d3_ModelListSentinel; p = *(char**) (p + 0x1f8)) {
 			p[0x2a1] &= 0xfe;
 		}
 	}
 	i = 0;
 	if ((flags & 0x10) == 0) {
-		for (p = g_1042320; p != g_1052a40; p = *(char**) (p + 0x160)) {
+		for (p = g_1042320; p != d3_AnimListSentinel; p = *(char**) (p + 0x160)) {
 			p[0x16a] = 0;
 		}
 	}

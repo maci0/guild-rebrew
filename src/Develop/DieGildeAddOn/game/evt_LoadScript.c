@@ -27,11 +27,11 @@ typedef struct {
 // SIZE 0xc98
 
 extern struct VFS_DIR* vfs_RootDir;
-extern int g_14cb430;
-extern int g_14c93a0[0x800];
+extern int evt_LoadedScriptLen;
+extern int evt_NormalizeDebugOffsets[0x800];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_6791cc;
-extern char g_6790c8[];
+extern int evt_NextScriptId;
+extern char evt_ScriptPath[];
 
 void* __cdecl vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 #include "Develop/Units/Error/error_message.h"
@@ -67,7 +67,7 @@ Script *__cdecl evt_LoadScript(char *name)
 		CloseVfsStream(f);
 		return 0;
 	}
-	g_14cb430 = i;
+	evt_LoadedScriptLen = i;
 	sc = &((Script*)evt_ScriptSlots)[i];
 	tmp = m_alloc(0xfa01, "ect_LoadScript:tmp");
 	out = m_alloc(0xfa01, "ect_LoadScript:output");
@@ -75,21 +75,21 @@ Script *__cdecl evt_LoadScript(char *name)
 	memset(tmp, 0, 0xfa01);
 	vfs_ReadData(tmp, 0xfa00, 1, f);
 	CloseVfsStream(f);
-	len = evt_NormalizeScriptSource(tmp, out, g_14c93a0);
+	len = evt_NormalizeScriptSource(tmp, out, evt_NormalizeDebugOffsets);
 	for (sc->ndebug = 0; sc->ndebug < 0x800; sc->ndebug++) {
-		if (g_14c93a0[sc->ndebug] == -1) {
+		if (evt_NormalizeDebugOffsets[sc->ndebug] == -1) {
 			break;
 		}
 	}
 	sc->debug = (int *) m_alloc(sc->ndebug * 4, "evt:debuginfo");
-	memcpy(sc->debug, g_14c93a0, sc->ndebug * 4);
+	memcpy(sc->debug, evt_NormalizeDebugOffsets, sc->ndebug * 4);
 	sc->src = m_alloc(len + 1, "evt_LoadScript:sc->SourceCode");
 	sc->srclen = len + 1;
 	sc->f114 = 0;
 	sc->f110 = 0;
 	sc->fc28 = 0;
 	strcpy(sc->src, out);
-	strcpy(sc->name, name + strlen(g_6790c8));
+	strcpy(sc->name, name + strlen(evt_ScriptPath));
 	memset(sc->vars, 0, sizeof(sc->vars));
 	if (tmp != 0) {
 		m_FreeTracked(tmp);
@@ -102,7 +102,7 @@ Script *__cdecl evt_LoadScript(char *name)
 	sc->f104 = evt_ActiveContextId;
 	sc->fc60 = 0;
 	sc->fc5c = 0;
-	sc->id = g_6791cc;
-	g_6791cc++;
+	sc->id = evt_NextScriptId;
+	evt_NextScriptId++;
 	return sc;
 }

@@ -40,8 +40,8 @@ typedef struct {
 
 extern unsigned char gm_ActiveTownIndex;
 extern char gm_TownTable[];
-extern int g_7e43a0;
-extern int g_7e43a4;
+extern int gm_TownWeatherChance;
+extern int gm_SnowProbability;
 extern int g_7e4530;
 extern int g_7e4534;
 extern int d3_RainEffect;
@@ -49,20 +49,20 @@ extern int d3_SnowEffect;
 extern int d3_SkyLayers[6];
 extern int g_7e4468;
 extern int g_7e446c;
-extern int g_7e4380;
+extern int d3_LastDaylightTimelinePos;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_7746fc;
+extern char d3_DaylightLampStage;
 extern Slot_1043340 g_1043340[64];
 extern Tabs_7e43a8 gm_HourlyWeatherSlots;
-extern float g_6a2640;
-extern float g_6a2644;
-extern float g_6a2648;
-extern float g_6a268c;
-extern float g_6a2690;
-extern float g_6a2694;
-extern float g_6a28f0;
-extern float g_6a28f4;
-extern float g_6a28f8;
+extern float d3_SkyLayer0ParamU;
+extern float d3_SkyLayer0ParamV;
+extern float d3_SkyLayer0ParamBlend;
+extern float d3_SkyLayer1ParamU;
+extern float d3_SkyLayer1ParamV;
+extern float d3_SkyLayer1ParamBlend;
+extern float d3_SkyLayer2ParamU;
+extern float d3_SkyLayer2ParamV;
+extern float d3_SkyLayer2ParamBlend;
 
 void __cdecl gm_PackGameTime(int*, char*);
 unsigned short __cdecl gm_RandomMod(int);
@@ -99,11 +99,11 @@ void __cdecl gm_UpdateWeatherAndSky(void* now, int flag)
 
 	gm_PackGameTime(now, buf);
 	mode = gm_QuerySeason(now);
-	g_7e43a0 = ((int*) (gm_TownTable + 0x108))[gm_ActiveTownIndex * 189 + mode];
-	g_7e43a4 = ((int*) (gm_TownTable + 0x118))[gm_ActiveTownIndex * 189 + mode];
+	gm_TownWeatherChance = ((int*) (gm_TownTable + 0x108))[gm_ActiveTownIndex * 189 + mode];
+	gm_SnowProbability = ((int*) (gm_TownTable + 0x118))[gm_ActiveTownIndex * 189 + mode];
 	if (flag != 0) {
 		if (mode == 3) {
-			g_7e4530 = (gm_RandomMod(100) < g_7e43a0 / 2) + 1;
+			g_7e4530 = (gm_RandomMod(100) < gm_TownWeatherChance / 2) + 1;
 		} else {
 			g_7e4530 = 0;
 		}
@@ -111,8 +111,8 @@ void __cdecl gm_UpdateWeatherAndSky(void* now, int flag)
 			gm_HourlyWeatherSlots.a[i] = 0;
 		}
 		for (i = 0; i < 24; i++) {
-			if (gm_RandomMod(100) < g_7e43a0) {
-				gm_HourlyWeatherSlots.a[i] = gm_RandomMod(g_7e43a0 * 10);
+			if (gm_RandomMod(100) < gm_TownWeatherChance) {
+				gm_HourlyWeatherSlots.a[i] = gm_RandomMod(gm_TownWeatherChance * 10);
 			}
 			if (gm_HourlyWeatherSlots.a[i] > 700) {
 				gm_HourlyWeatherSlots.a[i] = (gm_HourlyWeatherSlots.a[i] & 1) + 999;
@@ -171,27 +171,27 @@ void __cdecl gm_UpdateWeatherAndSky(void* now, int flag)
 		}
 		d3_SetRainEffectOptions((int*) d3_RainEffect, 1, 0, 0);
 	}
-	if (g_6b89c0 == 0) {
-		g_6b89c0 = (int) d3_CreateSky(-0.95f, -0.2f, 600.0f);
+	if (d3_ActiveSky == 0) {
+		d3_ActiveSky = (int) d3_CreateSky(-0.95f, -0.2f, 600.0f);
 	}
 	for (i = 0; i < 6; i++) {
 		if (d3_SkyLayers[i] != 0) {
-			d3_RemoveSkyLayer(g_6b89c0, d3_SkyLayers[i]);
+			d3_RemoveSkyLayer(d3_ActiveSky, d3_SkyLayers[i]);
 			d3_SkyLayers[i] = 0;
 		}
 	}
 	*(int*) &col = 0xff;
 	col.b = 0;
-	d3_SkyLayers[0] = d3_CreateSkyLayer(g_6b89c0, 0, (int) "Sky_Schoen_01", col, g_6a2640, 0, g_6a2644, g_6a2648);
-	d3_SetSkyLayerScrollSpeed(g_6b89c0, d3_SkyLayers[0], 0);
+	d3_SkyLayers[0] = d3_CreateSkyLayer(d3_ActiveSky, 0, (int) "Sky_Schoen_01", col, d3_SkyLayer0ParamU, 0, d3_SkyLayer0ParamV, d3_SkyLayer0ParamBlend);
+	d3_SetSkyLayerScrollSpeed(d3_ActiveSky, d3_SkyLayers[0], 0);
 	*(int*) &col = 0;
 	col.b = 0;
-	d3_SkyLayers[1] = d3_CreateSkyLayer(g_6b89c0, 0, (int) "Sky_Schoen_02", col, g_6a268c, 0, g_6a2690, g_6a2694);
-	d3_SetSkyLayerScrollSpeed(g_6b89c0, d3_SkyLayers[1], 0);
+	d3_SkyLayers[1] = d3_CreateSkyLayer(d3_ActiveSky, 0, (int) "Sky_Schoen_02", col, d3_SkyLayer1ParamU, 0, d3_SkyLayer1ParamV, d3_SkyLayer1ParamBlend);
+	d3_SetSkyLayerScrollSpeed(d3_ActiveSky, d3_SkyLayers[1], 0);
 	*(int*) &col = 0;
 	col.b = 0;
-	d3_SkyLayers[2] = d3_CreateSkyLayer(g_6b89c0, 0, (int) "sky_dunkel_01", col, g_6a28f0, 0, g_6a28f4, g_6a28f8);
-	d3_SetSkyLayerScrollSpeed(g_6b89c0, d3_SkyLayers[2], 0);
+	d3_SkyLayers[2] = d3_CreateSkyLayer(d3_ActiveSky, 0, (int) "sky_dunkel_01", col, d3_SkyLayer2ParamU, 0, d3_SkyLayer2ParamV, d3_SkyLayer2ParamBlend);
+	d3_SetSkyLayerScrollSpeed(d3_ActiveSky, d3_SkyLayers[2], 0);
 	player = d3_CurrentContextIndex;
 	for (i = 0; i < 64; i++) {
 		if (((D3_CONTEXT_SLOT*) g_1043340)[i].f2c != 0) {
@@ -200,8 +200,8 @@ void __cdecl gm_UpdateWeatherAndSky(void* now, int flag)
 		}
 	}
 	d3_SelectSceneContext(player, 1);
-	g_7e4380 = -100;
-	g_7746fc = 0;
+	d3_LastDaylightTimelinePos = -100;
+	d3_DaylightLampStage = 0;
 	d3_UpdateDaylightPhase(now);
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)

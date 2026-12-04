@@ -1,14 +1,14 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_file_obj.h"
+#ifndef REBREW_GOLD
 extern char* d2_FileObjTable;
+#endif
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_ScreenHeight;
-extern int g_1040494;
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/Error/error_message.h"
-extern short g_00fb9070;
-extern short g_00fb9072;
+extern short d2_ScreenHeight;
+extern short d2_ViewportWidth;
 int __cdecl d2_AllocGuiElement(void);
 void* __cdecl gfx_CreateSurface(int* desc, int mode);
 void __cdecl d2_ClearSurface(void* surf);
@@ -54,8 +54,8 @@ int __cdecl d2_CreateValueGauge(int x, int y, int barLength, int value, int maxV
 		if (surfW <= f1) {
 			surfW = f1;
 		}
-		*(short*) ((char*) &g_00f8f080[id] + 0x14) = surfW;
-		*(short*) ((char*) &g_00f8f080[id] + 0x16) = (barLength + p0->f_52 * 2);
+		*(short*) ((char*) &d2_Controls[id] + 0x14) = surfW;
+		*(short*) ((char*) &d2_Controls[id] + 0x16) = (barLength + p0->f_52 * 2);
 	} else if (flags & 2) {
 		segs = barLength / p1->f_50;
 		if (barLength % p1->f_50 != 0) {
@@ -69,50 +69,50 @@ int __cdecl d2_CreateValueGauge(int x, int y, int barLength, int value, int maxV
 		if (surfH <= f1) {
 			surfH = f1;
 		}
-		*(short*) ((char*) &g_00f8f080[id] + 0x14) = (barLength + p0->f_50 * 2);
-		*(short*) ((char*) &g_00f8f080[id] + 0x16) = surfH;
+		*(short*) ((char*) &d2_Controls[id] + 0x14) = (barLength + p0->f_50 * 2);
+		*(short*) ((char*) &d2_Controls[id] + 0x16) = surfH;
 	}
-	*(int*) ((char*) &g_00f8f080[id] + 0x18) = 0x45;
-	*(int*) ((char*) &g_00f8f080[id] + 0x4c) = 1;
-	*(short*) ((char*) &g_00f8f080[id] + 0x10) = x;
-	*(short*) ((char*) &g_00f8f080[id] + 0x12) = y;
-	*(int*) ((char*) &g_00f8f080[id] + 0x08) = 0;
-	*(int*) ((char*) &g_00f8f080[id] + 0x7c) = value;
-	*(int*) ((char*) &g_00f8f080[id] + 0x84) = maxValue;
-	*(int*) ((char*) &g_00f8f080[id] + 0x88) = flags;
-	*(int*) ((char*) &g_00f8f080[id] + 0x80) = value;
-	*(int*) ((char*) &g_00f8f080[id] + 0x8c) = barLength;
-	*(int*) ((char*) &g_00f8f080[id] + 0x90) = maxValue / 2;
-	*(int*) ((char*) &g_00f8f080[id] + 0x94) = resourceId;
-	*(int*) ((char*) &g_00f8f080[id] + 0x2e4) = 1;
-	*(short*) ((char*) &g_00f8f080[id] + 0x22) = 0;
-	*(short*) ((char*) &g_00f8f080[id] + 0x24) = g_00fb9070;
-	*(short*) ((char*) &g_00f8f080[id] + 0x1e) = 0;
-	*(short*) ((char*) &g_00f8f080[id] + 0x20) = g_00fb9072;
+	*(int*) ((char*) &d2_Controls[id] + 0x18) = 0x45;
+	*(int*) ((char*) &d2_Controls[id] + 0x4c) = 1;
+	*(short*) ((char*) &d2_Controls[id] + 0x10) = x;
+	*(short*) ((char*) &d2_Controls[id] + 0x12) = y;
+	*(int*) ((char*) &d2_Controls[id] + 0x08) = 0;
+	*(int*) ((char*) &d2_Controls[id] + 0x7c) = value;
+	*(int*) ((char*) &d2_Controls[id] + 0x84) = maxValue;
+	*(int*) ((char*) &d2_Controls[id] + 0x88) = flags;
+	*(int*) ((char*) &d2_Controls[id] + 0x80) = value;
+	*(int*) ((char*) &d2_Controls[id] + 0x8c) = barLength;
+	*(int*) ((char*) &d2_Controls[id] + 0x90) = maxValue / 2;
+	*(int*) ((char*) &d2_Controls[id] + 0x94) = resourceId;
+	*(int*) ((char*) &d2_Controls[id] + 0x2e4) = 1;
+	*(short*) ((char*) &d2_Controls[id] + 0x22) = 0;
+	*(short*) ((char*) &d2_Controls[id] + 0x24) = d2_ScreenHeight;
+	*(short*) ((char*) &d2_Controls[id] + 0x1e) = 0;
+	*(short*) ((char*) &d2_Controls[id] + 0x20) = d2_ViewportWidth;
 	memset(desc, 0, sizeof(desc));
 	desc[1] = surfW * 3;
 	desc[2] = surfH * 3;
-	*(void**) ((char*) &g_00f8f080[id] + 0x98) = gfx_CreateSurface(desc, 0xb);
-	if (*(void**) ((char*) &g_00f8f080[id] + 0x98) == 0) {
+	*(void**) ((char*) &d2_Controls[id] + 0x98) = gfx_CreateSurface(desc, 0xb);
+	if (*(void**) ((char*) &d2_Controls[id] + 0x98) == 0) {
 		ReportClientMessage((char*) 0x5fe83c);
 		return -1;
 	}
 	res = d2_GetResourceData(resourceId);
-	*(void**) ((char*) &g_00f8f080[id] + 0x0c) = res;
-	d2_ClearSurface(*(void**) ((char*) &g_00f8f080[id] + 0x98));
-	d2_LockSurface(*(void**) ((char*) &g_00f8f080[id] + 0x98));
+	*(void**) ((char*) &d2_Controls[id] + 0x0c) = res;
+	d2_ClearSurface(*(void**) ((char*) &d2_Controls[id] + 0x98));
+	d2_LockSurface(*(void**) ((char*) &d2_Controls[id] + 0x98));
 	for (i = 0; i < segs; i++) {
 		if (flags & 2) {
-			d2_DrawShapeFrame(p1->f_50 * i, 0, *(void**) ((char*) &g_00f8f080[id] + 0x98), res, 2);
-			d2_DrawShapeFrame(p1->f_50 * i, p1->f_52, *(void**) ((char*) &g_00f8f080[id] + 0x98), res, 1);
-			d2_DrawShapeFrame(p1->f_50 * i, p1->f_52 * 2, *(void**) ((char*) &g_00f8f080[id] + 0x98), res, 4);
+			d2_DrawShapeFrame(p1->f_50 * i, 0, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 2);
+			d2_DrawShapeFrame(p1->f_50 * i, p1->f_52, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 1);
+			d2_DrawShapeFrame(p1->f_50 * i, p1->f_52 * 2, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 4);
 		} else if (flags & 1) {
-			d2_DrawShapeFrame(0, p1->f_52 * i, *(void**) ((char*) &g_00f8f080[id] + 0x98), res, 2);
-			d2_DrawShapeFrame(p1->f_50, p1->f_52 * i, *(void**) ((char*) &g_00f8f080[id] + 0x98), res, 1);
-			d2_DrawShapeFrame(p1->f_50 * 2, p1->f_52 * i, *(void**) ((char*) &g_00f8f080[id] + 0x98), res, 4);
+			d2_DrawShapeFrame(0, p1->f_52 * i, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 2);
+			d2_DrawShapeFrame(p1->f_50, p1->f_52 * i, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 1);
+			d2_DrawShapeFrame(p1->f_50 * 2, p1->f_52 * i, *(void**) ((char*) &d2_Controls[id] + 0x98), res, 4);
 		}
 	}
-	d3_UnlockSurfaceHandle(*(void**) ((char*) &g_00f8f080[id] + 0x98));
+	d3_UnlockSurfaceHandle(*(void**) ((char*) &d2_Controls[id] + 0x98));
 	return id;
 #else
 	int id;
@@ -165,7 +165,7 @@ int __cdecl d2_CreateValueGauge(int x, int y, int barLength, int value, int maxV
 	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_top)) = 0;
 	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_bottom)) = d2_ScreenHeight;
 	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_left)) = 0;
-	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_right)) = g_1040494;
+	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_right)) = d2_ViewportWidth;
 	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].data)) = (int) d2_GetResourceData(resourceId);
 	return id;
 #endif

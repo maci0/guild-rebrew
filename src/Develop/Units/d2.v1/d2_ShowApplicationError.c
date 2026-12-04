@@ -2,8 +2,8 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char g_6aca54[];
-extern char g_6aca2c[];
+extern char str_Gesetze_Antrag_Fehler[];
+extern char str_CEingabefehler_Quick_and_Dirty[];
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
 void __cdecl d2_SetForm(int, int);
@@ -17,14 +17,14 @@ void __cdecl d2_ShowApplicationError(char* text)
 {
 	int h;
 
-	h = d2_LoadForm(0, 0, g_6aca54);
+	h = d2_LoadForm(0, 0, str_Gesetze_Antrag_Fehler);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	if (text != 0) {
 		io_AppendText(text);
 	}
 	else {
-		io_AppendText(g_6aca2c);
+		io_AppendText(str_CEingabefehler_Quick_and_Dirty);
 	}
 	do {
 		if (io_RightButtonReleased != 0) {

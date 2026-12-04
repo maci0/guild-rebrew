@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/Units/Error/error_message.h"
 
-extern char g_675328[];
+extern char str_ch_SetVisible_invalid_character[];
 char __cdecl d3_SetSubtreeVisible(void* model, int visible);
 char __cdecl d3_SetObjectVisible(void* model, int visible);
 void __cdecl d3_UpdateObjectLighting(int model);
@@ -61,6 +61,6 @@ void __cdecl ch_SetVisible(char* e, int on)
 		ch_Updatelowpoly(e);
 		return;
 	}
-	ReportClientMessage(g_675328);
+	ReportClientMessage(str_ch_SetVisible_invalid_character);
 }
 #endif

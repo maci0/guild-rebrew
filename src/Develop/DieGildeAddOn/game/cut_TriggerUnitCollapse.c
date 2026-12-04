@@ -21,7 +21,7 @@ int __cdecl cut_TriggerUnitCollapse(char* e)
 		o = ch_CreateQueuedAction(*(char**) (e + 0x184), d3_SpawnBlutlacheEffect, 0x12, 0x36, 1);
 		*(blk19*) (o + 0xf0) = str_bewegung_zu_boden_sinken;
 		*(int*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x220) = 0;
-		g_772f44 = 1;
+		cut_DuelFinishedFlag = 1;
 		return 1;
 	}
 	return 0;

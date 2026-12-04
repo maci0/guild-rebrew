@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_6b23a4;
-extern int g_6b25b0;
+extern int crt_CtypeTablePtr;
+extern int crt_MbCurMax;
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -141,8 +141,8 @@ int __cdecl gm_LoadCityIniData(char* name, int idx)
 			if (k >= 0x10) {
 				break;
 			}
-			while (*&g_6b25b0 > 1 ? _isctype(*tok, 8)
-			    : (*(*(unsigned char**) (int) &g_6b23a4 + *tok * 2) & 8)) {
+			while (*&crt_MbCurMax > 1 ? _isctype(*tok, 8)
+			    : (*(*(unsigned char**) (int) &crt_CtypeTablePtr + *tok * 2) & 8)) {
 				tok++;
 			}
 			((unsigned short*) (p + 0x2ac))[k] = gm_FindObjektPrototypeByName((tok + 3));
@@ -160,8 +160,8 @@ int __cdecl gm_LoadCityIniData(char* name, int idx)
 			if (k >= 0x10) {
 				break;
 			}
-			while (*&g_6b25b0 > 1 ? _isctype(*tok, 8)
-			    : (*(*(unsigned char**) (int) &g_6b23a4 + *tok * 2) & 8)) {
+			while (*&crt_MbCurMax > 1 ? _isctype(*tok, 8)
+			    : (*(*(unsigned char**) (int) &crt_CtypeTablePtr + *tok * 2) & 8)) {
 				tok++;
 			}
 			((unsigned short*) (p + 0x2cc))[k] = gm_FindObjektPrototypeByName((tok + 3));

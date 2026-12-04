@@ -1,9 +1,9 @@
-extern char* g_6b7fd8;
+extern char* err_TraceStackBase;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* g_6b7fd4;
-extern char g_679e54[];
-extern char* g_679e2c;
-extern char* g_679e30;
+extern char* err_TraceStackEnd;
+extern char str_tr_startup[];
+extern char* err_TraceGuardHeadStr;
+extern char* err_TraceGuardTailStr;
 char* __cdecl m_alloc(int size, char* tag);
 char* __cdecl strncpy(char* dst, const char* src, unsigned int n);
 
@@ -22,15 +22,15 @@ int __cdecl tr_AllocTraceBuffer(unsigned short count)
 	if (count == 0) {
 		return -1;
 	}
-	if (g_6b7fd8 != 0) {
+	if (err_TraceStackBase != 0) {
 		return -2;
 	}
-	g_6b7fd8 = m_alloc(count * 0x84, g_679e54);
-	if (g_6b7fd8 == 0) {
+	err_TraceStackBase = m_alloc(count * 0x84, str_tr_startup);
+	if (err_TraceStackBase == 0) {
 		return -3;
 	}
-	g_6b7fd0 = g_6b7fd8;
-	g_6b7fd4 = g_6b7fd8 + count * 0x84;
+	err_TraceStackTop = err_TraceStackBase;
+	err_TraceStackEnd = err_TraceStackBase + count * 0x84;
 	len = 0x84;
 	d = tmpl;
 	__asm {
@@ -50,9 +50,9 @@ int __cdecl tr_AllocTraceBuffer(unsigned short count)
 		add ecx, ebx
 		rep stosb
 	}
-	strncpy(tmpl, g_679e2c, 0xd);
-	strncpy(tmpl + 0x74, g_679e30, 0xd);
-	for (p = g_6b7fd0; p < g_6b7fd4; p += 0x84) {
+	strncpy(tmpl, err_TraceGuardHeadStr, 0xd);
+	strncpy(tmpl + 0x74, err_TraceGuardTailStr, 0xd);
+	for (p = err_TraceStackTop; p < err_TraceStackEnd; p += 0x84) {
 		len2 = 0x84;
 		s = tmpl;
 		__asm {

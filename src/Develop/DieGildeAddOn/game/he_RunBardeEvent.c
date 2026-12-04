@@ -2,9 +2,8 @@
 #include "Develop/DieGildeAddOn/game/bard_event.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_SlotTableKindView[];
-extern char g_6b8010[];
 extern char str_empty[];
-extern char g_67d444[];
+extern char str_fmt_i[];
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -96,8 +95,8 @@ void __cdecl he_RunBardeEvent(char* obj)
 			if (e == 0 || e->f_0 != 0x68427244) {
 				((HE_ACTION_RECORD*) obj)->f_b4.s32 = -1;
 				x = gm_GetBardEventEntry(((HE_ACTION_RECORD*) obj)->f_ac.u16);
-				sprintf(buf, (char*) &g_67d444, x->f_8);
-				t = *(int*) &g_6b8010;
+				sprintf(buf, (char*) &str_fmt_i, x->f_8);
+				t = *(int*) &d3_CurrentContextIndex;
 				d3_SelectSceneContext(0, 1);
 				q = evt_LoadGfxScript("SpecialEvents\\barde\\barde_create.esc");
 				if (q != 0) {

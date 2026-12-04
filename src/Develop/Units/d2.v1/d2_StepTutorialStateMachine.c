@@ -3,7 +3,7 @@
 #include "Develop/Units/d3/d3_object.h"
 extern int *d2_TutorialState;
 extern int tp_d2_ActiveHudSlot;
-extern int g_774a18;
+extern int d2_TutorialPaused;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_empty[];
 
@@ -50,7 +50,7 @@ int __cdecl d2_StepTutorialStateMachine(void)
 		d2_HideTutorialPrompt();
 		d2_UpdateTutorialArrow(2);
 	}
-	if (g_774a18 == 0) {
+	if (d2_TutorialPaused == 0) {
 		return 0;
 	}
 	d2_UpdateTutorialProgress();
@@ -221,7 +221,7 @@ label7:
 		}
 		if (((unsigned int) gm_GameTicks) > *(int *)(d2_TutorialState[6] + 0x44) + d2_TutorialState[3]) {
 			d3_EndCameraAndUiMode();
-			d2_DialogCloseRequested = g_774650 - g_774658;
+			d2_DialogCloseRequested = main_FrameLoopDepth - main_BaseFrameLoopDepth;
 			d2_TutorialState[0] = 0xb;
 			d2_TutorialState[1] = 0xb;
 			d2_TutorialState[3] = ((unsigned int) gm_GameTicks);
@@ -253,7 +253,7 @@ label7:
 		}
 		if (((unsigned int) gm_GameTicks) > *(int *)(d2_TutorialState[6] + 0x30) + d2_TutorialState[3]) {
 			d3_EndCameraAndUiMode();
-			d2_DialogCloseRequested = g_774650 - g_774658;
+			d2_DialogCloseRequested = main_FrameLoopDepth - main_BaseFrameLoopDepth;
 			d2_TutorialState[0] = 0xc;
 			d2_TutorialState[1] = 0xc;
 			d2_TutorialState[3] = ((unsigned int) gm_GameTicks);

@@ -21,15 +21,13 @@ typedef struct {
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_6a99e8;
-extern int g_774668;
-extern char g_6a2574[4];
+extern int d2_SceneTooltipFormId;
+extern int d3_CameraPanActive;
+extern char cut_CameraUpdateEnabled[4];
 extern char g_14cf70f;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d3/d3_object.h"
-extern float g_774694;
-extern int g_1040494;
-extern int d2_ScreenHeight;
+extern float d3_CameraPitchFraction;
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
 void __cdecl io_SetMouseCursorPos(int a, int b);
@@ -40,17 +38,17 @@ int __cdecl d3_UpdateCameraController(void)
 	ENTITY_TABLE_ENTRY* p;
 
 	if (((View*)d3_ActiveCamera) != 0 && tb_TimerPaused == 0) {
-		if (d3_SelectionBoxActive == 0 && g_6a99e8 == -1) {
-			if (g_14ce8e8 == 0) {
-				g_774668 = d3_PanCameraFromInput();
+		if (d3_SelectionBoxActive == 0 && d2_SceneTooltipFormId == -1) {
+			if (io_MiddleButtonHeld == 0) {
+				d3_CameraPanActive = d3_PanCameraFromInput();
 			}
 			if (!(main_LoopFlags & 0x8000)) {
 				d3_UpdateCameraFromMouse();
 			}
-			if (g_6a2574[0] != 0 && g_14cf70f == 0) {
+			if (cut_CameraUpdateEnabled[0] != 0 && g_14cf70f == 0) {
 				d3_AdjustCameraHeight();
 			}
-			if (g_774668 != 0 && g_774650 == g_774658 && (*(int*)&d2_VisitedBuilding) == 0 && (*(int*)&d2_InteriorBuilding) == 0) {
+			if (d3_CameraPanActive != 0 && main_FrameLoopDepth == main_BaseFrameLoopDepth && (*(int*)&d2_VisitedBuilding) == 0 && (*(int*)&d2_InteriorBuilding) == 0) {
 				p = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((char*) (((Rec *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])));
 				if (p != 0) {
 					p->f_8c.s32 = ((View*)d3_ActiveCamera)->x;
@@ -59,7 +57,7 @@ int __cdecl d3_UpdateCameraController(void)
 					p->f_9c = ((View*)d3_ActiveCamera)->rx;
 					p->f_a0 = ((View*)d3_ActiveCamera)->ry;
 					p->f_a4 = ((View*)d3_ActiveCamera)->rz;
-					p->f_88.s32 = (*(int*)&g_774694);
+					p->f_88.s32 = (*(int*)&d3_CameraPitchFraction);
 				}
 			}
 			(*(int*)d3_CameraTargetRotation) = ((View*)d3_ActiveCamera)->rx;
@@ -69,10 +67,10 @@ int __cdecl d3_UpdateCameraController(void)
 			(*(int*)&d3_SavedCameraPosY) = ((View*)d3_ActiveCamera)->y;
 			(*(int*)&d3_SavedCameraPosZ) = ((View*)d3_ActiveCamera)->z;
 		}
-		return g_774668;
+		return d3_CameraPanActive;
 	}
-	g_774668 = 0;
-	if (g_6772c4 == 0) {
+	d3_CameraPanActive = 0;
+	if (CursorOsBypass == 0) {
 #if defined(REBREW_GOLD)
 		int r;
 		int cx;
@@ -80,18 +78,18 @@ int __cdecl d3_UpdateCameraController(void)
 		r = *(short*) 0xfb9072;
 		cx = io_ActiveCursorX;
 		b = *(short*) 0xfb9070;
-		g_6b5c80 = 0;
+		io_MouseLeftBound = 0;
 		d2_MouseTopBoundary = 0;
 		d2_MouseRightBoundary = r - 8;
 		d2_MouseBottomBoundary = b;
-		g_6772c4 = 1;
+		CursorOsBypass = 1;
 		io_SetMouseCursorPos(cx, cx);
 #else
-		g_6b5c80 = 0;
+		io_MouseLeftBound = 0;
 		d2_MouseTopBoundary = 0;
-		d2_MouseRightBoundary = g_1040494 - 8;
+		d2_MouseRightBoundary = d2_ViewportWidth - 8;
 		d2_MouseBottomBoundary = d2_ScreenHeight;
-		g_6772c4 = 1;
+		CursorOsBypass = 1;
 		io_SetMouseCursorPos(io_ActiveCursorX, io_ActiveCursorX);
 #endif
 	}

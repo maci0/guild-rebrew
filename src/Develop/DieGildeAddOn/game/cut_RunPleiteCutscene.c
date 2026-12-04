@@ -119,7 +119,7 @@ void __cdecl cut_RunPleiteCutscene(void* arg)
 	cut_StartTick = 0;
 	if ((flags & 8) != 0) {
 		obj->health.c = 0;
-		g_774954 = 1;
+		main_ExitGameLoopFlag = 1;
 		main_ExitToFrameHandler(g_5438c0);
 	} else {
 		gm_LiquidateEntityAssets(obj, f.big, 0);

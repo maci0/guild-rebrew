@@ -15,7 +15,7 @@ __declspec(dllimport) void* __stdcall GetProcAddress(void*, const char*);
 __declspec(dllimport) int __stdcall FreeLibrary(void*);
 
 extern unsigned char gm_ClientModeFlags;		/* 0x007747b0 */
-extern int g_7e2500;			/* 0x007e2500 */
+extern int nt_ServerDllHandle;			/* 0x007e2500 */
 extern int main_LoopFlags;			/* 0x007e46ac */
 extern char* g_14ac5cc;			/* 0x014ac5cc */
 extern char* g_14ac5d0;			/* 0x014ac5d0 */
@@ -23,16 +23,16 @@ extern int g_14ac5d4;			/* 0x014ac5d4 */
 extern int g_14a54d4;			/* 0x014a54d4 */
 extern int g_14a54d0;			/* 0x014a54d0 */
 extern char* g_14ac630;			/* 0x014ac630 */
-extern int g_7747e0;			/* 0x007747e0 */
-extern unsigned char g_77670a;		/* 0x0077670a */
+extern int main_NetworkModeGateFlag;			/* 0x007747e0 */
+extern unsigned char io_OptDifficultyLevel;		/* 0x0077670a */
 extern int gm_DifficultyLevel;			/* 0x007747b4 */
-extern int g_7e4314;			/* 0x007e4314 */
+extern int gm_CachedSeasonIndex;			/* 0x007e4314 */
 extern int nt_ServerPort;			/* 0x007e2510 */
 extern int d2_SuppressOverlay;			/* 0x007725c8 */
-extern int g_774958;			/* 0x00774958 */
-extern int g_774954;			/* 0x00774954 */
-extern int g_77497c;			/* 0x0077497c */
-extern int g_774950;			/* 0x00774950 */
+extern int main_QuitAppFlag;			/* 0x00774958 */
+extern int main_ExitGameLoopFlag;			/* 0x00774954 */
+extern int gm_GameSessionRunning;			/* 0x0077497c */
+extern int gm_TurnTickCounter;			/* 0x00774950 */
 extern unsigned int main_PlayerTurnIndex;
 #include "Develop/DieGildeAddOn/game/game_player.h"		/* 0x00774970 */
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -40,49 +40,49 @@ extern unsigned int main_PlayerTurnIndex;
 extern unsigned char nt_NetSyncFlags;		/* 0x0077494c */
 extern unsigned char ls_SaveSlotIndex;		/* 0x00773de8 */
 extern unsigned char gm_ActiveTownIndex;		/* 0x00773d75 */
-extern int g_6a342c;			/* 0x006a342c */
-extern int g_6a3764;			/* 0x006a3764 */
-extern int g_6a3768;			/* 0x006a3768 */
-extern int g_6a376c;			/* 0x006a376c */
-extern int g_6a3770;			/* 0x006a3770 */
+extern int main_MultiplayerSyncGateFlag;			/* 0x006a342c */
+extern int d3_ViewportLeft_2;			/* 0x006a3764 */
+extern int d3_ViewportTop_2;			/* 0x006a3768 */
+extern int d3_ViewportRight_2;			/* 0x006a376c */
+extern int d3_ViewportBottom_2;			/* 0x006a3770 */
 extern int d2_ScreenHeight;			/* 0x01040490 */
-extern int g_1040494;			/* 0x01040494 */
+extern int d2_ViewportWidth;			/* 0x01040494 */
 extern int d3_ProjectionDist;			/* 0x010432a4 */
 extern int d3_ViewportZFar;			/* 0x010421a0 */
 extern int d3_ViewportZNear;			/* 0x010529c8 */
-extern int g_7747f8;			/* 0x007747f8 */
-extern int g_7747fc;			/* 0x007747fc */
+extern int gm_BonusStartEnabled;			/* 0x007747f8 */
+extern int main_PostInitMenuFlag;			/* 0x007747fc */
 extern int g_7f3a30;			/* 0x007f3a30 */
 extern int g_7f3a34;			/* 0x007f3a34 */
-extern int g_774670;			/* 0x00774670 */
-extern int g_774960;			/* 0x00774960 */
-extern int g_fb5744;			/* 0x00fb5744 */
-extern int g_68a9dc;			/* 0x0068a9dc */
-extern int g_7e1d40;			/* 0x007e1d40 */
+extern int d2_SceneOverlayModalCount;			/* 0x00774670 */
+extern int main_RoundEndRequested;			/* 0x00774960 */
+extern int ai_LastTurnTimestamp;			/* 0x00fb5744 */
+extern int cm_SessionQuitEntityId;			/* 0x0068a9dc */
+extern int d2_LoadingScreenFormId;			/* 0x007e1d40 */
 
-extern char g_7e1be0[];			/* 0x007e1be0 */
-extern char g_68d714[];			/* 0x0068d714 */
-extern char g_6a44f4[];			/* 0x006a44f4 */
+extern char nt_ServerDllPath[];			/* 0x007e1be0 */
+extern char str_misc_Messagebox_NONE_PERGA[];			/* 0x0068d714 */
+extern char str_Init[];			/* 0x006a44f4 */
 extern char nt_LocalSessionInfo[];			/* 0x007e2520 */
-extern char g_6a3778[];			/* 0x006a3778 */
-extern char g_6a44e8[];			/* 0x006a44e8 */
-extern char g_7e1d00[];			/* 0x007e1d00 */
-extern char g_6a44c8[];			/* 0x006a44c8 */
-extern char g_6a3448[];			/* 0x006a3448 */
-extern char g_6a44a8[];			/* 0x006a44a8 */
-extern char g_6750e8[];			/* 0x006750e8 */
-extern char g_6790b0[];			/* 0x006790b0 */
-extern char g_67d940[];			/* 0x0067d940 */
-extern char g_6a4498[];			/* 0x006a4498 */
-extern char g_6a4470[];			/* 0x006a4470 */
-extern char g_6a448c[];			/* 0x006a448c */
+extern char main_CitiesDataPath[];			/* 0x006a3778 */
+extern char str_s_s_cty[];			/* 0x006a44e8 */
+extern char d2_SelectedPlayerName[];			/* 0x007e1d00 */
+extern char str_s_gamedata_saves_autosave_sav[];			/* 0x006a44c8 */
+extern char main_GfxPath[];			/* 0x006a3448 */
+extern char str_s_gamedata_saves_autosave_bak[];			/* 0x006a44a8 */
+extern char str_rb[];			/* 0x006750e8 */
+extern char str_wb[];			/* 0x006790b0 */
+extern char str_tmp[];			/* 0x0067d940 */
+extern char str_s_standard_scr[];			/* 0x006a4498 */
+extern char str_Gamedata_Saves_Autosave_SAV[];			/* 0x006a4470 */
+extern char str_Autosave[];			/* 0x006a448c */
 extern char str_empty[];			/* 0x006b5c60 */
-extern char g_6a4420[];			/* 0x006a4420 */
-extern char g_6a43d0[];			/* 0x006a43d0 */
+extern char str_player_left_terminated[];			/* 0x006a4420 */
+extern char str_network_error_terminated[];			/* 0x006a43d0 */
 extern char g_7e254a[];			/* 0x007e254a */
-extern char g_7e21a0[];			/* 0x007e21a0 */
-extern char g_7e2000[];			/* 0x007e2000 */
-extern char g_6a33dc[];			/* 0x006a33dc */
+extern char ls_NetworkSavePath[];			/* 0x007e21a0 */
+extern char nt_IniHostName[];			/* 0x007e2000 */
+extern char str_AUTOSAVE[];			/* 0x006a33dc */
 extern char gm_GameTime[];			/* 0x007f4c00 */
 
 void __cdecl srv_InitBuildingTypeTable(void);
@@ -215,7 +215,7 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 	if ((gm_ClientModeFlags & 1) && (skipBuildingInit == 0)) {
 		srv_InitBuildingTypeTable();
 	}
-	g_7e2500 = 0;
+	nt_ServerDllHandle = 0;
 	if (gm_ClientModeFlags & 4) {
 		h = -1;
 		hst_SetHistoryScrollModeFlag(0);
@@ -232,48 +232,48 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 						Sleep(1000);
 					}
 				} while (r != 0);
-				g_774958 = 0;
-				g_774954 = 1;
+				main_QuitAppFlag = 0;
+				main_ExitGameLoopFlag = 1;
 				return;
 			}
-			g_7e2500 = (int) LoadLibraryA(g_7e1be0);
-			if (g_7e2500 == 0) {
+			nt_ServerDllHandle = (int) LoadLibraryA(nt_ServerDllPath);
+			if (nt_ServerDllHandle == 0) {
 				main_LoopFlags = 0x66087;
 				d2_ShowModalMessageBox(g_14ac5cc, 0x100);
-				g_774958 = 0;
-				g_774954 = 1;
+				main_QuitAppFlag = 0;
+				main_ExitGameLoopFlag = 1;
 				return;
 			}
-			h = d2_LoadForm(0, 0, g_68d714);
+			h = d2_LoadForm(0, 0, str_misc_Messagebox_NONE_PERGA);
 			d2_CenterDialogWindows(h);
 			io_AppendText((char*) (0x3ff6));
 			main_RunFrameLoop(0, 0x24087);
-			proc = GetProcAddress((void*) g_7e2500, g_6a44f4);
+			proc = GetProcAddress((void*) nt_ServerDllHandle, str_Init);
 			if (proc == 0) {
-				FreeLibrary((void*) g_7e2500);
-				g_7e2500 = 0;
+				FreeLibrary((void*) nt_ServerDllHandle);
+				nt_ServerDllHandle = 0;
 				main_LoopFlags = 0x66087;
 				d2_DestroyForm(h);
 				d2_ShowModalMessageBox(g_14ac5cc, 0x100);
-				g_774958 = 0;
-				g_774954 = 1;
+				main_QuitAppFlag = 0;
+				main_ExitGameLoopFlag = 1;
 				return;
 			}
 			if (((int (__cdecl*) (int)) proc)((int) nt_LocalSessionInfo) == 0) {
-				FreeLibrary((void*) g_7e2500);
-				g_7e2500 = 0;
+				FreeLibrary((void*) nt_ServerDllHandle);
+				nt_ServerDllHandle = 0;
 				main_LoopFlags = 0x66087;
 				d2_DestroyForm(h);
 				d2_ShowModalMessageBox(g_14ac5cc, 0x100);
-				g_774958 = 0;
-				g_774954 = 1;
+				main_QuitAppFlag = 0;
+				main_ExitGameLoopFlag = 1;
 				return;
 			}
 			Sleep(0x9c4);
 			nt_InitBroadcastSocket(0x3039);
-			g_77497c = 1;
+			gm_GameSessionRunning = 1;
 		}
-		nt_ConnectTcp((int) g_7e2000, nt_ServerPort);
+		nt_ConnectTcp((int) nt_IniHostName, nt_ServerPort);
 		d2_DestroyForm(h);
 	} else {
 		nt_ConnectTcp(0, 0);
@@ -289,8 +289,8 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 				d2_RenderAndPresentFrame();
 				Sleep(1000);
 			}
-			g_774958 = 0;
-			g_774954 = 1;
+			main_QuitAppFlag = 0;
+			main_ExitGameLoopFlag = 1;
 			return;
 		}
 	}
@@ -298,19 +298,19 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 	if (gm_ClientModeFlags & 0x44) {
 		d2_SuppressOverlay = 0;
 		if (d2_RunNetLobbySetup() != 0) {
-			if (g_7e2500 != 0) {
+			if (nt_ServerDllHandle != 0) {
 				Sleep(1000);
-				FreeLibrary((void*) g_7e2500);
-				g_7e2500 = 0;
+				FreeLibrary((void*) nt_ServerDllHandle);
+				nt_ServerDllHandle = 0;
 			}
-			g_774958 = 0;
-			g_774954 = 1;
+			main_QuitAppFlag = 0;
+			main_ExitGameLoopFlag = 1;
 			return;
 		}
 	}
 	d2_SuppressOverlay = 1;
 	d2_ShowLoadingScreen();
-	d2_SetForm(g_7e1d40, 1);
+	d2_SetForm(d2_LoadingScreenFormId, 1);
 	if (gm_ClientModeFlags & 4) {
 		n = g_14ac5d4;
 	} else {
@@ -320,13 +320,13 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 	main_PumpWindowMessages();
 	d2_SetProgressPercent(g_14a54d0, 5);
 	gm_InitGameSession();
-	if ((gm_ClientModeFlags & 1) && (g_7747e0 != 0)) {
+	if ((gm_ClientModeFlags & 1) && (main_NetworkModeGateFlag != 0)) {
 		gm_CreateSetupFamily();
 	}
 	d2_SetProgressPercent(0, 10);
 	if (gm_ClientModeFlags & 0x41) {
 		if (!(gm_ClientModeFlags & 4)) {
-			sprintf(name, g_6a44e8, g_6a3778, g_7e1d00);
+			sprintf(name, str_s_s_cty, main_CitiesDataPath, d2_SelectedPlayerName);
 			if (ls_LoadSavegame(name, 2) == 0) {
 				main_ShutdownEngine();
 				return;
@@ -337,7 +337,7 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 			gm_RestockTownMarket(gm_ActiveTownIndex);
 			d2_SetProgressPercent(0, 100);
 			d2_SetProgressPercent(0, 100);
-			if (g_7747f8 != 0) {
+			if (gm_BonusStartEnabled != 0) {
 				gm_InitStartingBuildingsAndWorkers();
 			}
 		} else {
@@ -350,7 +350,7 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 			if (gm_ClientModeFlags & 0x40) {
 				ls_LoadNetworkGame(g_7e254a);
 			} else {
-				ls_StartNetworkGame(g_7e21a0);
+				ls_StartNetworkGame(ls_NetworkSavePath);
 			}
 			gm_DifficultyLevel = 2;
 		}
@@ -362,19 +362,19 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 			main_FadeOutToBlack();
 			return;
 		}
-		ls_LoadNetworkGame(g_7e21a0);
+		ls_LoadNetworkGame(ls_NetworkSavePath);
 	} else if (gm_ClientModeFlags & 2) {
-		gm_DifficultyLevel = g_77670a;
-		if (ls_LoadSavegame(g_7e21a0, 1) == 0) {
+		gm_DifficultyLevel = io_OptDifficultyLevel;
+		if (ls_LoadSavegame(ls_NetworkSavePath, 1) == 0) {
 			main_LoopFlags = 0x46086;
 			d2_ShowModalMessageBox(g_14ac630, 0);
-			g_774954 = 1;
+			main_ExitGameLoopFlag = 1;
 			gm_ShutdownGameRuntime();
 			main_FadeOutToBlack();
 			return;
 		}
 		gm_UpdateDaylightSchedule(gm_GameTime);
-		g_7e4314 = gm_QuerySeason(gm_GameTime);
+		gm_CachedSeasonIndex = gm_QuerySeason(gm_GameTime);
 	}
 	init_AllocateKind0bSceneSlot();
 	if (gm_ClientModeFlags & 1) {
@@ -385,7 +385,7 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 			while (cm_GetCommandStatus(x) == 0) {
 				cm_StepCommandQueue();
 			}
-			if (g_7747fc != 0) {
+			if (main_PostInitMenuFlag != 0) {
 				n = 750000;
 			} else {
 				n = (5 - gm_DifficultyLevel) * 250;
@@ -417,16 +417,16 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 		d2_InitDefaultBookmarks();
 	}
 	gm_ApplyGameSettings();
-	d3_SetViewport((g_6a376c - g_6a3764),
-	    (g_6a3770 - g_6a3768), g_6a3764,
-	    g_6a3768, d3_ViewportZNear, d3_ViewportZFar, d3_ProjectionDist,
-	    g_1040494, d2_ScreenHeight);
+	d3_SetViewport((d3_ViewportRight_2 - d3_ViewportLeft_2),
+	    (d3_ViewportBottom_2 - d3_ViewportTop_2), d3_ViewportLeft_2,
+	    d3_ViewportTop_2, d3_ViewportZNear, d3_ViewportZFar, d3_ProjectionDist,
+	    d2_ViewportWidth, d2_ScreenHeight);
 	if (gm_ClientModeFlags & 2) {
 		gm_UpdateWeatherAndSky(gm_GameTime, 0);
 		if (g_7f3a30 != -1) {
 			base = (void*) gm_SearchTable67(g_7f3a30);
 			x = gm_FindRecordById(g_7f3a34);
-			g_774670 = 2;
+			d2_SceneOverlayModalCount = 2;
 			if ((base != 0) && (x != 0)) {
 				init_LoadObjektScene(*(unsigned short*) x);
 				c = *(int*) (x + 2);
@@ -438,7 +438,7 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 		}
 	}
 	for (;;) {
-		if ((gm_LocalPlayerSlot >= 0x300) || (g_774954 != 0)) {
+		if ((gm_LocalPlayerSlot >= 0x300) || (main_ExitGameLoopFlag != 0)) {
 			break;
 		}
 		if (*(char*) ((gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA2) == 6) {
@@ -460,7 +460,7 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 		if (main_RunFrameLoop((void*) LOOP_FRAME_CALLBACK, 0x20007) == 0) {
 			break;
 		}
-		if (g_774950 >= 0x320) {
+		if (gm_TurnTickCounter >= 0x320) {
 			break;
 		}
 		(*(int *)&main_PlayerTurnIndex) = 0;
@@ -484,7 +484,7 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 			}
 		}
 		for (;;) {
-			if ((gm_LocalPlayerSlot >= 0x300) || (g_774954 != 0)) {
+			if ((gm_LocalPlayerSlot >= 0x300) || (main_ExitGameLoopFlag != 0)) {
 				break;
 			}
 			if (*(char*) ((gm_LocalPlayerSlot & 0xffff) * 0x21c +
@@ -533,19 +533,19 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 				cm_StepCommandQueue();
 			}
 		}
-		if ((!(gm_ClientModeFlags & 0x42)) && (g_6a342c != 0) &&
-		    (g_774954 == 0) && (!(gm_ClientModeFlags & 0x80))) {
+		if ((!(gm_ClientModeFlags & 0x42)) && (main_MultiplayerSyncGateFlag != 0) &&
+		    (main_ExitGameLoopFlag == 0) && (!(gm_ClientModeFlags & 0x80))) {
 			ls_SaveSlotIndex = 0;
 			if (!(gm_ClientModeFlags & 4)) {
-				sprintf(name, g_6a44c8, g_6a3448);
-				fp = _wfopen(name, g_6750e8);
+				sprintf(name, str_s_gamedata_saves_autosave_sav, main_GfxPath);
+				fp = _wfopen(name, str_rb);
 				if (fp != 0) {
-					sprintf(path, g_6a44a8, g_6a3448);
+					sprintf(path, str_s_gamedata_saves_autosave_bak, main_GfxPath);
 					fseek(fp, 0, 2);
 					n = fcn_0064e30c(fp);
 					fseek(fp, 0, 0);
-					base = m_alloc(n, g_67d940);
-					c = _wfopen(path, g_6790b0);
+					base = m_alloc(n, str_tmp);
+					c = _wfopen(path, str_wb);
 					if (base != 0) {
 						if (c != 0) {
 							fread(base, n, 1, fp);
@@ -557,16 +557,16 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 					}
 					fclose(fp);
 				}
-				sprintf(name, g_6a4498, g_6a3778);
+				sprintf(name, str_s_standard_scr, main_CitiesDataPath);
 				ls_LoadSavePreview(name);
-				ls_SaveGame(g_6a4470, g_6a448c, 1);
+				ls_SaveGame(str_Gamedata_Saves_Autosave_SAV, str_Autosave, 1);
 			} else {
 				if (gm_ClientModeFlags & 0x10) {
 					memset(buf, 0, 0x7c);
-					((HE_MESSAGE_HEADER*) buf)->f_4.s32 = *(int*) g_6a33dc;
+					((HE_MESSAGE_HEADER*) buf)->f_4.s32 = *(int*) str_AUTOSAVE;
 					buf[0] = 0;
-					((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (g_6a33dc + 4);
-					buf[0xc] = g_6a33dc[8];
+					((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (str_AUTOSAVE + 4);
+					buf[0xc] = str_AUTOSAVE[8];
 					x = cm_RequestSysMessage(15, buf);
 					while (cm_GetCommandStatus(x) == 0) {
 						cm_StepCommandQueue();
@@ -575,10 +575,10 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 			}
 		}
 		d2_ToggleActionPopupBar(gm_LocalPlayerSlot & 0xffff);
-		g_fb5744 = 0;
-		g_774960 = 0;
+		ai_LastTurnTimestamp = 0;
+		main_RoundEndRequested = 0;
 		d2_RunWorldHudLoop();
-		if (g_774954 != 0) {
+		if (main_ExitGameLoopFlag != 0) {
 			goto l_inc;
 		}
 		tb_SetCallbackPaused((void*) LOOP_PAUSE_CALLBACK, 1);
@@ -596,10 +596,10 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 			}
 		}
 		d2_RunRoundSummaryDialog();
-		if (g_774954 != 0) {
+		if (main_ExitGameLoopFlag != 0) {
 			goto l_inc;
 		}
-		if (g_774958 != 0) {
+		if (main_QuitAppFlag != 0) {
 			goto l_inc;
 		}
 		gm_ClientModeFlags &= 0xbd;
@@ -608,7 +608,7 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 l_inc:
 		(*(int *)&main_PlayerTurnIndex) += 1;
 l_gate:
-		if (g_774954 != 0) {
+		if (main_ExitGameLoopFlag != 0) {
 			goto l_step;
 		}
 		if (nt_ClientSocket == -1) {
@@ -667,20 +667,20 @@ l_gate:
 		}
 		gm_RunRoundUpdate();
 l_step:
-		g_774950 += 1;
-		if (g_774954 == 0) {
+		gm_TurnTickCounter += 1;
+		if (main_ExitGameLoopFlag == 0) {
 			continue;
 		}
 		break;
 	}
 	if (gm_ClientModeFlags & 4) {
-		if (g_68a9dc != -1) {
-			if (g_68a9dc !=
+		if (cm_SessionQuitEntityId != -1) {
+			if (cm_SessionQuitEntityId !=
 			    *(int*) ((gm_LocalPlayerSlot & 0xffff) * 0x21c + ADDR_7F4CA4)) {
-				d2_ShowModalMessageBox(g_6a4420, 0);
+				d2_ShowModalMessageBox(str_player_left_terminated, 0);
 			}
 		} else {
-			d2_ShowModalMessageBox(g_6a43d0, 0);
+			d2_ShowModalMessageBox(str_network_error_terminated, 0);
 		}
 	}
 	if (gm_ClientModeFlags & 0x80) {

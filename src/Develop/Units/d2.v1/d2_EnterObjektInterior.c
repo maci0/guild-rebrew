@@ -15,7 +15,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern unsigned int g_6a2520;
+extern unsigned int d3_LastSceneScriptTick;
 void __cdecl init_LoadObjektScene(int);
 void __cdecl d3_SelectSceneContext(int, int);
 void __cdecl d3_InitUniverse(int);
@@ -54,12 +54,12 @@ void __cdecl d2_EnterObjektInterior(void* objMessage)
 	save10 = *&d3_CurrentContextIndex;
 	*(void**) &sv_SelectedBuilding = objMessage;
 	*&evt_ActiveContextId = *(int*) ((char*) objMessage + 2);
-	g_675310 = *(int*) ((char*) objMessage + 2);
-	g_774658 = g_774650 + 1;
+	ch_RenderSectorId = *(int*) ((char*) objMessage + 2);
+	main_BaseFrameLoopDepth = main_FrameLoopDepth + 1;
 	save[0] = *(int*) &d3_SavedCameraPos;
 	save[1] = *(int*) &d3_SavedCameraPosY;
 	save[2] = *(int*) &d3_SavedCameraPosZ;
-	g_6a2520 = 0;
+	d3_LastSceneScriptTick = 0;
 	save[4] = *(int*) &d3_CameraTargetRotation;
 	save[5] = *(int*) &d3_CameraTargetRotY;
 	save[6] = *(int*) &d3_CameraTargetRotZ;
@@ -171,9 +171,9 @@ void __cdecl d2_EnterObjektInterior(void* objMessage)
 	*(void**) &sv_SelectedBuilding = 0;
 	*(unsigned short*) (*(int*) &d2_InteriorBuilding + 0x29) = 0xfd;
 	*&evt_ActiveContextId = 0;
-	g_67530c = *(int*) (*(int*) &d2_InteriorBuilding + 1);
-	g_675310 = *(int*) ((char*) gm_QueryEntities(*(int*) (*(int*) &d2_InteriorBuilding + 0x5d), 2, 6, 0, 0xfd) + 2);
-	g_774658 = g_774650;
+	ch_RenderSceneId = *(int*) (*(int*) &d2_InteriorBuilding + 1);
+	ch_RenderSectorId = *(int*) ((char*) gm_QueryEntities(*(int*) (*(int*) &d2_InteriorBuilding + 0x5d), 2, 6, 0, 0xfd) + 2);
+	main_BaseFrameLoopDepth = main_FrameLoopDepth;
 	d3_CameraVerticalStep = saved68c;
 	*(int*) &d3_SavedCameraPos = save[0];
 	*(int*) &d3_SavedCameraPosY = save[1];

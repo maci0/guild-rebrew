@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern char g_6ab4b8[];
+extern char str_NACHRICHTEN_FRIEDHOF_11[];
 
 
 unsigned short __cdecl gm_RandomMod(int);
@@ -21,5 +21,5 @@ void __cdecl he_NotifyHeimsuchung(void* subject, void* recipient, void* target)
 		    ((ENTITY_SLOT*) subject)->entity_index.u16, (void*) ((ENTITY_SLOT*) subject)->entity_index.u16, (int) target);
 		break;
 	}
-	he_PostEntityMessage(*(int*) ((char*) recipient + 4), -1, io_MessageFormatBuf, 1, 0x5fb, g_6ab4b8);
+	he_PostEntityMessage(*(int*) ((char*) recipient + 4), -1, io_MessageFormatBuf, 1, 0x5fb, str_NACHRICHTEN_FRIEDHOF_11);
 }

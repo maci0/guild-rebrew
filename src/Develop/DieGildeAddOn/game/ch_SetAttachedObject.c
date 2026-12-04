@@ -4,7 +4,7 @@ void __cdecl d3_DestroyObject(void*);
 char* __cdecl d3_SpawnModelObject(int, float*, float*, int);
 void __cdecl d3_UpdateObjectLighting(char*);
 void __cdecl d3_AttachObjectBone(char*, char*);
-extern int g_633444;
+extern int d3_CurrentContextIndex;
 /* ADDRESS: GOLD 0x00406c60 */
 void __cdecl ch_SetAttachedObject(char* owner, int selector, int id)
 {
@@ -17,7 +17,7 @@ void __cdecl ch_SetAttachedObject(char* owner, int selector, int id)
     else if (selector == 2) slot = (char**) (owner + 0x64);
     else if (selector == 3) slot = (char**) (owner + 0x6c);
     if (id) {
-        previous = g_633444;
+        previous = d3_CurrentContextIndex;
         d3_SelectSceneContext(d3_GetSceneContextIndex(*(char**) (owner + 0x88)), 1);
         if (*slot) {
             d3_DestroyObject(*slot);
@@ -39,7 +39,7 @@ void __cdecl ch_SetAttachedObject(char* owner, int selector, int id)
         d3_SelectSceneContext(previous, 1);
         return;
     }
-    previous = g_633444;
+    previous = d3_CurrentContextIndex;
     d3_SelectSceneContext(d3_GetSceneContextIndex(*(char**) (owner + 0x88)), 1);
     if (*slot) {
         d3_DestroyObject(*slot);

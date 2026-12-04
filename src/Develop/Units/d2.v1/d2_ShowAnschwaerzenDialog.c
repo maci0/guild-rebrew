@@ -13,7 +13,7 @@
 extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char g_6ac494[];
+extern char str_misc_perga_rolle[];
 
 int __cdecl d2_CheckActionBlocker(void*, int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
@@ -77,7 +77,7 @@ void __cdecl d2_ShowAnschwaerzenDialog(int selected_obj)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	dlg = d2_LoadForm(0, 0, g_6ac494);
+	dlg = d2_LoadForm(0, 0, str_misc_perga_rolle);
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);

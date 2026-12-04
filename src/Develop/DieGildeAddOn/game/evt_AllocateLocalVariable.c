@@ -1,5 +1,5 @@
-extern char g_67921c[];
-extern char g_67920c[];
+extern char str_Too_many_locals[];
+extern char str_Stack_Overflow[];
 #include <string.h>
 
 void __cdecl evt_LogScriptError(char* obj, int level, char* msg);
@@ -24,7 +24,7 @@ char* __cdecl evt_AllocateLocalVariable(char* obj, int mode, int size, char* nam
 			goto found;
 		i++; slot++;
 	} while (i < 8);
-	evt_LogScriptError(obj, *(int*) (obj + 0x118) - 1, (char*) &g_67921c);
+	evt_LogScriptError(obj, *(int*) (obj + 0x118) - 1, (char*) &str_Too_many_locals);
 	goto done;
 found:
 	if (mode == 1) {
@@ -52,7 +52,7 @@ found:
 	sz = sz * size + 0x30;
 	*(int*) (obj + 0xc38) += sz;
 	if (*(unsigned int*) (obj + 0xc38) > *(unsigned int*) (obj + 0xc34) + 0x400) {
-		evt_LogScriptError(obj, *(int*) (obj + 0x118), (char*) &g_67920c);
+		evt_LogScriptError(obj, *(int*) (obj + 0x118), (char*) &str_Stack_Overflow);
 		evt_RequestScriptExit(obj);
 	}
 	*(char**) (*(char**) (obj + 0xc28) + 0x10 + i * 4) = rec;

@@ -12,13 +12,27 @@ typedef struct
 } D2_WIN_IMAGE_ENT;
 // SIZE 0x2f4
 
-extern GOLD_GUI_WINDOW g_00f8f120[];
-extern GuiEnt* g_00f8f080;
-extern short g_00fb9070;
-extern short g_00fb9072;
+#ifdef REBREW_GOLD
+extern GOLD_GUI_WINDOW d2_Windows[];
+#endif
+#ifdef REBREW_GOLD
+extern GuiEnt* d2_Controls;
+#endif
+#ifdef REBREW_GOLD
+extern short d2_ScreenHeight;
+#endif
+#ifdef REBREW_GOLD
+extern short d2_ViewportWidth;
+#endif
+#ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
+#endif
+#ifndef REBREW_GOLD
 extern int d2_ScreenHeight;
-extern int g_1040494;
+#endif
+#ifndef REBREW_GOLD
+extern int d2_ViewportWidth;
+#endif
 extern char s_67d420[];
 
 void __cdecl d2_ReorderControlInWindow(int, GuiWin*);
@@ -33,7 +47,7 @@ int __cdecl d2_AddWindowImage(int x, int y, int image, int window_id, int contex
     GOLD_GUI_WINDOW* window;
     int element;
 
-    window = &g_00f8f120[window_id];
+    window = &d2_Windows[window_id];
     if (window->active == 0) {
         return -1;
     }
@@ -45,18 +59,18 @@ int __cdecl d2_AddWindowImage(int x, int y, int image, int window_id, int contex
     element = window->list[window->count];
     if (element != -1) {
         d2_ReorderControlInWindow(element, (void*) window);
-        g_00f8f080[element].parent = (void*) window;
-        g_00f8f080[element].f22 = 0;
-        g_00f8f080[element].f24 = g_00fb9070;
-        g_00f8f080[element].f1e = 0;
-        g_00f8f080[element].f20 = g_00fb9072;
-        g_00f8f080[element].f40 = g_00f8f080[window->id].f40;
-        *(int*)((char*)&g_00f8f080[element] + 0x38) = *(int*)((char*)&g_00f8f080[window->id] + 0x38);
+        d2_Controls[element].parent = (void*) window;
+        d2_Controls[element].f22 = 0;
+        d2_Controls[element].f24 = d2_ScreenHeight;
+        d2_Controls[element].f1e = 0;
+        d2_Controls[element].f20 = d2_ViewportWidth;
+        d2_Controls[element].f40 = d2_Controls[window->id].f40;
+        *(int*)((char*)&d2_Controls[element] + 0x38) = *(int*)((char*)&d2_Controls[window->id] + 0x38);
         d2_SetElementScale(element, context);
         window->count++;
         d2_GetWindowBorderSize((void*) window, &x, &window_id);
-        if ((short)y + g_00f8f080[element].f16 > *(int*)((char*)window + 0x244)) {
-            *(int*)((char*)window + 0x244) = (short)y + x * 2 + g_00f8f080[element].f16;
+        if ((short)y + d2_Controls[element].f16 > *(int*)((char*)window + 0x244)) {
+            *(int*)((char*)window + 0x244) = (short)y + x * 2 + d2_Controls[element].f16;
         }
     }
     return element;
@@ -85,7 +99,7 @@ int __cdecl d2_AddWindowImage(int x, int y, int resourceId, int win, int scaleTy
 		(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_top) = 0;
 		(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_bottom) = d2_ScreenHeight;
 		(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_left) = 0;
-		(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_right) = g_1040494;
+		(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_right) = d2_ViewportWidth;
 		(*&((D2_CONTROL_TL*)d2_Controls)[id].value_050) = (*&((D2_CONTROL_TL*)d2_Controls)[w->slot].value_050);
 		(*&((D2_CONTROL_TL*)d2_Controls)[id].value_048) = (*&((D2_CONTROL_TL*)d2_Controls)[w->slot].value_048);
 		d2_SetElementScale(id, scaleType);

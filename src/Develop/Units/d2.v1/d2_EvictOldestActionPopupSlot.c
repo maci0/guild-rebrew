@@ -2,7 +2,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 extern pos14_7f4c00 gm_GameTime;
-extern D2_ACTION_POPUP_SLOT g_77e8c0[16];
+extern D2_ACTION_POPUP_SLOT d2_ActionPopupSlots[16];
 
 int __cdecl gm_CompareGameTime(pos14_7f4c00*, pos14_7f4c00*);
 void __cdecl he_FreeAction(char*);
@@ -21,7 +21,7 @@ unsigned int __cdecl d2_EvictOldestActionPopupSlot(void)
 	pos = gm_GameTime;
 	found = 0;
 	foundi = -1;
-	for (i = 0, r = g_77e8c0; (int) r < (int) (g_77e8c0 + 16); r++, i++) {
+	for (i = 0, r = d2_ActionPopupSlots; (int) r < (int) (d2_ActionPopupSlots + 16); r++, i++) {
 		if (r->p != 0 && r->h != -1) {
 			if (gm_CompareGameTime((pos14_7f4c00*) (r->p + 0x44), &pos) < 0) {
 				p = r->p;

@@ -18,13 +18,13 @@
 #include <string.h>
 
 void* d3_Direct3DDevice8 = 0;
-extern unsigned char g_6b8001;
-extern int g_14ce7ac;
+extern unsigned char d3_AnisotropicFilterEnabled;
+extern int d3d_CapsMaxAnisotropy;
 extern unsigned char d3_RenderAmbientOnly;
-extern unsigned char g_6b7ffb;
-extern unsigned char g_6b7ffc;
-extern unsigned char g_6b7ffd;
-extern unsigned char g_6b7fff;
+extern unsigned char d3_AdditiveBlendActive;
+extern unsigned char d3_AlphaTestActive;
+extern unsigned char d3_ScenePassFogActive;
+extern unsigned char d3_SphereEnvMapActive;
 extern char d3_RenderQualityFlags[];
 
 #pragma optimize("y", off)
@@ -50,11 +50,11 @@ void __cdecl d3_ResetRenderStates(unsigned char* flags)
     ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x30, 1);
     ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x8c, 3);
     ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x19, 5);
-    if ((flags != 0 && (*flags & 2) != 0) || g_6b8001 != 0) {
+    if ((flags != 0 && (*flags & 2) != 0) || d3_AnisotropicFilterEnabled != 0) {
         ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 0x10, 2);
         ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 0x12, 2);
         ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 0x11, 3);
-        ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 0x15, g_14ce7ac);
+        ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 0x15, d3d_CapsMaxAnisotropy);
     }
     else {
         ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 0x10, 2);
@@ -62,7 +62,7 @@ void __cdecl d3_ResetRenderStates(unsigned char* flags)
         ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 0x11, 2);
     }
     if (flags != 0)
-        g_6b8001 = ((*flags >> 1) & 1);
+        d3_AnisotropicFilterEnabled = ((*flags >> 1) & 1);
     ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 4, 3);
     ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 5, 2);
     ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 6, 0);
@@ -76,10 +76,10 @@ void __cdecl d3_ResetRenderStates(unsigned char* flags)
     ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 0xb, 0);
     ((D3D_DEVICE_VIEW*) d3_Direct3DDevice8)->vtbl->SetTextureStageState((d3_Direct3DDevice8), 0, 0x18, 0);
     d3_RenderAmbientOnly = 0;
-    g_6b7ffb = 0;
-    g_6b7ffc = 0;
-    g_6b7ffd = 0;
-    g_6b7fff = 0;
+    d3_AdditiveBlendActive = 0;
+    d3_AlphaTestActive = 0;
+    d3_ScenePassFogActive = 0;
+    d3_SphereEnvMapActive = 0;
     m[0] = 0.5f;
     m[1] = 0.0f;
     m[2] = 0.0f;

@@ -5,8 +5,8 @@
 extern void* vfs_RootDir;
 extern unsigned char g_6339e4;
 extern char* d3_ActiveScene;
-extern char g_1041d80[];
-extern char* g_6338c4;
+extern char d3_CurrentLightingPreset[];
+extern char* d3_MegaCamera;
 extern char* d3_CurrentFloor;
 extern char* g_fc52f0;
 void* __cdecl vfs_Tfopen(const char*, const char*, void*);
@@ -104,12 +104,12 @@ char __cdecl d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRE
 		 * and never reads it back. */
 		index = 7;
 		for (index = 0; index < 7; index++) {
-			*(float*) (g_1041d80 + index * 0x60) = d3_SceneAmbientColor.x;
-			*(float*) (g_1041d80 + index * 0x60 + 4) = d3_SceneAmbientColor.y;
-			*(float*) (g_1041d80 + index * 0x60 + 8) = d3_SceneAmbientColor.z;
-			*(int*) (g_1041d80 + index * 0x60 + 0xc) = 0;
-			*(int*) (g_1041d80 + index * 0x60 + 0x10) = 0;
-			*(int*) (g_1041d80 + index * 0x60 + 0x14) = 0;
+			*(float*) (d3_CurrentLightingPreset + index * 0x60) = d3_SceneAmbientColor.x;
+			*(float*) (d3_CurrentLightingPreset + index * 0x60 + 4) = d3_SceneAmbientColor.y;
+			*(float*) (d3_CurrentLightingPreset + index * 0x60 + 8) = d3_SceneAmbientColor.z;
+			*(int*) (d3_CurrentLightingPreset + index * 0x60 + 0xc) = 0;
+			*(int*) (d3_CurrentLightingPreset + index * 0x60 + 0x10) = 0;
+			*(int*) (d3_CurrentLightingPreset + index * 0x60 + 0x14) = 0;
 		}
 		if (version >= 0x3a6c00a2) {
 			rows = d3_GetScenePresetCount(version);
@@ -117,15 +117,15 @@ char __cdecl d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRE
 			if (rows > 0) {
 				do {
 					vfs_ReadVec3(s, &vec);
-					*(float*) (g_1041d80 + index * 0x60) = vec.x;
-					*(float*) (g_1041d80 + index * 0x60 + 4) = vec.y;
-					*(float*) (g_1041d80 + index * 0x60 + 8) = vec.z;
+					*(float*) (d3_CurrentLightingPreset + index * 0x60) = vec.x;
+					*(float*) (d3_CurrentLightingPreset + index * 0x60 + 4) = vec.y;
+					*(float*) (d3_CurrentLightingPreset + index * 0x60 + 8) = vec.z;
 					if (version >= 0x3a6c00b3) {
 						if (version >= 0x3a6c00b5) {
 							vfs_ReadVec3(s, &vec);
-							*(float*) (g_1041d80 + index * 0x60 + 0xc) = vec.x;
-							*(float*) (g_1041d80 + index * 0x60 + 0x10) = vec.y;
-							*(float*) (g_1041d80 + index * 0x60 + 0x14) = vec.z;
+							*(float*) (d3_CurrentLightingPreset + index * 0x60 + 0xc) = vec.x;
+							*(float*) (d3_CurrentLightingPreset + index * 0x60 + 0x10) = vec.y;
+							*(float*) (d3_CurrentLightingPreset + index * 0x60 + 0x14) = vec.z;
 						}
 						/* count is the per-row entry counter and later the
 						 * object count read after the geometry block. */
@@ -133,10 +133,10 @@ char __cdecl d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRE
 						do {
 							vfs_ReadDword(s, &color);
 							vfs_ReadDword(s, &discarded);
-							*(int*) (g_1041d80 + 0x18 + (count + index * 8) * 12) = color;
-							*(float*) (g_1041d80 + 0x1c + (count + index * 8) * 12) = discarded;
+							*(int*) (d3_CurrentLightingPreset + 0x18 + (count + index * 8) * 12) = color;
+							*(float*) (d3_CurrentLightingPreset + 0x1c + (count + index * 8) * 12) = discarded;
 							vfs_ReadDword(s, &discarded);
-							*(float*) (g_1041d80 + 0x20 + (count + index * 8) * 12) = discarded;
+							*(float*) (d3_CurrentLightingPreset + 0x20 + (count + index * 8) * 12) = discarded;
 							count = count + 1;
 						} while (count < 6);
 					}
@@ -144,8 +144,8 @@ char __cdecl d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRE
 				} while (index < rows);
 			}
 		}
-		if (g_6338c4 != 0) {
-			d3_DisposeObject(g_6338c4);
+		if (d3_MegaCamera != 0) {
+			d3_DisposeObject(d3_MegaCamera);
 		}
 		vfs_ReadDword(s, &count);
 		index = 0;
@@ -165,7 +165,7 @@ char __cdecl d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRE
 		obj = g_fc52f0;
 		while (obj != d3_SceneRootSentinel) {
 			if (*(int*) (obj + 0x218) == 3 && _strcmpi(name, obj) == 0) {
-				g_6338c4 = obj;
+				d3_MegaCamera = obj;
 				if ((obj[0x211] & 1) != 0) {
 					d3_SetNodePosition(obj, (int*) (obj + 0x5c));
 					d3_SetObjectRotation(obj, (int*) (obj + 0x90));

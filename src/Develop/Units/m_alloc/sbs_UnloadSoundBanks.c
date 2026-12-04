@@ -25,7 +25,7 @@ int __cdecl sbs_UnloadSoundBanks(char* name)
 					}
 					*(int*) (sbs_BankManager + 0x34) -= *(int*) (e + 0x100);
 					m_FreeTracked(e);
-					g_6b7d6c++;
+					sbs_BankCount++;
 					break;
 				}
 				prev = e;
@@ -36,7 +36,7 @@ int __cdecl sbs_UnloadSoundBanks(char* name)
 				next = *(char**) (e + 0x104);
 				*(int*) (sbs_BankManager + 0x34) -= *(int*) (e + 0x100);
 				m_FreeTracked(e);
-				g_6b7d6c++;
+				sbs_BankCount++;
 				e = next;
 			}
 		}

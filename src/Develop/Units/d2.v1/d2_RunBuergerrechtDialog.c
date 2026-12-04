@@ -22,7 +22,7 @@ extern pos14_7f4c00 gm_GameTime;
 extern unsigned char gm_ActiveTownIndex;
 extern trade_868080 gm_CityDisplayNames[];
 extern unsigned char gm_PlayerCount;
-extern char g_6aae78[];
+extern char str_Locations_Rathaus_Buergerrecht[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
@@ -68,7 +68,7 @@ void __cdecl d2_RunBuergerrechtDialog(char* p)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	h = d2_LoadForm(0, 0, g_6aae78);
+	h = d2_LoadForm(0, 0, str_Locations_Rathaus_Buergerrecht);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);

@@ -19,19 +19,17 @@ typedef GuiEnt D2_TEXT_ENTRY;
 typedef short D2_TEXT_COORD;
 
 #include "gold_window.h"
-extern GOLD_GUI_WINDOW g_00f8f120[];
-extern short g_00f8f084;
-extern short g_005fe73c;
+extern GOLD_GUI_WINDOW d2_Windows[];
 extern char s_5fe7ac[];
 
 int __cdecl d2_AllocGuiElement(void);
 int __cdecl d2_CalcTextWidth(char* text, int font);
 void __cdecl d2_ReorderControlInWindow(int id, GuiWin* parent);
 
-#define d2_TEXT_WINDOWS ((D2_TEXT_WINDOW*) g_00f8f120)
-#define d2_TEXT_ENTRIES g_00f8f080
+#define d2_TEXT_WINDOWS ((D2_TEXT_WINDOW*) d2_Windows)
+#define d2_TEXT_ENTRIES d2_Controls
 #define d2_TEXT_ERROR s_5fe7ac
-#define d2_TEXT_DEFAULT_FONT g_005fe73c
+#define d2_TEXT_DEFAULT_FONT d2_DefaultFontId
 #define d2_TEXT_TAG "d2:ShowTxt"
 #define d2_TEXT_ALLOCATE_INDEX d2_AllocGuiElement
 #define d2_TEXT_MEASURE d2_CalcTextWidth
@@ -77,7 +75,7 @@ typedef int D2_TEXT_COORD;
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern int d2_DefaultFont;
-extern char g_67d5bc[];
+extern char str_d2_ShowTxt[];
 extern char s_67d420[];
 
 int __cdecl d2_AllocateElement(void);
@@ -88,7 +86,7 @@ void __cdecl d2_InsertControlAfterWindow(int slot, D2_TEXT_WINDOW* parent);
 #define d2_TEXT_ENTRIES ((D2_TEXT_ENTRY*)d2_Controls)
 #define d2_TEXT_ERROR s_67d420
 #define d2_TEXT_DEFAULT_FONT d2_DefaultFont
-#define d2_TEXT_TAG g_67d5bc
+#define d2_TEXT_TAG str_d2_ShowTxt
 #define d2_TEXT_ALLOCATE_INDEX d2_AllocateElement
 #define d2_TEXT_MEASURE d2_MeasureTextWidth
 #define d2_TEXT_INSERT d2_InsertControlAfterWindow
@@ -135,7 +133,7 @@ int __cdecl d2_ShowTxt(D2_TEXT_COORD x, D2_TEXT_COORD y, char* text, int win)
 	d2_TEXT_ENTRIES[id].y = w->y - w->scroll + y;
 	d2_TEXT_ENTRIES[id].D2E_w = d2_TEXT_MEASURE(text, d2_TEXT_ENTRIES[id].font) + 0x60;
 #ifdef REBREW_GOLD
-	d2_TEXT_ENTRIES[id].D2E_f16 = g_00f8f084;
+	d2_TEXT_ENTRIES[id].D2E_f16 = d2_FontHeight;
 #else
 	d2_TEXT_ENTRIES[id].D2E_f16 = *(unsigned short*) ((char*) d2_GetResourceData(d2_TEXT_ENTRIES[id].font) + 8);
 #endif

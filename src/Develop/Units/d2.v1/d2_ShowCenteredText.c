@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_1015f78[];
-extern int g_772544;
-extern int g_772548;
-extern int g_77254c;
-extern int g_772550;
+extern int d2_LastTextWidth;
+extern int d2_LastTextHeight;
+extern int d2_LastTextMinX;
+extern int d2_LastTextMinY;
 
 void __cdecl d2_SelectFont(int);
 void __cdecl d2_DrawWordWrappedText(int, int, int, int, int, int, int);
@@ -19,7 +19,7 @@ void __cdecl d2_ShowCenteredText(int text, int x, int y, int w, int font)
 	d2_SelectFont(font);
 	if (g_1015f78[d2_CurrentWindowId * 243] != 0) {
 		d2_DrawWordWrappedText(x - w / 2, y, w, 0x140, 0, text, 8);
-		d2_ClearPaintboxRect(g_77254c, g_772550, g_772544, g_772548);
+		d2_ClearPaintboxRect(d2_LastTextMinX, d2_LastTextMinY, d2_LastTextWidth, d2_LastTextHeight);
 	}
 	r = d2_ShowTxt(x - w / 2, y, (char*) text, d2_CurrentWindowId);
 	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[r].value_06c)) = 1;

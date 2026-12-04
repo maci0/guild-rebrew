@@ -3,8 +3,8 @@ extern unsigned char* lpGebaeudePROT;
 extern unsigned char* lpGebaeudeINST;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern double g_664360;
-extern float g_664198;
+extern double dbl_0_4_f32;
+extern float flt_1_2_2;
 
 int __cdecl gm_GetGuildHall(int);
 int __cdecl gm_QueryEntities(int, int, int, int, int);
@@ -80,7 +80,7 @@ int __cdecl ai_StartBuergermeister(int a0, unsigned short* a1, int a2,
 		e += 0xa9;
 		a2 -= 1;
 	} while (a2 != 0);
-	if ((*(float*) ((char*) a1 + 0x100) - dbl_2_0) * g_664360 < buf[3]) {
+	if ((*(float*) ((char*) a1 + 0x100) - dbl_2_0) * dbl_0_4_f32 < buf[3]) {
 		if (vals[0] != 0 && ptrs[0] != 0) {
 			*(unsigned char*) a3 = 4;
 			a3[1] = 2;
@@ -95,7 +95,7 @@ int __cdecl ai_StartBuergermeister(int a0, unsigned short* a1, int a2,
 			*(unsigned char*) ptrs = 5;
 			ptrs[1] = 1;
 			n = gm_GetTypeProductValue(1);
-			if ((double) a0 < (double) n * g_664198)
+			if ((double) a0 < (double) n * flt_1_2_2)
 				return 0;
 			ptrs[2] = 1;
 			*(unsigned char*) vals = 0;

@@ -10,19 +10,19 @@ extern int gm_GameTime;
 extern int gm_NextEntityId;
 extern char* lpGebaeudePROT;
 extern char g_7f4ca9[];
-extern int g_6798d4;
+extern int str_gb_prefix;
 extern int vfs_RootDir;
 extern int d3_CurrentContextIndex;
 extern int d3_ActiveCamera;
-extern int g_773dd8;
+extern int d3_SceneCellTree;
 extern unsigned char d3_CurrentSeason;
 extern unsigned char gm_ActiveTownIndex;
 extern unsigned int d3_ActiveScene;
-extern int g_774728;
-extern float g_6a2bec;
+extern int d3_DaylightPhaseIndex;
+extern float d3_DaylightPhaseFraction;
 extern float d3_UnitAxisVectors[3];
-extern char g_67f0ac[];
-extern char g_7e1ae0[];
+extern char str_sgebaeude_s_ogr[];
+extern char d3_GroupsPath[];
 typedef struct {
  unsigned char kind; char name; char unknown002[0x245];
  unsigned char level, max_level; char unknown249[4];
@@ -104,21 +104,21 @@ int __cdecl cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 	if (rec->kind == 0x1d) {
 		gv_UpgradeField((unsigned char *) upgradeBuilding);
 	}
-	*(int*)name = g_6798d4;
+	*(int*)name = str_gb_prefix;
 	strcat(name, &((BUILDING_UPGRADE_PROTO*)lpGebaeudePROT)[upgradeBuilding->type.u8].name);
 	_strupr(name + 2);
 	i = 0;
 	for (;;) {
 		if (rec->kind == 0x21) {
 			if (*(g_7f4ca9 + (upgradeBuilding->slot_index.u16) * 0x21c) == 1) {
-				sprintf(path, "%sgebaeude/*%s_A.ogr", g_7e1ae0, name);
+				sprintf(path, "%sgebaeude/*%s_A.ogr", d3_GroupsPath, name);
 			} else {
-				sprintf(path, "%sgebaeude/*%s_B.ogr", g_7e1ae0, name);
+				sprintf(path, "%sgebaeude/*%s_B.ogr", d3_GroupsPath, name);
 			}
 		} else if (i != 0) {
-			sprintf(path, str_sgebaeude_s_c_ogr, g_7e1ae0, name, (int)(char)(i + '@'));
+			sprintf(path, str_sgebaeude_s_c_ogr, d3_GroupsPath, name, (int)(char)(i + '@'));
 		} else {
-			sprintf(path, g_67f0ac, g_7e1ae0, name);
+			sprintf(path, str_sgebaeude_s_ogr, d3_GroupsPath, name);
 		}
 		if (vfs_ResolvePath(path, vfs_RootDir, vfs_RootDir, tmp) != 0) {
 			break;
@@ -148,8 +148,8 @@ int __cdecl cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 		d3_SetNodePosition((char*) obj, (int*) vec);
 		d3_SetObjectRotation((char*) obj, (int*) angles);
 		d3_SetObjectGroundPosition(obj, vec);
-		if (g_773dd8 != 0) {
-			d3_RemoveSubTreeFromCellTree(upgradeBuilding->f_61.s32, g_773dd8);
+		if (d3_SceneCellTree != 0) {
+			d3_RemoveSubTreeFromCellTree(upgradeBuilding->f_61.s32, d3_SceneCellTree);
 		}
 		d3_DestroyObject(upgradeBuilding->f_61.s32);
 		if (*(int*) (obj + 0x1ec) != 0 && d3_ComputeObjectBoundingSphere((char*) obj, (char*) d3_ActiveCamera, vec, &radius)) {
@@ -174,7 +174,7 @@ int __cdecl cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 			else if (res == 3) d3_CurrentSeason = res;
 			d3_ApplySeasonTextureSet(upgradeBuilding->f_61.s32);
 			d3_TraverseSceneObjects((char*) d3_ActiveScene, (char*) upgradeBuilding->f_61.s32, 0x2c0, (void (__cdecl*) (char*)) UPG_SEASON_VISIT);
-			f = (float) g_774728 + g_6a2bec;
+			f = (float) d3_DaylightPhaseIndex + d3_DaylightPhaseFraction;
 			d3_VisitSceneObjects(d3_ActiveScene, upgradeBuilding->f_61.s32, 0x21e, UPG_SCENE_VISIT, &f);
 			if (upgradeBuilding->f_95 != -1) {
 				obj = (int) evt_FindScriptById(upgradeBuilding->f_95);

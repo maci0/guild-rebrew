@@ -1,4 +1,4 @@
-extern char g_6b8014[];
+extern char d3_ActiveCamera[];
 typedef float* (__cdecl* Corners45a910)(char* obj, char* m, char* p);
 
 void __cdecl d3_UpdateObjectCameraTransform(char* obj, char* cam, int flag);
@@ -24,7 +24,7 @@ char __cdecl d3sm_AccumulateObjectBounds(char* object, float* bounds)
 			flags = *(unsigned char*) (object + 0x216);
 			if ((flags & 3) == 0 || (flags & 0xc) != 0) {
 				if ((flags & 0x20) == 0) {
-					d3_UpdateObjectCameraTransform(object, *(char**) &g_6b8014, 0);
+					d3_UpdateObjectCameraTransform(object, *(char**) &d3_ActiveCamera, 0);
 				}
 				src = (*(Corners45a910*) (*(char**) (m + 0x318) + 0x1f0))(object, m, *(char**) (object + 0x1ec) + 8);
 				for (j = 0; j < 8; j++) {

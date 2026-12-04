@@ -3,7 +3,7 @@
 
 extern int g_9baadc;
 extern unsigned char g_9baa96;
-extern Rec9baa20 g_9baa20;
+extern Rec9baa20 lb_LobbyPlayerIdTable;
 extern int g_9baa24[8];
 
 
@@ -19,7 +19,7 @@ int __cdecl gm_AreAllMultiplayerReady(void)
 		need = g_9baa96;
 	else
 		need = g_9baa96;
-	if (g_9baa20.count < need)
+	if (lb_LobbyPlayerIdTable.count < need)
 		return 0;
 	cnt = 0;
 	for (i = 0; i < 8; i++) {

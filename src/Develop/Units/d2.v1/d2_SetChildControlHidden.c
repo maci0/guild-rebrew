@@ -14,7 +14,7 @@ int* __cdecl d2_SetChildControlHidden(int a, int b, int c)
 	int idx;
 	int flag;
 
-	n = g_772534;
+	n = d2_CurrentFormIndex;
 	value = d2_FormPageWindows[n].i[b];
 	win = &((D2_WIN*)d2_Windows)[value];
 	count = win->count;

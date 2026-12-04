@@ -2,8 +2,8 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern int tp_d2_ActiveHudSlot;
-extern int g_6a4768;
-extern D2_ACTION_POPUP_SLOT g_77e8c0[16];
+extern int d2_ActionPopupCount;
+extern D2_ACTION_POPUP_SLOT d2_ActionPopupSlots[16];
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 void __cdecl d2_SetForm(int, int);
@@ -20,7 +20,7 @@ void __cdecl d2_CloseActionPopup(char* obj)
         return;
     }
     if (*(int*) (*(int*) (obj + 0x74) + 4) != -1) {
-        d2_SetForm(g_77e8a0, 0);
+        d2_SetForm(d2_ActionPopupFormId, 0);
         d2_DestroyElement(*(int*) (*(int*) (obj + 0x74) + 4));
         *(int*) (*(int*) (obj + 0x74) + 4) = -1;
     } else {
@@ -35,37 +35,37 @@ void __cdecl d2_CloseActionPopup(char* obj)
     }
     *(int*) (obj + 0x74) = 0;
     for (i = 0; i < 16; i++) {
-        if (g_77e8c0[i].h == -1) {
+        if (d2_ActionPopupSlots[i].h == -1) {
             break;
         }
     }
     if (i < 16) {
         for (; i < 16; i++) {
             if (i < 15) {
-                if (g_77e8c0[i + 1].h != -1) {
-                    g_77e8c0[i].h = g_77e8c0[i + 1].h;
-                    g_77e8c0[i].p = g_77e8c0[i + 1].p;
-                    g_77e8c0[i].x8 = g_77e8c0[i + 1].x8;
-                    *(D2_ACTION_POPUP_SLOT**) (g_77e8c0[i].p + 0x74) = &g_77e8c0[i];
-                    g_77e8c0[i + 1].h = -1;
-                    g_77e8c0[i + 1].p = 0;
-                    g_77e8c0[i + 1].x8 = -1;
-                    if (g_77e8c0[i].h == -1 && g_77e8c0[i].p != 0) {
+                if (d2_ActionPopupSlots[i + 1].h != -1) {
+                    d2_ActionPopupSlots[i].h = d2_ActionPopupSlots[i + 1].h;
+                    d2_ActionPopupSlots[i].p = d2_ActionPopupSlots[i + 1].p;
+                    d2_ActionPopupSlots[i].x8 = d2_ActionPopupSlots[i + 1].x8;
+                    *(D2_ACTION_POPUP_SLOT**) (d2_ActionPopupSlots[i].p + 0x74) = &d2_ActionPopupSlots[i];
+                    d2_ActionPopupSlots[i + 1].h = -1;
+                    d2_ActionPopupSlots[i + 1].p = 0;
+                    d2_ActionPopupSlots[i + 1].x8 = -1;
+                    if (d2_ActionPopupSlots[i].h == -1 && d2_ActionPopupSlots[i].p != 0) {
                         __asm { int 3 }
                     }
                 }
             }
-            if (g_77e8c0[i].h != -1) {
+            if (d2_ActionPopupSlots[i].h != -1) {
                 d2_PositionControl(
-                    ((D2_CONTROL_TL*) d2_Controls)[g_77e8c0[i].h].x - 0x20,
-                    ((D2_CONTROL_TL*) d2_Controls)[g_77e8c0[i].h].y,
-                    g_77e8c0[i].h);
+                    ((D2_CONTROL_TL*) d2_Controls)[d2_ActionPopupSlots[i].h].x - 0x20,
+                    ((D2_CONTROL_TL*) d2_Controls)[d2_ActionPopupSlots[i].h].y,
+                    d2_ActionPopupSlots[i].h);
             }
         }
     }
     for (i = 0; i < 16; i++) {
-        if (g_77e8c0[i].h != -1) {
-            g_6a4768 = i;
+        if (d2_ActionPopupSlots[i].h != -1) {
+            d2_ActionPopupCount = i;
         }
     }
 }

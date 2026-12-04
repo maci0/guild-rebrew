@@ -11,7 +11,7 @@
 
 int g_100e720 = 0;
 int g_100e760 = 0;
-char g_67e33c[1] = {0};
+char str_AI_Slots[1] = {0};
 
 /* Function stubs */
 

@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_14a5320[];
 #include <stdio.h>
 #include <string.h>
 
@@ -22,7 +21,7 @@ void __cdecl hst_ParseText_Real(int out, int src)
 
 	open = 0;
 	hash = 0;
-	if (g_1052de0 == 0) {
+	if (hst_CommandlineErrorFlag == 0) {
 		return;
 	}
 	fill_size = sizeof(buf);
@@ -45,7 +44,7 @@ void __cdecl hst_ParseText_Real(int out, int src)
 		rep stosb
 	}
 	if (src < 0x4800) {
-		p = *(char**) (src * 4 + (int) &g_14a5320);
+		p = *(char**) (src * 4 + (int) &txt_TextEntries);
 		if (p == 0) {
 			return;
 		}

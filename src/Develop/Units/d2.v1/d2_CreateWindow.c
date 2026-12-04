@@ -76,10 +76,10 @@ typedef struct Ent {
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* d2_CurrentWindow;
-extern int g_77259c;
-extern int g_67d390;
+extern int d2_OpenWindowCount;
+extern int d2_WinIconsResourceId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_67d3a0;
+extern int d2_WinBorderResourceId;
 extern char d2_Windows[];
 
 int __cdecl d2_CreateSurface(int* p, int kind);
@@ -99,9 +99,9 @@ int __cdecl d2_CreateWindow(unsigned int x, unsigned int y, unsigned int width, 
 	int ei;
 	int h;
 
-	g_77259c++;
-	if (g_77259c > 0x60) {
-		g_77259c = 1;
+	d2_OpenWindowCount++;
+	if (d2_OpenWindowCount > 0x60) {
+		d2_OpenWindowCount = 1;
 	}
 	for (i = 0, p = (unsigned int*) (d2_Windows + 0x290); (int) p < (int) (d2_Windows + 0x16f10); p += 0xf3, i++) {
 		if (*p == 0) {
@@ -127,7 +127,7 @@ found:
 	rec->x270 = 4;
 	rec->x274 = 0;
 	if (flags & 4) {
-		rec->x288 = g_67d3a0;
+		rec->x288 = d2_WinBorderResourceId;
 	}
 	if (flags & 0x200) {
 		rec->x254 = height;
@@ -200,11 +200,11 @@ found:
 	rec->x3b0 = 0;
 	rec->x3b4 = 0;
 	if (flags & 8) {
-		d2_AddElementToWindow(3, 3, g_67d390, i);
+		d2_AddElementToWindow(3, 3, d2_WinIconsResourceId, i);
 	}
 	if (flags & 0x20) {
-		d2_AddElementToWindow((short) (rec->xc - 0xc), 3, g_67d390 + 1, i);
-		d2_AddElementToWindow((short) (rec->xc - 0xc), (short) (rec->x10 - 10), g_67d390 + 2, i);
+		d2_AddElementToWindow((short) (rec->xc - 0xc), 3, d2_WinIconsResourceId + 1, i);
+		d2_AddElementToWindow((short) (rec->xc - 0xc), (short) (rec->x10 - 10), d2_WinIconsResourceId + 2, i);
 	}
 	if (flags & 0x10) {
 		rec->x3c = m_alloc(0x17d0, "d2_t:w->txt");

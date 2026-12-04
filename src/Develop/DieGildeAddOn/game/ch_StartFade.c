@@ -16,7 +16,7 @@ typedef struct {
 	unsigned char x;
 } V402950;
 
-extern int g_1551f40[0x30];
+extern int ch_FadeSlots[0x30];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 void __cdecl ch_SetVisible(char* e, int on);
 void __cdecl d3_ChangeObjectTransparency(char* o, int v, V402950 c);
@@ -28,16 +28,16 @@ void __cdecl ch_StartFade(char* e, char b)
 	char* o;
 
 	for (i = 0; i < 16; i++) {
-		if (((E402950*)g_1551f40)[i].e == 0) {
+		if (((E402950*)ch_FadeSlots)[i].e == 0) {
 			break;
 		}
 	}
 	if (i >= 16) {
 		return;
 	}
-	((E402950*)g_1551f40)[i].e = e;
-	((E402950*)g_1551f40)[i].b = b;
-	((E402950*)g_1551f40)[i].c = ch_UpdateTime - 1;
+	((E402950*)ch_FadeSlots)[i].e = e;
+	((E402950*)ch_FadeSlots)[i].b = b;
+	((E402950*)ch_FadeSlots)[i].c = ch_UpdateTime - 1;
 	ch_SetVisible(e, 1);
 	*(int*) &v = 0;
 	v.r = 0xff;

@@ -1,7 +1,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d3/d3sm_map_record.h"
-extern char g_14cfc20[];
-extern char g_675ad8[];
+extern char ch_WalkPathCells[];
+extern char str_ch_t_waypoints[];
 #include <string.h>
 
 extern int __cdecl d3_RemoveObjectAnimation();
@@ -33,10 +33,10 @@ struct path_421350 {
 	unsigned char* cells;
 };
 /* Path start offset vector, VA_6B5C38..0x6b5c44. */
-float g_6b5c38[3];
+float ch_WalkPathWorldOffset[3];
 extern char ch_SceneDebugSwitch;
 /* Path scratch header at VA_14D0C20..0x14d0c2c. */
-struct path_421350 g_14d0c20;
+struct path_421350 ch_WalkPathState;
 
 typedef struct {
 	unsigned int x;
@@ -121,9 +121,9 @@ unsigned int __cdecl ch_BuildWalkPath(int rec, int gridContext)
 			ch_FindWalkableCell(gridContext, *(int*) (obj + 0x34) + 0x4c,
 			    *(int*) (obj + 0x34) + 0x4c, cell.x, cell.z,
 			    &cell.z, &cell.x, 8, *(unsigned int*) (rec + 0x160));
-		g_14d0c20.cells = (unsigned char*) &g_14cfc20;
-		g_14d0c20.max = 0x200;
-		if (FindPath((void*) &g_14d0c20, gridContext, v15, v14, cell.z, cell.x,
+		ch_WalkPathState.cells = (unsigned char*) &ch_WalkPathCells;
+		ch_WalkPathState.max = 0x200;
+		if (FindPath((void*) &ch_WalkPathState, gridContext, v15, v14, cell.z, cell.x,
 		    *(unsigned char*) (obj + 0x240)) == -1) {
 			*(char*) (*(int*) (rec + 0x14) + 0x110) = 0;
 			if (ch_SceneDebugSwitch != 0)
@@ -138,17 +138,17 @@ unsigned int __cdecl ch_BuildWalkPath(int rec, int gridContext)
 			ch_RemoveQueueEntry((char*) rec);
 			return 0;
 		}
-		*(int*) (rec + 0xf4) = (int) m_alloc(g_14d0c20.n * 2,
-		    (char*) &g_675ad8);
-		*(int*) (rec + 0xf0) = ch_DownsamplePath(obj, (void*) &g_14d0c20,
+		*(int*) (rec + 0xf4) = (int) m_alloc(ch_WalkPathState.n * 2,
+		    (char*) &str_ch_t_waypoints);
+		*(int*) (rec + 0xf0) = ch_DownsamplePath(obj, (void*) &ch_WalkPathState,
 		    (void*) *(int*) (rec + 0xf4), gridContext);
 		*(int*) (rec + 0xf8) = 0;
 		*(int*) (rec + 0xfc) = -1;
 		d3_GridPointToWorld(gridContext, *(unsigned char*) *(int*) (rec + 0xf4),
 		    ((unsigned char*) *(int*) (rec + 0xf4))[1], (float*) (rec + 0x124));
-		*(float*) (rec + 0x124) = g_6b5c38[0] + *(float*) (rec + 0x124);
-		*(float*) (rec + 0x128) = g_6b5c38[1] + *(float*) (rec + 0x128);
-		*(float*) (rec + 0x12c) = g_6b5c38[2] + *(float*) (rec + 0x12c);
+		*(float*) (rec + 0x124) = ch_WalkPathWorldOffset[0] + *(float*) (rec + 0x124);
+		*(float*) (rec + 0x128) = ch_WalkPathWorldOffset[1] + *(float*) (rec + 0x128);
+		*(float*) (rec + 0x12c) = ch_WalkPathWorldOffset[2] + *(float*) (rec + 0x12c);
 		if (*(unsigned char*) (rec + 0x160) & 8) {
 			obj = *(int*) (rec + 0x110);
 			*(int*) (rec + 0x134) = *(int*) (obj + 0x38);
@@ -157,9 +157,9 @@ unsigned int __cdecl ch_BuildWalkPath(int rec, int gridContext)
 		}
 		else {
 			d3_GridPointToWorld(gridContext, cell.z, cell.x, (float*) (rec + 0x134));
-			*(float*) (rec + 0x124) = g_6b5c38[0] + *(float*) (rec + 0x124);
-			*(float*) (rec + 0x128) = g_6b5c38[1] + *(float*) (rec + 0x128);
-			*(float*) (rec + 0x12c) = g_6b5c38[2] + *(float*) (rec + 0x12c);
+			*(float*) (rec + 0x124) = ch_WalkPathWorldOffset[0] + *(float*) (rec + 0x124);
+			*(float*) (rec + 0x128) = ch_WalkPathWorldOffset[1] + *(float*) (rec + 0x128);
+			*(float*) (rec + 0x12c) = ch_WalkPathWorldOffset[2] + *(float*) (rec + 0x12c);
 			if (*(unsigned char*) (rec + 0x160) & 0x10) {
 				if (CompareVector3WithinTolerance((void*) (rec + 0x134), (void*) (rec + 0x144),
 					0x41f00000) == 0) {

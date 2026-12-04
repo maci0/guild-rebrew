@@ -5,7 +5,7 @@ struct DATENSATZ_KOPIE {
 	unsigned char unbekannt_04[52];
 };
 
-extern int g_774a1c;
+extern int d2_DealSummaryDirty;
 
 /* ADDRESS: GOLDTL 0x00586bd0 */
 /* ADDRESS: GOLDDE 0x0056c890 */
@@ -18,6 +18,6 @@ int __cdecl d2_OnKanoneSlotUpdate(struct DATENSATZ_KOPIE* datensatz)
 		return 0;
 	}
 	((struct DATENSATZ_KOPIE*) d2_KanoneHitTable)[datensatz->index] = *datensatz;
-	g_774a1c = 1;
+	d2_DealSummaryDirty = 1;
 	return 1;
 }

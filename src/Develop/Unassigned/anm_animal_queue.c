@@ -1,15 +1,15 @@
-extern char* g_1006920[];
-extern int g_7728f4;
+extern char* gm_QueuedAnimalModels[];
+extern int gm_QueuedAnimalModelCount;
 
 char* __cdecl d3_AcquireModel(char* key, char* val);
 
 void __cdecl gv_SpawnIfPending(char*);
-extern char g_6813e8[];
-extern char g_6813dc[];
-extern char g_68140c[];
-extern char g_681430[];
-extern char g_6813f4[];
-extern char g_681420[];
+extern char str_hund_HUND[];
+extern char str_katze_KATZE[];
+extern char str_kuh_KUH[];
+extern char str_pferd_PFERD[];
+extern char str_schaf_SCHAF[];
+extern char str_schwein_SCHWEIN[];
 
 void __cdecl anm_SpawnQueuedAnimals(void);
 char* __cdecl anm_QueueAnimalModel(char*);
@@ -17,8 +17,8 @@ char* __cdecl anm_QueueAnimalModel(char*);
 /* ADDRESS: GOLDTL 0x004bcab0 */
 char* __cdecl anm_QueueAnimalModel(char* name)
 {
-	g_1006920[g_7728f4++] = d3_AcquireModel(name, name);
-	return g_1006920[g_7728f4 - 1];
+	gm_QueuedAnimalModels[gm_QueuedAnimalModelCount++] = d3_AcquireModel(name, name);
+	return gm_QueuedAnimalModels[gm_QueuedAnimalModelCount - 1];
 }
 
 /* ADDRESS: GOLDTL 0x004bcae0 */
@@ -26,23 +26,23 @@ void __cdecl anm_SpawnQueuedAnimals(void)
 {
 	int i;
 
-	for (i = 0; i < g_7728f4; i++) {
-		if (g_1006920[i] != 0)
-			gv_SpawnIfPending(g_1006920[i]);
-		g_1006920[i] = 0;
+	for (i = 0; i < gm_QueuedAnimalModelCount; i++) {
+		if (gm_QueuedAnimalModels[i] != 0)
+			gv_SpawnIfPending(gm_QueuedAnimalModels[i]);
+		gm_QueuedAnimalModels[i] = 0;
 	}
 }
 
 /* ADDRESS: GOLDTL 0x004bcb20 */
 void __cdecl anm_QueueDefaultAnimalModels(void)
 {
-	if (g_7728f4 != 0)
+	if (gm_QueuedAnimalModelCount != 0)
 		anm_SpawnQueuedAnimals();
-	anm_QueueAnimalModel(g_6813e8);
-	anm_QueueAnimalModel(g_6813dc);
-	anm_QueueAnimalModel(g_68140c);
-	anm_QueueAnimalModel(g_681430);
-	anm_QueueAnimalModel(g_6813f4);
-	anm_QueueAnimalModel(g_681430);
-	anm_QueueAnimalModel(g_681420);
+	anm_QueueAnimalModel(str_hund_HUND);
+	anm_QueueAnimalModel(str_katze_KATZE);
+	anm_QueueAnimalModel(str_kuh_KUH);
+	anm_QueueAnimalModel(str_pferd_PFERD);
+	anm_QueueAnimalModel(str_schaf_SCHAF);
+	anm_QueueAnimalModel(str_pferd_PFERD);
+	anm_QueueAnimalModel(str_schwein_SCHWEIN);
 }

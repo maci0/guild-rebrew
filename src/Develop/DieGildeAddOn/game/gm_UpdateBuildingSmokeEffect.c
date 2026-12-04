@@ -5,8 +5,8 @@ extern int lpGebaeudePROT;
 extern int d3_CurrentContextIndex;
 extern unsigned char g_slot_table[2];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern float g_696540[];
-extern float g_696550[];
+extern float gm_BuildingOpenHours[];
+extern float gm_BuildingCloseHours[];
 
 int __cdecl gm_GetSeason(int*);
 void __cdecl d3_SelectSceneContext(int, int);
@@ -51,10 +51,10 @@ void __cdecl gm_UpdateBuildingSmokeEffect(BUILDING_RECORD* buildingRecord)
 				return;
 			}
 			ft = (gm_GameTimeHour & 0xffff);
-			if (!(ft >= g_696540[sel])) {
+			if (!(ft >= gm_BuildingOpenHours[sel])) {
 				return;
 			}
-			if (!(ft < g_696550[sel])) {
+			if (!(ft < gm_BuildingCloseHours[sel])) {
 				return;
 			}
 			h = d3_CurrentContextIndex; d3_SelectSceneContext(0, 1);

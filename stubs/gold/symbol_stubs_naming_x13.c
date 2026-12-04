@@ -9,7 +9,7 @@
 /* Global variable stubs */
 #include <time.h>
 
-char g_68a9a8[1] = {0};
-int g_772d30 = 0;
+char str_Athmo_Marktplatz_Mono_4Bit[1] = {0};
+int snd_MarketAmbientVoice = 0;
 
 /* Function stubs */

@@ -164,8 +164,8 @@ extern unsigned char* lpGebaeudePROT;
 typedef struct BuildingRow489a70 { unsigned char kind; char fields[0x24c]; } BuildingRow489a70;
 extern char* gm_MarketEntity;
 extern float flt_1_0;
-extern float g_664144;
-extern char* g_100e748; extern char* lpObjektePROT;
+extern float flt_1_25;
+extern char* ai_CurrentMeisterBuilding; extern char* lpObjektePROT;
 
 int __cdecl ai_MeisterTradeAllgemein(char* o, char* bld);
 int __cdecl gm_GetStorageSlotCapacity(char* pkt, int item_id);
@@ -284,7 +284,7 @@ int __cdecl ai_MeisterTrade(char* o, char* bld)
 					    gm_ActiveTownIndex) /
 					    eval_ObjektPreis2Credits(t->id, 100)) {
 						t->qty44 = t->qty3c;
-						if (o == g_100e748) {
+						if (o == ai_CurrentMeisterBuilding) {
 							sprintf(v.line,
 							    (char*) MEISTER_TRADE_ADDR_67E708,
 							    t->qty44,
@@ -297,9 +297,9 @@ int __cdecl ai_MeisterTrade(char* o, char* bld)
 					    gm_GetSeasonPrice(t->id, gm_ActiveTownIndex);
 					if (fr < flt_1_0
 					    && fr <= gm_RandomFloat01() *
-					    g_664144 + 0.25) {
+					    flt_1_25 + 0.25) {
 						t->qty44 = t->qty3c;
-						if (o == g_100e748) {
+						if (o == ai_CurrentMeisterBuilding) {
 							sprintf(v.line,
 							    (char*) MEISTER_TRADE_ADDR_67E6CC,
 							    t->qty44,
@@ -347,7 +347,7 @@ int __cdecl ai_MeisterTrade(char* o, char* bld)
 				}
 				t->qty44 = j < t->qty3c ? j : t->qty3c;
 				tmp += j * slot;
-				if (o == g_100e748) {
+				if (o == ai_CurrentMeisterBuilding) {
 					sprintf(v.line, (char*) MEISTER_TRADE_ADDR_67E6AC,
 					    t->qty44,
 					    (char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[
@@ -373,7 +373,7 @@ dump_stock:
 				if (t->qty44 > t->qty3c) {
 					t->qty44 = t->qty3c;
 				}
-				if (o == g_100e748) {
+				if (o == ai_CurrentMeisterBuilding) {
 					sprintf(v.line, (char*) MEISTER_TRADE_ADDR_67E674,
 					    t->qty44,
 					    (char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[
@@ -886,7 +886,7 @@ next_auto:
 
 	/* 0x136f-0x1483: log and send the request */
 	if (sent) {
-		if (o == g_100e748) {
+		if (o == ai_CurrentMeisterBuilding) {
 			for (i = 0; i < 3; i++) {
 				if (v.m.ids[i] != 0) {
 					sprintf(v.line, (char*) ADDR_67E4D8,

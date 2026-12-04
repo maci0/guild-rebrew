@@ -5,23 +5,23 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-extern int g_623868;
-extern int g_623e90;
-extern int g_6238ac;
-extern int g_623848;
+extern int d2_InfoPanelFormId;
+extern int d2_HudVisibleFlag;
+extern int d2_EventBarToggleButtonId;
+extern int d2_HudTopBarWindowId;
 extern Slot_f8f110 g_f8f110[];
-extern int g_7662e0[15];
-extern int g_623828;
-extern int g_62382c;
-extern int g_623830;
-extern int g_623834;
-extern int g_623838;
-extern int g_62383c;
-extern int g_62384c;
-extern int g_623840;
-extern int g_623844;
-extern int g_623850;
-extern int g_623854;
+extern int d2_GroundplanElements[15];
+extern int d2_HudFamilyTreeButtonId;
+extern int d2_HudRankingButtonId;
+extern int d2_HudCityStatsButtonId;
+extern int d2_HudInventoryButtonId;
+extern int d2_HudPlayerStatsButtonId;
+extern int d2_HudMsgFilterBtnId;
+extern int d2_HudUnusedBtnId;
+extern int d2_HudCityMapButtonId;
+extern int d2_HudCompassButtonId;
+extern int d2_HudPlayerTitleButtonId;
+extern int d2_HudTreasuryLabelId;
 
 void __cdecl d2_SetFormVisibility(int h, int v);
 
@@ -29,56 +29,56 @@ void __cdecl d2_SetHudVisibility(int show)
 {
 	int i;
 
-	g_623e90 = show;
-	if (g_623868 != -1) {
-		d2_SetFormVisibility(g_623868, show);
+	d2_HudVisibleFlag = show;
+	if (d2_InfoPanelFormId != -1) {
+		d2_SetFormVisibility(d2_InfoPanelFormId, show);
 	}
 	d2_SetTooltipPanelVisible(show);
-	if (g_623868 != -1) {
-		d2_SetFormVisibility(g_623868, show);
+	if (d2_InfoPanelFormId != -1) {
+		d2_SetFormVisibility(d2_InfoPanelFormId, show);
 	}
-	if (g_623828 != -1) {
-		d2_ApplyElementEnabled(g_623828, show);
+	if (d2_HudFamilyTreeButtonId != -1) {
+		d2_ApplyElementEnabled(d2_HudFamilyTreeButtonId, show);
 	}
-	if (g_62382c != -1) {
-		d2_ApplyElementEnabled(g_62382c, show);
+	if (d2_HudRankingButtonId != -1) {
+		d2_ApplyElementEnabled(d2_HudRankingButtonId, show);
 	}
-	if (g_623830 != -1) {
-		d2_ApplyElementEnabled(g_623830, show);
+	if (d2_HudCityStatsButtonId != -1) {
+		d2_ApplyElementEnabled(d2_HudCityStatsButtonId, show);
 	}
-	if (g_623834 != -1) {
-		d2_ApplyElementEnabled(g_623834, show);
+	if (d2_HudInventoryButtonId != -1) {
+		d2_ApplyElementEnabled(d2_HudInventoryButtonId, show);
 	}
-	if (g_623838 != -1) {
-		d2_ApplyElementEnabled(g_623838, show);
+	if (d2_HudPlayerStatsButtonId != -1) {
+		d2_ApplyElementEnabled(d2_HudPlayerStatsButtonId, show);
 	}
-	if (g_62383c != -1) {
-		d2_ApplyElementEnabled(g_62383c, show);
+	if (d2_HudMsgFilterBtnId != -1) {
+		d2_ApplyElementEnabled(d2_HudMsgFilterBtnId, show);
 	}
-	if (g_62384c != -1) {
-		d2_ApplyElementEnabled(g_62384c, show);
+	if (d2_HudUnusedBtnId != -1) {
+		d2_ApplyElementEnabled(d2_HudUnusedBtnId, show);
 	}
-	if (g_623840 != -1) {
-		d2_ApplyElementEnabled(g_623840, show);
+	if (d2_HudCityMapButtonId != -1) {
+		d2_ApplyElementEnabled(d2_HudCityMapButtonId, show);
 	}
-	if (g_623844 != -1) {
-		d2_ApplyElementEnabled(g_623844, show);
+	if (d2_HudCompassButtonId != -1) {
+		d2_ApplyElementEnabled(d2_HudCompassButtonId, show);
 	}
-	if (g_6238ac != -1 && show == 0) {
-		d2_ApplyElementEnabled(g_6238ac, show);
+	if (d2_EventBarToggleButtonId != -1 && show == 0) {
+		d2_ApplyElementEnabled(d2_EventBarToggleButtonId, show);
 	}
-	if (g_623850 != -1) {
-		d2_ApplyElementEnabled(g_623850, show);
+	if (d2_HudPlayerTitleButtonId != -1) {
+		d2_ApplyElementEnabled(d2_HudPlayerTitleButtonId, show);
 	}
-	if (g_623854 != -1) {
-		d2_ApplyElementEnabled(g_623854, show);
+	if (d2_HudTreasuryLabelId != -1) {
+		d2_ApplyElementEnabled(d2_HudTreasuryLabelId, show);
 	}
-	if (g_623848 != -1) {
-		d2_ApplyElementEnabled(((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[g_623848].id, show);
+	if (d2_HudTopBarWindowId != -1) {
+		d2_ApplyElementEnabled(((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[d2_HudTopBarWindowId].id, show);
 	}
 	for (i = 0; i < 15; i++) {
-		if (g_7662e0[i] != -1) {
-			d2_ApplyElementEnabled(g_7662e0[i], show);
+		if (d2_GroundplanElements[i] != -1) {
+			d2_ApplyElementEnabled(d2_GroundplanElements[i], show);
 		}
 	}
 }

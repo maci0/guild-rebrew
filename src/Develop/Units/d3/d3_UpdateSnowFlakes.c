@@ -1,12 +1,12 @@
 #include "Develop/Units/d3/d3_object.h"
 extern char* d3_ActiveCamera;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_6629b8;
-extern float g_662a70;
-extern float g_662a90;
+extern float flt_1_9;
+extern float flt_0_0025;
+extern float flt_13_5;
 extern float g_662a94;
-extern double g_662a50;
-extern double g_6629c8;
+extern double dbl_neg_1_0;
+extern double dbl_1_0_alt;
 
 
 #if defined(REBREW_GOLD)

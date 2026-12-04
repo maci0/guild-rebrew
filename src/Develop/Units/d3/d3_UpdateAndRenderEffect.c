@@ -1,10 +1,10 @@
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
-extern int g_67bc4c;
-extern int g_6b8718;
+extern int d3_RenderVertexBufferCapacity;
+extern int d3_RenderVertexBufferCursor;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned int g_6b8710;
-extern unsigned int g_6b8714;
+extern unsigned int d3_RenderVertexFvf;
+extern unsigned int d3_RenderVertexStride;
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 extern volatile unsigned int gm_GameTicks; void __cdecl d3_FreeMeshObject(void*);
 int __cdecl d3_FindTextureVariant(int, char);
@@ -81,16 +81,16 @@ void __cdecl d3_UpdateAndRenderEffect(void *arg)
 				d3_SetRenderMaterialState(*(unsigned char*) (item + 0x58),
 							 *(unsigned char*) (item + 0x5a) & 1,
 							 *(int *) (item + 0x6c), color, 1);
-				if (g_67bc4c - g_6b8718 < cnt - k)
-					g_6b8718 = 0;
+				if (d3_RenderVertexBufferCapacity - d3_RenderVertexBufferCursor < cnt - k)
+					d3_RenderVertexBufferCursor = 0;
 
 				emitted = 0;
-				if (((unsigned char) g_6b8710 & 0x20) != 0) { int vert;
-					v = (-(g_6b8718 != 0) & 0xfffff000) + 0x2000;
+				if (((unsigned char) d3_RenderVertexFvf & 0x20) != 0) { int vert;
+					v = (-(d3_RenderVertexBufferCursor != 0) & 0xfffff000) + 0x2000;
 					(*(int (__stdcall **) (int, int, int, int *, int))
 					 (*(int *) tp_d3_RenderVertexBuffer + 0x2c))((int) tp_d3_RenderVertexBuffer,
-												   g_6b8714 * g_6b8718,
-												   (cnt - k) * g_6b8714,
+												   d3_RenderVertexStride * d3_RenderVertexBufferCursor,
+												   (cnt - k) * d3_RenderVertexStride,
 												   &vert, v);
 					for (i = k; i < cnt; i++) {
 						if (*(int *) (*(int *) (obj + 0x2c) + i * 4)
@@ -116,11 +116,11 @@ void __cdecl d3_UpdateAndRenderEffect(void *arg)
 						}
 					}
 				} else { int vert; float sum; sum = 0.0f;
-					v = (-(g_6b8718 != 0) & 0xfffff000) + 0x2000;
+					v = (-(d3_RenderVertexBufferCursor != 0) & 0xfffff000) + 0x2000;
 					(*(int (__stdcall **) (int, int, int, int *, int))
 					 (*(int *) tp_d3_RenderVertexBuffer + 0x2c))((int) tp_d3_RenderVertexBuffer,
-												   g_6b8714 * g_6b8718,
-												   (cnt - k) * g_6b8714,
+												   d3_RenderVertexStride * d3_RenderVertexBufferCursor,
+												   (cnt - k) * d3_RenderVertexStride,
 												   &vert, v);
 					for (i = k; i < cnt; i++) {
 						if (*(int *) (*(int *) (obj + 0x2c) + i * 4)
@@ -152,8 +152,8 @@ void __cdecl d3_UpdateAndRenderEffect(void *arg)
 				}
 				(*(int (__stdcall **) (int)) (*(int *) tp_d3_RenderVertexBuffer + 0x30))((int) tp_d3_RenderVertexBuffer);
 				(*(int (__stdcall **) (int, int, int, int)) ((int) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl + 0x118))(
-					(int) d3_Direct3DDevice8, 1, g_6b8718, emitted);
-				g_6b8718 += cnt;
+					(int) d3_Direct3DDevice8, 1, d3_RenderVertexBufferCursor, emitted);
+				d3_RenderVertexBufferCursor += cnt;
 				*(int *) (*(int *) (obj + 0x2c) + k * 4) = 0;
 			}
 		}

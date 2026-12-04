@@ -20,7 +20,7 @@ void __cdecl d2_SetControlText(int id, char* text)
     int data;
 
     idx = id;
-    entry = &g_00f8f080[idx];
+    entry = &d2_Controls[idx];
     if (entry->kind == d2_CONTROL_TEXT_BUTTON) {
         data = (int) entry->data;
         left = (char*) d2_GetResourceBankEntry(data, 0);
@@ -29,15 +29,15 @@ void __cdecl d2_SetControlText(int id, char* text)
             + ((SHP_SHAPE_HEADER*) right)->f_6.u16 + 4
             + ((SHP_SHAPE_HEADER*) left)->f_6.u16;
         strncpy((char*) entry + 0x7c, text, 0x3f);
-        g_00f8f080[idx].w = id;
+        d2_Controls[idx].w = id;
         return;
     }
     if (!d2_QueryElementResourceSize(id, &id, &unused))
         id = 0x18;
-    strncpy((char*) &g_00f8f080[idx] + 0x7c, text, 0x3f);
-    entry = &g_00f8f080[idx];
+    strncpy((char*) &d2_Controls[idx] + 0x7c, text, 0x3f);
+    entry = &d2_Controls[idx];
     if (*(int*) ((char*) entry + 0x5c) == 0) {
-        g_00f8f080[idx].w = (d2_CalcTextWidth(text, entry->font) + id + 6);
+        d2_Controls[idx].w = (d2_CalcTextWidth(text, entry->font) + id + 6);
     } else {
         entry->w = id;
     }

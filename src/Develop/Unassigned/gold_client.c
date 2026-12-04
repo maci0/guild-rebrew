@@ -1,5 +1,5 @@
-extern int g_633444;
-extern char* g_889f74;
+extern int d3_CurrentContextIndex;
+extern char* lpGebaeudeINST;
 
 #pragma pack(1)
 struct SAVED_SCENE_REF {
@@ -30,10 +30,10 @@ void __cdecl ls_ResolveSavedSceneRefs(void)
 	int i;
 	char* e;
 
-	save = g_633444;
+	save = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
 	for (i = 0; i < 0x100; i++) {
-		e = g_889f74 + i * 0xa9;
+		e = lpGebaeudeINST + i * 0xa9;
 		if (*e != 0 && *(char**) (e + 0x61) != 0) {
 			*(char**) (*(char**) (e + 0x61) + 0x200) = e;
 		}
@@ -64,17 +64,17 @@ int __cdecl ls_SaveSceneWithBuildingIds(int a)
 	int i;
 	char* e;
 
-	save = g_633444;
+	save = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 1);
 	for (i = 0; i < 0x100; i++) {
-		if (g_889f74[i * 0xa9] != 0 && *(char**) (g_889f74 + i * 0xa9 + 0x61) != 0) {
-			*(int*) (*(char**) (g_889f74 + i * 0xa9 + 0x61) + 0x200) =
-			    *(int*) (g_889f74 + i * 0xa9 + 1);
+		if (lpGebaeudeINST[i * 0xa9] != 0 && *(char**) (lpGebaeudeINST + i * 0xa9 + 0x61) != 0) {
+			*(int*) (*(char**) (lpGebaeudeINST + i * 0xa9 + 0x61) + 0x200) =
+			    *(int*) (lpGebaeudeINST + i * 0xa9 + 1);
 		}
 	}
 	d3_WriteSceneFile(0, a);
 	for (i = 0; i < 0x100; i++) {
-		e = g_889f74 + i * 0xa9;
+		e = lpGebaeudeINST + i * 0xa9;
 		if (*e != 0 && *(char**) (e + 0x61) != 0) {
 			*(char**) (*(char**) (e + 0x61) + 0x200) = e;
 		}

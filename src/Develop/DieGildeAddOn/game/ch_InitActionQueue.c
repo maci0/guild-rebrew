@@ -6,8 +6,8 @@ extern char* ch_ActionQueuePool;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-extern int g_1551f40[0x30];
-extern void* g_6b5c5c;
+extern int ch_FadeSlots[0x30];
+extern void* ch_PathGridMap;
 extern char str_empty[];
 
 int __cdecl ch_ExecPlayAnimation();
@@ -52,8 +52,8 @@ int __cdecl ch_InitActionQueue(void)
 	ch_DeclareAction(56, ch_UpdateFade, 1, &(*str_empty), 1);
 	ch_DeclareAction(59, ch_UpdateWait, 1, &(*str_empty), 1);
 	ch_DeclareAction(52, UsingGate, 1, &(*str_empty), 5);
-	memset(g_1551f40, 0, sizeof(g_1551f40));
-	(*(int*)&g_6b5c5c) = ch_AllocMap(60.0f);
+	memset(ch_FadeSlots, 0, sizeof(ch_FadeSlots));
+	(*(int*)&ch_PathGridMap) = ch_AllocMap(60.0f);
 	return 1;
 }
 unsigned char _dpad_6b5c60[92] = {

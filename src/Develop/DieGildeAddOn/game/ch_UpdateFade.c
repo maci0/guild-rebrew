@@ -47,7 +47,7 @@ void __cdecl ch_UpdateFade(Fade* f)
 			ch_RemoveQueueEntry((char*) (f));
 			return;
 		}
-		if (g_67530c != *(int*) (e + 0x2c) || g_675310 != *(int*) (e + 0x30)) {
+		if (ch_RenderSceneId != *(int*) (e + 0x2c) || ch_RenderSectorId != *(int*) (e + 0x30)) {
 			if (*(int*) (e + 0x2c) != -1) {
 				ch_SetVisible(e, 0);
 			} else {

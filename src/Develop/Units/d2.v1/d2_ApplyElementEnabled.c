@@ -2,7 +2,6 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 
 #include "Develop/Units/d2.v1/control_kinds.h"
-extern char* g_f8f080;
 
 /* ADDRESS: GOLD 0x00475a90 */
 void __cdecl d2_ApplyElementEnabled(int id, int flag)
@@ -14,11 +13,11 @@ void __cdecl d2_ApplyElementEnabled(int id, int flag)
 
     enabled = flag == 0;
 
-    e = &((GuiEnt*) g_f8f080)[id];
+    e = &((GuiEnt*) d2_Controls)[id];
     *(int*) ((char*) e + 0x38) = enabled;
     if (e->kind != d2_CONTROL_WINDOW)
         return;
-    w = &g_f8f120[e->bild_offset];
+    w = &d2_Windows[e->bild_offset];
     for (i = 0; i < w->count; i++)
         d2_ApplyElementEnabled(w->list[i], flag);
     if (*(int*) ((char*) w + 0x3b8) != -1)

@@ -3,8 +3,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/vfs/vfs.h"
 extern int main_LoopFlags;
-extern int d2_ScreenHeight;
-extern int g_1040494;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 unsigned char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
@@ -37,21 +35,21 @@ void __cdecl d2_EnterMenuScreen(void)
 	unsigned char* p;
 
 	flags = (main_LoopFlags & ~0x2000) | 0x100000;
-	p = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, g_67d67c, 0x1e, 1);
+	p = d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, str_BLACK, 0x1e, 1);
 	while (!(*p & 4)) {
 		main_RunFrameLoop(0, flags);
 	}
-	g_1040488 = 0;
-	g_1040480 = g_1040494;
-	g_1040484 = 0;
-	g_104048c = d2_ScreenHeight;
+	d2_DirtyMinX = 0;
+	d2_DirtyMaxX = d2_ViewportWidth;
+	d2_DirtyMaxY = 0;
+	d2_DirtyMinY = d2_ScreenHeight;
 	main_LoopFlags = 0x24087;
 	d2_MarkDialogFormControls(1);
 	d2_ClearScreen();
 	d2_SetBackdropResource(0x794);
 	d2_ReleaseOverlaySprite(p);
 	d2_UpdateHudVisibility(0);
-	d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, g_67d67c, 0x32, 0xa);
+	d2_StartScreenFade(0, 0, d2_ViewportWidth, d2_ScreenHeight, str_BLACK, 0x32, 0xa);
 }
 
 /* ADDRESS: GOLD 0x005d7580 */

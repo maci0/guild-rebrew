@@ -41,10 +41,10 @@ int __cdecl ai_RunBetriebBauen(char* actor, char* building_spec, char* target_ar
 		((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (target_arg + 4);
-		cm_SendLogAction(g_67e968);
+		cm_SendLogAction(str_building_upgrade);
 		cm_RequestMoveCredits(-1, *(int*) (actor + 4), (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (building_spec + 4)) * 0.3f));
 		cm_SendCopyEntityData(msg);
-		cm_SendTraceEnd(g_67e968);
+		cm_SendTraceEnd(str_building_upgrade);
 		return 0x13;
 	}
 	if (amt_ExecGebaeudeBauen(actor, building_spec, target_arg) != 0) {

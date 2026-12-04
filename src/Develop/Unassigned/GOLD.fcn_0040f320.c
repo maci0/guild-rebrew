@@ -12,9 +12,9 @@ int __cdecl fcn_0040f320(char **handle, int *x, int *y, int *z)
         evt_LogScriptError(script, *(unsigned int *)(script + 0x118), "SetEmitterVelocity: invalid handle...");
         return 0;
     }
-    fy = *y * g_662910;
-    fz = *z * g_662910;
-    *(float *)(p + 0x78) = *x * g_662910;
+    fy = *y * flt_0_01;
+    fz = *z * flt_0_01;
+    *(float *)(p + 0x78) = *x * flt_0_01;
     *(float *)(p + 0x7c) = fy;
     *(float *)(p + 0x80) = fz;
     return 0;

@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
-extern int g_7749d8, g_7dc424;
+extern int he_MaxActiveEventIndex, he_ActiveActionCount;
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern char str_messagebox[11];
 extern char str_f3_alwin_t_d[13];
@@ -20,8 +20,8 @@ int __cdecl ls_LoadActionsAndEvents(void *S)
     if (!ls_ReadVfsDataChecked(&c2, 4, 1, S))
         return 0;
     he_LastEventSlot = 0;
-    g_7749d8 = 0;
-    g_7dc424 = 0;
+    he_MaxActiveEventIndex = 0;
+    he_ActiveActionCount = 0;
     i = 0;
     if (cnt > 0) {
         do {
@@ -79,11 +79,11 @@ int __cdecl ls_LoadActionsAndEvents(void *S)
                     return 0;
             }
             if (rec[0x78] & 8) {
-                *(unsigned char **)(0x7d1980 + 4 * g_7749d8) = rec;
-                g_7749d8 += 1;
+                *(unsigned char **)(0x7d1980 + 4 * he_MaxActiveEventIndex) = rec;
+                he_MaxActiveEventIndex += 1;
             }
-            i = g_7dc424 + 1;
-            g_7dc424 = i;
+            i = he_ActiveActionCount + 1;
+            he_ActiveActionCount = i;
         } while (i < cnt);
     }
     he_LastEventSlot = i;

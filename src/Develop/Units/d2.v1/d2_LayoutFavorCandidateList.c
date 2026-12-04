@@ -4,7 +4,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
-#define FAVOR_WINDOWS g_f8f120
+#define FAVOR_WINDOWS d2_Windows
 #define FAVOR_TITLE (*(int*)0x0143fc2c)
 #else
 #define FAVOR_WINDOWS ((D2_WIN*)d2_Windows)
@@ -21,7 +21,9 @@ typedef struct
 } Item;
 // SIZE 0x38
 
+#ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
+#endif
 extern int g_14aad8c;
 
 int __cdecl d2_ClearAndScrollSubform(int, int, int);
@@ -49,8 +51,8 @@ int __cdecl d2_LayoutFavorCandidateList(int dialog, int selectedForm, int altern
 	}
 	d2_EnableDialogItems(n, items);
 #if defined(REBREW_GOLD)
-	g_f8f120[d2_CurrentWindowId].scroll = y;
-	g_f8f120[d2_CurrentWindowId].step = 0x70;
+	d2_Windows[d2_CurrentWindowId].scroll = y;
+	d2_Windows[d2_CurrentWindowId].step = 0x70;
 #else
 	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x21c] = y;
 	*(int*) &((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3c[0x238] = 0x70;

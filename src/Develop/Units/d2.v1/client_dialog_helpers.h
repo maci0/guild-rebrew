@@ -73,7 +73,7 @@ extern double dbl_0_0;
 extern float g_662a94;
 
 /* Current screen or menu mode, compared against 0x15..0x18. */
-extern int g_14ce86c;
+extern int d3_RenderPixelFormat;
 
 /* Dialog busy flag written while a modal dialog runs.
  * Used by d2_RunKreditFreigabeDialog and row 0x00589d00. */

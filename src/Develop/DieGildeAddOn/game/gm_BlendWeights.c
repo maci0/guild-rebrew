@@ -5,5 +5,5 @@
 float __cdecl gm_BlendWeights(float a, float b)
 {
 	return (((a - b * b) * 0.6f + 0.4f)
-	      + ((a * a - b) * 0.4f + 0.6f)) * g_6628cc;
+	      + ((a * a - b) * 0.4f + 0.6f)) * flt_0_5;
 }

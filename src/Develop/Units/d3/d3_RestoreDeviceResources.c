@@ -28,19 +28,19 @@ struct Device {
 	DeviceVtbl* vtbl;
 };
 
-extern void* g_6b5de4;
-extern void* g_6b5df4;
+extern void* d3_OverlayFont;
+extern void* d3_LineVertexBuffer;
 long __stdcall D3DXCreateFont(Device* dev, HFONT font, Font** out);
 
 /* ADDRESS: GOLDDE 0x004196e0 */
 int __cdecl d3_RestoreDeviceResources(void)
 {
-	if ((*(Font**)&g_6b5de4) == 0) {
-		D3DXCreateFont(((Device*)d3_Direct3DDevice8), (HFONT) GetStockObject(0xc), &(*(Font**)&g_6b5de4));
+	if ((*(Font**)&d3_OverlayFont) == 0) {
+		D3DXCreateFont(((Device*)d3_Direct3DDevice8), (HFONT) GetStockObject(0xc), &(*(Font**)&d3_OverlayFont));
 	}
-	if ((*(Font**)&g_6b5de4) != 0) {
-		(*(Font**)&g_6b5de4)->vtbl->OnResetDevice((*(Font**)&g_6b5de4));
+	if ((*(Font**)&d3_OverlayFont) != 0) {
+		(*(Font**)&d3_OverlayFont)->vtbl->OnResetDevice((*(Font**)&d3_OverlayFont));
 	}
-	((Device*)d3_Direct3DDevice8)->vtbl->CreateVertexBuffer((d3_Direct3DDevice8), 0x500, 0x208, 0x44, 0, &g_6b5df4);
+	((Device*)d3_Direct3DDevice8)->vtbl->CreateVertexBuffer((d3_Direct3DDevice8), 0x500, 0x208, 0x44, 0, &d3_LineVertexBuffer);
 	return d3_ApplyGammaRamp();
 }

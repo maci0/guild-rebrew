@@ -1,4 +1,4 @@
-extern char g_6b7e98[];
+extern char evt_CurrentScript[];
 
 /*
  * Ghidra decompilation reference:
@@ -39,7 +39,7 @@ int __cdecl cm_ExKillSpieler(int cmd)
 	if (e != 0) {
 		d3_FreeMeshObject(*(int*) cmd);
 	} else {
-		evt_LogScriptError(*(void**) &g_6b7e98, *(int*) ((char*) *(void**) &g_6b7e98 + 0x118), "ecmd_KillParticle: invalid handle...");
+		evt_LogScriptError(*(void**) &evt_CurrentScript, *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118), "ecmd_KillParticle: invalid handle...");
 	}
 	return 0;
 }

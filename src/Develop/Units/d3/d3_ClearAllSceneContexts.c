@@ -20,9 +20,9 @@ void __cdecl d3_ClearAllSceneContexts(void)
 	int i;
 
 	d3_SelectSceneContext(0, 0);
-	if (g_773dd8 != 0) {
-		d3_FreeQuadtreeNode(g_773dd8);
-		g_773dd8 = 0;
+	if (d3_SceneCellTree != 0) {
+		d3_FreeQuadtreeNode(d3_SceneCellTree);
+		d3_SceneCellTree = 0;
 	}
 	d3_ClearSceneState();
 	for (i = 0; i < 0x2dc; i++) {

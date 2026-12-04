@@ -16,7 +16,7 @@ void __cdecl d3_UnlinkFromRenderList(char* node)
 	} else {
 		*(char**) (*(char**) (node + 0x318) + 0x314) = *(char**) (node + 0x314);
 	}
-	if (*(char**) (node + 0x314) == g_1040640) {
+	if (*(char**) (node + 0x314) == d3_SceneRenderListTailSentinel) {
 		*(char**) (owner + 0xa8) = *(char**) (node + 0x318);
 	} else {
 		*(char**) (*(char**) (node + 0x314) + 0x318) = *(char**) (node + 0x318);

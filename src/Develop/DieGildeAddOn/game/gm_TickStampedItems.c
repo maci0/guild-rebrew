@@ -12,11 +12,11 @@ void __cdecl cm_SendSellObjekt(int, int, int, int, int, int);
 void __cdecl io_FormatTextBuffer(char*, int, int);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
 
-extern int g_775320;
+extern int gm_LastStampedItemTime;
 extern int g_775324;
 extern int g_775328;
 extern unsigned short g_77532c;
-extern int g_775330;
+extern int gm_StampedItemScanCursor;
 extern char str_NACHRICHTEN_HS_37[19];
 
 /* Ages the transient scene objects of one 32-slot block of the object table:
@@ -47,9 +47,9 @@ void __cdecl gm_TickStampedItems(void)
 		return;
 	}
 	gm_GetElapsedMinutes(gm_LastStampedItemTime, &gm_GameTime);
-	n = g_775330;
+	n = gm_StampedItemScanCursor;
 	off = n * 0x21c;
-	for (; n < g_775330 + 0x20; n++) {
+	for (; n < gm_StampedItemScanCursor + 0x20; n++) {
 		if (off >= 0x65400) {
 			break;
 		}
@@ -94,9 +94,9 @@ void __cdecl gm_TickStampedItems(void)
 		}
 		off += 0x21c;
 	}
-	g_775320 = gm_GameTime.a;
+	gm_LastStampedItemTime = gm_GameTime.a;
 	g_775324 = gm_GameTime.b;
 	g_775328 = gm_GameTime.c;
 	g_77532c = gm_GameTime.d;
-	g_775330 = (n + 1) % 0x300;
+	gm_StampedItemScanCursor = (n + 1) % 0x300;
 }

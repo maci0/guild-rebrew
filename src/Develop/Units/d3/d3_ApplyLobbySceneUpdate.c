@@ -19,9 +19,9 @@ struct NET_CHAT_LOG_PAYLOAD {
 };
 // SIZE 0x48
 
-extern Rec9baa20 g_9baa20;
+extern Rec9baa20 lb_LobbyPlayerIdTable;
 extern int g_9baa08;
-extern int g_9baa04;
+extern int d3_LobbySceneDirty;
 
 int* __cdecl d3_LookupSceneEntry(int);
 struct NET_SCENE_ENTRY* __cdecl d3_FindFreeSceneEntry(void);
@@ -38,7 +38,7 @@ int __cdecl d3_ApplyLobbySceneUpdate(char* rec, char* out)
 		out[0] = 2;
 	switch (*(int*) (rec + 0x10)) {
 	case 0:
-		g_9baa20 = *(Rec9baa20*) (rec + 0x14);
+		lb_LobbyPlayerIdTable = *(Rec9baa20*) (rec + 0x14);
 		break;
 	case 1:
 		r = d3_LookupSceneEntry(*(int*) (rec + 0x14));
@@ -82,6 +82,6 @@ int __cdecl d3_ApplyLobbySceneUpdate(char* rec, char* out)
 	}
 	if (out != 0)
 		out[0] = 1;
-	g_9baa04 = 1;
+	d3_LobbySceneDirty = 1;
 	return 0;
 }

@@ -1,6 +1,6 @@
-extern char g_6794a0[];
-extern char g_679490[];
-extern char g_679480[];
+extern char str_Illegal_array_size[];
+extern char str_Missing_rbracket[];
+extern char str_Expecting_semicolon[];
 #include <string.h>
 
 extern char* evt_CurrentScript;
@@ -97,7 +97,7 @@ unsigned int __cdecl evt_ParseVarDecl(int script, unsigned int kind)
     else
     {
         v3 = 1;
-        evt_LogScriptError(script, *(unsigned int *)(script + 0x118), (char *) &g_6794a0);
+        evt_LogScriptError(script, *(unsigned int *)(script + 0x118), (char *) &str_Illegal_array_size);
     }
     if (!evt_FindSymbol(v2, name))
     {
@@ -107,10 +107,10 @@ unsigned int __cdecl evt_ParseVarDecl(int script, unsigned int kind)
     }
     evt_ReadToken(*(unsigned int *)(evt_CurrentScript + 0x118), &tok.status);
     if (tok.data[0] != 0x1c)
-        evt_LogScriptError(v2, *(unsigned int *)(v2 + 0x118), (char *) &g_679490);
+        evt_LogScriptError(v2, *(unsigned int *)(v2 + 0x118), (char *) &str_Missing_rbracket);
     evt_ReadToken(*(unsigned int *)(evt_CurrentScript + 0x118), &tok.status);
     if (tok.data[0] == 10)
         return 1;
-    evt_LogScriptError(v2, *(unsigned int *)(v2 + 0x118), (char *) &g_679480);
+    evt_LogScriptError(v2, *(unsigned int *)(v2 + 0x118), (char *) &str_Expecting_semicolon);
     return 1;
 }

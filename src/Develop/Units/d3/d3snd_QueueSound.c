@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_681750;
+extern float d3snd_VoiceVolumeScale;
 
 int* __cdecl d3snd_PrepareVoiceSample(int, int, int, int);
 int __cdecl sb_SetVoiceVolume(int*, int);
@@ -16,7 +16,7 @@ int* __cdecl d3snd_QueueSound(int code, int arg2, int text, int variation, int d
 		return 0;
 	p = d3snd_PrepareVoiceSample(code, arg2, text, variation);
 	if (p != 0) {
-		sb_SetVoiceVolume(p, (g_681750 * 127.0f));
+		sb_SetVoiceVolume(p, (d3snd_VoiceVolumeScale * 127.0f));
 		d3snd_TrackQueuedVoice(p, delay);
 	}
 	return p;

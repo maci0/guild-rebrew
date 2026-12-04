@@ -3,10 +3,10 @@ extern int g_14b5308;
 extern int g_14b538c;
 extern int g_14b53c8;
 extern int g_14b534c;
-extern char g_6a9640[];
-extern char g_6a9624[];
-extern char g_6a9604[];
-extern char g_6a95e8[];
+extern char str_contact_VERGIFTEN[];
+extern char str_contact_SPIONE_AUSSCHALTEN[];
+extern char str_contact_SCHLEICHENDE_LAEHMUNG[];
+extern char str_contact_BEWEISE_FAELSCHEN[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -32,10 +32,10 @@ void __cdecl d2_RunDomizilKabinettMenu(int entityId, char* msg)
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunDomizilKabinettMenu, 0x67fff) != 0) {
 		if (d2_SelectedEntityUiFlags & 0x400) {
-			k1 = RegisterStatusText(g_6a9640, g_14b5308, 0x16);
-			k2 = RegisterStatusText(g_6a9624, g_14b538c, 0x16);
-			k3 = RegisterStatusText(g_6a9604, g_14b53c8, 0x16);
-			k4 = RegisterStatusText(g_6a95e8, g_14b534c, 0x16);
+			k1 = RegisterStatusText(str_contact_VERGIFTEN, g_14b5308, 0x16);
+			k2 = RegisterStatusText(str_contact_SPIONE_AUSSCHALTEN, g_14b538c, 0x16);
+			k3 = RegisterStatusText(str_contact_SCHLEICHENDE_LAEHMUNG, g_14b53c8, 0x16);
+			k4 = RegisterStatusText(str_contact_BEWEISE_FAELSCHEN, g_14b534c, 0x16);
 		}
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;

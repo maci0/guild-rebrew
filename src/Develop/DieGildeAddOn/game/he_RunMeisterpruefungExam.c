@@ -87,7 +87,7 @@ void __cdecl he_RunMeisterpruefungExam(char* u)
 			((HE_ACTION_RECORD*) u)->f_70 = 0;
 			return;
 		}
-		if (g_100f884 != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
+		if (he_ActivePromptActorId != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
 			return;
 		}
 		if (d2_DialogButtonAction == EXAM_ACCEPT_BUTTON) {

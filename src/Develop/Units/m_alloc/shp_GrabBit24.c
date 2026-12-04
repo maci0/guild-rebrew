@@ -6,8 +6,8 @@
 extern char str_shp_t_ShapeHeader[18];
 
 
-extern RGB_COLOR g_100f1a0;
-#define SHP_KEY_RGB g_100f1a0
+extern RGB_COLOR shp_KeyColor;
+#define SHP_KEY_RGB shp_KeyColor
 #if defined(REBREW_GOLD)
 #define SHP_TAG_TMP_ADDR 0x5fedc4
 #define SHP_PITCH(p) ((unsigned short) (p))

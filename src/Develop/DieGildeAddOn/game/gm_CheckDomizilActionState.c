@@ -8,10 +8,10 @@
 
 
 
-extern int g_67e964;
+extern int gm_LastDomizilActionTick;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern int g_772624;
+extern int gm_DomizilActionCounter;
 
 int __cdecl gm_StartFilteredEntitySearch(int a, int b, int c, int d, int id);
 
@@ -23,15 +23,15 @@ int __cdecl gm_CheckDomizilActionState(ENTITY_RECORD* entity, int* out)
 	int i;
 	int r;
 
-	if (g_67e964 < (*(int*)&gm_GameTime)) {
-		g_772624 = 0;
+	if (gm_LastDomizilActionTick < (*(int*)&gm_GameTime)) {
+		gm_DomizilActionCounter = 0;
 		for (i = 0; i < 768; i++) {
 			if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 6 || ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 7 ||
 				((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 5) {
-				g_772624++;
+				gm_DomizilActionCounter++;
 			}
 		}
-		g_67e964 = (*(int*)&gm_GameTime);
+		gm_LastDomizilActionTick = (*(int*)&gm_GameTime);
 	}
 	if (entity->entity_state == 3) {
 		return 0;

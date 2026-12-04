@@ -38,7 +38,7 @@ extern unsigned char* lpGebaeudeINST;
 extern unsigned char gm_CrimeGrid[];
 extern int ai_MeisterDebugState;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_100dc24;
+extern int ai_MeisterAssignedEntityId;
 extern char* ai_TrackedGoodPlanEntries;
 extern unsigned short* gm_CityEntity;
 
@@ -128,7 +128,7 @@ void __cdecl ai_CalcMeisterDiebe(Master47de* master)
 	ai_CollectGoodsResources((int) rec, (int) handle);
 	ai_PlanMeisterSupplies((int) rec, (int) handle, *(int*) (rec->home_building.s32 + 0x39));
 	ai_ArmMeisterWorkers((int) rec, (int) handle);
-	if (ai_MeisterDebugState == rec->home_building.s32 && g_100dc38 < 4) {
+	if (ai_MeisterDebugState == rec->home_building.s32 && ai_TrackedGoodPlanCount < 4) {
 		j = 0;
 		n = ai_ResourceCount;
 		e = (unsigned char*) ai_ResourceRequests;
@@ -136,11 +136,11 @@ void __cdecl ai_CalcMeisterDiebe(Master47de* master)
 			if (j >= n) {
 				break;
 			}
-			memcpy((ai_TrackedGoodPlanEntries + g_100dc38 * 0x40), e, 0x40);
+			memcpy((ai_TrackedGoodPlanEntries + ai_TrackedGoodPlanCount * 0x40), e, 0x40);
 			e = e + 0x40;
-			g_100dc38 = g_100dc38 + 1;
+			ai_TrackedGoodPlanCount = ai_TrackedGoodPlanCount + 1;
 			j = j + 1;
-		} while (g_100dc38 < 4);
+		} while (ai_TrackedGoodPlanCount < 4);
 	}
 	ai_MeisterCollectTrans((int) rec);
 	ai_MeisterTrade((int) rec, saved);
@@ -177,9 +177,9 @@ common:
 		}
 	}
 	if (ai_MeisterDebugState == rec->home_building.s32) {
-		g_100dc34 = match;
+		ai_MeisterHelperCount = match;
 		if (rec->f_1c0 != -1) {
-			g_100dc24 = gm_SearchTable67(rec->f_1c0);
+			ai_MeisterAssignedEntityId = gm_SearchTable67(rec->f_1c0);
 		}
 	}
 	j = total >> 1;

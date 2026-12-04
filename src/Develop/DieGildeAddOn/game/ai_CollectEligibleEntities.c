@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_664398[];
+extern char ai_SlotSearchStepTable[];
 extern char g_7f4e06[];
 extern char dbl_0_0[];
 #include <stdlib.h>
@@ -27,7 +27,7 @@ unsigned int __cdecl ai_CollectEligibleEntities(unsigned short* source, unsigned
 	int diff;
 	float favor;
 
-	step = *(int*) ((gm_RandomMod(0x10) & 0xffff) * 4 + (int) &g_664398);
+	step = *(int*) ((gm_RandomMod(0x10) & 0xffff) * 4 + (int) &ai_SlotSearchStepTable);
 	memset(query, 0, 0x50);
 	memset((char*) query + 0x1c, 0xff, 0x20);
 	*(int*) ((char*) query + 0x14) = 2;
@@ -41,7 +41,7 @@ unsigned int __cdecl ai_CollectEligibleEntities(unsigned short* source, unsigned
 			*out = *(unsigned short*) ai_FeudTargetEntity;
 		}
 	}
-	if ((minFavor > *(double*) &dbl_0_0 || maxFavor < *&g_662c38) && minFavor < maxFavor) {
+	if ((minFavor > *(double*) &dbl_0_0 || maxFavor < *&dbl_100_0) && minFavor < maxFavor) {
 		checkFavor = 1;
 	}
 	base = amt_GetRoleLevel(*(unsigned char*) ((char*) source + 0x166));

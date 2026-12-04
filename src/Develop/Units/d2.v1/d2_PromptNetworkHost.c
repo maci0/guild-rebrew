@@ -1,9 +1,9 @@
 #include <windows.h>
 #include <string.h>
 
-extern char g_7e22c0[];
+extern char io_GameIniPath[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_6a3a34[];
+extern char str_Menu_CHOOSENETWORK_IP[];
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
@@ -27,8 +27,8 @@ int __cdecl d2_PromptNetworkHost(void)
 	int e;
 
 	result = 0;
-	GetPrivateProfileStringA("Network", "Host", "127.0.0.1", buf, 0x104, g_7e22c0);
-	h = d2_LoadForm(0, 0, g_6a3a34);
+	GetPrivateProfileStringA("Network", "Host", "127.0.0.1", buf, 0x104, io_GameIniPath);
+	h = d2_LoadForm(0, 0, str_Menu_CHOOSENETWORK_IP);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 2);
 	io_AppendText((char*) (0x1cae));
@@ -44,8 +44,8 @@ int __cdecl d2_PromptNetworkHost(void)
 		if ((d2_DialogButtonAction != -1 || io_LastKeyScancode == 0x1c) && (d2_CurrentElementId == ok || io_LastKeyScancode == 0x1c)) {
 			result = 1;
 			strcpy(buf, d2_GetControlValue(e));
-			strcpy(g_7e2000, buf);
-			WritePrivateProfileStringA("Network", "Host", buf, g_7e22c0);
+			strcpy(nt_IniHostName, buf);
+			WritePrivateProfileStringA("Network", "Host", buf, io_GameIniPath);
 			d2_DialogCloseRequested = 1;
 		}
 	}

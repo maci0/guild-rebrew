@@ -42,9 +42,11 @@ typedef struct
 
 /* Gold window table 0xf8f120; the Gold record is 0x3c4 bytes, not the shared
  * Win_1015f40 size, so rows are addressed with the native stride. */
+#ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
+#endif
 extern D2_FORM_RECORD d2_Forms[];
-extern int g_14ce86c;
+extern int d3_RenderPixelFormat;
 
 int __cdecl d2_LoadForm(int, int, char*);
 int __cdecl gfx_CreateSurface(void*, int);
@@ -68,9 +70,9 @@ int __cdecl d2_CreateRenderableForm(int x, int y, char* formName)
 		rec = (char*) 0xfb1020 + r * 0x2ac;
 		for (i = 0; i < *(int*) (rec + 0x184); i++) {
 			w = &((GOLD_GUI_WINDOW*) d2_Windows)[((int*) (rec + 4))[i]];
-			*(int*) ((char*) &g_00f8f080[w->id] + 0x38) = 1;
+			*(int*) ((char*) &d2_Controls[w->id] + 0x38) = 1;
 			for (j = 0; j < w->count; j++) {
-				*(int*) ((char*) &g_00f8f080[w->list[j]] + 0x38) = 1;
+				*(int*) ((char*) &d2_Controls[w->list[j]] + 0x38) = 1;
 			}
 		}
 		*(int*) (rec + 0x198) = 1;
@@ -114,12 +116,12 @@ int __cdecl d2_CreateRenderableForm(int x, int y, char* formName)
 			memset(&d, 0, sizeof(d));
 			d.w = 0x100;
 			d.h = 0x100;
-			d.fmt = g_14ce86c;
+			d.fmt = d3_RenderPixelFormat;
 			p->surf[i] = d2_CreateSurface(&d, 0x10);
 			memset(&d, 0, sizeof(d));
 			d.w = 0x100;
 			d.h = 0x100;
-			d.fmt = g_14ce86c;
+			d.fmt = d3_RenderPixelFormat;
 			p->back[i] = d2_CreateSurface(&d, 0x10);
 		}
 		return id;

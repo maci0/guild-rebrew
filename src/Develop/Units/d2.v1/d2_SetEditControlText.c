@@ -16,8 +16,12 @@ typedef struct Slot {
 } Slot;
 // SIZE 0x2f4
 
-extern GuiEnt* g_00f8f080; /* 0x00f8f080 */
+#ifdef REBREW_GOLD
+extern GuiEnt* d2_Controls; /* 0x00f8f080 */
+#endif
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 
 int __cdecl d2_CalcTextWidth(const char* text, int font);
 int __cdecl d2_MeasureTextWidth(const char* text, int font);
@@ -30,7 +34,7 @@ void __cdecl d2_SetEditControlText(int slot, char* text)
 	char* par;
 	int n;
 
-	s = &g_00f8f080[slot];
+	s = &d2_Controls[slot];
 	par = (char*) s->parent;
 	if (par && s->buf) {
 		if (s->u.edit.len) {

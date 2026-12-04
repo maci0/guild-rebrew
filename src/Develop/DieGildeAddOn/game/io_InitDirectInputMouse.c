@@ -12,59 +12,60 @@ typedef struct {
 } PropDword;
 
 
-extern HINSTANCE g_14ce8a4;
-extern int g_6b5c88;
+extern HINSTANCE io_DirectInputInstance;
+extern int io_MouseAcquireFlags;
 
 
 extern int io_ActiveInputState[];
 extern short io_MouseY;
-extern short g_14ce924;
-extern char g_66cdb0[];
-extern char g_66cc50[];
-extern char g_66cc40[];
-extern char g_6711b4[];
-extern char g_670fac[];
-extern char g_67747c[];
-extern char g_67745c[];
-extern char g_67743c[];
-extern char g_67741c[];
-extern char g_677404[];
-extern char g_6773e0[];
-extern char g_6773b4[];
-extern char g_677380[];
-extern char g_677354[];
-extern char g_677334[];
-extern char g_677318[];
-extern char g_6772f8[];
-extern char g_6772d8[];
+extern short io_MouseWheelDelta;
+extern char IID_IDirectInput8A[];
+extern char str_DirectInputCreate_BetadiVersion[];
+extern char str_DirectInputCreate_Invalidparam[];
+extern char str_DirectInputCreate_OldVersion[];
+extern char str_DirectInputCreate_OutOfMemory[];
+extern char str_CreateDevice_SysMouse[];
+extern char str_SetDataFormat_SysMouse_dfDIMouse[];
+extern char str_SetCooperativeLevel_SysMouse_InvalidParam[];
+extern char str_SetCooperativeLevel_SysMouse_DIERR_NOTINITIALIZE[];
+extern char str_SetCooperativeLevel_SysMouse_Unknown_error[];
+extern char str_SetEventNotification_SysMouse[];
+extern char str_Set_buffer_size_SysMouse[];
+extern char str_CreateDevice_GUID_SysKeyboard[];
+extern char str_SetDataFormat_c_dfDIKeyboard[];
 
 HRESULT __stdcall DirectInput8Create(HINSTANCE hinst, DWORD version, const void* iid, void** out, void* outer);
 
 
 #if defined(REBREW_GOLD)
-#define g_14ce8a4 (*(HINSTANCE*) 0x1467364)
-#define g_6b5c88 (*(int*) 0x6310b8)
-#define g_14ce924 (*(short*) 0x14673e4)
+#define io_DirectInputInstance (*(HINSTANCE*) 0x1467364)
+#define io_MouseAcquireFlags (*(int*) 0x6310b8)
+#define io_MouseWheelDelta (*(short*) 0x14673e4)
 #include "Develop/Units/d2.v1/client_cursor.h"
 #define io_ActiveInputState (&io_ActiveInputCursorX)
 #define io_MouseY CursorY2
-#define g_66cc50 ((char*) 0x5eee60)
-#define g_66cc40 ((char*) 0x5eee50)
-#define g_6711b4 ((char*) 0x5eee38)
-#define g_670fac ((char*) 0x5eee20)
-#define g_67747c ((char*) 0x5f33f8)
-#define g_67745c ((char*) 0x5f33d8)
-#define g_67743c ((char*) 0x5f33b8)
-#define g_67741c ((char*) 0x5f3398)
-#define g_677404 ((char*) 0x5f3380)
-#define g_6773e0 ((char*) 0x5f335c)
-#define g_6773b4 ((char*) 0x5f3330)
-#define g_677380 ((char*) 0x5f32fc)
-#define g_677354 ((char*) 0x5f32d0)
-#define g_677334 ((char*) 0x5f32b0)
-#define g_677318 ((char*) 0x5f3294)
-#define g_6772f8 ((char*) 0x5f3274)
-#define g_6772d8 ((char*) 0x5f3254)
+#define DI_PTR_SYSMOUSE ((char*) 0x5eee60)
+#define DI_PTR_SYSKEYBOARD ((char*) 0x5eee50)
+#define DI_PTR_DFDIMOUSE ((char*) 0x5eee38)
+#define DI_PTR_DFDIKEYBOARD ((char*) 0x5eee20)
+#define str_DirectInputCreate_BetadiVersion ((char*) 0x5f33f8)
+#define str_DirectInputCreate_Invalidparam ((char*) 0x5f33d8)
+#define str_DirectInputCreate_OldVersion ((char*) 0x5f33b8)
+#define str_DirectInputCreate_OutOfMemory ((char*) 0x5f3398)
+#define str_CreateDevice_SysMouse ((char*) 0x5f3380)
+#define str_SetDataFormat_SysMouse_dfDIMouse ((char*) 0x5f335c)
+#define str_SetCooperativeLevel_SysMouse_InvalidParam ((char*) 0x5f3330)
+#define str_SetCooperativeLevel_SysMouse_DIERR_NOTINITIALIZE ((char*) 0x5f32fc)
+#define str_SetCooperativeLevel_SysMouse_Unknown_error ((char*) 0x5f32d0)
+#define str_SetEventNotification_SysMouse ((char*) 0x5f32b0)
+#define str_Set_buffer_size_SysMouse ((char*) 0x5f3294)
+#define str_CreateDevice_GUID_SysKeyboard ((char*) 0x5f3274)
+#define str_SetDataFormat_c_dfDIKeyboard ((char*) 0x5f3254)
+#else
+#define DI_PTR_SYSMOUSE (&GUID_SysMouse)
+#define DI_PTR_SYSKEYBOARD (&GUID_SysKeyboard)
+#define DI_PTR_DFDIMOUSE (&c_dfDIMouse)
+#define DI_PTR_DFDIKEYBOARD (&c_dfDIKeyboard)
 #endif
 
 /* ADDRESS: GOLDDE 0x00410480 */
@@ -74,40 +75,40 @@ int __cdecl io_InitDirectInputMouse(HWND hwnd, HINSTANCE hinst, int flags)
 	HRESULT hr;
 	PropDword dipdw;
 
-	g_14ce8a4 = hinst;
-	g_6b5c88 = flags;
+	io_DirectInputInstance = hinst;
+	io_MouseAcquireFlags = flags;
 	io_InputHwnd = hwnd;
 #if defined(REBREW_GOLD)
 	hr = DirectInputCreateA(hinst, 0x700, (LPDIRECTINPUTA*) &io_DirectInput, 0);
 #else
-	hr = DirectInput8Create(hinst, 0x800, g_66cdb0, (void**) &io_DirectInput, 0);
+	hr = DirectInput8Create(hinst, 0x800, IID_IDirectInput8A, (void**) &io_DirectInput, 0);
 #endif
 	if (hr < 0) {
 		if (hr == 0x80070481) {
-			io_FormatInputError(0, hr, g_67747c);
+			io_FormatInputError(0, hr, str_DirectInputCreate_BetadiVersion);
 			return 0;
 		}
 		if (hr == 0x80070057) {
-			io_FormatInputError(0, hr, g_67745c);
+			io_FormatInputError(0, hr, str_DirectInputCreate_Invalidparam);
 			return 0;
 		}
 		if (hr == 0x8007047e) {
-			io_FormatInputError(0, hr, g_67743c);
+			io_FormatInputError(0, hr, str_DirectInputCreate_OldVersion);
 			return 0;
 		}
 		if (hr == 0x8007000e) {
-			io_FormatInputError(0, hr, g_67741c);
+			io_FormatInputError(0, hr, str_DirectInputCreate_OutOfMemory);
 		}
 		return 0;
 	}
-	hr = io_DirectInput->vtbl->CreateDevice(io_DirectInput, g_66cc50, &io_MouseDevice, 0);
+	hr = io_DirectInput->vtbl->CreateDevice(io_DirectInput, DI_PTR_SYSMOUSE, &io_MouseDevice, 0);
 	if (hr < 0) {
-		io_FormatInputError(0, hr, g_677404);
+		io_FormatInputError(0, hr, str_CreateDevice_SysMouse);
 		return 0;
 	}
-	hr = io_MouseDevice->vtbl->SetDataFormat(io_MouseDevice, g_6711b4);
+	hr = io_MouseDevice->vtbl->SetDataFormat(io_MouseDevice, DI_PTR_DFDIMOUSE);
 	if (hr < 0) {
-		io_FormatInputError(0, hr, g_6773e0);
+		io_FormatInputError(0, hr, str_SetDataFormat_SysMouse_dfDIMouse);
 		return 0;
 	}
 	if (flags & 2) {
@@ -117,16 +118,16 @@ int __cdecl io_InitDirectInputMouse(HWND hwnd, HINSTANCE hinst, int flags)
 	}
 	if (hr != 0) {
 		if (hr == 0x80070057) {
-			io_FormatInputError(0, hr, g_6773b4);
+			io_FormatInputError(0, hr, str_SetCooperativeLevel_SysMouse_InvalidParam);
 		} else if (hr == 0x80070015) {
-			io_FormatInputError(0, hr, g_677380);
+			io_FormatInputError(0, hr, str_SetCooperativeLevel_SysMouse_DIERR_NOTINITIALIZE);
 		} else {
-			io_FormatInputError(0, hr, g_677354);
+			io_FormatInputError(0, hr, str_SetCooperativeLevel_SysMouse_Unknown_error);
 		}
 	}
 	hr = io_MouseDevice->vtbl->SetEventNotification(io_MouseDevice, 0);
 	if (hr != 0) {
-		io_FormatInputError(0, hr, g_677334);
+		io_FormatInputError(0, hr, str_SetEventNotification_SysMouse);
 		return 0;
 	}
 	dipdw.dwSize = sizeof(PropDword);
@@ -136,21 +137,21 @@ int __cdecl io_InitDirectInputMouse(HWND hwnd, HINSTANCE hinst, int flags)
 	dipdw.dwData = 0x80;
 	hr = io_MouseDevice->vtbl->SetProperty(io_MouseDevice, (const void*) 1, &dipdw);
 	if (hr < 0) {
-		io_FormatInputError(0, hr, g_677318);
+		io_FormatInputError(0, hr, str_Set_buffer_size_SysMouse);
 		return 0;
 	}
 	io_AcquireKeyboard(1);
 	*(short*) io_ActiveInputState = 200;
 	io_MouseY = 200;
-	g_14ce924 = 0;
-	hr = io_DirectInput->vtbl->CreateDevice(io_DirectInput, g_66cc40, &io_KeyboardDevice, 0);
+	io_MouseWheelDelta = 0;
+	hr = io_DirectInput->vtbl->CreateDevice(io_DirectInput, DI_PTR_SYSKEYBOARD, &io_KeyboardDevice, 0);
 	if (hr < 0) {
-		io_FormatInputError(0, hr, g_6772f8);
+		io_FormatInputError(0, hr, str_CreateDevice_GUID_SysKeyboard);
 		return 0;
 	}
-	hr = io_KeyboardDevice->vtbl->SetDataFormat(io_KeyboardDevice, g_670fac);
+	hr = io_KeyboardDevice->vtbl->SetDataFormat(io_KeyboardDevice, DI_PTR_DFDIKEYBOARD);
 	if (hr < 0) {
-		io_FormatInputError(0, hr, g_6772d8);
+		io_FormatInputError(0, hr, str_SetDataFormat_c_dfDIKeyboard);
 		return 0;
 	}
 	if (flags & 1) {

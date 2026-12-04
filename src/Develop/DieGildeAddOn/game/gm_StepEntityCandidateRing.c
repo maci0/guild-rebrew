@@ -12,10 +12,10 @@ ENTITY_CANDIDATE* __cdecl gm_StepEntityCandidateRing(void)
 	ENTITY_CANDIDATE* cur;
 
 	n = gm_EntityCandidateCount;
-	r = g_664448;
+	r = ai_CandidateRingPtr;
 	cur = r->cur;
 	if (n == 0)
-		return g_10082a0;
-	r->cur = &g_10082a0[(cur - g_10082a0 + r->step) % n];
+		return ai_ActionCandidates;
+	r->cur = &ai_ActionCandidates[(cur - ai_ActionCandidates + r->step) % n];
 	return cur;
 }

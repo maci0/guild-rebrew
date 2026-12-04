@@ -12,8 +12,8 @@ struct house {
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char g_6a5a10[];
-extern char g_6a7f1c[];
+extern char str_Berufe_Messagebox_Meisterpruefung[];
+extern char str_NACHRICHTEN_FRIEDHOF_09[];
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl he_FreeAction(char*);
@@ -53,7 +53,7 @@ void __cdecl he_HandleDeathPactPrompt(char* u)
 	switch (((HE_ACTION_RECORD*) u)->f_70) {
 	case 0:
 		if (*(char**) (u + 0x74) == 0) {
-			d2_CreateActionPopupSlot(u, 0, 0, g_6a5a10, 0x5ec);
+			d2_CreateActionPopupSlot(u, 0, 0, str_Berufe_Messagebox_Meisterpruefung, 0x5ec);
 		}
 		if (*(char**) (u + 0x74) == 0) {
 			he_FreeAction(u);
@@ -63,7 +63,7 @@ void __cdecl he_HandleDeathPactPrompt(char* u)
 		d2_SetForm(*(int*) (*(char**) (u + 0x74) + 8), 0);
 		io_AppendText((char*) ((int) str_dollar_C));
 		io_AppendText((char*) (0x40fd), h->entity_index.u16, ((HE_ACTION_RECORD*) u)->f_b8);
-		d3snd_QueueSound(-7, 0, g_6a7f1c, -1, 0);
+		d3snd_QueueSound(-7, 0, str_NACHRICHTEN_FRIEDHOF_09, -1, 0);
 		((HE_ACTION_RECORD*) u)->f_70 = 1;
 		break;
 	case 1:
@@ -77,7 +77,7 @@ void __cdecl he_HandleDeathPactPrompt(char* u)
 			((HE_ACTION_RECORD*) u)->f_70 = 0;
 			return;
 		}
-		if (g_100f884 != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
+		if (he_ActivePromptActorId != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
 			return;
 		}
 		if (d2_DialogButtonAction == DEATH_PACT_ACCEPT) {

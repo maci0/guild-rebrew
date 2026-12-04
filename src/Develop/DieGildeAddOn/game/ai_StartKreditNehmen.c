@@ -12,7 +12,7 @@ typedef struct {
 	char pad248[0x24d - 0x248];
 } BuildingRow;
 
-extern int g_6643d8[];
+extern int ai_SmallCellSearchSteps[];
 extern int gm_GameTimeHour;
 extern unsigned char* lpGebaeudePROT;
 
@@ -30,7 +30,7 @@ extern int __cdecl gm_GetLawEntry(int, int*);
 int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2)
 {
 #if defined(REBREW_GOLDDE)
-#define g_6643d8 ((int*) 0x6172c8)
+#define ai_SmallCellSearchSteps ((int*) 0x6172c8)
 #define gm_GameTimeHour (*(int*) 0x79cca4)
 #define lpGebaeudePROT (*(unsigned char**) 0x8100f0)
 #define lpGebaeudeINST (*(unsigned char**) 0x8b6134)
@@ -60,7 +60,7 @@ int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1,
 	BuildingRow* row;
 	float d;
 
-	v[0] = g_6643d8[gm_RandomMod(0x10)];
+	v[0] = ai_SmallCellSearchSteps[gm_RandomMod(0x10)];
 	if (((char*)target)[2] == 3)
 		return 0;
 	if (code != 0x33 && code != 0x13 && code != 0x10 && code != 0x11)
@@ -182,7 +182,7 @@ int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1,
 #undef AI_CREDIT_THRESHOLD_3
 #undef AI_CREDIT_RATE_SCALE
 #if defined(REBREW_GOLDDE)
-#undef g_6643d8
+#undef ai_SmallCellSearchSteps
 #undef gm_GameTimeHour
 #undef lpGebaeudePROT
 #undef lpGebaeudeINST

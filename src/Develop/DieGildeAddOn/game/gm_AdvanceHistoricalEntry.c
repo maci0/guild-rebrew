@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/g_67fbb0.h"
 
-extern int g_67fba8;
-extern Entry2c* g_67fbb0;
+extern int hst_HistoricalEntryCount;
+extern Entry2c* hst_HistoricalOfficeEntries;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
@@ -11,13 +11,13 @@ void __cdecl gm_AdvanceHistoricalEntry(void)
 {
 	int i;
 
-	for (i = 0; i < g_67fba8; i++) {
-		if (g_67fbb0[i].key == g_7728c4) {
-			g_7728c0 = g_7728c4;
-			if (i < g_67fba8 - 1)
-				g_7728c4 = g_67fbb0[i + 1].key;
+	for (i = 0; i < hst_HistoricalEntryCount; i++) {
+		if (hst_HistoricalOfficeEntries[i].key == gm_NextHistoricalOfficeId) {
+			gm_CurrentHistoricalOfficeId = gm_NextHistoricalOfficeId;
+			if (i < hst_HistoricalEntryCount - 1)
+				gm_NextHistoricalOfficeId = hst_HistoricalOfficeEntries[i + 1].key;
 			else
-				g_7728c4 = -1;
+				gm_NextHistoricalOfficeId = -1;
 			return;
 		}
 	}

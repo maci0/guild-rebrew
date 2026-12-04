@@ -13,7 +13,7 @@ int __cdecl d3_GetObjectEntity(char* p)
  * in edx across that call: msvc6 does that only for a callee compiled earlier in
  * the same translation unit, whose register use it has already seen. */
 
-extern unsigned short* g_772e98;
+extern unsigned short* cut_CombatAttackerEntity;
 
 void* __cdecl gm_GetEquippedCombatGear(char*);
 void __cdecl d3_SpawnBlutEffect(int, int, float, float, float, float);
@@ -65,7 +65,7 @@ int __cdecl cut_HandleUnitDefeat(char* e)
 			d3_ApplyWorldTransformToObject(q, *(char**) (*(char**) (e + 0x184) + 0x34) + 0x4c, *(char**) (*(char**) (e + 0x184) + 0x34) + 0x18c);
 			d3_SetObjectVisible(q, 1);
 			*(char**) (e + 0x1ac) = 0;
-			*(int*) (d3_GetObjectEntity(q) + 0xa) = *g_772e98;
+			*(int*) (d3_GetObjectEntity(q) + 0xa) = *cut_CombatAttackerEntity;
 		}
 		d2_ShowStatusBanner(buf);
 		return 1;

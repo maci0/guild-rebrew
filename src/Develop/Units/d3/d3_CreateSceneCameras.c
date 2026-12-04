@@ -2,7 +2,7 @@ extern int d3_MegaCamera;
 extern char* d3_TopViewCamera;
 extern char* d3_FrontViewCamera;
 extern char* d3_SideViewCamera;
-extern char g_6b8004;
+extern char d3_EditorModeEnabled;
 extern char s_67a9ac[];
 extern char s_67a9c4[];
 extern char s_67a9bc[];
@@ -29,7 +29,7 @@ void __cdecl d3_CreateSceneCameras(void)
 	d3_SetNodePositionXYZ((*(char**)&d3_MegaCamera), 0.0f, 0.0f, -256.0f);
 	d3_SetObjectEulerRotation((*(char**)&d3_MegaCamera), 0.0f, 0.0f, 0.0f);
 	d3_RegisterSceneObjectTl((*(char**)&d3_MegaCamera));
-	if (g_6b8004 != 0) {
+	if (d3_EditorModeEnabled != 0) {
 		d3_TopViewCamera = d3_SpawnObject(3, s_67a9c4);
 		d3_SetNodePositionXYZ(d3_TopViewCamera, 0.0f, 256.0f, 0.0f);
 		d3_SetObjectEulerRotation(d3_TopViewCamera, -1.5707964f, 0.0f, 0.0f);

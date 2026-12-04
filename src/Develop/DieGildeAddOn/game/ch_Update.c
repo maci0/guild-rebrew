@@ -2,14 +2,14 @@
 int d3_ActiveScene = 17052352;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern volatile int gm_GameTicks;
-extern int g_6b5c30;
-extern int g_67531c;
-extern char* g_6b5c54;
-extern char* g_6b5c58;
+extern int ch_FootstepVoicesThisFrame;
+extern int ch_SkipUpdateFlag;
+extern char* ch_PathGridSceneCache;
+extern char* ch_RenderContextSceneCache;
 extern char tp_ch_PathGrid[];
-extern char g_6756a0[];
-extern char g_67540c[];
-extern char g_67567c[];
+extern char str_sitzend_sitz_newnoise[];
+extern char str_stehen_stehen_newnoise[];
+extern char str_ch_Update_invalid_c_universe[];
 
 void __cdecl ch_BackupGrid(char* m);
 #include "Develop/DieGildeAddOn/game/ch_action.h"
@@ -41,18 +41,18 @@ int __cdecl ch_Update(void)
 	char* list[32];
 
 	ch_UpdateTime = gm_GameTicks;
-	g_6b5c30 = 0;
-	if (g_67531c == 0) {
+	ch_FootstepVoicesThisFrame = 0;
+	if (ch_SkipUpdateFlag == 0) {
 		return 0;
 	}
-	if (g_6b5c54 != (char*) d3_ActiveScene || g_6b5c58 != (char*) d3_ActiveScene) {
-		if (*(char**) tp_ch_PathGrid != 0 && g_6b5c54 != (char*) d3_ActiveScene) {
+	if (ch_PathGridSceneCache != (char*) d3_ActiveScene || ch_RenderContextSceneCache != (char*) d3_ActiveScene) {
+		if (*(char**) tp_ch_PathGrid != 0 && ch_PathGridSceneCache != (char*) d3_ActiveScene) {
 			ch_BackupGrid(*(char**) tp_ch_PathGrid);
-			g_6b5c54 = (char*) d3_ActiveScene;
+			ch_PathGridSceneCache = (char*) d3_ActiveScene;
 		}
-		if (d3_ActiveScene != 0 && d3_CurrentContextIndex != 0 && *(char**) ((char*) d3_ActiveScene + 0xb0) != 0 && g_6b5c58 != (char*) d3_ActiveScene) {
+		if (d3_ActiveScene != 0 && d3_CurrentContextIndex != 0 && *(char**) ((char*) d3_ActiveScene + 0xb0) != 0 && ch_RenderContextSceneCache != (char*) d3_ActiveScene) {
 			ch_BackupGrid(*(char**) ((char*) d3_ActiveScene + 0xb0));
-			g_6b5c58 = (char*) d3_ActiveScene;
+			ch_RenderContextSceneCache = (char*) d3_ActiveScene;
 		}
 	}
 	for (p = (char**) ch_CharacterSlots; (int) p < (int) (ch_CharacterSlots + 0x300); p++) {
@@ -91,7 +91,7 @@ int __cdecl ch_Update(void)
 			if ((f & 0x1000) != 0 && (f & 2) == 0 &&
 			    (*(*(char**) (*(char**) (*p + 0x34) + 0x1ec) + CH_UPDATE_FLAG_OFF) & 0x40) == 0) {
 				if ((f & 0x10) != 0) {
-					ch_AttachAni(*p, g_6756a0, 0);
+					ch_AttachAni(*p, str_sitzend_sitz_newnoise, 0);
 					if (*(char**) (*p + 0x70) != 0) {
 						*(*(char**) (*p + 0x70) + 0x6c) = 0;
 						*(*(char**) (*p + 0x70) + 0x6d) &= 0xef;
@@ -100,7 +100,7 @@ int __cdecl ch_Update(void)
 						*(*p + 0x8d) &= 0xef;
 					}
 				} else {
-					ch_AttachAni(*p, g_67540c, 0);
+					ch_AttachAni(*p, str_stehen_stehen_newnoise, 0);
 					if (*(char**) (*p + 0x70) != 0) {
 						*(*(char**) (*p + 0x70) + 0x6c) = 0;
 						*(*(char**) (*p + 0x70) + 0x6d) &= 0xef;
@@ -112,7 +112,7 @@ int __cdecl ch_Update(void)
 			}
 		}
 		if (*p != 0 && *(int*) (*p + 0x88) != *(int*) (*(char**) (*p + 0x34) + CH_UPDATE_SCENE_OFF)) {
-			ReportClientMessage(g_67567c);
+			ReportClientMessage(str_ch_Update_invalid_c_universe);
 		}
 	}
 	ch_UpdateFades();

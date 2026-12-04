@@ -28,10 +28,10 @@ int __cdecl ai_RunWohnsitzBauen(char* kontext, char* ziel, char* aktion)
 		((HE_MESSAGE_HEADER*) msg)->f_30 = gm_GameTimeSliceDword;
 		((HE_MESSAGE_HEADER*) msg)->f_34.s16 = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (aktion + 4);
-		cm_SendLogAction(g_67e968);
+		cm_SendLogAction(str_building_upgrade);
 		cm_RequestMoveCredits(-1, *(int*) (kontext + 4), (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (ziel + 4)) * 0.3f));
 		cm_SendCopyEntityData(msg);
-		cm_SendTraceEnd(g_67e968);
+		cm_SendTraceEnd(str_building_upgrade);
 		return 0x11;
 	}
 	return amt_ExecGebaeudeBauen(kontext, ziel, aktion) ? 0x11 : 0;

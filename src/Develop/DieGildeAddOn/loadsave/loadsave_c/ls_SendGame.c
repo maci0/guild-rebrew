@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include <windows.h>
 
-extern char g_6a24d0[];
+extern char str_rbn[];
 typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -29,7 +29,7 @@ int __cdecl ls_SendGame(char* path)
 	int sent;
 
 	n = 0;
-	h = vfs_Tfopen(path, g_6a24d0, vfs_RootDir);
+	h = vfs_Tfopen(path, str_rbn, vfs_RootDir);
 	if (h == 0) {
 		return 0;
 	}
@@ -61,7 +61,7 @@ int __cdecl ls_SendGame(char* path)
 		main_PumpWindowMessages();
 		cm_StepCommandQueue();
 	}
-	while (g_1005760 != 0) {
+	while (cm_CommandQueueCount != 0) {
 		main_PumpWindowMessages();
 		cm_StepCommandQueue();
 	}

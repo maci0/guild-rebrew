@@ -15,13 +15,13 @@ typedef struct
 } D2_POPUP_ELEMENT;
 // SIZE 0x2f4
 
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
-extern int g_67d394;
+#endif
+extern int d2_SliderInputResourceId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_ScreenHeight;
-extern int g_1040494;
-extern int g_102d028;
-extern int g_102d02c;
+extern int d2_SliderCaptureX;
+extern int d2_SliderCaptureY;
 extern int d2_DefaultFontId;
 
 char* __cdecl d2_GetResourceData(int id);
@@ -30,6 +30,10 @@ void __cdecl d2_SetClipRect(int a, int b, int c, int d);
 void __cdecl d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
 void __cdecl d2_SelectFont(int font);
 void __cdecl d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
+#if !defined(REBREW_GOLD)
+extern int d2_ScreenHeight;
+extern int d2_ViewportWidth;
+#endif
 #if defined(REBREW_GOLD)
 typedef struct
 {
@@ -48,9 +52,9 @@ typedef struct
 	char pad12[0x2ec - 0x12];
 } D2_POPUP_ELEMENT_GOLD;
 
-extern char* g_00f8f080;
-extern short g_00fb9070;
-extern short g_00fb9072;
+extern char* d2_Controls;
+extern short d2_ScreenHeight;
+extern short d2_ViewportWidth;
 extern short io_CursorYGold;
 
 D2_POPUP_GLYPH_GOLD* __cdecl d2_GetResourceBankEntry(char* font, int c);
@@ -76,7 +80,7 @@ void __cdecl d2_DrawFieldSliderPopup(char* f, int surf)
 	int y;
 	char buf[24];
 
-	e = &((D2_POPUP_ELEMENT_GOLD*) g_00f8f080)[*(int*) (f + 0x134)];
+	e = &((D2_POPUP_ELEMENT_GOLD*) d2_Controls)[*(int*) (f + 0x134)];
 	font = d2_GetResourceData(*(int*) 0x5fe738);
 	g0 = d2_GetResourceBankEntry(font, 0);
 	g1 = d2_GetResourceBankEntry(font, 1);
@@ -84,7 +88,7 @@ void __cdecl d2_DrawFieldSliderPopup(char* f, int surf)
 	g3 = d2_GetResourceBankEntry(font, 3);
 	x = e->x - 0x20;
 	y = *(int*) (f + 0x20) - g0->h - 0x64;
-	d2_SetClipRect(0, 0, g_00fb9072, g_00fb9070);
+	d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 	d2_DrawShapeFrame(x, y, surf, font, 0);
 	d2_DrawShapeFrame(x, g0->h + y + 0x64, surf, font, 1);
 	d2_DrawShapeFrame(x, g0->h + y, surf, font, 2);
@@ -111,22 +115,22 @@ void __cdecl d2_DrawFieldSliderPopup(char* f, int surf)
 	char buf[24];
 
 	e = &((D2_POPUP_ELEMENT*)d2_Controls)[*(int*) (f + 0x134)];
-	font = d2_GetResourceData(g_67d394);
+	font = d2_GetResourceData(d2_SliderInputResourceId);
 	g0 = d2_GetBankEntry(font, 0);
 	g1 = d2_GetBankEntry(font, 1);
 	g2 = d2_GetBankEntry(font, 2);
 	g3 = d2_GetBankEntry(font, 3);
 	x = e->i[0x10 / 4] - 0x20;
 	y = *(int*) (f + 0x20) - g0->h - 0x64;
-	d2_SetClipRect(0, 0, g_1040494, d2_ScreenHeight);
+	d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 	d2_DrawSpriteFromSet(x, y, surf, font, 0);
 	d2_DrawSpriteFromSet(x, g0->h + y + 0x64, surf, font, 1);
 	d2_DrawSpriteFromSet(x, g0->h + y, surf, font, 2);
 	y = io_ActiveCursorY - g3->h / 2;
 	x += g0->w / 2 - g3->w / 2;
 	d2_DrawSpriteFromSet(x, y, surf, font, 3);
-	g_102d028 = x;
-	g_102d02c = y;
+	d2_SliderCaptureX = x;
+	d2_SliderCaptureY = y;
 	if (*(int*) (f + 0x12c) < 100000 && *(int*) (f + 0x12c) > -100000) {
 		d2_SelectFont(d2_DefaultFont + 1);
 		_itoa(*(int*) (f + 0x12c), buf, 10);

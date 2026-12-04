@@ -72,11 +72,11 @@ int __cdecl gm_RandomMod(int);
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 typedef struct ResetProto { unsigned char kind; unsigned char rest[0x24c]; } ResetProto;
-extern int g_6a3420; extern int g_774954; extern char g_774965; extern int nt_ClientSocket; extern int d2_SuppressOverlay; extern double g_662cc0;
+extern int cut_PendingCutscenesReady; extern int main_ExitGameLoopFlag; extern char gm_RoundSkipPromptFlag; extern int nt_ClientSocket; extern int d2_SuppressOverlay; extern double dbl_2_5;
 #if defined(REBREW_GOLD)
-extern short g_00fb9070; extern short g_00fb9072; extern int gm_CurrentYear;
+extern short d2_ScreenHeight; extern short d2_ViewportWidth; extern int gm_CurrentYear;
 #else
-extern int d2_ScreenHeight; extern int g_1040494;
+extern int d2_ScreenHeight; extern int d2_ViewportWidth;
 #endif
 /* ADDRESS: GOLDTL 0x00543080 */
 /* ADDRESS: GOLDDE 0x00529910 */
@@ -116,7 +116,7 @@ void __cdecl gm_RunRoundUpdate(void)
 			*&main_LoopFlags = 0x24087;
 			io_FormatTextBuffer(messageText, 0x79);
 			if (!d2_ShowModalMessageBox(messageText, 1)) {
-				g_774954 = 1;
+				main_ExitGameLoopFlag = 1;
 				main_ExitToFrameHandler((int) main_RunGameLoop);
 				return;
 			}
@@ -130,25 +130,25 @@ void __cdecl gm_RunRoundUpdate(void)
 		sv_WaitForNetworkSync(0x24087);
 	}
 	cut_ResetEventSlots(0);
-	if (cut_RunPendingCutscenes(tmpIdx) && g_6a3420) {
+	if (cut_RunPendingCutscenes(tmpIdx) && cut_PendingCutscenesReady) {
 #if defined(REBREW_GOLD)
-		g_1040488 = 0;
-		g_1040480 = g_00fb9072;
-		g_1040484 = 0;
-		g_104048c = g_00fb9070;
+		d2_DirtyMinX = 0;
+		d2_DirtyMaxX = d2_ViewportWidth;
+		d2_DirtyMaxY = 0;
+		d2_DirtyMinY = d2_ScreenHeight;
 #else
-		g_1040488 = 0;
-		g_1040480 = g_1040494;
-		g_1040484 = 0;
-		g_104048c = d2_ScreenHeight;
+		d2_DirtyMinX = 0;
+		d2_DirtyMaxX = d2_ViewportWidth;
+		d2_DirtyMaxY = 0;
+		d2_DirtyMinY = d2_ScreenHeight;
 #endif
 		d2_ClearSurface(*&d2_ScreenSurface);
 		d2_SetBackdropResource(0x79d);
 	}
 	he_TickEventDeals();
 	he_TickApEvents();
-	if (g_6a3420) {
-		tmpVal = d2_LoadForm(0, 0, ((int) &g_6a3420 + 0xf8c));
+	if (cut_PendingCutscenesReady) {
+		tmpVal = d2_LoadForm(0, 0, ((int) &cut_PendingCutscenesReady + 0xf8c));
 		d2_CenterForm(tmpVal, 3);
 		d2_SetForm(tmpVal, 1);
 		io_AppendText((char*) (0x7d));
@@ -222,7 +222,7 @@ void __cdecl gm_RunRoundUpdate(void)
 		gm_UpdateEconomyStats();
 		gm_GetDisasterState(&st);
 		if (st.head == -1) {
-			gm_InitDisasterState(1, 0x3f800000, 0x3f000000, (10.0 - (double)(4 - gm_DifficultyLevel) * g_662cc0));
+			gm_InitDisasterState(1, 0x3f800000, 0x3f000000, (10.0 - (double)(4 - gm_DifficultyLevel) * dbl_2_5));
 		} else {
 			gm_UpdateDisasterState();
 		}
@@ -244,14 +244,14 @@ void __cdecl gm_RunRoundUpdate(void)
 		*ptr = 0;
 		ptr = &ptr[0x87];
 	} while ((int) ptr < ((int) &g_85a0a4 + 0x1e8));
-	if (g_6a3420) {
-		if (g_774965 && !(gm_ClientModeFlags & 4)) {
+	if (cut_PendingCutscenesReady) {
+		if (gm_RoundSkipPromptFlag && !(gm_ClientModeFlags & 4)) {
 			tmpVal = d2_CreateScrollPerga();
 			d2_SetForm(tmpVal, 2);
 			io_AppendText((char*) (0x7d));
 			d2_SetForm(tmpVal, 1);
 			io_AppendText((char*) (0x1ba0), *(int*) &gm_LocalPlayerSlot & 0xffff, *(int*) &gm_LocalPlayerSlot & 0xffff);
-			d3snd_QueueSound(0xfffffff9, 0, ((int) &g_6a3420 + 0xf6c), 0xffffffff, 0);
+			d3snd_QueueSound(0xfffffff9, 0, ((int) &cut_PendingCutscenesReady + 0xf6c), 0xffffffff, 0);
 			tmpIdx = main_RunFrameLoop((int) gm_RunRoundUpdate, 0x66087);
 			while (tmpIdx) {
 #if defined(REBREW_GOLD)
@@ -267,9 +267,9 @@ void __cdecl gm_RunRoundUpdate(void)
 			}
 			d2_DestroyForm(tmpVal);
 			main_PlayOutroMovie();
-			g_774954 = 1;
+			main_ExitGameLoopFlag = 1;
 		}
-		if (g_6a3420 && !g_774954) {
+		if (cut_PendingCutscenesReady && !main_ExitGameLoopFlag) {
 			if (!(*&nt_NetSyncFlags & 8) && nt_ClientSocket != -1) {
 				hst_ShowDueHistoryScroll(0);
 			} else {

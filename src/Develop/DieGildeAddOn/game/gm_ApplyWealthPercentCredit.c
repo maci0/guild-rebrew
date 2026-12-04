@@ -3,7 +3,7 @@
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 unsigned short __cdecl gm_RandomMod(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
-extern double g_6629c8;
+extern double dbl_1_0_alt;
 int  __cdecl gm_HasActiveSpecialObject(void*, int);
 void __cdecl io_FormatTextBuffer(void*, int, int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
@@ -29,7 +29,7 @@ int __cdecl gm_ApplyWealthPercentCredit(void* request)
 		return 0x400;
 	}
 	roll = gm_RandomMod(2);
-	d = (double) roll + g_6629c8;
+	d = (double) roll + dbl_1_0_alt;
 	n = (((double) gm_CalcPersonWealth(p->entity_index.u16) * d) *
 	    dbl_0_01);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);

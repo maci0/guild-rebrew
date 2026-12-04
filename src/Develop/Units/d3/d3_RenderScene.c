@@ -18,7 +18,7 @@ void __cdecl d3_UpdateAndRenderEffect(char*);
 void __cdecl d3_RenderSky(void*);
 void __cdecl d3_UpdateSceneOverlayObjects(void);
 void __cdecl d3_FlushRenderQueues(void);
-extern float g_5ebaa4;
+extern float flt_1_0000ep10;
 
 /* ADDRESS: GOLD 0x0043e200 */
 void __cdecl d3_RenderScene(unsigned int pass, int overlay)
@@ -83,7 +83,7 @@ void __cdecl d3_RenderScene(unsigned int pass, int overlay)
     if ((*(unsigned char*) 0xfe7670 & 0x40) == 0x40 && *(int*) 0x63344c &&
         *(int*) 0xfb9904 && *(int*) 0xfb9908 && (*(unsigned char*) 0xfb9928 & 1))
         d3_VisitSceneObjectsUntilStopped(*(char**) 0x5fb5b0, 0, pass, d3_RenderMirroredObject, (void*) 0xfb9900);
-    if (*(float*) 0xfc5344 == g_5ebaa4)
+    if (*(float*) 0xfc5344 == flt_1_0000ep10)
         *(float*) 0xfc5344 = 0.0;
     *(int*) 0x633470 = *(int*) 0xfc2dcc;
     *(int*) 0x633488 = *(int*) 0xfe75b0;
@@ -140,13 +140,13 @@ struct D3_SCENE_MESH {
 };
 
 extern void* d3_Direct3DDevice8;
-extern char g_6b8018, g_6b8060, g_6b8061;
-extern float g_104329c, g_10425fc, g_10432a0, g_662c94;
-extern int g_6b89c0, g_6b8050, d3_RenderedFaceCount, d3_FrameFaceCount, d3_FrameVertexCount, g_6b8034;
-extern void* g_6b8068;
-extern char* g_6b86ec;
+extern char d3_Initialized, d3_FogEnabled, d3_FloorFogClampEnabled;
+extern float d3_SceneFogEnd, d3_SceneFogStart, d3_FrameMinDepth, flt_1_0000ep10;
+extern int d3_ActiveSky, d3_FrameUpdatedObjectCount, d3_RenderedFaceCount, d3_FrameFaceCount, d3_FrameVertexCount, d3_AuxiliaryFrameStat;
+extern void* d3_AlphaRenderListHead;
+extern char* d3_VisibleObjectListHead;
 extern char d3_RenderQualityFlags[1];
-extern unsigned char g_6b7ffe;
+extern unsigned char d3_CullDisabled;
 #define DEV_43ad20 ((D3_SCENE_DEVICE*) d3_Direct3DDevice8)
 
 extern int d3_ViewportRect[4];
@@ -175,7 +175,7 @@ void __cdecl d3_RenderScene(char a0, int a1)
 		v3 = 0;
 		d3_SceneRenderLock = 0;
 	}
-	if (g_6b8018 && !v3 && *(int*) ADDR_6B8014) {
+	if (d3_Initialized && !v3 && *(int*) ADDR_6B8014) {
 		v10 = 3;
 		d3_SceneRenderLock = 1;
 		DEV_43ad20->vtbl->Clear(DEV_43ad20, 1, d3_ViewportRect, 3, *(int*) 0x6b805c, 1.0f, 0);
@@ -193,35 +193,35 @@ void __cdecl d3_RenderScene(char a0, int a1)
 			d3_BuildSceneShadows();
 		}
 		if (*(int*) 0x6b8300) {
-			if (g_6b8060 && g_6b8061) {
+			if (d3_FogEnabled && d3_FloorFogClampEnabled) {
 				fogDistance = d3_CalcFloorFogDistance(*(int*) 0x6b8300, *(int*) ADDR_6B8014 + 0x4c, *(int*) ADDR_6B8014 + 0x18c);
-				if (fogDistance < g_104329c) {
-					d3_SetFogRange((1.0f - (g_104329c - fogDistance) / g_104329c) * g_10425fc, fogDistance);
+				if (fogDistance < d3_SceneFogEnd) {
+					d3_SetFogRange((1.0f - (d3_SceneFogEnd - fogDistance) / d3_SceneFogEnd) * d3_SceneFogStart, fogDistance);
 				} else {
-					d3_SetFogRange(g_10425fc, g_104329c);
+					d3_SetFogRange(d3_SceneFogStart, d3_SceneFogEnd);
 				}
 			}
 			DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x24, *(int*) 0x1042ce4);
 			DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x25, *(int*) 0x1042a14);
 		}
 		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x8b, -1);
-		d3_BeginScenePass(g_6b8060, *(int*) 0x6b805c, 1);
-		if (g_6b89c0) {
-			d3_UpdateAndRenderSky(g_6b89c0);
+		d3_BeginScenePass(d3_FogEnabled, *(int*) 0x6b805c, 1);
+		if (d3_ActiveSky) {
+			d3_UpdateAndRenderSky(d3_ActiveSky);
 		}
 		if (*(int*) 0x6b8300) {
 			d3_RenderFloorTerrain(*(int*) 0x6b8300);
 		}
 		*(int*) 0x6b8054 = 0;
-		g_6b8050 = 0;
+		d3_FrameUpdatedObjectCount = 0;
 		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x89, 1);
-		for (v3 = (int) g_6b86ec; v3; v3 = *(int*) (v3 + 0x1f0)) {
+		for (v3 = (int) d3_VisibleObjectListHead; v3; v3 = *(int*) (v3 + 0x1f0)) {
 			d3_RenderRootSceneObjects(v3, 0);
 		}
 		if (*(int*) ADDR_1043028) {
 			d3_RenderPlanarReflections(*(int*) ADDR_1043028);
 		}
-		for (outer = g_6b8068; outer; outer = (int*) outer[10]) {
+		for (outer = d3_AlphaRenderListHead; outer; outer = (int*) outer[10]) {
 			DEV_43ad20->vtbl->SetTransform(DEV_43ad20, 0x100, (void*) outer[1]);
 			if (outer[6] >= 0) {
 				d3_SelectActiveObjectLights(outer[4], outer[5], *(int*) (*outer + 0x1cc) + 0x280, 0, 0);
@@ -244,7 +244,7 @@ void __cdecl d3_RenderScene(char a0, int a1)
 				drawNode = (int*) drawNode[9];
 			} while (drawNode);
 		}
-		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x16, (g_6b7ffe == 0) * 2 + 1);
+		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x16, (d3_CullDisabled == 0) * 2 + 1);
 		DEV_43ad20->vtbl->SetRenderState(DEV_43ad20, 0x89, 0);
 		if ((unsigned char) d3_RenderQualityFlags[0] & 0x1c) {
 			d3_RenderShadowPatches(*(int*) ADDR_6B8014);
@@ -253,10 +253,10 @@ void __cdecl d3_RenderScene(char a0, int a1)
 			d3_RenderWaterFloorCells(*(int*) 0x6b8300, a1);
 		}
 		m_pool_clear((int) &d3_RenderNodePool);
-		g_6b8068 = 0;
+		d3_AlphaRenderListHead = 0;
 		d3_RenderSceneList();
 		d3_EndScenePass();
-		if (g_10432a0 == g_662c94) {
+		if (d3_FrameMinDepth == flt_1_0000ep10) {
 			*(int*) 0x10432a0 = 0;
 		}
 		*(int*) 0x6b8044 = *(int*) 0x1052bac;
@@ -265,7 +265,7 @@ void __cdecl d3_RenderScene(char a0, int a1)
 		*(int*) 0x6b8030 = d3_FrameFaceCount;
 		d3_SceneRenderLock -= 1;
 		*(int*) ADDR_6B8040 = d3_FrameVertexCount;
-		g_6b8034 = 0;
+		d3_AuxiliaryFrameStat = 0;
 		*(int*) 0x6b8038 = *(int*) 0x1052bb0;
 	}
 }

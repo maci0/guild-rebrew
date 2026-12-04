@@ -10,21 +10,21 @@
 #include <time.h>
 
 char g_14ce724[1] = {0};
-char g_14ce8c6[1] = {0};
-char g_14ce8c8[1] = {0};
-char g_14ce8ca[1] = {0};
-int g_14ce8d4 = 0;
-char g_14ce8dc[1] = {0};
-int g_14ce8e4 = 0;
-char g_14ce8ec[1] = {0};
-char g_14ce8f0[1] = {0};
-char g_14ce8f4[1] = {0};
-char g_14ce8f8[1] = {0};
-char g_14ce8fc[1] = {0};
-char g_14ce900[1] = {0};
-char g_14ce904[1] = {0};
-void * g_6623a8 = 0;
-char g_6629c8[1] = {0};
+char io_NetSyncStateShort0[1] = {0};
+char io_NetSyncStateShort2[1] = {0};
+char io_NetSyncStateShort4[1] = {0};
+int io_LeftButtonDoubleClicked = 0;
+char io_LeftButtonDragLock[1] = {0};
+int io_RightButtonHeld = 0;
+char io_RightButtonPressed[1] = {0};
+char io_NetSyncMouseState0[1] = {0};
+char io_NetSyncMouseState1[1] = {0};
+char io_NetSyncMouseState2[1] = {0};
+char io_NetSyncMouseState3[1] = {0};
+char io_MouseWheelUp[1] = {0};
+char io_MouseWheelDown[1] = {0};
+void * imp_AIL_waveOutClose = 0;
+char dbl_1_0_alt[1] = {0};
 unsigned short g_current_hour = 0;
 
 /* String literal globals */

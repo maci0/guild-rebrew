@@ -1,8 +1,8 @@
 #include "Develop/Units/d3/d3_object.h"
 extern int d3_ActiveScene;
-extern int g_699b10;
-extern int g_6b86d8;
-extern int g_6b86dc;
+extern int evt_ShopIntroScriptId;
+extern int d3_MaxLightingUpdateVerts;
+extern int d3_MaxGeometryUpdateVerts;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
@@ -20,16 +20,16 @@ void __cdecl d3_CleanupBuildingScene(void)
 
 	d3_TraverseSceneObjects(d3_ActiveScene, 0, 0xa0, (void*) d3snd_StopSceneObjectSfxVoice);
 	d3snd_StopAllAmbientVoices();
-	g_6b86d8 = 0x400;
-	g_6b86dc = 0x40;
-	if (g_699b10 != -1) {
-		p = evt_FindScriptById(g_699b10);
+	d3_MaxLightingUpdateVerts = 0x400;
+	d3_MaxGeometryUpdateVerts = 0x40;
+	if (evt_ShopIntroScriptId != -1) {
+		p = evt_FindScriptById(evt_ShopIntroScriptId);
 		if (p != 0) {
 			evt_RequestScriptExit(p);
 			evt_WaitForScriptExit(*(int*) (p + 0x100));
-			g_699b10 = -1;
+			evt_ShopIntroScriptId = -1;
 		}
 	}
 	ch_ClearSceneActionFinishCallbacks(d3_ActiveScene);
-	g_67530c = -1;
+	ch_RenderSceneId = -1;
 }

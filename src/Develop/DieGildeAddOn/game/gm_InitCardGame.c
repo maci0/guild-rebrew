@@ -43,8 +43,8 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-extern Card_1007ce0 g_1007ce0[24];
-extern Player g_1007e60[2];
+extern Card_1007ce0 gm_CardGameSlots[24];
+extern Player gm_CardGamePlayers[2];
 extern char* g_14a62d8[];
 
 unsigned short __cdecl gm_RandomMod(int n);
@@ -62,30 +62,30 @@ int __cdecl gm_InitCardGame(char* owner, Game* game)
 	double d;
 	Player* p;
 
-	g_1007cd4 = 0;
+	gm_CardGameState = 0;
 	if (owner == 0 || owner[2] != 6 || game == 0) {
 		return 0;
 	}
-	memset(g_1007e60, 0, sizeof(g_1007e60));
-	g_1007cd4 = (char*) game;
+	memset(gm_CardGamePlayers, 0, sizeof(gm_CardGamePlayers));
+	gm_CardGameState = (char*) game;
 	memset(game, 0, sizeof(Game));
-	((Game*) g_1007cd4)->owner = owner;
+	((Game*) gm_CardGameState)->owner = owner;
 	money = gm_AmountToUnits(gm_SumQueryEntryValues(((ENTITY_SLOT*) owner)->linked_list_head, gm_ActiveTownIndex), gm_ActiveTownIndex);
 	d = MAXV(10000.0, money);
-	((Game*) g_1007cd4)->pot = gm_ConvertUnitsToAmount((d / (log10(d) + 1.0) * 0.1f), gm_ActiveTownIndex);
-	((Game*) g_1007cd4)->limit = ((Game*) g_1007cd4)->pot / (gm_RandomMod(3) + 7);
-	((Game*) g_1007cd4)->stake = ((Game*) g_1007cd4)->limit;
-	((Game*) g_1007cd4)->fb8 = 4;
+	((Game*) gm_CardGameState)->pot = gm_ConvertUnitsToAmount((d / (log10(d) + 1.0) * 0.1f), gm_ActiveTownIndex);
+	((Game*) gm_CardGameState)->limit = ((Game*) gm_CardGameState)->pot / (gm_RandomMod(3) + 7);
+	((Game*) gm_CardGameState)->stake = ((Game*) gm_CardGameState)->limit;
+	((Game*) gm_CardGameState)->fb8 = 4;
 	for (i = 0; i < 6; i++) {
 		for (j = 0; j < 4; j++) {
-			g_1007ce0[i * 4 + j].rank = i;
-			g_1007ce0[i * 4 + j].suit = j;
+			gm_CardGameSlots[i * 4 + j].rank = i;
+			gm_CardGameSlots[i * 4 + j].suit = j;
 		}
 	}
 	for (i = 0; i < 2; i++) {
-		p = &g_1007e60[i];
+		p = &gm_CardGamePlayers[i];
 		if (i != 0) {
-			p->kind = g_1007e60[0].kind == 0;
+			p->kind = gm_CardGamePlayers[0].kind == 0;
 		} else {
 			p->kind = gm_RandomMod(2);
 		}
@@ -95,37 +95,37 @@ int __cdecl gm_InitCardGame(char* owner, Game* game)
 			strncpy(p->name, g_14a5dbc[gm_RandomMod(0xbf)], 0xf);
 			switch (gm_RandomMod(4)) {
 			case 0:
-				((Game*) g_1007cd4)->seats[i].portrait = gm_FindHeadIconIndex("buerger_MANN") + 0x639;
+				((Game*) gm_CardGameState)->seats[i].portrait = gm_FindHeadIconIndex("buerger_MANN") + 0x639;
 				break;
 			case 1:
-				((Game*) g_1007cd4)->seats[i].portrait = gm_FindHeadIconIndex("Handwerker_MANN") + 0x639;
+				((Game*) gm_CardGameState)->seats[i].portrait = gm_FindHeadIconIndex("Handwerker_MANN") + 0x639;
 				break;
 			case 2:
-				((Game*) g_1007cd4)->seats[i].portrait = gm_FindHeadIconIndex("buerger3_DICKER") + 0x639;
+				((Game*) gm_CardGameState)->seats[i].portrait = gm_FindHeadIconIndex("buerger3_DICKER") + 0x639;
 				break;
 			case 3:
-				((Game*) g_1007cd4)->seats[i].portrait = gm_FindHeadIconIndex("schneider1_MANN") + 0x639;
+				((Game*) gm_CardGameState)->seats[i].portrait = gm_FindHeadIconIndex("schneider1_MANN") + 0x639;
 				break;
 			}
 		} else {
 			strncpy(p->name, gm_FemaleNames[gm_RandomMod(0x70)], 0xf);
 			switch (gm_RandomMod(4)) {
 			case 0:
-				((Game*) g_1007cd4)->seats[i].portrait = gm_FindHeadIconIndex("buergerin_frau") + 0x639;
+				((Game*) gm_CardGameState)->seats[i].portrait = gm_FindHeadIconIndex("buergerin_frau") + 0x639;
 				break;
 			case 1:
-				((Game*) g_1007cd4)->seats[i].portrait = gm_FindHeadIconIndex("buergerin2_frau") + 0x639;
+				((Game*) gm_CardGameState)->seats[i].portrait = gm_FindHeadIconIndex("buergerin2_frau") + 0x639;
 				break;
 			case 2:
-				((Game*) g_1007cd4)->seats[i].portrait = gm_FindHeadIconIndex("minerin_frau") + 0x639;
+				((Game*) gm_CardGameState)->seats[i].portrait = gm_FindHeadIconIndex("minerin_frau") + 0x639;
 				break;
 			case 3:
-				((Game*) g_1007cd4)->seats[i].portrait = gm_FindHeadIconIndex("arbeiterin_frau") + 0x639;
+				((Game*) gm_CardGameState)->seats[i].portrait = gm_FindHeadIconIndex("arbeiterin_frau") + 0x639;
 				break;
 			}
 		}
 		p->state = 10;
-		((Game*) g_1007cd4)->seats[i].player = p;
+		((Game*) gm_CardGameState)->seats[i].player = p;
 	}
 	return gm_ResetCardGameRound(game);
 }

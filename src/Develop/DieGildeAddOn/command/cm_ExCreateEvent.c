@@ -7,7 +7,7 @@ typedef Msg_aed340 Msg;
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_aed438[];
-extern int g_7749d0;
+extern int he_NextEventSerial;
 
 char *__cdecl gm_LookupEntityRecordById(int);
 int __cdecl d2_IsPrivilegeMessageEnabled(int);
@@ -37,7 +37,7 @@ int __cdecl cm_ExCreateEvent(char *packet, char *reply)
 			m.flags &= ~2;
 			m.flags |= 4;
 		}
-		g_7749d0 = *(int *) (packet + 0x10);
+		he_NextEventSerial = *(int *) (packet + 0x10);
 	}
 	if (m.type == 0x11 && d2_IsPrivilegeMessageEnabled(m.f58) != 0) {
 		return 0;

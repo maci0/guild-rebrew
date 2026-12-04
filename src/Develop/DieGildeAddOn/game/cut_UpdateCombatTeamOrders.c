@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern int g_772f2c;
+extern int cut_DuelTurnCounter;
 extern unsigned short* cut_ActivePlayerEntity;
 extern unsigned short* cut_CombatDefenderEntity;
-extern char* g_772eb4;
+extern char* cut_ActiveBattleContext;
 extern int d3_ActiveScene;
 
 char* __cdecl gm_LookupEntityRecordIn32SlotTable(int id);
@@ -31,12 +31,12 @@ void __cdecl cut_UpdateCombatTeamOrders(char* a0)
 	int row;
 	float height;
 
-	if (g_772f2c < 1) {
+	if (cut_DuelTurnCounter < 1) {
 		return;
 	}
 	p = (int*) (a0 + 0x98);
 	for (n = 16; n != 0; n--, p = (int*) ((char*) p + 0x2c)) {
-		if (g_772f2c > 1) {
+		if (cut_DuelTurnCounter > 1) {
 			if (p[0] == 3 || p[0] == 4) {
 				continue;
 			}
@@ -50,9 +50,9 @@ void __cdecl cut_UpdateCombatTeamOrders(char* a0)
 		p[0] = 0;
 	}
 	if ((int) cut_ActivePlayerEntity == (int) cut_CombatDefenderEntity) {
-		base = (int*) (g_772eb4 + 0xc0);
+		base = (int*) (cut_ActiveBattleContext + 0xc0);
 	} else {
-		base = (int*) (g_772eb4 + 0x80);
+		base = (int*) (cut_ActiveBattleContext + 0x80);
 	}
 	for (i = 0; i < 16; i++) {
 		if (base[i] == -1) {

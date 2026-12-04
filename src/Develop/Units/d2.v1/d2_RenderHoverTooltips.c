@@ -8,7 +8,7 @@ struct s_7e6060 {
 	char name[0x100];
 };
 
-extern struct s_7e6060 g_7e6060[64];
+extern struct s_7e6060 d2_HoverTooltipEntries[64];
 
 void __cdecl d2_SelectFont(int);
 char __cdecl d3_GetObjectScreenRect(void*, int*);
@@ -26,7 +26,7 @@ void __cdecl d2_RenderHoverTooltips(void)
 	int r[4];
 	int x, y;
 
-	for (q = &g_7e6060[0].o; (int) q < (int) &g_7e6060[64].o;
+	for (q = &d2_HoverTooltipEntries[0].o; (int) q < (int) &d2_HoverTooltipEntries[64].o;
 		q = (char**) ((char*) q + sizeof(struct s_7e6060))) {
 		if (*q != 0
 			&& (unsigned int) gm_GameTicks > (unsigned int) (((int*) q)[-1] + 0x12c)) {
@@ -34,7 +34,7 @@ void __cdecl d2_RenderHoverTooltips(void)
 		}
 	}
 	d2_SelectFont(0x54);
-	for (s = &g_7e6060[0].o; (int) s < (int) &g_7e6060[64].o;
+	for (s = &d2_HoverTooltipEntries[0].o; (int) s < (int) &d2_HoverTooltipEntries[64].o;
 		s = (char**) ((char*) s + sizeof(struct s_7e6060))) {
 		e = *s;
 		if (e == 0) {

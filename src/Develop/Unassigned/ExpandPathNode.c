@@ -1,8 +1,8 @@
 #include <stdlib.h>
 extern double dbl_0_0;
-extern unsigned char g_14cbc60, g_14cbc68; extern float* g_14cbc64;
-extern short g_14cbc72, g_678c20[8]; extern unsigned short g_14cbc7c, g_14cbc7e;
-extern float g_14cbc80; extern int g_678c08, g_678c0c;
+extern unsigned char ch_PathForwardFlag, ch_PathReverseFlag; extern float* ch_PathCostTable;
+extern short ch_PathSearchMark, ch_PathNeighborRowOffsets[8]; extern unsigned short ch_PathGoalNode, ch_PathMeetNode;
+extern float ch_PathHeuristicScale; extern int ch_PathGridMask, ch_PathGridShift;
 
 /* SIZE 0x1c */
 typedef struct PathNode {
@@ -31,16 +31,16 @@ typedef struct PathGrid {
 #endif
 #if defined(REBREW_GOLD)
 /* Native Gold path state and neighbor/cost tables. */
-#define g_678c08 (*(int*) 0x005f7f60)
-#define g_678c0c (*(int*) 0x005f7f64)
-#define g_678c20 ((short*) 0x005f7f78)
-#define g_14cbc60 (*(unsigned char*) 0x01460aa0)
-#define g_14cbc64 (*(float**) 0x01460aa4)
-#define g_14cbc68 (*(unsigned char*) 0x01460aa8)
-#define g_14cbc72 (*(short*) 0x01460ab2)
-#define g_14cbc7c (*(unsigned short*) 0x01460abc)
-#define g_14cbc7e (*(unsigned short*) 0x01460abe)
-#define g_14cbc80 (*(float*) 0x01460ac0)
+#define ch_PathGridMask (*(int*) 0x005f7f60)
+#define ch_PathGridShift (*(int*) 0x005f7f64)
+#define ch_PathNeighborRowOffsets ((short*) 0x005f7f78)
+#define ch_PathForwardFlag (*(unsigned char*) 0x01460aa0)
+#define ch_PathCostTable (*(float**) 0x01460aa4)
+#define ch_PathReverseFlag (*(unsigned char*) 0x01460aa8)
+#define ch_PathSearchMark (*(short*) 0x01460ab2)
+#define ch_PathGoalNode (*(unsigned short*) 0x01460abc)
+#define ch_PathMeetNode (*(unsigned short*) 0x01460abe)
+#define ch_PathHeuristicScale (*(float*) 0x01460ac0)
 #define PATH_X_ADDRESS 0x005f7f68
 #define PATH_STEP_ADDRESS 0x005f7f88
 #else
@@ -72,24 +72,24 @@ unsigned short __cdecl ExpandPathNode(PathGrid* grid, unsigned short node)
 		grid->nodes[h].f18 = p->f18;
 	}
 	for (i = 0; i < 8; i++) {
-		t = g_678c20[i & 7];
+		t = ch_PathNeighborRowOffsets[i & 7];
 		t += ((short*) PATH_X_ADDRESS)[i & 7];
 		idx = (unsigned short) (node + t);
 		q = &grid->nodes[idx];
-		if (q->mark == g_14cbc72 && (q->flags & g_14cbc68) != 0) {
-			g_14cbc7e = idx;
-			q->flags = (q->flags | g_14cbc60);
-			p->flags = (p->flags | g_14cbc68);
+		if (q->mark == ch_PathSearchMark && (q->flags & ch_PathReverseFlag) != 0) {
+			ch_PathMeetNode = idx;
+			q->flags = (q->flags | ch_PathForwardFlag);
+			p->flags = (p->flags | ch_PathReverseFlag);
 			return node;
 		}
-		costs = g_14cbc64;
+		costs = ch_PathCostTable;
 		ng = *(float*) (PATH_STEP_ADDRESS + i * 4) * costs[q->type] + p->g;
 		if (costs[q->type] >= dbl_0_0) {
-			if (q->mark == g_14cbc72) {
+			if (q->mark == ch_PathSearchMark) {
 				if (!(ng < q->g)) {
 					continue;
 				}
-				if (q->mark == g_14cbc72 && (q->flags & 1) != 0) {
+				if (q->mark == ch_PathSearchMark && (q->flags & 1) != 0) {
 					x = q->h;
 					if (q->f18 != 0xffff) {
 						grid->nodes[q->f18].f16 = q->f16;
@@ -104,20 +104,20 @@ unsigned short __cdecl ExpandPathNode(PathGrid* grid, unsigned short node)
 				}
 			} else {
 calc:
-				dist = abs((int) ((unsigned int)g_14cbc7c >> (g_678c0c & 0xffff)) - ((unsigned int)idx >> (g_678c0c & 0xffff)));
-				dist += abs((g_14cbc7c & g_678c08) - (idx & g_678c08));
-				x = (float) dist * g_14cbc80;
+				dist = abs((int) ((unsigned int)ch_PathGoalNode >> (ch_PathGridShift & 0xffff)) - ((unsigned int)idx >> (ch_PathGridShift & 0xffff)));
+				dist += abs((ch_PathGoalNode & ch_PathGridMask) - (idx & ch_PathGridMask));
+				x = (float) dist * ch_PathHeuristicScale;
 			}
 			q->parent = node;
 			score = x + ng;
 			q->f = score;
 			q->g = ng;
 			q->h = x;
-			if (q->mark != g_14cbc72 || (q->flags & 2) == 0) {
-				q->mark = g_14cbc72;
+			if (q->mark != ch_PathSearchMark || (q->flags & 2) == 0) {
+				q->mark = ch_PathSearchMark;
 				q->flags = (q->flags & 0xfd);
-				q->flags = ((q->flags & ~g_14cbc68) | 1);
-				q->flags = (q->flags | g_14cbc60);
+				q->flags = ((q->flags & ~ch_PathReverseFlag) | 1);
+				q->flags = (q->flags | ch_PathForwardFlag);
 				if (h == 0xffff) {
 					q->f18 = 0xffff;
 					q->f16 = 0xffff;
@@ -146,7 +146,7 @@ calc:
 					}
 				}
 			}
-			if (idx == g_14cbc7c) {
+			if (idx == ch_PathGoalNode) {
 				return h;
 			}
 		}

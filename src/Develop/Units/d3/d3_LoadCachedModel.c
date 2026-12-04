@@ -50,7 +50,7 @@ char* __cdecl d3_LoadCachedModel(char* path, char* name)
 		if (r != 0) {
 			*(char**) (r + 0x1fc) = g_1042efc;
 			g_1042efc = r;
-			*(char**) (r + 0x1f8) = g_1042d00;
+			*(char**) (r + 0x1f8) = d3_ModelListSentinel;
 			*(char**) (*(char**) (r + 0x1fc) + 0x1f8) = r;
 		}
 	}

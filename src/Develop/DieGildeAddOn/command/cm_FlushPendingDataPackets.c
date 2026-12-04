@@ -13,7 +13,7 @@ typedef COMMAND_STATUS_SLOT cell10;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-extern int g_aed330;
+extern int cm_StagedRawPacketLen;
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 
 int __cdecl ahm_GetCommandPayloadSize(unsigned char*);
@@ -31,15 +31,15 @@ int __cdecl cm_FlushPendingDataPackets(void)
 	} state;
 	int seq;
 
-	if (g_aed330 == 0)
+	if (cm_StagedRawPacketLen == 0)
 		return 0;
 	if (nt_ConnectionClosed != 0)
 		return 0;
 	state.voriges = 0;
-	state.erste_folge = g_1005768 + 1;
-	for (state.daten_offset = 0; state.daten_offset < g_aed330; state.daten_offset += 0x80) {
-		seq = (g_1005768 += 1) & 0x7fff;
-		p = &g_aed740[seq];
+	state.erste_folge = cm_CommandTick + 1;
+	for (state.daten_offset = 0; state.daten_offset < cm_StagedRawPacketLen; state.daten_offset += 0x80) {
+		seq = (cm_CommandTick += 1) & 0x7fff;
+		p = &cm_ClientPacketPool[seq];
 		p->type = 7;
 		p->crc = ahm_GetCommandPayloadSize((unsigned char*) p);
 #ifdef REBREW_GOLD
@@ -51,25 +51,25 @@ int __cdecl cm_FlushPendingDataPackets(void)
 #endif
 		p->flag = 0;
 		p->seq = seq;
-		p->cur = g_1005768;
+		p->cur = cm_CommandTick;
 		p->nextseq = 0;
 		if (state.voriges != 0)
-			state.voriges->nextseq = g_1005768;
+			state.voriges->nextseq = cm_CommandTick;
 		state.voriges = p;
 		cm_CommandStatusQueue[seq].f0 = 0;
 		cm_CommandStatusQueue[seq].f2 = seq;
-		last = (*(CLIENT_QUEUED_PACKET**) &g_1005760);
+		last = (*(CLIENT_QUEUED_PACKET**) &cm_CommandQueueCount);
 		if (last != 0) {
 			while (last->next != 0)
 				last = last->next;
 			p->prev = last;
 			last->next = p;
 		} else {
-			(*(CLIENT_QUEUED_PACKET**) &g_1005760) = p;
+			(*(CLIENT_QUEUED_PACKET**) &cm_CommandQueueCount) = p;
 			p->prev = 0;
 		}
 		p->next = 0;
 	}
-	g_aed330 = 0;
+	cm_StagedRawPacketLen = 0;
 	return state.erste_folge;
 }

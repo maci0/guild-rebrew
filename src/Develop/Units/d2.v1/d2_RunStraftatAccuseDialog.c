@@ -14,7 +14,7 @@ extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char g_6ac494[];
+extern char str_misc_perga_rolle[];
 
 float __cdecl gm_RandomFloat01(void);
 int __cdecl d2_CheckActionBlocker(void*, int);
@@ -72,7 +72,7 @@ int __cdecl d2_RunStraftatAccuseDialog(unsigned short* entityRecord)
 	}
 	if (!d2_CheckActionBlocker(&gm_EntitySlotTable[gm_LocalPlayerSlot], 2))
 		return 0;
-	dlg = d2_LoadForm(0, 0, g_6ac494);
+	dlg = d2_LoadForm(0, 0, str_misc_perga_rolle);
 	d2_CenterDialogWindows(dlg);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(dlg, 1);

@@ -2,7 +2,7 @@
 #include "Develop/Units/net/net.h"
 extern char g_85a0a2[];
 extern char str_empty[];
-extern int g_774950;
+extern int gm_TurnTickCounter;
 extern char gm_SlotTableKindView[];
 /* Round-begin HUD refresh: walks the entity slot table and attaches the role,
  * action, office and building icons of each visible entity. */
@@ -49,7 +49,7 @@ void __cdecl main_RundenBeginn(void)
 		bufA[i] = 0;
 	nt_FormatPacketStats();
 	nt_ResetPacketStats();
-	sprintf(bufA, "main_RundenBeginn(): init round no %i", *&g_774950);
+	sprintf(bufA, "main_RundenBeginn(): init round no %i", *&gm_TurnTickCounter);
 	slot2 = (char*) &gm_SlotTableKindView;
 	do {
 		if (*(unsigned short*) (slot2 - 2) == 0xffff)

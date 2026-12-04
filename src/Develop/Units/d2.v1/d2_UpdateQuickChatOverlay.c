@@ -6,14 +6,14 @@ typedef struct Handler {
 /* SIZE 8 */
 
 extern Handler main_FrameHandlerStack[];
-extern int g_774650;
+extern int main_FrameLoopDepth;
 extern volatile unsigned int gm_GameTicks;
-extern char g_6811b0[];
+extern char str_dollar_C[];
 #if !defined(REBREW_GOLD)
 int d2_QuickChatLastTick = 0xffffffff;
 #endif
-extern int g_6a2c20;
-extern char g_7e3a60[];
+extern int d2_QuickChatFormId;
+extern char lb_QuickChatBuffer[];
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterForm(int, int);
@@ -29,17 +29,17 @@ void __cdecl d2_FreeWindowSlot(int);
 #define QUICK_NAME ((char*)0x6244dc)
 #define QUICK_CENTER ((void (__cdecl*)(int, int))0x475840)
 #define QUICK_DESTROY d2_FreeWindowSlot
-#define QUICK_PREFIX g_6811b0
+#define QUICK_PREFIX str_dollar_C
 #define QUICK_BUFFER ((char*)0x75fba0)
 #else
-#define QUICK_IN_CONSOLE (main_FrameHandlerStack[g_774650].fn == d2_RunChatConsole)
+#define QUICK_IN_CONSOLE (main_FrameHandlerStack[main_FrameLoopDepth].fn == d2_RunChatConsole)
 #define QUICK_LAST_TICK d2_QuickChatLastTick
-#define QUICK_FORM g_6a2c20
+#define QUICK_FORM d2_QuickChatFormId
 #define QUICK_NAME "misc\\quickchat"
 #define QUICK_CENTER d2_CenterForm
 #define QUICK_DESTROY d2_DestroyForm
 #define QUICK_PREFIX str_dollar_C
-#define QUICK_BUFFER g_7e3a60
+#define QUICK_BUFFER lb_QuickChatBuffer
 #endif
 /* ADDRESS: GOLDTL 0x00536b10 */
 /* ADDRESS: GOLDDE 0x0051e4d0 */

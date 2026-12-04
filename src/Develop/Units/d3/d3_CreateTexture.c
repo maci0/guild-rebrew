@@ -15,7 +15,7 @@ int* __cdecl d3_CreateTexture(char* name, int texSize, int format, int mipFlag, 
 #if defined(REBREW_GOLDDE)
 #define CREATE_TEXTURE_COUNT (*(int*) 0xfe5a04)
 #else
-#define CREATE_TEXTURE_COUNT g_10405c4
+#define CREATE_TEXTURE_COUNT d3_TextureCount
 #endif
 	int* p;
 	int n;

@@ -20,7 +20,7 @@ void __cdecl d3_HandleCameraLevelKey(void)
 	float v[3];
 	float x;
 
-	if (io_LastKeyScancode == '1' && d3_ActiveCamera != 0 && ((Mode59a2*)main_FrameHandlerStack)[g_774650].fn == (void*) d2_RunWorldHudLoop) {
+	if (io_LastKeyScancode == '1' && d3_ActiveCamera != 0 && ((Mode59a2*)main_FrameHandlerStack)[main_FrameLoopDepth].fn == (void*) d2_RunWorldHudLoop) {
 		d2_DispatchTutorialInput(0x16, 0, 0, 0);
 		x = *(float*) (d3_ActiveCamera + 0x84);
 		v[0] = x;

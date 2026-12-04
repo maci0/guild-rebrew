@@ -1,8 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 extern char* d3_ActiveCamera;
-extern int d2_ScreenHeight;
-extern int g_1040494;
 extern int d3_ProjectionDist;
 extern int d3_ViewportZFar;
 extern int d3_ViewportZNear;
@@ -89,13 +87,13 @@ void __cdecl d2_FreeWindowSlot(int);
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d3_ActiveCamera (*(char**)0xfc2dec)
 #define d2_ScreenHeight (*(short*)0xfb9070)
-#define g_1040494 (*(short*)0xfb9072)
+#define d2_ViewportWidth (*(short*)0xfb9072)
 #define d3_ProjectionDist (*(int*)0xfc5348)
 #define d3_ViewportZFar (*(int*)0xfc2564)
 #define d3_ViewportZNear (*(int*)0xfe73b4)
 #define io_ActiveCursorX (*(short*)0x1467380)
 #define io_ActiveCursorY (*(short*)0x1467382)
-#define g_14ce8cc (*(int*)0x146738c)
+#define io_LeftButtonClicked (*(int*)0x146738c)
 #define io_RightButtonReleased (*(int*)0x14673a0)
 #define io_LastKeyScancode (*(char*)0x1468410)
 #define d2_DialogCloseRequested (*(int*)0x6f22a0)
@@ -111,7 +109,7 @@ void __cdecl d2_FreeWindowSlot(int);
 #define g_14b5e50 (*(int*)0x144acf0)
 #define g_14b5e54 (*(int*)0x144acf4)
 #define d2_CurrentWindowId (*(int*)0x6ed938)
-#define g_7e1d00 ((char*)0x75dec0)
+#define d2_SelectedPlayerName ((char*)0x75dec0)
 #define CITY_ACCEPT_ACTION 0
 #define CITY_HIGHLIGHT_MODEL 0x625174
 #define CITY_HIGHLIGHT_ANIMATION 0x625154
@@ -238,7 +236,7 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 	d2_PositionFormWindows(win1, 1);
 	d2_SetForm(win1, 0);
 	io_AppendText((char*) (0x1abb));
-	d3_SetViewport((float) g_1040494, (float) d2_ScreenHeight, 0.0f, 0.0f, d3_ViewportZNear, d3_ViewportZFar, d3_ProjectionDist, g_1040494, d2_ScreenHeight);
+	d3_SetViewport((float) d2_ViewportWidth, (float) d2_ScreenHeight, 0.0f, 0.0f, d3_ViewportZNear, d3_ViewportZFar, d3_ProjectionDist, d2_ViewportWidth, d2_ScreenHeight);
 	win2 = d2_LoadForm(0, 0, (char*) CITY_INFO_FORM);
 	d2_CenterForm(win2, 3);
 	d2_PositionFormWindows(win2, 1);
@@ -250,7 +248,7 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 		sv_ClickedObjekt = 0;
 		image = d3_FindSceneObjectAtScreenPoint((float) io_ActiveCursorX, (float) io_ActiveCursorY, 0x60, 1);
 		d2_HoveredSceneObject = image;
-		if (g_14ce8cc != 0) {
+		if (io_LeftButtonClicked != 0) {
 			sv_ClickedObjekt = image;
 		} else if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
 			d2_DialogCloseRequested = 1;
@@ -275,8 +273,8 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 			for (i = 0; i < count; i++) {
 				if (sel == data.cities[i]) {
 					if (data.cities[i] != 0) {
-						strcpy(g_7e1d00, sel + 6);
-						sprintf(data.keybuf, (char*) CITY_INFO_KEY_FORMAT, g_7e1d00);
+						strcpy(d2_SelectedPlayerName, sel + 6);
+						sprintf(data.keybuf, (char*) CITY_INFO_KEY_FORMAT, d2_SelectedPlayerName);
 						_strupr(data.keybuf);
 						idx = txt_FindEntryIndex(data.keybuf);
 						if (idx != -1) {

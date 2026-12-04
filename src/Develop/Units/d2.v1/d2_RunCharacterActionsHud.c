@@ -8,7 +8,7 @@ extern int g_14aaf00;
 extern int g_14ad2f0;
 extern int g_14b5e70;
 extern int sv_ClickedObjekt;
-extern int g_774808;
+extern int main_DebugHotkeysEnabled;
 extern char io_LastKeyScancode;
 
 #ifdef REBREW_GOLD
@@ -65,7 +65,7 @@ void __cdecl d2_RunCharacterActionsHud(char* e, int mode)
 			} else if (sv_ClickedObjekt == suicide) {
 				d2_ShowWeinkellerDialog(e);
 			}
-		} else if (g_774808 != 0 && io_LastKeyScancode == 0x2d) {
+		} else if (main_DebugHotkeysEnabled != 0 && io_LastKeyScancode == 0x2d) {
 			d2_ShowGeliebteDialog(e);
 		}
 	}

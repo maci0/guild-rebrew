@@ -4,7 +4,7 @@
 void __cdecl d2_SetElementEnabledVisibility(int idx, int flag)
 {
     if (idx != -1) {
-        g_00f8f080[idx].hidden = (flag == 0);
-        *(int*) ((char*) (g_00f8f080 + idx) + 0x50) = (flag == 0);
+        d2_Controls[idx].hidden = (flag == 0);
+        *(int*) ((char*) (d2_Controls + idx) + 0x50) = (flag == 0);
     }
 }

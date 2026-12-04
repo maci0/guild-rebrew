@@ -8,8 +8,8 @@ typedef struct Vec3 {
 	float z;
 } Vec3;
 
-extern float g_fc5348;
-extern float g_fc2944;
+extern float d3_ProjectionDist;
+extern float d3_ProjectionScaleY;
 
 void __cdecl d3_TransformPointToView(char* object, char* camera, float* position, float* out);
 void __cdecl d3_TransformPointToRef(char*, char*, Vec3*, Vec3*);
@@ -45,9 +45,9 @@ unsigned char __cdecl d3_GetObjectScreenRect(char* e, int* rect)
 	if (*(int*) (e + 0x218) == 0) {
 		d3_TransformPointToView(e, d3_ActiveCamera, (float*) (e + 0x4c), v);
 		inv = 1.0f / v[2];
-		x = g_fc5348 * v[0] * inv + d3_ViewportCenterX;
-		y = g_fc2944 * v[1] * inv + d3_ViewportCenterY;
-		r = g_fc5348 * *(float*) (e + 0x68) * inv * 0.5f;
+		x = d3_ProjectionDist * v[0] * inv + d3_ViewportCenterX;
+		y = d3_ProjectionScaleY * v[1] * inv + d3_ViewportCenterY;
+		r = d3_ProjectionDist * *(float*) (e + 0x68) * inv * 0.5f;
 		rect[0] = (x - r);
 		rect[2] = (r + x);
 		rect[1] = (y - r);
@@ -73,12 +73,12 @@ unsigned char __cdecl d3_GetObjectScreenRect(char* e, int* rect)
 	n = 8;
 	do {
 		inv = 1.0f / p[1];
-		px = (g_fc5348 * p[-1] * inv + d3_ViewportCenterX);
+		px = (d3_ProjectionDist * p[-1] * inv + d3_ViewportCenterX);
 		x0 = rect[0] < px ? rect[0] : px;
 		rect[0] = x0;
 		x1 = rect[2] > px ? rect[2] : px;
 		rect[2] = x1;
-		py = (g_fc2944 * p[0] * inv + d3_ViewportCenterY);
+		py = (d3_ProjectionScaleY * p[0] * inv + d3_ViewportCenterY);
 		y0 = rect[1] < py ? rect[1] : py;
 		rect[1] = y0;
 		y1 = rect[3] > py ? rect[3] : py;
@@ -130,7 +130,7 @@ char __cdecl d3_GetObjectScreenRect(char* obj, int* rc)
 		d3_TransformPointToRef(obj, d3_ActiveCamera, (Vec3*) (obj + 0x4c), (Vec3*) p);
 		t = 1.0f / p[2];
 		sx = p[0] * d3_ProjectionDist * t + d3_ViewportCenterX;
-		sy = p[1] * d3_ProjectionScaleY * t + g_1052bc8;
+		sy = p[1] * d3_ProjectionScaleY * t + d3_ViewportCenterY;
 		d = *(float*) (obj + 0x68) * d3_ProjectionDist * 0.5f * t;
 		rc[0] = (sx - d);
 		rc[2] = (sx + d);
@@ -166,7 +166,7 @@ char __cdecl d3_GetObjectScreenRect(char* obj, int* rc)
 		ix = (d3_ProjectionDist * rec[-1] * t + d3_ViewportCenterX);
 		rc[0] = rc[0] < ix ? rc[0] : ix;
 		rc[2] = rc[2] > ix ? rc[2] : ix;
-		iy = (d3_ProjectionScaleY * rec[0] * t + g_1052bc8);
+		iy = (d3_ProjectionScaleY * rec[0] * t + d3_ViewportCenterY);
 		rc[1] = rc[1] < iy ? rc[1] : iy;
 		rc[3] = rc[3] > iy ? rc[3] : iy;
 		rec += 0x14;

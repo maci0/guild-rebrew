@@ -24,7 +24,9 @@ typedef struct
 	unsigned char state;
 } Gauge;
 
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern char* g_14abbb0;
 
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
@@ -41,7 +43,6 @@ typedef struct D2_CONTROL_TL {
 	char pad60[0x2e8 - 0x60];
 	void *associated_object;
 } D2_CONTROL_TL;
-#define d2_Controls g_00f8f080
 #endif
 /* ADDRESS: GOLDDE 0x005984e0 */
 void __cdecl d2_PopulateBookActionGauge(int eArg, int gArg, int a3, int a4)

@@ -15,7 +15,7 @@ typedef D2_CONTROL_GOLD HitObj;
 #define HIT_TOP(o) ((o)->clip_top)
 #define HIT_BOTTOM(o) ((o)->clip_bottom)
 #define HIT_HIDDEN(o) ((o)->hidden || (o)->value_038)
-#define HIT_KIND(o) (((HitObj*) g_00f8f080)[(o)->value_000].kind)
+#define HIT_KIND(o) (((HitObj*) d2_Controls)[(o)->value_000].kind)
 #define HIT_VALUE(o) ((o)->value_078)
 #else
 typedef struct HitObj {
@@ -37,10 +37,10 @@ typedef struct HitObj {
 } HitObj;
 /* SIZE 0x8c */
 
-extern int g_67d388;
+extern int d2_HitWindowResult;
 extern HitObj** d2_ZOrderStack;
 #define HIT_STACK d2_ZOrderStack
-#define HIT_RESULT g_67d388
+#define HIT_RESULT d2_HitWindowResult
 #define HIT_CAPACITY d2_ELEMENT_CAPACITY
 #define HIT_COORD(v) (v)
 #define HIT_OWNER(o) ((o)->f50)

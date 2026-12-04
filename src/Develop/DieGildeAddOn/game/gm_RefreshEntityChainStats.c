@@ -4,14 +4,14 @@
 extern int gm_QueuedCommandCount;
 extern unsigned char g_slot_table[2];
 extern int cm_PacketDeltaBase;
-extern double g_6629c8;
+extern double dbl_1_0_alt;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #if defined(REBREW_GOLD)
-#define g_6640f0 (*(double*) 0x5ece68)
+#define dbl_0_95 (*(double*) 0x5ece68)
 #else
-extern double g_6640f0;
+extern double dbl_0_95;
 #endif
 
 void __cdecl cm_BeginPacketFieldDelta(char*, int);
@@ -68,14 +68,14 @@ void __cdecl gm_RefreshEntityChainStats(void)
 		count = (r + total) / (count + 1);
 		cm_AppendPacketFieldDelta(4, 1, ((int) e - cm_PacketDeltaBase) + 0x1e0, &r);
 		*(double*) dmem = (double) count / (double) r;
-		if (!(*(double*) dmem < g_6629c8)) {
+		if (!(*(double*) dmem < dbl_1_0_alt)) {
 			*(double*) dmem = 1.0;
 		}
 		inv = 1.0f - (float) r / (float) n;
 		cm_RequestChangeAttribute();
 		gm_QueuedCommandCount++;
 		cm_RequestChangeFloat(*(int*) (e + 4), 0x1e4, -(*(float*) (e + 0x1e4) - (*(double*) dmem + inv) * 0.5));
-		inv = (-(*(float*) (e + 0xb4) - g_6640f0 * *(float*) (e + 0xb4)));
+		inv = (-(*(float*) (e + 0xb4) - dbl_0_95 * *(float*) (e + 0xb4)));
 		cm_BeginSecondaryPacketDelta((int*) e);
 		cm_AppendDesireDelta(3, inv);
 		cm_SendChangeDesire();

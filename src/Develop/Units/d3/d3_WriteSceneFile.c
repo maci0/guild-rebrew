@@ -3,7 +3,7 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_wb[3];
-extern char* g_6338c4;
+extern char* d3_MegaCamera;
 extern int g_fc52f0;
 extern int d3_SceneAmbientColor;
 extern void* vfs_RootDir;
@@ -36,11 +36,11 @@ void __cdecl d3_WriteSceneFile(char* path, int supplied)
             return;
     }
     vfs_WriteDword(stream, 0x3a6c00bb);
-    vfs_WriteCString(stream, g_6338c4);
+    vfs_WriteCString(stream, d3_MegaCamera);
     vfs_WriteDword(stream, *(unsigned int*) 0x5fcc74);
     vfs_WriteVec3(stream, &d3_SceneAmbientColor);
     vfs_WriteVec3(stream, (int*) 0x633b1c);
-    vfs_WriteDword(stream, *(unsigned int*) (g_5fb5b0 + 0xb4));
+    vfs_WriteDword(stream, *(unsigned int*) (d3_ActiveScene + 0xb4));
     vfs_WriteDword(stream, *(unsigned int*) 0x6334a0);
     vfs_WriteDword(stream, *(unsigned int*) 0xfc29bc);
     vfs_WriteDword(stream, *(unsigned int*) 0xfc5340);
@@ -70,7 +70,7 @@ void __cdecl d3_WriteSceneFile(char* path, int supplied)
     fcn_004011f0(stream, d3_CurrentFloor != 0);
     if (d3_CurrentFloor)
         d3_SaveFloor(stream, (char*) d3_CurrentFloor);
-    d3_WriteEventTable(stream, *(struct Event**) (g_5fb5b0 + 0x3c8));
+    d3_WriteEventTable(stream, *(struct Event**) (d3_ActiveScene + 0x3c8));
     if (!supplied)
         CloseVfsStream(stream);
 }

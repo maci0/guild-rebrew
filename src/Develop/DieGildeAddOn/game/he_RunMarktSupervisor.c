@@ -44,13 +44,13 @@ extern unsigned char gm_ClientModeFlags;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 extern float flt_0_0;
-extern float g_662948;
+extern float flt_0_8;
 
 
-extern double g_6629c8;
+extern double dbl_1_0_alt;
 extern double dbl_0_75;
-extern double g_664468;
-extern double g_665dd0;
+extern double dbl_0_33;
+extern double dbl_inv_60;
 extern int d2_ObjektNameTable[];
 
 int __cdecl gm_GetElapsedMinutes(void*, void*);
@@ -157,7 +157,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 			ub.n = 0;
 		}
 		gm_RandomMod(10);
-		d = (double) v * g_665dd0;
+		d = (double) v * dbl_inv_60;
 		uf = (rec.f34 * 0.0714285746f * d);
 		up.n = gm_RandomMod(100) & 0xffff;
 		uf = (up.n + 20.0f) * uf * 0.01f;
@@ -166,12 +166,12 @@ void __cdecl he_RunMarktSupervisor(char* action)
 				uf = 1.0f;
 			}
 		}
-		if (ub.n < rec.f34 * g_662908) {
+		if (ub.n < rec.f34 * dbl_0_5) {
 			rec.f10 = (rec.f10 + uf);
-			if (rec.f20 * g_662908 < rec.f24) {
+			if (rec.f20 * dbl_0_5 < rec.f24) {
 				cm_SendSellObjekt(((OBJECT_INSTANCE*) ent)->entity_id.s32, -1,
 				    rec.id, uf, gm_ActiveTownIndex, 0);
-				rec.f24 = rec.f34 * 0.0714285746f * d * g_662948 + rec.f24;
+				rec.f24 = rec.f34 * 0.0714285746f * d * flt_0_8 + rec.f24;
 			}
 		} else if (ub.n > rec.f34 * dbl_0_75) {
 			uf = (rec.f34 * 0.0714285746f * d);
@@ -223,7 +223,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 			ub.n = 0;
 		}
 		gm_RandomMod(10);
-		g = (rec.f20 * 0.0714285746f * ((double) v * g_665dd0));
+		g = (rec.f20 * 0.0714285746f * ((double) v * dbl_inv_60));
 		if (g != flt_0_0) {
 			rec.f2c = rec.f2c + g;
 		}
@@ -242,10 +242,10 @@ void __cdecl he_RunMarktSupervisor(char* action)
 		if (t != 0) {
 			rec.f14 = rec.f14 + t;
 			rec.f24 = rec.f24 - g * flt_0_6;
-			if (rec.f24 < g_6629c8) {
+			if (rec.f24 < dbl_1_0_alt) {
 				rec.f24 = 1.0f;
 			}
-			ub.n = (t * g_664468);
+			ub.n = (t * dbl_0_33);
 			if (ub.n < 1) {
 				ub.n = 1;
 			}
@@ -254,7 +254,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 				    rec.id, ub.n, gm_ActiveTownIndex, 0);
 			}
 		} else {
-			rec.f24 = rec.f24 + g * g_662948;
+			rec.f24 = rec.f24 + g * flt_0_8;
 			if (gm_RandomFloat01() < 0.25) {
 				t = (gm_RandomMod(3) & 0xffff) + 1;
 				cm_SendSellObjekt(((OBJECT_INSTANCE*) ent)->entity_id.s32, -1,
@@ -267,8 +267,8 @@ void __cdecl he_RunMarktSupervisor(char* action)
 		}
 		if (rec.f20 * 1.5f < rec.f24) {
 			if (rec.f20 * 1.5f / rec.f24 < gm_RandomFloat01()) {
-				if (!((float) t < rec.f20 * g_662908)) {
-					rec.f24 = rec.f20 * g_662948;
+				if (!((float) t < rec.f20 * dbl_0_5)) {
+					rec.f24 = rec.f20 * flt_0_8;
 				} else {
 					rec.f24 = rec.f20 * 0.400000006f;
 				}
@@ -316,7 +316,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 				continue;
 			}
 			ub.n = gm_GetMsgField(ent, q);
-			g = (rec.f20 * 0.0714285746f * ((double) v * g_665dd0));
+			g = (rec.f20 * 0.0714285746f * ((double) v * dbl_inv_60));
 			rec.f2c = rec.f2c + g;
 			if (rec.f2c < flt_1_0) {
 				up.n = 0;
@@ -342,7 +342,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 					rec.f24 = rec.f20 * dbl_3_0;
 				}
 			} else {
-				rec.f24 = rec.f24 - g * g_662908;
+				rec.f24 = rec.f24 - g * dbl_0_5;
 				if (rec.f20 * 0.25 > rec.f24) {
 					rec.f24 = rec.f20 * 0.25;
 				}
@@ -352,10 +352,10 @@ void __cdecl he_RunMarktSupervisor(char* action)
 			}
 			if (rec.f20 * 2.5f < rec.f24) {
 				if (rec.f20 * 2.5f / rec.f24 < gm_RandomFloat01()) {
-					rec.f24 = rec.f20 * g_662948;
+					rec.f24 = rec.f20 * flt_0_8;
 				}
-			} else if (rec.f20 * g_662948 > rec.f24) {
-				if (rec.f24 / (rec.f20 * g_662948) < gm_RandomFloat01()) {
+			} else if (rec.f20 * flt_0_8 > rec.f24) {
+				if (rec.f24 / (rec.f20 * flt_0_8) < gm_RandomFloat01()) {
 					rec.f24 = rec.f20 * 2.5f;
 				}
 			}
@@ -380,7 +380,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 				continue;
 			}
 			g = (((MarktSlot*) scratch)->f20 * 0.0714285746f
-			    * ((double) v * g_665dd0));
+			    * ((double) v * dbl_inv_60));
 			uf = (float) (gm_RandomMod(3) & 0xffff) + g;
 			if (uf < flt_1_0) {
 				uf = 1.0f;
@@ -389,11 +389,11 @@ void __cdecl he_RunMarktSupervisor(char* action)
 			    ((MarktSlot*) scratch)->id, uf);
 			uf = ub.n;
 			ub.n = gm_GetMsgField(ent, q);
-			if (ub.n > ((MarktSlot*) scratch)->f20 * g_662908) {
+			if (ub.n > ((MarktSlot*) scratch)->f20 * dbl_0_5) {
 				cm_SendSellObjekt(((OBJECT_INSTANCE*) ent)->entity_id.s32, -1,
 				    ((MarktSlot*) scratch)->id,
 				    uf, gm_ActiveTownIndex, 0);
-				((MarktSlot*) scratch)->f24 = g * g_662908
+				((MarktSlot*) scratch)->f24 = g * dbl_0_5
 				    + ((MarktSlot*) scratch)->f24;
 				if (((MarktSlot*) scratch)->f20 * dbl_3_0
 				    < ((MarktSlot*) scratch)->f24) {

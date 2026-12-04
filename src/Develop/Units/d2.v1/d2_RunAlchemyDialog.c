@@ -6,7 +6,6 @@ extern int d2_DialogCloseRequested;
 extern int d2_RadioGroupItems[1];
 extern int d2_WindowMetricsView[1];
 #ifdef REBREW_GOLD
-#define d2_Controls g_00f8f080
 #endif
 
 int __cdecl gm_FindOrAllocHeadSet(int, int);

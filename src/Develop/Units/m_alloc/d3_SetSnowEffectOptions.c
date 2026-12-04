@@ -48,11 +48,11 @@ typedef struct {
 	int f6c;
 } Snow;
 
-extern char g_677604[];
-extern float g_662a88;
-extern float g_662a84;
-extern float g_662a74;
-extern float g_662a8c;
+extern char str_d3t_SnowFlakeList[];
+extern float flt_inv_65534;
+extern float flt_0_01_over_32767;
+extern float flt_0_025;
+extern float flt_2500_0;
 
 void* __cdecl m_alloc(int size, char* tag);
 void __cdecl m_FreeTracked(void* p);
@@ -96,12 +96,12 @@ void __cdecl d3_SetSnowEffectOptions(Snow* r, int n, ...)
 					k -= r->count;
 					remaining = k;
 					do {
-						d->x = ((float) rand() * 3.0518509447574615e-05f - g_6628cc) * 2.0f;
-						d->y = ((float) rand() * 3.0518509447574615e-05f - g_6628cc) * 2.0f;
-						d->z = ((float) rand() * 3.0518509447574615e-05f - g_6628cc) * 2.0f;
-						d->speed = (float) rand() * g_662a88 + g_662a6c;
-						d->drift_a = (float) rand() * g_662a84 + g_662a74;
-						d->drift_b = (float) rand() * g_662a84 + g_662a74;
+						d->x = ((float) rand() * 3.0518509447574615e-05f - flt_0_5) * 2.0f;
+						d->y = ((float) rand() * 3.0518509447574615e-05f - flt_0_5) * 2.0f;
+						d->z = ((float) rand() * 3.0518509447574615e-05f - flt_0_5) * 2.0f;
+						d->speed = (float) rand() * flt_inv_65534 + flt_0_75;
+						d->drift_a = (float) rand() * flt_0_01_over_32767 + flt_0_025;
+						d->drift_b = (float) rand() * flt_0_01_over_32767 + flt_0_025;
 						d++;
 					} while (--remaining);
 				}
@@ -118,14 +118,14 @@ void __cdecl d3_SetSnowEffectOptions(Snow* r, int n, ...)
 		case 2:
 			r->f40 = r->f48;
 			r->f3c = r->f44;
-			r->size4c = (float) *++p * g_662a2c;
-			r->size50 = (float) *++p * g_662a2c;
+			r->size4c = (float) *++p * flt_0_001;
+			r->size50 = (float) *++p * flt_0_001;
 			r->f68 = r->f5c;
 			r->f6c = *++p + r->f5c;
 			break;
 		case 3:
 			t = *++p;
-			r->limit54 = MAX(r->limit54, (float) t * g_662a8c);
+			r->limit54 = MAX(r->limit54, (float) t * flt_2500_0);
 			break;
 		}
 		i++;

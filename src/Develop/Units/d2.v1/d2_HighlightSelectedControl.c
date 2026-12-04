@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_6a476c;
+extern int d2_ActionPopupSelectedIndex;
 extern volatile int tb_TimerPaused;
 
 // SIZE 0xc
@@ -20,7 +20,7 @@ void __cdecl d2_HighlightSelectedControl(struct D2_ACTIVE_HUD_SLOT* ne)
 {
 	unsigned char* e;
 
-	if (g_6a476c == -1) {
+	if (d2_ActionPopupSelectedIndex == -1) {
 		return;
 	}
 	if ((*(struct D2_ACTIVE_HUD_SLOT**)&tp_d2_ActiveHudSlot) != 0) {

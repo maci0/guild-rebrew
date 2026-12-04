@@ -13,15 +13,15 @@ int __cdecl cm_EnqueueCommand(char* src)
 	char* q;
 	char** pn;
 
-	p = g_aed200;
+	p = cm_CommandQueueFreeHead;
 	if (p == 0) {
 		if (nt_ClientSocket != -1) {
 			nt_CloseClientConnection();
 		}
 		return 1;
 	}
-	pn = (char**) (g_aed200 + 0x95);
-	g_aed200 = *pn;
+	pn = (char**) (cm_CommandQueueFreeHead + 0x95);
+	cm_CommandQueueFreeHead = *pn;
 	memcpy(p, src, 0x99);
 	*(unsigned short*) (p + 1) = ahm_GetCommandPayloadSize(p);
 	q = cm_CommandQueueHead;

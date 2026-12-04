@@ -34,8 +34,8 @@ void __cdecl d2_DestroyForm(int);
 extern int d2_NetLobbyForm;
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
-extern int g_774a3c;
-extern int g_774a38;
+extern int d2_LobbyChatLineCount;
+extern int d2_LobbyChatPrevLineCount;
 extern char* d2_LobbyLocalPlayerEntry;
 extern char* g_14b5d58;
 
@@ -45,10 +45,10 @@ D3_OBJECT_VIEW_TL* __cdecl d3_GetSceneEntry(int);
 int __cdecl sprintf(char*, const char*, ...);
 
 #if defined(REBREW_GOLD)
-#define D2_PROF_CTL_V05C(h) (((D2_CONTROL_GOLD*)g_00f8f080)[(h)].value_04c)
-#define D2_PROF_CTL_FLAGS1D0(h) (((D2_CONTROL_GOLD*)g_00f8f080)[(h)].flags_1c0)
-#define D2_PROF_CTL_NAME(h) ((char*)&((D2_CONTROL_GOLD*)g_00f8f080)[(h)] + 0xbc)
-#define D2_PROF_CTL_V1CC(h) (*(int*)((char*)&((D2_CONTROL_GOLD*)g_00f8f080)[(h)] + 0x1bc))
+#define D2_PROF_CTL_V05C(h) (((D2_CONTROL_GOLD*)d2_Controls)[(h)].value_04c)
+#define D2_PROF_CTL_FLAGS1D0(h) (((D2_CONTROL_GOLD*)d2_Controls)[(h)].flags_1c0)
+#define D2_PROF_CTL_NAME(h) ((char*)&((D2_CONTROL_GOLD*)d2_Controls)[(h)] + 0xbc)
+#define D2_PROF_CTL_V1CC(h) (*(int*)((char*)&((D2_CONTROL_GOLD*)d2_Controls)[(h)] + 0x1bc))
 #define D2_CHAT_WIN_LIMIT(id) (*(int*)((char*)&((GuiWin*)d2_Windows)[(id)] + 0x244))
 #define D2_CHAT_WIN_SCROLL(id) (*(int*)((char*)&((GuiWin*)d2_Windows)[(id)] + 0x248))
 #define D2_CHAT_WIN_HEIGHT(id) (((GuiWin*)d2_Windows)[(id)].height)
@@ -144,9 +144,9 @@ void __cdecl d2_RefreshNetLobbyChatLog(void)
 	d2_SetForm(d2_NetLobbyForm, 5);
 	h = D2_CHAT_WIN_LIMIT(d2_CurrentWindowId);
 	io_AppendText((char*) ((int) "$C"));
-	g_774a3c = 0;
+	d2_LobbyChatLineCount = 0;
 	while (e != 0) {
-		g_774a3c++;
+		d2_LobbyChatLineCount++;
 		p = d3_GetSceneEntry(*(int*) (e + 0x68));
 		if (p != 0 && p->f_0.s32 == *(int*) (e + 0x68)) {
 			n = p->f_c;
@@ -163,8 +163,8 @@ void __cdecl d2_RefreshNetLobbyChatLog(void)
 		last = io_AppendText((char*) ((int) buf));
 		e = d2_NextTextLogRecord();
 	}
-	if (g_774a3c > g_774a38 && last >= 0 && h > D2_CHAT_WIN_HEIGHT(d2_CurrentWindowId)) {
-		g_774a38 = g_774a3c;
+	if (d2_LobbyChatLineCount > d2_LobbyChatPrevLineCount && last >= 0 && h > D2_CHAT_WIN_HEIGHT(d2_CurrentWindowId)) {
+		d2_LobbyChatPrevLineCount = d2_LobbyChatLineCount;
 		n = h + 0x18;
 		D2_CHAT_WIN_LIMIT(d2_CurrentWindowId) = n;
 		D2_CHAT_WIN_SCROLL(d2_CurrentWindowId) = n - D2_CHAT_WIN_HEIGHT(d2_CurrentWindowId);

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern int g_7e4318;
+extern int he_StreifeTargetGroup;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 /* SIZE 0xf8: stack message sent through cm_SendCopyEntityData */
@@ -51,7 +51,7 @@ void __cdecl he_RedirectStreifeSelection(void)
 	int g;
 	int i;
 
-	g = g_7e4318;
+	g = he_StreifeTargetGroup;
 	cursor = msg.ids;
 	count = 0;
 	done = 0;
@@ -94,7 +94,7 @@ void __cdecl he_RedirectStreifeSelection(void)
 				for (i = 0; i < 4; i++) {
 					if (*(int*) (hit + 0xc4 + i * 4) == *(int*) (row - 0x168)) {
 						*(int*) (hit + 0xc4 + i * 4) = -1;
-						g = g_7e4318;
+						g = he_StreifeTargetGroup;
 						break;
 					}
 				}
@@ -107,10 +107,10 @@ void __cdecl he_RedirectStreifeSelection(void)
 					break;
 				}
 			}
-			he_AssignActionSlot((char*) g_7e4318, 0, *(unsigned short*) (row - 0x16c), 0);
+			he_AssignActionSlot((char*) he_StreifeTargetGroup, 0, *(unsigned short*) (row - 0x16c), 0);
 			cm_SendCancelCharacterActions(*(int*) (row - 0x168));
-			ch_StartMovement(*(int*) (row - 0x168), *(int*) (g_7e4318 + 1), r->entity_id.s32, 0, 0, 0);
-			g = g_7e4318;
+			ch_StartMovement(*(int*) (row - 0x168), *(int*) (he_StreifeTargetGroup + 1), r->entity_id.s32, 0, 0, 0);
+			g = he_StreifeTargetGroup;
 		} else {
 			if (state != 0x43 || *(int*) row != first || *(char**) (row + 0x10) != hit) {
 				goto next;
@@ -122,7 +122,7 @@ void __cdecl he_RedirectStreifeSelection(void)
 				for (i = 0; i < 4; i++) {
 					if (*(int*) (hit + 0xc4 + i * 4) == *(int*) (row - 0x168)) {
 						*(int*) (hit + 0xc4 + i * 4) = -1;
-						g = g_7e4318;
+						g = he_StreifeTargetGroup;
 						break;
 					}
 				}
@@ -138,10 +138,10 @@ void __cdecl he_RedirectStreifeSelection(void)
 					break;
 				}
 			}
-			he_AssignActionSlot((char*) g_7e4318, 0, *(unsigned short*) (row - 0x16c), 0);
+			he_AssignActionSlot((char*) he_StreifeTargetGroup, 0, *(unsigned short*) (row - 0x16c), 0);
 			cm_SendCancelCharacterActions(*(int*) (row - 0x168));
-			ch_StartMovement(*(int*) (row - 0x168), *(int*) (g_7e4318 + 1), r->entity_id.s32, 0, 0, 0);
-			g = g_7e4318;
+			ch_StartMovement(*(int*) (row - 0x168), *(int*) (he_StreifeTargetGroup + 1), r->entity_id.s32, 0, 0, 0);
+			g = he_StreifeTargetGroup;
 		}
 	next:
 		row[0x1c] = 0;

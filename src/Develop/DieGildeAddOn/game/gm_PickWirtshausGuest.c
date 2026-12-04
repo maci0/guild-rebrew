@@ -3,7 +3,7 @@
 unsigned short __cdecl gm_RandomMod(int n);
 double __cdecl gm_RandomFloat01(void);
 
-extern unsigned char g_772628[];
+extern unsigned char gm_WirtshausGuestScratch[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x00492590 */
@@ -66,15 +66,15 @@ int __cdecl gm_PickWirtshausGuest(int kind)
 			break;
 		}
 	}
-	memset(((char *)g_772628), 0, 0x21c);
+	memset(((char *)gm_WirtshausGuestScratch), 0, 0x21c);
 	sex = gm_RandomMod(2);
-	g_772628[9] = sex;
+	gm_WirtshausGuestScratch[9] = sex;
 	if (sex == 0) {
 		src = g_14a5dbc[gm_RandomMod(0xbf) & 0xffff];
 	} else {
 		src = gm_FemaleNames[gm_RandomMod(0x70) & 0xffff];
 	}
-	strncpy(((char *)g_772628) + 0x30, src, 0xf);
+	strncpy(((char *)gm_WirtshausGuestScratch) + 0x30, src, 0xf);
 	switch (kind) {
 	case 1:
 		bl = 0x15;
@@ -102,8 +102,8 @@ int __cdecl gm_PickWirtshausGuest(int kind)
 		break;
 	}
 	for (i = 0; i < 5; i++) {
-		((char *)g_772628)[0x80 + i] = (gm_RandomMod(sel) + bl + 1);
+		((char *)gm_WirtshausGuestScratch)[0x80 + i] = (gm_RandomMod(sel) + bl + 1);
 	}
-	((char *)g_772628)[2] = 10;
+	((char *)gm_WirtshausGuestScratch)[2] = 10;
 	return resultBits | kind;
 }

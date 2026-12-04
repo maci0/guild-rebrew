@@ -11,17 +11,17 @@
 
 float flt_665ecc = 0;
 int g_14b5280 = 0;
-float g_662948 = 0;
-double g_664468 = 0;
-double g_665dd0 = 0;
-float g_665ec4 = 0;
-double g_665ed0 = 0;
-float g_665ee8 = 0;
-char g_6a58ec[1] = {0};
-char g_6a6d78[1] = {0};
-char g_6a6dcc[1] = {0};
-char g_6a6ddc[1] = {0};
-void * g_7749f0 = 0;
+float flt_0_8 = 0;
+double dbl_0_33 = 0;
+double dbl_inv_60 = 0;
+float flt_7000_0 = 0;
+double dbl_0_35 = 0;
+float flt_0_008 = 0;
+char str_gestik_mit_faust_droh[1] = {0};
+char str_Leider_besitzt_Ihr_keinen_Lagerraum_und_mues[1] = {0};
+char str_spezial_meckern[1] = {0};
+char str_gestikg_herranwinken[1] = {0};
+void * he_TradeCartSearchList = 0;
 
 /* String literal globals */
 char s_68b1e0[1] = "";

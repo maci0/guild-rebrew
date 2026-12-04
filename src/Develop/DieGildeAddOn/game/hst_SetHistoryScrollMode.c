@@ -1,10 +1,10 @@
 
 
-extern unsigned char g_006f0724; /* 0x006f0724 */
+extern unsigned char hst_HistoryTextActive; /* 0x006f0724 */
 
 void __cdecl hst_SetHistoryScrollMode(unsigned char value)
 {
-    g_006f0724 = value;
+    hst_HistoryTextActive = value;
 }
 #include <string.h>
 #include <stdio.h>

@@ -10,6 +10,6 @@
 #include <time.h>
 
 unsigned char d2_PlotRadius = 0;
-unsigned short g_775340 = 0;
+unsigned short d2_CityStatsSeriesMask = 0;
 
 /* Function stubs */

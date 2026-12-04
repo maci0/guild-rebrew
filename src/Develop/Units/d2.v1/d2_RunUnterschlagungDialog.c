@@ -4,7 +4,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern int d2_DialogButtonAction; extern float g_664138;
+extern int d2_DialogButtonAction; extern float flt_0_005;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern float flt_0_005;
@@ -29,7 +29,6 @@ int __cdecl d2_CheckActionBlocker(int a, int b);
 #if defined(REBREW_GOLD)
 #define UNTERSCHLAGUNG_ACCEPT 0
 #define UNTERSCHLAGUNG_FORM ((char*) 0x62d538)
-#define g_664138 flt_0_005
 #define d2_ShowModalMessageBox ((int (__cdecl *)(char*, int)) 0x521180)
 #else
 #define UNTERSCHLAGUNG_ACCEPT 2
@@ -69,7 +68,7 @@ int __cdecl d2_RunUnterschlagungDialog(char* entity, int* request)
     }
     amt_ProcessPrivilegeIncome(*p, 0, frame + 4);
     v = gm_RandomMod(0xb0) & 0xffff;
-    h2 = ((double) (v + 0x19) * g_664138 * *(int*) (frame + 0x8));
+    h2 = ((double) (v + 0x19) * flt_0_005 * *(int*) (frame + 0x8));
     if (((u8*) actor)[2] != 6) {
         if (*(int*) (actor + 0x194) < 4)
             return 0x20;

@@ -44,13 +44,13 @@ extern char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
 extern char* sv_SelectedBuilding;
 extern int sv_ClickedObjekt;
-extern int g_7746b8;
+extern int sv_SelectedInteriorItem;
 extern int d2_SelectedPerson;
 extern char sv_EntityGreyTintFlags[];
 extern char* ch_ContextCharacters[32];
 extern char gm_EntitySlotTable[];
-extern int g_7e4318;
-extern unsigned short* g_7e431c;
+extern int he_StreifeTargetGroup;
+extern unsigned short* sv_SelectedObjekt;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern short io_ActiveCursorX;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -102,21 +102,21 @@ void __cdecl sv_UpdateObjectSelection(void)
 	} else if (d2_InteriorBuilding != 0) {
 		ent = (char*) d2_InteriorBuilding;
 	}
-	if (g_14ce8d4 != 0) {
+	if (io_LeftButtonDoubleClicked != 0) {
 		goto L684;
 	}
 	if (d3_SelectionBoxActive != 0) {
 		d3snd_PlaySelectedObjectClickSound();
 		d3_ClearSelectionBox();
-		if (g_14ce8d4 != 0) {
+		if (io_LeftButtonDoubleClicked != 0) {
 			goto L684;
 		}
 	}
 	goto L6d3;
 
 L684:
-	if (g_14ce8e4 == 0) {
-		if (d3_SelectionBoxActive == 0 && g_6772c4 != 0 && d2_HoveredWindow == -1
+	if (io_RightButtonHeld == 0) {
+		if (d3_SelectionBoxActive == 0 && CursorOsBypass != 0 && d2_HoveredWindow == -1
 		    && ent != 0 && *(unsigned short*) (ent + 0x27) == gm_LocalPlayerSlot) {
 			d3_BeginSelectionBox();
 		}
@@ -124,23 +124,23 @@ L684:
 	}
 
 L6d3:
-	if (g_7746f0 == 0) {
+	if (sv_SelectedPersonCount == 0) {
 		goto La5d;
 	}
-	if (g_7746b8 != 0) {
+	if (sv_SelectedInteriorItem != 0) {
 		goto L192f;
 	}
 	if (sv_ClickedObjekt != 0) {
 		goto La50;
 	}
-	if ((*(int *)&g_7e431c) != 0) {
+	if ((*(int *)&sv_SelectedObjekt) != 0) {
 		goto La50;
 	}
-	if (g_7e4318 != 0) {
+	if (he_StreifeTargetGroup != 0) {
 		he_RedirectStreifeSelection();
 		goto La5d;
 	}
-	if (map == 0 || ent == 0 || g_14ce8cc == 0 || d2_HoveredWindow != -1) {
+	if (map == 0 || ent == 0 || io_LeftButtonClicked == 0 || d2_HoveredWindow != -1) {
 		goto La5d;
 	}
 	k = 0;
@@ -212,12 +212,12 @@ L6d3:
 		}
 		cm_RequestWalkOnPath(s->handle, ix, iy, d3_CurrentContextIndex);
 	}
-	if (g_7746b8 == 0) {
+	if (sv_SelectedInteriorItem == 0) {
 		goto La50;
 	}
 
 L192f:
-	if (map == 0 || g_14ce8cc == 0 || d2_HoveredWindow != -1) {
+	if (map == 0 || io_LeftButtonClicked == 0 || d2_HoveredWindow != -1) {
 		goto La50;
 	}
 	sprintf(u.buf, str_dummy_s, (char*) sv_ClickedObjekt + 8);
@@ -237,7 +237,7 @@ L192f:
 		if (*(int*) (e + 0x16c) != 0) {
 			he_AssignActionSlot(*(int*) (e + 0x16c), 0, *(unsigned short*) e, 0);
 		}
-		if (*(unsigned short*) g_7746b8 == 0xfd) {
+		if (*(unsigned short*) sv_SelectedInteriorItem == 0xfd) {
 			if (d2_InteriorBuilding != 0) {
 				ei = init_AllocateGebaeudeSceneSlot(d2_InteriorBuilding);
 			} else if (d2_VisitedBuilding != 0) {
@@ -248,7 +248,7 @@ L192f:
 				goto L1a0d;
 			}
 		} else {
-			ei = init_EnsureObjektSceneContext((char*) g_7746b8);
+			ei = init_EnsureObjektSceneContext((char*) sv_SelectedInteriorItem);
 		}
 		if (d2_InteriorBuilding != 0) {
 			p = (char*) d2_InteriorBuilding;
@@ -257,19 +257,19 @@ L192f:
 		}
 L1a0d:
 		if (ei >= 0) {
-			cm_RequestUseGate(*(int*) (e + 4), *(int*) (p + 1), *(int*) ((char*) g_7746b8 + 2));
+			cm_RequestUseGate(*(int*) (e + 4), *(int*) (p + 1), *(int*) ((char*) sv_SelectedInteriorItem + 2));
 		}
 	}
 	sv_ClearObjectSelection();
-	g_7746b8 = 0;
+	sv_SelectedInteriorItem = 0;
 
 La50:
-	if (g_7e4318 != 0) {
+	if (he_StreifeTargetGroup != 0) {
 		he_RedirectStreifeSelection();
 	}
 
 La5d:
-	g_7746f0 = 0;
+	sv_SelectedPersonCount = 0;
 	ResetDisplayCounters();
 	c = 0;
 	for (idx = 0; idx < 0x300; idx++) {
@@ -286,10 +286,10 @@ La5d:
 			}
 			c = s->flag;
 			if (c != 0) {
-				if (g_7746f0 == 0) {
+				if (sv_SelectedPersonCount == 0) {
 					d2_SelectedPerson = (int) s;
 				}
-				g_7746f0 = g_7746f0 + 1;
+				sv_SelectedPersonCount = sv_SelectedPersonCount + 1;
 				f = (char*) s->f16c;
 				if (f != 0 && *(int*) (f + 1) == *(int*) (s->owner + 0x2c)
 				    && !(d2_InteriorBuilding == 0
@@ -300,7 +300,7 @@ La5d:
 		}
 		sv_EntityGreyTintFlags[idx] = s->flag;
 	}
-	if (io_RightButtonReleased != 0 && g_7746f0 != 0) {
+	if (io_RightButtonReleased != 0 && sv_SelectedPersonCount != 0) {
 		sv_ClearObjectSelection();
 	}
 }

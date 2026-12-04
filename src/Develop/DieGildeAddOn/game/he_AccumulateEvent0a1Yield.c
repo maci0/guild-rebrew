@@ -3,10 +3,10 @@
 
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern float g_6652c4;
+extern float flt_inv_60;
 extern float flt_1_0;
-extern double g_665f00;
-extern double g_664f08;
+extern double dbl_75_0;
+extern double dbl_25_0;
 
 
 char* __cdecl gm_LookupEntityRecordById(int);
@@ -34,11 +34,11 @@ void __cdecl he_AccumulateEvent0a1Yield(char* u, int count)
 		return;
 	}
 	n = gm_GetBuildingTechEffect(found, 0x1d, 1);
-	mult = n * g_6652c4 + 1.0f;
+	mult = n * flt_inv_60 + 1.0f;
 	g = gm_GetEntitySkill(h, 2);
 	sq = g * g;
 	for (i = count; i > 0; i--) {
-		((HE_ACTION_RECORD*) u)->f_ac.s32 += (int) (((gm_RandomFloat01() + sq) * g_665f00 + g_664f08) * mult) << 5;
+		((HE_ACTION_RECORD*) u)->f_ac.s32 += (int) (((gm_RandomFloat01() + sq) * dbl_75_0 + dbl_25_0) * mult) << 5;
 	}
 	if (gm_RandomFloat01() + 1.0f < mult) {
 		for (i = 0; i < 4; i++) {

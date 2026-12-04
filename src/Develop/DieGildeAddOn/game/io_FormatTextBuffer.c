@@ -51,26 +51,26 @@
  * text.unrecovered has no user yet.
  */
 
-extern int g_1052de0;
+extern int hst_CommandlineErrorFlag;
 extern char* txt_TextEntries[];
-extern int g_11bb000[];
+extern int txt_EntryVariantKinds[];
 extern char* g_14a5400[];
 extern char* g_14a540c[];
 extern char* g_14a5418[];
 extern char* g_14a5450[];
 extern char* d2_ObjektNameTable[];
-extern int g_6b25b0;
-extern int g_6b23a4;
+extern int crt_MbCurMax;
+extern int crt_CtypeTablePtr;
 extern int txt_EntryCount;
-extern char g_6a22d8[];
-extern char g_68b3f8[];
-extern char g_67d444[];
-extern char g_6a2308[];
-extern char g_6a2310[];
-extern char g_6a2318[];
-extern char g_6a2348[];
-extern char g_6a2354[];
-extern char g_699a68[];
+extern char str_s_s_s[];
+extern char str_s_s[];
+extern char str_fmt_i[];
+extern char str_s_s_3[];
+extern char str_s_i[];
+extern char str_io_Text_Missing_Random_Text_e_g_r1[];
+extern char str_c[];
+extern char str_0_ii_2[];
+extern char str_i_c[];
 extern char gm_ActiveTownIndex[];
 extern char str_0_ii_2[6];
 extern char str_c[3];
@@ -96,25 +96,17 @@ int sprintf(char*, const char*, ...);
 
 /* Native operand pairs TL0x51af00 / DE0x505970; these are views, not storage. */
 #if defined(REBREW_GOLDDE)
-#define g_1052de0 (*(int*)0xff7ce0)
+#define hst_CommandlineErrorFlag (*(int*)0xff7ce0)
 #define txt_TextEntries ((char **)0x144a280)
-#define g_11bb000 ((int*)0x115ff20)
+#define txt_EntryVariantKinds ((int*)0x115ff20)
 #define g_14a5400 ((char **)0x144a360)
 #define g_14a540c ((char **)0x144a36c)
 #define g_14a5418 ((char **)0x144a378)
 #define g_14a5450 ((char **)0x144a3b0)
 #define d2_ObjektNameTable ((char **)0x144c920)
-#define g_6b25b0 (*(int*)0x65c0b0)
-#define g_6b23a4 (*(int*)0x65bea4)
+#define crt_MbCurMax (*(int*)0x65c0b0)
+#define crt_CtypeTablePtr (*(int*)0x65bea4)
 #define txt_EntryCount (*(int*)0x6612b8)
-#define g_6a22d8 str_s_s_s
-#define g_68b3f8 str_s_s
-#define g_6a2308 str_s_s_3
-#define g_6a2310 str_s_i
-#define g_6a2318 str_io_Text_Missing_Random_Text_e_g_r1
-#define g_6a2348 str_c
-#define g_6a2354 str_0_ii_2
-#define g_699a68 str_i_c
 #define IO_FORMAT_ENTITY_BASE 0x810154
 #elif defined(REBREW_GOLD)
 #define IO_FORMAT_ENTITY_BASE 0x7e3f94
@@ -164,7 +156,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 	grammar_state = 0;
 	kind = 0;
 	flag = 0;
-	if (g_1052de0 == 0) {
+	if (hst_CommandlineErrorFlag == 0) {
 		return;
 	}
 	cursor = (char*) &format_selector + 4;
@@ -213,7 +205,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 			p = *(char**) (cursor - 4);
 			j = (int) p;
 			if (j <= 0x4800) {
-				kind = g_11bb000[j];
+				kind = txt_EntryVariantKinds[j];
 				p = txt_TextEntries[j];
 			}
 			k = (r != -1) ? 3 : 2;
@@ -243,10 +235,10 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 			}
 			e = i - k - 1;
 			while (e >= 0) {
-				if (g_6b25b0 > 1) {
+				if (crt_MbCurMax > 1) {
 					res = __isctype(text.buf[e], 4);
 				} else {
-					res = ((unsigned char*) g_6b23a4)[text.buf[e] * 2] & 4;
+					res = ((unsigned char*) crt_CtypeTablePtr)[text.buf[e] * 2] & 4;
 				}
 				if (res != 0) {
 					break;
@@ -265,9 +257,9 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				}
 				if (e > -1) {
 					k = io_CopyTrailingDigits(text.buf, e, slot258);
-					sprintf(text.tmp, g_6a22d8, res, slot258, p);
+					sprintf(text.tmp, str_s_s_s, res, slot258, p);
 				} else {
-					sprintf(text.tmp, g_68b3f8, res, p);
+					sprintf(text.tmp, str_s_s, res, p);
 				}
 				if (main_GetLanguage() == 0 && grammar_state == 2) {
 					text.tmp[0] = toupper(text.tmp[0]);
@@ -280,9 +272,9 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				}
 				if (e > -1) {
 					k = io_CopyTrailingDigits(text.buf, e, slot198);
-					sprintf(text.tmp, g_6a22d8, res, slot198, p);
+					sprintf(text.tmp, str_s_s_s, res, slot198, p);
 				} else {
-					sprintf(text.tmp, g_68b3f8, res, p);
+					sprintf(text.tmp, str_s_s, res, p);
 				}
 				if (main_GetLanguage() == 0 && grammar_state == 4) {
 					text.tmp[0] = toupper(text.tmp[0]);
@@ -295,9 +287,9 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				}
 				if (e > -1) {
 					k = io_CopyTrailingDigits(text.buf, e, slot218);
-					sprintf(text.tmp, g_6a22d8, res, slot218, p);
+					sprintf(text.tmp, str_s_s_s, res, slot218, p);
 				} else {
-					sprintf(text.tmp, g_68b3f8, res, p);
+					sprintf(text.tmp, str_s_s, res, p);
 				}
 				if (main_GetLanguage() == 0 && grammar_state == 6) {
 					text.tmp[0] = toupper(text.tmp[0]);
@@ -327,7 +319,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				if (j > 1 || j == 0) {
 					flag = 1;
 				}
-				sprintf(num, g_6a2354, r);
+				sprintf(num, str_0_ii_2, r);
 				sprintf(text.tmp, num, j);
 				cp_src = text.tmp;
 				cp_n = strlen(cp_src);
@@ -572,7 +564,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 			if (text.buf[i - 1] == '%') {
 				cursor += 4;
 				res = *(int*) (cursor - 4);
-				sprintf(text.tmp, g_699a68, res, 0x14);
+				sprintf(text.tmp, str_i_c, res, 0x14);
 				cp_src = text.tmp;
 				cp_n = strlen(cp_src);
 				cp_dst = text.buf + i - 1;
@@ -580,7 +572,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				memcpy(cp_dst, cp_src, (int) strlen(cp_src));
 				break;
 			}
-			sprintf(text.tmp, g_6a2348, 0x14);
+			sprintf(text.tmp, str_c, 0x14);
 			cp_src = text.tmp;
 			cp_n = strlen(cp_src);
 			cp_dst = text.buf + i - 1;
@@ -592,7 +584,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 			res = *(int*) (cursor - 4);
 			gm_PackGameTime(fmt_scratch + 0xc, (void*) res);
 			res = gm_GetSeasonFromDate(fmt_scratch + 0xc, *(short*) (fmt_scratch + 0xe));
-			sprintf(text.tmp, g_6a2310, g_14a5450[res]);
+			sprintf(text.tmp, str_s_i, g_14a5450[res]);
 			cp_src = text.tmp;
 			cp_n = strlen(cp_src);
 			cp_dst = text.buf + i - 1;
@@ -607,7 +599,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 			j = *(unsigned char*) p;
 			j = j * 14 + 0x48e;
 			if (j <= 0x4800) {
-				kind = g_11bb000[j];
+				kind = txt_EntryVariantKinds[j];
 				p = txt_TextEntries[j];
 			} else {
 				p = (char*) j;
@@ -623,7 +615,7 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				p = txt_TextEntries[j];
 			}
 			if (p[5] != 0) {
-				sprintf(slot98, g_6a2308, p, p + 5);
+				sprintf(slot98, str_s_s_3, p, p + 5);
 			} else {
 				strcpy(slot98, p);
 			}
@@ -641,10 +633,10 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 			}
 			e = i - k - 1;
 			while (e >= 0) {
-				if (g_6b25b0 > 1) {
+				if (crt_MbCurMax > 1) {
 					res = __isctype(text.buf[e], 4);
 				} else {
-					res = ((unsigned char*) g_6b23a4)[text.buf[e] * 2] & 4;
+					res = ((unsigned char*) crt_CtypeTablePtr)[text.buf[e] * 2] & 4;
 				}
 				if (res != 0) {
 					break;
@@ -659,9 +651,9 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				res = io_SelectDelimitedString(g_14a540c[kind], r, 4);
 				if (e > -1) {
 					k = io_CopyTrailingDigits(text.buf, e, slot1d8);
-					sprintf(text.tmp, g_6a22d8, res, slot1d8, slot98);
+					sprintf(text.tmp, str_s_s_s, res, slot1d8, slot98);
 				} else {
-					sprintf(text.tmp, g_68b3f8, res, slot98);
+					sprintf(text.tmp, str_s_s, res, slot98);
 				}
 				if (main_GetLanguage() == 0 && grammar_state == 2) {
 					text.tmp[0] = toupper(text.tmp[0]);
@@ -670,9 +662,9 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				res = io_SelectDelimitedString(g_14a5400[kind], r, 4);
 				if (e > -1) {
 					k = io_CopyTrailingDigits(text.buf, e, slot118);
-					sprintf(text.tmp, g_6a22d8, res, slot118, slot98);
+					sprintf(text.tmp, str_s_s_s, res, slot118, slot98);
 				} else {
-					sprintf(text.tmp, g_68b3f8, res, slot98);
+					sprintf(text.tmp, str_s_s, res, slot98);
 				}
 				if (main_GetLanguage() == 0 && grammar_state == 4) {
 					text.tmp[0] = toupper(text.tmp[0]);
@@ -681,9 +673,9 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 				res = io_SelectDelimitedString(g_14a5418[kind], r, 4);
 				if (e > -1) {
 					k = io_CopyTrailingDigits(text.buf, e, slot158);
-					sprintf(text.tmp, g_6a22d8, res, slot158, slot98);
+					sprintf(text.tmp, str_s_s_s, res, slot158, slot98);
 				} else {
-					sprintf(text.tmp, g_68b3f8, res, slot98);
+					sprintf(text.tmp, str_s_s, res, slot98);
 				}
 				if (main_GetLanguage() == 0 && grammar_state == 6) {
 					text.tmp[0] = toupper(text.tmp[0]);
@@ -709,10 +701,10 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 			}
 			e = i + 3;
 			do {
-				if (g_6b25b0 > 1) {
+				if (crt_MbCurMax > 1) {
 					j = __isctype(text.buf[e], 4);
 				} else {
-					j = ((unsigned char*) g_6b23a4)[text.buf[e] * 2] & 4;
+					j = ((unsigned char*) crt_CtypeTablePtr)[text.buf[e] * 2] & 4;
 				}
 				e++;
 			} while (j != 0);
@@ -720,13 +712,13 @@ void __cdecl io_FormatTextBuffer(char* output, int format_selector, ...)
 			j = atoi((char*) tab78);
 			r = format_selector;
 			while (r < txt_EntryCount) {
-				if (g_11bb000[r] == res) {
+				if (txt_EntryVariantKinds[r] == res) {
 					break;
 				}
 				r++;
 			}
 			if (r >= txt_EntryCount) {
-				ReportClientMessage(g_6a2318);
+				ReportClientMessage(str_io_Text_Missing_Random_Text_e_g_r1);
 				break;
 			}
 			j = gm_RandomMod(j) & 0xffff;
@@ -761,24 +753,24 @@ done:
 
 #undef IO_FORMAT_ENTITY_BASE
 #if defined(REBREW_GOLDDE)
-#undef g_1052de0
+#undef hst_CommandlineErrorFlag
 #undef txt_TextEntries
-#undef g_11bb000
+#undef txt_EntryVariantKinds
 #undef g_14a5400
 #undef g_14a540c
 #undef g_14a5418
 #undef g_14a5450
 #undef d2_ObjektNameTable
-#undef g_6b25b0
-#undef g_6b23a4
+#undef crt_MbCurMax
+#undef crt_CtypeTablePtr
 #undef txt_EntryCount
-#undef g_6a22d8
-#undef g_68b3f8
-#undef g_6a2308
-#undef g_6a2310
-#undef g_6a2318
-#undef g_6a2348
-#undef g_6a2354
-#undef g_699a68
+#undef str_s_s_s
+#undef str_s_s
+#undef str_s_s_3
+#undef str_s_i
+#undef str_io_Text_Missing_Random_Text_e_g_r1
+#undef str_c
+#undef str_0_ii_2
+#undef str_i_c
 #undef gm_ActiveTownIndex
 #endif

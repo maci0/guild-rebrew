@@ -10,15 +10,15 @@
 #include <time.h>
 
 short g_14cf900 = 0;
-char g_676330[1] = {0};
-int g_677188 = 0;
-int g_67718c = 0;
-int g_677190 = 0;
-int g_677194 = 0;
-int g_677198 = 0;
-int g_67719c = 0;
-int g_6771a0 = 0;
-int g_6771a4 = 0;
+char str_SetLowPoly_invalid_character_or_dummy[1] = {0};
+int evt_SoundVarW2 = 0;
+int evt_SoundVarW1 = 0;
+int evt_SoundVarM3 = 0;
+int evt_SoundVarM2 = 0;
+int evt_SoundVarM1 = 0;
+int evt_SoundVarHS = 0;
+int evt_SoundVarNone = 0;
+int evt_SoundVarVar = 0;
 
 /* Function stubs */
 int __cdecl GetSampleHandle(void)

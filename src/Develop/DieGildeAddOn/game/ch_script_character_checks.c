@@ -1,4 +1,4 @@
-extern char g_6b7e98[];
+extern char evt_CurrentScript[];
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 void __cdecl evt_LogScriptError(void*, int, char*);
@@ -10,8 +10,8 @@ int __cdecl CharacterSitsDown(char** object)
 
     p = (unsigned char*) *object;
     if (p == 0) {
-        evt_LogScriptError(*(void**) &g_6b7e98,
-            *(int*) ((char*) *(void**) &g_6b7e98 + 0x118),
+        evt_LogScriptError(*(void**) &evt_CurrentScript,
+            *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118),
             "CharacterSitsDown(): invalid character");
         return 0;
     }
@@ -31,7 +31,7 @@ int __cdecl FindInCharacterName(char** character, int* needle)
 
 	p = *character;
 	if (p == 0) {
-		evt_LogScriptError(*(void**) &g_6b7e98, *(int*) ((char*) *(void**) &g_6b7e98 + 0x118), "FindInCharacterName(): invalid character");
+		evt_LogScriptError(*(void**) &evt_CurrentScript, *(int*) ((char*) *(void**) &evt_CurrentScript + 0x118), "FindInCharacterName(): invalid character");
 		return 0;
 	}
 	return strstr(p + 8, (char*) *needle) != 0;

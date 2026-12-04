@@ -1,20 +1,20 @@
 #include "Develop/Units/d2.v1/d2_cannon_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_14cf732;
+extern char d2_KanoneFireKeyPending;
 
 /* ADDRESS: GOLDDE 0x0056dc50 */
 int __cdecl d2_CheckKanoneFireInput(D2_CANNON_STATE* o)
 {
 	if (o->f_7c == 0 && !(o->f_20 > 0.01f)) {
 		if (d2_DialogButtonAction != -1 && d2_CurrentElementId == o->f_b8) {
-			g_14cf732 = 0;
+			d2_KanoneFireKeyPending = 0;
 			o->f_78.s32 = o->f_6c.s32;
 			o->f_7c = 1;
 			return 1;
 		}
-		if (g_14cf732 != 0) {
-			g_14cf732 = 0;
+		if (d2_KanoneFireKeyPending != 0) {
+			d2_KanoneFireKeyPending = 0;
 			o->f_78.s32 = o->f_6c.s32;
 			o->f_7c = 1;
 			return 1;

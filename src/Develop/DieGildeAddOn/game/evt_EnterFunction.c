@@ -8,7 +8,7 @@ void* __cdecl evt_AllocateLocalVariable(void*, int, int, int*);
 void __cdecl evt_RequestScriptExit(char*);
 void* __cdecl evt_EvaluateExpression(int);
 
-extern void* g_6b7ea0;
+extern void* evt_CommandLineArgs;
 
 /* Script call frame: one slot per nested function call. */
 typedef struct EvtCallFrame {
@@ -95,7 +95,7 @@ void __cdecl evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
 		ip->frame->depth = ip->depth;
 	} else {
 		n = fn->argc;
-		incoming = g_6b7ea0;
+		incoming = evt_CommandLineArgs;
 		for (k = 0; k < n; k++) {
 			if (fn->types[k] == 6) {
 				strcpy(storage[k], (char*) 0x14cb540 + k * 0x60);

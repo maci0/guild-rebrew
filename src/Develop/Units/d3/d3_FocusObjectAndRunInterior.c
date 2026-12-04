@@ -3,14 +3,14 @@
 
 extern int sv_ClickedObjekt;
 extern int d2_VisitedBuilding;
-extern int g_774650;
-extern int g_774658;
+extern int main_FrameLoopDepth;
+extern int main_BaseFrameLoopDepth;
 extern float d3_SavedCameraPos;
 extern float d3_SavedCameraPosY;
 extern float d3_CameraTargetRotation;
 extern float d3_CameraTargetRotY;
 extern int evt_ActiveContextId;
-extern int g_6a256c;
+extern int d3_CameraAnimDuration;
 extern double g_dbl_665fb8;
 
 void __cdecl d3_SetObjectVisible(char* object, int flag);
@@ -34,7 +34,7 @@ void __cdecl d3_FocusObjectAndRunInterior(char* object)
 
 	d2_VisitedBuilding = (int) object;
 	evt_ActiveContextId = *(int*) (object + 1);
-	g_774658 = g_774650 + 1;
+	main_BaseFrameLoopDepth = main_FrameLoopDepth + 1;
 	previous = sv_ClickedObjekt;
 	v.saveA[0] = d3_SavedCameraPos;
 	v.saveA[1] = d3_SavedCameraPosY;
@@ -54,7 +54,7 @@ void __cdecl d3_FocusObjectAndRunInterior(char* object)
 	v.target[1] = *(float*) (sv_ClickedObjekt + 0x50) - v.offset[1];
 	v.target[2] = *(float*) (sv_ClickedObjekt + 0x54) - v.offset[2];
 	*(int*) (sv_ClickedObjekt + 0x94) = *(int*) (d3_ActiveCamera + 0x88);
-	d3_AnimateObjectTransform(d3_ActiveCamera, v.target, (char*) sv_ClickedObjekt + 0x90, g_6a256c, 8);
+	d3_AnimateObjectTransform(d3_ActiveCamera, v.target, (char*) sv_ClickedObjekt + 0x90, d3_CameraAnimDuration, 8);
 	do {
 		if (!main_RunFrameLoop(0, 0x67fff)) {
 			break;

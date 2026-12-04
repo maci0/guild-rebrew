@@ -22,10 +22,10 @@ typedef struct
 // SIZE 0x2f4
 
 extern UI_FIELD g_102d140[];
+#ifndef REBREW_GOLD
 extern char* d2_FileObjTable;
+#endif
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_ScreenHeight;
-extern int g_1040494;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char s_67d47c[];
 extern char s_67d474[];
@@ -34,8 +34,8 @@ extern char s_67d46c[];
 #include "Develop/Units/Error/error_message.h"
 int __cdecl d2_FindResourceByName(char* name);
 #if defined(REBREW_GOLD)
-extern short g_00fb9070;
-extern short g_00fb9072;
+extern short d2_ScreenHeight;
+extern short d2_ViewportWidth;
 int __cdecl d2_AllocGuiElement(void);
 #endif
 
@@ -96,20 +96,20 @@ int __cdecl d2_CreateField(int x, int y, int def, unsigned char flags)
 		f->max = f->max > 0x19 ? f->max : 0x19;
 	}
 	id = d2_AllocGuiElement();
-	*(int*) ((char*) &g_00f8f080[id] + 0x18) = 0x41;
-	*(short*) ((char*) &g_00f8f080[id] + 0x10) = f->x;
-	*(short*) ((char*) &g_00f8f080[id] + 0x12) = f->y;
-	*(short*) ((char*) &g_00f8f080[id] + 0x14) = f->w;
-	*(short*) ((char*) &g_00f8f080[id] + 0x16) = f->h;
-	*(int*) ((char*) &g_00f8f080[id] + 0x08) = def;
-	*(int*) ((char*) &g_00f8f080[id] + 0x78) = i;
-	*(short*) ((char*) &g_00f8f080[id] + 0x1c) = 2;
-	*(short*) ((char*) &g_00f8f080[id] + 0x22) = 0;
-	*(short*) ((char*) &g_00f8f080[id] + 0x24) = g_00fb9070;
-	*(short*) ((char*) &g_00f8f080[id] + 0x1e) = 0;
-	*(short*) ((char*) &g_00f8f080[id] + 0x20) = g_00fb9072;
-	*(int*) ((char*) &g_00f8f080[id] + 0x0c) = (int) f;
-	*(short*) ((char*) &g_00f8f080[id] + 0x74) = *(short*) 0x5fe73c;
+	*(int*) ((char*) &d2_Controls[id] + 0x18) = 0x41;
+	*(short*) ((char*) &d2_Controls[id] + 0x10) = f->x;
+	*(short*) ((char*) &d2_Controls[id] + 0x12) = f->y;
+	*(short*) ((char*) &d2_Controls[id] + 0x14) = f->w;
+	*(short*) ((char*) &d2_Controls[id] + 0x16) = f->h;
+	*(int*) ((char*) &d2_Controls[id] + 0x08) = def;
+	*(int*) ((char*) &d2_Controls[id] + 0x78) = i;
+	*(short*) ((char*) &d2_Controls[id] + 0x1c) = 2;
+	*(short*) ((char*) &d2_Controls[id] + 0x22) = 0;
+	*(short*) ((char*) &d2_Controls[id] + 0x24) = d2_ScreenHeight;
+	*(short*) ((char*) &d2_Controls[id] + 0x1e) = 0;
+	*(short*) ((char*) &d2_Controls[id] + 0x20) = d2_ViewportWidth;
+	*(int*) ((char*) &d2_Controls[id] + 0x0c) = (int) f;
+	*(short*) ((char*) &d2_Controls[id] + 0x74) = *(short*) 0x5fe73c;
 	f->ent = id;
 	return id;
 #else
@@ -173,7 +173,7 @@ int __cdecl d2_CreateField(int x, int y, int def, unsigned char flags)
 	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_top) = 0;
 	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_bottom) = d2_ScreenHeight;
 	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_left) = 0;
-	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_right) = g_1040494;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_right) = d2_ViewportWidth;
 	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].data) = (int) f;
 	(*&((D2_CONTROL_TL*)d2_Controls)[id].font) = d2_DefaultFont;
 	f->ent = id;

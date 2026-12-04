@@ -2,10 +2,10 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-extern int g_772e6c;
-extern int g_772e70;
-extern int g_772e74;
-extern int g_772e7c;
+extern int d3snd_WorkerOrderSampleBank;
+extern int d3snd_ObjectClickSampleBank;
+extern int d3snd_WorkerClickNoiseBank;
+extern int d3snd_ShopGreetingSampleBank;
 
 
 /* Loads the worker comment and greeting sound banks for the building type
@@ -67,17 +67,17 @@ void __cdecl sb_LoadBuildingVoiceBanks(unsigned char* b)
 		}
 	}
 	if (cmd[0] != 0) {
-		g_772e6c = sb_LoadLocalizedSampleBank(cmd, 0);
+		d3snd_WorkerOrderSampleBank = sb_LoadLocalizedSampleBank(cmd, 0);
 	}
 	if (click[0] != 0) {
-		g_772e70 = sb_LoadLocalizedSampleBank(click, 0);
+		d3snd_ObjectClickSampleBank = sb_LoadLocalizedSampleBank(click, 0);
 	}
 	if ((((BUILDING_PROTOTYPE*)t)->category) != 0x1d && (((BUILDING_PROTOTYPE*)t)->category) != 0x1e) {
-		g_772e74 = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_GERAEUSCHE.sbf", 0);
+		d3snd_WorkerClickNoiseBank = sb_LoadLocalizedSampleBank("ARBEITER_KOMMENTARE_KLICK_GERAEUSCHE.sbf", 0);
 	} else {
-		g_772e74 = 0;
+		d3snd_WorkerClickNoiseBank = 0;
 	}
 	if (greet[0] != 0) {
-		g_772e7c = sb_LoadLocalizedSampleBank(greet, 0);
+		d3snd_ShopGreetingSampleBank = sb_LoadLocalizedSampleBank(greet, 0);
 	}
 }

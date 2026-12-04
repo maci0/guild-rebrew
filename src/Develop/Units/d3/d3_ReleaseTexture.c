@@ -56,5 +56,5 @@ void __cdecl d3_ReleaseTexture(int obj)
 		}
 	}
 	*(int*) (o + 0x40) = 0;
-	g_10405c4 = g_10405c4 - 1;
+	d3_TextureCount = d3_TextureCount - 1;
 }

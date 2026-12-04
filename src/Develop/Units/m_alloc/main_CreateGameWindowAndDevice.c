@@ -19,9 +19,9 @@ extern void __cdecl gm_ApplyGameSettings(void);
 extern int __cdecl d2_Open(HWND, int, int, char*, char*);
 extern void __cdecl d2_InitOverlayState(void);
 extern int __cdecl sprintf(char*, const char*, ...);
-extern int g_1015ce0;
+extern int d2_MainHwnd;
 extern int d2_ScreenHeight;
-extern int g_1040494;
+extern int d2_ViewportWidth;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char d2_FormsPath[256];
 extern char str_D3D8_1_failed[15];
@@ -29,12 +29,12 @@ extern char str_forms[7];
 extern char str_gilde_add_on_s_gfx[20];
 extern char str_objects[9];
 extern char str_textures[10];
-extern int g_6acf80;
-extern int g_6acf84;
-extern HWND g_774940;
-extern char g_67ac98[];
+extern int main_ScreenWidth;
+extern int main_ScreenHeight;
+extern HWND main_GameWindow;
+extern char d3_AnimationBaseDir[];
 extern char d3_GroupsPath[];
-extern char g_6790c8[];
+extern char evt_ScriptPath[];
 
 typedef struct D3_WINDOW_GFX_CONFIG {
 	int w2;
@@ -108,36 +108,36 @@ int __cdecl main_CreateGameWindowAndDevice(int topmost)
 	dx = 0;
 	dy = 0;
 	io_LoadIniSettings();
-	g_6a3764 = 0;
-	g_6a3768 = 0;
-	g_6a376c = g_6acf80 - 0x6a;
-	g_6a3770 = g_6acf84;
+	d3_ViewportLeft_2 = 0;
+	d3_ViewportTop_2 = 0;
+	d3_ViewportRight_2 = main_ScreenWidth - 0x6a;
+	d3_ViewportBottom_2 = main_ScreenHeight;
 	SystemParametersInfoA(0x30, 0, &work, 0);
 	w = work.right - work.left;
 	h = work.bottom - work.top;
 	rc.left = 0;
 	rc.top = 0;
-	rc.right = g_6acf80;
-	rc.bottom = g_6acf84;
-	exstyle = GetWindowLongA((HWND) g_774940, -0x14);
-	style = GetWindowLongA((HWND) g_774940, -0x10);
+	rc.right = main_ScreenWidth;
+	rc.bottom = main_ScreenHeight;
+	exstyle = GetWindowLongA((HWND) main_GameWindow, -0x14);
+	style = GetWindowLongA((HWND) main_GameWindow, -0x10);
 	if (AdjustWindowRectEx(&rc, style, 0, exstyle)) {
 		dx = rc.right - rc.left;
 		dy = rc.bottom - rc.top;
 	}
 	if (topmost != 0) {
-		SetWindowPos((HWND) g_774940, HWND_TOP,
+		SetWindowPos((HWND) main_GameWindow, HWND_TOP,
 			abs(w - dx) / 2, abs(h - dy) / 2, dx, dy, 0);
 	} else {
-		SetWindowPos((HWND) g_774940, HWND_TOPMOST,
+		SetWindowPos((HWND) main_GameWindow, HWND_TOPMOST,
 			abs(w - dx) / 2, abs(h - dy) / 2, dx, dy, 0);
 	}
 	main_PumpWindowMessages();
-	g.x = g_6acf80;
-	g.y = g_6acf84;
-	g.w2 = g_6acf80;
+	g.x = main_ScreenWidth;
+	g.y = main_ScreenHeight;
+	g.w2 = main_ScreenWidth;
 	g.ms = (topmost == 1);
-	g.h2 = g_6acf84;
+	g.h2 = main_ScreenHeight;
 	g.a5c = main_IniTextureDivider;
 	g.fmt = 0x10;
 	g.count = 0;
@@ -155,9 +155,9 @@ int __cdecl main_CreateGameWindowAndDevice(int topmost)
 	g.f74 = 4.0f;
 	g.f78 = 12000.0f;
 	d3_LODMode = 2;
-	g.f7c = (512.0 / (640.0 / (double) (unsigned int) g_6acf80));
-	d3_EnumerateDisplayAdapters(g_6acf80, g_6acf84, topmost == 1);
-	if (!d3_CreateGraphicsDevice((HWND) g_774940, (void*) d3_SelectDisplayMode, topmost == 1, 1)) {
+	g.f7c = (512.0 / (640.0 / (double) (unsigned int) main_ScreenWidth));
+	d3_EnumerateDisplayAdapters(main_ScreenWidth, main_ScreenHeight, topmost == 1);
+	if (!d3_CreateGraphicsDevice((HWND) main_GameWindow, (void*) d3_SelectDisplayMode, topmost == 1, 1)) {
 		ReportClientMessage(str_D3D8_1_failed);
 		d3_ClearDisplayAdapterList();
 		m_ShutdownAllocator();
@@ -165,7 +165,7 @@ int __cdecl main_CreateGameWindowAndDevice(int topmost)
 		return 0;
 	}
 	d3_ClearDisplayAdapterList();
-	if (!d3_Init(&g, (HWND) g_774940, main_Instance))
+	if (!d3_Init(&g, (HWND) main_GameWindow, main_Instance))
 		return 0;
 	d3_CreateSceneCameras();
 	while (ShowCursor(0) > 0)
@@ -176,25 +176,25 @@ int __cdecl main_CreateGameWindowAndDevice(int topmost)
 			if (main_ScreensaverWasActive != 0)
 				main_SetScreensaverActive(0);
 		}
-		io_InitDirectInputMouse((HWND) g_774940, main_Instance, 1);
+		io_InitDirectInputMouse((HWND) main_GameWindow, main_Instance, 1);
 		io_SetMouseSensitivity(0x50);
 	} else {
-		io_InitDirectInputMouse((HWND) g_774940, main_Instance, 6);
+		io_InitDirectInputMouse((HWND) main_GameWindow, main_Instance, 6);
 	}
 	gm_ApplyGameSettings();
 	d3_SetTextureRootPath(str_textures);
-	strcpy(g_67ac98, "animations/");
+	strcpy(d3_AnimationBaseDir, "animations/");
 	d3_SetObjectBasePath(str_objects);
 	strcpy(d3_GroupsPath, "groups/");
-	strcpy(g_6790c8, "scripts/");
+	strcpy(evt_ScriptPath, "scripts/");
 	sprintf(d2_FormsPath, str_forms);
 	d3_ApplyGraphicsOptions();
 	sprintf(text, str_gilde_add_on_s_gfx, main_IniLanguage);
-	if (!d2_Open((HWND) g_774940, g_6acf80, g_6acf84,
+	if (!d2_Open((HWND) main_GameWindow, main_ScreenWidth, main_ScreenHeight,
 			(char*) ADDR_6A3550, text))
 		return 0;
-	g_1015ce0 = (int) g_774940;
-	d2_MouseRightBoundary = g_1040494 - 8;
+	d2_MainHwnd = (int) main_GameWindow;
+	d2_MouseRightBoundary = d2_ViewportWidth - 8;
 	d2_MouseBottomBoundary = d2_ScreenHeight;
 	d2_InitOverlayState();
 	main_PumpWindowMessages();

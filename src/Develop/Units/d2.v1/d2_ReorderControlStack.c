@@ -7,11 +7,13 @@ typedef struct D2_STACK_ELEMENT_SLOT {
 	char pad0[0x2f4];
 } D2_STACK_ELEMENT_SLOT;
 
+#ifndef REBREW_GOLD
 extern void** d2_ZOrderStack;
+#endif
 
 #if defined(REBREW_GOLD)
 
-extern GuiEnt** g_006ed964; /* 0x006ed964 */
+extern GuiEnt** d2_ZOrderStack; /* 0x006ed964 */
 
 /* ADDRESS: GOLD 0x00472f40 */
 void __cdecl d2_ReorderControlStack(int slot)
@@ -22,16 +24,16 @@ void __cdecl d2_ReorderControlStack(int slot)
 
 	free = -1;
 	i = 0x2ff;
-	s = &g_00f8f080[slot];
+	s = &d2_Controls[slot];
 	do {
-		if (g_006ed964[i] == s) {
+		if (d2_ZOrderStack[i] == s) {
 			if (free != -1) {
-				g_006ed964[free] = g_006ed964[i];
-				memmove(&g_006ed964[i], &g_006ed964[i + 1], 0xbf8 - i * 4);
+				d2_ZOrderStack[free] = d2_ZOrderStack[i];
+				memmove(&d2_ZOrderStack[i], &d2_ZOrderStack[i + 1], 0xbf8 - i * 4);
 			}
 			return;
 		}
-		if (g_006ed964[i] != 0 && free == -1) {
+		if (d2_ZOrderStack[i] != 0 && free == -1) {
 			free = i + 1;
 		}
 		i--;

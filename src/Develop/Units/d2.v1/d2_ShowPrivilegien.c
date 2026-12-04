@@ -32,9 +32,11 @@ typedef struct Slot {
 } Slot;
 // SIZE 0x2f4
 
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern char str_dollar_C[];
-extern char g_68b300[];
+extern char str_dollar_A[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern volatile int gm_GameTicks;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -57,7 +59,7 @@ HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl main_RunFrameLoop(void*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char g_6811b0[];
+extern char str_dollar_C[];
 extern char str_dollar_A[3];
 #if defined(REBREW_GOLD)
 #define ADDR_1016198 0xf8f368
@@ -65,8 +67,6 @@ extern char str_dollar_A[3];
 #define PRIV_WINDOW_FIRST 0xf8f364
 #define PRIV_MESSAGE (*(char**) 0x144153c)
 #define PRIV_FORM ((char*) 0x62d480)
-#define str_dollar_C g_6811b0
-#define g_68b300 str_dollar_A
 #define PRIV_DISABLED (*(int*) (d2_Controls + h * 0x2ec + 0x3c))
 #define PRIV_VALUE (*(int*) (d2_Controls + h * 0x2ec + 0x50))
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5b6280: addresses read from its body (D18) */
@@ -200,14 +200,14 @@ void __cdecl d2_ShowPrivilegien(void)
 					state[i] = r;
 					if (r == mode) {
 						if (count) {
-							io_AppendText((char*) ((int) g_68b300));
+							io_AppendText((char*) ((int) str_dollar_A));
 						}
 						keys[i] = d2_GetWindowListItem((int) dlg, 2,
 							io_AppendText((char*) ((int) fmt), q.name));
 						count++;
 					} else if (mode == 2 && r == 9) {
 						if (count) {
-							io_AppendText((char*) ((int) g_68b300));
+							io_AppendText((char*) ((int) str_dollar_A));
 						}
 						h = d2_GetWindowListItem((int) dlg, 2,
 							io_AppendText((char*) ((int) fmt), q.name));

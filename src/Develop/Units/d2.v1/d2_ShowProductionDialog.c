@@ -2,11 +2,13 @@
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char d2_ProductionPanels[];
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern char* g_item_def_table;
 extern int d2_CurrentWindowId;
 extern int d2_DialogButtonAction;
-extern int g_100f884;
+extern int he_ActivePromptActorId;
 extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int io_RightButtonReleased;
@@ -89,7 +91,7 @@ void __cdecl d2_FreeWindowSlot(int);
 #define ADDR_7E35E0 0x75f7a0
 #define D2_WIN_STRIDE 0x3c4
 #define D2_WIN_MARGIN(k, off) (*(int*) (0xf8f4b8 + (k) + (off)))
-#define D2_CTL_FONT(item) (((D2_CONTROL_GOLD*)g_00f8f080)[(item)].font)
+#define D2_CTL_FONT(item) (((D2_CONTROL_GOLD*)d2_Controls)[(item)].font)
 #define D2_CENTER_DLG d2_CenterTopLevelWindows
 #define D2_INIT_PBAR d2_OpenPlayerBar
 #define D2_DRAW_FRAME d2_DrawWindowFrame
@@ -176,7 +178,7 @@ int __cdecl d2_ShowProductionDialog(char* building)
 		if (p3 == 0) {
 			return 0;
 		}
-		if (d2_DialogButtonAction != -1 && g_100f884 == h) {
+		if (d2_DialogButtonAction != -1 && he_ActivePromptActorId == h) {
 			hasAny = 0;
 			q = (char*) ADDR_7E30E0;
 			do {

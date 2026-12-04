@@ -8,7 +8,7 @@ struct log_425bf0 {
 };
 
 #include "client_script_runtime.h"
-extern int g_6b7eb0;
+extern int evt_ScriptErrorCount;
 extern void* evt_ScriptErrorLog;
 
 
@@ -39,20 +39,20 @@ void __cdecl evt_LogScriptError(char* s, unsigned int pos, const char* msg)
 		}
 		sprintf(buf, "%s", msg);
 	log:
-		strncpy(((struct log_425bf0*)evt_ScriptErrorLog)[g_6b7eb0].text, buf, 0x7f);
-		((struct log_425bf0*)evt_ScriptErrorLog)[g_6b7eb0].line = line;
-		g_6b7eb0++;
-		if (g_6b7eb0 > 0x1e) {
-			g_6b7eb0 = 0;
+		strncpy(((struct log_425bf0*)evt_ScriptErrorLog)[evt_ScriptErrorCount].text, buf, 0x7f);
+		((struct log_425bf0*)evt_ScriptErrorLog)[evt_ScriptErrorCount].line = line;
+		evt_ScriptErrorCount++;
+		if (evt_ScriptErrorCount > 0x1e) {
+			evt_ScriptErrorCount = 0;
 		}
 		sprintf(buf, "\"%s\" %s in Line: %i", evt_CurrentScript, msg, line);
 	} else {
 		sprintf(buf, "%s", msg);
-		strncpy(((struct log_425bf0*)evt_ScriptErrorLog)[g_6b7eb0].text, buf, 0x7f);
-		((struct log_425bf0*)evt_ScriptErrorLog)[g_6b7eb0].line = 0;
-		g_6b7eb0++;
-		if (g_6b7eb0 > 0x1e) {
-			g_6b7eb0 = 0;
+		strncpy(((struct log_425bf0*)evt_ScriptErrorLog)[evt_ScriptErrorCount].text, buf, 0x7f);
+		((struct log_425bf0*)evt_ScriptErrorLog)[evt_ScriptErrorCount].line = 0;
+		evt_ScriptErrorCount++;
+		if (evt_ScriptErrorCount > 0x1e) {
+			evt_ScriptErrorCount = 0;
 		}
 		sprintf(buf, "%s in Line: %i", msg, 0);
 	}

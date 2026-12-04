@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_6ab430[];
+extern char str_KATASTROPHE_PEST_HS_0_i[];
 
 
 unsigned short __cdecl gm_RandomMod(int);
@@ -15,7 +15,7 @@ void __cdecl he_BroadcastPlagueOutbreak(void)
 	int p;
 
 	id = gm_RandomMod(3);
-	sprintf(buf, g_6ab430, id);
+	sprintf(buf, str_KATASTROPHE_PEST_HS_0_i, id);
 	io_FormatTextBuffer(io_MessageFormatBuf, id + 0x20c7);
 	for (p = (int) gm_EntitySlotTable + 2; p < (int) gm_EntitySlotTable + 0x65402; p += 0x21c) {
 		if (*(char*) p == 6 || *(char*) p == 7) {

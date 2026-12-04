@@ -38,18 +38,18 @@ int __cdecl gfx_CreateSurface(int* descriptor, int flags);
 #define OVERLAY_LARGE_SLOT (*(TexSlot*) 0xf8aa90)
 #define OVERLAY_CREATE(desc, fmt) ((void*) gfx_CreateSurface((int*) (desc), (fmt)))
 #else
-extern char* g_7725c0;
+extern char* d2_CursorShapeBank;
 extern short d2_CursorStateId;
-extern void* g_100f8a0;
-extern TexSlot g_100f860[3];
-extern TexSlot g_100f840;
+extern void* d2_OverlayCursorSurface;
+extern TexSlot d2_OverlayTexSlots[3];
+extern TexSlot d2_OverlayLargeTexSlot;
 void* __cdecl d2_CreateSurface(TexDesc* d, int fmt);
 
-#define OVERLAY_BANK (*(void**) &g_7725c0)
+#define OVERLAY_BANK (*(void**) &d2_CursorShapeBank)
 #define OVERLAY_CURSOR_STATE d2_CursorStateId
-#define OVERLAY_CURSOR_SURFACE g_100f8a0
-#define OVERLAY_SLOTS g_100f860
-#define OVERLAY_LARGE_SLOT g_100f840
+#define OVERLAY_CURSOR_SURFACE d2_OverlayCursorSurface
+#define OVERLAY_SLOTS d2_OverlayTexSlots
+#define OVERLAY_LARGE_SLOT d2_OverlayLargeTexSlot
 #define OVERLAY_CREATE d2_CreateSurface
 #endif
 

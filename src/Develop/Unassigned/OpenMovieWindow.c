@@ -29,8 +29,8 @@ __declspec(dllimport) int __stdcall GetSystemMetrics(int);
 __declspec(dllimport) int __stdcall ShowCursor(int);
 extern __declspec(dllimport) long __stdcall CoCreateInstance(void*, void*, unsigned long, void*, void**);
 
-extern short g_14cc5b8;
-extern int g_14cc5bc;
+extern short main_MovieWindowClassAtom;
+extern int main_NextVideoId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_empty[];
 
@@ -66,13 +66,13 @@ int __cdecl OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, in
 	unsigned short wname[0x104];
 	char msg[0x100];
 
-	fp = fopen(name, (char*) g_6750e8);
+	fp = fopen(name, (char*) str_rb);
 	if (fp == 0) {
 		return 0;
 	}
 	fclose(fp);
 	if (hwnd == 0) {
-		if (g_14cc5b8 == 0) {
+		if (main_MovieWindowClassAtom == 0) {
 			memset((char*) &wc + 4, 0, 0x2c);
 			wc.cbSize = 0x30;
 
@@ -86,7 +86,7 @@ int __cdecl OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, in
 
 			wc.lpszClassName = "MOVIEWNDCLASS";
 
-			g_14cc5b8 = RegisterClassExA(&wc);
+			main_MovieWindowClassAtom = RegisterClassExA(&wc);
 		}
 		if (flags & 0x80) {
 			hwnd = CreateWindowExA(8, "MOVIEWNDCLASS", str_empty, 0x86000000,
@@ -202,9 +202,9 @@ int __cdecl OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, in
 	if ((*(long (__stdcall**) (Com*, int, int, int, int)) (window->vt + 0x9c / 4))(window, rc.left, rc.top, rc.right - rc.left, rc.bottom - rc.top) < 0) {
 		goto fail;
 	}
-	*(int*) (v + 8) = g_14cc5bc;
-	id = g_14cc5bc;
-	g_14cc5bc = id + 1;
+	*(int*) (v + 8) = main_NextVideoId;
+	id = main_NextVideoId;
+	main_NextVideoId = id + 1;
 	if (flags & 8) {
 		event = *(Com**) (v + 0x124);
 		(*(long (__stdcall**) (Com*, void*, int, int)) (event->vt + 0x34 / 4))(event, hwnd, 0x9021, id);

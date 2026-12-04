@@ -18,15 +18,15 @@ typedef struct {
 } Font5c89;
 // SIZE 0x2f4
 
-extern Row5c89 g_777d00[128];
-extern int g_776c90;
-extern int g_777ca0;
-extern int g_778b00;
+extern Row5c89 d2_MeisterListeRows[128];
+extern int d2_ScrollbarDownButtonId;
+extern int d2_ScrollbarUpButtonId;
+extern int d2_ScrollbarCountLabelId;
 extern char g_1016198[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char g_6ac878[];
-extern char g_6ac870[];
-extern char g_68be7c[];
+extern char str_panel_meister_liste_2[];
+extern char str_s_tilde_s[];
+extern char str_pct_T[];
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -57,19 +57,19 @@ int __cdecl d2_RunMeisterListeDialog(void)
 	unsigned char* e;
 
 	n = 0;
-	h = d2_LoadForm(0, 0, g_6ac878);
+	h = d2_LoadForm(0, 0, str_panel_meister_liste_2);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1934));
 	for (k = 0; k < 128; k++) {
-		g_777d00[k].btn = -1;
-		g_777d00[k].bar = -1;
-		g_777d00[k].value_text = -1;
-		g_777d00[k].name_text = -1;
-		g_777d00[k].value = 0;
+		d2_MeisterListeRows[k].btn = -1;
+		d2_MeisterListeRows[k].bar = -1;
+		d2_MeisterListeRows[k].value_text = -1;
+		d2_MeisterListeRows[k].name_text = -1;
+		d2_MeisterListeRows[k].value = 0;
 	}
 	d2_SetForm(h, 0);
-	d2_CreateWindowScrollbar(0x206, 0x167, d2_CurrentWindowId, d2_GetFormWindow(h, 2), 0x3e, &g_776c90, &g_777ca0, &g_778b00);
+	d2_CreateWindowScrollbar(0x206, 0x167, d2_CurrentWindowId, d2_GetFormWindow(h, 2), 0x3e, &d2_ScrollbarDownButtonId, &d2_ScrollbarUpButtonId, &d2_ScrollbarCountLabelId);
 	*(int*) (g_1016198 + d2_CurrentWindowId * 0x3cc + 0x160) = -1;
 	*(int*) (g_1016198 + d2_CurrentWindowId * 0x3cc + 0x164) = -1;
 	d2_SetForm(h, 3);
@@ -83,17 +83,17 @@ int __cdecl d2_RunMeisterListeDialog(void)
 			m = gm_FindBuildingOwner(e);
 			if (m != 0 && ((ENTITY_SLOT*) m)->entity_index.u16 != gm_LocalPlayerSlot) {
 				d2_SetForm(h, 2);
-				g_777d00[n].btn = d2_AddElementToWindow(0, n * 0x3e, *e + 0x427, d2_CurrentWindowId);
-				io_FormatTextBuffer(buf, g_6ac870, *e * 14 + 0x48e, e + 5);
-				g_777d00[n].name_text = d2_ShowTxt(0x40, n * 0x3e + 8, buf, d2_CurrentWindowId);
-				(*&((D2_CONTROL_TL*)d2_Controls)[g_777d00[n].name_text].width) = 0xa0;
-				d2_SetElementFont(g_777d00[n].name_text, 0x54);
-				io_FormatTextBuffer(buf, g_68be7c, ((ENTITY_SLOT*) m)->f_1b8);
-				g_777d00[n].value_text = d2_ShowTxt(0x180, n * 0x3e + 0x14, buf, d2_CurrentWindowId);
-				g_777d00[n].bar = d2_AddWindowInputIcon(0xea, n * 0x3e + 0x14, 0x40, 0x40, 0x82, d2_CurrentWindowId);
-				d2_SetElementValue(g_777d00[n].bar, 0x3e8, 0x2328, gm_AmountToUnits(((BUILDING_RECORD*) e)->f_39, gm_ActiveTownIndex));
-				g_777d00[n].value = d2_GetControlValue(g_777d00[n].bar);
-				g_777d00[n].e = e;
+				d2_MeisterListeRows[n].btn = d2_AddElementToWindow(0, n * 0x3e, *e + 0x427, d2_CurrentWindowId);
+				io_FormatTextBuffer(buf, str_s_tilde_s, *e * 14 + 0x48e, e + 5);
+				d2_MeisterListeRows[n].name_text = d2_ShowTxt(0x40, n * 0x3e + 8, buf, d2_CurrentWindowId);
+				(*&((D2_CONTROL_TL*)d2_Controls)[d2_MeisterListeRows[n].name_text].width) = 0xa0;
+				d2_SetElementFont(d2_MeisterListeRows[n].name_text, 0x54);
+				io_FormatTextBuffer(buf, str_pct_T, ((ENTITY_SLOT*) m)->f_1b8);
+				d2_MeisterListeRows[n].value_text = d2_ShowTxt(0x180, n * 0x3e + 0x14, buf, d2_CurrentWindowId);
+				d2_MeisterListeRows[n].bar = d2_AddWindowInputIcon(0xea, n * 0x3e + 0x14, 0x40, 0x40, 0x82, d2_CurrentWindowId);
+				d2_SetElementValue(d2_MeisterListeRows[n].bar, 0x3e8, 0x2328, gm_AmountToUnits(((BUILDING_RECORD*) e)->f_39, gm_ActiveTownIndex));
+				d2_MeisterListeRows[n].value = d2_GetControlValue(d2_MeisterListeRows[n].bar);
+				d2_MeisterListeRows[n].e = e;
 				n++;
 			}
 			e = gm_FindNextFilteredEntity();

@@ -12,7 +12,7 @@ int __cdecl d2_GetBmpBitDepth(const char* name)
 	unsigned char hdr[40];
 	void* f;
 
-	f = _wfopen(name, g_6750e8);
+	f = _wfopen(name, str_rb);
 	if (f != 0) {
 		fseek(f, 14, 0);
 		fread(hdr, 1, 40, f);

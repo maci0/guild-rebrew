@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 
-extern float g_10425a0[];
+extern float d3_FrustumCornerRays[];
 extern float g_10425b0[];
 extern float g_10425c0[];
 extern float g_10425d0[];
@@ -26,7 +26,7 @@ void __cdecl d3_ResetSkyDomeNormals(char* o, char flag)
 	for (i = 0; i < 6; i++) {
 		t = i * 0.2f;
 		d3_LerpVec3(g_10425d0, g_10425b0, t, v[0]);
-		d3_LerpVec3(g_10425c0, g_10425a0, t, v[1]);
+		d3_LerpVec3(g_10425c0, d3_FrustumCornerRays, t, v[1]);
 		for (j = 0; j < 8; j++) {
 			d3_LerpVec3(v[0], v[1], j * 0.14285715f, vc);
 			d3_NormalizeVector(vc);

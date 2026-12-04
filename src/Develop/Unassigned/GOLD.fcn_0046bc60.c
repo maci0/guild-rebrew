@@ -4,5 +4,5 @@
 /* ADDRESS: GOLD 0x0046bc60 */
 void __cdecl d2_SetElementLabel(int a, char* b)
 {
-	strncpy((char*) (g_00f8f080 + a) + 0x9c, b, 0x3f);
+	strncpy((char*) (d2_Controls + a) + 0x9c, b, 0x3f);
 }

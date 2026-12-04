@@ -1,7 +1,9 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_102d028, g_102d02c, g_67d388, d2_CurrentElementId; extern char* d2_Controls;
+#ifndef REBREW_GOLD
+extern int d2_SliderCaptureX, d2_SliderCaptureY, d2_HitWindowResult, d2_CurrentElementId; extern char* d2_Controls;
+#endif
 char* __cdecl d3_FindTextureByName(char*); 
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_Windows[96];
@@ -14,7 +16,7 @@ extern int d2_Windows[96];
 #define HIT_WINDOW_STRIDE 0x3c4
 #define HIT_WINDOW_COUNT(t) (*(short*) ((t) + 0x1c))
 #define HIT_WINDOW_LIST(t) (*(int**) ((t) + 0x18))
-#define HIT_ITEM(id) ((char*) &g_00f8f080[id])
+#define HIT_ITEM(id) ((char*) &d2_Controls[id])
 #define HIT_COORD(o, old_offset, gold_offset) (*(short*) ((o) + (gold_offset)))
 #define HIT_KIND_OFFSET 0x18
 #define HIT_RESULT_OFFSET 0x78
@@ -37,9 +39,9 @@ extern int d2_Windows[96];
 #define HIT_LINK_OFFSET 0x40
 #define HIT_TEXTURE_SIZE_OFFSET 0x64
 #define HIT_PICK_Y(y) ((float) (y))
-#define HIT_PX g_102d028
-#define HIT_PY g_102d02c
-#define HIT_RESULT g_67d388
+#define HIT_PX d2_SliderCaptureX
+#define HIT_PY d2_SliderCaptureY
+#define HIT_RESULT d2_HitWindowResult
 #if defined(REBREW_GOLDDE)
 #define HIT_TEXTURE_NAME 0xfbb180
 #define HIT_FORM_BEGIN 0xfdd738

@@ -1,4 +1,4 @@
-extern int g_7728e4;
+extern int gm_ActiveAmbientAnimalCount;
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
 
 
@@ -10,7 +10,7 @@ void __cdecl gm_AllocAmbientAnimals(void)
 	void* p;
 
 	p = m_alloc(0x2480, "anm:animals");
-	g_7728e8 = p;
-	*&g_7728e4 = 0;
+	gm_AmbientAnimals = p;
+	*&gm_ActiveAmbientAnimalCount = 0;
 	((AMBIENT_ANIMAL_SLOT*) p)->objekt = 0;
 }

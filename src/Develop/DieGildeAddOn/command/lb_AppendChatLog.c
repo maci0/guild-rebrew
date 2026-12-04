@@ -3,9 +3,9 @@
 #include "Develop/Units/d2.v1/text_log_record.h"
 #include "Develop/Units/d3/d3_object.h"
 
-extern TEXT_LOG_RECORD g_9ba3a0[15];
-extern int g_9ba9f4;
-extern int g_772e88;
+extern TEXT_LOG_RECORD lb_ChatLogRecords[15];
+extern int lb_ChatLogWriteIndex;
+extern int lb_ChatLogCount;
 
 
 /* ADDRESS: GOLDDE 0x004bb720 */
@@ -15,15 +15,15 @@ void __cdecl lb_AppendChatLog(int a, int b, char* s)
 
 	r = d3_GetSceneEntry(a);
 	if (r != 0)
-		sprintf(g_9ba3a0[g_9ba9f4].text, "%s %s", r + 0x12, r + 0x22);
+		sprintf(lb_ChatLogRecords[lb_ChatLogWriteIndex].text, "%s %s", r + 0x12, r + 0x22);
 	else
-		strcpy(g_9ba3a0[g_9ba9f4].text, "???????");
-	g_9ba3a0[g_9ba9f4].a = a;
-	g_9ba3a0[g_9ba9f4].b = b;
-	strcpy(g_9ba3a0[g_9ba9f4].name, s);
-	g_9ba9f4++;
-	if (g_9ba9f4 >= 15)
-		g_9ba9f4 = 0;
-	if (g_772e88 < 15)
-		g_772e88++;
+		strcpy(lb_ChatLogRecords[lb_ChatLogWriteIndex].text, "???????");
+	lb_ChatLogRecords[lb_ChatLogWriteIndex].a = a;
+	lb_ChatLogRecords[lb_ChatLogWriteIndex].b = b;
+	strcpy(lb_ChatLogRecords[lb_ChatLogWriteIndex].name, s);
+	lb_ChatLogWriteIndex++;
+	if (lb_ChatLogWriteIndex >= 15)
+		lb_ChatLogWriteIndex = 0;
+	if (lb_ChatLogCount < 15)
+		lb_ChatLogCount++;
 }

@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-extern char g_6a69c8[];
+extern char str_Loesegeld[];
 extern char* cm_PacketDeltaBase;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
@@ -62,7 +62,7 @@ void __cdecl d2_AttemptThiefRescue(char* rec)
 		if (ent->f_184.s32 != 0) {
 			if (he_GetEntityHomeTarget((char *) ent, &a, &b, 0) != 0) {
 				ch_StartMovement(ent->entity_id.s32, a, b, 0, 0,
-				    (char*) &g_6a69c8);
+				    (char*) &str_Loesegeld);
 			}
 		}
 		act = he_StartHandlungSearch(1, 0, 0x3d);

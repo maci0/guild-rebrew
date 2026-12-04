@@ -26,7 +26,7 @@ Slot2c* __cdecl gm_FindEntitySlot(char* entity)
 	int j;
 	Player35c* p;
 
-	n = *(unsigned char*) (g_772eb4 + 0x30);
+	n = *(unsigned char*) (cut_ActiveBattleContext + 0x30);
 	for (i = 0; i < n; i++) {
 		p = &((Player35c*)cut_ParticipantSlots)[i];
 		for (j = 0; j < 16; j++) {

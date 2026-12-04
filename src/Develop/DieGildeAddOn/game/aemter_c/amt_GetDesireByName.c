@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 
-extern int g_6798d4;
+extern int str_gb_prefix;
 extern unsigned char* lpGebaeudePROT;
 extern int vfs_RootDir;
 extern int gm_GameTime;
@@ -19,10 +19,10 @@ void __cdecl cm_SendCopyEntityData(int a1);
 
 extern int d3_CurrentContextIndex;
 extern char* gm_CityEntity;
-extern int g_6798d4;    
-extern char g_7e1ae0[]; 
-extern char g_67f0ac[]; 
-extern char g_68de2c[]; 
+extern int str_gb_prefix;    
+extern char d3_GroupsPath[]; 
+extern char str_sgebaeude_s_ogr[]; 
+extern char str_amt_calc_zuenfte_could_not_find_a_free_place[]; 
 
 void __cdecl ReportClientMessage(const char*);
 int __cdecl gm_RandomMod(int);

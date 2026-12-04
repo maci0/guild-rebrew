@@ -47,10 +47,10 @@ typedef struct {
 
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_1040cc0[16];
-extern float g_1040c80[16];
+extern float d3_ReflectionMatrix[16];
+extern float d3_ReflectionNormalMatrix[16];
 
-extern char g_6b8000;
+extern char d3_ReflectionPassActive;
 
 void __cdecl d3_UpdateObjectCameraTransform(Ent*, char*, int);
 Mat* __stdcall fcn_005ebea2(Mat*, float*, Mat*);
@@ -81,12 +81,12 @@ void __cdecl d3_RenderPlanarReflections(Ent* e)
 	fcn_005ebea2(&m, 0, &e->xf->b);
 	D3DXMatrixTranspose(&m, &m);
 	fcn_005ee04a(&p, &e->inst->model->plane, &m);
-	fcn_005ed45f((Mat*) g_1040cc0, &p);
-	fcn_005ebea2((Mat*) g_1040c80, 0, (Mat*) g_1040cc0);
-	D3DXMatrixTranspose((Mat*) g_1040c80, (Mat*) g_1040c80);
+	fcn_005ed45f((Mat*) d3_ReflectionMatrix, &p);
+	fcn_005ebea2((Mat*) d3_ReflectionNormalMatrix, 0, (Mat*) d3_ReflectionMatrix);
+	D3DXMatrixTranspose((Mat*) d3_ReflectionNormalMatrix, (Mat*) d3_ReflectionNormalMatrix);
 	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x16, 2);
-	g_6b8000 = 1;
+	d3_ReflectionPassActive = 1;
 	d3_VisitSceneObjects(d3_ActiveScene, 0, 0x40, d3_VisitRenderSceneNode, &big);
-	g_6b8000 = 0;
+	d3_ReflectionPassActive = 0;
 	((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState((d3_Direct3DDevice8), 0x16, 3);
 }

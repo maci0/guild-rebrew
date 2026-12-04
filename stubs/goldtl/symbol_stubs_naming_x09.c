@@ -9,6 +9,6 @@
 /* Global variable stubs */
 #include <time.h>
 
-int g_7ea3bc = 0;
+int sv_SelectionClearedFlag = 0;
 
 /* Function stubs */

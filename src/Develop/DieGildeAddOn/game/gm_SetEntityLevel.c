@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-extern int g_7746d4;
+extern int d2_BuildingUiRefreshNeeded;
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
@@ -24,7 +24,7 @@ void __cdecl gm_SetEntityLevel(int id, int nk)
 		if (nk < o[b + 0x74] || o[b + 0x74] == 0) {
 			o[b + 0x74] = nk;
 		}
-		g_7746d4 = 1;
+		d2_BuildingUiRefreshNeeded = 1;
 	}
 	((unsigned char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id])[0x164] = nk;
 }

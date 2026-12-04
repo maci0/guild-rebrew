@@ -18,12 +18,14 @@ typedef struct VfsEntry {
 // SIZE 0x54
 
 extern char* d2_FileObjTable;
-extern int g_772508;
+extern int d2_ResourceCacheBytes;
+#ifndef REBREW_GOLD
 extern int d2_ScreenSurface;
+#endif
 extern int d2_CurrentFontBank;
 extern int d2_BlackTexture;
 extern int d2_ZOrderStack;
-extern FILE* g_772564;
+extern FILE* d2_ResourceFile;
 #include "Develop/Units/d2.v1/d2_surface.h"
 #include "Develop/Units/d2.v1/d2_capacity.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
@@ -32,7 +34,9 @@ extern int d2_RedrawInfo1;
 extern int d2_RedrawInfo2;
 extern int d2_DirtyRects;
 extern int d2_ExcludedShapeNames;
+#ifndef REBREW_GOLD
 extern int d2_Controls;
+#endif
 extern int d3_LastReleaseRefCount;
 
 void __cdecl d2_FreeAllSprites(void);
@@ -42,8 +46,8 @@ void __cdecl d2_ReleaseSurface(void* o);
 void __cdecl vfs_ResourceShutdownNoop(void);
 void __cdecl d2_ReleaseRenderToSurface(void);
 #if defined(REBREW_GOLD)
-extern void* g_00f8f080;
-extern void* g_77250c;
+extern void* d2_Controls;
+extern void* d2_ScreenSurface;
 void __cdecl d2_ClearOverlaySprites(void);
 void __cdecl d2_DestroyGuiElement(int id);
 void __cdecl d2_DestroySurface(void* o);
@@ -94,9 +98,9 @@ void __cdecl vfs_ShutdownResources(void)
 		d2_DestroySurface(p);
 		*(void**) 0x6ed92c = 0;
 	}
-	if (g_77250c != 0) {
-		d2_DestroySurface(g_77250c);
-		g_77250c = 0;
+	if (d2_ScreenSurface != 0) {
+		d2_DestroySurface(d2_ScreenSurface);
+		d2_ScreenSurface = 0;
 	}
 	p = *(void**) 0x6ed928;
 	if (p != 0) {
@@ -125,9 +129,9 @@ void __cdecl vfs_ShutdownResources(void)
 		m_FreeTracked(p);
 		*(void**) 0x6ed964 = 0;
 	}
-	if (g_00f8f080 != 0) {
-		m_FreeTracked(g_00f8f080);
-		g_00f8f080 = 0;
+	if (d2_Controls != 0) {
+		m_FreeTracked(d2_Controls);
+		d2_Controls = 0;
 	}
 	if (d2_FileObjTable != 0) {
 		m_FreeTracked(d2_FileObjTable);
@@ -185,7 +189,7 @@ void __cdecl vfs_ShutdownResources(void)
 				m_FreeTracked(entry->data);
 				entry->data = 0;
 			}
-			g_772508 -= entry->size;
+			d2_ResourceCacheBytes -= entry->size;
 			entry->data = 0;
 		}
 	}
@@ -205,11 +209,11 @@ void __cdecl vfs_ShutdownResources(void)
 		d3_SafeReleaseSceneResource(d2_BlackTexture);
 		d2_BlackTexture = 0;
 	}
-	if (g_772564 != 0) {
-		fclose(g_772564);
+	if (d2_ResourceFile != 0) {
+		fclose(d2_ResourceFile);
 	}
 	d2_CurrentFontBank = 0;
-	g_772564 = 0;
+	d2_ResourceFile = 0;
 	if (d2_ZOrderStack != 0) {
 		m_FreeTracked((void*) d2_ZOrderStack);
 		d2_ZOrderStack = 0;

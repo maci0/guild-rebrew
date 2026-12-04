@@ -15,10 +15,10 @@ extern fcn_0058e220_Ent gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern volatile unsigned int gm_GameTicks;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char g_6a97f8[];
-extern char g_6a97d4[];
-extern char g_68b3f8[];
-extern char g_6a97b8[];
+extern char str_Locations_Friedhof_Seance2[];
+extern char str_LOCATIONS_KRYPTA_SEANCE_KRYPTA_esc[];
+extern char str_s_s[];
+extern char str_SEANCE_FORMEL_PART_i_0_i[];
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetOverlayAnimation(int a1, int idx);
@@ -55,11 +55,11 @@ char* __cdecl d2_RunSeance(char* a1, char* scriptSubjectArg)
 	int* subjectFields;
 
 	d2_RollSeanceAudioPairs(8, snd, ids, 0x40d7);
-	w = d2_LoadForm(0, 0, g_6a97f8);
+	w = d2_LoadForm(0, 0, str_Locations_Friedhof_Seance2);
 	d2_SetOverlayAnimation(0, 0);
 	d2_PositionFormWindows(w, 1);
 	d2_SetForm(w, 0);
-	h = evt_LoadGfxScript(g_6a97d4);
+	h = evt_LoadGfxScript(str_LOCATIONS_KRYPTA_SEANCE_KRYPTA_esc);
 	if (h != 0) {
 		subjectFields = &((S58*) scriptSubjectArg)->x48;
 		p = gm_FindOrAllocHeadSet(gm_EntitySlotTable[gm_LocalPlayerSlot].b9, gm_EntitySlotTable[gm_LocalPlayerSlot].b164);
@@ -68,7 +68,7 @@ char* __cdecl d2_RunSeance(char* a1, char* scriptSubjectArg)
 		q = gm_FindOrAllocHeadSet(subjectFields[1], subjectFields[0]);
 		if (q == 0)
 			q = gm_FindOrAllocHeadSet(subjectFields[1], 0);
-		sprintf(text, g_68b3f8, p + 4, q + 4);
+		sprintf(text, str_s_s, p + 4, q + 4);
 		evt_RunScriptLine(h, text);
 	}
 	k = sbs_IsReady();
@@ -76,7 +76,7 @@ char* __cdecl d2_RunSeance(char* a1, char* scriptSubjectArg)
 	if (k != 0) {
 		for (; i < 8; i++) {
 			k = snd[i] - 0x40d7;
-			sprintf(name, g_6a97b8, k / 6 + 1, k % 6);
+			sprintf(name, str_SEANCE_FORMEL_PART_i_0_i, k / 6 + 1, k % 6);
 			wait[i] = d3snd_QueueSound(-7, 0, name, -1, 0x64);
 		}
 		for (j = 0; j < 8; j++) {

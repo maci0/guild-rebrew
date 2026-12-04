@@ -16,7 +16,7 @@ typedef struct {
 	int kind;
 } Obj;
 
-extern char g_1041d6c;
+extern char d3_ObjectHasActiveSlotFound;
 
 char __cdecl d3_CheckObjectHasActiveSlot(void* p, int arg);
 void __cdecl d3_VisitSceneObjects(int list, int a, int mask, char(__cdecl* fn)(void*, int), int arg);
@@ -32,7 +32,7 @@ char __cdecl d3_CheckObjectHasActiveSlot(Obj* o, int i)
 		s = o->slots;
 		if (s[i].a > 0.0f || s[i].b != 0.0f || s[i].c != 0.0f) {
 			if (s[i].d > 0.0f || s[i].e > 0.0f) {
-				g_1041d6c = 1;
+				d3_ObjectHasActiveSlotFound = 1;
 				return 0;
 			}
 		}
@@ -41,7 +41,7 @@ char __cdecl d3_CheckObjectHasActiveSlot(Obj* o, int i)
 		s = o->slots;
 		if (s[i].a > 0.0f || s[i].b != 0.0f || s[i].c != 0.0f) {
 			if (s[i].d > 0.0f) {
-				g_1041d6c = 1;
+				d3_ObjectHasActiveSlotFound = 1;
 				return 0;
 			}
 		}
@@ -55,10 +55,10 @@ char __cdecl d3_CheckObjectHasActiveSlot(Obj* o, int i)
 /* ADDRESS: GOLDTL 0x004463b0 */
 char __cdecl d3_HasAnySceneObjectSlot(unsigned int n)
 {
-	g_1041d6c = 0;
+	d3_ObjectHasActiveSlotFound = 0;
 	if (n < 7) {
 		d3_VisitSceneObjects(d3_ActiveScene, 0, 0x1e, d3_CheckObjectHasActiveSlot, n);
-		return g_1041d6c;
+		return d3_ObjectHasActiveSlotFound;
 	}
 	return 0;
 }

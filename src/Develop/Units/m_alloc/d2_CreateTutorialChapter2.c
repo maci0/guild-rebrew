@@ -1,39 +1,39 @@
 
 
 
-extern char g_6a8774[];
-extern char g_6a879c[];
-extern char g_6a87b0[];
-extern char g_6a87c4[];
-extern char g_6a87d8[];
-extern char g_6a87ec[];
-extern char g_6a8800[];
-extern char g_6a8814[];
-extern char g_6a8828[];
-extern char g_6a883c[];
-extern char g_6a8850[];
-extern char g_6a8864[];
-extern char g_6a8878[];
-extern char g_6a888c[];
-extern char g_6a88a0[];
-extern char g_6a88b4[];
-extern char g_6a88c8[];
-extern char g_6a88dc[];
-extern char g_6a88f0[];
-extern char g_6a8904[];
-extern char g_6a8918[];
-extern char g_6a892c[];
-extern char g_6a8940[];
-extern char g_6a8954[];
-extern char g_6a8968[];
-extern char g_6a897c[];
-extern char g_6a8990[];
-extern char g_6a89a4[];
-extern char g_6a89b8[];
-extern char g_6a89c8[];
-extern char g_6a89dc[];
+extern char str_CHAPTER_2_OUTRO[];
+extern char str_CHAPTER_2_F_REMIND[];
+extern char str_CHAPTER_2_F_MAIN[];
+extern char str_FTInitChapter2Outro[];
+extern char str_CHAPTER_2_E_DONE[];
+extern char str_CHAPTER_2_E_REMIND[];
+extern char str_CHAPTER_2_E_MAIN[];
+extern char str_FTInitChapter2Step7[];
+extern char str_CHAPTER_2_D_DONE[];
+extern char str_CHAPTER_2_D_REMIND[];
+extern char str_CHAPTER_2_D_MAIN[];
+extern char str_FTInitChapter2Step6[];
+extern char str_CHAPTER_2_C1_DONE[];
+extern char str_CHAPTER_2_C1_REMIND[];
+extern char str_CHAPTER_2_C1_MAIN[];
+extern char str_FTInitChapter2Step5[];
+extern char str_CHAPTER_2_C_DONE[];
+extern char str_CHAPTER_2_C_REMIND[];
+extern char str_CHAPTER_2_C_MAIN[];
+extern char str_FTInitChapter2Step4[];
+extern char str_CHAPTER_2_B_DONE[];
+extern char str_CHAPTER_2_B_REMIND[];
+extern char str_CHAPTER_2_B_MAIN[];
+extern char str_FTInitChapter2Step3[];
+extern char str_CHAPTER_2_A_DONE[];
+extern char str_CHAPTER_2_A_REMIND[];
+extern char str_CHAPTER_2_A_MAIN[];
+extern char str_FTInitChapter2Step2[];
+extern char str_CHAPTER_2_INTRO[];
+extern char str_FTInitChapter2Step1[];
+extern char str_FTInitChapter2Intro[];
 
-extern char g_6a8784[];
+extern char str_TUTORIAL_CHAPTER_2_sbf[];
 extern int g_774a00;
 int __cdecl sb_LoadLocalizedSampleBank(char*, int);
 int* __cdecl m_alloc(int size, char* tag);
@@ -62,7 +62,7 @@ int* __cdecl d2_CreateTutorialChapter2(void)
 	int* p;
 
 	first = 0;
-	p = m_alloc(0x74, g_6a89dc);
+	p = m_alloc(0x74, str_FTInitChapter2Intro);
 	if (p == 0) {
 		goto fail;
 	}
@@ -92,7 +92,7 @@ int* __cdecl d2_CreateTutorialChapter2(void)
 	p[0x1] = 0x6e747232;
 	p[0x2] = 0;
 	p[0x3] = 0x3f53;
-	p[0x4] = (int) g_6a89b8;
+	p[0x4] = (int) str_CHAPTER_2_INTRO;
 	p[0x5] = 0;
 	p[0x6] = 0;
 	p[0x7] = 0;
@@ -109,7 +109,7 @@ int* __cdecl d2_CreateTutorialChapter2(void)
 	p[0x1b] = 0;
 	p[0x1c] = 0;
 	first = p;
-	p[0x1c] = (int) m_alloc(0x74, g_6a89c8);
+	p[0x1c] = (int) m_alloc(0x74, str_FTInitChapter2Step1);
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -140,13 +140,13 @@ int* __cdecl d2_CreateTutorialChapter2(void)
 	p[0x1] = 0x63327341;
 	p[0x2] = 1;
 	p[0x3] = 0x3f55;
-	p[0x4] = (int) g_6a8990;
+	p[0x4] = (int) str_CHAPTER_2_A_MAIN;
 	p[0x5] = 0x3f57;
-	p[0x6] = (int) g_6a897c;
+	p[0x6] = (int) str_CHAPTER_2_A_REMIND;
 	p[0x7] = 0;
 	p[0x8] = 0;
 	p[0x9] = 0x3f58;
-	p[0xa] = (int) g_6a8968;
+	p[0xa] = (int) str_CHAPTER_2_A_DONE;
 	p[0xb] = 0x429;
 	p[0xc] = 0x8e;
 	p[0xf] = (int) d2_IsTutorialStepAllowed;
@@ -158,7 +158,7 @@ int* __cdecl d2_CreateTutorialChapter2(void)
 	p[0x1a] = 0x1837;
 	p[0x1b] = 0;
 	p[0x1c] = 0;
-	p[0x1c] = (int) m_alloc(0x74, g_6a89a4);
+	p[0x1c] = (int) m_alloc(0x74, str_FTInitChapter2Step2);
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -189,13 +189,13 @@ int* __cdecl d2_CreateTutorialChapter2(void)
 	p[0x1] = 0x63327342;
 	p[0x2] = 1;
 	p[0x3] = 0x3f59;
-	p[0x4] = (int) g_6a8940;
+	p[0x4] = (int) str_CHAPTER_2_B_MAIN;
 	p[0x5] = 0x3f5b;
-	p[0x6] = (int) g_6a892c;
+	p[0x6] = (int) str_CHAPTER_2_B_REMIND;
 	p[0x7] = 0;
 	p[0x8] = 0;
 	p[0x9] = 0x3f5c;
-	p[0xa] = (int) g_6a8918;
+	p[0xa] = (int) str_CHAPTER_2_B_DONE;
 	p[0xb] = 0x429;
 	p[0xc] = 0xd5;
 	p[0xf] = (int) d2_CheckTutCh2RathausGate;
@@ -207,7 +207,7 @@ int* __cdecl d2_CreateTutorialChapter2(void)
 	p[0x1a] = 0x5837;
 	p[0x1b] = 0;
 	p[0x1c] = 0;
-	p[0x1c] = (int) m_alloc(0x74, g_6a8954);
+	p[0x1c] = (int) m_alloc(0x74, str_FTInitChapter2Step3);
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -238,13 +238,13 @@ int* __cdecl d2_CreateTutorialChapter2(void)
 	p[0x1] = 0x63327343;
 	p[0x2] = 1;
 	p[0x3] = 0x3f5d;
-	p[0x4] = (int) g_6a88f0;
+	p[0x4] = (int) str_CHAPTER_2_C_MAIN;
 	p[0x5] = 0x3f5f;
-	p[0x6] = (int) g_6a88dc;
+	p[0x6] = (int) str_CHAPTER_2_C_REMIND;
 	p[0x7] = 0;
 	p[0x8] = 0;
 	p[0x9] = 0x3f60;
-	p[0xa] = (int) g_6a88c8;
+	p[0xa] = (int) str_CHAPTER_2_C_DONE;
 	p[0xb] = 0x429;
 	p[0xc] = 0x8e;
 	p[0xf] = (int) d2_CheckTutCh2RathausAction110;
@@ -256,7 +256,7 @@ int* __cdecl d2_CreateTutorialChapter2(void)
 	p[0x1a] = 0x5837;
 	p[0x1b] = 0xe00;
 	p[0x1c] = 0;
-	p[0x1c] = (int) m_alloc(0x74, g_6a8904);
+	p[0x1c] = (int) m_alloc(0x74, str_FTInitChapter2Step4);
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -287,13 +287,13 @@ int* __cdecl d2_CreateTutorialChapter2(void)
 	p[0x1] = 0x63327344;
 	p[0x2] = 1;
 	p[0x3] = 0x3f61;
-	p[0x4] = (int) g_6a88a0;
+	p[0x4] = (int) str_CHAPTER_2_C1_MAIN;
 	p[0x5] = 0x3f63;
-	p[0x6] = (int) g_6a888c;
+	p[0x6] = (int) str_CHAPTER_2_C1_REMIND;
 	p[0x7] = 0;
 	p[0x8] = 0;
 	p[0x9] = 0x3f64;
-	p[0xa] = (int) g_6a8878;
+	p[0xa] = (int) str_CHAPTER_2_C1_DONE;
 	p[0xb] = 0x429;
 	p[0xc] = 0x8e;
 	p[0xd] = 0;
@@ -305,7 +305,7 @@ int* __cdecl d2_CreateTutorialChapter2(void)
 	p[0x1a] = 0x5837;
 	p[0x1b] = 0x1e00;
 	p[0x1c] = 0;
-	p[0x1c] = (int) m_alloc(0x74, g_6a88b4);
+	p[0x1c] = (int) m_alloc(0x74, str_FTInitChapter2Step5);
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -336,13 +336,13 @@ int* __cdecl d2_CreateTutorialChapter2(void)
 	p[0x1] = 0x63327345;
 	p[0x2] = 1;
 	p[0x3] = 0x3f65;
-	p[0x4] = (int) g_6a8850;
+	p[0x4] = (int) str_CHAPTER_2_D_MAIN;
 	p[0x5] = 0x3f67;
-	p[0x6] = (int) g_6a883c;
+	p[0x6] = (int) str_CHAPTER_2_D_REMIND;
 	p[0x7] = 0;
 	p[0x8] = 0;
 	p[0x9] = 0x3f68;
-	p[0xa] = (int) g_6a8828;
+	p[0xa] = (int) str_CHAPTER_2_D_DONE;
 	p[0xb] = 0x429;
 	p[0xc] = 0x8e;
 	p[0xf] = (int) d2_AllowTutCh2RathausMsg19;
@@ -354,7 +354,7 @@ int* __cdecl d2_CreateTutorialChapter2(void)
 	p[0x1a] = 0x5837;
 	p[0x1b] = 0x1e00;
 	p[0x1c] = 0;
-	p[0x1c] = (int) m_alloc(0x74, g_6a8864);
+	p[0x1c] = (int) m_alloc(0x74, str_FTInitChapter2Step6);
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -385,13 +385,13 @@ int* __cdecl d2_CreateTutorialChapter2(void)
 	p[0x1] = 0x63327346;
 	p[0x2] = 1;
 	p[0x3] = 0x3f69;
-	p[0x4] = (int) g_6a8800;
+	p[0x4] = (int) str_CHAPTER_2_E_MAIN;
 	p[0x5] = 0x3f6b;
-	p[0x6] = (int) g_6a87ec;
+	p[0x6] = (int) str_CHAPTER_2_E_REMIND;
 	p[0x7] = 0;
 	p[0x8] = 0;
 	p[0x9] = 0x3f6c;
-	p[0xa] = (int) g_6a87d8;
+	p[0xa] = (int) str_CHAPTER_2_E_DONE;
 	p[0xb] = 0x429;
 	p[0xc] = 0x8e;
 	p[0xf] = (int) d2_AllowTutCh2Cat0fOr02Msg19;
@@ -403,7 +403,7 @@ int* __cdecl d2_CreateTutorialChapter2(void)
 	p[0x1a] = 0x5837;
 	p[0x1b] = 0x1e00;
 	p[0x1c] = 0;
-	p[0x1c] = (int) m_alloc(0x74, g_6a8814);
+	p[0x1c] = (int) m_alloc(0x74, str_FTInitChapter2Step7);
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -434,9 +434,9 @@ int* __cdecl d2_CreateTutorialChapter2(void)
 	p[0x1] = 0x63327347;
 	p[0x2] = 1;
 	p[0x3] = 0x3f6d;
-	p[0x4] = (int) g_6a87b0;
+	p[0x4] = (int) str_CHAPTER_2_F_MAIN;
 	p[0x5] = 0x3f6f;
-	p[0x6] = (int) g_6a879c;
+	p[0x6] = (int) str_CHAPTER_2_F_REMIND;
 	p[0x7] = 0;
 	p[0x8] = 0;
 	p[0xb] = 0x429;
@@ -450,7 +450,7 @@ int* __cdecl d2_CreateTutorialChapter2(void)
 	p[0x1a] = 0x5837;
 	p[0x1b] = 0x1e00;
 	p[0x1c] = 0;
-	p[0x1c] = (int) m_alloc(0x74, g_6a87c4);
+	p[0x1c] = (int) m_alloc(0x74, str_FTInitChapter2Outro);
 	if (p[0x1c] == 0) {
 		goto fail;
 	}
@@ -481,7 +481,7 @@ int* __cdecl d2_CreateTutorialChapter2(void)
 	p[0x1] = 0x75747232;
 	p[0x2] = 3;
 	p[0x3] = 0x3f70;
-	p[0x4] = (int) g_6a8774;
+	p[0x4] = (int) str_CHAPTER_2_OUTRO;
 	p[0x5] = 0;
 	p[0x6] = 0;
 	p[0x7] = 0;
@@ -496,7 +496,7 @@ int* __cdecl d2_CreateTutorialChapter2(void)
 	p[0x1a] = 0x5837;
 	p[0x1b] = 0x1e00;
 	p[0x1c] = 0;
-	g_774a00 = sb_LoadLocalizedSampleBank(g_6a8784, 0);
+	g_774a00 = sb_LoadLocalizedSampleBank(str_TUTORIAL_CHAPTER_2_sbf, 0);
 	return first;
 fail:
 	d2_FreeTutorialNodes(first);

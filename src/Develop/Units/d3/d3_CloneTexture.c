@@ -19,9 +19,9 @@ typedef struct {
 } Tex;
 
 #include "tex_slot.h"
-extern TexSlot* g_fb9074;
-extern unsigned int g_fb9084;
-extern unsigned int g_fb91a8;
+extern TexSlot* d3_TextureBank;
+extern unsigned int d3_TextureBankCount;
+extern unsigned int d3_TextureCount;
 #else
 /* SIZE 0x70 */
 typedef struct {
@@ -44,7 +44,7 @@ typedef struct {
 
 extern char* d3_TextureBank;
 extern unsigned int d3_TextureBankCount;
-extern int g_10405c0;
+extern int d3_NextTextureId;
 #endif
 
 Tex* __cdecl d3_AllocTextureSlot(int, int);
@@ -100,14 +100,14 @@ Tex* __cdecl d3_CloneTexture(Tex* src, int color, char recurse)
 		if (src->flags & 2) {
 			p->x4c = src->x4c;
 		} else {
-			p->x4c = src - ((Tex*) g_fb9074);
+			p->x4c = src - ((Tex*) d3_TextureBank);
 		}
-		g_fb91a8++;
+		d3_TextureCount++;
 		if (p->x50 != -1 && p->x70 > 0 && recurse) {
 			p->x50 = *(int*) 0xfb91a0;
-			for (i = 0; i < g_fb9084; i++) {
-				if (((Tex*) g_fb9074)[i].x40 > 0 && ((Tex*) g_fb9074)[i].x50 == src->x50) {
-					d3_CloneTexture(&((Tex*) g_fb9074)[i], color, 0);
+			for (i = 0; i < d3_TextureBankCount; i++) {
+				if (((Tex*) d3_TextureBank)[i].x40 > 0 && ((Tex*) d3_TextureBank)[i].x50 == src->x50) {
+					d3_CloneTexture(&((Tex*) d3_TextureBank)[i], color, 0);
 				}
 			}
 			++(*(int*) 0xfb91a0);
@@ -124,15 +124,15 @@ Tex* __cdecl d3_CloneTexture(Tex* src, int color, char recurse)
 		} else {
 			p->x44 = src - ((Tex*)d3_TextureBank);
 		}
-		g_10405c4++;
+		d3_TextureCount++;
 		if (p->x48 != -1 && p->x5c > 0 && recurse) {
-			p->x48 = g_10405c0;
+			p->x48 = d3_NextTextureId;
 			for (i = 0; i < d3_TextureBankCount; i++) {
 				if (((Tex*)d3_TextureBank)[i].x40 > 0 && ((Tex*)d3_TextureBank)[i].x48 == src->x48) {
 					d3_CloneTexture(&((Tex*)d3_TextureBank)[i], color, 0);
 				}
 			}
-			g_10405c0++;
+			d3_NextTextureId++;
 		}
 #endif
 	}

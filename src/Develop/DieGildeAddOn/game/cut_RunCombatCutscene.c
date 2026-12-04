@@ -1,4 +1,4 @@
-extern unsigned short* g_772e98;
+extern unsigned short* cut_CombatAttackerEntity;
 extern char g_9b4908[];
 #ifdef REBREW_GOLD
 extern unsigned short * cut_CombatDefenderEntity;
@@ -119,14 +119,14 @@ void __cdecl cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 		return;
 	}
 	if (*&cut_SkipMode == 0) {
-		*(int*) ((int) &g_68b79c + 0x820) = 0xc8;
-		*&g_68b79c = p->rec;
+		*(int*) ((int) &cut_CombatActive + 0x820) = 0xc8;
+		*&cut_CombatActive = p->rec;
 		cut_SetupBattleArena(p);
 		cut_RefreshCombatContextCharacters();
-		cut_PlaceCombatTeamAtDummies(p->list_b, ((int) &g_68b79c + 0x730));
-		cut_PlaceCombatTeamAtDummies(p->list_a, ((int) &g_68b79c + 0x72c));
+		cut_PlaceCombatTeamAtDummies(p->list_b, ((int) &cut_CombatActive + 0x730));
+		cut_PlaceCombatTeamAtDummies(p->list_a, ((int) &cut_CombatActive + 0x72c));
 		cut_RunGfxCutscene(p);
-		if (*(int*) ((int) &g_772e98 + 0x196c) != 0) {
+		if (*(int*) ((int) &cut_CombatAttackerEntity + 0x196c) != 0) {
 			d3_BlendSceneLightingPreset(2, 0, 1.0f, 1);
 		} else {
 			d3_UpdateDaylightPhase((char*) &gm_GameTime);
@@ -155,7 +155,7 @@ void __cdecl cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 			cut_RunCombatFlightOutro(p);
 		} else if (*&cut_PlunderedAmount != 0 && *(char*) (*(int*) &cut_CombatDefenderEntity + 2) == 6) {
 			v = 0;
-			w = gm_StartFilteredEntitySearch(1, 1, *(int*) (*(int*) ((int) &g_772e98 + 0x1c) + 0x10c));
+			w = gm_StartFilteredEntitySearch(1, 1, *(int*) (*(int*) ((int) &cut_CombatAttackerEntity + 0x1c) + 0x10c));
 			if (w != 0) {
 				v = gm_QueryEntities(*(int*) (w + 0x5d), 2, 6, 0, 0x116);
 			}
@@ -176,7 +176,7 @@ void __cdecl cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 	changed = 0;
 	saved = 0;
 	*(int*) &cut_CombatDefenderEntity = (int) gm_LookupEntityRecordById(p->first);
-	*(int*) &g_772e98 = (int) gm_LookupEntityRecordById(p->second);
+	*(int*) &cut_CombatAttackerEntity = (int) gm_LookupEntityRecordById(p->second);
 	for (i = 0; i < 0x10; i++) {
 		if (p->list_a[i] != -1) {
 			ep = gm_LookupEntityRecordById(p->list_a[i]);
@@ -200,7 +200,7 @@ void __cdecl cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 	if (v > w) {
 		changed = *(int*) &cut_CombatDefenderEntity;
 	} else {
-		changed = *(int*) &g_772e98;
+		changed = *(int*) &cut_CombatAttackerEntity;
 	}
 	for (i = 0; i < 0x10; i++) {
 		if (p->list_a[i] != -1 && (ep = gm_LookupEntityRecordById(p->list_a[i])) != 0) {
@@ -216,7 +216,7 @@ void __cdecl cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 		if (changed == *(int*) &cut_CombatDefenderEntity) {
 			v = gm_StartFilteredEntitySearch(1, 1, p->owner);
 			w = gm_StartFilteredEntitySearch(1, 1, p->actor);
-			gm_TransferAndSellAssets(w, v, *(int*) &cut_CombatDefenderEntity, *(int*) &g_772e98);
+			gm_TransferAndSellAssets(w, v, *(int*) &cut_CombatDefenderEntity, *(int*) &cut_CombatAttackerEntity);
 		}
 		return;
 	}
@@ -228,6 +228,6 @@ void __cdecl cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 	}
 	if (changed == *(int*) &cut_CombatDefenderEntity) {
 		v = gm_StartFilteredEntitySearch(1, 1, p->owner);
-		cut_PlunderBuildingCarts(p, v, *(int*) &cut_CombatDefenderEntity, *(int*) &g_772e98, 100.0f);
+		cut_PlunderBuildingCarts(p, v, *(int*) &cut_CombatDefenderEntity, *(int*) &cut_CombatAttackerEntity, 100.0f);
 	}
 }

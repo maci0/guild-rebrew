@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-extern char g_67e330[];
+extern char str_renovieren[];
 
 ENTITY_TABLE_ENTRY* __cdecl gm_GetEntityTableEntry(char* entity);
 void __cdecl cm_SendLogAction(char* s);
@@ -25,11 +25,11 @@ int __cdecl ai_RunRepairBuilding(char* entity, char* repairReq, char* treasuryRe
     msg[0x36] = 1;
     *(int*) (msg + 0x58) = *(int*) (repairReq + 4);
     *(int*) (msg + 0x5c) = *(int*) (repairReq + 0x10);
-    cm_SendLogAction(g_67e330);
+    cm_SendLogAction(str_renovieren);
     cm_RequestMoveCredits(-1, *(int*) (treasuryReq + 4), gm_ActiveTownIndex,
         (*(float*) (repairReq + 0x14)));
     cm_SendCopyEntityData(msg);
-    cm_SendTraceEnd(g_67e330);
+    cm_SendTraceEnd(str_renovieren);
     entry = gm_GetEntityTableEntry(entity);
     if (entry != 0) {
         entry->f_44 = entry->f_44 + *(float*) (repairReq + 0x14);

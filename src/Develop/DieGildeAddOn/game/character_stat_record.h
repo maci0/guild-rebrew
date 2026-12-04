@@ -5,7 +5,7 @@ typedef struct {
     short w[3];
 } CharacterStatRecord;
 
-extern CharacterStatRecord g_699398[95];
-extern CharacterStatRecord g_6995d8[35];
+extern CharacterStatRecord gm_CharacterStatRecords[95];
+extern CharacterStatRecord gm_CategoryStatTemplates[35];
 
 #endif

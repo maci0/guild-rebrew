@@ -3,10 +3,10 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char g_6a5e88[];
+extern char str_SIM_WIRTSHAUS[];
 extern char gm_ActiveTownIndex;
 extern char* cm_PacketDeltaBase;
-extern float g_665e9c;
+extern float flt_0_65;
 extern double dbl_1_5;
 
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
@@ -102,58 +102,58 @@ void __cdecl gm_SimulateWirtshaus(char* action)
 			w = gm_AccumulateTyped2((int) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]));
 			mx = (x1 > y1) ? x1 : y1;
 			k = idx;
-			if ((float) w > (float) mx * g_665e9c && ent[k].p4 != 0 && ent[k].p8 != 0) {
+			if ((float) w > (float) mx * flt_0_65 && ent[k].p4 != 0 && ent[k].p8 != 0) {
 				if ((unsigned short) gm_RandomMod(2) != 0) {
-					cm_SendLogAction((unsigned int) g_6a5e88);
+					cm_SendLogAction((unsigned int) str_SIM_WIRTSHAUS);
 					cm_SendSellObjekt(-1, *(int*) (ent[k].p4 + 6), 0x179, 1, gm_ActiveTownIndex, 0);
-					cm_RequestTransferCurrencyNoKill(-1, *(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i] + 4), gm_ActiveTownIndex, ((float) x1 * g_665e9c));
+					cm_RequestTransferCurrencyNoKill(-1, *(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i] + 4), gm_ActiveTownIndex, ((float) x1 * flt_0_65));
 					cm_RequestTransferCurrencyNoKill(*(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ent[k].p0 + 0x27)] + 4), -1, gm_ActiveTownIndex, x1);
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 					cm_AppendPacketFieldValue(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &x1);
 					cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
 					cm_RequestChangeAttribute();
-					cm_SendTraceEnd((unsigned int) g_6a5e88);
+					cm_SendTraceEnd((unsigned int) str_SIM_WIRTSHAUS);
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 					cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
 					cm_RequestChangeAttribute();
 				} else {
-					cm_SendLogAction((unsigned int) g_6a5e88);
+					cm_SendLogAction((unsigned int) str_SIM_WIRTSHAUS);
 					cm_SendSellObjekt(-1, *(int*) (ent[k].p8 + 6), 0x17a, 1, gm_ActiveTownIndex, 0);
-					cm_RequestTransferCurrencyNoKill(-1, *(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i] + 4), gm_ActiveTownIndex, ((float) y1 * g_665e9c));
+					cm_RequestTransferCurrencyNoKill(-1, *(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i] + 4), gm_ActiveTownIndex, ((float) y1 * flt_0_65));
 					cm_RequestTransferCurrencyNoKill(*(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ent[k].p0 + 0x27)] + 4), -1, gm_ActiveTownIndex, y1);
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 					cm_AppendPacketFieldValue(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &y1);
 					cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
 					cm_RequestChangeAttribute();
-					cm_SendTraceEnd((unsigned int) g_6a5e88);
+					cm_SendTraceEnd((unsigned int) str_SIM_WIRTSHAUS);
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 					cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
 					cm_RequestChangeAttribute();
 				}
 			} else if (w > x1 && ent[k].p4 != 0) {
-				cm_SendLogAction((unsigned int) g_6a5e88);
+				cm_SendLogAction((unsigned int) str_SIM_WIRTSHAUS);
 				cm_SendSellObjekt(-1, *(int*) (ent[k].p4 + 6), 0x179, 1, gm_ActiveTownIndex, 0);
-				cm_RequestTransferCurrencyNoKill(-1, *(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i] + 4), gm_ActiveTownIndex, ((float) x1 * g_665e9c));
+				cm_RequestTransferCurrencyNoKill(-1, *(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i] + 4), gm_ActiveTownIndex, ((float) x1 * flt_0_65));
 				cm_RequestTransferCurrencyNoKill(*(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ent[k].p0 + 0x27)] + 4), -1, gm_ActiveTownIndex, x1);
 				cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 				cm_AppendPacketFieldValue(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &x1);
 				cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
 				cm_RequestChangeAttribute();
-				cm_SendTraceEnd((unsigned int) g_6a5e88);
+				cm_SendTraceEnd((unsigned int) str_SIM_WIRTSHAUS);
 				cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 				cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
 				cm_RequestChangeAttribute();
 			} else if (w > y1) {
 				if (ent[k].p8 != 0) {
-					cm_SendLogAction((unsigned int) g_6a5e88);
+					cm_SendLogAction((unsigned int) str_SIM_WIRTSHAUS);
 					cm_SendSellObjekt(-1, *(int*) (ent[k].p8 + 6), 0x17a, 1, gm_ActiveTownIndex, 0);
-					cm_RequestTransferCurrencyNoKill(-1, *(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i] + 4), gm_ActiveTownIndex, ((float) y1 * g_665e9c));
+					cm_RequestTransferCurrencyNoKill(-1, *(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i] + 4), gm_ActiveTownIndex, ((float) y1 * flt_0_65));
 					cm_RequestTransferCurrencyNoKill(*(unsigned int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ent[k].p0 + 0x27)] + 4), -1, gm_ActiveTownIndex, y1);
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 					cm_AppendPacketFieldValue(4, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x65), &y1);
 					cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x6b), &v);
 					cm_RequestChangeAttribute();
-					cm_SendTraceEnd((unsigned int) g_6a5e88);
+					cm_SendTraceEnd((unsigned int) str_SIM_WIRTSHAUS);
 					cm_BeginPacketFieldDelta((int) ent[k].p0, *(int*) (ent[k].p0 + 1));
 					cm_AppendPacketFieldValue(2, 1, (((char*) ent[k].p0 - cm_PacketDeltaBase) + 0x69), &v);
 					cm_RequestChangeAttribute();

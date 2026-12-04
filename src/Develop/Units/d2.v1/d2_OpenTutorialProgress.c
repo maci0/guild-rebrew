@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int* d2_TutorialState;
-extern char g_6a8364[];
+extern char str_tutorial_progress[];
 #include "Develop/client_types.h"
 extern s_1015f4c d2_WindowMetricsView[];
 
@@ -12,7 +12,7 @@ int __cdecl d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 /* ADDRESS: GOLDDE 0x00566300 */
 void __cdecl d2_OpenTutorialProgress(void)
 {
-	d2_TutorialState[26] = d2_LoadForm(0, 0, g_6a8364);
+	d2_TutorialState[26] = d2_LoadForm(0, 0, str_tutorial_progress);
 	d2_CenterForm(d2_TutorialState[26], 3);
 	d2_SetForm(d2_TutorialState[26], 0);
 #if defined(REBREW_GOLD)

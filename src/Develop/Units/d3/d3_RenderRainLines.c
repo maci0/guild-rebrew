@@ -70,7 +70,7 @@ typedef struct {
 	unsigned int u1;
 } Lines;
 
-extern VBuf *g_6b5cb4;
+extern VBuf *d3_RainVertexBuffer;
 
 void __cdecl d3_UpdateRain(Lines *, float);
 void __cdecl d3_BeginScenePass(int, int, int);
@@ -94,7 +94,7 @@ void __cdecl d3_RenderRainLines(Lines *l)
 	int n;
 	float fade;
 
-	if (l == 0 || g_6b5cb4 == 0) {
+	if (l == 0 || d3_RainVertexBuffer == 0) {
 		return;
 	}
 	if (l->t0 != l->t1) {
@@ -126,7 +126,7 @@ void __cdecl d3_RenderRainLines(Lines *l)
 	d3_BeginScenePass(0, 0, 0);
 	d3_SetRenderMaterialState(0x80, 0, 0, 0, 0);
 	((Device*)d3_Direct3DDevice8)->vtbl->SetVertexShader((d3_Direct3DDevice8), 0x44);
-	((Device*)d3_Direct3DDevice8)->vtbl->SetStreamSource((d3_Direct3DDevice8), 0, g_6b5cb4, 0x14);
+	((Device*)d3_Direct3DDevice8)->vtbl->SetStreamSource((d3_Direct3DDevice8), 0, d3_RainVertexBuffer, 0x14);
 	n = l->count;
 	fade = 1.0f - n * 0.0005f;
 	c1 = (128.0f * fade);
@@ -136,7 +136,7 @@ void __cdecl d3_RenderRainLines(Lines *l)
 	s = l->segs;
 	for (i = 0; i < l->count; s++, i++) {
 		if (k == 0) {
-			g_6b5cb4->vtbl->Lock(g_6b5cb4, 0, 0, &buf, 0x2000);
+			d3_RainVertexBuffer->vtbl->Lock(d3_RainVertexBuffer, 0, 0, &buf, 0x2000);
 		}
 		z = (1.0f - s->fade) * 0.025f;
 		buf[k].x = s->x0;
@@ -152,13 +152,13 @@ void __cdecl d3_RenderRainLines(Lines *l)
 		buf[k].color = color;
 		k++;
 		if (k >= 0x80) {
-			g_6b5cb4->vtbl->Unlock(g_6b5cb4);
+			d3_RainVertexBuffer->vtbl->Unlock(d3_RainVertexBuffer);
 			((Device*)d3_Direct3DDevice8)->vtbl->DrawPrimitive((d3_Direct3DDevice8), 2, 0, k / 2);
 			k = 0;
 		}
 	}
 	if (k != 0) {
-		g_6b5cb4->vtbl->Unlock(g_6b5cb4);
+		d3_RainVertexBuffer->vtbl->Unlock(d3_RainVertexBuffer);
 		((Device*)d3_Direct3DDevice8)->vtbl->DrawPrimitive((d3_Direct3DDevice8), 2, 0, k / 2);
 	}
 	d3_EndScenePass();

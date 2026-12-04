@@ -17,8 +17,8 @@ typedef struct F8 {
 } F8;
 // SIZE 0x8
 
-extern float g_664368;
-extern float g_66436c;
+extern float flt_5000_0;
+extern float flt_1250_0;
 
 int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
 int __cdecl gm_ResolveEntityById(void** out, int a, int b, int c);

@@ -5,20 +5,22 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int d2_CurrentWindowId;
 extern char* lpObjektePROT;
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern int d2_DialogButtonAction;
-extern int g_100f884;
+extern int he_ActivePromptActorId;
 extern int d2_CurrentElementId;
 extern int sv_SelectedBuilding;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int io_RightButtonReleased;
-extern int g_7798a0;
+extern int d2_ProduktionCategoryFilter;
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern unsigned short g_7f3ee4;
+extern unsigned short gm_CollectedTradeItemCount;
 
 int __cdecl d2_CheckOwnerBlocked(int);
 int __cdecl d2_LoadForm(int, int, char*);
@@ -132,7 +134,7 @@ int __cdecl d2_RunMetalProduktionDialog(char* building)
 		q = gm_QueryEntities(*(unsigned int*) (building + 0x5d), 2, 6, 0, 0x2a);
 		if (!q)
 			return 0;
-		if ((d2_DialogButtonAction != -1) && (g_100f884 == h)) {
+		if ((d2_DialogButtonAction != -1) && (he_ActivePromptActorId == h)) {
 			any = 0;
 			p = (int*) 0x7e30e0;
 			do {
@@ -210,9 +212,9 @@ located:
 					for (j = 0; j < 4; j++) {
 						if (d2_CurrentElementId == ep[0xe]) {
 							if (*(int*) (0x77918c + k * 0x58) != j)
-								g_7798a0 = *ep;
+								d2_ProduktionCategoryFilter = *ep;
 							else
-								g_7798a0 = 0;
+								d2_ProduktionCategoryFilter = 0;
 						}
 						ep++;
 					}
@@ -249,7 +251,7 @@ located:
 		if (count < 0x10) {
 			p = (int*) 0x90d520;
 			acc = (int*) (ADDR_779160 + count * 0x58);
-			for (i = 0; i < (int) g_7f3ee4 && (int) acc < 0x7796e0; i++) {
+			for (i = 0; i < (int) gm_CollectedTradeItemCount && (int) acc < 0x7796e0; i++) {
 				row = (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*p]));
 				if (*row == 0x17)
 					goto nextcand;

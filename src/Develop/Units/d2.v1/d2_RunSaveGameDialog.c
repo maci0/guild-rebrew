@@ -36,7 +36,9 @@ typedef struct {
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern Win_1015f40 d2_Windows[0x60];
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern char s_6acfdc[];
 extern char s_6acfcc[];
 extern char s_6acfb4[];
@@ -53,7 +55,7 @@ extern unsigned short ls_SavePreviewPixels[];
 extern int vfs_RootDir;
 extern int d2_HoveredWindow;
 extern char* g_14ac64c;
-extern int g_14ce8d8;
+extern int io_LeftButtonPressed;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
@@ -81,12 +83,12 @@ void __cdecl d2_DestroyForm(int);
 #include <string.h>
 #define SAVE_MENU_COPY_PREVIEW(src) memcpy(ls_SavePreviewPixels, (src), sizeof(Blob))
 #define SAVE_MENU_WINDOW_STATE(id) (*(int*) (0xf8f370 + (id) * 0x3c4))
-#define SAVE_MENU_HOVER_PARENT (g_00f8f080[((GuiWin*) 0xf8f120)[d2_HoveredWindow].id].parent)
+#define SAVE_MENU_HOVER_PARENT (d2_Controls[((GuiWin*) 0xf8f120)[d2_HoveredWindow].id].parent)
 #define SAVE_MENU_WINDOW(id) (&((GuiWin*) 0xf8f120)[id])
-#define SAVE_MENU_CONTROL_X(id) (g_00f8f080[id].x)
-#define SAVE_MENU_CONTROL_Y(id) (g_00f8f080[id].y)
+#define SAVE_MENU_CONTROL_X(id) (d2_Controls[id].x)
+#define SAVE_MENU_CONTROL_Y(id) (d2_Controls[id].y)
 #define d2_HoveredWindow (*(int*) 0xf8aad0)
-#define g_14ce8d8 (*(int*) 0x1467398)
+#define io_LeftButtonPressed (*(int*) 0x1467398)
 #define s_6acfdc ((char*) 0x62d82c)
 #define s_6acfcc ((char*) 0x62d81c)
 #define s_6acfb4 ((char*) 0x62d804)
@@ -146,7 +148,7 @@ int __cdecl d2_RunSaveGameDialog(Blob* src)
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		if (g_14ce8d8 != 0 && SAVE_MENU_WINDOW_STATE(sel) == 0) {
+		if (io_LeftButtonPressed != 0 && SAVE_MENU_WINDOW_STATE(sel) == 0) {
 			for (i = 2; i < 16; i++) {
 				if (d2_CurrentElementId != slots[i].h && d2_HoveredWindow != slots[i].f8) {
 					if (d2_HoveredWindow == -1) {

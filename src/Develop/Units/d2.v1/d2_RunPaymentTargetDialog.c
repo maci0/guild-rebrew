@@ -39,7 +39,7 @@ int __cdecl main_RunFrameLoop(void*, int);
 void __cdecl d2_DestroyForm(int);
 
 /* Inferred payment dialog callback; record accesses are slot +0, kind +2, id +4. */
-extern float g_664330;
+extern float flt_500_0;
 
 /* ADDRESS: GOLDTL 0x005c02a0 */
 /* ADDRESS: GOLDDE 0x005a26e0 */
@@ -98,7 +98,7 @@ int __cdecl d2_RunPaymentTargetDialog(char* entity)
                         stats->f_28 += amount;
                     cm_RequestMoveCredits(*(int*)(entity + 4), *&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, gm_ActiveTownIndex, amount);
                     duration = amount * ((*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].flags_1cc & 0x800)
-                        ? flt_6 : flt_4) * g_664330;
+                        ? flt_6 : flt_4) * flt_500_0;
                     command = gm_CalcPersonWealth(gm_LocalPlayerSlot);
                     command += gm_CalcPersonWealth(*(unsigned short*)entity);
                     command = (duration / command);

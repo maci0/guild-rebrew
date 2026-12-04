@@ -1,14 +1,14 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern int g_6a25bc;
-extern int g_6a25c4[4];
-extern int g_6a25d4;
-extern int g_6a25d8;
-extern int g_6a25dc;
-extern int g_6a25e0;
-extern int g_6a25e4;
-extern int g_6a25e8;
-extern int g_6a25f0;
+extern int d2_InfoPanelBuildingIconId;
+extern int d2_InfoPanelSlotIconIds[4];
+extern int d2_TransporterPanelWinId;
+extern int d2_PersonPanelPortraitId;
+extern int d2_InfoPanelBuildBtnId;
+extern int d2_InfoPanelPickerBtnId;
+extern int d2_InfoPanelInventoryBtnId;
+extern int d2_InfoPanelTradeRouteBtnId;
+extern int d2_InfoPanelPlantingBtnId;
 
 
 void __cdecl d2_DestroyForm(int);
@@ -20,24 +20,24 @@ void __cdecl d2_DestroySelectionPanel(void)
 {
 	int i;
 
-	if (g_6a25b8 != -1) {
+	if (d2_InfoPanelFormId != -1) {
 		for (i = 0; i < 4; i++) {
-			if (g_6a25c4[i] != -1) {
-				d2_DestroyElement(g_6a25c4[i]);
-				g_6a25c4[i] = -1;
+			if (d2_InfoPanelSlotIconIds[i] != -1) {
+				d2_DestroyElement(d2_InfoPanelSlotIconIds[i]);
+				d2_InfoPanelSlotIconIds[i] = -1;
 			}
 		}
-		d2_DestroyForm(g_6a25b8);
-		g_6a25b8 = -1;
-		g_6a25bc = -1;
+		d2_DestroyForm(d2_InfoPanelFormId);
+		d2_InfoPanelFormId = -1;
+		d2_InfoPanelBuildingIconId = -1;
 		d2_CurrentValueBar = -1;
-		g_6a25f0 = -1;
-		g_6a25ec = -1;
-		g_6a25e4 = -1;
-		g_6a25e8 = -1;
-		g_6a25dc = -1;
-		g_6a25e0 = -1;
-		g_6a25d8 = -1;
-		g_6a25d4 = -1;
+		d2_InfoPanelPlantingBtnId = -1;
+		d2_InfoPanelTopButtonId = -1;
+		d2_InfoPanelInventoryBtnId = -1;
+		d2_InfoPanelTradeRouteBtnId = -1;
+		d2_InfoPanelBuildBtnId = -1;
+		d2_InfoPanelPickerBtnId = -1;
+		d2_PersonPanelPortraitId = -1;
+		d2_TransporterPanelWinId = -1;
 	}
 }

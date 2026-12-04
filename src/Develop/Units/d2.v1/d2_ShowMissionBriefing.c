@@ -2,9 +2,9 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <stdio.h>
 
-extern int g_14673a0;
-extern int g_f8a668;
-extern int g_6f22a0;
+extern int io_RightButtonReleased;
+extern int d2_DialogButtonAction;
+extern int d2_DialogCloseRequested;
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
@@ -31,10 +31,10 @@ void __cdecl d2_ShowMissionBriefing(int id, int flags)
 	sprintf(text, "_AUFTRAEGE_VERGABE_HS_%.2d", *(int*) (rec + 0xc));
 	sound = d3snd_PlaySoundEffect(-7, 0, (int) text, -1);
 	while (main_RunFrameLoop(d2_ShowMissionBriefing, flags)) {
-		if (g_14673a0)
-			g_6f22a0 = 1;
-		if (!g_f8a668)
-			g_6f22a0 = 1;
+		if (io_RightButtonReleased)
+			d2_DialogCloseRequested = 1;
+		if (!d2_DialogButtonAction)
+			d2_DialogCloseRequested = 1;
 	}
 	if (window != -1)
 		d2_FreeWindowSlot(window);

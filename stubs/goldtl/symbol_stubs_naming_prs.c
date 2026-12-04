@@ -11,6 +11,6 @@
 
 float g_1009638 = 0;
 float g_1009658 = 0;
-void * g_7749f0 = 0;
+void * he_TradeCartSearchList = 0;
 
 /* Function stubs */

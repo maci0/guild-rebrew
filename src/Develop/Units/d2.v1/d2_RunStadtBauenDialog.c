@@ -22,9 +22,11 @@ typedef struct {
 extern int d2_CurrentWindowId;
 extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
-extern int g_7746f8;
+extern int d2_HudTreasuryCitySlot;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 extern int g_10162e8;
 extern int g_10162ec;
 extern int g_10162f0;
@@ -92,7 +94,7 @@ void __cdecl d2_RunStadtBauenDialog(void)
 	*(int*) (i + 0x10162ec) = 0x18;
 	*(int*) (i + 0x10162f0) = 0x18;
 	*(int*) (i + 0x10162f4) = 0x18;
-	g_7746f8 = 1;
+	d2_HudTreasuryCitySlot = 1;
 	d2_SetForm(dlg, 1);
 	io_AppendText((void*) 0x17f3);
 	d2_SetForm(dlg, 2);
@@ -182,7 +184,7 @@ void __cdecl d2_RunStadtBauenDialog(void)
 		if (main_RunFrameLoop((int) d2_RunStadtBauenDialog, 0x657c7) == 0) {
 			if (dlg != -1)
 				d2_DestroyForm(dlg);
-			g_7746f8 = 0;
+			d2_HudTreasuryCitySlot = 0;
 			return;
 		}
 	}

@@ -3,7 +3,7 @@ extern char s_6ad2e8[];
 extern int main_LoopFlags;
 extern int d2_CurrentWindowId;
 extern unsigned char msx_AudioVolumeSettings[4];
-extern unsigned char g_7766a4[4];
+extern unsigned char msx_AudioExtraSettings[4];
 extern int g_14ac564;
 extern int g_14ac568;
 extern int g_14ac56c;
@@ -19,7 +19,7 @@ extern int g_14ac5ac;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char* g_7747b8;
+extern char* d3snd_SystemSampleBank;
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_UpdateViewportCenter(int);
@@ -90,7 +90,7 @@ void __cdecl d2_ShowSoundOptions(void)
 	d2_SetElementValue(s3, 0, 0x7f, msx_AudioVolumeSettings[3]);
 	d2_SetValueGaugeFlags(s3, 0x882);
 	d2_SetValueGaugeLabel(s3, g_14ac570);
-	d2_SetElementValue(s4, 0, 4, g_7766a4[0]);
+	d2_SetElementValue(s4, 0, 4, msx_AudioExtraSettings[0]);
 	d2_SetValueGaugeFlags(s4, 0x82);
 	d2_SetValueGaugeLabel(s4, g_14ac574);
 	d2_SetValueGaugeStepLabels(s4, 5, g_14ac53c, g_14ac540, g_14ac544, g_14ac548, g_14ac54c);
@@ -110,14 +110,14 @@ void __cdecl d2_ShowSoundOptions(void)
 				d2_DialogCloseRequested = 1;
 			}
 		}
-		if (g_14ce8d0 != 0 && (d2_CurrentElementId == s0 || d2_CurrentElementId == s1 || d2_CurrentElementId == s2 || d2_CurrentElementId == s3)) {
+		if (io_LeftButtonHeld != 0 && (d2_CurrentElementId == s0 || d2_CurrentElementId == s1 || d2_CurrentElementId == s2 || d2_CurrentElementId == s3)) {
 			master = d2_GetControlValue(s0) * 0.01f;
 			music = (d2_GetControlValue(s1));
 			sfx = (d2_GetControlValue(s2));
 			sb_SetMasterVolume((int) (music * master));
 			SetMasterVolume((sfx * master));
 			if (d2_CurrentElementId == s1 && playing == 0) {
-				playing = sb_PlayVoice(g_7747b8, s_6ad2e8, 1, 0x3f, 0x7f, 0, 0);
+				playing = sb_PlayVoice(d3snd_SystemSampleBank, s_6ad2e8, 1, 0x3f, 0x7f, 0, 0);
 			}
 		}
 	}
@@ -126,7 +126,7 @@ void __cdecl d2_ShowSoundOptions(void)
 		msx_AudioVolumeSettings[1] = d2_GetControlValue(s1);
 		msx_AudioVolumeSettings[2] = d2_GetControlValue(s2);
 		msx_AudioVolumeSettings[3] = d2_GetControlValue(s3);
-		g_7766a4[0] = d2_GetControlValue(s4);
+		msx_AudioExtraSettings[0] = d2_GetControlValue(s4);
 		io_SaveIniSettings();
 		msx_ApplyAudioSettings();
 	}

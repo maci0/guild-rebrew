@@ -18,12 +18,14 @@ typedef struct
 } fcn_00466550_Glyph;
 
 extern UI_FIELD g_102d140[];
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_67d374;
-extern int g_67d39c;
-extern int g_7725a0;
-extern int g_7725a4;
+extern int d2_HitControlId;
+extern int d2_ButtonPulldownResourceId;
+extern int d2_TooltipTargetElemId;
+extern int d2_TooltipTargetElement;
 extern int tp_d2_SelectedControl;
 extern float flt_0_0;
 
@@ -68,9 +70,9 @@ typedef struct
 	char pad1e8[0x104];
 } D2_FIELD_ENT_GOLD;
 
-extern short g_00fb9070;
-extern short g_00fb9072;
-extern int g_77250c;
+extern short d2_ScreenHeight;
+extern short d2_ViewportWidth;
+extern int d2_ScreenSurface;
 
 int __cdecl d2_CalcTextWidth(char* s, int font);
 void __cdecl d2_SetCurrentFont(int font);
@@ -109,7 +111,7 @@ void __cdecl d2_DrawField(int idx, int surf)
 		if (f->def == -1 && !(flags & 0x200)) {
 			f->w = d2_CalcTextWidth(((char*) f + 0x2c), f->font);
 		} else {
-			f->w = ((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent].w;
+			f->w = ((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].w;
 		}
 		if (f->w < 0x30) {
 			f->w = 0x30;
@@ -121,9 +123,9 @@ void __cdecl d2_DrawField(int idx, int surf)
 			}
 			f->w = v;
 		}
-		d2_SetClipRect(0, 0, g_00fb9072, g_00fb9070);
-		((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent].w = f->w;
-		if (((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent].hover != 0 || *(int*) 0x5fe710 == f->ent) {
+		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
+		((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].w = f->w;
+		if (((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].hover != 0 || *(int*) 0x5fe710 == f->ent) {
 			d2_DrawDefaultFontText(f->x, f->y, surf, ((char*) f + 0x2c), 2);
 		} else {
 			d2_DrawDefaultFontText(f->x, f->y, surf, ((char*) f + 0x2c), 0);
@@ -152,7 +154,7 @@ void __cdecl d2_DrawField(int idx, int surf)
 		} else {
 			sprintf(buf, (char*) 0x5fe7d0, f->f12c);
 		}
-		e = &((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent];
+		e = &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent];
 		if (f->def == -1) {
 			font = d2_GetResourceData(*(int*) 0x5fe740);
 			g0 = d2_GetResourceBankEntry(font, 0);
@@ -180,7 +182,7 @@ void __cdecl d2_DrawField(int idx, int surf)
 			e->img_w = *(unsigned short*) (font + 6);
 			e->img_h = *(unsigned short*) (font + 8);
 			if (e->dimmed != 0 && e->progress == flt_0_0) {
-				((void (__cdecl *)(int, int, int, char*, int)) 0x47c960)(f->x, f->y, g_77250c, font, *(unsigned char*) 0x6ed98c);
+				((void (__cdecl *)(int, int, int, char*, int)) 0x47c960)(f->x, f->y, d2_ScreenSurface, font, *(unsigned char*) 0x6ed98c);
 			} else {
 				d2_DrawShapeFrame(f->x, f->y, surf, font, *(unsigned char*) 0x6ed98c);
 			}
@@ -190,12 +192,12 @@ void __cdecl d2_DrawField(int idx, int surf)
 					y = *(int*) 0x5fed60;
 				}
 				d2_SetClipRect(*(int*) 0x6f0458, *(int*) 0x6f045c, *(int*) 0x5fed5c, y);
-				((void (__cdecl *)(int, int, int, char*, int)) 0x47c960)(f->x, f->y, g_77250c, font, *(unsigned char*) 0x6ed98c);
+				((void (__cdecl *)(int, int, int, char*, int)) 0x47c960)(f->x, f->y, d2_ScreenSurface, font, *(unsigned char*) 0x6ed98c);
 				d2_SetClipRect(*(int*) 0x6f0458, *(int*) 0x6f045c, *(int*) 0x5fed5c, *(int*) 0x5fed60);
 				if (*(int*) 0x5fe710 != e->id) {
-					width = (((((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent].progress > *(double*) 0x5eb8a8)
+					width = (((((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress > *(double*) 0x5eb8a8)
 					    ? *(double*) 0x5eb8a8
-					    : ((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent].progress) * *(double*) 0x5eba38);
+					    : ((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress) * *(double*) 0x5eba38);
 					sprintf(buf3, (char*) 0x5fe7c8, width);
 					d2_SetCurrentFont(*(int*) 0x5fe73c + 1);
 					d2_RenderWrappedText(f->x, e->y + e->h - 0xf,
@@ -214,11 +216,11 @@ void __cdecl d2_DrawField(int idx, int surf)
 		}
 	}
 	if (*(int*) 0x5fe714 != -1
-	    && ((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent].tooltip != 0
-	    && &((D2_FIELD_ENT_GOLD*) g_00f8f080)[*(int*) 0x5fe714] == &((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent]
+	    && ((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].tooltip != 0
+	    && &((D2_FIELD_ENT_GOLD*) d2_Controls)[*(int*) 0x5fe714] == &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent]
 	    && *(int*) 0x6ed9dc == 0) {
-		*(int*) 0x6ed9bc = (int) &((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent];
-		*(int*) 0x6ed9b8 = *(int*) ((char*) &((D2_FIELD_ENT_GOLD*) g_00f8f080)[f->ent] + 0x18);
+		*(int*) 0x6ed9bc = (int) &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent];
+		*(int*) 0x6ed9b8 = *(int*) ((char*) &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent] + 0x18);
 	}
 #else
 	UI_FIELD* f;
@@ -257,7 +259,7 @@ void __cdecl d2_DrawField(int idx, int surf)
 			}
 			f->w = v;
 		}
-		d2_SetClipRect(0, 0, g_1040494, d2_ScreenHeight);
+		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 		((D2_CONTROL_TL*) (d2_Controls))[f->ent].width = f->w;
 		if (((D2_CONTROL_TL*) (d2_Controls))[f->ent].value_03c != 0 || d2_CurrentElementId == f->ent) {
 			d2_DrawDefaultFontText(f->x, f->y, surf, ((char*) f + 0x2c), 2);
@@ -290,7 +292,7 @@ void __cdecl d2_DrawField(int idx, int surf)
 		}
 		e = (fcn_00466550_Ent*) &((D2_CONTROL_TL*) d2_Controls)[f->ent];
 		if (f->def == -1) {
-			font = d2_GetResourceData(g_67d39c);
+			font = d2_GetResourceData(d2_ButtonPulldownResourceId);
 			g0 = d2_GetBankEntry(font, 0);
 			g1 = d2_GetBankEntry(font, 1);
 			g2 = d2_GetBankEntry(font, 2);
@@ -300,7 +302,7 @@ void __cdecl d2_DrawField(int idx, int surf)
 			d2_DrawSpriteFromSet(f->x, ((D2_CONTROL_TL*) e)->y, surf, font, 0);
 			d2_DrawSpriteFromSet(f->x + f->w - g1->w, ((D2_CONTROL_TL*) e)->y, surf, font, 1);
 			w0 = ((D2_CONTROL_TL*) e)->x + g0->w;
-			d2_SetClipRect(w0 - 1, g_7725fc, w0 + v, d2_ClipBottom);
+			d2_SetClipRect(w0 - 1, d2_ClipTop, w0 + v, d2_ClipBottom);
 			i = 0;
 			if (0.0 < (double) (v / g2->w) + 0.5) {
 				do {
@@ -327,9 +329,9 @@ void __cdecl d2_DrawField(int idx, int surf)
 				if (y > d2_ClipBottom) {
 					y = d2_ClipBottom;
 				}
-				d2_SetClipRect(d2_ClipLeft, g_7725fc, d2_ClipRight, y);
+				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, y);
 				d2_DrawDimmedSpriteFrame(f->x, f->y, d2_ScreenSurface, font, d2_ResourceOffset);
-				d2_SetClipRect(d2_ClipLeft, g_7725fc, d2_ClipRight, d2_ClipBottom);
+				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, d2_ClipBottom);
 				if (d2_CurrentElementId != ((D2_CONTROL_TL*) e)->value_000) {
 					width = (((((D2_CONTROL_TL*) (d2_Controls))[f->ent].value_1f4.real > *(double*) 0x6629c8)
 					    ? *(double*) 0x6629c8
@@ -358,12 +360,12 @@ void __cdecl d2_DrawField(int idx, int surf)
 			strcpy(((char*) f + 0x2c), buf);
 		}
 	}
-	if (g_67d374 != -1
+	if (d2_HitControlId != -1
 	    && *((char*) &((D2_CONTROL_TL*) (d2_Controls))[f->ent] + 0xcc) != 0
-	    && (char*) &((D2_CONTROL_TL*) d2_Controls)[g_67d374] == (char*) &((D2_CONTROL_TL*) d2_Controls)[f->ent]
+	    && (char*) &((D2_CONTROL_TL*) d2_Controls)[d2_HitControlId] == (char*) &((D2_CONTROL_TL*) d2_Controls)[f->ent]
 	    && tp_d2_SelectedControl == 0) {
-		g_7725a4 = (int) ((char*) &((D2_CONTROL_TL*) d2_Controls)[f->ent]);
-		g_7725a0 = *(int*) (&((D2_CONTROL_TL*) (d2_Controls))[f->ent].parent);
+		d2_TooltipTargetElement = (int) ((char*) &((D2_CONTROL_TL*) d2_Controls)[f->ent]);
+		d2_TooltipTargetElemId = *(int*) (&((D2_CONTROL_TL*) (d2_Controls))[f->ent].parent);
 	}
 #endif
 }

@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-extern int g_772e6c;
+extern int d3snd_WorkerOrderSampleBank;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_ARBEITER_KOMMENTARE_BEFEHL_HANDWERK_sbf[40];
 extern char str_SCHLECHTE_GUNST[16];
@@ -42,8 +42,8 @@ void __cdecl d3snd_PlayWorkerOrderVoice(void)
 	if (gm_RandomFloat01() > 0.4) {
 		return;
 	}
-	if (g_772e6c == 0) {
-		g_772e6c = sb_LoadLocalizedSampleBank(str_ARBEITER_KOMMENTARE_BEFEHL_HANDWERK_sbf, 0);
+	if (d3snd_WorkerOrderSampleBank == 0) {
+		d3snd_WorkerOrderSampleBank = sb_LoadLocalizedSampleBank(str_ARBEITER_KOMMENTARE_BEFEHL_HANDWERK_sbf, 0);
 	}
 	for (p = (int*) WORKER_VOICE_TABLE; (int) p < WORKER_VOICE_TABLE_END; p++) {
 		if (*p == 0) {
@@ -80,15 +80,15 @@ void __cdecl d3snd_PlayWorkerOrderVoice(void)
 			return;
 		}
 		if (average == 0) {
-			d3snd_PlaySoundEffect(loudId, g_772e6c, str_SCHLECHTE_GUNST, -1);
+			d3snd_PlaySoundEffect(loudId, d3snd_WorkerOrderSampleBank, str_SCHLECHTE_GUNST, -1);
 			return;
 		}
 		if (average == 1) {
-			d3snd_PlaySoundEffect(loudId, g_772e6c, (char*) ADDR_68A958, -1);
+			d3snd_PlaySoundEffect(loudId, d3snd_WorkerOrderSampleBank, (char*) ADDR_68A958, -1);
 			return;
 		}
 		if (average >= 2) {
-			d3snd_PlaySoundEffect(loudId, g_772e6c, str_GUTE_GUNST, -1);
+			d3snd_PlaySoundEffect(loudId, d3snd_WorkerOrderSampleBank, str_GUTE_GUNST, -1);
 			return;
 		}
 		return;
@@ -96,19 +96,19 @@ void __cdecl d3snd_PlayWorkerOrderVoice(void)
 	if (quietId == 0xffff) {
 no_representative:
 		quietId = -5;
-		d3snd_PlaySoundEffect(quietId, g_772e6c, (char*) ADDR_68A958, -1);
+		d3snd_PlaySoundEffect(quietId, d3snd_WorkerOrderSampleBank, (char*) ADDR_68A958, -1);
 		return;
 	}
 	if (average == 0) {
-		d3snd_PlaySoundEffect(quietId, g_772e6c, str_SCHLECHTE_GUNST, -1);
+		d3snd_PlaySoundEffect(quietId, d3snd_WorkerOrderSampleBank, str_SCHLECHTE_GUNST, -1);
 		return;
 	}
 	if (average == 1) {
-		d3snd_PlaySoundEffect(quietId, g_772e6c, (char*) ADDR_68A958, -1);
+		d3snd_PlaySoundEffect(quietId, d3snd_WorkerOrderSampleBank, (char*) ADDR_68A958, -1);
 		return;
 	}
 	if (average >= 2) {
-		d3snd_PlaySoundEffect(quietId, g_772e6c, str_GUTE_GUNST, -1);
+		d3snd_PlaySoundEffect(quietId, d3snd_WorkerOrderSampleBank, str_GUTE_GUNST, -1);
 		return;
 	}
 	return;

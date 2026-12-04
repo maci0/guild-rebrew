@@ -1,8 +1,8 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern GuiEnt** g_006ed964;
-extern void* g_006ed9dc;
+extern GuiEnt** d2_ZOrderStack;
+extern void* tp_d2_SelectedControl;
 void __cdecl d2_DestroyElementWindow(int);
 void __cdecl d2_DestroySurface(int);
 void __cdecl d2_QueueDirtyRect(int, int, int, int, void*);
@@ -16,7 +16,7 @@ void __cdecl d2_DestroyGuiElement(int index)
     int offset;
     int i;
     offset = index * 0x2ec;
-    element = (GuiEnt*) ((char*) g_00f8f080 + offset);
+    element = (GuiEnt*) ((char*) d2_Controls + offset);
     if (*(int*) ((char*) element + 4) == 0) return;
     switch (element->kind) {
     case 0x43:
@@ -30,7 +30,7 @@ void __cdecl d2_DestroyGuiElement(int index)
         break;
     case 0x41:
         object = (char*) 0xfa6020 + element->bild_offset * 0x160;
-        if (g_006ed9dc == object) g_006ed9dc = 0;
+        if (tp_d2_SelectedControl == object) tp_d2_SelectedControl = 0;
         if (*(int*) (object + 0x13c) != -1) d2_DecrementRefcount(*(int*) (object + 0x13c));
         memset(object, 0, 0x160);
         break;
@@ -71,13 +71,13 @@ void __cdecl d2_DestroyGuiElement(int index)
         d2_AddSlotDirtyRect(element->x, element->y, element->w, element->f16);
     }
     for (i = 0; i < 0x2ff; i++) {
-        if (g_006ed964[i] == element) {
-            if (i == 0x2ff) g_006ed964[0x2ff] = 0;
-            else memmove(g_006ed964 + i, g_006ed964 + i + 1, 0xbf8 - i * 4);
+        if (d2_ZOrderStack[i] == element) {
+            if (i == 0x2ff) d2_ZOrderStack[0x2ff] = 0;
+            else memmove(d2_ZOrderStack + i, d2_ZOrderStack + i + 1, 0xbf8 - i * 4);
             break;
         }
     }
     if (index == *(int*) 0x6ed94c) *(int*) 0x6ed94c = index - 1;
-    memset((char*) g_00f8f080 + offset, 0, 0x2ec);
-    ((GuiEnt*) ((char*) g_00f8f080 + offset))->id = index;
+    memset((char*) d2_Controls + offset, 0, 0x2ec);
+    ((GuiEnt*) ((char*) d2_Controls + offset))->id = index;
 }

@@ -24,8 +24,7 @@ typedef struct {
 } D2_SPRITE_SET;
 
 extern int d3_CurrentContextIndex;
-extern int g_6a2be4;
-extern int g_1040494;
+extern int d2_GroundplanCachedContextIdx;
 extern char* lpGebaeudePROT;
 extern char* lpObjektePROT;
 extern unsigned char gm_ActiveTownIndex;
@@ -33,15 +32,15 @@ extern char gm_TownTable[];
 extern char* sv_SelectedBuilding;
 extern char* d2_VisitedBuilding;
 extern char* d2_InteriorBuilding;
-extern char* g_774718;
-extern char* g_77471c;
-extern int g_774714;
+extern char* d2_GroundplanCachedVisitedBldg;
+extern char* d2_GroundplanCachedSelectedBldg;
+extern int d2_GroundplanDirtyFlag;
 extern char* tp_d2_GroundplanSurface;
 extern char* d2_GroundplanMaskSurface;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int g_14ce8d8;
+extern int io_LeftButtonPressed;
 extern short io_ActiveCursorX;
-extern int g_7ea380[15];
+extern int d2_GroundplanElements[15];
 extern char str_empty[];
 
 extern char* d2_ObjektNameTable[];
@@ -95,21 +94,21 @@ void __cdecl d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 	char* d;
 	char c;
 
-	if (d3_CurrentContextIndex != g_6a2be4 || sv_SelectedBuilding != g_77471c
-		|| d2_VisitedBuilding != g_774718 || g_774714 != 0) {
-		g_774718 = d2_VisitedBuilding;
-		g_77471c = sv_SelectedBuilding;
-		p = (char*)g_7ea380;
+	if (d3_CurrentContextIndex != d2_GroundplanCachedContextIdx || sv_SelectedBuilding != d2_GroundplanCachedSelectedBldg
+		|| d2_VisitedBuilding != d2_GroundplanCachedVisitedBldg || d2_GroundplanDirtyFlag != 0) {
+		d2_GroundplanCachedVisitedBldg = d2_VisitedBuilding;
+		d2_GroundplanCachedSelectedBldg = sv_SelectedBuilding;
+		p = (char*)d2_GroundplanElements;
 		do {
 			if (*(int*) p != -1) {
 				d2_DestroyElement(*(int*) p);
 				*(int*) p = -1;
 			}
 			p += 4;
-		} while ((int) p < (int)(g_7ea380 + 15));
+		} while ((int) p < (int)(d2_GroundplanElements + 15));
 		if (d2_VisitedBuilding || d2_InteriorBuilding)
 			d2_LoadBuildingGroundplan();
-		g_6a2be4 = d3_CurrentContextIndex;
+		d2_GroundplanCachedContextIdx = d3_CurrentContextIndex;
 	}
 	if (!d2_VisitedBuilding && !d2_InteriorBuilding) {
 		s = gm_TownTable + (unsigned int) gm_ActiveTownIndex * 0x2f4;
@@ -126,7 +125,7 @@ void __cdecl d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 		if (v6 == -1)
 			v6 = d2_FindResourceByName("_STADTWAPPEN_BERLIN");
 		v7 = (int) d2_GetResourceData(v6);
-		d2_DrawSpriteFromSet(g_1040494 - 0x6e, 0x5b, d2_ScreenSurface,
+		d2_DrawSpriteFromSet(d2_ViewportWidth - 0x6e, 0x5b, d2_ScreenSurface,
 			(D2_SPRITE_SET*) v7, d2_ResourceOffset + 1);
 	} else {
 		if (tp_d2_GroundplanSurface) {
@@ -134,11 +133,11 @@ void __cdecl d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 			r.top = 0;
 			r.right = *(int*) (tp_d2_GroundplanSurface + 0x54);
 			r.bottom = *(int*) (tp_d2_GroundplanSurface + 0x58);
-			d2_QueueTexturedQuad(g_1040494 - 0x6e, 0x5b, 0x68, 0x6e,
+			d2_QueueTexturedQuad(d2_ViewportWidth - 0x6e, 0x5b, 0x68, 0x6e,
 				*(int*) (tp_d2_GroundplanSurface + 0x20), &r);
 		}
 		if (inputFlags & 0x2000) {
-			x = (io_ActiveCursorX - g_1040494) + 0x72;
+			x = (io_ActiveCursorX - d2_ViewportWidth) + 0x72;
 			y = io_ActiveCursorY - 0x59;
 			if (d2_GroundplanMaskSurface && x >= 0 && x < *(int*) (d2_GroundplanMaskSurface + 4)
 				&& y >= 0 && y < *(int*) (d2_GroundplanMaskSurface + 8)) {
@@ -187,7 +186,7 @@ void __cdecl d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 								}
 							}
 						}
-						if (g_14ce8d8) {
+						if (io_LeftButtonPressed) {
 							if (!v8)
 								goto label_527db2;
 							if (v8->type.u16 != *(unsigned short*) sv_SelectedBuilding
@@ -224,7 +223,7 @@ label_527db2:
 								}
 							}
 						}
-						if (g_14ce8d8) {
+						if (io_LeftButtonPressed) {
 							if (!v8)
 								goto done;
 							if ((!sv_SelectedBuilding || (v8->type.u16 != *(unsigned short*) sv_SelectedBuilding
@@ -247,7 +246,7 @@ label_527db2:
 		}
 	}
 done:
-	g_774714 = 0;
+	d2_GroundplanDirtyFlag = 0;
 }
 unsigned char _dpad_773de8[2156];
 unsigned char _dpad_7f4cc0[401] = {

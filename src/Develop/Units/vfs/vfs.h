@@ -10,7 +10,7 @@ struct VFS_DIR;
 extern void* __cdecl vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root);
 
 /* Text bank buffer size in bytes, summed while parsing (inferred role). */
-extern int g_6b7fa4;
+extern int txt_TextBufferSize;
 
 /* Low-level Stream Functions */
 extern int __cdecl vfs_GetByte(void* stream);
@@ -82,7 +82,7 @@ int __cdecl txt_ReloadTextFile(const char* name);
 void __cdecl txt_ResetHistoryTextBanks(void);
 char* __cdecl txt_SkipLeadingSpaces(char* s);
 extern char txt_TextBanks[][0x74];
-extern char txt_TextRecords[];
+extern char txt_TextRecords[][0x50];
 void __cdecl txt_TrimTrailingSpaces(char* s);
 unsigned int __cdecl vfs_CalcCrc32(unsigned char* buf, unsigned int n);
 extern char vfs_CaseSensitive;

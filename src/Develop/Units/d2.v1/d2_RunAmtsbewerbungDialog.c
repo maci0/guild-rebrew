@@ -25,7 +25,7 @@ extern int g_14abb40;
 extern int g_14abb44;
 extern int g_14abb48;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char g_6aae98[];
+extern char str_locations_rathaus_amtsbewerbung2[];
 extern unsigned char g_slot_table[414720];
 
 int __cdecl amt_FindOfficeSlotByType(int, void*);
@@ -62,7 +62,7 @@ int __cdecl amt_SubmitOfficeApplication(char*, int);
 #define AMT_WINDOW_WIDTH (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->width)
 #else
 #define AMT_ENTITIES ((ENTITY_RECORD*)gm_EntitySlotTable)
-#define AMT_FORM g_6aae98
+#define AMT_FORM str_locations_rathaus_amtsbewerbung2
 #define AMT_BUTTON1 g_14abb40
 #define AMT_BUTTON2 g_14abb44
 #define AMT_BUTTON3 g_14abb48

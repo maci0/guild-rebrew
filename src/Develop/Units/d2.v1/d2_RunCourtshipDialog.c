@@ -34,8 +34,8 @@ extern char str_privillegien_werbung2[22];
 extern pos14_7f4c00 gm_GameTime;
 
 #if defined(REBREW_GOLD)
-#define g_6628b0 (*(float*) 0x5eb790)
-#define g_6628cc (*(float*) 0x5eb7ac)
+#define flt_3_0 (*(float*) 0x5eb790)
+#define flt_0_5 (*(float*) 0x5eb7ac)
 #define flt_0_0 (*(float*) 0x5eb788)
 #define d2_RunWerbungSelectDialog ((int (__cdecl *)(char*, int*)) 0x5c6bf0)
 #define d2_ShowModalMessageBox ((int (__cdecl *)(char*, int)) 0x521180)
@@ -165,7 +165,7 @@ int __cdecl d2_RunCourtshipDialog(int entity, int* request)
 						if (!(f > flt_0_0)) {
 							f = flt_0_0;
 						}
-						v = (f * g_6628b0 + g_6628cc);
+						v = (f * flt_3_0 + flt_0_5);
 					}
 					if (v > 0) {
 						if (v >= 3) {

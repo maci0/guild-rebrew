@@ -29,7 +29,7 @@ extern char s_6b5c60[];
 
 
 extern unsigned char* ahm_PlayerPrototypes;
-extern int g_772fe0;
+extern int ahm_RecipePrototypeCount;
 extern unsigned char* ahm_RecipePrototypes;
 
 int __cdecl ahm_FindObjektByObName(char* text);
@@ -95,21 +95,21 @@ int __cdecl ahm_LoadAlchemyDataIni(void)
 		}
 
 	GetPrivateProfileStringA(s_68df14, s_68df28, s_6b5c60, out, 0x100, path);
-	g_772fe0 = atoi(out);
-	if (g_772fe0 <= 0) {
+	ahm_RecipePrototypeCount = atoi(out);
+	if (ahm_RecipePrototypeCount <= 0) {
 		goto drop_first;
 	}
 	if (ahm_RecipePrototypes) {
 		m_FreeTracked(ahm_RecipePrototypes);
 		ahm_RecipePrototypes = 0;
 	}
-	ahm_RecipePrototypes = m_alloc(g_772fe0 * 0xc, s_68def8);
+	ahm_RecipePrototypes = m_alloc(ahm_RecipePrototypeCount * 0xc, s_68def8);
 	if (ahm_RecipePrototypes == 0) {
 		goto drop_first;
 	}
 
 	i = 0;
-	if (g_772fe0 > 0) {
+	if (ahm_RecipePrototypeCount > 0) {
 	do {
 		sprintf(app, s_68def0, i);
 		GetPrivateProfileStringA(app, s_68df78, s_68deec, out, 0x100, path);
@@ -121,7 +121,7 @@ int __cdecl ahm_LoadAlchemyDataIni(void)
 		GetPrivateProfileStringA(app, s_68dee0, s_68df4c, out, 0x100, path);
 		*(int*) (ahm_RecipePrototypes + i * 0xc) = ahm_FindObjektByObName(out);
 
-	} while (++i < g_772fe0);
+	} while (++i < ahm_RecipePrototypeCount);
 	}
 	return 1;
 drop_first:
@@ -134,7 +134,7 @@ drop_second:
 		m_FreeTracked(ahm_RecipePrototypes);
 		ahm_RecipePrototypes = 0;
 	}
-	g_772fe0 = 0;
+	ahm_RecipePrototypeCount = 0;
 	ahm_PlayerPrototypeCount = 0;
 	return 0;
 }

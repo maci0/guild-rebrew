@@ -13,9 +13,9 @@ extern unsigned long d3_LastReleaseRefCount;
 
 typedef int(__stdcall* Fn1)(void* self);
 
-extern unsigned int g_10405fc;
+extern unsigned int d3_ShadowMaxTextureSize;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern void** g_1040610[];
+extern void** d3_ShadowRenderToSurfaces[];
 
 /* ADDRESS: GOLDTL 0x00456b10 */
 /* ADDRESS: GOLDDE 0x0044c2d0 */
@@ -53,10 +53,10 @@ void __cdecl d3_ReleaseAllShadowTextures(void)
 	unsigned int i;
 	unsigned int s;
 
-	for (i = 0, s = g_104061c; s <= g_10405fc && i <= 2; i++, s += s) {
-		if (g_1040610[i] != 0) {
-			(*(int*)&d3_LastReleaseRefCount) = ((Fn1) ((void**) *g_1040610[i])[2])(g_1040610[i]);
-			g_1040610[i] = 0;
+	for (i = 0, s = d3_ShadowTextureSize; s <= d3_ShadowMaxTextureSize && i <= 2; i++, s += s) {
+		if (d3_ShadowRenderToSurfaces[i] != 0) {
+			(*(int*)&d3_LastReleaseRefCount) = ((Fn1) ((void**) *d3_ShadowRenderToSurfaces[i])[2])(d3_ShadowRenderToSurfaces[i]);
+			d3_ShadowRenderToSurfaces[i] = 0;
 		}
 	}
 }

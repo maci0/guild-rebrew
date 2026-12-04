@@ -25,7 +25,7 @@ int __cdecl sbs_FreeSampleBank(char* name)
 					*(char**) (sbs_BankManager + 0x3c) = *(char**) (e + 0x3c);
 				}
 				m_FreeTracked(e);
-				g_6b7d6c++;
+				sbs_BankCount++;
 				return r;
 			}
 			prev = e;
@@ -36,7 +36,7 @@ int __cdecl sbs_FreeSampleBank(char* name)
 		if (sbs_FreeSampleBank(e) != 0) {
 			return -1;
 		}
-		g_6b7d6c++;
+		sbs_BankCount++;
 	}
 	return ret;
 }

@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char g_7f4c00[];
+extern char gm_GameTime[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 extern int cm_PacketDeltaBase;
@@ -50,7 +50,7 @@ void __cdecl gm_HandleLoesegeld(char* action)
 	if (v3 != 0 && v4 != 0) {
 		if (v3->entity_state.c != 6 && v3->entity_state.c != 7) {
 			if (((HE_ACTION_RECORD*) action)->f_70 == 0 || ((HE_ACTION_RECORD*) action)->f_70 == 2) {
-				if (gm_CompareGameTime(action + 0x52, (char*) &g_7f4c00) > 0)
+				if (gm_CompareGameTime(action + 0x52, (char*) &gm_GameTime) > 0)
 					return;
 				((HE_ACTION_RECORD*) action)->f_70 = 2;
 			}
@@ -63,7 +63,7 @@ void __cdecl gm_HandleLoesegeld(char* action)
 			(((HE_ACTION_RECORD*) action)->f_70)++;
 			return;
 		case 1:
-			if (g_100f884 != *(int*) (*(int*) (action + 0x74) + 8))
+			if (he_ActivePromptActorId != *(int*) (*(int*) (action + 0x74) + 8))
 				return;
 			if (d2_DialogButtonAction == -1)
 				return;

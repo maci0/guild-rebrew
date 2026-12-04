@@ -27,7 +27,7 @@ void __cdecl d2_FormatCurrencyString(int value, unsigned char mode, char* dst)
 
 			itoa(scaled, digits, 10); written = -1;
 			n = strlen(digits);
-			p = ((double) (strlen(digits) - 1) * g_662a68
+			p = ((double) (strlen(digits) - 1) * flt_one_third
 				+ strlen(digits));
 			
 			
@@ -54,7 +54,7 @@ void __cdecl d2_FormatCurrencyString(int value, unsigned char mode, char* dst)
 
 		itoa(scaled, digits, 10); written = -1;
 		n = strlen(digits);
-		p = ((double) (strlen(digits) - 1) * g_662a68
+		p = ((double) (strlen(digits) - 1) * flt_one_third
 			+ (int) strlen(digits));
 		
 		

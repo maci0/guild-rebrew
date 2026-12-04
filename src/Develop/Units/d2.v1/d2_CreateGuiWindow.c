@@ -4,8 +4,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern GOLD_GUI_WINDOW g_00f8f120[];
-extern short g_005fe73c;
+#ifdef REBREW_GOLD
+extern GOLD_GUI_WINDOW d2_Windows[];
+#endif
 int __cdecl gfx_CreateSurface(int*, int);
 void __cdecl d2_ClearSurface(int);
 int __cdecl d2_AddElementToWindow(short, short, int, int);
@@ -26,14 +27,14 @@ int __cdecl d2_CreateGuiWindow(short x, short y, short width, short height, unsi
         I32(0x6ed9b4) = 1;
     }
     for (index = 0; index < 0x60; index++) {
-        if (g_00f8f120[index].active == 0) {
+        if (d2_Windows[index].active == 0) {
             break;
         }
     }
     if (index >= 0x60) {
         return -1;
     }
-    window = (char*)&g_00f8f120[index];
+    window = (char*)&d2_Windows[index];
     U16(window + 6) = y;
     U16(window + 4) = x;
     U16(window + 8) = width;
@@ -86,25 +87,25 @@ int __cdecl d2_CreateGuiWindow(short x, short y, short width, short height, unsi
         }
     }
     element = d2_AllocGuiElement();
-    g_00f8f080[element].kind = 0x40;
-    g_00f8f080[element].x = *(short*)(window + 4);
-    g_00f8f080[element].y = *(short*)(window + 6);
-    g_00f8f080[element].w = *(short*)(window + 8);
-    g_00f8f080[element].f16 = *(short*)(window + 0xa);
-    g_00f8f080[element].f08 = index + 0x400;
-    g_00f8f080[element].bild_offset = index;
-    g_00f8f080[element].f22 = *(short*)(window + 6);
-    g_00f8f080[element].f20 = *(short*)(window + 8) + *(short*)(window + 4);
-    g_00f8f080[element].f1e = *(short*)(window + 4);
-    g_00f8f080[element].f24 = *(short*)(window + 0xa) + *(short*)(window + 6);
-    g_00f8f080[element].f1c = 2;
-    g_00f8f080[element].data = window;
-    g_00f8f080[element].parent = 0;
+    d2_Controls[element].kind = 0x40;
+    d2_Controls[element].x = *(short*)(window + 4);
+    d2_Controls[element].y = *(short*)(window + 6);
+    d2_Controls[element].w = *(short*)(window + 8);
+    d2_Controls[element].f16 = *(short*)(window + 0xa);
+    d2_Controls[element].f08 = index + 0x400;
+    d2_Controls[element].bild_offset = index;
+    d2_Controls[element].f22 = *(short*)(window + 6);
+    d2_Controls[element].f20 = *(short*)(window + 8) + *(short*)(window + 4);
+    d2_Controls[element].f1e = *(short*)(window + 4);
+    d2_Controls[element].f24 = *(short*)(window + 0xa) + *(short*)(window + 6);
+    d2_Controls[element].f1c = 2;
+    d2_Controls[element].data = window;
+    d2_Controls[element].parent = 0;
     I32(window + 0x26c) = element;
     I32(window + 0x270) = 1;
     U16(window + 0x268) = 2;
     I32(window + 0x388) = -1;
-    U16(window + 0x27c) = g_005fe73c;
+    U16(window + 0x27c) = d2_DefaultFontId;
     I32(window + 0x3b8) = -1;
     I32(window + 0x3bc) = -1;
     I32(window + 0x3c0) = -1;

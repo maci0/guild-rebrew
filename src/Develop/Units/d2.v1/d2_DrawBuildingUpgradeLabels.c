@@ -3,7 +3,7 @@
 // SIZE 0xc8
 
 #include "Develop/client_types.h"
-extern s_7e46c0 g_7e46c0[32];
+extern s_7e46c0 d2_StatusTextObjectCache[32];
 
 
 void __cdecl d2_SelectFont(int);
@@ -20,7 +20,7 @@ void __cdecl d2_DrawBuildingUpgradeLabels(void)
 	char* e;
 
 	d2_SelectFont(0x54);
-	for (p = g_7e46c0; (int) p < (int) &g_7e46c0[32]; p++) {
+	for (p = d2_StatusTextObjectCache; (int) p < (int) &d2_StatusTextObjectCache[32]; p++) {
 		e = p->e;
 		if (e != 0 && (*(int*) (e + 0x1cc) != 0 || *(int*) (e + 0x218) == 0) &&
 		    d3_GetObjectScreenRect(e, r) != 0) {

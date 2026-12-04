@@ -10,10 +10,10 @@ void __cdecl gm_CollectGebaeudeUpgrades(unsigned char* e)
 
 	t = gm_GetBuildingTypeCategory(*e);
 	if (t == 3) {
-		g_7746f8 = 1;
+		d2_HudTreasuryCitySlot = 1;
 		return;
 	}
 	if (t == 5 && gm_GetBuildingCategorySlot(*e, &v)) {
-		g_7746f8 = v;
+		d2_HudTreasuryCitySlot = v;
 	}
 }

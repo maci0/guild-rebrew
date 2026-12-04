@@ -1,4 +1,4 @@
-extern int g_7e1d60[0x80];
+extern int main_PreloadedSampleBanks[0x80];
 /* Drop every entry of a second pointer table. */
 
 int __cdecl sb_UnloadSampleBank(int);
@@ -22,7 +22,7 @@ void __cdecl d3_FreeTable7e1d60(void)
 {
 	int* entry;
 
-	for (entry = (int*) &g_7e1d60; (int) entry < ((int) &g_7e1d60 + 0x200); entry++) {
+	for (entry = (int*) &main_PreloadedSampleBanks; (int) entry < ((int) &main_PreloadedSampleBanks + 0x200); entry++) {
 		if (*entry != 0) {
 			sb_ReleaseSampleBank(*entry);
 		}

@@ -1,8 +1,8 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
-extern unsigned int g_fb9084;
-extern void* g_fb9074;
+extern unsigned int d3_TextureBankCount;
+extern void* d3_TextureBank;
 
 typedef struct {
     char prefix[0x40];
@@ -107,9 +107,9 @@ void __cdecl d3_InflateObject(char* object)
                 bank->vertices[i].specular = color.u32;
             }
         }
-        mapping = m_alloc(g_fb9084 * 4, "d3:!InflateObject(mat)");
+        mapping = m_alloc(d3_TextureBankCount * 4, "d3:!InflateObject(mat)");
         fill = -1;
-        len = g_fb9084 * 4;
+        len = d3_TextureBankCount * 4;
         __asm {
             mov edi, mapping
             mov eax, fill
@@ -148,10 +148,10 @@ void __cdecl d3_InflateObject(char* object)
             if (*(int*)(face->source + 0x24) >= 0) {
                 material_index = mapping[*(int*)(face->source + 0x24)];
                 if (material_index < 0) {
-                    material_index = (D3_MATERIAL*)bank->materials[next_material++] - (D3_MATERIAL*)g_fb9074;
+                    material_index = (D3_MATERIAL*)bank->materials[next_material++] - (D3_MATERIAL*)d3_TextureBank;
                     mapping[*(int*)(face->source + 0x24)] = material_index;
                 }
-                face->material = (char*)((D3_MATERIAL*)g_fb9074 + material_index);
+                face->material = (char*)((D3_MATERIAL*)d3_TextureBank + material_index);
                 material = (D3_MATERIAL*)face->material;
                 if (material->alpha < 0xff || (material->flags & 3)) {
                     color.bgra.a = material->alpha;

@@ -17,12 +17,12 @@ int __cdecl d2_ClearAndScrollSubform(int form, int stage, int textStage)
 	int win;
 
 	d2_SetForm(form, stage);
-	w = g_f8f120[d2_CurrentWindowId].limit;
+	w = d2_Windows[d2_CurrentWindowId].limit;
 	io_AppendText("$C");
 	d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 	if (textStage != -1) {
 		win = d2_CurrentWindowId;
-		g_f8f120[d2_CurrentWindowId].limit = 0;
+		d2_Windows[d2_CurrentWindowId].limit = 0;
 		d2_SetForm(form, textStage);
 		io_AppendText("$C");
 		d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, win, 0x767);

@@ -20,7 +20,7 @@ typedef struct Rec {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int gm_GameTime;
 
-extern float g_665bf0;
+extern float flt_0_07;
 
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a, int b, int id);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);

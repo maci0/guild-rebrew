@@ -7,9 +7,9 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/cm_cutscene_packet_07.h"
-extern float g_664158;
+extern float flt_neg_0_5;
 extern int gm_QueuedCommandCount;
-extern float g_696444[];
+extern float gm_PregnancyAgeWeights[];
 
 char* __cdecl gm_LookupEntityRecordById(int);
 float __cdecl gm_RandomFloat01(void);
@@ -189,7 +189,7 @@ void __cdecl gm_UpdateEntityPregnancy(char* entity)
 				return;
 			}
 		}
-		f = (gm_RandomFloat01() + 1.0f) * g_696444[count];
+		f = (gm_RandomFloat01() + 1.0f) * gm_PregnancyAgeWeights[count];
 		cm_RequestChangeFloat(*(unsigned int*) (entity + 4), 0x7c, f);
 		gm_QueuedCommandCount++;
 		return;

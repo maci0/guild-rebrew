@@ -1,18 +1,18 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-extern float g_1042ce4;
-extern float g_1042a14;
-extern float g_1042588;
-extern float g_104328c;
-extern char g_6b8060;
-extern float g_10529d0;
+extern float d3_FogStart;
+extern float d3_FogEnd;
+extern float d3_FogInvRange;
+extern float d3_FogStartSquared;
+extern char d3_FogEnabled;
+extern float d3_FogCutoffZ;
 extern float d3_ViewportZFar;
-extern float g_1042a24;
-extern float g_1042a28;
-extern float g_1043288;
-extern float g_10529c4;
-extern float g_10529d4;
-extern float g_10529d8;
+extern float d3_ViewportScreenHeight;
+extern float d3_ViewportScreenWidth;
+extern float d3_ViewportY;
+extern float d3_ViewportX;
+extern float d3_ViewportHeightF;
+extern float d3_ViewportWidthF;
 
 void __cdecl d3_SetViewport(float, float, float, float, float, float, float, float, float);
 void __cdecl d3_InvalidateSceneRenderCache(unsigned char);
@@ -20,8 +20,8 @@ void __cdecl d3_InvalidateSceneRenderCache(unsigned char);
 typedef long (__stdcall* FloatRenderStateFn)(D3D_DEVICE_VIEW*, int, float);
 
 
-extern float g_10425fc;
-extern float g_104329c;
+extern float d3_SceneFogStart;
+extern float d3_SceneFogEnd;
 
 void __cdecl d3_SetViewport(float, float, float, float, float, float, float, float, float);
 
@@ -32,21 +32,21 @@ void __cdecl d3_SetFogRange(float a, float b)
 {
 	float lim;
 
-	if (g_1042ce4 == a && g_1042a14 == b) {
+	if (d3_FogStart == a && d3_FogEnd == b) {
 		return;
 	}
-	g_1042588 = 255.0f / (b - a);
-	g_1042ce4 = a;
-	g_1042a14 = b;
-	g_104328c = a * a;
-	if (g_6b8060 != 0) {
-		lim = g_10529d0;
+	d3_FogInvRange = 255.0f / (b - a);
+	d3_FogStart = a;
+	d3_FogEnd = b;
+	d3_FogStartSquared = a * a;
+	if (d3_FogEnabled != 0) {
+		lim = d3_FogCutoffZ;
 	} else {
-		g_10529d0 = d3_ViewportZFar;
+		d3_FogCutoffZ = d3_ViewportZFar;
 		lim = d3_ViewportZFar;
 	}
 	if (b < lim) {
-		d3_SetViewport(g_10529d8, g_10529d4, g_10529c4, g_1043288, d3_ViewportZNear, b, d3_ProjectionDist, g_1042a28, g_1042a24);
+		d3_SetViewport(d3_ViewportWidthF, d3_ViewportHeightF, d3_ViewportX, d3_ViewportY, d3_ViewportZNear, b, d3_ProjectionDist, d3_ViewportScreenWidth, d3_ViewportScreenHeight);
 	}
 	d3_InvalidateSceneRenderCache(0);
 }
@@ -60,18 +60,18 @@ void __cdecl d3_SetFog(float fog_start, float fog_end, int fog_color)
 	if (fog_start < fog_end) {
 		on = 1;
 		d3_SetFogRange(fog_start, fog_end);
-		g_10425fc = fog_start;
-		g_104329c = fog_end;
-		((FloatRenderStateFn) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState)((d3_Direct3DDevice8), 0x24, g_1042ce4);
-		((FloatRenderStateFn) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState)((d3_Direct3DDevice8), 0x25, g_1042a14);
+		d3_SceneFogStart = fog_start;
+		d3_SceneFogEnd = fog_end;
+		((FloatRenderStateFn) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState)((d3_Direct3DDevice8), 0x24, d3_FogStart);
+		((FloatRenderStateFn) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->SetRenderState)((d3_Direct3DDevice8), 0x25, d3_FogEnd);
 	} else {
 		on = 0;
-		if (g_6b8060 != 0) {
-			d3_SetViewport(g_10529d8, g_10529d4, g_10529c4, g_1043288, d3_ViewportZNear, g_10529d0, d3_ProjectionDist, g_1042a28, g_1042a24);
+		if (d3_FogEnabled != 0) {
+			d3_SetViewport(d3_ViewportWidthF, d3_ViewportHeightF, d3_ViewportX, d3_ViewportY, d3_ViewportZNear, d3_FogCutoffZ, d3_ProjectionDist, d3_ViewportScreenWidth, d3_ViewportScreenHeight);
 		}
-		g_10425fc = fog_start;
-		g_104329c = fog_end;
+		d3_SceneFogStart = fog_start;
+		d3_SceneFogEnd = fog_end;
 	}
-	g_6b8060 = on;
+	d3_FogEnabled = on;
 	d3_FogColor = fog_color;
 }

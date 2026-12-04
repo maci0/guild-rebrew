@@ -20,6 +20,6 @@ void __cdecl cm_RecycleCommandQueueNode(char* node)
 		*(char**) (next + 0x91) = *(char**) (node + 0x91);
 	}
 	*(char**) (node + 0x91) = 0;
-	*(char**) (node + 0x95) = g_aed200;
-	g_aed200 = node;
+	*(char**) (node + 0x95) = cm_CommandQueueFreeHead;
+	cm_CommandQueueFreeHead = node;
 }

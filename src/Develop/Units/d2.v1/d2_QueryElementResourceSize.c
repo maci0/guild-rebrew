@@ -12,7 +12,7 @@ int __cdecl d2_QueryElementResourceSize(int id, int* out, int* out2)
 	unsigned short w;
 
 	if (id != -1) {
-		rec = (char*) &g_00f8f080[id];
+		rec = (char*) &d2_Controls[id];
 		kind = *(int*) (rec + 0x18);
 		if (kind == 1 || kind == 8 || kind == 5) {
 			font = (char*) d2_GetResourceData(*(int*) (rec + 8));

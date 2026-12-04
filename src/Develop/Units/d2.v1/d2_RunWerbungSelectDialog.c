@@ -73,7 +73,7 @@ int __cdecl d2_RunWerbungSelectDialog(char* a0)
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		else if (d2_DialogButtonAction != -1 && g_14ce8d8 != 0) {
+		else if (d2_DialogButtonAction != -1 && io_LeftButtonPressed != 0) {
 			for (i = 0; i < count; i++) {
 				if (items[i].btn == d2_CurrentElementId) {
 					d2_SetGroupVisibility(dlg, 0);

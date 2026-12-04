@@ -1,8 +1,8 @@
 #include "octree.h"
 
-extern COLOR_OCTREE_NODE* g_6b6f20[6];
-extern OctRef* g_6b6f40;
-extern unsigned int g_6b6f38;
+extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
+extern OctRef* d3_OctreeHeap;
+extern unsigned int d3_OctreeHeapSize;
 
 void __cdecl d3_SiftDownOctreeHeap();
 
@@ -15,26 +15,26 @@ void __cdecl d3_ReduceOctreeColors(unsigned int limit)
 	unsigned int idx;
 	unsigned int i8;
 
-	if (g_6b6f38 <= limit) {
+	if (d3_OctreeHeapSize <= limit) {
 		return;
 	}
 	do {
-		lvl = g_6b6f40[1].lvl;
+		lvl = d3_OctreeHeap[1].lvl;
 		lvl1 = (lvl - 1);
-		idx = g_6b6f40[1].idx;
+		idx = d3_OctreeHeap[1].idx;
 		i8 = idx >> 3;
-		if (g_6b6f20[lvl1][i8].count != 0) {
-			g_6b6f40[1] = g_6b6f40[g_6b6f38];
-			g_6b6f38--;
+		if (d3_OctreeLevels[lvl1][i8].count != 0) {
+			d3_OctreeHeap[1] = d3_OctreeHeap[d3_OctreeHeapSize];
+			d3_OctreeHeapSize--;
 		} else {
-			g_6b6f40[1].lvl = lvl1;
-			g_6b6f40[1].idx = (idx >> 3);
+			d3_OctreeHeap[1].lvl = lvl1;
+			d3_OctreeHeap[1].idx = (idx >> 3);
 		}
-		g_6b6f20[lvl1][i8].count += g_6b6f20[lvl][idx].count;
-		g_6b6f20[lvl1][i8].r += g_6b6f20[lvl][idx].r;
-		g_6b6f20[lvl1][i8].g += g_6b6f20[lvl][idx].g;
-		g_6b6f20[lvl1][i8].b += g_6b6f20[lvl][idx].b;
-		g_6b6f20[lvl1][i8].mask &= ~(1 << (idx & 7));
+		d3_OctreeLevels[lvl1][i8].count += d3_OctreeLevels[lvl][idx].count;
+		d3_OctreeLevels[lvl1][i8].r += d3_OctreeLevels[lvl][idx].r;
+		d3_OctreeLevels[lvl1][i8].g += d3_OctreeLevels[lvl][idx].g;
+		d3_OctreeLevels[lvl1][i8].b += d3_OctreeLevels[lvl][idx].b;
+		d3_OctreeLevels[lvl1][i8].mask &= ~(1 << (idx & 7));
 		d3_SiftDownOctreeHeap(1);
-	} while (g_6b6f38 > limit);
+	} while (d3_OctreeHeapSize > limit);
 }

@@ -6,7 +6,7 @@
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 extern int ai_ArmorGoodsIds[];
 extern int ai_WeaponGoodsIds[];
-extern int g_86805c;
+extern int gm_ItemSupplierCount;
 
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(void* id, int a, int b, int c);
 
@@ -108,9 +108,9 @@ void __cdecl ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, 
 			if (ai_ResourceRequests[i].requested != 0) {
 				gm_CollectItemSuppliers(ai_ResourceRequests[i].goods_id);
 				found = 0;
-				for (k = 0; !found && k < g_86805c; k++) {
-					if (g_868c40[k].unk_08 != 0 && g_868c40[k].limit >= 1) {
-						ai_ResourceRequests[i].supplier = g_868c40[k].entity;
+				for (k = 0; !found && k < gm_ItemSupplierCount; k++) {
+					if (ai_SupplyCandidates[k].unk_08 != 0 && ai_SupplyCandidates[k].limit >= 1) {
+						ai_ResourceRequests[i].supplier = ai_SupplyCandidates[k].entity;
 					}
 				}
 			}

@@ -3,7 +3,7 @@
 
 extern int* d2_TutorialState;
 extern volatile int gm_GameTicks;
-extern float g_665f10;
+extern float flt_400_0;
 
 void __cdecl d2_OpenTutorialProgress(void);
 void __cdecl d2_CloseTutorialProgress(void);
@@ -24,7 +24,7 @@ void __cdecl d2_UpdateTutorialProgress(void)
 		}
 		el = MIN(ELAPSED(d2_TutorialState[3]), *(unsigned int*) (d2_TutorialState[6] + 0x44));
 		dur = *(unsigned int*) (d2_TutorialState[6] + 0x44);
-		d2_SetElementValue(d2_TutorialState[27], 0, 0x190, (int) ((float) (int) (dur - el) / dur * g_665f10), 1);
+		d2_SetElementValue(d2_TutorialState[27], 0, 0x190, (int) ((float) (int) (dur - el) / dur * flt_400_0), 1);
 	}
 	else {
 		d2_CloseTutorialProgress();

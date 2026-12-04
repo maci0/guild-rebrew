@@ -4,8 +4,12 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/Error/error_message.h"
 
-extern GOLD_GUI_WINDOW g_00f8f120[];
+#ifdef REBREW_GOLD
+extern GOLD_GUI_WINDOW d2_Windows[];
+#endif
+#ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
+#endif
 extern char s_67d420[];
 
 void __cdecl d2_ReorderControlInWindow(int, char*);
@@ -20,7 +24,7 @@ int __cdecl d2_AddElementToWindow(short x, short y, int image, int window)
     int index;
     int height;
 
-    owner = &g_00f8f120[window];
+    owner = &d2_Windows[window];
     window = 0;
     if (!owner->active) return -1;
     if (owner->count >= 0x180) {
@@ -33,17 +37,17 @@ int __cdecl d2_AddElementToWindow(short x, short y, int image, int window)
     index = owner->list[owner->count];
     if (index != -1) {
         d2_ReorderControlInWindow(index, (char*) owner);
-        g_00f8f080[index].parent = (void*) owner;
-        g_00f8f080[index].f22 = 0;
-        g_00f8f080[index].f24 = g_00fb9070;
-        g_00f8f080[index].f1e = 0;
-        g_00f8f080[index].f20 = g_00fb9072;
-        g_00f8f080[index].f40 = g_00f8f080[owner->id].f40;
-        *(int*) ((char*) &g_00f8f080[index] + 0x38) =
-            *(int*) ((char*) &g_00f8f080[owner->id] + 0x38);
+        d2_Controls[index].parent = (void*) owner;
+        d2_Controls[index].f22 = 0;
+        d2_Controls[index].f24 = d2_ScreenHeight;
+        d2_Controls[index].f1e = 0;
+        d2_Controls[index].f20 = d2_ViewportWidth;
+        d2_Controls[index].f40 = d2_Controls[owner->id].f40;
+        *(int*) ((char*) &d2_Controls[index] + 0x38) =
+            *(int*) ((char*) &d2_Controls[owner->id] + 0x38);
         ++owner->count;
         d2_GetWindowBorderSize(owner, &window, &image);
-        height = g_00f8f080[index].f16;
+        height = d2_Controls[index].f16;
         if (y + height > *(int*) ((char*) owner + 0x244)) {
             *(int*) ((char*) owner + 0x244) = y + window * 2 + height;
         }

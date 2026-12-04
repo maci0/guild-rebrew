@@ -1,5 +1,5 @@
-extern char g_6629c8[];
-extern double g_6628f0;
+extern char dbl_1_0_alt[];
+extern double dbl_0_2;
 #include <stdio.h>
 #include "Units/Error/error.h"
 #include "game_structs.h"
@@ -249,12 +249,12 @@ int __cdecl cm_RequestAllocSpieler(char, int, int, short, int, char, char, char)
 #endif
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-extern int g_9a9620[10];
+extern int amt_RoleCountsByLevel[10];
 extern Rec18_68da68 g_9a9228[];
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern char g_67f0ac[];
-extern char g_68de2c[];
+extern char str_sgebaeude_s_ogr[];
+extern char str_amt_calc_zuenfte_could_not_find_a_free_place[];
 
 
 
@@ -2785,19 +2785,19 @@ int* __cdecl amt_CountRolesByLevel(void)
 	int p;
 	unsigned char state;
 
-	memset(g_9a9620, 0, sizeof(g_9a9620));
+	memset(amt_RoleCountsByLevel, 0, sizeof(amt_RoleCountsByLevel));
 	for (p = (int) (gm_EntitySlotTable + 0x167); p < (int) (gm_EntitySlotTable + 0x167 + 0x65400); p += 0x21c) {
 		state = *(unsigned char*) (p - 0x165);
 		if (state >= 2 && state <= 7) {
 			if (*(unsigned char*) p == 0) {
-				g_9a9620[0]++;
+				amt_RoleCountsByLevel[0]++;
 			} else {
 				amt_GetRoleTemplate(*(unsigned char*) p, (OFFICE_ROLE_TEMPLATE*) &tmpl);
-				g_9a9620[tmpl.type]++;
+				amt_RoleCountsByLevel[tmpl.type]++;
 			}
 		}
 	}
-	return g_9a9620;
+	return amt_RoleCountsByLevel;
 }
 #endif
 
@@ -3759,11 +3759,11 @@ extern char* g_entity_type_table;
 #else
 #define GUILD_ENTITY_BASE ((int)gm_EntitySlotTable)
 #define GUILD_BUILDING_PROTOS lpGebaeudePROT
-#define GUILD_PREFIX_DWORD g_6798d4
-#define GUILD_ASSET_FORMAT g_67f0ac
-#define GUILD_ASSET_ROOT g_7e1ae0
+#define GUILD_PREFIX_DWORD str_gb_prefix
+#define GUILD_ASSET_FORMAT str_sgebaeude_s_ogr
+#define GUILD_ASSET_ROOT d3_GroupsPath
 #define GUILD_DATE_DWORD gm_GameTime.a
-#define GUILD_NO_PLOT g_68de2c
+#define GUILD_NO_PLOT str_amt_calc_zuenfte_could_not_find_a_free_place
 #define GUILD_OFFICE_START ((char*)amt_OfficeSlots + 0x360)
 #define GUILD_OFFICE_END ((int)amt_OfficeSlots)
 #endif
@@ -4438,7 +4438,7 @@ found:
 	if (packet[2] == 1) {
 		scale = (float) (gm_RandomFloat01() + flt_1_0) * t * 0.4f + 1.2f;
 	} else {
-		scale = *(double*) &g_6629c8 -
+		scale = *(double*) &dbl_1_0_alt -
 			((float) (gm_RandomFloat01() + flt_1_0) * t * 0.3f + 0.2);
 	}
 

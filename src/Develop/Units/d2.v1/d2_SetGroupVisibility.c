@@ -33,7 +33,9 @@ typedef struct Slot {
 // SIZE 0x2f4
 
 #include "Develop/client_types.h"
+#ifndef REBREW_GOLD
 extern D2_FORM_RECORD d2_Forms[];
+#endif
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLDTL 0x00471a30 */

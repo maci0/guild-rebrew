@@ -1,7 +1,7 @@
 
 
 
-extern unsigned int g_aed208;
+extern unsigned int cm_AttributePacketBytes;
 extern unsigned char g_aed224;
 extern char g_aed225[];
 
@@ -16,12 +16,12 @@ int __cdecl cm_AppendCommandSyncField(unsigned char type, unsigned char count, s
 	if (type != 1 && type != 2 && type != 4)
 		return 1;
 	size = type * count;
-	n = size + g_aed208 + 4;
+	n = size + cm_AttributePacketBytes + 4;
 	if (n >= 0x77)
 		return 1;
-	p = g_aed225 + g_aed208;
+	p = g_aed225 + cm_AttributePacketBytes;
 	g_aed224++;
-	g_aed208 = n;
+	cm_AttributePacketBytes = n;
 	*p++ = type;
 	*p++ = count;
 	*(short*) p = id;

@@ -72,7 +72,7 @@ void __cdecl d2_EnterGebaeudeInterior(unsigned char* building)
 		*&d2_InsideBuildingActive = 0;
 		return;
 	}
-	g_774658 = g_774650 + 1;
+	main_BaseFrameLoopDepth = main_FrameLoopDepth + 1;
 	building = (unsigned char*) *&d3_CurrentContextIndex;
 	*(int*) INTERIOR_RESET_ADDRESS = 0;
 	sv_ResetSelectionState();
@@ -100,12 +100,12 @@ void __cdecl d2_EnterGebaeudeInterior(unsigned char* building)
 		}
 		*(int*) &d2_InteriorBuilding = (int) buildingPtr;
 		*&evt_ActiveContextId = *(int*) (buildingPtr + 1);
-		g_67530c = *(int*) (buildingPtr + 1);
+		ch_RenderSceneId = *(int*) (buildingPtr + 1);
 		p = (unsigned char*) gm_QueryEntities(*(int*) (buildingPtr + 0x5d), 2, 6, 0, 0xfd);
 		if (p == 0) {
 			p = (unsigned char*) gm_QueryEntities(*(int*) (buildingPtr + 0x5d), 2, 6, 4, 2);
 		}
-		g_675310 = *(int*) (p + 2);
+		ch_RenderSectorId = *(int*) (p + 2);
 		d3_SelectSceneContext(n, 0);
 		d3_InitUniverse(3);
 		if (*&d3_CurrentFloor != 0) {
@@ -222,8 +222,8 @@ void __cdecl d2_EnterGebaeudeInterior(unsigned char* building)
 	*&d2_SelectedPerson = 0;
 	*(int*) &d2_InteriorBuilding = 0;
 	*&evt_ActiveContextId = 0;
-	g_67530c = -1;
-	g_675310 = -1;
+	ch_RenderSceneId = -1;
+	ch_RenderSectorId = -1;
 	d3_ResetWorldSceneState();
 	*(int*) &d3_SavedCameraPos = s0;
 	*(int*) &d3_SavedCameraPosY = s1;

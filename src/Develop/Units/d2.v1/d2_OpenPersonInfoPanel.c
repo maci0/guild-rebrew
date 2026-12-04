@@ -13,15 +13,19 @@ typedef struct {
 	char* owner;
 } Ctl;
 
-extern int g_6a25d8;
-extern int g_1040494;
+extern int d2_PersonPanelPortraitId;
+#ifndef REBREW_GOLD
+extern int d2_ViewportWidth;
+#endif
 extern int g_14b5f10;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/client_types.h"
 
+#ifndef REBREW_GOLD
 extern char* d2_Controls;
-extern char g_6a2fc8[];
-extern char g_6a2e8c[];
+#endif
+extern char str_panel_infopanel_personen[];
+extern char str_s_i_pct[];
 
 int __cdecl d2_LoadForm(int a, int b, char* s);
 void __cdecl d2_SetForm(int h, int mode);
@@ -56,12 +60,12 @@ void __cdecl d2_OpenPersonInfoPanel(char* e)
 	int x;
 	int v;
 
-	if (g_6a25b8 != -1) {
+	if (d2_InfoPanelFormId != -1) {
 		return;
 	}
-	g_6a25b8 = d2_LoadForm(g_1040494 - 0x68, 0x106, g_6a2fc8);
-	d2_SetForm(g_6a25b8, 1);
-	if (e != 0 && g_7746f0 < 2) {
+	d2_InfoPanelFormId = d2_LoadForm(d2_ViewportWidth - 0x68, 0x106, str_panel_infopanel_personen);
+	d2_SetForm(d2_InfoPanelFormId, 1);
+	if (e != 0 && sv_SelectedPersonCount < 2) {
 		rel = gm_GetEntityRelation(gm_LocalPlayerSlot, *(unsigned short*) e);
 		kind = 0;
 		if (*(unsigned char*) (e + 0x165) != 0) {
@@ -69,8 +73,8 @@ void __cdecl d2_OpenPersonInfoPanel(char* e)
 		}
 		pct = (gm_GetEntityHealthRatio(e) * 100.0);
 		io_FormatEntityNameMarkup(*(unsigned short*) e, 1, 4, buf);
-		io_AppendText(g_6a2e8c, buf, pct);
-		d2_SetForm(g_6a25b8, 0);
+		io_AppendText(str_s_i_pct, buf, pct);
+		d2_SetForm(d2_InfoPanelFormId, 0);
 		x = (((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width - 0x30) >> 1;
 		d2_CurrentValueBar = d2_AddWindowValueGauge(0x18, 0x6c, 0x30, 0, 0x64, 0x75, 0x442, d2_CurrentWindowId);
 		d2_SetElementValue(d2_CurrentValueBar, -0x7f, 0x7f, rel);
@@ -86,15 +90,15 @@ void __cdecl d2_OpenPersonInfoPanel(char* e)
 		}
 	}
 	else {
-		sprintf(buf, "%i %s", g_7746f0, g_14b5f10);
+		sprintf(buf, "%i %s", sv_SelectedPersonCount, g_14b5f10);
 		io_AppendText(buf);
 	}
-	d2_SetForm(g_6a25b8, 0);
+	d2_SetForm(d2_InfoPanelFormId, 0);
 	x = (((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width - 0x30) >> 1;
 	if (e != 0) {
-		g_6a25d8 = d2_AddElementToWindow(x, 0x38, *(int*) (e + 0x18c), d2_CurrentWindowId);
-		(*(char**)&((D2_CONTROL_TL*)d2_Controls)[g_6a25d8].associated_object) = e;
-		(*&((D2_CONTROL_TL*)d2_Controls)[g_6a25d8].value_05c) = 1;
+		d2_PersonPanelPortraitId = d2_AddElementToWindow(x, 0x38, *(int*) (e + 0x18c), d2_CurrentWindowId);
+		(*(char**)&((D2_CONTROL_TL*)d2_Controls)[d2_PersonPanelPortraitId].associated_object) = e;
+		(*&((D2_CONTROL_TL*)d2_Controls)[d2_PersonPanelPortraitId].value_05c) = 1;
 	}
 	else {
 		d2_AddElementToWindow(x, 0x38, 0x521, d2_CurrentWindowId);

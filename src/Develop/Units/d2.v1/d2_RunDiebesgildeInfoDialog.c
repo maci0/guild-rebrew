@@ -20,8 +20,8 @@ extern D2_RADIO_GROUP g_102cbc4[8];
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char g_6ab1e4[];
-extern char g_6811b0[];
+extern char str_locations_diebesgilde_diebesgilde_informationen[];
+extern char str_dollar_C[];
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -44,16 +44,16 @@ void __cdecl d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define GUILD_FORM ((char*) 0x62c0a4)
-#define GUILD_CLEAR g_6811b0
+#define GUILD_CLEAR str_dollar_C
 #define GUILD_WINDOW d2_CurrentWindowId
 #define GUILD_CHILD d2_GetWindowChildByIndex
-#define GUILD_CONTROL(i) (((D2_CONTROL_GOLD*) g_00f8f080)[i])
+#define GUILD_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
 #define GUILD_OBJECT(i) (*(unsigned char**) GUILD_CONTROL(i).unknown_2e8)
 #define GUILD_SHOWN(i) GUILD_CONTROL(i).value_028
 #define GUILD_ACTIVE(i) GUILD_CONTROL(i).value_02c
 #define GUILD_SELECTION(i) (((D2_RADIO_GROUP*) 0xfa5aa4)[i].sel)
 #else
-#define GUILD_FORM g_6ab1e4
+#define GUILD_FORM str_locations_diebesgilde_diebesgilde_informationen
 #define GUILD_CLEAR str_dollar_C
 #define GUILD_WINDOW d2_CurrentWindowId
 #define GUILD_CHILD d2_GetFormWindow

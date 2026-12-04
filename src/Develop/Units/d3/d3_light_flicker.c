@@ -1,6 +1,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern char gm_GameTicks[];
-extern float g_662a18;
+extern float flt_inv_32767;
 #include <stdlib.h>
 
 typedef struct D3_FLICKER_ANIM {
@@ -56,12 +56,12 @@ void __cdecl d3_UpdateLightFlicker(D3_FLICKER_OBJ* o)
 		}
 		s = (o->base * a->scale / m);
 		if (a->start == 0) {
-			f = rand() * *&g_662a18 * s;
+			f = rand() * *&flt_inv_32767 * s;
 			o->prev = f + f - s + 1.0f;
 		} else {
 			o->prev = o->next;
 		}
-		f = rand() * *&g_662a18 * s;
+		f = rand() * *&flt_inv_32767 * s;
 		o->next = f + f - s + 1.0f;
 		o->anim->start = now;
 		t = 0;

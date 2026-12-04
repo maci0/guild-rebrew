@@ -2,9 +2,9 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* g_774a68;
+extern char* d2_CityScrollMapObjects;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_6ab3e0;
+extern float flt_5_33;
 extern char* tp_ch_PathGrid;
 extern char* d2_CurrentWindow;
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, ...);
@@ -52,10 +52,10 @@ char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
 #define CITY_TOWNS ((char*) 0x7e3f40)
 #define CITY_ENTITY(i) ((ENTITY_RECORD*) (0x770b80 + (i) * 0x21c))
 #define CITY_KIND(i) (((ENTITY_SLOT*) CITY_ENTITY(i))->grade.u8)
-#define CITY_WINDOW(i) ((char*) &g_f8f120[i])
+#define CITY_WINDOW(i) ((char*) &d2_Windows[i])
 #define g_cur_dir (*(int*) 0x6ed938)
 #define g_cur_building (*(char**) 0x6ed980)
-#define CITY_CONTROL(i) (((D2_CONTROL_GOLD*) g_00f8f080)[i])
+#define CITY_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
 #define CITY_VISIBLE(i) CITY_CONTROL(i).value_04c
 #define CITY_FLAGS(i) CITY_CONTROL(i).flags_1c0
 #define CITY_MODE(i) (*(int*) &CITY_CONTROL(i).payload[0x140])
@@ -93,7 +93,7 @@ char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
 #define CITY_BASE_X 0x86834c
 #define CITY_BASE_Y 0x868350
 #endif
-#define CITY_SCALE g_6ab3e0
+#define CITY_SCALE flt_5_33
 #define CITY_TOWNS gm_TownTable
 #define CITY_ENTITY(i) (&((ENTITY_RECORD*)gm_EntitySlotTable)[i])
 #define CITY_KIND(i) gm_SlotTableKindView[i].kind
@@ -119,12 +119,12 @@ char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
 #define CITY_CONTEXT d3_CurrentContextIndex
 #define CITY_AMBUSH g_AmbushLocationNames[0]
 #define CITY_AMBUSH_END ((char*) (g_AmbushLocationNames + 8))
-#define CITY_OBJECTS g_774a68
+#define CITY_OBJECTS d2_CityScrollMapObjects
 #define CITY_VISITED d2_VisitedBuilding
 #define CITY_INTERIOR d2_InteriorBuilding
 #define CITY_CAMERA d3_ActiveCamera
-#define CITY_MAP_WIDTH g_778d24
-#define CITY_MAP_HEIGHT g_778d20
+#define CITY_MAP_WIDTH d2_CityMapWidth
+#define CITY_MAP_HEIGHT d2_CityMapHeight
 #define CITY_SAMPLE d3sm_3D2SuperMap
 #define CITY_POSITION d2_PositionControl
 #define CITY_FORMAT d2_FormatPriceText

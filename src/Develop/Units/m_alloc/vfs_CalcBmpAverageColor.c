@@ -1,6 +1,6 @@
 
 
-extern char g_67515c[];
+extern char str_bmp_GetColor_data[];
 char __cdecl vfs_ReadBmpInfo(const char* name, int* width, int* height, int* bpp);
 char __cdecl vfs_LoadBmpBuffer(const char* name, unsigned char* pixels, unsigned char* pal, int flags);
 unsigned char* __cdecl m_alloc(int size, char* tag);
@@ -34,7 +34,7 @@ char __cdecl vfs_CalcBmpAverageColor(const char* name, unsigned char* out)
 	else {
 		return 0;
 	}
-	pix = m_alloc(n, g_67515c);
+	pix = m_alloc(n, str_bmp_GetColor_data);
 	if (vfs_LoadBmpBuffer(name, pix, pal, 7)) {
 		{
 			int len;

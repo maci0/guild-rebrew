@@ -38,19 +38,20 @@ typedef struct {
 	char pad189[0x21c - 0x189];
 } Obj;
 
-extern int g_623864;
-extern int g_623868;
-extern char g_6f2368;
-extern char g_6f2f94;
-extern short g_fb9072;
-extern char g_624144[];
-extern char g_624158[];
-extern int g_6ed938;
+extern int d2_PlayerBarFormId;
+extern int d2_InfoPanelFormId;
+extern char d2_PlayerBarEntityFilterMode;
+extern char main_ResolutionIndex;
+extern char str_Misc_PlayerBar_1[];
+extern char str_Misc_PlayerBar[];
+extern int d2_CurrentWindowId;
 #include "Develop/client_types.h"
 extern Slot_f8f110 g_f8f110[];
-extern char* g_f8f080;
-extern Row g_75f280[32];
-extern Obj g_770b80[];
+#ifndef REBREW_GOLD
+extern char* d2_Controls;
+#endif
+extern Row d2_PlayerBarWorkerSlots[32];
+extern Obj gm_EntitySlotTable[];
 
 int __cdecl d2_LoadForm(short a, int b, char* s);
 void __cdecl d2_SetForm(int h, int mode);
@@ -63,46 +64,46 @@ void __cdecl d2_OpenPlayerBar(int unused, char arg)
 	int id;
 	int i;
 
-	if (g_623864 == -1) {
-		g_6f2368 = arg;
-		if (g_6f2f94 == 0) {
-			g_623864 = d2_LoadForm((g_fb9072 - 0x68), 0x106, g_624158);
+	if (d2_PlayerBarFormId == -1) {
+		d2_PlayerBarEntityFilterMode = arg;
+		if (main_ResolutionIndex == 0) {
+			d2_PlayerBarFormId = d2_LoadForm((d2_ViewportWidth - 0x68), 0x106, str_Misc_PlayerBar);
 		} else {
-			g_623864 = d2_LoadForm((g_fb9072 - 0x68), 0x106, g_624144);
+			d2_PlayerBarFormId = d2_LoadForm((d2_ViewportWidth - 0x68), 0x106, str_Misc_PlayerBar_1);
 		}
-		d2_SetForm(g_623864, 1);
-		owner = g_6ed938;
-		d2_SetForm(g_623864, 2);
-		id = d2_GetWindowListItem(g_623864, 2, 0);
-		((Ent*)g_f8f080)[id].f1d0 = 3;
-		((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[g_6ed938].child[0] = id;
-		((Ent*)g_f8f080)[id].owner = owner;
-		id = d2_GetWindowListItem(g_623864, 2, 1);
-		((Ent*)g_f8f080)[id].f1d0 = 3;
-		((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[g_6ed938].child[1] = id;
-		((Ent*)g_f8f080)[id].owner = owner;
+		d2_SetForm(d2_PlayerBarFormId, 1);
+		owner = d2_CurrentWindowId;
+		d2_SetForm(d2_PlayerBarFormId, 2);
+		id = d2_GetWindowListItem(d2_PlayerBarFormId, 2, 0);
+		((Ent*)d2_Controls)[id].f1d0 = 3;
+		((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[d2_CurrentWindowId].child[0] = id;
+		((Ent*)d2_Controls)[id].owner = owner;
+		id = d2_GetWindowListItem(d2_PlayerBarFormId, 2, 1);
+		((Ent*)d2_Controls)[id].f1d0 = 3;
+		((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[d2_CurrentWindowId].child[1] = id;
+		((Ent*)d2_Controls)[id].owner = owner;
 		((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[owner].step = 0x4e;
-		if (g_623864 != -1) {
-			if (g_623868 != -1) {
-				d2_SetFormVisibility(g_623868, 0);
+		if (d2_PlayerBarFormId != -1) {
+			if (d2_InfoPanelFormId != -1) {
+				d2_SetFormVisibility(d2_InfoPanelFormId, 0);
 			}
-			d2_SetForm(g_623864, 1);
+			d2_SetForm(d2_PlayerBarFormId, 1);
 			for (i = 0; i < 32; i++) {
-				g_75f280[i].a = -1;
-				g_75f280[i].b = -1;
-				g_75f280[i].c = -1;
-				g_75f280[i].d = 0xffff;
-				g_75f280[i].e = -1;
-				g_75f280[i].f = -1;
-				g_75f280[i].g = 0;
+				d2_PlayerBarWorkerSlots[i].a = -1;
+				d2_PlayerBarWorkerSlots[i].b = -1;
+				d2_PlayerBarWorkerSlots[i].c = -1;
+				d2_PlayerBarWorkerSlots[i].d = 0xffff;
+				d2_PlayerBarWorkerSlots[i].e = -1;
+				d2_PlayerBarWorkerSlots[i].f = -1;
+				d2_PlayerBarWorkerSlots[i].g = 0;
 			}
-			d2_SetForm(g_623864, 2);
-			id = d2_AddWindowImage(0x11, 4, 0x51d, g_6ed938, -2);
-			((Ent*)g_f8f080)[id].f5c = 1;
-			((Ent*)g_f8f080)[id].f1d0 = 3;
+			d2_SetForm(d2_PlayerBarFormId, 2);
+			id = d2_AddWindowImage(0x11, 4, 0x51d, d2_CurrentWindowId, -2);
+			((Ent*)d2_Controls)[id].f5c = 1;
+			((Ent*)d2_Controls)[id].f1d0 = 3;
 			for (i = 0; i < 768; i++) {
-				if (g_770b80[i].marked != 0 && g_770b80[i].group != 0) {
-					g_770b80[i].marked = 0;
+				if (gm_EntitySlotTable[i].marked != 0 && gm_EntitySlotTable[i].group != 0) {
+					gm_EntitySlotTable[i].marked = 0;
 				}
 			}
 		}

@@ -25,7 +25,7 @@ int __cdecl d2_CollectHighFavorEntities(char* sourceRecord, int n, char* results
 			if (h != sourceRecord && *(unsigned short*) h != 0xffff
 			    && *(unsigned char*) (h + 2) >= 2 && *(unsigned char*) (h + 2) <= 7) {
 				d = gm_CalcEntityFavor(*(unsigned short*) sourceRecord, *(unsigned short*) h, 1);
-				if (d >= g_66291c && *(int*) (h + 0x210) != *(int*) (sourceRecord + 4)) {
+				if (d >= flt_75_0 && *(int*) (h + 0x210) != *(int*) (sourceRecord + 4)) {
 					count++;
 				}
 			}
@@ -39,7 +39,7 @@ int __cdecl d2_CollectHighFavorEntities(char* sourceRecord, int n, char* results
 		if (h != sourceRecord && *(unsigned short*) h != 0xffff
 		    && *(unsigned char*) (h + 2) >= 2 && *(unsigned char*) (h + 2) <= 7) {
 			d = gm_CalcEntityFavor(*(unsigned short*) sourceRecord, *(unsigned short*) h, 1);
-			if (d >= g_66291c && *(int*) (h + 0x210) != *(int*) (sourceRecord + 4)) {
+			if (d >= flt_75_0 && *(int*) (h + 0x210) != *(int*) (sourceRecord + 4)) {
 				if ((float) *(int*) (results + n * 0x38 - 0xc) < d) {
 					*(int*) (results + n * 0x38 - 0x38) = (int) h;
 					*(int*) (results + n * 0x38 - 0xc) = d;

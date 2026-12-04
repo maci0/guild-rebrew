@@ -2,7 +2,7 @@
 
 
 extern volatile int gm_GameTicks;
-extern char g_68ae34[];
+extern char str_cm_RequestSendCutInfo_PlayerId_Time[];
 
 int __cdecl sprintf(char*, const char*, ...);
 int __cdecl cm_EnqueueClientPacket(void*);
@@ -15,6 +15,6 @@ int __cdecl cm_RequestSendCutInfo(int a1, int a2)
 	buf[0] = 0x26;
 	*(int*) (buf + 0x10) = a1;
 	*(int*) (buf + 0x14) = a2;
-	sprintf(buf + 0x9c, g_68ae34, a1, gm_GameTicks);
+	sprintf(buf + 0x9c, str_cm_RequestSendCutInfo_PlayerId_Time, a1, gm_GameTicks);
 	return cm_EnqueueClientPacket(buf);
 }

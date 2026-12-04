@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
-extern int g_6a23b8;
+extern int str_SCENARIO;
 extern int g_6a23bc;
 extern char g_6a23c0;
-extern char g_6a23b0[];
+extern char str_ls_tmp[];
 extern char gm_TownTable[];
 extern char gm_PlayerCount;
 extern char gm_GameTime[];
@@ -11,7 +11,7 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char ls_SaveSlotIndex;
 extern char gm_DifficultyLevel[];
-extern char g_7e2480[];
+extern char ls_CurrentSaveTitle[];
 extern char g_7f3ac4[];
 extern char* d2_VisitedBuilding;
 extern char* d2_InteriorBuilding;
@@ -52,7 +52,7 @@ int __cdecl ls_WriteSaveHeader(void* outputStream, int a1)
 	int j;
 	int n;
 
-	*(int*) hdr = g_6a23b8;
+	*(int*) hdr = str_SCENARIO;
 	*(int*) (hdr + 9) = 0;
 	*(short*) (hdr + 0xd) = 0;
 	*(int*) (hdr + 4) = g_6a23bc;
@@ -65,7 +65,7 @@ int __cdecl ls_WriteSaveHeader(void* outputStream, int a1)
 	zq[3] = 0;
 	tmp = -1;
 	i = 0;
-	buf = m_alloc(0xe100, g_6a23b0);
+	buf = m_alloc(0xe100, str_ls_tmp);
 	v11 = 0x1005a;
 	ls_SaveVersion = 0x1005a;
 	r = vfs_fwrite(&v11, 4, 1, outputStream);
@@ -191,6 +191,6 @@ fail:
 		m_FreeTracked(buf);
 	}
 	vfs_fwrite(gm_DifficultyLevel, 4, 1, outputStream);
-	vfs_fwrite(g_7e2480, 0x60, 1, outputStream);
+	vfs_fwrite(ls_CurrentSaveTitle, 0x60, 1, outputStream);
 	return 1;
 }

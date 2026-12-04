@@ -50,7 +50,7 @@ RENDER_QUAD* __cdecl d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, R
 			return 0;
 		}
 	}
-	if (x + w < d2_ClipLeft || x > d2_ClipRight || y + h < g_7725fc || y > d2_ClipBottom) {
+	if (x + w < d2_ClipLeft || x > d2_ClipRight || y + h < d2_ClipTop || y > d2_ClipBottom) {
 		return 0;
 	}
 	if (x < d2_ClipLeft) {
@@ -58,9 +58,9 @@ RENDER_QUAD* __cdecl d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, R
 		x = d2_ClipLeft;
 		cw = (w - fu);
 	}
-	if (y < g_7725fc) {
-		fv = (g_7725fc - y);
-		y = g_7725fc;
+	if (y < d2_ClipTop) {
+		fv = (d2_ClipTop - y);
+		y = d2_ClipTop;
 		ch = (h - fv);
 	}
 	if (cw + x > d2_ClipRight) {

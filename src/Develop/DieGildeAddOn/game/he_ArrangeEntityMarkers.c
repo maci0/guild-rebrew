@@ -2,7 +2,7 @@
 #include "he_tables.h"
 #include "Develop/Units/d3/d3_object.h"
 
-extern Rec7dc6e0 g_7dc6e0[64];
+extern Rec7dc6e0 he_EntityMarkerSlots[64];
 extern float d3_TwoPi;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -25,7 +25,7 @@ void __cdecl he_ArrangeEntityMarkers(char* entity)
 	int i;
 
 	count = 0;
-	for (slot = g_7dc6e0; (int) slot < (int) &g_7dc6e0[64]; slot++) {
+	for (slot = he_EntityMarkerSlots; (int) slot < (int) &he_EntityMarkerSlots[64]; slot++) {
 		if (count >= 32) {
 			break;
 		}

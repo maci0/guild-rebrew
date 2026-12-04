@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_681130[];
+extern char str_special_mission[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
@@ -19,15 +19,15 @@ void __cdecl d2_ShowMissionDialog(int arg)
 	int h;
 
 	mode = 0;
-	p = gm_LookupEntityRecordById(g_6a3760);
-	h = d2_LoadForm(mode, mode, &(*(int*)g_681130));
+	p = gm_LookupEntityRecordById(gm_ActiveMissionEntityId);
+	h = d2_LoadForm(mode, mode, &(*(int*)str_special_mission));
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1b97), *p, *p);
 	d2_DialogButtonAction = -1;
 	do {
-		if (g_6a3760 == -1) {
-			mode = (g_774954 != 0) + 1;
+		if (gm_ActiveMissionEntityId == -1) {
+			mode = (main_ExitGameLoopFlag != 0) + 1;
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop(d2_ShowMissionDialog, arg | 0x80) != 0);

@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/g_7f4ca2.h"
 
-extern char g_776708;
+extern char io_OptPanelMode;
 
 extern Slot7f4ca2 gm_SlotTableKindView[768];
 
@@ -17,7 +17,7 @@ int __cdecl d2_GetHudThemeResourceId(void)
 	int k;
 
 	r = 0x534;
-	if (g_776708 == 0) {
+	if (io_OptPanelMode == 0) {
 		for (i = 0; i < 768; i++) {
 			if (gm_SlotTableKindView[i].kind == 6 || gm_SlotTableKindView[i].kind == 7) {
 				break;
@@ -33,13 +33,13 @@ int __cdecl d2_GetHudThemeResourceId(void)
 		} else if (k == 5 || k == 7 || k == 8 || k == 9) {
 			r = 0x540;
 		}
-	} else if (g_776708 == 1) {
+	} else if (io_OptPanelMode == 1) {
 		r = 0x534;
-	} else if (g_776708 == 2) {
+	} else if (io_OptPanelMode == 2) {
 		r = 0x538;
-	} else if (g_776708 == 3) {
+	} else if (io_OptPanelMode == 3) {
 		r = 0x53c;
-	} else if (g_776708 == 4) {
+	} else if (io_OptPanelMode == 4) {
 		r = 0x540;
 	}
 	return r;

@@ -11,7 +11,7 @@ struct node98 {
 };
 
 extern float d3_UnitAxisVectors[3];
-extern float g_662b08;
+extern float flt_half_pi;
 
 extern void __cdecl d3_SetObjectRotation(void*, float*);
 extern void __cdecl d3_SetNodePosition(void*, float*);
@@ -56,7 +56,7 @@ void __cdecl d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	D3DXMatrixTranspose(m, ((struct node98*) o->f_98)->m);
 	v[2] = 0.0f;
 	v[4] = 0.0f;
-	v[3] = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) c) - g_662b08 -
+	v[3] = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) c) - flt_half_pi -
 	       o->f_14.f32;
 	d3_SetObjectRotation(o->f_9c, v + 2);
 

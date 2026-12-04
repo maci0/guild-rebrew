@@ -7,8 +7,8 @@
 extern pos14_7f4c00 gm_GameTime;
 extern float g_662a94;
 extern float flt_0_0;
-extern float g_66444c;
-extern float g_665370;
+extern float flt_neg_3_0;
+extern float flt_0_0125;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
@@ -17,7 +17,7 @@ extern char gm_EntityIdField[];
 extern int gm_QueuedCommandCount;
 extern char* cm_PacketDeltaBase;
 extern char str_empty[];
-extern char g_6964f0[];
+extern char str_NACHRICHTEN_DOMIZIL_05[];
 
 int __cdecl gm_CanDeleteEntity(char*);
 int __cdecl gm_DecayServantHealth(char*);
@@ -224,7 +224,7 @@ double __cdecl gm_AgeAndUpdateEntity(char* entity)
 		adjusted = *(float*) (entity + 0x14);
 		if (*(int*) (entity + 0x170) != 0) {
 			v4 = gm_GetBuildingTechEffect(*(int*) (entity + 0x170), 8, 1);
-			adjusted = v4 * g_665370 * g_66444c + adjusted;
+			adjusted = v4 * flt_0_0125 * flt_neg_3_0 + adjusted;
 		}
 		v10 = adjusted / *(float*) (entity + 0x1c);
 		v10 += *(float*) (entity + 0x1c) - adjusted;
@@ -277,7 +277,7 @@ double __cdecl gm_AgeAndUpdateEntity(char* entity)
 					he_PostEntityMessage(*(int*) (gm_EntityIdField +
 					                      *(unsigned short*) (*(int*) (entity + 0x16c) +
 					                                          0x27) * 0x21c), -1, nb, 0, 0x60a,
-					             g_6964f0);
+					             str_NACHRICHTEN_DOMIZIL_05);
 				} else {
 					io_FormatTextBuffer(nb, 0x1c51, e, *(unsigned short*) entity);
 					he_PostEntityMessage(*(int*) (gm_EntityIdField +

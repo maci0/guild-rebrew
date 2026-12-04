@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-extern char g_77666a;
-extern char g_699b08;
+extern char d3_TerrainDetailSetting;
+extern char d3_FloorDetailStep;
 
 /* ADDRESS: GOLDTL 0x00516de0 */
 /* ADDRESS: GOLDDE 0x00501850 */
@@ -17,29 +17,29 @@ void __cdecl d3_UpdateSceneDetailLevel(char* scene, unsigned char force)
 	al = *(unsigned char*) (scene + 0x8036);
 	oldmode = (al >> 2) & 7;
 	if (d3_CurrentContextIndex == 0) {
-		if (*(int*) scene == 0x40 || g_778d24 >= 0x780) {
+		if (*(int*) scene == 0x40 || d2_CityMapWidth >= 0x780) {
 			al = ((al & 0xe7) | 4);
 			*(unsigned char*) (scene + 0x8036) = al;
-			g_699b08 = 1;
+			d3_FloorDetailStep = 1;
 			unit = 1;
-		} else if (g_77666a == 0) {
+		} else if (d3_TerrainDetailSetting == 0) {
 			al = ((al & 0xf3) | 0x10);
 			*(unsigned char*) (scene + 0x8036) = al;
-			g_699b08 = 4;
+			d3_FloorDetailStep = 4;
 			unit = 4;
-		} else if (g_77666a == 1) {
+		} else if (d3_TerrainDetailSetting == 1) {
 			al = ((al & 0xeb) | 8);
 			*(unsigned char*) (scene + 0x8036) = al;
-			g_699b08 = 2;
+			d3_FloorDetailStep = 2;
 			unit = 2;
-		} else if (g_77666a == 2) {
+		} else if (d3_TerrainDetailSetting == 2) {
 			al = ((al & 0xe7) | 4);
 			*(unsigned char*) (scene + 0x8036) = al;
-			g_699b08 = 1;
+			d3_FloorDetailStep = 1;
 			unit = 1;
 		}
 	} else {
-		if (g_77666a == 2) {
+		if (d3_TerrainDetailSetting == 2) {
 			al = ((al & 0xe7) | 4);
 			*(unsigned char*) (scene + 0x8036) = al;
 			unit = 1;

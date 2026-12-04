@@ -3,13 +3,13 @@
 
 int __cdecl d2_ClearRadioGroup(int);
 
-extern int g_6816d8;
+extern int d2_RouteRadioGroupId;
 void __cdecl d2_ClearRouteMarkerGroup(void)
 {
 	int h;
-	h = g_6816d8;
+	h = d2_RouteRadioGroupId;
 	if (h != -1) {
 		d2_ClearRadioGroup(h);
 	}
-	g_6816d8 = 0xffffffff;
+	d2_RouteRadioGroupId = 0xffffffff;
 }

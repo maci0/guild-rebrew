@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if !defined(REBREW_GOLD)
-extern double g_664088;
+extern double dbl_0_59;
 #endif
 typedef struct Seg {
 	unsigned int offset;
@@ -67,7 +67,7 @@ void __cdecl d2_DrawGrayscaleRleSprite(int x, int y, Surf16* s, Block* b)
 				*p = d3_PackSurfaceRgb(v, v, v);
 #else
 				gfx_UnpackPixelRgb(*px, &cb, &cg, &cr);
-				v = (((double) cr + (double) cb) * 0.2 + (double) cg * g_664088);
+				v = (((double) cr + (double) cb) * 0.2 + (double) cg * dbl_0_59);
 				*p = d2_PackColorForPixelFormat(v, v, v);
 #endif
 				px++;

@@ -12,9 +12,15 @@ typedef struct
 } D2_SCROLL_BTN_ENT;
 // SIZE 0x2f4
 
-extern GOLD_GUI_WINDOW g_00f8f120[]; /* 0x00f8f120 */
-extern GuiEnt* g_00f8f080; /* 0x00f8f080 */
+#ifdef REBREW_GOLD
+extern GOLD_GUI_WINDOW d2_Windows[]; /* 0x00f8f120 */
+#endif
+#ifdef REBREW_GOLD
+extern GuiEnt* d2_Controls; /* 0x00f8f080 */
+#endif
+#ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
+#endif
 
 int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
 
@@ -26,18 +32,18 @@ void __cdecl d2_AddWindowScrollButtons(int x, int y, int win, int target, int id
 
 	wo = win * sizeof(GOLD_GUI_WINDOW);
 	if (x == -1 && y == -1) {
-		x = *(short*) ((char*) g_00f8f120 + wo + 0x8) - 0x20;
-		y = *(short*) ((char*) g_00f8f120 + wo + 0xa) - 0x20;
+		x = *(short*) ((char*) d2_Windows + wo + 0x8) - 0x20;
+		y = *(short*) ((char*) d2_Windows + wo + 0xa) - 0x20;
 	}
-	*(int*) ((char*) g_00f8f120 + wo + 0x3ac) = d2_AddElementToWindow(x, y, id, win);
-	g_00f8f080[*(int*) ((char*) g_00f8f120 + wo + 0x3ac)].target = target;
-	g_00f8f080[*(int*) ((char*) g_00f8f120 + wo + 0x3ac)].flags = 3;
+	*(int*) ((char*) d2_Windows + wo + 0x3ac) = d2_AddElementToWindow(x, y, id, win);
+	d2_Controls[*(int*) ((char*) d2_Windows + wo + 0x3ac)].target = target;
+	d2_Controls[*(int*) ((char*) d2_Windows + wo + 0x3ac)].flags = 3;
 	x -= 0x20;
-	*(int*) ((char*) g_00f8f120 + wo + 0x3a8) = d2_AddElementToWindow(x, y, id + 1, win);
-	g_00f8f080[*(int*) ((char*) g_00f8f120 + wo + 0x3a8)].target = target;
-	g_00f8f080[*(int*) ((char*) g_00f8f120 + wo + 0x3a8)].flags = 3;
-	*(int*) ((char*) g_00f8f120 + wo + 0x248) = 0;
-	g_00f8f120[target].step = 0x30;
+	*(int*) ((char*) d2_Windows + wo + 0x3a8) = d2_AddElementToWindow(x, y, id + 1, win);
+	d2_Controls[*(int*) ((char*) d2_Windows + wo + 0x3a8)].target = target;
+	d2_Controls[*(int*) ((char*) d2_Windows + wo + 0x3a8)].flags = 3;
+	*(int*) ((char*) d2_Windows + wo + 0x248) = 0;
+	d2_Windows[target].step = 0x30;
 }
 #else
 /* ADDRESS: GOLDTL 0x0046e830 */

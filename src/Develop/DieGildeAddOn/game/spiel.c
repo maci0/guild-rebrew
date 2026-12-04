@@ -2346,7 +2346,7 @@ int __cdecl gm_AddObjekt(int a, int b, int c)
 }
 #endif
 #if !defined(REBREW_SERVER)
-extern char g_6997e8[];
+extern char str_gm_AddObjekt_Parent_not_found_ObjProt_i_Meng[];
 void* __cdecl gm_QueryEntities(int list, int a, int b, int c);
 
 /* ADDRESS: GOLDTL 0x005037c0 */
@@ -2365,7 +2365,7 @@ int __cdecl gm_AddObjekt(int a, int b, int c)
 		return 0;
 	}
 	if (!gm_ResolveEntityById((void**) (&dyn), (void**) (&exi), (void**) (&sta), a)) {
-		sprintf(buf, g_6997e8, b, c);
+		sprintf(buf, str_gm_AddObjekt_Parent_not_found_ObjProt_i_Meng, b, c);
 		return 0;
 	}
 	if (dyn != 0) {

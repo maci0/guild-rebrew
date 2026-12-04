@@ -7,8 +7,8 @@ typedef struct {
 	char pad4[0x7c - 4];
 } Msg;
 
-extern char g_6a1ea4[];
-extern char g_6a1e8c[];
+extern char str_gamedata_network_s_SAV[];
+extern char str_gamedata_network_s_SRV[];
 extern char* g_14ac600;
 extern unsigned char gm_PlayerCount;
 extern int nt_NetSyncFlags;
@@ -30,7 +30,7 @@ int __cdecl ls_LoadNetworkGame(char* name)
 	char path[260];
 	char text[512];
 
-	sprintf(path, g_6a1ea4, name);
+	sprintf(path, str_gamedata_network_s_SAV, name);
 	sprintf(text, g_14ac600, gm_PlayerCount);
 	d2_ShowNetworkLoadStatus(text);
 	nt_NetSyncFlags = 0;
@@ -39,7 +39,7 @@ int __cdecl ls_LoadNetworkGame(char* name)
 		cm_StepCommandQueue();
 	} while (nt_NetSyncFlags == 0);
 	if (nt_NetSyncFlags & 1) {
-		sprintf(save, g_6a1e8c, name);
+		sprintf(save, str_gamedata_network_s_SRV, name);
 		d2_ShowNetworkLoadStatus(g_14ac5f0);
 		if (ls_SendGame(save) == 0) {
 			return 1;

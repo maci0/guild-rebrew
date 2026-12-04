@@ -4,9 +4,9 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/net/net.h"
-extern char* g_14cbca4;
-extern unsigned char* g_14cbca8;
-extern unsigned short g_14cbcae;
+extern char* nt_RecvBuffer;
+extern unsigned char* nt_SendBuffer;
+extern unsigned short nt_SendOffset;
 
 /* ADDRESS: GOLD 0x00424990 */
 int __cdecl nt_ConnectToHost(const char* host, unsigned short port)
@@ -25,10 +25,10 @@ int __cdecl nt_ConnectToHost(const char* host, unsigned short port)
 
     nt_ResetPacketStats();
     nt_ClientSocket = -1;
-    g_14cbca4 = 0;
-    g_14cbca8 = 0;
+    nt_RecvBuffer = 0;
+    nt_SendBuffer = 0;
     *(short*) 0x1460aec = 0;
-    g_14cbcae = 0;
+    nt_SendOffset = 0;
     nt_ConnectionClosed = 0;
     if (host == 0)
         return -1;

@@ -2,28 +2,26 @@
 #include "Develop/Units/Msx/msx.h"
 extern char g_9b8f44[];
 extern char g_1043378[];
-extern char g_772ea0[];
-extern char g_772ebc[];
-extern char g_772ec0[];
+extern char cut_CombatMoveMarkerObject[];
+extern char cut_CombatSampleBank[];
+extern char cut_CrossbowSampleBank[];
 extern int cut_BombSampleBank;
-extern char g_772ec8[];
-extern char g_772ecc[];
-extern char g_772ed0[];
-extern int g_772ed4;
-extern int g_772edc;
-extern int g_772ee4;
-extern char g_772eec[];
-extern char g_772ef4[];
-extern char g_772f00[];
-extern char g_772f04[];
-extern int g_772ed8;
-extern int g_772ee0;
-extern int g_772ee8;
-extern char g_772ef0[];
-extern char g_772ef8[];
+extern char cut_DaggerSampleBank[];
+extern char cut_PistolSampleBank[];
+extern char cut_SwordSampleBank[];
+extern int cut_AttackerClickSampleBank;
+extern int cut_AttackerAttackSampleBank;
+extern int cut_AttackerOrderSampleBank;
+extern char cut_AttackerTauntSampleBank[];
+extern char cut_AttackerCombatType[];
+extern char cut_DefenderCombatType[];
+extern int cut_DefenderClickSampleBank;
+extern int cut_DefenderAttackSampleBank;
+extern int cut_DefenderOrderSampleBank;
+extern char cut_DefenderTauntSampleBank[];
 extern char g_9b4bc4[];
-extern char g_6a2570[];
-extern char g_6a2574[];
+extern char d3_CameraPanSpeedScale[];
+extern char cut_CameraUpdateEnabled[];
 extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* Release the client path/mode tables and reset the scene clock state. */
@@ -45,36 +43,36 @@ void __cdecl cut_CleanupCombatScene(int dlg)
 	int* q;
 
 	cut_FadeToBlack();
-	v = *(int*) &g_772ea0;
+	v = *(int*) &cut_CombatMoveMarkerObject;
 	if (v) {
 		d3_DestroyObject(v);
-		*(int*) &g_772ea0 = 0;
+		*(int*) &cut_CombatMoveMarkerObject = 0;
 	}
-	sb_ReleaseSampleBank(*(int*) &g_772ebc);
-	sb_ReleaseSampleBank(*(int*) &g_772ec0);
+	sb_ReleaseSampleBank(*(int*) &cut_CombatSampleBank);
+	sb_ReleaseSampleBank(*(int*) &cut_CrossbowSampleBank);
 	sb_ReleaseSampleBank(*&cut_BombSampleBank);
-	sb_ReleaseSampleBank(*(int*) &g_772ec8);
-	sb_ReleaseSampleBank(*(int*) &g_772ecc);
-	sb_ReleaseSampleBank(*(int*) &g_772ed0);
-	sb_ReleaseSampleBank(*&g_772ed4);
-	sb_ReleaseSampleBank(*&g_772edc);
-	sb_ReleaseSampleBank(*&g_772ee4);
-	sb_ReleaseSampleBank(*(int*) &g_772eec);
-	sb_ReleaseSampleBank(*(int*) &g_772ef4);
-	if (*(int*) &g_772f00 != *(int*) &g_772f04) {
-		sb_ReleaseSampleBank(*&g_772ed8);
-		sb_ReleaseSampleBank(*&g_772ee0);
-		sb_ReleaseSampleBank(*&g_772ee8);
-		sb_ReleaseSampleBank(*(int*) &g_772ef0);
-		sb_ReleaseSampleBank(*(int*) &g_772ef8);
+	sb_ReleaseSampleBank(*(int*) &cut_DaggerSampleBank);
+	sb_ReleaseSampleBank(*(int*) &cut_PistolSampleBank);
+	sb_ReleaseSampleBank(*(int*) &cut_SwordSampleBank);
+	sb_ReleaseSampleBank(*&cut_AttackerClickSampleBank);
+	sb_ReleaseSampleBank(*&cut_AttackerAttackSampleBank);
+	sb_ReleaseSampleBank(*&cut_AttackerOrderSampleBank);
+	sb_ReleaseSampleBank(*(int*) &cut_AttackerTauntSampleBank);
+	sb_ReleaseSampleBank(*(int*) &cut_AttackerPainSampleBank);
+	if (*(int*) &cut_AttackerCombatType != *(int*) &cut_DefenderCombatType) {
+		sb_ReleaseSampleBank(*&cut_DefenderClickSampleBank);
+		sb_ReleaseSampleBank(*&cut_DefenderAttackSampleBank);
+		sb_ReleaseSampleBank(*&cut_DefenderOrderSampleBank);
+		sb_ReleaseSampleBank(*(int*) &cut_DefenderTauntSampleBank);
+		sb_ReleaseSampleBank(*(int*) &cut_DefenderPainSampleBank);
 	}
-	for (i = 0; i < g_772f08; i++) {
+	for (i = 0; i < cut_CombatUnitCount; i++) {
 		d3_DestroyObject(*(int*) (((int) &g_9b8f44 + 0xefc) + i * 4));
 	}
-	v = *(int*) ((int) &g_772f08 + 0x4);
+	v = *(int*) ((int) &cut_CombatUnitCount + 0x4);
 	if (v) {
 		gv_SpawnIfPending(v);
-		*(int*) ((int) &g_772f08 + 0x4) = 0;
+		*(int*) ((int) &cut_CombatUnitCount + 0x4) = 0;
 	}
 	q = (int*) &g_9b4bc4;
 	do {
@@ -98,10 +96,10 @@ void __cdecl cut_CleanupCombatScene(int dlg)
 		q = (int*) ((char*) q + 0x21c);
 	} while ((int) q < (int) &g_9b8f44);
 	v = d3_CurrentFloor;
-	*(float*) &g_6a2570 = 1.0f;
+	*(float*) &d3_CameraPanSpeedScale = 1.0f;
 	if (v) {
 		i = d3_CurrentContextIndex;
-		g_6b89c0 = 0;
+		d3_ActiveSky = 0;
 #if defined(REBREW_GOLD)
 		*(int*) ((int) &g_1043378 + i * 0x3e0) = 0;
 #else
@@ -110,6 +108,6 @@ void __cdecl cut_CleanupCombatScene(int dlg)
 	}
 	cut_CleanupCutscene();
 	msx_RestoreMusicVolume();
-	*(char*) &g_6a2574 = 1;
+	*(char*) &cut_CameraUpdateEnabled = 1;
 	d2_SetMouseTooltip((char*) &str_empty);
 }

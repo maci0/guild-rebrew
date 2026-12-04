@@ -16,8 +16,8 @@ typedef struct Sefde0Entry {
 	int f60[2];
 } Sefde0Entry;
 
-extern float g_6ad620;
-extern float g_6660e8;
+extern float d3_ProjectileTimeScale;
+extern float flt_9_81;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int tp_ch_PathGrid;
 
@@ -29,8 +29,8 @@ int __cdecl d3_TraceTerrainSegment(int, float*, float*, int, int, int*, int*);
 char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #define d3sm_3D2SuperMap(map, pos, x, y, height) d3_SampleHeightmap((float*)(map), pos, x, y, height)
 #define gm_GameTicks (*(int*)0x6333cc)
-#define g_6ad620 (*(float*)0x62de58)
-#define g_6660e8 (*(float*)0x5eedfc)
+#define d3_ProjectileTimeScale (*(float*)0x62de58)
+#define flt_9_81 (*(float*)0x5eedfc)
 #endif
 
 
@@ -59,7 +59,7 @@ int __cdecl d3_StepBallisticProjectile(Sefde0Entry *entry)
 
 	obj = (char *)entry;
 	map = tp_ch_PathGrid;
-	step = *(float *)PROJECTILE_TIME_STEP * g_6660e8;
+	step = *(float *)PROJECTILE_TIME_STEP * flt_9_81;
 	inv = *(float *)PROJECTILE_TIME_STEP / ((D3_PROJECTILE_ENTRY*) obj)->f_54;
 	if (((D3_PROJECTILE_ENTRY*) obj)->f_5c != 1) {
 		return 0;
@@ -71,28 +71,28 @@ int __cdecl d3_StepBallisticProjectile(Sefde0Entry *entry)
 		return 0;
 	}
 	f[0] = ((D3_PROJECTILE_ENTRY*) obj)->f_50 * ((D3_PROJECTILE_ENTRY*) obj)->f_40 * ((D3_PROJECTILE_ENTRY*) obj)->f_40 * (((D3_PROJECTILE_ENTRY*) obj)->f_40 >
-		0.0f ? 1.0f : -1.0f) * g_6ad620 * 1.2f * 0.5f;
-	f[1] = ((((D3_PROJECTILE_ENTRY*) obj)->f_44 > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * g_6ad620 * 1.2f) * ((D3_PROJECTILE_ENTRY*) obj)->f_44
+		0.0f ? 1.0f : -1.0f) * d3_ProjectileTimeScale * 1.2f * 0.5f;
+	f[1] = ((((D3_PROJECTILE_ENTRY*) obj)->f_44 > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) * ((D3_PROJECTILE_ENTRY*) obj)->f_44
 		* ((D3_PROJECTILE_ENTRY*) obj)->f_44 * 0.5f;
-	f[2] = ((D3_PROJECTILE_ENTRY*) obj)->f_50 * (((D3_PROJECTILE_ENTRY*) obj)->f_48 > 0.0f ? 1.0f : -1.0f) * g_6ad620 * 1.2f * ((D3_PROJECTILE_ENTRY*) obj)->f_48 *
+	f[2] = ((D3_PROJECTILE_ENTRY*) obj)->f_50 * (((D3_PROJECTILE_ENTRY*) obj)->f_48 > 0.0f ? 1.0f : -1.0f) * d3_ProjectileTimeScale * 1.2f * ((D3_PROJECTILE_ENTRY*) obj)->f_48 *
 		((D3_PROJECTILE_ENTRY*) obj)->f_48 * 0.5f;
 	n = 0;
 	while (n < remain) {
 		v[0] = ((D3_PROJECTILE_ENTRY*) obj)->f_10;
 		v[1] = ((D3_PROJECTILE_ENTRY*) obj)->f_14;
 		v[2] = ((D3_PROJECTILE_ENTRY*) obj)->f_18;
-		q[0] = ((v[0] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * g_6ad620 * 1.2f) * v[0] * v[0] * 0.5f;
-		q[1] = ((v[1] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * g_6ad620 * 1.2f) * v[1] * v[1] * 0.5f;
-		q[2] = ((v[2] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * g_6ad620 * 1.2f) * v[2] * v[2] * 0.5f;
+		q[0] = ((v[0] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) * v[0] * v[0] * 0.5f;
+		q[1] = ((v[1] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) * v[1] * v[1] * 0.5f;
+		q[2] = ((v[2] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) * v[2] * v[2] * 0.5f;
 		m[0] = (q[0] + f[0]) * inv;
 		m[1] = (q[1] + f[1]) * inv - step;
 		m[2] = (q[2] + f[2]) * inv;
 		v[0] += m[0];
 		v[1] += m[1];
 		v[2] += m[2];
-		r[0] = ((v[0] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * g_6ad620 * 1.2f) * v[0] * v[0] * 0.5f;
-		r[1] = ((v[1] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * g_6ad620 * 1.2f) * v[1] * v[1] * 0.5f;
-		r[2] = ((v[2] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * g_6ad620 * 1.2f) * v[2] * v[2] * 0.5f;
+		r[0] = ((v[0] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) * v[0] * v[0] * 0.5f;
+		r[1] = ((v[1] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) * v[1] * v[1] * 0.5f;
+		r[2] = ((v[2] > 0.0f ? 1.0f : -1.0f) * ((D3_PROJECTILE_ENTRY*) obj)->f_50 * d3_ProjectileTimeScale * 1.2f) * v[2] * v[2] * 0.5f;
 		pf[0] = ((D3_PROJECTILE_ENTRY*) obj)->f_30;
 		pf[1] = ((D3_PROJECTILE_ENTRY*) obj)->f_34;
 		pf[2] = ((D3_PROJECTILE_ENTRY*) obj)->f_38;

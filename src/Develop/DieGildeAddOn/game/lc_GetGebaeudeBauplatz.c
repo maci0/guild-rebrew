@@ -2,7 +2,7 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern int g_633444;
+extern int d3_CurrentContextIndex;
 extern char s_6aa1b4[];
 
 int __cdecl sprintf(char*, const char*, ...);
@@ -13,7 +13,7 @@ char __cdecl d3_VisitSceneObjectsUntilStopped(char*, char*, unsigned int, char (
 #define lc_RenderState d3_SelectSceneContext
 #define lc_ScenePoint d3_TransformPoint
 #define lc_WalkScene d3_VisitSceneObjectsUntilStopped
-#define lc_SavedRender g_633444
+#define lc_SavedRender d3_CurrentContextIndex
 #else
 void __cdecl d3_SelectSceneContext(int, int);
 void __cdecl d3_TransformPoint(char*, float*, float*);

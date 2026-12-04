@@ -1,8 +1,8 @@
 
 
 
-extern int g_7749d8;
-extern unsigned char* g_7d1980[];
+extern int he_MaxActiveEventIndex;
+extern unsigned char* he_ActiveActions[];
 extern void (__cdecl* he_EventDispatchHandlers[])(unsigned char*);
 
 void __cdecl he_CancelInvalidBuildingAction(unsigned char*);
@@ -13,8 +13,8 @@ void __cdecl he_RunQueuedActions(void)
 	int i;
 	unsigned char* action;
 
-	for (i = 0; i <= g_7749d8 && i < 0x100; i++) {
-		action = g_7d1980[i];
+	for (i = 0; i <= he_MaxActiveEventIndex && i < 0x100; i++) {
+		action = he_ActiveActions[i];
 		if (action != 0 && *action < 0xa7) {
 			he_CancelInvalidBuildingAction(action);
 			he_EventDispatchHandlers[*action](action);

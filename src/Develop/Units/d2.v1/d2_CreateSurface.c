@@ -3,9 +3,9 @@
 #include "Develop/Units/d2.v1/d2_surface_record.h"
 extern char str_gfx_gfx_CreateSurface_s[24];
 
-extern int g_14ce86c;
-extern signed char g_67d91c;
-extern signed char g_67d91d;
+extern int d3_RenderPixelFormat;
+extern signed char d2_CreateSurfFlagBit1;
+extern signed char d2_CreateSurfFlagBit5;
 
 void* __cdecl m_alloc(int size, char* tag);
 void __cdecl m_FreeTracked(void* p);
@@ -53,7 +53,7 @@ int __cdecl d2_CreateSurface(int* src, int flags)
 	}
 	format = tex[10];
 	if (flags & 1) {
-		format = g_14ce86c;
+		format = d3_RenderPixelFormat;
 		((D2_SURFACE_RECORD*) tex)->f_14 = 0;
 	} else {
 		if (((D2_SURFACE_RECORD*) tex)->f_14 == 0x10) {
@@ -74,7 +74,7 @@ int __cdecl d2_CreateSurface(int* src, int flags)
 	height = tex[2];
 	rh = height;
 	rw = width;
-	if (g_67d91c != 0) {
+	if (d2_CreateSurfFlagBit1 != 0) {
 		n = 0;
 		do {
 			if (rh <= 0) {
@@ -100,7 +100,7 @@ int __cdecl d2_CreateSurface(int* src, int flags)
 			rw = ((unsigned int) rw * 2U);
 		}
 	}
-	if (g_67d91d != 0 || (flags & 0x10) != 0) {
+	if (d2_CreateSurfFlagBit5 != 0 || (flags & 0x10) != 0) {
 		if (rw <= rh) {
 			rw = rh;
 		}

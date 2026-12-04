@@ -20,9 +20,9 @@ typedef struct Tag {
 } Tag;
 // SIZE 0xc
 
-extern void* g_100f8a0;
-extern TexSlot g_100f860[3];
-extern TexSlot g_100f840;
+extern void* d2_OverlayCursorSurface;
+extern TexSlot d2_OverlayTexSlots[3];
+extern TexSlot d2_OverlayLargeTexSlot;
 
 void __cdecl d2_ReleaseSurface(void* p);
 
@@ -33,20 +33,20 @@ void __cdecl d2_ShutdownOverlayState(void)
 {
 	int i;
 
-	if (g_100f8a0) {
-		d2_ReleaseSurface(g_100f8a0);
-		g_100f8a0 = 0;
+	if (d2_OverlayCursorSurface) {
+		d2_ReleaseSurface(d2_OverlayCursorSurface);
+		d2_OverlayCursorSurface = 0;
 	}
 	for (i = 0; i < 3; i++) {
-		if (g_100f860[i].tex) {
-			d2_ReleaseSurface(g_100f860[i].tex);
-			g_100f860[i].tex = 0;
-			g_100f860[i].a = -1;
-			g_100f860[i].b = -1;
+		if (d2_OverlayTexSlots[i].tex) {
+			d2_ReleaseSurface(d2_OverlayTexSlots[i].tex);
+			d2_OverlayTexSlots[i].tex = 0;
+			d2_OverlayTexSlots[i].a = -1;
+			d2_OverlayTexSlots[i].b = -1;
 		}
 	}
-	d2_ReleaseSurface(g_100f840.tex);
-	g_100f840.a = -1;
-	g_100f840.b = -1;
-	g_100f840.tex = 0;
+	d2_ReleaseSurface(d2_OverlayLargeTexSlot.tex);
+	d2_OverlayLargeTexSlot.a = -1;
+	d2_OverlayLargeTexSlot.b = -1;
+	d2_OverlayLargeTexSlot.tex = 0;
 }

@@ -1,12 +1,12 @@
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern int g_772f78;
-extern int g_772f7c;
-extern int g_772f80;
-extern int g_772f84;
-extern int g_772f88;
-extern int g_772f8c;
+extern int ahm_DrawSlotYCursor;
+extern int ahm_DrawSlotYStep;
+extern int ahm_DrawSlotXCursor;
+extern int ahm_DrawSlotXStep;
+extern int ahm_PlayerPrototypeDrawIdx;
+extern int ahm_AlchemyRngSeed;
 extern ALCHEMY_DRAW_SLOT ahm_DrawSlots[3];
 
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
@@ -16,17 +16,17 @@ int __cdecl ls_LoadAlchemyDrawSlots(void* file)
 {
 	int i;
 
-	if (!ls_ReadVfsDataChecked(&g_772f78, 4, 1, file))
+	if (!ls_ReadVfsDataChecked(&ahm_DrawSlotYCursor, 4, 1, file))
 		return 0;
-	if (!ls_ReadVfsDataChecked(&g_772f7c, 4, 1, file))
+	if (!ls_ReadVfsDataChecked(&ahm_DrawSlotYStep, 4, 1, file))
 		return 0;
-	if (!ls_ReadVfsDataChecked(&g_772f80, 4, 1, file))
+	if (!ls_ReadVfsDataChecked(&ahm_DrawSlotXCursor, 4, 1, file))
 		return 0;
-	if (!ls_ReadVfsDataChecked(&g_772f84, 4, 1, file))
+	if (!ls_ReadVfsDataChecked(&ahm_DrawSlotXStep, 4, 1, file))
 		return 0;
-	if (!ls_ReadVfsDataChecked(&g_772f88, 4, 1, file))
+	if (!ls_ReadVfsDataChecked(&ahm_PlayerPrototypeDrawIdx, 4, 1, file))
 		return 0;
-	if (!ls_ReadVfsDataChecked(&g_772f8c, 2, 1, file))
+	if (!ls_ReadVfsDataChecked(&ahm_AlchemyRngSeed, 2, 1, file))
 		return 0;
 	for (i = 0; i < 3; i++) {
 		if (!ls_ReadVfsDataChecked(&ahm_DrawSlots[i].active, 4, 1, file))

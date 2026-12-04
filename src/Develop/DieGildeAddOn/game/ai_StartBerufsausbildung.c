@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float g_664150;
+extern float flt_0_015;
 
 char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl he_StartHandlungSearch(int, int, int, int, int);
@@ -63,7 +63,7 @@ int __cdecl ai_StartBerufsausbildung(int busy, char* ent, int pending, char* out
 	if (best == 0) {
 		return 0;
 	}
-	scale = ((float) gm_CalcPersonWealth(*(unsigned short*) ent) * g_664150);
+	scale = ((float) gm_CalcPersonWealth(*(unsigned short*) ent) * flt_0_015);
 	if (gm_GetSeasonTreasury(ent, gm_ActiveTownIndex) < scale * 6) {
 		return 0;
 	}

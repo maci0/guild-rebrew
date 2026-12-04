@@ -32,7 +32,7 @@ struct line {
 extern int g_14ab670;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char g_6aaba0[];
+extern char str_locations_geldleihe_geldleihe_neuerkredit[];
 
 void __cdecl gm_GenerateLoanOffers(char*, ENTITY_RECORD*, int, struct want*);
 int __cdecl d2_LoadForm(int, int, char*);
@@ -70,7 +70,7 @@ void __cdecl d2_ChooseNewLoan(char* p)
 			j++;
 		}
 	}
-	h = d2_LoadForm(0, 0, g_6aaba0);
+	h = d2_LoadForm(0, 0, str_locations_geldleihe_geldleihe_neuerkredit);
 	d2_CenterDialogWindows(h);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x18d0));

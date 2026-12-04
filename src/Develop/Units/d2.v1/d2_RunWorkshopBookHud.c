@@ -1,8 +1,8 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int sv_ClickedObjekt;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_6a9924[];
-extern char g_6aa34c[];
+extern char str_ob_MEISTERBRIEF[];
+extern char str_ob_PERSONALBUCH[];
 
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl RegisterStatusText(char*, int, int);
@@ -17,14 +17,14 @@ void __cdecl d2_RunWorkshopBookHud(int a)
 
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop(d2_RunWorkshopBookHud, 0x67fff) != 0) {
-		x = RegisterStatusText(g_6a9924, g_14a7d28, 0xc);
-		y = RegisterStatusText(g_6aa34c, g_14a7b50, 0xc);
+		x = RegisterStatusText(str_ob_MEISTERBRIEF, g_14a7d28, 0xc);
+		y = RegisterStatusText(str_ob_PERSONALBUCH, g_14a7b50, 0xc);
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == x) {
 				d2_OpenMeisterbriefDialog(a);
 			}
 			else if (sv_ClickedObjekt == y) {
-				d2_ShowPersonalbuch(a, g_6aa34c);
+				d2_ShowPersonalbuch(a, str_ob_PERSONALBUCH);
 			}
 		}
 	}

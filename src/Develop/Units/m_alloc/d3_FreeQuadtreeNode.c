@@ -4,8 +4,8 @@
 #define VA_454560 0x454560
 #endif
 
-extern char g_6b89a4[];
-extern char g_6b89a0[];
+extern char d3_QuadtreeLinkPool[];
+extern char d3_QuadtreeNodePool[];
 
 void __cdecl m_pool_free(int* pool, void* p);
 
@@ -22,7 +22,7 @@ void __cdecl d3_FreeQuadtreeNode(char** n)
 		p = n[0xf];
 		while (p != 0) {
 			nx = *(char**) (p + 4);
-			m_pool_free(&(*(int*)g_6b89a4), p);
+			m_pool_free(&(*(int*)d3_QuadtreeLinkPool), p);
 			p = nx;
 		}
 		for (i = 0; i < 4; i++) {
@@ -30,6 +30,6 @@ void __cdecl d3_FreeQuadtreeNode(char** n)
 				d3_FreeQuadtreeNode((char**) n[i]);
 			}
 		}
-		m_pool_free(&(*(int*)g_6b89a0), n);
+		m_pool_free(&(*(int*)d3_QuadtreeNodePool), n);
 	}
 }

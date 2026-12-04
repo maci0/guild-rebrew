@@ -19,7 +19,7 @@ typedef struct {
 #pragma pack(pop)
 
 extern short gm_GameTimeTailWord;
-extern int g_100f884;
+extern int he_ActivePromptActorId;
 extern int d2_DialogButtonAction;
 
 HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, ...);
@@ -69,7 +69,7 @@ void __cdecl he_RunSchutzgeldDialog(int dlg, int a1, int a2)
 			he_FreeAction(dlg);
 			return;
 		}
-		if (g_100f884 != *(int*) (*(int*) (dlg + 0x74) + 8))
+		if (he_ActivePromptActorId != *(int*) (*(int*) (dlg + 0x74) + 8))
 			return;
 		if (d2_DialogButtonAction == -1)
 			return;

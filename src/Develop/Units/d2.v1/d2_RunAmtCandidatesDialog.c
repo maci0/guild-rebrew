@@ -4,8 +4,8 @@
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_Z_s[9];
-extern float g_664e88;
-extern float g_6660d4;
+extern float flt_350_0;
+extern float flt_650_0;
 
 int __cdecl d2_LoadForm(int, int, char*);
 void __cdecl d2_CenterDialogWindows(int);
@@ -144,9 +144,9 @@ void __cdecl d2_RunAmtCandidatesDialog(int office)
 					f = gm_GetEntityHealth(ent);
 					if (f < flt_100_0)
 						rec[i].text4 = 0x6d2;
-					else if (f < g_664e88)
+					else if (f < flt_350_0)
 						rec[i].text4 = 0x6d1;
-					else if (f < g_6660d4)
+					else if (f < flt_650_0)
 						rec[i].text4 = 0x6d0;
 					else
 						rec[i].text4 = 0x6cf;
@@ -173,7 +173,7 @@ void __cdecl d2_RunAmtCandidatesDialog(int office)
 		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = 1;
 		} else {
-			if (g_14ce8e8) {
+			if (io_MiddleButtonHeld) {
 				if (!sel) {
 					sel2 = 0;
 					for (i = 0; i < count; i++) {
@@ -199,7 +199,7 @@ void __cdecl d2_RunAmtCandidatesDialog(int office)
 				again = 1;
 				goto loopend;
 			}
-			if (g_14ce8d8 && (d2_DialogButtonAction != -1)) {
+			if (io_LeftButtonPressed && (d2_DialogButtonAction != -1)) {
 				for (i = 0; i < count; i++) {
 					if (rec[i].h1 == d2_CurrentElementId)
 						break;

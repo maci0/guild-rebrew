@@ -73,7 +73,7 @@ int __cdecl d3_ApplyObjectAnimation(char* obj, char* name, int flags)
 			return 1;
 		}
 	}
-	sprintf(path, "%s%s.oam", (char*) g_1041d08, name);
+	sprintf(path, "%s%s.oam", (char*) d3_ObjectBasePathDir, name);
 	anim = d3_LoadObjectAnim(path, obj, 1);
 	if (anim == 0) {
 		return 0;

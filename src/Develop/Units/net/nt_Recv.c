@@ -1,13 +1,13 @@
 /* Reads one network packet fragment into the receive buffer. */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* g_14cbca4;
-extern unsigned short g_14cbcac;
+extern char* nt_RecvBuffer;
+extern unsigned short nt_RecvOffset;
 extern unsigned int nt_ReceivedBytes;
-extern int g_14cbc84;
+extern int nt_LastRecvSequence;
 
-extern int (__stdcall* g_662384)(unsigned int s, char* buf, int len, int flags);
-extern int (__stdcall* g_662364)(void);
+extern int (__stdcall* imp_recv)(unsigned int s, char* buf, int len, int flags);
+extern int (__stdcall* imp_WSAGetLastError)(void);
 extern int cm_LastSyncCount;
 extern char str_nt_Recv_Lost_a_Command_cmd_Count_is_li_nt_LastRe[70];
 extern char str_nt_Recv_Received_Sync_cmd_Count_is_li_LastRequCn[64];
@@ -42,13 +42,13 @@ int __cdecl nt_Recv(void)
 	if (nt_ClientSocket == -1) {
 		return 1;
 	}
-	if (g_14cbca4 == 0) {
+	if (nt_RecvBuffer == 0) {
 		return 0;
 	}
-	receive = g_662384;
-	if (g_14cbcac < 3) {
-		n = receive(nt_ClientSocket, g_14cbca4 + (g_14cbcac & 0xffff),
-		             3 - (g_14cbcac & 0xffff), 0);
+	receive = imp_recv;
+	if (nt_RecvOffset < 3) {
+		n = receive(nt_ClientSocket, nt_RecvBuffer + (nt_RecvOffset & 0xffff),
+		             3 - (nt_RecvOffset & 0xffff), 0);
 		if (n == 0) {
 			goto fail;
 		}
@@ -56,20 +56,20 @@ int __cdecl nt_Recv(void)
 			goto got_error;
 		}
 		(*(int *)&nt_ReceivedBytes) += n;
-		g_14cbcac = g_14cbcac + n;
-		if (g_14cbcac < 3) {
+		nt_RecvOffset = nt_RecvOffset + n;
+		if (nt_RecvOffset < 3) {
 			return 0;
 		}
 	}
-	n = receive(nt_ClientSocket, g_14cbca4 + (g_14cbcac & 0xffff),
-	             *(unsigned short*) (g_14cbca4 + 1) - (g_14cbcac & 0xffff), 0);
+	n = receive(nt_ClientSocket, nt_RecvBuffer + (nt_RecvOffset & 0xffff),
+	             *(unsigned short*) (nt_RecvBuffer + 1) - (nt_RecvOffset & 0xffff), 0);
 	if (n == 0) {
 		nt_CloseClientConnection();
 		return 1;
 	}
 	if (n == -1) {
 got_error:
-		err = g_662364();
+		err = imp_WSAGetLastError();
 		if (err == 0x2733) {
 			return 0;
 		}
@@ -79,33 +79,33 @@ fail:
 		return 1;
 	}
 	(*(int *)&nt_ReceivedBytes) += n;
-	g_14cbcac = g_14cbcac + n;
-	if (g_14cbcac != *(unsigned short*) (g_14cbca4 + 1)) {
+	nt_RecvOffset = nt_RecvOffset + n;
+	if (nt_RecvOffset != *(unsigned short*) (nt_RecvBuffer + 1)) {
 		return 0;
 	}
-	if (*(int*) (g_14cbca4 + 4) == -1) {
-		nt_RecordPacketStats(g_14cbca4, g_14cbcac & 0xffff, 1);
-		g_14cbca4 = 0;
-		g_14cbcac = 0;
+	if (*(int*) (nt_RecvBuffer + 4) == -1) {
+		nt_RecordPacketStats(nt_RecvBuffer, nt_RecvOffset & 0xffff, 1);
+		nt_RecvBuffer = 0;
+		nt_RecvOffset = 0;
 		return 0;
 	}
-	n = *(int*) (g_14cbca4 + 8);
-	if (n != g_14cbc84 + 1) {
+	n = *(int*) (nt_RecvBuffer + 8);
+	if (n != nt_LastRecvSequence + 1) {
 		if (n == NT_RECV_SYNC_COUNT) {
 			sprintf(buf, NT_RECV_FORMAT_SYNC, n, NT_RECV_SYNC_COUNT);
 			goto purge;
 		}
-		if (*(unsigned char*) g_14cbca4 == ' ' &&
-		    *(unsigned char*) (g_14cbca4 + 0x10) == 0x0e) {
-			sprintf(buf, NT_RECV_FORMAT_TYPE_0E, n, g_14cbc84);
+		if (*(unsigned char*) nt_RecvBuffer == ' ' &&
+		    *(unsigned char*) (nt_RecvBuffer + 0x10) == 0x0e) {
+			sprintf(buf, NT_RECV_FORMAT_TYPE_0E, n, nt_LastRecvSequence);
 			goto purge;
 		}
-		sprintf(buf, NT_RECV_FORMAT_SEQUENCE, n, g_14cbc84);
+		sprintf(buf, NT_RECV_FORMAT_SEQUENCE, n, nt_LastRecvSequence);
 	}
-	g_14cbc84 = n;
+	nt_LastRecvSequence = n;
 purge:
-	nt_RecordPacketStats(g_14cbca4, g_14cbcac & 0xffff, 1);
-	g_14cbca4 = 0;
-	g_14cbcac = 0;
+	nt_RecordPacketStats(nt_RecvBuffer, nt_RecvOffset & 0xffff, 1);
+	nt_RecvBuffer = 0;
+	nt_RecvOffset = 0;
 	return 0;
 }

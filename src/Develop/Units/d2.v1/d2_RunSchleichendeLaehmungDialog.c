@@ -29,7 +29,7 @@ typedef struct F8 {
 extern KABINETT_ENTITY_SLOT gm_EntitySlotTable[];
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char gm_ActiveTownIndex;
-extern float g_6628ac;
+extern float flt_0_02;
 extern int io_RightButtonReleased;
 
 int __cdecl gm_CalcPersonWealth(unsigned short);

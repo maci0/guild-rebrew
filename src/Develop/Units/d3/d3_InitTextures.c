@@ -1,28 +1,28 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
-extern int g_10405cc;
-extern int g_67bd2c;
+extern int d3_TextureRootDir;
+extern int d3_DefaultMipLevels;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* d3_TextureBank;
-extern int g_10404c0[32];
-extern int g_10405c0;
-extern int g_1040540[32];
-extern int g_10405c8;
-extern char g_67bd38[];
+extern int d3_TextureScrollUOffsets[32];
+extern int d3_NextTextureId;
+extern int d3_TextureScrollVOffsets[32];
+extern int d3_TextureScrollLastTick;
+extern char str_d3_ts_InitTextures_tex[];
 
 void* __cdecl m_alloc(int, void*);
 
 /* ADDRESS: GOLDDE 0x00450f90 */
 void __cdecl d3_InitTextures(unsigned int n, int levels)
 {
-	g_10405cc = 0;
+	d3_TextureRootDir = 0;
 	d3_TextureBankCount = n;
-	g_67bd2c = levels;
-	g_10405c4 = 0;
-	(*(void**)&d3_TextureBank) = m_alloc(n * 0x70, g_67bd38);
-	memset(g_10404c0, 0, sizeof(g_10404c0));
-	g_10405c0 = 0;
-	memset(g_1040540, 0, sizeof(g_1040540));
-	g_10405c8 = gm_GameTicks;
+	d3_DefaultMipLevels = levels;
+	d3_TextureCount = 0;
+	(*(void**)&d3_TextureBank) = m_alloc(n * 0x70, str_d3_ts_InitTextures_tex);
+	memset(d3_TextureScrollUOffsets, 0, sizeof(d3_TextureScrollUOffsets));
+	d3_NextTextureId = 0;
+	memset(d3_TextureScrollVOffsets, 0, sizeof(d3_TextureScrollVOffsets));
+	d3_TextureScrollLastTick = gm_GameTicks;
 }

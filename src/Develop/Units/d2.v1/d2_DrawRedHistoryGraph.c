@@ -14,7 +14,7 @@ typedef struct {
 	char pad10[0x18];
 } GRAPH_VALUE;
 
-extern GRAPH_SAMPLE g_99ec20[16];
+extern GRAPH_SAMPLE gm_CityHistorySamples[16];
 extern float g_662a94;
 
 void __cdecl d2_DrawLine(int, int, int, int, int, int, int);
@@ -37,21 +37,21 @@ void __cdecl d2_DrawRedHistoryGraph(GRAPH_VALUE cur, int w, int h)
 	step = (w - 0x69) / 16;
 	maxValue = -1.0f;
 	for (i = 0; i < 16; i++) {
-		if (g_99ec20[i].d > maxValue) {
-			maxValue = g_99ec20[i].d;
+		if (gm_CityHistorySamples[i].d > maxValue) {
+			maxValue = gm_CityHistorySamples[i].d;
 		}
 	}
 	scale = (h - 0x1e);
 	base = (h - 0x16);
 	x = 0x2d;
 	for (i = 1; i < 16; i++) {
-		prevValue = (CLAMP0(g_99ec20[i - 1].b));
-		nextValue = (CLAMP0(g_99ec20[i].b));
+		prevValue = (CLAMP0(gm_CityHistorySamples[i - 1].b));
+		nextValue = (CLAMP0(gm_CityHistorySamples[i].b));
 		nx = x + step;
 		d2_DrawLine(x, (base - prevValue * scale), nx, (base - nextValue * scale), 0xee, 0x10, 0x10);
 		x = nx;
 	}
-	prevValue = (CLAMP0(g_99ec20[15].b));
+	prevValue = (CLAMP0(gm_CityHistorySamples[15].b));
 	nextValue = (CLAMP0(cur.b));
 	d2_DrawLine(step * 15 + 0x2d, (base - prevValue * scale), step * 16 + 0x2d, (base - nextValue * scale), 0xee, 0x10, 0x10);
 }
