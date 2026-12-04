@@ -73,7 +73,7 @@ int __cdecl d2_ShowHauntingDialog(char* subject)
 	q[0] = 1;
 	q[1] = 0x400;
 	q[4] = 6;
-	v = (char*) d2_OpenTargetPicker(q, (char*) g_14b5574, 0, 0);
+	v = d2_OpenTargetPicker(q, (char*) g_14b5574, 0, 0);
 	if (v == 0) {
 		return d3_EndCameraAndUiMode();
 	}
@@ -116,10 +116,10 @@ int __cdecl d2_ShowHauntingDialog(char* subject)
 					for (i = 0; i < 0x3e; i++) {
 						*(int*) (req + i * 4) = 0;
 					}
-					req[4] = (char) 0x88;
+					req[4] = 0x88;
 					req[0x36] = 2;
 					*(int*) (req + 0x64) = n;
-					*(int*) (req + 8) = *(int*)&((ENTITY_RECORD*)(gm_EntityIdField - 4))[*(unsigned short*) (subject + 0x27)].entity_id;
+					*(int*) (req + 8) = *&((ENTITY_RECORD*)(gm_EntityIdField - 4))[*(unsigned short*) (subject + 0x27)].entity_id;
 					*(int*) (req + 0xc) = *(int*) (subject + 1);
 					*(int*) (req + 0x28) = gm_GameTime;
 					*(int*) (req + 0x2c) = gm_GameTimeHour;

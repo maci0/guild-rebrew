@@ -141,11 +141,11 @@ void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 		for (count = 0; count < n; count++) {
 			h = d2_AddElementToWindow(i, j, (int) ids[count] + 0xdf, d2_CurrentWindowId);
 			vp = (unsigned char*) &((D2_CONTROL_TL*)d2_Controls)[h];
-			*(int*)&((D2_CONTROL_TL*)vp)->value_05c = 1;
-			*(int*)&((D2_CONTROL_TL*)vp)->flags_1d0 = 3;
-			*(int*)&((D2_CONTROL_TL*)vp)->value_1dc = 100;
-			*(int*)&((D2_CONTROL_TL*)vp)->value_1e0 = 0x10;
-			*(int*)&((D2_CONTROL_TL*)vp)->font = 0x54;
+			*&((D2_CONTROL_TL*)vp)->value_05c = 1;
+			*&((D2_CONTROL_TL*)vp)->flags_1d0 = 3;
+			*&((D2_CONTROL_TL*)vp)->value_1dc = 100;
+			*&((D2_CONTROL_TL*)vp)->value_1e0 = 0x10;
+			*&((D2_CONTROL_TL*)vp)->font = 0x54;
 			d2_SetControlText(h, *(int*) (0x14a79c0 + (int) ids[count] * 8));
 			handles[count] = h;
 			d2_SetElementEnabled(h, 1);
@@ -218,7 +218,7 @@ void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 				req.date1 = gm_GameTimeHour;
 				req.date2 = gm_GameTimeSliceDword;
 				req.date3 = gm_GameTimeTailWord;
-				req.good = (unsigned short) ids[sel];
+				req.good = ids[sel];
 				j = 0;
 				p = (unsigned char*) 0x7f4ca4;
 				do {

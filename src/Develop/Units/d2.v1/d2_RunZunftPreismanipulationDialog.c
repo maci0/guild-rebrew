@@ -45,26 +45,26 @@ void __cdecl d2_RunZunftPreismanipulationDialog(void)
 	int n;
 	int h;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-	n = gm_CheckZunftPreismanipulation((char*) ((unsigned long)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) *(unsigned short*) &gm_LocalPlayerSlot]));
+	n = gm_CheckZunftPreismanipulation((char*) ((unsigned long)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) *&gm_LocalPlayerSlot]));
 	if (n != 1) {
 		if (n == -1) {
-			d2_ShowModalMessageBox((void*) *(int*) &g_14aad38, 0);
+			d2_ShowModalMessageBox((void*) *&g_14aad38, 0);
 			return;
 		}
-		d2_CheckActionBlocker((void*) ((unsigned long)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) *(unsigned short*) &gm_LocalPlayerSlot]), 3);
+		d2_CheckActionBlocker((void*) ((unsigned long)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) *&gm_LocalPlayerSlot]), 3);
 		return;
 	}
 	h = d2_LoadForm(0, 0, "LOCATIONS\\ZUNFTHAUS\\LEVEL1");
 	d2_CenterDialogWindows(h);
 	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(h, 0);
-	d2_InitWindowBounds(*(int*) &d2_CurrentWindowId);
+	d2_InitWindowBounds(*&d2_CurrentWindowId);
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x1643));
 	d2_SetForm(h, 2);
 	i = 0;
 	do {
-		n = d2_AddElementToWindow(pos[i][0] - 0x28, pos[i][1] - 0x46, i + 0x5a2, *(int*) &d2_CurrentWindowId);
+		n = d2_AddElementToWindow(pos[i][0] - 0x28, pos[i][1] - 0x46, i + 0x5a2, *&d2_CurrentWindowId);
 		ids[i] = n;
 		i++;
 		((D2_CONTROL_TL*)*(void**)&d2_Controls)[n].value_05c = 1;
@@ -72,7 +72,7 @@ void __cdecl d2_RunZunftPreismanipulationDialog(void)
 	cur = 0;
 	((D2_CONTROL_TL*)*(void**)&d2_Controls)[ids[0]].value_03c = 1;
 	d2_SetForm(h, 3);
-	n = (unsigned int) *(unsigned short*) &gm_LocalPlayerSlot;
+	n = (unsigned int) *&gm_LocalPlayerSlot;
 	if (((ENTITY_RECORD*)gm_EntitySlotTable)[n].gender == 0) {
 		n = ((ENTITY_RECORD*)gm_EntitySlotTable)[n].unk_165[4] + 0x253;
 	} else {
@@ -80,30 +80,30 @@ void __cdecl d2_RunZunftPreismanipulationDialog(void)
 	}
 	io_AppendText((char*) (0x1644), n, 3, 0x1649);
 	d2_SetForm(h, 4);
-	d2_CreateButtonRow(*(int*) &d2_CurrentWindowId, 0, sel, 3,
+	d2_CreateButtonRow(*&d2_CurrentWindowId, 0, sel, 3,
 	    *(char**) &g_14aac34, *(char**) &g_14aac38, *(char**) &g_14aac3c);
-	*(int*) &d2_DialogButtonAction = -1;
+	*&d2_DialogButtonAction = -1;
 	do {
-		if (*(int*) &io_RightButtonReleased != 0) {
-			*(int*) &d2_DialogCloseRequested = 1;
+		if (*&io_RightButtonReleased != 0) {
+			*&d2_DialogCloseRequested = 1;
 		}
-		if (*(int*) &d2_DialogButtonAction != -1) {
+		if (*&d2_DialogButtonAction != -1) {
 			n = *(int*) &g_67d370;
 			if (n == sel[2]) {
-				*(int*) &d2_DialogCloseRequested = 1;
+				*&d2_DialogCloseRequested = 1;
 			} else if (n == sel[0]) {
-				n = *(unsigned short*) &gm_LocalPlayerSlot;
+				n = *&gm_LocalPlayerSlot;
 				pb[0] = 3;
 				pb[1] = cur + 1;
 				pb[2] = 1;
 				gm_ExecZunftPreismanipulation((char*) &((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) n], pb);
-				*(int*) &d2_DialogCloseRequested = 1;
+				*&d2_DialogCloseRequested = 1;
 			} else if (n == sel[1]) {
 				pa[0] = 3;
 				pa[1] = cur + 1;
 				pa[2] = -1;
-				gm_ExecZunftPreismanipulation((char*) &((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) *(unsigned short*) &gm_LocalPlayerSlot], pa);
-				*(int*) &d2_DialogCloseRequested = 1;
+				gm_ExecZunftPreismanipulation((char*) &((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned int) *&gm_LocalPlayerSlot], pa);
+				*&d2_DialogCloseRequested = 1;
 			} else {
 				j = 0;
 				do {
@@ -113,7 +113,7 @@ void __cdecl d2_RunZunftPreismanipulationDialog(void)
 						((D2_CONTROL_TL*)*(void**)&d2_Controls)[ids[j]].value_03c = 1;
 						d2_SetForm(h, 3);
 						io_AppendText((char*) ((int) &str_dollar_C));
-						n = (unsigned int) *(unsigned short*) &gm_LocalPlayerSlot;
+						n = (unsigned int) *&gm_LocalPlayerSlot;
 						if (((ENTITY_RECORD*)gm_EntitySlotTable)[n].gender == 0) {
 							n = ((ENTITY_RECORD*)gm_EntitySlotTable)[n].unk_165[4] + 0x253;
 						} else {

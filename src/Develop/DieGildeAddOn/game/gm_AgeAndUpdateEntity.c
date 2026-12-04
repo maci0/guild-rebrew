@@ -53,7 +53,7 @@ double __cdecl gm_AgeAndUpdateEntity(char* entity)
 	if (*(unsigned short*) entity == 0xffff) {
 		return g_662a94;
 	}
-	if (*(char*) (entity + 2) == 0x0f) {
+	if (entity[2] == 0x0f) {
 		v4 = gm_CanDeleteEntity(entity);
 		if (v4 != 0) {
 			cm_RequestKillSpieler(*(int*) (entity + 4), 1);
@@ -61,7 +61,7 @@ double __cdecl gm_AgeAndUpdateEntity(char* entity)
 		}
 		return g_662a94;
 	}
-	if (*(char*) (entity + 2) == 0x14) {
+	if (entity[2] == 0x14) {
 		v4 = gm_DecayServantHealth(entity);
 		if (v4 == 1) {
 			c = 0;
@@ -82,7 +82,7 @@ double __cdecl gm_AgeAndUpdateEntity(char* entity)
 			cm_SendCopyEntityData(msg);
 			e = *(int*) (entity + 0x16c);
 			if (e != 0 && *(unsigned short*) (e + 0x27) != 0xffff) {
-				kind = *(char*) (gm_SlotTableKindView +
+				kind = *(gm_SlotTableKindView +
 				                 *(unsigned short*) (e + 0x27) * 0x21c);
 				if (kind == 6 || kind == 7) {
 					io_FormatTextBuffer(nb, 0x414a, *(unsigned short*) entity, e);
@@ -173,7 +173,7 @@ double __cdecl gm_AgeAndUpdateEntity(char* entity)
 	}
 	if ((*(unsigned char*) (entity + 0x1cc) & 2) != 0) {
 		v10 = *(float*) (entity + 0x1c) -
-		      (float) (int) ((gm_RandomMod(0x10) & 0xffff) + 0x11);
+		      (float) ((gm_RandomMod(0x10) & 0xffff) + 0x11);
 		cm_BeginPacketFieldDelta(entity, *(int*) (entity + 4));
 		cm_AppendPacketFieldDelta(4, 1, 0x1c, &v10);
 		cm_RequestChangeAttribute();
@@ -199,7 +199,7 @@ double __cdecl gm_AgeAndUpdateEntity(char* entity)
 			gm_QueuedCommandCount += 1;
 			e = *(int*) (entity + 0x16c);
 			if (e != 0 && *(unsigned short*) (e + 0x27) != 0xffff) {
-				kind = *(char*) (gm_SlotTableKindView +
+				kind = *(gm_SlotTableKindView +
 				                 *(unsigned short*) (e + 0x27) * 0x21c);
 				if (kind == 6 || kind == 7) {
 					io_FormatTextBuffer(nb, 0x1c51, e, *(unsigned short*) entity);
@@ -213,7 +213,7 @@ double __cdecl gm_AgeAndUpdateEntity(char* entity)
 		}
 		return v10;
 	}
-	v15 = (float) *(unsigned short*) (entity + 0xa);
+	v15 = *(unsigned short*) (entity + 0xa);
 	if (v15 <= *(float*) (entity + 0x20)) {
 		v10 = ((*(float*) (entity + 0x1c) - *(float*) (entity + 0x10)) /
 		       *(float*) (entity + 0x20)) *
@@ -234,11 +234,11 @@ double __cdecl gm_AgeAndUpdateEntity(char* entity)
 		gm_QueuedCommandCount += 1;
 	}
 	v11 = (double) *(int*) (entity + 0x24) + v10;
-	v15 = (float) v11;
+	v15 = v11;
 	if (v11 <= 0.0) {
 		c = 0;
 		if ((*(unsigned char*) (entity + 0x1cc) & 1) != 0 &&
-		    *(char*) (entity + 2) != 6 && *(char*) (entity + 2) != 7) {
+		    entity[2] != 6 && entity[2] != 7) {
 			float v14 = 0.0f;
 			v10 = 100.0f;
 			cm_BeginPacketFieldDelta(entity, *(int*) (entity + 4));
@@ -268,7 +268,7 @@ double __cdecl gm_AgeAndUpdateEntity(char* entity)
 		gm_QueuedCommandCount += 1;
 		e = *(int*) (entity + 0x16c);
 		if (e != 0 && *(unsigned short*) (e + 0x27) != 0xffff) {
-			kind = *(char*) (gm_SlotTableKindView +
+			kind = *(gm_SlotTableKindView +
 			                 *(unsigned short*) (e + 0x27) * 0x21c);
 			if (kind == 6 || kind == 7) {
 				if ((*(unsigned char*) (entity + 0x1cc) & 4) != 0) {

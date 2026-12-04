@@ -35,7 +35,7 @@ void __cdecl d2_LayoutProduktionSlotGrid(int a0, int a1, int a2, unsigned int a3
     p = (int*) ((int) &g_778d40 + 0x10);
     do {
         if (*p == -1) {
-            *p = d2_AddElementToWindow(0, 0, 0x743, *(int*) &d2_CurrentWindowId);
+            *p = d2_AddElementToWindow(0, 0, 0x743, *&d2_CurrentWindowId);
         }
         p += 5;
     } while ((int) p < ((int) &g_778d40 + 0x60));

@@ -11,7 +11,7 @@ void __cdecl cm_RequestMoveCredits(int dst_id, int src_id, char kind, int amount
 	buf[0] = 0x0f;
 	*(int*) (buf + 0x10) = dst_id;
 	*(int*) (buf + 0x14) = src_id;
-	*(char*) (buf + 0x1c) = kind;
+	buf[0x1c] = kind;
 	*(int*) (buf + 0x1d) = amount;
 	cm_EnqueueClientPacket(buf);
 }

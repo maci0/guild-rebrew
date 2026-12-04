@@ -41,7 +41,7 @@ int __cdecl ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* it
 	rec = 0;
 	owner = 0;
 	if (*targetCmd == 1) {
-		rec = (char*) gm_FindRecordById(*(unsigned int*) (targetCmd + 4));
+		rec = gm_FindRecordById(*(unsigned int*) (targetCmd + 4));
 		if (rec == 0) {
 			goto fail;
 		}
@@ -142,7 +142,7 @@ done:
 		*(int*) (itemCmd + 0x10) = 0;
 	}
 	if (*(float*) (itemCmd + 0x14) > 0.0f && *(float*) (itemCmd + 0x14) < 1.0f) {
-		i = (int) ((float) i * *(float*) (itemCmd + 0x14));
+		i = ((float) i * *(float*) (itemCmd + 0x14));
 	}
 	return ((i < (int) gm_GetSeasonPrice(*(int*) (itemCmd + 4), gm_ActiveTownIndex)) - 1U) & 0xb;
 

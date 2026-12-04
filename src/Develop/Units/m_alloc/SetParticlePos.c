@@ -17,9 +17,9 @@ int __cdecl SetParticlePos(char** a, int* x, int* y, int* z)
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "invalid object");
 		return 0;
 	}
-	v[0] = (float) *x;
-	v[1] = (float) *y;
-	v[2] = (float) *z;
+	v[0] = *x;
+	v[1] = *y;
+	v[2] = *z;
 	d3_SetEffectPosition(e, v);
 	return 0;
 }

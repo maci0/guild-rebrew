@@ -66,7 +66,7 @@ unsigned int __cdecl d2_ChooseRoutingGood(int a0, int a1, unsigned int a2)
 	for (i = 0; i < 7; i++) {
 		v6 = d2_CreateWindowTextButton(0, 4 + i * 0x1e, *(int*) (0x14a56e8 + i * 4));
 		handles[i] = v6;
-		v7 = gm_QueryEntities(*(int*) (a0 + 0x5d), 2, 6, 0, *(int*) (ids + i));
+		v7 = gm_QueryEntities(*(int*) (a0 + 0x5d), 2, 6, 0, *(ids + i));
 		*(int*) (&((D2_CONTROL_TL*) (d2_Controls))[v6].associated_object) = v7;
 		d2_AddToRadioGroup(k, v6);
 	}
@@ -100,7 +100,7 @@ unsigned int __cdecl d2_ChooseRoutingGood(int a0, int a1, unsigned int a2)
 					((D2_CONTROL_TL*) (d2_Controls))[v6].flags_1d0 = 3;
 					((D2_CONTROL_TL*) (d2_Controls))[v6].value_1e4 = 0x525;
 					items[i] = *(unsigned short*) p2;
-					p2 = (char*) gm_NextEntityQueryMatch();
+					p2 = gm_NextEntityQueryMatch();
 					i++;
 				}
 			}

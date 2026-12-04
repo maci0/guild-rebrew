@@ -35,7 +35,7 @@ int __cdecl gm_CalcOwnerAndStockValue(char* bld, int flag)
 			slot = (char*) gm_QueryEntities(*(int*) (slot + 0x14), 1, 5);
 			if (slot != 0) {
 				do {
-					val = (int) (gm_GetSeasonPrice(*(unsigned short*) slot,
+					val = (gm_GetSeasonPrice(*(unsigned short*) slot,
 					                          gm_ActiveTownIndex)
 					             + (float) val);
 					slot = (char*) gm_NextEntityQueryMatch();

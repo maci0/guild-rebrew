@@ -65,24 +65,24 @@ int __cdecl ai_FindDunkleEckeStraftat(unsigned short* subject, Blk24* firstMessa
 				found[k] = 0;
 			}
 			n = 0;
-			ent = (unsigned char*) gm_StartFilteredEntitySearch(1, 5, 0x16);
+			ent = gm_StartFilteredEntitySearch(1, 5, 0x16);
 			if (ent != 0) {
 				do {
 					if (*(unsigned short*) (ent + 0x27) != 0xffff &&
-					    *(unsigned short*) (ent + 0x27) != *(unsigned short*) subject &&
+					    *(unsigned short*) (ent + 0x27) != *subject &&
 					    ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*ent].level > 1 &&
-					    (obj = (unsigned char*) gm_QueryEntities(*(unsigned int*) (ent + 0x5d), 1, 0, 0x120)) != 0 &&
-					    (obj = (unsigned char*) gm_QueryEntities(*(unsigned int*) (obj + 0x14), 1, 0, 300)) != 0) {
+					    (obj = gm_QueryEntities(*(unsigned int*) (ent + 0x5d), 1, 0, 0x120)) != 0 &&
+					    (obj = gm_QueryEntities(*(unsigned int*) (obj + 0x14), 1, 0, 300)) != 0) {
 						found[n * 2] = (int) ent;
 						found[n * 2 + 1] = (int) obj;
 						n++;
 					}
-					ent = (unsigned char*) gm_FindNextFilteredEntity();
+					ent = gm_FindNextFilteredEntity();
 				} while (ent != 0);
 				if (n != 0) {
 					k = gm_RandomMod(n) & 0xffff;
 					pair = &found[k * 2];
-					i = (unsigned short) gm_RandomMod(3);
+					i = gm_RandomMod(3);
 					ent = (unsigned char*) pair[0];
 					obj = (unsigned char*) pair[1];
 					tries = 3;
@@ -90,18 +90,18 @@ int __cdecl ai_FindDunkleEckeStraftat(unsigned short* subject, Blk24* firstMessa
 						if (gm_GetStraftatEvidenceOffer(*(unsigned int*) (obj + 0x1c + i * 4),
 								 (void*) ((unsigned int) *(unsigned short*) (ent + 0x27) * 0x21c + ((int) &gm_GameTimeHour + 0x9c)),
 								 &val, &out2, &out1) != 0 &&
-						    !((float) total * *(float*) &g_662b10 < (float) val)) {
+						    !((float) total * *&g_662b10 < (float) val)) {
 							amt_GetRoleTemplate(*(unsigned char*) ((out2 & 0xffff) * 0x21c + ((int) &gm_GameTimeHour + 0x202)), &rec);
-							if ((unsigned short) gm_RandomMod(0xc) > (unsigned short) rec.x8) {
+							if (gm_RandomMod(0xc) > (unsigned short) rec.x8) {
 								return 0;
 							}
-							if ((float) gm_RandomFloat01() < *(float*) &g_6628cc) {
+							if ((float) gm_RandomFloat01() < *&g_6628cc) {
 								memset(firstMessage, 0, 0x18);
 								memset(secondMessage, 0, 0x18);
 							} else {
 								firstMessage->type = 0x13;
 								firstMessage->object = *(unsigned int*) (obj + 0x1c + i * 4);
-								firstMessage->param = (unsigned int) val;
+								firstMessage->param = val;
 								secondMessage->type = 4;
 								secondMessage->object = *(unsigned int*) (ent + 1);
 							}

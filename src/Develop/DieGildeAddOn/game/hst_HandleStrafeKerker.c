@@ -15,7 +15,7 @@ int __cdecl hst_HandleStrafeKerker(int* record, int slot, char* arg)
 
 	if (*arg != '-')
 		return 0;
-	c = (char) atoi(arg + 1);
+	c = atoi(arg + 1);
 	if (record == 0 || slot >= 8)
 		return 0;
 	e = gm_LookupEntityRecordById(record[slot * 2 + 1]);

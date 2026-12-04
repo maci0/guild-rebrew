@@ -46,7 +46,7 @@ void __cdecl he_RestartMarktSupervisor(void)
 	if (p != 0) {
 		he_FreeAction(p);
 	}
-	m.b4 = (char) 0x3b;
+	m.b4 = 0x3b;
 	m.fc = -1;
 	m.b36 = 1;
 	m.f8 = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;

@@ -31,53 +31,53 @@ int __cdecl d2_CreateElementCore(unsigned int x, int y, int resourceId)
 	}
 	d2_ResolveResourceEntry(resourceId, &v4, &n);
 	*(int*) &((D2_CONTROL_TL*)slot)->data = v4;
-	*(int*) &((D2_CONTROL_TL*)slot)->value_008 = n;
-	*(int*) &((D2_CONTROL_TL*)slot)->kind = *(int*) (*(int*) &d2_FileObjTable + 0x3c + n * 0x54);
-	*(int*) &((D2_CONTROL_TL*)slot)->x = x;
-	*(int*) &((D2_CONTROL_TL*)slot)->y = y;
-	*(int*) &((D2_CONTROL_TL*)slot)->clip_left = d2_ClipLeft;
-	*(int*) &((D2_CONTROL_TL*)slot)->clip_right = d2_ClipRight;
-	*(int*) &((D2_CONTROL_TL*)slot)->clip_top = g_7725fc;
-	*(int*) &((D2_CONTROL_TL*)slot)->clip_bottom = d2_ClipBottom;
-	*(int*) &((D2_CONTROL_TL*)slot)->mode = 2;
-	*(int*) &((D2_CONTROL_TL*)slot)->font = d2_DefaultFont;
+	*&((D2_CONTROL_TL*)slot)->value_008 = n;
+	*&((D2_CONTROL_TL*)slot)->kind = *(int*) (*(int*) &d2_FileObjTable + 0x3c + n * 0x54);
+	*&((D2_CONTROL_TL*)slot)->x = x;
+	*&((D2_CONTROL_TL*)slot)->y = y;
+	*&((D2_CONTROL_TL*)slot)->clip_left = d2_ClipLeft;
+	*&((D2_CONTROL_TL*)slot)->clip_right = d2_ClipRight;
+	*&((D2_CONTROL_TL*)slot)->clip_top = g_7725fc;
+	*&((D2_CONTROL_TL*)slot)->clip_bottom = d2_ClipBottom;
+	*&((D2_CONTROL_TL*)slot)->mode = 2;
+	*&((D2_CONTROL_TL*)slot)->font = d2_DefaultFont;
 	d2_AddRefcount(n);
-	kind = *(int*) &((D2_CONTROL_TL*)slot)->kind;
+	kind = *&((D2_CONTROL_TL*)slot)->kind;
 	if (kind == 8) {
-		*(int*) &((D2_CONTROL_TL*)slot)->value_05c = 1;
+		*&((D2_CONTROL_TL*)slot)->value_05c = 1;
 	}
-	*(int*) &((D2_CONTROL_TL*)slot)->value_1e4 = -1;
-	*(int*) &((D2_CONTROL_TL*)slot)->value_1e8 = 0;
-	*(int*) &((D2_CONTROL_TL*)slot)->value_1ec = 0;
+	*&((D2_CONTROL_TL*)slot)->value_1e4 = -1;
+	*&((D2_CONTROL_TL*)slot)->value_1e8 = 0;
+	*&((D2_CONTROL_TL*)slot)->value_1ec = 0;
 	switch (kind) {
 	case 1:
 		tp = (char*) *(int*) &((D2_CONTROL_TL*)d2_Controls)[idx].data;
-		*(int*) &((D2_CONTROL_TL*)slot)->width = *(unsigned short*) (tp + 6);
-		*(int*) &((D2_CONTROL_TL*)slot)->height = *(unsigned short*) (tp + 8);
+		*&((D2_CONTROL_TL*)slot)->width = *(unsigned short*) (tp + 6);
+		*&((D2_CONTROL_TL*)slot)->height = *(unsigned short*) (tp + 8);
 		return idx;
 	case 4:
-		*(int*) &((D2_CONTROL_TL*)d2_Controls)[idx].value_088 = d2_AllocAnimationSlot(x, y, *(int*) &((D2_CONTROL_TL*)d2_Controls)[idx].data, 0);
+		*&((D2_CONTROL_TL*)d2_Controls)[idx].value_088 = d2_AllocAnimationSlot(x, y, *(int*) &((D2_CONTROL_TL*)d2_Controls)[idx].data, 0);
 		tp = (char*) *(int*) &((D2_CONTROL_TL*)d2_Controls)[idx].data;
-		*(int*) &((D2_CONTROL_TL*)d2_Controls)[idx].width = *(unsigned short*) (tp + 6);
-		*(int*) &((D2_CONTROL_TL*)d2_Controls)[idx].height = *(unsigned short*) (tp + 8);
+		*&((D2_CONTROL_TL*)d2_Controls)[idx].width = *(unsigned short*) (tp + 6);
+		*&((D2_CONTROL_TL*)d2_Controls)[idx].height = *(unsigned short*) (tp + 8);
 		return idx;
 	case 17:
 		tp = (char*) *(int*) &((D2_CONTROL_TL*)d2_Controls)[idx].data;
-		*(int*) &((D2_CONTROL_TL*)d2_Controls)[idx].width = *(short*) (tp + 0xc);
-		*(int*) &((D2_CONTROL_TL*)d2_Controls)[idx].height = *(short*) (tp + 0xe);
-		*(int*) &((D2_CONTROL_TL*)d2_Controls)[idx].value_088 = 2;
+		*&((D2_CONTROL_TL*)d2_Controls)[idx].width = *(short*) (tp + 0xc);
+		*&((D2_CONTROL_TL*)d2_Controls)[idx].height = *(short*) (tp + 0xe);
+		*&((D2_CONTROL_TL*)d2_Controls)[idx].value_088 = 2;
 		return idx;
 	case 5:
 	case 8:
-		*(int*) &((D2_CONTROL_TL*)slot)->value_088 = d2_ResourceOffset;
+		*&((D2_CONTROL_TL*)slot)->value_088 = d2_ResourceOffset;
 		tp = (char*) *(int*) &((D2_CONTROL_TL*)d2_Controls)[idx].data;
-		r = d2_GetBankEntry((int) tp, *(int*) &((D2_CONTROL_TL*)d2_Controls)[idx].value_088);
-		*(int*) &((D2_CONTROL_TL*)slot)->width = *(unsigned short*) (r + 2);
-		*(int*) &((D2_CONTROL_TL*)slot)->height = *(unsigned short*) (r + 6);
-		*(int*) &((D2_CONTROL_TL*)slot)->value_1dc = -1;
-		*(int*) &((D2_CONTROL_TL*)slot)->value_1e0 = -1;
-		*(int*) &((D2_CONTROL_TL*)slot)->value_1d4 = *(unsigned short*) (tp + 6);
-		*(int*) &((D2_CONTROL_TL*)slot)->value_1d8 = *(unsigned short*) (tp + 8);
+		r = d2_GetBankEntry((int) tp, *&((D2_CONTROL_TL*)d2_Controls)[idx].value_088);
+		*&((D2_CONTROL_TL*)slot)->width = *(unsigned short*) (r + 2);
+		*&((D2_CONTROL_TL*)slot)->height = *(unsigned short*) (r + 6);
+		*&((D2_CONTROL_TL*)slot)->value_1dc = -1;
+		*&((D2_CONTROL_TL*)slot)->value_1e0 = -1;
+		*&((D2_CONTROL_TL*)slot)->value_1d4 = *(unsigned short*) (tp + 6);
+		*&((D2_CONTROL_TL*)slot)->value_1d8 = *(unsigned short*) (tp + 8);
 		*(char*) &((D2_CONTROL_TL*)d2_Controls)[idx].value_07c = 8;
 		*(char*) &((D2_CONTROL_TL*)d2_Controls)[idx].value_07d = 8;
 		return idx;

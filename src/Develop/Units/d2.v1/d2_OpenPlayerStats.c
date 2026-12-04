@@ -89,9 +89,9 @@ void __cdecl d2_OpenPlayerStats(void)
 	save = d2_LoadForm(0, 0, (char*) ADDR_6AC890);
 	d2_CenterDialogWindows(save);
 	d2_SetForm(save, 0);
-	d2_InitWindowBounds(*(int*) &d2_CurrentWindowId);
+	d2_InitWindowBounds(*&d2_CurrentWindowId);
 	d2_SetForm(save, 3);
-	d2_CreateButtonRow(*(int*) &d2_CurrentWindowId, 0, out, 3, *(int*) 0x14b5294, *(int*) 0x14b5298, *(int*) 0x14b529c);
+	d2_CreateButtonRow(*&d2_CurrentWindowId, 0, out, 3, *(int*) 0x14b5294, *(int*) 0x14b5298, *(int*) 0x14b529c);
 	firstWindow = d2_RunGeldInfoDialog();
 	v3 = d2_CreateGebaeudeListPanel();
 	v4 = d2_RunMeisterListeDialog();
@@ -122,9 +122,9 @@ void __cdecl d2_OpenPlayerStats(void)
 		}
 		if (firstWindow != -1) {
 			d2_SetForm(firstWindow, 1);
-			d2_PopulateInventoryGrid(*(int*) (ADDR_7F4E18 + (*(unsigned short*) &gm_LocalPlayerSlot) * 0x21c), (char*) ADDR_776AA0, firstWindow, 1, 0);
+			d2_PopulateInventoryGrid(*(int*) (ADDR_7F4E18 + (*&gm_LocalPlayerSlot) * 0x21c), (char*) ADDR_776AA0, firstWindow, 1, 0);
 		}
-		if (v3 != -1 && *(int*) &d2_DialogButtonAction != -1) {
+		if (v3 != -1 && *&d2_DialogButtonAction != -1) {
 			for (i = 0; i < g_775338; i++) {
 				if (d2_CurrentElementId == *(int*) (ADDR_778900 + i * 4)) {
 					d2_SetGroupVisibility(save, 0);
@@ -136,7 +136,7 @@ void __cdecl d2_OpenPlayerStats(void)
 		}
 		if (v4 != -1) {
 			d2_SetForm(v4, 0);
-			if (*(int*) &d2_DialogButtonAction != -1) {
+			if (*&d2_DialogButtonAction != -1) {
 				t1 = d2_GetFormWindow(v4, 3);
 				t2 = d2_GetFormWindow(v4, 2);
 				if (d2_CurrentElementId == g_776c90) {
@@ -158,7 +158,7 @@ void __cdecl d2_OpenPlayerStats(void)
 						obj = *(int*) i;
 						cm_BeginPacketFieldDelta(obj, *(int*) (obj + 1));
 						delta = *(unsigned short*) i - *(unsigned short*) &cm_PacketDeltaBase + 0x39;
-						cm_AppendPacketFieldDelta(4, 1, (unsigned short) delta, &n);
+						cm_AppendPacketFieldDelta(4, 1, delta, &n);
 						cm_RequestChangeAttribute();
 						q = gm_FindBuildingOwner(*(int*) i);
 						n = n - *(int*) (*(int*) i + 0x39);

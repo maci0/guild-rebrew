@@ -84,15 +84,15 @@ int __cdecl cut_UpdateActiveBombs(void)
                                  *(float*) (*(int*) (m + 0x34) + 0x50);
                             v[2] = *(float*) (obj + 0x54) -
                                  *(float*) (*(int*) (m + 0x34) + 0x54);
-                            dist = (float) sqrt(v[2] * v[2] + v[1] * v[1] +
+                            dist = sqrt(v[2] * v[2] + v[1] * v[1] +
                                                 v[0] * v[0]);
                             if (dist < 170.0f) {
-                                d = (int) ((double) (cut_RandMod((unsigned char) r[6] -
+                                d = ((double) (cut_RandMod((unsigned char) r[6] -
                                                                  (unsigned char) r[5]) +
                                                      (unsigned char) r[5]) *
                                            (*(float*) (e + 0x1c) *
                                             0.01));
-                                t = (int) ((double) d *
+                                t = ((double) d *
                                            (1.0 - dist * (1.0f / 170.0f)));
                                 *(int*) (*q + 0x24) -= t;
                                 if (*(int*) (*q + 0x16c) == *(int*) &cut_CombatDefenderEntity)

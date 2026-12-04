@@ -53,8 +53,8 @@ void __cdecl d2_UpdateKanoneCamera(char* o, float dt)
 			goto tail;
 		}
 		if (*(int*) (o + 0x88) == 0) {
-			*(int*) (o + 0x80) = (int) io_ActiveCursorX;
-			*(int*) (o + 0x84) = (int) io_ActiveCursorY;
+			*(int*) (o + 0x80) = io_ActiveCursorX;
+			*(int*) (o + 0x84) = io_ActiveCursorY;
 			*(int*) (o + 0x88) = 1;
 			*(float*) (o + 0x60) = 0;
 			*(float*) (o + 0x5c) = 0;
@@ -65,9 +65,9 @@ void __cdecl d2_UpdateKanoneCamera(char* o, float dt)
 		if (*(int*) (o + 0x88) != 1)
 			goto no_track;
 		drow = (int) io_ActiveCursorX - *(int*) (o + 0x80);
-		*(int*) (o + 0x80) = (int) io_ActiveCursorX;
+		*(int*) (o + 0x80) = io_ActiveCursorX;
 		dcol = (int) io_ActiveCursorY - *(int*) (o + 0x84);
-		*(int*) (o + 0x84) = (int) io_ActiveCursorY;
+		*(int*) (o + 0x84) = io_ActiveCursorY;
 		*(float*) (o + 0x10) = *(float*) (o + 0x10) - (float) dcol * g_665f4c;
 		*(float*) (o + 0x14) = *(float*) (o + 0x14) - (float) drow * g_665f48;
 		goto tail;
@@ -152,5 +152,5 @@ tail:
 		*(float*) (o + 0x10) = MIN(MAX(*(float*) (o + 0x10), g_665f18), g_665f14);
 		*(float*) (o + 0x58) = 0;
 	}
-	*(float*) (o + 0x14) = (float) fmod(*(float*) (o + 0x14), g_662958);
+	*(float*) (o + 0x14) = fmod(*(float*) (o + 0x14), g_662958);
 }

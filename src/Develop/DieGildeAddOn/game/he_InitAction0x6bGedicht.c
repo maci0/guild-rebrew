@@ -18,7 +18,7 @@ void __cdecl he_InitAction0x6bGedicht(char* e)
 	if ((e[0x78] & 4) == 0) {
 		*(short*) (e + 0xac) = gm_GetGedichtCount();
 		*(int*) (e + 0xb4) = -1;
-		*(pos14_7f4c00*) (e + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
+		*(pos14_7f4c00*) (e + 0x52) = (*&gm_GameTime);
 		*(int*) (e + 0x84) = cm_SendSetHE(0, e);
 	}
 }

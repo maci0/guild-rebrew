@@ -11,7 +11,7 @@ void __cdecl he_NotifyAlchemistEssence(void* slot, void* actor, void* building, 
 {
 	char t;
 
-	t = *(char*) ((char*) slot + 2);
+	t = *((char*) slot + 2);
 	if (t == 6 || t == 7) {
 		io_FormatTextBuffer(io_MessageFormatBuf, 0x4074, (char*) actor + 0x30, (char*) actor + 0x40,
 		    essenceId + 0x4172);

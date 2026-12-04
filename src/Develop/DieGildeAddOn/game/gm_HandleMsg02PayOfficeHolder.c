@@ -73,10 +73,10 @@ found:
 	v = gm_RandomMod(4) & 0xffff;
 	d = (double) v + 2.0;
 	w = gm_CalcPersonWealth(*(short*) hit);
-	v = (int) (((double) w * d) * 0.01);
+	v = (((double) w * d) * 0.01);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7,
-	    *(unsigned short*) hit, *(unsigned short*) ent,
-	    *(unsigned char*) (msg + 8 + i * 0x18) + 0x253, v);
+	    *hit, *ent,
+	    *(msg + 8 + i * 0x18) + 0x253, v);
 	cm_RequestTransferCurrencyNoKill(*request, *(int*) ((char*) hit + 4), gm_ActiveTownIndex, v);
 	he_PostEntityMessage(*((int*) ent + 1), *((int*) ent + 1), buf,
 	    0x100 < strlen(buf), 0x603, 0);

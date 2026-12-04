@@ -103,7 +103,7 @@ void __cdecl d2_RunZigeunerBlutracheDialog(void *arg)
     d2_CreateButtonRow(d2_CurrentWindowId, 0, buttons, 2, g_14b59fc, g_14b5a00);
     do {
         if (refresh) {
-            count = gm_CountBuildingExtensions((char *)arg) + 1;
+            count = gm_CountBuildingExtensions(arg) + 1;
             last = gm_GameTicks;
             refresh = 0;
             d2_SetForm(window, 1);

@@ -64,7 +64,7 @@ int __cdecl gm_HandleLostLongDistanceTransport(int* a1)
 	}
 	if (count == 0)
 		return 0x400;
-	d = (*(pos14_7f4c00*)&gm_GameTime);
+	d = (*&gm_GameTime);
 	d.a++;
 	index = gm_RandomMod(count);
 	s = ss[index];

@@ -9,7 +9,7 @@ int __cdecl ReadBufferedInputCharacter(void* a)
 
 	if (--*(int*) ((char*) a + 4) >= 0) {
 		c = *(*(unsigned char**) a)++;
-		return (int) c;
+		return c;
 	}
 	return filbuf(a);
 }

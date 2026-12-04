@@ -85,7 +85,7 @@ void __cdecl he_RunTaschendieb(int event)
 		*(unsigned short*) (t + 3) = gm_GameTimeTailWord;
 		gm_AddTime(t, 0, 6, 0);
 		*(unsigned char*) (event + 0xd2) =
-		    (unsigned char) (*(unsigned char*) (event + 0xd2) % 6);
+		    (*(unsigned char*) (event + 0xd2) % 6);
 		v15 = (int) v14;
 	} else {
 		*(int*) (event + 0x70) = 1;
@@ -102,12 +102,12 @@ void __cdecl he_RunTaschendieb(int event)
 				do {
 					v14 = (unsigned short*) gm_LookupEntityRecordById(*v16);
 					if (v14 != 0) {
-						v6 = (int) (*(unsigned char*) (v14 + 0x41)
+						v6 = (*(unsigned char*) (v14 + 0x41)
 						    * 0.023809524f + 1.0f);
 						v7 = (gm_RandomMod(4) & 0xffff) + 3;
 						for (i = 0; i < v7; i++) {
 							v15 = v15
-							    + ((gm_RandomMod((unsigned short) ((v6 + 1) * v6)) & 0xffff)
+							    + ((gm_RandomMod(((v6 + 1) * v6)) & 0xffff)
 							    + v6 * 2) * 2;
 						}
 						cm_SendCancelCharacterActions(*(int*) (v14 + 2));
@@ -122,7 +122,7 @@ void __cdecl he_RunTaschendieb(int event)
 				} while (v17);
 				v5 = gm_ConvertUnitsToAmount(v15, gm_ActiveTownIndex);
 				v6 = gm_GetBuildingTechEffect(v4, 1, 1);
-				v5 = (int) (((float) v6 * 0.01f + 1.0f) * v5);
+				v5 = (((float) v6 * 0.01f + 1.0f) * v5);
 				cm_RequestTransferCurrencyNoKill(*(int*) (v18 + 4), -1,
 				    gm_ActiveTownIndex, v5);
 				*(int*) (v4 + 0x4d) = *(int*) (v4 + 0x4d) + v5;
@@ -156,9 +156,9 @@ void __cdecl he_RunTaschendieb(int event)
 		v13[4] = 0xf;
 		v9 = v13[gm_RandomMod(5) & 0xffff];
 		if (v8 != 0) {
-			v6 = (int) (*(unsigned char*) (v15 + 0x82) * 0.023809524f
+			v6 = (*(unsigned char*) (v15 + 0x82) * 0.023809524f
 			    + 1.0f);
-			v9 = (gm_RandomMod((unsigned short) ((v6 + 1) * v6))
+			v9 = (gm_RandomMod(((v6 + 1) * v6))
 			    & 0xffff) + v6 * 2;
 			v5 = gm_ConvertUnitsToAmount(v9 * 2, gm_ActiveTownIndex);
 			if (*(char*) (event + 0xd8) != 0) {
@@ -225,7 +225,7 @@ void __cdecl he_RunTaschendieb(int event)
 				v5 += 1;
 				v9 = gm_FindNextFilteredEntity();
 			} while (v9 != 0);
-			v9 = v13[gm_RandomMod((unsigned short) v5) & 0xffff];
+			v9 = v13[gm_RandomMod(v5) & 0xffff];
 		}
 		he_AssignActionSlot(v9, 0, *v14, event);
 		cm_SendCancelCharacterActions(*(int*) (v14 + 2));

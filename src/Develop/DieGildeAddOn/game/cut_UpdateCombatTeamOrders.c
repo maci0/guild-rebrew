@@ -40,7 +40,7 @@ void __cdecl cut_UpdateCombatTeamOrders(char* a0)
 				continue;
 			}
 			if (p[0] == 2) {
-				if (*(char*) (gm_LookupEntityRecordIn32SlotTable(p[3]) + 8) != 0) {
+				if (*(gm_LookupEntityRecordIn32SlotTable(p[3]) + 8) != 0) {
 					continue;
 				}
 			}
@@ -59,7 +59,7 @@ void __cdecl cut_UpdateCombatTeamOrders(char* a0)
 		}
 		e = gm_LookupEntityRecordIn32SlotTable(base[i]);
 		gm_FindOrCreateEntitySlot(a0, e);
-		v = (int) (gm_GetEntityHealthRatio(e) * 100.0);
+		v = (gm_GetEntityHealthRatio(e) * 100.0);
 		if (v >= 20 || (unsigned short) gm_RandomMod(100) <= 0x1e) {
 			t = cut_FindCombatTarget(e);
 			if (t == 0) {

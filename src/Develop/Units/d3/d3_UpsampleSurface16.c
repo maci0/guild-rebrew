@@ -85,7 +85,7 @@ void __cdecl d3_UpsampleSurface16(unsigned int* destination, unsigned int* sourc
 					+ destination[4] * (first_y + y)) + first_x;
 				x = width;
 				while (x != 0) {
-					*output++ = (unsigned short) (((left_b + xb / width) << bs)
+					*output++ = (((left_b + xb / width) << bs)
 						| ((left_g + xg / width) << gs) | ((left_r + xr / width) << rs));
 					xr += dxr; xg += dxg; xb += dxb;
 					--x;
@@ -164,9 +164,9 @@ void __cdecl d3_UpsampleSurface24(unsigned int* destination, unsigned int* sourc
 					+ destination[4] * (first_y + y)) + 3 * first_x;
 				x = width;
 				while (x != 0) {
-					output[0] = (unsigned char) (left_r + xr / width);
-					output[1] = (unsigned char) (left_g + xg / width);
-					output[2] = (unsigned char) (left_b + xb / width);
+					output[0] = (left_r + xr / width);
+					output[1] = (left_g + xg / width);
+					output[2] = (left_b + xb / width);
 					output += 3;
 					xr += dxr; xg += dxg; xb += dxb;
 					--x;
@@ -269,7 +269,7 @@ void __cdecl d3_UpsampleSurface32(unsigned int* destination, unsigned int* sourc
 					+ destination[4] * (first_y + y)) + first_x;
 				x = width;
 				while (x != 0) {
-					*output++ = (unsigned int) (((left_b + xb / width) << bs)
+					*output++ = (((left_b + xb / width) << bs)
 						| ((left_g + xg / width) << gs) | ((left_r + xr / width) << rs));
 					xr += dxr; xg += dxg; xb += dxb;
 					--x;

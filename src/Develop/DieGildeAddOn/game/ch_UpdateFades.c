@@ -61,7 +61,7 @@ void __cdecl ch_UpdateFades(void)
 			a = t * 255.0f;
 			memset(&k, 0, sizeof(k));
 			k.f.b0 = 0;
-			k.id = (unsigned char) a;
+			k.id = a;
 			if (a != 255.0f && a != 0.0f) {
 				d3_ChangeObjectTransparency(*(char**) (obj + 0x34), *(char**) (*(char**) (obj + 0x34) + 0x1cc), k);
 				if (*(char***) (obj + 0x124) != 0) {

@@ -75,7 +75,7 @@ int* __cdecl d3_CreateExplosionEmitter(char* a0, float* pos, int n, float a3, fl
 				rr = rand() * 1.9175345e-4f;
 				h = (float) sin(((float) i * inv) * 1.5707964f) * s->y;
 				*v4 = h;
-				h = (float) sqrt(s->x * s->x - h * h);
+				h = sqrt(s->x * s->x - h * h);
 				v4[-1] = (float) sin(rr) * h + v[0];
 
 				*v4 = v[1] + *v4;

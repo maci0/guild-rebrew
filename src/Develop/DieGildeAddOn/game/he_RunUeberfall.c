@@ -205,7 +205,7 @@ label_56b858:
 		ent = he_StartHandlungSearch(1, 0, 0xf);
 		if (nearby) {
 			while (door != 0 && ent != 0 && count < 3) {
-				if (*(char*) (ent + 0xf0) == 0 &&
+				if (ent[0xf0] == 0 &&
 				    *(unsigned short*) (ent + 8) != *(unsigned short*) (obj + 8) &&
 				    (prev == -1 ||
 				     prev == *(int*) ((unsigned int) *(unsigned short*) (ent + 8) * 0x21c + (unsigned long)&gm_EntityIdField))) {
@@ -217,7 +217,7 @@ label_56b858:
 					code = buf.stats.xb0;
 					if (code <= 0)
 						goto next;
-					v11 = (int) ((double) *(unsigned int*) (obj + 0xe4) * g_664168);
+					v11 = ((double) *(unsigned int*) (obj + 0xe4) * g_664168);
 					if (v11 == 0) {
 						if (code <= 100 || code >= 500) {
 							if (!r)
@@ -259,7 +259,7 @@ label_56b858:
 				accept:
 					sel[count] = ent;
 					prev = *(int*) ((unsigned int) *(unsigned short*) (ent + 8) * 0x21c + (unsigned long)&gm_EntityIdField);
-					*(char*) (ent + 0xf0) = 1;
+					ent[0xf0] = 1;
 					list[count] = gm_QueryEntities(0, 2, 7, 1, *(int*) (ent + 0xac));
 					count++;
 				}
@@ -270,17 +270,17 @@ label_56b858:
 		limit = 0x50;
 		if (list[3] != 0)
 			limit -= 0x32;
-		if (*(int*) &gm_AllEntitiesControllable)
+		if (*&gm_AllEntitiesControllable)
 			limit = 0;
 		d3_SelectSceneContext(saved, 1);
 		if (door != 0 && cut_FindCutscene(3, -1) == 0 &&
-		    limit < (int) (gm_RandomMod(100) & 0xffff)) {
+		    limit < (gm_RandomMod(100) & 0xffff)) {
 			slot = gm_StartFilteredEntitySearch(1, 1, *(int*) (obj + 0x10));
 			if (slot != 0) {
 				memset(buf.msg, 0, sizeof(buf.msg));
 				buf.msg[8] = 3;
 				buf.msg[0x26] = 0xa2;
-				*(int*) (buf.msg + 0xc) = *(int*) ((unsigned int) *(unsigned short*) &gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField);
+				*(int*) (buf.msg + 0xc) = *(int*) ((unsigned int) *&gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField);
 				*(int*) (buf.msg + 0x14) = -1;
 				buf.msg[0x30] = 2;
 				buf.msg[0x7c] = 1;

@@ -56,19 +56,19 @@ void __cdecl cut_CleanupCombatScene(int dlg)
 	}
 	sb_ReleaseSampleBank(*(int*) &g_772ebc);
 	sb_ReleaseSampleBank(*(int*) &g_772ec0);
-	sb_ReleaseSampleBank(*(int*) &cut_BombSampleBank);
+	sb_ReleaseSampleBank(*&cut_BombSampleBank);
 	sb_ReleaseSampleBank(*(int*) &g_772ec8);
 	sb_ReleaseSampleBank(*(int*) &g_772ecc);
 	sb_ReleaseSampleBank(*(int*) &g_772ed0);
-	sb_ReleaseSampleBank(*(int*) &g_772ed4);
-	sb_ReleaseSampleBank(*(int*) &g_772edc);
-	sb_ReleaseSampleBank(*(int*) &g_772ee4);
+	sb_ReleaseSampleBank(*&g_772ed4);
+	sb_ReleaseSampleBank(*&g_772edc);
+	sb_ReleaseSampleBank(*&g_772ee4);
 	sb_ReleaseSampleBank(*(int*) &g_772eec);
 	sb_ReleaseSampleBank(*(int*) &g_772ef4);
 	if (*(int*) &g_772f00 != *(int*) &g_772f04) {
-		sb_ReleaseSampleBank(*(int*) &g_772ed8);
-		sb_ReleaseSampleBank(*(int*) &g_772ee0);
-		sb_ReleaseSampleBank(*(int*) &g_772ee8);
+		sb_ReleaseSampleBank(*&g_772ed8);
+		sb_ReleaseSampleBank(*&g_772ee0);
+		sb_ReleaseSampleBank(*&g_772ee8);
 		sb_ReleaseSampleBank(*(int*) &g_772ef0);
 		sb_ReleaseSampleBank(*(int*) &g_772ef8);
 	}
@@ -85,7 +85,7 @@ void __cdecl cut_CleanupCombatScene(int dlg)
 		if (*(unsigned short*) ((char*) q - 0x184) != 0xffff && *q) {
 			v = *(int*) (dlg + 0xc);
 			if (v ==
-			        *(int*) ((unsigned short) gm_LocalPlayerSlot *
+			        *(int*) (gm_LocalPlayerSlot *
 			                     0x21c +
 			                 (int) &gm_EntityIdField) ||
 			    nt_ClientSocket == -1) {

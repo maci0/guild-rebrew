@@ -56,7 +56,7 @@ int __cdecl ai_RunBuyObject(int unused, Msg* m, Msg* ev)
 		return 0;
 	}
 	if (m->d == 0x39) {
-		n = (int) gm_GetSeasonPrice(m->a, gm_ActiveTownIndex);
+		n = gm_GetSeasonPrice(m->a, gm_ActiveTownIndex);
 		gm_ResolveEntityById(0, (void**) (&home), 0, m->c);
 		if (home == 0) {
 			return 0;
@@ -65,6 +65,6 @@ int __cdecl ai_RunBuyObject(int unused, Msg* m, Msg* ev)
 		cm_SendSellObjekt(id, -1, m->a, m->b, gm_ActiveTownIndex, 0);
 		return 0x39;
 	}
-	cm_SendSellObjekt(id, -1, m->a, m->b, gm_ActiveTownIndex, (int) gm_GetSeasonPrice(m->a, gm_ActiveTownIndex));
+	cm_SendSellObjekt(id, -1, m->a, m->b, gm_ActiveTownIndex, gm_GetSeasonPrice(m->a, gm_ActiveTownIndex));
 	return 0xb;
 }

@@ -62,7 +62,7 @@ int __cdecl ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int
 	if (flag != 0) {
 		return 0;
 	}
-	tmp8 = (unsigned char) obj[0x164];
+	tmp8 = obj[0x164];
 	if (tmp8 == 0) {
 		action.msg.mode = 0xe;
 		action.msg.f1 = 0;
@@ -103,8 +103,8 @@ int __cdecl ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int
 	}
 	w1 = gm_RandomMod(5);
 	w2 = gm_RandomMod(5);
-	idx1 = (int) w1;
-	idx2 = (int) w2;
+	idx1 = w1;
+	idx2 = w2;
 	loop = 0;
 	do {
 		for (i = 0; i < 0x88; i++) {
@@ -117,10 +117,10 @@ int __cdecl ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int
 				maxIdx = best1;
 				idx2 = idx1;
 			}
-			idx1 = loop; best1 = (int) pct;
+			idx1 = loop; best1 = pct;
 		} else if (maxIdx < (int) pct) {
 			idx2 = loop;
-			maxIdx = (int) pct;
+			maxIdx = pct;
 		}
 		marks[loop] = 1;
 		extra.values[loop] = gm_GetCitySkillAverage(loop) & 0xff;
@@ -128,7 +128,7 @@ int __cdecl ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int
 			extra.values[loop] = 0xfc;
 		}
 		r = gm_CheckPrivilege(cands[loop], obj, frame); bonus = (r & 2) ? -1.0f : flt_0_0;
-		tmp8 = (unsigned char) obj[loop + 0x80];
+		tmp8 = obj[loop + 0x80];
 		if (tmp8 < 0x2a) {
 			costs[loop] = 1;
 		} else if (tmp8 < 0x54) {
@@ -142,12 +142,12 @@ int __cdecl ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int
 		} else {
 			costs[loop] = 0xc;
 		}
-		costs[loop] = (unsigned int) (costs[loop] + bonus);
+		costs[loop] = (costs[loop] + bonus);
 		if (*(unsigned int*) (obj + 0x194) < costs[loop]) {
 			marks[loop] = 0;
 		} else if ((float) tmp8 != g_66413c) {
 			
-			action.ratios[loop] = (float) ((double) tmp8 / (double) (unsigned int) extra.values[loop]);
+			action.ratios[loop] = ((double) tmp8 / (double) extra.values[loop]);
 		} else {
 			marks[loop] = 0;
 		}

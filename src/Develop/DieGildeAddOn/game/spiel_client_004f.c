@@ -37,7 +37,7 @@ int __cdecl gv_RentGravePlot(char* req)
 	int j;
 	int off;
 
-	gm_ResolveEntityById((void**) (&entity1), 0, 0, *(int*) (req + 8));
+	gm_ResolveEntityById((&entity1), 0, 0, *(int*) (req + 8));
 	if (entity1 == 0 || *(unsigned short*) ((char*) entity1 + 0x27) == 0xffff ||
 	    (char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) ((char*) entity1 + 0x27)] == gm_CityEntity) {
 		return -1;
@@ -53,7 +53,7 @@ int __cdecl gv_RentGravePlot(char* req)
 	if (!gv_CheckSlotActive(workers, *(int*) (req + 0xc))) {
 		return -4;
 	}
-	gm_ResolveEntityById(0, 0, (void**) (&entity2), *(int*) (req + 4));
+	gm_ResolveEntityById(0, 0, (&entity2), *(int*) (req + 4));
 	if (entity2 == 0) {
 		return -6;
 	}
@@ -81,7 +81,7 @@ int __cdecl gv_RentGravePlot(char* req)
 		player = gm_EntitySlotTable + off;
 		if ((char*) entity2 != player && gm_EntitySlotTable[off + 2] == 6) {
 			he_NotifyFriedhofEvent08(player, entity2, entity1, *(int*) (req + 0xc), *(int*) (req + 0x13),
-				(int) (*(int*) (req + 0x13) * g_6652d8[*(int*) (req + 0xc)]));
+				(*(int*) (req + 0x13) * g_6652d8[*(int*) (req + 0xc)]));
 		}
 	}
 	return 0;
@@ -100,5 +100,5 @@ int __cdecl gm_CalcScaledWealthValue(unsigned short* e)
 	x = pr;
 	x = MAXV(MINV(100000.0, x), 10000.0);
 	x = x / (log10(x) + 1.0) * 0.1f;
-	return gm_ConvertUnitsToAmount((int) x, gm_ActiveTownIndex);
+	return gm_ConvertUnitsToAmount(x, gm_ActiveTownIndex);
 }

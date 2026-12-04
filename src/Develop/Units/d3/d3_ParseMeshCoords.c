@@ -15,8 +15,8 @@ void __cdecl d3_ParseMeshCoords(int unused, char *obj)
 
     for (i = 0; i < 3; i++)
         ((PAIR *)(*(char **)(obj + 0x20)))[*(int *)(obj + 0x18) * 7 + i].x =
-            (float)atof(strtok(0, &g_00662d18));
+            atof(strtok(0, &g_00662d18));
     for (i = 0; i < 3; i++)
         ((PAIR *)(*(char **)(obj + 0x20)))[*(int *)(obj + 0x18) * 7 + i].y =
-            (float)atof(strtok(0, &g_00662d18));
+            atof(strtok(0, &g_00662d18));
 }

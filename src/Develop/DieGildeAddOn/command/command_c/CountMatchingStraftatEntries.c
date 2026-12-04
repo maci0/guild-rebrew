@@ -39,10 +39,10 @@ int __cdecl CountMatchingStraftatEntries(int arg0, int arg2)
 	if (base == 0) {
 		return 0;
 	}
-	key = *(int*) (base + 1);
+	key = base[1];
 	row = g_99f804;
 	do {
-		if (*(int*) (row - 1) == key) {
+		if (*(row - 1) == key) {
 			r = FindStraftatIndexById(*row);
 			if (r != -1 && *(int*) (g_9a3816 + r * 0x2d) == arg0) {
 				count++;

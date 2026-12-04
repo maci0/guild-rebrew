@@ -13,6 +13,6 @@ int __cdecl gv_CalcGraveUpgradePrice(int entity, int currentTier, int targetTier
 
 	first = gv_CalcGravePrice(entity, 100, currentTier, 1, &currentTier);
 	result = gv_CalcGravePrice(entity, 100, targetTier, 1, &currentTier) - first / 2;
-	*ownerShareOut = (int) (result * g_6652d8[targetTier]);
+	*ownerShareOut = (result * g_6652d8[targetTier]);
 	return result;
 }

@@ -66,7 +66,7 @@ int __cdecl ai_StartVerfluchen(int action, unsigned short* entity, int a3, char*
 	if (ai_SelectRankedCandidates(entity, 1, &lim, 0.0f, gm_RandomMod(0x20) + 25.0f, &id) == 0)
 		return 0;
 	p = ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id]);
-	money = (int) (gm_SumQueryEntryValues(*(int*) ((char*) entity + 0x178), (*(char*)&gm_ActiveTownIndex)) * 0.25f);
+	money = (gm_SumQueryEntryValues(*(int*) ((char*) entity + 0x178), (*(char*)&gm_ActiveTownIndex)) * 0.25f);
 	gm_CalcPersonWealth(*entity);
 	for (n = best_v - 1; n > 0; n--) {
 		if (money > (n > 1 ? n : 1) * 32000)

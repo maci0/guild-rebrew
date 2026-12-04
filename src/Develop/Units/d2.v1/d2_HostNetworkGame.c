@@ -63,8 +63,8 @@ int __cdecl d2_HostNetworkGame(void)
 			strcpy(nt_LocalSessionInfo.name, g_7e1d00);
 			g_9baa70.info = nt_LocalSessionInfo;
 			g_9baa70.x = 0x3f;
-			d3_SetViewport((float) (g_6a376c - g_6a3764), (float) (g_6a3770 - g_6a3768), (float) g_6a3764,
-			    (float) g_6a3768, (*(int*)&d3_ViewportZNear), (*(int*)&d3_ViewportZFar), (*(int*)&d3_ProjectionDist), (*(struct shortpair*)&g_fb9070).hi, (*(struct shortpair*)&g_fb9070).lo);
+			d3_SetViewport((g_6a376c - g_6a3764), (g_6a3770 - g_6a3768), g_6a3764,
+			    g_6a3768, (*(int*)&d3_ViewportZNear), (*(int*)&d3_ViewportZFar), (*(int*)&d3_ProjectionDist), (*(struct shortpair*)&g_fb9070).hi, (*(struct shortpair*)&g_fb9070).lo);
 			return 1;
 		}
 	}

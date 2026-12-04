@@ -97,8 +97,8 @@ void __cdecl d3sm_Rebuild(int* m, unsigned char* t)
 		pts[0][0] = base_x;
 		pts[0][1] = org[1];
 		pts[0][2] = org[2];
-		range = (float) (maxb - minb);
-		n0 = (float) *(int*) t;
+		range = (maxb - minb);
+		n0 = *(int*) t;
 		side_x = n0 * f[0x18];
 		pts[1][0] = side_x + base_x;
 		side_y = n0 * f[0x19];
@@ -108,9 +108,9 @@ void __cdecl d3sm_Rebuild(int* m, unsigned char* t)
 		pts[2][0] = n0 * f[0x1c] + base_x;
 		pts[2][1] = n0 * f[0x1d] + org[1];
 		pts[2][2] = n0 * f[0x1e] + org[2];
-		pts[3][0] = (float) side_x + pts[2][0];
-		pts[3][1] = (float) side_y + pts[2][1];
-		pts[3][2] = (float) side_z + pts[2][2];
+		pts[3][0] = side_x + pts[2][0];
+		pts[3][1] = side_y + pts[2][1];
+		pts[3][2] = side_z + pts[2][2];
 		org[0] = range * f[0x20];
 		org[1] = range * f[0x21];
 		for (i = 0; i < 4; i++) {

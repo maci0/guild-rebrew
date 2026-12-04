@@ -114,9 +114,9 @@ int __cdecl d2_LayoutEntityList(unsigned char* entity)
 		if (owner != -1) {
 			gbase = (int*) d2_CurrentWindow;
 			obj_tbl = (int*) d2_Controls;
-			d2_PositionControl(*(int*)&((D2_CONTROL_TL*)obj_tbl)[owner].x, *(int*) ((char*) gbase + 8) + off, owner);
+			d2_PositionControl(*&((D2_CONTROL_TL*)obj_tbl)[owner].x, *(int*) ((char*) gbase + 8) + off, owner);
 			gbase = (int*) d2_CurrentWindow; obj_tbl = (int*) d2_Controls; rec1 = p[1];
-			d2_PositionControl(*(int*)&((D2_CONTROL_TL*)obj_tbl)[rec1].x, *(int*) ((char*) gbase + 8) + off + 0x30, rec1);
+			d2_PositionControl(*&((D2_CONTROL_TL*)obj_tbl)[rec1].x, *(int*) ((char*) gbase + 8) + off + 0x30, rec1);
 			off += 0x4c;
 		}
 		p = (int*) ((char*) p + 0x1c);

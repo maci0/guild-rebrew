@@ -30,6 +30,6 @@ void __cdecl cm_SendSetObjektRoute(char *record, char *head)
             dst += 0x40;
         }
     }
-    cm_StageRawPacketPayload((unsigned short)(count << 6), items);
+    cm_StageRawPacketPayload((count << 6), items);
     cm_EnqueueClientPacket(buf);
 }

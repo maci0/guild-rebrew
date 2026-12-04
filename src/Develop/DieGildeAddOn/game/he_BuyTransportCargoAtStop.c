@@ -86,11 +86,11 @@ void __cdecl he_BuyTransportCargoAtStop(char* e, char who)
 		m = gm_eval_SlotVoll(b.obj, p[0], n);
 		if (*(short*) (q + 0x27) != *(short*) par) {
 			if (t->category == 10) {
-				val = (int) (gm_GetSeasonPrice(*(unsigned short*) o, gm_ActiveTownIndex) * 1.1f);
+				val = (gm_GetSeasonPrice(*(unsigned short*) o, gm_ActiveTownIndex) * 1.1f);
 			} else if (t->category == 0x1c) {
-				val = (int) (gm_GetSeasonPrice(*(unsigned short*) o, q[0x65]) * 1.1f);
+				val = (gm_GetSeasonPrice(*(unsigned short*) o, q[0x65]) * 1.1f);
 			} else {
-				val = (int) (gm_GetSeasonPrice(*(unsigned short*) o, gm_ActiveTownIndex) * *(float*) (q + 0x49));
+				val = (gm_GetSeasonPrice(*(unsigned short*) o, gm_ActiveTownIndex) * *(float*) (q + 0x49));
 			}
 		}
 		if (m > 0) {

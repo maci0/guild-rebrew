@@ -143,7 +143,7 @@ after_banks:
 		if (prev != 0) {
 			*(void**) ((char*) prev + 0x3c) = node;
 		} else {
-			*(void**) ((char*) sbs_BankManager + 0x3c) = node;
+			*(void**) (sbs_BankManager + 0x3c) = node;
 		}
 		hdr = node;
 		if (hdr == 0) {
@@ -221,7 +221,7 @@ after_banks:
 			}
 			*(int*) ((char*) node + 0x100) = sbs_GetFileSize(buf);
 			if (*(int*) ((char*) node + 0x100) != 0) {
-				*(int*) ((char*) sbs_BankManager + 0x34) += *(int*) ((char*) node + 0x100);
+				*(int*) (sbs_BankManager + 0x34) += *(int*) ((char*) node + 0x100);
 				*(int*) ((char*) hdr + 0x34) += *(int*) ((char*) node + 0x100);
 			}
 		}

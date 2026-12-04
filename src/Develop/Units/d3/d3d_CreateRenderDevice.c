@@ -99,13 +99,13 @@ char __cdecl d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC,
     }
     vertex = (float*)0xfe7a20;
     for (i = 0; i < 3; ++i) {
-        vertex[0] = (float)i;
-        vertex[1] = (float)i;
+        vertex[0] = i;
+        vertex[1] = i;
         vertex[2] = 0.0f;
         vertex[3] = 1.0f;
         ((unsigned int*)vertex)[4] = 0xffffffff;
-        vertex[6] = (float)i;
-        vertex[7] = (float)i;
+        vertex[6] = i;
+        vertex[7] = i;
         vertex += 8;
     }
     *(void**)0x633410 = m_alloc(0x10000, (char*)0x5f9674);

@@ -202,7 +202,7 @@ unsigned short __cdecl sim_FindAndMatchParents(unsigned int param)
 			i = i * 3 / 4;
 			continue;
 		}
-		f1 = (float) *(unsigned short*) &g_slot_table[off + 0xa];
+		f1 = *(unsigned short*) &g_slot_table[off + 0xa];
 		if (g_slot_table[off + 0x2] < 6 && SIM_PARENT_AGE_OK(f1, *(float*) &g_slot_table[off + 0x20]) &&
 		    g_slot_table[off + 0x8] != 0) {
 			count = 0;
@@ -211,7 +211,7 @@ unsigned short __cdecl sim_FindAndMatchParents(unsigned int param)
 					count++;
 				}
 			}
-			if ((int) ((gm_RandomMod(0x100) & 0xffff) + 1) < weights[count]) {
+			if (((gm_RandomMod(0x100) & 0xffff) + 1) < weights[count]) {
 				goto done1;
 			}
 		} else {
@@ -230,7 +230,7 @@ done1:
 			i = i * 3 / 4;
 			continue;
 		}
-		f2 = (float) *(unsigned short*) &g_slot_table[off + 0xa];
+		f2 = *(unsigned short*) &g_slot_table[off + 0xa];
 		if (g_slot_table[off + 0x2] < 6 && SIM_PARENT_AGE_OK(f2, *(float*) &g_slot_table[off + 0x20]) &&
 		    g_slot_table[off + 0x8] != 0) {
 			count = 0;
@@ -239,7 +239,7 @@ done1:
 					count++;
 				}
 			}
-			if ((int) ((gm_RandomMod(0x100) & 0xffff) + 1) < weights[count]) {
+			if (((gm_RandomMod(0x100) & 0xffff) + 1) < weights[count]) {
 				goto done2;
 			}
 		} else {
@@ -250,11 +250,11 @@ done2:
 	if (parentB == 0xffff) {
 		return 0;
 	}
-	return (unsigned short) gm_AllocSpieler(
+	return gm_AllocSpieler(
 		0,
 		*(int*) &g_slot_table[SIM_ENT_OFF(parentA) + 0x4],
 		*(int*) &g_slot_table[SIM_ENT_OFF(parentB) + 0x4],
-		(int) param,
+		param,
 		0, 0, 0, 2);
 }
 #endif
@@ -294,7 +294,7 @@ unsigned short __cdecl sim_FindAndMatchParents(unsigned int param)
 			i = i * 3 / 4;
 			continue;
 		}
-		f1 = (float) *(unsigned short*) &((unsigned char*)gm_EntitySlotTable)[off + 0xa];
+		f1 = *(unsigned short*) &((unsigned char*)gm_EntitySlotTable)[off + 0xa];
 		if (((unsigned char*)gm_EntitySlotTable)[off + 0x2] < 6 && !(f1 < *(float*) &((unsigned char*)gm_EntitySlotTable)[off + 0x20]) &&
 		    ((unsigned char*)gm_EntitySlotTable)[off + 0x8] != 0) {
 			count = 0;
@@ -303,7 +303,7 @@ unsigned short __cdecl sim_FindAndMatchParents(unsigned int param)
 					count++;
 				}
 			}
-			if ((int) ((gm_RandomMod(0x100) & 0xffff) + 1) < weights[count]) {
+			if (((gm_RandomMod(0x100) & 0xffff) + 1) < weights[count]) {
 				goto done1;
 			}
 		} else {
@@ -323,7 +323,7 @@ done1:
 			i = i * 3 / 4;
 			continue;
 		}
-		f2 = (float) *(unsigned short*) &((unsigned char*)gm_EntitySlotTable)[off + 0xa];
+		f2 = *(unsigned short*) &((unsigned char*)gm_EntitySlotTable)[off + 0xa];
 		if (((unsigned char*)gm_EntitySlotTable)[off + 0x2] < 6 && !(f2 < *(float*) &((unsigned char*)gm_EntitySlotTable)[off + 0x20]) &&
 		    ((unsigned char*)gm_EntitySlotTable)[off + 0x8] != 0) {
 			count = 0;
@@ -332,7 +332,7 @@ done1:
 					count++;
 				}
 			}
-			if ((int) ((gm_RandomMod(0x100) & 0xffff) + 1) < weights[count]) {
+			if (((gm_RandomMod(0x100) & 0xffff) + 1) < weights[count]) {
 				goto done2;
 			}
 		} else {
@@ -344,11 +344,11 @@ done2:
 		return 0;
 	}
 
-	return (unsigned short) gm_AllocClientSpieler(
+	return gm_AllocClientSpieler(
 		0,
 		*(int*) &((unsigned char*)gm_EntitySlotTable)[SIM_ENT_OFF(parentA) + 0x4],
 		*(int*) &((unsigned char*)gm_EntitySlotTable)[SIM_ENT_OFF(parentB) + 0x4],
-		(int) param,
+		param,
 		0, 0, 0, 2);
 }
 #endif
@@ -449,7 +449,7 @@ char* __cdecl gm_FindAvailableResidence(int unused, int nearEntity)
 		n++;
 		e = gm_FindNextFilteredEntity();
 	}
-	return list[gm_RandomMod((unsigned short) n) & 0xffff];
+	return list[gm_RandomMod(n) & 0xffff];
 }
 #endif
 
@@ -738,8 +738,8 @@ char* __cdecl sim_CreateCitizenClient(unsigned char flags, int a2, int a3, int a
 	if (flags & 1) {
 		i = sim_FindAndMatchParents(a3) & 0xffff;
 		if (i != 0xffff && (flags & 2)) {
-			*(char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].active = (char) a5;
-			*(char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].stat_category = (char) a4;
+			*(char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].active = a5;
+			*(char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].stat_category = a4;
 		}
 	} else {
 		i = gm_AllocClientSpieler(a2, -1, -1, a3, 0, a4 & 0xff, a5 & 0xff, 2)
@@ -1033,7 +1033,7 @@ void __cdecl sim_AdvanceGameClock(SIM_CLOCK* clock, int arg2, int arg3, int arg4
 	 * 6-byte `and esi,0xffff` instead. */
 	clock->x06 = clock->x06 + (arg4 + clock->x0a) / 60;
 	clock->x0a = (arg4 + clock->x0a) % 60;
-	clock->x04 = (unsigned short) (clock->x04 + (arg3 + clock->x06) / 60);
+	clock->x04 = (clock->x04 + (arg3 + clock->x06) / 60);
 	clock->x06 = (arg3 + clock->x06) % 60;
 	minutes = *p4;
 	minutes += *(volatile int*) &arg2;
@@ -1051,7 +1051,7 @@ void __cdecl sim_AdvanceGameClock(SIM_CLOCK* clock, int arg2, int arg3, int arg4
 			clock->x00--;
 		} while (--days != 0);
 	}
-	clock->x04 = (unsigned short) minutes;
+	clock->x04 = minutes;
 }
 #pragma optimize("", on)
 #endif
@@ -1085,7 +1085,7 @@ void __cdecl gm_AddTime(Time* clock, int arg2, int arg3, int arg4)
 		minutes += ((unsigned int) (-1 - minutes) / 24 + 1) * 24;
 	}
 
-	clock->hour = (unsigned short) minutes;
+	clock->hour = minutes;
 }
 #pragma optimize("", on)
 #endif
@@ -1117,7 +1117,7 @@ void __cdecl gm_AddTime(TIME_4FE140* clock, int hours, int minutes, int seconds)
 		clock->day = days;
 		value += q * 24;
 	}
-	clock->hour = (unsigned short) value;
+	clock->hour = value;
 }
 #endif
 
@@ -1132,6 +1132,6 @@ void __cdecl gm_AddTime(TIME_4FE140* clock, int hours, int minutes, int seconds)
 void __cdecl sim_SetSyncParams(int target, unsigned char type_id, unsigned int field_6, unsigned int field_10)
 {
 	*(unsigned int*) (target + 10) = field_10 & 0xff;
-	*(unsigned short*) (target + 4) = (unsigned short) type_id;
+	*(unsigned short*) (target + 4) = type_id;
 	*(unsigned int*) (target + 6) = field_6 & 0xff;
 }

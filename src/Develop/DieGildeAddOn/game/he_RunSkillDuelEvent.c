@@ -52,7 +52,7 @@ void __cdecl he_RunSkillDuelEvent(char* a0)
 			return;
 		}
 		d2_SetForm(*(int*) (*(int*) (a + 0x74) + 8), 0);
-		io_AppendText((char*) (0x1763), *(unsigned short*) v4, *(unsigned short*) entityA);
+		io_AppendText((char*) (0x1763), *v4, *entityA);
 		*(pos14_7f4c00*) (a + 0x44) = gm_GameTime;
 		*(pos14_7f4c00*) (a + 0x52) = gm_GameTime;
 		gm_AddTime(a + 0x52, 0x18, 0, 0);
@@ -66,15 +66,15 @@ void __cdecl he_RunSkillDuelEvent(char* a0)
 			return;
 		}
 		if (*(int*) ((int) &d2_DialogButtonAction + 0x6a8) == *(int*) (*(int*) (a + 0x74) + 8) &&
-		    *(int*) &d2_DialogButtonAction != -1) {
-			if (*(int*) &d2_DialogButtonAction == 2) {
-				io_FormatTextBuffer((int) buf, 0x1764, *(unsigned short*) entityC,
-				             *(unsigned short*) entityA);
+		    *&d2_DialogButtonAction != -1) {
+			if (*&d2_DialogButtonAction == 2) {
+				io_FormatTextBuffer((int) buf, 0x1764, *entityC,
+				             *entityA);
 				he_PostEntityMessage(*(int*) (v4 + 2), *(int*) (v4 + 2), buf, 0, 0x5fa, 0);
 				cm_RequestCopyEntityData(*(int*) (entityA + 2), *(int*) (entityC + 2), -0x14, 1);
-			} else if (*(int*) &d2_DialogButtonAction == 1) {
-				io_FormatTextBuffer((int) buf, 0x1765, *(unsigned short*) entityC,
-				             *(unsigned short*) entityA);
+			} else if (*&d2_DialogButtonAction == 1) {
+				io_FormatTextBuffer((int) buf, 0x1765, *entityC,
+				             *entityA);
 				he_PostEntityMessage(*(int*) (v4 + 2), *(int*) (v4 + 2), buf, 0, 0x5fa, 0);
 				cm_RequestCopyEntityData(*(int*) (v4 + 2), *(int*) (entityC + 2), -0xf, 1);
 				cm_RequestCopyEntityData(*(int*) (entityC + 2), *(int*) (v4 + 2), -0xf, 1);
@@ -87,12 +87,12 @@ void __cdecl he_RunSkillDuelEvent(char* a0)
 	case 2:
 		dist = gm_CalcSkillDuelScore((char*) v4, (char*) entityA, 4);
 		if (1.0f <= gm_RandomFloat01() + dist) {
-			io_FormatTextBuffer((int) buf, 0x1764, *(unsigned short*) entityC, *(unsigned short*) entityA);
+			io_FormatTextBuffer((int) buf, 0x1764, *entityC, *entityA);
 			v4 = (unsigned short*) *(int*) (v4 + 2);
 			he_PostEntityMessage((int) v4, (int) v4, buf, 0, 0x5fa, 0);
 			cm_RequestCopyEntityData(*(int*) (entityA + 2), *(int*) (entityC + 2), -0x14, 1);
 		} else {
-			io_FormatTextBuffer((int) buf, 0x1765, *(unsigned short*) entityC, *(unsigned short*) entityA);
+			io_FormatTextBuffer((int) buf, 0x1765, *entityC, *entityA);
 			he_PostEntityMessage(*(int*) (v4 + 2), *(int*) (v4 + 2), buf, 0, 0x5fa, 0);
 			cm_RequestCopyEntityData(*(int*) (v4 + 2), *(int*) (entityC + 2), -0xf, 1);
 			cm_RequestCopyEntityData(*(int*) (entityC + 2), *(int*) (v4 + 2), -0xf, 1);

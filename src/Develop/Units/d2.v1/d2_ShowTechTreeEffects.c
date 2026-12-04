@@ -71,7 +71,7 @@ void __cdecl d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
 			}
 		}
 	}
-	step = (int) (10.0f / count * 24.0f);
+	step = (10.0f / count * 24.0f);
 	height = (*(int*) (d2_CurrentWindow + 0x10) - step * count) / 2 + 0xe;
 	for (i = 0; table[i] != 0; i++) {
 		if (gm_SumBuildingComponentValues(building[0], table[i]) != 0) {
@@ -134,9 +134,9 @@ void __cdecl d2_ShowTechTreeEffects(unsigned char* building, unsigned char* a1)
 					{
 						int v0;
 						int v1;
-						gm_GetBuildingTechEffect((unsigned char*) building, table[i], 0);
-						v0 = gm_GetBuildingTechEffect((unsigned char*) building, table[i], 0);
-						v1 = gm_GetBuildingTechEffect((unsigned char*) building, table[i], 1);
+						gm_GetBuildingTechEffect(building, table[i], 0);
+						v0 = gm_GetBuildingTechEffect(building, table[i], 0);
+						v1 = gm_GetBuildingTechEffect(building, table[i], 1);
 						d2_SetElementValue(elems[i], 0, type, v1, v0);
 					}
 			}

@@ -54,11 +54,11 @@ unsigned int __cdecl gm_FindEntityCandidatesInRange(unsigned short* actor, unsig
 		do {
 			if (tries == 0) break;
 			id = *actor;
-			if (gm_MatchesTargetFilter(id, (unsigned short) pos, query, 0) != 0) {
+			if (gm_MatchesTargetFilter(id, pos, query, 0) != 0) {
 				if (hasFavorRange == 0 ||
 				    (favor = gm_CalcEntityFavor((unsigned short) pos, *actor, 1), !(favor < minimumScore) && !(favor > maximumScore))) {
 					hit = 1;
-					outIds[idx] = (unsigned short) pos;
+					outIds[idx] = pos;
 				}
 			}
 			tries--;

@@ -22,10 +22,10 @@ int __cdecl cm_RequestAssignWorker(int a0, char a1, int a2, int a3)
 			goto skip;
 		}
 		*(int*) (buf + 0x19) = *(int*) (worker + 4);
-		residence = (char*) gm_FindAvailableResidence(*(unsigned short*) worker, a0);
+		residence = gm_FindAvailableResidence(*(unsigned short*) worker, a0);
 	} else {
 		*(int*) (buf + 0x19) = -1;
-		residence = (char*) gm_FindAvailableResidence(0xffff, a0);
+		residence = gm_FindAvailableResidence(0xffff, a0);
 	}
 	if (residence != 0) {
 		*(int*) (buf + 0x14) = *(int*) (residence + 1);
@@ -34,7 +34,7 @@ skip:
 		*(int*) (buf + 0x14) = -1;
 	}
 	buf[0x18] = a1;
-	buf[0x1d] = (char) a2;
-	buf[0x1e] = (char) a3;
+	buf[0x1d] = a2;
+	buf[0x1e] = a3;
 	return cm_EnqueueClientPacket(buf);
 }

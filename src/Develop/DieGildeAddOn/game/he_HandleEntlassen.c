@@ -30,7 +30,7 @@ void __cdecl he_HandleEntlassen(int event)
 	switch (*(int*) (event + 0x70)) {
 	case 0:
 		ent = (char*) gm_LookupEntityRecordById(*(int*) (event + 0xac));
-		if (ent == 0 || *(char*) (ent + 8) == 0) {
+		if (ent == 0 || ent[8] == 0) {
 			*(int*) (event + 0x70) = -1;
 			return;
 		}

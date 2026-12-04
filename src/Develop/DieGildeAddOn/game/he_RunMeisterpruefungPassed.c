@@ -69,11 +69,11 @@ void __cdecl he_RunMeisterpruefungPassed(int action)
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 0);
 		d2_CenterDialogWindows(*(int*) (*(int*) (action + 0x74) + 8));
 		ent = (unsigned char*) gm_LookupEntityRecordById(*(unsigned int*) (action + 0xac));
-		y = *(unsigned char*) (ent + 9) ? 0x18f : 0x130;
+		y = ent[9] ? 0x18f : 0x130;
 		x = gm_MapEntityStatRange(*(unsigned char*) (action + 0xb0));
 		z = gm_GetOppositeStatIndex(*(unsigned char*) (action + 0xb0)) + 1;
 		d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 1);
-		io_AppendText((char*) (0x15c3), gm_ActiveTownIndex * 0x2f4 + (int) (int) &gm_CityDisplayNames, (int) (int) &g_7f4c00,
+		io_AppendText((char*) (0x15c3), gm_ActiveTownIndex * 0x2f4 + (int) &gm_CityDisplayNames, (int) &g_7f4c00,
 			*(unsigned char*) (action + 0xb1) + y, (int) ((float) ((z - 1) * 0.5) + (3 * x + 0x155a)), x + 0x158a);
 		cm_RequestSetEntityLevel(*(int*) (ent + 4), *(unsigned char*) (action + 0xb1));
 		kind = *(char*) (ent + 2);
@@ -81,7 +81,7 @@ void __cdecl he_RunMeisterpruefungPassed(int action)
 			io_FormatTextBuffer(buf, 0x1c1f, *(unsigned short*) ent,
 				*(unsigned char*) (action + 0xb0) + y, *(unsigned char*) (action + 0xb1) + y);
 			p = (char*) &gm_EntityIdField; do {
-				kind = *(char*) (p - 2);
+				kind = *(p - 2);
 				if ((kind == 6 || kind == 7) && *(int*) p != *(int*) (ent + 4))
 					he_PostEntityMessage(*(int*) p, -1, buf, 0, 0x5fe, 0);
 			} while (p += 0x21c, (int) p < (int) &g_85a0a4);
@@ -120,7 +120,7 @@ void __cdecl he_RunMeisterpruefungPassed(int action)
 		d3snd_QueueSound(-8, v, name, statIndex - 2, 0);
 		d3snd_QueueSound(-6, v7, "SELBST", 0, 0);
 		statIndex--;
-		d3snd_QueueSound(-8, v8, name, (int) (3.0 - ((double) statIndex + 1.0) * 0.5), 0);
+		d3snd_QueueSound(-8, v8, name, (3.0 - ((double) statIndex + 1.0) * 0.5), 0);
 		d3snd_QueueSound(-6, v7, "GEZEICHNET", -1, 0);
 		d3snd_QueueSound(-8, v9, "_BERUFE_VEREINIGUNG_UNTERSCHRIFT", x > 12 ? x - 13 : x - 1, 0);
 		d3snd_QueueSound(-7, 0, "MausclickLinks_s_01", -1, 0);

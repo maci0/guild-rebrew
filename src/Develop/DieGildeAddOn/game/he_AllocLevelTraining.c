@@ -19,9 +19,9 @@ void __cdecl he_AllocLevelTraining(char* e)
 			*(int*) (e + 0x84) = cm_SendSetHE(-1, (unsigned char*) e);
 			return;
 		}
-		entry = (int) he_fn_Handlung();
+		entry = he_fn_Handlung();
 	}
 	*(int*) (e + 0x70) = 0;
-	*(char*) (e + 0xb8) = 0;
+	e[0xb8] = 0;
 	*(int*) (e + 0x84) = cm_SendSetHE(0, (unsigned char*) e);
 }

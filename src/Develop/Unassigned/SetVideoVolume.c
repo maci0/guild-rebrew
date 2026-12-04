@@ -23,7 +23,7 @@ int __cdecl SetVideoVolume(int id, float vol)
 	o = FindVideoById(id);
 	if (o != 0 && vol >= 0.0f && vol <= 1.0f) {
 		s = *(Snd**) (o + 0x12c);
-		if (s->vtbl->SetVolume(s, (long) (vol * -10000.0f)) >= 0) {
+		if (s->vtbl->SetVolume(s, (vol * -10000.0f)) >= 0) {
 			return 1;
 		}
 	}

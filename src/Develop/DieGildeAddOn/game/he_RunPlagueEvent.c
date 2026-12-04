@@ -151,7 +151,7 @@ void __cdecl he_RunPlagueEvent(char* ev)
 		}
 		for (i = 0; i < 4; i++) {
 			p = gm_LookupEntityRecordById(*(unsigned int*) (ev + 0xbc + i * 4));
-			if (p && !gm_IsEntityAtBuilding((char*) p, (char*) rec)) {
+			if (p && !gm_IsEntityAtBuilding(p, rec)) {
 				*(unsigned int*) (ev + 0x70) = 2;
 				gm_AddTime(ev + 0x52, 0, 5, 0);
 				*(unsigned int*) (ev + 0x84) = cm_SendSetHE(2, ev);
@@ -196,30 +196,30 @@ void __cdecl he_RunPlagueEvent(char* ev)
 			if (!(f > 1.0f)) {
 				f = 1.0f;
 			}
-			count = (int) f;
+			count = f;
 			for (n = 0; n < count; n++) {
 				left = 1;
 				scores[n] = gm_ApplyPlagueInfection((char*) g_slot_table + picks[n] * 0x21c);
 			}
 			p = found;
 			if (found && !gm_RandomMod(8)) {
-				best = gm_ApplyPlagueInfection((char*) found);
+				best = gm_ApplyPlagueInfection(found);
 				left = 1;
 			}
 			if (!gm_RandomMod(0x100)) {
 				gm_ApplyPlagueInfection(slot);
 			}
 			if (left) {
-				he_NotifyPlagueInfection(slot, (char*) rec);
+				he_NotifyPlagueInfection(slot, rec);
 			}
 			for (n = 0; n < count; n++) {
 				if (scores[n] < g_6640b4) {
 					he_ResolveAccidentOutcome(ev, (char*) g_slot_table + picks[n] * 0x21c,
-						slot, (char*) rec, 1, scores[n]);
+						slot, rec, 1, scores[n]);
 				}
 			}
 			if (best < g_6640b4) {
-				he_ResolveAccidentOutcome(ev, (char*) found, slot, (char*) rec, 1, best);
+				he_ResolveAccidentOutcome(ev, found, slot, rec, 1, best);
 			}
 		}
 after_scan:
@@ -254,7 +254,7 @@ after_scan:
 		}
 		for (i = 0; i < 4; i++) {
 			p = gm_LookupEntityRecordById(*(unsigned int*) (ev + 0xbc + i * 4));
-			if (p && !gm_IsEntityAtBuilding((char*) p, (char*) rec)) {
+			if (p && !gm_IsEntityAtBuilding(p, rec)) {
 				*(unsigned int*) (ev + 0x70) = 3;
 				gm_AddTime(ev + 0x52, 0, 5, 0);
 				*(unsigned int*) (ev + 0x84) = cm_SendSetHE(3, ev);

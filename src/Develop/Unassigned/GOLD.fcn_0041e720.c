@@ -4,6 +4,6 @@
 void __cdecl dd_ReleaseSurface(void* a)
 {
 	if (a != 0) {
-		*(void**) 0x146356c = (void*) ((void* (__stdcall*)(void*)) (*(void***) a)[2])(a);
+		*(void**) 0x146356c = ((void* (__stdcall*)(void*)) (*(void***) a)[2])(a);
 	}
 }

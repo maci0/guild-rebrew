@@ -72,7 +72,7 @@ int __cdecl ai_FindGraveyardTargets(char* e, char* q, Blk24* b1, Blk24* b2)
 			b2->b = found;
 		}
 	}
-	b2->c = *(int*)&((ENTITY_RECORD_VIEW*)p)->entity_id;
+	b2->c = *&((ENTITY_RECORD_VIEW*)p)->entity_id;
 	b2->a = h[1];
 	b2->d = 4;
 	return 1;

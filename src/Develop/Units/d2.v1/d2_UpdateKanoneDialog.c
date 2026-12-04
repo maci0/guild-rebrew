@@ -63,7 +63,7 @@ void __cdecl d2_UpdateKanoneDialog(char* obj, char* panel, char* a2)
 	    *(int*) (panel + 0xa0) == 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[*(int*) (panel + 0xd0)].value_038 =
 	    *(int*) (panel + 0xa0) == 2;
-	rec = gm_CanFireCannonShot((char*) (*(unsigned short*) &gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntitySlotTable), level,
+	rec = gm_CanFireCannonShot((char*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntitySlotTable), level,
 	                   percent, *(int*) (panel + 0xa0) + 1, (int*) &v1, (int*) &v2);
 	show = *(float*) (panel + 0x20) <= 0.01f && rec != 0 &&
 	       *(float*) (a2 + 8 + *(int*) (panel + 0xa0) * 4) >= f &&
@@ -77,32 +77,32 @@ void __cdecl d2_UpdateKanoneDialog(char* obj, char* panel, char* a2)
 	             (int) (*(float*) (a2 + 8 + *(int*) (panel + 0xa0) * 4) * 100.0f), 1);
 	d2_SetForm(*(int*) (panel + 0xc0), 2);
 	io_AppendText((char*) ((int) &str_dollar_C));
-	rec = d2_EqualizeWindowButtonWidths(0, 0xf, *(char**) &g_14b54c0, *(int*) &d2_CurrentWindowId);
+	rec = d2_EqualizeWindowButtonWidths(0, 0xf, *(char**) &g_14b54c0, *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
-	    *(int*) (*(int*) &d2_CurrentWindowId * 0x3cc + (unsigned long)&d2_WindowMetricsView) / 2;
+	    *(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long)&d2_WindowMetricsView) / 2;
 	d2_SetElementFont(rec, 0x54);
 	io_FormatTextBuffer(text, (char*) &g_6a9480, v2, v1);
-	rec = d2_EqualizeWindowButtonWidths(0, 0x23, text, *(int*) &d2_CurrentWindowId);
+	rec = d2_EqualizeWindowButtonWidths(0, 0x23, text, *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
-	    *(int*) (*(int*) &d2_CurrentWindowId * 0x3cc + (unsigned long)&d2_WindowMetricsView) / 2;
+	    *(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long)&d2_WindowMetricsView) / 2;
 	d2_SetElementFont(rec, 0x54);
-	rec = d2_EqualizeWindowButtonWidths(*(int*) (*(int*) &d2_CurrentWindowId * 0x3cc + (unsigned long)&d2_WindowMetricsView) / 2,
-	                   0xf, *(char**) &g_14b54c4, *(int*) &d2_CurrentWindowId);
+	rec = d2_EqualizeWindowButtonWidths(*(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long)&d2_WindowMetricsView) / 2,
+	                   0xf, *(char**) &g_14b54c4, *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
-	    *(int*) (*(int*) &d2_CurrentWindowId * 0x3cc + (unsigned long)&d2_WindowMetricsView) / 2;
+	    *(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long)&d2_WindowMetricsView) / 2;
 	d2_SetElementFont(rec, 0x54);
 	io_FormatTextBuffer(text, (char*) &g_6a9480,
-	             gm_GetSeasonTreasury((char*) (*(unsigned short*) &gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntitySlotTable),
-	                          *(unsigned char*) &gm_ActiveTownIndex),
-	             *(int*) (*(unsigned short*) &gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntitySlotTable + 0x194));
-	rec = d2_EqualizeWindowButtonWidths(*(int*) (*(int*) &d2_CurrentWindowId * 0x3cc + (unsigned long)&d2_WindowMetricsView) / 2,
-	                   0x23, text, *(int*) &d2_CurrentWindowId);
+	             gm_GetSeasonTreasury((char*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntitySlotTable),
+	                          *&gm_ActiveTownIndex),
+	             *(int*) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntitySlotTable + 0x194));
+	rec = d2_EqualizeWindowButtonWidths(*(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long)&d2_WindowMetricsView) / 2,
+	                   0x23, text, *&d2_CurrentWindowId);
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].value_06c = 1;
 	((D2_CONTROL_TL*) (*(int*) &d2_Controls))[rec].width =
-	    *(int*) (*(int*) &d2_CurrentWindowId * 0x3cc + (unsigned long)&d2_WindowMetricsView) / 2;
+	    *(int*) (*&d2_CurrentWindowId * 0x3cc + (unsigned long)&d2_WindowMetricsView) / 2;
 	d2_SetElementFont(rec, 0x54);
 	*(int*) &g_9a9214 = level;
 	*(int*) &g_9a9218 = percent;

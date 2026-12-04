@@ -24,7 +24,7 @@ void __cdecl d3_ComputeBoundsAndBox(char* o)
 	r = 0.0f;
 	for (i = 0; i < *(int*) (o + 0x44); i++) {
 		v = &(*(Vert**) (o + 0x40))[i];
-		d = (float) sqrt(v->x * v->x + v->y * v->y + v->z * v->z);
+		d = sqrt(v->x * v->x + v->y * v->y + v->z * v->z);
 		if (d > r) {
 			r = d;
 		}

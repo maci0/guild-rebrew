@@ -59,18 +59,18 @@ int __cdecl ai_SelectEntityMethod(int entityId)
 		if (plan->kind == 0) {
 			continue;
 		}
-		if (plan->kind == (unsigned char) p[0x132]) {
+		if (plan->kind == p[0x132]) {
 			continue;
 		}
 		if (!(p[0x218] & plan->flags)) {
 			continue;
 		}
 		*(unsigned char*) posA = 0;
-		*(int*) (posA + 1) = 0;
-		*(int*) (posA + 2) = 0;
+		posA[1] = 0;
+		posA[2] = 0;
 		*(unsigned char*) posB = 0;
-		*(int*) (posB + 1) = 0;
-		*(int*) (posB + 2) = 0;
+		posB[1] = 0;
+		posB[2] = 0;
 		if (plan->rate == 0) {
 			continue;
 		}
@@ -112,5 +112,5 @@ int __cdecl ai_SelectEntityMethod(int entityId)
 		p[0x132] = (char) valY;
 		memcpy(p + 0x14c, bestYy, 0x18);
 	}
-	return (unsigned char) p[0x132];
+	return p[0x132];
 }

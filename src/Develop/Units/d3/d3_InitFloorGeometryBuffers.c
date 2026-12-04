@@ -24,7 +24,7 @@ void __cdecl d3_InitFloorGeometryBuffers(char* floor)
     for (i = 0; i < 8; ++i) {
         for (j = 0; j < 8; ++j, chunk += 0x64)
             d3_InitFloorChunkGeometry(chunk, *(unsigned int*)(floor + 4),
-                (unsigned char)(floor[0x1c71] & 15));
+                (floor[0x1c71] & 15));
     }
     d3_BuildFloorGeometry((int*)floor);
     floor[0x1c70] |= 1;

@@ -57,7 +57,7 @@ void __cdecl he_RunLagerErweitern(char* action)
 		cm_RequestChangeAttribute();
 		if (--*(int*) (action + 0xb0) <= 0) {
 		msg = 0x606;
-		ent = (int) gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
+		ent = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
 		if (ent) {
 			info = (char*) gm_FindBuildingOwner(ent);
 			if (info != 0 && (*(unsigned char*) (info + 0x1b4) & 1))

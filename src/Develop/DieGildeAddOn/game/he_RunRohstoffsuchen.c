@@ -61,7 +61,7 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 	param = 0;
 	mode = 0;
 	valid = 0;
-	value = (int) (gm_GameTimeHour & 0xffff);
+	value = (gm_GameTimeHour & 0xffff);
 	if ((*(float*) (handle * 4 + (int) g_696550) <= (float) value
 			|| (float) value < *(float*) (handle * 4 + (int) g_696540))
 		&& *(int*) (event + 0x70) != -1 && *(int*) (event + 0x70) != -2) {
@@ -75,11 +75,11 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 	count = 0;
 	p8c = (unsigned int*) (event + 0x8c);
 	for (i = 0; i < 4; i++) {
-		entity = (char*) gm_LookupEntityRecordById(*p8c);
+		entity = gm_LookupEntityRecordById(*p8c);
 		if (entity != 0) {
 			count++;
 			valid++;
-			if ((*(char*) (entity + 0x165) == 0x1b || *(char*) (entity + 0x165) == 0x1c)
+			if ((entity[0x165] == 0x1b || entity[0x165] == 0x1c)
 				&& (*(unsigned char*) (entity + 0x1b4) & 1) != 0)
 				valid--;
 		}
@@ -87,10 +87,10 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 	}
 	if (count == 0)
 		*(unsigned int*) (event + 0x70) = 0xffffffff;
-	search = (unsigned char*) gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (event + 0x10));
+	search = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (event + 0x10));
 	if (search != 0) {
 		row = (char*) &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*search];
-		param = (char*) gm_QueryEntities(*(unsigned int*) (&search[0x5d]), 2, 6, 0, 0x2a);
+		param = gm_QueryEntities(*(unsigned int*) (&search[0x5d]), 2, 6, 0, 0x2a);
 		if (param == 0)
 			*(unsigned int*) (event + 0x70) = 0xffffffff;
 	} else {
@@ -129,7 +129,7 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 	count = *(int*) (event + 0x70);
 	if (count != -2 && count != -1)
 		return;
-	valid = (int) *(float*) (event + 0xb0);
+	valid = *(float*) (event + 0xb0);
 	if (valid <= 1)
 		valid = 1;
 	if (count == -1 && he_CountActionActors(event) <= 0)
@@ -139,7 +139,7 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 		valid = gm_eval_SlotVoll((int) param, *(unsigned short*) (event + 0xac), valid);
 		if (valid != 0) {
 			cm_SendSellObjekt(*(int*) (param + 2), -1, *(unsigned short*) (event + 0xac),
-				valid, (char) gm_ActiveTownIndex, 0);
+				valid, gm_ActiveTownIndex, 0);
 			if (((char)((BUILDING_PROTOTYPE*)row)->category) != 0x1f) {
 				io_FormatTextBuffer(text, 0x412c, 0x4128, 0x228, (void*) search);
 				strcpy(name, "_NACHRICHTEN_FRIEDHOF_01");
@@ -175,7 +175,7 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 	}
 	p8c = (unsigned int*) (event + 0x8c);
 	for (i = 0; i < 4; i++) {
-		entity = (char*) gm_LookupEntityRecordById(*p8c);
+		entity = gm_LookupEntityRecordById(*p8c);
 		if (entity != 0)
 			he_AssignActionSlot(0, 0, *(unsigned short*) entity, 0);
 		p8c++;

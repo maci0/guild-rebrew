@@ -14,12 +14,12 @@ int __cdecl gm_HandleChooseProfessionCommand(void* entity, void* context)
 	if (*(int*) context != 3 && *(int*) context != 1) {
 		return 1;
 	}
-	if (*(char*) ((char*) entity + 2) != 6 && *(char*) ((char*) entity + 2) != 5) {
+	if (*((char*) entity + 2) != 6 && *((char*) entity + 2) != 5) {
 		return 1;
 	}
-	if (*(int*) context == 3 && *(char*) ((char*) entity + 2) == 6) {
+	if (*(int*) context == 3 && *((char*) entity + 2) == 6) {
 		result = d2_RunProfessionSelectDialog(entity, context) | 2;
-	} else if (*(int*) context == 1 && *(char*) ((char*) entity + 2) == 6) {
+	} else if (*(int*) context == 1 && *((char*) entity + 2) == 6) {
 		io_FormatTextBuffer((char*) context + 0x14, (int) "%s", 0x1d35);
 	}
 	return result;

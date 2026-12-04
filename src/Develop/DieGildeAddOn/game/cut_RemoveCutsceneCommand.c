@@ -14,7 +14,7 @@ int __cdecl cut_RemoveCutsceneCommand(int* cmd, unsigned char* result)
 	void* p;
 	int i;
 
-	rec = (unsigned char*) cut_FindCutsceneById(*(int*) ((char*) cmd + 0x10));
+	rec = cut_FindCutsceneById(*(int*) ((char*) cmd + 0x10));
 	if (rec == 0) {
 		return 1;
 	}

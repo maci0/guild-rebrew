@@ -28,10 +28,10 @@ void __cdecl he_UpdateEvent0a3(char* a)
 	v = *(int*) ((char*) e + 0x194);
 	if (v < 1)
 		return;
-	if ((int) ((gm_RandomMod(2) & 0xffff) + 1) < v)
-		v = (int) ((gm_RandomMod(2) & 0xffff) + 1);
+	if (((gm_RandomMod(2) & 0xffff) + 1) < v)
+		v = ((gm_RandomMod(2) & 0xffff) + 1);
 	gm_ModifyHealth(*(int*) ((char*) e + 4), -v);
-	if (*(char*) ((char*) e + 2) == 6 || *(char*) ((char*) e + 2) == 7) {
+	if (*((char*) e + 2) == 6 || *((char*) e + 2) == 7) {
 		io_FormatTextBuffer((int) buf, 0x1008, v);
 		he_PostEntityMessage(*(int*) ((char*) e + 4), -1, buf, 0, 0x5fb, 0);
 	}

@@ -125,7 +125,7 @@ int __cdecl d2_RunParentProfessionSelection(void)
 	if (d3_CurrentFloor != 0) {
 		base = d3_CurrentFloor;
 		*(unsigned char *) (base + 0x8036) =
-		    (unsigned char) ((*(unsigned char *) (base + 0x8036) & 0xeb) | 8);
+		    ((*(unsigned char *) (base + 0x8036) & 0xeb) | 8);
 	}
 	nnMann = ch_CreateCharacterAtSceneObject((char *) 0x6a3ecc, (char *) 0x6a3ee8, 0);
 	nnFrau = ch_CreateCharacterAtSceneObject((char *) 0x6a3eb0, (char *) 0x6a3c34, 8);

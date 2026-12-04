@@ -52,14 +52,14 @@ void __cdecl d2_AddWindowScrollButtons(int x, int y, int win, int target, int id
 		x = ((D2_WIN*)((char*)d2_Windows + wo))->width - 0x20;
 		y = ((D2_WIN*)((char*)d2_Windows + wo))->height - 0x20;
 	}
-	sy = (short) y;
+	sy = y;
 	*(int*) &((D2_WIN*)((char*)d2_Windows + wo))->pad3a8[0x14] = d2_AddElementToWindow((short) x, sy, id, win);
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) &((D2_WIN*)((char*)d2_Windows + wo))->pad3a8[0x14]].value_1f0) = target;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) &((D2_WIN*)((char*)d2_Windows + wo))->pad3a8[0x14]].flags_1d0) = 3;
+	(*&((D2_CONTROL_TL*)d2_Controls)[*(int*) &((D2_WIN*)((char*)d2_Windows + wo))->pad3a8[0x14]].value_1f0) = target;
+	(*&((D2_CONTROL_TL*)d2_Controls)[*(int*) &((D2_WIN*)((char*)d2_Windows + wo))->pad3a8[0x14]].flags_1d0) = 3;
 	x -= 0x20;
 	*(int*) &((D2_WIN*)((char*)d2_Windows + wo))->pad3a8[0x10] = d2_AddElementToWindow((short) x, sy, id + 1, win);
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) &((D2_WIN*)((char*)d2_Windows + wo))->pad3a8[0x10]].value_1f0) = target;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) &((D2_WIN*)((char*)d2_Windows + wo))->pad3a8[0x10]].flags_1d0) = 3;
+	(*&((D2_CONTROL_TL*)d2_Controls)[*(int*) &((D2_WIN*)((char*)d2_Windows + wo))->pad3a8[0x10]].value_1f0) = target;
+	(*&((D2_CONTROL_TL*)d2_Controls)[*(int*) &((D2_WIN*)((char*)d2_Windows + wo))->pad3a8[0x10]].flags_1d0) = 3;
 	*(int*) &((D2_WIN*)((char*)d2_Windows + wo))->pad3c[0x21c] = 0;
 	*(int*) &((D2_WIN*) d2_Windows)[target].pad3c[0x238] = 0x30;
 }

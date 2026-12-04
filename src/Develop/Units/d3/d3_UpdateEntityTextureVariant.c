@@ -39,8 +39,8 @@ void __cdecl d3_UpdateEntityTextureVariant(int* a0)
             idx = (unsigned int) a0[1] & 3;
         }
 #endif
-        *(char*) (obj + 0x23a) = (char) idx;
+        obj[0x23a] = idx;
     }
     if (g_67530c == *(int*) (obj + 0x2c))
-        SelectTextureSet(ctx, res, (unsigned char) idx, 1);
+        SelectTextureSet(ctx, res, idx, 1);
 }

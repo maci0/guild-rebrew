@@ -31,7 +31,7 @@ int __cdecl ahm_FindRecipeSlot(int p, int id);
 void __cdecl ahm_ResetAlchemyState(int reseed)
 {
 	if (reseed) {
-		*(unsigned short*) &g_772f8c = (unsigned short) (timeGetTime() % 0x7fff + 1);
+		*(unsigned short*) &g_772f8c = (timeGetTime() % 0x7fff + 1);
 	}
 	srand((unsigned short) g_772f8c);
 	ahm_ShufflePlayerPrototypes();
@@ -57,8 +57,8 @@ void __cdecl ahm_ShufflePlayerPrototypes(void)
 
 	n = ahm_PlayerPrototypeCount * 2;
 	for (i = 0; i < n; i++) {
-		a = gm_RandomMod((unsigned short) ahm_PlayerPrototypeCount);
-		b = gm_RandomMod((unsigned short) ahm_PlayerPrototypeCount);
+		a = gm_RandomMod(ahm_PlayerPrototypeCount);
+		b = gm_RandomMod(ahm_PlayerPrototypeCount);
 		if (a != b) {
 			tmp = ahm_PlayerPrototypes[a];
 			ahm_PlayerPrototypes[a] = ahm_PlayerPrototypes[b];
@@ -77,11 +77,11 @@ ALCHEMY_RECIPE_PROTOTYPE* __cdecl ahm_PickRandomUnknownRecipe(int player)
 	int n;
 
 	if (ahm_HasRecipeSlotCapacity(player)) {
-		step = gm_RandomMod((unsigned short) g_772fe0) + 1;
+		step = gm_RandomMod(g_772fe0) + 1;
 		while (step % g_772fe0 == 0) {
 			step++;
 		}
-		idx = gm_RandomMod((unsigned short) g_772fe0);
+		idx = gm_RandomMod(g_772fe0);
 		n = g_772fe0;
 		while (n != 0) {
 			if (!ahm_FindRecipeSlot(player, ahm_RecipePrototypes[idx].key)) {

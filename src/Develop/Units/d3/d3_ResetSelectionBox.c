@@ -44,12 +44,12 @@ void __cdecl d3_UpdateSelectionBoxHighlights(void)
             sy += *(float*)(vertex + 4);
             sz += *(float*)(vertex + 8);
         }
-        sx = (float)(sx * *(double*)0x5eeb90);
-        sy = (float)(sy * *(double*)0x5eeb90);
+        sx = (sx * *(double*)0x5eeb90);
+        sy = (sy * *(double*)0x5eeb90);
         /* Native52f081..52f090 converts the reciprocal to int before projection. */
-        reciprocal = (int)(*(double*)0x5eb8a8 / (sz * *(double*)0x5eeb90));
-        x = (int)(*(float*)0xfc5348 * (float)reciprocal * sx + *(float*)0xfe75fc);
-        y = (int)(*(float*)0xfc2944 * (float)reciprocal * sy + *(float*)0xfe7604);
+        reciprocal = (*(double*)0x5eb8a8 / (sz * *(double*)0x5eeb90));
+        x = (*(float*)0xfc5348 * (float)reciprocal * sx + *(float*)0xfe75fc);
+        y = (*(float*)0xfc2944 * (float)reciprocal * sy + *(float*)0xfe7604);
         if (x >= left && x <= right && y >= top && y <= bottom) character[0x188] = 1;
     }
 }
@@ -93,12 +93,12 @@ void __cdecl d3_UpdateControllableBoxHighlights(void)
             sy += *(float*)(vertex + 4);
             sz += *(float*)(vertex + 8);
         }
-        sx = (float)(sx * *(double*)0x5eeb90);
-        sy = (float)(sy * *(double*)0x5eeb90);
+        sx = (sx * *(double*)0x5eeb90);
+        sy = (sy * *(double*)0x5eeb90);
         /* Native52f26d..52f27c converts the reciprocal to int before projection. */
-        reciprocal = (int)(*(double*)0x5eb8a8 / (sz * *(double*)0x5eeb90));
-        x = (int)(*(float*)0xfc5348 * (float)reciprocal * sx + *(float*)0xfe75fc);
-        y = (int)(*(float*)0xfc2944 * (float)reciprocal * sy + *(float*)0xfe7604);
+        reciprocal = (*(double*)0x5eb8a8 / (sz * *(double*)0x5eeb90));
+        x = (*(float*)0xfc5348 * (float)reciprocal * sx + *(float*)0xfe75fc);
+        y = (*(float*)0xfc2944 * (float)reciprocal * sy + *(float*)0xfe7604);
         if (x >= left && x <= right && y >= top && y <= bottom) character[0x188] = 1;
     }
 }

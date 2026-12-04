@@ -68,7 +68,7 @@ unsigned short __cdecl ExpandPathNode(PathGrid* grid, unsigned short node)
 	int idx;
 	p = &grid->nodes[node];
 	h = p->f16;
-	p->flags = (unsigned char) ((p->flags & 0xfe) | 2);
+	p->flags = ((p->flags & 0xfe) | 2);
 	if (h != 0xffff) {
 		grid->nodes[h].f18 = p->f18;
 	}
@@ -78,9 +78,9 @@ unsigned short __cdecl ExpandPathNode(PathGrid* grid, unsigned short node)
 		idx = (unsigned short) (node + t);
 		q = &grid->nodes[idx];
 		if (q->mark == g_14cbc72 && (q->flags & g_14cbc68) != 0) {
-			g_14cbc7e = (unsigned short) idx;
-			q->flags = (unsigned char) (q->flags | g_14cbc60);
-			p->flags = (unsigned char) (p->flags | g_14cbc68);
+			g_14cbc7e = idx;
+			q->flags = (q->flags | g_14cbc60);
+			p->flags = (p->flags | g_14cbc68);
 			return node;
 		}
 		costs = g_14cbc64;
@@ -106,7 +106,7 @@ unsigned short __cdecl ExpandPathNode(PathGrid* grid, unsigned short node)
 			} else {
 calc:
 				dist = abs((int) ((unsigned int)g_14cbc7c >> (g_678c0c & 0xffff)) - ((unsigned int)idx >> (g_678c0c & 0xffff)));
-				dist += abs((int) (g_14cbc7c & g_678c08) - (idx & g_678c08));
+				dist += abs((g_14cbc7c & g_678c08) - (idx & g_678c08));
 				x = (float) dist * g_14cbc80;
 			}
 			q->parent = node;
@@ -116,13 +116,13 @@ calc:
 			q->h = x;
 			if (q->mark != g_14cbc72 || (q->flags & 2) == 0) {
 				q->mark = g_14cbc72;
-				q->flags = (unsigned char) (q->flags & 0xfd);
-				q->flags = (unsigned char) ((q->flags & ~g_14cbc68) | 1);
-				q->flags = (unsigned char) (q->flags | g_14cbc60);
+				q->flags = (q->flags & 0xfd);
+				q->flags = ((q->flags & ~g_14cbc68) | 1);
+				q->flags = (q->flags | g_14cbc60);
 				if (h == 0xffff) {
 					q->f18 = 0xffff;
 					q->f16 = 0xffff;
-					h = (unsigned short) idx;
+					h = idx;
 				} else {
 					cursor = h;
 					r = &grid->nodes[cursor];
@@ -131,10 +131,10 @@ calc:
 							q->f16 = cursor;
 							q->f18 = r->f18;
 							if (r->f18 != 0xffff)
-								grid->nodes[r->f18].f16 = (unsigned short) idx;
+								grid->nodes[r->f18].f16 = idx;
 							else
-								h = (unsigned short) idx;
-							r->f18 = (unsigned short) idx;
+								h = idx;
+							r->f18 = idx;
 							break;
 						}
 						cursor = r->f16;
@@ -143,7 +143,7 @@ calc:
 					if (r->f16 == 0xffff) {
 						q->f18 = cursor;
 						q->f16 = 0xffff;
-						grid->nodes[cursor].f16 = (unsigned short) idx;
+						grid->nodes[cursor].f16 = idx;
 					}
 				}
 			}

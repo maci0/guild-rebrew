@@ -56,11 +56,11 @@ int __cdecl d2_ConfirmExchangeGoods(char* who, int n, int w, unsigned char k)
 			}
 			if (d2_DialogButtonAction == 2) {
 				a = gm_TradeUnitsToAmount(w, n);
-				fa = (float) (a * g_665fb0);
+				fa = (a * g_665fb0);
 				b = gm_TradeUnitsToAmount(1, n);
 				if (!((float) b < fa)) {
 					b = gm_TradeUnitsToAmount(1, n);
-					fa = (float) b;
+					fa = b;
 				}
 				cm_SendSellObjekt(-1, *(int*) (who + 1), n, a, gm_ActiveTownIndex, 0);
 				memset(msg, 0, sizeof(msg));
@@ -70,7 +70,7 @@ int __cdecl d2_ConfirmExchangeGoods(char* who, int n, int w, unsigned char k)
 				*(int*) (msg + 8) = ((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (who + 0x27)].entity_id;
 				*(int*) (msg + 0x58) = *(int*) (who + 1);
 				msg[0x5c] = k;
-				*(int*) (msg + 0x60) = (int) (a - fa);
+				*(int*) (msg + 0x60) = (a - fa);
 				cm_SendCopyEntityData(msg);
 				res = 1;
 				d2_DialogCloseRequested = 1;

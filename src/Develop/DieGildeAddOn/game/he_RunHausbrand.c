@@ -126,28 +126,28 @@ void __cdecl he_RunHausbrand(char *action)
 
 				if (*(int *)(e + 0x61) != 0) {
 					d3_SelectSceneContext(0, 1);
-					if (*(char *)(action + 0xb4) == 1) {
+					if (action[0xb4] == 1) {
 						r = sb_PrepareVoice(0, g_6a6b48);
 						if (r != 0 &&
 						    (r = (char *)d3snd_AttachSoundSource((int)r, *(int *)(e + 0x61), 0x6b, 2200.0f)) != 0)
 							d3snd_PlaySource((int)r, 0, 0, 0);
-					} else if (*(char *)(action + 0xb4) == 0) {
+					} else if (action[0xb4] == 0) {
 						r = sb_PrepareVoice(0, g_6a6b38);
 						if (r != 0)
 							d3snd_PlayObjectSound((int)r, *(int *)(e + 0x61), 0x6b, 2200.0f);
 						if (*(unsigned short *)(e + 0x27) == gm_LocalPlayerSlot) {
 							d3snd_QueueSound(-8, 0, g_6a6b28, 0, 100);
-							if (*(char *)(action + 0x104)) {
+							if (action[0x104]) {
 								io_FormatTextBuffer(text, 0x42d6, e);
 								he_MessageBoxQuickjump(
-									*(int *)(gm_EntityIdField + (unsigned short)gm_LocalPlayerSlot * 0x21c),
+									*(int *)(gm_EntityIdField + gm_LocalPlayerSlot * 0x21c),
 									-1, text, 0, 0x5ed, *(int *)(e + 1), -1, 0,
 									str_empty);
 							}
 						}
 					}
 					r = d3_FindSceneObject((char *)*(int *)(e + 0x61), 0x100, 0,
-							 &names[(unsigned char)*(unsigned char *)(action + 0xb4)][0]);
+							 &names[*(unsigned char *)(action + 0xb4)][0]);
 					if (r != 0) {
 						d3_TransformPoint(r, r + 0x4c, pos);
 					} else {
@@ -163,13 +163,13 @@ void __cdecl he_RunHausbrand(char *action)
 						if (m != 0) {
 							sprintf(m, g_6a6afc, *(int *)(action + 4),
 								*(unsigned char *)(action + 0xb4));
-							evt_CallScriptFunction((int)m, 3, (int)pos[0], (int)pos[1],
-								     (int)pos[2]);
+							evt_CallScriptFunction((int)m, 3, pos[0], pos[1],
+								     pos[2]);
 							*(int *)(m + 0x104) = 0;
 						}
 					}
 				} else if (*(unsigned char *)(action + 0x78) & 2) {
-					*(int *)(action + 0x84) = cm_SendSetHE(-1, (char *)action);
+					*(int *)(action + 0x84) = cm_SendSetHE(-1, action);
 					return;
 				}
 				*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
@@ -201,10 +201,10 @@ inc_step:
 				h = gm_EntityIdField + 0x180;
 				q = (int *)(action + 0xb8);
 				do {
-					if (*(char *)(h - 0x17c) != 0 &&
+					if (*(h - 0x17c) != 0 &&
 					    *(int *)h != 0 &&
 					    *(int *)(*(int *)h + 0x2c) == *(int *)(e + 1) &&
-					    (*(char *)(h - 4) == 0 || *(char *)(h - 4) == 4) &&
+					    (*(h - 4) == 0 || *(h - 4) == 4) &&
 					    i < 0x10) {
 						m = (char *)*(int *)(h - 0x180);
 						*q = (int)m;
@@ -237,17 +237,17 @@ inc_step:
 				f = 1.0f;
 				p = (int *)(action + 0x60);
 				tmp = (float)gm_CalcWorkMinutesBetween(p, (int *)HAUSBRAND_CURRENT_TIME) * (1.0f / 6.0f);
-				n = (int)(tmp + tmp);
+				n = (tmp + tmp);
 				if (d3_RainEffect != 0) {
 					dtmp = *(int *)d3_RainEffect * 0.002;
 					f = 1.0 + dtmp * 0.7;
 				}
 				*(int *)(action + 0xb0) =
-					(int)((float)*(int *)(action + 0xb0) - n * f);
+					((float)*(int *)(action + 0xb0) - n * f);
 				gm_AdjustGebaeudeCondition(e, -n);
 				if (*(unsigned short *)(e + 0x27) == gm_LocalPlayerSlot &&
 				    *(unsigned int *)(action + 0xfc) + 0x20d < (unsigned int)tb_TimerTicks) {
-					d = *(char *)(e + 0x5c) - n;
+					d = e[0x5c] - n;
 					if (d <= 0) {
 						d3snd_QueueSound(-8, 0, g_6a6ad0, 2, 100);
 						*(int *)(action + 0xfc) = tb_TimerTicks;
@@ -307,7 +307,7 @@ inc_step:
 			if (*(int *)(action + 0xb0) > 0 && e != 0)
 				return;
 		}
-		*(int *)(action + 0x84) = cm_SendSetHE(-1, (char *)action);
+		*(int *)(action + 0x84) = cm_SendSetHE(-1, action);
 		return;
 	case 0xfffffffe:
 	case 0xffffffff: {

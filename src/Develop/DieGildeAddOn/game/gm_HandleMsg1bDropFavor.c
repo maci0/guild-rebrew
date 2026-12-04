@@ -35,7 +35,7 @@ int __cdecl gm_HandleMsg1bDropFavor(void* request)
 	if (gm_FindEntityCandidatesInRange(entity, 1, &mask, 0.0f, 100.0f, &index) == 0) {
 		return 0x400;
 	}
-	target = (void*) (gm_EntitySlotTable + 540 * index);
+	target = (gm_EntitySlotTable + 540 * index);
 	if (target == 0) {
 		return 0x400;
 	}
@@ -44,6 +44,6 @@ int __cdecl gm_HandleMsg1bDropFavor(void* request)
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7,
 	    *(unsigned short*) target);
 	he_PostEntityMessage(*(int*) ((char*) entity + 4), *(int*) ((char*) entity + 4), buf,
-	    (unsigned) strlen(buf) > 0x100, 0x603, 0);
+	    strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }

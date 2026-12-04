@@ -112,7 +112,7 @@ void __cdecl ai_CollectThiefGoodsResources(char* actor, char* buildingPtr, int s
 					id = *(unsigned short*) slot;
 					obj = gm_FindSlotById(*(int*) (ent + 0x65), id);
 					if (obj && *(int*) (obj + 4)) {
-						f1 = gm_GetSeasonPrice(id, (unsigned char) *(char*) (ent + 0x65));
+						f1 = gm_GetSeasonPrice(id, ent[0x65]);
 						f0 = eval_ObjektPreis2Credits(id, 100) - f1;
 						idx = 0;
 						while (idx < ai_ResourceCount) {
@@ -158,7 +158,7 @@ label_485b77:
 						obj = gm_FindSlotById(*(int*) (ent + 0x65), id);
 						if (obj && *(int*) (obj + 4)) {
 							f0 = eval_ObjektPreis2Credits(id, 100);
-							f1 = gm_GetSeasonPrice(id, (unsigned char) *(char*) (ent + 0x65)) - f0;
+							f1 = gm_GetSeasonPrice(id, ent[0x65]) - f0;
 							idx = 0;
 							if (1 <= ai_ProductionGoodsCount) {
 								while (idx < ai_ProductionGoodsCount) {
@@ -216,7 +216,7 @@ label_485d61:
 			id = *(unsigned short*) slot;
 			obj = gm_FindSlotById(gm_ActiveTownIndex, id);
 			if (obj && *(int*) (obj + 4)) {
-				f1 = gm_GetSeasonPrice(id, (unsigned char) gm_ActiveTownIndex) * (float) *(int*) (rec + 0x45)
+				f1 = gm_GetSeasonPrice(id, gm_ActiveTownIndex) * (float) *(int*) (rec + 0x45)
 				    * 0.01f;
 				f0 = eval_ObjektPreis2Credits(id, 100) - f1;
 				idx = 0;
@@ -282,7 +282,7 @@ label_485f7e:
 					pb[i].obj = obj;
 					pb[i].f44 = 0;
 					pb[i].f24 = 0;
-					pb[i].f34 = gm_GetSeasonPrice(pa[idx].id, (unsigned char) gm_ActiveTownIndex) - f0;
+					pb[i].f34 = gm_GetSeasonPrice(pa[idx].id, gm_ActiveTownIndex) - f0;
 					pb[i].f38 = 0;
 					pb[i].f48 = 0x21;
 					pb[i].f54 = 0;
@@ -294,7 +294,7 @@ label_485f7e:
 				}
 			}
 			else {
-				*(int*) &pa[idx].f20 = (int) 0xc9742400u;
+				*(int*) &pa[idx].f20 = 0xc9742400u;
 			}
 		}
 		idx++;
@@ -348,11 +348,11 @@ label_485f7e:
 			if (pb[j].f50 < t)
 				t = pb[j].f50;
 			pa[i].f34 = t;
-			fa = (float) t;
+			fa = t;
 			fb = (float) (*(int*) (actor + 0x1b8) / 4) / pa[i].f1c;
 			if (!(fa < fb))
 				fa = fb;
-			pa[i].f34 = (int) fa;
+			pa[i].f34 = fa;
 		}
 	}
 	for (i = 0; i < ai_ProductionGoodsCount; i++) {

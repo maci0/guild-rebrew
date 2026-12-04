@@ -124,7 +124,7 @@ int __cdecl d2_ShowThievesGuildSpyDialog(void* a0, char* obj)
 				}
 			}
 			n = n + cnt;
-			if (n >= (int) (typerec->maxcount * 2)) {
+			if (n >= (typerec->maxcount * 2)) {
 				io_FormatTextBuffer(buf_a, 0x19fa, n, d2_VisitedBuilding);
 				d2_ShowModalMessageBox(buf_a, 0);
 			} else {

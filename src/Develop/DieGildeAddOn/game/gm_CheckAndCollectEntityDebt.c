@@ -31,20 +31,20 @@ int __cdecl gm_CheckAndCollectEntityDebt(Entity* e, int extra)
 	int amount;
 	int got;
 
-	v = (float) (gm_AccumulateTyped2(e) + extra);
+	v = (gm_AccumulateTyped2(e) + extra);
 	if (v > flt_0_0) {
 		return 0;
 	}
 	d = -v;
 	d += gm_CalcPersonWealth(e->slot);
 	if (e->type != 6 && e->type != 7) {
-		if (abs((int) v) / d > 0.2) {
+		if (abs(v) / d > 0.2) {
 			return 1;
 		}
 		return 0;
 	}
-	amount = (int) (g_665bf0 * d);
-	if (!(abs((int) v) / d > g_664f18)) {
+	amount = (g_665bf0 * d);
+	if (!(abs(v) / d > g_664f18)) {
 		return 0;
 	}
 	io_FormatTextBuffer(msg, 0x42c3);

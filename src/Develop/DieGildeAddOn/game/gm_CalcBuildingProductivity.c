@@ -36,7 +36,7 @@ float __cdecl gm_CalcBuildingProductivity(unsigned char* buildingData, int count
 		e = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(int) *(unsigned short*) (buildingData + 0x27)];
 	}
 	if (*(unsigned char*) (e + 2) == 6 || *(unsigned char*) (e + 2) == 7) {
-		f = (float) (*(unsigned char*) (e + 0x81) * 0.000992063492063492);
+		f = (*(unsigned char*) (e + 0x81) * 0.000992063492063492);
 	} else {
 		f = 0.0f;
 	}
@@ -46,9 +46,9 @@ float __cdecl gm_CalcBuildingProductivity(unsigned char* buildingData, int count
 			if (arr[i] != -1) {
 				ent = gm_LookupEntityRecordById(arr[i]);
 				if (ent != 0) {
-					sum = (float) (gm_GetEntityHealthRatio(ent) + sum);
-					if (*(char*) (typePrototype + 0x22f) == *(char*) (ent + 0x165)) {
-						bonus = (float) (bonus + 0.3);
+					sum = (gm_GetEntityHealthRatio(ent) + sum);
+					if (typePrototype[0x22f] == ent[0x165]) {
+						bonus = (bonus + 0.3);
 					}
 					count++;
 				}
@@ -60,11 +60,11 @@ float __cdecl gm_CalcBuildingProductivity(unsigned char* buildingData, int count
 		avg = sum * (1.0f / count);
 		bonus = (1.0f / count) * bonus;
 	}
-	f = (float) (gm_CalcAvgEntityFavor(*(unsigned short*) (buildingData + 0x27), countArg, idsAddress) - 0.5);
-	f = (float) (f * 0.25);
+	f = (gm_CalcAvgEntityFavor(*(unsigned short*) (buildingData + 0x27), countArg, idsAddress) - 0.5);
+	f = (f * 0.25);
 	if (*(unsigned short*) (buildingData + 0x5a) & 0x1000) {
 		a = a + 0.1f;
 	}
-	f = (float) (f + a + (*(int*) (buildingData + 0x41) - 2) * 0.1);
+	f = (f + a + (*(int*) (buildingData + 0x41) - 2) * 0.1);
 	return (bonus + avg) * f;
 }

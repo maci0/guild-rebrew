@@ -39,8 +39,8 @@ void __cdecl gm_InitCivicBuildings(unsigned int ownerSlot)
 	}
 	bld = gm_StartFilteredEntitySearch(1, 0, 0x20);
 	if (bld != 0) {
-		*(short*) (bld + 0x25) = (short) ownerSlot;
-		*(short*) (bld + 0x27) = (short) ownerSlot;
+		*(short*) (bld + 0x25) = ownerSlot;
+		*(short*) (bld + 0x27) = ownerSlot;
 		n = 3;
 		do {
 			cm_RequestAssignWorker(bld, 0, 10, 0);

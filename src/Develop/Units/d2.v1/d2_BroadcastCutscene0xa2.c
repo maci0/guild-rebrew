@@ -52,7 +52,7 @@ void __cdecl d2_BroadcastCutscene0xa2(char* p)
 	par = gm_ResolveParentEntity(p);
 	memset(msg, 0, sizeof(msg));
 	msg[8] = 3;
-	msg[0x26] = (char) 0xa2;
+	msg[0x26] = 0xa2;
 	*(int*) (msg + 0x14) = -1;
 	msg[0x30] = 2;
 	*(int*) (msg + 0xc) = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;

@@ -19,5 +19,5 @@ int __cdecl gm_EstimateEntityDeathAge(char* p)
 	if (!(t > flt_0_0)) {
 		t = flt_0_0;
 	}
-	return (int) (*(unsigned short*) (p + 0xa) + n + t);
+	return (*(unsigned short*) (p + 0xa) + n + t);
 }

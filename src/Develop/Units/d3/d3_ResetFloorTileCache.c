@@ -27,7 +27,7 @@ void __cdecl d3_ResetFloorTileCache(void)
 			*(int*) (base + offset) = 0;
 			base = *(char**) 0x63374c;
 		}
-		*(char*) (base + offset + 0x40) = 0;
+		*(base + offset + 0x40) = 0;
 		*(int*) (*(char**) 0x63374c + offset + 4) = 0;
 		*(int*) (*(char**) 0x63374c + offset + 8) = 0;
 		*(int*) (*(char**) 0x63374c + offset + 0xc) = 0;

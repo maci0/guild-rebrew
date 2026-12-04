@@ -58,7 +58,7 @@ void __cdecl d2_SendTutorialTownMsgA0(int a)
 				n++;
 			}
 		}
-		msg.count = (unsigned char) n;
+		msg.count = n;
 		msg.kind = 1;
 		msg.flags = 0xa0;
 		msg.target = -1;

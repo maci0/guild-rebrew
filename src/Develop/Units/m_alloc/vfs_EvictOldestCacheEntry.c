@@ -40,7 +40,7 @@ int __cdecl vfs_EvictOldestCacheEntry(void)
 	for (i = 1; i < count; i++) {
 		if ((unsigned int)((VfsEntry*)d2_FileObjTable)[i].stamp < stamp && ((VfsEntry*)d2_FileObjTable)[i].refs <= 0 && !(((VfsEntry*)d2_FileObjTable)[i].flags & 1)
 		    && ((VfsEntry*)d2_FileObjTable)[i].data != 0 && ((VfsEntry*)d2_FileObjTable)[i].size != 0) {
-			stamp = (unsigned int)((VfsEntry*)d2_FileObjTable)[i].stamp;
+			stamp = ((VfsEntry*)d2_FileObjTable)[i].stamp;
 			best = i;
 		}
 	}

@@ -147,7 +147,7 @@ void __cdecl d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* en
 				if (seen[j] == -1) {
 					io_FormatTextBuffer(buf, 0x18a6);
 				} else {
-					io_FormatTextBuffer(buf, 0x18a5, *(int*) (idx + j) * 5 + 0x13fd, vals[j]);
+					io_FormatTextBuffer(buf, 0x18a5, *(idx + j) * 5 + 0x13fd, vals[j]);
 				}
 				d2_ShowWrappedText(buf, x, line, 0xf0, 0x54);
 			}
@@ -192,7 +192,7 @@ void __cdecl d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* en
 			}
 			rec.kind = 0x74;
 			rec.x36 = 2;
-			rec.x8 = *(int*) (gm_EntityIdField + (*(unsigned short*) &gm_LocalPlayerSlot) * 540);
+			rec.x8 = *(int*) (gm_EntityIdField + (*&gm_LocalPlayerSlot) * 540);
 			rec.xc = *(int*) (building + 1);
 			rec.x28 = gm_GameTime;
 			rec.x2c = gm_GameTimeHour;

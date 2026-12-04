@@ -98,7 +98,7 @@ read_failed: return 0;
 	for (r = (char*) cm_CommandStatusQueue + 2; (int) r < (int) cm_CommandStatusQueue + 0x50002; r += 0xa) {
 		*(int*) (r + 4) = 0;
 		*(int*) r = -1;
-		*(char*) (r - 2) = 1;
+		*(r - 2) = 1;
 	}
 	if (n > 0) {
 		for (; i < n; i++) {

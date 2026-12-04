@@ -8,7 +8,7 @@ int __cdecl d3_LerpRangeInt(float a, float b, float c, float d)
 		a = b;
 		b = t;
 	}
-	return (int) ((b - a) / c * d + a + 0.5);
+	return ((b - a) / c * d + a + 0.5);
 }
 
 #if defined(REBREW_GOLD)
@@ -36,19 +36,19 @@ unsigned char __cdecl d3_AddPaletteColor(unsigned char r, unsigned char g, unsig
 	}
 	if (idx == used) {
 		lut = (unsigned short*) entry[0];
-		lut[0x3f00 + idx] = (unsigned short) d3_PackSurfaceRgb(r, g, b);
+		lut[0x3f00 + idx] = d3_PackSurfaceRgb(r, g, b);
 		((unsigned char*) entry)[idx * 3 + 4] = r;
 		((unsigned char*) entry)[idx * 3 + 5] = g;
 		((unsigned char*) entry)[idx * 3 + 6] = b;
 		for (level = 0; level < 0x3f; level++) {
-			lb = d3_LerpRangeInt(0.0f, (float) b, 62.0f, (float) level);
-			lg = d3_LerpRangeInt(0.0f, (float) g, 62.0f, (float) level);
-			lr = d3_LerpRangeInt(0.0f, (float) r, 62.0f, (float) level);
-			lut[level * 0x100 + idx] = (unsigned short) d3_PackSurfaceRgb((unsigned int) lr, (unsigned int) lg, (unsigned int) lb);
+			lb = d3_LerpRangeInt(0.0f, b, 62.0f, level);
+			lg = d3_LerpRangeInt(0.0f, g, 62.0f, level);
+			lr = d3_LerpRangeInt(0.0f, r, 62.0f, level);
+			lut[level * 0x100 + idx] = d3_PackSurfaceRgb(lr, lg, lb);
 		}
 		entry[0xc1]--;
 	}
-	return (unsigned char) idx;
+	return idx;
 }
 
 unsigned int __cdecl d3_AllocateTexturePalette(unsigned char* colors, unsigned int colorCount, unsigned char* remap)
@@ -101,7 +101,7 @@ unsigned int __cdecl d3_AllocateTexturePalette(unsigned char* colors, unsigned i
 	for (c = 0; c < colorCount; c++, src += 3) {
 		remap[c] = d3_AddPaletteColor(src[0], src[1], src[2], entry);
 	}
-	return (unsigned int) entry[0];
+	return entry[0];
 }
 
 #endif

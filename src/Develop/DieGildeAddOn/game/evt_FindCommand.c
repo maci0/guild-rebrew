@@ -17,7 +17,7 @@ Var* __cdecl evt_FindCommand(const char* name)
 	Var* p;
 
 	i = 0;
-	for (p = ((Var*)g_6b7e9c); i < 0x100; i++, p++) {
+	for (p = (g_6b7e9c); i < 0x100; i++, p++) {
 		if (strcmp(p->name, name) == 0) {
 			break;
 		}

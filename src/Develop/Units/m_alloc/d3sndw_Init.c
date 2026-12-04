@@ -26,9 +26,9 @@ int __cdecl d3sndw_Init(unsigned short n)
 		g_6b5d18 = n;
 		cnt = n;
 		size = n * 4;
-		d3snd_ProbeSinTable = (float*) m_alloc(size, g_67779c);
+		d3snd_ProbeSinTable = m_alloc(size, g_67779c);
 		if (d3snd_ProbeSinTable != 0) {
-			d3sndw_SlotWaterIds = (char*) m_alloc(size, g_67779c);
+			d3sndw_SlotWaterIds = m_alloc(size, g_67779c);
 			if (d3sndw_SlotWaterIds != 0) {
 				len = size;
 				__asm {
@@ -48,7 +48,7 @@ int __cdecl d3sndw_Init(unsigned short n)
 					add ecx, ebx
 					rep stosb
 				}
-				d3sndw_SlotStates = (char*) m_alloc(size, g_67779c);
+				d3sndw_SlotStates = m_alloc(size, g_67779c);
 				if (d3sndw_SlotStates != 0) {
 					a = 0;
 					step = 6.2831855f / (float) cnt;
@@ -71,7 +71,7 @@ int __cdecl d3sndw_Init(unsigned short n)
 						rep stosb
 					}
 					for (i = 0; i < n; i++) {
-						d3snd_ProbeSinTable[i] = (float) sin(a);
+						d3snd_ProbeSinTable[i] = sin(a);
 						a += step;
 					}
 					return 1;

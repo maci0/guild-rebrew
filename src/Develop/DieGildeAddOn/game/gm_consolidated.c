@@ -50,7 +50,7 @@ int __cdecl aip_ExecPamphlet(char* actor, int a2, char* x)
 	*(int*) (msg + 0x5c) = (*(int*)&gm_GameTimeHour);
 	*(int*) (msg + 0x60) = gm_GameTimeSliceDword;
 	*(short*) (msg + 0x64) = gm_GameTimeTailWord;
-	msg[0x6d] = (char) gm_RandomMod(0x1d);
+	msg[0x6d] = gm_RandomMod(0x1d);
 	*(int*) (msg + 0x68) = *(int*) (target + 4);
 	cm_SendLogAction(s_67fb2c);
 	cm_SendCopyEntityData(msg);

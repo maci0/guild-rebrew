@@ -33,13 +33,13 @@ int __cdecl hst_FormatRandomWealthyPerson(int mode, int* pairs, int index, char*
     else if (selector == 1) eligible = gm_IsSlotNpcPerson;
     else eligible = gm_IsSlotPlayerPerson;
     if (mode == 1) {
-        record = (char*)gm_LookupEntityRecordById(pairs[index*2+1]);
+        record = gm_LookupEntityRecordById(pairs[index*2+1]);
         if (record == 0 || *(unsigned char*)(record+8) == 0) return 0;
     } else {
         record = (char*)0x770b80;
         for (i = 0; i < 768; ++i, record += 0x21c) {
             if (eligible(i)) {
-                value = gm_CalcPersonWealth((unsigned short)i);
+                value = gm_CalcPersonWealth(i);
                 if (value > score[4] && hst_IsCandidateUnlisted(*(int*)(record+4))) {
                     score[4] = value;
                     found |= 1;

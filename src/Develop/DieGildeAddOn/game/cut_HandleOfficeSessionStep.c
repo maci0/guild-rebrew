@@ -37,7 +37,7 @@ void __cdecl cut_HandleOfficeSessionStep(char* o, int* m)
 		r = d2_RunCouncilVoteDialog(a, p, q, &out);
 		*(int*) (o + 0x98) = out;
 		*(int*) (o + 0x94) = r;
-		sprintf(o + 0x14, &(*(char*)str_empty));
+		sprintf(o + 0x14, &(*str_empty));
 	} else if (m[0] == 2) {
 		if (amt_IsNextOfficeStep(a, m[2]) == 0) {
 			return;
@@ -45,6 +45,6 @@ void __cdecl cut_HandleOfficeSessionStep(char* o, int* m)
 		r = cut_ShowSessionDialog(*(char*) (m + 1), a, m + 3, &out);
 		*(int*) (o + 0x98) = out;
 		*(int*) (o + 0x94) = r;
-		sprintf(o + 0x14, &(*(char*)str_empty));
+		sprintf(o + 0x14, &(*str_empty));
 	}
 }

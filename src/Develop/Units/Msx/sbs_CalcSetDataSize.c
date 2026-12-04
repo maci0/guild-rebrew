@@ -9,7 +9,7 @@ int __cdecl sbs_CalcSetDataSize(int set_id)
 	int result;
 
 	result = 0;
-	entry = (int*) sbs_FindSet(set_id);
+	entry = sbs_FindSet(set_id);
 	if (entry != 0) {
 		result = entry[0xd] + sbs_CountSetEntries(set_id) * 12;
 	}

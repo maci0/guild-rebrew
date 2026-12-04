@@ -68,14 +68,14 @@ void __cdecl main_PlayOutroMovie(void)
 	io_AcquireMouse(1);
 	*(int*) &g_6b5c90 = 1;
 	io_PollKeyboardInput();
-	vol = (float) *(unsigned char*) ((int) &g_774940 + 0x1d62);
+	vol = *(unsigned char*) ((int) &g_774940 + 0x1d62);
 	*(int*) &g_6b5c90 = 0;
 	io_LastKeyScancode = 0;
 	msx_FadeMasterVolumeIfTrackActive(vol * (1.0f / 127.0f), 0x3e8);
 	if (*(int*) ((int) &g_7747d4 + 0x158) == 0) {
-		d3snd_AmbientEnabled = (unsigned char) saved;
+		d3snd_AmbientEnabled = saved;
 		ShutdownVideo();
 	} else {
-		d3snd_AmbientEnabled = (unsigned char) saved;
+		d3snd_AmbientEnabled = saved;
 	}
 }

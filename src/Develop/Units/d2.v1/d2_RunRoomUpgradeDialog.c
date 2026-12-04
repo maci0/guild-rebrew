@@ -142,8 +142,8 @@ void __cdecl d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 	cnt = 0;
 	for (i = 0; i < nslots; i++) {
 		id = slots[i * 3];
-		scale = (float) ((double) gm_DifficultyLevel * 0.25 + 0.5);
-		val = (int) (eval_ObjektPreis2Credits(id, 100) * scale);
+		scale = ((double) gm_DifficultyLevel * 0.25 + 0.5);
+		val = (eval_ObjektPreis2Credits(id, 100) * scale);
 		handle = d2_AddElementToWindow(0x10, cnt, (char*) (id + 0xdf), d2_CurrentWindowId);
 		slots[i * 3 + 1] = handle;
 		((D2_CONTROL_TL*) d2_Controls)[handle].value_05c = 1;
@@ -171,11 +171,11 @@ void __cdecl d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 			sel = 0;
 			do {
 				if (d2_CurrentElementId == *ep) {
-					scale = (float) ((double) gm_DifficultyLevel * 0.25 + 0.5);
-					val = (int) (eval_ObjektPreis2Credits(slots[sel * 3], 100) * scale);
+					scale = ((double) gm_DifficultyLevel * 0.25 + 0.5);
+					val = (eval_ObjektPreis2Credits(slots[sel * 3], 100) * scale);
 					if (total + others >= (int) (unsigned char) *(base + 0x21)) {
 						d2_ShowModalMessageBox(*(int*) 0x14ab260, 0);
-					} else if (gm_CheckEntityStock((void*) (gm_EntitySlotTable +
+					} else if (gm_CheckEntityStock((gm_EntitySlotTable +
 					                                 (int) gm_LocalPlayerSlot * 0x21c),
 					                        val, gm_ActiveTownIndex) != 0) {
 						memset(msg, 0, 0xf8);
@@ -190,13 +190,13 @@ void __cdecl d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 						*(short*) (msg + 0x34) = gm_GameTimeTailWord;
 						msg[0x36] = 1;
 						*(short*) (msg + 0x5c) =
-						    (short) slots[sel * 3];
+						    slots[sel * 3];
 						*(int*) (msg + 0x58) = *(int*) (productionBuilding + 1);
 						cm_SendLogAction(g_6ac618);
 						cm_RequestMoveCredits(-1,
 						             *(int*) (gm_EntityIdField +
 						                     (int) gm_LocalPlayerSlot * 0x21c),
-						             (char) gm_ActiveTownIndex, val);
+						             gm_ActiveTownIndex, val);
 						cm_SendCopyEntityData(msg);
 						cm_SendTraceEnd(g_6ac618);
 					}
@@ -215,8 +215,8 @@ void __cdecl d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 					handle = slots[sel * 3 + 1];
 					((D2_CONTROL_TL*) (d2_Controls))[handle].value_05c = 0;
 					d2_SetLabelText(slots[sel * 3 + 2], *(int*) 0x14ab264);
-					lo = (float) gm_GetElapsedMinutes(r + 0x44, r + 0x52);
-					hi = (float) gm_GetElapsedMinutes(r + 0x44,
+					lo = gm_GetElapsedMinutes(r + 0x44, r + 0x52);
+					hi = gm_GetElapsedMinutes(r + 0x44,
 					                          (char*) ADDR_7F4C00);
 					((D2_CONTROL_TL*) (d2_Controls))[handle].value_1f4.real =
 					    hi / lo;

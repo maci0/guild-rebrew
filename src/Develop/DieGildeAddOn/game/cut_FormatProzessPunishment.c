@@ -11,7 +11,7 @@ void __cdecl cut_FormatProzessPunishment(void* entity, int mode, void* output)
 	int n;
 
 	v = gm_CalcPersonWealth(*(unsigned short*) entity);
-	n = (int) ((float) v * 0.03f);
+	n = ((float) v * 0.03f);
 	switch (mode) {
 	case 1:
 		io_FormatTextBuffer(output, 0x1538, n);

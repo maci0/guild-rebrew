@@ -19,7 +19,7 @@ void __cdecl d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 	}
 	sw = ((short*) shape)[3];
 	pitch = *(int*) 0x5fed64;
-	*(unsigned int*) 0xf8a118 = (unsigned int) sh;
+	*(unsigned int*) 0xf8a118 = sh;
 	*(int*) 0x5feee0 = 0x32;
 	clipTop = *(int*) 0x6f045c - y;
 	if (clipTop >= 1) {
@@ -36,14 +36,14 @@ void __cdecl d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 		return;
 	}
 	dst = (char*) (dstBase + x + pitch * y);
-	*(unsigned short*) 0x6f044c = (unsigned short) sw;
+	*(unsigned short*) 0x6f044c = sw;
 	*(unsigned short*) 0x6f044e = sh;
 	src = (int*) ((char*) shape + *(int*) 0x5feee0);
 	do {
 		spans = *src++;
 		do {
 			dst += src[0];
-			cnt = (unsigned int) src[1];
+			cnt = src[1];
 			src += 2;
 			if (cnt != 0) {
 				if (cnt & 1) {

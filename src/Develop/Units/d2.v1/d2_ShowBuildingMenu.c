@@ -170,7 +170,7 @@ void __cdecl d2_ShowBuildingMenu(void)
 		ids[i] = id;
 		if (flag == 0) {
 			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_05c)) = 1;
-			strcpy((char*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0x0cc)), g_14a7898[i]);
+			strcpy((((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0x0cc)), g_14a7898[i]);
 			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)) = 3;
 			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_1cc)) = 0x54;
 			*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_1e0)) = -1;
@@ -214,7 +214,7 @@ void __cdecl d2_ShowBuildingMenu(void)
 						if (p->category != 0x0f && p->category != 6) {
 							id = d2_AddElementToWindow((count % 3) * 0x46 + 0x30, (count / 3) * 0x5a + 0x0f, idx + 0x427, d2_CurrentWindowId);
 							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_058)) = 1;
-							strcpy((char*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0x0cc)), *(char**) rec);
+							strcpy((((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0x0cc)), *(char**) rec);
 							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)) = 3;
 							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_1cc)) = 0x54;
 							d2_FormatCurrencyString(gm_CalcBuildingCost((unsigned char*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c), idx), gm_ActiveTownIndex, buf);
@@ -228,7 +228,7 @@ void __cdecl d2_ShowBuildingMenu(void)
 					} else {
 						if (avail == 2) {
 							id = d2_AddElementToWindow((count % 3) * 0x46 + 0x30, (count / 3) * 0x5a + 0x0f, 0x4fb, d2_CurrentWindowId);
-							*(char*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0x0cc)) = str_empty[0];
+							*(((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0x0cc)) = str_empty[0];
 							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)) = 3;
 							*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[id].value_1cc)) = 0x54;
 							count++;
@@ -267,7 +267,7 @@ void __cdecl d2_ShowBuildingMenu(void)
 				msg.f2c = gm_GameTimeHour;
 				msg.f36 = 2;
 				msg.f30 = gm_GameTimeSliceDword;
-				msg.f34 = (unsigned short) gm_GameTimeTailWord;
+				msg.f34 = gm_GameTimeTailWord;
 				id = *(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c + 4);
 				msg.f08 = id;
 				msg.f0c = id;

@@ -61,7 +61,7 @@ void __cdecl he_RedirectStreifeSelection(void)
 		if (done != 0) {
 			break;
 		}
-		if (*(char*) (row + 0x1c) == 0) {
+		if (row[0x1c] == 0) {
 			continue;
 		}
 		if (state == 0) {
@@ -142,7 +142,7 @@ void __cdecl he_RedirectStreifeSelection(void)
 			g = g_7e4318;
 		}
 	next:
-		*(char*) (row + 0x1c) = 0;
+		row[0x1c] = 0;
 	}
 	if (hit != 0) {
 		cm_SendSetHE(*(int*) (hit + 0x70), hit);

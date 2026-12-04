@@ -68,11 +68,11 @@ int __cdecl gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int 
 					obj = gm_QueryEntities(*(int*) (ent + 0x5d), 2, 6, 0, 0x116);
 				}
 				if (obj != 0) {
-					sub = (unsigned short*) gm_QueryEntities(*(int*) ((char*) obj + 0x14), 1, 5);
+					sub = gm_QueryEntities(*(int*) ((char*) obj + 0x14), 1, 5);
 					while (sub != 0 && remaining > 0) {
 						if ((*(char *)&((OBJECT_PROTOTYPE*) lpObjektePROT)[*sub].kind) != 0x17
 							&& (*(char *)&((OBJECT_PROTOTYPE*) lpObjektePROT)[*sub].kind) != 0x25) {
-							div = (int) (gm_GetSeasonPrice(*sub, gm_ActiveTownIndex) * 0.5);
+							div = (gm_GetSeasonPrice(*sub, gm_ActiveTownIndex) * 0.5);
 							if (div != 0) {
 								amount = remaining / div;
 								if (amount <= 1) {
@@ -117,11 +117,11 @@ int __cdecl gm_CollectPaymentOrLiquidate(int receiverId, char* ownerEntity, int 
 			if (cat == 1 || cat == 2 || cat == 8) {
 				obj = gm_QueryEntities(*(int*) (ent + 0x5d), 2, 6, 0, 0x2a);
 				if (obj != 0) {
-					sub = (unsigned short*) gm_QueryEntities(*(int*) ((char*) obj + 0x14), 1, 5);
+					sub = gm_QueryEntities(*(int*) ((char*) obj + 0x14), 1, 5);
 					while (sub != 0 && remaining > 0) {
 						if ((*(char *)&((OBJECT_PROTOTYPE*) lpObjektePROT)[*sub].kind) == 0x17
 							|| (*(char *)&((OBJECT_PROTOTYPE*) lpObjektePROT)[*sub].kind) == 0x25) {
-							div = (int) (gm_GetSeasonPrice(*sub, gm_ActiveTownIndex) * 0.5);
+							div = (gm_GetSeasonPrice(*sub, gm_ActiveTownIndex) * 0.5);
 							if (div != 0) {
 								amount = remaining / div;
 								if (amount <= 1) {

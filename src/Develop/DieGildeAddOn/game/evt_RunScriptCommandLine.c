@@ -52,7 +52,7 @@ void __cdecl evt_RunScriptCommandLine(char* o, char* line)
 		if (*(int*) 0x62e3a0 > 1) {
 			num = _isctype(*p, 4);
 		} else {
-			num = *(unsigned char*) (*(unsigned char**) 0x62e194 + *p * 2) & 4;
+			num = *(*(unsigned char**) 0x62e194 + *p * 2) & 4;
 		}
 		if (num != 0) {
 			values[i] = atoi(p);

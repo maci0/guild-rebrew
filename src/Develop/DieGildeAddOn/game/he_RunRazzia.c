@@ -203,12 +203,12 @@ label_54e6a1:
 			own = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
 			ownrow = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (own + 0x27)];
 			p = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (e + 8)];
-			limit = (float) (gm_GetBuildingTechEffect(own, 5, 1) * 0.01 + g_6629c8);
+			limit = (gm_GetBuildingTechEffect(own, 5, 1) * 0.01 + g_6629c8);
 			other = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
 			rec = gm_QueryEntities(*(int*) (other + 0x5d), 1, 0, 0xca);
 			while (rec != 0) {
 				if (*(int*) (rec + 0x2a) == *(int*) (own + 1)) {
-					f = (float) ((*(unsigned char*) (rec + 0x37) + 100.0) * 0.01);
+					f = ((*(unsigned char*) (rec + 0x37) + 100.0) * 0.01);
 					break;
 				}
 				rec = gm_NextEntityQueryMatch();
@@ -223,7 +223,7 @@ label_54e6a1:
 				*(int*) (pkt + 0x14) = *(int*) (own + 1);
 				pkt[0x30] = 2;
 				pkt[0x7c] = 2;
-				*(int*) (pkt + 0x0c) = ((ENTITY_RECORD*) gm_EntitySlotTable)[(unsigned short) gm_LocalPlayerSlot].entity_id;
+				*(int*) (pkt + 0x0c) = ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 				*(int*) (pkt + 0x34) = *(int*) (p + 4);
 				*(int*) (pkt + 0x38) = *(int*) (ownrow + 4);
 				i = 0;
@@ -237,7 +237,7 @@ label_54e6a1:
 					if (i >= 0x10 || i >= 6) {
 						break;
 					}
-					if (*(char*) (p - 0x164) != 0 && *(char**) p == own) {
+					if (*(p - 0x164) != 0 && *(char**) p == own) {
 						*(int*) (pkt + 0x80 + i * 4) = *(int*) (p - 0x168);
 						i++;
 					}
@@ -273,13 +273,13 @@ label_54e6a1:
 				own = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
 				m = gm_TransferAndSellAssets(own, other, (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (e + 8)],
 				                 (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (own + 0x27)]);
-				kc = *(unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (own + 0x27)].entity_state;
+				kc = *&((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (own + 0x27)].entity_state;
 				if (kc == 6 || kc == 7) {
 					io_FormatTextBuffer(text, 0x1c54, own, m);
 					he_MessageBoxQuickjump(((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (own + 0x27)].entity_id, -1, text, 0,
 					             0x5f0, *(int*) (own + 1), -1, 0, 0);
 				}
-				kc = *(unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (e + 8)].entity_state;
+				kc = *&((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (e + 8)].entity_state;
 				if (kc == 6 || kc == 7) {
 					io_FormatTextBuffer(text, 0x1c55, *(unsigned short*) (own + 0x27), own, m);
 					he_PostEntityMessage(((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (e + 8)].entity_id, -1, text, 0, 0x5f0, 0);
@@ -293,7 +293,7 @@ label_54e6a1:
 			m = cut_GetBuildingCombatType(other) + 0x1125;
 			io_FormatTextBuffer(text, 0x114b, m, *(unsigned short*) (own + 0x27), own, m);
 			he_PostEntityMessage(((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (e + 8)].entity_id, -1, text, 0, 0x5f0, 0);
-			kc = *(unsigned char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (own + 0x27)].entity_state;
+			kc = *&((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (own + 0x27)].entity_state;
 			if (kc == 6 || kc == 7) {
 				io_FormatTextBuffer(text, 0x1c56, own);
 				he_MessageBoxQuickjump(((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (own + 0x27)].entity_id, -1, text, 0,

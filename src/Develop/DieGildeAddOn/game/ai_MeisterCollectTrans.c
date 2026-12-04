@@ -76,7 +76,7 @@ void __cdecl ai_MeisterCollectTrans(char* e)
 		iter = 0x5008;
 		do {
 			v3 = *(unsigned short*) slot;
-			if (v3 != 0 && *(char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(unsigned int) v3])) == 0x1d
+			if (v3 != 0 && *(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(unsigned int) v3])) == 0x1d
 			    && *(int*) (slot + 0x1c) == *(int*) (*(char**) (e + 0x16c) + 1)) {
 				count++;
 				if (v3 == 0x136) {
@@ -136,11 +136,11 @@ next:
 		row = &((BUILDING_PROTOTYPE *) lpGebaeudePROT)[type];
 		if (row->category == 9) {
 			if (count - n136 == 0) {
-				t = (int) eval_ObjektPreis2Credits(0x134, 100);
+				t = eval_ObjektPreis2Credits(0x134, 100);
 				cm_RequestMoveCredits(-1, *(int*) (gm_EntityIdField +
 				                         *(unsigned short*) (*(char**) (e + 0x16c) + 0x27) * 0x21c),
-				             (char) gm_ActiveTownIndex, t);
-				cm_SendSellObjekt(*(int*) (*(char**) (e + 0x16c) + 1), -1, 0x134, 1, (char) gm_ActiveTownIndex, 0);
+				             gm_ActiveTownIndex, t);
+				cm_SendSellObjekt(*(int*) (*(char**) (e + 0x16c) + 1), -1, 0x134, 1, gm_ActiveTownIndex, 0);
 				sprintf(buf, (char*) ADDR_67E3FC, *(char**) (e + 0x16c) + 5);
 				return;
 			}
@@ -154,15 +154,15 @@ next:
 				if ((unsigned short) gm_RandomMod(0x2ee) >= 2) {
 					return;
 				}
-				t = (int) eval_ObjektPreis2Credits(0x136, 100);
+				t = eval_ObjektPreis2Credits(0x136, 100);
 				if (*(int*) (e + 0x1b8) <= t * 2) {
 					return;
 				}
-				t = (int) eval_ObjektPreis2Credits(0x136, 100);
+				t = eval_ObjektPreis2Credits(0x136, 100);
 				cm_RequestMoveCredits(-1, *(int*) (gm_EntityIdField +
 				                         *(unsigned short*) (*(char**) (e + 0x16c) + 0x27) * 0x21c),
-				             (char) gm_ActiveTownIndex, t);
-				cm_SendSellObjekt(*(int*) (*(char**) (e + 0x16c) + 1), -1, 0x136, 1, (char) gm_ActiveTownIndex, 0);
+				             gm_ActiveTownIndex, t);
+				cm_SendSellObjekt(*(int*) (*(char**) (e + 0x16c) + 1), -1, 0x136, 1, gm_ActiveTownIndex, 0);
 				sprintf(buf, (char*) ADDR_67E3A8, *(unsigned short*) &gm_GameTimeHour,
 				        g_7f4c06, *(char**) (e + 0x16c) + 5);
 				*(int*) (e + 0x1c8) |= 8;
@@ -178,15 +178,15 @@ next:
 					return;
 				}
 				id = ((unsigned short) gm_RandomMod(8) < 4) ? 0x135 : 0x136;
-				t = (int) eval_ObjektPreis2Credits(id, 100);
+				t = eval_ObjektPreis2Credits(id, 100);
 				if (*(int*) (e + 0x1b8) <= t * 2) {
 					return;
 				}
-				t = (int) eval_ObjektPreis2Credits(id, 100);
+				t = eval_ObjektPreis2Credits(id, 100);
 				cm_RequestMoveCredits(-1, *(int*) (gm_EntityIdField +
 				                         *(unsigned short*) (*(char**) (e + 0x16c) + 0x27) * 0x21c),
-				             (char) gm_ActiveTownIndex, t);
-				cm_SendSellObjekt(*(int*) (*(char**) (e + 0x16c) + 1), -1, id, 1, (char) gm_ActiveTownIndex, 0);
+				             gm_ActiveTownIndex, t);
+				cm_SendSellObjekt(*(int*) (*(char**) (e + 0x16c) + 1), -1, id, 1, gm_ActiveTownIndex, 0);
 				sprintf(buf, (char*) ADDR_67E3A8, *(unsigned short*) &gm_GameTimeHour,
 				        g_7f4c06, *(char**) (e + 0x16c) + 5);
 				*(int*) (e + 0x1c8) |= 8;
@@ -194,22 +194,22 @@ next:
 			}
 		}
 		if (count == 0) {
-			if (*(char*) (gm_SlotTableKindView + *(unsigned short*) (*(char**) (e + 0x16c) + 0x27) * 0x21c) == 6
-			    || *(char*) (gm_SlotTableKindView + *(unsigned short*) (*(char**) (e + 0x16c) + 0x27) * 0x21c) == 7) {
+			if (*(gm_SlotTableKindView + *(unsigned short*) (*(char**) (e + 0x16c) + 0x27) * 0x21c) == 6
+			    || *(gm_SlotTableKindView + *(unsigned short*) (*(char**) (e + 0x16c) + 0x27) * 0x21c) == 7) {
 				if (!(*(int*) (e + 0x1b4) & 4)) {
 					return;
 				}
 			}
-			t = (int) eval_ObjektPreis2Credits(0x134, 100);
+			t = eval_ObjektPreis2Credits(0x134, 100);
 			cm_RequestMoveCredits(-1, *(int*) (gm_EntityIdField +
 			                         *(unsigned short*) (*(char**) (e + 0x16c) + 0x27) * 0x21c),
-			             (char) gm_ActiveTownIndex, t);
-			cm_SendSellObjekt(*(int*) (*(char**) (e + 0x16c) + 1), -1, 0x134, 1, (char) gm_ActiveTownIndex, 0);
+			             gm_ActiveTownIndex, t);
+			cm_SendSellObjekt(*(int*) (*(char**) (e + 0x16c) + 1), -1, 0x134, 1, gm_ActiveTownIndex, 0);
 			sprintf(buf, (char*) ADDR_67E3FC, *(char**) (e + 0x16c) + 5);
 			return;
 		}
-		if (*(char*) (gm_SlotTableKindView + *(unsigned short*) (*(char**) (e + 0x16c) + 0x27) * 0x21c) == 6
-		    || *(char*) (gm_SlotTableKindView + *(unsigned short*) (*(char**) (e + 0x16c) + 0x27) * 0x21c) == 7) {
+		if (*(gm_SlotTableKindView + *(unsigned short*) (*(char**) (e + 0x16c) + 0x27) * 0x21c) == 6
+		    || *(gm_SlotTableKindView + *(unsigned short*) (*(char**) (e + 0x16c) + 0x27) * 0x21c) == 7) {
 			if (!(*(int*) (e + 0x1b4) & 4)) {
 				return;
 			}
@@ -223,14 +223,14 @@ next:
 		if ((unsigned short) gm_RandomMod(0x2ee) >= 2) {
 			return;
 		}
-		t = (int) eval_ObjektPreis2Credits(0x135, 100);
+		t = eval_ObjektPreis2Credits(0x135, 100);
 		if (*(int*) (e + 0x1b8) <= t * 2) {
 			return;
 		}
-		t = (int) eval_ObjektPreis2Credits(0x135, 100);
+		t = eval_ObjektPreis2Credits(0x135, 100);
 		cm_RequestMoveCredits(-1, *(int*) (gm_EntityIdField + *(unsigned short*) (*(char**) (e + 0x16c) + 0x27) * 0x21c),
-		             (char) gm_ActiveTownIndex, t);
-		cm_SendSellObjekt(*(int*) (*(char**) (e + 0x16c) + 1), -1, 0x135, 1, (char) gm_ActiveTownIndex, 0);
+		             gm_ActiveTownIndex, t);
+		cm_SendSellObjekt(*(int*) (*(char**) (e + 0x16c) + 1), -1, 0x135, 1, gm_ActiveTownIndex, 0);
 		sprintf(buf, (char*) ADDR_67E3A8, *(unsigned short*) &gm_GameTimeHour,
 		        g_7f4c06, *(char**) (e + 0x16c) + 5);
 		*(int*) (e + 0x1c8) |= 8;

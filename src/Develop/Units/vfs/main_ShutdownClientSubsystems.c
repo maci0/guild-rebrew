@@ -130,13 +130,13 @@ int __cdecl main_InitGraphicsAndUi(int mode)
     config.unknown38 = 0;
     config.device_option = *(int*)0x6f242c;
     config.unknown40 = 32;
-    config.viewport_width = (float)*(int*)0x62d7d0;
-    config.viewport_height = (float)*(int*)0x62d7d4;
+    config.viewport_width = *(int*)0x62d7d0;
+    config.viewport_height = *(int*)0x62d7d4;
     config.offset_x = 0.0f;
     config.offset_y = 0.0f;
     config.near_z = 4.0f;
     config.far_z = 12000.0f;
-    config.scaled_width = (float)(512.0 / (640.0 / (double)*(unsigned int*)0x62d7d0));
+    config.scaled_width = (512.0 / (640.0 / (double)*(unsigned int*)0x62d7d0));
     *(unsigned char*)0x5fb5b5 = (*(unsigned char*)0x5fb5b5 & 0xf9) | 1;
     *(int*)0x5fbf78 = 2;
     if (!((char (__cdecl*)(MAIN_GRAPHICS_CONFIG*, HWND, int))0x43bc20)(

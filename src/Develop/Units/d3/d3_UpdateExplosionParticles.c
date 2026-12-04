@@ -52,7 +52,7 @@ int __cdecl d3_UpdateExplosionParticles(struct track_417bf0* tr, unsigned int t)
 			k[i].out[1] = (k[i].dir[1] + tr->lift) * f;
 			k[i].out[2] = f * k[i].dir[2];
 			k[i].gain = (f * 0.4f + 1.0f) * tr->volume;
-			k[i].level = (unsigned char) ((1.0f - f) * 255.0f);
+			k[i].level = ((1.0f - f) * 255.0f);
 		}
 	}
 	return t < tr->keys->start + tr->length;

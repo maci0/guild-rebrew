@@ -19,7 +19,7 @@ extern char g_617370[];
 int __cdecl gm_GetBardEventEntry(int a)
 {
 	unsigned short i;
-	i = (unsigned short) a;
+	i = a;
 	if (i >= 0x33) {
 		return 0;
 	}

@@ -41,7 +41,7 @@ void __cdecl d2_RunKreditFreigabeDialog(char* o)
     int v;
     int d;
 
-    dlg = (char*) d2_LoadForm(0, 0, "locations\\geldleihe\\geldleihe_KreditFreigabe");
+    dlg = d2_LoadForm(0, 0, "locations\\geldleihe\\geldleihe_KreditFreigabe");
     d2_CenterDialogWindows((int)dlg);
     d2_SetForm((int)dlg, 1);
     io_AppendText((void*)0x18e5);

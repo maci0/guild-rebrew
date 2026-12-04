@@ -87,7 +87,7 @@ int __cdecl d2_CreateField(int x, int y, int def, unsigned char flags)
 			}
 			v /= 10;
 		}
-		f->digits = (unsigned char) n;
+		f->digits = n;
 		sprintf(buf, (char*) 0x5fe7f8, f->digits);
 		sprintf(buf + 8, buf, f->f140 * f->f12c);
 	}
@@ -96,10 +96,10 @@ int __cdecl d2_CreateField(int x, int y, int def, unsigned char flags)
 	}
 	id = d2_AllocGuiElement();
 	*(int*) ((char*) &g_00f8f080[id] + 0x18) = 0x41;
-	*(short*) ((char*) &g_00f8f080[id] + 0x10) = (short) f->x;
-	*(short*) ((char*) &g_00f8f080[id] + 0x12) = (short) f->y;
-	*(short*) ((char*) &g_00f8f080[id] + 0x14) = (short) f->w;
-	*(short*) ((char*) &g_00f8f080[id] + 0x16) = (short) f->h;
+	*(short*) ((char*) &g_00f8f080[id] + 0x10) = f->x;
+	*(short*) ((char*) &g_00f8f080[id] + 0x12) = f->y;
+	*(short*) ((char*) &g_00f8f080[id] + 0x14) = f->w;
+	*(short*) ((char*) &g_00f8f080[id] + 0x16) = f->h;
 	*(int*) ((char*) &g_00f8f080[id] + 0x08) = def;
 	*(int*) ((char*) &g_00f8f080[id] + 0x78) = i;
 	*(short*) ((char*) &g_00f8f080[id] + 0x1c) = 2;
@@ -161,20 +161,20 @@ int __cdecl d2_CreateField(int x, int y, int def, unsigned char flags)
 		f->max = f->max > 0x19 ? f->max : 0x19;
 	}
 	id = d2_AllocateElement();
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].kind) = 0x41;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].x) = f->x;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].y) = f->y;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].width) = f->w;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].height) = f->h;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].value_008) = def;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].value_088) = i;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].mode) = 2;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_top) = 0;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_bottom) = d2_ScreenHeight;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_left) = 0;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].clip_right) = g_1040494;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].kind) = 0x41;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].x) = f->x;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].y) = f->y;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].width) = f->w;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].height) = f->h;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].value_008) = def;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].value_088) = i;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].mode) = 2;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_top) = 0;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_bottom) = d2_ScreenHeight;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_left) = 0;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].clip_right) = g_1040494;
 	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].data) = (int) f;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].font) = d2_DefaultFont;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].font) = d2_DefaultFont;
 	f->ent = id;
 	return id;
 #endif

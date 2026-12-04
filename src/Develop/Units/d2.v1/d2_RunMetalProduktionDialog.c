@@ -247,8 +247,8 @@ located:
 		if (count < 0x10) {
 			p = (int*) 0x90d520;
 			acc = (int*) (ADDR_779160 + count * 0x58);
-			for (i = 0; i < (int) (unsigned short) g_7f3ee4 && (int) acc < 0x7796e0; i++) {
-				row = (char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*p]));
+			for (i = 0; i < (int) g_7f3ee4 && (int) acc < 0x7796e0; i++) {
+				row = (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*p]));
 				if (*row == 0x17)
 					goto nextcand;
 				found = 1;
@@ -281,7 +281,7 @@ nextcand:
 			for (k = 0; k < count; k++) {
 				*acc = 0x7fffffff;
 				for (j = 0; j < 4; j++) {
-					row = (char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(int*) (ADDR_779160 + k * 0x58)]));
+					row = (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(int*) (ADDR_779160 + k * 0x58)]));
 					*(int*) (0x779164 + k * 0x58 + j * 4) = ((OBJECT_PROTOTYPE *)row)->ingredient_ids[j];
 					*(int*) (0x779174 + k * 0x58 + j * 4) = ((OBJECT_PROTOTYPE *)row)->ingredient_amounts[j];
 					if (!*(int*) (0x779164 + k * 0x58 + j * 4))

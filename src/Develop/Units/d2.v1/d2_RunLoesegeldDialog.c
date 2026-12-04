@@ -97,13 +97,13 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 		weight = 0.02f;
 	}
 	v = gm_CalcPersonWealth(*(unsigned short*) ent);
-	prob = (double) (int) (float) v;
-	if (((double) gm_RandomFloat01() * 0.5 + dbl_0_75) * g_665fc0
+	prob = (int) (float) v;
+	if ((gm_RandomFloat01() * 0.5 + dbl_0_75) * g_665fc0
 	    < prob) {
-		prob = ((double) gm_RandomFloat01() * 0.5 + dbl_0_75) * g_665fc0;
+		prob = (gm_RandomFloat01() * 0.5 + dbl_0_75) * g_665fc0;
 	}
-	cnt = (int) prob;
-	cnt = (int) ((double) cnt * (double) weight);
+	cnt = prob;
+	cnt = ((double) cnt * (double) weight);
 	ctx = (char*) d2_LoadForm(0, 0, g_6ab2e0);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows((int) ctx);
@@ -136,7 +136,7 @@ void __cdecl d2_RunLoesegeldDialog(char* rec)
 			} else if (d2_CurrentElementId == b2) {
 				flags = -1;
 				cm_BeginPacketFieldDelta(rec, *(int*) (rec + 1));
-				cm_AppendPacketFieldDelta(4, 1, (int) (rec - cm_PacketDeltaBase) + 0x65,
+				cm_AppendPacketFieldDelta(4, 1, (rec - cm_PacketDeltaBase) + 0x65,
 				    &flags);
 				cm_RequestChangeAttribute();
 				cm_SendBlockCharacter(*(int*) (ent + 4),

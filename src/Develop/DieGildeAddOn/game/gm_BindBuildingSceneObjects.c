@@ -40,7 +40,7 @@ void __cdecl gm_BindBuildingSceneObjects(int sceneObject)
 			if (*(int*) (sceneObject + 0x218) != 0) {
 				if (id == 0x47) {
 					v = gm_AllocGebaeude(0x47, 0xffff);
-					strcpy(name, (char*) strrchr(sceneObject, 0x5f) + 1);
+					strcpy(name, strrchr(sceneObject, 0x5f) + 1);
 					i = 1;
 					p = (char*) ADDR_868354;
 					do {

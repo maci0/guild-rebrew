@@ -115,14 +115,14 @@ unsigned int __cdecl d2_ShowRoutingChooseGoodDialog(char* building, int a1, unsi
 				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_1e4) = 0x525;
 				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_1dc) = 4;
 				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_1e0) = 0xf;
-				sprintf((char*) ((char*) &((D2_CONTROL_TL*) (d2_Controls))[t] + 0xcc),
+				sprintf(((char*) &((D2_CONTROL_TL*) (d2_Controls))[t] + 0xcc),
 					"%s", d2_ObjektNameTable[g_90d520[n] * 2]);
 				n++;
 			}
 		}
 	}
 tail:
-	g_7f3ee4 = (unsigned short) n;
+	g_7f3ee4 = n;
 	g_90d520[n] = 0;
 	t = d2_AddElementToWindow((n % 4) * 0x40 + 7, (n / 4) * 0x40 + 7, 0x527, d2_CurrentWindowId);
 	items[n] = t;

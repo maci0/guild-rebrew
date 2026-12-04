@@ -45,7 +45,7 @@ int __cdecl gm_TransferDynastyEstate(int sourceId, int targetId)
 	char* item;
 	unsigned short obj_type;
 
-	p = (EntityStruct*) gm_LookupEntityRecordById(sourceId);
+	p = gm_LookupEntityRecordById(sourceId);
 	if (p == 0)
 		return -1;
 	gm_ResetMissionEntry(p);
@@ -68,7 +68,7 @@ int __cdecl gm_TransferDynastyEstate(int sourceId, int targetId)
 
 	p_slot = p->entity_index;
 	value = gm_CalcPersonWealth(p_slot);
-	q = (EntityStruct*) gm_LookupEntityRecordById(targetId);
+	q = gm_LookupEntityRecordById(targetId);
 	if (q == 0)
 		return -2;
 	he_FreeActionsByKind(p);
@@ -88,7 +88,7 @@ int __cdecl gm_TransferDynastyEstate(int sourceId, int targetId)
 
 	rank = gm_MapEntityStatRange(((char*) q)[0x164] & 0xff);
 	if (rank != 0) {
-		found = (char*) gm_GetEntityTableEntry(p);
+		found = gm_GetEntityTableEntry(p);
 		if (found != 0) {
 			level = gm_CheckStatLevel(p->entity_index, rank);
 			if (level != 0) {

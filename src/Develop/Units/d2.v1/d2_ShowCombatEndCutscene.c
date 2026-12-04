@@ -281,7 +281,7 @@ sync:
 	} else if ((flags & 2) && side == cut_CombatDefenderEntity && *(unsigned short*) side == gm_LocalPlayerSlot) {
 		ent = gm_StartFilteredEntitySearch(1, 1, *(int*) (self + 0x14));
 		io_FormatTextBuffer(msg, 0x119f, ent, *(unsigned short*) cut_CombatDefenderEntity, ent);
-		kind = (unsigned char) *ent;
+		kind = *ent;
 		if (kind != 0x1e && kind != 0x20 && kind != 0x1f) {
 			io_FormatTextBuffer(cat, 0x11a0, (int) kind * 14 + 0x48e);
 			strcat(msg, cat);
@@ -322,16 +322,16 @@ sync:
 			if (pay < 0) {
 				pay = 0;
 			}
-			sum = (int) (((double) qlo * 0.001 + 0.07) * pay);
+			sum = (((double) qlo * 0.001 + 0.07) * pay);
 			io_FormatTextBuffer(buf, (int) "$Z%T$A", sum);
-			*(int*) &mode = sum;
+			*&mode = sum;
 			cm_RequestMoveCredits(*(int*) (cut_CombatDefenderEntity + 4), *(int*) ((char*) g_772e98 + 4), gm_ActiveTownIndex, sum);
 			if (cur != 0 && rec != 0) {
 				ent = gm_QueryEntities(*(int*) (cur + 0x14), 1, 5);
 				while (ent != 0) {
 					qlo = cut_RandMod(0x14) + 0x50;
 					qhi = 0;
-					n = (int) (*(int*) (ent + 0xe) * ((double) (unsigned) qlo * 0.01));
+					n = (*(int*) (ent + 0xe) * ((double) (unsigned) qlo * 0.01));
 					if (n < 1) {
 						n = 1;
 					}
@@ -340,7 +340,7 @@ sync:
 					if (g_68b79c == *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c)) {
 						cm_SendSellObjekt(*(int*) (rec + 2), *(int*) (cur + 2), *(unsigned short*) ent, n, gm_ActiveTownIndex, 0);
 					}
-					sum = (int) (gm_GetSeasonPrice(*(unsigned short*) ent, gm_ActiveTownIndex) * (double) n + (double) sum);
+					sum = (gm_GetSeasonPrice(*(unsigned short*) ent, gm_ActiveTownIndex) * (double) n + (double) sum);
 					ent = gm_NextEntityQueryMatch();
 				}
 			}
@@ -383,7 +383,7 @@ reduce:
 				d2_DrawSegmentedBar(col, line + 0x3c, *(unsigned char*) (cur + 0x83), 0x4eb);
 				bonus = 0;
 				if (cur[8] == 0) {
-					bonus = (int) (*(unsigned char*) (cur + 0x83) * (1.0f / 42.0f) + 1.0f);
+					bonus = (*(unsigned char*) (cur + 0x83) * (1.0f / 42.0f) + 1.0f);
 					d2_AddElementToWindow(col + 6, line + 6, 0x3b, d2_CurrentWindowId);
 					bonus = gm_ConvertUnitsToAmount(bonus * 40, gm_ActiveTownIndex);
 				}
@@ -434,7 +434,7 @@ reduce:
 					if (pay < 0) {
 						pay = 0;
 					}
-					sum = (int) (((double) flo * 0.001 + 0.07) * pay);
+					sum = (((double) flo * 0.001 + 0.07) * pay);
 					io_FormatTextBuffer(buf, (int) "$Z%T$A", sum);
 					cm_RequestMoveCredits(*(int*) (cut_CombatDefenderEntity + 4), *(int*) ((char*) g_772e98 + 4), gm_ActiveTownIndex, sum);
 					if (cur != 0 && rec != 0) {
@@ -442,7 +442,7 @@ reduce:
 						while (p != 0) {
 							qlo = cut_RandMod(0x14) + 0x50;
 							qhi = 0;
-							n = (int) (*(int*) (p + 0xe) * ((double) (unsigned) qlo * 0.01));
+							n = (*(int*) (p + 0xe) * ((double) (unsigned) qlo * 0.01));
 							if (n < 1) {
 								n = 1;
 							}
@@ -451,7 +451,7 @@ reduce:
 							if (g_68b79c == *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c)) {
 								cm_SendSellObjekt(*(int*) (rec + 2), *(int*) (cur + 2), *(unsigned short*) p, n, gm_ActiveTownIndex, 0);
 							}
-							sum = (int) (gm_GetSeasonPrice(*(unsigned short*) p, gm_ActiveTownIndex) * (double) n + (double) sum);
+							sum = (gm_GetSeasonPrice(*(unsigned short*) p, gm_ActiveTownIndex) * (double) n + (double) sum);
 							p = gm_NextEntityQueryMatch();
 						}
 					}

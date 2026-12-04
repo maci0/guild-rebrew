@@ -22,14 +22,14 @@ void __cdecl d3_RasterizeShadowTriangle(char* face, unsigned char depth, int siz
     reverse = (v0[5]-v1[5])*(v0[4]-v2[4]) >
         (v0[5]-v2[5])*(v0[4]-v1[4]);
     if (reverse && !(face[0x26] & 4)) return;
-    ymin = (int)((unsigned int)size << 16);
-    limit = (int)((unsigned int)ymin-1U);
+    ymin = ((unsigned int)size << 16);
+    limit = ((unsigned int)ymin-1U);
     top = -1;
     for (i = 0; i < 3; ++i) {
         source = reverse ? 2-i : i;
         vertex = ((float**)face)[source];
-        X[i] = (int)(vertex[4]*65536.0f);
-        Y[i] = (int)(vertex[5]*65536.0f);
+        X[i] = (vertex[4]*65536.0f);
+        Y[i] = (vertex[5]*65536.0f);
         if (Y[i] <= ymin) { ymin = Y[i]; top = i; }
     }
     for (i = 0; i < 3; ++i)

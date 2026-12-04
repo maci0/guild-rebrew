@@ -103,8 +103,8 @@ void __cdecl d2_DestroyForm(int);
 /* ADDRESS: GOLDDE 0x005bce80 */
 int __cdecl d2_ShowChooseProfessionDialog2(void* actor, void* request)
 {
-	Ent* e = (Ent*) actor;
-	Req* p = (Req*) request;
+	Ent* e = actor;
+	Req* p = request;
 	int colw;
 	int n;
 	int dlg;
@@ -118,7 +118,7 @@ int __cdecl d2_ShowChooseProfessionDialog2(void* actor, void* request)
 	char c;
 	int i;
 
-	n = (int)(gm_CalcPersonWealth(e->id) * 0.015f);
+	n = (gm_CalcPersonWealth(e->id) * 0.015f);
 	dlg = d2_LoadForm(0, 0, PROFESSION_FORM);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 0);

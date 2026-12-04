@@ -123,7 +123,7 @@ void __cdecl amt_AssignSpecialOffices(void)
 		}
 	}
 	if (best != 0) {
-		amt_SendOfficeCommand((unsigned char) info[0], best, 0, 1, 0xff);
+		amt_SendOfficeCommand(info[0], best, 0, 1, 0xff);
 		if (best[2] == 6 || best[2] == 7 || best[2] == 5) {
 			msg.timestamp.a = gm_GameTime;
 			msg.timestamp.b = gm_GameTimeHour;

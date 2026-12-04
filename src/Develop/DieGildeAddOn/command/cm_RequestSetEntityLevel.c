@@ -10,6 +10,6 @@ void __cdecl cm_RequestSetEntityLevel(int entityId, char level)
 
 	buf[0] = 0x48;
 	*(int*) (buf + 0x10) = entityId;
-	*(char*) (buf + 0x14) = level;
+	buf[0x14] = level;
 	cm_EnqueueClientPacket(buf);
 }

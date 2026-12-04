@@ -176,7 +176,7 @@ void __cdecl d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 	f.hA = -1;
 	f.hRadio = -1;
 	f.ent = (unsigned char*) ((int) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[building[0]]);
-	f.win = (char*) d2_OpenJournalBook(buildingId, ADDR_6A42C8, 4, ADDR_6AC340, ADDR_6AC300,
+	f.win = d2_OpenJournalBook(buildingId, ADDR_6A42C8, 4, ADDR_6AC340, ADDR_6AC300,
 	                           ADDR_6AC314, ADDR_6AC328);
 	d2_UpdatePagedPanel(f.win);
 	gm_FormatEntityTitleAndName(*(unsigned short*) (building + 0x27), 1, 2, f.numA);
@@ -218,7 +218,7 @@ void __cdecl d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 	f.pg = 1;
 	i = 0;
 	while (1) {
-		if ((int) (f.ent[0x232] + f.ent[0x231]) <= i) {
+		if ((f.ent[0x232] + f.ent[0x231]) <= i) {
 			break;
 		}
 		if (f.cnt / 2 >= 2) {
@@ -281,7 +281,7 @@ void __cdecl d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 		if (*(unsigned char*) 0x14cf950 == 0xcb) {
 			d2_TurnBookPagesBack(f.win);
 		}
-		if (*(char*) (f.win + 0x270)) {
+		if (*(f.win + 0x270)) {
 			goto L7e3d;
 		}
 		if (*(int*) 0x100f1dc != -1 && *(int*) 0x67d370 == f.hE
@@ -338,7 +338,7 @@ void __cdecl d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 				f.rows[i].obj = 0;
 			}
 		}
-		f.nSlots = gm_CollectBuildingObjectSlots((unsigned char*) building, f.slots);
+		f.nSlots = gm_CollectBuildingObjectSlots(building, f.slots);
 		for (i = 0; i < 12; i++) {
 			entityId = f.slots[0x19 + i];
 			if (entityId == 0xffff) {
@@ -389,7 +389,7 @@ void __cdecl d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 			}
 		}
 
-		f.pg = (int) he_StartHandlungSearch(2, 0, 6, 3, *(int*) (building + 1));
+		f.pg = he_StartHandlungSearch(2, 0, 6, 3, *(int*) (building + 1));
 		f.pIt = (int*) (f.pg + 0xb0);
 		f.tv3 = n;
 		i = 0;
@@ -423,7 +423,7 @@ void __cdecl d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 						percent = (f.tv + 128.0) * 100.0;
 						d2_CreateGuiWindow(
 						    r->bar, 0, 0x64,
-						    (int) (percent * 0.00392156862745098));
+						    (percent * 0.00392156862745098));
 					}
 				} else if (f.pg != 0
 				           && ((char*) f.pg)[0xac] == 0x13
@@ -490,7 +490,7 @@ void __cdecl d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 			f.hC = -1;
 			f.hD = -1;
 			if (f.rows[i].obj == 0) {
-				n = (int) gm_GetHireWage(
+				n = gm_GetHireWage(
 				    (unsigned char*) ((int) &((ENTITY_RECORD*) 0x7f4ca0)[*(unsigned short*) (building + 0x27)
 						
 						]),
@@ -508,7 +508,7 @@ void __cdecl d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 				    io_AppendText(
 				        (char*) 0x1a21,
 				        *(unsigned short*) f.rows[i].obj));
-				if (*(unsigned char*) (f.rows[i].obj + 0x165)
+				if (*(f.rows[i].obj + 0x165)
 				    == f.ent[0x230]) {
 					f.hD = d2_GetWindowListItem(
 					    f.rows[i].win, 2,

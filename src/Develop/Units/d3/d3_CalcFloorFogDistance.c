@@ -50,7 +50,7 @@ float __cdecl d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot
 	v2 = camRot[10]*0.0f + c2;
 	plane[1][2] = v2 + camRot[2];
 	plane[1][3] = plane[1][2]*t[2] + plane[1][1]*t[1] + plane[1][0]*t[0];
-	k = (float) (*(int*) floor - 4);
+	k = (*(int*) floor - 4);
 	u[0] = k*floor[40] + floor[36];
 	u[1] = k*floor[41] + floor[37];
 	u[2] = k*floor[42] + floor[38];
@@ -143,7 +143,7 @@ float __cdecl d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot
 	v2 = camRot[10]*0.0f + c2;
 	plane[1][2] = v2 + camRot[2];
 	plane[1][3] = plane[1][2]*t[2] + plane[1][1]*t[1] + plane[1][0]*t[0];
-	k = (float) (*(int*) floor - 4);
+	k = (*(int*) floor - 4);
 	u[0] = k*floor[24] + floor[20];
 	u[1] = k*floor[25] + floor[21];
 	u[2] = k*floor[26] + floor[22];

@@ -22,7 +22,7 @@ void __cdecl he_StartNightWatchmanAnnouncements(char* a0)
 	*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
 	*(pos14_7f4c00*) (a0 + 0x44) = gm_GameTime;
 	*(int*) (a0 + 0xac) = (int) gm_RandomMod(5) - 5;
-	*(unsigned short*) (a0 + 0x56) = (unsigned short) (int) *(float*) (gm_GetSeason((char*) &gm_GameTime) * 4 + (int) &g_696540);
+	*(unsigned short*) (a0 + 0x56) = (int) *(float*) (gm_GetSeason((char*) &gm_GameTime) * 4 + (int) &g_696540);
 	*(int*) (a0 + 0x58) = 0;
 }
 
@@ -50,10 +50,10 @@ void __cdecl he_RunNightWatchmanAnnouncements(char* action)
 			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 			goto sync_time;
 		}
-		if (*(char*) &gm_InWorldHud)
+		if (*&gm_InWorldHud)
 			d3snd_QueueSound(-7, 0, (char*) ((int) &g_6a6bcc + 0x184), -1, 0xfa);
-		if (*(char*) &g_7766b9 != 0 && *(char*) &gm_InWorldHud != 0 &&
-		    (gm_RandomMod(10) & 0xffff) > 7 && *(char*) &gm_InWorldHud != 0) {
+		if (*(char*) &g_7766b9 != 0 && *&gm_InWorldHud != 0 &&
+		    (gm_RandomMod(10) & 0xffff) > 7 && *&gm_InWorldHud != 0) {
 			d3snd_QueueSound(*(int*) (action + 0xac), 0, (char*) ((int) &g_6a6bcc + 0x164), -1, 0xfa);
 			if (*(float*) (idx * 4 + (int) &g_696540) == 7.0f) {
 				d3snd_QueueSound(*(int*) (action + 0xac), 0, (char*) ((int) &g_6a6bcc + 0x144), -1, 0xfa);
@@ -69,7 +69,7 @@ void __cdecl he_RunNightWatchmanAnnouncements(char* action)
 				d3snd_QueueSound(*(int*) (action + 0xac), 0, (char*) ((int) &g_6a6bcc + 0xc0), -1, 0x3e8);
 		}
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
-		*(unsigned short*) (action + 0x56) = (unsigned short) (int) *(float*) (idx * 4 + (int) g_696550);
+		*(unsigned short*) (action + 0x56) = (int) *(float*) (idx * 4 + (int) g_696550);
 		*(int*) (action + 0x58) = 0;
 		*(int*) (action + 0x70) += 1;
 		return;
@@ -80,10 +80,10 @@ void __cdecl he_RunNightWatchmanAnnouncements(char* action)
 			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 			goto sync_time;
 		}
-		if (*(char*) &gm_InWorldHud)
+		if (*&gm_InWorldHud)
 			d3snd_QueueSound(-7, 0, (char*) ((int) &g_6a6bcc + 0x184), -1, 0xfa);
-		if (*(char*) &g_7766b9 != 0 && *(char*) &gm_InWorldHud != 0 &&
-		    (gm_RandomMod(10) & 0xffff) > 7 && *(char*) &gm_InWorldHud != 0) {
+		if (*(char*) &g_7766b9 != 0 && *&gm_InWorldHud != 0 &&
+		    (gm_RandomMod(10) & 0xffff) > 7 && *&gm_InWorldHud != 0) {
 			d3snd_QueueSound(*(int*) (action + 0xac), 0, (char*) ((int) &g_6a6bcc + 0x164), -1, 0xfa);
 			if (*(float*) (idx * 4 + (int) g_696550) == 19.0f) {
 				d3snd_QueueSound(*(int*) (action + 0xac), 0, (char*) ((int) &g_6a6bcc + 0xa0), -1, 0xfa);
@@ -104,12 +104,12 @@ void __cdecl he_RunNightWatchmanAnnouncements(char* action)
 		*(int*) (action + 0x70) += 1;
 		return;
 	case 2:
-		if (*(unsigned short*) &gm_GameTimeHour < 0x16 || *(int*) &g_7f4c06 < 0x1e ||
-		    *(int*) &g_7f4c06 >= 0x32) {
+		if (*(unsigned short*) &gm_GameTimeHour < 0x16 || *&g_7f4c06 < 0x1e ||
+		    *&g_7f4c06 >= 0x32) {
 			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 			goto sync_time;
 		}
-		if (*(char*) &gm_InWorldHud) {
+		if (*&gm_InWorldHud) {
 			d3snd_QueueSound(-7, 0, (char*) ((int) &g_6a6bcc + 0x184), -1, 0xfa);
 			if (*(char*) &g_7766b9 != 0 && (gm_RandomMod(10) & 0xffff) > 7)
 				d3snd_QueueSound(*(int*) (action + 0xac), 0, (char*) &g_6a6bcc, -1, 0xfa);

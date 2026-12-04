@@ -18,7 +18,7 @@ int __cdecl gm_RemoveObjectQuantity(int a, int b, int c)
 	void* sta;
 	char* r;
 
-	if (!gm_ResolveEntityById((void**) &a, (void**) (&exi), (void**) (&sta), a)) {
+	if (!gm_ResolveEntityById((void**) &a, (&exi), (&sta), a)) {
 		return 0;
 	}
 	if (a != 0) {

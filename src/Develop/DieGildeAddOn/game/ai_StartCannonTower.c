@@ -40,7 +40,7 @@ int __cdecl ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, cha
 	int r;
 
 	p = a1;
-	if (*(char*) (p + 2) == 3) {
+	if (p[2] == 3) {
 		return 0;
 	}
 	if (a0 != 0x42 && a0 != 0) {
@@ -74,7 +74,7 @@ int __cdecl ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, cha
 
 	f.mask = 0xe07c43b4;
 	f.b = 1;
-	if (ai_FindEntityInFavorRange(p, 6, f, 0, (float) ((gm_RandomMod(0x20) & 0xffff) + 0x20), &out) == 0) {
+	if (ai_FindEntityInFavorRange(p, 6, f, 0, ((gm_RandomMod(0x20) & 0xffff) + 0x20), &out) == 0) {
 		return 0;
 	}
 	gm_ResolveEntityById((void**) &a1, 0, 0, out);
@@ -84,9 +84,9 @@ int __cdecl ai_StartCannonTower(int a0, char* a1, int a2, char* firstAction, cha
 	if (gm_ComputeCannonShot(p, e, a1) == 0) {
 		return 0;
 	}
-	*(char*) firstAction = 4;
+	*firstAction = 4;
 	*(int*) (firstAction + 4) = *(int*) (e + 1);
-	*(char*) a4 = 4;
+	*a4 = 4;
 	*(int*) (a4 + 4) = *(int*) (a1 + 1);
 	r = 0x42;
 result:

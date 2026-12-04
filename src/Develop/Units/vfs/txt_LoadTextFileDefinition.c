@@ -30,7 +30,7 @@ int __cdecl txt_LoadTextFileDefinition(char* path)
 	txt_EntryCount = 0;
 	p = strrchr(path, '\\');
 	if (p) {
-		len = (int) (p - path);
+		len = (p - path);
 		memcpy(g_1052f00, path, len + 1);
 		g_1052f00[len + 1] = 0;
 	} else {

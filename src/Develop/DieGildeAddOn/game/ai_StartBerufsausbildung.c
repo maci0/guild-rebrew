@@ -36,7 +36,7 @@ int __cdecl ai_StartBerufsausbildung(int busy, char* ent, int pending, char* out
 			if (*(unsigned char*) (q + 2) == 5 || *(unsigned char*) (q + 2) == 6 || *(unsigned char*) (q + 2) == 7) {
 				return 0;
 			}
-			if (*(char*) (q + 9) == 0) {
+			if (q[9] == 0) {
 				if (gm_IsNpcEntityState(q) != 0) {
 					return 0;
 				}
@@ -65,11 +65,11 @@ int __cdecl ai_StartBerufsausbildung(int busy, char* ent, int pending, char* out
 	if (best == 0) {
 		return 0;
 	}
-	scale = (int) ((float) gm_CalcPersonWealth(*(unsigned short*) ent) * g_664150);
-	if (gm_GetSeasonTreasury(ent, (char) gm_ActiveTownIndex) < scale * 6) {
+	scale = ((float) gm_CalcPersonWealth(*(unsigned short*) ent) * g_664150);
+	if (gm_GetSeasonTreasury(ent, gm_ActiveTownIndex) < scale * 6) {
 		return 0;
 	}
-	w = (unsigned short) gm_RandomMod(0xf);
+	w = gm_RandomMod(0xf);
 	idx = w + 1;
 	if (*(unsigned char*) (ent + 2) == 5) {
 		q = gm_GetEntityTableEntry(ent);

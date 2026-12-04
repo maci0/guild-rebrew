@@ -51,11 +51,11 @@ int __cdecl ai_ShouldConfessTrialTorture(Plan* trial)
 	stamina = accused->base + accused->bonus;
 	r = accused->mood - 2.0f;
 	if (r > 0.66f) {
-		threshold = (float)(rounds * 190);
+		threshold = (rounds * 190);
 	} else if (r > 0.33f) {
-		threshold = (float)(rounds * 90);
+		threshold = (rounds * 90);
 	} else {
-		threshold = (float)(rounds * 70);
+		threshold = (rounds * 70);
 	}
 	if (threshold > stamina) {
 		return 1;

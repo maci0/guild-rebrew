@@ -62,7 +62,7 @@ void __cdecl he_StartCourtship(char* e)
 	*(int*) (e + 0x70) = 0;
 	e[0xb8] = 0;
 	*(short*) (e + 0x56) = 8;
-	e[0xb9] = (char) gm_CalcWerbungSteps(*(int*) (e + 0xac), *(int*) (e + 0xb0));
+	e[0xb9] = gm_CalcWerbungSteps(*(int*) (e + 0xac), *(int*) (e + 0xb0));
 	e[0xba] = 0;
 	he_RollTripletEventScores(e, (unsigned short*) a, (unsigned short*) b);
 	e[0xbb] = 0;

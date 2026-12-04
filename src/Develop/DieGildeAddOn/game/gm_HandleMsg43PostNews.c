@@ -15,7 +15,7 @@ int __cdecl gm_HandleMsg43PostNews(void* record)
 		return 1;
 	}
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) record + 4) + 0x12e7);
-	len = (unsigned) strlen(buf);
+	len = strlen(buf);
 	he_PostEntityMessage(*(int*) ((char*) p + 4), *(int*) ((char*) p + 4), buf,
 	    len > 0x100, 0x603, 0);
 	return 0;

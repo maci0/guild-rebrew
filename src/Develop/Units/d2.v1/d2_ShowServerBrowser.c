@@ -394,7 +394,7 @@ label_539d27:
 									((char*) ADDR_9BADB0)[v32] = v2;
 									v32 += 1;
 								} while (v2 != 0);
-								g_9badc8 = (int) ((*(unsigned int*) (header2 + 0x63)) & 0xff);
+								g_9badc8 = ((*(unsigned int*) (header2 + 0x63)) & 0xff);
 								g_9badcc = (*(unsigned int*) (header2 + 0x64));
 							}
 						}

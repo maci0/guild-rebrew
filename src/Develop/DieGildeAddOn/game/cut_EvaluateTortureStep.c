@@ -20,7 +20,7 @@ int __cdecl cut_EvaluateTortureStep(char* e)
 	char* rec;
 
 	*(int*) (e + 0x48) = 0;
-	rec = (char*) gm_LookupTortureRecord(*(int*) (e + 0x38));
+	rec = gm_LookupTortureRecord(*(int*) (e + 0x38));
 	limit = *(float*) (e + 0xc);
 	lim = limit * 0.33f;
 	i = 0;

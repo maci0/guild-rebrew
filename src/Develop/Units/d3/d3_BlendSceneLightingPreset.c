@@ -68,9 +68,9 @@ char __cdecl d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale
 	pc = (Pal_1041d20*)((D3_SCENE_SLOT*)g_1041d80)[slot].pal;
 	pn = (Pal_1041d20*)((D3_SCENE_SLOT*)g_1041d80)[n].pal;
 	for (dst = g_1041d20; dst < g_1041d20 + 6; dst++) {
-		((unsigned char*) &dst->color)[2] = (unsigned char) (int) (((unsigned char*) &pc->color)[2] * inv + ((unsigned char*) &pn->color)[2] * t);
-		((unsigned char*) &dst->color)[1] = (unsigned char) (int) (((unsigned char*) &pn->color)[1] * t + ((unsigned char*) &pc->color)[1] * inv);
-		((unsigned char*) &dst->color)[0] = (unsigned char) (int) (((unsigned char*) &pc->color)[0] * inv + ((unsigned char*) &pn->color)[0] * t);
+		((unsigned char*) &dst->color)[2] = (int) (((unsigned char*) &pc->color)[2] * inv + ((unsigned char*) &pn->color)[2] * t);
+		((unsigned char*) &dst->color)[1] = (int) (((unsigned char*) &pn->color)[1] * t + ((unsigned char*) &pc->color)[1] * inv);
+		((unsigned char*) &dst->color)[0] = (int) (((unsigned char*) &pc->color)[0] * inv + ((unsigned char*) &pn->color)[0] * t);
 		dst->f4 = inv * pc->f4 + t * pn->f4;
 		dst->f8 = inv * pc->f8 + t * pn->f8;
 		pc++;
@@ -80,11 +80,11 @@ char __cdecl d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale
 	*(int*) 0x67a95c = slot;
 	if (g_6b89c0 != 0) {
 		*((unsigned char*) (g_6b89c0 + 0x0a)) =
-			(unsigned char) (int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 2] * inv + ((unsigned char*) d3_SceneLightingColors)[n * 4 + 2] * t);
+			(int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 2] * inv + ((unsigned char*) d3_SceneLightingColors)[n * 4 + 2] * t);
 		*((unsigned char*) (g_6b89c0 + 0x09)) =
-			(unsigned char) (int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 1] * inv + ((unsigned char*) d3_SceneLightingColors)[n * 4 + 1] * t);
+			(int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 1] * inv + ((unsigned char*) d3_SceneLightingColors)[n * 4 + 1] * t);
 		*((unsigned char*) (g_6b89c0 + 0x08)) =
-			(unsigned char) (int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 0] * inv + ((unsigned char*) d3_SceneLightingColors)[n * 4 + 0] * t);
+			(int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 0] * inv + ((unsigned char*) d3_SceneLightingColors)[n * 4 + 0] * t);
 	}
 	return 1;
 }

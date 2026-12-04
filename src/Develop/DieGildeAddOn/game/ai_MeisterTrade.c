@@ -274,7 +274,7 @@ int __cdecl ai_MeisterTrade(char* o, char* bld)
 				if ((t->flags54 & 6) != 0) {
 					continue;
 				}
-				price = (int) gm_GetSeasonPrice(t->id, gm_ActiveTownIndex);
+				price = gm_GetSeasonPrice(t->id, gm_ActiveTownIndex);
 				slot = price;
 				j = 0x7d00 / price;
 				if (j < 1) {
@@ -331,7 +331,7 @@ dump_stock:
 		if ((pr->flags & 6) == 0) {
 			continue;
 		}
-		r = (char*) gm_QueryEntities(*(int*) (bld + 0x14), 1, 0, pr->id);
+		r = gm_QueryEntities(*(int*) (bld + 0x14), 1, 0, pr->id);
 		if (r == 0) {
 			continue;
 		}
@@ -341,7 +341,7 @@ dump_stock:
 		}
 		cm_BeginPacketFieldDelta(r, *(int*) (r + 2));
 		cm_AppendPacketFieldDelta(4, 1,
-		    (unsigned short) ((r - *(char**) 0xaed32c) + 0x1c),
+		    ((r - *(char**) 0xaed32c) + 0x1c),
 		    (char*) &tmp);
 		cm_RequestChangeAttribute();
 	}
@@ -355,7 +355,7 @@ dump_stock:
 			if ((t->flags54 & 6) != 0) {
 				continue;
 			}
-			r = (char*) gm_QueryEntities(*(int*) (bld + 0x14), 1, 0,
+			r = gm_QueryEntities(*(int*) (bld + 0x14), 1, 0,
 			    t->id);
 			if (r == 0) {
 				continue;
@@ -366,7 +366,7 @@ dump_stock:
 			tmp = 0;
 			cm_BeginPacketFieldDelta(r, *(int*) (r + 2));
 			cm_AppendPacketFieldDelta(4, 1,
-			    (unsigned short) ((r - *(char**) 0xaed32c) + 0x1c),
+			    ((r - *(char**) 0xaed32c) + 0x1c),
 			    (char*) &tmp);
 			cm_RequestChangeAttribute();
 		}
@@ -374,7 +374,7 @@ dump_stock:
 
 	/* 0x04b7: request loop head */
 	tp = *(char**) (o + 0x16c);
-	r = (char*) gm_QueryEntities(*(int*) (tp + 0x5d), 3, 6, 4, 0x1d, 3,
+	r = gm_QueryEntities(*(int*) (tp + 0x5d), 3, 6, 4, 0x1d, 3,
 	    *(unsigned short*) (tp + 0x27));
 next_request:
 	if (r == 0) {
@@ -429,9 +429,9 @@ next_request:
 		v.m.slots[3 + i] = -1;
 	}
 	gm_CalcEntityInventoryStats(r, &v.s2);
-	q = (char*) gm_QueryEntities(*(int*) (r + 0x14), 1, 0, 0x1dd);
+	q = gm_QueryEntities(*(int*) (r + 0x14), 1, 0, 0x1dd);
 	if (q == 0) {
-		q = (char*) gm_QueryEntities(*(int*) (r + 0x14), 1, 0, 0x1dd);
+		q = gm_QueryEntities(*(int*) (r + 0x14), 1, 0, 0x1dd);
 	}
 
 	/* 0x0630-0x0970: unload every cart position */
@@ -527,11 +527,11 @@ next_request:
 			    *(char**) (o + 0x16c) + 5,
 			    v.s1.vals[j],
 			    ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]) + 1);
-			price = (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex);
+			price = gm_GetSeasonPrice(id, gm_ActiveTownIndex);
 			sprintf(v.line, (char*) 0x67e358, -1,
 			    *(int*) (bld + 2), id, v.s1.vals[j],
 			    gm_ActiveTownIndex, (double) price);
-			tmp = (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex);
+			tmp = gm_GetSeasonPrice(id, gm_ActiveTownIndex);
 			cm_SendSellObjekt(-1, *(int*) (bld + 2), id,
 			    v.s1.vals[j], gm_ActiveTownIndex, tmp);
 			price = (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex) +
@@ -562,11 +562,11 @@ no_market:
 			sprintf(v.line, (char*) 0x67e540,
 			    *(char**) (o + 0x16c) + 5, v.s2.vals[i],
 			    ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]) + 1);
-			price = (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex);
+			price = gm_GetSeasonPrice(id, gm_ActiveTownIndex);
 			sprintf(v.line, (char*) 0x67e358, -1,
 			    *(int*) (bld + 2), id, v.s2.vals[i], gm_ActiveTownIndex,
 			    (double) price);
-			tmp = (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex);
+			tmp = gm_GetSeasonPrice(id, gm_ActiveTownIndex);
 			cm_SendSellObjekt(-1, *(int*) (bld + 2), id,
 			    v.s2.vals[i], gm_ActiveTownIndex, tmp);
 			price = (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex) +
@@ -646,7 +646,7 @@ next_auto:
 			found = 0;
 			t = (Town*) TOWN_STOCK_TABLE_BASE;
 			for (j = 0; j < ai_ProductionGoodsCount && found == 0; j++, t++) {
-				if (t->id == (unsigned short) id) {
+				if (t->id == id) {
 					found = 1;
 				}
 			}
@@ -656,7 +656,7 @@ next_auto:
 			found = 0;
 			pr = (Prod*) PRODUCER_TABLE_BASE;
 			for (j = 0; j < ai_ResourceCount && found == 0; j++, pr++) {
-				if (pr->id == (unsigned short) id) {
+				if (pr->id == id) {
 					found = 1;
 				}
 			}
@@ -743,12 +743,12 @@ next_auto:
 				    *(char**) (o + 0x16c) + 5, pr->qty18,
 				    (char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[
 				    pr->id] + 1);
-				price = (int) gm_GetSeasonPrice(pr->id,
+				price = gm_GetSeasonPrice(pr->id,
 				    gm_ActiveTownIndex);
 				sprintf(v.line, (char*) 0x67e358, -1,
 				    *(int*) (bld + 2), pr->id, pr->qty18,
 				    gm_ActiveTownIndex, (double) price);
-				tmp = (int) gm_GetSeasonPrice(pr->id,
+				tmp = gm_GetSeasonPrice(pr->id,
 				    gm_ActiveTownIndex);
 				cm_SendSellObjekt(-1, *(int*) (bld + 2),
 				    pr->id, pr->qty18, gm_ActiveTownIndex, tmp);
@@ -867,7 +867,7 @@ next_auto:
 tail:
 	{
 		char* tpx = *(char**) (o + 0x16c);
-		char* nx = (char*) gm_QueryEntities(*(int*) (tpx + 0x5d), 3, 6,
+		char* nx = gm_QueryEntities(*(int*) (tpx + 0x5d), 3, 6,
 		    4, 0x1d, 3, *(unsigned short*) (tpx + 0x27));
 
 		if (nx != r) {

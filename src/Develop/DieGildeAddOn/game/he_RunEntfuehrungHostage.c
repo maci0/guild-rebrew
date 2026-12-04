@@ -76,7 +76,7 @@ void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
 					}
 				}
 				cm_BeginPacketFieldDelta(rec, *(int*) (rec + 1));
-				cm_AppendPacketFieldDelta(4, 1, (unsigned short) ((int) rec - cm_PacketDeltaBase + 0x65),
+				cm_AppendPacketFieldDelta(4, 1, ((int) rec - cm_PacketDeltaBase + 0x65),
 				             (char*) &idx);
 				cm_RequestChangeAttribute();
 			}
@@ -107,7 +107,7 @@ void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
 			f = 0.02f;
 		}
 		n = gm_CalcPersonWealth(*(unsigned short*) e);
-		award = (int) ((flt_665ecc < (float) n ? flt_665ecc : (float) n) * f);
+		award = ((flt_665ecc < (float) n ? flt_665ecc : (float) n) * f);
 		eid = *(int*) (e + 4);
 		*(int*) (b.msg + 0xc) = *(int*) (rec + 1);
 		*(unsigned char*) (b.msg + 4) = 0x3e;

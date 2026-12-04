@@ -15,11 +15,11 @@ void __cdecl he_NotifyFeudEnded(void* subject, void* recipient)
 {
 	char t;
 
-	t = *(char*) ((char*) recipient + 2);
+	t = *((char*) recipient + 2);
 	if (t == 6 || t == 7) {
 		io_FormatTextBuffer(io_MessageFormatBuf, 0x132f, *(unsigned short*) subject,
 		    (gm_RandomMod(3) & 0xffff)
-		        + (*(char*) ((char*) recipient + 9) ? 0x1333 : 0x1330),
+		        + (*((char*) recipient + 9) ? 0x1333 : 0x1330),
 		    *(unsigned short*) recipient,
 		    (gm_RandomMod(3) & 0xffff) + 0x1336,
 		    &((unsigned int*)gm_TownTable)[gm_ActiveTownIndex * 189]);

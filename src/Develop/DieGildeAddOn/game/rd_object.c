@@ -127,32 +127,32 @@ char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsign
 		*(int*) (object + 0x220) = aux_b;
 		*(char**) (object + 0x1fc) = parent;
 		if (parent != 0) {
-			object[0x214] = (char) (object[0x214] & 0xfe);
+			object[0x214] = (object[0x214] & 0xfe);
 		}
 		switch (kind) {
 		case 1:
 		case 4:
 			vfs_ReadByte(stream, &b);
-			object[0x214] = (char) ((object[0x214] & ~0x20) | ((b << 5) & 0x20));
+			object[0x214] = ((object[0x214] & ~0x20) | ((b << 5) & 0x20));
 			vfs_ReadByte(stream, &b);
 			if (version >= 0x3a6c000du) {
 				vfs_ReadByte(stream, &b);
-				object[0x215] = (char) ((object[0x215] & ~0x01) | (b & 0x01));
+				object[0x215] = ((object[0x215] & ~0x01) | (b & 0x01));
 				if (version >= 0x3a6c00a6u) {
 					vfs_ReadByte(stream, &b);
-					object[0x216] = (char) ((object[0x216] & ~0x03) | (b & 0x03));
+					object[0x216] = ((object[0x216] & ~0x03) | (b & 0x03));
 					if (version <= 0x3a6c00b8u) {
-						object[0x216] = (char) (object[0x216] | ((object[0x216] & 0x01) << 1));
+						object[0x216] = (object[0x216] | ((object[0x216] & 0x01) << 1));
 					}
 					vfs_ReadByte(stream, &b);
-					object[0x216] = (char) ((object[0x216] & ~0x04) | ((b << 2) & 0x04));
+					object[0x216] = ((object[0x216] & ~0x04) | ((b << 2) & 0x04));
 					if (version >= 0x3a6c00b4u) {
 						vfs_ReadByte(stream, &b);
-						object[0x216] = (char) ((object[0x216] & ~0x08) | ((b << 3) & 0x08));
+						object[0x216] = ((object[0x216] & ~0x08) | ((b << 3) & 0x08));
 					}
 					if (version >= 0x3a6c00b9u) {
 						vfs_ReadByte(stream, &b);
-						object[0x216] = (char) ((object[0x216] & ~0x10) | ((b << 4) & 0x10));
+						object[0x216] = ((object[0x216] & ~0x10) | ((b << 4) & 0x10));
 					}
 				}
 			}
@@ -200,7 +200,7 @@ char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsign
 			vfs_ReadVec3(stream, object + 0x4c);
 			vfs_ReadVec3(stream, object + 0x84);
 			vfs_ReadByte(stream, &b);
-			object[0x214] = (char) ((object[0x214] & ~0x40) | ((b << 6) & 0x40));
+			object[0x214] = ((object[0x214] & ~0x40) | ((b << 6) & 0x40));
 			if (b != 0) {
 				vfs_ReadVec3(stream, object + 0x5c);
 				vfs_ReadVec3(stream, object + 0x90);
@@ -215,9 +215,9 @@ char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsign
 			break;
 		case 0:
 			vfs_ReadByte(stream, &b);
-			object[0x214] = (char) ((object[0x214] & ~0x40) | ((b << 6) & 0x40));
+			object[0x214] = ((object[0x214] & ~0x40) | ((b << 6) & 0x40));
 			if (version < 0x3a6c00a0u) {
-				object[0x214] = (char) (object[0x214] | 0x40);
+				object[0x214] = (object[0x214] | 0x40);
 			}
 			vfs_ReadDword(stream, object + 0x68);
 			vfs_ReadVec3(stream, object + 0x4c);
@@ -233,7 +233,7 @@ char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsign
 				count = d3_GetSceneVersionSlotCount(version);
 				if (version >= 0x3a6c00a9u) {
 					vfs_ReadByte(stream, &b);
-					object[0x215] = (char) ((object[0x215] & ~0x04) | ((b << 2) & 0x04));
+					object[0x215] = ((object[0x215] & ~0x04) | ((b << 2) & 0x04));
 				}
 				vfs_ReadDword(stream, object + 0x90);
 				vfs_ReadDword(stream, object + 0x94);
@@ -320,7 +320,7 @@ char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsign
 		}
 		d3_SetObjectRotation(object, object + 0x84);
 		d3_SetNodePosition(object, object + 0x4c);
-		object[0x214] = (char) (object[0x214] | 0x80);
+		object[0x214] = (object[0x214] | 0x80);
 		if (marker != 0) {
 			d3_SetObjectVisible(object, 0);
 			if (object[0] != '!') {
@@ -333,10 +333,10 @@ char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsign
 		object = d3_SpawnObject(1, "STRANGEFUCK");
 		*(char**) (object + 0x1fc) = parent;
 		if (parent != 0) {
-			object[0x214] = (char) (object[0x214] & 0xfe);
+			object[0x214] = (object[0x214] & 0xfe);
 		}
 		placeholder = 1;
-		object[0x214] = (char) (object[0x214] & 0x7f);
+		object[0x214] = (object[0x214] & 0x7f);
 	}
 	vfs_ReadByte(stream, &b);
 	if (b != 0) {

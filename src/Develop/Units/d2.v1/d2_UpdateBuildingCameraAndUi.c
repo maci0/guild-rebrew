@@ -204,7 +204,7 @@ void __cdecl d2_UpdateBuildingCameraAndUi(unsigned int flags)
 						}
 					}
 					if (d2_VisitedBuilding != 0 && v5 != 0 && v5 != sv_SelectedBuilding) {
-						gm_ChangeBuildingRoom(-1, (int) *(unsigned short*) v5);
+						gm_ChangeBuildingRoom(-1, *(unsigned short*) v5);
 					} else {
 						sv_SelectedBuilding = 0;
 					}

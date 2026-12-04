@@ -37,7 +37,7 @@ int __cdecl hst_HandleVermoegen(int* entries, int index, char* text)
 		return 0;
 	text++;
 	f = atoi(text) * 0.01f;
-	amount = (int) (gm_AccumulateTyped2(e) * f);
+	amount = (gm_AccumulateTyped2(e) * f);
 	if (sign[i] == -1)
 		cm_RequestTransferCurrencyNoKill(-1, *(int*) (e + 4), 0, amount);
 	else

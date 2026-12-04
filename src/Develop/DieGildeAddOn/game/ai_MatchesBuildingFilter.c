@@ -25,7 +25,7 @@ unsigned int __cdecl ai_MatchesBuildingFilter(short* requester, int* filterSpec,
 		return 0;
 	if (!filterSpec[2] && !filterSpec[3] && !filterSpec[4])
 		return 1;
-	type = (unsigned char) ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[gebaeude[0]].category;
+	type = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[gebaeude[0]].category;
 	lo = 0;
 	if (type > 0x1f)
 		hi = 1u << ((type - 0x20) & 0x1f);

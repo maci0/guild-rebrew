@@ -37,22 +37,22 @@ void __cdecl d3snd_PlayShopFavorGreeting(void *arg)
 
 	if (score == 0) {
 		if (flag)
-			d3snd_PlaySoundEffect(*(unsigned short *) obj, g_772e7c, (int) 0x68a994, 3);
+			d3snd_PlaySoundEffect(*(unsigned short *) obj, g_772e7c, 0x68a994, 3);
 		else
-			d3snd_PlaySoundEffect(*(unsigned short *) obj, g_772e7c, (int) 0x68a994, r);
+			d3snd_PlaySoundEffect(*(unsigned short *) obj, g_772e7c, 0x68a994, r);
 		return;
 	}
 	if (score == 1) {
 		if (flag)
-			d3snd_PlaySoundEffect(*(unsigned short *) obj, g_772e7c, (int) 0x68a984, 3);
+			d3snd_PlaySoundEffect(*(unsigned short *) obj, g_772e7c, 0x68a984, 3);
 		else
-			d3snd_PlaySoundEffect(*(unsigned short *) obj, g_772e7c, (int) 0x68a984, r);
+			d3snd_PlaySoundEffect(*(unsigned short *) obj, g_772e7c, 0x68a984, r);
 		return;
 	}
 	if (score < 2)
 		return;
 	if (flag)
-		d3snd_PlaySoundEffect(*(unsigned short *) obj, g_772e7c, (int) 0x68a978, 3);
+		d3snd_PlaySoundEffect(*(unsigned short *) obj, g_772e7c, 0x68a978, 3);
 	else
-		d3snd_PlaySoundEffect(*(unsigned short *) obj, g_772e7c, (int) 0x68a978, r);
+		d3snd_PlaySoundEffect(*(unsigned short *) obj, g_772e7c, 0x68a978, r);
 }

@@ -61,8 +61,8 @@ Img* __cdecl shp_CreateSpriteFromSurface(int a1, int a2, int a3, int a4, Surf* s
 		}
 	}
 	if (imageResult != 0) {
-		imageResult->kind = (char) kind;
-		imageResult->mode = (char) mode;
+		imageResult->kind = kind;
+		imageResult->mode = mode;
 	}
 	return imageResult;
 }

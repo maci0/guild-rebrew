@@ -54,10 +54,10 @@ int __cdecl cut_HandleUnitDefeat(char* e)
 		*(int*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x220) = 0;
 		sb_PlayVoice(0, "Schmerzschrei", 1, 0x3f, 0x7f, 0, 0);
 		if (cut_RandMod(100) > 50) {
-			*(int*) (e + 0x24) = (int) (-(int) *(float*) (e + 0x1c) - 20.0);
+			*(int*) (e + 0x24) = (-(int) *(float*) (e + 0x1c) - 20.0);
 			io_FormatTextBuffer(buf, 0x1181, *(unsigned short*) e);
 		} else {
-			*(int*) (e + 0x24) = (int) (10.0 - (int) *(float*) (e + 0x1c));
+			*(int*) (e + 0x24) = (10.0 - (int) *(float*) (e + 0x1c));
 			io_FormatTextBuffer(buf, 0x1182, *(unsigned short*) e);
 		}
 		q = *(char**) (e + 0x1ac);

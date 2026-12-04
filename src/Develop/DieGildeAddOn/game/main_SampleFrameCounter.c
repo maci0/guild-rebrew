@@ -8,7 +8,7 @@ void __cdecl main_SampleFrameCounter(void)
 {
 	float f;
 
-	f = (float) main_FrameCounter;
+	f = main_FrameCounter;
 	main_FrameCounter = 0;
 	main_FrameRate = f;
 }

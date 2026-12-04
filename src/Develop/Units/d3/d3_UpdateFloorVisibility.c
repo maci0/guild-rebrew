@@ -84,9 +84,9 @@ int __cdecl d3_UpdateFloorVisibility(char* floor)
 			res = d3_TestBoxAgainstFrustum(p, w, w + 4);
 			*(unsigned char*) (w + 0x11) = res;
 			if ((res & 0x40) != 0) {
-				*(char*) (w + 0xe) = 0;
+				w[0xe] = 0;
 			} else {
-				*(char*) (w + 0xe) = 1;
+				w[0xe] = 1;
 				f = p + 0x16;
 				center[0] = p[0];
 				center[1] = p[1];
@@ -106,7 +106,7 @@ int __cdecl d3_UpdateFloorVisibility(char* floor)
 				*(float*) (w - 0x20) = center[0];
 				*(float*) (w - 0x1c) = center[1];
 				*(float*) (w - 0x18) = center[2];
-				center[3] = (float) sqrt(center[2] * center[2] + center[1] * center[1] + center[0] * center[0]);
+				center[3] = sqrt(center[2] * center[2] + center[1] * center[1] + center[0] * center[0]);
 				*(float*) (w - 4) = center[3];
 			}
 			objects = (void**) (w - 0x1cc);

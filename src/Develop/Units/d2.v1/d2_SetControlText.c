@@ -26,7 +26,7 @@ void __cdecl d2_SetControlText(int id, char* text)
             + *(unsigned short*) (right + 6) + 4
             + *(unsigned short*) (left + 6);
         strncpy((char*) entry + 0x7c, text, 0x3f);
-        g_00f8f080[idx].w = (short) id;
+        g_00f8f080[idx].w = id;
         return;
     }
     if (!d2_QueryElementResourceSize(id, &id, &unused))
@@ -34,9 +34,9 @@ void __cdecl d2_SetControlText(int id, char* text)
     strncpy((char*) &g_00f8f080[idx] + 0x7c, text, 0x3f);
     entry = &g_00f8f080[idx];
     if (*(int*) ((char*) entry + 0x5c) == 0) {
-        g_00f8f080[idx].w = (short) (d2_CalcTextWidth(text, entry->font) + id + 6);
+        g_00f8f080[idx].w = (d2_CalcTextWidth(text, entry->font) + id + 6);
     } else {
-        entry->w = (short) id;
+        entry->w = id;
     }
 }
 #else

@@ -75,7 +75,7 @@ fmt:
 			sprintf(path, (char*) &g_6a1f54, g_6790c8, v3, v3);
 		}
 	}
-	r = (int) vfs_LookupPath(path, (VFS_DIR*) vfs_RootDir, (VFS_DIR**) &zv[1]);
+	r = (int) vfs_LookupPath(path, vfs_RootDir, (VFS_DIR**) &zv[1]);
 	if (!r) {
 		return;
 	}

@@ -64,7 +64,7 @@ int __cdecl evt_ExecuteCommand(Cmd* c)
 		} else if (c->types[i] == 1) {
 			args[i] = v;
 		} else if (c->types[i] == 2) {
-			u.c = (char) v;
+			u.c = v;
 			args[i] = u.i;
 		} else if (c->types[i] == 6) {
 			strcpy(strs[i], g_14cb440);

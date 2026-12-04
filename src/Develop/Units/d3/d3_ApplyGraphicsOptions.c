@@ -94,10 +94,10 @@ void __cdecl d3_ApplyGraphicsOptions(void)
 	}
 	d3_ConfigureSceneRenderQuality(g_776668, 0, 2 - g_776665, hi * width, 0);
 	if ((*(int*)&d2_VisitedBuilding) == 0 && (*(int*)&d2_InteriorBuilding) == 0) {
-		g_67a964 = (float) (1.0 - (g_77666c & 0xff) * 0.01);
+		g_67a964 = (1.0 - (g_77666c & 0xff) * 0.01);
 	}
 	for (i = 0; i < 768; i++) {
-		if (((Node**)ch_CharacterSlots)[i] != 0 && ((Node**)ch_CharacterSlots)[i]->owner == &(*(char*)d3_Universes)) {
+		if (((Node**)ch_CharacterSlots)[i] != 0 && ((Node**)ch_CharacterSlots)[i]->owner == &(*d3_Universes)) {
 			((Node**)ch_CharacterSlots)[i]->flags->mirror = ch_DefaultMirrorFlag;
 		}
 	}

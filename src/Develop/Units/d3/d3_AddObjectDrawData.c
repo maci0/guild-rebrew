@@ -45,7 +45,7 @@ void __cdecl d3_AddObjectDrawData(char* o)
 	int i;
 
 	if (*(char**) (o + 0x1ec) == 0) {
-		*(char**) (o + 0x1ec) = (char*) m_alloc(0x1640, g_67a3e4);
+		*(char**) (o + 0x1ec) = m_alloc(0x1640, g_67a3e4);
 		for (i = 0; i <= 3; i++) {
 			d3_ResetMorphExt(*(char**) (o + 0x1ec) + i * 0x4a4 + 0xf4, o);
 		}

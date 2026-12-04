@@ -39,17 +39,17 @@ void __cdecl he_RunMeisterpruefung(char* a)
 			*(int*) (a + 0x70) = 0;
 			return;
 		}
-		if (*(int*) &g_100f884 != *(int*) (*(int*) (a + 0x74) + 8))
+		if (*&g_100f884 != *(int*) (*(int*) (a + 0x74) + 8))
 			return;
-		if (*(int*) &d2_DialogButtonAction == -1)
+		if (*&d2_DialogButtonAction == -1)
 			return;
-		if (*(int*) &d2_DialogButtonAction == 2) {
+		if (*&d2_DialogButtonAction == 2) {
 			he_ApplyAction0x92Favor(a);
 			d2_CloseActionPopup(a);
 			he_FreeAction(a);
 			return;
 		}
-		if (*(int*) &d2_DialogButtonAction != 1)
+		if (*&d2_DialogButtonAction != 1)
 			return;
 	activate:
 		he_RemoveAction0x92Favor(a);

@@ -5,7 +5,7 @@ void __cdecl d3_RasterizeFlatHeightSpan(int z, int dz, int mode, int w, unsigned
 	unsigned char v;
 
 	if (w > 0) {
-		v = (unsigned char) (z >> 16);
+		v = (z >> 16);
 		for (i = w; i != 0; i--) {
 			if (v >= *dst) {
 				*dst = v;

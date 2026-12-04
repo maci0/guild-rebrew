@@ -25,7 +25,7 @@ int __cdecl gm_HandleEntityMsg0c(void* request)
 	if (p == 0) {
 		return 1;
 	}
-	if (*(char*) ((char*) p + 0x166) == 0xe) {
+	if (*((char*) p + 0x166) == 0xe) {
 		return 0x400;
 	}
 	if (gm_HasActiveSpecialObject(p, 0x290) != 0) {
@@ -34,11 +34,11 @@ int __cdecl gm_HandleEntityMsg0c(void* request)
 	}
 	v = gm_RandomMod(3);
 	d = (double) v + 1.0;
-	n = (int) (((double) gm_CalcPersonWealth(*(unsigned short*) p) * d) *
+	n = (((double) gm_CalcPersonWealth(*(unsigned short*) p) * d) *
 	    0.01);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) request, (*(char*)&gm_ActiveTownIndex), n);
 	he_PostEntityMessage(*(int*) ((char*) p + 4), *(int*) ((char*) p + 4), buf,
-	    (unsigned) strlen(buf) > 0x100, 0x603, 0);
+	    strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }

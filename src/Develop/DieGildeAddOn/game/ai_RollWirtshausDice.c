@@ -31,7 +31,7 @@ void __cdecl ai_RollWirtshausDice(char* gameContext, char* playerEntity, int ini
 		diceCount = (unsigned char*) playerEntity;
 	}
 	skill = gm_GetEntitySkill(playerEntity, 2);
-	skillTier = (unsigned char) ((int) (skill * 100.0f) / 20);
+	skillTier = ((int) (skill * 100.0f) / 20);
 	if (skillTier >= 4) {
 		skillTier = 4;
 	}
@@ -71,9 +71,9 @@ void __cdecl ai_RollWirtshausDice(char* gameContext, char* playerEntity, int ini
 				break;
 			}
 		}
-		dice[0] = (unsigned char) n0;
-		dice[1] = (unsigned char) n1;
-		dice[2] = (unsigned char) n2;
+		dice[0] = n0;
+		dice[1] = n1;
+		dice[2] = n2;
 		if (n0 == n1 && n0 == n2) {
 			return;
 		}
@@ -86,7 +86,7 @@ void __cdecl ai_RollWirtshausDice(char* gameContext, char* playerEntity, int ini
 				if (val > 6) {
 					val = 6;
 				}
-				dice[i] = (unsigned char) val;
+				dice[i] = val;
 			}
 		} else if (mode == 1) {
 			int minIdx;
@@ -105,14 +105,14 @@ void __cdecl ai_RollWirtshausDice(char* gameContext, char* playerEntity, int ini
 			if (val > 6) {
 				val = 6;
 			}
-			dice[minIdx] = (unsigned char) val;
+			dice[minIdx] = val;
 		} else {
 			int idx = gm_RandomMod(3);
 			val = dice[idx] + tier;
 			if (val > 6) {
 				val = 6;
 			}
-			dice[idx] = (unsigned char) val;
+			dice[idx] = val;
 		}
 	} else {
 		float r2;
@@ -161,7 +161,7 @@ void __cdecl ai_RollWirtshausDice(char* gameContext, char* playerEntity, int ini
 				if (val >= 6) {
 					val = 6;
 				}
-				die = (unsigned char) val;
+				die = val;
 				break;
 			}
 		}

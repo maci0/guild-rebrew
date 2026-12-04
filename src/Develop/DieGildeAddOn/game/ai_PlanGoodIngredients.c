@@ -125,8 +125,8 @@ int __cdecl ai_PlanGoodIngredients(char* actor, int* goodsPlan)
 								t = n;
 							}
 							ratio = (float) *(int*) (actor + 0x1b8) / seg->price;
-							fl = (float) t;
-							n = (int) (ratio < fl ? ratio : fl);
+							fl = t;
+							n = (ratio < fl ? ratio : fl);
 							if (n > limit) {
 								n = limit;
 							}

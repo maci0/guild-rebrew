@@ -22,7 +22,7 @@ int __cdecl SelectAllTextureSets(char** args, char* pflag)
 	struct query_40f4b0 q;
 
 	strcpy(q.name, *args);
-	q.found[0] = (*(char*)str_empty);
+	q.found[0] = (*str_empty);
 	q.count = 0;
 	q.result = 0;
 	q.flag = *pflag;

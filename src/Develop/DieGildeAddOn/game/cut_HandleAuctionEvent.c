@@ -30,8 +30,8 @@ void __cdecl cut_HandleAuctionEvent(char* participant, int* bidCtx)
 	o = gm_LookupEntityRecordById(*(int*) (participant + 0x10));
 	if (o == 0)
 		return;
-	fv = (float) (val + bidCtx[0x13] * 32000);
-	n = (int) ((cut_RandFloat() / 6.0f + 0.3f) * gm_AccumulateTyped2(o) < fv
+	fv = (val + bidCtx[0x13] * 32000);
+	n = ((cut_RandFloat() / 6.0f + 0.3f) * gm_AccumulateTyped2(o) < fv
 	    ? (cut_RandFloat() / 6.0f + 0.3f) * gm_AccumulateTyped2(o) : fv);
 	if (n < val)
 		return;
@@ -41,6 +41,6 @@ void __cdecl cut_HandleAuctionEvent(char* participant, int* bidCtx)
 		n = val * 2;
 	n -= val;
 	*(int*) (participant + 0x98) = 1;
-	n = (int) ((float) val + cut_RandMod(n) * (bidCtx[0x13] * 0.1f));
+	n = ((float) val + cut_RandMod(n) * (bidCtx[0x13] * 0.1f));
 	*(int*) (participant + 0x94) = n % 32 + n;
 }

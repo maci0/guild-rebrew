@@ -27,7 +27,7 @@ void __cdecl d3_RenderDefaultFrame(void)
 	} else if (!*(unsigned char*)0x631222) {
 		unsigned int c = *(unsigned int*)0x6334a0;
 		d3_ClearSoftwareViewport((void*)0xfc2930, *(unsigned char*)0x6334a2,
-		    (unsigned char)(((unsigned short)c) >> 8), (unsigned char)c);
+		    (((unsigned short)c) >> 8), c);
 	}
 #endif
 	d3_RenderFrame(0x40, 1, 1);

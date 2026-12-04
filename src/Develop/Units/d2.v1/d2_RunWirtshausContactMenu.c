@@ -104,7 +104,7 @@ void __cdecl d2_RunWirtshausContactMenu(char* target, char* actor)
 				m.type = 0x74;
 				m.seed = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 				m.id = -1;
-				m.pos = *(pos14_7f4c00*) &gm_GameTime;
+				m.pos = *&gm_GameTime;
 				m.flag = 2;
 				m.target = *(int*) (target + 1);
 				m.from = *(int*) (actor + 2);

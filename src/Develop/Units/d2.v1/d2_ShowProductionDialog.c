@@ -169,12 +169,12 @@ int __cdecl d2_ShowProductionDialog(char* building)
 								}
 								p = *(char**) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[n] + 0x17c);
 								if (i == 0) {
-									if (p != 0 && *(char*) p == 9 && *(int*) (p + 0x10) == *(int*) (building + 1)) {
+									if (p != 0 && *p == 9 && *(int*) (p + 0x10) == *(int*) (building + 1)) {
 										*(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[n] + 0x188) = 0;
 									}
 								}
 								else {
-									if (p != 0 && *(char*) p == 8 && *(int*) (p + 0x10) == *(int*) (building + 1)
+									if (p != 0 && *p == 8 && *(int*) (p + 0x10) == *(int*) (building + 1)
 										&& *(unsigned short*) (p + 0xac) == *(int*) e) {
 										*(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[n] + 0x188) = 1;
 									}
@@ -190,7 +190,7 @@ int __cdecl d2_ShowProductionDialog(char* building)
 									msg.timestamp.a = gm_GameTime.a;
 									msg.timestamp.c = gm_GameTimeSliceDword;
 									msg.type = 9;
-									msg.f08 = *(int*) (&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned)gm_LocalPlayerSlot].entity_id);
+									msg.f08 = *(&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned)gm_LocalPlayerSlot].entity_id);
 									msg.f0c = *(int*) (building + 1);
 									msg.f10 = 0;
 									msg.f14 = 0;
@@ -224,8 +224,8 @@ int __cdecl d2_ShowProductionDialog(char* building)
 									msg.type = 8;
 									msg.timestamp.c = gm_GameTimeSliceDword;
 									msg.f36 = 1;
-									*(unsigned short*) &msg.f58 = (unsigned short) *(int*) e;
-									msg.f08 = *(int*) (&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned)gm_LocalPlayerSlot].entity_id);
+									*(unsigned short*) &msg.f58 = *(int*) e;
+									msg.f08 = *(&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned)gm_LocalPlayerSlot].entity_id);
 									msg.f10 = 0;
 									msg.f14 = 0;
 									msg.f0c = *(int*) (building + 1);

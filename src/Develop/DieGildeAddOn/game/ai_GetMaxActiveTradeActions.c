@@ -10,7 +10,7 @@ int __cdecl ai_GetMaxActiveTradeActions(void)
 {
 	int v;
 
-	v = (int) (*(float*) ((char*)&gm_TargetCityPopulation) * *(double*) dbl_0_006);
+	v = (*(float*) ((char*)&gm_TargetCityPopulation) * *(double*) dbl_0_006);
 	if (v < 5) {
 		return 5;
 	}

@@ -51,7 +51,7 @@ unsigned int __cdecl d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char*
 								v7 = *v9;
 								v9[-1] = v6 >> 3;
 								*v9 = v7 >> 3;
-								v10 = (u16) (((u16) (v5 >> 3) << 5 | (u16) (v6 >> 3)) << 5 | (u16) (v7 >> 3));
+								v10 = (((u16) (v5 >> 3) << 5 | (u16) (v6 >> 3)) << 5 | (u16) (v7 >> 3));
 								words[loopIndex] = v10;
 								if (!v10) {
 									words[loopIndex] = 0x421;
@@ -91,7 +91,7 @@ unsigned int __cdecl d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char*
 						*v9 = v7;
 						v9[1] = v5 >> 3;
 						v9[2] = v6 >> 3;
-						v10 = (u16) (((u16) v7 << 5 | (u16) (v5 >> 3)) << 5 | (u16) (v6 >> 3));
+						v10 = (((u16) v7 << 5 | (u16) (v5 >> 3)) << 5 | (u16) (v6 >> 3));
 						*v18 = v10;
 						if (!v10) {
 							*v18 = 0x421;

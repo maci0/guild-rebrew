@@ -16,7 +16,7 @@ int* __cdecl d3_CreateRain(int count)
 	int capacity;
 	int i;
 	double value;
-	info = (int*) m_alloc(0x60, "d3t:RainInfo");
+	info = m_alloc(0x60, "d3t:RainInfo");
 	i = 0;
 	if (info == 0) {
 		return 0;

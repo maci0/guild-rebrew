@@ -23,8 +23,8 @@ void __cdecl gm_RandomizeIntArray(unsigned int n, int* arr)
 	cnt = (n >> 1) + c;
 	j = 0;
 	while (j < cnt) {
-		a = gm_RandomMod((unsigned short) n);
-		b = gm_RandomMod((unsigned short) n);
+		a = gm_RandomMod(n);
+		b = gm_RandomMod(n);
 		if (a != b) {
 			t = arr[a];
 			arr[a] = arr[b];

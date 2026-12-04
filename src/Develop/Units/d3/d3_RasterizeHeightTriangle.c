@@ -43,8 +43,8 @@ void __cdecl d3_RasterizeHeightTriangle(float* v, unsigned char* colors, int bas
 	det = v[3] * v[4] - v[2] * v[5] + v[2] * v[1] - v[0] * v[3] + v[0] * v[5] - v[4] * v[1];
 	if (det > 0.0) {
 		do {
-			g_1043030[i] = (int) (v[4 - 2 * i] * 65536.0f);
-			g_1043040[i] = (int) (v[5 - 2 * i] * 65536.0f);
+			g_1043030[i] = (v[4 - 2 * i] * 65536.0f);
+			g_1043040[i] = (v[5 - 2 * i] * 65536.0f);
 			g_10425f0[i] = colors[2 - i] << 16;
 			if (g_1043040[i] <= ymin) {
 				ymin = g_1043040[i];
@@ -55,8 +55,8 @@ void __cdecl d3_RasterizeHeightTriangle(float* v, unsigned char* colors, int bas
 	}
 	else {
 		do {
-			g_1043030[i] = (int) (v[2 * i] * 65536.0f);
-			g_1043040[i] = (int) (v[2 * i + 1] * 65536.0f);
+			g_1043030[i] = (v[2 * i] * 65536.0f);
+			g_1043040[i] = (v[2 * i + 1] * 65536.0f);
 			g_10425f0[i] = colors[i] << 16;
 			if (g_1043040[i] <= ymin) {
 				ymin = g_1043040[i];
@@ -102,7 +102,7 @@ void __cdecl d3_RasterizeHeightTriangle(float* v, unsigned char* colors, int bas
 		g_10529cc = 0;
 	}
 	else {
-		g_10529cc = (int) (((colors[0] - colors[1]) * dy1 - (colors[2] - colors[1]) * dy2) *
+		g_10529cc = (((colors[0] - colors[1]) * dy1 - (colors[2] - colors[1]) * dy2) *
 			(65536.0f / det));
 	}
 	if (g_1043040[lower1] <= g_1043040[upper1])

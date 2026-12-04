@@ -56,7 +56,7 @@ void __cdecl he_UpdateEvent0a0(char* p)
             gfx = d3_CurrentContextIndex;
             r = init_EnsureObjektSceneContext((int) wnd);
             d3_SelectSceneContext(r, 1);
-            e = (char*) evt_LoadGfxScript(g_6a80c0);
+            e = evt_LoadGfxScript(g_6a80c0);
             if (e != 0) {
                 *(int*) (e + 0x104) = *(int*) (wnd + 2);
                 *(int*) (e + 0xc8c) = 1;

@@ -59,8 +59,8 @@ int __cdecl gm_HandleMsg1fDrainHealth(int* request)
 	if (gm_RandomMod(2) != 0) {
 		io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, chosen);
 		he_PostEntityMessage(*(int*) (e + 2), *(int*) (e + 2), buf, strlen(buf) > 0x100, 0x603, 0);
-		a = (int) (*(float*) (e + 0xe) * 0.25);
-		b = (int) (*(float*) (e + 0xe) * 0.05);
+		a = (*(float*) (e + 0xe) * 0.25);
+		b = (*(float*) (e + 0xe) * 0.05);
 		gm_ApplyEntityHealthDelta(*e, -(gm_RandomMod(a) + b));
 	}
 	return 0;

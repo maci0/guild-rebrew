@@ -12,13 +12,13 @@ int __cdecl he_HandleMedicusRequest(void* entity, void* request)
 
 	mode = *(int*) request;
 	if (mode == 3 || mode == 1) {
-		if ((*(char*) ((char*) entity + 0x1c8) & 0x40) == 0) {
+		if ((*((char*) entity + 0x1c8) & 0x40) == 0) {
 			if ((double) *(int*) ((char*) entity + 0x24) < -20.0 ||
 			    (*(int*) ((char*) entity + 0x2c) & 0xfffffff0) != 0) {
 				if (mode == 3) {
 					return d2_ShowMedicusDialog(entity, request);
 				}
-				if (mode == 1 && *(char*) ((char*) entity + 2) == 6) {
+				if (mode == 1 && *((char*) entity + 2) == 6) {
 					io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1d3a);
 				}
 				return 2;

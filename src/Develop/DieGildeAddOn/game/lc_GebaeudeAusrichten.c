@@ -210,7 +210,7 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		}
 		d3_TransformPoint(pAktuell, (float*) (pAktuell + 0x4c), f.fPos);
 		sprintf(f.cBafPfad, (char*) 0x6aa228, (char*) 0x7e1ae0);
-		pTemp = (char*) d3_LoadObjectFile(f.cBafPfad, 0, 0);
+		pTemp = d3_LoadObjectFile(f.cBafPfad, 0, 0);
 		f.pObjekte[i] = pTemp;
 		d3_ObjectNoopStub(pTemp);
 		d3_SetNodePosition(pTemp, f.fPos);
@@ -223,7 +223,7 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		dx = f.fPos[0] - *(float*) (d3_ActiveCamera + 0x4c);
 		dy = f.fPos[1] - *(float*) (d3_ActiveCamera + 0x50);
 		dz = f.fPos[2] - *(float*) (d3_ActiveCamera + 0x54);
-		fDistanz = (float) sqrt(dx * dx + dy * dy + dz * dz);
+		fDistanz = sqrt(dx * dx + dy * dy + dz * dz);
 		if (fDistanz < f.fAbstand) {
 			f.fAbstand = fDistanz;
 			f.pPrev = pTemp;
@@ -252,14 +252,14 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 			}
 			f.iKennung2 = (unsigned short) gm_RandomMod(f.iAnzahl);
 			strcpy(f.cPfad, f.cGruppen[f.iKennung2]);
-			pAktuell = (char*) d3_LoadObjectFile(f.cPfad, 0, 0);
+			pAktuell = d3_LoadObjectFile(f.cPfad, 0, 0);
 			if (pAktuell == 0) {
 				goto laden_fehlgeschlagen;
 			}
 			*(unsigned char*) (pAktuell + 0x214) &= 0x7f;
 			d3_SetNodePosition(pAktuell, f.fPos);
 			d3_AlignObjectToTerrain(pAktuell, f.iRot, 0);
-			pNaechster = (char*) d3_FindNearestSceneObject(f.fPos, (void**) f.pListe);
+			pNaechster = d3_FindNearestSceneObject(f.fPos, (void**) f.pListe);
 			f.pPrev = pNaechster;
 			if (pNaechster != 0) {
 				d3_ComputeObjectYawToTarget(f.fObjektPos, pNaechster);
@@ -301,7 +301,7 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 				goto platzieren;
 			}
 		}
-		pTemp = (char*) d2_RunCityScrollMapDialog(8, 0, g_14ab2d0, 0, 0);
+		pTemp = d2_RunCityScrollMapDialog(8, 0, g_14ab2d0, 0, 0);
 		if (pTemp != 0) {
 			d3_AnimateCameraToObject(pTemp);
 			d3_TransformPoint(pTemp, (float*) (pTemp + 0x4c), f.fPos);
@@ -314,7 +314,7 @@ int __cdecl lc_GebaeudeAusrichten(int gebaeudetyp, char* name_aus)
 		}
 		f.iFlag44 = 0;
 platzieren:
-		pNaechster = (char*) d3_FindNearestSceneObject((float*) (pAktuell + 0x4c), (void**) f.pListe);
+		pNaechster = d3_FindNearestSceneObject((float*) (pAktuell + 0x4c), (void**) f.pListe);
 		if (pNaechster == 0) {
 			f.pPrev = 0;
 			d2_ShowStatusBanner((char*) g_14ab2e4);
@@ -386,7 +386,7 @@ platzieren:
 			}
 			d2_DialogCloseRequested = 1;
 		}
-		if (main_RunFrameLoop((int) 0x5988b0, 0x657c7) == 0) {
+		if (main_RunFrameLoop(0x5988b0, 0x657c7) == 0) {
 			break;
 		}
 		pNaechster = 0;

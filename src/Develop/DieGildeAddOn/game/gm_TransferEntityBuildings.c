@@ -94,8 +94,8 @@ void __cdecl gm_TransferEntityBuildings(void *fromEntity, void *toEntity)
 						cm_SendCopyEntityData(pkt);
 					}
 				}
-				it = (void *) ((char *) it + 0x21c);
-			} while ((int) it < (int) 0x85a0a4);
+				it = ((char *) it + 0x21c);
+			} while ((int) it < 0x85a0a4);
 		}
 		list[cnt] = ent;
 		cnt++;
@@ -126,8 +126,8 @@ void __cdecl gm_TransferEntityBuildings(void *fromEntity, void *toEntity)
 					io_FormatTextBuffer(buf, 0x1c4d, *(unsigned short *) fromEntity);
 					he_PostEntityMessage(*(int *) it, -1, (int) buf, 0, 0x5fe, "_NACHRICHTEN_HS_70");
 				}
-				it = (void *) ((char *) it + 0x21c);
-			} while ((int) it < (int) 0x85a0a4);
+				it = ((char *) it + 0x21c);
+			} while ((int) it < 0x85a0a4);
 			return;
 		}
 		i = 0;

@@ -77,5 +77,5 @@ char* __cdecl gm_SelectAvailableResidence(int unused, int nearEntity)
 		n++;
 		e = gm_FindNextFilteredEntity();
 	}
-	return list[gm_RandomMod((unsigned short) n) & 0xffff];
+	return list[gm_RandomMod(n) & 0xffff];
 }

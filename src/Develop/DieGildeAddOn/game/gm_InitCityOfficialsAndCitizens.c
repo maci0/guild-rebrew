@@ -87,7 +87,7 @@ void __cdecl gm_InitCityOfficialsAndCitizens(void)
 	}
 	cm_BeginCommandSync();
 	for (i = 0; i < 8; i++) {
-		figures[i] = cm_RequestAllocSpieler(0, -1, -1, gm_RandomMod(8) + 0x10, -1, (char) (gm_RandomMod(3) + 4), 0, 0);
+		figures[i] = cm_RequestAllocSpieler(0, -1, -1, gm_RandomMod(8) + 0x10, -1, (gm_RandomMod(3) + 4), 0, 0);
 	}
 	cm_EndCommandSync();
 	while (cm_AreQueuedCommandsDone() == 0) {

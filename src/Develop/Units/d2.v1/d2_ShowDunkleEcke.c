@@ -128,7 +128,7 @@ void __cdecl d2_ShowDunkleEcke(char* building, char* a1)
 				for (i = 0; i < 3; i++) {
 					if (*(int*) (a1 + 0x1c + i * 4) == seen[j]) {
 						if (gm_CheckEntityStock((char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca0),
-							vals[j], (char) gm_ActiveTownIndex)) {
+							vals[j], gm_ActiveTownIndex)) {
 							out2[1] = 0x62757920;
 							out2[2] = *(unsigned int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4);
 							out2[3] = *(unsigned int*) (building + 1);

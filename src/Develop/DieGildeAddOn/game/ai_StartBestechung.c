@@ -66,7 +66,7 @@ int __cdecl ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, 
         r = ai_SelectBestMethod(9, *(unsigned short*)ent, 1, &c1, &c2);
         goto sent;
     }
-    strength = (int)((float)gm_GetSeasonTreasury(ent, gm_ActiveTownIndex) * 0.33f);
+    strength = ((float)gm_GetSeasonTreasury(ent, gm_ActiveTownIndex) * 0.33f);
     if (out1->kind == 0) {
         if (*((unsigned char*)ent + 0x168) != 0) {
             best = -1;
@@ -98,15 +98,15 @@ int __cdecl ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, 
         } else {
             value = 1600.0f;
         }
-        lower = (int)value;
+        lower = value;
         if (lower > strength) return 0;
         upper = strength;
         if (strength >= lower + 320000) upper = lower + 320000;
         out2->kind = 0x12;
         out2->f1 = 0;
-        chosen = (int)(gm_RandomFloat01() * (upper - lower) + lower);
+        chosen = (gm_RandomFloat01() * (upper - lower) + lower);
         out2->f2 = chosen;
-        out2->f4 = (int)((float)(unsigned int)chosen * 500.0f / (float)(gm_CalcPersonWealth(*(unsigned short*)ent) + gm_CalcPersonWealth(*(unsigned short*)e)));
+        out2->f4 = ((float)(unsigned int)chosen * 500.0f / (float)(gm_CalcPersonWealth(*(unsigned short*)ent) + gm_CalcPersonWealth(*(unsigned short*)e)));
         return 9;
     }
     if (out1->kind != 7) return 0;
@@ -114,13 +114,13 @@ int __cdecl ai_StartBestechung(int targetSlot, short* ent, int mode, Cmd* out1, 
     if (e == 0 || e == (unsigned char*)ai_FeudTargetEntity) return 0;
     value = (float)strength * flt_0_01;
     if (!(value > 3200.0f)) value = 3200.0f;
-    lower = (int)value;
+    lower = value;
     value = ((float)strength * 0.15f < 160000.0f) ? (float)strength * 0.15f : 160000.0f;
     out2->kind = 0x12;
     out2->f1 = 0;
-    chosen = (int)(gm_RandomFloat01() * ((int)value - lower) + lower);
+    chosen = (gm_RandomFloat01() * ((int)value - lower) + lower);
     out2->f2 = chosen;
-    out2->f4 = (int)((float)(unsigned int)chosen * 500.0f / (float)(gm_CalcPersonWealth(*(unsigned short*)ent) + gm_CalcPersonWealth(*(unsigned short*)e)));
+    out2->f4 = ((float)(unsigned int)chosen * 500.0f / (float)(gm_CalcPersonWealth(*(unsigned short*)ent) + gm_CalcPersonWealth(*(unsigned short*)e)));
     return 9;
 
 sent:

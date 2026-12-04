@@ -71,7 +71,7 @@ void __cdecl he_AwardEvent0a1Yield(char* entity)
 				if (item != 0) {
 					if (*(int*) (item + 0xe) < 3) {
 						handles[queued++] = id;
-						cm_SendSellObjekt(*(int*) (ownerRec + 4), -1, (short) id, 1, gm_ActiveTownIndex, 0);
+						cm_SendSellObjekt(*(int*) (ownerRec + 4), -1, id, 1, gm_ActiveTownIndex, 0);
 						goto next;
 					}
 					*(int*) (entity + 0xac) += (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex);
@@ -80,7 +80,7 @@ void __cdecl he_AwardEvent0a1Yield(char* entity)
 				if (counts.total < 6) {
 					counts.total++;
 					handles[queued++] = id;
-					cm_SendSellObjekt(*(int*) (ownerRec + 4), -1, (short) id, 1, gm_ActiveTownIndex, 0);
+					cm_SendSellObjekt(*(int*) (ownerRec + 4), -1, id, 1, gm_ActiveTownIndex, 0);
 					goto next;
 				}
 				*(int*) (entity + 0xac) += (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex);

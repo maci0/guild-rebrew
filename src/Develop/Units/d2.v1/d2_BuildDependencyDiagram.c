@@ -94,7 +94,7 @@ int __cdecl d2_BuildDependencyDiagram(unsigned char* a0, unsigned short* a1, int
 	max = 0;
 	for (i = 0; i < n; i++) {
 		v = d2_CalculateDependencyDepth(i);
-		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].depth = (unsigned short) v;
+		((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].depth = v;
 		if (max <= (v & 0xffff)) {
 			max = v & 0xffff;
 		}
@@ -122,11 +122,11 @@ int __cdecl d2_BuildDependencyDiagram(unsigned char* a0, unsigned short* a1, int
 		for (i = 0; i < n; i++) {
 			if (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].depth > k) {
 				k++;
-				g_7f4c20[k] = (unsigned short) i;
+				g_7f4c20[k] = i;
 			}
 		}
 	}
-	g_7f4c20[g_90e090] = (unsigned short) n;
+	g_7f4c20[g_90e090] = n;
 	rootCount = g_7f4c20[1];
 	span = width / (rootCount * 2);
 	v = span - 0x18;
@@ -206,7 +206,7 @@ int __cdecl d2_BuildDependencyDiagram(unsigned char* a0, unsigned short* a1, int
 	}
 	if ((min - 0x18) < 0 || width <= max + 0x60) {
 		scale = (float) width / ((max - min) + 0x78);
-		base = (int) -((float) (min - 0x18) * scale);
+		base = -((float) (min - 0x18) * scale);
 		for (k = 0; k < g_90e090; k++) {
 			for (i = g_7f4c20[k]; i < g_7f4c20[k + 1]; i++) {
 				((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x = (int) ((float) ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x * scale) + base;

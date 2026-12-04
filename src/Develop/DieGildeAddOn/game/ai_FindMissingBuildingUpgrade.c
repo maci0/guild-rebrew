@@ -25,7 +25,7 @@ unsigned int __cdecl ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsign
 	rec = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*building];
 	parentItem = 0;
 	idx = 0;
-	if ((unsigned char) ((BUILDING_PROTOTYPE*)rec)->component_count <= 0) {
+	if (((BUILDING_PROTOTYPE*)rec)->component_count <= 0) {
 		return 0;
 	}
 	reqSlot = (unsigned short*) (rec + 0xa5);
@@ -67,7 +67,7 @@ label:
 					}
 					match = gm_NextEntityQueryMatch();
 				}
-				if (usedCount < (int) (unsigned char) ((BUILDING_PROTOTYPE*)rec)->count_021 && !hasParent) {
+				if (usedCount < (int) ((BUILDING_PROTOTYPE*)rec)->count_021 && !hasParent) {
 					match = gm_QueryEntities(*(int*) (building + 0x5d), 1, 4, 6);
 					do {
 						if (!match) {
@@ -81,7 +81,7 @@ label:
 						}
 						match = gm_NextEntityQueryMatch();
 					} while (1);
-					if (usedCount < (int) (unsigned char) ((BUILDING_PROTOTYPE*)rec)->count_021 && !hasParent) {
+					if (usedCount < (int) ((BUILDING_PROTOTYPE*)rec)->count_021 && !hasParent) {
 						goto label;
 					}
 				}
@@ -91,7 +91,7 @@ label:
 		idx += 1;
 		reqSlot += 2;
 		compSlot += 1;
-		if (idx >= (int) (unsigned char) ((BUILDING_PROTOTYPE*)rec)->component_count) {
+		if (idx >= (int) ((BUILDING_PROTOTYPE*)rec)->component_count) {
 			return 0;
 		}
 	} while (1);

@@ -21,7 +21,7 @@ void __cdecl he_CreateGfxInfo(unsigned char* p, char* name, char* entity)
 	int i;
 
 	saved = d3_CurrentContextIndex;
-	if (*(unsigned char*) &g_7766bb == 0)
+	if (*&g_7766bb == 0)
 		goto done;
 	for (i = 0; i < 0x40; i++) {
 		if (*(int*) (((int) &g_7dc6e0 + 0x4) + i * 0x10) == 0)

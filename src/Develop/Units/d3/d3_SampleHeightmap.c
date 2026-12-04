@@ -12,8 +12,8 @@ char __cdecl d3_SampleHeightmap(float* tex, float* pt, int* outx, int* outy, flo
 	if (tex == 0) {
 		return 0;
 	}
-	x = (int) ((pt[0] - tex[0]) / tex[4]);
-	y = (int) ((pt[2] - tex[2]) / tex[6]);
+	x = ((pt[0] - tex[0]) / tex[4]);
+	y = ((pt[2] - tex[2]) / tex[6]);
 	if (x < 0 || x >= *(int*) (tex + 8) || y < 0 || y >= *(int*) (tex + 8) || outx == 0 || outy == 0) {
 		return 0;
 	}
@@ -63,21 +63,21 @@ char __cdecl d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* ou
 	adz = dz < 0.0f ? -dz : dz;
 	if ((double) adx < 0.0001 && (double) adz < 0.0001) {
 		if (dy <= 0.0 || (double) hmap[mapSize * (int) pz + (int) px] >= (double) py) {
-			*outX = (int) px;
-			*outY = (int) pz;
+			*outX = px;
+			*outY = pz;
 			return 1;
 		}
 		return 0;
 	}
 	maxStep = (adx >= adz) ? (double) adx : (double) adz;
-	invMax = (float) (1.0 / maxStep);
+	invMax = (1.0 / maxStep);
 	minBound = (float) (-mapSize) * 0.75f;
 	maxBound = (float) mapSize * 1.75f;
-	mapSizeF = (float) mapSize;
+	mapSizeF = mapSize;
 	while (px >= minBound && px < maxBound && pz > -maxBound && pz < maxBound) {
 		if (px >= 0.0f && px < mapSizeF && pz >= 0.0f && pz < mapSizeF) {
-			int ix = (int) ((double) px + 0.5);
-			int iz = (int) ((double) pz + 0.5);
+			int ix = ((double) px + 0.5);
+			int iz = ((double) pz + 0.5);
 			if ((double) py <= (double) hmap[iz * mapSize + ix]) {
 				*outX = ix;
 				*outY = iz;

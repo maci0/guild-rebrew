@@ -84,7 +84,7 @@ void __cdecl d2_RunActiveHistoryMissionDialog(int mode)
 	do {
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == r1) {
-				obj = (int*) gm_AllocRandomMissionJob(*(int*) (slot + 4), (int) gm_SelectedMissionIndex, 1);
+				obj = (int*) gm_AllocRandomMissionJob(*(int*) (slot + 4), gm_SelectedMissionIndex, 1);
 				m1.id = *(int*) (slot + 4);
 				m1.vend = 0;
 				changed = 1;

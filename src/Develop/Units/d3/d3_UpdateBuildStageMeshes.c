@@ -120,8 +120,7 @@ next_mark:
 				if (g_6b25b0 > 1)
 					flag = _isctype((signed char) digits[0], 4);
 				else
-					flag = *(unsigned char*)
-					    ((unsigned char*) g_6b23a4
+					flag = *((unsigned char*) g_6b23a4
 					     + (signed char) digits[0] * 2) & 4;
 				if (flag)
 					range[num++] = atoi((char*) digits);

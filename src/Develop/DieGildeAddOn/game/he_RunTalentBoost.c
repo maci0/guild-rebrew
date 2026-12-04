@@ -53,13 +53,13 @@ void __cdecl he_RunTalentBoost(char* actionRecord)
 		row = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[index];
 		id = *(unsigned char*) (row + 0x80 + byte);
 		if ((float) (id + delay) > 252.0f) {
-			delay = (int) (252.0f - (float) id);
+			delay = (252.0f - (float) id);
 		}
 		cm_RequestModifyEntityLevel(*(int*) (row + 4), byte, delay);
 		if (*(unsigned char*) (row + 2) == 6) {
 			byte = *(unsigned char*) (actionRecord + 0xae);
 			id = *(unsigned char*) (row + 0x80 + byte);
-			value = (int) ((float) (id + delay) * 0.023809524f);
+			value = ((float) (id + delay) * 0.023809524f);
 			if (value > (int) ((float) id * 0.023809524f)) {
 				fn = 0xf8;
 				fp = packet;
@@ -85,10 +85,10 @@ void __cdecl he_RunTalentBoost(char* actionRecord)
 				*(int*) (packet + 0x2c) = gm_GameTimeHour;
 				*(int*) (packet + 0x30) = gm_GameTimeSliceDword;
 				*(short*) (packet + 0x34) = gm_GameTimeTailWord;
-				*(char*) (packet + 4) = 0x6a;
+				packet[4] = 0x6a;
 				*(int*) (packet + 0xc) = -1;
-				*(char*) (packet + 0x36) = 9;
-				*(char*) (packet + 0x58) = *(unsigned char*) (actionRecord + 0xae);
+				packet[0x36] = 9;
+				packet[0x58] = *(unsigned char*) (actionRecord + 0xae);
 				*(int*) (packet + 0x5c) = value;
 				cm_SendCopyEntityData(packet);
 			} else {

@@ -42,7 +42,7 @@ void __cdecl d2_CalcTradeCartCost(unsigned char* building, int unused, int mode)
 			n = d2_GetControlValue(((TRADE_CART_SLOT*)g_7796e0)[i].h);
 			if (n != 0) {
 				if (rec->category == 10) {
-					v = (float) (gm_GetSeasonPrice(((TRADE_CART_SLOT*)g_7796e0)[i].id, (char) kind) * g_664ef8);
+					v = (gm_GetSeasonPrice(((TRADE_CART_SLOT*)g_7796e0)[i].id, (char) kind) * g_664ef8);
 				} else {
 					v = gm_GetSeasonPrice(((TRADE_CART_SLOT*)g_7796e0)[i].id, (char) kind) * *(float*) (building + 0x49);
 				}
@@ -58,7 +58,7 @@ void __cdecl d2_CalcTradeCartCost(unsigned char* building, int unused, int mode)
 			n = d2_GetControlValue(((TRADE_CART_SLOT*)g_778da0)[i].h);
 			if (n != 0) {
 				if (rec->category == 10) {
-					v = (float) (gm_GetSeasonPrice(((TRADE_CART_SLOT*)g_778da0)[i].id, (char) kind) * g_664ef8);
+					v = (gm_GetSeasonPrice(((TRADE_CART_SLOT*)g_778da0)[i].id, (char) kind) * g_664ef8);
 				} else {
 					v = gm_GetSeasonPrice(((TRADE_CART_SLOT*)g_778da0)[i].id, (char) kind) * *(float*) (building + 0x49);
 				}
@@ -69,5 +69,5 @@ void __cdecl d2_CalcTradeCartCost(unsigned char* building, int unused, int mode)
 			}
 		}
 	}
-	g_774698 = (int) -sum;
+	g_774698 = -sum;
 }

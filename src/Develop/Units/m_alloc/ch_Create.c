@@ -18,7 +18,7 @@ void* __cdecl ch_Create(void)
 	int i = 0;
 	void* p;
 
-	p = (void*) m_alloc(0x244, (char*) 0x5f12f4);
+	p = m_alloc(0x244, (char*) 0x5f12f4);
 	memset(p, 0, 0x244);
 	if (g_1468ae0[i] != 0) {
 		while (i < 0x300 && g_1468ae0[++i] != 0) {
@@ -1865,7 +1865,7 @@ void* __cdecl ch_Create(void)
 	int i = 0;
 	void* p;
 
-	p = (void*) m_alloc(0x244, str_ch_Create_Character);
+	p = m_alloc(0x244, str_ch_Create_Character);
 	memset(p, 0, 0x244);
 	if (ch_CharacterSlots[i] != 0) {
 		while (i < 0x300 && ch_CharacterSlots[++i] != 0) {

@@ -22,7 +22,7 @@ char* __cdecl d3_BuildSceneQuadtree(int node, int mask, int split_limit, int max
 	char* ctx;
 	Link* l;
 
-	ctx = (char*) m_PoolAlloc(g_6b89a0, 0x48, 0x40);
+	ctx = m_PoolAlloc(g_6b89a0, 0x48, 0x40);
 	*(int*) (ctx + 0x44) = mask;
 	*(int*) (ctx + 0x34) = split_limit;
 	*(int*) (ctx + 0x38) = max_depth;

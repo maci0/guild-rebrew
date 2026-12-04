@@ -256,7 +256,7 @@ int __cdecl ai_MeisterTradeAllgemein(char* o, char* bld)
 					if ((t->flags54 & 6) != 0) {
 						continue;
 					}
-					price = (int) gm_GetSeasonPrice(t->id,
+					price = gm_GetSeasonPrice(t->id,
 					    gm_ActiveTownIndex);
 					tmp = 0x7d00 / price;
 					if (tmp < 1) {
@@ -426,7 +426,7 @@ next_request:
 					    *(int*) (q + 2), (int) *ip,
 					    tmp, gm_ActiveTownIndex, 0);
 					cm_SendSellObjekt(*(int*) (bld + 2),
-					    *(int*) (q + 2), (int) *ip,
+					    *(int*) (q + 2), *ip,
 					    tmp, gm_ActiveTownIndex, 0);
 				}
 				*p -= tmp;
@@ -448,13 +448,13 @@ next_request:
 				sprintf(v.line, (char*) 0x67e7f0,
 				    *(char**) (o + 0x16c) + 5,
 				    lpObjektePROT + *ip * 0x40 + *ip + 1);
-				tmp = gm_GetStorageSlotCapacity(bld, (int) *ip);
+				tmp = gm_GetStorageSlotCapacity(bld, *ip);
 				tmp = *p < tmp ? *p : tmp;
 				sprintf(v.line, (char*) ADDR_67E358,
 				    *(int*) (bld + 2), *(int*) (q + 2),
 				    (int) *ip, tmp, gm_ActiveTownIndex, 0);
 				cm_SendSellObjekt(*(int*) (bld + 2),
-				    *(int*) (q + 2), (int) *ip, tmp,
+				    *(int*) (q + 2), *ip, tmp,
 				    gm_ActiveTownIndex, 0);
 				*p -= tmp;
 				if (*p == 0) {
@@ -494,34 +494,34 @@ next_request:
 					    lpObjektePROT +
 					    (int) v.ids[j] * 0x40 +
 					    (int) v.ids[j] + 1);
-					tmp = (int) gm_GetSeasonPrice(
-					    (int) v.ids[j], gm_ActiveTownIndex);
+					tmp = gm_GetSeasonPrice(
+					    v.ids[j], gm_ActiveTownIndex);
 					price = tmp;
 					sprintf(v.line, (char*) ADDR_67E358,
 					    -1, *(int*) (bld + 2),
 					    (int) v.ids[j], v.a2[j],
 					    gm_ActiveTownIndex, (double) price);
-					tmp = (int) gm_GetSeasonPrice(
-					    (int) v.ids[j], gm_ActiveTownIndex);
+					tmp = gm_GetSeasonPrice(
+					    v.ids[j], gm_ActiveTownIndex);
 					cm_SendSellObjekt(-1,
 					    *(int*) (bld + 2),
-					    (int) v.ids[j], v.a2[j],
+					    v.ids[j], v.a2[j],
 					    gm_ActiveTownIndex, tmp);
-					price = (int) (gm_GetSeasonPrice(
-					    (int) v.ids[j], gm_ActiveTownIndex) +
+					price = (gm_GetSeasonPrice(
+					    v.ids[j], gm_ActiveTownIndex) +
 					    *(int*) (o + 0x1b8));
 					*(int*) (o + 0x1b8) = price;
 					v.ids[j] = 0;
 					v.a2[j] = 0;
 					tmp = gm_GetStorageSlotCapacity(bld,
-					    (int) *ip);
+					    *ip);
 					tmp = *p < tmp ? *p : tmp;
 					sprintf(v.line, (char*) ADDR_67E358,
 					    *(int*) (bld + 2),
 					    *(int*) (q + 2), (int) *ip,
 					    tmp, gm_ActiveTownIndex, 0);
 					cm_SendSellObjekt(*(int*) (bld + 2),
-					    *(int*) (q + 2), (int) *ip,
+					    *(int*) (q + 2), *ip,
 					    tmp, gm_ActiveTownIndex, 0);
 					*p -= tmp;
 					if (*p == 0) {
@@ -543,16 +543,16 @@ fake_auto:
 				    *(char**) (o + 0x16c) + 5, *p,
 				    lpObjektePROT +
 				    (int) *ip * 0x40 + (int) *ip + 1);
-				price = (int) gm_GetSeasonPrice((int) *ip,
+				price = gm_GetSeasonPrice(*ip,
 				    gm_ActiveTownIndex);
 				sprintf(v.line, (char*) ADDR_67E358, -1,
 				    *(int*) (bld + 2), (int) *ip, *p,
 				    gm_ActiveTownIndex, (double) price);
-				tmp = (int) gm_GetSeasonPrice((int) *ip,
+				tmp = gm_GetSeasonPrice(*ip,
 				    gm_ActiveTownIndex);
 				cm_SendSellObjekt(-1, *(int*) (bld + 2),
-				    (int) *ip, *p, gm_ActiveTownIndex, tmp);
-				price = (int) (gm_GetSeasonPrice((int) *ip,
+				    *ip, *p, gm_ActiveTownIndex, tmp);
+				price = (gm_GetSeasonPrice(*ip,
 				    gm_ActiveTownIndex) + *(int*) (o + 0x1b8));
 				*ip = 0;
 				*p = 0;
@@ -651,11 +651,11 @@ next_collect:
 					    (char*) ADDR_67E358,
 					    *(int*) (q + 2),
 					    *(int*) (bld + 2),
-					    (int) w->id, tmp,
+					    w->id, tmp,
 					    gm_ActiveTownIndex, 0);
 					cm_SendSellObjekt(*(int*) (q + 2),
 					    *(int*) (bld + 2),
-					    (int) w->id, tmp,
+					    w->id, tmp,
 					    gm_ActiveTownIndex, 0);
 					v.m.ids[cnt] = w->id;
 					v.m.slots[cnt] =
@@ -684,14 +684,14 @@ next_collect:
 					    w->qty18,
 					    lpObjektePROT +
 					    w->id * 0x40 + w->id + 1);
-					tmp = (int) gm_GetSeasonPrice(w->id,
+					tmp = gm_GetSeasonPrice(w->id,
 					    gm_ActiveTownIndex);
 					price = tmp;
 					sprintf(v.line,
 					    (char*) ADDR_67E358, -1,
 					    *(int*) (bld + 2), w->id,
 					    w->qty18, gm_ActiveTownIndex, price);
-					tmp = (int) gm_GetSeasonPrice(w->id,
+					tmp = gm_GetSeasonPrice(w->id,
 					    gm_ActiveTownIndex);
 					cm_SendSellObjekt(-1,
 					    *(int*) (bld + 2), w->id,

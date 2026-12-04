@@ -42,12 +42,12 @@ int __cdecl hst_HandleGildensitzeBrach(int unused1, int unused2, char* arg)
 		amt_SendOfficeCommand(s.kind, 0, 0, 4, 0xff);
 	atoi(arg + 1);
 	memset(m, 0, sizeof(m));
-	m[4] = (char) 0x80;
+	m[4] = 0x80;
 	*(int*) (m + 8) = *(int*) (gm_CityEntity + 4);
 	*(int*) (m + 0xc) = -1;
 	m[0x36] = 2;
 	*(int*) (m + 0x58) = 4;
-	*(pos14_7f4c00*) (m + 0x28) = (*(pos14_7f4c00*)&gm_GameTime);
+	*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
 	*(short*) (m + 0x2c) = 8;
 	*(int*) (m + 0x2e) = 0;
 	cm_SendCopyEntityData(m);

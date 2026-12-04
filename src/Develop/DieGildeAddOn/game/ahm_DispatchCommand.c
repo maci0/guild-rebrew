@@ -17,7 +17,7 @@ int __cdecl ahm_DispatchCommand(char* cfg, char* out)
 		out[1] = 0;
 		*(int*)(out + 6) = 0;
 	}
-	s = (char*) gm_LookupEntityRecordById(*(int*)(cfg + 0x14));
+	s = gm_LookupEntityRecordById(*(int*)(cfg + 0x14));
 	if (!s)
 		return -1;
 	if (!ahm_CheckFlag(s))

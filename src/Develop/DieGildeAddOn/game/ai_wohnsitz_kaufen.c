@@ -35,7 +35,7 @@ int __cdecl ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char*
 	int id;
 	char buf[0x220];
 
-	if (*(char*) (entityRec + 2) == 3) {
+	if (entityRec[2] == 3) {
 		return 0;
 	}
 	for (i = 0; i < 0x88; i++) {
@@ -43,11 +43,11 @@ int __cdecl ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char*
 	}
 	*(int*) buf = 1;
 	if (phaseFlag == 0) {
-		if (*(char*) decisionMsg != 0) {
+		if (*decisionMsg != 0) {
 			return 0;
 		}
 	} else if (phaseFlag == 1) {
-		unsigned char b = *(char*) decisionMsg;
+		unsigned char b = *decisionMsg;
 		if (b != 5 && b != 4) {
 			return 0;
 		}
@@ -62,9 +62,9 @@ int __cdecl ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char*
 			bits_lo = 0;
 			bits_hi = 0;
 			if (b > 0x1f) {
-				bits_hi = (int) (1U << ((b - 0x20) & 31));
+				bits_hi = (1U << ((b - 0x20) & 31));
 			} else {
-				bits_lo = (int) (1U << b);
+				bits_lo = (1U << b);
 			}
 			if (*(unsigned short*) entityRec == *(unsigned short*) (e + 0x27)) {
 				if ((g_666028 & bits_lo) != 0 || (g_66602c & bits_hi) != 0) {
@@ -76,7 +76,7 @@ int __cdecl ai_StartWohnsitzKaufen(int a1, char* entityRec, int phaseFlag, char*
 	}
 	return 0;
 found:
-	A = (int) (gm_GetSeasonTreasury(entityRec, gm_ActiveTownIndex) * g_664178);
+	A = (gm_GetSeasonTreasury(entityRec, gm_ActiveTownIndex) * g_664178);
 	r = gm_CheckPrivilege(1, (int) entityRec, (int) buf);
 	q[0] = (r == 2 || r == 4);
 	r = gm_CheckPrivilege(5, (int) entityRec, (int) buf);
@@ -95,14 +95,14 @@ found:
 			}
 		}
 	}
-	if (*(char*) decisionMsg == 0) {
+	if (*decisionMsg == 0) {
 		e = (unsigned char*) gm_StartFilteredEntitySearch(1, 6);
-		if (*(char*) decisionMsg != 0) {
+		if (*decisionMsg != 0) {
 			goto ret16;
 		}
 		while (e != 0) {
-			unsigned char b = *(unsigned char*) e;
-			if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[b].category == 2 && (*(unsigned char*) (e + 0x5a) & 2) != 0) {
+			unsigned char b = *e;
+			if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[b].category == 2 && (e[0x5a] & 2) != 0) {
 				if ((b == 4 && q[0] != 0) || (b == 5 && q[1] != 0) || (b == 6 && q[2] != 0) || (b == 7 && q[3] != 0)) {
 					t = (unsigned char*) he_StartHandlungSearch(1, 0, 0x1b);
 					if (t != 0) {
@@ -116,7 +116,7 @@ found:
 						if (A < B) {
 							goto fraction;
 						}
-						*(char*) decisionMsg = 4;
+						*decisionMsg = 4;
 						*(int*) (decisionMsg + 4) = *(int*) (e + 1);
 						*(int*) (decisionMsg + 8) = 1;
 					}
@@ -124,11 +124,11 @@ found:
 			}
 		next_ent:
 			e = (unsigned char*) gm_FindNextFilteredEntity();
-			if (*(char*) decisionMsg != 0) {
+			if (*decisionMsg != 0) {
 				return 0x10;
 			}
 		}
-		if (*(char*) decisionMsg == 0) {
+		if (*decisionMsg == 0) {
 			return 0;
 		}
 	} else {
@@ -166,7 +166,7 @@ found:
 					if (A < B) {
 						goto fraction;
 					}
-					*(char*) decisionMsg = 4;
+					*decisionMsg = 4;
 					*(int*) (decisionMsg + 4) = *(int*) (e + 1);
 					*(int*) (decisionMsg + 8) = 1;
 				}
@@ -184,10 +184,10 @@ found:
 ret16:
 	return 0x10;
 fraction:
-	r = gm_CalculateGebaeudeValue((char*) e, (int) *(signed char*) (e + 0x5c));
+	r = gm_CalculateGebaeudeValue((char*) e, *(signed char*) (e + 0x5c));
 	if ((double) (B - A) / (double) B < (double) (B - r) / (double) r * g_664158 + 0.25f) {
 		*(int*) (decisionMsg + 8) = B - A;
-		*(char*) decisionMsg = 0x12;
+		*decisionMsg = 0x12;
 		return ai_StartKreditNehmen(0x10, entityRec, phaseFlag, decisionMsg, a5);
 	}
 	return 0;

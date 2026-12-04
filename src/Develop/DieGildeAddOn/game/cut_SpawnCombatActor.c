@@ -25,7 +25,7 @@ void* __cdecl cut_SpawnCombatActor(int entityId, int dummyName)
 	EntityStruct* pool;
 	EntityStruct* scan;
 
-	src = (char*) gm_LookupEntityRecordById(entityId);
+	src = gm_LookupEntityRecordById(entityId);
 	i = 0;
 	pool = (EntityStruct*) g_9b4a40;
 	scan = pool;
@@ -46,14 +46,14 @@ found:
 	obj = *(char**) ((char*) g_9b4a40 + i * 0x21c + 0x184);
 	*(unsigned char*) (obj + 0x8d) |= 0x80;
 	ch_UpdateHeldObjectAttachment(rec);
-	gear = (char*) gm_GetEquippedCombatGear(src);
+	gear = gm_GetEquippedCombatGear(src);
 	obj = *(char**) ((char*) g_9b4a40 + i * 0x21c + 0x184);
 	*(float*) (obj + 0x1a0) =
-	    (float) ((double) *(unsigned char*) (gear + 9) * (2.0 / 7.0));
+	    ((double) *(unsigned char*) (gear + 9) * (2.0 / 7.0));
 	obj = *(char**) ((char*) g_9b4a40 + i * 0x21c + 0x184);
 	nameBuf = *(int*) (obj + 0x34);
 	sprintf((char*) nameBuf, "cmb_%i", *(int*) ((char*) g_9b4a40 + i * 0x21c + 4));
-	activeItem = (char*) gm_FindEntityActiveItem(src);
+	activeItem = gm_FindEntityActiveItem(src);
 	if (activeItem != 0) {
 		if (*(int*) (gear + 0x58) == 2) {
 			*(int*) (activeItem + 0x20) = 6;

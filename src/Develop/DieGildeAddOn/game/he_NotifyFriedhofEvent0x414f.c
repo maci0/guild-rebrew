@@ -12,7 +12,7 @@ void __cdecl he_NotifyFriedhofEvent0x414f(void* entity, void* otherEntity, int t
 {
 	char t;
 
-	t = *(char*) ((char*) entity + 2);
+	t = *((char*) entity + 2);
 	if (t == 6 || t == 7) {
 		switch (main_GetLanguage()) {
 		case 0:

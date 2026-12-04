@@ -28,13 +28,13 @@ int __cdecl ls_SaveCityStatsAndCrimeGrid(char* fp)
 	if (vfs_fwrite((void*) &gm_CityStatsBuffer, 4, 1, fp) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) &g_99f5e4, 4, 1, fp) <= 0) {
+	if (vfs_fwrite(&g_99f5e4, 4, 1, fp) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) &g_99f5e8, 4, 1, fp) <= 0) {
+	if (vfs_fwrite(&g_99f5e8, 4, 1, fp) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) &g_99f5ec, 4, 1, fp) <= 0) {
+	if (vfs_fwrite(&g_99f5ec, 4, 1, fp) <= 0) {
 		return 0;
 	}
 	if (vfs_fwrite((void*) ((int) &g_99f5ec + 0x4), 4, 1, fp) <= 0) {
@@ -52,10 +52,10 @@ int __cdecl ls_SaveCityStatsAndCrimeGrid(char* fp)
 	if (vfs_fwrite((void*) ((int) &g_99f5ec + 0x14), 4, 1, fp) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) &g_99f604, 4, 1, fp) <= 0) {
+	if (vfs_fwrite(&g_99f604, 4, 1, fp) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) &g_99ec14, 4, 1, fp) <= 0) {
+	if (vfs_fwrite(&g_99ec14, 4, 1, fp) <= 0) {
 		return 0;
 	}
 	if (vfs_fwrite((void*) &gm_LastCityPopTime, 4, 1, fp) <= 0) {
@@ -70,13 +70,13 @@ int __cdecl ls_SaveCityStatsAndCrimeGrid(char* fp)
 	if (vfs_fwrite((void*) ((int) &gm_LastCityPopTime + 0xa), 4, 1, fp) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) &gm_CityPopulation, 4, 1, fp) <= 0) {
+	if (vfs_fwrite(&gm_CityPopulation, 4, 1, fp) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) &gm_TargetCityPopulation, 4, 1, fp) <= 0) {
+	if (vfs_fwrite(&gm_TargetCityPopulation, 4, 1, fp) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) &gm_DisasterState, 4, 1, fp) <= 0) {
+	if (vfs_fwrite(&gm_DisasterState, 4, 1, fp) <= 0) {
 		return 0;
 	}
 	if (vfs_fwrite((void*) ((int) &gm_DisasterState + 0x4), 4, 1, fp) <= 0) {

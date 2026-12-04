@@ -23,7 +23,7 @@ int __cdecl ai_EvaluateLaw0x05(Ent* entity, int unused, int* out)
 	int clamped;
 	int jobCategory;
 
-	target = (int) ((3.0f - entity->mood) * 5.0f);
+	target = ((3.0f - entity->mood) * 5.0f);
 	if (target < 4) {
 		clamped = target;
 	} else {

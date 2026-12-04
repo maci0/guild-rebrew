@@ -83,7 +83,7 @@ int __cdecl d2_SelectBetriebsPruefungTarget(int unused, char* e)
 		return 0;
 	}
 	for (i = 0; i < 768; i++) {
-		if ((*(unsigned char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].selected) != 0) {
+		if ((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].selected) != 0) {
 			break;
 		}
 	}
@@ -111,9 +111,9 @@ int __cdecl d2_SelectBetriebsPruefungTarget(int unused, char* e)
 			if (d2_CurrentElementId == btn1) {
 				memset(&pkt, 0, sizeof(pkt));
 				pkt.type = 0x64;
-				pkt.x8 = (*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id);
+				pkt.x8 = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id);
 				pkt.xc = *(int*) (d2_VisitedBuilding + 1);
-				pkt.name = (*(pos14_7f4c00*)&gm_GameTime);
+				pkt.name = (*&gm_GameTime);
 				pkt.x36 = 1;
 				pkt.x5c = *(int*) (e + 1);
 				pkt.x60 = *(int*) (d2_VisitedBuilding + 1);

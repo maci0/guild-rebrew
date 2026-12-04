@@ -77,7 +77,7 @@ found:
 					(*(int*) &a0)++;
 					s = sb_FindVoiceBySample(*(char**) (bank + 0x138) + i * 0x40, (int*) &a0);
 				}
-				if (*(char*) (*(char**) (bank + 0x138) + i * 0x40 + 0x36) == 1) {
+				if (*(*(char**) (bank + 0x138) + i * 0x40 + 0x36) == 1) {
 					MemUsed += -12 - *(int*) (*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38) + 4);
 				} else {
 					MemUsed += -12 - *(int*) (*(char**) (*(char**) (bank + 0x138) + i * 0x40 + 0x38) + 8);

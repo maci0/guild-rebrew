@@ -18,6 +18,6 @@ int __cdecl ai_RunRaumKaufen(int unused, char* it, char* x)
 	if (it[0] != 2) {
 		return 0;
 	}
-	cm_SendSellObjekt(*(int*) (t + 1), -1, *(int*) (it + 4), *(int*) (it + 8), gm_ActiveTownIndex, (int) gm_GetSeasonPrice(*(int*) (it + 4), gm_ActiveTownIndex));
+	cm_SendSellObjekt(*(int*) (t + 1), -1, *(int*) (it + 4), *(int*) (it + 8), gm_ActiveTownIndex, gm_GetSeasonPrice(*(int*) (it + 4), gm_ActiveTownIndex));
 	return 0xe;
 }

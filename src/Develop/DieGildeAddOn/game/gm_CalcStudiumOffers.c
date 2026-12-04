@@ -41,7 +41,7 @@ void __cdecl gm_CalcStudiumOffers(unsigned short* e, Share* out)
 	table[2][1] = 0;
 	table[2][2] = 4;
 	table[2][3] = 1;
-	total = (int) (gm_CalcPersonWealth(*e) * 0.025f);
+	total = (gm_CalcPersonWealth(*e) * 0.025f);
 	max = 0;
 	for (i = 0; i < 3; i++) {
 		dist[i] = gm_GetTileDistance(((Player*)gm_TownTable)[0].x, ((Player*)gm_TownTable)[0].y, ((Player*)gm_TownTable)[i + 1].x, ((Player*)gm_TownTable)[i + 1].y);
@@ -54,6 +54,6 @@ void __cdecl gm_CalcStudiumOffers(unsigned short* e, Share* out)
 	inv = 1.0f / max;
 	for (i = 0; i < 3; i++) {
 		dist[i] = inv * dist[i];
-		out[i].amount = (int) (total * dist[i]);
+		out[i].amount = (total * dist[i]);
 	}
 }

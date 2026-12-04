@@ -22,9 +22,9 @@ void __cdecl lc_PlayerInJail(void)
 	char* d;
 
 	for (p = he_StartHandlungSearch(1, 0, 0x3d); p != 0; p = he_fn_Handlung()) {
-		if (*(int*) (p + 0xac) == ((ENTITY_RECORD_VIEW *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id) {
+		if (*(int*) (p + 0xac) == (&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id) {
 			for (e = gm_StartFilteredEntitySearch(1, 5, 4); e != 0; e = gm_FindNextFilteredEntity()) {
-				if (*(int*) (e + 0x65) == ((ENTITY_RECORD_VIEW *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id) {
+				if (*(int*) (e + 0x65) == (&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id) {
 					d = gm_QueryEntities(*(int*) (e + 0x5d), 1, 0, 0x65);
 					if (d != 0 && sv_SelectedBuilding != d) {
 						d2_EnterBuildingObjekt(e, *(int*) (d + 2), "");

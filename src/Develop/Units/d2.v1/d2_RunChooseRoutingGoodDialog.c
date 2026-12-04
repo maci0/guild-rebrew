@@ -70,17 +70,17 @@ int __cdecl d2_RunChooseRoutingGoodDialog(int ctx, D2_ROUTE_NODE* list)
 			d2_CurrentWindowId);
 		entries[i] = entry;
 
-		*(int*) ((char*) ((char*)&((D2_CONTROL_TL*)d2_Controls)[entry]) + 0x5c) = 1;
-		*(int*) ((char*) ((char*)&((D2_CONTROL_TL*)d2_Controls)[entry]) + 0x1d0) = 3;
-		*(int*) ((char*) ((char*)&((D2_CONTROL_TL*)d2_Controls)[entry]) + 0x1e4) = 0x525;
+		*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[entry]) + 0x5c) = 1;
+		*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[entry]) + 0x1d0) = 3;
+		*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[entry]) + 0x1e4) = 0x525;
 	}
 	values[i] = 0;
 	entry = d2_AddElementToWindow((i % 4) * 0x40 + 7, (i / 4) * 0x40 + 7, 0x527,
 		d2_CurrentWindowId);
 	entries[i] = entry;
 
-	*(int*) ((char*) ((char*)&((D2_CONTROL_TL*)d2_Controls)[entry]) + 0x5c) = 1;
-	*(int*) ((char*) ((char*)&((D2_CONTROL_TL*)d2_Controls)[entry]) + 0x1d0) = 3;
+	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[entry]) + 0x5c) = 1;
+	*(int*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[entry]) + 0x1d0) = 3;
 
 	while (main_RunFrameLoop((int) d2_RunChooseRoutingGoodDialog, 0x657c7) != 0) {
 

@@ -21,12 +21,12 @@ D3SM* __cdecl d3sm_Create(int src, int n, int flag)
 
 	sm = 0;
 	if (n != 0) {
-		sm = (D3SM*) m_alloc(sizeof(D3SM), "d3_sm:Create");
+		sm = m_alloc(sizeof(D3SM), "d3_sm:Create");
 		sm->flag = flag;
 		sm->size = abs(n);
-		sm->height = (char*) m_alloc(sm->size * sm->size, "d3_sm:CreateHeight");
+		sm->height = m_alloc(sm->size * sm->size, "d3_sm:CreateHeight");
 		if (n > 0) {
-			sm->entries = (char*) m_alloc(sm->size * sm->size * 28, "d3_sm:CreateEntries");
+			sm->entries = m_alloc(sm->size * sm->size * 28, "d3_sm:CreateEntries");
 		} else {
 			sm->entries = 0;
 		}

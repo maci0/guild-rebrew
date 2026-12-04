@@ -99,12 +99,12 @@ void __cdecl d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int win)
 	d2_DrawLine(0x2d, h - 0x13, w - 0x3b, h - 0x13, 0x10, 0x10, 0x10);
 	y = (float) h - g_66293c;
 	for (i = 0; i < 4; i++) {
-		n = (int) ((float) i * g_6628bc * y + g_662924);
+		n = ((float) i * g_6628bc * y + g_662924);
 		d2_DrawLine(0x28, n, 0x2d, n, 0x10, 0x10, 0x10);
 	}
 	for (i = 0, n = 0x64; n > 0; i++, n -= 0x19) {
 		io_FormatTextBuffer(loc.buf, CHART_PERCENT, n);
-		id = d2_EqualizeWindowButtonWidths(3, (int) ((float) i * g_6628bc * y + 5.0f), loc.buf, d2_CurrentWindowId);
+		id = d2_EqualizeWindowButtonWidths(3, ((float) i * g_6628bc * y + 5.0f), loc.buf, d2_CurrentWindowId);
 		CHART_WIDTH = 0x23;
 		CHART_VALUE = 1;
 	}

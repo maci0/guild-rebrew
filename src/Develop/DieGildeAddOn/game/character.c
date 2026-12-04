@@ -138,7 +138,7 @@ int __cdecl ch_ClearActionQueue(void* character)
 
 	e = *(void**) ((char*) character + 0x128);
 	while (e != 0) {
-		if (*(char*) ((char*) e + 9) == 0x2d && *(int*) ((char*) e + 0xf4) != 0) {
+		if (*((char*) e + 9) == 0x2d && *(int*) ((char*) e + 0xf4) != 0) {
 			m_FreeTracked((void*) *(int*) ((char*) e + 0xf4));
 			*(int*) ((char*) e + 0xf4) = 0;
 		}
@@ -184,7 +184,7 @@ char* __cdecl ch_InsertAction(char* object, char* position, int kind, ...)
     }
     *(int*) action = ch_ActionDefinitions[kind].handler;
     *(char**) (action + 0x14) = object;
-    action[9] = (char) kind;
+    action[9] = kind;
     *(int*) (action + 0xc) = 0;
     va_start(arguments, kind);
     for (i = 0; i < ch_ActionDefinitions[(unsigned char) action[9]].param; i++) {
@@ -242,7 +242,7 @@ int __cdecl ch_PlaceOnGround(void* object, int force)
 	float height;
 	float pos[4];
 
-	obj = (char*) object;
+	obj = object;
 	map = d3sm_GetObjectSuperMap(obj);
 	node = *(char**) (obj + 0x34);
 	result = 0;
@@ -288,10 +288,10 @@ int __cdecl ch_ExecuteAction(char* e)
 		if (t->abschluss != 0) {
 			s = *(char**) (e + 0x70);
 			if (s != 0 && *(int*) (e + 0x80) == 0 &&
-			    (int) *(char*) (e + 0x85) != *(unsigned char*) (s + 0x6c) &&
+			    (int) e[0x85] != *(unsigned char*) (s + 0x6c) &&
 			    *(int*) s >= (int) t->stufe) {
 				t->abschluss(t);
-				*(char*) (e + 0x85) = *(char*) (*(char**) (e + 0x70) + 0x6c);
+				e[0x85] = *(*(char**) (e + 0x70) + 0x6c);
 			}
 		}
 	}

@@ -161,11 +161,11 @@ int __cdecl d2_SyncProduktionSlotGrid(int ctx, char* panel)
         v10 *= 0x38;
         v2 = *v5;
         *(unsigned int*) (v10 + 0x778dcc) = 0;
-        *(unsigned int*) (v10 + ADDR_778DA0) = (unsigned int) v2;
+        *(unsigned int*) (v10 + ADDR_778DA0) = v2;
         *(unsigned int*) (v10 + 0x778dd0) = 0;
         *(unsigned int*) (v10 + 0x778dd4) = 0;
     next_match:
-        v5 = (unsigned short*) gm_NextEntityQueryMatch();
+        v5 = gm_NextEntityQueryMatch();
     }
 
     v13 = (unsigned int*) 0x778dd0;

@@ -41,8 +41,8 @@ int __cdecl cm_ExFreeEntity(void* e, char* flag)
 	void* existing;
 	void* stat; unsigned short id;
 
-	id = (unsigned short) cm_ResolveSpecialEntityId((int) e, (int) *(unsigned short*) ((char*) e + 0x10)); *(unsigned short*) ((char*) e + 0x10) = id;
-	if (!gm_ResolveEntityById(&e, &existing, &stat, (int) id))
+	id = cm_ResolveSpecialEntityId((int) e, *(unsigned short*) ((char*) e + 0x10)); *(unsigned short*) ((char*) e + 0x10) = id;
+	if (!gm_ResolveEntityById(&e, &existing, &stat, id))
 		return 1;
 	if (e != 0) {
 		if (gm_FreeGebaeude(e))
@@ -51,7 +51,7 @@ int __cdecl cm_ExFreeEntity(void* e, char* flag)
 	else {
 		if (existing != 0)
 			return 1;
-		gm_KillSpieler((int) *(unsigned short*) stat, 1);
+		gm_KillSpieler(*(unsigned short*) stat, 1);
 	}
 	if (flag != 0)
 		*flag = 1;

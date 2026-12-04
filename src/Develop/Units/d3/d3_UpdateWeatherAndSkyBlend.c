@@ -78,23 +78,23 @@ void __cdecl d3_UpdateWeatherAndSkyBlend(void)
 	if (g_6b89c0 == 0) {
 		return;
 	}
-	f = (float) (sqrt(f1 * f1 + f2 * f2) * (lim + 0x96) * 0.125);
+	f = (sqrt(f1 * f1 + f2 * f2) * (lim + 0x96) * 0.125);
 
 	if (g_7e4544[0x2a] == 0) {
 		if (lim < 0x32) {
-			i = (int) (unsigned int) gm_RandomMod(4);
+			i = (unsigned int) gm_RandomMod(4);
 			if (strcmpi(*(char**) (g_7e4544 + 0x1c), (char*) (ADDR_6A2600 + i * 0x4c)) == 0) {
 				i++;
 			}
 			name = (char*) (ADDR_6A2600 + i * 0x4c);
 		} else if (lim < 0x96) {
-			i = (int) (unsigned int) gm_RandomMod(3);
+			i = (unsigned int) gm_RandomMod(3);
 			if (strcmpi(*(char**) (g_7e4544 + 0x1c), (char*) (ADDR_6A2730 + i * 0x4c)) == 0) {
 				i++;
 			}
 			name = (char*) (ADDR_6A2730 + i * 0x4c);
 		} else {
-			i = (int) (unsigned int) gm_RandomMod(2);
+			i = (unsigned int) gm_RandomMod(2);
 			if (strcmpi(*(char**) (g_7e4544 + 0x1c), (char*) (ADDR_6A2818 + i * 0x4c)) == 0) {
 				i++;
 			}
@@ -108,19 +108,19 @@ void __cdecl d3_UpdateWeatherAndSkyBlend(void)
 	}
 	if (g_7e4544[0x2a] == 0xff) {
 		if (lim < 0x32) {
-			i = (int) (unsigned int) gm_RandomMod(4);
+			i = (unsigned int) gm_RandomMod(4);
 			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) (ADDR_6A2600 + i * 0x4c)) == 0) {
 				i++;
 			}
 			name = (char*) (ADDR_6A2600 + i * 0x4c);
 		} else if (lim < 0x96) {
-			i = (int) (unsigned int) gm_RandomMod(3);
+			i = (unsigned int) gm_RandomMod(3);
 			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) (ADDR_6A2730 + i * 0x4c)) == 0) {
 				i++;
 			}
 			name = (char*) (ADDR_6A2730 + i * 0x4c);
 		} else {
-			i = (int) (unsigned int) gm_RandomMod(2);
+			i = (unsigned int) gm_RandomMod(2);
 			if (strcmpi(*(char**) (d3_SkyLayers + 0x1c), (char*) (ADDR_6A2818 + i * 0x4c)) == 0) {
 				i++;
 			}
@@ -132,12 +132,12 @@ void __cdecl d3_UpdateWeatherAndSkyBlend(void)
 		((int*) d3_SkyLayers)[5] = *(int*) (name + 0x48);
 		d3_SetSkyLayerTransition((void*) g_6b89c0, g_7e4544, 0, 1500.0f);
 	}
-	d3_SetSkyLayerScrollSpeed((void*) g_6b89c0, d3_SkyLayers, (float) (f * 0.75));
+	d3_SetSkyLayerScrollSpeed((void*) g_6b89c0, d3_SkyLayers, (f * 0.75));
 	d3_SetSkyLayerScrollSpeed((void*) g_6b89c0, g_7e4544, f);
 	if (lim == 0) {
 		d3_SetSkyLayerTransition((void*) g_6b89c0, g_7e4548, 0, 2500.0f);
 	} else {
-		d3_SetSkyLayerTransition((void*) g_6b89c0, g_7e4548, (unsigned char) ((lim << 6) / 1000 + 0x60), 1000.0f);
+		d3_SetSkyLayerTransition((void*) g_6b89c0, g_7e4548, ((lim << 6) / 1000 + 0x60), 1000.0f);
 	}
-	d3_SetSkyLayerScrollSpeed((void*) g_6b89c0, g_7e4548, (float) (f * 1.5));
+	d3_SetSkyLayerScrollSpeed((void*) g_6b89c0, g_7e4548, (f * 1.5));
 }

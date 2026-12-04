@@ -32,7 +32,7 @@ char __cdecl cut_RunPendingCutscenes(int idx)
 		p = cut_FindLowestIdFlaggedCutscene();
 	}
 	cm_BeginPacketFieldDelta(gm_EntityIdField + idx * 0x21c - 4, *(int*) (gm_EntityIdField + idx * 0x21c));
-	cm_AppendCommandSyncField(4, 1, (short) (gm_EntityIdField + idx * 0x21c + 0x208 - cm_PacketDeltaBase), &saved);
+	cm_AppendCommandSyncField(4, 1, (gm_EntityIdField + idx * 0x21c + 0x208 - cm_PacketDeltaBase), &saved);
 	cm_SendSetAttribute();
 	return ok;
 }

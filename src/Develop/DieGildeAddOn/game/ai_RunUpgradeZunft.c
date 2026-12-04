@@ -55,7 +55,7 @@ int __cdecl ai_RunUpgradeZunft(char* a1, char* a2, char* a3)
 		*(short*) (msg + 0x34) = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (a2 + 0xc);
 		cm_SendLogAction(g_67eb84);
-		cm_RequestMoveCredits(-1, *(int*) (resolved + 2), (*(char*)&gm_ActiveTownIndex), (int) (gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f));
+		cm_RequestMoveCredits(-1, *(int*) (resolved + 2), (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f));
 		cm_SendCopyEntityData(msg);
 		cm_SendTraceEnd(g_67eb84);
 		return 0x39;

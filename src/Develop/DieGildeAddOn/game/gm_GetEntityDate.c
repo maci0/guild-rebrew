@@ -43,7 +43,7 @@ void __cdecl gm_GetEntityDate(char* entity, PACKED_TIME509050* out)
 	time.a = year;
 	gm_PackGameTime(&time.a, (char*) &packed);
 	seed = *(unsigned int*) (entity + 0x30) ^ packed.year;
-	packed.month = (unsigned char) (((seed >> 3) % 13 + year % 11) % 12 + 1);
-	packed.day = (unsigned char) ((seed >> 5) % 28 + 1);
+	packed.month = (((seed >> 3) % 13 + year % 11) % 12 + 1);
+	packed.day = ((seed >> 5) % 28 + 1);
 	*out = packed;
 }

@@ -200,7 +200,7 @@ void __cdecl cut_MainDuell(char* a0)
     io_AppendText((char*) (0x10dd));
     cut_WaitTicks(4);
     io_AppendText((char*) (0x6811b0));
-    d3snd_PlaySoundEffect(-7, 0, (int) 0x68cd18, -1);
+    d3snd_PlaySoundEffect(-7, 0, 0x68cd18, -1);
 
     cut_RunTurnRound((unsigned int*) a0, 0);
     e = (char*) gm_FindPlayerById(sB.idx);
@@ -215,7 +215,7 @@ void __cdecl cut_MainDuell(char* a0)
         d2_SetForm(g_68bfc0, 0);
         io_AppendText((char*) (t + 0x10df));
         io_AppendText((char*) (0x68b300));
-        d3snd_PlaySoundEffect(sel0, bank, (int) 0x68cce4, t);
+        d3snd_PlaySoundEffect(sel0, bank, 0x68cce4, t);
         p = ch_CreateQueuedAction((char*) sB.entity, 0x4dff50, 6, 0x2e, 1);
         *(int*) (p + 0x180) = (int) &sB;
         *(int*) (p + 0x17c) = (int) &sA;
@@ -234,7 +234,7 @@ void __cdecl cut_MainDuell(char* a0)
         t = gm_NextCyclicShuffledIndex(6);
         d2_SetForm(g_68bfc0, 0);
         io_AppendText((char*) (t + 0x10df));
-        d3snd_PlaySoundEffect(sel0, bank, (int) 0x68cce4, t);
+        d3snd_PlaySoundEffect(sel0, bank, 0x68cce4, t);
         p = ch_CreateQueuedAction((char*) sA.entity, 0x4dff50, 6, 0x2e, 1);
         *(int*) (p + 0x180) = (int) &sA;
         *(int*) (p + 0x17c) = (int) &sB;
@@ -265,7 +265,7 @@ void __cdecl cut_MainDuell(char* a0)
             t = cut_RandMod(9);
             d2_SetForm(g_68bfc0, 0);
             io_AppendText((char*) (t + 0x1113));
-            d3snd_PlaySoundEffect(-5, 0, (int) 0x68ccac, t);
+            d3snd_PlaySoundEffect(-5, 0, 0x68ccac, t);
             cut_WaitTicks(5);
         }
         d2_SetForm(g_68bfc0, 0);
@@ -295,8 +295,8 @@ void __cdecl cut_MainDuell(char* a0)
     if (keepA == 0) {
         if (g_772f58 != 0) {
             io_AppendText((char*) (0x111e), sB.id & 0xffff);
-            gm_ApplyEntityHealthDelta(sB.id, (int) ((g_772f58 & 0xff) * 5.0));
-            sB.acc = (int) ((g_772f58 & 0xff) * 5.0 + sB.acc);
+            gm_ApplyEntityHealthDelta(sB.id, ((g_772f58 & 0xff) * 5.0));
+            sB.acc = ((g_772f58 & 0xff) * 5.0 + sB.acc);
         } else {
             io_AppendText((char*) (0x111f), sB.id & 0xffff, sB.id & 0xffff);
         }
@@ -313,8 +313,8 @@ void __cdecl cut_MainDuell(char* a0)
     if (keepB == 0) {
         if (g_772f59 != 0) {
             io_AppendText((char*) (0x111e), sA.id & 0xffff);
-            gm_ApplyEntityHealthDelta(sA.id, (int) ((g_772f59 & 0xff) * 5.0));
-            sA.acc = (int) ((g_772f59 & 0xff) * 5.0 + sA.acc);
+            gm_ApplyEntityHealthDelta(sA.id, ((g_772f59 & 0xff) * 5.0));
+            sA.acc = ((g_772f59 & 0xff) * 5.0 + sA.acc);
         } else {
             io_AppendText((char*) (0x111f), sA.id & 0xffff, sA.id & 0xffff);
         }

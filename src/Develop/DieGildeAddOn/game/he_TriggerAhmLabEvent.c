@@ -83,7 +83,7 @@ void __cdecl he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode
 
 				one = 1;
 				amount = (gm_RandomMod(4) & 0xffff) + 3;
-				cm_BeginPacketFieldDelta((char*) found[index], *(int*) ((char*) found[index] + 2));
+				cm_BeginPacketFieldDelta(found[index], *(int*) ((char*) found[index] + 2));
 				cm_AppendPacketFieldDelta(4, 1, 0x1c, &one);
 				cm_AppendPacketFieldDelta(4, 1, 0x20, &amount);
 				cm_RequestChangeAttribute();
@@ -96,13 +96,13 @@ void __cdecl he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode
 		break;
 	case 2:
 		if (((char)(((BUILDING_PROTOTYPE*)record)->level)) == 3) {
-			byte = (char) (0xfc - gm_RandomMod(3));
+			byte = (0xfc - gm_RandomMod(3));
 		}
 		else if (((char)(((BUILDING_PROTOTYPE*)record)->level)) == 2) {
-			byte = (char) (0xfa - gm_RandomMod(3));
+			byte = (0xfa - gm_RandomMod(3));
 		}
 		else {
-			byte = (char) (0xf8 - gm_RandomMod(3));
+			byte = (0xf8 - gm_RandomMod(3));
 		}
 		cm_BeginPacketFieldDelta(object, *(int*) (object + 1));
 		cm_AppendPacketFieldValue(1, 1, 0x5c, &byte);
@@ -135,5 +135,5 @@ void __cdecl he_TriggerAhmLabEvent(int city, char* owner, char* object, int mode
 	default:
 		return;
 	}
-	*(int*) ((char*) owner + 0xac) = selected;
+	*(int*) (owner + 0xac) = selected;
 }

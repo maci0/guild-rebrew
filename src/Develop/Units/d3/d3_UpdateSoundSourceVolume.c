@@ -24,16 +24,16 @@ void __cdecl d3_UpdateSoundSourceVolume(SOUND_SOURCE* source)
         return;
     }
     d3_TransformPoint(source->objekt, source->objekt + 0x4c, position);
-    x = position[0] - *(float*)((char*)d3_ActiveCamera + 0x4c);
-    y = position[1] - *(float*)((char*)d3_ActiveCamera + 0x50);
-    z = position[2] - *(float*)((char*)d3_ActiveCamera + 0x54);
-    distance = (float)sqrt(z * z + y * y + x * x);
-    distance = (float)(distance * 0.025400050800101603);
+    x = position[0] - *(float*)(d3_ActiveCamera + 0x4c);
+    y = position[1] - *(float*)(d3_ActiveCamera + 0x50);
+    z = position[2] - *(float*)(d3_ActiveCamera + 0x54);
+    distance = sqrt(z * z + y * y + x * x);
+    distance = (distance * 0.025400050800101603);
     remaining = source->range - distance;
     if (remaining > 0.0f) {
-        linearVolume = (int)(remaining / source->range * source->volume);
-        curvedVolume = (int)(source->volume - distance * distance * source->volume / (source->range * source->range));
-        volume = (int)(((linearVolume > 0 ? linearVolume : 0) + curvedVolume) * 0.5f);
+        linearVolume = (remaining / source->range * source->volume);
+        curvedVolume = (source->volume - distance * distance * source->volume / (source->range * source->range));
+        volume = (((linearVolume > 0 ? linearVolume : 0) + curvedVolume) * 0.5f);
     } else {
         volume = 0;
     }

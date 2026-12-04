@@ -86,7 +86,7 @@ void* __cdecl d3_BuildShadowPatchFromMap(void* vb, void* ib, GOLDTL_TileMap* map
 		goto cleanup;
 	}
 
-	fs = (float) step;
+	fs = step;
 	height_scale = map->height_scale;
 	sx = fs * map->cell_x;
 	sz = fs * map->cell_z;
@@ -132,21 +132,21 @@ void* __cdecl d3_BuildShadowPatchFromMap(void* vb, void* ib, GOLDTL_TileMap* map
 			row0 = row * (w + 1);
 			row1 = (row + 1) * (w + 1);
 			do {
-				idx = (unsigned short*) idxs;
+				idx = idxs;
 				if (tile[x] & 0x80) {
-					idx[0] = (unsigned short) (x + row0);
-					idx[1] = (unsigned short) (x + row0 + 1);
-					idx[2] = (unsigned short) (x + row1);
-					idx[3] = (unsigned short) (x + row1);
-					idx[4] = (unsigned short) (x + row0 + 1);
-					idx[5] = (unsigned short) (x + row1 + 1);
+					idx[0] = (x + row0);
+					idx[1] = (x + row0 + 1);
+					idx[2] = (x + row1);
+					idx[3] = (x + row1);
+					idx[4] = (x + row0 + 1);
+					idx[5] = (x + row1 + 1);
 				} else {
-					idx[0] = (unsigned short) (x + row1);
-					idx[1] = (unsigned short) (x + row0);
-					idx[2] = (unsigned short) (x + row1 + 1);
-					idx[3] = (unsigned short) (x + row1 + 1);
-					idx[4] = (unsigned short) (x + row0);
-					idx[5] = (unsigned short) (x + row0 + 1);
+					idx[0] = (x + row1);
+					idx[1] = (x + row0);
+					idx[2] = (x + row1 + 1);
+					idx[3] = (x + row1 + 1);
+					idx[4] = (x + row0);
+					idx[5] = (x + row0 + 1);
 				}
 				idxs = (char*) idxs + 0xc;
 				x++;

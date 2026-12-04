@@ -48,7 +48,7 @@ int __cdecl ai_RunBetriebBauen(char* actor, char* building_spec, char* target_ar
 		*(short*) (msg + 0x34) = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (target_arg + 4);
 		cm_SendLogAction(g_67e968);
-		cm_RequestMoveCredits(-1, *(int*) (actor + 4), (*(char*)&gm_ActiveTownIndex), (int) (gm_GetTypeProductValue(*(int*) (building_spec + 4)) * 0.3f));
+		cm_RequestMoveCredits(-1, *(int*) (actor + 4), (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (building_spec + 4)) * 0.3f));
 		cm_SendCopyEntityData(msg);
 		cm_SendTraceEnd(g_67e968);
 		return 0x13;

@@ -27,7 +27,7 @@ void __cdecl io_PollKeyboardInput(void)
 	one = 1;
 	do {
 		dev = *(int*) 0x14673cc;
-		n = (unsigned int) one;
+		n = one;
 		hr = ((int (__stdcall*) (int, int, DevData16*, unsigned int*, int)) (*(int**) dev)[0x28 / 4])
 			(dev, 0x10, &ev, &n, 0);
 		if (hr < 0) {
@@ -39,13 +39,13 @@ void __cdecl io_PollKeyboardInput(void)
 		if (ev.data & 0x80) {
 			if (*(int*) 0x6310c0 == 0) {
 				ofs = ev.ofs;
-				*(unsigned char*) 0x1468410 = (unsigned char) ofs;
-				*(unsigned char*) (0x14681c0 + (unsigned char) ofs) = (unsigned char) one;
+				*(unsigned char*) 0x1468410 = ofs;
+				*(unsigned char*) (0x14681c0 + (unsigned char) ofs) = one;
 			}
 		} else if (*(int*) 0x6310c0 == 0) {
 			ofs = ev.ofs;
 			*(unsigned char*) (0x14681c0 + ofs) = 0;
-			*(unsigned char*) (0x1468420 + ofs) = (unsigned char) one;
+			*(unsigned char*) (0x1468420 + ofs) = one;
 		}
 	} while (hr >= 0);
 	cur = *(unsigned char*) 0x1468410;
@@ -110,7 +110,7 @@ void __cdecl io_PollKeyboardInput(void)
 	one = 1;
 	do {
 		dev = io_KeyboardDevice;
-		n = (unsigned int) one;
+		n = one;
 		hr = dev->vtbl->GetDeviceData(dev, 0x14, (LPDIDEVICEOBJECTDATA) &ev, (LPDWORD) &n, 0);
 		if (hr < 0) {
 			break;
@@ -121,16 +121,16 @@ void __cdecl io_PollKeyboardInput(void)
 		if (ev.data & 0x80) {
 			if (*(int*) 0x6b5c90 == 0) {
 				ofs = ev.ofs;
-				io_LastKeyScancode = (char) ofs;
-				((unsigned char*) 0x14cf700)[(unsigned char) ofs] = (unsigned char) one;
+				io_LastKeyScancode = ofs;
+				((unsigned char*) 0x14cf700)[(unsigned char) ofs] = one;
 			}
 		} else if (*(int*) 0x6b5c90 == 0) {
 			ofs = ev.ofs;
 			((unsigned char*) 0x14cf700)[ofs] = 0;
-			((unsigned char*) 0x14cf960)[ofs] = (unsigned char) one;
+			((unsigned char*) 0x14cf960)[ofs] = one;
 		}
 	} while (hr >= 0);
-	cur = (unsigned char) io_LastKeyScancode;
+	cur = io_LastKeyScancode;
 	if (cur != 0) {
 		key = cur;
 		stamp = tb_TimerTicks;

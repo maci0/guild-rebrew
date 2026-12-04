@@ -93,8 +93,8 @@ int __cdecl d2_RunStudiumOfferDialog(int unused, unsigned short* p)
 	d2_SetForm(dlg, 2);
 	for (i = 0; i < 3; i++) {
 		ids[i] = d2_AddElementToWindow(0x14, i * 0x5a + 10, 0x4c6, d2_CurrentWindowId);
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[ids[i]].value_05c) = 1;
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[ids[i]].flags_1d0) = 3;
+		(*&((D2_CONTROL_TL*)d2_Controls)[ids[i]].value_05c) = 1;
+		(*&((D2_CONTROL_TL*)d2_Controls)[ids[i]].flags_1d0) = 3;
 		io_FormatTextBuffer(text, s_679060, ((Player*)gm_TownTable)[i + 1].name);
 		d2_ShowTxt(0xbe, i * 0x5a + 10, text, d2_CurrentWindowId);
 		io_FormatTextBuffer(text, s_679060, shares[i].kind + 0x16b7);
@@ -124,8 +124,8 @@ int __cdecl d2_RunStudiumOfferDialog(int unused, unsigned short* p)
 						m.f8 = *(int*) (p + 2);
 						m.fc = -1;
 						m.f58 = ((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
-						m.b64 = (char) shares[i].kind;
-						m.b65 = (char) shares[i].goal;
+						m.b64 = shares[i].kind;
+						m.b65 = shares[i].goal;
 						m.f60 = shares[i].amount;
 						cm_SendCopyEntityData(&m);
 						cm_RequestChangeBits(*(int*) (p + 2), 0x1c8, 4, 0x10000, 0);

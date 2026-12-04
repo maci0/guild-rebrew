@@ -149,7 +149,7 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 			RegisterStatusText(data.namebuf, data.langName, 0);
 		}
 	}
-	city = (char*) data.cities[4];
+	city = data.cities[4];
 	sel = city;
 	if (city != 0) {
 		pos[0] = *(float*) (city + 0x4c);
@@ -160,8 +160,8 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 		dir[1] = 0.0f;
 		dir[2] = 0.0f;
 		obj = d3_CreateSceneModelObject(0, pos, dir, (char*) 0x6a40a0);
-		*(char*) (obj + 0x215) = *(char*) (obj + 0x215) | 1;
-		*(char*) (obj + 0x216) = (*(char*) (obj + 0x216) & 0xfd) | 1;
+		obj[0x215] = obj[0x215] | 1;
+		obj[0x216] = (obj[0x216] & 0xfd) | 1;
 		d3_ApplyObjectAnimation(obj, (char*) 0x6a4080, 1);
 	}
 	d3_SetObjectVisible(city, 0);
@@ -173,7 +173,7 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 	d2_PositionFormWindows(win1, 1);
 	d2_SetForm(win1, 0);
 	io_AppendText((char*) (0x1abb));
-	d3_SetViewport((float) g_1040494, (float) d2_ScreenHeight, 0.0f, 0.0f, d3_ViewportZNear, d3_ViewportZFar, d3_ProjectionDist, g_1040494, d2_ScreenHeight);
+	d3_SetViewport(g_1040494, d2_ScreenHeight, 0.0f, 0.0f, d3_ViewportZNear, d3_ViewportZFar, d3_ProjectionDist, g_1040494, d2_ScreenHeight);
 	win2 = d2_LoadForm(0, 0, (char*) 0x6a4194);
 	d2_CenterForm(win2, 3);
 	d2_PositionFormWindows(win2, 1);
@@ -183,7 +183,7 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 	info_id = tmp_ids[1];
 	while (main_RunFrameLoop((void*) d2_RunChooseCityDialog, 0x10d6) != 0) {
 		sv_ClickedObjekt = 0;
-		image = d3_FindSceneObjectAtScreenPoint((float) io_ActiveCursorX, (float) io_ActiveCursorY, 0x60, 1);
+		image = d3_FindSceneObjectAtScreenPoint(io_ActiveCursorX, io_ActiveCursorY, 0x60, 1);
 		d2_HoveredSceneObject = image;
 		if (g_14ce8cc != 0) {
 			sv_ClickedObjekt = image;

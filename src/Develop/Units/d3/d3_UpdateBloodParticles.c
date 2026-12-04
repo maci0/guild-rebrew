@@ -62,24 +62,23 @@ void __cdecl d3_UpdateBloodParticles(PARTICLE_CTX *ctx, int arg)
         ctx->items[i].x38 = ctx->items[i].x10 + ctx->items[i].x00;
         ctx->items[i].x3c = ctx->items[i].x14 + ctx->items[i].x04;
         ctx->items[i].x40 = ctx->items[i].x18 + ctx->items[i].x08;
-        ctx->items[i].x48 = (float)(f + f + ctx->items[i].x48);
-        ctx->items[i].x04 = (float)(ctx->items[i].x04 - f);
+        ctx->items[i].x48 = (f + f + ctx->items[i].x48);
+        ctx->items[i].x04 = (ctx->items[i].x04 - f);
         if (ctx->items[i].x3c < 0.0)
         {
             ctx->items[i].x38 = 0.0f;
             ctx->items[i].x3c = 100.0f;
             ctx->items[i].x40 = 0.0f;
-            ctx->items[i].x00 = (float)(rand() * 3.051851e-05f * 0.2 - 0.1);
-            ctx->items[i].x04 = (float)(0.1 - (rand() * 3.051851e-05f + 1.0) * 0.2);
-            ctx->items[i].x08 = (float)(-0.5 - ctx->items[i].x04);
+            ctx->items[i].x00 = (rand() * 3.051851e-05f * 0.2 - 0.1);
+            ctx->items[i].x04 = (0.1 - (rand() * 3.051851e-05f + 1.0) * 0.2);
+            ctx->items[i].x08 = (-0.5 - ctx->items[i].x04);
             ctx->items[i].x30 = arg;
             ctx->items[i].x48 = *(float *)&ctx->xE4;
         }
         ctx->items[i].x10 = ctx->items[i].x38;
         ctx->items[i].x14 = ctx->items[i].x3c;
         ctx->items[i].x18 = ctx->items[i].x40;
-        ctx->items[i].x4f = (unsigned char)
-            (0.0 > ctx->items[i].x3c * 1.5 - 20.0
+        ctx->items[i].x4f = (0.0 > ctx->items[i].x3c * 1.5 - 20.0
              ? 0.0 : ctx->items[i].x3c * 1.5 - 20.0);
 
     }

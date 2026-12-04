@@ -11,7 +11,7 @@ void __cdecl he_NotifyContractDefault(void* recipient, int entryName)
 {
 	char t;
 
-	t = *(char*) ((char*) recipient + 2);
+	t = *((char*) recipient + 2);
 	if (t == 6 || t == 7) {
 		io_FormatTextBuffer(io_MessageFormatBuf, 0x4154, entryName);
 		he_PostEntityMessage(*(int*) ((char*) recipient + 4), -1, io_MessageFormatBuf, 0, 0x5fc, str_empty);

@@ -14,9 +14,9 @@ void __cdecl he_NotifyAblassPurchase(void* entity, void* recipient, int church, 
 	char t;
 	int tag;
 
-	t = *(char*) ((char*) recipient + 2);
+	t = *((char*) recipient + 2);
 	if (t == 6 || t == 7) {
-		if (*(char*) ((char*) recipient + 0xc) == 0) {
+		if (*((char*) recipient + 0xc) == 0) {
 			tag = 0x20b7;
 		} else {
 			tag = ((*(int*)&gm_GameTime) >= 0x75) ? 0x20b9 : 0x20b8;

@@ -23,7 +23,7 @@ int __cdecl gm_HandleMsg21ModifyHealth(int* request)
 	}
 	io_FormatTextBuffer(buf, 0x12e7 + *(unsigned short*) ((char*) request + 4),
 		gm_ConvertUnitsToAmount(1, gm_ActiveTownIndex),
-		n = (unsigned short) gm_RandomMod(3) + 3);
+		n = gm_RandomMod(3) + 3);
 	he_PostEntityMessage(*(int*) (p + 4), *(int*) (p + 4), buf,
 		strlen(buf) > 0x100, 0x603, 0);
 	gm_ModifyHealth(*(int*) (p + 4), n);

@@ -139,10 +139,10 @@ void __cdecl d3d_SetViewportProjection(float width, float height, float x, float
 
         memset(viewport, 0, 44);
         viewport[0] = 44;
-        viewport[1] = (unsigned int)x;
-        viewport[2] = (unsigned int)y;
-        viewport[3] = (unsigned int)width;
-        viewport[4] = (unsigned int)height;
+        viewport[1] = x;
+        viewport[2] = y;
+        viewport[3] = width;
+        viewport[4] = height;
         ((float*)viewport)[5] = -1.0f;
         ((float*)viewport)[6] = height / width;
         ((float*)viewport)[7] = 2.0f;

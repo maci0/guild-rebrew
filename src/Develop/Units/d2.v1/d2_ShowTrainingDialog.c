@@ -131,7 +131,7 @@ void __cdecl d2_ShowTrainingDialog(unsigned char* obj, char* sceneObj, int targe
 						pkt.type = 0x16;
 						pkt.x8 = ((Player*)gm_EntitySlotTable)[gm_LocalPlayerSlot].x4;
 						pkt.xc = *(int*) (obj + 1);
-						pkt.name = (*(pos14_7f4c00*)&gm_GameTime);
+						pkt.name = (*&gm_GameTime);
 						pkt.x36 = 1;
 						if (sceneObj != 0) {
 							pkt.x60 = *(int*) (sceneObj + 2);
@@ -140,7 +140,7 @@ void __cdecl d2_ShowTrainingDialog(unsigned char* obj, char* sceneObj, int targe
 							pkt.x60 = -1;
 						}
 						pkt.x5c = ((Player*)gm_EntitySlotTable)[i].x4;
-						pkt.x58 = (char) targetId;
+						pkt.x58 = targetId;
 						cm_SendCopyEntityData(&pkt);
 						n++;
 					}

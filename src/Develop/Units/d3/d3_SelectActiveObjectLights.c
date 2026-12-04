@@ -80,20 +80,20 @@ void __cdecl d3_SelectActiveObjectLights(float radius, float scale, char* probes
 		return;
 	}
 	d3_LightSortCount = 0;
-	for (light = (D3_SCENE_LIGHT_NODE*) d3_DirectionalLightList; light != 0 && d3_LightSortCount < d3_MaxLightListCount; light = light->next) {
+	for (light = d3_DirectionalLightList; light != 0 && d3_LightSortCount < d3_MaxLightListCount; light = light->next) {
 		((D3_LIGHT_SORT_ENTRY*) d3_LightSortList)[d3_LightSortCount].e = (char*) light;
 		((D3_LIGHT_SORT_ENTRY*) d3_LightSortList)[d3_LightSortCount].value = g_67bc1c * light->power * scale + 3.402823466e+38F;
 		((D3_LIGHT_SORT_ENTRY*) d3_LightSortList)[d3_LightSortCount].pad = 0;
 		d3_LightSortCount++;
 	}
 	probe = (D3_LIGHT_PROBE_VEC*) probes;
-	for (light = (D3_SCENE_LIGHT_NODE*) d3_SceneLightListHead; light != 0 && d3_LightSortCount < d3_MaxLightListCount; light = light->next) {
+	for (light = d3_SceneLightListHead; light != 0 && d3_LightSortCount < d3_MaxLightListCount; light = light->next) {
 		acc = 0.0f;
 		for (i = 0; i < 9; i++) {
 			dx = probe[i].x - light->x;
 			dy = probe[i].y - light->y;
 			dz = probe[i].z - light->z;
-			dist = (float) sqrt(dx * dx + dy * dy + dz * dz);
+			dist = sqrt(dx * dx + dy * dy + dz * dz);
 			if (i == 8) {
 				dist -= 0.5f * radius;
 			}
@@ -123,11 +123,11 @@ void __cdecl d3_SelectActiveObjectLights(float radius, float scale, char* probes
 		n = d3_MaxActiveLights;
 	}
 	for (i = n; i < d3_MaxActiveLights; i++) {
-		((D3D8_ENABLE_LIGHT_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_98[8])((D3D_DEVICE_VIEW*)g_6b5de0, i, 0);
+		((D3D8_ENABLE_LIGHT_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_98[8])(g_6b5de0, i, 0);
 	}
 	for (i = 0; i < n; i++) {
 		d3_SetupD3DLight(sign + i, ((D3_LIGHT_SORT_ENTRY*) d3_LightSortList)[i].e, scale, dirMat, posMat);
-		((D3D8_ENABLE_LIGHT_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_98[8])((D3D_DEVICE_VIEW*)g_6b5de0, i, 1);
+		((D3D8_ENABLE_LIGHT_FN) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_98[8])(g_6b5de0, i, 1);
 	}
 }
 unsigned char _dpad_1041d04[1180];

@@ -47,7 +47,7 @@ int __cdecl cm_ExProdObjekt(int msg, char* result)
 	if (owner == (short*)0) {
 		return 1;
 	}
-	recipe_idx = (uint)*(ushort*)(msg + 0x14);
+	recipe_idx = *(ushort*)(msg + 0x14);
 	quantity = *(int*)(msg + 0x16);
 	recipe_shift = g_item_def_table + (recipe_idx << 6);
 	recipe_def = recipe_shift + recipe_idx;
@@ -96,12 +96,12 @@ int __cdecl cm_ExProdObjekt(int msg, char* result)
 				return 1;
 			}
 			*(uint*)(obj_entry + 7) = *(int*)(obj_entry + 7) - (uint)material_iter[-4] * quantity;
-			recipe = gm_FindSlotById((uint)g_current_season, (uint)*material_iter);
+			recipe = gm_FindSlotById(g_current_season, *material_iter);
 			if (recipe != (char*)0) {
 				*(uint*)(recipe + 0x14) = *(int*)(recipe + 0x14) + (uint)*(ushort*)(recipe_def + 0x36) * quantity;
 			}
 			if (*(int*)(obj_entry + 7) == 0) {
-				gm_RemoveObjectByType((char**)(lager + 10), (uint)*material_iter);
+				gm_RemoveObjectByType((char**)(lager + 10), *material_iter);
 			}
 		}
 	}
@@ -131,12 +131,12 @@ int __cdecl cm_ExProdObjekt(int msg, char* result)
 			*(int*)(material_iter + 0xe) = 4;
 		}
 	}
-	production_value = (long)(eval_ObjektPreis2Credits((uint)*(ushort*)(msg + 0x14), 100) * quantity);
+	production_value = (eval_ObjektPreis2Credits((uint)*(ushort*)(msg + 0x14), 100) * quantity);
 	production_cap = gm_EntityAccumulate(lager);
 	if (production_cap != 0) {
 		*(int*)(production_cap + 0x4d) = *(int*)(production_cap + 0x4d) + (int)production_value;
 	}
-	recipe = gm_FindSlotById((uint)g_current_season, (uint)*(ushort*)(msg + 0x14));
+	recipe = gm_FindSlotById(g_current_season, *(ushort*)(msg + 0x14));
 	if (recipe != (char*)0) {
 		*(uint*)(recipe + 0x10) = *(int*)(recipe + 0x10) + (uint)*(ushort*)(recipe_def + 0x36) * quantity;
 	}

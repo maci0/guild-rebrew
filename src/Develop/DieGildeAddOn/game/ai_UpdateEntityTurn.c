@@ -108,7 +108,7 @@ void __cdecl ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 					x230 = proto->x230;
 					cm_RequestAssignWorker(building, 1, x230, x223);
 					sprintf(buf, "%li:%02li - %s stellt Meister f\374r '%s' ein", *(unsigned short*) &gm_GameTimeHour,
-					 *(int*) &g_7f4c06, (char*) entity + 0x30, building->name);
+					 *&g_7f4c06, (char*) entity + 0x30, building->name);
 				}
 			}
 		}

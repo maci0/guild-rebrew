@@ -18,11 +18,11 @@ void __cdecl d2_UpdateViewportCenter(int flags)
 {
 	if (flags & 0x40) {
 		if (flags & 0x100) {
-			d2_CenterX = (int) (g_10529d8 * 0.5f + g_10529c4 - d2_UiScale * 6.0f);
-			d2_DialogCenterY = (int) (g_10529d4 * 0.5f + d2_UiScale * 10.0f + g_1043288);
+			d2_CenterX = (g_10529d8 * 0.5f + g_10529c4 - d2_UiScale * 6.0f);
+			d2_DialogCenterY = (g_10529d4 * 0.5f + d2_UiScale * 10.0f + g_1043288);
 		} else {
-			d2_CenterX = (int) (g_10529d8 * 0.5f + g_10529c4);
-			d2_DialogCenterY = (int) (g_10529d4 * 0.5f + g_1043288);
+			d2_CenterX = (g_10529d8 * 0.5f + g_10529c4);
+			d2_DialogCenterY = (g_10529d4 * 0.5f + g_1043288);
 		}
 	} else {
 #if defined(REBREW_GOLD)

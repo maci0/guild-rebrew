@@ -10,7 +10,7 @@ void __cdecl gm_AllocAmbientAnimals(void)
 	void* p;
 
 	p = m_alloc(0x2480, "anm:animals");
-	g_7728e8 = (AMBIENT_ANIMAL_SLOT*) p;
-	*(int*) &g_7728e4 = 0;
+	g_7728e8 = p;
+	*&g_7728e4 = 0;
 	((AMBIENT_ANIMAL_SLOT*) p)->objekt = 0;
 }

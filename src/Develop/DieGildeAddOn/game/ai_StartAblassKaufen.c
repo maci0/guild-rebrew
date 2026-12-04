@@ -52,7 +52,7 @@ int __cdecl ai_StartAblassKaufen(int unused, char* e, int busy, char* out, char*
 					if (*(int*) (e + 0x194) < 4) {
 						funds = gm_GetSeasonTreasury(e, gm_ActiveTownIndex);
 						f1 = gm_CalcPersonWealth(*(unsigned short*) e) * 0.005f;
-						amt = (int) (v1 * ((200.0f - gm_CalcEntityFavor(*(unsigned short*) e,
+						amt = (v1 * ((200.0f - gm_CalcEntityFavor(*(unsigned short*) e,
 							*(unsigned short*) (t + 0x27), 1)) * 0.01f) * f1);
 						amt = (int) MINV(MAXV(amt * 0.01, 3200.0), 320000.0);
 						if (gm_HasActiveSpecialObject(e, 0x2c6) != 0) {
@@ -65,7 +65,7 @@ int __cdecl ai_StartAblassKaufen(int unused, char* e, int busy, char* out, char*
 							out[0] = 4;
 							*(int*) (out + 4) = *(int*) (t + 1);
 							*(int*) (out + 0x10) = amt;
-							*(float*) (out + 0x14) = (float) v2;
+							*(float*) (out + 0x14) = v2;
 							*kind = 0x12;
 							return 0x26;
 						}
@@ -80,7 +80,7 @@ int __cdecl ai_StartAblassKaufen(int unused, char* e, int busy, char* out, char*
 						out[0] = 4;
 						*(int*) (out + 4) = *(int*) (t + 1);
 						*(int*) (out + 0x10) = h;
-						*(float*) (out + 0x14) = (float) amt;
+						*(float*) (out + 0x14) = amt;
 						*kind = 0xf;
 						return 0x26;
 					}

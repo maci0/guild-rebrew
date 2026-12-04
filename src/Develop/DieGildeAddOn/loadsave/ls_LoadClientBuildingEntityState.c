@@ -173,7 +173,7 @@ int __cdecl ls_LoadClientBuildingEntityState(void* stream)
 					if (!ls_ReadVfsDataChecked(building_entity + 0x65, 0x30, 1, stream)) {
 						return 0;
 					}
-					ahm_info = (int*) m_alloc(0x3c, "AHM_INFO");
+					ahm_info = m_alloc(0x3c, "AHM_INFO");
 					*(int*) (building_entity + 0x65) = (int) ahm_info;
 					*ahm_info = invalid_value;
 					goto label_tail;

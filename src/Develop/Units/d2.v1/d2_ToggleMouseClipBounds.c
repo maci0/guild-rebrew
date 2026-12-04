@@ -16,8 +16,8 @@ void __cdecl d2_ToggleMouseClipBounds(int save)
 		d2_MouseRightBoundary = 0x7d00;
 		d2_MouseBottomBoundary = 0x7d00;
 		*(int*) 0x6b5c74 = c;
-		d2_MouseTopBoundary = (int) 0xffff8300;
-		g_6b5c80 = (int) 0xffff8300;
+		d2_MouseTopBoundary = 0xffff8300;
+		g_6b5c80 = 0xffff8300;
 	} else {
 		c = *(int*) 0x6b5c74;
 		a = *(int*) 0x6b5c64;

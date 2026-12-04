@@ -68,10 +68,10 @@ int __cdecl d2_ShowChooseProfessionDialog(int flags)
 		t = types[i];
 		id = d2_AddElementToWindow((i % 3) * 0x60 + 0x64, (i / 3 * 5 + 5) * 0x10, t + 0x5a1, d2_CurrentWindowId);
 		ids[i] = id;
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].value_05c) = 1;
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0) = 3;
+		(*&((D2_CONTROL_TL*)d2_Controls)[id].value_05c) = 1;
+		(*&((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0) = 3;
 		strcpy(((char*)&((D2_CONTROL_TL*)d2_Controls)[id] + 0xcc), g_14a5ad8[t]);
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].value_1cc) = 0x56;
+		(*&((D2_CONTROL_TL*)d2_Controls)[id].value_1cc) = 0x56;
 		d2_AddToRadioGroup(list, id);
 	}
 	d2_DialogButtonAction = -1;

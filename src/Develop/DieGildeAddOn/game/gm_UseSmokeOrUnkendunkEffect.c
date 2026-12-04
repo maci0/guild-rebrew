@@ -55,7 +55,7 @@ int __cdecl gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
 	int res;
 
 	res = 0;
-	if (*(char*) (entity + 2) == 6) {
+	if (entity[2] == 6) {
 		int set[0x14];
 		char name[0x100];
 
@@ -76,10 +76,10 @@ int __cdecl gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
 		*(int*) (buf + 8) = *(int*) (entity + 4);
 		*(int*) (buf + 0x30) = gm_GameTimeSliceDword;
 		*(int*) (buf + 0x2c) = gm_GameTimeHour;
-		*(char*) (buf + 4) = 0x76;
+		buf[4] = 0x76;
 		*(int*) (buf + 0xc) = -1;
 		*(unsigned short*) (buf + 0x34) = gm_GameTimeTailWord;
-		*(char*) (buf + 0x36) = 0x0a;
+		buf[0x36] = 0x0a;
 		*(int*) (buf + 0x58) = *(int*) (pkt + 1);
 		*(unsigned short*) (buf + 0x6e) = 0x178;
 		cm_SendCopyEntityData(buf); fill0_5dc5e0(buf, 0xf8);
@@ -93,10 +93,10 @@ int __cdecl gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
 		*(int*) (buf + 8) = *(int*) (entity + 4);
 		*(int*) (buf + 0x30) = gm_GameTimeSliceDword;
 		*(int*) (buf + 0x2c) = gm_GameTimeHour;
-		*(char*) (buf + 4) = 0x76;
+		buf[4] = 0x76;
 		*(int*) (buf + 0xc) = -1;
 		*(unsigned short*) (buf + 0x34) = gm_GameTimeTailWord;
-		*(char*) (buf + 0x36) = 0x0a;
+		buf[0x36] = 0x0a;
 		*(int*) (buf + 0x58) = *(int*) (pkt + 1);
 		*(unsigned short*) (buf + 0x6e) = 0x178;
 		cm_SendCopyEntityData(buf); fill0_5dc5e0(buf, 0xf8);
@@ -106,10 +106,10 @@ int __cdecl gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
 	*(int*) (buf + 8) = *(int*) (entity + 4);
 	*(int*) (buf + 0x30) = gm_GameTimeSliceDword;
 	*(int*) (buf + 0x2c) = gm_GameTimeHour;
-	*(char*) (buf + 4) = 0x77;
+	buf[4] = 0x77;
 	*(int*) (buf + 0xc) = -1;
 	*(unsigned short*) (buf + 0x34) = gm_GameTimeTailWord;
-	*(char*) (buf + 0x36) = 1;
+	buf[0x36] = 1;
 	*(int*) (buf + 0x58) = *(int*) (pkt + 1);
 	cm_SendCopyEntityData(buf);
 

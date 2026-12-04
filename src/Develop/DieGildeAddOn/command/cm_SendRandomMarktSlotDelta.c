@@ -39,10 +39,10 @@ void __cdecl cm_SendRandomMarktSlotDelta(void)
 			copy = *row;
 			if (gm_RandomMod(1) != 0) {
 				copy.price = copy.base * 1.5;
-				copy.value = (float)(eval_ObjektPreis2Credits(((MARKET_STOCK_SLOT*)row)->objekt_id, 100) * 1.5);
+				copy.value = (eval_ObjektPreis2Credits(((MARKET_STOCK_SLOT*)row)->objekt_id, 100) * 1.5);
 			} else {
 				copy.price = copy.base * 0.5;
-				copy.value = (float)(eval_ObjektPreis2Credits(((MARKET_STOCK_SLOT*)row)->objekt_id, 100) * 0.5);
+				copy.value = (eval_ObjektPreis2Credits(((MARKET_STOCK_SLOT*)row)->objekt_id, 100) * 0.5);
 			}
 			cm_SendMarktSlotDelta(&copy, gm_ActiveTownIndex);
 		}

@@ -33,7 +33,7 @@ void __cdecl d3_LoadTextureSet(char* name, char** tex, int* width, int* height)
 							m_FreeTracked(*tex);
 							*tex = 0;
 						}
-						*tex = (char*) m_alloc(w * h * 0x40, "d3_io:LoadtextureSet");
+						*tex = m_alloc(w * h * 0x40, "d3_io:LoadtextureSet");
 						*width = w;
 						*height = h;
 						for (w = 0; w < *width; w++) {

@@ -126,15 +126,15 @@ state_zero:
 	} else if (c == 7) {
 		io_AppendText((char*) (0x429f), name);
 	} else if (c == 2) {
-		io_AppendText((char*) (0x1618), gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, name, *(unsigned short*) p, ((*(char*) (p + 9) != 0) ? 0xa : 0) + 0x116);
+		io_AppendText((char*) (0x1618), gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, name, *(unsigned short*) p, ((p[9] != 0) ? 0xa : 0) + 0x116);
 	} else {
-		io_AppendText((char*) (0x1617), gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, name, *(unsigned short*) p, (int) c + ((*(char*) (p + 9) != 0) ? 0x11e : 0x114));
+		io_AppendText((char*) (0x1617), gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4, name, *(unsigned short*) p, (int) c + ((p[9] != 0) ? 0x11e : 0x114));
 	}
 	c = *(unsigned char*) (obj + 0xac);
 	if (c == 2) {
 		d3snd_QueueSound(-7, 0, g_6a5e40, 0, 0x64);
 		d3snd_QueueSound(-8, 0, g_6a5e24, 0, 0xfa);
-		d3snd_QueueSound(-8, 0, (*(char*) (p + 9) == 0) ? g_6a5e10 : g_6a5e00, (int) c, 0x64);
+		d3snd_QueueSound(-8, 0, (p[9] == 0) ? g_6a5e10 : g_6a5e00, c, 0x64);
 		d3snd_QueueSound(-7, 0, g_67d908, -1, 0);
 		goto tail;
 	}
@@ -148,7 +148,7 @@ state_zero:
 	d3snd_QueueSound(-7, 0, s, 0, 0x64);
 	if (c < 7) {
 		d3snd_QueueSound(-8, 0, g_6a5dcc, 0, 0xfa);
-		d3snd_QueueSound(-8, 0, (*(char*) (p + 9) == 0) ? g_6a5e10 : g_6a5e00, (int) c, 0x64);
+		d3snd_QueueSound(-8, 0, (p[9] == 0) ? g_6a5e10 : g_6a5e00, c, 0x64);
 	} else if (c == 7) {
 		d3snd_QueueSound(-7, 0, g_6a5da8, -1, 0x64);
 	} else if (c == 8) {
@@ -163,22 +163,22 @@ state_zero:
 	c = *(unsigned char*) (obj + 0xac);
 	w = *(unsigned short*) p;
 	if (c == 9) {
-		io_AppendText((char*) (0x42a4), (int) w, ((*(char*) (p + 9) != 0) ? 0xa : 0) + 0x11d, (int) w);
+		io_AppendText((char*) (0x42a4), (int) w, ((p[9] != 0) ? 0xa : 0) + 0x11d, (int) w);
 	} else if (c == 8) {
-		io_AppendText((char*) (0x42a2), (int) w, ((*(char*) (p + 9) != 0) ? 0xa : 0) + 0x11c, (int) w);
+		io_AppendText((char*) (0x42a2), (int) w, ((p[9] != 0) ? 0xa : 0) + 0x11c, (int) w);
 	} else if (c == 7) {
-		io_AppendText((char*) (0x42a0), (int) w, ((*(char*) (p + 9) != 0) ? 0xa : 0) + 0x11b, (int) w);
+		io_AppendText((char*) (0x42a0), (int) w, ((p[9] != 0) ? 0xa : 0) + 0x11b, (int) w);
 	} else if (c == 2) {
 		io_AppendText((char*) (0x161b), (int) w);
 	} else {
-		io_AppendText((char*) (0x161a), (int) w, (int) w, (int) c + ((*(char*) (p + 9) != 0) ? 0x11e : 0x114), (int) w);
+		io_AppendText((char*) (0x161a), (int) w, (int) w, (int) c + ((p[9] != 0) ? 0x11e : 0x114), (int) w);
 	}
 	c = *(unsigned char*) (obj + 0xac);
 	if (c == 2) {
 		d3snd_QueueSound(-8, 0, g_6a5d3c, 0, 0x64);
 	} else if (c < 7) {
 		d3snd_QueueSound(-8, 0, g_6a5d20, 0, 0x64);
-		d3snd_QueueSound(-8, 0, (*(char*) (p + 9) == 0) ? g_6a5e10 : g_6a5e00, (int) c, 0x64);
+		d3snd_QueueSound(-8, 0, (p[9] == 0) ? g_6a5e10 : g_6a5e00, c, 0x64);
 	} else if (c == 7) {
 		d3snd_QueueSound(-7, 0, g_6a5d04, -1, 0x64);
 	} else if (c == 8) {

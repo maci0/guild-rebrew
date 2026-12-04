@@ -98,7 +98,7 @@ void __cdecl gm_BuyBuilding(int search, int buyer, int price, Order* o, int noti
 		}
 	}
 	if (o != 0) {
-		o->stamp = (*(pos14_7f4c00*)&gm_GameTime);
+		o->stamp = (*&gm_GameTime);
 		gm_AddTime(&o->stamp, 0, 0, 1);
 		o->event = cm_SendSetHE(-1, o);
 	}

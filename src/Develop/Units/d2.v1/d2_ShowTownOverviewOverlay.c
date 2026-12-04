@@ -31,9 +31,9 @@ void __cdecl d2_ShowTownOverviewOverlay(void)
 	}
 	dst = *(D2_SURFACE_DIM**) 0x6ed92c;
 	d2_BlitSurfaceToSurface(0, 0, dst->width, dst->height, *(void**) 0x6ed924, 0, 0, dst);
-	sprite = d2_CreateOverlaySprite(0, 0, (int) g_00fb9072, (int) g_00fb9070, "BLACK", 0, 1);
+	sprite = d2_CreateOverlaySprite(0, 0, g_00fb9072, g_00fb9070, "BLACK", 0, 1);
 	main_RunFrameLoop(0, 0x1c6);
 	d2_FreeOverlaySprite(sprite);
 	d2_CenterWindowAxes(*(int*) 0x623848, 1);
-	d2_BlitSurfaceToSurface(0, 0, (int) g_00fb9072, (int) g_00fb9070, *(void**) 0x6ed92c, 0, 0, *(void**) 0x6ed924);
+	d2_BlitSurfaceToSurface(0, 0, g_00fb9072, g_00fb9070, *(void**) 0x6ed92c, 0, 0, *(void**) 0x6ed924);
 }

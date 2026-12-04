@@ -20,15 +20,15 @@ unsigned int* __cdecl d3_CreateSkyLayer(char* a0, unsigned int a1, int a2, unsig
 
 	node = 0;
 	if (a0 != 0 && a2 != 0) {
-		node = (unsigned int*) m_alloc(0x2c, (const char*) SKY_LAYER_TAG);
+		node = m_alloc(0x2c, (const char*) SKY_LAYER_TAG);
 		if (node != 0) {
 			*node = a4;
 			node[1] = a5;
 			node[2] = 0;
 			node[6] = a6;
 			node[5] = a7;
-			*(char*) ((char*) node + 0x28) = (char) a3;
-			*(char*) ((char*) node + 0x29) = (char) a3;
+			*((char*) node + 0x28) = a3;
+			*((char*) node + 0x29) = a3;
 			node[3] = 0x3f800000;
 			node[4] = 0;
 			node[9] = a3;

@@ -22,8 +22,8 @@ void __cdecl msx_ApplyAudioSettings(void)
 
 	s = RED((*(unsigned long*)msx_AudioVolumeSettings)) * (1.0f / 127.0f);
 	sb_SetMasterVolume((int) (GREEN((*(unsigned long*)msx_AudioVolumeSettings)) * s));
-	SetMasterVolume((int) (BLUE((*(unsigned long*)msx_AudioVolumeSettings)) * s));
-	msx_SetAmbientVolume((int) (GREEN((*(unsigned long*)msx_AudioVolumeSettings)) * s));
+	SetMasterVolume((BLUE((*(unsigned long*)msx_AudioVolumeSettings)) * s));
+	msx_SetAmbientVolume((GREEN((*(unsigned long*)msx_AudioVolumeSettings)) * s));
 	g_681750 = ALPHA((*(unsigned long*)msx_AudioVolumeSettings)) * (1.0f / 127.0f);
 	g_6819b0 = RED((*(unsigned long*)g_7766a4)) * 0.25f;
 }

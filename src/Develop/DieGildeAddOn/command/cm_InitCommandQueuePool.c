@@ -10,7 +10,7 @@ void __cdecl cm_InitCommandQueuePool(void)
 	z = 0;
 	for (i = 0; i < 0x2000; i++) {
 		rec = (char*) 0x9bade0 + i * 0x99;
-		rec[0] = (char) z;
+		rec[0] = z;
 		if (i == 0) {
 			*(int*) 0x9bae71 = z;
 			*(int*) (rec + 0x95) = (int) (rec + 0x99);
@@ -25,11 +25,11 @@ void __cdecl cm_InitCommandQueuePool(void)
 	}
 	*(int*) 0xaed200 = 0x9bade0;
 	*(int*) 0xaed324 = z;
-	*(char*) 0x1005780 = (char) z;
+	*(char*) 0x1005780 = z;
 	*(int*) 0x1005768 = z;
 	*(int*) 0x1005760 = z;
 	one = -1;
-	for (e = (char*) 0xfb5760; (int) e < (int) 0x1005760; e += 0xa) {
+	for (e = (char*) 0xfb5760; (int) e < 0x1005760; e += 0xa) {
 		*(int*) (e + 2) = one;
 		e[0] = 1;
 	}

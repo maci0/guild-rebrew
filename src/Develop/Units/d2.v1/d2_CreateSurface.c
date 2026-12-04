@@ -44,7 +44,7 @@ int __cdecl d2_CreateSurface(int* src, int flags)
 	int* cb;
 	TexDesc desc;
 
-	tex = (int*) m_alloc(0x5c, (char*) ADDR_67D944);
+	tex = m_alloc(0x5c, (char*) ADDR_67D944);
 	if (tex == 0) {
 		return 0;
 	}
@@ -86,9 +86,9 @@ int __cdecl d2_CreateSurface(int* src, int flags)
 			rh >>= 1;
 			n++;
 		} while (n < 0x18);
-		rh = (int) (1U << ((n - 1) & 31));
+		rh = (1U << ((n - 1) & 31));
 		if (rh < height) {
-			rh = (int) ((unsigned int) rh * 2U);
+			rh = ((unsigned int) rh * 2U);
 		}
 		n = 0;
 		do {
@@ -98,9 +98,9 @@ int __cdecl d2_CreateSurface(int* src, int flags)
 			rw >>= 1;
 			n++;
 		} while (n < 0x18);
-		rw = (int) (1U << ((n - 1) & 31));
+		rw = (1U << ((n - 1) & 31));
 		if (rw < width) {
-			rw = (int) ((unsigned int) rw * 2U);
+			rw = ((unsigned int) rw * 2U);
 		}
 	}
 	if (g_67d91d != 0 || (flags & 0x10) != 0) {

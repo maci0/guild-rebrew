@@ -55,14 +55,14 @@ void __cdecl d3_UpdateLightFlicker(D3_FLICKER_OBJ* o)
 			}
 			p += 14;
 		}
-		s = (float)(o->base * a->scale / m);
+		s = (o->base * a->scale / m);
 		if (a->start == 0) {
-			f = rand() * *(float*) &g_662a18 * s;
+			f = rand() * *&g_662a18 * s;
 			o->prev = f + f - s + 1.0f;
 		} else {
 			o->prev = o->next;
 		}
-		f = rand() * *(float*) &g_662a18 * s;
+		f = rand() * *&g_662a18 * s;
 		o->next = f + f - s + 1.0f;
 		o->anim->start = now;
 		t = 0;

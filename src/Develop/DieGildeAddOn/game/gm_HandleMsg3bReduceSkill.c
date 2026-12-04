@@ -37,6 +37,6 @@ int __cdecl gm_HandleMsg3bReduceSkill(unsigned short* param)
 	cm_RequestModifyEntityLevel(*(int*) (rec + 4), id, -((char) n));
 	io_FormatTextBuffer(buf, param[2] + 0x12e7, id + 0x16b7);
 	he_PostEntityMessage(*(int*) (rec + 4), *(int*) (rec + 4), buf,
-		(int) (strlen(buf) > 0x100), 0x603, 0);
+		(strlen(buf) > 0x100), 0x603, 0);
 	return 0;
 }

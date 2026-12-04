@@ -74,7 +74,7 @@ void __cdecl he_AllocTransport(char* action)
 	*(int*) (action + 0xe8) = -1;
 	*(int*) (action + 0xd4) = 0;
 	*(Span14*) (action + 0x52) = *(Span14*) (action + 0x44);
-	*(char*) (action + 0xd0) = 0;
+	action[0xd0] = 0;
 	*(Span14*) (action + 0x60) = *(Span14*) (action + 0x44);
 
 	first = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0xb0));
@@ -108,7 +108,7 @@ void __cdecl he_AllocTransport(char* action)
 				dx = (double) pnew[0] - pold[0];
 				dy = (double) pnew[1] - pold[1];
 				dz = (double) pnew[2] - pold[2];
-				distance = (float) sqrt(dz * dz + dy * dy + dx * dx);
+				distance = sqrt(dz * dz + dy * dy + dx * dx);
 				if (distance < fbest) {
 					best = p;
 					fbest = distance;
@@ -166,20 +166,20 @@ void __cdecl he_AllocTransport(char* action)
 
 	*(int*) (action + 0xb8) = *(int*) (second + 0x30) + *(int*) (first + 0x30);
 	*(int*) (action + 0xc4) = *(int*) (first + 1);
-	*(char*) (action + 0xd0) = 0;
+	action[0xd0] = 0;
 	gm_AddTime((int*) (action + 0x52), 0, 0, 1);
 
 	if (query != 0) {
 		rec = gm_SearchTable67(*(int*) (query + 0x1c));
 		idx = *(unsigned char*) (query + 0x12);
 		node = *(char**) (query + 0x3b);
-		f = (float) ((float) idx * 0.01f * 0.5 +
+		f = ((float) idx * 0.01f * 0.5 +
 		             0.9);
 		*(float*) (node + 0x1a0) = f;
 		if (*(short*) query == 0x136) {
-			*(float*) (node + 0x1a0) = (float) (f - 0.4);
+			*(float*) (node + 0x1a0) = (f - 0.4);
 		} else if (*(short*) query == 0x135) {
-			*(float*) (node + 0x1a0) = (float) (f + 0.3);
+			*(float*) (node + 0x1a0) = (f + 0.3);
 		}
 		if (rec != 0) {
 			v = gm_GetBuildingTechEffect((unsigned char*) rec, 0x11, 1);
@@ -198,22 +198,22 @@ void __cdecl he_AllocTransport(char* action)
 		if ((*(unsigned char*) (query + 0x20) & 1) != 0) {
 			gm_CalcEntityInventoryStats(query, &stats);
 			if (stats.total > 0) {
-				*(int*) (action + 0xcc) = stats.total / 16000 + (unsigned short) gm_RandomMod(2);
+				*(int*) (action + 0xcc) = stats.total / 16000 + gm_RandomMod(2);
 			} else {
 				*(int*) (action + 0xcc) = 0;
 			}
 			*(int*) (action + 0xcc) = *(int*) (action + 0xcc) > 2 ? 2 : *(int*) (action + 0xcc);
 			if (*(int*) (action + 0xcc) != 0) {
 				sprintf(nbuf, "he_AllocTransport(): master choose eskorte type %i", *(int*) (action + 0xcc));
-				*(char*) (query + 0x28) = *(char*) (action + 0xcc);
-				v = gm_CalcEscortCost(stats.total, (int) *(char*) (query + 0x28));
+				query[0x28] = action[0xcc];
+				v = gm_CalcEscortCost(stats.total, query[0x28]);
 				if ((*(unsigned char*) (action + 0x78) & 2) != 0) {
 					cm_RequestTransferCurrencyNoKill(-1, *(int*) ((g_770b80 + 4) +
 					              *(unsigned short*) (action + 8) * 0x21c),
-					             (char) gm_ActiveTownIndex, v);
+					             gm_ActiveTownIndex, v);
 				}
 			} else {
-				*(char*) (query + 0x28) = 0;
+				query[0x28] = 0;
 			}
 		}
 
@@ -297,7 +297,7 @@ void __cdecl he_AllocTransport(char* action)
 	*(int*) (action + 0xe8) = -1;
 	*(int*) (action + 0xd4) = 0;
 	*(Span14*) (action + 0x52) = *(Span14*) (action + 0x44);
-	*(char*) (action + 0xd0) = 0;
+	action[0xd0] = 0;
 	*(Span14*) (action + 0x60) = *(Span14*) (action + 0x44);
 
 	first = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0xb0));
@@ -331,7 +331,7 @@ void __cdecl he_AllocTransport(char* action)
 				distance = sqrt(dz * dz + dy * dy + dx * dx);
 				if (distance < fbest) {
 					best = p;
-					fbest = (float) distance;
+					fbest = distance;
 				}
 				p = gm_FindNextFilteredEntity();
 			} while (p != 0);
@@ -386,7 +386,7 @@ void __cdecl he_AllocTransport(char* action)
 
 	*(int*) (action + 0xb8) = *(int*) (second + 0x30) + *(int*) (first + 0x30);
 	*(int*) (action + 0xc4) = *(int*) (first + 1);
-	*(char*) (action + 0xd0) = 0;
+	action[0xd0] = 0;
 	gm_AddTime((int*) (action + 0x52), 0, 0, 1);
 
 	if (query == 0) {
@@ -397,16 +397,16 @@ void __cdecl he_AllocTransport(char* action)
 	node = *(char**) (query + 0x3b);
 	base_speed = (double) idx * *(float*) 0x662910 * *(double*) 0x662908 +
 	             *(double*) 0x664128;
-	f = (float) base_speed;
+	f = base_speed;
 	*(float*) (node + 0x1a0) = f;
 	if (*(short*) query == 0x136) {
-		*(float*) (node + 0x1a0) = (float) (base_speed - *(double*) 0x662b20);
+		*(float*) (node + 0x1a0) = (base_speed - *(double*) 0x662b20);
 	} else if (*(short*) query == 0x135) {
-		*(float*) (node + 0x1a0) = (float) (base_speed + *(double*) 0x664e60);
+		*(float*) (node + 0x1a0) = (base_speed + *(double*) 0x664e60);
 	}
 	if (rec != 0) {
 		v = gm_GetBuildingTechEffect((unsigned char*) rec, 0x11, 1);
-		f = (float) (((double) v * *(double*) 0x6640e8 + *(double*) 0x6629c8) *
+		f = (((double) v * *(double*) 0x6640e8 + *(double*) 0x6629c8) *
 		    *(float*) (node + 0x1a0));
 		*(float*) (node + 0x1a0) = f;
 		*(float*) (action + 0xc0) = f;
@@ -421,7 +421,7 @@ void __cdecl he_AllocTransport(char* action)
 	if ((*(unsigned char*) (query + 0x20) & 1) != 0) {
 		gm_CalcEntityInventoryStats(query, &stats);
 		if (stats.total > 0) {
-			*(int*) (action + 0xcc) = stats.total / 16000 + (unsigned short) gm_RandomMod(2);
+			*(int*) (action + 0xcc) = stats.total / 16000 + gm_RandomMod(2);
 		} else {
 			*(int*) (action + 0xcc) = 0;
 		}
@@ -430,8 +430,8 @@ void __cdecl he_AllocTransport(char* action)
 		}
 		if (*(int*) (action + 0xcc) != 0) {
 			sprintf(nbuf, (char*) 0x6a62a8, *(int*) (action + 0xcc));
-			*(char*) (query + 0x28) = *(char*) (action + 0xcc);
-			v = gm_CalcEscortCost(stats.total, (int) *(char*) (query + 0x28));
+			query[0x28] = action[0xcc];
+			v = gm_CalcEscortCost(stats.total, query[0x28]);
 			if ((*(unsigned char*) (action + 0x78) & 2) != 0) {
 				cm_RequestTransferCurrencyNoKill(-1, *(int*) ((char*) 0x7f4ca4 +
 				              *(unsigned short*) (action + 8) * 0x21c),
@@ -441,7 +441,7 @@ void __cdecl he_AllocTransport(char* action)
 				return;
 			}
 		} else {
-			*(char*) (query + 0x28) = 0;
+			query[0x28] = 0;
 		}
 	}
 

@@ -64,7 +64,7 @@ int __cdecl d2_DrawWordWrappedText(int x, int y, int width, int height, int surf
     g_77254c = 9999;
     g_772550 = y;
     if (!d2_CurrentFontBank)
-        d2_CurrentFontBank = (char*)d2_GetResourceData(d2_FindResourceByName("_FONT"));
+        d2_CurrentFontBank = d2_GetResourceData(d2_FindResourceByName("_FONT"));
     d2_FontHeight = *(unsigned short*)(d2_CurrentFontBank + 8);
     memset(words, 0, sizeof(words));
     if (surface && (flags & 0xa0)) {
@@ -185,7 +185,7 @@ int __cdecl d2_DrawWordWrappedText(int x, int y, int width, int height, int surf
                 for (i = next_count; i > 0; i--) {
                     p = word;
                     for (j = 0; j < (int)strlen(word); j++) {
-                        c = (unsigned char)*p;
+                        c = *p;
                         if (c != '~') {
                             glyph = d2_GetBankEntry(d2_CurrentFontBank, c);
                             if (right)

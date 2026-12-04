@@ -37,7 +37,7 @@ int __cdecl gm_HandlePostSpouseSeasonMsg(int* a1)
 		return 1;
 	if (*(int*) (entity + 0x2c) == 0)
 		return 0x400;
-	st = (*(pos14_7f4c00*)&gm_GameTime);
+	st = (*&gm_GameTime);
 	gm_PackGameTime(&st, &d);
 	io_FormatTextBuffer(buf, *(unsigned short*) (a1 + 1) + 0x12e7, gm_GetSeasonFromDate(&d) + 0x4c);
 	he_PostEntityMessage(*(int*) (entity + 4), *(int*) (entity + 4), buf, strlen(buf) > 0x100, 0x603, 0);

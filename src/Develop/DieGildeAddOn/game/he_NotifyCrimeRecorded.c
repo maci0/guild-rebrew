@@ -11,7 +11,7 @@ void __cdecl he_NotifyCrimeRecorded(void* offender, void* recipient)
 {
 	char t;
 
-	t = *(char*) ((char*) recipient + 2);
+	t = *((char*) recipient + 2);
 	if (t == 6 || t == 7) {
 		io_FormatTextBuffer(io_MessageFormatBuf, 0x20c6, *(unsigned short*) offender);
 		he_PostEntityMessage(*(int*) ((char*) recipient + 4), -1, io_MessageFormatBuf, 0, 0x5fa, str_NACHRICHTEN_HS_46);

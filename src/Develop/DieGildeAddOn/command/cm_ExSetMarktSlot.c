@@ -16,7 +16,7 @@ int __cdecl cm_ExSetMarktSlot(void* input, char* response)
 	memcpy(slot, (char*) input + 0x11, 0x80);
 	if (response != 0) {
 		*response = 1;
-		*(char*) (response + 1) = 0;
+		response[1] = 0;
 		*(int*) (response + 6) = 0;
 	}
 	return 0;

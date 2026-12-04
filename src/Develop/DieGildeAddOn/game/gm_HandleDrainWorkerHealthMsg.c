@@ -65,8 +65,8 @@ int __cdecl gm_HandleDrainWorkerHealthMsg(int* input)
 		io_FormatTextBuffer(buf, *(unsigned short*) (input + 1) + 0x12e7, chosen,
 		    (sel[9] != 0 ? 0x230 : 0x20d) + *(unsigned char*) (sel + 0x165), *(unsigned short*) sel);
 		he_PostEntityMessage(*(int*) (e + 2), *(int*) (e + 2), buf, strlen(buf) > 0x100, 0x603, 0);
-		a = (int) (*(float*) (sel + 0x1c) * 0.3);
-		b = (int) (*(float*) (sel + 0x1c) * 0.1);
+		a = (*(float*) (sel + 0x1c) * 0.3);
+		b = (*(float*) (sel + 0x1c) * 0.1);
 		gm_ApplyEntityHealthDelta(*(unsigned short*) sel, -(gm_RandomMod(a) + b));
 	}
 	return 0;

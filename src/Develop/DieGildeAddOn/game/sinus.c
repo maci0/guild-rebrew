@@ -7,7 +7,7 @@ float __cdecl sinus(float* value)
 {
 	float result;
 
-	result = (float) sin(*value);
+	result = sin(*value);
 	g_14cb8ec = *(int*) (&result);
 	return result;
 }

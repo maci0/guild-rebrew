@@ -114,7 +114,7 @@ void __cdecl he_RunBuildingOfferAction(Order_5635b0* o)
 					*(int*) (m + 0xc) = -1;
 					m[0x36] = 1;
 					*(int*) (m + 8) = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[o->ent].entity_id;
-					*(pos14_7f4c00*) (m + 0x28) = (*(pos14_7f4c00*)&gm_GameTime);
+					*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
 					*(int*) (m + 0x60) = o->who;
 					*(int*) (m + 0x68) = o->value;
 					cm_SendCopyEntityData(m);
@@ -125,7 +125,7 @@ void __cdecl he_RunBuildingOfferAction(Order_5635b0* o)
 		}
 next:
 		o->tries = o->tries + 1;
-		o->stamp = (*(pos14_7f4c00*)&gm_GameTime);
+		o->stamp = (*&gm_GameTime);
 		gm_AddTime(&o->stamp, gm_RandomMod(3) + 4, 0, 0);
 		return;
 	case -2:

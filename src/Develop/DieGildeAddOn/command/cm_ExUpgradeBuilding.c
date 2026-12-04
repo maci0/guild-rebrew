@@ -77,8 +77,8 @@ int __cdecl cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 		ReportClientMessage("cm_ExSetGebUpgrade(): already highest level");
 		return 1;
 	}
-	upgradeBuilding[0] = (unsigned char) (upgradeBuilding[0] + 1);
-	upgradeBuilding[0x5c] = (unsigned char) ((100 - (int) (signed char) upgradeBuilding[0x5c]) / 2 + (signed char) upgradeBuilding[0x5c]);
+	upgradeBuilding[0] = (upgradeBuilding[0] + 1);
+	upgradeBuilding[0x5c] = ((100 - (int) (signed char) upgradeBuilding[0x5c]) / 2 + (signed char) upgradeBuilding[0x5c]);
 	gm_SetBuildingWorkerLimits(upgradeBuilding);
 	gm_InitBuildingStartingGoods(upgradeBuilding);
 	if (rec->kind == 0x1d) {
@@ -90,7 +90,7 @@ int __cdecl cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 	i = 0;
 	for (;;) {
 		if (rec->kind == 0x21) {
-			if (*(char*) (((char*)0x770b89) + (*(unsigned short*) (upgradeBuilding + 0x27)) * 0x21c) == 1) {
+			if (*(((char*)0x770b89) + (*(unsigned short*) (upgradeBuilding + 0x27)) * 0x21c) == 1) {
 				sprintf(path, "%sgebaeude/*%s_A.ogr", ((char*)0x75dca0), name);
 			} else {
 				sprintf(path, "%sgebaeude/*%s_B.ogr", ((char*)0x75dca0), name);
@@ -136,7 +136,7 @@ int __cdecl cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 			d3_InflateObject((char*)obj);
 		}
 		if (*(int*) (obj + 0x1ec) != 0 && d3_CalcObjectBoundingSphere((char*) obj, (char*) d3_ActiveCamera, vec, &radius)) {
-			res = (int)(radius * 1.8);
+			res = (radius * 1.8);
 			h = (int) evt_LoadGfxScript(UPG_GFX_SCRIPT);
 			if (h != 0) {
 				(*(void (__cdecl*)(char*, int, ...))0x429ab0)((char*) h, 6, (int)vec[0], (int)vec[1], (int)vec[2],
@@ -151,10 +151,10 @@ int __cdecl cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)
 			float f;
 
 			res = gm_GetSeason((char*) UPG_GAME_TIME);
-			if (res == 1) *(unsigned char*)0x6f1c24 = (unsigned char)res;
-			else if (res == 0) *(unsigned char*)0x6f1c24 = (unsigned char)res;
-			else if (res == 2) *(unsigned char*)0x6f1c24 = (unsigned char)res;
-			else if (res == 3) *(unsigned char*)0x6f1c24 = (unsigned char)res;
+			if (res == 1) *(unsigned char*)0x6f1c24 = res;
+			else if (res == 0) *(unsigned char*)0x6f1c24 = res;
+			else if (res == 2) *(unsigned char*)0x6f1c24 = res;
+			else if (res == 3) *(unsigned char*)0x6f1c24 = res;
 			d3_ApplySeasonTextureSet(*(int*)(upgradeBuilding + 0x61));
 			d3_VisitSceneNodes((char*) d3_ActiveScene, (char*) *(int*)(upgradeBuilding + 0x61), 0x2c0, (void (__cdecl*) (char*)) UPG_SEASON_VISIT);
 			f = (float) (*(int*)0x6f236c) + (*(float*)0x623e9c);

@@ -49,7 +49,7 @@ int __cdecl ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandAr
 	cmd = *(unsigned char*) commandArg;
 	if (cmd == 0x12) {
 		n = *(int*) (purchaseReq + 0x10);
-		computedAmount = (int) ((float) n / log10((double) n));
+		computedAmount = ((float) n / log10(n));
 		cm_BeginPacketFieldDelta(entityArg, *(int*) (entityArg + 4));
 		cm_AppendPacketFieldValue(4, 1, 0x1ac, purchaseReq + 0x10);
 		cm_RequestChangeAttribute();
@@ -58,7 +58,7 @@ int __cdecl ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandAr
 		cm_RequestTransferCurrencyNoKill(*(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (rec + 0x27)]
 			+ 4),
 		    -1, gm_ActiveTownIndex, computedAmount);
-		gs_ClearTargetStraftaten(*(int*) (entityArg + 4), (int) *(float*) (purchaseReq + 0x14));
+		gs_ClearTargetStraftaten(*(int*) (entityArg + 4), *(float*) (purchaseReq + 0x14));
 		he_NotifyAblassPurchase(entityArg,
 		    (char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (rec + 0x27)],
 		    rec, computedAmount, *(int*) (purchaseReq + 0x10));
@@ -68,7 +68,7 @@ int __cdecl ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandAr
 		return 0x26;
 	}
 	if (cmd == 0x0f && itemMatch != 0) {
-		gs_ClearTargetStraftaten(*(int*) (entityArg + 4), (int) *(float*) (purchaseReq + 0x14));
+		gs_ClearTargetStraftaten(*(int*) (entityArg + 4), *(float*) (purchaseReq + 0x14));
 		gm_ModifyHealth(*(int*) (entityArg + 4), -*(int*) (purchaseReq + 0x10));
 		gm_ModifyHealth(*(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (rec + 0x27)]
 			+ 4), 1);

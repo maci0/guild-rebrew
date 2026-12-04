@@ -106,10 +106,10 @@ void __cdecl gm_UpdateWeatherAndSky(void* now, int flag)
 	int player;
 	Col col;
 
-	gm_PackGameTime((int*) now, buf);
-	mode = gm_QuerySeason((int*) now);
-	g_7e43a0 = ((int*) ((char*) gm_TownTable + 0x108))[gm_ActiveTownIndex * 189 + mode];
-	g_7e43a4 = ((int*) ((char*) gm_TownTable + 0x118))[gm_ActiveTownIndex * 189 + mode];
+	gm_PackGameTime(now, buf);
+	mode = gm_QuerySeason(now);
+	g_7e43a0 = ((int*) (gm_TownTable + 0x108))[gm_ActiveTownIndex * 189 + mode];
+	g_7e43a4 = ((int*) (gm_TownTable + 0x118))[gm_ActiveTownIndex * 189 + mode];
 	if (flag != 0) {
 		if (mode == 3) {
 			g_7e4530 = (gm_RandomMod(100) < g_7e43a0 / 2) + 1;
@@ -211,7 +211,7 @@ void __cdecl gm_UpdateWeatherAndSky(void* now, int flag)
 	d3_SelectSceneContext(player, 1);
 	g_7e4380 = -100;
 	g_7746fc = 0;
-	d3_UpdateDaylightPhase((char*) now);
+	d3_UpdateDaylightPhase(now);
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 unsigned char _dpad_7e43a8[400];

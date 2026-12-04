@@ -55,8 +55,8 @@ void __cdecl d3_SetupLeftEdgeStep(int topIdx, int botIdx)
 		STEP_X = sx; sz = (ARR_Z[botIdx] - z0 * slope) >> 14;
 	}
 	else {
-		sx = (int) (((__int64) ARR_X[botIdx] - x0) * 0x10000 / dy);
-		z0 = ARR_Z[topIdx]; STEP_X = sx; sz = (int) (((__int64) ARR_Z[botIdx] - z0) * 0x10000 / dy);
+		sx = (((__int64) ARR_X[botIdx] - x0) * 0x10000 / dy);
+		z0 = ARR_Z[topIdx]; STEP_X = sx; sz = (((__int64) ARR_Z[botIdx] - z0) * 0x10000 / dy);
 	}
 
 	STEP_Z = sz;

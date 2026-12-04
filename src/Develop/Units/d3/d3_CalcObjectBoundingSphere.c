@@ -66,7 +66,7 @@ char __cdecl d3_CalcObjectBoundingSphere(char* obj, char* cam, float* center, fl
 				}
 			}
 			r = 1;
-			c.w = (float) sqrt(c.w);
+			c.w = sqrt(c.w);
 			if (radius != 0) {
 				*radius = c.w;
 			}

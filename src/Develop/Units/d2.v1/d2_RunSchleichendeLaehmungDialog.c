@@ -92,7 +92,7 @@ void __cdecl d2_RunSchleichendeLaehmungDialog(char *gebaeude)
     if (sel == 0)
         return;
     tmp = gm_CalcPersonWealth(*(unsigned short *) sel) + base;
-    price = (int) (tmp * 0.02f);
+    price = (tmp * 0.02f);
     dlg = d2_LoadForm(0, 0, "Locations\\Domizil\\kabinett");
     d2_SetOverlayAnimation(0, 0);
     d2_CenterDialogWindows(dlg);
@@ -120,7 +120,7 @@ void __cdecl d2_RunSchleichendeLaehmungDialog(char *gebaeude)
                     cm_RequestTransferCurrencyNoKill(-1, gm_EntitySlotTable[gm_LocalPlayerSlot].f4, gm_ActiveTownIndex, price);
                     gm_ModifyHealth(gm_EntitySlotTable[gm_LocalPlayerSlot].f4, -0x10);
                     memset(msg, 0, sizeof(msg));
-                    msg[4] = (char) 0x99;
+                    msg[4] = 0x99;
                     *(int *) (msg + 8) = gm_EntitySlotTable[*(unsigned short *) (gebaeude + 0x27)].f4;
                     *(int *) (msg + 0xc) = *(int *) (gebaeude + 1);
                     *(int *) (msg + 0x28) = gm_GameTime.a;

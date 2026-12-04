@@ -107,7 +107,7 @@ clamp_store:
 		}
 	}
 	q = gm_CalcPersonWealth(p->ent->slot);
-	p->text = (int) ((float) (10 - p->b - p->a) * q * p->count * 0.001f);
+	p->text = ((float) (10 - p->b - p->a) * q * p->count * 0.001f);
 	if (flag) {
 		cm_RequestMoveCredits(-1, p->ent->id, *(char*) &gm_ActiveTownIndex, p->text);
 	}

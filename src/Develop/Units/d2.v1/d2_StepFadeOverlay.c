@@ -31,9 +31,9 @@ void __cdecl d2_StepFadeOverlay(FadeOverlay* s)
 			(short*) *(int*) (g_77250c + 0x1c) + s->y * *(int*) 0x14661a0 + s->x,
 			s->src,
 			s->buf0,
-			(short) s->w,
-			(short) s->h,
-			(short) s->step);
+			s->w,
+			s->h,
+			s->step);
 	} else {
 		for (row = 0; row < s->h; row++) {
 			memcpy(

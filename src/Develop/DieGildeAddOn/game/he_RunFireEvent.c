@@ -75,7 +75,7 @@ void __cdecl he_RunFireEvent(char* a0)
 			}
 			d3_TransformPoint((char*) *(int*) (rec + 0x61), (char*) (*(int*) (rec + 0x61) + 0x4c), p1);
 			d3_TransformPoint((char*) *(int*) (cand + 0x61), (char*) (*(int*) (cand + 0x61) + 0x4c), p2);
-			d = (float) sqrt((p1[2] - p2[2]) * (p1[2] - p2[2]) + (p1[1] - p2[1]) * (p1[1] - p2[1])
+			d = sqrt((p1[2] - p2[2]) * (p1[2] - p2[2]) + (p1[1] - p2[1]) * (p1[1] - p2[1])
 			                 + (p1[0] - p2[0]) * (p1[0] - p2[0]));
 			if (d < best) {
 				best = d;

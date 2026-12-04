@@ -110,7 +110,7 @@ void __cdecl ai_CalcMeisterDiebe(Master47de* master)
 			break;
 		}
 		if (gm_ResolveEntityById(0, (int*) &ent, 0, *(int*) (found + 6)) != 0
-		    && *(char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(unsigned int) (unsigned short) *(unsigned short*) ent])) == 2) {
+		    && *(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(unsigned int) *(unsigned short*) ent])) == 2) {
 			handle = (unsigned char*) found;
 		}
 		found = gm_NextEntityQueryMatch();
@@ -136,7 +136,7 @@ void __cdecl ai_CalcMeisterDiebe(Master47de* master)
 			if (j >= n) {
 				break;
 			}
-			memcpy((void*) (ai_TrackedGoodPlanEntries + g_100dc38 * 0x40), e, 0x40);
+			memcpy((ai_TrackedGoodPlanEntries + g_100dc38 * 0x40), e, 0x40);
 			e = e + 0x40;
 			g_100dc38 = g_100dc38 + 1;
 			j = j + 1;
@@ -214,7 +214,7 @@ common:
 		maxfactor = 0;
 		cy = 8;
 		cx = 8;
-		e = (unsigned char*) gm_CrimeGrid + 2;
+		e = gm_CrimeGrid + 2;
 L1723:
 		best = e;
 		j = 8;
@@ -250,7 +250,7 @@ L176c:
 			unsigned char* p;
 			unsigned char* q;
 			int b;
-			for (p = (unsigned char*) gm_CrimeGrid + 2; (int) p < (int) (gm_CrimeGrid + 0xc2); p = p + 0x18) {
+			for (p = gm_CrimeGrid + 2; (int) p < (int) (gm_CrimeGrid + 0xc2); p = p + 0x18) {
 				q = p;
 				for (b = 8; b != 0; b--) {
 					float f = (float) *(unsigned short*) (q - 2) * 0.125f + (float) *(unsigned short*) q;
@@ -361,7 +361,7 @@ L1a0c2:
 	{
 		int h = *(int*) (rec + 0x16c);
 		msg.f4 = 0x3f;
-		msg.f8 = *(int*) ((unsigned int) (unsigned short) *(unsigned short*) (h + 0x27) * 0x21c + 0x7f4ca4);
+		msg.f8 = *(int*) ((unsigned int) *(unsigned short*) (h + 0x27) * 0x21c + 0x7f4ca4);
 		msg.fc = *(int*) (h + 1);
 		msg.f28 = gm_GameTime;
 		msg.f2c = *(int*) &gm_GameTimeHour;
@@ -440,7 +440,7 @@ Lcae:
 	{
 		int h = *(int*) (rec + 0x16c);
 		msg.f4 = 0x40;
-		msg.f8 = *(int*) ((unsigned int) (unsigned short) *(unsigned short*) (h + 0x27) * 0x21c + 0x7f4ca4);
+		msg.f8 = *(int*) ((unsigned int) *(unsigned short*) (h + 0x27) * 0x21c + 0x7f4ca4);
 		msg.fc = *(int*) (h + 1);
 		msg.f28 = gm_GameTime;
 		msg.f2c = *(int*) &gm_GameTimeHour;
@@ -537,7 +537,7 @@ L1e81:
 					if (best != 0) {
 						int a2 = gm_AccumulateTyped2((unsigned char*) ((unsigned int) hid * 0x21c + 0x7f4ca0));
 						float fa = (float) a2 * factor;
-						int b2 = gm_AccumulateTyped2((unsigned char*) ((unsigned int) (unsigned short) *(unsigned short*) (best + 0x27) * 0x21c + 0x7f4ca0));
+						int b2 = gm_AccumulateTyped2((unsigned char*) ((unsigned int) *(unsigned short*) (best + 0x27) * 0x21c + 0x7f4ca0));
 						if (!(fa > (float) b2 * best_score)) {
 							goto L1a0c;
 						}
@@ -563,19 +563,19 @@ L1a0c:
 	}
 	owner = (char*) (rec + 0x30);
 	sprintf(text, "ai_CalcMeisterDiebe(): Meister %s entf\374hrt %s aus '%s'", owner,
-	          (char*) (best + 5), (char*) ((unsigned int) (unsigned short) *(unsigned short*) (best + 0x27) * 0x21c + 0x7f4cd0));
+	          (char*) (best + 5), (char*) ((unsigned int) *(unsigned short*) (best + 0x27) * 0x21c + 0x7f4cd0));
 	memset(&msg, 0, sizeof msg);
 	{
 		int h = *(int*) (rec + 0x16c);
 		msg.f4 = 0x3c;
-		msg.f8 = *(int*) ((unsigned int) (unsigned short) *(unsigned short*) (h + 0x27) * 0x21c + 0x7f4ca4);
+		msg.f8 = *(int*) ((unsigned int) *(unsigned short*) (h + 0x27) * 0x21c + 0x7f4ca4);
 		msg.fc = *(int*) (h + 1);
 		msg.f28 = gm_GameTime;
 		msg.f2c = *(int*) &gm_GameTimeHour;
 		msg.f30 = gm_GameTimeSliceDword;
 		msg.f34 = *(unsigned short*) 0x7f4c0c;
 		msg.f36 = 1;
-		msg.f58 = *(int*) ((unsigned int) (unsigned short) *(unsigned short*) (best + 0x27) * 0x21c + 0x7f4ca4);
+		msg.f58 = *(int*) ((unsigned int) *(unsigned short*) (best + 0x27) * 0x21c + 0x7f4ca4);
 		msg.f5c = *(int*) (best + 1);
 		msg.f60 = *(int*) (h + 1);
 	}
@@ -623,7 +623,7 @@ L2267:
 	memset(&msg, 0, sizeof msg);
 	{
 		int h = *(int*) (rec + 0x16c);
-		unsigned int id = (unsigned int) (unsigned short) *(unsigned short*) (h + 0x27);
+		unsigned int id = *(unsigned short*) (h + 0x27);
 		msg.f4 = 0x61;
 		msg.f8 = *(int*) (id * 0x21c + 0x7f4ca4);
 		msg.fc = *(int*) (h + 1);

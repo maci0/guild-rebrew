@@ -50,7 +50,7 @@ void __cdecl he_UpdateErnten(char* ev)
 	char erm[0x80];
 	char* v5;
 
-	v4 = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (ev + 0xac));
+	v4 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ev + 0xac));
 	if (v4 != 0) {
 		v24 = *(char**) (v4 + 0x71);
 		v5 = plt_FindRecordById(v24, *(int*) (ev + 0xb8));
@@ -72,13 +72,13 @@ void __cdecl he_UpdateErnten(char* ev)
 							sprintf(erm, "Ernten_start_%s", plantInfo + 2);
 							sprintf(path, "%slocations/%s/%s_%s.esc", "x:\\engine\\gfx\\scripts\\",
 							        ent + 1, erm, ent + 1);
-							if (vfs_LookupPath(path, (VFS_DIR*) vfs_RootDir, (VFS_DIR**) &found)) {
+							if (vfs_LookupPath(path, vfs_RootDir, (VFS_DIR**) &found)) {
 								char* script = evt_LoadScript(path);
 
 								if (script != 0) {
 									sprintf(spname, "sp_%i", *(int*) (ev + 0xb0));
 									evt_CallScriptFunction(script, 3, spname, *(int*) (v5 + 0x14),
-									             (int) *(char*) (v5 + 0xd) / (int) *(unsigned char*) (plantInfo + 0x43));
+									             (int) v5[0xd] / (int) *(unsigned char*) (plantInfo + 0x43));
 									*(int*) (script + 0xc94) = (int) v8;
 									*(int*) (v8 + 0x28) = *(int*) (script + 0x100);
 									*(int*) (ev + 0xb4) = *(int*) (script + 0x100);
@@ -100,7 +100,7 @@ void __cdecl he_UpdateErnten(char* ev)
 
 							*(pos14_7f4c00*) (ev + 0x52) = gm_GameTime;
 							gm_AddTime(ev + 0x52, 0,
-							             (int) ((double) (*(char*) (v5 + 0xd) * ((OBJECT_PROTOTYPE *)def)->value_022) * 0.25), 0);
+							             ((double) (v5[0xd] * ((OBJECT_PROTOTYPE *)def)->value_022) * 0.25), 0);
 						}
 						*(int*) (ev + 0x70) = *(int*) (ev + 0x70) + 1;
 						return;
@@ -115,13 +115,13 @@ void __cdecl he_UpdateErnten(char* ev)
 							sprintf(erm, "Ernten_end_%s", plantInfo + 2);
 							sprintf(path, "%slocations/%s/%s_%s.esc", "x:\\engine\\gfx\\scripts\\",
 							        ent + 1, erm, ent + 1);
-							if (vfs_LookupPath(path, (VFS_DIR*) vfs_RootDir, (VFS_DIR**) &found)) {
+							if (vfs_LookupPath(path, vfs_RootDir, (VFS_DIR**) &found)) {
 								char* script = evt_LoadScript(path);
 
 								if (script != 0) {
 									sprintf(spname, "sp_%i", *(int*) (ev + 0xb0));
 									evt_CallScriptFunction(script, 3, spname, *(int*) (v5 + 0x14),
-									             (int) *(char*) (v5 + 0xd) / (int) *(unsigned char*) (plantInfo + 0x43));
+									             (int) v5[0xd] / (int) *(unsigned char*) (plantInfo + 0x43));
 									*(int*) (script + 0xc94) = (int) v8;
 									*(int*) (v8 + 0x28) = *(int*) (script + 0x100);
 									*(int*) (ev + 0xb4) = *(int*) (script + 0x100);
@@ -140,7 +140,7 @@ void __cdecl he_UpdateErnten(char* ev)
 							int k;
 							int c;
 
-							cm_SendChainRecordLookup(*(int*) (ev + 0xac), *(char*) (v5 + 8), *(char*) (v5 + 9), 0, 0, -1);
+							cm_SendChainRecordLookup(*(int*) (ev + 0xac), v5[8], v5[9], 0, 0, -1);
 							rec = gm_QueryEntities(*(int*) (v4 + 0x5d), 2, 0, 0x2a, 6);
 							if (rec != 0) {
 								cm_SendSellObjekt(*(int*) (rec + 2), -1, *(unsigned short*) (v5 + 0xa),
@@ -149,13 +149,13 @@ void __cdecl he_UpdateErnten(char* ev)
 							k = 0;
 							p = v24 + 0xd;
 							for (;;) {
-								if (*(char*) p != -1 && *(int*) (p - 0xd) != *(int*) (ev + 0xb8)
-								    && *(char*) p >= *(char*) (v5 + 0xd)
+								if (*p != -1 && *(int*) (p - 0xd) != *(int*) (ev + 0xb8)
+								    && *p >= v5[0xd]
 								    && *(short*) (v5 + 0xa) == *(short*) (p - 3)) {
 									if (*(unsigned char*) (v5 + 8) < (unsigned char) p[-5] + 2 + *(unsigned char*) (plantInfo + 0x42)
-									    && (int) *(unsigned char*) (v5 + 8) > (int) ((unsigned char) p[-5] - *(unsigned char*) (plantInfo + 0x42) - 2)
+									    && (int) *(unsigned char*) (v5 + 8) > ((unsigned char) p[-5] - *(unsigned char*) (plantInfo + 0x42) - 2)
 									    && *(unsigned char*) (v5 + 9) < (unsigned char) p[-4] + 2 + *(unsigned char*) (plantInfo + 0x42)
-									    && (int) *(unsigned char*) (v5 + 9) > (int) ((unsigned char) p[-4] - *(unsigned char*) (plantInfo + 0x42) - 2)) {
+									    && (int) *(unsigned char*) (v5 + 9) > ((unsigned char) p[-4] - *(unsigned char*) (plantInfo + 0x42) - 2)) {
 										rec2 = v24 + k * 0x18;
 										if (rec2 != 0) {
 											int id;
@@ -193,7 +193,7 @@ void __cdecl he_UpdateErnten(char* ev)
 						}
 					case -1:
 					case -2:
-						cm_SendChainRecordLookup(*(int*) (ev + 0xac), *(char*) (v5 + 8), *(char*) (v5 + 9),
+						cm_SendChainRecordLookup(*(int*) (ev + 0xac), v5[8], v5[9],
 						             *(unsigned short*) (v5 + 0xa), 0, *(int*) (ev + 4));
 						he_FreeAction(ev);
 						return;

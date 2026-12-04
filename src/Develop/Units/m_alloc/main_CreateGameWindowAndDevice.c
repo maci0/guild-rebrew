@@ -162,8 +162,8 @@ int __cdecl main_CreateGameWindowAndDevice(int topmost)
 			abs(w - dx) / 2, abs(h - dy) / 2, dx, dy, 0);
 	}
 	main_PumpWindowMessages();
-	g.x = (float) g_6acf80;
-	g.y = (float) g_6acf84;
+	g.x = g_6acf80;
+	g.y = g_6acf84;
 	g.w2 = g_6acf80;
 	g.h2 = g_6acf84;
 	g.ms = (topmost == 1);
@@ -184,7 +184,7 @@ int __cdecl main_CreateGameWindowAndDevice(int topmost)
 	g.f74 = 4.0f;
 	g.f78 = 12000.0f;
 	d3_LODMode = 2;
-	g.f7c = (float) (512.0 / (640.0 / (double) (unsigned int) g_6acf80));
+	g.f7c = (512.0 / (640.0 / (double) (unsigned int) g_6acf80));
 	d3_EnumerateDisplayAdapters(g_6acf80, g_6acf84, topmost == 1);
 	if (!d3_CreateGraphicsDevice((HWND) g_774940, (void*) 0x5387c0, topmost == 1, 1)) {
 		ReportClientMessage((char*) ADDR_6A3904);

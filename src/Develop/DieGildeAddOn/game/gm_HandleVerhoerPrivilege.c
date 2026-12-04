@@ -12,7 +12,7 @@ int __cdecl gm_HandleVerhoerPrivilege(void* entity, void* request)
 	int result;
 
 	result = 0;
-	*(char*) ((char*) request + 0x14) = 0;
+	*((char*) request + 0x14) = 0;
 	if (*(int*) request != 3 && *(int*) request != 1) {
 		return 1;
 	}
@@ -22,7 +22,7 @@ int __cdecl gm_HandleVerhoerPrivilege(void* entity, void* request)
 	if ((*(unsigned int*) ((char*) entity + 0x1cc) & 0x200) == 0) {
 		return 1;
 	}
-	if (*(char*) ((char*) entity + 2) == 6) {
+	if (*((char*) entity + 2) == 6) {
 		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1e15);
 	}
 	if ((*(unsigned int*) ((char*) entity + 0x1c8) & 0x200) != 0) {

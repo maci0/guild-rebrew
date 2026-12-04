@@ -264,17 +264,17 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 			}
 			if (*((unsigned char*)p + 0x1d) != v24
 			    || *(int*)(*(int*)(obj + 0x184) + 0x128) == 0) {
-				*((unsigned char*)p + 0x1d) = (unsigned char)v24;
+				*((unsigned char*)p + 0x1d) = v24;
 				if (v24) {
 					if (*(int*)(ent + 0x58) != 2) {
 						n = gm_RandomMod(0xff) & 0xffff;
 						if (*(int*)(obj + 0x16c) == *(int*)ADDR_772E98)
-							v80 = (int)((double)(unsigned int)*((unsigned char*)ent + 4)
+							v80 = ((double)(unsigned int)*((unsigned char*)ent + 4)
 							    * 0.01
 							    * (double)(unsigned int)*((unsigned char*)obj + 0x83)
 							    * *(float*)ADDR_68B798);
 						else
-							v80 = (int)((double)(unsigned int)*((unsigned char*)ent + 4)
+							v80 = ((double)(unsigned int)*((unsigned char*)ent + 4)
 							    * 0.01
 							    * (double)(unsigned int)*((unsigned char*)obj + 0x83));
 						if (n <= 0xff - v80)
@@ -287,11 +287,11 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 						    - *((unsigned char*)ent + 5));
 						u += *((unsigned char*)ent + 5);
 						if (tgt)
-							p->f24 = (int)((double)u
+							p->f24 = ((double)u
 							    * *(float*)(tgt + 0x1c)
 							    * 0.01);
 						else
-							p->f24 = (int)((double)u
+							p->f24 = ((double)u
 							    * *(double*)ADDR_664F20);
 					} else {
 						p->f24 = 0;
@@ -299,7 +299,7 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 					p->f20 = v24;
 					if (v24 && *(int*)(obj + 0x16c)
 					    && gm_HasActiveSpecialObject((void*)*(int*)(obj + 0x16c), 0x2b9))
-						p->f24 = (int)(p->f24 * g_664144);
+						p->f24 = (p->f24 * g_664144);
 					if (*(int*)(cut_ActivePlayerEntity + 4) == g_68b79c
 					    && *(int*)(ent + 0x58) == 0 && tgt) {
 						n = *((unsigned char*)*(int*)ADDR_772EB4 + 0x30);
@@ -358,7 +358,7 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 						break;
 				}
 				if (gm_FindBestBalancedTile(obj, p->f14, p->f18,
-					(int)(*(float*)(ent + 0xc)
+					(*(float*)(ent + 0xc)
 					/ *(float*)(base + 0x10)
 					* g_664128), &v10, &v14))
 					p->timer = cm_RequestChTalkAction((char*)ent34(obj),
@@ -466,8 +466,8 @@ tail1_body:
 					break;
 				if (!gm_FindNearestWalkableTile(v10, v14, &v10, &v14))
 					break;
-				*((unsigned char*)msg.f + 0x20) = (unsigned char)v10;
-				*((unsigned char*)msg.f + 0x21) = (unsigned char)v14;
+				*((unsigned char*)msg.f + 0x20) = v10;
+				*((unsigned char*)msg.f + 0x21) = v14;
 				*((unsigned char*)msg.f + 0x22) = 2;
 				cm_SendCutCommand51(*(int*)(context + 0x10), msg.f);
 				n = (*(int*)(*(int*)(obj + 0x184) + 0x34));

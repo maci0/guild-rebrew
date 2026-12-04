@@ -40,11 +40,11 @@ int __cdecl gm_ApplyWealthPercentDebit(void* noticeRequest)
 	}
 	v = gm_RandomMod(2);
 	d = (double) v + *(double*) WEALTH_DEBIT_RANDOM_BASE;
-	n = (int) (((double) gm_CalcPersonWealth(*(unsigned short*) entity) * d) *
+	n = (((double) gm_CalcPersonWealth(*(unsigned short*) entity) * d) *
 	    *(double*) WEALTH_DEBIT_RATE);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) noticeRequest + 4) + 0x12e7, n);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) noticeRequest, *(char*) WEALTH_DEBIT_CURRENCY, n);
 	he_PostEntityMessage(*(int*) ((char*) entity + 4), *(int*) ((char*) entity + 4), buf,
-	    (unsigned) strlen(buf) > 0x100, 0x603, 0);
+	    strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }

@@ -34,9 +34,9 @@ void __cdecl d2_SellObjectsDialog(int n, char** items)
 	}
 	total = 0;
 	for (i = 0; i < n; i++) {
-		total = (int)(total + (eval_ObjektPreis2Credits(*(unsigned short*) items[i], items[i][0x12])));
+		total = (total + (eval_ObjektPreis2Credits(*(unsigned short*) items[i], items[i][0x12])));
 	}
-	price = (int) (total * 0.4);
+	price = (total * 0.4);
 	switch (main_GetLanguage()) {
 	case 0:
 		if (n > 1) {
@@ -59,6 +59,6 @@ void __cdecl d2_SellObjectsDialog(int n, char** items)
 		for (i = 0; i < n; i++) {
 			gm_RemoveClientEntityLink(items[i]);
 		}
-		cm_RequestMoveCredits(((ENTITY_RECORD_VIEW *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id, -1, (*(char*)&gm_ActiveTownIndex), price);
+		cm_RequestMoveCredits((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id, -1, (*(char*)&gm_ActiveTownIndex), price);
 	}
 }

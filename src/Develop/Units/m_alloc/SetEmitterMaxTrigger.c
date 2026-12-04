@@ -20,6 +20,6 @@ int __cdecl SetEmitterMaxTrigger(char** a, int* c)
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), SET_EMITTER_MAX_TRIGGER_ERROR);
 		return 0;
 	}
-	*(float*) (e + 0xb4) = (float) *c;
+	*(float*) (e + 0xb4) = *c;
 	return 0;
 }

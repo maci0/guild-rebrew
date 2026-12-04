@@ -92,7 +92,7 @@ void __cdecl d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 				src += skipLeft;
 				for (col = drawWidth; (int) col > 0; col--) {
 					if (*src != 0) {
-						*dst = (unsigned short) ((*dst >> 1) & halfMask);
+						*dst = ((*dst >> 1) & halfMask);
 					}
 					dst++;
 					src++;
@@ -132,7 +132,7 @@ void __cdecl d2_BlitRawShape16(int x, int y, void* surface, void* shape)
 			for (row = drawHeight; row > 0; row--) {
 				for (col = drawWidth; (int) col > 0; col--) {
 					if (*src != 0) {
-						*dst = (unsigned short) ((*dst >> 1) & halfMask);
+						*dst = ((*dst >> 1) & halfMask);
 					}
 					dst++;
 					src++;

@@ -14,5 +14,5 @@ void __cdecl he_GrantScaledGold0a4(char* e)
 	float v;
 
 	v = gm_GetSeasonPrice(0x2b7, (*(char*)&gm_ActiveTownIndex));
-	cm_RequestTransferCurrencyNoKill(*(int*) (e + 4), -1, (*(char*)&gm_ActiveTownIndex), (int) ((gm_RandomFloat01() * 2.0 + flt_1_0) * v));
+	cm_RequestTransferCurrencyNoKill(*(int*) (e + 4), -1, (*(char*)&gm_ActiveTownIndex), ((gm_RandomFloat01() * 2.0 + flt_1_0) * v));
 }

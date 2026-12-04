@@ -77,7 +77,7 @@ void __cdecl he_HandleAccidentOutcome(int action, char* subject, char* owner,
 		msg.f2c = gm_GameTimeHour;
 		msg.f30 = gm_GameTimeSliceDword;
 		msg.fc = -1;
-		msg.f34 = (unsigned short) gm_GameTimeTailWord;
+		msg.f34 = gm_GameTimeTailWord;
 		msg.f36 = 2;
 		msg.f58 = *(int*) (p + 4);
 		cm_SendCopyEntityData(&msg);

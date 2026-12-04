@@ -20,7 +20,7 @@ float __cdecl ahm_ConsumeEssenceCapacity(int entityId, int which, int* cap)
 		return flt_0_0;
 	}
 	d = flt_1_0 - v;
-	n = (int) (g_665284 * d);
+	n = (g_665284 * d);
 	m = *cap < n ? *cap : n;
 	*cap = m;
 	return d * ((float) m / n);

@@ -90,8 +90,8 @@ void __cdecl cm_DistributeStartingWares(int count, int size, int* faces)
 			for (j = 0; j < 5; j++) {
 				unsigned char b;
 
-				v = (float) (p->skills[j] + bonus[g_7e1fa0[i]]);
-				n = (int) (252.0f < v ? 252.0f : v);
+				v = (p->skills[j] + bonus[g_7e1fa0[i]]);
+				n = (252.0f < v ? 252.0f : v);
 				b = n < 0 ? 0 : n;
 				cm_AppendCommandSyncField(1, 1, (short) (&p->skills[j] - cm_PacketDeltaBase), &b);
 			}

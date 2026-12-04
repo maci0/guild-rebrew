@@ -24,11 +24,11 @@ int __cdecl gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsign
 	result = 0;
 	rec = 0;
 	if (building != 0) {
-		rec = (unsigned char*) (((unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[
+		rec = (((unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[
 (unsigned int) *building]));
 		found = gm_CheckStatLevel(playerIndex, gm_MapBuildingCatToGuildSlot(*rec));
 		if (*rec == 0x1d)
-			return gm_GetBuildingUiFlags((void*) (((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[playerIndex])), building, object);
+			return gm_GetBuildingUiFlags((((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[playerIndex])), building, object);
 		switch (*rec) {
 		case 33:
 				if (*(unsigned short*) (building + 0x25) == playerIndex)
@@ -181,12 +181,12 @@ int __cdecl gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsign
 					result = 0x503d;
 				if (*(unsigned short*) (building + 0x27) == playerIndex)
 					result |= 0x5660;
-				if (*(unsigned char*) (geb + 0x166) == 0xf)
+				if (geb[0x166] == 0xf)
 					result |= 0x30;
 				break;
 			case 28:
 				geb = (unsigned char*) (((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[playerIndex]));
-				if (gm_MapEntityStatRange(*(unsigned char*) (geb + 0x164)) == 8)
+				if (gm_MapEntityStatRange(geb[0x164]) == 8)
 					result = 1;
 				else if (gm_StartFilteredEntitySearch(
 				             2, 5, 9, 4,
@@ -229,7 +229,7 @@ int __cdecl gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsign
 		if (object == 0)
 			goto finish;
 		id = *object;
-		if (*(char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(unsigned int) id])) == 6) {
+		if (*(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(unsigned int) id])) == 6) {
 			if (id >= 0x91 && id <= 0x97)
 				result = 1;
 			else

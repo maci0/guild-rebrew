@@ -138,7 +138,7 @@ y_axis:
 	if (slot != -1) {
 		pos = d2_GetControlValue(slot);
 		if (*((unsigned char*) &SCROLL_ELEMENTS[slot] + 0x88) & 1) {
-			SCROLL_X(w) = (int) ((double) (w->limit - w->height) * (100 - pos) * *(const float*) 0x5eb7f0);
+			SCROLL_X(w) = ((double) (w->limit - w->height) * (100 - pos) * *(const float*) 0x5eb7f0);
 		}
 		if (w->limit < w->height) {
 			d2_ApplyElementEnabled(slot, 0);

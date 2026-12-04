@@ -69,13 +69,13 @@ unsigned int __cdecl ai_StartChangeProfession(int a0, char* a1, int a2, int* a3,
 	} while (i < 0x3c);
 	i = 0;
 	do {
-		if (*(unsigned char*) (i + lpGebaeudeINST) != 0) {
+		if (*(i + lpGebaeudeINST) != 0) {
 			p = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[lpGebaeudeINST[i]];
 			v12[gm_MapBuildingCatToGuildSlot(((BUILDING_PROTOTYPE*)p)->category)]++;
 		}
 		i += 0xa9;
 	} while (i < 0xa900);
-	limit = (int) (unsigned short) gm_RandomMod(4) + 1;
+	limit = (int) gm_RandomMod(4) + 1;
 	v10 = gm_RandomMod(0x10) & 0xffff;
 	v7 = 0x10;
 	do {

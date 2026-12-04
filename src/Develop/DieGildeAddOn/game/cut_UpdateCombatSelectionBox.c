@@ -53,13 +53,13 @@ void __cdecl cut_UpdateCombatSelectionBox(int a0)
 				o = *q;
 				if (o == 0)
 					continue;
-				if (*(char*) (o + 0x188) == 0)
+				if (o[0x188] == 0)
 					continue;
 				if ((gm_GetEntityControlMask(*cut_ActivePlayerEntity, o) & 0x800) == 0)
 					continue;
 				if (*(int*) (o + 0x184) == 0)
 					continue;
-				if (*(char*) (o + 8) == 0)
+				if (o[8] == 0)
 					continue;
 				if (!cut_DispatchTacticalOrder(a0, o))
 					continue;
@@ -67,7 +67,7 @@ void __cdecl cut_UpdateCombatSelectionBox(int a0)
 					d3snd_PlaySoundEffect(*(unsigned short*) o, g_772ee4, (int) g_68b844, -1);
 				else
 					d3snd_PlaySoundEffect(*(unsigned short*) o, g_772ee8, (int) g_68b844, -1);
-				*(char*) (o + 0x188) = 0;
+				o[0x188] = 0;
 			}
 		}
 	}
@@ -77,7 +77,7 @@ void __cdecl cut_UpdateCombatSelectionBox(int a0)
 			continue;
 		if (*(int*) (*(int*) (o + 0x184) + 0x8c) & 0x40)
 			continue;
-		sel = *(char*) (o + 0x188);
+		sel = o[0x188];
 		p = (char*) *(int*) (*(int*) (o + 0x184) + 0x34);
 		flags = *(unsigned char*) (p + SELBOX_TINT_OFF);
 		if (sel != 0) {

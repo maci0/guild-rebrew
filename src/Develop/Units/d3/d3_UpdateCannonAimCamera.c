@@ -79,7 +79,7 @@ void __cdecl d3_UpdateCannonAimCamera(char* o)
 
 	v[4] = *(float*) o - v[0] * 30.0f;
 	v[5] = *(float*) (o + 4) - v[1] * 30.0f + 20.0f;
-	v[6] = *(float*) (o + 8) - (float) (v[2] * 30.0f);
+	v[6] = *(float*) (o + 8) - (v[2] * 30.0f);
 	v[0] = *(float*) (o + 0x10);
 	v[1] = *(float*) (o + 0x14);
 	v[2] = *(float*) (o + 0x18);
@@ -112,11 +112,11 @@ void __cdecl d3_UpdateCannonAimCamera(char* o)
 	}
 	if (*(unsigned int*) (o + 0x78) + 0x54 > *(unsigned int*) (o + 0x6c)) {
 		if (*(unsigned int*) (o + 0x78) + 4 > *(unsigned int*) (o + 0x6c)) {
-			f = (float) (unsigned int) (*(unsigned int*) (o + 0x6c) -
+			f = (float) (*(unsigned int*) (o + 0x6c) -
 						    *(unsigned int*) (o + 0x78)) *
 			    0.25f;
 		} else {
-			u = 1.0f - (float) (unsigned int) (*(unsigned int*) (o + 0x6c) -
+			u = 1.0f - (float) (*(unsigned int*) (o + 0x6c) -
 							   *(unsigned int*) (o + 0x78) - 4) *
 					0.0125f;
 			f = u * u;

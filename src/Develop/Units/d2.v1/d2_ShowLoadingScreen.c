@@ -53,7 +53,7 @@ void __cdecl d2_ShowLoadingScreen(void)
 	g_1040488 = -1;
 	g_1040484 = -1;
 	g_104048c = -1;
-	d3_SetViewport((float) g_1040494, (float) d2_ScreenHeight, 0.0f, 0.0f, (*(int*)&d3_ViewportZNear), (*(int*)&d3_ViewportZFar), (*(int*)&d3_ProjectionDist), g_1040494, d2_ScreenHeight);
+	d3_SetViewport(g_1040494, d2_ScreenHeight, 0.0f, 0.0f, (*(int*)&d3_ViewportZNear), (*(int*)&d3_ViewportZFar), (*(int*)&d3_ProjectionDist), g_1040494, d2_ScreenHeight);
 	if (gm_ClientModeFlags & 4) {
 		g_7e1d40 = d2_LoadForm(0, 0, g_6a41d4);
 	} else {

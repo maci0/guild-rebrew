@@ -39,13 +39,13 @@ unsigned int __cdecl d3_MapImageToOctreePalette(unsigned char* input, char* outp
 	i = 0;
 	if (!dither) {
 		count = (unsigned int)width * height;
-		map = (unsigned char*)malloc(32768);
+		map = malloc(32768);
 		if (!map) {
 			return 0;
 		}
 		for (; i < 32768; i++) {
 			if (((COLOR_OCTREE_NODE**) 0x00632340)[5][i].count) {
-				map[i] = (unsigned char)d3_FindNearestPaletteColor(
+				map[i] = d3_FindNearestPaletteColor(
 				    (unsigned char)((i >> 7) & 128) | (unsigned char)((unsigned char)(i & 4) * 2) | ((unsigned char)(i >> 1) & 16) | ((unsigned char)(i >> 3) & 32) | ((unsigned char)(i >> 5) & 64),
 				    (unsigned char)((i >> 6) & 128) | (unsigned char)((i >> 4) & 64) | (unsigned char)((i >> 2) & 32) | (unsigned char)((unsigned char)(i & 2) << 2) | ((unsigned char)i & 16),
 				    (unsigned char)(((unsigned char)(i & 1) << 2 | (unsigned char)(i & 8)) * 2) | ((unsigned char)(i >> 1) & 32) | ((unsigned char)(i >> 3) & 64) | ((unsigned char)(i >> 5) & 128));
@@ -59,13 +59,13 @@ unsigned int __cdecl d3_MapImageToOctreePalette(unsigned char* input, char* outp
 	}
 	reverse = 0;
 	entries = width * 3 + 6;
-	clamp = (unsigned char*)malloc(768);
+	clamp = malloc(768);
 	clamp_mid = clamp + 256;
-	cache = (short*)malloc(65536);
+	cache = malloc(65536);
 	size = entries * 2;
-	a = (short*)malloc(size);
-	b = (short*)malloc(size);
-	error = (char*)malloc(512);
+	a = malloc(size);
+	b = malloc(size);
+	error = malloc(512);
 	if (clamp && cache && a && b && error) {
 		if (entries > 0) {
 			for (x = 0; x < entries; x++) {
@@ -75,7 +75,7 @@ unsigned int __cdecl d3_MapImageToOctreePalette(unsigned char* input, char* outp
 		memset(cache, 255, 65536);
 		for (x = 0; x < 256; x++) {
 			clamp_mid[x - 256] = 0;
-			clamp_mid[x] = (unsigned char)x;
+			clamp_mid[x] = x;
 			clamp_mid[x + 256] = 255;
 		}
 		for (x = 0; x < 256; x++) {
@@ -83,7 +83,7 @@ unsigned int __cdecl d3_MapImageToOctreePalette(unsigned char* input, char* outp
 			error[256 + x] = 20;
 		}
 		for (x = -20; x <= 20; x++) {
-			error[256 + x] = (char)x;
+			error[256 + x] = x;
 		}
 		for (row = 0; row < height; row++) {
 			if (reverse) {
@@ -106,7 +106,7 @@ unsigned int __cdecl d3_MapImageToOctreePalette(unsigned char* input, char* outp
 				bl = clamp_mid[input[2] + ((up[2] + 8) >> 4)];
 				key = (((r & 248) << 5) | (g & 248)) << 2 | (bl >> 3);
 				if (cache[key] < 0) {
-					cache[key] = (short)d3_FindNearestPaletteColor(r, g, bl);
+					cache[key] = d3_FindNearestPaletteColor(r, g, bl);
 				}
 				up += 3;
 				down -= 3;
@@ -115,15 +115,15 @@ unsigned int __cdecl d3_MapImageToOctreePalette(unsigned char* input, char* outp
 				dr = (error + 256)[r - d3_OctreePalette[0][index]];
 				dg = (error + 256)[g - d3_OctreePalette[1][index]];
 				db = (error + 256)[bl - d3_OctreePalette[2][index]];
-				down[0] = (short)dr;
+				down[0] = dr;
 				down[6] += (short)(dr * 3);
 				down[3] += (short)(dr * 5);
 				up[0] += (short)(dr * 7);
-				down[1] = (short)dg;
+				down[1] = dg;
 				down[7] += (short)(dg * 3);
 				down[4] += (short)(dg * 5);
 				up[1] += (short)(dg * 7);
-				down[2] = (short)db;
+				down[2] = db;
 				down[8] += (short)(db * 3);
 				down[5] += (short)(db * 5);
 				up[2] += (short)(db * 7);

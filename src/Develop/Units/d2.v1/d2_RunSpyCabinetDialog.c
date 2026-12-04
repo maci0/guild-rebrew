@@ -99,7 +99,7 @@ void __cdecl d2_RunSpyCabinetDialog(int a0)
 	q[0] = 1;
 	q[1] = 0x400;
 	q[4] = 6;
-	targetEntity = (char*) d2_OpenTargetPicker(q, (char*) *(int*) 0x14b5310, 0, 0);
+	targetEntity = d2_OpenTargetPicker(q, (char*) *(int*) 0x14b5310, 0, 0);
 	if (targetEntity == 0) {
 		d3_EndCameraAndUiMode();
 		return;

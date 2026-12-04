@@ -22,7 +22,7 @@ int __cdecl ai_StartObjektKaufen(int a1, int a2, int k, char* it, char* out)
 			if (s && gm_GetMsgField(g, s) >= 1) {
 				n = gm_GetSeasonTreasury(a2, gm_ActiveTownIndex);
 				if (*(float*) (it + 0x14) > 0.0f && *(float*) (it + 0x14) < 1.0f) {
-					n = (int) (n * *(float*) (it + 0x14));
+					n = (n * *(float*) (it + 0x14));
 				}
 				if (n >= (int) gm_GetSeasonPrice(*(int*) (it + 4), gm_ActiveTownIndex)) {
 					out[0] = 1;

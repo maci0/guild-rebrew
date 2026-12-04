@@ -42,7 +42,7 @@ float __cdecl gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, u
     firstOffset = entityId * 0x21c;
     v3 = *(int*) (firstOffset + ((int) &gm_EntitySlotTable + 0x170));
     if (v3) {
-        score = (float) gm_GetBuildingTechEffect((void*) v3, 4, 1);
+        score = gm_GetBuildingTechEffect((void*) v3, 4, 1);
     }
     if (*(char*) (firstOffset + ((int) &gm_EntitySlotTable + 0x166))) {
         amt_GetRoleTemplate(*(unsigned char*) (firstOffset + ((int) &gm_EntitySlotTable + 0x166)), q);

@@ -10,7 +10,7 @@ int __cdecl msx_SetStreamLoopCount(int streamHandle, int loopCount)
 {
 	int result = 0;
 
-	if (*(int*) &msx_Initialized != 0) {
+	if (*&msx_Initialized != 0) {
 		if (msx_FindStreamIndex(streamHandle) >= 0) {
 			AIL_set_stream_loop_count(streamHandle, loopCount);
 		} else {

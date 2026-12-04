@@ -112,7 +112,7 @@ int __cdecl ch_ReplanBlockedPath(int a0,int a1,int *a2)
     return -1;
   v35 = d3sm_GetObjectSuperMap(v27);
   ch_CopyMapBounds(((int)g_6b5c5c),v35);
-  v36 = (int)(0.5 + (g_662914 / *(float *)(v35 + 0x10)));
+  v36 = (0.5 + (g_662914 / *(float *)(v35 + 0x10)));
   if (v36 > 10)
     v36 = 10;
   v10 = *(int *)(v28 + 0xf8);
@@ -274,7 +274,7 @@ label_40892d:
       v10 = v6 + 2;
       for (; (v6 < v10 && (v6 < *(int *)(v28 + 0xf0))); v6 = v6 + 1) {
         v23 = (int *)(unsigned int)*(unsigned char *)(*(int *)(v28 + 0xf4) + v6 * 2);
-        v22 = (unsigned int)*(unsigned char *)(*(int *)(v28 + 0xf4) + 1 + v6 * 2);
+        v22 = *(unsigned char *)(*(int *)(v28 + 0xf4) + 1 + v6 * 2);
         ch_MarkGridDiamond(v23,v22,v37,(v6 == *(int *)(v28 + 0xf0) - 1) ? 0xd : 1,v27);
       }
     }
@@ -339,7 +339,7 @@ label_40892d:
         } while (v6 < *(int *)(v28 + 0xf0));
       }
       v23 = (int *)(unsigned int)*(unsigned char *)(*(int *)(v28 + 0xf4) + v27 * 2);
-      v22 = (unsigned int)*(unsigned char *)(*(int *)(v28 + 0xf4) + 1 + v27 * 2);
+      v22 = *(unsigned char *)(*(int *)(v28 + 0xf4) + 1 + v27 * 2);
       if ((*(int *)(a0 + 0x88) == CH_PATH_CONTEXT) || (v27 = 2, d3_CurrentFloor))
         v27 = 5;
       v4 = ch_FindWalkableCell(v35,*(int *)(a0 + 0x34) + 0x4c,v28 + 0x144,v23,v22,&v14,&v26,v36 * v27,*(unsigned int *)(v28 + 0x160) | 1);
@@ -399,7 +399,7 @@ label_40892d:
       *(unsigned int *)(v28 + 0xfc) = 0xffffffff;
       v23 = (int *)(unsigned int)*(unsigned char *)(*(int *)(v28 + 0xf4) + -2 + (v16 + v10) * 2);
       v1 = (float *)(v28 + 0x124);
-      v22 = (unsigned int)*(unsigned char *)(*(int *)(v28 + 0xf4) + -1 + *(int *)(v28 + 0xf0) * 2);
+      v22 = *(unsigned char *)(*(int *)(v28 + 0xf4) + -1 + *(int *)(v28 + 0xf0) * 2);
       v18 = v13;
       d3_GridPointToWorld(v13,v23,v22,v1);
       v27 = *(int *)(v28 + 0xf0);

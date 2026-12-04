@@ -52,7 +52,7 @@ float __cdecl eval_ObjektPreis2Credits(int id, int percentage)
     if (building != 0) {
         total = 0.0f;
         for (i = 0; i < 2; i++) {
-            total += (unsigned char) prototype->costs[i] *
+            total += prototype->costs[i] *
                 896.0f * 0.0013888888888888887;
         }
     } else {
@@ -75,7 +75,7 @@ float __cdecl eval_ObjektPreis2Credits(int id, int percentage)
                 g_143c860[id * 2]);
         }
     }
-    record->cache = (int) (price * 0.06875f);
+    record->cache = (price * 0.06875f);
     price = (float) (percentage & 0xff) * price;
     price *= 0.01f;
     return price * 2.2f;
@@ -176,7 +176,7 @@ float __cdecl eval_ObjektPreis2Credits(int id, int percent)
                     d2_ObjektNameTable[id * 2]);
         }
     }
-    r->price_cache = (int) (price * 0.06875f);
+    r->price_cache = (price * 0.06875f);
     price = (float) (percent & 0xff) * price;
     price *= 0.01f;
     return price * 2.2f;

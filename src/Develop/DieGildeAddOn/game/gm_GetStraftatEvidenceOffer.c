@@ -33,7 +33,7 @@ int __cdecl gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, sho
 						*outEntityId = *(short*) o;
 						extra = amt_GetEffectiveRoleLevel(*(unsigned short*) o, 1);
 						f = gm_CalcEntityFavor(*(unsigned short*) o, *(unsigned short*) referenceId, 1);
-						*a2 = (int) ((f * 0.005f + 0.5f) * (extra + sum) * 1600.0f);
+						*a2 = ((f * 0.005f + 0.5f) * (extra + sum) * 1600.0f);
 						*outCode = rec[0] & 0xff;
 						return 1;
 					}

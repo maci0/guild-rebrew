@@ -96,7 +96,7 @@ void __cdecl he_RunGetier(char* jobState)
 	if (ent != 0) {
 		tmp = gm_FindBuildingOwner(rec);
 		f = (double) gm_GetBuildingTechEffect(rec, 0xb, 1) * 0.01 + g_6629c8;
-		len = (int) ((gm_RandomMod(5) + 5) * f);
+		len = ((gm_RandomMod(5) + 5) * f);
 		cm_SendSellObjekt(*(int*) (ent + 2), -1, *(unsigned short*) (jobState + 0xae),
 			len, *(unsigned char*) &gm_ActiveTownIndex, 0);
 		io_FormatTextBuffer(text, 0x1809, 0x1805, rec);

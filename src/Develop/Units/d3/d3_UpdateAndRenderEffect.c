@@ -40,7 +40,7 @@ void __cdecl d3_UpdateAndRenderEffect(void *arg)
 	int emitted;
 
 
-	obj = (unsigned char *) arg;
+	obj = arg;
 	if (*(void **) (obj + 0x310) == 0 ||
 	    ((char (__cdecl *) (void *, unsigned int)) *(void **) (obj + 0x310))(obj, gm_GameTicks) == 0) {
 		d3_FreeMeshObject(obj);
@@ -65,7 +65,7 @@ void __cdecl d3_UpdateAndRenderEffect(void *arg)
 		}
 	}
 	d3_ComposeObserverMatrix((char*) obj + 0xe8,
-				 (char*) (~-((*(unsigned char *) (obj + 0x2fc) & 0x20) != 0) & (unsigned int) d3_ActiveCamera), 0, matrix);
+				 (char*) (~-((obj[0x2fc] & 0x20) != 0) & (unsigned int) d3_ActiveCamera), 0, matrix);
 	first = (int) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl;
 	(*(int (__stdcall **) (int, int, float*)) (first + 0x94))((int) g_6b5de0, 0x100, matrix);
 	if (cnt > 0) {

@@ -54,7 +54,7 @@ int __cdecl gm_AdvanceRoundCounters(int flag)
 		int out[0xe];
 
 		do {
-			gm_CalcEntityTaxSlots((unsigned short) i, out, flag); *(int*) (p + 4) = 0; *(int*) p = 0;
+			gm_CalcEntityTaxSlots(i, out, flag); *(int*) (p + 4) = 0; *(int*) p = 0;
 			if (gm_QueuedCommandCount > 0x40) {
 				cm_StepCommandQueue();
 				gm_QueuedCommandCount = 0;
@@ -80,7 +80,7 @@ int __cdecl gm_AdvanceRoundCounters(int flag)
 					ptrs[n] = ent;
 					n++;
 				}
-				ent = (char*) gm_FindNextFilteredEntity();
+				ent = gm_FindNextFilteredEntity();
 			}
 		}
 	}

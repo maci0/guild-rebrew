@@ -109,7 +109,7 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 		g1f4 = (int) win;
 	}
 
-	sel = (int) gm_GetEntityTableEntry((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + (int) (char*) gm_EntitySlotTable);
+	sel = gm_GetEntityTableEntry((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + (int) gm_EntitySlotTable);
 	k = (((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c;
 	*(int*) (sel + 0x3c) += *(int*) (k + 0x7f4e44) + *(int*) (k + 0x7f4e40);
 	d3_SetNodePosition((char*) d3_ActiveCamera, (int*) (sel + 0x8c));
@@ -130,7 +130,7 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 	d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, "BLACK", 0x1e, 10);
 	d2_SetForm(dlg, 2);
 	io_AppendText((char*) (0x7d));
-	gm_PackGameTime((void*) (char*) gm_GameTime, stamp);
+	gm_PackGameTime(gm_GameTime, stamp);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x2007));
 	k = (((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c;
@@ -214,8 +214,8 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 		if (*(short*) (ent + 0x27) == (short) (((unsigned short)gm_LocalPlayerSlot) & 0xffff) ||
 		    *(short*) (ent + 0x25) == (short) (((unsigned short)gm_LocalPlayerSlot) & 0xffff)) {
 			b = *(unsigned char*) ent;
-			kind = gm_GetBuildingTypeCategory((int) b);
-			n = gm_CalcBuildingRoundBalance(ent, (int) (((unsigned short)gm_LocalPlayerSlot) & 0xffff), info);
+			kind = gm_GetBuildingTypeCategory(b);
+			n = gm_CalcBuildingRoundBalance(ent, (((unsigned short)gm_LocalPlayerSlot) & 0xffff), info);
 			if (n != 0 || (kind != 5 && kind != 6)) {
 				c1fc += *(int*) ((char*) info + 0x44);
 				e1ec += *(int*) ((char*) info + 0xc);
@@ -229,11 +229,11 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 	i = 0; k = 0;
 	if (n > 0) {
 		do {
-			dbl = (double) *(int*) ((char*) (int) v1d0[i] + 0xc0) * 0.01
-				* *(int*) ((char*) (int) v1d0[i] + 0xb4);
-			c1fc = (int) (c1fc + dbl);
-			k = (int) (k + dbl);
-			d1f8 = (int) (d1f8 + dbl);
+			dbl = (double) *(int*) ((char*) v1d0[i] + 0xc0) * 0.01
+				* *(int*) ((char*) v1d0[i] + 0xb4);
+			c1fc = (c1fc + dbl);
+			k = (k + dbl);
+			d1f8 = (d1f8 + dbl);
 			i++;
 		} while (i < n);
 		if (k != 0) {
@@ -242,7 +242,7 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 	}
 	k = (((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c;
 	if (*(char*) (k + 0x7f4e06) != 0 || *(char*) (k + ADDR_7F4E09) != 0) {
-		amt_ProcessPrivilegeIncome(((unsigned short)gm_LocalPlayerSlot), 0, v1d0);
+		amt_ProcessPrivilegeIncome((gm_LocalPlayerSlot), 0, v1d0);
 		k = (((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c;
 		h1f0 = (-(*(char*) (k + 0x7f4ca9) != 0) & 0x28) + 0x253;
 		b = *(unsigned char*) (k + 0x7f4e06);
@@ -256,7 +256,7 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 		d1f8 += v1d0[1] + v1d0[2];
 		c1fc += v1d0[1] + v1d0[2];
 	}
-	n = gm_CalcEntityTaxSlots(((unsigned short)gm_LocalPlayerSlot), (int*)&revenue, 0);
+	n = gm_CalcEntityTaxSlots((gm_LocalPlayerSlot), (int*)&revenue, 0);
 	if (n != 0) {
 		i = 0;
 		do {
@@ -264,7 +264,7 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 			if (revenue.names[i] == 0) {
 				break;
 			}
-			io_AppendText((char*) (0x6a4340), (unsigned char) revenue.names[i] + 0x1f64,
+			io_AppendText((char*) (0x6a4340), revenue.names[i] + 0x1f64,
 				revenue.vals2[i], revenue.vals[i]);
 			b200 += revenue.vals[i];
 			d1f8 -= revenue.vals[i];
@@ -281,11 +281,11 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 	i = 0;
 	if (n > 0) {
 		do {
-			dbl = (double) *(int*) ((char*) (int) v1d0[i] + 0xc0) * 0.01
-				* *(int*) ((char*) (int) v1d0[i] + 0xb4);
-			b200 = (int) (b200 + dbl);
-			runningTotal = (int) (runningTotal + dbl);
-			d1f8 = (int) (d1f8 - dbl);
+			dbl = (double) *(int*) ((char*) v1d0[i] + 0xc0) * 0.01
+				* *(int*) ((char*) v1d0[i] + 0xb4);
+			b200 = (b200 + dbl);
+			runningTotal = (runningTotal + dbl);
+			d1f8 = (d1f8 - dbl);
 			i++;
 		} while (i < n);
 	}
@@ -299,7 +299,7 @@ void __cdecl d2_RunRoundSummaryDialog(void)
 	} else if (c1fc < 0) {
 		io_AppendText((char*) (0x204e), c1fc);
 	}
-	n = gm_AccumulateTyped2((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + (int) (char*) gm_EntitySlotTable);
+	n = gm_AccumulateTyped2((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + (int) gm_EntitySlotTable);
 	io_AppendText((char*) (0x2029), ((n - f1e8) - e1ec) - runningTotal);
 	d2_ToggleActionPopupBar(0xffff);
 	d2_ClearSurface(d2_ScreenSurface);
@@ -346,14 +346,14 @@ fold:
 		d2_ReleaseOverlaySprite((unsigned char*) g1f4);
 		g1f4 = 0;
 	}
-	n = gm_CheckAndCollectEntityDebt((char*) ((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + (int) (char*) gm_EntitySlotTable),
+	n = gm_CheckAndCollectEntityDebt((char*) ((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + (int) gm_EntitySlotTable),
 		-(f1e8 + e1ec + runningTotal));
 	if (n != 0) {
 		memset(panel, 0, 0x114);
-		*(unsigned char*) (panel + 8) = 9;
-		*(unsigned char*) (panel + 0x26) = 0x60;
+		panel[8] = 9;
+		panel[0x26] = 0x60;
 		*(int*) (panel + 0x14) = -1;
-		*(unsigned char*) (panel + 0x30) = 1;
+		panel[0x30] = 1;
 		*(int*) (panel + 0xc) = *(int*) ((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + 0x7f4ca4);
 		*(int*) (panel + 0x34) = *(int*) (panel + 0xc);
 		if (g1f4 != 0) {

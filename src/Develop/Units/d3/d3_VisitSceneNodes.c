@@ -82,7 +82,7 @@ void __cdecl d3_ProjectObjectVertices(char* object)
                     } else {
                         fog = *(double*)0x5eb978;
                     }
-                    *(unsigned char*)(vertex + 0x4f) = (unsigned char)(int)fog;
+                    *(unsigned char*)(vertex + 0x4f) = (int)fog;
                 }
             }
         } else {
@@ -123,7 +123,7 @@ void __cdecl d3_ProjectObjectVertices(char* object)
     mesh = *(char**)(object + 0x1cc);
     face = *(char**)(mesh + 4);
     for (i = *(unsigned int*)(mesh + 0xc); i != 0; --i, face += 0x28) {
-        flags = (unsigned char)face[0x24];
+        flags = face[0x24];
         if ((signed char)flags < 0) {
             a = *(char**)face;
             b = *(char**)(face + 4);

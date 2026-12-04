@@ -48,10 +48,10 @@ void __cdecl evt_RunScriptLine(char* o, char* line)
 	}
 	for (i = 0; i < count; i++) {
 		p = tokens + i * 0x40;
-		if (*(int*) &g_6b25b0 > 1) {
+		if (*&g_6b25b0 > 1) {
 			num = _isctype(*p, 4);
 		} else {
-			num = *(unsigned char*) (*(unsigned char**) (int) &g_6b23a4 + *p * 2) & 4;
+			num = *(*(unsigned char**) (int) &g_6b23a4 + *p * 2) & 4;
 		}
 		if (num != 0) {
 			values[i] = atoi(p);

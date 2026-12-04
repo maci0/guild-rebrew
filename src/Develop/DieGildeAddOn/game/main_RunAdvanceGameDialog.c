@@ -45,7 +45,7 @@ void __cdecl main_RunAdvanceGameDialog(void)
 		}
 		g_7766a8 = saved;
 		g_774660 = 0;
-		g_675308 = (float) (saved * g_665e40 + 0.25);
+		g_675308 = (saved * g_665e40 + 0.25);
 		d2_DestroyForm(h);
 		d2_DispatchTutorialInput(0xb, 0, 1, 0);
 	}

@@ -26,13 +26,13 @@ int __cdecl ai_RunBestechung(int obj, char* target_desc, int bribe_data)
 	float f;
 	void* e;
 
-	if (*(char*) target_desc != 7) {
+	if (*target_desc != 7) {
 		return 0;
 	}
 	if (*(char*) bribe_data != 0x12) {
 		return 0;
 	}
-	e = gm_LookupEntityRecordById(*(int*) ((char*) target_desc + 4));
+	e = gm_LookupEntityRecordById(*(int*) (target_desc + 4));
 	if (e == 0) {
 		return 0;
 	}
@@ -44,10 +44,10 @@ int __cdecl ai_RunBestechung(int obj, char* target_desc, int bribe_data)
 		f = flt_4;
 	}
 	v = *(int*) ((char*) bribe_data + 0x10) + 1;
-	r = (int) (v * f);
+	r = (v * f);
 	cm_RequestCopyEntityData(*(int*) ((char*) obj + 4), *(int*) ((char*) e + 4), r, 1);
 	cm_RequestChangeBits(*(int*) ((char*) obj + 4), 0x1e8, 4, 0x400, 0);
-	if (*(char*) ((char*) e + 2) == 6 || *(char*) ((char*) e + 2) == 7) {
+	if (*((char*) e + 2) == 6 || *((char*) e + 2) == 7) {
 		io_FormatTextBuffer(buf, 0x1751, *(unsigned short*) obj, *(int*) ((char*) bribe_data + 8));
 		he_PostEntityMessage(*(int*) ((char*) e + 4), -1, buf, 0, 0x5fb, str_NACHRICHTEN_HS_22);
 	}

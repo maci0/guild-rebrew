@@ -32,7 +32,7 @@ int __cdecl ai_EvaluateLaw0x0d(Ent* e, int unused, int* out)
 	v = MAXF(MINF((3.0f - e->mood) * (*(float*) ((char*) e + 0x1c) * (1.0f / 700.0f)), 1.0f), 0.0f);
 	gm_GetLawEntry(0xd, &st);
 	d = st.v[2] - st.v[1];
-	x = (int) (d * v + st.v[1]);
+	x = (d * v + st.v[1]);
 	if (abs(x - st.v[6]) > 3) {
 		*out = x;
 		return 1;

@@ -144,7 +144,7 @@ void __cdecl gm_ApplyCannonImpact(int applyDamage, int impactId, int projectileP
 		if (*(int*) (rec + 1) == -1) {
 			continue;
 		}
-		if (*(char*) rec == 0) {
+		if (*rec == 0) {
 			continue;
 		}
 		if (*(int*) (rec + 0x61) == 0) {
@@ -155,7 +155,7 @@ void __cdecl gm_ApplyCannonImpact(int applyDamage, int impactId, int projectileP
 		s1 = cx - pv.x;
 		s2 = cy - pv.y;
 		tmp = cz - pv.z;
-		dist = (float) sqrt(s1 * s1 + s2 * s2 + tmp * tmp);
+		dist = sqrt(s1 * s1 + s2 * s2 + tmp * tmp);
 		if (best == 0 || bestdist > dist) {
 			bestdist = dist;
 			best = rec;
@@ -281,11 +281,11 @@ void __cdecl gm_ApplyCannonImpact(int applyDamage, int impactId, int projectileP
 				msg[0x36] = 2;
 				*(int*) (msg + 0x58) = *(int*) (p + 1);
 				*(int*) (msg + 0x5c) =
-				    (int) out.slot[i].strength;
+				    out.slot[i].strength;
 				msg[0xb0] = 1;
 				cm_SendCopyEntityData(msg);
 			} else if (out.slot[i].type == 2) {
-				neg = (char) (int) -out.slot[i].strength;
+				neg = (int) -out.slot[i].strength;
 				cm_BeginPacketFieldDelta(p, *(int*) (p + 1));
 				cm_AppendPacketFieldValue(1, 1, 0x5c, &neg);
 				cm_RequestChangeAttribute();

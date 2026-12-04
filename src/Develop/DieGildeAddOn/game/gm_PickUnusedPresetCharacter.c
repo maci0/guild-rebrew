@@ -31,7 +31,7 @@ found:
 	cursor = (float*) ((char*) g_68e020 + 0x30 + off);
 	n = 0xe;
 	do {
-		*cursor = (float) (cursor[-1] * g_662a20);
+		*cursor = (cursor[-1] * g_662a20);
 		cursor += 3;
 		n--;
 	} while (n != 0);

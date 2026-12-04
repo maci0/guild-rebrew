@@ -103,7 +103,7 @@ void __cdecl he_RunSpionage(char* ctx)
 		idx = *(int*) (ctx + 0xbc);
 		tries = 0x100;
 		do {
-			hit = (unsigned char*) (lpGebaeudeINST + idx * 0xa9);
+			hit = (lpGebaeudeINST + idx * 0xa9);
 			proto = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*hit];
 			mask = 0;
 			mask2 = 0;

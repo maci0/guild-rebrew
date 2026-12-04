@@ -78,7 +78,7 @@ void __cdecl gm_HandleAllianceCommand(int cmd, int obj, int arr, int id, int ext
 
 			fh = gm_GetSeasonPrice(0x17a, gm_ActiveTownIndex);
 			fy = gm_GetSeasonPrice(0x179, gm_ActiveTownIndex);
-			step = (int) (fh + fy);
+			step = (fh + fy);
 			total = 0;
 			io_FormatTextBuffer(text1, 0x189a, obj, step);
 			if (n > 0) {

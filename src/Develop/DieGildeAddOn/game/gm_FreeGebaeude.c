@@ -29,7 +29,7 @@ int __cdecl gm_FreeGebaeude(unsigned char* o)
 	if (*o == 0) {
 		return -2;
 	}
-	if (*(unsigned short*) (o + 0x27) != 0xffff && (*(unsigned char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (o + 0x27)].entity_type) == 6) {
+	if (*(unsigned short*) (o + 0x27) != 0xffff && (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (o + 0x27)].entity_type) == 6) {
 		hp_RemoveProdEntry(*(int*) (o + 1));
 	}
 	switch (*o) {

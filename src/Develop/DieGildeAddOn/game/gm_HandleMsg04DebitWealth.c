@@ -29,7 +29,7 @@ int __cdecl gm_HandleMsg04DebitWealth(int* request)
 	}
 	v = 0xffff & (gm_RandomMod)(4);
 	d = (double) v + 1.0;
-	v = (int) ((double) gm_CalcPersonWealth(*(short*) ent) * d * 0.01);
+	v = ((double) gm_CalcPersonWealth(*(short*) ent) * d * 0.01);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, v);
 	cm_RequestTransferCurrencyNoKill(*request, -1, gm_ActiveTownIndex, v);
 	he_PostEntityMessage(1[ent], ent[1], buf, 0x100 < strlen(buf), 0x603, 0);

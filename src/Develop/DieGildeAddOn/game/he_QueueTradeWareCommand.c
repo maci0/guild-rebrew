@@ -46,7 +46,7 @@ int __cdecl he_QueueTradeWareCommand(char* rec, char* e, char* obj)
 	l.id = *(int*) (e + 4);
 	l.f4 = 6;
 	strcpy(l.name, obj);
-	*(char*) &l.f20 = (char) c;
-	*((char*) &l.f20 + 1) = (char) a;
+	*(char*) &l.f20 = c;
+	*((char*) &l.f20 + 1) = a;
 	return cm_SendUpdateCutsceneEntitySlot(*(int*) (rec + 0x10), &l);
 }

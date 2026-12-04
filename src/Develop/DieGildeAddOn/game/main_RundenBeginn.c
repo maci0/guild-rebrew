@@ -51,7 +51,7 @@ void __cdecl main_RundenBeginn(void)
 		bufA[i] = 0;
 	nt_FormatPacketStats();
 	nt_ResetPacketStats();
-	sprintf(bufA, "main_RundenBeginn(): init round no %i", *(int*) &g_774950);
+	sprintf(bufA, "main_RundenBeginn(): init round no %i", *&g_774950);
 	slot2 = (char*) &gm_SlotTableKindView;
 	do {
 		if (*(unsigned short*) (slot2 - 2) == 0xffff)
@@ -59,10 +59,10 @@ void __cdecl main_RundenBeginn(void)
 		slot = slot2 - 2;
 		if (*(unsigned char*) slot2 < 1 || *(unsigned char*) slot2 > 8)
 			goto next;
-		if (*(int*) &nt_ClientSocket != -1) {
+		if (*&nt_ClientSocket != -1) {
 			if (gm_IsLocalSimEntity(slot) == 0)
 				goto next;
-			if (*(int*) &nt_ClientSocket != -1 && *(unsigned char*) slot2 == 7)
+			if (*&nt_ClientSocket != -1 && *(unsigned char*) slot2 == 7)
 				goto next;
 		}
 		if (*(unsigned char*) slot2 == 6 || *(unsigned char*) slot2 == 5) {
@@ -125,16 +125,16 @@ void __cdecl main_RundenBeginn(void)
 			eventValue = gm_GetBuildingTechEffect((int) p, 3, 1);
 			if (eventValue != 0) {
 				io_FormatTextBuffer(bufG, 0x3fd7, p);
-				n = (int) he_RegisterApEvent(*(unsigned short*) slot, bufG, eventValue, 0);
+				n = he_RegisterApEvent(*(unsigned short*) slot, bufG, eventValue, 0);
 				if (n != 0)
 					*(char*) n -= 1;
 			}
-			p = (char*) gm_FindNextFilteredEntity();
+			p = gm_FindNextFilteredEntity();
 		}
 		tmp = *(int*) (disp + 0x31) + 4;
 		tmp += he_SumEventValuesForSubject(*(unsigned short*) slot);
 		cm_RequestModifyHealth(*(int*) (slot + 4), tmp);
 next:
 		slot2 += 0x21c;
-	} while ((int) slot2 < (int) (int) &g_85a0a2);
+	} while ((int) slot2 < (int) &g_85a0a2);
 }

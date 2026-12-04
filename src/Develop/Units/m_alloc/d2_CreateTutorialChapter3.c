@@ -70,7 +70,7 @@ TaskNode* __cdecl d2_CreateTutorialChapter3(void)
 	int* p;
 
 	first = 0;
-	p = (int*) m_alloc(0x74, (char*) ADDR_6A89DC);
+	p = m_alloc(0x74, (char*) ADDR_6A89DC);
 	if (p == 0) {
 		goto fail;
 	}

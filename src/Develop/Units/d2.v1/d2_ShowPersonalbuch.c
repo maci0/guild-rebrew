@@ -305,7 +305,7 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 	k = 0;
 	p = f.book + 0x22c;
 	for (f.v10 = 0; f.v10 < 0xc; f.v10++) {
-		if (f.v10 >= (int) ((unsigned char) f.row[0x231] + (unsigned char) f.row[0x232]))
+		if (f.v10 >= ((unsigned char) f.row[0x231] + (unsigned char) f.row[0x232]))
 			break;
 		y = k / 2;
 		if (y >= 2) {
@@ -347,7 +347,7 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 			d2_TurnBookPagesForward((int) f.book);
 		if (*(unsigned char*) 0x14cf950 == 0xcb)
 			d2_TurnBookPagesBack((int) f.book);
-		if (*(char*) (f.book + 0x270) != 0)
+		if (*(f.book + 0x270) != 0)
 			goto L6fa2;
 		if (f.v50 != -1) {
 			f.v3c = d2_GetControlValue(f.v50);
@@ -424,7 +424,7 @@ L69b6:
 			x = y % 3;
 			trec = *(unsigned short*) ADDR_774970 * 0x21c;
 			t = gm_ConvertUnitsToAmount((int) e, *(char*) ADDR_773D75);
-			if (gm_CheckEntityStock((int) (trec + 0x7f4ca0), t) == 0)
+			if (gm_CheckEntityStock((trec + 0x7f4ca0), t) == 0)
 				goto L6cb7;
 			if (f.v30 > 0) {
 				f.v38 = f.v30;
@@ -460,7 +460,7 @@ L6cb7:
 		if (c == f.v48 && f.v48 != -1
 			&& *(signed char*) 0x7747b0 >= 0) {
 			e = (char*) f.v2c;
-			if (e != 0 && *(char*) (e + 8) != 0)
+			if (e != 0 && e[8] != 0)
 				goto L6fa2;
 			t = he_StartHandlungSearch(2, 0, 7, 3, G(a1 + 1));
 			if (t != 0) {
@@ -679,12 +679,12 @@ L6fa2:
 				io_FormatTextBuffer(f.txt164c, 0x1a27, 4);
 				d2_ShowModalMessageBox(f.txt164c, 4);
 			} else {
-				t = (int) (gm_GetTypeWageBase(
+				t = (gm_GetTypeWageBase(
 					(unsigned char*) (*(unsigned short*) (a1 + 0x27) * 0x21c + 0x7f4ca0),
 					*a1, -1, 1) * ((double) *(int*) (a1 + 0x3d) * 0.01));
-				x = (int) (gm_GetTypeWageBase((unsigned char*) e, *a1, -1, 0) *
+				x = (gm_GetTypeWageBase((unsigned char*) e, *a1, -1, 0) *
 					((double) *(int*) (a1 + 0x3d) * 0.01));
-				if (*(char*) (e + 9)) {
+				if (e[9]) {
 					io_FormatTextBuffer(f.txt9fc, 0x1a29,
 						*(unsigned short*) e,
 						(unsigned char) f.row[0x22f] + 0x230);

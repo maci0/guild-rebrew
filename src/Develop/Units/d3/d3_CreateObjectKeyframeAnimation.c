@@ -20,7 +20,7 @@ int* __cdecl d3_CreateObjectKeyframeAnimation(char* object,
         d3_FreeObjectAnimation(object);
     if (*(int*)(object + 0x218) == 4 || *(int*)(object + 0x218) == 3 ||
         *(int*)(object + 0x21c) == 4) {
-        animation = (int*)m_alloc(0x44, (char*)0x5f929c);
+        animation = m_alloc(0x44, (char*)0x5f929c);
         animation[0] = count;
         *(D3_ANIMATION_OPTIONS*)(animation + 11) = options;
         animation[4] = 100;
@@ -29,7 +29,7 @@ int* __cdecl d3_CreateObjectKeyframeAnimation(char* object,
         ((unsigned char*)animation)[0x2d] &= 0xdf;
         ((unsigned char*)animation)[0x34] =
             (((unsigned char*)animation)[0x34] & 0xdf) | 0x10;
-        keys = (char*)m_alloc(count * 0x58, (char*)0x5f9280);
+        keys = m_alloc(count * 0x58, (char*)0x5f9280);
         animation[16] = (int)keys;
         memcpy(keys, frames, animation[0] * 0x58);
         *(int*)(keys + animation[0] * 0x58 - 0x58) =

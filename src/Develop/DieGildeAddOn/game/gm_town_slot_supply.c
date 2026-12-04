@@ -26,9 +26,9 @@ int __cdecl gm_CalcTownSlotTargetStock(int a, int b)
 		return 0;
 	}
 	if (a == 0) {
-		return (int) (gm_CityPopulation * g_85ab80[0].slots[b].unk_08 * g_665b80 + 0.5);
+		return (gm_CityPopulation * g_85ab80[0].slots[b].unk_08 * g_665b80 + 0.5);
 	}
-	return (int) (g_85ab80[a].unk_00 * g_85ab80[a].slots[b].unk_08 * g_665b78);
+	return (g_85ab80[a].unk_00 * g_85ab80[a].slots[b].unk_08 * g_665b78);
 }
 
 extern float flt_0_0;
@@ -53,13 +53,13 @@ int __cdecl gm_CalcTownSlotProductionSupply(int a, int b)
 	for (j = 0; j < 4; j++) {
 		if (c[0x40 + j * 8] != 0) {
 			for (e = gm_StartFilteredEntitySearch(1, 5, *(unsigned char*) (c + 0x40 + j * 8)); e != 0; e = gm_FindNextFilteredEntity()) {
-				sum = (int) (sum + *(float*) (c + 0x44 + j * 8));
+				sum = (sum + *(float*) (c + 0x44 + j * 8));
 			}
 		}
 	}
-	sum = (int) (sum * 0.5);
+	sum = (sum * 0.5);
 	if (*(float*) (c + 0x24) != flt_0_0) {
-		sum = (int) (*(float*) (c + 0x24) / *(float*) (c + 0x20) * sum);
+		sum = (*(float*) (c + 0x24) / *(float*) (c + 0x20) * sum);
 	}
 	return sum;
 }

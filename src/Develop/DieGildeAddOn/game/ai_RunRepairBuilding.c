@@ -24,8 +24,8 @@ int __cdecl ai_RunRepairBuilding(char* entity, char* repairReq, char* treasuryRe
     *(int*) (msg + 0x58) = *(int*) (repairReq + 4);
     *(int*) (msg + 0x5c) = *(int*) (repairReq + 0x10);
     cm_SendLogAction(g_67e330);
-    cm_RequestMoveCredits(-1, *(int*) (treasuryReq + 4), (char) gm_ActiveTownIndex,
-        (int) (*(float*) (repairReq + 0x14)));
+    cm_RequestMoveCredits(-1, *(int*) (treasuryReq + 4), gm_ActiveTownIndex,
+        (*(float*) (repairReq + 0x14)));
     cm_SendCopyEntityData(msg);
     cm_SendTraceEnd(g_67e330);
     entry = (char*) gm_GetEntityTableEntry(entity);

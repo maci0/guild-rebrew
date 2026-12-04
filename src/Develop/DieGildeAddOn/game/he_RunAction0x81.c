@@ -40,14 +40,14 @@ void __cdecl he_RunAction0x81(char* rec)
 	}
 	n = *(int*) (rec + 0xb0);
 	r = *(int*) (rec + 0xac);
-	d = (double) r;
-	if (d < ceil((double) (r + n))) {
-		d = (double) *(int*) (rec + 0xac);
+	d = r;
+	if (d < ceil((r + n))) {
+		d = *(int*) (rec + 0xac);
 	} else {
-		d = ceil((double) (*(int*) (rec + 0xb0) + *(int*) (rec + 0xac)));
+		d = ceil((*(int*) (rec + 0xb0) + *(int*) (rec + 0xac)));
 	}
-	want = (int) d;
-	si = (unsigned short) gm_RandomMod(0x300);
+	want = d;
+	si = gm_RandomMod(0x300);
 	left = 0x300;
 	do {
 		if (cnt >= want) {
@@ -55,14 +55,14 @@ void __cdecl he_RunAction0x81(char* rec)
 		}
 		slot = ((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[si]);
 		if (*(unsigned short*) slot != 0xffff &&
-		    *(unsigned char*)&((ENTITY_RECORD_VIEW*)slot)->entity_type <= 4 &&
-		    *(unsigned char*)&((ENTITY_RECORD_VIEW*)slot)->side == *(int*) (rec + 0xb4)) {
-			cm_BeginPacketFieldDelta(slot, *(int*)&((ENTITY_RECORD_VIEW*)slot)->entity_id);
+		    *&((ENTITY_RECORD_VIEW*)slot)->entity_type <= 4 &&
+		    *&((ENTITY_RECORD_VIEW*)slot)->side == *(int*) (rec + 0xb4)) {
+			cm_BeginPacketFieldDelta(slot, *&((ENTITY_RECORD_VIEW*)slot)->entity_id);
 			cm_AppendPacketFieldDelta(1, 1, 0xc, (char*) &flag);
 			cm_RequestChangeAttribute();
 			cnt++;
 		}
-		si = (unsigned short) ((si + 1) % 0x300);
+		si = ((si + 1) % 0x300);
 	} while (--left);
 	if (cnt < want) {
 		*(pos14_7f4c00*) (rec + 0x52) = gm_GameTime;

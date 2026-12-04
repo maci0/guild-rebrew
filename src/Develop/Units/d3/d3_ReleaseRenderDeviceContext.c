@@ -30,7 +30,7 @@ void __cdecl d3_ReleaseRenderDeviceContext(int a)
 	for (i = 0; i < 8; i++) {
 		e = q;
 		for (j = 0; j < 8; j++) {
-			if (*(char*) (e + 4) != 0) {
+			if (e[4] != 0) {
 				m_FreeTracked((void*) *(int*) e);
 				*(int*) e = 0;
 				m_FreeTracked((void*) *(int*) (e - 4));

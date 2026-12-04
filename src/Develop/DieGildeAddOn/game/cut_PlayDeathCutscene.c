@@ -161,7 +161,7 @@ void __cdecl cut_PlayDeathCutscene(void* arg)
 			f10 = 100.0f;
 			cm_AppendPacketFieldDelta(4, 1, 0x1c, &f10);
 			cm_AppendPacketFieldDelta(4, 1, 0x24, &alo);
-			*(char*) ((char*) obj + 8) = 100;
+			*((char*) obj + 8) = 100;
 			cm_RequestChangeAttribute();
 			cm_RequestChangeBits(*(int*) ((char*) obj + 4), 0x1cc, 4, 2, 0);
 		}
@@ -178,9 +178,9 @@ void __cdecl cut_PlayDeathCutscene(void* arg)
 			cm_AppendPacketFieldDelta(4, 1, 0x24, &f10);
 			cm_RequestChangeAttribute();
 			cm_RequestChangeBits(*(int*) ((char*) obj + 4), 0x1cc, 4, 2, 0);
-			*(char*) ((char*) obj + 8) = 100;
+			*((char*) obj + 8) = 100;
 		} else if ((gm_ClientModeFlags & 8) != 0) {
-			*(char*) ((char*) obj + 8) = 0;
+			*((char*) obj + 8) = 0;
 			idxval = yslot;
 			g_774954 = 1;
 			if (idxval != 0) {

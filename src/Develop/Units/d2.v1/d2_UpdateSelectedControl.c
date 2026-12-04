@@ -190,7 +190,7 @@ int __cdecl d2_UpdateSelectedControl(void)
 					} else {
 						ACTIVE_CURSOR_ID = ACTIVE_CREATE(
 						    (short) ACTIVE_TEXT_X,
-						    (short) (ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET),
+						    (ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET),
 						    ACTIVE_TOOLTIP_IMAGE);
 					}
 				} else if (ACTIVE_CURSOR_ID != -1) {

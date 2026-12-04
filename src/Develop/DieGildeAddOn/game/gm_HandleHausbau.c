@@ -180,7 +180,7 @@ LfailB:
 			*(int*) (buildAction + 0x70) = -1;
 			return;
 		}
-		v8 = he_CreateGebaeudeSceneModel((void*) (buildAction + 0xe4), (void*) (buildAction + 0xd4), (void*) v15,
+		v8 = he_CreateGebaeudeSceneModel((void*) (buildAction + 0xe4), (void*) (buildAction + 0xd4), v15,
 			(void*) (buildAction + 0xf0), (void*) buildAction);
 		if (!v8) {
 			*(int*) (buildAction + 0x84) = cm_SendSetHE(-1, (void*) buildAction);
@@ -188,7 +188,7 @@ LfailB:
 			return;
 		}
 		d3_BindEntitySceneObject(*(int*) (v15 + 0x61), v15, 2);
-		v8 = *(unsigned char*) v15;
+		v8 = *v15;
 		v27 = (int) &((Building5744c0*) lpGebaeudePROT)[v8];
 		if (gm_AllEntitiesControllable) {
 			*(int*) (buildAction + 0xc4) = d3_CountBuildStageMeshes(buildAction);
@@ -224,7 +224,7 @@ LfailB:
 				v17[0] = v17[0] - *(float*) (v16 + 0x40);
 				v17[1] = v17[1] - *(float*) (v16 + 0x44);
 				v17[2] = v17[2] - *(float*) (v16 + 0x48);
-				v29 = (float) sqrt(v17[2] * v17[2] + v17[1] * v17[1] + v17[0] * v17[0]);
+				v29 = sqrt(v17[2] * v17[2] + v17[1] * v17[1] + v17[0] * v17[0]);
 				if (v29 < v21
 					&& d3_FindSceneObject(*(int*) (v11 + (int) lpGebaeudeINST + 0x61),
 						0x100, 0, ADDR_68149C)) {
@@ -295,11 +295,11 @@ LfailB:
 		*(int*) (buildAction + 0x60) = gm_GameTime.a;
 		*(int*) (buildAction + 0x64) = gm_GameTime.b;
 		*(int*) (buildAction + 0x68) = gm_GameTime.c;
-		*(unsigned short*) (buildAction + 0x6c) = (unsigned short) gm_GameTime.d;
+		*(unsigned short*) (buildAction + 0x6c) = gm_GameTime.d;
 		*(int*) (buildAction + 0x52) = gm_GameTime.a;
 		*(int*) (buildAction + 0x56) = gm_GameTime.b;
 		*(int*) (buildAction + 0x5a) = gm_GameTime.c;
-		*(unsigned short*) (buildAction + 0x5e) = (unsigned short) gm_GameTime.d;
+		*(unsigned short*) (buildAction + 0x5e) = gm_GameTime.d;
 		gm_AddTime((void*) (buildAction + 0x52), 0, 10, 0);
 		*(int*) (buildAction + 0x70) = *(int*) (buildAction + 0x70) + 1;
 		*(int*) (buildAction + 0xb4) = 0;
@@ -335,7 +335,7 @@ LfailB:
 					v17[0] = v17[0] - *(float*) (v20 + 0);
 					v17[1] = v17[1] - *(float*) (v20 + 4);
 					v17[2] = v17[2] - *(float*) (v20 + 8);
-					v29 = (float) sqrt(v17[2] * v17[2] + v17[1] * v17[1] + v17[0] * v17[0]);
+					v29 = sqrt(v17[2] * v17[2] + v17[1] * v17[1] + v17[0] * v17[0]);
 					if (v29 < v21
 						&& (v24 = d3_FindSceneObject(*(int*) (v11 + (int) lpGebaeudeINST + 0x61),
 							0x100, 0, ADDR_68149C)) != 0) {
@@ -408,12 +408,12 @@ LfailB:
 			}
 			v9 = gm_SlotTableKindView[*(unsigned short*) (v15 + 0x27)].kind;
 			if (v9 == 6 || v9 == 5 || v9 == 7) {
-				d3_CreateEntityFlagPennant((void*) v15);
+				d3_CreateEntityFlagPennant(v15);
 			}
 			d3_ReleaseUnusedSceneObjects();
 			if (*(int*) (*(int*) (v15 + 0x61) + 0x1ec)) {
 				if (d3_ComputeObjectBoundingSphere(*(int*) (v15 + 0x61), (int) d3_ActiveCamera, v17, &v21)) {
-					v31 = (int) (v21 * 1.8);
+					v31 = (v21 * 1.8);
 					v8 = evt_LoadGfxScript((char*) 0x6a7da0);
 					if (v8) {
 						evt_CallScriptFunction(v8, 6, (int) v17[0], (int) v17[1], (int) v17[2],
@@ -422,20 +422,20 @@ LfailB:
 					}
 				}
 			}
-			rd_ConnectBuildingToSupermap(*(int*) (v15 + 0x61), *(unsigned char*) v15);
+			rd_ConnectBuildingToSupermap(*(int*) (v15 + 0x61), *v15);
 			if (*(unsigned char*) (buildAction + 0x78) & 2) {
 				cm_RequestChangeBits(*(int*) (v15 + 1), 0x5a, 2, 0, 1);
-				if (*(unsigned char*) v15 >= 4 && *(unsigned char*) v15 <= 7) {
+				if (*v15 >= 4 && *v15 <= 7) {
 					*(int*) v20 = gm_GameTime.a;
 					*(int*) (v20 + 4) = gm_GameTime.b;
 					*(int*) (v20 + 8) = gm_GameTime.c;
-					*(unsigned short*) (v20 + 12) = (unsigned short) gm_GameTime.d;
+					*(unsigned short*) (v20 + 12) = gm_GameTime.d;
 					cm_BeginPacketFieldDelta(v15, *(int*) (v15 + 1));
 					cm_AppendPacketFieldDelta(1, 0xe, 0x69, v20);
 					cm_RequestChangeAttribute();
 				}
 				if (gm_SlotTableKindView[*(unsigned short*) (v15 + 0x27)].kind == 6) {
-					if (*(unsigned char*) v15 >= 4 && *(unsigned char*) v15 <= 7) {
+					if (*v15 >= 4 && *v15 <= 7) {
 						io_FormatTextBuffer(messageText, 0x1c2f, v15);
 						fcn_00545e80(((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (v15 + 0x27)].entity_id,
 							*(int*) (buildAction + 0x10), messageText, 1, 0x5f6, *(int*) (v15 + 1), -1, 0,
@@ -456,7 +456,7 @@ LfailB:
 						if ((*(char*) (v27 - 2) == 6 || *(char*) (v27 - 2) == 7)
 							&& *(int*) v27 != ((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (v15 + 0x27)].entity_id) {
 							io_FormatTextBuffer(messageText, 0x1c30, *(unsigned short*) (v15 + 0x27),
-								(void*) (*(unsigned char*) v15 * 0xe + 0x48e));
+								(void*) (*v15 * 0xe + 0x48e));
 							fcn_00545e80(*(int*) v27, -1, messageText, 0, 0x607, *(int*) (v15 + 1), -1, 0,
 								(char*) 0x6a7d68);
 						}
@@ -468,11 +468,11 @@ LfailB:
 				}
 				cm_RequestSysMessage(0xc, v19);
 			}
-			v9 = *(unsigned char*) v15;
+			v9 = *v15;
 			if (v9 >= 4 && v9 <= 7) {
 				v27 = (int) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (v15 + 0x27)].unk_170;
 				v8 = *(int*) v27;
-				if (!v8 || *(unsigned char*) v8 > (unsigned char) v9) {
+				if (!v8 || *(unsigned char*) v8 > v9) {
 					*(int*) v27 = (int) v15;
 				}
 			}

@@ -89,7 +89,7 @@ void __cdecl d2_PositionControl(int a1, int a2, int index)
 		e->clip_right = a1 + e->width;
 	}
 	if (e->parent != 0) {
-		r = (Rect469 *) e->parent;
+		r = e->parent;
 		t = (r->y1 > e->clip_top) ? r->y1 : e->clip_top;
 
 
@@ -124,8 +124,8 @@ void __cdecl d2_PositionControl(int a1, int a2, int index)
 	}
 	switch (kind) {
 	case 4:
-		*(unsigned short *) ((char*) g_100e7a0 + 0xe + e->value_088 * 20) = (unsigned short) e->x;
-		*(unsigned short *) ((char*) g_100e7a0 + 0x10 + e->value_088 * 20) = (unsigned short) e->y;
+		*(unsigned short *) ((char*) g_100e7a0 + 0xe + e->value_088 * 20) = e->x;
+		*(unsigned short *) ((char*) g_100e7a0 + 0x10 + e->value_088 * 20) = e->y;
 		break;
 	case 0x40:
 		w = &d2_Windows[e->value_088];

@@ -41,13 +41,13 @@ int __cdecl gm_IsEligibleHeir(char* a, char* b)
 		if (*p == -1) {
 			continue;
 		}
-		other = (char*) gm_LookupEntityRecordById(*p);
+		other = gm_LookupEntityRecordById(*p);
 		if (other != 0 && gm_CheckEntityAgeLimit(*(unsigned short*) other) == 0 && (unsigned char) other[8] > 0) {
 			break;
 		}
 	}
 	if (i < 8) return 0; if (first > 2) {
-		other = (char*) gm_LookupEntityRecordById(*refs);
+		other = gm_LookupEntityRecordById(*refs);
 		if (other != 0 && (unsigned char) other[8] > 0) {
 			return 0;
 		}

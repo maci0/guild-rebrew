@@ -50,7 +50,7 @@ void __cdecl d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int
         v4 = &a1[0x51];
         do {
             if (*(int*) (v1[4] + v7) != -1) {
-                v4[-1] = (int) (v1[4] + v7);
+                v4[-1] = (v1[4] + v7);
                 rowCount += 1;
                 v6 = *(unsigned int*) (v7 + v1[4]);
                 v4[-2] = 0xffffffff;
@@ -156,14 +156,14 @@ void __cdecl d2_PopulateHireCandidateRows(unsigned int a0, unsigned int* a1, int
                 } while (v14 < rowCount);
             }
         }
-        io_AppendText((char*) ((int) 0x6a9668), 0x4101, (int) v12);
+        io_AppendText((char*) (0x6a9668), 0x4101, (int) v12);
         io_FormatTextBuffer(v12, 0x6a9660,
                      *(unsigned short*) ((char*) v1 + 10) + 0x578);
-        io_AppendText((char*) ((int) 0x6a9668), 0x4102, (int) v12);
+        io_AppendText((char*) (0x6a9668), 0x4102, (int) v12);
         io_FormatTextBuffer(v12, 0x6a9658,
                      (int) (((float) *(unsigned char*) ((char*) v1 + 0xc) /
                             255.0f) * 100.0f));
-        io_AppendText((char*) ((int) 0x6a9668), 0x4103, (int) v12);
+        io_AppendText((char*) (0x6a9668), 0x4103, (int) v12);
         if (a3 == 1) {
             v14 = d2_CurrentWindowId;
             v6 = d2_AddWindowTextButton(

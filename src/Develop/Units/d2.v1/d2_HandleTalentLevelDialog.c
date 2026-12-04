@@ -46,7 +46,7 @@ void __cdecl d2_HandleTalentLevelDialog(Panel* p)
 	int id;
 	int v;
 
-	id = (int) p->id;
+	id = p->id;
 	rec = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id]);
 	if (gm_LocalPlayerSlot != p->id) {
 		return;
@@ -113,7 +113,7 @@ open:
 		d3snd_QueueSound(-8, 0, "_TALENT_STUFE", p->sub - 1, 0x64);
 	} else {
 		io_AppendText((char*) ((int) p->kind + 0x16ec));
-		d3snd_QueueSound(-8, 0, "_TALENT_MAX", (int) p->kind, 0x64);
+		d3snd_QueueSound(-8, 0, "_TALENT_MAX", p->kind, 0x64);
 	}
 	d3snd_QueueSound(-7, 0, "MausclickLinks_s_01", -1, 0);
 	d2_SetForm(*(int*) (p->handle + 8), 2);

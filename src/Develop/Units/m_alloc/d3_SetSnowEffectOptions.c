@@ -90,7 +90,7 @@ void __cdecl d3_SetSnowEffectOptions(Snow* r, int n, ...)
 		case 1:
 			if (*++p >= r->cap) {
 				k = *p + 100;
-				buf = (Flake*) m_alloc(k * sizeof(Flake), (char*) ADDR_677604);
+				buf = m_alloc(k * sizeof(Flake), (char*) ADDR_677604);
 				if (buf == 0) {
 					return;
 				}

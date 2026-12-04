@@ -53,9 +53,9 @@ void __cdecl d2_EnterObjektInterior(void* objMessage)
 
 	message = objMessage;
 	sub = -1;
-	save10 = *(int*) &d3_CurrentContextIndex;
+	save10 = *&d3_CurrentContextIndex;
 	*(void**) &sv_SelectedBuilding = message;
-	*(int*) &evt_ActiveContextId = *(int*) ((char*) message + 2);
+	*&evt_ActiveContextId = *(int*) ((char*) message + 2);
 	g_675310 = *(int*) ((char*) message + 2);
 	g_774658 = g_774650 + 1;
 	save[0] = *(int*) &d3_SavedCameraPos;
@@ -86,7 +86,7 @@ void __cdecl d2_EnterObjektInterior(void* objMessage)
 					(*(void**) &d3_ActiveScene, 4, (char*) t + 0x214, 0);
 			}
 		}
-		sub = *(int*) &evt_LastGfxScriptId;
+		sub = *&evt_LastGfxScriptId;
 		d3_SetNodePosition(*(void**) &d3_ActiveCamera, (char*) *(void**) &d3_ActiveCamera + 0x5c);
 		d3_SetObjectRotation(*(void**) &d3_ActiveCamera, (char*) *(void**) &d3_ActiveCamera + 0x90);
 		saved688 = (char*)d3_CameraHorizontalIndex;
@@ -161,14 +161,14 @@ void __cdecl d2_EnterObjektInterior(void* objMessage)
 				(*(void**) &d3_ActiveScene, 5, (char*) t + 0x298, 0);
 		}
 	}
-	if (*(int*) &evt_LastGfxScriptId != -1) {
-		evt_WaitForScriptExit(*(int*) &evt_LastGfxScriptId);
+	if (*&evt_LastGfxScriptId != -1) {
+		evt_WaitForScriptExit(*&evt_LastGfxScriptId);
 	}
 	d3_DeinitUniverse(3);
 	d3_SelectSceneContext(save10, 0);
 	*(void**) &sv_SelectedBuilding = 0;
 	*(unsigned short*) (*(int*) &d2_InteriorBuilding + 0x29) = 0xfd;
-	*(int*) &evt_ActiveContextId = 0;
+	*&evt_ActiveContextId = 0;
 	g_67530c = *(int*) (*(int*) &d2_InteriorBuilding + 1);
 	save10 = *(int*) (*(int*) &d2_InteriorBuilding + 0x5d);
 	g_675310 = *(int*) ((char*) gm_QueryEntities(save10, 2, 6, 0, 0xfd) + 2);

@@ -80,13 +80,13 @@ AI_TURN_ENTITY* __cdecl ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 		b = 0;
 		cm_BeginPacketFieldDelta((int) entity, *(int*) (entity + 4));
 		cm_AppendPacketFieldDelta(1, 1, 0x215, &b);
-		d = abs((int) bestscore);
-		b = (unsigned char) (d / 3 + 1);
+		d = abs(bestscore);
+		b = (d / 3 + 1);
 		if ((((int) b < gm_DifficultyLevel + gm_DifficultyLevel + 0x23) ? (int) b : (gm_DifficultyLevel + gm_DifficultyLevel + 0x23))
 		    <= gm_DifficultyLevel + gm_DifficultyLevel + 0xf) {
-			b = (unsigned char) (gm_DifficultyLevel + gm_DifficultyLevel + 0xf);
+			b = (gm_DifficultyLevel + gm_DifficultyLevel + 0xf);
 		} else if ((int) b >= gm_DifficultyLevel + gm_DifficultyLevel + 0x23) {
-			b = (unsigned char) (gm_DifficultyLevel + gm_DifficultyLevel + 0x23);
+			b = (gm_DifficultyLevel + gm_DifficultyLevel + 0x23);
 		}
 		cm_AppendPacketFieldDelta(1, 1, 0x216, &b);
 		h = (char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[best];
@@ -97,7 +97,7 @@ AI_TURN_ENTITY* __cdecl ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 		he_NotifyFeudDeclared(entity, h);
 		return 0;
 	}
-	other = (char*) gm_LookupEntityRecordById(*(int*) (entity + 0x210));
+	other = gm_LookupEntityRecordById(*(int*) (entity + 0x210));
 	if ((entity[0x166] == 0 && entity[0x169] == 0 && entity[2] != 5) || other == 0) {
 		goto reset;
 	}
@@ -118,7 +118,7 @@ AI_TURN_ENTITY* __cdecl ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 	if ((unsigned char) entity[0x215] > 3) {
 		return (AI_TURN_ENTITY*) other;
 	}
-	b = (unsigned char) ((int) gm_RandomMod(2) + 1);
+	b = ((int) gm_RandomMod(2) + 1);
 	cm_BeginPacketFieldDelta((int) entity, *(int*) (entity + 4));
 	cm_AppendPacketFieldValue(1, 1, 0x215, &b);
 	if ((int) (unsigned char) entity[0x215] + b > 3) {
@@ -161,7 +161,7 @@ pulse:
 	return 0;
 
 pulse2:
-	b = (unsigned char) (entity[0x216] + 1);
+	b = (entity[0x216] + 1);
 	b2 = 1;
 	cm_BeginPacketFieldDelta((int) entity, *(int*) (entity + 4));
 	cm_AppendPacketFieldDelta(1, 1, 0x215, &b);

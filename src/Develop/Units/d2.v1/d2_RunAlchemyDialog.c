@@ -64,7 +64,7 @@ void __cdecl d2_RunAlchemyDialog(int a0)
 
 	memset(rec, 0, sizeof(rec));
 	count = 0;
-	pt[0] = (unsigned int)gm_FindOrAllocHeadSet(0, 0x52);
+	pt[0] = gm_FindOrAllocHeadSet(0, 0x52);
 	for (i = 0; i < 3; i++) {
 		r = ahm_GetDrawSlot(i);
 		if (*(int *)r != 0) {
@@ -105,7 +105,7 @@ void __cdecl d2_RunAlchemyDialog(int a0)
 			ent[0x5c / 4] = 1;
 			d2_AddToRadioGroup(idx, item[i]);
 			r = rec[off / 4];
-			rp = (char *)r;
+			rp = r;
 			io_FormatTextBuffer(buf, 0x68b3f8, *(unsigned int *)(0x14b5908 + *(int *)(rp + 0x10) * 4), *(unsigned int *)(0x14b596c + *(int *)(rp + 0x14) * 4));
 			id = d2_EqualizeWindowButtonWidths(0, y - 0x30, buf, keep);
 			base = *(int *)(0x1015f4c + keep * 0x3cc);

@@ -69,13 +69,13 @@ void __cdecl d2_DrawWindow(int windowIndex, int a1)
 	g_772554 = saved;
 	if (rec) {
 		if (rec % 8 == 0) {
-			*(char*) (b + 0x270) = 8;
+			b[0x270] = 8;
 		} else if (rec % 6 == 0) {
-			*(char*) (b + 0x270) = 6;
+			b[0x270] = 6;
 		} else if (rec % 4 == 0) {
-			*(char*) (b + 0x270) = 4;
+			b[0x270] = 4;
 		} else if (rec % 2 == 0) {
-			*(char*) (b + 0x270) = 2;
+			b[0x270] = 2;
 		}
 	}
 
@@ -102,7 +102,7 @@ void __cdecl d2_DrawWindow(int windowIndex, int a1)
 			}
 		}
 		if (*(int*) (b + 0x3c0) != -1) {
-			itoa((int) ((float) *(int*) (sw + 0x254) / (float) *(int*) (sw + 0x274) + 0.5f), buf, 10);
+			itoa(((float) *(int*) (sw + 0x254) / (float) *(int*) (sw + 0x274) + 0.5f), buf, 10);
 			d2_SetLabelText(*(unsigned int*) (b + 0x3c0), buf);
 		}
 	}

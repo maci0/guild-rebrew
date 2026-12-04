@@ -135,7 +135,7 @@ int __cdecl d3_int_io_LoadFloor(char* stream, unsigned int version)
 					if (version >= 0x3a6c00ad) {
 						bio_rd_array_quick(stream, desc.listA, &desc.listD);
 					}
-					desc.recs = (FLOOR_WATER_REC*) m_alloc(desc.count * 0x158, (char*) ADDR_67AC08);
+					desc.recs = m_alloc(desc.count * 0x158, (char*) ADDR_67AC08);
 					saved = 0;
 
 					while (saved < desc.count) {

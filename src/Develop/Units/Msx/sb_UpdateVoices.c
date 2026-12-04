@@ -65,9 +65,9 @@ void __cdecl sb_UpdateVoices(void)
                         if ((unsigned int)(now - p->start10) < (unsigned int)g_678de8)
                         {
                             if (p->flags14 & 1)
-                                msx_SetSampleVolume(p->obj, (int)((float)(unsigned int)(now - p->start10) / (unsigned int)g_678de8 * (unsigned int)p->speed24));
+                                msx_SetSampleVolume(p->obj, ((float)(unsigned int)(now - p->start10) / (unsigned int)g_678de8 * (unsigned int)p->speed24));
                             else
-                                msx_SetSampleVolume(p->obj, (int)((float)(unsigned int)(p->start10 - now + g_678de8) / (unsigned int)g_678de8 * (unsigned int)p->speed24));
+                                msx_SetSampleVolume(p->obj, ((float)(unsigned int)(p->start10 - now + g_678de8) / (unsigned int)g_678de8 * (unsigned int)p->speed24));
                         }
                         else if (p->flags14 & 2)
                         {
@@ -125,7 +125,7 @@ void __cdecl sb_UpdateVoices(void)
                     now = gm_GameTicks * 8 + gm_GameTicks * 4 + gm_GameTicks;
                     if ((unsigned int)(now - p->start10) < (unsigned int)g_678dec)
                         msx_SetSampleVolume(p->obj,
-                            (int)((float)(unsigned int)(now - p->start10) / (unsigned int)g_678dec * (unsigned int)p->speed24));
+                            ((float)(unsigned int)(now - p->start10) / (unsigned int)g_678dec * (unsigned int)p->speed24));
                     else
                         sb_StopVoice(p, 0);
                 }

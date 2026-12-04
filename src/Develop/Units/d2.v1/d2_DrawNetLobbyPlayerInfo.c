@@ -42,7 +42,7 @@ void __cdecl d2_DrawNetLobbyPlayerInfo(void)
 		g_779c6c = *(int*) (rec + 0xc);
 	d2_SetForm(d2_NetLobbyForm, 3);
 	io_AppendText((char*) ((int) str_dollar_C));
-	i = *(int*)&((D2_CONTROL_TL*)d2_Controls)[d2_AddElementToWindow(5, 10, g_779c6c + 0x59a, d2_CurrentWindowId)].width + 0xf;
+	i = *&((D2_CONTROL_TL*)d2_Controls)[d2_AddElementToWindow(5, 10, g_779c6c + 0x59a, d2_CurrentWindowId)].width + 0xf;
 	if (!g_779c70) {
 		v = txt_MaleTitleFirst;
 	} else {
@@ -50,7 +50,7 @@ void __cdecl d2_DrawNetLobbyPlayerInfo(void)
 	}
 	sprintf(buf, "%s %s %s", v, g_779c72, g_779c82);
 	x = 10;
-	y = *(int*)&((D2_CONTROL_TL*)d2_Controls)[d2_EqualizeWindowButtonWidths(i, x, buf, d2_CurrentWindowId)].height + 2;
+	y = *&((D2_CONTROL_TL*)d2_Controls)[d2_EqualizeWindowButtonWidths(i, x, buf, d2_CurrentWindowId)].height + 2;
 	x = x + y;
 	if (g_779c70 == 1)
 		v = g_14a595c[g_779c6b];

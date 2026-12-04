@@ -25,7 +25,7 @@ int __cdecl cm_RequestCreateGeb(int a, int b, float* v, tri12* w)
 	if (b == 0)
 		return -1;
 	*(int*) (buf + 0x10) = a;
-	buf[0x18] = (char) b;
+	buf[0x18] = b;
 	*(quad16*) (buf + 0x19) = *(quad16*) v;
 	*(tri12*) (buf + 0x29) = *w;
 	sprintf(buf + 0x9c, g_68ae9c, v[0], v[1], v[2]);

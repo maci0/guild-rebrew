@@ -8,7 +8,7 @@ void __cdecl d3_InitFloorChunkGeometry(char* chunk, unsigned int width, unsigned
     char* point;
     char* polygon;
     side = width >> (lod & 31);
-    chunk[0x5e] = (char)255;
+    chunk[0x5e] = 255;
     *(int*)(chunk + 0x58) = 0;
     chunk[0x61] = 0;
     *(int*)(chunk + 0x20) = 0;

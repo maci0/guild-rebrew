@@ -65,7 +65,7 @@ void __cdecl d3d_PrecacheTexture(void* t)
     }
     device = d3d_Device;
     result = ((int (__stdcall*)(void*, int, int, void*, int, int)) (*(void***) device)[28])(
-        device, 4, 0x1c4, (void*) d3d_PrecacheBuffer, 3, 0);
+        device, 4, 0x1c4, d3d_PrecacheBuffer, 3, 0);
     d3d_LastResult = result;
     if (result != 0) {
         d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", 0x168,
@@ -120,7 +120,7 @@ void __cdecl d3d_SetBlendAndAlphaState(char blend, char additive, unsigned int t
     unsigned char key;
     int enabled;
 
-    key = (unsigned char)test;
+    key = test;
     if (blend || additive) {
         if (*(unsigned char*)0x63342e == 0) {
             SET_BLEND_STATE(0x2f, 0x10, 0x505, 0x5fb360);

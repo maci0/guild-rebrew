@@ -104,11 +104,11 @@ char __cdecl d3_Init(D3_INIT_CONFIG* cfg)
 	g_1042fc0 = 6;
 	g_1042557 |= 2;
 	g_1043277 |= 2;
-	d3_InitSceneObject(((char*)&g_1043060));
+	d3_InitSceneObject((&g_1043060));
 	d3_InitSceneObject(d3_SceneObjectSentinel);
 	n = g_14ce7e0;
 	d3_ObjectListHead = d3_SceneObjectSentinel;
-	g_1042538 = ((char*)&g_1043060);
+	g_1042538 = (&g_1043060);
 	d3_ActiveCamera = 0;
 	g_1042c38 = g_1042d00;
 	g_1042ef8 = 0;
@@ -134,8 +134,8 @@ char __cdecl d3_Init(D3_INIT_CONFIG* cfg)
 	g_6b8018 = 1;
 	d3_SetViewport(g_10529e0.x, g_10529e0.y, g_10529e0.cw, g_10529e0.ch, g_10529e0.f4c, g_10529e0.f50, g_10529e0.f54, g_10529e0.w, g_10529e0.h);
 	d3_CurrentContextIndex = 0;
-	g_1052bc4 = (float) atan2(g_1052bbc, d3_ProjectionDist);
-	g_1052bb8 = (float) atan2(g_1052bb4, d3_ProjectionScaleY);
+	g_1052bc4 = atan2(g_1052bbc, d3_ProjectionDist);
+	g_1052bb8 = atan2(g_1052bb4, d3_ProjectionScaleY);
 	{
 		int len;
 

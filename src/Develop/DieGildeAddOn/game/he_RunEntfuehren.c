@@ -115,7 +115,7 @@ void __cdecl he_RunEntfuehren(char* action)
 			*(int*) (action + 0x70) = -1;
 			return;
 		}
-		ent = (char*) gm_SetupEntityQuery(obj);
+		ent = gm_SetupEntityQuery(obj);
 		if (ent == 0) {
 			*(int*) (action + 0x70) = -1;
 			return;
@@ -137,7 +137,7 @@ void __cdecl he_RunEntfuehren(char* action)
 		*(int*) (action + 0x70) = 1;
 		return;
 	case 1:
-		ent2 = (char*) gm_SearchTable67(*(int*) (action + 0xb0));
+		ent2 = gm_SearchTable67(*(int*) (action + 0xb0));
 		if (ent2 == 0) {
 			*(int*) (action + 0x70) = -1;
 			return;
@@ -165,7 +165,7 @@ void __cdecl he_RunEntfuehren(char* action)
 	case 2:
 		obj = (char*) gm_LookupEntityRecordById(*(int*) (action + 0xac));
 		hs = (char*) gm_LookupEntityRecordById(
-		    *(int*) (ENTFUEHREN_PLAYER_ID_BASE + (unsigned short) *(unsigned short*) (action + 8) * 0x21c));
+		    *(int*) (ENTFUEHREN_PLAYER_ID_BASE + *(unsigned short*) (action + 8) * 0x21c));
 		ent = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0xb4));
 		if (ent == 0 || obj == 0 || hs == 0) {
 			*(int*) (action + 0x70) = -1;
@@ -175,7 +175,7 @@ void __cdecl he_RunEntfuehren(char* action)
 			*(int*) (action + 0x70) = -1;
 			return;
 		}
-		ent2 = (char*) gm_SetupEntityQuery(ent);
+		ent2 = gm_SetupEntityQuery(ent);
 		total = 0;
 		n = 8;
 		p = action + 0x8c;
@@ -190,7 +190,7 @@ void __cdecl he_RunEntfuehren(char* action)
 			}
 			p += 4;
 		} while (--n != 0);
-		countf = (float) cnt;
+		countf = cnt;
 		t = gm_GetBuildingTechEffect((unsigned char*) ent, 0xf, 1);
 		if ((float) ((((float) t * 0.01f + g_6629c8) *
 		              (countf * 0.1f + flt_1_0) *
@@ -244,7 +244,7 @@ void __cdecl he_RunEntfuehren(char* action)
 				}
 			}
 			cm_BeginPacketFieldDelta(ent, *(int*) (ent + 1));
-			cm_AppendPacketFieldDelta(4, 1, (unsigned short) (ent - cm_PacketDeltaBase + 0x65), obj + 4);
+			cm_AppendPacketFieldDelta(4, 1, (ent - cm_PacketDeltaBase + 0x65), obj + 4);
 			cm_RequestChangeAttribute();
 			cm_SendBlockCharacter(*(int*) (obj + 4), 5, 0);
 			{
@@ -277,7 +277,7 @@ void __cdecl he_RunEntfuehren(char* action)
 					r = (char*) gm_LookupEntityRecordById(*(int*) p);
 					upto = (unsigned short) gm_RandomMod((int) *(float*) (r + 0x1c));
 					gm_ApplyEntityHealthDelta(*(unsigned short*) r,
-					             (int) -((double) upto * g_6653f8 +
+					             -((double) upto * g_6653f8 +
 					                     (double) *(float*) (r + 0x1c) * 0.5));
 				}
 				p += 4;

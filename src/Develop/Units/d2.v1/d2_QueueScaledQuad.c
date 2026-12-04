@@ -55,23 +55,23 @@ int __cdecl d2_QueueScaledQuad(int x, int y, char* image, float scale)
 		    y > d2_ClipBottom)
 			return 0;
 		if (x < d2_ClipLeft) {
-			ox = (float) (d2_ClipLeft - x);
+			ox = (d2_ClipLeft - x);
 			x = d2_ClipLeft;
-			w = (int) ((float) *(unsigned short*) (image + 2) - ox);
+			w = ((float) *(unsigned short*) (image + 2) - ox);
 		}
 		if (y < g_7725fc) {
-			oy = (float) (g_7725fc - y);
+			oy = (g_7725fc - y);
 			y = g_7725fc;
-			h = (int) ((float) *(unsigned short*) (image + 6) - oy);
+			h = ((float) *(unsigned short*) (image + 6) - oy);
 		}
 		if ((float) w * scale + (float) x > (float) d2_ClipRight)
 			w = d2_ClipRight - x;
 		if ((float) h * scale + (float) y > (float) d2_ClipBottom)
-			h = (int) ((float) (d2_ClipBottom - y) / scale);
+			h = ((float) (d2_ClipBottom - y) / scale);
 		if (w <= 0 || h <= 0)
 			return 0;
-		if (!d2_BuildQuadVertices(x, y, (int) ((float) w * scale + 0.5f),
-		                  (int) ((float) h * scale + 0.5f), (Vtx47ba20*) rec))
+		if (!d2_BuildQuadVertices(x, y, ((float) w * scale + 0.5f),
+		                  ((float) h * scale + 0.5f), (Vtx47ba20*) rec))
 			return 0;
 		q = *(int**) (image + 0x28);
 		q = (int*) *q;

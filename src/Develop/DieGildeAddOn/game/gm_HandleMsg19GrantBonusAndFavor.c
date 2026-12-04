@@ -56,7 +56,7 @@ int __cdecl gm_HandleMsg19GrantBonusAndFavor(int* request)
     t = gm_RandomMod(4) & 0xffff;
     d = (double) t + g_6629c8;
     v = gm_CalcPersonWealth(*(unsigned short*) rec);
-    r = (int) (0.01 * ((double) v * d));
+    r = (0.01 * ((double) v * d));
     cm_RequestTransferCurrencyNoKill(-1, request[0], gm_ActiveTownIndex, r);
     if (rec[0x169] == 0x1e) {
         mode = 0;

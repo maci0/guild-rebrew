@@ -12,7 +12,7 @@ int __cdecl gm_SumContainerCredits(int containerId)
     if (entry != 0) {
         do {
             total += *(int *) ((char *) entry + 0xe);
-            entry = (unsigned short *) gm_NextEntityQueryMatch();
+            entry = gm_NextEntityQueryMatch();
         } while (entry != 0);
     }
     return total;

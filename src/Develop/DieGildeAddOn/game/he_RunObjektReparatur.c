@@ -43,7 +43,7 @@ void __cdecl he_RunObjektReparatur(char* e)
 		if ((int) *((unsigned char*) item + 0x12) < *(int*) (e + 0xb4)) {
 			gm_ChangeObjektZustand(*(int*) (e + 0xac), i / *(int*) (e + 0xb8));
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
-			gm_AddTime((void*) (e + 0x52), 0, *(int*) (e + 0xb8) * 2, 0);
+			gm_AddTime((e + 0x52), 0, *(int*) (e + 0xb8) * 2, 0);
 		} else {
 			*(int*) (e + 0x70) = *(int*) (e + 0x70) + 1;
 		}
@@ -64,8 +64,8 @@ void __cdecl he_RunObjektReparatur(char* e)
 			}
 		}
 		cm_RequestChangeBits(*(int*) ((char*) item + 2), 0x13, 1, 0, 0x20);
-		ch = *(char*) (e + 0xb4);
-		cm_BeginPacketFieldDelta((char*) item, *(int*) ((char*) item + 2));
+		ch = e[0xb4];
+		cm_BeginPacketFieldDelta(item, *(int*) ((char*) item + 2));
 		cm_AppendPacketFieldDelta(1, 1, 0x12, &ch);
 		cm_RequestChangeAttribute();
 		he_FreeAction(e);

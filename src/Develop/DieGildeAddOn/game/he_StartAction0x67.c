@@ -16,7 +16,7 @@ int __cdecl cm_SendSetHE(int, char*);
 void __cdecl he_StartPacht(char* e)
 {
 	if ((e[0x78] & 4) == 0) {
-		*(pos14_7f4c00*) (e + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
+		*(pos14_7f4c00*) (e + 0x52) = (*&gm_GameTime);
 		gm_AddTime(e + 0x52, 0x18, 0, 0);
 		*(short*) (e + 0x56) = 9;
 		*(int*) (e + 0x58) = 0;

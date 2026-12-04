@@ -65,7 +65,7 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 			} while (sb_CheckVoicePlaying(node));
 		}
 	} else {
-		tickStart = (unsigned) gm_GameTicks;
+		tickStart = gm_GameTicks;
 		i = tickStart + 0xfaU;
 		if (i > gm_GameTicks) {
 			do {
@@ -92,7 +92,7 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 			} while (sb_CheckVoicePlaying(node));
 		}
 	} else {
-		tickStart = (unsigned) gm_GameTicks;
+		tickStart = gm_GameTicks;
 		i = tickStart + 0xfaU;
 		if (i > gm_GameTicks) {
 			do {
@@ -119,7 +119,7 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 			} while (sb_CheckVoicePlaying(node));
 		}
 	} else {
-		tickStart = (unsigned) gm_GameTicks;
+		tickStart = gm_GameTicks;
 		i = tickStart + 0xfaU;
 		if (i > gm_GameTicks) {
 			do {
@@ -149,7 +149,7 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 			}
 		}
 	} else {
-		tickStart = (unsigned) gm_GameTicks;
+		tickStart = gm_GameTicks;
 		i = tickStart + 0xfaU;
 		if (i > gm_GameTicks) {
 			do {

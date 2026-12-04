@@ -41,7 +41,7 @@ void __cdecl cut_PlaceCombatTeamAtDummies(int *arr, int teamTag)
         if (actor == 0)
             continue;
         p = gm_GetEquippedCombatGear(actor);
-        q = (unsigned long *)p;
+        q = p;
         if (q != 0 && (*q == 0x174 || *q == 0x176 || *q == 0x15e || *q == 0x160)) {
 
             sprintf(buf, ADDR_68BCD8, teamTag, special++);

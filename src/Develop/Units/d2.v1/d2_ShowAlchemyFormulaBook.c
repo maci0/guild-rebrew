@@ -149,7 +149,7 @@ void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 		item = d2_ShowTxt(x + 0x3c, y + 5, buf, wnd);
 		((D2_CONTROL_TL*) d2_Controls)[item].width = ((D2_WIN*)d2_Windows)[wnd].width / 2 - 10;
 		d2_SetElementFont(item, 0x54);
-		d2_DrawSegmentedBar(x + 0x3c, y + 0x19, (int) (*(float*) (src + 1) * g_66413c), 0x4df);
+		d2_DrawSegmentedBar(x + 0x3c, y + 0x19, (*(float*) (src + 1) * g_66413c), 0x4df);
 		count++;
 		ids++;
 	}
@@ -200,7 +200,7 @@ void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 				item = d2_ShowTxt(x + 0x3c, y + 5, buf2, wnd);
 				((D2_CONTROL_TL*) d2_Controls)[item].width = ((D2_WIN*)d2_Windows)[wnd].width / 2 - 10;
 				d2_SetElementFont(item, 0x54);
-				d2_DrawSegmentedBar(x + 0x3c, y + 0x19, (int) (*(float*) (src + 1) * g_66413c), 0x4df);
+				d2_DrawSegmentedBar(x + 0x3c, y + 0x19, (*(float*) (src + 1) * g_66413c), 0x4df);
 				count++;
 				ids++;
 			}

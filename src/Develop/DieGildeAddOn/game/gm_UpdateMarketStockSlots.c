@@ -91,7 +91,7 @@ void __cdecl gm_UpdateMarketStockSlots(int player)
 					}
 				}
 			}
-			e = (unsigned char*) gm_FindNextFilteredEntity();
+			e = gm_FindNextFilteredEntity();
 		}
 		p = s;
 		for (n = 0x55; n != 0; n--) {
@@ -100,7 +100,7 @@ void __cdecl gm_UpdateMarketStockSlots(int player)
 			if (ent != 0) {
 				ent2 = gm_QueryEntities(*(int*) (ent + 0x14), 1, 0, 0xff);
 				if (ent2 == 0) {
-					v = cm_SendSellObjekt(*(int*) (ent + 2), -1, 0xff, 1, (char) gm_ActiveTownIndex, 0);
+					v = cm_SendSellObjekt(*(int*) (ent + 2), -1, 0xff, 1, gm_ActiveTownIndex, 0);
 					while (cm_GetCommandStatus(v) == 0) {
 						cm_StepCommandQueue();
 					}
@@ -108,7 +108,7 @@ void __cdecl gm_UpdateMarketStockSlots(int player)
 				}
 				if (p->active != 0) {
 					if (gm_QueryEntities(*(int*) (ent2 + 0x14), 1, 0, p->objekt_id) == 0) {
-						v = cm_SendSellObjekt(*(int*) (ent2 + 2), -1, p->objekt_id, 1, (char) gm_ActiveTownIndex, 0);
+						v = cm_SendSellObjekt(*(int*) (ent2 + 2), -1, p->objekt_id, 1, gm_ActiveTownIndex, 0);
 						while (cm_GetCommandStatus(v) == 0) {
 							cm_StepCommandQueue();
 						}
@@ -117,13 +117,13 @@ void __cdecl gm_UpdateMarketStockSlots(int player)
 					o = gm_QueryEntities(*(int*) (ent2 + 0x14), 1, 0, p->objekt_id);
 					if (o != 0) {
 						v = cm_SendSellObjekt(-1, *(int*) (ent2 + 2), p->objekt_id,
-								 *(int*) (o + 0xe), (char) gm_ActiveTownIndex, 0);
+								 *(int*) (o + 0xe), gm_ActiveTownIndex, 0);
 						while (cm_GetCommandStatus(v) == 0) {
 							cm_StepCommandQueue();
 						}
 					}
 				}
-				cm_SendUpdateSlot80((char*) &rec, (char) player);
+				cm_SendUpdateSlot80((char*) &rec, player);
 			}
 			s = (MARKET_STOCK_SLOT*) ((char*) s + 0x80);
 			p = (MARKET_STOCK_SLOT*) ((char*) p + 0x80);
@@ -139,7 +139,7 @@ void __cdecl gm_UpdateMarketStockSlots(int player)
 					o = gm_QueryEntities(*(int*) (ent2 + 0x14), 1, 5);
 					while (o != 0) {
 						count++;
-						o = (char*) gm_NextEntityQueryMatch();
+						o = gm_NextEntityQueryMatch();
 					}
 					o = gm_QueryEntities(*(int*) (ent + 0x14), 1, 4, 0x11);
 					if (o != 0 && (int) *(unsigned char*) (o + 0x1c) < count) {
@@ -152,7 +152,7 @@ void __cdecl gm_UpdateMarketStockSlots(int player)
 			}
 		}
 	} else {
-		e = (unsigned char*) gm_FindKind47ByOwner(player);
+		e = gm_FindKind47ByOwner(player);
 		if (e == 0) {
 			return;
 		}
@@ -172,7 +172,7 @@ void __cdecl gm_UpdateMarketStockSlots(int player)
 				if (gm_QueryEntities(*(int*) (ent + 0x14), 1, 0, rec.id) != 0 ||
 				    gm_QueryEntities(*(int*) (ent2 + 0x14), 1, 0, rec.id) != 0) {
 					if (rec.value == 0) {
-						rec.value = (unsigned char) gm_RandomMod(0xff);
+						rec.value = gm_RandomMod(0xff);
 						rec.active = rec.value <= 0x80;
 					} else {
 						rec.value += (unsigned char) gm_RandomMod(8) + 0x18;
@@ -181,7 +181,7 @@ void __cdecl gm_UpdateMarketStockSlots(int player)
 				} else {
 					rec.active = 0;
 				}
-				cm_SendUpdateSlot80((char*) &rec, (char) player);
+				cm_SendUpdateSlot80((char*) &rec, player);
 			}
 			p = (MARKET_STOCK_SLOT*) ((char*) p + 0x80);
 		}

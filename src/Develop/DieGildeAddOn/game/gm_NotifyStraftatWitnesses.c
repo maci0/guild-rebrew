@@ -26,7 +26,7 @@ void __cdecl gm_NotifyStraftatWitnesses(int straftatId, int excludedId, int mask
 		return;
 	}
 	for (e = gm_EntityIdField; (int) e < (int) (gm_EntityIdField + 0x65400); e += 0x21c) {
-		if ((*(char*) (e - 2) == 6 || *(char*) (e - 2) == 7)
+		if ((*(e - 2) == 6 || *(e - 2) == 7)
 		    && *(int*) e != excludedId
 		    && (*(int*) (e + 0x1e4) & mask) == 0) {
 			for (i = 0; i < 0x800; i++) {

@@ -13,6 +13,6 @@ void __cdecl d3_CollectCombatArenaMarkers(void)
 	int handle;
 
 	handle = *(int*) &d3_ActiveScene;
-	*(int*) &g_772f08 = 0;
+	*&g_772f08 = 0;
 	d3_VisitSceneObjects(handle, 0, 0x100, (int) d3_SpawnCombatFlagObjects, 0);
 }

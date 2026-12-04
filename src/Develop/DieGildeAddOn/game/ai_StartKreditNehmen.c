@@ -82,9 +82,9 @@ int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1,
 			t = 10;
 		d = (10 - t) * 0.1f;
 		d = d * d;
-		v[1] = (int) (*(float*) AI_CREDIT_THRESHOLD_1 * d);
-		v[2] = (int) (*(float*) AI_CREDIT_THRESHOLD_2 * d);
-		v[3] = (int) (d * *(float*) AI_CREDIT_THRESHOLD_3);
+		v[1] = (*(float*) AI_CREDIT_THRESHOLD_1 * d);
+		v[2] = (*(float*) AI_CREDIT_THRESHOLD_2 * d);
+		v[3] = (d * *(float*) AI_CREDIT_THRESHOLD_3);
 		i = 0x100;
 		j = gm_RandomMod(i);
 		for (; ; ) {

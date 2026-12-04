@@ -65,7 +65,7 @@ void __cdecl he_RunPruegel(int eventCursor)
 				*(int*) (v4 + 0x28) = *(int*) (v4 + 0x28) + *(int*) (eventBase + 0xd8);
 			}
 			*(int*) (eventBase + 0xc8) = *(int*) (v7 + 4);
-			cm_RequestTransferCurrencyNoKill(-1, *(int*) (*(unsigned short*) (eventBase + 8) * 0x21c + (unsigned long)&gm_EntityIdField), *(unsigned char*) &gm_ActiveTownIndex, *(int*) (eventBase + 0xd8));
+			cm_RequestTransferCurrencyNoKill(-1, *(int*) (*(unsigned short*) (eventBase + 8) * 0x21c + (unsigned long)&gm_EntityIdField), *&gm_ActiveTownIndex, *(int*) (eventBase + 0xd8));
 			he_AssignActionSlot(0, 0, *(unsigned short*) v7, eventBase);
 			*(int*) (eventBase + 0x70) = *(int*) (eventBase + 0x70) + 1;
 			*(int*) (eventBase + 0xcc) = -1;
@@ -91,7 +91,7 @@ void __cdecl he_RunPruegel(int eventCursor)
 		}
 		if (*(int*) (*(int*) (v6 + 0x184) + 0x128) != 0) {
 			pkt = (char*) (eventBase + 0x52);
-			*(pos14_7f4c00*) pkt = *(pos14_7f4c00*) &gm_GameTime;
+			*(pos14_7f4c00*) pkt = *&gm_GameTime;
 			gm_AddTime((int*) pkt, 0, 4, 0);
 			*(int*) (eventBase + 0x70) = 2;
 			return;
@@ -111,7 +111,7 @@ void __cdecl he_RunPruegel(int eventCursor)
 				eventCursor += 0x52;
 				*(int*) (eventCursor + 0x1e) = 8;
 				*(int*) (eventCursor + 0x82) = *(int*) (v10[3] + 4);
-				*(pos14_7f4c00*) eventCursor = *(pos14_7f4c00*) &gm_GameTime;
+				*(pos14_7f4c00*) eventCursor = *&gm_GameTime;
 				return;
 			}
 		}
@@ -148,7 +148,7 @@ label_562e74:
 			return;
 		}
 		ch_StartMovement(*(int*) (eventBase + 0xc8), *(int*) (eventBase + 0x10), -1, 0, 1, ADDR_6A659C);
-		*(pos14_7f4c00*) (eventBase + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
+		*(pos14_7f4c00*) (eventBase + 0x52) = *&gm_GameTime;
 		gm_AddTime((int*) (eventBase + 0x52), 0, 4, 0);
 		*(int*) (eventBase + 0x70) = 5;
 		return;
@@ -169,7 +169,7 @@ label_562e74:
 		v4 = gm_EvalSkill3PrivilegeCheck((int*) ep, v7, (int) v11);
 		if (gm_HasActiveSpecialObject(v7, 0x2c0)) {
 			gm_ModifyHealth(*(int*) (ep + 4), -1);
-			if (*(char*) (ep + 2) == 6 || *(char*) (ep + 2) == 7) {
+			if (ep[2] == 6 || ep[2] == 7) {
 				io_FormatTextBuffer(buf, 0x1012, *(unsigned short*) v7, 2);
 				he_PostEntityMessage(*(int*) (ep + 4), -1, buf, 0, 0x5fa, 0);
 			}
@@ -180,7 +180,7 @@ label_562e74:
 			*(int*) (eventBase + 0x70) = *(int*) (eventBase + 0x70) + 1;
 			return;
 		} else if (gm_HasActiveSpecialObject(v7, 0x17c) != 0) {
-			if (*(char*) (ep + 2) == 6 || *(char*) (ep + 2) == 7) {
+			if (ep[2] == 6 || ep[2] == 7) {
 				io_FormatTextBuffer(buf, 0xff3);
 				he_PostEntityMessage(*(int*) (ep + 4), -1, buf, 0, 0x5fa, 0);
 			}
@@ -193,7 +193,7 @@ label_562e74:
 					io_FormatTextBuffer(buf, 0x173b, 2);
 					he_PostEntityMessage(*(int*) (v7 + 4), -1, buf, 0, 0x5fb, (char*) ADDR_6A6538);
 				}
-				if (*(char*) (ep + 2) == 6 || *(char*) (ep + 2) == 7) {
+				if (ep[2] == 6 || ep[2] == 7) {
 					io_FormatTextBuffer(buf, 0x173a, *(unsigned short*) v7);
 					he_PostEntityMessage(*(int*) (ep + 4), -1, buf, 0, 0x5fa, 0);
 				}
@@ -207,7 +207,7 @@ label_562e74:
 					io_FormatTextBuffer(buf, 0x173d);
 					he_PostEntityMessage(*(int*) (v7 + 4), -1, buf, 0, 0x5fb, 0);
 				}
-				if (*(char*) (ep + 2) == 6 || *(char*) (ep + 2) == 7) {
+				if (ep[2] == 6 || ep[2] == 7) {
 					io_FormatTextBuffer(buf, 0x173c, *(unsigned short*) v7);
 					he_PostEntityMessage(*(int*) (ep + 4), -1, buf, 0, 0x5fa, 0);
 				}
@@ -227,7 +227,7 @@ label_562e74:
 			return;
 		}
 		if (*(int*) (*(int*) (v6 + 0x184) + 0x128) != 0) {
-			*(pos14_7f4c00*) (eventBase + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
+			*(pos14_7f4c00*) (eventBase + 0x52) = *&gm_GameTime;
 			gm_AddTime((int*) (eventBase + 0x52), 0, 4, 0);
 			return;
 		}

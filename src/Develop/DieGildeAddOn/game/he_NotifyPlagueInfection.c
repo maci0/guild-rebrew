@@ -16,7 +16,7 @@ void __cdecl he_NotifyPlagueInfection(void* recipient)
 	char t;
 
 	id = gm_RandomMod(2);
-	t = *(char*) ((char*) recipient + 2);
+	t = *((char*) recipient + 2);
 	if (t == 6 || t == 7) {
 		sprintf(buf, g_6ab430, id + 3);
 		io_FormatTextBuffer(io_MessageFormatBuf, id + 0x20ca);

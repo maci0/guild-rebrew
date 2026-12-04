@@ -36,8 +36,8 @@ char* __cdecl d3_LoadAnimStream(char* name, char* a, int b)
 	}
 	o = d3_LoadBinaryAnimStream(buf, a, b);
 	if (o != 0) {
-		*(char**) (o + 0x164) = *(char**) &g_1052ba4;
-		*(char**) &g_1052ba4 = o;
+		*(char**) (o + 0x164) = *&g_1052ba4;
+		*&g_1052ba4 = o;
 		*(char**) (o + 0x160) = (char*) &g_1052a40;
 		*(char**) (*(char**) (o + 0x164) + 0x160) = o;
 	}

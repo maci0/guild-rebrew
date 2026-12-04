@@ -65,7 +65,7 @@ void __cdecl gm_ApplyMiracleEffect(char *actor, int mode)
 		best = &((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short *) (ent + 0x27)];
 		v = gm_CalcPersonWealth(best->entity_index);
 		r = gm_RandomMod(3) + 2;
-		score = (int) ((double) r * ((double) v * 0.01));
+		score = ((double) r * ((double) v * 0.01));
 		cm_RequestTransferCurrencyNoKill(best->entity_id, -1, gm_ActiveTownIndex, score);
 		io_FormatTextBuffer(t1, 0x1df8, best->entity_index, ent, best->entity_index, score,
 					 &gm_TownTable[gm_ActiveTownIndex * 0x2f4 + 0x20]);
@@ -108,7 +108,7 @@ void __cdecl gm_ApplyMiracleEffect(char *actor, int mode)
 			return;
 		gm_ResolveEntityById(&ent, 0, 0, found);
 		best = &((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short *) (ent + 0x27)];
-		delta = (char) (ent[0x5c] - gm_RandomMod(0x10) - 10);
+		delta = (ent[0x5c] - gm_RandomMod(0x10) - 10);
 		if (delta <= 0)
 			return;
 		cm_BeginPacketFieldDelta(ent, *(int *) (ent + 1));
@@ -185,7 +185,7 @@ void __cdecl gm_ApplyMiracleEffect(char *actor, int mode)
 		if (ai_FindEntityInFavorRange(best, 4, f, 0.0f, 100.0f, &id) == 0)
 			return;
 		v = gm_RandomMod(5) + 3;
-		score = (int) ((float) v * bv * 0.01f);
+		score = ((float) v * bv * 0.01f);
 		gm_ResolveEntityById(&ent, 0, 0, id);
 		cm_RequestTransferCurrencyNoKill(best->entity_id, -1, gm_ActiveTownIndex, score);
 		io_FormatTextBuffer(t1, 0x1dff, best->entity_index, ent, best->entity_index, score);

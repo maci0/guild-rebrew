@@ -14,31 +14,31 @@ void __cdecl gm_UpdateEconomyStats(void)
 	float slope;
 
 	gm_CollectOccupancyStats(buf);
-	memcpy((void*) (gm_CityStatsBuffer + 0x0), buf, 0x28);
+	memcpy((gm_CityStatsBuffer + 0x0), buf, 0x28);
 	if (gm_CityPopulation == 0.0f) {
 		sample = *(float*) &buf[5];
-		gm_TargetCityPopulation = (float) sample;
+		gm_TargetCityPopulation = sample;
 		gm_CityPopulation = *(float*) &buf[5] * 0.95;
 	} else {
 		sample = gm_TargetCityPopulation + (*(float*) &buf[5] - gm_TargetCityPopulation) * 0.5f;
-		gm_TargetCityPopulation = (float) sample;
+		gm_TargetCityPopulation = sample;
 	}
-	*(float*) (gm_CityStatsBuffer + 0x14) = (float) sample;
+	*(float*) (gm_CityStatsBuffer + 0x14) = sample;
 	*(int*) (gm_CityStatsBuffer + 0x18) = *(int*) &gm_CityPopulation;
 	slope = (sample - gm_CityPopulation) * 0.0007336182331406322;
-	g_99ec14 = (float) slope;
+	g_99ec14 = slope;
 	*(int*) ((char*) buf + 0x28) = *(int*) gm_CityStatsBuffer;
 	*(int*) ((char*) buf + 0x2c) = *(int*) (gm_CityStatsBuffer + 4);
 	*(int*) ((char*) buf + 0x30) = *(int*) (gm_CityStatsBuffer + 8);
 	*(int*) ((char*) buf + 0x34) = *(int*) (gm_CityStatsBuffer + 0xc);
 	*(int*) ((char*) buf + 0x38) = *(int*) (gm_CityStatsBuffer + 0x10);
-	*(float*) ((char*) buf + 0x3c) = (float) sample;
+	*(float*) ((char*) buf + 0x3c) = sample;
 
 	*(int*) ((char*) buf + 0x40) = *(int*) &gm_CityPopulation;
 	*(int*) ((char*) buf + 0x44) = *(int*) (gm_CityStatsBuffer + 0x1c);
 	*(int*) ((char*) buf + 0x48) = *(int*) (gm_CityStatsBuffer + 0x20);
 	*(int*) ((char*) buf + 0x4c) = *(int*) (gm_CityStatsBuffer + 0x24);
-	*(float*) ((char*) buf + 0x50) = (float) slope;
+	*(float*) ((char*) buf + 0x50) = slope;
 	*(int*) ((char*) buf + 0x54) = gm_GameTime.a;
 	*(int*) ((char*) buf + 0x58) = gm_GameTime.b;
 	*(int*) ((char*) buf + 0x5c) = gm_GameTime.c;

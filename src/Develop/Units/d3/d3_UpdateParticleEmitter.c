@@ -28,14 +28,14 @@ unsigned char __cdecl d3_UpdateParticleEmitter(char* obj, int now)
 		if (flags & 1) {
 			dt = (unsigned int) now - *(unsigned int*) (rec + 0x30);
 			*(int*) (rec + 0x30) = now;
-			span = (double) dt;
+			span = dt;
 			f1 = span * g_662a68;
-			*(float*) (rec + 0x38) = (float) (f1 * *(float*) rec + *(float*) (rec + 0x38));
-			*(float*) (rec + 0x3c) = (float) (f1 * *(float*) (rec + 4) + *(float*) (rec + 0x3c));
-			*(float*) (rec + 0x40) = (float) (f1 * *(float*) (rec + 8) + *(float*) (rec + 0x40));
-			*(float*) (rec + 0x10) = fv = (float) (*(float*) (rec + 0x10) - f1 * *(float*) (obj + 4));
+			*(float*) (rec + 0x38) = (f1 * *(float*) rec + *(float*) (rec + 0x38));
+			*(float*) (rec + 0x3c) = (f1 * *(float*) (rec + 4) + *(float*) (rec + 0x3c));
+			*(float*) (rec + 0x40) = (f1 * *(float*) (rec + 8) + *(float*) (rec + 0x40));
+			*(float*) (rec + 0x10) = fv = (*(float*) (rec + 0x10) - f1 * *(float*) (obj + 4));
 			if (0.0 < fv) {
-				*(unsigned char*) (rec + 0x4f) = (unsigned char) (int) fv;
+				*(unsigned char*) (rec + 0x4f) = (int) fv;
 			} else {
 				*(unsigned char*) (rec + 0x51) = flags & 0xfe;
 			}
@@ -43,24 +43,24 @@ unsigned char __cdecl d3_UpdateParticleEmitter(char* obj, int now)
 			v = ((double) *(float*) (obj + 0xe4) * g_662ae8 + (double) *(float*) (obj + 0xe4) * g_662ae8)
 			    * ((double) rand() * g_662a18)
 			    - (double) *(float*) (obj + 0xe4) * g_662ae8;
-			*(float*) (rec + 0x38) = (float) v;
+			*(float*) (rec + 0x38) = v;
 			v = ((double) *(float*) (obj + 0xe4) * g_662ae0 + (double) *(float*) (obj + 0xe4) * g_662ae0)
 			    * ((double) rand() * g_662a18)
 			    - (double) *(float*) (obj + 0xe4) * g_662ae0;
-			*(float*) (rec + 0x3c) = (float) v;
+			*(float*) (rec + 0x3c) = v;
 			v = ((double) *(float*) (obj + 0xe4) * g_662ae8 + (double) *(float*) (obj + 0xe4) * g_662ae8)
 			    * ((double) rand() * g_662a18)
 			    - (double) *(float*) (obj + 0xe4) * g_662ae8;
-			*(float*) (rec + 0x40) = (float) v;
-			*(float*) rec = (float) (((double) *(float*) obj * g_662ad8 + (double) *(float*) obj * g_662ad8) * ((double) rand() * g_662a18) - (double) *(float*) obj * g_662ad8);
-			*(float*) (rec + 4) = (float) ((double) rand() * g_662a18 - g_662908 + *(float*) obj);
-			*(float*) (rec + 8) = (float) (((double) *(float*) obj * g_662ad8 + (double) *(float*) obj * g_662ad8) * ((double) rand() * g_662a18) - (double) *(float*) obj * g_662ad8);
-			*(unsigned char*) (rec + 0x4e) = (unsigned char) (rand() & 0x3f);
-			*(unsigned char*) (rec + 0x4d) = (unsigned char) (rand() & 0x3f);
-			*(unsigned char*) (rec + 0x4c) = (unsigned char) (rand() & 0x3f);
-			*(float*) (rec + 0x10) = (float) (rand() & 0x3f);
+			*(float*) (rec + 0x40) = v;
+			*(float*) rec = (((double) *(float*) obj * g_662ad8 + (double) *(float*) obj * g_662ad8) * ((double) rand() * g_662a18) - (double) *(float*) obj * g_662ad8);
+			*(float*) (rec + 4) = ((double) rand() * g_662a18 - g_662908 + *(float*) obj);
+			*(float*) (rec + 8) = (((double) *(float*) obj * g_662ad8 + (double) *(float*) obj * g_662ad8) * ((double) rand() * g_662a18) - (double) *(float*) obj * g_662ad8);
+			*(unsigned char*) (rec + 0x4e) = (rand() & 0x3f);
+			*(unsigned char*) (rec + 0x4d) = (rand() & 0x3f);
+			*(unsigned char*) (rec + 0x4c) = (rand() & 0x3f);
+			*(float*) (rec + 0x10) = (rand() & 0x3f);
 			fv = *(float*) (obj + 0xe4) - 2.0f;
-			*(float*) (rec + 0x48) = (float) (((double) fv + (double) fv) * ((double) rand() * g_662a18) - (double) fv + *(float*) (obj + 0xe4));
+			*(float*) (rec + 0x48) = (((double) fv + (double) fv) * ((double) rand() * g_662a18) - (double) fv + *(float*) (obj + 0xe4));
 			*(int*) (rec + 0x30) = now;
 			*(unsigned char*) (rec + 0x51) = *(unsigned char*) (rec + 0x51) | 1;
 		}

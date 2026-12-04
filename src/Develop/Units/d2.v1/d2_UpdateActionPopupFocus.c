@@ -36,7 +36,7 @@ void __cdecl d2_UpdateActionPopupFocus(void)
 		return;
 	}
 	if ((*(struct slot**)&tp_d2_ActiveHudSlot) != 0 && (*(struct slot**)&tp_d2_ActiveHudSlot)->ctl != -1 &&
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[(*(struct slot**)&tp_d2_ActiveHudSlot)->ctl].value_038) == 0) {
+		(*&((D2_CONTROL_TL*)d2_Controls)[(*(struct slot**)&tp_d2_ActiveHudSlot)->ctl].value_038) == 0) {
 		if ((*(struct slot**)&tp_d2_ActiveHudSlot)->dlg != 0) {
 			d2_SetFormVisibility((*(struct slot**)&tp_d2_ActiveHudSlot)->dlg, 0);
 		}
@@ -48,14 +48,14 @@ void __cdecl d2_UpdateActionPopupFocus(void)
 	}
 	for (i = 0; i < 16; i++) {
 		if (((struct slot*)g_77e8c0)[i].ctl != -1 && (*(struct slot**)&tp_d2_ActiveHudSlot) != &((struct slot*)g_77e8c0)[i] &&
-			(*(int*)&((D2_CONTROL_TL*)d2_Controls)[((struct slot*)g_77e8c0)[i].ctl].value_038) != 0) {
+			(*&((D2_CONTROL_TL*)d2_Controls)[((struct slot*)g_77e8c0)[i].ctl].value_038) != 0) {
 			if ((*(struct slot**)&tp_d2_ActiveHudSlot) != 0 && (*(struct slot**)&tp_d2_ActiveHudSlot)->dlg != -1) {
 				if ((*(struct slot**)&tp_d2_ActiveHudSlot)->dlg != 0) {
 					d2_SetFormVisibility((*(struct slot**)&tp_d2_ActiveHudSlot)->dlg, 0);
 				}
 				if ((*(struct slot**)&tp_d2_ActiveHudSlot)->ctl != -1) {
-					(*(int*)&((D2_CONTROL_TL*)d2_Controls)[(*(struct slot**)&tp_d2_ActiveHudSlot)->ctl].value_038) = 0;
-					(*(int*)&((D2_CONTROL_TL*)d2_Controls)[(*(struct slot**)&tp_d2_ActiveHudSlot)->ctl].value_03c) = 0;
+					(*&((D2_CONTROL_TL*)d2_Controls)[(*(struct slot**)&tp_d2_ActiveHudSlot)->ctl].value_038) = 0;
+					(*&((D2_CONTROL_TL*)d2_Controls)[(*(struct slot**)&tp_d2_ActiveHudSlot)->ctl].value_03c) = 0;
 				}
 				o = (*(struct slot**)&tp_d2_ActiveHudSlot)->obj;
 				if (o != 0 && ((o[0] == 0x11 && (o[0xf0] & 0x40) != 0) || o[0] == 0x87) && (gm_ClientModeFlags & 4) == 0) {

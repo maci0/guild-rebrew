@@ -67,11 +67,11 @@ int __cdecl gm_ApplyRandomEntityDefect(int* rec, int unused, void* out)
 	if (gm_GetKindRecord(mode, avail) == 0) {
 		return 0;
 	}
-	r = gm_RandomMod((int) ((double) (unsigned int) avail[2] * 0.5));
+	r = gm_RandomMod(((double) (unsigned int) avail[2] * 0.5));
 	if (r == 0) {
 		return 0;
 	}
-	amount = (int) ((float) r * *(float*) &avail[1]);
+	amount = ((float) r * *(float*) &avail[1]);
 	memcpy(&encoded, rec + 0xb, sizeof(encoded));
 	if (mode == 2) {
 		encoded.mode2 = r;

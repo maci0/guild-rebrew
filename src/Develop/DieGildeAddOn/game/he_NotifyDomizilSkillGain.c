@@ -11,7 +11,7 @@ void __cdecl he_NotifyDomizilSkillGain(void* entity, void* actor, void* building
 {
 	char t;
 
-	t = *(char*) ((char*) entity + 2);
+	t = *((char*) entity + 2);
 	if (t == 6 || t == 7) {
 		io_FormatTextBuffer(io_MessageFormatBuf, 0x407f, (char*) actor + 0x30, (char*) actor + 0x40,
 		    2 * index + 0x9a8);

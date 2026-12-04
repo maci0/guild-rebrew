@@ -11,7 +11,7 @@ int __cdecl gm_FindPlayerById(int id)
 	i = 0;
 	for (a = (int) cut_ParticipantSlots + 0x10; a < (int) cut_ParticipantSlots + 0x35d0; a += 0x35c, i++) {
 		if (*(int*) a == id) {
-			return (int) ((int) cut_ParticipantSlots + i * 860);
+			return ((int) cut_ParticipantSlots + i * 860);
 		}
 	}
 	return 0;

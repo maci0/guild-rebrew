@@ -43,7 +43,7 @@ int __cdecl ls_LoadRoutePoints(int n)
 	handle = n;
 	if (ls_ReadVfsDataChecked(&n, 4, 1, handle) == 0)
 		return 0;
-	buf = (Rec64*) m_alloc(n * sizeof(Rec64), LS_ROUTE_ALLOC_TAG);
+	buf = m_alloc(n * sizeof(Rec64), LS_ROUTE_ALLOC_TAG);
 	for (i = 0; i < n; i++) {
 		if (ls_ReadVfsDataChecked(&buf[i].id, 4, 1, handle) == 0)
 			return 0;
@@ -60,7 +60,7 @@ int __cdecl ls_LoadRoutePoints(int n)
 		x = (char*) gm_FindRecordById(rec->id);
 		*(int*) (x + 0x29) = 0;
 		do {
-			dst = (char*) rt_AllocRoutePoint(*(int*) (x + 0x29));
+			dst = rt_AllocRoutePoint(*(int*) (x + 0x29));
 			if (*(int*) (x + 0x29) == 0)
 				*(int*) (x + 0x29) = (int) dst;
 			*(int*) (dst + 4) = rec->kind;

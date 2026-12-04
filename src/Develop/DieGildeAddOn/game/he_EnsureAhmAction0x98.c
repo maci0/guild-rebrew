@@ -45,7 +45,7 @@ void __cdecl he_EnsureAhmAction0x98(void)
 			msg.seed = *(int*) (slot + 4);
 			msg.id = *(int*) ((char*) h + 1);
 			msg.flag = 2;
-			msg.pos = *(pos14_7f4c00*) &gm_GameTime;
+			msg.pos = *&gm_GameTime;
 			cm_SendCopyEntityData(&msg);
 		}
 		h = gm_FindNextFilteredEntity();

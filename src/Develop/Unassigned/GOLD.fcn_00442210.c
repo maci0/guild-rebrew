@@ -79,7 +79,7 @@ int* __cdecl d3_LoadFloorPatchFromSpec(char* floorSpec)
 	char* slot;
 	int* cell;
 
-	v6 = (int*) m_alloc(0x1c78, (char*) 0x5fbcf0);
+	v6 = m_alloc(0x1c78, (char*) 0x5fbcf0);
 	raw = (char*) v6;
 	strcpy(raw + 0x19e4, floorSpec);
 	strcpy(raw + 0x1a24, floorSpec + 0x48);
@@ -100,7 +100,7 @@ int* __cdecl d3_LoadFloorPatchFromSpec(char* floorSpec)
 			*v6 = width;
 			dst = m_alloc(width * width, (char*) 0x5fbce0);
 			v6[4] = (int) dst;
-			vfs_LoadBmpBuffer(path, (char*) dst, 0, 5);
+			vfs_LoadBmpBuffer(path, dst, 0, 5);
 		} else {
 			sprintf(msg, (char*)0x5fbc90, path);
 		}
@@ -120,7 +120,7 @@ int* __cdecl d3_LoadFloorPatchFromSpec(char* floorSpec)
 			if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *v6) {
 				dst = m_alloc(*v6 * *v6, (char*) 0x5fba70);
 				v6[6] = (int) dst;
-				vfs_LoadBmpBuffer(path, (char*) dst, 0, 5);
+				vfs_LoadBmpBuffer(path, dst, 0, 5);
 			} else {
 				sprintf(msg, (char*)0x5fbc44, path);
 			}
@@ -141,7 +141,7 @@ int* __cdecl d3_LoadFloorPatchFromSpec(char* floorSpec)
 		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *v6) {
 			dst = m_alloc(*v6 * *v6, (char*) 0x5fbc1c);
 			v6[5] = (int) dst;
-			vfs_LoadBmpBuffer(path, (char*) dst, 0, 5);
+			vfs_LoadBmpBuffer(path, dst, 0, 5);
 		} else {
 			sprintf(msg, (char*)0x5fbbc8, path);
 		}
@@ -228,16 +228,16 @@ float* __cdecl d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int
 {
     float qx, qy, qz, tx, ty, tz;
     float x0, x1, y0, y1, z;
-    x0 = (float)(*(int*)(floor + 4) * gridX);
-    x1 = (float)((gridX + 1) * *(int*)(floor + 4));
-    y0 = (float)(*(int*)(floor + 4) * gridY);
-    y1 = (float)((gridY + 1) * *(int*)(floor + 4));
-    z = (float)*(unsigned char*)(chunk + 0x5c);
+    x0 = (*(int*)(floor + 4) * gridX);
+    x1 = ((gridX + 1) * *(int*)(floor + 4));
+    y0 = (*(int*)(floor + 4) * gridY);
+    y1 = ((gridY + 1) * *(int*)(floor + 4));
+    z = *(unsigned char*)(chunk + 0x5c);
     GOLD_FLOOR_CORNER(0x6334b8, x0, y0);
     GOLD_FLOOR_CORNER(0x633508, x1, y0);
     GOLD_FLOOR_CORNER(0x633558, x1, y1);
     GOLD_FLOOR_CORNER(0x6335a8, x0, y1);
-    z = (float)*(unsigned char*)(floor + 0x13d + (gridX + gridY * 8) * 100);
+    z = *(unsigned char*)(floor + 0x13d + (gridX + gridY * 8) * 100);
     GOLD_FLOOR_CORNER(0x6335f8, x0, y0);
     GOLD_FLOOR_CORNER(0x633648, x1, y0);
     GOLD_FLOOR_CORNER(0x633698, x1, y1);
@@ -259,11 +259,11 @@ static int d3_RoundWaterChannel(float value)
     int result;
     if (!(value >= -2147483648.0 && value < 2147483648.0)) return (-2147483647 - 1);
     mode = _controlfp(0, 0) & _MCW_RC;
-    if (mode == _RC_DOWN) return (int)floor(value);
-    if (mode == _RC_UP) return (int)ceil(value);
-    if (mode == _RC_CHOP) return (int)value;
+    if (mode == _RC_DOWN) return floor(value);
+    if (mode == _RC_UP) return ceil(value);
+    if (mode == _RC_CHOP) return value;
     base = floor(value);
-    result = (int)base;
+    result = base;
     fraction = (double)value - base;
     if (fraction > 0.5 || (fraction == 0.5 && (result & 1))) ++result;
     return result;
@@ -306,7 +306,7 @@ void __cdecl d3_PrepareFloorWaterBatch(char* floor, char* chunk)
         level = direction * *(float*)(material + 0x14) + *(unsigned char*)(material + 8);
         for (; x <= end; ++x) {
             sample = (x & mask) + (row & mask) * n;
-            height = (float)((unsigned char*)*(char**)(floor + 0x18))[sample];
+            height = ((unsigned char*)*(char**)(floor + 0x18))[sample];
             offset = ((x & 3) + (row & 3) * 4) * 0x10;
             for (i = 0; i < 3; ++i) {
                 point[i] = height * ((float*)0xfbbd00)[i];
@@ -337,7 +337,7 @@ void __cdecl d3_PrepareFloorWaterBatch(char* floor, char* chunk)
         }
         span += 5;
     }
-    d3_ClassifyMeshClipFlags((unsigned char)chunk[0x62], *(char**)(chunk + 0x1c), count, *(char**)(chunk + 0x2c), faces);
+    d3_ClassifyMeshClipFlags(chunk[0x62], *(char**)(chunk + 0x1c), count, *(char**)(chunk + 0x2c), faces);
     state = (char*)0xfc3020 + ((unsigned char)chunk[0x62] & 0x3f) * 0x68;
     vertex = *(char**)(chunk + 0x1c);
     for (j = 0; j < count; ++j, vertex += 0x50) {
@@ -354,7 +354,7 @@ void __cdecl d3_PrepareFloorWaterBatch(char* floor, char* chunk)
                     if (fog > *(double*)0x5eb978) fog = *(double*)0x5eb978;
                     fog = *(double*)0x5eb978 - fog;
                 } else fog = *(double*)0x5eb978;
-                vertex[0x4f] = (char)(int)fog;
+                vertex[0x4f] = (int)fog;
             }
         }
     }

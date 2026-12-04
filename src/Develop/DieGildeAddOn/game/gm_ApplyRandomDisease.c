@@ -86,7 +86,7 @@ found:
 		goto fail;
 	}
 	r = (unsigned short) gm_RandomMod(s.c);
-	cost = (int) (r * s.b);
+	cost = (r * s.b);
 	if (selectionOut != 0) {
 		*selectionOut = r != 0 ? i : 0;
 	}

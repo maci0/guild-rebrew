@@ -230,7 +230,7 @@ void __cdecl d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 				    0x5db, d2_CurrentWindowId);
 				n3 = w / 2;
 				t0 = posY[0] + n3;
-				tabA[0].x = (short) (t0 - 0x5a);
+				tabA[0].x = (t0 - 0x5a);
 				tabA[0].y = 0xa;
 				idx = posY[0] - 0x58;
 				if (tabA[0].id != -1) {
@@ -248,7 +248,7 @@ void __cdecl d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 				}
 				tabA[1].text = d2_AddElementToWindow(rows2 + 0x5a, 0xa,
 				    0x5db, d2_CurrentWindowId);
-				tabA[1].x = (short) (n3 + rows2 + 0x5a);
+				tabA[1].x = (n3 + rows2 + 0x5a);
 				tabA[1].y = 0xa;
 				idx = rows2 + 0x5c;
 				if (tabA[1].id == -1) {
@@ -268,7 +268,7 @@ void __cdecl d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 				if (flag) {
 					tabB[2].text = d2_AddElementToWindow(posY[0] - 0x10,
 					    0x96, 0x5db, d2_CurrentWindowId);
-					tabB[2].x = (short) (t0 - 0x10);
+					tabB[2].x = (t0 - 0x10);
 					tabB[2].y = 0x96;
 					idx = posY[0] - 0xe;
 					if (tabB[2].id == -1) {
@@ -285,7 +285,7 @@ void __cdecl d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					}
 					tabB[3].text = d2_AddElementToWindow(rows2 + 0x10,
 					    0x96, 0x5db, d2_CurrentWindowId);
-					tabB[3].x = (short) (n3 + rows2 + 0x10);
+					tabB[3].x = (n3 + rows2 + 0x10);
 					tabB[3].y = 0x96;
 					idx = rows2 + 0x12;
 					if ((unsigned short) tabB[3].id != 0xffff) {
@@ -304,7 +304,7 @@ void __cdecl d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					idx = rows2 - n3;
 					tabB[2].text = d2_AddElementToWindow(idx, 0x96, 0x5db,
 					    d2_CurrentWindowId);
-					tabB[2].x = (short) rows2;
+					tabB[2].x = rows2;
 					tabB[2].y = 0x96;
 					idx += 2;
 					if (tabB[2].id != -1) {
@@ -341,7 +341,7 @@ void __cdecl d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 							    posX[k], 0x96, 0x5db, d2_CurrentWindowId);
 							*(short*) (p + 0xa) = 0x96;
 							*(short*) (p + 8) =
-							    (short) (posX[k] + n3);
+							    (posX[k] + n3);
 							id = *(short*) p & 0xffff;
 							d2_AddElementToWindow(posX[k] + 2, 0x98,
 							    *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[
@@ -365,7 +365,7 @@ id]) + 0x18c), d2_CurrentWindowId);
 							    *px, 0x96, 0x5db, d2_CurrentWindowId);
 							*(short*) (p + 0xa) = 0x96;
 							*(short*) (p + 8) =
-							    (short) (*px + n3);
+							    (*px + n3);
 							id = *(short*) p & 0xffff;
 							d2_AddElementToWindow(*px + 2, 0x98,
 							    *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[
@@ -442,7 +442,7 @@ id]) + 0x18c), d2_CurrentWindowId);
 							    posC[k], 0x122, 0x5db, d2_CurrentWindowId);
 							*(short*) (p + 0xa) = 0x122;
 							*(short*) (p + 8) =
-							    (short) (posC[k] + n3);
+							    (posC[k] + n3);
 							id = *(short*) p & 0xffff;
 							d2_AddElementToWindow(posC[k] + 2, 0x124,
 							    *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[
@@ -468,7 +468,7 @@ id]) + 0x18c), d2_CurrentWindowId);
 							    posB[k], 0x122, 0x5db, d2_CurrentWindowId);
 							*(short*) (p + 0xa) = 0x122;
 							*(short*) (p + 8) =
-							    (short) (posB[k] + n3);
+							    (posB[k] + n3);
 							id = *(short*) p & 0xffff;
 							d2_AddElementToWindow(posB[k] + 2, 0x124,
 							    *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[
@@ -486,24 +486,24 @@ id]) + 0x18c), d2_CurrentWindowId);
 					char* p;
 					int k;
 
-					idx = *(short*) (&tabB[2].x) & 0xffff;
+					idx = *(&tabB[2].x) & 0xffff;
 					posY[0] = idx;
 					nb = idx;
 					if (flag) {
-						idx = *(short*) (&tabB[3].x) & 0xffff;
+						idx = *(&tabB[3].x) & 0xffff;
 						p = (char*) &tabB[2].x;
 						for (k = 0; k < 2; k++) {
 							d2_DrawLine(*(short*) p,
 							    *(short*) (p + 2) + h + 5,
 							    *(short*) p,
-							    (((int) (*(short*) (&tabC[0].y) & 0xffff) -
+							    (((*(&tabC[0].y) & 0xffff) -
 							    t0 - h) / 2) + t0 + h, 0x10, 0x10, 0x10);
 							p += 0x10;
 						}
 						d2_DrawLine(nb,
-						    (((int) (*(short*) (&tabC[0].y) & 0xffff) -
+						    (((*(&tabC[0].y) & 0xffff) -
 						    t0 - h) / 2) + t0 + h, nb + 1,
-						    (((int) (*(short*) (&tabC[0].y) & 0xffff) -
+						    (((*(&tabC[0].y) & 0xffff) -
 						    t0 - h) / 2) + t0 + h, 0x10, 0x10, 0x10);
 					}
 					p = (char*) &tabC[0].x;
@@ -514,7 +514,7 @@ id]) + 0x18c), d2_CurrentWindowId);
 						d2_DrawLine(*(short*) p,
 						    *(short*) (p + 2) + h + 5,
 						    *(short*) p,
-						    (((int) (*(short*) (&tabC[0].y) & 0xffff) -
+						    (((*(&tabC[0].y) & 0xffff) -
 						    t0 - h) / 2) + t0 + h, 0x10, 0x10, 0x10);
 						if (*(short*) p < nb) {
 							nb = *(short*) p;
@@ -526,15 +526,15 @@ id]) + 0x18c), d2_CurrentWindowId);
 					}
 					if (nc) {
 						d2_DrawLine(idx,
-						    (((int) (*(short*) (&tabC[0].y) & 0xffff) -
+						    (((*(&tabC[0].y) & 0xffff) -
 						    t0 - h) / 2) + t0 + h, idx + 1,
-						    (((int) (*(short*) (&tabC[0].y) & 0xffff) -
+						    (((*(&tabC[0].y) & 0xffff) -
 						    t0 - h) / 2) + t0 + h,
 						    0x10, 0x10, 0x10);
 						if (!flag) {
 							d2_DrawLine(posY[0],
 							    t0 + h + 5, posY[0],
-							    (((int) (*(short*) (&tabC[0].y) & 0xffff) -
+							    (((*(&tabC[0].y) & 0xffff) -
 							    t0 - h) / 2) + t0 + h,
 							    0x10, 0x10, 0x10);
 						}

@@ -40,13 +40,13 @@ int __cdecl ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* o
 	if (*(int*) &g_7f4c00 % 3 != (unsigned) (*(int*) (actorEntity + 4)) % 3) {
 		return 0;
 	}
-	if (*(char*) (actorEntity + 2) != 5) {
+	if (actorEntity[2] != 5) {
 		rec = (char*) gm_LookupEntityRecordById(*(int*) (actorEntity + 0x5c));
 		if (rec != 0) {
-			if (*(char*) (rec + 2) == 5) {
+			if (rec[2] == 5) {
 				return 0;
 			}
-			if (*(char*) (rec + 9) == 0 && gm_IsNpcEntityState(rec) != 0) {
+			if (rec[9] == 0 && gm_IsNpcEntityState(rec) != 0) {
 				return 0;
 			}
 		}
@@ -82,7 +82,7 @@ int __cdecl ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* o
 			return 0;
 		}
 		do {
-			targetSlot = (int*) FindSlotEntryFiltered(0, rec, 0, (int) gv_IsGraveSlotFree, grade);
+			targetSlot = FindSlotEntryFiltered(0, rec, 0, (int) gv_IsGraveSlotFree, grade);
 			if (targetSlot != 0) {
 				break;
 			}
@@ -105,7 +105,7 @@ int __cdecl ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* o
 	} else if (n != 0
 	    && 0x23 <= (gm_RandomMod(8) & 0xffff) + *(unsigned short*) (actorEntity + 0xa)) {
 		graveSlot = (int*) cand[gm_RandomMod(n) & 0xffff];
-		targetSlot = (int*) FindSlotEntryFiltered(0, (char*) graveSlot, 0, (int) gv_IsGraveSlotFree, 0xff);
+		targetSlot = FindSlotEntryFiltered(0, (char*) graveSlot, 0, (int) gv_IsGraveSlotFree, 0xff);
 		if (targetSlot != 0) {
 			int price, dummy;
 			price = gv_CalcGravePrice((int) actorEntity, 0xff, *targetSlot, 1, &dummy);

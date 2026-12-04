@@ -221,7 +221,7 @@ void __cdecl d3_RenderScene(char a0, int a1)
 		if (*(int*) ADDR_1043028) {
 			d3_RenderPlanarReflections(*(int*) ADDR_1043028);
 		}
-		for (outer = (int*) g_6b8068; outer; outer = (int*) outer[10]) {
+		for (outer = g_6b8068; outer; outer = (int*) outer[10]) {
 			DEV_43ad20->vtbl->SetTransform(DEV_43ad20, 0x100, (void*) outer[1]);
 			if (outer[6] >= 0) {
 				d3_SelectActiveObjectLights(outer[4], outer[5], *(int*) (*outer + 0x1cc) + 0x280, 0, 0);

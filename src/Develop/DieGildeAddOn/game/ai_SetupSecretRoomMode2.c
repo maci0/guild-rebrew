@@ -42,9 +42,9 @@ int __cdecl ai_SetupSecretRoomMode2(char* actor, char* thresholdOut, char* resul
 		target = ((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[(unsigned short) idx]);
 	}
 	n = amt_GetRoleLevel(target->unk_165[1]) / 3 + 2;
-	thr[0] = (int) (float) n;
-	thr[1] = (int) ((float) n * 1.5f);
-	thr[2] = (int) ((float) n * 2);
+	thr[0] = (float) n;
+	thr[1] = ((float) n * 1.5f);
+	thr[2] = ((float) n * 2);
 	if (*(int*) (actor + 0x194) >= thr[2]) {
 		n = 2;
 	} else if (*(int*) (actor + 0x194) >= thr[1]) {
@@ -57,9 +57,9 @@ int __cdecl ai_SetupSecretRoomMode2(char* actor, char* thresholdOut, char* resul
 	gm_SumQueryEntryValues(*(int*) (actor + 0x178), *(char*) &gm_ActiveTownIndex);
 	total = gm_CalcPersonWealth(*(unsigned short*) actor);
 	total += gm_CalcPersonWealth(target->entity_index);
-	tot[0] = (int) ((float) total * *(float*) &flt_0_01);
-	tot[1] = (int) ((float) total * *(float*) &g_664150);
-	tot[2] = (int) ((float) total * *(float*) &g_6628ac);
+	tot[0] = ((float) total * *&flt_0_01);
+	tot[1] = ((float) total * *&g_664150);
+	tot[2] = ((float) total * *&g_6628ac);
 	if (total >= thr[2]) {
 		nv = 2;
 	} else if (total >= thr[1]) {

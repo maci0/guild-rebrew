@@ -32,7 +32,7 @@ void __cdecl gm_PickCardGameBet(void)
 				((CardGameState*)g_1007cd4)->minBet;
 		else
 			((CardGameState*)g_1007cd4)->currentBet =
-				gm_RandomMod((short) ((((CardGameState*)g_1007cd4)->maxBet -
+				gm_RandomMod(((((CardGameState*)g_1007cd4)->maxBet -
 						       ((CardGameState*)g_1007cd4)->minBet) >> 1)) +
 				((CardGameState*)g_1007cd4)->minBet;
 	}

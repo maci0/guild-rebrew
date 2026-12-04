@@ -48,23 +48,23 @@ int __cdecl d2_RunBonusAmountDialog(void)
 
     for (;;) {
         x = 1;
-        v = *(int *) &d2_DialogButtonAction;
+        v = *&d2_DialogButtonAction;
         if (v != 2) {
             if (v == x)
                 goto c1;
             if (*(unsigned char *)((int) &io_RightButtonReleased + 0x1070) != x)
                 goto after;
         c1:
-            *(int *) &d2_DialogCloseRequested = x;
+            *&d2_DialogCloseRequested = x;
             ebp = 0;
             goto after;
         }
         d2_ShowModalMessageBox(*(int *) &g_14b5828, 4);
-        *(int *) &d2_DialogCloseRequested = x;
+        *&d2_DialogCloseRequested = x;
         ebp = d2_GetControlValue(esi);
     after:
-        if (*(int *) &io_RightButtonReleased)
-            *(int *) &d2_DialogCloseRequested = x;
+        if (*&io_RightButtonReleased)
+            *&d2_DialogCloseRequested = x;
         if (!main_RunFrameLoop((int) d2_RunBonusAmountDialog, keep))
             break;
     }

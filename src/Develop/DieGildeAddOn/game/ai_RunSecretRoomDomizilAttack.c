@@ -37,7 +37,7 @@ int __cdecl ai_RunSecretRoomDomizilAttack(char* actor, char* ctx, char* entry)
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) (actor + 4), (*(char*)&gm_ActiveTownIndex), *(int*) (entry + 8));
 	gm_ModifyHealth(*(int*) (actor + 4), -16);
 	memset(msg, 0, sizeof(msg));
-	msg[4] = (char) 0x99;
+	msg[4] = 0x99;
 	*(int*) (msg + 8) = *(int*) (actor + 4);
 	*(int*) (msg + 0xc) = *(int*) (ctx + 0xc);
 	*(int*) (msg + 0x28) = (*(int*)&gm_GameTime);

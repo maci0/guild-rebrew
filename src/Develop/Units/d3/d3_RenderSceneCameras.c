@@ -17,28 +17,28 @@ void __cdecl d3_RenderSceneCameras(void)
 	if (!*(char*) 0x6b85a1 && *(char*) 0x6b8018 && d3_SceneRenderLock <= 0) {
 		*(char*) 0x6b85a1 = 1;
 		if (*(char*) 0x6b85a0) {
-			d3_SetViewport((float) ((*(unsigned int*) 0x10529e0 >> 1) - 1), (float) (*(unsigned int*) 0x10529e4 >> 1), 0, 0,
+			d3_SetViewport(((*(unsigned int*) 0x10529e0 >> 1) - 1), (*(unsigned int*) 0x10529e4 >> 1), 0, 0,
 				*(int*) 0x1052a2c, *(int*) 0x1052a30, *(int*) 0x1052a34, *(int*) 0x10529e0, *(int*) 0x10529e4);
 			d3_SetActiveCamera(*(int*) 0x6b8478);
 			d3_RenderScene(0x17e, 0);
-			d3_SetViewport((float) (*(unsigned int*) 0x10529e0 >> 1), (float) (*(unsigned int*) 0x10529e4 >> 1),
-				(float) (*(unsigned int*) 0x10529e0 >> 1), 0,
+			d3_SetViewport((*(unsigned int*) 0x10529e0 >> 1), (*(unsigned int*) 0x10529e4 >> 1),
+				(*(unsigned int*) 0x10529e0 >> 1), 0,
 				*(int*) 0x1052a2c, *(int*) 0x1052a30, *(int*) 0x1052a34, *(int*) 0x10529e0, *(int*) 0x10529e4);
 			d3_SetActiveCamera(*(int*) 0x6b847c);
 			d3_RenderScene(0x17e, 0);
-			d3_SetViewport((float) (*(unsigned int*) 0x10529e0 >> 1), (float) ((*(unsigned int*) 0x10529e4 >> 1) - 1), 0,
-				(float) ((*(unsigned int*) 0x10529e4 >> 1) + 1),
+			d3_SetViewport((*(unsigned int*) 0x10529e0 >> 1), ((*(unsigned int*) 0x10529e4 >> 1) - 1), 0,
+				((*(unsigned int*) 0x10529e4 >> 1) + 1),
 				*(int*) 0x1052a2c, *(int*) 0x1052a30, *(int*) 0x1052a34, *(int*) 0x10529e0, *(int*) 0x10529e4);
 			d3_SetActiveCamera(*(int*) 0x6b8480);
 			d3_RenderScene(0x17e, 0);
-			d3_SetViewport((float) (*(unsigned int*) 0x10529e0 >> 1), (float) ((*(unsigned int*) 0x10529e4 >> 1) - 1),
-				(float) (*(unsigned int*) 0x10529e0 >> 1), (float) ((*(unsigned int*) 0x10529e4 >> 1) + 1),
+			d3_SetViewport((*(unsigned int*) 0x10529e0 >> 1), ((*(unsigned int*) 0x10529e4 >> 1) - 1),
+				(*(unsigned int*) 0x10529e0 >> 1), ((*(unsigned int*) 0x10529e4 >> 1) + 1),
 				*(int*) 0x1052a2c, *(int*) 0x1052a30, *(int*) 0x1052a34, *(int*) 0x10529e0, *(int*) 0x10529e4);
 			d3_SetActiveCamera(*(int*) 0x6b8484);
 			d3_RenderScene(0x17e, *(char*) 0x6b8488);
 			d3_UpdateScene(0x17e, *(char*) 0x6b8488, 1, 1);
 		} else {
-			d3_SetViewport((float) *(unsigned int*) 0x10529e0, (float) *(unsigned int*) 0x10529e4, 0, 0,
+			d3_SetViewport(*(unsigned int*) 0x10529e0, *(unsigned int*) 0x10529e4, 0, 0,
 				*(int*) 0x1052a2c, *(int*) 0x1052a30, *(int*) 0x1052a34, *(int*) 0x10529e0, *(int*) 0x10529e4);
 			v4 = g_1041d0c;
 			if (g_1041d0c && *(int*) (g_1041d0c + 0x218) == 3) {
@@ -51,7 +51,7 @@ void __cdecl d3_RenderSceneCameras(void)
 		if (p) {
 			switch (p[0x86]) {
 			case 0:
-				displayValue = (int) *((float*) p + 0x1a);
+				displayValue = *((float*) p + 0x1a);
 				sprintf(formatBuffer, (char*) 0x67aa40, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15),
 					displayValue, p);
 				*(char*) 0x6b85a1 = 0;
@@ -66,7 +66,7 @@ void __cdecl d3_RenderSceneCameras(void)
 				return;
 			case 5:
 			case 6:
-				displayValue = (int) *((float*) p + 0x24);
+				displayValue = *((float*) p + 0x24);
 				sprintf(formatBuffer, (char*) 0x67aa70,
 				             (double) *((float*) p + 0x13), (double) *((float*) p + 0x14),
 				             (double) *((float*) p + 0x15), displayValue,
@@ -74,18 +74,18 @@ void __cdecl d3_RenderSceneCameras(void)
 				*(char*) 0x6b85a1 = 0;
 				return;
 			case 7:
-				displayValue = (int) *((float*) p + 0x25);
+				displayValue = *((float*) p + 0x25);
 				sprintf(formatBuffer, (char*) 0x67a9f8, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15),
 					(double) (*((float*) p + 0x21) * 57.2957764f), (double) (*((float*) p + 0x22) * 57.2957764f), (double) (*((float*) p + 0x23) * 57.2957764f), displayValue, p);
 				break;
 			case 8:
 				if (!(*((unsigned char*) p + 0x215) & 4)) {
-					displayValue = (int) *((float*) p + 0x25);
+					displayValue = *((float*) p + 0x25);
 					sprintf(formatBuffer, (char*) 0x67a9cc, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15), displayValue, p);
 					*(char*) 0x6b85a1 = 0;
 					return;
 				}
-				displayValue = (int) *((float*) p + 0x25);
+				displayValue = *((float*) p + 0x25);
 				sprintf(formatBuffer, (char*) 0x67a9f8, (double) *((float*) p + 0x13), (double) *((float*) p + 0x14), (double) *((float*) p + 0x15),
 					(double) (*((float*) p + 0x21) * 57.2957764f), (double) (*((float*) p + 0x22) * 57.2957764f), (double) (*((float*) p + 0x23) * 57.2957764f), displayValue, p);
 				*(char*) 0x6b85a1 = 0;

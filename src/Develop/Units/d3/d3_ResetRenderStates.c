@@ -36,45 +36,45 @@ void __cdecl d3_ResetRenderStates(unsigned char* flags)
     int copy_size;
     float f;
 
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState(((D3D_DEVICE_VIEW*) g_6b5de0), 0x8e, 0);
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState(((D3D_DEVICE_VIEW*) g_6b5de0), 0x1a, 1);
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState(((D3D_DEVICE_VIEW*) g_6b5de0), 0x8d, 0);
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState(((D3D_DEVICE_VIEW*) g_6b5de0), 0x9c, 1);
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState(((D3D_DEVICE_VIEW*) g_6b5de0), 0x9d, 1);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x8e, 0);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x1a, 1);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x8d, 0);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x9c, 1);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x9d, 1);
     f = 0.0f;
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState(((D3D_DEVICE_VIEW*) g_6b5de0), 0x9e, *(int*) &f);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x9e, *(int*) &f);
     f = 0.0f;
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState(((D3D_DEVICE_VIEW*) g_6b5de0), 0x9f, *(int*) &f);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x9f, *(int*) &f);
     f = 1.0f;
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState(((D3D_DEVICE_VIEW*) g_6b5de0), 0xa0, *(int*) &f);
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState(((D3D_DEVICE_VIEW*) g_6b5de0), 0x30, 1);
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState(((D3D_DEVICE_VIEW*) g_6b5de0), 0x8c, 3);
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState(((D3D_DEVICE_VIEW*) g_6b5de0), 0x19, 5);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0xa0, *(int*) &f);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x30, 1);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x8c, 3);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x19, 5);
     if ((flags != 0 && (*flags & 2) != 0) || g_6b8001 != 0) {
-        ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState(((D3D_DEVICE_VIEW*) g_6b5de0), 0, 0x10, 2);
-        ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState(((D3D_DEVICE_VIEW*) g_6b5de0), 0, 0x12, 2);
-        ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState(((D3D_DEVICE_VIEW*) g_6b5de0), 0, 0x11, 3);
-        ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState(((D3D_DEVICE_VIEW*) g_6b5de0), 0, 0x15, g_14ce7ac);
+        ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState((g_6b5de0), 0, 0x10, 2);
+        ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState((g_6b5de0), 0, 0x12, 2);
+        ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState((g_6b5de0), 0, 0x11, 3);
+        ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState((g_6b5de0), 0, 0x15, g_14ce7ac);
     }
     else {
-        ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState(((D3D_DEVICE_VIEW*) g_6b5de0), 0, 0x10, 2);
-        ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState(((D3D_DEVICE_VIEW*) g_6b5de0), 0, 0x12, 1);
-        ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState(((D3D_DEVICE_VIEW*) g_6b5de0), 0, 0x11, 2);
+        ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState((g_6b5de0), 0, 0x10, 2);
+        ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState((g_6b5de0), 0, 0x12, 1);
+        ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState((g_6b5de0), 0, 0x11, 2);
     }
     if (flags != 0)
-        g_6b8001 = (unsigned char) ((*flags >> 1) & 1);
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState(((D3D_DEVICE_VIEW*) g_6b5de0), 0, 4, 3);
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState(((D3D_DEVICE_VIEW*) g_6b5de0), 0, 5, 2);
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState(((D3D_DEVICE_VIEW*) g_6b5de0), 0, 6, 0);
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState(((D3D_DEVICE_VIEW*) g_6b5de0), 0, 1, 4);
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState(((D3D_DEVICE_VIEW*) g_6b5de0), 0, 2, 2);
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState(((D3D_DEVICE_VIEW*) g_6b5de0), 0, 3, 0);
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState(((D3D_DEVICE_VIEW*) g_6b5de0), 0x1b, 0);
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState(((D3D_DEVICE_VIEW*) g_6b5de0), 0x14, 1);
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState(((D3D_DEVICE_VIEW*) g_6b5de0), 0x13, 2);
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState(((D3D_DEVICE_VIEW*) g_6b5de0), 0xf, 0);
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState(((D3D_DEVICE_VIEW*) g_6b5de0), 0, 0xb, 0);
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState(((D3D_DEVICE_VIEW*) g_6b5de0), 0, 0x18, 0);
+        g_6b8001 = ((*flags >> 1) & 1);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState((g_6b5de0), 0, 4, 3);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState((g_6b5de0), 0, 5, 2);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState((g_6b5de0), 0, 6, 0);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState((g_6b5de0), 0, 1, 4);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState((g_6b5de0), 0, 2, 2);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState((g_6b5de0), 0, 3, 0);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x1b, 0);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x14, 1);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0x13, 2);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetRenderState((g_6b5de0), 0xf, 0);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState((g_6b5de0), 0, 0xb, 0);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTextureStageState((g_6b5de0), 0, 0x18, 0);
     d3_RenderAmbientOnly = 0;
     g_6b7ffb = 0;
     g_6b7ffc = 0;
@@ -96,7 +96,7 @@ void __cdecl d3_ResetRenderStates(unsigned char* flags)
     m[13] = 0.5f;
     m[14] = 0.0f;
     m[15] = 1.0f;
-    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTransform(((D3D_DEVICE_VIEW*) g_6b5de0), 0x10, m);
+    ((D3D_DEVICE_VIEW*) g_6b5de0)->vtbl->SetTransform((g_6b5de0), 0x10, m);
     if (flags == 0)
         return;
     copy_size = 8;

@@ -16,6 +16,6 @@ void __cdecl cm_RequestCopyEntityData(int targetId, int sourceId, int value, int
 	*(int*) (buf + 0x18) = value;
 	*(int*) (buf + 0x1c) = mode;
 	*(int*) (buf + 0x20) = (*(int*)&ai_DifficultyRate);
-	*(int*) (buf + 0x24) = (int) ai_DifficultyFactor;
+	*(int*) (buf + 0x24) = ai_DifficultyFactor;
 	cm_EnqueueClientPacket(buf);
 }

@@ -151,7 +151,7 @@ float __cdecl d3_GetShadowPlaneHeight(D3_SHADOW_OBJ* o, D3_SHADOW_CTX* ctx)
 		m = g_5ebaa4;
 		for (i = 0; i < 8; i++) {
 			if (!(m < b[i].y)) {
-				m = (float)b[i].y;
+				m = b[i].y;
 			}
 		}
 		res = m + o->ov->height;
@@ -188,7 +188,7 @@ void __cdecl d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBu
 	*(float*) &decal[6] = lightDir[0];
 	*(float*) &decal[7] = lightDir[1];
 	*(float*) &decal[8] = lightDir[2];
-	planeY = ((float (__cdecl*)(D3_SHADOW_OBJ*, D3_SHADOW_CTX*, void*)) d3_GetShadowPlaneHeight)((D3_SHADOW_OBJ*) obj, (D3_SHADOW_CTX*) ctx, lightObj);
+	planeY = ((float (__cdecl*)(D3_SHADOW_OBJ*, D3_SHADOW_CTX*, void*)) d3_GetShadowPlaneHeight)(obj, ctx, lightObj);
 	minZ = 1e+10f;
 	minX = 1e+10f;
 	maxZ = -1e+10f;
@@ -207,9 +207,9 @@ void __cdecl d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBu
 		if (((unsigned char*) lightObj)[0x211] & 0x10) {
 			for (i = 0; i < (int) meshBuf[2]; i++, v += 0x14) {
 				t = ((double) v[1] - (double) planeY) * (1.0 / -(double) lightDir[1]);
-				v[0] = (float) (t * (double) lightDir[0] + (double) v[0]);
-				v[1] = (float) (t * (double) lightDir[1] + (double) v[1]);
-				v[2] = (float) (t * (double) lightDir[2] + (double) v[2]);
+				v[0] = (t * (double) lightDir[0] + (double) v[0]);
+				v[1] = (t * (double) lightDir[1] + (double) v[1]);
+				v[2] = (t * (double) lightDir[2] + (double) v[2]);
 				if (!(minZ < v[2])) minZ = v[2];
 				if (maxZ <= v[2]) maxZ = v[2];
 				if (!(minX < v[0])) minX = v[0];
@@ -221,9 +221,9 @@ void __cdecl d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBu
 				dy = lightPos[1] - v[1];
 				dz = lightPos[2] - v[2];
 				t = -(((double) lightPos[1] - (double) planeY) / (double) dy);
-				v[0] = (float) ((double) dx * t + (double) lightPos[0]);
-				v[1] = (float) ((double) dy * t + (double) lightPos[1]);
-				v[2] = (float) ((double) dz * t + (double) lightPos[2]);
+				v[0] = ((double) dx * t + (double) lightPos[0]);
+				v[1] = ((double) dy * t + (double) lightPos[1]);
+				v[2] = ((double) dz * t + (double) lightPos[2]);
 				if (!(minZ < v[2])) minZ = v[2];
 				if (maxZ <= v[2]) maxZ = v[2];
 				if (!(minX < v[0])) minX = v[0];
@@ -231,10 +231,10 @@ void __cdecl d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBu
 			}
 		}
 	}
-	a1 = (double) maxX; if (a1 < 0.0) a1 = -a1;
-	a2 = (double) minX; if (a2 < 0.0) a2 = -a2;
-	a3 = (double) maxZ; if (a3 < 0.0) a3 = -a3;
-	a4 = (double) minZ; if (a4 < 0.0) a4 = -a4;
+	a1 = maxX; if (a1 < 0.0) a1 = -a1;
+	a2 = minX; if (a2 < 0.0) a2 = -a2;
+	a3 = maxZ; if (a3 < 0.0) a3 = -a3;
+	a4 = minZ; if (a4 < 0.0) a4 = -a4;
 	adx = (double) maxX - (double) minX; if (adx < 0.0) adx = -adx;
 	adz = (double) maxZ - (double) minZ; if (adz < 0.0) adz = -adz;
 	if (a1 <= 16384.0 && a2 <= 16384.0 && a3 <= 16384.0 && a4 <= 16384.0 && adx <= 16384.0 && adz <= 16384.0) {
@@ -243,10 +243,10 @@ void __cdecl d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBu
 		decal[4] = 0;
 		if (*(unsigned char*) 0xfb91f0 != 0) {
 			if (lodMap != 0 && *(char*) &decal[0x1f] == 0) {
-				decal[0x17] = (int) (((double) minX - (double) ((float*) lodMap)[0x24]) / (double) ((float*) lodMap)[0x28]);
-				decal[0x18] = (int) (((double) maxX - (double) ((float*) lodMap)[0x24]) / (double) ((float*) lodMap)[0x28] + 1.0);
-				decal[0x19] = (int) (((double) maxZ - (double) ((float*) lodMap)[0x26]) / (double) ((float*) lodMap)[0x2e]);
-				decal[0x1a] = (int) (((double) minZ - (double) ((float*) lodMap)[0x26]) / (double) ((float*) lodMap)[0x2e] + 1.0);
+				decal[0x17] = (((double) minX - (double) ((float*) lodMap)[0x24]) / (double) ((float*) lodMap)[0x28]);
+				decal[0x18] = (((double) maxX - (double) ((float*) lodMap)[0x24]) / (double) ((float*) lodMap)[0x28] + 1.0);
+				decal[0x19] = (((double) maxZ - (double) ((float*) lodMap)[0x26]) / (double) ((float*) lodMap)[0x2e]);
+				decal[0x1a] = (((double) minZ - (double) ((float*) lodMap)[0x26]) / (double) ((float*) lodMap)[0x2e] + 1.0);
 				mapW = lodMap[0];
 				if (decal[0x17] < mapW && decal[0x18] >= 1 && decal[0x19] < mapW && decal[0x1a] >= 1) {
 					bx1 = decal[0x18];
@@ -266,24 +266,24 @@ void __cdecl d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBu
 							count = decal[0x1e] - decal[0x1c] + 1;
 							do {
 								if (maxStep <= (unsigned int) *cellPtr) {
-									maxStep = (unsigned int) *cellPtr;
+									maxStep = *cellPtr;
 								}
 								cellPtr += 100;
 								count--;
 							} while (count != 0);
 						}
 					}
-					decal[5] = (int) maxStep;
+					decal[5] = maxStep;
 					if (maxStep >= 2) {
 						mask = ~(maxStep - 1);
-						decal[0x17] = (int) ((unsigned int) decal[0x17] & mask);
-						v16 = (unsigned int) decal[0x18];
+						decal[0x17] = ((unsigned int) decal[0x17] & mask);
+						v16 = decal[0x18];
 						if (v16 & (maxStep - 1)) v16 = (v16 + maxStep) & mask;
-						decal[0x18] = (int) v16;
-						decal[0x19] = (int) ((unsigned int) decal[0x19] & mask);
-						v17 = (unsigned int) decal[0x1a];
+						decal[0x18] = v16;
+						decal[0x19] = ((unsigned int) decal[0x19] & mask);
+						v17 = decal[0x1a];
 						if (v17 & (maxStep - 1)) v17 = (v17 + maxStep) & mask;
-						decal[0x1a] = (int) v17;
+						decal[0x1a] = v17;
 					}
 					decal[3] = lodMap[4];
 					decal[4] = lodMap[0];
@@ -293,17 +293,17 @@ void __cdecl d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBu
 					decal[14] = lodMap[0x24];
 					decal[15] = lodMap[0x25];
 					decal[16] = lodMap[0x26];
-					minX = (float) ((double) decal[0x17] * (double) ((float*) lodMap)[0x28] + (double) ((float*) lodMap)[0x24]);
-					maxX = (float) ((double) decal[0x18] * (double) ((float*) lodMap)[0x28] + (double) ((float*) lodMap)[0x24]);
-					minZ = (float) ((double) decal[0x19] * (double) ((float*) lodMap)[0x2e] + (double) ((float*) lodMap)[0x26]);
-					maxZ = (float) ((double) decal[0x1a] * (double) ((float*) lodMap)[0x2e] + (double) ((float*) lodMap)[0x26]);
+					minX = ((double) decal[0x17] * (double) ((float*) lodMap)[0x28] + (double) ((float*) lodMap)[0x24]);
+					maxX = ((double) decal[0x18] * (double) ((float*) lodMap)[0x28] + (double) ((float*) lodMap)[0x24]);
+					minZ = ((double) decal[0x19] * (double) ((float*) lodMap)[0x2e] + (double) ((float*) lodMap)[0x26]);
+					maxZ = ((double) decal[0x1a] * (double) ((float*) lodMap)[0x2e] + (double) ((float*) lodMap)[0x26]);
 				}
 			} else if (*(float**) 0x633df8 != 0 && *(char*) &decal[0x1f] == 0) {
 				smap = *(float**) 0x633df8;
-				decal[0x17] = (int) (((double) minX - (double) smap[0]) / (double) smap[4]);
-				decal[0x18] = (int) (((double) maxX - (double) smap[0]) / (double) smap[4] + 1.0);
-				decal[0x19] = (int) (((double) maxZ - (double) smap[2]) / (double) smap[6]);
-				decal[0x1a] = (int) (((double) minZ - (double) smap[2]) / (double) smap[6] + 1.0);
+				decal[0x17] = (((double) minX - (double) smap[0]) / (double) smap[4]);
+				decal[0x18] = (((double) maxX - (double) smap[0]) / (double) smap[4] + 1.0);
+				decal[0x19] = (((double) maxZ - (double) smap[2]) / (double) smap[6]);
+				decal[0x1a] = (((double) minZ - (double) smap[2]) / (double) smap[6] + 1.0);
 				if (decal[0x17] < ((int*) smap)[8] && decal[0x18] >= 1 && decal[0x19] < ((int*) smap)[8] && decal[0x1a] >= 1) {
 					decal[3] = ((int*) smap)[10];
 					decal[4] = ((int*) smap)[8];
@@ -313,10 +313,10 @@ void __cdecl d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBu
 					decal[14] = ((int*) smap)[0];
 					decal[15] = ((int*) smap)[1];
 					decal[16] = ((int*) smap)[2];
-					minX = (float) ((double) decal[0x17] * (double) smap[4] + (double) smap[0]);
-					maxX = (float) ((double) decal[0x18] * (double) smap[4] + (double) smap[0]);
-					minZ = (float) ((double) decal[0x19] * (double) smap[6] + (double) smap[2]);
-					maxZ = (float) ((double) decal[0x1a] * (double) smap[6] + (double) smap[2]);
+					minX = ((double) decal[0x17] * (double) smap[4] + (double) smap[0]);
+					maxX = ((double) decal[0x18] * (double) smap[4] + (double) smap[0]);
+					minZ = ((double) decal[0x19] * (double) smap[6] + (double) smap[2]);
+					maxZ = ((double) decal[0x1a] * (double) smap[6] + (double) smap[2]);
 				}
 			}
 		}
@@ -326,12 +326,12 @@ void __cdecl d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBu
 		*(float*) &decal[0x15] = maxZ;
 		*(float*) &decal[0x16] = planeY;
 		if (*(char*) &decal[0x1f] == 0) {
-			scaleX = (float) ((double) *(unsigned int*) (tex + 0x74) / ((double) maxX - (double) minX));
-			scaleZ = (float) ((double) *(unsigned int*) (tex + 0x74) / ((double) maxZ - (double) minZ));
+			scaleX = ((double) *(unsigned int*) (tex + 0x74) / ((double) maxX - (double) minX));
+			scaleZ = ((double) *(unsigned int*) (tex + 0x74) / ((double) maxZ - (double) minZ));
 			v = (float*) meshBuf[0];
 			for (i = 0; i < (int) meshBuf[2]; i++, v += 0x14) {
-				v[4] = (float) (((double) v[0] - (double) minX) * (double) scaleX);
-				v[5] = (float) (((double) v[2] - (double) minZ) * (double) scaleZ);
+				v[4] = (((double) v[0] - (double) minX) * (double) scaleX);
+				v[5] = (((double) v[2] - (double) minZ) * (double) scaleZ);
 			}
 			if (*(int*) (tex + 0x60) == 0 && *(unsigned char*) 0x633450 != 0) {
 				((void (__cdecl*)(int, int, int)) 0x45f8c0)(tex, 2, 0x5ebbe0);
@@ -339,9 +339,9 @@ void __cdecl d3_RenderObjectShadowMap(void* obj, void* ctx, unsigned int* meshBu
 			if (*(int*) (tex + 0x60) != 0) {
 				dd_FillSurfaceRect(*(int*) (tex + 0x60), 0, 0);
 				*(int*) 0x1463590 = d3_LockSurface(*(unsigned int*) (tex + 0x60), 0x20);
-				facePtr = (int) meshBuf[1];
+				facePtr = meshBuf[1];
 				for (i = 0; i < (int) meshBuf[3]; i++, facePtr += 0x28) {
-					((void (__cdecl*)(int, unsigned int, unsigned int)) 0x45a870)(facePtr, (unsigned int) *(unsigned char*) (tex + 0x7c), *(unsigned int*) (tex + 0x74));
+					((void (__cdecl*)(int, unsigned int, unsigned int)) 0x45a870)(facePtr, *(unsigned char*) (tex + 0x7c), *(unsigned int*) (tex + 0x74));
 				}
 				d3_UnlockSurface(*(unsigned int*) (tex + 0x60));
 				*(int*) 0x1463590 = 0;
@@ -399,7 +399,7 @@ float __cdecl d3_GetShadowPlaneHeight(D3_SHADOW_H_OBJ* node, D3_SHADOW_H_CTX* ct
 				m = b[i].y;
 			}
 		}
-		res = (float)(m + node->ov->height);
+		res = (m + node->ov->height);
 	}
 done:
 	return res;

@@ -125,7 +125,7 @@ void __cdecl he_RunEinbruch(char* e)
 	cnt2 = 0;
 	switch (*(int*) (e + 0x70)) {
 	case 0:
-		pa = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
+		pa = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
 		if (pa == 0) {
 			*(int*) (e + 0x70) = -1;
 			return;
@@ -152,7 +152,7 @@ void __cdecl he_RunEinbruch(char* e)
 		*(int*) (e + 0x70) = 1;
 		return;
 	case 1:
-		pa = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
+		pa = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
 		if (pa == 0) {
 			*(int*) (e + 0x70) = -1;
 			return;
@@ -180,7 +180,7 @@ void __cdecl he_RunEinbruch(char* e)
 		*(int*) (e + 0x70) = 2;
 		return;
 	case 2:
-		pa = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
+		pa = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
 		if (pa != 0) {
 			s.obj = pa;
 			s.radius = 5000.0f;
@@ -206,7 +206,7 @@ void __cdecl he_RunEinbruch(char* e)
 		if (*(int*) (e + 0xb4) != -1 && cm_GetCommandStatus(*(int*) (e + 0xb4)) == 0) {
 			return;
 		}
-		pa = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
+		pa = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
 		pb = (char*) he_StartHandlungSearch(1, 1, *(int*) (e + 0xb8));
 		if (pa == 0 || pb == 0) {
 			goto fail;
@@ -218,7 +218,7 @@ void __cdecl he_RunEinbruch(char* e)
 			goto fail;
 		}
 		px = (char*) (EINBRUCH_PLAYER_BASE + *(unsigned short*) (pb + 8) * 0x21c);
-		q = (char*) cm_GetCommandResult(*(int*) (e + 0xb4));
+		q = cm_GetCommandResult(*(int*) (e + 0xb4));
 		if (px != 0 && q != 0) {
 			cm_RequestLinkEvidence(*(int*) q, *(int*) (px + 4));
 		}
@@ -235,10 +235,10 @@ void __cdecl he_RunEinbruch(char* e)
 			gm_AddTime(e + 0x52, 0, 6, 0);
 			return;
 		}
-		pa = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
+		pa = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
 		if (pa != 0) {
 			pc = 0;
-			q = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
+			q = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
 			if (q != 0) {
 				pc = (char*) gm_LookupEntityRecordById(*(int*) (EINBRUCH_PLAYER_ID_BASE + *(unsigned short*) (q + 0x27) * 0x21c));
 			}
@@ -251,9 +251,9 @@ void __cdecl he_RunEinbruch(char* e)
 				io_FormatTextBuffer(b200, 0x19eb, pa, num);
 				he_PostEntityMessage(*(int*) (px + 4), *(int*) (px + 4), b200, 1, 0x5f0,
 				        "_NACHRICHTEN_HS_77");
-				cm_RequestTransferCurrencyNoKill(*(int*) (pc + 4), *(int*) (px + 4), (char) gm_ActiveTownIndex, num);
+				cm_RequestTransferCurrencyNoKill(*(int*) (pc + 4), *(int*) (px + 4), gm_ActiveTownIndex, num);
 			}
-			q = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xbc));
+			q = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xbc));
 			if (q != 0) {
 				cm_BeginPacketFieldDelta(q, *(int*) (q + 1));
 				cm_AppendPacketFieldValue(4, 1, 0x65, &num);
@@ -275,9 +275,9 @@ void __cdecl he_RunEinbruch(char* e)
 				p++;
 			} while (--n);
 		}
-		q = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
+		q = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
 		if (q != 0) {
-			pc = (char*) gm_SetupEntityQuery(q);
+			pc = gm_SetupEntityQuery(q);
 			{
 				int* p;
 
@@ -296,8 +296,8 @@ void __cdecl he_RunEinbruch(char* e)
 		*(int*) (e + 0x70) = -1;
 		return;
 	case 5:
-		pa = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
-		pb = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
+		pa = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
+		pb = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
 		if (pb != 0) {
 			pc = (char*) gm_LookupEntityRecordById(*(int*) (EINBRUCH_PLAYER_ID_BASE + *(unsigned short*) (pb + 0x27) * 0x21c));
 		}
@@ -310,7 +310,7 @@ void __cdecl he_RunEinbruch(char* e)
 			return;
 		}
 		if (pb != 0) {
-			q = (char*) gm_SetupEntityQuery(pb);
+			q = gm_SetupEntityQuery(pb);
 			num = gm_QueryEntities(*(int*) (pb + 0x5d), 2, 6, 0, 0x116);
 			{
 				int* p;
@@ -335,7 +335,7 @@ void __cdecl he_RunEinbruch(char* e)
 			cnt2 = (char*) gm_QueryEntities(*(int*) (pb + 0x5d), 1, 0, 0xca);
 			if (cnt2 != 0) {
 				while (*(int*) (cnt2 + 0x2a) != *(int*) (pa + 1)) {
-					cnt2 = (char*) gm_NextEntityQueryMatch();
+					cnt2 = gm_NextEntityQueryMatch();
 					if (cnt2 == 0) {
 						break;
 					}
@@ -369,35 +369,35 @@ void __cdecl he_RunEinbruch(char* e)
 			memset(b400, 0, 0x400);
 			b400[0] = str_empty;
 		}
-		pa = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
+		pa = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
 		if (pa == 0) {
 			goto after;
 		}
 		if (flag != 0) {
 			num = gm_QueryEntities(*(int*) (pa + 0x5d), 2, 6, 0, 0x2a);
 			gm_EvalEntityInventoryValue(pa, (int*) &cnt2);
-			hits = (int) (((float) (gm_RandomMod(0x32) & 0xffff) * 0.001f
+			hits = (((float) (gm_RandomMod(0x32) & 0xffff) * 0.001f
 			        + 1.0) * (float) (int) cnt2);
-			num = (int) (((float) gm_GetBuildingTechEffect(pa, 7, 1) * 0.0025f
+			num = (((float) gm_GetBuildingTechEffect(pa, 7, 1) * 0.0025f
 			        + 1.0f) * (float) hits);
 			num = num < 0 ? 0 : num;
 			io_FormatTextBuffer(b400, EINBRUCH_AMOUNT_FORMAT, num);
 			strcat(b400, b100);
-			cm_RequestTransferCurrencyNoKill(*(int*) (pc + 4), *(int*) (px + 4), (char) gm_ActiveTownIndex, num);
+			cm_RequestTransferCurrencyNoKill(*(int*) (pc + 4), *(int*) (px + 4), gm_ActiveTownIndex, num);
 			cm_BeginPacketFieldDelta(pb, *(int*) (pb + 1));
 			cm_AppendPacketFieldValue(4, 1, 0x69, &flag);
 			cm_RequestChangeAttribute();
 		} else {
-			pa = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
+			pa = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
 			if (pa == 0) {
 				goto after;
 			}
-			if (*(char*) (pc + 2) == 6 || *(char*) (pc + 2) == 7) {
+			if (pc[2] == 6 || pc[2] == 7) {
 				io_FormatTextBuffer(b200, 0x19e7, 0x19c1, *(unsigned short*) px, pa);
 				he_MessageBoxQuickjump(*(int*) (pc + 4), *(int*) (pc + 4), b200, 1, 0x5f0,
 				        *(int*) (pa + 1), -1, 0, "_NACHRICHTEN_HS_75");
 			}
-			if (*(char*) (px + 2) == 6 || *(char*) (px + 2) == 7) {
+			if (px[2] == 6 || px[2] == 7) {
 				io_FormatTextBuffer(b200, 0x19e9, pa);
 				he_MessageBoxQuickjump(*(int*) (px + 4), *(int*) (px + 4), b200, 1, 0x5f0,
 				        *(int*) (pa + 1), -1, 0, 0);
@@ -419,7 +419,7 @@ void __cdecl he_RunEinbruch(char* e)
 					        && *(unsigned short*) cnt2 != 0x1c1
 					        && *(unsigned short*) cnt2 != 0x1c2
 					        && *(unsigned short*) cnt2 != 0x1c3) {
-						num = (int) ((float) gm_GetMsgField(pa, cnt2)
+						num = ((float) gm_GetMsgField(pa, cnt2)
 						        * ((float) hits * 0.1));
 						if (num < 1) {
 							num = 1;
@@ -430,34 +430,34 @@ void __cdecl he_RunEinbruch(char* e)
 						cm_SendSellObjekt(*(int*) (pb + 2), *(int*) (q + 2),
 						        *(unsigned short*) cnt2, *(int*) (cnt2 + 2),
 						        (char) gm_ActiveTownIndex);
-						flag = (int) (gm_GetSeasonPrice(*(unsigned short*) cnt2,
+						flag = (gm_GetSeasonPrice(*(unsigned short*) cnt2,
 						        (char) gm_ActiveTownIndex) * (float) num + (float) flag);
 					}
-					cnt2 = (char*) gm_NextEntityQueryMatch();
+					cnt2 = gm_NextEntityQueryMatch();
 				}
 			} else {
 				strcpy(b400, *(char**) EINBRUCH_EMPTY_LOOT_TEXT);
 			}
 		}
-		q = (char*) gm_GetEntityTableEntry(q);
+		q = gm_GetEntityTableEntry(q);
 		if (q != 0) {
 			*(int*) (q + 0x14) += flag;
 		}
 		*(int*) (pb + 0x4d) += flag;
-		if (*(char*) (pc + 2) == 6 || *(char*) (pc + 2) == 7) {
+		if (pc[2] == 6 || pc[2] == 7) {
 			io_FormatTextBuffer(b200, 0x19e6, 0x19c1, *(unsigned short*) px, pa);
 			strcat(b200, b400);
 			he_MessageBoxQuickjump(*(int*) (pc + 4), *(int*) (pc + 4), b200, 1, 0x5f0,
 			        *(int*) (pa + 1), -1, 0, "_NACHRICHTEN_HS_74");
 		}
-		if (*(char*) (px + 2) == 6 || *(char*) (px + 2) == 7) {
+		if (px[2] == 6 || px[2] == 7) {
 			io_FormatTextBuffer(b200, 0x19e8, pa, flag);
 			he_MessageBoxQuickjump(*(int*) (px + 4), *(int*) (px + 4), b200, 0, 0x5f0,
 			        *(int*) (pa + 1), -1, 0, "_NACHRICHTEN_HS_27");
 		}
 	after:
 		if (cnt2 != 0) {
-			q = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
+			q = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
 			if (q != 0) {
 				cm_SendRemoveLinkedObject(*(int*) (q + 1), -1, *(int*) (cnt2 + 2));
 				he_FreeAction(e);
@@ -468,9 +468,9 @@ void __cdecl he_RunEinbruch(char* e)
 		return;
 	case -2:
 	case -1:
-		pb = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
+		pb = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
 		if (pb != 0) {
-			px = (char*) gm_SetupEntityQuery(pb);
+			px = gm_SetupEntityQuery(pb);
 		}
 		{
 			int* p;

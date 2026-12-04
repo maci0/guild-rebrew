@@ -80,7 +80,7 @@ void __cdecl sv_HandleObjects(void)
 	g_7746b8 = 0;
 	created = 0;
 	list = 0;
-	if (d2_SelectedPerson != 0 && *(char*) (d2_SelectedPerson + 0x188) == 0) {
+	if (d2_SelectedPerson != 0 && d2_SelectedPerson[0x188] == 0) {
 		d2_SelectedPerson = 0;
 	}
 	selected = d2_HoveredSceneObject;
@@ -152,7 +152,7 @@ L744:
 	if (selected != 0) {
 		list = sv_HoveredObjekt;
 	if (list != 0) {
-		p = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(unsigned int) (unsigned short) *(unsigned short*) list]);
+		p = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(unsigned int) *(unsigned short*) list]);
 	} else {
 		p = 0;
 	}
@@ -183,20 +183,20 @@ L744:
 		list = sv_HoveredObjekt;
 	}
 	g_77479c = selected;
-	if (sv_HoveredCharacter != 0 && *(char*) (sv_HoveredCharacter + 8) != 0) {
-		r = gm_GetEntityUiFlags((int) gm_LocalPlayerSlot, 0, 0, sv_HoveredCharacter);
+	if (sv_HoveredCharacter != 0 && sv_HoveredCharacter[8] != 0) {
+		r = gm_GetEntityUiFlags(gm_LocalPlayerSlot, 0, 0, sv_HoveredCharacter);
 		sv_ClearObjectSelection();
 		p = sv_HoveredCharacter;
 		if ((r & 0x800) != 0
-		    && (*(char*) (p + 0x165) != 0x1c || (*(unsigned char*) (p + 0x1b4) & 1) == 0)) {
+		    && (p[0x165] != 0x1c || (*(unsigned char*) (p + 0x1b4) & 1) == 0)) {
 			d2_SelectedPerson = p;
-			*(char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned short) *(unsigned short*) p].unk_17c[12] = 1;
+			*(char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) p].unk_17c[12] = 1;
 			g_7746f0 = 1;
-			g_6b5c48 = *(int*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned short) *(unsigned short*) p].unk_17c[8];
+			g_6b5c48 = *(int*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) p].unk_17c[8];
 			d3snd_PlayObjectClickSound(p);
 			p = sv_HoveredCharacter;
 		}
-		g_6b5c48 = *(int*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned short) *(unsigned short*) p].unk_17c[8];
+		g_6b5c48 = *(int*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) p].unk_17c[8];
 		selected = d2_HoveredSceneObject;
 		list = sv_HoveredObjekt;
 	}
@@ -210,7 +210,7 @@ L744:
 	}
 		if (list != 0) {
 			d3_FocusedEntityObject = selected;
-			if (*(char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(unsigned int) (unsigned short) *(unsigned short*) list])) == 0x1d) {
+			if (*(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(unsigned int) *(unsigned short*) list])) == 0x1d) {
 				sv_ClearObjectSelection();
 			}
 		}

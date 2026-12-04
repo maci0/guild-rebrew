@@ -88,7 +88,7 @@ int __cdecl d2_WriteSurfacePixel(int x, int y, unsigned char r, unsigned char g,
 		break;
 	case 32:
 		p = s->bits + (s->pitch * y + x) * 4;
-		p[3] = (char) 0xff;
+		p[3] = 0xff;
 		p[2] = r;
 		p[1] = g;
 		p[0] = b;

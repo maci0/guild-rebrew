@@ -39,13 +39,13 @@ void __cdecl d2_SetElementScale(int id, int scale)
 	cw = w;
 	*(int*) ((char*) &g_00f8f080[idx] + 0x70) = scale;
 	if (scale > 1) {
-		g_00f8f080[idx].w = (short) (cw * scale);
-		g_00f8f080[idx].f16 = (short) (ch * scale);
+		g_00f8f080[idx].w = (cw * scale);
+		g_00f8f080[idx].f16 = (ch * scale);
 	}
 	if (scale < -1) {
 		d = abs(scale);
-		g_00f8f080[idx].w = (short) (cw / d);
-		g_00f8f080[idx].f16 = (short) (ch / d);
+		g_00f8f080[idx].w = (cw / d);
+		g_00f8f080[idx].f16 = (ch / d);
 	}
 }
 #else
@@ -68,15 +68,15 @@ void __cdecl d2_SetElementScale(int id, int scale)
 	}
 	w0 = w;
 	h0 = h;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].value_080) = scale;
+	(*&((D2_CONTROL_TL*)d2_Controls)[id].value_080) = scale;
 	if (scale > 1) {
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].width) = h0 * scale;
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].height) = w0 * scale;
+		(*&((D2_CONTROL_TL*)d2_Controls)[id].width) = h0 * scale;
+		(*&((D2_CONTROL_TL*)d2_Controls)[id].height) = w0 * scale;
 	}
 	if (scale < -1) {
 		n = abs(scale);
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].width) = h0 / n;
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[id].height) = w0 / n;
+		(*&((D2_CONTROL_TL*)d2_Controls)[id].width) = h0 / n;
+		(*&((D2_CONTROL_TL*)d2_Controls)[id].height) = w0 / n;
 	}
 }
 #endif

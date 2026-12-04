@@ -325,7 +325,7 @@ void __cdecl ai_CollectBuildingGoodsPlan(char* entity, char* prod, char* craft)
 					continue;
 				}
 				ai_ResourceRequests[i].allocated =
-				    (int) (((float) gm_GetBuildingTechEffect(*(char**) (entity + 0x16c), 0xb, 1) * 0.01f + 1.0f) *
+				    (((float) gm_GetBuildingTechEffect(*(char**) (entity + 0x16c), 0xb, 1) * 0.01f + 1.0f) *
 				               g_664124 +
 				           (float) ai_ResourceRequests[i].allocated);
 			}
@@ -344,7 +344,7 @@ void __cdecl ai_CollectBuildingGoodsPlan(char* entity, char* prod, char* craft)
 					continue;
 				}
 				ai_ResourceRequests[i].allocated =
-				    (int) (((float) gm_GetBuildingTechEffect(*(char**) (entity + 0x16c), 0xb, 1) * 0.01f + 1.0f) *
+				    (((float) gm_GetBuildingTechEffect(*(char**) (entity + 0x16c), 0xb, 1) * 0.01f + 1.0f) *
 				               g_664124 +
 				           (float) ai_ResourceRequests[i].allocated);
 			}
@@ -363,7 +363,7 @@ void __cdecl ai_CollectBuildingGoodsPlan(char* entity, char* prod, char* craft)
 					continue;
 				}
 				ai_ResourceRequests[i].allocated =
-				    (int) (((float) gm_GetBuildingTechEffect(*(char**) (entity + 0x16c), 0xb, 1) * 0.01f + 1.0f) *
+				    (((float) gm_GetBuildingTechEffect(*(char**) (entity + 0x16c), 0xb, 1) * 0.01f + 1.0f) *
 				               g_664124 +
 				           (float) ai_ResourceRequests[i].allocated);
 			}

@@ -51,7 +51,7 @@ void __cdecl d2_RunChooseOpponentsDialog(int n)
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x42c5));
 	d2_SetForm(h, 3);
-	w = (int) (g_6640cc / n * g_66292c);
+	w = (g_6640cc / n * g_66292c);
 	x = (*(int*) (d2_CurrentWindow + 0x10) - w * n) / 2 + 0xe;
 	for (i = 0; i < n; i++) {
 		sprintf(buf, "%s %c", g_14b5e38, i + 0x41);

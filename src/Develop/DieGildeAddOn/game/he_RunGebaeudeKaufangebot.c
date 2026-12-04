@@ -67,7 +67,7 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 		q = (unsigned short*) gm_LookupEntityRecordById(*(int*) (e + 0xb4));
 		p = (unsigned char*) gm_SearchTable67(*(int*) (e + 0xac));
 		rec = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*p];
-		n = gm_CalculateGebaeudeValue(p, (int) (char) p[0x5c]);
+		n = gm_CalculateGebaeudeValue(p, (char) p[0x5c]);
 		if ((((BUILDING_PROTOTYPE*)rec)->category) == 2) {
 			unsigned char* v4;
 

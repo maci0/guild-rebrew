@@ -44,7 +44,7 @@ update:
         if (i == *(unsigned char*) (e + 0x130)) {
             v = (2.0 - *(float*) (e + 0x12c) * 0.002) * *(float*) (e + 0x90 + i * 12);
             if (v >= best) {
-                best = (float) v;
+                best = v;
                 selected = i;
             }
         } else if (*(float*) (e + 0x90 + i * 12) >= best) {

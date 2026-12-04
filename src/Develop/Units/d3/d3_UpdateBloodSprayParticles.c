@@ -42,13 +42,13 @@ char __cdecl d3_UpdateBloodSprayParticles(char* a0, int timeNow)
 	float v;
 	float f;
 
-	half = (int) (*(unsigned int*) (a0 + 0x20) >> 1);
+	half = (*(unsigned int*) (a0 + 0x20) >> 1);
 	count = 0;
 	base = *(char**) (a0 + 0x28);
 	for (i = 0; i < *(int*) (a0 + 0xd8); i++) {
 		rec = (Rec*) base + i;
 		if (rec->fl & 1) {
-			t = (unsigned int) (timeNow - ((Rec*) *(char**) (a0 + 0x28) + i)->t);
+			t = (timeNow - ((Rec*) *(char**) (a0 + 0x28) + i)->t);
 			v = (float) t * 0.001f;
 			((Rec*) *(char**) (a0 + 0x28) + i)->nx = ((Rec*) *(char**) (a0 + 0x28) + i)->vx + ((Rec*) *(char**) (a0 + 0x28) + i)->px;
 			((Rec*) *(char**) (a0 + 0x28) + i)->ny = ((Rec*) *(char**) (a0 + 0x28) + i)->vy + ((Rec*) *(char**) (a0 + 0x28) + i)->py;
@@ -63,7 +63,7 @@ char __cdecl d3_UpdateBloodSprayParticles(char* a0, int timeNow)
 			f = rec->ny * 1.5f + 50.0f;
 			if (0.0f > f)
 				f = 0.0f;
-			rec->c4f = (unsigned char) (int) f;
+			rec->c4f = (int) f;
 		}
 		if (!(rec->fl & 1))
 			count++;
@@ -100,7 +100,7 @@ char __cdecl d3_UpdateBloodSprayParticles(char* a0, int timeNow)
 				f = rec->ny * 1.5f + 50.0f;
 				if (0.0f > f)
 					f = 0.0f;
-				rec->c4f = (unsigned char) (int) f;
+				rec->c4f = (int) f;
 			}
 		}
 		*(int*) (a0 + 0x20) &= ~1;

@@ -46,7 +46,7 @@ int __cdecl amt_ApplyForOffice(char* entityRecord, int officeKind)
 	if (i >= 0x1e) {
 		return -1;
 	}
-	info.id = (unsigned char) officeKind;
+	info.id = officeKind;
 	*(Blk4e7d40*) info.data = *(Blk4e7d40*) ((char*)g_office_role_templates + amt_OfficeSlots[i].type * 0x18);
 	info.sel = 0xff;
 	info.alt = 0xff;

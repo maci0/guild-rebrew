@@ -50,7 +50,7 @@ int __cdecl gv_SaveGraveyardField(void* stream_ctx, unsigned char* field)
 	if (!vfs_fwrite(&slot->b1b, 1, 1, stream_ctx)) {
 		return 0;
 	}
-	entry = (char*) slot->entry_table;
+	entry = slot->entry_table;
 	for (i = 0; i < g_field_entry_count[slot->type]; i++, entry += 0x44) {
 		if (!vfs_fwrite(entry, 4, 1, stream_ctx)) {
 			return 0;
@@ -83,7 +83,7 @@ int __cdecl gv_SaveGraveyardField(void* stream_ctx, unsigned char* field)
 			return 0;
 		}
 	}
-	worker = (char*) slot->worker;
+	worker = slot->worker;
 	for (i = 0; i < g_field_worker_count[slot->type]; i++, worker += 0x14) {
 		int sid;
 

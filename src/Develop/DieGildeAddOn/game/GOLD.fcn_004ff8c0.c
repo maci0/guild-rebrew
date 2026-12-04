@@ -15,7 +15,7 @@ int __cdecl gm_CalcMarketPopulationDemand(int a, int b)
 		return 0;
 	}
 	if (a == 0) {
-		return (int) (gm_CityPopulation * *(float*) ((char*) 0x7d6a78 + b * 0x80) * 0.0025 + 0.5);
+		return (gm_CityPopulation * *(float*) ((char*) 0x7d6a78 + b * 0x80) * 0.0025 + 0.5);
 	}
-	return (int) (*(int*) ((char*) 0x7d6a60 + a * 0x2a90) * *(float*) ((char*) 0x7d6a78 + a * 0x2a90 + b * 0x80) * 0.0005);
+	return (*(int*) ((char*) 0x7d6a60 + a * 0x2a90) * *(float*) ((char*) 0x7d6a78 + a * 0x2a90 + b * 0x80) * 0.0005);
 }

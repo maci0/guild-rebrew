@@ -69,11 +69,11 @@ int __cdecl fcn_00439c90(unsigned int* a0)
 						tmp->z = (n->z - v->z) * t + v->z;
 						tmp->w = (n->w - v->w) * t + v->w;
 						tmp->f2c = (n->f2c - v->f2c) * t + v->f2c;
-						tmp->b40 = (unsigned char) (int) ((float) ((int) n->b40 - (int) v->b40) * t + v->b40);
-						tmp->b41 = (unsigned char) (int) ((float) ((int) n->b41 - (int) v->b41) * t + v->b41);
-						tmp->b42 = (unsigned char) (int) ((float) ((int) n->b42 - (int) v->b42) * t + v->b42);
-						tmp->b43 = (unsigned char) (int) ((float) ((int) n->b43 - (int) v->b43) * t + v->b43);
-						tmp->b4f = (unsigned char) (int) ((float) ((int) n->b4f - (int) v->b4f) * t + v->b4f);
+						tmp->b40 = (int) ((float) ((int) n->b40 - (int) v->b40) * t + v->b40);
+						tmp->b41 = (int) ((float) ((int) n->b41 - (int) v->b41) * t + v->b41);
+						tmp->b42 = (int) ((float) ((int) n->b42 - (int) v->b42) * t + v->b42);
+						tmp->b43 = (int) ((float) ((int) n->b43 - (int) v->b43) * t + v->b43);
+						tmp->b4f = (int) ((float) ((int) n->b4f - (int) v->b4f) * t + v->b4f);
 						*out++ = tmp;
 						tmp++;
 						*(int*) 0x633454 = *(int*) 0x633454 + 1;
@@ -89,5 +89,5 @@ int __cdecl fcn_00439c90(unsigned int* a0)
 			pl += 4;
 		} while (pi < *a0);
 	}
-	return (int) ((pi & 1) * 0x200 + 0xfc4c60);
+	return ((pi & 1) * 0x200 + 0xfc4c60);
 }

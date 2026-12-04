@@ -17,7 +17,7 @@ int __cdecl evt_ProcessString(char* msg, char* src, char* dst)
 			return 0;
 		}
 	}
-	n = (unsigned int) (quote - src);
+	n = (quote - src);
 	memcpy_64d530(dst, src, n);
 	dst[n] = 0;
 	return (int) (quote + 1);

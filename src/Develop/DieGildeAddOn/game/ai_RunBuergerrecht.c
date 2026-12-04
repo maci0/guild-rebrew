@@ -86,7 +86,7 @@ int __cdecl ai_RunBuergerrecht(char* entity)
 			if (i >= gm_PlayerCount) {
 				break;
 			}
-			if ((*(unsigned char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[slotIdx].entity_type) == 6 || (*(unsigned char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[slotIdx].entity_type) == 7) {
+			if ((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[slotIdx].entity_type) == 6 || (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[slotIdx].entity_type) == 7) {
 				{
 					int dst;
 					int n;
@@ -111,7 +111,7 @@ int __cdecl ai_RunBuergerrecht(char* entity)
 					rep stosb
 					}
 				}
-				m.owner = (*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[slotIdx].entity_id);
+				m.owner = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[slotIdx].entity_id);
 				m.kind = 0x69;
 				m.target = -1;
 				m.code = 9;

@@ -20,7 +20,7 @@ int __cdecl d2_AddTradeGoodPriceTile(int x, int y, int layer, int a4, int a5)
 	d2_AddElementToWindow(x + 3, y + 0x35, 0x746, layer);
 	*(int*) (g_f8f080 + r * 748 + 0x4c) = 1;
 	f = gm_GetSeasonPrice(a4, a5);
-	d2_FormatCurrencyString((int) f, a5, text);
+	d2_FormatCurrencyString(f, a5, text);
 	w = d2_ShowTxt(x + 7, y + 0x3a, text, d2_CurrentWindowId);
 	*(short*) (g_f8f080 + w * 748 + 0x14) = 0x24;
 	*(short*) (g_f8f080 + w * 748 + 0x74) = 0x54;

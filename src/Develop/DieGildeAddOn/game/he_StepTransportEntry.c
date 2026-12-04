@@ -66,23 +66,23 @@ void __cdecl he_StepTransportEntry(char* ev)
 	BUILDING_PROTOTYPE * prot;
 	char* idx;
 
-	v6 = (char*) gm_StartFilteredEntitySearch(1, 0, 0x44);
+	v6 = gm_StartFilteredEntitySearch(1, 0, 0x44);
 	gm_StartFilteredEntitySearch(1, 0, 0x45);
-	v7 = (char*) gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (ev + 0xb0));
-	v8 = (unsigned char*) gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (ev + 0xb4));
+	v7 = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (ev + 0xb0));
+	v8 = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (ev + 0xb4));
 	v4 = d3_CurrentContextIndex;
 	e = gm_FindRecordById(*(int*) (ev + 0xac));
 	if (!e) {
 		return;
 	}
 	he_ApplyTransportSpeedModifiers(ev, e);
-	if (!*(char*) (ev + 0xd0)) {
+	if (!ev[0xd0]) {
 		cm_SendCancelCharacterActions(*(unsigned int*) (e + 2));
 		ch_StartMovement(*(unsigned int*) (e + 2), *(unsigned int*) (v8 + 1),
 			0xffffffff, 0, 1, s_6a6310);
 		*(unsigned int*) (ev + 0xec) = cm_RequestMoveObjekt(*(int*) (v6 + 1),
 			*(int*) (v7 + 1), *(int*) (e + 2));
-		*(char*) (ev + 0xd0) = 1;
+		ev[0xd0] = 1;
 	}
 	else if (ch_IsEntityNearBuildingDoor(e, v8)) {
 		*(unsigned int*) (ev + 0xec) = cm_RequestMoveObjekt(*(int*) (v8 + 1),
@@ -102,7 +102,7 @@ void __cdecl he_StepTransportEntry(char* ev)
 				*(int*) (v8 + 0x65) * 0x2f4 + (int) gm_TownTable);
 			if ((*(int*) ((char*) main_FrameHandlerStack + g_774650 * 8) != (int) d2_RunTradeInventoryPanel
 				|| d2_InteriorBuilding != v8) && !(*(unsigned char*) (e + 0x20) & 1)
-				&& !*(char*) (ev + 0xf2)) {
+				&& !ev[0xf2]) {
 				he_MessageBoxQuickjump(
 					*(int*) ((char*) g_slot_table + 4
 						+ *(unsigned short*) (ev + 8) * 0x21c),
@@ -116,7 +116,7 @@ void __cdecl he_StepTransportEntry(char* ev)
 				*(unsigned short*) (v8 + 0x27), v8);
 			if ((*(int*) ((char*) main_FrameHandlerStack + g_774650 * 8) != (int) d2_RunTradeInventoryPanel
 				|| d2_InteriorBuilding != v8) && !(*(unsigned char*) (e + 0x20) & 1)
-				&& !*(char*) (ev + 0xf2)) {
+				&& !ev[0xf2]) {
 				he_MessageBoxQuickjump(
 					*(int*) ((char*) g_slot_table + 4
 						+ *(unsigned short*) (ev + 8) * 0x21c),
@@ -125,7 +125,7 @@ void __cdecl he_StepTransportEntry(char* ev)
 			}
 		}
 		else {
-			prot = &((BUILDING_PROTOTYPE *) lpGebaeudePROT)[*(unsigned char*) v8];
+			prot = &((BUILDING_PROTOTYPE *) lpGebaeudePROT)[*v8];
 			if (*(char*) v8 == 0x1e) {
 				*(unsigned int*) (key + 0) = *(unsigned int*) (s_6a6340 + 0);
 				*(unsigned int*) (key + 4) = *(unsigned int*) (s_6a6340 + 4);
@@ -165,7 +165,7 @@ void __cdecl he_StepTransportEntry(char* ev)
 			}
 			if ((*(int*) ((char*) main_FrameHandlerStack + g_774650 * 8) != (int) d2_RunTradeInventoryPanel
 				|| d2_InteriorBuilding != v8) && !(*(unsigned char*) (e + 0x20) & 1)
-				&& !*(char*) (ev + 0xf2)) {
+				&& !ev[0xf2]) {
 				if (key[0]) {
 					he_MessageBoxQuickjump(
 						*(int*) ((char*) g_slot_table + 4
@@ -184,7 +184,7 @@ void __cdecl he_StepTransportEntry(char* ev)
 		}
 		*(unsigned int*) (ev + 0x84) = cm_SendSetHE(3, ev);
 	}
-	else if (*(char*) (ev + 0xd0) && *(int*) (ev + 0xd4) > 0x10
+	else if (ev[0xd0] && *(int*) (ev + 0xd4) > 0x10
 		&& (p = *(char**) (e + 0x3b)) != 0 && *(int*) (p + 0x128) == 0) {
 		ch_StartMovement(*(unsigned int*) (e + 2), *(unsigned int*) (v8 + 1),
 			0xffffffff, 0, 1, s_6a6310);

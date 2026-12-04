@@ -73,7 +73,7 @@ void __cdecl ch_WalkOnPath(char* obj)
 		ch_RemoveQueueEntry(obj);
 		return;
 	}
-	if (*(char*) (obj + 0x190) != 0) {
+	if (obj[0x190] != 0) {
 		sprintf(buf, g_675504, g_6753fc, inst + 0x130);
 		vfs_ToSlashes(buf);
 		anim = *(char**) (inst + 0x70);
@@ -84,7 +84,7 @@ void __cdecl ch_WalkOnPath(char* obj)
 		*(char**) (inst + 0x70) = 0;
 		ch_AdjustHeightToGround(obj);
 		if (ch_SceneDebugSwitch != 0) {
-			*(char*) (*(char**) (obj + 0x14) + 0x8c) |= 8;
+			*(*(char**) (obj + 0x14) + 0x8c) |= 8;
 		}
 		if (*(int*) (obj + 0xf4) != 0) {
 			m_FreeTracked(*(void**) (obj + 0xf4));
@@ -109,7 +109,7 @@ void __cdecl ch_WalkOnPath(char* obj)
 			*(unsigned int*) (obj + 0x160) &= ~0x20;
 		}
 		if (*(int*) (obj + 0xc) == 0) {
-			if (*(char*) (*(char**) (inst + 0x88) + 0x3d5) != 0) {
+			if (*(*(char**) (inst + 0x88) + 0x3d5) != 0) {
 				ch_RemoveQueueEntry(obj);
 				return;
 			}
@@ -154,7 +154,7 @@ void __cdecl ch_WalkOnPath(char* obj)
 		if (*(int*) (obj + 0x104) == 0) {
 			if (*(char**) (inst + 0x70) == 0) {
 				if (ch_SceneDebugSwitch != 0) {
-					*(char*) (*(char**) (obj + 0x14) + 0x8c) |= 8;
+					*(*(char**) (obj + 0x14) + 0x8c) |= 8;
 				}
 				if (*(int*) (obj + 0xf4) != 0) {
 					m_FreeTracked(*(void**) (obj + 0xf4));

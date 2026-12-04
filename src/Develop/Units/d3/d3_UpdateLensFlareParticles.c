@@ -68,7 +68,7 @@ unsigned char __cdecl d3_UpdateLensFlareParticles(LENS_FLARE_EMITTER* e, unsigne
                 p->f00 = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_10) - 5.0f;
                 p->f04 = (float) rand() * 3.0518509447574615e-05f * flt_4 + 0.5f;
                 p->f08 = (float) ((float) rand() * 3.0518509447574615e-05f * g_662ac0) - 4.8f;
-                p->f10 = (float) ((rand() & 0x7f) + 0x7f);
+                p->f10 = ((rand() & 0x7f) + 0x7f);
                 p->f30 = t;
                 p->flags = p->flags | 1;
                 p->f48 = (float) rand() * 3.0518509447574615e-05f + 1.0f;
@@ -91,7 +91,7 @@ unsigned char __cdecl d3_UpdateLensFlareParticles(LENS_FLARE_EMITTER* e, unsigne
             } else { p->f04 = p->f04 - dt * e->f00; }
             p->f10 = p->f10 - dt * e->f04;
             if (p->f10 > 0.0) {
-                p->f4f = (char) (int) p->f10;
+                p->f4f = (int) p->f10;
             } else {
                 p->flags = p->flags & 0xfe;
             }

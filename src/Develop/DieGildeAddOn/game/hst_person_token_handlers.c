@@ -45,7 +45,7 @@ int __cdecl gm_IsSlotActivePerson(unsigned short slot)
 	int o;
 
 	o = (slot & 0xffff) * 540;
-	if (*(unsigned short*) ((char*) gm_EntitySlotTable + o) != 0xffff
+	if (*(unsigned short*) (gm_EntitySlotTable + o) != 0xffff
 	    && *((unsigned char*) gm_EntitySlotTable + 8 + o) > 0
 	    && *((unsigned char*) gm_EntitySlotTable + 2 + o) < 0xa) {
 		return 1;
@@ -113,7 +113,7 @@ int __cdecl hst_HandleBuergermeister(int mode, int* pairs, int idx, char* text, 
 	int n;
 
 	if (mode == 1) {
-		r = (Rec21c*) gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
+		r = gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
 		if (r == 0 || r->active == 0 || r->kind != 0xf) {
 			return 0;
 		}
@@ -122,7 +122,7 @@ int __cdecl hst_HandleBuergermeister(int mode, int* pairs, int idx, char* text, 
 			if (i >= 768) {
 				return 0;
 			}
-			if (gm_IsSlotActivePerson((unsigned short) i) != 0 && ((Rec21c*)gm_EntitySlotTable)[i].kind == 0xf) {
+			if (gm_IsSlotActivePerson(i) != 0 && ((Rec21c*)gm_EntitySlotTable)[i].kind == 0xf) {
 				break;
 			}
 		}
@@ -173,7 +173,7 @@ int __cdecl hst_HandleBischof(int mode, int* pairs, int idx, char* text, void* o
 	int n;
 
 	if (mode == 1) {
-		r = (Rec21c*) gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
+		r = gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
 		if (r == 0 || r->active == 0 || r->kind != 0x15) {
 			return 0;
 		}
@@ -182,7 +182,7 @@ int __cdecl hst_HandleBischof(int mode, int* pairs, int idx, char* text, void* o
 			if (i >= 768) {
 				return 0;
 			}
-			if ((gm_IsSlotActivePerson((unsigned short) i) != 0 && ((Rec21c*)gm_EntitySlotTable)[i].kind == 0x1a) || ((Rec21c*)gm_EntitySlotTable)[i].kind == 0x15) {
+			if ((gm_IsSlotActivePerson(i) != 0 && ((Rec21c*)gm_EntitySlotTable)[i].kind == 0x1a) || ((Rec21c*)gm_EntitySlotTable)[i].kind == 0x15) {
 				break;
 			}
 		}
@@ -263,7 +263,7 @@ int __cdecl hst_HandleRndGildenmeister(int mode, int* pairs, int idx, char* text
 		}
 	}
 	if (mode == 1) {
-		r = (Rec21c*) gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
+		r = gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
 		if (r == 0 || r->active <= 0 || r->grade == 0) {
 			return 0;
 		}
@@ -274,7 +274,7 @@ int __cdecl hst_HandleRndGildenmeister(int mode, int* pairs, int idx, char* text
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (gm_IsSlotActivePerson((unsigned short) j) != 0 && ((Rec21c*)gm_EntitySlotTable)[j].grade >= 0x1e && ((Rec21c*)gm_EntitySlotTable)[j].grade <= 0x21) {
+			if (gm_IsSlotActivePerson(j) != 0 && ((Rec21c*)gm_EntitySlotTable)[j].grade >= 0x1e && ((Rec21c*)gm_EntitySlotTable)[j].grade <= 0x21) {
 				r = &((Rec21c*)gm_EntitySlotTable)[j];
 				break;
 			}
@@ -369,7 +369,7 @@ int __cdecl hst_HandleRndAmtstraegerin(int mode, int* pairs, int idx, char* text
 		}
 	}
 	if (mode == 1) {
-		r = (Rec21c*) gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
+		r = gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
 		if (r == 0 || r->active <= 0 || r->kind == 0) {
 			return 0;
 		}
@@ -380,7 +380,7 @@ int __cdecl hst_HandleRndAmtstraegerin(int mode, int* pairs, int idx, char* text
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (((Rec21c*)gm_EntitySlotTable)[j].side == 1 && gm_IsSlotActivePerson((unsigned short) j) != 0 && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0
+			if (((Rec21c*)gm_EntitySlotTable)[j].side == 1 && gm_IsSlotActivePerson(j) != 0 && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0
 			    && ((Rec21c*)gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x1a && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x15) {
 				r = &((Rec21c*)gm_EntitySlotTable)[j];
 				break;
@@ -488,7 +488,7 @@ int __cdecl hst_HandleRndAmtstraeger(int mode, int* pairs, int idx, char* text, 
 		}
 	}
 	if (mode == 1) {
-		r = (Rec21c*) gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
+		r = gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
 		if (r == 0 || r->active <= 0 || r->kind == 0) {
 			return 0;
 		}
@@ -499,7 +499,7 @@ int __cdecl hst_HandleRndAmtstraeger(int mode, int* pairs, int idx, char* text, 
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (((Rec21c*)gm_EntitySlotTable)[j].side == 0 && gm_IsSlotActivePerson((unsigned short) j) != 0
+			if (((Rec21c*)gm_EntitySlotTable)[j].side == 0 && gm_IsSlotActivePerson(j) != 0
 			    && ((Rec21c*)gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x1a
 			        && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x15 && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0) {
 				r = &((Rec21c*)gm_EntitySlotTable)[j];
@@ -612,7 +612,7 @@ int __cdecl hst_HandleRndAmtsperson(int mode, int* pairs, int idx, char* text, v
 		return 0;
 	}
 	if (mode == 1) {
-		r = (Rec21c*) gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
+		r = gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
 		if (r == 0 || r->active <= 0 || r->kind == 0) {
 			return 0;
 		}
@@ -623,7 +623,7 @@ int __cdecl hst_HandleRndAmtsperson(int mode, int* pairs, int idx, char* text, v
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (gm_IsSlotActivePerson((unsigned short) j) != 0
+			if (gm_IsSlotActivePerson(j) != 0
 			    && ((Rec21c*)gm_EntitySlotTable)[j].kind > 0 && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0xf && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x1a
 			        && ((Rec21c*)gm_EntitySlotTable)[j].kind != 0x15 && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0) {
 				r = &((Rec21c*)gm_EntitySlotTable)[j];
@@ -740,7 +740,7 @@ int __cdecl hst_HandleGeld(int mode, int pairs, int idx, char* text, int out)
 	hst_SplitFormatPrefix(text, buf, &n, (int*) &p);
 	n = atoi(text + n);
 	io_FormatTextBuffer((void*) out, (int) buf,
-	    gm_AmountToUnits((int) (((float) n * 0.01f) * (float) r),
+	    gm_AmountToUnits((((float) n * 0.01f) * (float) r),
 	    gm_ActiveTownIndex),
 	    gm_ActiveTownIndex);
 	return 1;
@@ -791,7 +791,7 @@ int __cdecl hst_HandleRndKirchenberuf(int mode, int* pairs, int idx, char* text,
 		}
 	}
 	if (mode == 1) {
-		r = (Rec21c*) gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
+		r = gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
 		if (r == 0 || r->active <= 0) {
 			return 0;
 		}
@@ -802,7 +802,7 @@ int __cdecl hst_HandleRndKirchenberuf(int mode, int* pairs, int idx, char* text,
 		j = gm_RandomMod(0x300);
 		left = 0x300;
 		do {
-			if (gm_IsSlotActivePerson((unsigned short) j) != 0
+			if (gm_IsSlotActivePerson(j) != 0
 			    && ((Rec21c*)gm_EntitySlotTable)[j].cls >= 0xd && ((Rec21c*)gm_EntitySlotTable)[j].cls <= 0x12 && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[j].key) != 0) {
 				r = &((Rec21c*)gm_EntitySlotTable)[j];
 				break;
@@ -907,7 +907,7 @@ int __cdecl hst_HandleRndSpieler(int mode, int* pairs, int idx, char* text, void
 		hst_SplitFormatPrefix(text, buf, &p, &rest);
 	}
 	if (mode == 1) {
-		r = (Rec21c*) gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
+		r = gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
 		if (r == 0 || r->active <= 0) {
 			return 0;
 		}
@@ -998,7 +998,7 @@ int __cdecl hst_HandleStrafeHinrichtung(int* pairs, int idx, char* text)
 	int j;
 	int key;
 
-	e = (unsigned short*) gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
+	e = gm_LookupEntityRecordById(pairs[idx * 2 + 1]);
 	if (e == 0 || gm_IsSlotActivePerson(*e) == 0) {
 		return 0;
 	}
@@ -1030,7 +1030,7 @@ int __cdecl hst_HandleStrafeHinrichtung(int* pairs, int idx, char* text)
 		msg.target = -1;
 		msg.owner = ((Rec21c*)gm_EntitySlotTable)[gm_LocalPlayerSlot].key;
 		msg.flags = 0;
-		msg.code = (unsigned char) codes[i];
+		msg.code = codes[i];
 		msg.one = 1;
 		list[1] = -1;
 		key = *(int*) (e + 2);
@@ -1057,7 +1057,7 @@ int __cdecl hst_HandleStrafeHinrichtung(int* pairs, int idx, char* text)
 		for (j = n; j < 16; j++) {
 			msg.ids[j] = -1;
 		}
-		msg.count = (unsigned char) n;
+		msg.count = n;
 		msg.flags = 0x22;
 		msg.when = (*(GAME_TIMESTAMP*)&gm_GameTime);
 		gm_AddTime(&msg.when, 0x18, 0, 0);

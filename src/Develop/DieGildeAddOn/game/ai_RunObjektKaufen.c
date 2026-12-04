@@ -13,7 +13,7 @@ int __cdecl ai_RunObjektKaufen(int* a, char* e, int* b)
 
 	if (*e != 2)
 		return 0;
-	n = (int) gm_GetSeasonPrice(*(int*) (e + 4), (*(char*)&gm_ActiveTownIndex));
+	n = gm_GetSeasonPrice(*(int*) (e + 4), (*(char*)&gm_ActiveTownIndex));
 	cm_SendSellObjekt(a[1], b[1], *(int*) (e + 4), *(int*) (e + 8), (*(char*)&gm_ActiveTownIndex), n);
 	return 0xc;
 }

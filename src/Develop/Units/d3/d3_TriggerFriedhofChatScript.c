@@ -35,7 +35,7 @@ void __cdecl d3_TriggerFriedhofChatScript(void)
 	if ((unsigned int) gm_GameTicks < g_6a9654 + 4500) {
 		return;
 	}
-	g_6a9654 = (unsigned int) gm_GameTicks;
+	g_6a9654 = gm_GameTicks;
 	if (gm_AllEntitiesControllable == 0 && (float) gm_RandomFloat01() < g_664090) {
 		return;
 	}

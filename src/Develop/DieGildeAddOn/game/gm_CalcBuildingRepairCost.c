@@ -8,7 +8,7 @@ int __cdecl gm_CalcBuildingRepairCost(int building, int kind)
 	int n;
 
 	building = gm_CalculateGebaeudeValue(building, 100);
-	n = (int) (building * 0.005f);
+	n = (building * 0.005f);
 	if (kind == 50)
 		n *= 4;
 	else if (kind == 30)

@@ -65,11 +65,11 @@ unsigned short __cdecl SearchGridPathBidirectionally(PathGrid* grid, int x, int 
 	g_678c20[0] = 0;
 	g_678c20[1] = -(short) grid->width;
 	g_678c20[2] = 0;
-	g_678c20[3] = (short) grid->width;
+	g_678c20[3] = grid->width;
 	g_678c20[4] = -(short) grid->width;
 	g_678c20[5] = -(short) grid->width;
-	g_678c20[6] = (short) grid->width;
-	g_678c20[7] = (short) grid->width;
+	g_678c20[6] = grid->width;
+	g_678c20[7] = grid->width;
 	g_14cbc70 = 0;
 	node = (y << g_678c0c) + x;
 	g_14cbc74 = (goal_y << g_678c0c) + goal_x;

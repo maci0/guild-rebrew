@@ -26,13 +26,13 @@ char __cdecl d3_CollectAffectingLights(char* o, D3_LIGHT_QUERY* q)
 	float d;
 
 	if (q->list == 0) {
-		*(char*) (*(char**) (o + 0x1e8) + 0x1a8) = 0;
+		*(*(char**) (o + 0x1e8) + 0x1a8) = 0;
 		d3_TransformPointToView(o, d3_ActiveCamera, (float*) (o + 0x4c), (float*) (o + 0x1d8));
 		if (*(int*) (o + 0x218) == 7) {
 			if (*(float*) (o + 0x94) != *(double*) 0x5eb830 && (*(unsigned char*) (o + 0x211) & 0x10) == 0) {
 				d3_TransformDirectionToView(o, d3_ActiveCamera, (D3_LIGHT_VEC3*) 0x5ebb74, (D3_LIGHT_VEC3*) (*(char**) (o + 0x1e8) + 0x188));
 				q->count++;
-				return *(char*) (*(char**) (o + 0x1e8) + 0x1a8) = 1;
+				return *(*(char**) (o + 0x1e8) + 0x1a8) = 1;
 			}
 		} else {
 			*(float*) (o + 0x1e4) = *(float*) (o + 0x90);
@@ -41,14 +41,14 @@ char __cdecl d3_CollectAffectingLights(char* o, D3_LIGHT_QUERY* q)
 			dy = *(float*) (o + 0x1dc) - *(float*) (ref + 0x1dc);
 			dz = *(float*) (o + 0x1e0) - *(float*) (ref + 0x1e0);
 			if (*(float*) (o + 0x94) != *(double*) 0x5eb830) {
-				d = (float) sqrt(dx * dx + dy * dy + dz * dz);
+				d = sqrt(dx * dx + dy * dy + dz * dz);
 				if (d < *(float*) (o + 0x1e4) + *(float*) (ref + 0x1e4)) {
 					q->count++;
-					return *(char*) (*(char**) (o + 0x1e8) + 0x1a8) = 1;
+					return *(*(char**) (o + 0x1e8) + 0x1a8) = 1;
 				}
 			}
 		}
-	} else if (*(char*) (*(char**) (o + 0x1e8) + 0x1a8) != 0) {
+	} else if (*(*(char**) (o + 0x1e8) + 0x1a8) != 0) {
 		q->list[q->count] = o;
 		q->count++;
 	}

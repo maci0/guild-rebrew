@@ -38,7 +38,7 @@ void __cdecl gm_StepCityPopulation(void)
 		gm_CityPopulation += r * g_99ec14;
 		lim = gm_TargetCityPopulation * 0.25;
 		if (gm_CityPopulation < lim) {
-			gm_CityPopulation = (float) lim;
+			gm_CityPopulation = lim;
 		}
 		gm_LastCityPopTime = (*(Blob14*)&gm_GameTime);
 	}

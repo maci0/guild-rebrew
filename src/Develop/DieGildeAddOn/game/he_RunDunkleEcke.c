@@ -137,7 +137,7 @@ void __cdecl he_RunDunkleEcke(char* dlg)
 			*(int*) (dlg + 0x84) = cm_SendSetHE(-1, dlg);
 			return;
 		}
-		if (gm_IsEntityAtBuilding(e, (char*) hit) == 0) {
+		if (gm_IsEntityAtBuilding(e, hit) == 0) {
 			*(int*) (dlg + 0x70) = 2;
 			gm_AddTime((int*) (dlg + 0x52), 0, 5, 0);
 			*(int*) (dlg + 0x84) = cm_SendSetHE(2, dlg);
@@ -192,7 +192,7 @@ void __cdecl he_RunDunkleEcke(char* dlg)
 			goto fail;
 		}
 		e = gm_LookupEntityRecordById(*(int*) (dlg + 0xac));
-		if (e != 0 && gm_IsEntityAtBuilding(e, (char*) hit) == 0) {
+		if (e != 0 && gm_IsEntityAtBuilding(e, hit) == 0) {
 			*(int*) (dlg + 0x70) = 3;
 			gm_AddTime((int*) (dlg + 0x52), 0, 5, 0);
 			*(int*) (dlg + 0x84) = cm_SendSetHE(3, dlg);
@@ -244,8 +244,8 @@ void __cdecl he_RunDunkleEcke(char* dlg)
 				cm_BeginPacketFieldDelta(rec, *(int*) (rec + 2));
 				j = 0;
 				while (j < 3) {
-					off = (unsigned int) (rec + 0x1c + j * 4 - cm_PacketDeltaBase);
-					cm_AppendPacketFieldDelta(4, 1, (int) off, &found[j]);
+					off = (rec + 0x1c + j * 4 - cm_PacketDeltaBase);
+					cm_AppendPacketFieldDelta(4, 1, off, &found[j]);
 					j++;
 				}
 				cm_RequestChangeAttribute();
@@ -324,7 +324,7 @@ fail:
 				cm_BeginPacketFieldDelta(rec, *(int*) (rec + 2));
 				j = 0;
 				while (j < 3) {
-					cm_AppendPacketFieldDelta(4, 1, (int) (rec + 0x1c + j * 4 - cm_PacketDeltaBase),
+					cm_AppendPacketFieldDelta(4, 1, (rec + 0x1c + j * 4 - cm_PacketDeltaBase),
 					    &found[j]);
 					j++;
 				}

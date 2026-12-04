@@ -169,9 +169,9 @@ void __cdecl ai_RebalanceCityStock(char* o, char* req)
 					sprintf(line, (char*) REBALANCE_ADDR(0x67e8c0, 0x5ffc58), *(int*) (o + 0x16c) + 5, st.x68[j], (char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[st.x48[j]] + 1);
 					sprintf(line, (char*) REBALANCE_ADDR(0x67e358, 0x5ff6f0), -1, *(int*) (q + 2),
 						(int) st.x48[j], st.x68[j], gm_ActiveTownIndex,
-						(double) (int) gm_GetSeasonPrice((int) st.x48[j], gm_ActiveTownIndex));
-					cm_SendSellObjekt(-1, *(int*) (q + 2), (short) st.x48[j], st.x68[j], (char) gm_ActiveTownIndex, (int) gm_GetSeasonPrice((int) st.x48[j], gm_ActiveTownIndex));
-					*(int*) (o + 0x1b8) = (int) (gm_GetSeasonPrice((int) st.x48[j], gm_ActiveTownIndex) + *(int*) (o + 0x1b8));
+						(double) (int) gm_GetSeasonPrice(st.x48[j], gm_ActiveTownIndex));
+					cm_SendSellObjekt(-1, *(int*) (q + 2), st.x48[j], st.x68[j], gm_ActiveTownIndex, gm_GetSeasonPrice(st.x48[j], gm_ActiveTownIndex));
+					*(int*) (o + 0x1b8) = (gm_GetSeasonPrice(st.x48[j], gm_ActiveTownIndex) + *(int*) (o + 0x1b8));
 					st.x48[j] = 0;
 					st.x68[j] = 0;
 				}
@@ -183,7 +183,7 @@ void __cdecl ai_RebalanceCityStock(char* o, char* req)
 			sprintf(line, (char*) REBALANCE_ADDR(0x67e358, 0x5ff6f0), *(int*) (q + 2), *(int*) (req + 2), *(int*) REBALANCE_ADDR(0x100d0c0, 0xf88a40), lim, gm_ActiveTownIndex, 0);
 			if (*(int*) ADDR_100D10C <= amt)
 				amt = *(int*) ADDR_100D10C;
-			cm_SendSellObjekt(*(int*) (q + 2), *(int*) (req + 2), *(short*) REBALANCE_ADDR(0x100d0c0, 0xf88a40), amt, (char) gm_ActiveTownIndex, 0);
+			cm_SendSellObjekt(*(int*) (q + 2), *(int*) (req + 2), *(short*) REBALANCE_ADDR(0x100d0c0, 0xf88a40), amt, gm_ActiveTownIndex, 0);
 			m.ids[n] = *(unsigned short*) REBALANCE_ADDR(0x100d0c0, 0xf88a40);
 			m.slots[n] = *(int*) (*(int*) REBALANCE_ADDR(0x100d0d4, 0xf88a54) + 1);
 			n++;
@@ -209,7 +209,7 @@ void __cdecl ai_RebalanceCityStock(char* o, char* req)
 								want = *(int*) (e + 0x4c);
 								if (lim < want)
 									want = lim;
-								cm_SendSellObjekt(*(int*) (q + 2), *(int*) (req + 2), *(int*) e, want, (char) gm_ActiveTownIndex, 0);
+								cm_SendSellObjekt(*(int*) (q + 2), *(int*) (req + 2), *(int*) e, want, gm_ActiveTownIndex, 0);
 								m.ids[n] = *(unsigned short*) e;
 								m.slots[n] = *(int*) (*(int*) (e + 0x14) + 1);
 								n++;
@@ -245,7 +245,7 @@ void __cdecl ai_RebalanceCityStock(char* o, char* req)
 						amt = *(int*) (e + 0x34);
 					m.f88[k] = amt;
 					if (*g == 'G')
-						totals[*(int*) (g + 0x65)] = (int) (totals[*(int*) (g + 0x65)] + amt * *(float*) (e + 0x1c));
+						totals[*(int*) (g + 0x65)] = (totals[*(int*) (g + 0x65)] + amt * *(float*) (e + 0x1c));
 					k++;
 					j++;
 				} while (k < 3);
@@ -256,15 +256,15 @@ void __cdecl ai_RebalanceCityStock(char* o, char* req)
 				if (want > sum) {
 					want = (want * 9) / 8;
 					cm_SendLogAction((int) (char*) REBALANCE_ADDR(0x67e8b0, 0x5ffc48));
-					cm_RequestMoveCredits(*(int*) (ADDR_7F4CA4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), -1, (char) k, want);
-					cm_RequestMoveCredits(-1, *(int*) (ADDR_7F4CA4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), (char) gm_ActiveTownIndex, (int) ((double) want * 1.03));
+					cm_RequestMoveCredits(*(int*) (ADDR_7F4CA4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), -1, k, want);
+					cm_RequestMoveCredits(-1, *(int*) (ADDR_7F4CA4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), gm_ActiveTownIndex, ((double) want * 1.03));
 					cm_SendTraceEnd((int) (char*) REBALANCE_ADDR(0x67e8b0, 0x5ffc48));
 				}
 				else if (want * 2 < sum) {
 					want = sum - (want * 9) / 8;
 					cm_SendLogAction((int) (char*) REBALANCE_ADDR(0x67e8b0, 0x5ffc48));
-					cm_RequestMoveCredits(*(int*) (ADDR_7F4CA4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), -1, (char) gm_ActiveTownIndex, want);
-					cm_RequestMoveCredits(-1, *(int*) (ADDR_7F4CA4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), (char) k, (int) ((double) want * 1.03));
+					cm_RequestMoveCredits(*(int*) (ADDR_7F4CA4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), -1, gm_ActiveTownIndex, want);
+					cm_RequestMoveCredits(-1, *(int*) (ADDR_7F4CA4 + *(unsigned short*) (*(int*) (o + 0x16c) + 0x27) * 0x21c), k, ((double) want * 1.03));
 					cm_SendTraceEnd((int) (char*) REBALANCE_ADDR(0x67e8b0, 0x5ffc48));
 				}
 			}

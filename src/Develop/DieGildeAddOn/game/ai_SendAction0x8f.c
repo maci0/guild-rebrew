@@ -57,14 +57,14 @@ void __cdecl ai_SendAction0x8f(char* e)
 		return;
 	}
 	memset(s, 0, 0xf8);
-	q = *(char**) (e + 0x16c); *(char*) (s + 4) = 0x8f;
+	q = *(char**) (e + 0x16c); s[4] = 0x8f;
 	*(int*) (s + 8) = *(int*) (*(unsigned short*) (q + 0x27) * 0x21c + ADDR_7F4CA4);
 	*(int*) (s + 0xc) = *(int*) (q + 1);
 	*(pos14_7f4c00*) (s + 0x28) = gm_GameTime;
 
 
 
-	*(char*) (s + 0x36) = 1;
+	s[0x36] = 1;
 	*(int*) (s + 0x60) = *(int*) (r + 2);
 	#if defined(REBREW_GOLD)
 	p = (char*) 0x770b80;
@@ -81,7 +81,7 @@ void __cdecl ai_SendAction0x8f(char* e)
 		if (*(int*) (p + 0x16c) != *(int*) (e + 0x16c)) {
 			goto next;
 		}
-		if (*(char*) (p + 0x165) == 0) {
+		if (p[0x165] == 0) {
 			goto next;
 		}
 		f = *(unsigned int*) (p + 0x1b4);

@@ -30,7 +30,7 @@ int __cdecl gm_HandleMsg33DeductBuildingGood(GM_MSG33_REQUEST* request)
 
 	n = gm_RandomMod(0xf) & 0xffff;
 	d = (double) n + 5.0;
-	f0 = (float) (d * 0.01);
+	f0 = (d * 0.01);
 	q = gm_LookupEntityRecordById(request->id);
 	if (q == 0) {
 		return 1;

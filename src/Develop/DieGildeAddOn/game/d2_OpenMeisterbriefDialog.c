@@ -79,7 +79,7 @@ void __cdecl d2_OpenMeisterbriefDialog(unsigned char* obj)
 		d2_ConfirmMeisterbrief(obj, mode);
 		break;
 	case 0x30:
-		d2_RunProdSettingsDialog((int) obj, (unsigned short*) x);
+		d2_RunProdSettingsDialog((int) obj, x);
 		break;
 	case 0x40:
 		d2_ShowMeisterbriefDialog(obj);

@@ -29,7 +29,7 @@ void __cdecl cut_ResetEventSlots(int* event)
             if (*(unsigned char*) (event + 2) == 3) {
                 for (; i < *(unsigned char*) ((char*) event + 0x30); i++) {
                     participant = (int*) (cut_ParticipantSlots + 0x10 + i * 0x35c);
-                    if (*(int*) participant != -1) {
+                    if (*participant != -1) {
                         cell = participant + 0x22;
                         for (j = 16; j != 0; j--) {
                             cell[-1] = -1;

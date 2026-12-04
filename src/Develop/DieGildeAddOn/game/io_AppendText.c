@@ -209,7 +209,7 @@ fmt:
 					     (char*)v18);
 			}
 			if (main_GetLanguage() == 0 && v10 == 2) {
-				S.work[0] = (char)toupper(S.work[0]);
+				S.work[0] = toupper(S.work[0]);
 			}
 		}
 		if (v10 == 3 || v10 == 4) {
@@ -228,7 +228,7 @@ fmt:
 					     (char*)v18);
 			}
 			if (main_GetLanguage() == 0 && v10 == 4) {
-				S.work[0] = (char)toupper(S.work[0]);
+				S.work[0] = toupper(S.work[0]);
 			}
 		}
 		if (v10 == 5 || v10 == 6) {
@@ -247,7 +247,7 @@ fmt:
 					     (char*)v18);
 			}
 			if (main_GetLanguage() == 0 && v10 == 6) {
-				S.work[0] = (char)toupper(S.work[0]);
+				S.work[0] = toupper(S.work[0]);
 			}
 		}
 		memcpy(S.text + v20 + 8 + strlen(S.work), S.text + text_index,
@@ -278,10 +278,10 @@ fmt:
 		v08 = *(int*)ap;
 		ap += 4;
 		d2_FormatCurrencyString(v08, *(unsigned char*)IO_APPEND_ADDRESS(0x773d75, 0x71d095), S.work);
-		v24 = (int)strlen(S.work);
+		v24 = strlen(S.work);
 		v18 = (int)strlen(S.text) - text_index + 1;
 		memcpy(S.text + text_index + v24 - 1, S.text + text_index + 1, v18);
-		v24 = (int)strlen(S.work);
+		v24 = strlen(S.work);
 		memcpy(S.text + text_index - 1, S.work, v24);
 		text_index++;
 		continue;
@@ -315,10 +315,10 @@ fmt:
 			}
 			sprintf(S.work, sbuf, v28);
 			v04 = -1;
-			v08 = (unsigned)strlen(S.work) / 3;
-			v0c = (int)strlen(S.work);
+			v08 = strlen(S.work) / 3;
+			v0c = strlen(S.work);
 			v18 = v08 + v0c;
-			v20 = (int)strlen(S.work);
+			v20 = strlen(S.work);
 			while (v20 >= 0) {
 				sbuf[v18] = S.work[v20];
 				v18--;
@@ -331,7 +331,7 @@ fmt:
 				v20--;
 			}
 			sbuf[v08 + v0c] = 0;
-			v24 = (int)strlen(sbuf);
+			v24 = strlen(sbuf);
 			v08 = (int)strlen(S.text) - text_index + 1;
 			memmove(S.text + text_index + 8 + v24 - 3,
 				S.text + text_index, v08);
@@ -345,10 +345,10 @@ fmt:
 		}
 		sprintf(sbuf, "%i", v28);
 		v04 = -1;
-		v08 = ((unsigned)strlen(sbuf) - 1) / 3;
-		v0c = (int)strlen(sbuf);
+		v08 = (strlen(sbuf) - 1) / 3;
+		v0c = strlen(sbuf);
 		v18 = v08 + v0c;
-		v20 = (int)strlen(sbuf);
+		v20 = strlen(sbuf);
 		while (v20 >= 0) {
 			S.work[v18] = sbuf[v20];
 			v18--;
@@ -360,7 +360,7 @@ fmt:
 			v20--;
 		}
 		S.work[v08 + v0c] = 0;
-		v24 = (int)strlen(S.work);
+		v24 = strlen(S.work);
 		v08 = (int)strlen(S.text) - text_index + 1;
 		memmove(S.text + text_index + v24 - 1,
 			S.text + text_index + 1, v08);
@@ -440,14 +440,14 @@ fmt:
 			*(short*)(sbuf + strlen(sbuf)) = *(short*)IO_APPEND_ADDRESS(0x6a2350, 0x64c89c);
 			ap += 8;
 			sprintf(S.work, sbuf, *(double*)(ap - 8));
-			v08 = (int)strlen(S.work);
+			v08 = strlen(S.work);
 			if ((unsigned)v08 + text_index > 0x17cb) {
 				return -1;
 			}
 			text_index++;
 			v0c = (int)(S.text + text_index - (v04 != -1) - 2);
 			v08 = (int)strlen(S.text) - text_index + 1;
-			v24 = (int)strlen(S.work);
+			v24 = strlen(S.work);
 			memmove((char*)v0c + v24, S.text + text_index, v08);
 			memmove((char*)v0c, S.work, v24);
 		} else {
@@ -458,14 +458,14 @@ fmt:
 			*(short*)(sbuf + strlen(sbuf)) = *(short*)IO_APPEND_ADDRESS(0x6a2350, 0x64c89c);
 			ap += 8;
 			sprintf(S.work, sbuf, *(double*)(ap - 8));
-			v08 = (int)strlen(S.work);
+			v08 = strlen(S.work);
 			if ((unsigned)v08 + text_index > 0x17cb) {
 				return -1;
 			}
 			text_index++;
 			v0c = (int)(S.text + text_index - (v04 != -1) - 2);
 			v08 = (int)strlen(S.text) - text_index + 1;
-			v24 = (int)strlen(S.work);
+			v24 = strlen(S.work);
 			memmove((char*)v0c + v24, S.text + text_index, v08);
 			memmove((char*)v0c, S.work, v24);
 		}
@@ -523,7 +523,7 @@ fmt:
 			v10 = -1;
 		}
 		v18 = (int)(S.text + text_index + 1);
-		v24 = (int)(strlen((char*)*(int*)(v14 + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc)))
+		v24 = (strlen((char*)*(int*)(v14 + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc)))
 			    + strlen(S.text));
 		if ((unsigned)v24 < 0x17cf) {
 			strncat((char*)*(int*)(v14 + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc)), S.text, text_index);
@@ -534,7 +534,7 @@ fmt:
 		}
 		v24 = (int)strlen(S.text) - text_index;
 		memcpy(S.text + text_index + 2, S.text + text_index + 1, v24);
-		*(char*)(S.text + text_index + v24 + 2) = 0;
+		*(S.text + text_index + v24 + 2) = 0;
 		d2_SetForm((char*)*(int*)(v14 + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc)), v10, v18);
 		if (digit != -1) {
 			text_index += 2;
@@ -605,7 +605,7 @@ fmt:
 		ap += 4;
 		v08 = S.text[text_index] - 0x30;
 		gm_FormatEntityTitleAndName(v28, digit, v08, S.work);
-		v24 = (int)strlen(S.work);
+		v24 = strlen(S.work);
 		memmove(S.text + text_index + v24 - 1, S.text + text_index,
 			strlen(S.text) - text_index + 2);
 		memcpy(S.text + text_index - 2, S.work, v24);
@@ -662,9 +662,9 @@ fmt:
 		}
 		v24 = (int)strlen(S.text) - text_index;
 		memcpy(S.text + text_index + 5, S.text + text_index + 1, v24);
-		v28 = (int)strlen((char*)v18);
+		v28 = strlen((char*)v18);
 		memcpy(S.text + text_index + 3, (char*)v18, v28);
-		*(char*)(S.text + text_index + 3 + v28) = 0;
+		*(S.text + text_index + 3 + v28) = 0;
 		text_index += v28;
 		continue;
 	case 'D':
@@ -704,7 +704,7 @@ fmt:
 				     (char*)v0c);
 		} else {
 			memcpy(abuf[0], (char*)v24,
-				     (unsigned)strlen((char*)v24) + 1);
+				     strlen((char*)v24) + 1);
 		}
 		if (v10 == 0) {
 			if (strlen(abuf[0]) + text_index > 0x17cb) {
@@ -729,7 +729,7 @@ fmt:
 				sprintf(S.work, (char*)IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
 					     (char*)v24, abuf[0]);
 				if (main_GetLanguage() == 0 && v10 == 2) {
-					S.work[0] = (char)toupper(S.work[0]);
+					S.work[0] = toupper(S.work[0]);
 				}
 			}
 			if (v10 == 3 || v10 == 4) {
@@ -739,7 +739,7 @@ fmt:
 				sprintf(S.work, (char*)IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
 					     (char*)v24, abuf[0]);
 				if (main_GetLanguage() == 0 && v10 == 4) {
-					S.work[0] = (char)toupper(S.work[0]);
+					S.work[0] = toupper(S.work[0]);
 				}
 			}
 			if (v10 == 5 || v10 == 6) {
@@ -749,7 +749,7 @@ fmt:
 				sprintf(S.work, (char*)IO_APPEND_ADDRESS(0x68b3f8, 0x635a48),
 					     (char*)v24, abuf[0]);
 				if (main_GetLanguage() == 0 && v10 == 6) {
-					S.work[0] = (char)toupper(S.work[0]);
+					S.work[0] = toupper(S.work[0]);
 				}
 			}
 			if (strlen(S.work) + text_index > 0x17cb) {
@@ -788,7 +788,7 @@ fmt:
 	}
 
 carry:
-	v24 = (int)(strlen((char*)*(int*)(v14 + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc)))
+	v24 = (strlen((char*)*(int*)(v14 + IO_APPEND_ADDRESS(0x1015f7c, 0xfbb3dc)))
 		    + strlen(S.text));
 	if ((unsigned)v24 > 0x17cf) {
 		return -1;

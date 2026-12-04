@@ -7,7 +7,7 @@ void __cdecl d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
 	do {
 		cnt = *(unsigned int*) 0xf8a634;
 		if (cnt & 1) {
-			*(unsigned short*) dst = (unsigned short) (*(unsigned short*) dst >> 1 & 0x3def);
+			*(unsigned short*) dst = (*(unsigned short*) dst >> 1 & 0x3def);
 			dst = (unsigned int*) ((char*) dst + 2);
 		}
 		cnt >>= 1;

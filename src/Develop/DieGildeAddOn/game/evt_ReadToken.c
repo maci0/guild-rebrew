@@ -31,7 +31,7 @@ void* __cdecl evt_FindChildScript(char*, char*);
 /* ADDRESS: GOLDDE 0x00421150 */
 void __cdecl evt_ReadToken(char* s, void* t_arg)
 {
-	struct tok_426680* t = (struct tok_426680*) t_arg;
+	struct tok_426680* t = t_arg;
 	char buf[0x100];
 	char found;
 	char c;
@@ -55,7 +55,7 @@ void __cdecl evt_ReadToken(char* s, void* t_arg)
 		start++;
 	}
 	i = start;
-	len = (int) strlen(s);
+	len = strlen(s);
 	do {
 		if (i >= len) {
 			break;
@@ -66,7 +66,7 @@ void __cdecl evt_ReadToken(char* s, void* t_arg)
 					if (g_6b25b0 > 1) {
 						r = _isctype(s[i - 1], 4);
 					} else {
-						r = *(unsigned char*) ((unsigned char*) g_6b23a4 + s[i - 1] * 2) & 4;
+						r = *((unsigned char*) g_6b23a4 + s[i - 1] * 2) & 4;
 					}
 					if (r != 0) {
 						continue;
@@ -92,7 +92,7 @@ void __cdecl evt_ReadToken(char* s, void* t_arg)
 
 	c = buf[0];
 	for (j = 1; j < 9; j++) {
-		if (c == *(char*) (g_14cb3b0 + (j - 1) * 0x10) && evt_MatchTokenPrefix(buf, (char*) (g_14cb3b0 + (j - 1) * 0x10)) != 0) {
+		if (c == *(g_14cb3b0 + (j - 1) * 0x10) && evt_MatchTokenPrefix(buf, (g_14cb3b0 + (j - 1) * 0x10)) != 0) {
 			t->type = 0xa;
 			t->u.num = j;
 			return;
@@ -126,12 +126,12 @@ void __cdecl evt_ReadToken(char* s, void* t_arg)
 	if (g_6b25b0 > 1) {
 		r = _isctype(c, 4);
 	} else {
-		r = *(unsigned char*) ((unsigned char*) g_6b23a4 + c * 2) & 4;
+		r = *((unsigned char*) g_6b23a4 + c * 2) & 4;
 	}
 	if (r != 0) {
 		if (strchr(buf, '.')) {
 			t->type = 6;
-			t->u.fnum = (float) atof(buf);
+			t->u.fnum = atof(buf);
 		} else {
 			t->type = 5;
 			t->u.num = atoi(buf);

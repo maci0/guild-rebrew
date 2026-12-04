@@ -121,7 +121,7 @@ int __cdecl ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
 		}
 		d.b = flag;
 		d.e = 0;
-		val = (int) gm_GetSeasonPrice(a2, gm_ActiveTownIndex);
+		val = gm_GetSeasonPrice(a2, gm_ActiveTownIndex);
 		if (val < price) {
 			goto sell;
 		}
@@ -141,7 +141,7 @@ int __cdecl ai_StartUpgradeZunft(int a0, char* e, int a2, Blk24* o1, Blk24* o2)
 		return 0;
 	}
 	flag = *(unsigned char*) w + 1;
-	t = (int) (gm_GetTypeProductValue(flag) * 0.4f);
+	t = (gm_GetTypeProductValue(flag) * 0.4f);
 	if (t < price) {
 		o1->kind = 4;
 		o1->a = flag;

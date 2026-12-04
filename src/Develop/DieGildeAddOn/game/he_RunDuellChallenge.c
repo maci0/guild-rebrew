@@ -102,7 +102,7 @@ void __cdecl he_RunDuellChallenge(Order_54f0c0* o)
 					}
 				}
 			}
-			o->stamp = (*(pos14_7f4c00*)&gm_GameTime);
+			o->stamp = (*&gm_GameTime);
 			gm_AddTime(&o->stamp, 0, 2, 0);
 			o->event = cm_SendSetHE(-1, o);
 		}

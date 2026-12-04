@@ -32,7 +32,7 @@ int __cdecl gv_RequestRentGrave(int entity, void* graveyard, int slotType, short
 	msg.f4 = *(int*) ((char*) entity + 4);
 	msg.f8 = *(int*) ((char*) graveyard + 1);
 	msg.fc = slotType;
-	msg.f10 = (char) 0xff;
+	msg.f10 = 0xff;
 	msg.f11 = duration;
 	msg.f13 = price;
 	return gv_EnqueueSlotCommand(&msg);

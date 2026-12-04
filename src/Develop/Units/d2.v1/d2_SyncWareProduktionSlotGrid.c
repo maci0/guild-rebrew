@@ -111,7 +111,7 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 			if (*q == 0x17 || *q == 0x25)
 				goto add16;
 		} else {
-			if (*(char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*ent])) == 0x17)
+			if (*(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*ent])) == 0x17)
 				goto add16;
 		}
 
@@ -208,7 +208,7 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 			else
 				cat = *(unsigned int*) (ent + 0xe) + 1;
 			cm_BeginPacketFieldDelta((int) ent, *(int*) (ent + 1));
-			cm_AppendCommandSyncField(4, 1, (int) ((char*) ent - cm_PacketDeltaBase) + 0x1c, &cat);
+			cm_AppendCommandSyncField(4, 1, ((char*) ent - cm_PacketDeltaBase) + 0x1c, &cat);
 			cm_SendSetAttribute();
 			*(int*) (ent + 0xe) = cat;
 		}
@@ -223,7 +223,7 @@ int __cdecl d2_SyncWareProduktionSlotGrid(char* building, char* a1)
 			else
 				cat = *(unsigned int*) (ent + 0xe) + 1;
 			cm_BeginPacketFieldDelta((int) ent, *(int*) (ent + 1));
-			cm_AppendCommandSyncField(4, 1, (int) ((char*) ent - cm_PacketDeltaBase) + 0x1c, &cat);
+			cm_AppendCommandSyncField(4, 1, ((char*) ent - cm_PacketDeltaBase) + 0x1c, &cat);
 			cm_SendSetAttribute();
 			*(int*) (ent + 0xe) = cat;
 		}

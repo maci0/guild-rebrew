@@ -15,7 +15,7 @@ void __cdecl d2_ResetSelectionAndInput(void)
 /* ADDRESS: GOLDDE 0x004663c0 */
 void __cdecl d2_ResetSelectionAndInput(void)
 {
-	*(int*) &d2_DialogButtonAction = 0xffffffff;
+	*&d2_DialogButtonAction = 0xffffffff;
 	io_ClearInputState();
 	*(char*) &io_LastKeyScancode = 0;
 }

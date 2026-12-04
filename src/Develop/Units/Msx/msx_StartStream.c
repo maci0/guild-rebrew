@@ -10,7 +10,7 @@ int __cdecl msx_StartStream(int a1)
 {
 	int result = 0;
 
-	if (*(int*) &msx_Initialized != 0) {
+	if (*&msx_Initialized != 0) {
 		if (msx_FindStreamIndex(a1) >= 0) {
 			AIL_start_stream(a1);
 		} else {

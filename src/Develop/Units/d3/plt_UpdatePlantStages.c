@@ -26,7 +26,7 @@ void __cdecl plt_UpdatePlantStages(fcn_004bceb0_Entry* tab)
 	for (i = 0; i < 64; i++) {
 		if (tab[i].state != -1) {
 			if (tab[i].obj != 0) {
-				d3_DestroyObject((D3_OBJECT*) (tab[i].obj));
+				d3_DestroyObject((tab[i].obj));
 				tab[i].obj = 0;
 			}
 			id = tab[i].id;

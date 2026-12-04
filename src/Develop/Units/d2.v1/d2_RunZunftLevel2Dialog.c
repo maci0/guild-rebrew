@@ -69,10 +69,10 @@ int __cdecl d2_RunZunftLevel2Dialog(int unused, char* target)
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0x165f));
 	d2_SetForm(h, 2);
-	if ((*(unsigned char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].gender) == 0) {
-		name = (*(unsigned char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].grade) + 0x253;
+	if ((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].gender) == 0) {
+		name = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].grade) + 0x253;
 	} else {
-		name = (*(unsigned char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].grade) + 0x27b;
+		name = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].grade) + 0x27b;
 	}
 	t = io_AppendText((char*) (0x1660), name, 5, cost, *(unsigned short*) (target + 0x27), target);
 	w1 = d2_GetWindowListItem(h, 2, t);

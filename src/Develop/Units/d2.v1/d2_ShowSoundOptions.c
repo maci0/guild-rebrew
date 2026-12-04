@@ -119,21 +119,21 @@ void __cdecl d2_ShowSoundOptions(void)
 		}
 		if (g_14ce8d0 != 0 && (d2_CurrentElementId == s0 || d2_CurrentElementId == s1 || d2_CurrentElementId == s2 || d2_CurrentElementId == s3)) {
 			master = d2_GetControlValue(s0) * 0.01f;
-			music = (float)(d2_GetControlValue(s1));
-			sfx = (float)(d2_GetControlValue(s2));
+			music = (d2_GetControlValue(s1));
+			sfx = (d2_GetControlValue(s2));
 			sb_SetMasterVolume((int) (music * master));
-			SetMasterVolume((int) (sfx * master));
+			SetMasterVolume((sfx * master));
 			if (d2_CurrentElementId == s1 && playing == 0) {
 				playing = sb_PlayVoice(g_7747b8, s_6ad2e8, 1, 0x3f, 0x7f, 0, 0);
 			}
 		}
 	}
 	if (changed) {
-		msx_AudioVolumeSettings[0] = (unsigned char) d2_GetControlValue(s0);
-		msx_AudioVolumeSettings[1] = (unsigned char) d2_GetControlValue(s1);
-		msx_AudioVolumeSettings[2] = (unsigned char) d2_GetControlValue(s2);
-		msx_AudioVolumeSettings[3] = (unsigned char) d2_GetControlValue(s3);
-		g_7766a4[0] = (unsigned char) d2_GetControlValue(s4);
+		msx_AudioVolumeSettings[0] = d2_GetControlValue(s0);
+		msx_AudioVolumeSettings[1] = d2_GetControlValue(s1);
+		msx_AudioVolumeSettings[2] = d2_GetControlValue(s2);
+		msx_AudioVolumeSettings[3] = d2_GetControlValue(s3);
+		g_7766a4[0] = d2_GetControlValue(s4);
 		io_SaveIniSettings();
 		msx_ApplyAudioSettings();
 	}

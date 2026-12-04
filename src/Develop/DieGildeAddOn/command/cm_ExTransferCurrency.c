@@ -23,7 +23,7 @@ int __cdecl cm_ExTransferCurrency(CM_TRANSFER_CURRENCY_CMD* obj, char* out)
 	int h;
 	unsigned int w;
 
-	if (*(int*) &nt_ClientSocket != -1) {
+	if (*&nt_ClientSocket != -1) {
 		*(int*) &g_699364 = obj->f18;
 	}
 	h = obj->h14;

@@ -35,12 +35,12 @@ int __cdecl gm_HandleStenchFavorLoss(void* a1)
 	if (gm_FindEntityCandidatesInRange(actor, 1, &d2, 0.0f, 100.0f, &w1) == 0) {
 		return 0x400;
 	}
-	target = (void*) (((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[w1]));
+	target = (((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[w1]));
 	n = 2 * gm_RandomMod(8) + 4;
 	cm_RequestCopyEntityData(*(int*) ((char*) actor + 4), *(int*) ((char*) target + 4), -n, 1);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) a1 + 4) + 0x12e7,
 	    *(unsigned short*) target, *(unsigned short*) target);
 	he_PostEntityMessage(*(int*) ((char*) actor + 4), *(int*) ((char*) actor + 4), buf,
-	    (unsigned) strlen(buf) > 0x100, 0x603, 0);
+	    strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }

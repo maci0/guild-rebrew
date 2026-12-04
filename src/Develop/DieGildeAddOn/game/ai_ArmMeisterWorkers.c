@@ -36,7 +36,7 @@ void __cdecl ai_ArmMeisterWorkers(char* meister, char* building)
 		p = gm_EntitySlotTable + m * 0x21c;
 		if (*(unsigned short*) p == 0xffff
 		    || *(char**) (p + 0x16c) != *(char**) (meister + 0x16c)
-		    || *(char*) (p + 0x165) == 0
+		    || p[0x165] == 0
 		    || *(char**) (p + 0x184) == 0
 		    || *(int*) (*(char**) (p + 0x184) + 0x2c) != *(int*) (*(char**) (p + 0x16c) + 1)) {
 			continue;

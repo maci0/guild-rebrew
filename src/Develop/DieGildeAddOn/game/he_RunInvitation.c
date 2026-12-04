@@ -154,9 +154,9 @@ void __cdecl he_RunInvitation(char* action)
 		if (g_100f884 != *(int*) (*(int*) (action + 0x74) + 8))
 			return;
 		v11 = -1;
-		if (*(int*) &d2_DialogButtonAction == -1)
+		if (*&d2_DialogButtonAction == -1)
 			return;
-		if (*(int*) &d2_DialogButtonAction == 2) {
+		if (*&d2_DialogButtonAction == 2) {
 			v16 = *(int*) (v3 + 2);
 			if (*(int*) (action + 0xbc) == 0) {
 				for (idx = 0; idx < 4; idx++) {
@@ -173,7 +173,7 @@ void __cdecl he_RunInvitation(char* action)
 				io_FormatTextBuffer(text, 0x1785, *v3);
 				he_PostEntityMessage(*(int*) (v7 + 2), -1, text, 0, 0x5ec, 0);
 			}
-		} else if (*(int*) &d2_DialogButtonAction == 1) {
+		} else if (*&d2_DialogButtonAction == 1) {
 			v16 = *(int*) (v3 + 2);
 			if (*(int*) (action + 0xbc) == 0) {
 				for (idx = 0; idx < 4; idx++) {

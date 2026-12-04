@@ -10,7 +10,7 @@ void __cdecl d3_ClearAuxSlotState(void);
 /* ADDRESS: GOLDDE 0x00431d20 */
 void __cdecl d3_SetNodePosition(char* p, int* v)
 {
-	if (p == ((char*)d3_ActiveCamera)) {
+	if (p == (d3_ActiveCamera)) {
 		d3_InvalidateSceneRenderCache(1);
 	} else {
 		d3_InvalidateSubTreeFlags(p, 1);

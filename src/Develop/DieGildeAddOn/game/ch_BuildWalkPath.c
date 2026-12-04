@@ -162,7 +162,7 @@ unsigned int __cdecl ch_BuildWalkPath(int rec, int gridContext)
 			*(float*) (rec + 0x12c) = g_6b5c38[2] + *(float*) (rec + 0x12c);
 			if (*(unsigned char*) (rec + 0x160) & 0x10) {
 				if (CompareVector3WithinTolerance((void*) (rec + 0x134), (void*) (rec + 0x144),
-					(int) 0x41f00000) == 0) {
+					0x41f00000) == 0) {
 					*(int*) (rec + 0x144) = *(int*) (rec + 0x134);
 					*(int*) (rec + 0x148) = *(int*) (rec + 0x138);
 					*(int*) (rec + 0x14c) = *(int*) (rec + 0x13c);

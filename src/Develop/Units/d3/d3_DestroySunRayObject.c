@@ -20,7 +20,7 @@ void __cdecl d3_DestroySunRayObject(char* p)
 		d3_SelectSceneContext(k, 1);
 	}
 	d3_DestroyObject((D3_OBJECT*) (p));
-	*(int*) &g_6b5cfc = 0;
+	*&g_6b5cfc = 0;
 	if (k != -1) {
 		d3_SelectSceneContext(save, 1);
 	}

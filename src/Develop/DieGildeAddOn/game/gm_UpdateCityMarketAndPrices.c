@@ -92,12 +92,12 @@ void __cdecl gm_UpdateCityMarketAndPrices(int city, int* date)
         kind = (((unsigned char*) g_item_def_table))[*(unsigned short*) (p - 12) * 0x41];
         if (kind != 0x17 && kind != 0x25) {
             value = gm_CalcMarketPopulationDemand(city, i);
-            *(float*) (p - 4) = (float) (((double) value - *(float*) (p - 4)) * 0.5 + *(float*) (p - 4));
+            *(float*) (p - 4) = (((double) value - *(float*) (p - 4)) * 0.5 + *(float*) (p - 4));
         }
         if (city == *(unsigned char*) 0x6f1bc5) p[1] = gm_CalcMarketEntityDemand(city, i);
         else p[1] = p[0];
         *(float*) (p + 2) = gm_CalcMarketPriceFactor(city, i);
-        if (*(char*) (p + 4)) *(float*) (p - 4) = (float) p[1];
+        if (*(char*) (p + 4)) *(float*) (p - 4) = p[1];
         p[-8] = 0;
         p[-7] = 0;
         p[-5] = 0;

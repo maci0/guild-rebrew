@@ -98,7 +98,7 @@ int __cdecl d3_AccumulateMeshHeightRange(A* bounds, B* b)
             return r;
         d3_UpdateObjectLodMesh(b);
         d3_InvalidateSubTreeFlags((int) b, 1);
-        mesh = (char*) b->kontext;
+        mesh = b->kontext;
         vertex = *(V**) mesh + *(int*) (mesh + 8);
         bmin.x = bmax.x = vertex->x;
         bmin.y = bmax.y = vertex->y;
@@ -155,7 +155,7 @@ int __cdecl d3_AccumulateMeshHeightRange(A* bounds, B* b)
         if ((b->flags & 0x20) == 0) {
             d3_UpdateObjectCameraTransform(b, d3_ActiveCamera, 0);
         }
-        v = (V*) b->obj->itf->getv(b, b->obj, b->mat->m);
+        v = b->obj->itf->getv(b, b->obj, b->mat->m);
         bmin.x = v->x;
         bmin.y = v->y;
         bmin.z = v->z;
@@ -176,7 +176,7 @@ int __cdecl d3_AccumulateMeshHeightRange(A* bounds, B* b)
         if (bmin.x < bounds->f68 && bounds->f58 < bmax.x && bounds->f6c > bmin.y &&
             bounds->f70 > bmin.z && bounds->f60 < bmax.z) {
             itf = b->obj->itf;
-            buf = (float*) m_alloc(itf->count, "!d3t:Vertices");
+            buf = m_alloc(itf->count, "!d3t:Vertices");
             for (i = 0; i < itf->count; i++) {
                 buf[i * 3 + 0] = itf->points[i].z * b->mat->m[8] +
                                  itf->points[i].y * b->mat->m[4] +

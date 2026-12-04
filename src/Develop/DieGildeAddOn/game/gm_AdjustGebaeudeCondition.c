@@ -22,7 +22,7 @@ void __cdecl gm_AdjustGebaeudeCondition(char* o, int delta)
 	unsigned char* rec;
 	char* p;
 
-	d = (char) delta;
+	d = delta;
 	if (delta + o[0x5c] < 0) {
 		d = -o[0x5c];
 	}

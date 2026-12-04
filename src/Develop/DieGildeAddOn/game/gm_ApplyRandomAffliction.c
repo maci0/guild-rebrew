@@ -71,11 +71,11 @@ unsigned int __cdecl gm_ApplyRandomAffliction(unsigned short* objectContext)
 	if (gm_GetKindRecord(id, avail) == 0) {
 		return 0;
 	}
-	value = gm_RandomMod((int) ((double) (unsigned int) avail[2] * 0.5)) & 0xffff;
+	value = gm_RandomMod(((double) (unsigned int) avail[2] * 0.5)) & 0xffff;
 	if (value == 0) {
 		return 0;
 	}
-	n = (int) ((float) value * *(float*) &avail[1]);
+	n = ((float) value * *(float*) &avail[1]);
 	flags = *(AFFLICTION_FLAGS*) ((char*) objectContext + 0x2c);
 	if (id == 5) {
 		flags.b23 = value;

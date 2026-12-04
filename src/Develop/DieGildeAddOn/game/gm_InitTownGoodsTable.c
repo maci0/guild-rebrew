@@ -34,7 +34,7 @@ void __cdecl gm_InitTownGoodsTable(int which)
 		*(int*) dst = *(int*) (TOWN_GOODS_TEMPLATE_BASE + i * 0x80);
 		kind = *def;
 		if (kind != 0x17 && kind != 0x25) {
-			*(float*) (dst - 0x10) = (float) gm_CalcTownSlotTargetStock(which, i);
+			*(float*) (dst - 0x10) = gm_CalcTownSlotTargetStock(which, i);
 		} else {
 			*(int*) (dst + 4) = gm_CalcTownSlotProductionSupply(which, i);
 		}

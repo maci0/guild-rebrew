@@ -51,7 +51,7 @@ void __cdecl d2_CenterDialogWindows(int k)
 	o = &((Obj*)d2_Forms)[k];
 	for (i = 0; i < o->count; i++) {
 		w = &((D2_WIN*)d2_Windows)[o->wins[i]];
-		if ((*(void**)&((D2_CONTROL_TL*)d2_Controls)[w->slot].parent) == 0) {
+		if ((*&((D2_CONTROL_TL*)d2_Controls)[w->slot].parent) == 0) {
 			d2_PositionControl(d2_CenterX - w->width / 2, d2_DialogCenterY - w->height / 2, w->slot);
 		}
 	}

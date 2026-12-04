@@ -11,7 +11,7 @@ int __cdecl evt_InitScriptEngine(void)
 	*(void**) 0x6332c0 = m_alloc(0x20, "evt:commandLine");
 	*(void**) 0x6332c4 = m_alloc(0x400, "evt:console");
 	*(void**) 0x14607b0 = m_alloc(0x1080, "evt:errorline");
-	evt_ScriptSlots = (char*) m_alloc(0x64c00, "evt:script");
+	evt_ScriptSlots = m_alloc(0x64c00, "evt:script");
 	memset(evt_ScriptSlots, 0, 0x64c00);
 	for (offset = 0; offset < 0x64c00; offset += 0xc98) {
 		*(unsigned int*) (evt_ScriptSlots + offset + 0x100) = 0xffffffff;

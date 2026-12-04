@@ -31,7 +31,7 @@ int __cdecl ls_SaveNodePools(void* fp)
 	char* r;
 	char* cell;
 
-	for (r = (char*) ADDR_9BAE71; (int) r < (int) 0xaece71; r += 0x99) {
+	for (r = (char*) ADDR_9BAE71; (int) r < 0xaece71; r += 0x99) {
 		buf = *(node99_save*) (r - 0x91);
 		index = *(unsigned int*) r ? (*(unsigned int*) r - 0x9bade0) / 0x99 : 0xffffffff; buf.prev = index;
 		index = *(unsigned int*) (r + 4) ? (*(unsigned int*) (r + 4) - 0x9bade0) / 0x99 : 0xffffffff;
@@ -56,7 +56,7 @@ int __cdecl ls_SaveNodePools(void* fp)
 	if (vfs_fwrite(&index, 4, 1, fp) <= 0) {
 		return 0;
 	}
-	for (r = (char*) 0xaed7d1; (int) r < (int) 0xfb57d1; r += 0x99) {
+	for (r = (char*) 0xaed7d1; (int) r < 0xfb57d1; r += 0x99) {
 		buf = *(node99_save*) (r - 0x91);
 		index = *(unsigned int*) r ? (*(unsigned int*) r - 0xaed740) / 0x99 : 0xffffffff; buf.prev = index;
 		index = *(unsigned int*) (r + 4) ? (*(unsigned int*) (r + 4) - 0xaed740) / 0x99 : 0xffffffff;
@@ -76,7 +76,7 @@ int __cdecl ls_SaveNodePools(void* fp)
 	if (vfs_fwrite((void*) 0x1005768, 4, 1, fp) <= 0) {
 		return 0;
 	}
-	for (cell = (char*) 0xfb5760; (int) cell < (int) 0x1005760; cell += 0xa) {
+	for (cell = (char*) 0xfb5760; (int) cell < 0x1005760; cell += 0xa) {
 		if (vfs_fwrite(cell, 0xa, 1, fp) <= 0) {
 			return 0;
 		}

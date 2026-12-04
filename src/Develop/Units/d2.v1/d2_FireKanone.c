@@ -135,7 +135,7 @@ int __cdecl d2_FireKanone(Emitter* emitter, char* building)
 		h = gm_SendCannonVolleys(building,
 			(char*) (g_slot_table + (unsigned int) gm_LocalPlayerSlot * 0x21c),
 			(unsigned int*) &p0, 0, 0,
-			gm_CalcArtilleryVolleyCost(slot0, slot1, 1), o1, (unsigned int) o2);
+			gm_CalcArtilleryVolleyCost(slot0, slot1, 1), o1, o2);
 		sel = 1;
 	} else if (emitter->mode == 1) {
 		px = dir1.x * 40.0f + emitter->pos.x;
@@ -156,7 +156,7 @@ int __cdecl d2_FireKanone(Emitter* emitter, char* building)
 		h = gm_SendCannonVolleys(building,
 			(char*) (g_slot_table + (unsigned int) gm_LocalPlayerSlot * 0x21c),
 			(unsigned int*) &p1, (unsigned int*) &p0, 0,
-			gm_CalcArtilleryVolleyCost(slot0, slot1, 1), o1, (unsigned int) o2);
+			gm_CalcArtilleryVolleyCost(slot0, slot1, 1), o1, o2);
 		sel = 2;
 		dx = -5;
 		dy = 0;
@@ -192,7 +192,7 @@ int __cdecl d2_FireKanone(Emitter* emitter, char* building)
 		h = gm_SendCannonVolleys(building,
 			(char*) (g_slot_table + (unsigned int) gm_LocalPlayerSlot * 0x21c),
 			(unsigned int*) &p2, (unsigned int*) &p0, (unsigned int*) &p1,
-			gm_CalcArtilleryVolleyCost(slot0, slot1, 1), o1, (unsigned int) o2);
+			gm_CalcArtilleryVolleyCost(slot0, slot1, 1), o1, o2);
 		sel = 3;
 		dx = -5;
 		dy = -3;

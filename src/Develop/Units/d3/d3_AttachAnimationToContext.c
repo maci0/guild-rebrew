@@ -46,17 +46,17 @@ char* __cdecl d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATIO
 					table = *(int*) (context + 0x320);
 					base = (char*) table;
 					*(int*) (table + 0x40) = gm_GameTicks;
-					*(char*) (context + 0x4a0) = 1;
+					context[0x4a0] = 1;
 					*(char**) (entry + 0x68) = object;
 					*(float*) (entry + 0x60) = 1.0f;
 					*(int*) (entry + 0x64) = 0;
 					*(int*) (entry + 0x3c) = 100;
 					*(int*) (object + 0x14c) += 1;
 					*(int*) (object + 0x158) = g_6b8008;
-					if (*(char*) (object + 0x168) == 0) {
+					if (object[0x168] == 0) {
 						if (*(int*) (context + 0x318) != 0) {
 							d3_CalculateAnimNormals(object, *(char**) (context + 0x318));
-							*(char*) (object + 0x168) = 1;
+							object[0x168] = 1;
 						}
 					}
 					*(D3_ANIMATION_OPTIONS*) (entry + 0x6c) = options;
@@ -75,7 +75,7 @@ char* __cdecl d3_AttachAnimationToContext(char* context, char* name, D3_ANIMATIO
 					*(float*) (entry + 0x44) = 1.0f;
 					*(float*) (entry + 0x40) = 1.0f;
 					*(int*) (entry + 0x10) = 0;
-					if (*(char*) (object + 0x169) != 0) {
+					if (object[0x169] != 0) {
 						*(int*) (entry + 0xc) = 0;
 					} else {
 						*(int*) (entry + 0xc) = *(int*) (object + 0x150);

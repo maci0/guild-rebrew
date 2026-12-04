@@ -53,7 +53,7 @@ int __cdecl d2_SendFriedhofUpgradeWorkerCmd(char* building, unsigned short* work
 		pkt.x36 = 1;
 		pkt.x8 = *(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 540 + 4);
 		pkt.xc = *(int*) (building + 1);
-		pkt.name = (*(pos14_7f4c00*)&gm_GameTime);
+		pkt.name = (*&gm_GameTime);
 		if (entry != 0) {
 			pkt.x60 = *(int*) (entry + 2);
 		} else {

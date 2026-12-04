@@ -41,9 +41,9 @@ void __cdecl gm_HandleLoesegeld(char* action)
 	v3 = gm_LookupEntityRecordById(*(int*) (action + 0xac));
 	v4 = gm_LookupEntityRecordById(*(int*) (action + 0xb0));
 	if (v3 != 0 && v4 != 0) {
-		if (*(char*) ((char*) v3 + 2) != 6 && *(char*) ((char*) v3 + 2) != 7) {
+		if (*((char*) v3 + 2) != 6 && *((char*) v3 + 2) != 7) {
 			if (*(int*) (action + 0x70) == 0 || *(int*) (action + 0x70) == 2) {
-				if (gm_CompareGameTime(action + 0x52, (void*) (char*) &g_7f4c00) > 0)
+				if (gm_CompareGameTime(action + 0x52, (char*) &g_7f4c00) > 0)
 					return;
 				*(int*) (action + 0x70) = 2;
 			}
@@ -63,20 +63,20 @@ void __cdecl gm_HandleLoesegeld(char* action)
 			if (d2_DialogButtonAction == 2) {
 				v[2] = -1;
 				pkt = gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0x10));
-				io_FormatTextBuffer(buf, 0x19d4, *(unsigned short*) v3,
-				    *(int*) (action + 0xb4), *(unsigned short*) v3);
+				io_FormatTextBuffer(buf, 0x19d4, *v3,
+				    *(int*) (action + 0xb4), *v3);
 				he_PostEntityMessage(*(int*) ((char*) v4 + 4), *(int*) ((char*) v4 + 4),
 				    buf, 0, 0x5fa, 0);
 				if (pkt != 0) {
 					cm_BeginPacketFieldDelta((char*) pkt, *(int*) (pkt + 1));
 					cm_AppendPacketFieldDelta(4, 1,
-					    (pkt - cm_PacketDeltaBase) + 0x65, (void*) &v[2]);
+					    (pkt - cm_PacketDeltaBase) + 0x65, &v[2]);
 					cm_RequestChangeAttribute();
 				}
 				cm_SendBlockCharacter(*(int*) ((char*) v3 + 4),
 				    -(int) *(unsigned char*) ((char*) v3 + 0x1b1), 0);
 				cm_RequestTransferCurrencyNoKill(*(int*) ((char*) v4 + 4), *(int*) ((char*) v3 + 4),
-				    (char) gm_ActiveTownIndex, *(int*) (action + 0xb4));
+				    gm_ActiveTownIndex, *(int*) (action + 0xb4));
 				if (*(int*) ((char*) v3 + 0x184) != 0
 				    && he_GetEntityHomeTarget(v3, &v[1], &v[0], 0) != 0)
 					ch_StartMovement(*(int*) ((char*) v3 + 4), v[1], v[0], 0, 0,
@@ -84,7 +84,7 @@ void __cdecl gm_HandleLoesegeld(char* action)
 				if (pkt != 0) {
 					entity = gm_GetEntityTableEntry((char*) v4);
 					cm_BeginPacketFieldDelta((char*) pkt, *(int*) (pkt + 1));
-					cm_AppendPacketFieldValue(4, 1, 0x69, (void*) (action + 0xb4));
+					cm_AppendPacketFieldValue(4, 1, 0x69, (action + 0xb4));
 					cm_RequestChangeAttribute();
 					if (entity != 0)
 						*(int*) (entity + 0x20) += *(int*) (action + 0xb4);
@@ -97,7 +97,7 @@ void __cdecl gm_HandleLoesegeld(char* action)
 				pkt = gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0x10));
 				if (pkt == 0)
 					break;
-				io_FormatTextBuffer(buf, 0x19d5, *(unsigned short*) v3);
+				io_FormatTextBuffer(buf, 0x19d5, *v3);
 				entity = *(int*) ((char*) v4 + 4);
 				he_MessageBoxQuickjump(entity, entity, buf, 0, 0x5f0, *(int*) (pkt + 1),
 				    -1, 0, 0);
@@ -111,23 +111,23 @@ done_case1:
 				pkt = gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0x10));
 				if (pkt == 0)
 					break;
-				io_FormatTextBuffer(buf, 0x19d4, *(unsigned short*) v3,
-				    *(int*) (action + 0xb4), *(unsigned short*) v3);
+				io_FormatTextBuffer(buf, 0x19d4, *v3,
+				    *(int*) (action + 0xb4), *v3);
 				he_PostEntityMessage(*(int*) ((char*) v4 + 4), *(int*) (action + 0x10),
 				    buf, 0, 0x5fa, 0);
 				cm_BeginPacketFieldDelta((char*) pkt, *(int*) (pkt + 1));
-				cm_AppendPacketFieldDelta(4, 1, (pkt - cm_PacketDeltaBase) + 0x65, (void*) &v[1]);
+				cm_AppendPacketFieldDelta(4, 1, (pkt - cm_PacketDeltaBase) + 0x65, &v[1]);
 				cm_RequestChangeAttribute();
 				cm_SendBlockCharacter(*(int*) ((char*) v3 + 4),
 				    -(int) *(unsigned char*) ((char*) v3 + 0x1b1), 0);
 				cm_RequestTransferCurrencyNoKill(*(int*) ((char*) v4 + 4), *(int*) ((char*) v3 + 4),
-				    (char) gm_ActiveTownIndex, *(int*) (action + 0xb4));
+				    gm_ActiveTownIndex, *(int*) (action + 0xb4));
 				if (*(int*) ((char*) v3 + 0x184) != 0
 				    && he_GetEntityHomeTarget(v3, &v[2], &v[0], 0) != 0)
 					ch_StartMovement(*(int*) ((char*) v3 + 4), v[2], v[0], 0, 0,
 					    "L\xf6segeld");
 				cm_BeginPacketFieldDelta((char*) pkt, *(int*) (pkt + 1));
-				cm_AppendPacketFieldValue(4, 1, 0x69, (void*) (action + 0xb4));
+				cm_AppendPacketFieldValue(4, 1, 0x69, (action + 0xb4));
 				cm_RequestChangeAttribute();
 				entity = gm_GetEntityTableEntry((char*) v4);
 				if (entity != 0)
@@ -136,7 +136,7 @@ done_case1:
 				*(int*) (action + 0x70) = 3;
 				return;
 			}
-			io_FormatTextBuffer(buf, 0x19d5, *(unsigned short*) v3);
+			io_FormatTextBuffer(buf, 0x19d5, *v3);
 			entity = *(int*) ((char*) v4 + 4);
 			he_PostEntityMessage(entity, entity, buf, 0, 0x5fb, 0);
 			he_FreeAction(action);

@@ -74,7 +74,7 @@ void __cdecl he_RunGebSpionage(char* action)
 			return;
 		}
 		for (n = 0; n < 8; n++) {
-			e = (char*)gm_LookupEntityRecordById(((int*)(action + 0x8c))[n]);
+			e = gm_LookupEntityRecordById(((int*)(action + 0x8c))[n]);
 			if (e != 0) {
 				cm_SendCancelCharacterActions(*(int*)(e + 4));
 				ch_StartMovement(*(int*)(e + 4), *(int*)(h + 1), -1, 0, 1, "GebSpionage");
@@ -94,7 +94,7 @@ void __cdecl he_RunGebSpionage(char* action)
 			return;
 		}
 		for (n = 0; n < 8; n++) {
-			e = (char*)gm_LookupEntityRecordById(((int*)(action + 0x8c))[n]);
+			e = gm_LookupEntityRecordById(((int*)(action + 0x8c))[n]);
 			if (e != 0 && *(int*)(e + 0x184) != 0) {
 				if (gm_IsEntityAtBuilding(e, h) == 0) {
 					e = *(char**)(e + 0x184);
@@ -108,7 +108,7 @@ void __cdecl he_RunGebSpionage(char* action)
 			t = 0;
 			k = 0;
 			for (n = 0; n < 8; n++) {
-				e = (char*)gm_LookupEntityRecordById(((int*)(action + 0x8c))[n]);
+				e = gm_LookupEntityRecordById(((int*)(action + 0x8c))[n]);
 				if (e != 0) {
 					t += gm_GetScaledEntitySkill(e, 2);
 					k++;
@@ -126,14 +126,14 @@ void __cdecl he_RunGebSpionage(char* action)
 				return;
 			}
 			v = gm_GetBuildingProtLevel((unsigned char*)h);
-			x = (float)(v * 120.0);
+			x = (v * 120.0);
 			x = x * (252.0f / (int)d) / k;
 			if (2880.0f < x) {
 				x = 2880.0f;
 			}
 			*(pos14_7f4c00*)(action + 0x44) = gm_GameTime;
 			*(pos14_7f4c00*)(action + 0x52) = gm_GameTime;
-			gm_AddTime((pos14_7f4c00*)(action + 0x52), 0, (int)x, 0);
+			gm_AddTime((pos14_7f4c00*)(action + 0x52), 0, x, 0);
 			*(int*)(action + 0x70) = 2;
 			return;
 		}
@@ -147,12 +147,12 @@ void __cdecl he_RunGebSpionage(char* action)
 			*(int*)(action + 0x70) = -1;
 			return;
 		}
-		ent = (char*)gm_LookupEntityRecordById(((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)(h + 0x27)].entity_id);
+		ent = gm_LookupEntityRecordById(((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*)(h + 0x27)].entity_id);
 		q = (char*)gm_SetupEntityQuery((unsigned char*)h);
 		t = 0;
 		k = 0;
 		for (n = 0; n < 8; n++) {
-			e = (char*)gm_LookupEntityRecordById(((int*)(action + 0x8c))[n]);
+			e = gm_LookupEntityRecordById(((int*)(action + 0x8c))[n]);
 			if (e != 0) {
 				t += gm_GetScaledEntitySkill(e, 2);
 				u = e;
@@ -167,7 +167,7 @@ void __cdecl he_RunGebSpionage(char* action)
 			return;
 		}
 		t = t / k;
-		t = (int)((42.0f > t) ? 42.0f : t);
+		t = ((42.0f > t) ? 42.0f : t);
 		h2 = (char*)gm_StartFilteredEntitySearch(1, 1, *(int*)(action + 0xac));
 		if (h2 == 0) {
 			*(int*)(action + 0x70) = -1;
@@ -179,19 +179,19 @@ void __cdecl he_RunGebSpionage(char* action)
 		if (i >= 1600000) {
 			i = 1600000;
 		}
-		m.f12 = (int)(i * 0.1);
+		m.f12 = (i * 0.1);
 		v = 0;
 		if (q != 0) {
 			e = (char*)gm_QueryEntities(*(int*)(q + 0x14), 1, 5);
 			while (e != 0) {
-				amount = (float)gm_GetMsgField(q, e);
+				amount = gm_GetMsgField(q, e);
 				amount = gm_GetSeasonPrice(*(unsigned short*)e, gm_ActiveTownIndex) * amount;
-				v = (int)(amount + v);
-				e = (char*)gm_NextEntityQueryMatch();
+				v = (amount + v);
+				e = gm_NextEntityQueryMatch();
 			}
 		}
 		amount = (float)k * t * 0.25f;
-		k = (int)(amount / gm_GetBuildingProtLevel((unsigned char*)h2));
+		k = (amount / gm_GetBuildingProtLevel((unsigned char*)h2));
 		k = k + (gm_RandomMod(4) & 0xffff) - 2;
 		if (k > 100) {
 			k = 100;
@@ -201,11 +201,11 @@ void __cdecl he_RunGebSpionage(char* action)
 		m.stamp = gm_GameTime;
 		m.f0e = *(int*)(h2 + 1);
 		m.f16 = v;
-		m.f1a = (char)gm_GetBuildingTechEffect((unsigned char*)h2, 7, 1);
-		m.f1b = (char)k;
+		m.f1a = gm_GetBuildingTechEffect((unsigned char*)h2, 7, 1);
+		m.f1b = k;
 		cm_RequestAllocWarEvent(h, (char*)&m);
-		if (*(char*)(ent + 2) == 6 || *(char*)(ent + 2) == 7) {
-			e = (char*)gm_FindBuildingOwner(h);
+		if (ent[2] == 6 || ent[2] == 7) {
+			e = gm_FindBuildingOwner(h);
 			if (u != 0) {
 				if (e == 0 || (e[0x1b4] & 1) == 0) {
 					io_FormatTextBuffer(buf, 0x19f8, *(unsigned short*)u, *(unsigned short*)r, h2);
@@ -225,7 +225,7 @@ void __cdecl he_RunGebSpionage(char* action)
 			q = (char*)gm_SetupEntityQuery((unsigned char*)h);
 		}
 		for (n = 0; n < 8; n++) {
-			e = (char*)gm_LookupEntityRecordById(((int*)(action + 0x8c))[n]);
+			e = gm_LookupEntityRecordById(((int*)(action + 0x8c))[n]);
 			if (e != 0) {
 				cm_SendCancelCharacterActions(((int*)(action + 0x8c))[n]);
 				if (h != 0) {

@@ -52,9 +52,9 @@ void __cdecl d2_ShowSupermap(Map5b52* m, int x0, int y0, int x1, int y1)
 		if (m != 0) {
 			if (frame % 8 == 0) {
 				for (c = 0; c < 256; c++) {
-					pal[c].r = (unsigned char) c;
-					pal[c].g = (unsigned char) c;
-					pal[c].b = (unsigned char) c;
+					pal[c].r = c;
+					pal[c].g = c;
+					pal[c].b = c;
 				}
 				for (y = 0; y < m->n; y++) {
 					for (x = 0; x < m->n; x++) {

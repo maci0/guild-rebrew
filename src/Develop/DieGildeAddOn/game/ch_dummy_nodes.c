@@ -52,5 +52,5 @@ char* __cdecl ch_SelectRandomDummy(void)
 	if (p.count == 0) {
 		return 0;
 	}
-	return p.item[(unsigned short) ch_RandomIndex((unsigned short) p.count)];
+	return p.item[(unsigned short) ch_RandomIndex(p.count)];
 }

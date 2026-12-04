@@ -436,7 +436,7 @@ handles_done:
 			msg.fc = -1;
 			msg.b36 = 2;
 			msg.f58 = *(int *)(e + 1);
-			msg.f5c = gm_CalculateGebaeudeValue((unsigned char *)e, (char)e[0x5c]);
+			msg.f5c = gm_CalculateGebaeudeValue((unsigned char *)e, e[0x5c]);
 			cm_SendSetGebBesitzer(*(int *)(e + 1), *(int *)(gm_CityEntity + 4),
 					*(int *)(gm_CityEntity + 4));
 			cm_SendCopyEntityData(&msg);
@@ -474,9 +474,9 @@ handles_done:
 								|| *f == 2))
 						continue;
 					cm_RequestCopyEntityData(*(int *)(e + 2), *(int *)(f + 2),
-							(int)(gm_RandomMod(0x40) & 0xffff) - 0x20, 0);
+							(gm_RandomMod(0x40) & 0xffff) - 0x20, 0);
 					res = cm_RequestCopyEntityData(*(int *)(f + 2), *(int *)(e + 2),
-							(int)(gm_RandomMod(0x40) & 0xffff) - 0x20, 0);
+							(gm_RandomMod(0x40) & 0xffff) - 0x20, 0);
 					total += 2;
 					if (res != -1 && total % 10 == 0) {
 						while (cm_GetCommandStatus(res) == 0) {

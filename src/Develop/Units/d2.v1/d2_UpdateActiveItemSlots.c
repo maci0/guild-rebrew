@@ -64,7 +64,7 @@ unsigned int __cdecl d2_UpdateActiveItemSlots(void)
 			}
 		}
 	}
-	match = (unsigned short*) gm_QueryEntities(*(int*) (container + 0x178), 1, 5);
+	match = gm_QueryEntities(*(int*) (container + 0x178), 1, 5);
 	for (;;) {
 		if (match == 0) {
 			return result;
@@ -104,6 +104,6 @@ unsigned int __cdecl d2_UpdateActiveItemSlots(void)
 				}
 			}
 		}
-		match = (unsigned short*) gm_NextEntityQueryMatch();
+		match = gm_NextEntityQueryMatch();
 	}
 }

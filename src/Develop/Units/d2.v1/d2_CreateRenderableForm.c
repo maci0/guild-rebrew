@@ -104,9 +104,9 @@ int __cdecl d2_CreateRenderableForm(int x, int y, char* formName)
 		p = &((D2_FORM_PAGE*)d2_Forms)[id];
 		for (i = 0; i < p->count; i++) {
 			w = &((D2_FORM_WIN*)d2_Windows)[p->wins[i]];
-			(*(int*)&((D2_CONTROL_TL*)d2_Controls)[w->i[0x27c / 4]].value_048) = 1;
+			(*&((D2_CONTROL_TL*)d2_Controls)[w->i[0x27c / 4]].value_048) = 1;
 			for (j = 0; j < w->i[0x2c / 4]; j++) {
-				(*(int*)&((D2_CONTROL_TL*)d2_Controls)[((int*) w->i[0x28 / 4])[j]].value_048) = 1;
+				(*&((D2_CONTROL_TL*)d2_Controls)[((int*) w->i[0x28 / 4])[j]].value_048) = 1;
 			}
 		}
 		p->ready = 1;

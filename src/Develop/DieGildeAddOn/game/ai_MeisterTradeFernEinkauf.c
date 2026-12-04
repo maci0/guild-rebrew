@@ -148,13 +148,13 @@ int __cdecl ai_MeisterTradeFernEinkauf(char* meister, char* warehouse)
 				}
 				sprintf(line, (char*) 0x67e8c0, *(int*) (meister + 0x16c) + 5,
 				    st.x68[i], st.x48[i] * 0x41 + 1 + lpObjektePROT);
-				tmp = (int) gm_GetSeasonPrice((int) st.x48[i], gm_ActiveTownIndex);
+				tmp = gm_GetSeasonPrice(st.x48[i], gm_ActiveTownIndex);
 				sprintf(line, (char*) 0x67e358, -1, *(int*) (cargo + 2),
 				    (int) st.x48[i], st.x68[i], gm_ActiveTownIndex, (double) tmp);
-				cm_SendSellObjekt(-1, *(int*) (cargo + 2), (short) st.x48[i],
-				    st.x68[i], (char) gm_ActiveTownIndex,
-				    (int) gm_GetSeasonPrice((int) st.x48[i], gm_ActiveTownIndex));
-				*(int*) (meister + 0x1b8) = (int) (gm_GetSeasonPrice((int) st.x48[i],
+				cm_SendSellObjekt(-1, *(int*) (cargo + 2), st.x48[i],
+				    st.x68[i], gm_ActiveTownIndex,
+				    gm_GetSeasonPrice(st.x48[i], gm_ActiveTownIndex));
+				*(int*) (meister + 0x1b8) = (gm_GetSeasonPrice(st.x48[i],
 				    gm_ActiveTownIndex) + *(int*) (meister + 0x1b8));
 				st.x48[i] = 0;
 				st.x68[i] = 0;
@@ -200,7 +200,7 @@ int __cdecl ai_MeisterTradeFernEinkauf(char* meister, char* warehouse)
 			n++;
 			if (*(char*) *(int*) (0x100b0c0 + i * 0x40 + 8) == 'G') {
 				sums[*(int*) (*(int*) (0x100b0c0 + i * 0x40 + 8) + 0x65)]
-				    = (int) ((float) tmp * *(float*) (0x100b0c0 + i * 0x40 + 0x1c)
+				    = ((float) tmp * *(float*) (0x100b0c0 + i * 0x40 + 0x1c)
 				    + sums[*(int*) (*(int*) (0x100b0c0 + i * 0x40 + 8) + 0x65)]);
 			}
 			if (n >= 3) {
@@ -216,20 +216,20 @@ int __cdecl ai_MeisterTradeFernEinkauf(char* meister, char* warehouse)
 					cm_SendLogAction((char*) 0x67e8b0);
 					cm_RequestMoveCredits(*(int*) (0x7f4ca4
 					    + *(unsigned short*) (*(int*) (meister + 0x16c) + 0x27) * 0x21c),
-					    -1, (char) currency, i);
+					    -1, currency, i);
 					cm_RequestMoveCredits(-1, *(int*) (0x7f4ca4
 					    + *(unsigned short*) (*(int*) (meister + 0x16c) + 0x27) * 0x21c),
-					    (char) gm_ActiveTownIndex, (int) ((double) i * 1.03));
+					    gm_ActiveTownIndex, ((double) i * 1.03));
 					cm_SendTraceEnd((char*) 0x67e8b0);
 				} else if (sums[currency] * 2 < tmp) {
 					i = tmp - sums[currency] * 9 / 8;
 					cm_SendLogAction((char*) 0x67e8b0);
 					cm_RequestMoveCredits(*(int*) (0x7f4ca4
 					    + *(unsigned short*) (*(int*) (meister + 0x16c) + 0x27) * 0x21c),
-					    -1, (char) gm_ActiveTownIndex, i);
+					    -1, gm_ActiveTownIndex, i);
 					cm_RequestMoveCredits(-1, *(int*) (0x7f4ca4
 					    + *(unsigned short*) (*(int*) (meister + 0x16c) + 0x27) * 0x21c),
-					    (char) currency, (int) ((double) i * 1.03));
+					    currency, ((double) i * 1.03));
 					cm_SendTraceEnd((char*) 0x67e8b0);
 				}
 			}
@@ -265,7 +265,7 @@ int __cdecl ai_MeisterTradeFernEinkauf(char* meister, char* warehouse)
 					    *(short*) (0x100d0c0 + i * 0x58),
 					    *(int*) (0x100d0c0 + i * 0x58 + 0x4c) > tmp
 					    ? tmp : *(int*) (0x100d0c0 + i * 0x58 + 0x4c),
-					    (char) gm_ActiveTownIndex, 0);
+					    gm_ActiveTownIndex, 0);
 					m.ids[n] = *(unsigned short*) (0x100d0c0 + i * 0x58);
 					m.slots[n] = *(int*) (*(int*) (0x100d0c0 + i * 0x58 + 0x14) + 1);
 					n++;

@@ -57,7 +57,7 @@ void __cdecl d2_UpdateAnimations(void)
 				*(unsigned short*) (p + 2) = (unsigned char) frames[0];
 			}
 			if (obj[0x42] == 1) {
-				p[0] = (char) 0xff;
+				p[0] = 0xff;
 				*(unsigned short*) (p + 2) = (unsigned char) frames[*(unsigned short*) (obj + 0x43) * 8 - 8];
 			}
 			if (obj[0x42] == 3) {
@@ -70,12 +70,12 @@ void __cdecl d2_UpdateAnimations(void)
 		c = *(signed char*) p;
 		if (c < 0 && p[8] == 1) {
 			if (obj[0x42] == 0) {
-				c = (signed char) (obj[0x43] - 2);
+				c = (obj[0x43] - 2);
 				p[0] = c;
 				*(unsigned short*) (p + 2) = (unsigned char) frames[c * 8];
 			}
 			if (obj[0x42] == 1) {
-				p[0] = (char) 0xff;
+				p[0] = 0xff;
 				*(unsigned short*) (p + 2) = (unsigned char) frames[0];
 			}
 			if (obj[0x42] == 3) {
@@ -121,7 +121,7 @@ void __cdecl d2_UpdateAnimations(void)
 		if (cl == 1) {
 			p[0]--;
 		}
-		c = (unsigned char) p[0];
+		c = p[0];
 		p[1] = 0;
 		if ((signed char) c == 0x19) {
 			p[0] = 0x19;
@@ -132,7 +132,7 @@ void __cdecl d2_UpdateAnimations(void)
 				*(short*) (p + 2) = 0;
 			}
 			if (obj[0x14] == 1) {
-				p[0] = (char) 0xff;
+				p[0] = 0xff;
 				*(short*) (p + 2) = 0;
 			}
 			if (obj[0x14] == 3) {
@@ -142,15 +142,15 @@ void __cdecl d2_UpdateAnimations(void)
 			}
 			ebp = 0;
 		}
-		c = (unsigned char) p[0];
+		c = p[0];
 		if ((signed char) c < 0 && p[8] == 1) {
 			if (obj[0x14] == 0) {
-				c = (unsigned char) (obj[4] - 2);
-				p[0] = (char) c;
-				*(short*) (p + 2) = (short) (signed char) c;
+				c = (obj[4] - 2);
+				p[0] = c;
+				*(short*) (p + 2) = (signed char) c;
 			}
 			if (obj[0x14] == 1) {
-				p[0] = (char) 0xff;
+				p[0] = 0xff;
 				*(short*) (p + 2) = 0;
 			}
 			if (obj[0x14] == 3) {
@@ -160,12 +160,12 @@ void __cdecl d2_UpdateAnimations(void)
 			}
 			ebp = 0;
 		} else if (ebp != 0) {
-			*(short*) (p + 2) = (short) (signed char) c;
+			*(short*) (p + 2) = (signed char) c;
 		}
 		obj = *(char**) (p - 4);
 		ax = *(unsigned short*) (obj + 4);
 		if (*(unsigned short*) (p + 2) > ax) {
-			*(unsigned short*) (p + 2) = (unsigned short) (ax - 1);
+			*(unsigned short*) (p + 2) = (ax - 1);
 		}
 	}
 #endif

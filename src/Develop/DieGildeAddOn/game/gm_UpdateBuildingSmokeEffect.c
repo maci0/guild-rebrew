@@ -49,7 +49,7 @@ void __cdecl gm_UpdateBuildingSmokeEffect(char* buildingRecord)
 			if (*(int*) (buildingRecord + 0x95) != -1) {
 				return;
 			}
-			ft = (float) (gm_GameTimeHour & 0xffff);
+			ft = (gm_GameTimeHour & 0xffff);
 			if (!(ft >= g_696540[sel])) {
 				return;
 			}
@@ -66,7 +66,7 @@ void __cdecl gm_UpdateBuildingSmokeEffect(char* buildingRecord)
 				goto unlock;
 			}
 			d3_TransformPoint(obj, (float*) (obj + 0x4c), v);
-			if (evt_CallScriptFunction((int) found, 3, (int) v[0], (int) v[1], (int) v[2]) != 0) {
+			if (evt_CallScriptFunction((int) found, 3, v[0], v[1], v[2]) != 0) {
 				*(int*) (buildingRecord + 0x95) = *(int*) ((char*) found + 0x100);
 			}
 			*(int*) ((char*) found + 0x104) = 0;

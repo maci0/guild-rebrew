@@ -104,7 +104,7 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
 
     r = -1;
     if (gm_CanEnterGebaeude(o) == 0) {
-        *(int*) &d2_InsideBuildingActive = 0;
+        *&d2_InsideBuildingActive = 0;
         return 0;
     }
     d2_ResetUiInputAndBounds();
@@ -112,9 +112,9 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
     g_6a2520 = 0;
     sv_ResetSelectionState();
     sv_ClearObjectSelection();
-    x = *(int*) &d3_CurrentContextIndex;
+    x = *&d3_CurrentContextIndex;
     *(int*) VISIT_MSG = 0;
-    *(u16*) (o + 0x29) = (u16) p2;
+    *(u16*) (o + 0x29) = p2;
     *(int*) &saved.pos[0] = *(int*) &d3_SavedCameraPos;
     *(int*) &saved.pos[1] = *(int*) &d3_SavedCameraPosY;
     *(int*) &saved.pos[2] = *(int*) &d3_SavedCameraPosZ;
@@ -129,12 +129,12 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
         sb_PlayVoice(g_7747c8, "FremdesGeschaeftBetreten_s", 1, 0x3f, 0x7f, 0, 0);
     strcpy(ch_StepSampleName, "normal_s");
 
-    gm_QueryEntities(*(int*) (o + 0x5d), 1, 0, (int) *(u16*) (o + 0x29));
+    gm_QueryEntities(*(int*) (o + 0x5d), 1, 0, *(u16*) (o + 0x29));
     sb_LoadBuildingVoiceBanks(o);
 
     do {
         g_774658 = g_774650 + 1;
-        msg = (char*) gm_QueryEntities(*(int*) (o + 0x5d), 1, 0, (int) *(u16*) (o + 0x29));
+        msg = (char*) gm_QueryEntities(*(int*) (o + 0x5d), 1, 0, *(u16*) (o + 0x29));
         if (msg != 0) {
             c = ((u8*) &init_SceneContextIndices)[*(u16*) msg];
             if (c != 0xfe) {
@@ -143,29 +143,29 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
                     d2_SuppressOverlay = 1;
                     main_RunFrameLoop((void*) 0, 0x603c7);
                     main_RunFrameLoop((void*) 0, 0x603c7);
-                    init_LoadObjektScene((int) *(u16*) msg);
+                    init_LoadObjektScene(*(u16*) msg);
                     d2_SuppressOverlay = 0;
                 }
-                if (*(int*) &d3_CurrentContextIndex != 0)
+                if (*&d3_CurrentContextIndex != 0)
                     d3_DeinitUniverse(3);
                 *(int*) &d2_VisitedBuilding = (int) o;
                 *(int*) &sv_SelectedBuilding = (int) msg;
-                *(int*) &evt_ActiveContextId = *(int*) (msg + 2);
+                *&evt_ActiveContextId = *(int*) (msg + 2);
                 g_67530c = *(int*) (o + 1);
                 g_675310 = *(int*) (msg + 2);
                 *(u16*) (o + 0x29) = *(u16*) msg;
-                d3_SelectSceneContext((int) (signed char) ((u8*) &init_SceneContextIndices)[*(u16*) msg], 0);
+                d3_SelectSceneContext((signed char) ((u8*) &init_SceneContextIndices)[*(u16*) msg], 0);
                 d3_InitUniverse(3);
-                d3_TraverseSceneObjects((void*) *(int*) &d3_ActiveScene, 0, 0xe0, (void*) d3_ClearAuxSlotState);
+                d3_TraverseSceneObjects((void*) *&d3_ActiveScene, 0, 0xe0, (void*) d3_ClearAuxSlotState);
                 ch_PreloadBuildingMotions(o);
                 t = *(int*) &d2_VisitedBuilding;
-                d3_UpdateBuildingView((char*) t, (int) *(u16*) (t + 0x29));
+                d3_UpdateBuildingView((char*) t, *(u16*) (t + 0x29));
                 d3_SetupInteriorScene((char*) *(int*) &d2_VisitedBuilding, (char*) *(int*) &sv_SelectedBuilding);
                 t = *(int*) &d3_ActiveCamera;
                 d3_SetNodePosition((void*) t, (char*) t + 0x5c);
                 t = *(int*) &d3_ActiveCamera;
                 d3_SetObjectRotation((void*) t, (char*) t + 0x90);
-                t = *(int*) &d3_ActiveScene;
+                t = *&d3_ActiveScene;
                 if (t != 0) {
                     i = *(int*) (t + 0x3c8);
                     if (i != 0) {
@@ -174,9 +174,9 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
                                 (t, 4, i + 0x214, 0);
                     }
                 }
-                r = *(int*) &evt_LastGfxScriptId;
+                r = *&evt_LastGfxScriptId;
                 if (*(u16*) (o + 0x27) != *(u16*) &gm_LocalPlayerSlot) {
-                    i = gm_GetBuildingTypeCategory((int) *(u8*) o);
+                    i = gm_GetBuildingTypeCategory(*(u8*) o);
                     if (i == 1 || i == 8) {
                         if (CompareVector3WithinTolerance((char*) *(void**) &d3_ActiveCamera + 0x114,
                                          (void*) &d3_ZeroVec4, 0.1f) == 0) {
@@ -342,7 +342,7 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
                     evt_WaitForScriptExit(*(int*) (msg + 0x100));
                 }
             }
-            t = *(int*) &d3_ActiveScene;
+            t = *&d3_ActiveScene;
             if (t != 0) {
                 i = *(int*) (t + 0x3c8);
                 if (i != 0) {
@@ -352,7 +352,7 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
                     }
                 }
             }
-            i = *(int*) &evt_LastGfxScriptId;
+            i = *&evt_LastGfxScriptId;
             if (i != -1)
                 evt_WaitForScriptExit(i);
             d3_CleanupBuildingScene(o);
@@ -366,10 +366,10 @@ int __cdecl gm_RunGebaeudeVisit(char* o, int p2)
 
     sv_ResetSelectionState();
     sv_ClearObjectSelection();
-    *(int*) &d2_SelectedPerson = 0;
+    *&d2_SelectedPerson = 0;
     d3snd_FreeObjectSoundBanks();
     d3_SelectSceneContext(x, 0);
-    *(int*) &evt_ActiveContextId = 0;
+    *&evt_ActiveContextId = 0;
     g_67530c = -1;
     g_675310 = -1;
     *(int*) &d2_VisitedBuilding = 0;

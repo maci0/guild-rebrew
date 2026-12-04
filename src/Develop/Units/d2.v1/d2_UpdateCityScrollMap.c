@@ -122,14 +122,14 @@ void __cdecl d2_UpdateCityScrollMap(int* state)
 		}
 		e = *(char**) (obj + 0x34);
 		d3_TransformPoint(e, e + 0x4c, pos);
-		x = (float) (((double) pos[0] - *(float*) t) / *(float*) (t + 0x10)
+		x = (((double) pos[0] - *(float*) t) / *(float*) (t + 0x10)
 		    - *(int*) (view + 0x20) * 0.5);
 		x = x * g_6ab3e0;
-		y = (float) (((double) pos[2] - *(float*) (t + 8)) / *(float*) (t + 0x18)
+		y = (((double) pos[2] - *(float*) (t + 8)) / *(float*) (t + 0x18)
 		    - *(int*) (view + 0x20) * 0.5);
 		y = y * g_6ab3e0;
-		q = (float) ((double) fabs(x) / (g_778d24 * 0.5f));
-		qy = (float) ((double) fabs(y) / (g_778d20 * 0.5f));
+		q = (fabs(x) / (g_778d24 * 0.5f));
+		qy = (fabs(y) / (g_778d20 * 0.5f));
 		if (x < 0) {
 			x = x - q * 51.0f;
 		} else {
@@ -140,8 +140,8 @@ void __cdecl d2_UpdateCityScrollMap(int* state)
 		} else {
 			y = qy * 51.0f + y;
 		}
-		sy = (int) ((float) (g_778d20 / 2) + (float) oy + y);
-		sx = (int) ((float) (g_778d24 / 2) + (float) ox + x);
+		sy = ((float) (g_778d20 / 2) + (float) oy + y);
+		sx = ((float) (g_778d24 / 2) + (float) ox + x);
 		if (*slot == -1) {
 			e = *(char**) (obj + 0x34);
 			if (*(int*) (e + 0x218) == 1 && *(int*) (obj + 0x124) == 0) {

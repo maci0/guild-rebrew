@@ -61,14 +61,14 @@ int __cdecl ai_StartBuergermeisterRathaus(int a1, char* e, char* q, Blk24* o1, B
 	rec = (char*) gm_QueryEntities(*(int*) (q + 0x5d), 2, 6, 0, 0x115);
 	val = gm_SumQueryEntryValues(*(int*) (rec + 0x14), gm_ActiveTownIndex);
 	if (!(*(unsigned char*) (q + 0x5a) & 4)) {
-		if (*(char*) (q + 0x5c) < gm_RandomMod(0x40) + 0x25) {
+		if (q[0x5c] < gm_RandomMod(0x40) + 0x25) {
 			b1.kind = 4;
 			b1.a = *(int*) (q + 1);
 			b1.b = 1;
-			if (*(char*) (q + 0x5c) < 0x21) {
+			if (q[0x5c] < 0x21) {
 				b1.d = 50;
 			} else {
-				b1.d = *(char*) (q + 0x5c) < 0x42 ? 30 : 10;
+				b1.d = q[0x5c] < 0x42 ? 30 : 10;
 			}
 			b2.kind = 1;
 			b2.a = *(int*) (rec + 2);

@@ -83,12 +83,12 @@ void __cdecl ai_ScheduleLevelTraining(void)
 		if (!*slot) {
 			if (*(unsigned short*) (rec - 2) != 0xffff && rec[6]
 			 && rec[0] < 10 && rec[0] != 6 && rec[0] != 7) {
-				e0 = (unsigned char*) gm_LookupEntityRecordById(*(unsigned int*) (rec + 0x5a));
+				e0 = gm_LookupEntityRecordById(*(unsigned int*) (rec + 0x5a));
 				v29 = (e0[2] == 6 || e0[2] == 7);
 				candidateCount = 0;
 				ap = (int*) (rec + 0x66);
 				for (i = 5; i != 0; i--, ap++) {
-					e1 = (unsigned char*) gm_LookupEntityRecordById(*ap);
+					e1 = gm_LookupEntityRecordById(*ap);
 
 					if (!e1) {
 						continue;
@@ -110,10 +110,10 @@ void __cdecl ai_ScheduleLevelTraining(void)
 					rec -= 2;
 					v6 = gm_MapEntityStatRange(rec[0x164]);
 					v28 = gm_CalcPersonWealth(*(unsigned short*) rec);
-					v29 = (int) ((float) v28 * g_664150);
+					v29 = ((float) v28 * g_664150);
 					v8 = gm_MapEntityStatRange(e0[0x164]);
 					v28 = gm_CalcPersonWealth(*(unsigned short*) e0);
-					v7 = (int) ((float) v28 * g_664150);
+					v7 = ((float) v28 * g_664150);
 					if (v6 && !v8) {
 						chosen = rec;
 						stat = v29;

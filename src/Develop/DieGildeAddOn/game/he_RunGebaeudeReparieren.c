@@ -37,8 +37,8 @@ void __cdecl he_RunGebaeudeReparieren(int a)
 			he_FreeAction((void*) a);
 			return;
 		}
-		t = gm_GetElapsedMinutes((void*) (a + 0x60), (void*) &gm_GameTime);
-		t = (int) ((double) t * 0.1 + 0.5);
+		t = gm_GetElapsedMinutes((void*) (a + 0x60), &gm_GameTime);
+		t = ((double) t * 0.1 + 0.5);
 		*(int*) (a + 0xb0) -= t;
 		gm_AdjustGebaeudeCondition(r, t);
 		if (*(int*) (a + 0xb0) > 0) {
@@ -49,13 +49,13 @@ void __cdecl he_RunGebaeudeReparieren(int a)
 		}
 		id = 0x5f6;
 		q = gm_FindBuildingOwner(r);
-		if (q != 0 && *(char*) (q + 2) == 1 && (*(unsigned char*) (q + 0x1b4) & 1)) {
+		if (q != 0 && q[2] == 1 && (*(unsigned char*) (q + 0x1b4) & 1)) {
 			id = 0x60b;
 		}
 		io_FormatTextBuffer(buf, 0x17cb, (int) (unsigned char) r[0] * 0xe + 0x48e);
 		if (*(unsigned short*) (a + 8) != 0xffff) {
 			ofs = *(unsigned short*) (a + 8) * 0x21c;
-			if (*(char*) (gm_EntitySlotTable + ofs + 2) == 6 || *(char*) (gm_EntitySlotTable + ofs + 2) == 7) {
+			if (*(gm_EntitySlotTable + ofs + 2) == 6 || *(gm_EntitySlotTable + ofs + 2) == 7) {
 				he_MessageBoxQuickjump(*(int*) (gm_EntitySlotTable + ofs + 4), -1, buf, 0, id, *(int*) (r + 1), -1, 0, "_NACHRICHTEN_HS_68");
 			}
 		}

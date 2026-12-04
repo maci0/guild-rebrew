@@ -108,10 +108,10 @@ void __cdecl gm_ResolveDuelHit(int ctx)
             sb_PlayVoice((char*) 0, (char*) ADDR_68BDE4, 1, 0x3f, 0x7f, 0, 0);
         }
     }
-    if (!*(char*) ((char*) v4 + 8)) {
+    if (!*((char*) v4 + 8)) {
         return;
     }
-    if (!*(char*) (v3 + 8)) {
+    if (!v3[8]) {
         return;
     }
     if (!v5) {
@@ -153,7 +153,7 @@ draw:
                          animations[cut_RandMod(2)], 1, 1.4f);
         }
         if (*v7 == 0x16e) {
-            *(char*) ((char*) v4 + 8) = 4;
+            *((char*) v4 + 8) = 4;
             io_FormatTextBuffer(message, 0x1188, *(unsigned int*) (v9 + 0x54), *v4);
             d2_ShowStatusBanner(message);
             return;

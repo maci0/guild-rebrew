@@ -91,7 +91,7 @@ void __cdecl d2_UpdateTutorialArrow(int a0)
 			if ((float) *(unsigned int*) (o + 0x5c) + *(float*) (frame + 0x24) > (float) gm_GameTicks) {
 				float point[2];
 				float f;
-				f = (float) ((double) (unsigned int) (gm_GameTicks - *(unsigned int*) (o + 0x5c)) / *(float*) (frame + 0x24));
+				f = ((double) (gm_GameTicks - *(unsigned int*) (o + 0x5c)) / *(float*) (frame + 0x24));
 				d2_EvalCubicBezier2D((float*) frame, (float*) (frame + 8), (float*) (frame + 0x10), (float*) (frame + 0x18), f, point);
 				d2_PositionControl((short) point[0], (short) point[1], *(int*) (o + 0x60));
 				return;

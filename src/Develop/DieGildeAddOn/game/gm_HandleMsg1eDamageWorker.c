@@ -53,7 +53,7 @@ int __cdecl gm_HandleMsg1eDamageWorker(int* request)
 		if (m >= 6)
 			break;
 		rec = ((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[i]);
-		if (*(unsigned char*)&((ENTITY_RECORD_VIEW*)rec)->entity_type != 0xffff && *(char**) (rec + 0x16c) == chosen
+		if (*&((ENTITY_RECORD_VIEW*)rec)->entity_type != 0xffff && *(char**) (rec + 0x16c) == chosen
 		    && (*(char*)&((ENTITY_RECORD_VIEW*)rec)->active) != 0)
 			ents[m++] = rec;
 	}
@@ -71,7 +71,7 @@ int __cdecl gm_HandleMsg1eDamageWorker(int* request)
 		    (sel[9] != 0 ? 0x230 : 0x20d) + *(unsigned char*) (sel + 0x165),
 		    *(unsigned short*) sel, *(unsigned short*) sel);
 		he_PostEntityMessage(*(int*) (e + 2), *(int*) (e + 2), buf, strlen(buf) > 0x100, 0x603, 0);
-		gm_ApplyEntityHealthDelta(*(unsigned short*) sel, (int) -(*(float*) (sel + 0x1c) + 1.0f));
+		gm_ApplyEntityHealthDelta(*(unsigned short*) sel, -(*(float*) (sel + 0x1c) + 1.0f));
 	}
 	return 0;
 }

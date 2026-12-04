@@ -167,18 +167,18 @@ void __cdecl d2_ShowGameOptions(void)
     } while (main_RunFrameLoop((void *)d2_ShowGameOptions,v16));
     if (v1) {
       *(unsigned int *)ADDR_7766A8 = d2_GetControlValue(v4);
-      *(unsigned char *)ADDR_7766AC = (unsigned char)d2_GetControlValue(v7);
+      *(unsigned char *)ADDR_7766AC = d2_GetControlValue(v7);
       *(unsigned int *)ADDR_7766B0 = d2_GetControlValue(v5);
       *(int *)ADDR_7766B4 = d2_GetControlValue(v6);
       *(unsigned char *)ADDR_7766B8 = 0;
-      *(unsigned char *)ADDR_7766BA = (unsigned char)d2_GetControlValue(v9);
-      *(unsigned char *)ADDR_7766BB = (unsigned char)d2_GetControlValue(v10);
-      *(unsigned char *)ADDR_776709 = (unsigned char)d2_GetControlValue(v12);
-      *(unsigned char *)ADDR_77670B = (unsigned char)d2_GetControlValue(v13);
-      *(unsigned char *)ADDR_77670C = (unsigned char)d2_GetControlValue(v14);
+      *(unsigned char *)ADDR_7766BA = d2_GetControlValue(v9);
+      *(unsigned char *)ADDR_7766BB = d2_GetControlValue(v10);
+      *(unsigned char *)ADDR_776709 = d2_GetControlValue(v12);
+      *(unsigned char *)ADDR_77670B = d2_GetControlValue(v13);
+      *(unsigned char *)ADDR_77670C = d2_GetControlValue(v14);
       v16 = d2_GetControlValue(v11);
       if (v16 != (*(unsigned int *)ADDR_776708 & 0xff)) {
-        *(unsigned char *)ADDR_776708 = (unsigned char)d2_GetControlValue(v11);
+        *(unsigned char *)ADDR_776708 = d2_GetControlValue(v11);
         d2_SetFormVisibility(v3,0);
         if (*(unsigned char *)ADDR_774964) {
           d2_DestroyAllHudPanels();

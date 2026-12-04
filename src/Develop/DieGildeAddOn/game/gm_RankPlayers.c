@@ -61,7 +61,7 @@ void __cdecl gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)
 			break;
 		}
 		if (*p == 6 || *p == 7 || *p == 5) {
-			q->id = (unsigned short) i;
+			q->id = i;
 			n++;
 			q++;
 		}
@@ -83,7 +83,7 @@ void __cdecl gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)
 		r->v18 = (float) sum * 0.0007936508f;
 		r->vc = (float) *(unsigned char*) (off + ADDR_7F4CAD) * 0.11111111f;
 		amt_GetRoleTemplate(*(unsigned char*) (off + ADDR_7F4E06), tmp);
-		statValue = (float) (tmp[2] & 0xff);
+		statValue = (tmp[2] & 0xff);
 		amt_GetRoleTemplate(*(unsigned char*) (r->id * 0x21c + ADDR_7F4E09), tmp);
 		r->v10 = ((float) (tmp[2] & 0xff) + statValue) * 0.07692308f;
 		fsum = 0.0f;
@@ -122,7 +122,7 @@ void __cdecl gm_RankPlayers(int* pn, PLAYER_RANK_ROW* rows)
 		fsum *= 0.15f;
 		fsum += r->ratio * 0.3f;
 		r->comb = fsum + r->v18 * 0.25f;
-		r->points = (int) (fpts * r->comb);
+		r->points = (fpts * r->comb);
 		sprintf(buf, "player %i: sum:%f points:%i verm\xf6gen:%i vermoegen_trend:%f ansehen:%f talente:%f amt:%f",
 		        i, (double) r->comb, r->points, r->count, (double) r->ratio,
 		        (double) r->v14, (double) r->v18, (double) r->v10);

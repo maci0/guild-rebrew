@@ -35,7 +35,7 @@ int __cdecl gm_ApplyZunftUprising(char* e, int* msg)
 		return 0;
 	}
 	f = gm_GetEntitySkill(e, 4);
-	amount = (int) (((gm_RandomFloat01() + 1.0f) * f * 15.0f + 5.0) * 2.55f);
+	amount = (((gm_RandomFloat01() + 1.0f) * f * 15.0f + 5.0) * 2.55f);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) (e + 4), (*(char*)&gm_ActiveTownIndex), msg[2]);
 	for (i = 0, cnt = 0; i < 0x300; i++) {
 		if (((ENTITY_RECORD_VIEW*)((char*)g_slot_table))[i].entity_index != 0xffff && (*(char**)&((ENTITY_RECORD_VIEW*)((char*)g_slot_table))[i].ptr_16c) == h && *(unsigned short*) (h + 0x27) != i) {

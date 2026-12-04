@@ -27,7 +27,7 @@ void __cdecl d3_SetObjectAnimationActive(char* obj, char* name, unsigned char bi
 	n = 3;
 	do {
 		if (*(char**) (rec - 0xc) != 0 && strcmp(name, *(char**) (rec - 0xc)) == 0) {
-			*rec = (char) ((*rec & ~2) | ((bit & 1) << 1));
+			*rec = ((*rec & ~2) | ((bit & 1) << 1));
 		}
 		rec += 0x7c;
 		n--;

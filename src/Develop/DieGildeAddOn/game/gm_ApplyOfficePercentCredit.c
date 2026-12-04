@@ -25,7 +25,7 @@ int __cdecl gm_ApplyOfficePercentCredit(void* request)
 	if (entity == 0) {
 		return 1;
 	}
-	if (*(char*) ((char*) entity + 0x166) == 0 && *(char*) ((char*) entity + 0x169) == 0) {
+	if (*((char*) entity + 0x166) == 0 && *((char*) entity + 0x169) == 0) {
 		return 0x400;
 	}
 	if (gm_HasActiveSpecialObject(entity, 0x290) != 0) {
@@ -33,11 +33,11 @@ int __cdecl gm_ApplyOfficePercentCredit(void* request)
 	}
 	v = gm_RandomMod(4);
 	d = (double) v + 1.0;
-	amount = (int) (((double) gm_CalcPersonWealth(*(unsigned short*) entity) * d) *
+	amount = (((double) gm_CalcPersonWealth(*(unsigned short*) entity) * d) *
 	    0.01);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, amount);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) request, (*(char*)&gm_ActiveTownIndex), amount);
 	he_PostEntityMessage(*(int*) ((char*) entity + 4), *(int*) ((char*) entity + 4), buf,
-	    (unsigned) strlen(buf) > 0x100, 0x603, 0);
+	    strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }

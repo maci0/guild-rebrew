@@ -142,7 +142,7 @@ void __cdecl he_RunRaubzug(char* actionRecord)
 		if (rec1 == 0) {
 			goto label_1bc;
 		}
-		row = (int) ((int)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned short) *(unsigned short*) (rec1 + 0x27)]);
+		row = ((int)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (rec1 + 0x27)]);
 		req[0] = rec1;
 		req[1] = 0x451c4000;
 		req[2] = (int) actionRecord;
@@ -150,7 +150,7 @@ void __cdecl he_RunRaubzug(char* actionRecord)
 		if (he_DetectNearbyPatrolAction(req) != 0) {
 			h = req[3];
 			*(int*) (actionRecord + 0xb4) = gm_TryRecordCrime(0x17, 1,
-			    *(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned short) *(unsigned short*) (actionRecord + 8)] + 4),
+			    *(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (actionRecord + 8)] + 4),
 			    *(int*) (row + 4), *(int*) (rec1 + 1));
 			*(int*) (actionRecord + 0xb8) = *(int*) (h + 4);
 			*(int*) (actionRecord + 0xbc) = *(int*) (h + 0xb0);
@@ -211,8 +211,8 @@ label_1bc:
 		}
 		rec1 = (int) gm_StartFilteredEntitySearch(1, 1, *(int*) (actionRecord + 0xac));
 		if (rec1 != 0) {
-			val = (int) gm_LookupEntityRecordById(*(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned short) *(unsigned short*) (actionRecord + 8)] + 4));
-			row = (int) ((int)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned short) *(unsigned short*) (q + 8)]);
+			val = (int) gm_LookupEntityRecordById(*(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (actionRecord + 8)] + 4));
+			row = ((int)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (q + 8)]);
 			if (row != 0 && val != 0) {
 				ent = gm_ConvertUnitsToAmount(gm_RandomMod(200) + 0x226, gm_ActiveTownIndex);
 				io_FormatTextBuffer(buf, 0x19ea, rec1, ent, *(unsigned short*) row);
@@ -251,12 +251,12 @@ label_1bc:
 		return;
 	case 5:
 		rec1 = (int) gm_StartFilteredEntitySearch(1, 1, *(int*) (actionRecord + 0xac));
-		ent = (int) gm_LookupEntityRecordById(*(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned short) *(unsigned short*) (actionRecord + 8)] + 4));
+		ent = (int) gm_LookupEntityRecordById(*(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (actionRecord + 8)] + 4));
 		if (rec1 == 0 || ent == 0) {
 			*(int*) (actionRecord + 0x70) = 0xfffffffe;
 			return;
 		}
-		row = (int) ((int)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned short) *(unsigned short*) (rec1 + 0x27)]);
+		row = ((int)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (rec1 + 0x27)]);
 		h = (int) gm_StartFilteredEntitySearch(1, 1, *(int*) (actionRecord + 0xb0));
 		if (h != 0) {
 			q = (int) gm_SetupEntityQuery((char*) h);
@@ -277,7 +277,7 @@ label_1bc:
 			} while (cnt != 0);
 			val = 1;
 			gm_TryRecordCrime(0x17, 1,
-			    *(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned short) *(unsigned short*) (actionRecord + 8)] + 4),
+			    *(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (actionRecord + 8)] + 4),
 			    *(int*) (row + 4), *(int*) (h + 1));
 		} else {
 			val = 0;
@@ -290,7 +290,7 @@ label_1bc:
 		rec1 = (int) gm_StartFilteredEntitySearch(1, 1, *(int*) (actionRecord + 0xac));
 		h = (int) gm_QueryEntities(*(int*) (rec1 + 0x5d), 2, 6, 0, 0x2a);
 		gm_EvalEntityInventoryValue((char*) rec1, req);
-		val = (int) (*(int*) req * 0.35);
+		val = (*req * 0.35);
 		io_FormatTextBuffer(str, 0x68bea4, val);
 		strcat(msg, str);
 		cm_RequestMoveCredits(*(int*) (ent + 4), *(int*) (row + 4), gm_ActiveTownIndex, val);
@@ -303,14 +303,14 @@ label_1bc:
 				while (q != 0) {
 					if (gm_RandomMod(100) > 0x32) {
 						cnt = gm_GetMsgField(h, (int*) q);
-						cnt = (int) ((double) cnt * ((double) count * 0.1));
+						cnt = ((double) cnt * ((double) count * 0.1));
 						if (cnt <= 0) {
 							cnt = 1;
 						}
 						sprintf(str, s_68be9c, cnt, *(int*) (*(unsigned short*) q * 8 + 0x14a79c0));
 						strcat(msg, str);
 						cm_SendSellObjekt(*(int*) (i + 2), *(int*) (h + 2), *(unsigned short*) q, cnt, gm_ActiveTownIndex, 0);
-						val = (int) ((double) gm_GetSeasonPrice(*(unsigned short*) q, gm_ActiveTownIndex) * cnt + val);
+						val = ((double) gm_GetSeasonPrice(*(unsigned short*) q, gm_ActiveTownIndex) * cnt + val);
 					}
 					q = (int) gm_NextEntityQueryMatch();
 				}

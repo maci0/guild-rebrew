@@ -93,7 +93,7 @@ Tex* __cdecl d3_LoadOrReuseTexture(char* name, Col c, unsigned int flags, unsign
 		while (index < d3_TextureBankCount) {
 			if (p->refs > 0) {
 				if (strcmp(name, p->name) == 0
-				    && *(unsigned int*) &p->id == *(unsigned int*) &c
+				    && *&p->id == *(unsigned int*) &c
 				    && p->b0 == c22
 				    && p->b4 == c26
 				    && p->field56 == c24
@@ -138,9 +138,9 @@ Tex* __cdecl d3_LoadOrReuseTexture(char* name, Col c, unsigned int flags, unsign
 				if (found->b1) {
 					t->idx44 = found->idx44;
 				} else {
-					t->idx44 = (int) (found - (Tex*) d3_TextureBank);
+					t->idx44 = (found - (Tex*) d3_TextureBank);
 				}
-				*(unsigned int*) &t->id = *(unsigned int*) &c;
+				*&t->id = *(unsigned int*) &c;
 				t->pattern6c = ((unsigned int) (c.b) << 8 | c.b) << 8 | c.b;
 				t->b0 = c22;
 				t->b4 = c26;
@@ -192,10 +192,10 @@ Tex* __cdecl d3_LoadOrReuseTexture(char* name, Col c, unsigned int flags, unsign
 			rep stosb
 		}
 		strncpy(t->name, name, 0x3f);
-		t->field64 = (int) width;
+		t->field64 = width;
 		t->field68 = height;
 		t->idx44 = (int) (width * height - 1) | (int) (width - 1);
-		*(unsigned int*) &t->id = *(unsigned int*) &c;
+		*&t->id = *(unsigned int*) &c;
 		t->pattern6c = ((unsigned int) (c.b) << 8 | c.b) << 8 | c.b;
 		t->b4 = c26;
 		t->b0 = c22;

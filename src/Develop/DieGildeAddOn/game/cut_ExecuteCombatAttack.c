@@ -98,17 +98,17 @@ unsigned int __cdecl cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int
 	roll = (unsigned short) gm_RandomMod(0xff);
 	actorArg = *(unsigned char*) (actor + 0x83);
 	v9 = *(int*) (actor + 0x16c);
-	v8 = (int) (*((unsigned char*) p + 4) * 0.01 * (int) actorArg);
+	v8 = (*((unsigned char*) p + 4) * 0.01 * (int) actorArg);
 	if ((int) roll <= 0xff - v8) {
 		hit = 0;
 		ev.amount = 0;
 	} else {
 		hit = 1;
-		ev.amount = (int) ((unsigned int) (cut_RandMod(*((unsigned char*) p + 6) - *((unsigned char*) p + 5))
+		ev.amount = ((unsigned int) (cut_RandMod(*((unsigned char*) p + 6) - *((unsigned char*) p + 5))
 		    + *((unsigned char*) p + 5)) * *(float*) (targetEnt + 0x1c) * 0.01);
 	}
 	if (v9 != 0 && gm_HasActiveSpecialObject(v9, 0x2b9))
-		ev.amount = (int) (ev.amount * g_664144);
+		ev.amount = (ev.amount * g_664144);
 	ev.done = 1;
 	ev.hit = hit;
 	if (*(int*) (cut_ActivePlayerEntity + 4) == g_68b79c && p[0x16] == 0) {

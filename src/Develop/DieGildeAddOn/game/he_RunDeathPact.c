@@ -112,7 +112,7 @@ void __cdecl he_RunDeathPact(char* event)
 found_one:
 				ref = gm_CalcScaledWealthValue((char*) ((found & 0xffff) * 0x21c + (unsigned long)&gm_EntitySlotTable));
 				k = gm_AmountToUnits(gm_CalcPersonWealth(found), gm_ActiveTownIndex);
-				*(unsigned short*) (event + 0xc8 + *(int*) (event + 0xb0) * 2) = (unsigned short) found;
+				*(unsigned short*) (event + 0xc8 + *(int*) (event + 0xb0) * 2) = found;
 				if (k > ref &&
 				    (*(unsigned char*) ((found & 0xffff) * 0x21c + ADDR_7F4E6C) & 1) == 0) {
 					if (*(unsigned char*) ((found & 0xffff) * 0x21c + (unsigned long)&gm_SlotTableKindView) == 6 ||

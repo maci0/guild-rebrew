@@ -37,8 +37,7 @@ void __cdecl d3_ExpandIndexedSurface16(unsigned int* destination,
         output = (unsigned short*) (destination[9] + destination[4] * row);
         for (column = 0; column < source[3]; column++) {
             color = palette + 4 * input[column];
-            output[column] = (unsigned short)
-                ((((unsigned int) color[1] >> ((8 - gb) & 31)) << gs)
+            output[column] = ((((unsigned int) color[1] >> ((8 - gb) & 31)) << gs)
                 | (((unsigned int) color[2] >> ((8 - bb) & 31)) << bs)
                 | (((unsigned int) color[0] >> ((8 - rb) & 31)) << rs));
         }
@@ -78,8 +77,7 @@ void __cdecl d3_ConvertSurface24To16(unsigned int* destination,
         output = (unsigned short*) (destination[9] + destination[4] * row);
         for (column = 0; column < source[3]; column++) {
             color = input + 3 * column;
-            output[column] = (unsigned short)
-                ((((unsigned int) color[0] >> ((8 - rb) & 31)) << rs)
+            output[column] = ((((unsigned int) color[0] >> ((8 - rb) & 31)) << rs)
                 | (((unsigned int) color[2] >> ((8 - bb) & 31)) << bs)
                 | (((unsigned int) color[1] >> ((8 - gb) & 31)) << gs));
         }

@@ -123,10 +123,10 @@ void __cdecl evt_BindScriptCallArguments(EvtContext* ip, EvtFunction* fn)
             *(int*) sym->data = args[k];
             break;
         case 2:
-            *sym->data = (char) args[k];
+            *sym->data = args[k];
             break;
 		case 7:
-			*(float*) sym->data = (float) args[k];
+			*(float*) sym->data = args[k];
 			break;
 		case 6:
 			strcpy(sym->data, storage[k]);

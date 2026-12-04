@@ -65,7 +65,7 @@ int __cdecl d2_RunWerbungDialog(unsigned short* target)
 	int r;
 	int h;
 
-	cost = gm_CalcWerbungSteps(*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, *(int*) (target + 2));
+	cost = gm_CalcWerbungSteps(*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, *(int*) (target + 2));
 	dlg = d2_LoadForm(0, 0, WERBUNG_FORM);
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
@@ -80,9 +80,9 @@ int __cdecl d2_RunWerbungDialog(unsigned short* target)
 			if (d2_DialogButtonAction == WERBUNG_ACCEPT) {
 				memset(&pkt, 0, sizeof(pkt));
 				pkt.type = 0x41;
-				pkt.x8 = *(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+				pkt.x8 = *&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 				pkt.xc = pkt.x8;
-				pkt.name = (*(pos14_7f4c00*)&gm_GameTime);
+				pkt.name = (*&gm_GameTime);
 				pkt.x36 = 2;
 				pkt.x5c = *(int*) (target + 2);
 				pkt.x58 = pkt.x8;

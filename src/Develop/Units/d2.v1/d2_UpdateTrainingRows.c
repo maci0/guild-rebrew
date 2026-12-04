@@ -146,7 +146,7 @@ unsigned int __cdecl d2_UpdateTrainingRows(unsigned int dialog, unsigned int for
 		d2_TrainingRows[i].entity = *list;
 		h = d2_AddElementToWindow(0, i * 0x78, 0x74c, d2_CurrentWindowId);
 		d2_TrainingRows[i].row_element = h;
-		*(int*)&((D2_CONTROL_TL*)d2_Controls)[h].value_05c = 1;
+		*&((D2_CONTROL_TL*)d2_Controls)[h].value_05c = 1;
 		d2_TrainingRows[i].portrait_element = d2_AddElementToWindow(0x10, i * 0x78 + 5,
 			*(int*) (d2_TrainingRows[i].entity + 0x18c), d2_CurrentWindowId);
 		h = d2_CreateChildWindow(0x40, i * 0x78, 0xb4, 0x50, 0x10, d2_CurrentWindowId);

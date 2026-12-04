@@ -64,15 +64,15 @@ unsigned int __cdecl ch_UpdateWalkOnPath(int a0, int a1)
         if (!*(int *)(character + 0x70))
             goto Lafter;
     if (*(int *)(character + 4) & 8)
-        v13 = *(float *) &g_66293c;
+        v13 = *&g_66293c;
     else if (*(int *)(character + 4) & 0x10)
-        v13 = *(float *) &g_66293c;
+        v13 = *&g_66293c;
     else
-        v13 = *(float *) &g_662938;
+        v13 = *&g_662938;
     if (*(int *)(*(int *)(character + 0x88) + 0xac))
-        v13 = (float)(v13 * *(double *) &dbl_3_0);
-    v14 = *(float *) &g_662914 / *(float *)(v5 + 0x10);
-    ct = *(float *) &g_662918;
+        v13 = (v13 * *&dbl_3_0);
+    v14 = *&g_662914 / *(float *)(v5 + 0x10);
+    ct = *&g_662918;
     if (ct < v14)
         v14 = v13;
     *(float *)(*(int *)(character + 0x70) + 0x5c) = v14 + v13;
@@ -88,7 +88,7 @@ unsigned int __cdecl ch_UpdateWalkOnPath(int a0, int a1)
     v13 = *(float *)(v8 + 0x4c) - *(float *)(eventEntry + 0x124);
     v14 = *(float *)(v8 + 0x50) - *(float *)(eventEntry + 0x128);
     v15 = *(float *)(v8 + 0x54) - *(float *)(eventEntry + 0x12c);
-    v13 = (float)sqrt(v13 * v13 + v14 * v14 + v15 * v15);
+    v13 = sqrt(v13 * v13 + v14 * v14 + v15 * v15);
     *(float *)(eventEntry + 0x10c) = v13;
     } else if (v8 == -1) {
         if (*(int *)(character + 0x70))
@@ -121,7 +121,7 @@ Lafter:
     ++*(int *)(eventEntry + 0xf8);
     if (*(unsigned char *)(character + 0x8e) > 0) {
         if (--*(unsigned char *)(character + 0x8e) == 0)
-            memset((void *)(character + 0x90), 0, 0x80);
+            memset((character + 0x90), 0, 0x80);
     }
     v9 = *(int *)(eventEntry + 0xf8);
     if (v9 >= *(int *)(eventEntry + 0xf0)) {
@@ -148,7 +148,7 @@ Lafter:
                 v14 = *(float *)(v5 + 0x50) - *(float *)(eventEntry + 0x128);
                 v15 = *(float *)(v5 + 0x54) - *(float *)(eventEntry + 0x12c);
                 *(int *)(eventEntry + 0x108) = 0xbf800000;
-                v13 = (float)sqrt(v13 * v13 + v14 * v14 + v15 * v15);
+                v13 = sqrt(v13 * v13 + v14 * v14 + v15 * v15);
                 *(float *)(eventEntry + 0x10c) = v13;
                 *(int *)(*(int *)(character + 0x70) + 0x5c) = 0x40a00000;
                 *(unsigned char *)(*(int *)(character + 0x70) + 0x74) =
@@ -160,7 +160,7 @@ Lafter:
                 ++*(unsigned char *)(eventEntry + 0x158);
                 return 0;
             }
-            d3_SetNodePosition(*(int *)(character + 0x34), (void *)(eventEntry + 0x144));
+            d3_SetNodePosition(*(int *)(character + 0x34), (eventEntry + 0x144));
             ch_PlaceOnGround(character, 1);
         }
         ch_FinishAni(character);
@@ -183,25 +183,25 @@ Lafter:
     v13 = *(float *)(v8 + 0x4c) - *v2;
     v14 = *(float *)(v8 + 0x50) - *(float *)(eventEntry + 0x128);
     v15 = *(float *)(v8 + 0x54) - *(float *)(eventEntry + 0x12c);
-    v13 = (float)sqrt(v13 * v13 + v14 * v14 + v15 * v15);
+    v13 = sqrt(v13 * v13 + v14 * v14 + v15 * v15);
     *(float *)(eventEntry + 0x10c) = v13;
     if (*(int *)(character + 0x70)) {
         if (*(int *)(eventEntry + 0xf8) >= *(int *)(eventEntry + 0xf0) - 1 &&
             *(int *)(eventEntry + 0xf0) > 1) {
             if (*(int *)(character + 4) & 8)
-                v13 = *(float *) &g_66292c;
+                v13 = *&g_66292c;
             else if (*(int *)(character + 4) & 0x10)
                 v13 = *(float *) &g_662928;
             else
-                v13 = *(float *) &g_662924;
+                v13 = *&g_662924;
         } else if (*(int *)(character + 4) & 8)
-            v13 = *(float *) &g_662920;
+            v13 = *&g_662920;
         else if (*(int *)(character + 4) & 0x10)
-            v13 = *(float *) &g_66291c;
+            v13 = *&g_66291c;
         else
-            v13 = *(float *) &g_662938;
+            v13 = *&g_662938;
         if (*(int *)(*(int *)(character + 0x88) + 0xac))
-            v13 = (float)(v13 * *(double *) &dbl_3_0);
+            v13 = (v13 * *&dbl_3_0);
         *(int *)(*(int *)(character + 0x70) + 0x4c) = *(int *)v2;
         *(int *)(*(int *)(character + 0x70) + 0x50) = *(int *)(eventEntry + 0x128);
         *(int *)(*(int *)(character + 0x70) + 0x54) = *(int *)(eventEntry + 0x12c);

@@ -48,18 +48,18 @@ void __cdecl he_RunKredit(int loanEvent)
 			if (obj) {
 			n = gm_LookupEntityRecordById(*(int*) (loanEvent + 0xb0));
 			slot = (char*) &gm_EntitySlotTable +
-			       (unsigned short) *(unsigned short*) (obj + 0x27) * 0x21c;
+			       *(unsigned short*) (obj + 0x27) * 0x21c;
 			if (!n) {
 				io_FormatTextBuffer(buf, 0x18e7, *(int*) (loanEvent + 0xb4));
 				he_PostEntityMessage(*(int*) (slot + 4), -1, buf, 0, 0x5ff, 0);
 				*(int*) (loanEvent + 0x84) = cm_SendSetHE(-1, loanEvent);
 				return;
 			}
-			f = (float) (*(int*) (loanEvent + 0xb4) *
+			f = (*(int*) (loanEvent + 0xb4) *
 			             (*(int*) (loanEvent + 0xc0) * dbl_0_01));
 			time = gm_AccumulateTyped2(n);
 			if ((float) time < f) {
-				time = (int) f;
+				time = f;
 				io_FormatTextBuffer(msg, 0x18e8, time);
 				n = gm_CollectPaymentOrLiquidate(*(int*) ((char*) obj + 1), n, time, msg);
 				*(int*) ((char*) obj + 0x55) += n;
@@ -69,8 +69,8 @@ void __cdecl he_RunKredit(int loanEvent)
 				}
 			} else {
 				cm_RequestTransferCurrencyNoKill(*(int*) ((char*) obj + 1), *(int*) (loanEvent + 0xb0),
-				           gm_ActiveTownIndex, (int) f);
-				*(int*) ((char*) obj + 0x55) = (int) (*(int*) ((char*) obj + 0x55) + f);
+				           gm_ActiveTownIndex, f);
+				*(int*) ((char*) obj + 0x55) = (*(int*) ((char*) obj + 0x55) + f);
 			}
 			} else {
 				sprintf(info, (char*) &g_6a6620, *(int*) (loanEvent + 0xac));
@@ -86,7 +86,7 @@ void __cdecl he_RunKredit(int loanEvent)
 		obj = gm_StartFilteredEntitySearch(1, 1, *(int*) (loanEvent + 0xac));
 		if (obj) {
 			slot = (char*) &gm_EntitySlotTable +
-			       (unsigned short) *(unsigned short*) (obj + 0x27) * 0x21c;
+			       *(unsigned short*) (obj + 0x27) * 0x21c;
 			n = gm_LookupEntityRecordById(*(int*) (loanEvent + 0xb0));
 			if (*(unsigned char*) (loanEvent + 0x78) & 2) {
 				time = gm_AccumulateTyped2(n);
@@ -113,7 +113,7 @@ void __cdecl he_RunKredit(int loanEvent)
 		if (obj) {
 			n = gm_LookupEntityRecordById(*(int*) (loanEvent + 0xb0));
 			slot = (char*) &gm_EntitySlotTable +
-			       (unsigned short) *(unsigned short*) (obj + 0x27) * 0x21c;
+			       *(unsigned short*) (obj + 0x27) * 0x21c;
 			if (!n) {
 				io_FormatTextBuffer(msg, 0x18e7, *(int*) (loanEvent + 0xb4));
 				he_PostEntityMessage(*(int*) (slot + 4), -1, msg, 0, 0x5ff, 0);

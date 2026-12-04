@@ -61,7 +61,7 @@ void __cdecl d2_RunTagesordnungDialog(int a0, int a1, int level)
 			otherEntity = (char*) gm_LookupEntityRecordById(*(int*) (rec + i * 0x18 + 0x14));
 			if (s != 0 && otherEntity != 0) {
 				found |= 1;
-				if (*(char*) (s + 9) == 0) {
+				if (s[9] == 0) {
 					v9 = *(unsigned char*) (rec + i * 0x18 + 8) + 0x253;
 				} else {
 					v9 = *(unsigned char*) (rec + i * 0x18 + 8) + 0x27b;
@@ -145,8 +145,8 @@ void __cdecl d2_RunTagesordnungDialog(int a0, int a1, int level)
 		io_AppendText((char*) (0x139d));
 	}
 	do {
-		if (*(int*) &io_RightButtonReleased != 0) {
-			*(int*) &d2_DialogCloseRequested = 1;
+		if (*&io_RightButtonReleased != 0) {
+			*&d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop((void*) d2_OpenTagesordnungDialog, 0x657c7) != 0);
 	d2_DestroyForm(dialog);

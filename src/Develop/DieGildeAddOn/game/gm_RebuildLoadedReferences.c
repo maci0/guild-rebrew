@@ -55,7 +55,7 @@ unsigned int __cdecl gm_RebuildLoadedReferences(void)
 		for (p = (char*) 0x773db4; (int) p < 0x773dd4; p += 4)
 			*(int*) p = gm_LookupEntityRecordById(*(int*) p);
 	}
-	p = (char*) gm_EntitySlotTable + 0x170;
+	p = gm_EntitySlotTable + 0x170;
 	do {
 		e = (Ent525670*) (p - 0x170);
 		if ((unsigned short) e->id != 0xffff) {
@@ -171,13 +171,13 @@ unsigned int __cdecl gm_RebuildLoadedReferences(void)
 	for (rec = (char*) 0xfb5766; (int) rec < 0x1005766; rec += 10) {
 		v9 = *(int*) rec;
 		if (v9) {
-			if (*(char*) (rec - 5) == 1)
+			if (*(rec - 5) == 1)
 				*(int*) rec = gm_LookupEntityRecordById(v9);
-			if (*(char*) (rec - 5) == 3)
+			if (*(rec - 5) == 3)
 				*(int*) rec = gm_FindRecordById(*(int*)rec);
-			if (*(char*) (rec - 5) == 2)
+			if (*(rec - 5) == 2)
 				*(int*) rec = gm_SearchTable67(*(int*)rec);
-			if (*(char*) (rec - 5) == 9)
+			if (*(rec - 5) == 9)
 				*(int*) rec = cut_FindCutsceneById(*(int*)rec);
 		}
 	}

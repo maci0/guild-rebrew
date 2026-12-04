@@ -55,7 +55,7 @@ int __cdecl gv_BuryInGrave(char* e)
 		return -6;
 	}
 	slot_index = *(int*) (e + 0xc);
-	slot = (char*) gv_GetSlotEntry((int) ent, slot_index, *(char*) (e + 0x10));
+	slot = gv_GetSlotEntry((int) ent, slot_index, e[0x10]);
 	if (slot == 0 || *(short*) (slot + 8) != *(short*) (q + 0x50)) {
 		return -7;
 	}

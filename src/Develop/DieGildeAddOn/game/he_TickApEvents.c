@@ -17,7 +17,7 @@ void __cdecl he_TickApEvents(void)
 
 	for (a = AP_EVENT_TABLE_VA; a < AP_EVENT_TABLE_VA + 0x5000; a += 0x50) {
 		p = (signed char*) a;
-		*p = (signed char) (*p - 1);
+		*p = (*p - 1);
 		if (*p <= 0) {
 			*(int*) (a + 8) = 0;
 			*(int*) (a + 0xc) = 0;

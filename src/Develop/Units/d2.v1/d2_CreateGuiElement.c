@@ -27,8 +27,8 @@ int __cdecl d2_CreateGuiElement(int x, int y, int type)
 	s->data = data;
 	s->f08 = type;
 	s->kind = *(int*) (d2_FileObjTable + type * 0x54 + 0x3c);
-	s->x = (short) x;
-	s->y = (short) y;
+	s->x = x;
+	s->y = y;
 	s->f1e = *(short*) 0x6f0458;
 	s->f20 = *(short*) 0x5fed5c;
 	s->f22 = *(short*) 0x6f045c;
@@ -63,7 +63,7 @@ int __cdecl d2_CreateGuiElement(int x, int y, int type)
 	case 8:
 		s->bild_offset = d2_ResourceOffset;
 		resource = g_00f8f080[id].data;
-		shape = d2_GetResourceBankEntry(resource, (unsigned short) g_00f8f080[id].bild_offset);
+		shape = d2_GetResourceBankEntry(resource, g_00f8f080[id].bild_offset);
 		s->w = *(short*) (shape + 6);
 		s->f16 = *(short*) (shape + 10);
 		*(int*) ((char*) s + 0x1cc) = -1;

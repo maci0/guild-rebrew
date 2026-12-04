@@ -108,8 +108,8 @@ void __cdecl d3_SnapCameraToEntity(Ent* entity)
 	d.y = q.y - p.y;
 	d3_GetObjectVerticalBounds(obj, &lo, &hi);
 	r = off.y / ((hi - lo) * 0.5f + d.y);
-	q.x = (float)(q.x - (r * off.x - off.x * 1.8));
-	q.z = (float)(q.z - (r * off.z - off.z * 1.8));
+	q.x = (q.x - (r * off.x - off.x * 1.8));
+	q.z = (q.z - (r * off.z - off.z * 1.8));
 	*(int*) &rot.x = *(int*) &((View*)d3_ActiveCamera)->rot.x;
 	*(int*) &rot.y = *(int*) &((View*)d3_ActiveCamera)->rot.y;
 	*(int*) &rot.z = *(int*) &((View*)d3_ActiveCamera)->rot.z;

@@ -108,7 +108,7 @@ void __cdecl he_RunCharacterDeath(char* eventState)
 		}
 		return;
 	case 3:
-		c = *(char*) (s + 2);
+		c = s[2];
 		if (c != 6 && c != 7) {
 			gm_AddTime((int*) (eventState + 0x52), 0, 2, 0);
 			*(int*) (eventState + 0x70) = 4;
@@ -117,13 +117,13 @@ void __cdecl he_RunCharacterDeath(char* eventState)
 		for (i = 0; i < 0x45; i++) {
 			*(int*) (buf + i * 4) = 0;
 		}
-		*(char*) (buf + 0x08) = 8;
-		*(char*) (buf + 0x26) = 0xa0;
+		buf[0x08] = 8;
+		buf[0x26] = 0xa0;
 		*(pos14_7f4c00*) (buf + 0x18) = *(pos14_7f4c00*) gm_GameTime;
 		gm_AddTime((int*) (buf + 0x18), 0, 0x1e, 0);
 		s = *(char**) (s + 4);
 		*(int*) (buf + 0x14) = -1;
-		*(char*) (buf + 0x30) = 1;
+		buf[0x30] = 1;
 		*(int*) (buf + 0x0c) = (int) s;
 		*(int*) (buf + 0x34) = (int) s;
 		*(int*) (eventState + 0xb4) = cm_EnqueueStagedPacket((int) buf);
@@ -137,7 +137,7 @@ void __cdecl he_RunCharacterDeath(char* eventState)
 			return;
 		}
 		gm_TransferEntityBuildings(s, p);
-		c = *(char*) (s + 2);
+		c = s[2];
 		if ((c == 6 || c == 7 || c == 5) && *(unsigned char*) (s + 0xd) > *(unsigned char*) (p + 0xd)) {
 			cm_BeginPacketFieldDelta((int) p, *(int*) (p + 4));
 			cm_AppendPacketFieldDelta(1, 1, 0xd, (int*) (s + 0xd));
@@ -161,7 +161,7 @@ void __cdecl he_RunCharacterDeath(char* eventState)
 			*(int*) (eventState + 0x70) = 4;
 		} else {
 			*(pos14_7f4c00*) (eventState + 0x52) = *(pos14_7f4c00*) gm_GameTime;
-			*(int*) (eventState + 0xb0) = *(int*) cm_GetCommandResult(*(int*) (eventState + 0xb4));
+			*(int*) (eventState + 0xb0) = *cm_GetCommandResult(*(int*) (eventState + 0xb4));
 			gm_AddTime((int*) (eventState + 0x52), 2, 0, 0);
 			*(int*) (eventState + 0x70) = 7;
 		}

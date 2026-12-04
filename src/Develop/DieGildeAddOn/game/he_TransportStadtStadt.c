@@ -53,7 +53,7 @@ void __cdecl he_TransportStadtStadt(char *transportEvent)
 	gm_StartFilteredEntitySearch(1, 0, 0x45);
 	v4 = (char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(transportEvent + 0xb0));
 	v5 = (char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(transportEvent + 0xb4));
-	if (*(int *)(transportEvent + 0xc4) == *(int *)(v4 + 1) && !*(char *)(transportEvent + 0xd0)) {
+	if (*(int *)(transportEvent + 0xc4) == *(int *)(v4 + 1) && !transportEvent[0xd0]) {
 		l_saved = *(int *)ADDR_6B8010;
 		d3_SelectSceneContext(0, 1);
 		v6 = he_PickRandomTransporterDummy(*(char **)(v5 + 0x61));
@@ -61,17 +61,17 @@ void __cdecl he_TransportStadtStadt(char *transportEvent)
 			v6 = *(char **)(v5 + 0x61);
 		d3_TransformPoint(v6, v6 + 0x4c, l_pos);
 		if (gm_IsWarehouse((unsigned char *)v4))
-			v6 = (char *)gm_QueryEntities(*(int *)(v3 + 0x5d), 1, 1, *(int *)(transportEvent + 0xac));
+			v6 = gm_QueryEntities(*(int *)(v3 + 0x5d), 1, 1, *(int *)(transportEvent + 0xac));
 		else
-			v6 = (char *)gm_QueryEntities(*(int *)(v4 + 0x5d), 1, 1,
+			v6 = gm_QueryEntities(*(int *)(v4 + 0x5d), 1, 1,
 						  *(int *)(transportEvent + 0xac));
 		if (!v6)
-			v6 = (char *)gm_FindRecordById(*(int *)(transportEvent + 0xac));
+			v6 = gm_FindRecordById(*(int *)(transportEvent + 0xac));
 		if (v6) {
 			v19 = *(int *)(v6 + 0x3b);
 			he_ApplyTransportSpeedModifiers(transportEvent, v6);
 			v7 = (int)d3sm_GetObjectSuperMap((char *)v19);
-			*(char *)(transportEvent + 0xd0) = 1;
+			transportEvent[0xd0] = 1;
 			d3sm_3D2SuperMap((char *)v7, l_pos, &l_a, &l_b, &l_c);
 			*(int *)(transportEvent + 0xd8) = *(int *)&l_pos[0];
 			*(int *)(transportEvent + 0xdc) = *(int *)&l_pos[1];
@@ -104,9 +104,9 @@ void __cdecl he_TransportStadtStadt(char *transportEvent)
 	}
 	if (*(int *)(transportEvent + 0xc4) != *(int *)(v3 + 1))
 		return;
-	v4 = (char *)gm_QueryEntities(*(int *)(v3 + 0x5d), 1, 1, *(int *)(transportEvent + 0xac));
+	v4 = gm_QueryEntities(*(int *)(v3 + 0x5d), 1, 1, *(int *)(transportEvent + 0xac));
 	if (!v4)
-		v4 = (char *)gm_QueryEntities(0, 2, 7, 1, *(int *)(transportEvent + 0xac));
+		v4 = gm_QueryEntities(0, 2, 7, 1, *(int *)(transportEvent + 0xac));
 	if (v4) {
 		v6 = *(char **)(v4 + 0x3b);
 		he_ApplyTransportSpeedModifiers(transportEvent, v4);
@@ -143,7 +143,7 @@ void __cdecl he_TransportStadtStadt(char *transportEvent)
 			 ((v1 = *(unsigned short *)*(int *)0x7746cc,
 			   (v1 < 0x92 || v1 > 0x97) && v1 != 0x2db))))))) &&
 		    !(*(unsigned char *)(v4 + 0x20) & 1) &&
-		    !*(char *)(transportEvent + 0xf2)) {
+		    !transportEvent[0xf2]) {
 			v8 = gm_FindBuildingPrimarySlot((unsigned char *)v5);
 			if (v8)
 				he_MessageBoxQuickjump(*(int *)(0x7f4ca4 +

@@ -22,7 +22,7 @@ void __cdecl d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 	pitch = *(int*) 0x5fed64;
 	rowStep = ((pitch & ~0xffff) | ((unsigned short) ((short) pitch - ((short*) shape)[3]))) * 2;
 	*(int*) 0xf8a114 = rowStep;
-	*(unsigned int*) 0xf8a118 = (unsigned int) sh;
+	*(unsigned int*) 0xf8a118 = sh;
 	*(int*) 0x5feee0 = 0x32;
 	clipTop = *(int*) 0x6f045c - y;
 	curY = y;
@@ -77,7 +77,7 @@ void __cdecl d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 				*(int*) 0xf8a108 += (int) (src[0] >> 1);
 				if (cnt != 0) {
 					if (cnt & 1) {
-						*(unsigned short*) dst = (unsigned short) (*(unsigned short*) dst >> 1 & *(unsigned short*) 0xf8a11c);
+						*(unsigned short*) dst = (*(unsigned short*) dst >> 1 & *(unsigned short*) 0xf8a11c);
 						dst = (unsigned int*) ((char*) dst + 2);
 					}
 					for (cnt >>= 1; cnt != 0; cnt--) {

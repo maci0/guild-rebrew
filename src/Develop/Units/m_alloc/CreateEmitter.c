@@ -88,9 +88,9 @@ void __cdecl CreateEmitter(union word4 u, int* emitterKind, int* count, int* sca
 	g_14cfb60.flags |= 0x20;
 	/* Blend bit 0 of byte 2 with *tagFlag, then set bit 1. The xor form keeps
 	 * the old byte in al so it cannot rise above the 0xff stores. */
-	u.b[2] = (unsigned char) (((u.b[2] ^ *tagFlag) & 1) ^ u.b[2]);
-	u.b[2] = (unsigned char) (u.b[2] | 2);
+	u.b[2] = (((u.b[2] ^ *tagFlag) & 1) ^ u.b[2]);
+	u.b[2] = (u.b[2] | 2);
 	u.b[0] = *tagLow;
-	d3_CreateParticleEmitter(*emitterKind, d3_ZeroVec4, *count, *parentNode, u.bits, (float) *scale, &g_14cfb60);
+	d3_CreateParticleEmitter(*emitterKind, d3_ZeroVec4, *count, *parentNode, u.bits, *scale, &g_14cfb60);
 }
 #pragma optimize("", on)

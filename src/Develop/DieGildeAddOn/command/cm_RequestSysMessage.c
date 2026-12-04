@@ -13,7 +13,7 @@ void __cdecl cm_RequestSysMessage(char kind, char* data)
 	char buf[0x9c];
 
 	buf[0] = 0x20;
-	*(char*) (buf + 0x10) = kind;
+	buf[0x10] = kind;
 	if (data != 0) {
 		memcpy(buf + 0x11, data, 0x7c);
 	}

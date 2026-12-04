@@ -60,7 +60,7 @@ int __cdecl gm_ObjSendTargetMsg0xa3(char* e, char* request)
 		return 0;
 	}
 	*(int*) (msg + 8) = *(int*) (r + 4);
-	msg[4] = (char) 0xa3;
+	msg[4] = 0xa3;
 	*(int*) (msg + 0xc) = -1;
 	*(int*) (msg + 0x28) = (*(int*)&gm_GameTime);
 	*(int*) (msg + 0x2c) = (*(int*)&gm_GameTimeHour);

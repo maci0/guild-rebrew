@@ -88,9 +88,9 @@ void __cdecl d2_LoadBuildingGroundplan(void)
 	char c;
 	int i;
 
-	white[0] = (char) 0xff;
-	white[1] = (char) 0xff;
-	white[2] = (char) 0xff;
+	white[0] = 0xff;
+	white[1] = 0xff;
+	white[2] = 0xff;
 	prefix = (char*) GROUNDPLAN_VA_1015DA0;
 	v3 = 0;
 	c = 0;
@@ -117,7 +117,7 @@ void __cdecl d2_LoadBuildingGroundplan(void)
 		*(int*) GROUNDPLAN_VA_774684 = 0;
 	}
 #endif
-	q = (char*) (((char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned int) *v8]));
+	q = (((char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(unsigned int) *v8]));
 	p = q + 1;
 	r = q;
 	sprintf(buf, "%sbmp\\groundplans\\riss_%s.bmp", prefix, p);
@@ -181,7 +181,7 @@ have_image:
 	for (v14 = 0; v14 < *(int*) (v3 + 8); v14++) {
 		for (i = 0; i < *(int*) (v3 + 4); i++) {
 			d2_ReadSurfacePixel(i, v14, v3, key);
-			d2_WriteSurfacePixel(i, v14, (unsigned char) key[0], (unsigned char) key[1], (unsigned char) key[2], *(int*) GROUNDPLAN_VA_774684);
+			d2_WriteSurfacePixel(i, v14, key[0], key[1], key[2], *(int*) GROUNDPLAN_VA_774684);
 			v3 = *(int*) GROUNDPLAN_VA_774680;
 		}
 	}
@@ -233,7 +233,7 @@ have_image:
 									goto found;
 								v21++;
 							}
-							v4 = (short*) gm_NextEntityQueryMatch();
+							v4 = gm_NextEntityQueryMatch();
 						}
 						goto next_pixel;
 					}
@@ -244,7 +244,7 @@ have_image:
 #if defined(REBREW_GOLD)
 							c = *(lpObjektePROT + v5 * 64 + v5);
 #else
-							c = *(char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[v5]));
+							c = *(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[v5]));
 #endif
 							if ((c == 2 || c == 6) && v5 != 0xfd) {
 								if (v21 == i)
@@ -265,8 +265,8 @@ found:
 				v13 = gm_GetWareIconId(v4);
 				if (v13 != -1) {
 #if defined(REBREW_GOLD)
-					v6 = d2_CreateElement((short) (*(short*) GROUNDPLAN_VA_1040494 + v14 - 0x7e),
-						(short) (v3 + 0x4c), v13);
+					v6 = d2_CreateElement((*(short*) GROUNDPLAN_VA_1040494 + v14 - 0x7e),
+						(v3 + 0x4c), v13);
 #else
 					v6 = d2_CreateElement((short) (*(int*) GROUNDPLAN_VA_1040494 + v14 - 0x7e),
 						(short) (v3 + 0x4c), v13);

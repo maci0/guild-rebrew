@@ -37,7 +37,7 @@ int __cdecl d3_BuildOctreeHistogram(unsigned char* pixels, unsigned int count)
 		if (c) {
 			g_6b6f38++;
 			g_6b6f40[g_6b6f38].lvl = 5;
-			g_6b6f40[g_6b6f38].idx = (unsigned short) i;
+			g_6b6f40[g_6b6f38].idx = i;
 			g_6b6f20[5][i].key = c;
 			g_6b6f20[5][i].r = ((((((i >> 2) & 0x1000 | i & 0x800) >> 2 | i & 0x100) >> 2 | i & 0x20) >> 1 | (i & 4) * 2) + 4) * c;
 			g_6b6f20[5][i].g = (((((i >> 2) & 0x800 | i & 0x400) >> 2 | i & 0x80) >> 2 | (i & 2) << 2 | i & 0x10) + 4) * c;

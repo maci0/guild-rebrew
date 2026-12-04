@@ -12,7 +12,7 @@ void __cdecl he_NotifyObjektMessage(void* noticeEntity)
 {
 	char entityKind;
 
-	entityKind = *(char*) ((char*) noticeEntity + 2);
+	entityKind = *((char*) noticeEntity + 2);
 	if (entityKind == 6 || entityKind == 7) {
 		io_FormatTextBuffer(io_MessageFormatBuf, 0x20bd);
 		he_PostEntityMessage(*(int*) ((char*) noticeEntity + 4), -1, io_MessageFormatBuf, 0, 0x5ec, str_empty);

@@ -34,14 +34,14 @@ int __cdecl gm_HandleMsg24PostHandlungNews(char* request)
 	int len;
 
 	n = 0;
-	e = (char*) gm_LookupEntityRecordById(*(int*) request);
+	e = gm_LookupEntityRecordById(*(int*) request);
 	if (e == 0) {
 		return 1;
 	}
 
 
 
-	it = (char*) he_StartHandlungSearch(1, 0, 0xf);
+	it = he_StartHandlungSearch(1, 0, 0xf);
 	while (it != 0) {
 		if (n >= 8) {
 			break;
@@ -61,7 +61,7 @@ int __cdecl gm_HandleMsg24PostHandlungNews(char* request)
 				}
 			}
 		}
-		it = (char*) he_fn_Handlung();
+		it = he_fn_Handlung();
 	}
 	if (n == 0) {
 		return 0x400;
@@ -73,7 +73,7 @@ int __cdecl gm_HandleMsg24PostHandlungNews(char* request)
 	fcn_005015e0(&v848, 0, 0, *(int*) (obj + 0xb4));
 	o1 = (char*) v84c;
 	o2 = (char*) v848;
-	if (*(char*) o1 == 0x47) {
+	if (*o1 == 0x47) {
 		k = *(int*) (o1 + 0x65);
 		io_FormatTextBuffer(buf, *(unsigned short*) (request + 4) + 0x12e7,
 		             gm_TownTable + ((k << 6) - k) * 3 * 4, gm_TownTable, gm_TownTable);
@@ -83,7 +83,7 @@ int __cdecl gm_HandleMsg24PostHandlungNews(char* request)
 		io_FormatTextBuffer(buf, *(unsigned short*) (request + 4) + 0x12e7, gm_TownTable,
 		             gm_TownTable + ((k << 6) - k) * 3 * 4, gm_TownTable + ((k << 6) - k) * 3 * 4);
 	}
-	len = (int) strlen(buf);
+	len = strlen(buf);
 	he_PostEntityMessage(*(int*) (e + 4), *(int*) (e + 4), buf, (unsigned int) len > 0x100 ? 1 : 0, 0x5ef, 0);
 	return 0;
 }

@@ -24,7 +24,7 @@ int __cdecl gm_GetTypeProductValue(int k)
 		}
 		rec = (int)&((OBJECT_PROTOTYPE *)(*(int*)&lpObjektePROT))[w & 0x7fff];
 		if (w & 0x8000) {
-			total = (int) (eval_ObjektPreis2Credits(*(unsigned char*) rec, 100) + total);
+			total = (eval_ObjektPreis2Credits(*(unsigned char*) rec, 100) + total);
 		}
 	}
 	return total;

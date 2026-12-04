@@ -37,6 +37,6 @@ void __cdecl d3_InitRenderVertexBuffer(void)
 	g_1040c78 = 0;
 	g_1040958 = g_1040960;
 	g_6b8714 = stride;
-	((CreateVertexBufferFn) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_00[23])(((D3D_DEVICE_VIEW*)g_6b5de0), g_67bc4c * stride, 0x248, fvf, 0, &tp_d3_RenderVertexBuffer);
+	((CreateVertexBufferFn) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_00[23])((g_6b5de0), g_67bc4c * stride, 0x248, fvf, 0, &tp_d3_RenderVertexBuffer);
 	g_6b8718 = 0;
 }

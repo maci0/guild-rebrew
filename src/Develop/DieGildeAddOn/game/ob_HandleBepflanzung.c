@@ -171,8 +171,8 @@ void __cdecl ob_HandleBepflanzung(int gebaeude)
 	}
 	v35 = v24 * 0x23;
 	for (;;) {
-		v18 = d3_PickFloorPoint(d3_CurrentFloor, (int) io_ActiveCursorX,
-			(int) io_ActiveCursorY, 30.0f, pick);
+		v18 = d3_PickFloorPoint(d3_CurrentFloor, io_ActiveCursorX,
+			io_ActiveCursorY, 30.0f, pick);
 		if (v18 != 0xffffffff && v6) {
 			v19 = v18 & 0xffff;
 			v16 = (int) v18 >> 0x10;
@@ -220,7 +220,7 @@ void __cdecl ob_HandleBepflanzung(int gebaeude)
 			v17 = cm_GetCommandResult(v20);
 			if (v17) {
 				v39 = (int) eval_ObjektPreis2Credits(*v4, 100);
-				v3 = (int) ((int) v39 * 0.5);
+				v3 = ((int) v39 * 0.5);
 				if (v3 <= 0x400) {
 					v3 = 0x400;
 				}

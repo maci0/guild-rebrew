@@ -75,13 +75,13 @@ void __cdecl he_RunKraeuter(char* action)
 			float dz;
 			float dist;
 
-			e = (char*) gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
+			e = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
 			if (!e) {
 				goto nearest_failed;
 			}
 			best = 1.0e8f;
 			d3_TransformPoint(*(int*) (e + 0x61), *(int*) (e + 0x61) + 0x4c, here);
-			e = (char*) gm_StartFilteredEntitySearch(1, 5, 0xb);
+			e = gm_StartFilteredEntitySearch(1, 5, 0xb);
 			if (!e) {
 				goto nearest_failed;
 			}
@@ -90,12 +90,12 @@ void __cdecl he_RunKraeuter(char* action)
 				dx = nextp[0] - here[0];
 				dy = nextp[1] - here[1];
 				dz = nextp[2] - here[2];
-				dist = (float) sqrt(dz * dz + dy * dy + dx * dx);
+				dist = sqrt(dz * dz + dy * dy + dx * dx);
 				if (dist < best) {
 					best = dist;
 					nearest = e;
 				}
-				e = (char*) gm_FindNextFilteredEntity();
+				e = gm_FindNextFilteredEntity();
 			} while (e);
 			if (!nearest) {
 				nearest_failed:
@@ -115,7 +115,7 @@ void __cdecl he_RunKraeuter(char* action)
 		case 2: {
 			unsigned char* v9;
 
-			v9 = (unsigned char*) gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0xb4));
+			v9 = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0xb4));
 			if (!v9) {
 				*(int*) (action + 0x70) = -1;
 				return;
@@ -136,7 +136,7 @@ void __cdecl he_RunKraeuter(char* action)
 			int found;
 
 			found = 0;
-			e = (char*) gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
+			e = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
 			if (!e) {
 				*(int*) (action + 0x70) = -1;
 				return;
@@ -161,7 +161,7 @@ void __cdecl he_RunKraeuter(char* action)
 			unsigned char* v9;
 			unsigned short* id;
 
-			v9 = (unsigned char*) gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
+			v9 = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
 			if (!v9) {
 				break;
 			}
@@ -187,14 +187,14 @@ void __cdecl he_RunKraeuter(char* action)
 			if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*v9].category == 0x20) {
 				scale = (double) gm_GetBuildingTechEffect(v9, 0x1e, 1) * *(double*) KRAEUTER_TECH_SCALE + 1.0;
 				t = gm_RandomMod(6) & 0xffff;
-				t = (int) ((double) ((t + 9) * *(unsigned char*) (action + 0xac)) * scale);
+				t = ((double) ((t + 9) * *(unsigned char*) (action + 0xac)) * scale);
 			} else {
 				scale = (double) gm_GetBuildingTechEffect(v9, 0xb, 1) * *(double*) KRAEUTER_TECH_SCALE + 1.0;
 				t = gm_RandomMod(6) & 0xffff;
-				t = (int) ((double) ((t + 9) * *(unsigned char*) (action + 0xac)) * scale);
+				t = ((double) ((t + 9) * *(unsigned char*) (action + 0xac)) * scale);
 			}
 			if (win == 3 && !(*(v9 + 0x5b) & 0x20)) {
-				t = (int) ((double) t * 0.5);
+				t = ((double) t * 0.5);
 			}
 			rec = gm_eval_SlotVoll(q, *(unsigned short*) (action + 0xae), t);
 			if (!*(unsigned short*) (action + 0xae)) {
@@ -219,7 +219,7 @@ void __cdecl he_RunKraeuter(char* action)
 		}
 		case -2:
 		case -1:
-			e = (char*) gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
+			e = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
 			if (!e) {
 				break;
 			}

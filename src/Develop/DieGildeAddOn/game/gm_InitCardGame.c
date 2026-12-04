@@ -74,7 +74,7 @@ int __cdecl gm_InitCardGame(char* owner, Game* game)
 	((Game*) g_1007cd4)->owner = owner;
 	money = gm_AmountToUnits(gm_SumQueryEntryValues(*(int*) (owner + 0x178), gm_ActiveTownIndex), gm_ActiveTownIndex);
 	d = MAXV(10000.0, money);
-	((Game*) g_1007cd4)->pot = gm_ConvertUnitsToAmount((int) (d / (log10(d) + 1.0) * 0.1f), gm_ActiveTownIndex);
+	((Game*) g_1007cd4)->pot = gm_ConvertUnitsToAmount((d / (log10(d) + 1.0) * 0.1f), gm_ActiveTownIndex);
 	((Game*) g_1007cd4)->limit = ((Game*) g_1007cd4)->pot / (gm_RandomMod(3) + 7);
 	((Game*) g_1007cd4)->stake = ((Game*) g_1007cd4)->limit;
 	((Game*) g_1007cd4)->fb8 = 4;
@@ -89,7 +89,7 @@ int __cdecl gm_InitCardGame(char* owner, Game* game)
 		if (i != 0) {
 			p->kind = g_1007e60[0].kind == 0;
 		} else {
-			p->kind = (char) gm_RandomMod(2);
+			p->kind = gm_RandomMod(2);
 		}
 		p->level = (char) gm_RandomMod(4) + 1;
 		strncpy(p->first, g_14a62d8[gm_RandomMod(0x95)], 0xf);

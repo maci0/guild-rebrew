@@ -55,8 +55,8 @@ void __cdecl ai_CancelBlockedActions(char* e, int k)
 		}
 		if (found) {
 			for (i = 0; i < 768; i++) {
-				if ((*(unsigned short*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index) != 0xffff && (*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_17c) == q) {
-					he_AssignActionSlot(*(char**) (e + 0x16c), 0, (*(unsigned short*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index), 0);
+				if ((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index) != 0xffff && (*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_17c) == q) {
+					he_AssignActionSlot(*(char**) (e + 0x16c), 0, (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index), 0);
 				}
 			}
 		}

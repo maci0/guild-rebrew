@@ -41,14 +41,14 @@ int __cdecl d2_ChooseTutorial(void)
 		item = d2_GetWindowListItem(menu, 2, item);
 		ids[i] = (int) item;
 		index = (int) item;
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[index].value_058) = 1;
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[index].value_038) = g_6a81dc[i];
-		(*(int*)&((D2_CONTROL_TL*)d2_Controls)[index].flags_1d0) &= -3;
+		(*&((D2_CONTROL_TL*)d2_Controls)[index].value_058) = 1;
+		(*&((D2_CONTROL_TL*)d2_Controls)[index].value_038) = g_6a81dc[i];
+		(*&((D2_CONTROL_TL*)d2_Controls)[index].flags_1d0) &= -3;
 	}
 	item = io_AppendText((char*) &g_681140, 0x3f20);
-	result = (int) d2_GetWindowListItem(menu, 2, item);
+	result = d2_GetWindowListItem(menu, 2, item);
 	item = io_AppendText((char*) &g_681140, 0x3f21);
-	result2 = (int) d2_GetWindowListItem(menu, 2, item);
+	result2 = d2_GetWindowListItem(menu, 2, item);
 	d2_SetForm(menu, 2);
 
 	if (main_RunFrameLoop((char*) d2_ChooseTutorial, 0x86) != 0) {
@@ -58,7 +58,7 @@ int __cdecl d2_ChooseTutorial(void)
 				index = ids[k];
 				index = index * 0x40 - index;
 				index = index * 0xc;
-				if (*(int*)&((D2_CONTROL_TL*)(d2_Controls + index))->value_038 != 0) {
+				if (*&((D2_CONTROL_TL*)(d2_Controls + index))->value_038 != 0) {
 					d2_SetElementEnabled((char*) result, 1);
 					break;
 				}
@@ -80,7 +80,7 @@ int __cdecl d2_ChooseTutorial(void)
 						index = ids[k];
 						index = index * 0x40 - index;
 						index = index * 0xc;
-						if (*(int*)&((D2_CONTROL_TL*)(d2_Controls + index))->value_038 != 0) {
+						if (*&((D2_CONTROL_TL*)(d2_Controls + index))->value_038 != 0) {
 							n++;
 							g_6a81dc[k] = 1;
 						} else {

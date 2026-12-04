@@ -119,9 +119,9 @@ void __cdecl cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 	if (gm_StartFilteredEntitySearch(1, 1, p->owner) == 0 || flag == 2 || changed == 0) {
 		return;
 	}
-	if (*(int*) &cut_SkipMode == 0) {
+	if (*&cut_SkipMode == 0) {
 		*(int*) ((int) &g_68b79c + 0x820) = 0xc8;
-		*(int*) &g_68b79c = p->rec;
+		*&g_68b79c = p->rec;
 		cut_SetupBattleArena(p);
 		cut_RefreshCombatContextCharacters();
 		cut_PlaceCombatTeamAtDummies(p->list_b, ((int) &g_68b79c + 0x730));
@@ -132,18 +132,18 @@ void __cdecl cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 		} else {
 			d3_UpdateDaylightPhase((char*) &gm_GameTime);
 		}
-		*(int*) &cut_CombatCancelledEntity = 0;
-		*(int*) &cut_CombatResolved = 0;
-		*(int*) &cut_PlunderedAmount = 0;
+		*&cut_CombatCancelledEntity = 0;
+		*&cut_CombatResolved = 0;
+		*&cut_PlunderedAmount = 0;
 		cut_RunCombatStartDialog(p);
 		cut_SetRandSeed(saved);
 		cut_RefreshCombatContextCharacters();
 		cut_RefreshCombatContextCharacters();
 		cut_RunTurnRound(p, 0);
-		if (*(int*) &cut_CombatCancelledEntity == 0 && *(int*) &cut_CombatResolved == 0) {
+		if (*&cut_CombatCancelledEntity == 0 && *&cut_CombatResolved == 0) {
 			cut_RunTurnRound(p, 0);
 		}
-		if (*(int*) &cut_CombatResolved == 0) {
+		if (*&cut_CombatResolved == 0) {
 			for (t = (int) &g_9b4908; t < ((int) &g_9b4908 + 0x140); t += 0x14) {
 				if (*(int*) t != -1) {
 					d2_DestroyElement(*(int*) t);
@@ -154,17 +154,17 @@ void __cdecl cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 			}
 			d2_ShowCombatEndCutscene(p);
 			cut_RunCombatFlightOutro(p);
-		} else if (*(int*) &cut_PlunderedAmount != 0 && *(char*) (*(int*) &cut_CombatDefenderEntity + 2) == 6) {
+		} else if (*&cut_PlunderedAmount != 0 && *(char*) (*(int*) &cut_CombatDefenderEntity + 2) == 6) {
 			v = 0;
 			w = gm_StartFilteredEntitySearch(1, 1, *(int*) (*(int*) ((int) &g_772e98 + 0x1c) + 0x10c));
 			if (w != 0) {
 				v = gm_QueryEntities(*(int*) (w + 0x5d), 2, 6, 0, 0x116);
 			}
-			if (*(int*) &cut_PlunderedAmount > 0) {
+			if (*&cut_PlunderedAmount > 0) {
 				if (v == 0) {
-					io_FormatTextBuffer(buf, 0x1144, *(int*) &cut_PlunderedAmount);
+					io_FormatTextBuffer(buf, 0x1144, *&cut_PlunderedAmount);
 				} else {
-					io_FormatTextBuffer(buf, 0x1145, *(int*) &cut_PlunderedAmount);
+					io_FormatTextBuffer(buf, 0x1145, *&cut_PlunderedAmount);
 				}
 			} else {
 				io_FormatTextBuffer(buf, 0x1146);
@@ -182,7 +182,7 @@ void __cdecl cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 		if (p->list_a[i] != -1) {
 			ep = gm_LookupEntityRecordById(p->list_a[i]);
 			if (ep != 0 && ep->live != 0 && ep->live != 4) {
-				changed = (int) (gm_CalcCombatStrength(ep) + changed);
+				changed = (gm_CalcCombatStrength(ep) + changed);
 				gm_ApplyEntityHealthDelta(ep->id, gm_RandomMod(10) * -20);
 			}
 		}
@@ -191,7 +191,7 @@ void __cdecl cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 		if (p->list_b[i] != -1) {
 			ep = gm_LookupEntityRecordById(p->list_b[i]);
 			if (ep != 0 && ep->live != 0 && ep->live != 4) {
-				saved = (int) (gm_CalcCombatStrength(ep) + saved);
+				saved = (gm_CalcCombatStrength(ep) + saved);
 				gm_ApplyEntityHealthDelta(ep->id, gm_RandomMod(10) * -20);
 			}
 		}

@@ -51,7 +51,7 @@ char* __cdecl gm_PickRandomOrNearestBuilding(char* u, int key)
 						d[0] = p2[0] - p1[0];
 						d[1] = p2[1] - p1[1];
 						d[2] = p2[2] - p1[2];
-						score = (gm_RandomFloat01() * 0.5f + 0.75f) * (dist = (float) sqrt(d[2] * d[2] + d[1] * d[1] + d[0] * d[0]));
+						score = (gm_RandomFloat01() * 0.5f + 0.75f) * (dist = sqrt(d[2] * d[2] + d[1] * d[1] + d[0] * d[0]));
 						if (score < best) {
 							best = score;
 							found = list[i];
@@ -72,7 +72,7 @@ char* __cdecl gm_PickRandomOrNearestBuilding(char* u, int key)
 						d[0] = p2[0] - p1[0];
 						d[1] = p2[1] - p1[1];
 						d[2] = p2[2] - p1[2];
-						score = (gm_RandomFloat01() * 0.5f + 0.75f) * (dist = (float) sqrt(d[2] * d[2] + d[1] * d[1] + d[0] * d[0]));
+						score = (gm_RandomFloat01() * 0.5f + 0.75f) * (dist = sqrt(d[2] * d[2] + d[1] * d[1] + d[0] * d[0]));
 						if (score < best) {
 							best = score;
 							found = list[i];

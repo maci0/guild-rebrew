@@ -33,7 +33,7 @@ void __cdecl d3_ClearScene(void)
 		m_FreeTracked(*(void**) (g_5fb5b0 + 0x3c8));
 		*(void**) (g_5fb5b0 + 0x3c8) = 0;
 	}
-	*(void**) 0xfc52f0 = (void*) d3_SceneRootSentinel;
+	*(void**) 0xfc52f0 = d3_SceneRootSentinel;
 	d3_SceneRootSentinelTail = (char*) 0xfc5100;
 	*(int*) 0x633b1c = 0;
 	*(int*) 0x633b20 = 0;

@@ -23,9 +23,9 @@ int __cdecl gm_SolveBallisticTrajectory(void *a, void *b, void *c, void *d, void
     float vector[4], horizontal[4], distance, height, gravity, dt, da;
     float current_speed, current_angle, sn, cs, apex, time, delta;
     int sign, count;
-    origin = (float *)a; target = (float *)b; bounds = (float *)c;
-    angle = (float *)d; bearing = (float *)e; speed = (float *)f;
-    velocity = (float *)g; direction = (float *)h; normal = (float *)i;
+    origin = a; target = b; bounds = c;
+    angle = d; bearing = e; speed = f;
+    velocity = g; direction = h; normal = i;
     dt = (bounds[1] - bounds[0]) * 0.5f;
     gravity = *(float *)ADDR_6660E8;
     sign = 0;
@@ -34,7 +34,7 @@ int __cdecl gm_SolveBallisticTrajectory(void *a, void *b, void *c, void *d, void
     vector[1] = target[1] - origin[1];
     vector[2] = target[2] - origin[2];
     horizontal[0] = vector[0]; horizontal[1] = 0.0f; horizontal[2] = vector[2];
-    distance = (float)sqrt(vector[2] * vector[2] + vector[0] * vector[0]);
+    distance = sqrt(vector[2] * vector[2] + vector[0] * vector[0]);
     d3_NormalizeVector(vector);
     d3_NormalizeVector(horizontal);
     *bearing = d3_WrapYawDelta(ADDR_662D40, (int)vector);
@@ -44,8 +44,8 @@ int __cdecl gm_SolveBallisticTrajectory(void *a, void *b, void *c, void *d, void
     else if (origin[1] < target[1]) sign = -1;
     current_angle = bounds[3]; current_speed = bounds[0];
     for (count = 0; count < 16; count++) {
-        sn = (float)sin(current_angle);
-        cs = (float)cos(current_angle);
+        sn = sin(current_angle);
+        cs = cos(current_angle);
         apex = sn * sn * current_speed * current_speed / (gravity + gravity);
         time = (1.0f / gravity) * sn * current_speed;
         if (sign == 1) time += (float)sqrt((apex + height) * (1.0f / gravity) * 2.0f);

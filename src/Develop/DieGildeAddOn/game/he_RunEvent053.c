@@ -53,18 +53,18 @@ void __cdecl he_RunEvent053(int a)
 	do {
 		p = q - 2;
 		if (*(short*) p != -1 && *(unsigned char*) (p + 8) >= 2
-		    && (*(char*) (p + 2) == 6 || *(char*) (p + 2) == 7 || *(char*) (p + 2) == 5)) {
+		    && (p[2] == 6 || p[2] == 7 || p[2] == 5)) {
 			if (ai_FindEntityInFavorRange((unsigned short*) p, 4, 0x400080, 0, 0.0f, 100.0f, &found)) {
 				gm_ResolveEntityById((void**) &id, 0, 0, found);
 			}
-			if (*(char*) (p + 2) == 6 || *(char*) (p + 2) == 7) {
+			if (p[2] == 6 || p[2] == 7) {
 				he_PostEntityMessage(*(int*) (p + 4), -1, buf, 0x20, 0x601, 0);
 			}
 			if (id != 0) {
-				n = (int) ((double) gm_CalcPersonWealth(*(unsigned short*) p) * flt_0_01);
+				n = ((double) gm_CalcPersonWealth(*(unsigned short*) p) * flt_0_01);
 				n *= (gm_RandomMod(4) & 0xffff) + 2;
 				cm_RequestTransferCurrencyNoKill(*(int*) (p + 4), -1, (unsigned char) gm_ActiveTownIndex, n);
-				if (*(char*) (p + 2) == 6 || *(char*) (p + 2) == 7) {
+				if (p[2] == 6 || p[2] == 7) {
 					io_FormatTextBuffer(msg, 0x10c3, id, n);
 					he_PostEntityMessage(*(int*) (p + 4), -1, msg, 0, 0x5ff, 0);
 				}

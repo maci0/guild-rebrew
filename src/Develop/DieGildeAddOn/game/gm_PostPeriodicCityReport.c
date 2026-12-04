@@ -109,7 +109,7 @@ void __cdecl gm_PostPeriodicCityReport(void)
 	if (sum3 > g_dbl_6653e0) {
 		io_FormatTextBuffer(text, 0x1c0d, id0, id1, id2, id3, 0x1c0e);
 		for (slot = (char*) &gm_EntityIdField; (int) slot < ((int) &gm_EntityIdField + 0x65400); slot += 0x21c) {
-			if (*(char*) (slot - 2) == 6) {
+			if (*(slot - 2) == 6) {
 				he_PostEntityMessage(*(int*) slot, -1, text, 1, 0x5f8, 0);
 				if (have != 0) {
 					he_PostEntityMessage(*(int*) slot, -1, (char*) &table[4], 0, 0x5f8, 0);
@@ -121,7 +121,7 @@ void __cdecl gm_PostPeriodicCityReport(void)
 	if (sum3 < g_dbl_6653d8) {
 		io_FormatTextBuffer(text, 0x1c0f, id0, id1, id2, id3, 0x1c10);
 		for (slot = (char*) &gm_EntityIdField; (int) slot < ((int) &gm_EntityIdField + 0x65400); slot += 0x21c) {
-			if (*(char*) (slot - 2) == 6) {
+			if (*(slot - 2) == 6) {
 				he_PostEntityMessage(*(int*) slot, -1, text, 1, 0x5f8, 0);
 				if (have != 0) {
 					he_PostEntityMessage(*(int*) slot, -1, (char*) &table[4], 0, 0x5f8, 0);
@@ -134,7 +134,7 @@ void __cdecl gm_PostPeriodicCityReport(void)
 		return;
 	}
 	for (slot = (char*) &gm_EntityIdField; (int) slot < ((int) &gm_EntityIdField + 0x65400); slot += 0x21c) {
-		if (*(char*) (slot - 2) == 6) {
+		if (*(slot - 2) == 6) {
 			he_PostEntityMessage(*(int*) slot, -1, (char*) &table[4], 0, 0x5f8, 0);
 		}
 	}

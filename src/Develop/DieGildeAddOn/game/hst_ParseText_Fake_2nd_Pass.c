@@ -116,7 +116,7 @@ int __cdecl hst_ParseText_Fake_2nd_Pass(char* out, int id)
 					in_label = 1;
 					dashes = 0;
 				} else {
-					*d++ = (char) c;
+					*d++ = c;
 				}
 				s++;
 				continue;
@@ -127,7 +127,7 @@ int __cdecl hst_ParseText_Fake_2nd_Pass(char* out, int id)
 			}
 			if (c == '-') {
 				dashes++;
-				*p++ = (char) c;
+				*p++ = c;
 				s++;
 				if (dashes > 2) {
 					sprintf(msg, g_680ae0, id - hst_HistoryTextBase - 1, work.label);
@@ -136,7 +136,7 @@ int __cdecl hst_ParseText_Fake_2nd_Pass(char* out, int id)
 				continue;
 			}
 			if (dashes < 2) {
-				*p++ = (char) c;
+				*p++ = c;
 				s++;
 				continue;
 			}

@@ -40,13 +40,13 @@ void __cdecl ai_RepairMeisterObjects(char* e)
 			char s[0xf8];
 			memset(s, 0, sizeof(s));
 			o = *(char**) (e + 0x16c);
-			*(char*) (s + 4) = 0x10;
+			s[4] = 0x10;
 			*(int*) (s + 8) = *(int*) (*(unsigned short*) (o + 0x27) * 0x21c + ((int) &gm_GameTime + 0xa4));
 			*(int*) (s + 0xc) = *(int*) (o + 1);
 
 
 
-			*(char*) (s + 0x36) = 1;
+			s[0x36] = 1;
 			*(pos14_7f4c00*) (s + 0x28) = gm_GameTime;
 			gm_AddTime((SIM_CLOCK_489920*) (s + 0x28), 0, 0, 10);
 			*(int*) (s + 0x58) = *(int*) (q + 2);

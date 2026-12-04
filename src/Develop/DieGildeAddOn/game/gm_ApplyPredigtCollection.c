@@ -93,15 +93,15 @@ int __cdecl gm_ApplyPredigtCollection(char* building, PREDIGT_RESULT* out)
 		}
 		if (!(gm_RandomFloat01() * 2.0f <= v))
 			continue;
-		fb = (float) base;
-		amt = (int) ((MAX(gm_CalcPersonWealth(ent->id) / fb * 160.0f, 0.0f) + 160.0f) * v);
+		fb = base;
+		amt = ((MAX(gm_CalcPersonWealth(ent->id) / fb * 160.0f, 0.0f) + 160.0f) * v);
 		total += amt;
 		cm_RequestTransferCurrencyNoKill(-1, ent->h, gm_ActiveTownIndex, amt);
 		count++;
 		if (ent->mood < 0.95f && ent->mood > 0.05f)
 			cm_RequestChangeFloat(ent->h, 0x1d0, sign);
 		if (out->who != 0) {
-			n = (int) (gm_CalcSkillDuelScore(me, ent, 4) * 10.0f + 1.0f);
+			n = (gm_CalcSkillDuelScore(me, ent, 4) * 10.0f + 1.0f);
 			cm_RequestCopyEntityData(*(int*) (out->who + 4), ent->h, n, 1);
 		}
 	}

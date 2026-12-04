@@ -27,7 +27,7 @@ int __cdecl init_AllocateGebaeudeSceneSlot(unsigned char* e)
 	int r;
 
 	k = ((BUILDING_PROTOTYPE*)g_7e3f30)[*e].category;
-	if (((signed char*)g_76fa60)[k] == -1) {
+	if ((g_76fa60)[k] == -1) {
 		if (e == g_6f230c || *e == 0x1e) {
 			init_LoadBuildingScene(*e);
 		} else {
@@ -35,13 +35,13 @@ int __cdecl init_AllocateGebaeudeSceneSlot(unsigned char* e)
 			if (r == -1) {
 				return r;
 			}
-			((signed char*)g_76fa60)[k] = (signed char) r;
+			(g_76fa60)[k] = r;
 			g_fd7ba0[r].used = 1;
 			strcpy((char*)&g_fd7ba0[r],
 				(char*)&((BUILDING_PROTOTYPE*)g_7e3f30)[*e] + 1);
 		}
 	}
-	return ((signed char*)g_76fa60)[k];
+	return (g_76fa60)[k];
 }
 #else
 typedef struct D3_UNIVERSE_VIEW {
@@ -65,7 +65,7 @@ int __cdecl init_AllocateGebaeudeSceneSlot(unsigned char* e)
 	int r;
 
 	k = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*e].category;
-	if (((signed char*)d3_BuildingCategorySceneIndices)[k] == -1) {
+	if ((d3_BuildingCategorySceneIndices)[k] == -1) {
 		if (e == d2_InteriorBuilding || *e == 0x1e) {
 			init_LoadGebaeudeScene(*e);
 		} else {
@@ -73,12 +73,12 @@ int __cdecl init_AllocateGebaeudeSceneSlot(unsigned char* e)
 			if (r == -1) {
 				return r;
 			}
-			((signed char*)d3_BuildingCategorySceneIndices)[k] = (signed char) r;
+			(d3_BuildingCategorySceneIndices)[k] = r;
 			((D3_UNIVERSE_VIEW*)d3_Universes)[r].verwendet = 1;
 			strcpy((char*)&((D3_UNIVERSE_VIEW*)d3_Universes)[r],
 				(char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*e] + 1);
 		}
 	}
-	return ((signed char*)d3_BuildingCategorySceneIndices)[k];
+	return (d3_BuildingCategorySceneIndices)[k];
 }
 #endif

@@ -19,9 +19,9 @@ void __cdecl gm_ResetWarehouse0x1eItemCounts(void)
                 if (*(int *)(entity + 0xe) != state) {
                     *(int *)(entity + 0xe) = state;
                 }
-                entity = (char *)gm_NextEntityQueryMatch();
+                entity = gm_NextEntityQueryMatch();
             }
         }
-        entity = (char *)gm_FindNextFilteredEntity();
+        entity = gm_FindNextFilteredEntity();
     }
 }

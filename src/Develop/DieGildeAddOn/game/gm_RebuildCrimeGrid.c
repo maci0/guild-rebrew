@@ -59,7 +59,7 @@ void __cdecl gm_RebuildCrimeGrid(void)
 	do {
 		if (*(int*) ((char*) v12 + 0x25) != 0 && *v12 != -1) {
 			memcpy(record, v12, 0x2d);
-			building = (unsigned int*) gm_StartFilteredEntitySearch(1, 1, *(int*) (record + 0x21));
+			building = gm_StartFilteredEntitySearch(1, 1, *(int*) (record + 0x21));
 			if (building != 0 && *(unsigned char*) building != 0) {
 				v8 = *(int*) ((char*) building + 0x61);
 				if (v8 != 0) {
@@ -74,10 +74,10 @@ void __cdecl gm_RebuildCrimeGrid(void)
 							v8 = v15 + 1 <= 8 ? v15 + 1 : 8;
 							v19 = v14 + 1 <= 8 ? v14 + 1 : 8;
 							v9 = (unsigned int) (v15 - 1 < 0) - 1 & (unsigned int) (v15 - 1);
-							if ((int) v9 <= v8) {
+							if (v9 <= v8) {
 								do {
 									v11 = (unsigned int) (v14 - 1 < 0) - 1 & (unsigned int) (v14 - 1);
-									if ((int) v11 <= v19) {
+									if (v11 <= v19) {
 										v6 = (float*) ((v11 + v9 * 8) * 0x18 + CRIME_GRID_START);
 										v10 = (v19 - v11) + 1;
 										do {
@@ -89,7 +89,7 @@ void __cdecl gm_RebuildCrimeGrid(void)
 										} while (v10);
 									}
 									v9 += 1;
-								} while ((int) v9 <= v8);
+								} while (v9 <= v8);
 							}
 						}
 					}

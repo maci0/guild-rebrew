@@ -141,7 +141,7 @@ int __cdecl txt_CompileTextResources(char* definitionPath, char* writeHeader)
 	txt_EntryCount = 0;
 	g_6b7fa4 = 0;
 	v10 = 0x4800;
-	p = (char*) strrchr(definitionPath, '\\');
+	p = strrchr(definitionPath, '\\');
 	if (p != 0) {
 		memset(g_1052e00, 0, 0x100);
 		memset(path, 0, 0x104);
@@ -149,11 +149,11 @@ int __cdecl txt_CompileTextResources(char* definitionPath, char* writeHeader)
 		strcpy(g_1052f00, path);
 		strcat(g_1052f00, "text\\");
 		strcpy(g_1052e00, definitionPath);
-		p = (char*) strrchr(g_1052e00, '\\');
+		p = strrchr(g_1052e00, '\\');
 		if (p != 0) {
 			*p = 0;
 		}
-		p = (char*) strrchr(g_1052e00, '\\');
+		p = strrchr(g_1052e00, '\\');
 		if (p != 0) {
 			*p = 0;
 		}
@@ -179,16 +179,16 @@ int __cdecl txt_CompileTextResources(char* definitionPath, char* writeHeader)
 		if (strstr(line, "//") != 0) {
 			goto pass1_done;
 		}
-		p = (char*) strstr(line, "#outputpath");
+		p = strstr(line, "#outputpath");
 		if (p != 0) {
-			p = (char*) strchr(p, '"');
+			p = strchr(p, '"');
 			if (p == 0) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
 			p++;
-			q = (char*) strchr(p, '"');
+			q = strchr(p, '"');
 			if (q == 0) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
@@ -197,16 +197,16 @@ int __cdecl txt_CompileTextResources(char* definitionPath, char* writeHeader)
 			*q = 0;
 			strcpy(g_1052e00, p);
 		}
-		p = (char*) strstr(line, "#headerfile");
+		p = strstr(line, "#headerfile");
 		if (p != 0) {
-			p = (char*) strchr(p, '"');
+			p = strchr(p, '"');
 			if (p == 0) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
 			p++;
-			q = (char*) strchr(p, '"');
+			q = strchr(p, '"');
 			if (q == 0) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
@@ -215,16 +215,16 @@ int __cdecl txt_CompileTextResources(char* definitionPath, char* writeHeader)
 			*q = 0;
 			strcpy(g_1335000, p);
 		}
-		p = (char*) strstr(line, "#include");
+		p = strstr(line, "#include");
 		if (p != 0) {
-			p = (char*) strchr(p, '"');
+			p = strchr(p, '"');
 			if (p == 0) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
 			p++;
-			q = (char*) strchr(p, '"');
+			q = strchr(p, '"');
 			if (q == 0) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
@@ -293,7 +293,7 @@ pass1_done:
 						sprintf(msg, "Syntax error in file %s in line %i", fileName, lineNo);
 						MessageBoxA((HWND) 0, msg, "Error in textfile", 0x30);
 					}
-					v10 = (int) strlen(line);
+					v10 = strlen(line);
 					break;
 				case '{':
 					txt_ParseRandomText(p);
@@ -306,7 +306,7 @@ pass1_done:
 							v20--;
 						}
 					}
-					v10 = (int) strlen(line);
+					v10 = strlen(line);
 					break;
 				case '*':
 					if (line[v10 + 1] == '/') {
@@ -334,7 +334,7 @@ pass1_done:
 					strncpy(g_11cd000[v18], line + v10, endPos - v10);
 					for (k = 0; k < 8; k++) {
 						if (v14 <= starts[k]) {
-							g_14a0b20[v18] = (unsigned char) k;
+							g_14a0b20[v18] = k;
 							memset(rec[k], 0, 0x80);
 							starts[k] = v14;
 							starts[k + 1] = v14 + 0xa;
@@ -372,8 +372,8 @@ pass1_done:
 				case '"':
 					v10++;
 					v14++;
-					p = (char*) strchr(line + v10, '"');
-					k = (int) (p - (line + v10));
+					p = strchr(line + v10, '"');
+					k = (p - (line + v10));
 					if (k < 0) {
 						sprintf(msg, "Syntax error in file %s in line %i", fileName, lineNo);
 						MessageBoxA((HWND) 0, msg, "Error in textfile", 0x30);
@@ -386,12 +386,12 @@ pass1_done:
 						break;
 					}
 					strncpy(msg, line + v10, k);
-					p = (char*) strstr(msg, "/*");
+					p = strstr(msg, "/*");
 					if (p != 0) {
 						v10 += k + 1;
 						v14 += k + 1;
 						while (p != 0) {
-							r = (char*) strstr(msg, "*/");
+							r = strstr(msg, "*/");
 							if (r < p) {
 								sprintf(msg, "Syntax error in file %s in line %i: Missing '/*'", fileName, lineNo);
 								MessageBoxA((HWND) 0, msg, "Error in textfile", 0x30);
@@ -403,9 +403,9 @@ pass1_done:
 								break;
 							}
 							memmove(p, r + 2, strlen(r + 2) + 1);
-							p = (char*) strstr(msg, "/*");
+							p = strstr(msg, "/*");
 						}
-						k = (int) strlen(msg);
+						k = strlen(msg);
 						if (strlen(&txt_TextBuffer[txt_EntryCount * 0x1000]) + k > 0xfff) {
 							sprintf(msg, "String too long in file %s in line %i", inc[fileIndex], lineNo);
 							m_FreeTracked(txt_TextBuffer);
@@ -430,12 +430,12 @@ pass1_done:
 					if (line[v10] == ',') {
 						do {
 							v10 += 2;
-							p = (char*) strchr(line + v10, '"');
-							k = (int) (p - (line + v10));
+							p = strchr(line + v10, '"');
+							k = (p - (line + v10));
 							if (k < 0) {
 								sprintf(msg, "Syntax error in file %s in line %i", fileName, lineNo);
 								MessageBoxA((HWND) 0, msg, "Error in textfile", 0x30);
-								v10 = (int) strlen(line);
+								v10 = strlen(line);
 								break;
 							}
 							msg[0] = '|';
@@ -498,7 +498,7 @@ pass1_done:
 			if (offset > g_6b7fa4) {
 				ReportClientMessage("txt_OpenText():Zugriffsverletzung!");
 			}
-			len = (int) strlen(&txt_TextBuffer[v10 * 0x1000]);
+			len = strlen(&txt_TextBuffer[v10 * 0x1000]);
 			for (k = 0; k < len; k++) {
 				if (txt_TextEntries[v10][k] == '|') {
 					txt_TextEntries[v10][k] = 0;
@@ -507,12 +507,12 @@ pass1_done:
 		}
 		strcpy(line, g_1052e00);
 		strcat(line, fileName);
-		q = (char*) strrchr(line, '.');
+		q = strrchr(line, '.');
 		if (q != 0) {
 			*q = 0;
 		}
 		strcpy(BANK(fileIndex).name, fileName);
-		q = (char*) strrchr(BANK(fileIndex).name, '.');
+		q = strrchr(BANK(fileIndex).name, '.');
 		if (q != 0) {
 			*q = 0;
 		}
@@ -532,7 +532,7 @@ pass1_done:
 		fwrite(&BANK(fileIndex).first, 4, 1, fp);
 		fwrite(&BANK(fileIndex).count, 4, 1, fp);
 		for (v10 = startEntry; v10 < txt_EntryCount; v10++) {
-			k = (int) (txt_TextEntries[v10] - BANK(fileIndex).text);
+			k = (txt_TextEntries[v10] - BANK(fileIndex).text);
 			fwrite(&k, 4, 1, fp);
 		}
 		for (v10 = startEntry; v10 < txt_EntryCount; v10++) {

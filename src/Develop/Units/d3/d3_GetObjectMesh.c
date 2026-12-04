@@ -21,11 +21,11 @@ void* __cdecl d3_GetObjectMesh(char* sceneObject, int* out)
 	if (v1 == 0) {
 		goto done;
 	}
-	if (*(char*) (sceneObject + 0x4a0) != 0) {
+	if (sceneObject[0x4a0] != 0) {
 		if (*(int*) (v1 + 0x264) != 0 && (*(unsigned char*) (v1 + 0x2a1) & 2) != 0 && *(int*) (v1 + 0x268) == 0) {
 			*(int*) (*(int*) (sceneObject + 0x318) + 0x268) = (int) d3_CreateObjectMesh(v1);
 		}
-		if (*(char*) (sceneObject + 0x4a0) != 0) {
+		if (sceneObject[0x4a0] != 0) {
 			v1 = *(char**) (sceneObject + 0x318); v2 = *(char**) (v1 + 0x268);
 			if (v2 != 0) {
 				if (((int (__stdcall*) (void*, int, void**)) *(void**) (*(int*) v2 + 0x38)) (v2, 0x2000, (void**) &buf) >= 0) {

@@ -30,7 +30,7 @@ void __cdecl amt_CalcOfficeHolderAges(int n, int* dst, int* src)
 	t[14] = 0x2d;
 	j = gm_RandomMod(15);
 	for (i = 0; i < n; i++) {
-		amt_FindOfficeSlotByKey((char) src[i], buf);
+		amt_FindOfficeSlotByKey(src[i], buf);
 		dst[i] = t[j] - amt_GetRoleLevel((unsigned char) buf[8]) / 2;
 		j = (j + 1) % 15;
 	}

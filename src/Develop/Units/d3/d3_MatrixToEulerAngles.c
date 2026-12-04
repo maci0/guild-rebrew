@@ -8,14 +8,14 @@ void __cdecl d3_MatrixToEulerAngles(float* m, float* e)
 {
 	float c;
 
-	c = (float)(sqrt(m[0] * m[0] + m[4] * m[4]));
+	c = (sqrt(m[0] * m[0] + m[4] * m[4]));
 	if (c > 1.9073486328125e-06) {
-		e[0] = (float)(atan2(m[9], m[10]));
-		e[1] = (float)(atan2(-m[8], c));
-		e[2] = (float)(atan2(m[4], m[0]));
+		e[0] = (atan2(m[9], m[10]));
+		e[1] = (atan2(-m[8], c));
+		e[2] = (atan2(m[4], m[0]));
 	} else {
-		e[0] = (float)(atan2(-m[6], m[5]));
-		e[1] = (float)(atan2(-m[8], c));
+		e[0] = (atan2(-m[6], m[5]));
+		e[1] = (atan2(-m[8], c));
 		e[2] = 0.0f;
 	}
 }

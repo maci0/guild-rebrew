@@ -138,7 +138,7 @@ char __cdecl SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lo
 				t = o->tex[i];
 				if (t != 0) {
 					d3_EncodeTextureFlags((unsigned char*) t, (unsigned char*) &v28, (unsigned char*) &v24);
-					r = d3_LoadTexture(d->name, *(unsigned int*) ((char*) t + 0x6c), (unsigned char) v28, (unsigned char) v24);
+					r = d3_LoadTexture(d->name, *(unsigned int*) ((char*) t + 0x6c), v28, v24);
 					if (r != 0) {
 						found = 0;
 						if (refresh) {

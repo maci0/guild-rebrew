@@ -23,9 +23,9 @@ int __cdecl ai_EvaluateLaw0x01(char* e, int unused, int* choice)
 	job = gm_MapEntityStatRange(*(unsigned char*) (e + 0x164));
 	m = (gm_GetEntitySkill(e, 4) - (gm_GetCitySkillAverage(4) + 1.0f) * 0.003968254f)
 		* 0.023809524f;
-	y = (float) ((*(float*) (e + 0xf4) - 2.0) * *(float*) (e + 0xfc));
-	w = (float) ((*(float*) (e + 0x100) - 2.0) * *(float*) (e + 0x108));
-	z = (float) ((*(float*) (e + 0x10c) - 2.0) * *(float*) (e + 0x114));
+	y = ((*(float*) (e + 0xf4) - 2.0) * *(float*) (e + 0xfc));
+	w = ((*(float*) (e + 0x100) - 2.0) * *(float*) (e + 0x108));
+	z = ((*(float*) (e + 0x10c) - 2.0) * *(float*) (e + 0x114));
 	n = gm_SumStraftatSeverity(*(int*) (e + 4));
 	if (job == 0xb || job == 0xc)
 		m = m + 7.0f;

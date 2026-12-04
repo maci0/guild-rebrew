@@ -23,26 +23,26 @@ int __cdecl gm_NotifyHochzeit(char* event)
 	void* e2;
 	char* p;
 
-	e1 = gm_LookupEntityRecordById(*(int*) ((char*) event + 0x34));
-	e2 = gm_LookupEntityRecordById(*(int*) ((char*) event + 0x38));
+	e1 = gm_LookupEntityRecordById(*(int*) (event + 0x34));
+	e2 = gm_LookupEntityRecordById(*(int*) (event + 0x38));
 	if (e1 != 0) {
-		if (e2 != 0 && *(char*) ((char*) e1 + 9) != *(char*) ((char*) e2 + 9)) {
-			if (*(char*) ((char*) e1 + 2) == 6 || *(char*) ((char*) e1 + 2) == 7) {
+		if (e2 != 0 && *((char*) e1 + 9) != *((char*) e2 + 9)) {
+			if (*((char*) e1 + 2) == 6 || *((char*) e1 + 2) == 7) {
 				io_FormatTextBuffer(buf, 0x11c3, *(unsigned short*) e2);
 				he_SendCmdMessage(e1, event, buf, str_PA_WERBUNG_EVENT_ZUSAGE_M1_00);
 			}
-			if (*(char*) ((char*) e1 + 2) == 6 || *(char*) ((char*) e1 + 2) == 7 ||
-			    *(char*) ((char*) e1 + 2) == 5) {
+			if (*((char*) e1 + 2) == 6 || *((char*) e1 + 2) == 7 ||
+			    *((char*) e1 + 2) == 5) {
 				io_FormatTextBuffer(buf, 0x11c4, *(unsigned short*) e1, *(unsigned short*) e2);
 				for (p = gm_EntityIdField; (int) p < (int) (gm_EntityIdField + 0x65400); p += 0x21c) {
-					if ((*(char*) (p - 2) == 6 || *(char*) (p - 2) == 7) &&
+					if ((*(p - 2) == 6 || *(p - 2) == 7) &&
 					    *(int*) p != *(int*) ((char*) e1 + 4) &&
 					    *(int*) p != *(int*) ((char*) e2 + 4)) {
 						he_PostEntityMessage(*(int*) p, -1, buf, 0, 0x5fe, str_PA_WERBUNG_EVENT_NACHRICHT_HOCHZEIT_M1_00);
 					}
 				}
 			}
-			if (*(char*) ((char*) e1 + 2) == 6 || *(char*) ((char*) e1 + 2) == 7) {
+			if (*((char*) e1 + 2) == 6 || *((char*) e1 + 2) == 7) {
 				return 1;
 			}
 		}

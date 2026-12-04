@@ -42,11 +42,11 @@ int __cdecl gm_ApplyWealthPercentCredit(void* request)
 	}
 	roll = gm_RandomMod(2);
 	d = (double) roll + *(double*) WEALTH_CREDIT_RANDOM_BASE;
-	n = (int) (((double) gm_CalcPersonWealth(*(unsigned short*) p) * d) *
+	n = (((double) gm_CalcPersonWealth(*(unsigned short*) p) * d) *
 	    *(double*) WEALTH_CREDIT_RATE);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) request, *(char*) WEALTH_CREDIT_CURRENCY, n);
 	he_PostEntityMessage(*(int*) ((char*) p + 4), *(int*) ((char*) p + 4), buf,
-	    (unsigned) strlen(buf) > 0x100, 0x603, 0);
+	    strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }

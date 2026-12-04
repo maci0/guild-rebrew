@@ -69,9 +69,9 @@ void __cdecl d3_FocusCameraOnEntity(Ent* entity)
 	obj = entity->obj;
 	d3_GetObjectVerticalBounds(obj, &lo, &hi);
 #if defined(REBREW_GOLD)
-	d3_TransposeMatrix4x4((int*) ((char*) d3_ActiveCamera + 0x18c), (int*) m);
+	d3_TransposeMatrix4x4((int*) (d3_ActiveCamera + 0x18c), (int*) m);
 #else
-	D3DXMatrixTranspose(m, (float*) ((char*) d3_ActiveCamera + 0x18c));
+	D3DXMatrixTranspose(m, (float*) (d3_ActiveCamera + 0x18c));
 #endif
 	a = d3_UnitAxisVectors[0] * -600.0f;
 	b = d3_UnitAxisVectors[1] * -600.0f;
@@ -88,9 +88,9 @@ void __cdecl d3_FocusCameraOnEntity(Ent* entity)
 	d[1] = q[1] - p[1];
 	d3_GetObjectVerticalBounds(obj, &lo, &hi);
 	n = off[1] / ((hi - lo) * 0.5f + d[1]);
-	q[0] = (float) (q[0] - (n * off[0] - off[0] * 1.8));
-	q[2] = (float) (q[2] - (n * off[2] - off[2] * 1.8));
-	cam = (char*) d3_ActiveCamera;
+	q[0] = (q[0] - (n * off[0] - off[0] * 1.8));
+	q[2] = (q[2] - (n * off[2] - off[2] * 1.8));
+	cam = d3_ActiveCamera;
 	*(int*) &rot[0] = *(int*) (cam + 0x84);
 	*(int*) &rot[1] = *(int*) (cam + 0x88);
 	*(int*) &rot[2] = *(int*) (cam + 0x8c);
@@ -99,11 +99,11 @@ void __cdecl d3_FocusCameraOnEntity(Ent* entity)
 	d3_CameraAnimating = 0;
 	h = d3_SampleAverageTerrainHeight(q);
 	q[1] = ((g_6a2560 - g_6a2558) * d3_CameraHeightFraction + g_6a2558) + h;
-	cam = (char*) d3_ActiveCamera;
+	cam = d3_ActiveCamera;
 	dx = q[0] - *(float*) (cam + 0x4c);
 	dy = q[1] - *(float*) (cam + 0x50);
 	dz = q[2] - *(float*) (cam + 0x54);
-	n = (float) g_6a256c;
+	n = g_6a256c;
 	len = (float) sqrt(dz * dz + dy * dy + dx * dx) * n * 0.0005f;
 	d3_AnimateObjectTransform(cam, q, rot, (int) MINV(MAXV(n, len), (float) (g_6a256c * 3)), 0x68);
 	d3_CameraTargetRotation[0] = rot[0];

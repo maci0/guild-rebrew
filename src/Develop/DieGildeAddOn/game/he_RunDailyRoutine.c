@@ -108,7 +108,7 @@ void __cdecl he_RunDailyRoutine(char* action)
 					else {
 						kind = *(unsigned char*) (DAILY_7F4CA2
 						       + *(unsigned short*) (*(int*) p + 0x27) * 0x21c);
-						if (kind != 6 && kind != 7 && (int) ch_CountCharacters(0, 0) < 0x20) {
+						if (kind != 6 && kind != 7 && ch_CountCharacters(0, 0) < 0x20) {
 							other = gm_SearchTable67(*(int*) (*(int*) (p + 0x18) + 0x2c));
 							if (other != 0 && *(int*) (other + 0x61) != 0) {
 								char* src;
@@ -118,7 +118,7 @@ void __cdecl he_RunDailyRoutine(char* action)
 								dst = *(char**) (other + 0x61);
 								d3_TransformPoint(src, src + 0x4c, v10);
 								d3_TransformPoint(dst, dst + 0x4c, v11);
-								dist = (float) sqrt(
+								dist = sqrt(
 								    (v10[0] - v11[0]) * (v10[0] - v11[0])
 								    + (v10[1] - v11[1]) * (v10[1] - v11[1])
 								    + (v10[2] - v11[2]) * (v10[2] - v11[2]));
@@ -170,7 +170,7 @@ next0:
 		*(int*) (action + 0x56) = gm_GameTimeHour;
 		*(int*) (action + 0x5a) = gm_GameTimeSliceDword;
 		*(unsigned short*) (action + 0x5e) = gm_GameTimeTailWord;
-		sim_SetSyncParams((int*) (action + 0x52), (int) g_696550[hour], 0, 0);
+		sim_SetSyncParams((int*) (action + 0x52), g_696550[hour], 0, 0);
 		*(int*) (action + 0x70) = 1;
 		*(int*) (action + 0xac) = 0;
 		return;

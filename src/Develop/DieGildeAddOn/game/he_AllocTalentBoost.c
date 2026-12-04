@@ -26,21 +26,21 @@ void __cdecl he_AllocTalentBoost(char* obj)
 		return;
 	}
 	{
-		otherAction = (char*) he_StartHandlungSearch(2, 2, idx, 0, 0x60);
+		otherAction = he_StartHandlungSearch(2, 2, idx, 0, 0x60);
 		while (otherAction != 0) {
 			if (otherAction != obj) {
 				he_FreeAction(obj);
 				return;
 			}
-			otherAction = (char*) he_fn_Handlung();
+			otherAction = he_fn_Handlung();
 		}
 		idx = *(unsigned short*) (obj + 8);
 		type = *(unsigned char*) (obj + 0xae);
 		shade = *(unsigned char*) (type + idx * 0x21c + 0x7f4d20);
-		t = (int) ((float) shade * *(float*) 0x664168 + *(float*) 0x6628a0);
-		tilt = (unsigned char) t;
-		tilt = (unsigned char) (tilt + 2);
-		tilt = (unsigned char) (tilt * 2);
+		t = ((float) shade * *(float*) 0x664168 + *(float*) 0x6628a0);
+		tilt = t;
+		tilt = (tilt + 2);
+		tilt = (tilt * 2);
 		*(unsigned char*) (obj + 0xac) = 0x15;
 		*(int*) (obj + 0x70) = 0;
 		*(unsigned char*) (obj + 0xad) = tilt;

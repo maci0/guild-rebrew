@@ -161,7 +161,7 @@ done:
                 *(int*) (e + 0x70) = state;
                 goto tail;
             }
-            if (gm_CompareGameTime((void*) &gm_GameTime, rec + 0x18) <= 0)
+            if (gm_CompareGameTime(&gm_GameTime, rec + 0x18) <= 0)
                 goto tail;
             if (*(unsigned char*) (rec + 0x26) & 0x80) {
                 if (!((*(unsigned char*) (e + 0xf0) & 2)
@@ -177,7 +177,7 @@ done:
             }
             *(int*) (e + 0x70) = state;
             goto tail;
-        } else if (gm_CompareGameTime((void*) &gm_GameTime, e + 0x52) > 0) {
+        } else if (gm_CompareGameTime(&gm_GameTime, e + 0x52) > 0) {
             goto exit_clear;
         }
 tail:
@@ -225,7 +225,7 @@ body1:
                     *(int*) (e + 0xec) = 0;
                 }
                 if (flags & 0x40) {
-                    if (!(*(unsigned char*) &gm_ClientModeFlags & 4))
+                    if (!(*&gm_ClientModeFlags & 4))
                         *(int*) &tb_TimerPaused = 0;
                 }
             }
@@ -257,7 +257,7 @@ exit_a:
                 *(int*) (e + 0xec) = 0;
             }
             if (*(unsigned char*) (e + 0xf0) & 0x40) {
-                if (!(*(unsigned char*) &gm_ClientModeFlags & 4))
+                if (!(*&gm_ClientModeFlags & 4))
                     *(int*) &tb_TimerPaused = 0;
             }
             if (g_14ce8d8 != 0) {
@@ -268,7 +268,7 @@ exit_a:
         }
 exit_clear:
         if (*(unsigned char*) (e + 0xf0) & 0x40) {
-            if (!(*(unsigned char*) &gm_ClientModeFlags & 4))
+            if (!(*&gm_ClientModeFlags & 4))
                 *(int*) &tb_TimerPaused = 0;
         }
 exit_b:

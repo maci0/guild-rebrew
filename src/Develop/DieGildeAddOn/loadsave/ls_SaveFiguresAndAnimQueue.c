@@ -49,7 +49,7 @@ int __cdecl ls_SaveFiguresAndAnimQueue(unsigned int handle)
 	count = 0;
 	for (i = 0; i < 0x5008; i++) {
 		idx = *(unsigned short*) (lpObjekteINST + i * 0x43);
-		if (*(char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[idx])) == 0x1d) {
+		if (*(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[idx])) == 0x1d) {
 			count += 1;
 		}
 	}
@@ -59,7 +59,7 @@ int __cdecl ls_SaveFiguresAndAnimQueue(unsigned int handle)
 	i = 0;
 	do {
 		idx = *(unsigned short*) (i + lpObjekteINST);
-		if (*(char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[idx])) == 0x1d) {
+		if (*(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[idx])) == 0x1d) {
 			n = *(int*) (i + lpObjekteINST + 0x3b);
 			if (vfs_WriteFigure(n, *(int*) (i + lpObjekteINST + 2), handle) == 0) {
 				return 0;
@@ -70,7 +70,7 @@ int __cdecl ls_SaveFiguresAndAnimQueue(unsigned int handle)
 	i = 0;
 	do {
 		src = i + tp_ch_ActionQueue;
-		if (*(char*) (src + 9) != 0) {
+		if (src[9] != 0) {
 			*(int*) (src + 0x14) = *(int*) *(int*) (src + 0x14);
 			*(int*) (src + 0x24) = ch_GetQueueEntryIndex(*(int*) (src + 0x24));
 			*(int*) (src + 0x28) = ch_GetQueueEntryIndex(*(int*) (src + 0x28));
@@ -91,7 +91,7 @@ int __cdecl ls_SaveFiguresAndAnimQueue(unsigned int handle)
 				__asm { int 3 }
 			}
 			if (object != 0 && *(int*) (*(char**) (object + 0x34) + 0x204) != 0) {
-				flag = *(char*) (src + 9);
+				flag = src[9];
 				memcpy(&rec, src, 0x194);
 				if (vfs_fwrite(&flag, 1, 1, handle) <= 0) {
 					return 0;
@@ -132,7 +132,7 @@ int __cdecl ls_SaveFiguresAndAnimQueue(unsigned int handle)
 	i = 0;
 	do {
 		src = i + tp_ch_ActionQueue;
-		if (*(char*) (src + 9) != 0) {
+		if (src[9] != 0) {
 			*(int*) (src + 0x14) = *(int*) (0x14d0020 + *(int*) (src + 0x14) * 4);
 			*(int*) (src + 0x24) = ch_GetQueueEntryByIndex(*(int*) (src + 0x24));
 			*(int*) (src + 0x28) = ch_GetQueueEntryByIndex(*(int*) (src + 0x28));

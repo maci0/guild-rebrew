@@ -58,7 +58,7 @@ int __cdecl ai_StartBuergermeisterKerker(int a0, unsigned short *a1, int a2, Msg
     v7 = gm_SumQueryEntryValues(*(int *)(v6p + 0x14), gm_ActiveTownIndex);
     if ((targetEntity[0x5a] & 4) == 0)
     {
-        if ((int)targetEntity[0x5c] < (int)(gm_RandomMod(0x40) + 0x25))
+        if ((int)targetEntity[0x5c] < (gm_RandomMod(0x40) + 0x25))
         {
             v12.type = 4;
             v12.a = *(int *)(targetEntity + 1);

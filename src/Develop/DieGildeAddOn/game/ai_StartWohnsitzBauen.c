@@ -46,7 +46,7 @@ int __cdecl ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, C
 	unsigned int lo;
 	unsigned int hi;
 
-	if (*(char*) ((char*) entity + 2) == 3)
+	if (*((char*) entity + 2) == 3)
 		return 0;
 	if (a2 == 0) {
 		if (*(char*) request != 0)
@@ -81,7 +81,7 @@ int __cdecl ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, C
 				/* scan address and money value share one stack slot in the
 				 * native body; every hit path returns before the scan resumes */
 				p = gm_GetSeasonTreasury(entity, gm_ActiveTownIndex);
-				p = (int) ((float) p * 0.66f);
+				p = ((float) p * 0.66f);
 				out.kind = 0;
 				out.f1 = 0;
 				out.f2 = 0;
@@ -183,7 +183,7 @@ int __cdecl ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, C
 					out.kind = 4;
 					out.f1 = *(int*) (q + 1);
 					out.f2 = 1;
-					need = (int) ((float) gm_GetTypeProductValue(v) * 0.3f);
+					need = ((float) gm_GetTypeProductValue(v) * 0.3f);
 					if (!ai_PrepareBuildSite(a0, entity, a2, &cmd, &out, 0))
 						return 0;
 					if (p < need) {
@@ -203,7 +203,7 @@ int __cdecl ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, C
 					return 0;
 				if (!ai_PrepareBuildSite(a0, entity, a2, &cmd, &out, 1))
 					return 0;
-				if (*(char*) ((char*) entity + 2) != 5)
+				if (*((char*) entity + 2) != 5)
 					return 0;
 				need = gm_CalcBuildingCost(entity, cmd.f1);
 				if (p < need) {

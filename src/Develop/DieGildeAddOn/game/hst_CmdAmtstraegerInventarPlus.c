@@ -29,9 +29,9 @@ int __cdecl hst_CmdAmtstraegerInventarPlus(int unused0, int unused1, char* arg)
 	if (objId == 0) {
 		return 0;
 	}
-	for (i = 0, slot = (char*) &g_7f4e09; (int) slot < (int) ((int) &g_7f4e09 + 0x65400); slot += 0x21c, i++) {
-		if (gm_IsSlotActivePerson((unsigned short) i) != 0) {
-			if (*(char*) (slot - 3) != 0 || *slot != 0) {
+	for (i = 0, slot = (char*) &g_7f4e09; (int) slot < ((int) &g_7f4e09 + 0x65400); slot += 0x21c, i++) {
+		if (gm_IsSlotActivePerson(i) != 0) {
+			if (*(slot - 3) != 0 || *slot != 0) {
 				cm_SendSellObjekt(*(int*) (slot - 0x165), -1, objId, 1, gm_ActiveTownIndex, 0);
 			}
 		}

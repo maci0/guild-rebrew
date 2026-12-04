@@ -8,6 +8,6 @@ void __cdecl io_WriteRegistryFloat(int key, int name, float value)
 {
 	char buf[0x80];
 
-	sprintf(buf, str_fmt_float, (double) value);
+	sprintf(buf, str_fmt_float, value);
 	io_WriteRegistryString(key, name, buf);
 }

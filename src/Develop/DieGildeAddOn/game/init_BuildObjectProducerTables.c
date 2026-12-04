@@ -56,7 +56,7 @@ void __cdecl init_BuildObjectProducerTables(void)
 	for (n = 0; n < 0x2dc; n++) {
 		((int*) ADDR_99E0A0)[n] = 0x58;
 	}
-	bld = (unsigned char*) lpGebaeudePROT;
+	bld = lpGebaeudePROT;
 	((int*) ADDR_8F9480)[8] = 0x2f;
 	((int*) ADDR_8F9480)[7] = 0x32;
 	((int*) ADDR_8F9480)[6] = 0x29;

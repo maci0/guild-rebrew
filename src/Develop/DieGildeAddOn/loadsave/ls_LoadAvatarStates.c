@@ -47,11 +47,11 @@ int __cdecl ls_LoadAvatarStates(void* file)
 			}
 		}
 		*(int*) &fc[1] = 0;
-		fc[3] = (char) key;
-		fc[2] = (char) ((unsigned int) key >> 8);
+		fc[3] = key;
+		fc[2] = ((unsigned int) key >> 8);
 		fc[4] = 0;
-		fc[1] = (char) ((unsigned int) key >> 16);
-		fc[0] = (char) ((unsigned int) key >> 24);
+		fc[1] = ((unsigned int) key >> 16);
+		fc[0] = ((unsigned int) key >> 24);
 		sprintf(buf, g_68fea0, fc);
 next:;
 	}

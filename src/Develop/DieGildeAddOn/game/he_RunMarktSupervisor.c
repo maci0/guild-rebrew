@@ -113,7 +113,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 		he_FreeAction(action);
 		return;
 	}
-	v = gm_GetElapsedMinutes((void*) (action + 0x60), (void*) &gm_GameTime);
+	v = gm_GetElapsedMinutes((action + 0x60), &gm_GameTime);
 	if ((unsigned short) gm_GameTime.b > 0x14) {
 		he_FreeAction(action);
 		return;
@@ -146,7 +146,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 		if (((MARKET_STOCK_SLOT*)slot)->active == 0) {
 			continue;
 		}
-		kind = *(unsigned char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[((MARKET_STOCK_SLOT*)slot)->objekt_id].kind;
+		kind = *&((OBJECT_PROTOTYPE*) lpObjektePROT)[((MARKET_STOCK_SLOT*)slot)->objekt_id].kind;
 		if (kind != 0x25 && kind != 0x17) {
 			continue;
 		}
@@ -165,7 +165,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 		}
 		gm_RandomMod(10);
 		d = (double) v * g_665dd0;
-		uf.f = (float) (rec.f34 * 0.0714285746f * d);
+		uf.f = (rec.f34 * 0.0714285746f * d);
 		up.n = gm_RandomMod(100) & 0xffff;
 		uf.f = (up.n + 20.0f) * uf.f * 0.01f;
 		if (uf.f != flt_0_0) {
@@ -174,14 +174,14 @@ void __cdecl he_RunMarktSupervisor(char* action)
 			}
 		}
 		if (ub.n < rec.f34 * g_662908) {
-			rec.f10 = (int) (rec.f10 + uf.f);
+			rec.f10 = (rec.f10 + uf.f);
 			if (rec.f20 * g_662908 < rec.f24) {
 				cm_SendSellObjekt(*(int*) (ent + 2), -1,
-				    rec.id, (int) uf.f, gm_ActiveTownIndex, 0);
+				    rec.id, uf.f, gm_ActiveTownIndex, 0);
 				rec.f24 = rec.f34 * 0.0714285746f * d * g_662948 + rec.f24;
 			}
 		} else if (ub.n > rec.f34 * dbl_0_75) {
-			uf.f = (float) (rec.f34 * 0.0714285746f * d);
+			uf.f = (rec.f34 * 0.0714285746f * d);
 			rec.f24 = rec.f24 - uf.f * flt_0_6;
 			if (rec.f20 * 0.25 > rec.f24) {
 				rec.f24 = rec.f20 * 0.25;
@@ -213,7 +213,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 		if (((MARKET_STOCK_SLOT*)slot)->active == 0) {
 			continue;
 		}
-		kind = *(unsigned char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[((MARKET_STOCK_SLOT*)slot)->objekt_id].kind;
+		kind = *&((OBJECT_PROTOTYPE*) lpObjektePROT)[((MARKET_STOCK_SLOT*)slot)->objekt_id].kind;
 		if (kind == 0x25 || kind == 0x17) {
 			continue;
 		}
@@ -230,12 +230,12 @@ void __cdecl he_RunMarktSupervisor(char* action)
 			ub.n = 0;
 		}
 		gm_RandomMod(10);
-		g = (float) (rec.f20 * 0.0714285746f * ((double) v * g_665dd0));
+		g = (rec.f20 * 0.0714285746f * ((double) v * g_665dd0));
 		if (g != flt_0_0) {
 			rec.f2c = rec.f2c + g;
 		}
 		if (!(rec.f2c < flt_1_0)) {
-			t = (int) rec.f2c;
+			t = rec.f2c;
 			rec.f2c = rec.f2c - (float) t;
 		} else {
 			t = 0;
@@ -252,7 +252,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 			if (rec.f24 < g_6629c8) {
 				rec.f24 = 1.0f;
 			}
-			ub.n = (int) (t * g_664468);
+			ub.n = (t * g_664468);
 			if (ub.n < 1) {
 				ub.n = 1;
 			}
@@ -324,12 +324,12 @@ void __cdecl he_RunMarktSupervisor(char* action)
 			}
 			ub.n = gm_GetMsgField(ent, q);
 			uf.n = ub.n;
-			g = (float) (rec.f20 * 0.0714285746f * ((double) v * g_665dd0));
+			g = (rec.f20 * 0.0714285746f * ((double) v * g_665dd0));
 			rec.f2c = rec.f2c + g;
 			if (rec.f2c < flt_1_0) {
 				up.n = 0;
 			} else {
-				up.n = (int) rec.f2c;
+				up.n = rec.f2c;
 				rec.f2c = rec.f2c - (float) up.n;
 			}
 			if (ub.n != 0) {
@@ -387,7 +387,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 			if (q == 0) {
 				continue;
 			}
-			g = (float) (((MarktSlot*) scratch)->f20 * 0.0714285746f
+			g = (((MarktSlot*) scratch)->f20 * 0.0714285746f
 			    * ((double) v * g_665dd0));
 			uf.n = gm_RandomMod(3) & 0xffff;
 			uf.f = (float) uf.n + g;
@@ -395,13 +395,13 @@ void __cdecl he_RunMarktSupervisor(char* action)
 				uf.f = 1.0f;
 			}
 			ub.n = gm_eval_SlotVoll(ent,
-			    ((MarktSlot*) scratch)->id, (int) uf.f);
-			uf.f = (float) ub.n;
+			    ((MarktSlot*) scratch)->id, uf.f);
+			uf.f = ub.n;
 			ub.n = gm_GetMsgField(ent, q);
 			if (ub.n > ((MarktSlot*) scratch)->f20 * g_662908) {
 				cm_SendSellObjekt(*(int*) (ent + 2), -1,
 				    ((MarktSlot*) scratch)->id,
-				    (int) uf.f, gm_ActiveTownIndex, 0);
+				    uf.f, gm_ActiveTownIndex, 0);
 				((MarktSlot*) scratch)->f24 = g * g_662908
 				    + ((MarktSlot*) scratch)->f24;
 				if (((MarktSlot*) scratch)->f20 * dbl_3_0

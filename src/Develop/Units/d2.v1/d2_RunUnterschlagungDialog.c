@@ -70,7 +70,7 @@ int __cdecl d2_RunUnterschlagungDialog(char* entity, int* request)
     }
     amt_ProcessPrivilegeIncome(*p, 0, frame + 4);
     v = gm_RandomMod(0xb0) & 0xffff;
-    h2 = (int) ((double) (v + 0x19) * g_664138 * *(int*) (frame + 0x8));
+    h2 = ((double) (v + 0x19) * g_664138 * *(int*) (frame + 0x8));
     if (((u8*) actor)[2] != 6) {
         if (*(int*) (actor + 0x194) < 4)
             return 0x20;

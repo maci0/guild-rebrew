@@ -93,7 +93,7 @@ void __cdecl he_RunSchutzgeld(char* self)
 	}
 	*(int*) (self + 0x84) = -1;
 	if (ent == 0 || p == 0 || *(unsigned short*) (p + 0x27) == 0xffff) {
-		*(pos14_7f4c00*) (self + 0x52) = (*(pos14_7f4c00*) &gm_GameTime);
+		*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
 		gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, 2, 0);
 		*(int*) (self + 0x70) = -1;
 		*(int*) (self + 0x84) = cm_SendSetHE(-1, self);
@@ -104,24 +104,24 @@ void __cdecl he_RunSchutzgeld(char* self)
 		he_AssignActionSlot(p, 0, *(unsigned short*) ent, self);
 		cm_SendCancelCharacterActions(*(int*) (ent + 4));
 		ch_StartMovement(*(int*) (ent + 4), *(int*) (p + 1), -1, 0, 1, (char*) SCHUTZGELD_MOVEMENT_TAG);
-		*(pos14_7f4c00*) (self + 0x52) = (*(pos14_7f4c00*) &gm_GameTime);
+		*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
 		gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, 10, 0);
 		*(int*) (self + 0x70) = 2;
 		*(int*) (self + 0x84) = cm_SendSetHE(2, self);
 		return;
 	case 2:
 		if (*(int*) (*(int*) (ent + 0x184) + 0x128) != 0) {
-			*(pos14_7f4c00*) (self + 0x52) = (*(pos14_7f4c00*) &gm_GameTime);
+			*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
 			gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, step, 0);
 			*(int*) (self + 0x70) = 2;
 			*(int*) (self + 0x84) = cm_SendSetHE(2, self);
 			return;
 		}
-		*(int*) (self + 0xb4) = (int) (gm_CalculateGebaeudeValue(p, 100) * *(float*) SCHUTZGELD_VALUE_SCALE);
+		*(int*) (self + 0xb4) = (gm_CalculateGebaeudeValue(p, 100) * *(float*) SCHUTZGELD_VALUE_SCALE);
 		slotofs = *(unsigned short*) (p + 0x27) * 0x21c;
 		kind = *(unsigned char*) (slotofs + SCHUTZGELD_SLOT_KIND);
 		if (kind != 6 && kind != 7) {
-			*(pos14_7f4c00*) (self + 0x52) = (*(pos14_7f4c00*) &gm_GameTime);
+			*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
 			gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, (gm_RandomMod(0x10) & 0xffff) + 2, 0);
 			*(int*) (self + 0x70) = 3;
 			if (*(unsigned char*) (p + 0x5b) & 1) {
@@ -143,11 +143,11 @@ void __cdecl he_RunSchutzgeld(char* self)
 		msg.id = *(int*) (p + 1);
 		msg.seed = *(int*) (slotofs + SCHUTZGELD_OWNER_FIELD);
 		msg.value = *(int*) (self + 4);
-		msg.pos = (*(pos14_7f4c00*) &gm_GameTime);
+		msg.pos = (*&gm_GameTime);
 		msg.type = 0x63;
 		msg.code = 9;
 		cm_SendCopyEntityData((char*) &msg);
-		*(pos14_7f4c00*) (self + 0x52) = (*(pos14_7f4c00*) &gm_GameTime);
+		*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
 		gm_AddTime((pos14_7f4c00*) (self + 0x52), 3, 0, 0);
 		*(int*) (self + 0x70) = 3;
 		*(int*) (self + 0xb8) = 2;
@@ -164,8 +164,8 @@ void __cdecl he_RunSchutzgeld(char* self)
 				q = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (self + 0xbc));
 				*(int*) (q + 0x4d) = *(int*) (q + 0x4d) + *(int*) (self + 0xb4);
 			}
-			*(pos14_7f4c00*) (self + 0x52) = (*(pos14_7f4c00*) &gm_GameTime);
-			*(pos14_7f4c00*) (self + 0x44) = (*(pos14_7f4c00*) &gm_GameTime);
+			*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
+			*(pos14_7f4c00*) (self + 0x44) = (*&gm_GameTime);
 			gm_AddTime((pos14_7f4c00*) (self + 0x52), 0x30, 0, 0);
 			*(int*) (self + 0x70) = step;
 			*(int*) (self + 0x84) = cm_SendSetHE(step, self);
@@ -175,7 +175,7 @@ void __cdecl he_RunSchutzgeld(char* self)
 			return;
 		}
 		if (*(int*) (self + 0xb8) != 0) {
-			*(pos14_7f4c00*) (self + 0x52) = (*(pos14_7f4c00*) &gm_GameTime);
+			*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
 			gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, 5, 0);
 			*(int*) (self + 0x70) = step;
 			*(int*) (self + 0x84) = cm_SendSetHE(step, self);
@@ -184,7 +184,7 @@ void __cdecl he_RunSchutzgeld(char* self)
 			he_PostEntityMessage(i, i, buf, 0, 0x5f3, (char*) SCHUTZGELD_REFUSAL_TAG);
 			return;
 		} else {
-			*(pos14_7f4c00*) (self + 0x52) = (*(pos14_7f4c00*) &gm_GameTime);
+			*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
 			gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, 5, 0);
 			*(int*) (self + 0x70) = step;
 			*(int*) (self + 0x84) = cm_SendSetHE(step, self);
@@ -204,7 +204,7 @@ void __cdecl he_RunSchutzgeld(char* self)
 		he_AssignActionSlot(p, 0, *(unsigned short*) ent, 0);
 		cm_SendCancelCharacterActions(*(int*) (ent + 4));
 		ch_StartMovement(*(int*) (ent + 4), *(int*) (self + 0xbc), *(int*) (self + 0xc0), 0, 0, (char*) SCHUTZGELD_MOVEMENT_TAG);
-		*(pos14_7f4c00*) (self + 0x52) = (*(pos14_7f4c00*) &gm_GameTime);
+		*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
 		gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, 2, 0);
 		*(int*) (self + 0x70) = -1;
 		*(int*) (self + 0x84) = cm_SendSetHE(-1, self);

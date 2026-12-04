@@ -75,7 +75,7 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 			ent = (char*) d2_InteriorBuilding;
 		}
 	} else {
-		ent = (char*) d2_VisitedBuilding;
+		ent = d2_VisitedBuilding;
 	}
 	gm_GetBuildingTypeCategory((unsigned char) *ent);
 	d2_SetForm(windowId, 0);
@@ -111,22 +111,22 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 			key = 0x26;
 			delta = 0x11;
 			slot = g_row(i) + 0x3c;
-			*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_05c = 1;
-			*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_1e8 = -1;
-			*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_1ec = -1;
+			*&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_05c = 1;
+			*&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_1e8 = -1;
+			*&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_1ec = -1;
 			do {
 				if (*(int*) (slot - 0x38)) {
 					*(int*) slot = d2_AddWindowImage(delta, 0x3a,
 					                            *(int*) (slot - 0x38) + 0xdf,
 					                            g_row_handle(g_row(i)), -2);
-					*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_05c = 1;
+					*&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_05c = 1;
 					d2_SetElementFont(*(int*) slot, 0x54);
 					_itoa(g_id_field(g_row(i), key), numbuf, 10);
 					d2_SetControlText(*(int*) slot, (int) numbuf);
-					*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_1dc = -8;
-					*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_1e0 = 6;
-					*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_1e8 = -1;
-					*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_1ec = -1;
+					*&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_1dc = -8;
+					*&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_1e0 = 6;
+					*&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_1e8 = -1;
+					*&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_1ec = -1;
 				}
 				key += 2;
 				slot += 4;
@@ -150,10 +150,10 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 				}
 				if (idx < stock.n) {
 					if ((int) g_id_field(g_row(i), key) <= stock.vals[idx]) {
-						*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_1e4 = 0x74d;
+						*&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_1e4 = 0x74d;
 						pick = delta;
 					} else {
-						*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_1e4 = 0x74e;
+						*&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_1e4 = 0x74e;
 						if (status <= 1) {
 							status = 1;
 						}
@@ -162,7 +162,7 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 					}
 				} else {
 					status = 2;
-					*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_1e4 = 0x74f;
+					*&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_1e4 = 0x74f;
 					if (g_row_sel(g_row(i)) == cnt) {
 						delta = (unsigned int) g_id_field(g_row(i), key);
 						pick = delta;
@@ -173,7 +173,7 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 			cnt++;
 			slot += 4;
 		} while (key < 0x2e);
-		*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_1e4 = status + 0x750;
+		*&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_1e4 = status + 0x750;
 
 		found = he_StartHandlungSearch(2, 0, 4, 3, *(unsigned int*) (ent + 1));
 		while (found != 0) {
@@ -213,7 +213,7 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 				}
 			}
 			if (g_row_extra(g_row(i)) >= 0
-			    && *(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_extra(g_row(i))].value_008 != state) {
+			    && *&((D2_CONTROL_TL*)d2_Controls)[g_row_extra(g_row(i))].value_008 != state) {
 				d2_DestroyElement(g_row_extra(g_row(i)));
 				g_row_extra(g_row(i)) = -1;
 			}
@@ -222,10 +222,10 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 			}
 			delta = *(int*) (found + 0x18) + *(int*) (found + 0x14);
 			if (*found == 4) {
-				*(float*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_1f4.real =
+				*&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_1f4.real =
 					g_6629c8 - *(float*) (found + 0xb4) / *(float*) (found + 0xb8);
 			} else if (*found == 3) {
-				*(float*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_1f4.real =
+				*&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_1f4.real =
 					g_6629c8 - (float) *(int*) (found + 0xb0) / *(float*) (found + 0xb4);
 			}
 		} else {
@@ -234,7 +234,7 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 				g_row_extra(g_row(i)) = -1;
 			}
 			if (g_row_sub(g_row(i)) != -1) {
-				*(float*)&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_1f4.real = 0.0f;
+				*&((D2_CONTROL_TL*)d2_Controls)[g_row_sub(g_row(i))].value_1f4.real = 0.0f;
 			}
 			idx = 0;
 		}
@@ -242,7 +242,7 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 		slot = g_row(i) + 0x3c;
 		for (j = 4; j != 0; j--) {
 			if (*(int*) (slot - 0x38)) {
-				*(int*)&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_03c = 0;
+				*&((D2_CONTROL_TL*)d2_Controls)[*(int*) slot].value_03c = 0;
 			}
 			slot += 4;
 		}
@@ -260,7 +260,7 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 				io_AppendText((char*) (0x6aa194), delta, 0x51e, 0xb8, g_row_type(g_row(i)) * 2 + 0x9a8);
 			}
 		} else if (pick != 0) {
-			*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_item(g_row(i), key)].value_03c = 1;
+			*&((D2_CONTROL_TL*)d2_Controls)[g_row_item(g_row(i), key)].value_03c = 1;
 			d2_CurrentWindowId = g_row_last(g_row(i));
 			if (g_id_field(g_row(i), 0x36) == 1) {
 				switch (main_GetLanguage()) {
@@ -298,7 +298,7 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 			}
 		} else {
 			pick = 1;
-			*(int*)&((D2_CONTROL_TL*)d2_Controls)[g_row_item(g_row(i), key)].value_03c = 1;
+			*&((D2_CONTROL_TL*)d2_Controls)[g_row_item(g_row(i), key)].value_03c = 1;
 			d2_CurrentWindowId = g_row_last(g_row(i));
 			if (g_id_field(g_row(i), 0x36) == 1) {
 				switch (main_GetLanguage()) {

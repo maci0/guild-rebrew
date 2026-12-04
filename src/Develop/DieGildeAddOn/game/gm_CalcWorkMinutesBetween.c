@@ -25,7 +25,7 @@ int __cdecl gm_CalcWorkMinutesBetween(int* startTime, int* endTime)
     v3 = cur.a;
     v7 = endTime[0];
     if (v3 < v7) {
-        dayMinutes = (float) (*(unsigned short*) ((char*) &cur + 4) * 60 + *(int*) ((char*) &cur + 6));
+        dayMinutes = (*(unsigned short*) ((char*) &cur + 4) * 60 + *(int*) ((char*) &cur + 6));
         if (g_665c00 > dayMinutes) goto clamp1;
         if (dayMinutes < g_665bfc) {
         clamp1:
@@ -33,8 +33,8 @@ int __cdecl gm_CalcWorkMinutesBetween(int* startTime, int* endTime)
         } else {
             dayMinutes = g_665bfc;
         }
-        v5 = (int) dayMinutes;
-        minutes = (int) (g_665bfc - (float) v5);
+        v5 = dayMinutes;
+        minutes = (g_665bfc - (float) v5);
         cur.a = v3 + 1;
         sim_SetSyncParams((int*) &cur, 6, 0, 0);
         v3 = cur.a;
@@ -45,10 +45,10 @@ int __cdecl gm_CalcWorkMinutesBetween(int* startTime, int* endTime)
         v7 -= v3;
         do {
             dayMinutes = (float) minutes + g_665bf8;
-            minutes = (int) dayMinutes;
+            minutes = dayMinutes;
         } while (--v7);
     }
-    dayMinutes = (float) (*(unsigned short*) ((char*) endTime + 4) * 60 + *(int*) ((char*) endTime + 6));
+    dayMinutes = (*(unsigned short*) ((char*) endTime + 4) * 60 + *(int*) ((char*) endTime + 6));
     if (g_665c00 > dayMinutes) goto clamp2;
     if (dayMinutes < g_665bfc) {
     clamp2:
@@ -56,8 +56,8 @@ int __cdecl gm_CalcWorkMinutesBetween(int* startTime, int* endTime)
     } else {
         dayMinutes = g_665bfc;
     }
-    v5 = (int) dayMinutes;
-    dayMinutes = (float) (*(unsigned short*) ((char*) &cur + 4) * 60 + *(int*) ((char*) &cur + 6));
+    v5 = dayMinutes;
+    dayMinutes = (*(unsigned short*) ((char*) &cur + 4) * 60 + *(int*) ((char*) &cur + 6));
     if (g_665c00 > dayMinutes) goto clamp3;
     if (dayMinutes < g_665bfc) {
     clamp3:
@@ -65,6 +65,6 @@ int __cdecl gm_CalcWorkMinutesBetween(int* startTime, int* endTime)
     } else {
         dayMinutes = g_665bfc;
     }
-    v6 = (int) dayMinutes;
+    v6 = dayMinutes;
     return (minutes - v6) + v5;
 }

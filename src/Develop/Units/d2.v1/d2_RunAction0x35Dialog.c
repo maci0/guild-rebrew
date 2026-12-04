@@ -106,7 +106,7 @@ int __cdecl d2_RunAction0x35Dialog(unsigned short* obj)
 				*(int*) (ev + 0x5c) = (*(int*)&gm_GameTimeHour);
 				*(int*) (ev + 0x60) = gm_GameTimeSliceDword;
 				*(short*) (ev + 0x64) = gm_GameTimeTailWord;
-				ev[0x6d] = (char) gm_RandomMod(0x1d);
+				ev[0x6d] = gm_RandomMod(0x1d);
 				*(int*) (ev + 0x68) = *(int*) (obj + 2);
 				cm_SendCopyEntityData(ev);
 				res = 1;

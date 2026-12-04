@@ -18,9 +18,9 @@ int __cdecl ai_RunBeatUp(int actor, char* request)
     int targetEntity;
     int paramVal;
 
-    if (*(char*) request != 7)
+    if (*request != 7)
         return 0;
-    targetEntity = (int) gm_LookupEntityRecordById(*(int*) (request + 4));
+    targetEntity = gm_LookupEntityRecordById(*(int*) (request + 4));
     if (targetEntity == 0)
         return 0;
     memset(buf, 0, sizeof(buf));
@@ -29,7 +29,7 @@ int __cdecl ai_RunBeatUp(int actor, char* request)
     *(int*) (buf + 0xc) =
         (*(int*) (actor + 0x170) != 0) ? *(int*) (*(int*) (actor + 0x170) + 1) : -1;
     paramVal = *(int*) (request + 0x10);
-    *(char*) (buf + 0x36) = 1;
+    buf[0x36] = 1;
     *(int*) (buf + 0x84) = paramVal;
     *(int*) (buf + 0x60) = *(int*) (targetEntity + 4);
     *(int*) (buf + 0x58) = gm_SelectRandomEntityCandidate(targetEntity);

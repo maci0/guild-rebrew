@@ -63,9 +63,9 @@ void __cdecl ch_UpdateContextCharacters(void)
 					continue;
 				}
 				d = gm_LookupWeaponSpec(0x16e);
-				num = cut_RandMod((unsigned int) ((unsigned char) d[6] - (unsigned char) d[5])) + (unsigned char) d[5];
-				t = (int) ((double) num * *(float*) (e + 0x1c) * 0.01);
-				cm_RequestReduceLifespan(*(int*) (e + 4), t, (int) *(unsigned char*) (e + 8));
+				num = cut_RandMod(((unsigned char) d[6] - (unsigned char) d[5])) + (unsigned char) d[5];
+				t = ((double) num * *(float*) (e + 0x1c) * 0.01);
+				cm_RequestReduceLifespan(*(int*) (e + 4), t, *(unsigned char*) (e + 8));
 			}
 		}
 	}
@@ -79,7 +79,7 @@ void __cdecl ch_UpdateContextCharacters(void)
 		if (s != 0 && *(int*) s == 0x172) {
 			t = 0;
 			if ((*(char**) 0x6f0d74) != 0) {
-				t = gm_GetEntityControlMask((int) *(unsigned short*) (*(char**) 0x6f0d74), e);
+				t = gm_GetEntityControlMask(*(unsigned short*) (*(char**) 0x6f0d74), e);
 			}
 			o = *(char**) (e + 0x184);
 			if (t & 0x800) {
@@ -101,7 +101,7 @@ void __cdecl ch_UpdateContextCharacters(void)
 					if (gm_EntitiesDifferByOwnerPtr(e, g) == 0) {
 						continue;
 					}
-					if (*(char*) (g + 8) == 0) {
+					if (g[8] == 0) {
 						continue;
 					}
 					v = gm_GetCharacterDistFromTarget(e, *(char**) (*(char**) (g + 0x184) + 0x34));
@@ -113,11 +113,11 @@ void __cdecl ch_UpdateContextCharacters(void)
 					}
 				}
 				e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
-				d3_SetSubtreeVisible((int) e34, (unsigned char) found);
+				d3_SetSubtreeVisible((int) e34, found);
 				if (found) {
-					t = (int) (255.0f - flt_0_01 * best * 255.0f);
+					t = (255.0f - flt_0_01 * best * 255.0f);
 					memset(&color, 0, sizeof(color));
-					color.c = 0; color.a = (unsigned char) t;
+					color.c = 0; color.a = t;
 					e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
 					*(unsigned char*) (e34 + 0x212) &= 0xfd;
 					e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
@@ -131,7 +131,7 @@ void __cdecl ch_UpdateContextCharacters(void)
 		}
 	other_effect:
 		s = gm_FindEntitySlot(e);
-		if (s != 0 && *(int*) (s + 4) == 2 && *(char*) (s + 0x1d) != 0) {
+		if (s != 0 && *(int*) (s + 4) == 2 && s[0x1d] != 0) {
 			g = gm_LookupEntityRecordIn32SlotTable(*(int*) (s + 0x10));
 			if (g != 0) {
 				o = *(char**) (e + 0x184);
@@ -143,8 +143,8 @@ void __cdecl ch_UpdateContextCharacters(void)
 					v = d3_ComputeYawToTarget(e34, (float*) (g34 + 0x4c));
 					o = *(char**) (e + 0x184);
 					s = (char*) *(int*) (o + 0x128);
-					if (s == 0 || (*(char*) (s + 9) != 0x2d && *(char*) (s + 9) != 0x3a)) {
-						if (0.08 < (double) fabs(v)) {
+					if (s == 0 || (s[9] != 0x2d && s[9] != 0x3a)) {
+						if (0.08 < fabs(v)) {
 							double d;
 							d = v * 0.25;
 							e34 = *(char**) (o + 0x34);

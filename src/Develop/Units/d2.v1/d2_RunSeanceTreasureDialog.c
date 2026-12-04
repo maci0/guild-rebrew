@@ -79,7 +79,7 @@ void __cdecl d2_RunSeanceTreasureDialog(char* e, char* res)
 		amt = MIN(MAX((int) (gm_CalcPersonWealth(gm_LocalPlayerSlot) * 0.25f), 0x27100), 0xc3500);
 		cm_RequestMoveCredits(((struct house*)gm_EntitySlotTable)[gm_LocalPlayerSlot].handle, -1, gm_ActiveTownIndex, amt);
 		memset(ev, 0, sizeof(ev));
-		ev[4] = (char) 0x8e;
+		ev[4] = 0x8e;
 		*(int*) (ev + 8) = ((struct house*)gm_EntitySlotTable)[gm_LocalPlayerSlot].handle;
 		*(int*) (ev + 0xc) = *(int*) (e + 1);
 		*(int*) (ev + 0x28) = (*(int*)&gm_GameTime);

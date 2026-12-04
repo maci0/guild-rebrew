@@ -88,11 +88,11 @@ int __cdecl OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, in
 			g_14cc5b8 = RegisterClassExA(&wc);
 		}
 		if (flags & 0x80) {
-			hwnd = CreateWindowExA(8, "MOVIEWNDCLASS", (char*) str_empty, 0x86000000,
+			hwnd = CreateWindowExA(8, "MOVIEWNDCLASS", str_empty, 0x86000000,
 			    0, 0, GetSystemMetrics(0), GetSystemMetrics(1), 0, 0, inst, 0);
 			ShowCursor(0);
 		} else {
-			hwnd = CreateWindowExA(8, "MOVIEWNDCLASS", (char*) str_empty, 0xcf0000,
+			hwnd = CreateWindowExA(8, "MOVIEWNDCLASS", str_empty, 0xcf0000,
 			    0x80000000, 0x80000000, 0x80000000, 0x80000000, 0, 0, inst, 0);
 		}
 		flags |= 0x100;
@@ -152,7 +152,7 @@ int __cdecl OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, in
 			if ((*(long (__stdcall**) (Com*, int*, int*)) (filter->vt + 0x88 / 4))(filter, &client.left, &client.top) < 0) {
 				goto fail;
 			}
-			scaled = (int) ((double) ((rc.right - rc.left) * client.top) / (double) client.left);
+			scaled = ((double) ((rc.right - rc.left) * client.top) / (double) client.left);
 			rc.top = (rc.bottom - rc.top >> 1) - (scaled >> 1);
 			rc.bottom = scaled + rc.top;
 		}
@@ -162,7 +162,7 @@ int __cdecl OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, in
 			if ((*(long (__stdcall**) (Com*, int*, int*)) (filter->vt + 0x88 / 4))(filter, &client.left, &client.top) < 0) {
 				goto fail;
 			}
-			scaled = (int) ((double) (w * client.top) / (double) client.left);
+			scaled = ((double) (w * client.top) / (double) client.left);
 			if (flags & 1) {
 				GetClientRect(hwnd, &client);
 				rc.left = (client.right - client.left >> 1) - (w >> 1);

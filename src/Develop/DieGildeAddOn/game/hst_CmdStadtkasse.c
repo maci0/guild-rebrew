@@ -60,7 +60,7 @@ int __cdecl hst_CmdStadtkasse(int unused1, int unused2, char *argText)
 			return 1;
 		}
 		while (1) {
-			type = g_item_def_table[*(unsigned short *) item * 0x41];
+			type = g_item_def_table[*item * 0x41];
 			if (type == 9) {
 				break;
 			}
@@ -75,10 +75,10 @@ int __cdecl hst_CmdStadtkasse(int unused1, int unused2, char *argText)
 		}
 		if (dir == -1) {
 			factor = (int) argText * 0.01f;
-			cm_RequestTransferCurrencyNoKill(-1, *(int *) ((char *) q + 2), 0, (int) (factor * amount));
+			cm_RequestTransferCurrencyNoKill(-1, *(int *) ((char *) q + 2), 0, (factor * amount));
 		} else if (dir == 1) {
 			factor = (int) argText * 0.01f;
-			cm_RequestTransferCurrencyNoKill(*(int *) ((char *) q + 2), -1, 0, (int) (factor * amount));
+			cm_RequestTransferCurrencyNoKill(*(int *) ((char *) q + 2), -1, 0, (factor * amount));
 		}
 		return 1;
 	}

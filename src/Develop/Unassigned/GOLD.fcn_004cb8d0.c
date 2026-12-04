@@ -10,8 +10,8 @@ int __cdecl fcn_004cb8d0(int a, char *b)
 	r = amt_ApplyOfficeAssignment(a + 0x10);
 	z = 0;
 	if (b != 0) {
-		flag = (unsigned char)((r == z) + 1);
-		*(unsigned char *)(b + 1) = (unsigned char)z;
+		flag = ((r == z) + 1);
+		*(unsigned char *)(b + 1) = z;
 		*(unsigned char *)b = flag;
 		*(int *)(b + 6) = z;
 	}

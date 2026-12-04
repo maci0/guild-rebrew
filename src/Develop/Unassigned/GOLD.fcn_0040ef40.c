@@ -16,6 +16,6 @@ int __cdecl fcn_0040ef40(int *slot, unsigned char *tag)
 	}
 	cur = *(unsigned char *)(obj + 0x212);
 	t = *tag;
-	*(unsigned char *)(obj + 0x212) = (unsigned char)((cur & ~0x0c) | ((t << 2) & 0x0c));
+	*(unsigned char *)(obj + 0x212) = ((cur & ~0x0c) | ((t << 2) & 0x0c));
 	return 1;
 }

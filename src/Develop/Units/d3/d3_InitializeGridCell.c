@@ -2,7 +2,7 @@
 /* ADDRESS: GOLDDE 0x00438210 */
 void __cdecl d3_InitializeGridCell(char* a)
 {
-	a[0x1ee] = (char) 0xff;
+	a[0x1ee] = 0xff;
 	*(int*) (a + 0x1e8) = 0;
 	a[0x1f0] = 0;
 	*(int*) (a + 0x1d4) = 0;

@@ -86,7 +86,7 @@ void __cdecl evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
 	if (pos > 0) {
 		ip->depth++;
 		for (k = 0; k < fn->argc; k++) {
-			sym = (EvtSymbol*) evt_EvaluateExpression(0);
+			sym = evt_EvaluateExpression(0);
 			if (fn->types[k] == 6) {
 				strcpy(storage[k], (char*) sym);
 			} else {
@@ -99,7 +99,7 @@ void __cdecl evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
 		ip->frame->depth = ip->depth;
 	} else {
 		n = fn->argc;
-		incoming = (int*) g_6b7ea0;
+		incoming = g_6b7ea0;
 		for (k = 0; k < n; k++) {
 			if (fn->types[k] == 6) {
 				strcpy(storage[k], (char*) 0x14cb540 + k * 0x60);
@@ -114,7 +114,7 @@ void __cdecl evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
 	slot->splice = ip->splice;
 	slot->code = (char*) fn;
 	for (k = 0, param = fn->params, type = fn->types; k < fn->argc; k++, param++, type++) {
-		sym = (EvtSymbol*) evt_AllocateLocalVariable(ip, *type, 1, *param);
+		sym = evt_AllocateLocalVariable(ip, *type, 1, *param);
 		if (sym == 0) {
 			evt_LogScriptError(ip, ip->depth, (char*) 0x6794c0);
 			evt_RequestScriptExit((char*) ip);
@@ -125,10 +125,10 @@ void __cdecl evt_EnterFunction(EvtContext* ip, EvtFunction* fn)
             *(int*) sym->data = args[k];
             break;
         case 2:
-            *sym->data = (char) args[k];
+            *sym->data = args[k];
             break;
 		case 7:
-			*(float*) sym->data = (float) args[k];
+			*(float*) sym->data = args[k];
 			break;
 		case 6:
 			strcpy(sym->data, storage[k]);

@@ -19,7 +19,7 @@ int __cdecl sbs_CreateSet(char* s)
 	if (sbs_BankManager == 0 || sbs_FindSet(s) != 0) {
 		return -1;
 	}
-	list = (char*) sbs_GetLastSet();
+	list = sbs_GetLastSet();
 	buf = m_alloc(0x40, (char*) 0x678fe0);
 	if (list != 0) {
 		*(char**) (list + 0x3c) = buf;

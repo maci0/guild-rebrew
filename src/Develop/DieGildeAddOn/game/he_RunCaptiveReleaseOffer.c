@@ -33,7 +33,7 @@ void __cdecl he_RunCaptiveReleaseOffer(int action)
 		he_FreeAction(action);
 		return;
 	}
-	if (*(char*) ((char*) b + 2) != 6 && *(char*) ((char*) b + 2) != 7) {
+	if (*((char*) b + 2) != 6 && *((char*) b + 2) != 7) {
 		if (gm_CompareGameTime((char*) action + 0x52, (int) &g_7f4c00) > 0) {
 			return;
 		}
@@ -52,7 +52,7 @@ void __cdecl he_RunCaptiveReleaseOffer(int action)
 		if (*(int*) ((int) &d2_DialogButtonAction + 0x6a8) != *(int*) (*(int*) (action + 0x74) + 8)) {
 			return;
 		}
-		selection = *(int*) &d2_DialogButtonAction;
+		selection = *&d2_DialogButtonAction;
 		if (selection == -1) {
 			return;
 		}

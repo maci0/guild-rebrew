@@ -77,9 +77,9 @@ void __cdecl cut_UpdateCombatEffects(void)
 					continue;
 				}
 				d = gm_LookupWeaponSpec(0x16e);
-				num = cut_RandMod((unsigned int) ((unsigned char) d[6] - (unsigned char) d[5]));
+				num = cut_RandMod(((unsigned char) d[6] - (unsigned char) d[5]));
 				num += (unsigned char) d[5];
-				cm_RequestReduceLifespan(*(int*) (e + 4), (int) ((double) num * *(float*) (e + 0x1c) * 0.01), (int) *(unsigned char*) (e + 8));
+				cm_RequestReduceLifespan(*(int*) (e + 4), ((double) num * *(float*) (e + 0x1c) * 0.01), *(unsigned char*) (e + 8));
 			}
 		}
 	}
@@ -93,7 +93,7 @@ void __cdecl cut_UpdateCombatEffects(void)
 		if (s != 0 && *(int*) s == 0x172) {
 			t = 0;
 			if (cut_ActivePlayerEntity != 0) {
-				t = gm_GetEntityControlMask((int) *(unsigned short*) cut_ActivePlayerEntity, e);
+				t = gm_GetEntityControlMask(*(unsigned short*) cut_ActivePlayerEntity, e);
 			}
 			o = *(char**) (e + 0x184);
 			if (t & 0x800) {
@@ -118,7 +118,7 @@ void __cdecl cut_UpdateCombatEffects(void)
 					if (gm_EntitiesDifferByOwnerPtr(e, g) == 0) {
 						continue;
 					}
-					if (*(char*) (g + 8) == 0) {
+					if (g[8] == 0) {
 						continue;
 					}
 					v = gm_CalcEntityFlatDistance(e, *(char**) (*(char**) (g + 0x184) + 0x34));
@@ -130,10 +130,10 @@ void __cdecl cut_UpdateCombatEffects(void)
 					}
 				}
 				e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
-				d3_SetSubtreeVisible((int) e34, (unsigned char) found);
+				d3_SetSubtreeVisible((int) e34, found);
 				if (found) {
-					t = (int) (255.0f - best * 0.01f * 255.0f);
-					c.r = (unsigned char) t;
+					t = (255.0f - best * 0.01f * 255.0f);
+					c.r = t;
 					c.g = 0;
 					c.f0 = 0;
 					c.f1 = 0;
@@ -151,7 +151,7 @@ void __cdecl cut_UpdateCombatEffects(void)
 		}
 	other_effect:
 		s = gm_FindEntitySlot(e);
-		if (s != 0 && *(int*) (s + 4) == 2 && *(char*) (s + 0x1d) != 0) {
+		if (s != 0 && *(int*) (s + 4) == 2 && s[0x1d] != 0) {
 			g = gm_LookupEntityRecordIn32SlotTable(*(int*) (s + 0x10));
 			if (g != 0) {
 				o = *(char**) (e + 0x184);
@@ -163,8 +163,8 @@ void __cdecl cut_UpdateCombatEffects(void)
 					v = d3_ComputeYawToTarget(e34, (float*) (g34 + 0x4c));
 					o = *(char**) (e + 0x184);
 					s = (char*) *(int*) (o + 0x128);
-					if (s == 0 || (*(char*) (s + 9) != 0x2d && *(char*) (s + 9) != 0x3a)) {
-						if (g_664ee8 < (double) fabs(v)) {
+					if (s == 0 || (s[9] != 0x2d && s[9] != 0x3a)) {
+						if (g_664ee8 < fabs(v)) {
 							e34 = *(char**) (*(char**) (e + 0x184) + 0x34);
 							d3_SetObjectEulerRotation(e34, *(int*) (e34 + 0x84), *(float*) (e34 + 0x88) + v * 0.25, *(int*) (e34 + 0x8c));
 						}

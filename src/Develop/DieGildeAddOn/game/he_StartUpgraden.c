@@ -18,10 +18,10 @@ int __cdecl he_StartUpgraden(char* p)
 	char* e;
 
 	v = 0;
-	s = (char*) gm_LookupEntityRecordById(*(int*)(p + 0xac));
+	s = gm_LookupEntityRecordById(*(int*)(p + 0xac));
 	if (s != 0
 	    && (*(char**)(s + 0x17c) == 0 || *(unsigned char*)*(char**)(s + 0x17c) != 0x8f)
-	    && (e = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*)(p + 0x10))) != 0) {
+	    && (e = gm_StartFilteredEntitySearch(1, 1, *(int*)(p + 0x10))) != 0) {
 		if (*(int*)(p + 0xb4) != -1)
 			v = gm_QueryEntities(*(int*)(e + 0x5d), 2, 6, 1, *(int*)(p + 0xb4));
 		*(pos14_7f4c00*) (p + 0x52) = gm_GameTime;

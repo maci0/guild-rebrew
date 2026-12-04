@@ -96,7 +96,7 @@ void __cdecl gm_RefreshLocalMarketStock(int season)
 				}
 				result = gm_QueryEntities(*(int*) ((char*) result + 0x14), 1, 4, 0x11);
 				if (result != 0 && *(unsigned char*) ((char*) result + 0x1c) != count)
-					*(unsigned char*) ((char*) result + 0x1c) = (unsigned char) count;
+					*(unsigned char*) ((char*) result + 0x1c) = count;
 			}
 		}
 	}

@@ -16,7 +16,7 @@ int __cdecl cm_SendCutCommand55(void* entity, int kind, void* data)
 
 	*(int*) (buf + 0x10) = *cut_ActiveCutscene;
 	buf[0] = 0x55;
-	buf[0x14] = (char) kind;
+	buf[0x14] = kind;
 	memcpy(buf + 0x35, data, 0x2c);
 	if (entity != 0) {
 		sceneObj = *(char**) ((char*) entity + 0x184);

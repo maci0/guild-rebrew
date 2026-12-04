@@ -10,9 +10,9 @@ void __cdecl d2_SetElementFont(int i, int v)
 
 	e = &((D2_CONTROL_TL*)d2_Controls)[i];
 	*(int*)&e->font = v;
-	switch (*(int*)&e->kind) {
+	switch (*&e->kind) {
 	case 0x40:
-		*(int*) (((int) &d2_Controls + 0x32c) + *(int*)&e->value_088 * 0x3cc) = v;
+		*(int*) (((int) &d2_Controls + 0x32c) + *&e->value_088 * 0x3cc) = v;
 		break;
 	case 0x41:
 		*(int*) ((int) &g_102d278 + *(int*)&e->value_088 * 0x160) = v;

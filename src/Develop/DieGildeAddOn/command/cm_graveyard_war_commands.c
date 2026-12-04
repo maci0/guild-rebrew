@@ -80,7 +80,7 @@ int __cdecl cm_DispatchGraveyardCommand(char* input, char* response)
 		response[1] = 0;
 		*(int*) (response + 6) = 0;
 	}
-	if (*(int*) &nt_ClientSocket != -1) {
+	if (*&nt_ClientSocket != -1) {
 		*(int*) &g_699364 = *(int*) (input + 0x27);
 	} else {
 		*(int*) (input + 0x2b) = rand();

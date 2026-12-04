@@ -12,7 +12,7 @@ void __cdecl gm_DispatchDebugSubsystemKeys(void)
     int i;
     char dialog_buf[124];
 
-    switch ((unsigned char)*(unsigned char *)0x14cf950) {
+    switch (*(unsigned char *)0x14cf950) {
     case 37:
         object_entry = *(void **)0x7e2a9c;
         if (object_entry)

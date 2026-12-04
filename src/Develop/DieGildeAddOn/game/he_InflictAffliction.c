@@ -64,7 +64,7 @@ int __cdecl he_InflictAffliction(char* off, float chance, int kind, float* out)
 		}
 		roll = gm_RandomMod(tmp[0]);
 		x = roll & 0xffff;
-		d = (int) ((float) x * *(float*) &tmp[1]);
+		d = ((float) x * *(float*) &tmp[1]);
 		if (x == 0) {
 			return type;
 		}

@@ -45,7 +45,7 @@ void __cdecl he_StartHausbrand(char* obj)
 
 
 
-	*(char*) (obj + 0xb4) = 0;
+	obj[0xb4] = 0;
 	e = gm_StartFilteredEntitySearch(1, 1, *(int*) (obj + 0xac));
 	if (e == 0) {
 		he_FreeAction(obj);
@@ -57,7 +57,7 @@ void __cdecl he_StartHausbrand(char* obj)
 		d3_TransformPoint(a, (float*) (a + 0x4c), posA);
 		b = *(char**) (target + 0x61);
 		d3_TransformPoint(b, (float*) (b + 0x4c), posB);
-		d = sqrt((double) ((posA[2] - posB[2]) * (posA[2] - posB[2])
+		d = sqrt(((posA[2] - posB[2]) * (posA[2] - posB[2])
 			+ (posA[1] - posB[1]) * (posA[1] - posB[1])
 			+ (posA[0] - posB[0]) * (posA[0] - posB[0]))) * 0.001;
 	} else {
@@ -68,5 +68,5 @@ void __cdecl he_StartHausbrand(char* obj)
 	}
 	d *= *(int*) (obj + 0xb0);
 	*(int*) (obj + 0x84) = -1;
-	*(int*) (obj + 0xb0) = (int) d;
+	*(int*) (obj + 0xb0) = d;
 }

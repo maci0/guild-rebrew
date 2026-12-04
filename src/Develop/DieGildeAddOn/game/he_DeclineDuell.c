@@ -45,7 +45,7 @@ void __cdecl he_DeclineDuell(char* a0, char* firstEntity, unsigned char* secondE
 			ret = role.v[1];
 		}
 		else {
-			ret = (unsigned short) gm_RandomMod(3) + 1;
+			ret = gm_RandomMod(3) + 1;
 		}
 	}
 	amt_AdjustOfficeHoldersFavor(secondEntity, ret, -9 - (int) (gm_GetEntitySkill(firstEntity, 4) * 8.0f) - (gm_RandomMod(8) & 0xffff));

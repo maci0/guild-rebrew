@@ -95,7 +95,7 @@ void __cdecl d2_RunCompareDialog(void)
 	io_AppendText((char*) (0x1f35));
 	d2_SetForm(dlg, 2);
 	for (i = 0; i < count; i++) {
-		fl = (int) (list[i].f1c * 100.0f);
+		fl = (list[i].f1c * 100.0f);
 		h = d2_AddElementToWindow(0x28, (count <= 4 ? 0x50 : 0x3a) * i + (count <= 4 ? 0x14 : 2),
 			((House*)gm_EntitySlotTable)[list[i].id].f54, d2_CurrentWindowId);
 		((Slot*)g_f8f080)[h].shown = 1;

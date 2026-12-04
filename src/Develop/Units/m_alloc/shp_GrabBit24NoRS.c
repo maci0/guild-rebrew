@@ -45,24 +45,24 @@ unsigned int* __cdecl shp_GrabBit24NoRS(int x, int y, int width,
 	black[1] = 0;
 	black[2] = 0;
 	xmax = 0;
-	xmin = (unsigned short) width;
+	xmin = width;
 	ymax = 0;
-	ymin = (unsigned short) height;
-	v6 = (unsigned int*) m_alloc((width * 0xc + 4) * height + 0x32, (char*) SHP_TAG_TMP_ADDR);
+	ymin = height;
+	v6 = m_alloc((width * 0xc + 4) * height + 0x32, (char*) SHP_TAG_TMP_ADDR);
 	for (row = 0; row < height; row++) {
 		for (col = 0; col < width; col++) {
 			v20 = &pixels[((y + row) * SHP_PITCH(stride) + x + col) * 3];
 			if (d2_CompareRgb(v20, (char*) &SHP_KEY_RGB) && col > (int) xmax) {
-				xmax = (unsigned short) col;
+				xmax = col;
 			}
 			if (d2_CompareRgb(v20, (char*) &SHP_KEY_RGB) && col < (int) xmin) {
-				xmin = (unsigned short) col;
+				xmin = col;
 			}
 			if (d2_CompareRgb(v20, (char*) &SHP_KEY_RGB) && row > (int) ymax) {
-				ymax = (unsigned short) row;
+				ymax = row;
 			}
 			if (d2_CompareRgb(v20, (char*) &SHP_KEY_RGB) && row < (int) ymin) {
-				ymin = (unsigned short) row;
+				ymin = row;
 			}
 		}
 	}
@@ -73,25 +73,25 @@ unsigned int* __cdecl shp_GrabBit24NoRS(int x, int y, int width,
 		ymin = 0;
 	}
 	*(unsigned short*) ((char*) v6 + 4) = xmin;
-	*(unsigned short*) ((char*) v6 + 6) = (unsigned short) (xmax + 1);
+	*(unsigned short*) ((char*) v6 + 6) = (xmax + 1);
 	*(unsigned short*) ((char*) v6 + 8) = ymin;
-	*(unsigned short*) ((char*) v6 + 0xa) = (unsigned short) (ymax + 1);
+	*(unsigned short*) ((char*) v6 + 0xa) = (ymax + 1);
 	*(unsigned short*) ((char*) v6 + 0xe) = xmin;
 	*(unsigned short*) ((char*) v6 + 0x10) = ymin;
-	*(unsigned short*) ((char*) v6 + 0x12) = (unsigned short) (xmax + 1);
-	*(unsigned short*) ((char*) v6 + 0x14) = (unsigned short) (ymax + 1);
+	*(unsigned short*) ((char*) v6 + 0x12) = (xmax + 1);
+	*(unsigned short*) ((char*) v6 + 0x14) = (ymax + 1);
 	if (d2_CompareRgb((char*) SHP_MARKER_A_ADDR, black)) {
 		for (row = 0; row < height; row++) {
 			for (col = 0; col < width; col++) {
 				v20 = &pixels[((y + row) * SHP_PITCH(stride) + x + col) * 3];
 				if (!d2_CompareRgb(v20, (char*) SHP_MARKER_B_ADDR)) {
-					xmin = (unsigned short) col;
-					ymin = (unsigned short) row;
+					xmin = col;
+					ymin = row;
 					d2_WritePixelRgb(v20, SHP_KEY_RGB.r, SHP_KEY_RGB.g, SHP_KEY_RGB.b);
 				}
 				if (!d2_CompareRgb(v20, (char*) SHP_MARKER_A_ADDR)) {
-					xmax = (unsigned short) col;
-					ymax = (unsigned short) row;
+					xmax = col;
+					ymax = row;
 					d2_WritePixelRgb(v20, SHP_KEY_RGB.r, SHP_KEY_RGB.g, SHP_KEY_RGB.b);
 				}
 			}
@@ -101,18 +101,18 @@ unsigned int* __cdecl shp_GrabBit24NoRS(int x, int y, int width,
 	*(unsigned short*) ((char*) v6 + 0x18) = ymin;
 	*(unsigned short*) ((char*) v6 + 0x1a) = xmax;
 	*(unsigned short*) ((char*) v6 + 0x1c) = ymax;
-	*(unsigned int*) v6 = 0x32;
+	*v6 = 0x32;
 	v8 = (unsigned int*) ((char*) v6 + 0x32);
 	for (row = 0; row < (int) *(unsigned short*) ((char*) v6 + 0xa); row++) {
 		memcpy(v8, &pixels[((y + row) * SHP_PITCH(stride) + x) * 3], *(unsigned short*) ((char*) v6 + 6) * 3);
 		v8 = (unsigned int*) ((char*) v8 + *(unsigned short*) ((char*) v6 + 6) * 3);
 		*(unsigned int*) ((char*) v6 + 0x2e) += *(unsigned short*) ((char*) v6 + 6);
-		*(unsigned int*) v6 += *(unsigned short*) ((char*) v6 + 6) * 3;
+		*v6 += *(unsigned short*) ((char*) v6 + 6) * 3;
 	}
 	*(unsigned int*) ((char*) v6 + 0x2a) = 0;
-	*(char*) ((char*) v6 + 0xd) = a5;
+	*((char*) v6 + 0xd) = a5;
 	*(unsigned int*) ((char*) v6 + 0x26) = 0xffffffff;
-	v8 = (unsigned int*) m_alloc(*v6, (char*) SHP_TAG_OUT_ADDR);
+	v8 = m_alloc(*v6, (char*) SHP_TAG_OUT_ADDR);
 	memcpy(v8, v6, *v6);
 	m_FreeTracked(v6);
 	return v8;

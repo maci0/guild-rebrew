@@ -45,7 +45,7 @@ int *__cdecl d2_OpenJournalBook(unsigned int a0, int a1, char a2, ...)
     unsigned int *v10;
     unsigned int *v1;
 
-    v3 = (int *)m_alloc(0x274, (char *)ADDR_6A3180);
+    v3 = m_alloc(0x274, (char *)ADDR_6A3180);
     if (v3 == 0)
         return 0;
     v4 = d3_FindSceneObjectByName(a0, 1);
@@ -66,8 +66,8 @@ int *__cdecl d2_OpenJournalBook(unsigned int a0, int a1, char a2, ...)
         v3[1] = 0;
     index = 0;
     *(unsigned char *)(*v3 + 0x215) = *(unsigned char *)(*v3 + 0x215) & 0xf7;
-    *(char *)((char *)v3 + 0x271) = a2;
-    *(char *)((char *)v3 + 0x270) = 0;
+    *((char *)v3 + 0x271) = a2;
+    *((char *)v3 + 0x270) = 0;
     v3[0x9a] = -1;
     v3[0x9b] = -1;
     v5 = a2;
@@ -118,7 +118,7 @@ int *__cdecl d2_OpenJournalBook(unsigned int a0, int a1, char a2, ...)
 finish:
     if ((unsigned char)(*(int *)&g_6b7ff9) != 0)
     {
-        *(char *)((char *)v3 + 0x272) = (*(int *)&g_6b7ff9);
+        *((char *)v3 + 0x272) = (*(int *)&g_6b7ff9);
         d3_SetFogEnabled(0);
     }
     sb_PlayVoice(g_7747c4, (char *)ADDR_6A313C, 1, 0x3f, 0x7f, 0, 0);

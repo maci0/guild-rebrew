@@ -11,7 +11,7 @@ int __cdecl ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 	int total_size;
 	int entry_size;
 
-	switch ((unsigned char) *cmd_payload) {
+	switch (*cmd_payload) {
 	case 0x3:
 		return 0x1c;
 	case 0x13:

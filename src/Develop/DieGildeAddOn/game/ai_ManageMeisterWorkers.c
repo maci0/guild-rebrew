@@ -90,10 +90,10 @@ void __cdecl ai_ManageMeisterWorkers(char* meister)
 		if (*(char**) (rec + 0x16c) != *(char**) (meister + 0x16c)) {
 			continue;
 		}
-		if (*(char*) (rec + 0x165) == 0) {
+		if (rec[0x165] == 0) {
 			continue;
 		}
-		if (*(char*) (rec + 0x165) != (char)((BUILDING_PROTOTYPE*)ent)->role_230) {
+		if (rec[0x165] != (char)((BUILDING_PROTOTYPE*)ent)->role_230) {
 			continue;
 		}
 		if (*(int*) (rec + 0x174) < 4) {
@@ -135,13 +135,13 @@ void __cdecl ai_ManageMeisterWorkers(char* meister)
 			sp += 4;
 		}
 	}
-	if (n >= (int) (((BUILDING_PROTOTYPE*)lpGebaeudePROT)
+	if (n >= (((BUILDING_PROTOTYPE*)lpGebaeudePROT)
 	                                    [*(unsigned char*) (*(char**) (meister + 0x16c))].capacity_231
 	                + ((BUILDING_PROTOTYPE*)lpGebaeudePROT)
 	                                     [*(unsigned char*) (*(char**) (meister + 0x16c))].capacity_232)) {
 		return;
 	}
-	tick = (int) gm_GetHireWage((unsigned char*) ((char*) ADDR_7F4CA0
+	tick = gm_GetHireWage((unsigned char*) ((char*) ADDR_7F4CA0
 	                                           + *(unsigned short*) (*(char**) (meister + 0x16c) + 0x27) * 0x21c),
 	                          *(unsigned char*) (*(char**) (meister + 0x16c)), -1, 1);
 	if (n != 0) {
@@ -151,7 +151,7 @@ void __cdecl ai_ManageMeisterWorkers(char* meister)
 		if (*(int*) (meister + 0x1b8) < tick) {
 			return;
 		}
-		if ((int) (gm_RandomMod(0x48) & 0xffff) < (0x12 - n) * 2) {
+		if ((gm_RandomMod(0x48) & 0xffff) < (0x12 - n) * 2) {
 			return;
 		}
 	}

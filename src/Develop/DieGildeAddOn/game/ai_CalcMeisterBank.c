@@ -107,14 +107,14 @@ stock_done:
 			sum += d;
 			cm_SendLogAction("Bankmeister");
 			o = *(char**) (e + 0x16c);
-			cm_RequestMoveCredits(*(int*) (o + 1), -1, (char) i, d);
-			t = (int) (d * 1.03);
+			cm_RequestMoveCredits(*(int*) (o + 1), -1, i, d);
+			t = (d * 1.03);
 			o = *(char**) (e + 0x16c);
 			cm_RequestMoveCredits(
 				-1,
 				*(int*) (gm_EntityIdField +
 				         *(unsigned short*) (o + 0x27) * 0x21c),
-				(char) gm_ActiveTownIndex, t);
+				gm_ActiveTownIndex, t);
 			cm_SendTraceEnd("Bankmeister");
 		} else if (r > total * 6 / 0x14) {
 			d = r - total * 4 / 0x14;
@@ -124,10 +124,10 @@ stock_done:
 			cm_RequestMoveCredits(
 				*(int*) (gm_EntityIdField +
 				         *(unsigned short*) (o + 0x27) * 0x21c),
-				-1, (char) gm_ActiveTownIndex, d);
-			t = (int) (d * 1.03);
+				-1, gm_ActiveTownIndex, d);
+			t = (d * 1.03);
 			o = *(char**) (e + 0x16c);
-			cm_RequestMoveCredits(-1, *(int*) (o + 1), (char) i, t);
+			cm_RequestMoveCredits(-1, *(int*) (o + 1), i, t);
 			cm_SendTraceEnd("Bankmeister");
 		}
 	}
@@ -139,7 +139,7 @@ stock_done:
 		cm_RequestMoveCredits(
 			*(int*) (o + 1),
 			*(int*) (gm_EntityIdField + *(unsigned short*) (o + 0x27) * 0x21c),
-			(char) gm_ActiveTownIndex, (int) ((total - sum) * 0.8));
+			gm_ActiveTownIndex, ((total - sum) * 0.8));
 	} else {
 		o = *(char**) (e + 0x16c);
 		if (gm_SlotTableKindView[*(unsigned short*) (o + 0x27)].kind != 6 &&
@@ -148,8 +148,8 @@ stock_done:
 			cm_RequestMoveCredits(
 				*(int*) (gm_EntityIdField +
 				         *(unsigned short*) (o + 0x27) * 0x21c),
-				*(int*) (o + 1), (char) gm_ActiveTownIndex,
-				(int) (t - total * 2.25));
+				*(int*) (o + 1), gm_ActiveTownIndex,
+				(t - total * 2.25));
 		}
 	}
 	*(int*) (e + 0x1c8) |= 8;

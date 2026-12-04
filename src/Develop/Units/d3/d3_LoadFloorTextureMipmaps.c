@@ -30,7 +30,7 @@ int __cdecl d3_LoadFloorTextureMipmaps(char* floor, char* name, int slot)
             strcat(path, (char*)(0x5ebaa8 + i * 11));
             resolved = d3_ResolveTexturePath(path);
             if (resolved != 0) {
-                *(char**)(floor + 0x30 + idx * 4 + i * 32) = (char*)m_alloc(0x4000, "d3_fl:fltx_SourceData");
+                *(char**)(floor + 0x30 + idx * 4 + i * 32) = m_alloc(0x4000, "d3_fl:fltx_SourceData");
                 vfs_LoadBmpBuffer(resolved, *(char**)(floor + 0x30 + idx * 4 + i * 32), 0, 0x11);
             } else {
                 strcat(path, " not found (FloorTexture)!");

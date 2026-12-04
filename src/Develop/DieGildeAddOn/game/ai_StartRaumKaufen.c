@@ -40,7 +40,7 @@ int __cdecl ai_StartRaumKaufen(int unused, char* entity, int mode, char* itemReq
 		return 0;
 	amount = gm_GetSeasonTreasury(g_slot_table + *(unsigned short*) (building + 0x27) * 0x21c, gm_ActiveTownIndex);
 	if (*(float*) (itemReq + 0x14) > 0.0f && *(float*) (itemReq + 0x14) < 1.0f)
-		amount = (int) ((float) amount * *(float*) (itemReq + 0x14));
+		amount = ((float) amount * *(float*) (itemReq + 0x14));
 	who = gm_ActiveTownIndex;
 	if (amount < (int) gm_GetSeasonPrice(*(int*) (itemReq + 4), who))
 		return 0;

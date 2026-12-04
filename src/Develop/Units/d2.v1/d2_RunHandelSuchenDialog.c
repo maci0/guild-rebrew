@@ -178,7 +178,7 @@ void __cdecl d2_RunHandelSuchenDialog(int gebaeude, int a1)
 				req.f0c = *(int*) (gebaeude + 1);
 				*(pos14_7f4c00*)&req.f28 = gm_GameTime;
 
-				req.f5a = (unsigned short) ids[sel];
+				req.f5a = ids[sel];
 				req.f60 = *(int*) (a1 + 2);
 				cnt = 0;
 				p = gm_EntityIdField;
@@ -194,7 +194,7 @@ void __cdecl d2_RunHandelSuchenDialog(int gebaeude, int a1)
 				for (i = cnt; i < 6; i++) {
 					req.list[i] = -1;
 				}
-				req.f58 = (unsigned char) cnt;
+				req.f58 = cnt;
 				if (cnt != 0) {
 					d3snd_PlayWorkerOrderVoice();
 					sv_ClearObjectSelection();

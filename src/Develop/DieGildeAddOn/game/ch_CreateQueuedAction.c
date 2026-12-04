@@ -34,7 +34,7 @@ CH_ACTION* __cdecl ch_CreateQueuedAction(char* e, void (__cdecl* done)(CH_ACTION
 		return 0;
 	}
 	t->ausfuehren = ((Entry*)ch_ActionDefinitions)[kind].handler;
-	t->art = (char) kind;
+	t->art = kind;
 	t->besitzer = e;
 	t->zustand = 0;
 	va_start(ap, kind);

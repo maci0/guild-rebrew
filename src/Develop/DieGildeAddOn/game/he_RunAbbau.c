@@ -89,7 +89,7 @@ void __cdecl he_RunAbbau(char* self)
 						cm_RequestCopyEntityData(*(int*) (map + 4), ((int*) (self + 0x8c))[i], 2 - n, 0);
 				}
 			}
-			*(float*) (self + 0xc4) = (float) ((gm_CalcAvgEntityFavor(*(unsigned short*) map, 8, self + 0x8c)
+			*(float*) (self + 0xc4) = ((gm_CalcAvgEntityFavor(*(unsigned short*) map, 8, self + 0x8c)
 				- g_662908) * 0.25);
 skip_map:
 			*(unsigned char*) (self + 0xc8) = 0;
@@ -102,10 +102,10 @@ skip_map:
 			return;
 		do {
 			entry = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(unsigned short*) (self + 0xac)]);
-			prev = (float) *(int*) (self + 0xb0);
+			prev = *(int*) (self + 0xb0);
 			n = gm_CalcElapsedWorkMinutes(self + 0x60, self + 0x52, 0)
 				* (*(int*) (self + 0x18) + *(int*) (self + 0x14) * 2);
-			*(int*) (self + 0xb0) = (int) (prev - n * total);
+			*(int*) (self + 0xb0) = (prev - n * total);
 			while (*(int*) (self + 0xb0) <= 0) {
 				gm_ResolveEntityById(0, &o1, 0, *(int*) (self + 0xbc));
 				q = gm_QueryEntities(*(int*) (o1 + 0x14), 1, 0, *(unsigned short*) (self + 0xac));
@@ -127,7 +127,7 @@ skip_map:
 				cm_SendSellObjekt(*(int*) (self + 0xc0), *(int*) (self + 0xbc), *(unsigned short*) (self + 0xac),
 					n, gm_ActiveTownIndex, 0);
 				*(int*) (self + 0xb0) += *(int *)&((OBJECT_PROTOTYPE *)entry)->value_022;
-				*(float*) (self + 0xb4) = (float) *(int*) (self + 0xb0);
+				*(float*) (self + 0xb4) = *(int*) (self + 0xb0);
 			}
 			*(pos14_7f4c00*) (self + 0x60) = *(pos14_7f4c00*) (self + 0x52);
 			gm_AddTime(self + 0x52, 0, 0, 5);

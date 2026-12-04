@@ -28,7 +28,7 @@ void* __cdecl cut_FindLowestIdFlaggedCutscene(void)
 	unsigned int best;
 	int i;
 
-	best = (unsigned int) -1;
+	best = -1;
 	for (i = 0; i < 96; i++) {
 		if (((Ent114*)cut_Cutscenes)[i].active != 0 && ((Ent114*)cut_Cutscenes)[i].id != -1 && (((Ent114*)cut_Cutscenes)[i].flags & 1) != 0 &&
 		    best >= (unsigned int) ((Ent114*)cut_Cutscenes)[i].id) {

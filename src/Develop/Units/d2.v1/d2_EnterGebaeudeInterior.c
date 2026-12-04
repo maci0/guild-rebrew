@@ -76,11 +76,11 @@ void __cdecl d2_EnterGebaeudeInterior(unsigned char* building)
 	id = -1;
 	n = gm_CanEnterGebaeude(building);
 	if (n == 0) {
-		*(int*) &d2_InsideBuildingActive = 0;
+		*&d2_InsideBuildingActive = 0;
 		return;
 	}
 	g_774658 = g_774650 + 1;
-	building = (unsigned char*) *(int*) &d3_CurrentContextIndex;
+	building = (unsigned char*) *&d3_CurrentContextIndex;
 	*(int*) INTERIOR_RESET_ADDRESS = 0;
 	sv_ResetSelectionState();
 	sv_ClearObjectSelection();
@@ -106,7 +106,7 @@ void __cdecl d2_EnterGebaeudeInterior(unsigned char* building)
 			d2_SuppressOverlay = 0;
 		}
 		*(int*) &d2_InteriorBuilding = (int) buildingPtr;
-		*(int*) &evt_ActiveContextId = *(int*) (buildingPtr + 1);
+		*&evt_ActiveContextId = *(int*) (buildingPtr + 1);
 		g_67530c = *(int*) (buildingPtr + 1);
 		p = (unsigned char*) gm_QueryEntities(*(int*) (buildingPtr + 0x5d), 2, 6, 0, 0xfd);
 		if (p == 0) {
@@ -115,23 +115,23 @@ void __cdecl d2_EnterGebaeudeInterior(unsigned char* building)
 		g_675310 = *(int*) (p + 2);
 		d3_SelectSceneContext(n, 0);
 		d3_InitUniverse(3);
-		if (*(int*) &d3_CurrentFloor != 0) {
+		if (*&d3_CurrentFloor != 0) {
 			if (*(unsigned char*) FLOOR_MODE_ADDRESS == 2) {
-				*(unsigned char*) (*(int*) &d3_CurrentFloor + FLOOR_FLAGS_OFFSET) = (*(unsigned char*) (*(int*) &d3_CurrentFloor + FLOOR_FLAGS_OFFSET) & 0xe7) | 4;
+				*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) = (*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) & 0xe7) | 4;
 			} else {
-				*(unsigned char*) (*(int*) &d3_CurrentFloor + FLOOR_FLAGS_OFFSET) = (*(unsigned char*) (*(int*) &d3_CurrentFloor + FLOOR_FLAGS_OFFSET) & 0xeb) | 8;
+				*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) = (*(unsigned char*) (*&d3_CurrentFloor + FLOOR_FLAGS_OFFSET) & 0xeb) | 8;
 			}
 		}
 		d3_UpdateBuildingView((unsigned char*) *(int*) &d2_InteriorBuilding, *(unsigned short*) p);
 		d3_SetupInteriorScene(*(int*) &d2_InteriorBuilding, p);
-		if (*(int*) &d3_ActiveScene != 0) {
-			v10 = *(int*) (*(int*) &d3_ActiveScene + 0x3c8);
+		if (*&d3_ActiveScene != 0) {
+			v10 = *(int*) (*&d3_ActiveScene + 0x3c8);
 			if (v10 != 0 && *(int*) (v10 + 0x210) != 0) {
-				(*(Cb5a80d0a*) (v10 + 0x210))(*(int*) &d3_ActiveScene, 4, v10 + 0x214, 0);
+				(*(Cb5a80d0a*) (v10 + 0x210))(*&d3_ActiveScene, 4, v10 + 0x214, 0);
 			}
 		}
-		id = *(int*) &evt_LastGfxScriptId;
-		if (*(unsigned short*) (buildingPtr + 0x27) == *(unsigned short*) &gm_LocalPlayerSlot) {
+		id = *&evt_LastGfxScriptId;
+		if (*(unsigned short*) (buildingPtr + 0x27) == *&gm_LocalPlayerSlot) {
 			d3_SetNodePosition((char*) *(int*) &d3_ActiveCamera, (int*) (*(int*) &d3_ActiveCamera + 0x5c));
 			v10 = *(int*) &d3_ActiveCamera + 0x90;
 			v11 = *(int*) &d3_ActiveCamera;
@@ -207,28 +207,28 @@ void __cdecl d2_EnterGebaeudeInterior(unsigned char* building)
 	d3_CameraHorizontalIndex = 0;
 	d3_CameraVerticalStep = 0;
 	if (id != -1) {
-		p = (unsigned char*) evt_FindScriptById(id);
+		p = evt_FindScriptById(id);
 		if (p != 0) {
 			evt_RequestScriptExit(p);
 			evt_WaitForScriptExit(*(int*) (p + 0x100));
 		}
 	}
-	if (*(int*) &d3_ActiveScene != 0) {
-		n = *(int*) (*(int*) &d3_ActiveScene + 0x3c8);
+	if (*&d3_ActiveScene != 0) {
+		n = *(int*) (*&d3_ActiveScene + 0x3c8);
 		if (n != 0 && *(int*) (n + 0x294) != 0) {
-			(*(Cb5a80d0b*) (n + 0x294))(*(int*) &d3_ActiveScene, 5, n + 0x298, 0);
+			(*(Cb5a80d0b*) (n + 0x294))(*&d3_ActiveScene, 5, n + 0x298, 0);
 		}
 	}
-	if (*(int*) &evt_LastGfxScriptId != -1) {
-		evt_WaitForScriptExit(*(int*) &evt_LastGfxScriptId);
+	if (*&evt_LastGfxScriptId != -1) {
+		evt_WaitForScriptExit(*&evt_LastGfxScriptId);
 	}
 	d3snd_FreeObjectSoundBanks();
 	d3_CleanupBuildingScene(*(int*) &d2_InteriorBuilding);
 	d3_DeinitUniverse(3);
 	d3_SelectSceneContext((int) building, 0);
-	*(int*) &d2_SelectedPerson = 0;
+	*&d2_SelectedPerson = 0;
 	*(int*) &d2_InteriorBuilding = 0;
-	*(int*) &evt_ActiveContextId = 0;
+	*&evt_ActiveContextId = 0;
 	g_67530c = -1;
 	g_675310 = -1;
 	d3_ResetWorldSceneState();

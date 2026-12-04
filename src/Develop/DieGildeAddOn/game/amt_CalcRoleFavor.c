@@ -29,7 +29,7 @@ float __cdecl amt_CalcRoleFavor(int actor, int target, unsigned int buildingQual
 			if (gm_MapEntityStatRange(*(unsigned char*) (actor + 0x164)) == *tbl) {
 				v = *(float*) ((i + j * 10) * 4 + 0x5edc94);
 				if (buildingQual >= 2) {
-					v = v + (float) abs((int) v);
+					v = v + (float) abs(v);
 				}
 				break;
 			}

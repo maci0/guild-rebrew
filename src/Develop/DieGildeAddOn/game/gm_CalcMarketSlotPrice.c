@@ -40,7 +40,7 @@ float __cdecl gm_CalcMarketSlotPrice(int season, int slot)
 	}
 	e = gm_QueryEntities(*(int*) (store + 0x14), 1, 0, id);
 	if (e != 0) {
-		stock = (float) *(int*) (e + 0xe);
+		stock = *(int*) (e + 0xe);
 	}
 	last = ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].price;
 	scale = ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].price_factor / ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].basis;

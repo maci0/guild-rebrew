@@ -107,7 +107,7 @@ void __cdecl d2_RunStadtBauenDialog(void)
 			ofs = 0;
 		}
 		cost = gm_CalcBuildingCost((int)&((ENTITY_RECORD*)gm_EntitySlotTable)[
-		    (unsigned short)gm_LocalPlayerSlot], cat);
+		    gm_LocalPlayerSlot], cat);
 		last = rec->kind;
 		raw = d2_AddElementToWindow(ofs + 0x30, row - 0x30, cat + 0x427,
 		    d2_CurrentWindowId);
@@ -115,7 +115,7 @@ void __cdecl d2_RunStadtBauenDialog(void)
 		((D2_CONTROL_TL*)d2_Controls)[raw].value_05c = 1;
 		((D2_CONTROL_TL*)d2_Controls)[raw].flags_1d0 = 3;
 		src = *(char**) (cat * 0x38 + 0x14a6558);
-		dst = (char*) ((char*) &((D2_CONTROL_TL*)d2_Controls)[raw] + 0xcc);
+		dst = ((char*) &((D2_CONTROL_TL*)d2_Controls)[raw] + 0xcc);
 		do {
 			c = *src++;
 			*dst++ = c;

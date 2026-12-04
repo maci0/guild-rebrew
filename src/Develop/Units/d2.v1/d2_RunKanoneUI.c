@@ -123,7 +123,7 @@ void __cdecl d2_RunKanoneUI(char* obj)
     d2_ResetUiInputAndBounds();
     d2_InsideBuildingActive = 0;
     d2_HoverTextBuffer[0] = 0;
-    sp = (char*) d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, 0x67d67c, 0x5a, 1);
+    sp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, 0x67d67c, 0x5a, 1);
     while (!(*(u8*) sp & 4))
         main_RunFrameLoop(0, flags | 0x100);
 
@@ -148,7 +148,7 @@ void __cdecl d2_RunKanoneUI(char* obj)
         }
     }
 
-    d3_SetViewport((float) g_1040494,
+    d3_SetViewport(g_1040494,
                  (float) d2_ScreenHeight - 150.0f,
                  0.0f, 75.0f,
                  *(float*) 0x10529c8, *(float*) 0x10421a0, *(float*) 0x10432a4,
@@ -194,13 +194,13 @@ void __cdecl d2_RunKanoneUI(char* obj)
     *(char**) ((char*) S + 0x8c) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) 0x662d70, (float*) ADDR_662D80, (char*) 0x6a945c);
     *(char**) ((char*) S + 0x90) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) 0x662d70, (float*) ADDR_662D80, (char*) 0x6a9444);
     *(char**) ((char*) S + 0x94) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) 0x662d70, (float*) ADDR_662D80, (char*) 0x6a942c);
-    d3_SetNodePosition(*(char**) ((char*) S + 0x98), (int*) S);
+    d3_SetNodePosition(*(char**) ((char*) S + 0x98), S);
     d3_SetObjectRotation(*(char**) ((char*) S + 0x98), (int*) ((char*) S + 0x10));
     *(int*) ((char*) S + 0xa0) = g_9a9200[7];
     *(int*) ((char*) S + 0x20) = 0;
     *(char**) ((char*) S + 0x9c) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) 0x665f28, (float*) ADDR_662D80, (char*) 0x6a9418);
     d3_ApplyObjectAnimation(*(char**) ((char*) S + 0x9c), (char*) ADDR_6A93F8, 1);
-    *(u8*) (*(char**) ((char*) S + 0x9c) + 0x216) = (u8) (((u8) (*(char**) ((char*) S + 0x9c))[0x216] & 0xfd) | 1);
+    *(u8*) (*(char**) ((char*) S + 0x9c) + 0x216) = (((u8) (*(char**) ((char*) S + 0x9c))[0x216] & 0xfd) | 1);
     *(u8*) (*(char**) ((char*) S + 0x9c) + 0x216) |= 0x10;
     *(u8*) (*(char**) ((char*) S + 0x9c) + 0x214) &= 0x7f;
     d2_ClearSurface((void*) d2_ScreenSurface);
@@ -208,7 +208,7 @@ void __cdecl d2_RunKanoneUI(char* obj)
     d2_ClearSurface((void*) d2_ScreenSurface);
     d2_ReleaseOverlaySprite(sp);
 
-    sp = (char*) d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, 0x67d67c, 0x5a, 0xa);
+    sp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, 0x67d67c, 0x5a, 0xa);
     d2_CreateCannonControls((int) S, (int) res);
     d2_UpdateKanoneDialog(obj, (char*) S, res);
     if (*(int*) ((char*) S + 0xa0) > *(int*) ((char*) S + 0xdc))
@@ -225,9 +225,9 @@ void __cdecl d2_RunKanoneUI(char* obj)
     *(int*)(d2_KanoneHitTable + 0x0) = -1;
     while (main_RunFrameLoop((int)d2_RunKanoneUI, 0x2656c7)) {
         d2_UpdateHudVisibility(0);
-        *(unsigned int*) ((char*) S + 0x6c) = (unsigned int)gm_GameTicks;
+        *(unsigned int*) ((char*) S + 0x6c) = gm_GameTicks;
         elapsedTicks = (unsigned int)gm_GameTicks - *(unsigned int*) ((char*) S + 0x68);
-        dt = (float) (unsigned int) elapsedTicks * 0.013513514f;
+        dt = (float) elapsedTicks * 0.013513514f;
         if (*(int*) (res + 4) == 0
             && (io_RightButtonReleased != 0
                 || (d2_DialogButtonAction != -1
@@ -259,7 +259,7 @@ void __cdecl d2_RunKanoneUI(char* obj)
     }
 
     d2_ShowStatusBanner((char*) 0x6b5c60);
-    sp = (char*) d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, 0x67d67c, 0x5a, 1);
+    sp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, 0x67d67c, 0x5a, 1);
     while (!(*(u8*) sp & 4))
         main_RunFrameLoop(0, flags);
     d2_DestroyForm(*(int*) ((char*) S + 0xa4));
@@ -281,9 +281,9 @@ void __cdecl d2_RunKanoneUI(char* obj)
     he_SetGfxInfoEnabledByKey(*(int*) (obj + 0x61), 1);
     for (i = 0; i < count; i++)
         ((D2_CONTROL_TL*)d2_Controls)[idx[i]].value_048 = 0;
-    d3_SetViewport((float) (g_6a376c - g_6a3764),
-                 (float) (g_6a3770 - g_6a3768),
-                 (float) g_6a3764, (float) g_6a3768,
+    d3_SetViewport((g_6a376c - g_6a3764),
+                 (g_6a3770 - g_6a3768),
+                 g_6a3764, g_6a3768,
                  *(float*) 0x10529c8, *(float*) 0x10421a0, *(float*) 0x10432a4,
                  g_1040494, d2_ScreenHeight);
     g_1040488 = s2;

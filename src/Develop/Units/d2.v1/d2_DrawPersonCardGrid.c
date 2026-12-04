@@ -160,7 +160,7 @@ int __cdecl d2_DrawPersonCardGrid(int a0, int mode, int filter, int itemCount, D
 			if (owner != 0 && *(char*) (owner + 2) == 6 && *(int*) ((int) item->obj + 0x210) == *(int*) (owner + 4)) {
 				d2_AddElementToWindow((int) *(short*) (d2_FileObjTable + 0x1ebd8) + (left), y, 0x6d3, d2_CurrentWindowId);
 			}
-			if (filter == 0 || gm_MatchesTargetFilter(*(unsigned short*) &gm_LocalPlayerSlot, *(unsigned short*) item->obj, filter, 0) != 0) {
+			if (filter == 0 || gm_MatchesTargetFilter(*&gm_LocalPlayerSlot, *(unsigned short*) item->obj, filter, 0) != 0) {
 #ifdef REBREW_GOLD
 				((D2_CONTROL_GOLD*)g_00f8f080)[item->win].value_04c = 1;
 				((D2_CONTROL_GOLD*)g_00f8f080)[item->win].flags_1c0 = 3;

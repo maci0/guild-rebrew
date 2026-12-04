@@ -59,7 +59,7 @@ float __cdecl gm_EstimateActionCompletion(int idx, GAME_TIMESTAMP* out)
 	if (!(v > 0.25f))
 		v = 0.25f;
 	num = (float) r * 16.0f + 72.0f;
-	n = (int) (num / (v + 1.0f));
+	n = (num / (v + 1.0f));
 	{
 		GAME_TIMESTAMP a;
 		GAME_TIMESTAMP b;
@@ -68,11 +68,11 @@ float __cdecl gm_EstimateActionCompletion(int idx, GAME_TIMESTAMP* out)
 		memset(&b, 0, sizeof(b));
 		memset(&z, 0, sizeof(z));
 
-		a.unit_0 = (int) ((double) n * 0.041666666666666664);
-		a.hour = (unsigned short) (int) fmod((double) n, 24.0);
+		a.unit_0 = ((double) n * 0.041666666666666664);
+		a.hour = (int) fmod(n, 24.0);
 		if ((float) a.hour > 21.0f) {
 			a.unit_0++;
-			a.hour = (unsigned short) (int) ((float) a.hour - 21.0f + 7.0f);
+			a.hour = (int) ((float) a.hour - 21.0f + 7.0f);
 		} else if ((float) a.hour < 7.0f) {
 			a.hour += 6;
 		}

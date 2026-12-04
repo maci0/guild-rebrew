@@ -37,7 +37,7 @@ int __cdecl ai_RunSecretRoomMode2(char* entity, char* request, char* params)
 	cm_RequestTransferCurrencyNoKill(-1, *(int*) (entity + 4), (*(char*)&gm_ActiveTownIndex), *(int*) (params + 8));
 	gm_ModifyHealth(*(int*) (entity + 4), -*(int*) (request + 8));
 	memset(msg, 0, sizeof(msg));
-	msg[4] = (char) 0x99;
+	msg[4] = 0x99;
 	*(int*) (msg + 8) = *(int*) (entity + 4);
 	*(int*) (msg + 0xc) = *(int*) (request + 0xc);
 	*(int*) (msg + 0x28) = (*(int*)&gm_GameTime);

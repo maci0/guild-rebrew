@@ -116,7 +116,7 @@ void __cdecl d2_RunAmtCandidatesDialog(int office)
 				if (!ent)
 					continue;
 				rec[i].text2 = 0;
-				rec[i].text1 = *(char*) (ent + 0xc) ? 0x6c9 : 0x6ca;
+				rec[i].text1 = ent[0xc] ? 0x6c9 : 0x6ca;
 				if ((*(unsigned char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca9) != *(unsigned char*) (ent + 9)) && (*(unsigned int*) (ent + 0x1c8) & 0x800000)) {
 					j = he_StartHandlungSearch(1, 0, 0x6f);
 					while (j) {

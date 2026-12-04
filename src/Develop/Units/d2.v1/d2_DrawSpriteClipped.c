@@ -19,7 +19,7 @@ void __cdecl d2_DrawSpriteClipped(int x, int y, int bild, D2_CLIP_RECT_CTX* ctx)
 {
 	char* font;
 
-	font = (char*) d2_GetResourceData(bild);
+	font = d2_GetResourceData(bild);
 	d2_SetClipRect(ctx->f02c, ctx->f030, ctx->f034, ctx->f038);
 	d2_DrawSpriteFromSet(x, y, (int) ctx, font, d2_ResourceOffset);
 }

@@ -33,7 +33,7 @@ void __cdecl he_StartDeathPact(char* action)
 		*(int*) (action + 0xb4 + n * 4) = 0;
 	}
 	*(int*) (action + 0xb0) = 0;
-	*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
+	*(pos14_7f4c00*) (action + 0x52) = *&gm_GameTime;
 	gm_AddTime(action + 0x52, 0, 1, 0);
 	*(int*) (action + 0x84) = cm_SendSetHE(0, (unsigned char*) action);
 }

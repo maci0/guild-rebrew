@@ -75,23 +75,23 @@ void __cdecl d2_RunBuildingUpgradeDialog(unsigned char* buildingEntry)
 	int m;
 	int id;
 
-	rec = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) buildingEntry];
+	rec = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*buildingEntry];
 	id = *(int*) (buildingEntry + 1);
 	if (rec->level >= rec->level_limit) {
 		io_FormatTextBuffer(buf, 0x17d7);
 		d2_ShowModalMessageBox(buf, 0);
 		return;
 	}
-	kind = gm_GetBuildingTypeCategory(*(unsigned char*) buildingEntry);
+	kind = gm_GetBuildingTypeCategory(*buildingEntry);
 	if (gm_AllEntitiesControllable == 0) {
 		if (kind == 1 || kind == 4 || kind == 8) {
-			if (gm_CanBuildBuildingType(*(unsigned char*) buildingEntry + 1, gm_LocalPlayerSlot) != 1) {
+			if (gm_CanBuildBuildingType(*buildingEntry + 1, gm_LocalPlayerSlot) != 1) {
 				io_FormatTextBuffer(buf, 0x17d6);
 				d2_ShowModalMessageBox(buf, 0);
 				return;
 			}
 		} else {
-			if (gm_CanBuildBuildingType(*(unsigned char*) buildingEntry + 1, gm_LocalPlayerSlot) != 1) {
+			if (gm_CanBuildBuildingType(*buildingEntry + 1, gm_LocalPlayerSlot) != 1) {
 				io_FormatTextBuffer(buf, 0x17d9);
 				d2_ShowModalMessageBox(buf, 0);
 				return;
@@ -100,28 +100,28 @@ void __cdecl d2_RunBuildingUpgradeDialog(unsigned char* buildingEntry)
 	}
 	lc_GetGebaeudeBauplatz(&bp, buildingEntry);
 	if (bp.node != 0) {
-		lc_GetBauplatzPrefix(*(unsigned char*) buildingEntry + 1, (char*) &msg);
+		lc_GetBauplatzPrefix(*buildingEntry + 1, (char*) &msg);
 		if (strstr((char*) &msg, bp.node) == 0) {
-			io_FormatTextBuffer(buf, 0x17d8, *(unsigned char*) buildingEntry * 14 + 0x49c);
+			io_FormatTextBuffer(buf, 0x17d8, *buildingEntry * 14 + 0x49c);
 			d2_ShowModalMessageBox(buf, 0);
 			return;
 		}
 	} else {
-		lc_GetBauplatzPrefix(*(unsigned char*) buildingEntry + 1, (char*) &msg);
+		lc_GetBauplatzPrefix(*buildingEntry + 1, (char*) &msg);
 		if (strcmpi((char*) &msg, bp.name) != 0) {
-			io_FormatTextBuffer(buf, 0x17d8, *(unsigned char*) buildingEntry * 14 + 0x49c);
+			io_FormatTextBuffer(buf, 0x17d8, *buildingEntry * 14 + 0x49c);
 			d2_ShowModalMessageBox(buf, 0);
 			return;
 		}
 	}
-	quotedCost = (int) (gm_GetTypeProductValue(*(unsigned char*) buildingEntry + 1) * g_664e60);
-	io_FormatTextBuffer(buf, 0x17d5, quotedCost, buildingEntry, *(unsigned char*) buildingEntry * 14 + 0x49c);
+	quotedCost = (gm_GetTypeProductValue(*buildingEntry + 1) * g_664e60);
+	io_FormatTextBuffer(buf, 0x17d5, quotedCost, buildingEntry, *buildingEntry * 14 + 0x49c);
 	if (kind != 3 && kind != 5) {
 		if (d2_ShowModalMessageBox(buf, 0x11) == 0) {
 			return;
 		}
 		if (gm_CheckEntityStock(&((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot], quotedCost,
-		                 (char) gm_ActiveTownIndex) == 0) {
+		                 gm_ActiveTownIndex) == 0) {
 			return;
 		}
 		m = gm_SearchTable67(id);
@@ -143,10 +143,10 @@ void __cdecl d2_RunBuildingUpgradeDialog(unsigned char* buildingEntry)
 		msg.f58 = msg.fc;
 		cm_SendLogAction(g_67e968);
 		cm_RequestMoveCredits(-1, ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id,
-		             (char) gm_ActiveTownIndex, quotedCost);
+		             gm_ActiveTownIndex, quotedCost);
 		cm_SendCopyEntityData((char*) &msg);
 		cm_SendTraceEnd(g_67e968);
-		io_FormatTextBuffer(text, 0x17da, *(unsigned char*) buildingEntry * 14 + 0x49c);
+		io_FormatTextBuffer(text, 0x17da, *buildingEntry * 14 + 0x49c);
 		d2_ShowModalMessageBox(text, 4);
 		return;
 	}
@@ -165,7 +165,7 @@ void __cdecl d2_RunBuildingUpgradeDialog(unsigned char* buildingEntry)
 			return;
 		}
 	}
-	if (d2_CheckFundsAndNotify(m, *(int*) (m + 0x14), quotedCost, (char) gm_ActiveTownIndex) == 0) {
+	if (d2_CheckFundsAndNotify(m, *(int*) (m + 0x14), quotedCost, gm_ActiveTownIndex) == 0) {
 		return;
 	}
 	memset(&msg, 0, sizeof msg);
@@ -179,7 +179,7 @@ void __cdecl d2_RunBuildingUpgradeDialog(unsigned char* buildingEntry)
 	msg.f2c = gm_GameTime.b;
 	msg.f28 = gm_GameTime.a;
 	cm_SendLogAction(g_67e968);
-	cm_RequestMoveCredits(-1, *(int*) (m + 2), (char) gm_ActiveTownIndex, quotedCost);
+	cm_RequestMoveCredits(-1, *(int*) (m + 2), gm_ActiveTownIndex, quotedCost);
 	cm_SendCopyEntityData((char*) &msg);
 	cm_SendTraceEnd(g_67e968);
 }

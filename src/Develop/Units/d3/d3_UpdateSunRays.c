@@ -66,15 +66,15 @@ void __cdecl d3_UpdateSunRays(char* object)
 		char* camera;
 		float v;
 		camera = d3_ActiveCamera;
-		a = (float) fmod(*(float*) (object + 0x88) - *(float*) (camera + 0x88), 6.2831854820251465);
+		a = fmod(*(float*) (object + 0x88) - *(float*) (camera + 0x88), 6.2831854820251465);
 		if (a < 0.0f) {
 			a += 6.2831855f;
 		}
-		v = (float) fmod(a, 6.2831854820251465);
+		v = fmod(a, 6.2831854820251465);
 		a = v > 3.1415927f ? 3.1415927f - (v - 3.1415927f) : v;
 		x = d3_Smoothstep(1.0995574f, 3.1415927f, a);
-		a = (float) fmod(*(float*) (camera + 0x84), 6.2831854820251465);
-		result = d3_Smoothstep(-1.1780972f, 0.0f, (float) fmod(a, 6.2831854820251465));
+		a = fmod(*(float*) (camera + 0x84), 6.2831854820251465);
+		result = d3_Smoothstep(-1.1780972f, 0.0f, fmod(a, 6.2831854820251465));
 	}
 	if (SonnenstrahlenAktiv == 1) {
 		a = (float) ((double) (unsigned int) gm_GameTicks - SonnenstrahlenStartZeit) * 0.002f;
@@ -99,7 +99,7 @@ void __cdecl d3_UpdateSunRays(char* object)
 		factor = a * result;
 		memset(&color, 0, sizeof(color));
 		color.c = 1;
-		color.a = (unsigned char) (factor * x * 128.0f);
+		color.a = (factor * x * 128.0f);
 		d3_ChangeObjectTransparency(object, *(char**) (object + 0x1cc), color);
 	}
 }
@@ -155,20 +155,20 @@ void __cdecl d3_UpdateSunRays(char* obj)
 	{
 		char* camera;
 		camera = d3_ActiveCamera;
-		a = (float) fmod(*(float*) (obj + 0x88) - *(float*) (camera + 0x88), g_662958);
+		a = fmod(*(float*) (obj + 0x88) - *(float*) (camera + 0x88), g_662958);
 		if (a < flt_0_0) {
 			a += 6.2831855f;
 		}
-		a = (float) fmod(a, g_662958);
+		a = fmod(a, g_662958);
 		if (a > g_6628fc) {
 			a = g_6628fc - (a - g_6628fc);
 		}
 		x = d3_Smoothstep(1.0995574f, 3.1415927f, a);
-		a = (float) fmod(*(float*) (camera + 0x84), g_662958);
-		result = d3_Smoothstep(-1.1780972f, 0.0f, (float) fmod(a, g_662958));
+		a = fmod(*(float*) (camera + 0x84), g_662958);
+		result = d3_Smoothstep(-1.1780972f, 0.0f, fmod(a, g_662958));
 	}
 	if (g_6b5cfc == 1) {
-		a = (float) (((double) (unsigned int) gm_GameTicks - SonnenstrahlenStartZeit) * g_662b28);
+		a = (((double) (unsigned int) gm_GameTicks - SonnenstrahlenStartZeit) * g_662b28);
 		if (a >= dbl_1_0) {
 			g_6b5cfc = 0;
 		}
@@ -188,7 +188,7 @@ void __cdecl d3_UpdateSunRays(char* obj)
 
 		memset(&color, 0, sizeof(color));
 		color.c = 1;
-		color.a = (unsigned char) (a * result * x * g_662a7c);
+		color.a = (a * result * x * g_662a7c);
 		d3_ChangeObjectTransparency(obj, *(char**) (obj + 0x1cc), color);
 	}
 }

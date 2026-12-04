@@ -93,7 +93,7 @@ void __cdecl he_UpdateRobberyAction(char* action)
 			if (*(int*) memberPtr != -1) {
 				actor = gm_LookupEntityRecordById(*(int*) memberPtr);
 				if (actor != 0 && *(int*) (actor + 0x184) != 0) {
-					base = (int) ((float) *(unsigned char*) (actor + 0x82) * 0.023809524f
+					base = ((float) *(unsigned char*) (actor + 0x82) * 0.023809524f
 					    + 1.0f);
 					kind = (gm_RandomMod(4) & 0xffff) + 3;
 					while (kind > 0) {
@@ -251,7 +251,7 @@ ent0:
 			return;
 		}
 		*(int*) (action + 0xd8) = 0;
-		*(char*) (action + 0xdc) = (char) (*(char*) (action + 0xdc) + 1);
+		action[0xdc] = (action[0xdc] + 1);
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 		gm_AddTime(action + 0x52, 0, 2, 0);
 		*(int*) (action + 0x84) = cm_SendSetHE(0, action);

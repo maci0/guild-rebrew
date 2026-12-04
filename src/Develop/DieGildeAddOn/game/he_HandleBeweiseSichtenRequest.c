@@ -15,7 +15,7 @@ int __cdecl he_HandleBeweiseSichtenRequest(void* entity, void* request)
 	if (*(int*) request != 3 && *(int*) request != 1) {
 		return 1;
 	}
-	if (*(char*) ((char*) entity + 0x166) == 0xd) {
+	if (*((char*) entity + 0x166) == 0xd) {
 		return 1;
 	}
 	p = he_StartHandlungSearch(1, 0, 0x2c);
@@ -29,7 +29,7 @@ int __cdecl he_HandleBeweiseSichtenRequest(void* entity, void* request)
 		d2_RunBeweiseSichtenDialog(entity, request);
 		return 2;
 	}
-	if (*(int*) request == 1 && *(char*) ((char*) entity + 2) == 6) {
+	if (*(int*) request == 1 && *((char*) entity + 2) == 6) {
 		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1d44);
 	}
 	return 2;

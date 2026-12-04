@@ -71,14 +71,14 @@ void __cdecl he_RunOfficeAudit(char* action)
 			cnt = amt_FindOfficeSlotsByKind(*(int*) (action + 0xb0 + idx * 4), 6, arr);
 			for (i = 0, r = (unsigned char*) arr; i < cnt; i++) {
 					v3 = gm_LookupEntityRecordById(*(int*) (r + 4));
-					if (v3 != 0 && amt_GetRoleTemplate(*(unsigned char*) (r + 8), tmp)) {
+					if (v3 != 0 && amt_GetRoleTemplate(r[8], tmp)) {
 						if (*(int*) (action + 0xac) == 1
 						    && ((unsigned char) *(tmp + 2) == 9 || ((*(2 + tmp)) & 0xFF) == 6)) {
 							if ((short) gm_RandomMod(3) != 0) {
-								amt_SendOfficeCommand(*(unsigned char*) r, 0, 0, 4, 0xff);
+								amt_SendOfficeCommand(*r, 0, 0, 4, 0xff);
 							}
 						}
-						if (*(unsigned char*) (v3 + 2) != 3) {
+						if (v3[2] != 3) {
 							n = 0;
 							p = (unsigned char*) ADDR_7F4CA4;
 							do {
@@ -88,12 +88,12 @@ void __cdecl he_RunOfficeAudit(char* action)
 									++n;
 									b = (unsigned char) tmp[2] * 3;
 									cm_RequestCopyEntityData(*(int*) (v3 + 4), *(int*) p,
-									             -((unsigned short) gm_RandomMod(b) + (tmp[2] & 0xff) * 3), 1);
+									             -(gm_RandomMod(b) + (tmp[2] & 0xff) * 3), 1);
 								}
 								p += 0x21c;
 							} while ((int) p < ADDR_85A0A4);
 							if (n != 0) {
-								if ((*(unsigned char*) (v3 + 2) == 6 || *(unsigned char*) (v3 + 2) == 7)) {
+								if ((v3[2] == 6 || v3[2] == 7)) {
 									if (!(*(int*) (action + 0xac) != 0)) {
 										io_FormatTextBuffer(buf, 0x10bd, *(unsigned short*) v3);
 										he_PostEntityMessage(*(int*) (v3 + 4), -1, buf, 1, 0x5fd, (void*) ADDR_6B5C60);

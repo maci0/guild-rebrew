@@ -26,9 +26,9 @@ void __cdecl d2_ShowGebaeudeSaleDialog(char* e)
 	int r;
 
 	id = *(int*) (e + 1);
-	u = (char*) he_StartHandlungSearch(1, 0, 0x1b);
+	u = he_StartHandlungSearch(1, 0, 0x1b);
 	while (u != 0 && *(int*) (u + 0xac) != *(int*) (e + 1)) {
-		u = (char*) he_fn_Handlung();
+		u = he_fn_Handlung();
 	}
 	win = d2_LoadForm(0, 0, "Panel\\Gebaeude_Verkaufen_pergament");
 	d2_CenterDialogWindows(win);

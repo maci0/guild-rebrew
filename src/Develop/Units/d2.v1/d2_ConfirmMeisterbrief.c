@@ -120,10 +120,10 @@ void __cdecl d2_ConfirmMeisterbrief(unsigned char* obj, int mode)
 				if (p == 0) {
 					memset(&pkt, 0, sizeof(pkt));
 					pkt.type = 7;
-					pkt.x8 = (*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id);
+					pkt.x8 = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id);
 					pkt.xc = *(int*) (obj + 1);
 					pkt.x36 = 1;
-					pkt.name = (*(pos14_7f4c00*)&gm_GameTime);
+					pkt.name = (*&gm_GameTime);
 					pkt.x5c = 1;
 					if (gm_CheckEntityType(obj) != 0) {
 						pkt.x60 = -1;

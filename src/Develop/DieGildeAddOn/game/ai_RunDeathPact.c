@@ -16,7 +16,7 @@ int __cdecl ai_RunDeathPact(char* actor, char* home, int req, char* out)
 	char msg[0xf8];
 
 	memset(msg, 0, sizeof(msg));
-	msg[4] = (char) 0x8a;
+	msg[4] = 0x8a;
 	msg[0x36] = 1;
 	*(int*) (msg + 8) = *(int*) (actor + 4);
 	*(int*) (msg + 0xc) = *(int*) (home + 1);

@@ -42,13 +42,13 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
 	if (*(unsigned char*) (slot + 2) >= 0xa) {
 		return;
 	}
-	if (*(char*) (slot + 8) == 0) {
+	if (slot[8] == 0) {
 		return;
 	}
 	if (*(unsigned char*) (slot + 2) == 0) {
 		return;
 	}
-	v = gm_CalcPersonWealth((int) packedId);
+	v = gm_CalcPersonWealth(packedId);
 	count = *(unsigned char*) (slot + 0xd);
 	limit = count + 1;
 	if (limit > 0xa) {
@@ -59,12 +59,12 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
 		if (found == 0) {
 			return;
 		}
-		alloc = gm_QueryEntities((int) *(unsigned int*) ((char*) found + 0x5d), 2, 6, 0, 0x110);
+		alloc = gm_QueryEntities(*(unsigned int*) ((char*) found + 0x5d), 2, 6, 0, 0x110);
 		if (alloc == 0) {
 			return;
 		}
 		cm_RequestChangeBits(*(int*) (slot + 4), 0x1c8, 4, 0x4000, 0);
-		if (*(char*) (slot + 2) == 6 || *(char*) (slot + 2) == 7) {
+		if (slot[2] == 6 || slot[2] == 7) {
 			io_FormatTextBuffer(text, 0x161d, *(unsigned short*) slot);
 			he_MessageBoxQuickjump(*(int*) (slot + 4), -1, text, 0, 0x5fd,
 					       *(int*) ((char*) found + 1),
@@ -74,7 +74,7 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
 	}
 	if (v > *(int*) ((char*) 0x5ee0f8 + limit * 4) && count < 9) {
 		*((unsigned char*)&packedId + 3) = count + 1;
-		if (*(char*) (slot + 2) != 6 && *(char*) (slot + 2) != 7) {
+		if (slot[2] != 6 && slot[2] != 7) {
 			cm_BeginPacketFieldDelta(slot, *(int*) (slot + 4));
 			cm_AppendPacketFieldDelta(1, 1, 0xd, ((unsigned char*)&packedId + 3));
 			cm_RequestChangeAttribute();
@@ -108,12 +108,12 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
 			*(unsigned char*) (msg + 0x36) = 9;
 			*(short*) (msg + 0x2c) = 7;
 			*(int*) (msg + 0x2e) = 0;
-			*(char*) (msg + 0x58) = *((unsigned char*)&packedId + 3);
+			msg[0x58] = *((unsigned char*)&packedId + 3);
 			*(int*) (msg + 0x5c) = *(int*) (slot + 4);
 			cm_SendCopyEntityData(msg);
 		}
-		if (*(char*) (slot + 2) != 5 && *(char*) (slot + 2) != 6
-		    && *(char*) (slot + 2) != 7) {
+		if (slot[2] != 5 && slot[2] != 6
+		    && slot[2] != 7) {
 			return;
 		}
 		other = (char*) 0x770b82;
@@ -142,7 +142,7 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
                 add ecx, ebx
                 rep stosb
             }
-				*(int*) ((char*) msg + 8) = *(int*) (other + 2);
+				*(int*) (msg + 8) = *(int*) (other + 2);
 				*(int*) (msg + 0x28) = g_current_year;
 				*(int*) (msg + 0x2c) = gm_GameTimeHour;
 				*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
@@ -152,10 +152,10 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
 				*(short*) (msg + 0x34) = gm_GameTimeTailWord;
 				*(short*) (msg + 0x2c) = 7;
 				*(int*) (msg + 0x2e) = 0;
-				if (*(char*) (slot + 2) == 5) {
+				if (slot[2] == 5) {
 					gm_AddTime(msg + 0x28, gm_RandomMod(4), gm_RandomMod(8) * 7, 0);
 				}
-				*(char*) (msg + 0x58) = *((unsigned char*)&packedId + 3);
+				msg[0x58] = *((unsigned char*)&packedId + 3);
 				*(int*) (msg + 0x5c) = *(int*) (slot + 4);
 				cm_SendCopyEntityData(msg);
 				v++;

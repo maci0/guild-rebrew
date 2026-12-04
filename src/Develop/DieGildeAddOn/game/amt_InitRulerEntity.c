@@ -104,7 +104,7 @@ void __cdecl amt_InitRulerEntity(int mode, int unused, unsigned short owner, RUL
 	g->f10 = 330.0f;
 	g->f18 = 1000.0f;
 	for (i = 0; i < 5; i++) {
-		g->b80[i] = (unsigned char) (gm_RandomMod(0x2a) + 210.0f);
+		g->b80[i] = (gm_RandomMod(0x2a) + 210.0f);
 	}
 	g->bd = 9;
 	gm_AddObjekt(g->handle, *(unsigned short*) (g_8680b4 + gm_ActiveTownIndex * 0x2f4), 16000000);

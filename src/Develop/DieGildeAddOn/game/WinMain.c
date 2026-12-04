@@ -207,7 +207,7 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 	GetPrivateProfileStringA("General", "Language", "german", (char*) 0x679888, 0x40, (char*) 0x7e22c0);
 	main_SetLanguageByName((char*) 0x679888);
 	*(int*) ADDR_77492C = GetPrivateProfileIntA("General", "show_intro", 0, (char*) 0x7e22c0);
-	g_77534c = (unsigned char) GetPrivateProfileIntA("Gfx", "cur_res", 0, (char*) 0x7e22c0);
+	g_77534c = GetPrivateProfileIntA("Gfx", "cur_res", 0, (char*) 0x7e22c0);
 	i = g_77534c;
 	q = (char*) 0x6acf68 + i * 8;
 	*(int*) 0x6acf80 = *(int*) q;
@@ -308,9 +308,9 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 				}
 			}
 			*(int*) 0x7747b0 = mode;
-			*(char*) 0x7e23e0 = (char) (gm_RandomMod(0x5f) + 1);
-			*(char*) 0x7e23e1 = (char) (gm_RandomMod(0x5f) + 1);
-			*(char*) ADDR_7E23E3 = (char) n;
+			*(char*) 0x7e23e0 = (gm_RandomMod(0x5f) + 1);
+			*(char*) 0x7e23e1 = (gm_RandomMod(0x5f) + 1);
+			*(char*) ADDR_7E23E3 = n;
 			*(char*) 0x7e23e2 = 0x12;
 			*(int*) 0x7e23e4 = val;
 			*(char*) 0x7e23e8 = 0;
@@ -321,7 +321,7 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 			p = (char*) gm_GetStatRecord((Rec6*) (pbuf + 4), (int) *(unsigned char*) ADDR_7E23E3);
 			*(int*) 0x7e2430 = *(int*) p;
 			*(short*) pbuf = *(short*) (p + 4);
-			*(char*) ADDR_7E2434 = (char) *(short*) pbuf;
+			*(char*) ADDR_7E2434 = *(short*) pbuf;
 			*(char*) 0x7e2433 = 0xa8;
 			*(char*) 0x7e2430 = 0;
 			*(char*) 0x7e2431 = 0;

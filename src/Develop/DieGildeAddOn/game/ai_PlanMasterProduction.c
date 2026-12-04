@@ -91,7 +91,7 @@ void __cdecl ai_PlanMasterProduction(Master47de* master)
 	ai_FlagWorkerTrainingNeeded(entityRecord);
 	ai_SendAction0x8f(entityRecord);
 	gm_UpdateWorkerArrival(entityRecord);
-	mode = (short) gm_GameTimeHour;
+	mode = gm_GameTimeHour;
 	if (mode == 8 || mode == 0xd) {
 		if ((*(unsigned int *) (entityRecord + 0x1b4) & 0x100) == 0) {
 			*(unsigned short *) (entityRecord + 0x1bc) = 0;
@@ -365,7 +365,7 @@ tail:
 				arg.cur++;
 			}
 		}
-		sp = (void *) ((char *) sp + 0x21c);
+		sp = ((char *) sp + 0x21c);
 	}
 	if (ai_MeisterDebugState == *(int *) (entityRecord + 0x16c)) {
 		g_100dc34 = arg.cur;
@@ -410,7 +410,7 @@ tail:
 		if ((fv & 0x10) == 0) {
 			if ((fv & 8) != 0) {
 				arg.kind = 4;
-				arg.entry = (void *) ((char *) fl - 0x54);
+				arg.entry = ((char *) fl - 0x54);
 				ai_DispatchMeisterAction(&arg);
 				if (ai_MeisterDebugState == *(int *) (entityRecord + 0x16c) && g_100dc3c < 4) {
 					int dst;
@@ -422,7 +422,7 @@ tail:
 			}
 		} else if ((fv & 0x400) != 0) {
 			arg.kind = 0x8c;
-			arg.entry = (void *) ((char *) fl - 0x54);
+			arg.entry = ((char *) fl - 0x54);
 			ai_DispatchMeisterAction(&arg);
 			if (ai_MeisterDebugState == *(int *) (entityRecord + 0x16c) && g_100dc3c < 4) {
 				int dst;

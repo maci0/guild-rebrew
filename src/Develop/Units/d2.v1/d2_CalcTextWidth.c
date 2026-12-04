@@ -14,10 +14,10 @@ int __cdecl d2_CalcTextWidth(const char* text, int font)
     unsigned char character;
 
     width = 0;
-    length = (int)strlen(text);
+    length = strlen(text);
     font_data = d2_GetResourceData(font);
     for (i = 0; i < length; i++) {
-        character = (unsigned char)text[i];
+        character = text[i];
         if (character != '~') {
             glyph = (char*)d2_GetResourceBankEntry(font_data, character);
             if (i != 0 && text[i - 1] != ' ') {

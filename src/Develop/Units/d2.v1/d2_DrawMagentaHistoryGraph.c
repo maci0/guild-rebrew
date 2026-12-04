@@ -33,17 +33,17 @@ void __cdecl d2_DrawMagentaHistoryGraph(GRAPH_VALUE cur, int w, int h)
 	float nextValue;
 
 	step = (w - 0x69) / 16;
-	scale = (float) (h - 0x1e);
-	base = (float) (h - 0x16);
+	scale = (h - 0x1e);
+	base = (h - 0x16);
 	x = 0x2d;
 	for (i = 1; i < 16; i++) {
-		prevValue = (float)(CLAMP0(g_99ec20[i - 1].c));
-		nextValue = (float)(CLAMP0(g_99ec20[i].c));
+		prevValue = (CLAMP0(g_99ec20[i - 1].c));
+		nextValue = (CLAMP0(g_99ec20[i].c));
 		nx = x + step;
-		d2_DrawLine(x, (int) (base - prevValue * scale), nx, (int) (base - nextValue * scale), 0xee, 0x10, 0xee);
+		d2_DrawLine(x, (base - prevValue * scale), nx, (base - nextValue * scale), 0xee, 0x10, 0xee);
 		x = nx;
 	}
-	prevValue = (float)(CLAMP0(g_99ec20[15].c));
-	nextValue = (float)(CLAMP0(cur.c));
-	d2_DrawLine(step * 15 + 0x2d, (int) (base - prevValue * scale), step * 16 + 0x2d, (int) (base - nextValue * scale), 0xee, 0x10, 0xee);
+	prevValue = (CLAMP0(g_99ec20[15].c));
+	nextValue = (CLAMP0(cur.c));
+	d2_DrawLine(step * 15 + 0x2d, (base - prevValue * scale), step * 16 + 0x2d, (base - nextValue * scale), 0xee, 0x10, 0xee);
 }

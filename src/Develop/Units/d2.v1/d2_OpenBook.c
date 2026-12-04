@@ -25,7 +25,7 @@ char* __cdecl d2_OpenBook(int model, char* parent, signed char count, ...)
     int page;
     va_list ap;
 
-    book = (char*)m_alloc(0x274, "f3_sv:OpenBook:b");
+    book = m_alloc(0x274, "f3_sv:OpenBook:b");
     if (book == 0) {
         return 0;
     }

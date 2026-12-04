@@ -174,7 +174,7 @@ void __cdecl DispatchLogOutput(const char* msg, int flags_arg, int level)
 	int idx;
 	unsigned char flags;
 
-	flags = (unsigned char) flags_arg;
+	flags = flags_arg;
 
 	if (flags & 1) {
 		idx = 0;
@@ -1045,7 +1045,7 @@ found:
 		memcpy(arrow, "--> ", 5);
 
 		st4 = st[4];
-		flag = *(char*) &g_crash_dump_all_frames;
+		flag = *&g_crash_dump_all_frames;
 		extra = 0;
 		if (st4 == 0) {
 			st[4] = entry[1];
@@ -1065,7 +1065,7 @@ found:
 			}
 		}
 
-		rec = (int*) GetDebugRecordByIndex((char*) mod, (unsigned int) entry[3]);
+		rec = (int*) GetDebugRecordByIndex((char*) mod, entry[3]);
 		{
 			char linebuf[3];
 			char spbuf[2];
@@ -1309,7 +1309,7 @@ void __cdecl ShutdownClientLogAndErrorHandler(void)
 		FreeConsole();
 		*(int*) &g_14ce724 = 0;
 	}
-	*(int*) &g_6b6f48 = 0;
+	*&g_6b6f48 = 0;
 	*(int*) &g_14ce600 = 0;
 	*(int*) &g_6b6f50 = 0;
 }

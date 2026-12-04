@@ -58,10 +58,10 @@ unsigned int __cdecl gm_FindFilteredEntity(unsigned short *entity, int filterFla
 	found = 0;
 	i = gm_RandomMod(0x300);
 	while (!found && count != 0) {
-		if (gm_MatchesTargetFilter(*entity, (unsigned short) i, &q, 0) != 0) {
+		if (gm_MatchesTargetFilter(*entity, i, &q, 0) != 0) {
 			if (flag == 0 || (val = gm_CalcEntityFavor(i, *entity, 1), !(val < minFavor) && !(val > maxFavor))) {
 				found = 1;
-				*out = (unsigned short) i;
+				*out = i;
 			}
 		}
 		count--;

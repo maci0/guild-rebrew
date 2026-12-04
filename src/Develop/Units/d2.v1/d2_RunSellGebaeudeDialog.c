@@ -49,8 +49,8 @@ void __cdecl d2_RunSellGebaeudeDialog(char* e)
 	ctl = d2_GetWindowListItem(dlg, 2,
 	                   io_AppendText((char*) (0x17de), *(unsigned short*) (e + 0x25), e,
 	                                gm_ActiveTownIndex));
-	x = (int) ((double) w * 10.0);
-	y = (int) ((double) w * 0.5);
+	x = ((double) w * 10.0);
+	y = ((double) w * 0.5);
 	d2_CreateGuiWindow(ctl, y, x, w);
 	d2_SetOverlayAnimation(0, 0);
 	main_RunFrameLoop(0, 0x677c7);
@@ -69,11 +69,11 @@ void __cdecl d2_RunSellGebaeudeDialog(char* e)
 			if (gm_CheckEntityStock((char*) (0x7f4ca0 +
 			                          gm_LocalPlayerSlot * 0x21c),
 			                 gm_ConvertUnitsToAmount(d2_GetControlValue(ctl), gm_ActiveTownIndex), gm_ActiveTownIndex)) {
-				*(char*) (pkt + 4) = 0x21;
+				pkt[4] = 0x21;
 				*(int*) (pkt + 8) = *(int*) (gm_EntityIdField +
 				                             *(unsigned short*) (e + 0x25) * 0x21c);
 				*(int*) (pkt + 0xc) = -1;
-				*(char*) (pkt + 0x36) = 9;
+				pkt[0x36] = 9;
 				*(int*) (pkt + 0x58) = *(int*) (e + 1);
 				*(int*) (pkt + 0x5c) = gm_ConvertUnitsToAmount(
 				    d2_GetControlValue(ctl),

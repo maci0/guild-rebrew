@@ -135,12 +135,12 @@ void __cdecl he_RunAngriff(char* ent)
 			*(int*) (ent + 0x70) = -1;
 			return;
 		}
-		j = (int) (ANGRIFF_VA_7F4CA0
+		j = (ANGRIFF_VA_7F4CA0
 		    + *(unsigned short*) (e2 + 0x27) * 0x21c);
-		i = (int) (ANGRIFF_VA_7F4CA0
+		i = (ANGRIFF_VA_7F4CA0
 		    + *(unsigned short*) (ent + 8) * 0x21c);
 		slot = gm_GetBuildingTechEffect(e2, 5, 1);
-		prob = (float) ((double) slot * 0.01 + 1.0);
+		prob = ((double) slot * 0.01 + 1.0);
 		e2 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ent + 0xb0));
 		target = gm_QueryEntities(*(int*) (e2 + 0x5d), 1, 0, 0xca);
 		count = (int) target;

@@ -22,15 +22,15 @@ int __cdecl gm_CalcMarketEntityDemand(int a0, int a1)
 		if (*g != 0) {
 			e = gm_StartFilteredEntitySearch(1, 5, (unsigned char) *g);
 			while (e != 0) {
-				sum = (int) ((float) sum + *(float*) (g + 4));
+				sum = ((float) sum + *(float*) (g + 4));
 				e = gm_FindNextFilteredEntity();
 			}
 		}
 		g += 8;
 	}
-	sum = (int) ((float) sum * *(double*) 0x5eb7e8);
+	sum = ((float) sum * *(double*) 0x5eb7e8);
 	if (*(float*) (row + 0x24) != *(float*) 0x5eb788) {
-		sum = (int) ((*(float*) (row + 0x24) / *(float*) (row + 0x20)) * sum);
+		sum = ((*(float*) (row + 0x24) / *(float*) (row + 0x20)) * sum);
 	}
 	return sum;
 }

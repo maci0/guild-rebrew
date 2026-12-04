@@ -87,28 +87,28 @@ void __cdecl he_RunBetriebsPruefung(char* event)
 		}
 		if (!(f > 0.2) && found == 0) {
 			io_FormatTextBuffer(buf, 0x1a76, *(unsigned short*) (e + 0x27), e);
-			a = (*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (event + 8)].entity_id);
+			a = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (event + 8)].entity_id);
 			he_PostEntityMessage(a, a, buf, 0, 0x5f0, "_NACHRICHTEN_HS_88");
 			io_FormatTextBuffer(buf, 0x1a78, *(unsigned short*) (event + 8), e);
-			b = (*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)].entity_id);
+			b = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)].entity_id);
 			he_MessageBoxQuickjump(b, b, buf, 0, 0x5f0, *(int*) (e + 1), -1, 0,
 				"_NACHRICHTEN_HS_86");
 			*(int*) (event + 0x70) = 2;
 			return;
 		}
-		x = (int) (gm_CalculateGebaeudeValue(e, 100) * f * 0.07f);
-		cm_RequestTransferCurrencyNoKill((*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (event + 8)].entity_id),
-			(*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)].entity_id), 0, x);
-		type = (*(unsigned char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (event + 8)].entity_type);
+		x = (gm_CalculateGebaeudeValue(e, 100) * f * 0.07f);
+		cm_RequestTransferCurrencyNoKill((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (event + 8)].entity_id),
+			(*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)].entity_id), 0, x);
+		type = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (event + 8)].entity_type);
 		if (type == 6 || type == 7) {
 			io_FormatTextBuffer(buf, 0x1a75, x, *(unsigned short*) (e + 0x27), e);
-			a = (*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (event + 8)].entity_id);
+			a = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (event + 8)].entity_id);
 			he_PostEntityMessage(a, a, buf, 0, 0x5f0, "_NACHRICHTEN_HS_87");
 		}
-		type = (*(unsigned char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)].entity_type);
+		type = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)].entity_type);
 		if (type == 6 || type == 7) {
 			io_FormatTextBuffer(buf, 0x1a77, *(unsigned short*) (event + 8), e, x);
-			b = (*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)].entity_id);
+			b = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (e + 0x27)].entity_id);
 			he_MessageBoxQuickjump(b, b, buf, 0, 0x5f0, *(int*) (e + 1), -1, 0,
 				"_NACHRICHTEN_HS_86");
 		}

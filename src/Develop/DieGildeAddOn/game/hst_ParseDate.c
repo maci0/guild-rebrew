@@ -139,11 +139,11 @@ int __cdecl hst_ParseDate(int key, int flags, int* out, char* text)
 			break;
 		}
 		copy0((char*) tmp, buf, 2);
-		a = (char) atoi(tmp);
+		a = atoi(tmp);
 		copy0((char*) tmp, buf + 3, 2);
-		b = (char) atoi(tmp);
+		b = atoi(tmp);
 		copy0((char*) tmp, buf + 6, 4);
-		c = (short) atoi(tmp);
+		c = atoi(tmp);
 		val = atoi(tmp);
 		if (a == 0) {
 			a = 1;

@@ -37,7 +37,7 @@ char* __cdecl d3_SelectObjectLod(char* object)
             level = (float) *(unsigned char*) (model + 0x96c) - 1.0f;
         else if (level < 0.0f)
             level = 0.0f;
-        index = (int) level;
+        index = level;
         page = model + 0xf4 + index * 0x198;
     } else {
         selected = (*(unsigned char*) (object + 0x213) & 0x30) >> 4;
@@ -89,17 +89,17 @@ int __cdecl d3_SelectObjectLod(char* obj)
 		dx = *(float*) (obj + 0x4c) - *(float*) (d3_ActiveCamera + 0x4c);
 		dy = *(float*) (obj + 0x50) - *(float*) (d3_ActiveCamera + 0x50);
 		dz = *(float*) (obj + 0x54) - *(float*) (d3_ActiveCamera + 0x54);
-		fn = (float) *(unsigned char*) (ext + 0x163c);
+		fn = *(unsigned char*) (ext + 0x163c);
 		dist = sqrt(dz * dz + dy * dy + dx * dx);
 		dist = dist * fn * g_1042a10;
-		idx = (int) dist;
+		idx = dist;
 		if (idx >= *(unsigned char*) (ext + 0x163c)) {
 			dist = fn - 1.0f;
 		}
 		else if (dist < flt_0_0) {
 			dist = flt_0_0;
 		}
-		idx = (int) dist;
+		idx = dist;
 		entry = ext + 0xf4 + idx * 0x4a4;
 	}
 	if (*(int*) (entry + 0x310) == 0 || *(int*) (entry + 0x314) == 0) {

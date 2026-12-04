@@ -87,14 +87,14 @@ HE_ACTION* __cdecl he_CreateEventFromRequest(struct spawn* t)
 		}
 	}
 	for (i = 0; i < 1024; i++) {
-		if (((HE_ACTION*)he_ActionSlots)[i].kind == 0) {
+		if ((he_ActionSlots)[i].kind == 0) {
 			break;
 		}
 	}
 	if (i == 1024) {
 		return 0;
 	}
-	u = &((HE_ACTION*)he_ActionSlots)[i];
+	u = &(he_ActionSlots)[i];
 	if (i > he_LastEventSlot) {
 		he_LastEventSlot = i;
 	}

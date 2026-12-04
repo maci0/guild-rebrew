@@ -32,16 +32,16 @@ unsigned char __cdecl d3_UpdateSceneObjectLodAndBounds(char* o)
 		p = *(int*) (o + 0x1ec);
 		*(int*) (o + 0x1cc) = transformObject;
 		sel = (*(unsigned char*) (o + 0x214) >> 2) & 1;
-		flags = (unsigned char) (((sel & 1) << 3) ^ (*(unsigned char*) (o + 0x214) & 0xf3));
+		flags = (((sel & 1) << 3) ^ (*(unsigned char*) (o + 0x214) & 0xf3));
 		*(unsigned char*) (o + 0x214) = flags;
 		if (*(int*) (p + 0xb0) == g_6b8008) {
-			anim = (unsigned char) (*(unsigned char*) (p + 0x163d) | 0x40);
+			anim = (*(unsigned char*) (p + 0x163d) | 0x40);
 			*(unsigned char*) (p + 0x163d) = anim;
 			return anim;
 		}
 		if (sel != 0 || (flags & 0x10) != 0) {
 			d3_UpdateObjectCameraTransform((unsigned int) o, d3_ActiveCamera, 0);
-			*(unsigned char*) (p + 0x163d) = (unsigned char) d3_TestObjectFrustum((unsigned int) o, transformObject, *(int*) (o + 0x1ec) + 0x48);
+			*(unsigned char*) (p + 0x163d) = d3_TestObjectFrustum((unsigned int) o, transformObject, *(int*) (o + 0x1ec) + 0x48);
 			*(int*) (transformObject + 0x300) = 0;
 			*(int*) (transformObject + 0x304) = 0;
 			*(int*) (transformObject + 0x308) = 0;
@@ -63,7 +63,7 @@ unsigned char __cdecl d3_UpdateSceneObjectLodAndBounds(char* o)
 		}
 		return *(unsigned char*) (p + 0x163d);
 	}
-	return (unsigned char) result;
+	return result;
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 unsigned char _dpad_10421a0[2148];

@@ -49,7 +49,7 @@ float __cdecl gm_ScorePositionBalance(char* self, int x, int z, float range)
 		dx = pos[0] - p[0x13];
 		dy = pos[1] - p[0x14];
 		dz = pos[2] - p[0x15];
-		d = (float) sqrt(dz * dz + dy * dy + dx * dx);
+		d = sqrt(dz * dz + dy * dy + dx * dx);
 		if (d <= range) {
 			best += 70.0f / d;
 		}
@@ -62,7 +62,7 @@ float __cdecl gm_ScorePositionBalance(char* self, int x, int z, float range)
 				dx = pos[0] - p[0x13];
 				dy = pos[1] - p[0x14];
 				dz = pos[2] - p[0x15];
-				d = (float) sqrt(dz * dz + dy * dy + dx * dx);
+				d = sqrt(dz * dz + dy * dy + dx * dx);
 				if (d <= range) {
 					best -= 70.0f / d;
 				}

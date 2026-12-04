@@ -169,7 +169,7 @@ label_53df85:
 							if (d2_ShowChooseProfessionDialog(0xc6)) {
 								p = gm_GetStatRecord(buf, *(unsigned char *) 0x7e23e3);
 								*(int *) 0x7e2430 = *p;
-								*(char *) 0x7e2434 = (char) *(unsigned short *) &p[1];
+								*(char *) 0x7e2434 = *(unsigned short *) &p[1];
 								g_7e2468 =
 								    gm_FindHeadIconIndex((const char *) 0x6a3db4) + 0x639;
 								goto label_53df85;

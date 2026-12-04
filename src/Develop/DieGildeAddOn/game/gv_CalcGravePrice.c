@@ -18,7 +18,7 @@ int __cdecl gv_CalcGravePrice(int handle, int value, int mode, int flag, int* ou
 	double bright;
 	int r;
 
-	v = (double) gm_AmountToUnits(gm_CalcPersonWealth(*(unsigned short*) handle), gm_ActiveTownIndex);
+	v = gm_AmountToUnits(gm_CalcPersonWealth(*(unsigned short*) handle), gm_ActiveTownIndex);
 	v = __max(__min(1000000.0, v), 10000.0);
 
 
@@ -36,7 +36,7 @@ int __cdecl gv_CalcGravePrice(int handle, int value, int mode, int flag, int* ou
 		bright = bright * 0.7f + 0.3f;
 		v = bright * (v * 0.75f);
 	}
-	r = gm_ConvertUnitsToAmount((int) v, gm_ActiveTownIndex);
-	*out = (int) (r * g_6652d8[mode]);
+	r = gm_ConvertUnitsToAmount(v, gm_ActiveTownIndex);
+	*out = (r * g_6652d8[mode]);
 	return r;
 }

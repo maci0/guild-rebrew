@@ -88,7 +88,7 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
         strcat(path, name);
         strcat(path, ".form");
     }
-    file = (char*)vfs_Tfopen(path, "rb", *(void**)0x6333fc);
+    file = vfs_Tfopen(path, "rb", *(void**)0x6333fc);
     if (!file) {
         sprintf(message, "Konnte die Form\n %s\nnicht laden...", name);
         return -1;
@@ -141,8 +141,8 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
                     parentID = pWin;
                 }
                 if (I32(v1 + 0xe94)) {
-                    *winSlot = d2_CreateChildWindow((short)(S16(v1) - S16(parent + 4)),
-                        (short)(S16(v1 + 2) - S16(parent + 6)), S16(v1 + 4), S16(v1 + 6),
+                    *winSlot = d2_CreateChildWindow((S16(v1) - S16(parent + 4)),
+                        (S16(v1 + 2) - S16(parent + 6)), S16(v1 + 4), S16(v1 + 6),
                         I32(v1 + 8), parentID);
                 } else {
                     *winSlot = d2_CreateGuiWindow(S16(v1), S16(v1 + 2), S16(v1 + 4), S16(v1 + 6), I32(v1 + 8));
@@ -151,8 +151,8 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
                 if (I32(v2)) {
                     parentID = I32((dialogWords + I32(v2)) * 4 + 0xfb1020);
                     parent = (char*)&g_00f8f120[parentID];
-                    windowID = d2_CreateChildWindow((short)(S16(record) - S16(parent + 4)),
-                        (short)(S16(v2 - 0xece) - S16(parent + 6)), S16(v2 - 0xecc), S16(v2 - 0xeca),
+                    windowID = d2_CreateChildWindow((S16(record) - S16(parent + 4)),
+                        (S16(v2 - 0xece) - S16(parent + 6)), S16(v2 - 0xecc), S16(v2 - 0xeca),
                         I32(v2 - 0xec8), parentID);
                 } else {
                     windowID = d2_CreateGuiWindow(S16(record), S16(v2 - 0xece), S16(v2 - 0xecc), S16(v2 - 0xeca), I32(v2 - 0xec8));
@@ -170,7 +170,7 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
             }
             window = (char*)&g_00f8f120[*winSlot];
             if (ver == 2) {
-                S16(window + 0x27c) = (short)d2_FindResourceByName(record[0xe90] ? record + 0xe90 : "_FONT");
+                S16(window + 0x27c) = d2_FindResourceByName(record[0xe90] ? record + 0xe90 : "_FONT");
                 if (record[0xed4]) {
                     resource = d2_FindResourceByName(record + 0xed4);
                     I32(window + 0x388) = resource;
@@ -255,7 +255,7 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
                 if (resource == 0) {
                     resource = d2_FindResourceByName("_FONT");
                 }
-                S16(window + 0x27c) = (short)resource;
+                S16(window + 0x27c) = resource;
                 if (I32(record + 0xe98) >= 1) {
                     I32(window + 0x388) = I32(record + 0xe98);
                 }
@@ -278,7 +278,7 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
         d2_MoveElement(x, y, I32(window + 0x26c));
     }
     if ((int)S16(window + 4) + S16(window + 8) > (int)S16(0xfb9072)) {
-        d2_MoveElement((short)(S16(0xfb9072) - S16(window + 8)), S16(window + 6), I32(window + 0x26c));
+        d2_MoveElement((S16(0xfb9072) - S16(window + 8)), S16(window + 6), I32(window + 0x26c));
     }
     return slot;
 }
@@ -379,7 +379,7 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 			v26 = (int*) (v15 + 700);
 			v15 += 700;
 			v35++;
-		} while (*(int*) v26);
+		} while (*v26);
 		if (v35 >= 0x30)
 			return -1;
 	}
@@ -399,23 +399,23 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 			if (v40) {
 				v33 = v26;
 				if (v40 == 2) {
-					if (*(int*) v36) {
-						v45 = *(int*) ((*(int*) v36 + v43) * 4 + 0x1038140);
+					if (*v36) {
+						v45 = *(int*) ((*v36 + v43) * 4 + 0x1038140);
 						v42 = v45 * 0x3cc + 0x1015f40;
 						v11 = d2_CreateChildWindow(
-							(short) ((short) *v26
+							((short) *v26
 							- *(short*) (v42 + 4)),
-							(short) (*((short*) v36 - 0x767)
+							(*((short*) v36 - 0x767)
 							- *(short*) (v42 + 8)),
-							(short) v36[-0x3b3],
-							(short) *((short*) v36 - 0x765),
+							v36[-0x3b3],
+							*((short*) v36 - 0x765),
 							v36[-0x3b2], v45);
 					} else {
 						v11 = d2_CreateWindow(
 							(short) *v26,
-							(short) *((short*) v36 - 0x767),
+							*((short*) v36 - 0x767),
 							(short) v36[-0x3b3],
-							(short) *((short*) v36 - 0x765),
+							*((short*) v36 - 0x765),
 							v36[-0x3b2]);
 					}
 					v8 = 0;
@@ -441,12 +441,12 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 						+ v43) * 4 + 0x1038140);
 					v42 = v45 * 0x3cc + 0x1015f40;
 					v11 = d2_CreateChildWindow(
-						(short) ((short) *v39
+						((short) *v39
 						- *(short*) (v42 + 4)),
-						(short) (*((short*) v39 + 1)
+						(*((short*) v39 + 1)
 						- *(short*) (v42 + 8)),
-						(short) v39[1],
-						(short) *((short*) v39 + 3),
+						v39[1],
+						*((short*) v39 + 3),
 						v39[2], v45);
 					*v32 = v11;
 				} else {
@@ -462,13 +462,13 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 			}
 			v41 = *v32 * 0x3cc + 0x1015f40;
 			if (v13 == 2) {
-				if (*(char*) ((char*) v26 + 0xe90))
+				if (*((char*) v26 + 0xe90))
 					p = (int*) ((char*) v26 + 0xe90);
 				else
 					p = (int*) s_67d474;
 				v12 = d2_FindResourceByName((char*) p);
 				*(unsigned int*) (v41 + 0x28c) = v12;
-				if (*(char*) ((char*) v26 + 0xed4)) {
+				if (*((char*) v26 + 0xed4)) {
 					v12 = d2_FindResourceByName(
 						(char*) v26 + 0xed4);
 					*(unsigned int*) (v41 + 0x398) =
@@ -481,8 +481,8 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 					(short) v26[0x3c5];
 				*(int*) (v41 + 0x20) = (short) v13;
 				v6 = *(short*) ((char*) v26 + 0xf1a);
-				*(int*) (v41 + 0x1c) = (int) v5;
-				*(int*) (v41 + 0x24) = (int) v6;
+				*(int*) (v41 + 0x1c) = v5;
+				*(int*) (v41 + 0x24) = v6;
 				if (*(unsigned char*) (v41 + 0x14) & 4) {
 					v13 = d2_FindResourceByName(
 						(char*) v26 + 0xf90);
@@ -493,7 +493,7 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 				}
 			}
 			v38 = 0;
-			*(int*) (&((D2_CONTROL_TL*)d2_Controls)[*(int*) (*(int*) v32 * 0x3cc + 0x10161bc)].value_050)
+			*(&((D2_CONTROL_TL*)d2_Controls)[*(int*) (*v32 * 0x3cc + 0x10161bc)].value_050)
 				= v15 + 0x1038140;
 			v34 = *v32;
 			v13 = v33[0x33];
@@ -506,8 +506,8 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 				do {
 					if (t[-0x330] <= 0x3f) {
 						v12 = d2_FindResourceByName((char*) v19);
-						v13 = d2_AddElementToWindow((short) *q,
-							(short) q[0x18], v12, v34);
+						v13 = d2_AddElementToWindow(*q,
+							q[0x18], v12, v34);
 						if (*t == 0x12) {
 							*(unsigned int*) (&((D2_CONTROL_TL*)d2_Controls)[v13].value_058) = 1;
 							*(unsigned int*) (&((D2_CONTROL_TL*)d2_Controls)[v13].value_05c) = 0;
@@ -516,7 +516,7 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 							*(unsigned int*) (&((D2_CONTROL_TL*)d2_Controls)[v13].value_058) = 0;
 							*(unsigned int*) (&((D2_CONTROL_TL*)d2_Controls)[v13].value_05c) = 1;
 						}
-						*(int*) (&((D2_CONTROL_TL*)d2_Controls)[v13].value_050) =
+						*(&((D2_CONTROL_TL*)d2_Controls)[v13].value_050) =
 							v15 + 0x1038140;
 					}
 					if (t[-0x330] == 0x43) {
@@ -535,7 +535,7 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 								*(unsigned int*) (&((D2_CONTROL_TL*)(d2_Controls + v13))->value_008) =
 									txt_FindEntryIndex(
 									(char*) v19);
-								*(int*) (&((D2_CONTROL_TL*)(d2_Controls + v13))->value_050) =
+								*(&((D2_CONTROL_TL*)(d2_Controls + v13))->value_050) =
 									v15 + 0x1038140;
 							}
 						}
@@ -547,7 +547,7 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 							*(unsigned char*) ((char*) t + 1),
 							*(unsigned char*) ((char*) t + 2),
 							v37, v34);
-						*(int*) (&((D2_CONTROL_TL*)d2_Controls)[v13].value_050) =
+						*(&((D2_CONTROL_TL*)d2_Controls)[v13].value_050) =
 							v15 + 0x1038140;
 					} else if (t[-0x330] == 0x45) {
 						v37 = *t & 0xff;
@@ -560,7 +560,7 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 								+ v38 + 0xf1c),
 							0, 100, v12,
 							v37, v34);
-						*(int*) (&((D2_CONTROL_TL*)d2_Controls)[v13].value_050) =
+						*(&((D2_CONTROL_TL*)d2_Controls)[v13].value_050) =
 							v15 + 0x1038140;
 					}
 					t++;
@@ -569,7 +569,7 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 					v19 = (int*) ((char*) v19 + 0x40);
 				} while (v38 < (short) v33[0x33]);
 			}
-			if (*(char*) ((char*) v33 + 0xe50)) {
+			if (*((char*) v33 + 0xe50)) {
 				v13 = txt_FindEntryIndex(
 					(char*) v33 + 0xe50);
 				if (v13 != -1) {
@@ -591,10 +591,10 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 				v5 = *(short*) ((char*) v33 + 0xe9e);
 				v11 = v33[0x3a8];
 				*(int*) (v41 + 0x18) = (short) v33[0x3a7];
-				*(int*) (v41 + 0x1c) = (int) v5;
+				*(int*) (v41 + 0x1c) = v5;
 				v5 = *(short*) ((char*) v33 + 0xea2);
 				*(int*) (v41 + 0x20) = (short) v11;
-				*(int*) (v41 + 0x24) = (int) v5;
+				*(int*) (v41 + 0x24) = v5;
 				if (*(short*) ((char*) v33 + 0xe90))
 					v11 = *(short*) ((char*) v33 + 0xe90);
 				else

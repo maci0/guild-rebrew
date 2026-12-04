@@ -36,7 +36,7 @@ unsigned short __cdecl FindPath(struct path_421350* path, char* map, int x0, int
 		if (r != 0xffff) {
 			for (c = r; path->n < path->max && c != 0xffff; c = (*(struct PATH_CELL_REF**) (map + 0x24))[c].prev) {
 				path->cells[path->n * 2] = *(unsigned char*) &g_678c08 & (unsigned char) c;
-				path->cells[path->n * 2 + 1] = (unsigned char) (c >> *(unsigned short*) &g_678c0c);
+				path->cells[path->n * 2 + 1] = (c >> *(unsigned short*) &g_678c0c);
 				path->n++;
 			}
 		}
@@ -45,7 +45,7 @@ unsigned short __cdecl FindPath(struct path_421350* path, char* map, int x0, int
 		if (r != 0xffff) {
 			for (c = r; path->n < path->max && c != 0xffff; c = (*(struct PATH_CELL_REF**) (map + 0x24))[c].prev) {
 				path->cells[path->n * 2] = *(unsigned char*) &g_678c08 & (unsigned char) c;
-				path->cells[path->n * 2 + 1] = (unsigned char) (c >> *(unsigned short*) &g_678c0c);
+				path->cells[path->n * 2 + 1] = (c >> *(unsigned short*) &g_678c0c);
 				path->n++;
 			}
 		}

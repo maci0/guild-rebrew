@@ -97,7 +97,7 @@ int __cdecl gm_ObjSabotageBuildingHealth(unsigned char* obj, int* arg)
 	cm_RequestCopyEntityData(*(unsigned short*) e, ((House*)gm_EntitySlotTable)[q->w27].f4, -20 - gm_RandomMod(0x20), 1);
 	for (i = 0; i < 768; i++) {
 		if (((House*)gm_EntitySlotTable)[i].b2 == 0 && ((House*)gm_EntitySlotTable)[i].f16c == q) {
-			gm_ApplyEntityHealthDelta(i, (int) -((gm_RandomFloat01() * 0.2f + 0.1f) * ((House*)gm_EntitySlotTable)[i].f1c));
+			gm_ApplyEntityHealthDelta(i, -((gm_RandomFloat01() * 0.2f + 0.1f) * ((House*)gm_EntitySlotTable)[i].f1c));
 		}
 	}
 	if (e[2] == 6 || e[2] == 7) {

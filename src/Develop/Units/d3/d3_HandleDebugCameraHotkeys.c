@@ -53,7 +53,7 @@ char __cdecl d3_HandleDebugCameraHotkeys(void)
 				while (*(int *) (node + 0x218) != 4) {
 					if (node == (char *) 0x1042340)
 						return 0;
-					node = (char *) d3_NextVisibleSceneNode(node);
+					node = d3_NextVisibleSceneNode(node);
 				}
 				if (node == (char *) 0x1042340)
 					return 0;

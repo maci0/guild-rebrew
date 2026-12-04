@@ -63,7 +63,7 @@ void __cdecl PrepareFloorWater(char* e)
 			strcpy(buf, e + 0x7e24 + v14 * 0x40);
 			strupr(buf);
 			if (strstr(buf, (char*) 0x67a790) != 0) {
-				*(unsigned char*) (e + 0x8034) = (unsigned char) v14;
+				*(unsigned char*) (e + 0x8034) = v14;
 				break;
 			}
 		}
@@ -77,7 +77,7 @@ void __cdecl PrepareFloorWater(char* e)
 		goto teardown;
 	}
 
-	waterMask = (char*) m_alloc(*(int*) e * *(int*) e, (char*) 0x67a778);
+	waterMask = m_alloc(*(int*) e * *(int*) e, (char*) 0x67a778);
 	v9 = 0;
 	flag = 0;
 	if (*(int*) e - 4 > 0) {
@@ -172,7 +172,7 @@ void __cdecl PrepareFloorWater(char* e)
 							    *(unsigned char*) (*(int*) (e + 0x10) + v17 - 1) - 2);
 						}
 						d3_InterpolateByteSpan((unsigned char*) waterMask + *(int*) e * v13,
-						    v15, v14 - 1, (unsigned char) v10, (unsigned char) v12);
+						    v15, v14 - 1, v10, v12);
 					}
 					v14++;
 				} while (v14 < *(int*) e);
@@ -181,7 +181,7 @@ void __cdecl PrepareFloorWater(char* e)
 				v12 = MAX(1, *(unsigned char*) (*(int*) (e + 0x10)
 					+ (v13 + 1) * *(int*) e - 1) - 2);
 				d3_InterpolateByteSpan((unsigned char*) waterMask + *(int*) e * v13,
-				    v15, *(int*) e - 1, (unsigned char) v10, (unsigned char) v12);
+				    v15, *(int*) e - 1, v10, v12);
 			}
 			v13++;
 		} while (v13 < *(int*) e);
@@ -230,7 +230,7 @@ void __cdecl PrepareFloorWater(char* e)
 		} while (v13 < *(int*) e);
 	}
 
-	v7 = (char*) m_alloc(*(int*) e * *(int*) e, (char*) ADDR_67A748);
+	v7 = m_alloc(*(int*) e * *(int*) e, (char*) ADDR_67A748);
 	memset(v7, 0xff, *(int*) e * *(int*) e);
 	v13 = 0;
 	do {
@@ -326,7 +326,7 @@ void __cdecl PrepareFloorWater(char* e)
 			v15 = v14 + v13 * 8;
 			v5 = (int) (e + 0xa0 + v15 * 0x1f4);
 			if (*(unsigned char*) (v5 + 0x1bc) != 0) {
-				v6 = (int) (v5 + 0x1b8);
+				v6 = (v5 + 0x1b8);
 				if (*(int*) v6 == 0) {
 					*(int*) v6 = (int) m_alloc(
 					    *(int*) (e + 4) * *(int*) (e + 4) / 2 * 20, (char*) 0x67a704);
@@ -471,9 +471,9 @@ void __cdecl PrepareFloorWater(char* e)
 											    *(unsigned char*) (v7 + v4));
 											v23 = MIN(v28, MIN(v29, MIN(v2, v23)));
 											v24 = MAX(v28, MAX(v29, MAX(v2, v24)));
-											((short*) (void*) v30)[0] = (short) v28;
-											((short*) (void*) v30)[1] = (short) v29;
-											((short*) (void*) v30)[2] = (short) v2;
+											((short*) (void*) v30)[0] = v28;
+											((short*) (void*) v30)[1] = v29;
+											((short*) (void*) v30)[2] = v2;
 											v28 = d3_MapWaterRangeIndex((char*) v5, v26, v25,
 											    *(unsigned char*) (v7 + v4));
 											v29 = d3_MapWaterRangeIndex((char*) v5, v27, v25,
@@ -482,9 +482,9 @@ void __cdecl PrepareFloorWater(char* e)
 											    *(unsigned char*) (v7 + v4));
 											v23 = MIN(v28, MIN(v29, MIN(v2, v23)));
 											v24 = MAX(v28, MAX(v29, MAX(v2, v24)));
-											((short*) (void*) v30)[3] = (short) v28;
-											((short*) (void*) v30)[4] = (short) v29;
-											((short*) (void*) v30)[5] = (short) v2;
+											((short*) (void*) v30)[3] = v28;
+											((short*) (void*) v30)[4] = v29;
+											((short*) (void*) v30)[5] = v2;
 											v30 += 6;
 											v20 += 6;
 										}

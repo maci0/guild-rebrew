@@ -8,7 +8,7 @@ int __cdecl msx_SetMasterVolume(int, int);
 void __cdecl sb_SetMasterVolume(int volume)
 {
 	int driver_handle;
-	driver_handle = *(int*) &sb_WaveDriver;
+	driver_handle = *&sb_WaveDriver;
 	if (driver_handle != 0) {
 		msx_SetMasterVolume(driver_handle, volume);
 	}

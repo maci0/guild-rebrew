@@ -81,8 +81,8 @@ void __cdecl he_RunChildBirth(char* action)
 	}
 	if (count != 5) {
 		factor = (5.0f - (float) count) * 0.2f;
-		f = (float) (factor * factor);
-		threshold = (float) (f * *(float*) (action + 0xac));
+		f = (factor * factor);
+		threshold = (f * *(float*) (action + 0xac));
 		if ((1.0f - f) + gm_RandomFloat01() < threshold) {
 			*(int*) (action + 0x70) = 1;
 			*(int*) (action + 0x52) += 1;

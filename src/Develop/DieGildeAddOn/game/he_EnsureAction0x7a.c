@@ -55,7 +55,7 @@ void __cdecl he_EnsureAction0x7a(void)
 		m.fc = -1;
 		m.b36 = 2;
 		m.f8 = ((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
-		m.pos = (*(pos14_7f4c00*)&gm_GameTime);
+		m.pos = (*&gm_GameTime);
 		cm_SendCopyEntityData(&m);
 	}
 }

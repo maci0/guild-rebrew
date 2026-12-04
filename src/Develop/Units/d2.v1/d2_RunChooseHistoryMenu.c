@@ -66,7 +66,7 @@ int __cdecl d2_RunChooseHistoryMenu(void)
 	v5 = d2_GetWindowListItem(dialog, 0, v3 + 1);
 	v6 = d2_GetWindowListItem(dialog, 0, v3 + 2);
 	v3 = d2_GetWindowListItem(dialog, 0, v3 + 3);
-	if (*(unsigned char*) &gm_PlayerCount > 1) {
+	if (*&gm_PlayerCount > 1) {
 		v13 = d2_GetWindowListItem(dialog, 0, io_AppendText((char*) (0x681164), 2, 0x1acb));
 	}
 	if (*(int*) 0x776700 <= -1) {
@@ -85,10 +85,10 @@ int __cdecl d2_RunChooseHistoryMenu(void)
 			break;
 		}
 		d2_UpdateRadioGroup(group);
-		if (io_RightButtonReleased || *(unsigned char*) &io_LastKeyScancode == 1 || *(int*) &d2_DialogButtonAction == 1) {
+		if (io_RightButtonReleased || *(unsigned char*) &io_LastKeyScancode == 1 || *&d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
 		}
-		r = *(int*) &d2_DialogButtonAction;
+		r = *&d2_DialogButtonAction;
 		if (r == 2 || v1) {
 			v1 = 0;
 			if (d2_CurrentElementId == v4) {
@@ -102,7 +102,7 @@ int __cdecl d2_RunChooseHistoryMenu(void)
 			} else if (d2_CurrentElementId == v13) {
 				*(unsigned char*) &gm_SelectedMissionIndex = 5;
 			}
-			r = *(signed char*) &gm_SelectedMissionIndex;
+			r = *&gm_SelectedMissionIndex;
 			*(int*) 0x776700 = r;
 			if (r != -1) {
 				d2_SelectRadioGroup(group, r + 1);
@@ -110,12 +110,12 @@ int __cdecl d2_RunChooseHistoryMenu(void)
 				d2_SelectRadioGroup(group, 0);
 			}
 			d2_SetFormVisibility(dialog, 0);
-			*(int*) &main_LoopFlags = 0x12d6;
+			*&main_LoopFlags = 0x12d6;
 			cut_EventLoopFlags = 0x12d6;
 			cut_WaitForScript(cut_PlayEventScript(0x6a4040));
 			v12 = d2_RunChoosePlayerDialog(0xc6, 0);
 			if (v12 == 0) {
-				*(int*) &main_LoopFlags = 0x12d6;
+				*&main_LoopFlags = 0x12d6;
 				cut_EventLoopFlags = 0x12d6;
 				cut_WaitForScript(cut_PlayEventScript(0x6a4024));
 			} else {
@@ -144,7 +144,7 @@ int __cdecl d2_RunChooseHistoryMenu(void)
 			}
 			d2_SetFormVisibility(dialog, 1);
 			if (v12 != 0) {
-				if (*(unsigned char*) &gm_PlayerCount >= 1) {
+				if (*&gm_PlayerCount >= 1) {
 					*(int*) &gm_ClientModeFlags |= 8;
 				}
 				d2_DialogCloseRequested = 1;
@@ -161,7 +161,7 @@ int __cdecl d2_RunChooseHistoryMenu(void)
 	d2_DestroyForm(dialog);
 	if (v12 != 0) {
 		v3 = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, 0x67d67c, 100, 1);
-		*(int*) &main_LoopFlags = 0x12d6;
+		*&main_LoopFlags = 0x12d6;
 		cut_EventLoopFlags = 0x12d6;
 		cut_WaitForScript(cut_PlayEventScript(0x6a4060));
 		if (v3 != 0) {
@@ -169,7 +169,7 @@ int __cdecl d2_RunChooseHistoryMenu(void)
 			return v12;
 		}
 	} else {
-		*(int*) &main_LoopFlags = 0x12d6;
+		*&main_LoopFlags = 0x12d6;
 		cut_EventLoopFlags = 0x12d6;
 		cut_WaitForScript(cut_PlayEventScript(0x6a4024));
 	}

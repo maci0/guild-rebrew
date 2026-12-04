@@ -27,7 +27,7 @@ void __cdecl msx_SelectOutdoorTrack(void)
 	slot = msx_FindActiveGroup();
 	if (slot >= 0) {
 		idx = slot * 0x114;
-		*(short*) (((int) &g_688128 + 0x100) + idx) = (short) (*(short*) (((int) &g_688128 + 0x100) + idx) - 0x1e);
+		*(short*) (((int) &g_688128 + 0x100) + idx) = (*(short*) (((int) &g_688128 + 0x100) + idx) - 0x1e);
 		*(char*) (((int) &g_688128 + 0x102) + idx) = 0;
 	}
 	slot = msx_FindGroupByKey(0x2694);
@@ -38,9 +38,9 @@ void __cdecl msx_SelectOutdoorTrack(void)
 	dst = (char*) ((int) &g_688128 + idx);
 	if (strlen(dst) != 0) {
 		sprintf((char*) &g_772910, "Resuming Outdoor-Track %s !", dst);
-		*(short*) (((int) &g_688128 + 0x100) + idx) = (short) (*(short*) (((int) &g_688128 + 0x100) + idx) + 0x1e);
+		*(short*) (((int) &g_688128 + 0x100) + idx) = (*(short*) (((int) &g_688128 + 0x100) + idx) + 0x1e);
 		*(char*) (((int) &g_688128 + 0x102) + idx) = 1;
-		tp_msx_CurrentTrack = g_772d20 = (Chan_14cc460*) msx_StartTrack(dst, 0);
+		tp_msx_CurrentTrack = g_772d20 = msx_StartTrack(dst, 0);
 		return;
 	}
 	do {
@@ -109,9 +109,9 @@ void __cdecl msx_SelectOutdoorTrack(void)
 			break;
 		}
 	} while (strcmp(g_772d58, dst) == 0);
-	*(short*) (((int) &g_688128 + 0x100) + idx) = (short) (*(short*) (((int) &g_688128 + 0x100) + idx) + 0x1e);
+	*(short*) (((int) &g_688128 + 0x100) + idx) = (*(short*) (((int) &g_688128 + 0x100) + idx) + 0x1e);
 	g_772d58[0] = 0;
 	*(char*) (((int) &g_688128 + 0x102) + idx) = 1;
-	tp_msx_CurrentTrack = g_772d20 = (Chan_14cc460*) msx_StartTrack(dst, 0);
+	tp_msx_CurrentTrack = g_772d20 = msx_StartTrack(dst, 0);
 	return;
 }

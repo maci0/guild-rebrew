@@ -73,7 +73,7 @@ int __cdecl d2_BuildProduktionSlotGrid(char* arg0, char* arg1)
 
 	ent = gm_QueryEntities(*(int*) (arg1 + 0x14), 1, 5);
 	while (ent != 0) {
-		for (i = 0, id = (int) *ent; i < 16; i++) {
+		for (i = 0, id = *ent; i < 16; i++) {
 			if (*(int*) (0x6f4f60 + i * 0x38) == id) {
 				break;
 			}

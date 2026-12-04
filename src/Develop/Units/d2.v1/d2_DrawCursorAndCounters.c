@@ -81,8 +81,8 @@ void __cdecl d2_DrawCursorAndCounters(Ctx* c, int x, int y)
 	if (g_67d8cc == -1) {
 		d2_DrawSpriteFromSet(x, y, c, (*(int*)&g_7725c0), (*(int*)&d2_CursorStateId) & 0xffff);
 	} else {
-		((Slot*)g_100e7a0)[g_67d8cc].x = (short) x;
-		((Slot*)g_100e7a0)[g_67d8cc].y = (short) y;
+		((Slot*)g_100e7a0)[g_67d8cc].x = x;
+		((Slot*)g_100e7a0)[g_67d8cc].y = y;
 		d2_DrawAnimationSlot(g_67d8cc, c);
 	}
 	old = d2_CurrentFont;

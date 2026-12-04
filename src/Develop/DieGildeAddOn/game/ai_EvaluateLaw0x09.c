@@ -55,7 +55,7 @@ int __cdecl ai_EvaluateLaw0x09(char* entity, int unused, int* outResult)
 		} else {
 			scaledVal = (float) rangeSpan * *(float*) ADDR_664178 + v5[1];
 		}
-		targetVal = (int) scaledVal;
+		targetVal = scaledVal;
 		if (mode != 1 && mode != 2 && mode != 3 && mode != 5) {
 			targetVal--;
 		}

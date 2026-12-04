@@ -60,8 +60,8 @@ void __cdecl ai_StepEntityTurns(void)
 	now = (*(GAME_TIMESTAMP*)&gm_GameTime);
 	d = gm_GetElapsedMinutes(&ai_LastTurnTimestamp, &now);
 	f = d * 12.8f;
-	n = (int) f;
-	ai_DifficultyFactor = (float) gm_DifficultyLevel;
+	n = f;
+	ai_DifficultyFactor = gm_DifficultyLevel;
 	ai_DifficultyRate = gm_DifficultyLevel * 0.0625f + 0.5f;
 	if (d <= 0 || (*(GAME_TIMESTAMP*)&gm_GameTime).hour > 0x16 || (*(GAME_TIMESTAMP*)&gm_GameTime).hour < 6)
 		return;
@@ -83,7 +83,7 @@ void __cdecl ai_StepEntityTurns(void)
 	sprintf(buf, "Player count: %i, Starting with: %i Count: %i Deltatime: %i", n, g_100dc00, n, d);
 	idx = g_100dc00;
 	for (k = n; k != 0; k--) {
-		if ((*(unsigned short*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx].entity_index) != 0xffff) {
+		if ((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx].entity_index) != 0xffff) {
 			e = ((AI_STEP_ENTITY*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx]);
 			ai_RepairMeisterObjects(e);
 			if ((*(GAME_TIMESTAMP*)&gm_GameTime).hour > 6 && (*(GAME_TIMESTAMP*)&gm_GameTime).hour < 0x16 && (gm_ClientModeFlags & 0x80) == 0 && (e->kind == 5

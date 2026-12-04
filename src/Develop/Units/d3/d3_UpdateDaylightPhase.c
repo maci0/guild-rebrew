@@ -115,8 +115,8 @@ void __cdecl d3_UpdateDaylightPhase(char* now)
 	g_7e2a60 = d3_CurrentContextIndex;
 	g_7e4380 = v;
 	g_7e42e0 = 1.0f;
-	x = (float)(v * 0.01);
-	v = (int) x;
+	x = (v * 0.01);
+	v = x;
 	idx = v % 7;
 	if (g_6a2bd8 != idx && ((Slot_52a960*)g_1043340)[d3_CurrentContextIndex].f2c != 0) {
 		if (idx >= 0 && g_7746fc == 0) {

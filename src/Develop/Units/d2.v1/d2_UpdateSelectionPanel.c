@@ -122,7 +122,7 @@ header_done:
 		if (e == 0) {
 			return;
 		}
-		ratio = (float) gm_GetElapsedMinutes(e + 0x44, e + 0xb8);
+		ratio = gm_GetElapsedMinutes(e + 0x44, e + 0xb8);
 		ratio = (float) gm_GetElapsedMinutes(e + 0x44, (char*) &gm_GameTime) / ratio;
 		((D2_CONTROL_TL*) (d2_Controls))[g_6a25bc].value_1f4.real = ratio;
 		if (g_6a25c4[0] == -1) {
@@ -139,7 +139,7 @@ header_done:
 				ratio = (float) *(int*) (e + 0xc8) / (float) *(int*) (e + 0xc4);
 			}
 			if (ratio < 0.01) {
-				ratio = (float) dbl_0_01;
+				ratio = dbl_0_01;
 			}
 			if (g_6a25c4[0] == -1) {
 				d2_SetForm(g_6a25b8, 0);
@@ -154,7 +154,7 @@ header_done:
 		if (e == 0) {
 			return;
 		}
-		ratio = (float) gm_GetElapsedMinutes(e + 0x44, e + 0x52);
+		ratio = gm_GetElapsedMinutes(e + 0x44, e + 0x52);
 		ratio = (float) gm_GetElapsedMinutes(e + 0x44, (char*) &gm_GameTime) / ratio;
 		((D2_CONTROL_TL*) (d2_Controls))[g_6a25bc].value_1f4.real = ratio;
 		if (g_6a25c4[0] == -1) {
@@ -174,7 +174,7 @@ header_done:
 	if (e == 0) {
 		return;
 	}
-	ratio = (float) gm_GetElapsedMinutes(e + 0x44, e + 0x52);
+	ratio = gm_GetElapsedMinutes(e + 0x44, e + 0x52);
 	ratio = (float) gm_GetElapsedMinutes(e + 0x44, (char*) &gm_GameTime) / ratio;
 	((D2_CONTROL_TL*) (d2_Controls))[g_6a25bc].value_1f4.real = ratio;
 	if (g_6a25c4[0] == -1) {
@@ -190,7 +190,7 @@ no_header:
 	s = (char*) d2_SelectedPerson;
 	if (g_7746f0 < 2) {
 		d2_SetForm(g_6a25b8, 1);
-		pct = (int) (gm_GetEntityHealthRatio(s) * g_662c38);
+		pct = (gm_GetEntityHealthRatio(s) * g_662c38);
 		io_FormatEntityNameMarkup(*(unsigned short*) s, 1, 4, name);
 		io_AppendText(g_6a2fec, name, pct);
 	}
@@ -233,7 +233,7 @@ no_header:
 	if (g_6a25d8 == -1) {
 		return;
 	}
-	c = (unsigned char) *p;
+	c = *p;
 	switch (c) {
 	case 0x8f:
 		n = gm_GetElapsedMinutes(p + 0x44, p + 0xb8);

@@ -19,13 +19,13 @@ int __cdecl gm_HandleLoanCapRank6Privilege(void* entity, void* context)
 	if (*(unsigned char*) ((char*) entity + 0xd) < 6) {
 		return 1;
 	}
-	if (*(int*) context == 3 && *(char*) ((char*) entity + 2) == 6) {
-		n = (*(char*) ((char*) entity + 9) ? 0x11e : 0x114) +
+	if (*(int*) context == 3 && *((char*) entity + 2) == 6) {
+		n = (*((char*) entity + 9) ? 0x11e : 0x114) +
 		    (*(unsigned char*) ((char*) entity + 0xd) & 0xff);
 		io_FormatTextBuffer(buf, 0x1d93, n);
 		d2_ShowPrivilegMessage(buf, 1, 0x657c7);
 		return 2;
-	} else if (*(int*) context == 1 && *(char*) ((char*) entity + 2) == 6) {
+	} else if (*(int*) context == 1 && *((char*) entity + 2) == 6) {
 		io_FormatTextBuffer((char*) context + 0x14, (int) "%s", 0x1d92);
 	}
 	return 2;

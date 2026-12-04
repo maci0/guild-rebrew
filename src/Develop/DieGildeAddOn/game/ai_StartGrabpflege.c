@@ -48,7 +48,7 @@ void __cdecl ai_StartGrabpflege(char* obj)
 		return;
 	}
 	e = (char*) gv_FindLowestCostSlot((char*) *(int*) (obj + 0x16c),
-	    (unsigned char) (gm_RandomMod(0x40) + 0x80));
+	    (gm_RandomMod(0x40) + 0x80));
 	if (e == 0) {
 		return;
 	}
@@ -82,16 +82,16 @@ void __cdecl ai_StartGrabpflege(char* obj)
 
 		memset(s, 0, sizeof(s));
 		c = (char*) *(int*) (obj + 0x16c);
-		*(char*) (s + 4) = 0x8d;
+		s[4] = 0x8d;
 		*(int*) (s + 8) = *(int*) (*(unsigned short*) (c + 0x27) * 0x21c + GRABPFLEGE_OWNER_FIELD);
 		*(int*) (s + 0xc) = *(int*) (c + 1);
 		*(int*) (s + 0x28) = gm_GameTime.a;
 		*(int*) (s + 0x2c) = gm_GameTime.b;
 		*(int*) (s + 0x30) = gm_GameTime.c;
-		*(unsigned short*) (s + 0x34) = (unsigned short) gm_GameTime.d;
-		*(char*) (s + 0x36) = 1;
+		*(unsigned short*) (s + 0x34) = gm_GameTime.d;
+		s[0x36] = 1;
 		*(int*) (s + 0x5c) = *(int*) e;
-		*(char*) (s + 0x60) = (char) gm_GetEntitySlotIndex(*(char**) (c + 0x65), e);
+		s[0x60] = gm_GetEntitySlotIndex(*(char**) (c + 0x65), e);
 		*(int*) (s + 0x38) = *(int*) (found + 4);
 		cm_SendCopyEntityData((int) s);
 	}

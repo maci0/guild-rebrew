@@ -84,7 +84,7 @@ int __cdecl ls_WriteSaveHeader(void* outputStream, int a1)
 	}
 	pair[0] = *(unsigned int*) (base + 0x40);
 	pair[1] = *(unsigned int*) (base + 0x44);
-	v14 = *(char*) (base + 0x48);
+	v14 = base[0x48];
 	v15 = gm_PlayerCount;
 	if (vfs_fwrite(name, 0x20, 1, outputStream) <= 0) {
 		goto fail;
@@ -177,7 +177,7 @@ fail:
 		p = buf + i * 3 + 1;
 		j = 0xa0;
 		do {
-			gfx_UnpackPixelRgb((unsigned int) ls_SavePreviewPixels[i], p - 1, p, p + 1);
+			gfx_UnpackPixelRgb(ls_SavePreviewPixels[i], p - 1, p, p + 1);
 			i = i + 1;
 			p = p + 3;
 			j = j - 1;

@@ -19,7 +19,7 @@ int __cdecl PlaySample3D(int* a, int* b, int* c, int* d)
 	o = sb_PrepareVoice(0, *c);
 	if (o != 0) {
 		if (*d == 1) {
-			d3snd_PlayObjectSound((char*)o, (void*)*a, 0x3c, (float) *b);
+			d3snd_PlayObjectSound((char*)o, (void*)*a, 0x3c, *b);
 		} else {
 			sb_SetVoiceLoopCount(o, *d);
 			sb_StartVoice(o, 0, 0);

@@ -55,7 +55,7 @@ void __cdecl d2_AttemptThiefRescue(char* rec)
 		int flags = -1;
 
 		cm_BeginPacketFieldDelta(rec, *(int*) (rec + 1));
-		cm_AppendPacketFieldDelta(4, 1, (int) (rec - cm_PacketDeltaBase) + 0x65, &flags);
+		cm_AppendPacketFieldDelta(4, 1, (rec - cm_PacketDeltaBase) + 0x65, &flags);
 		cm_RequestChangeAttribute();
 		cm_SendBlockCharacter(*(int*) (ent + 4), -(int) *(unsigned char*) (ent + 0x1b1), 0);
 		if (*(int*) (ent + 0x184) != 0) {

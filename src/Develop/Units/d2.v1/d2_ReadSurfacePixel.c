@@ -32,9 +32,9 @@ void __cdecl d2_ReadSurfacePixel(int x, int y, Surf* s, unsigned char* dst)
 		off = s->pitch * y + x;
 		d3_UnpackSurfaceRgb(((unsigned short*) s->bits)[off], &c0, &c1, &c2);
 #else
-		c0 = (unsigned char) y;
-		c1 = (unsigned char) y;
-		c2 = (unsigned char) y;
+		c0 = y;
+		c1 = y;
+		c2 = y;
 #endif
 		break;
 	case 24:
@@ -54,13 +54,13 @@ void __cdecl d2_ReadSurfacePixel(int x, int y, Surf* s, unsigned char* dst)
 
 		break;
 	default:
-		c0 = (unsigned char) y;
+		c0 = y;
 #if defined(REBREW_GOLD)
-		c1 = (unsigned char) x;
-		c2 = (unsigned char) (unsigned long) s;
+		c1 = x;
+		c2 = (unsigned long) s;
 #else
-		c1 = (unsigned char) y;
-		c2 = (unsigned char) y;
+		c1 = y;
+		c2 = y;
 #endif
 		break;
 	}

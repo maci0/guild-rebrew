@@ -54,8 +54,8 @@ void __cdecl ch_WalkOnPathRotation(char* obj)
 			} else {
 				turnStep *= 0.04f;
 			}
-			angle = (float) (base - turnStep);
-			angle = (float) fmod(angle, 6.2831855f);
+			angle = (base - turnStep);
+			angle = fmod(angle, 6.2831855f);
 			if (angle < 0.0) {
 				angle += 6.2831855f;
 			}
@@ -96,8 +96,8 @@ void __cdecl ch_WalkOnPathRotation(char* obj)
 			} else {
 				turnStep *= 0.04f;
 			}
-			angle = (float) (base + turnStep);
-			angle = (float) fmod(angle, 6.2831855f);
+			angle = (base + turnStep);
+			angle = fmod(angle, 6.2831855f);
 			if (angle < 0.0) {
 				angle += 6.2831855f;
 			}

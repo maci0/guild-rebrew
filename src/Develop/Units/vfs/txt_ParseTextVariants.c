@@ -68,20 +68,20 @@ int __cdecl txt_ParseTextVariants(char* text, int index)
 				else {
 					if (r != q) {
 						memset(v18, 0, sizeof(v18));
-						strncpy(v18, q, (int) (r - q));
+						strncpy(v18, q, (r - q));
 					}
 					s = fcn_0064e790(r, '/');
 					if (s != 0) {
 						r++;
 						memset(v15, 0, sizeof(v15));
-						strncpy(v15, r, (int) (s - r) - 1);
+						strncpy(v15, r, (s - r) - 1);
 						t = fcn_0064e790(s, ']');
 						if (t == 0) {
 							return 0;
 						}
 						s++;
 						memset(v16, 0, sizeof(v16));
-						strncpy(v16, s, (int) (t - s) - 1);
+						strncpy(v16, s, (t - s) - 1);
 						p = t + 1;
 						if (strlen(p) != 0) {
 							memset(v19, 0, sizeof(v19));
@@ -95,10 +95,10 @@ int __cdecl txt_ParseTextVariants(char* text, int index)
 						}
 						r++;
 						memset(v15, 0, sizeof(v15));
-						strncpy(v15, r, (int) (t - r) - 1);
+						strncpy(v15, r, (t - r) - 1);
 						r++;
 						memset(v16, 0, sizeof(v16));
-						strncpy(v16, r, (int) (t - r) - 1);
+						strncpy(v16, r, (t - r) - 1);
 						p = t + 1;
 						if (strlen(p) != 0) {
 							memset(v19, 0, sizeof(v19));

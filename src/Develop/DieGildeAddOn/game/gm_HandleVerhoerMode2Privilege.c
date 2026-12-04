@@ -13,7 +13,7 @@ int __cdecl gm_HandleVerhoerMode2Privilege(void* obj, void* request)
 	int r;
 
 	r = 0;
-	*(char*) ((char*) request + 0x14) = 0;
+	*((char*) request + 0x14) = 0;
 	if (*(int*) request != 3 && *(int*) request != 1) {
 		return 1;
 	}
@@ -23,7 +23,7 @@ int __cdecl gm_HandleVerhoerMode2Privilege(void* obj, void* request)
 	if ((*(unsigned int*) ((char*) obj + 0x1cc) & 0x400) == 0) {
 		return 1;
 	}
-	if (*(char*) ((char*) obj + 2) == 6) {
+	if (*((char*) obj + 2) == 6) {
 		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1e1c);
 	}
 	if ((*(unsigned int*) ((char*) obj + 0x1c8) & 0x200) != 0) {

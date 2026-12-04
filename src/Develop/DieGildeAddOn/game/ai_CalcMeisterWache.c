@@ -193,7 +193,7 @@ city:
 				i = *(short *) (it + 0x27);
 				if (i != -1) {
 					dist = gm_GetEntityRelation(*(unsigned short *) meister, *(unsigned short *) (res + 0x27));
-					j = gm_GetEntityRelation(*(unsigned short *) meister, (unsigned short) i);
+					j = gm_GetEntityRelation(*(unsigned short *) meister, i);
 					if (j > dist) {
 						res = it;
 					}
@@ -215,7 +215,7 @@ city:
 	*(int *) (msg + 0x28) = gm_GameTime.a;
 	*(int *) (msg + 0x2c) = gm_GameTime.b;
 	*(int *) (msg + 0x30) = gm_GameTime.c;
-	*(unsigned short *) (msg + 0x34) = (unsigned short) gm_GameTime.d;
+	*(unsigned short *) (msg + 0x34) = gm_GameTime.d;
 	msg[0x36] = 2;
 	*(int *) (msg + 0x58) = *(int *) (res + 1);
 	*(int *) (msg + 0x5c) = *(int *) (bld + 1);
@@ -290,7 +290,7 @@ check:
 				if ((i != -1) && ((*(unsigned char *) (it + 0x5a) & 1) == 0)) {
 					dist = gm_GetEntityRelation(*(unsigned short *) meister,
 										*(unsigned short *) (res + 0x27));
-					j = gm_GetEntityRelation(*(unsigned short *) meister, (unsigned short) i);
+					j = gm_GetEntityRelation(*(unsigned short *) meister, i);
 					if (j < dist) {
 						res = it;
 					}
@@ -310,7 +310,7 @@ check:
 		*(int *) (msg + 0x28) = gm_GameTime.a;
 		*(int *) (msg + 0x2c) = gm_GameTime.b;
 		*(int *) (msg + 0x30) = gm_GameTime.c;
-		*(unsigned short *) (msg + 0x34) = (unsigned short) gm_GameTime.d;
+		*(unsigned short *) (msg + 0x34) = gm_GameTime.d;
 		msg[0x36] = 1;
 		*(int *) (msg + 0x5c) = *(int *) (res + 1);
 		*(int *) (msg + 0x60) = *(int *) (bld + 1);
@@ -358,7 +358,7 @@ umland:
 	*(int *) (msg + 0x28) = gm_GameTime.a;
 	*(int *) (msg + 0x2c) = gm_GameTime.b;
 	*(int *) (msg + 0x30) = gm_GameTime.c;
-	*(unsigned short *) (msg + 0x34) = (unsigned short) gm_GameTime.d;
+	*(unsigned short *) (msg + 0x34) = gm_GameTime.d;
 	msg[0x36] = 2;
 	action = gm_RandomMod(8);
 	strcpy(msg + 0x58, g_AmbushLocationNames[action & 0xffff]);

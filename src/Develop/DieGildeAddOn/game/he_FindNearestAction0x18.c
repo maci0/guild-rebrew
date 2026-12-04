@@ -52,7 +52,7 @@ char* __cdecl he_FindNearestAction0x18(char* who, char* self, int skip)
 				dv[0] -= p[0];
 				dv[1] -= p[1];
 				dv[2] -= p[2];
-				d = (float) sqrt(dv[2] * dv[2] + dv[1] * dv[1] + dv[0] * dv[0]);
+				d = sqrt(dv[2] * dv[2] + dv[1] * dv[1] + dv[0] * dv[0]);
 				if (best_e == 0) {
 					best = d;
 					best_e = e;

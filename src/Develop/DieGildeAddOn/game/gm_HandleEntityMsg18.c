@@ -31,7 +31,7 @@ int __cdecl gm_HandleEntityMsg18(unsigned int* request)
 	double d;
 
 	cnt = 0;
-	ent = (unsigned short*) gm_LookupEntityRecordById(*request);
+	ent = gm_LookupEntityRecordById(*request);
 	if (ent == 0) {
 		return 1;
 	}
@@ -70,11 +70,11 @@ int __cdecl gm_HandleEntityMsg18(unsigned int* request)
 	}
 	v = gm_RandomMod(4);
 	d = (double) v + dbl_2_0;
-	n = (int) (((double) gm_CalcPersonWealth(*ent) * d) *
+	n = (((double) gm_CalcPersonWealth(*ent) * d) *
 	    dbl_0_01);
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
 	he_PostEntityMessage(*(int*) ((char*) ent + 4), *(int*) ((char*) ent + 4), buf,
-	    (unsigned) strlen(buf) > 0x100, 0x603, 0);
-	cm_RequestTransferCurrencyNoKill(-1, *(int*) request, (char) gm_ActiveTownIndex, n);
+	    strlen(buf) > 0x100, 0x603, 0);
+	cm_RequestTransferCurrencyNoKill(-1, *(int*) request, gm_ActiveTownIndex, n);
 	return 0;
 }

@@ -55,8 +55,8 @@ int __cdecl gm_ResolveWirtshausOffer(unsigned char* e, Deal* o, int kind)
 		x = 10000.0;
 	}
 	x = x / (log10(x) + 1.0) * 0.1f;
-	o->price = gm_ConvertUnitsToAmount((int) (x * (kind * 0.25f)), gm_ActiveTownIndex);
-	o->tax = (int) (o->price * 0.1f);
+	o->price = gm_ConvertUnitsToAmount((x * (kind * 0.25f)), gm_ActiveTownIndex);
+	o->tax = (o->price * 0.1f);
 	o->x28 = 0;
 	o->x2c = 0;
 	o->x4c = 0;

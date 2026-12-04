@@ -125,7 +125,7 @@ int __cdecl rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	pos[1] = *(float*) (box + 0x44);
 	pos[2] = *(float*) (g_1005900 + 0x1e) + *(float*) (box + 0x48);
 	rd_ProjectWorldToSupermap(&oy2, &ox2, pos, *(char**)(ctx + 0x50), (char**) &g_1005900);
-	if (ai_FindPathFromNearestWalkable((int)&g_1005900, (int)oy1, (int)ox1, -1, -1) == 0) {
+	if (ai_FindPathFromNearestWalkable((int)&g_1005900, oy1, ox1, -1, -1) == 0) {
         gv_Free3Fields(g_1005904);
         return 0;
     }
@@ -139,7 +139,7 @@ int __cdecl rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 
 
 	g_1006110 = g_1006914;
-	if (ai_FindPathFromNearestWalkable((int) &g_1005900, (int) oy2, (int) ox2, -1, -1) == 0) {
+	if (ai_FindPathFromNearestWalkable((int) &g_1005900, oy2, ox2, -1, -1) == 0) {
 		gv_Free3Fields(g_1005904);
 		return 0;
 	}
@@ -158,12 +158,12 @@ int __cdecl rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 	dy = oy2 - oy1;
 	dx = ox2 - ox1;
 	if (fabs(dy) > fabs(dx)) {
-		rate = (float) (dx / fabs(dy));
+		rate = (dx / fabs(dy));
 		step = (dy > 0.0f) ? 1.0f : -1.0f;
 		if ((int) oy1 != (int) oy2) {
 			do {
-				g_1006114[g_1006110 * 2] = (unsigned char) (int) oy1;
-				g_1006114[g_1006110 * 2 + 1] = (unsigned char) (int) ox1;
+				g_1006114[g_1006110 * 2] = (int) oy1;
+				g_1006114[g_1006110 * 2 + 1] = (int) ox1;
 				g_1006110++;
 				map = *(char**) (g_1005904 + 0x24);
 				*(int*) (map + ((int) ox1 * *g_1005900 + (int) oy1) * 0x1c) = 6;
@@ -172,12 +172,12 @@ int __cdecl rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg)
 			} while ((int) oy1 != (int) oy2);
 		}
 	} else {
-		rate = (float) (dy / fabs(dx));
+		rate = (dy / fabs(dx));
 		step = (dx > 0.0f) ? 1.0f : -1.0f;
 		if ((int) ox1 != (int) ox2) {
 			do {
-				g_1006114[g_1006110 * 2] = (unsigned char) (int) oy1;
-				g_1006114[g_1006110 * 2 + 1] = (unsigned char) (int) ox1;
+				g_1006114[g_1006110 * 2] = (int) oy1;
+				g_1006114[g_1006110 * 2 + 1] = (int) ox1;
 				g_1006110++;
 				map = *(char**) (g_1005904 + 0x24);
 				*(int*) (map + ((int) ox1 * *g_1005900 + (int) oy1) * 0x1c) = 6;

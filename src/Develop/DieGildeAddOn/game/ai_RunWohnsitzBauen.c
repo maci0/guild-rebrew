@@ -36,7 +36,7 @@ int __cdecl ai_RunWohnsitzBauen(char* kontext, char* ziel, char* aktion)
 		*(short*) (msg + 0x34) = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (aktion + 4);
 		cm_SendLogAction(g_67e968);
-		cm_RequestMoveCredits(-1, *(int*) (kontext + 4), (*(char*)&gm_ActiveTownIndex), (int) (gm_GetTypeProductValue(*(int*) (ziel + 4)) * 0.3f));
+		cm_RequestMoveCredits(-1, *(int*) (kontext + 4), (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (ziel + 4)) * 0.3f));
 		cm_SendCopyEntityData(msg);
 		cm_SendTraceEnd(g_67e968);
 		return 0x11;

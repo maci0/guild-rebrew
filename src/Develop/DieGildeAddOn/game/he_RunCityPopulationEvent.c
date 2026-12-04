@@ -82,8 +82,8 @@ void __cdecl he_RunCityPopulationEvent(char* p)
 			return;
 		}
 		if (0.3 < ts[3]) {
-			*(float*) (p + 0xb0) = (float) fabs((ts[9] + 1.0f) * *(float*) (p + 0xb0));
-			*(float*) (p + 0xb4) = (float) fabs(*(float*) (p + 0xb4));
+			*(float*) (p + 0xb0) = fabs((ts[9] + 1.0f) * *(float*) (p + 0xb0));
+			*(float*) (p + 0xb4) = fabs(*(float*) (p + 0xb4));
 			*(int*) (p + 0x84) = cm_SendSetHE(6, p);
 			return;
 		}
@@ -91,7 +91,7 @@ void __cdecl he_RunCityPopulationEvent(char* p)
 		*(short*) (p + 0x56) = 0xf;
 		goto anim7;
 	case 2:
-		if (*(unsigned short*) ((char*) gm_GameTime + 4) >= 0x14) {
+		if (*(unsigned short*) (gm_GameTime + 4) >= 0x14) {
 			COPY_UI(p);
 inc_anim7:
 			*(int*) (p + 0x58) += 1;
@@ -167,7 +167,7 @@ anim7:
 		*(int*) (p + 0x84) = cm_SendSetHE(1, p);
 		return;
 	case 6:
-		if (*(unsigned short*) ((char*) gm_GameTime + 4) >= 0x14) {
+		if (*(unsigned short*) (gm_GameTime + 4) >= 0x14) {
 			COPY_UI(p);
 			goto inc_anim7;
 		}

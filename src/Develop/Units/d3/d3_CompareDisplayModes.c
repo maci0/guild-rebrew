@@ -19,13 +19,13 @@ int __cdecl d3_CompareDisplayModes(unsigned int* a, unsigned int* b)
 	if (a[1] > b[1]) {
 		return 1;
 	}
-	x = d3_GetFormatBpp((int) b[3]);
-	y = d3_GetFormatBpp((int) a[3]);
+	x = d3_GetFormatBpp(b[3]);
+	y = d3_GetFormatBpp(a[3]);
 	if (y < x) {
 		return -1;
 	}
-	x = d3_GetFormatBpp((int) b[3]);
-	y = d3_GetFormatBpp((int) a[3]);
+	x = d3_GetFormatBpp(b[3]);
+	y = d3_GetFormatBpp(a[3]);
 	if (x < y) {
 		return 1;
 	}

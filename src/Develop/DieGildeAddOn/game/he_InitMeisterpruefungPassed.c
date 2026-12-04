@@ -22,5 +22,5 @@ void __cdecl he_InitMeisterpruefungPassed(char* action)
 	if (found != 0) {
 		*(int*) (found + 0x70) = -1;
 	}
-	*(pos14_7f4c00*) (action + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
+	*(pos14_7f4c00*) (action + 0x52) = (*&gm_GameTime);
 }

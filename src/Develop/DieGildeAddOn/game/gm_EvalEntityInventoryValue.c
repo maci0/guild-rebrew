@@ -27,7 +27,7 @@ int __cdecl gm_EvalEntityInventoryValue(unsigned char* o, int* out)
 	rec = &((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*o];
 	v = flt_0_0;
 	if (*(unsigned short*) (o + 0x27) != 0xffff) {
-		v = (float) gm_CalcPersonWealth(*(unsigned short*) (o + 0x27));
+		v = gm_CalcPersonWealth(*(unsigned short*) (o + 0x27));
 		if (g_665bf4 < v) {
 			v = g_665bf4;
 		}
@@ -40,18 +40,18 @@ int __cdecl gm_EvalEntityInventoryValue(unsigned char* o, int* out)
 	if (flt_0_0 > v) {
 		v = flt_0_0;
 	}
-	out[0] = (int) v;
+	out[0] = v;
 	sum = 0;
 	q = gm_QueryEntities(*(int*) (o + 0x5d), 2, 6, 0, 0x2a);
 	if (q != 0) {
 		for (e = gm_QueryEntities(*(int*) (q + 0x14), 1, 5); e != 0; e = gm_NextEntityQueryMatch()) {
-			c = (int) (gm_GetMsgField(q, e) * g_664e60);
+			c = (gm_GetMsgField(q, e) * g_664e60);
 			if (c < 1) {
 				c = 1;
 			}
 			sum += eval_ObjektPreis2Credits(*(unsigned short*) e, 100) * c;
 		}
 	}
-	out[1] = (int) sum;
+	out[1] = sum;
 	return 0;
 }

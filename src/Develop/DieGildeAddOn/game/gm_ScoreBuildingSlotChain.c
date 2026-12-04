@@ -65,15 +65,15 @@ int __cdecl gm_ScoreBuildingSlotChain(unsigned char* building)
 						if (want != 0 && *def2 == want)
 							repeats += 1;
 					}
-					p = (unsigned short*) gm_NextEntityQueryMatch();
+					p = gm_NextEntityQueryMatch();
 				}
 			}
 		}
 		i += 1;
 		slot += 1;
 	}
-	ratio = (double) chain_count;
-	numerator = (double) match_count;
+	ratio = chain_count;
+	numerator = match_count;
 	ratio = numerator / ratio;
-	return (int) (ratio * flt_100_0);
+	return (ratio * flt_100_0);
 }

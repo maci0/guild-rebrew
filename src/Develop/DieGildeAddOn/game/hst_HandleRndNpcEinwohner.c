@@ -68,7 +68,7 @@ int __cdecl hst_HandleRndNpcEinwohner(int selectionMode, int pairs, int idx, cha
 		wantGender = (parsedOption != 1);
 	}
 	if (selectionMode == 1) {
-		entityRecord = (char*) gm_LookupEntityRecordById(*(int*) ((char*) pairs + idx * 8 + 4));
+		entityRecord = gm_LookupEntityRecordById(*(int*) ((char*) pairs + idx * 8 + 4));
 		if (entityRecord == 0 || *(unsigned char*) (entityRecord + 8) <= 0) {
 			return 0;
 		}
@@ -93,7 +93,7 @@ int __cdecl hst_HandleRndNpcEinwohner(int selectionMode, int pairs, int idx, cha
 		}
 	}
 	if (selectionMode == 0) {
-		*(int*) ((char*) pairs + idx * 8 + 4) = *(int*) ((char*) entityRecord + 4);
+		*(int*) ((char*) pairs + idx * 8 + 4) = *(int*) (entityRecord + 4);
 	}
 	io_FormatTextBuffer((void*) out, (int) buf, *(unsigned short*) entityRecord);
 	return 1;

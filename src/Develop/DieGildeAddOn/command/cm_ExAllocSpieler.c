@@ -34,7 +34,7 @@ int __cdecl cm_ExAllocSpieler(void* packet, char* reply)
 		if (arg == 0)
 			return 1;
 	}
-	r = (int) (unsigned short) gm_AllocClientSpieler(
+	r = (unsigned short) gm_AllocClientSpieler(
 		*(unsigned char*) ((char*) packet + 0x14),
 		*(int*) ((char*) packet + 0x15),
 		*(int*) ((char*) packet + 0x19),

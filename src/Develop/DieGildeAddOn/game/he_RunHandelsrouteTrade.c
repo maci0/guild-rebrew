@@ -122,7 +122,7 @@ void __cdecl he_RunHandelsrouteTrade(char* a)
 		}
 		ent = he_fn_Handlung();
 	}
-	if (*(char*) (a + 0xf1) == 0 && gm_CanTradeWithObject(pktB, pktA) == 0) {
+	if (a[0xf1] == 0 && gm_CanTradeWithObject(pktB, pktA) == 0) {
 		gm_CanTradeWithObject(pktB, pktA);
 		he_FreeAction(a);
 		return;
@@ -216,7 +216,7 @@ void __cdecl he_RunHandelsrouteTrade(char* a)
 			}
 			t = gm_GetMsgField(q, r2);
 			m = gm_eval_SlotVoll(e2, *(unsigned short*) r2, t);
-			d = (int) (gm_GetSeasonPrice(*(unsigned short*) r2, gm_ActiveTownIndex)
+			d = (gm_GetSeasonPrice(*(unsigned short*) r2, gm_ActiveTownIndex)
 			    * 0.9);
 			if (t < m) {
 				m = t;
@@ -227,7 +227,7 @@ void __cdecl he_RunHandelsrouteTrade(char* a)
 				*(int*) (itm + 0x1b8) = *(int*) (itm + 0x1b8) + d * m;
 			}
 			if ((t -= m) != 0) {
-				d = (int) (gm_GetSeasonPrice(*(unsigned short*) r2,
+				d = (gm_GetSeasonPrice(*(unsigned short*) r2,
 				    gm_ActiveTownIndex) * 0.8);
 				*(int*) (a + 0xe8) = cm_SendSellObjekt(-1,
 				    *(int*) (q + 2), *(unsigned short*) r2, t,
@@ -276,10 +276,10 @@ i1next:
 			goto i2advance;
 		}
 		if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) pktB].category != '\n') {
-			amt = (int) (gm_GetSeasonPrice(*(unsigned short*) r2, gm_ActiveTownIndex)
+			amt = (gm_GetSeasonPrice(*(unsigned short*) r2, gm_ActiveTownIndex)
 			    * *(float*) (pktB + 0x49));
 		} else {
-			amt = (int) (gm_GetSeasonPrice(*(unsigned short*) r2, gm_ActiveTownIndex)
+			amt = (gm_GetSeasonPrice(*(unsigned short*) r2, gm_ActiveTownIndex)
 			    * 1.1);
 		}
 		lim = pi[6];
@@ -308,7 +308,7 @@ i1next:
 			*(int*) (itm + 0x1b8) = *(int*) (itm + 0x1b8) - amt * m;
 		}
 i2next:
-		if (m != 0 || *(char*) (a + 0xf0) == 0) {
+		if (m != 0 || a[0xf0] == 0) {
 			ps[0] = 0;
 			pi[0] = -1;
 		} else {
@@ -319,14 +319,14 @@ i2advance:
 		pi++;
 	} while (--cnt != 0);
 done:
-	if (*(char*) (a + 0xf0) != 0 && flag != 0) {
+	if (a[0xf0] != 0 && flag != 0) {
 		if ((unsigned short) gm_GameTime.b >= 0x14) {
 			gm_AddTime(a + 0x52, 0, 5, 0);
-			*(char*) (a + 0xf0) = 0;
+			a[0xf0] = 0;
 			return;
 		}
 		gm_AddTime(a + 0x52, 0, 0x1e, 0);
-		*(char*) (a + 0xf0) = (char) (*(char*) (a + 0xf0) - 1);
+		a[0xf0] = (a[0xf0] - 1);
 		return;
 	}
 	*(int*) (a + 0xb0) = -1;
@@ -365,7 +365,7 @@ done:
 			*(int*) (a + 0xb0) = *(int*) (tmp + 1);
 		}
 	}
-	if (*(char*) (a + 0xf1) != 0) {
+	if (a[0xf1] != 0) {
 		gm_AddTime(a + 0x52, 1, 0x1e, 0);
 		return;
 	}

@@ -82,7 +82,7 @@ void __cdecl d2_ShowBriberyDialog(unsigned int id, char* obj)
 		other = (int) he_fn_Handlung();
 	}
 	count += extra;
-	if (count >= *(unsigned char*) (profile + 0x247) * 2) {
+	if (count >= profile[0x247] * 2) {
 		io_FormatTextBuffer(msg2, 0x19fa, count, d2_InteriorBuilding);
 		d2_ShowModalMessageBox(msg2, 0);
 		return;

@@ -21,7 +21,7 @@ int __cdecl gm_HandleIntimidationPrivilege(void* entity, void* command)
 		gm_RunIntimidationAction(entity, command);
 		return 2;
 	}
-	if (kind == 1 && *(char*) ((char*) entity + 2) == 6) {
+	if (kind == 1 && *((char*) entity + 2) == 6) {
 		io_FormatTextBuffer((char*) command + 0x14, (int) "%s", 0x1d60);
 	}
 	return 2;

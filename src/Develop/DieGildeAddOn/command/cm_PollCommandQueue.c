@@ -23,10 +23,10 @@ int __cdecl cm_PollCommandQueue(void)
 	}
 	do {
 		g_772e80++;
-		if (cm_EnqueueCommand(((char*)&g_1005780)) != 0) {
+		if (cm_EnqueueCommand((&g_1005780)) != 0) {
 			return 1;
 		}
-		g_14cbca4 = ((char*)&g_1005780);
+		g_14cbca4 = (&g_1005780);
 		nt_Recv();
 	} while (g_14cbca4 == 0);
 	return 0;

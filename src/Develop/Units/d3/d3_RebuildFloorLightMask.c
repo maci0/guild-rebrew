@@ -61,20 +61,20 @@ void __cdecl d3_RebuildFloorLightMask(char* self)
                 dot = direction[2]*(inverse_length*slope_y) +
                     direction[1]*normal_y + direction[0]*normal_x;
                 if (dot < *(float*)0x5eb788) {
-                    index = (int)(dot * *(double*)0x5ebad8);
+                    index = (dot * *(double*)0x5ebad8);
                     channel = strength * ((float*)0xfb9940)[index];
                     /* Native 441a7f FISTP uses the caller's rounding mode. */
                     rounding = _controlfp(0, 0) & _MCW_RC;
-                    if (rounding == _RC_DOWN) index = (int)floor(channel);
-                    else if (rounding == _RC_UP) index = (int)ceil(channel);
-                    else if (rounding == _RC_CHOP) index = (int)channel;
+                    if (rounding == _RC_DOWN) index = floor(channel);
+                    else if (rounding == _RC_UP) index = ceil(channel);
+                    else if (rounding == _RC_CHOP) index = channel;
                     else {
                         rounded = floor(channel);
-                        index = (int)rounded;
+                        index = rounded;
                         fraction = (double)channel - rounded;
                         if (fraction > 0.5 || (fraction == 0.5 && (index & 1))) ++index;
                     }
-                    value = (unsigned int)index;
+                    value = index;
                     if (value > 127) value = 127;
                     mask[row + x] |= (unsigned char)value;
                 }

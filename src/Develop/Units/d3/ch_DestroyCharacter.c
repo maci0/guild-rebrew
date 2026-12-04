@@ -38,13 +38,13 @@ int __cdecl ch_DestroyCharacter(char* obj)
 				if (*(void (__cdecl**)(char*)) (obj + 0x228) != 0) {
 					(*(void (__cdecl**)(char*)) (obj + 0x228))(obj);
 				}
-				d3_DestroyObject((D3_OBJECT*) (*(void**) (obj + 0x34)));
+				d3_DestroyObject((*(void**) (obj + 0x34)));
 				*(int*) (obj + 0x34) = 0;
 				if (*(void***) (obj + 0x124) != 0 && **(void***) (obj + 0x124) != 0) {
-					d3_DestroyObject((D3_OBJECT*) (**(void***) (obj + 0x124)));
+					d3_DestroyObject((**(void***) (obj + 0x124)));
 				}
 				if (*(void**) (obj + 0x22c) != 0) {
-					d3_DestroyObject((D3_OBJECT*) (*(void**) (obj + 0x22c)));
+					d3_DestroyObject((*(void**) (obj + 0x22c)));
 				}
 				if (saved != -1) {
 					d3_SelectSceneContext(saved, 1);

@@ -92,7 +92,7 @@ void __cdecl d2_ShowNewCartDialog(int sourceObj)
         {
             if (d2_CurrentElementId == confirmButton)
             {
-                priceValue = (int) eval_ObjektPreis2Credits(choiceIndex + 0x134, 100);
+                priceValue = eval_ObjektPreis2Credits(choiceIndex + 0x134, 100);
                 if (gm_CheckEntityStock((char *)(gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA0), priceValue,
                         (priceValue & 0xffffff00) | gm_ActiveTownIndex))
                 {

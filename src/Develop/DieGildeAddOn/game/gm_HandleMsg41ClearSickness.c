@@ -12,7 +12,7 @@ int __cdecl gm_HandleMsg41ClearSickness(int* request)
 	char buf[0x400];
 	char* entity;
 
-	entity = (char*) gm_LookupEntityRecordById(*request);
+	entity = gm_LookupEntityRecordById(*request);
 	if (entity == 0)
 		return 1;
 	if (gm_ClearRandomSicknessBit(entity) == 0)

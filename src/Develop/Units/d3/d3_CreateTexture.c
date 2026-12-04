@@ -23,7 +23,7 @@ int* __cdecl d3_CreateTexture(char* name, int texSize, int format, int mipFlag, 
 	int g;
 
 
-	p = (int*) d3_AllocTextureSlot(colorKey, &n);
+	p = d3_AllocTextureSlot(colorKey, &n);
 	if (p == 0) {
 		return 0;
 	}
@@ -59,9 +59,9 @@ int* __cdecl d3_CreateTexture(char* name, int texSize, int format, int mipFlag, 
 	p[0x18] = format;
 	p[0x10] = 1;
 	p[0x12] = -1;
-	b = (unsigned char) ((((unsigned char*) p)[0x54] & 0xfc) ^ (flagBit0 & 1));
-	((unsigned char*) p)[0x56] = (unsigned char) (((((unsigned char*) p)[0x56] ^ frameDelay) & 0x1f) ^ ((unsigned char*) p)[0x56]);
-	((unsigned char*) p)[0x54] = (unsigned char) ((((((noMipmaps == 0) << 2) ^ b) & 4) ^ b));
+	b = ((((unsigned char*) p)[0x54] & 0xfc) ^ (flagBit0 & 1));
+	((unsigned char*) p)[0x56] = (((((unsigned char*) p)[0x56] ^ frameDelay) & 0x1f) ^ ((unsigned char*) p)[0x56]);
+	((unsigned char*) p)[0x54] = ((((((noMipmaps == 0) << 2) ^ b) & 4) ^ b));
 	CREATE_TEXTURE_COUNT++;
 	d3_CreateTextureSurface((char*) p, format, mipFlag);
 	return p;

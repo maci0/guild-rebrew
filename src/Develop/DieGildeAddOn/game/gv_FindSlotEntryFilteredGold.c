@@ -22,7 +22,7 @@ void* __cdecl gv_FindSlotEntryFilteredGold(void* a0, void* a1, void* a2, int (__
 	} else if (kind == 3) {
 		end = (unsigned char*) *(int*) (group + 0x14) + ((int*) 0x5ee0b4)[type[0x247]] * 20;
 	} else if (kind == 0xff) {
-		end = (unsigned char*) *(int*) (group + 0x1c) + cm_GetBuildingSlotCount((unsigned char*) a1) * 20;
+		end = (unsigned char*) *(int*) (group + 0x1c) + cm_GetBuildingSlotCount(a1) * 20;
 	} else {
 		return 0;
 	}

@@ -100,7 +100,7 @@ int __cdecl d2_ConfirmEinbruch(int unused, char* e)
 				pkt.type = 0x3f;
 				pkt.x36 = 1;
 				n = 0;
-				pkt.x8 = ((ENTITY_RECORD_VIEW *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id;
+				pkt.x8 = (&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[gm_LocalPlayerSlot])->entity_id;
 				pkt.x58 = *(int*) (e + 1);
 				pkt.x5c = *(int*) (d2_VisitedBuilding + 1);
 				for (i = 0; i < 8; i++) {
@@ -108,7 +108,7 @@ int __cdecl d2_ConfirmEinbruch(int unused, char* e)
 				}
 				for (i = 0; i < 768; i++) {
 					if (((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[i])->unk_17c[12] != 0) {
-						pkt.ids[n] = ((ENTITY_RECORD_VIEW *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[i])->entity_id;
+						pkt.ids[n] = (&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[i])->entity_id;
 						n++;
 					}
 				}

@@ -91,7 +91,7 @@ void __cdecl he_RunResourceSuchen(char* obj)
 					} while (more);
 				}
 				rec = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[*(unsigned short*) ent]);
-				total = ((unsigned short) gm_RandomMod(((OBJECT_PROTOTYPE *)rec)->value_036 * 0x1e) +
+				total = (gm_RandomMod(((OBJECT_PROTOTYPE *)rec)->value_036 * 0x1e) +
 					((OBJECT_PROTOTYPE *)rec)->value_036 * 0x1e) *
 					(*(int*) (obj + 0x18) + *(int*) (obj + 0x14));
 				cm_SendSellObjekt(*(int*) (obj + 0xb4), -1, *(unsigned short*) ent,

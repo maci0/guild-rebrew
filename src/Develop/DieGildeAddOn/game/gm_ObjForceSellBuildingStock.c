@@ -66,7 +66,7 @@ int __cdecl gm_ObjForceSellBuildingStock(char* actor, char* action)
 				cm_SendSellObjekt(-1, *(int*) ((char*) e + 2),
 				    *(unsigned short*) f, quantity, gm_ActiveTownIndex, 0);
 			}
-			f = (int*) gm_NextEntityQueryMatch();
+			f = gm_NextEntityQueryMatch();
 		}
 	}
 

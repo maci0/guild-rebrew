@@ -71,15 +71,15 @@ int __cdecl gm_SabotageHandlungShipment(int *msg)
 	k = gm_RandomMod(n);
 	task = ents[k];
 	item = recs[k];
-	total = (int) eval_ObjektPreis2Credits(*(unsigned short *) item, *(char *) (item + 0x12));
+	total = eval_ObjektPreis2Credits(*(unsigned short *) item, item[0x12]);
 
-	cargo = (char *) gm_QueryEntities(*(int *) (item + 0x14), 2, 5, 6);
+	cargo = gm_QueryEntities(*(int *) (item + 0x14), 2, 5, 6);
 	while (cargo != 0) {
-		total = (int) (eval_ObjektPreis2Credits(*(unsigned short *) cargo, *(char *) (item + 0x12))
+		total = (eval_ObjektPreis2Credits(*(unsigned short *) cargo, item[0x12])
 		             * *(int *) (cargo + 0xe)
 		             + total);
 
-		cargo = (char *) gm_NextEntityQueryMatch();
+		cargo = gm_NextEntityQueryMatch();
 	}
 	*(pos14_7f4c00 *) (task + 0x52) = gm_GameTime;
 	cm_SendRemoveLinkedObject(-1, -1, *(int *) (item + 2));

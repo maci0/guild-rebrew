@@ -69,7 +69,7 @@ void __cdecl init_Betrieb(unsigned char* building)
     }
     if (total != 0) {
         if (*geb == 0x15) {
-            limit = (int)(24000.0f / total);
+            limit = (24000.0f / total);
         } else {
             limit = 16000 / total;
         }

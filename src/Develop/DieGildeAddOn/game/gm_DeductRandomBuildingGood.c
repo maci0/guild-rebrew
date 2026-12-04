@@ -47,7 +47,7 @@ int __cdecl gm_DeductRandomBuildingGood(unsigned short* entity, int* outId, floa
 			s = arr[i];
 			k = *(int*) (s + 0xe);
 			if (k > 1) {
-				v = (int) (k * factor);
+				v = (k * factor);
 				if (v < 1)
 					v = 1;
 				cm_SendSellObjekt(-1, *(int*) (q + 2), *(unsigned short*) s, v, gm_ActiveTownIndex, 0);

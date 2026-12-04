@@ -11,7 +11,7 @@ int __cdecl ch_WorldToGridCoordinates(float* a, float* b, int* ox, int* oy)
 	s = 1.0f / a[4];
 	v[0] = s * v[0];
 	v[2] = s * v[2];
-	*ox = (int) (v[0] + 0.5);
-	*oy = (int) (v[2] + 0.5);
+	*ox = (v[0] + 0.5);
+	*oy = (v[2] + 0.5);
 	return 1;
 }

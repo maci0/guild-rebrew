@@ -127,7 +127,7 @@ void __cdecl ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, 
 				       ai_ResourceRequests[i].requested * ai_ResourceRequests[i].price + (float) sum > (float) budget) {
 					ai_ResourceRequests[i].requested--;
 				}
-				sum = (int) (ai_ResourceRequests[i].requested * ai_ResourceRequests[i].price + sum);
+				sum = (ai_ResourceRequests[i].requested * ai_ResourceRequests[i].price + sum);
 			}
 		}
 	}
@@ -138,7 +138,7 @@ void __cdecl ai_PlanMeisterSupplies(ENTITY_RECORD* entity, unsigned int unused, 
 				       ai_ResourceRequests[i].requested * ai_ResourceRequests[i].price + (float) sum > (float) budget) {
 					ai_ResourceRequests[i].requested--;
 				}
-				sum = (int) (ai_ResourceRequests[i].requested * ai_ResourceRequests[i].price + sum);
+				sum = (ai_ResourceRequests[i].requested * ai_ResourceRequests[i].price + sum);
 			}
 		}
 	}

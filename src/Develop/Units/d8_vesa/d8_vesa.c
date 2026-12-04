@@ -54,14 +54,14 @@ void __cdecl dd_Line(int x1, int y1, int x2, int y2, int color)
 		ReportClientMessage("dd_Line called w/o dd_BeginLines!");
 	}
 	if (g_6777ac < 0x40) {
-		(*(struct vertex_41b5f0**)g_6b5df0)[g_6777ac].x = (float) x1;
-		(*(struct vertex_41b5f0**)g_6b5df0)[g_6777ac].y = (float) y1;
+		(*(struct vertex_41b5f0**)g_6b5df0)[g_6777ac].x = x1;
+		(*(struct vertex_41b5f0**)g_6b5df0)[g_6777ac].y = y1;
 		(*(struct vertex_41b5f0**)g_6b5df0)[g_6777ac].z = 0.0f;
 		(*(struct vertex_41b5f0**)g_6b5df0)[g_6777ac].rhw = 1.0f;
 		(*(struct vertex_41b5f0**)g_6b5df0)[g_6777ac].color = color;
 		g_6777ac++;
-		(*(struct vertex_41b5f0**)g_6b5df0)[g_6777ac].x = (float) x2;
-		(*(struct vertex_41b5f0**)g_6b5df0)[g_6777ac].y = (float) y2;
+		(*(struct vertex_41b5f0**)g_6b5df0)[g_6777ac].x = x2;
+		(*(struct vertex_41b5f0**)g_6b5df0)[g_6777ac].y = y2;
 		(*(struct vertex_41b5f0**)g_6b5df0)[g_6777ac].z = 0.0f;
 		(*(struct vertex_41b5f0**)g_6b5df0)[g_6777ac].rhw = 1.0f;
 		(*(struct vertex_41b5f0**)g_6b5df0)[g_6777ac].color = color;
@@ -79,10 +79,10 @@ void __cdecl dd_EndLines(void)
 		ReportClientMessage("dd_EndLines called w/o dd_BeginLines!");
 	}
 	if (g_6777ac >= 0) {
-		((Vb*)g_6b5df4)->vtbl->Unlock(((Vb*)g_6b5df4));
+		((Vb*)g_6b5df4)->vtbl->Unlock((g_6b5df4));
 		if (g_6777ac > 0 && (*(Device**)&g_6b5de0)->vtbl->BeginScene((*(Device**)&g_6b5de0)) >= 0) {
 			(*(Device**)&g_6b5de0)->vtbl->SetVertexShader((*(Device**)&g_6b5de0), 0x44);
-			(*(Device**)&g_6b5de0)->vtbl->SetStreamSource((*(Device**)&g_6b5de0), 0, ((Vb*)g_6b5df4), 0x14);
+			(*(Device**)&g_6b5de0)->vtbl->SetStreamSource((*(Device**)&g_6b5de0), 0, (g_6b5df4), 0x14);
 			(*(Device**)&g_6b5de0)->vtbl->SetRenderState((*(Device**)&g_6b5de0), 7, 0);
 			(*(Device**)&g_6b5de0)->vtbl->DrawPrimitive((*(Device**)&g_6b5de0), 2, 0, g_6777ac / 2);
 			(*(Device**)&g_6b5de0)->vtbl->EndScene((*(Device**)&g_6b5de0));

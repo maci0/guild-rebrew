@@ -68,7 +68,7 @@ void __cdecl d2_ShowGebaeudeOptions(unsigned char* p)
 		last = fl;
 		if (redraw != 0) {
 			d2_SetForm(d, 1);
-			k = (int) (9 - gm_GetEntityMood(p) / 10 + 0.5);
+			k = (9 - gm_GetEntityMood(p) / 10 + 0.5);
 			if (*(unsigned short*) (p + 0x27) != gm_LocalPlayerSlot && *(unsigned short*) (p + 0x25) != gm_LocalPlayerSlot) {
 				io_AppendText((char*) (0x17a0), *(unsigned short*) (p + 0x25), p, k + 0x17b1, k + 0x17bb, r);
 				if (*tbl == 1) {

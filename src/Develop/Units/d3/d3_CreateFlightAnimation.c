@@ -34,7 +34,7 @@ int __cdecl d3_CreateFlightAnimation(int* object, int duration, int count, void*
     frames[0].duration = stepTicks;
     used = 1;
     for (i = 0; i < count; i++) {
-        waypoint = (char*)waypoints[i];
+        waypoint = waypoints[i];
         if (waypoint != 0) {
             d3_TransformPoint(waypoint, (float*)(waypoint + 0x4c), frames[used].position);
             frames[used].rotation[0] -= *(float*)(obj + 0x84);

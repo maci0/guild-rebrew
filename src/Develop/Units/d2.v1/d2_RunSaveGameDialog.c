@@ -184,7 +184,7 @@ int __cdecl d2_RunSaveGameDialog(Blob* src)
 				if (!flag || d2_ConfirmTextIdMessageBox(g_14ac64c, 0x101)) {
 					sprintf(buf, s_6ad004, i);
 					SAVE_MENU_COPY_PREVIEW(src);
-					ls_SaveSlotIndex = (char) i;
+					ls_SaveSlotIndex = i;
 					h = d2_OpenMessageBox(g_14ac648, 0);
 					ls_SaveGame(buf, slots[i].rec.text, 1);
 					d2_DestroyForm(h);

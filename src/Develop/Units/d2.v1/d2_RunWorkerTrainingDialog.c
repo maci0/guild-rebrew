@@ -177,7 +177,7 @@ void __cdecl d2_RunWorkerTrainingDialog(unsigned char* obj)
 		i = gm_GameTicks - start;
 		alpha = (double) (unsigned int) i * 0.0013333333333333333;
 		if (!(alpha < 0.4)) { alpha = 0.4; }
-		*(float*) (d2_CurrentWindow + 0x3a4) = (float) alpha;
+		*(float*) (d2_CurrentWindow + 0x3a4) = alpha;
 
 
 		if (io_RightButtonReleased != 0) {
@@ -192,10 +192,10 @@ void __cdecl d2_RunWorkerTrainingDialog(unsigned char* obj)
 		p = he_StartHandlungSearch(2, 0, 0x16, 3, *(int*) (obj + 1));
 		if (p != 0) {
 			while (p != 0) {
-				if (*(char*) (p + 0xac) == 2) {
+				if (p[0xac] == 2) {
 					cnt2++;
 				}
-				else if (*(char*) (p + 0xac) == 3) {
+				else if (p[0xac] == 3) {
 					cnt3++;
 				}
 				p = he_fn_Handlung();
@@ -209,11 +209,11 @@ void __cdecl d2_RunWorkerTrainingDialog(unsigned char* obj)
 		}
 		hwnd = d2_CurrentWindowId;
 		d2_CurrentWindowId = out[2];
-		io_AppendText((char*) (s_6aa194), cnt2, 0x51e, 0x1a47, 0x16b9);
+		io_AppendText((s_6aa194), cnt2, 0x51e, 0x1a47, 0x16b9);
 		d2_CurrentWindowId = out[5];
-		io_AppendText((char*) (s_6aa194), cnt3, 0x51e, 0x1a47, 0x16ba);
+		io_AppendText((s_6aa194), cnt3, 0x51e, 0x1a47, 0x16ba);
 		d2_CurrentWindowId = out[8];
-		io_AppendText((char*) (s_6ac7dc), cnt6c, 0x51e, 0x1a48);
+		io_AppendText((s_6ac7dc), cnt6c, 0x51e, 0x1a48);
 		if (d2_DialogButtonAction != -1 && CountDisplayCounters() != 0) {
 			for (i = 0; i < 3; i++) {
 				if (out[i * 3] != -1 && d2_CurrentElementId == out[i * 3]) {
@@ -232,7 +232,7 @@ void __cdecl d2_RunWorkerTrainingDialog(unsigned char* obj)
 								pkt.type = 0x16;
 								pkt.x8 = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 								pkt.xc = *(int*) (obj + 1);
-								pkt.name = *(pos14_7f4c00*) &gm_GameTime;
+								pkt.name = *&gm_GameTime;
 								pkt.x36 = 1;
 								if (sv_SelectedBuilding != 0) {
 									pkt.x60 = *(int*) (sv_SelectedBuilding + 2);
@@ -257,7 +257,7 @@ void __cdecl d2_RunWorkerTrainingDialog(unsigned char* obj)
 								pkt.type = 0x6c;
 								pkt.x8 = *(int*) (gm_EntityIdField + *(unsigned short*) (obj + 0x27) * 0x21c);
 								pkt.xc = *(int*) (obj + 1);
-								pkt.name = *(pos14_7f4c00*) &gm_GameTime;
+								pkt.name = *&gm_GameTime;
 								pkt.x36 = 1;
 								pkt.x58 = ((Player*) gm_EntitySlotTable)[j].x4;
 								if (sv_SelectedBuilding != 0 && *(unsigned short*) sv_SelectedBuilding != 0xfd) {

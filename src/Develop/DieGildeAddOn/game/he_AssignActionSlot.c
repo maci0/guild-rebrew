@@ -111,7 +111,7 @@ void __cdecl he_AssignActionSlot(unsigned char* activeRec, char* sceneObj, unsig
 			if (obj != -1) {
 				o = evt_FindScriptById(obj);
 				if (o != 0) {
-					evt_RequestScriptExit((char*) o);
+					evt_RequestScriptExit(o);
 				}
 			}
 		}
@@ -131,7 +131,7 @@ void __cdecl he_AssignActionSlot(unsigned char* activeRec, char* sceneObj, unsig
 			if (slot->owner != 0) {
 				obj = ((ACTION_CONTEXT_REC*) slot->owner)->object;
 				if (obj != -1) {
-					evt_RequestScriptExit((char*) evt_FindScriptById(obj));
+					evt_RequestScriptExit(evt_FindScriptById(obj));
 				}
 			}
 			if (*(int*) (old + 0x70) < 3) {
@@ -166,7 +166,7 @@ void __cdecl he_AssignActionSlot(unsigned char* activeRec, char* sceneObj, unsig
 		obj = ((ACTION_CONTEXT_REC*) slot->owner)->object;
 		o = evt_FindScriptById(obj);
 		if (o != 0 && (strstr((char*) o, s_6a2e70) != 0 || strstr((char*) o, s_6a2e68) != 0)) {
-			evt_RequestScriptExit((char*) o);
+			evt_RequestScriptExit(o);
 		}
 	}
 	if (newShown != 0) {

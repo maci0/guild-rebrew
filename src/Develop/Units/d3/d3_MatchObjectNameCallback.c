@@ -8,7 +8,7 @@ int __cdecl strcmpi(int, int);
 char __cdecl d3_MatchObjectNameCallback(int a1, int a2)
 {
 	if (strcmpi(a1, a2) == 0) {
-		*(int*) &d3_FoundSceneObject = a1;
+		*&d3_FoundSceneObject = a1;
 		return 0;
 	}
 	return 1;

@@ -98,17 +98,17 @@ void __cdecl d2_RunBeweiseFaelschenDialog(int building)
 	q.f0 = 1;
 	q.f4 = 0x400;
 	q.f10 = 6;
-	selectedEntity = (char*) d2_OpenTargetPicker(&q, *(int*) 0x14b5354, 0, 0);
+	selectedEntity = d2_OpenTargetPicker(&q, *(int*) 0x14b5354, 0, 0);
 	if (selectedEntity == 0)
 		return;
 	total += gm_CalcPersonWealth(*(unsigned short*) selectedEntity);
 	n = amt_GetRoleLevel(*(unsigned char*) (selectedEntity + 0x166)) / 3 + 2;
-	amt[0] = (int) (float) n;
-	amt[1] = (int) (1.5f * (float) n);
-	amt[2] = (int) ((float) n + (float) n);
-	ids[0] = (int) (0.01f * (float) total);
-	ids[1] = (int) (0.015f * (float) total);
-	ids[2] = (int) ((float) total * 0.02f);
+	amt[0] = (float) n;
+	amt[1] = (1.5f * (float) n);
+	amt[2] = ((float) n + (float) n);
+	ids[0] = (0.01f * (float) total);
+	ids[1] = (0.015f * (float) total);
+	ids[2] = ((float) total * 0.02f);
 	dlg = d2_LoadForm(0, 0, (char*) ADDR_6A9514);
 	d2_SetOverlayAnimation(0, 0);
 	d2_CenterDialogWindows(dlg);

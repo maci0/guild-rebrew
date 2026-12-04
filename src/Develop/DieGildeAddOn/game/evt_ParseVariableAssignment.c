@@ -47,9 +47,9 @@ int __cdecl evt_ParseVariableAssignment(struct var_428d50* v)
 		if (v->type == 1) {
 			((int*) v->data)[idx] = evt_EvaluateExpression(0);
 		} else if (v->type == 2) {
-			v->data[idx] = (char) evt_EvaluateExpression(0);
+			v->data[idx] = evt_EvaluateExpression(0);
 		} else if (v->type == 7) {
-			((float*) v->data)[idx] = (float) evt_EvaluateExpression(0);
+			((float*) v->data)[idx] = evt_EvaluateExpression(0);
 		} else if (v->type == 6) {
 			if (evt_EvaluateExpression(0) != 0) {
 				strcpy(v->data + idx * 0x60, g_14cb440);

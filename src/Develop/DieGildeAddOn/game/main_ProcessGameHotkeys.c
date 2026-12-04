@@ -20,7 +20,7 @@ void __cdecl main_ProcessGameHotkeys(void)
 	int i;
 	char* e;
 
-	c = *(char*) ((char*)&io_LastKeyScancode);
+	c = *(&io_LastKeyScancode);
 	if (c != 0 && *(int*) ((char*)&d2_InsideBuildingActive) != 1) {
 		if (c == 0x58) {
 			d2_RunGebHotkeysDialog();
@@ -28,7 +28,7 @@ void __cdecl main_ProcessGameHotkeys(void)
 		d2_FocusBookmarkSlot();
 		i = 0;
 		for (e = ((char*)main_CameraBookmarks); (int) e < (int) main_CameraBookmarks + 0x84; e += 12) {
-			if (*e == *(char*) ((char*)&io_LastKeyScancode) && *(char*) io_ShiftKeyDown != 0) {
+			if (*e == *(&io_LastKeyScancode) && *io_ShiftKeyDown != 0) {
 				d2_SaveBookmarkSlot(i);
 			}
 			i++;

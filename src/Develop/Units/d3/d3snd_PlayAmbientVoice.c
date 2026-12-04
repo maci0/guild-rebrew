@@ -11,7 +11,7 @@ void __cdecl d3snd_PlayAmbientVoice(int soundName, int volume, int pitch)
 {
 	int h;
 
-	h = sb_PlayVoice(0, soundName, 0, 0x3f, (int) (volume * g_699b0c), 1, pitch);
+	h = sb_PlayVoice(0, soundName, 0, 0x3f, (volume * g_699b0c), 1, pitch);
 	if (g_773de4 < 0x10) {
 		g_7f3e20[g_773de4] = h;
 		g_773de4++;

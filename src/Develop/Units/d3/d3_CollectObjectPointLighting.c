@@ -49,12 +49,12 @@ char __cdecl d3_CollectObjectPointLighting(char* object, char* context)
             vertex[0x4c] |= 0x80;
             /* Native fistp uses the current rounding mode, unlike a C cast. */
             rounding = _controlfp(0, 0) & _MCW_RC;
-            if (rounding == _RC_DOWN) index = (int)floor(scaled);
-            else if (rounding == _RC_UP) index = (int)ceil(scaled);
-            else if (rounding == _RC_CHOP) index = (int)scaled;
+            if (rounding == _RC_DOWN) index = floor(scaled);
+            else if (rounding == _RC_UP) index = ceil(scaled);
+            else if (rounding == _RC_CHOP) index = scaled;
             else {
                 rounded = floor(scaled);
-                index = (int)rounded;
+                index = rounded;
                 fraction = (double)scaled - rounded;
                 if (fraction > 0.5 || (fraction == 0.5 && (index & 1))) ++index;
             }
@@ -97,11 +97,11 @@ char __cdecl d3_CollectObjectPointLighting(char* object, char* context)
             red *= factor; green *= factor; blue *= factor;
         }
         if (*(unsigned char*)0x633450) {
-            entry[6] = (char)(int)red;
-            entry[5] = (char)(int)green;
-            entry[4] = (char)(int)blue;
+            entry[6] = (int)red;
+            entry[5] = (int)green;
+            entry[4] = (int)blue;
         } else {
-            entry[6] = (char)(int)(blue * *(float*)0x5ebb34 +
+            entry[6] = (int)(blue * *(float*)0x5ebb34 +
                 green * *(float*)0x5eb99c + red * *(float*)0x5ebb30);
         }
         entry += 8;

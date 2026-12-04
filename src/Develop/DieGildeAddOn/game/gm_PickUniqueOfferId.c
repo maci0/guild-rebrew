@@ -19,7 +19,7 @@ unsigned short __cdecl gm_PickUniqueOfferId(int count, unsigned short* ids)
 			i++;
 		}
 		if (i >= count) {
-			return (unsigned short) o->id;
+			return o->id;
 		}
 		idx = (idx + 1) % gm_SpecialObjectOfferCount;
 	}

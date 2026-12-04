@@ -78,10 +78,10 @@ int __cdecl he_RunHauchDesVerfalls(char* event)
 		}
 		r = *(char**) (p + 0x184);
 		if (*(int*) (r + 0x128) != 0) {
-			*(pos14_7f4c00*) (event + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
+			*(pos14_7f4c00*) (event + 0x52) = *&gm_GameTime;
 			return gm_AddTime((int*) (event + 0x52), 0, 4, 0);
 		}
-		*(pos14_7f4c00*) (event + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
+		*(pos14_7f4c00*) (event + 0x52) = *&gm_GameTime;
 		gm_AddTime((int*) (event + 0x52), 1, 0, 0);
 		n = gm_LookupEntityRecordById(*(int*) (event + 0xb0));
 		m = gm_LookupEntityRecordById(*(int*) (event + 0xb4));
@@ -115,7 +115,7 @@ int __cdecl he_RunHauchDesVerfalls(char* event)
 		}
 		r = *(char**) (m + 0x184);
 		if (*(int*) (r + 0x128) != 0) {
-			*(pos14_7f4c00*) (event + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
+			*(pos14_7f4c00*) (event + 0x52) = *&gm_GameTime;
 			return gm_AddTime((int*) (event + 0x52), 0, 4, 0);
 		}
 		gm_StartFilteredEntitySearch(1, 1, *(int*) (event + 0xac));

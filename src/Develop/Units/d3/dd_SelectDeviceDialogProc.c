@@ -130,13 +130,13 @@ BOOL __stdcall dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPA
 							d3d_LogResultError("D:\\develop\\Units\\dd_vesa\\Dd_vesa.c", 947,
 								"d3d3->lpVtbl->EnumDevices(d3d3, d3d_EnumDeviceCallback, (void *)dd_BitPlanes)");
 						}
-						dd_ComResult = (int) d3d3->lpVtbl->Release(d3d3);
+						dd_ComResult = d3d3->lpVtbl->Release(d3d3);
 						d3d3 = 0;
 					}
-					dd_ComResult = (int) ddraw4->lpVtbl->Release(ddraw4);
+					dd_ComResult = ddraw4->lpVtbl->Release(ddraw4);
 					ddraw4 = 0;
 				}
-				dd_ComResult = (int) ddraw1->lpVtbl->Release(ddraw1);
+				dd_ComResult = ddraw1->lpVtbl->Release(ddraw1);
 				ddraw1 = 0;
 			}
 			for (i = 0; i < dd_DeviceCount; i++) {

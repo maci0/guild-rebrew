@@ -42,7 +42,7 @@ int __cdecl gm_CalcEntityInventoryStats(char* e, Stats* s)
 		s->xac += *(int*) (r + 0xe);
 		s->x48[s->n] = *(unsigned short*) r;
 		s->n++;
-		s->xb0 = (int) (eval_ObjektPreis2Credits(*(unsigned short*) r, 100) * *(int*) (r + 0xe) + s->xb0);
+		s->xb0 = (eval_ObjektPreis2Credits(*(unsigned short*) r, 100) * *(int*) (r + 0xe) + s->xb0);
 		r = gm_NextEntityQueryMatch();
 	}
 	s->xb4 = q;

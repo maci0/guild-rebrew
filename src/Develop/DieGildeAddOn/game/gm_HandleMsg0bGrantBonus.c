@@ -23,12 +23,12 @@ int __cdecl gm_HandleMsg0bGrantBonus(void* request)
 		return 1;
 	}
 	v = gm_RandomMod(3);
-	d = (double) v + *(double*) &dbl_2_0;
-	n = (int) (((double) gm_CalcPersonWealth(*(unsigned short*) p) * d) *
+	d = (double) v + *&dbl_2_0;
+	n = (((double) gm_CalcPersonWealth(*(unsigned short*) p) * d) *
 	    *(double*) ((int) &dbl_2_0 + 0x2410));
 	io_FormatTextBuffer(buf, *(unsigned short*) ((char*) request + 4) + 0x12e7, n);
 	cm_RequestTransferCurrencyNoKill(*(int*) request, -1, *(char*) &gm_ActiveTownIndex, n);
 	he_PostEntityMessage(*(int*) ((char*) p + 4), *(int*) ((char*) p + 4), buf,
-	    (unsigned) strlen(buf) > 0x100, 0x603, 0);
+	    strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }

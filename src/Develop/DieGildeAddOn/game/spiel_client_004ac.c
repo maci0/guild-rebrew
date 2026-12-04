@@ -47,7 +47,7 @@ void __cdecl gm_ApplyBardPoemEffect(unsigned char* entity, int a2, int a3)
 		return;
 	if (p[0] == 0 && *(unsigned short*) (p + 1) <= 4) {
 		c = gm_RandomMod(8) + 8;
-		c = (char)(c < 252.0f - entity[*(unsigned short*) (p + 1) + 0x80] ? c : 252.0f - entity[*(unsigned short*) (p + 1) + 0x80]);
+		c = (c < 252.0f - entity[*(unsigned short*) (p + 1) + 0x80] ? c : 252.0f - entity[*(unsigned short*) (p + 1) + 0x80]);
 		cm_BeginPacketFieldDelta((char*) entity, *(int*) (entity + 4));
 		cm_AppendPacketFieldValue(1, 1, *(unsigned short*) (p + 1) + 0x80, &c);
 		cm_RequestChangeAttribute();

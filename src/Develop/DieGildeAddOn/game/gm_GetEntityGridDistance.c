@@ -18,5 +18,5 @@ float __cdecl gm_GetEntityGridDistance(void *a0, int gridX, int gridZ)
     b.x = *(float *)(position + 0x4c);
     b.z = *(float *)(position + 0x54);
     p[4] = p[0] - b.x;
-    return (float)sqrt((p[2] - b.z) * (p[2] - b.z) + p[4] * p[4]);
+    return sqrt((p[2] - b.z) * (p[2] - b.z) + p[4] * p[4]);
 }

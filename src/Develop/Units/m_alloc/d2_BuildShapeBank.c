@@ -76,7 +76,7 @@ char* __cdecl d2_BuildShapeBank(char* list)
 	flag = 0;
 	bank = m_alloc(0x20, "plyshpbank");
 	*(unsigned short*) (bank + 4) = 0;
-	*(unsigned int*) bank = (unsigned int) *(unsigned char*) (list + 9);
+	*(unsigned int*) bank = *(unsigned char*) (list + 9);
 	*(unsigned short*) (bank + 6) = *(unsigned short*) (list + 0x2c);
 	*(unsigned short*) (bank + 8) = *(unsigned short*) (list + 0x2e);
 	*(unsigned char*) (bank + 0x14) = *(unsigned char*) (list + 0x42);
@@ -95,12 +95,12 @@ char* __cdecl d2_BuildShapeBank(char* list)
 		i = 0;
 		while (i < (int) *(unsigned short*) (list + 0x2a)) {
 			shape = d2_GetShapeListEntry(list, i);
-			w = (int) *(unsigned short*) (shape + 6);
+			w = *(unsigned short*) (shape + 6);
 			if (w > maxw)
 				maxw = w;
 			else if (w < minw)
 				minw = w;
-			h = (int) *(unsigned short*) (shape + 0xa);
+			h = *(unsigned short*) (shape + 0xa);
 			if (h > maxh)
 				maxh = h;
 			else if (h < minh)
@@ -120,8 +120,8 @@ char* __cdecl d2_BuildShapeBank(char* list)
 				sz = g_67dac0;
 			if (sz < 0x40)
 				sz = 0x40;
-			cols = (int) ((float) *(unsigned short*) (shape + 6) / (float) sz + 0.5f);
-			rows = (int) ((float) *(unsigned short*) (shape + 0xa) / (float) sz + 0.5f);
+			cols = ((float) *(unsigned short*) (shape + 6) / (float) sz + 0.5f);
+			rows = ((float) *(unsigned short*) (shape + 0xa) / (float) sz + 0.5f);
 			cells = rows * cols;
 			sourceCols = cols;
 			for (k = 0; k < cells; k++) {
@@ -146,14 +146,14 @@ char* __cdecl d2_BuildShapeBank(char* list)
 			*(unsigned short*) (node + 4) = 0;
 			**(int**) (node + 0x30) = 0;
 			*(int*) (*(int*) (node + 0x30) + 4) = 0;
-			*(unsigned int*) (node + 0x34) = (unsigned int) sz;
+			*(unsigned int*) (node + 0x34) = sz;
 			memset(hdr, 0, 0x17 * 4);
 			hdr[1] = sz;
 			if (sz <= (int) *(unsigned short*) (shape + 6))
-				hdr[1] = (int) *(unsigned short*) (shape + 6);
+				hdr[1] = *(unsigned short*) (shape + 6);
 			hdr[2] = sz;
 			if (sz <= (int) *(unsigned short*) (shape + 0xa))
-				hdr[2] = (int) *(unsigned short*) (shape + 0xa);
+				hdr[2] = *(unsigned short*) (shape + 0xa);
 			hdr[0xa] = 0x15;
 			base = d2_CreateSurface(hdr, 0x20);
 			d2_LockSurface(base);
@@ -229,7 +229,7 @@ char* __cdecl d2_BuildShapeBank(char* list)
 		}
 	}
 	else {
-		if (!d2_ComputeShapeSheetSizes(count, (int) *(unsigned short*) (bank + 6), (int) *(unsigned short*) (bank + 8), &split, sizes, 1)) {
+		if (!d2_ComputeShapeSheetSizes(count, *(unsigned short*) (bank + 6), *(unsigned short*) (bank + 8), &split, sizes, 1)) {
 			m_FreeTracked(bank);
 			return 0;
 		}
@@ -280,7 +280,7 @@ char* __cdecl d2_BuildShapeBank(char* list)
 						*(float*) uv = (float) y / (float) sz;
 						*(float*) (uv + 4) = (float) n / (float) sz;
 						*(int*) (uv + 8) = (int) surf;
-						*(unsigned int*) (node + 0x34) = (unsigned int) *(unsigned short*) (shape + 6);
+						*(unsigned int*) (node + 0x34) = *(unsigned short*) (shape + 6);
 						d2_AppendShapeNode(node, bank);
 						x = x + 1;
 						j++;

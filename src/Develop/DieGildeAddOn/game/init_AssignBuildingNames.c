@@ -38,21 +38,21 @@ void __cdecl init_AssignBuildingNames(void)
 	int i;
 	int j;
 
-	e = (unsigned char*) gm_StartFilteredEntitySearch(1, 6);
+	e = gm_StartFilteredEntitySearch(1, 6);
 	while (e != 0) {
 		if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*e].category != 0x1c) {
-			e[5] = (unsigned char) str_empty[0];
+			e[5] = str_empty[0];
 		}
-		e = (unsigned char*) gm_FindNextFilteredEntity();
+		e = gm_FindNextFilteredEntity();
 	}
-	e = (unsigned char*) gm_StartFilteredEntitySearch(1, 6);
+	e = gm_StartFilteredEntitySearch(1, 6);
 	if (e == 0) {
 		return;
 	}
 	do {
 		if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*e].category != 0x1c) {
 			cnt = 0;
-			e[5] = (unsigned char) str_empty[0];
+			e[5] = str_empty[0];
 			p = tbl;
 			for (i = 0; i < 0xc; i++) {
 				src = (char*) *(int*) ((i + (int) *e * 0xe) * 4 + BUILDING_NAME_TABLE);
@@ -87,6 +87,6 @@ void __cdecl init_AssignBuildingNames(void)
 				}
 			}
 		}
-		e = (unsigned char*) gm_FindNextFilteredEntity();
+		e = gm_FindNextFilteredEntity();
 	} while (e != 0);
 }

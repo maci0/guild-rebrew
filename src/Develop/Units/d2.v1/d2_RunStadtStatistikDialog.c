@@ -123,21 +123,21 @@ void __cdecl d2_RunStadtStatistikDialog(void)
 	gm_GetCityStatsSummary(&gfx);
 	d2_SetForm(dlg, 2);
 	io_AppendText((char*) (0x1f14), (int) gm_CityPopulation);
-	n = (int) ((gfx.f[9] + dbl_1_0) * g_662cc0);
+	n = ((gfx.f[9] + dbl_1_0) * g_662cc0);
 	if (n > 4) {
 		n = 4;
 	}
 	io_AppendText((char*) (0x1f15), n + 0x1f16);
-	n = (int) (gfx.f[2] * 5.0f);
+	n = (gfx.f[2] * 5.0f);
 	if (n > 4) {
 		n = 4;
 	}
 	io_AppendText((char*) (0x1f1b), n + 0x1f1c);
 	io_AppendText((char*) (0x1f21), (int) (gfx.f[1] * 100.0f > 0.0 ? gfx.f[1] * 100.0f : 0.0));
-	n = (int) ((gfx.f[3] > 0.0 ? STATS_POSITIVE_VALUE : 0.0) * g_662c38);
+	n = ((gfx.f[3] > 0.0 ? STATS_POSITIVE_VALUE : 0.0) * g_662c38);
 	io_AppendText((char*) (0x1f22), n);
 	d2_SetForm(dlg, 3);
-	d2_DrawCityHistoryCharts((unsigned short) g_775340, gfx, d2_CurrentWindowId);
+	d2_DrawCityHistoryCharts(g_775340, gfx, d2_CurrentWindowId);
 	d2_SetForm(dlg, 4);
 	cp = (char*) &colors[1];
 	row = 0;

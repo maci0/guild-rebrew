@@ -25,7 +25,7 @@ int __cdecl hst_HandleAufstand(void)
 	*(int*) (msg + 0xc) = -1;
 	msg[0x36] = 1;
 	*(int*) (msg + 0x58) = 1;
-	*(pos14_7f4c00*) (msg + 0x28) = (*(pos14_7f4c00*)&gm_GameTime);
+	*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
 	*(short*) (msg + 0x2c) = 8;
 	*(int*) (msg + 0x2e) = 0;
 	cm_SendCopyEntityData(msg);

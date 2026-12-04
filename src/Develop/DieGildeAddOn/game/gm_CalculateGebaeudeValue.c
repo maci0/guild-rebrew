@@ -38,7 +38,7 @@ int __cdecl gm_CalculateGebaeudeValue(unsigned char* a0, int scale)
 			if (ent == 0) {
 				continue;
 			}
-			acc = (int) (eval_ObjektPreis2Credits(ent[0], *((unsigned char*) ent + 0x12)) + acc);
+			acc = (eval_ObjektPreis2Credits(ent[0], *((unsigned char*) ent + 0x12)) + acc);
 			if (i >= 0x3f) {
 				continue;
 			}
@@ -49,7 +49,7 @@ int __cdecl gm_CalculateGebaeudeValue(unsigned char* a0, int scale)
 		} else if (ent != 0) {
 			rec = gm_QueryEntities(*(int*) ((unsigned char*) ent + 0x14), 1, 0, id);
 			if (rec != 0) {
-				acc = (int) (eval_ObjektPreis2Credits(rec[0], *((unsigned char*) rec + 0x12)) + acc);
+				acc = (eval_ObjektPreis2Credits(rec[0], *((unsigned char*) rec + 0x12)) + acc);
 			}
 			if (i >= 0x3f) {
 				continue;
@@ -60,7 +60,7 @@ int __cdecl gm_CalculateGebaeudeValue(unsigned char* a0, int scale)
 			}
 		}
 	}
-	return (int) (acc * (scale * 0.01f));
+	return (acc * (scale * 0.01f));
 }
 #else
 extern unsigned char* lpGebaeudePROT;
@@ -85,7 +85,7 @@ int __cdecl gm_CalculateGebaeudeValue(unsigned char* obj, int param2)
 	int q_slot;
 	char* comp_record;
 
-	record = (char*) lpGebaeudePROT + (unsigned char) obj[0] * 0x24d;
+	record = (char*) lpGebaeudePROT + obj[0] * 0x24d;
 	total = *(int*) (record + 0x249) * 0xf00;
 	query_result = 0;
 	have_query = 0;
@@ -96,16 +96,16 @@ int __cdecl gm_CalculateGebaeudeValue(unsigned char* obj, int param2)
 		if (comp == 0) {
 			break;
 		}
-		comp_record = (char*) lpObjektePROT + (comp & 0x7fff) * 0x41;
+		comp_record = lpObjektePROT + (comp & 0x7fff) * 0x41;
 		if (have_query == 0) {
 			if (*comp_record == 2 || *comp_record == 6) {
 				query_result = (unsigned short*) gm_QueryEntities(*(int*) (obj + 0x5d), 1, 0, comp & 0x7fff);
 				if (query_result != 0) {
 					q_slot = *query_result;
-					total = (int) (eval_ObjektPreis2Credits(q_slot, *(unsigned char*) ((char*) query_result + 0x12)) + (double) total);
+					total = (eval_ObjektPreis2Credits(q_slot, *(unsigned char*) ((char*) query_result + 0x12)) + (double) total);
 					if (i < 0x3f) {
 						next_comp = *comp_ptr;
-						if (((char*) lpObjektePROT)[(next_comp & 0x7fff) * 0x41] != 2 && ((char*) lpObjektePROT)[(next_comp & 0x7fff) * 0x41] != 6) {
+						if ((lpObjektePROT)[(next_comp & 0x7fff) * 0x41] != 2 && (lpObjektePROT)[(next_comp & 0x7fff) * 0x41] != 6) {
 							have_query = 1;
 						}
 					}
@@ -114,11 +114,11 @@ int __cdecl gm_CalculateGebaeudeValue(unsigned char* obj, int param2)
 		} else if (query_result != 0) {
 			sub = (unsigned short*) gm_QueryEntities(*(int*) ((char*) query_result + 0x14), 1, 0, comp & 0x7fff);
 			if (sub != 0) {
-				total = (int) (eval_ObjektPreis2Credits(*sub, *(unsigned char*) ((char*) sub + 0x12)) + (double) total);
+				total = (eval_ObjektPreis2Credits(*sub, *(unsigned char*) ((char*) sub + 0x12)) + (double) total);
 			}
 			if (i < 0x3f) {
 				next_comp = *comp_ptr;
-				if (((char*) lpObjektePROT)[(next_comp & 0x7fff) * 0x41] == 2 || ((char*) lpObjektePROT)[(next_comp & 0x7fff) * 0x41] == 6) {
+				if ((lpObjektePROT)[(next_comp & 0x7fff) * 0x41] == 2 || (lpObjektePROT)[(next_comp & 0x7fff) * 0x41] == 6) {
 					have_query = 0;
 				}
 			}
@@ -126,6 +126,6 @@ int __cdecl gm_CalculateGebaeudeValue(unsigned char* obj, int param2)
 		i++;
 		comp_ptr++;
 	}
-	return (int) ((param2 * 0.01f) * total);
+	return ((param2 * 0.01f) * total);
 }
 #endif

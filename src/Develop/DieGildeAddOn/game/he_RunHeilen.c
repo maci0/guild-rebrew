@@ -44,8 +44,8 @@ void __cdecl he_RunHeilen(char* u)
 		x *= 5.0f;
 		r = gm_GetEntityHealthRatio(h) * 100.0;
 		if (*(unsigned int*) (u + 0xb0) > 0 && x + r < 100.0f) {
-			gm_ApplyEntityHealthDelta(*(unsigned short*) h, (int) x);
-			*(unsigned int*) (u + 0xb0) = (unsigned int) (*(unsigned int*) (u + 0xb0) - x);
+			gm_ApplyEntityHealthDelta(*(unsigned short*) h, x);
+			*(unsigned int*) (u + 0xb0) = (*(unsigned int*) (u + 0xb0) - x);
 			*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 10, 0);
 		} else {
@@ -61,7 +61,7 @@ void __cdecl he_RunHeilen(char* u)
 		}
 		he_AssignActionSlot(b, 0, *(unsigned short*) h, 0);
 		io_FormatTextBuffer(text, 0x1a18, b, *(unsigned short*) h);
-		he_MessageBoxQuickjump(((ENTITY_RECORD_VIEW *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (u + 8)])->entity_id, -1, text, 0, 0x5f2, *(int*) (u + 0x10), -1, 0,
+		he_MessageBoxQuickjump((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (u + 8)])->entity_id, -1, text, 0, 0x5f2, *(int*) (u + 0x10), -1, 0,
 		    "_NACHRICHTEN_HS_80");
 		he_FreeAction(u);
 		return;

@@ -118,8 +118,8 @@ int __cdecl d2_RunSpionageDialog(char* rec)
 			w1 = gm_CalcPersonWealth(*(unsigned short*) (((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot])));
 			f2 = (float) w1 * 0.005f;
 			w2 = gm_CalcPersonWealth(*(unsigned short*) rec);
-			n = (int) ((float) w2 * 0.005f + f2);
-			n = (int) ((float) n * f);
+			n = ((float) w2 * 0.005f + f2);
+			n = ((float) n * f);
 			d2_SetForm((int) h, 1);
 			io_AppendText((char*) ((int) ADDR_6811B0));
 			io_AppendText((char*) (0x42b8), n, *(unsigned short*) rec);
@@ -127,7 +127,7 @@ int __cdecl d2_RunSpionageDialog(char* rec)
 				if (d2_CurrentElementId == sel[0]
 					&& gm_CheckEntityStock(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), n, gm_ActiveTownIndex) != 0) {
 					pkt[4] = 0x18;
-					*(int*) (pkt + 8) = *(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+					*(int*) (pkt + 8) = *&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 					*(int*) (pkt + 0xc) = -1;
 					pkt[0x36] = 2;
 					*(int*) (pkt + 0x70) = *(int*) (rec + 4);

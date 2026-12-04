@@ -53,7 +53,7 @@ void __cdecl he_RunApTraitAction(char* t)
 		e = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (t + 8)]);
 		p = gm_LookupEntityRecordById(*(int*) (t + 0xac));
 		if (p == 0) {
-			*(pos14_7f4c00*) (t + 0x52) = (*(pos14_7f4c00*) &gm_GameTime);
+			*(pos14_7f4c00*) (t + 0x52) = (*&gm_GameTime);
 			cm_SendSetHE(-1, t);
 			return;
 		}
@@ -68,17 +68,17 @@ void __cdecl he_RunApTraitAction(char* t)
 		e = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (t + 8)]);
 		p = gm_LookupEntityRecordById(*(int*) (t + 0xac));
 		if (p == 0) {
-			*(pos14_7f4c00*) (t + 0x52) = (*(pos14_7f4c00*) &gm_GameTime);
+			*(pos14_7f4c00*) (t + 0x52) = (*&gm_GameTime);
 			cm_SendSetHE(-1, t);
 			return;
 		}
 		io_FormatTextBuffer(buf, 0x1a9f, e->entity_index);
 		he_PostEntityMessage(*(int*) (p + 4), *(int*) (p + 4), buf, 0, 0x5f4, 0);
-		q = (char*) gm_GetEntityTableEntry((char*) (p));
+		q = (char*) gm_GetEntityTableEntry((p));
 		if (q != 0) {
 			(*(int*) (q + 0x64))++;
 		}
-		*(pos14_7f4c00*) (t + 0x52) = (*(pos14_7f4c00*) &gm_GameTime);
+		*(pos14_7f4c00*) (t + 0x52) = (*&gm_GameTime);
 		cm_SendSetHE(-1, t);
 		return;
 	}

@@ -25,9 +25,9 @@ void __cdecl he_RollTripletEventScores(char* action, unsigned short* first_ent, 
 	}
 	gm_RandomizeIntArray(12, arr);
 	i = 0;
-	total_wealth = (float) (wealth_b + wealth_a);
+	total_wealth = (wealth_b + wealth_a);
 	for (; i < 3; i++) {
-		action[0xbc + i] = (char) arr[i];
-		((int*) (action + 0xc0))[i] = (int) (((unsigned char) arr[i] + 1) * total_wealth * 0.0015625f);
+		action[0xbc + i] = arr[i];
+		((int*) (action + 0xc0))[i] = (((unsigned char) arr[i] + 1) * total_wealth * 0.0015625f);
 	}
 }

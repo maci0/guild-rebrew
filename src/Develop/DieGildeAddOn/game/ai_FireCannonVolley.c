@@ -107,7 +107,7 @@ int __cdecl ai_FireCannonVolley(char* actor, char* cannon)
 		d3_PerturbParticleVelocity((float*) buf1, ss[0], (float*) ADDR_772870, ss[0],
 			(float*) ADDR_772880, ss[1]);
 		gm_SendCannonVolleys(cannon, actor, (float*) buf1, 0, 0,
-			gm_CalcArtilleryVolleyCost(g_77289c, g_772898, 1), p2, (unsigned int) p1);
+			gm_CalcArtilleryVolleyCost(g_77289c, g_772898, 1), p2, p1);
 		return 1;
 	}
 	if (kind == 2) {
@@ -138,7 +138,7 @@ int __cdecl ai_FireCannonVolley(char* actor, char* cannon)
 		d3_PerturbParticleVelocity((float*) buf1, ss[0], (float*) ADDR_772870, ss[0],
 			(float*) ADDR_772880, ss[1]);
 		gm_SendCannonVolleys(cannon, actor, (float*) buf2, (float*) buf1, 0,
-			gm_CalcArtilleryVolleyCost(g_77289c, g_772898, 2), p2, (unsigned int) p1);
+			gm_CalcArtilleryVolleyCost(g_77289c, g_772898, 2), p2, p1);
 		return 1;
 	}
 	if (kind == 3) {
@@ -188,7 +188,7 @@ int __cdecl ai_FireCannonVolley(char* actor, char* cannon)
 		d3_PerturbParticleVelocity((float*) buf2, ss[0], (float*) ADDR_772870, ss[0],
 			(float*) ADDR_772880, ss[1]);
 		gm_SendCannonVolleys(cannon, actor, (float*) buf3, (float*) buf1, (float*) buf2,
-			gm_CalcArtilleryVolleyCost(g_77289c, g_772898, 3), p2, (unsigned int) p1);
+			gm_CalcArtilleryVolleyCost(g_77289c, g_772898, 3), p2, p1);
 		return 1;
 	}
 	return 0;

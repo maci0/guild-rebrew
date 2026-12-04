@@ -25,7 +25,7 @@ int __cdecl shp_BuildLightTable(signed char bias)
 	unsigned char green = 0;
 	unsigned char blue = 0;
 
-	shp_LightTable = (unsigned short*) m_alloc(0x20000, "d2:shp:shp_LightTable");
+	shp_LightTable = m_alloc(0x20000, "d2:shp:shp_LightTable");
 	if (shp_LightTable != 0) {
 		for (i = 0; i < 0x10000; i++) {
 			d3_UnpackSurfaceRgb(i, &red, &green, &blue);

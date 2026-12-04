@@ -91,12 +91,12 @@ void __cdecl d3_InflateObject(char* object)
         fresh_faces = 0;
         if (bank->faces == 0 && (count = *(int*)(source + 0x4c)) > 0) {
             bank->face_count = count;
-            bank->faces = (INFLATED_FACE*)m_alloc(count * 0x28, "d3:InflateObject(allpolys)");
+            bank->faces = m_alloc(count * 0x28, "d3:InflateObject(allpolys)");
             fresh_faces = 1;
         }
         if (bank->vertices == 0 && (count = *(int*)(source + 0x44)) > 0) {
             bank->vertex_count = count;
-            bank->vertices = (INFLATED_VERTEX*)m_alloc((count + 8) * 0x50, "d3:InflateObject(allpoints)");
+            bank->vertices = m_alloc((count + 8) * 0x50, "d3:InflateObject(allpoints)");
         } else if (!fresh_faces) {
             continue;
         }
@@ -108,7 +108,7 @@ void __cdecl d3_InflateObject(char* object)
                 bank->vertices[i].specular = color.u32;
             }
         }
-        mapping = (int*)m_alloc(g_fb9084 * 4, "d3:!InflateObject(mat)");
+        mapping = m_alloc(g_fb9084 * 4, "d3:!InflateObject(mat)");
         fill = -1;
         len = g_fb9084 * 4;
         __asm {

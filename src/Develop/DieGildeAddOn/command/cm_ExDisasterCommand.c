@@ -9,7 +9,7 @@ int __cdecl cm_ExDisasterCommand(void *a1, char *result)
 		result[1] = 0;
 		*(int *) (result + 6) = 0;
 	}
-	if (gm_DispatchDisasterCommand((void *) ((char *) a1 + 0x10)) == 0) {
+	if (gm_DispatchDisasterCommand(((char *) a1 + 0x10)) == 0) {
 		return 1;
 	}
 	if (result != 0) {

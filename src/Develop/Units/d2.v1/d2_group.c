@@ -59,7 +59,7 @@ int __cdecl d2_UpdateProgressBar(int h, int total, int reset)
 		g_68bfcc = total;
 		d2_SetElementEnabled(h, 0);
 	} else {
-		v = (int) ((1.0f - (float) ((*(unsigned int*)&gm_GameTicks) - g_772f70) / g_68bfcc) * 100.0f);
+		v = ((1.0f - (float) ((*(unsigned int*)&gm_GameTicks) - g_772f70) / g_68bfcc) * 100.0f);
 		pct = MAX(v, 0);
 	}
 	d2_SetElementValue(h, 0, 100, pct);

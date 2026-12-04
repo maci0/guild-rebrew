@@ -42,7 +42,7 @@ int __cdecl ObjectFlight(int* a1, int* a2, int* a3, int* a4, int* a5, int* a6, i
 		o = *(int**) ((int) g_6b5cbc + OBJECT_FLIGHT_SCRIPT);
 	}
 	if (*a1 == 0) {
-		evt_LogScriptError((void*) o, *(int*) ((int) o + 0x118), (char*) g_676958);
+		evt_LogScriptError(o, *(int*) ((int) o + 0x118), (char*) g_676958);
 		return 0;
 	}
 	values[0] = d3_FindSceneObject(0, 0x140, 0, *a3);

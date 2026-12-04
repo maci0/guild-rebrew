@@ -72,7 +72,7 @@ char __cdecl SaveBMP24(char* path, int width, int height, unsigned char* pixels)
 	info.bmiHeader.biBitCount = 24;
 	stream = vfs_Tfopen(path, "wbn", vfs_RootDir);
 	if (stream != 0) {
-		row = (unsigned char*) m_alloc(width * 3, "!bmp:SaveBMP24(temp_row)");
+		row = m_alloc(width * 3, "!bmp:SaveBMP24(temp_row)");
 		vfs_fwrite(&header, sizeof(header), 1, stream);
 		vfs_fwrite(&info, sizeof(info), 1, stream);
 		for (y = height - 1; y >= 0; y--) {

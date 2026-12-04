@@ -54,5 +54,5 @@ void __cdecl d3_SetScaledMaterial(float scale, float* v, unsigned int color, cha
 	m.specular[1] = 0.0f;
 	m.specular[0] = 0.0f;
 	m.power = 0.0f;
-	((Material450b20Fn) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_98[4])(((D3D_DEVICE_VIEW*)g_6b5de0), &m);
+	((Material450b20Fn) ((D3D_DEVICE_VIEW*)g_6b5de0)->vtbl->unk_98[4])((g_6b5de0), &m);
 }

@@ -36,7 +36,7 @@ void __cdecl he_StartCourtTrial(char* action)
 		if (*(int*) (existing + 4) == *(int*) (action + 4)) {
 			continue;
 		}
-		if (*(char*) (existing + 0xc4) != *(char*) (action + 0xc4)) {
+		if (existing[0xc4] != action[0xc4]) {
 			continue;
 		}
 		if (*(int*) (existing + 0xac) == *(int*) (action + 0xac)) {

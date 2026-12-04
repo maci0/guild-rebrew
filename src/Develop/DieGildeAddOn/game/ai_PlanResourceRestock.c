@@ -34,7 +34,7 @@ void __cdecl ai_PlanResourceRestock(int building, char* pkt)
 			ratio = gm_GetSeasonPrice(ai_ResourceRequests[i].goods_id, gm_ActiveTownIndex) / eval_ObjektPreis2Credits(ai_ResourceRequests[i].goods_id, 100);
 			if (ratio < 0.8f) {
 				ai_ResourceRequests[i].supplier = 0;
-				want = (int) ((1.0f - ratio) * ai_ResourceRequests[i].capacity);
+				want = ((1.0f - ratio) * ai_ResourceRequests[i].capacity);
 				ai_ResourceRequests[i].requested = want;
 				if (want >= ai_ResourceRequests[i].capacity) {
 					want = ai_ResourceRequests[i].capacity;

@@ -79,14 +79,14 @@ void __cdecl cm_RequestSellObjekt(char* e)
 					if (r != 0) {
 						for (q = gm_QueryEntities(*(int*) (r + 0x14), 1, 5); q != 0; q = gm_NextEntityQueryMatch()) {
 							v = gm_GetMsgField(r, q);
-							v = (int) (v * 0.25f);
+							v = (v * 0.25f);
 							if (v < 1) {
 								v = 1;
 							}
 							sprintf(dbg, "cm_RequestSellObjekt(%i, %i, %i, %i, %i, %i)", -1, *(int*) (r + 2),
 							    *(unsigned short*) q, v, gm_ActiveTownIndex, 0);
 							cm_SendSellObjekt(-1, *(int*) (r + 2), *(unsigned short*) q, v, gm_ActiveTownIndex, 0);
-							amt = (int) (gm_GetSeasonPrice(*(unsigned short*) q, gm_ActiveTownIndex) * v + amt);
+							amt = (gm_GetSeasonPrice(*(unsigned short*) q, gm_ActiveTownIndex) * v + amt);
 						}
 					}
 				}

@@ -10,7 +10,7 @@ char* __cdecl d3_CreateSky(int a, int b, int c)
 {
 	char* p;
 
-	p = (char*) m_alloc(0x390, "d3_sky:Create");
+	p = m_alloc(0x390, "d3_sky:Create");
 	if (p != 0) {
 		*(int*) (p + 8) = -1;
 		*(int*) (p + 0x24) = 0;

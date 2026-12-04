@@ -53,5 +53,5 @@ void __cdecl d2_SetFieldTextId(int fld, int str)
 	memmove(f->cur + len, f->cur, strlen(*(char**) (e + 0x3c)) - (f->cur - *(char**) (e + 0x3c)) + 1);
 	memcpy(f->cur, txt_TextEntries[str], f->len);
 	f->w = d2_MeasureTextWidth(txt_TextEntries[str], f->font);
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[f->ent].width) = f->w;
+	(*&((D2_CONTROL_TL*)d2_Controls)[f->ent].width) = f->w;
 }

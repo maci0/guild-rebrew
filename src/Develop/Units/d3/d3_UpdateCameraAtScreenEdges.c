@@ -45,29 +45,29 @@ void __cdecl d3_UpdateCameraAtScreenEdges(void)
 	ref[3] = 0.0f;
 
 	if (g_774734) {
-		if ((short) io_ActiveCursorX < minx) {
+		if (io_ActiveCursorX < minx) {
 			return;
 		}
-		if ((short) io_ActiveCursorX > maxx) {
+		if (io_ActiveCursorX > maxx) {
 			return;
 		}
-		if ((short) io_ActiveCursorY < miny) {
+		if (io_ActiveCursorY < miny) {
 			return;
 		}
-		if ((short) io_ActiveCursorY > maxy) {
+		if (io_ActiveCursorY > maxy) {
 			return;
 		}
 		g_774734 = 0;
 		return;
 	}
 
-	if ((short) io_ActiveCursorY > miny && (short) io_ActiveCursorY < maxy) {
-		if ((short) io_ActiveCursorX < minx) {
+	if (io_ActiveCursorY > miny && io_ActiveCursorY < maxy) {
+		if (io_ActiveCursorX < minx) {
 			if (d3_CameraHorizontalIndex <= -1) {
 				return;
 			}
 			d3_CameraHorizontalIndex--;
-		} else if ((short) io_ActiveCursorX > maxx) {
+		} else if (io_ActiveCursorX > maxx) {
 			if (d3_CameraHorizontalIndex >= 1) {
 				return;
 			}
@@ -107,13 +107,13 @@ void __cdecl d3_UpdateCameraAtScreenEdges(void)
 		}
 	} else {
 		idx = d3_CameraVerticalStep;
-		if ((short) io_ActiveCursorY < miny) {
+		if (io_ActiveCursorY < miny) {
 			if (idx <= -1) {
 				return;
 			}
 			idx--;
 			d3_CameraVerticalStep = idx;
-		} else if ((short) io_ActiveCursorY > maxy) {
+		} else if (io_ActiveCursorY > maxy) {
 			if (idx >= 1) {
 				return;
 			}

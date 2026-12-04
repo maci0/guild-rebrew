@@ -110,8 +110,8 @@ int __cdecl d2_HitTestRenderableForm(int screenX, int screenY, int unused2, int 
 	}
 	return -1;
 found:
-	px = (int) (*(unsigned int*) (obj + HIT_TEXTURE_SIZE_OFFSET) * f1);
-	screenY = (int) (*(unsigned int*) (obj + HIT_TEXTURE_SIZE_OFFSET) * f2);
+	px = (*(unsigned int*) (obj + HIT_TEXTURE_SIZE_OFFSET) * f1);
+	screenY = (*(unsigned int*) (obj + HIT_TEXTURE_SIZE_OFFSET) * f2);
 	if (i == 1) {
 		screenY += 0x100;
 	}

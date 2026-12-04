@@ -210,7 +210,7 @@ void __cdecl he_RunAssassinAction(char* e)
 			*(int*) (e + 0x84) = cm_SendSetHE(7, e);
 			goto done;
 		}
-		ai_FindEntityInFavorRange((unsigned short*) h, 0, (int) 0xa7f4c7a0, 1, 0.0f, 100.0f, (int*) (e + 0xac));
+		ai_FindEntityInFavorRange((unsigned short*) h, 0, 0xa7f4c7a0, 1, 0.0f, 100.0f, (int*) (e + 0xac));
 		*(int*) (e + 0xc4) = -1;
 		*(int*) (e + 0xc8) = 0;
 		cm_SendCancelCharacterActions(*(int*) (q + 4));

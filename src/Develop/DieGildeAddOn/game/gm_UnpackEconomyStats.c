@@ -42,8 +42,8 @@ int __cdecl gm_UnpackEconomyStats(char* src)
         }
     }
     for (i = 0; i < 5; i++)
-        ((unsigned char*) 0x91b460)[i] = (unsigned char) (int) ((float) totals[i] / count);
-    *(unsigned char*) 0x91b465 = (unsigned char) (int) ((float) sum / count);
+        ((unsigned char*) 0x91b460)[i] = (int) ((float) totals[i] / count);
+    *(unsigned char*) 0x91b465 = (int) ((float) sum / count);
     gm_PostPeriodicCityReport();
     return 0;
 }

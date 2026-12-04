@@ -93,7 +93,7 @@ void __cdecl gm_RunRoundUpdate(void)
 	BUILDING_PROTOTYPE* proto;
 
 	tmpIdx = -1;
-	savedSpeed = *(unsigned char*) &d3snd_AmbientEnabled;
+	savedSpeed = *&d3snd_AmbientEnabled;
 	gm_UpdateBuildingGridStats();
 	loopStat = 0;
 	do {
@@ -105,13 +105,13 @@ void __cdecl gm_RunRoundUpdate(void)
 		}
 		loopStat += 1;
 	} while (loopStat < 768);
-	*(short*) &gm_LocalPlayerSlot = (short) tmpIdx;
+	*(short*) &gm_LocalPlayerSlot = tmpIdx;
 	he_DispatchFlaggedEvents();
 	if (!(gm_ClientModeFlags & 4) && (unsigned short) gm_RandomMod(10) > 6) {
 		loopStat = gm_CheckRoundDisc();
 		while (loopStat != 1) {
 			d2_SuppressOverlay = 0;
-			*(int*) &main_LoopFlags = 0x24087;
+			*&main_LoopFlags = 0x24087;
 			io_FormatTextBuffer(messageText, 0x79);
 			if (!d2_ShowModalMessageBox(messageText, 1)) {
 				g_774954 = 1;
@@ -123,7 +123,7 @@ void __cdecl gm_RunRoundUpdate(void)
 			loopStat = gm_CheckRoundDisc();
 		}
 	}
-	*(int*) &main_LoopFlags = 0x24087;
+	*&main_LoopFlags = 0x24087;
 	if (gm_ClientModeFlags & 4) {
 		sv_WaitForNetworkSync(0x24087);
 	}
@@ -131,16 +131,16 @@ void __cdecl gm_RunRoundUpdate(void)
 	if (cut_RunPendingCutscenes(tmpIdx) && g_6a3420) {
 #if defined(REBREW_GOLD)
 		*(int*) 0xfb9068 = 0;
-		*(int*) 0xfb9060 = (int) g_00fb9072;
+		*(int*) 0xfb9060 = g_00fb9072;
 		*(int*) 0xfb9064 = 0;
-		*(int*) 0xfb906c = (int) g_00fb9070;
+		*(int*) 0xfb906c = g_00fb9070;
 #else
 		g_1040488 = 0;
 		g_1040480 = g_1040494;
 		g_1040484 = 0;
 		g_104048c = d2_ScreenHeight;
 #endif
-		d2_ClearSurface(*(int*) &d2_ScreenSurface);
+		d2_ClearSurface(*&d2_ScreenSurface);
 		d2_SetBackdropResource(0x79d);
 	}
 	he_TickEventDeals();
@@ -179,7 +179,7 @@ void __cdecl gm_RunRoundUpdate(void)
 	tmpIdx = 0;
 	gm_UpdateAllTownSeasonPrices();
 	gm_PushCityHistorySample();
-	if ((*(int*) &nt_NetSyncFlags & 8) || nt_ClientSocket == -1) {
+	if ((*&nt_NetSyncFlags & 8) || nt_ClientSocket == -1) {
 		cm_PruneCompletedStraftaten();
 		cm_StepCommandQueue();
 		Sleep(100);
@@ -220,7 +220,7 @@ void __cdecl gm_RunRoundUpdate(void)
 		gm_UpdateEconomyStats();
 		gm_GetDisasterState(&st);
 		if (st.head == -1) {
-			gm_InitDisasterState(1, 0x3f800000, 0x3f000000, (float)(10.0 - (double)(4 - gm_DifficultyLevel) * g_662cc0));
+			gm_InitDisasterState(1, 0x3f800000, 0x3f000000, (10.0 - (double)(4 - gm_DifficultyLevel) * g_662cc0));
 		} else {
 			gm_UpdateDisasterState();
 		}
@@ -253,11 +253,11 @@ void __cdecl gm_RunRoundUpdate(void)
 			tmpIdx = main_RunFrameLoop((int) gm_RunRoundUpdate, 0x66087);
 			while (tmpIdx) {
 #if defined(REBREW_GOLD)
-				if (*(int*) &d2_DialogButtonAction == 0) {
+				if (*&d2_DialogButtonAction == 0) {
 					d2_DialogCloseRequested = 1;
 				}
 #else
-				if (*(int*) &d2_DialogButtonAction == 2) {
+				if (*&d2_DialogButtonAction == 2) {
 					d2_DialogCloseRequested = 1;
 				}
 #endif
@@ -268,15 +268,15 @@ void __cdecl gm_RunRoundUpdate(void)
 			g_774954 = 1;
 		}
 		if (g_6a3420 && !g_774954) {
-			if (!(*(int*) &nt_NetSyncFlags & 8) && nt_ClientSocket != -1) {
+			if (!(*&nt_NetSyncFlags & 8) && nt_ClientSocket != -1) {
 				hst_ShowDueHistoryScroll(0);
 			} else {
 				hst_ShowDueHistoryScroll(1);
 			}
 		}
 	}
-	if ((*(int*) &nt_NetSyncFlags & 8) || nt_ClientSocket == -1) {
+	if ((*&nt_NetSyncFlags & 8) || nt_ClientSocket == -1) {
 		gm_ApplyHourlyEntityUpdates();
 	}
-	*(char*) &d3snd_AmbientEnabled = (char) savedSpeed;
+	*(char*) &d3snd_AmbientEnabled = savedSpeed;
 }

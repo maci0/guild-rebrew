@@ -64,7 +64,7 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 	v14 = 0;
 	v13 = 1;
 	animation = 0;
-	stream = (char*) vfs_Tfopen(path, (char*) 0x6750e8, vfs_RootDir);
+	stream = vfs_Tfopen(path, (char*) 0x6750e8, vfs_RootDir);
 	v31 = (int) stream;
 	if (stream != 0) {
 		vfs_ReadData(v10, 4, 1, stream);
@@ -81,13 +81,13 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 			if (v3 == 0x23) {
 				fcn_004011f0(stream, &frameCount);
 				if (frameCount > 0) {
-					animation = (char*) m_alloc(0x16c, (char*) 0x67ba68);
+					animation = m_alloc(0x16c, (char*) 0x67ba68);
 					strncpy(animation, name, 0x3f);
 					*(int*) (animation + 0x148) = frameCount;
 					*(int*) (animation + 0x150) = 0;
-					*(char*) (animation + 0x168) = 0;
+					animation[0x168] = 0;
 					*(int*) (animation + 0x154) = frameCount - 1;
-					*(char*) (animation + 0x169) = a2;
+					animation[0x169] = a2;
 					*(int*) (animation + 0x15c) = (int) m_alloc(frameCount * 0xc0,
 						(char*) 0x67ba2c);
 				}
@@ -356,7 +356,7 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 						+ 8 + v11 * 0xc) = 0;
 				}
 				for (v11 = 0; v11 < frameCount; v11++) {
-					if (*(char*) (animation + 0x169) != 0) {
+					if (animation[0x169] != 0) {
 						for (v9 = 0; v9 < *(int*) (animation + 0x140); v9++) {
 							v27 = *(int*) (*(int*) (animation + 0x15c) + v11 * 0xc0 + 0xbc);
 							*(float*) (v27 + v9 * 0xc)
@@ -449,13 +449,13 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 							v25[1] = *(float*) (*(int*) (*(int*) (animation + 0x15c) + 0xbc + v27) + 4 + (int) stream) - v35;
 							v25[2] = *(float*) (*(int*) (*(int*) (animation + 0x15c) + 0xbc + v27) + 8 + (int) stream) - v36;
 							*(char*) (v29 + *(int*) (*(int*) (animation + 0x15c) + 0xb4 + v27))
-								= (char) (int) (v25[0] * g_6628a4 / v23[0]);
+								= (int) (v25[0] * g_6628a4 / v23[0]);
 							*(char*) (*(int*) (v11 * 0xc0 + 0xb4 + *(int*) (animation + 0x15c)) + 1 + v29)
-								= (char) (int) (v25[1] * g_6628a4 / v23[1]);
+								= (int) (v25[1] * g_6628a4 / v23[1]);
 							stream = (char*) ((int) stream + 0xc);
 							v29 += 3;
 							*(char*) (*(int*) (v11 * 0xc0 + 0xb4 + *(int*) (animation + 0x15c)) + -1 + v29)
-								= (char) (int) (v25[2] * g_6628a4 / v23[2]);
+								= (int) (v25[2] * g_6628a4 / v23[2]);
 							v30++;
 						} while (v30 < v22);
 						stream = (char*) v31;

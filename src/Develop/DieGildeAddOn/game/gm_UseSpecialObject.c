@@ -87,13 +87,13 @@ int __cdecl gm_UseSpecialObject(Ent* ent, Cmd* cmd)
 			v8 = 1;
 			one = 1;
 			cm_BeginPacketFieldDelta((char*) cmd->rec, *(int*) (cmd->rec + 1));
-			cm_AppendPacketFieldDelta(4, 1, (unsigned short) ((char*) cmd->rec - cm_PacketDeltaBase + 0x1c), &vc);
-			cm_AppendPacketFieldDelta(4, 1, (unsigned short) ((char*) cmd->rec - cm_PacketDeltaBase + 0x21), &v8);
-			cm_AppendPacketFieldDelta(1, 1, (unsigned short) ((char*) cmd->rec - cm_PacketDeltaBase + 0x20), &one);
-			cm_AppendPacketFieldDelta(4, 1, (unsigned short) ((char*) cmd->rec - cm_PacketDeltaBase + 0x2d), &(*(int*)&gm_GameTime));
-			cm_AppendPacketFieldDelta(2, 1, (unsigned short) ((char*) cmd->rec - cm_PacketDeltaBase + 0x31), &(*(short*)&gm_GameTimeHour));
-			cm_AppendPacketFieldDelta(4, 1, (unsigned short) ((char*) cmd->rec - cm_PacketDeltaBase + 0x33), &g_7f4c06);
-			cm_AppendPacketFieldDelta(4, 1, (unsigned short) ((char*) cmd->rec - cm_PacketDeltaBase + 0x37), &g_7f4c0a);
+			cm_AppendPacketFieldDelta(4, 1, ((char*) cmd->rec - cm_PacketDeltaBase + 0x1c), &vc);
+			cm_AppendPacketFieldDelta(4, 1, ((char*) cmd->rec - cm_PacketDeltaBase + 0x21), &v8);
+			cm_AppendPacketFieldDelta(1, 1, ((char*) cmd->rec - cm_PacketDeltaBase + 0x20), &one);
+			cm_AppendPacketFieldDelta(4, 1, ((char*) cmd->rec - cm_PacketDeltaBase + 0x2d), &(*(int*)&gm_GameTime));
+			cm_AppendPacketFieldDelta(2, 1, ((char*) cmd->rec - cm_PacketDeltaBase + 0x31), &(*(short*)&gm_GameTimeHour));
+			cm_AppendPacketFieldDelta(4, 1, ((char*) cmd->rec - cm_PacketDeltaBase + 0x33), &g_7f4c06);
+			cm_AppendPacketFieldDelta(4, 1, ((char*) cmd->rec - cm_PacketDeltaBase + 0x37), &g_7f4c0a);
 			cm_RequestChangeAttribute();
 		}
 		if (d->reuseDelay == 0) {

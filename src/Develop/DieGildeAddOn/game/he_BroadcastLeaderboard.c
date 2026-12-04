@@ -56,7 +56,7 @@ void __cdecl he_BroadcastLeaderboard(char* o)
 		strcpy(h + 0x7e, gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4);
 		strcpy(h + 0x9e, "Verm\xf6gen");
 		strcpy(h + 0xb6, "Gewinnpunkte");
-		h[0xce] = (char) n;
+		h[0xce] = n;
 		nt_SendBroadcast(h, *(unsigned short*) (h + 4));
 		for (i = 0; i < n; i++) {
 			*(unsigned short*) (g + 0) = 1;
@@ -66,7 +66,7 @@ void __cdecl he_BroadcastLeaderboard(char* o)
 			*(int*) (g + 6) = *(int*) (e + 4);
 			*(int*) (g + 0xa) = gm_AmountToUnits(*(int*) (rows[i] + 4), gm_ActiveTownIndex);
 			*(int*) (g + 0xe) = *(int*) (rows[i] + 0x20);
-			g[0x12] = (char) n;
+			g[0x12] = n;
 			if (e[2] == 6 || e[2] == 7)
 				g[0x13] = 1;
 			else

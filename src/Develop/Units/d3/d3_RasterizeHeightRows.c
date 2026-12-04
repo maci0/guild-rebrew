@@ -54,7 +54,7 @@ void __cdecl d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, c
             lastX = left;
             if (flags & 2) {
                 difference = SUB32((int)((unsigned int)left << 16), LEFT_X);
-                adjustment = (int)(((__int64)difference * HEIGHT_STEP) >> 16);
+                adjustment = (((__int64)difference * HEIGHT_STEP) >> 16);
                 height = (unsigned int)ADD32(LEFT_HEIGHT, adjustment);
                 height = (height >> 16) | (height << 16);
                 step = (unsigned int)HEIGHT_STEP;
@@ -62,10 +62,10 @@ void __cdecl d3_RasterizeHeightRows(int rows, int stride, unsigned char flags, c
                 carry = 0;
                 destination = HEIGHTS + left;
                 for (k = width; k != 0; k--) {
-                    *destination++ = (unsigned char)height;
+                    *destination++ = height;
                     sum = (unsigned __int64)height + step + carry;
-                    carry = (unsigned int)(sum >> 32);
-                    height = (unsigned int)sum;
+                    carry = (sum >> 32);
+                    height = sum;
                 }
             }
             if (mark) {

@@ -37,7 +37,7 @@ int __cdecl gm_LookupEntityRecordIn32SlotTable(int search_id)
 	int i;
 	i = 0;
 	base_cursor = (char*) (gm_SMALL_ENTITY_BASE + 4);
-	while ((int) base_cursor < (int) (gm_SMALL_ENTITY_BASE + 0x4384)) {
+	while ((int) base_cursor < (gm_SMALL_ENTITY_BASE + 0x4384)) {
 		if (*(unsigned short*) (base_cursor - 4) != 0xFFFF) {
 			if (*(int*) base_cursor == search_id) {
 				return i * 0x21C + gm_SMALL_ENTITY_BASE;

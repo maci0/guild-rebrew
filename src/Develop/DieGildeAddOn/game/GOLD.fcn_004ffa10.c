@@ -25,16 +25,16 @@ float __cdecl gm_CalcMarketPriceFactor(int season, int slot)
 	def = g_item_def_table + id * 0x40 + id;
 	store = gm_FindCityItemHolder(id);
 	if (store == 0 && season != *(unsigned char*) 0x6f1bc5) {
-		e = (char*) gm_FindKind47ByOwner(season);
+		e = gm_FindKind47ByOwner(season);
 		if (e != 0) {
-			store = (char*) gm_QueryEntities(*(int*) (e + 0x5d), 2, 0, 0x1db, 6);
+			store = gm_QueryEntities(*(int*) (e + 0x5d), 2, 0, 0x1db, 6);
 		}
 	}
 	stock = 0;
 	if (store != 0) {
-		e = (char*) gm_QueryEntities(*(int*) (store + 0x14), 1, 0, id);
+		e = gm_QueryEntities(*(int*) (store + 0x14), 1, 0, id);
 		if (e != 0) {
-			stock = (float) *(int*) (e + 0xe);
+			stock = *(int*) (e + 0xe);
 		}
 		x = *(float*) &gm_SEASON_TABLES[season][0x24 + slot * 0x80] /
 			*(float*) &gm_SEASON_TABLES[season][0x20 + slot * 0x80];
@@ -45,9 +45,9 @@ float __cdecl gm_CalcMarketPriceFactor(int season, int slot)
 			factor = 1.0f;
 		}
 		x *= factor;
-		ratio = (float) (x > 0.25 ? x : 0.25);
+		ratio = (x > 0.25 ? x : 0.25);
 		scale = ratio < 5.0 ? ratio : 5.0;
-		x = (eval_ObjektPreis2Credits(id, 100) * (stock = (float) scale) - last) * 0.4f +
+		x = (eval_ObjektPreis2Credits(id, 100) * (stock = scale) - last) * 0.4f +
 			*(float*) &gm_SEASON_TABLES[season][0x38 + slot * 0x80];
 		if (*(float*) &gm_SEASON_TABLES[season][0x38 + slot * 0x80] <= 0.0f) {
 			return eval_ObjektPreis2Credits(id, 100) < 512.0f ? 512.0f : eval_ObjektPreis2Credits(id, 100);
@@ -55,5 +55,5 @@ float __cdecl gm_CalcMarketPriceFactor(int season, int slot)
 	} else {
 		x = eval_ObjektPreis2Credits(id, 100);
 	}
-	return (float) x;
+	return x;
 }

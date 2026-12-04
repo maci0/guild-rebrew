@@ -112,9 +112,9 @@ int __cdecl gs_StartCourtTrial(Ent* ent, Ent* other, int count, int flag)
 		return 0x40;
 	}
 	if (ids[2] == 0xffff) {
-		ids[2] = (unsigned short) out;
+		ids[2] = out;
 	} else {
-		ids[3] = (unsigned short) out;
+		ids[3] = out;
 	}
 	msg.who[1] = ((Ent*)gm_EntitySlotTable)[out & 0xffff].handle;
 	if (!gm_FindFilteredEntity(ent, 0xc00, 4, ids, 0, 100.0f, &out)) {

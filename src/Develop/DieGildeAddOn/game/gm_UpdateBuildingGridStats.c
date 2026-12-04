@@ -43,7 +43,7 @@ void __cdecl gm_UpdateBuildingGridStats(void)
             && gm_PosToStatsGrid(*(char**) (e + 0x61) + 0x4c, &x, &y) != 0) {
             index = x * 8 + y; t = gm_CalculateGebaeudeValue(e, *(signed char*) (e + 0x5c));
             ((CellStat*)g_99ef84)[index].count++;
-            values[index] = (float) t;
+            values[index] = t;
         }
         e = gm_FindNextFilteredEntity();
     }
@@ -51,7 +51,7 @@ void __cdecl gm_UpdateBuildingGridStats(void)
         for (j = 0; j < 8; j++) {
             if (g_99ef84[i][j].count != 0) {
                 g_99ef84[i][j].value =
-                    (int) (values[i * 8 + j] / g_99ef84[i][j].count);
+                    (values[i * 8 + j] / g_99ef84[i][j].count);
             } else {
                 g_99ef84[i][j].value = 0;
             }

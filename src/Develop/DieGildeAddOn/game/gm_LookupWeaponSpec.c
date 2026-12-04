@@ -10,7 +10,7 @@ int __cdecl gm_LookupWeaponSpec(int value)
 
 	for (index = 0, cursor = (int) gm_WeaponSpecs; cursor < (int) gm_WeaponSpecs + 0x398; cursor += 0x5c, index++) {
 		if (*(int*) cursor == value) {
-			return (int) ((int) gm_WeaponSpecs + index * 92);
+			return ((int) gm_WeaponSpecs + index * 92);
 		}
 	}
 	return 0;

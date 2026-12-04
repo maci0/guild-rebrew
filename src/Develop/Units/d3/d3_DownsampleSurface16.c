@@ -78,7 +78,7 @@ void __cdecl d3_DownsampleSurface16(unsigned int* destination, unsigned int* sou
 				line += source[4];
 				y--;
 			}
-			output[column] = (unsigned short) ((blue / samples << bshift)
+			output[column] = ((blue / samples << bshift)
 				| (green / samples << gshift) | (red / samples << rshift));
 			first_column = end_column;
 		}
@@ -134,9 +134,9 @@ void __cdecl d3_DownsampleSurface24(unsigned int* destination, unsigned int* sou
                 line += source[4];
                 y--;
             }
-            output[3 * column] = (unsigned char) (red / samples);
-            output[3 * column + 1] = (unsigned char) (green / samples);
-            output[3 * column + 2] = (unsigned char) (blue / samples);
+            output[3 * column] = (red / samples);
+            output[3 * column + 1] = (green / samples);
+            output[3 * column + 2] = (blue / samples);
             first_column = end_column;
         }
         first_row = end_row;
@@ -224,7 +224,7 @@ void __cdecl d3_DownsampleSurface32(unsigned int* destination, unsigned int* sou
 				line += source[4];
 				y--;
 			}
-			output[column] = (unsigned int) ((blue / samples << bshift)
+			output[column] = ((blue / samples << bshift)
 				| (green / samples << gshift) | (red / samples << rshift));
 			first_column = end_column;
 		}

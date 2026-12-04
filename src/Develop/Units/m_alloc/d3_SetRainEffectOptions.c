@@ -71,7 +71,7 @@ void __cdecl d3_SetRainEffectOptions(Rain* r, int n, ...)
 			else {
 				if (va_arg(args, int) >= r->cap) {
 					k = *((int*)args - 1) + 100;
-					buf = (Drop*) m_alloc(k * sizeof(Drop), g_67756c);
+					buf = m_alloc(k * sizeof(Drop), g_67756c);
 					if (buf == 0) {
 						va_end(args);
 						return;

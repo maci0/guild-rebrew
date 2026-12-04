@@ -49,7 +49,7 @@ int __cdecl gs_RemoveStraftat(int key, int force)
 	cm_SubtractCrimeGrid(cm_CrimeRecords[idx].unk_21, cm_CrimeRecords[idx].kind);
 	for (i = 0; i < 2048; i++) {
 		if (key == cm_CrimeEvidenceLinks[i].key) {
-			if (gm_LocalPlayerSlot != 0xffff && cm_CrimeEvidenceLinks[i].owner == (*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id) && targetEntity != 0 && force == 0) {
+			if (gm_LocalPlayerSlot != 0xffff && cm_CrimeEvidenceLinks[i].owner == (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id) && targetEntity != 0 && force == 0) {
 				he_NotifyStraftatExpired(((Obj*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), targetEntity);
 			}
 			cm_CrimeEvidenceLinks[i].owner = -1;

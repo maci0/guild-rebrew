@@ -60,16 +60,16 @@ char* __cdecl shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a
 			for (j = 0; j < width; j++) {
 				if (*(unsigned short*) q != 0) {
 					if (j > maxx) {
-						maxx = (unsigned short) j;
+						maxx = j;
 					}
 					if (j < minx) {
-						minx = (unsigned short) j;
+						minx = j;
 					}
 					if (i > maxy) {
-						maxy = (unsigned short) i;
+						maxy = i;
 					}
 					if (i < miny) {
-						miny = (unsigned short) i;
+						miny = i;
 					}
 				}
 				q += 2;
@@ -88,13 +88,13 @@ char* __cdecl shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a
 		maxy = 0;
 	}
 	*(unsigned short*) (b + 4) = minx;
-	*(unsigned short*) (b + 6) = (unsigned short) (maxx + 1);
+	*(unsigned short*) (b + 6) = (maxx + 1);
 	*(unsigned short*) (b + 8) = miny;
-	*(unsigned short*) (b + 0xa) = (unsigned short) (maxy + 1);
+	*(unsigned short*) (b + 0xa) = (maxy + 1);
 	*(unsigned short*) (b + 0xe) = minx;
 	*(unsigned short*) (b + 0x10) = miny;
-	*(unsigned short*) (b + 0x12) = (unsigned short) (maxx + 1);
-	*(unsigned short*) (b + 0x14) = (unsigned short) (maxy + 1);
+	*(unsigned short*) (b + 0x12) = (maxx + 1);
+	*(unsigned short*) (b + 0x14) = (maxy + 1);
 	*(unsigned short*) (b + 0x16) = minx;
 	*(unsigned short*) (b + 0x18) = miny;
 	*(unsigned short*) (b + 0x1a) = maxx;
@@ -115,7 +115,7 @@ char* __cdecl shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a
 			block = b + bytes;
 			total = 0;
 			*(int*) b = bytes + 4;
-			offs[i] = (int) (block - b);
+			offs[i] = (block - b);
 			q = b + *(int*) b;
 			if (*(unsigned short*) (b + 6) != 0) {
 				rb = rowstride + a1;

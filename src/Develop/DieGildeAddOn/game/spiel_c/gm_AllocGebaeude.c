@@ -93,8 +93,8 @@ char* __cdecl gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	if (geb == 0) {
 		return 0;
 	}
-	type = (unsigned char) geb_type;
-	*geb = (char) geb_type;
+	type = geb_type;
+	*geb = geb_type;
 	rec = &prototypes[type];
 	{
 	char buf[0x100];
@@ -236,8 +236,8 @@ char* __cdecl gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		obj = gm_AllocObjekt(*(int*) (geb + 1), 0x1b5, 1);
 		if (obj != 0) {
 			obj[0x22] = 0;
-			obj[0x1c] = (char) -1;
-			obj[0x1d] = (char) -1;
+			obj[0x1c] = -1;
+			obj[0x1d] = -1;
 			*(int*) (obj + 0x1e) = -1;
 		}
 		break;

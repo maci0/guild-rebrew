@@ -44,8 +44,8 @@ void __cdecl d2_DrawSpriteGridSlot(char* obj, int x, int y)
         d2_DrawShapeFrame(x, y, obj, *(int*) 0x6ed9cc, *(unsigned char*) 0x6ed9d0);
     } else {
         selected = *(int*) 0x5feba8;
-        *(short*) (0xf8a52d + selected * 17) = (short) x;
-        *(short*) (0xf8a52f + selected * 17) = (short) y;
+        *(short*) (0xf8a52d + selected * 17) = x;
+        *(short*) (0xf8a52f + selected * 17) = y;
         d2_DrawAnimSlotFrame(selected, obj);
     }
     old_font = *(int*) 0x5fe718;

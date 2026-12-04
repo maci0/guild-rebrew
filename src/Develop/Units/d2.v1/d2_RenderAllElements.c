@@ -143,8 +143,8 @@ void __cdecl d2_RenderAllElements(int clearAll)
 			while (child) {
 				bx = 0;
 				by = 0;
-				if ((*(unsigned char*) (child + 0x0c) & 4) && !*(char*) (ent + 0x6e)) {
-					bank = (char*) d2_GetResourceData(*(int*) (child + 0x278));
+				if ((*(unsigned char*) (child + 0x0c) & 4) && !ent[0x6e]) {
+					bank = d2_GetResourceData(*(int*) (child + 0x278));
 					entry = (char*) d2_GetResourceBankEntry((int) bank, 4);
 					by = *(unsigned short*) (entry + 0x0a);
 					entry = (char*) d2_GetResourceBankEntry((int) bank, 6);
@@ -172,7 +172,7 @@ void __cdecl d2_RenderAllElements(int clearAll)
 			switch (*(int*) (ent + 0x18)) {
 			case 1:
 				if (*(int*) (ent + 0x1d4) != -1) {
-					font = (char*) d2_GetResourceData(*(int*) (ent + 0x1d4));
+					font = d2_GetResourceData(*(int*) (ent + 0x1d4));
 					d2_DrawShapeFrame(dx + *(int*) (ent + 0x1d8), dy + *(int*) (ent + 0x1dc),
 					                  surf, font, *(unsigned char*) 0x6ed98c);
 				}
@@ -190,7 +190,7 @@ void __cdecl d2_RenderAllElements(int clearAll)
 				}
 				v = *(int*) (ent + 0x70);
 				if (v != 0 && v != 1 && v != -1) {
-					d2_DrawOrMeasureSpriteFrame(dx, dy, (char*) surf, *(char**) (ent + 0x0c), 0, (char) v, *(int*) (ent + 0x2c) ? 1 : 0);
+					d2_DrawOrMeasureSpriteFrame(dx, dy, (char*) surf, *(char**) (ent + 0x0c), 0, v, *(int*) (ent + 0x2c) ? 1 : 0);
 				}
 				else {
 					if (!*(int*) (ent + 0x58))
@@ -209,7 +209,7 @@ void __cdecl d2_RenderAllElements(int clearAll)
 			case 5:
 			case 8:
 				if (*(int*) (ent + 0x1d4) != -1) {
-					font = (char*) d2_GetResourceData(*(int*) (ent + 0x1d4));
+					font = d2_GetResourceData(*(int*) (ent + 0x1d4));
 					d2_DrawShapeFrame(dx + *(int*) (ent + 0x1d8), dy + *(int*) (ent + 0x1dc),
 					                  surf, font, *(unsigned char*) 0x6ed98c);
 				}
@@ -221,20 +221,20 @@ void __cdecl d2_RenderAllElements(int clearAll)
 					*(int*) (ent + 0x2c) = 1;
 				v = *(int*) (ent + 0x70);
 				if (v != 0 && v != 1 && v != -1) {
-					d2_DrawOrMeasureSpriteFrame(dx, dy, (char*) surf, *(char**) (ent + 0x0c), (unsigned char) *(int*) (ent + 0x78), (char) v, *(int*) (ent + 0x2c) ? 1 : 0);
+					d2_DrawOrMeasureSpriteFrame(dx, dy, (char*) surf, *(char**) (ent + 0x0c), *(int*) (ent + 0x78), v, *(int*) (ent + 0x2c) ? 1 : 0);
 				}
 				else if (*(int*) (ent + 0x2c))
-					d2_DrawShapeFrameHighlighted(dx, dy, surf, *(char**) (ent + 0x0c), (unsigned char) *(int*) (ent + 0x78));
+					d2_DrawShapeFrameHighlighted(dx, dy, surf, *(char**) (ent + 0x0c), *(int*) (ent + 0x78));
 				else if (*(int*) (ent + 0x58))
 					d2_DrawShapeFrameDispatch(dx, dy, (void*) surf, *(void**) (ent + 0x0c), *(int*) (ent + 0x78));
 				else if (*(int*) (ent + 0x50)) {
 					if (*(float*) (ent + 0x1e4) == 0.0f)
 						shp_ShowShapeFromBankMode2(dx, dy, surf, *(void**) (ent + 0x0c), *(int*) (ent + 0x78));
 					else
-						d2_DrawShapeFrame(dx, dy, surf, *(char**) (ent + 0x0c), (unsigned char) *(int*) (ent + 0x78));
+						d2_DrawShapeFrame(dx, dy, surf, *(char**) (ent + 0x0c), *(int*) (ent + 0x78));
 				}
 				else
-					d2_DrawShapeFrame(dx, dy, surf, *(char**) (ent + 0x0c), (unsigned char) *(int*) (ent + 0x78));
+					d2_DrawShapeFrame(dx, dy, surf, *(char**) (ent + 0x0c), *(int*) (ent + 0x78));
 				if (*(float*) (ent + 0x1e4) != 0.0f) {
 					y2 = (int) ((1.0f - *(float*) (ent + 0x1e4)) * (float) *(short*) (ent + 0x16)) + dy;
 					if (bottom < y2)
@@ -253,7 +253,7 @@ void __cdecl d2_RenderAllElements(int clearAll)
 						                     *(short*) (ent + 0x16), surf, buf, 0x28);
 					}
 				}
-				if (*(char*) (ent + 0x7c)) {
+				if (ent[0x7c]) {
 					if (*(short*) (ent + 0x74))
 						d2_SetCurrentFont(*(short*) (ent + 0x74));
 					if (*(int*) (ent + 0x30))
@@ -281,7 +281,7 @@ void __cdecl d2_RenderAllElements(int clearAll)
 					d2_RenderWrappedText(t, v, *(short*) (ent + 0x14), *(short*) (ent + 0x16),
 					                     surf, ent + 0x7c, flags);
 				}
-				if (*(char*) (ent + 0xbc)) {
+				if (ent[0xbc]) {
 					if ((char*) g_00f8f080 + d2_CurrentElementId * 0x2ec == ent && !tp_d2_SelectedControl
 					    && !(*(int*) (ent + 0x1c0) & 0x40) && !*(int*) (ent + 0x3c)) {
 						*(int*) 0x6ed9bc = (int) ent;
@@ -356,8 +356,8 @@ void __cdecl d2_RenderAllElements(int clearAll)
 				fcn_00479cc0(0, 0, g_00fb9072, g_00fb9070, (char*) surf);
 				break;
 			case 0x47:
-				*(short*) (ent + 0x22) = (short) top;
-				*(short*) (ent + 0x24) = (short) bottom;
+				*(short*) (ent + 0x22) = top;
+				*(short*) (ent + 0x24) = bottom;
 				d2_DrawBitmapElement(*(int*) ent, surf);
 				d2_AddDirtyRect(dx, dy, *(short*) (ent + 0x14), *(short*) (ent + 0x16));
 				break;
@@ -462,7 +462,7 @@ done_loop:
 			child = *(char**) &((D2_CONTROL_TL*) ent)->parent;
 			if (child) {
 				do {
-					e2 = (char*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[*(int*) (child + 0x27c)]);
+					e2 = ((char*) &((D2_CONTROL_TL*) d2_Controls)[*(int*) (child + 0x27c)]);
 					if (left < (*(D2_CONTROL_TL*) e2).clip_left)
 						left = (*(D2_CONTROL_TL*) e2).clip_left;
 					if ((*(D2_CONTROL_TL*) e2).clip_right < right)
@@ -484,12 +484,12 @@ done_loop:
 			switch (((D2_CONTROL_TL*) ent)->kind) {
 			case 1:
 				if (((D2_CONTROL_TL*) ent)->value_1e4 != -1) {
-					font = (char*) d2_GetResourceData(((D2_CONTROL_TL*) ent)->value_1e4);
+					font = d2_GetResourceData(((D2_CONTROL_TL*) ent)->value_1e4);
 					d2_DrawSpriteFromSet(((D2_CONTROL_TL*) ent)->value_1e8 + dx, ((D2_CONTROL_TL*) ent)->value_1ec + dy,
 					             d2_ScreenSurface, font, d2_ResourceOffset);
 				}
 				if (((D2_CONTROL_TL*) ent)->flags_1d0 & 2) {
-					if ((char*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId]) == ent || !((D2_CONTROL_TL*) ent)->value_038) {
+					if (((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId]) == ent || !((D2_CONTROL_TL*) ent)->value_038) {
 						if (!((D2_CONTROL_TL*) ent)->disabled) {
 							if (((D2_CONTROL_TL*) ent)->flags_1d0 & 1)
 								((D2_CONTROL_TL*) ent)->value_03c = 1;
@@ -525,11 +525,11 @@ done_loop:
 			case 5:
 			case 8:
 				if (((D2_CONTROL_TL*) ent)->value_1e4 != -1) {
-					font = (char*) d2_GetResourceData(((D2_CONTROL_TL*) ent)->value_1e4);
+					font = d2_GetResourceData(((D2_CONTROL_TL*) ent)->value_1e4);
 					d2_DrawSpriteFromSet(((D2_CONTROL_TL*) ent)->value_1e8 + dx, ((D2_CONTROL_TL*) ent)->value_1ec + dy,
 					             d2_ScreenSurface, font, d2_ResourceOffset);
 				}
-				if ((char*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId]) != ent && ((D2_CONTROL_TL*) ent)->value_038) {
+				if (((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId]) != ent && ((D2_CONTROL_TL*) ent)->value_038) {
 					if (((D2_CONTROL_TL*) ent)->flags_1d0 & 1)
 						((D2_CONTROL_TL*) ent)->value_03c = 0;
 				}
@@ -565,7 +565,7 @@ label_46a7ab:
 					if (d2_CurrentElementId != ((D2_CONTROL_TL*) ent)->value_000) {
 						f = ((D2_CONTROL_TL*) ent)->value_1f4.real;
 						if (f > g_6629c8)
-							f = (float) g_6629c8;
+							f = g_6629c8;
 						sprintf(u.buf, (char*) 0x67d43c, (int) (f * 100.0));
 						d2_SelectFont(d2_DefaultFont + 1);
 						d2_DrawWordWrappedText(dx, dy + ((D2_CONTROL_TL*) ent)->height - 0xf,
@@ -573,7 +573,7 @@ label_46a7ab:
 						             ((D2_CONTROL_TL*) ent)->height, d2_ScreenSurface, u.buf, 0x28);
 					}
 				}
-				if (*(char*) (ent + 0x8c)) {
+				if (ent[0x8c]) {
 					if (((D2_CONTROL_TL*) ent)->font)
 						d2_SelectFont(((D2_CONTROL_TL*) ent)->font);
 					if (*(int*) &((D2_CONTROL_TL*) ent)->parent)
@@ -601,8 +601,8 @@ label_46a7ab:
 					d2_DrawWordWrappedText(t, v, ((D2_CONTROL_TL*) ent)->width, ((D2_CONTROL_TL*) ent)->height,
 					             d2_ScreenSurface, ent + 0x8c, flags);
 				}
-				if (*(char*) (ent + 0xcc)) {
-					if ((char*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId]) == ent && !tp_d2_SelectedControl
+				if (ent[0xcc]) {
+					if (((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId]) == ent && !tp_d2_SelectedControl
 					    && !(((D2_CONTROL_TL*) ent)->flags_1d0 & 0x40) && !((D2_CONTROL_TL*) ent)->disabled) {
 						g_7725a4 = (int) ent;
 						g_7725a0 = *(int*) &((D2_CONTROL_TL*) ent)->parent;
@@ -626,7 +626,7 @@ label_46a7ab:
 				if (((D2_CONTROL_TL*) ent)->value_078)
 					break;
 				if (((D2_CONTROL_TL*) ent)->flags_1d0 & 2) {
-					if ((char*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId]) == ent || ((D2_CONTROL_TL*) ent)->value_038) {
+					if (((char*) &((D2_CONTROL_TL*) d2_Controls)[d2_CurrentElementId]) == ent || ((D2_CONTROL_TL*) ent)->value_038) {
 						if (((D2_CONTROL_TL*) ent)->flags_1d0 & 1)
 							((D2_CONTROL_TL*) ent)->value_03c = 1;
 					}

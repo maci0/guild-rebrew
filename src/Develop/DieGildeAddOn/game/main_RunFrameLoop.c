@@ -223,12 +223,12 @@ int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
 			io_ClearInputState();
 		}
 		if (gm_LocalPlayerSlot != 0xffff) {
-			if ((gm_EntitySlotTable[(unsigned short) gm_LocalPlayerSlot * 540 + 2] == 6 ||
-				gm_EntitySlotTable[(unsigned short) gm_LocalPlayerSlot * 540 + 2] == 7) &&
-				gm_EntitySlotTable[(unsigned short) gm_LocalPlayerSlot * 540 + 8] == 0 &&
+			if ((gm_EntitySlotTable[gm_LocalPlayerSlot * 540 + 2] == 6 ||
+				gm_EntitySlotTable[gm_LocalPlayerSlot * 540 + 2] == 7) &&
+				gm_EntitySlotTable[gm_LocalPlayerSlot * 540 + 8] == 0 &&
 				g_774650 > g_774658) {
 				p = (char *) cut_FindCutsceneById(
-					*(int *) (gm_EntitySlotTable + (unsigned short) gm_LocalPlayerSlot * 540 + 0x20c));
+					*(int *) (gm_EntitySlotTable + gm_LocalPlayerSlot * 540 + 0x20c));
 				if (p != 0 && p[8] == 8 && !(flags & 0x10000)) {
 					d2_DialogCloseRequested = g_774650 - g_774658;
 					d2_ShowStatusBanner(g_14a5544);
@@ -504,7 +504,7 @@ int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
 		if (gm_InWorldHud != 0) {
 			main_ProcessGameHotkeys();
 		}
-		if (gm_LocalPlayerSlot != 0xffff && (unsigned char) gm_EntitySlotTable[(unsigned short) gm_LocalPlayerSlot * 540 + 8] > 0) {
+		if (gm_LocalPlayerSlot != 0xffff && (unsigned char) gm_EntitySlotTable[gm_LocalPlayerSlot * 540 + 8] > 0) {
 			if (d2_DialogButtonAction != -1) {
 				i = d2_CurrentElementId;
 				if (i == g_6a25a0) {
@@ -520,7 +520,7 @@ int __cdecl main_RunFrameLoop(int a0, unsigned int flags)
 				} else if (i == g_6a2580) {
 					d2_RunStadtStatistikDialog();
 				} else if (i == g_6a2578) {
-					d2_RunStammbaumDialog(*(int *) (gm_EntitySlotTable + (unsigned short) gm_LocalPlayerSlot * 540 + 4),
+					d2_RunStammbaumDialog(*(int *) (gm_EntitySlotTable + gm_LocalPlayerSlot * 540 + 4),
 						0x11, 0, 0x657c7);
 				}
 			}

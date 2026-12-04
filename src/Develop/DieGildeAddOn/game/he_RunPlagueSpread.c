@@ -74,7 +74,7 @@ void __cdecl he_RunPlagueSpread(Order_551f90* o)
 	Player_551f90* p;
 	int i;
 
-	o->stamp = (*(pos14_7f4c00*)&gm_GameTime);
+	o->stamp = (*&gm_GameTime);
 	n = 0x100;
 	i = gm_RandomMod(0x100);
 	do {
@@ -112,7 +112,7 @@ void __cdecl he_RunPlagueSpread(Order_551f90* o)
 			*(int*) (m + 0xc) = -1;
 			m[4] = 0x78;
 			m[0x36] = 9;
-			*(pos14_7f4c00*) (m + 0x28) = (*(pos14_7f4c00*)&gm_GameTime);
+			*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
 			for (i = 0; i < 0x300; i++) {
 				if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 6 || ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 7) {
 					*(int*) (m + 8) = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id;

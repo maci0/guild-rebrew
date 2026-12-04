@@ -18,7 +18,7 @@ int __cdecl gm_HandleDuelChallengeCommand(void* entity, void* params)
 				gm_RunDuelChallengeAction(entity, params);
 				return 2;
 			}
-			if (mode == 1 && *(char*) ((char*) entity + 2) == 6) {
+			if (mode == 1 && *((char*) entity + 2) == 6) {
 				io_FormatTextBuffer((char*) params + 0x14, (int) "%s", 0x1d65);
 			}
 			return 2;

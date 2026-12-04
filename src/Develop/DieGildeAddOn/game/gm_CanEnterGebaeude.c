@@ -53,7 +53,7 @@ int __cdecl gm_CanEnterGebaeude(unsigned char* p)
 				if ((r & 1) == 0) {
 					return 0;
 				}
-				if (gm_IsGebaeudeOpen(p, (int*) &a, &b) == 0) {
+				if (gm_IsGebaeudeOpen(p, &a, &b) == 0) {
 					strcpy(title, g_14ad474);
 					x = a;
 					if (((*(int*)&gm_GameTimeHour) & 0xffff) < x) {

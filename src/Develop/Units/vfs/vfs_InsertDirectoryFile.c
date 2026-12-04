@@ -89,7 +89,7 @@ void __cdecl vfs_InsertDirectoryFile(char* name, VFS_DIR* dir, VFS_DIR* source, 
 				for (i = 0; i < dir->count; i++) {
 					len += strlen(dir->files[i].name) + 1;
 				}
-				mem = (VFS_FILE*) m_alloc(len + (dir->count + 1) * sizeof(VFS_FILE), "vfs:AddFile(sorted, insert)");
+				mem = m_alloc(len + (dir->count + 1) * sizeof(VFS_FILE), "vfs:AddFile(sorted, insert)");
 				dst = (char*) mem;
 				names = (char*) (mem + dir->count + 1);
 				for (i = 0; i < dir->count; i++) {
@@ -109,7 +109,7 @@ void __cdecl vfs_InsertDirectoryFile(char* name, VFS_DIR* dir, VFS_DIR* source, 
 				f = (VFS_FILE*) ((char*) mem + off);
 			} else {
 				dir->count = 0;
-				dir->files = (VFS_FILE*) m_alloc(strlen(name) + 1 + sizeof(VFS_FILE), "vfs:AddFile(sorted, first)");
+				dir->files = m_alloc(strlen(name) + 1 + sizeof(VFS_FILE), "vfs:AddFile(sorted, first)");
 				names = (char*) (dir->files + 1);
 				f = dir->files;
 			}

@@ -86,7 +86,7 @@ void __cdecl he_RunPredigt(int action)
 		unsigned int v10;
 		if (v3 && *(char*) (v3 + 0x22)) {
 			v8 = 0;
-			v9 = (char) 0xff;
+			v9 = 0xff;
 			v10 = 0xffffffff;
 			pair.who = 0;
 			v4 = gm_LookupEntityRecordById(*(int*) (v3 + 0x1e));
@@ -122,7 +122,7 @@ void __cdecl he_RunPredigt(int action)
 	}
 	case 1:
 		gm_AddTime(v2 + 0x52,
-		              (int) ((gm_RandomMod(2) & 0xffff) + 1), 0, 0);
+		              ((gm_RandomMod(2) & 0xffff) + 1), 0, 0);
 		*(int*) (v2 + 0x84) = cm_SendSetHE(2, v2);
 		break;
 	case 0:

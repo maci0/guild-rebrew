@@ -78,14 +78,14 @@ RENDER_QUAD* __cdecl d2_QueueTexturedQuad(int x, int y, int w, int h, int tex, R
 		return 0;
 	}
 	if (x < d2_ClipLeft) {
-		fu = (float) (d2_ClipLeft - x);
+		fu = (d2_ClipLeft - x);
 		x = d2_ClipLeft;
-		cw = (int) (w - fu);
+		cw = (w - fu);
 	}
 	if (y < g_7725fc) {
-		fv = (float) (g_7725fc - y);
+		fv = (g_7725fc - y);
 		y = g_7725fc;
-		ch = (int) (h - fv);
+		ch = (h - fv);
 	}
 	if (cw + x > d2_ClipRight) {
 		cw = d2_ClipRight - x;

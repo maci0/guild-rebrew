@@ -76,9 +76,9 @@ char __cdecl d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS pro
 
 	g_6b85a4 = 0;
 	if (stream != 0) {
-		s = (char*) stream;
+		s = stream;
 	} else {
-		s = (char*) vfs_Tfopen(filename, "rb", vfs_RootDir);
+		s = vfs_Tfopen(filename, "rb", vfs_RootDir);
 	}
 	if (s == 0) {
 		return 0;
@@ -129,7 +129,7 @@ char __cdecl d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS pro
 			*(int*)&((D3_SCENE_SLOT*)g_1041d80)[index].b.z = 0;
 		}
 		if (version >= 0x3a6c00a2) {
-			rows = d3_GetSceneVersionSlotCount((unsigned) version);
+			rows = d3_GetSceneVersionSlotCount(version);
 			index = 0;
 			if (rows > 0) {
 				do {
@@ -168,7 +168,7 @@ char __cdecl d3_LoadScene(const char* filename, void* stream, SCENE_PROGRESS pro
 		index = 0;
 		if (count > 0) {
 			do {
-				rd_object(s, 0, (unsigned) version, 0);
+				rd_object(s, 0, version, 0);
 				if (progress != 0) {
 					progress(0, index, count);
 				}

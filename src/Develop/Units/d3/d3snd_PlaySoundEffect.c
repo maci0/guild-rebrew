@@ -21,7 +21,7 @@ int __cdecl d3snd_PlaySoundEffect(int a, int b, int c, int d)
 	h = d3snd_PrepareVoiceSample(a, b, c, d);
 	if (h != 0) {
 		sb_StartVoice(h, 0, 0);
-		sb_SetVoiceVolume(h, (int) (g_681750 * g_664e80));
+		sb_SetVoiceVolume(h, (g_681750 * g_664e80));
 	}
 	return h;
 }

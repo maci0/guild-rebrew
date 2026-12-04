@@ -60,21 +60,21 @@ int __cdecl d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, 
 	int hit;
 	int t;
 
-	map = (GOLDTL_TileMap*) obj;
-	lo_out = (float*) a;
-	hi_out = (float*) b;
-	p1 = (float*) c;
-	p2 = (float*) d;
-	p3 = (float*) e;
+	map = obj;
+	lo_out = a;
+	hi_out = b;
+	p1 = c;
+	p2 = d;
+	p3 = e;
 
 	sx = flt_1_0 / map->cell_x;
-	ax = (int) ((p1[0] - map->base_x) * sx);
+	ax = ((p1[0] - map->base_x) * sx);
 	sy = flt_1_0 / map->cell_z;
-	ay = (int) ((p1[2] - map->base_z) * sy);
-	bx = (int) ((p2[0] - map->base_x) * sx);
-	by = (int) ((p2[2] - map->base_z) * sy);
-	cx = (int) ((p3[0] - map->base_x) * sx);
-	cy = (int) ((p3[2] - map->base_z) * sy);
+	ay = ((p1[2] - map->base_z) * sy);
+	bx = ((p2[0] - map->base_x) * sx);
+	by = ((p2[2] - map->base_z) * sy);
+	cx = ((p3[0] - map->base_x) * sx);
+	cy = ((p3[2] - map->base_z) * sy);
 
 	/* order the three points by row, carrying their column along */
 	if (ay > by) {
@@ -116,40 +116,40 @@ int __cdecl d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, 
 	if (ay == by) {
 		if (ay == cy) {
 			/* one row: a single span from the leftmost to the rightmost x */
-			left = (float) ((ax < bx ? ax : bx) < cx ? (ax < bx ? ax : bx) : cx);
-			right = (float) ((ax > bx ? ax : bx) > cx ? (ax > bx ? ax : bx) : cx);
-			hit = d3_ScanMapRowMinMax(map, (int*) &d, (int*) &e, (int) left, (int) right, ay);
+			left = ((ax < bx ? ax : bx) < cx ? (ax < bx ? ax : bx) : cx);
+			right = ((ax > bx ? ax : bx) > cx ? (ax > bx ? ax : bx) : cx);
+			hit = d3_ScanMapRowMinMax(map, (int*) &d, (int*) &e, left, right, ay);
 		} else {
 			/* flat top: advance each edge toward the bottom vertex */
-			left = (float) ax;
-			right = (float) bx;
-			hit = d3_ScanMapRowMinMax(map, (int*) &d, (int*) &e, (int) left, (int) right, ay);
-			slope_a = (float) ((double) (cx - ax) / (double) (cy - ay));
-			slope_b = (float) ((double) (cx - bx) / (double) (cy - by));
+			left = ax;
+			right = bx;
+			hit = d3_ScanMapRowMinMax(map, (int*) &d, (int*) &e, left, right, ay);
+			slope_a = ((double) (cx - ax) / (double) (cy - ay));
+			slope_b = ((double) (cx - bx) / (double) (cy - by));
 			left += slope_a;
 			right += slope_b;
 			for (y = ay + 1; y <= cy; y++) {
-				hit &= d3_ScanMapRowMinMax(map, (int*) &d, (int*) &e, (int) left, (int) right, y);
+				hit &= d3_ScanMapRowMinMax(map, (int*) &d, (int*) &e, left, right, y);
 				left += slope_a;
 				right += slope_b;
 			}
 		}
 	} else {
 		/* general triangle: the top row collapses to the apex */
-		left = (float) ax;
-		slope_a = (float) ((double) (cx - ax) / (double) (cy - ay));
+		left = ax;
+		slope_a = ((double) (cx - ax) / (double) (cy - ay));
 		right = left;
-		slope_b = (float) ((double) (bx - ax) / (double) (by - ay));
+		slope_b = ((double) (bx - ax) / (double) (by - ay));
 		hit = 1;
 		for (y = ay; y <= by; y++) {
-			hit &= d3_ScanMapRowMinMax(map, (int*) &d, (int*) &e, (int) left, (int) right, y);
+			hit &= d3_ScanMapRowMinMax(map, (int*) &d, (int*) &e, left, right, y);
 			left += slope_a;
 			right += slope_b;
 		}
-		slope_b = (float) ((double) (cx - bx) / (double) (cy - by));
+		slope_b = ((double) (cx - bx) / (double) (cy - by));
 		right = (float) bx - slope_b;
 		for (; y <= cy; y++) {
-			hit &= d3_ScanMapRowMinMax(map, (int*) &d, (int*) &e, (int) left, (int) right, y);
+			hit &= d3_ScanMapRowMinMax(map, (int*) &d, (int*) &e, left, right, y);
 			left += slope_a;
 			right += slope_b;
 		}

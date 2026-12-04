@@ -43,11 +43,11 @@ int __cdecl gm_AssignBuildingResidents(void* building, int count)
 		gm_NextEntityId = gm_NextEntityId + 1;
 		*(int*) (hit + 4) = *(int*) *(char**) (hit + 0x10);
 		*(unsigned short*) (hit + 8) = 0x7fff;
-		*(unsigned short*) (hit + 0xa) = (unsigned short) (gm_GameTime + 5);
+		*(unsigned short*) (hit + 0xa) = (gm_GameTime + 5);
 		*(unsigned char*) (hit + 0xc) = 0xff;
 		for (j = 0; j < 5; j++) {
-			*((char*) *(char**) (hit + 0x10) + j + 0x24) =
-			    (char) ((float) (gm_RandomMod(8) & 0xffff) * 21.0f
+			*(*(char**) (hit + 0x10) + j + 0x24) =
+			    ((float) (gm_RandomMod(8) & 0xffff) * 21.0f
 				+ 42.0f);
 		}
 		*(int*) (*(char**) (hit + 0x10) + 0x2c) = (gm_RandomMod(9) & 0xffff) + 1;

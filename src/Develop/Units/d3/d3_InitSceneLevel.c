@@ -90,7 +90,7 @@ char __cdecl d3_InitSceneLevel(Level* lv)
 	d3_SetObjectRotation(e, &lv->rot);
 	e->level = lv;
 	e->flags |= 3;
-	e->next = &(*(char*)d3_SceneObjectSentinel);
+	e->next = &(*d3_SceneObjectSentinel);
 	e->prev = &g_1043060;
 	lv->amb.x = 200.0f;
 	lv->amb.y = 200.0f;
@@ -98,8 +98,8 @@ char __cdecl d3_InitSceneLevel(Level* lv)
 	lv->e88 = e;
 	lv->e84 = e;
 	lv->e80 = e;
-	lv->xa4 = &(*(char*)g_1040640);
-	lv->xa8 = &(*(char*)g_1040960);
+	lv->xa4 = &(*g_1040640);
+	lv->xa8 = &(*g_1040960);
 	lv->x3d8 = 0;
 	lv->xac = 0;
 	lv->xb8 = 0;

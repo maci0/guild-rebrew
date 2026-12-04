@@ -10,7 +10,7 @@ int __cdecl msx_SetSamplePan(int sampleHandle, int pan)
 {
 	int r = 0;
 
-	if (*(int*) &msx_Initialized != 0) {
+	if (*&msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
 			AIL_set_sample_pan(sampleHandle, pan);
 		} else {

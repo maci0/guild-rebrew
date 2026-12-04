@@ -110,10 +110,10 @@ void __cdecl he_RunTransport(char *e)
 		}
 		*(int *)(e + 0x84) = -1;
 	}
-	p44 = (char *)gm_StartFilteredEntitySearch(1, 0, 0x44);
-	p45 = (char *)gm_StartFilteredEntitySearch(1, 0, 0x45);
-	q = (char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(e + 0xb0));
-	pB4 = (char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(e + 0xb4));
+	p44 = gm_StartFilteredEntitySearch(1, 0, 0x44);
+	p45 = gm_StartFilteredEntitySearch(1, 0, 0x45);
+	q = gm_StartFilteredEntitySearch(1, 1, *(int *)(e + 0xb0));
+	pB4 = gm_StartFilteredEntitySearch(1, 1, *(int *)(e + 0xb4));
 	if (p44 == 0 || q == 0 || pB4 == 0 || p45 == 0) {
 		*(int *)(e + 0x70) = -1;
 	}
@@ -166,15 +166,15 @@ void __cdecl he_RunTransport(char *e)
 		gm_AddTime(r, 0, 5, 0);
 		if (*(int *)(e + 0xd4) == 5) {
 			gm_ResolveEntityById(0, &q, 0, *(int *)(e + 0xac));
-			if ((unsigned short)gm_RandomMod(0x1e) > *(unsigned char *)(q + 0x12)) {
+			if (gm_RandomMod(0x1e) > *(unsigned char *)(q + 0x12)) {
 				io_FormatTextBuffer(buf, 0x1c46, *(unsigned short *)q * 2 + 0x9a8);
-				he_PostEntityMessage(TRANSPORT_ENTITY_SLOTS[(unsigned short)*(unsigned short *)(e + 8)].id, -1, buf, 0, 0x5ec, 0);
+				he_PostEntityMessage(TRANSPORT_ENTITY_SLOTS[*(unsigned short *)(e + 8)].id, -1, buf, 0, 0x5ec, 0);
 				cm_SendKillTransporter(*(int *)(q + 2));
 				*(int *)(e + 0x84) = cm_SendSetHE(-1, e);
 				return;
 			}
 		}
-		if (*(char *)(e + 0xf1)) {
+		if (e[0xf1]) {
 			return;
 		}
 		if (*(int *)(e + 0xd4) < 5) {
@@ -193,18 +193,18 @@ void __cdecl he_RunTransport(char *e)
 				f = f - TRANSPORT_RAIN_PENALTY;
 			}
 		}
-		n = (unsigned short)gm_RandomMod(0x69);
+		n = gm_RandomMod(0x69);
 		if (n > (f * 0.01) * *(unsigned char *)(q + 0x12)) {
-			if ((TRANSPORT_ENTITY_SLOTS[(unsigned short)*(unsigned short *)(e + 8)].kind == 6 || TRANSPORT_ENTITY_SLOTS[(unsigned short)*(unsigned short *)(e + 8)].kind == 7) &&
+			if ((TRANSPORT_ENTITY_SLOTS[*(unsigned short *)(e + 8)].kind == 6 || TRANSPORT_ENTITY_SLOTS[*(unsigned short *)(e + 8)].kind == 7) &&
 				(*(unsigned char *)(q + 0x20) & 1) == 0) {
 				io_FormatTextBuffer(buf, 0x1c45);
-				he_PostEntityMessage(TRANSPORT_ENTITY_SLOTS[(unsigned short)*(unsigned short *)(e + 8)].id, -1, buf, 0, 0x608, 0);
+				he_PostEntityMessage(TRANSPORT_ENTITY_SLOTS[*(unsigned short *)(e + 8)].id, -1, buf, 0, 0x608, 0);
 			}
 			gm_ChangeObjektZustand(*(char **)(q + 2), -0xa);
-			*(char *)(e + 0xf1) = 2;
+			e[0xf1] = 2;
 			return;
 		}
-		*(char *)(e + 0xf1) = 1;
+		e[0xf1] = 1;
 		return;
 	case 2:
 		if ((*(unsigned char *)(e + 0x78) == 0) & 2) {
@@ -216,7 +216,7 @@ void __cdecl he_RunTransport(char *e)
 			gm_StartFilteredEntitySearch(1, 1, *(int *)(e + 0xb4));
 			stamp = TRANSPORT_GAME_TIME;
 			gm_AddTime((char *)&stamp, 0, 0, 1);
-			r = (char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(e + 0xb4));
+			r = gm_StartFilteredEntitySearch(1, 1, *(int *)(e + 0xb4));
 			v = *(int *)(r + 1);
 			cm_RequestSysMessage(4, &v);
 			if (TRANSPORT_VISITED_BUILDING == r || TRANSPORT_INTERIOR_BUILDING == r) {
@@ -230,7 +230,7 @@ void __cdecl he_RunTransport(char *e)
 		if ((*(unsigned char *)(e + 0x78) & 2) == 0) {
 			break;
 		}
-		if (*(char *)(e + 0xf2) != 0) {
+		if (e[0xf2] != 0) {
 			*(int *)(e + 0x84) = cm_SendSetHE(4, e);
 			return;
 		}
@@ -239,7 +239,7 @@ void __cdecl he_RunTransport(char *e)
 		if ((*(unsigned char *)(e + 0x78) & 2) == 0) {
 			break;
 		}
-		r = (char *)gm_StartFilteredEntitySearch(1, 1, *(int *)(e + 0xb4));
+		r = gm_StartFilteredEntitySearch(1, 1, *(int *)(e + 0xb4));
 		c = TRANSPORT_ACTIVE_TOWN;
 		if (*r == 'G') {
 			c = *(unsigned char *)(r + 0x65);
@@ -251,7 +251,7 @@ void __cdecl he_RunTransport(char *e)
 		if ((*(unsigned char *)(e + 0x78) & 2) == 0) {
 			break;
 		}
-		r = (char *)gm_GetChainNodeAtIndex(*(int *)(pB0 + 0x29), *(int *)(pB0 + 0x2d));
+		r = gm_GetChainNodeAtIndex(*(int *)(pB0 + 0x29), *(int *)(pB0 + 0x2d));
 		if (r == 0) {
 			goto ret_minus1;
 		}
@@ -287,12 +287,12 @@ void __cdecl he_RunTransport(char *e)
 		*(int *)(e + 0x84) = cm_SendSetHE(1, e);
 		return;
 	case -1:
-		r = (char *)gm_QueryEntities(0, 2, 7, 1, *(int *)(e + 0xac));
+		r = gm_QueryEntities(0, 2, 7, 1, *(int *)(e + 0xac));
 		if ((*(unsigned char *)(e + 0x78) & 2) != 0) {
 			if (r == 0) {
 				goto ret190;
 			}
-			if ((unsigned short)gm_RandomMod(100) > 0x4b) {
+			if (gm_RandomMod(100) > 0x4b) {
 				gm_ChangeObjektZustand(*(char **)(r + 2), -2);
 			}
 			if (*(int *)(e + 0xe8) != -1) {

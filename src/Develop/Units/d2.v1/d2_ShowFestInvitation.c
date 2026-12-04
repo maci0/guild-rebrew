@@ -119,7 +119,7 @@ void __cdecl d2_ShowFestInvitation(int a0,int a1)
   }
   v8 = gm_QueryEntities(*(unsigned int *)(v10 + 0x5d),1,0,0x18);
   v10 = a1;
-  v37 = (unsigned int)(v8 != 0);
+  v37 = (v8 != 0);
   if (v12) { 
     timer = *(pos14_7f4c00*) (v12 + 0x52);
     v14 = (unsigned int*) (a1 + 0x1c);
@@ -130,8 +130,8 @@ void __cdecl d2_ShowFestInvitation(int a0,int a1)
       v12 += 1;
       v14 = &v14[1];
     } while (v12 < 4);
-    v29 = (unsigned int)*(unsigned char *)(v10 + 0x2c);
-    v30 = (unsigned int)*(unsigned char *)(v10 + 0x2d);
+    v29 = *(unsigned char *)(v10 + 0x2c);
+    v30 = *(unsigned char *)(v10 + 0x2d);
 label_5c221e:
     v5 = v30;
     v13 = v29;

@@ -57,7 +57,7 @@ char __cdecl io_TranslateKeyCode(int shift, int ctrl, int alt, char key)
 	}
 	for (i = 0; i < 0x100; i++) {
 		if (g_14cf300[i] == k) {
-			return (char) i;
+			return i;
 		}
 	}
 	return 0;

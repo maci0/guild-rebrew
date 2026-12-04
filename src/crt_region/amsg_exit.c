@@ -66,7 +66,7 @@ static unsigned int __cdecl fcn_1001bdd0(const char* str)
 
     while (*eos != 0)
         eos++;
-    return (unsigned int)(eos - str);
+    return (eos - str);
 }
 
 static char* __cdecl fcn_1001f8d0(char* dst, const char* src)
@@ -148,8 +148,8 @@ char* __cdecl fcn_1001f8e0(char* dst, const char* src)
 
 void* __cdecl fcn_1001ae20(void* dst, const void* src, unsigned int n)
 {
-    char* d = (char*)dst;
-    const char* s = (const char*)src;
+    char* d = dst;
+    const char* s = src;
     unsigned int m = n;
     unsigned int keep = n;
     char byte;

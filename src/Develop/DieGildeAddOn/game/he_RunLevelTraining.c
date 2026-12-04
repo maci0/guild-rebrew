@@ -74,21 +74,21 @@ void __cdecl he_RunLevelTraining(char* t)
 		cm_RequestSetEntityLevel(e->entity_id, *(unsigned char*) (t + 0xb0));
 		p = gm_LookupEntityRecordById(*(int*) (t + 0xac));
 		if (p == 0) {
-			*(pos14_7f4c00*) (t + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
+			*(pos14_7f4c00*) (t + 0x52) = (*&gm_GameTime);
 			cm_SendSetHE(-1, t);
 			return;
 		}
 		io_FormatTextBuffer(buf, 0x1a9c, e->entity_index, (e->gender ? 0x18f : 0x130) + *(unsigned char*) (t + 0xb0));
 		h = *(int*) (p + 4);
 		he_PostEntityMessage(h, h, buf, 0, 0x5f4, 0);
-		*(pos14_7f4c00*) (t + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
+		*(pos14_7f4c00*) (t + 0x52) = (*&gm_GameTime);
 		cm_SendSetHE(-1, t);
 		return;
 	case 0:
 		e = ((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (t + 8)]);
 		p = gm_LookupEntityRecordById(*(int*) (t + 0xac));
 		if (p == 0) {
-			*(pos14_7f4c00*) (t + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
+			*(pos14_7f4c00*) (t + 0x52) = (*&gm_GameTime);
 			cm_SendSetHE(-1, t);
 			return;
 		}

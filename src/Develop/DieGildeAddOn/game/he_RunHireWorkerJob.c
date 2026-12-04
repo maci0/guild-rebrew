@@ -62,7 +62,7 @@ void __cdecl he_RunHireWorkerJob(char* ctx)
 			break;
 		}
 		ver = *(unsigned char*) rec;
-		ver = (int) gm_GetHireWage((unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (rec + 0x27)]),
+		ver = gm_GetHireWage((unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (rec + 0x27)]),
 		    ver, -1, 1);
 		if (ver > gm_AccumulateTyped2((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (rec + 0x27)])) {
 			io_FormatTextBuffer(text, 0x1a40, rec);
@@ -132,7 +132,7 @@ void __cdecl he_RunHireWorkerJob(char* ctx)
 			if (obj == 0 || *(int*) (ctx + 0xb0 + i * 4) <= 0) {
 				continue;
 			}
-			ver = (int) gm_GetHireWage((unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)
+			ver = gm_GetHireWage((unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)
 			    [*(unsigned short*) (rec + 0x27)]), *(unsigned char*) rec, -1, 1);
 			*(int*) (ctx + 0xb0 + i * 4) = *(int*) (ctx + 0xb0 + i * 4) - 1;
 			bank = *(unsigned short*) (ctx + 8);
@@ -152,7 +152,7 @@ void __cdecl he_RunHireWorkerJob(char* ctx)
 			}
 			cm_RequestTransferCurrencyNoKill(*(int*) (obj + 2),
 			    ((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ctx + 8)].entity_id, gm_ActiveTownIndex, ver);
-			h = gm_GetEntityTableEntry((char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ctx + 8)]));
+			h = gm_GetEntityTableEntry(((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ctx + 8)]));
 			if (h != 0) {
 				*(int*) (h + 0x4c) = *(int*) (h + 0x4c) + ver;
 			}

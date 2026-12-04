@@ -49,7 +49,7 @@ void __cdecl he_StartHandelsrouteTrade(char* c)
 	*(int*) (buf + 0x58) = *(int*) (c + 0xac);
 	*(int*) (buf + 0xa0) = *(int*) (c + 4);
 	if (gm_FindRecordById(*(int*) (c + 0xac))) {
-		if (*(char*) (c + 0xf1)) {
+		if (c[0xf1]) {
 			gm_AddTime(p52, 1, 0x1e, 0);
 		} else {
 			*(int*) (c + 0xec) = cm_SendCopyEntityData(buf);
@@ -57,8 +57,8 @@ void __cdecl he_StartHandelsrouteTrade(char* c)
 	} else {
 		he_FreeAction(c);
 	}
-	*(char*) (c + 0xf0) = 0;
+	c[0xf0] = 0;
 	if (gm_LookupEntityRecordById(*(int*) (c + 0xb4))) {
-		*(char*) (c + 0xf0) = 4;
+		c[0xf0] = 4;
 	}
 }

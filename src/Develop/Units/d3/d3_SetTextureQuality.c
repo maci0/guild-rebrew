@@ -16,7 +16,7 @@ void __cdecl d3_SetTextureQuality(int floorMode, unsigned int resolution, unsign
         *(unsigned char*)0xfe7671 = flags ^ ((flags ^ filtering) & 7);
         d3_VisitSceneNodes(*(char**)0x5fb5b0, 0, 0xc0, (void (__cdecl*)(char*))0x45cdf0);
     }
-    d3_SetFloorTextureMode((unsigned char)floorMode);
+    d3_SetFloorTextureMode(floorMode);
     d3_SetFloorTextureResolution(resolution & 255);
     if (*(unsigned char*)0x63342c != detail) {
         d3_ResetFloorTileCache();

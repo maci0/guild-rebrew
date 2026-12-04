@@ -49,15 +49,15 @@ unsigned int __cdecl gm_GenerateLoanOffers(int bank, unsigned short* borrower, u
 		v21 = gm_QueryEntitySum(*(int*) (bank + 0x5d), gm_ActiveTownIndex);
 		if ((char) borrower[1] == 6) {
 			if (gm_GameTime.a < 6) {
-				v6 = (int) *(unsigned short*) (bank + 0x27);
-				v2 = *(char*) ((unsigned int) v6 * 0x21c + g_7f4ca2);
+				v6 = *(unsigned short*) (bank + 0x27);
+				v2 = *((unsigned int) v6 * 0x21c + g_7f4ca2);
 				if (v2 != 6 && v2 != 7) {
 					offer = gm_CalcPersonWealth(*borrower) * 0.2;
-					have = (float) v21;
+					have = v21;
 					if (have < offer) {
 						if (!(offer < 64000.0f))
 							offer = 64000.0f;
-						v21 = (int) (have + offer);
+						v21 = (have + offer);
 						v8 = (int) offer;
 						cm_RequestMoveCredits(*(int*) (bank + 1), 0xffffffff,
 						             gm_ActiveTownIndex, v8);
@@ -101,26 +101,26 @@ unsigned int __cdecl gm_GenerateLoanOffers(int bank, unsigned short* borrower, u
 			}
 			ratio = (float) total * ratio;
 			cap = (double) v21 * g_662908;
-			total = (int) (ratio < cap ? ratio : cap);
+			total = (ratio < cap ? ratio : cap);
 			for (loopIndex = 0; loopIndex < maxOffers; loopIndex++) {
 				price = -gm_RandomMod(0x1e);
-				price = (int) (((double) price * 0.01 + g_6629c8) * (float) total);
+				price = (((double) price * 0.01 + g_6629c8) * (float) total);
 				if (loopIndex == 0) {
-					price = (int) ((double) price * 0.25);
+					price = ((double) price * 0.25);
 				} else if (loopIndex == 1) {
-					price = (int) ((double) price * g_662908);
+					price = ((double) price * g_662908);
 				}
 				v6 = gm_RandomMod(6) + 2;
 				cap = *(int*) (bank + 0x65) * g_6653f8;
-				v18 = (int) (cap + (*(int*) (bank + 0x65) * dbl_1_5 - cap)
+				v18 = (cap + (*(int*) (bank + 0x65) * dbl_1_5 - cap)
 				              * ((float) v6 * 0.16666667f));
-				v2 = *(char*) ((unsigned int) *(unsigned short*) (bank + 0x27) *
+				v2 = *((unsigned int) *(unsigned short*) (bank + 0x27) *
 				                   0x21c +
 				               g_7f4ca2);
 				if (v2 != 6 && v2 != 7 &&
 				    ((char) borrower[1] == 6 || (char) borrower[1] == 7)) {
-					offer = (float) v18;
-					v18 = (int) (offer -
+					offer = v18;
+					v18 = (offer -
 					    (float) (((double) (gm_CalcEntityFavor(*borrower, *(unsigned short*) (bank + 0x27), 1) - g_662914)
 					    * 0.01) * g_662a98));
 				}

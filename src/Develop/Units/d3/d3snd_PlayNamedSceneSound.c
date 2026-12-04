@@ -46,7 +46,7 @@ void __cdecl d3snd_PlayNamedSceneSound(char* p)
 		si = (int) sb_PrepareVoice(0, buf);
 		if (si != 0) {
 			v = (int)(*(float*)(p + 0x68)) + 0x32;
-			r = d3snd_AttachSoundSource((void*) si, p, 0x7f, (float) v);
+			r = d3snd_AttachSoundSource((void*) si, p, 0x7f, v);
 			if (r != 0)
 				d3snd_PlaySource(r, 0, bn, br);
 		}

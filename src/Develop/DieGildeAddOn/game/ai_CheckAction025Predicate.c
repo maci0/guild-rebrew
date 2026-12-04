@@ -21,7 +21,7 @@ int __cdecl ai_CheckAction025Predicate(int unused1, int actor, int unused3, int 
 
 	lim[0] = 0xf00500;
 	lim[1] = 0xf00500;
-	if (!ai_SelectRankedCandidates(actor, 2, lim, 0, (float) gm_RandomMod(0x40), ids)) {
+	if (!ai_SelectRankedCandidates(actor, 2, lim, 0, gm_RandomMod(0x40), ids)) {
 		return 0;
 	}
 	out[0] = 7;

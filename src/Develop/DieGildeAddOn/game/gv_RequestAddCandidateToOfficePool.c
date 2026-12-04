@@ -32,7 +32,7 @@ int __cdecl gv_RequestAddCandidateToOfficePool(int candidate, int building, int 
 	msg.f4 = *(int*) ((char*) candidate + 4);
 	msg.f8 = *(int*) ((char*) building + 1);
 	msg.fc = slot_type;
-	msg.f10 = (char) slot_index;
+	msg.f10 = slot_index;
 	msg.f11 = 0;
 	msg.f13 = 0;
 	return gv_EnqueueSlotCommand(&msg);

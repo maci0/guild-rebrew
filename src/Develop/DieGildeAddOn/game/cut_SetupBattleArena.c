@@ -226,10 +226,10 @@ void __cdecl cut_SetupBattleArena(COMBAT_CUTSCENE_DLG *arg)
 			}
 		}
 	}
-	cur = *(int *) (*(int *) &d3_ActiveScene + 0xb0);
+	cur = *(int *) (*&d3_ActiveScene + 0xb0);
 	d3_UpdateSeasonTextures();
-	if (*(int *) &d3_CurrentFloor != 0) {
-		*(int *) (*(int *) &d3_CurrentContextIndex * SCENE_CTX_STRIDE + ADDR_1043378) = *(int *) ADDR_1043378;
+	if (*&d3_CurrentFloor != 0) {
+		*(int *) (*&d3_CurrentContextIndex * SCENE_CTX_STRIDE + ADDR_1043378) = *(int *) ADDR_1043378;
 		g_6b89c0 = *(int *) ADDR_1043378;
 		d3_UpdateWeatherAndSkyBlend();
 		d3_ResetSkyDomeNormals(g_6b89c0, 1);
@@ -255,7 +255,7 @@ void __cdecl cut_SetupBattleArena(COMBAT_CUTSCENE_DLG *arg)
 		*p = -1;
 	*(int *) ADDR_772EBC = sb_LoadSampleBank("kampf.sbf", 1);
 	*(int *) ADDR_772EC0 = sb_LoadSampleBank("kampf\\armbrust.sbf", 1);
-	*(int *) &cut_BombSampleBank = sb_LoadSampleBank("kampf\\bombeundtopf.sbf", 1);
+	*&cut_BombSampleBank = sb_LoadSampleBank("kampf\\bombeundtopf.sbf", 1);
 	*(int *) ADDR_772EC8 = sb_LoadSampleBank("kampf\\dolche.sbf", 1);
 	*(int *) ADDR_772ECC = sb_LoadSampleBank("kampf\\pistole.sbf", 1);
 	*(int *) ADDR_772ED0 = sb_LoadSampleBank("kampf\\schwerter.sbf", 1);
@@ -315,22 +315,22 @@ void __cdecl cut_SetupBattleArena(COMBAT_CUTSCENE_DLG *arg)
 	}
 	*(int *) ADDR_772F0C = d3_AcquireModel("ub_STIEFEL", "ub_STIEFEL");
 	if (cur == 0) {
-		cur = d3sm_CreateMap(*(int *) &d3_CurrentFloor, *(int *) (*(int *) &d3_ActiveScene + 0xb4), 2);
-		*(int *) (*(int *) &d3_ActiveScene + 0xb0) = cur;
-		cur = *(int *) (*(int *) &d3_ActiveScene + 0xb0);
+		cur = d3sm_CreateMap(*&d3_CurrentFloor, *(int *) (*&d3_ActiveScene + 0xb4), 2);
+		*(int *) (*&d3_ActiveScene + 0xb0) = cur;
+		cur = *(int *) (*&d3_ActiveScene + 0xb0);
 	}
-	*(float *) ADDR_9BA2C0 = (float) (*(float *) (cur + 0x10) * g_664ef8);
+	*(float *) ADDR_9BA2C0 = (*(float *) (cur + 0x10) * g_664ef8);
 	*(int *) ADDR_6A2570 = 0x3e19999a;
 	g_6a2574[0] = 0;
-	*(void **) ADDR_772EB4 = (void *) arg;
+	*(void **) ADDR_772EB4 = arg;
 	d3_CollectCombatArenaMarkers();
 	*(int *) &cut_CombatDefenderEntity = gm_LookupEntityRecordById(*(int *) ((unsigned char *) arg + 0x34));
 	*(int *) ADDR_772E98 = gm_LookupEntityRecordById(*(int *) ((unsigned char *) arg + 0x38));
-	if (*(int *) (*(unsigned short *) &gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField) == g_68b79c && (((unsigned char *) arg)[0x7c] & 1) != 0) {
+	if (*(int *) (*&gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField) == g_68b79c && (((unsigned char *) arg)[0x7c] & 1) != 0) {
 		cm_BeginCommandSync();
 		for (p = (int *) ((unsigned char *) arg + 0x100), i = 3; i != 0; i--, p++) {
 			if (*p != -1)
-				cm_SendSellObjekt(-2, -1, 0x154, 1, *(unsigned char *) &gm_ActiveTownIndex, 0);
+				cm_SendSellObjekt(-2, -1, 0x154, 1, *&gm_ActiveTownIndex, 0);
 		}
 		cm_EndCommandSync();
 		while (cm_AreQueuedCommandsDone() == 0)
@@ -351,15 +351,15 @@ void __cdecl cut_SetupBattleArena(COMBAT_CUTSCENE_DLG *arg)
 			e = cut_SpawnCombatActor(*p, "dummy_DEFENSE_ENTRY");
 			*(int *) (e + 0x16c) = *(int *) ADDR_772E98;
 			*(float *) (*(int *) (e + 0x184) + 0x1a0) =
-				(float) (*(float *) (*(int *) (e + 0x184) + 0x1a0) * 1.2);
+				(*(float *) (*(int *) (e + 0x184) + 0x1a0) * 1.2);
 			if (*(int *) (e + 0x184) != 0) {
 				t = *(int *) (*(int *) (e + 0x184) + 0x34);
 				SelectTextureSet(t, *(int *) (t + 0x1cc), 4, 1);
 			}
 		}
 	}
-	d3_TraverseSceneObjects(*(int *) &d3_ActiveScene, 0, 0xc0, ADDR_4D1FD0);
-	base = *(int *) &d3_ActiveScene;
+	d3_TraverseSceneObjects(*&d3_ActiveScene, 0, 0xc0, ADDR_4D1FD0);
+	base = *&d3_ActiveScene;
 	pp = (int **) &ch_ContextCharacters;
 	for (i = 0x20; i != 0; i--)
 		*pp++ = 0;
@@ -387,7 +387,7 @@ void __cdecl cut_SetupBattleArena(COMBAT_CUTSCENE_DLG *arg)
 		h = d3_FindSceneObject(0, 0x100, 0, buf);
 		if (h != 0) {
 			if (*p != -1) {
-				ent = (int) gm_QueryEntities(0, 2, 7, 1, *p);
+				ent = gm_QueryEntities(0, 2, 7, 1, *p);
 				if (ent == 0) {
 					gm_FindRecordById(*p);
 					*p = -1;
@@ -401,7 +401,7 @@ void __cdecl cut_SetupBattleArena(COMBAT_CUTSCENE_DLG *arg)
 						n++;
 						m = gm_NextEntityQueryMatch();
 					}
-					d3_TransformPoint(h, (int) h + 0x4c, pathbuf);
+					d3_TransformPoint(h, h + 0x4c, pathbuf);
 					switch (*(short *) ent) {
 					case 0x134:
 						sprintf(buf, "%s*ob_KARREN_KLEIN_KAMPF.ogr", g_7e1ae0);
@@ -438,7 +438,7 @@ void __cdecl cut_SetupBattleArena(COMBAT_CUTSCENE_DLG *arg)
 		}
 		p++;
 	} while (i < 3);
-	d3sm_Rebuild(*(int *) (*(int *) &d3_ActiveScene + 0xb0), *(int *) &d3_CurrentFloor);
+	d3sm_Rebuild(*(int *) (*&d3_ActiveScene + 0xb0), *&d3_CurrentFloor);
 	if (mode > 0) {
 		n = *(int *) (cur + 0x20);
 		for (k = 0; k < mode; k++) {

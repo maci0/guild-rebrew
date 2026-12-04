@@ -154,17 +154,17 @@ void __cdecl d2_HandleSliderInput(void)
 		if (SLIDER_DRAG_ALLOWED) {
 #if defined(REBREW_GOLD)
 			if ((flags & 2) && mx > s->x + bar->w && mx < s->x + s->width - bar->w) {
-				pos = (int) ((mx - g->w - s->x) * ((double) range / page) + min + 0.5);
+				pos = ((mx - g->w - s->x) * ((double) range / page) + min + 0.5);
 			} else if ((flags & 1) && my > s->y + bar->h && my < s->y + s->height - bar->h) {
-				pos = (int) ((s->y + s->height - g->h - my) * ((double) range / page) + min + 0.5);
+				pos = ((s->y + s->height - g->h - my) * ((double) range / page) + min + 0.5);
 			} else {
 				goto keyboard;
 			}
 #else
 			if ((flags & 2) != 0) {
-				pos = (int)((mx - g->w - s->x) * ((float) range / page) + min + 0.5f);
+				pos = ((mx - g->w - s->x) * ((float) range / page) + min + 0.5f);
 			} else if ((flags & 1) != 0) {
-				pos = (int)((s->height - g->h + s->y - my) * ((float) range / page) + min + 0.5f);
+				pos = ((s->height - g->h + s->y - my) * ((float) range / page) + min + 0.5f);
 			}
 #endif
 			if (pos < min) {

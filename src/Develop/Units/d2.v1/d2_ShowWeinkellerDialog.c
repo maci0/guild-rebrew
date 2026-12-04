@@ -31,24 +31,24 @@ void __cdecl d2_ShowWeinkellerDialog(void)
 	d2_SetForm(h, 2);
 	io_AppendText((char*) (0x42d1));
 	while (main_RunFrameLoop((void*) d2_ShowWeinkellerDialog, 0x677c7) != 0) {
-		if (*(int*) &io_RightButtonReleased != 0) {
-			*(int*) &d2_DialogCloseRequested = 1;
+		if (*&io_RightButtonReleased != 0) {
+			*&d2_DialogCloseRequested = 1;
 		}
 		else if (*(char*) ((int) &io_RightButtonReleased + 0xe21) != 0) {
-			*(int*) &d2_DialogCloseRequested = 1;
+			*&d2_DialogCloseRequested = 1;
 		}
-		else if ((mode = *(int*) &d2_DialogButtonAction) == 2) {
+		else if ((mode = *&d2_DialogButtonAction) == 2) {
 			n = 0;
 			if (gm_CountChildren(slot, &n) != 0) {
 				gm_ApplyEntityHealthDelta(*(unsigned short*) slot, -2000);
 			}
 			else {
 				d2_ShowModalMessageBox((char*) *(int*) ((int) &g_14a5320 + (n != 0 ? 0x42d3 : 0x42d2) * 4), 0);
-				*(int*) &d2_DialogCloseRequested = 1;
+				*&d2_DialogCloseRequested = 1;
 			}
 		}
 		else if (mode == 1) {
-			*(int*) &d2_DialogCloseRequested = 1;
+			*&d2_DialogCloseRequested = 1;
 		}
 	}
 	d2_DestroyForm(h);

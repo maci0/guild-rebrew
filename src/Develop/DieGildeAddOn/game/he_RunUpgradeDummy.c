@@ -147,7 +147,7 @@ void __cdecl he_RunUpgradeDummy(char* o)
 				_strupr(tmp);
 				sprintf(name, (char*) &g_68b7ac, tmp);
 				io_FormatTextBuffer(buf, 0x1c2b, e, *(unsigned short*) (o + 0xac) * 2 + 0x9a8);
-				he_MessageBoxQuickjump(*(int*) &((ENTITY_RECORD*) &gm_EntitySlotTable)[
+				he_MessageBoxQuickjump(*&((ENTITY_RECORD*) &gm_EntitySlotTable)[
 						*(unsigned short*) (e + 0x27)].entity_id,
 					*(int*) (o + 0x10), buf, 0, kind, *(int*) (e + 1),
 					*(int*) (o + 0xb0), name, (char*) &g_6a6248);
@@ -160,7 +160,7 @@ void __cdecl he_RunUpgradeDummy(char* o)
 						kind = 0x60b;
 				}
 				io_FormatTextBuffer(buf, 0x1c2d, e, *(unsigned short*) (o + 0xac) * 2 + 0x9a8);
-				he_MessageBoxQuickjump(*(int*) &((ENTITY_RECORD*) &gm_EntitySlotTable)[
+				he_MessageBoxQuickjump(*&((ENTITY_RECORD*) &gm_EntitySlotTable)[
 						*(unsigned short*) (e + 0x27)].entity_id,
 					*(int*) (o + 0x10), buf, 0, kind, *(int*) (e + 1),
 					-1, 0, (char*) &g_6a6234);

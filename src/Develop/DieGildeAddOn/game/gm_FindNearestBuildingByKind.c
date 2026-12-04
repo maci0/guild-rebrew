@@ -47,7 +47,7 @@ unsigned char* __cdecl gm_FindNearestBuildingByKind(unsigned char* me, int kind)
 			dx = a.x - b.x;
 			dy = a.y - b.y;
 			dz = a.z - b.z;
-			d = (float) sqrt(dx * dx + dy * dy + dz * dz);
+			d = sqrt(dx * dx + dy * dy + dz * dz);
 			if (d < best_d) {
 				best_d = d;
 				best = e;

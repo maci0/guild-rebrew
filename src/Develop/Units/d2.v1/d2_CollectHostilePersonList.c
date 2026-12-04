@@ -55,19 +55,19 @@ unsigned int __cdecl d2_CollectHostilePersonList(short* a0, unsigned int maxCoun
 		if (!(d < (float) e[11]))
 			continue;
 		e[0] = (int) c;
-		e[11] = (int) d;
+		e[11] = d;
 		found++;
 		i = maxCount - 1;
 		if (i) {
 			p = &e[-3];
 			do {
 				if (p[14] < *p) {
-					previous = (double) *p;
+					previous = *p;
 					tmp = p[-11];
 					p[-11] = p[3];
 					*p = p[14];
 					p[3] = tmp;
-					p[14] = (int) previous;
+					p[14] = previous;
 				}
 				p -= 14;
 				i--;
@@ -83,7 +83,7 @@ unsigned int __cdecl d2_CollectHostilePersonList(short* a0, unsigned int maxCoun
 		return keep;
 	for (i = 0; i < keep; i++) {
 		d2_BuildPersonStatusDesc(&a2[i * 14]);
-		a2[i * 14 + 12] = gm_MatchesTargetFilter(*a0, *(short*) *(int*) (&a2[i * 14]), a3, 0);
+		a2[i * 14 + 12] = gm_MatchesTargetFilter(*a0, *(short*) *(&a2[i * 14]), a3, 0);
 	}
 	return keep;
 }

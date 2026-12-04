@@ -11,7 +11,7 @@ void __cdecl he_NotifyDomizilAccident(void* entity, int actor, void* building)
 {
 	char kind;
 
-	kind = *(char*) ((char*) entity + 2);
+	kind = *((char*) entity + 2);
 	if (kind == 6 || kind == 7) {
 		io_FormatTextBuffer(io_MessageFormatBuf, 0x407a, (char*) actor + 0x30, (char*) actor + 0x40, building);
 		he_MessageBoxQuickjump(*(int*) ((char*) entity + 4), -1, io_MessageFormatBuf, 1, 0x5ec,

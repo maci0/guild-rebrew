@@ -34,7 +34,7 @@ int __cdecl gm_HandleMsg30DamageWorker(unsigned short* request)
 	if (rec == 0)
 		return 1;
 	if (gm_HasActiveSpecialObject((char*) rec, 0x290) == 0) {
-		e = (char*) gm_StartFilteredEntitySearch(1, 3, (int) *rec);
+		e = (char*) gm_StartFilteredEntitySearch(1, 3, *rec);
 		if (e != 0) {
 			do {
 				if (count >= 8)
@@ -43,7 +43,7 @@ int __cdecl gm_HandleMsg30DamageWorker(unsigned short* request)
 					list[count] = (int) e;
 					count++;
 				}
-				e = (char*) fcn_00503e80();
+				e = fcn_00503e80();
 			} while (e != 0);
 			if (count != 0) {
 				pick = list[gm_RandomMod(count) & 0xffff];

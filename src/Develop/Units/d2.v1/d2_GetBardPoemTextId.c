@@ -7,7 +7,7 @@ unsigned short __cdecl d2_GetBardPoemTextId(unsigned short a0, unsigned short a1
 	unsigned short v;
 	int r;
 
-	v = (unsigned short) a1;
+	v = a1;
 	if (v >= 9) {
 		v = 9;
 	}
@@ -18,5 +18,5 @@ unsigned short __cdecl d2_GetBardPoemTextId(unsigned short a0, unsigned short a1
 		}
 		return v + 0x1e35;
 	}
-	return (unsigned short) a1;
+	return a1;
 }

@@ -62,7 +62,7 @@ add:
 						t = *(int*) (v7 + 0x1c);
 						v9 = v9 - ((unsigned int) (v8 * t) >> 2);
 						*(int*) (*(int*) ADDR_86805C * 0x18 + 0x868c4c) = v9;
-						if ((int) v9 < 0) {
+						if (v9 < 0) {
 							v9 = 0;
 						}
 						*(int*) (*(int*) ADDR_86805C * 0x18 + 0x868c4c) = v9;

@@ -103,11 +103,11 @@ int __cdecl d3_UpdateMineExplosions(void)
 							position[0] -= *(float*) (*(int*) (other + 0x34) + 0x4c);
 							position[1] -= *(float*) (*(int*) (other + 0x34) + 0x50);
 							position[2] -= *(float*) (*(int*) (other + 0x34) + 0x54);
-							d = (float) sqrt(position[2] * position[2] + position[1] * position[1] + position[0] * position[0]);
+							d = sqrt(position[2] * position[2] + position[1] * position[1] + position[0] * position[0]);
 							if (d < 100.0f) {
-								n = (int) cut_RandMod((unsigned int) ((unsigned char) ((char*) obj)[6] - (unsigned char) ((char*) obj)[5]));
-								dmg = (int) ((double) (unsigned int) (n + (unsigned char) ((char*) obj)[5]) * (*(float*) (e + 0x1c) * 0.01));
-								dmg2 = (int) ((double) dmg * (1.0 - d * 0.01f));
+								n = cut_RandMod(((unsigned char) ((char*) obj)[6] - (unsigned char) ((char*) obj)[5]));
+								dmg = ((double) (unsigned int) (n + (unsigned char) ((char*) obj)[5]) * (*(float*) (e + 0x1c) * 0.01));
+								dmg2 = ((double) dmg * (1.0 - d * 0.01f));
 								*(int*) (*(char**) q + 0x24) -= dmg2;
 								if (*(int*) (*(char**) q + 0x16c) == cut_CombatDefenderEntity) {
 									d3_ScheduleActionTimer(*q, dmg2, 1);

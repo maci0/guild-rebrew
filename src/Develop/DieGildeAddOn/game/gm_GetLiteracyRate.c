@@ -15,8 +15,8 @@ float __cdecl gm_GetJusticeRating(void)
 
 	for (k = 9; k <= 0xf; k++) {
 		gm_GetLawEntry(k, info);
-		lo = (float) info[1];
-		t = (float)((1.0 - (info[6] - lo) / (info[2] - lo)) * w[k - 9]);
+		lo = info[1];
+		t = ((1.0 - (info[6] - lo) / (info[2] - lo)) * w[k - 9]);
 		sum += t;
 	}
 	return t + sum;

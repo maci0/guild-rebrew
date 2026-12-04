@@ -51,7 +51,7 @@ unsigned int __cdecl gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, 
 	if (!target) {
 		return 0;
 	}
-	idxOrDelta = (gm_HasActiveSpecialObject((void*) actor, 0x2c5) != 0) + 1;
+	idxOrDelta = (gm_HasActiveSpecialObject(actor, 0x2c5) != 0) + 1;
 	slotIdx = gm_RandomMod(0x300) & 0xffff;
 	remaining = 0x300;
 	do {
@@ -114,7 +114,7 @@ unsigned int __cdecl gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, 
 	if (actor->entity_type != 6) {
 		return 1;
 	}
-	idxOrDelta = gm_LookupSpecialObjectRecord((int) *(unsigned short*) *request, itemSlot);
+	idxOrDelta = gm_LookupSpecialObjectRecord(*(unsigned short*) *request, itemSlot);
 	io_FormatTextBuffer(messageText, 0xfe8, *(unsigned short*) (idxOrDelta + 0x18) + 1,
 	                    peers[0]->entity_index, peers[1]->entity_index,
 	                    peers[2]->entity_index);

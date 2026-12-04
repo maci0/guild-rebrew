@@ -8,7 +8,7 @@ char __cdecl d3_InterpolateObjectSlotCallback(int obj, float* slotPos)
 	unsigned int i;
 
 	x = *slotPos;
-	i = (unsigned int) x;
+	i = x;
 	d3_InterpolateObjectKeyframe(obj, i, x - i);
 	return 1;
 }

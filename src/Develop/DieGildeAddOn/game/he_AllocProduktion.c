@@ -56,7 +56,7 @@ void __cdecl he_AllocProduktion(char* e)
 		}
 	}
 	r = gm_SearchTable67(*(int*) (e + 0xbc));
-	v = (float) ((OBJECT_PROTOTYPE*)lpObjektePROT)[*(unsigned short*) (e + 0xac)].value_022;
+	v = ((OBJECT_PROTOTYPE*)lpObjektePROT)[*(unsigned short*) (e + 0xac)].value_022;
 	*(struct pos14*) (e + 0x52) = *(struct pos14*) (e + 0x44);
 	*(struct pos14*) (e + 0x60) = *(struct pos14*) (e + 0x44);
 	*(float*) (e + 0xb4) = v;
@@ -66,7 +66,7 @@ void __cdecl he_AllocProduktion(char* e)
 	*(int*) (e + 0xc8) = 0;
 	for (i = 0; i < 768; i++) {
 		if ((*(char**)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_17c) == e) {
-			he_AssignActionSlot(r, 0, (*(unsigned short*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index), e);
+			he_AssignActionSlot(r, 0, (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_index), e);
 		}
 	}
 	*(float*) (e + 0xcc) = (gm_CalcAvgEntityFavor(*(unsigned short*) (e + 8), 8, e + 0x8c) - 0.5) * 0.25;

@@ -8,7 +8,7 @@ char* __cdecl io_SelectDelimitedString(char* base, int count, int mode)
 	int n;
 	int i;
 
-	c = (char) mode;
+	c = mode;
 	p = base;
 	n = 0;
 	sel = (char*) mode;

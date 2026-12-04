@@ -32,7 +32,7 @@ int __cdecl he_PickNearestWirtshaus(char* h, int n, char** list, int* out1, int*
 			dx = *(float*) (a + 0x4c) - *(float*) (b + 0x4c);
 			dy = *(float*) (a + 0x50) - *(float*) (b + 0x50);
 			dz = *(float*) (a + 0x54) - *(float*) (b + 0x54);
-			dist[i] = (float) sqrt(dz * dz + dy * dy + dx * dx);
+			dist[i] = sqrt(dz * dz + dy * dy + dx * dx);
 			if (dist[i] > hi) {
 				hi = dist[i];
 			}
@@ -41,7 +41,7 @@ int __cdecl he_PickNearestWirtshaus(char* h, int n, char** list, int* out1, int*
 	for (i = 0; i < n; i++) {
 		inv = 1.0f / hi;
 		r = gm_GetBuildingTechEffect(list[i], 9, 1);
-		dist[i] = (float)(r * 0.0125 + (1.0f - inv * dist[i]));
+		dist[i] = (r * 0.0125 + (1.0f - inv * dist[i]));
 		if (best < dist[i]) {
 			best = dist[i];
 			bi = i;

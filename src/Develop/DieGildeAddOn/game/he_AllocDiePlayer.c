@@ -25,5 +25,5 @@ void __cdecl he_AllocDiePlayer(char* e)
 		return;
 	}
 	p[8] = 0;
-	*(pos14_7f4c00*) (e + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
+	*(pos14_7f4c00*) (e + 0x52) = (*&gm_GameTime);
 }

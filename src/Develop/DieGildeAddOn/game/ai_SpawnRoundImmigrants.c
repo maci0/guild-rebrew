@@ -155,13 +155,13 @@ void __cdecl ai_SpawnRoundImmigrants(void)
             zer |= 4;
         }
         if (zer != 0) {
-            r = (u2)gm_RandomMod(3);
+            r = gm_RandomMod(3);
             for (j = 3; j != 0; j--) {
                 if ((msk & (1 << r)) != 0) {
                     sel = 1 << r;
                     break;
                 }
-                r = (u2)((r + 1) % 3);
+                r = ((r + 1) % 3);
             }
         } else {
             if (gm_RandomFloat01() > thr) {
@@ -277,13 +277,13 @@ void __cdecl ai_SpawnRoundImmigrants(void)
             if (gm_RandomFloat01() > thr) {
                 return;
             }
-            r = (u2)gm_RandomMod(4);
+            r = gm_RandomMod(4);
             for (j = 4; j != 0; j--) {
                 if ((msk & (1 << r)) != 0) {
                     sel = 1 << r;
                     break;
                 }
-                r = (u2)((r + 1) % 4);
+                r = ((r + 1) % 4);
             }
         } else {
             sel = zer;
@@ -389,13 +389,13 @@ void __cdecl ai_SpawnRoundImmigrants(void)
             if (gm_RandomFloat01() > thr) {
                 return;
             }
-            r = (u2)gm_RandomMod(2);
+            r = gm_RandomMod(2);
             for (j = 2; j != 0; j--) {
                 if ((msk & (1 << r)) != 0) {
                     sel = 1 << r;
                     break;
                 }
-                r = (u2)((r + 1) % 2);
+                r = ((r + 1) % 2);
             }
         }
         for (j = 0; j < 2; j++) {
@@ -456,7 +456,7 @@ void __cdecl ai_SpawnRoundImmigrants(void)
         if (cnt[5] > 0) {
             p2 = (float)cnt2[5] / (float)cnt[5];
         }
-        v = (u2)gm_RandomMod(2);
+        v = gm_RandomMod(2);
         sel = 0;
         if ((cnt[9] < 2) || (p1 >= 0.5f)) {
             msk |= 1;
@@ -482,13 +482,13 @@ void __cdecl ai_SpawnRoundImmigrants(void)
             if (gm_RandomFloat01() > thr) {
                 return;
             }
-            r = (u2)gm_RandomMod(3);
+            r = gm_RandomMod(3);
             for (j = 3; j != 0; j--) {
                 if ((msk & (1 << r)) != 0) {
                     sel = 1 << r;
                     break;
                 }
-                r = (u2)((r + 1) % 3);
+                r = ((r + 1) % 3);
             }
         }
         for (j = 0; j < 3; j++) {
@@ -596,13 +596,13 @@ void __cdecl ai_SpawnRoundImmigrants(void)
             if (gm_RandomFloat01() > thr) {
                 return;
             }
-            r = (u2)gm_RandomMod(3);
+            r = gm_RandomMod(3);
             for (j = 3; j != 0; j--) {
                 if ((msk & (1 << r)) != 0) {
                     sel = 1 << r;
                     break;
                 }
-                r = (u2)((r + 1) % 3);
+                r = ((r + 1) % 3);
             }
         }
         for (j = 0; j < 3; j++) {
@@ -611,7 +611,7 @@ void __cdecl ai_SpawnRoundImmigrants(void)
                 continue;
             }
             if (j == 0) {
-                v = (u2)gm_RandomMod(2);
+                v = gm_RandomMod(2);
                 if (cnt[32] < 3) {
                     e2 = gm_GetTypeProductValue(0x51) * 2;
                     lvl = gm_GetRangeStatId(0xf, 1);

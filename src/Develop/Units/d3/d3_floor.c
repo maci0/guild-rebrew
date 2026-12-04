@@ -5,7 +5,7 @@
 void __cdecl d3_FillWaterRegion(unsigned char* regionen, int breite,
     int x, int y, int alte_region, int neue_region)
 {
-    regionen[y * breite + x] = (unsigned char) neue_region;
+    regionen[y * breite + x] = neue_region;
     if (x + 1 < breite && regionen[y * breite + x + 1] == (unsigned char) alte_region) {
         d3_FillWaterRegion(regionen, breite, x + 1, y, alte_region, neue_region);
     }

@@ -74,7 +74,7 @@ void __cdecl ai_BuyStallGoods(char* actor)
 	}
 	p = (char*) *(int*) (actor + 0x16c);
 	*(int*) (actor + 0x1b4) |= 0x400;
-	kind = (char)((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (p + 0x27)].entity_state;
+	kind = ((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (p + 0x27)].entity_state;
 	if (kind != 6 && kind != 7) {
 		return;
 	}
@@ -94,21 +94,21 @@ void __cdecl ai_BuyStallGoods(char* actor)
 			pkt1[0x36] = 1;
 			*(int*) (pkt1 + 8) = ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[*(unsigned short*) (p + 0x27)].entity_id;
 			*(int*) (pkt1 + 0x58) = *(int*) (p + 1);
-			*(int*) (pkt1 + 0x5c) = 100 - *(char*) (p + 0x5c);
+			*(int*) (pkt1 + 0x5c) = 100 - p[0x5c];
 			cm_SendLogAction(g_67e330);
 			p = *(char**)(actor + 0x16c);
 			cm_RequestMoveCredits(-1,
 						 ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[*(unsigned short*) (p + 0x27)].entity_id,
-						 (char) gm_ActiveTownIndex,
-						 (int) amountf);
+						 gm_ActiveTownIndex,
+						 amountf);
 			cm_SendCopyEntityData(pkt1);
 			cm_SendTraceEnd(g_67e330);
 			p = *(char**)(actor + 0x16c);
 			other = gm_GetEntityTableEntry(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (p + 0x27)]));
 			if (other != 0) {
-				*(int*) (other + 0x44) = (int) ((float) *(int*) (other + 0x44) + amountf);
+				*(int*) (other + 0x44) = ((float) *(int*) (other + 0x44) + amountf);
 			}
-			*(int*) (actor + 0x1b8) = (int) ((float) *(int*) (actor + 0x1b8) - amountf);
+			*(int*) (actor + 0x1b8) = ((float) *(int*) (actor + 0x1b8) - amountf);
 		}
 	}
 	p = (char*) *(int*) (actor + 0x16c);
@@ -124,7 +124,7 @@ void __cdecl ai_BuyStallGoods(char* actor)
 			w = *entry;
 			if (w & 0x7fff) {
 				id = w & 0x7fff;
-				kind = *(char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]));
+				kind = *(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]));
 				if (kind != 2 && kind != 6) {
 					if (cand != 0xfd && gm_QueryEntities(*(int*) (*(int*) (actor + 0x16c) + 0x5d), 2, 6, 0, id) == 0) {
 						found = *entry & 0x7fff;
@@ -153,7 +153,7 @@ void __cdecl ai_BuyStallGoods(char* actor)
 		w = *entry;
 		if (w & 0x7fff) {
 			id = w & 0x7fff;
-			kind = *(char*) (((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]));
+			kind = *(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]));
 			if (kind != 2 && kind != 6) {
 				if (cand == 0xfd && gm_QueryEntities(*(int*) (*(int*) (actor + 0x16c) + 0x5d), 2, 6, 0, id) == 0) {
 					found = *entry & 0x7fff;
@@ -172,7 +172,7 @@ void __cdecl ai_BuyStallGoods(char* actor)
 have:
 	p = gm_QueryEntities(*(int*) (*(int*) (actor + 0x16c) + 0x5d), 1, 0, cand);
 	if (p != 0) {
-		amount = (int) eval_ObjektPreis2Credits(found, 100);
+		amount = eval_ObjektPreis2Credits(found, 100);
 		if (*(int*) (actor + 0x1b8) > amount * 3) {
 			memset(pkt2, 0, 0xf8);
 			building = *(char**)(actor + 0x16c);
@@ -184,7 +184,7 @@ have:
 			*(int*) (pkt2 + 0x30) = gm_GameTimeSliceDword;
 			*(unsigned short*) (pkt2 + 0x34) = gm_GameTimeTailWord;
 			pkt2[0x36] = 1;
-			*(unsigned short*) (pkt2 + 0x58) = (unsigned short) found;
+			*(unsigned short*) (pkt2 + 0x58) = found;
 			*(int*) (pkt2 + 0x5c) = *(int*) (p + 2);
 			*(int*) (pkt2 + 0x64) = 1;
 			other = gm_GetEntityTableEntry(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (building + 0x25)]));
@@ -195,7 +195,7 @@ have:
 			building = *(char**)(actor + 0x16c);
 			cm_RequestMoveCredits(-1,
 						 ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[*(unsigned short*) (building + 0x25)].entity_id,
-						 (char) gm_ActiveTownIndex,
+						 gm_ActiveTownIndex,
 						 amount);
 			cm_SendCopyEntityData(pkt2);
 			cm_SendTraceEnd((char*) 0x67e31c);

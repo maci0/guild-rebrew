@@ -19,8 +19,8 @@ void __cdecl d3_BuildBasisMatrixFromDir(float* dir, float angle, float* mat)
 	float dotOffset;
 
 	v[2] = d3_BasisUpZ;
-	s = (float) sin(angle);
-	c = (float) cos(angle);
+	s = sin(angle);
+	c = cos(angle);
 	v[0] = d3_BasisUpX * c - d3_BasisUpY * s;
 	v[1] = d3_BasisUpX * s + d3_BasisUpY * c;
 	mat[8] = dir[0];

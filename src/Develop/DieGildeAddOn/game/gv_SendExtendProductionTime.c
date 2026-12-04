@@ -32,7 +32,7 @@ int __cdecl gv_SendExtendProductionTime(int slot, int building, int worktype, in
 	msg.f4 = *(int*) ((char*) slot + 4);
 	msg.f8 = *(int*) ((char*) building + 1);
 	msg.fc = worktype;
-	msg.f10 = (char) slotIndex;
+	msg.f10 = slotIndex;
 	msg.f11 = duration;
 	msg.f13 = cost;
 	return gv_EnqueueSlotCommand(&msg);

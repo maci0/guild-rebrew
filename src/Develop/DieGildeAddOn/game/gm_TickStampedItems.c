@@ -67,7 +67,7 @@ void __cdecl gm_TickStampedItems(void)
 							*(pos14_7f4c00*) (rec + 0x2d) = gm_GameTime;
 							if (left < 0) {
 								*(int*) (rec + 0x21) = 0;
-								if (*(char*) (gm_EntitySlotTable + 2 + off) == 6) {
+								if (*(gm_EntitySlotTable + 2 + off) == 6) {
 									io_FormatTextBuffer(text, 0x1bc9, *item * 2 + 0x9a8);
 									he_PostEntityMessage(*(int*) (gm_EntitySlotTable + 4 + off),
 										-1, text, 0, 0x5ec, STAMPED_MESSAGE_TEXT);
@@ -79,7 +79,7 @@ void __cdecl gm_TickStampedItems(void)
 									}
 								}
 								obj = gm_IsLocalSimEntity(gm_EntitySlotTable + off);
-								if (obj != 0 && *(char*) (gm_EntitySlotTable + 2 + off) != 7) {
+								if (obj != 0 && *(gm_EntitySlotTable + 2 + off) != 7) {
 									cm_SendSellObjekt(-1, *(int*) (rec + 6), *item, 1,
 										gm_ActiveTownIndex, 0);
 								}

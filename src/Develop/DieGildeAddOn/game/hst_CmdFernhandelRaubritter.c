@@ -29,7 +29,7 @@ int __cdecl hst_CmdFernhandelRaubritter(int unused1, int unused2, char* s)
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x51;
 		*(int*) (msg + 8) = *(int*) (gm_CityEntity + 4);
-		msg[0x58] = (char) n;
+		msg[0x58] = n;
 		*(int*) (msg + 0xc) = -1;
 		msg[0x36] = 0x12;
 		msg[0x59] = c;

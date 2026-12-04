@@ -71,7 +71,7 @@ void __cdecl ai_DispatchMeisterAction(int* actionCtx)
 			}
 			free_rec = 0;
 			for (k = 0; free_rec == 0 && k < 0x40; k++) {
-				if (*(char*) ((char*) base + k * 0x18 + 0xd) > 1 &&
+				if (*((char*) base + k * 0x18 + 0xd) > 1 &&
 				    *(int*) ((char*) base + k * 0x18 + 0x10) == -1) {
 					free_rec = (char*) base + k * 0x18;
 				}
@@ -80,7 +80,7 @@ void __cdecl ai_DispatchMeisterAction(int* actionCtx)
 				return;
 			}
 			memset(m, 0, sizeof(m));
-			m[4] = (char) actionCtx[0];
+			m[4] = actionCtx[0];
 			*(int*) (m + 8) = *(int*) (gm_EntityIdField +
 			                           *(unsigned short*) (*(int*) (actionCtx[1] + 0x16c) + 0x27) * 0x21c);
 			*(int*) (m + 0xc) = *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1);
@@ -107,7 +107,7 @@ void __cdecl ai_DispatchMeisterAction(int* actionCtx)
 			n = actionCtx[6] / actionCtx[5] + actionCtx[8];
 		}
 		memset(m, 0, sizeof(m));
-		m[4] = (char) actionCtx[0];
+		m[4] = actionCtx[0];
 		*(int*) (m + 8) = *(int*) (gm_EntityIdField +
 		                           *(unsigned short*) (*(int*) (actionCtx[1] + 0x16c) + 0x27) * 0x21c);
 		*(int*) (m + 0xc) = *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1);
@@ -135,7 +135,7 @@ void __cdecl ai_DispatchMeisterAction(int* actionCtx)
 				actionCtx[8] = actionCtx[8] + 1;
 			}
 		}
-		m[0x58] = (char) *(int*) (m + 0x10);
+		m[0x58] = *(int*) (m + 0x10);
 		if (*(int*) (m + 0x10) == 0) {
 			actionCtx[7] = actionCtx[7] + 1;
 			return;
@@ -157,7 +157,7 @@ void __cdecl ai_DispatchMeisterAction(int* actionCtx)
 		rec = gm_QueryEntities(*(int*) (*(int*) (actionCtx[1] + 0x16c) + 0x5d), 2, 6, 0,
 		                   0xdd);
 		memset(m, 0, sizeof(m));
-		m[4] = (char) actionCtx[0];
+		m[4] = actionCtx[0];
 		*(int*) (m + 8) = *(int*) (gm_EntityIdField +
 		                           *(unsigned short*) (*(int*) (actionCtx[1] + 0x16c) + 0x27) * 0x21c);
 		*(int*) (m + 0xc) = *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1);
@@ -193,7 +193,7 @@ void __cdecl ai_DispatchMeisterAction(int* actionCtx)
 				actionCtx[8] = actionCtx[8] + 1;
 			}
 		}
-		m[0x58] = (char) *(int*) (m + 0x10);
+		m[0x58] = *(int*) (m + 0x10);
 		if (*(int*) (m + 0x10) == 0) {
 			actionCtx[7] = actionCtx[7] + 1;
 			return;
@@ -214,7 +214,7 @@ void __cdecl ai_DispatchMeisterAction(int* actionCtx)
 			n = actionCtx[6] / actionCtx[5] + actionCtx[8];
 		}
 		memset(m, 0, sizeof(m));
-		m[4] = (char) actionCtx[0];
+		m[4] = actionCtx[0];
 		*(int*) (m + 8) = *(int*) (gm_EntityIdField +
 		                           *(unsigned short*) (*(int*) (actionCtx[1] + 0x16c) + 0x27) * 0x21c);
 		*(int*) (m + 0xc) = *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1);
@@ -271,7 +271,7 @@ void __cdecl ai_DispatchMeisterAction(int* actionCtx)
 	}
 	if (rec == 0) {
 		memset(m, 0, sizeof(m));
-		m[4] = (char) actionCtx[0];
+		m[4] = actionCtx[0];
 		*(int*) (m + 8) = *(int*) (gm_EntityIdField +
 		                           *(unsigned short*) (*(int*) (actionCtx[1] + 0x16c) + 0x27) * 0x21c);
 		*(int*) (m + 0xc) = *(int*) (*(int*) (actionCtx[1] + 0x16c) + 1);

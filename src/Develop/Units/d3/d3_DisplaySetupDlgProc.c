@@ -59,7 +59,7 @@ int __stdcall d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM 
 			}
 			g_6777a8 = r;
 			SendMessageA(*(HWND*) ADDR_6B5DD4, 0x14b, 0, 0);
-			rows = (char*) (*(char**) 0x6b5dd0 + r * 0x508);
+			rows = (*(char**) 0x6b5dd0 + r * 0x508);
 			for (i = 0; i < *(unsigned int*) (rows + 0x500); i++) {
 				row = (char*) (*(int*) (rows + 0x504) + i * 0x10);
 				v = d3_GetFormatBpp(*(int*) (row + 0xc), (int) d3_GetFormatName(*(int*) (row + 0xc)));
@@ -88,7 +88,7 @@ int __stdcall d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM 
 		}
 		SendMessageA(*(HWND*) ADDR_6B5DD8, 0x14b, 0, 0);
 		for (i = 0; i < *(unsigned int*) ADDR_6B5DE8; i++) {
-			row = (char*) (*(char**) 0x6b5dd0 + i * 0x508);
+			row = (*(char**) 0x6b5dd0 + i * 0x508);
 			sprintf(text, (char*) 0x67780c, row + 0x200, row,
 			    *(unsigned short*) (row + 0x406), *(unsigned short*) (row + 0x404),
 			    *(unsigned short*) (row + 0x402), *(unsigned short*) (row + 0x400));
@@ -113,7 +113,7 @@ int __stdcall d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM 
 				if (r != 0) {
 					r = (int) d3_FormatGuid((Guid*) r, buf);
 					if (r != 0) {
-						io_WriteRegistryString(h, (int) 0x6777fc, (char*) r);
+						io_WriteRegistryString(h, 0x6777fc, (char*) r);
 					}
 				}
 			}
@@ -123,7 +123,7 @@ int __stdcall d3_DisplaySetupDlgProc(HWND hwnd, UINT msg, WPARAM wparam, LPARAM 
 				if (r != 0) {
 					r = (int) d3_FormatDisplayMode((int*) r, buf);
 					if (r != 0) {
-						io_WriteRegistryString(h, (int) 0x6777f4, (char*) r);
+						io_WriteRegistryString(h, 0x6777f4, (char*) r);
 					}
 				}
 			}

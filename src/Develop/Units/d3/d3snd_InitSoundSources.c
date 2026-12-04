@@ -11,7 +11,7 @@ int __cdecl d3snd_InitSoundSources(int count)
         goto fail;
     if (count != 0)
         d3snd_SourceCount = count;
-    tp_SoundSources = (SOUND_SOURCE*) m_alloc(d3snd_SourceCount * sizeof(SOUND_SOURCE), "d3snd_Init");
+    tp_SoundSources = m_alloc(d3snd_SourceCount * sizeof(SOUND_SOURCE), "d3snd_Init");
     if (tp_SoundSources != 0) {
         count = d3snd_SourceCount * sizeof(SOUND_SOURCE);
         __asm {

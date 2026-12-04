@@ -66,7 +66,7 @@ void __stdcall tb_TimerCallback(unsigned int id, unsigned int msg, unsigned long
 		}
 	}
 	if (tb_TimerOneshot != 0) {
-		(*(unsigned int*)&tb_TimerId) = timeSetEvent(tb_TimerDelay, (*(unsigned int*)tb_TimeCaps) + 5, tb_TimerCallback, 0, 0);
+		(*(unsigned int*)&tb_TimerId) = timeSetEvent(tb_TimerDelay, (*tb_TimeCaps) + 5, tb_TimerCallback, 0, 0);
 	}
 	g_6b7fbc = 0;
 }

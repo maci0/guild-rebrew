@@ -98,7 +98,7 @@ unsigned int __cdecl amt_ExecuteOfficeAction(char* e, unsigned int* target)
 			float g;
 			n = amt_FindOfficeSlotsByKind(target[1], 6, arr);
 			g = gm_GetEntitySkill(e, 4);
-			value = (int) (((gm_RandomFloat01() + 1.0f) * g * 15.0f + 5.0) * 2.55f);
+			value = (((gm_RandomFloat01() + 1.0f) * g * 15.0f + 5.0) * 2.55f);
 			for (k = 0; k < n; k++) {
 				id1 = arr[k].mplayerid;
 				if (id1 != *(int*) (e + 4) && id1 != -1)
@@ -141,7 +141,7 @@ unsigned int __cdecl amt_ExecuteOfficeAction(char* e, unsigned int* target)
 			float g;
 			n = amt_FindOfficeSlotsByKind(target[1], 6, arr);
 			g = gm_GetEntitySkill(e, 4);
-			value = (int) (((gm_RandomFloat01() + 1.0f) * g * 15.0f + 5.0) * 2.55f);
+			value = (((gm_RandomFloat01() + 1.0f) * g * 15.0f + 5.0) * 2.55f);
 			for (i = 0; i < n - 1; i++) {
 				id1 = arr[i].mplayerid;
 				if (id1 == *(int*) (e + 4) || id1 == -1)

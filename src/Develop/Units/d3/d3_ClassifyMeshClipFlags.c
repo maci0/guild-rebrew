@@ -33,9 +33,9 @@ void __cdecl d3_ClassifyMeshClipFlags(unsigned char mask, char* vertices, int ve
         if (a != 0 && !(faces[0x26] & 2)) {
             b = *(char**)(faces + 4);
             c = *(char**)(faces + 8);
-            fa = (unsigned char)a[0x4c];
-            fb = (unsigned char)b[0x4c];
-            fc = (unsigned char)c[0x4c];
+            fa = a[0x4c];
+            fb = b[0x4c];
+            fc = c[0x4c];
             if (!(fa & fb & fc & 0x3f)) {
                 faces[0x24] = ((fa | fb | fc) & 0x3f) | 0x80;
                 a[0x4c] |= 0x80;

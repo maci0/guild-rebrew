@@ -15,7 +15,7 @@ void __cdecl d2_CopyRgb24ToSurface16(int unused1, int unused2, unsigned int widt
                 pixels[y * width * 3 + x * 3],
                 pixels[y * width * 3 + x * 3 + 1],
                 pixels[y * width * 3 + x * 3 + 2]);
-            ((unsigned short*) *(char**) (surface + 0x1c))[y * *(int*) (surface + 0x10) + x] = (unsigned short) color;
+            ((unsigned short*) *(char**) (surface + 0x1c))[y * *(int*) (surface + 0x10) + x] = color;
         }
     }
 }

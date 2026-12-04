@@ -42,7 +42,7 @@ void __cdecl d2_ScrollWindow(int delta, int step, int k)
 	int sum;
 	int v;
 
-	scroll = *(int*) &SCROLL_WINDOWS[k].scroll;
+	scroll = *&SCROLL_WINDOWS[k].scroll;
 	base = SCROLL_WINDOWS[k].base;
 	sum = base + scroll;
 	if (sum > 0 && step < 0) {

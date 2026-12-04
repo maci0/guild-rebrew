@@ -14,5 +14,5 @@ float __cdecl gm_GetCharacterDistFromTarget(char* b, char* a)
 	pos_b.x = *(float*) (p + 0x4c);
 	pos_b.z = *(float*) (p + 0x54);
 	pos_a[0] -= pos_b.x;
-	return (float) sqrt((pos_a[1] - pos_b.z) * (pos_a[1] - pos_b.z) + pos_a[0] * pos_a[0]);
+	return sqrt((pos_a[1] - pos_b.z) * (pos_a[1] - pos_b.z) + pos_a[0] * pos_a[0]);
 }

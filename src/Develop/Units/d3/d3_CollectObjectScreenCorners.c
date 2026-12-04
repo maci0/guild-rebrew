@@ -75,11 +75,11 @@ unsigned char __cdecl d3_CollectObjectScreenCorners(int sceneObject, int* select
 	view[0] = 1.0f;
 	d3_UpdateObjectCameraTransform(sceneObject, d3_ActiveCamera, 0);
 	total = *(int*) (model + 0x44);
-	verts = (float*) m_alloc(total * 0x18, "!d3:TransformedPoints");
+	verts = m_alloc(total * 0x18, "!d3:TransformedPoints");
 	if (*(char*) (*(int*) (sceneObject + 0x1cc) + 0x4a0) != 0
 		&& (*(unsigned char*) (model + 0x2a1) & 2) != 0) {
-		bbox = (float*) m_alloc(total << 5, "!d3int:GetTextureBBoxVertices");
-		flags = (unsigned int*) m_alloc(total << 2, "!d3int:GetTextureBBoxRepeat");
+		bbox = m_alloc(total << 5, "!d3int:GetTextureBBoxVertices");
+		flags = m_alloc(total << 2, "!d3int:GetTextureBBoxRepeat");
 		for (i = 0; i < total; i++)
 			flags[i] = 1;
 		d3_BlendMeshVertices(*(unsigned int*) (sceneObject + 0x1cc), flags, bbox, 0);
@@ -120,8 +120,8 @@ unsigned char __cdecl d3_CollectObjectScreenCorners(int sceneObject, int* select
 			int idx;
 			idx = *(unsigned short*) (*(int*) (model + 0x280) + (i * 3 + j) * 2);
 			f = verts + idx * 6;
-			px = (int) f[0];
-			py = (int) f[1];
+			px = f[0];
+			py = f[1];
 			m = i * 3 + j;
 			if (py + px < selectionBounds[0x1a] + selectionBounds[0x19]) {
 				selectionBounds[0x19] = px;

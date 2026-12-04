@@ -45,7 +45,7 @@ void __cdecl gm_UpdateWeatherWave(void)
 	int hour;
 
 	ts.unit_0 = (*(Weather*)&g_7763a0).a;
-	ts.hour = (unsigned short) (*(Weather*)&g_7763a0).b;
+	ts.hour = (*(Weather*)&g_7763a0).b;
 	ts.minute = (*(Weather*)&g_7763a0).c;
 	ts.second = 0;
 	elapsedMinutes = gm_GetElapsedMinutes(&ts, &(*(GAME_TIMESTAMP*)&gm_GameTime));

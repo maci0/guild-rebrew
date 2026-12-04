@@ -64,7 +64,7 @@ int __cdecl d2_RunDivorceAction(char* p)
 		if (*(int*) (p + 0x194) < 8) {
 			return 0x22;
 		}
-		w = (float) gm_CalcPersonWealth(*(unsigned short*) p);
+		w = gm_CalcPersonWealth(*(unsigned short*) p);
 		s.n = gm_AccumulateTyped2(p);
 		if ((float) s.n / w < g_6660d8) {
 			return 0x22;
@@ -78,15 +78,15 @@ int __cdecl d2_RunDivorceAction(char* p)
 		cm_AppendCommandSyncField(4, 1, 0x5c, &s.sel);
 		cm_AppendCommandSyncField(2, 1, 0x50, &s.sel);
 		cm_RequestChangeAttribute();
-		m = (int) (w * g_664ee8);
+		m = (w * g_664ee8);
 		x = cm_RequestMoveCredits(*(int*) (obj + 4), *(int*) (p + 4), gm_ActiveTownIndex, m);
 		while (cm_GetCommandStatus(x) == 0) {
 			cm_StepCommandQueue();
 		}
 		return 0x11;
 	}
-	w = (float) gm_CalcPersonWealth(*(unsigned short*) p);
-	s.n = (int) (w * g_664ee8);
+	w = gm_CalcPersonWealth(*(unsigned short*) p);
+	s.n = (w * g_664ee8);
 	obj = gm_LookupEntityRecordById(*(int*) (p + 0x5c));
 	dlg = d2_LoadForm(0, 0, DIVORCE_FORM);
 	d2_SetOverlayAnimation(0, 0);

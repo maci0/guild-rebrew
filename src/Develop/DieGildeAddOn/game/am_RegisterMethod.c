@@ -28,14 +28,14 @@ int __cdecl am_RegisterMethod(AM_METHOD* d, char* ini)
      d->effects[i].type=amt_GetDesireByName(value);
      sprintf(key,"ShortChange%li",i+1);
      GetPrivateProfileStringA(name,key,str_empty,value,128,am_MethodIniPath);
-     d->effects[i].value=(float)atof(value);
+     d->effects[i].value=atof(value);
     } else {d->effects[i].type=0xff;d->effects[i].value=0;}
     sprintf(key,"LongDesire%li",i+1);
     if(GetPrivateProfileStringA(name,key,str_empty,value,128,am_MethodIniPath)) {
      d->other_effects[i].type=amt_GetDesireByName(value);
      sprintf(key,"LongChange%li",i+1);
      GetPrivateProfileStringA(name,key,str_empty,value,128,am_MethodIniPath);
-     d->other_effects[i].value=(float)atof(value);
+     d->other_effects[i].value=atof(value);
     } else {d->other_effects[i].type=0xff;d->other_effects[i].value=0;}
    }
    present=0;

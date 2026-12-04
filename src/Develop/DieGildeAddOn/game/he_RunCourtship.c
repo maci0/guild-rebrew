@@ -134,7 +134,7 @@ void __cdecl he_RunCourtship(char* e)
 			goto Lsend;
 		}
 		if (v == 1) {
-			e[0xb9] = (char) gm_CalcWerbungSteps(*(int*) (e + 0xac), *(int*) (e + 0xb0));
+			e[0xb9] = gm_CalcWerbungSteps(*(int*) (e + 0xac), *(int*) (e + 0xb0));
 			e[0xb8] = e[0xb8] + 1;
 		}
 		if (e[0xb8] >= e[0xb9]) {
@@ -210,7 +210,7 @@ void __cdecl he_RunCourtship(char* e)
 		*(int*) (msg + 0x14) = -1;
 		msg[0x30] = 2;
 		*(short*) (msg + 0x24) = gm_GameTime.d;
-		*(int*) (msg + 0x0c) = *(int*) (gm_EntityIdField + (unsigned short) gm_LocalPlayerSlot * 0x21c);
+		*(int*) (msg + 0x0c) = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 		*(int*) (msg + 0x1c) = gm_GameTime.b;
 		*(int*) (msg + 0x20) = gm_GameTime.c;
 		gm_AddTime((pos14_7f4c00*) (msg + 0x18), 2, 0, 0);

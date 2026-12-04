@@ -77,7 +77,7 @@ void __cdecl main_Menue(void)
 	b[0] = -1;
 	main_DrainWindowMessages();
 	io_PopQueuedInputState();
-	*(unsigned char*) &(*(unsigned char*)0x1468410) = 0;
+	*&(*(unsigned char*)0x1468410) = 0;
 	evt_ResetCurrentContextId();
 	v4 = (char*)d2_CreateOverlaySprite(0, 0, (*(short*)0xfb9072), (*(short*)0xfb9070), 0x5fea18, 0, 1);
 	while ((*(unsigned char *)v4 & 4) == 0) {
@@ -98,7 +98,7 @@ void __cdecl main_Menue(void)
 		ReportClientMessage((char *)0x624c98);
 	}
 	((void (__cdecl*)(float, float, int, int, int, int, int, int, int))0x43b950)(
-		(float)(*(short*)0xfb9072), (float)(*(short*)0xfb9070), 0, 0,
+		(*(short*)0xfb9072), (*(short*)0xfb9070), 0, 0,
 		(*(int*)0xfe73b4), (*(int*)0xfc2564), (*(int*)0xfc5348),
 		(*(short*)0xfb9072), (*(short*)0xfb9070));
 	(*(int*)0x6f22a4) = (*(int*)0x6f229c) + 1;
@@ -149,7 +149,7 @@ void __cdecl main_Menue(void)
 	}
 	d2_FreeOverlaySprite(v4);
 	d2_CreateOverlaySprite(0, 0, (*(short*)0xfb9072), (*(short*)0xfb9070), 0x5fea18, 0x5a, 10);
-	*(unsigned char*) &(*(unsigned char*)0x1468410) = 0;
+	*&(*(unsigned char*)0x1468410) = 0;
 	msx_SetAudioFadeDuration(2000);
 	read_profile = GetPrivateProfileStringA;
 	do {
@@ -173,7 +173,7 @@ void __cdecl main_Menue(void)
 				d2_ApplyElementEnabled(v5, 0);
 				if (((int (__cdecl*)(void))0x57bfa0)()) {
 					d2_InitDefaultMenueProfile();
-					*(unsigned char*) &(*(unsigned char*)0x6248a4) = 1;
+					*&(*(unsigned char*)0x6248a4) = 1;
 					strcpy(((char*)0x75dec0), (char*)0x624bf8);
 					*(int*) &(*(unsigned char*)0x6f23f8) = 0x89;
 					(*(int*)0x6f22a0) = 1;
@@ -247,7 +247,7 @@ label_53a8e3:
 				}
 			}
 		}
-		if (*(unsigned char*) &(*(unsigned char*)0x1468410) == 1) {
+		if (*&(*(unsigned char*)0x1468410) == 1) {
 			(*(int*)0x6f25b4) = 1;
 			(*(int*)0x6f22a0) = 1;
 		}

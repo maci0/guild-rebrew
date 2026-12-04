@@ -103,7 +103,7 @@ void __cdecl d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 	if (broadcastSlot >= 5) {
 		return;
 	}
-	miss = (gm_CheckPrivilege(ids[broadcastSlot], (char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), (int) big) & 2) != 0 ? -1 : 0;
+	miss = (gm_CheckPrivilege(ids[broadcastSlot], ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), (int) big) & 2) != 0 ? -1 : 0;
 	color = *(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x80 + broadcastSlot);
 	if (color < 0x2a) {
 		color = 1;
@@ -133,7 +133,7 @@ void __cdecl d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 	if (!(f < 5.0f)) {
 		f = 5.0f;
 	}
-	found = d2_AddElementToWindow(x / 2 - 0x18, 4, (int) ((float) yoff[broadcastSlot] + f), d2_CurrentWindowId);
+	found = d2_AddElementToWindow(x / 2 - 0x18, 4, ((float) yoff[broadcastSlot] + f), d2_CurrentWindowId);
 	d2_DrawSegmentedBar(x / 2 - 0x23, 0x3c, *(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x80 + broadcastSlot), 0x4df);
 	d2_SetForm(h, 3);
 	if (slot != 0) {
@@ -178,9 +178,9 @@ void __cdecl d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 
 			t = *(Tbebe*) (slot + 0x44);
 			gm_AddTime(&t, 5, 0, 0);
-			dur = (float) gm_GetElapsedMinutes(slot + 0x44, slot + 0x52);
+			dur = gm_GetElapsedMinutes(slot + 0x44, slot + 0x52);
 			*(float*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[found].value_1f4)) =
-				(float) gm_GetElapsedMinutes(slot + 0x44, (void*) &gm_GameTime) / dur;
+				(float) gm_GetElapsedMinutes(slot + 0x44, &gm_GameTime) / dur;
 		}
 		if (io_RightButtonReleased != 0 && tp_d2_SelectedControl == 0) {
 			d2_DialogCloseRequested = 1;
@@ -190,7 +190,7 @@ void __cdecl d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 				cm_RequestModifyHealth(*(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 4), -color);
 				msg.b36 = 1;
 				msg.b4 = 0x60;
-				msg.b5a = (unsigned char) broadcastSlot;
+				msg.b5a = broadcastSlot;
 				msg.f8 = *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 4);
 				msg.fc = *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 4);
 				cm_SendCopyEntityData(&msg);

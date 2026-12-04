@@ -16,7 +16,7 @@ void __cdecl gm_ChangeObjektZustand(int id, int delta)
 	char v;
 	unsigned char* r;
 
-	v = (char) delta;
+	v = delta;
 	r = gm_QueryEntities(0, 2, 7, 1, id);
 	if (r == 0) {
 		sprintf(buf, g_699aa4, id);

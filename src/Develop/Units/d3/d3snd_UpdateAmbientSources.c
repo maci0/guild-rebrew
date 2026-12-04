@@ -154,7 +154,7 @@ void __cdecl d3snd_UpdateAmbientSources(void)
 	center[0] = *(float*) (d3_ActiveCamera + 0x4c);
 	center[1] = *(float*) (d3_ActiveCamera + 0x50);
 	center[2] = *(float*) (d3_ActiveCamera + 0x54);
-	hint = (int) (*(float*) (d3_ActiveCamera + 0x50) - d3_SampleAverageTerrainHeight((float*) (d3_ActiveCamera + 0x4c)));
+	hint = (*(float*) (d3_ActiveCamera + 0x50) - d3_SampleAverageTerrainHeight((float*) (d3_ActiveCamera + 0x4c)));
 	if (hint > 2000) {
 		hint = 2000;
 	}
@@ -178,7 +178,7 @@ void __cdecl d3snd_UpdateAmbientSources(void)
 	id = *(int*) ((char*) cell + run * 344 + 0x154);
 	if (id <= 3 && id != 0) {
 		entries[0].id = id;
-		entries[0].volume = (int) (((double) (unsigned int) int_67769c[id] -
+		entries[0].volume = (((double) (unsigned int) int_67769c[id] -
 			(double) (unsigned int) int_67769c[id] * 0.0f / (flt_677684[id] * flt_677684[id])) *
 			(2000 - hint) * g_662a80);
 		entries[0].pan = 63;
@@ -229,10 +229,10 @@ fill_one:
 			angle = d3_TwoPi / (float) g_6b5d18;
 			sine = sin(angle);
 			cosine = cos(angle);
-			rotated[0] = (float) (dx * cosine + dz * sine);
-			rotated[2] = (float) (dz * cosine - dx * sine);
+			rotated[0] = (dx * cosine + dz * sine);
+			rotated[2] = (dz * cosine - dx * sine);
 			pos[0] = rotated[0] + center[0];
-			pos[1] = (float) (dy + center[1]);
+			pos[1] = (dy + center[1]);
 			pos[2] = rotated[2] + center[2];
 		}
 		for (slot = 0; slot < g_6b5d18; slot++) {
@@ -254,16 +254,16 @@ fill_one:
 			id = ((int*) d3sndw_SlotWaterIds)[slot];
 			if (id < 4) {
 				entries[count].id = id;
-				entries[count].volume = (int) (((double) (unsigned int) int_67769c[id] -
+				entries[count].volume = (((double) (unsigned int) int_67769c[id] -
 					(double) ((unsigned int) int_67769c[id] * steps * steps) / (flt_677684[id] * flt_677684[id])) *
 					(2000 - hint) * g_662a80);
-				entries[count].pan = (int) ((sum / volume + flt_1_0) * g_662b60);
+				entries[count].pan = ((sum / volume + flt_1_0) * g_662b60);
 				count++;
 			} else {
 				elapsed = (unsigned int) gm_GameTicks * 13 - g_6b5dc8;
 				if (elapsed > 60000 && elapsed < 120000) {
-					pan = (int) ((sum / volume + flt_1_0) * g_662b60);
-					volume = (int) (((double) (unsigned int) int_67769c[id] -
+					pan = ((sum / volume + flt_1_0) * g_662b60);
+					volume = (((double) (unsigned int) int_67769c[id] -
 						(double) ((unsigned int) int_67769c[id] * steps * steps) / (flt_677684[id] * flt_677684[id])) *
 						(2000 - hint) * g_662a80);
 					sb_PlayVoice(0, str_6776b8 + id * 25, 1, pan, volume, 0, 0);
@@ -273,7 +273,7 @@ fill_one:
 				}
 			}
 		}
-		radius = (float) (radius + 39.37);
+		radius = (radius + 39.37);
 	}
 	if (count == 2 && entries[0].id == entries[1].id && abs(entries[0].pan - entries[1].pan) < 31) {
 		count = 1;

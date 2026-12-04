@@ -23,7 +23,7 @@ int __cdecl gm_GetBuildingTechEffect(unsigned char* e, int kind, int flag)
 		}
 	}
 	if (flag) {
-		return (int) (sum * (gm_GetEntityMood(e) * 0.01) + 0.5);
+		return (sum * (gm_GetEntityMood(e) * 0.01) + 0.5);
 	}
 	return sum;
 }

@@ -19,13 +19,13 @@ int __cdecl gm_CheckPrivRank6Courtship(void* entity, void* request)
 	if (*(unsigned char*) ((char*) entity + 0xd) < 6) {
 		return 1;
 	}
-	if (*(int*) request == 3 && *(char*) ((char*) entity + 2) == 6) {
-		n = (*(char*) ((char*) entity + 9) ? 0x11e : 0x114) +
+	if (*(int*) request == 3 && *((char*) entity + 2) == 6) {
+		n = (*((char*) entity + 9) ? 0x11e : 0x114) +
 		    (*(unsigned char*) ((char*) entity + 0xd) & 0xff);
 		io_FormatTextBuffer(buf, 0x1d95, n);
 		d2_ShowPrivilegMessage(buf, 1, 0x657c7);
 		return 2;
-	} else if (*(int*) request == 1 && *(char*) ((char*) entity + 2) == 6) {
+	} else if (*(int*) request == 1 && *((char*) entity + 2) == 6) {
 		io_FormatTextBuffer((char*) request + 0x14, (int) "%s", 0x1d94);
 	}
 	return 2;

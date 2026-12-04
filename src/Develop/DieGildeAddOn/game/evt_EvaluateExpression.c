@@ -97,13 +97,13 @@ int __cdecl evt_EvaluateExpression(char* pEnd)
 			evt_ReadToken(*(char**) (evt_CurrentScript + 0x118), &t);
 			level = 0;
 			if (t.type == 1) {
-				*(char**) &evt_MemberScopeScript = 0;
+				*&evt_MemberScopeScript = 0;
 				level = t.u.num;
 			} else if (t.type == 4) {
 				n = evt_ExecuteCommand(t.u.sym);
 			}
 			if (t.type == 2) {
-				struct sym_428800* sym = (struct sym_428800*) t.u.sym;
+				struct sym_428800* sym = t.u.sym;
 				int pos = (int) *(char**) (evt_CurrentScript + 0x118);
 				int index;
 
@@ -125,10 +125,10 @@ int __cdecl evt_EvaluateExpression(char* pEnd)
 					n = ((int*) sym->data)[index];
 					break;
 				case 2:
-					n = ((char*) sym->data)[index];
+					n = (sym->data)[index];
 					break;
 				case 6:
-					n = (int) ((char*) sym->data + index * 0x60);
+					n = (int) (sym->data + index * 0x60);
 					{ char* src = (char*) n; char* dst = g_14cb440; char c; do { c = *src++; *dst++ = c; } while (c); }
 					break;
 				case 7:
@@ -146,7 +146,7 @@ int __cdecl evt_EvaluateExpression(char* pEnd)
 				evt_RequestScriptExit(evt_CurrentScript);
 				return 0;
 			} else if (t.type == 0xb) {
-				*(char**) &evt_MemberScopeScript = (char*) t.u.num;
+				*&evt_MemberScopeScript = (char*) t.u.num;
 				level = 2;
 				op = 2;
 				(*(char**) (evt_CurrentScript + 0x118))++;
@@ -218,6 +218,6 @@ int __cdecl evt_EvaluateExpression(char* pEnd)
 			}
 		}
 	}
-	*(char**) &evt_MemberScopeScript = 0;
+	*&evt_MemberScopeScript = 0;
 	return value;
 }

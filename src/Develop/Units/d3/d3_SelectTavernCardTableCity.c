@@ -50,7 +50,7 @@ void __cdecl d3_SelectTavernCardTableCity(void)
 			for (i = 0; i < 3; i++) {
 				RegisterStatusText(items[i], g_868354[i], 0);
 			}
-			d2_HoveredSceneObject = d3_FindSceneObjectAtScreenPoint((float) io_ActiveCursorX, (float) io_ActiveCursorY, 0x60, 1);
+			d2_HoveredSceneObject = d3_FindSceneObjectAtScreenPoint(io_ActiveCursorX, io_ActiveCursorY, 0x60, 1);
 			if (g_14ce8cc != 0 && d2_HoveredSceneObject != 0) {
 				(*(char**)&sv_ClickedObjekt) = d2_HoveredSceneObject;
 				for (i = 0; i < 3; i++) {

@@ -22,7 +22,7 @@ void __cdecl d3_FreeTable7e1d60(void)
 {
 	int* entry;
 
-	for (entry = (int*) &g_7e1d60; (int) entry < (int) ((int) &g_7e1d60 + 0x200); entry++) {
+	for (entry = (int*) &g_7e1d60; (int) entry < ((int) &g_7e1d60 + 0x200); entry++) {
 		if (*entry != 0) {
 			sb_ReleaseSampleBank(*entry);
 		}

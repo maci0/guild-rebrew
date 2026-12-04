@@ -60,8 +60,8 @@ int __cdecl ai_EvalRecipePriceRatios(Calc* p)
 	p->worst = 0;
 	sum = 0;
 	for (k = 0; k < p->count; k++) {
-		p->price[k] = (int) gm_GetSeasonPrice(p->goods[k], (*(char*)&gm_ActiveTownIndex));
-		p->need[k] = (int) eval_ObjektPreis2Credits(p->goods[k], 100);
+		p->price[k] = gm_GetSeasonPrice(p->goods[k], (*(char*)&gm_ActiveTownIndex));
+		p->need[k] = eval_ObjektPreis2Credits(p->goods[k], 100);
 		p->ratio[k] = (float) p->price[k] / p->need[k];
 		sum += p->ratio[k];
 		if (p->ratio[k] > p->ratio[p->best]) {

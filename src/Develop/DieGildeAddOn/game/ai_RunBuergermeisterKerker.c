@@ -46,7 +46,7 @@ int __cdecl ai_RunBuergermeisterKerker(char* actor, char* a2, char* target)
 	*(short*) (msg + 0x34) = gm_GameTimeTailWord;
 	*(int*) (msg + 0x58) = *(int*) (target + 4);
 	cm_SendLogAction(g_67eb20);
-	cm_RequestMoveCredits(-1, *(int*) (p + 2), (*(char*)&gm_ActiveTownIndex), (int) (gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f));
+	cm_RequestMoveCredits(-1, *(int*) (p + 2), (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f));
 	cm_SendCopyEntityData(msg);
 	cm_SendTraceEnd(g_67eb20);
 	return 0x3c;

@@ -57,14 +57,14 @@ char __cdecl d3_DrawRotatedTextureQuad(SCENE_RESOURCE* texture, int centerX, int
     unsigned int color;
     unsigned char opacity;
     int i;
-    opacity = (unsigned char)(int)(alpha * *(double*)0x5eb978);
+    opacity = (int)(alpha * *(double*)0x5eb978);
     if (!texture || texture->level <= 0 || !d3d_Device || !*(unsigned char*)0x633450 || *(int*)0x633b04 > 0) return 0;
     oldWidth = *(float*)0x5f9430;
     oldHeight = *(float*)0x5f9434;
     oldX = *(float*)0x5f9438;
     oldY = *(float*)0x5f943c;
     ++*(int*)0x633b04;
-    d3d_SetViewportProjection((float)*(int*)0x1463598, (float)*(int*)0x1463594, 0, 0,
+    d3d_SetViewportProjection(*(int*)0x1463598, *(int*)0x1463594, 0, 0,
         *(float*)0x5f9440, *(float*)0x5f9444);
     d3d_BeginScene(0, 0, 0);
     memset(vertices, 0, sizeof vertices);
@@ -74,7 +74,7 @@ char __cdecl d3_DrawRotatedTextureQuad(SCENE_RESOURCE* texture, int centerX, int
         ((unsigned char*)texture)[0x6e] & 1, (((unsigned char*)texture)[0x6e] >> 1) & 1);
     width *= *(float*)0x5eb7ac;
     height *= *(float*)0x5eb7ac;
-    textureSize = (float)texture->shifted;
+    textureSize = texture->shifted;
     halfWidth = width * textureSize;
     halfHeight = height * textureSize;
     corners[0][0] = halfWidth; corners[0][1] = halfHeight; corners[0][2] = 1; corners[0][3] = 1;
@@ -85,8 +85,8 @@ char __cdecl d3_DrawRotatedTextureQuad(SCENE_RESOURCE* texture, int centerX, int
     sine = sin(angle);
     cosine = cos(angle);
     for (i = 0; i < 4; ++i) {
-        vertices[i].x = (float)(cosine * corners[i][0] - sine * corners[i][1] + centerX);
-        vertices[i].y = (float)(sine * corners[i][0] + cosine * corners[i][1] + centerY);
+        vertices[i].x = (cosine * corners[i][0] - sine * corners[i][1] + centerX);
+        vertices[i].y = (sine * corners[i][0] + cosine * corners[i][1] + centerY);
         vertices[i].z = 0;
         vertices[i].rhw = 1;
         vertices[i].diffuse = color;

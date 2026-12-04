@@ -116,7 +116,7 @@ void __cdecl he_RunBefoerdern(char* action)
 		strcpy(name, (char*) (v6 + 0x1a8));
 		ch_DestroyCharacter((char*) v6);
 		*(unsigned int*) (ent + 0x184) = 0;
-		*(char*) (ent + 0x1f4) = 0;
+		ent[0x1f4] = 0;
 		p = ch_SpawnEntityCharacter(ent, v7, pos, rot, 0, 0);
 		*(char**) (ent + 0x184) = p;
 		if (p != 0) {

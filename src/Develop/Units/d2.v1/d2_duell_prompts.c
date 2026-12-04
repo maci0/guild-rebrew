@@ -54,7 +54,7 @@ void __cdecl d2_PromptDuellAcceptDialog(char* state)
 	d2_SetForm(h, 0);
 	io_AppendText((char*) (0x10de), *cut_ActivePlayerEntity);
 	state[0x94] = 0;
-	state[0x14] = (*(char*)str_empty);
+	state[0x14] = (*str_empty);
 	w = d2_AddWindowValueGauge((DUELL_WIN_WIDTH() - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(w, g_68bfbc * 75, 1);
 	while (main_RunFrameLoop(d2_PromptDuellAcceptDialog, cut_EventLoopFlags) != 0) {
@@ -99,7 +99,7 @@ void __cdecl d2_PromptDuellChoiceDialog(char* state, int* event)
 	b1 = d2_GetWindowListItem(h, 0, t + 1);
 	b2 = d2_GetWindowListItem(h, 0, t + 2);
 	state[0x94] = 4;
-	state[0x14] = (*(char*)str_empty);
+	state[0x14] = (*str_empty);
 	w = d2_AddWindowValueGauge((DUELL_WIN_WIDTH() - 300) / 2 - 8, 8, 300, 0, 100, 0x75, 0x42, d2_CurrentWindowId);
 	d2_UpdateProgressBar(w, g_68bfbc * 75, 1);
 	while (main_RunFrameLoop(d2_PromptDuellChoiceDialog, cut_EventLoopFlags) != 0) {

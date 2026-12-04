@@ -6,14 +6,14 @@ void __cdecl d3_EncodeTextureFlags(unsigned char *s, unsigned char *p, unsigned 
 
 	if (s != 0 && p != 0 && q != 0) {
 		a = s[0x68];
-		c = (unsigned char)(s[0x72] & 0x0f);
-		c = (unsigned char)(c + c);
-		c = (unsigned char)(c | (a & 0x20));
-		c = (unsigned char)(c + c);
-		c = (unsigned char)(c | ((a >> 3) & 2));
-		c = (unsigned char)(c | (a & 1));
+		c = (s[0x72] & 0x0f);
+		c = (c + c);
+		c = (c | (a & 0x20));
+		c = (c + c);
+		c = (c | ((a >> 3) & 2));
+		c = (c | (a & 1));
 		*p = c;
-		*q = (unsigned char)((s[0x6a] & 0x1f) | (unsigned char)(s[0x69] << 4));
+		*q = ((s[0x6a] & 0x1f) | (unsigned char)(s[0x69] << 4));
 	}
 }
 

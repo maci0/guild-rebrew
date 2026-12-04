@@ -98,9 +98,9 @@ int __cdecl d2_OpenTaschendiebstahlDialog(int unused, char* e)
 				}
 				if (p == 0) {
 					pkt.type = 0x49;
-					pkt.x8 = (*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (d2_VisitedBuilding + 0x27)].entity_id);
+					pkt.x8 = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (d2_VisitedBuilding + 0x27)].entity_id);
 					pkt.xc = *(int*) (d2_VisitedBuilding + 1);
-					pkt.name = (*(pos14_7f4c00*)&gm_GameTime);
+					pkt.name = (*&gm_GameTime);
 					pkt.x36 = 1;
 					pkt.x58 = *(int*) (e + 1);
 					pkt.x5c = *(int*) (d2_VisitedBuilding + 1);

@@ -16,7 +16,7 @@ int __cdecl cm_ClientExAllocAlchemist(int *p, unsigned char *out)
         out[1] = 0;
         *(int *)(out + 6) = 0;
     }
-    if (*(int *) &nt_ClientSocket != -1) {
+    if (*&nt_ClientSocket != -1) {
         *(int *) &g_699364 = p[5];
     } else {
         p[4] = rand();

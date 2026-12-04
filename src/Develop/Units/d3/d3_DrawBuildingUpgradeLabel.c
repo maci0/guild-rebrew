@@ -50,9 +50,9 @@ void __cdecl d3_DrawBuildingUpgradeLabel(char* sceneNode)
 	}
 	strcpy(key, sceneNode + 0x10);
 	if ((int) d2_InteriorBuilding != 0) {
-		item = (unsigned short*) gm_QueryEntities(*(int*) (ownerRec + 0x5d), 1, 4, 6);
+		item = gm_QueryEntities(*(int*) (ownerRec + 0x5d), 1, 4, 6);
 	} else {
-		item = (unsigned short*) gm_QueryEntities(*(int*) (ownerRec + 0x5d), 1, 4, 2);
+		item = gm_QueryEntities(*(int*) (ownerRec + 0x5d), 1, 4, 2);
 	}
 	while (item != 0) {
 		if (strcmpi(key,
@@ -65,7 +65,7 @@ void __cdecl d3_DrawBuildingUpgradeLabel(char* sceneNode)
 	if ((int) d2_InteriorBuilding == 0) {
 		return;
 	}
-	hit = (unsigned short*) gm_QueryEntities(*(int*) (ownerRec + 0x5d), 1, 0, 0xfd);
+	hit = gm_QueryEntities(*(int*) (ownerRec + 0x5d), 1, 0, 0xfd);
 found:
 	if (hit == 0) {
 		return;

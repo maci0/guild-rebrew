@@ -101,8 +101,8 @@ int __cdecl hst_HandleRndHandelsherr(int mode, int* pairs, int idx, char* text, 
 		    && (((Rec21c*)gm_EntitySlotTable)[i].cls < 0x1f || ((Rec21c*)gm_EntitySlotTable)[i].cls > 0x21)
 		    && (((Rec21c*)gm_EntitySlotTable)[i].cls < 0x28 || ((Rec21c*)gm_EntitySlotTable)[i].cls > 0x2d)
 		    && (((Rec21c*)gm_EntitySlotTable)[i].cls < 0x34 || ((Rec21c*)gm_EntitySlotTable)[i].cls > 0x39)
-		    && gm_IsSlotActivePerson((unsigned short) i) != 0) {
-			v = gm_CalcPersonWealth((unsigned short) i);
+		    && gm_IsSlotActivePerson(i) != 0) {
+			v = gm_CalcPersonWealth(i);
 			if (v > score[4] && hst_IsCandidateUnlisted(((Rec21c*)gm_EntitySlotTable)[i].key) != 0) {
 				score[4] = v;
 				found |= 1;
@@ -123,7 +123,7 @@ int __cdecl hst_HandleRndHandelsherr(int mode, int* pairs, int idx, char* text, 
 	if (found == 0) {
 		return 0;
 	}
-	r = &((Rec21c*)gm_EntitySlotTable)[ids[(unsigned short) gm_RandomMod(5)]];
+	r = &((Rec21c*)gm_EntitySlotTable)[ids[gm_RandomMod(5)]];
 	if (mode == 0) {
 		pairs[idx * 2 + 1] = r->key;
 	}

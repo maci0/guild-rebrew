@@ -83,7 +83,7 @@ void __cdecl gm_UpdateEntityPregnancy(char* entity)
 		} else {
 			id = -1;
 		}
-		if (*(char*) (ent + 2) == 6 || *(char*) (ent + 2) == 7) {
+		if (ent[2] == 6 || ent[2] == 7) {
 			count = 0;
 			p = ent + 0x68;
 			for (i = 0; i < 4; i++) {
@@ -103,7 +103,7 @@ void __cdecl gm_UpdateEntityPregnancy(char* entity)
 				id = -1;
 			}
 			other = ent;
-		} else if (*(char*) (entity + 2) == 6 || *(char*) (entity + 2) == 7) {
+		} else if (entity[2] == 6 || entity[2] == 7) {
 			count = 0;
 			p = entity + 0x68;
 			for (i = 0; i < 4; i++) {
@@ -165,10 +165,10 @@ void __cdecl gm_UpdateEntityPregnancy(char* entity)
 		for (i = 3, p = entity + 0x68; i < 8; i++, p += 4) {
 			if (*(int*) p != -1) {
 				e = gm_LookupEntityRecordById(*(int*) p);
-				if (*(char*) (e + 2) == 6 || *(char*) (e + 2) == 7 || *(char*) (e + 2) == 5) {
+				if (e[2] == 6 || e[2] == 7 || e[2] == 5) {
 					return;
 				}
-				if (*(char*) (e + 2) != 0xf) {
+				if (e[2] != 0xf) {
 					count++;
 				}
 			}
@@ -176,15 +176,15 @@ void __cdecl gm_UpdateEntityPregnancy(char* entity)
 		if (count == 4) {
 			return;
 		}
-		if (*(char*) (ent + 2) == 6 || *(char*) (ent + 2) == 7) {
+		if (ent[2] == 6 || ent[2] == 7) {
 			extra = 0;
 			for (i = 3, p = ent + 0x68; i < 8; i++, p += 4) {
 				if (*(int*) p != -1) {
 					e = gm_LookupEntityRecordById(*(int*) p);
-					if (*(char*) (e + 2) == 6 || *(char*) (e + 2) == 7 || *(char*) (e + 2) == 5) {
+					if (e[2] == 6 || e[2] == 7 || e[2] == 5) {
 						return;
 					}
-					if (*(char*) (e + 2) != 0xf) {
+					if (e[2] != 0xf) {
 						extra++;
 					}
 				}

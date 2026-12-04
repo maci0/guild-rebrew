@@ -78,8 +78,8 @@ void __cdecl io_FormatTextBuffer(char*, int, ...);
 /* ADDRESS: GOLDDE 0x005b7190 */
 int __cdecl d2_RunErpressungDialog(void* entity, void* request)
 {
-	unsigned char* p = (unsigned char*) entity;
-	int* q = (int*) request;
+	unsigned char* p = entity;
+	int* q = request;
 	D2_ERPRESSUNG_CRIME_REC recs[0x20];
 	char buf[0x200];
 	int c[0x20];
@@ -98,7 +98,7 @@ int __cdecl d2_RunErpressungDialog(void* entity, void* request)
 	int* rp;
 	D2_ERPRESSUNG_CRIME_REC* r;
 
-	if (*(unsigned char*) (p + 2) != 6 && *(unsigned char*) (p + 2) != 7) {
+	if (p[2] != 6 && p[2] != 7) {
 		e = gm_LookupEntityRecordById(q[0x85]);
 		if (e == 0) {
 			return 0x60;

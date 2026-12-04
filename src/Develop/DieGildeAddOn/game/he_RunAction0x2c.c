@@ -56,7 +56,7 @@ void __cdecl he_RunAction0x2c(char* action)
 	*(int*) (action + 0x84) = -1;
 	switch (*(int*) (action + 0x70)) {
 	case 0:
-		kind = (unsigned char) cm_GetCommandStatus(*(int*) (action + 0xd4));
+		kind = cm_GetCommandStatus(*(int*) (action + 0xd4));
 		if (!kind)
 			return;
 		a = (unsigned char*) gm_LookupEntityRecordById(*(int*) (action + 0xb0));
@@ -114,21 +114,21 @@ void __cdecl he_RunAction0x2c(char* action)
 		waitId = *(int*) (action + 0xac);
 		msg = (unsigned char*) pkt;
 		memset(pkt, 0, sizeof pkt);
-		*(unsigned char*) (msg + 0x74) = *(unsigned char*) (action + 0xc4);
+		msg[0x74] = *(unsigned char*) (action + 0xc4);
 		*(int*) (msg + 0x7c) = *(int*) (action + 4);
 		*(int*) (msg + 0x38) = *(int*) (action + 0xb0);
 		*(int*) (msg + 0x44) = *(int*) (action + 0xbc);
 		*(int*) (msg + 0x48) = *(int*) (action + 0xc0);
 		*(int*) (msg + 0x3c) = *(int*) (action + 0xb4);
-		*(unsigned char*) (msg + 0x30) =
-			(unsigned char) ((*(int*) (action + 0xc0) != -1) + 5);
+		msg[0x30] =
+			((*(int*) (action + 0xc0) != -1) + 5);
 		*(int*) (msg + 0x40) = *(int*) (action + 0xb8);
 		*(int*) (msg + 0x18) = gm_GameTime;
-		*(unsigned char*) (msg + 8) = 2;
-		*(unsigned char*) (msg + 0x26) = 0xa2;
+		msg[8] = 2;
+		msg[0x26] = 0xa2;
 		*(int*) (msg + 0x14) = -1;
 		*(int*) (msg + 0x0c) =
-		    *(int*) (gm_EntityIdField + (unsigned short) gm_LocalPlayerSlot * 0x21c);
+		    *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
 		*(int*) (msg + 0x1c) = gm_GameTimeHour;
 		*(int*) (msg + 0x20) = gm_GameTimeSliceDword;
 		*(unsigned short*) (msg + 0x24) = gm_GameTimeTailWord;

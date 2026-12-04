@@ -16,7 +16,7 @@ int* __cdecl d3snd_QueueSound(int code, int arg2, int text, int variation, int d
 		return 0;
 	p = d3snd_PrepareVoiceSample(code, arg2, text, variation);
 	if (p != 0) {
-		sb_SetVoiceVolume(p, (int) (g_681750 * 127.0f));
+		sb_SetVoiceVolume(p, (g_681750 * 127.0f));
 		d3snd_TrackQueuedVoice(p, delay);
 	}
 	return p;

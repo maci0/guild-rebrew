@@ -17,6 +17,6 @@ int __cdecl SetEmitterTimeAndAlpha(char** a, int* x, int* y, int* z, int* w)
 	*(int*) (e + 0xc4) = *x;
 	*(int*) (e + 0xc8) = *y;
 	*(int*) (e + 0xcc) = *z;
-	*(float*) (e + 0xc0) = (float) *w;
+	*(float*) (e + 0xc0) = *w;
 	return 0;
 }

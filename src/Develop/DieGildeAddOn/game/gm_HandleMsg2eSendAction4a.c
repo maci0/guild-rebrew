@@ -84,7 +84,7 @@ int __cdecl gm_HandleMsg2eSendAction4a(int* request)
 		message[0x36] = 1;
 		*(int*) (message + 0x5c) = v;
 		*(int*) (message + 8) = *(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 540 + 4);
-		*(pos14_7f4c00*) (message + 0x28) = (*(pos14_7f4c00*)&gm_GameTime);
+		*(pos14_7f4c00*) (message + 0x28) = (*&gm_GameTime);
 		*(short*) (message + 0x64) = *(unsigned short*) (request + 1) + 0x12e7;
 		*(int*) (message + 0x58) = *(int*) (e + 2);
 		*(int*) (message + 0x60) = *(int*) (p + 2);

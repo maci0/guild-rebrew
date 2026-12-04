@@ -7,7 +7,7 @@ void __cdecl ch_ValidateAllCharacterAllocations(void)
 {
 	int* entry;
 
-	for (entry = (int*) 0x14d0020; (int) entry < (int) 0x14d0c20; entry++) {
+	for (entry = (int*) 0x14d0020; (int) entry < 0x14d0c20; entry++) {
 		if (*entry != 0) {
 			ch_AssertValidCharacterSlot(*entry);
 		}

@@ -16,10 +16,10 @@ void __cdecl d3_BuildFloorBlendWeights(unsigned char* output, unsigned int size)
         right_bottom = 0;
         pixel = output;
         for (column = 0; column < size; ++column) {
-            pixel[0] = (unsigned char)(top >> 8);
-            pixel[1] = (unsigned char)(right_top >> 8);
-            pixel[2] = (unsigned char)(bottom >> 8);
-            pixel[3] = (unsigned char)(right_bottom >> 8);
+            pixel[0] = (top >> 8);
+            pixel[1] = (right_top >> 8);
+            pixel[2] = (bottom >> 8);
+            pixel[3] = (right_bottom >> 8);
             top -= top_step;
             bottom -= bottom_step;
             right_top += top_step;

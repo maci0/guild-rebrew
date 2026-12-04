@@ -152,7 +152,7 @@ void __cdecl ai_RunResourceMaster(Master47de* master)
 	ai_CollectBuildingGoodsPlan(meister, prod_slot, craft_slot);
 
 	if (ai_ProductionGoodsCount > 0) {
-		p2 = (int*) &ai_ProductionGoodsPlans[0].building_indices[0];
+		p2 = &ai_ProductionGoodsPlans[0].building_indices[0];
 		for (n = ai_ProductionGoodsCount; n != 0; n--) {
 			q = (char*) p2;
 			for (i = 4; i != 0; i--) {
@@ -389,7 +389,7 @@ after:
 		    && gm_EntitySlotTable[j].f184 != 0
 		    && *(int*) (gm_EntitySlotTable[j].f184 + 0x2c) == *(int*) (*(char**) (meister + 0x16c) + 1)
 		    && (gm_EntitySlotTable[j].host == 0 || *(unsigned char*) gm_EntitySlotTable[j].host != 0x28)
-		    && !(flag != 0 && (char*) meister == (char*) &gm_EntitySlotTable[j])) {
+		    && !(flag != 0 && meister == (char*) &gm_EntitySlotTable[j])) {
 			he_AssignActionSlot(*(char**) (meister + 0x16c), 0, gm_EntitySlotTable[j].id, 0);
 			st.avail++;
 		}
@@ -465,10 +465,10 @@ after:
 		}
 		g = plt_FindPlantInfo(ai_ProductionGoodsPlans[j].goods_id);
 		v = 0;
-		for (i = 0; i < *(int*) p2 && v < 4; i++) {
-			for (j = 0; v < 4 && j < *(int*) p2; j++) {
+		for (i = 0; i < *p2 && v < 4; i++) {
+			for (j = 0; v < 4 && j < *p2; j++) {
 				if ((int) *(unsigned char*) (*(int*) ((char*) p2 + 0x14)
-				                             + i * *(int*) p2 + j) != ch) {
+				                             + i * *p2 + j) != ch) {
 					continue;
 				}
 				if (plt_CheckZoneAvailability(n, j, i, *(unsigned char*) (g + 0x42)) == 0) {

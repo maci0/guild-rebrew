@@ -115,7 +115,7 @@ static __inline void start_production(AI_MASTER_ENTITY* e, PRODUCTION_GOODS_RECO
 {
 	p->flags |= 8;
 	ai_PlanGoodIngredients(e, p);
-	e->item = (unsigned short) p->goods_id;
+	e->item = p->goods_id;
 	if (fmt != 0) {
 		wsprintfA(msg, fmt, type_entry(p->goods_id) + 1);
 	}
@@ -200,7 +200,7 @@ void __cdecl ai_RunWorkshopMaster(Master47de* master)
 	}
 
 	slot = slot_at(*(unsigned short*) ((char*) e->root + 0x27));
-	if (*(char*) (slot + 2) == 6 &&
+	if (slot[2] == 6 &&
 	    (id = hp_PickWeightedProdItem(e->root)) != 0) {
 		for (scan = ai_ProductionGoodsPlans, i = 0; (char*) scan < (char*) 0x100dbc0; scan = (PRODUCTION_GOODS_RECORD*) ((char*) scan + 0x58), i++) {
 			if (scan->goods_id == id) {
@@ -307,13 +307,13 @@ after_start:
 		if (*(unsigned short*) slot == 0xffff) {
 			continue;
 		}
-		if (*(char*) (slot + 2) == 0x0a) {
+		if (slot[2] == 0x0a) {
 			continue;
 		}
 		if (*(int*) (slot + 0x16c) != e->root) {
 			continue;
 		}
-		if (*(char*) (slot + 0x165) == 0) {
+		if (slot[0x165] == 0) {
 			continue;
 		}
 		if (*(int*) (slot + 0x184) == 0) {

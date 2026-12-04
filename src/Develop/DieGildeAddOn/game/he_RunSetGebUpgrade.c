@@ -36,7 +36,7 @@ void __cdecl he_RunSetGebUpgrade(char* action)
 					mode = 0x60b;
 				}
 			}
-			rec = gm_EntitySlotTable + (unsigned short) (*(unsigned short*) (action + 8)) * 0x21c;
+			rec = gm_EntitySlotTable + (*(unsigned short*) (action + 8)) * 0x21c;
 			if (*(unsigned char*) (rec + 2) == 6) {
 				io_FormatTextBuffer(buf, 0x17e7, ent);
 				fcn_00545e80(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (action + 8)].entity_id, ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (action + 8)].entity_id,

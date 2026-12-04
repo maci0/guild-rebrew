@@ -38,9 +38,9 @@ int __cdecl gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a
 	} else {
 		memset(loc, 0, 0x21c);
 		p = (char*) loc;
-		strcpy((char*) p + 0x30, g_14a5770[2]);
+		strcpy(p + 0x30, g_14a5770[2]);
 	}
-	if (p == (char*) gm_CityEntity) {
+	if (p == gm_CityEntity) {
 		strcpy(nameOut, (char*) 0x868060 + gm_ActiveTownIndex * 0x2f4);
 		if (a2 != 2) {
 			return 1;
@@ -50,7 +50,7 @@ int __cdecl gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a
 	}
 	switch (a3 & 0xff) {
 	case 1:
-		strcpy(nameOut, (char*) p + 0x30);
+		strcpy(nameOut, p + 0x30);
 		if (a2 != 2) {
 			break;
 		}
@@ -63,25 +63,25 @@ int __cdecl gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a
 	case 2:
 		if (*(unsigned char*) (p + 0xd)) {
 			if (!p[0x40]) {
-				sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (p + 0xd)], 1, 4), (char*) p + 0x30);
+				sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (p + 0xd)], 1, 4), p + 0x30);
 			} else {
-				sprintf(nameOut, "%s %s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (p + 0xd)], 1, 4), (char*) p + 0x30, (char*) p + 0x40);
+				sprintf(nameOut, "%s %s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (p + 0xd)], 1, 4), p + 0x30, p + 0x40);
 			}
 		} else {
-			sprintf(nameOut, "%s", (char*) p + 0x30);
+			sprintf(nameOut, "%s", p + 0x30);
 		}
 		return 1;
 	case 3:
 		if (*(unsigned char*) (p + 0x166)) {
 			if (p[0x40]) {
-				sprintf(nameOut, "%s %s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + *(unsigned char*) (p + 0x166)], 1, 4), (char*) p + 0x30, (char*) p + 0x40);
+				sprintf(nameOut, "%s %s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + *(unsigned char*) (p + 0x166)], 1, 4), p + 0x30, p + 0x40);
 			} else {
-				sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + *(unsigned char*) (p + 0x166)], 1, 4), (char*) p + 0x30);
+				sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + *(unsigned char*) (p + 0x166)], 1, 4), p + 0x30);
 			}
 		} else if (p[0x40]) {
-			sprintf(nameOut, "%s %s", (char*) p + 0x30, (char*) p + 0x40);
+			sprintf(nameOut, "%s %s", p + 0x30, p + 0x40);
 		} else {
-			sprintf(nameOut, "%s", (char*) p + 0x30);
+			sprintf(nameOut, "%s", p + 0x30);
 		}
 		if (a2 != 2) {
 			break;
@@ -94,11 +94,11 @@ int __cdecl gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a
 		goto ret_one;
 	case 4:
 		if (*(unsigned char*) (p + 0x164)) {
-			sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x18f : 0x130) + *(unsigned char*) (p + 0x164)], 1, 4), (char*) p + 0x30);
+			sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x18f : 0x130) + *(unsigned char*) (p + 0x164)], 1, 4), p + 0x30);
 		} else if (*(unsigned char*) (p + 0x165)) {
-			sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x230 : 0x20d) + *(unsigned char*) (p + 0x165)], 1, 4), (char*) p + 0x30);
+			sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x230 : 0x20d) + *(unsigned char*) (p + 0x165)], 1, 4), p + 0x30);
 		} else {
-			sprintf(nameOut, "%s", (char*) p + 0x30);
+			sprintf(nameOut, "%s", p + 0x30);
 		}
 		if (a2 != 2) {
 			break;
@@ -114,28 +114,28 @@ int __cdecl gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a
 		return 1;
 	case 6:
 		if (p[0x40]) {
-			strcpy(nameOut, (char*) p + 0x40);
+			strcpy(nameOut, p + 0x40);
 		} else {
-			strcpy(nameOut, (char*) p + 0x30);
+			strcpy(nameOut, p + 0x30);
 		}
 		return 1;
 	case 7:
 		if (a2 == 2) {
 			if (ENDS_APOSTROPHE((char*) p + 0x40)) {
 				if (p[0x40]) {
-					sprintf(nameOut, "%s %s'", (char*) p + 0x30, (char*) p + 0x40);
+					sprintf(nameOut, "%s %s'", p + 0x30, p + 0x40);
 				} else {
-					sprintf(nameOut, "%s'", (char*) p + 0x30);
+					sprintf(nameOut, "%s'", p + 0x30);
 				}
 			} else if (p[0x40]) {
-				sprintf(nameOut, "%s %ss", (char*) p + 0x30, (char*) p + 0x40);
+				sprintf(nameOut, "%s %ss", p + 0x30, p + 0x40);
 			} else {
-				sprintf(nameOut, "%ss", (char*) p + 0x30);
+				sprintf(nameOut, "%ss", p + 0x30);
 			}
 		} else if (p[0x40]) {
-			sprintf(nameOut, "%s %s", (char*) p + 0x30, (char*) p + 0x40);
+			sprintf(nameOut, "%s %s", p + 0x30, p + 0x40);
 		} else {
-			sprintf(nameOut, "%s", (char*) p + 0x30);
+			sprintf(nameOut, "%s", p + 0x30);
 		}
 		goto ret_one;
 	case 8:
@@ -147,12 +147,12 @@ int __cdecl gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a
 		}
 		if (a2 == 2) {
 			if (ENDS_APOSTROPHE((char*) p + 0x30)) {
-				sprintf((char*) b1, "%s'", (char*) p + 0x30);
+				sprintf((char*) b1, "%s'", p + 0x30);
 			} else {
-				sprintf((char*) b1, "%ss", (char*) p + 0x30);
+				sprintf((char*) b1, "%ss", p + 0x30);
 			}
 		} else {
-			strcpy((char*) b1, (char*) p + 0x30);
+			strcpy((char*) b1, p + 0x30);
 		}
 		if (*(unsigned char*) (p + 0x166)) {
 			sprintf(nameOut, "%s %s", (char*) b2, (char*) b1);
@@ -184,12 +184,12 @@ int __cdecl gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a
 		}
 		if (a2 == 2) {
 			if (ENDS_APOSTROPHE((char*) p + 0x30)) {
-				sprintf((char*) b1, "%s'", (char*) p + 0x30);
+				sprintf((char*) b1, "%s'", p + 0x30);
 			} else {
-				sprintf((char*) b1, "%ss", (char*) p + 0x30);
+				sprintf((char*) b1, "%ss", p + 0x30);
 			}
 		} else {
-			strcpy((char*) b1, (char*) p + 0x30);
+			strcpy((char*) b1, p + 0x30);
 		}
 		sprintf(nameOut, "%s %s", (char*) (i != 0 ? b2 : b3), (char*) b1);
 		return 1;

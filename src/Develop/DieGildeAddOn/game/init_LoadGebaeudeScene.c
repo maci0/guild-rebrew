@@ -106,7 +106,7 @@ void __cdecl init_LoadGebaeudeScene(int prototypeIndex)
 		d3_SelectSceneContext(d3_CurrentContextIndex, 0);
 		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 0x160, (void (__cdecl*)(char*)) 0x5105a0);
 		d3_TraverseSceneObjects((char*) d3_ActiveScene, 0, 6, (void (__cdecl*)(char*)) 0x510bd0);
-		*p = (char) v;
+		*p = v;
 		d3_SelectSceneContext(saved, 0);
 		goto done;
 	}

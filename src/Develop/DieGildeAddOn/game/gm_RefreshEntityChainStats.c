@@ -78,7 +78,7 @@ void __cdecl gm_RefreshEntityChainStats(void)
 		cm_RequestChangeAttribute();
 		gm_QueuedCommandCount++;
 		cm_RequestChangeFloat(*(int*) (e + 4), 0x1e4, -(*(float*) (e + 0x1e4) - (*(double*) dmem + inv) * 0.5));
-		inv = (float) (-(*(float*) (e + 0xb4) - g_6640f0 * *(float*) (e + 0xb4)));
+		inv = (-(*(float*) (e + 0xb4) - g_6640f0 * *(float*) (e + 0xb4)));
 		cm_BeginSecondaryPacketDelta((int*) e);
 		cm_AppendDesireDelta(3, inv);
 		cm_SendChangeDesire();

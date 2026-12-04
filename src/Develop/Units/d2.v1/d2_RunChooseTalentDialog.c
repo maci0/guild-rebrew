@@ -102,9 +102,9 @@ int __cdecl d2_RunChooseTalentDialog(void)
 	v_id = -1;
 	for (i = 4; i < 6; i++) {
 		if (i < 4)
-			st[6 + st[i]] = (int) (st[6 + st[i]] + 21.0f);
+			st[6 + st[i]] = (st[6 + st[i]] + 21.0f);
 		else
-			st[6 + st[i]] = (int) (st[6 + st[i]] + 63.0);
+			st[6 + st[i]] = (st[6 + st[i]] + 63.0);
 	}
 	memcpy((void*) ADDR_7E1FC0, st, 44);
 	dlg = d2_LoadForm(0, 0, s_6a3bd4);
@@ -167,7 +167,7 @@ int __cdecl d2_RunChooseTalentDialog(void)
 				if (d2_DialogButtonAction == TALENT_ACCEPT_ACTION || io_LastKeyScancode == 0x1c) {
 					v_ret = 1;
 					for (i = 0; i < 5; i++)
-						((char*) ADDR_7E2430)[i] = (char) st[6 + i];
+						((char*) ADDR_7E2430)[i] = st[6 + i];
 					switch (st[4]) {
 					case 0:
 						*(char*) ADDR_7E23E0 = 0x1c;
@@ -216,12 +216,12 @@ int __cdecl d2_RunChooseTalentDialog(void)
 						k = j / 2;
 						if (j % 2 != 0) {
 							if (v_len > 0) {
-								st[6 + k] = (int) (st[6 + k] + 21.0f);
-								v_len = (int) (v_len - 21.0f);
+								st[6 + k] = (st[6 + k] + 21.0f);
+								v_len = (v_len - 21.0f);
 							}
 						} else if (st[6 + k] > ((int*) ADDR_7E1FD8)[k]) {
-							st[6 + k] = (int) (st[6 + k] - 21.0f);
-							v_len = (int) (v_len + 21.0f);
+							st[6 + k] = (st[6 + k] - 21.0f);
+							v_len = (v_len + 21.0f);
 						}
 					}
 				}

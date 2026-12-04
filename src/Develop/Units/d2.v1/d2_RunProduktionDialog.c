@@ -243,7 +243,7 @@ unsigned int __cdecl d2_RunProduktionDialog(unsigned char* building)
 											v33 = *(unsigned int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4);
 										}
 										v34 = *(unsigned int*) (p + 1);
-										*(char*) (tmpl + 0x04) = 4;
+										tmpl[0x04] = 4;
 										*(unsigned int*) (tmpl + 0x08) = v33;
 										*(int*) (tmpl + 0x0c) = v34;
 										*(int*) (tmpl + 0x10) = 0;
@@ -253,7 +253,7 @@ unsigned int __cdecl d2_RunProduktionDialog(unsigned char* building)
 										*(int*) (tmpl + 0x30) = *(int*) 0x7f4c08;
 										*(unsigned short*) (tmpl + 0x34) =
 										    *(unsigned short*) 0x7f4c0c;
-										*(char*) (tmpl + 0x36) = 1;
+										tmpl[0x36] = 1;
 										*(unsigned short*) (tmpl + 0x58) =
 										    *(unsigned short*) (row + 0x779160);
 										*(int*) (tmpl + 0x5c) = 0xffffffff;
@@ -347,7 +347,7 @@ after_input:
 							if (count <= k) {
 								if (dup && (int) cell <= 0x7796df) {
 									count++;
-									*cell = (int) *shop;
+									*cell = *shop;
 									cell += 0x16;
 								}
 								break;
@@ -431,7 +431,7 @@ after_input:
 			d2_RefreshWorkshopInventoryGrids(saved, 1, 0, building);
 			if (!main_RunFrameLoop((void*) 0x5944d0, 0x677c7)) {
 				d2_SetForm(saved, 2);
-				building[0x59] = (unsigned char) ((*(int*) (d2_CurrentWindowId * 0x3cc + 0x10161a0) +
+				building[0x59] = ((*(int*) (d2_CurrentWindowId * 0x3cc + 0x10161a0) +
 				                             *(int*) (d2_CurrentWindowId * 0x3cc + 0x1016198)) /
 				                            *(int*) (d2_CurrentWindowId * 0x3cc + 0x10161b4));
 				d2_DestroyForm(saved);

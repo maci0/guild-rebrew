@@ -20,7 +20,7 @@ int __cdecl gm_HandleMsg32DeductGood(int* request)
 	unsigned short* entity;
 	char* building;
 
-	ratio = (float)((gm_RandomMod(0xd) + 13.0) * 0.01);
+	ratio = ((gm_RandomMod(0xd) + 13.0) * 0.01);
 	entity = gm_LookupEntityRecordById(request[0]);
 	if (entity == 0)
 		return 1;

@@ -32,10 +32,10 @@ void __cdecl he_StartAbbau(char* obj)
 	dst = (Cpy14*) (obj + 0x52);
 	*dst = *(Cpy14*) (obj + 0x44);
 	*(Cpy14*) (obj + 0x60) = *(Cpy14*) (obj + 0x44);
-	*(float*) (obj + 0xb4) = (float) value;
+	*(float*) (obj + 0xb4) = value;
 	scaled = gm_CalcAvgEntityFavor(*(unsigned short*) (obj + 8), 8, obj + 0x8c) - 0.5;
-	*(char*) (obj + 0xc8) = 0;
-	*(float*) (obj + 0xc4) = (float) (scaled * 0.25);
+	obj[0xc8] = 0;
+	*(float*) (obj + 0xc4) = (scaled * 0.25);
 	id = gm_SearchTable67(*(int*) (obj + 0xb8));
 	for (p = (char*) &gm_EntitySlotTable; (int) p < ((int) &gm_EntitySlotTable + 0x65400); p += 0x21c) {
 		if (*(int*) (p + 0x17c) == (int) obj) {

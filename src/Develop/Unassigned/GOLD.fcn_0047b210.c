@@ -62,8 +62,8 @@ Img0047b210* __cdecl shp_CreateShapeFromSurface(int a1, int a2, int a3, int a4, 
 		}
 	}
 	if (r != 0) {
-		r->kind = (char) kind;
-		r->mode = (char) mode;
+		r->kind = kind;
+		r->mode = mode;
 	}
 	return r;
 }

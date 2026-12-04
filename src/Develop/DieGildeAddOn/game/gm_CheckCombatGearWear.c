@@ -52,7 +52,7 @@ char __cdecl gm_CheckCombatGearWear(char* entity)
 					if (r != 0) {
 						io_FormatTextBuffer(buf, 0x1bca, r * 2 + 0x9a8,
 						    *(unsigned short*) entity, *(int*) (entity + 0x16c));
-						he_PostEntityMessage(*(int*)&((ENTITY_RECORD_VIEW*)p)->entity_id, -1, buf, 0, 0x5f2, 0);
+						he_PostEntityMessage(*&((ENTITY_RECORD_VIEW*)p)->entity_id, -1, buf, 0, 0x5f2, 0);
 					}
 				}
 			}

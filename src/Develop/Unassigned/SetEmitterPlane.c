@@ -37,6 +37,6 @@ int __cdecl SetEmitterPlane(void** pp, int* normalX, int* normalY, int* normalZ,
 	*(float*) ((char*) obj + EMITTER_PLANE) = scaledX;
 	*(float*) ((char*) obj + EMITTER_PLANE + 4) = scaledY;
 	*(float*) ((char*) obj + EMITTER_PLANE + 8) = scaledZ;
-	*(float*) ((char*) obj + EMITTER_PLANE + 12) = (float) *distance;
+	*(float*) ((char*) obj + EMITTER_PLANE + 12) = *distance;
 	return 0;
 }

@@ -27,7 +27,7 @@ void __cdecl d2_UpdateScreenFade(Fade* t)
 	float elapsed;
 	float v;
 
-	elapsed = (float) (((unsigned int)tb_TimerTicks) - t->start);
+	elapsed = (((unsigned int)tb_TimerTicks) - t->start);
 	if (((unsigned int)tb_TimerTicks) - t->last > 3) {
 		elapsed = (float) (int) (t->last + 3) - (int) t->start;
 	}
@@ -51,7 +51,7 @@ void __cdecl d2_UpdateScreenFade(Fade* t)
 	if (((t->flags & 1) && v == 1.0f) || ((t->flags & 2) && v == 0.0f)) {
 		t->flags |= 4;
 	}
-	t->last = ((unsigned int)tb_TimerTicks);
+	t->last = (tb_TimerTicks);
 }
 
 /* ADDRESS: GOLDTL 0x004732c0 */

@@ -87,7 +87,7 @@ int __cdecl d2_RunDeathPactDialog(char* gebaeude)
 				p = (char*) ADDR_7F4E28;
 				h = 0;
 				do {
-					if (*(char*) p != 0) {
+					if (*p != 0) {
 						h = (char*) (ADDR_7F4CA0 + i * 0x21c);
 						break;
 					}

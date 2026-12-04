@@ -18,38 +18,38 @@ void __cdecl d3_UpdateSceneDetailLevel(char* scene, unsigned char force)
 	oldmode = (al >> 2) & 7;
 	if (d3_CurrentContextIndex == 0) {
 		if (*(int*) scene == 0x40 || g_778d24 >= 0x780) {
-			al = (unsigned char) ((al & 0xe7) | 4);
+			al = ((al & 0xe7) | 4);
 			*(unsigned char*) (scene + 0x8036) = al;
 			g_699b08 = 1;
 			unit = 1;
 		} else if (g_77666a == 0) {
-			al = (unsigned char) ((al & 0xf3) | 0x10);
+			al = ((al & 0xf3) | 0x10);
 			*(unsigned char*) (scene + 0x8036) = al;
 			g_699b08 = 4;
 			unit = 4;
 		} else if (g_77666a == 1) {
-			al = (unsigned char) ((al & 0xeb) | 8);
+			al = ((al & 0xeb) | 8);
 			*(unsigned char*) (scene + 0x8036) = al;
 			g_699b08 = 2;
 			unit = 2;
 		} else if (g_77666a == 2) {
-			al = (unsigned char) ((al & 0xe7) | 4);
+			al = ((al & 0xe7) | 4);
 			*(unsigned char*) (scene + 0x8036) = al;
 			g_699b08 = 1;
 			unit = 1;
 		}
 	} else {
 		if (g_77666a == 2) {
-			al = (unsigned char) ((al & 0xe7) | 4);
+			al = ((al & 0xe7) | 4);
 			*(unsigned char*) (scene + 0x8036) = al;
 			unit = 1;
 		} else {
-			al = (unsigned char) ((al & 0xeb) | 8);
+			al = ((al & 0xeb) | 8);
 			*(unsigned char*) (scene + 0x8036) = al;
 			unit = 2;
 		}
 	}
 	if (oldmode != ((*(unsigned char*) (scene + 0x8036) >> 2) & 7) || force != 0) {
-		d3_SetFloorDetailLevel(scene, (unsigned char) (unit >> 1), 1);
+		d3_SetFloorDetailLevel(scene, (unit >> 1), 1);
 	}
 }

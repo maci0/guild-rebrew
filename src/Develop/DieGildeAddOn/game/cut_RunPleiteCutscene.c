@@ -125,7 +125,7 @@ void __cdecl cut_RunPleiteCutscene(void* arg)
 	flags = gm_ClientModeFlags;
 	cut_StartTick = 0;
 	if ((flags & 8) != 0) {
-		*(char*) ((char*) obj + 8) = 0;
+		*((char*) obj + 8) = 0;
 		g_774954 = 1;
 		main_ExitToFrameHandler(g_5438c0);
 	} else {

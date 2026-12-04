@@ -167,7 +167,7 @@ label_5c752a:
 		if (v5 != -1 && d2_GetControlValue(v5) != 0) {
 			v5 = rec[-4];
 			if (gm_LookupWeaponSpec(v5) != 0) {
-				if (*(int*) gm_GetEquippedCombatGear(selected) != 0) {
+				if (*gm_GetEquippedCombatGear(selected) != 0) {
 					d2_ShowModalMessageBox(g_14aba9c, 4);
 					goto label_5c7572;
 				}

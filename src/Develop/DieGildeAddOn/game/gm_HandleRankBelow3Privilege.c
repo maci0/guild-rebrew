@@ -18,13 +18,13 @@ int __cdecl gm_HandleRankBelow3Privilege(char* entity, int* command)
 	}
 	if (*(unsigned char*) (entity + 0xd) < 3) {
 		r = 2;
-		if (v == 3 && *(char*) (entity + 2) == 6) {
+		if (v == 3 && entity[2] == 6) {
 			io_FormatTextBuffer(buf, (void*) 0x1d34,
-			    (*(char*) (entity + 9) != 0 ? 0x11e : 0x114) + *(unsigned char*) (entity + 0xd));
+			    (entity[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (entity + 0xd));
 			d2_ShowPrivilegMessage(buf, 0, 0x657c7);
 			return r;
 		}
-		if (v == 1 && *(char*) (entity + 2) == 6) {
+		if (v == 1 && entity[2] == 6) {
 			io_FormatTextBuffer((char*) command + 0x14, str_fmt_s, 0x1d33);
 		}
 		return r;

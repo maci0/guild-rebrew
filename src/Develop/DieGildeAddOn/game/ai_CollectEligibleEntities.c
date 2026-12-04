@@ -42,7 +42,7 @@ unsigned int __cdecl ai_CollectEligibleEntities(unsigned short* source, unsigned
 			*out = *(unsigned short*) ai_FeudTargetEntity;
 		}
 	}
-	if ((minFavor > *(double*) &dbl_0_0 || maxFavor < *(double*) &g_662c38) && minFavor < maxFavor) {
+	if ((minFavor > *(double*) &dbl_0_0 || maxFavor < *&g_662c38) && minFavor < maxFavor) {
 		checkFavor = 1;
 	}
 	base = amt_GetRoleLevel(*(unsigned char*) ((char*) source + 0x166));

@@ -120,7 +120,7 @@ void __cdecl d2_InitCombatUnitCards(void)
 			if (name != 0 && *name != 0) {
 				d2_CombatUnitCards[k].name = d2_AddElementToWindow(0x54, 0xf, (int) (*name + 0xdf), d2_CurrentWindowId);
 				d2_SetElementScale(d2_CombatUnitCards[k].name, -2);
-				d2_CombatUnitCards[k].label = d2_ShowTxt(0x54, 0x26, &(*(char*)str_empty), d2_CurrentWindowId);
+				d2_CombatUnitCards[k].label = d2_ShowTxt(0x54, 0x26, &(*str_empty), d2_CurrentWindowId);
 				((D2_CONTROL_TL*) d2_Controls)[d2_CombatUnitCards[k].label].font = 0x54;
 				((D2_CONTROL_TL*) d2_Controls)[d2_CombatUnitCards[k].label].width = 0x18;
 				((D2_CONTROL_TL*) d2_Controls)[d2_CombatUnitCards[k].label].value_06c = 1;
@@ -130,12 +130,12 @@ void __cdecl d2_InitCombatUnitCards(void)
 			D2_WIN_F2(d2_CombatUnitCards[k].win) = 0x54;
 			d2_CombatUnitCards[k].icon = d2_AddElementToWindow(0x28, 0x11, *(int*) (unit + 0x18c), d2_CurrentWindowId);
 			((D2_CONTROL_TL*) d2_Controls)[d2_CombatUnitCards[k].icon].value_058 = 1;
-			d2_CombatUnitCards[k].text = d2_ShowTxt(0, 0, &(*(char*)str_empty), d2_CurrentWindowId);
+			d2_CombatUnitCards[k].text = d2_ShowTxt(0, 0, &(*str_empty), d2_CurrentWindowId);
 			((D2_CONTROL_TL*) d2_Controls)[d2_CombatUnitCards[k].text].font = 0x54;
 			((D2_CONTROL_TL*) d2_Controls)[d2_CombatUnitCards[k].text].width = 0x80;
 			((D2_CONTROL_TL*) d2_Controls)[d2_CombatUnitCards[k].text].value_06c = 1;
-			length = (float)(gm_GetScaledEntitySkill((char*) unit, 3));
-			d2_DrawSegmentedBar(0x24, 0x41, (int)length, 0x4df);
+			length = (gm_GetScaledEntitySkill(unit, 3));
+			d2_DrawSegmentedBar(0x24, 0x41, length, 0x4df);
 			k++;
 		}
 	}

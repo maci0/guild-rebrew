@@ -100,7 +100,7 @@ void __cdecl cut_PlayHinrichtung(int eventRecord)
 	evt_StartGfxScript((char*) ((int) &str_fmt_s + 0x13f20), buf);
 	cut_WaitForScript(evt_StartGfxScript((char*) ((int) &str_fmt_s + 0x13ef4), (char*) ((int) &str_fmt_s + 0x3cc00)));
 	if (*(int*) (eventRecord + 0xc) == *(int*) (gm_LocalPlayerSlot * 0x21c + (int) &gm_EntityIdField)) {
-		gm_ApplyEntityHealthDelta(*p, (int) -(*(float*) ((char*) p + 0x1c) + 5.0f));
+		gm_ApplyEntityHealthDelta(*p, -(*(float*) ((char*) p + 0x1c) + 5.0f));
 	}
 	switch (*(char*) (eventRecord + 0x7c)) {
 	case 0:

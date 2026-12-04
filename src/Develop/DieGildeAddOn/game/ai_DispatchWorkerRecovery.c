@@ -115,7 +115,7 @@ void __cdecl ai_DispatchWorkerRecovery(WORKER_RECOVERY_UNIT* meister)
 	msg.type = 0x16;
 	msg.seed = ((WORKER_RECOVERY_ENTITY*)gm_EntitySlotTable)[*(unsigned short*)(meister->info + 0x27)].seed;
 	msg.id = *(int*)(meister->info + 1);
-	msg.pos = (*(pos14_7f4c00*)&gm_GameTime);
+	msg.pos = (*&gm_GameTime);
 	msg.flag = 1;
 	if (res != 0) {
 		msg.from = *(int*)(res + 2);

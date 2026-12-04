@@ -10,7 +10,7 @@ void __cdecl dd_UnlockDrawingBuffer(void);
 void __cdecl dd_DrawLine(int a, int b, int c, int d, int e)
 {
 	if (dd_LockDrawingBuffer()) {
-		dd_DrawLine16(a, b, c, d, (unsigned short)e);
+		dd_DrawLine16(a, b, c, d, e);
 		dd_UnlockDrawingBuffer();
 	}
 }

@@ -73,11 +73,11 @@ int __cdecl d3_BuildStockObjectMesh(char* o)
     if (((LockFn) (*mesh)[0x40 / 4])(mesh, 0, &ib) >= 0) {
         for (i = 0; i < *(int*) (o + 0x4c); i++) {
             for (j = 0; j < 3; j++)
-                ib[i * 3 + j] = (u16) (i * 3 + j);
+                ib[i * 3 + j] = (i * 3 + j);
         }
         ((UnlockFn) (*mesh)[0x44 / 4])(mesh);
     }
-    buf = (int*) m_alloc(*(int*) (o + 0x4c) * 0xc, "d3io:Adjacency");
+    buf = m_alloc(*(int*) (o + 0x4c) * 0xc, "d3io:Adjacency");
     fill_len = sizeof(eps);
     fill_dst = eps;
     __asm {

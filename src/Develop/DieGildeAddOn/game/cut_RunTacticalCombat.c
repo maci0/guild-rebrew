@@ -91,7 +91,7 @@ void __cdecl cut_RunTacticalCombat(int arg)
 					ch_SetAnimationPaused(((Unit**)ch_ContextCharacters)[i]->obj, g_772e94);
 				}
 			}
-			d2_ShowStatusBanner(&(*(char*)str_empty));
+			d2_ShowStatusBanner(&(*str_empty));
 		}
 		if (g_772e94 != 0) {
 			d2_ShowStatusBanner(g_14a97d4);
@@ -111,7 +111,7 @@ void __cdecl cut_RunTacticalCombat(int arg)
 						}
 					}
 				}
-				last = (unsigned int) tb_TimerTicks;
+				last = tb_TimerTicks;
 			}
 			if (((Game*)cut_ActivePlayerEntity)->player == g_68b79c) {
 				cut_ResolveCombatWinner(((Party*)g_772eb4));

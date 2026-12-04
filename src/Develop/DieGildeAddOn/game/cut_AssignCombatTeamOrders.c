@@ -72,7 +72,7 @@ void __cdecl cut_AssignCombatTeamOrders(char* teamActor)
 			}
 			e = ent[chosen];
 			if (e[0x1c4] == 0 || cut_RandFloat() > 0.25) {
-				e[0x1c4] = (char) auswahl;
+				e[0x1c4] = auswahl;
 				ent[chosen] = 0;
 			}
 			k--;

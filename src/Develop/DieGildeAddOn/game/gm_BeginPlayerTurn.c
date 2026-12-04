@@ -432,7 +432,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 	if (gm_ClientModeFlags & 8) {
 		char* p;
 
-		p = (char*) gm_StartFilteredEntitySearch(1, 0, 0x44);
+		p = gm_StartFilteredEntitySearch(1, 0, 0x44);
 		obj = gm_QueryEntities(*(int*) (p + 0x5d), 1, 4, 0x1d);
 		if (obj != 0) {
 			char* s;
@@ -489,7 +489,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 						if (32.0f > *(float*) &agebits) {
 							*(float*) &agebits = 32.0f;
 						}
-						if ((*(float*) &cand = (float) left) * g_662a6c > *(float*) &agebits) {
+						if ((*(float*) &cand = left) * g_662a6c > *(float*) &agebits) {
 							memset(evs, 0, sizeof(evs));
 							evs[0].id = 0x1c;
 							evs[0].kind = -1;
@@ -499,16 +499,16 @@ void __cdecl gm_BeginPlayerTurn(void)
 							evs[0].f58 = *(int*) ((char*) obj + 1);
 							cm_SendLogAction(0x67e330);
 							cm_RequestMoveCredits(-1, SLOT4(i), gm_ActiveTownIndex,
-								     (int) (*(float*) &agebits));
+								     (*(float*) &agebits));
 							cm_SendCopyEntityData(&evs[0]);
 							cm_SendTraceEnd(0x67e330);
 							ent = (int) gm_GetEntityTableEntry(SLOTPTR(i));
 							if (ent != 0) {
 								*(int*) (ent + 0x44) =
-									(int) ((float) *(int*) (ent + 0x44)
+									((float) *(int*) (ent + 0x44)
 									       + *(float*) &agebits);
 							}
-							leftw = (int) (*(float*) &cand - *(float*) &agebits);
+							leftw = (*(float*) &cand - *(float*) &agebits);
 							left = leftw;
 						}
 					}

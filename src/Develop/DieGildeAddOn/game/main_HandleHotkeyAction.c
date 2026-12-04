@@ -22,7 +22,7 @@ void __cdecl main_HandleHotkeyAction(void)
 {
 	int lvl;
 
-	lvl = (int) (g_7766a8 / 40 + g_6628cc);
+	lvl = (g_7766a8 / 40 + g_6628cc);
 	if (io_LastKeyScancode == 0 || d2_InsideBuildingActive == 1) {
 		return;
 	}

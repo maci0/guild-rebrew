@@ -119,7 +119,7 @@ void __cdecl d2_ShowCityTradeInfoDialog(char* building)
 			if (!(dt < g_665ed0)) {
 				dt = g_665ed0;
 			}
-			*(float*) (windowData + 0x3a4) = (float) dt;
+			*(float*) (windowData + 0x3a4) = dt;
 		} while (main_RunFrameLoop((void*) d2_ShowCityTradeInfoDialog, 0x677c7));
 		if (idx != -1) {
 			d2_DestroyForm(idx);

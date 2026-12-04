@@ -238,7 +238,7 @@ void __cdecl cut_RunAuction(int* arg)
 		if (bidCount < 2) {
 			done = 1;
 		} else if (start > 6) {
-			n = (int) ((unsigned) n >> 1);
+			n = ((unsigned) n >> 1);
 			if (bidCount < n) {
 				d3snd_QueueSoundIfAllowed(result, bank_bids,
 				    "_VERSTEIGERUNG_GEBOTE",
@@ -263,7 +263,7 @@ void __cdecl cut_RunAuction(int* arg)
 		    200);
 		d2_SetForm(dlg, 0);
 		io_AppendText((void*) 0x1aa5, (void*) building);
-		if (arg[3] == *(int*) (&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned short)gm_LocalPlayerSlot]
+		if (arg[3] == *(&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]
 		    .entity_id)) {
 			cm_SendSetGebBesitzer(*(int*) ((char*) building + 1),
 			    *(int*) (gm_CityEntity + 4),
@@ -276,7 +276,7 @@ void __cdecl cut_RunAuction(int* arg)
 		io_AppendText((void*) 0x1aa4,
 		    (void*) (*(unsigned short*) (char*) bidders[besti]),
 		    (void*) price);
-		if (arg[3] == *(int*) (&((ENTITY_RECORD*)gm_EntitySlotTable)[(unsigned short)gm_LocalPlayerSlot]
+		if (arg[3] == *(&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]
 		    .entity_id)) {
 						found = 0;
 			for (j = 0; j < 0x300; j++) {
@@ -293,21 +293,21 @@ void __cdecl cut_RunAuction(int* arg)
 			cm_SendSetGebBesitzer(*(int*) ((char*) building + 1),
 			    *(int*) (gm_CityEntity + 4),
 			    *(int*) ((char*) bidders[besti] + 4));
-			other = (int) gm_GetGuildHall(1);
+			other = gm_GetGuildHall(1);
 			other = gm_QueryEntities(*(int*) ((char*) other + 0x5d), 2, 6, 0, 0x115);
 			if (found == bidders[besti]) {
 				cm_RequestTransferCurrencyNoKill(*(int*) ((char*) other + 2),
 				    *(int*) ((char*) bidders[besti] + 4), 0,
-				    (int) (states[besti]
+				    (states[besti]
 				    * *(float*) 0x664090));
 			} else if (found != 0) {
 				cm_RequestTransferCurrencyNoKill(*(int*) ((char*) other + 2),
 				    *(int*) ((char*) bidders[besti] + 4), 0,
-				    (int) (states[besti]
+				    (states[besti]
 				    * *(float*) 0x664090));
 				cm_RequestTransferCurrencyNoKill(*(int*) (found + 4),
 				    *(int*) ((char*) bidders[besti] + 4), 0,
-				    (int) (states[besti]
+				    (states[besti]
 				    * *(float*) 0x662a3c));
 			} else {
 				cm_RequestTransferCurrencyNoKill(*(int*) ((char*) other + 2),

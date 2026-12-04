@@ -58,9 +58,9 @@ int __cdecl gm_ObjHalveWorkerLevel(char* cmd, char* arg)
 	}
 	for (i = 0; i < 768; i++) {
 		if ((*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].ptr_16c) == obj) {
-			val = (*(unsigned char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].level_1c5) % 2 + (*(unsigned char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].level_1c5) / 2;
-			cm_BeginPacketFieldDelta((char*) ((Ent*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i]), (*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id));
-			cm_AppendPacketFieldDelta(1, 1, (unsigned short) ((char*) &(*(unsigned char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].level_1c5) - cm_PacketDeltaBase), &val);
+			val = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].level_1c5) % 2 + (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].level_1c5) / 2;
+			cm_BeginPacketFieldDelta((char*) ((Ent*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i]), (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id));
+			cm_AppendPacketFieldDelta(1, 1, ((char*) &(*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].level_1c5) - cm_PacketDeltaBase), &val);
 			cm_RequestChangeAttribute();
 		}
 	}

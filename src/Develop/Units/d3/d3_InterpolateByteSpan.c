@@ -10,7 +10,7 @@ void __cdecl d3_InterpolateByteSpan(unsigned char* buf, int x0, int x1, unsigned
 	step = (float) (c1 - c0) / (x1 - x0);
 	v = c0;
 	for (i = x0; i <= x1; i++) {
-		buf[i] = (unsigned char) (v + 0.5f);
+		buf[i] = (v + 0.5f);
 		v += step;
 	}
 }
@@ -45,7 +45,7 @@ void __cdecl PrepareFloorWater(char* e)
 			strcpy(buf, e + 0x1a64 + v14 * 0x40);
 			_strupr(buf);
 			if (strstr(buf, (char*) 0x5fba9c) != 0) {
-				*(unsigned char*) (e + 0x1c6c) = (unsigned char) v14;
+				*(unsigned char*) (e + 0x1c6c) = v14;
 				break;
 			}
 		}
@@ -59,7 +59,7 @@ void __cdecl PrepareFloorWater(char* e)
 		goto teardown;
 	}
 
-	waterMask = (unsigned char*) m_alloc(*(int*) e * *(int*) e, (char*) 0x5fba84);
+	waterMask = m_alloc(*(int*) e * *(int*) e, (char*) 0x5fba84);
 	v9 = 0;
 	flag = 0;
 	if (*(int*) e - 4 > 0) {
@@ -154,7 +154,7 @@ void __cdecl PrepareFloorWater(char* e)
 							    *(unsigned char*) (*(int*) (e + 0x10) + v17 - 1) - 2);
 						}
 						d3_InterpolateByteSpan(*(unsigned char**) (e + 0x18) + *(int*) e * v13,
-						    v15, v14 - 1, (unsigned char) v10, (unsigned char) v12);
+						    v15, v14 - 1, v10, v12);
 					}
 					v14++;
 				} while (v14 < *(int*) e);
@@ -163,7 +163,7 @@ void __cdecl PrepareFloorWater(char* e)
 				v12 = MAX(1, *(unsigned char*) (*(int*) (e + 0x10)
 					+ (v13 + 1) * *(int*) e - 1) - 2);
 				d3_InterpolateByteSpan(*(unsigned char**) (e + 0x18) + *(int*) e * v13,
-				    v15, *(int*) e - 1, (unsigned char) v10, (unsigned char) v12);
+				    v15, *(int*) e - 1, v10, v12);
 			}
 			v13++;
 		} while (v13 < *(int*) e);
@@ -212,7 +212,7 @@ void __cdecl PrepareFloorWater(char* e)
 		} while (v13 < *(int*) e);
 	}
 
-	v7 = (unsigned char*) m_alloc(*(int*) e * *(int*) e, (char*) 0x5fba54);
+	v7 = m_alloc(*(int*) e * *(int*) e, (char*) 0x5fba54);
 	memset(v7, 0xff, *(int*) e * *(int*) e);
 	for (v13 = 0; v13 < *(int*) e - 1; v13++) {
 		for (v14 = 0; v14 < *(int*) e - 1; v14++) {
@@ -236,7 +236,7 @@ void __cdecl PrepareFloorWater(char* e)
 	}
 
 	if (*(unsigned char*) (e + 0x1c6d) != v4) {
-		pool = (char*) m_alloc(*(unsigned char*) (e + 0x1c6d) * 0x158,
+		pool = m_alloc(*(unsigned char*) (e + 0x1c6d) * 0x158,
 		    (char*) 0x5fba3c);
 		if (v4 > *(unsigned char*) (e + 0x1c6d)) {
 			memcpy(pool, *(void**) (e + 0x19e0),
@@ -292,7 +292,7 @@ void __cdecl PrepareFloorWater(char* e)
 			v15 = v14 + v13 * 8;
 			v5 = (int) (e + 0xe0 + v15 * 0x64);
 			if (*(unsigned char*) (v5 + 0x60) != 0) {
-				v6 = (int) (v5 + 0x34);
+				v6 = (v5 + 0x34);
 				if (*(int*) v6 == 0) {
 					*(int*) v6 = (int) m_alloc(
 					    *(int*) (e + 4) * *(int*) (e + 4) / 2 * 20, (char*) 0x5fba10);

@@ -30,7 +30,7 @@ int __cdecl gm_HandleCourtshipCommand(int entity, int* command)
 	if ((*command == 3 || *command == 1)
 	    && (*(int*) (entity + 0x5c) == -1
 	        || ((s = gm_LookupEntityRecordById(*(int*) (entity + 0x5c))) != 0
-	            && (*(char*) (s + 8) == 0 || *(char*) (s + 2) == 0x0f)))) {
+	            && (s[8] == 0 || s[2] == 0x0f)))) {
 		r = 2;
 		if (*command == 3) {
 			r = d2_RunCourtshipDialog(entity, command) | 2;

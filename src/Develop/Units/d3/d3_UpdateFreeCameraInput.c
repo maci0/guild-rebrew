@@ -79,8 +79,8 @@ int __cdecl d3_UpdateFreeCameraInput(void)
 	v20 = 0.0f;
 	v18 = 0.0f;
 	if (g_14ce8d8 != 0) {
-		g_6b85a8 = (int) io_ActiveCursorX;
-		g_6b85ac = (int) io_ActiveCursorY;
+		g_6b85a8 = io_ActiveCursorX;
+		g_6b85ac = io_ActiveCursorY;
 	}
 	else if (g_14ce8d0 != 0
 		&& *(int*) (g_1041d0c + 0x218) != 0
@@ -106,14 +106,14 @@ int __cdecl d3_UpdateFreeCameraInput(void)
 		else {
 			dy = 0;
 		}
-		g_6b85a8 = (int) io_PolledCursorState;
-		g_6b85ac = (int) io_PolledCursorY;
+		g_6b85a8 = io_PolledCursorState;
+		g_6b85ac = io_PolledCursorY;
 		v18 = (float) dx / g_14ce860 * g_6628fc;
 		v20 = (float) dy / g_14ce864 * g_6628fc;
 	}
 	if (g_14ce8ec != 0) {
-		g_6b85a8 = (int) io_PolledCursorState;
-		g_6b85ac = (int) io_PolledCursorY;
+		g_6b85a8 = io_PolledCursorState;
+		g_6b85ac = io_PolledCursorY;
 	}
 	else if (g_14ce8e4 != 0) {
 		if (g_6772c4 != 0) {
@@ -134,16 +134,16 @@ int __cdecl d3_UpdateFreeCameraInput(void)
 		else {
 			dy = 0;
 		}
-		g_6b85ac = (int) io_PolledCursorY;
-		g_6b85a8 = (int) io_PolledCursorState;
-		v21 = (float) ((float) dx / (unsigned int) g_14ce860);
+		g_6b85ac = io_PolledCursorY;
+		g_6b85a8 = io_PolledCursorState;
+		v21 = ((float) dx / (unsigned int) g_14ce860);
 		v19 = (float) dy / (float) (unsigned int) g_14ce864;
-		scale0 = (float) ((unsigned int) g_14ce860
+		scale0 = ((unsigned int) g_14ce860
 			/ (((float) fabs((float) dx) + g_6629c8)
 			* g_66293c));
 		if (g_6628b0 < scale0)
 			scale0 = g_6628b0;
-		scale1 = (float) (((float) fabs((float) dy) + g_6629c8)
+		scale1 = (((float) fabs((float) dy) + g_6629c8)
 			* g_66293c
 			/ (float) (unsigned int) g_14ce864);
 		if (g_6628b0 < scale1)
@@ -154,7 +154,7 @@ int __cdecl d3_UpdateFreeCameraInput(void)
 	if (g_14ce8e4 == 0 && g_14ce8d0 == 0 && g_6772c4 == 0) {
 		g_6772c4 = 1;
 		d2_ToggleMouseClipBounds(1);
-		io_SetMouseCursorPos((int) io_ActiveCursorX, (int) io_ActiveCursorY);
+		io_SetMouseCursorPos(io_ActiveCursorX, io_ActiveCursorY);
 	}
 	if (g_14ce904 != 0) {
 		rotate[2] = rotate[2] + flt_100_0;
@@ -186,7 +186,7 @@ int __cdecl d3_UpdateFreeCameraInput(void)
 	}
 	if (v14 != 0 || v15 != 0) {
 		char v3 = d3_StepObjectBasisTransform(g_1041d0c, rotate, motion, d3_ActiveCamera, v8, v7);
-		v15 = (char) ((unsigned char) v3 >> 1);
+		v15 = ((unsigned char) v3 >> 1);
 		v14 = v3 & 1;
 		if (v14 != 0)
 			d3_SetNodePosition(g_1041d0c, v8);

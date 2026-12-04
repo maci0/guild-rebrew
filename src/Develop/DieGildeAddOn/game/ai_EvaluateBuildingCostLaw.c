@@ -10,7 +10,7 @@ int __cdecl ai_EvaluateBuildingCostLaw(char* e, int unused, int* out)
 	int n;
 	int level;
 
-	n = (int) ((*(float*) (e + 0xac) - 2.0f) * 5.0f);
+	n = ((*(float*) (e + 0xac) - 2.0f) * 5.0f);
 	if (n < 4)
 		level = n;
 	else

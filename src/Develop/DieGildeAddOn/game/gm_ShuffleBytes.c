@@ -21,8 +21,8 @@ void __cdecl gm_ShuffleBytes(unsigned char count, unsigned char* arr)
 	i = 0;
 	swaps = count / 2 + half_swaps;
 	while (i < swaps) {
-		idx_a = (unsigned char) gm_RandomMod(count);
-		idx_b = (unsigned char) gm_RandomMod(count);
+		idx_a = gm_RandomMod(count);
+		idx_b = gm_RandomMod(count);
 		if (idx_a != idx_b) {
 			tmp = arr[idx_a];
 			arr[idx_a] = arr[idx_b];

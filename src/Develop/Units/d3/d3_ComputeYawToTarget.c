@@ -35,9 +35,9 @@ float __cdecl d3_ComputeYawToTarget(char* obj, float* target)
 	y = td[1] * a[1];
 	dot = (td[0] * a[0] + td[2] * a[2]) + y;
 	dot = (-1.0f > dot ? -1.0f : dot) < 1.0f ? (-1.0f > dot ? -1.0f : dot) : 1.0f;
-	ang = (float) acos(dot);
-	s = (float) sin(*(double*) 0x5eb868);
-	c = (float) cos(*(double*) 0x5eb868);
+	ang = acos(dot);
+	s = sin(*(double*) 0x5eb868);
+	c = cos(*(double*) 0x5eb868);
 	rotated_x = s * a[2] + c * a[0];
 	if ((td[2] * (c * a[2] - s * a[0]) + rotated_x * td[0]) + y > 0.0f) {
 		ang = -ang;
@@ -80,9 +80,9 @@ float __cdecl d3_ComputeYawToTarget(char* obj, float* target)
 	y = td[1] * a[1];
 	dot = y + td[0] * a[0] + td[2] * a[2];
 	dot = ((-1.0f) > dot) ? -1.0f : ((dot < 1.0f) ? (((-1.0f) > dot) ? -1.0f : dot) : 1.0f);
-	ang = (float) acos(dot);
-	s = (float) sin(*(double*) ADDR_662988);
-	c = (float) cos(*(double*) ADDR_662988);
+	ang = acos(dot);
+	s = sin(*(double*) ADDR_662988);
+	c = cos(*(double*) ADDR_662988);
 	if (y + td[0] * (c * a[0] + s * a[2]) + td[2] * (c * a[2] - s * a[0]) > 0.0f) {
 		ang = -ang;
 	}

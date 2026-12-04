@@ -36,7 +36,7 @@ int __cdecl ai_StartRepairBuilding(int unused, char* e, int unused2, char* out, 
 		if (best != 0) {
 			f = gm_GetSeasonTreasury(e, gm_ActiveTownIndex) * 0.95f;
 			kind = minv < 50 ? 50 : 30;
-			amt = (float)(gm_CalcBuildingRepairCost(best, kind));
+			amt = (gm_CalcBuildingRepairCost(best, kind));
 			if (amt != 0.0f && !(amt > f)) {
 				out[0] = 4;
 				*(int*) (out + 4) = *(int*) (best + 1);
@@ -45,7 +45,7 @@ int __cdecl ai_StartRepairBuilding(int unused, char* e, int unused2, char* out, 
 				*(float*) (out + 0x14) = amt;
 				out2[0] = 7;
 				*(int*) (out2 + 4) = *(int*) (e + 4);
-				*(int*) (out2 + 8) = (int) f;
+				*(int*) (out2 + 8) = f;
 				*(int*) (out2 + 0x10) = 1;
 				return 0xf;
 			}
@@ -57,7 +57,7 @@ int __cdecl ai_StartRepairBuilding(int unused, char* e, int unused2, char* out, 
 				if (p[0x5a] & 5) {
 					return 0;
 				}
-				amt = (float)(gm_CalcBuildingRepairCost(p, *(int*) (out + 0x10)));
+				amt = (gm_CalcBuildingRepairCost(p, *(int*) (out + 0x10)));
 				if (amt != 0.0f && !(amt > *(unsigned int*) (out2 + 8))) {
 					*(float*) (out + 0x14) = amt;
 					return 0xf;

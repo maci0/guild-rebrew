@@ -47,8 +47,8 @@ int __cdecl ai_StartBetriebBauen(int target_action, short *ent, int mode, Cmd *o
 	ones = 0;
 	slot = 0;
 	idx = 0;
-	cap = (*(char *) ((char *) ent + 2) == 5) + 2;
-	if (*(char *) ((char *) ent + 2) == 3) {
+	cap = (*((char *) ent + 2) == 5) + 2;
+	if (*((char *) ent + 2) == 3) {
 		return 0;
 	}
 	if (target_action != 0) {
@@ -62,7 +62,7 @@ int __cdecl ai_StartBetriebBauen(int target_action, short *ent, int mode, Cmd *o
 		return 0;
 	}
 	v = gm_GetSeasonTreasury(ent, gm_ActiveTownIndex);
-	ratio = (int) ((float) v * 0.660000026f);
+	ratio = ((float) v * 0.660000026f);
 	o1.kind = 0;
 	o1.f1 = 0;
 	o1.f2 = 0;
@@ -162,7 +162,7 @@ int __cdecl ai_StartBetriebBauen(int target_action, short *ent, int mode, Cmd *o
 					t = t / 2 + t % 2;
 					if (type < t && v != 7) {
 						tmp = gm_GetTypeProductValue(*p + 1);
-						tmp = (int) ((float) tmp * 0.3f);
+						tmp = ((float) tmp * 0.3f);
 						if (tmp <= ratio) {
 							out1->kind = 5;
 							out1->f1 = *p + 1;

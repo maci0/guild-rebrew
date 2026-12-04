@@ -46,17 +46,17 @@ void __cdecl d3_SetViewportAndProjection(float fov, float aspect, float width, f
 {
 	struct D3D_DEV_CTX* dev;
 
-	dev = ((struct D3D_DEV_CTX*)g_6b5de0);
+	dev = (g_6b5de0);
 	if (dev == 0) {
 		return;
 	}
 	if (width != g_67a28c || height != g_67a290 || x != g_67a294 || y != g_67a298) {
-		((struct D3D_VIEWPORT8*) g_1052be0)->width = (unsigned long) width;
-		((struct D3D_VIEWPORT8*) g_1052be0)->height = (unsigned long) height;
+		((struct D3D_VIEWPORT8*) g_1052be0)->width = width;
+		((struct D3D_VIEWPORT8*) g_1052be0)->height = height;
 		((struct D3D_VIEWPORT8*) g_1052be0)->min_z = 0.0f;
 		((struct D3D_VIEWPORT8*) g_1052be0)->max_z = 1.0f;
-		((struct D3D_VIEWPORT8*) g_1052be0)->x = (unsigned long) x;
-		((struct D3D_VIEWPORT8*) g_1052be0)->y = (unsigned long) y;
+		((struct D3D_VIEWPORT8*) g_1052be0)->x = x;
+		((struct D3D_VIEWPORT8*) g_1052be0)->y = y;
 		dev->vtbl->SetViewport(dev, g_1052be0);
 		g_67a28c = width;
 		g_67a290 = height;
@@ -65,7 +65,7 @@ void __cdecl d3_SetViewportAndProjection(float fov, float aspect, float width, f
 	}
 	if (fov != g_67a2a4 || aspect != g_67a2a8 || znear != g_67a29c || zfar != g_67a2a0) {
 		D3DXMatrixPerspectiveFovLH(g_1052c00, fov, aspect, znear, zfar);
-		((struct D3D_DEV_CTX*)g_6b5de0)->vtbl->SetTransform(((struct D3D_DEV_CTX*)g_6b5de0), 3, g_1052c00);
+		((struct D3D_DEV_CTX*)g_6b5de0)->vtbl->SetTransform((g_6b5de0), 3, g_1052c00);
 		g_67a29c = znear;
 		g_67a2a0 = zfar;
 		g_67a2a8 = aspect;

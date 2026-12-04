@@ -10,7 +10,7 @@ int __cdecl msx_InitSample(int sampleHandle)
 {
 	int r = 0;
 
-	if (*(int*) &msx_Initialized != 0) {
+	if (*&msx_Initialized != 0) {
 		if (msx_FindSampleHandleIndex(sampleHandle) >= 0) {
 			AIL_init_sample(sampleHandle);
 		} else {

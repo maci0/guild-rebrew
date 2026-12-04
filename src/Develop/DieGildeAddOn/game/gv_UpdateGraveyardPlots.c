@@ -89,7 +89,7 @@ void __cdecl gv_UpdateGraveyardPlots(char* entity)
 				n = 0;
 				handle = -1;
 			}
-			slot = (char*) gm_LookupEntityRecordById(entry[1]);
+			slot = gm_LookupEntityRecordById(entry[1]);
 			if (slot == 0) {
 				result = entry[0];
 				k = g_6652f8[result];
@@ -97,7 +97,7 @@ void __cdecl gv_UpdateGraveyardPlots(char* entity)
 				for (i = 0; i < k; i++) {
 					if (((int*) entry[4])[i * 0x11] != -1) {
 						a = (gm_RandomFloat01() + 1.0f) * 0.5f;
-						value = (int) ((g_662c30 * *(unsigned char*) ((char*) entry + 0xc))
+						value = ((g_662c30 * *(unsigned char*) ((char*) entry + 0xc))
 							* g_6652e8[entry[0]] * a);
 						if (value > 0
 						    && ((gm_GetEntitySlotIndex((char*) *(int*) (entity + 0x65), entry) ^ gm_GameTime) & 1) == 0) {
@@ -115,7 +115,7 @@ void __cdecl gv_UpdateGraveyardPlots(char* entity)
 			}
 			a = (gm_RandomFloat01() + 1.0f) * 0.5f;
 			result = entry[0];
-			value = (int) ((g_662c30 * *(unsigned char*) ((char*) entry + 0xc))
+			value = ((g_662c30 * *(unsigned char*) ((char*) entry + 0xc))
 				* g_6652e8[result] * a);
 			if (value > 0) {
 				list = (char*) *(int*) (entity + 0x65);
@@ -139,8 +139,8 @@ void __cdecl gv_UpdateGraveyardPlots(char* entity)
 			if (slot == home) {
 				handle = gv_SendExtendProductionTime((int) slot, (int) entity, entry[0],
 					gm_GetEntitySlotIndex((char*) *(int*) (entity + 0x65), entry), 10, 0);
-			} else if (*(char*) (slot + 2) != 6 && *(char*) (slot + 2) != 7) {
-				value = gm_GetSeasonTreasury(slot, (char) gm_ActiveTownIndex);
+			} else if (slot[2] != 6 && slot[2] != 7) {
+				value = gm_GetSeasonTreasury(slot, gm_ActiveTownIndex);
 				if ((int) (value * g_66417c) > result) {
 					handle = gv_SendExtendProductionTime((int) slot, (int) entity, entry[0],
 						gm_GetEntitySlotIndex((char*) *(int*) (entity + 0x65), entry), 10, result);
@@ -160,10 +160,10 @@ void __cdecl gv_UpdateGraveyardPlots(char* entity)
 				*(int*) ((char*) block + 0x2c) = gm_GameTimeHour;
 				*(int*) ((char*) block + 0x58) = *(int*) (entity + 1);
 				*(unsigned char*) ((char*) block + 4) = 0x92;
-				*(unsigned short*) ((char*) block + 0x34) = (unsigned short) gm_GameTimeTailWord;
+				*(unsigned short*) ((char*) block + 0x34) = gm_GameTimeTailWord;
 				*(unsigned char*) ((char*) block + 0x36) = 9;
 				*(int*) ((char*) block + 0x5c) = entry[0];
-				*(char*) ((char*) block + 0x60) = (char) gm_GetEntitySlotIndex((char*) *(int*) (entity + 0x65), entry);
+				*((char*) block + 0x60) = (char) gm_GetEntitySlotIndex((char*) *(int*) (entity + 0x65), entry);
 				*(int*) ((char*) block + 0x64) = result;
 				*(int*) ((char*) block + 0x68) = 10;
 				handle = cm_SendCopyEntityData(block);
@@ -175,7 +175,7 @@ next_entry:
 	}
 	if (cm_CountOccupiedBuildingStats(entity) < 4)
 		gv_SendSpawnEntities(entity, gm_RandomMod(2) + 1);
-	if (home != 0 && (*(char*) (home + 2) == 6 || *(char*) (home + 2) == 7)) {
+	if (home != 0 && (home[2] == 6 || home[2] == 7)) {
 		if (count > 0)
 			he_NotifyContractBatch((int) home, (int) entity, count, total);
 		if (hits != 0)

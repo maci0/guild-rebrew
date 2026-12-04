@@ -45,7 +45,7 @@ void __cdecl ai_CalcProductionGoodProfit(PRODUCTION_GOODS_RECORD* good)
 				ingredient = &ai_ResourceRequests[good->building_indices[i]];
 				if (!(ingredient->price > -10000000000.0)) {
 					if (ingredient->parent_index != -1) {
-						ingredient->price = (float)(gm_GetSeasonPrice(ingredient->goods_id, gm_ActiveTownIndex) * 0.9);
+						ingredient->price = (gm_GetSeasonPrice(ingredient->goods_id, gm_ActiveTownIndex) * 0.9);
 					} else {
 						ingredient->price = gm_GetSeasonPrice(ingredient->goods_id, gm_ActiveTownIndex);
 					}

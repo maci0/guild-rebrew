@@ -123,7 +123,7 @@ void __cdecl d2_RunGeliebteDetailDialog(int a0, unsigned short* a1, int a2)
 					flags[3] = g_66601c;
 					io_FormatTextBuffer(cmd, 0x1a53);
 					io_FormatTextBuffer(buf, 0x1a54);
-					v10 = (unsigned short*) d2_OpenTargetPicker(flags,
+					v10 = d2_OpenTargetPicker(flags,
 						g_14abc88, 0, 0);
 					if (v10 != 0) {
 						io_FormatTextBuffer(title, 0x1a5b, 2, *v6,

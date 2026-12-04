@@ -70,7 +70,7 @@ int __cdecl plt_ExecutePlantSlotCommand(int cmd, char* result)
 			);
 			if (found != (char*) 0x0 && *(int*) (found + 0x10) == *(int*) (cmd + 0x1d)) {
 				d3_SelectSceneContext(d3_BuildingCategorySceneIndices[lpGebaeudePROT[*(unsigned char*) entity + *(unsigned char*) entity * 0x24c]], 1);
-				d3_DestroyObject((D3_OBJECT*) (*(void**) (found + 0x14)));
+				d3_DestroyObject((*(void**) (found + 0x14)));
 				*(void**) (found + 0x14) = 0;
 				init_SetPflanzenMap(found, 0);
 				*(int*) (found + 0x10) = -1;

@@ -125,7 +125,7 @@ void __cdecl d2_UpdateDependencyDiagram(unsigned char* a, unsigned short* b)
 		} else {
 			if (gm_QueryEntities(*(int*) ((char*) b + 0x14), 1, 0, ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id) != 0) {
 				st = 1;
-			} else if (*(unsigned short*) b != 0xfd ||
+			} else if (*b != 0xfd ||
 				   gm_QueryEntities(*(int*) (a + 0x5d), 1, 0, ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id) == 0) {
 				n = 0;
 				if (i > 0) {
@@ -190,8 +190,8 @@ skip_st3:
 					y = 0xdf;
 				}
 				((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_24 = d2_AddElementToWindow(3, 3, y, ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_1c);
-				*(int*) (&((D2_CONTROL_TL*)d2_Controls)[((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_24].value_064) = 1;
-				*(int*) (&((D2_CONTROL_TL*)d2_Controls)[((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_24].value_05c) = 1;
+				*(&((D2_CONTROL_TL*)d2_Controls)[((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_24].value_064) = 1;
+				*(&((D2_CONTROL_TL*)d2_Controls)[((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_24].value_05c) = 1;
 				d2_CurrentWindowId = h;
 				windowId = d2_CreateChildWindow(((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x - 0x18, ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].y + 0x32, 0x60, 0x11, 0x4510, v1);
 				((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_2c = windowId;
@@ -209,7 +209,7 @@ skip_st3:
 					y = 0xdf;
 				}
 				((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_24 = d2_AddElementToWindow(3, 3, y, ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_1c);
-				*(int*) (&((D2_CONTROL_TL*)d2_Controls)[((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_24].value_05c) = 1;
+				*(&((D2_CONTROL_TL*)d2_Controls)[((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_24].value_05c) = 1;
 				d2_CurrentWindowId = h;
 				windowId = d2_CreateChildWindow(((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].x - 0x18, ((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].y + 0x32, 0x60, 0x11, 0x4510, v1);
 				((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_2c = windowId;
@@ -235,7 +235,7 @@ skip_st3:
 				if (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id < 0x2dc) {
 					io_AppendText((char*) (((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].item_id * 2 + 0x9a8));
 				}
-				*(int*) (&((D2_CONTROL_TL*)d2_Controls)[((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_24].value_064) = 1;
+				*(&((D2_CONTROL_TL*)d2_Controls)[((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_24].value_064) = 1;
 			}
 			d2_CurrentWindowId = h;
 			((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].state = st;
@@ -263,7 +263,7 @@ skip_st3:
 			goto next;
 fnd:
 			*(float*) (&((D2_CONTROL_TL*)d2_Controls)[((DEPENDENCY_DIAGRAM_NODE*)d2_DependencyDiagramNodes)[i].unk_24].value_1f4) =
-				(float) gm_GetElapsedMinutes(q + 0x44, (void*) &gm_GameTime) /
+				(float) gm_GetElapsedMinutes(q + 0x44, &gm_GameTime) /
 				(float) gm_GetElapsedMinutes(q + 0x44, q + 0x52);
 next:			;
 		}

@@ -130,7 +130,7 @@ void __cdecl main_Menue(void)
 	if (!d3_LoadScene((char *)0x6a3b98, 0, 0)) {
 		ReportClientMessage((char *)0x6a3b70);
 	}
-	d3_SetViewport((float)g_1040494, (float)d2_ScreenHeight, 0, 0, d3_ViewportZNear, d3_ViewportZFar, d3_ProjectionDist, g_1040494, d2_ScreenHeight);
+	d3_SetViewport(g_1040494, d2_ScreenHeight, 0, 0, d3_ViewportZNear, d3_ViewportZFar, d3_ProjectionDist, g_1040494, d2_ScreenHeight);
 	g_774658 = g_774650 + 1;
 	*(int*) &gm_ClientModeFlags = 0;
 	v28 = 0x8c;
@@ -219,7 +219,7 @@ void __cdecl main_Menue(void)
 				d2_SetSlotVisibility(v5, 0);
 				if (d2_ChooseTutorial()) {
 					d2_InitDefaultMenueProfile();
-					*(unsigned char*) &gm_PlayerCount = 1;
+					*&gm_PlayerCount = 1;
 					strcpy(g_7e1d00, "Tutorial");
 					*(int*) &gm_ClientModeFlags = 0x89;
 					d2_DialogCloseRequested = 1;

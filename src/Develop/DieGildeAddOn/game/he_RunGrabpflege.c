@@ -71,7 +71,7 @@ void __cdecl he_RunGrabpflege(char* a0)
 	float f;
 
 	win = gm_GetSeason((int*) &gm_GameTime);
-	value = *(int*) &gm_GameTime.b & 0xffff;
+	value = *&gm_GameTime.b & 0xffff;
 	if (((float) value >= g_696550[win] || (float) value < g_696540[win])
 		&& ((Place579*) a0)->status != -1
 		&& ((Place579*) a0)->status != -2) {
@@ -89,7 +89,7 @@ void __cdecl he_RunGrabpflege(char* a0)
 	} else {
 		place->status = -1;
 	}
-	rec = (char*) gm_StartFilteredEntitySearch(1, 1, place->x10);
+	rec = gm_StartFilteredEntitySearch(1, 1, place->x10);
 	if (!rec) {
 		place->status = -1;
 	}
@@ -99,10 +99,10 @@ void __cdecl he_RunGrabpflege(char* a0)
 	}
 	if (place->status == 0) {
 		v = gm_GetElapsedMinutes(&place->posBC, &gm_GameTime);
-		f = (float) (4 - *(int*) slot) * v * *(float*) &g_662a3c;
+		f = (float) (4 - *(int*) slot) * v * *&g_662a3c;
 		if ((entity[0x165] == 0x1b || entity[0x165] == 0x1c)
 			&& (*(unsigned char*) (entity + 0x1b4) & 1)) {
-			f *= *(float*) &g_6628bc;
+			f *= *&g_6628bc;
 		}
 		place->add += f;
 		place->pos52 = gm_GameTime;
@@ -123,7 +123,7 @@ void __cdecl he_RunGrabpflege(char* a0)
 	if (place->status >= 0) {
 		return;
 	}
-	v = (int) place->add;
+	v = place->add;
 	if (slot != 0 && v > 0) {
 		gv_RequestUpdateProductionProgress(rec, place->xb0, place->xb4, v);
 		if (!entity) {

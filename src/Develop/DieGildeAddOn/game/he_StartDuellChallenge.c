@@ -44,14 +44,14 @@ void __cdecl he_StartDuellChallenge(char* t)
 	int n;
 	int i;
 
-	*(pos14_7f4c00*) (t + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
+	*(pos14_7f4c00*) (t + 0x52) = (*&gm_GameTime);
 	*(int*) (t + 0x70) = 2;
 	if ((t[0x78] & 2) == 0)
 		return;
 	firstEntity = gm_LookupEntityRecordById(*(int*) (t + 0xac));
 	secondEntity = gm_LookupEntityRecordById(*(int*) (t + 0xb0));
 	if (firstEntity == 0 || (*(int*) (firstEntity + 0x1c8) & 0x100) || secondEntity == 0 || (*(int*) (secondEntity + 0x1c8) & 0x200)) {
-		*(pos14_7f4c00*) (t + 0x52) = (*(pos14_7f4c00*)&gm_GameTime);
+		*(pos14_7f4c00*) (t + 0x52) = (*&gm_GameTime);
 		gm_AddTime((pos14_7f4c00*) (t + 0x52), 0, 2, 0);
 		*(int*) (t + 0x84) = cm_SendSetHE(-1, t);
 		return;

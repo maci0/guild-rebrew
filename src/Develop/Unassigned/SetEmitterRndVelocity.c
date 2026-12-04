@@ -25,7 +25,7 @@ int __cdecl SetEmitterRndVelocity(void** emitter, int* a2, int* a3, int* a4)
 	float y;
 	float z;
 
-	p = (char*) *emitter;
+	p = *emitter;
 	if (!m_is_tracked(p)) {
 		evt_LogScriptError(*(void**) &g_6b7e98,
 			*(int*) ((char*) *(void**) &g_6b7e98 + 0x118),
