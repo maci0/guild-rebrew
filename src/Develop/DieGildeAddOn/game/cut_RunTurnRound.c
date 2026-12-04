@@ -51,6 +51,8 @@ extern cmd_entry g_9b0844[];     /* 0x009b0844 */
 
 extern char s_68d580[]; /* "cut_type:%i" */
 extern char s_68b300[]; /* 0x0068b300 */
+extern char gm_EntityIdField[];
+extern char gm_EntitySlotTable[];
 
 int cut_GetRandSeed(void);
 void cut_ResetEventSlots(unsigned char*);

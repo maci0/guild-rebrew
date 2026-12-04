@@ -66,6 +66,8 @@ int main_RunFrameLoop(void* fn, int id);
 void d2_DestroyForm(int h);
 
 #pragma optimize("y", off)
+extern char gm_EntitySlotTable[];
+extern char str_dollar_C[];
 /* ADDRESS: GOLDTL 0x005a2580 */
 /* ADDRESS: GOLDDE 0x00587400 */
 void d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* entry)

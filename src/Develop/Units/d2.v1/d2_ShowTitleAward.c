@@ -9,6 +9,7 @@
 extern int gm_GameTime;
 extern char d2_UiActionModalActive;
 extern int tp_d2_ActiveHudSlot;
+extern int gm_GameTime;
 
 int d2_CreateActionPopupSlot(char*, short, short, char*, int);
 void he_FreeAction(char*);

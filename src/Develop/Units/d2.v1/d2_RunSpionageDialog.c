@@ -16,6 +16,7 @@ extern int g_14b5e0c;
 extern int g_14b5e10;
 extern int g_14b5e14;
 extern int g_14b5e18;
+extern char str_dollar_C[];
 
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);

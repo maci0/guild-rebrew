@@ -3,6 +3,8 @@ extern int tp_d2_QuadVertexBuffer;
 
 typedef int (__stdcall* fcn_0047c450_f)(void*, int, int, int, int, int);
 
+extern void * g_6b5de0;
+extern int tp_d2_QuadVertexBuffer;
 /* ADDRESS: GOLDDE 0x0046b440 */
 int d2_CreateQuadVertexBuffer(void)
 {

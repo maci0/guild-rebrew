@@ -33,6 +33,8 @@ extern char s_6a4008[]; /* "Wappen" */
 extern char s_6a3ffc[]; /* "Geschlecht" */
 extern char s_6a3ff4[]; /* "Glauben" */
 extern char s_6a3fe0[]; /* "Menu\\CHOOSEPLAYER" */
+extern int d2_RadioGroupItems[1];
+extern int d2_WindowMetricsView[1];
 
 int d2_CreateRadioGroup(int, ...);
 void d2_UpdateRadioGroup(int);
@@ -133,8 +135,6 @@ void d2_SelectControl(int);
 #define PLAYER_RADIO_SELECTED 0xfd2028
 #define PLAYER_RADIO_IDS 0xfd202c
 #else
-#define PLAYER_WINDOW_HEIGHT 0x1015f4c
-#define PLAYER_RADIO_SELECTED 0x102cbc8
 #define PLAYER_RADIO_IDS 0x102cbcc
 #endif
 /* ADDRESS: GOLDTL 0x0053d490 */

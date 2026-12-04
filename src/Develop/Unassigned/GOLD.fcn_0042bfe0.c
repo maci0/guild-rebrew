@@ -2,6 +2,7 @@
 #include "Develop/Unassigned/unassigned.h"
 typedef void (__stdcall *fcn_0042bfe0_f)(int);
 
+extern int msx_Initialized;
 /* ADDRESS: GOLD 0x0042bfe0 */
 int fcn_0042bfe0(int a1)
 {

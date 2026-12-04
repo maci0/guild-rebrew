@@ -10,6 +10,7 @@ typedef struct node99_save {
 	unsigned int next;
 } node99_save;
 #pragma pack(pop)
+extern char cm_LastObjectId[];
 /* SIZE 0x99 */
 
 unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);

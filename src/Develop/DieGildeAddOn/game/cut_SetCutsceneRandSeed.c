@@ -2,6 +2,7 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdio.h>
+extern unsigned int cut_RandomSeed;
 
 void cut_SetCutsceneRandSeed(int a)
 {

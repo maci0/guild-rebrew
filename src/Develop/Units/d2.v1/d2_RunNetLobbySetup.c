@@ -53,9 +53,7 @@ extern int tp_d2_SelectedControl;
 #define ADDR_779C6B 0x78a762
 #define ADDR_68D714 0x637d08
 #define ADDR_102D168 0xfd25c8
-#define ADDR_14CBCA0 0x71d770
 #define ADDR_7E240A 0x78a768
-#define ADDR_100F1DC 0x722064
 #define ADDR_7E22C0 0x78a78a
 #define ADDR_7E23EA 0x64c388
 #define ADDR_6A1E54 0x64c398
@@ -82,9 +80,7 @@ extern int tp_d2_SelectedControl;
 #define ADDR_779C6B 0x779c6b
 #define ADDR_68D714 0x68d714
 #define ADDR_102D168 0x102d168
-#define ADDR_14CBCA0 0x14cbca0
 #define ADDR_7E240A 0x7e240a
-#define ADDR_100F1DC 0x100f1dc
 #define ADDR_7E22C0 0x7e22c0
 #define ADDR_7E23EA 0x7e23ea
 #define ADDR_6A1E54 0x6a1e54
@@ -131,7 +127,7 @@ int d2_RunNetLobbySetup(void)
 		h = d2_LoadForm(0, 0, (char*)ADDR_68D714);
 		d2_CenterDialogWindows(h);
 		io_AppendText((char*) (0x87));
-		(*(int*)ADDR_100F1DC) = -1;
+		(d2_DialogButtonAction) = -1;
 		do {
 			if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
 				d2_DialogCloseRequested = 1;
@@ -190,7 +186,7 @@ int d2_RunNetLobbySetup(void)
 		h = d2_LoadForm(0, 0, (char*)ADDR_68D714);
 		d2_CenterDialogWindows(h);
 		io_AppendText((char*) (0x87));
-		(*(int*)ADDR_100F1DC) = -1;
+		(d2_DialogButtonAction) = -1;
 		do {
 			if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
 				d2_DialogCloseRequested = 1;
@@ -219,7 +215,7 @@ int d2_RunNetLobbySetup(void)
 	*(int*)((char*)ADDR_102D168 + *(int*)((char*)d2_Controls + (int)h * 0x2f4 + 0x88) * 0x220) |= 0x200;
 	*(int*)((char*)0x102d150 + *(int*)((char*)d2_Controls + (int)h * 0x2f4 + 0x88) * 0x220) = 0x26c;
 	*(int*)((char*)0x102d29c + *(int*)((char*)d2_Controls + (int)h * 0x2f4 + 0x88) * 0x220) = 0x26c;
-	(*(int*)ADDR_100F1DC) = -1;
+	(d2_DialogButtonAction) = -1;
 
 	do {
 		if (flag == 0) {
@@ -243,7 +239,7 @@ int d2_RunNetLobbySetup(void)
 			}
 		}
 
-		if (*(int*)ADDR_14CBCA0 == -1) {
+		if (nt_ClientSocket == -1) {
 			ret = -1;
 			d2_DialogCloseRequested = 1;
 			goto next;
@@ -317,7 +313,7 @@ int d2_RunNetLobbySetup(void)
 			}
 		}
 	next:
-		(*(int*)ADDR_100F1DC) = -1;
+		(d2_DialogButtonAction) = -1;
 		if (tp_d3_SceneState[1] != 0) {
 			if (gm_AreAllMultiplayerReady()) {
 				d2_DialogCloseRequested = 1;

@@ -6,6 +6,7 @@
 extern char* ch_ActionQueuePool;
 extern char* lpObjekteINST;
 extern char* lpObjektePROT;
+extern void * ch_CharacterSlots[];
 
 int vfs_WriteFigure(int a, int b, unsigned int handle);
 int ch_GetQueueEntryIndex(int a);

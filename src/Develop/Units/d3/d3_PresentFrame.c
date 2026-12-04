@@ -1,6 +1,7 @@
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 typedef void (__stdcall* D3_PRESENT_FN)(void*, int, int, int, int);
 
+extern void * g_6b5de0;
 #if defined(REBREW_GOLDDE)
 #define PRESENT_SURFACE 0x1473630
 #else

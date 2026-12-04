@@ -9,6 +9,7 @@ typedef struct Slot {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* txt_TextEntries[];
+extern char hst_CommandNames[27][64];
 
 int sprintf(char* buf, const char* fmt, ...);
 int atoi(const char* s);

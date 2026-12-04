@@ -1,6 +1,7 @@
 extern char he_ApEvents[];
 
 
+extern int he_ApEvents[256];
 /* ADDRESS: GOLD 0x0053f1b0 */
 /* ADDRESS: GOLDTL 0x00546f80 */
 /* ADDRESS: GOLDDE 0x0052d570 */

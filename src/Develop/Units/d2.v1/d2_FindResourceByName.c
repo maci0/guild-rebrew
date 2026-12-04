@@ -1,5 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
+extern char * d2_FileObjTable;
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00468880 */

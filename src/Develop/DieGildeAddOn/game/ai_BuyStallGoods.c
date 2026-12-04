@@ -39,11 +39,6 @@ void cm_SendCopyEntityData(void*);
  * The candidate list of the stall belongs to the entity table row of the
  * current shop; the first pass prefers a partner that the guild filter does
  * not already lock out, the fallback pass only accepts the first free one. */
-#if defined(REBREW_GOLD)
-#define ENTITY_TABLE_BASE 0x770b80
-#else
-#define ENTITY_TABLE_BASE 0x7f4ca0
-#endif
 
 /* ADDRESS: GOLDTL 0x00487470 */
 /* ADDRESS: GOLDDE 0x00476420 */

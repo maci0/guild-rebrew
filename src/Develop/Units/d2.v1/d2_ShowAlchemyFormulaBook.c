@@ -74,6 +74,8 @@ typedef struct D2_WIN {
 } D2_WIN;
 #endif
 #include "Develop/DieGildeAddOn/game/spiel.h"
+extern char str_dollar_C[];
+extern char str_fmt_s[];
 
 /* ADDRESS: GOLDTL 0x00585030 */
 /* ADDRESS: GOLDDE 0x0056acf0 */

@@ -54,6 +54,7 @@ extern char s_689ed4[];
 extern char s_689ec8[];
 extern char s_689ebc[];
 extern char s_68a124[];
+extern int gm_GameTime;
 
 #define flt_64 (64.0f)
 #define flt_time_scale (0.0005f)

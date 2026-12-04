@@ -3,13 +3,10 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #if defined(REBREW_GOLD)
 #define GRABPFLEGE_TABLE_END 0x7d60fc
-#define GRABPFLEGE_OWNER_FIELD 0x770b84
 #elif defined(REBREW_GOLDDE)
 #define GRABPFLEGE_TABLE_END 0x8022bc
-#define GRABPFLEGE_OWNER_FIELD 0x79cd44
 #else
 #define GRABPFLEGE_TABLE_END 0x85a21c
-#define GRABPFLEGE_OWNER_FIELD 0x7f4ca4
 #endif
 
 #include <string.h>

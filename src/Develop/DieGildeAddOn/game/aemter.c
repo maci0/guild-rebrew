@@ -4,6 +4,7 @@ extern double dbl_0_2;
 #include "Units/Error/error.h"
 #include "game_structs.h"
 #include "DieGildeAddOn/loadsave/loadsave.h"
+extern char * g_entity_type_table;
 
 #if !defined(REBREW_SERVER)
 #include <string.h>
@@ -1655,7 +1656,7 @@ int amt_GetOfficeGroup(int role)
 	if (role >= 0x28) {
 		return 0;
 	}
-	return *(int*) (0x68da6c + role * 0x18);
+	return *(int*) (((char*) g_office_role_templates + 0x4) + role * 0x18);
 }
 #endif
 
@@ -2584,7 +2585,7 @@ void amt_LoadOfficeSlots(int count, OFFICE_SLOT_EXPAND* p)
 		return;
 	}
 	for (i = 0; i < count; i++) {
-		p[i] = ((OFFICE_SLOT_EXPAND*) 0x9a9220)[*(unsigned char*) &p[i]];
+		p[i] = ((OFFICE_SLOT_EXPAND*) amt_OfficeSlots)[*(unsigned char*) &p[i]];
 	}
 }
 #endif

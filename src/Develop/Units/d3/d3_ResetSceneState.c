@@ -3,6 +3,8 @@
 #include <string.h>
 
 #pragma intrinsic(memcpy, memset)
+extern char d3_SceneEntries[];
+extern int lb_LocalClientId;
 
 void d3_ResetSceneState(void)
 {

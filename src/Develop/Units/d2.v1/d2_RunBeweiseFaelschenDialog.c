@@ -19,6 +19,7 @@ typedef struct D2_CONTROL_TL {
 } D2_CONTROL_TL;
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern int d2_WindowMetricsView[1];
 typedef struct { int mask; int b; } FAVOR_MASK_FILTER;
 typedef struct { int f0; int f4; int pad8[2]; int f10; int pad14[2]; int f1c[8]; int pad3c[5]; } ENTITY_QUERY_PARAMS;
 typedef struct {

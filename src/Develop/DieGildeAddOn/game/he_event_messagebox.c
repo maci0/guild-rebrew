@@ -22,6 +22,7 @@ extern int io_MessageBoxClickPending;
 extern pos14_7f4c00 gm_GameTime;
 extern Slot7f4ca2 gm_SlotTableKindView[768];
 extern int gm_EntityIdField;
+extern char str_fmt_s[];
 
 int gm_CompareGameTime(void*, void*);
 int d2_CreateActionPopupSlot(char*, int, int, char*, int);

@@ -22,6 +22,7 @@ extern int d2_NetLobbyForm;
 extern struct netslot nt_PublishedSessionSlot;
 extern char s_6a2e24[];
 extern char s_6a2e38[];
+extern char str_dollar_C[];
 
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);

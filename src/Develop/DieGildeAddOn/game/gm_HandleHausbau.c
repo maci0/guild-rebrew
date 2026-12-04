@@ -262,7 +262,7 @@ LfailB:
 				v29 = sqrt(v17[2] * v17[2] + v17[1] * v17[1] + v17[0] * v17[0]);
 				if (v29 < v21
 					&& d3_FindSceneObject(*(int*) (v11 + (int) lpGebaeudeINST + 0x61),
-						0x100, 0, ADDR_68149C)) {
+						0x100, 0, (int) str_dummy_TUER)) {
 					v13 = v11 + (int) lpGebaeudeINST;
 					v21 = v29;
 				}
@@ -284,7 +284,7 @@ LfailB:
 			v11 = 0;
 			do {
 				v8 = v18[v11];
-				v14 = (unsigned char*) d3_FindSceneObject(*(int*) (v13 + 0x61), 0x100, 0, ADDR_68149C);
+				v14 = (unsigned char*) d3_FindSceneObject(*(int*) (v13 + 0x61), 0x100, 0, (int) str_dummy_TUER);
 				if (v8 && *(int*) (v8 + 0x218) != 1 && v14) {
 					v24 = evt_LoadGfxScript((char*) HAUSBAU_SCRIPT_A);
 					if (v24) {
@@ -373,7 +373,7 @@ LfailB:
 					v29 = sqrt(v17[2] * v17[2] + v17[1] * v17[1] + v17[0] * v17[0]);
 					if (v29 < v21
 						&& (v24 = d3_FindSceneObject(*(int*) (v11 + (int) lpGebaeudeINST + 0x61),
-							0x100, 0, ADDR_68149C)) != 0) {
+							0x100, 0, (int) str_dummy_TUER)) != 0) {
 						v21 = v29;
 						v13 = v24;
 					}

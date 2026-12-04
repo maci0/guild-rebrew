@@ -2,6 +2,7 @@
 #include "Develop/Unassigned/unassigned.h"
 void d3_ReloadFloorTextureSlot(void);
 
+extern int d3_CurrentFloor;
 /* ADDRESS: GOLD 0x0043f930 */
 void d3_SetFloorTextureMode(unsigned char c)
 {

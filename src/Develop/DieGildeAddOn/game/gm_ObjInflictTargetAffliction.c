@@ -6,6 +6,7 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern short cm_PacketDeltaBase;
+extern char gm_EntitySlotTable[];
 
 int d2_RunCityScrollMapDialog(int a, int* dlg, char* txt, int c, int d);
 void io_FormatTextBuffer(char* buf, int fmt, ...);

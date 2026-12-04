@@ -3,6 +3,9 @@ extern char d2_FormPageWindows[];
 int d2_SelectFont(int);
 int d2_DrawWordWrappedText(int, int, int, int, int, int, int);
 
+extern char * d2_Controls;
+extern int d2_ScreenSurface;
+extern char d2_WindowElementIdView[];
 /* ADDRESS: GOLDTL 0x00532b40 */
 void d2_DrawActiveFormLabels(void)
 {

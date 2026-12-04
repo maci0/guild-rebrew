@@ -1,4 +1,5 @@
 #include <string.h>
+extern char gm_EntitySlotTable[];
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
