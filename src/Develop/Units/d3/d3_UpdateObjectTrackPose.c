@@ -25,7 +25,6 @@ void d3_SetObjectRotation(int obj, float* v);
 int strcmp(const char* a, const char* b);
 char* strcpy(char* a, const char* b);
 
-
 /* Inferred name: blends bound object animation tracks into child poses. */
 void d3_UpdateObjectTrackPose(int obj)
 {

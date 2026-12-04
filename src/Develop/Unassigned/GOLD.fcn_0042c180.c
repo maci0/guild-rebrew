@@ -2,7 +2,6 @@
 #include "Develop/Unassigned/unassigned.h"
 typedef void (__stdcall *F)(int, int, int);
 
-extern int msx_Initialized;
 /* ADDRESS: GOLD 0x0042c180 */
 int msx_GetStreamPosition(int a1, int a2)
 {

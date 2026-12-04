@@ -18,4 +18,9 @@ extern void ShutdownLogAndErrorHandler(void);
 void ShutdownClientLogAndErrorHandler(void);
 #endif
 
+
+#ifndef REBREW_SERVER
+void __cdecl ShutdownClientLogAndErrorHandler(void);
+#endif
+
 #endif /* ERROR_H */

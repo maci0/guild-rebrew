@@ -10,7 +10,6 @@ void d2_CloseWindow(int);
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern char gm_TownTable[];
 
 typedef struct
 {

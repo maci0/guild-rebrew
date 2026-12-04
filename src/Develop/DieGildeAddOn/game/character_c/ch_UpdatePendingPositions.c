@@ -45,7 +45,6 @@ void d3_SetNodePosition(char*, int*);
 void d3_SetObjectRotation(char*, float*);
 int d3_RemoveObjectAnim(char*);
 
-
 extern char str_empty[];
 D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
 void d3_InvalidateSubTreeFlags(char*, int);

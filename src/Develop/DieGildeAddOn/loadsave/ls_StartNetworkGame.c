@@ -8,7 +8,6 @@
 extern signed char gm_SelectedMissionIndex;
 extern unsigned char gm_PlayerCount;
 #pragma intrinsic(strcpy)
-extern int d2_SuppressOverlay;
 
 int sprintf(char *buf, const char *fmt, ...);
 char *strrchr(const char *s, int c);

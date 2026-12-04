@@ -8,7 +8,6 @@ void d3_UnlockSurface(void*);
 void d3_BuildTextureMipMaps(void*, int);
 void d3_PrecacheTexture(void*);
 
-extern char* d3_ActiveCamera;
 /* ADDRESS: GOLD 0x00446180 */
 int d3_BuildFloorTileTextures(char* object)
 {

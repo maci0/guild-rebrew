@@ -3,7 +3,6 @@
 extern char* d2_SelectedBuilding;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char io_LastKeyScancode;
 
 typedef struct {
 	unsigned char kind;

@@ -8,7 +8,6 @@ void d3_FreeObjectLightNodes(void* light, void* obj);
 void d3_TransformPointToView(void* light, void* cam, void* in_pos, void* out_pos);
 void d3_CollectObjectPointLighting(void* obj, D3_LIGHT_CTX* ctx);
 
-extern char* d3_ActiveCamera;
 /* ADDRESS: GOLD 0x00452d80 */
 char d3_UpdateChildObjectLightCallback(char* light, char* obj)
 {

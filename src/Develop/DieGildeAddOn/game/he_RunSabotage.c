@@ -12,7 +12,6 @@ extern short gm_GameTimeTailWord;
 extern float flt_1_0;
 extern float flt_32_0;
 
-
 extern int lpGebaeudePROT;
 extern char str_Sabotage[];
 extern char str_NACHRICHTEN_HS_18[];

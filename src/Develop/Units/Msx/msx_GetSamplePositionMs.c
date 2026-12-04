@@ -2,7 +2,6 @@
 #include "Develop/Units/Msx/msx.h"
 typedef void (__stdcall* f)(int, int, int);
 
-extern int msx_Initialized;
 /* ADDRESS: GOLDTL 0x0042aad0 */
 int msx_GetSamplePositionMs(int a1, int a2)
 {

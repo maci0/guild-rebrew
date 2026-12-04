@@ -22,7 +22,6 @@
 void* gm_FindNextFilteredEntity(void);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
-
 /* Inferred execution-context role/name; original source-unit ownership unresolved. */
 extern char* evt_CurrentScript;
 extern void evt_RunGfxScript(unsigned char*);

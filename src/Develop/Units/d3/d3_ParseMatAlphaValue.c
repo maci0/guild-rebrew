@@ -2,7 +2,6 @@
 int strtok(int a, char* b);
 int atoi(int a);
 
-extern char str_space[];
 /* ADDRESS: GOLDTL 0x0044d110 */
 void d3_ParseMatAlphaValue(int unused, char* p)
 {

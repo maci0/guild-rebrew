@@ -2,7 +2,6 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
-extern char gm_MissionJobs[];
 
 
 /* ADDRESS: GOLDDE 0x004a1e50 */

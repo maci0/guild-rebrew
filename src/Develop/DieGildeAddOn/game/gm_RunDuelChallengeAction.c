@@ -4,7 +4,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 extern int gm_TargetPersonTypeMask;
-extern int g_66601c;
 
 int gm_LookupEntityRecordById(unsigned int);
 unsigned short gm_RandomMod(unsigned short);

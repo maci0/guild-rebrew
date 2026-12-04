@@ -12,9 +12,7 @@ extern char* d2_CurrentWindow;
 extern int g_14abc88;
 extern int g_14abc90;
 extern int g_14abc94;
-extern int io_RightButtonReleased;
 extern int gm_TargetPersonTypeMask;
-extern int g_66601c;
 
 int d2_LoadForm(int a, int b, const char* name);
 void d2_SetForm(int dialog, int slot);

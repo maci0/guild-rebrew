@@ -3,8 +3,6 @@ void* m_alloc(int, int);
 void m_FreeTracked(void*);
 int d3d_LogResultError(char*, int, char*);
 
-extern int d3d_LastResult;
-extern int dd_ComResult;
 /* ADDRESS: GOLD 0x0045f600 */
 void d3_InitSurfaceCache(unsigned int capacity)
 {

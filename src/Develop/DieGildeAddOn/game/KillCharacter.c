@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
+#include "Develop/Units/d3/d3_object.h"
 
 
 int ch_DestroyCharacter(char* e);
