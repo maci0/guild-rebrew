@@ -7,7 +7,23 @@ typedef int (__cdecl *HST_HANDLER)(int, int*, int, char*, int*);
 
 
 
-/* Attested name: hst_ParseContext (log strings at 0x68092c, 0x68095c, 0x680990) */
+/* Attested name: hst_ParseContext (log strings at HST_BAD_CONTEXT, HST_WRONG_GROUP, HST_BAD_SLOT) */
+#if defined(REBREW_GOLDDE)
+#define HST_SELECTOR_NAMES 0x62ad88
+#define HST_SELECTOR_END 0x62ad97
+#define HST_BAD_SLOT 0x62afe0
+#define HST_BAD_CONTEXT 0x62af7c
+#define HST_WRONG_GROUP 0x62afac
+#define HST_HANDLERS 0x62ada8
+#else
+#define HST_SELECTOR_NAMES 0x680738
+#define HST_SELECTOR_END 0x680747
+#define HST_BAD_SLOT 0x680990
+#define HST_BAD_CONTEXT 0x68092c
+#define HST_WRONG_GROUP 0x68095c
+#define HST_HANDLERS 0x680758
+#endif
+
 /* ADDRESS: GOLDTL 0x004b2300 */
 /* ADDRESS: GOLDDE 0x004a0620 */
 int __cdecl hst_ParseContext(char* text, int* arg, int* out)
@@ -27,7 +43,7 @@ int __cdecl hst_ParseContext(char* text, int* arg, int* out)
 		return 0;
 	if (arg == 0)
 		return 0;
-	for (i = 0, t = (char*) 0x680738; (int) t < 0x680747; t += 5, i++) {
+	for (i = 0, t = (char*) HST_SELECTOR_NAMES; (int) t < HST_SELECTOR_END; t += 5, i++) {
 		if (*(int*) text == *(int*) t)
 			sel = i;
 	}
@@ -60,7 +76,7 @@ int __cdecl hst_ParseContext(char* text, int* arg, int* out)
 	id = atoi(buf);
 	text += 6;
 	if (id < 0 || id > 7) {
-		sprintf(buf, (char*) 0x680990, id);
+		sprintf(buf, (char*) HST_BAD_SLOT, id);
 		return 0;
 	}
 lookup:
@@ -74,7 +90,7 @@ lookup:
 				break;
 		}
 		if ((int) t >= (int) (hst_ContextNames + 15)) {
-			p = (char*) 0x68092c;
+			p = (char*) HST_BAD_CONTEXT;
 			goto error;
 		}
 		text += strlen(t);
@@ -82,17 +98,17 @@ lookup:
 			out[id * 2 + 2] = index;
 	}
 	if (index >= 0xf) {
-		p = (char*) 0x68092c;
+		p = (char*) HST_BAD_CONTEXT;
 		goto error;
 	}
-	index = ((HST_HANDLER*) 0x680758)[index](sel, out, id, text, arg);
+	index = ((HST_HANDLER*) HST_HANDLERS)[index](sel, out, id, text, arg);
 	if (index != 0)
 		return index;
 	if (out != 0)
 		*out = index;
 	return 0;
 wrong_group:
-	p = (char*) 0x68095c;
+	p = (char*) HST_WRONG_GROUP;
 error:
 	sprintf(buf, p);
 	return 0;

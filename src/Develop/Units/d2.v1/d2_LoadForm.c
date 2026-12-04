@@ -284,8 +284,10 @@ int __cdecl d2_LoadForm(short x, short y, char* name)
 }
 #else
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x463d60: addresses read from its body (D18) */
+#define FORM_ADDR(tl, de) (de)
 #define ADDR_1038580 0xfe5a64
 #else
+#define FORM_ADDR(tl, de) (tl)
 #define ADDR_1038580 0x1038580
 #endif
 /* ADDRESS: GOLDTL 0x00470820 */
@@ -352,7 +354,7 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 		strcat(formPath, formName);
 		strcat(formPath, ".form");
 	}
-	v15 = (int) vfs_Tfopen(formPath, (char*) 0x6750e8, (void*) vfs_RootDir);
+	v15 = (int) vfs_Tfopen(formPath, (char*) FORM_ADDR(0x6750e8, 0x620094), (void*) vfs_RootDir);
 	if (!v15) {
 		sprintf(v22, s_67d774, formName);
 		return -1;
@@ -362,19 +364,19 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 	v23[4] = 0;
 	if (v40 == 2) {
 		vfs_ReadData((char*) &formCount, 4, 1, (void*) v15);
-		vfs_ReadData((char*) 0x711a80, 0x101c, formCount, (void*) v15);
+		vfs_ReadData((char*) FORM_ADDR(0x711a80, 0x6bada0), 0x101c, formCount, (void*) v15);
 	} else {
 		v40 = 0;
 		vfs_fseek((void*) v15, 0, 0);
 		vfs_ReadData((char*) &formCount, 4, 1, (void*) v15);
-		vfs_ReadData((char*) 0x6b8b00, 0xed4, formCount, (void*) v15);
+		vfs_ReadData((char*) FORM_ADDR(0x6b8b00, 0x661e20), 0xed4, formCount, (void*) v15);
 	}
 	CloseVfsStream((void*) v15);
 	v35 = 1;
 	if (g_1038580) {
 		v15 = ADDR_1038580;
 		do {
-			if (v15 >= 0x1040604)
+			if (v15 >= FORM_ADDR(0x1040604, 0xfe5a64))
 				return -1;
 			v26 = (int*) (v15 + 700);
 			v15 += 700;
@@ -385,12 +387,12 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 	}
 	v44 = 0;
 	v15 = v35 * 700;
-	*(int*) (v15 + 0x10382d4) = g_772528 - 1;
+	*(int*) (v15 + FORM_ADDR(0x10382d4, 0xfdd734)) = g_772528 - 1;
 	if (formCount > 0) {
-		v39 = (int*) 0x6b8b00;
-		v36 = (int*) 0x712950;
+		v39 = (int*) FORM_ADDR(0x6b8b00, 0x661e20);
+		v36 = (int*) FORM_ADDR(0x712950, 0x6bbc70);
 		v43 = v35 * 0xaf;
-		v32 = (int*) (v35 * 700 + 0x1038144);
+		v32 = (int*) (v35 * 700 + FORM_ADDR(0x1038144, 0xfdd5a4));
 		v44 = 0;
 		do {
 			v13 = v40;
@@ -400,8 +402,8 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 				v33 = v26;
 				if (v40 == 2) {
 					if (*v36) {
-						v45 = *(int*) ((*v36 + v43) * 4 + 0x1038140);
-						v42 = v45 * 0x3cc + 0x1015f40;
+						v45 = *(int*) ((*v36 + v43) * 4 + FORM_ADDR(0x1038140, 0xfdd5a0));
+						v42 = v45 * 0x3cc + FORM_ADDR(0x1015f40, 0xfbb3a0);
 						v11 = d2_CreateChildWindow(
 							((short) *v26
 							- *(short*) (v42 + 4)),
@@ -424,13 +426,13 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 						d2_SetBackgroundTexture((char*) &v36[0x1f],
 							d2_CurrentWindowId);
 					v11 = d2_CurrentWindowId * 0x3cc;
-					if ((*(unsigned char*) (v11 + 0x1015f54) & 1)
+					if ((*(unsigned char*) (v11 + FORM_ADDR(0x1015f54, 0xfbb3b4)) & 1)
 						&& *(float*) ((char*) v36 + 0xbc)
 						== flt_0_0)
-						*(unsigned int*) (v11 + 0x10162e4) =
+						*(unsigned int*) (v11 + FORM_ADDR(0x10162e4, 0xfbb744)) =
 							0x3f266666;
 					else
-						*(int*) (v11 + 0x10162e4) =
+						*(int*) (v11 + FORM_ADDR(0x10162e4, 0xfbb744)) =
 							*(int*) ((char*) v36 + 0xbc);
 				}
 			} else {
@@ -438,8 +440,8 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 				v26 = v10;
 				if (v39[0x3a5]) {
 					v45 = *(int*) ((v39[0x3a5]
-						+ v43) * 4 + 0x1038140);
-					v42 = v45 * 0x3cc + 0x1015f40;
+						+ v43) * 4 + FORM_ADDR(0x1038140, 0xfdd5a0));
+					v42 = v45 * 0x3cc + FORM_ADDR(0x1015f40, 0xfbb3a0);
 					v11 = d2_CreateChildWindow(
 						((short) *v39
 						- *(short*) (v42 + 4)),
@@ -460,7 +462,7 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 						(short) v8, (short) v5, v11);
 				}
 			}
-			v41 = *v32 * 0x3cc + 0x1015f40;
+			v41 = *v32 * 0x3cc + FORM_ADDR(0x1015f40, 0xfbb3a0);
 			if (v13 == 2) {
 				if (*((char*) v26 + 0xe90))
 					p = (int*) ((char*) v26 + 0xe90);
@@ -493,12 +495,12 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 				}
 			}
 			v38 = 0;
-			*(&((D2_CONTROL_TL*)d2_Controls)[*(int*) (*v32 * 0x3cc + 0x10161bc)].value_050)
-				= v15 + 0x1038140;
+			*(&((D2_CONTROL_TL*)d2_Controls)[*(int*) (*v32 * 0x3cc + FORM_ADDR(0x10161bc, 0xfbb61c))].value_050)
+				= v15 + FORM_ADDR(0x1038140, 0xfdd5a0);
 			v34 = *v32;
 			v13 = v33[0x33];
-			*(int*) (v15 + 0x10382c4) =
-				*(int*) (v15 + 0x10382c4) + 1;
+			*(int*) (v15 + FORM_ADDR(0x10382c4, 0xfdd724)) =
+				*(int*) (v15 + FORM_ADDR(0x10382c4, 0xfdd724)) + 1;
 			if ((short) v13 >= 1) {
 				q = (int*) ((char*) v33 + 0xc);
 				v19 = (int*) ((char*) v33 + 0x190);
@@ -517,7 +519,7 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 							*(unsigned int*) (&((D2_CONTROL_TL*)d2_Controls)[v13].value_05c) = 1;
 						}
 						*(&((D2_CONTROL_TL*)d2_Controls)[v13].value_050) =
-							v15 + 0x1038140;
+							v15 + FORM_ADDR(0x1038140, 0xfdd5a0);
 					}
 					if (t[-0x330] == 0x43) {
 						if (strcmp((char*) v19,
@@ -529,14 +531,14 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 									(short) *q,
 									(short) q[0x18],
 									*(int*) (v13 * 4
-										+ 0x14a5320),
+										+ FORM_ADDR(0x14a5320, 0x144a280)),
 									v34);
 								v13 = v12 * 0x2f4;
 								*(unsigned int*) (&((D2_CONTROL_TL*)(d2_Controls + v13))->value_008) =
 									txt_FindEntryIndex(
 									(char*) v19);
 								*(&((D2_CONTROL_TL*)(d2_Controls + v13))->value_050) =
-									v15 + 0x1038140;
+									v15 + FORM_ADDR(0x1038140, 0xfdd5a0);
 							}
 						}
 					} else if (t[-0x330] == 0x41) {
@@ -548,7 +550,7 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 							*(unsigned char*) ((char*) t + 2),
 							v37, v34);
 						*(&((D2_CONTROL_TL*)d2_Controls)[v13].value_050) =
-							v15 + 0x1038140;
+							v15 + FORM_ADDR(0x1038140, 0xfdd5a0);
 					} else if (t[-0x330] == 0x45) {
 						v37 = *t & 0xff;
 						v12 = d2_FindResourceByName(
@@ -561,7 +563,7 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 							0, 100, v12,
 							v37, v34);
 						*(&((D2_CONTROL_TL*)d2_Controls)[v13].value_050) =
-							v15 + 0x1038140;
+							v15 + FORM_ADDR(0x1038140, 0xfdd5a0);
 					}
 					t++;
 					v38++;
@@ -574,7 +576,7 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 					(char*) v33 + 0xe50);
 				if (v13 != -1) {
 					p = (int*) *(char**) (v13 * 4
-						+ 0x14a5320);
+						+ FORM_ADDR(0x14a5320, 0x144a280));
 					d = *(char**) (v41 + 0x3c);
 					do {
 						ch = *(char*) p;
@@ -611,14 +613,14 @@ int __cdecl d2_LoadForm(int posX, int posY, char* formName)
 		} while (v44 < formCount);
 	}
 	v13 = v35;
-	*(unsigned int*) (v15 + 0x10382d0) = 1;
-	*(unsigned int*) (v15 + 0x10382dc) = 1;
-	*(unsigned int*) (v15 + 0x10382e0) = 1;
-	*(int*) (v15 + 0x1038140) = v35;
+	*(unsigned int*) (v15 + FORM_ADDR(0x10382d0, 0xfdd730)) = 1;
+	*(unsigned int*) (v15 + FORM_ADDR(0x10382dc, 0xfdd73c)) = 1;
+	*(unsigned int*) (v15 + FORM_ADDR(0x10382e0, 0xfdd740)) = 1;
+	*(int*) (v15 + FORM_ADDR(0x1038140, 0xfdd5a0)) = v35;
 	g_772534 = v35;
 	g_772560 = 0;
-	strcpy((char*) (v15 + 0x1038374), formName);
-	v41 = *(int*) (v15 + 0x1038144) * 0x3cc + 0x1015f40;
+	strcpy((char*) (v15 + FORM_ADDR(0x1038374, 0xfdd7d4)), formName);
+	v41 = *(int*) (v15 + FORM_ADDR(0x1038144, 0xfdd5a4)) * 0x3cc + FORM_ADDR(0x1015f40, 0xfbb3a0);
 	if (posX || posY)
 		d2_PositionControl(posX, posY,
 			*(int*) (v41 + 0x27c));

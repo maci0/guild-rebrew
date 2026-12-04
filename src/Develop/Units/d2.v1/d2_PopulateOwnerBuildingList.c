@@ -23,7 +23,11 @@ char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 char* __cdecl gm_AddObjekt(void);
 char* __cdecl gm_FindNextFilteredEntity(void);
 int __cdecl gm_CalculateGebaeudeValue(char*, int);
+#if defined(REBREW_GOLD)
+int __cdecl d2_AddElementToWindow(short, short, int, int);
+#else
 int __cdecl d2_AddElementToWindow(int, int, int, int);
+#endif
 void __cdecl io_FormatTextBuffer(char*, char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 
@@ -33,12 +37,10 @@ int __cdecl d2_PopulateOwnerBuildingList(unsigned short* who, int n, int* arr)
 	int cnt;
 	int flag;
 	char buf[0x100];
-	int y;
 	char* e;
 	int v;
 	int h;
 
-	y = 0;
 	flag = 0;
 	if (n > 0 && arr != 0) {
 		flag = 1;
@@ -51,11 +53,11 @@ int __cdecl d2_PopulateOwnerBuildingList(unsigned short* who, int n, int* arr)
 			continue;
 		}
 		v = gm_CalculateGebaeudeValue(e, e[0x5c]);
-		h = d2_AddElementToWindow(0x20, y, (unsigned char) e[0] + 0x427, d2_CurrentWindowId);
+		h = d2_AddElementToWindow(0x20, cnt * 0x40, (unsigned char) e[0] + 0x427, d2_CurrentWindowId);
 		io_FormatTextBuffer(buf, s_6ac948, e);
-		d2_ShowTxt(0x80, y, buf, d2_CurrentWindowId);
+		d2_ShowTxt(0x80, cnt * 0x40, buf, d2_CurrentWindowId);
 		io_FormatTextBuffer(buf, s_68be7c, v);
-		d2_ShowTxt(0x80, y + 0x1b, buf, d2_CurrentWindowId);
+		d2_ShowTxt(0x80, cnt * 0x40 + 0x1b, buf, d2_CurrentWindowId);
 		if (flag == 1 && cnt < n) {
 #if defined(REBREW_GOLD)
 			((D2_CONTROL_GOLD*) g_00f8f080)[h].value_04c = 1;
@@ -69,7 +71,6 @@ int __cdecl d2_PopulateOwnerBuildingList(unsigned short* who, int n, int* arr)
 			arr[cnt] = h;
 		}
 		cnt++;
-		y += 0x40;
 	}
 	return cnt;
 }

@@ -13,15 +13,13 @@ void __cdecl d3_DownsampleSurface16(unsigned int* destination, unsigned int* sou
 	unsigned int end_column;
 	unsigned int y;
 	unsigned int x;
-	unsigned int span;
-	unsigned int line;
+	unsigned int cols;
 	unsigned int red;
 	unsigned int green;
 	unsigned int blue;
 	unsigned int samples;
 	unsigned short* input;
 	unsigned short* output;
-	unsigned short pixel;
 	rshift = 0;
 	mask = source[0x16];
 	while (!(mask & 1)) {
@@ -49,40 +47,32 @@ void __cdecl d3_DownsampleSurface16(unsigned int* destination, unsigned int* sou
 	while (mask) {
 		mask >>= 1;
 	}
-	first_row = 0;
+	end_row = 0;
 	for (row = 0; row < destination[2]; row++) {
-		end_row = source[2] * (row + 1) / destination[2];
 		output = (unsigned short*) (destination[9] + destination[4] * row);
-		first_column = 0;
+		first_row = end_row;
+		end_row = source[2] * (row + 1) / destination[2];
+		end_column = 0;
 		for (column = 0; column < destination[3]; column++) {
+			first_column = end_column;
 			end_column = source[3] * (column + 1) / destination[3];
 			red = 0;
 			green = 0;
 			blue = 0;
+			cols = end_column - first_column;
 			samples = 0;
-			y = end_row - first_row;
-			span = end_column - first_column;
-			line = source[9] + source[4] * first_row;
-			while (y != 0) {
-				input = (unsigned short*) line + first_column;
-				x = span;
-				samples += x;
-				if (x != 0) {
-					do {
-						pixel = *input++;
-						red += (pixel & source[0x16]) >> rshift;
-						green += (pixel & source[0x17]) >> gshift;
-						blue += (pixel & source[0x18]) >> bshift;
-					} while (--x != 0);
+			for (y = 0; y < end_row - first_row; y++) {
+				input = (unsigned short*) (source[9] + source[4] * (first_row + y));
+				for (x = 0; x < cols; x++) {
+					red += (input[first_column + x] & source[0x16]) >> rshift;
+					green += (input[first_column + x] & source[0x17]) >> gshift;
+					blue += (input[first_column + x] & source[0x18]) >> bshift;
+					samples++;
 				}
-				line += source[4];
-				y--;
 			}
-			output[column] = ((blue / samples << bshift)
-				| (green / samples << gshift) | (red / samples << rshift));
-			first_column = end_column;
+			output[column] = (unsigned short) (((blue / samples) << bshift)
+				| ((green / samples) << gshift) | ((red / samples) << rshift));
 		}
-		first_row = end_row;
 	}
 }
 
@@ -98,48 +88,40 @@ void __cdecl d3_DownsampleSurface24(unsigned int* destination, unsigned int* sou
     unsigned int end_column;
     unsigned int y;
     unsigned int x;
-    unsigned int span;
-    unsigned int line;
+    unsigned int cols;
     unsigned int red;
     unsigned int green;
     unsigned int blue;
     unsigned int samples;
     unsigned char* input;
     unsigned char* output;
-    first_row = 0;
+    end_row = 0;
     for (row = 0; row < destination[2]; row++) {
-        end_row = source[2] * (row + 1) / destination[2];
         output = (unsigned char*) (destination[9] + destination[4] * row);
-        first_column = 0;
+        first_row = end_row;
+        end_row = source[2] * (row + 1) / destination[2];
+        end_column = 0;
         for (column = 0; column < destination[3]; column++) {
+            first_column = end_column;
             end_column = source[3] * (column + 1) / destination[3];
             red = 0;
             green = 0;
             blue = 0;
             samples = 0;
-            y = end_row - first_row;
-            span = end_column - first_column;
-            line = source[9] + source[4] * first_row;
-            while (y != 0) {
-                input = (unsigned char*) line + 3 * first_column;
-                x = span;
-                samples += x;
-                while (x != 0) {
-                    red += input[0];
-                    green += input[1];
-                    blue += input[2];
-                    input += 3;
-                    x--;
+            cols = end_column - first_column;
+            for (y = 0; y < end_row - first_row; y++) {
+                input = (unsigned char*) (source[9] + source[4] * (first_row + y));
+                for (x = 0; x < cols; x++) {
+                    red += input[3 * (first_column + x)];
+                    green += input[3 * (first_column + x) + 1];
+                    blue += input[3 * (first_column + x) + 2];
+                    samples++;
                 }
-                line += source[4];
-                y--;
             }
-            output[3 * column] = (red / samples);
-            output[3 * column + 1] = (green / samples);
-            output[3 * column + 2] = (blue / samples);
-            first_column = end_column;
+            output[3 * column] = (unsigned char) (red / samples);
+            output[3 * column + 1] = (unsigned char) (green / samples);
+            output[3 * column + 2] = (unsigned char) (blue / samples);
         }
-        first_row = end_row;
     }
 }
 
@@ -159,15 +141,13 @@ void __cdecl d3_DownsampleSurface32(unsigned int* destination, unsigned int* sou
 	unsigned int end_column;
 	unsigned int y;
 	unsigned int x;
-	unsigned int span;
-	unsigned int line;
+	unsigned int cols;
 	unsigned int red;
 	unsigned int green;
 	unsigned int blue;
 	unsigned int samples;
 	unsigned int* input;
 	unsigned int* output;
-	unsigned int pixel;
 	rshift = 0;
 	mask = source[0x16];
 	while (!(mask & 1)) {
@@ -195,40 +175,32 @@ void __cdecl d3_DownsampleSurface32(unsigned int* destination, unsigned int* sou
 	while (mask) {
 		mask >>= 1;
 	}
-	first_row = 0;
+	end_row = 0;
 	for (row = 0; row < destination[2]; row++) {
-		end_row = source[2] * (row + 1) / destination[2];
 		output = (unsigned int*) (destination[9] + destination[4] * row);
-		first_column = 0;
+		first_row = end_row;
+		end_row = source[2] * (row + 1) / destination[2];
+		end_column = 0;
 		for (column = 0; column < destination[3]; column++) {
+			first_column = end_column;
 			end_column = source[3] * (column + 1) / destination[3];
 			red = 0;
 			green = 0;
 			blue = 0;
+			cols = end_column - first_column;
 			samples = 0;
-			y = end_row - first_row;
-			span = end_column - first_column;
-			line = source[9] + source[4] * first_row;
-			while (y != 0) {
-				input = (unsigned int*) line + first_column;
-				x = span;
-				samples += x;
-				if (x != 0) {
-					do {
-						pixel = *input++;
-						red += (pixel & source[0x16]) >> rshift;
-						green += (pixel & source[0x17]) >> gshift;
-						blue += (pixel & source[0x18]) >> bshift;
-					} while (--x != 0);
+			for (y = 0; y < end_row - first_row; y++) {
+				input = (unsigned int*) (source[9] + source[4] * (first_row + y));
+				for (x = 0; x < cols; x++) {
+					red += (input[first_column + x] & source[0x16]) >> rshift;
+					green += (input[first_column + x] & source[0x17]) >> gshift;
+					blue += (input[first_column + x] & source[0x18]) >> bshift;
+					samples++;
 				}
-				line += source[4];
-				y--;
 			}
 			output[column] = ((blue / samples << bshift)
 				| (green / samples << gshift) | (red / samples << rshift));
-			first_column = end_column;
 		}
-		first_row = end_row;
 	}
 }
 

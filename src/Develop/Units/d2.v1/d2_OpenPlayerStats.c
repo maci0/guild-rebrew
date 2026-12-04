@@ -55,6 +55,13 @@ extern char str_Panel_player_stats[19];
 #define ADDR_778900 0x720ea0
 #define ADDR_777D14 0x7202b4
 #define ADDR_778914 0x720eb4
+#elif defined(REBREW_GOLD) /* Gold twin GOLD 0x5bcdc0: addresses read from its body */
+#define PLAYER_STATS_BUTTON_TEXT 0x144a134
+#define ADDR_776AA0 0x6f3680
+#define ADDR_7F4E18 0x770cf8
+#define ADDR_778900 0x6f4ce0
+#define ADDR_777D14 0x6f40f4
+#define ADDR_778914 0x6f4cf4
 #else
 #define PLAYER_STATS_BUTTON_TEXT 0x14b5294
 #define ADDR_776AA0 0x776aa0
@@ -68,9 +75,7 @@ extern char str_Panel_player_stats[19];
 void __cdecl d2_OpenPlayerStats(void)
 {
 	int out[3];
-	int idx;
-	int ofs;
-	int save;
+	int vars[3];
 	int firstWindow;
 	int v3;
 	int v4;
@@ -89,28 +94,28 @@ void __cdecl d2_OpenPlayerStats(void)
 		return;
 	}
 	d2_DispatchTutorialInput(0x13, 0, 0, 0);
-	save = d2_LoadForm(0, 0, str_Panel_player_stats);
-	d2_CenterDialogWindows(save);
-	d2_SetForm(save, 0);
+	vars[0] = d2_LoadForm(0, 0, str_Panel_player_stats);
+	d2_CenterDialogWindows(vars[0]);
+	d2_SetForm(vars[0], 0);
 	d2_InitWindowBounds(*&d2_CurrentWindowId);
-	d2_SetForm(save, 3);
+	d2_SetForm(vars[0], 3);
 	d2_CreateButtonRow(*&d2_CurrentWindowId, 0, out, 3, *(int*) PLAYER_STATS_BUTTON_TEXT,
 	    *(int*) (PLAYER_STATS_BUTTON_TEXT + 4), *(int*) (PLAYER_STATS_BUTTON_TEXT + 8));
 	firstWindow = d2_RunGeldInfoDialog();
 	v3 = d2_CreateGebaeudeListPanel();
 	v4 = d2_RunMeisterListeDialog();
-	idx = d2_CreateRadioGroup(3, out[0], out[1], out[2]);
-	ofs = idx * 0x8c;
-	*(int*) (ofs + (unsigned long)&d2_RadioGroups) = *(int*) (ofs + (unsigned long)&d2_RadioGroups) | 1;
-	d2_SelectRadioGroup(idx, d2_PlayerStatsActiveTab);
+	vars[2] = d2_CreateRadioGroup(3, out[0], out[1], out[2]);
+	vars[1] = vars[2] * 0x8c;
+	*(int*) (vars[1] + (unsigned long)&d2_RadioGroups) = *(int*) (vars[1] + (unsigned long)&d2_RadioGroups) | 1;
+	d2_SelectRadioGroup(vars[2], d2_PlayerStatsActiveTab);
 	if (v4 == -1) {
 		d2_SetElementEnabled(out[2], 0);
 	}
-	for (;;) {
+	do {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		state = *(int*) (ofs + (unsigned long)&d2_RadioGroupItems);
+		state = *(int*) (vars[1] + (unsigned long)&d2_RadioGroupItems);
 		if (state == 0) {
 			d2_SetFormVisibility(firstWindow, 1);
 			d2_SetFormVisibility(v3, 0);
@@ -131,13 +136,13 @@ void __cdecl d2_OpenPlayerStats(void)
 		if (v3 != -1 && *&d2_DialogButtonAction != -1) {
 			for (i = 0; i < g_775338; i++) {
 				if (d2_CurrentElementId == *(int*) (ADDR_778900 + i * 4)) {
-					d2_SetGroupVisibility(save, 0);
+					d2_SetGroupVisibility(vars[0], 0);
 #if defined(REBREW_GOLD)
 					d2_ShowBuildingStatsDetail(*(int*) (&((D2_CONTROL_GOLD*) g_00f8f080)[d2_CurrentElementId].unknown_2e8));
 #else
 					d2_ShowBuildingStatsDetail(*(int*) (&((D2_CONTROL_TL*) (*(int*) &d2_Controls))[d2_CurrentElementId].associated_object));
 #endif
-					d2_SetGroupVisibility(save, 1);
+					d2_SetGroupVisibility(vars[0], 1);
 					break;
 				}
 			}
@@ -179,22 +184,18 @@ void __cdecl d2_OpenPlayerStats(void)
 				i += 0x18;
 			}
 		}
-		if (main_RunFrameLoop((int) d2_OpenPlayerStats, 0x657c7) != 0) {
-			continue;
-		}
-		d2_PlayerStatsActiveTab = *(int*) (ofs + (unsigned long)&d2_RadioGroupItems);
-		d2_ClearRadioGroup(idx);
-		d2_DestroyForm(save);
-		if (firstWindow != -1) {
-			d2_DestroyForm(firstWindow);
-		}
-		if (v3 != -1) {
-			d2_DestroyForm(v3);
-		}
-		if (v4 != -1) {
-			d2_DestroyForm(v4);
-		}
-		d2_DispatchTutorialInput(0x13, 0, 1, 0);
-		return;
+	} while (main_RunFrameLoop((int) d2_OpenPlayerStats, 0x657c7) != 0);
+	d2_PlayerStatsActiveTab = *(int*) (vars[1] + (unsigned long)&d2_RadioGroupItems);
+	d2_ClearRadioGroup(vars[2]);
+	d2_DestroyForm(vars[0]);
+	if (firstWindow != -1) {
+		d2_DestroyForm(firstWindow);
 	}
+	if (v3 != -1) {
+		d2_DestroyForm(v3);
+	}
+	if (v4 != -1) {
+		d2_DestroyForm(v4);
+	}
+	d2_DispatchTutorialInput(0x13, 0, 1, 0);
 }

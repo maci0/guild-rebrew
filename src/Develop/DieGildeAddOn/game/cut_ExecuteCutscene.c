@@ -175,6 +175,14 @@ void __cdecl cut_ExecuteCutscene(int* event)
 #define CUT_SCENE_CONTROL_COUNT 0x400
 #define CUT_SCENE_DISPLAY_FLAGS 0x110080
 #endif
+#if defined(REBREW_GOLD)
+#undef CUT_SCENE_VA_675308
+#undef CUT_SCENE_VA_6B5C34
+#undef CUT_SCENE_VA_68D604
+#define CUT_SCENE_VA_675308 0x5f1290
+#define CUT_SCENE_VA_6B5C34 0x631064
+#define CUT_SCENE_VA_68D604 0x60e948
+#endif
     unsigned char* e;
     int flag = 0;
     unsigned char fl;

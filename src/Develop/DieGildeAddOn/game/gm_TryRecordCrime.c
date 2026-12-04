@@ -41,10 +41,10 @@ int __cdecl gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int lo
 	float f;
 
 
+	origActorId = actorId;
 	if (!gm_GetLawEntry(idx, rec)) {
 		goto fail;
 	}
-	origActorId = actorId;
 	h1 = gm_LookupEntityRecordById(origActorId);
 	gm_LookupEntityRecordById(targetId);
 	gm_ResolveEntityById((char**)&actorId, 0, 0, locationId);

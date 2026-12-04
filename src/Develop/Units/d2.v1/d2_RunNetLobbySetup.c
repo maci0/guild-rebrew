@@ -74,11 +74,11 @@ extern int tp_d2_SelectedControl;
 #define ADDR_6A3FF4 0x6250e0
 #define ADDR_6A1E4C 0x623110
 #define ADDR_779C6B 0x6f5e2b
-#define ADDR_68D714 0x68d714
+#define ADDR_68D714 0x60ea58
 #define ADDR_102D168 0x102d168
 #define ADDR_14CBCA0 0x14cbca0
 #define ADDR_7E240A 0x75e5ca
-#define ADDR_100F1DC 0x100f1dc
+#define ADDR_100F1DC 0xf8a668
 #define ADDR_7E22C0 0x75e480
 #define ADDR_7E23EA 0x75e5aa
 #define ADDR_6A1E54 0x623118

@@ -13,6 +13,8 @@ ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 
 #if defined(REBREW_GOLD)
 #define TRADE_OWNER_TABLE 0x770b80
+#elif defined(REBREW_GOLDDE)
+#define TRADE_OWNER_TABLE 0x79cd40
 #else
 #define TRADE_OWNER_TABLE 0x7f4ca0
 #endif

@@ -46,7 +46,11 @@ extern char* d2_Controls;
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
+#if defined(REBREW_GOLD)
+int __cdecl d2_AddElementToWindow(short x, short y, int a3, int win);
+#else
 int __cdecl d2_AddElementToWindow(int x, int y, int a3, int win);
+#endif
 int __cdecl d2_AddWindowValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7, int win);
 #include "Develop/Units/d2.v1/d2_gui.h"
 void __cdecl d2_SetElementEnabled(int i, int flag);

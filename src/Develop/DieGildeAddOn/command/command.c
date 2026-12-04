@@ -4283,10 +4283,10 @@ void __cdecl d2_ShowStatusBanner(char* a);
 void __cdecl gm_ApplyGameSettings(void);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b6d30: addresses read from its body (D18) */
-#define ADDR_79CCAA 0x79cca4
-#define ADDR_79CD44 0x130e908
-#define ADDR_71DA90 0x71c1a4
-#define ADDR_71C1A4 0x635018
+#define ADDR_79CCAA 0x79ccaa
+#define ADDR_79CD44 0x79cd44
+#define ADDR_71DA90 0x71da90
+#define ADDR_71C1A4 0x71c1a4
 #else
 #define ADDR_79CCAA 0x79ccaa
 #define ADDR_79CD44 0x79cd44

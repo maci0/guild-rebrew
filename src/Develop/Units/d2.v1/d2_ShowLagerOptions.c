@@ -89,9 +89,12 @@ int __cdecl d2_RunRoomSlotDialog();
    begins at 0x324. Keep the full 0x724-byte extent addressable. */
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a05a0: addresses read from its body (D18) */
+#define LAGER_ADDR(tl,de) (de)
+/* shortcut: entity/clock address corrections await a passing byte gate. */
 #define ADDR_7F4C08 0xac2484
 #define ADDR_1015EA0 0xfbb300
 #else
+#define LAGER_ADDR(tl,de) (tl)
 #define ADDR_7F4C08 0x7f4c08
 #define ADDR_1015EA0 0x1015ea0
 #endif
@@ -124,7 +127,7 @@ void __cdecl d2_ShowLagerOptions(unsigned char *a0,int a1)
   if (v3)
     return;
   kind = (unsigned int)*v2;
-  v18 = (*(int *)0x868050) + kind;
+  v18 = (*(int *)LAGER_ADDR(0x868050, 0x8100f0)) + kind;
   kind = kind + kind * 2;
   kind = (kind << 4) + (unsigned int)*v2;
   kind = kind + kind * 2;
@@ -149,10 +152,10 @@ void __cdecl d2_ShowLagerOptions(unsigned char *a0,int a1)
   d2_SetForm(dialogId,0);
   d2_DrawPanelFrame(d2_CurrentWindowId,0x70b,0x740);
   d2_SetForm(dialogId,4);
-  d2_CreateButtonRow(d2_CurrentWindowId,0,&v23,2,(*(int *)0x14a570c),(*(int *)0x14a5710));
+  d2_CreateButtonRow(d2_CurrentWindowId,0,&v23,2,(*(int *)LAGER_ADDR(0x14a570c, 0x144a66c)),(*(int *)LAGER_ADDR(0x14a5710, 0x144a670)));
   v29 = v23;
   v28 = v30;
-  if ((*(signed char *)0x7747b0) < 0)
+  if ((*(signed char *)LAGER_ADDR(0x7747b0, 0x71d8d0)) < 0)
     d2_SetElementEnabled(v30,0);
   d2_ResetBuildingUiSlots();
   d2_SetOverlayAnimation(0,0);
@@ -195,8 +198,8 @@ label_5be43c:
       io_AppendText((char*) (0x106),*(unsigned int *)(v3 + 0xb0));
     }
     io_AppendText((char*) (0x103),v4->f_e + 0x107,0x3200);
-    if ((*(int *)0x100f1dc) != -1) {
-      if (!((*(int *)0x67d370) != v29)) {
+    if ((*(int *)LAGER_ADDR(0x100f1dc, 0xfb66d4)) != -1) {
+      if (!((*(int *)LAGER_ADDR(0x67d370, 0x627b78)) != v29)) {
         v15 = v4->f_1c.u8[0];
         if (v3)
           v15 += *(int *)(v3 + 0xb0);
@@ -289,7 +292,7 @@ label_5be970:
           }
         }
       } else { // branch-flip
-        if ((((*(int *)0x67d370) == v28) && (0 <= (*(signed char *)0x7747b0))) && (v11 = gm_ActiveTownIndex,
+        if ((((*(int *)LAGER_ADDR(0x67d370, 0x627b78)) == v28) && (0 <= (*(signed char *)LAGER_ADDR(0x7747b0, 0x71d8d0)))) && (v11 = gm_ActiveTownIndex,
              v15 = gm_LocalPlayerSlot, gm_CheckEntityStock(v15 * 0x21c + 0x7f4ca0,0x3200,v11))) {
           io_FormatTextBuffer(v26,0x113,0x3200);
           v13 = d2_ShowModalMessageBox(v26,0x101);
@@ -359,7 +362,7 @@ label_5bea02:
         *(unsigned int *)(v28 * 0x2f4 + 0x60 + (*(int *)ADDR_1015EA0)) = 1;
         *(unsigned int *)(v28 * 0x2f4 + 0x4c + (*(int *)ADDR_1015EA0)) = 1;
         if (!v7) goto label_5bea6c;
-        v11 = (*(int *)0x14a5714);
+        v11 = (*(int *)LAGER_ADDR(0x14a5714, 0x144a674));
         d2_SetControlText(v28,v11); // crossjump-dupe
       }
     }
@@ -367,7 +370,7 @@ label_5bea02:
       *(unsigned int *)(v28 * 0x2f4 + 0x60 + (*(int *)ADDR_1015EA0)) = 0;
       *(unsigned int *)(v28 * 0x2f4 + 0x4c + (*(int *)ADDR_1015EA0)) = 0;
 label_5bea6c:
-      v11 = (*(int *)0x14a5710);
+      v11 = (*(int *)LAGER_ADDR(0x14a5710, 0x144a670));
       d2_SetControlText(v28,v11);
     }
     if (((3 <= v4->f_e) && ((int)v8 <= (int)(unsigned int)v4->f_1c.u8[0])) && ((int)v15 <= (int)(unsigned int)v4->f_1c.u8[1])) {
@@ -385,9 +388,9 @@ label_5bea6c:
       d2_SyncWareProduktionSlotGrid(v2,(short *) v4);
       d2_RefreshWorkshopInventoryGrids(dialogId,1,0,v2);
     }
-    if (((*(int *)0x14ce8e0)) && (d2_CanCloseWindowDuringTutorial() == 1))
-      (*(int *)0x774654) = 1;
-    if (!main_RunFrameLoop(0x5be140,0x657c7)) {
+    if (((*(int *)LAGER_ADDR(0x14ce8e0, 0x14737e0))) && (d2_CanCloseWindowDuringTutorial() == 1))
+      (*(int *)LAGER_ADDR(0x774654, 0x71d770)) = 1;
+    if (!main_RunFrameLoop(LAGER_ADDR(0x5be140, 0x5a05a0),0x657c7)) {
       d3_EndCameraAndUiMode();
       d2_DestroyForm(dialogId);
       d2_DispatchTutorialInput(0x1d,v2,1,0);

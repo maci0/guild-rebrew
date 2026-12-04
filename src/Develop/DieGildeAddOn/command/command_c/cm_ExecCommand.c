@@ -12,7 +12,11 @@ void __cdecl cm_ReassembleQueuedCommand(char*);
 int __cdecl cm_CheckCommandGroup(char*);
 void __cdecl main_ExitToFrameHandler(int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b2510: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+#define CM_EXEC_EXIT_HANDLER 0x53bd80
+#define CM_EXEC_LAST_REQUEST 0xa68d1c
+#define CM_EXEC_DISPATCH_TABLE 0x60bd78
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b2510: addresses read from its body (D18) */
 #define CM_EXEC_EXIT_HANDLER 0x52a150
 #define CM_EXEC_LAST_REQUEST 0xa94edc
 #define CM_EXEC_DISPATCH_TABLE 0x635030

@@ -32,12 +32,23 @@ int __cdecl gm_GetEntityRelation(unsigned short, unsigned short);
 char *__cdecl gm_SetupEntityQuery(char *);
 BUILDING_RECORD*__cdecl gm_SearchTable67(int);
 
-#if defined(REBREW_GOLD)
+#if defined(REBREW_GOLDDE)
+#define ENTITY_TABLE_BASE 0x79cd40
+#define ENTITY_TABLE_END 0x802140
+#elif defined(REBREW_GOLD)
 #define ENTITY_TABLE_BASE 0x770b80
 #define ENTITY_TABLE_END 0x7d5f80
 #else
 #define ENTITY_TABLE_BASE 0x7f4ca0
 #define ENTITY_TABLE_END 0x85a0a0
+#endif
+
+#if defined(REBREW_GOLDDE)
+#define WACHE_PATROL_GRID 0x947020
+#elif defined(REBREW_GOLD)
+#define WACHE_PATROL_GRID 0x91ae60
+#else
+#define WACHE_PATROL_GRID 0x99ef80
 #endif
 
 typedef struct Master47de Master47de;
@@ -167,9 +178,9 @@ void __cdecl ai_CalcMeisterWache(Master47de* master)
 city:
 
 	sprintf(buf, "ai_CalcMeisterWache(): Meister %s m\xf6" "chte in der Stadt patroullieren", ((char *) meister) + 0x30);
-	cand = (char *) 0x99ef80;
+	cand = (char *) WACHE_PATROL_GRID;
 	idx1 = idx2 = 8;
-	for (p = cand; (int) p < 0x99f040; p += 0x18) {
+	for (p = cand; (int) p < (WACHE_PATROL_GRID + 0xc0); p += 0x18) {
 		i = 8;
 		it = p;
 		do {
@@ -188,7 +199,7 @@ city:
 	while (it != 0) {
 		if ((*(int *) (it + 0x61) != 0)
 			&& (gm_PosToStatsGrid(*(int *) (it + 0x61) + 0x4c, &idx1, &idx2) != 0)
-			&& (cand == (char *) ((idx1 + idx2 * 8) * 0x18 + 0x99ef80))) {
+			&& (cand == (char *) ((idx1 + idx2 * 8) * 0x18 + WACHE_PATROL_GRID))) {
 			if (res == 0) {
 				res = it;
 			} else {
@@ -228,9 +239,9 @@ city:
 	}
 	j = 0;
 	if (i > 0) {
-		p = (char *) 0x7f4e05;
+		p = (char *) (ENTITY_TABLE_BASE + 0x165);
 		do {
-			if ((int) p >= 0x85a205) {
+			if ((int) p >= (ENTITY_TABLE_END + 0x165)) {
 				break;
 			}
 			if ((*(short *) (p - 0x165) != -1) && (*(int *) (p + 7) == meister->home_building.s32)
@@ -263,9 +274,9 @@ check:
 	/* pruefen */
 	name = ((char *) meister) + 0x30;
 	sprintf(buf, "ai_CalcMeisterWache(): Meister %s m\xf6" "chte Betrieb pr\xfc" "fen", name);
-	cand = (char *) 0x99ef80;
+	cand = (char *) WACHE_PATROL_GRID;
 	idx1 = idx2 = 8;
-	for (p = cand; (int) p < 0x99f040; p += 0x18) {
+	for (p = cand; (int) p < (WACHE_PATROL_GRID + 0xc0); p += 0x18) {
 		i = 8;
 		it = p;
 		do {
@@ -284,7 +295,7 @@ check:
 	while (it != 0) {
 		if ((*(int *) (it + 0x61) != 0)
 			&& (gm_PosToStatsGrid(*(int *) (it + 0x61) + 0x4c, &idx1, &idx2) != 0)
-			&& (cand == (char *) ((idx1 + idx2 * 8) * 0x18 + 0x99ef80))) {
+			&& (cand == (char *) ((idx1 + idx2 * 8) * 0x18 + WACHE_PATROL_GRID))) {
 			if (res == 0) {
 				res = it;
 			} else {
@@ -325,10 +336,10 @@ check:
 		if (name != 0) {
 			return;
 		}
-		p = (char *) 0x7f4e05;
+		p = (char *) (ENTITY_TABLE_BASE + 0x165);
 		n = 0;
 		do {
-			if ((int) p >= 0x85a205) {
+			if ((int) p >= (ENTITY_TABLE_END + 0x165)) {
 				break;
 			}
 			if ((*(short *) (p - 0x165) != -1) && (*(int *) (p + 7) == meister->home_building.s32)
@@ -379,9 +390,9 @@ failed:
 	j = 0;
 	n = 0;
 	if (i > 0) {
-		p = (char *) 0x7f4e05;
+		p = (char *) (ENTITY_TABLE_BASE + 0x165);
 		do {
-			if ((int) p >= 0x85a205) {
+			if ((int) p >= (ENTITY_TABLE_END + 0x165)) {
 				break;
 			}
 			if ((*(short *) (p - 0x165) != -1) && (*(int *) (p + 7) == meister->home_building.s32)

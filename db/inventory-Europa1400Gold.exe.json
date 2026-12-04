@@ -16883,8 +16883,17 @@
   },
   {
     "va": 5033744,
-    "size": 544,
-    "name": "fcn.004ccf10"
+    "size": 127,
+    "name": "fcn.004ccf10",
+    "extent_history": [
+      {
+        "old_size": 544,
+        "new_size": 127,
+        "reason": "Native wrapper returns at 0x4ccf8e, followed by one NOP then separate prologue at 0x4ccf90; existing 544-byte span crosses following function bodies. Bounded canonical-PP no-promote test matches all 127 bytes.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-04T05:26:01.300292+00:00"
+      }
+    ]
   },
   {
     "va": 5034288,

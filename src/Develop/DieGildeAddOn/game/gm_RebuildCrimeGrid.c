@@ -10,6 +10,9 @@ extern char cm_CrimeRecords[];
 #if defined(REBREW_GOLD)
 #define CRIME_GRID_START 0x91ae6c
 #define CRIME_REC_END    0x925100
+#elif defined(REBREW_GOLDDE)
+#define CRIME_GRID_START 0x94702c
+#define CRIME_REC_END    0x9512c0
 #else
 #define CRIME_GRID_START 0x99ef8c
 #define CRIME_REC_END    0x9a9200
