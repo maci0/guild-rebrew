@@ -2,24 +2,32 @@
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
-int __cdecl d2_FindResourceByName(const char* name);
-int __cdecl d2_GetResourceBankEntry(int obj, unsigned int idx);
-int __cdecl d2_DrawShapeFrame(int x, int y, int surf, void* font, int c);
-int __cdecl d2_DrawShapeFrameHighlighted(int x, int y, int surf, char* font, unsigned char c);
+extern char* d2_CurrentFontBank;
+extern int d2_FontHeight;
+extern int d2_DefaultFontSpacing;
+extern int d2_LastTextHeight;
+extern int d2_LastTextWidth;
+extern char str_FONT[];
 
-#define D2_DRAW_DIMMED ((void (__cdecl *)(int, int, int, char*, int)) 0x47c960)
-#define DEFAULT_FONT_BANK (*(char**) 0x6ed948)
-#define DEFAULT_FONT_DATA ((char*) d2_GetResourceData(d2_FindResourceByName((const char*) 0x5fe800)))
-#define DEFAULT_FONT_HEIGHT (*(int*) 0xf8f084)
+int __cdecl d2_FindResourceByName(const char* name);
+int __cdecl d2_GetResourceBankEntry(int obj, unsigned short idx);
+int __cdecl d2_DrawShapeFrame(int x, int y, int surf, void* font, unsigned char c);
+int __cdecl d2_DrawShapeFrameHighlighted(int x, int y, int surf, char* font, unsigned char c);
+int __cdecl shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, unsigned char idx);
+
+#define D2_DRAW_DIMMED shp_ShowShapeFromBankMode2
+#define DEFAULT_FONT_BANK d2_CurrentFontBank
+#define DEFAULT_FONT_DATA ((char*) d2_GetResourceData(d2_FindResourceByName(str_FONT)))
+#define DEFAULT_FONT_HEIGHT d2_FontHeight
 #define DEFAULT_FONT_GLYPH(c) ((char*) d2_GetResourceBankEntry((int) DEFAULT_FONT_BANK, (c)))
 #define DEFAULT_FONT_HEIGHT_OFFSET 0x2e
 #define DEFAULT_FONT_BEARING_OFFSET 0x16
 #define DEFAULT_FONT_ADVANCE_OFFSET 0x1a
-#define DEFAULT_FONT_SPACING (*(int*) 0x5fe728)
+#define DEFAULT_FONT_SPACING d2_DefaultFontSpacing
 #define DEFAULT_FONT_SPACE (*(int*) 0x5fe724)
 #define DEFAULT_FONT_LIMIT g_00fb9072
-#define DEFAULT_TEXT_HEIGHT (*(int*) 0x6ed96c)
-#define DEFAULT_TEXT_WIDTH (*(int*) 0x6ed968)
+#define DEFAULT_TEXT_HEIGHT d2_LastTextHeight
+#define DEFAULT_TEXT_WIDTH d2_LastTextWidth
 #define DEFAULT_TEXT_LENGTH(text) strlen(text)
 #else
 extern char* d2_CurrentFontBank;

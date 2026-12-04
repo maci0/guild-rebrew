@@ -63,6 +63,12 @@ void __cdecl cm_SendRemoveLinkedObject(int, int, int);
 void __cdecl cm_SendSetGebBesitzer(int, int, int);
 float __cdecl gm_RandomQuadratic(void);
 
+#if defined(REBREW_GOLDDE)
+#define ENTITY_SCAN_END 0x802144
+#else
+#define ENTITY_SCAN_END 0x85a0a4
+#endif
+
 /* ADDRESS: GOLDTL 0x00509fc0 */
 /* ADDRESS: GOLDDE 0x004f5040 */
 void __cdecl gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportText, int resetAttributes)
@@ -150,7 +156,7 @@ void __cdecl gm_LiquidateEntityAssets(ENTITY_SLOT* subjectRecord, char* reportTe
 					cm_SendCopyEntityData(&pkt);
 				}
 				q += 0x21c;
-			} while ((int) q < 0x85a0a4);
+			} while ((int) q < ENTITY_SCAN_END);
 			n = count;
 		}
 		p = gm_FindNextFilteredEntity();

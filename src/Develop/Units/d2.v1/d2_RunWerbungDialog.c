@@ -50,8 +50,10 @@ void __cdecl io_ClearInputButtonFlags(int);
 #if defined(REBREW_GOLD)
 #define WERBUNG_ACCEPT 0
 #define WERBUNG_FORM str_privillegien_werbung2
-#define gm_CalcWerbungSteps ((int (__cdecl *)(int, int)) 0x5c6770)
-#define io_ClearInputButtonFlags ((void (__cdecl *)(int)) 0x4115b0)
+int __cdecl gm_ComputeWerbungSteps(int, int);
+void __cdecl io_ClearInputAxes(int);
+#define gm_CalcWerbungSteps gm_ComputeWerbungSteps
+#define io_ClearInputButtonFlags io_ClearInputAxes
 #else
 #define WERBUNG_ACCEPT 2
 #define WERBUNG_FORM "privillegien\\werbung2"

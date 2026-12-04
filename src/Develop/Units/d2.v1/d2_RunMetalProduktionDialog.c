@@ -74,9 +74,11 @@ typedef struct {
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5812a0: addresses read from its body (D18) */
 #define ADDR_7E35E0 0xffffba
 #define ADDR_779160 0x7214e0
+#define FRAME_TOKEN 0x5812a0
 #else
 #define ADDR_7E35E0 0x7e35e0
 #define ADDR_779160 0x779160
+#define FRAME_TOKEN 0x59c000
 #endif
 /* ADDRESS: GOLDTL 0x0059c000 */
 /* ADDRESS: GOLDDE 0x005812a0 */
@@ -308,7 +310,7 @@ nextcand:
 		d2_RenderProduktionStockRows(h, 2, count, q, 2);
 		d2_SyncWareProduktionSlotGrid(building, q);
 		d2_RefreshWorkshopInventoryGrids(h, 1, 0, building);
-	} while (main_RunFrameLoop(0x59c000, 0x677c7));
+	} while (main_RunFrameLoop(FRAME_TOKEN, 0x677c7));
 	d2_DestroyForm(h);
 	d2_RestoreHudAfterDialog();
 	return 0;

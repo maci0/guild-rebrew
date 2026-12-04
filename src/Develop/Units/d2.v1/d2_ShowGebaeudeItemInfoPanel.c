@@ -26,19 +26,7 @@ extern int d2_CurrentWindowId;
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-#ifdef REBREW_GOLD
-typedef struct D2_WIN {
-	char pad00[0x0c];
-	int width;
-	char pad10[0x3cc - 0x10];
-} D2_WIN;
-typedef struct D2_CONTROL_TL {
-	char pad00[0x5c];
-	int value_05c;
-	char pad60[0x2f4 - 0x60];
-} D2_CONTROL_TL;
-extern char* d2_Controls;
-#endif
+
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -47,13 +35,32 @@ extern int g_14ad0dc;
 extern int g_6a25e0;
 extern int g_6a25ec;
 
+#if defined(REBREW_GOLD)
+int __cdecl d2_LoadForm(short a, short b, char* s);
+#else
 int __cdecl d2_LoadForm(int a, int b, char* s);
+#endif
 void __cdecl d2_SetForm(int h, int mode);
 int __cdecl io_AppendText(char*, ...);
+#if defined(REBREW_GOLD)
+int __cdecl d2_AddElementToWindow(short x, short y, int kind, int owner);
+#else
 int __cdecl d2_AddElementToWindow(int x, int y, int kind, int owner);
+#endif
 unsigned short* __cdecl gm_ResolveParentEntity(unsigned short* e);
 int __cdecl gm_GetEntityUiFlags(int id, unsigned char* store, int a, int b);
 int __cdecl d2_CreateWindowTextButton(int x, int y, int z);
+
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/gold_window.h"
+#define ITEM_INFO_SCREEN_WIDTH g_00fb9072
+#define ITEM_INFO_WINDOW_WIDTH (((GOLD_GUI_WINDOW*)0xf8f120)[d2_CurrentWindowId].width)
+#define ITEM_INFO_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*)g_00f8f080)[id].value_04c)
+#else
+#define ITEM_INFO_SCREEN_WIDTH g_1040494
+#define ITEM_INFO_WINDOW_WIDTH (((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width)
+#define ITEM_INFO_CONTROL_VALUE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_05c)
+#endif
 
 /* ADDRESS: GOLDDE 0x00516be0 */
 void __cdecl d2_ShowGebaeudeItemInfoPanel(unsigned short* item)
@@ -74,7 +81,7 @@ void __cdecl d2_ShowGebaeudeItemInfoPanel(unsigned short* item)
 	if (*item == 0x2db) {
 		return;
 	}
-	g_6a25b8 = d2_LoadForm(g_1040494 - 0x68, 0x106, g_6a2f40);
+	g_6a25b8 = d2_LoadForm(ITEM_INFO_SCREEN_WIDTH - 0x68, 0x106, g_6a2f40);
 	d2_SetForm(g_6a25b8, 1);
 	if (((unsigned char*)d2_VisitedBuilding) != 0 || d2_InteriorBuilding != 0) {
 		store = ((unsigned char*)d2_VisitedBuilding) != 0 ? ((unsigned char*)d2_VisitedBuilding) : d2_InteriorBuilding;
@@ -89,8 +96,8 @@ void __cdecl d2_ShowGebaeudeItemInfoPanel(unsigned short* item)
 		io_AppendText(g_6a2f5c, *item * 2 + 0x9a8);
 	}
 	d2_SetForm(g_6a25b8, 0);
-	id = d2_AddElementToWindow(((((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width - 0x30) >> 1) - 1, 0x48, *item + 0xdf, d2_CurrentWindowId);
-	((D2_CONTROL_TL*)d2_Controls)[id].value_05c = 1;
+	id = d2_AddElementToWindow(((ITEM_INFO_WINDOW_WIDTH - 0x30) >> 1) - 1, 0x48, *item + 0xdf, d2_CurrentWindowId);
+	ITEM_INFO_CONTROL_VALUE(id) = 1;
 	rec = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*item];
 	if (store != 0 && (*rec == 2 || *rec == 6)) {
 		parent = gm_ResolveParentEntity(item);

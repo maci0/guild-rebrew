@@ -33,6 +33,7 @@ void __cdecl he_RunOfficeAudit(char* action)
 	unsigned short b;
 	int idx;
 	int n;
+	int office_id;
 	int tmp[6];
 	EvRec arr[6];
 	char buf[0x800];
@@ -61,7 +62,8 @@ void __cdecl he_RunOfficeAudit(char* action)
 		if (idx >= 0 && idx < 6) {
 			cnt = amt_FindOfficeSlotsByKind(*(int*) (action + 0xb0 + idx * 4), 6, arr);
 			for (i = 0, r = (unsigned char*) arr; i < cnt; i++) {
-					v3 = gm_LookupEntityRecordById(*(int*) (r + 4));
+					office_id = *(int*) (r + 4);
+					v3 = gm_LookupEntityRecordById(office_id);
 					if (v3 != 0 && amt_GetRoleTemplate(r[8], tmp)) {
 						if (*(int*) (action + 0xac) == 1
 						    && ((unsigned char) *(tmp + 2) == 9 || ((*(2 + tmp)) & 0xFF) == 6)) {

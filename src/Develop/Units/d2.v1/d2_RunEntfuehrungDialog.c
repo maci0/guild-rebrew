@@ -47,8 +47,9 @@ int __cdecl d2_RunEntfuehrungDialog(void* a0)
 	int res;
 
 	res = 0;
-	if (a0 != 0 &&
-	    d2_CheckActionBlocker((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*&gm_LocalPlayerSlot], 3) != 0 &&
+	if (a0 == 0)
+		return 0;
+	if (d2_CheckActionBlocker((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*&gm_LocalPlayerSlot], 3) != 0 &&
 	    (*(int*) ((char*) a0 + 0x16c) == 0 ||
 	     *(unsigned short*) (*(int*) ((char*) a0 + 0x16c) + 0x27) != *(unsigned short*) a0)) {
 	if (*(unsigned char*) ((char*) a0 + 0x1b1) != 0) {

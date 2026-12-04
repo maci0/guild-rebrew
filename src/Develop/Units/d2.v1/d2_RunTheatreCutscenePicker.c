@@ -11,9 +11,6 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 extern pos14_7f4c00 gm_GameTime;
-extern int gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
 extern char* gm_CityEntity;
@@ -182,18 +179,12 @@ void __cdecl d2_RunTheatreCutscenePicker(void)
 				msg[4] = 0x59;
 				*(int*) (msg + 8) = *(int*) (gm_CityEntity + 4);
 				*(int*) (msg + 0xc) = -1;
-				*(int*) (msg + 0x28) = gm_GameTime.a;
-				*(int*) (msg + 0x2c) = gm_GameTimeHour;
-				*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
-				*(unsigned short*) (msg + 0x34) = gm_GameTimeTailWord;
+				*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 				msg[0x36] = 2;
 				*(int*) (msg + 0x58) = (gm_RandomMod(3) & 0xffff) * 3;
-				*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
-				*(int*) (msg + 0x2c) = gm_GameTimeHour;
+				*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 				*(int*) (msg + 0x2e) = 0;
-				*(int*) (msg + 0x28) = gm_GameTime.a;
-				*(unsigned short*) (msg + 0x34) = gm_GameTimeTailWord;
-				if ((unsigned short) gm_GameTimeHour >= 0x17) {
+				if ((unsigned short) gm_GameTime.b >= 0x17) {
 					gm_AddTime(msg + 0x28, (gm_RandomMod(4) & 0xffff) + 7, (gm_RandomMod(2) & 0xffff) * 30, 0);
 				} else {
 					gm_AddTime(msg + 0x28, gm_RandomMod(4) & 0xffff, (gm_RandomMod(2) & 0xffff) * 30, 0);
@@ -203,15 +194,12 @@ void __cdecl d2_RunTheatreCutscenePicker(void)
 				msg[4] = 0x4e;
 				*(int*) (msg + 8) = *(int*) (gm_CityEntity + 4);
 				*(int*) (msg + 0xc) = -1;
-				*(int*) (msg + 0x28) = gm_GameTime.a;
-				*(int*) (msg + 0x2c) = gm_GameTimeHour;
-				*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
-				*(unsigned short*) (msg + 0x34) = gm_GameTimeTailWord;
 				msg[0x36] = 1;
 				*(int*) (msg + 0x58) = -1;
 				*(int*) (msg + 0x9c) = 0x7d0;
+				*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 				*(int*) (msg + 0x2e) = 0;
-				if ((unsigned short) gm_GameTimeHour >= 0x17) {
+				if ((unsigned short) gm_GameTime.b >= 0x17) {
 					gm_AddTime(msg + 0x28, (gm_RandomMod(4) & 0xffff) + 7, (gm_RandomMod(2) & 0xffff) * 30, 0);
 				} else {
 					gm_AddTime(msg + 0x28, gm_RandomMod(4) & 0xffff, (gm_RandomMod(2) & 0xffff) * 30, 0);
@@ -221,14 +209,11 @@ void __cdecl d2_RunTheatreCutscenePicker(void)
 				msg[4] = 0x50;
 				*(int*) (msg + 8) = *(int*) (gm_CityEntity + 4);
 				*(int*) (msg + 0xc) = -1;
-				*(int*) (msg + 0x2c) = gm_GameTimeHour;
-				*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
+				*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 				msg[0x36] = 2;
 				*(int*) (msg + 0x58) = -1;
 				*(int*) (msg + 0x9c) = 0x3e8;
-				*(int*) (msg + 0x28) = gm_GameTime.a;
-				*(unsigned short*) (msg + 0x34) = gm_GameTimeTailWord;
-				if ((unsigned short) gm_GameTimeHour >= 0x17) {
+				if ((unsigned short) gm_GameTime.b >= 0x17) {
 					gm_AddTime(msg + 0x28, (gm_RandomMod(4) & 0xffff) + 7, (gm_RandomMod(2) & 0xffff) * 30, 0);
 				} else {
 					gm_AddTime(msg + 0x28, gm_RandomMod(4) & 0xffff, (gm_RandomMod(2) & 0xffff) * 30, 0);

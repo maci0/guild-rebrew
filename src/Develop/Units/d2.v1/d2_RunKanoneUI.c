@@ -25,8 +25,11 @@ typedef struct D2_CONTROL_TL {
 	char pad44[0x2ec - 0x44];
 } D2_CONTROL_TL;
 #define d2_Controls g_00f8f080
-#define g_1040494 g_00fb9070
-#define d2_ScreenHeight g_00fb9072
+#define g_1040494 g_00fb9072
+#define d2_ScreenHeight g_00fb9070
+#define KANONE_ELEM_CAP 0x300
+#else
+#define KANONE_ELEM_CAP d2_ELEMENT_CAPACITY
 #endif
 void* __cdecl memset(void*, int, unsigned int);
 int __cdecl gm_LookupSlot170ByKey(int);
@@ -87,22 +90,22 @@ void __cdecl d2_RestoreHudPanels(void);
 #define KANONE_STR_94 0x62a310
 #define KANONE_STR_9C 0x62a2fc
 #define KANONE_VEC_9C 0x5eec80
-#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56c8d0: addresses read from its body (D18) */
-#define ADDR_662D80 0x68ffec
-#define ADDR_6A93F8 0x618e00
-#define KANONE_FLAG_BYTE 0x14cf72f
-#define KANONE_CB_FN 0x586bd0
-#define KANONE_CB_ARG 0x77de60
-#define KANONE_FADE_TAG 0x67d67c
-#define KANONE_TBL_START 0x10382e0
-#define KANONE_TBL_END 0x1040620
+#elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56c8d0: addresses read from its body */
+#define ADDR_662D80 0x615c80
+#define ADDR_6A93F8 0x65359c
+#define KANONE_FLAG_BYTE 0x147462f
+#define KANONE_CB_FN 0x56c890
+#define KANONE_CB_ARG 0x7261e0
+#define KANONE_FADE_TAG 0x627e84
+#define KANONE_TBL_START 0xfdd740
+#define KANONE_TBL_END 0xfe5a80
 #define KANONE_TBL_STRIDE 0x2bc
-#define KANONE_STR_98 0x6a946c
-#define KANONE_STR_8C 0x6a945c
-#define KANONE_STR_90 0x6a9444
-#define KANONE_STR_94 0x6a942c
-#define KANONE_STR_9C 0x6a9418
-#define KANONE_VEC_9C 0x665f28
+#define KANONE_STR_98 0x653610
+#define KANONE_STR_8C 0x653600
+#define KANONE_STR_90 0x6535e8
+#define KANONE_STR_94 0x6535d0
+#define KANONE_STR_9C 0x6535bc
+#define KANONE_VEC_9C 0x618e00
 #else
 #define ADDR_662D80 0x662d80
 #define ADDR_6A93F8 0x6a93f8
@@ -129,16 +132,13 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
     int count;
     float v[4];
     unsigned int elapsedTicks;
-    int s2;
-    int s0;
-    int s3;
-    int s1;
+    int saved[4];
     int g28;
     float p[4];
     int S[57];
     float f0[4];
     float f1[4];
-    unsigned short idx[d2_ELEMENT_CAPACITY];
+    unsigned short idx[KANONE_ELEM_CAP];
     char* res;
     char* sp;
     int id;
@@ -178,10 +178,10 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
     v[0] = *(float*) ((char*) g + 0x84);
     v[1] = *(float*) ((char*) g + 0x88);
     v[2] = *(float*) ((char*) g + 0x8c);
-    s2 = g_1040488;
-    s0 = g_1040480;
-    s1 = g_1040484;
-    s3 = g_104048c;
+    saved[2] = g_1040488;
+    saved[0] = g_1040480;
+    saved[1] = g_1040484;
+    saved[3] = g_104048c;
     g28 = d3_CurrentContextIndex;
 
     d2_SetOverlayAnimation(0, 0);
@@ -200,15 +200,15 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
             continue;
         if (*(int*) tbl == 0)
             continue;
-        for (id = 0; id < d2_ELEMENT_CAPACITY; id++) {
+        for (id = 0; id < KANONE_ELEM_CAP; id++) {
             if (((D2_CONTROL_TL*) d2_Controls)[id].kind == 0)
                 continue;
             if (((D2_CONTROL_TL*) d2_Controls)[id].value_050 != tbl - 0x1a0)
                 continue;
             if (((D2_CONTROL_TL*) d2_Controls)[id].value_048 != 0)
                 continue;
-            ((D2_CONTROL_TL*) d2_Controls)[id].value_048 = 1;
             idx[count++] = id;
+            ((D2_CONTROL_TL*) d2_Controls)[id].value_048 = 1;
         }
     }
 
@@ -267,9 +267,15 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
     d3_SetObjectRotation(*(char**) ((char*) S + 0x98), (float*) ((char*) S + 0x10));
     *(char**) ((char*) S + 0x9c) = d3_CreateSceneModelObject((int) *(char**) ((char*) S + 0x98), (float*) KANONE_VEC_9C, (float*) ADDR_662D80, (char*) KANONE_STR_9C);
     d3_ApplyObjectAnimation(*(char**) ((char*) S + 0x9c), (char*) ADDR_6A93F8, 1);
+#if defined(REBREW_GOLD)
+    *(u8*) (*(char**) ((char*) S + 0x9c) + 0x212) = (((u8) (*(char**) ((char*) S + 0x9c))[0x212] & 0xf7) | 4);
+    *(u8*) (*(char**) ((char*) S + 0x9c) + 0x212) |= 0x40;
+    *(u8*) (*(char**) ((char*) S + 0x9c) + 0x211) &= 0xfd;
+#else
     *(u8*) (*(char**) ((char*) S + 0x9c) + 0x216) = (((u8) (*(char**) ((char*) S + 0x9c))[0x216] & 0xfd) | 1);
     *(u8*) (*(char**) ((char*) S + 0x9c) + 0x216) |= 0x10;
     *(u8*) (*(char**) ((char*) S + 0x9c) + 0x214) &= 0x7f;
+#endif
     d2_ClearSurface((void*) d2_ScreenSurface);
     main_RunFrameLoop(0, 0x86);
     d2_ClearSurface((void*) d2_ScreenSurface);
@@ -353,10 +359,10 @@ void __cdecl d2_RunKanoneUI(BUILDING_RECORD* obj)
                  g_6a3764, g_6a3768,
                  d3_ViewportZNear, d3_ViewportZFar, d3_ProjectionDist,
                  g_1040494, d2_ScreenHeight);
-    g_1040488 = s2;
-    g_1040480 = s0;
-    g_1040484 = s1;
-    g_104048c = s3;
+    g_1040488 = saved[2];
+    g_1040480 = saved[0];
+    g_1040484 = saved[1];
+    g_104048c = saved[3];
     d2_UpdateHudVisibility(1);
     d2_RestoreHudPanels();
     d3_SelectSceneContext(g28, 0);

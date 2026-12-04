@@ -49,8 +49,18 @@ void __cdecl ai_CalcAngriff(char*, int);
 
 #if defined(REBREW_GOLD)
 #define ENTITY_SCAN_END 0x7d5f80
+#elif defined(REBREW_GOLDDE)
+#define ENTITY_SCAN_END 0x802140
 #else
 #define ENTITY_SCAN_END 0x85a0a0
+#endif
+
+#if defined(REBREW_GOLDDE)
+#define ai_CRIME_GRID_BASE 0x947020
+#elif defined(REBREW_GOLD)
+#define ai_CRIME_GRID_BASE 0x91ae60
+#else
+#define ai_CRIME_GRID_BASE 0x99ef80
 #endif
 
 typedef struct Master47de Master47de;
@@ -72,9 +82,8 @@ void __cdecl ai_CalcMeisterRaeuber(Master47de* master)
 	int n;
 	int r;
 	float fmax;
-	int a;
+	int coordinates[2];
 	float best;
-	int b;
 	float v;
 	int cnt = 0;
 	unsigned short action;
@@ -184,7 +193,7 @@ attack:
 			fmax = 0.0f;
 			for (i = 0; i < 8; i++) {
 				for (j = 0; j < 8; j++) {
-					cell = (Cell99ef80*) ((char*) 0x99ef80 + (i + j * 8) * 0x18);
+					cell = (Cell99ef80*) ((char*) ai_CRIME_GRID_BASE + (i + j * 8) * 0x18);
 					v = (float) cell->demand * 0.125f + (float) cell->supply;
 					if (fmax <= v) {
 						fmax = v;
@@ -220,9 +229,9 @@ attack:
 				if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*(unsigned char*) p].category == 0x21) {
 					continue;
 				}
-				if (*(int*) (p + 0x61) != 0 && gm_PosToStatsGrid(*(int*) (p + 0x61) + 0x4c, &a, &b) != 0) {
-					r = (b + a * 8) * 0x18;
-					weight = 1.0f - ((float) (*(unsigned short*) ((char*) 0x99ef80 + r)) * 0.125f + (float) (*(unsigned short*) ((char*) 0x99ef80 + r + 2))) / fmax;
+				if (*(int*) (p + 0x61) != 0 && gm_PosToStatsGrid(*(int*) (p + 0x61) + 0x4c, &coordinates[0], &coordinates[1]) != 0) {
+					r = (coordinates[1] + coordinates[0] * 8) * 0x18;
+					weight = 1.0f - ((float) (*(unsigned short*) ((char*) ai_CRIME_GRID_BASE + r)) * 0.125f + (float) (*(unsigned short*) ((char*) ai_CRIME_GRID_BASE + r + 2))) / fmax;
 				} else {
 					weight = 0.0f;
 				}
@@ -262,7 +271,7 @@ attack:
 				return;
 			}
 			*(int*) (msg + 0x6c) = *(int*) (query + 2);
-			for (p = gm_EntitySlotTable + 0x165; (int) p < 0x85a205; p += sizeof(ENTITY_RECORD)) {
+			for (p = gm_EntitySlotTable + 0x165; (int) p < (ENTITY_SCAN_END + 0x165); p += sizeof(ENTITY_RECORD)) {
 				if (*(short*) (p - 0x165) != -1 && *(int*) (p + 7) == meister->home_building.s32 && *(unsigned char*) p != 0 && *(int*) (p + 0x17) == 0 && *(int*) (p + 0x1f) != 0 &&
 				    *(int*) (*(int*) (p + 0x1f) + 0x2c) == *(int*) (*(int*) (p + 7) + 1)) {
 					*(int*) (msg + 0x58) = *(int*) (p - 0x161);
@@ -308,7 +317,7 @@ send48:
 				if (scanned >= 4) {
 					break;
 				}
-				if ((int) p >= 0x85a205) {
+				if ((int) p >= (ENTITY_SCAN_END + 0x165)) {
 					break;
 				}
 				if (*(short*) (p - 0x165) != -1 && *(int*) (p + 7) == meister->home_building.s32 && *(unsigned char*) p != 0 && *(int*) (p + 0x17) == 0 && *(int*) (p + 0x1f) != 0 &&

@@ -85,8 +85,18 @@ void __cdecl d2_ReleaseOverlaySprite(char *);
 
 #if defined(REBREW_GOLDDE)
 #define PARENT_PROFESSION_SLOTS 0x78a340
+#define PARENT_MODEL_NN_FRAU 0x64dffc
+#define PARENT_MODEL_HW_FRAU 0x64e094
+#define PARENT_MODEL_KAMPF_MANN 0x64e144
+#define PARENT_MODEL_RH_FRAU 0x64e040
+#define PARENT_PREVIOUS_FORM (*(int*) 0x64dbc8)
 #else
 #define PARENT_PROFESSION_SLOTS 0x7e1fc0
+#define PARENT_MODEL_NN_FRAU 0x6a3c34
+#define PARENT_MODEL_HW_FRAU 0x6a3ccc
+#define PARENT_MODEL_KAMPF_MANN 0x6a3d7c
+#define PARENT_MODEL_RH_FRAU 0x6a3c78
+#define PARENT_PREVIOUS_FORM (*(int*) 0x6a37f8)
 #endif
 /* ADDRESS: GOLDTL 0x0053c560 */
 /* ADDRESS: GOLDDE 0x00523d60 */
@@ -145,22 +155,22 @@ int __cdecl d2_RunParentProfessionSelection(void)
 		    ((*(unsigned char *) (base + 0x8036) & 0xeb) | 8);
 	}
 	nnMann = ch_CreateCharacterAtSceneObject(str_dummy_NACHT_UND_NEBEL_MANN, str_dieb_MANN2, 0);
-	nnFrau = ch_CreateCharacterAtSceneObject(str_dummy_NACHT_UND_NEBEL_FRAU, (char *) 0x6a3c34, 8);
+	nnFrau = ch_CreateCharacterAtSceneObject(str_dummy_NACHT_UND_NEBEL_FRAU, (char *) PARENT_MODEL_NN_FRAU, 8);
 	hwMann = ch_CreateCharacterAtSceneObject(str_dummy_HANDWERKSKUNST_MANN, str_handwerker_MANN, 1);
-	hwFrau = ch_CreateCharacterAtSceneObject(str_dummy_HANDWERKSKUNST_FRAU, (char *) 0x6a3ccc, 7);
-	kampfMann = ch_CreateCharacterAtSceneObject(str_dummy_KAMPF_MANN, (char *) 0x6a3d7c, 4);
+	hwFrau = ch_CreateCharacterAtSceneObject(str_dummy_HANDWERKSKUNST_FRAU, (char *) PARENT_MODEL_HW_FRAU, 7);
+	kampfMann = ch_CreateCharacterAtSceneObject(str_dummy_KAMPF_MANN, (char *) PARENT_MODEL_KAMPF_MANN, 4);
 	vhMann = ch_CreateCharacterAtSceneObject(str_dummy_VERHANDELN_MANN, str_buerger3_DICKER, 3);
 	vhFrau = ch_CreateCharacterAtSceneObject(str_dummy_VERHANDELN_FRAU, str_buergerin2_FRAU, 5);
 	rhMann = ch_CreateCharacterAtSceneObject(str_dummy_RHETORIK_MANN, str_priester_KUTTE, 2);
-	rhFrau = ch_CreateCharacterAtSceneObject(str_dummy_RHETORIK_FRAU, (char *) 0x6a3c78, 6);
+	rhFrau = ch_CreateCharacterAtSceneObject(str_dummy_RHETORIK_FRAU, (char *) PARENT_MODEL_RH_FRAU, 6);
 	obj = d2_LoadForm(0, 0, str_Menu_CHOOSECITY_HEADER);
 	d2_CenterForm(obj, 1);
 	d3_InitSkyLayer(str_Sky_Mittel_02);
 	i = 4;
 	d3_BlendSceneLightingPreset(i, 0, 1.0f, 1);
-	if (*(int *) 0x6a37f8 != -1) {
-		d2_DestroyForm(*(int *) 0x6a37f8);
-		*(int *) 0x6a37f8 = -1;
+	if (PARENT_PREVIOUS_FORM != -1) {
+		d2_DestroyForm(PARENT_PREVIOUS_FORM);
+		PARENT_PREVIOUS_FORM = -1;
 	}
 	d2_SuppressOverlay = 0;
 	if (main_RunFrameLoop((int) d2_RunParentProfessionSelection, 0x12d6) != 0) {

@@ -54,9 +54,18 @@ int __cdecl io_FormatTextBuffer(char* buf, int a, int b);
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x518760: addresses read from its body (D18) */
 #define ADDR_679060 0x71d7f8
 #define ADDR_14A552C 0x71d7d8
+#define ADDR_14A5530 0x14a5530
+#define ADDR_7E46C0 0x78c800
+#elif defined(REBREW_GOLD)
+#define ADDR_679060 0x5f8318
+#define ADDR_14A552C 0x143a3cc
+#define ADDR_14A5530 0x143a3d0
+#define ADDR_7E46C0 0x760640
 #else
 #define ADDR_679060 0x679060
 #define ADDR_14A552C 0x14a552c
+#define ADDR_14A5530 0x14a5530
+#define ADDR_7E46C0 0x7e46c0
 #endif
 /* ADDRESS: GOLDTL 0x0052fde0 */
 /* ADDRESS: GOLDDE 0x00518760 */
@@ -217,7 +226,7 @@ void __cdecl sv_UpdateSceneHover(void)
 				if (g_7746dc & 1) {
 					d2_CursorStateId = 0xb;
 					if (*sv_HoveredInteriorItem == 0xfd) {
-						text = *(char**) 0x14a5530;
+						text = *(char**) ADDR_14A5530;
 						if (sv_SelectedBuilding) {
 							v = d2_ObjektNameTable[*(unsigned short*) sv_SelectedBuilding * 2];
 						} else {
@@ -266,7 +275,7 @@ void __cdecl sv_UpdateSceneHover(void)
 		sprintf(d2_HoverTextBuffer, name, v, text);
 		cur = d2_HoveredSceneObject;
 	} else {
-		field = (char*) 0x7e46c0;
+		field = (char*) ADDR_7E46C0;
 		limit = 0x20;
 		do {
 			if (*(char**) field == cur) {

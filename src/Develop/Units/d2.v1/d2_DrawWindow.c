@@ -1,4 +1,24 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#ifdef REBREW_GOLD
+#include "Develop/Units/d2.v1/gold_window.h"
+#define DRAW_WINDOW_AT(i) ((char*) &((GOLD_GUI_WINDOW*) d2_Windows)[i])
+#define DRAW_WINDOW_COUNT(p) (((GOLD_GUI_WINDOW*) (p))->count)
+#define DRAW_WINDOW_ACTIVE 0x280
+#define DRAW_WINDOW_CHILDREN 0x18
+#define DRAW_WINDOW_FLAGS 0x0c
+#define DRAW_CONTROL_STRIDE 0x2ec
+#define DRAW_CONTROL_KIND 0x18
+#define DRAW_CONTROL_WINDOW 0x78
+#else
+#define DRAW_WINDOW_AT(i) ((char*) &d2_Windows[i])
+#define DRAW_WINDOW_COUNT(p) (*(int*) ((p) + 0x2c))
+#define DRAW_WINDOW_ACTIVE 0x290
+#define DRAW_WINDOW_CHILDREN 0x28
+#define DRAW_WINDOW_FLAGS 0x14
+#define DRAW_CONTROL_STRIDE 0x2f4
+#define DRAW_CONTROL_KIND 0x20
+#define DRAW_CONTROL_WINDOW 0x88
+#endif
 extern int g_772554;
 extern char* d2_Controls;
 extern char* d2_FileObjTable;
@@ -42,27 +62,27 @@ void __cdecl d2_DrawWindow(int windowIndex, int a1)
 	int surf;
 	char buf[32];
 
-	b = (char*) &d2_Windows[windowIndex];
-	if (!*(int*) (b + 0x290)) {
+	b = DRAW_WINDOW_AT(windowIndex);
+	if (!*(int*) (b + DRAW_WINDOW_ACTIVE)) {
 		return;
 	}
 	saved = g_772554;
 	g_772554 = 1;
-	n = *(int*) (b + 0x2c);
+	n = DRAW_WINDOW_COUNT(b);
 	if (n > 0) {
 		i = 0;
 		do {
-			id = *(int*) (*(int*) (b + 0x28) + i * 4);
-			if (*(int*) (d2_Controls + 0x20 + id * 0x2f4) == 0x40) {
-				rec = *(int*) (d2_Controls + id * 0x2f4 + 0x88);
-				if (*(unsigned int*) ((char*) &d2_Windows[rec] + 0x14) & 0x4000) {
+			id = *(int*) (*(int*) (b + DRAW_WINDOW_CHILDREN) + i * 4);
+			if (*(int*) (d2_Controls + DRAW_CONTROL_KIND + id * DRAW_CONTROL_STRIDE) == 0x40) {
+				rec = *(int*) (d2_Controls + id * DRAW_CONTROL_STRIDE + DRAW_CONTROL_WINDOW);
+				if (*(unsigned int*) (DRAW_WINDOW_AT(rec) + DRAW_WINDOW_FLAGS) & 0x4000) {
 					d2_RenderMarkupText(0, rec);
 				}
 			}
 			i++;
-		} while (i < *(int*) (b + 0x2c));
+		} while (i < DRAW_WINDOW_COUNT(b));
 	}
-	if (*(unsigned int*) (b + 0x14) & 0x4000) {
+	if (*(unsigned int*) (b + DRAW_WINDOW_FLAGS) & 0x4000) {
 		d2_RenderMarkupText(0, windowIndex);
 	}
 	rec = *(int*) (b + 0x274);

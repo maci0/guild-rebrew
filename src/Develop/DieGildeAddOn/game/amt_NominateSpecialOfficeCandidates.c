@@ -35,6 +35,9 @@ int __cdecl he_PostEntityMessage(int id, int arg, char* text1, unsigned char fla
 #if defined(REBREW_GOLD)
 #define OFFICE_TIME gm_CurrentYear
 #define OFFICE_ENTITY_BASE 0x770b80
+#elif defined(REBREW_GOLDDE)
+#define OFFICE_TIME gm_GameTime.a
+#define OFFICE_ENTITY_BASE 0x79cd40
 #else
 #define OFFICE_TIME gm_GameTime.a
 #define OFFICE_ENTITY_BASE 0x7f4ca0

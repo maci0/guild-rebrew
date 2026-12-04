@@ -37,8 +37,8 @@ typedef struct F8 {
 int __cdecl ai_FindEntityInFavorRange(unsigned short*, int, F8, float, float, int*);
 void __cdecl he_FreeAction(char*);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55cbc0: addresses read from its body (D18) */
-#define ADDR_6A7E3C 0x1000000
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55cbc0: str_Spy_Killer at 0x55d324/0x55d3cc */
+#define ADDR_6A7E3C 0x6520ac
 #else
 #define ADDR_6A7E3C 0x6a7e3c
 #endif
@@ -157,7 +157,7 @@ void __cdecl he_RunAssassinAction(char* e)
 			}
 		}
 		*(int*) (e + 0x84) = cm_SendSetHE(4, e);
-		break;
+		return;
 	case 4:
 		p = gm_LookupEntityRecordById(*(int*) (e + 0xb8));
 		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;

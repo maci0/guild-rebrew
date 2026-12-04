@@ -103,8 +103,15 @@ typedef struct EMITTER_TEXTURE_INFO {
 extern float d3_TwoPi;
 
 #define STRIDE_453470 0x54
-#define RAND_UNIT_453470 (*(float*) 0x662a18)
-#define TWO_PI_F_453470 (*(float*) 0x6628c8)
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x448510 / 0x448d20: addresses read from its body */
+#define ADDR_662A18 0x615938
+#define ADDR_6628C8 0x6157e8
+#else
+#define ADDR_662A18 0x662a18
+#define ADDR_6628C8 0x6628c8
+#endif
+#define RAND_UNIT_453470 (*(float*) ADDR_662A18)
+#define TWO_PI_F_453470 (*(float*) ADDR_6628C8)
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -113,11 +120,6 @@ void __cdecl d3_NormalizeVector(float* v);
 
 #pragma data_seg(".text")
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x448510: addresses read from its body (D18) */
-#define ADDR_662A18 0x615938
-#else
-#define ADDR_662A18 0x662a18
-#endif
 /* ADDRESS: GOLDTL 0x00452c60 */
 /* ADDRESS: GOLDDE 0x00448510 */
 unsigned char __cdecl d3_UpdateDirectedEmitter(PARTICLE_EMITTER* e, unsigned int t)

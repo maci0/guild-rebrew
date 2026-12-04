@@ -58,6 +58,8 @@ void __cdecl ai_SendAction0x8f(char* e)
 	*(int*) (s + 0x60) = r->entity_id.s32;
 	#if defined(REBREW_GOLD)
 	p = (char*) 0x770b80;
+	#elif defined(REBREW_GOLDDE)
+	p = (char*) 0x79cd40;
 	#else
 	p = (char*) 0x7f4ca0;
 	#endif

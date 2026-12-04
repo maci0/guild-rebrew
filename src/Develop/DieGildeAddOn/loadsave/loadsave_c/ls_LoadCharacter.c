@@ -47,12 +47,18 @@ extern int __cdecl init_AllocateGebaeudeSceneSlot(char*);
 
 /* Laedt die gespeicherten Figurendatensaetze, wandelt gespeicherte
  * Aktions-/Lagerkennungen zurueck in Zeiger und baut die Meshes neu auf. */
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLD)
+#define LS_CHARACTERS_END 0x14696e0
+#define LS_ACTION_DESCRIPTORS 0x1469700
+#define LS_SCENE_ENTITY_OFFSET 0x200
+#elif defined(REBREW_GOLDDE)
 #define LS_CHARACTERS_END 0x1475b20
 #define LS_ACTION_DESCRIPTORS 0x1475b40
+#define LS_SCENE_ENTITY_OFFSET 0x204
 #else
 #define LS_CHARACTERS_END 0x14d0c20
 #define LS_ACTION_DESCRIPTORS 0x14d0c40
+#define LS_SCENE_ENTITY_OFFSET 0x204
 #endif
 /* ADDRESS: GOLDTL 0x005238c0 */
 /* ADDRESS: GOLDDE 0x0050cb90 */
@@ -167,7 +173,7 @@ int __cdecl ls_LoadCharacter(void* stream)
 					if ((unsigned int) u >= (int) gm_EntitySlotTable && (unsigned int) u < (int) g_entity_base) {
 						d3_SetObjectRotation(target, rec + 0x48);
 						sprintf(target, s_68b0d8, u[1]);
-						*(unsigned int*) (target + 0x204) = (unsigned int) u;
+						*(unsigned int*) (target + LS_SCENE_ENTITY_OFFSET) = (unsigned int) u;
 						*(unsigned int*) (target + 0x48) = (unsigned int) *(unsigned short*) u | 0x3000000;
 						*(unsigned int*) ((char*) u + 0x184) = (unsigned int) rec;
 						if (*(char**) ((char*) u + 0x17c) != 0) {

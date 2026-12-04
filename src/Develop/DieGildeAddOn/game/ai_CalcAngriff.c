@@ -31,6 +31,25 @@ int __cdecl gm_GetBuildingProtLevel(unsigned char*);
 int __cdecl gm_CalcOwnerAndStockValue(char*, int);
 void __cdecl cm_SendCopyEntityData(char*);
 
+#if defined(REBREW_GOLD)
+#define AI_ATTACK_GRID_BEGIN 0x91ae62
+#define AI_ATTACK_GRID_END 0x91af22
+#define AI_ATTACK_DEMAND_SCALE 0x5eb914
+#define AI_ATTACK_LEVEL_SCALE 0x5eb804
+#define AI_ATTACK_WEIGHT_SCALE 0x5eb7e8
+#elif defined(REBREW_GOLDDE)
+#define AI_ATTACK_GRID_BEGIN 0x947022
+#define AI_ATTACK_GRID_END 0x9470e2
+#define AI_ATTACK_DEMAND_SCALE 0x615954
+#define AI_ATTACK_LEVEL_SCALE 0x615844
+#define AI_ATTACK_WEIGHT_SCALE 0x615828
+#else
+#define AI_ATTACK_GRID_BEGIN 0x99ef82
+#define AI_ATTACK_GRID_END 0x99f042
+#define AI_ATTACK_DEMAND_SCALE 0x662a34
+#define AI_ATTACK_LEVEL_SCALE 0x662924
+#define AI_ATTACK_WEIGHT_SCALE 0x662908
+#endif
 
 /* ADDRESS: GOLDTL 0x00480c60 */
 /* ADDRESS: GOLDDE 0x0046fc10 */
@@ -71,10 +90,10 @@ int __cdecl ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 		fmax = 0.0f;
 		a = 8;
 		b = 8;
-		for (row = (unsigned short*) 0x99ef82; (int) row < 0x99f042; row += 12) {
+		for (row = (unsigned short*) AI_ATTACK_GRID_BEGIN; (int) row < AI_ATTACK_GRID_END; row += 12) {
 			for (n = 8, pc = row; n != 0; n--, pc += 96) {
 				/* pc walks the supply words; demand is pc[-1] */
-				v = (float) pc[-1] * *(float*) 0x662a34 + pc[0];
+				v = (float) pc[-1] * *(float*) AI_ATTACK_DEMAND_SCALE + pc[0];
 				/* native compares as !(fmax > v) (C3|C0 test), not the
 				   NaN-safe <= form */
 				if (!(fmax > v)) {
@@ -113,11 +132,11 @@ int __cdecl ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 			if (*(int*) (p + 0x61) != 0 && gm_PosToStatsGrid(*(int*) (p + 0x61) + 0x4c, &a, &b) != 0) {
 				r = (b + a * 8) * 0x18;
 				cell = (Cell99ef80*) ((char*) gm_CrimeGrid + r);
-				w = 1.0f - ((float) cell->demand * *(float*) 0x662a34 + cell->supply) / fmax;
+				w = 1.0f - ((float) cell->demand * *(float*) AI_ATTACK_DEMAND_SCALE + cell->supply) / fmax;
 			} else {
 				w = 0.0f;
 			}
-			w = (*(float*) 0x662924 - (float) gm_GetBuildingProtLevel((unsigned char*) p)) * w * *(double*) 0x662908;
+			w = (*(float*) AI_ATTACK_LEVEL_SCALE - (float) gm_GetBuildingProtLevel((unsigned char*) p)) * w * *(double*) AI_ATTACK_WEIGHT_SCALE;
 			r = gm_RandomMod(0x64) & 0xffff;
 			w = (float) r * w * 0.01;
 			if (cand == 0) {

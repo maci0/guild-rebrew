@@ -39,7 +39,7 @@ void __cdecl he_UpdateRobberyAction(char* action)
 	char text[0x40];
 	char buf[0x200];
 	int i;
-	int n;
+	int n = 0;
 	BUILDING_RECORD* ent;
 	OBJECT_INSTANCE* targetSlot;
 	ENTITY_SLOT* actor;
@@ -63,7 +63,6 @@ void __cdecl he_UpdateRobberyAction(char* action)
 		he_FreeAction(action);
 		return;
 	}
-	n = 0;
 	i = 0;
 	memberPtr = action + 0xc4;
 	do {
