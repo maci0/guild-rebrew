@@ -106,7 +106,7 @@ int __cdecl d2_ShowChooseProfessionDialog2(void* actor, void* request)
 	int id;
 	char* d;
 	char* s;
-	int result;
+	unsigned char result;
 	char c;
 	int i;
 
@@ -139,10 +139,10 @@ int __cdecl d2_ShowChooseProfessionDialog2(void* actor, void* request)
 			for (i = 0; i <= 15; i++) {
 				if (d2_DialogButtonAction == i + 0x5a2) {
 					m.b36 = 0x12;
-					m.b4 = 0x5e;
-					m.f58 = e->handle;
 					m.f8 = p->handle;
+					m.b4 = 0x5e;
 					m.fc = -1;
+					m.f58 = e->handle;
 					m.b5c = gm_GetRangeStatId(i + 1, result);
 					m.f60 = n;
 					cm_SendCopyEntityData(&m);

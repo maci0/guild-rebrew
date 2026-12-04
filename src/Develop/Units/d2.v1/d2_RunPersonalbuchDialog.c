@@ -106,6 +106,12 @@ int __cdecl d2_CreateRadioGroup(int, ...);
 #define ADDR_6AC2BC 0x6ac2bc
 #define ADDR_7F4C04 0x7f4c04
 #endif
+#if defined(REBREW_GOLDDE)
+#define PERSONAL_CALLBACK 0x59b0b0
+#else
+#define PERSONAL_CALLBACK 0x5b88b0
+#endif
+
 /* ADDRESS: GOLDTL 0x005b88b0 */
 /* ADDRESS: GOLDDE 0x0059b0b0 */
 void __cdecl d2_RunPersonalbuchDialog(char* building, char* winCtx)
@@ -255,7 +261,7 @@ void __cdecl d2_RunPersonalbuchDialog(char* building, char* winCtx)
 	d2_InitWorkerOverlaySlots(win, building);
 	d2_SetOverlayAnimation(0, 0);
 
-	while (main_RunFrameLoop((void*) 0x5b88b0, 0x677c7)) {
+	while (main_RunFrameLoop((void*) PERSONAL_CALLBACK, 0x677c7)) {
 		if (*(int*) 0x14ce8e0) {
 			*(int*) 0x774654 = 1;
 		}

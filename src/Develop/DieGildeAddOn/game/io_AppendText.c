@@ -30,7 +30,9 @@ long __cdecl atoi(char*);
  * reserves. That prologue is not reachable from C at /O2 (see group-323).
  */
 /* DE 0x503c00 and TL 0x519190 have corresponding address operands throughout. */
-#if defined(REBREW_GOLDDE)
+#if defined(REBREW_GOLD)
+#define IO_APPEND_ADDRESS(tl, de)     ((tl) == 0x1052de0 ? 0xfe7c20 :      (tl) == 0x772514 ? 0x6ed938 :      (tl) == 0x10161d0 ? 0xf8f3a0 :      (tl) == 0x14a5320 ? 0x143a1c0 : (tl))
+#elif defined(REBREW_GOLDDE)
 #define IO_APPEND_ADDRESS(tl, de) (de)
 #else
 #define IO_APPEND_ADDRESS(tl, de) (tl)
@@ -81,10 +83,14 @@ int __cdecl io_AppendText(char* format_selector, ...)
 		return -1;
 	}
 	v14 = *(int*)IO_APPEND_ADDRESS(0x772514, 0x71b834);
+#if defined(REBREW_GOLD)
+	v14 = v14 * 0x3c4;
+#else
 	v14 = v14 * 3;
 	v14 = v14 * 9;
 	v14 = v14 * 9;
 	v14 = v14 << 2;
+#endif
 	if (*(int*)(v14 + IO_APPEND_ADDRESS(0x10161d0, 0xfbb630)) == 0) {
 		return -1;
 	}

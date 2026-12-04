@@ -4,7 +4,8 @@
 /* ADDRESS: GOLD 0x00454060 */
 void __cdecl d3_InvertMatrix4x4(float* a, float* out)
 {
-	float p, q, r, s, t, u;
+	double p, q, r, s, t;
+	float u;
 	float first, determinant, scale;
 
 	p = a[10]*a[15] - a[14]*a[11];
@@ -17,7 +18,7 @@ void __cdecl d3_InvertMatrix4x4(float* a, float* out)
 	determinant = first*a[0] - (a[1]*p - a[9]*s + a[13]*t)*a[4]
 	    + (a[1]*q - a[5]*s + a[13]*u)*a[8]
 	    - (a[1]*r - a[5]*t + a[9]*u)*a[12];
-	if (fabs(determinant) < 1.0e-7f) {
+	if (fabs(determinant) < 1.0e-7) {
 		d3_TransposeMatrix4x4((int*) a, (int*) out);
 		return;
 	}

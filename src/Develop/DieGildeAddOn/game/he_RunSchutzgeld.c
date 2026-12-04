@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern float flt_0_001;
 extern float flt_0_065;
 extern char str_NACHRICHTEN_HS_84[19];
 extern char str_NACHRICHTEN_HS_85[19];
@@ -41,7 +40,7 @@ extern char gm_EntitySlotTable[];
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_RandomMod(int);
-double __cdecl gm_RandomFloat01(void);
+float __cdecl gm_RandomFloat01(void);
 int __cdecl cm_GetCommandStatus(int);
 void __cdecl he_AssignActionSlot(char*, int, int, int);
 void __cdecl cm_SendCancelCharacterActions(int);
@@ -70,7 +69,6 @@ void __cdecl he_RunSchutzgeld(char* self)
 	int slotofs;
 	int i;
 	int step;
-	float threshold;
 
 	p = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) self)->f_b0);
 	ent = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) self)->f_ac.s32);
@@ -122,13 +120,12 @@ void __cdecl he_RunSchutzgeld(char* self)
 			*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
 			gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, (gm_RandomMod(0x10) & 0xffff) + 2, 0);
 			((HE_ACTION_RECORD*) self)->f_70 = 3;
-			if (p->f_5a.u8[1] & 1) {
+			if (p->f_5a.u16 & 0x100) {
 				((HE_ACTION_RECORD*) self)->f_b8 = 2;
 			} else {
 				slotofs = p->slot_index.u16 * 0x21c;
 				if (*(unsigned char*) (slotofs + SCHUTZGELD_SLOT_CLASS) == 11 ||
-				    (threshold = *(float*) (slotofs + SCHUTZGELD_SLOT_CHANCE) * flt_0_001,
-				     threshold > gm_RandomFloat01())) {
+				    *(float*) (slotofs + SCHUTZGELD_SLOT_CHANCE) * 0.001f > gm_RandomFloat01()) {
 					((HE_ACTION_RECORD*) self)->f_b8 = 1;
 				} else {
 					((HE_ACTION_RECORD*) self)->f_b8 = gm_RandomMod(2) & 0xffff;
@@ -140,10 +137,10 @@ void __cdecl he_RunSchutzgeld(char* self)
 		memset(&msg, 0, sizeof(msg));
 		msg.id = p->entity_id.s32;
 		msg.seed = *(int*) (slotofs + SCHUTZGELD_OWNER_FIELD);
-		msg.value = ((HE_ACTION_RECORD*) self)->serial;
-		msg.pos = (*&gm_GameTime);
 		msg.type = 0x63;
 		msg.code = 9;
+		msg.value = ((HE_ACTION_RECORD*) self)->serial;
+		msg.pos = (*&gm_GameTime);
 		cm_SendCopyEntityData((char*) &msg);
 		*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
 		gm_AddTime((pos14_7f4c00*) (self + 0x52), 3, 0, 0);
@@ -172,12 +169,12 @@ void __cdecl he_RunSchutzgeld(char* self)
 			he_PostEntityMessage(i, i, buf, 0, 0x5f3, str_NACHRICHTEN_HS_84);
 			return;
 		}
-		if (((HE_ACTION_RECORD*) self)->f_b8 != 0) {
+		if (((HE_ACTION_RECORD*) self)->f_b8 == 0) {
 			*(pos14_7f4c00*) (self + 0x52) = (*&gm_GameTime);
 			gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, 5, 0);
 			((HE_ACTION_RECORD*) self)->f_70 = step;
 			((HE_ACTION_RECORD*) self)->f_84 = cm_SendSetHE(step, self);
-			io_FormatTextBuffer(buf, 0x1a8f, p->slot_index.u16, p);
+			io_FormatTextBuffer(buf, 0x1a8e, p->slot_index.u16, p);
 			i = *(int*) (((HE_ACTION_RECORD*) self)->house * 0x21c + SCHUTZGELD_OWNER_FIELD);
 			he_PostEntityMessage(i, i, buf, 0, 0x5f3, str_NACHRICHTEN_HS_85);
 			return;
@@ -186,7 +183,7 @@ void __cdecl he_RunSchutzgeld(char* self)
 			gm_AddTime((pos14_7f4c00*) (self + 0x52), 0, 5, 0);
 			((HE_ACTION_RECORD*) self)->f_70 = step;
 			((HE_ACTION_RECORD*) self)->f_84 = cm_SendSetHE(step, self);
-			io_FormatTextBuffer(buf, 0x1a8e, p->slot_index.u16, p);
+			io_FormatTextBuffer(buf, 0x1a8f, p->slot_index.u16, p);
 			i = *(int*) (((HE_ACTION_RECORD*) self)->house * 0x21c + SCHUTZGELD_OWNER_FIELD);
 			he_PostEntityMessage(i, i, buf, 0, 0x5f3, str_NACHRICHTEN_HS_85);
 			return;

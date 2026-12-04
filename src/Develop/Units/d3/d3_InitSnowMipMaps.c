@@ -19,6 +19,7 @@ void __cdecl d3_InitSnowMipMaps(void)
 	unsigned int* mip;
 	float* temporary;
 	float* current;
+	float* pixel;
 	float* above;
 	float* below;
 	char* q;
@@ -215,17 +216,19 @@ source_ready:
 			above = temporary - size;
 			below = temporary + size;
 			for (row = 0; row < size; row++) {
+				pixel = current;
 				for (column = 0; column < size; column++) {
-					sum = *current;
+					sum = *pixel;
 					samples = 1;
-					if (column > 0) { sum += current[-1]; samples = 2; }
-					if (column < size - 1) { sum += current[1]; samples++; }
+					if (column > 0) { sum += pixel[-1]; samples = 2; }
+					if (column < size - 1) { sum += pixel[1]; samples++; }
 					if (row > 0) { sum += *above; samples++; }
 					if (row < size - 1) { sum += *below; samples++; }
-					*current++ = (sum / samples);
+					*pixel++ = (sum / samples);
 					above++;
 					below++;
 				}
+				current += size;
 			}
 		}
 		minimum = 1.0e35f;

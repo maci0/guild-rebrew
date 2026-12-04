@@ -182,6 +182,15 @@ typedef struct {
 #define ADDR_7F4CA2 0x7f4ca2
 #define ADDR_7F4CA4 0x7f4ca4
 #endif
+#if defined(REBREW_GOLDDE)
+#define LOOP_CREDIT_END 0x802142
+#define LOOP_FRAME_CALLBACK 0x52a150
+#define LOOP_PAUSE_CALLBACK 0x51f960
+#else
+#define LOOP_CREDIT_END 0x85a0a2
+#define LOOP_FRAME_CALLBACK 0x5438c0
+#define LOOP_PAUSE_CALLBACK 0x538060
+#endif
 /* ADDRESS: GOLDTL 0x005438c0 */
 /* ADDRESS: GOLDDE 0x0052a150 */
 void __cdecl main_RunGameLoop(int skipBuildingInit)
@@ -389,7 +398,7 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 					cm_RequestMoveCredits(*(int*) (p + 2), -1, gm_ActiveTownIndex, c);
 				}
 				p += 0x21c;
-			} while (p < 0x85a0a2);
+			} while (p < LOOP_CREDIT_END);
 		}
 		if (gm_ClientModeFlags & 1) {
 			hst_LoadHistoryText();
@@ -448,7 +457,7 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 		cm_SendCopyEntityData(buf);
 	}
 	for (;;) {
-		if (main_RunFrameLoop((void*) 0x5438c0, 0x20007) == 0) {
+		if (main_RunFrameLoop((void*) LOOP_FRAME_CALLBACK, 0x20007) == 0) {
 			break;
 		}
 		if (g_774950 >= 0x320) {
@@ -572,7 +581,7 @@ void __cdecl main_RunGameLoop(int skipBuildingInit)
 		if (g_774954 != 0) {
 			goto l_inc;
 		}
-		tb_SetCallbackPaused((void*) 0x538060, 1);
+		tb_SetCallbackPaused((void*) LOOP_PAUSE_CALLBACK, 1);
 		if (!(gm_ClientModeFlags & 8)) {
 			r2.x = *(int*) 0x7f4c00;
 			r2.y = *(int*) 0x7f4c04;
@@ -603,7 +612,7 @@ l_gate:
 			goto l_step;
 		}
 		if (nt_ClientSocket == -1) {
-			tb_SetCallbackPaused((void*) 0x538060, 1);
+			tb_SetCallbackPaused((void*) LOOP_PAUSE_CALLBACK, 1);
 			r1.x = *(int*) 0x7f4c00;
 			r1.y = *(int*) 0x7f4c04;
 			r1.w = *(int*) 0x7f4c08;
@@ -618,7 +627,7 @@ l_gate:
 			gm_AddTime(&r1, 0x18, 0, 0);
 			sim_SetSyncParams(&r1, 6, 0, 0);
 			cm_RequestUpdateGameTime(&r1);
-			tb_SetCallbackPaused((void*) 0x538060, 0);
+			tb_SetCallbackPaused((void*) LOOP_PAUSE_CALLBACK, 0);
 		}
 		if (((nt_NetSyncFlags & 8) != 0) || (nt_ClientSocket == -1)) {
 			if (amt_ProcessOfficeElections() != 0) {

@@ -1,6 +1,10 @@
+void __cdecl d3_AcquireCachedSurface(void*, unsigned int, unsigned char*);
+
 /* ADDRESS: GOLD 0x004614b0 */
-int __cdecl d3_EnsureTextureSurface(void)
+char* __cdecl d3_EnsureTextureSurface(char* obj)
 {
-	/* Stub: provider restored; native behavior and full C contract unrecovered. */
-	return 0;
+    if (*(unsigned char*)0x633450 != 0 && (obj[0x68] & 4) != 0) {
+            d3_AcquireCachedSurface(obj, 0, 0);
+    }
+    return obj;
 }

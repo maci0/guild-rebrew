@@ -30,6 +30,8 @@ int __cdecl fcn_00439c90(unsigned int* a0)
 	float dc;
 	float dn;
 	float t;
+	float dx, dy, dz, dw;
+	float db0, db1, db2, db3, db4;
 	int inside;
 	int next_inside;
 	unsigned int pi;
@@ -64,16 +66,25 @@ int __cdecl fcn_00439c90(unsigned int* a0)
 					}
 					if (inside != next_inside) {
 						t = (pl[2] - dc) / (dn - dc);
-						tmp->x = (n->x - v->x) * t + v->x;
-						tmp->y = (n->y - v->y) * t + v->y;
-						tmp->z = (n->z - v->z) * t + v->z;
-						tmp->w = (n->w - v->w) * t + v->w;
+						dx = n->x - v->x;
+						dy = n->y - v->y;
+						dz = n->z - v->z;
+						dw = n->w - v->w;
+						tmp->x = dx * t + v->x;
+						tmp->y = dy * t + v->y;
+						tmp->z = dz * t + v->z;
+						tmp->w = dw * t + v->w;
 						tmp->f2c = (n->f2c - v->f2c) * t + v->f2c;
-						tmp->b40 = (int) ((float) ((int) n->b40 - (int) v->b40) * t + v->b40);
-						tmp->b41 = (int) ((float) ((int) n->b41 - (int) v->b41) * t + v->b41);
-						tmp->b42 = (int) ((float) ((int) n->b42 - (int) v->b42) * t + v->b42);
-						tmp->b43 = (int) ((float) ((int) n->b43 - (int) v->b43) * t + v->b43);
-						tmp->b4f = (int) ((float) ((int) n->b4f - (int) v->b4f) * t + v->b4f);
+						db0 = (float) ((int) n->b40 - (int) v->b40);
+						db1 = (float) ((int) n->b41 - (int) v->b41);
+						db2 = (float) ((int) n->b42 - (int) v->b42);
+						db3 = (float) ((int) n->b43 - (int) v->b43);
+						db4 = (float) ((int) n->b4f - (int) v->b4f);
+						tmp->b40 = (int) (db0 * t + v->b40);
+						tmp->b41 = (int) (db1 * t + v->b41);
+						tmp->b42 = (int) (db2 * t + v->b42);
+						tmp->b43 = (int) (db3 * t + v->b43);
+						tmp->b4f = (int) (db4 * t + v->b4f);
 						*out++ = tmp;
 						tmp++;
 						*(int*) 0x633454 = *(int*) 0x633454 + 1;
