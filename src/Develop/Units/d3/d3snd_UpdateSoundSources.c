@@ -1,26 +1,16 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 
-// SIZE 0x54
-struct snd_418e00 {
-	char pad0[0x34];
-	char* voice;
-	char* obj;
-	int idle;
-	char pad40[4];
-	int fade;
-	char pad48[8];
-	int keep;
-};
-
 #include "Develop/Units/Msx/client_sound.h"
 
 void sb_StopVoice(char*, int);
-void d3snd_SetVoiceFlag0x10(char*, int);
-void d3_UpdateSoundSourceVolume(struct snd_418e00*);
-void d3_UpdateSoundSourcePan(struct snd_418e00*);
 int sb_CheckVoicePlaying(char*);
-void d3snd_StopSourceVoice(struct snd_418e00*);
+
+#ifdef REBREW_GOLD
+enum { d3snd_OBJEKT_SCENE_OFFSET = 0x208 };
+#else
+enum { d3snd_OBJEKT_SCENE_OFFSET = 0x20c };
+#endif
 
 /* ADDRESS: GOLD 0x00417840 */
 
@@ -31,42 +21,38 @@ void d3snd_UpdateSoundSources(void)
 {
 	int i;
 
-	if (((struct snd_418e00*)tp_SoundSources) == 0) {
+	if (tp_SoundSources == 0) {
 		return;
 	}
 	for (i = 0; i < d3snd_SourceCount; i++) {
-		if (((struct snd_418e00*)tp_SoundSources)[i].obj == 0) {
+		if (tp_SoundSources[i].objekt == 0) {
 			continue;
 		}
-#ifdef REBREW_GOLD
-		if (*(char**) (((struct snd_418e00*)tp_SoundSources)[i].obj + 0x208) != ((char*)d3_ActiveScene)) {
-#else
-		if (*(char**) (((struct snd_418e00*)tp_SoundSources)[i].obj + 0x20c) != ((char*)d3_ActiveScene)) {
-#endif
-			if (((struct snd_418e00*)tp_SoundSources)[i].voice == 0) {
+		if (*(char**) (tp_SoundSources[i].objekt + d3snd_OBJEKT_SCENE_OFFSET) != ((char*)d3_ActiveScene)) {
+			if (tp_SoundSources[i].voice == 0) {
 				continue;
 			}
-			sb_StopVoice(((struct snd_418e00*)tp_SoundSources)[i].voice, 0);
-			*(unsigned int*) (((struct snd_418e00*)tp_SoundSources)[i].voice + 0x14) |= 8;
-			if (((struct snd_418e00*)tp_SoundSources)[i].keep == 0) {
-				d3snd_SetVoiceFlag0x10(((struct snd_418e00*)tp_SoundSources)[i].voice, 0);
-				((struct snd_418e00*)tp_SoundSources)[i].voice = 0;
+			sb_StopVoice(tp_SoundSources[i].voice, 0);
+			*(unsigned int*) (tp_SoundSources[i].voice + 0x14) |= 8;
+			if (tp_SoundSources[i].keepVoice == 0) {
+				d3snd_SetVoiceFlag0x10((int*)tp_SoundSources[i].voice, 0);
+				tp_SoundSources[i].voice = 0;
 			}
 			continue;
 		}
-		d3_UpdateSoundSourceVolume(&((struct snd_418e00*)tp_SoundSources)[i]);
-		d3_UpdateSoundSourcePan(&((struct snd_418e00*)tp_SoundSources)[i]);
-		if (((struct snd_418e00*)tp_SoundSources)[i].voice == 0 || sb_CheckVoicePlaying(((struct snd_418e00*)tp_SoundSources)[i].voice) != 0) {
+		d3_UpdateSoundSourceVolume(&tp_SoundSources[i]);
+		d3_UpdateSoundSourcePan(&tp_SoundSources[i]);
+		if (tp_SoundSources[i].voice == 0 || sb_CheckVoicePlaying(tp_SoundSources[i].voice) != 0) {
 			continue;
 		}
-		((struct snd_418e00*)tp_SoundSources)[i].idle++;
-		if (((struct snd_418e00*)tp_SoundSources)[i].idle > 500 && ((struct snd_418e00*)tp_SoundSources)[i].keep == 0) {
-			if (((struct snd_418e00*)tp_SoundSources)[i].fade != 0) {
-				d3snd_StopSourceVoice(&((struct snd_418e00*)tp_SoundSources)[i]);
+		tp_SoundSources[i].idleCounter++;
+		if (tp_SoundSources[i].idleCounter > 500 && tp_SoundSources[i].keepVoice == 0) {
+			if (tp_SoundSources[i].playbackControl != 0) {
+				d3snd_StopSourceVoice(&tp_SoundSources[i]);
 			} else {
-				d3snd_SetVoiceFlag0x10(((struct snd_418e00*)tp_SoundSources)[i].voice, 0);
-				*(unsigned int*) (((struct snd_418e00*)tp_SoundSources)[i].voice + 0x14) |= 8;
-				((struct snd_418e00*)tp_SoundSources)[i].voice = 0;
+				d3snd_SetVoiceFlag0x10((int*)tp_SoundSources[i].voice, 0);
+				*(unsigned int*) (tp_SoundSources[i].voice + 0x14) |= 8;
+				tp_SoundSources[i].voice = 0;
 			}
 		}
 	}

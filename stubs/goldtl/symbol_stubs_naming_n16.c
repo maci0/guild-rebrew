@@ -89,7 +89,6 @@ char d2_ProductionPanels[1] = {0};
 int d2_QueuedQuads = 0;
 int d2_RadioGroupItems[1] = {0};
 char d2_RadioGroups[1] = {0};
-int d2_RadioSlots[8] = {0};
 char * d2_RedrawInfo1 = 0;
 char * d2_RedrawInfo2 = 0;
 int d2_RenderSurfaceWidth = 0;

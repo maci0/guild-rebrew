@@ -67,7 +67,6 @@ char d2_ProductionPanels[1] = {0};
 int d2_QuickChatLastTick = 0;
 int d2_RadioGroupItems[1] = {0};
 char d2_RadioGroups[1] = {0};
-int d2_RadioSlots[8] = {0};
 int d2_ScreenSurface = 0;
 int d2_ScrollPergaForm = 0;
 char * d2_SelectedBuilding = 0;

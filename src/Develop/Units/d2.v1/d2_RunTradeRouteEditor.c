@@ -1,3 +1,5 @@
+#include "Develop/Units/d2.v1/d2_radio_slot.h"
+extern D2_RADIO_SLOT d2_RadioSlots[8];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"
@@ -66,8 +68,8 @@ int d2_RunTradeRouteEditor(char *obj)
 	d2_BuildCityScrollMap(town);
 	d2_RouteRadioSlotCount = 0;
 	for (i = 0; i < 8; i++) {
-		*(int *) (0x10058a0 + i * 8) = -1;
-		*(int *) (0x10058a4 + i * 8) = 0;
+		d2_RadioSlots[i].id = -1;
+		d2_RadioSlots[i].b = 0;
 	}
 	head = d2_ActiveRouteListHead;
 	if (head == 0) {

@@ -70,7 +70,6 @@ void d2_ClearRouteMarkerGroup(void);
 #define d2_ActiveRouteListHead (*(int*)0x6f0758)
 #define d2_RouteRadioSlotCount (*(int*)0x6f0750)
 #define d2_RouteRadioGroupId (*(int*)0x602a70)
-#define d2_RadioSlots ((int*)0xf812a0)
 #define POINT_FIELD(index, field, offset) (*(int*)(*(char**)0xf8f080 + (index)*0x2ec + (offset)))
 #define POINT_WIDTH(index) (*(unsigned short*)(*(char**)0xf8f080 + (index)*0x2ec + 0x14))
 #else

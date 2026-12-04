@@ -1230,3 +1230,113 @@ binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 viewport_width = 68
 viewport_height = 72
 scaled_width = 92
+
+[types."d2.radio_slot".GOLDTL]
+file = "src/Develop/Units/d2.v1/d2_radio_slot.h"
+symbol = "D2_RADIO_SLOT"
+size = 8
+native_size = 8
+extent = "stride"
+evidence = "Native Gold4bdca0/TL4be530/DE4ac0b0 walk eight records with stride8 and total64B. Existing two-int C view retained; id at0 is passed to the slot poll helper; offset4 remains the existing opaque value."
+cflags = "/O2 /Gd"
+source_hash = "381a437eadd26e9db368de51c054d648a50711bcbd6c912d9d2b10ccc0916fbc"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."d2.radio_slot".GOLDTL.offsets]
+id = 0
+b = 4
+
+[types."d2.radio_slot".GOLD]
+file = "src/Develop/Units/d2.v1/d2_radio_slot.h"
+symbol = "D2_RADIO_SLOT"
+size = 8
+native_size = 8
+extent = "stride"
+evidence = "Native Gold4bdca0/TL4be530/DE4ac0b0 iterate8records at stride8 and total64B. Existing id/value C view retained."
+cflags = "/O2 /Gd"
+source_hash = "381a437eadd26e9db368de51c054d648a50711bcbd6c912d9d2b10ccc0916fbc"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."d2.radio_slot".GOLD.offsets]
+id = 0
+b = 4
+
+[types."d2.radio_slot".GOLDDE]
+file = "src/Develop/Units/d2.v1/d2_radio_slot.h"
+symbol = "D2_RADIO_SLOT"
+size = 8
+native_size = 8
+extent = "stride"
+evidence = "Native Gold4bdca0/TL4be530/DE4ac0b0 iterate8records at stride8 and total64B. Existing id/value C view retained."
+cflags = "/O2 /Gd"
+source_hash = "381a437eadd26e9db368de51c054d648a50711bcbd6c912d9d2b10ccc0916fbc"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types."d2.radio_slot".GOLDDE.offsets]
+id = 0
+b = 4
+[types."d3snd.source".GOLDTL]
+file = "src/Develop/Units/Msx/client_sound.h"
+symbol = "SOUND_SOURCE"
+size = 84
+native_size = 84
+extent = "stride"
+evidence = "Canonical positional-sound record retained. Complete328B updater matches Gold417840/TL418e00/DE416b40 validate native stride54 and used member offsets; no new meanings inferred for unused fields."
+cflags = "/O2 /Gd"
+source_hash = "21b1cdc4d32192b0ce22fc591d44d899e8cda50a19391cfb75a0df736d8cbdc0"
+headers_hash = "dc5b1d307f9199cb74a682b1424a7da178314d2df2dd3744453f3a5dbda91dca"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."d3snd.source".GOLDTL.offsets]
+voice = 52
+objekt = 56
+idleCounter = 60
+playbackControl = 68
+keepVoice = 80
+
+[types."d3snd.source".GOLD]
+file = "src/Develop/Units/Msx/client_sound.h"
+symbol = "SOUND_SOURCE"
+size = 84
+native_size = 84
+extent = "stride"
+evidence = "Canonical positional-sound record retained. Complete328B updater matches Gold417840/TL418e00/DE416b40 validate native stride54 and used member offsets; no new meanings inferred for unused fields."
+cflags = "/O2 /Gd"
+source_hash = "21b1cdc4d32192b0ce22fc591d44d899e8cda50a19391cfb75a0df736d8cbdc0"
+headers_hash = "dc5b1d307f9199cb74a682b1424a7da178314d2df2dd3744453f3a5dbda91dca"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."d3snd.source".GOLD.offsets]
+voice = 52
+objekt = 56
+idleCounter = 60
+playbackControl = 68
+keepVoice = 80
+
+[types."d3snd.source".GOLDDE]
+file = "src/Develop/Units/Msx/client_sound.h"
+symbol = "SOUND_SOURCE"
+size = 84
+native_size = 84
+extent = "stride"
+evidence = "Canonical positional-sound record retained. Complete328B updater matches Gold417840/TL418e00/DE416b40 validate native stride54 and used member offsets; no new meanings inferred for unused fields."
+cflags = "/O2 /Gd"
+source_hash = "21b1cdc4d32192b0ce22fc591d44d899e8cda50a19391cfb75a0df736d8cbdc0"
+headers_hash = "dc5b1d307f9199cb74a682b1424a7da178314d2df2dd3744453f3a5dbda91dca"
+context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types."d3snd.source".GOLDDE.offsets]
+voice = 52
+objekt = 56
+idleCounter = 60
+playbackControl = 68
+keepVoice = 80
