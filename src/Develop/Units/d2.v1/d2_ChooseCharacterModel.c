@@ -47,8 +47,13 @@ char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
 #else
 #define MODEL_CONTROL_VALUE(id) (((D2_CONTROL_TL*)d2_Controls)[id].value_05c)
 #define MODEL_CONTROL_FLAGS(id) (((D2_CONTROL_TL*)d2_Controls)[id].flags_1d0)
+#if defined(REBREW_GOLDDE)
+#define MODEL_SELECTION_CALLBACK 0x522eb0
+#define MODEL_SELECTION_NAME ((char*)0x78a7b5)
+#else
 #define MODEL_SELECTION_CALLBACK 0x53b6b0
 #define MODEL_SELECTION_NAME ((char*)0x7e2435)
+#endif
 #define MODEL_SELECTION_FLAG_OFFSET 0x215
 #define MODEL_SELECTION_FLAG_MASK 0xfe
 #endif

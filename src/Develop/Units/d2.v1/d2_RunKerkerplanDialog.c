@@ -20,7 +20,11 @@ void __cdecl d2_DestroyForm(int);
 #else
 #define KERKERPLAN_FORM "locations\\kerker\\kerkerplan"
 #define KERKERPLAN_TABLE gm_EntitySlotTable
+#if defined(REBREW_GOLDDE)
+#define KERKERPLAN_END 0x802140
+#else
 #define KERKERPLAN_END 0x85a0a0
+#endif
 #endif
 /* ADDRESS: GOLD 0x005a3b90 */
 /* ADDRESS: GOLDTL 0x005aceb0 */

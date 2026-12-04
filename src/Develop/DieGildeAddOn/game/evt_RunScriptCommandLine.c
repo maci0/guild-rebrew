@@ -8,7 +8,8 @@ int __cdecl atoi(char* s);
 
 #if defined(REBREW_GOLD)
 /* Native Gold delimiter, CRT character tables and script-call entry. */
-#define evt_CallScriptFunction ((void (__cdecl *)(char *, int, ...))0x429ab0)
+int __cdecl fcn_00429ab0();
+#define evt_CallScriptFunction fcn_00429ab0
 #endif
 
 /* Splits a script call line on spaces and runs the script with up to seven

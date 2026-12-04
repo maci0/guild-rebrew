@@ -110,6 +110,7 @@ char __cdecl SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lo
 	SCENE_RESOURCE* t;
 	int i;
 	int k;
+	SelectTexPoly* poly;
 	int found;
 
 	ok = 1;
@@ -145,9 +146,9 @@ char __cdecl SelectTextureSet(SelectTexEnt* e, SelectTexObj* o, unsigned char lo
 							d3_LoadTextureSurface(r, 0);
 						}
 						o->tex[i] = r;
-						for (k = 0; k < o->poly_count; k++) {
-							if (o->polys[k].face->slot == i) {
-								o->polys[k].tex = r;
+						for (k = 0, poly = o->polys; k < o->poly_count; k++, poly++) {
+							if (poly->face->slot == i) {
+								poly->tex = r;
 								found++;
 							}
 						}

@@ -76,18 +76,18 @@ static int ent34(char* e)
 }
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4c59f0: addresses read from its body (D18) */
-#define ADDR_68B85C 0x68b85c
-#define ADDR_772E98 0x772e98
-#define ADDR_68B798 0x68b798
-#define ADDR_664F20 0x664f20
-#define ADDR_772EB4 0x772eb4
-#define ADDR_9B0E20 0x9b0e20
+#define ADDR_68B85C 0x635e94
+#define ADDR_772E98 0x71c1b8
+#define ADDR_68B798 0x635de8
+#define ADDR_664F20 0x617e08
+#define ADDR_772EB4 0x71c1d4
+#define ADDR_9B0E20 0x958ca0
 #define ADDR_102D020 0x102d020
 #define ADDR_102D024 0x850fc0
-#define ADDR_772E9C 0x772e9c
-#define ADDR_68BF70 0x68bf70
-#define ADDR_68BF58 0x68bf58
-#define ADDR_9B0000 0x9b0000
+#define ADDR_772E9C 0x71c1bc
+#define ADDR_68BF70 0x6365a8
+#define ADDR_68BF58 0x636590
+#define ADDR_9B0000 0x958080
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x4d76a0: native addresses from 0x4d7804..0x4d8864 */
 #define ADDR_68B85C 0x60cbe4
 #define ADDR_772E98 0x6f0ce8

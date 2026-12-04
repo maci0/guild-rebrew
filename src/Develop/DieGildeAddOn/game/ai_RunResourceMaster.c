@@ -104,6 +104,18 @@ int __cdecl plt_CheckZoneAvailability(int, int, int, int);
 int __cdecl gm_RandomMod(int);
 typedef struct Master47de Master47de;
 
+#if defined(REBREW_GOLD)
+#define RESOURCE_SCENE_GRID 0xfd7c4c
+#define RESOURCE_SCENE_STRIDE 0x3e0
+#define RESOURCE_COPY_COUNT 0xf895bc
+#define RESOURCE_COPY_BUFFER 0xf89740
+#else
+#define RESOURCE_SCENE_GRID 0x104336c
+#define RESOURCE_SCENE_STRIDE 0x3dc
+#define RESOURCE_COPY_COUNT 0x100dc3c
+#define RESOURCE_COPY_BUFFER 0x100ddc0
+#endif
+
 /* ADDRESS: GOLDTL 0x0047f6b0 */
 /* ADDRESS: GOLDDE 0x0046e660 */
 void __cdecl ai_RunResourceMaster(Master47de* master)
@@ -426,7 +438,7 @@ after:
 		goto ltail;
 	}
 	v = init_AllocateGebaeudeSceneSlot(meister->home_building.p);
-	p2 = *(char**) (0x104336c + v * 0x3dc);
+	p2 = *(char**) (RESOURCE_SCENE_GRID + v * RESOURCE_SCENE_STRIDE);
 	if (p2 == 0) {
 		return;
 	}
@@ -488,10 +500,10 @@ ltail:
 						if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category == 0xb) {
 							st.kind = 0x28;
 							ai_DispatchMeisterAction((int*) &st);
-							if (ai_MeisterDebugState == meister->home_building.s32 && *(int*) 0x100dc3c < 4) {
-								*(PRODUCTION_GOODS_RECORD*) (0x100ddc0 + *(int*) 0x100dc3c * 0x58) =
+							if (ai_MeisterDebugState == meister->home_building.s32 && *(int*) RESOURCE_COPY_COUNT < 4) {
+								*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + *(int*) RESOURCE_COPY_COUNT * 0x58) =
 								    *(PRODUCTION_GOODS_RECORD*) st.rec;
-								*(int*) 0x100dc3c = *(int*) 0x100dc3c + 1;
+								*(int*) RESOURCE_COPY_COUNT = *(int*) RESOURCE_COPY_COUNT + 1;
 							}
 							goto next_rec;
 						} else {
@@ -502,10 +514,10 @@ ltail:
 						st.rec = rec;
 					}
 					ai_DispatchMeisterAction((int*) &st);
-					if (ai_MeisterDebugState == meister->home_building.s32 && *(int*) 0x100dc3c < 4) {
-						*(PRODUCTION_GOODS_RECORD*) (0x100ddc0 + *(int*) 0x100dc3c * 0x58) =
+					if (ai_MeisterDebugState == meister->home_building.s32 && *(int*) RESOURCE_COPY_COUNT < 4) {
+						*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + *(int*) RESOURCE_COPY_COUNT * 0x58) =
 						    *(PRODUCTION_GOODS_RECORD*) st.rec;
-						*(int*) 0x100dc3c = *(int*) 0x100dc3c + 1;
+						*(int*) RESOURCE_COPY_COUNT = *(int*) RESOURCE_COPY_COUNT + 1;
 					}
 				}
 next_rec:

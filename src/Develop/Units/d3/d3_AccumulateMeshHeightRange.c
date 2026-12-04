@@ -99,9 +99,12 @@ int __cdecl d3_AccumulateMeshHeightRange(A* bounds, B* b)
         d3_InvalidateSubTreeFlags((int) b, 1);
         mesh = b->kontext;
         vertex = *(V**) mesh + *(int*) (mesh + 8);
-        bmin.x = bmax.x = vertex->x;
-        bmin.y = bmax.y = vertex->y;
-        bmin.z = bmax.z = vertex->z;
+        bmin.x = vertex->x;
+        bmin.y = vertex->y;
+        bmin.z = vertex->z;
+        bmax.x = vertex->x;
+        bmax.y = vertex->y;
+        bmax.z = vertex->z;
         vertex++;
         for (i = 0; i < 7; i++, vertex++) {
             bmin.x = MIN(bmin.x, vertex->x);
@@ -114,7 +117,7 @@ int __cdecl d3_AccumulateMeshHeightRange(A* bounds, B* b)
         if (bmin.x < bounds->f68 && bounds->f58 < bmax.x && bounds->f6c > bmin.y &&
             bounds->f70 > bmin.z && bounds->f60 < bmax.z) {
             triangle = *(char**) (mesh + 4);
-            for (i = 0; i < *(int*) ((char*) b->kontext + 0xc); i++, triangle += 0x28) {
+            for (i = 0; i < *(int*) ((char*) b->kontext + 0xc); triangle += 0x28, i++) {
                 points = (float**) triangle;
                 if (d3_TestTriangleBoxOverlap(points, &bounds->f58, &bounds->f68)) {
                     bounds->f10 = MIN(bounds->f10, points[0][1]);

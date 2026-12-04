@@ -37,6 +37,16 @@ typedef struct RadioCtrlGold {
 } RadioCtrlGold;
 #endif
 
+#if defined(REBREW_GOLDDE)
+#define RADIO_MOUSE_STATE 0x627bd8
+#define RADIO_LAST_CURSOR_X 0x661e18
+#define RADIO_LAST_CURSOR_Y 0x661e1c
+#else
+#define RADIO_MOUSE_STATE 0x67d3d0
+#define RADIO_LAST_CURSOR_X 0x6b8af8
+#define RADIO_LAST_CURSOR_Y 0x6b8afc
+#endif
+
 /* ADDRESS: GOLD 0x0046c6b0 */
 /* ADDRESS: GOLDTL 0x00469630 */
 /* ADDRESS: GOLDDE 0x0045cf50 */
@@ -152,12 +162,12 @@ scan:
 		return;
 	}
 	sel = g_102cbc4[groupIndex].sel;
-	if (*(int*) 0x67d3d0) {
+	if (*(int*) RADIO_MOUSE_STATE) {
 		goto scan;
 	}
-	if (*(int*) 0x6b8af8 != (int) io_ActiveCursorX
-		|| *(int*) 0x6b8afc != (int) io_ActiveCursorY) {
-		*(int*) 0x67d3d0 = 1;
+	if (*(int*) RADIO_LAST_CURSOR_X != (int) io_ActiveCursorX
+		|| *(int*) RADIO_LAST_CURSOR_Y != (int) io_ActiveCursorY) {
+		*(int*) RADIO_MOUSE_STATE = 1;
 scan:
 		if (!tp_d2_SelectedControl) {
 			for (i = 0; i < count; i++) {
@@ -168,7 +178,7 @@ scan:
 				}
 			}
 			if (sel == g_102cbc4[groupIndex].sel) {
-				*(int*) 0x67d3d0 = 0;
+				*(int*) RADIO_MOUSE_STATE = 0;
 			}
 		}
 	}
@@ -185,9 +195,9 @@ scan:
 	else {
 		goto skip;
 	}
-	*(int*) 0x67d3d0 = 0;
-	*(int*) 0x6b8af8 = io_ActiveCursorX;
-	*(int*) 0x6b8afc = io_ActiveCursorY;
+	*(int*) RADIO_MOUSE_STATE = 0;
+	*(int*) RADIO_LAST_CURSOR_X = io_ActiveCursorX;
+	*(int*) RADIO_LAST_CURSOR_Y = io_ActiveCursorY;
 	if (sel < 0) {
 		sel = count - 1;
 	}
@@ -212,7 +222,7 @@ skip:
 		sel = g_102cbc4[groupIndex].count - 1;
 	}
 	sel %= g_102cbc4[groupIndex].count;
-	if (sel != g_102cbc4[groupIndex].sel || !*(int*) 0x67d3d0) {
+	if (sel != g_102cbc4[groupIndex].sel || !*(int*) RADIO_MOUSE_STATE) {
 		d2_SelectRadioGroup(groupIndex, sel);
 	}
 	if (io_LastKeyScancode != 0x1c) {

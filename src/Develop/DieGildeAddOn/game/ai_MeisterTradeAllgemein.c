@@ -148,7 +148,7 @@ char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 #define ADDR_100B0FC 0xf86a7c
 #define ADDR_100B0AC 0xf86a2c
 #define ADDR_100B0C0 0xf86a40
-#define ADDR_67E358 0x67e358
+#define ADDR_67E358 0x5ff6f0
 #else
 #define ADDR_100B0FC 0x100b0fc
 #define ADDR_100B0AC 0x100b0ac
@@ -157,8 +157,29 @@ char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 #endif
 #if defined(REBREW_GOLD)
 #define TOWN_STOCK_TABLE_BASE 0xf88a40
+#elif defined(REBREW_GOLDDE)
+#define TOWN_STOCK_TABLE_BASE 0x100d0c0
 #else
 #define TOWN_STOCK_TABLE_BASE 0x100d0c0
+#endif
+#if defined(REBREW_GOLDDE)
+#define TRADE_MARKET 0xfb6288
+#define TRADE_ENTITIES 0x79cd40
+#define TRADE_PRODUCER_END 0xfb4c3c
+#define TRADE_QUANTITY 0xfb2c14
+#define TRADE_COUNT 0xfb2be4
+#elif defined(REBREW_GOLD)
+#define TRADE_MARKET 0xf8a0c8
+#define TRADE_ENTITIES 0x770b80
+#define TRADE_PRODUCER_END 0xf88a7c
+#define TRADE_QUANTITY 0xf86a54
+#define TRADE_COUNT 0xf86a24
+#else
+#define TRADE_MARKET 0x100e748
+#define TRADE_ENTITIES 0x7f4ca0
+#define TRADE_PRODUCER_END 0x100d0fc
+#define TRADE_QUANTITY 0x100b0d4
+#define TRADE_COUNT 0x100b0a4
 #endif
 /* ADDRESS: GOLDTL 0x0048b220 */
 /* ADDRESS: GOLDDE 0x0047a0f0 */
@@ -230,7 +251,7 @@ int __cdecl ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 					continue;
 				}
 				t->qty44 = t->qty3c;
-				if (((char *) o) != *(char**) 0x100e748) {
+				if (((char *) o) != *(char**) TRADE_MARKET) {
 					continue;
 				}
 				sprintf(v.line, str_Verkauf_wegen_guter_Gewinnspanne_von_li_Einheite, t->qty44,
@@ -243,7 +264,7 @@ int __cdecl ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 				char* tp = o->home_building.p;
 				unsigned short slot =
 				    ((BUILDING_RECORD*) tp)->slot_index.u16;
-				char* mp = (char*) 0x7f4ca0 + slot * 0x21c;
+				char* mp = (char*) TRADE_ENTITIES + slot * 0x21c;
 
 				if (o->f_1b8 >= 0xc80) {
 					if (gm_AccumulateTyped2(mp) >= 0x1f40) {
@@ -274,7 +295,7 @@ int __cdecl ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 					t->qty44 = tmp < t->qty3c ?
 					    tmp : t->qty3c;
 					acc += tmp * price;
-					if (((char *) o) == *(char**) 0x100e748) {
+					if (((char *) o) == *(char**) TRADE_MARKET) {
 						sprintf(v.line,
 						    str_Notverkauf_von_li_Einheiten_s,
 						    t->qty44,
@@ -305,7 +326,7 @@ clear_stack:
 					tmp = t->qty3c;
 				}
 				t->qty44 = tmp;
-				if (((char *) o) == *(char**) 0x100e748) {
+				if (((char *) o) == *(char**) TRADE_MARKET) {
 					sprintf(v.line, str_Notverkauf_von_li_Einheiten_s_wegen_ueberfuellte,
 					    tmp, lpObjektePROT +
 					    t->id * 0x40 + t->id + 1);
@@ -342,7 +363,7 @@ next_request:
 
 			memset(&v.m, 0, sizeof(v.m));
 			v.m.type = 0x10;
-			v.m.state = *(int*) (0x7f4ca0 + slot * 0x21c + 4);
+			v.m.state = *(int*) (TRADE_ENTITIES + slot * 0x21c + 4);
 			v.m.f0c = tp->entity_id.s32;
 			v.m.p28 = gm_GameTime;
 			v.m.p2c = gm_GameTimeHour;
@@ -483,7 +504,7 @@ next_request:
 
 				found = 0;
 				for (w = (Prod*) ADDR_100B0FC;
-				    (char*) w < (char*) 0x100d0fc &&
+				    (char*) w < (char*) TRADE_PRODUCER_END &&
 				    !found;
 				    w = (Prod*) ((char*) w + 0x40)) {
 					if (*(int*) ((char*) w - 0x3c) !=
@@ -744,7 +765,7 @@ next_collect:
 		cnt = 0;
 		sent = 0;
 		for (i = 0; i < ai_ResourceRequestCount && n < 3; i++) {
-			Prod* w = (Prod*) 0x100b0d4 + i;
+			Prod* w = (Prod*) TRADE_QUANTITY + i;
 
 			if (*(int*) (char*) w == 0) {
 				continue;
@@ -767,7 +788,7 @@ next_collect:
 		}
 		/* 0x14ff-0x1550: log and send */
 		if (sent) {
-			if (((char *) o) == *(char**) 0x100e748) {
+			if (((char *) o) == *(char**) TRADE_MARKET) {
 				for (i = 0; i < 3; i++) {
 					if (v.m.ids[i] != 0) {
 						sprintf(v.line,
@@ -799,7 +820,7 @@ next_collect:
 					x = v.m.slots[3];
 				}
 				v.m.type = 0xb;
-				v.m.state = *(int*) (0x7f4ca0 +
+				v.m.state = *(int*) (TRADE_ENTITIES +
 				    slot * 0x21c + 4);
 				v.m.f0c = tp->entity_id.s32;
 				v.m.p28 = gm_GameTime;
@@ -810,7 +831,7 @@ next_collect:
 				v.m.f58 = r->entity_id.s32;
 				v.m.f5c = x;
 				v.m.f60 = o->entity_id.s32;
-				if (*(int*) 0x100b0a4 == 0) {
+				if (*(int*) TRADE_COUNT == 0) {
 					cm_SendCopyEntityData(&v.m);
 					ai_DispatchedTradeCount++;
 				}

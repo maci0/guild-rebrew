@@ -753,6 +753,8 @@ int __cdecl ls_SaveDynamicEntities(void* f)
  * loader does not. */
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x508750: addresses read from its body (D18) */
 #define ADDR_774970 0x71da90
+#elif defined(REBREW_GOLD)
+#define ADDR_774970 0x6f25b8
 #else
 #define ADDR_774970 0x774970
 #endif

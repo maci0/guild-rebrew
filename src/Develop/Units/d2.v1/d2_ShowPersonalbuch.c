@@ -188,6 +188,37 @@ int __cdecl d3_EndCameraAndUiMode(void);
 #define ADDR_7F4C00 0x7f4c00
 #define ADDR_7F4CA4 0x7f4ca4
 #endif
+#if defined(REBREW_GOLDDE)
+#define PERSONAL_ADDR_868050 0x8100f0
+#define PERSONAL_ADDR_14ABC28 0x1450b88
+#define PERSONAL_ADDR_14ABBD8 0x1450b38
+#define PERSONAL_ADDR_14ABBDC 0x1450b3c
+#define PERSONAL_ADDR_14ABBE0 0x1450b40
+#define PERSONAL_ADDR_14ABBE4 0x1450b44
+#define PERSONAL_ADDR_14ABBE8 0x1450b48
+#define PERSONAL_ADDR_14ABBD4 0x1450b34
+#define PERSONAL_ADDR_1015F40 0xfbb3a0
+#define PERSONAL_ADDR_14CF950 0x1474850
+#define PERSONAL_ADDR_7F4CA0 0x79cd40
+#define PERSONAL_ADDR_7747B0 0x71d8d0
+#define PERSONAL_ADDR_6AC2B0 0x655e80
+#define PERSONAL_ADDR_7F4C0C 0x79ccac
+#else
+#define PERSONAL_ADDR_868050 0x868050
+#define PERSONAL_ADDR_14ABC28 0x14abc28
+#define PERSONAL_ADDR_14ABBD8 0x14abbd8
+#define PERSONAL_ADDR_14ABBDC 0x14abbdc
+#define PERSONAL_ADDR_14ABBE0 0x14abbe0
+#define PERSONAL_ADDR_14ABBE4 0x14abbe4
+#define PERSONAL_ADDR_14ABBE8 0x14abbe8
+#define PERSONAL_ADDR_14ABBD4 0x14abbd4
+#define PERSONAL_ADDR_1015F40 0x1015f40
+#define PERSONAL_ADDR_14CF950 0x14cf950
+#define PERSONAL_ADDR_7F4CA0 0x7f4ca0
+#define PERSONAL_ADDR_7747B0 0x7747b0
+#define PERSONAL_ADDR_6AC2B0 0x6ac2b0
+#define PERSONAL_ADDR_7F4C0C 0x7f4c0c
+#endif
 /* ADDRESS: GOLDTL 0x005b6300 */
 /* ADDRESS: GOLDDE 0x00598b00 */
 int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
@@ -213,7 +244,7 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 	f.sel.type = 0;
 	memset(&f.sel.a04, 0, 0x58);
 	f.v38 = 0;
-	tbl = (char*) *(unsigned int*) 0x868050 + t;
+	tbl = (char*) *(unsigned int*) PERSONAL_ADDR_868050 + t;
 	f.v34 = -1;
 	f.v48 = -1;
 	f.v28 = -1;
@@ -237,7 +268,7 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 	gm_FormatEntityTitleAndName(*(unsigned short*) (rec + 0x25), 1, 2, f.txt740);
 	r = gm_FindBuildingOwner(rec);
 	if (r == 0) {
-		strcpy(f.txt204, *(char**) 0x14abc28);
+		strcpy(f.txt204, *(char**) PERSONAL_ADDR_14ABC28);
 	} else {
 		gm_FormatEntityTitleAndName(((ENTITY_SLOT*) r)->entity_index.u16, 1, 1, f.txt204);
 	}
@@ -247,8 +278,8 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 	if (f.row[0] != 4 && f.row[0] != 0x13 && f.row[0] != 0x10) {
 		el = f.v44 = d2_GetWindowListItem(*(int*) (book + 0x228), 3, 3);
 		d2_CreateGuiWindow(el, 0, 4, *(int*) (rec + 0x41));
-		d2_SetValueGaugeStepLabels(el, 5, *(int*) 0x14abbd8, *(int*) 0x14abbdc,
-			*(int*) 0x14abbe0, *(int*) 0x14abbe4, *(int*) 0x14abbe8);
+		d2_SetValueGaugeStepLabels(el, 5, *(int*) PERSONAL_ADDR_14ABBD8, *(int*) PERSONAL_ADDR_14ABBDC,
+			*(int*) PERSONAL_ADDR_14ABBE0, *(int*) PERSONAL_ADDR_14ABBE4, *(int*) PERSONAL_ADDR_14ABBE8);
 	}
 	d2_SetForm(*(int*) (book + 0x228), 3);
 	io_AppendText(str_8A);
@@ -258,7 +289,7 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 		d2_SetForm(*(int*) (book + 0x228), 3);
 		d2_CreateGauge(&f.sel.a08, 0x20, *(int*) (0x77255c + 0xc) / 2 - 0x18);
 		el = d2_ShowTxt((short) (f.sel.a10 - 0x38), (short) (f.sel.a0c - 0x20),
-			(char*) *(int*) 0x14abbd4, d2_CurrentWindowId);
+			(char*) *(int*) PERSONAL_ADDR_14ABBD4, d2_CurrentWindowId);
 		G(G((int) &d2_Controls) + el * 756 + 0x6c) = 1;
 		G(G((int) &d2_Controls) + el * 756 + 0x18) = 0xa0;
 	}
@@ -280,7 +311,7 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 		f.v44 = -1;
 	}
 	d2_SetForm(G(book + 0x230), 3);
-	rec = (char*) (d2_CurrentWindowId * 0x3cc + 0x1015f40);
+	rec = (char*) (d2_CurrentWindowId * 0x3cc + PERSONAL_ADDR_1015F40);
 	f.v54 = G(rec + 0xc) / 2;
 	f.v2c = G(rec + 0x10) / 2;
 	for (i = 0; i < 0xc; i++) {
@@ -332,9 +363,9 @@ int __cdecl d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 		d2_UpdateWorkerOverlaySlots((int) f.book, (int) a1);
 		d2_UpdatePagedPanel((int) f.book);
 		d2_HandleBookPageButton((int) f.book);
-		if (*(unsigned char*) 0x14cf950 == 0xcd)
+		if (*(unsigned char*) PERSONAL_ADDR_14CF950 == 0xcd)
 			d2_TurnBookPagesForward((int) f.book);
-		if (*(unsigned char*) 0x14cf950 == 0xcb)
+		if (*(unsigned char*) PERSONAL_ADDR_14CF950 == 0xcb)
 			d2_TurnBookPagesBack((int) f.book);
 		if (*(f.book + 0x270) != 0)
 			goto L6fa2;
@@ -389,7 +420,7 @@ L69b6:
 			t = (unsigned char) f.sel.a20;
 			if (f.sel.a08 == 0 && t != 2) {
 				e = (char*) gm_GetHireWage(
-					(char*) ((*(unsigned short*) (a1 + 0x27) * 0x21c) + 0x7f4ca0),
+					(char*) ((*(unsigned short*) (a1 + 0x27) * 0x21c) + PERSONAL_ADDR_7F4CA0),
 					*a1, 0, (char*) -1);
 				e = _ftol();
 				d2_SetForm(f.sel.a58, 2);
@@ -405,7 +436,7 @@ L69b6:
 		if (d2_DialogButtonAction == -1)
 			goto L6fa2;
 		if (G(ADDR_67D370) == f.v58 && f.v38 != 0
-			&& *(signed char*) 0x7747b0 >= 0) {
+			&& *(signed char*) PERSONAL_ADDR_7747B0 >= 0) {
 			e = (char*) d2_PromptSoeldnerAmountDialog();
 			if (e == 0)
 				goto L6cb7;
@@ -413,7 +444,7 @@ L69b6:
 			x = y % 3;
 			trec = *(unsigned short*) ADDR_774970 * 0x21c;
 			t = gm_ConvertUnitsToAmount((int) e, *(char*) ADDR_773D75);
-			if (gm_CheckEntityStock((trec + 0x7f4ca0), t) == 0)
+			if (gm_CheckEntityStock((trec + PERSONAL_ADDR_7F4CA0), t) == 0)
 				goto L6cb7;
 			if (f.v30 > 0) {
 				f.v38 = f.v30;
@@ -432,12 +463,12 @@ L69b6:
 				} while (--f.v38 != 0);
 			}
 			if (f.sel.a08 != 0) {
-				cm_SendLogAction(0x6ac2b0);
+				cm_SendLogAction(PERSONAL_ADDR_6AC2B0);
 				cm_RequestMoveCredits(G(f.sel.a08 + 4), -1, *(char*) ADDR_773D75,
 					gm_ConvertUnitsToAmount(y, *(char*) ADDR_773D75));
 				trec = *(unsigned short*) ADDR_774970 * 0x21c;
 				cm_RequestCopyEntityData(G(ADDR_7F4CA4 + trec), G(f.sel.a08 + 4), x, 0);
-				cm_SendTraceEnd(0x6ac2b0);
+				cm_SendTraceEnd(PERSONAL_ADDR_6AC2B0);
 			}
 			trec = *(unsigned short*) ADDR_774970 * 0x21c;
 			cm_RequestMoveCredits(G(ADDR_7F4CA4 + trec), -1, *(char*) ADDR_773D75, gm_ConvertUnitsToAmount((int) e, *(char*) ADDR_773D75));
@@ -447,7 +478,7 @@ L6cb7:
 			goto L6fa2;
 		c = G(ADDR_67D370);
 		if (c == f.v48 && f.v48 != -1
-			&& *(signed char*) 0x7747b0 >= 0) {
+			&& *(signed char*) PERSONAL_ADDR_7747B0 >= 0) {
 			e = (char*) f.v2c;
 			if (e != 0 && e[8] != 0)
 				goto L6fa2;
@@ -468,7 +499,7 @@ L6cb7:
 			f.msg.f28 = G(ADDR_7F4C00);
 			f.msg.f2c = G((int) &gm_GameTimeHour);
 			f.msg.f30 = G((int) &gm_GameTimeSliceDword);
-			f.msg.w34 = *(short*) 0x7f4c0c;
+			f.msg.w34 = *(short*) PERSONAL_ADDR_7F4C0C;
 			if (gm_CheckEntityType((int) a1) != 0)
 				f.msg.f5c[1] = -1;
 			else
@@ -501,7 +532,7 @@ L6e44:
 		f.msg.f28 = G(ADDR_7F4C00);
 		f.msg.f2c = G((int) &gm_GameTimeHour);
 		f.msg.f30 = G((int) &gm_GameTimeSliceDword);
-		f.msg.w34 = *(short*) 0x7f4c0c;
+		f.msg.w34 = *(short*) PERSONAL_ADDR_7F4C0C;
 		f.msg.f58 = G(f.sel.a08 + 4);
 		cm_SendCopyEntityData(&f.msg);
 		for (i = 0; i < 3; i++) {
@@ -530,7 +561,7 @@ L6fa2:
 					continue;
 				if (f.v30 > 0) {
 					for (n = 0; n < f.v30; n++) {
-						if (f.rows[n].a08 == (int) (char*) (x * 0x21c + 0x7f4ca0))
+						if (f.rows[n].a08 == (int) (char*) (x * 0x21c + PERSONAL_ADDR_7F4CA0))
 							break;
 					}
 					if (n < f.v30)
@@ -541,8 +572,8 @@ L6fa2:
 					}
 					if (n >= f.v30)
 						continue;
-					f.rows[n].a08 = (int) (char*) (x * 0x21c + 0x7f4ca0);
-					f.rows[n].a24 = *(unsigned char*) (x * 0x21c + 0x7f4ca0 + 0x165);
+					f.rows[n].a08 = (int) (char*) (x * 0x21c + PERSONAL_ADDR_7F4CA0);
+					f.rows[n].a24 = *(unsigned char*) (x * 0x21c + PERSONAL_ADDR_7F4CA0 + 0x165);
 				}
 				p += 4;
 			}
@@ -592,7 +623,7 @@ L6fa2:
 			f.v18 = k;
 			if (f.rows[k].a08 == 0) {
 				gm_GetHireWage(
-					(char*) ((*(unsigned short*) (a1 + 0x27) * 0x21c) + 0x7f4ca0),
+					(char*) ((*(unsigned short*) (a1 + 0x27) * 0x21c) + PERSONAL_ADDR_7F4CA0),
 					*a1, -1, 1);
 				e = _ftol();
 				d2_SetForm(f.rows[k].a58, 2);
@@ -623,7 +654,7 @@ L6fa2:
 				f.msg.f28 = G(ADDR_7F4C00);
 				f.msg.f2c = G((int) &gm_GameTimeHour);
 				f.msg.f30 = G((int) &gm_GameTimeSliceDword);
-				f.msg.w34 = *(short*) 0x7f4c0c;
+				f.msg.w34 = *(short*) PERSONAL_ADDR_7F4C0C;
 				f.msg.f5c[f.v18] = 1;
 				if (gm_CheckEntityType((int) a1) != 0)
 					f.msg.f8c = -1;
@@ -640,7 +671,7 @@ L6fa2:
 			}
 			d2_DispatchTutorialInput(0x22, 0, 0, 0);
 		} else if (c == f.v1c && f.v18 != -1
-			&& *(signed char*) 0x7747b0 >= 0) {
+			&& *(signed char*) PERSONAL_ADDR_7747B0 >= 0) {
 			if (d2_ShowModalMessageBox(*(char**) ADDR_14ABBF8, 1) == 0)
 				goto L77c4;
 			for (i = 0; i < 3; i++) {
@@ -655,7 +686,7 @@ L6fa2:
 			f.msg.f28 = G(ADDR_7F4C00);
 			f.msg.f2c = G((int) &gm_GameTimeHour);
 			f.msg.f30 = G((int) &gm_GameTimeSliceDword);
-			f.msg.w34 = *(short*) 0x7f4c0c;
+			f.msg.w34 = *(short*) PERSONAL_ADDR_7F4C0C;
 			f.msg.f58 = G(f.rows[f.v18].a08 + 4);
 			cm_SendCopyEntityData(&f.msg);
 			f.v18 = -1;
@@ -669,7 +700,7 @@ L6fa2:
 				d2_ShowModalMessageBox(f.txt164c, 4);
 			} else {
 				t = (gm_GetTypeWageBase(
-					(unsigned char*) (*(unsigned short*) (a1 + 0x27) * 0x21c + 0x7f4ca0),
+					(unsigned char*) (*(unsigned short*) (a1 + 0x27) * 0x21c + PERSONAL_ADDR_7F4CA0),
 					*a1, -1, 1) * ((double) *(int*) (a1 + 0x3d) * 0.01));
 				x = (gm_GetTypeWageBase((unsigned char*) e, *a1, -1, 0) *
 					((double) *(int*) (a1 + 0x3d) * 0.01));
@@ -692,7 +723,7 @@ L6fa2:
 				f.msg.f28 = G(ADDR_7F4C00);
 				f.msg.f2c = G((int) &gm_GameTimeHour);
 				f.msg.f30 = G((int) &gm_GameTimeSliceDword);
-				f.msg.w34 = *(short*) 0x7f4c0c;
+				f.msg.w34 = *(short*) PERSONAL_ADDR_7F4C0C;
 				f.msg.f58 = G(e + 4);
 				cm_SendCopyEntityData(&f.msg);
 				p = f.book + 0x228;

@@ -24,7 +24,7 @@ void __cdecl d2_CenterForm(int, int);
 int __cdecl msx_StartAmbientTrack(char *, int);
 int __cdecl gm_SelectEntityHeadSet(int);
 int __cdecl evt_StartGfxScript(char *, char *);
-int __cdecl io_FormatTextBuffer(char *, char *, char *);
+void __cdecl io_FormatTextBuffer(char*, int, ...);
 int __cdecl cut_WaitForScript(int);
 int __cdecl amt_IsCandidateInOffice(int, char *);
 int __cdecl d2_SetForm(int, int);
@@ -47,15 +47,12 @@ void __cdecl d2_DestroyForm(int);
 int __cdecl amt_SyncAllOfficeSlots(void);
 int __cdecl cut_UnloadSampleBank(int);
 void __cdecl msx_StopAmbientTrack(int);
-int __cdecl msx_RestoreMusicIfAllowed(void);
+void __cdecl msx_RestoreMusicIfAllowed(void);
 void __cdecl d2_DispatchTutorialInput(int, int, int, int);
 
 
 #if defined(REBREW_GOLDDE)
 #include <stdio.h>
-void __cdecl io_FormatTextBuffer(char*, int, ...);
-int __cdecl d2_SetForm(int, int);
-void __cdecl msx_RestoreMusicIfAllowed(void);
 #endif
 
 /* ADDRESS: GOLDTL 0x004da690 */
@@ -98,6 +95,38 @@ void __cdecl cut_RunOfficeSessions(unsigned int *a0)
 #define d2_SetForm d2_SetForm
 #define msx_RestoreMusicIfAllowed msx_RestoreMusicIfAllowed
 #define io_FormatTextBuffer(output, selector, value) io_FormatTextBuffer((output), (int) (selector), (value))
+#elif defined(REBREW_GOLD)
+#define CUT_OFFICE_VA_68C010 0x60d390
+#define CUT_OFFICE_VA_68C038 0x60d3b8
+#define CUT_OFFICE_VA_68C044 0x60d3c4
+#define CUT_OFFICE_VA_68C050 0x60d3d0
+#define CUT_OFFICE_VA_68C058 0x60d3d8
+#define CUT_OFFICE_VA_68C074 0x60d3f4
+#define CUT_OFFICE_VA_68C098 0x60d418
+#define CUT_OFFICE_VA_68C0B8 0x60d438
+#define CUT_OFFICE_VA_68C0D0 0x60d450
+#define CUT_OFFICE_VA_68C0F0 0x60d470
+#define CUT_OFFICE_VA_68C104 0x60d484
+#define CUT_OFFICE_VA_68C124 0x60d4a4
+#define CUT_OFFICE_VA_68C158 0x60d4d8
+#define CUT_OFFICE_VA_68C184 0x60d504
+#define CUT_OFFICE_VA_68C1B0 0x60d530
+#define CUT_OFFICE_VA_68C1C8 0x60d548
+#define CUT_OFFICE_VA_68C1D0 0x60d550
+#define CUT_OFFICE_VA_68C1EC 0x60d56c
+#define CUT_OFFICE_VA_68C204 0x60d584
+#define CUT_OFFICE_VA_68C214 0x60d594
+#define CUT_OFFICE_VA_9B0E24 0x92cae4
+#define CUT_OFFICE_VA_9B0E30 0x92caf0
+#define CUT_OFFICE_VA_9B0EB4 0x92cb74
+#define CUT_OFFICE_VA_9B43F0 0x9300b0
+#define CUT_OFFICE_VA_1015EA0 0xf8f080
+#define CUT_OFFICE_VA_68C0E0 0x60d460
+#define CUT_OFFICE_VA_68C140 0x60d4c0
+#define CUT_OFFICE_VA_9B0AD4 0x92caf0
+#define CUT_OFFICE_VA_9B0B60 0x92cb7c
+#define CUT_OFFICE_VA_9B0AC8 0x92cae4
+#define CUT_OFFICE_VA_9B0ACC 0x92cae8
 #else
 #define CUT_OFFICE_VA_68C010 0x68c010
 #define CUT_OFFICE_VA_68C038 0x68c038

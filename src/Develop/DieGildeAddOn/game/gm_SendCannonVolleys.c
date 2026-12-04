@@ -18,9 +18,9 @@ int __cdecl cm_SendAdjustResourceSlots(void*);
 /* ADDRESS: GOLDTL 0x004f0a30 */
 /* ADDRESS: GOLDDE 0x004dcd40 */
 int __cdecl gm_SendCannonVolleys(char* building, char* payer, unsigned int* firstPayload,
-	unsigned int* secondPayload, unsigned int* thirdPayload, unsigned int priority, int hpDelta, unsigned int goldCost)
+	unsigned int* secondPayload, unsigned int* thirdPayload, float priority, int hpDelta, unsigned int goldCost)
 {
-	unsigned int prio;
+	float prio;
 	unsigned int need_start;
 	int ok;
 	int ret;
@@ -47,11 +47,11 @@ int __cdecl gm_SendCannonVolleys(char* building, char* payer, unsigned int* firs
 			gm_ModifyHealth(*(int*) (payer + 4), -hpDelta);
 			cm_RequestTransferCurrencyNoKill(-1, *(int*) (payer + 4), gm_ActiveTownIndex, goldCost);
 			pkt[0] = *(unsigned int*) (building + 1);
-			pkt[1] = prio;
+			pkt[1] = *(unsigned int*)&prio;
 			pkt[2] = need_start;
 			ok = 0;
 			memcpy(&pkt[3], firstPayload, 0x1a * 4);
-			prio = 0;
+			prio = 0.0f;
 			ret = cm_SendAdjustResourceSlots(pkt);
 		}
 		if (secondPayload != 0) {
@@ -61,10 +61,10 @@ int __cdecl gm_SendCannonVolleys(char* building, char* payer, unsigned int* firs
 				ok = 0;
 			}
 			pkt[0] = *(unsigned int*) (building + 1);
-			pkt[1] = prio;
+			pkt[1] = *(unsigned int*)&prio;
 			pkt[2] = need_start;
 			memcpy(&pkt[3], secondPayload, 0x1a * 4);
-			prio = 0;
+			prio = 0.0f;
 			ret = cm_SendAdjustResourceSlots(pkt);
 		}
 		if (thirdPayload != 0) {
@@ -73,7 +73,7 @@ int __cdecl gm_SendCannonVolleys(char* building, char* payer, unsigned int* firs
 				cm_RequestTransferCurrencyNoKill(-1, *(int*) (payer + 4), gm_ActiveTownIndex, goldCost);
 			}
 			pkt[0] = *(unsigned int*) (building + 1);
-			pkt[1] = prio;
+			pkt[1] = *(unsigned int*)&prio;
 			pkt[2] = need_start;
 			memcpy(&pkt[3], thirdPayload, 0x1a * 4);
 			ret = cm_SendAdjustResourceSlots(pkt);

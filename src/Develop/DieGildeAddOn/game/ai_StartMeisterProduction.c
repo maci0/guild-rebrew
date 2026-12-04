@@ -72,6 +72,17 @@ void __cdecl ai_MeisterTrade(Bld*, int);
 
 typedef struct Master47de Master47de;
 
+#if defined(REBREW_GOLD)
+#define PRODUCTION_WORKERS_FIRST 0x770b82
+#define PRODUCTION_WORKERS_END 0x7d5f82
+#elif defined(REBREW_GOLDDE)
+#define PRODUCTION_WORKERS_FIRST 0x79cd42
+#define PRODUCTION_WORKERS_END 0x802142
+#else
+#define PRODUCTION_WORKERS_FIRST 0x7f4ca2
+#define PRODUCTION_WORKERS_END 0x85a0a2
+#endif
+
 /* Starts the production of the current goods if any producer in the building
  * table can run it in the current town. */
 /* ADDRESS: GOLDTL 0x0047ebc0 */
@@ -287,7 +298,7 @@ done:
 	}
 	ai_CancelBlockedActions(bld, 4);
 	put.count = 0;
-	for (n = 0x7f4ca2; n < 0x85a0a2; n += 0x21c) {
+	for (n = PRODUCTION_WORKERS_FIRST; n < PRODUCTION_WORKERS_END; n += 0x21c) {
 		if (*(unsigned char*) (n + 6) <= 0)
 			continue;
 		if (*(short*) (n - 2) == -1)

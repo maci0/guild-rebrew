@@ -18,6 +18,12 @@ void __cdecl ch_SetPosition(char* obj, float* position, int flag);
 void __cdecl d3_SelectSceneContext(int a, int b);
 void __cdecl ch_SetVisible(char* obj, int shown);
 
+#if defined(REBREW_GOLDDE)
+#define MOVE_DEFAULT_NAME ((void*)0x620880)
+#else
+#define MOVE_DEFAULT_NAME ((void*)0x675908)
+#endif
+
 /* ADDRESS: GOLDTL 0x00407390 */
 /* ADDRESS: GOLDDE 0x00406530 */
 void __cdecl ch_Move2Universe(char* a0)
@@ -75,7 +81,7 @@ void __cdecl ch_Move2Universe(char* a0)
 			if (action[0xf0]) {
 				strcpy(name, action + 0xf0);
 			} else {
-				memcpy(name, (void*) 0x675908, 14);
+				memcpy(name, MOVE_DEFAULT_NAME, 14);
 			}
 			p = d3_FindSceneObject(0, 0x100, 0, name);
 			if (p != 0 || (p = d3_FindSceneObject(0, 0x100, 0, str_dummy_EINGANG)) != 0

@@ -43,16 +43,21 @@ typedef struct Dlg005ad000 {
 #define BRIBE_CALLBACK 0x5a3ce0
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x591b10: addresses read from its body (D18) */
 #define ADDR_6AB180 0x6552f8
-#define ADDR_6AB168 0x982484
+#define ADDR_6AB168 0x6552e0
 #else
 #define ADDR_6AB180 0x6ab180
 #define ADDR_6AB168 0x6ab168
 #endif
 #if !defined(REBREW_GOLD)
+#if defined(REBREW_GOLDDE)
+#define BRIBE_MESSAGE (*(int*) 0x1450954)
+#define BRIBE_CALLBACK 0x591b10
+#else
 #define BRIBE_MESSAGE (*(int*) 0x14ab9f4)
-#define BRIBE_ENTITY_ID(i) (*(int*) ((unsigned long)&gm_EntityIdField + (i) * 0x21c))
-#define BRIBE_VALUE d2_CreateGuiWindow
 #define BRIBE_CALLBACK 0x5ad000
+#endif
+#define BRIBE_ENTITY_ID(i) (*(int*) ((unsigned long)&gm_EntityIdField + (i) * 0x21c))
+#define BRIBE_VALUE d2_SetElementValue
 #endif
 /* ADDRESS: GOLDTL 0x005ad000 */
 /* ADDRESS: GOLDDE 0x00591b10 */
