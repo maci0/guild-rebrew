@@ -663081,10 +663081,10 @@ updated_by = "rehome"
 updated_at = "2026-11-27T15:55:19+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Town/entity-picker dialog; 87/1088, object 1080B. Body now covers the whole flow: 0x27dc local frame, MsgBox at loc+0x30, 8 IdSlots, node-list rebuild, event loop with 3-way id dispatch and slot scan, packet teardown and node free. Residual: the target frame is a 0x27dc chkstk local while this body declares a plain array (object 1080B, 8 short), and the two never-written header dwords at loc+4/loc+8 plus the header byte views at loc+3/+7/+0xb still need owner derivation, so frame and several slot offsets are off."
-similarity = 70.78825347758887
+similarity = 70.47913446676971
 
 ["GOLDTL.0x004bfe00".verification]
-source_hash = "6362ccbbf7d52faee707c31cf3207c9e7401dea1ae6318c99adfe743bd87e3f8"
+source_hash = "1c8f60d2dba685e97d5e2b8ea650ff91f5afb981ab52d1f6723982b9e53f049e"
 reference_hash = "66935ea093559f66979e3888f0ad0d3515e2f4001a260c249e0efdf99fe4a02d"
 reference_size = "1088"
 headers_hash = "f629fa24335571daef951165e23b38b86d55e80a56304b09d2fc8a107a241791"
@@ -663095,15 +663095,15 @@ module = "GOLDTL"
 va = "0x4bfe00"
 context_hash = ""
 defines = "(none)"
-input_hash = "faad52fe91c49c3fbeeaee77efc77bb0d444b3e3f90287d687e6df9d6994e742"
-aligned_pairs = 229
+input_hash = "0ebb584c2f39f7e73d947260365eab73ab01eefc1755ac36e214f8c6a258fb16"
+aligned_pairs = 228
 target_instructions = 324
 candidate_instructions = 323
 hunks = 63
-similarity = 70.78825347758887
+similarity = 70.47913446676971
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-04T20:44:43+00:00"
+measured_at = "2026-12-04T20:51:12+00:00"
 
 [["GOLDTL.0x004bfe00".status_history]]
 old_status = "STUB"
@@ -1023853,12 +1023853,12 @@ kind = "FUNCTION"
 symbol = "_d2_RunTradeRouteEditor"
 size = 1088
 status = "SIZE_MISMATCH"
-similarity = 70.78825347758887
+similarity = 70.47913446676971
 updated_by = "verify"
 updated_at = "2026-11-28T15:52:57+00:00"
 
 ["GOLDDE.0x004ad980".verification]
-source_hash = "6362ccbbf7d52faee707c31cf3207c9e7401dea1ae6318c99adfe743bd87e3f8"
+source_hash = "1c8f60d2dba685e97d5e2b8ea650ff91f5afb981ab52d1f6723982b9e53f049e"
 reference_hash = "e761d4bff5916d91cbe7e1285f87c0468cdd83960011b522c7810f3ff59276b6"
 reference_size = "1088"
 headers_hash = "f629fa24335571daef951165e23b38b86d55e80a56304b09d2fc8a107a241791"
@@ -1023869,15 +1023869,15 @@ module = "GOLDDE"
 va = "0x4ad980"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "a058a357d244f767446aa32e1ef6417e865475c661cbd0be1632257ac27f9b75"
-aligned_pairs = 229
+input_hash = "bb14fb3fb4b3be73f6f4802d9a88cd153c940fdb17dfa0cbf7b25506b5f996a8"
+aligned_pairs = 228
 target_instructions = 324
 candidate_instructions = 323
 hunks = 63
-similarity = 70.78825347758887
+similarity = 70.47913446676971
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-04T20:44:51+00:00"
+measured_at = "2026-12-04T20:51:15+00:00"
 ["GOLDDE.0x005b84b0"]
 file = "src/Develop/Units/d2.v1/d2_RunUnterschlagungDialog.c"
 name = "d2_RunUnterschlagungDialog"

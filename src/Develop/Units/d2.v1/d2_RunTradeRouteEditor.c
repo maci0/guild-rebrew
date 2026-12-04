@@ -104,7 +104,7 @@ int d2_RunTradeRouteEditor(char *obj)
 				if (d2_RouteRadioGroupId != -1) {
 					v = *(int *) (d2_RouteRadioGroupId * 0x8c + 0x102cbc8);
 					if (v != -1) {
-						d2_EditRoutePointDialog(*(int *) (0x10058a4 + v * 8), town);
+						d2_EditRoutePointDialog(d2_RadioSlots[v].b, town);
 					}
 				}
 			} else if (d2_CurrentElementId == form1 && d2_SelectedRoutePointObj != 0) {
@@ -125,7 +125,7 @@ int d2_RunTradeRouteEditor(char *obj)
 				if (slot[0] == d2_CurrentElementId) {
 					d2_SelectedRoutePointObj = (char *) slot[1];
 					for (j = 0; j < 8; j++) {
-						v = *(int *) (0x10058a4 + j * 8);
+						v = d2_RadioSlots[j].b;
 						if (v != 0 && (v = *(int *) (v + 4)) != -1 &&
 						    gm_SearchTable67(v) == (int) d2_SelectedRoutePointObj) {
 							d2_SelectRadioGroup(d2_RouteRadioGroupId, j);
