@@ -71,7 +71,11 @@ extern char str_TriggerEmitter[15];
 extern char str_SetParticlePos[15];
 extern char str_SelectAllTextureSets[21];
 void fcn_0040d8d0(void);
+#if defined(REBREW_GOLD)
 void ecmd_KillParticle(void);
+#else
+int ecmd_KillParticle(int cmd);
+#endif
 void fcn_0040eef0(void);
 void fcn_0040ef40(void);
 void fcn_0040f0c0(void);
@@ -203,7 +207,7 @@ void evt_RegisterSceneCommands(void)
     evt_ImportCommand("CreateRain",(int) CreateRain,1,1,1);
     evt_ImportCommand("DeleteRain",(int) DeleteRain,1,1,1);
     evt_ImportCommand("CreateParticle",(int) CreateParticle,5,1,1);
-    evt_ImportCommand("KillParticle",(int) cm_ExKillSpieler,5,1,1);
+    evt_ImportCommand("KillParticle",(int) ecmd_KillParticle,5,1,1);
     evt_ImportCommand("SetCameraToDummy",(int) SetCameraToDummy,5,1,6);
     evt_ImportCommand("StopCameraFlight",(int) d3_RemoveCameraAnim,5,0);
     evt_ImportCommand("RenameObject",(int) RenameObject,1,2,1,6);

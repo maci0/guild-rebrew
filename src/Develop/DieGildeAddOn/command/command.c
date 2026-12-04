@@ -1056,6 +1056,7 @@ int cm_ExSetHE();
 int cm_ChainNoop();
 int cm_ExSysMessage();
 int cm_ExKillSpieler();
+int cm_ExRemoveSpieler(char*, char*);
 int cm_ExAddStraftat();
 int cm_ExAllocCutscene();
 int cm_ExRemoveLinkedObject();
@@ -1213,7 +1214,12 @@ int(* g_dispatch_table[106])(unsigned char* pkt, int param) = {
     (int(*)(unsigned char*, int)) cm_ExChangeFloat, (int(*)(unsigned char*, int)) cm_ExCopyEntityData,
     (int(*)(unsigned char*, int)) cm_ExSetHE, (int(*)(unsigned char*, int)) cm_ChainNoop,
     (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
-    (int(*)(unsigned char*, int)) cm_ExSysMessage, (int(*)(unsigned char*, int)) cm_ExKillSpieler,
+    (int(*)(unsigned char*, int)) cm_ExSysMessage,
+#if defined(REBREW_SERVER) || defined(REBREW_GOLD)
+    (int(*)(unsigned char*, int)) cm_ExKillSpieler,
+#else
+    (int(*)(unsigned char*, int)) cm_ExRemoveSpieler,
+#endif
     (int(*)(unsigned char*, int)) cm_ExAddStraftat, (int(*)(unsigned char*, int)) cm_ChainNoop,
     (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ChainNoop,
     (int(*)(unsigned char*, int)) cm_ChainNoop, (int(*)(unsigned char*, int)) cm_ExAllocCutscene,
