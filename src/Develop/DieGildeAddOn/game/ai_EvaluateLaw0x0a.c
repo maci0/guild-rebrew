@@ -28,7 +28,7 @@ int ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 	OBJECT_INSTANCE* p;
 	float f;
 	int d;
-	int owner;
+	BUILDING_RECORD* owner;
 
 	mode = gm_MapEntityStatRange(*(unsigned char*) (actor + 0x164));
 	cnt = 0;

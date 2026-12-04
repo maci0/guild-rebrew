@@ -381,11 +381,11 @@ int gv_SpawnEntities(void* entity, int count)
 				break;
 			*(int*) slot->f_10.s32 = gm_NextObjectId;
 			gm_NextObjectId++;
-			*(int*) ((char*) slot + 4) = *(int*) *(int*) ((char*) slot + 0x10);
-			*(unsigned short*) ((char*) slot + 8) = 0x7fff;
-			*(unsigned short*) ((char*) slot + 0xa) =
+			slot->f_4 = *(int*) slot->f_10.s32;
+			slot->f_8.u16 = 0x7fff;
+			slot->f_a.u16 =
 			    (unsigned short) (gm_CurrentYear + 5);
-			*(unsigned char*) ((char*) slot + 0xc) = 0xff;
+			slot->f_c = 0xff;
 			for (i = 0; i < 5; i++) {
 				random_value = gm_RandomMod(8) & 0xffff;
 				*(unsigned char*) (i + *(int*) ((char*) slot + 0x10) + 0x24) =
@@ -397,9 +397,9 @@ int gv_SpawnEntities(void* entity, int count)
 			    (gm_RandomMod(2) & 0xffff) + 1;
 			*(int*) (slot->f_10.s32 + 0x34) =
 			    (gm_RandomMod(0x5e) & 0xffff) + 1;
-			*(int*) (*(int*) ((char*) slot + 0x10) + 0x40) =
+			*(int*) (slot->f_10.s32 + 0x40) =
 			    gm_CurrentYear - (gm_RandomMod(4) & 0xffff) - 1;
-			*(int*) (*(int*) ((char*) slot + 0x10) + 0x38) =
+			*(int*) (slot->f_10.s32 + 0x38) =
 			    gm_RandomMod(2) & 0xffff;
 			gm_RandomMod(0x10);
 			gm_RandomMod(0x10);
@@ -426,7 +426,7 @@ extern void* memset(void* dest, int c, unsigned int count);
 int gv_AllocGraveyardField(unsigned char* field)
 {
 	unsigned char* entry;
-	void* slot;
+	GV_FIELD_RECORD* slot;
 	char* entity_cursor;
 	char* record_cursor;
 	int i;
@@ -447,26 +447,26 @@ int gv_AllocGraveyardField(unsigned char* field)
 	*(int*) ((char*) slot + 4) = entry[0x247];
 	*(void**) ((char*) slot + 0x1c) = (char*) m_alloc(g_field_worker_count[entry[0x247]] * 20,
 	    "gv_Alloc:_all_graves");
-	if (!*(void**) ((char*) slot + 0x1c)) {
+	if (!slot->f_1c) {
 		goto cleanup;
 	}
-	memset(*(void**) ((char*) slot + 0x1c), 0, g_field_worker_count[entry[0x247]] * 20);
-	*(void**) ((char*) slot + 0x20) = (char*) m_alloc(g_field_entry_count[entry[0x247]] * 68,
+	memset(slot->f_1c, 0, g_field_worker_count[entry[0x247]] * 20);
+	slot->f_20 = (char*) m_alloc(g_field_entry_count[entry[0x247]] * 68,
 	    "gv_Alloc:_all_zombies");
-	if (*(void**) ((char*) slot + 0x20) == 0) {
+	if (slot->f_20 == 0) {
 cleanup:
-		if (*(void**) ((char*) slot + 0x1c)) {
-			m_FreeTracked(*(void**) ((char*) slot + 0x1c));
-			*(void**) ((char*) slot + 0x1c) = 0;
+		if (slot->f_1c) {
+			m_FreeTracked(slot->f_1c);
+			slot->f_1c = 0;
 		}
-		if (*(void**) ((char*) slot + 0x20)) {
-			m_FreeTracked(*(void**) ((char*) slot + 0x20));
-			*(void**) ((char*) slot + 0x20) = 0;
+		if (slot->f_20) {
+			m_FreeTracked(slot->f_20);
+			slot->f_20 = 0;
 		}
 		m_FreeTracked(slot);
 		return 0;
 	}
-	memset(*(void**) ((char*) slot + 0x20), 0, g_field_entry_count[entry[0x247]] * 68);
+	memset(slot->f_20, 0, g_field_entry_count[entry[0x247]] * 68);
 	for (i = 0; i < g_field_entry_count[entry[0x247]]; i++)
 		*(unsigned*) ((char*) *(void**) ((char*) slot + 0x20) + i * 0x44) = 0xFFFFFFFFu;
 	*(void**) ((char*) slot + 8) = *(void**) ((char*) slot + 0x1c);
@@ -496,10 +496,10 @@ cleanup:
 			record_cursor += 0x88;
 			entity_cursor += 0x14;
 		}
-	} else if (*(int*) ((char*) slot + 4) == 2) {
-		*(void**) ((char*) slot + 0x14) = 0;
-		*(void**) ((char*) slot + 0xc) = entity_cursor + 0xf0;
-		*(void**) ((char*) slot + 0x10) = entity_cursor + 0x168;
+	} else if (slot->f_4 == 2) {
+		slot->f_14 = 0;
+		slot->f_c.vp = entity_cursor + 0xf0;
+		slot->f_10.vp = entity_cursor + 0x168;
 		for (i = 0; i < 0xc; i++) {
 			*(int*) entity_cursor = 0;
 			*(void**) (entity_cursor + 0x10) = record_cursor;
@@ -525,9 +525,9 @@ cleanup:
 			entity_cursor += 0x14;
 		}
 	} else {
-		*(void**) ((char*) slot + 0xc) = entity_cursor + 0x140;
-		*(void**) ((char*) slot + 0x10) = entity_cursor + 0x1e0;
-		*(void**) ((char*) slot + 0x14) = entity_cursor + 0x230;
+		slot->f_c.vp = entity_cursor + 0x140;
+		slot->f_10.vp = entity_cursor + 0x1e0;
+		slot->f_14 = entity_cursor + 0x230;
 		for (i = 0; i < 0x10; i++) {
 			*(int*) entity_cursor = 0;
 			*(void**) (entity_cursor + 0x10) = record_cursor;
@@ -591,7 +591,7 @@ int gv_UpgradeField(unsigned char* field)
 {
 	unsigned char* entry;
 	void* old_alloc;
-	void* new_alloc;
+	GV_FIELD_RECORD* new_alloc;
 	int maturity;
 	int level;
 	int type;
@@ -656,19 +656,19 @@ int gv_UpgradeField(unsigned char* field)
 		count8 = 8;
 		countc = 4;
 		*count10 = 0;
-		memcpy(*(void**) (*(char**) ((char*) new_alloc + 8) + 0x10),
+		memcpy(*(void**) (new_alloc->f_8.p + 0x10),
 		       *(void**) (*(char**) ((char*) old_alloc + 8) + 0x10), 0x88 * 4);
-		memcpy(*(void**) (*(char**) ((char*) new_alloc + 0xc) + 0x10),
+		memcpy(*(void**) (new_alloc->f_c.p + 0x10),
 		       *(void**) (*(char**) ((char*) old_alloc + 0xc) + 0x10), last_n * 4);
 	} else {
 		count8 = 0xc;
 		countc = 6;
 		*count10 = 2;
-		memcpy(*(void**) (*(char**) ((char*) new_alloc + 8) + 0x10),
+		memcpy(*(void**) (new_alloc->f_8.p + 0x10),
 		       *(void**) (*(char**) ((char*) old_alloc + 8) + 0x10), 0xcc * 4);
-		memcpy(*(void**) (*(char**) ((char*) new_alloc + 0xc) + 0x10),
+		memcpy(*(void**) (new_alloc->f_c.p + 0x10),
 		       *(void**) (*(char**) ((char*) old_alloc + 0xc) + 0x10), 0xcc * 4);
-		memcpy(*(void**) (*(char**) ((char*) new_alloc + 0x10) + 0x10),
+		memcpy(*(void**) (new_alloc->f_10.p + 0x10),
 		       *(void**) (*(char**) ((char*) old_alloc + 0x10) + 0x10), last_n * 4);
 	}
 	/* Byte-offset stride with a separate count decremented to zero, not
@@ -756,7 +756,7 @@ int gv_UpgradeField(unsigned char* field)
 {
 	unsigned char* entry;
 	void* old_alloc;
-	void* new_alloc;
+	GV_FIELD_RECORD* new_alloc;
 	int maturity;
 	int level;
 	int type;
@@ -794,19 +794,19 @@ int gv_UpgradeField(unsigned char* field)
 		count8 = 8;
 		countc = 4;
 		*count10 = 0;
-		memcpy(*(void**) (*(char**) ((char*) new_alloc + 8) + 0x10),
+		memcpy(*(void**) (new_alloc->f_8.p + 0x10),
 		       *(void**) (*(char**) ((char*) old_alloc + 8) + 0x10), 0x88 * 4);
-		memcpy(*(void**) (*(char**) ((char*) new_alloc + 0xc) + 0x10),
+		memcpy(*(void**) (new_alloc->f_c.p + 0x10),
 		       *(void**) (*(char**) ((char*) old_alloc + 0xc) + 0x10), last_n * 4);
 	} else {
 		count8 = 0xc;
 		countc = 6;
 		*count10 = 2;
-		memcpy(*(void**) (*(char**) ((char*) new_alloc + 8) + 0x10),
+		memcpy(*(void**) (new_alloc->f_8.p + 0x10),
 		       *(void**) (*(char**) ((char*) old_alloc + 8) + 0x10), 0xcc * 4);
-		memcpy(*(void**) (*(char**) ((char*) new_alloc + 0xc) + 0x10),
+		memcpy(*(void**) (new_alloc->f_c.p + 0x10),
 		       *(void**) (*(char**) ((char*) old_alloc + 0xc) + 0x10), 0xcc * 4);
-		memcpy(*(void**) (*(char**) ((char*) new_alloc + 0x10) + 0x10),
+		memcpy(*(void**) (new_alloc->f_10.p + 0x10),
 		       *(void**) (*(char**) ((char*) old_alloc + 0x10) + 0x10), last_n * 4);
 	}
 	if (((char**) old_alloc)[2] != 0 && count8 > 0) {
@@ -981,7 +981,7 @@ int AssignProductionSlot(void* req)
 	*(int*) ((char*) selected + 0x38) =
 	    (unsigned char) *((char*) owner + 9);
 	*(int*) ((char*) selected + 0x40) = gm_CurrentYear;
-	*(int*) ((char*) selected + 0x3c) = *(int*) ((char*) owner + 0x18c);
+	*(int*) ((char*) selected + 0x3c) = owner->target_id;
 	return 0;
 }
 
@@ -1036,11 +1036,11 @@ int gv_HireProductionWorker(void* req)
 	if (!slot) {
 		return -7;
 	}
-	*(int*) ((char*) slot + 4) = *(int*) ((char*) entity2 + 4);
-	*(unsigned short*) ((char*) slot + 8) = *(unsigned short*) ((char*) entity2 + 0x50);
-	*(unsigned short*) ((char*) slot + 0xa) =
+	slot->f_4 = entity2->entity_id.s32;
+	slot->f_8.u16 = entity2->max_hp.u16;
+	slot->f_a.u16 =
 	    *(unsigned short*) ((char*) req + 0x11) + *(unsigned short*) ((char*) &gm_CurrentYear);
-	*(unsigned char*) ((char*) slot + 0xc) = 0xff;
+	slot->f_c = 0xff;
 	for (j = 0; j < g_worker_entry_count[*(int*) ((char*) req + 0xc)]; j++) {
 		*(int*) ((char*) slot->f_10.vp + j * 0x44) = -1;
 	}
@@ -1474,14 +1474,14 @@ int gv_ValidateEntityAction(void* cmd)
 
 	gm_ResolveEntityById(&entity, 0, 0, *(int*) ((char*) cmd + 8));
 	if (entity) {
-		grave_id = *(unsigned short*) ((char*) entity + 0x27);
+		grave_id = ((BUILDING_RECORD*) entity)->slot_index.u16;
 		if (grave_id != 0xffff) {
 			if (gv_ValidateValidGrave(grave_id)) {
-				field_id = *(unsigned char*) entity;
+				field_id = ((BUILDING_RECORD*) entity)->type.u8;
 				if (gv_ValidateType(field_id) != 0x1d) {
 					return -2;
 				}
-				if (*(void**) ((char*) entity + 0x65) == 0) {
+				if (((BUILDING_RECORD*) entity)->f_65.vp == 0) {
 					return -3;
 				}
 #if defined(REBREW_SERVER)
@@ -1615,9 +1615,9 @@ done:
 	/* 0xff is materialized once in a 32-bit register (0x10011b32) and reused
 	 * by both the byte and the word store. */
 	clear = 0xff;
-	*(unsigned short*) ((char*) found2 + 0xa) = (unsigned short) (gm_CurrentYear + 0xa);
-	*(unsigned char*) ((char*) found2 + 0xc) = (unsigned char) clear;
-	*(unsigned short*) ((char*) found + 0xa) = (unsigned short) clear;
+	found2->f_a.u16 = (unsigned short) (gm_CurrentYear + 0xa);
+	found2->f_c = (unsigned char) clear;
+	found->f_a.u16 = (unsigned short) clear;
 	*(int*) ((char*) cmd + 0x15) = gm_NextObjectId;
 
 	count = *(int*) ((char*) cmd + 0x11);
@@ -1719,9 +1719,9 @@ done:
 	found2->f_8.u16 = found->f_8.u16;
 	found->f_8.u16 = 0xffff;
 	clear = 0xff;
-	*(unsigned short*) ((char*) found2 + 0xa) = (unsigned short) (gm_CurrentYear + 0xa);
-	*(unsigned char*) ((char*) found2 + 0xc) = (unsigned char) clear;
-	*(unsigned short*) ((char*) found + 0xa) = (unsigned short) clear;
+	found2->f_a.u16 = (unsigned short) (gm_CurrentYear + 0xa);
+	found2->f_c = (unsigned char) clear;
+	found->f_a.u16 = (unsigned short) clear;
 	*(int*) ((char*) a + 0x15) = gm_NextObjectId;
 
 	count = *(int*) ((char*) a + 0x11);
@@ -1816,13 +1816,13 @@ fail1:
 	}
 done:
 
-	*(int*) ((char*) found2 + 4) = *(int*) ((char*) found + 4);
-	*(int*) ((char*) found + 4) = -1;
-	*(unsigned short*) ((char*) found2 + 8) = *(unsigned short*) ((char*) found + 8);
-	*(unsigned short*) ((char*) found + 8) = 0xffff;
-	*(unsigned short*) ((char*) found2 + 0xa) = (unsigned short) (gm_CurrentYear + 0xa);
-	*(unsigned char*) ((char*) found2 + 0xc) = 0xff;
-	*(unsigned short*) ((char*) found + 0xa) = 0xff;
+	found2->f_4 = found->f_4;
+	found->f_4 = -1;
+	found2->f_8.u16 = found->f_8.u16;
+	found->f_8.u16 = 0xffff;
+	found2->f_a.u16 = (unsigned short) (gm_CurrentYear + 0xa);
+	found2->f_c = 0xff;
+	found->f_a.u16 = 0xff;
 	if (nt_ClientSocket != -1)
 		gm_NextEntityId = *(int*) ((char*) cmd + 0x15);
 

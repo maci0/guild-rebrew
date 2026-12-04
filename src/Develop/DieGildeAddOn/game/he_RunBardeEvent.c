@@ -57,10 +57,10 @@ void he_RunBardeEvent(char* obj)
 		if (((HE_ACTION_RECORD*) obj)->flags.u8 & 4) {
 			return;
 		}
-		id = gm_PickRandomGedicht(*(short*) (obj + 0xac));
-		*(short*) (obj + 0xac) = id;
-		*(short*) (obj + 0xae) = gm_PickRandomGedichtVariant(id);
-		base = (int*) (obj + 0x52);
+		id = gm_PickRandomGedicht(*(short*) (((char *) obj) + 0xac));
+		*(short*) (((char *) obj) + 0xac) = id;
+		*(short*) (((char *) obj) + 0xae) = gm_PickRandomGedichtVariant(id);
+		base = (int*) (((char *) obj) + 0x52);
 		*(pos14_7f4c00*) base = gm_GameTime;
 		base[0] += gm_RandomMod(4) + 3;
 		((HE_ACTION_RECORD*) obj)->f_56.u16 = 10;
@@ -87,7 +87,7 @@ void he_RunBardeEvent(char* obj)
 		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(2, obj);
 		return;
 	case 2:
-		base = (int*) (obj + 0x52);
+		base = (int*) (((char *) obj) + 0x52);
 		*(pos14_7f4c00*) base = gm_GameTime;
 		gm_AddTime((char*) base, 0, 5, 0);
 		e = evt_FindScriptById(((HE_ACTION_RECORD*) obj)->f_b4.s32);

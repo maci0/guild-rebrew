@@ -31,6 +31,7 @@ void gm_CheckWealthRankMilestone(unsigned int packedId)
 {
 	char text[0x200];
 	char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	ENTITY_SLOT* slot;
 	char* other;
 	BUILDING_RECORD* found;

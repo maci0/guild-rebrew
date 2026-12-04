@@ -38,7 +38,7 @@ void he_UpdateNecromancerFog(char* u)
 			evt_RequestScriptExit((char *) o);
 			d3_SelectSceneContext(saved, 1);
 		}
-		he_FreeAction(u);
+		he_FreeAction((char *) u);
 		return;
 	}
 	if (((HE_ACTION_RECORD*) u)->f_b0 != -1) {

@@ -78,7 +78,7 @@ double gm_AgeAndUpdateEntity(char* entity)
 			*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 
 
-			*(int*) (msg + 0x58) = *(int*) (entity + 4);
+			((HE_MESSAGE_72*) msg)->f_58 = *(int*) (entity + 4);
 			cm_SendCopyEntityData(msg);
 			e = *(int*) (entity + 0x16c);
 			if (e != 0 && *(unsigned short*) (e + 0x27) != 0xffff) {
@@ -194,7 +194,7 @@ double gm_AgeAndUpdateEntity(char* entity)
 			msg[0x36] = 2;
 			*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 
-			*(int*) (msg + 0x58) = *(int*) (entity + 4);
+			((HE_MESSAGE_72*) msg)->f_58 = *(int*) (entity + 4);
 			cm_SendCopyEntityData(msg);
 			gm_QueuedCommandCount += 1;
 			e = *(int*) (entity + 0x16c);
@@ -263,7 +263,7 @@ double gm_AgeAndUpdateEntity(char* entity)
 		*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 
 
-		*(int*) (msg + 0x58) = *(int*) (entity + 4);
+		((HE_MESSAGE_72*) msg)->f_58 = *(int*) (entity + 4);
 		cm_SendCopyEntityData(msg);
 		gm_QueuedCommandCount += 1;
 		e = *(int*) (entity + 0x16c);

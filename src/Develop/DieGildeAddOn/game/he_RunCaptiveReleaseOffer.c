@@ -31,7 +31,7 @@ void he_RunCaptiveReleaseOffer(int action)
 	a = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
 	b = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_b0);
 	if (!a || !b) {
-		he_FreeAction(action);
+		he_FreeAction((int) action);
 		return;
 	}
 	if (b->entity_state.c != 6 && b->entity_state.c != 7) {
@@ -65,13 +65,13 @@ void he_RunCaptiveReleaseOffer(int action)
 			io_FormatTextBuffer(buf, 0x19b4, b->entity_index.u16, ((HE_ACTION_RECORD*) action)->f_b4.s32);
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
 		}
-		d2_CloseActionPopup(action);
-		he_FreeAction(action);
+		d2_CloseActionPopup((int) action);
+		he_FreeAction((int) action);
 		return;
 	case -1:
 	case -2:
-		d2_CloseActionPopup(action);
-		he_FreeAction(action);
+		d2_CloseActionPopup((int) action);
+		he_FreeAction((int) action);
 		return;
 	case 2:
 
@@ -85,7 +85,7 @@ void he_RunCaptiveReleaseOffer(int action)
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
 			cm_RequestCopyEntityData(a->entity_id.s32, b->entity_id.s32, 10, 1);
 		}
-		he_FreeAction(action);
+		he_FreeAction((int) action);
 		return;
 	}
 	return;

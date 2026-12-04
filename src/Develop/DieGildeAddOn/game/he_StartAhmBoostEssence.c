@@ -27,10 +27,10 @@ void he_StartAhmBoostEssence(char* u)
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 			((HE_ACTION_RECORD*) u)->f_70 = 0;
 			he_AssignActionSlot(h->home_building.p, gm_QueryEntities(*(int*) (h->home_building.p + 0x5d), 2, 6, 0, 0x24b),
-			    h->entity_index.u16, u);
+			    h->entity_index.u16, (char *) u);
 			d3snd_PlayWorkerOrderVoice();
 			return;
 		}
 	}
-	he_FreeAction(u);
+	he_FreeAction((char *) u);
 }

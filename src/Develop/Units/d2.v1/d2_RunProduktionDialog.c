@@ -119,6 +119,7 @@ unsigned int d2_RunProduktionDialog(unsigned char* building)
 	int rect2;
 	int list[10];
 	char tmpl[0xf8];
+	HE_MESSAGE_HEADER* tmpl_record = (HE_MESSAGE_HEADER*) tmpl;
 	unsigned short v3;
 
 	p = building;

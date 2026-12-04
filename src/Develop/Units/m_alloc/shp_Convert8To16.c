@@ -14,11 +14,11 @@ extern char shp_ActivePalette[];
 /* ADDRESS: GOLDTL 0x00479110 */
 int shp_Convert8To16(char* raw)
 {
-	int* src;
+	SHP_SHAPE_HEADER* src;
 	unsigned short pal[256];
 	unsigned short work[0x480];
 	int offs[0x360];
-	int* res;
+	SHP_SHAPE_HEADER* res;
 	unsigned char* s;
 	unsigned char* d2;
 	unsigned int* q;
@@ -50,7 +50,7 @@ int shp_Convert8To16(char* raw)
 	for (i = 0; i < ((SHP_SHAPE_HEADER*) src)->f_a.u16; i++) {
 		*hdr = *q;
 		offs[i] = (char*) hdr - (char*) res;
-		*res += 4;
+		res->f_0.s32 += 4;
 		for (counter = 0; counter < *q; counter++) {
 			*(unsigned int*) d2 = *(unsigned int*) s * 2;
 			*(unsigned int*) (d2 + 4) = *(unsigned int*) (s + 4);

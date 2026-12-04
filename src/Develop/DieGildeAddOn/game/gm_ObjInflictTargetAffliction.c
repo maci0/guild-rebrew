@@ -31,6 +31,7 @@ int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 	int dlg[0x14];
 	char txt[0x100];
 	char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	char line[0x800];
 	char* esi;
 	char* slot;

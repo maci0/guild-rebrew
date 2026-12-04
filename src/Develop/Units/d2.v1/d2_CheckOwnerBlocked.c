@@ -10,7 +10,7 @@ int   d2_ShowModalMessageBox(void*, int);
 int d2_CheckOwnerBlocked(void* entity)
 {
 	char buf[0x100];
-	void* p;
+	ENTITY_SLOT* p;
 
 	p = gm_FindBuildingOwner(entity);
 	if (p != 0 && (((ENTITY_SLOT*) p)->f_1b4.u8 & 1)) {

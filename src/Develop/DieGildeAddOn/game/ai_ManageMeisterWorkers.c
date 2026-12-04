@@ -57,6 +57,7 @@ void cm_SendCopyEntityData(char*);
 void ai_ManageMeisterWorkers(ENTITY_SLOT* meister)
 {
 	char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	char* ent;
 	int p;
 	char* rec;

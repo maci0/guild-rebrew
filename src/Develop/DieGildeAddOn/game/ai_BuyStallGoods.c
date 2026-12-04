@@ -48,6 +48,7 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 	int cand;
 	float amountf;
 	unsigned char pkt2[0xf8];
+	HE_MESSAGE_HEADER* pkt2_record = (HE_MESSAGE_HEADER*) pkt2;
 	unsigned char pkt1[0xf8];
 	char* p;
 	BUILDING_PROTOTYPE* row;

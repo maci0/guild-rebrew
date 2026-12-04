@@ -48,6 +48,7 @@ int gm_UpdateDisasterState()
 	int st[9];
 	int sel[16];
 	unsigned char ev[0xf8];
+	HE_MESSAGE_HEADER* ev_record = (HE_MESSAGE_HEADER*) ev;
 	int msg[10];
 	int phase;
 	int nextPhase;

@@ -54,6 +54,7 @@ void he_UpdateErnten(char* ev)
 	char* v24;
 	char spname[0x40];
 	char pkt[0xf8];
+	HE_MESSAGE_HEADER* pkt_record = (HE_MESSAGE_HEADER*) pkt;
 	char path[0x80];
 	char erm[0x80];
 	PLANT_RECORD* v5;
@@ -106,8 +107,8 @@ void he_UpdateErnten(char* ev)
 							unsigned short type = v5->f_a.u16;
 							char* def = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[type]);
 
-							*(pos14_7f4c00*) (ev + 0x52) = gm_GameTime;
-							gm_AddTime(ev + 0x52, 0,
+							*(pos14_7f4c00*) (((char *) ev) + 0x52) = gm_GameTime;
+							gm_AddTime(((char *) ev) + 0x52, 0,
 							             ((double) (v5->f_d.c * ((OBJECT_PROTOTYPE *)def)->value_022) * 0.25), 0);
 						}
 						((HE_ACTION_RECORD*) ev)->f_70 = ((HE_ACTION_RECORD*) ev)->f_70 + 1;

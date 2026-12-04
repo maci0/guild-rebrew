@@ -53,7 +53,7 @@ unsigned int* d2_GrabBit8(int a0, int a1, unsigned int width,
     unsigned int* v3;
     int* v4;
     char v6;
-    unsigned int* v7;
+    SHP_SHAPE_HEADER* v7;
     unsigned int v8;
     int v9;
 
@@ -185,9 +185,9 @@ bounds_done:
         v13 = v9 + a0 + a4;
         do {
             v27 = 0;
-            v1 = (int*) (*v7 + (int) v7);
-            v19 = *v7 + 4;
-            *v7 = v19;
+            v1 = (int*) (v7->f_0.u32 + (int) v7);
+            v19 = v7->f_0.u32 + 4;
+            v7->f_0.u32 = v19;
             v17[v16] = (int) v1 - (int) v7;
             v10 = 0;
             if (((SHP_SHAPE_HEADER*) v7)->f_6.s16) {

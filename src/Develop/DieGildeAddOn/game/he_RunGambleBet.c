@@ -38,8 +38,8 @@ void he_RunGambleBet(char* entity)
 		             buf, 0, 0x5ff, 0);
 		cm_RequestMoveCredits(((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) entity)->house].entity_id,
 		             -1, gm_ActiveTownIndex,
-		             (*(unsigned int*) (entity + 0xb0) * 0.5f));
+		             (*(unsigned int*) (((char *) entity) + 0xb0) * 0.5f));
 	}
 done:
-	he_FreeAction(entity);
+	he_FreeAction((char *) entity);
 }

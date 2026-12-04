@@ -444,7 +444,7 @@ ret_false:
 #else
 		src = *(char**) (0x14b5908 + *(int*) (cmd_payload + 0x18) * 4);
 #endif
-		dst = slot + 0x30;
+		dst = ((char *) slot) + 0x30;
 		while ((*dst++ = *src++) != 0) {
 		}
 #if defined(REBREW_GOLDDE)
@@ -452,7 +452,7 @@ ret_false:
 #else
 		src = *(char**) (0x14b596c + *(int*) (cmd_payload + 0x1c) * 4);
 #endif
-		dst = slot + 0x40;
+		dst = ((char *) slot) + 0x40;
 		while ((*dst++ = *src++) != 0) {
 		}
 	}
@@ -662,7 +662,7 @@ int ahm_AllocateEntitySlot(char* obj, char* tgt, char* src)
 			*(int*) (tgt + 0xc + i * 8) = *(int*) (obj + 8);
 			*(int*) (tgt + 0x10 + i * 8) = *(int*) (obj + 0x10);
 			if (query != 0) {
-				gm_AddObjekt(*(int*) (query + 2), *(int*) (obj + 8), 2);
+				gm_AddObjekt(((OBJECT_INSTANCE*) query)->entity_id.s32, *(int*) (obj + 8), 2);
 			}
 			gm_RefreshLocalMarketStock(gm_ActiveTownIndex);
 			return 1;
@@ -693,7 +693,7 @@ int ahm_SlotClearMatch(char* data, char* target, char* src)
 	}
 	return 0;
 found:
-	ent = (int) gm_ff_Objekt(*(int*) (src + 0x5d), 2, 6, 0, 0xff);
+	ent = (int) gm_ff_Objekt(((BUILDING_RECORD*) src)->f_5d.s32, 2, 6, 0, 0xff);
 	if (ent) {
 		gm_RemoveObjectByType((void**) (ent + 0x14), *(unsigned int*) (data + 8));
 	}

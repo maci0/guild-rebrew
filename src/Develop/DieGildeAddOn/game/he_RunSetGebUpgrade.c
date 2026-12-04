@@ -17,7 +17,7 @@ void he_RunSetGebUpgrade(char* action)
 	ENTITY_SLOT* rec;
 	int i;
 	BUILDING_RECORD* ent;
-	char* p;
+	ENTITY_SLOT* p;
 	char* e;
 	int mode;
 	int state;
@@ -67,7 +67,7 @@ void he_RunSetGebUpgrade(char* action)
 			cm_SendSetGebUpgrade(ent->entity_id.s32);
 			cm_RequestChangeBits(ent->entity_id.s32, 0x5a, 2, 0, 0x40);
 		}
-		he_FreeAction(action);
+		he_FreeAction((char *) action);
 	} else {
 		BUILDING_RECORD* ne;
 
@@ -75,6 +75,6 @@ void he_RunSetGebUpgrade(char* action)
 		if (ne != 0) {
 			cm_RequestChangeBits(ne->entity_id.s32, 0x5a, 2, 0, 0x40);
 		}
-		he_FreeAction(action);
+		he_FreeAction((char *) action);
 	}
 }

@@ -60,10 +60,10 @@ void he_RunAbbau(char* self)
 	gm_ResolveEntityById(&node, 0, 0, ((HE_ACTION_RECORD*) self)->f_b8);
 	if (node == 0) {
 		for (i = 0; i < 768; i++) {
-			if (*(char**) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]) + 0x17c) == self)
+			if (*(char**) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]) + 0x17c) == ((char *) self))
 				he_AssignActionSlot(0, 0, *(unsigned short*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i])), 0);
 		}
-		he_FreeAction(self);
+		he_FreeAction((char *) self);
 		return;
 	}
 	if (((BUILDING_RECORD*) node)->slot_index.u16 != 0xffff) {
@@ -89,7 +89,7 @@ void he_RunAbbau(char* self)
 				if (((int*) (self + 0x8c))[i] != -1) {
 					n = ((BUILDING_RECORD*) node)->f_41;
 					if (n != 2)
-						cm_RequestCopyEntityData(map->entity_id.s32, ((int*) (self + 0x8c))[i], 2 - n, 0);
+						cm_RequestCopyEntityData(map->entity_id.s32, ((int*) (((char *) self) + 0x8c))[i], 2 - n, 0);
 				}
 			}
 			((HE_ACTION_RECORD*) self)->f_c4.f32 = ((gm_CalcAvgEntityFavor(map->entity_index.u16, 8, self + 0x8c)
@@ -97,7 +97,7 @@ void he_RunAbbau(char* self)
 skip_map:
 			((HE_ACTION_RECORD*) self)->f_c8.u8 = 0;
 		}
-		n = gm_CalcElapsedWorkMinutes(self + 0x60, gm_GameTime, 0);
+		n = gm_CalcElapsedWorkMinutes(((char *) self) + 0x60, gm_GameTime, 0);
 		if (n > 0)
 			((HE_ACTION_RECORD*) self)->f_c8.u8 += n;
 		total = total + ((HE_ACTION_RECORD*) self)->f_c4.f32;
@@ -118,10 +118,10 @@ skip_map:
 					he_MessageBoxQuickjump(*(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) self)->house]) + 4),
 						-1, buf, 0, 0x5f1, ((BUILDING_RECORD*) node)->entity_id.s32, -1, 0, "_NACHRICHTEN_HS_07");
 					for (i = 0; i < 768; i++) {
-						if (*(char**) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]) + 0x17c) == self)
+						if (*(char**) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]) + 0x17c) == ((char *) self))
 							he_AssignActionSlot(node, 0, *(unsigned short*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i])), 0);
 					}
-					he_FreeAction(self);
+					he_FreeAction((char *) self);
 					return;
 				}
 				n = ((OBJECT_PROTOTYPE *)entry)->value_036;
@@ -132,9 +132,9 @@ skip_map:
 				((HE_ACTION_RECORD*) self)->f_b0 += *(int *)&((OBJECT_PROTOTYPE *)entry)->value_022;
 				((HE_ACTION_RECORD*) self)->f_b4.f32 = ((HE_ACTION_RECORD*) self)->f_b0;
 			}
-			*(pos14_7f4c00*) (self + 0x60) = *(pos14_7f4c00*) (self + 0x52);
-			gm_AddTime(self + 0x52, 0, 0, 5);
-		} while (gm_CompareGameTime(self + 0x52, gm_GameTime) < 0);
+			*(pos14_7f4c00*) (((char *) self) + 0x60) = *(pos14_7f4c00*) (((char *) self) + 0x52);
+			gm_AddTime(((char *) self) + 0x52, 0, 0, 5);
+		} while (gm_CompareGameTime(((char *) self) + 0x52, gm_GameTime) < 0);
 		return;
 	case 2:
 		if (((HE_ACTION_RECORD*) self)->f_14 > 0 || ((HE_ACTION_RECORD*) self)->f_18 > 0) {
@@ -147,18 +147,18 @@ skip_map:
 			return;
 		}
 		for (i = 0; i < 768; i++) {
-			if (*(char**) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]) + 0x17c) == self)
+			if (*(char**) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]) + 0x17c) == ((char *) self))
 				he_AssignActionSlot(node, 0, *(unsigned short*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i])), 0);
 		}
-		he_FreeAction(self);
+		he_FreeAction((char *) self);
 		return;
 	case -2:
 	case -1:
 		for (i = 0; i < 768; i++) {
-			if (*(char**) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]) + 0x17c) == self)
+			if (*(char**) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]) + 0x17c) == ((char *) self))
 				he_AssignActionSlot(0, 0, *(unsigned short*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[i])), 0);
 		}
-		he_FreeAction(self);
+		he_FreeAction((char *) self);
 		return;
 	}
 }

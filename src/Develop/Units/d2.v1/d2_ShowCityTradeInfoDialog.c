@@ -30,8 +30,8 @@ void d2_ShowCityTradeInfoDialog(char* building)
 	char name[260];
 	int win;
 	OBJECT_INSTANCE* win2;
-	unsigned short* it;
-	char* slot;
+	OBJECT_INSTANCE* it;
+	OBJECT_INSTANCE* slot;
 	int p;
 	int k;
 	int idx;
@@ -102,7 +102,7 @@ void d2_ShowCityTradeInfoDialog(char* building)
 				n = 0;
 				d2_SetForm(idx, 4);
 				io_AppendText((char*) 0x1a13);
-				it = (unsigned short*) gm_QueryEntities(win2->children, 1, 5);
+				it = gm_QueryEntities(win2->children, 1, 5);
 				while (it != 0) {
 					p = (int) gm_FindSlotById(*(int*) (building + 0x65), it->type.u16);
 					if (p != 0 && *(int*) (p + 4) != 0) {

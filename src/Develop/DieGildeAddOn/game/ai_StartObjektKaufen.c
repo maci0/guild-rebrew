@@ -12,7 +12,7 @@ float gm_GetSeasonPrice(int id, unsigned char k);
 /* ADDRESS: GOLDDE 0x0048ac00 */
 int ai_StartObjektKaufen(int a1, int a2, int k, char* it, char* out)
 {
-	char* g;
+	OBJECT_INSTANCE* g;
 	char* s;
 	int n;
 

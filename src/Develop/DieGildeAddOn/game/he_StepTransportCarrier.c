@@ -71,8 +71,8 @@ void he_StepTransportCarrier(char* e)
 	if (r == 0) {
 		return;
 	}
-	he_ApplyTransportSpeedModifiers(e, (char *) r);
-	if (e[0xd0] == 0) {
+	he_ApplyTransportSpeedModifiers((char *) e, (char *) r);
+	if (e->f_d0.c[0] == 0) {
 		cm_SendCancelCharacterActions(r->entity_id.s32);
 		if (!gm_IsWarehouse(b)) {
 			cm_SendCreateAction0x38(r->entity_id.s32, 1);
@@ -81,7 +81,7 @@ void he_StepTransportCarrier(char* e)
 		if (!gm_IsWarehouse(b)) {
 			((HE_ACTION_RECORD*) e)->f_ec = cm_RequestMoveObjekt(s44->entity_id.s32, ((BUILDING_RECORD*) b)->entity_id.s32, r->entity_id.s32);
 		}
-		e[0xd0] = 1;
+		e->f_d0.c[0] = 1;
 	} else if (ch_IsEntityNearBuildingDoor((char *) r, (char *) c)) {
 		((HE_ACTION_RECORD*) e)->f_ec = cm_RequestMoveObjekt(c->entity_id.s32, s44->entity_id.s32, r->entity_id.s32);
 		if (c->type.u8 == 0x47) {

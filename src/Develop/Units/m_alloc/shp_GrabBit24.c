@@ -32,7 +32,7 @@ unsigned int* shp_GrabBit24(int originX, int originY, unsigned int width,
     int stride;
     int total;
     int tbl[864];
-    unsigned int* buf;
+    SHP_SHAPE_HEADER* buf;
     unsigned int* out;
     unsigned int* rowhdr;
     unsigned int* run;
@@ -105,9 +105,9 @@ unsigned int* shp_GrabBit24(int originX, int originY, unsigned int width,
     buf[0] = 0x32;
     for (r = 0; r < (int) ((SHP_SHAPE_HEADER*) buf)->f_a.u16; r++) {
         runs = 0;
-        rowhdr = (unsigned int*) ((char*) buf + buf[0]);
-        buf[0] += 4;
-        run = (unsigned int*) ((char*) buf + buf[0]);
+        rowhdr = (unsigned int*) ((char*) buf + buf->f_0.u32);
+        buf->f_0.u32 += 4;
+        run = (unsigned int*) ((char*) buf + buf->f_0.u32);
         tbl[r] = (char*) rowhdr - (char*) buf;
         for (x = 0; x < (int) ((SHP_SHAPE_HEADER*) buf)->f_6.u16; x++) {
             run[0] = 0;

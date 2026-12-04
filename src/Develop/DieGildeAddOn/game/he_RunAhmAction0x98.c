@@ -36,7 +36,7 @@ void he_RunAhmAction0x98(char* e)
 		he_FreeAction(e);
 		return;
 	}
-	if ((e[0x78] & 4) != 0) {
+	if ((e->flags.c & 4) != 0) {
 		return;
 	}
 	if (o == 0 || ahm_CheckFlag(o) == 0 || ((HE_ACTION_RECORD*) e)->f_70 == -2 || ((HE_ACTION_RECORD*) e)->f_70 == -1) {
@@ -76,5 +76,5 @@ void he_RunAhmAction0x98(char* e)
 		break;
 	}
 	ahm_SendSetFloatValue(o, v);
-	cm_SendSetHE(0, e);
+	cm_SendSetHE(0, (char *) e);
 }

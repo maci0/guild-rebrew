@@ -3892,12 +3892,12 @@ void amt_calc_zuenfte(unsigned int kind)
 					strupr((char*) cand + 2);
 					sprintf(buf, GUILD_ASSET_FORMAT, GUILD_ASSET_ROOT, (char*) cand);
 					req[4] = 0xd;
-					*(int*) (req + 0x08) = *(int*) (gm_CityEntity + 4);
-					*(int*) (req + 0x0c) = -1;
-					*(int*) (req + 0x28) = GUILD_DATE_DWORD;
-					*(int*) (req + 0x2c) = (*(int*) &gm_GameTimeHour);
-					*(int*) (req + 0x30) = gm_GameTimeSliceDword;
-					*(unsigned short*) (req + 0x34) = gm_GameTimeTailWord;
+					req_record->f_8.s32 = *(int*) (gm_CityEntity + 4);
+					req_record->f_c = -1;
+					req_record->f_28 = GUILD_DATE_DWORD;
+					req_record->f_2c.s32 = (*(int*) &gm_GameTimeHour);
+					req_record->f_30 = gm_GameTimeSliceDword;
+					req_record->f_34.u16 = gm_GameTimeTailWord;
 					req[0x36] = 2;
 					*(int*) (req + 0x58) = *(int*) (gm_CityEntity + 4);
 					*(int*) (req + 0x5c) = row;
@@ -3929,7 +3929,7 @@ void amt_calc_zuenfte(unsigned int kind)
 				existing = 0;
 				if (info.office[1] != -1 &&
 				    (existing = gm_LookupEntityRecordById(info.office[1])) != 0) {
-					value = gm_CalcPersonWealth(*(unsigned short*) existing);
+					value = gm_CalcPersonWealth(((ENTITY_SLOT*) existing)->entity_index.u16);
 				}
 				else {
 					value = 0;

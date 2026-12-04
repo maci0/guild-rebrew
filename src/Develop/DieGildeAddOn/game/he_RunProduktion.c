@@ -51,7 +51,7 @@ void he_RunProduktion(char* e)
     BUILDING_RECORD* gebaeude;
     int anzahl;
     OBJECT_INSTANCE* lager;
-    char* haus;
+    ENTITY_SLOT* haus;
     char* haushalt;
     char* arbeiter;
     unsigned char* typ;
@@ -100,7 +100,7 @@ void he_RunProduktion(char* e)
                 bild[0] = 0;
                 haus = gm_FindBuildingOwner((int) gebaeude);
                 for (arbeiter = gm_EntitySlotTable; (int) arbeiter < (int) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[768]); arbeiter += sizeof(ENTITY_RECORD)) {
-                    if (*(char**) (arbeiter + 0x17c) == e) {
+                    if (*(char**) (arbeiter + 0x17c) == ((char *) e)) {
                         haushalt = arbeiter;
                     }
                 }
@@ -138,7 +138,7 @@ void he_RunProduktion(char* e)
                     *(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gebaeude->slot_index.u16] + 2) == 7) {
                     nachricht_typ = 0x5f1;
                     haus = gm_FindBuildingOwner((int) gebaeude);
-                    if (haus != 0 && (haus[0x1b4] & 1)) {
+                    if (haus != 0 && (haus->f_1b4.c & 1)) {
                         nachricht_typ = 0x60d;
                     }
                     if (bild[0]) {
@@ -173,7 +173,7 @@ warten:
         leistung = gm_GetBuildingTechEffect((unsigned char*) gebaeude, 1, 1) * 0.01 + 1.0;
         haus = gm_FindBuildingOwner((int) gebaeude);
         if (haus == 0) {
-            haus = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gebaeude->slot_index.u16];
+            haus = (ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[gebaeude->slot_index.u16];
         }
         leistung = leistung + ((haus[2] == 6 || haus[2] == 7)
             ? (float) (((ENTITY_SLOT*) haus)->slot_name.u8[1] * (1.0 / 1008.0)) : 0.0f);
@@ -183,7 +183,7 @@ warten:
         if (((HE_ACTION_RECORD*) e)->f_d0.u8[0] >= 60) {
             anzahl = 0;
             summe = 0.0f;
-            arbeiter_id = (int*) (e + 0x8c);
+            arbeiter_id = (int*) (((char *) e) + 0x8c);
             for (i = 8; i != 0; --i, ++arbeiter_id) {
                 if (*arbeiter_id != -1) {
                     if (gebaeude->f_41 != 2) {
@@ -212,19 +212,19 @@ warten:
                 }
             }
             if (anzahl != 0) {
-                *(float*) (e + 0xd4) = summe / anzahl;
+                *(float*) (((char *) e) + 0xd4) = summe / anzahl;
                 if (he_HasZigeunerAction0x9f((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gebaeude->slot_index.u16])) {
-                    *(float*) (e + 0xd4) *= 0.9f;
+                    *(float*) (((char *) e) + 0xd4) *= 0.9f;
                 }
             }
             gm_CountBuildingWorkers(e);
             ((HE_ACTION_RECORD*) e)->f_cc.f32 = (gm_CalcAvgEntityFavor(gebaeude->slot_index.u16, 8, (int*) (e + 0x8c)) - 0.5) * 0.25;
             e[0xd0] = 0;
         }
-        letzte_zeit = (pos14_7f4c00*) (e + 0x60);
+        letzte_zeit = (pos14_7f4c00*) (((char *) e) + 0x60);
         differenz = gm_CalcElapsedWorkMinutes(letzte_zeit, &gm_GameTime, 0);
         if (differenz > 0) {
-            e[0xd0] += differenz;
+            e->f_d0.c[0] += differenz;
         }
         if (gebaeude->f_5a.c[1] & 0x10) {
             leistung += 0.1f;
@@ -273,9 +273,9 @@ warten:
                     d3_FreeEventGfxSlot(((HE_ACTION_RECORD*) e)->f_88.ip);
                     ((HE_ACTION_RECORD*) e)->f_88.ip = 0;
                 }
-                *letzte_zeit = *(pos14_7f4c00*) (e + 0x52);
+                *letzte_zeit = *(pos14_7f4c00*) (((char *) e) + 0x52);
             }
-            naechste_zeit = (pos14_7f4c00*) (e + 0x52);
+            naechste_zeit = (pos14_7f4c00*) (((char *) e) + 0x52);
             if (gm_CompareGameTime(naechste_zeit, &gm_GameTime) >= 0) {
                 return;
             }
@@ -312,7 +312,7 @@ mangel:
              *(unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gebaeude->slot_index.u16] + 2) == 7)) {
             nachricht_typ = 0x5f1;
             haus = gm_FindBuildingOwner((int) gebaeude);
-            if (haus != 0 && (haus[0x1b4] & 1)) {
+            if (haus != 0 && (haus->f_1b4.c & 1)) {
                 nachricht_typ = 0x60d;
             }
             if (haushalt != 0) {
@@ -347,7 +347,7 @@ mangel:
             return;
         }
         for (arbeiter = gm_EntitySlotTable; (int) arbeiter < (int) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[768]); arbeiter += sizeof(ENTITY_RECORD)) {
-            if (*(char**) (arbeiter + 0x17c) == e) {
+            if (*(char**) (arbeiter + 0x17c) == ((char *) e)) {
                 he_AssignActionSlot((char *) gebaeude, 0, *(unsigned short*) arbeiter, 0);
             }
         }
@@ -363,7 +363,7 @@ mangel:
             cm_RequestUpdateBuildingSmoke(gebaeude->entity_id.s32);
         }
         for (arbeiter = gm_EntitySlotTable; (int) arbeiter < (int) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[768]); arbeiter += sizeof(ENTITY_RECORD)) {
-            if (*(char**) (arbeiter + 0x17c) == e) {
+            if (*(char**) (arbeiter + 0x17c) == ((char *) e)) {
                 he_AssignActionSlot(0, 0, *(unsigned short*) arbeiter, 0);
             }
         }

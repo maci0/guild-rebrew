@@ -36,7 +36,7 @@ int ai_StartBaumeister(OBJECT_INSTANCE* a1, char* e, int a3, Blk24* o1, Blk24* o
 	int n[3];
 	int val;
 	int r;
-	char* q;
+	BUILDING_RECORD* q;
 	char lvl;
 
 	fr[0] = 0;

@@ -65,9 +65,9 @@ void he_RunAhmUnlockRecipe(char* u)
 			}
 			return;
 		}
-		*(pos14_7f4c00*) (u + 0xbc) = gm_GameTime;
-		gm_AddTime((pos14_7f4c00*) (u + 0x52), 1, 0, 0);
+		*(pos14_7f4c00*) (((char *) u) + 0xbc) = gm_GameTime;
+		gm_AddTime((pos14_7f4c00*) (((char *) u) + 0x52), 1, 0, 0);
 		return;
 	}
-	he_FreeAction(u);
+	he_FreeAction((char *) u);
 }

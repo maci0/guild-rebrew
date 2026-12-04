@@ -15,7 +15,7 @@ void* gm_FindBuildingTreasury(unsigned char* e)
 	void* r;
 	int t;
 	unsigned char c;
-	char* o;
+	BUILDING_RECORD* o;
 
 	r = 0;
 	t = gm_GetBuildingTypeCategory(e[0]);

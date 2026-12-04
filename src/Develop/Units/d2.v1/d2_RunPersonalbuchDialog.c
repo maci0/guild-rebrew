@@ -133,6 +133,7 @@ void d2_RunPersonalbuchDialog(char* building, char* winCtx)
 	int hE;
 	Row gage;
 	char pkt[0xfc];
+	HE_MESSAGE_HEADER* pkt_record = (HE_MESSAGE_HEADER*) pkt;
 	Row rows[12];
 	char txtName[0x60];
 	char txtNum[0x80];

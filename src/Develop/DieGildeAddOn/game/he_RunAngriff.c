@@ -74,7 +74,7 @@ void he_RunAngriff(char* ent)
 		e2 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_ac.s32);
 		target = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
 		if (e2 != 0 && target != 0) {
-			ids = (int*) (ent + 0x8c);
+			ids = (int*) (((char *) ent) + 0x8c);
 			count = 8;
 			do {
 				j = *ids;
@@ -90,24 +90,24 @@ void he_RunAngriff(char* ent)
 				ids++;
 				count--;
 			} while (count != 0);
-			*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
+			*(pos14_7f4c00*) (((char *) ent) + 0x52) = gm_GameTime;
 
 
 			gm_AddTime(ent + 0x52, 0, 10, 0);
 			((HE_ACTION_RECORD*) ent)->f_70 = 1;
 			return;
 		}
-		he_FreeAction(ent);
+		he_FreeAction((char *) ent);
 		return;
 	case 1:
 		for (i = 0; i < 8; i++) {
-			j = *(int*) (ent + 0x8c + i * 4);
+			j = *(int*) (((char *) ent) + 0x8c + i * 4);
 			if (j != -1) {
 				target = gm_LookupEntityRecordById(j);
 				if (*(int*) (target + 0x184) != 0
 				    && *(int*) (*(int*) (target + 0x184) + 0x128)
 				    != 0) {
-					*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
+					*(pos14_7f4c00*) (((char *) ent) + 0x52) = gm_GameTime;
 
 
 					gm_AddTime(ent + 0x52, 0, 10, 0);
@@ -115,7 +115,7 @@ void he_RunAngriff(char* ent)
 				}
 			}
 		}
-		*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
+		*(pos14_7f4c00*) (((char *) ent) + 0x52) = gm_GameTime;
 
 
 		gm_AddTime(ent + 0x52, 0, 0, 1);
@@ -184,7 +184,7 @@ void he_RunAngriff(char* ent)
 			e2 = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) ent)->f_b0);
 			*(int*) (msg + 0x10c) = *(int*) (e2 + 1);
 			slot = 0;
-			e2 = ent + 0x8c;
+			e2 = ((char *) ent) + 0x8c;
 			i = 0;
 			do {
 				if (slot >= 6) {
@@ -230,7 +230,7 @@ void he_RunAngriff(char* ent)
 			fcn_00545e80(*(int*) (gm_EntityIdField
 			    + ((HE_ACTION_RECORD*) ent)->house * 0x21c),
 			    -1, text, 0, 0x5f0, *(int*) (e2 + 1), -1, 0, 0);
-			*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
+			*(pos14_7f4c00*) (((char *) ent) + 0x52) = gm_GameTime;
 
 
 			gm_AddTime(ent + 0x52, 0, 0, 1);
@@ -285,7 +285,7 @@ tail:
 			gm_AddTime(ent + 0x52, 0, 5, 0);
 			return;
 		}
-		*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
+		*(pos14_7f4c00*) (((char *) ent) + 0x52) = gm_GameTime;
 
 
 		gm_AddTime(ent + 0x52, 0, 0, 1);
@@ -298,7 +298,7 @@ tail:
 		if (e2 != 0) {
 			slot = (int) gm_SetupEntityQuery(e2);
 		}
-		ids = (int*) (ent + 0x8c);
+		ids = (int*) (((char *) ent) + 0x8c);
 		count = 8;
 		do {
 			j = *ids;
@@ -320,7 +320,7 @@ tail:
 			ids++;
 			count--;
 		} while (count != 0);
-		he_FreeAction(ent);
+		he_FreeAction((char *) ent);
 		return;
 	}
 	(void) prob;

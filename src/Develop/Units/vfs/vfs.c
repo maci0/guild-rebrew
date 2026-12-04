@@ -1,3 +1,4 @@
+#include "Develop/Units/vfs/vfs_stream_record.h"
 #ifndef REBREW_SERVER
 #define g_vfs_root vfs_RootDir
 #define g_vfs_item_pool vfs_ItemPool
@@ -1475,7 +1476,7 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 				stream = m_PoolAlloc(g_stream_pool, 0x140, 0x10);
 				((vfs_mode_bits*) (stream + 0x13c))->b2 = 1;
 				((vfs_mode_bits*) (stream + 0x13c))->b4 = 1;
-				*(char**) (stream + 0x100) = zip;
+				((VFS_STREAM_RECORD*) stream)->f_100.p = zip;
 				goto opened;
 			}
 			do {
@@ -1672,7 +1673,7 @@ allocate_member:
 						stream = m_PoolAlloc(vfs_StreamPool, 0x140, 0x10);
 						((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b2 = 1;
 						((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b4 = 1;
-						*(char**) (stream + 0x100) = zip;
+						((VFS_STREAM_RECORD*) stream)->f_100.p = zip;
 						goto opened;
 					}
 				} else {
@@ -2478,10 +2479,10 @@ long vfs_ftell(char* a)
 	REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1634, "vfs_ftell(): enter", 1);
 	r = -1;
 	if (a != 0) {
-		h = *(void**) (a + 0x100);
+		h = ((VFS_STREAM_RECORD*) a)->f_100.vp;
 		if (h != 0 || ((vfs_mode_bits*) (a + 0x13c))->b5) {
 			if (((vfs_mode_bits*) (a + 0x13c))->b5) {
-				r = *(long*) (a + 0x108);
+				r = ((VFS_STREAM_RECORD*) a)->f_108.l32;
 			} else if (((vfs_mode_bits*) (a + 0x13c))->read) {
 				if (((vfs_mode_bits*) (a + 0x13c))->b4) {
 					r = unztell(h);
@@ -2530,10 +2531,10 @@ long fcn_00430c50(char* a)
 
 	r = -1;
 	if (a != 0) {
-		h = *(void**) (a + 0x100);
+		h = ((VFS_STREAM_RECORD*) a)->f_100.vp;
 		if (h != 0 || ((VfsFlags*) (a + 0x13c))->mem) {
 			if (((VfsFlags*) (a + 0x13c))->mem) {
-				r = *(long*) (a + 0x108);
+				r = ((VFS_STREAM_RECORD*) a)->f_108.l32;
 			} else if (((VfsFlags*) (a + 0x13c))->plain) {
 				if (((VfsFlags*) (a + 0x13c))->zip) {
 					r = unztell(h);
@@ -2610,17 +2611,17 @@ void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 		} else if (mode18 != 0) {
 			goto inflate_setup;
 		}
-		*(char**) (stream + 0x100) = (char*) buf;
-		*(unsigned int*) (stream + 0x104) = size;
-		*(int*) (stream + 0x108) = 0;
+		((VFS_STREAM_RECORD*) stream)->f_100.p = (char*) buf;
+		((VFS_STREAM_RECORD*) stream)->f_104 = size;
+		((VFS_STREAM_RECORD*) stream)->f_108.s32 = 0;
 		goto finalize;
 	inflate_setup:
-		*(char**) (stream + 0x100) = (char*) buf + 10;
-		*(unsigned int*) (stream + 0x104) = size - 10;
-		*(int*) (stream + 0x10c) = 0;
-		*(int*) (stream + 0x110) = 0;
-		*(int*) (stream + 0x120) = 0;
-		*(int*) (stream + 0x124) = 0;
+		((VFS_STREAM_RECORD*) stream)->f_100.p = (char*) buf + 10;
+		((VFS_STREAM_RECORD*) stream)->f_104 = size - 10;
+		((VFS_STREAM_RECORD*) stream)->f_10c.s32 = 0;
+		((VFS_STREAM_RECORD*) stream)->f_110.s32 = 0;
+		((VFS_STREAM_RECORD*) stream)->f_120 = 0;
+		((VFS_STREAM_RECORD*) stream)->f_124 = 0;
 		if (inflateInit2_((void*) (stream + 0x100), -0xf, (char*) &g_zlib_version, 0x38) == 0) {
 			goto finalize;
 		}
@@ -2640,21 +2641,21 @@ void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 		buf[4] = 0;
 		buf[3] = 0;
 		buf[9] = 0xb;
-		*(char**) (stream + 0x100) = 0;
-		*(unsigned int*) (stream + 0x104) = 0;
+		((VFS_STREAM_RECORD*) stream)->f_100.p = 0;
+		((VFS_STREAM_RECORD*) stream)->f_104 = 0;
 		*(char**) (stream + 0x10c) = (char*) buf + 10;
-		*(unsigned int*) (stream + 0x110) = size - 10;
-		*(int*) (stream + 0x120) = 0;
-		*(int*) (stream + 0x124) = 0;
-		*(int*) (stream + 0x138) = crc32(0, 0, 0);
+		((VFS_STREAM_RECORD*) stream)->f_110.u32 = size - 10;
+		((VFS_STREAM_RECORD*) stream)->f_120 = 0;
+		((VFS_STREAM_RECORD*) stream)->f_124 = 0;
+		((VFS_STREAM_RECORD*) stream)->f_138 = crc32(0, 0, 0);
 		if (deflateInit2_((void*) (stream + 0x100), -1, 8, -0xf, 8, 0, (char*) &g_zlib_version, 0x38) != 0) {
 			goto cleanup;
 		}
-		*(int*) (stream + 0x114) = 0xa;
+		((VFS_STREAM_RECORD*) stream)->f_114 = 0xa;
 	} else {
 		*(char**) (stream + 0x10c) = (char*) buf;
-		*(unsigned int*) (stream + 0x110) = size;
-		*(int*) (stream + 0x114) = 0;
+		((VFS_STREAM_RECORD*) stream)->f_110.u32 = size;
+		((VFS_STREAM_RECORD*) stream)->f_114 = 0;
 	}
 finalize:
 	if (stream != 0) {
@@ -2746,17 +2747,17 @@ void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 		} else if (mode18 != 0) {
 			goto inflate_setup;
 		}
-		*(unsigned char**) (stream + 0x100) = buf;
-		*(unsigned int*) (stream + 0x104) = size;
-		*(int*) (stream + 0x108) = 0;
+		((VFS_STREAM_RECORD*) stream)->f_100.up = buf;
+		((VFS_STREAM_RECORD*) stream)->f_104 = size;
+		((VFS_STREAM_RECORD*) stream)->f_108.s32 = 0;
 		goto finalize;
 	inflate_setup:
-		*(unsigned char**) (stream + 0x100) = buf + 10;
-		*(unsigned int*) (stream + 0x104) = size - 10;
-		*(int*) (stream + 0x10c) = 0;
-		*(int*) (stream + 0x110) = 0;
-		*(int*) (stream + 0x120) = 0;
-		*(int*) (stream + 0x124) = 0;
+		((VFS_STREAM_RECORD*) stream)->f_100.up = buf + 10;
+		((VFS_STREAM_RECORD*) stream)->f_104 = size - 10;
+		((VFS_STREAM_RECORD*) stream)->f_10c.s32 = 0;
+		((VFS_STREAM_RECORD*) stream)->f_110.s32 = 0;
+		((VFS_STREAM_RECORD*) stream)->f_120 = 0;
+		((VFS_STREAM_RECORD*) stream)->f_124 = 0;
 		if (inflateInit2_((void*) (stream + 0x100), -0xf, "1.1.3", 0x38) == 0) {
 			goto finalize;
 		}
@@ -2776,21 +2777,21 @@ void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 		buf[4] = 0;
 		buf[3] = 0;
 		buf[9] = 0xb;
-		*(unsigned char**) (stream + 0x100) = 0;
-		*(unsigned int*) (stream + 0x104) = 0;
-		*(unsigned char**) (stream + 0x10c) = buf + 10;
-		*(unsigned int*) (stream + 0x110) = size - 10;
-		*(int*) (stream + 0x120) = 0;
-		*(int*) (stream + 0x124) = 0;
-		*(int*) (stream + 0x138) = crc32(0, 0, 0);
+		((VFS_STREAM_RECORD*) stream)->f_100.up = 0;
+		((VFS_STREAM_RECORD*) stream)->f_104 = 0;
+		((VFS_STREAM_RECORD*) stream)->f_10c.up = buf + 10;
+		((VFS_STREAM_RECORD*) stream)->f_110.u32 = size - 10;
+		((VFS_STREAM_RECORD*) stream)->f_120 = 0;
+		((VFS_STREAM_RECORD*) stream)->f_124 = 0;
+		((VFS_STREAM_RECORD*) stream)->f_138 = crc32(0, 0, 0);
 		if (deflateInit2_((void*) (stream + 0x100), -1, 8, -0xf, 8, 0, "1.1.3", 0x38) != 0) {
 			goto cleanup;
 		}
-		*(int*) (stream + 0x114) = 0xa;
+		((VFS_STREAM_RECORD*) stream)->f_114 = 0xa;
 	} else {
-		*(unsigned char**) (stream + 0x10c) = buf;
-		*(unsigned int*) (stream + 0x110) = size;
-		*(int*) (stream + 0x114) = 0;
+		((VFS_STREAM_RECORD*) stream)->f_10c.up = buf;
+		((VFS_STREAM_RECORD*) stream)->f_110.u32 = size;
+		((VFS_STREAM_RECORD*) stream)->f_114 = 0;
 	}
 finalize:
 	vfs_OpenStreamCount = vfs_OpenStreamCount + 1;

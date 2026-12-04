@@ -33,6 +33,7 @@ void cut_ExecuteProzessPunishment(ENTITY_SLOT* entity, int action)
 	char level;
 	int n;
 	char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	char b9[0x144];
 	int id;
 	char* p;

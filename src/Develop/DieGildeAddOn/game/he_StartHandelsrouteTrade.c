@@ -41,8 +41,8 @@ void he_StartHandelsrouteTrade(char* c)
 			x = he_fn_Handlung();
 		} while (x != 0);
 	}
-	p44 = c + 0x44;
-	p52 = c + 0x52;
+	p44 = ((char *) c) + 0x44;
+	p52 = ((char *) c) + 0x52;
 	memcpy(p52, p44, 0xe);
 	memcpy(c + 0x60, p44, 0xe);
 	((HE_ACTION_RECORD*) c)->f_e8 = -1;
@@ -68,7 +68,7 @@ void he_StartHandelsrouteTrade(char* c)
 			((HE_ACTION_RECORD*) c)->f_ec = cm_SendCopyEntityData(buf);
 		}
 	} else {
-		he_FreeAction(c);
+		he_FreeAction((char *) c);
 	}
 	c[0xf0] = 0;
 	if (gm_LookupEntityRecordById(((HE_ACTION_RECORD*) c)->f_b4.s32)) {

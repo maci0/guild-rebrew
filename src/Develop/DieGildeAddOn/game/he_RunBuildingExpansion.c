@@ -48,7 +48,7 @@ void he_RunBuildingExpansion(char* u)
 		((HE_ACTION_RECORD*) u)->f_70 += 1;
 		return;
 	case 1:
-		if (gm_CompareGameTime((pos14_7f4c00*) (u + 0x52), &gm_GameTime) >= 0) {
+		if (gm_CompareGameTime((pos14_7f4c00*) (((char *) u) + 0x52), &gm_GameTime) >= 0) {
 			return;
 		}
 		gm_ResolveEntityById(0, (void**) (&h), 0, ((HE_ACTION_RECORD*) u)->f_ac.s32);
@@ -106,12 +106,12 @@ void he_RunBuildingExpansion(char* u)
 		} else {
 			he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id, -1, text, 0, msg, ((BUILDING_RECORD*) p)->entity_id.s32, -1, 0, 0);
 		}
-		he_FreeAction(u);
+		he_FreeAction((char *) u);
 		break;
 	case -2:
 	case -1:
 	kill:
-		he_FreeAction(u);
+		he_FreeAction((char *) u);
 		break;
 	}
 }

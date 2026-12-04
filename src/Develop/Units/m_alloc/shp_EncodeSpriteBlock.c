@@ -31,7 +31,7 @@ char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsig
 	unsigned short maxy;
 	unsigned int color;
 	int offs[865];
-	char* b;
+	SHP_SHAPE_HEADER* b;
 	char* block;
 	char* g;
 	char* p;
@@ -51,7 +51,7 @@ char* shp_EncodeSpriteBlock(int a1, int a2, int width, int height, int a5, unsig
 	maxx = 0;
 	maxy = 0;
 	runs = 0;
-	b = (char*) m_alloc((width * 8 + 4) * height + 0x32, str_shp_t_GrabBit8_ShapeHeader);
+	b = (SHP_SHAPE_HEADER*) m_alloc((width * 8 + 4) * height + 0x32, str_shp_t_GrabBit8_ShapeHeader);
 	g = (char*) a5;
 	p = (char*) (a5 + (a1 + a2 * SHP_PITCH(a7)) * 2);
 	for (i = 0; i < height; i++) {

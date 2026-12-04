@@ -52,6 +52,7 @@ void d2_ChooseNewLoan(char* p)
 {
 	struct line list[3];
 	char ev[0xf8];
+	HE_MESSAGE_HEADER* ev_record = (HE_MESSAGE_HEADER*) ev;
 	struct want src[3];
 	int i;
 	int h;

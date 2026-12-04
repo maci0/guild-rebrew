@@ -39,7 +39,7 @@ void he_HandleAction0x2e(char* u)
 		if (((HE_ACTION_RECORD*) u)->f_70 != 0) {
 			return;
 		}
-		if (u[0x78] & 2) {
+		if (u->flags.c & 2) {
 			io_FormatTextBuffer(text, 0x175d, a->entity_index.u16);
 			he_PostEntityMessage(b->entity_id.s32, -1, text, 0, 0x5fa, 0);
 		}
@@ -47,6 +47,6 @@ void he_HandleAction0x2e(char* u)
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
 		((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
 	} else {
-		he_FreeAction(u);
+		he_FreeAction((char *) u);
 	}
 }

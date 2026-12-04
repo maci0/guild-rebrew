@@ -34,6 +34,7 @@ void ai_StartGrabpflege(char* obj)
 	char* r;
 	int mode;
 	char s[0xf8];
+	HE_MESSAGE_HEADER* s_record = (HE_MESSAGE_HEADER*) s;
 
 	mode = gm_GameTime.b;
 	if ((short) mode != 7 && (short) mode != 0xc && (short) mode != 0x12) {

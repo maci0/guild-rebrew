@@ -30,8 +30,8 @@ void he_RunLagerErweitern(char* action)
 	char buf[1024];
 	int v5[2];
 	BUILDING_RECORD* ent;
-	char* info;
-	int cat;
+	ENTITY_SLOT* info;
+	OBJECT_INSTANCE* cat;
 	int msg;
 	int px;
 	int entityId;
@@ -42,11 +42,11 @@ void he_RunLagerErweitern(char* action)
 		((HE_ACTION_RECORD*) action)->f_70 = ((HE_ACTION_RECORD*) action)->f_70 + 1;
 		return;
 	case 1:
-		q = action + 0x52;
+		q = ((char *) action) + 0x52;
 		break;
 	case 0xfffffffe:
 	case 0xffffffff:
-		he_FreeAction(action);
+		he_FreeAction((char *) action);
 		return;
 	default:
 		return;
@@ -54,14 +54,14 @@ void he_RunLagerErweitern(char* action)
 	if (gm_CompareGameTime(q, (char*) &gm_GameTime) >= 0)
 		return;
 	v5[1] = 1;
-	gm_ResolveEntityById(0, (void**) v5, 0, *(unsigned int*) (action + 0xac));
+	gm_ResolveEntityById(0, (void**) v5, 0, *(unsigned int*) (((char *) action) + 0xac));
 	if (v5[0]) {
 		cm_BeginPacketFieldDelta((char*) v5[0], *(int*) ((char*) v5[0] + 2));
 		cm_AppendPacketFieldValue(4, 1, (v5[0] - (int) cm_PacketDeltaBase) + 0xe, &v5[1]);
 		cm_RequestChangeAttribute();
 		if (--((HE_ACTION_RECORD*) action)->f_b0 <= 0) {
 		msg = 0x606;
-		ent = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
+		ent = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (((char *) action) + 0x10));
 		if (ent) {
 			info = (char*) gm_FindBuildingOwner((int) ent);
 			if (info != 0 && (((ENTITY_SLOT*) info)->f_1b4.u8 & 1))
@@ -88,5 +88,5 @@ void he_RunLagerErweitern(char* action)
 	else {
 		ReportClientMessage("he_RunLagerErweitern():Wrong LagerID...");
 	}
-	he_FreeAction(action);
+	he_FreeAction((char *) action);
 }

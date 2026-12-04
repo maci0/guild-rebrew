@@ -107,7 +107,7 @@ void he_RunHandelsrouteTrade(char* a)
 	gm_ResolveEntityById((void**) &pktB, 0, 0, ((HE_ACTION_RECORD*) a)->f_b0);
 	gm_ResolveEntityById(0, 0, (void**) &itm, ((HE_ACTION_RECORD*) a)->f_b4.s32);
 	if (pktA == 0 || pktB == 0) {
-		he_FreeAction(a);
+		he_FreeAction((char *) a);
 		return;
 	}
 	ent = he_StartHandlungSearch(2, 0, 0xf, 2, ((HE_ACTION_RECORD*) a)->house);
@@ -117,14 +117,14 @@ void he_RunHandelsrouteTrade(char* a)
 				he_FreeAction(a);
 				return;
 			}
-			gm_AddTime(a + 0x52, 0, 5, 0);
+			gm_AddTime(((char *) a) + 0x52, 0, 5, 0);
 			return;
 		}
 		ent = he_fn_Handlung();
 	}
-	if (a[0xf1] == 0 && gm_CanTradeWithObject((char *) pktB, pktA) == 0) {
+	if (a->f_f1 == 0 && gm_CanTradeWithObject((char *) pktB, pktA) == 0) {
 		gm_CanTradeWithObject((char *) pktB, pktA);
-		he_FreeAction(a);
+		he_FreeAction((char *) a);
 		return;
 	}
 	q = (OBJECT_INSTANCE*) gm_QueryEntities(((OBJECT_INSTANCE*) pktA)->children, 1, 0, 0x1dd);
@@ -134,7 +134,7 @@ void he_RunHandelsrouteTrade(char* a)
 	}
 	found = 0;
 	i = 0;
-	ps = (unsigned short*) (a + 0xd6);
+	ps = (unsigned short*) (((char *) a) + 0xd6);
 	while (i < n) {
 		if (ps[-3] != 0 || ps[0] != 0) {
 			found = 1;
@@ -171,12 +171,12 @@ void he_RunHandelsrouteTrade(char* a)
 			gm_AddTime(a + 0x52, 0, 5, 0);
 			return;
 		}
-		he_FreeAction(a);
+		he_FreeAction((char *) a);
 		return;
 	}
 	found = 0;
 	i = 0;
-	ps = (unsigned short*) (a + 0xd0);
+	ps = (unsigned short*) (((char *) a) + 0xd0);
 	while (i < n) {
 		if (ps[0] != 0) {
 			found = 1;
@@ -191,8 +191,8 @@ void he_RunHandelsrouteTrade(char* a)
 		if (n <= 0) {
 			goto done;
 		}
-		pi = (int*) (a + 0xb8);
-		ps = (unsigned short*) (a + 0xd0);
+		pi = (int*) (((char *) a) + 0xb8);
+		ps = (unsigned short*) (((char *) a) + 0xd0);
 		cnt = n;
 		do {
 			if (ps[0] == 0 || pi[0] != pktB->entity_id.s32) {
@@ -252,8 +252,8 @@ i1next:
 	if (n <= 0) {
 		goto done;
 	}
-	pi = (int*) (a + 0xc4);
-	ps = (unsigned short*) (a + 0xd6);
+	pi = (int*) (((char *) a) + 0xc4);
+	ps = (unsigned short*) (((char *) a) + 0xd6);
 	cnt = n;
 	do {
 		if (ps[0] == 0 || pi[0] != pktB->entity_id.s32) {
@@ -308,7 +308,7 @@ i1next:
 			itm->f_1b8 = itm->f_1b8 - amt * m;
 		}
 i2next:
-		if (m != 0 || a[0xf0] == 0) {
+		if (m != 0 || a->f_f0.c == 0) {
 			ps[0] = 0;
 			pi[0] = -1;
 		} else {
@@ -319,20 +319,20 @@ i2advance:
 		pi++;
 	} while (--cnt != 0);
 done:
-	if (a[0xf0] != 0 && flag != 0) {
+	if (a->f_f0.c != 0 && flag != 0) {
 		if ((unsigned short) gm_GameTime.b >= 0x14) {
-			gm_AddTime(a + 0x52, 0, 5, 0);
-			a[0xf0] = 0;
+			gm_AddTime(((char *) a) + 0x52, 0, 5, 0);
+			a->f_f0.c = 0;
 			return;
 		}
-		gm_AddTime(a + 0x52, 0, 0x1e, 0);
-		a[0xf0] = (a[0xf0] - 1);
+		gm_AddTime(((char *) a) + 0x52, 0, 0x1e, 0);
+		a->f_f0.c = (a->f_f0.c - 1);
 		return;
 	}
 	((HE_ACTION_RECORD*) a)->f_b0 = -1;
 	i = 0;
-	pi = (int*) (a + 0xb8);
-	ps = (unsigned short*) (a + 0xd0);
+	pi = (int*) (((char *) a) + 0xb8);
+	ps = (unsigned short*) (((char *) a) + 0xd0);
 	while (i < n) {
 		if (ps[0] != 0) {
 			((HE_ACTION_RECORD*) a)->f_b0 = pi[0];
@@ -346,8 +346,8 @@ done:
 	}
 	if (((HE_ACTION_RECORD*) a)->f_b0 == -1) {
 		i = 0;
-		pi = (int*) (a + 0xc4);
-		ps = (unsigned short*) (a + 0xd6);
+		pi = (int*) (((char *) a) + 0xc4);
+		ps = (unsigned short*) (((char *) a) + 0xd6);
 		while (i < n) {
 			if (ps[0] != 0) {
 				((HE_ACTION_RECORD*) a)->f_b0 = pi[0];
@@ -365,8 +365,8 @@ done:
 			((HE_ACTION_RECORD*) a)->f_b0 = *(int*) (tmp + 1);
 		}
 	}
-	if (a[0xf1] != 0) {
-		gm_AddTime(a + 0x52, 1, 0x1e, 0);
+	if (a->f_f1 != 0) {
+		gm_AddTime(((char *) a) + 0x52, 1, 0x1e, 0);
 		return;
 	}
 	memset(&msg, 0, sizeof(msg));
@@ -380,7 +380,7 @@ done:
 	msg.f60 = ((HE_ACTION_RECORD*) a)->f_b0;
 	msg.fa0 = ((HE_ACTION_RECORD*) a)->serial;
 	if (msg.f5c == msg.f60) {
-		gm_AddTime(a + 0x52, 0, 5, 0);
+		gm_AddTime(((char *) a) + 0x52, 0, 5, 0);
 		return;
 	}
 	((HE_ACTION_RECORD*) a)->f_ec = cm_SendCopyEntityData((char*) &msg);

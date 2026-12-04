@@ -125,12 +125,12 @@ int d2_RunSpionageDialog(char* rec)
 					((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
 					((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = -1;
 					pkt[0x36] = 2;
-					*(int*) (pkt + 0x70) = *(int*) (rec + 4);
+					((HE_MESSAGE_18*) pkt)->f_70 = *(int*) (rec + 4);
 					ea = *(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].ptr_170;
-					*(int*) (pkt + 0x58) = ea != 0 ? *(int*) (ea + 1) : -1;
-					*(int*) (pkt + 0x90) = n;
+					((HE_MESSAGE_18*) pkt)->f_58 = ea != 0 ? *(int*) (ea + 1) : -1;
+					((HE_MESSAGE_18*) pkt)->f_90 = n;
 					cm_SendLogAction("spionage");
-					*(int*) (pkt + 0x94) = d2_GetControlValue(row2);
+					((HE_MESSAGE_18*) pkt)->f_94 = d2_GetControlValue(row2);
 					cm_SendCopyEntityData(pkt);
 					cm_SendTraceEnd("spionage");
 					io_FormatTextBuffer(buf, 0x42bf, *(unsigned short*) rec);

@@ -86,17 +86,17 @@ void he_AllocTransport(char* action)
 
 	first = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b0);
 	if (first == 0) {
-		he_FreeAction(action);
+		he_FreeAction((char *) action);
 		return;
 	}
 	gm_ResolveEntityById(0, (void**) &query, 0, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 	if (query == 0) {
-		he_FreeAction(action);
+		he_FreeAction((char *) action);
 		return;
 	}
 	second = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b4.s32);
 	if (second == 0) {
-		he_FreeAction(action);
+		he_FreeAction((char *) action);
 		return;
 	}
 
@@ -166,7 +166,7 @@ void he_AllocTransport(char* action)
 		((HE_ACTION_RECORD*) action)->f_c8.s32 = 4;
 		if (first == second) {
 			ReportClientMessage("he_AllocTransport(): Start and goal are the same!");
-			he_FreeAction(action);
+			he_FreeAction((char *) action);
 			return;
 		}
 	}
@@ -193,7 +193,7 @@ void he_AllocTransport(char* action)
 			f = (float) ((double) v * 0.01 + 1.0) *
 			    *(float*) (node + 0x1a0);
 			*(float*) (node + 0x1a0) = f;
-			*(float*) (action + 0xc0) = f;
+			*(float*) (((char *) action) + 0xc0) = f;
 		}
 		query->f_13.u8 = query->f_13.u8 | 0x40;
 		if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) != 0) {
@@ -228,5 +228,5 @@ void he_AllocTransport(char* action)
 		((HE_ACTION_RECORD*) action)->f_ec = -1;
 		return;
 	}
-	he_FreeAction(action);
+	he_FreeAction((char *) action);
 }

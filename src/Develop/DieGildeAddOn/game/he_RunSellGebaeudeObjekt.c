@@ -51,7 +51,7 @@ void he_RunSellGebaeudeObjekt(char* o)
 	case 0:
 		e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) o)->f_ac.s32);
 		if (e != 0) {
-			cm_SendSellObjekt(e->entity_id.s32, -1, *(unsigned short*) (o + 0xb0), 1, (*(char*)&gm_ActiveTownIndex), 0);
+			cm_SendSellObjekt(e->entity_id.s32, -1, *(unsigned short*) (((char *) o) + 0xb0), 1, (*(char*)&gm_ActiveTownIndex), 0);
 			cm_RequestChangeBits(e->entity_id.s32, 0x5a, 2, 0, 0x80);
 		}
 		(((HE_ACTION_RECORD*) o)->f_70)++;
@@ -59,10 +59,10 @@ void he_RunSellGebaeudeObjekt(char* o)
 	case 1:
 		e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) o)->f_ac.s32);
 		if (e != 0) {
-			p = gm_QueryEntities(e->f_5d.s32, 1, 0, *(unsigned short*) (o + 0xb0));
+			p = gm_QueryEntities(e->f_5d.s32, 1, 0, *(unsigned short*) (((char *) o) + 0xb0));
 			if (p != 0) {
 				race = (unsigned char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[e->type.u8];
-				io_FormatTextBuffer(buf, 0x1c2b, e, *(unsigned short*) (o + 0xb0) * 2 + 0x9a8);
+				io_FormatTextBuffer(buf, 0x1c2b, e, *(unsigned short*) (((char *) o) + 0xb0) * 2 + 0x9a8);
 				if ((((BUILDING_PROTOTYPE*)race)->category) != 6) {
 					q = gm_FindBuildingOwner((unsigned char *) e);
 					if (q != 0 && q[2] == 1 && (q[0x1b4] & 1)) {
@@ -83,7 +83,7 @@ void he_RunSellGebaeudeObjekt(char* o)
 				cm_RequestSysMessage(4, &m);
 			}
 		}
-		he_FreeAction(o);
+		he_FreeAction((char *) o);
 		break;
 	case -2:
 	case -1:
@@ -91,7 +91,7 @@ void he_RunSellGebaeudeObjekt(char* o)
 		if (e != 0) {
 			cm_RequestChangeBits(e->entity_id.s32, 0x5a, 2, 0, 0x80);
 		}
-		he_FreeAction(o);
+		he_FreeAction((char *) o);
 		break;
 	}
 }

@@ -13,7 +13,7 @@ void d3_BuildAnimSplineTangents(int *state)
         return;
     if ((((D3_OBJECT_ANIMATION*) state)->f_2d & 4) == 0)
         return;
-    if (*state <= 2) {
+    if (state->f_0 <= 2) {
         i = 0;
         if (*state > 0) {
             for (; i < *state; i++) {
@@ -24,18 +24,18 @@ void d3_BuildAnimSplineTangents(int *state)
                                  (int *)(i * 0x58 + (char *)state[0x10] + 0x6c),
                                  (int *)(i * 0x58 + (char *)state[0x10] + 0x14));
                 }
-                *(int *)(i * 0x58 + (char *)state[0x10] + 0x20) = 0;
-                *(int *)(i * 0x58 + (char *)state[0x10] + 0x24) = 0;
-                *(int *)(i * 0x58 + (char *)state[0x10] + 0x28) = 0;
-                *(int *)(i * 0x58 + (char *)state[0x10] + 0x30) = 0;
-                *(int *)(i * 0x58 + (char *)state[0x10] + 0x34) = 0;
-                *(int *)(i * 0x58 + (char *)state[0x10] + 0x38) = 0;
-                *(int *)(i * 0x58 + (char *)state[0x10] + 0x40) = 0;
-                *(int *)(i * 0x58 + (char *)state[0x10] + 0x44) = 0;
-                *(int *)(i * 0x58 + (char *)state[0x10] + 0x48) = 0;
-                *(int *)(i * 0x58 + (char *)state[0x10] + 0x4c) = 0;
-                *(int *)(i * 0x58 + (char *)state[0x10] + 0x50) = 0;
-                *(int *)(i * 0x58 + (char *)state[0x10] + 0x54) = 0;
+                *(int *)(i * 0x58 + (char *)state->f_40.s32 + 0x20) = 0;
+                *(int *)(i * 0x58 + (char *)state->f_40.s32 + 0x24) = 0;
+                *(int *)(i * 0x58 + (char *)state->f_40.s32 + 0x28) = 0;
+                *(int *)(i * 0x58 + (char *)state->f_40.s32 + 0x30) = 0;
+                *(int *)(i * 0x58 + (char *)state->f_40.s32 + 0x34) = 0;
+                *(int *)(i * 0x58 + (char *)state->f_40.s32 + 0x38) = 0;
+                *(int *)(i * 0x58 + (char *)state->f_40.s32 + 0x40) = 0;
+                *(int *)(i * 0x58 + (char *)state->f_40.s32 + 0x44) = 0;
+                *(int *)(i * 0x58 + (char *)state->f_40.s32 + 0x48) = 0;
+                *(int *)(i * 0x58 + (char *)state->f_40.s32 + 0x4c) = 0;
+                *(int *)(i * 0x58 + (char *)state->f_40.s32 + 0x50) = 0;
+                *(int *)(i * 0x58 + (char *)state->f_40.s32 + 0x54) = 0;
             }
         }
     } else {
@@ -66,28 +66,28 @@ void d3_BuildAnimSplineTangents(int *state)
                     }
                 }
                 d3_ComputeSplineTangents(
-                    (int *)((char *)state[0x10] + j * 0x58 - 0x58),
-                    (int *)((char *)state[0x10] + j * 0x58),
-                    (int *)((char *)state[0x10] + (j + 1) * 0x58));
+                    (int *)((char *)state->f_40.s32 + j * 0x58 - 0x58),
+                    (int *)((char *)state->f_40.s32 + j * 0x58),
+                    (int *)((char *)state->f_40.s32 + (j + 1) * 0x58));
             } else {
                 if ((((D3_OBJECT_ANIMATION*) state)->f_2d & 0x10) == 0 && (((D3_OBJECT_ANIMATION*) state)->f_2d & 1) == 0) {
                     d3_ComputeSplineTangents(
-                        (int *)((char *)state[0x10] + j * 0x58 - 0x58),
-                        (int *)((char *)state[0x10] + j * 0x58),
-                        (int *)state[0x10]);
+                        (int *)((char *)state->f_40.s32 + j * 0x58 - 0x58),
+                        (int *)((char *)state->f_40.s32 + j * 0x58),
+                        (int *)state->f_40.s32);
                 } else {
-                    *(int *)((char *)state[0x10] + j * 0x58 + 0x20) = 0;
-                    *(int *)((char *)state[0x10] + j * 0x58 + 0x24) = 0;
-                    *(int *)((char *)state[0x10] + j * 0x58 + 0x28) = 0;
-                    *(int *)((char *)state[0x10] + j * 0x58 + 0x30) = 0;
-                    *(int *)((char *)state[0x10] + j * 0x58 + 0x34) = 0;
-                    *(int *)((char *)state[0x10] + j * 0x58 + 0x38) = 0;
-                    *(int *)((char *)state[0x10] + j * 0x58 + 0x40) = 0;
-                    *(int *)((char *)state[0x10] + j * 0x58 + 0x44) = 0;
-                    *(int *)((char *)state[0x10] + j * 0x58 + 0x48) = 0;
-                    *(int *)((char *)state[0x10] + j * 0x58 + 0x4c) = 0;
-                    *(int *)((char *)state[0x10] + j * 0x58 + 0x50) = 0;
-                    *(int *)((char *)state[0x10] + j * 0x58 + 0x54) = 0;
+                    *(int *)((char *)state->f_40.s32 + j * 0x58 + 0x20) = 0;
+                    *(int *)((char *)state->f_40.s32 + j * 0x58 + 0x24) = 0;
+                    *(int *)((char *)state->f_40.s32 + j * 0x58 + 0x28) = 0;
+                    *(int *)((char *)state->f_40.s32 + j * 0x58 + 0x30) = 0;
+                    *(int *)((char *)state->f_40.s32 + j * 0x58 + 0x34) = 0;
+                    *(int *)((char *)state->f_40.s32 + j * 0x58 + 0x38) = 0;
+                    *(int *)((char *)state->f_40.s32 + j * 0x58 + 0x40) = 0;
+                    *(int *)((char *)state->f_40.s32 + j * 0x58 + 0x44) = 0;
+                    *(int *)((char *)state->f_40.s32 + j * 0x58 + 0x48) = 0;
+                    *(int *)((char *)state->f_40.s32 + j * 0x58 + 0x4c) = 0;
+                    *(int *)((char *)state->f_40.s32 + j * 0x58 + 0x50) = 0;
+                    *(int *)((char *)state->f_40.s32 + j * 0x58 + 0x54) = 0;
                 }
             }
         }

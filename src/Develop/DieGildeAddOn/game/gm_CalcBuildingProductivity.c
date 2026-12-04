@@ -20,7 +20,7 @@ float gm_CalcBuildingProductivity(unsigned char* buildingData, int countArg, int
 	int count;
 	int i;
 	char* typePrototype;
-	char* e;
+	ENTITY_SLOT* e;
 	char* ent;
 	int* arr;
 
@@ -32,9 +32,9 @@ float gm_CalcBuildingProductivity(unsigned char* buildingData, int countArg, int
 	bonus = 0.0f;
 	typePrototype = (char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(int) *buildingData];
 	a = gm_GetBuildingTechEffect(buildingData, 1, 1) * 0.01 + 1.0;
-	e = gm_FindBuildingOwner((int) buildingData);
+	e = (ENTITY_SLOT*) gm_FindBuildingOwner((int) buildingData);
 	if (e == 0) {
-		e = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(int) *(unsigned short*) (buildingData + 0x27)];
+		e = (ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[(int) *(unsigned short*) (buildingData + 0x27)];
 	}
 	if (((ENTITY_SLOT*) e)->entity_state.u8 == 6 || ((ENTITY_SLOT*) e)->entity_state.u8 == 7) {
 		f = (((ENTITY_SLOT*) e)->slot_name.u8[1] * 0.000992063492063492);

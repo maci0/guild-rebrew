@@ -95,7 +95,7 @@ void he_RunMarktSupervisor(char* action)
 	MarktSlot rec;
 	char scratch[0x100];
 	MarktSlot* slot;
-	char* ent;
+	OBJECT_INSTANCE* ent;
 	char* q;
 	unsigned char kind;
 	char* bar;
@@ -143,7 +143,7 @@ void he_RunMarktSupervisor(char* action)
 		if (kind != 0x25 && kind != 0x17) {
 			continue;
 		}
-		ent = gm_FindCityItemHolder(rec.id);
+		ent = (OBJECT_INSTANCE*) gm_FindCityItemHolder(rec.id);
 		if (ent == 0) {
 			sprintf(scratch, "Could not find markt-lager:%s",
 			    *(char**) ((char*) d2_ObjektNameTable + rec.id * 8));
@@ -211,7 +211,7 @@ void he_RunMarktSupervisor(char* action)
 			continue;
 		}
 		memcpy(&rec, slot, 0x80);
-		ent = gm_FindCityItemHolder(rec.id);
+		ent = (OBJECT_INSTANCE*) gm_FindCityItemHolder(rec.id);
 		if (ent == 0) {
 			continue;
 		}
@@ -300,7 +300,7 @@ void he_RunMarktSupervisor(char* action)
 			goto next_lager;
 		}
 		hall = q;
-		ent = (char*) gm_QueryEntities(*(int*) (hall + 0x5d), 2, 0, 0x1db, 6);
+		ent = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (hall + 0x5d), 2, 0, 0x1db, 6);
 		if (ent == 0) {
 			goto next_lager;
 		}
@@ -364,7 +364,7 @@ void he_RunMarktSupervisor(char* action)
 			}
 			cm_SendMarktSlotDelta(&rec, i);
 		}
-		ent = (char*) gm_QueryEntities(*(int*) (hall + 0x5d), 2, 0, 0x1dc, 6);
+		ent = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (hall + 0x5d), 2, 0, 0x1dc, 6);
 		if (ent == 0) {
 			goto next_lager;
 		}
@@ -385,7 +385,7 @@ void he_RunMarktSupervisor(char* action)
 			if (uf < flt_1_0) {
 				uf = 1.0f;
 			}
-			ub.n = gm_eval_SlotVoll(ent,
+			ub.n = gm_eval_SlotVoll((char *) ent,
 			    ((MarktSlot*) scratch)->id, uf);
 			uf = ub.n;
 			ub.n = gm_GetMsgField(ent, q);

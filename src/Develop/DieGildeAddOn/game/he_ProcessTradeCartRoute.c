@@ -180,11 +180,11 @@ void he_RunRouteSupervisor(char* h)
 						e = (char*) gm_NextEntityQueryMatch();
 					} while (e);
 				}
-				*(pos14_7f4c00*) (h + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
-				gm_AddTime(h + 0x52, 0, 0xf, 0);
+				*(pos14_7f4c00*) (((char *) h) + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
+				gm_AddTime(((char *) h) + 0x52, 0, 0xf, 0);
 			}
 		} else {
-			he_FreeAction(h);
+			he_FreeAction((char *) h);
 		}
 	}
 }

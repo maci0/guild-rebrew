@@ -69,8 +69,8 @@ int he_RunHauchDesVerfalls(char* event)
 		}
 		r = p->f_184.p;
 		if (*(int*) (r + 0x128) != 0) {
-			*(pos14_7f4c00*) (event + 0x52) = *&gm_GameTime;
-			return gm_AddTime((int*) (event + 0x52), 0, 4, 0);
+			*(pos14_7f4c00*) (((char *) event) + 0x52) = *&gm_GameTime;
+			return gm_AddTime((int*) (((char *) event) + 0x52), 0, 4, 0);
 		}
 		*(pos14_7f4c00*) (event + 0x52) = *&gm_GameTime;
 		gm_AddTime((int*) (event + 0x52), 1, 0, 0);
@@ -106,8 +106,8 @@ int he_RunHauchDesVerfalls(char* event)
 		}
 		r = ((ENTITY_SLOT*) m)->f_184.p;
 		if (*(int*) (r + 0x128) != 0) {
-			*(pos14_7f4c00*) (event + 0x52) = *&gm_GameTime;
-			return gm_AddTime((int*) (event + 0x52), 0, 4, 0);
+			*(pos14_7f4c00*) (((char *) event) + 0x52) = *&gm_GameTime;
+			return gm_AddTime((int*) (((char *) event) + 0x52), 0, 4, 0);
 		}
 		gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_ac.s32);
 		n = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_b0);
@@ -133,5 +133,5 @@ tail1:
 		he_AssignActionSlot(0, 0, p->entity_index.u16, 0);
 	}
 tail2:
-	return he_FreeAction(event);
+	return he_FreeAction((char *) event);
 }

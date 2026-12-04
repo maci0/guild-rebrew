@@ -27,6 +27,7 @@ void cm_SendCopyEntityData(char* msg);
 int ai_RunBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, unsigned char* out)
 {
 	char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	char* dialog;
 
 	dialog = gm_FindPublicTreasury(1);

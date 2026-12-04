@@ -14,6 +14,7 @@
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 #include "Develop/Units/net/net.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char g_host_flags; /* 0x101de464 */
 #include "../download_state.h"
 
@@ -1870,8 +1871,8 @@ void srv_FormatStatIdentity(unsigned char* entity, char* out)
 	else
 		name = srv_EntityKindNames[entity[2]];
 	sprintf(out, "%i\t%i\t%i\t%s\t%s\t%i\t%s\t%i\t%s\t%s\t%s\t%s\t",
-	    gm_CurrentYear, *(int*) (entity + 4), *(unsigned short*) entity, name,
-	    entity + 0x30, entity[8], g_14a6544[entity[9]], *(unsigned short*) (entity + 0xa),
+	    gm_CurrentYear, ((ENTITY_SLOT*) entity)->entity_id.s32, ((ENTITY_SLOT*) entity)->entity_index.u16, name,
+	    entity + 0x30, entity[8], g_14a6544[entity[9]], ((ENTITY_SLOT*) entity)->profession_type,
 	    g_14a6538[entity[0xc]], g_14a5770[entity[0xd]], g_14a57e0[entity[0x164]],
 	    g_14a5b54[entity[0x165]]);
 }
@@ -1886,10 +1887,10 @@ void srv_FormatStatAttributes(char* entity, char* out)
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
 	LogMessageInternal("D:\\Develop\\DieGildeAddOnServer\\server.c", 1760, "srv_FormatStatAttributes(): enter", 1);
 #endif
-	sprintf(out, "%5.2f\t %5.2f\t %5.2f\t %5.2f\t %5.2f\t %5.2f\t %i\t", *(float*) (entity + 0x10),
-	    *(float*) (entity + 0x14), *(float*) (entity + 0x18), *(float*) (entity + 0x1c),
-	    *(float*) (entity + 0x20), *(int*) (entity + 0x24), *(short*) (entity + 0x28));
-	f = *(unsigned int*) (entity + 0x2c);
+	sprintf(out, "%5.2f\t %5.2f\t %5.2f\t %5.2f\t %5.2f\t %5.2f\t %i\t", ((ENTITY_SLOT*) entity)->pos_x,
+	    ((ENTITY_SLOT*) entity)->pos_y, ((ENTITY_SLOT*) entity)->pos_z.f32, ((ENTITY_SLOT*) entity)->scale.f32,
+	    ((ENTITY_SLOT*) entity)->rotation.f32, ((ENTITY_SLOT*) entity)->f_24, ((ENTITY_SLOT*) entity)->season_born);
+	f = ((ENTITY_SLOT*) entity)->f_2c.u32;
 	sprintf(out + strlen(out), "%i\t %i\t %i\t %i\t %i\t %i\t %i\t %i\t %i\t", f & 0xf, (f >> 4) & 0xf,
 	    (f >> 8) & 0xf, (f >> 12) & 3, (f >> 14) & 7, (f >> 17) & 7, (f >> 20) & 7, (f >> 23) & 3,
 	    (f >> 25) & 0xf);
@@ -1924,9 +1925,9 @@ void srv_FormatStatTreasury(unsigned short* entity, char* out)
 	int gm_AccumulateTyped2(char* entity);
 
 	sprintf(out, "%i\t%i\t%i\t%i\t%i\t%i\t%i\t%i\t",
-	    *(int*) ((char*) entity + 0x190), *(int*) ((char*) entity + 0x194),
-	    *(int*) ((char*) entity + 0x198), *(int*) ((char*) entity + 0x19c),
-	    *(int*) ((char*) entity + 0x1a0), *(int*) ((char*) entity + 0x1a4),
+	    ((ENTITY_SLOT*) entity)->ai_state, ((ENTITY_SLOT*) entity)->f_194.s32,
+	    ((ENTITY_SLOT*) entity)->f_198, ((ENTITY_SLOT*) entity)->f_19c,
+	    ((ENTITY_SLOT*) entity)->f_1a0, ((ENTITY_SLOT*) entity)->f_1a4,
 	    gm_AccumulateTyped2((char*) entity), gm_CalcPersonWealth(*entity));
 }
 #endif

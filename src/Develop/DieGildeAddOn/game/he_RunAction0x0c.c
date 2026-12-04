@@ -22,7 +22,7 @@ void he_RunAction0x0c(char* u)
 
 	switch (((HE_ACTION_RECORD*) u)->f_70) {
 	case 0:
-		if (gm_CompareGameTime((pos14_7f4c00*) (u + 0x52), &gm_GameTime) > 0) {
+		if (gm_CompareGameTime((pos14_7f4c00*) (((char *) u) + 0x52), &gm_GameTime) > 0) {
 			break;
 		}
 		((HE_ACTION_RECORD*) u)->f_c8.s32 = cm_SendSellObjekt(((HE_ACTION_RECORD*) u)->f_ac.s32, -1, ((HE_ACTION_RECORD*) u)->f_b4.s32, 1, gm_ActiveTownIndex, 0);
@@ -43,7 +43,7 @@ void he_RunAction0x0c(char* u)
 		(((HE_ACTION_RECORD*) u)->f_70)++;
 		break;
 	case 2:
-		if (gm_CompareGameTime((pos14_7f4c00*) (u + 0x52), &gm_GameTime) >= 0) {
+		if (gm_CompareGameTime((pos14_7f4c00*) (((char *) u) + 0x52), &gm_GameTime) >= 0) {
 			break;
 		}
 		do {
@@ -51,15 +51,15 @@ void he_RunAction0x0c(char* u)
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
 			if (((HE_ACTION_RECORD*) u)->f_c4.s32 > ((HE_ACTION_RECORD*) u)->f_c0) {
 				d3_BindEntitySceneObject(*(int*) (x + 0x18), x, 1);
-				he_FreeAction(u);
+				he_FreeAction((char *) u);
 				break;
 			}
-		} while (gm_CompareGameTime((pos14_7f4c00*) (u + 0x52), &gm_GameTime) < 0);
+		} while (gm_CompareGameTime((pos14_7f4c00*) (((char *) u) + 0x52), &gm_GameTime) < 0);
 		break;
 	case -2:
 	case -1:
 kill:
-		he_FreeAction(u);
+		he_FreeAction((char *) u);
 		break;
 	}
 }

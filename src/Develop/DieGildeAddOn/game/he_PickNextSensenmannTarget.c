@@ -33,7 +33,7 @@ void he_PickNextSensenmannTarget(char* e)
 	unsigned int bit_hi;
 	int n;
 
-	clock = (pos14_7f4c00*) (e + 0x52);
+	clock = (pos14_7f4c00*) (((char *) e) + 0x52);
 	*clock = gm_GameTime;
 	idx = ((HE_ACTION_RECORD*) e)->f_b8;
 	n = 0x100;
@@ -56,7 +56,7 @@ void he_PickNextSensenmannTarget(char* e)
 	} while (n != 0);
 	((HE_ACTION_RECORD*) e)->f_b8 = (((HE_ACTION_RECORD*) e)->f_bc + idx) % 256;
 	if (p == 0) {
-		he_FreeAction(e);
+		he_FreeAction((char *) e);
 	} else {
 		io_FormatTextBuffer(buf, "EvtSensenmann: next target = %G", p);
 	}

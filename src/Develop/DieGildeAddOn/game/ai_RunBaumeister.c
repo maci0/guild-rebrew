@@ -23,6 +23,7 @@ int amt_ExecGebaeudeBauen(char* a1, char* a2, char* a3);
 int ai_RunBaumeister(char* entity, char* a2, char* a3)
 {
 	char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	char* b;
 
 	b = gm_FindPublicTreasury(1);

@@ -19,12 +19,12 @@ int ai_RunSpionage(char* a1, char* x)
 	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (a1 + 4);
 	((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 	if (*(char**) (a1 + 0x170)) {
-		*(int*) (msg + 0x58) = *(int*) (*(char**) (a1 + 0x170) + 1);
+		((HE_MESSAGE_18*) msg)->f_58 = *(int*) (*(char**) (a1 + 0x170) + 1);
 	} else {
-		*(int*) (msg + 0x58) = -1;
+		((HE_MESSAGE_18*) msg)->f_58 = -1;
 	}
-	*(int*) (msg + 0x70) = *(int*) (x + 4);
-	*(int*) (msg + 0x90) = *(int*) (x + 0x10);
+	((HE_MESSAGE_18*) msg)->f_70 = *(int*) (x + 4);
+	((HE_MESSAGE_18*) msg)->f_90 = *(int*) (x + 0x10);
 	cm_SendLogAction(s_67ead8);
 	cm_SendCopyEntityData(msg);
 	cm_SendTraceEnd(s_67ead8);

@@ -64,13 +64,13 @@ void he_RunUmlandPatrol(char* obj)
 	*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
 	switch (((HE_ACTION_RECORD*) obj)->f_70) {
 	case 0:
-		iter = obj + 0x8c;
+		iter = ((char *) obj) + 0x8c;
 		for (count = 6; count != 0; count--) {
 			rec = gm_LookupEntityRecordById(*(int*) iter);
 			if (rec != 0 && *(int*) (rec + 0x184) != 0) {
-				he_AssignActionSlot(0, 0, *(unsigned short*) rec, obj);
+				he_AssignActionSlot(0, 0, *(unsigned short*) rec, (char *) obj);
 				cm_SendCancelCharacterActions(*(int*) (rec + 4));
-				ch_StartMovement(*(int*) (rec + 4), -1, -1, obj + 0xac, 1, (char*) ADDR_6A5C7C);
+				ch_StartMovement(*(int*) (rec + 4), -1, -1, ((char *) obj) + 0xac, 1, (char*) ADDR_6A5C7C);
 			}
 			iter += 4;
 		}
@@ -78,7 +78,7 @@ void he_RunUmlandPatrol(char* obj)
 		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(1, obj);
 		return;
 	case 1:
-		iter = obj + 0x8c;
+		iter = ((char *) obj) + 0x8c;
 		while (count < 6) {
 			rec = gm_LookupEntityRecordById(*(int*) iter);
 			if (rec != 0 && *(int*) (rec + 0x184) != 0 && *(int*) (*(char**) (rec + 0x184) + 0x128) != 0) {
@@ -89,12 +89,12 @@ void he_RunUmlandPatrol(char* obj)
 			count++;
 			iter += 4;
 		}
-		*(pos14_7f4c00*) (obj + 0x44) = gm_GameTime;
+		*(pos14_7f4c00*) (((char *) obj) + 0x44) = gm_GameTime;
 		gm_AddTime(time, 0, 0xa, 0);
 		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(2, obj);
 		return;
 	case 2:
-		stamp = *(pos14_7f4c00*) (obj + 0x44);
+		stamp = *(pos14_7f4c00*) (((char *) obj) + 0x44);
 		gm_AddTime(&stamp, 0x18, 0, 0);
 		if (gm_CompareGameTime(&gm_GameTime, &stamp) > 0) {
 			gm_AddTime(time, 0, 2, 0);
@@ -137,8 +137,8 @@ void he_RunUmlandPatrol(char* obj)
 				for (i = 0, idx = 0; i < 6; i++) {
 					if (idx >= 6)
 						break;
-					if (*(int*) (obj + 0x8c + i * 4) != -1) {
-						*(int*) (msg + 0xc0 + idx * 4) = *(int*) (obj + 0x8c + i * 4);
+					if (*(int*) (((char *) obj) + 0x8c + i * 4) != -1) {
+						*(int*) (msg + 0xc0 + idx * 4) = *(int*) (((char *) obj) + 0x8c + i * 4);
 						idx++;
 					}
 				}
@@ -158,12 +158,12 @@ void he_RunUmlandPatrol(char* obj)
 	not_found:
 		gm_AddTime(time, 0, 0xa, 0);
 		if (d3_CurrentContextIndex == 0) {
-			rec = d3_FindSceneObject(0, 0x140, 0, obj + 0xac);
+			rec = d3_FindSceneObject(0, 0x140, 0, ((char *) obj) + 0xac);
 			if (rec != 0) {
 				float pos[4];
 
 				d3_TransformPoint(rec, rec + 0x4c, pos);
-				he_CharacterBehavior(obj, (int) pos);
+				he_CharacterBehavior((char *) obj, (int) pos);
 			}
 		}
 		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(2, obj);
@@ -191,7 +191,7 @@ void he_RunUmlandPatrol(char* obj)
 		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(5, obj);
 		return;
 	case 5:
-		iter = obj + 0x8c;
+		iter = ((char *) obj) + 0x8c;
 		for (count = 6; count != 0; count--) {
 			rec = gm_LookupEntityRecordById(*(int*) iter);
 			if (rec != 0 && *(int*) (rec + 0x184) != 0) {
@@ -204,7 +204,7 @@ void he_RunUmlandPatrol(char* obj)
 		}
 		gm_AddTime(time, 0, 2, 0);
 		if (added) {
-			he_FreeAction(obj);
+			he_FreeAction((char *) obj);
 			return;
 		}
 		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(-1, obj);

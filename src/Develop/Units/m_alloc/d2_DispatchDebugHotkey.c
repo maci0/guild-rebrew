@@ -195,7 +195,7 @@ void d2_DispatchDebugHotkey(void)
 		seat_buf[0x36] = 2;
 		((HE_MESSAGE_HEADER*) seat_buf)->f_8.s32 = *(int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4);
 		*(pos14_7f4c00*) (seat_buf + 0x28) = gm_GameTime;
-		*(int*) (seat_buf + 0x5c) = *(int*) (d2_SelectedPerson + 4);
+		((HE_MESSAGE_72*) seat_buf)->f_5c = *(int*) (d2_SelectedPerson + 4);
 		cm_SendCopyEntityData(seat_buf);
 		return;
 	}

@@ -60,6 +60,7 @@ void d2_RunAlternLassenDialog(const unsigned char* entity)
 {
     unsigned long query[20];
     char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
     char text[0x1e0];
     struct hand_s* hdl;
     struct entry_s* found;

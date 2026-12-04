@@ -41,6 +41,7 @@ void he_RunFireEvent(char* a0)
 	float p2[4];
 	float d;
 	char m[0xf8];
+	HE_MESSAGE_HEADER* m_record = (HE_MESSAGE_HEADER*) m;
 	char* rec;
 	BUILDING_RECORD* cand;
 	char* e;

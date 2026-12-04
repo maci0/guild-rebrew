@@ -26,7 +26,7 @@ int hst_CmdStadtkasse(int unused1, int unused2, char *argText)
 		int amount;
 		int dir;
 		char *cursor;
-		char *e;
+		BUILDING_RECORD* e;
 		OBJECT_INSTANCE* q;
 		OBJECT_INSTANCE* item;
 

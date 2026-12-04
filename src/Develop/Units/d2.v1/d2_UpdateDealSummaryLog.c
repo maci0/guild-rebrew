@@ -3,6 +3,7 @@
 
 // SIZE 0x10
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/Units/d2.v1/d2_cannon_state.h"
 struct offer {
 	int id;
 	int pad4;
@@ -41,11 +42,11 @@ void d2_UpdateDealSummaryLog(char* w)
 	int msg;
 
 	cnt = 0;
-	if (*(unsigned int*) (w + 0x70) + 0x15e > gm_GameTicks) {
+	if (*(unsigned int*) (((char *) w) + 0x70) + 0x15e > gm_GameTicks) {
 		return;
 	}
-	*(unsigned int*) (w + 0x70) = gm_GameTicks;
-	d2_SetForm(*(int*) (w + 0x74), 0);
+	*(unsigned int*) (((char *) w) + 0x70) = gm_GameTicks;
+	d2_SetForm(w->f_74, 0);
 	for (i = 0; i < 3; i++) {
 		if (((struct deal*)d2_KanoneHitTable)[i].state != i) {
 			continue;
@@ -78,7 +79,7 @@ void d2_UpdateDealSummaryLog(char* w)
 		if (cnt != 0) {
 			d2_DealSummaryDirty = 0;
 			((struct deal*)d2_KanoneHitTable)[i].state = -1;
-			d2_SetFormVisibility(*(int*) (w + 0x74), 1);
+			d2_SetFormVisibility(w->f_74, 1);
 			return;
 		}
 		if (d2_DealSummaryDirty != 0) {
@@ -86,7 +87,7 @@ void d2_UpdateDealSummaryLog(char* w)
 			((struct deal*)d2_KanoneHitTable)[i].state = -1;
 			io_AppendText((char*) ((int) "$C"));
 			io_AppendText((char*) (0x406e));
-			d2_SetFormVisibility(*(int*) (w + 0x74), 1);
+			d2_SetFormVisibility(w->f_74, 1);
 			return;
 		}
 	}

@@ -12,7 +12,7 @@ float eval_ObjektPreis2Credits(int id, int percentage);
 float gm_CalcMarketPriceFactor(int season, int slot)
 {
 	char* def;
-	char* store;
+	OBJECT_INSTANCE* store;
 	char* e;
 	int id;
 	float stock;

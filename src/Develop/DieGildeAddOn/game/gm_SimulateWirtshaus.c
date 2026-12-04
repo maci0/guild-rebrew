@@ -174,5 +174,5 @@ void gm_SimulateWirtshaus(char* action)
 		((HE_ACTION_RECORD*) action)->f_58 = 0x1e;
 		return;
 	}
-	gm_AddTime((int*) (action + 0x52), 0, 0xf, 0);
+	gm_AddTime((int*) (((char *) action) + 0x52), 0, 0xf, 0);
 }

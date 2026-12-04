@@ -25,7 +25,7 @@ char* gm_QueryEntities(int, int, int, int);
 int he_GetEntityReturnTarget(char* h, int* out1, int* out2)
 {
 	int id;
-	char* q;
+	OBJECT_INSTANCE* q;
 	unsigned char k;
 
 	id = -1;

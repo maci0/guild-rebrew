@@ -20,6 +20,7 @@ void cm_RequestChangeBits(int, int, int, int, int);
 int ai_RunBetriebBauen(char* actor, char* building_spec, char* target_arg)
 {
 	char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	char* owner_building;
 
 	if (*building_spec == 4 && *target_arg == 8) {

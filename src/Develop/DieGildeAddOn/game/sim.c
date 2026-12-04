@@ -756,7 +756,7 @@ char* sim_CreateCitizenClient(unsigned char flags, int a2, int a3, int a4, int a
 		if (queryEntity != 0) {
 			s = (char*) sim_StartEntityQueryByType((unsigned char*) queryEntity);
 			if (s != 0) {
-				init_SpawnBuildingCharacter(*(int*) (rec + 4), *(int*) (queryEntity + 1),
+				init_SpawnBuildingCharacter(((ENTITY_SLOT*) rec)->entity_id.s32, *(int*) (queryEntity + 1),
 					*(int*) (s + 2), 0, 0);
 			}
 		}

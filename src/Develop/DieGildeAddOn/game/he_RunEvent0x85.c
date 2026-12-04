@@ -71,7 +71,7 @@ void he_RunEvent0x85(char* u)
 		((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_type = 6;
 	case -2:
 	case -1:
-		he_FreeAction(u);
+		he_FreeAction((char *) u);
 		break;
 	}
 }

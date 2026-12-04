@@ -55,7 +55,7 @@ int amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
 	Rec18 q;
 	int info[9];
 	float mult;
-	char* w;
+	BUILDING_RECORD* w;
 	int r;
 	int c;
 	int amount;

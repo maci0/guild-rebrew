@@ -31,6 +31,7 @@ int gm_RandomMod(unsigned short);
 void d2_RunTheatreCutscenePicker(void)
 {
 	char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	char m[0x114];
 	CM_CUTSCENE_HEADER* m_record = (CM_CUTSCENE_HEADER*) m;
 	int types[3];

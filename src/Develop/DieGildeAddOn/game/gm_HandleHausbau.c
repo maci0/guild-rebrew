@@ -103,7 +103,7 @@ extern unsigned char* lpGebaeudeINST;
 /* ADDRESS: GOLDDE 0x0055a440 */
 void gm_HandleHausbau(char* a0)
 {
-	int buildAction;
+	HE_ACTION_RECORD* buildAction;
 	int v8;
 	unsigned char v9;
 	int v11;
@@ -124,7 +124,7 @@ void gm_HandleHausbau(char* a0)
 	char v19[128];
 	char messageText[0x200];
 
-	buildAction = (int) a0;
+	buildAction = (HE_ACTION_RECORD*) a0;
 	savedContext = d3_CurrentContextIndex;
 	v15 = 0;
 	if (((HE_ACTION_RECORD*) buildAction)->f_84 != -1 && !cm_GetCommandStatus(((HE_ACTION_RECORD*) buildAction)->f_84)) {
@@ -215,8 +215,8 @@ LfailB:
 			((HE_ACTION_RECORD*) buildAction)->f_70 = -1;
 			return;
 		}
-		v8 = he_CreateGebaeudeSceneModel((void*) (buildAction + 0xe4), (void*) (buildAction + 0xd4), v15,
-			(void*) (buildAction + 0xf0), (void*) buildAction);
+		v8 = he_CreateGebaeudeSceneModel((void*) (((int) buildAction) + 0xe4), (void*) (((int) buildAction) + 0xd4), v15,
+			(void*) (((int) buildAction) + 0xf0), (void*) buildAction);
 		if (!v8) {
 			((HE_ACTION_RECORD*) buildAction)->f_84 = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
@@ -514,8 +514,8 @@ LfailB:
 			sim_PriorityUpdate((void*) ((int) &((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16]),
 				(int) v15);
 			d3_SelectSceneContext(savedContext, 1);
-			*(int*) (buildAction + 0x7c) = 0;
-			he_FreeAction(buildAction);
+			*(int*) (((int) buildAction) + 0x7c) = 0;
+			he_FreeAction((int) buildAction);
 			return;
 		}
 		break;
@@ -541,7 +541,7 @@ LfailB:
 			cm_RequestSysMessage(0xc, v19);
 		}
 		d3_SelectSceneContext(savedContext, 1);
-		he_FreeAction(buildAction);
+		he_FreeAction((int) buildAction);
 		return;
 	}
 	return;

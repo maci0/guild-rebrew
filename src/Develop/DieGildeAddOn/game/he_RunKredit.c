@@ -123,5 +123,5 @@ void he_RunKredit(int loanEvent)
 			}
 		}
 	}
-	he_FreeAction(loanEvent);
+	he_FreeAction((int) loanEvent);
 }

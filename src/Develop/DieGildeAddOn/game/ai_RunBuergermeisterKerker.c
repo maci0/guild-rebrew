@@ -18,6 +18,7 @@ void cm_SendCopyEntityData(char* msg);
 int ai_RunBuergermeisterKerker(char* actor, char* a2, char* target)
 {
 	char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	char* p;
 
 	p = gm_FindPublicTreasury(1);

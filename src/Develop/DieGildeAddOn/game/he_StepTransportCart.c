@@ -80,8 +80,8 @@ void he_StepTransportCart(char* e)
 	if (r == 0) {
 		return;
 	}
-	he_ApplyTransportSpeedModifiers(e, (char *) r);
-	if (e[0xd0] == 0) {
+	he_ApplyTransportSpeedModifiers((char *) e, (char *) r);
+	if (e->f_d0.c[0] == 0) {
 		cm_SendCancelCharacterActions(r->entity_id.s32);
 		ch_StartMovement(r->entity_id.s32, ((BUILDING_RECORD*) c)->entity_id.s32, -1, 0, 1, "Trans");
 		((HE_ACTION_RECORD*) e)->f_ec = cm_RequestMoveObjekt(s44->entity_id.s32, b->entity_id.s32, r->entity_id.s32);
@@ -118,7 +118,7 @@ void he_StepTransportCart(char* e)
 						}
 					}
 				}
-				if (!(r->f_20.c & 1) && e[0xf2] == 0) {
+				if (!(r->f_20.c & 1) && e->f_f2 == 0) {
 					h = gm_FindBuildingPrimarySlot(c);
 					if (h != 0) {
 						he_MessageBoxQuickjump(gm_EntitySlotTable[((HE_ACTION_RECORD*) e)->house].id, r->entity_id.s32, buf, 0, 0x608,

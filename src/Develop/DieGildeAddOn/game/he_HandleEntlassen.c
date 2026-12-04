@@ -55,11 +55,11 @@ void he_HandleEntlassen(int event)
 				ch_StartMovement(ent->entity_id.s32, v8, -1, 0, 1, (char*) &str_Entlassen);
 			}
 		}
-		he_FreeAction(event);
+		he_FreeAction((int) event);
 		break;
 	case -2:
 	case -1:
-		he_FreeAction(event);
+		he_FreeAction((int) event);
 		break;
 	}
 }

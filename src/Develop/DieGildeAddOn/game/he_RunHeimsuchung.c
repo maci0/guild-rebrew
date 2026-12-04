@@ -29,13 +29,13 @@ void he_RunHeimsuchung(char* obj)
 
 	lager = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) obj)->f_b4.s32);
 	if (lager == 0) {
-		he_FreeAction(obj);
+		he_FreeAction((char *) obj);
 		return;
 	}
 	state = ((HE_ACTION_RECORD*) obj)->f_70;
 	if (state == -1 || state == -2) {
 		he_AssignActionSlot(0, 0, lager->entity_index.u16, (int) obj);
-		he_FreeAction(obj);
+		he_FreeAction((char *) obj);
 		return;
 	}
 	if (((HE_ACTION_RECORD*) obj)->flags.u8 & 4) {
@@ -61,7 +61,7 @@ void he_RunHeimsuchung(char* obj)
 		}
 		((HE_ACTION_RECORD*) obj)->f_bc = ch_StartMovement(lager->entity_id.u32,
 			res->entity_id.u32, -1, 0, 1, "HEIMSUCHUNG");
-		cm_SendSetHE(2, obj);
+		cm_SendSetHE(2, (char *) obj);
 		return;
 	case 2:
 		((HE_ACTION_RECORD*) obj)->f_bc = -1;
@@ -102,11 +102,11 @@ void he_RunHeimsuchung(char* obj)
 			return;
 		}
 		if (*(int*) (lager->f_184.s32 + 0x128) != 0) {
-			*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
-			gm_AddTime(obj + 0x52, 0, 4, 0);
+			*(pos14_7f4c00*) (((char *) obj) + 0x52) = gm_GameTime;
+			gm_AddTime(((char *) obj) + 0x52, 0, 4, 0);
 			return;
 		}
-		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
+		*(pos14_7f4c00*) (((char *) obj) + 0x52) = gm_GameTime;
 		he_AssignActionSlot(0, 0, lager->entity_index.u16, 0);
 		((HE_ACTION_RECORD*) obj)->f_84 = cm_SendSetHE(5, obj);
 		h = ((HE_ACTION_RECORD*) obj)->f_b8 >> 1;

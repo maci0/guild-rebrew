@@ -163,8 +163,8 @@ void gv_UpdateGraveyardPlots(char* entity)
 				((HE_MESSAGE_HEADER*) block)->f_36.u8 = 9;
 				*(int*) ((char*) block + 0x5c) = entry[0];
 				*((char*) block + 0x60) = (char) gm_GetEntitySlotIndex((char*) *(int*) (entity + 0x65), entry);
-				*(int*) ((char*) block + 0x64) = result;
-				*(int*) ((char*) block + 0x68) = 10;
+				((HE_MESSAGE_92*) block)->f_64 = result;
+				((HE_MESSAGE_92*) block)->f_68 = 10;
 				handle = cm_SendCopyEntityData(block);
 			}
 			n++;

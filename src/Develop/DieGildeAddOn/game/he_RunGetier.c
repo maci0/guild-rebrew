@@ -50,8 +50,8 @@ void he_RunGetier(char* jobState)
 			while (i < ((HE_ACTION_RECORD*) jobState)->f_ac.u8[0]) {
 				ent = gm_LookupEntityRecordById(*(int*) (jobState + 0x8c + i * 4));
 				if (ent != 0 && *(int*) (ent + 0x16c) != 0) {
-					cm_SendCancelCharacterActions(*(int*) (jobState + 0x8c + i * 4));
-					ch_StartMovement(*(int*) (jobState + 0x8c + i * 4),
+					cm_SendCancelCharacterActions(*(int*) (((char *) jobState) + 0x8c + i * 4));
+					ch_StartMovement(*(int*) (((char *) jobState) + 0x8c + i * 4),
 						*(int*) (*(int*) (ent + 0x16c) + 1),
 						((HE_ACTION_RECORD*) jobState)->f_b4.s32, 0, 0, (char*) &str_Getier);
 				}
@@ -100,11 +100,11 @@ void he_RunGetier(char* jobState)
 		tmp = gm_FindBuildingOwner(rec);
 		f = (double) gm_GetBuildingTechEffect(rec, 0xb, 1) * 0.01 + dbl_1_0_alt;
 		len = ((gm_RandomMod(5) + 5) * f);
-		cm_SendSellObjekt(*(int*) (ent + 2), -1, *(unsigned short*) (jobState + 0xae),
+		cm_SendSellObjekt(*(int*) (ent + 2), -1, *(unsigned short*) (((char *) jobState) + 0xae),
 			len, *(unsigned char*) &gm_ActiveTownIndex, 0);
 		io_FormatTextBuffer(text, 0x1809, 0x1805, rec);
 		io_FormatTextBuffer(name, 0x180a, len,
-			*(unsigned short*) (jobState + 0xae) * 2 + 0x9a8);
+			*(unsigned short*) (((char *) jobState) + 0xae) * 2 + 0x9a8);
 		strcat(text, name);
 		slot = ((HE_ACTION_RECORD*) jobState)->house * 0x21c;
 		if ((*(unsigned char*) (slot + ((int) &gm_GameTime + 0xa2)) == 6

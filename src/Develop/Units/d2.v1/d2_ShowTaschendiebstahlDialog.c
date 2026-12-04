@@ -24,6 +24,7 @@ int d3_EndCameraAndUiMode(void);
 int d2_ShowTaschendiebstahlDialog(char* obj)
 {
 	char packet[0xf8];
+	HE_MESSAGE_HEADER* packet_record = (HE_MESSAGE_HEADER*) packet;
 	int* ids;
 	char* e;
 	int dlg;

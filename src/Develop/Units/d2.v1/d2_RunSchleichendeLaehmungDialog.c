@@ -74,6 +74,7 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
     int h1;
     int query[0x14];
     char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
     char text[0x400];
     int base;
     int price;

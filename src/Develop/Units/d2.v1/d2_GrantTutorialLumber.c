@@ -9,7 +9,7 @@ int cm_SendSellObjekt(int, int, int, int, char, int);
 /* ADDRESS: GOLDDE 0x00565860 */
 void d2_GrantTutorialLumber(int a)
 {
-	char* e;
+	OBJECT_INSTANCE* e;
 
 	if (a == 0) {
 		e = gm_FindCityItemHolder(0x155);
