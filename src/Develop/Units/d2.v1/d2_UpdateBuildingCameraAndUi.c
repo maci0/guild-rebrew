@@ -66,6 +66,14 @@ int __cdecl d2_DispatchTutorialEvent(int, int, int, int);
 void __cdecl d2_HandleEntityChooser(void);
 void __cdecl gm_ChangeBuildingRoom(int, int);
 
+#ifdef REBREW_GOLDDE
+#define D2_BUILDING_FRAME_HANDLER 0x57f660
+#elif defined(REBREW_GOLD)
+#define D2_BUILDING_FRAME_HANDLER 0x591600
+#else
+#define D2_BUILDING_FRAME_HANDLER 0x59a340
+#endif
+
 /* ADDRESS: GOLDTL 0x00533090 */
 /* ADDRESS: GOLDDE 0x0051b980 */
 void __cdecl d2_UpdateBuildingCameraAndUi(unsigned int flags)
@@ -81,7 +89,7 @@ void __cdecl d2_UpdateBuildingCameraAndUi(unsigned int flags)
 	int v2;
 
 	d = 0;
-	if (io_RightButtonReleased && (*(int*) (g_774650 * 8 + (char*) main_FrameHandlerStack) != 0x59a340 || g_7746f0
+	if (io_RightButtonReleased && (*(int*) (g_774650 * 8 + (char*) main_FrameHandlerStack) != D2_BUILDING_FRAME_HANDLER || g_7746f0
 	    || d2_SelectedItem || d2_SelectedPerson || d2_SelectedBuilding)) {
 		sb_PlayVoice(g_7747b8, "MausclickRechts_s_01", 1, 0x3f, 0x7f, 0, 0);
 	}
@@ -126,7 +134,7 @@ void __cdecl d2_UpdateBuildingCameraAndUi(unsigned int flags)
 		d2_HandleEntityChooser();
 		gm_UpdateAmbientAnimals();
 		if (io_RightButtonReleased && d2_SelectedBuilding
-		    && *(int*) (g_774650 * 8 + (char*) main_FrameHandlerStack) == 0x59a340) {
+		    && *(int*) (g_774650 * 8 + (char*) main_FrameHandlerStack) == D2_BUILDING_FRAME_HANDLER) {
 			sv_ResetSelectionState();
 			goto done;
 		}
