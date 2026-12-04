@@ -1,3 +1,7 @@
+extern int g_100ef80;
+extern int g_100f1bc;
+extern int shp_ShapeBlendMode;
+extern int shp_SuppressDraw;
 #if defined(REBREW_GOLD)
 #include <stdio.h>
 
@@ -18,8 +22,8 @@ int __cdecl shp_InitRenderState(int suppressDraw, int blendMode)
 
 	if (suppressDraw == 0)
 		shp_BuildLightTable(0x30);
-	*(int*) 0xf8a64c = blendMode;
-	*(int*) 0xf8a630 = suppressDraw;
+	g_100f1bc = blendMode;
+	g_100ef80 = suppressDraw;
 	blueShift = *(unsigned char*) 0x1464fbc;
 	greenShift = *(unsigned char*) 0x1463578;
 	redShift = *(unsigned char*) 0x1463579;
@@ -37,9 +41,9 @@ int __cdecl shp_InitRenderState(int suppressDraw, int blendMode)
 	*(int*) 0xfb66a4 = suppressDraw;
 	*(unsigned short*) 0xfb66a0 = 0xbdef;
 #else
-	*(int*) 0x100f1bc = blendMode;
+	shp_ShapeBlendMode = blendMode;
 	*(int*) 0x7725f4 = 1;
-	*(int*) 0x100ef80 = suppressDraw;
+	shp_SuppressDraw = suppressDraw;
 	*(unsigned short*) 0x100eb6c = 0xbdef;
 #endif
 	return 1;

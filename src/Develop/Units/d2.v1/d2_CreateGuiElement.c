@@ -1,6 +1,8 @@
 #include "Develop/Units/d2.v1/gold_gui.h"
 extern GuiEnt* g_00f8f080;
 extern char* d2_FileObjTable; extern int d2_ResourceOffset;
+extern int d2_ClipLeft;
+extern int d2_ClipRight;
 int __cdecl d2_AllocGuiElement(void);
 void __cdecl d2_ResolveResourceData(int, void**, int*);
 void __cdecl d2_AddRefcount(int);
@@ -29,8 +31,8 @@ int __cdecl d2_CreateGuiElement(int x, int y, int type)
 	s->kind = *(int*) (d2_FileObjTable + type * 0x54 + 0x3c);
 	s->x = (short) x;
 	s->y = (short) y;
-	s->f1e = *(short*) 0x6f0458;
-	s->f20 = *(short*) 0x5fed5c;
+	s->f1e = *(short*) &d2_ClipLeft;
+	s->f20 = *(short*) &d2_ClipRight;
 	s->f22 = *(short*) 0x6f045c;
 	s->f24 = *(short*) 0x5fed60;
 	s->f1c = 2;

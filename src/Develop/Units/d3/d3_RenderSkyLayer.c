@@ -1,3 +1,6 @@
+extern void * d3d_Device;
+extern int d3d_LastResult;
+extern void * g_6b5de0;
 #if defined(REBREW_GOLD)
 void __cdecl d3d_LogResultError(const char*, int, const char*);
 void __cdecl d3d_SetBlendAndAlphaState(unsigned char, unsigned char, unsigned char);
@@ -19,9 +22,9 @@ char __cdecl d3_RenderSkyLayer(char* dome, char* layer)
 	}
 	scale = *(float*) layer * 0.5f * 0.31830987334251404f;
 	if (((unsigned char*) layer)[0x26] != 0) {
-		dev = *(void**) 0x633418;
+		dev = d3d_Device;
 		hr = (*(int (__stdcall**) (void*, int, int)) (*(int*) dev + 0x98))(dev, 0, *(int*) (*(int*) (layer + 0x1c) + 0x64));
-		*(int*) 0x14661a4 = hr;
+		d3d_LastResult = hr;
 		if (hr != 0) {
 			d3d_LogResultError((const char*) 0x5fcf1c, 0x26, (const char*) 0x5fcf3c);
 		}
@@ -49,14 +52,14 @@ char __cdecl d3_RenderSkyLayer(char* dome, char* layer)
 			}
 		}
 		if (*(int*) (dome + 0xaa8) != 0 && *(int*) (dome + 0xaac) != 0) {
-			dev = *(void**) 0x633418;
+			dev = d3d_Device;
 			hr = (*(int (__stdcall**) (void*, int, int, void*, int, void*, int, int)) (*(int*) dev + 0x74))(
 				dev, 4, 0x1c4, dome, *(int*) (dome + 0xaa8), dome + 0x900, *(int*) (dome + 0xaac), 0x1c);
-			*(int*) 0x14661a4 = hr;
+			d3d_LastResult = hr;
 			if (hr != 0) {
 				d3d_LogResultError((const char*) 0x5fcf1c, 0x43, (const char*) 0x5fce40);
 			}
-			return *(int*) 0x14661a4 == 0;
+			return d3d_LastResult == 0;
 		}
 	}
 	return 1;
@@ -92,7 +95,7 @@ char __cdecl d3_RenderSkyLayer(char* dome, char* layer)
 		if (((unsigned char*) layer)[0x2a] == 0) {
 			return 1;
 		}
-		obj = *(void**) 0x6b5de0;
+		obj = g_6b5de0;
 		vt = (char*) *(int*) obj;
 		(*(void (__stdcall**) (void*, int, int)) (vt + 0xf4))(obj, 0,
 			*(int*) (*(int*) (layer + 0x1c) + 0x50));
@@ -141,7 +144,7 @@ char __cdecl d3_RenderSkyLayer(char* dome, char* layer)
 		obj = *(void**) dome;
 		(*(void (__stdcall**) (void*)) (*(int*) obj + 0x30))(obj);
 		if (*(int*) (dome + 0xc) != 0 && *(int*) (dome + 0x10) != 0) {
-			obj = *(void**) 0x6b5de0;
+			obj = g_6b5de0;
 			vt = (char*) *(int*) obj;
 			(*(void (__stdcall**) (void*, int, int, int, int, int)) (vt + 0x11c))(obj, 4,
 				0, *(int*) (dome + 0xc), 0, *(int*) (dome + 0x10) / 3);

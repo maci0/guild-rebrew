@@ -36,6 +36,7 @@ typedef struct ScrollSlot {
 #define g_cur_building d2_CurrentWindow
 #define g_entity_type(t) ((unsigned char*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[(t)]))
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char gm_TownTable[];
 /* ADDRESS: GOLDTL 0x005b0230 */
 /* ADDRESS: GOLDDE 0x00594c30 */
 void __cdecl d2_BuildCityScrollMap(char* town)
@@ -165,7 +166,7 @@ void __cdecl d2_BuildCityScrollMap(char* town)
 				d2_PositionControl(*(int*) (g_cur_building + 4) + bld_x,
 				             *(int*) (g_cur_building + 8) + bld_y, slot->handle);
 				if (*obj == 'G') {
-					p = (char*) (*(int*) (obj + 0x65) * 0x2f4 + 0x868060);
+					p = (char*) (*(int*) (obj + 0x65) * 0x2f4 + gm_TownTable);
 					next = (unsigned char*) ((char*) &((D2_CONTROL_TL*) (d2_Controls))[slot->handle] + 0xcc);
 					do {
 						copied = *p++;
@@ -226,7 +227,7 @@ void __cdecl d2_BuildCityScrollMap(char* town)
 				((D2_CONTROL_TL*) (d2_Controls))[slot->handle].flags_1d0 = 0x43;
 				((D2_CONTROL_TL*) (d2_Controls))[slot->handle].value_1cc = 0x56;
 				if (*slot->ent == 'G') {
-					p = (char*) (*(int*) (slot->ent + 0x65) * 0x2f4 + 0x868060);
+					p = (char*) (*(int*) (slot->ent + 0x65) * 0x2f4 + gm_TownTable);
 					next = (unsigned char*) ((char*) &((D2_CONTROL_TL*) (d2_Controls))[slot->handle] + 0xcc);
 					do {
 						copied = *p++;

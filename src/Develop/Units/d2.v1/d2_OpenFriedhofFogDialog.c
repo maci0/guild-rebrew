@@ -32,11 +32,9 @@ void __cdecl d3_EndCameraAndUiMode(void);
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5738a0: addresses read from its body (D18) */
 #define ADDR_6A9780 0x653924
 #define ADDR_6A9768 0x65390c
-#define ADDR_6811B0 0x62b800
 #else
 #define ADDR_6A9780 0x6a9780
 #define ADDR_6A9768 0x6a9768
-#define ADDR_6811B0 0x6811b0
 #endif
 /* ADDRESS: GOLDTL 0x0058dbe0 */
 /* ADDRESS: GOLDDE 0x005738a0 */
@@ -125,7 +123,7 @@ void __cdecl d2_OpenFriedhofFogDialog(int building)
 	d2_DialogButtonAction = -1;
 	do {
 		d2_SetForm(dialogId, 3);
-		io_AppendText((char*) (ADDR_6811B0));
+		io_AppendText((char*) ((int) str_dollar_C));
 		v6 = (d2_GetControlValue(secondControl) + 2) * (d2_GetControlValue(firstControl) + 2);
 		io_AppendText((char*) (0x40b9));
 		io_AppendText((char*) (0x40ba), v6);

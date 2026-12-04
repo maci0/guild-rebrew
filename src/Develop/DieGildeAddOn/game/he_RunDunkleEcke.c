@@ -8,6 +8,7 @@
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 extern int gm_RandomSearchSteps[];
 extern char* cm_PacketDeltaBase;
+extern char str_empty[];
 typedef struct BuildingRow557460 { unsigned char kind; char fields[0x24c]; } BuildingRow557460;
 
 int __cdecl cm_GetCommandStatus(int h);
@@ -257,7 +258,7 @@ void __cdecl he_RunDunkleEcke(char* dlg)
 		    fcn_00545e80)(*(int*) (gm_EntitySlotTable
 		    + *(unsigned short*) (hit + 0x27) * 0x21c + 4), -1, text, 0,
 		    0x5ec, *(int*) (hit + 1), *(int*) (dlg + 0xb4), 0,
-		    (char*) 0x6b5c60);
+		    str_empty);
 fail:
 		*(int*) (dlg + 0x84) = cm_SendSetHE(-1, dlg);
 		return;
@@ -337,7 +338,7 @@ fail:
 		    fcn_00545e80)(*(int*) (gm_EntitySlotTable
 		    + *(unsigned short*) (hit + 0x27) * 0x21c + 4), -1, text, 0,
 		    0x5ec, *(int*) (hit + 1), *(int*) (dlg + 0xb4), 0,
-		    (char*) 0x6b5c60);
+		    str_empty);
 		*(pos14_7f4c00*) (dlg + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
 		goto fail;
 	}

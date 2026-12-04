@@ -1,6 +1,7 @@
 #pragma intrinsic(strcpy, strcmpi)
 
 #include "Develop/Units/d3/d3_object.h"
+extern char gm_TownTable[];
 int __cdecl gm_AllocGebaeude(int a0, int a1);
 char* __cdecl strrchr(int a0, int a1);
 int __cdecl strcmpi(const char* a0, const char* a1);
@@ -12,12 +13,10 @@ int __cdecl sprintf(char* a0, const char* a1, ...);
 #define ADDR_868354 0x8103f4
 #define ADDR_868C30 0x810cd0
 #define ADDR_6A1BDC 0x64c15c
-#define ADDR_868060 0x810100
 #else
 #define ADDR_868354 0x868354
 #define ADDR_868C30 0x868c30
 #define ADDR_6A1BDC 0x6a1bdc
-#define ADDR_868060 0x868060
 #endif
 /* ADDRESS: GOLDTL 0x005109f0 */
 /* ADDRESS: GOLDDE 0x004fb6c0 */
@@ -47,7 +46,7 @@ void __cdecl gm_BindBuildingSceneObjects(int sceneObject)
 						if (*p == 0) break;
 						if (strcmpi(name, p) == 0) {
 							*(int*) (v + 0x65) = i;
-							strcpy((char*) (v + 5), (char*) (ADDR_868060 + i * 0x2f4));
+							strcpy((char*) (v + 5), (char*) ((int) gm_TownTable + i * 0x2f4));
 							break;
 						}
 						p += 0x2f4;

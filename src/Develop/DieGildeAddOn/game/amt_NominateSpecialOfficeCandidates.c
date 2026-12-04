@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+extern int g_current_year;
 
 typedef struct OfficeCandidateHit {
 	ENTITY_RECORD* p;
@@ -31,12 +32,10 @@ int __cdecl he_PostEntityMessage(int id, int arg, char* text1, unsigned char fla
 #define ADDR_664E34 0x664e34
 #endif
 #if defined(REBREW_GOLD)
-#define OFFICE_TIME (*(int*)0x770ae0)
-#define OFFICE_ENTITY_BASE 0x770b80
+#define OFFICE_TIME g_current_year
 #define OFFICE_ENTITY_END 0x7d5f82
 #else
 #define OFFICE_TIME gm_GameTime.a
-#define OFFICE_ENTITY_BASE 0x7f4ca0
 #define OFFICE_ENTITY_END 0x85a0a2
 #endif
 /* ADDRESS: GOLDTL 0x004ad2e0 */
@@ -76,7 +75,7 @@ void __cdecl amt_NominateSpecialOfficeCandidates(void)
 	}
 	count = 0;
 	memset(hits, 0, sizeof(hits));
-	rec = (ENTITY_RECORD*) OFFICE_ENTITY_BASE;
+	rec = (ENTITY_RECORD*) gm_EntitySlotTable;
 	do {
 		if (!(excludedMask & rec->entity_flags) && (requiredMask & rec->entity_flags) && rec->unk_00d >= 7 &&
 		    (rec->entity_state == 6 || rec->entity_state == 7 ||

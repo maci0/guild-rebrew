@@ -1,6 +1,8 @@
 #include <string.h>
 
 extern char* evt_ScriptSlots;
+extern void * g_14cb8e0;
+extern int g_14cb8e4;
 void* __cdecl m_alloc(int size, const char* tag);
 
 /* ADDRESS: GOLD 0x0042b050 */
@@ -55,8 +57,8 @@ int __cdecl evt_InitScriptEngine(void)
 	strcpy((char*) 0x14602c0, "#singlestep");
 	strcpy((char*) 0x14602d0, "#normalstep");
 	strcpy((char*) 0x14602e0, "#multistep");
-	*(int*) 0x14607a0 = 0;
-	*(int*) 0x14607a4 = 0;
+	*(int*) &g_14cb8e0 = 0;
+	g_14cb8e4 = 0;
 	*(int*) 0x14607a8 = 0;
 	return 1;
 }

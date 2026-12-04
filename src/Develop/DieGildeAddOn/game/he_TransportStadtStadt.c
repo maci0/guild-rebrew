@@ -19,6 +19,10 @@ extern int __cdecl cm_SendSetHE(int, char *);
 extern int __cdecl CompareVector3WithinTolerance(float *, float *, float);
 extern char *__cdecl gm_FindBuildingPrimarySlot(unsigned char *);
 extern void __cdecl io_FormatTextBuffer(char *, int, ...);
+extern char * d2_VisitedBuilding;
+extern char gm_EntityIdField[];
+extern int main_FrameHandlerStack[];
+extern char * sv_SelectedBuilding;
 extern void __cdecl he_MessageBoxQuickjump(int, int, char *, int, int, int, int,
 					   int, int);
 
@@ -135,23 +139,23 @@ void __cdecl he_TransportStadtStadt(char *transportEvent)
 		else
 			io_FormatTextBuffer(l_text, 0x1c44, v5);
 		v10 = g_774650;
-		if ((*(int *)(0x7e35c0 + v10 * 8) != 0x5ba910 ||
-		     (*(int *)0x7746c4 != (int)v5 &&
-		      (!gm_IsWarehouse((unsigned char *)v5) || !*(int *)0x7746cc ||
-		       (*(int *)0x7746c4 != (int)v5 &&
+		if ((*(int *)((char*) main_FrameHandlerStack + v10 * 8) != 0x5ba910 ||
+		     (*(int *) &d2_VisitedBuilding != (int)v5 &&
+		      (!gm_IsWarehouse((unsigned char *)v5) || !*(int *) &sv_SelectedBuilding ||
+		       (*(int *) &d2_VisitedBuilding != (int)v5 &&
 			(!gm_IsWarehouse((unsigned char *)v5) ||
-			 ((v1 = *(unsigned short *)*(int *)0x7746cc,
+			 ((v1 = *(unsigned short *)*(int *) &sv_SelectedBuilding,
 			   (v1 < 0x92 || v1 > 0x97) && v1 != 0x2db))))))) &&
 		    !(*(unsigned char *)(v4 + 0x20) & 1) &&
 		    !*(char *)(transportEvent + 0xf2)) {
 			v8 = gm_FindBuildingPrimarySlot((unsigned char *)v5);
 			if (v8)
-				he_MessageBoxQuickjump(*(int *)(0x7f4ca4 +
+				he_MessageBoxQuickjump(*(int *)(gm_EntityIdField +
 								*(unsigned short *)(transportEvent + 8) * 0x21c),
 						       *(int *)(v4 + 2), l_text, 0, 0x608,
 						       *(int *)(v5 + 1), *(int *)(v8 + 2), 0, 0);
 			else
-				he_MessageBoxQuickjump(*(int *)(0x7f4ca4 +
+				he_MessageBoxQuickjump(*(int *)(gm_EntityIdField +
 								*(unsigned short *)(transportEvent + 8) * 0x21c),
 						       *(int *)(v4 + 2), l_text, 0, 0x608,
 						       *(int *)(v5 + 1), -1, 0, 0);

@@ -6,6 +6,8 @@ extern unsigned char gm_ActiveTownIndex;
 extern char* gm_CityEntity;
 
 #include <string.h>
+extern char gm_EntitySlotTable[];
+extern char gm_TownTable[];
 
 int sprintf(char*, const char*, ...);
 char* __cdecl io_SelectDelimitedString(char*, int, int);
@@ -13,16 +15,6 @@ char* __cdecl io_SelectDelimitedString(char*, int, int);
 /* genitive ending test on the last character of a name */
 #define ENDS_APOSTROPHE(x) ((x)[strlen(x) - 1] == 's' || (x)[strlen(x) - 1] == 'z' || (unsigned char) (x)[strlen(x) - 1] == -0x21 || (x)[strlen(x) - 1] == 'x')
 
-#if defined(REBREW_GOLDDE)
-#define NAME_ENTITY_SLOTS 0x79cd40
-#define NAME_TOWN_TABLE 0x810100
-#elif defined(REBREW_GOLD)
-#define NAME_ENTITY_SLOTS 0x770b80
-#define NAME_TOWN_TABLE 0x7e3f40
-#else
-#define NAME_ENTITY_SLOTS 0x7f4ca0
-#define NAME_TOWN_TABLE 0x868060
-#endif
 
 /* ADDRESS: GOLDTL 0x005186c0 */
 /* ADDRESS: GOLDDE 0x00503130 */
@@ -45,14 +37,14 @@ int __cdecl io_FormatEntityNameMarkup(int entityIndex, unsigned char a2, unsigne
 		return 0;
 	}
 	if (entityIndex != 0xfffe) {
-		p = (unsigned char*) NAME_ENTITY_SLOTS + entityIndex * 0x21c;
+		p = (unsigned char*) gm_EntitySlotTable + entityIndex * 0x21c;
 	} else {
 		memset(loc, 0, 0x21c);
 		p = loc;
 		strcpy((char*) p + 0x30, g_14a5770[2]);
 	}
 	if (p == (unsigned char*) gm_CityEntity) {
-		strcpy(out, (char*) NAME_TOWN_TABLE + gm_ActiveTownIndex * 0x2f4);
+		strcpy(out, gm_TownTable + gm_ActiveTownIndex * 0x2f4);
 		if (a2 == 2) {
 			strcat(out, "s");
 		}

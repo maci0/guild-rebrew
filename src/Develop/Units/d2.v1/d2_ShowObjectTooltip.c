@@ -18,6 +18,7 @@ extern char s_6a9a28[]; /* "%s$N" */
 extern char s_6a9a30[]; /* "%i %s$N" */
 extern char s_6a9a38[]; /* "ToolTip\\ToolTip_Objekte_Handelsgut" */
 extern char s_6a9a5c[]; /* "ToolTip\\ToolTip_Objekte_Waffen" */
+extern char gm_EntitySlotTable[];
 
 int* __cdecl gm_LookupWeaponSpec(int);
 void __cdecl d2_PositionControl(int, int, int);
@@ -104,7 +105,7 @@ int __cdecl d2_ShowObjectTooltip(int itemId)
 		quality = gm_CalcBuildingProductivity((int) ent, slot, arr);
 		p = (char*) gm_FindBuildingOwner((int) ent);
 		if (p == 0) {
-			p = (char*) (0x7f4ca0 + *(unsigned short*) ((char*) ent + 0x27) * 0x21c);
+			p = (char*) (gm_EntitySlotTable + *(unsigned short*) ((char*) ent + 0x27) * 0x21c);
 		}
 		io_AppendText((char*) (0x22), (int) ((double) *(unsigned int*) (def + 0x22)
 				/ ((double) *(unsigned char*) (p + 0x81)

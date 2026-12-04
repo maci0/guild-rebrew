@@ -4,6 +4,10 @@ extern char str_empty;
 extern double g_665ed0;
 extern int gm_GameTimeSliceDword;
 extern unsigned char gm_ActiveTownIndex;
+extern int d2_ObjektNameTable[];
+extern int gm_GameTime;
+extern unsigned short gm_GameTimeHour;
+extern short gm_GameTimeTailWord;
 
 /* Out-parameter block of the entity search helper at 0x55be70. */
 typedef struct {
@@ -55,34 +59,16 @@ int __cdecl gm_GetMsgField(char*, char*);
 int __cdecl gm_GetMsgField(char*, char*);
 
 #if defined(REBREW_GOLDDE)
-#define EINBRUCH_TIME_HEAD (0x79cca0)
-#define EINBRUCH_TIME_NEXT (0x79cca4)
-#define EINBRUCH_TIME_TAIL (0x79ccac)
-#define EINBRUCH_PLAYER_BASE (0x79cd40)
-#define EINBRUCH_PLAYER_ID_BASE (0x79cd44)
 #define EINBRUCH_AMOUNT_FORMAT (0x6364dc)
-#define EINBRUCH_ITEM_NAMES (0x144c920)
 #define EINBRUCH_EMPTY_LOOT_TEXT (0x1450a30)
 #define EINBRUCH_TIME_SLICE (*(int*)0x79cca8)
 #elif defined(REBREW_GOLD) /* Gold twin GOLD 0x561cc0: loads at 0x561d7e..0x561f3b and 0x5627c6..0x562878 */
-#define EINBRUCH_TIME_HEAD (0x770ae0)
-#define EINBRUCH_TIME_NEXT (0x770ae4)
-#define EINBRUCH_TIME_TAIL (0x770aec)
-#define EINBRUCH_PLAYER_BASE (0x770b80)
-#define EINBRUCH_PLAYER_ID_BASE (0x770b84)
 #define EINBRUCH_AMOUNT_FORMAT (0x60d224)
-#define EINBRUCH_ITEM_NAMES (0x143c860)
 #define EINBRUCH_EMPTY_LOOT_TEXT (0x1440970)
 #define EINBRUCH_TIME_SLICE (gm_GameTimeSliceDword)
 #define flt_0_01 0.01f
 #else
-#define EINBRUCH_TIME_HEAD (0x7f4c00)
-#define EINBRUCH_TIME_NEXT (0x7f4c04)
-#define EINBRUCH_TIME_TAIL (0x7f4c0c)
-#define EINBRUCH_PLAYER_BASE (0x7f4ca0)
-#define EINBRUCH_PLAYER_ID_BASE (0x7f4ca4)
 #define EINBRUCH_AMOUNT_FORMAT (0x68bea4)
-#define EINBRUCH_ITEM_NAMES (0x14a79c0)
 #define EINBRUCH_EMPTY_LOOT_TEXT (0x14abad0)
 #define EINBRUCH_TIME_SLICE (gm_GameTimeSliceDword)
 #endif
@@ -91,10 +77,10 @@ int __cdecl gm_GetMsgField(char*, char*);
 #define MSG_COPY(dst) \
 	do { \
 		char* _msg = (dst); \
-		*(int*) _msg = *(int*) EINBRUCH_TIME_HEAD; \
-		*(int*) (_msg + 4) = *(int*) EINBRUCH_TIME_NEXT; \
+		*(int*) _msg = gm_GameTime; \
+		*(int*) (_msg + 4) = *(int*) &gm_GameTimeHour; \
 		*(int*) (_msg + 8) = EINBRUCH_TIME_SLICE; \
-		*(unsigned short*) (_msg + 12) = *(unsigned short*) EINBRUCH_TIME_TAIL; \
+		*(unsigned short*) (_msg + 12) = *(unsigned short*) &gm_GameTimeTailWord; \
 	} while (0)
 
 /* Advances the active message of the player object through its states. */
@@ -186,10 +172,10 @@ void __cdecl he_RunEinbruch(char* e)
 			s.radius = 5000.0f;
 			s.owner = e;
 			s.found = 0;
-			px = (char*) (EINBRUCH_PLAYER_BASE + *(unsigned short*) (pa + 0x27) * 0x21c);
+			px = (char*) ((int) gm_EntitySlotTable + *(unsigned short*) (pa + 0x27) * 0x21c);
 			if (he_DetectNearbyPatrolAction((int*) &s) != 0) {
 				*(int*) (e + 0xb4) = gm_TryRecordCrime(0x17, 1,
-				        *(int*) (EINBRUCH_PLAYER_ID_BASE + *(unsigned short*) (e + 8) * 0x21c),
+				        *(int*) ((int) gm_EntityIdField + *(unsigned short*) (e + 8) * 0x21c),
 				        *(int*) (px + 4), *(int*) (pa + 1));
 				*(int*) (e + 0xb8) = *(int*) ((char*) s.found + 4);
 				*(int*) (e + 0xbc) = *(int*) ((char*) s.found + 0xb0);
@@ -217,7 +203,7 @@ void __cdecl he_RunEinbruch(char* e)
 		if (*(int*) (e + 0xb4) == -1) {
 			goto fail;
 		}
-		px = (char*) (EINBRUCH_PLAYER_BASE + *(unsigned short*) (pb + 8) * 0x21c);
+		px = (char*) ((int) gm_EntitySlotTable + *(unsigned short*) (pb + 8) * 0x21c);
 		q = (char*) cm_GetCommandResult(*(int*) (e + 0xb4));
 		if (px != 0 && q != 0) {
 			cm_RequestLinkEvidence(*(int*) q, *(int*) (px + 4));
@@ -240,9 +226,9 @@ void __cdecl he_RunEinbruch(char* e)
 			pc = 0;
 			q = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
 			if (q != 0) {
-				pc = (char*) gm_LookupEntityRecordById(*(int*) (EINBRUCH_PLAYER_ID_BASE + *(unsigned short*) (q + 0x27) * 0x21c));
+				pc = (char*) gm_LookupEntityRecordById(*(int*) ((int) gm_EntityIdField + *(unsigned short*) (q + 0x27) * 0x21c));
 			}
-			px = (char*) (EINBRUCH_PLAYER_BASE + *(unsigned short*) (pb + 8) * 0x21c);
+			px = (char*) ((int) gm_EntitySlotTable + *(unsigned short*) (pb + 8) * 0x21c);
 			if (px != 0 && pc != 0) {
 				num = gm_ConvertUnitsToAmount((gm_RandomMod(0xc8) & 0xffff) + 0x226, (char) gm_ActiveTownIndex);
 				io_FormatTextBuffer(b200, 0x19ea, pa, num, *(unsigned short*) px);
@@ -299,12 +285,12 @@ void __cdecl he_RunEinbruch(char* e)
 		pa = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
 		pb = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
 		if (pb != 0) {
-			pc = (char*) gm_LookupEntityRecordById(*(int*) (EINBRUCH_PLAYER_ID_BASE + *(unsigned short*) (pb + 0x27) * 0x21c));
+			pc = (char*) gm_LookupEntityRecordById(*(int*) ((int) gm_EntityIdField + *(unsigned short*) (pb + 0x27) * 0x21c));
 		}
 		if (pa == 0 || pc == 0) {
 			goto fail;
 		}
-		px = (char*) (EINBRUCH_PLAYER_BASE + *(unsigned short*) (pa + 0x27) * 0x21c);
+		px = (char*) ((int) gm_EntitySlotTable + *(unsigned short*) (pa + 0x27) * 0x21c);
 		if (px == 0) {
 			*(int*) (e + 0x70) = -1;
 			return;
@@ -363,7 +349,7 @@ void __cdecl he_RunEinbruch(char* e)
 			flag = 0;
 		}
 		gm_TryRecordCrime(0x17, 1,
-		        *(int*) (EINBRUCH_PLAYER_ID_BASE + *(unsigned short*) (pb + 0x27) * 0x21c),
+		        *(int*) ((int) gm_EntityIdField + *(unsigned short*) (pb + 0x27) * 0x21c),
 		        *(int*) (px + 4), *(int*) (pa + 1));
 		if (flag != 0) {
 			memset(b400, 0, 0x400);
@@ -425,7 +411,7 @@ void __cdecl he_RunEinbruch(char* e)
 							num = 1;
 						}
 						sprintf(b100, "%i %s$A", num,
-						        *(char**) (*(unsigned short*) cnt2 * 8 + EINBRUCH_ITEM_NAMES));
+						        *(char**) (*(unsigned short*) cnt2 * 8 + (int) d2_ObjektNameTable));
 						strcat(b400, b100);
 						cm_SendSellObjekt(*(int*) (pb + 2), *(int*) (q + 2),
 						        *(unsigned short*) cnt2, *(int*) (cnt2 + 2),

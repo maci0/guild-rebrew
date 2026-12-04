@@ -5,6 +5,7 @@
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char gm_ActiveTownIndex;
 extern float g_664168;
+extern char gm_EntityIdField[];
 
 char* __cdecl gm_LookupEntityRecordById(int);
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
@@ -119,9 +120,9 @@ void __cdecl he_UpdateRobberyAction(char* action)
 		if (hits != 0) {
 			dmg = gm_ConvertUnitsToAmount(damage, gm_ActiveTownIndex);
 			io_FormatTextBuffer(buf, 0x1a6a, dmg);
-			he_MessageBoxQuickjump(*(int*) ((char*) 0x7f4ca4 + *(unsigned short*) (action + 8) * 0x21c),
+			he_MessageBoxQuickjump(*(int*) (gm_EntityIdField + *(unsigned short*) (action + 8) * 0x21c),
 			    -1, buf, 0, 0x5ec, *(int*) (ent + 1), -1, 0, 0);
-			cm_RequestMoveCredits(*(int*) ((char*) 0x7f4ca4 + *(unsigned short*) (action + 8) * 0x21c),
+			cm_RequestMoveCredits(*(int*) (gm_EntityIdField + *(unsigned short*) (action + 8) * 0x21c),
 			    -1, gm_ActiveTownIndex, dmg);
 		}
 		*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
@@ -200,7 +201,7 @@ ent0:
 	case 3:
 		i = *(int*) (action + 0xd8);
 		if (i <= 3 && *(int*) (action + 0xb4 + i * 4) != -1) {
-			if (gm_GetElapsedMinutes(action + 0x44, (char*) 0x7f4c00) > 0x1e0) {
+			if (gm_GetElapsedMinutes(action + 0x44, (char*) &gm_GameTime) > 0x1e0) {
 				*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 				gm_AddTime(action + 0x52, 0, 2, 0);
 				*(int*) (action + 0x84) = cm_SendSetHE(1, action);
@@ -244,7 +245,7 @@ ent0:
 			sprintf(text, (char*) 0x6a5a8c, *(int*) (ent + 1));
 			return;
 		}
-		if (gm_GetElapsedMinutes(action + 0x44, (char*) 0x7f4c00) > 0x1e0) {
+		if (gm_GetElapsedMinutes(action + 0x44, (char*) &gm_GameTime) > 0x1e0) {
 			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 			gm_AddTime(action + 0x52, 0, 2, 0);
 			*(int*) (action + 0x84) = cm_SendSetHE(1, action);

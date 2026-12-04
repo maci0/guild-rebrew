@@ -40,8 +40,6 @@ void __cdecl ch_WalkOnPath(char* obj)
 {
 #if defined(REBREW_GOLD)
 #define CH_WALK_MODEL_FIELD 0x200
-#define ch_UpdateTime (*(int*) 0x631054)
-#define d3_CurrentContextIndex (*(int*) 0x633444)
 #define g_6629c8 1.0
 #define g_6629c0 (*(float*) 0x5eb8a0)
 #define g_6629bc (*(float*) 0x5eb89c)

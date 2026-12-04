@@ -37,7 +37,7 @@ void __cdecl he_AllocTalentBoost(char* obj)
 		idx = *(unsigned short*) (obj + 8);
 		type = *(unsigned char*) (obj + 0xae);
 		shade = *(unsigned char*) (type + idx * 0x21c + 0x7f4d20);
-		t = (int) ((float) shade * *(float*) 0x664168 + *(float*) 0x6628a0);
+		t = (int) ((float) shade * *(float*) 0x664168 + flt_1_0);
 		tilt = (unsigned char) t;
 		tilt = (unsigned char) (tilt + 2);
 		tilt = (unsigned char) (tilt * 2);

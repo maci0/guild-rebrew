@@ -27,6 +27,8 @@ extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern unsigned char gm_ActiveTownIndex;
 extern int cm_PacketDeltaBase;
+extern char gm_EntityIdField[];
+extern int gm_SlotTableKindView[768];
 
 /* ADDRESS: GOLDTL 0x005099e0 */
 /* ADDRESS: GOLDDE 0x004f4a60 */
@@ -76,7 +78,7 @@ void __cdecl gm_TransferEntityBuildings(void *fromEntity, void *toEntity)
 			*(int *) (pkt + 0x58) = *(int *) ((char *) ent + 1);
 			*(int *) (pkt + 0x5c) = gm_CalculateGebaeudeValue(ent, *((signed char *) ent + 0x5c));
 			cm_SendCopyEntityData(pkt);
-			it = (void *) 0x7f4ca4;
+			it = (void *) gm_EntityIdField;
 			do {
 				if (*(int *) ((char *) it + 0x168) == (int) ent) {
 					int recipient = *(int *) it;
@@ -119,7 +121,7 @@ void __cdecl gm_TransferEntityBuildings(void *fromEntity, void *toEntity)
 		if ((*((unsigned char *) fromEntity + 2) == 5 || *((unsigned char *) fromEntity + 2) == 6
 			 || *((unsigned char *) fromEntity + 2) == 7)
 			&& toEntity == (void *) gm_CityEntity) {
-			it = (void *) 0x7f4ca4;
+			it = (void *) gm_EntityIdField;
 			do {
 				if ((*((unsigned char *) it - 2) == 6 || *((unsigned char *) it - 2) == 7)
 					&& *(int *) it != *(int *) ((char *) fromEntity + 4)) {
@@ -134,11 +136,11 @@ void __cdecl gm_TransferEntityBuildings(void *fromEntity, void *toEntity)
 		do {
 			j = 0;
 			do {
-				if ((*(unsigned char *) (i * 0x21c + 0x7f4ca2) == 6
-					 || *(unsigned char *) (i * 0x21c + 0x7f4ca2) == 7)
+				if ((*(unsigned char *) (i * 0x21c + (char*) gm_SlotTableKindView) == 6
+					 || *(unsigned char *) (i * 0x21c + (char*) gm_SlotTableKindView) == 7)
 					&& *(int *) ((i * 0x87 + j) * 4 + 0x7f4cfc) == *(int *) ((char *) fromEntity + 4)) {
 					io_FormatTextBuffer(buf, 0x1c4e, *(unsigned short *) fromEntity);
-					he_PostEntityMessage(*(int *) (i * 0x21c + 0x7f4ca4), -1, (int) buf, 0, 0x5f4,
+					he_PostEntityMessage(*(int *) (i * 0x21c + gm_EntityIdField), -1, (int) buf, 0, 0x5f4,
 								 "_NACHRICHTEN_HS_63");
 					i = 0x300;
 				}

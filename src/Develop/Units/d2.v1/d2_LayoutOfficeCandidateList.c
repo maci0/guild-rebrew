@@ -22,7 +22,7 @@ extern int g_14aadc8;
 #include "Develop/Units/d2.v1/gold_window.h"
 #define OFFICE_WINDOWS g_f8f120
 #define OFFICE_TITLE (*(int*)0x0143fc68)
-#define OFFICE_NAMES ((char**)0x0143ab0c)
+#define OFFICE_NAMES amt_OfficeNames
 #else
 #define OFFICE_WINDOWS ((D2_WIN*)d2_Windows)
 #define OFFICE_TITLE g_14aadc8

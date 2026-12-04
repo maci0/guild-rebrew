@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int tp_ch_PathGrid;
 extern float flt_100_0;
+extern float flt_0_0;
 char __cdecl d3sm_3D2SuperMap(int, float *, int *, int *, float *);
 int __cdecl d3_TraceTerrainSegment(int, float *, float *, int, int, int *, int *);
 
@@ -19,13 +20,13 @@ int __cdecl d3_StepProjectilePhysics(char *obj)
         *(int *)(obj + 0x58) = 0;
         return 0;
     }
-    fx = (((*(float *)(obj + 0x40) > *(float *)0x6628a8) ? flt_1_0 : *(float *)0x662a94) *
+    fx = (((*(float *)(obj + 0x40) > flt_0_0) ? flt_1_0 : *(float *)0x662a94) *
          (*(float *)(obj + 0x50) * *(float *)(obj + 0x40) * *(float *)(obj + 0x40))) *
          *(float *)0x6ad620 * *(float *)0x6660f8 * g_6628cc;
-    fy = (((*(float *)(obj + 0x44) > *(float *)0x6628a8) ? flt_1_0 : *(float *)0x662a94) *
+    fy = (((*(float *)(obj + 0x44) > flt_0_0) ? flt_1_0 : *(float *)0x662a94) *
          (*(float *)(obj + 0x44) * *(float *)(obj + 0x44) * *(float *)(obj + 0x50))) *
          *(float *)0x6ad620 * *(float *)0x6660f8 * g_6628cc;
-    fz = (((*(float *)(obj + 0x48) > *(float *)0x6628a8) ? flt_1_0 : *(float *)0x662a94) *
+    fz = (((*(float *)(obj + 0x48) > flt_0_0) ? flt_1_0 : *(float *)0x662a94) *
          (*(float *)(obj + 0x50) * *(float *)(obj + 0x48) * *(float *)(obj + 0x48))) *
          *(float *)0x6ad620 * *(float *)0x6660f8 * g_6628cc;
     inv = flt_1_0 / *(float *)(obj + 0x54);
@@ -34,13 +35,13 @@ int __cdecl d3_StepProjectilePhysics(char *obj)
     initial[2] = inv * fz * *(float *)0x6660ec;
     n = 0;
     while (n < remain) {
-        fx = (((*(float *)(obj + 0x10) > *(float *)0x6628a8) ? flt_1_0 : *(float *)0x662a94) *
+        fx = (((*(float *)(obj + 0x10) > flt_0_0) ? flt_1_0 : *(float *)0x662a94) *
              (*(float *)(obj + 0x10) * *(float *)(obj + 0x10) * *(float *)(obj + 0x50))) *
              *(float *)0x6ad620 * *(float *)0x6660f8 * g_6628cc;
-        fy = (((*(float *)(obj + 0x14) > *(float *)0x6628a8) ? flt_1_0 : *(float *)0x662a94) *
+        fy = (((*(float *)(obj + 0x14) > flt_0_0) ? flt_1_0 : *(float *)0x662a94) *
              (*(float *)(obj + 0x50) * *(float *)(obj + 0x14) * *(float *)(obj + 0x14))) *
              *(float *)0x6ad620 * *(float *)0x6660f8 * g_6628cc;
-        fz = (((*(float *)(obj + 0x18) > *(float *)0x6628a8) ? flt_1_0 : *(float *)0x662a94) *
+        fz = (((*(float *)(obj + 0x18) > flt_0_0) ? flt_1_0 : *(float *)0x662a94) *
              (*(float *)(obj + 0x50) * *(float *)(obj + 0x18) * *(float *)(obj + 0x18))) *
              *(float *)0x6ad620 * *(float *)0x6660f8 * g_6628cc;
         inv = flt_1_0 / *(float *)(obj + 0x54);

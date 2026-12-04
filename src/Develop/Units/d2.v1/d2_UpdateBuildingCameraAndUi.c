@@ -37,6 +37,7 @@ extern int g_7747c8;
 extern unsigned char** tp_d2_ActiveHudSlot;
 extern char g_7749e8;
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int main_FrameHandlerStack[];
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	int value_000;
@@ -80,7 +81,7 @@ void __cdecl d2_UpdateBuildingCameraAndUi(unsigned int flags)
 	int v2;
 
 	d = 0;
-	if (io_RightButtonReleased && (*(int*) (g_774650 * 8 + 0x7e35c0) != 0x59a340 || g_7746f0
+	if (io_RightButtonReleased && (*(int*) (g_774650 * 8 + (char*) main_FrameHandlerStack) != 0x59a340 || g_7746f0
 	    || d2_SelectedItem || d2_SelectedPerson || d2_SelectedBuilding)) {
 		sb_PlayVoice(g_7747b8, "MausclickRechts_s_01", 1, 0x3f, 0x7f, 0, 0);
 	}
@@ -125,7 +126,7 @@ void __cdecl d2_UpdateBuildingCameraAndUi(unsigned int flags)
 		d2_HandleEntityChooser();
 		gm_UpdateAmbientAnimals();
 		if (io_RightButtonReleased && d2_SelectedBuilding
-		    && *(int*) (g_774650 * 8 + 0x7e35c0) == 0x59a340) {
+		    && *(int*) (g_774650 * 8 + (char*) main_FrameHandlerStack) == 0x59a340) {
 			sv_ResetSelectionState();
 			goto done;
 		}

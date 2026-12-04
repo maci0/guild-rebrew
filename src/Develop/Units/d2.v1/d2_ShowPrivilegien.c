@@ -59,13 +59,14 @@ char* __cdecl he_fn_Handlung(void);
 char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl main_RunFrameLoop(void*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char g_6811b0[];
 #if defined(REBREW_GOLD)
 #define ADDR_1016198 0xf8f368
 #define PRIV_WINDOW_STRIDE 0x3c4
 #define PRIV_WINDOW_FIRST 0xf8f364
 #define PRIV_MESSAGE (*(char**) 0x144153c)
 #define PRIV_FORM ((char*) 0x62d480)
-#define str_dollar_C ((char*) 0x602548)
+#define str_dollar_C g_6811b0
 #define g_68b300 ((char*) 0x60c6a0)
 #define PRIV_DISABLED (*(int*) (d2_Controls + h * 0x2ec + 0x3c))
 #define PRIV_VALUE (*(int*) (d2_Controls + h * 0x2ec + 0x50))

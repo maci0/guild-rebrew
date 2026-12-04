@@ -6,6 +6,8 @@ extern unsigned char gm_ActiveTownIndex;
 extern char* gm_CityEntity;
 
 #include <string.h>
+extern char gm_EntitySlotTable[];
+extern char gm_TownTable[];
 
 int sprintf(char*, const char*, ...);
 char* __cdecl io_SelectDelimitedString(char*, int, int);
@@ -34,14 +36,14 @@ int __cdecl gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a
 		return 0;
 	}
 	if (entityIndex != 0xfffe) {
-		p = (char*) 0x7f4ca0 + entityIndex * 0x21c;
+		p = gm_EntitySlotTable + entityIndex * 0x21c;
 	} else {
 		memset(loc, 0, 0x21c);
 		p = (char*) loc;
 		strcpy((char*) p + 0x30, g_14a5770[2]);
 	}
 	if (p == (char*) gm_CityEntity) {
-		strcpy(nameOut, (char*) 0x868060 + gm_ActiveTownIndex * 0x2f4);
+		strcpy(nameOut, gm_TownTable + gm_ActiveTownIndex * 0x2f4);
 		if (a2 != 2) {
 			return 1;
 		}

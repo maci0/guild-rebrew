@@ -1,5 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char * cm_PacketDeltaBase;
+extern int d2_SelectedEntityUiFlags;
 unsigned short* __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl gm_GetStorageSlotCapacity(char*, int);
 int __cdecl gm_GetMsgField(char*, char*);
@@ -192,7 +194,7 @@ int __cdecl d2_SyncProduktionSlotGrid(int ctx, char* panel)
         v13 = &v13[0xe];
     } while ((int) v13 < 0x779150);
 
-    if ((*(unsigned int*) 0x7746d8 & 0x200) && *(int*) 0x14ce8d8 &&
+    if ((*(unsigned int*) &d2_SelectedEntityUiFlags & 0x200) && *(int*) 0x14ce8d8 &&
         !CountDisplayCounters()) {
         v7 = (int*) 0x778dc0;
         do {
@@ -208,7 +210,7 @@ int __cdecl d2_SyncProduktionSlotGrid(int ctx, char* panel)
                     v12 = *(unsigned int*) (v10 + 0x1c) + 1;
                 }
                 cm_BeginPacketFieldDelta((void*) v10, *(unsigned int*) (v10 + 2));
-                cm_AppendCommandSyncField(4, 1, (v10 - *(int*) 0xaed32c) + 0x1c, &v12);
+                cm_AppendCommandSyncField(4, 1, (v10 - *(int*) &cm_PacketDeltaBase) + 0x1c, &v12);
                 cm_SendSetAttribute();
                 *(int*) (v10 + 0x1c) = v12;
             }

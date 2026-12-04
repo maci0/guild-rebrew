@@ -31,6 +31,8 @@ extern char s_6a4008[]; /* "Wappen" */
 extern char s_6a3ffc[]; /* "Geschlecht" */
 extern char s_6a3ff4[]; /* "Glauben" */
 extern char s_6a3fe0[]; /* "Menu\\CHOOSEPLAYER" */
+extern int d2_RadioGroupItems[1];
+extern int d2_WindowMetricsView[1];
 
 int __cdecl d2_CreateRadioGroup(int, ...);
 void __cdecl d2_AddToRadioGroup(int, int);
@@ -52,12 +54,8 @@ int __cdecl d2_CreateButtonRow(int, int, int*, int, int, int);
 int __cdecl main_RunFrameLoop(int (__cdecl*)(void), int);
 
 #if defined(REBREW_GOLDDE)
-#define PLAYER_WINDOW_HEIGHT 0xfbb3ac
-#define PLAYER_RADIO_SELECTED 0xfd2028
 #define PLAYER_RADIO_IDS 0xfd202c
 #else
-#define PLAYER_WINDOW_HEIGHT 0x1015f4c
-#define PLAYER_RADIO_SELECTED 0x102cbc8
 #define PLAYER_RADIO_IDS 0x102cbcc
 #endif
 /* ADDRESS: GOLDTL 0x0053d490 */
@@ -123,7 +121,7 @@ int __cdecl d2_RunChoosePlayerDialog(int a0, int a1)
 	s2b = (char*) v11[1];
 	d2_SetForm(dlg, 5);
 	io_AppendText((char*) (0x1adb));
-	rows = (*(int*) (d2_CurrentWindowId * 0x3cc + PLAYER_WINDOW_HEIGHT) - 0x20) / 0x30;
+	rows = (*(int*) (d2_CurrentWindowId * 0x3cc + (int) d2_WindowMetricsView) - 0x20) / 0x30;
 	list = d2_CreateRadioGroup(0);
 	for (i = 0; i < 8; i++) {
 		id = d2_AddElementToWindow((i % rows) * 0x30 + 0x50,
@@ -243,7 +241,7 @@ int __cdecl d2_RunChoosePlayerDialog(int a0, int a1)
 			g_7e23e2 = 0x12;
 			g_7e23e4 = ((D2_CONTROL_TL*)d2_Controls)[
 			     *(int*) (((list * 8 - list) * 5
-					   + *(int*) (list * 0x8c + PLAYER_RADIO_SELECTED)) * 4
+					   + *(int*) (list * 0x8c + (int) d2_RadioGroupItems)) * 4
 				       + PLAYER_RADIO_IDS)
 				]
 			    .value_008;

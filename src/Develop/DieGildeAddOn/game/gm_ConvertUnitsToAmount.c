@@ -1,12 +1,10 @@
+extern char g_699398[];
 #if defined(REBREW_GOLDDE)
 #define GM_UNIT_DESC_BASE 0x810154
-#define GM_UNIT_RATE_BASE 0x643b3c
 #elif defined(REBREW_GOLD)
 #define GM_UNIT_DESC_BASE 0x7e3f94
-#define GM_UNIT_RATE_BASE 0x61a88c
 #else
 #define GM_UNIT_DESC_BASE 0x8680b4
-#define GM_UNIT_RATE_BASE 0x6995bc
 #endif
 
 /* ADDRESS: GOLDTL 0x0050b750 */
@@ -18,5 +16,5 @@ int __cdecl gm_ConvertUnitsToAmount(int value, int index)
 
 	index &= 0xff;
 	e = *(unsigned short*) (GM_UNIT_DESC_BASE + index * 756);
-	return *(int*) (GM_UNIT_RATE_BASE + e * 4) * value;
+	return *(int*) (((int) g_699398 + 0x224) + e * 4) * value;
 }

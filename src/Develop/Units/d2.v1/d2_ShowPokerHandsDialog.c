@@ -19,7 +19,6 @@ void __cdecl d2_DestroyForm(int);
 #if defined(REBREW_GOLDDE)
 #define POKER_FORM 0x65710c
 #define POKER_BUTTON_TEXT 0x145aba4
-#define POKER_WINDOW_METRIC 0xfbb3ac
 #define POKER_WINDOW_EXTENT 0xfbb5f4
 #define POKER_QUIT_FLAG 0x14737e0
 #define POKER_WINDOW_CLOSE 0x71d770
@@ -35,7 +34,6 @@ void __cdecl d2_DestroyForm(int);
 #else
 #define POKER_FORM 0x6ad604
 #define POKER_BUTTON_TEXT 0x14b5c44
-#define POKER_WINDOW_METRIC 0x1015f4c
 #define POKER_WINDOW_EXTENT 0x1016194
 #define POKER_QUIT_FLAG 0x14ce8e0
 #define POKER_WINDOW_CLOSE 0x774654
@@ -65,7 +63,7 @@ void __cdecl d2_ShowPokerHandsDialog(void)
   d2_SetForm(v2,3);
   d2_CreateButtonRow((d2_CurrentWindowId),0,&v4,1,(*(char **)POKER_BUTTON_TEXT));
   d2_SetForm(v2,2);
-  v8 = *(int *)((d2_CurrentWindowId) * 0x3cc + POKER_WINDOW_METRIC) - 0xd2;
+  v8 = *(int *)((d2_CurrentWindowId) * 0x3cc + (int) d2_WindowMetricsView) - 0xd2;
   v3 = (d2_CurrentWindowId);
   d2_SetForm(v2,4);
   d2_CreateWindowScrollbar(0,0,(d2_CurrentWindowId),v3,0x35,&v7,&v6,&v5);

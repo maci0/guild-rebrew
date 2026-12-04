@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/d3_d3d.h"
+extern float flt_1;
 
 /* ADDRESS: GOLD 0x00436510 */
 void __cdecl d3d_DrawTriangleList(int a, int b, unsigned int c)
@@ -8,10 +9,10 @@ void __cdecl d3d_DrawTriangleList(int a, int b, unsigned int c)
 
 	(void)a;
 	if (c > 2) {
-		obj = *(void **)0x633418;
+		obj = d3d_Device;
 		result = ((int (__stdcall *)(void *, int, int, int, unsigned int, int))(*(void ***)obj)[0x70 / 4])(
 			obj, 4, 0x1c4, b, c, 0x1c);
-		*(int *)0x14661a4 = result;
+		d3d_LastResult = result;
 		if (result)
 			d3d_LogResultError((char*)0x5f944c, 0x1f0, (char*)0x5f98c8);
 	}
@@ -180,7 +181,7 @@ void __cdecl d3d_SetViewportProjection(float width, float height, float x, float
             d3d_LogResultError((char*)0x5f944c, 0x2a2, (char*)0x5fa270);
         matrix[15] = nearClip;
         matrix[11] = 1.0f;
-        matrix[10] = nearClip / (farClip - nearClip) + *(float*)0x5eb780;
+        matrix[10] = nearClip / (farClip - nearClip) + flt_1;
         object = d3d_Device;
         d3d_LastResult = ((int (__stdcall*)(void*, int, void*))
             (*(void***)object)[25])(object, 3, matrix);

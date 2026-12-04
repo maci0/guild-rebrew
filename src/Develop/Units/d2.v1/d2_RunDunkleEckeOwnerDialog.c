@@ -1,11 +1,4 @@
 #include <string.h>
-#if defined(REBREW_GOLDDE)
-#define EVIDENCE_ENTITY_BASE 0x79cd40
-#define EVIDENCE_EMPTY_TEXT 0x62b800
-#else
-#define EVIDENCE_ENTITY_BASE 0x7f4ca0
-#define EVIDENCE_EMPTY_TEXT 0x6811b0
-#endif
 
 
 /* Slot row passed to d2_BuildPersonStatusDesc/d2_DrawPersonCard. */
@@ -74,6 +67,8 @@ int __cdecl main_RunFrameLoop(void* fn, int id);
 void __cdecl d2_DestroyForm(int h);
 
 #pragma optimize("y", off)
+extern char gm_EntitySlotTable[];
+extern char str_dollar_C[];
 /* ADDRESS: GOLDTL 0x005a2580 */
 /* ADDRESS: GOLDDE 0x00587400 */
 void __cdecl d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* entry)
@@ -117,12 +112,12 @@ void __cdecl d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* en
 		for (j = 0; j < 3; j++, p += 4) {
 			int out1;
 			int out2;
-			if (gm_GetStraftatEvidenceOffer(*(int*) p, (*(unsigned short*) (building + 0x27)) * 540 + EVIDENCE_ENTITY_BASE,
+			if (gm_GetStraftatEvidenceOffer(*(int*) p, (*(unsigned short*) (building + 0x27)) * 540 + (int) gm_EntitySlotTable,
 				&out1, &out2, &idx[j])) {
 				if (seen[j] != *(int*) p) {
 					changed = 1;
 				}
-				sel[j].who = (char*) ((out2 & 0xffff) * 540 + EVIDENCE_ENTITY_BASE);
+				sel[j].who = (char*) ((out2 & 0xffff) * 540 + (int) gm_EntitySlotTable);
 				seen[j] = *(int*) p;
 				vals[j] = out1;
 			} else if (seen[j] != -1) {
@@ -161,7 +156,7 @@ void __cdecl d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* en
 				}
 			}
 			d2_SetForm(h, 2);
-			io_AppendText((char*) (EVIDENCE_EMPTY_TEXT));
+			io_AppendText((char*) ((int) str_dollar_C));
 			if (found) {
 				io_AppendText((char*) (0x18a8));
 			} else if (*(int*) (entry + 0x28) < gm_GameTime) {

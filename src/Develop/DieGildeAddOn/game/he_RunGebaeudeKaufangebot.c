@@ -11,6 +11,9 @@ extern int g_100f884;
 extern int gm_GameTime;
 extern double dbl_1_5;
 extern float flt_0_01;
+extern char gm_EntityIdField[];
+extern char gm_EntitySlotTable[];
+extern int gm_SlotTableKindView[768];
 
 char* __cdecl gm_LookupEntityRecordById(int id);
 char* __cdecl gm_SearchTable67(int id);
@@ -52,7 +55,7 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 			he_FreeAction(e);
 			return;
 		}
-		type = *(unsigned char*) (*(unsigned short*) (p + 0x25) * 0x21c + 0x7f4ca2);
+		type = *(unsigned char*) (*(unsigned short*) (p + 0x25) * 0x21c + (char*) gm_SlotTableKindView);
 		if (type == 6 || type == 7) {
 			d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox_NULL", 0x5ec);
 			d2_SetForm(*(int*) (*(char**) (e + 0x74) + 8), 0);
@@ -80,14 +83,14 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 		} else {
 			k = 0;
 			ptype = ((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*p].category;
-			c = *(unsigned short*) (*(unsigned short*) (p + 0x25) * 0x21c + 0x7f4ca0);
+			c = *(unsigned short*) (*(unsigned short*) (p + 0x25) * 0x21c + gm_EntitySlotTable);
 			if (gm_StartFilteredEntitySearch(2, 4, c, 5, ptype) != 0) {
 				do {
 					k++;
 				} while (gm_FindNextFilteredEntity());
 			}
 			if (k <= 1) {
-				ptype = *(unsigned char*) (*(unsigned short*) (p + 0x25) * 0x21c + 0x7f4ca2);
+				ptype = *(unsigned char*) (*(unsigned short*) (p + 0x25) * 0x21c + (char*) gm_SlotTableKindView);
 				if (ptype == 6 || ptype == 7 || ptype == 5) {
 					f = 8.0f;
 				} else {
@@ -101,7 +104,7 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 			io_FormatTextBuffer(buf, 0x17e9, *(unsigned short*) (p + 0x27), p);
 			he_MessageBoxQuickjump(*(int*) (q + 2), -1, buf, 0, 0x5ec, *(int*) (p + 1), -1, 0, 0);
 			cm_RequestChangeBits(*(int*) (p + 1), 0x5a, 2, 2, 0x200);
-			cm_RequestTransferCurrencyNoKill(*(int*) (*(unsigned short*) (p + 0x25) * 0x21c + 0x7f4ca4),
+			cm_RequestTransferCurrencyNoKill(*(int*) (*(unsigned short*) (p + 0x25) * 0x21c + gm_EntityIdField),
 				*(int*) (q + 2), gm_ActiveTownIndex, *(int*) (e + 0xb0));
 			if (*(short*) (p + 0x27) == *(short*) (p + 0x25)) {
 				cm_SendSetGebBesitzer(*(int*) (p + 1), *(int*) (q + 2), *(int*) (q + 2));
@@ -132,7 +135,7 @@ void __cdecl he_RunGebaeudeKaufangebot(char* e)
 			io_FormatTextBuffer(buf, 0x17e9, *(unsigned short*) (p + 0x27), p);
 			he_MessageBoxQuickjump(*(int*) (q + 2), -1, buf, 0, 0x5ec, *(int*) (p + 1), -1, 0, 0);
 			cm_RequestChangeBits(*(int*) (p + 1), 0x5a, 2, 2, 0x200);
-			cm_RequestTransferCurrencyNoKill(*(int*) (*(unsigned short*) (p + 0x25) * 0x21c + 0x7f4ca4),
+			cm_RequestTransferCurrencyNoKill(*(int*) (*(unsigned short*) (p + 0x25) * 0x21c + gm_EntityIdField),
 				*(int*) (q + 2), gm_ActiveTownIndex, *(int*) (e + 0xb0));
 			if (*(short*) (p + 0x27) == *(short*) (p + 0x25)) {
 				cm_SendSetGebBesitzer(*(int*) (p + 1), *(int*) (q + 2), *(int*) (q + 2));

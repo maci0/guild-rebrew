@@ -1,10 +1,11 @@
+extern unsigned short gm_LocalPlayerSlot;
 /* ADDRESS: GOLDTL 0x005373b0 */
 void __cdecl main_PopFrameLoopsToBase(void)
 {
     int a;
     int b;
 
-    if (*(unsigned short*) 0x774970 == 0xffff) {
+    if (gm_LocalPlayerSlot == 0xffff) {
         return;
     }
     a = *(int*) 0x774650;

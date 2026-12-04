@@ -66,7 +66,7 @@ void __cdecl d2_RunSellGebaeudeDialog(char* e)
 
 
 
-			if (gm_CheckEntityStock((char*) (0x7f4ca0 +
+			if (gm_CheckEntityStock((char*) (gm_EntitySlotTable +
 			                          gm_LocalPlayerSlot * 0x21c),
 			                 gm_ConvertUnitsToAmount(d2_GetControlValue(ctl), gm_ActiveTownIndex), gm_ActiveTownIndex)) {
 				*(char*) (pkt + 4) = 0x21;

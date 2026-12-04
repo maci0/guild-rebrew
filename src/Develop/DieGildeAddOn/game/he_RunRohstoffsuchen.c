@@ -31,6 +31,8 @@ extern void __cdecl io_FormatTextBuffer(char* buf, int id, ...);
 extern void __cdecl he_MessageBoxQuickjump(int a, int b, char* c, int d, int e,
 	int f, int g, int h, char* i);
 extern void __cdecl he_AssignActionSlot(int a, int b, int c, int d);
+extern char gm_EntityIdField[];
+extern int gm_SlotTableKindView[768];
 
 /* ADDRESS: GOLDTL 0x005797a0 */
 /* ADDRESS: GOLDDE 0x0055f600 */
@@ -168,9 +170,9 @@ void __cdecl he_RunRohstoffsuchen(char* event)
 			}
 		}
 		i = *(unsigned short*) (event + 8) * 0x21c;
-		if ((*(char*) (i + 0x7f4ca2) == 6 || *(char*) (i + 0x7f4ca2) == 7)
+		if ((*(char*) (i + (char*) gm_SlotTableKindView) == 6 || *(char*) (i + (char*) gm_SlotTableKindView) == 7)
 			&& (count == 0 || (*(unsigned char*) (count + 0x1b4) & 1) == 0))
-			he_MessageBoxQuickjump(*(int*) (i + 0x7f4ca4), -1, text, 0, 0x5ec,
+			he_MessageBoxQuickjump(*(int*) (i + gm_EntityIdField), -1, text, 0, 0x5ec,
 				*(int*) (search + 1), -1, 0, name);
 	}
 	p8c = (unsigned int*) (event + 0x8c);

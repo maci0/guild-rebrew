@@ -9,16 +9,16 @@ extern short gm_GameTimeTailWord;
 extern unsigned char* g_entity_ptr;
 extern char* gm_CityEntity;
 extern char gm_EntityIdField[];
+extern float flt_0_6;
+extern float flt_100_0;
 #if defined(REBREW_GOLD)
 #define CANNON_SND_NAME ((char*) 0x5f36e0)
 #define CANNON_FLT_662A3C 0x5eb91c
 #define CANNON_FLT_664138 0x5eceb0
 #define CANNON_FLT_662B30 0x5eba04
-#define CANNON_FLT_662CF8 0x5ebb40
 #define CANNON_FLT_6640CC 0x5ebb68
 #define CANNON_FLT_6628BC 0x5eb79c
 #define CANNON_FLT_6652C8 0x5ee024
-#define CANNON_FLT_662D34 0x5ee020
 #define CANNON_FLT_6629D0 0x5eb8b0
 #define CANNON_FLT_66414C 0x5ebb30
 #else
@@ -27,11 +27,9 @@ extern char g_677640[];
 #define CANNON_FLT_662A3C 0x662a3c
 #define CANNON_FLT_664138 0x664138
 #define CANNON_FLT_662B30 0x662b30
-#define CANNON_FLT_662CF8 0x662cf8
 #define CANNON_FLT_6640CC 0x6640cc
 #define CANNON_FLT_6628BC 0x6628bc
 #define CANNON_FLT_6652C8 0x6652c8
-#define CANNON_FLT_662D34 0x662d34
 #define CANNON_FLT_6629D0 0x6629d0
 #define CANNON_FLT_66414C 0x66414c
 #endif
@@ -189,13 +187,13 @@ void __cdecl gm_ApplyCannonImpact(int applyDamage, int impactId, int projectileP
 			scale = s1;
 		}
 		scale = scale * *(float*) (in + 0x58);
-		if (scale <= *(float*) CANNON_FLT_662CF8) {
+		if (scale <= flt_100_0) {
 			continue;
 		}
 		count = count + 1;
 		tmp = scale * 0.01f;
-		if (tmp >= *(float*) CANNON_FLT_662CF8) {
-			tmp = *(float*) CANNON_FLT_662CF8;
+		if (tmp >= flt_100_0) {
+			tmp = flt_100_0;
 		}
 		best = rec;
 		for (i = 0; i < 3; i++) {
@@ -241,7 +239,7 @@ void __cdecl gm_ApplyCannonImpact(int applyDamage, int impactId, int projectileP
 	                 7.0f, 8.0f, *(int*) &col);
 	if (count != 0) {
 		f1 = rr * *(float*) CANNON_FLT_6652C8;
-		f2 = rr * *(float*) CANNON_FLT_662D34;
+		f2 = rr * flt_0_6;
 		f3 = rr * *(float*) CANNON_FLT_6629D0;
 	} else {
 		f1 = rr * 0.01f;

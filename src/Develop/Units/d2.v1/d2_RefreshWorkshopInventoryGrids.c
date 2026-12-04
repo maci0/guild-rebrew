@@ -1,4 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int d2_CurrentWindowId;
+extern int d2_FormPageWindows[1];
+extern int d2_Windows[96];
 
 int __cdecl d2_SetForm(int win, int layer);
 int __cdecl d2_AddElementToWindow(int x, int y, int id, int win);
@@ -10,19 +13,13 @@ void __cdecl d2_UpdateProduktionSlotTile(int a0, int a1, int* rect, int w, int n
                           unsigned int a5);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x57beb0: addresses read from its body (D18) */
-#define ADDR_1038144 0xfdd5a4
-#define ADDR_1015F40 0xfbb3a0
 #define ADDR_778D50 0x7210d0
-#define ADDR_772514 0x71b834
 #define ADDR_778DA0 0x721120
 #define ADDR_779130 0x7214b0
 #define ADDR_779158 0x7214d8
 #define ADDR_7798AC 0x721c2c
 #else
-#define ADDR_1038144 0x1038144
-#define ADDR_1015F40 0x1015f40
 #define ADDR_778D50 0x778d50
-#define ADDR_772514 0x772514
 #define ADDR_778DA0 0x778da0
 #define ADDR_779130 0x779130
 #define ADDR_779158 0x779158
@@ -41,15 +38,15 @@ void __cdecl d2_RefreshWorkshopInventoryGrids(int dialog, int form, int a2, unsi
 	int* v;
 	char* tbl;
 
-	idx = *(int*) ((form + dialog * 0xaf) * 4 + ADDR_1038144);
-	p = (int*) ADDR_1015F40 + idx * 0xf3;
+	idx = *(int*) ((form + dialog * 0xaf) * 4 + (int) d2_FormPageWindows);
+	p = d2_Windows + idx * 0xf3;
 	v1 = p[3];
 
 	d2_SetForm(dialog, form);
 
 	for (v = (int*) ADDR_778D50; (int) v < ADDR_778DA0; v += 5) {
 		if (*v == -1) {
-			*v = d2_AddElementToWindow(0, 0, 0x743, *(int*) ADDR_772514);
+			*v = d2_AddElementToWindow(0, 0, 0x743, d2_CurrentWindowId);
 		}
 	}
 
@@ -57,7 +54,7 @@ void __cdecl d2_RefreshWorkshopInventoryGrids(int dialog, int form, int a2, unsi
 
 	for (v = (int*) ADDR_779130; (int) v < ADDR_779158; v += 5) {
 		if (*v == -1) {
-			*v = d2_AddElementToWindow(0, 0, 0x743, *(int*) ADDR_772514);
+			*v = d2_AddElementToWindow(0, 0, 0x743, d2_CurrentWindowId);
 		}
 	}
 

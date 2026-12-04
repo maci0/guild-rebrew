@@ -19,6 +19,7 @@ extern char s_68be9c[];
 extern char s_68bea4[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+extern int d2_ObjektNameTable[];
 
 
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
@@ -307,7 +308,7 @@ label_1bc:
 						if (cnt <= 0) {
 							cnt = 1;
 						}
-						sprintf(str, s_68be9c, cnt, *(int*) (*(unsigned short*) q * 8 + 0x14a79c0));
+						sprintf(str, s_68be9c, cnt, *(int*) (*(unsigned short*) q * 8 + (char*) d2_ObjektNameTable));
 						strcat(msg, str);
 						cm_SendSellObjekt(*(int*) (i + 2), *(int*) (h + 2), *(unsigned short*) q, cnt, gm_ActiveTownIndex, 0);
 						val = (int) ((double) gm_GetSeasonPrice(*(unsigned short*) q, gm_ActiveTownIndex) * cnt + val);

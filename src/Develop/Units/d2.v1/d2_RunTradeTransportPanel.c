@@ -22,6 +22,7 @@ extern char* d2_SelectedBuilding;
 extern int g_776c60[];
 extern int g_774698;
 extern int d2_ObjektNameTable[];
+extern char * g_773d78;
 
 unsigned short* __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl d2_LoadForm(int, int, char*);
@@ -283,7 +284,7 @@ int __cdecl d2_RunTradeTransportPanel(int entity, int flags)
 				*(int*) ((int) g_00f8f080 + k + 0x2c) = 1;
 			}
 		}
-		f.v14 = *(int*) 0x6f1bc8;
+		f.v14 = *(int*) &g_773d78;
 	}
 
 	/* 0x5bab17: table-row pointer for the first selected entity */

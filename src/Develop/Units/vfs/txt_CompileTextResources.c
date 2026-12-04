@@ -50,7 +50,6 @@ char* __cdecl strncat(char* dst, char* src, int n);
 #define g_14b7320 ((int *)0x144c1e0)
 #define g_14b731c ((int *)0x144c1dc)
 #define g_14a0b20 ((unsigned char *)0x14359c0)
-#define str_empty ((char *)0x631090)
 #define g_6b7f9c (*(int *)0x6333bc)
 #define g_6b7fa4 (*(int *)0x6333c4)
 #define g_11bb000 ((int *)0x114fe60)

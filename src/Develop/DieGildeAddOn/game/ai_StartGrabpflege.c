@@ -1,12 +1,10 @@
+extern char gm_EntityIdField[];
 #if defined(REBREW_GOLD)
 #define GRABPFLEGE_TABLE_END 0x7d60fc
-#define GRABPFLEGE_OWNER_FIELD 0x770b84
 #elif defined(REBREW_GOLDDE)
 #define GRABPFLEGE_TABLE_END 0x8022bc
-#define GRABPFLEGE_OWNER_FIELD 0x79cd44
 #else
 #define GRABPFLEGE_TABLE_END 0x85a21c
-#define GRABPFLEGE_OWNER_FIELD 0x7f4ca4
 #endif
 
 #include <string.h>
@@ -83,7 +81,7 @@ void __cdecl ai_StartGrabpflege(char* obj)
 		memset(s, 0, sizeof(s));
 		c = (char*) *(int*) (obj + 0x16c);
 		*(char*) (s + 4) = 0x8d;
-		*(int*) (s + 8) = *(int*) (*(unsigned short*) (c + 0x27) * 0x21c + GRABPFLEGE_OWNER_FIELD);
+		*(int*) (s + 8) = *(int*) (*(unsigned short*) (c + 0x27) * 0x21c + (int) gm_EntityIdField);
 		*(int*) (s + 0xc) = *(int*) (c + 1);
 		*(int*) (s + 0x28) = gm_GameTime.a;
 		*(int*) (s + 0x2c) = gm_GameTime.b;

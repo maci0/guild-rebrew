@@ -15,6 +15,7 @@ extern unsigned char* g_entity_ptr;
 extern char* gm_CityEntity;
 extern char gm_EntitySlotTable[];
 extern char gm_EntityIdField[];
+extern unsigned char gm_CrimeGrid[1];
 
 int __cdecl gm_RandomMod(unsigned short);
 char* __cdecl gm_SearchTable67(int);
@@ -114,7 +115,7 @@ int __cdecl ai_CalcAngriff(char* attackerRec, int a2)
 			}
 			if (*(int*) (p + 0x61) != 0 && gm_PosToStatsGrid(*(int*) (p + 0x61) + 0x4c, &a, &b) != 0) {
 				r = (b + a * 8) * 0x18;
-				cell = (Cell99ef80*) ((char*) 0x99ef80 + r);
+				cell = (Cell99ef80*) ((char*) gm_CrimeGrid + r);
 				w = 1.0f - ((float) cell->demand * *(float*) 0x662a34 + cell->supply) / fmax;
 			} else {
 				w = 0.0f;

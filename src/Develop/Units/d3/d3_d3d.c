@@ -39,7 +39,7 @@ void __cdecl d3_ClearViewport(void)
 		v.d = *(int*) 0xfc293c;
 		obj = *(void**) 0x63341c;
 		r = ((ObjFn) *(void**) (*(int*) obj + 0x50))(obj, 1, &v, mask, *(int*) 0x6334a0, 1.0f, 0);
-		*(int*) 0x14661a4 = r;
+		d3d_LastResult = r;
 		if (r != 0) {
 			d3d_LogResultError((char*) 0x5f944c, 0x145, (char*) 0x5f9570);
 		}

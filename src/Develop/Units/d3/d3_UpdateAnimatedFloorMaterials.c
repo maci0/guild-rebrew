@@ -15,7 +15,6 @@ int __cdecl d3_FindTextureVariant(int, int);
 
 #if defined(REBREW_GOLD)
 char* __cdecl d3_FindTextureFrame(int, char);
-#define d3_TextureBank (*(int*)0xfb9074)
 #define g_662ea8 ((unsigned int*)0x5ebc60)
 #define g_662cd0 (*(double*)0x5ebb08)
 #define g_662cc0 (*(double*)0x5ebaf8)

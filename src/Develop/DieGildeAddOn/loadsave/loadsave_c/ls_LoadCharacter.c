@@ -39,21 +39,19 @@ extern int __cdecl d3_SelectSceneContext(int, int);
 extern unsigned short* __cdecl gm_StartFilteredEntitySearch(int, ...);
 extern int __cdecl init_EnsureObjektSceneContext(char*);
 extern int __cdecl init_AllocateGebaeudeSceneSlot(char*);
+extern void * ch_CharacterSlots[];
+extern char gm_EntitySlotTable[];
 
 
 /* Laedt die gespeicherten Figurendatensaetze, wandelt gespeicherte
  * Aktions-/Lagerkennungen zurueck in Zeiger und baut die Meshes neu auf. */
 #if defined(REBREW_GOLDDE)
-#define LS_CHARACTERS 0x1474f20
 #define LS_CHARACTERS_END 0x1475b20
 #define LS_ACTION_DESCRIPTORS 0x1475b40
-#define LS_ENTITY_BEGIN 0x79cd40
 #define LS_ENTITY_END 0x802140
 #else
-#define LS_CHARACTERS 0x14d0020
 #define LS_CHARACTERS_END 0x14d0c20
 #define LS_ACTION_DESCRIPTORS 0x14d0c40
-#define LS_ENTITY_BEGIN 0x7f4ca0
 #define LS_ENTITY_END 0x85a0a0
 #endif
 /* ADDRESS: GOLDTL 0x005238c0 */
@@ -109,7 +107,7 @@ int __cdecl ls_LoadCharacter(void* stream)
 			i++;
 		} while (i < count);
 	}
-	list = (unsigned int**) LS_CHARACTERS;
+	list = (unsigned int**) ch_CharacterSlots;
 	do {
 		rec = (char*) *list;
 		if (rec != 0) {
@@ -166,7 +164,7 @@ int __cdecl ls_LoadCharacter(void* stream)
 				u = *(unsigned int**) (rec + 0x12c);
 				if (u != 0) {
 					target = (char*) *(int*) (rec + 0x34);
-					if ((unsigned int) u >= LS_ENTITY_BEGIN && (unsigned int) u < LS_ENTITY_END) {
+					if ((unsigned int) u >= (int) gm_EntitySlotTable && (unsigned int) u < LS_ENTITY_END) {
 						d3_SetObjectRotation(target, rec + 0x48);
 						sprintf(target, s_68b0d8, u[1]);
 						*(unsigned int*) (target + 0x204) = (unsigned int) u;
@@ -274,7 +272,7 @@ int __cdecl ls_LoadCharacter(void* stream)
 		if (type == 0) {
 			goto check_actions;
 		}
-		v = (int) *(unsigned int*) ((char*) LS_CHARACTERS + u[5] * 4);
+		v = (int) *(unsigned int*) ((char*) ch_CharacterSlots + u[5] * 4);
 		u[5] = v;
 		if (v == 0) {
 			goto clear_record;

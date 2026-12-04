@@ -2,6 +2,7 @@ char* __cdecl d3_SelectObjectLod(char* object);
 void __cdecl d3_UpdateObjectLodMesh(void* obj);
 void __cdecl d3_TransformPointToView(char* object, char* camera, float* position, float* out);
 
+extern char* d3_ActiveCamera;
 /* ADDRESS: GOLD 0x00452ee0 */
 void __cdecl d3_UpdateObjectLodAndLighting(char* o)
 {
@@ -16,7 +17,7 @@ void __cdecl d3_UpdateObjectLodAndLighting(char* o)
 			return;
 		}
 	}
-	d3_TransformPointToView(o, *(char**) 0xfc2dec, (float*) (o + 0x4c), (float*) (o + 0x1d8));
+	d3_TransformPointToView(o, d3_ActiveCamera, (float*) (o + 0x4c), (float*) (o + 0x1d8));
 	rec = *(char**) (o + 0x1cc);
 	vt = *(char**) (rec + 0x10);
 	if (vt != 0) {

@@ -1,5 +1,6 @@
 int __cdecl evt_LogScriptError(int, int, int);
 
+extern char * evt_CurrentScript;
 /* ADDRESS: GOLD 0x0040d1e0 */
 int __cdecl fcn_0040d1e0(int *a)
 {
@@ -8,7 +9,7 @@ int __cdecl fcn_0040d1e0(int *a)
 
 	e = *a;
 	if (e == 0) {
-		evt_LogScriptError(*(int *)0x6332b8, *(int *)(*(int *)0x6332b8 + 0x118), 0x5f22dc);
+		evt_LogScriptError(*(int *) &evt_CurrentScript, *(int *)(*(int *) &evt_CurrentScript + 0x118), 0x5f22dc);
 		return 0;
 	}
 	v = *(unsigned char *)(e + 0x8c);

@@ -1,4 +1,7 @@
 #include "Develop/DieGildeAddOn/game/head_set.h"
+extern char gm_EntityAgeField[];
+extern char gm_EntityAgeLimitField[];
+extern int gm_SlotTableKindView[768];
 
 
 
@@ -31,7 +34,7 @@ HEAD_SET* __cdecl gm_SelectEntityHeadSet(unsigned int entityIndex)
 	idx = 0;
 	entOff = entityIndex * 0x21c;
 	roleId = *(unsigned char*) (entOff + 0x7f4e04);
-	if (!roleId && *(unsigned short*) (entOff + 0x7f4caa) < *(float*) (entOff + 0x7f4cc0)) {
+	if (!roleId && *(unsigned short*) (entOff + gm_EntityAgeField) < *(float*) (entOff + gm_EntityAgeLimitField)) {
 		if (*(char*) (entOff + 0x7f4ca9)) {
 			return (HEAD_SET*) 0x690600;
 		}
@@ -57,7 +60,7 @@ HEAD_SET* __cdecl gm_SelectEntityHeadSet(unsigned int entityIndex)
 		*(int*) (entOff + 0x99eda0) = portraitId;
 		return (HEAD_SET*) (entOff + 0x99ed60);
 	}
-	if (*(char*) (entOff + 0x7f4ca2) == 0x11) {
+	if (*(char*) (entOff + (char*) gm_SlotTableKindView) == 0x11) {
 		return &g_SpyHeadSets[(unsigned short) gm_RandomMod(3)];
 	}
 	if (roleId) {

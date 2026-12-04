@@ -98,6 +98,7 @@ int __cdecl gm_QuerySeason(pos14_7f4c00*);
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
+extern int main_LoopFlags;
 void* __cdecl d2_StartScreenFade(int, int, int, int, int, int, int);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_SetBackdropResource(int);
@@ -159,13 +160,11 @@ void __cdecl msx_FadeMasterVolumeIfTrackActive(float, int);
 #define ADDR_662318 0x6152b0
 #define ADDR_10161B4 0xfbb614
 #define ADDR_774654 0x71d770
-#define ADDR_7E46AC 0x78c7f8
 #else
 #define ADDR_67D67C 0x67d67c
 #define ADDR_662318 0x662318
 #define ADDR_10161B4 0x10161b4
 #define ADDR_774654 0x774654
-#define ADDR_7E46AC 0x7e46ac
 #endif
 /* ADDRESS: GOLDTL 0x00540020 */
 /* ADDRESS: GOLDDE 0x00526b30 */
@@ -384,7 +383,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 		}
 		hp = d2_StartScreenFade(0, 0, g_1040494, d2_ScreenHeight, ADDR_67D67C, 0x1e, 1);
 		while (!(*(unsigned char*) hp & 4)) {
-			main_RunFrameLoop(0, *(int*) ADDR_7E46AC | 0x80);
+			main_RunFrameLoop(0, main_LoopFlags | 0x80);
 		}
 		d2_DestroyScrollPerga();
 		d2_ClearBackdropResource();

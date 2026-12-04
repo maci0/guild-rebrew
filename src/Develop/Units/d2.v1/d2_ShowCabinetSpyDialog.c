@@ -70,12 +70,10 @@ void __cdecl d3_EndCameraAndUiMode(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56f5f0: addresses read from its body (D18) */
 #define ADDR_6A9514 0x6536b8
-#define ADDR_6811B0 0x62b800
 #define ADDR_6A9508 0x6536ac
 #define ADDR_774654 0x71d770
 #else
 #define ADDR_6A9514 0x6a9514
-#define ADDR_6811B0 0x6811b0
 #define ADDR_6A9508 0x6a9508
 #define ADDR_774654 0x774654
 #endif
@@ -125,7 +123,7 @@ void __cdecl d2_ShowCabinetSpyDialog(char* building)
 	do {
 		j = d2_GetControlValue(lst);
 		d2_SetForm(dlg, 1);
-		io_AppendText((char*) (ADDR_6811B0));
+		io_AppendText((char*) ((int) str_dollar_C));
 		io_AppendText((char*) (0x401e), 0x401c);
 		amt = act.amt[j];
 		io_AppendText((char*) (0x401f), amt);

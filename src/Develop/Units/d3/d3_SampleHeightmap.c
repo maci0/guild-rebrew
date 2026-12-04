@@ -1,3 +1,4 @@
+extern char* d3_ActiveCamera;
 /* ADDRESS: GOLD 0x0045f160 */
 char __cdecl d3_SampleHeightmap(float* tex, float* pt, int* outx, int* outy, float* out)
 {
@@ -47,7 +48,7 @@ char __cdecl d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* ou
 	if (smap == 0) {
 		return 0;
 	}
-	cam = *(char**) 0xfc2dec;
+	cam = d3_ActiveCamera;
 	px = (*(float*) (cam + 0x4c) - smap[0]) / smap[4];
 	py = (*(float*) (cam + 0x50) - smap[1]) / smap[5];
 	pz = (*(float*) (cam + 0x54) - smap[2]) / smap[6];

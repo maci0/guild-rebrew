@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int d2_ObjektNameTable[];
 void __cdecl d2_PositionControl(int, int, int);
 
 /* Slot scan + descending name sort + exit-loop render.
@@ -62,7 +63,7 @@ int __cdecl d2_LayoutEntityList(unsigned char* entity)
 		next_field = slot_ptr + 0x1c;
 		j = remaining;
 		while (j > 0) {
-			byte_idx = (unsigned char*) 0x773d75;
+			byte_idx = &gm_ActiveTownIndex;
 			cl = *byte_idx;
 			sort_key = *(unsigned short*) (0x8680b4 + cl * 0x2f4);
 			slot_val = *(int*) slot_ptr;
@@ -75,7 +76,7 @@ int __cdecl d2_LayoutEntityList(unsigned char* entity)
 				*(int*) (name_a + 4) = *(int*) 0x6aac5c;
 				*(unsigned short*) (name_a + 8) = *(unsigned short*) 0x6aac60;
 			} else {
-				str = *(char**) (0x14a79c0 + slot_val * 8);
+				str = *(char**) ((char*) d2_ObjektNameTable + slot_val * 8);
 				strcpy(name_a, str);
 			}
 			slot_val = *(int*) next_field;
@@ -88,7 +89,7 @@ int __cdecl d2_LayoutEntityList(unsigned char* entity)
 				*(int*) (name_b + 4) = *(int*) 0x6aac5c;
 				*(unsigned short*) (name_b + 8) = *(unsigned short*) 0x6aac60;
 			} else {
-				str = *(char**) (0x14a79c0 + slot_val * 8);
+				str = *(char**) ((char*) d2_ObjektNameTable + slot_val * 8);
 				strcpy(name_b, str);
 			}
 			cmp = strcmp(name_a, name_b);

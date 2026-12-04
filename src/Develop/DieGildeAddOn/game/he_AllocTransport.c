@@ -1,4 +1,9 @@
 /* Gold and GoldTL bodies differ; each edition compiles its own. */
+extern double dbl_0_01;
+extern float flt_0_01;
+extern double g_6629c8;
+extern unsigned char gm_ActiveTownIndex;
+extern char gm_EntityIdField[];
 #if defined(REBREW_GOLD)
 #include <stdio.h>
 #include <math.h>
@@ -395,7 +400,7 @@ void __cdecl he_AllocTransport(char* action)
 	rec = gm_SearchTable67(*(int*) (query + 0x1c));
 	idx = *(unsigned char*) (query + 0x12);
 	node = *(char**) (query + 0x3b);
-	base_speed = (double) idx * *(float*) 0x662910 * *(double*) 0x662908 +
+	base_speed = (double) idx * flt_0_01 * *(double*) 0x662908 +
 	             *(double*) 0x664128;
 	f = (float) base_speed;
 	*(float*) (node + 0x1a0) = f;
@@ -406,7 +411,7 @@ void __cdecl he_AllocTransport(char* action)
 	}
 	if (rec != 0) {
 		v = gm_GetBuildingTechEffect((unsigned char*) rec, 0x11, 1);
-		f = (float) (((double) v * *(double*) 0x6640e8 + *(double*) 0x6629c8) *
+		f = (float) (((double) v * dbl_0_01 + g_6629c8) *
 		    *(float*) (node + 0x1a0));
 		*(float*) (node + 0x1a0) = f;
 		*(float*) (action + 0xc0) = f;
@@ -433,9 +438,9 @@ void __cdecl he_AllocTransport(char* action)
 			*(char*) (query + 0x28) = *(char*) (action + 0xcc);
 			v = gm_CalcEscortCost(stats.total, (int) *(char*) (query + 0x28));
 			if ((*(unsigned char*) (action + 0x78) & 2) != 0) {
-				cm_RequestTransferCurrencyNoKill(-1, *(int*) ((char*) 0x7f4ca4 +
+				cm_RequestTransferCurrencyNoKill(-1, *(int*) (gm_EntityIdField +
 				              *(unsigned short*) (action + 8) * 0x21c),
-				             *(char*) 0x773d75, v);
+				             *(char*) &gm_ActiveTownIndex, v);
 				*(int*) (action + 0x84) = -1;
 				*(int*) (action + 0xec) = -1;
 				return;

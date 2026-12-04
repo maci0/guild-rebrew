@@ -1,3 +1,5 @@
+extern char * d3_TextureBank;
+extern unsigned int d3_TextureBankCount;
 /* ADDRESS: GOLD 0x00460a90 */
 void __cdecl d3_EncodeTextureFlags(unsigned char *s, unsigned char *p, unsigned char *q)
 {
@@ -25,12 +27,12 @@ char* __cdecl d3_FindTextureFrame(int index, char frame)
 	char* end;
 	char* cur;
 
-	bank = *(char**) 0xfb9074;
+	bank = d3_TextureBank;
 	base = bank + index * 0x80;
 	if (frame == 0) {
 		return base;
 	}
-	count = *(unsigned int*) 0xfb9084;
+	count = d3_TextureBankCount;
 	if (base[0x6c] == (char) 0xff && (((unsigned char) base[0x6e]) & 1) == 0) {
 		end = bank + (count - 1) * 0x80;
 		for (cur = bank; cur <= end; cur += 0x80) {

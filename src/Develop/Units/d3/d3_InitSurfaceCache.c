@@ -4,6 +4,8 @@ int __cdecl d3d_LogResultError(char*, int, char*);
 void __cdecl d3d_CreateSquareTexture(unsigned int, unsigned int*, void**, void**, unsigned int, unsigned char*, unsigned int);
 void __cdecl d3d_SetTexturePaletteAndColorKey(unsigned int*, void*, unsigned int, unsigned char*);
 
+extern int d3d_LastResult;
+extern int dd_ComResult;
 /* ADDRESS: GOLD 0x0045f600 */
 void __cdecl d3_InitSurfaceCache(unsigned int capacity)
 {
@@ -33,12 +35,12 @@ void __cdecl d3_ShutdownSurfaceCache(void)
 		if (slot[2] != 0) {
 			comObj = (int*) slot[1];
 			if (comObj != 0) {
-				*(unsigned int*) 0x146356c = (*(unsigned int (__stdcall**)(int*)) (*comObj + 8))(comObj);
+				*(unsigned int*) &dd_ComResult = (*(unsigned int (__stdcall**)(int*)) (*comObj + 8))(comObj);
 				slot[1] = 0;
 			}
 			comObj = (int*) slot[0];
 			if (comObj != 0) {
-				*(unsigned int*) 0x146356c = (*(unsigned int (__stdcall**)(int*)) (*comObj + 8))(comObj);
+				*(unsigned int*) &dd_ComResult = (*(unsigned int (__stdcall**)(int*)) (*comObj + 8))(comObj);
 				slot[0] = 0;
 			}
 			slot[2] = 0;
@@ -58,12 +60,12 @@ void __cdecl d3_StoreSurfaceCacheSlot(int* slot, void* tex)
 	if ((unsigned int)slot[2] > 0) {
 		comObj = (int*) slot[1];
 		if (comObj != 0) {
-			*(unsigned int*) 0x146356c = (*(unsigned int (__stdcall**)(int*)) (*comObj + 8))(comObj);
+			*(unsigned int*) &dd_ComResult = (*(unsigned int (__stdcall**)(int*)) (*comObj + 8))(comObj);
 			slot[1] = 0;
 		}
 		comObj = (int*) slot[0];
 		if (comObj != 0) {
-			*(unsigned int*) 0x146356c = (*(unsigned int (__stdcall**)(int*)) (*comObj + 8))(comObj);
+			*(unsigned int*) &dd_ComResult = (*(unsigned int (__stdcall**)(int*)) (*comObj + 8))(comObj);
 			slot[0] = 0;
 		}
 	}
@@ -76,8 +78,8 @@ void __cdecl d3_StoreSurfaceCacheSlot(int* slot, void* tex)
 	((unsigned char*) slot)[0x11] = (unsigned char) ((t[0x68] >> 3) & 1);
 	if (comObj != 0) {
 		if (t[0x7c] == 8) {
-			*(int*) 0x14661a4 = (*(int (__stdcall**)(int*, unsigned int)) (*comObj + 0x7c))(comObj, 0);
-			if (*(int*) 0x14661a4 != 0) {
+			d3d_LastResult = (*(int (__stdcall**)(int*, unsigned int)) (*comObj + 0x7c))(comObj, 0);
+			if (d3d_LastResult != 0) {
 				d3d_LogResultError("D:\\develop\\Units\\d3\\ts_texture.c", 0x85,
 				    "sce->surf->lpVtbl->SetPalette(sce->surf, NULL)");
 			}
@@ -130,12 +132,12 @@ void __cdecl d3_EvictOrCacheSurface(void* tex)
 	}
 	comObj = *(int**) (t + 0x64);
 	if (comObj != 0) {
-		*(unsigned int*) 0x146356c = (*(unsigned int (__stdcall**)(int*)) (*comObj + 8))(comObj);
+		*(unsigned int*) &dd_ComResult = (*(unsigned int (__stdcall**)(int*)) (*comObj + 8))(comObj);
 		*(int**) (t + 0x64) = 0;
 	}
 	comObj = *(int**) (t + 0x60);
 	if (comObj != 0) {
-		*(unsigned int*) 0x146356c = (*(unsigned int (__stdcall**)(int*)) (*comObj + 8))(comObj);
+		*(unsigned int*) &dd_ComResult = (*(unsigned int (__stdcall**)(int*)) (*comObj + 8))(comObj);
 		*(int**) (t + 0x60) = 0;
 	}
 }

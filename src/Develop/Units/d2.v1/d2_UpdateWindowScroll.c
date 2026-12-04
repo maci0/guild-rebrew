@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern float g_662910;
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
@@ -138,7 +139,7 @@ y_axis:
 	if (slot != -1) {
 		pos = d2_GetControlValue(slot);
 		if (*((unsigned char*) &SCROLL_ELEMENTS[slot] + 0x88) & 1) {
-			SCROLL_X(w) = (int) ((double) (w->limit - w->height) * (100 - pos) * *(const float*) 0x5eb7f0);
+			SCROLL_X(w) = (int) ((double) (w->limit - w->height) * (100 - pos) * g_662910);
 		}
 		if (w->limit < w->height) {
 			d2_ApplyElementEnabled(slot, 0);

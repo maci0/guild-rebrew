@@ -1,5 +1,9 @@
 #include <stdio.h>
 #include <string.h>
+extern int d2_ClipLeft;
+extern int d2_ClipRight;
+extern char str_empty[];
+extern int txt_TextEntries;
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
 
@@ -51,7 +55,7 @@ int __cdecl _isctype(int c, int type);
 #define MARKUP_ICON_ID (*(int*) 0x5fe74c)
 #define MARKUP_CTYPE (*(int*) 0x62e194)
 #define MARKUP_MB_CUR_MAX (*(int*) 0x62e3a0)
-#define MARKUP_FILE_TABLE (*(int*) 0x6ed918)
+#define MARKUP_FILE_TABLE (*(int*) &d2_FileObjTable)
 #define MARKUP_RUNS (*(int*) 0x6ed954)
 #define MARKUP_SKIP_DRAW (*(int*) 0x6ed978)
 #define MARKUP_COLOR (*(int*) 0x6ed9c0)
@@ -72,7 +76,6 @@ int __cdecl _isctype(int c, int type);
 #define MARKUP_M 0x5fe8f0
 #define MARKUP_M_END 0x5fe8f2
 #define MARKUP_MISSING_BRACKET 0x5fe900
-#define MARKUP_IMAGE_TABLE 0x631090
 #define MARKUP_FIELD_WIDTH 0xfa6030
 #define MARKUP_FIELD_TEXT_BUFFER 0xfa604c
 #define MARKUP_FIELD_CONTROL 0xfa6154
@@ -81,7 +84,6 @@ int __cdecl _isctype(int c, int type);
 #define MARKUP_FIELD_LABEL 0xfa616c
 #define MARKUP_FIELD_INDEX 0xfa6170
 #define MARKUP_FIELD_CURSOR 0xfa6174
-#define MARKUP_TEXT_IDS 0x143a1c0
 #define MARKUP_FONT_NAME ((const char*) 0x5fe800)
 #define MARKUP_IMAGE_NAME ((const char*) 0x5fe8f4)
 #define MARKUP_FLAGS_OFFSET 0xc
@@ -205,7 +207,6 @@ int __cdecl d2_GetResourceData(int table, int index);
 #define MARKUP_M 0x67d530
 #define MARKUP_M_END 0x67d532
 #define MARKUP_MISSING_BRACKET 0x67d540
-#define MARKUP_IMAGE_TABLE 0x6b5c60
 #define MARKUP_FIELD_WIDTH 0x102d150
 #define MARKUP_FIELD_TEXT_BUFFER 0x102d16c
 #define MARKUP_FIELD_CONTROL 0x102d274
@@ -214,7 +215,6 @@ int __cdecl d2_GetResourceData(int table, int index);
 #define MARKUP_FIELD_LABEL 0x102d28c
 #define MARKUP_FIELD_INDEX 0x102d290
 #define MARKUP_FIELD_CURSOR 0x102d294
-#define MARKUP_TEXT_IDS 0x14a5320
 #define MARKUP_FONT_NAME "_FONT"
 #define MARKUP_IMAGE_NAME "_IMG"
 #define MARKUP_FLAGS_OFFSET 0x14
@@ -339,9 +339,9 @@ void __cdecl d2_RenderMarkupText(int a0, int a1)
 	if (*(int*) (slot + MARKUP_FLAGS_OFFSET) & 8) {
 		v38 = MARKUP_POS(slot, 6, 8) + 0xc;
 	}
-	sv68 = *(int*) 0x6f0458;
+	sv68 = d2_ClipLeft;
 	sv74 = *(int*) 0x6f045c;
-	sv78 = *(int*) 0x5fed5c;
+	sv78 = d2_ClipRight;
 	sv70 = *(int*) 0x5fed60;
 #else
 	xr = MARKUP_POS(slot, 0x10, 0x18) + MARKUP_POS(slot, 0x4, 0x4);
@@ -448,7 +448,7 @@ void __cdecl d2_RenderMarkupText(int a0, int a1)
 					if (img == -1) {
 						img = MARKUP_BUTTON(MARKUP_X - MARKUP_POS(slot, 0x4, 0x4),
 						    MARKUP_Y - MARKUP_POS(slot, 0x6, 0x8),
-						    d2_FindResourceByName(MARKUP_IMAGE_NAME), MARKUP_IMAGE_TABLE, a1);
+						    d2_FindResourceByName(MARKUP_IMAGE_NAME), (int) str_empty, a1);
 						if (*(char*) (p + 2) == '[') {
 #if !defined(REBREW_GOLD)
 							char* zp;
@@ -730,7 +730,7 @@ void __cdecl d2_RenderMarkupText(int a0, int a1)
 				if (len > 0x4800) {
 					strcpy(s, (char*) len);
 				} else {
-					strcpy(s, (char*) *(int*) (len * 4 + MARKUP_TEXT_IDS));
+					strcpy(s, (char*) *(int*) (len * 4 + (int) &txt_TextEntries));
 				}
 				*(int*) (tmp * 0x160 + MARKUP_FIELD_WIDTH) =
 				    MARKUP_MEASURE(s, *(int*) (tmp * 0x160 + MARKUP_FIELD_FONT));

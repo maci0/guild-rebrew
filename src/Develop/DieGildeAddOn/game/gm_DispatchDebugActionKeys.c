@@ -2,6 +2,7 @@
 extern char* d2_SelectedBuilding;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern char io_LastKeyScancode;
 
 typedef struct {
 	unsigned char kind;
@@ -34,7 +35,7 @@ int __cdecl gm_DispatchDebugActionKeys(void)
 	Blk24 b1;
 	Blk24 b2;
 
-	switch (*(unsigned char*) 0x14cf950) {
+	switch (*(unsigned char*) &io_LastKeyScancode) {
 	case 0x1e:
 		return d2_RunCardGameDialog();
 	case 0x30:

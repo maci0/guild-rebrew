@@ -10,6 +10,7 @@ extern char g_675598[]; /* huston we got a problem */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_675314;
 extern int g_675318;
+extern int ch_MorphFrameValue;
 
 void __cdecl d3_RemoveObjectAnimation(char*, char*);
 void __cdecl d3_ApplyAnimDelta(char*, char*, int, int, int);
@@ -24,11 +25,10 @@ void __cdecl ReportClientMessage(const char*);
 #define MORPH_MODEL_STREAM 0x10
 #define MORPH_MODEL_FIELD1 0x84
 #define MORPH_MODEL_FIELD2 0x100
-#define ch_MorphAnimFmt ((char*)0x5f14c4)
 #define g_675584 ((char*)0x5f150c)
 #define g_675548 ((char*)0x5f14d0)
 #define g_675598 ((char*)0x5f1520)
-#define g_675314 (*(int*)0x5f129c)
+#define g_675314 ch_MorphFrameValue
 #define g_675318 (*(int*)0x5f12a0)
 #define g_6628cc (*(float*)0x5eb7ac)
 int __cdecl d3_GetSceneContextIndex(char*);

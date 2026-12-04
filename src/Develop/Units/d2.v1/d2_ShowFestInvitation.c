@@ -13,6 +13,8 @@ typedef struct {
   unsigned char count;
 } Party5c18e0;
 extern pos14_7f4c00 gm_GameTime;
+extern char gm_EntityIdField[];
+extern char str_dollar_C[];
 extern int d2_DialogButtonAction, io_RightButtonReleased, d2_CurrentElementId; extern int gm_TargetPersonTypeMask, g_66601c, d2_CurrentWindowId,
 	d2_DialogCloseRequested; extern unsigned short gm_LocalPlayerSlot;
 int __cdecl d3_FreeObjectAnimation();
@@ -146,7 +148,7 @@ label_5c221e:
     d2_CenterDialogWindows(v9);
     d2_SetOverlayAnimation(0,0);
     d2_SetForm(v9,1);
-    io_AppendText((char*) (0x6811b0));
+    io_AppendText(str_dollar_C);
     io_AppendText((char*) (0x1780),&timer);
     party.count = 0;
     v12 = 0;
@@ -179,7 +181,7 @@ label_5c221e:
     d2_SetOverlayAnimation(0,0);
     d2_DialogButtonAction = 0xffffffff;
     d2_SetForm(v9,1);
-    io_AppendText((char*) (0x6811b0));
+    io_AppendText(str_dollar_C);
     io_AppendText((char*) (0x1772));
     v18 = 0;
     do {
@@ -223,7 +225,7 @@ label_5c221e:
     if (v10) {
       if (v37) { 
         d2_SetForm(v28,1);
-        io_AppendText((char*) (0x6811b0));
+        io_AppendText(str_dollar_C);
         io_AppendText((char*) (0x1779));
         v18 = 0;
         do {
@@ -289,7 +291,7 @@ label_5c221e:
             v12 = 0;
             v18 = 0;
             d2_SetForm(v9,1);
-            io_AppendText((char*) (0x6811b0));
+            io_AppendText(str_dollar_C);
             io_AppendText((char*) (0x1769),&timer);
             party.text = 0;
             v10 = 0;
@@ -313,14 +315,14 @@ label_5c221e:
             } while (v12 < 0x10);
             gm_ResolveDinnerParty(&party,0);
             d2_SetForm(v9,2);
-            io_AppendText((char*) (0x6811b0));
+            io_AppendText(str_dollar_C);
             v11 = io_AppendText((char*) (0x176b),party.text);
             v12 = d2_GetWindowListItem(v9,2,v11);
             v36 = v12;
             if (v10 == 4)
               d2_SetElementEnabled(v12,0);
             d2_SetForm(v9,3);
-            io_AppendText((char*) (0x6811b0));
+            io_AppendText(str_dollar_C);
             io_FormatTextBuffer(buttonLabelA,0x176c);
             io_FormatTextBuffer(buttonLabelB,0x176d);
             d2_CreateButtonRow(d2_CurrentWindowId,0,buttons,2,buttonLabelA,buttonLabelB);
@@ -357,7 +359,7 @@ label_5c221e:
                 *(unsigned char*) (message + 4) = 0x37;
                 *(unsigned int*) (message + 0x6c) = 0;
                 *(unsigned char*) (message + 0x36) = 2;
-                *(unsigned int*) (message + 8) = *(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca4);
+                *(unsigned int*) (message + 8) = *(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + gm_EntityIdField);
                 *(unsigned int*) (message + 0xc) = *(unsigned int *)(a0 + 1);
                 cm_SendCopyEntityData(message);
                 v10 = 0;

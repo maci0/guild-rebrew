@@ -1,6 +1,7 @@
 extern unsigned char g_slot_table[];
 void __cdecl gm_PostPeriodicCityReport(void);
 extern float gm_CityPopulation, gm_TargetCityPopulation;
+extern char gm_CityStatsBuffer[];
 /* ADDRESS: GOLD 0x004f9020 */
 int __cdecl gm_UnpackEconomyStats(char* src)
 {
@@ -12,7 +13,7 @@ int __cdecl gm_UnpackEconomyStats(char* src)
     float b;
     unsigned char* e;
     count = 0;
-    *(int*) 0x91b4c0 = *(int*) src;
+    *(int*) gm_CityStatsBuffer = *(int*) src;
     src += 0x2c;
     *(int*) 0x91b4c4 = *(int*) (src - 0x28);
     *(int*) 0x91b4c8 = *(int*) (src - 0x24);

@@ -27,6 +27,7 @@ int __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl gm_RandomMod(int);
 int __cdecl gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/game/he_action.h"
+extern char str_empty[];
 void __cdecl cm_BeginPacketFieldDelta(int, int);
 void __cdecl cm_AppendPacketFieldDelta(int, int, int, int*);
 void __cdecl cm_RequestChangeAttribute(void);
@@ -36,11 +37,6 @@ void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
 void __cdecl cm_RequestMoveCredits(int, int, unsigned char, int);
 int __cdecl ai_SelectThemaPredigt(PredigtEntityRecord*, int);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x530b80: addresses read from its body (D18) */
-#define ADDR_6B5C60 0x65ef80
-#else
-#define ADDR_6B5C60 0x6b5c60
-#endif
 /* ADDRESS: GOLDTL 0x0054a6a0 */
 /* ADDRESS: GOLDDE 0x00530b80 */
 void __cdecl he_RunPredigt(int action)
@@ -106,7 +102,7 @@ void __cdecl he_RunPredigt(int action)
 				if (v1 == 6 || v1 == 7) {
 					io_FormatTextBuffer(message, 0x19a7, pair.a, pair.b);
 					he_PostEntityMessage(gm_EntitySlotTable[*(unsigned short*) (entity + 0x27)].h,
-					             0xffffffff, message, 0, 0x5ff, (char*) ADDR_6B5C60);
+					             0xffffffff, message, 0, 0x5ff, str_empty);
 				}
 				cm_RequestMoveCredits(gm_EntitySlotTable[*(unsigned short*) (entity + 0x27)].h,
 				             0xffffffff, gm_ActiveTownIndex, pair.b);

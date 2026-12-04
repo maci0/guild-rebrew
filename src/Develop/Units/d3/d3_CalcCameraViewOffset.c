@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/d3_camera.h"
+extern float flt_0_0;
 
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 
@@ -29,7 +30,7 @@ void __cdecl d3_CalcCameraViewOffset(float* out, float amount)
 	cam[2] = *(float*) (base + 0x54);
 	D3DXMatrixTranspose(blk.m, (float*) (base + 0x18c));
 	neg = -amount;
-	scale = neg * *(float*) 0x6628a8;
+	scale = neg * flt_0_0;
 	*(float*) (blk.hole + 4) = scale;
 	a = blk.m[8] * neg;
 	a = a + blk.m[4] * scale;

@@ -17,18 +17,15 @@ extern void __cdecl d2_DestroyForm(void *obj);
 
 #if defined(REBREW_GOLD)
 #define ADDR_681130 0x6024c8
-#define ADDR_6811B0 0x602548
 #define ADDR_681180 0x602518
 #define MISSION_VOICE 0x602534
 #else
 #define MISSION_VOICE 0x68119c
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4a38c0: addresses read from its body (D18) */
 #define ADDR_681130 0x62b780
-#define ADDR_6811B0 0x62b800
 #define ADDR_681180 0x62b800
 #else
 #define ADDR_681130 0x681130
-#define ADDR_6811B0 0x6811b0
 #define ADDR_681180 0x681180
 #endif
 #endif
@@ -49,7 +46,7 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 	d2_SetForm(obj, 1);
 	io_AppendText((char*) (0x1b9b));
 	d2_SetForm(obj, 2);
-	io_AppendText((char*) (ADDR_6811B0));
+	io_AppendText((char*) ((int) str_dollar_C));
 	tab = d2_GetWindowListItem(obj, 2, io_AppendText((char*) (0x7d)));
 	if (sbs_IsReady()) {
 		node = d3snd_PlaySoundEffect(-8, 0, (const char *) MISSION_VOICE, 0);
@@ -131,7 +128,7 @@ void __cdecl d2_RunMissionBriefingDialog(int mission, unsigned loopFlags)
 		}
 	}
 	d2_SetForm(obj, 1);
-	io_AppendText((char*) (ADDR_6811B0));
+	io_AppendText((char*) ((int) str_dollar_C));
 	io_AppendText((char*) (0x1b9e));
 	io_AppendText((char*) (*(int *) (mission + 8) + 2));
 	if (sbs_IsReady()) {

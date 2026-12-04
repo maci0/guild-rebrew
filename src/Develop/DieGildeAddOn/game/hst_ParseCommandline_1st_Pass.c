@@ -8,6 +8,7 @@ typedef struct Slot {
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* txt_TextEntries[];
+extern char hst_CommandNames[27][64];
 
 int __cdecl sprintf(char* buf, const char* fmt, ...);
 int __cdecl atoi(const char* s);
@@ -168,7 +169,7 @@ int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
                     start = token+8;
                 } else start = token+2;
                 for (index = 0; index < 27; ++index) {
-                    name = (char*)0x601050 + index*0x40;
+                    name = (char*) hst_CommandNames + index*0x40;
                     if (memcmp(start, name, strlen(name)) == 0) break;
                 }
                 if (index < 27)

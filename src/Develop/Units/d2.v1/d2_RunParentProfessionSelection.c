@@ -155,7 +155,7 @@ int __cdecl d2_RunParentProfessionSelection(void)
 				}
 				if (i < 6) {
 					d2_SetForm(obj, 0);
-					io_AppendText((char*) (0x6811b0));
+					io_AppendText(str_dollar_C);
 					io_AppendText((char*) (0x1ae6), i + 0x1aea);
 					if (i % 2) {
 						parentA = *(Vec3 *) (d3_ActiveCamera + 0xfc);
@@ -211,7 +211,7 @@ slot_found:
 			}
 			if (i >= 6) {
 				d2_SetForm(obj, 0);
-				io_AppendText((char*) (0x6811b0));
+				io_AppendText(str_dollar_C);
 				d2_SetFormVisibility(obj, 0);
 				d3_FreeObjectAnimation(d3_ActiveCamera);
 				d3_CameraAnimating = 0;

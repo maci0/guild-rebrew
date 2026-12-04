@@ -4,14 +4,16 @@
 int (__stdcall* f1_5eb288)(int);
 int (__stdcall* f2_5eb274)(int);
 
+extern unsigned int tb_TimeCaps[2];
+extern int tb_TimerId;
 void __cdecl tb_StopTimer(void)
 {
 	int e;
-	e = *(int*) 0x6333c8;
+	e = tb_TimerId;
 	if (e != 0) {
 		if (((int (__stdcall*)(int)) *(void**) 0x5eb288)(e) == 0) {
-			*(int*) 0x6333c8 = e * 0;
+			tb_TimerId = e * 0;
 		}
 	}
-	((int (__stdcall*)(int)) *(void**) 0x5eb274)(*(int*) 0xfe7a80 + 5);
+	((int (__stdcall*)(int)) *(void**) 0x5eb274)(*(int*) tb_TimeCaps + 5);
 }

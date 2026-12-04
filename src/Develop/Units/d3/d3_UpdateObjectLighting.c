@@ -1,6 +1,9 @@
 #include "Develop/Units/d3/client_lighting.h"
 
 extern volatile int gm_GameTicks;
+extern int d3_SceneAmbientColor;
+extern float d3_SceneAmbientColorB;
+extern float d3_SceneAmbientColorG;
 
 typedef struct D3_OBJECT_LIGHT_QUERY {
 	char* ref;
@@ -53,9 +56,9 @@ char __cdecl d3_UpdateObjectLighting(char* o)
 	*(int*) 0x633b18 = 0;
 	p = *(char**) mesh;
 	for (i = 0; i < *(int*) (mesh + 8); i++, p += 0x50) {
-		*(int*) (p + 0x30) = *(int*) 0x5fcc78;
-		*(int*) (p + 0x34) = *(int*) 0x5fcc7c;
-		*(int*) (p + 0x38) = *(int*) 0x5fcc80;
+		*(int*) (p + 0x30) = d3_SceneAmbientColor;
+		*(int*) (p + 0x34) = *(int*) &d3_SceneAmbientColorG;
+		*(int*) (p + 0x38) = *(int*) &d3_SceneAmbientColorB;
 	}
 	q.count = 0;
 	q.list = 0;

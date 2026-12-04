@@ -24,7 +24,7 @@ float __cdecl gm_CalcMarketPriceFactor(int season, int slot)
 	id = *(unsigned short*) &gm_SEASON_TABLES[season][slot * 0x80];
 	def = g_item_def_table + id * 0x40 + id;
 	store = gm_FindCityItemHolder(id);
-	if (store == 0 && season != *(unsigned char*) 0x6f1bc5) {
+	if (store == 0 && season != gm_ActiveTownIndex) {
 		e = (char*) gm_FindKind47ByOwner(season);
 		if (e != 0) {
 			store = (char*) gm_QueryEntities(*(int*) (e + 0x5d), 2, 0, 0x1db, 6);

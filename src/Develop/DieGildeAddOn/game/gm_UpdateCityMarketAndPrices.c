@@ -94,7 +94,7 @@ void __cdecl gm_UpdateCityMarketAndPrices(int city, int* date)
             value = gm_CalcMarketPopulationDemand(city, i);
             *(float*) (p - 4) = (float) (((double) value - *(float*) (p - 4)) * 0.5 + *(float*) (p - 4));
         }
-        if (city == *(unsigned char*) 0x6f1bc5) p[1] = gm_CalcMarketEntityDemand(city, i);
+        if (city == gm_ActiveTownIndex) p[1] = gm_CalcMarketEntityDemand(city, i);
         else p[1] = p[0];
         *(float*) (p + 2) = gm_CalcMarketPriceFactor(city, i);
         if (*(char*) (p + 4)) *(float*) (p - 4) = (float) p[1];
@@ -103,7 +103,7 @@ void __cdecl gm_UpdateCityMarketAndPrices(int city, int* date)
         p[-5] = 0;
         p[-6] = 0;
     }
-    if (*(int*) 0x1460ae0 == -1) {
+    if (nt_ClientSocket == -1) {
         gm_UpdateCityMarketStock(city);
         cm_SendRandomMarktSlotDelta(city);
     }

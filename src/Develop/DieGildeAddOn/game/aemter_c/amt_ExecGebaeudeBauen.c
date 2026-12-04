@@ -94,7 +94,7 @@ int __cdecl amt_ExecGebaeudeBauen(int a0, char* a1, char* a2)
 		}
 		v4 = 1;
 	}
-	sprintf(event + 0x9c, (char*) 0x679060, path);
+	sprintf(event + 0x9c, str_fmt_s, path);
 	*(pos14_7f4c00*) (event + 0x28) = gm_GameTime;
 	v6 = *(unsigned int*) (a0 + 4);
 

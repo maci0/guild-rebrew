@@ -1,7 +1,9 @@
+extern int d2_CurrentWindowId;
+extern int d2_DialogButtonAction;
+extern char io_LastKeyScancode;
+extern int main_LoopFlags;
 #if defined(REBREW_GOLDDE)
-#define GFX_ADV_FRAME_FLAGS (0x78c7f8)
 #define GFX_ADV_FORM (0x656db8)
-#define GFX_ADV_WINDOW_ID (0x71b834)
 #define GFX_ADV_HEADER_TEXT (0x656db0)
 #define GFX_ADV_AUX_TEXT (0x627d28)
 #define GFX_ADV_ACCEPT_TEXT (0x1451508)
@@ -14,16 +16,12 @@
 #define GFX_ADV_SCALE_MASTER (0x71f7ac)
 #define GFX_ADV_GAMMA_MASTER (0x71f7bc)
 #define GFX_ADV_CLOSE_INPUT (0x14737e0)
-#define GFX_ADV_CLOSE_KEY (0x1474850)
-#define GFX_ADV_ACTION_STATE (0xfb66d4)
 #define GFX_ADV_SELECTED_ACTION (0x627b78)
 #define GFX_ADV_PREVIEW_TRIGGER (0x14737d0)
 #define GFX_ADV_MASTER_BIAS (0x615834)
 #define GFX_ADV_NORMALIZE_SCALE (0x615c00)
 #else
-#define GFX_ADV_FRAME_FLAGS (0x7e46ac)
 #define GFX_ADV_FORM (0x6ad2b0)
-#define GFX_ADV_WINDOW_ID (0x772514)
 #define GFX_ADV_HEADER_TEXT (0x6ad2a8)
 #define GFX_ADV_AUX_TEXT (0x67d520)
 #define GFX_ADV_ACCEPT_TEXT (0x14ac5a8)
@@ -36,8 +34,6 @@
 #define GFX_ADV_SCALE_MASTER (0x77668c)
 #define GFX_ADV_GAMMA_MASTER (0x77669c)
 #define GFX_ADV_CLOSE_INPUT (0x14ce8e0)
-#define GFX_ADV_CLOSE_KEY (0x14cf950)
-#define GFX_ADV_ACTION_STATE (0x100f1dc)
 #define GFX_ADV_SELECTED_ACTION (0x67d370)
 #define GFX_ADV_PREVIEW_TRIGGER (0x14ce8d0)
 #define GFX_ADV_MASTER_BIAS (0x662914)
@@ -73,21 +69,21 @@ void __cdecl d2_RunAdvancedGfxOptionsDialog(void)
     int i, flags, dialog, accepted, first, second, selection[2];
     int a[4], b[4], c[4];
     float x[3], y[3], z[3];
-    flags = *(int *)GFX_ADV_FRAME_FLAGS & ~0x2000;
+    flags = main_LoopFlags & ~0x2000;
     accepted = 0;
     dialog = d2_LoadForm(0, 0, (char *)GFX_ADV_FORM);
     d2_UpdateViewportCenter(flags);
     d2_PositionFormWindows(dialog, 1);
     d2_CenterForm(dialog, 2);
     d2_SetForm(dialog, 0);
-    d2_InitWindowBounds(*(int *)GFX_ADV_WINDOW_ID);
+    d2_InitWindowBounds(d2_CurrentWindowId);
     d2_SetForm(dialog, 2);
     io_AppendText((char *)GFX_ADV_HEADER_TEXT);
     io_AppendText((char *)0x3fe0);
     io_AppendText((char *)GFX_ADV_AUX_TEXT);
     d2_SetOverlayAnimation(0, 0);
     d2_SetForm(dialog, 3);
-    d2_CreateButtonRow(*(int *)GFX_ADV_WINDOW_ID, 0, selection, 2, *(int *)GFX_ADV_ACCEPT_TEXT, *(int *)GFX_ADV_CANCEL_TEXT);
+    d2_CreateButtonRow(d2_CurrentWindowId, 0, selection, 2, *(int *)GFX_ADV_ACCEPT_TEXT, *(int *)GFX_ADV_CANCEL_TEXT);
     a[0] = d2_GetWindowListItem(dialog, 1, 0);
     a[1] = d2_GetWindowListItem(dialog, 1, 1);
     a[2] = d2_GetWindowListItem(dialog, 1, 2);
@@ -115,9 +111,9 @@ void __cdecl d2_RunAdvancedGfxOptionsDialog(void)
     d2_SetElementValue(b[3], 0, 150, (int)(*(float *)GFX_ADV_SCALE_MASTER * 100.0f));
     d2_SetElementValue(c[3], 0, 150, (int)(*(float *)GFX_ADV_GAMMA_MASTER * 100.0f));
     while (main_RunFrameLoop((void *)d2_RunAdvancedGfxOptionsDialog, flags)) {
-        if (*(int *)GFX_ADV_CLOSE_INPUT || *(unsigned char *)GFX_ADV_CLOSE_KEY == 1)
+        if (*(int *)GFX_ADV_CLOSE_INPUT || *(unsigned char *) &io_LastKeyScancode == 1)
             d2_DialogCloseRequested = 1;
-        if (*(int *)GFX_ADV_ACTION_STATE != -1) {
+        if (d2_DialogButtonAction != -1) {
             if (*(int *)GFX_ADV_SELECTED_ACTION == selection[0]) {
                 accepted = 1;
                 d2_DialogCloseRequested = 1;

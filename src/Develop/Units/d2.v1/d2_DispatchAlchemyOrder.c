@@ -13,20 +13,14 @@ int __cdecl main_RunFrameLoop(int a1, int a2);
 void __cdecl cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
 
 #if defined(REBREW_GOLD)
-#define AHM_PLAYER_TBL_0 0x770b80
-#define AHM_PLAYER_TBL_4 0x770b84
 #define AHM_ERR_BUSY_STR 0x144a2e0
 #define AHM_ORDER_NAME1_TBL 0x144a7a8
 #define AHM_ORDER_NAME2_TBL 0x144a80c
 #elif defined(REBREW_GOLDDE)
-#define AHM_PLAYER_TBL_0 0x79cd40
-#define AHM_PLAYER_TBL_4 0x79cd44
 #define AHM_ERR_BUSY_STR 0x145a3a0
 #define AHM_ORDER_NAME1_TBL 0x145a868
 #define AHM_ORDER_NAME2_TBL 0x145a8cc
 #else
-#define AHM_PLAYER_TBL_0 0x7f4ca0
-#define AHM_PLAYER_TBL_4 0x7f4ca4
 #define AHM_ERR_BUSY_STR 0x14b5440
 #define AHM_ORDER_NAME1_TBL 0x14b5908
 #define AHM_ORDER_NAME2_TBL 0x14b596c
@@ -41,7 +35,7 @@ int __cdecl d2_DispatchAlchemyOrder(int building, char* order, int cost)
     int r;
 
     h = ahm_GetWorkshopOwner(building);
-    if (gm_CheckEntityStock((void*) (540 * gm_LocalPlayerSlot + AHM_PLAYER_TBL_0), cost,
+    if (gm_CheckEntityStock((void*) (540 * gm_LocalPlayerSlot + (int) gm_EntitySlotTable), cost,
                      gm_ActiveTownIndex) != 0) {
         if (h != 0) {
             d2_ShowModalMessageBox((void*) *(int*) AHM_ERR_BUSY_STR, 0x100);
@@ -61,7 +55,7 @@ int __cdecl d2_DispatchAlchemyOrder(int building, char* order, int cost)
                 }
                 if (cm_GetCommandStatus(r) == 1) {
                     ahm_ClearDrawSlot((int) order);
-                    cm_RequestMoveCredits(-1, *(int*) (AHM_PLAYER_TBL_4 + 540 * gm_LocalPlayerSlot),
+                    cm_RequestMoveCredits(-1, *(int*) ((int) gm_EntityIdField + 540 * gm_LocalPlayerSlot),
                                  gm_ActiveTownIndex, cost);
                     return 1;
                 }

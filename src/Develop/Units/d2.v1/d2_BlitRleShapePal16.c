@@ -1,3 +1,4 @@
+extern int g_67d96c;
 void __cdecl d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 {
 	int pitch;
@@ -15,7 +16,7 @@ void __cdecl d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 	if (y + (int) sh <= *(int*) 0x6f045c || y >= *(int*) 0x5fed60) {
 		return;
 	}
-	pitch = *(int*) 0x5fed64;
+	pitch = g_67d96c;
 	*(int*) 0xf8a114 = ((pitch & ~0xffff) | ((unsigned short) ((short) pitch - ((short*) shape)[3]))) << 1;
 	*(unsigned int*) 0xf8a118 = (unsigned int) sh;
 	*(int*) 0x5feee0 = 0x32;

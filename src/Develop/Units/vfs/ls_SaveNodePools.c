@@ -11,6 +11,7 @@ typedef struct node99_save {
 	unsigned int next;
 } node99_save;
 #pragma pack(pop)
+extern char cm_LastObjectId[];
 /* SIZE 0x99 */
 
 unsigned int __cdecl vfs_fwrite(void* buf, int size, int count, char* stream);
@@ -93,5 +94,5 @@ int __cdecl ls_SaveNodePools(void* fp)
 	if (vfs_fwrite((void*) 0x68a9d4, 4, 1, fp) <= 0) {
 		return 0;
 	}
-	return vfs_fwrite((void*) 0x68a9d8, 4, 1, fp) != 0;
+	return vfs_fwrite((void*) cm_LastObjectId, 4, 1, fp) != 0;
 }

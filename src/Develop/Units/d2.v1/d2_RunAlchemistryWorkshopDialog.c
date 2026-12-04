@@ -38,6 +38,7 @@ extern char g_6a93c0[];
 
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
+extern char str_dollar_C[];
 
 void* __cdecl ahm_GetWorkshopOwner(unsigned char*);
 int __cdecl he_GetActionProgress(char*, int*, float*, int);
@@ -63,11 +64,6 @@ int __cdecl d2_RunDomizilSkillDialog(char*, int*);
 int __cdecl d2_ConfirmFireAlchemist(char*, int*);
 void __cdecl d3_EndCameraAndUiMode(void);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56b5d0: addresses read from its body (D18) */
-#define ADDR_6811B0 0x62b800
-#else
-#define ADDR_6811B0 0x6811b0
-#endif
 /* ADDRESS: GOLDTL 0x00585910 */
 /* ADDRESS: GOLDDE 0x0056b5d0 */
 void __cdecl d2_RunAlchemistryWorkshopDialog(char* e)
@@ -161,7 +157,7 @@ void __cdecl d2_RunAlchemistryWorkshopDialog(char* e)
 	do {
 		sel = he_GetActionProgress(e, &owner, &frac, 0);
 		d2_SetForm(ids[0], 4);
-		io_AppendText((char*) (ADDR_6811B0));
+		io_AppendText((char*) ((int) str_dollar_C));
 		if (sel != 0) {
 			ids[9] = d2_AddWindowValueGauge((((Screen*) d2_CurrentWindow)->xc - 0x12c) / 2, 0x12, 0x12c, 0, 0x64, 0x75, 0x42, d2_CurrentWindowId);
 			if (sel == 1) {
@@ -186,7 +182,7 @@ void __cdecl d2_RunAlchemistryWorkshopDialog(char* e)
 				return;
 			}
 			d2_SetForm(ids[0], 2);
-			io_AppendText((char*) (ADDR_6811B0));
+			io_AppendText((char*) ((int) str_dollar_C));
 			d2_AddElementToWindow(((Screen*) d2_CurrentWindow)->xc / 2 - 0x18, 0x1e, 0x6c7, ids[1]);
 			d2_AddElementToWindow(((Screen*) d2_CurrentWindow)->xc / 2 - 0x16, 0x20, *(int*) (data + 0x18c), ids[1]);
 			ids[2] = d2_AddWindowValueGauge((((Screen*) d2_CurrentWindow)->xc - 0x32) / 2, 0x55, 0x32, 0, 0x64, 0x75, 0x42, d2_CurrentWindowId);

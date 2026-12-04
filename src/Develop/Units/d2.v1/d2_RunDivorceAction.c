@@ -6,6 +6,7 @@ extern unsigned char gm_ActiveTownIndex;
 extern double g_6660d8;
 extern double g_664ee8;
 extern double g_6629a0;
+extern char g_6811b0[];
 
 char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl cm_AppendCommandSyncField(unsigned char, unsigned char, short, void*);
@@ -40,7 +41,7 @@ typedef struct {
 #define g_6660d8 0.12
 #define g_664ee8 0.08
 #define g_6629a0 (-0.04)
-#define str_dollar_C ((char*) 0x602548)
+#define str_dollar_C g_6811b0
 #else
 #define DIVORCE_ACCEPT 2
 #define DIVORCE_FORM "privillegien\\scheidung"

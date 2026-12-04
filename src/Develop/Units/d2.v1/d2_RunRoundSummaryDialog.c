@@ -22,6 +22,7 @@ extern char io_LastKeyScancode;
 extern char gm_GameTime[];
 extern char gm_EntitySlotTable[];
 extern double dbl_0_01;
+extern char gm_EntityIdField[];
 
 int __cdecl io_AppendText(char*, ...);
 char* __cdecl d2_StartScreenFade(int, int, int, int, char*, int, int);
@@ -354,7 +355,7 @@ fold:
 		*(unsigned char*) (panel + 0x26) = 0x60;
 		*(int*) (panel + 0x14) = -1;
 		*(unsigned char*) (panel + 0x30) = 1;
-		*(int*) (panel + 0xc) = *(int*) ((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + 0x7f4ca4);
+		*(int*) (panel + 0xc) = *(int*) ((((unsigned short)gm_LocalPlayerSlot) & 0xffff) * 0x21c + gm_EntityIdField);
 		*(int*) (panel + 0x34) = *(int*) (panel + 0xc);
 		if (g1f4 != 0) {
 			d2_ReleaseOverlaySprite((unsigned char*) g1f4);

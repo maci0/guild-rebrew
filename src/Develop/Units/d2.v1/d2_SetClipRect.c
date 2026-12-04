@@ -1,3 +1,5 @@
+extern int d2_ClipLeft;
+extern int d2_ClipRight;
 #if defined(REBREW_GOLDDE)
 #define CLIP_ORIGIN_VA 0x71b918
 #define CLIP_LIMIT_VA 0x6280fc
@@ -10,9 +12,9 @@
 /* ADDRESS: GOLD 0x0047cb30 */
 void __cdecl d2_SetClipRect(int x, int y, int w, int h)
 {
-	*(int*) 0x6f0458 = x;
+	d2_ClipLeft = x;
 	*(int*) 0x6f045c = y;
-	*(int*) 0x5fed5c = w;
+	d2_ClipRight = w;
 	*(int*) 0x5fed60 = h;
 }
 #else

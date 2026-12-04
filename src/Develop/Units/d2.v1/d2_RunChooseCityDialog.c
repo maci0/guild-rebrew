@@ -202,7 +202,7 @@ int __cdecl d2_RunChooseCityDialog(int unused, int network)
 			dir[1] = 0.0f;
 			dir[2] = 0.0f;
 			d2_SetForm(win2, 1);
-			io_AppendText((char*) (0x6811b0));
+			io_AppendText(str_dollar_C);
 			pos[0] = pos[0] + *(float*) (sel + 0x4c);
 			pos[1] = pos[1] + *(float*) (sel + 0x50);
 			pos[2] = pos[2] + *(float*) (sel + 0x54);

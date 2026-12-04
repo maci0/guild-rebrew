@@ -23,6 +23,7 @@ extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern char gm_EntityIdField[];
 extern unsigned char* lpGebaeudePROT;
+extern char gm_EntitySlotTable[];
 
 int __cdecl gm_RandomMod(int);
 int __cdecl gm_CheckEntityType(unsigned char*);
@@ -38,19 +39,16 @@ void __cdecl cm_SendCopyEntityData(char*);
 #define ADDR_85A205 0x7d60e5
 #define ADDR_7F4E0C 0x770cec
 #define ADDR_85A20C 0x7d60ec
-#define ADDR_7F4CA0 0x770b80
 #elif defined(REBREW_GOLDDE) /* German twin GOLDDE 0x475fb0: addresses read from its body (D18) */
 #define ADDR_7F4E05 0x79cea5
 #define ADDR_85A205 0x8022a5
 #define ADDR_7F4E0C 0x79ceac
 #define ADDR_85A20C 0x8022ac
-#define ADDR_7F4CA0 0x79cd40
 #else
 #define ADDR_7F4E05 0x7f4e05
 #define ADDR_85A205 0x85a205
 #define ADDR_7F4E0C 0x7f4e0c
 #define ADDR_85A20C 0x85a20c
-#define ADDR_7F4CA0 0x7f4ca0
 #endif
 /* ADDRESS: GOLDTL 0x00487000 */
 /* ADDRESS: GOLDDE 0x00475fb0 */
@@ -75,9 +73,9 @@ void __cdecl ai_ManageMeisterWorkers(char* meister)
 		return;
 	}
 	*(unsigned int*) (meister + 0x1b4) |= 0x40;
-	if ((*(unsigned char*) ((char*) ADDR_7F4CA0
+	if ((*(unsigned char*) (gm_EntitySlotTable
 	                        + *(unsigned short*) (*(char**) (meister + 0x16c) + 0x27) * 0x21c + 2) == 6
-	     || *(unsigned char*) ((char*) ADDR_7F4CA0 + *(unsigned short*) (*(char**) (meister + 0x16c) + 0x27) * 0x21c + 2) == 7)
+	     || *(unsigned char*) (gm_EntitySlotTable + *(unsigned short*) (*(char**) (meister + 0x16c) + 0x27) * 0x21c + 2) == 7)
 	    && !(*(unsigned int*) (meister + 0x1b4) & 2)) {
 		return;
 	}
@@ -141,7 +139,7 @@ void __cdecl ai_ManageMeisterWorkers(char* meister)
 	                                     [*(unsigned char*) (*(char**) (meister + 0x16c))].capacity_232)) {
 		return;
 	}
-	tick = (int) gm_GetHireWage((unsigned char*) ((char*) ADDR_7F4CA0
+	tick = (int) gm_GetHireWage((unsigned char*) (gm_EntitySlotTable
 	                                           + *(unsigned short*) (*(char**) (meister + 0x16c) + 0x27) * 0x21c),
 	                          *(unsigned char*) (*(char**) (meister + 0x16c)), -1, 1);
 	if (n != 0) {

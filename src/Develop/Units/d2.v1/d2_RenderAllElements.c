@@ -13,6 +13,7 @@ typedef struct
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern int g_77250c;
 #if defined(REBREW_GOLD)
 extern short g_00fb9070;
 extern short g_00fb9072;
@@ -168,13 +169,13 @@ void __cdecl d2_RenderAllElements(int clearAll)
 				*(int*) 0x6ed9bc = 0;
 			}
 			d2_SetClipRect(left, top, right, bottom);
-			surf = *(int*) 0x6ed924;
+			surf = g_77250c;
 			switch (*(int*) (ent + 0x18)) {
 			case 1:
 				if (*(int*) (ent + 0x1d4) != -1) {
 					font = (char*) d2_GetResourceData(*(int*) (ent + 0x1d4));
 					d2_DrawShapeFrame(dx + *(int*) (ent + 0x1d8), dy + *(int*) (ent + 0x1dc),
-					                  surf, font, *(unsigned char*) 0x6ed98c);
+					                  surf, font, *(unsigned char*) &d2_ResourceOffset);
 				}
 				if (*(int*) (ent + 0x1c0) & 2) {
 					if ((char*) g_00f8f080 + d2_CurrentElementId * 0x2ec == ent || !*(int*) (ent + 0x28)) {
@@ -211,7 +212,7 @@ void __cdecl d2_RenderAllElements(int clearAll)
 				if (*(int*) (ent + 0x1d4) != -1) {
 					font = (char*) d2_GetResourceData(*(int*) (ent + 0x1d4));
 					d2_DrawShapeFrame(dx + *(int*) (ent + 0x1d8), dy + *(int*) (ent + 0x1dc),
-					                  surf, font, *(unsigned char*) 0x6ed98c);
+					                  surf, font, *(unsigned char*) &d2_ResourceOffset);
 				}
 				if ((char*) g_00f8f080 + d2_CurrentElementId * 0x2ec != ent && *(int*) (ent + 0x28)) {
 					if (*(int*) (ent + 0x1c0) & 1)
@@ -379,7 +380,7 @@ done_loop:
 	    && *(int*) (tp_d2_SelectedControl + 0x12c) != -1
 	    && *(int*) (tp_d2_SelectedControl + 0x1c) < *(int*) (tp_d2_SelectedControl + 0x18)
 	    && *(int*) 0x1467394)
-		d2_DrawFieldSliderPopup((char*) tp_d2_SelectedControl, *(int*) 0x6ed924);
+		d2_DrawFieldSliderPopup((char*) tp_d2_SelectedControl, g_77250c);
 	d2_SetClipRect(0, 0, g_00fb9072, g_00fb9070);
 	*(int*) 0x6ed948 = (int) d2_GetResourceData(d2_FindResourceByName((char*) 0x5fe800));
 	*(int*) 0xf8f084 = 0x18;

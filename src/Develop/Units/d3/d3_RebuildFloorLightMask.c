@@ -1,6 +1,10 @@
 #include <math.h>
 #include <float.h>
 #include <string.h>
+extern int d3_ActiveScene;
+extern float d3_UnitAxisVectors[3];
+extern float flt_0_0;
+extern float flt_1;
 
 void __cdecl d3_InvalidateFloorChunks(char* self);
 void __cdecl d3_TransformDirection(char* node, float* input, float* output);
@@ -30,7 +34,7 @@ void __cdecl d3_RebuildFloorLightMask(char* self)
     memset(mask, 0, width * width);
     context[0] = self;
     context[1] = 0;
-    d3_VisitSceneObjectsUntilStopped(*(char**)0x5fb5b0, 0, 0xe,
+    d3_VisitSceneObjectsUntilStopped(*(char**) &d3_ActiveScene, 0, 0xe,
         d3_CollectFloorLightCallback, context);
     light = context[1];
     if (light != 0) {
@@ -38,7 +42,7 @@ void __cdecl d3_RebuildFloorLightMask(char* self)
         *(float*)(self + 0xd0) = *(float*)(light + 0x5c) * *(float*)0x5eba6c;
         *(float*)(self + 0xd4) = *(float*)(light + 0x60) * *(float*)0x5eba6c;
         *(float*)(self + 0xd8) = *(float*)(light + 0x64) * *(float*)0x5eba6c;
-        d3_TransformDirection(light, (float*)0x5ebb74, direction);
+        d3_TransformDirection(light, d3_UnitAxisVectors, direction);
         gradient = *(float*)(self + 0xb8) * *(float*)(self + 0xc4);
         gradient += gradient;
         heights = *(unsigned char**)(self + 0x10);
@@ -54,13 +58,13 @@ void __cdecl d3_RebuildFloorLightMask(char* self)
                 slope_x = (float)(heights[row + ((x + 1) & (width - 1))] -
                     heights[row + ((x - 1) & (width - 1))]) * gradient;
                 slope_y = (float)(next[x] - previous[x]) * horizontal;
-                inverse_length = *(float*)0x5eb780 /
+                inverse_length = flt_1 /
                     sqrt(slope_y*slope_y + slope_x*slope_x + vertical_squared);
                 normal_x = inverse_length * slope_x;
                 normal_y = vertical * inverse_length;
                 dot = direction[2]*(inverse_length*slope_y) +
                     direction[1]*normal_y + direction[0]*normal_x;
-                if (dot < *(float*)0x5eb788) {
+                if (dot < flt_0_0) {
                     index = (int)(dot * *(double*)0x5ebad8);
                     channel = strength * ((float*)0xfb9940)[index];
                     /* Native 441a7f FISTP uses the caller's rounding mode. */

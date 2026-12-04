@@ -1,16 +1,18 @@
 #include <math.h>
+extern float d3_BasisUpX;
+extern float d3_BasisUpY;
+extern float d3_BasisUpZ;
+extern float d3_UnitAxisVectors[3];
 void __cdecl d3_NormalizeVector(float *);
 float __cdecl d3_WrapYawDelta(int, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5caff0: addresses read from its body (D18) */
 #define ADDR_6660E8 0x618f78
-#define ADDR_662D40 0x615c40
 #define ADDR_6660E4 0x618f74
 #define ADDR_6629B0 0x6158d0
 #define ADDR_666108 0x618f98
 #else
 #define ADDR_6660E8 0x6660e8
-#define ADDR_662D40 0x662d40
 #define ADDR_6660E4 0x6660e4
 #define ADDR_6629B0 0x6629b0
 #define ADDR_666108 0x666108
@@ -37,7 +39,7 @@ int __cdecl gm_SolveBallisticTrajectory(void *a, void *b, void *c, void *d, void
     distance = (float)sqrt(vector[2] * vector[2] + vector[0] * vector[0]);
     d3_NormalizeVector(vector);
     d3_NormalizeVector(horizontal);
-    *bearing = d3_WrapYawDelta(ADDR_662D40, (int)vector);
+    *bearing = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int)vector);
     height = (float)fabs(target[1] - origin[1]) * *(float *)ADDR_6660E4;
     distance *= *(float *)ADDR_6660E4;
     if (origin[1] > target[1]) sign = 1;
@@ -72,9 +74,9 @@ int __cdecl gm_SolveBallisticTrajectory(void *a, void *b, void *c, void *d, void
             velocity[0] = horizontal[0];
             velocity[1] = cs * horizontal[1] - sn * horizontal[2];
             velocity[2] = cs * horizontal[2] + sn * horizontal[1];
-            direction[0] = *(float *)0x662d60;
-            direction[1] = *(float *)0x662d64 * cs - *(float *)0x662d68 * sn;
-            direction[2] = *(float *)0x662d68 * cs + *(float *)0x662d64 * sn;
+            direction[0] = d3_BasisUpX;
+            direction[1] = d3_BasisUpY * cs - d3_BasisUpZ * sn;
+            direction[2] = d3_BasisUpZ * cs + d3_BasisUpY * sn;
             normal[0] = direction[2] * velocity[1] - velocity[2] * direction[1];
             normal[1] = velocity[2] * direction[0] - direction[2] * velocity[0];
             normal[2] = velocity[0] * direction[1] - velocity[1] * direction[0];

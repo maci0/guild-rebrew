@@ -8,6 +8,7 @@ extern int d2_DialogButtonAction;
 extern int g_100f884;
 extern char g_7749e8;
 extern int tp_d2_ActiveHudSlot;
+extern int gm_GameTime;
 
 int __cdecl d2_CreateActionPopupSlot(char*, short, short, char*, int);
 void __cdecl d2_CloseActionPopup(char*);
@@ -19,11 +20,6 @@ int __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl gm_CompareGameTime(void*, void*);
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5412d0: addresses read from its body (D18) */
-#define ADDR_7F4C00 0x79cca0
-#else
-#define ADDR_7F4C00 0x7f4c00
-#endif
 /* ADDRESS: GOLDTL 0x0055b020 */
 /* ADDRESS: GOLDDE 0x005412d0 */
 void __cdecl d2_ShowTitleAward(char* o)
@@ -43,7 +39,7 @@ void __cdecl d2_ShowTitleAward(char* o)
 		return;
 	if (gm_InWorldHud == 0)
 		return;
-	if (gm_CompareGameTime(o + 0x52, (void*) ADDR_7F4C00) == 1)
+	if (gm_CompareGameTime(o + 0x52, (void*) &gm_GameTime) == 1)
 		return;
 	g = gm_LookupEntityRecordById(*(int*) (o + 0xbc));
 	state = *(int*) (o + 0x70);

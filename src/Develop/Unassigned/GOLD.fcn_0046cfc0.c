@@ -3,7 +3,8 @@ void __cdecl d2_BlitSurfaceToSurface(int a1, int a2, int w, int h, fcn_0046eda0_
 void __cdecl d2_DrawAllSprites(void);
 extern void __cdecl fcn_0046d030(int, int, int, fcn_0046eda0_Surf *);
 extern void __cdecl RunBidirectionalPathSearch(void);
-#define FRONT (*(fcn_0046eda0_Surf **)0x6ed924)
+extern int g_77250c;
+#define FRONT (*(fcn_0046eda0_Surf **) &g_77250c)
 #define BACK (*(fcn_0046eda0_Surf **)0x6ed92c)
 /* ADDRESS: GOLD 0x0046cfc0 */
 void __cdecl d2_DrawSpritesWithSurfaceRestore(int arg)

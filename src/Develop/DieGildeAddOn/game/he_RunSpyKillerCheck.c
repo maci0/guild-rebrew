@@ -11,11 +11,9 @@ void __cdecl io_FormatTextBuffer(char* buf, char* fmt, ...);
 void __cdecl he_PostEntityMessage();
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x55dd40: addresses read from its body (D18) */
-#define ADDR_7F4CA0 0x79cd40
 #define ADDR_6A7EA8 0x652118
 #define ADDR_6A7E3C 0x6520ac
 #else
-#define ADDR_7F4CA0 0x7f4ca0
 #define ADDR_6A7EA8 0x6a7ea8
 #define ADDR_6A7E3C 0x6a7e3c
 #endif
@@ -56,7 +54,7 @@ unsigned int __cdecl he_RunSpyKillerCheck(char* assassin, char* action, char* sp
 				dy = p1[1] - p2[1];
 				dz = p1[2] - p2[2];
 				if ((float) sqrt(dz * dz + dy * dy + dx * dx) < 1850.0f) {
-				v1 = (unsigned char*) (ADDR_7F4CA0 + *(unsigned short*) (spyAction + 8) * 0x21c);
+				v1 = (unsigned char*) ((int) gm_EntitySlotTable + *(unsigned short*) (spyAction + 8) * 0x21c);
 				v8 = (unsigned char*) gm_LookupEntityRecordById(*(unsigned int*) (spyAction + 0xc4));
 				t0 = (float) (*(int*) (spyAction + 0xe8) + 1) * 0.5f;
 				t1 = (float) (*(int*) (action + 0xc0) + 1) * 0.5f;

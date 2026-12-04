@@ -13,6 +13,10 @@ extern int main_LoopFlags;
 extern int d2_CurrentElementId;
 extern int io_RightButtonReleased;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+extern int d2_ObjektNameTable[];
+extern int d2_WindowMetricsView[1];
+extern char gm_EntityIdField[];
+extern int gm_GameTime;
 int __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl d2_CheckOwnerBlocked(int);
 int __cdecl he_StartHandlungSearch(int, int, int, int, int);
@@ -136,7 +140,7 @@ void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 	d2_CenterDialogWindows(menu);
 	d2_SetForm(menu, 2);
 	if (n) {
-		i = *(int*) (0x1015f4c + d2_CurrentWindowId * 0x3cc) / 2 - 0x80;
+		i = *(int*) ((char*) d2_WindowMetricsView + d2_CurrentWindowId * 0x3cc) / 2 - 0x80;
 		j = 0x19;
 		for (count = 0; count < n; count++) {
 			h = d2_AddElementToWindow(i, j, (int) ids[count] + 0xdf, d2_CurrentWindowId);
@@ -146,7 +150,7 @@ void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 			*(int*)&((D2_CONTROL_TL*)vp)->value_1dc = 100;
 			*(int*)&((D2_CONTROL_TL*)vp)->value_1e0 = 0x10;
 			*(int*)&((D2_CONTROL_TL*)vp)->font = 0x54;
-			d2_SetControlText(h, *(int*) (0x14a79c0 + (int) ids[count] * 8));
+			d2_SetControlText(h, *(int*) ((char*) d2_ObjektNameTable + (int) ids[count] * 8));
 			handles[count] = h;
 			d2_SetElementEnabled(h, 1);
 			j += 0x50;
@@ -212,15 +216,15 @@ void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 				memset(&req, 0, sizeof(req));
 				req.kind = 0x8c;
 				req.flag = 1;
-				req.owner = *(unsigned int*) (*(unsigned short*) (gebaeude + 0x27) * 0x21c + 0x7f4ca4);
+				req.owner = *(unsigned int*) (*(unsigned short*) (gebaeude + 0x27) * 0x21c + gm_EntityIdField);
 				req.self = *(unsigned int*) (gebaeude + 1);
-				req.date0 = *(int*) 0x7f4c00;
+				req.date0 = gm_GameTime;
 				req.date1 = gm_GameTimeHour;
 				req.date2 = gm_GameTimeSliceDword;
 				req.date3 = gm_GameTimeTailWord;
 				req.good = (unsigned short) ids[sel];
 				j = 0;
-				p = (unsigned char*) 0x7f4ca4;
+				p = (unsigned char*) gm_EntityIdField;
 				do {
 					if (j > 3)
 						break;

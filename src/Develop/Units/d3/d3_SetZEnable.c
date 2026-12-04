@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/d3_d3d.h"
+extern void * d3d_VertexBuffer;
 
 /* ADDRESS: GOLD 0x00437060 */
 void __cdecl d3_SetZEnable(unsigned char mode)
@@ -24,9 +25,9 @@ void __cdecl d3d_ReleaseRenderDevice(void)
 {
     void* object;
 
-    m_FreeTracked(*(void**)0x633410);
+    m_FreeTracked(d3d_VertexBuffer);
     object = *(void**)0x633420;
-    *(void**)0x633410 = 0;
+    d3d_VertexBuffer = 0;
     if (object != 0) {
         if (*(void**)0x631208 != 0) {
             void* surf = *(void**)0x631208;

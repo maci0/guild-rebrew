@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* g_6338c4;
 extern int g_fc52f0;
+extern int d3_SceneAmbientColor;
 int __cdecl vfs_Tfopen(char*, const char*, int);
 void __cdecl vfs_WriteDword(int, unsigned int);
 void __cdecl vfs_WriteCString(int, char*);
@@ -35,7 +36,7 @@ void __cdecl d3_WriteSceneFile(char* path, int supplied)
     vfs_WriteDword(stream, 0x3a6c00bb);
     vfs_WriteCString(stream, g_6338c4);
     vfs_WriteDword(stream, *(unsigned int*) 0x5fcc74);
-    vfs_WriteVec3(stream, (int*) 0x5fcc78);
+    vfs_WriteVec3(stream, &d3_SceneAmbientColor);
     vfs_WriteVec3(stream, (int*) 0x633b1c);
     vfs_WriteDword(stream, *(unsigned int*) (g_5fb5b0 + 0xb4));
     vfs_WriteDword(stream, *(unsigned int*) 0x6334a0);

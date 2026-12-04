@@ -534,7 +534,7 @@ char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 			SF(sfr + cur * 0x58 + 8) * fs->f14;
 		fs->vec[2] = SF(WR(prev) + 0xc) * fs->f18 +
 			SF(WR(cur) + 0xc) * fs->f14;
-		if (CompareVector3WithinTolerance(fs->vec, (float*) 0x662d70, 0.0f) == 0) {
+		if (CompareVector3WithinTolerance(fs->vec, (float*) d3_ZeroVec4, 0.0f) == 0) {
 			fs->vec[0] += SF(st + 0x14);
 			fs->vec[1] += SF(st + 0x18);
 			fs->vec[2] += SF(st + 0x1c);

@@ -1,3 +1,4 @@
+extern char str_empty[];
 /* ADDRESS: GOLD 0x005f3240 */
 extern int g_5f3240;
 extern int g_6310b0;
@@ -19,8 +20,8 @@ void __cdecl d2_ResetScreenInputState(void)
     d2_SetOverlayAnimation(0, 0);
     ResetDisplayCounters();
     io_ClearInputState();
-    d2_ShowStatusBanner((char *)0x631090);
-    d2_SetMouseTooltip((char *)0x631090);
+    d2_ShowStatusBanner(str_empty);
+    d2_SetMouseTooltip(str_empty);
     g_5f3240 = 1;
     g_6310b0 = 0;
     g_6310b4 = 0;

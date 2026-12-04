@@ -1,3 +1,6 @@
+extern int d2_ClipLeft;
+extern int d2_ClipRight;
+extern int g_67d96c;
 void __cdecl d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 {
 	int pitch;
@@ -19,7 +22,7 @@ void __cdecl d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 	if (y + (int) sh <= *(int*) 0x6f045c || y >= *(int*) 0x5fed60) {
 		return;
 	}
-	pitch = *(int*) 0x5fed64;
+	pitch = g_67d96c;
 	rowStep = ((pitch & ~0xffff) | ((unsigned short) ((short) pitch - ((short*) shape)[3]))) * 2;
 	*(int*) 0xf8a114 = rowStep;
 	*(unsigned int*) 0xf8a118 = (unsigned int) sh;
@@ -55,7 +58,7 @@ void __cdecl d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 				cnt = src[1];
 				src += 2;
 				for (; cnt != 0; cnt--) {
-					if (*(int*) 0xf8a108 > *(int*) 0x6f0458 && *(int*) 0xf8a108 < *(int*) 0x5fed5c) {
+					if (*(int*) 0xf8a108 > d2_ClipLeft && *(int*) 0xf8a108 < d2_ClipRight) {
 						*(unsigned short*) dst = *(unsigned short*) src;
 					}
 					dst = (unsigned int*) ((char*) dst + 2);
@@ -81,7 +84,7 @@ void __cdecl d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 						dst = (unsigned int*) ((char*) dst + 2);
 					}
 					for (cnt >>= 1; cnt != 0; cnt--) {
-						if (*(int*) 0xf8a108 > *(int*) 0x6f0458 && *(int*) 0xf8a108 < *(int*) 0x5fed5c) {
+						if (*(int*) 0xf8a108 > d2_ClipLeft && *(int*) 0xf8a108 < d2_ClipRight) {
 							*dst = *dst >> 1 & *(unsigned int*) 0xf8a640;
 						}
 						dst++;

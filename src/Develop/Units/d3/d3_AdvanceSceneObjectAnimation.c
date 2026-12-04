@@ -1,5 +1,6 @@
 #include <math.h>
 #include "Develop/Units/d3/d3_animation.h"
+extern float d3_ZeroVec4[4];
 
 int __cdecl d3_StepAnimFrame(D3_ANIMATION_OPTIONS flags, int v, int lo, int hi, int max);
 void __cdecl d3_InvalidateSubTreeFlags(char*, int);
@@ -461,7 +462,7 @@ char __cdecl d3_AdvanceSceneObjectAnimation(char* o, void* ctx)
 			SF(sfr + cur * 0x58 + 8) * fractionCurrent;
 		vector[2] = SF(WR(prev) + 0xc) * fractionNext +
 			SF(WR(cur) + 0xc) * fractionCurrent;
-		if (CompareVector3WithinTolerance(vector, (float*) 0x5ebba4, 0.0f) == 0) {
+		if (CompareVector3WithinTolerance(vector, d3_ZeroVec4, 0.0f) == 0) {
 			vector[0] += SF(st + 0x14);
 			vector[1] += SF(st + 0x18);
 			vector[2] += SF(st + 0x1c);

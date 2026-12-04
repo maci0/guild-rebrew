@@ -1,4 +1,5 @@
 #include <string.h>
+extern char gm_EntitySlotTable[];
 
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 char* __cdecl he_fn_Handlung(void);
@@ -37,7 +38,7 @@ void __cdecl he_StartHandelsrouteTrade(char* c)
 	gm_AddTime(p52, 0, 1, 0);
 	memset(buf, 0, 0xf8);
 	buf[4] = 0xf;
-	*(int*) (buf + 8) = *(int*) ((char*) 0x7f4ca0 + *(unsigned short*) (c + 8) * 0x21c + 4);
+	*(int*) (buf + 8) = *(int*) (gm_EntitySlotTable + *(unsigned short*) (c + 8) * 0x21c + 4);
 	memcpy(buf + 0x28, p44, 0xe);
 
 	*(int*) (buf + 0xc) = -1;

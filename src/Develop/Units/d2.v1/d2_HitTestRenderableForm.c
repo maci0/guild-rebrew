@@ -3,13 +3,13 @@
 extern int g_102d028, g_102d02c, g_67d388, d2_CurrentElementId; extern char* d2_Controls;
 char* __cdecl d3_FindTextureByName(char*); 
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int d2_Windows[96];
 #if defined(REBREW_GOLD)
 #define HIT_TEXTURE_NAME 0xf8ef00
 #define HIT_FORM_BEGIN 0xfb11b8
 #define HIT_FORM_END 0xfb91f8
 #define HIT_FORM_STRIDE 0x2ac
 #define HIT_NAME_OFFSET 0x14
-#define HIT_WINDOW_BASE 0xf8f120
 #define HIT_WINDOW_STRIDE 0x3c4
 #define HIT_WINDOW_COUNT(t) (*(short*) ((t) + 0x1c))
 #define HIT_WINDOW_LIST(t) (*(int**) ((t) + 0x18))
@@ -43,12 +43,10 @@ char* __cdecl d3_FindTextureByName(char*);
 #define HIT_TEXTURE_NAME 0xfbb180
 #define HIT_FORM_BEGIN 0xfdd738
 #define HIT_FORM_END 0xfe5a78
-#define HIT_WINDOW_BASE 0xfbb3a0
 #else
 #define HIT_TEXTURE_NAME 0x1015d00
 #define HIT_FORM_BEGIN 0x10382d8
 #define HIT_FORM_END 0x1040618
-#define HIT_WINDOW_BASE 0x1015f40
 #endif
 #endif
 
@@ -125,7 +123,7 @@ found:
 	if (screenX >= 0) {
 		p = q - 0x194 + screenX * 4;
 		do {
-			t = (char*) HIT_WINDOW_BASE + *(int*) p * HIT_WINDOW_STRIDE;
+			t = (char*) d2_Windows + *(int*) p * HIT_WINDOW_STRIDE;
 			cnt = HIT_WINDOW_COUNT(t);
 			j = 0;
 			if (cnt > 0) {

@@ -122,6 +122,7 @@ extern void __cdecl main_SetLanguageByName(char* language);
 extern Rec6* __cdecl gm_GetStatRecord(Rec6* dst, int idx);
 extern void __cdecl main_RunGameLoop(int v);
 extern void __cdecl main_SetScreensaverActive(void* p);
+extern short nt_ServerPort;
 
 int __cdecl main_OpenEngine(void);
 #if defined(REBREW_GOLD)
@@ -134,14 +135,12 @@ int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x52b320: addresses read from its body (D18) */
 #define ADDR_7E1F80 0x78a300
 #define ADDR_6A4610 0x64e87c
-#define ADDR_7E2510 0x78a884
 #define ADDR_77492C 0x71da4c
 #define ADDR_7E23E3 0x64e85c
 #define ADDR_7E2434 0x78a76e
 #else
 #define ADDR_7E1F80 0x7e1f80
 #define ADDR_6A4610 0x6a4610
-#define ADDR_7E2510 0x7e2510
 #define ADDR_77492C 0x77492c
 #define ADDR_7E23E3 0x7e23e3
 #define ADDR_7E2434 0x7e2434
@@ -188,9 +187,9 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 	_strupr(command);
 
 	*(int*) 0x7747e4 = GetPrivateProfileIntA("Gfx", "TextureDivider", 0, (char*) 0x7e22c0);
-	*(int*) 0x774930 = GetPrivateProfileIntA("Sound", "msx", 0, (char*) 0x7e22c0);
+	msx_MusicEnabled = GetPrivateProfileIntA("Sound", "msx", 0, (char*) 0x7e22c0);
 	*(int*) 0x6a3444 = GetPrivateProfileIntA("Sound", "ambient", 0, (char*) 0x7e22c0);
-	*(int*) 0x774934 = GetPrivateProfileIntA("Sound", "sfx", 0, (char*) 0x7e22c0);
+	d3snd_SoundEnabled = GetPrivateProfileIntA("Sound", "sfx", 0, (char*) 0x7e22c0);
 	*(int*) 0x774938 = GetPrivateProfileIntA("Sound", "weather", 1, (char*) 0x7e22c0);
 
 	GetPrivateProfileStringA("General", "Bildmodus", "FULLSCREEN", text, 0x100, (char*) 0x7e22c0);
@@ -217,7 +216,7 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 
 	GetPrivateProfileStringA("General", "Stadt", "Augsburg", (char*) 0x7e1d00, 0x40, (char*) 0x7e22c0);
 	GetPrivateProfileStringA("Network", "Host", "128.0.0.1", (char*) 0x7e2000, 0x80, (char*) 0x7e22c0);
-	*(int*) ADDR_7E2510 = GetPrivateProfileIntA("Network", "Port", 0x1d6b, (char*) 0x7e22c0);
+	*(int*) &nt_ServerPort = GetPrivateProfileIntA("Network", "Port", 0x1d6b, (char*) 0x7e22c0);
 
 	p = strstr(command, (char*) 0x6a4618);
 	if (p != 0) {
@@ -269,7 +268,7 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 		} else {
 			pbuf[0] = 0;
 		}
-		*(int*) ADDR_7E2510 = atoi(pbuf);
+		*(int*) &nt_ServerPort = atoi(pbuf);
 	}
 
 	if (main_CheckExistingInstance(&mutex) != 0)
@@ -307,7 +306,7 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 					}
 				}
 			}
-			*(int*) 0x7747b0 = mode;
+			*(int*) &gm_ClientModeFlags = mode;
 			*(char*) 0x7e23e0 = (char) (gm_RandomMod(0x5f) + 1);
 			*(char*) 0x7e23e1 = (char) (gm_RandomMod(0x5f) + 1);
 			*(char*) ADDR_7E23E3 = (char) n;
@@ -327,7 +326,7 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 			*(char*) 0x7e2431 = 0;
 			hst_SetHistoryScrollModeFlag(1);
 		} else if (server != 0) {
-			*(int*) 0x7747b0 = 5;
+			*(int*) &gm_ClientModeFlags = 5;
 		} else {
 			main_Menue();
 			if (*(int*) 0x77495c != 0) {
@@ -342,7 +341,7 @@ int __stdcall WinMain(void *instance, void *previous, char *command, int show)
 			}
 		}
 		*(int*) 0x774958 = 1;
-		if (*(int*) 0x7747b0 != 0 && *(int*) 0x77496c == 0) {
+		if (*(int*) &gm_ClientModeFlags != 0 && *(int*) 0x77496c == 0) {
 			do {
 				main_RunGameLoop(0);
 			} while (*(int*) 0x774958 != 0);

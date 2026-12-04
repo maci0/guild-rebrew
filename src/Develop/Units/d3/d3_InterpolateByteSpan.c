@@ -1,4 +1,5 @@
 
+extern int gm_GameTicks;
 /* ADDRESS: GOLDTL 0x0043c0d0 */
 /* ADDRESS: GOLDDE 0x00434d90 */
 void __cdecl d3_InterpolateByteSpan(unsigned char* buf, int x0, int x1, unsigned char c0, unsigned char c1)
@@ -276,7 +277,7 @@ void __cdecl PrepareFloorWater(char* e)
 				*(int*) (entry + 0x144) = 0;
 				*(int*) (entry + 0x148) = 0;
 				*(int*) (entry + 0x14c) = 0;
-				*(int*) (entry + 0x150) = *(int*) 0x6333cc;
+				*(int*) (entry + 0x150) = gm_GameTicks;
 			}
 		}
 		if (*(void**) (e + 0x19e0) != 0) {

@@ -35,6 +35,8 @@ extern int io_RightButtonReleased;
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned char g_slot_table[2];
 extern char gm_EntityIdField[];
+extern int d2_WindowMetricsView[1];
+extern char str_dollar_C[];
 
 void* __cdecl d2_OpenTargetPicker(void*, char*, int, int);
 int __cdecl amt_GetRoleLevel(int);
@@ -64,12 +66,8 @@ void __cdecl d3_EndCameraAndUiMode(void);
  * message loop and hands the scene back to the shared frame function. */
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56ff10: addresses read from its body (D18) */
 #define ADDR_6A9514 0x6536b8
-#define ADDR_1015F4C 0xfbb3ac
-#define ADDR_6811B0 0x62b800
 #else
 #define ADDR_6A9514 0x6a9514
-#define ADDR_1015F4C 0x1015f4c
-#define ADDR_6811B0 0x6811b0
 #endif
 /* ADDRESS: GOLDTL 0x0058a250 */
 /* ADDRESS: GOLDDE 0x0056ff10 */
@@ -116,7 +114,7 @@ void __cdecl d2_RunSpyCabinetDialog(int a0)
 	d2_SetForm(dlg, 2);
 	elem = d2_ShowTxt(0, 3, (char*) *(int*) 0x14b531c, d2_CurrentWindowId);
 	*(int*) (elem * 0x2f4 + (int) d2_Controls + 0x6c) = 1;
-	*(int*) (elem * 0x2f4 + (int) d2_Controls + 0x18) = *(int*) (d2_CurrentWindowId * 0x3cc + ADDR_1015F4C);
+	*(int*) (elem * 0x2f4 + (int) d2_Controls + 0x18) = *(int*) (d2_CurrentWindowId * 0x3cc + (int) d2_WindowMetricsView);
 	d2_SetElementFont(elem, 0x54);
 	elem = d2_AddWindowValueGauge(0x57, 0x14, 0xc8, 0, 0x64, 0x7b, 2, d2_CurrentWindowId);
 	d2_SetElementValue(elem, 0, 2, 0, 1);
@@ -130,7 +128,7 @@ void __cdecl d2_RunSpyCabinetDialog(int a0)
 		sel = d2_GetControlValue(elem);
 		v16 = sel;
 		d2_SetForm(dlg, 1);
-		io_AppendText((char*) (ADDR_6811B0));
+		io_AppendText((char*) ((int) str_dollar_C));
 		io_AppendText((char*) (0x3ffd), 0x3ffb, *(unsigned short*) targetEntity, n);
 		cost = ids[sel]; io_AppendText((char*) (0x3ffe), cost);
 		if (io_RightButtonReleased != 0) {

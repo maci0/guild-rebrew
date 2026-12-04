@@ -5,6 +5,7 @@
 extern char* tp_ch_ActionQueue;
 extern char* lpObjekteINST;
 extern char* lpObjektePROT;
+extern void * ch_CharacterSlots[];
 
 int __cdecl vfs_WriteFigure(int a, int b, unsigned int handle);
 int __cdecl ch_GetQueueEntryIndex(int a);
@@ -86,7 +87,7 @@ int __cdecl ls_SaveFiguresAndAnimQueue(unsigned int handle)
 		src = i + tp_ch_ActionQueue;
 		idx = *(int*) (src + 0x14);
 		if (idx >= 0 && idx < 0x300) {
-			object = *(char**) (0x14d0020 + idx * 4);
+			object = *(char**) ((char*) ch_CharacterSlots + idx * 4);
 			if (!m_is_tracked(object)) {
 				__asm { int 3 }
 			}
@@ -133,7 +134,7 @@ int __cdecl ls_SaveFiguresAndAnimQueue(unsigned int handle)
 	do {
 		src = i + tp_ch_ActionQueue;
 		if (*(char*) (src + 9) != 0) {
-			*(int*) (src + 0x14) = *(int*) (0x14d0020 + *(int*) (src + 0x14) * 4);
+			*(int*) (src + 0x14) = *(int*) ((char*) ch_CharacterSlots + *(int*) (src + 0x14) * 4);
 			*(int*) (src + 0x24) = ch_GetQueueEntryByIndex(*(int*) (src + 0x24));
 			*(int*) (src + 0x28) = ch_GetQueueEntryByIndex(*(int*) (src + 0x28));
 		}

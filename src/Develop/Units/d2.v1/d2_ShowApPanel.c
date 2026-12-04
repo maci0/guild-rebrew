@@ -1,4 +1,7 @@
 extern int __cdecl d2_LoadForm(int a, int b, char *name);
+extern int d2_DialogButtonAction;
+extern unsigned short gm_LocalPlayerSlot;
+extern char str_dollar_C[];
 void __cdecl d2_CenterDialogWindows(int obj);
 void __cdecl d2_SetForm(int obj, int a);
 int __cdecl io_AppendText(char*, ...);
@@ -20,13 +23,13 @@ void __cdecl d2_ShowApPanel(void)
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x1ef9));
-	d2_PopulateDealSummaryList(dlg, 0, *(unsigned short *) 0x774970, 0);
-	*(int *) 0x100f1dc = -1;
+	d2_PopulateDealSummaryList(dlg, 0, gm_LocalPlayerSlot, 0);
+	d2_DialogButtonAction = -1;
 	do {
 		if (*(int *) 0x14ce8e0 != 0) {
 			*(int *) 0x774654 = 1;
 		}
-		if (*(int *) 0x100f1dc == 2) {
+		if (d2_DialogButtonAction == 2) {
 			v = *(int *) 0x67d370;
 			p = (int *) 0x776ca4;
 			q = (int *) 0x776ca0;
@@ -34,8 +37,8 @@ void __cdecl d2_ShowApPanel(void)
 				if (p[i * 2] != 0 && q[i * 2] == v) {
 					*(int *) (p[i * 2] + 8) = d2_GetControlValue(q[i * 2]);
 					d2_SetForm(dlg, 0);
-					io_AppendText((char*) (0x6811b0));
-					d2_PopulateDealSummaryList(dlg, 0, *(unsigned short *) 0x774970, 0);
+					io_AppendText(str_dollar_C);
+					d2_PopulateDealSummaryList(dlg, 0, gm_LocalPlayerSlot, 0);
 					break;
 				}
 			}

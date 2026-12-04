@@ -38,10 +38,10 @@ void __cdecl d3_DisposeObject(char* obj)
 	if (obj == 0) {
 		return;
 	}
-	saved = *(int*) 0x633444;
+	saved = d3_CurrentContextIndex;
 	u = *(char**) (obj + 0x208);
 	idx = -1;
-	if (*(char**) 0x5fb5b0 != u) {
+	if (*(char**) &d3_ActiveScene != u) {
 		sprintf(msg, "d3_DisposeObject(): invalid universe by object %s", obj);
 		idx = (unsigned int) (u - d3_Universes) / 0x3e0;
 		d3_SelectSceneContext(idx, 1);

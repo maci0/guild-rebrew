@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/client_scene_loader.h"
+extern int d3_ActiveScene;
 
 char __cdecl d3_VisitSceneNodes(char*, char*, unsigned int, void (__cdecl*)(char*));
 void __cdecl d3_ResetFloorTileCache(void);
@@ -19,7 +20,7 @@ void __cdecl d3_SetHardwareRendering(int enabled)
         active = *(unsigned char*)0x633451;
         *(unsigned char*)0x633450 = 1;
         if (active != 0) {
-            d3_VisitSceneNodes(*(char**)0x5fb5b0, 0, 0x40, d3_CleanupObjectAuxSlots);
+            d3_VisitSceneNodes(*(char**) &d3_ActiveScene, 0, 0x40, d3_CleanupObjectAuxSlots);
         }
         d3_ResetFloorTileCache();
         if (*(void**)0x633dd4 != 0) {

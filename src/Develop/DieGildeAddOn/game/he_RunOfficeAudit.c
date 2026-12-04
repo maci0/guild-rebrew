@@ -7,6 +7,10 @@ struct EvRec {
 	char pad1[15];
 };
 #include "Develop/DieGildeAddOn/game/client_actions.h"
+extern char gm_CityDisplayNames[];
+extern char gm_EntityIdField[];
+extern int gm_SlotTableKindView[768];
+extern char str_empty[];
 int __cdecl amt_GetRoleTemplate(int, int*);
 int __cdecl amt_FindOfficeSlotsByKind(int, int, EvRec*);
 unsigned char* __cdecl gm_LookupEntityRecordById(int);
@@ -19,18 +23,10 @@ void __cdecl gm_AddTime(void*, int, int, int);
 void __cdecl he_FreeAction(void*);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5403f0: addresses read from its body (D18) */
-#define ADDR_868080 0x810120
-#define ADDR_7F4CA2 0x79cd42
-#define ADDR_6B5C60 0x65ef80
 #define ADDR_85A0A2 0x802142
-#define ADDR_7F4CA4 0x79cd44
 #define ADDR_85A0A4 0x802144
 #else
-#define ADDR_868080 0x868080
-#define ADDR_7F4CA2 0x7f4ca2
-#define ADDR_6B5C60 0x6b5c60
 #define ADDR_85A0A2 0x85a0a2
-#define ADDR_7F4CA4 0x7f4ca4
 #define ADDR_85A0A4 0x85a0a4
 #endif
 /* ADDRESS: GOLDTL 0x0055a0b0 */
@@ -52,14 +48,14 @@ void __cdecl he_RunOfficeAudit(char* action)
 	idx = *(int*) (action + 0x70);
 	if (idx == 0xc) {
 		if (*(int*) (action + 0xac) == 0) {
-			io_FormatTextBuffer(buf, 0x10bc, (unsigned char*) ADDR_868080 + gm_ActiveTownIndex * 0x2f4);
+			io_FormatTextBuffer(buf, 0x10bc, (unsigned char*) gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4);
 		} else {
-			io_FormatTextBuffer(buf, 0x10be, (unsigned char*) ADDR_868080 + gm_ActiveTownIndex * 0x2f4);
+			io_FormatTextBuffer(buf, 0x10be, (unsigned char*) gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4);
 		}
-		p = (unsigned char*) ADDR_7F4CA2;
+		p = (unsigned char*) gm_SlotTableKindView;
 		do {
 			if (*p == 6 || *p == 7) {
-				he_PostEntityMessage(*(unsigned int*) (p + 2), -1, buf, 0x20, 0x600, (void*) ADDR_6B5C60);
+				he_PostEntityMessage(*(unsigned int*) (p + 2), -1, buf, 0x20, 0x600, (void*) str_empty);
 			}
 			p += 0x21c;
 		} while ((int) p < ADDR_85A0A2);
@@ -80,7 +76,7 @@ void __cdecl he_RunOfficeAudit(char* action)
 						}
 						if (*(unsigned char*) (v3 + 2) != 3) {
 							n = 0;
-							p = (unsigned char*) ADDR_7F4CA4;
+							p = (unsigned char*) gm_EntityIdField;
 							do {
 								if (*(unsigned int*) (p + 0x168) != 0
 								    && *(unsigned int*) p != *(unsigned int*) (v3 + 4)
@@ -96,10 +92,10 @@ void __cdecl he_RunOfficeAudit(char* action)
 								if ((*(unsigned char*) (v3 + 2) == 6 || *(unsigned char*) (v3 + 2) == 7)) {
 									if (!(*(int*) (action + 0xac) != 0)) {
 										io_FormatTextBuffer(buf, 0x10bd, *(unsigned short*) v3);
-										he_PostEntityMessage(*(int*) (v3 + 4), -1, buf, 1, 0x5fd, (void*) ADDR_6B5C60);
+										he_PostEntityMessage(*(int*) (v3 + 4), -1, buf, 1, 0x5fd, (void*) str_empty);
 									} else {
 										io_FormatTextBuffer(buf, 0x10bf, *(unsigned short*) v3);
-										he_PostEntityMessage(*(int*) (v3 + 4), -1, (buf), 1, 0x5fd, (void*) ADDR_6B5C60);
+										he_PostEntityMessage(*(int*) (v3 + 4), -1, (buf), 1, 0x5fd, (void*) str_empty);
 									}
 								}
 							}

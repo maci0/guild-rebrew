@@ -9,7 +9,7 @@ int __cdecl hst_ParseTextPasses(char*, int, int);
 #define g_67fca8 (*(int*)0x601040)
 #define g_67fca4 (*(int*)0x60103c)
 #define hst_HistoryTextActive (*(unsigned char*)0x6f0724)
-#define gm_GameTime (*(pos14_7f4c00*)0x770ae0)
+#define gm_GameTime (*(pos14_7f4c00*) &g_current_year)
 #endif
 
 /* ADDRESS: GOLDTL 0x004b3720 */

@@ -18,6 +18,7 @@ extern float g_6a2bec;
 extern float d3_UnitAxisVectors[3];
 extern char g_67f0ac[];
 extern char g_7e1ae0[];
+extern int gm_GameTime;
 typedef struct {
  unsigned char kind; char name; char unknown002[0x245];
  unsigned char level, max_level; char unknown249[4];
@@ -57,13 +58,11 @@ void __cdecl gm_RefreshLocalMarketStock(int);
 #if defined(REBREW_GOLDDE)
 #define UPG_FMT_VARIANT 0x629710
 #define UPG_GFX_SCRIPT 0x635878
-#define UPG_GAME_TIME 0x79cca0
 #define UPG_SEASON_VISIT 0x4ff7f0
 #define UPG_SCENE_VISIT 0x43dab0
 #else
 #define UPG_FMT_VARIANT 0x67f0c0
 #define UPG_GFX_SCRIPT 0x68b228
-#define UPG_GAME_TIME 0x7f4c00
 #define UPG_SEASON_VISIT 0x514d80
 #define UPG_SCENE_VISIT 0x445d20
 #endif
@@ -168,7 +167,7 @@ int __cdecl cm_ExGebUpgrade(char* upgradeCmd, char* replyData)
 		if (h != 0) {
 			float f;
 
-			res = gm_GetSeason((char*) UPG_GAME_TIME);
+			res = gm_GetSeason((char*) &gm_GameTime);
 			if (res == 1) d3_CurrentSeason = (unsigned char)res;
 			else if (res == 0) d3_CurrentSeason = (unsigned char)res;
 			else if (res == 2) d3_CurrentSeason = (unsigned char)res;

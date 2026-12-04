@@ -25,8 +25,9 @@ typedef struct GOLDTL_TileMap {
 } GOLDTL_TileMap;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern float flt_1;
 #if defined(REBREW_GOLD)
-#define flt_1_0 (*(float*) 0x5eb780)
+#define flt_1_0 flt_1
 #endif
 
 int __cdecl d3_ScanMapRowMinMax(GOLDTL_TileMap* m, int* lo, int* hi, int x0, int x1,

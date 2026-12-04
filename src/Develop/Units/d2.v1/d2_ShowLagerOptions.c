@@ -6,6 +6,14 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 extern int d2_CurrentWindowId;
+extern int d2_DialogButtonAction;
+extern unsigned char gm_ClientModeFlags;
+extern char gm_EntityIdField[];
+extern int gm_GameTime;
+extern int gm_GameTimeHour;
+extern int gm_GameTimeSliceDword;
+extern short gm_GameTimeTailWord;
+extern unsigned char * lpGebaeudePROT;
 
 int __cdecl d2_SetControlText();
 int __cdecl d2_LoadForm();
@@ -86,13 +94,6 @@ int __cdecl d2_RunRoomSlotDialog();
 /* Record blocks begin at 0x3c/0x134/0x22c; the 0x400-byte text buffer
    begins at 0x324. Keep the full 0x724-byte extent addressable. */
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5a05a0: addresses read from its body (D18) */
-#define ADDR_7F4C08 0xac2484
-#define ADDR_1015EA0 0xfbb300
-#else
-#define ADDR_7F4C08 0x7f4c08
-#define ADDR_1015EA0 0x1015ea0
-#endif
 /* ADDRESS: GOLDTL 0x005be140 */
 /* ADDRESS: GOLDDE 0x005a05a0 */
 void __cdecl d2_ShowLagerOptions(unsigned char *a0,int a1)
@@ -122,7 +123,7 @@ void __cdecl d2_ShowLagerOptions(unsigned char *a0,int a1)
   if (v3)
     return;
   kind = (unsigned int)*v2;
-  v18 = (*(int *)0x868050) + kind;
+  v18 = (*(int *) &lpGebaeudePROT) + kind;
   kind = kind + kind * 2;
   kind = (kind << 4) + (unsigned int)*v2;
   kind = kind + kind * 2;
@@ -150,7 +151,7 @@ void __cdecl d2_ShowLagerOptions(unsigned char *a0,int a1)
   d2_CreateButtonRow(d2_CurrentWindowId,0,&v23,2,(*(int *)0x14a570c),(*(int *)0x14a5710));
   v29 = v23;
   v28 = v30;
-  if ((*(signed char *)0x7747b0) < 0)
+  if ((*(signed char *) &gm_ClientModeFlags) < 0)
     d2_SetElementEnabled(v30,0);
   d2_ResetBuildingUiSlots();
   d2_SetOverlayAnimation(0,0);
@@ -193,7 +194,7 @@ label_5be43c:
       io_AppendText((char*) (0x106),*(unsigned int *)(v3 + 0xb0));
     }
     io_AppendText((char*) (0x103),*(int *)&v4[7] + 0x107,0x3200);
-    if ((*(int *)0x100f1dc) != -1) {
+    if ((d2_DialogButtonAction) != -1) {
       if (!((*(int *)0x67d370) != v29)) {
         v15 = (unsigned int)*(unsigned char *)&v4[0xe];
         if (v3)
@@ -205,7 +206,7 @@ label_5be43c:
         gm_SumQueryEntryValues(*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4e18),gm_ActiveTownIndex);
         if (v9 != 1) { // branch-flip
           if ((v9 == 2) && (v11 = gm_ActiveTownIndex, v15 = (unsigned int)gm_LocalPlayerSlot, gm_CheckEntityStock(v15 * 0x21c + 0x7f4ca0,8000,v11))) {
-            v11 = cm_RequestMoveCredits(0xffffffff,*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca4),gm_ActiveTownIndex,8000);
+            v11 = cm_RequestMoveCredits(0xffffffff,*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + gm_EntityIdField),gm_ActiveTownIndex,8000);
             v12 = cm_GetCommandStatus(v11);
             while (!v12) {
               cm_StepCommandQueue();
@@ -226,16 +227,16 @@ label_5be43c:
                   v14 = v1;
                 }
                 v42 = 0x12;
-                v47 = (*(int *)ADDR_7F4C08);
+                v47 = (gm_GameTimeSliceDword);
                 v14 = (unsigned int *)(frame + 0x134);
                 v49 = 1;
                 v51 = 0;
                 v52 = 1;
-                v43 = *(unsigned int *)((unsigned int)*(unsigned short *)&v2[0x27] * 0x21c + 0x7f4ca4);
-                v45 = (*(int *)0x7f4c00);
-                v46 = (*(int *)0x7f4c04);
+                v43 = *(unsigned int *)((unsigned int)*(unsigned short *)&v2[0x27] * 0x21c + gm_EntityIdField);
+                v45 = (gm_GameTime);
+                v46 = (gm_GameTimeHour);
                 v50 = *(unsigned int *)&v4[1];
-                v48 = (*(int *)0x7f4c0c);
+                v48 = (*(int *) &gm_GameTimeTailWord);
                 v44 = v11;
                 goto label_5be970;
               }
@@ -246,7 +247,7 @@ label_5be43c:
         else {
           v10 = gm_CheckEntityStock((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca0,8000,gm_ActiveTownIndex);
           if (v10) {
-            v11 = cm_RequestMoveCredits(0xffffffff,*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca4),gm_ActiveTownIndex,8000);
+            v11 = cm_RequestMoveCredits(0xffffffff,*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + gm_EntityIdField),gm_ActiveTownIndex,8000);
             v12 = cm_GetCommandStatus(v11);
             while (!v12) {
               cm_StepCommandQueue();
@@ -272,12 +273,12 @@ label_5be43c:
                 v40 = 1;
                 v41 = 0;
                 v33 = *(unsigned int *)&v2[1];
-                v32 = *(unsigned int *)((unsigned int)*(unsigned short *)&v2[0x27] * 0x21c + 0x7f4ca4);
-                v34 = (*(int *)0x7f4c00);
-                v35 = (*(int *)0x7f4c04);
+                v32 = *(unsigned int *)((unsigned int)*(unsigned short *)&v2[0x27] * 0x21c + gm_EntityIdField);
+                v34 = (gm_GameTime);
+                v35 = (gm_GameTimeHour);
                 v39 = *(unsigned int *)&v4[1];
-                v36 = (*(int *)ADDR_7F4C08);
-                v37 = (*(int *)0x7f4c0c);
+                v36 = (gm_GameTimeSliceDword);
+                v37 = (*(int *) &gm_GameTimeTailWord);
                 v14 = (unsigned int *)(frame + 0x3c);
 label_5be96f:
 label_5be970:
@@ -287,12 +288,12 @@ label_5be970:
           }
         }
       } else { // branch-flip
-        if ((((*(int *)0x67d370) == v28) && (0 <= (*(signed char *)0x7747b0))) && (v11 = gm_ActiveTownIndex,
+        if ((((*(int *)0x67d370) == v28) && (0 <= (*(signed char *) &gm_ClientModeFlags))) && (v11 = gm_ActiveTownIndex,
              v15 = (unsigned int)gm_LocalPlayerSlot, gm_CheckEntityStock(v15 * 0x21c + 0x7f4ca0,0x3200,v11))) {
           io_FormatTextBuffer(v26,0x113,0x3200);
           v13 = d2_ShowModalMessageBox(v26,0x101);
           if (v13) {
-            v11 = cm_RequestMoveCredits(0xffffffff,*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + 0x7f4ca4),gm_ActiveTownIndex,0x3200);
+            v11 = cm_RequestMoveCredits(0xffffffff,*(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + gm_EntityIdField),gm_ActiveTownIndex,0x3200);
             v12 = cm_GetCommandStatus(v11);
             while (!v12) {
               cm_StepCommandQueue();
@@ -315,12 +316,12 @@ label_5be970:
                 v60 = 1;
                 v62 = 1;
                 v55 = *(unsigned int *)&v2[1];
-                v54 = *(unsigned int *)((unsigned int)*(unsigned short *)&v2[0x27] * 0x21c + 0x7f4ca4);
-                v56 = (*(int *)0x7f4c00);
-                v57 = (*(int *)0x7f4c04);
+                v54 = *(unsigned int *)((unsigned int)*(unsigned short *)&v2[0x27] * 0x21c + gm_EntityIdField);
+                v56 = (gm_GameTime);
+                v57 = (gm_GameTimeHour);
                 v61 = *(unsigned int *)&v4[1];
-                v58 = (*(int *)ADDR_7F4C08);
-                v59 = (*(int *)0x7f4c0c);
+                v58 = (gm_GameTimeSliceDword);
+                v59 = (*(int *) &gm_GameTimeTailWord);
                 v14 = (unsigned int *)(frame + 0x22c);
                 goto label_5be96f;
               }
@@ -340,8 +341,8 @@ label_5be970:
       if (((int)v8 <= (int)(unsigned int)*(unsigned char *)&v4[0xe]) && ((int)v15 <= (int)(unsigned int)*(unsigned char *)((int)v4 + 0x1d))) {
 label_5bea02:
         if (v29 != -1) {
-          *(unsigned int *)(v29 * 0x2f4 + 0x60 + (*(int *)ADDR_1015EA0)) = 1;
-          *(unsigned int *)(v29 * 0x2f4 + 0x4c + (*(int *)ADDR_1015EA0)) = 1;
+          *(unsigned int *)(v29 * 0x2f4 + 0x60 + (*(int *) &d2_Controls)) = 1;
+          *(unsigned int *)(v29 * 0x2f4 + 0x4c + (*(int *) &d2_Controls)) = 1;
         }
       }
     }
@@ -354,16 +355,16 @@ label_5bea02:
     }
     if ((3 <= *(int *)&v4[7]) || (v7)) {
       if (v28 != -1) {
-        *(unsigned int *)(v28 * 0x2f4 + 0x60 + (*(int *)ADDR_1015EA0)) = 1;
-        *(unsigned int *)(v28 * 0x2f4 + 0x4c + (*(int *)ADDR_1015EA0)) = 1;
+        *(unsigned int *)(v28 * 0x2f4 + 0x60 + (*(int *) &d2_Controls)) = 1;
+        *(unsigned int *)(v28 * 0x2f4 + 0x4c + (*(int *) &d2_Controls)) = 1;
         if (!v7) goto label_5bea6c;
         v11 = (*(int *)0x14a5714);
         d2_SetControlText(v28,v11); // crossjump-dupe
       }
     }
     else if (v28 != -1) {
-      *(unsigned int *)(v28 * 0x2f4 + 0x60 + (*(int *)ADDR_1015EA0)) = 0;
-      *(unsigned int *)(v28 * 0x2f4 + 0x4c + (*(int *)ADDR_1015EA0)) = 0;
+      *(unsigned int *)(v28 * 0x2f4 + 0x60 + (*(int *) &d2_Controls)) = 0;
+      *(unsigned int *)(v28 * 0x2f4 + 0x4c + (*(int *) &d2_Controls)) = 0;
 label_5bea6c:
       v11 = (*(int *)0x14a5710);
       d2_SetControlText(v28,v11);

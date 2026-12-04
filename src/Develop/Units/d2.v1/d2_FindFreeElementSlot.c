@@ -1,6 +1,7 @@
 #include "Develop/Units/d2.v1/d2_capacity.h"
 
 extern char* g_f8f080;
+extern char * d2_Controls;
 
 #if defined(REBREW_GOLD)
 /* GOLD twin of GOLDTL d2_FindFreeElementSlot: 0x2ff slots of 0x2ec bytes here,
@@ -19,11 +20,6 @@ int __cdecl d2_FindFreeElementSlot(void)
 	return -1;
 }
 #else
-#if defined(REBREW_GOLDDE)
-#define D2_FIND_FREE_TBL_ADDR 0xfbb300
-#else
-#define D2_FIND_FREE_TBL_ADDR 0x1015ea0
-#endif
 
 /* ADDRESS: GOLDTL 0x00465920 */
 /* ADDRESS: GOLDDE 0x00459550 */
@@ -32,7 +28,7 @@ int __cdecl d2_FindFreeElementSlot(void)
 	int i;
 	char* p;
 
-	for (i = 0, p = (char*) (*(int*) D2_FIND_FREE_TBL_ADDR + 4); i < d2_ELEMENT_CAPACITY - 1; i++, p += 0x2f4) {
+	for (i = 0, p = (char*) (*(int*) &d2_Controls + 4); i < d2_ELEMENT_CAPACITY - 1; i++, p += 0x2f4) {
 		if (*(int*) p == 0) {
 			return i;
 		}

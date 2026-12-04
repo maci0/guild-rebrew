@@ -27,10 +27,10 @@ int __cdecl d2_DrawScaledRleSprite(int x, int y, int* surface, char* sprite, int
 	}
 	divisor = factor & 0xff;
 	width = *(unsigned short*) (sprite + 6);
-	if (width / divisor + x > *(int*) 0x5fed5c) {
+	if (width / divisor + x > d2_ClipRight) {
 		return 0;
 	}
-	if (width + x < *(int*) 0x6f0458) {
+	if (width + x < d2_ClipLeft) {
 		return 0;
 	}
 	if (height / divisor + y > *(int*) 0x5fed60) {

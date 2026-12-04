@@ -8,7 +8,6 @@ void __cdecl d3_RenderFrame(int, int, int);
 void __cdecl d3_ClearViewport(void*);
 void __cdecl d3_ClearSoftwareViewport(void*, unsigned char, unsigned char, unsigned char);
 #define g_6b8018 (*(char*)0x633451)
-#define d3_SceneRenderLock (*(int*)0x633b04)
 #endif
 
 /* ADDRESS: GOLD 0x00448a50 */

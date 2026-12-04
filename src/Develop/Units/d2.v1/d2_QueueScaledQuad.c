@@ -9,6 +9,7 @@ typedef struct {
 } Vtx47ba20;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern int d2_QueuedQuads;
 
 void __cdecl d2_FlushQueuedQuads(int a, int b, int c);
 int __cdecl d2_BuildQuadVertices(int x, int y, int w, int h, Vtx47ba20* v);
@@ -48,7 +49,7 @@ int __cdecl d2_QueueScaledQuad(int x, int y, char* image, float scale)
 				return 0;
 		}
 		base = d2_QueuedQuadCount * 0xac;
-		rec = (char*) (base + 0x1552020);
+		rec = (char*) (base + (char*) &d2_QueuedQuads);
 		if ((float) w * scale + (float) x < (float) d2_ClipLeft ||
 		    x > d2_ClipRight ||
 		    (float) h * scale + (float) y < (float) g_7725fc ||

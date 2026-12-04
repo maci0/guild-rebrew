@@ -143,7 +143,7 @@ void __cdecl d2_RunGeldleiheWechselDialog(char* obj)
 				cur = he_fn_Handlung();
 		}
 		d2_SetForm(h, 2);
-		io_AppendText((char*) (0x6811b0));
+		io_AppendText(str_dollar_C);
 		io_AppendText((char*) (0x1902), *(int*) (obj + 0x69));
 		if (cur == 0)
 			io_AppendText((char*) (0x1903));

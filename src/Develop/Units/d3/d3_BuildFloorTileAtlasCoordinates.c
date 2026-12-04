@@ -1,4 +1,6 @@
 #include <stdlib.h>
+extern char d3_TwoPi[];
+extern float flt_1;
 void __cdecl d3_BuildEulerRotationMatrix(float*, float*);
 
 /* Inferred: one inset base record followed by 63 randomized coordinate records. */
@@ -9,8 +11,8 @@ void __cdecl d3_BuildFloorTileAtlasCoordinates(float* output)
     float angle[3], matrix[16];
     float ux, uy, vx, vy, diagonal_x, diagonal_y;
     int record, triangle;
-    inset = *(float*)0x5eb780 / (float)*(unsigned int*)0x633748;
-    extent = (*(float*)0x5eb780 - inset) - inset;
+    inset = flt_1 / (float)*(unsigned int*)0x633748;
+    extent = (flt_1 - inset) - inset;
     high = extent + inset;
     output[0] = inset; output[1] = high;
     output[2] = inset; output[3] = inset;
@@ -32,7 +34,7 @@ void __cdecl d3_BuildFloorTileAtlasCoordinates(float* output)
             scale = (float)rand() * *(float*)0x5ebad0 + *(float*)0x5ebacc;
             angle[0] = 0.0f;
             angle[1] = 0.0f;
-            angle[2] = (float)rand() * *(float*)0x5eb7a8 * *(float*)0x5eb8f8;
+            angle[2] = (float)rand() * *(float*) d3_TwoPi * *(float*)0x5eb8f8;
             d3_BuildEulerRotationMatrix(angle, matrix);
             ux = matrix[4] * 0.0f + matrix[8] * 0.0f + matrix[0];
             uy = matrix[5] * 0.0f + matrix[9] * 0.0f + matrix[1];

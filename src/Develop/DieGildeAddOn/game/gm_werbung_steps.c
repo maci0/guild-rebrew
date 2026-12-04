@@ -1,4 +1,5 @@
 #include <string.h>
+extern char gm_EntityAgeField[];
 
 char* __cdecl gm_LookupEntityRecordById(int);
 float __cdecl gm_GetEntityAge(int);
@@ -15,11 +16,11 @@ int __cdecl gm_CheckPrivilege(int, char*, int);
 float __cdecl gm_GetEntityAge(int a)
 {
 #ifdef REBREW_GOLD
-	return (float) (unsigned short) *(unsigned short*) (0x770b8a + (a & 0xffff) * 540);
+	return (float) (unsigned short) *(unsigned short*) (gm_EntityAgeField + (a & 0xffff) * 540);
 #elif defined(REBREW_GOLDDE)
 	return (float) (unsigned short) *(unsigned short*) (0x79cd4a + (a & 0xffff) * 540);
 #else
-	return (float) (unsigned short) *(unsigned short*) (0x7f4caa + (a & 0xffff) * 540);
+	return (float) (unsigned short) *(unsigned short*) (gm_EntityAgeField + (a & 0xffff) * 540);
 #endif
 }
 

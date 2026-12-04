@@ -3,6 +3,7 @@
 
 int __cdecl hp_FindProdSetting(int);
 
+extern float flt_1;
 float __cdecl hp_GetProdSettingFloat38(char* entity)
 {
 	int setting;
@@ -10,5 +11,5 @@ float __cdecl hp_GetProdSettingFloat38(char* entity)
 	if (setting != 0) {
 		return *(float*) (setting + 0x38);
 	}
-	return *(float*) 0x5eb780;
+	return flt_1;
 }

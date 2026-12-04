@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
+extern char gm_EntityIdField[];
+extern char str_fmt_s[];
 
 char* __cdecl gm_LookupEntityRecordById(int entityId);
 int __cdecl d2_RunCourtshipDialog(int entity, int* request);
@@ -6,16 +8,6 @@ char* __cdecl he_StartHandlungSearch(int mode, int ownerId, int actionType);
 char* __cdecl he_fn_Handlung(void);
 void __cdecl io_FormatTextBuffer(char* buf, int fmt, int arg);
 
-#if defined(REBREW_GOLDDE)
-#define COURTSHIP_PLAYER_BASE 0x79cd44
-#define COURTSHIP_FALLBACK_FORMAT 0x623dd8
-#elif defined(REBREW_GOLD)
-#define COURTSHIP_PLAYER_BASE 0x770b84
-#define COURTSHIP_FALLBACK_FORMAT 0x5f8318
-#else
-#define COURTSHIP_PLAYER_BASE 0x7f4ca4
-#define COURTSHIP_FALLBACK_FORMAT 0x679060
-#endif
 
 /* ADDRESS: GOLD 0x004f4e20 */
 /* ADDRESS: GOLDTL 0x004f7210 */
@@ -36,13 +28,13 @@ int __cdecl gm_HandleCourtshipCommand(int entity, int* command)
 			r = d2_RunCourtshipDialog(entity, command) | 2;
 		} else if (*command == 1 && *(char*) (entity + 2) == 6) {
 			for (e = he_StartHandlungSearch(1, 0, 0x41); e != 0; e = he_fn_Handlung()) {
-				if (*(int*) (e + 0xac) == *(int*) (gm_LocalPlayerSlot * 0x21c + COURTSHIP_PLAYER_BASE)) {
+				if (*(int*) (e + 0xac) == *(int*) (gm_LocalPlayerSlot * 0x21c + (int) gm_EntityIdField)) {
 					p = gm_LookupEntityRecordById(*(int*) (e + 0xb0));
 					io_FormatTextBuffer((char*) command + 0x14, 0x1ce2, *(unsigned short*) p);
 					return r;
 				}
 			}
-			io_FormatTextBuffer((char*) command + 0x14, COURTSHIP_FALLBACK_FORMAT, 0x1ce1);
+			io_FormatTextBuffer((char*) command + 0x14, (int) str_fmt_s, 0x1ce1);
 		}
 		return r;
 	}

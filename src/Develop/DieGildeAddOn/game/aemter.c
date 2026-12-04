@@ -4,6 +4,7 @@ extern double g_6628f0;
 #include "Units/Error/error.h"
 #include "game_structs.h"
 #include "DieGildeAddOn/loadsave/loadsave.h"
+extern char * g_entity_type_table;
 
 #if !defined(REBREW_SERVER)
 #include <string.h>
@@ -1655,7 +1656,7 @@ int __cdecl amt_GetOfficeGroup(int role)
 	if (role >= 0x28) {
 		return 0;
 	}
-	return *(int*) (0x68da6c + role * 0x18);
+	return *(int*) (((char*) g_office_role_templates + 0x4) + role * 0x18);
 }
 #endif
 
@@ -2584,7 +2585,7 @@ void __cdecl amt_LoadOfficeSlots(int count, OFFICE_SLOT_EXPAND* p)
 		return;
 	}
 	for (i = 0; i < count; i++) {
-		p[i] = ((OFFICE_SLOT_EXPAND*) 0x9a9220)[*(unsigned char*) &p[i]];
+		p[i] = ((OFFICE_SLOT_EXPAND*) amt_OfficeSlots)[*(unsigned char*) &p[i]];
 	}
 }
 #endif
@@ -3748,11 +3749,11 @@ void __cdecl amt_FillOffice0x22FromRichest(void)
 /* Gold operands verified against 4e8ed0..4e9180. */
 #if defined(REBREW_GOLD)
 #define GUILD_ENTITY_BASE ((int)g_slot_table)
-#define GUILD_BUILDING_PROTOS (*(char**)0x7e3f30)
+#define GUILD_BUILDING_PROTOS g_entity_type_table
 #define GUILD_PREFIX_DWORD (*(int*)0x5f8b10)
 #define GUILD_ASSET_FORMAT ((char*)0x600444)
 #define GUILD_ASSET_ROOT ((char*)0x75dca0)
-#define GUILD_DATE_DWORD (*(int*)0x770ae0)
+#define GUILD_DATE_DWORD g_current_year
 #define GUILD_NO_PLOT ((char*)0x60f0fc)
 #define GUILD_OFFICE_START ((char*)amt_OfficeSlots + 0x360)
 #define GUILD_OFFICE_END ((int)amt_OfficeSlots)

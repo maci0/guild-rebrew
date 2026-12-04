@@ -20,6 +20,7 @@ int __cdecl gm_GetSeason(int*);
 int __cdecl main_GetLanguage(void);
 #include <stdlib.h>
 extern const double g_6629c8;
+extern int gm_GameTime;
 
 /* One stock row as produced by gm_CollectBuildingStock. */
 typedef struct Stock {
@@ -194,8 +195,8 @@ void __cdecl d2_RenderProduktionStockRows(int windowId, int formId, int rowCount
 
 		if (found != 0 && (*(int*) (found + 0x14) || *(int*) (found + 0x18))) {
 			state = 0;
-			idx = gm_GetSeason((int*) 0x7f4c00);
-			key = *(int*) 0x7f4c04 & 0xffff;
+			idx = gm_GetSeason(&gm_GameTime);
+			key = *(int*) &gm_GameTimeHour & 0xffff;
 			if ((float) key >= *(float*) (idx * 4 + (int) g_696540)
 			    && (float) key < *(float*) (idx * 4 + (int) g_696550)) {
 				if (*found == 4 && *(int*) (found + 0xc8) == 0) {

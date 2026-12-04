@@ -2,6 +2,7 @@
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
 extern char io_LastKeyScancode; extern unsigned char g_1040600; extern char* d3_ObjectListHead;
+extern int d3_ActiveScene;
 int __cdecl d3_SetFogEnabled(int enable);
 void *__cdecl d3_NextVisibleSceneNode(void *node);
 int __cdecl d3_TraverseSceneObjects(int a, int b, int c, const char *s);
@@ -70,7 +71,7 @@ char __cdecl d3_HandleDebugCameraHotkeys(void)
 				g_1040600 = 0;
 				flags[0] = (flags[0] & 0xe7) | 4;
 			}
-			d3_TraverseSceneObjects(*(int *) 0x67a370, 0, 0x1ff,
+			d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1ff,
 			             (const char *) 0x456df0);
 			d3_InvalidateSceneRenderCache(0);
 			d3_ResetRenderStates(flags);

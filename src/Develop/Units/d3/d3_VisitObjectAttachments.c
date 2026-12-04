@@ -9,7 +9,7 @@ void __cdecl d3_VisitSceneObjects(int, int, int, int, int);
 void __cdecl d3_VisitObjectAttachments(int a, int b)
 {
 	if (a != 0) {
-		d3_VisitSceneObjectsUntilStopped(*(int*) 0x5fb5b0, a, 0x240, 0x43d630, b);
+		d3_VisitSceneObjectsUntilStopped(*(int*) d3_ActiveScene, a, 0x240, 0x43d630, b);
 	}
 }
 #else

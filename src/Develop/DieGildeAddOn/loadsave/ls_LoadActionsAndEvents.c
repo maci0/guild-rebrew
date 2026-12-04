@@ -3,6 +3,8 @@ void __cdecl he_FreeAllActions(void);
 int __cdecl ls_ReadVfsDataChecked(void *, int, int, void *);
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern int ls_SaveVersion;
+extern int he_ActionSlots;
+extern int he_EventDeals;
 
 /* ADDRESS: GOLDTL 0x00524b50 */
 /* ADDRESS: GOLDDE 0x0050de20 */
@@ -22,7 +24,7 @@ int __cdecl ls_LoadActionsAndEvents(void *S)
     i = 0;
     if (cnt > 0) {
         do {
-            rec = (unsigned char *)0x77e980 + i * 0x14c;
+            rec = (unsigned char *) &he_ActionSlots + i * 0x14c;
             if (!ls_ReadVfsDataChecked(rec + 0x00, 1, 1, S))
                 return 0;
             if (!ls_ReadVfsDataChecked(rec + 0x04, 4, 1, S))
@@ -88,7 +90,7 @@ int __cdecl ls_LoadActionsAndEvents(void *S)
         return 0;
     if (cnt > 0) {
         for (i = 0; i < cnt; i++) {
-            rec = (unsigned char *)0x7d2020 + i * 0xa4;
+            rec = (unsigned char *) &he_EventDeals + i * 0xa4;
             *(int *)rec = 0;
             if (!ls_ReadVfsDataChecked(rec + 0x00, 4, 1, S))
                 return 0;

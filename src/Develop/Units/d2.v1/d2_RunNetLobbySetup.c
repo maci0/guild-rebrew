@@ -49,6 +49,11 @@ extern int __cdecl d3_FlushLoadAndPreloadQueue(void);
 extern int __cdecl d2_RunPlayerEditorDialog(int, int);
 extern int __cdecl d2_ChooseProfession(int);
 extern int __cdecl d2_RefreshNetLobbyChatLog(void);
+extern int d2_DialogButtonAction;
+extern char io_LastKeyScancode;
+extern int nt_ClientSocket;
+extern char str_empty[];
+extern int tp_d2_SelectedControl;
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5783a0: addresses read from its body (D18) */
 #define ADDR_779C60 0x721fe0
@@ -57,9 +62,7 @@ extern int __cdecl d2_RefreshNetLobbyChatLog(void);
 #define ADDR_779C6B 0x78a762
 #define ADDR_68D714 0x637d08
 #define ADDR_102D168 0xfd25c8
-#define ADDR_14CBCA0 0x71d770
 #define ADDR_7E240A 0x78a768
-#define ADDR_100F1DC 0x722064
 #define ADDR_7E22C0 0x78a78a
 #define ADDR_7E23EA 0x64c388
 #define ADDR_6A1E54 0x64c398
@@ -71,9 +74,7 @@ extern int __cdecl d2_RefreshNetLobbyChatLog(void);
 #define ADDR_779C6B 0x779c6b
 #define ADDR_68D714 0x68d714
 #define ADDR_102D168 0x102d168
-#define ADDR_14CBCA0 0x14cbca0
 #define ADDR_7E240A 0x7e240a
-#define ADDR_100F1DC 0x100f1dc
 #define ADDR_7E22C0 0x7e22c0
 #define ADDR_7E23EA 0x7e23ea
 #define ADDR_6A1E54 0x6a1e54
@@ -120,9 +121,9 @@ int __cdecl d2_RunNetLobbySetup(void)
 		h = (void*)d2_LoadForm(0, 0, (char*)ADDR_68D714);
 		d2_CenterDialogWindows(h);
 		io_AppendText((char*) (0x87));
-		(*(int*)ADDR_100F1DC) = -1;
+		(d2_DialogButtonAction) = -1;
 		do {
-			if (io_RightButtonReleased != 0 || *(char*)0x14cf950 == 1) {
+			if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
 				d2_DialogCloseRequested = 1;
 				d2_DestroyForm(h);
 				return 0;
@@ -179,9 +180,9 @@ int __cdecl d2_RunNetLobbySetup(void)
 		h = (void*)d2_LoadForm(0, 0, (char*)ADDR_68D714);
 		d2_CenterDialogWindows(h);
 		io_AppendText((char*) (0x87));
-		(*(int*)ADDR_100F1DC) = -1;
+		(d2_DialogButtonAction) = -1;
 		do {
-			if (io_RightButtonReleased != 0 || *(char*)0x14cf950 == 1) {
+			if (io_RightButtonReleased != 0 || io_LastKeyScancode == 1) {
 				d2_DialogCloseRequested = 1;
 				d2_DestroyForm(h);
 				return 0;
@@ -203,26 +204,26 @@ int __cdecl d2_RunNetLobbySetup(void)
 	h = (void*)d2_GetWindowListItem(d2_NetLobbyForm, 0, 0);
 	d2_SetBildArgument(h, 0x40);
 	flag = 0;
-	d2_CreateGuiWindow(h, (char*)0x6b5c60);
+	d2_CreateGuiWindow(h, str_empty);
 	*(int*)((char*)d2_Controls + (int)h * 0x2f4 + 0x18) = 0x26c;
 	*(int*)((char*)ADDR_102D168 + *(int*)((char*)d2_Controls + (int)h * 0x2f4 + 0x88) * 0x220) |= 0x200;
 	*(int*)((char*)0x102d150 + *(int*)((char*)d2_Controls + (int)h * 0x2f4 + 0x88) * 0x220) = 0x26c;
 	*(int*)((char*)0x102d29c + *(int*)((char*)d2_Controls + (int)h * 0x2f4 + 0x88) * 0x220) = 0x26c;
-	(*(int*)ADDR_100F1DC) = -1;
+	(d2_DialogButtonAction) = -1;
 
 	do {
 		if (flag == 0) {
-			if (*(int*)0x7725d0 != 0) {
+			if (tp_d2_SelectedControl != 0) {
 				flag = 1;
-			} else if (*(char*)0x14cf950 == 0x1c) {
+			} else if (io_LastKeyScancode == 0x1c) {
 				d2_SelectControl(h);
 				flag = 1;
 			}
 		} else {
-			if (*(int*)0x7725d0 == 0 || *(char*)0x14cf950 == 0x1c) {
+			if (tp_d2_SelectedControl == 0 || io_LastKeyScancode == 0x1c) {
 				flag = 0;
 				strcpy(inputText, (char*)d2_GetControlValue(h));
-				d2_CreateGuiWindow(h, (char*)0x6b5c60);
+				d2_CreateGuiWindow(h, str_empty);
 				if (strlen(inputText) != 0) {
 					if (g_779c40 != -1)
 						cm_SendChatMessage(g_779c40, inputText);
@@ -232,7 +233,7 @@ int __cdecl d2_RunNetLobbySetup(void)
 			}
 		}
 
-		if (*(int*)ADDR_14CBCA0 == -1) {
+		if (nt_ClientSocket == -1) {
 			ret = -1;
 			d2_DialogCloseRequested = 1;
 			goto next;
@@ -241,7 +242,7 @@ int __cdecl d2_RunNetLobbySetup(void)
 			d2_DialogCloseRequested = 1;
 			goto next;
 		}
-		if ((*(int*)ADDR_100F1DC) != -1) {
+		if ((d2_DialogButtonAction) != -1) {
 			int key = *(int*)0x67d370;
 			if (key == *(int*)0x6a9b98) {
 				d = lb_RequestLeaveLobby();
@@ -306,7 +307,7 @@ int __cdecl d2_RunNetLobbySetup(void)
 			}
 		}
 	next:
-		(*(int*)ADDR_100F1DC) = -1;
+		(d2_DialogButtonAction) = -1;
 		if (tp_d3_SceneState[1] != 0) {
 			if (gm_AreAllMultiplayerReady()) {
 				d2_DialogCloseRequested = 1;

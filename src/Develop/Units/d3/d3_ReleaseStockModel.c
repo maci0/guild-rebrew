@@ -3,6 +3,7 @@ void __cdecl m_FreeTracked(void*);
 void __cdecl d3_ReleaseSceneResourceRef(void*);
 
 /* Inferred name; native reference count owns the stock geometry and textures. */
+extern char * d3_TextureBank;
 /* ADDRESS: GOLD 0x0044cd40 */
 void __cdecl d3_ReleaseStockModel(char* model)
 {
@@ -23,7 +24,7 @@ void __cdecl d3_ReleaseStockModel(char* model)
     for (i = 0; i < *(int*)(model + 0x4c); i++) {
         index = *(int*)(*(char**)(model + 0x48) + i * 0x38 + 0x24);
         if (index != -1 && released[index] == 0) {
-            d3_ReleaseSceneResourceRef(*(char**)0xfb9074 + index * 0x80);
+            d3_ReleaseSceneResourceRef(d3_TextureBank + index * 0x80);
             index = *(int*)(*(char**)(model + 0x48) + i * 0x38 + 0x24);
             released[index] = 1;
         }

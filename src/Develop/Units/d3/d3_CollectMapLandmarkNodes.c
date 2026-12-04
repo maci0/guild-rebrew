@@ -1,4 +1,5 @@
 #include <string.h>
+extern float d3_UnitAxisVectors[3];
 
 
 
@@ -21,8 +22,8 @@ int __cdecl d3_CollectMapLandmarkNodes(char* node, char* entries)
 	double angle;
 
 	if (strstr(node, "ob_BRUECKE_FLUSS") != 0) {
-		d3_TransformDirection(node, (float*) 0x662d40, v4);
-		angle = -d3_SignedPlanarAngle((float*) 0x662d40, v4);
+		d3_TransformDirection(node, d3_UnitAxisVectors, v4);
+		angle = -d3_SignedPlanarAngle(d3_UnitAxisVectors, v4);
 		*(unsigned int*) (entries + *(int*) (entries + 0x400) * 4) = (unsigned int) node;
 		if (angle >= 0.0 && angle < 0.39269909262657166) {
 			*(int*) (entries + 0x200 + *(int*) (entries + 0x400) * 4) = 0x1a;

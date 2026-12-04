@@ -37,15 +37,11 @@ void __cdecl d2_ShowModalMessageBox(int a1, int a2);
 #define ADDR_6A96D8 0x65387c
 #define ADDR_7F4E28 0x79cec8
 #define ADDR_85A228 0x8022c8
-#define ADDR_7F4CA0 0x79cd40
-#define ADDR_7F4CA4 0x79cd44
 #define ADDR_14B556C 0x145a4cc
 #else
 #define ADDR_6A96D8 0x6a96d8
 #define ADDR_7F4E28 0x7f4e28
 #define ADDR_85A228 0x85a228
-#define ADDR_7F4CA0 0x7f4ca0
-#define ADDR_7F4CA4 0x7f4ca4
 #define ADDR_14B556C 0x14b556c
 #endif
 /* ADDRESS: GOLDTL 0x0058fbd0 */
@@ -88,7 +84,7 @@ int __cdecl d2_RunDeathPactDialog(char* gebaeude)
 				h = 0;
 				do {
 					if (*(char*) p != 0) {
-						h = (char*) (ADDR_7F4CA0 + i * 0x21c);
+						h = (char*) ((int) gm_EntitySlotTable + i * 0x21c);
 						break;
 					}
 					p += 0x21c;
@@ -100,7 +96,7 @@ int __cdecl d2_RunDeathPactDialog(char* gebaeude)
 					memset(&m, 0, sizeof(m));
 					m.b4 = 0x8a;
 					m.b36 = 1;
-					m.f8 = *(int*) (*(unsigned short*) (gebaeude + 0x27) * 0x21c + ADDR_7F4CA4);
+					m.f8 = *(int*) (*(unsigned short*) (gebaeude + 0x27) * 0x21c + (int) gm_EntityIdField);
 					m.fc = *(int*) (gebaeude + 1);
 					m.stamp = gm_GameTime;
 					m.f58 = *(int*) (h + 4);

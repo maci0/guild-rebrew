@@ -48,6 +48,8 @@ void __cdecl ReportClientMessage(char* a);
 void __cdecl d2_ClearRadioGroup(int a);
 void __cdecl d2_DestroyForm(int a);
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int d2_RadioGroupItems[1];
+extern char gm_EntityIdField[];
 /* ADDRESS: GOLDTL 0x005c5310 */
 /* ADDRESS: GOLDDE 0x005a7590 */
 void __cdecl ob_HandleBepflanzung(int gebaeude)
@@ -226,7 +228,7 @@ void __cdecl ob_HandleBepflanzung(int gebaeude)
 				}
 				cm_RequestMoveCredits(0xffffffff,
 					*(unsigned int*) (gm_LocalPlayerSlot * 0x21c
-						+ 0x7f4ca4), gm_ActiveTownIndex, v3);
+						+ gm_EntityIdField), gm_ActiveTownIndex, v3);
 				init_SetPflanzenMap(v17, 0);
 				v17 = *(int*) ((char*) v17 + 0x14);
 				if (v17) {
@@ -246,7 +248,7 @@ void __cdecl ob_HandleBepflanzung(int gebaeude)
 			if (1 <= v16) {
 				do {
 					if (d2_CurrentElementId == v8[v17]) {
-						v23 = *(int*) (v35 * 4 + 0x102cbc8);
+						v23 = *(int*) (v35 * 4 + (char*) d2_RadioGroupItems);
 						break;
 					}
 					v17 += 1;
@@ -267,7 +269,7 @@ void __cdecl ob_HandleBepflanzung(int gebaeude)
 			}
 			d2_SelectRadioGroup(v24, v23);
 		}
-		v23 = *(int*) (v35 * 4 + 0x102cbc8);
+		v23 = *(int*) (v35 * 4 + (char*) d2_RadioGroupItems);
 		if (v23 != v33) {
 			v4 = (unsigned short*) plt_FindPlantInfo(v7[v23 + 1]);
 			v26 = v4;

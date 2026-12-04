@@ -1,4 +1,5 @@
 #include <string.h>
+extern int d3_CurrentContextIndex;
 unsigned int __cdecl vfs_CalcCrc32(unsigned char*, unsigned int);
 
 /* Inferred from wrapped patch hashing and the 68-byte cache-entry scan. */
@@ -17,7 +18,7 @@ char* __cdecl d3_FindFloorTileCacheEntry(unsigned char* grid, unsigned int dimen
         for (column = 0; column < side; ++column)
             patch[row * 5 + column] = grid[((y + row) & mask) * dimension + ((x + column) & mask)];
     }
-    key = vfs_CalcCrc32(patch, 25) + *(unsigned int*)0x633444;
+    key = vfs_CalcCrc32(patch, 25) + *(unsigned int*) &d3_CurrentContextIndex;
     if (checksum) *checksum = key;
     count = *(unsigned int*)0x633744;
     entries = *(char**)0x63374c;

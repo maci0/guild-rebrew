@@ -94,7 +94,7 @@ void __cdecl he_RunTalentBoost(char* actionRecord)
 			} else {
 				sprintf(msg, s_6a5b74, byte);
 				io_FormatTextBuffer(buf, ADDR_67728C, 0x16f2, *(unsigned char*) (actionRecord + 0xae) + 0x16f3);
-				id = ((ENTITY_RECORD*)0x7f4ca0)[*(unsigned short*)(actionRecord + 8)].entity_id;
+				id = ((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*)(actionRecord + 8)].entity_id;
 				he_PostEntityMessage(id, id, buf, 0, 0x5fd, msg);
 			}
 		}

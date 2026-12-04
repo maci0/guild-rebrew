@@ -20,7 +20,6 @@ char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 #if defined(REBREW_GOLD)
 /* Native405bb0..405bbd select the 992-byte Gold scene record. */
 #define GATE_SCENE_MAP(room) (((char**)0xfd7c50)[(room) * 248])
-#define d3_CurrentContextIndex (*(int*)0x633444)
 int __cdecl d3_GetSceneContextIndex(char*);
 char* __cdecl d3_FindSceneObjectGold(char*, int, char*, char*);
 char __cdecl d3_SampleHeightmap(float*, float*, int*, int*, float*);

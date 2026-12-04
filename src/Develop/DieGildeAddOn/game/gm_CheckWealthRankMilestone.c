@@ -19,6 +19,8 @@ extern void __cdecl cm_RequestChangeAttribute(void);
 extern void __cdecl cm_SendCopyEntityData(void*);
 extern unsigned short __cdecl gm_RandomMod(int);
 extern void __cdecl gm_AddTime(void*, int, int, int);
+extern unsigned char g_6a375c;
+extern char g_7f4ca2[1];
 
 
 
@@ -116,10 +118,10 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
 		    && *(char*) (slot + 2) != 7) {
 			return;
 		}
-		other = (char*) 0x770b82;
+		other = g_7f4ca2;
 		v = 0;
 		do {
-			if (v >= *(unsigned char*) 0x6248a4) {
+			if (v >= g_6a375c) {
 				return;
 			}
 			if ((*other == 6 || *other == 7) && other - 2 != slot) {

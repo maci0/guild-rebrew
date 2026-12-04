@@ -3,6 +3,10 @@
 
 extern int d2_CurrentWindowId;
 extern char g_774966;
+extern unsigned char d3snd_AmbientEnabled;
+extern unsigned char gm_ClientModeFlags;
+extern char io_LastKeyScancode;
+extern int tb_TimerPaused;
 
 void __cdecl ls_CaptureSavePreview(void);
 void __cdecl d2_EnterMenuScreen(void);
@@ -41,9 +45,6 @@ void __cdecl d2_ResumeTutorialUpdates(void);
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5c5800: addresses read from its body (D18) */
 #define ADDR_7EA3C0 0x7924e0
 #define ADDR_6AD384 0x656e8c
-#define ADDR_7747B0 0x71d8d0
-#define ADDR_6B7FC0 0x6612e0
-#define ADDR_772D10 0x71c030
 #define ADDR_774654 0x71d770
 #define ADDR_67D370 0x627b78
 #define ADDR_774958 0x71da78
@@ -52,9 +53,6 @@ void __cdecl d2_ResumeTutorialUpdates(void);
 #else
 #define ADDR_7EA3C0 0x7ea3c0
 #define ADDR_6AD384 0x6ad384
-#define ADDR_7747B0 0x7747b0
-#define ADDR_6B7FC0 0x6b7fc0
-#define ADDR_772D10 0x772d10
 #define ADDR_774654 0x774654
 #define ADDR_67D370 0x67d370
 #define ADDR_774958 0x774958
@@ -82,11 +80,11 @@ void __cdecl d2_RunPauseOptionsMenu(void)
     d2_SetForm(0, 0);
     a = d2_AddMenuOptionButton(0, *(int *)0x14ac490, d2_CurrentWindowId);
     b = d2_AddMenuOptionButton(1, *(int *)0x14ac494, d2_CurrentWindowId);
-    if (*(unsigned char *)ADDR_7747B0 & 4) {
+    if (gm_ClientModeFlags & 4) {
         d2_SetElementEnabled(a, 0);
-        if (!(*(unsigned char *)ADDR_7747B0 & 0x10)) d2_SetElementEnabled(b, 0);
+        if (!(gm_ClientModeFlags & 0x10)) d2_SetElementEnabled(b, 0);
     }
-    if (*(signed char *)ADDR_7747B0 & 0x80) {
+    if (*(signed char *) &gm_ClientModeFlags & 0x80) {
         d2_PauseTutorialUpdates();
         d2_SetElementEnabled(a, 0);
         d2_SetElementEnabled(b, 0);
@@ -96,16 +94,16 @@ void __cdecl d2_RunPauseOptionsMenu(void)
     d = d2_AddMenuOptionButton(3, *(int *)0x14ac49c, d2_CurrentWindowId);
     e = d2_AddMenuOptionButton(4, *(int *)0x14ac4a0, d2_CurrentWindowId);
     f = d2_AddMenuOptionButton(5, *(int *)0x14ac4a4, d2_CurrentWindowId);
-    if (!(*(unsigned char *)ADDR_7747B0 & 4)) *(int *)ADDR_6B7FC0 = 1;
+    if (!(gm_ClientModeFlags & 4)) tb_TimerPaused = 1;
     g = d2_AddMenuOptionButton(7, *(int *)0x14ac4a8, d2_CurrentWindowId);
     group = d2_CreateRadioGroup(7, a, b, c, d, e, f, g);
     msx_SetAmbientVolume(0);
-    saved = *(unsigned char *)ADDR_772D10;
-    *(unsigned char *)ADDR_772D10 = 0;
+    saved = d3snd_AmbientEnabled;
+    d3snd_AmbientEnabled = 0;
     snd_StopMarketAmbient();
     while (main_RunFrameLoop((void *)d2_RunPauseOptionsMenu, 0x24087)) {
         d2_UpdateRadioGroup(group);
-        if (*(int *)0x14ce8e0 || *(unsigned char *)0x14cf950 == 1) *(int *)ADDR_774654 = 1;
+        if (*(int *)0x14ce8e0 || *(unsigned char *) &io_LastKeyScancode == 1) *(int *)ADDR_774654 = 1;
         if (*(int *)0x14ce8d8) {
             current = *(int *)ADDR_67D370;
             if (current != -1) {
@@ -118,7 +116,7 @@ void __cdecl d2_RunPauseOptionsMenu(void)
                     } else d2_SetFormVisibility(dialog, 1);
                 } else if (current == b) {
                     d2_SetFormVisibility(dialog, 0);
-                    if (!(*(unsigned char *)ADDR_7747B0 & 4)) d2_RunSaveGameDialog(preview);
+                    if (!(gm_ClientModeFlags & 4)) d2_RunSaveGameDialog(preview);
                     else d2_ShowNetworkLoadGame(preview);
                     d2_SetFormVisibility(dialog, 1);
                 } else if (current == f) {
@@ -146,12 +144,12 @@ void __cdecl d2_RunPauseOptionsMenu(void)
         }
     }
     d2_RestoreHudAfterPause();
-    if (!(*(unsigned char *)ADDR_7747B0 & 4)) *(int *)ADDR_6B7FC0 = 0;
+    if (!(gm_ClientModeFlags & 4)) tb_TimerPaused = 0;
     g_774966 = 0;
     d2_ClearRadioGroup(group);
     d2_DestroyForm(dialog);
     msx_SetAmbientVolume((void *)(unsigned int)*(unsigned char *)ADDR_7766A1);
-    *(unsigned char *)ADDR_772D10 = saved;
+    d3snd_AmbientEnabled = saved;
     snd_PlayMarketAmbient();
-    if ((*(signed char *)ADDR_7747B0 & 0x80) && !*(int *)ADDR_774954) d2_ResumeTutorialUpdates();
+    if ((*(signed char *) &gm_ClientModeFlags & 0x80) && !*(int *)ADDR_774954) d2_ResumeTutorialUpdates();
 }

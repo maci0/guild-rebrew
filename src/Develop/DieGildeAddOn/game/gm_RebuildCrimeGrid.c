@@ -4,15 +4,14 @@ void* __cdecl gm_StartFilteredEntitySearch(int a1, int a2, int a3);
 int __cdecl gm_PosToStatsGrid(char* a1, int* a2, int* a3);
 void __cdecl gm_GetLawEntry(unsigned char a1, char* a2);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+extern int cm_CrimeRecords[512];
 #if defined(REBREW_GOLD)
 #define CRIME_GRID_START 0x91ae6c
 #define CRIME_GRID_END   0x91b46c
-#define CRIME_REC_START  0x91f700
 #define CRIME_REC_END    0x925100
 #else
 #define CRIME_GRID_START 0x99ef8c
 #define CRIME_GRID_END   0x99f58c
-#define CRIME_REC_START  0x9a3800
 #define CRIME_REC_END    0x9a9200
 #endif
 /* ADDRESS: GOLD 0x004f8920 */
@@ -55,7 +54,7 @@ void __cdecl gm_RebuildCrimeGrid(void)
 			v8 -= 1;
 		} while (v8);
 	} while ((int) v4 < CRIME_GRID_END);
-	v12 = (int*) CRIME_REC_START;
+	v12 = cm_CrimeRecords;
 	do {
 		if (*(int*) ((char*) v12 + 0x25) != 0 && *v12 != -1) {
 			memcpy(record, v12, 0x2d);

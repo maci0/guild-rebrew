@@ -29,6 +29,7 @@ extern int d2_DialogButtonAction;
 extern unsigned char gm_ActiveTownIndex;
 extern int d2_CurrentElementId;
 extern double dbl_0_01;
+extern char gm_EntityIdField[];
 
 void __cdecl ResetDisplayCounters(void);
 int __cdecl CountDisplayCounters(void);
@@ -232,8 +233,8 @@ int __cdecl d2_ShowMoneyExchangeDialog(char* a0)
 						v28 = (int) value;
 						v17 = gm_TradeUnitsToAmount(v4, v3);
 						cm_SendLogAction(g_6aac7c);
-						cm_SendSellObjekt(-1, *(int*)(gm_LocalPlayerSlot * 0x21c + 0x7f4ca4), v2, v28, gm_ActiveTownIndex, 0);
-						cm_SendSellObjekt(*(int*)(gm_LocalPlayerSlot * 0x21c + 0x7f4ca4), -1, v3, (int) (v17 - fee), gm_ActiveTownIndex, 0);
+						cm_SendSellObjekt(-1, *(int*)(gm_LocalPlayerSlot * 0x21c + gm_EntityIdField), v2, v28, gm_ActiveTownIndex, 0);
+						cm_SendSellObjekt(*(int*)(gm_LocalPlayerSlot * 0x21c + gm_EntityIdField), -1, v3, (int) (v17 - fee), gm_ActiveTownIndex, 0);
 						cm_SendSellObjekt(-1, *(int*)(a0 + 1), v3, v17, gm_ActiveTownIndex, 0);
 						cm_SendSellObjekt(*(int*)(a0 + 1), -1, v2, (int) (v17 + fee), gm_ActiveTownIndex, 0);
 						v5 = cm_SendTraceEnd(g_6aac7c);
@@ -268,9 +269,9 @@ int __cdecl d2_ShowMoneyExchangeDialog(char* a0)
 						gm_TradeUnitsToAmount(v1, v3);
 						cm_SendLogAction(g_6aac7c);
 						v28 = (int) value;
-						cm_SendSellObjekt(-1, *(int*)(gm_LocalPlayerSlot * 0x21c + 0x7f4ca4), v3, v28, gm_ActiveTownIndex, 0);
+						cm_SendSellObjekt(-1, *(int*)(gm_LocalPlayerSlot * 0x21c + gm_EntityIdField), v3, v28, gm_ActiveTownIndex, 0);
 						v17 = (int) (value - fee);
-						cm_SendSellObjekt(*(int*)(gm_LocalPlayerSlot * 0x21c + 0x7f4ca4), -1, v2, v17, gm_ActiveTownIndex, 0);
+						cm_SendSellObjekt(*(int*)(gm_LocalPlayerSlot * 0x21c + gm_EntityIdField), -1, v2, v17, gm_ActiveTownIndex, 0);
 						cm_SendSellObjekt(-1, *(int*)(a0 + 1), v2, v17, gm_ActiveTownIndex, 0);
 						cm_SendSellObjekt(*(int*)(a0 + 1), -1, v3, v28, gm_ActiveTownIndex, 0);
 						v5 = cm_SendTraceEnd(g_6aac7c);

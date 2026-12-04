@@ -1,3 +1,5 @@
+extern char * d3_TextureBank;
+extern unsigned int d3_TextureBankCount;
 /* ADDRESS: GOLD 0x00460dd0 */
 void __cdecl d3_PropagateTextureAliasState(int obj)
 {
@@ -9,8 +11,8 @@ void __cdecl d3_PropagateTextureAliasState(int obj)
 
 	if ((*(unsigned char *)(obj + 0x68) & 2) != 0 || *(unsigned char *)obj == 0x2a)
 		return;
-	base = *(int *)0xfb9074;
-	n = *(unsigned int *)0xfb9084;
+	base = *(int *) &d3_TextureBank;
+	n = d3_TextureBankCount;
 	idx = (obj - base) >> 7;
 	i = 0;
 	if (n > 0) {
@@ -24,7 +26,7 @@ void __cdecl d3_PropagateTextureAliasState(int obj)
 				*(int *)(p + 0xc) = *(int *)(obj + 0x74);
 				*(int *)(p + 0x10) = *(int *)(obj + 0x78);
 			}
-			n = *(unsigned int *)0xfb9084;
+			n = d3_TextureBankCount;
 			i++;
 			p += 0x80;
 		} while (i < n);

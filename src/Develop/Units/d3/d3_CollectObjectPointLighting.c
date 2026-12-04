@@ -1,6 +1,8 @@
 #include <math.h>
 #include <float.h>
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern char* d3_ActiveCamera;
+extern float flt_1;
 void __cdecl d3_TransformPointToView(char*, char*, float*, float*);
 void __cdecl d3_NormalizeVector(float*);
 
@@ -17,7 +19,7 @@ char __cdecl d3_CollectObjectPointLighting(char* object, char* context)
     int i, count, index, normals;
     mesh = *(char**)(object + 0x1cc);
     if (mesh == 0) return 1;
-    d3_TransformPointToView(object, *(char**)0xfc2dec,
+    d3_TransformPointToView(object, d3_ActiveCamera,
         (float*)(object + 0x4c), (float*)(object + 0x1d8));
     radius = *(float*)0x633b18 + *(float*)(*(char**)(mesh + 0x10) + 0x1d4);
     *(float*)(object + 0x1e4) = radius * radius;
@@ -58,11 +60,11 @@ char __cdecl d3_CollectObjectPointLighting(char* object, char* context)
                 fraction = (double)scaled - rounded;
                 if (fraction > 0.5 || (fraction == 0.5 && (index & 1))) ++index;
             }
-            factor = *(float*)0x5eb780 / (attenuation * distance_squared) * strength * *(float*)0x5ebb68;
+            factor = flt_1 / (attenuation * distance_squared) * strength * *(float*)0x5ebb68;
             factor *= ((float*)0xfb9940)[index];
         } else {
             vertex[0x4c] |= 0x80;
-            factor = *(float*)0x5eb780 / (attenuation * distance_squared) * strength * *(float*)0x5ebb68;
+            factor = flt_1 / (attenuation * distance_squared) * strength * *(float*)0x5ebb68;
         }
         ++count;
         *(float*)(vertex + 0x30) = factor * *(float*)(light + 0x5c);

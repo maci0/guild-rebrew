@@ -107,7 +107,7 @@ add:
 	if (*(int*) ADDR_86805C > 0) {
 		p = (char*) 0x868c50;
 		do {
-			f = gm_GetSeasonPrice(itemId, *(unsigned char*) 0x773d75);
+			f = gm_GetSeasonPrice(itemId, gm_ActiveTownIndex);
 			v6++;
 			*(float*) p = f * *(float*) (*(int*) (p - 0x10) + 0x49);
 			p += 0x18;

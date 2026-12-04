@@ -6,6 +6,8 @@ extern int d2_DialogCloseRequested;
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 extern unsigned char gm_ActiveTownIndex;
+extern int d2_RadioGroupItems[1];
+extern int d2_WindowMetricsView[1];
 int __cdecl gm_FindOrAllocHeadSet(int, int);
 void * __cdecl ahm_GetDrawSlot(int);
 int __cdecl ahm_CalcRecipeScore(void *);
@@ -108,7 +110,7 @@ void __cdecl d2_RunAlchemyDialog(int a0)
 			rp = (char *)r;
 			io_FormatTextBuffer(buf, 0x68b3f8, *(unsigned int *)(0x14b5908 + *(int *)(rp + 0x10) * 4), *(unsigned int *)(0x14b596c + *(int *)(rp + 0x14) * 4));
 			id = d2_EqualizeWindowButtonWidths(0, y - 0x30, buf, keep);
-			base = *(int *)(0x1015f4c + keep * 0x3cc);
+			base = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
 			ent[0x18 / 4] = base;
 			ent[0x6c / 4] = 1;
@@ -116,39 +118,39 @@ void __cdecl d2_RunAlchemyDialog(int a0)
 			io_FormatTextBuffer(buf, 0x679060, *(unsigned int *)0x14b58e8);
 			id = d2_EqualizeWindowButtonWidths(0x50, y - 0x1a, buf, keep);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
-			ent[0x18 / 4] = *(int *)(0x1015f4c + keep * 0x3cc) - 0x50;
+			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0x50;
 			d2_SetElementFont(id, 0x54);
 			d2_DrawSegmentedBar(0x8c, y - 0x1a, *(unsigned char *)(rp + 4), 0x4df);
 			io_FormatTextBuffer(buf, 0x679060, *(unsigned int *)0x14b58ec);
 			id = d2_EqualizeWindowButtonWidths(0x50, y - 0xd, buf, keep);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
-			ent[0x18 / 4] = *(int *)(0x1015f4c + keep * 0x3cc) - 0x50;
+			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0x50;
 			d2_SetElementFont(id, 0x54);
 			d2_DrawSegmentedBar(0x8c, y - 0xd, *(unsigned char *)(rp + 5), 0x4df);
 			io_FormatTextBuffer(buf, 0x679060, *(unsigned int *)0x14b58f0);
 			id = d2_EqualizeWindowButtonWidths(0x50, y, buf, keep);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
-			ent[0x18 / 4] = *(int *)(0x1015f4c + keep * 0x3cc) - 0x50;
+			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0x50;
 			d2_SetElementFont(id, 0x54);
 			d2_DrawSegmentedBar(0x8c, y, *(unsigned char *)(rp + 6), 0x4df);
 			io_FormatTextBuffer(buf, 0x679060, *(unsigned int *)0x14b58f4);
 			id = d2_EqualizeWindowButtonWidths(0x50, y + 0xd, buf, keep);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
-			ent[0x18 / 4] = *(int *)(0x1015f4c + keep * 0x3cc) - 0x50;
+			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0x50;
 			d2_SetElementFont(id, 0x54);
 			d2_DrawSegmentedBar(0x8c, y + 0xd, *(unsigned char *)(rp + 7), 0x4df);
 			io_FormatTextBuffer(buf, 0x403f, *(unsigned char *)(rp + 8));
 			id = d2_EqualizeWindowButtonWidths(0xfa, y - 0x1b, buf, keep);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
-			ent[0x18 / 4] = *(int *)(0x1015f4c + keep * 0x3cc) - 0xfa;
+			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0xfa;
 			io_FormatTextBuffer(buf, 0x4040, ahm_CalcRecipeScore(r));
 			id = d2_EqualizeWindowButtonWidths(0xfa, y - 0xe, buf, keep);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
-			ent[0x18 / 4] = *(int *)(0x1015f4c + keep * 0x3cc) - 0xfa;
+			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0xfa;
 			io_FormatTextBuffer(buf, 0x4041, *(int *)(rp + 0xc) * 2 + 0x9a8);
 			id = d2_EqualizeWindowButtonWidths(0xfa, y - 1, buf, keep);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
-			ent[0x18 / 4] = *(int *)(0x1015f4c + keep * 0x3cc) - 0xfa;
+			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0xfa;
 			off += 4;
 			y += 0x64;
 			i++;
@@ -159,7 +161,7 @@ void __cdecl d2_RunAlchemyDialog(int a0)
 	d2_DialogButtonAction = -1;
 	do {
 		r = (void *)pt[0];
-		exp = *(unsigned int *)(0x102cbc8 + idx * 0x8c);
+		exp = *(unsigned int *)((char*) d2_RadioGroupItems + idx * 0x8c);
 		d2_SetElementEnabled(r, (exp != 0xffffffff) && (i != 0));
 		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = 1;

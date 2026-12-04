@@ -1,5 +1,6 @@
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern float d3_UnitAxisVectors[3];
 
 void __cdecl d3_TransformToObjectSpace(char* o, float* v, float* out);
 void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
@@ -48,10 +49,8 @@ float __cdecl d3_ComputeYawToTarget(char* obj, float* target)
 #else
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x43c490: addresses read from its body (D18) */
-#define ADDR_662D40 0x615c40
 #define ADDR_662988 0x6158a8
 #else
-#define ADDR_662D40 0x662d40
 #define ADDR_662988 0x662988
 #endif
 /* ADDRESS: GOLDTL 0x00444700 */
@@ -67,7 +66,7 @@ float __cdecl d3_ComputeYawToTarget(char* obj, float* target)
 	float s;
 	float c;
 
-	d3_TransformToObjectSpace(obj, (float*) ADDR_662D40, a);
+	d3_TransformToObjectSpace(obj, d3_UnitAxisVectors, a);
 	d3_TransformPoint(obj, obj + 0x4c, pos);
 	a[0] -= pos[0];
 	a[2] -= pos[2];

@@ -11,6 +11,7 @@ extern unsigned char gm_ActiveTownIndex;
 extern int nt_NetSyncFlags;
 extern char gm_TownTable[];
 #pragma intrinsic(strcpy)
+extern int d2_SuppressOverlay;
 
 int __cdecl sprintf(char *buf, const char *fmt, ...);
 char *__cdecl strrchr(const char *s, int c);
@@ -90,11 +91,11 @@ int __cdecl ls_StartNetworkGame(char *path)
     p = strrchr(file, '\\');
     strcpy(p, "\\game.INI");
     engine = d3_CurrentContextIndex;
-    *(int *) 0x7725c8 = 0;
+    d2_SuppressOverlay = 0;
     d3_SelectSceneContext(d3_FindFreeSceneContext(), 0);
     d3_LoadScene("scenes/*network.ed3", 0, 0);
     d2_SetFormVisibility(*(int *) 0x7e1d40, 0);
-    *(int *) 0x7725c8 = 1;
+    d2_SuppressOverlay = 1;
     d3_ClearSceneState();
     d3_SelectSceneContext(engine, 0);
     d2_SetFormVisibility(*(int *) 0x7e1d40, 1);
@@ -175,7 +176,7 @@ int __cdecl ls_StartNetworkGame(char *path)
         } while ((int) p < 0x868c30);
         cm_SetGameSpeedSetting(2);
     }
-    *(int *) 0x7725c8 = 0;
+    d2_SuppressOverlay = 0;
     if (*(signed char *) &gm_SelectedMissionIndex > -1 && *(signed char *) &gm_SelectedMissionIndex < 6) {
         engine = d3_CurrentContextIndex;
         d3_SelectSceneContext(d3_FindFreeSceneContext(), 0);

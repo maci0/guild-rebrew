@@ -45,13 +45,9 @@ typedef struct {
 } D2_AMT_CANDIDATE_REC;
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5af2a0: addresses read from its body (D18) */
-#define ADDR_6811B0 0x62b800
 #define ADDR_6A9AC4 0x653c68
-#define ADDR_7F4CA4 0x79cd44
 #else
-#define ADDR_6811B0 0x6811b0
 #define ADDR_6A9AC4 0x6a9ac4
-#define ADDR_7F4CA4 0x7f4ca4
 #endif
 /* ADDRESS: GOLDTL 0x005cd810 */
 /* ADDRESS: GOLDDE 0x005af2a0 */
@@ -80,13 +76,13 @@ void __cdecl d2_RunAmtCandidatesDialog(int office)
 	for (;;) {
 		if (again) {
 			d2_SetForm(dlg, 2);
-			io_AppendText((char*) (ADDR_6811B0));
+			io_AppendText((char*) ((int) str_dollar_C));
 			if (sel)
 				io_AppendText((char*) (0xa0), (unsigned short) *sel2);
 			else
 				io_AppendText((char*) (ADDR_6A9AC4), office + 0x12b2);
 			d2_SetForm(dlg, 3);
-			io_AppendText((char*) (ADDR_6811B0));
+			io_AppendText((char*) ((int) str_dollar_C));
 			d2_SetForm(dlg, 1);
 			d2_ClearWindowChildren(d2_CurrentWindowId, 1);
 			for (i = 0; i < 8; i++) {
@@ -120,7 +116,7 @@ void __cdecl d2_RunAmtCandidatesDialog(int office)
 				if ((*(unsigned char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca9) != *(unsigned char*) (ent + 9)) && (*(unsigned int*) (ent + 0x1c8) & 0x800000)) {
 					j = he_StartHandlungSearch(1, 0, 0x6f);
 					while (j) {
-						if ((*(int*) (j + 0xac) == *(int*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4)) && (*(int*) (ent + 4) == *(int*) (j + 0xb0))) {
+						if ((*(int*) (j + 0xac) == *(int*) (gm_LocalPlayerSlot * 0x21c + (int) gm_EntityIdField)) && (*(int*) (ent + 4) == *(int*) (j + 0xb0))) {
 							rec[i].text2 = 0x6cc;
 							break;
 						}
@@ -143,7 +139,7 @@ void __cdecl d2_RunAmtCandidatesDialog(int office)
 				rec[i].text4 = 0;
 				j = he_StartHandlungSearch(1, 0, 0x45);
 				while (j) {
-					if ((*(int*) (j + 0xac) == *(int*) (gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4)) && (*(int*) (ent + 4) == *(int*) (j + 0xb0))) {
+					if ((*(int*) (j + 0xac) == *(int*) (gm_LocalPlayerSlot * 0x21c + (int) gm_EntityIdField)) && (*(int*) (ent + 4) == *(int*) (j + 0xb0))) {
 						rec[i].text4 = 0x6cb;
 						break;
 					}
@@ -164,12 +160,12 @@ void __cdecl d2_RunAmtCandidatesDialog(int office)
 			if (office && (office != 7)) {
 				p = (char*) sel2;
 				if (!p)
-					p = (char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca0);
+					p = (char*) (gm_LocalPlayerSlot * 0x21c + gm_EntitySlotTable);
 				d2_DrawOfficeCandidateGrid(d2_CurrentWindowId, office, 0, count, (int) rec, (short*) p);
 			} else {
 				p = (char*) sel2;
 				if (!p)
-					p = (char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca0);
+					p = (char*) (gm_LocalPlayerSlot * 0x21c + gm_EntitySlotTable);
 				d2_DrawPersonCardGrid(d2_CurrentWindowId, office, 0, count, (int) rec, (int) p);
 			}
 			for (i = 0; i < count; i++) {

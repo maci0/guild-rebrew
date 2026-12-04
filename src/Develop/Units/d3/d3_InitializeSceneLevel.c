@@ -1,4 +1,5 @@
 #include <string.h>
+extern char d3_SceneRootSentinel[];
 char* __cdecl fcn_0043c570(int, char*);
 void __cdecl d3_SetNodePosition(char*, float*);
 void __cdecl d3_SetObjectRotation(char*, float*);
@@ -21,7 +22,7 @@ char __cdecl d3_InitializeSceneLevel(char* level)
     d3_SetObjectRotation(camera, (float*)(level + 0x98));
     camera[0x210] |= 3;
     *(char**)(camera + 0x208) = level;
-    *(void**)(camera + 0x1f0) = (void*)0xfc2700;
+    *(void**)(camera + 0x1f0) = (void*) d3_SceneRootSentinel;
     *(void**)(camera + 0x1f4) = (void*)0xfc5100;
     *(char**)(level + 0x88) = camera;
     *(char**)(level + 0x84) = camera;

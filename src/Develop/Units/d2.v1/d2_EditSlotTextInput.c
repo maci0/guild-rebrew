@@ -24,8 +24,6 @@ void __cdecl d2_DestroyElement(int);
 #define SLOT_INPUT_ARG2 ((char*) 0xfa617c)
 #define d2_FontHeight (*(int*) 0xf8f084)
 #define main_LoopFlags (*(int*) 0x760638)
-#define io_LastKeyScancode (*(char*) 0x1468410)
-#define tp_d2_SelectedControl (*(int*) 0x6ed9dc)
 void __cdecl d2_AssignElementFont(int, int);
 void __cdecl d2_DestroyGuiElement(int);
 #define d2_SetElementFont d2_AssignElementFont

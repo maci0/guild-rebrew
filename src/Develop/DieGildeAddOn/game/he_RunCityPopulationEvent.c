@@ -30,6 +30,9 @@ typedef struct {
 	short d;
 } UIPos;
 #pragma pack(pop)
+extern char gm_EntityIdField[];
+extern char gm_EntitySlotTable[];
+extern int gm_SlotTableKindView[768];
 
 #define COPY_UI(q) \
 	*(UIPos*) ((q) + 0x52) = *(UIPos*) ((char*) gm_GameTime)
@@ -177,9 +180,9 @@ anim7:
 			n = 0x300;
 			do {
 				key = v * 0x21c;
-				if (*(unsigned short*) (key + 0x7f4ca0) != 0xffff &&
+				if (*(unsigned short*) (key + gm_EntitySlotTable) != 0xffff &&
 				    *(char*) (key + 0x7f4ca8) != 0 &&
-				    *(char*) (key + 0x7f4ca2) == 0 &&
+				    *(char*) (key + (char*) gm_SlotTableKindView) == 0 &&
 				    *(int*) (key + 0x7f4e0c) == 0) {
 					gm_ApplyEntityHealthDelta(v, -2000);
 					*(int*) (p + 0xac) += 1;
@@ -204,11 +207,11 @@ anim7:
 		n = 0x300;
 		do {
 			key = v * 0x21c;
-			if (*(unsigned short*) (key + 0x7f4ca0) != 0xffff &&
+			if (*(unsigned short*) (key + gm_EntitySlotTable) != 0xffff &&
 			    *(char*) (key + 0x7f4ca8) != 0 &&
-			    ((*(char*) (key + 0x7f4ca2) == 0 &&
+			    ((*(char*) (key + (char*) gm_SlotTableKindView) == 0 &&
 			      *(int*) (key + 0x7f4e10) == 0) ||
-			     (*(char*) (key + 0x7f4ca2) == 1 &&
+			     (*(char*) (key + (char*) gm_SlotTableKindView) == 1 &&
 			      *(int*) (key + 0x7f4e10) == 0))) {
 				found = 0;
 				i = 0x100;
@@ -228,7 +231,7 @@ anim7:
 					}
 				}
 				if (found != 0) {
-					cm_RequestSetWohnsitz(*(int*) (key + 0x7f4ca4), *(int*) (ent + 1));
+					cm_RequestSetWohnsitz(*(int*) (key + gm_EntityIdField), *(int*) (ent + 1));
 				}
 				break;
 			}

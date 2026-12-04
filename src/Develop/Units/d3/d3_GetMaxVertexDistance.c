@@ -2,6 +2,7 @@
 
 
 #include <math.h>
+extern float flt_1;
 
 // SIZE 0x10
 typedef struct {
@@ -124,9 +125,9 @@ void __cdecl d3_BuildMorphFrameNormals(char* anim, char* mesh)
 				}
 			}
 			d3_NormalizeVector(sum);
-			sum[0] = sum[0] + (*(float*)0x5eb780);
-			sum[1] = sum[1] + (*(float*)0x5eb780);
-			sum[2] = sum[2] + (*(float*)0x5eb780);
+			sum[0] = sum[0] + (flt_1);
+			sum[1] = sum[1] + (flt_1);
+			sum[2] = sum[2] + (flt_1);
 			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 0) = (char) (sum[0] * 127.5);
 			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 1) = (char) (sum[1] * 127.5);
 			*(char*) (*(int*) (frame + 0xb8) + j * 3 + 2) = (char) (sum[2] * 127.5);

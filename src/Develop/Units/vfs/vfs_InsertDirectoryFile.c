@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+extern char vfs_ItemPool[4];
 
 typedef struct VFS_FILE {
 	char* name;
@@ -39,7 +40,7 @@ void __cdecl m_FreeTracked(void*);
 int __cdecl vfs_CompareNames(const char*, const char*);
 /* Native Gold directory-tree, pool and helper entry views. */
 #define g_vfs_root (*(VFS_DIR **)0x6333fc)
-#define g_vfs_item_pool ((char *)0x633400)
+#define g_vfs_item_pool vfs_ItemPool
 #define g_file_extension_names ((const char *)0x5eba40)
 #define vfs_FindFile ((VFS_FILE *(__cdecl *)(const char *, VFS_DIR *, VFS_DIR **, char))0x42ee60)
 #define vfs_GetDirPath ((char *(__cdecl *)(VFS_DIR *, VFS_DIR *, char *))0x42fbf0)

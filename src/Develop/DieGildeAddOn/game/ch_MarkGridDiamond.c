@@ -23,7 +23,6 @@ extern int g_6b5c50;
 /* Gold404fd2..404fe3 select a 992-byte scene record, TL uses988. */
 #define GRID_CONTEXT_POINTER_STRIDE 248
 #define tp_ch_PathGrid ((char*)0xfd7c50)
-#define d3_ActiveScene (*(int*)0x5fb5b0)
 #define g_675320 (*(int*)0x5f12a8)
 #define g_675324 (*(int*)0x5f12ac)
 #define g_6b5c4c (*(int*)0x63107c)

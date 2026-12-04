@@ -12,6 +12,7 @@ extern int d3_ActiveScene;
 extern int d3_CurrentFloor;
 extern int cut_CombatDefenderEntity;
 extern int cut_BombSampleBank;
+extern char* ch_ContextCharacters[32];
 
 int __cdecl gm_LookupWeaponSpec(int a1);
 int __cdecl d3_CreateSmokeEmitter(int a1, float* v, int n, float f1, float f2,
@@ -93,7 +94,7 @@ int __cdecl d3_UpdateMineExplosions(void)
 				}
 				sb_PlayVoice((char*) cut_BombSampleBank, "Explosion_s", 1, 0x3f,
 				    0x7f, 0, 0);
-				q = (int*) 0x7e4260;
+				q = (int*) ch_ContextCharacters;
 				do {
 					e = (char*) *q;
 					if (e != 0) {

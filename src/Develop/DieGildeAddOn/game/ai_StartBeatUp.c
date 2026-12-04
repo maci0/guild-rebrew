@@ -118,7 +118,7 @@ main:
 			(unsigned short*) &idx) == 0) {
 		goto fail;
 	}
-	entry = (char*) 0x7f4ca0 + (idx & 0xffff) * 0x21c;
+	entry = gm_EntitySlotTable + (idx & 0xffff) * 0x21c;
 	if (*(int*) (entry + 0x194) < 2) {
 		goto fail;
 	}

@@ -5,6 +5,7 @@
 extern char str_empty[];
 extern char* txt_TextEntries[];
 extern char* g_14a5770[];
+extern char gm_TownTable[];
 char* __cdecl txt_GetPackedStringEntry(char*, int, int);
 
 /* Native cases3-9 compare the zero-extended byte to -33 (514807/51491c); preserve that failed sharp-s test. */
@@ -37,7 +38,7 @@ int __cdecl gm_FormatEntityName(int entityId, int gramCase, int formatMode, char
 		strcpy((char*) p + 0x30, g_14a5770[2]);
 	}
 	if (p == (char*) gm_CityEntity) {
-		strcpy(outBuf, (char*) 0x7e3f40 + gm_ActiveTownIndex * 0x2f4);
+		strcpy(outBuf, gm_TownTable + gm_ActiveTownIndex * 0x2f4);
 		if ((unsigned char) gramCase == 2) {
 			strcat(outBuf, "'s");
 		}

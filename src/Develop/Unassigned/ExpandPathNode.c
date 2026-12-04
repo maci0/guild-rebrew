@@ -2,6 +2,7 @@
 extern unsigned char g_14cbc60, g_14cbc68; extern float* g_14cbc64;
 extern short g_14cbc72, g_678c20[8]; extern unsigned short g_14cbc7c, g_14cbc7e;
 extern float g_14cbc80; extern int g_678c08, g_678c0c;
+extern double dbl_0_0;
 
 /* SIZE 0x1c */
 typedef struct PathNode {
@@ -42,11 +43,9 @@ typedef struct PathGrid {
 #define g_14cbc80 (*(float*) 0x01460ac0)
 #define PATH_X_ADDRESS 0x005f7f68
 #define PATH_STEP_ADDRESS 0x005f7f88
-#define PATH_ZERO_ADDRESS 0x005eb830
 #else
 #define PATH_X_ADDRESS ADDR_678C10
 #define PATH_STEP_ADDRESS 0x00678c30
-#define PATH_ZERO_ADDRESS 0x00662950
 #endif
 
 /* ADDRESS: GOLDTL 0x00421ba0 */
@@ -85,7 +84,7 @@ unsigned short __cdecl ExpandPathNode(PathGrid* grid, unsigned short node)
 		}
 		costs = g_14cbc64;
 		ng = *(float*) (PATH_STEP_ADDRESS + i * 4) * costs[q->type] + p->g;
-		if (costs[q->type] >= *(double*) PATH_ZERO_ADDRESS) {
+		if (costs[q->type] >= dbl_0_0) {
 			if (q->mark == g_14cbc72) {
 				if (!(ng < q->g)) {
 					continue;

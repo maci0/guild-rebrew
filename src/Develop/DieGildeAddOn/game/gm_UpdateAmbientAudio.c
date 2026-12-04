@@ -53,6 +53,7 @@ extern char s_689ed4[];
 extern char s_689ec8[];
 extern char s_689ebc[];
 extern char s_68a124[];
+extern int gm_GameTime;
 
 #define flt_64 (64.0f)
 #define flt_time_scale (0.0005f)
@@ -69,7 +70,6 @@ extern char s_68a124[];
 #define AMBIENT_681874 0x62bec4
 #define AMBIENT_68187C 0x62becc
 #define AMBIENT_681880 0x62bed0
-#define AMBIENT_TIME 0x79cca0
 #else
 #define AMBIENT_68184C 0x68184c
 #define AMBIENT_681850 0x681850
@@ -82,7 +82,6 @@ extern char s_68a124[];
 #define AMBIENT_681874 0x681874
 #define AMBIENT_68187C 0x68187c
 #define AMBIENT_681880 0x681880
-#define AMBIENT_TIME 0x7f4c00
 #endif
 
 /* ADDRESS: GOLDTL 0x004c16c0 */
@@ -103,8 +102,8 @@ int __cdecl gm_UpdateAmbientAudio(void)
 		metric = 0;
 		tickOrOffset = (gm_GameTicks + gm_GameTicks * 2) * 4
 		    + gm_GameTicks;
-		if (g_772d4c != gm_GetSeason((int *) AMBIENT_TIME)) {
-			g_772d4c = gm_GetSeason((int *) AMBIENT_TIME);
+		if (g_772d4c != gm_GetSeason(&gm_GameTime)) {
+			g_772d4c = gm_GetSeason(&gm_GameTime);
 			if (g_772d48 != 0) {
 				sb_StopVoice(g_772d48, 0);
 				*(int *) ((char *) g_772d48 + 0x18) = 0;
@@ -273,8 +272,8 @@ join:
 	else {
 		metric = (gm_GameTicks + gm_GameTicks * 2) * 4
 		    + gm_GameTicks;
-		if (g_772d4c != gm_GetSeason((int *) AMBIENT_TIME)) {
-			g_772d4c = gm_GetSeason((int *) AMBIENT_TIME);
+		if (g_772d4c != gm_GetSeason(&gm_GameTime)) {
+			g_772d4c = gm_GetSeason(&gm_GameTime);
 		}
 		if (g_772d44 != 0) {
 			sprintf(&g_772b10, s_689e68, g_772d44);

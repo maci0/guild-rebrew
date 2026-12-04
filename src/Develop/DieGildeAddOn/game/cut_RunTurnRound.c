@@ -48,6 +48,8 @@ extern cmd_entry g_9b0844[];     /* 0x009b0844 */
 
 extern char s_68d580[]; /* "cut_type:%i" */
 extern char s_68b300[]; /* 0x0068b300 */
+extern char gm_EntityIdField[];
+extern char gm_EntitySlotTable[];
 
 int __cdecl cut_GetRandSeed(void);
 void __cdecl cut_ResetEventSlots(unsigned char*);
@@ -69,12 +71,8 @@ void __cdecl cut_SetRandSeed(int);
 int __cdecl sprintf(char*, const char*, ...);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4d1a20: addresses read from its body (D18) */
-#define ADDR_7F4CA4 0x79cd44
-#define ADDR_7F4CA0 0x79cd40
 #define ADDR_9B084C 0x9586cc
 #else
-#define ADDR_7F4CA4 0x7f4ca4
-#define ADDR_7F4CA0 0x7f4ca0
 #define ADDR_9B084C 0x9b084c
 #endif
 /* ADDRESS: GOLDTL 0x004e51d0 */
@@ -100,7 +98,7 @@ void __cdecl cut_RunTurnRound(unsigned char* cutscene, int id)
 	saved = cut_GetRandSeed();
 	cut_ResetEventSlots(cutscene);
 	if (gm_ClientModeFlags & 4) {
-		if (*(int*) (cutscene + 0xc) == *(int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4)) {
+		if (*(int*) (cutscene + 0xc) == *(int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + (int) gm_EntityIdField)) {
 			if (cut_SkipMode != 0) {
 				goto label_4e526f;
 			}
@@ -139,10 +137,10 @@ label_4e526f:
 			io_AppendText((char*) ((int) s_68b300));
 		}
 	} else if (gm_ClientModeFlags & 4) {
-		cut_ActivePlayerEntity = (unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA0;
+		cut_ActivePlayerEntity = (unsigned int) gm_LocalPlayerSlot * 0x21c + (int) gm_EntitySlotTable;
 		kind = *(unsigned char*) ((unsigned int) cutscene[8] * 0x14 + ADDR_9B084C);
 		if (kind == 1) {
-			if (*(int*) (cutscene + 0xc) == *(int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4)) {
+			if (*(int*) (cutscene + 0xc) == *(int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + (int) gm_EntityIdField)) {
 				rec = (rec35c*) cut_ParticipantSlots;
 				ids = (int*) (cutscene + 0x34);
 				for (i = 0; i < (int) cutscene[0x30]; i++, ids++) {
@@ -169,7 +167,7 @@ label_4e526f:
 					rec++;
 				}
 			}
-			cut_ActivePlayerEntity = (unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA0;
+			cut_ActivePlayerEntity = (unsigned int) gm_LocalPlayerSlot * 0x21c + (int) gm_EntitySlotTable;
 			ent = *(int*) (cut_ActivePlayerEntity + 4);
 			for (i = 0; i < (int) cutscene[0x30]; i++) {
 				if (*(int*) (cutscene + 0x34 + i * 4) == ent) {
@@ -196,7 +194,7 @@ label_4e526f:
 			pos = -1;
 			found = -1;
 			for (i = 0; i < (int) cutscene[0x30]; i++) {
-				if (*(int*) (cutscene + 0x34 + i * 4) == *(int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4)) {
+				if (*(int*) (cutscene + 0x34 + i * 4) == *(int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + (int) gm_EntityIdField)) {
 					pos = i;
 					if (pos != -1) {
 						found = cut_FindPrevActiveSlot(cutscene, pos);
@@ -227,7 +225,7 @@ label_4e526f:
 					d2_AppendPendingPlayerNames(cutscene);
 					main_RunFrameLoop(0, cut_EventLoopFlags | 0x8000);
 				}
-				if (*(int*) (cutscene + 0xc) == *(int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + ADDR_7F4CA4)) {
+				if (*(int*) (cutscene + 0xc) == *(int*) ((unsigned int) gm_LocalPlayerSlot * 0x21c + (int) gm_EntityIdField)) {
 					for (i = 0; i < (int) cutscene[0x30]; i++) {
 						ent = gm_LookupEntityRecordById(*(int*) (cutscene + 0x34 + i * 4));
 						if (ent != 0

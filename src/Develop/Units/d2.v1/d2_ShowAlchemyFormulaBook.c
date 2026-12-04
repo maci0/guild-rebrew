@@ -63,12 +63,9 @@ void __cdecl d3_EndCameraAndUiMode(void);
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+extern char str_dollar_C[];
+extern char str_fmt_s[];
 
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56acf0: addresses read from its body (D18) */
-#define ADDR_6811B0 0x62b800
-#else
-#define ADDR_6811B0 0x6811b0
-#endif
 /* ADDRESS: GOLDTL 0x00585030 */
 /* ADDRESS: GOLDDE 0x0056acf0 */
 void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
@@ -129,7 +126,7 @@ void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 	btn0 = two[0];
 	btn1 = two[1];
 	d2_SetForm(win, 2);
-	io_AppendText((char*) (ADDR_6811B0));
+	io_AppendText((char*) ((int) str_dollar_C));
 	list = d2_CreateRadioGroup(0);
 	count = 0;
 	ids = items;
@@ -145,7 +142,7 @@ void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 		((D2_CONTROL_TL*) d2_Controls)[item].value_05c = 1;
 		*(int*) (&((D2_CONTROL_TL*) d2_Controls)[item].associated_object) = (int) ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[src[0]]);
 		d2_AddToRadioGroup(list, item);
-		io_FormatTextBuffer(buf, (char*) 0x679060, src[0] * 2 + 0x9a8);
+		io_FormatTextBuffer(buf, str_fmt_s, src[0] * 2 + 0x9a8);
 		item = d2_ShowTxt(x + 0x3c, y + 5, buf, wnd);
 		((D2_CONTROL_TL*) d2_Controls)[item].width = ((D2_WIN*)d2_Windows)[wnd].width / 2 - 10;
 		d2_SetElementFont(item, 0x54);
@@ -156,7 +153,7 @@ void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 	do {
 		sel = he_GetActionProgress(e, &owner, &frac, 0);
 		d2_SetForm(win, 4);
-		io_AppendText((char*) (ADDR_6811B0));
+		io_AppendText((char*) ((int) str_dollar_C));
 		if (sel != 0) {
 			dlg = d2_AddWindowValueGauge((((Screen*) d2_CurrentWindow)->xc - 0x12c) / 2, 0x12, 0x12c, 0, 0x64, 0x75, 0x42, d2_CurrentWindowId);
 			if (sel == 1) {
@@ -180,7 +177,7 @@ void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 			owner = d2_RadioGroupItems[list].n;
 			d2_ClearRadioGroup(list);
 			d2_SetForm(win, 2);
-			io_AppendText((char*) (ADDR_6811B0));
+			io_AppendText((char*) ((int) str_dollar_C));
 			list = d2_CreateRadioGroup(0);
 			count = 0;
 			ids = items;
@@ -196,7 +193,7 @@ void __cdecl d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 				((D2_CONTROL_TL*) d2_Controls)[item].value_05c = 1;
 				*(int*) (&((D2_CONTROL_TL*) d2_Controls)[item].associated_object) = (int) ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[src[0]]);
 				d2_AddToRadioGroup(list, item);
-				io_FormatTextBuffer(buf2, (char*) 0x679060, src[0] * 2 + 0x9a8);
+				io_FormatTextBuffer(buf2, str_fmt_s, src[0] * 2 + 0x9a8);
 				item = d2_ShowTxt(x + 0x3c, y + 5, buf2, wnd);
 				((D2_CONTROL_TL*) d2_Controls)[item].width = ((D2_WIN*)d2_Windows)[wnd].width / 2 - 10;
 				d2_SetElementFont(item, 0x54);

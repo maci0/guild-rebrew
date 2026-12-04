@@ -57,6 +57,7 @@ extern double g_6629c8;
 extern double dbl_0_75;
 extern double g_664468;
 extern double g_665dd0;
+extern int d2_ObjektNameTable[];
 
 int __cdecl gm_GetElapsedMinutes(void*, void*);
 void __cdecl he_FreeAction(char*);
@@ -153,7 +154,7 @@ void __cdecl he_RunMarktSupervisor(char* action)
 		ent = gm_FindCityItemHolder(rec.id);
 		if (ent == 0) {
 			sprintf(scratch, "Could not find markt-lager:%s",
-			    *(char**) (0x14a79c0 + rec.id * 8));
+			    *(char**) ((char*) d2_ObjektNameTable + rec.id * 8));
 			continue;
 		}
 		q = (char*) gm_QueryEntities(*(int*) (ent + 0x14), 2, 6, 0,

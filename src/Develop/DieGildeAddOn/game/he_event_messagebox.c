@@ -20,6 +20,7 @@ extern volatile int tb_TimerPaused;
 extern pos14_7f4c00 gm_GameTime;
 extern Slot7f4ca2 gm_SlotTableKindView[768];
 extern int gm_EntityIdField;
+extern char str_fmt_s[];
 
 int __cdecl gm_CompareGameTime(void*, void*);
 int __cdecl d2_CreateActionPopupSlot(char*, int, int, char*, int);
@@ -52,11 +53,6 @@ void __cdecl he_StartEventMessagebox(char* e)
 }
 
 /* One stage of the event message-box tick; state lives at +0x70. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x5457d0: addresses read from its body (D18) */
-#define ADDR_679060 0x623dd8
-#else
-#define ADDR_679060 0x679060
-#endif
 /* ADDRESS: GOLDTL 0x0055f5c0 */
 /* ADDRESS: GOLDDE 0x005457d0 */
 void __cdecl he_RunEventMessagebox(char* e)
@@ -125,7 +121,7 @@ done:
         }
         d2_CenterDialogWindows(*(int*) (*(int*) (e + 0x74) + 8));
         d2_SetForm(*(int*) (*(int*) (e + 0x74) + 8), 0);
-        io_AppendText(ADDR_679060, *(int*) (e + 0x7c));
+        io_AppendText((int) str_fmt_s, *(int*) (e + 0x7c));
         if (gm_InWorldHud != 2)
             sb_PlayVoice((int) g_7747b8, "NeueMessage_s_01", 1, 0x3f, 0x7f, 0, 0);
         if (*(unsigned char*) (e + 0xf0) & 8)
