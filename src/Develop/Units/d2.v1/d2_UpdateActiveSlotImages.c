@@ -1,5 +1,5 @@
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
-void fcn_004bf360(int*);
+#include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
 /* ADDRESS: GOLD 0x004bf3b0 */
 void d2_UpdateActiveSlotImages(void)
@@ -7,6 +7,6 @@ void d2_UpdateActiveSlotImages(void)
 	D2_RADIO_SLOT* slot;
 	for (slot = d2_RadioSlots; (int)slot < (int)(d2_RadioSlots + 8); slot++) {
 		if (slot->id != -1)
-			fcn_004bf360(&slot->id);
+			d2_UpdateRoutePointImage(&slot->id);
 	}
 }

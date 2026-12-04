@@ -577,10 +577,6 @@ void* __cdecl fcn_0047ad30(int a, int b, int c, int d, int e, int f, short g)
 	return (void*) 0;
 }
 
-void __cdecl fcn_004bf360(int* a)
-{
-}
-
 int __cdecl fcn_004c3030(void)
 {
 	return 0;

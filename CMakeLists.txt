@@ -724,6 +724,17 @@ if(REBREW_BUILD_GOLD)
   rebrew_append_scaffold(GOLD_SOURCES
     "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_upsync.c")
 
+  # Keep the reviewed Gold contribution order when naming the radio-image TU.
+  # Gold otherwise uses path order; changing it moves unrelated compiled code.
+  set(_gold_radio_images "${PROJECT_SOURCE_DIR}/src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c")
+  list(FIND GOLD_SOURCES "${PROJECT_SOURCE_DIR}/src/Develop/Unassigned/GOLD.fcn_004c9400.c"
+       _gold_radio_images_index)
+  if(_gold_radio_images_index LESS 0)
+    message(FATAL_ERROR "Gold radio-image contribution order anchor is missing")
+  endif()
+  list(REMOVE_ITEM GOLD_SOURCES "${_gold_radio_images}")
+  list(INSERT GOLD_SOURCES ${_gold_radio_images_index} "${_gold_radio_images}")
+
   if(GOLD_SOURCES)
     add_executable(europa1400gold WIN32 ${GOLD_SOURCES})
     target_sources(europa1400gold PRIVATE src/Develop/DieGildeAddOn/game/client_tables.c)
