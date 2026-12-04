@@ -926207,13 +926207,13 @@ old_status = "RELOC"
 new_status = "STUB"
 changed_at = "2026-12-04T15:22:53.297305+00:00"
 updated_by = "verify"
-["GOLDDE.0x0040c640"]
 
 [["GOLDDE.0x0040b2d0".status_history]]
 old_status = "STUB"
 new_status = "RELOC"
 changed_at = "2026-12-04T17:06:47.216955+00:00"
 updated_by = "test"
+["GOLDDE.0x0040c640"]
 file = "src/Develop/DieGildeAddOn/game/GetUp.c"
 name = "GetUp"
 kind = "FUNCTION"
