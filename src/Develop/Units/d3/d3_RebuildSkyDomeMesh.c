@@ -221,20 +221,20 @@ void d3_RebuildSkyDomeMesh(int sky_handle)
 	buffer_vtable = *(void***) index_buffer;
 	((void (__stdcall*) (void*, unsigned int, unsigned int, void**, unsigned int)) buffer_vtable[11])(
 		index_buffer, 0, 0x1a4, &locked_indices, 0x2000);
-	indices = (short*) locked_indices;
+	indices = locked_indices;
 	for (row = 0; row < 5; row++) {
 		alpha_cell = sky + 0x60 + row * 8;
 		for (column = 0; column < 7; column++, alpha_cell++) {
 			sample_index = column + row * 8;
-			if (*(unsigned char*) (sky + 0x30 + sample_index)
-				&& *(unsigned char*) (sky + 0x31 + sample_index)
-				&& *(unsigned char*) (sky + 0x38 + sample_index)
-				&& *(unsigned char*) (sky + 0x39 + sample_index)) {
+			if (sky[0x30 + sample_index]
+				&& sky[0x31 + sample_index]
+				&& sky[0x38 + sample_index]
+				&& sky[0x39 + sample_index]) {
 				/* Native code reuses visibility for the final alpha test. */
 				if (alpha_cell[0] > 0
-					|| *(unsigned char*) (sky + 0x61 + sample_index) > 0
-					|| *(unsigned char*) (sky + 0x68 + sample_index) > 0
-					|| *(unsigned char*) (sky + 0x39 + sample_index) > 0) {
+					|| sky[0x61 + sample_index] > 0
+					|| sky[0x68 + sample_index] > 0
+					|| sky[0x39 + sample_index] > 0) {
 					indices[index_count] = (short) sample_index;
 					index_count++;
 					indices[index_count] = (short) (sample_index + 1);
