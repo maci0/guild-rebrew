@@ -14,8 +14,6 @@ extern int g_14b5e9c;
 extern int g_14b5ea4;
 extern char* g_14b5e88;
 extern char* g_14b5e8c;
-extern char s_68170c[];
-extern char s_681718[];
 
 void* gm_SearchTable67(int);
 char* gm_FindRecordById(int);
@@ -59,8 +57,6 @@ void d2_ClearRouteMarkerGroup(void);
 #define POINT_CLEAR_SLOT d2_ClearRouteMarkerSlot
 #define POINT_CLEAR_GROUP d2_ClearRouteMarkerGroup
 #define POINT_BUILDING_TABLE g_entity_type_table
-#define s_681718 ((char*)0x602ab0)
-#define s_68170c ((char*)0x602aa4)
 #define g_14b5e9c (*(int*)0x144ad3c)
 #define g_14b5ea4 (*(int*)0x144ad44)
 #define g_14b5e88 (*(char**)0x144ad28)
@@ -111,12 +107,12 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 	}
 	POINT_VISIBILITY(uiContext[0], 0);
 	types = (char*)&((BUILDING_PROTOTYPE*)POINT_BUILDING_TABLE)[*(unsigned char*)tbl];
-	h = d2_LoadForm(0, 0, s_681718);
+	h = d2_LoadForm(0, 0, "misc/routing_edit_point");
 	d2_CenterDialogWindows(h);
 	first = POINT_FORM_WINDOW(h, 2);
 	POINT_FORM_WINDOW(h, 1);
 	d2_SetForm(h, 1);
-	io_AppendText(s_68170c, *(unsigned short*) (tbl + 0x27), tbl);
+	io_AppendText("$Z%2N3$A%1G", *(unsigned short*) (tbl + 0x27), tbl);
 	d2_SetForm(h, 3);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 2, g_14b5e9c, g_14b5ea4);
 	selA = ids[0];
