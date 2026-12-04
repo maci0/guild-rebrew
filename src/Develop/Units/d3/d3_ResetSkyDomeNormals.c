@@ -2,35 +2,31 @@
 #include <math.h>
 
 extern float d3_FrustumCornerRays[];
-extern float g_10425b0[];
-extern float g_10425c0[];
-extern float g_10425d0[];
-
 
 /* ADDRESS: GOLDDE 0x0044eed0 */
-void d3_ResetSkyDomeNormals(char* o, char flag)
+void d3_ResetSkyDomeNormals(char* sky, char flags)
 {
-	float vc[4];
-	float v[2][4];
-	float t;
-	int i;
-	int j;
+	float direction[4];
+	float edges[2][4];
+	float row_fraction;
+	int row;
+	int column;
 
-	if (o == 0) {
+	if (sky == 0) {
 		return;
 	}
-	*(int*) (o + 0xc) = -1;
-	if (flag == 0) {
+	*(int*) (sky + 0xc) = -1;
+	if (flags == 0) {
 		return;
 	}
-	for (i = 0; i < 6; i++) {
-		t = i * 0.2f;
-		d3_LerpVec3(g_10425d0, g_10425b0, t, v[0]);
-		d3_LerpVec3(g_10425c0, d3_FrustumCornerRays, t, v[1]);
-		for (j = 0; j < 8; j++) {
-			d3_LerpVec3(v[0], v[1], j * 0.14285715f, vc);
-			d3_NormalizeVector(vc);
-			*(float*) (o + 0x9c + (i * 8 + j) * 0x10) = atan2(vc[0], vc[2]);
+	for (row = 0; row < 6; row++) {
+		row_fraction = row * 0.2f;
+		d3_LerpVec3(&d3_FrustumCornerRays[12], &d3_FrustumCornerRays[4], row_fraction, edges[0]);
+		d3_LerpVec3(&d3_FrustumCornerRays[8], d3_FrustumCornerRays, row_fraction, edges[1]);
+		for (column = 0; column < 8; column++) {
+			d3_LerpVec3(edges[0], edges[1], column * 0.14285715f, direction);
+			d3_NormalizeVector(direction);
+			*(float*) (sky + 0x9c + (row * 8 + column) * 0x10) = atan2(direction[0], direction[2]);
 		}
 	}
 }

@@ -103,9 +103,6 @@ void d3_RebuildSkyDomeMesh(int self)
 }
 #else
 extern float d3_FrustumCornerRays[];
-extern float g_10425b0[];
-extern float g_10425c0[];
-extern float g_10425d0[];
 extern float g_6629d0;
 extern const float d3_UnitAxisVectors[3];
 #include <math.h>
@@ -117,16 +114,6 @@ float d3_SignedPlanarAngle(float*, float*);
 void d3_NormalizeVector(float*);
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
 
-/* Rebuild one 6x8 terrain patch: place every lattice vertex through the
- * camera basis, shade it into a byte, then lock the patch vertex buffer
- * and write two triangles for every visible cell. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x44e810: addresses read from its body (D18) */
-#define ADDR_10425B8 0xfe78b8
-#define ADDR_10425B4 0xfe78b4
-#else
-#define ADDR_10425B8 0x10425b8
-#define ADDR_10425B4 0x10425b4
-#endif
 /* ADDRESS: GOLDTL 0x00459050 */
 /* ADDRESS: GOLDDE 0x0044e810 */
 void d3_RebuildSkyDomeMesh(int self)
@@ -166,15 +153,15 @@ void d3_RebuildSkyDomeMesh(int self)
 	*(unsigned int*) (p + 0xc) = 0x30;
 	src = (float*) (d3_ActiveCamera + 0x18c);
 	D3DXMatrixTranspose(m, src);
-	dr[0] = *(float*) 0x10425d4 * m[4] + *(float*) 0x10425d8 * m[8] + g_10425d0[0] * m[0];
-	dr[1] = *(float*) 0x10425d4 * m[5] + *(float*) 0x10425d8 * m[9] + g_10425d0[0] * m[1];
-	dr[2] = *(float*) 0x10425d4 * m[6] + *(float*) 0x10425d8 * m[10] + g_10425d0[0] * m[2];
-	cr[0] = *(float*) 0x10425c4 * m[4] + *(float*) 0x10425c8 * m[8] + g_10425c0[0] * m[0];
-	cr[1] = *(float*) 0x10425c4 * m[5] + *(float*) 0x10425c8 * m[9] + g_10425c0[0] * m[1];
-	cr[2] = *(float*) 0x10425c4 * m[6] + *(float*) 0x10425c8 * m[10] + g_10425c0[0] * m[2];
-	br[0] = *(float*) ADDR_10425B4 * m[4] + *(float*) ADDR_10425B8 * m[8] + g_10425b0[0] * m[0];
-	br[1] = *(float*) ADDR_10425B4 * m[5] + *(float*) ADDR_10425B8 * m[9] + g_10425b0[0] * m[1];
-	br[2] = *(float*) ADDR_10425B4 * m[6] + *(float*) ADDR_10425B8 * m[10] + g_10425b0[0] * m[2];
+	dr[0] = d3_FrustumCornerRays[13] * m[4] + d3_FrustumCornerRays[14] * m[8] + d3_FrustumCornerRays[12] * m[0];
+	dr[1] = d3_FrustumCornerRays[13] * m[5] + d3_FrustumCornerRays[14] * m[9] + d3_FrustumCornerRays[12] * m[1];
+	dr[2] = d3_FrustumCornerRays[13] * m[6] + d3_FrustumCornerRays[14] * m[10] + d3_FrustumCornerRays[12] * m[2];
+	cr[0] = d3_FrustumCornerRays[9] * m[4] + d3_FrustumCornerRays[10] * m[8] + d3_FrustumCornerRays[8] * m[0];
+	cr[1] = d3_FrustumCornerRays[9] * m[5] + d3_FrustumCornerRays[10] * m[9] + d3_FrustumCornerRays[8] * m[1];
+	cr[2] = d3_FrustumCornerRays[9] * m[6] + d3_FrustumCornerRays[10] * m[10] + d3_FrustumCornerRays[8] * m[2];
+	br[0] = d3_FrustumCornerRays[5] * m[4] + d3_FrustumCornerRays[6] * m[8] + d3_FrustumCornerRays[4] * m[0];
+	br[1] = d3_FrustumCornerRays[5] * m[5] + d3_FrustumCornerRays[6] * m[9] + d3_FrustumCornerRays[4] * m[1];
+	br[2] = d3_FrustumCornerRays[5] * m[6] + d3_FrustumCornerRays[6] * m[10] + d3_FrustumCornerRays[4] * m[2];
 	ar[0] = d3_FrustumCornerRays[1] * m[4] + d3_FrustumCornerRays[2] * m[8] + d3_FrustumCornerRays[0] * m[0];
 	ar[1] = d3_FrustumCornerRays[1] * m[5] + d3_FrustumCornerRays[2] * m[9] + d3_FrustumCornerRays[0] * m[1];
 	ar[2] = d3_FrustumCornerRays[1] * m[6] + d3_FrustumCornerRays[2] * m[10] + d3_FrustumCornerRays[0] * m[2];
