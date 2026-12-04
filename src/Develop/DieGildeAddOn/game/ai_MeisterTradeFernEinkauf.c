@@ -71,6 +71,28 @@ int __cdecl cm_SendSellObjekt(int, int, short, int, char, int);
 int __cdecl gm_AddTime(void*, int, int, int);
 int __cdecl gm_QueryEntitySum(int, int);
 
+#if defined(REBREW_GOLDDE)
+#define FERN_RESOURCE_BASE 0xfb2c00
+#define FERN_PRODUCTION_BASE 0xfb4c00
+#define FERN_DISPATCH_FLAG 0xfb2be4
+#define FERN_ENTITY_IDS 0x79cd44
+#define FERN_ENTITY_STOCK 0x79ceb8
+#define FERN_STOCK_FORMAT 0x628f68
+#define FERN_SELL_FORMAT 0x628f10
+#define FERN_TRADE_FORMAT 0x6289a8
+#define FERN_TRACE_TAG 0x628f00
+#else
+#define FERN_RESOURCE_BASE 0x100b0c0
+#define FERN_PRODUCTION_BASE 0x100d0c0
+#define FERN_DISPATCH_FLAG 0x100b0a4
+#define FERN_ENTITY_IDS 0x7f4ca4
+#define FERN_ENTITY_STOCK 0x7f4e18
+#define FERN_STOCK_FORMAT 0x67e918
+#define FERN_SELL_FORMAT 0x67e8c0
+#define FERN_TRADE_FORMAT 0x67e358
+#define FERN_TRACE_TAG 0x67e8b0
+#endif
+
 /* ADDRESS: GOLDTL 0x0048c5b0 */
 /* ADDRESS: GOLDDE 0x0047b480 */
 int __cdecl ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
@@ -103,7 +125,7 @@ int __cdecl ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* wa
 		memset(&m, 0, 0xf8);
 		if (*(unsigned char*) (ent + 0x12) < 0x21) {
 			m.type = 0x10;
-			m.state = *(int*) (0x7f4ca4
+			m.state = *(int*) (FERN_ENTITY_IDS
 			    + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c);
 			m.f0c = *(int*) (meister->home_building.s32 + 1);
 			m.p28 = gm_GameTime;
@@ -138,9 +160,9 @@ int __cdecl ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* wa
 				if (st.x48[i] == 0) {
 					continue;
 				}
-				sprintf(line, (char*) 0x67e918, meister->home_building.s32 + 5,
+				sprintf(line, (char*) FERN_STOCK_FORMAT, meister->home_building.s32 + 5,
 				    st.x68[i], st.x48[i] * 0x41 + 1 + lpObjektePROT);
-				for (tmp = 0x100b0c0; tmp < 0x100d0c0; tmp += 0x40) {
+				for (tmp = FERN_RESOURCE_BASE; tmp < FERN_PRODUCTION_BASE; tmp += 0x40) {
 					if (*(int*) tmp == (int) st.x48[i]) {
 						break;
 					}
@@ -148,10 +170,10 @@ int __cdecl ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* wa
 				if (st.x68[i] == 0) {
 					continue;
 				}
-				sprintf(line, (char*) 0x67e8c0, meister->home_building.s32 + 5,
+				sprintf(line, (char*) FERN_SELL_FORMAT, meister->home_building.s32 + 5,
 				    st.x68[i], st.x48[i] * 0x41 + 1 + lpObjektePROT);
 				tmp = gm_GetSeasonPrice(st.x48[i], gm_ActiveTownIndex);
-				sprintf(line, (char*) 0x67e358, -1, cargo->entity_id.s32,
+				sprintf(line, (char*) FERN_TRADE_FORMAT, -1, cargo->entity_id.s32,
 				    (int) st.x48[i], st.x68[i], gm_ActiveTownIndex, (double) tmp);
 				cm_SendSellObjekt(-1, cargo->entity_id.s32, st.x48[i],
 				    st.x68[i], gm_ActiveTownIndex,
@@ -168,10 +190,10 @@ int __cdecl ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* wa
 		sums[3] = 0;
 		n = 0;
 		i = 0;
-		if (*(int*) 0x100b0c0 != 0) {
-			tmp = gm_GetStorageSlotCapacity((char *) cargo, *(int*) 0x100b0c0);
-			m.ids[3] = *(unsigned short*) 0x100b0c0;
-			m.slots[3] = *(int*) (*(int*) 0x100b0c8 + 1);
+		if (*(int*) FERN_RESOURCE_BASE != 0) {
+			tmp = gm_GetStorageSlotCapacity((char *) cargo, *(int*) FERN_RESOURCE_BASE);
+			m.ids[3] = *(unsigned short*) FERN_RESOURCE_BASE;
+			m.slots[3] = *(int*) (*(int*) (FERN_RESOURCE_BASE + 8) + 1);
 			if (tmp > g_100b0f4) {
 				tmp = g_100b0f4;
 			}
@@ -180,30 +202,30 @@ int __cdecl ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* wa
 			i = 1;
 		}
 		for (; i < ai_ResourceCount; i++) {
-			if (!(*(float*) (0x100b0c0 + i * 0x40 + 0x20) <= 0.0f)) {
+			if (!(*(float*) (FERN_RESOURCE_BASE + i * 0x40 + 0x20) <= 0.0f)) {
 				break;
 			}
-			if (*(int*) (*(int*) (0x100b0c0 + i * 0x40 + 8) + 1) != m.slots[3]) {
+			if (*(int*) (*(int*) (FERN_RESOURCE_BASE + i * 0x40 + 8) + 1) != m.slots[3]) {
 				continue;
 			}
-			if (*(int*) (0x100b0c0 + i * 0x40 + 0x34) == 0) {
+			if (*(int*) (FERN_RESOURCE_BASE + i * 0x40 + 0x34) == 0) {
 				continue;
 			}
-			tmp = gm_GetStorageSlotCapacity((char *) cargo, *(int*) (0x100b0c0 + i * 0x40));
-			if (*(int*) (0x100b0c0 + i * 0x40 + 8) == 0) {
+			tmp = gm_GetStorageSlotCapacity((char *) cargo, *(int*) (FERN_RESOURCE_BASE + i * 0x40));
+			if (*(int*) (FERN_RESOURCE_BASE + i * 0x40 + 8) == 0) {
 				continue;
 			}
-			m.ids[n + 3] = *(unsigned short*) (0x100b0c0 + i * 0x40);
-			m.slots[n + 3] = *(int*) (*(int*) (0x100b0c0 + i * 0x40 + 8) + 1);
-			if (tmp > *(int*) (0x100b0c0 + i * 0x40 + 0x34)) {
-				tmp = *(int*) (0x100b0c0 + i * 0x40 + 0x34);
+			m.ids[n + 3] = *(unsigned short*) (FERN_RESOURCE_BASE + i * 0x40);
+			m.slots[n + 3] = *(int*) (*(int*) (FERN_RESOURCE_BASE + i * 0x40 + 8) + 1);
+			if (tmp > *(int*) (FERN_RESOURCE_BASE + i * 0x40 + 0x34)) {
+				tmp = *(int*) (FERN_RESOURCE_BASE + i * 0x40 + 0x34);
 			}
 			m.f88[n] = tmp;
 			n++;
-			if (*(char*) *(int*) (0x100b0c0 + i * 0x40 + 8) == 'G') {
-				sums[*(int*) (*(int*) (0x100b0c0 + i * 0x40 + 8) + 0x65)]
-				    = ((float) tmp * *(float*) (0x100b0c0 + i * 0x40 + 0x1c)
-				    + sums[*(int*) (*(int*) (0x100b0c0 + i * 0x40 + 8) + 0x65)]);
+			if (*(char*) *(int*) (FERN_RESOURCE_BASE + i * 0x40 + 8) == 'G') {
+				sums[*(int*) (*(int*) (FERN_RESOURCE_BASE + i * 0x40 + 8) + 0x65)]
+				    = ((float) tmp * *(float*) (FERN_RESOURCE_BASE + i * 0x40 + 0x1c)
+				    + sums[*(int*) (*(int*) (FERN_RESOURCE_BASE + i * 0x40 + 8) + 0x65)]);
 			}
 			if (n >= 3) {
 				break;
@@ -211,28 +233,28 @@ int __cdecl ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* wa
 		}
 		{
 			for (currency = 1; currency < 4; currency++) {
-				tmp = gm_QueryEntitySum(*(int*) (0x7f4e18
+				tmp = gm_QueryEntitySum(*(int*) (FERN_ENTITY_STOCK
 				    + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c), currency);
 				if (sums[currency] > tmp) {
 					i = sums[currency] * 9 / 8;
-					cm_SendLogAction((char*) 0x67e8b0);
-					cm_RequestMoveCredits(*(int*) (0x7f4ca4
+					cm_SendLogAction((char*) FERN_TRACE_TAG);
+					cm_RequestMoveCredits(*(int*) (FERN_ENTITY_IDS
 					    + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c),
 					    -1, currency, i);
-					cm_RequestMoveCredits(-1, *(int*) (0x7f4ca4
+					cm_RequestMoveCredits(-1, *(int*) (FERN_ENTITY_IDS
 					    + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c),
 					    gm_ActiveTownIndex, ((double) i * 1.03));
-					cm_SendTraceEnd((char*) 0x67e8b0);
+					cm_SendTraceEnd((char*) FERN_TRACE_TAG);
 				} else if (sums[currency] * 2 < tmp) {
 					i = tmp - sums[currency] * 9 / 8;
-					cm_SendLogAction((char*) 0x67e8b0);
-					cm_RequestMoveCredits(*(int*) (0x7f4ca4
+					cm_SendLogAction((char*) FERN_TRACE_TAG);
+					cm_RequestMoveCredits(*(int*) (FERN_ENTITY_IDS
 					    + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c),
 					    -1, gm_ActiveTownIndex, i);
-					cm_RequestMoveCredits(-1, *(int*) (0x7f4ca4
+					cm_RequestMoveCredits(-1, *(int*) (FERN_ENTITY_IDS
 					    + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c),
 					    currency, ((double) i * 1.03));
-					cm_SendTraceEnd((char*) 0x67e8b0);
+					cm_SendTraceEnd((char*) FERN_TRACE_TAG);
 				}
 			}
 		}
@@ -240,16 +262,16 @@ int __cdecl ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* wa
 		if (k < 3) {
 			n = k;
 			for (; i < ai_ProductionGoodsCount; i++) {
-				if (!(*(float*) (0x100d0c0 + i * 0x58 + 0x34) <= 0.0f)) {
+				if (!(*(float*) (FERN_PRODUCTION_BASE + i * 0x58 + 0x34) <= 0.0f)) {
 					break;
 				}
-				if (*(int*) (*(int*) (0x100d0c0 + i * 0x58 + 0x14) + 1) != m.slots[3]) {
+				if (*(int*) (*(int*) (FERN_PRODUCTION_BASE + i * 0x58 + 0x14) + 1) != m.slots[3]) {
 					continue;
 				}
-				if (*(int*) (0x100d0c0 + i * 0x58 + 0x4c) == 0) {
+				if (*(int*) (FERN_PRODUCTION_BASE + i * 0x58 + 0x4c) == 0) {
 					continue;
 				}
-				tmp = gm_GetStorageSlotCapacity((char *) cargo, *(int*) (0x100d0c0 + i * 0x58));
+				tmp = gm_GetStorageSlotCapacity((char *) cargo, *(int*) (FERN_PRODUCTION_BASE + i * 0x58));
 				k = 0;
 				if (st.x0 <= 0) {
 					continue;
@@ -258,20 +280,20 @@ int __cdecl ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* wa
 					if (st.x48[k] != 0) {
 						continue;
 					}
-					sprintf(line, (char*) 0x67e358, cargo->entity_id.s32,
-					    warehouse->entity_id.s32, *(int*) (0x100d0c0 + i * 0x58),
-					    *(int*) (0x100d0c0 + i * 0x58 + 0x4c) > tmp
-					    ? tmp : *(int*) (0x100d0c0 + i * 0x58 + 0x4c),
+					sprintf(line, (char*) FERN_TRADE_FORMAT, cargo->entity_id.s32,
+					    warehouse->entity_id.s32, *(int*) (FERN_PRODUCTION_BASE + i * 0x58),
+					    *(int*) (FERN_PRODUCTION_BASE + i * 0x58 + 0x4c) > tmp
+					    ? tmp : *(int*) (FERN_PRODUCTION_BASE + i * 0x58 + 0x4c),
 					    gm_ActiveTownIndex, 0);
 					cm_SendSellObjekt(cargo->entity_id.s32, warehouse->entity_id.s32,
-					    *(short*) (0x100d0c0 + i * 0x58),
-					    *(int*) (0x100d0c0 + i * 0x58 + 0x4c) > tmp
-					    ? tmp : *(int*) (0x100d0c0 + i * 0x58 + 0x4c),
+					    *(short*) (FERN_PRODUCTION_BASE + i * 0x58),
+					    *(int*) (FERN_PRODUCTION_BASE + i * 0x58 + 0x4c) > tmp
+					    ? tmp : *(int*) (FERN_PRODUCTION_BASE + i * 0x58 + 0x4c),
 					    gm_ActiveTownIndex, 0);
-					m.ids[n] = *(unsigned short*) (0x100d0c0 + i * 0x58);
-					m.slots[n] = *(int*) (*(int*) (0x100d0c0 + i * 0x58 + 0x14) + 1);
+					m.ids[n] = *(unsigned short*) (FERN_PRODUCTION_BASE + i * 0x58);
+					m.slots[n] = *(int*) (*(int*) (FERN_PRODUCTION_BASE + i * 0x58 + 0x14) + 1);
 					n++;
-					st.x48[k] = *(unsigned short*) (0x100d0c0 + i * 0x58);
+					st.x48[k] = *(unsigned short*) (FERN_PRODUCTION_BASE + i * 0x58);
 				}
 			}
 			if (n >= 3) {
@@ -284,7 +306,7 @@ int __cdecl ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* wa
 			tmp = m.slots[3];
 		}
 		m.type = 0x0b;
-		m.state = *(int*) (0x7f4ca4
+		m.state = *(int*) (FERN_ENTITY_IDS
 		    + *(unsigned short*) (meister->home_building.s32 + 0x27) * 0x21c);
 		m.f0c = *(int*) (meister->home_building.s32 + 1);
 		m.p28 = gm_GameTime;
@@ -295,7 +317,7 @@ int __cdecl ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* wa
 		m.f58 = *(int*) (ent + 2);
 		m.f5c = tmp;
 		m.f60 = meister->entity_id.s32;
-		if (*(int*) 0x100b0a4 == 0) {
+		if (*(int*) FERN_DISPATCH_FLAG == 0) {
 			cm_SendCopyEntityData(&m);
 			ai_DispatchedTradeCount++;
 		}

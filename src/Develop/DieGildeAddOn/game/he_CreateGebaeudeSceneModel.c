@@ -25,6 +25,9 @@ char* __cdecl d3_LoadObjectFile(char* name, int a, int b);
 void __cdecl d3_SetNodePosition(char*, struct vec3*);
 void __cdecl d3_SetObjectRotation(char*, float*);
 void __cdecl d3_SetSubtreeVisible(char*, int);
+#if defined(REBREW_GOLD)
+void __cdecl d3_UpdateObjectHierarchyLighting(char*);
+#endif
 void __cdecl d3_UpdateBuildStageMeshes(char*);
 void __cdecl d3_BindEntitySceneObject(char*, unsigned char*, int);
 
@@ -86,6 +89,9 @@ char* __cdecl he_CreateGebaeudeSceneModel(float* rot, struct vec3* pos, unsigned
 		*(float*) (h + 0x54) = pos->z;
 	}
 	d3_SetSubtreeVisible(h, 0);
+#if defined(REBREW_GOLD)
+	d3_UpdateObjectHierarchyLighting(h);
+#endif
 	*(int*) (u + 0xbc) = *(int*) (u + 0xc8) = -1;
 	d3_UpdateBuildStageMeshes(u);
 	d3_BindEntitySceneObject(h, kind, 2);

@@ -15,8 +15,12 @@ float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int 
  * -5 when that side has no identified representative. */
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4b10a0: addresses read from its body (D18) */
 #define ADDR_68A958 0x71c18c
+#define WORKER_VOICE_TABLE 0x78c560
+#define WORKER_VOICE_TABLE_END 0x78c5e0
 #else
 #define ADDR_68A958 0x68a958
+#define WORKER_VOICE_TABLE 0x7e4260
+#define WORKER_VOICE_TABLE_END 0x7e42e0
 #endif
 /* ADDRESS: GOLDTL 0x004c35f0 */
 /* ADDRESS: GOLDDE 0x004b10a0 */
@@ -41,7 +45,7 @@ void __cdecl d3snd_PlayWorkerOrderVoice(void)
 	if (g_772e6c == 0) {
 		g_772e6c = sb_LoadLocalizedSampleBank(str_ARBEITER_KOMMENTARE_BEFEHL_HANDWERK_sbf, 0);
 	}
-	for (p = (int*) 0x7e4260; (int) p < 0x7e42e0; p++) {
+	for (p = (int*) WORKER_VOICE_TABLE; (int) p < WORKER_VOICE_TABLE_END; p++) {
 		if (*p == 0) {
 			continue;
 		}

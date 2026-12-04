@@ -83,6 +83,9 @@ void __cdecl ai_MeisterTrade(Bld*, int);
 #if defined(REBREW_GOLD)
 #define ENTITY_SCAN_BEGIN 0x770b82
 #define ENTITY_SCAN_END 0x7d5f82
+#elif defined(REBREW_GOLDDE)
+#define ENTITY_SCAN_BEGIN 0x79cd42
+#define ENTITY_SCAN_END 0x802142
 #else
 #define ENTITY_SCAN_BEGIN 0x7f4ca2
 #define ENTITY_SCAN_END 0x85a0a2

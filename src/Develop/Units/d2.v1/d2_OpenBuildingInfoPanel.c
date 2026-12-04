@@ -28,7 +28,13 @@ extern int d2_CurrentWindowId;
 #include "Develop/client_types.h"
 
 
+#ifdef REBREW_GOLD
+int __cdecl d2_LoadForm(short a, int b, char* s);
+#define FORM_BASE_X g_00fb9072
+#else
 int __cdecl d2_LoadForm(int a, int b, char* s);
+#define FORM_BASE_X g_1040494
+#endif
 void __cdecl d2_SetForm(int h, int mode);
 int __cdecl d2_CreateWindowTextButton(int x, int y, int z);
 int __cdecl gm_GetEntityMood(unsigned char* s);
@@ -39,9 +45,9 @@ int __cdecl d2_AddWindowValueGauge(int a, int b, int c, int d, int e, int f, int
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_WIN {
-	char pad00[0x0c];
-	int width;
-	char pad10[0x3cc - 0x10];
+	char pad00[0x08];
+	short width;
+	char pad0a[0x3c4 - 0x0a];
 } D2_WIN;
 #endif
 
@@ -58,7 +64,7 @@ void __cdecl d2_OpenBuildingInfoPanel(void)
 		if (((unsigned char*)d2_VisitedBuilding) != 0) {
 			return;
 		}
-		g_6a25b8 = d2_LoadForm(g_1040494 - 0x68, 0x106, g_6a2fac);
+		g_6a25b8 = d2_LoadForm(FORM_BASE_X - 0x68, 0x106, g_6a2fac);
 		d2_SetForm(g_6a25b8, 0);
 		g_6a25dc = d2_CreateWindowTextButton(0, 0x8c, g_14ad0c8);
 		g_6a25e0 = d2_CreateWindowTextButton(0, 0xa6, g_14ad0dc);
@@ -68,7 +74,7 @@ void __cdecl d2_OpenBuildingInfoPanel(void)
 		return;
 	}
 	pct = gm_GetEntityMood(d2_InteriorBuilding);
-	g_6a25b8 = d2_LoadForm(g_1040494 - 0x68, 0x106, g_6a2f40);
+	g_6a25b8 = d2_LoadForm(FORM_BASE_X - 0x68, 0x106, g_6a2f40);
 	d2_SetForm(g_6a25b8, 0);
 	d2_SetForm(g_6a25b8, 1);
 	io_FormatEntityNameMarkup(*(unsigned short*) (d2_InteriorBuilding + 0x27), 2, 1, name);

@@ -124,25 +124,25 @@ void __cdecl d2_RunAlchemistryWorkshopDialog(char* e)
 		return;
 	}
 	d2_SetForm(ids[0], 2);
-	d2_AddElementToWindow(((Screen*) d2_CurrentWindow)->xc / 2 - 0x18, 0x1e, 0x6c7, ids[1]);
-	d2_AddElementToWindow(((Screen*) d2_CurrentWindow)->xc / 2 - 0x16, 0x20, *(int*) (data + 0x18c), ids[1]);
-	ids[2] = d2_AddWindowValueGauge((((Screen*) d2_CurrentWindow)->xc - 0x32) / 2, 0x55, 0x32, 0, 0x64, 0x75, 0x42, d2_CurrentWindowId);
+	d2_AddElementToWindow(((D2_WIN*) d2_CurrentWindow)->width / 2 - 0x18, 0x1e, 0x6c7, ids[1]);
+	d2_AddElementToWindow(((D2_WIN*) d2_CurrentWindow)->width / 2 - 0x16, 0x20, *(int*) (data + 0x18c), ids[1]);
+	ids[2] = d2_AddWindowValueGauge((((D2_WIN*) d2_CurrentWindow)->width - 0x32) / 2, 0x55, 0x32, 0, 0x64, 0x75, 0x42, d2_CurrentWindowId);
 	d2_SetElementValue(ids[2], 0, 0x64, (int) (*(float*) (src + 1) * 100.0f));
 	io_FormatTextBuffer(buf, g_68b3f8, data + 0x30, data + 0x40);
 	item = d2_ShowTxt(0, 0, buf, ids[1]);
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[item].width) = ((D2_WIN*)d2_Windows)[ids[1]].width;
-	(*&((D2_CONTROL_TL*)d2_Controls)[item].value_06c) = 1;
+	((D2_CONTROL_TL*)d2_Controls)[item].width = ((D2_WIN*)d2_Windows)[ids[1]].width;
+	((D2_CONTROL_TL*)d2_Controls)[item].value_06c = 1;
 	d2_SetElementFont(item, 0x53);
 	io_FormatTextBuffer(buf, (char*) 0x403f, *(unsigned short*) (data + 0xa));
 	item = d2_ShowTxt(0x12c, 0x64, buf, ids[1]);
 	d2_SetElementFont(item, 0x53);
-	(*&((D2_CONTROL_TL*)d2_Controls)[item].value_06c) = 1;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[item].width) = 0xc8;
+	((D2_CONTROL_TL*)d2_Controls)[item].value_06c = 1;
+	((D2_CONTROL_TL*)d2_Controls)[item].width = 0xc8;
 	io_FormatTextBuffer(buf, (char*) 0x4040, ahm_CalcWorkshopOutputScore(e));
 	item = d2_ShowTxt(0x12c, 0x82, buf, ids[1]);
 	d2_SetElementFont(item, 0x53);
-	(*&((D2_CONTROL_TL*)d2_Controls)[item].value_06c) = 1;
-	(*(int*)&((D2_CONTROL_TL*)d2_Controls)[item].width) = 0xc8;
+	((D2_CONTROL_TL*)d2_Controls)[item].value_06c = 1;
+	((D2_CONTROL_TL*)d2_Controls)[item].width = 0xc8;
 	io_FormatTextBuffer(buf, "%s", g_14b58e8);
 	ids[4] = d2_AddWindowTextButton(0x14a, 0xbe, 0xc5, g_14b5f04, ids[1]);
 	d2_SetElementWidth(ids[4], ((D2_WIN*)d2_Windows)[ids[1]].width / 3 - 0x14);
@@ -174,7 +174,7 @@ void __cdecl d2_RunAlchemistryWorkshopDialog(char* e)
 		d2_SetForm(ids[0], 4);
 		io_AppendText(str_dollar_C);
 		if (sel != 0) {
-			ids[9] = d2_AddWindowValueGauge((((Screen*) d2_CurrentWindow)->xc - 0x12c) / 2, 0x12, 0x12c, 0, 0x64, 0x75, 0x42, d2_CurrentWindowId);
+			ids[9] = d2_AddWindowValueGauge((((D2_WIN*) d2_CurrentWindow)->width - 0x12c) / 2, 0x12, 0x12c, 0, 0x64, 0x75, 0x42, d2_CurrentWindowId);
 			if (sel == 1) {
 				io_FormatTextBuffer(text, (char*) 0x404b);
 			} else if (sel == 2) {
@@ -183,8 +183,8 @@ void __cdecl d2_RunAlchemistryWorkshopDialog(char* e)
 				io_FormatTextBuffer(text, (char*) 0x404d, owner + 0x4172);
 			}
 			item = d2_ShowTxt(0, 0, text, d2_CurrentWindowId);
-			((D2_CONTROL_TL*) (d2_Controls + item * sizeof(D2_CONTROL_TL)))->width = ((Screen*) d2_CurrentWindow)->xc;
-			((D2_CONTROL_TL*) (d2_Controls + item * sizeof(D2_CONTROL_TL)))->value_06c = 1;
+			((D2_CONTROL_TL*) d2_Controls)[item].width = ((D2_WIN*) d2_CurrentWindow)->width;
+			((D2_CONTROL_TL*) d2_Controls)[item].value_06c = 1;
 			d2_SetElementFont(item, 0x54);
 			d2_SetElementValue(ids[9], 0, 0x64, (int) (frac * 100.0f));
 		}
@@ -198,25 +198,32 @@ void __cdecl d2_RunAlchemistryWorkshopDialog(char* e)
 			}
 			d2_SetForm(ids[0], 2);
 			io_AppendText(str_dollar_C);
-			d2_AddElementToWindow(((Screen*) d2_CurrentWindow)->xc / 2 - 0x18, 0x1e, 0x6c7, ids[1]);
-			d2_AddElementToWindow(((Screen*) d2_CurrentWindow)->xc / 2 - 0x16, 0x20, *(int*) (data + 0x18c), ids[1]);
-			ids[2] = d2_AddWindowValueGauge((((Screen*) d2_CurrentWindow)->xc - 0x32) / 2, 0x55, 0x32, 0, 0x64, 0x75, 0x42, d2_CurrentWindowId);
+			d2_AddElementToWindow(((D2_WIN*) d2_CurrentWindow)->width / 2 - 0x18, 0x1e, 0x6c7, ids[1]);
+			d2_AddElementToWindow(((D2_WIN*) d2_CurrentWindow)->width / 2 - 0x16, 0x20, *(int*) (data + 0x18c), ids[1]);
+			ids[2] = d2_AddWindowValueGauge((((D2_WIN*) d2_CurrentWindow)->width - 0x32) / 2, 0x55, 0x32, 0, 0x64, 0x75, 0x42, d2_CurrentWindowId);
 			d2_SetElementValue(ids[2], 0, 0x64, (int) (*(float*) (src + 1) * 100.0f));
 			io_FormatTextBuffer(buf, g_68b3f8, data + 0x30, data + 0x40);
+#if defined(REBREW_GOLD)
+			item = d2_ShowTxt(0, 0, buf, ids[1]);
+			((D2_CONTROL_TL*)d2_Controls)[item].width = ((D2_WIN*)d2_Windows)[ids[1]].width;
+			((D2_CONTROL_TL*)d2_Controls)[item].value_06c = 1;
+			d2_SetElementFont(item, 0x53);
+#else
 			ids[9] = d2_ShowTxt(0, 0, buf, ids[1]);
-			(*(int*)&((D2_CONTROL_TL*)d2_Controls)[ids[9]].width) = ((D2_WIN*)d2_Windows)[ids[1]].width;
-			(*&((D2_CONTROL_TL*)d2_Controls)[ids[9]].value_06c) = 1;
+			((D2_CONTROL_TL*)d2_Controls)[ids[9]].width = ((D2_WIN*)d2_Windows)[ids[1]].width;
+			((D2_CONTROL_TL*)d2_Controls)[ids[9]].value_06c = 1;
 			d2_SetElementFont(ids[9], 0x53);
+#endif
 			io_FormatTextBuffer(buf, (char*) 0x403f, *(unsigned short*) (data + 0xa));
 			item = d2_ShowTxt(0x12c, 0x64, buf, ids[1]);
 			d2_SetElementFont(item, 0x53);
-			(*&((D2_CONTROL_TL*)d2_Controls)[item].value_06c) = 1;
-			(*(int*)&((D2_CONTROL_TL*)d2_Controls)[item].width) = 0xc8;
+			((D2_CONTROL_TL*)d2_Controls)[item].value_06c = 1;
+			((D2_CONTROL_TL*)d2_Controls)[item].width = 0xc8;
 			io_FormatTextBuffer(buf, (char*) 0x4040, ahm_CalcWorkshopOutputScore(e));
 			item = d2_ShowTxt(0x12c, 0x82, buf, ids[1]);
 			d2_SetElementFont(item, 0x53);
-			(*&((D2_CONTROL_TL*)d2_Controls)[item].value_06c) = 1;
-			(*(int*)&((D2_CONTROL_TL*)d2_Controls)[item].width) = 0xc8;
+			((D2_CONTROL_TL*)d2_Controls)[item].value_06c = 1;
+			((D2_CONTROL_TL*)d2_Controls)[item].width = 0xc8;
 			io_FormatTextBuffer(buf, "%s", g_14b58e8);
 			ids[4] = d2_AddWindowTextButton(0x14a, 0xbe, 0xc5, g_14b5f04, ids[1]);
 			d2_SetElementWidth(ids[4], ((D2_WIN*)d2_Windows)[ids[1]].width / 3 - 0x14);

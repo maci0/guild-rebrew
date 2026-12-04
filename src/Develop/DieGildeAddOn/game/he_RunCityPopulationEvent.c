@@ -1,6 +1,15 @@
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#if defined(REBREW_GOLDDE)
+#define CITY_EVENT_SLOT_008 0x79cd48
+#define CITY_EVENT_SLOT_16C 0x79ceac
+#define CITY_EVENT_SLOT_170 0x79ceb0
+#else
+#define CITY_EVENT_SLOT_008 0x7f4ca8
+#define CITY_EVENT_SLOT_16C 0x7f4e0c
+#define CITY_EVENT_SLOT_170 0x7f4e10
+#endif
 extern int lpGebaeudeINST;
 extern int lpGebaeudePROT;
 extern unsigned char gm_ActiveTownIndex;
@@ -182,9 +191,9 @@ anim7:
 			do {
 				key = v * 0x21c;
 				if (*(unsigned short*) (key + gm_EntitySlotTable) != 0xffff &&
-				    *(char*) (key + 0x7f4ca8) != 0 &&
+				    *(char*) (key + CITY_EVENT_SLOT_008) != 0 &&
 				    *(key + (char*) gm_SlotTableKindView) == 0 &&
-				    *(int*) (key + 0x7f4e0c) == 0) {
+				    *(int*) (key + CITY_EVENT_SLOT_16C) == 0) {
 					gm_ApplyEntityHealthDelta(v, -2000);
 					*(int*) (p + 0xac) += 1;
 					break;
@@ -209,11 +218,11 @@ anim7:
 		do {
 			key = v * 0x21c;
 			if (*(unsigned short*) (key + gm_EntitySlotTable) != 0xffff &&
-			    *(char*) (key + 0x7f4ca8) != 0 &&
+			    *(char*) (key + CITY_EVENT_SLOT_008) != 0 &&
 			    ((*(key + (char*) gm_SlotTableKindView) == 0 &&
-			      *(int*) (key + 0x7f4e10) == 0) ||
+			      *(int*) (key + CITY_EVENT_SLOT_170) == 0) ||
 			     (*(key + (char*) gm_SlotTableKindView) == 1 &&
-			      *(int*) (key + 0x7f4e10) == 0))) {
+			      *(int*) (key + CITY_EVENT_SLOT_170) == 0))) {
 				found = 0;
 				i = 0x100;
 				idx = (unsigned short) gm_RandomMod(0x100);

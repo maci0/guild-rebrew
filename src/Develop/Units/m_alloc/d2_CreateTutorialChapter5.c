@@ -42,6 +42,12 @@ void __cdecl d2_GrantTutorialLumber(void);
 void __cdecl d2_FocusTutorialBuilding0x02(void);
 void __cdecl d2_SendTutorialTownMsgA0(void);
 
+#if defined(REBREW_GOLD)
+#define TUTORIAL_SCREEN_WIDTH (*(unsigned short*) 0xfb9072)
+#else
+#define TUTORIAL_SCREEN_WIDTH g_1040494
+#endif
+
 /* ADDRESS: GOLDDE 0x005694d0 */
 int* __cdecl d2_CreateTutorialChapter5(void)
 {
@@ -247,7 +253,7 @@ int* __cdecl d2_CreateTutorialChapter5(void)
 	if (p[0x19] == 0) {
 		goto fail;
 	}
-	if (g_1040494 == 800) {
+	if (TUTORIAL_SCREEN_WIDTH == 800) {
 		((float*) p[0x19])[0] = 140.0f;
 		((float*) p[0x19])[1] = 170.0f;
 		((float*) p[0x19])[2] = 250.0f;
@@ -256,7 +262,7 @@ int* __cdecl d2_CreateTutorialChapter5(void)
 		((float*) p[0x19])[5] = 290.0f;
 		((float*) p[0x19])[6] = 600.0f;
 		((float*) p[0x19])[7] = 305.0f;
-	} else if (g_1040494 == 1024) {
+	} else if (TUTORIAL_SCREEN_WIDTH == 1024) {
 		((float*) p[0x19])[0] = 250.0f;
 		((float*) p[0x19])[1] = 255.0f;
 		((float*) p[0x19])[2] = 400.0f;
@@ -278,7 +284,7 @@ int* __cdecl d2_CreateTutorialChapter5(void)
 	((float*) p[0x19])[8] = 35.0f;
 	((float*) p[0x19])[9] = 177.0f;
 	((float*) p[0x19])[10] = 106.0f;
-	if (g_1040494 == 800) {
+	if (TUTORIAL_SCREEN_WIDTH == 800) {
 		((float*) p[0x19])[11] = 700.0f;
 		((float*) p[0x19])[12] = 310.0f;
 		((float*) p[0x19])[13] = 700.0f;
@@ -287,7 +293,7 @@ int* __cdecl d2_CreateTutorialChapter5(void)
 		((float*) p[0x19])[16] = 310.0f;
 		((float*) p[0x19])[17] = 700.0f;
 		((float*) p[0x19])[18] = 310.0f;
-	} else if (g_1040494 == 1024) {
+	} else if (TUTORIAL_SCREEN_WIDTH == 1024) {
 		((float*) p[0x19])[11] = 924.0f;
 		((float*) p[0x19])[12] = 310.0f;
 		((float*) p[0x19])[13] = 924.0f;

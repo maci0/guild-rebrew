@@ -35,6 +35,12 @@ unsigned int __cdecl ch_BuildWalkPathBuffer(int self)
 #define WALK_PATH_CELLS 0x14686e0
 #define WALK_PATH_ALLOC_TAG 0x5f1a60
 #define d3sm_3D2SuperMap d3_SampleHeightmap
+#elif defined(REBREW_GOLDDE)
+#define WALK_PATH_COUNT 0x1475b20
+#define WALK_PATH_CAPACITY 0x1475b24
+#define WALK_PATH_CELLS_PTR 0x1475b28
+#define WALK_PATH_CELLS 0x1474b20
+#define WALK_PATH_ALLOC_TAG ADDR_675AD8
 #else
 #define WALK_PATH_COUNT 0x14d0c20
 #define WALK_PATH_CAPACITY 0x14d0c24

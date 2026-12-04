@@ -92,9 +92,9 @@ void __cdecl d3_UpdateScene(unsigned int flags, char force, unsigned int mode, c
 				entry++;
 			} while ((int) entry < (int) SCENE_CONTEXT_END);
 		}
+		scale = tb_TimerDelay;
 		elapsed = now - *(unsigned int*) SCENE_LAST_FRAME_TICK;
 		frames = ++*(unsigned int*) SCENE_FRAME_COUNT;
-		scale = tb_TimerDelay;
 		if (elapsed > 60 && elapsed > 0) {
 			*(unsigned int*) SCENE_FRAME_COUNT = 0;
 			*(unsigned int*) SCENE_LAST_FRAME_TICK = now;

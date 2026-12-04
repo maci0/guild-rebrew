@@ -22,6 +22,8 @@ void __cdecl cm_SendCopyEntityData(char*);
    entity id list, +0x58 count/length, +0x5a..+0x6c per-type fields. */
 #if defined(REBREW_GOLD)
 #define WORKER_SCAN_BEGIN 0x770ce5
+#elif defined(REBREW_GOLDDE)
+#define WORKER_SCAN_BEGIN 0x79cea5
 #else
 #define WORKER_SCAN_BEGIN 0x7f4e05
 #endif

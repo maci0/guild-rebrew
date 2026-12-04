@@ -1,4 +1,11 @@
 typedef struct { float f00, f04, f08; } CANNON_ROW_588AA0;
+#if defined(REBREW_GOLD)
+#define CANNON_PARAMETER_TABLE 0x5edfe0
+#elif defined(REBREW_GOLDDE)
+#define CANNON_PARAMETER_TABLE 0x618170
+#else
+#define CANNON_PARAMETER_TABLE 0x665288
+#endif
 typedef struct {
 	float x;
 	float y;
@@ -77,6 +84,9 @@ void __cdecl d2_ResetKanoneHitTable(void);
 /* ADDRESS: GOLDDE 0x0056e760 */
 int __cdecl d2_FireKanone(Emitter* emitter, char* building)
 {
+#if defined(REBREW_GOLD)
+	CANNON_ROW_588AA0* row;
+#endif
 	Particle p0;
 	Particle p1;
 	Particle p2;
@@ -118,11 +128,17 @@ int __cdecl d2_FireKanone(Emitter* emitter, char* building)
 	}
 	gm_CalcArtillerySpread(building, &spread, &scale);
 	k = gm_GetCannonPowerScale(building);
-	b = ((CANNON_ROW_588AA0*)0x665288)[slot0].f08;
-	speed = (k * ((CANNON_ROW_588AA0*)0x665288)[slot0].f04
-			- ((CANNON_ROW_588AA0*)0x665288)[slot0].f00)
+#if defined(REBREW_GOLD)
+	row = (CANNON_ROW_588AA0*) CANNON_PARAMETER_TABLE + slot0;
+	b = row->f08;
+	speed = (k * row->f04 - row->f00) * ((float) slot1 * 0.01f) + row->f00;
+#else
+	b = ((CANNON_ROW_588AA0*)CANNON_PARAMETER_TABLE)[slot0].f08;
+	speed = (k * ((CANNON_ROW_588AA0*)CANNON_PARAMETER_TABLE)[slot0].f04
+			- ((CANNON_ROW_588AA0*)CANNON_PARAMETER_TABLE)[slot0].f00)
 		* ((float) slot1 * 0.01f)
-		+ ((CANNON_ROW_588AA0*)0x665288)[slot0].f00;
+		+ ((CANNON_ROW_588AA0*)CANNON_PARAMETER_TABLE)[slot0].f00;
+#endif
 	d2_ResetKanoneHitTable();
 	dir1 = emitter->dir1; dir2 = emitter->dir2; dir3 = emitter->dir3;
 	if (emitter->mode == 0) {

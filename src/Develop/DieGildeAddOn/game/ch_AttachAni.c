@@ -16,8 +16,6 @@ int __cdecl d3_GetSceneContextIndex(char*);
 #endif
 
 
-#pragma intrinsic(memcmp, memcpy, memset, strcmp, strcpy, strlen, abs, labs, fabs)
-#pragma auto_inline(off)
 /* ADDRESS: GOLDTL 0x00404dc0 */
 /* ADDRESS: GOLDDE 0x004041d0 */
 char* __cdecl ch_AttachAni(char* obj, char* name, unsigned char force)
@@ -34,10 +32,11 @@ char* __cdecl ch_AttachAni(char* obj, char* name, unsigned char force)
     vfs_ToSlashes(ani);
     if (*name) {
         memset(&opt, 0, sizeof(opt));
+        *(int*) &opt = 0;
+        opt.layer = (unsigned char)((force & 1) << 3);
         opt.mode = 0;
-        opt.blend = 0;
         opt.queue = 1;
-        opt.layer = 0x10 | (force & 1) << 3;
+        opt.layer |= 0x10;
         opt.loop = 1;
         opt.reverse = 1;
         if (!d3_FindAnimByName(ani)) {
@@ -68,4 +67,3 @@ char* __cdecl ch_AttachAni(char* obj, char* name, unsigned char force)
     obj[0x85] = -1;
     return anim;
 }
-#pragma auto_inline(on)

@@ -42,7 +42,6 @@ void __cdecl d2_DestroyForm(int);
 
 /* Gold hover/window accesses and state views verified at 0x005d4400. */
 #if defined(REBREW_GOLD)
-#define d2_HoveredWindow (*(int*) 0xf8aad0)
 #define NETWORK_MENU_HOVER_PARENT ((char*) g_00f8f080[((GuiWin*) 0xf8f120)[d2_HoveredWindow].id].parent)
 #define NETWORK_MENU_WINDOW(slot) ((char*) &((GuiWin*) 0xf8f120)[slot])
 #define g_14ce8d8 (*(int*) 0x1467398)
