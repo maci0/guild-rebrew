@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern int g_7e4318;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char gm_EntityIdField[];
@@ -146,7 +147,7 @@ void __cdecl he_RedirectStreifeSelection(void)
 		row[0x1c] = 0;
 	}
 	if (hit != 0) {
-		cm_SendSetHE(*(int*) (hit + 0x70), hit);
+		cm_SendSetHE(((HE_ACTION_RECORD*) hit)->f_70, hit);
 	}
 	if (msg.kind != 0) {
 		cm_SendCopyEntityData(&msg);

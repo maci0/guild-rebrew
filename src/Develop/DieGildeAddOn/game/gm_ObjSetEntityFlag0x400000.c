@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -20,7 +21,7 @@ extern __int64 gm_TargetPersonTypeMask;
 
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 char* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 char* __cdecl gm_LookupSpecialObjectRecord(int, int*);
 void __cdecl d2_ShowUseObjDialog(char*);
@@ -53,10 +54,10 @@ int __cdecl gm_ObjSetEntityFlag0x400000(char* e, char* action)
 	if (r == 0) {
 		return 0;
 	}
-	cm_RequestChangeBits(*(int*) (r + 4), 0x1cc, 4, 0x400000, 0);
+	cm_RequestChangeBits(((ENTITY_SLOT*) r)->entity_id.s32, 0x1cc, 4, 0x400000, 0);
 	if (e[2] == 6) {
 		p = gm_LookupSpecialObjectRecord(**(unsigned short**) action, &out);
-		io_FormatTextBuffer(buf, *(unsigned short*) (p + 0x18) + 1, *(unsigned short*) r);
+		io_FormatTextBuffer(buf, *(unsigned short*) (p + 0x18) + 1, ((ENTITY_SLOT*) r)->entity_index.u16);
 		io_FormatTextBuffer(line, 0xfe8, buf);
 		d2_ShowUseObjDialog(line);
 	}

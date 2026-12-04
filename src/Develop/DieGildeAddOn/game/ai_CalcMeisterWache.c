@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern int ai_MeisterDebugState;
 extern int g_100dc24;
 extern int gm_DifficultyLevel;
@@ -48,6 +49,7 @@ void __cdecl ai_CalcMeisterWache(Master47de* master)
 {
 	ENTITY_SLOT* meister;
 	char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	char buf[0x400];
 	BUILDING_RECORD* bld;
 	char *p;
@@ -212,12 +214,12 @@ city:
 	msg[4] = 0x43;
 	bld = (BUILDING_RECORD*) meister->home_building.p;
 	i = bld->slot_index.u16;
-	*(int *) (msg + 8) = *(int *) (i * 0x21c + (ENTITY_TABLE_BASE + 4));
-	*(int *) (msg + 0xc) = bld->entity_id.s32;
-	*(int *) (msg + 0x28) = gm_GameTime.a;
-	*(int *) (msg + 0x2c) = gm_GameTime.b;
-	*(int *) (msg + 0x30) = gm_GameTime.c;
-	*(unsigned short *) (msg + 0x34) = gm_GameTime.d;
+	msg_record->f_8.s32 = *(int *) (i * 0x21c + (ENTITY_TABLE_BASE + 4));
+	msg_record->f_c = bld->entity_id.s32;
+	msg_record->f_28 = gm_GameTime.a;
+	msg_record->f_2c.s32 = gm_GameTime.b;
+	msg_record->f_30 = gm_GameTime.c;
+	msg_record->f_34.u16 = gm_GameTime.d;
 	msg[0x36] = 2;
 	*(int *) (msg + 0x58) = *(int *) (res + 1);
 	*(int *) (msg + 0x5c) = bld->entity_id.s32;
@@ -307,12 +309,12 @@ check:
 		msg[4] = 0x64;
 		bld = (BUILDING_RECORD*) meister->home_building.p;
 		i = bld->slot_index.u16;
-		*(int *) (msg + 8) = *(int *) (i * 0x21c + (ENTITY_TABLE_BASE + 4));
-		*(int *) (msg + 0xc) = bld->entity_id.s32;
-		*(int *) (msg + 0x28) = gm_GameTime.a;
-		*(int *) (msg + 0x2c) = gm_GameTime.b;
-		*(int *) (msg + 0x30) = gm_GameTime.c;
-		*(unsigned short *) (msg + 0x34) = gm_GameTime.d;
+		msg_record->f_8.s32 = *(int *) (i * 0x21c + (ENTITY_TABLE_BASE + 4));
+		msg_record->f_c = bld->entity_id.s32;
+		msg_record->f_28 = gm_GameTime.a;
+		msg_record->f_2c.s32 = gm_GameTime.b;
+		msg_record->f_30 = gm_GameTime.c;
+		msg_record->f_34.u16 = gm_GameTime.d;
 		msg[0x36] = 1;
 		*(int *) (msg + 0x5c) = *(int *) (res + 1);
 		*(int *) (msg + 0x60) = bld->entity_id.s32;
@@ -355,12 +357,12 @@ umland:
 	msg[4] = 0x65;
 	bld = (BUILDING_RECORD*) meister->home_building.p;
 	i = bld->slot_index.u16;
-	*(int *) (msg + 8) = *(int *) (i * 0x21c + (ENTITY_TABLE_BASE + 4));
-	*(int *) (msg + 0xc) = bld->entity_id.s32;
-	*(int *) (msg + 0x28) = gm_GameTime.a;
-	*(int *) (msg + 0x2c) = gm_GameTime.b;
-	*(int *) (msg + 0x30) = gm_GameTime.c;
-	*(unsigned short *) (msg + 0x34) = gm_GameTime.d;
+	msg_record->f_8.s32 = *(int *) (i * 0x21c + (ENTITY_TABLE_BASE + 4));
+	msg_record->f_c = bld->entity_id.s32;
+	msg_record->f_28 = gm_GameTime.a;
+	msg_record->f_2c.s32 = gm_GameTime.b;
+	msg_record->f_30 = gm_GameTime.c;
+	msg_record->f_34.u16 = gm_GameTime.d;
 	msg[0x36] = 2;
 	action = gm_RandomMod(8);
 	strcpy(msg + 0x58, g_AmbushLocationNames[action & 0xffff]);
@@ -398,7 +400,7 @@ failed:
 	for (; n < 6; n++) {
 		*(int *) (msg + 0x38 + n * 4) = -1;
 	}
-	if (*(int *) (msg + 0x38) != -1 && j > 1) {
+	if (msg_record->f_38 != -1 && j > 1) {
 		cm_SendCopyEntityData(msg);
 	}
 }

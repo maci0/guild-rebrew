@@ -6,6 +6,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 typedef struct Ent {
 	int id;
 	int handle;
@@ -47,6 +48,7 @@ void __cdecl he_MessageBoxQuickjump(int a, int b, char* text, int c, int d, int 
 void __cdecl gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, int chance)
 {
 	char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	char buf[0x400];
 	BUILDING_RECORD* h;
 	HE_ACTION_RECORD* it;
@@ -84,12 +86,12 @@ void __cdecl gm_TryAutoUpgradeBuildingSlots(char* building, ENTITY_SLOT* owner, 
 	}
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x12;
-	*(int*) (msg + 8) = ((Ent*)gm_EntitySlotTable)[h->slot_index.u16].handle;
-	*(int*) (msg + 0xc) = h->entity_id.s32;
-	*(int*) (msg + 0x28) = (*(int*)&gm_GameTime);
-	*(int*) (msg + 0x2c) = (*(int*)&gm_GameTimeHour);
-	*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
-	*(short*) (msg + 0x34) = gm_GameTimeTailWord;
+	msg_record->f_8.s32 = ((Ent*)gm_EntitySlotTable)[h->slot_index.u16].handle;
+	msg_record->f_c = h->entity_id.s32;
+	msg_record->f_28 = (*(int*)&gm_GameTime);
+	msg_record->f_2c.s32 = (*(int*)&gm_GameTimeHour);
+	msg_record->f_30 = gm_GameTimeSliceDword;
+	msg_record->f_34.s16 = gm_GameTimeTailWord;
 	msg[0x36] = 1;
 	*(int*) (msg + 0x64) = 1;
 	*(int*) (msg + 0x58) = *(int*) (building + 2);

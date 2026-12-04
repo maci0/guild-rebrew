@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char g_7f4c00[];
 extern char* lpObjektePROT;
 extern char gm_EntitySlotTable[];
@@ -24,7 +25,7 @@ void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, ch
  * and updates the message-table entry it belongs to. */
 /* ADDRESS: GOLDTL 0x00572a50 */
 /* ADDRESS: GOLDDE 0x005589e0 */
-void __cdecl he_RunResourceSuchen(char* obj)
+void __cdecl he_RunResourceSuchen(HE_ACTION_RECORD* obj)
 {
 	BUILDING_RECORD* ref1;
 	OBJECT_INSTANCE* ref2;
@@ -38,21 +39,21 @@ void __cdecl he_RunResourceSuchen(char* obj)
 	int n;
 	int total;
 
-	switch (*(int*) (obj + 0x70)) {
+	switch (obj->f_70) {
 	case 0:
-		*(int*) (obj + 0x70) = *(int*) (obj + 0x70) + 1;
+		obj->f_70 = obj->f_70 + 1;
 		return;
 	case 1:
-		if (*(int*) (obj + 0x14) != 0 || *(int*) (obj + 0x18) != 0) {
-			if (gm_CompareGameTime(obj + 0x52, (int) &g_7f4c00) >= 0) {
+		if (obj->f_14 != 0 || obj->f_18 != 0) {
+			if (gm_CompareGameTime(((char *) obj) + 0x52, (int) &g_7f4c00) >= 0) {
 				return;
 			}
-			gm_ResolveEntityById((void**) &ref1, 0, 0, *(int*) (obj + 0xac));
+			gm_ResolveEntityById((void**) &ref1, 0, 0, obj->f_ac.s32);
 			if (ref1 == 0) {
-				*(int*) (obj + 0x70) = -1;
+				obj->f_70 = -1;
 				return;
 			}
-			gm_ResolveEntityById(0, (void**) &ref2, 0, *(int*) (obj + 0xb0));
+			gm_ResolveEntityById(0, (void**) &ref2, 0, obj->f_b0);
 			ent = (OBJECT_INSTANCE*) gm_QueryEntities(ref2->children, 1, 4, 0x17);
 			while (ent != 0) {
 				if (ent->f_e == 1) {
@@ -95,8 +96,8 @@ void __cdecl he_RunResourceSuchen(char* obj)
 				rec = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[ent->type.u16]);
 				total = (gm_RandomMod(((OBJECT_PROTOTYPE *)rec)->value_036 * 0x1e) +
 					((OBJECT_PROTOTYPE *)rec)->value_036 * 0x1e) *
-					(*(int*) (obj + 0x18) + *(int*) (obj + 0x14));
-				cm_SendSellObjekt(*(int*) (obj + 0xb4), -1, ent->type.u16,
+					(obj->f_18 + obj->f_14);
+				cm_SendSellObjekt(obj->f_b4.s32, -1, ent->type.u16,
 					total, gm_ActiveTownIndex, 0);
 				io_FormatTextBuffer(msg, 0x1bb8, ent->type.u16 * 2 + 0x9a8,
 					(int) ref1, total);
@@ -111,7 +112,7 @@ void __cdecl he_RunResourceSuchen(char* obj)
 					he_AssignActionSlot((int) ref1, 0, *p, 0);
 				}
 			}
-			he_FreeAction(obj);
+			he_FreeAction((char *) obj);
 			return;
 		}
 		break;
@@ -127,5 +128,5 @@ void __cdecl he_RunResourceSuchen(char* obj)
 	default:
 		return;
 	}
-	he_FreeAction(obj);
+	he_FreeAction((char *) obj);
 }

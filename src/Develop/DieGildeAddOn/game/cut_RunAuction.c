@@ -6,6 +6,8 @@
  * count), bidder ids at +0x34, +0x7c and +0x80 the auctioneer data. */
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
 extern int cut_SkipMode;
 extern char* gm_CityEntity;
@@ -15,7 +17,7 @@ extern unsigned short gm_LocalPlayerSlot;
 extern char str_fmt_s[];
 extern float flt_0_1;
 
-void* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
 int __cdecl sprintf(char* buf, char* fmt, ...);
 int __cdecl cut_RandMod(int a);
 void __cdecl msx_StartMusicIfAllowed(int a);
@@ -308,7 +310,7 @@ void __cdecl cut_RunAuction(int* arg)
 				    *(int*) ((char*) bidders[besti] + 4), 0,
 				    (states[besti]
 				    * *(float*) 0x664090));
-				cm_RequestTransferCurrencyNoKill(*(int*) (found + 4),
+				cm_RequestTransferCurrencyNoKill(((ENTITY_SLOT*) found)->entity_id.s32,
 				    *(int*) ((char*) bidders[besti] + 4), 0,
 				    (states[besti]
 				    * flt_0_1));

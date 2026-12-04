@@ -1,4 +1,5 @@
 #include "../../Units/Error/error.h"
+#include "Develop/DieGildeAddOn/game/plant_info.h"
 int __cdecl plt_FindCoveringPlant(char* base, int x, int y);
 #include "plant.h"
 /* Plant records (TANNE, BUCHE, EICHE) and a zero-id terminator, walked by
@@ -242,7 +243,7 @@ set_xy:
 	*(char*) (rec + 8) = (char) x;
 	*(char*) (rec + 9) = (char) y;
 	if (map != 0) {
-		*(char*) (rec + 0xc) = *(char*) (map + 0x42);
+		*(char*) (rec + 0xc) = ((PLANT_INFO_VIEW*) map)->f_42.c;
 	} else {
 		*(char*) (rec + 0xc) = 0;
 	}

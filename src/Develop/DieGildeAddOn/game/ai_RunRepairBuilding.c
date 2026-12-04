@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern unsigned char gm_ActiveTownIndex;
 extern char g_67e330[];
 
@@ -19,8 +20,8 @@ int __cdecl ai_RunRepairBuilding(char* entity, char* repairReq, char* treasuryRe
 
     memset(msg, 0, sizeof(msg));
     msg[4] = 0x1c;
-    *(int*) (msg + 8) = *(int*) (entity + 4);
-    *(int*) (msg + 0xc) = -1;
+    ((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (entity + 4);
+    ((HE_MESSAGE_HEADER*) msg)->f_c = -1;
     msg[0x36] = 1;
     *(int*) (msg + 0x58) = *(int*) (repairReq + 4);
     *(int*) (msg + 0x5c) = *(int*) (repairReq + 0x10);

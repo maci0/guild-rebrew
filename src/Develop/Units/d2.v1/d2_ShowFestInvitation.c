@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/he_message_36.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #if defined(REBREW_GOLD)
 #define FEST_FORM 0x62ce70
 #define FEST_LIST_LABEL 0x62ce64
@@ -374,10 +376,10 @@ label_5c221e:
               else {
                 v8 = 0;
                 v27 = -1;
-                *(unsigned char*) (message + 4) = 0x37;
+                ((HE_MESSAGE_HEADER*) message)->f_4.u8 = 0x37;
                 *(unsigned int*) (message + 0x6c) = 0;
-                *(unsigned char*) (message + 0x36) = 2;
-                *(unsigned int*) (message + 8) = *(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + gm_EntityIdField);
+                ((HE_MESSAGE_HEADER*) message)->f_36.u8 = 2;
+                ((HE_MESSAGE_HEADER*) message)->f_8.u32 = *(unsigned int *)((unsigned int)gm_LocalPlayerSlot * 0x21c + gm_EntityIdField);
                 *(unsigned int*) (message + 0xc) = *(unsigned int *)(a0 + 1);
                 cm_SendCopyEntityData(message);
                 v10 = 0;
@@ -387,16 +389,16 @@ label_5c221e:
                     cm_BeginPacketFieldDelta(a1,*(unsigned int *)(a1 + 2));
                     cm_AppendPacketFieldDelta(4,1,v10 * 4 + 0x1c,(unsigned int *)(v12 + 4));
                     cm_RequestChangeAttribute();
-                    *(unsigned char*) (message + 4) = 0x36;
-                    *(unsigned int*) (message + 8) = *(unsigned int *)(v12 + 4);
-                    *(unsigned int*) (message + 0x68) = 0;
-                    *(unsigned int*) (message + 0xc) = *(unsigned int *)(a0 + 1);
-                    *(int*) (message + 0x5c) = timer.b;
-                    *(int*) (message + 0x60) = timer.c;
-                    *(int*) (message + 0x58) = timer.a;
-                    *(unsigned short*) (message + 0x64) = timer.d;
-                    if ((*(char *)(v12 + 2) == '\x06') || (*(unsigned char*) (message + 0x36) = 1, *(char *)(v12 + 2) == '\a'))
-                      *(unsigned char*) (message + 0x36) = 9;
+                    ((HE_MESSAGE_HEADER*) message)->f_4.u8 = 0x36;
+                    ((HE_MESSAGE_36*) message)->f_8.u32 = *(unsigned int *)(v12 + 4);
+                    ((HE_MESSAGE_36*) message)->f_68.u32 = 0;
+                    ((HE_MESSAGE_36*) message)->f_c.u32 = *(unsigned int *)(a0 + 1);
+                    ((HE_MESSAGE_36*) message)->f_5c = timer.b;
+                    ((HE_MESSAGE_36*) message)->f_60 = timer.c;
+                    ((HE_MESSAGE_36*) message)->f_58 = timer.a;
+                    ((HE_MESSAGE_36*) message)->f_64 = timer.d;
+                    if ((*(char *)(v12 + 2) == '\x06') || (((HE_MESSAGE_36*) message)->f_36 = 1, *(char *)(v12 + 2) == '\a'))
+                      ((HE_MESSAGE_36*) message)->f_36 = 9;
                     cm_SendCopyEntityData(message);
                     v10 += 1;
                   }

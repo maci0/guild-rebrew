@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_CityDisplayNames[];
 extern char g_85a0a4[];
 extern char g_7f4c00[];
@@ -53,7 +54,7 @@ void __cdecl he_RunMeisterpruefungPassed(int action)
 	int v8;
 	int v9;
 
-	if (gm_LocalPlayerSlot != *(unsigned short*) (action + 8))
+	if (gm_LocalPlayerSlot != ((HE_ACTION_RECORD*) action)->house)
 		return;
 	if (!gm_InWorldHud)
 		return;
@@ -66,7 +67,7 @@ void __cdecl he_RunMeisterpruefungPassed(int action)
 			*(unsigned char*) (action + 0xb1) = *(char*) (v + 0x164) - 1;
 		}
 	}
-	switch (*(int*) (action + 0x70)) {
+	switch (((HE_ACTION_RECORD*) action)->f_70) {
 	case 0:
 		d2_CreateActionPopupSlot((char*) action, 0, 0, "Berufe\\Meisterpruefung_BESTANDEN", 0x5ec);
 		if (!*(int*) (action + 0x74)) {
@@ -94,7 +95,7 @@ void __cdecl he_RunMeisterpruefungPassed(int action)
 			} while (p += 0x21c, (int) p < (int) &g_85a0a4);
 			ent->f_1c8.u32 &= 0x7fffffff;
 		}
-		*(int*) (action + 0x70) = *(int*) (action + 0x70) + 1;
+		((HE_ACTION_RECORD*) action)->f_70 = ((HE_ACTION_RECORD*) action)->f_70 + 1;
 		return;
 	case 1:
 		ent = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(unsigned int*) (action + 0xac));
@@ -131,7 +132,7 @@ void __cdecl he_RunMeisterpruefungPassed(int action)
 		d3snd_QueueSound(-6, v7, "GEZEICHNET", -1, 0);
 		d3snd_QueueSound(-8, v9, "_BERUFE_VEREINIGUNG_UNTERSCHRIFT", x > 12 ? x - 13 : x - 1, 0);
 		d3snd_QueueSound(-7, 0, "MausclickLinks_s_01", -1, 0);
-		*(int*) (action + 0x70) = *(int*) (action + 0x70) + 1;
+		((HE_ACTION_RECORD*) action)->f_70 = ((HE_ACTION_RECORD*) action)->f_70 + 1;
 		return;
 	case 2:
 		break;

@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/Units/d3/d3_anim.h"
 extern void* vfs_RootDir; extern float g_662c6c; extern float g_6628a4;
 extern char str_Expected_EXP_DONE_in_d3_LoadBinaryAnimStream_Rea[60];
 extern char str_Expected_EXP_DONE_in_d3_LoadBinaryAnimStream_Rea_2[61];
@@ -83,7 +84,7 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 	int v4;
 	int v9;
 	char* stream;
-	char* animation;
+	D3_ANIM* animation;
 
 	v19 = -1;
 	v20 = -1;
@@ -113,13 +114,13 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 				fcn_004011f0(stream, &frameCount);
 				if (frameCount > 0) {
 					animation = m_alloc(0x16c, ANIM_STR_ALLOC1);
-					strncpy(animation, name, 0x3f);
-					*(int*) (animation + 0x148) = frameCount;
-					*(int*) (animation + 0x150) = 0;
-					animation[0x168] = 0;
-					*(int*) (animation + 0x154) = frameCount - 1;
-					animation[0x169] = a2;
-					*(int*) (animation + 0x15c) = (int) m_alloc(frameCount * 0xc0,
+					strncpy((char *) animation, name, 0x3f);
+					animation->f_148 = frameCount;
+					animation->f_150 = 0;
+					animation->f_168 = 0;
+					animation->f_154 = frameCount - 1;
+					animation->f_169 = a2;
+					animation->f_15c.s32 = (int) m_alloc(frameCount * 0xc0,
 						ANIM_STR_ALLOC2);
 				}
 				v3 = vfs_ReadStreamToken(stream);
@@ -135,7 +136,7 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 			if (v3 == 0x37) {
 				fcn_004011f0(stream, &v15);
 				if (animation != 0) {
-					*(int*) (animation + 0x144) = v15;
+					animation->f_144 = v15;
 				}
 				v3 = vfs_ReadStreamToken(stream);
 			}
@@ -154,21 +155,21 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 			if (v3 == 0x29) {
 				fcn_004011f0(stream, &v19);
 				if (animation != 0) {
-					*(int*) (animation + 0x150) = v19;
+					animation->f_150 = v19;
 				}
 				v3 = vfs_ReadStreamToken(stream);
 			}
 			if (v3 == 0x2a) {
 				fcn_004011f0(stream, &v20);
 				if (animation != 0) {
-					*(int*) (animation + 0x154) = v20;
+					animation->f_154 = v20;
 				}
 				v3 = vfs_ReadStreamToken(stream);
 			}
-			if (animation != 0 && *(int*) (animation + 0x150) > *(int*) (animation + 0x154)) {
-				v9 = *(int*) (animation + 0x154);
-				*(int*) (animation + 0x154) = *(int*) (animation + 0x150);
-				*(int*) (animation + 0x150) = v9;
+			if (animation != 0 && animation->f_150 > animation->f_154) {
+				v9 = animation->f_154;
+				animation->f_154 = animation->f_150;
+				animation->f_150 = v9;
 			}
 			for (v11 = 0; v11 < frameCount; v11++) {
 				v21 = -1;
@@ -178,7 +179,7 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 						fcn_004011f0(stream, &v21);
 						if (animation != 0) {
 							*(int*) (v11 * 0xc0
-								+ *(int*) (animation + 0x15c)) = v21;
+								+ animation->f_15c.s32) = v21;
 						}
 						v3 = vfs_ReadStreamToken(stream);
 					}
@@ -186,17 +187,17 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 					if (v13 != 0 && v3 == 0x19) {
 						fcn_004011f0(stream, &v22);
 						if (animation != 0) {
-							if (*(int*) (animation + 0x140) != 0) {
+							if (animation->f_140 != 0) {
 								if (v17 == -1
-									&& *(int*) (animation + 0x140) != v22) {
+									&& animation->f_140 != v22) {
 									ReportClientMessage(ANIM_STR_MSG1);
 								}
 							}
 							else if (v17 >= 0) {
-								*(int*) (animation + 0x140) = v17;
+								animation->f_140 = v17;
 							}
 							else {
-								*(int*) (animation + 0x140) = v22;
+								animation->f_140 = v22;
 							}
 						}
 						v3 = vfs_ReadStreamToken(stream);
@@ -207,13 +208,13 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 								v4 = (int) m_alloc(v17 * 0xc,
 									ANIM_STR_ALLOC3);
 								*(int*) (v11 * 0xc0 + 0xbc
-									+ *(int*) (animation + 0x15c)) = v4;
+									+ animation->f_15c.s32) = v4;
 							}
 							else {
 								v4 = (int) m_alloc(v22 * 0xc,
 									ANIM_STR_ALLOC3);
 								*(int*) (v11 * 0xc0 + 0xbc
-									+ *(int*) (animation + 0x15c)) = v4;
+									+ animation->f_15c.s32) = v4;
 							}
 						}
 						v3 = 0;
@@ -224,19 +225,19 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 								if (animation != 0) {
 									if (v11 != 0) {
 										*(float*) (v27 + *(int*) (v11 * 0xc0
-											+ 0xbc + *(int*) (animation + 0x15c)))
-											= v23[0] - *(float*) (*(int*) (*(int*) (animation + 0x15c) + 0xbc) + v27);
+											+ 0xbc + animation->f_15c.s32))
+											= v23[0] - *(float*) (*(int*) (animation->f_15c.s32 + 0xbc) + v27);
 										*(float*) (*(int*) (v11 * 0xc0
-											+ 0xbc + *(int*) (animation + 0x15c)) + 4 + v27)
-											= v23[1] - *(float*) (*(int*) (*(int*) (animation + 0x15c) + 0xbc) + 4 + v27);
+											+ 0xbc + animation->f_15c.s32) + 4 + v27)
+											= v23[1] - *(float*) (*(int*) (animation->f_15c.s32 + 0xbc) + 4 + v27);
 										*(float*) (*(int*) (v11 * 0xc0
-											+ 0xbc + *(int*) (animation + 0x15c)) + 8 + v27)
-											= v23[2] - *(float*) (*(int*) (*(int*) (animation + 0x15c) + 0xbc) + 8 + v27);
+											+ 0xbc + animation->f_15c.s32) + 8 + v27)
+											= v23[2] - *(float*) (*(int*) (animation->f_15c.s32 + 0xbc) + 8 + v27);
 									}
 									else {
-										*(float*) (v27 + *(int*) (*(int*) (animation + 0x15c) + 0xbc)) = v23[0];
-										*(float*) (*(int*) (*(int*) (animation + 0x15c) + 0xbc) + 4 + v27) = v23[1];
-										*(float*) (*(int*) (*(int*) (animation + 0x15c) + 0xbc) + 8 + v27) = v23[2];
+										*(float*) (v27 + *(int*) (animation->f_15c.s32 + 0xbc)) = v23[0];
+										*(float*) (*(int*) (animation->f_15c.s32 + 0xbc) + 4 + v27) = v23[1];
+										*(float*) (*(int*) (animation->f_15c.s32 + 0xbc) + 8 + v27) = v23[2];
 									}
 								}
 								v3++;
@@ -278,30 +279,30 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 					vfs_ReadVec3(stream, v23);
 					vfs_ReadVec3(stream, v25);
 					if (animation != 0) {
-						*(float*) (v11 * 0xc0 + 0x20 + *(int*) (animation + 0x15c)) = v23[0];
-						*(float*) (v11 * 0xc0 + 0x24 + *(int*) (animation + 0x15c)) = v23[1];
-						*(float*) (v11 * 0xc0 + 0x28 + *(int*) (animation + 0x15c)) = v23[2];
-						*(float*) (v11 * 0xc0 + 0x2c + *(int*) (animation + 0x15c)) = v25[0];
-						*(float*) (v11 * 0xc0 + 0x30 + *(int*) (animation + 0x15c)) = v25[1];
-						*(float*) (v11 * 0xc0 + 0x34 + *(int*) (animation + 0x15c)) = v25[2];
+						*(float*) (v11 * 0xc0 + 0x20 + animation->f_15c.s32) = v23[0];
+						*(float*) (v11 * 0xc0 + 0x24 + animation->f_15c.s32) = v23[1];
+						*(float*) (v11 * 0xc0 + 0x28 + animation->f_15c.s32) = v23[2];
+						*(float*) (v11 * 0xc0 + 0x2c + animation->f_15c.s32) = v25[0];
+						*(float*) (v11 * 0xc0 + 0x30 + animation->f_15c.s32) = v25[1];
+						*(float*) (v11 * 0xc0 + 0x34 + animation->f_15c.s32) = v25[2];
 					}
 					v3 = vfs_ReadStreamToken(stream);
 				}
 				v9 = 0;
 				if (v15 > 0) {
-					v29 = (int) (animation + 0x40);
+					v29 = (int) (((char *) animation) + 0x40);
 					do {
 						if (v3 == 0x38) {
 							vfs_ReadCString(stream, (char*) v29);
 							v3 = vfs_ReadStreamToken(stream);
 						}
 						if (v3 == 0x39) {
-							vfs_ReadVec3(stream, (void*) (*(int*) (animation + 0x15c)
+							vfs_ReadVec3(stream, (void*) (animation->f_15c.s32
 								+ 0x54 + (v9 + v11 * 8) * 0x18));
 							v3 = vfs_ReadStreamToken(stream);
 						}
 						if (v3 == 0x3a) {
-							vfs_ReadVec3(stream, (void*) (*(int*) (animation + 0x15c)
+							vfs_ReadVec3(stream, (void*) (animation->f_15c.s32
 								+ (v9 + 4 + v11 * 8) * 0x18));
 							v3 = vfs_ReadStreamToken(stream);
 						}
@@ -325,96 +326,96 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 				if (v18 >= 0) {
 					v24 = v18;
 				}
-				if (*(int*) (animation + 0x150) < 0) {
-					*(int*) (animation + 0x150) = 0;
+				if (animation->f_150 < 0) {
+					animation->f_150 = 0;
 				}
-				v3 = *(int*) (animation + 0x148);
-				if (*(int*) (animation + 0x150) >= v3) {
-					*(int*) (animation + 0x150) = v3 - 1;
+				v3 = animation->f_148;
+				if (animation->f_150 >= v3) {
+					animation->f_150 = v3 - 1;
 				}
-				if (*(int*) (animation + 0x154) < 0) {
-					*(int*) (animation + 0x154) = 0;
+				if (animation->f_154 < 0) {
+					animation->f_154 = 0;
 				}
-				if (*(int*) (animation + 0x154) >= v3) {
-					*(int*) (animation + 0x154) = v3 - 1;
+				if (animation->f_154 >= v3) {
+					animation->f_154 = v3 - 1;
 				}
 				for (v11 = 0; v11 < frameCount - 1; v11++) {
-					v4 = v11 * 0xc0 + *(int*) (animation + 0x15c);
+					v4 = v11 * 0xc0 + animation->f_15c.s32;
 					*(int*) (v4 + 4) = *(int*) ((v11 * 3 + 3) * 0x40
-						+ *(int*) (animation + 0x15c)) - *(int*) v4;
+						+ animation->f_15c.s32) - *(int*) v4;
 				}
-				v3 = frameCount * 0xc0 + *(int*) (animation + 0x15c);
+				v3 = frameCount * 0xc0 + animation->f_15c.s32;
 				*(int*) (v3 - 0xbc) = *(int*) (v3 - 0x17c);
 				for (v11 = 1; v11 < frameCount; v11++) {
-					v4 = *(int*) (animation + 0x15c);
+					v4 = animation->f_15c.s32;
 					*(float*) (v11 * 0xc0 + 0x20 + v4)
 						= *(float*) (v11 * 0xc0 + 0x20 + v4)
 						- *(float*) (v4 + 0x20);
-					v4 = *(int*) (animation + 0x15c);
+					v4 = animation->f_15c.s32;
 					*(float*) (v11 * 0xc0 + 0x24 + v4)
 						= *(float*) (v11 * 0xc0 + 0x24 + v4)
 						- *(float*) (v4 + 0x24);
-					v4 = *(int*) (animation + 0x15c);
+					v4 = animation->f_15c.s32;
 					*(float*) (v11 * 0xc0 + 0x28 + v4)
 						= *(float*) (v11 * 0xc0 + 0x28 + v4)
 						- *(float*) (v4 + 0x28);
-					v4 = *(int*) (animation + 0x15c);
+					v4 = animation->f_15c.s32;
 					*(float*) (v11 * 0xc0 + 0x2c + v4)
 						= *(float*) (v11 * 0xc0 + 0x2c + v4)
 						- *(float*) (v4 + 0x2c);
-					v4 = *(int*) (animation + 0x15c);
+					v4 = animation->f_15c.s32;
 					*(float*) (v11 * 0xc0 + 0x30 + v4)
 						= *(float*) (v11 * 0xc0 + 0x30 + v4)
 						- *(float*) (v4 + 0x30);
-					v4 = *(int*) (animation + 0x15c);
+					v4 = animation->f_15c.s32;
 					*(float*) (v11 * 0xc0 + 0x34 + v4)
 						= *(float*) (v11 * 0xc0 + 0x34 + v4)
 						- *(float*) (v4 + 0x34);
 				}
-				v4 = *(int*) (animation + 0x15c);
+				v4 = animation->f_15c.s32;
 				*(int*) (v4 + 0x20) = 0;
 				*(int*) (v4 + 0x24) = 0;
 				*(int*) (v4 + 0x28) = 0;
 				*(int*) (v4 + 0x2c) = 0;
 				*(int*) (v4 + 0x30) = 0;
 				*(int*) (v4 + 0x34) = 0;
-				for (v11 = 0; v11 < *(int*) (animation + 0x140); v11++) {
-					*(int*) (*(int*) (*(int*) (animation + 0x15c) + 0xbc)
+				for (v11 = 0; v11 < animation->f_140; v11++) {
+					*(int*) (*(int*) (animation->f_15c.s32 + 0xbc)
 						+ v11 * 0xc) = 0;
-					*(int*) (*(int*) (*(int*) (animation + 0x15c) + 0xbc)
+					*(int*) (*(int*) (animation->f_15c.s32 + 0xbc)
 						+ 4 + v11 * 0xc) = 0;
-					*(int*) (*(int*) (*(int*) (animation + 0x15c) + 0xbc)
+					*(int*) (*(int*) (animation->f_15c.s32 + 0xbc)
 						+ 8 + v11 * 0xc) = 0;
 				}
 				for (v11 = 0; v11 < frameCount; v11++) {
-					if (animation[0x169] != 0) {
-						for (v9 = 0; v9 < *(int*) (animation + 0x140); v9++) {
-							v27 = *(int*) (*(int*) (animation + 0x15c) + v11 * 0xc0 + 0xbc);
+					if (animation->f_169 != 0) {
+						for (v9 = 0; v9 < animation->f_140; v9++) {
+							v27 = *(int*) (animation->f_15c.s32 + v11 * 0xc0 + 0xbc);
 							*(float*) (v27 + v9 * 0xc)
 								= *(float*) (v27 + v9 * 0xc)
 								- *(float*) (v11 * 0xc0 + 0x20
-								+ *(int*) (animation + 0x15c));
-							v27 = *(int*) (*(int*) (animation + 0x15c) + v11 * 0xc0 + 0xbc);
+								+ animation->f_15c.s32);
+							v27 = *(int*) (animation->f_15c.s32 + v11 * 0xc0 + 0xbc);
 							*(float*) (v27 + 4 + v9 * 0xc)
 								= *(float*) (v27 + 4 + v9 * 0xc)
 								- *(float*) (v11 * 0xc0 + 0x24
-								+ *(int*) (animation + 0x15c));
-							v27 = *(int*) (*(int*) (animation + 0x15c) + v11 * 0xc0 + 0xbc);
+								+ animation->f_15c.s32);
+							v27 = *(int*) (animation->f_15c.s32 + v11 * 0xc0 + 0xbc);
 							*(float*) (v27 + 8 + v9 * 0xc)
 								= *(float*) (v27 + 8 + v9 * 0xc)
 								- *(float*) (v11 * 0xc0 + 0x28
-								+ *(int*) (animation + 0x15c));
+								+ animation->f_15c.s32);
 						}
 						for (v9 = 0; v9 < v15; v9++) {
-							v27 = *(int*) (animation + 0x15c);
+							v27 = animation->f_15c.s32;
 							*(float*) (v27 + 0x54 + v9 * 0x18)
 								= *(float*) (v27 + 0x54 + v9 * 0x18)
 								- *(float*) (v11 * 0xc0 + 0x20 + v27);
-							v27 = *(int*) (animation + 0x15c);
+							v27 = animation->f_15c.s32;
 							*(float*) (v27 + 0x58 + v9 * 0x18)
 								= *(float*) (v27 + 0x58 + v9 * 0x18)
 								- *(float*) (v11 * 0xc0 + 0x24 + v27);
-							v27 = *(int*) (animation + 0x15c);
+							v27 = animation->f_15c.s32;
 							*(float*) (v27 + 0x5c + v9 * 0x18)
 								= *(float*) (v27 + 0x5c + v9 * 0x18)
 								- *(float*) (v11 * 0xc0 + 0x28 + v27);
@@ -427,7 +428,7 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 					v40 = -1e+10f;
 					v28 = g_662c6c;
 					if (v22 > 0) {
-						v4 = *(int*) (v11 * 0xc0 + 0xbc + *(int*) (animation + 0x15c));
+						v4 = *(int*) (v11 * 0xc0 + 0xbc + animation->f_15c.s32);
 						if (v22 > 0) {
 							v9 = v22;
 							do {
@@ -454,50 +455,50 @@ char* __cdecl d3_LoadBinaryAnimStream(char* path, char* name, char a2)
 							} while (v9 != 0);
 						}
 					}
-					*(float*) (v11 * 0xc0 + 8 + *(int*) (animation + 0x15c)) = v34;
-					*(float*) (v11 * 0xc0 + 0xc + *(int*) (animation + 0x15c)) = v35;
-					*(float*) (v11 * 0xc0 + 0x10 + *(int*) (animation + 0x15c)) = v36;
+					*(float*) (v11 * 0xc0 + 8 + animation->f_15c.s32) = v34;
+					*(float*) (v11 * 0xc0 + 0xc + animation->f_15c.s32) = v35;
+					*(float*) (v11 * 0xc0 + 0x10 + animation->f_15c.s32) = v36;
 					v23[0] = v39 - v34;
 					v23[1] = v40 - v35;
 					v23[2] = v28 - v36;
-					*(float*) (v11 * 0xc0 + 0x14 + *(int*) (animation + 0x15c))
+					*(float*) (v11 * 0xc0 + 0x14 + animation->f_15c.s32)
 						= v23[0] * 0.00392156886f;
-					*(float*) (v11 * 0xc0 + 0x18 + *(int*) (animation + 0x15c))
+					*(float*) (v11 * 0xc0 + 0x18 + animation->f_15c.s32)
 						= v23[1] * 0.00392156886f;
-					*(float*) (v11 * 0xc0 + 0x1c + *(int*) (animation + 0x15c))
+					*(float*) (v11 * 0xc0 + 0x1c + animation->f_15c.s32)
 						= v23[2] * 0.00392156886f;
-					v4 = v11 * 0xc0 + 4 + *(int*) (animation + 0x15c);
+					v4 = v11 * 0xc0 + 4 + animation->f_15c.s32;
 					*(int*) v4 = *(int*) v4 * 3;
 					v4 = (int) m_alloc(v22 * 3, ANIM_STR_ALLOC4);
 					v30 = 0;
-					*(int*) (v11 * 0xc0 + 0xb4 + *(int*) (animation + 0x15c)) = v4;
+					*(int*) (v11 * 0xc0 + 0xb4 + animation->f_15c.s32) = v4;
 					if (v22 > 0) {
 						stream = 0;
 						v29 = 0;
 						do {
 							v27 = v11 * 0xc0;
-							v25[0] = *(float*) (*(int*) (*(int*) (animation + 0x15c) + 0xbc + v27) + (int) stream) - v34;
-							v25[1] = *(float*) (*(int*) (*(int*) (animation + 0x15c) + 0xbc + v27) + 4 + (int) stream) - v35;
-							v25[2] = *(float*) (*(int*) (*(int*) (animation + 0x15c) + 0xbc + v27) + 8 + (int) stream) - v36;
-							*(char*) (v29 + *(int*) (*(int*) (animation + 0x15c) + 0xb4 + v27))
+							v25[0] = *(float*) (*(int*) (animation->f_15c.s32 + 0xbc + v27) + (int) stream) - v34;
+							v25[1] = *(float*) (*(int*) (animation->f_15c.s32 + 0xbc + v27) + 4 + (int) stream) - v35;
+							v25[2] = *(float*) (*(int*) (animation->f_15c.s32 + 0xbc + v27) + 8 + (int) stream) - v36;
+							*(char*) (v29 + *(int*) (animation->f_15c.s32 + 0xb4 + v27))
 								= (int) (v25[0] * g_6628a4 / v23[0]);
-							*(char*) (*(int*) (v11 * 0xc0 + 0xb4 + *(int*) (animation + 0x15c)) + 1 + v29)
+							*(char*) (*(int*) (v11 * 0xc0 + 0xb4 + animation->f_15c.s32) + 1 + v29)
 								= (int) (v25[1] * g_6628a4 / v23[1]);
 							stream = (char*) ((int) stream + 0xc);
 							v29 += 3;
-							*(char*) (*(int*) (v11 * 0xc0 + 0xb4 + *(int*) (animation + 0x15c)) + -1 + v29)
+							*(char*) (*(int*) (v11 * 0xc0 + 0xb4 + animation->f_15c.s32) + -1 + v29)
 								= (int) (v25[2] * g_6628a4 / v23[2]);
 							v30++;
 						} while (v30 < v22);
 						stream = (char*) v31;
 					}
 					m_FreeTracked((void*) *(int*) (v11 * 0xc0 + 0xbc
-						+ *(int*) (animation + 0x15c)));
-					*(int*) (v11 * 0xc0 + 0xbc + *(int*) (animation + 0x15c)) = 0;
+						+ animation->f_15c.s32));
+					*(int*) (v11 * 0xc0 + 0xbc + animation->f_15c.s32) = 0;
 				}
 			}
 		}
 		CloseVfsStream(stream);
 	}
-	return animation;
+	return (char *) animation;
 }

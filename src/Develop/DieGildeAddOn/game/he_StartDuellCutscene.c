@@ -1,5 +1,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char str_DUELL_INTRO_EVENT_DUELLANTEN_HS_00[36];
 extern pos14_7f4c00 gm_GameTime;
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
@@ -33,20 +35,20 @@ void __cdecl he_StartDuellCutscene(char* action)
 	int tmp[6];
 	int tmp2[6];
 
-	*(int*) (action + 0x84) = -1;
+	((HE_ACTION_RECORD*) action)->f_84 = -1;
 	*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 
 
 
 	gm_AddTime(action + 0x52, 0x18, 0, 0);
-	flags = *(unsigned char*) (action + 0x78);
-	*(short*) (action + 0x56) = 6;
-	*(int*) (action + 0x58) = 0x1e;
+	flags = ((HE_ACTION_RECORD*) action)->flags.u8;
+	((HE_ACTION_RECORD*) action)->f_56.s16 = 6;
+	((HE_ACTION_RECORD*) action)->f_58 = 0x1e;
 	if ((flags & 2) == 0) {
 		return;
 	}
-	challenger = gm_LookupEntityRecordById(*(int*) (action + 0xac));
-	target = gm_LookupEntityRecordById(*(int*) (action + 0xb0));
+	challenger = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
+	target = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_b0);
 	if (challenger == 0 || target == 0) {
 		if ((challenger->f_1c8.s32 & 0x400) != 0
 		    || (target->f_1c8.s32 & 0x400) != 0) {
@@ -55,7 +57,7 @@ void __cdecl he_StartDuellCutscene(char* action)
 
 
 			gm_AddTime(action + 0x52, 0, 2, 0);
-			*(int*) (action + 0x84) = cm_SendSetHE(-1, action);
+			((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
 			return;
 		}
 	}
@@ -83,8 +85,8 @@ void __cdecl he_StartDuellCutscene(char* action)
 
 
 		gm_AddTime(action + 0x52, 0x18, 0, 0);
-		*(short*) (action + 0x56) = 6;
-		*(int*) (action + 0x58) = 0x1e;
+		((HE_ACTION_RECORD*) action)->f_56.s16 = 6;
+		((HE_ACTION_RECORD*) action)->f_58 = 0x1e;
 		if (challenger->entity_state.u8 == 6
 		    || challenger->entity_state.u8 == 7) {
 			char text[0x100];
@@ -95,7 +97,7 @@ void __cdecl he_StartDuellCutscene(char* action)
 			    challenger->entity_id.s32,
 			    text, 0, 0x5fa, (int) str_DUELL_INTRO_EVENT_DUELLANTEN_HS_00);
 		}
-		*(int*) (action + 0x84) = cm_SendSetHE(2, action);
+		((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(2, action);
 		return;
 	}
 	level = 0;
@@ -132,7 +134,7 @@ void __cdecl he_StartDuellCutscene(char* action)
 
 
 	gm_AddTime(action + 0x52, 0, 2, 0);
-	*(int*) (action + 0x84) = cm_SendSetHE(-1, action);
+	((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
 	return;
 big:
 	{
@@ -142,9 +144,9 @@ big:
 	}
 	blk[2] = target->entity_id.s32;
 	blk[3] = blk[2];
-	*((unsigned char*) &blk[1]) = 0x46;
+	((HE_MESSAGE_HEADER*) blk)->f_4.u8 = 0x46;
 	*((unsigned char*) blk + 0x36) = 9;
-	blk[0x16] = *(int*) (action + 4);
+	blk[0x16] = ((HE_ACTION_RECORD*) action)->serial;
 	gm_AdvanceGameTime((char*) &blk[10],
 	    target->entity_index.u16, 6, 0, 0);
 	cm_SendCopyEntityData(blk);
@@ -153,9 +155,9 @@ big:
 
 
 	gm_AddTime(action + 0x52, 0x18, 0, 0);
-	*(short*) (action + 0x56) = 6;
-	*(int*) (action + 0x58) = 0x1e;
-	*(int*) (action + 0x84) = cm_SendSetHE(1, action);
+	((HE_ACTION_RECORD*) action)->f_56.s16 = 6;
+	((HE_ACTION_RECORD*) action)->f_58 = 0x1e;
+	((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(1, action);
 	cm_RequestChangeBits(challenger->entity_id.s32, 0x1c8, 4, 0x400, 0);
 	cm_RequestChangeBits(target->entity_id.s32, 0x1c8, 4, 0x400, 0);
 	}

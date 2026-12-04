@@ -6,6 +6,7 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_EntitySlotTable[];
 extern int gm_EntityIdField;
 extern unsigned char gm_ActiveTownIndex;
@@ -37,7 +38,7 @@ int __cdecl gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x0055c740 */
 /* ADDRESS: GOLDDE 0x00542990 */
-void __cdecl he_RunHireWorkerJob(char* ctx)
+void __cdecl he_RunHireWorkerJob(HE_ACTION_RECORD* ctx)
 {
 	char text[0x400];
 	BUILDING_RECORD* rec;
@@ -50,16 +51,16 @@ void __cdecl he_RunHireWorkerJob(char* ctx)
 	int ver;
 	int i;
 
-	state = *(int*) (ctx + 0x70);
+	state = ctx->f_70;
 	switch (state) {
 	case 0:
-		*(int*) (ctx + 0x70) = state + 1;
+		ctx->f_70 = state + 1;
 		return;
 	case 1:
-		if (gm_CompareGameTime(ctx + 0x52, &gm_GameTime) >= 0) {
+		if (gm_CompareGameTime(((char *) ctx) + 0x52, &gm_GameTime) >= 0) {
 			return;
 		}
-		rec = gm_StartFilteredEntitySearch(1, 1, *(int*) (ctx + 0x10));
+		rec = gm_StartFilteredEntitySearch(1, 1, ctx->f_10);
 		if (rec == 0) {
 			break;
 		}
@@ -69,99 +70,99 @@ void __cdecl he_RunHireWorkerJob(char* ctx)
 		if (ver > gm_AccumulateTyped2((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[rec->slot_index.u16])) {
 			io_FormatTextBuffer(text, 0x1a40, rec);
 			he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[rec->slot_index.u16].entity_id,
-			    *(int*) (ctx + 0x10), text, 0, 0x5f2, rec->entity_id.s32,
-			    *(int*) (ctx + 0xe0), 0, 0);
+			    ctx->f_10, text, 0, 0x5f2, rec->entity_id.s32,
+			    ctx->f_e0, 0, 0);
 			he_FreeAction(ctx);
 			return;
 		}
 		for (i = 0; i < 0xc; i++) {
-			if (*(int*) (ctx + 0xb0 + i * 4) > 0) {
-				*(int*) (ctx + 0xe4) = cm_RequestAssignWorker((unsigned char*) rec,
-				    0, *(unsigned char*) (ctx + 0xac), 0);
-				*(pos14_7f4c00*) (ctx + 0x52) = gm_GameTime;
+			if (*(int*) (((char *) ctx) + 0xb0 + i * 4) > 0) {
+				ctx->f_e4 = cm_RequestAssignWorker((unsigned char*) rec,
+				    0, ctx->f_ac.u8[0], 0);
+				*(pos14_7f4c00*) (((char *) ctx) + 0x52) = gm_GameTime;
 
 
 
-				gm_AddTime(ctx + 0x52, 0, 0, 1);
-				*(int*) (ctx + 0x70) = *(int*) (ctx + 0x70) + 1;
+				gm_AddTime(((char *) ctx) + 0x52, 0, 0, 1);
+				ctx->f_70 = ctx->f_70 + 1;
 				return;
 			}
 		}
 		break;
 	case 2:
-		ver = *(int*) (ctx + 0xe4);
+		ver = ctx->f_e4;
 		if (ver == -1) {
 			return;
 		}
 		if (!cm_GetCommandStatus(ver)) {
 			return;
 		}
-		ent = cm_GetCommandResult(*(int*) (ctx + 0xe4));
+		ent = cm_GetCommandResult(ctx->f_e4);
 		if (ent == 0) {
 			he_PostEntityMessage(((ENTITY_RECORD*)gm_EntitySlotTable)
-			    [*(unsigned short*) (ctx + 8)].entity_id,
+			    [ctx->house].entity_id,
 			    -1, s_6a625c, 0, 0x5f2, 0);
 			he_FreeAction(ctx);
 			return;
 		}
-		*(int*) (ctx + 0xe8) = *(int*) (ent + 4);
-		rec = gm_StartFilteredEntitySearch(1, 1, *(int*) (ctx + 0x10));
+		ctx->f_e8 = *(int*) (ent + 4);
+		rec = gm_StartFilteredEntitySearch(1, 1, ctx->f_10);
 		if (rec == 0) {
 			break;
 		}
-		if (*(int*) (ctx + 0xe0) == -1) {
+		if (ctx->f_e0 == -1) {
 			h = gm_FindBuildingPrimarySlot((char *) rec);
 			if (h != 0) {
-				*(int*) (ctx + 0xe0) = *(int*) (h + 2);
+				ctx->f_e0 = *(int*) (h + 2);
 			}
 		}
-		cm_RequestChrMoveToUniverse(*(int*) (ctx + 0xe8), *(int*) (ctx + 0x10),
-		    *(int*) (ctx + 0xe0), s_675908);
-		*(int*) (ctx + 0x70) = 3;
-		*(pos14_7f4c00*) (ctx + 0x52) = gm_GameTime;
+		cm_RequestChrMoveToUniverse(ctx->f_e8, ctx->f_10,
+		    ctx->f_e0, s_675908);
+		ctx->f_70 = 3;
+		*(pos14_7f4c00*) (((char *) ctx) + 0x52) = gm_GameTime;
 
 
 
-		gm_AddTime(ctx + 0x52, 0, 0, 1);
+		gm_AddTime(((char *) ctx) + 0x52, 0, 0, 1);
 		return;
 	case 3:
-		rec = gm_StartFilteredEntitySearch(1, 1, *(int*) (ctx + 0x10));
+		rec = gm_StartFilteredEntitySearch(1, 1, ctx->f_10);
 		if (rec == 0) {
 			break;
 		}
-		obj = gm_LookupEntityRecordById(*(int*) (ctx + 0xe8));
+		obj = gm_LookupEntityRecordById(ctx->f_e8);
 		for (i = 0; i < 0xc; i++) {
-			if (obj == 0 || *(int*) (ctx + 0xb0 + i * 4) <= 0) {
+			if (obj == 0 || *(int*) (((char *) ctx) + 0xb0 + i * 4) <= 0) {
 				continue;
 			}
 			ver = gm_GetHireWage((unsigned char*) ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)
 			    [rec->slot_index.u16]), rec->type.u8, -1, 1);
-			*(int*) (ctx + 0xb0 + i * 4) = *(int*) (ctx + 0xb0 + i * 4) - 1;
-			bank = *(unsigned short*) (ctx + 8);
+			*(int*) (((char *) ctx) + 0xb0 + i * 4) = *(int*) (((char *) ctx) + 0xb0 + i * 4) - 1;
+			bank = ctx->house;
 			kind = ((ENTITY_RECORD*)gm_EntitySlotTable)[bank].entity_state;
 			if (kind == 6 || kind == 7) {
 				h = gm_FindBuildingOwner((char *) rec);
 				io_FormatTextBuffer(text, 0x1bab, ver, obj->entity_index.u16, rec);
 				if (h != 0 && (*(unsigned char*) (h + 0x1b4) & 1)) {
-					he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ctx + 8)].entity_id,
+					he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[ctx->house].entity_id,
 					    rec->entity_id.s32, text, 0, 0x60c, rec->entity_id.s32,
-					    *(int*) (ctx + 0xe0), 0, s_6a5b54);
+					    ctx->f_e0, 0, s_6a5b54);
 				} else {
-					he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ctx + 8)].entity_id,
+					he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[ctx->house].entity_id,
 					    rec->entity_id.s32, text, 0, 0x5f2, rec->entity_id.s32,
-					    *(int*) (ctx + 0xe0), 0, s_6a5b54);
+					    ctx->f_e0, 0, s_6a5b54);
 				}
 			}
 			cm_RequestTransferCurrencyNoKill(obj->entity_id.s32,
-			    ((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ctx + 8)].entity_id, gm_ActiveTownIndex, ver);
-			h = gm_GetEntityTableEntry(((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (ctx + 8)]));
+			    ((ENTITY_RECORD*)gm_EntitySlotTable)[ctx->house].entity_id, gm_ActiveTownIndex, ver);
+			h = gm_GetEntityTableEntry(((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[ctx->house]));
 			if (h != 0) {
 				*(int*) (h + 0x4c) = *(int*) (h + 0x4c) + ver;
 			}
 			break;
 		}
 		for (i = 0; i < 0xc; i++) {
-			if (*(int*) (ctx + 0xb0 + i * 4) > 0) {
+			if (*(int*) (((char *) ctx) + 0xb0 + i * 4) > 0) {
 				break;
 			}
 		}
@@ -169,12 +170,12 @@ void __cdecl he_RunHireWorkerJob(char* ctx)
 			he_FreeAction(ctx);
 			return;
 		}
-		*(pos14_7f4c00*) (ctx + 0x52) = gm_GameTime;
+		*(pos14_7f4c00*) (((char *) ctx) + 0x52) = gm_GameTime;
 
 
 
-		gm_AddTime(ctx + 0x52, 0, (gm_RandomMod(10) & 0xffff) + 0x1e, 0);
-		*(int*) (ctx + 0x70) = 1;
+		gm_AddTime(((char *) ctx) + 0x52, 0, (gm_RandomMod(10) & 0xffff) + 0x1e, 0);
+		ctx->f_70 = 1;
 		return;
 	case -2:
 	case -1:

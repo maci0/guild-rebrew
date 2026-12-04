@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char* gm_CityEntity;
 
 int __cdecl atoi(const char* s);
@@ -28,9 +29,9 @@ int __cdecl hst_CmdFernhandelRaubritter(int unused1, int unused2, char* s)
 	if (n > 0) {
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x51;
-		*(int*) (msg + 8) = *(int*) (gm_CityEntity + 4);
+		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 		msg[0x58] = n;
-		*(int*) (msg + 0xc) = -1;
+		((HE_MESSAGE_HEADER*) msg)->f_c = -1;
 		msg[0x36] = 0x12;
 		msg[0x59] = c;
 		cm_SendCopyEntityData(msg);

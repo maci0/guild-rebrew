@@ -2,6 +2,9 @@
 #include <string.h>
 #include <stdio.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#include "Develop/DieGildeAddOn/game/preset_character.h"
 typedef struct { unsigned char kind; char rest[0x24c]; } SpawnBuilding;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern int rand(void);
@@ -13,7 +16,7 @@ unsigned short __cdecl gm_RandomMod(int n);
 double __cdecl gm_RandomFloat01(void);
 float __cdecl gm_RandomQuadratic(void);
 char* __cdecl gm_LookupEntityRecordById(int id);
-short* __cdecl gm_GetEntityTableEntry(char* rec);
+ENTITY_TABLE_ENTRY* __cdecl gm_GetEntityTableEntry(char* rec);
 int __cdecl gm_EntityClassCheck(int type);
 int __cdecl gm_MapEntityStatRange(int stat);
 int __cdecl gm_IsInRange(int x);
@@ -144,14 +147,14 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
         if (ent != 0) {
             D(slot, 0x54) = 0x59a;
             rnd = gm_RandomMod(8) & 0xffff;
-            D(slot, 0x1f0) = D(ent, 0);
-            B(slot, 0x164) = B(ent, 0xd4);
-            B(slot, 9) = B(ent, 0xd5);
-            D(slot, 0x80) = D(ent, 0x24);
+            D(slot, 0x1f0) = ((PRESET_CHARACTER_VIEW*) ent)->f_0;
+            B(slot, 0x164) = ((PRESET_CHARACTER_VIEW*) ent)->f_d4;
+            B(slot, 9) = ((PRESET_CHARACTER_VIEW*) ent)->f_d5;
+            D(slot, 0x80) = ((PRESET_CHARACTER_VIEW*) ent)->f_24;
             strcpy(slot + 0x30, ent + 4);
             strcpy(slot + 0x40, ent + 0x14);
-            B(slot, 0xc) = B(ent, 0xd6);
-            B(slot, 0x84) = B(ent, 0x28);
+            B(slot, 0xc) = ((PRESET_CHARACTER_VIEW*) ent)->f_d6;
+            B(slot, 0x84) = ((PRESET_CHARACTER_VIEW*) ent)->f_28;
             strcpy(slot + 0x1f4, ent + 0xd7);
             memcpy(slot + 0x88, ent + 0x2c, 0xa8);
             F(slot, 0x1d0) = (float) gm_RandomFloat01() * 0.5f + 0.25f;
@@ -325,7 +328,7 @@ short __cdecl gm_AllocClientSpieler(int type, int mother_id, int father_id, int 
             p = (char*) gm_GetEntityTableEntry(slot);
             if (p != 0) {
                 D(p, 0x88) = 0xbf800000;
-                W(p, 0) = *(unsigned short*) (slot + 0x50);
+                W(p, 0) = ((ENTITY_SLOT*) slot)->max_hp.u16;
             }
             if (type == 7 || type == 5) {
                 int id;

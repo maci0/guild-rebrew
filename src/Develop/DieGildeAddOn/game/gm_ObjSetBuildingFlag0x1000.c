@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -18,7 +19,7 @@ typedef struct {
 extern char str_empty[];
 
 char* __cdecl d2_RunCityScrollMapDialog(int, Req*, char*, int, int);
-char* __cdecl gm_SearchTable67(int);
+BUILDING_RECORD* __cdecl gm_SearchTable67(int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x005c0bb0 */
@@ -45,6 +46,6 @@ int __cdecl gm_ObjSetBuildingFlag0x1000(char* e, char* context)
 			return 0;
 		}
 	}
-	cm_RequestChangeBits(*(int*) (entry + 1), 0x5a, 2, 0x1000, 0);
+	cm_RequestChangeBits(((BUILDING_RECORD*) entry)->entity_id.s32, 0x5a, 2, 0x1000, 0);
 	return 1;
 }

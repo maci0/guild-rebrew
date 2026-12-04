@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern char str_empty[];
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/client_actions.h"
@@ -14,7 +16,7 @@ typedef struct {
 
 extern pos14_7f4c00 gm_GameTime;
 
-char* __cdecl gm_LookupEntityRecordById(int a1);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a1);
 int __cdecl cm_SendSetHE(char a1, unsigned char* e);
 void __cdecl gm_AddTime(SIM_CLOCK* clock, int arg2, int arg3, int arg4);
 void __cdecl cm_RequestCopyEntityData(int a1, int a2, int a3, int a4);
@@ -25,7 +27,7 @@ void __cdecl gm_TryRecordCrime(int a, int b, int c, int d, int e);
 /* ADDRESS: GOLD 0x00543260 */
 /* ADDRESS: GOLDTL 0x0054b150 */
 /* ADDRESS: GOLDDE 0x00531610 */
-void __cdecl he_StartAction0x2e(char* entity)
+void __cdecl he_StartAction0x2e(HE_ACTION_RECORD* entity)
 {
 	char buf[0x200];
 	ENTITY_SLOT* firstEntity;
@@ -33,18 +35,18 @@ void __cdecl he_StartAction0x2e(char* entity)
 	char* p;
 	int v4;
 
-	firstEntity = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (entity + 0xac));
-	secondEntity = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (entity + 0xb0));
-	*(int*) (entity + 0x84) = -1;
-	if ((entity[0x78] & 2) == 0) {
+	firstEntity = (ENTITY_SLOT*) gm_LookupEntityRecordById(entity->f_ac.s32);
+	secondEntity = (ENTITY_SLOT*) gm_LookupEntityRecordById(entity->f_b0);
+	entity->f_84 = -1;
+	if ((entity->flags.c & 2) == 0) {
 		return;
 	}
 	if (firstEntity == 0 || secondEntity == 0) {
-		*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
+		*(pos14_7f4c00*) (((char *) entity) + 0x52) = gm_GameTime;
 		cm_SendSetHE(-1, (unsigned char*) entity);
 	}
-	*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
-	gm_AddTime((SIM_CLOCK*) (entity + 0x52), 0x30, 0, 0);
+	*(pos14_7f4c00*) (((char *) entity) + 0x52) = gm_GameTime;
+	gm_AddTime((SIM_CLOCK*) (((char *) entity) + 0x52), 0x30, 0, 0);
 	cm_SendSetHE(0, (unsigned char*) entity);
 	cm_RequestCopyEntityData(secondEntity->entity_id.s32, firstEntity->entity_id.s32, -0x14, 1);
 	if (firstEntity->entity_state.c == 6 || firstEntity->entity_state.c == 7) {
@@ -54,13 +56,13 @@ void __cdecl he_StartAction0x2e(char* entity)
 	v4 = -1;
 	p = secondEntity->current_building.p;
 	if (p != 0) {
-		v4 = *(int*) (p + 1);
+		v4 = ((BUILDING_RECORD*) p)->entity_id.s32;
 	}
 	else {
 		p = firstEntity->current_building.p;
 		if (p != 0) {
-			v4 = *(int*) (p + 1);
+			v4 = ((BUILDING_RECORD*) p)->entity_id.s32;
 		}
 	}
-	gm_TryRecordCrime(0x13, 1, *(int*) (entity + 0xb0), *(int*) (entity + 0xac), v4);
+	gm_TryRecordCrime(0x13, 1, entity->f_b0, entity->f_ac.s32, v4);
 }

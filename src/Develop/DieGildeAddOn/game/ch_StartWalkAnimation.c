@@ -1,6 +1,7 @@
 #include <stdio.h>
 
 // SIZE 0x75
+#include "Develop/Units/d3/d3sm_map_record.h"
 struct anim_409ae0 {
 	char pad0[0x5c];
 	float speed;
@@ -76,7 +77,7 @@ int __cdecl ch_StartWalkAnimation(char* ev, char* step)
 	} else {
 		(*(struct anim_409ae0**) (obj + 0x70))->speed = 15.0f;
 	}
-	scale = 50.0f / *(float*) (step + 0x10);
+	scale = 50.0f / ((D3SM_MAP_RECORD*) step)->f_10;
 	if (2.0f < scale) {
 		scale = 2.0f;
 	}

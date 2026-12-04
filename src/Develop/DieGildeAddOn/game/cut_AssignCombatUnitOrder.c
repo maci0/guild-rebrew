@@ -1,8 +1,10 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char* d3_ActiveScene;
 extern float g_664330;
 
 char* __cdecl gm_GetEquippedCombatGear(char*);
-unsigned short* __cdecl gm_FindEntityActiveItem(char*);
+OBJECT_INSTANCE* __cdecl gm_FindEntityActiveItem(char*);
 char __cdecl d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 unsigned char* __cdecl cut_FindCombatTarget(char*);
 int __cdecl gm_FindBestCombatCell(char*, int, int, int, unsigned int*, unsigned int*);
@@ -25,8 +27,8 @@ void __cdecl cut_AssignCombatUnitOrder(char* rec, char* e)
 	unsigned int gridX;
 	float f4;
 	unsigned int grid_z;
-	if (!e || !*(char**) (e + 0x184) || (e[8] && *(int*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x218) != 1)) {
-		switch (*(unsigned char*) (e + 0x1c4)) {
+	if (!e || !((ENTITY_SLOT*) e)->f_184.p || (e[8] && *(int*) (*(char**) (((ENTITY_SLOT*) e)->f_184.p + 0x34) + 0x218) != 1)) {
+		switch (((ENTITY_SLOT*) e)->f_1c4) {
 		case 0:
 			obj = gm_GetEquippedCombatGear(e);
 			if (*(int*) (obj + 0x58) == 1 || *(int*) (obj + 0x58) == 2) {
@@ -36,7 +38,7 @@ void __cdecl cut_AssignCombatUnitOrder(char* rec, char* e)
 			}
 			if (*(int*) (obj + 0x58) == 2) {
 				map = *(char**) (d3_ActiveScene + 0xb0);
-				if (d3sm_3D2SuperMap(map, (float*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x4c), (int*) &gridX, (int*) &grid_z, &f4)) {
+				if (d3sm_3D2SuperMap(map, (float*) (*(char**) (((ENTITY_SLOT*) e)->f_184.p + 0x34) + 0x4c), (int*) &gridX, (int*) &grid_z, &f4)) {
 					obj = (char*) gm_FindBestCombatCell(e, gridX, grid_z, (g_664330 / *(float*) (map + 0x10)), &gridX, &grid_z);
 					if (obj != 0) {
 						cut_AssignTargetOrder(rec, e, 0, gridX, grid_z);

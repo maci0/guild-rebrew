@@ -31,7 +31,11 @@ typedef struct D2_CANNON_STATE {
     float f_58; /* +0x058 */
     float f_5c; /* +0x05c */
     float f_60; /* +0x060 */
-    unsigned char pad_64[0x8]; /* +0x064 */
+    unsigned char pad_64[0x4]; /* +0x064 */
+    union { /* +0x068 */
+        int s32;
+        unsigned int u32;
+    } f_68;
     union { /* +0x06c */
         int s32;
         unsigned int u32;
@@ -47,12 +51,21 @@ typedef struct D2_CANNON_STATE {
     int f_84; /* +0x084 */
     int f_88; /* +0x088 */
     int f_8c; /* +0x08c */
-    unsigned char pad_90[0x8]; /* +0x090 */
+    union { /* +0x090 */
+        char *p;
+        int s32;
+    } f_90;
+    union { /* +0x094 */
+        char *p;
+        int s32;
+    } f_94;
     union { /* +0x098 */
+        char *p;
         int s32;
         void *vp;
     } f_98;
     union { /* +0x09c */
+        char *p;
         int s32;
         void *vp;
     } f_9c;

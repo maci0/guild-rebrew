@@ -18,8 +18,8 @@ typedef struct
 } Stats;
 // SIZE 0xb8
 
-char* __cdecl gm_QueryEntities(int list, int a, int b, ...);
-char* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int list, int a, int b, ...);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl gm_GetStorageSlotCapacity(char* q, int id);
 float __cdecl eval_ObjektPreis2Credits(int id, int n);
 
@@ -34,8 +34,8 @@ int __cdecl gm_CalcEntityInventoryStats(char* e, Stats* s)
 	if (q == 0) {
 		return 0;
 	}
-	r = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (q + 0x14), 1, 5);
-	s->x0 = *(unsigned char*) (q + 0x1c);
+	r = (OBJECT_INSTANCE*) gm_QueryEntities(((OBJECT_INSTANCE*) q)->children, 1, 5);
+	s->x0 = ((OBJECT_INSTANCE*) q)->f_1c.u8[0];
 	while (r != 0) {
 		s->x68[s->n] = r->f_e;
 		s->x8[s->n] = gm_GetStorageSlotCapacity(q, r->type.u16);

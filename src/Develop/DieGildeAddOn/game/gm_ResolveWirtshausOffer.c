@@ -1,5 +1,6 @@
 // SIZE 0x58
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Deal {
 	int price;
 	int tax;
@@ -50,7 +51,7 @@ int __cdecl gm_ResolveWirtshausOffer(unsigned char* e, Deal* o, int kind)
 	o->price = 0;
 	k = gm_PickWirtshausGuest(kind);
 	o->x54 = 0;
-	pr = gm_AmountToUnits(gm_CalcPersonWealth(*(unsigned short*) e), gm_ActiveTownIndex);
+	pr = gm_AmountToUnits(gm_CalcPersonWealth(((ENTITY_SLOT*) e)->entity_index.u16), gm_ActiveTownIndex);
 	x = pr;
 	if (10000.0 > x) {
 		x = 10000.0;

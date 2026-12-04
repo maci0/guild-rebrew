@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Stat {
 	int v[9];
 } Stat;
@@ -5,7 +6,7 @@ typedef struct Stat {
 
 int __cdecl gm_CalcProzessBasePenalty(char* p);
 void __cdecl gm_GetLawEntry(int a, Stat* st);
-char* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 
 /* ADDRESS: GOLDTL 0x00493ce0 */
@@ -22,7 +23,7 @@ int __cdecl ai_ChooseProzessSentence(unsigned short* home, char* p)
 	gm_GetLawEntry(0, &st);
 	f = (5.0f - st.v[6]) * 0.1f + 0.7f;
 	q = gm_LookupEntityRecordById(*(int*) (p + 0x18));
-	d = gm_CalcEntityFavor(*(unsigned short*) q, *home, 1);
+	d = gm_CalcEntityFavor(((ENTITY_SLOT*) q)->entity_index.u16, *home, 1);
 	if (!(d > f * 66.666f)) {
 		if (d > f * 33.333f) {
 			r += 1;

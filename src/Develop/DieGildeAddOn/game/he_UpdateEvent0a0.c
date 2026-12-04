@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -38,15 +39,15 @@ void __cdecl he_UpdateEvent0a0(char* p)
     int r;
     int gfx;
 
-    if (*(int*) (p + 0x84) != -1 && cm_GetCommandStatus(*(int*) (p + 0x84)) == 0)
+    if (((HE_ACTION_RECORD*) p)->f_84 != -1 && cm_GetCommandStatus(((HE_ACTION_RECORD*) p)->f_84) == 0)
         return;
-    if (*(int*) (p + 0x70) == -1 || *(int*) (p + 0x70) == -2) {
+    if (((HE_ACTION_RECORD*) p)->f_70 == -1 || ((HE_ACTION_RECORD*) p)->f_70 == -2) {
         he_FreeAction(p);
         return;
     }
-    if (*(int*) (p + 0x70) == 0) {
+    if (((HE_ACTION_RECORD*) p)->f_70 == 0) {
         wnd = 0;
-        s = gm_SearchTable67(*(int*) (p + 0x10));
+        s = gm_SearchTable67(((HE_ACTION_RECORD*) p)->f_10);
         if (s != 0)
             wnd = gm_QueryEntities(s->f_5d.s32, 1, 0, 0x27f);
         gm_AddTime(p + 0x52, 2, 0, 0);
@@ -64,16 +65,16 @@ void __cdecl he_UpdateEvent0a0(char* p)
             if (e != 0) {
                 e->f_104 = wnd->entity_id.s32;
                 e->f_c8c = 1;
-                evt_CallScriptFunction(e, 1, *(int*) (p + 0xac));
+                evt_CallScriptFunction(e, 1, ((HE_ACTION_RECORD*) p)->f_ac.s32);
             }
             d3_SelectSceneContext(gfx, 1);
         }
-        *(int*) (p + 0x58) = 0;
-        *(int*) (p + 0x70) = 1;
+        ((HE_ACTION_RECORD*) p)->f_58 = 0;
+        ((HE_ACTION_RECORD*) p)->f_70 = 1;
         return;
     }
-    if (*(int*) (p + 0x70) == 1 && (*(u8*) (p + 0x78) & 4) == 0) {
+    if (((HE_ACTION_RECORD*) p)->f_70 == 1 && (((HE_ACTION_RECORD*) p)->flags.u8 & 4) == 0) {
         he_AwardEvent0a0Bonus(p);
-        *(int*) (p + 0x84) = cm_SendSetHE(-1, p);
+        ((HE_ACTION_RECORD*) p)->f_84 = cm_SendSetHE(-1, p);
     }
 }

@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char g_6a59fc[];
 extern char g_7f4c00[];
 extern int g_100f884;
@@ -34,19 +35,19 @@ void __cdecl he_RunSkillDuelEvent(char* a0)
 	char* a;
 
 	a = a0;
-	entityA = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (a + 0xac));
-	v4 = gm_LookupEntityRecordById(*(int*) (a + 0xb0));
-	entityC = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (a + 0xb4));
-	if (*(int*) (a + 0x70) == -2 || entityA == 0 || v4 == 0 || entityC == 0) {
+	entityA = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) a)->f_ac.s32);
+	v4 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) a)->f_b0);
+	entityC = (ENTITY_SLOT*) gm_LookupEntityRecordById(((HE_ACTION_RECORD*) a)->f_b4.s32);
+	if (((HE_ACTION_RECORD*) a)->f_70 == -2 || entityA == 0 || v4 == 0 || entityC == 0) {
 		he_FreeAction(a);
 		if (*(int*) (a + 0x74) != 0)
 			d2_CloseActionPopup(a);
 		return;
 	}
-	if (*(int*) (a + 0x70) == -1 ||
+	if (((HE_ACTION_RECORD*) a)->f_70 == -1 ||
 	    (entityC->entity_state.c != 6 && entityC->entity_state.c != 7))
-		*(int*) (a + 0x70) = 2;
-	switch (*(int*) (a + 0x70)) {
+		((HE_ACTION_RECORD*) a)->f_70 = 2;
+	switch (((HE_ACTION_RECORD*) a)->f_70) {
 	case 0:
 		d2_CreateActionPopupSlot(a, 0, 0, (char*) ((int) &g_6a59fc + 0x14), 0x5ec);
 		if (*(int*) (a + 0x74) == 0) {
@@ -59,12 +60,12 @@ void __cdecl he_RunSkillDuelEvent(char* a0)
 		*(pos14_7f4c00*) (a + 0x52) = gm_GameTime;
 		gm_AddTime(a + 0x52, 0x18, 0, 0);
 		d3snd_PlaySoundEffect(-7, 0, (char*) &g_6a59fc, 0);
-		(*(int*) (a + 0x70))++;
+		(((HE_ACTION_RECORD*) a)->f_70)++;
 		return;
 	case 1:
 		if (gm_CompareGameTime((void*) &g_7f4c00, a0 + 0x52) > 0) {
 			d2_CloseActionPopup(a);
-			*(int*) (a + 0x70) = 2;
+			((HE_ACTION_RECORD*) a)->f_70 = 2;
 			return;
 		}
 		if (g_100f884 == *(int*) (*(int*) (a + 0x74) + 8) &&

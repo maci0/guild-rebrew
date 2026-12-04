@@ -1,11 +1,12 @@
-int __cdecl gm_GetBardEventEntry(int a);
+#include "Develop/DieGildeAddOn/game/bard_event.h"
+BARD_EVENT* __cdecl gm_GetBardEventEntry(int a);
 
 /* ADDRESS: GOLDTL 0x004ac2c0 */
 /* ADDRESS: GOLDDE 0x0049a600 */
 unsigned short __cdecl d2_GetBardPoemTextId(unsigned short a0, unsigned short a1)
 {
 	unsigned short v;
-	int r;
+	BARD_EVENT* r;
 
 	v = a1;
 	if (v >= 9) {
@@ -13,7 +14,7 @@ unsigned short __cdecl d2_GetBardPoemTextId(unsigned short a0, unsigned short a1
 	}
 	r = gm_GetBardEventEntry(a0);
 	if (r != 0) {
-		if (*(int *) (r + 8) == 0) {
+		if (r->f_8 == 0) {
 			return v + 0x1e2b;
 		}
 		return v + 0x1e35;

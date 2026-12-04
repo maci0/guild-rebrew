@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern int d2_DialogButtonAction, io_RightButtonReleased, d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* Runs the town trade/settlement dialog: opens the window, collects the shop
@@ -35,7 +36,7 @@ void __cdecl he_AssignActionSlot(void*, int, int, int);
 void __cdecl d2_ShowModalMessageBox(int, int);
 int __cdecl d2_CanCloseWindowDuringTutorial(void);
 void __cdecl d3_EndCameraAndUiMode(void);
-int __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl gm_GetMsgField(int, int);
 void __cdecl itoa(int, int*, int);
 void __cdecl d2_SetLabelText(int, int*);
@@ -71,6 +72,7 @@ unsigned int __cdecl d2_RunProduktionDialog(unsigned char* building)
 	int rect2;
 	int list[10];
 	char tmpl[0xf8];
+	HE_MESSAGE_HEADER* tmpl_record = (HE_MESSAGE_HEADER*) tmpl;
 	unsigned short v3;
 
 	p = building;
@@ -207,9 +209,9 @@ unsigned int __cdecl d2_RunProduktionDialog(unsigned char* building)
 									if (val != 0xffff) {
 										int got;
 
-										got = gm_QueryEntities(*(int*) (entry + 0x14), 1, 0, val);
+										got = gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, val);
 										if (!got ||
-										    *(int*) (got + 0xe) < (int) q[-4]) {
+										    ((OBJECT_INSTANCE*) got)->f_e < (int) q[-4]) {
 											ok = 0;
 										}
 									}
@@ -241,21 +243,21 @@ unsigned int __cdecl d2_RunProduktionDialog(unsigned char* building)
 										}
 										v34 = *(unsigned int*) (p + 1);
 										tmpl[0x04] = 4;
-										*(unsigned int*) (tmpl + 0x08) = v33;
-										*(int*) (tmpl + 0x0c) = v34;
-										*(int*) (tmpl + 0x10) = 0;
-										*(int*) (tmpl + 0x14) = 0;
-										*(int*) (tmpl + 0x28) = *(int*) 0x7f4c00;
-										*(int*) (tmpl + 0x2c) = *(int*) 0x7f4c04;
-										*(int*) (tmpl + 0x30) = *(int*) 0x7f4c08;
-										*(unsigned short*) (tmpl + 0x34) =
+										tmpl_record->f_8.u32 = v33;
+										tmpl_record->f_c = v34;
+										tmpl_record->f_10 = 0;
+										tmpl_record->f_14 = 0;
+										tmpl_record->f_28 = *(int*) 0x7f4c00;
+										tmpl_record->f_2c.s32 = *(int*) 0x7f4c04;
+										tmpl_record->f_30 = *(int*) 0x7f4c08;
+										tmpl_record->f_34.u16 =
 										    *(unsigned short*) 0x7f4c0c;
 										tmpl[0x36] = 1;
 										*(unsigned short*) (tmpl + 0x58) =
 										    *(unsigned short*) (row + 0x779160);
 										*(int*) (tmpl + 0x5c) = 0xffffffff;
 										*(int*) (tmpl + 0x68) = v34;
-										*(int*) (tmpl + 0x6c) = *(int*) (entry + 2);
+										*(int*) (tmpl + 0x6c) = ((OBJECT_INSTANCE*) entry)->entity_id.s32;
 										found = cm_SendCopyEntityData(tmpl);
 										if (found != -1) {
 											while (!cm_GetCommandStatus(found)) {
@@ -326,7 +328,7 @@ after_input:
 			OBJECT_INSTANCE* shop;
 			int* cell;
 
-			shop = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (limit + 0x14), 1, 5);
+			shop = (OBJECT_INSTANCE*) gm_QueryEntities(((OBJECT_INSTANCE*) limit)->children, 1, 5);
 			n = count;
 			if (shop) {
 				cell = (int*) (count * 0x58 + 0x779160);
@@ -380,7 +382,7 @@ after_input:
 						cells[4] = *(unsigned short*) (off + r3[-0x14] * 0x41 +
 						                               (int) lpObjektePROT);
 						if (*cells) {
-							got = gm_QueryEntities(*(int*) (entry + 0x14), 1, 0, *cells);
+							got = gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, *cells);
 							if (!(got)) {
 								*r3 = 0;
 							} else {
@@ -401,7 +403,7 @@ after_input:
 					} while (off < 0x2e);
 					*r3 = *(unsigned short*) (r3[-0x14] * 0x41 + 0x36 +
 					                          (int) lpObjektePROT) * *r3;
-					got = gm_QueryEntities(*(int*) (entry + 0x14), 1, 0, r3[-0x14]);
+					got = gm_QueryEntities(((OBJECT_INSTANCE*) entry)->children, 1, 0, r3[-0x14]);
 					if (got) {
 						r3[1] = gm_GetMsgField(entry, got);
 					} else {

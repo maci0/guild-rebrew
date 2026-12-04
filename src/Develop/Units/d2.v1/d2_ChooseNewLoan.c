@@ -1,6 +1,8 @@
 
 
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/he_message_23.h"
 #pragma intrinsic(memset)
 
 // SIZE 0x21c
@@ -63,6 +65,7 @@ void __cdecl d2_ChooseNewLoan(char* p)
 {
 	struct line list[3];
 	char ev[0xf8];
+	HE_MESSAGE_HEADER* ev_record = (HE_MESSAGE_HEADER*) ev;
 	struct want src[3];
 	int i;
 	int h;
@@ -108,18 +111,18 @@ void __cdecl d2_ChooseNewLoan(char* p)
 found:
 			memset(ev, 0, sizeof(ev));
 			ev[4] = 0x23;
-			*(int*) (ev + 8) = ((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (p + 0x27)].entity_id;
-			*(int*) (ev + 0xc) = *(int*) (p + 1);
-			*(int*) (ev + 0x28) = (*(int*)&gm_GameTime);
-			*(int*) (ev + 0x2c) = (*(int*)&gm_GameTimeHour);
-			*(int*) (ev + 0x30) = gm_GameTimeSliceDword;
-			*(short*) (ev + 0x34) = gm_GameTimeTailWord;
+			ev_record->f_8.s32 = ((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (p + 0x27)].entity_id;
+			ev_record->f_c = *(int*) (p + 1);
+			ev_record->f_28 = (*(int*)&gm_GameTime);
+			ev_record->f_2c.s32 = (*(int*)&gm_GameTimeHour);
+			ev_record->f_30 = gm_GameTimeSliceDword;
+			ev_record->f_34.s16 = gm_GameTimeTailWord;
 			ev[0x36] = 0x12;
-			*(int*) (ev + 0x58) = *(int*) (p + 1);
-			*(int*) (ev + 0x5c) = ((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
-			*(int*) (ev + 0x60) = list[i].n;
-			*(int*) (ev + 0x64) = list[i].x;
-			*(int*) (ev + 0x6c) = list[i].y;
+			((HE_MESSAGE_23*) ev)->f_58 = *(int*) (p + 1);
+			((HE_MESSAGE_23*) ev)->f_5c = ((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+			((HE_MESSAGE_23*) ev)->f_60 = list[i].n;
+			((HE_MESSAGE_23*) ev)->f_64 = list[i].x;
+			((HE_MESSAGE_23*) ev)->f_6c = list[i].y;
 			cm_RequestTransferCurrencyNoKill(((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, *(int*) (p + 1), gm_ActiveTownIndex, list[i].n);
 			r = cm_SendCopyEntityData(ev);
 			while (cm_GetCommandStatus(r) == 0) {

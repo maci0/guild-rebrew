@@ -7,6 +7,8 @@
 #include <stdio.h>
 
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
+#include "Develop/Units/d2.v1/d2_ply_bank.h"
+#include "Develop/Units/d2.v1/d2_surface_record.h"
 typedef struct { int left, top, right, bottom; } SHAPE_PACK_RECT;
 typedef struct { int word[6]; } SHAPE_PACK_HDR;
 
@@ -47,7 +49,7 @@ char* __cdecl d2_BuildShapeBank(char* list)
 	char* bank;
 	char* shape;
 	D2_SHAPE_ENTRY* node;
-	char* surf;
+	D2_SURFACE_RECORD* surf;
 	char* base;
 	char* uv;
 	int count;
@@ -76,17 +78,17 @@ char* __cdecl d2_BuildShapeBank(char* list)
 
 	flag = 0;
 	bank = m_alloc(0x20, "plyshpbank");
-	*(unsigned short*) (bank + 4) = 0;
-	*(unsigned int*) bank = *(unsigned char*) (list + 9);
-	*(unsigned short*) (bank + 6) = *(unsigned short*) (list + 0x2c);
-	*(unsigned short*) (bank + 8) = *(unsigned short*) (list + 0x2e);
-	*(unsigned char*) (bank + 0x14) = *(unsigned char*) (list + 0x42);
-	*(unsigned short*) (bank + 0x16) = *(unsigned short*) (list + 0x43);
-	*(int*) (bank + 0x18) = (int) m_alloc(*(unsigned short*) (list + 0x2a) << 2, "plyshpshapes");
-	if (*(unsigned int*) bank == 2)
-		*(int*) (bank + 0x1c) = 0;
+	((D2_PLY_BANK*) bank)->f_4.u16 = 0;
+	((D2_PLY_BANK*) bank)->f_0 = *(unsigned char*) (list + 9);
+	((D2_PLY_BANK*) bank)->f_6 = *(unsigned short*) (list + 0x2c);
+	((D2_PLY_BANK*) bank)->f_8 = *(unsigned short*) (list + 0x2e);
+	((D2_PLY_BANK*) bank)->f_14 = *(unsigned char*) (list + 0x42);
+	((D2_PLY_BANK*) bank)->f_16 = *(unsigned short*) (list + 0x43);
+	((D2_PLY_BANK*) bank)->f_18 = (int) m_alloc(*(unsigned short*) (list + 0x2a) << 2, "plyshpshapes");
+	if (((D2_PLY_BANK*) bank)->f_0 == 2)
+		((D2_PLY_BANK*) bank)->f_1c = 0;
 	else
-		*(int*) (bank + 0x1c) = 1;
+		((D2_PLY_BANK*) bank)->f_1c = 1;
 	maxw = -1;
 	if (*(unsigned short*) (list + 0x2a) > 1 &&
 	    (*(unsigned short*) (list + 0x2c) >= 0x80 || *(unsigned short*) (list + 0x2e) >= 0x80)) {
@@ -112,7 +114,7 @@ char* __cdecl d2_BuildShapeBank(char* list)
 		    2.0f < (float) maxh / (float) minh)
 			flag = 1;
 	}
-	if ((int) *(unsigned short*) (bank + 6) > g_67dac0 || *(unsigned short*) (bank + 6) > 0x200 || flag) {
+	if ((int) ((D2_PLY_BANK*) bank)->f_6 > g_67dac0 || ((D2_PLY_BANK*) bank)->f_6 > 0x200 || flag) {
 		for (i = 0; i < (int) *(unsigned short*) (list + 0x2a); i++) {
 			shape = d2_GetShapeListEntry(list, i);
 			sz = d2_NextPowerOfTwo(*(unsigned short*) (shape + 6) < *(unsigned short*) (shape + 0xa)
@@ -172,7 +174,7 @@ char* __cdecl d2_BuildShapeBank(char* list)
 						hdr[0xa] = 0x35545844;
 					else
 						hdr[0xa] = g_67dab8;
-					surf = d2_CreateSurface(hdr, 0);
+					surf = (D2_SURFACE_RECORD*) d2_CreateSurface(hdr, 0);
 					srcRect.top = (j / sourceCols) * sz;
 					srcRect.bottom = srcRect.top + sz;
 					srcRect.left = (j % sourceCols) * sz;
@@ -191,9 +193,9 @@ char* __cdecl d2_BuildShapeBank(char* list)
 								srcRect.bottom = srcRect.top + sz;
 								srcRect.left = (y % sourceCols) * sz;
 								srcRect.right = srcRect.left + sz;
-								D3DXLoadSurfaceFromSurface(*(int*) (surf + 0x24), 0, (int*) &dstRect, *(int*) (base + 0x24), 0, (int*) &srcRect, -1, 0xff000000);
-								*(float*) (node->f_30.s32 + y * 0xc) = (float) dstRect.left / (float) *(int*) (surf + 0x54);
-								*(float*) (node->f_30.s32 + y * 0xc + 4) = (float) dstRect.top / (float) *(int*) (surf + 0x58);
+								D3DXLoadSurfaceFromSurface(surf->f_24.s32, 0, (int*) &dstRect, ((D2_SURFACE_RECORD*) base)->f_24.s32, 0, (int*) &srcRect, -1, 0xff000000);
+								*(float*) (node->f_30.s32 + y * 0xc) = (float) dstRect.left / (float) surf->f_54;
+								*(float*) (node->f_30.s32 + y * 0xc + 4) = (float) dstRect.top / (float) surf->f_58;
 								*(int*) (node->f_30.s32 + y * 0xc + 8) = (int) surf;
 								rows++;
 								y++;
@@ -203,14 +205,14 @@ char* __cdecl d2_BuildShapeBank(char* list)
 						}
 					}
 					else {
-						D3DXLoadSurfaceFromSurface(*(int*) (surf + 0x24), 0, 0, *(int*) (base + 0x24), 0, (int*) &srcRect, -1, 0xff000000);
+						D3DXLoadSurfaceFromSurface(surf->f_24.s32, 0, 0, ((D2_SURFACE_RECORD*) base)->f_24.s32, 0, (int*) &srcRect, -1, 0xff000000);
 						*(int*) (node->f_30.s32 + j * 0xc) = 0;
 						*(int*) (node->f_30.s32 + j * 0xc + 4) = 0;
 						*(int*) (node->f_30.s32 + j * 0xc + 8) = (int) surf;
 					}
 					*(int*) (node->f_28.s32 + j * 4) = (int) surf;
-					d2_UpdateTextureBytes(surf);
-					g_772610 = g_772610 + *(int*) (surf + 0x4c);
+					d2_UpdateTextureBytes((char *) surf);
+					g_772610 = g_772610 + surf->f_4c;
 					g_77260c = g_77260c + 1;
 					j++;
 				} while (j < sheets);
@@ -230,7 +232,7 @@ char* __cdecl d2_BuildShapeBank(char* list)
 		}
 	}
 	else {
-		if (!d2_ComputeShapeSheetSizes(count, *(unsigned short*) (bank + 6), *(unsigned short*) (bank + 8), &split, sizes, 1)) {
+		if (!d2_ComputeShapeSheetSizes(count, ((D2_PLY_BANK*) bank)->f_6, ((D2_PLY_BANK*) bank)->f_8, &split, sizes, 1)) {
 			m_FreeTracked(bank);
 			return 0;
 		}
@@ -247,28 +249,28 @@ char* __cdecl d2_BuildShapeBank(char* list)
 			hdr[0xa] = g_67dab8;
 			hdr[1] = sz;
 			hdr[2] = sz;
-			surf = d2_CreateSurface(hdr, 0);
+			surf = (D2_SURFACE_RECORD*) d2_CreateSurface(hdr, 0);
 			g_77260c = g_77260c + 1;
 			if (surf == 0) {
 				m_FreeTracked(bank);
 				return 0;
 			}
-			if (d2_LockSurface(surf) != 0) {
-				cols = sz / (int) *(unsigned short*) (bank + 6);
-				rows = sz / (int) *(unsigned short*) (bank + 8);
+			if (d2_LockSurface((char *) surf) != 0) {
+				cols = sz / (int) ((D2_PLY_BANK*) bank)->f_6;
+				rows = sz / (int) ((D2_PLY_BANK*) bank)->f_8;
 				cells = rows * cols;
 				j = 0;
 				if (cells >= 1) {
 					while (x < (int) *(unsigned short*) (list + 0x2a)) {
-						y = (int) *(unsigned short*) (bank + 6) * (j % cols);
-						n = (int) *(unsigned short*) (bank + 8) * (j / cols);
+						y = (int) ((D2_PLY_BANK*) bank)->f_6 * (j % cols);
+						n = (int) ((D2_PLY_BANK*) bank)->f_8 * (j / cols);
 						shape = d2_GetShapeListEntry(list, x);
 						if (g_67dab8 != 0x15) {
 							if (g_67dab8 == 0x19)
-								d2_BlitRgb24ShapeToSurface(y, n, shape, surf);
+								d2_BlitRgb24ShapeToSurface(y, n, shape, (char *) surf);
 						}
 						else {
-							d2_DrawShapeToArgbSurface(y, n, shape, surf);
+							d2_DrawShapeToArgbSurface(y, n, shape, (char *) surf);
 						}
 						node = d2_AllocShapeBuffer(1, 1);
 						node->f_0.u16 = *(unsigned short*) (shape + 4);
@@ -289,15 +291,15 @@ char* __cdecl d2_BuildShapeBank(char* list)
 							break;
 					}
 				}
-				d2_UnlockSurface(surf);
+				d2_UnlockSurface((char *) surf);
 				sprintf(path, "d:\\develop\\d2_test\\textures\\surf%02i.bmp", g_77260c);
-				if (g_67dabc != 0 && *(int*) (bank + 0x1c) != 0) {
+				if (g_67dabc != 0 && ((D2_PLY_BANK*) bank)->f_1c != 0) {
 					memset(hdr, 0, 0x17 * 4);
-					hdr[1] = *(int*) (surf + 4);
-					hdr[2] = *(int*) (surf + 8);
+					hdr[1] = surf->f_4;
+					hdr[2] = surf->f_8;
 					hdr[0xa] = 0x35545844;
 					base = d2_CreateSurface(hdr, 0);
-					D3DXLoadSurfaceFromSurface(*(unsigned int*) (base + 0x24), 0, 0, *(unsigned int*) (surf + 0x24), 0, 0, -1, 0xff000000);
+					D3DXLoadSurfaceFromSurface(((D2_SURFACE_RECORD*) base)->f_24.u32, 0, 0, surf->f_24.u32, 0, 0, -1, 0xff000000);
 					for (k = firstShape; k < x; k++) {
 						D2_SHAPE_ENTRY* sn;
 
@@ -305,19 +307,19 @@ char* __cdecl d2_BuildShapeBank(char* list)
 						*(int*) (sn->f_28.s32) = (int) base;
 						*(int*) (sn->f_28.s32 + 0x48) = *(int*) (sn->f_28.s32 + 0x48) + 1;
 					}
-					d2_ReleaseSurface(surf);
+					d2_ReleaseSurface((char *) surf);
 					d2_UpdateTextureBytes(base);
-					g_772610 = g_772610 + *(int*) (base + 0x4c);
+					g_772610 = g_772610 + ((D2_SURFACE_RECORD*) base)->f_4c;
 				}
 				else {
-					g_772610 = g_772610 + *(int*) (surf + 0x4c);
+					g_772610 = g_772610 + surf->f_4c;
 				}
 			}
 			sheets++;
 		} while (sheets < split);
 	}
 done:
-	if (*(short*) (bank + 4) == *(short*) (list + 0x2a))
+	if (((D2_PLY_BANK*) bank)->f_4.s16 == *(short*) (list + 0x2a))
 		return bank;
 	__asm { int 3 }
 	ReportClientMessage("Invalid shapebank created...");

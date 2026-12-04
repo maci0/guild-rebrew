@@ -1,3 +1,6 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #if defined(REBREW_GOLD)
 #define WIRT_ENTITY_BASE 0x770b80
 #define WIRT_ENTITY_ACTIVE 0x770b88
@@ -53,9 +56,9 @@ int __cdecl gm_ExecuteDiceStage();
 int __cdecl ai_EvalBlackjackAction();
 int __cdecl gm_UpdateDiceGameState();
 int __cdecl cm_RequestTransferCurrencyNoKill();
-int __cdecl gm_NextEntityQueryMatch();
-int __cdecl gm_QueryEntities();
-int __cdecl gm_StartFilteredEntitySearch();
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch();
+OBJECT_INSTANCE* __cdecl gm_QueryEntities();
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch();
 int __cdecl gm_GetEntityTableEntry();
 int __cdecl gm_AmountToUnits(int a,unsigned char b);
 int __cdecl gm_CalcPersonWealth(unsigned short a);
@@ -368,7 +371,7 @@ label_5a1b81:
                 if (*(char *)((unsigned int)(*&gm_LocalPlayerSlot) * 0x21c + WIRT_ENTITY_ACTIVE)) {
                   d2_ShowWirtshausRoundResult(&v14,windowId);
                   if (((v13[1] == 5 && v3 == v13[2]) || (v13[1] == 6 && v3 == v21[0])))
-                    cm_RequestTransferCurrencyNoKill(*(unsigned int *)(v3 + 4),0xffffffff,0,v34);
+                    cm_RequestTransferCurrencyNoKill(((ENTITY_SLOT*) v3)->entity_id.u32,0xffffffff,0,v34);
                   do {
                     if (io_RightButtonReleased)
                       d2_DialogCloseRequested = 1;

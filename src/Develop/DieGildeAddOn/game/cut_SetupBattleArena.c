@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 int __cdecl cut_StartSceneCutscene(char *);
 int __cdecl d3_UpdateWeatherAndSkyBlend(void);
 void __cdecl d3_ResetSkyDomeNormals(int, int);
@@ -395,7 +396,7 @@ void __cdecl cut_SetupBattleArena(COMBAT_CUTSCENE_DLG *arg)
 					containerId = *(int *) (ent + 0x14);
 					v10 = gm_QueryEntities(containerId, 1, 0, 0x1dd);
 					n = 0;
-					m = gm_QueryEntities(*(int *) (v10 + 0x14), 1, 5, containerId);
+					m = gm_QueryEntities(((OBJECT_INSTANCE*) v10)->children, 1, 5, containerId);
 					while (n < 3 && m != 0) {
 						slots[n] = m;
 						n++;

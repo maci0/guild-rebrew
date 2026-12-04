@@ -1,4 +1,5 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 extern unsigned char gm_ActiveTownIndex;
@@ -6,7 +7,7 @@ extern unsigned char gm_ActiveTownIndex;
 int __cdecl gm_SumStraftatSeverity(int);
 int __cdecl gm_CountStraftatenForEntity(int);
 unsigned short __cdecl gm_RandomMod(int);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 char* __cdecl gm_AddObjekt(void);
 int __cdecl gm_GetSeasonTreasury(char*, unsigned char);
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -40,8 +41,8 @@ int __cdecl ai_StartAblassKaufen(int unused, char* e, int busy, char* out, char*
 			p = gm_StartFilteredEntitySearch(1, 5, 7);
 			if (p != 0) {
 				do {
-					if (*(unsigned short*) (p + 0x27) != 0xffff &&
-					    *(unsigned short*) (p + 0x27) != *(unsigned short*) e && !(p[0x5a] & 1)) {
+					if (((BUILDING_RECORD*) p)->slot_index.u16 != 0xffff &&
+					    ((BUILDING_RECORD*) p)->slot_index.u16 != *(unsigned short*) e && !(p[0x5a] & 1)) {
 						list[n] = p;
 						n++;
 					}

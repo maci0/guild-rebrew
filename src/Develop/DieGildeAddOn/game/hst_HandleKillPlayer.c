@@ -1,4 +1,5 @@
-char* __cdecl gm_LookupEntityRecordById(int);
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 float __cdecl gm_GetEntityHealth(char*);
 float __cdecl gm_ApplyEntityHealthDelta(unsigned short, int);
 
@@ -13,7 +14,7 @@ int __cdecl hst_HandleKillPlayer(char* record, int index)
 	if (record != 0 && index < 8) {
 		p = gm_LookupEntityRecordById(*(int*) (record + index * 8 + 4));
 		if (p != 0) {
-			gm_ApplyEntityHealthDelta(*(short*) p, -(gm_GetEntityHealth(p) + 1.0f));
+			gm_ApplyEntityHealthDelta(((ENTITY_SLOT*) p)->entity_index.s16, -(gm_GetEntityHealth(p) + 1.0f));
 			return 1;
 		}
 	}

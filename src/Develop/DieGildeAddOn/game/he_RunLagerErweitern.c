@@ -1,6 +1,9 @@
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* cm_PacketDeltaBase;
 extern char gm_EntityIdField[];
@@ -14,36 +17,36 @@ void __cdecl cm_BeginPacketFieldDelta(char*, int);
 int __cdecl cm_AppendPacketFieldValue(unsigned char, unsigned char, int, void*);
 void __cdecl cm_RequestChangeAttribute(void);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, ...);
-int __cdecl gm_FindBuildingOwner(int);
-int __cdecl gm_FindBuildingPrimarySlot(void*);
+ENTITY_SLOT* __cdecl gm_FindBuildingOwner(int);
+OBJECT_INSTANCE* __cdecl gm_FindBuildingPrimarySlot(void*);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 
 /* ADDRESS: GOLDTL 0x0055ffe0 */
 /* ADDRESS: GOLDDE 0x005461b0 */
-void __cdecl he_RunLagerErweitern(char* action)
+void __cdecl he_RunLagerErweitern(HE_ACTION_RECORD* action)
 {
 	char* q;
 	char buf[1024];
 	int v5[2];
 	BUILDING_RECORD* ent;
-	char* info;
-	int cat;
+	ENTITY_SLOT* info;
+	OBJECT_INSTANCE* cat;
 	int msg;
 	int px;
 	int entityId;
 	int categoryId;
 
-	switch (*(int*) (action + 0x70)) {
+	switch (action->f_70) {
 	case 0:
-		*(int*) (action + 0x70) = *(int*) (action + 0x70) + 1;
+		action->f_70 = action->f_70 + 1;
 		return;
 	case 1:
-		q = action + 0x52;
+		q = ((char *) action) + 0x52;
 		break;
 	case 0xfffffffe:
 	case 0xffffffff:
-		he_FreeAction(action);
+		he_FreeAction((char *) action);
 		return;
 	default:
 		return;
@@ -51,28 +54,28 @@ void __cdecl he_RunLagerErweitern(char* action)
 	if (gm_CompareGameTime(q, (char*) &gm_GameTime) >= 0)
 		return;
 	v5[1] = 1;
-	gm_ResolveEntityById(0, (void**) v5, 0, *(unsigned int*) (action + 0xac));
+	gm_ResolveEntityById(0, (void**) v5, 0, *(unsigned int*) (((char *) action) + 0xac));
 	if (v5[0]) {
 		cm_BeginPacketFieldDelta((char*) v5[0], *(int*) ((char*) v5[0] + 2));
 		cm_AppendPacketFieldValue(4, 1, (v5[0] - (int) cm_PacketDeltaBase) + 0xe, &v5[1]);
 		cm_RequestChangeAttribute();
-		if (--*(int*) (action + 0xb0) <= 0) {
+		if (--action->f_b0 <= 0) {
 		msg = 0x606;
-		ent = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (action + 0x10));
+		ent = gm_StartFilteredEntitySearch(1, 1, *(unsigned int*) (((char *) action) + 0x10));
 		if (ent) {
-			info = (char*) gm_FindBuildingOwner((int) ent);
-			if (info != 0 && (*(unsigned char*) (info + 0x1b4) & 1))
+			info = gm_FindBuildingOwner((int) ent);
+			if (info != 0 && (info->f_1b4.u8 & 1))
 				msg = 0x60b;
 			cat = gm_FindBuildingPrimarySlot(ent);
 			io_FormatTextBuffer(buf, 0x1bbb, ent);
 
 
 			if (cat) {
-				categoryId = *(int*) ((char*) cat + 2); entityId = ent->entity_id.s32;
-				px = *(int*) (gm_EntityIdField + (*(unsigned short*) (action + 8)) * 0x21c);
+				categoryId = cat->entity_id.s32; entityId = ent->entity_id.s32;
+				px = *(int*) (gm_EntityIdField + (action->house) * 0x21c);
 				he_MessageBoxQuickjump(px, -1, buf, 0, msg, entityId, categoryId, 0, 0);
 			} else { entityId = ent->entity_id.s32;
-				px = *(int*) (gm_EntityIdField + (*(unsigned short*) (action + 8)) * 0x21c);
+				px = *(int*) (gm_EntityIdField + (action->house) * 0x21c);
 				he_MessageBoxQuickjump(px, -1, buf, 0, msg, entityId, -1, 0, 0);
 			}
 		}
@@ -85,5 +88,5 @@ void __cdecl he_RunLagerErweitern(char* action)
 	else {
 		ReportClientMessage("he_RunLagerErweitern():Wrong LagerID...");
 	}
-	he_FreeAction(action);
+	he_FreeAction((char *) action);
 }

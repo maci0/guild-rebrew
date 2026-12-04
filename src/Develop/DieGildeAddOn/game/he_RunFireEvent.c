@@ -1,5 +1,7 @@
 /* Native Gold fire-event sound operands at 0x005647b9/0x00564a6d. */
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char str_Brand_Beginn[13];
 extern char str_Brand_Ende[11];
 
@@ -39,19 +41,20 @@ void __cdecl he_RunFireEvent(char* a0)
 	float p2[4];
 	float d;
 	char m[0xf8];
+	HE_MESSAGE_HEADER* m_record = (HE_MESSAGE_HEADER*) m;
 	char* rec;
 	BUILDING_RECORD* cand;
 	char* e;
 
 	found = 0;
 	best = 1.0e8f;
-	switch (*(int*) (a0 + 0x70)) {
+	switch (((HE_ACTION_RECORD*) a0)->f_70) {
 	case 0:
 		d3snd_QueueSound(-8, 0, str_Brand_Beginn, -1, 100);
-		*(int*) (a0 + 0x70) += 1;
+		((HE_ACTION_RECORD*) a0)->f_70 += 1;
 		return;
 	case 1:
-		rec = gm_StartFilteredEntitySearch(1, 1, *(int*) (a0 + 0xec));
+		rec = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) a0)->f_ec);
 		for (i = 0x10, e = a0 + 0xac; i != 0; i--, e += 4) {
 			if (rec == 0) {
 				continue;
@@ -76,34 +79,34 @@ void __cdecl he_RunFireEvent(char* a0)
 			}
 		}
 		if (found != 0) {
-			*(int*) (a0 + 0xec) = found->entity_id.s32;
+			((HE_ACTION_RECORD*) a0)->f_ec = found->entity_id.s32;
 		} else {
-			*(int*) (a0 + 0xec) = -1;
+			((HE_ACTION_RECORD*) a0)->f_ec = -1;
 		}
 		*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
-		*(int*) (a0 + 0x70) += 1;
+		((HE_ACTION_RECORD*) a0)->f_70 += 1;
 		return;
 	case 2:
-		if (*(int*) (a0 + 0xec) != -1) {
-			rec = gm_StartFilteredEntitySearch(1, 1, *(int*) (a0 + 0xec));
+		if (((HE_ACTION_RECORD*) a0)->f_ec != -1) {
+			rec = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) a0)->f_ec);
 			n = 0;
 			if (rec != 0) {
 				e = a0 + 0xac;
 				while (n < 0x10) {
 					if (*(int*) e == *(int*) (rec + 1)) {
 						*(int*) e = -1;
-						*(int*) (m + 0x28) = *(int*) &gm_GameTime;
-						*(int*) (m + 0x30) = gm_GameTimeSliceDword;
+						m_record->f_28 = *(int*) &gm_GameTime;
+						m_record->f_30 = gm_GameTimeSliceDword;
 						m[4] = 0x4f;
 						m[0x36] = 2;
 						*(int*) (m + 0x5c) = 0x19;
 						m[0xb0] = 1;
-						*(int*) (m + 8) = *(int*) (gm_EntityIdField + *(unsigned short*) (a0 + 8) * 0x21c);
-						*(int*) (m + 0xc) = *(int*) (rec + 1);
-						*(int*) (m + 0x2c) = gm_GameTimeHour;
+						m_record->f_8.s32 = *(int*) (gm_EntityIdField + ((HE_ACTION_RECORD*) a0)->house * 0x21c);
+						m_record->f_c = *(int*) (rec + 1);
+						m_record->f_2c.s32 = gm_GameTimeHour;
 						*(int*) (m + 0x58) = *(int*) (rec + 1);
-						*(short*) (m + 0x34) = gm_GameTimeTailWord;
-						*(int*) (m + 0xa4) = *(int*) (a0 + 4);
+						m_record->f_34.s16 = gm_GameTimeTailWord;
+						*(int*) (m + 0xa4) = ((HE_ACTION_RECORD*) a0)->serial;
 						cm_SendCopyEntityData(m);
 					}
 					n++;
@@ -112,14 +115,14 @@ void __cdecl he_RunFireEvent(char* a0)
 			}
 			*(pos14_7f4c00*) (a0 + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (a0 + 0x52), 0, 10, 0);
-			*(int*) (a0 + 0x70) = 1;
+			((HE_ACTION_RECORD*) a0)->f_70 = 1;
 			return;
 		}
-		*(int*) (a0 + 0x70) += 1;
+		((HE_ACTION_RECORD*) a0)->f_70 += 1;
 		return;
 	case 3:
 		rec = he_StartHandlungSearch(1, 0, 0x4f);
-		while (rec != 0 && *(int*) (rec + 0xf8) != *(int*) (a0 + 4)) {
+		while (rec != 0 && *(int*) (rec + 0xf8) != ((HE_ACTION_RECORD*) a0)->serial) {
 			rec = he_fn_Handlung();
 		}
 		if (rec == 0) {

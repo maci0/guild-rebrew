@@ -13,6 +13,7 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
@@ -35,9 +36,9 @@ void __cdecl he_RunHeilen(char* u)
 	char* b;
 	float r;
 
-	switch (*(int*) (u + 0x70)) {
+	switch (((HE_ACTION_RECORD*) u)->f_70) {
 	case 0:
-		h = gm_LookupEntityRecordById(*(int*) (u + 0xac));
+		h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 		if (h == 0) {
 			break;
 		}
@@ -50,25 +51,25 @@ void __cdecl he_RunHeilen(char* u)
 			*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 10, 0);
 		} else {
-			(*(int*) (u + 0x70))++;
+			(((HE_ACTION_RECORD*) u)->f_70)++;
 		}
 		*(pos14_7f4c00*) (u + 0x60) = gm_GameTime;
 		return;
 	case 1:
-		h = gm_LookupEntityRecordById(*(int*) (u + 0xac));
-		b = gm_SearchTable67(*(int*) (u + 0x10));
+		h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
+		b = gm_SearchTable67(((HE_ACTION_RECORD*) u)->f_10);
 		if (h == 0 || b == 0) {
 			break;
 		}
 		he_AssignActionSlot(b, 0, h->entity_index.u16, 0);
 		io_FormatTextBuffer(text, 0x1a18, b, h->entity_index.u16);
-		he_MessageBoxQuickjump((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (u + 8)])->entity_id, -1, text, 0, 0x5f2, *(int*) (u + 0x10), -1, 0,
+		he_MessageBoxQuickjump((&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house])->entity_id, -1, text, 0, 0x5f2, ((HE_ACTION_RECORD*) u)->f_10, -1, 0,
 		    "_NACHRICHTEN_HS_80");
 		he_FreeAction(u);
 		return;
 	case -2:
 	case -1:
-		h = gm_LookupEntityRecordById(*(int*) (u + 0xac));
+		h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 		if (h != 0) {
 			he_AssignActionSlot(0, 0, h->entity_index.u16, 0);
 		}

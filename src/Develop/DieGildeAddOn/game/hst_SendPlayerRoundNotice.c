@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char gm_EntityIdField[];
 extern char g_85a0a4[];
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
@@ -46,8 +47,8 @@ int __cdecl hst_SendPlayerRoundNotice(void)
 		if (gm_IsSlotPlayerPerson(n) != 0) {
 			memset(msg, 0, sizeof(msg));
 			id = *(int*) rec;
-			*(int*) (msg + 8) = id;
-			*(int*) (msg + 0xc) = id;
+			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = id;
+			((HE_MESSAGE_HEADER*) msg)->f_c = id;
 			msg[4] = 0x54;
 			msg[0x36] = 9;
 			*(GAME_TIMESTAMP*) (msg + 0x28) = stamp;

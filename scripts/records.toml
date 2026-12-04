@@ -13,9 +13,20 @@
 #   field_records      - map of hex offset -> record id for pointer fields pointing to another record
 #   name_sources       - existing headers/structs or rebrew-types.toml type IDs naming offsets
 #   seed_params        - optional interprocedural parameter seeds ("fn_name:param_index")
+#   seed_locals        - reviewed allocation/stack sites ("fn_name:local_name")
+#   consumer_params    - reviewed input contracts (function + param_index)
+# Stack seeds may describe a common prefix; packed aliases preserve the original
+# array, sizeof, memset/memcpy ranges and byte-oriented calls.
 
 [settings]
 default_records = [
+    "game_time_record",
+    "hp_prod_node",
+    "preset_character",
+    "plant_info",
+    "special_object_offer",
+    "d3_shadow_patch",
+    "d3_emitter_particle",
     "entity_slot",
     "building_record",
     "object_instance",
@@ -49,9 +60,65 @@ default_records = [
     "cm_sell_objekt_cmd",
     "cm_employ_worker_cmd",
     "cm_alloc_spieler_cmd",
+    "d2_window_gold",
+    "d2_control_gold",
+    "d3_quadtree_record",
+    "d3sm_map_record",
+    "vfs_stream_record",
+    "d3_building_anim_slot",
+    "d3_draw_part_gold",
+    "d3_draw_part_tl",
+    "ch_character_record",
+    "sbs_sample_entry",
+    "sbs_set_record",
+    "he_message_envelope",
+    "d2_surface_record",
+    "d3_sky_record",
+    "sb_sample_block_header",
+    "d2_book_record",
+    "d2_ply_bank",
+    "d3_particle_system",
+    "gv_field_record",
+    "shp_shape_header",
+    "cm_crime_report",
+    "cm_cut_command55",
+    "cm_cutscene_header",
+    "d2_bmp_info_header",
+    "d3_object_animation",
+    "d3_texture_tl",
+    "cut_entity_slot",
+    "cutscene_record",
+    "bard_event",
+    "he_message_header",
+    "cm_cancel_character_actions_cmd",
+    "cm_block_character_cmd",
+    "cm_link_evidence_cmd",
+    "cm_clear_evidence_link_cmd",
+    "cm_change_player_he_cmd",
+    "cm_clear_storage_slot_cmd",
+    "cm_assign_residence_cmd",
+    "cm_update_residence_decor_cmd",
+    "cm_reduce_lifespan_cmd",
+    "cm_modify_entity_level_cmd",
+    "cm_set_entity_level_cmd",
+    "cm_modify_health_cmd",
 ]
 
+# Reviewed pure accessors in scene animation callbacks. Other macros stay intact.
+[settings.access_macros]
+"SI(p)" = "(*(int*) (p))"
+"SF(p)" = "(*(float*) (p))"
+"SB(p)" = "(*(unsigned char*) (p))"
+"SP(p)" = "(*(char**) (p))"
+"QI(p,n)" = "(*(int*) ((char*) (p) + (n)))"
+"B(p,o)" = "(*(unsigned char*) ((char*) (p) + (o)))"
+"W(p,o)" = "(*(unsigned short*) ((char*) (p) + (o)))"
+"D(p,o)" = "(*(int*) ((char*) (p) + (o)))"
+"F(p,o)" = "(*(float*) ((char*) (p) + (o)))"
+
 [records.entity_slot]
+access_views = true
+seed_locals = ["gm_AllocClientSpieler:slot", "gm_CreateCharacterEntity:slot", "amt_InitOfficeHolders:p", "d2_RunBlutracheDialog:target", "d2_RunCharacterDebugDialog:p", "d2_RunEhrerbietungDialog:target", "d2_RunGeliebteDetailDialog:v10", "d2_RunSchleichendeLaehmungDialog:sel", "d2_RunSpyCabinetDialog:targetEntity", "d2_RunZigeunerBlutracheDialog:p", "d2_ShowAnschwaerzenDialog:accused", "d2_ShowAnschwaerzenDialog:judge", "d2_ShowGeliebteDialog:sel", "d2_ShowHauntingDialog:v", "gm_ObjApplyAction0x5b:r", "gm_ObjBefriendOppositeGender:obj", "gm_ObjCreateMutualRivalry:a", "gm_ObjCreateMutualRivalry:b", "gm_ObjDrainRandomSkill:r", "gm_ObjGrantAffinity25:e", "gm_ObjLowerMutualAffinity:firstTarget", "gm_ObjLowerMutualAffinity:secondTarget", "gm_ObjSabotageBuildingHealth:e", "gm_ObjSendTargetMsg0xa3:r", "gm_ObjSetEntityFlag0x100000:r", "gm_ObjSetEntityFlag0x200000:p", "gm_ObjSetEntityFlag0x400000:r", "gm_ObjTriggerMultiCrimes:obj", "gm_ObjTriggerRandomCrime:obj", "gm_UseSkillModifier82Stats3And2:e", "gm_UseSkillModifier82Stats3And5:r"]
 struct_name = "ENTITY_SLOT"
 header = "src/Develop/DieGildeAddOn/game/entity_slot.h"
 include = "Develop/DieGildeAddOn/game/entity_slot.h"
@@ -79,6 +146,9 @@ table_struct_types = [
     "Rec21c",
 ]
 producer_functions = [
+    "gm_ResolveParentEntity",
+
+    "gm_FindBuildingOwner",
     "gm_LookupEntityRecordById",
     "gm_LookupEntityRecordIn32SlotTable",
 ]
@@ -311,6 +381,7 @@ seed_params = [
 # - ai_CalcMeisterLager.c: GoldTL/GoldDE 715->710 register allocation drift
 # - spiel.c: known MSVC 6.0 typedef-sensitive TU across server/client builds
 skip_files = [
+    "src/Develop/DieGildeAddOn/game/gm_ApplyRandomEntityDefect.c",
     "src/Develop/DieGildeAddOn/game/ai_CalcMeisterLager.c",
     "src/Develop/DieGildeAddOn/game/spiel.c",
     "src/Develop/DieGildeAddOn/game/spiel_c/gm_ChangePlayerIdentityImpl.c",
@@ -340,6 +411,8 @@ header = "src/Develop/DieGildeAddOn/game/entity_record.h"
 struct = "ENTITY_RECORD_VIEW"
 
 [records.building_record]
+access_views = true
+seed_locals = ["d2_HandleEntityChooser:e", "d2_OpenFriedhofFogDialog:rec", "gm_HandleHausbau:v15", "gm_ObjForceSellBuildingStock:recordAddr", "gm_ObjInflictTargetAffliction:esi", "gm_ObjSetBuildingFlag0x1000:entry", "gm_ObjSetBuildingFlag0x2000:r", "gm_UseSmokeOrUnkendunkEffect:pkt"]
 struct_name = "BUILDING_RECORD"
 header = "src/Develop/DieGildeAddOn/game/building_record.h"
 include = "Develop/DieGildeAddOn/game/building_record.h"
@@ -355,6 +428,9 @@ table_struct_types = [
 ]
 # All building_record producers walk g_entity_ptr / lpGebaeudeINST with stride 0xa9.
 producer_functions = [
+    "gm_AllocGebaeude",
+
+    "gm_GetGuildHall",
     "gm_SetupEntityQuery",
     "gm_SearchStruct",
     "gm_StartFilteredEntitySearch",
@@ -425,6 +501,7 @@ header = "src/Develop/game_structs.h"
 struct = "EntityQueryRecord"
 
 [records.object_instance]
+access_views = true
 struct_name = "OBJECT_INSTANCE"
 header = "src/Develop/DieGildeAddOn/game/object_instance.h"
 include = "Develop/DieGildeAddOn/game/object_instance.h"
@@ -438,6 +515,10 @@ table_struct_types = [
     "LinkedNode",
 ]
 producer_functions = [
+    "gm_FindEntityActiveItem",
+    "gm_FindPublicTreasury",
+    "gm_FindCityItemHolder",
+    "gm_FindBuildingPrimarySlot",
     "gm_QueryEntities",
     "gm_NextEntityQueryMatch",
     "gm_ff_Objekt",
@@ -500,6 +581,7 @@ header = "src/Develop/game_structs.h"
 struct = "LinkedNode"
 
 [records.he_action]
+access_views = true
 struct_name = "HE_ACTION_RECORD"
 header = "src/Develop/DieGildeAddOn/game/he_action_record.h"
 include = "Develop/DieGildeAddOn/game/he_action_record.h"
@@ -568,6 +650,7 @@ producer_functions = [
 [records.weapon_spec.field_records]
 
 [records.ch_action]
+access_views = true
 struct_name = "CH_ACTION_RECORD"
 header = "src/Develop/DieGildeAddOn/game/ch_action_record.h"
 include = "Develop/DieGildeAddOn/game/ch_action_record.h"
@@ -579,6 +662,8 @@ table_struct_types = [
     "CH_QUEUE_SLOT",
 ]
 producer_functions = [
+    "ch_CreateAction",
+
     "ch_CreateQueuedAction",
     "ch_NewAction",
     "ch_InsertAction",
@@ -619,6 +704,7 @@ tables = [
 table_addrs = []
 table_struct_types = []
 producer_functions = [
+    "evt_FindScriptById",
     "evt_LoadScript",
     "evt_LoadGfxScript",
 ]
@@ -650,11 +736,12 @@ skip_files = [
 [records.entity_table_entry.field_records]
 
 [records.d2_control]
-struct_name = "D2_CONTROL_TL"
-header = "src/Develop/Units/d2.v1/d2_gui.h"
-include = "Develop/Units/d2.v1/d2_gui.h"
+struct_name = "D2_CONTROL_VIEW_TL"
+header = "src/Develop/Units/d2.v1/d2_control_view_tl.h"
+include = "Develop/Units/d2.v1/d2_control_view_tl.h"
 stride = 0x2f4
-existing_header = true
+access_views = true
+seed_locals = ["d2_DrawValueGauge:e"]
 targets = ["GOLDTL", "GOLDDE"]
 tables = [
     "d2_Controls",
@@ -668,14 +755,19 @@ table_struct_types = [
 ]
 producer_functions = []
 
+[[records.d2_control.name_sources]]
+header = "src/Develop/Units/d2.v1/d2_gui.h"
+struct = "D2_CONTROL_TL"
+
 [records.d2_control.field_records]
 
 [records.d2_win]
-struct_name = "D2_WIN"
-header = "src/Develop/Units/d2.v1/d2_win.h"
-include = "Develop/Units/d2.v1/d2_win.h"
+struct_name = "D2_WIN_VIEW_TL"
+header = "src/Develop/Units/d2.v1/d2_win_view_tl.h"
+include = "Develop/Units/d2.v1/d2_win_view_tl.h"
 stride = 0x3cc
-existing_header = true
+access_views = true
+seed_locals = ["d2_DrawWindow:b"]
 targets = ["GOLDTL", "GOLDDE"]
 tables = [
     "d2_Windows",
@@ -686,6 +778,10 @@ table_struct_types = [
     "Win_1015f40",
 ]
 producer_functions = []
+
+[[records.d2_win.name_sources]]
+header = "src/Develop/Units/d2.v1/d2_win.h"
+struct = "D2_WIN"
 
 [records.d2_win.field_records]
 
@@ -726,6 +822,7 @@ producer_functions = []
 [records.d2_file_obj.field_records]
 
 [records.d2_cannon_state]
+seed_locals = ["d2_RunKanoneUI:S"]
 struct_name = "D2_CANNON_STATE"
 header = "src/Develop/Units/d2.v1/d2_cannon_state.h"
 include = "Develop/Units/d2.v1/d2_cannon_state.h"
@@ -749,6 +846,8 @@ seed_params = [
 [records.d2_cannon_state.field_records]
 
 [records.d3_object_tl]
+access_views = true
+seed_locals = ["d3_SpawnObject:o"]
 struct_name = "D3_OBJECT_VIEW_TL"
 header = "src/Develop/Units/d3/d3_object_view_tl.h"
 include = "Develop/Units/d3/d3_object_view_tl.h"
@@ -806,6 +905,8 @@ header = "src/Develop/Units/d3/d3_object.h"
 struct = "D3_OBJECT"
 
 [records.d3_object_gold]
+access_views = true
+seed_locals = ["fcn_0043c570:o", "d3_SpawnObject:o"]
 struct_name = "D3_OBJECT_VIEW_GOLD"
 header = "src/Develop/Units/d3/d3_object_view_gold.h"
 include = "Develop/Units/d3/d3_object_view_gold.h"
@@ -847,6 +948,7 @@ seed_params = [
 "0x1fc" = "d3_object_gold"
 
 [records.d3_projectile_entry]
+access_views = true
 struct_name = "D3_PROJECTILE_ENTRY"
 header = "src/Develop/Units/d3/d3_projectile_entry.h"
 include = "Develop/Units/d3/d3_projectile_entry.h"
@@ -865,6 +967,8 @@ seed_params = [
 [records.d3_projectile_entry.field_records]
 
 [records.d3_particle_emitter]
+seed_locals = ["d3_UpdateDriftEmitter:e"]
+access_views = true
 struct_name = "D3_PARTICLE_EMITTER"
 header = "src/Develop/Units/d3/d3_particle_emitter.h"
 include = "Develop/Units/d3/d3_particle_emitter.h"
@@ -906,6 +1010,7 @@ seed_params = [
 "0x4" = "video_list_node"
 
 [records.d3_floor_tl]
+access_views = true
 struct_name = "D3_FLOOR_TL"
 header = "src/Develop/Units/d3/d3_floor_tl.h"
 include = "Develop/Units/d3/d3_floor_tl.h"
@@ -928,6 +1033,7 @@ seed_params = [
 [records.d3_floor_tl.field_records]
 
 [records.d3_floor_gold]
+access_views = true
 struct_name = "D3_FLOOR_GOLD"
 header = "src/Develop/Units/d3/d3_floor_gold.h"
 include = "Develop/Units/d3/d3_floor_gold.h"
@@ -951,6 +1057,7 @@ seed_params = [
 [records.d3_floor_gold.field_records]
 
 [records.d3_floor_chunk_gold]
+access_views = true
 struct_name = "D3_FLOOR_CHUNK_GOLD"
 header = "src/Develop/Units/d3/d3_floor_chunk_gold.h"
 include = "Develop/Units/d3/d3_floor_chunk_gold.h"
@@ -967,6 +1074,7 @@ seed_params = [
 [records.d3_floor_chunk_gold.field_records]
 
 [records.d3_floor_cell]
+access_views = true
 struct_name = "D3_FLOOR_CELL"
 header = "src/Develop/Units/d3/d3_floor_cell.h"
 include = "Develop/Units/d3/d3_floor_cell.h"
@@ -983,6 +1091,7 @@ seed_params = [
 [records.d3_floor_cell.field_records]
 
 [records.d3_floor_spec]
+access_views = true
 struct_name = "D3_FLOOR_SPEC"
 header = "src/Develop/Units/m_alloc/d3_floor_spec.h"
 include = "Develop/Units/m_alloc/d3_floor_spec.h"
@@ -999,6 +1108,7 @@ seed_params = [
 [records.d3_floor_spec.field_records]
 
 [records.d3_mesh]
+seed_locals = ["d3_LoadFastChunk:chunk"]
 struct_name = "D3_MESH"
 header = "src/Develop/Units/d3/d3_mesh.h"
 include = "Develop/Units/d3/d3_mesh.h"
@@ -1019,6 +1129,8 @@ seed_params = [
 [records.d3_mesh.field_records]
 
 [records.d3_anim]
+access_views = true
+seed_locals = ["d3_AdvanceSceneObjectAnimation:owner", "d3_UpdateSceneObjectAnimCallback:owner", "d3_LoadBinaryAnimStream:animation", "d3_CreateMorphAnimation:p", "d3_CreateMorphTransition:p"]
 struct_name = "D3_ANIM"
 header = "src/Develop/Units/d3/d3_anim.h"
 include = "Develop/Units/d3/d3_anim.h"
@@ -1076,6 +1188,7 @@ seed_params = [
 [records.d3_universe_gold.field_records]
 
 [records.d2_shape_bank]
+seed_locals = ["d2_ConvertShapeBankTo16:n"]
 struct_name = "D2_SHAPE_BANK"
 header = "src/Develop/Units/d2.v1/d2_shape_bank.h"
 include = "Develop/Units/d2.v1/d2_shape_bank.h"
@@ -1142,3 +1255,712 @@ seed_params = [
 ]
 
 [records.cm_alloc_spieler_cmd.field_records]
+
+# Inferred command view: cm_ExModifyHealth reads the payload written by cm_RequestModifyHealth.
+# The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
+[records.cm_modify_health_cmd]
+struct_name = "CM_MODIFY_HEALTH_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_modify_health_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_modify_health_cmd.h"
+stride = 0x9c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = ["cm_ExModifyHealth:0"]
+
+[records.cm_modify_health_cmd.field_records]
+
+# Inferred command view: cm_ExSetEntityLevel reads the payload written by cm_RequestSetEntityLevel.
+# The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
+[records.cm_set_entity_level_cmd]
+struct_name = "CM_SET_ENTITY_LEVEL_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_set_entity_level_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_set_entity_level_cmd.h"
+stride = 0x9c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = ["cm_ExSetEntityLevel:0"]
+
+[records.cm_set_entity_level_cmd.field_records]
+
+# Inferred command view: cm_ExModifyEntityLevel reads the payload written by cm_RequestModifyEntityLevel.
+# The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
+[records.cm_modify_entity_level_cmd]
+struct_name = "CM_MODIFY_ENTITY_LEVEL_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_modify_entity_level_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_modify_entity_level_cmd.h"
+stride = 0x9c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = ["cm_ExModifyEntityLevel:0"]
+
+[records.cm_modify_entity_level_cmd.field_records]
+
+# Inferred command view: cm_ExReduceLifespan reads the payload written by cm_RequestReduceLifespan.
+# The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
+[records.cm_reduce_lifespan_cmd]
+struct_name = "CM_REDUCE_LIFESPAN_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_reduce_lifespan_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_reduce_lifespan_cmd.h"
+stride = 0x9c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = ["cm_ExReduceLifespan:0"]
+
+[records.cm_reduce_lifespan_cmd.field_records]
+
+# Inferred command view: cm_ExUpdateResidenceDecor reads the payload written by cm_RequestUpdateResidenceDecor.
+# The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
+[records.cm_update_residence_decor_cmd]
+struct_name = "CM_UPDATE_RESIDENCE_DECOR_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_update_residence_decor_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_update_residence_decor_cmd.h"
+stride = 0x9c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = ["cm_ExUpdateResidenceDecor:0"]
+
+[records.cm_update_residence_decor_cmd.field_records]
+
+# Inferred command view: cm_ExAssignResidence reads the payload written by cm_RequestSetWohnsitz.
+# The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
+[records.cm_assign_residence_cmd]
+struct_name = "CM_ASSIGN_RESIDENCE_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_assign_residence_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_assign_residence_cmd.h"
+stride = 0x9c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = ["cm_ExAssignResidence:0"]
+
+[records.cm_assign_residence_cmd.field_records]
+
+# Inferred command view: cm_ExClearStorageSlot reads the payload written by cm_RequestClearLagerslot.
+# The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
+[records.cm_clear_storage_slot_cmd]
+struct_name = "CM_CLEAR_STORAGE_SLOT_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_clear_storage_slot_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_clear_storage_slot_cmd.h"
+stride = 0x9c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = ["cm_ExClearStorageSlot:0"]
+
+[records.cm_clear_storage_slot_cmd.field_records]
+
+# Inferred command view: cm_ExChangePlayerHe reads the payload written by cm_RequestChangePlayerHe.
+# The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
+[records.cm_change_player_he_cmd]
+struct_name = "CM_CHANGE_PLAYER_HE_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_change_player_he_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_change_player_he_cmd.h"
+stride = 0x9c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = ["cm_ExChangePlayerHe:0"]
+
+[records.cm_change_player_he_cmd.field_records]
+
+# Inferred command view: cm_ExClearEvidenceLink reads the payload written by cm_RequestClearEvidenceLink.
+# The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
+[records.cm_clear_evidence_link_cmd]
+struct_name = "CM_CLEAR_EVIDENCE_LINK_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_clear_evidence_link_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_clear_evidence_link_cmd.h"
+stride = 0x9c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = ["cm_ExClearEvidenceLink:0"]
+
+[records.cm_clear_evidence_link_cmd.field_records]
+
+# Inferred command view: cm_ExLinkEvidence reads the payload written by cm_RequestLinkEvidence.
+# The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
+[records.cm_link_evidence_cmd]
+struct_name = "CM_LINK_EVIDENCE_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_link_evidence_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_link_evidence_cmd.h"
+stride = 0x9c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = ["cm_ExLinkEvidence:0"]
+
+[records.cm_link_evidence_cmd.field_records]
+
+# Inferred command view: cm_ExBlockCharacter reads the payload written by cm_SendBlockCharacter.
+# The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
+[records.cm_block_character_cmd]
+struct_name = "CM_BLOCK_CHARACTER_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_block_character_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_block_character_cmd.h"
+stride = 0x9c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = ["cm_ExBlockCharacter:0"]
+
+[records.cm_block_character_cmd.field_records]
+
+# Inferred command view: cm_ExCancelCharacterActions reads the payload written by cm_SendCancelCharacterActions.
+# The sender reserves 0x9c bytes; unnamed offsets stay offset-labelled.
+[records.cm_cancel_character_actions_cmd]
+struct_name = "CM_CANCEL_CHARACTER_ACTIONS_CMD"
+header = "src/Develop/DieGildeAddOn/command/cm_cancel_character_actions_cmd.h"
+include = "Develop/DieGildeAddOn/command/cm_cancel_character_actions_cmd.h"
+stride = 0x9c
+tables = []
+table_addrs = []
+table_struct_types = []
+producer_functions = []
+seed_params = ["cm_ExCancelCharacterActions:0"]
+
+[records.cm_cancel_character_actions_cmd.field_records]
+
+# Common envelope only. Type-selected payloads at +0x58 remain separate views.
+# Send sites stamp game time at +0x28..+0x35, type at +4, entity ids at +8/+0xc.
+[records.he_message_header]
+access_views = true
+field_limit = 0x58
+struct_name = "HE_MESSAGE_HEADER"
+header = "src/Develop/DieGildeAddOn/game/he_message_header.h"
+include = "Develop/DieGildeAddOn/game/he_message_header.h"
+stride = 0x58
+seed_locals = [
+    "RunBuergermeister:paket",
+    "ai_BuyStallGoods:pkt2",
+    "ai_CalcMeisterRaeuber:msg",
+    "ai_CalcMeisterWache:msg",
+    "ai_ManageMeisterWorkers:msg",
+    "ai_MeisterCollectTrans:pkt",
+    "ai_RunBaumeister:msg",
+    "ai_RunBetriebBauen:msg",
+    "ai_RunBuergermeisterKerker:msg",
+    "ai_RunBuergermeisterRathaus:msg",
+    "ai_RunDeathPact:msg",
+    "ai_RunDomizil:msg",
+    "ai_RunKreditNehmen:msg",
+    "ai_RunResourceMaster:m",
+    "ai_RunSculpture:msg",
+    "ai_RunSecretRoomDomizilAttack:msg",
+    "ai_RunSecretRoomMode1:msg",
+    "ai_RunSecretRoomMode2:msg",
+    "ai_RunSecretRoomSpyKiller:msg",
+    "ai_RunTheater:msg",
+    "ai_RunUpgradeZunft:msg",
+    "ai_RunVerfluchen:msg",
+    "ai_RunWohnsitzBauen:msg",
+    "ai_SendHauchDesVerfalls:msg",
+    "ai_SendHeimsuchung:msg",
+    "ai_SendNecromancerFog:msg",
+    "ai_StartGrabpflege:s",
+    "aip_ExecAnschwaerzen:msg",
+    "amt_calc_zuenfte:req",
+    "cut_ExecuteProzessPunishment:msg",
+    "d2_ChooseNewLoan:ev",
+    "d2_RunAlternLassenDialog:msg",
+    "d2_RunPersonalbuchDialog:pkt",
+    "d2_RunProduktionDialog:tmpl",
+    "d2_RunSchleichendeLaehmungDialog:msg",
+    "d2_RunSeanceTreasureDialog:ev",
+    "d2_RunTheatreCutscenePicker:msg",
+    "d2_ShowHandelSearch:pkt",
+    "d2_ShowHauntingDialog:req",
+    "d2_ShowTaschendiebstahlDialog:packet",
+    "gm_AdvanceTitle:msg",
+    "gm_CheckWealthRankMilestone:msg",
+    "gm_ObjInflictTargetAffliction:msg",
+    "gm_ObjSendTargetMsg0xa3:msg",
+    "gm_ParsePlagueCommand:buf",
+    "gm_TryAutoUpgradeBuildingSlots:msg",
+    "gm_UpdateDisasterState:ev",
+    "gm_UseSmokeOrUnkendunkEffect:buf",
+    "he_RunFireEvent:m",
+    "he_RunSabotage:msg",
+    "he_RunTalentBoost:packet",
+    "he_UpdateErnten:pkt",
+]
+
+[records.bard_event]
+struct_name = "BARD_EVENT"
+header = "src/Develop/DieGildeAddOn/game/bard_event.h"
+include = "Develop/DieGildeAddOn/game/bard_event.h"
+stride = 0x30
+producer_functions = ["gm_GetBardEventEntry"]
+tables = []
+seed_locals = []
+
+[records.cutscene_record]
+struct_name = "CUTSCENE_RECORD"
+header = "src/Develop/DieGildeAddOn/game/cutscene_record.h"
+include = "Develop/DieGildeAddOn/game/cutscene_record.h"
+stride = 0x114
+producer_functions = ["cut_FindCutsceneById"]
+tables = ["cut_Cutscenes"]
+seed_locals = []
+
+[records.cut_entity_slot]
+struct_name = "CUT_ENTITY_SLOT"
+header = "src/Develop/DieGildeAddOn/game/cut_entity_slot.h"
+include = "Develop/DieGildeAddOn/game/cut_entity_slot.h"
+stride = 0x2c
+producer_functions = ["gm_FindOrCreateEntitySlot"]
+tables = []
+seed_locals = []
+
+[records.d3_texture_tl]
+access_views = true
+struct_name = "D3_TEXTURE_TL"
+header = "src/Develop/Units/d3/d3_texture_tl.h"
+include = "Develop/Units/d3/d3_texture_tl.h"
+stride = 0x70
+producer_functions = ["d3_FindTextureByName"]
+tables = ["d3_TextureBank"]
+seed_locals = []
+targets = ["GOLDTL", "GOLDDE"]
+
+[records.d3_object_animation]
+access_views = true
+struct_name = "D3_OBJECT_ANIMATION"
+header = "src/Develop/Units/d3/d3_object_animation.h"
+include = "Develop/Units/d3/d3_object_animation.h"
+stride = 0x44
+producer_functions = [
+    "ch_AttachAni",
+"d3_LoadObjectAnim", "d3_CreateObjectAnimation", "d3_CreateObjectKeyframeAnimation"]
+tables = []
+seed_locals = ["d3_AdvanceSceneObjectAnimation:st", "d3_UpdateSceneObjectAnimCallback:st", "d3_LoadObjectAnim:r", "d3_CreateObjectAnimation:animation", "d3_CreateObjectKeyframeAnimation:animation"]
+
+[records.d2_bmp_info_header]
+stack_storage = true
+struct_name = "D2_BMP_INFO_HEADER"
+header = "src/Develop/Units/m_alloc/d2_bmp_info_header.h"
+include = "Develop/Units/m_alloc/d2_bmp_info_header.h"
+stride = 0x28
+seed_locals = ["d2_ReadBmp24Pixels:hdr"]
+
+[records.cm_cutscene_header]
+struct_name = "CM_CUTSCENE_HEADER"
+header = "src/Develop/DieGildeAddOn/command/cm_cutscene_header.h"
+include = "Develop/DieGildeAddOn/command/cm_cutscene_header.h"
+stride = 0x34
+seed_locals = ["he_RunCourtship:msg", "he_StepCourtshipAction:msg", "d2_RunTheatreCutscenePicker:m"]
+
+[records.cm_cut_command55]
+struct_name = "CM_CUT_COMMAND55"
+header = "src/Develop/DieGildeAddOn/command/cm_cut_command55.h"
+include = "Develop/DieGildeAddOn/command/cm_cut_command55.h"
+stride = 0x9c
+seed_locals = ["cm_SendCutCommand55:buf"]
+
+[records.cm_crime_report]
+struct_name = "CM_CRIME_REPORT"
+header = "src/Develop/DieGildeAddOn/command/cm_crime_report.h"
+include = "Develop/DieGildeAddOn/command/cm_crime_report.h"
+stride = 0x24
+seed_locals = ["gm_SubmitCrimeReport:rec", "gm_TryRecordCrime:rec"]
+
+[[records.he_action.consumer_params]]
+function = "he_FreeAction"
+param_index = 0
+
+[[records.he_action.consumer_params]]
+function = "cm_SendSetHE"
+param_index = 1
+
+[[records.d3_object_tl.consumer_params]]
+function = "d3_InitSceneObject"
+param_index = 0
+
+[[records.d3_object_tl.consumer_params]]
+function = "d3_TransformPoint"
+param_index = 0
+
+[[records.d3_object_tl.consumer_params]]
+function = "d3_DestroyObject"
+param_index = 0
+
+[[records.d3_object_gold.consumer_params]]
+function = "d3_InitSceneObject"
+param_index = 0
+
+[[records.d3_object_gold.consumer_params]]
+function = "d3_TransformPoint"
+param_index = 0
+
+[[records.d3_object_gold.consumer_params]]
+function = "d3_DestroyObject"
+param_index = 0
+
+[[records.d3_anim.consumer_params]]
+function = "d3_ReleaseAnim"
+param_index = 0
+
+[[records.d3_mesh.consumer_params]]
+function = "d3_ReleaseAGFMesh"
+param_index = 0
+
+# Allocation extent/header evidenced at the listed constructor sites.
+[records.shp_shape_header]
+access_views = true
+struct_name = "SHP_SHAPE_HEADER"
+header = "src/Develop/Units/m_alloc/shp_shape_header.h"
+include = "Develop/Units/m_alloc/shp_shape_header.h"
+stride = 0x32
+producer_functions = ["shp_GrabBit16", "shp_GrabBit24", "shp_GrabBit24NoRS", "shp_Convert24To16", "shp_Convert8To16", "shp_EncodeSpriteBlock", "d2_GrabBit8", "d2_GetResourceBankEntry"]
+seed_locals = ["shp_EncodeSpriteBlock:b", "shp_GrabBit16:shapeBuf", "shp_GrabBit24:buf", "shp_GrabBit24NoRS:v6", "d2_GrabBit8:v7", "shp_Convert24To16:res", "shp_Convert8To16:res", "shp_Convert8To16:src"]
+
+# Allocation extent/header evidenced at the listed constructor sites.
+[records.gv_field_record]
+struct_name = "GV_FIELD_RECORD"
+header = "src/Develop/DieGildeAddOn/game/gv_field_record.h"
+include = "Develop/DieGildeAddOn/game/gv_field_record.h"
+stride = 0x24
+producer_functions = ["gv_AllocGraveyardField"]
+seed_locals = ["gv_AllocGraveyardField:slot"]
+
+# Allocation extent/header evidenced at the listed constructor sites.
+[records.d3_particle_system]
+struct_name = "D3_PARTICLE_SYSTEM"
+header = "src/Develop/Units/d3/d3_particle_system.h"
+include = "Develop/Units/d3/d3_particle_system.h"
+stride = 0x31c
+producer_functions = ["d3_CreateParticleSystem"]
+seed_locals = ["d3_CreateParticleSystem:s"]
+
+# Allocation extent/header evidenced at the listed constructor sites.
+[records.d2_ply_bank]
+access_views = true
+struct_name = "D2_PLY_BANK"
+header = "src/Develop/Units/d2.v1/d2_ply_bank.h"
+include = "Develop/Units/d2.v1/d2_ply_bank.h"
+stride = 0x20
+producer_functions = []
+seed_locals = ["d2_BuildShapeBank:bank"]
+
+# Allocation extent/header evidenced at the listed constructor sites.
+[records.d2_book_record]
+struct_name = "D2_BOOK_RECORD"
+header = "src/Develop/Units/d2.v1/d2_book_record.h"
+include = "Develop/Units/d2.v1/d2_book_record.h"
+stride = 0x274
+producer_functions = ["d2_OpenBook", "d2_OpenJournalBook"]
+seed_locals = ["d2_OpenBook:book"]
+
+# Allocation extent/header evidenced at the listed constructor sites.
+[records.sb_sample_block_header]
+struct_name = "SB_SAMPLE_BLOCK_HEADER"
+header = "src/Develop/Units/Msx/sb_sample_block_header.h"
+include = "Develop/Units/Msx/sb_sample_block_header.h"
+stride = 0xc
+producer_functions = []
+seed_locals = ["sb_LoadEntry:blk"]
+
+# Allocation extent/header evidenced at the listed constructor sites.
+[records.d3_sky_record]
+struct_name = "D3_SKY_RECORD"
+header = "src/Develop/Units/d3/d3_sky_record.h"
+include = "Develop/Units/d3/d3_sky_record.h"
+stride = 0x390
+producer_functions = ["d3_CreateSky"]
+seed_locals = ["d3_CreateSky:p"]
+
+# Allocation extent/header evidenced at the listed constructor sites.
+[records.d2_surface_record]
+access_views = true
+struct_name = "D2_SURFACE_RECORD"
+header = "src/Develop/Units/d2.v1/d2_surface_record.h"
+include = "Develop/Units/d2.v1/d2_surface_record.h"
+stride = 0x5c
+producer_functions = ["d2_CreateSurface"]
+seed_locals = ["d2_CreateSurface:tex"]
+
+[records.he_message_envelope]
+struct_name = "HE_MESSAGE_ENVELOPE"
+header = "src/Develop/DieGildeAddOn/game/he_message_envelope.h"
+include = "Develop/DieGildeAddOn/game/he_message_envelope.h"
+stride = 0xf8
+producer_functions = []
+seed_locals = ["ai_CalcAngriff:msg", "ai_DispatchMeisterAction:m", "gm_ApplyCannonImpact:msg"]
+access_views = true
+field_limit = 0x58
+
+[records.sbs_set_record]
+struct_name = "SBS_SET_RECORD"
+header = "src/Develop/Units/Msx/sbs_set_record.h"
+include = "Develop/Units/Msx/sbs_set_record.h"
+stride = 0x40
+producer_functions = ["sbs_FindSet", "sbs_GetFirstSet", "sbs_GetLastSet", "sbs_GetNextSet"]
+seed_locals = ["sbs_LoadSampleBanks:node", "sbs_CreateSet:buf"]
+[records.sbs_set_record.field_records]
+"0x3c" = "sbs_set_record"
+"0x38" = "sbs_sample_entry"
+
+[records.sbs_sample_entry]
+struct_name = "SBS_SAMPLE_ENTRY"
+header = "src/Develop/Units/Msx/sbs_sample_entry.h"
+include = "Develop/Units/Msx/sbs_sample_entry.h"
+stride = 0x108
+producer_functions = ["sbs_FindSetSample", "sbs_GetFirstSetSample", "sbs_GetLastSetSample"]
+seed_locals = ["sbs_AddSampleToSet:p"]
+[records.sbs_sample_entry.field_records]
+"0x104" = "sbs_sample_entry"
+
+[records.ch_character_record]
+access_views = true
+struct_name = "CH_CHARACTER_RECORD"
+header = "src/Develop/DieGildeAddOn/game/ch_character_record.h"
+include = "Develop/DieGildeAddOn/game/ch_character_record.h"
+stride = 0x244
+producer_functions = [
+    "ch_FindCharacterByName",
+    "ch_FindCharacterByKey",
+    "ls_ReadCharacterRecord",
+"ch_Create", "ch_CreateAtPosition"]
+seed_locals = ["ch_Create:p"]
+
+[records.d3_draw_part_tl]
+access_views = true
+struct_name = "D3_DRAW_PART_TL"
+header = "src/Develop/Units/d3/d3_draw_part_tl.h"
+include = "Develop/Units/d3/d3_draw_part_tl.h"
+stride = 0x4a4
+producer_functions = ["d3_SelectObjectLod"]
+seed_locals = []
+targets = ["GOLDTL", "GOLDDE"]
+[[records.d3_draw_part_tl.name_sources]]
+type_id = "d3.draw_part"
+
+[records.d3_draw_part_gold]
+access_views = true
+struct_name = "D3_DRAW_PART_GOLD"
+header = "src/Develop/Units/d3/d3_draw_part_gold.h"
+include = "Develop/Units/d3/d3_draw_part_gold.h"
+stride = 0x198
+producer_functions = ["d3_SelectObjectLod"]
+seed_locals = []
+targets = ["GOLD"]
+[[records.d3_draw_part_gold.name_sources]]
+type_id = "d3.draw_part"
+
+[records.d3_building_anim_slot]
+access_views = true
+struct_name = "D3_BUILDING_ANIM_SLOT"
+header = "src/Develop/Units/d3/d3_building_anim_slot.h"
+include = "Develop/Units/d3/d3_building_anim_slot.h"
+stride = 0x7c
+producer_functions = ["d3_AttachAnimationToContext"]
+seed_locals = ["d3_AdvanceSceneObjectAnimation:slot", "d3_UpdateSceneObjectAnimCallback:slot"]
+
+[[records.ch_character_record.consumer_params]]
+function = "ch_DestroyCharacter"
+param_index = 0
+
+[records.vfs_stream_record]
+struct_name = "VFS_STREAM_RECORD"
+header = "src/Develop/Units/vfs/vfs_stream_record.h"
+include = "Develop/Units/vfs/vfs_stream_record.h"
+stride = 0x140
+access_views = true
+producer_functions = ["vfs_OpenStream", "vfs_Tfopen"]
+seed_locals = ["vfs_OpenStream:stream", "vfs_Tfopen:stream"]
+[[records.vfs_stream_record.consumer_params]]
+function = "CloseVfsStream"
+param_index = 0
+[[records.vfs_stream_record.consumer_params]]
+function = "vfs_ReadData"
+param_index = 3
+[[records.vfs_stream_record.consumer_params]]
+function = "vfs_fgets"
+param_index = 2
+
+[records.d3sm_map_record]
+struct_name = "D3SM_MAP_RECORD"
+header = "src/Develop/Units/d3/d3sm_map_record.h"
+include = "Develop/Units/d3/d3sm_map_record.h"
+stride = 0x34
+access_views = true
+producer_functions = ["d3sm_CreateMap", "d3sm_GetObjectSuperMap", "d3sm_GetSceneSuperMap"]
+seed_locals = ["d3sm_CreateMap:g"]
+[[records.d3sm_map_record.consumer_params]]
+function = "d3sm_Rebuild"
+param_index = 0
+[[records.d3sm_map_record.consumer_params]]
+function = "d3sm_Destroy"
+param_index = 0
+
+[records.d3_quadtree_record]
+struct_name = "D3_QUADTREE_RECORD"
+header = "src/Develop/Units/d3/d3_quadtree_record.h"
+include = "Develop/Units/d3/d3_quadtree_record.h"
+stride = 0x48
+access_views = true
+producer_functions = ["d3_BuildSceneQuadtree", "d3_CollectObjectsInBounds"]
+seed_locals = ["d3_BuildSceneQuadtree:ctx", "d3_CollectObjectsInBounds:ctx"]
+[[records.d3_quadtree_record.consumer_params]]
+function = "d3_SplitQuadtreeNode"
+param_index = 0
+[[records.d3_quadtree_record.consumer_params]]
+function = "d3_FreeQuadtreeNode"
+param_index = 0
+[[records.d3_quadtree_record.consumer_params]]
+function = "d3_PopulateQuadtreeNode"
+param_index = 1
+[[records.d3_quadtree_record.consumer_params]]
+function = "d3_CollectActiveMeshObjects"
+param_index = 1
+
+[records.d2_control_gold]
+struct_name = "D2_CONTROL_VIEW_GOLD"
+header = "src/Develop/Units/d2.v1/d2_control_view_gold.h"
+include = "Develop/Units/d2.v1/d2_control_view_gold.h"
+stride = 0x2ec
+targets = ["GOLD"]
+access_views = true
+tables = ["d2_Controls", "g_00f8f080"]
+seed_locals = ["d2_RenderAllElements:ent", "d2_DrawValueGauge:elem"]
+table_struct_types = ["D2_CONTROL_TL"]
+
+[records.d2_window_gold]
+struct_name = "D2_WINDOW_GOLD"
+header = "src/Develop/Units/d2.v1/d2_window_gold.h"
+include = "Develop/Units/d2.v1/d2_window_gold.h"
+stride = 0x3c4
+targets = ["GOLD"]
+access_views = true
+tables = ["d2_Windows"]
+seed_locals = []
+table_struct_types = []
+
+[[records.d2_control_gold.consumer_params]]
+function = "d2_DrawElementTooltip"
+param_index = 0
+
+[[records.d2_control_gold.consumer_params]]
+function = "d2_DrawFieldSliderPopup"
+param_index = 0
+
+[records.d3_emitter_particle]
+struct_name = "D3_EMITTER_PARTICLE"
+header = "src/Develop/Units/d3/d3_emitter_particle.h"
+include = "Develop/Units/d3/d3_emitter_particle.h"
+stride = 0x54
+targets = ["GOLDTL", "GOLDDE"]
+access_views = true
+seed_locals = ["d3_StepParticleEmitter:particle", "d3_UpdateDriftEmitter:p"]
+
+[[records.d3_emitter_particle.name_sources]]
+header = "src/Develop/Units/d3/d3_particle_emitters.c"
+struct = "EMITTER_PARTICLE"
+
+[records.d3_shadow_patch]
+struct_name = "D3_SHADOW_PATCH"
+header = "src/Develop/Units/d3/d3_shadow_patch.h"
+include = "Develop/Units/d3/d3_shadow_patch.h"
+stride = 0x9c
+targets = ["GOLDTL", "GOLDDE"]
+access_views = true
+seed_locals = ["d3_SubmitShadowPatch:s", "d3_DrawObjectShadowPatches:e"]
+
+[[records.d3_shadow_patch.name_sources]]
+header = "src/Develop/Units/d3/d3_UpdateNodeShadowMap.c"
+struct = "D3_SHADOW_MAP_ITEM"
+
+[[records.d3_shadow_patch.consumer_params]]
+function = "d3_SubmitShadowPatch"
+param_index = 0
+
+[[records.d3_shadow_patch.consumer_params]]
+function = "d3_RenderProjectedShadow"
+param_index = 7
+
+[records.special_object_offer]
+struct_name = "SPECIAL_OBJECT_OFFER"
+header = "src/Develop/DieGildeAddOn/game/special_object_offer.h"
+include = "Develop/DieGildeAddOn/game/special_object_offer.h"
+stride = 0x1c
+access_views = true
+producer_functions = ["gm_LookupSpecialObject"]
+seed_locals = []
+tables = ["gm_SpecialObjectOffers"]
+
+[[records.special_object_offer.name_sources]]
+header = "src/Develop/DieGildeAddOn/game/offer.h"
+struct = "Offer"
+
+[records.plant_info]
+struct_name = "PLANT_INFO_VIEW"
+header = "src/Develop/DieGildeAddOn/game/plant_info.h"
+include = "Develop/DieGildeAddOn/game/plant_info.h"
+stride = 0x46
+access_views = true
+producer_functions = ["plt_FindPlantInfo"]
+seed_locals = []
+tables = ["plt_PlantInfo"]
+
+[[records.plant_info.name_sources]]
+header = "src/Develop/DieGildeAddOn/auxillary/plant.c"
+struct = "PLANT_INFO"
+
+[records.preset_character]
+struct_name = "PRESET_CHARACTER_VIEW"
+header = "src/Develop/DieGildeAddOn/game/preset_character.h"
+include = "Develop/DieGildeAddOn/game/preset_character.h"
+stride = 0xf4
+access_views = true
+producer_functions = ["gm_PickUnusedPresetCharacter"]
+seed_locals = []
+tables = ["g_68e020"]
+
+[[records.preset_character.name_sources]]
+header = "src/Develop/DieGildeAddOn/game/g_68e020.h"
+struct = "CHARACTER_STAT_RECORD"
+
+[records.hp_prod_node]
+struct_name = "HP_PROD_NODE"
+header = "src/Develop/DieGildeAddOn/game/hp_prod_node.h"
+include = "Develop/DieGildeAddOn/game/hp_prod_node.h"
+stride = 0x4c
+access_views = true
+producer_functions = ["hp_FindProdSettingNode"]
+seed_locals = ["hp_AddProdSetting:p"]
+tables = []
+
+[[records.hp_prod_node.name_sources]]
+header = "src/Develop/DieGildeAddOn/loadsave/g_774a78.h"
+struct = "Node"
+
+[[records.he_message_header.consumer_params]]
+function = "cm_SendCopyEntityData"
+param_index = 0
+
+# The 14-byte copy and 0/4/6/a accesses in gm_DaytimeMinutesBetween.
+[records.game_time_record]
+struct_name = "GAME_TIMESTAMP"
+header = "src/Develop/DieGildeAddOn/game/game_timestamp.h"
+include = "game_timestamp.h"
+existing_header = true
+targets = ["GOLDTL", "GOLDDE"]
+stride = 0xe
+access_views = true
+seed_locals = ["gm_DaytimeMinutesBetween:cur"]
+seed_params = ["gm_DaytimeMinutesBetween:0", "gm_DaytimeMinutesBetween:1", "gm_CompareGameTime:0", "gm_CompareGameTime:1"]

@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/Units/d3/d3_object_view_tl.h"
+#include "Develop/Units/d2.v1/d2_win_view_tl.h"
 extern char g_103814c[];
 extern int g_6a256c;
 extern volatile int gm_GameTicks;
@@ -11,7 +13,7 @@ extern char gm_TownTable[];
 extern double g_665ed0;
 extern char g_6a40b0[];
 
-char* __cdecl d3_FindSceneObject(int, int, int, char*);
+D3_OBJECT_VIEW_TL* __cdecl d3_FindSceneObject(int, int, int, char*);
 void __cdecl d3_AnimateCameraToNode(int, int);
 int __cdecl main_RunFrameLoop(void*, int);
 int __cdecl d2_LoadForm(int, int, char*);
@@ -20,9 +22,9 @@ void __cdecl d2_DestroyForm(int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 void __cdecl d2_SetBackgroundTexture(const char* name, int win);
-char* __cdecl gm_QueryEntities(int, ...);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, ...);
 char* __cdecl gm_FindSlotById(int, int);
-unsigned short* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl d2_DrawPricedItemSlot(int x, int y, int layer, int a4, int a5);
 int __cdecl sprintf(char*, const char*, ...);
 
@@ -33,8 +35,8 @@ void __cdecl d2_ShowCityTradeInfoDialog(char* building)
 	char name[260];
 	int win;
 	OBJECT_INSTANCE* win2;
-	unsigned short* it;
-	char* slot;
+	OBJECT_INSTANCE* it;
+	OBJECT_INSTANCE* slot;
 	int p;
 	int k;
 	int idx;
@@ -79,8 +81,8 @@ void __cdecl d2_ShowCityTradeInfoDialog(char* building)
 				io_AppendText((char*) 0x1a14, *(int*) (building + 0x65) * 0x2f4 + gm_TownTable, g_85ab80[*(int*) (building + 0x65)].unk_00);
 				windowData = d2_Windows + *(int*) (idx * 700 + (int) &g_103814c) * 0x3cc;
 				sprintf(name, "Wappen128_ns_Stadt_%s", (char*) (*(int*) (building + 0x65) * 0x2f4 + (int) gm_TownTable));
-				d2_SetBackgroundTexture(name, *(int*) windowData);
-				*(int*) (windowData + 0x3a4) = 0;
+				d2_SetBackgroundTexture(name, ((D2_WIN_VIEW_TL*) windowData)->f_0);
+				((D2_WIN_VIEW_TL*) windowData)->alpha.s32 = 0;
 				flag = gm_GameTicks;
 				slot = gm_QueryEntities(*(int*) (building + 0x5d), 2, 0, 0x1db, 6);
 				if (slot == 0) {
@@ -93,11 +95,11 @@ void __cdecl d2_ShowCityTradeInfoDialog(char* building)
 				n = 0;
 				d2_SetForm(idx, 3);
 				io_AppendText((char*) 0x1a12);
-				it = (unsigned short*) gm_QueryEntities(*(int*) (slot + 0x14), 1, 5);
+				it = gm_QueryEntities(slot->children, 1, 5);
 				while (it != 0) {
-					p = (int) gm_FindSlotById(*(int*) (building + 0x65), *it);
+					p = (int) gm_FindSlotById(*(int*) (building + 0x65), it->type.u16);
 					if (p != 0 && *(int*) (p + 4) != 0) {
-						d2_DrawPricedItemSlot((n % 4) * 0x3c + 0xe, (n / 4) * 0x50 + 0x1e, d2_CurrentWindowId, *it, *(int*) (building + 0x65));
+						d2_DrawPricedItemSlot((n % 4) * 0x3c + 0xe, (n / 4) * 0x50 + 0x1e, d2_CurrentWindowId, it->type.u16, *(int*) (building + 0x65));
 						n++;
 					}
 					it = gm_NextEntityQueryMatch();
@@ -105,11 +107,11 @@ void __cdecl d2_ShowCityTradeInfoDialog(char* building)
 				n = 0;
 				d2_SetForm(idx, 4);
 				io_AppendText((char*) 0x1a13);
-				it = (unsigned short*) gm_QueryEntities(win2->children, 1, 5);
+				it = gm_QueryEntities(win2->children, 1, 5);
 				while (it != 0) {
-					p = (int) gm_FindSlotById(*(int*) (building + 0x65), *it);
+					p = (int) gm_FindSlotById(*(int*) (building + 0x65), it->type.u16);
 					if (p != 0 && *(int*) (p + 4) != 0) {
-						d2_DrawPricedItemSlot((n % 4) * 0x3c + 0xe, (n / 4) * 0x50 + 0x1e, d2_CurrentWindowId, *it, *(int*) (building + 0x65));
+						d2_DrawPricedItemSlot((n % 4) * 0x3c + 0xe, (n / 4) * 0x50 + 0x1e, d2_CurrentWindowId, it->type.u16, *(int*) (building + 0x65));
 						n++;
 					}
 					it = gm_NextEntityQueryMatch();
@@ -120,7 +122,7 @@ void __cdecl d2_ShowCityTradeInfoDialog(char* building)
 			if (!(dt < g_665ed0)) {
 				dt = g_665ed0;
 			}
-			*(float*) (windowData + 0x3a4) = dt;
+			((D2_WIN_VIEW_TL*) windowData)->alpha.f32 = dt;
 		} while (main_RunFrameLoop((void*) d2_ShowCityTradeInfoDialog, 0x677c7));
 		if (idx != -1) {
 			d2_DestroyForm(idx);

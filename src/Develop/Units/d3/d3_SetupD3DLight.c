@@ -1,5 +1,6 @@
 #include <math.h>
 
+#include "Develop/Units/d3/d3_object_view_tl.h"
 typedef struct {
 	float r;
 	float g;
@@ -70,44 +71,44 @@ char __cdecl d3_SetupD3DLight(int index, char* e, float scale, float* m4, float*
 	light.Ambient.g = 0.0f;
 	light.Ambient.r = 0.0f;
 	light.Ambient.a = 1.0f;
-	if (*(int*) (e + 0x218) == 7) {
+	if (((D3_OBJECT_VIEW_TL*) e)->flags2.s32 == 7) {
 		light.Type = 3;
-		light.Direction.x = *(float*) (e + 0x1d8);
-		light.Direction.y = *(float*) (e + 0x1dc);
-		light.Direction.z = *(float*) (e + 0x1e0);
+		light.Direction.x = ((D3_OBJECT_VIEW_TL*) e)->f_1d8;
+		light.Direction.y = ((D3_OBJECT_VIEW_TL*) e)->f_1dc;
+		light.Direction.z = ((D3_OBJECT_VIEW_TL*) e)->f_1e0;
 		if (m7 != 0) {
 			fcn_005eb250(&light.Direction, &light.Direction, m7);
 		}
 		light.Range = sqrt(g_662d38);
-		power = g_67bc1c * *(float*) (e + 0x94) * scale;
+		power = g_67bc1c * ((D3_OBJECT_VIEW_TL*) e)->f_94.f32 * scale;
 		if (index & 0x80000000) {
-			light.Ambient.r = (power * *(float*) (e + 0x5c)) * flt_0_6;
-			light.Ambient.g = (power * *(float*) (e + 0x60)) * flt_0_6;
-			light.Ambient.b = (power * *(float*) (e + 0x64)) * flt_0_6;
+			light.Ambient.r = (power * ((D3_OBJECT_VIEW_TL*) e)->f_5c.f32) * flt_0_6;
+			light.Ambient.g = (power * ((D3_OBJECT_VIEW_TL*) e)->f_60.f32) * flt_0_6;
+			light.Ambient.b = (power * ((D3_OBJECT_VIEW_TL*) e)->f_64.f32) * flt_0_6;
 			power *= 0.4f;
 		}
 	} else {
 		light.Type = 1;
-		light.Position.x = *(float*) (e + 0x1d8);
-		light.Position.y = *(float*) (e + 0x1dc);
-		light.Position.z = *(float*) (e + 0x1e0);
+		light.Position.x = ((D3_OBJECT_VIEW_TL*) e)->f_1d8;
+		light.Position.y = ((D3_OBJECT_VIEW_TL*) e)->f_1dc;
+		light.Position.z = ((D3_OBJECT_VIEW_TL*) e)->f_1e0;
 		if (m4 != 0) {
 			fcn_005eb225(&light.Position, &light.Position, m4);
 		}
-		light.Range = *(float*) (e + 0x90);
-		if (*(void**) (e + 0x1e8) != 0) {
-			power = *(float*) (*(char**) (e + 0x1e8) + 0x1a0) * *(float*) (e + 0x94) * g_67bc20;
+		light.Range = ((D3_OBJECT_VIEW_TL*) e)->f_90.f32;
+		if (((D3_OBJECT_VIEW_TL*) e)->f_1e8.vp != 0) {
+			power = *(float*) (((D3_OBJECT_VIEW_TL*) e)->f_1e8.p + 0x1a0) * ((D3_OBJECT_VIEW_TL*) e)->f_94.f32 * g_67bc20;
 		} else {
-			power = g_67bc20 * *(float*) (e + 0x94);
+			power = g_67bc20 * ((D3_OBJECT_VIEW_TL*) e)->f_94.f32;
 		}
 		power *= scale;
-		light.Attenuation0 = g_67bc0c * *(float*) (e + 0x98) + g_662d30 + g_67bbfc;
-		light.Attenuation1 = g_67bc10 * *(float*) (e + 0x98) + g_67bc00 + g_662d30;
-		light.Attenuation2 = g_67bc14 * *(float*) (e + 0x98) + g_67bc04 + g_662d30;
+		light.Attenuation0 = g_67bc0c * ((D3_OBJECT_VIEW_TL*) e)->f_98.f32 + g_662d30 + g_67bbfc;
+		light.Attenuation1 = g_67bc10 * ((D3_OBJECT_VIEW_TL*) e)->f_98.f32 + g_67bc00 + g_662d30;
+		light.Attenuation2 = g_67bc14 * ((D3_OBJECT_VIEW_TL*) e)->f_98.f32 + g_67bc04 + g_662d30;
 	}
-	light.Diffuse.r = power * *(float*) (e + 0x5c);
-	light.Diffuse.g = power * *(float*) (e + 0x60);
-	light.Diffuse.b = power * *(float*) (e + 0x64);
+	light.Diffuse.r = power * ((D3_OBJECT_VIEW_TL*) e)->f_5c.f32;
+	light.Diffuse.g = power * ((D3_OBJECT_VIEW_TL*) e)->f_60.f32;
+	light.Diffuse.b = power * ((D3_OBJECT_VIEW_TL*) e)->f_64.f32;
 	light.Diffuse.a = 1.0f;
 	((D3D8_SET_LIGHT_FN) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_98[6])((d3_Direct3DDevice8), index & 0x7fffffff, &light);
 	return 1;

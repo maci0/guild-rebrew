@@ -12,6 +12,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, unsigned short);
 unsigned char* __cdecl gm_AddObjekt(void);
 unsigned char* __cdecl gm_FindNextFilteredEntity(void);
@@ -31,11 +32,11 @@ void __cdecl he_RunBuildingDamageEvent(char* u)
 	int n;
 
 	n = 0;
-	if (*(int*) (u + 0x70) != -2) {
-		if (*(int*) (u + 0x70) != 0) {
+	if (((HE_ACTION_RECORD*) u)->f_70 != -2) {
+		if (((HE_ACTION_RECORD*) u)->f_70 != 0) {
 			return;
 		}
-		for (e = gm_StartFilteredEntitySearch(1, 4, *(unsigned short*) (u + 8)); e != 0 && n < 16; e = gm_FindNextFilteredEntity()) {
+		for (e = gm_StartFilteredEntitySearch(1, 4, ((HE_ACTION_RECORD*) u)->house); e != 0 && n < 16; e = gm_FindNextFilteredEntity()) {
 			if (gm_GetBuildingTypeCategory(*e) == 6) {
 				cand[n++] = e;
 			}
@@ -45,9 +46,9 @@ void __cdecl he_RunBuildingDamageEvent(char* u)
 			if (e != 0) {
 				gm_AdjustGebaeudeCondition(e, -0x32);
 			}
-			if (((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (u + 8)].entity_state == 6) {
+			if (((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_state == 6) {
 				io_FormatTextBuffer(text, 0x10b8, e);
-				he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (u + 8)].entity_id, ((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (u + 8)].entity_id, text, 0,
+				he_MessageBoxQuickjump(((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id, ((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id, text, 0,
 				    0x5ec, *(int*) (e + 1), -1, 0, 0);
 			}
 		}

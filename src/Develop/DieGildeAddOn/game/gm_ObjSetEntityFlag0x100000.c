@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -20,7 +21,7 @@ extern __int64 gm_TargetPersonTypeMask;
 
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 char* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x005bf4e0 */
@@ -47,6 +48,6 @@ int __cdecl gm_ObjSetEntityFlag0x100000(char* e, char* action)
 	if (r == 0) {
 		return 0;
 	}
-	cm_RequestChangeBits(*(int*) (r + 4), 0x1cc, 4, 0x100000, 0);
+	cm_RequestChangeBits(((ENTITY_SLOT*) r)->entity_id.s32, 0x1cc, 4, 0x100000, 0);
 	return 1;
 }

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern unsigned char* lpGebaeudeINST;
 
 
@@ -11,7 +12,7 @@ char __cdecl d3_BindBuildingSceneObjects(char* e)
 
 	for (i = 0; i < 0x100; i++) {
 		r = ((char*)lpGebaeudeINST) + i * 0xa9;
-		if (*r != 0 && *(int*) (e + 0x204) == *(int*) (r + 1)) {
+		if (*r != 0 && *(int*) (e + 0x204) == ((BUILDING_RECORD*) r)->entity_id.s32) {
 			d3_BindEntitySceneObject(e, r, 2);
 		}
 	}

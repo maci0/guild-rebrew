@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/weapon_spec.h"
 extern char ai_ResourceRequests[];
 extern char g_100b100[];
 extern char g_67e358[];
@@ -7,8 +8,8 @@ extern char g_67e358[];
    record whose owner pointer equals the driver's, resolves its type row
    through 0x100e764/0x100e724 and reports the 0x39 event. */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-int __cdecl gm_QueryEntities(int, int, int, int);
-int __cdecl gm_LookupWeaponSpec(int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
+WEAPON_SPEC* __cdecl gm_LookupWeaponSpec(int);
 int __cdecl gm_CheckBuildingCategoryForItem(void*, int);
 void __cdecl cm_SendSellObjekt(int, int, int, int, char, int);
 int __cdecl sprintf(char*, char*, ...);
@@ -37,7 +38,7 @@ void __cdecl ai_ArmMeisterWorkers(char* meister, char* building)
 	for (m = 0; m < 0x300; m++) {
 		p = (ENTITY_SLOT*) (gm_EntitySlotTable + m * 0x21c);
 		if (p->entity_index.u16 == 0xffff
-		    || p->home_building.p != *(char**) (meister + 0x16c)
+		    || p->home_building.p != ((ENTITY_SLOT*) meister)->home_building.p
 		    || p->active.c == 0
 		    || p->f_184.p == 0
 		    || *(int*) (p->f_184.p + 0x2c) != *(int*) (p->home_building.p + 1)) {

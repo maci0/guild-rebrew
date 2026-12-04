@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct {
 	unsigned char kind;
 	unsigned char remaining[0x24c];
@@ -67,7 +68,7 @@ void __cdecl d2_FormatCurrencyString(int, unsigned char, char*);
 int __cdecl d2_SetElementFont(int, int);
 void __cdecl d2_SetLabelText(int, const char*);
 int __cdecl d2_ClearWindowChildren(int, int);
-char* __cdecl gm_FindPublicTreasury(int);
+OBJECT_INSTANCE* __cdecl gm_FindPublicTreasury(int);
 int __cdecl d2_CheckFundsAndNotify(int, int, int, int);
 int __cdecl gm_CheckEntityStock(void*, int, int);
 void __cdecl d2_SetFormVisibility(int, int);
@@ -303,7 +304,7 @@ void __cdecl d2_ShowBuildingMenu(void)
 			prevIdx = d2_CurrentElementId;
 			if (mode != 0) {
 				txt = gm_CalcBuildingCost((unsigned char*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c), i);
-				if (!d2_CheckFundsAndNotify((int) mode, *(int*) (mode + 0x14), txt, gm_ActiveTownIndex)) {
+				if (!d2_CheckFundsAndNotify((int) mode, ((OBJECT_INSTANCE*) mode)->children, txt, gm_ActiveTownIndex)) {
 					goto skip_place;
 				}
 			} else {

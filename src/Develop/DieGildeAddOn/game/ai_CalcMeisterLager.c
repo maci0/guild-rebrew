@@ -1,3 +1,6 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #if defined(REBREW_GOLD)
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #define MEISTER_ID(master) (((ENTITY_SLOT*) (master))->entity_id.u32)
@@ -52,9 +55,9 @@ extern LightState ai_MeisterDebugState;
 char *__cdecl gm_QueryEntities(int, int, int, int, int, ...);
 void __cdecl gm_TryAutoUpgradeBuildingSlots(char *, char *, int);
 void __cdecl ai_RequestAusbauUpgrade(char *, char *, int);
-char *__cdecl gm_NextEntityQueryMatch(void);
-char *__cdecl he_StartHandlungSearch(int, int, int, int, int);
-char *__cdecl he_fn_Handlung(void);
+OBJECT_INSTANCE*__cdecl gm_NextEntityQueryMatch(void);
+HE_ACTION_RECORD*__cdecl he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD*__cdecl he_fn_Handlung(void);
 void __cdecl ai_MeisterCollectTrans(char *);
 void __cdecl ai_CollectThiefGoodsResources(char *, char *, int);
 void __cdecl ai_MeisterTradeFernEinkauf(char *, char *);
@@ -93,13 +96,13 @@ void __cdecl ai_CalcMeisterLager(char *meister)
 		}
 		g_100e74c = 0;
 		bld = *(char **) (meister + 0x16c);
-		for (cart = gm_QueryEntities(*(int *) (bld + 0x5d), 3, 6, 4, 0x1d, 3, *(unsigned short *) (bld + 0x27)); cart != 0;
+		for (cart = gm_QueryEntities(((BUILDING_RECORD*) bld)->f_5d.s32, 3, 6, 4, 0x1d, 3, ((BUILDING_RECORD*) bld)->slot_index.u16); cart != 0;
 		     cart = gm_NextEntityQueryMatch()) {
-			if (*(int *) (cart + 0x1c) != *(int *) (*(char **) (meister + 0x16c) + 1)) {
+			if (((OBJECT_INSTANCE*) cart)->f_1c.s32 != *(int *) (*(char **) (meister + 0x16c) + 1)) {
 				continue;
 			}
 			for (e = he_StartHandlungSearch(2, 0, 0xb, 3, *(int *) (*(char **) (meister + 0x16c) + 1)); e != 0; e = he_fn_Handlung()) {
-				if (*(int *) (e + 0xac) == *(int *) (cart + 2)) {
+				if (((HE_ACTION_RECORD*) e)->f_ac.s32 == ((OBJECT_INSTANCE*) cart)->entity_id.s32) {
 					break;
 				}
 			}
@@ -114,13 +117,13 @@ void __cdecl ai_CalcMeisterLager(char *meister)
 		MEISTER_FLAGS(meister) |= 0x20;
 		ai_CollectThiefGoodsResources(meister, warehouse, flag);
 		bld = *(char **) (meister + 0x16c);
-		lvl = ((Level*) lpGebaeudePROT)[*(unsigned char *) bld].level;
+		lvl = ((Level*) lpGebaeudePROT)[((BUILDING_RECORD*) bld)->type.u8].level;
 		if (lvl == 1) {
-			f = *(int *) (bld + 0x39) * 1.5625e-05f;
+			f = ((BUILDING_RECORD*) bld)->f_39 * 1.5625e-05f;
 		} else if (lvl == 2) {
-			f = *(int *) (bld + 0x39) * 7.8125e-06f;
+			f = ((BUILDING_RECORD*) bld)->f_39 * 7.8125e-06f;
 		} else if (lvl == 3) {
-			f = *(int *) (bld + 0x39) * 3.90625e-06f;
+			f = ((BUILDING_RECORD*) bld)->f_39 * 3.90625e-06f;
 		}
 		f = f * 0.5f + 0.25f;
 		if (ai_ResourceCount != 0) {

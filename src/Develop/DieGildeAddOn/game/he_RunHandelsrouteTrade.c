@@ -6,6 +6,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char str_Meister_s_s_kauft_fuer_li_Credits_hat_li_li_Einh[65];
 typedef struct { unsigned char kind; unsigned char rest[0x24c]; } BuildingProto572ff0;
 typedef struct {
@@ -33,18 +34,18 @@ extern char* gm_CityEntity;
 extern char* lpGebaeudePROT;
 extern char* lpObjektePROT;
 
-char* __cdecl gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl gm_ResolveEntityById(void**, void**, void**, int);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl gm_NextEntityQueryMatch(void);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 int __cdecl cm_GetCommandStatus(int);
 int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 int __cdecl cm_SendCopyEntityData(char*);
 void __cdecl gm_AddTime(char*, int, int, int);
 void __cdecl he_SetActionSubject(char*, int);
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 int __cdecl gm_CanTradeWithObject(char*, char*);
-char* __cdecl gm_FindCityItemHolder(int);
+OBJECT_INSTANCE* __cdecl gm_FindCityItemHolder(int);
 float __cdecl gm_GetSeasonPrice(int, unsigned char);
 int __cdecl gm_GetStorageSlotCapacity(char*, int);
 int __cdecl gm_GetMsgField(char*, char*);
@@ -56,7 +57,7 @@ int __cdecl sprintf(char*, const char*, ...);
 
 /* ADDRESS: GOLDTL 0x00572ff0 */
 /* ADDRESS: GOLDDE 0x00558f70 */
-void __cdecl he_RunHandelsrouteTrade(char* a)
+void __cdecl he_RunHandelsrouteTrade(HE_ACTION_RECORD* a)
 {
 	Msg572ff0 msg;
 	char buf[0x70];
@@ -84,56 +85,56 @@ void __cdecl he_RunHandelsrouteTrade(char* a)
 	int lim;
 	int cand;
 
-	if (*(int*) (a + 0x70) == -2) {
-		*(int*) (a + 0x70) = 0;
-		he_SetActionSubject(a, *(unsigned short*) gm_CityEntity);
+	if (a->f_70 == -2) {
+		a->f_70 = 0;
+		he_SetActionSubject((char *) a, *(unsigned short*) gm_CityEntity);
 	}
-	if (*(int*) (a + 0xe8) != -1) {
-		if (!cm_GetCommandStatus(*(int*) (a + 0xe8))) {
-			gm_AddTime(a + 0x52, 0, 1, 0);
+	if (a->f_e8 != -1) {
+		if (!cm_GetCommandStatus(a->f_e8)) {
+			gm_AddTime(((char *) a) + 0x52, 0, 1, 0);
 			return;
 		}
-		*(int*) (a + 0xe8) = -1;
+		a->f_e8 = -1;
 	}
-	if (*(int*) (a + 0xec) != -1) {
-		if (!cm_GetCommandStatus(*(int*) (a + 0xec))) {
-			gm_AddTime(a + 0x52, 0, 1, 0);
+	if (a->f_ec != -1) {
+		if (!cm_GetCommandStatus(a->f_ec)) {
+			gm_AddTime(((char *) a) + 0x52, 0, 1, 0);
 			return;
 		}
-		*(int*) (a + 0xec) = -1;
+		a->f_ec = -1;
 	}
-	gm_ResolveEntityById(0, (void**) &pktA, 0, *(int*) (a + 0xac));
-	gm_ResolveEntityById((void**) &pktB, 0, 0, *(int*) (a + 0xb0));
-	gm_ResolveEntityById(0, 0, (void**) &itm, *(int*) (a + 0xb4));
+	gm_ResolveEntityById(0, (void**) &pktA, 0, a->f_ac.s32);
+	gm_ResolveEntityById((void**) &pktB, 0, 0, a->f_b0);
+	gm_ResolveEntityById(0, 0, (void**) &itm, a->f_b4.s32);
 	if (pktA == 0 || pktB == 0) {
-		he_FreeAction(a);
+		he_FreeAction((char *) a);
 		return;
 	}
-	ent = he_StartHandlungSearch(2, 0, 0xf, 2, *(unsigned short*) (a + 8));
+	ent = he_StartHandlungSearch(2, 0, 0xf, 2, a->house);
 	while (ent != 0) {
-		if (*(int*) (ent + 0xac) == *(int*) (a + 0xac)) {
-			if (*(int*) (ent + 0xb4) != *(int*) (a + 0xb0)) {
-				he_FreeAction(a);
+		if (((HE_ACTION_RECORD*) ent)->f_ac.s32 == a->f_ac.s32) {
+			if (((HE_ACTION_RECORD*) ent)->f_b4.s32 != a->f_b0) {
+				he_FreeAction((char *) a);
 				return;
 			}
-			gm_AddTime(a + 0x52, 0, 5, 0);
+			gm_AddTime(((char *) a) + 0x52, 0, 5, 0);
 			return;
 		}
 		ent = he_fn_Handlung();
 	}
-	if (a[0xf1] == 0 && gm_CanTradeWithObject((char *) pktB, pktA) == 0) {
+	if (a->f_f1 == 0 && gm_CanTradeWithObject((char *) pktB, pktA) == 0) {
 		gm_CanTradeWithObject((char *) pktB, pktA);
-		he_FreeAction(a);
+		he_FreeAction((char *) a);
 		return;
 	}
-	q = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (pktA + 0x14), 1, 0, 0x1dd);
+	q = (OBJECT_INSTANCE*) gm_QueryEntities(((OBJECT_INSTANCE*) pktA)->children, 1, 0, 0x1dd);
 	n = q->f_1c.u8[0];
 	if (n >= 3) {
 		n = 3;
 	}
 	found = 0;
 	i = 0;
-	ps = (unsigned short*) (a + 0xd6);
+	ps = (unsigned short*) (((char *) a) + 0xd6);
 	while (i < n) {
 		if (ps[-3] != 0 || ps[0] != 0) {
 			found = 1;
@@ -149,8 +150,8 @@ void __cdecl he_RunHandelsrouteTrade(char* a)
 		if (e2 != 0) {
 			r = gm_QueryEntities(q->children, 1, 5);
 			while (r != 0) {
-				*(int*) (a + 0xe8) = cm_SendSellObjekt(*(int*) (e2 + 2),
-				    q->entity_id.s32, *(unsigned short*) r, *(int*) (r + 0xe),
+				a->f_e8 = cm_SendSellObjekt(((OBJECT_INSTANCE*) e2)->entity_id.s32,
+				    q->entity_id.s32, ((OBJECT_INSTANCE*) r)->type.u16, ((OBJECT_INSTANCE*) r)->f_e,
 				    gm_ActiveTownIndex, 0);
 				r = gm_NextEntityQueryMatch();
 			}
@@ -159,23 +160,23 @@ void __cdecl he_RunHandelsrouteTrade(char* a)
 			if (e2 != 0) {
 				r = gm_QueryEntities(q->children, 1, 5);
 				while (r != 0) {
-					*(int*) (a + 0xe8) = cm_SendSellObjekt(*(int*) (e2 + 2),
-					    q->entity_id.s32, *(unsigned short*) r, *(int*) (r + 0xe),
+					a->f_e8 = cm_SendSellObjekt(((OBJECT_INSTANCE*) e2)->entity_id.s32,
+					    q->entity_id.s32, ((OBJECT_INSTANCE*) r)->type.u16, ((OBJECT_INSTANCE*) r)->f_e,
 					    gm_ActiveTownIndex, 0);
 					r = gm_NextEntityQueryMatch();
 				}
 			}
 		}
-		if (*(int*) (a + 0xe8) != -1) {
-			gm_AddTime(a + 0x52, 0, 5, 0);
+		if (a->f_e8 != -1) {
+			gm_AddTime(((char *) a) + 0x52, 0, 5, 0);
 			return;
 		}
-		he_FreeAction(a);
+		he_FreeAction((char *) a);
 		return;
 	}
 	found = 0;
 	i = 0;
-	ps = (unsigned short*) (a + 0xd0);
+	ps = (unsigned short*) (((char *) a) + 0xd0);
 	while (i < n) {
 		if (ps[0] != 0) {
 			found = 1;
@@ -190,8 +191,8 @@ void __cdecl he_RunHandelsrouteTrade(char* a)
 		if (n <= 0) {
 			goto done;
 		}
-		pi = (int*) (a + 0xb8);
-		ps = (unsigned short*) (a + 0xd0);
+		pi = (int*) (((char *) a) + 0xb8);
+		ps = (unsigned short*) (((char *) a) + 0xd0);
 		cnt = n;
 		do {
 			if (ps[0] == 0 || pi[0] != pktB->entity_id.s32) {
@@ -220,7 +221,7 @@ void __cdecl he_RunHandelsrouteTrade(char* a)
 			if (t < m) {
 				m = t;
 			}
-			cm_SendSellObjekt(*(int*) (e2 + 2),
+			cm_SendSellObjekt(((OBJECT_INSTANCE*) e2)->entity_id.s32,
 			    q->entity_id.s32, r2->type.u16, m, gm_ActiveTownIndex, d);
 			if (itm != 0) {
 				itm->f_1b8 = itm->f_1b8 + d * m;
@@ -228,7 +229,7 @@ void __cdecl he_RunHandelsrouteTrade(char* a)
 			if ((t -= m) != 0) {
 				d = (gm_GetSeasonPrice(r2->type.u16,
 				    gm_ActiveTownIndex) * 0.8);
-				*(int*) (a + 0xe8) = cm_SendSellObjekt(-1,
+				a->f_e8 = cm_SendSellObjekt(-1,
 				    q->entity_id.s32, r2->type.u16, t,
 				    gm_ActiveTownIndex, d);
 			}
@@ -251,8 +252,8 @@ i1next:
 	if (n <= 0) {
 		goto done;
 	}
-	pi = (int*) (a + 0xc4);
-	ps = (unsigned short*) (a + 0xd6);
+	pi = (int*) (((char *) a) + 0xc4);
+	ps = (unsigned short*) (((char *) a) + 0xd6);
 	cnt = n;
 	do {
 		if (ps[0] == 0 || pi[0] != pktB->entity_id.s32) {
@@ -270,7 +271,7 @@ i1next:
 		if (e2 == 0) {
 			goto i2next;
 		}
-		r2 = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (e2 + 0x14), 1, 0, ps[0]);
+		r2 = (OBJECT_INSTANCE*) gm_QueryEntities(((OBJECT_INSTANCE*) e2)->children, 1, 0, ps[0]);
 		if (r2 == 0) {
 			goto i2advance;
 		}
@@ -294,8 +295,8 @@ i1next:
 		m = lim < t ? lim : t;
 		m = m < 0 ? 0 : m;
 		if (m != 0) {
-			*(int*) (a + 0xe8) = cm_SendSellObjekt(q->entity_id.s32,
-			    *(int*) (e2 + 2), r2->type.u16, m, gm_ActiveTownIndex, amt);
+			a->f_e8 = cm_SendSellObjekt(q->entity_id.s32,
+			    ((OBJECT_INSTANCE*) e2)->entity_id.s32, r2->type.u16, m, gm_ActiveTownIndex, amt);
 		}
 		if (itm != 0 && itm->home_building.s32 != 0) {
 			sprintf(buf, str_Meister_s_s_kauft_fuer_li_Credits_hat_li_li_Einh, ((char *) itm) + 0x30,
@@ -307,7 +308,7 @@ i1next:
 			itm->f_1b8 = itm->f_1b8 - amt * m;
 		}
 i2next:
-		if (m != 0 || a[0xf0] == 0) {
+		if (m != 0 || a->f_f0.c == 0) {
 			ps[0] = 0;
 			pi[0] = -1;
 		} else {
@@ -318,54 +319,54 @@ i2advance:
 		pi++;
 	} while (--cnt != 0);
 done:
-	if (a[0xf0] != 0 && flag != 0) {
+	if (a->f_f0.c != 0 && flag != 0) {
 		if ((unsigned short) gm_GameTime.b >= 0x14) {
-			gm_AddTime(a + 0x52, 0, 5, 0);
-			a[0xf0] = 0;
+			gm_AddTime(((char *) a) + 0x52, 0, 5, 0);
+			a->f_f0.c = 0;
 			return;
 		}
-		gm_AddTime(a + 0x52, 0, 0x1e, 0);
-		a[0xf0] = (a[0xf0] - 1);
+		gm_AddTime(((char *) a) + 0x52, 0, 0x1e, 0);
+		a->f_f0.c = (a->f_f0.c - 1);
 		return;
 	}
-	*(int*) (a + 0xb0) = -1;
+	a->f_b0 = -1;
 	i = 0;
-	pi = (int*) (a + 0xb8);
-	ps = (unsigned short*) (a + 0xd0);
+	pi = (int*) (((char *) a) + 0xb8);
+	ps = (unsigned short*) (((char *) a) + 0xd0);
 	while (i < n) {
 		if (ps[0] != 0) {
-			*(int*) (a + 0xb0) = pi[0];
+			a->f_b0 = pi[0];
 		}
 		i++;
 		ps++;
 		pi++;
-		if (*(int*) (a + 0xb0) != -1) {
+		if (a->f_b0 != -1) {
 			break;
 		}
 	}
-	if (*(int*) (a + 0xb0) == -1) {
+	if (a->f_b0 == -1) {
 		i = 0;
-		pi = (int*) (a + 0xc4);
-		ps = (unsigned short*) (a + 0xd6);
+		pi = (int*) (((char *) a) + 0xc4);
+		ps = (unsigned short*) (((char *) a) + 0xd6);
 		while (i < n) {
 			if (ps[0] != 0) {
-				*(int*) (a + 0xb0) = pi[0];
+				a->f_b0 = pi[0];
 			}
 			i++;
 			ps++;
 			pi++;
-			if (*(int*) (a + 0xb0) != -1) {
+			if (a->f_b0 != -1) {
 				break;
 			}
 		}
-		if (*(int*) (a + 0xb0) == -1) {
+		if (a->f_b0 == -1) {
 			tmp = 0;
-			gm_ResolveEntityById(0, (void**) &tmp, 0, *(int*) (a + 0x10));
-			*(int*) (a + 0xb0) = *(int*) (tmp + 1);
+			gm_ResolveEntityById(0, (void**) &tmp, 0, a->f_10);
+			a->f_b0 = *(int*) (tmp + 1);
 		}
 	}
-	if (a[0xf1] != 0) {
-		gm_AddTime(a + 0x52, 1, 0x1e, 0);
+	if (a->f_f1 != 0) {
+		gm_AddTime(((char *) a) + 0x52, 1, 0x1e, 0);
 		return;
 	}
 	memset(&msg, 0, sizeof(msg));
@@ -373,15 +374,15 @@ done:
 	msg.kind = 0x0f;
 	msg.f0c = -1;
 	msg.code = 2;
-	msg.owner = *(int*) (gm_EntitySlotTable + 4 + *(unsigned short*) (a + 8) * 0x21c);
-	msg.f58 = *(int*) (pktA + 2);
+	msg.owner = *(int*) (gm_EntitySlotTable + 4 + a->house * 0x21c);
+	msg.f58 = ((OBJECT_INSTANCE*) pktA)->entity_id.s32;
 	msg.f5c = pktB->entity_id.s32;
-	msg.f60 = *(int*) (a + 0xb0);
-	msg.fa0 = *(int*) (a + 4);
+	msg.f60 = a->f_b0;
+	msg.fa0 = a->serial;
 	if (msg.f5c == msg.f60) {
-		gm_AddTime(a + 0x52, 0, 5, 0);
+		gm_AddTime(((char *) a) + 0x52, 0, 5, 0);
 		return;
 	}
-	*(int*) (a + 0xec) = cm_SendCopyEntityData((char*) &msg);
-	gm_AddTime(a + 0x52, 0, 10, 0);
+	a->f_ec = cm_SendCopyEntityData((char*) &msg);
+	gm_AddTime(((char *) a) + 0x52, 0, 10, 0);
 }

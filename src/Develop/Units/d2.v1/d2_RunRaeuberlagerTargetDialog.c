@@ -3,6 +3,7 @@
 #include "Develop/client_types.h"
 
 /* SIZE 0xf8 */
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct {
 	int f0;			/* +0x00 */
 	unsigned char b4;	/* +0x04 */
@@ -70,7 +71,7 @@ int __cdecl d2_RunRaeuberlagerTargetDialog(int unusedFlags, char* object)
 	}
 	event = he_StartHandlungSearch(1, 0, 0x62);
 	while (event != 0) {
-		if (*(int*) (event + 0xb0) == *(int*) (object + 1)) {
+		if (((HE_ACTION_RECORD*) event)->f_b0 == *(int*) (object + 1)) {
 			io_FormatTextBuffer(buf, (char*) 0x1a91, *(unsigned short*) (object + 0x27), object);
 			d2_ShowModalMessageBox(buf, 0);
 			return 0;

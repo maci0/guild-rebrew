@@ -1,9 +1,12 @@
 /* Open the arena betting page: query the match, build the layout and poll
  * input until the page is closed. */
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern int d2_DialogCloseRequested;
 void __cdecl io_FormatTextBuffer(char*, int, int);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 void __cdecl d3snd_QueueSound(int, int, char*, int, int);
 void __cdecl d2_ShowModalMessageBox(char*, int);
 int __cdecl d2_RunCityScrollMapDialog(int, int*, int, int, int);
@@ -138,7 +141,7 @@ void __cdecl d2_OpenFriedhofFogDialog(int building)
 	d2_SetForm(dialogId, 0);
 	d2_InitWindowBounds(*&d2_CurrentWindowId);
 	d2_SetForm(dialogId, 1);
-	io_AppendText((char*) (0x40b7), 0x40b6, *(unsigned short*) (rec + 0x27), rec);
+	io_AppendText((char*) (0x40b7), 0x40b6, ((BUILDING_RECORD*) rec)->slot_index.u16, rec);
 	firstControl = d2_AddWindowValueGauge(100, 0xa0, 200, 0, 2, 0x7b, 0x82,
 	                  *&d2_CurrentWindowId);
 	d2_CreateGuiWindow(firstControl, 0, 2, 0);
@@ -176,12 +179,12 @@ void __cdecl d2_OpenFriedhofFogDialog(int building)
 					}
 					((char*) req)[4] = 0x90;
 					((char*) req)[0x36] = 2;
-					*(int*) ((char*) req + 8) = *(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField);
-					*(int*) ((char*) req + 0xc) = *(int*) (building + 1);
+					((HE_MESSAGE_HEADER*) req)->f_8.s32 = *(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField);
+					((HE_MESSAGE_HEADER*) req)->f_c = *(int*) (building + 1);
 					*(pos14_7f4c00*) ((char*) req + 0x28) = gm_GameTime;
 					*(int*) ((char*) req + 0x5c) = d2_GetControlValue(firstControl);
 					*(int*) ((char*) req + 0x60) = d2_GetControlValue(secondControl);
-					*(int*) ((char*) req + 0x58) = *(int*) (rec + 1);
+					*(int*) ((char*) req + 0x58) = ((BUILDING_RECORD*) rec)->entity_id.s32;
 					cm_SendCopyEntityData(req);
 				label_58df76:
 					d2_DialogCloseRequested = 1;

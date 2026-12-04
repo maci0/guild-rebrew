@@ -6,6 +6,7 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef pos14_7f4c00 Tbebe;
 
 
@@ -54,7 +55,7 @@ extern float g_664168;
 extern pos14_7f4c00 gm_GameTime;
 extern s_1015f4c d2_WindowMetricsView[];
 
-char* __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int a, int b, int c, int d, int e);
 int __cdecl gm_CheckPrivilege(int a1, char* a2, int a3);
 int __cdecl d2_LoadForm(int a, int b, char* name);
 void __cdecl d2_CenterDialogWindows(int h);
@@ -137,7 +138,7 @@ void __cdecl d2_RunTalenteDialog(int a0, int a1, int broadcastSlot)
 	d2_DrawSegmentedBar(x / 2 - 0x23, 0x3c, *(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x80 + broadcastSlot), 0x4df);
 	d2_SetForm(h, 3);
 	if (slot != 0) {
-		io_AppendText((char*) (0x16b3), *(unsigned char*) (slot + 0xae) + 0x16b7, broadcastSlot + 0x16b7);
+		io_AppendText((char*) (0x16b3), ((HE_ACTION_RECORD*) slot)->f_ac.u8[2] + 0x16b7, broadcastSlot + 0x16b7);
 	} else if (*(unsigned char*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x80 + broadcastSlot) >= 0xfc) {
 		io_AppendText((char*) (0x16b2));
 	} else if (*(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]) + 0x194) >= (int) color) {

@@ -29,7 +29,8 @@ typedef struct D3_PARTICLE_EMITTER {
     unsigned char pad_2c[0xc]; /* +0x02c */
     float f_38; /* +0x038 */
     float f_3c; /* +0x03c */
-    unsigned char pad_40[0x8]; /* +0x040 */
+    float f_40; /* +0x040 */
+    float f_44; /* +0x044 */
     float f_48; /* +0x048 */
     float f_4c; /* +0x04c */
     float f_50; /* +0x050 */
@@ -41,7 +42,9 @@ typedef struct D3_PARTICLE_EMITTER {
     float f_68; /* +0x068 */
     float f_6c; /* +0x06c */
     float f_70; /* +0x070 */
-    unsigned char pad_74[0xc]; /* +0x074 */
+    float f_74; /* +0x074 */
+    float f_78; /* +0x078 */
+    float f_7c; /* +0x07c */
     float f_80; /* +0x080 */
     float f_84; /* +0x084 */
     float f_88; /* +0x088 */

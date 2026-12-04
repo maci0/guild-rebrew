@@ -20,11 +20,16 @@ typedef struct D3_MESH {
     float f_1dc; /* +0x1dc */
     int f_1e0; /* +0x1e0 */
     int f_1e4; /* +0x1e4 */
-    unsigned char pad_1e8[0x10]; /* +0x1e8 */
+    union { /* +0x1e8 */
+        int s32;
+        unsigned int u32;
+    } f_1e8;
+    unsigned char pad_1ec[0xc]; /* +0x1ec */
     int f_1f8; /* +0x1f8 */
     int f_1fc; /* +0x1fc */
     union { /* +0x200 */
         int s32;
+        unsigned int u32;
         void *vp;
     } f_200;
     unsigned char pad_204[0x60]; /* +0x204 */
@@ -70,7 +75,7 @@ typedef struct D3_MESH {
         int s32;
         void *vp;
     } f_29c;
-    unsigned char pad_2a0[0x1]; /* +0x2a0 */
+    char f_2a0; /* +0x2a0 */
     unsigned char f_2a1; /* +0x2a1 */
     unsigned char pad_2a2[0x2]; /* +0x2a2 */
 } D3_MESH;

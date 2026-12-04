@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Ent {
 	unsigned short id;
 	unsigned char type;
@@ -40,8 +42,8 @@ extern int gm_QueuedCommandCount;
 
 int __cdecl amt_GetRoleTemplate(int idx, Rec18* out);
 int __cdecl gm_GetLawEntry(int idx, void* dst);
-char* __cdecl gm_GetGuildHall(int n);
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
+BUILDING_RECORD* __cdecl gm_GetGuildHall(int n);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl cm_RequestTransferCurrencyNoKill(int, int, char, int);
 unsigned short __cdecl gm_RandomMod(unsigned short);
 void __cdecl cm_RequestModifyHealth(int, int);
@@ -54,7 +56,7 @@ int __cdecl amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr
 	Rec18 q;
 	int info[9];
 	float mult;
-	char* w;
+	BUILDING_RECORD* w;
 	int r;
 	int c;
 	int amount;
@@ -95,7 +97,7 @@ int __cdecl amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr
 			if (w == 0) {
 				return 0;
 			}
-			if (gm_QueryEntities(*(int*) (w + 0x5d), 2, 6, 0, 0x115) == 0) {
+			if (gm_QueryEntities(w->f_5d.s32, 2, 6, 0, 0x115) == 0) {
 				return 0;
 			}
 			if (out->va != 0) {

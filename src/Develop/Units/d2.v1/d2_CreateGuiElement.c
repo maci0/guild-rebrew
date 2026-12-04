@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/gold_gui.h"
+#include "Develop/Units/m_alloc/shp_shape_header.h"
 extern GuiEnt* g_00f8f080;
 extern char* d2_FileObjTable; extern int d2_ResourceOffset;
 extern int d2_ClipLeft;
@@ -66,8 +67,8 @@ int __cdecl d2_CreateGuiElement(int x, int y, int type)
 		s->bild_offset = d2_ResourceOffset;
 		resource = g_00f8f080[id].data;
 		shape = d2_GetResourceBankEntry(resource, g_00f8f080[id].bild_offset);
-		s->w = *(short*) (shape + 6);
-		s->f16 = *(short*) (shape + 10);
+		s->w = ((SHP_SHAPE_HEADER*) shape)->f_6.s16;
+		s->f16 = ((SHP_SHAPE_HEADER*) shape)->f_a.s16;
 		*(int*) ((char*) s + 0x1cc) = -1;
 		*(int*) ((char*) s + 0x1d0) = -1;
 		*(int*) ((char*) s + 0x1c4) = *(unsigned short*) (resource + 0x2c);

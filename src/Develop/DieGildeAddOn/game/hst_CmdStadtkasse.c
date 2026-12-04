@@ -2,7 +2,8 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-char *__cdecl gm_GetGuildHall(int);
+#include "Develop/DieGildeAddOn/game/building_record.h"
+BUILDING_RECORD*__cdecl gm_GetGuildHall(int);
 OBJECT_INSTANCE*__cdecl gm_QueryEntities(int, int, ...);
 int __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 extern char *g_item_def_table;
@@ -25,7 +26,7 @@ int __cdecl hst_CmdStadtkasse(int unused1, int unused2, char *argText)
 		int amount;
 		int dir;
 		char *cursor;
-		char *e;
+		BUILDING_RECORD* e;
 		OBJECT_INSTANCE* q;
 		OBJECT_INSTANCE* item;
 
@@ -52,7 +53,7 @@ int __cdecl hst_CmdStadtkasse(int unused1, int unused2, char *argText)
 		if (e == 0) {
 			return 0;
 		}
-		q = gm_QueryEntities(*(int *) (e + 0x5d), 2, 6, 0, 0x115);
+		q = gm_QueryEntities(e->f_5d.s32, 2, 6, 0, 0x115);
 		if (q == 0) {
 			return 0;
 		}

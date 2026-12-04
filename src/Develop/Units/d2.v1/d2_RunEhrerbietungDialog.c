@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #if defined(REBREW_GOLDDE)
 #define EHRE_TEXT_BASE 0x145aa9c
 #else
@@ -82,7 +83,7 @@ void __cdecl d2_RunEhrerbietungDialog(char* entity)
         amount = d2_GetControlValue(control);
         d2_SetForm(dialog, 1);
         io_AppendText((char*) ((int) str_dollar_C));
-        io_AppendText((char*) (0x420a), 0x4207, *(unsigned short*) target, amount);
+        io_AppendText((char*) (0x420a), 0x4207, ((ENTITY_SLOT*) target)->entity_index.u16, amount);
         if (io_RightButtonReleased != 0) {
             d2_DialogCloseRequested = 1;
         } else if (d2_DialogButtonAction != -1) {
@@ -90,10 +91,10 @@ void __cdecl d2_RunEhrerbietungDialog(char* entity)
                 if (d2_CheckActionBlocker((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot], amount) == 1) {
                     cm_RequestChangeBits(((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, 0x1cc, 4, 0x20, 0);
                     gm_ModifyHealth(((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, -amount);
-                    cm_RequestCopyEntityData(((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, *(int*) (target + 4), amount * 5, 1);
+                    cm_RequestCopyEntityData(((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, ((ENTITY_SLOT*) target)->entity_id.s32, amount * 5, 1);
                     if (target[2] == 6 || target[2] == 7) {
                         io_FormatTextBuffer(text, 0x420e, gm_LocalPlayerSlot);
-                        he_PostEntityMessage(*(int*) (target + 4), -1, text, 0, 0x5f0, "_NACHRICHTEN_ZIGEUNER_04");
+                        he_PostEntityMessage(((ENTITY_SLOT*) target)->entity_id.s32, -1, text, 0, 0x5f0, "_NACHRICHTEN_ZIGEUNER_04");
                     }
                     d2_DialogCloseRequested = 1;
                 }

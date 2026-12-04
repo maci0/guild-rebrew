@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_message_72.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -68,11 +69,11 @@ float __cdecl gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 			cm_SendSetAttribute();
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x72;
-			*(int*) (msg + 8) = e->h;
-			*(int*) (msg + 0xc) = -1;
+			((HE_MESSAGE_72*) msg)->f_8 = e->h;
+			((HE_MESSAGE_72*) msg)->f_c = -1;
 			msg[0x36] = 2;
 			*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
-			*(int*) (msg + 0x58) = e->h;
+			((HE_MESSAGE_72*) msg)->f_58 = e->h;
 			cm_SendCopyEntityData(msg);
 			return 0.0f;
 		}
@@ -94,11 +95,11 @@ float __cdecl gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 			cm_SendSetAttribute();
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x72;
-			*(int*) (msg + 8) = e->h;
-			*(int*) (msg + 0xc) = -1;
+			((HE_MESSAGE_72*) msg)->f_8 = e->h;
+			((HE_MESSAGE_72*) msg)->f_c = -1;
 			msg[0x36] = 2;
 			*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
-			*(int*) (msg + 0x58) = e->h;
+			((HE_MESSAGE_72*) msg)->f_58 = e->h;
 			cm_SendCopyEntityData(msg);
 			return 0.0f;
 		}

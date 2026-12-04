@@ -1,6 +1,9 @@
 /* Drive the merchant trade page: validate the sell request, place the item
  * and report the trade result. */
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct {
 	unsigned short id;
 	char kind;
@@ -23,7 +26,7 @@ int __cdecl cm_GetCommandStatus(int);
 void __cdecl gm_ResolveEntityById(int*, int, int, int);
 int __cdecl cm_SendSetHE(int, int);
 void __cdecl gm_AddTime(int, int, int, int);
-int __cdecl gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl gm_RandomMod(int);
 int __cdecl gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/game/he_action.h"
@@ -39,7 +42,7 @@ int __cdecl ai_SelectThemaPredigt(PredigtEntityRecord*, int);
 
 /* ADDRESS: GOLDTL 0x0054a6a0 */
 /* ADDRESS: GOLDDE 0x00530b80 */
-void __cdecl he_RunPredigt(int action)
+void __cdecl he_RunPredigt(HE_ACTION_RECORD* action)
 {
 	int v2;
 	int v3;
@@ -51,36 +54,36 @@ void __cdecl he_RunPredigt(int action)
 
 	v2 = action;
 	entity = 0;
-	if (*(int*) (action + 0x70) == -1 || *(int*) (action + 0x70) == -2) {
-		he_FreeAction(action);
+	if (action->f_70 == -1 || action->f_70 == -2) {
+		he_FreeAction((int) action);
 		return;
 	}
-	if (*(unsigned char*) (action + 0x78) & 4) {
+	if (action->flags.u8 & 4) {
 		return;
 	}
-	v4 = *(int*) (action + 0x84);
+	v4 = action->f_84;
 	if (v4 != -1 && !cm_GetCommandStatus(v4)) {
 		return;
 	}
-	*(int*) (v2 + 0x84) = 0xffffffff;
-	gm_ResolveEntityById(&entity, 0, 0, *(int*) (v2 + 0x10));
+	((HE_ACTION_RECORD*) v2)->f_84 = 0xffffffff;
+	gm_ResolveEntityById(&entity, 0, 0, ((HE_ACTION_RECORD*) v2)->f_10);
 	if (!entity) {
 		cm_SendSetHE(0xffffffff, v2);
 		return;
 	}
-	if (*(unsigned short*) (entity + 0x27) == 0xffff) {
+	if (((BUILDING_RECORD*) entity)->slot_index.u16 == 0xffff) {
 		gm_AddTime(v2 + 0x52, 0x18, 0, 0);
-		*(unsigned short*) (v2 + 0x56) = 7;
+		((HE_ACTION_RECORD*) v2)->f_56.u16 = 7;
 		cm_SendSetHE(0, v2);
 		return;
 	}
-	v3 = gm_QueryEntities(*(int*) (entity + 0x5d), 1, 0, 0x1b5);
-	switch (*(int*) (v2 + 0x70)) {
+	v3 = gm_QueryEntities(((BUILDING_RECORD*) entity)->f_5d.s32, 1, 0, 0x1b5);
+	switch (((HE_ACTION_RECORD*) v2)->f_70) {
 	case 2: {
 		char v8;
 		char v9;
 		unsigned int v10;
-		if (v3 && *(char*) (v3 + 0x22)) {
+		if (v3 && ((OBJECT_INSTANCE*) v3)->f_21.c[1]) {
 			v8 = 0;
 			v9 = 0xff;
 			v10 = 0xffffffff;
@@ -88,9 +91,9 @@ void __cdecl he_RunPredigt(int action)
 			v4 = gm_LookupEntityRecordById(*(int*) (v3 + 0x1e));
 			if (v4) {
 				pair.who = (char*) v4;
-				he_NotifyThemaPredigt(&gm_EntitySlotTable[*(unsigned short*) (entity + 0x27)], v4, entity);
+				he_NotifyThemaPredigt(&gm_EntitySlotTable[((BUILDING_RECORD*) entity)->slot_index.u16], v4, entity);
 			}
-			cm_BeginPacketFieldDelta(v3, *(int*) (v3 + 2));
+			cm_BeginPacketFieldDelta(v3, ((OBJECT_INSTANCE*) v3)->entity_id.s32);
 			cm_AppendPacketFieldDelta(1, 1, 0x22, (int*) &v8);
 			cm_AppendPacketFieldDelta(1, 1, 0x1c, (int*) &v9);
 			cm_AppendPacketFieldDelta(1, 1, 0x1d, (int*) &v9);
@@ -98,53 +101,53 @@ void __cdecl he_RunPredigt(int action)
 			cm_RequestChangeAttribute();
 			v4 = gm_ApplyPredigtCollection(entity, &pair);
 			if (v4) {
-				v1 = gm_EntitySlotTable[*(unsigned short*) (entity + 0x27)].kind;
+				v1 = gm_EntitySlotTable[((BUILDING_RECORD*) entity)->slot_index.u16].kind;
 				if (v1 == 6 || v1 == 7) {
 					io_FormatTextBuffer(message, 0x19a7, pair.a, pair.b);
-					he_PostEntityMessage(gm_EntitySlotTable[*(unsigned short*) (entity + 0x27)].h,
+					he_PostEntityMessage(gm_EntitySlotTable[((BUILDING_RECORD*) entity)->slot_index.u16].h,
 					             0xffffffff, message, 0, 0x5ff, str_empty);
 				}
-				cm_RequestMoveCredits(gm_EntitySlotTable[*(unsigned short*) (entity + 0x27)].h,
+				cm_RequestMoveCredits(gm_EntitySlotTable[((BUILDING_RECORD*) entity)->slot_index.u16].h,
 				             0xffffffff, gm_ActiveTownIndex, pair.b);
-				cm_BeginPacketFieldDelta(entity, *(int*) (entity + 1));
+				cm_BeginPacketFieldDelta(entity, ((BUILDING_RECORD*) entity)->entity_id.s32);
 				cm_AppendPacketFieldDelta(4, 1, 0x69, &pair.b);
 				cm_RequestChangeAttribute();
 			}
 		}
 		gm_AddTime(v2 + 0x52, 0x18, 0, 0);
-		*(unsigned short*) (v2 + 0x56) = 7;
-		*(int*) (v2 + 0x84) = cm_SendSetHE(0, v2);
+		((HE_ACTION_RECORD*) v2)->f_56.u16 = 7;
+		((HE_ACTION_RECORD*) v2)->f_84 = cm_SendSetHE(0, v2);
 		break;
 	}
 	case 1:
 		gm_AddTime(v2 + 0x52,
 		              ((gm_RandomMod(2) & 0xffff) + 1), 0, 0);
-		*(int*) (v2 + 0x84) = cm_SendSetHE(2, v2);
+		((HE_ACTION_RECORD*) v2)->f_84 = cm_SendSetHE(2, v2);
 		break;
 	case 0:
-		v1 = gm_EntitySlotTable[*(unsigned short*) (entity + 0x27)].kind;
+		v1 = gm_EntitySlotTable[((BUILDING_RECORD*) entity)->slot_index.u16].kind;
 		if (v1 != 6 && v1 != 7) {
 			if (!v3) {
 				gm_AddTime(v2 + 0x52, 0x18, 0, 0);
-				*(unsigned short*) (v2 + 0x56) = 7;
-				*(int*) (v2 + 0x84) = cm_SendSetHE(0, v2);
+				((HE_ACTION_RECORD*) v2)->f_56.u16 = 7;
+				((HE_ACTION_RECORD*) v2)->f_84 = cm_SendSetHE(0, v2);
 				return;
 			}
-			if (!ai_SelectThemaPredigt(&gm_EntitySlotTable[*(unsigned short*) (entity + 0x27)], v3)) {
+			if (!ai_SelectThemaPredigt(&gm_EntitySlotTable[((BUILDING_RECORD*) entity)->slot_index.u16], v3)) {
 				gm_AddTime(v2 + 0x52, 0x18, 0, 0);
-				*(unsigned short*) (v2 + 0x56) = 7;
-				*(int*) (v2 + 0x84) = cm_SendSetHE(0, v2);
+				((HE_ACTION_RECORD*) v2)->f_56.u16 = 7;
+				((HE_ACTION_RECORD*) v2)->f_84 = cm_SendSetHE(0, v2);
 				return;
 			}
 			gm_AddTime(v2 + 0x52, 1, 0, 0);
-			*(int*) (v2 + 0x84) = cm_SendSetHE(1, v2);
-		} else if (v3 && *(char*) (v3 + 0x22)) {
+			((HE_ACTION_RECORD*) v2)->f_84 = cm_SendSetHE(1, v2);
+		} else if (v3 && ((OBJECT_INSTANCE*) v3)->f_21.c[1]) {
 			gm_AddTime(v2 + 0x52, 1, 0, 0);
-			*(int*) (v2 + 0x84) = cm_SendSetHE(1, v2);
+			((HE_ACTION_RECORD*) v2)->f_84 = cm_SendSetHE(1, v2);
 		} else {
 			gm_AddTime(v2 + 0x52, 0x18, 0, 0);
-			*(unsigned short*) (v2 + 0x56) = 7;
-			*(int*) (v2 + 0x84) = cm_SendSetHE(0, v2);
+			((HE_ACTION_RECORD*) v2)->f_56.u16 = 7;
+			((HE_ACTION_RECORD*) v2)->f_84 = cm_SendSetHE(0, v2);
 		}
 		break;
 	}

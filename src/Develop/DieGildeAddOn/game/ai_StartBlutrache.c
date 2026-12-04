@@ -4,6 +4,8 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 int __cdecl gm_CheckStatLevel(int, int);
 int __cdecl gm_CountBuildingExtensions(char*);
 int __cdecl gm_RandomMod(unsigned short);
@@ -11,7 +13,7 @@ int __cdecl gm_RandomMod(unsigned short);
 #if defined(REBREW_GOLD)
 extern unsigned char* g_entity_ptr;
 extern char* g_entity_type_table;
-unsigned short* __cdecl gm_QueryEntities(int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl amt_GetRoleLevel(int);
 int __cdecl ai_SelectRankedCandidates(char*, int, char**, int, float, unsigned short*);
 int __cdecl ai_GatherEligibleEntities(char*, int, char*, float, float, int, unsigned short*);
@@ -75,7 +77,7 @@ int __cdecl ai_StartBlutrache(int action, char* actor, int busy, char* first, ch
         }
     }
     if (!chosen) return 0;
-    *(int*) (first + 4) = *(int*) (target + 4);
+    *(int*) (first + 4) = ((ENTITY_SLOT*) target)->entity_id.s32;
     *(int*) (first + 0xc) = *(int*) (selected[0] + 4);
     if (chosen > 1) *(int*) (first + 8) = *(int*) (selected[1] + 4);
     if (chosen > 2) *(int*) (second + 0xc) = *(int*) (selected[2] + 4);
@@ -87,7 +89,7 @@ int __cdecl ai_StartBlutrache(int action, char* actor, int busy, char* first, ch
 #else
 extern unsigned char* lpGebaeudePROT;
 extern unsigned char* lpGebaeudeINST;
-int __cdecl gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl ai_SelectRankedCandidates(int*, int, int*, int, float, unsigned short*);
 int __cdecl ai_CollectEligibleEntities(int*, int, int, float, float, int, unsigned short*);
 int __cdecl amt_GetRoleLevel(int);
@@ -151,7 +153,7 @@ int __cdecl ai_StartBlutrache(int action, char* actor, int busy, char* first, ch
         }
     }
     if (!chosen) return 0;
-    *(int*) (first + 4) = *(int*) (target + 4);
+    *(int*) (first + 4) = ((ENTITY_SLOT*) target)->entity_id.s32;
     *(int*) (first + 0xc) = *(int*) (selected[0] + 4);
     if (chosen > 1) *(int*) (first + 8) = *(int*) (selected[1] + 4);
     if (chosen > 2) *(int*) (second + 0xc) = *(int*) (selected[2] + 4);

@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #pragma pack(push, 1)
 typedef struct {
 	int x00;
@@ -44,8 +45,8 @@ void __cdecl ai_RepairMeisterObjects(ENTITY_SLOT* e)
 			memset(s, 0, sizeof(s));
 			o = (BUILDING_RECORD*) e->home_building.p;
 			s[4] = 0x10;
-			*(int*) (s + 8) = *(int*) (o->slot_index.u16 * 0x21c + ((int) &gm_GameTime + 0xa4));
-			*(int*) (s + 0xc) = o->entity_id.s32;
+			((HE_MESSAGE_HEADER*) s)->f_8.s32 = *(int*) (o->slot_index.u16 * 0x21c + ((int) &gm_GameTime + 0xa4));
+			((HE_MESSAGE_HEADER*) s)->f_c = o->entity_id.s32;
 
 
 

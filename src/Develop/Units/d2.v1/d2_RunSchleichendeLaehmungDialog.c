@@ -8,6 +8,9 @@
 
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/he_message_99.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
     char p0[4];
     int f4;
@@ -73,6 +76,7 @@ void __cdecl d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
     int h1;
     int query[0x14];
     char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
     char text[0x400];
     int base;
     int price;
@@ -91,13 +95,13 @@ void __cdecl d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
     query[4] = 6;
     sel = d2_OpenTargetPicker(query, *(int *) D2_LAEHMUNG_PICKER_TITLE_ADDR, 0, 0);
     if (he_HasNoActiveAction0x9b(sel) == 0) {
-        io_FormatTextBuffer(text, 0x4030, *(unsigned short *) sel);
+        io_FormatTextBuffer(text, 0x4030, ((ENTITY_SLOT*) sel)->entity_index.u16);
         d2_ShowModalMessageBox(text, 0);
         return;
     }
     if (sel == 0)
         return;
-    tmp = gm_CalcPersonWealth(*(unsigned short *) sel) + base;
+    tmp = gm_CalcPersonWealth(((ENTITY_SLOT*) sel)->entity_index.u16) + base;
     price = (tmp * 0.02f);
     dlg = d2_LoadForm(0, 0, "Locations\\Domizil\\kabinett");
     d2_SetOverlayAnimation(0, 0);
@@ -106,7 +110,7 @@ void __cdecl d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
     d2_InitWindowBounds(d2_CurrentWindowId);
     d2_SetForm(dlg, 1);
     io_AppendText("$C");
-    io_AppendText((char*) (0x402e), 0x402b, price, *(unsigned short *) sel);
+    io_AppendText((char*) (0x402e), 0x402b, price, ((ENTITY_SLOT*) sel)->entity_index.u16);
     d2_SetForm(dlg, 2);
     h2 = io_AppendText((char*) (0x402f));
     h1 = d2_GetWindowListItem(dlg, 2, h2);
@@ -127,28 +131,28 @@ void __cdecl d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
                     gm_ModifyHealth(gm_EntitySlotTable[gm_LocalPlayerSlot].f4, -0x10);
                     memset(msg, 0, sizeof(msg));
                     msg[4] = 0x99;
-                    *(int *) (msg + 8) = gm_EntitySlotTable[*(unsigned short *) (gebaeude + 0x27)].f4;
-                    *(int *) (msg + 0xc) = *(int *) (gebaeude + 1);
-                    *(int *) (msg + 0x28) = gm_GameTime.a;
-                    *(int *) (msg + 0x2c) = gm_GameTime.b;
-                    *(int *) (msg + 0x30) = gm_GameTime.c;
-                    *(short *) (msg + 0x34) = gm_GameTime.d;
+                    msg_record->f_8.s32 = gm_EntitySlotTable[*(unsigned short *) (gebaeude + 0x27)].f4;
+                    msg_record->f_c = *(int *) (gebaeude + 1);
+                    msg_record->f_28 = gm_GameTime.a;
+                    msg_record->f_2c.s32 = gm_GameTime.b;
+                    msg_record->f_30 = gm_GameTime.c;
+                    msg_record->f_34.s16 = gm_GameTime.d;
                     msg[0x36] = 2;
-                    *(int *) (msg + 0x5c) = *(int *) (gebaeude + 1);
-                    *(int *) (msg + 0x60) = *(int *) (sel + 4);
-                    *(int *) (msg + 0x64) = -1;
-                    *(int *) (msg + 0x68) = 4;
-                    *(int *) (msg + 0x6c) = 0;
-                    if (*(char **) (sel + 0x170) != 0) {
-                        *(int *) (msg + 0x58) = *(int *) (*(char **) (sel + 0x170) + 1);
-                    } else if (*(char **) (sel + 0x16c) != 0) {
-                        *(int *) (msg + 0x58) = *(int *) (*(char **) (sel + 0x16c) + 1);
+                    ((HE_MESSAGE_99*) msg)->f_5c = *(int *) (gebaeude + 1);
+                    ((HE_MESSAGE_99*) msg)->f_60 = ((ENTITY_SLOT*) sel)->entity_id.s32;
+                    ((HE_MESSAGE_99*) msg)->f_64 = -1;
+                    ((HE_MESSAGE_99*) msg)->f_68 = 4;
+                    ((HE_MESSAGE_99*) msg)->f_6c = 0;
+                    if (((ENTITY_SLOT*) sel)->current_building.p != 0) {
+                        ((HE_MESSAGE_99*) msg)->f_58 = *(int *) (((ENTITY_SLOT*) sel)->current_building.p + 1);
+                    } else if (((ENTITY_SLOT*) sel)->home_building.p != 0) {
+                        ((HE_MESSAGE_99*) msg)->f_58 = *(int *) (((ENTITY_SLOT*) sel)->home_building.p + 1);
                     } else {
                         tmp = -1;
                         f.mask = 0x7b4c4a0;
                         f.b = 0;
                         ai_FindEntityInFavorRange(&gm_EntitySlotTable[gm_LocalPlayerSlot], 0, f, 0, 100.0f, &tmp);
-                        *(int *) (msg + 0x58) = tmp;
+                        ((HE_MESSAGE_99*) msg)->f_58 = tmp;
                     }
                     tmp = cm_SendCopyEntityData(msg);
                     while (tmp != -1 && cm_GetCommandStatus(tmp) == 0)

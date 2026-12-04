@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char str_Effekte_befoerdern_esc[23];
 extern int d3_CurrentContextIndex;
 extern char str_empty[];
@@ -34,61 +35,61 @@ void __cdecl he_RunBefoerdern(char* action)
 	float rot[4];
 	int v7;
 	char name[0x80];
-	char* o;
+	HE_ACTION_RECORD* o;
 	ENTITY_SLOT* ent;
 	char* handle;
 	char* p;
 	int v30;
 
-	o = action;
-	if (*(int*) (o + 0x84) != -1) {
-		if (!cm_GetCommandStatus(*(int*) (o + 0x84))) {
+	o = (HE_ACTION_RECORD*) action;
+	if (o->f_84 != -1) {
+		if (!cm_GetCommandStatus(o->f_84)) {
 			return;
 		}
 	}
-	ent = gm_LookupEntityRecordById(*(unsigned int*) (o + 0xac));
+	ent = gm_LookupEntityRecordById(*(unsigned int*) (((char *) o) + 0xac));
 	if (ent == 0) {
-		he_FreeAction(o);
+		he_FreeAction((char *) o);
 		return;
 	}
 	if (ent->f_184.s32 != 0) {
-		p = gm_SearchTable67(*(unsigned int*) (o + 0x10));
+		p = gm_SearchTable67(*(unsigned int*) (((char *) o) + 0x10));
 		if (p != 0 && *(int*) (ent->f_184.s32 + 0x2c) != *(int*) (p + 1)) {
 			return;
 		}
 	}
 
-	switch (*(int*) (o + 0x70)) {
+	switch (o->f_70) {
 	case 0:
-		if ((unsigned char) o[0x78] & 2) {
-			*(int*) (o + 0xb0) = gm_ApplyPromotionRoleChange((char *) ent);
+		if ((unsigned char) o->flags.c & 2) {
+			o->f_b0 = gm_ApplyPromotionRoleChange((char *) ent);
 		}
-		*(int*) (o + 0x70) = *(int*) (o + 0x70) + 1;
+		o->f_70 = o->f_70 + 1;
 		return;
 	case 1:
-		if ((unsigned char) o[0x78] & 4) {
+		if ((unsigned char) o->flags.c & 4) {
 			return;
 		}
-		handle = (char*) *(int*) (o + 0xb0);
+		handle = (char*) o->f_b0;
 		if (handle != (char*) -1 && !cm_GetCommandStatus((int) handle)) {
 			return;
 		}
-		*(int*) (o + 0xb0) = -1;
-		*(int*) (o + 0x84) = cm_SendSetHE(2, o);
+		o->f_b0 = -1;
+		o->f_84 = cm_SendSetHE(2, (char *) o);
 		return;
 	case 2:
 		if (ent->f_184.s32 == 0) {
-			if ((unsigned char) o[0x78] & 2) {
+			if ((unsigned char) o->flags.c & 2) {
 				cm_RequestChangeBits(ent->entity_id.u32, 0x1cc, 4, 0, 0x1000000);
 			}
-			he_FreeAction(o);
+			he_FreeAction((char *) o);
 			return;
 		}
 		handle = (char*) *(int*) (ent->f_184.s32 + 0x28);
 		if (handle != (char*) -1) {
 			evt_RequestScriptExit(evt_FindScriptById((int) handle));
 		}
-		*(int*) (o + 0x70) = *(int*) (o + 0x70) + 1;
+		o->f_70 = o->f_70 + 1;
 		return;
 	case 3:
 		v6 = ent->f_184.s32;
@@ -96,10 +97,10 @@ void __cdecl he_RunBefoerdern(char* action)
 			return;
 		}
 		if (v6 == 0) {
-			if ((unsigned char) o[0x78] & 2) {
+			if ((unsigned char) o->flags.c & 2) {
 				cm_RequestChangeBits(ent->entity_id.u32, 0x1cc, 4, 0, 0x1000000);
 			}
-			he_FreeAction(o);
+			he_FreeAction((char *) o);
 			return;
 		}
 		v15 = d3_CurrentContextIndex;
@@ -140,18 +141,18 @@ void __cdecl he_RunBefoerdern(char* action)
 			}
 		}
 		d3_SelectSceneContext(v15, 1);
-		o = action;
-		if ((unsigned char) o[0x78] & 2) {
+		o = (HE_ACTION_RECORD*) action;
+		if ((unsigned char) o->flags.c & 2) {
 			cm_RequestChangeBits(ent->entity_id.u32, 0x1cc, 4, 0, 0x1000000);
 		}
-		he_FreeAction(o);
+		he_FreeAction((char *) o);
 		return;
 	case -2:
 	case -1:
-		if ((unsigned char) o[0x78] & 2) {
+		if ((unsigned char) o->flags.c & 2) {
 			cm_RequestChangeBits(ent->entity_id.u32, 0x1cc, 4, 0, 0x1000000);
 		}
-		he_FreeAction(o);
+		he_FreeAction((char *) o);
 		return;
 	default:
 		return;

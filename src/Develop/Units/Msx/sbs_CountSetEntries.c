@@ -1,18 +1,19 @@
 
 
-char* __cdecl sbs_FindSet(char*);
+#include "Develop/Units/Msx/sbs_set_record.h"
+SBS_SET_RECORD* __cdecl sbs_FindSet(char*);
 
 int __cdecl sbs_CountSetEntries(char* name)
 {
 	int n;
-	char* p;
+	SBS_SET_RECORD* p;
 	char* q;
 
 	n = 0;
 	if (name != 0) {
 		p = sbs_FindSet(name);
 		if (p != 0) {
-			for (q = *(char**) (p + 0x38); q != 0; q = *(char**) (q + 0x104)) {
+			for (q = p->f_38.p; q != 0; q = *(char**) (q + 0x104)) {
 				n++;
 			}
 		}

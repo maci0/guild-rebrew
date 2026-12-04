@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char str_Sensenmann[11];
 extern char str_sensenmann_baf[16];
 extern float d3_UnitAxisVectors[3];
@@ -25,7 +26,7 @@ typedef struct
 int __cdecl he_SpawnSensenmann(char* action)
 {
     int savedContext;
-    int v3;
+    HE_ACTION_RECORD* v3;
     int v5;
     int v6;
     void *out;
@@ -37,8 +38,8 @@ int __cdecl he_SpawnSensenmann(char* action)
 
     savedContext = d3_CurrentContextIndex;
     d3_SelectSceneContext(0, 1);
-    v3 = (int)action;
-    gm_ResolveEntityById(&out, 0, 0, *(int *)(v3 + 0xb0));
+    v3 = action;
+    gm_ResolveEntityById(&out, 0, 0, v3->f_b0);
     v5 = (int)out;
     if (v5 == 0)
         goto fail;
@@ -48,7 +49,7 @@ int __cdecl he_SpawnSensenmann(char* action)
 
     {
         v6 = v5;
-        gm_ResolveEntityById(&out, 0, 0, *(int *)(v3 + 0xb4));
+        gm_ResolveEntityById(&out, 0, 0, v3->f_b4.s32);
         v5 = (int)out;
         if (v5 == 0)
             goto fail;
@@ -56,7 +57,7 @@ int __cdecl he_SpawnSensenmann(char* action)
         if (!v1 || !(v1 = *(int *)(v1 + 0x1cc)) || !*(int *)(v1 + 0x318))
             goto fail;
 
-        if (*(int *)(v3 + 0xc4) == 0)
+        if (v3->f_c4.s32 == 0)
         {
             d3_TransformPoint(*(int *)(v6 + 0x61), *(int *)(v6 + 0x61) + 0x4c,
                 &cur.x);
@@ -76,12 +77,12 @@ int __cdecl he_SpawnSensenmann(char* action)
         }
         else
         {
-            rot.x = *(float *)(v3 + 0xe0);
-            rot.y = *(float *)(v3 + 0xe4);
-            rot.z = *(float *)(v3 + 0xe8);
-            cur.x = *(float *)(v3 + 0xd0);
-            cur.y = *(float *)(v3 + 0xd4);
-            cur.z = *(float *)(v3 + 0xd8);
+            rot.x = *(float *)(((int) v3) + 0xe0);
+            rot.y = *(float *)(((int) v3) + 0xe4);
+            rot.z = *(float *)(((int) v3) + 0xe8);
+            cur.x = v3->f_d0.f32;
+            cur.y = *(float *)(((int) v3) + 0xd4);
+            cur.z = *(float *)(((int) v3) + 0xd8);
             d3_TransformPoint(*(int *)(v5 + 0x61), *(int *)(v5 + 0x61) + 0x4c,
                 &pos.x);
             pos.y = pos.y + *(float *)(*(int *)(*(int *)(*(int *)(v5 + 0x61)
@@ -91,21 +92,21 @@ int __cdecl he_SpawnSensenmann(char* action)
             dir.z = pos.z - cur.z;
         }
         v5 = d3_CreateSceneModelObject(0, &cur.x, &rot.x, str_Sensenmann);
-        *(int *)(v3 + 0xc8) = v5;
+        v3->f_c8.s32 = v5;
         if (v5 == 0)
             goto fail;
-        *(int *)(v3 + 0xc4) = 1;
-        *(float *)(v3 + 0xe0) = *(float *)(v5 + 0x84);
-        *(float *)(v3 + 0xe4) = *(float *)(v5 + 0x88);
-        *(float *)(v3 + 0xe8) = *(float *)(v5 + 0x8c);
-        *(float *)(v3 + 0xd0) = *(float *)(v5 + 0x4c);
-        *(float *)(v3 + 0xd4) = *(float *)(v5 + 0x50);
-        *(float *)(v3 + 0xd8) = *(float *)(v5 + 0x54);
+        v3->f_c4.s32 = 1;
+        *(float *)(((int) v3) + 0xe0) = *(float *)(v5 + 0x84);
+        *(float *)(((int) v3) + 0xe4) = *(float *)(v5 + 0x88);
+        *(float *)(((int) v3) + 0xe8) = *(float *)(v5 + 0x8c);
+        v3->f_d0.f32 = *(float *)(v5 + 0x4c);
+        *(float *)(((int) v3) + 0xd4) = *(float *)(v5 + 0x50);
+        *(float *)(((int) v3) + 0xd8) = *(float *)(v5 + 0x54);
         *(unsigned char *)(v5 + 0x214) = *(unsigned char *)(v5 + 0x214) & 0x7f;
-        *(unsigned char *)(*(int *)(v3 + 0xc8) + 0x216) = *(unsigned char *)(*(int *)(v3 + 0xc8) + 0x216) | 3;
-        *(unsigned char *)(*(int *)(v3 + 0xc8) + 0x217) = *(unsigned char *)(*(int *)(v3 + 0xc8) + 0x217) & 0xfe;
-        d3_ApplyObjectAnimation(*(int *)(v3 + 0xc8), str_sensenmann_baf, 1);
-        *(int *)(v3 + 0xec) = gm_GameTicks;
+        *(unsigned char *)(v3->f_c8.s32 + 0x216) = *(unsigned char *)(v3->f_c8.s32 + 0x216) | 3;
+        *(unsigned char *)(v3->f_c8.s32 + 0x217) = *(unsigned char *)(v3->f_c8.s32 + 0x217) & 0xfe;
+        d3_ApplyObjectAnimation(v3->f_c8.s32, str_sensenmann_baf, 1);
+        v3->f_ec = gm_GameTicks;
         d3_SelectSceneContext(savedContext, 1);
         return 1;
     }

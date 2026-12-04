@@ -6,6 +6,7 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -27,6 +28,7 @@ int __cdecl ai_RunUpgradeZunft(char* a1, char* a2, char* a3)
 	OBJECT_INSTANCE* resolved;
 	char* other;
 	char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 
 	if (*a2 == 1 && *a3 == 0x12 && *(unsigned int*) (a3 + 8) > 0) {
 		gm_ResolveEntityById(0, (void**) (&resolved), 0, *(int*) (a2 + 4));
@@ -47,13 +49,13 @@ int __cdecl ai_RunUpgradeZunft(char* a1, char* a2, char* a3)
 		}
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x1e;
-		*(int*) (msg + 8) = *(int*) (a1 + 4);
-		*(int*) (msg + 0xc) = *(int*) (a2 + 0xc);
-		*(int*) (msg + 0x28) = (*(int*)&gm_GameTime);
-		*(int*) (msg + 0x2c) = (*(int*)&gm_GameTimeHour);
+		msg_record->f_8.s32 = *(int*) (a1 + 4);
+		msg_record->f_c = *(int*) (a2 + 0xc);
+		msg_record->f_28 = (*(int*)&gm_GameTime);
+		msg_record->f_2c.s32 = (*(int*)&gm_GameTimeHour);
 		msg[0x36] = 1;
-		*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
-		*(short*) (msg + 0x34) = gm_GameTimeTailWord;
+		msg_record->f_30 = gm_GameTimeSliceDword;
+		msg_record->f_34.s16 = gm_GameTimeTailWord;
 		*(int*) (msg + 0x58) = *(int*) (a2 + 0xc);
 		cm_SendLogAction(g_67eb84);
 		cm_RequestMoveCredits(-1, resolved->entity_id.s32, (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (a2 + 4)) * 0.3f));

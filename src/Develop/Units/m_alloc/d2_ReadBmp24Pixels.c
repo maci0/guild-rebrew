@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include "Develop/Units/m_alloc/d2_bmp_info_header.h"
 extern char str_rb[3];
 
 #if defined(REBREW_GOLD)
@@ -21,7 +22,7 @@ extern void* __cdecl _wfopen(const char*, const char*);
 /* ADDRESS: GOLDTL 0x004758b0 */
 int __cdecl d2_ReadBmp24Pixels(char* name, unsigned char* pix)
 {
-	unsigned char hdr[0x28];
+	D2_BMP_INFO_HEADER hdr;
 	unsigned char* p;
 	unsigned char t;
 	void* f;
@@ -33,31 +34,31 @@ int __cdecl d2_ReadBmp24Pixels(char* name, unsigned char* pix)
 	f = BMP_OPEN(name, BMP_READ_MODE);
 	if (f != 0) {
 		BMP_SEEK(f, 0xe, 0);
-		BMP_READ(hdr, 1, 0x28, f);
-		BMP_SEEK(f, *(int*) (hdr + 0x20) * 4 + 0x36, 0);
-		if (*(int*) (hdr + 0x10) != 0 || *(unsigned short*) (hdr + 0xc) != 1
-		    || *(unsigned short*) (hdr + 0xe) != 0x18) {
+		BMP_READ(((unsigned char*) &hdr), 1, 0x28, f);
+		BMP_SEEK(f, hdr.f_20 * 4 + 0x36, 0);
+		if (hdr.f_10 != 0 || hdr.f_c != 1
+		    || hdr.f_e != 0x18) {
 			BMP_CLOSE(f);
 			goto fail_1;
 		}
-		n = *(int*) (hdr + 8);
+		n = hdr.f_8;
 		rev = n >= 0;
-		*(int*) (hdr + 8) = abs(n);
-		rowbytes = *(int*) (hdr + 4) * 3;
-		for (i = 0; i < *(int*) (hdr + 8); i++) {
+		hdr.f_8 = abs(n);
+		rowbytes = hdr.f_4 * 3;
+		for (i = 0; i < hdr.f_8; i++) {
 			if (!rev) {
-				BMP_READ(pix + i * *(int*) (hdr + 4) * 3, 1,
-					*(int*) (hdr + 4) * 3, f);
+				BMP_READ(pix + i * hdr.f_4 * 3, 1,
+					hdr.f_4 * 3, f);
 			} else {
-				BMP_READ(pix + (*(int*) (hdr + 8) - i - 1) * *(int*) (hdr + 4) * 3, 1,
-					*(int*) (hdr + 4) * 3, f);
+				BMP_READ(pix + (hdr.f_8 - i - 1) * hdr.f_4 * 3, 1,
+					hdr.f_4 * 3, f);
 			}
 			if (rowbytes & 3) {
 				BMP_SEEK(f, 4 - (rowbytes & 3), 1);
 			}
 		}
 		BMP_CLOSE(f);
-		n = *(int*) (hdr + 4) * *(int*) (hdr + 8);
+		n = hdr.f_4 * hdr.f_8;
 		if (n > 0) {
 			p = pix + 2;
 			i = n;

@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern unsigned char* lpGebaeudePROT;
 extern int vfs_RootDir;
 
@@ -102,7 +103,7 @@ int __cdecl amt_ExecGebaeudeBauen(int a0, char* a1, char* a2)
 	*(pos14_7f4c00*) (event + 0x28) = gm_GameTime;
 	v6 = *(unsigned int*) (a0 + 4);
 
-	*(int*) (event + 0xc) = *(int*) (event + 8) = v6;
+	((HE_MESSAGE_HEADER*) event)->f_c = ((HE_MESSAGE_HEADER*) event)->f_8.s32 = v6;
 	*(int*) (event + 0x58) = v6;
 
 	v4 = *(unsigned int*) (a1 + 4);

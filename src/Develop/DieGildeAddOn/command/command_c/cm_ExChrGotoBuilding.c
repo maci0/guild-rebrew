@@ -3,6 +3,7 @@
 /* 12-byte block copied to a task record at +0xf0 (fields 4+4+2+1 = 11 bytes). */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/ch_character_record.h"
 typedef struct {
 	int a;
 	int b;
@@ -96,18 +97,18 @@ int __cdecl cm_ExChrGotoBuilding(char* e, char* out)
 	} else {
 		B = A;
 	}
-	if (*(int*) (o + 0x2c) != -1)
-		C = gm_StartFilteredEntitySearch(1, 1, *(int*) (o + 0x2c));
+	if (((CH_CHARACTER_RECORD*) o)->f_2c != -1)
+		C = gm_StartFilteredEntitySearch(1, 1, ((CH_CHARACTER_RECORD*) o)->f_2c);
 
 	/* chunk 1: native ins 100-199 */
 	saved = d3_CurrentContextIndex;
 	if (C != 0 && gm_CheckEntityType((char *) C) != 0) {
-		k = d3_GetContextIndex(*(int*) (o + 0x88));
+		k = d3_GetContextIndex(((CH_CHARACTER_RECORD*) o)->f_88);
 		d3_SelectSceneContext(k, 1);
 		if (k < 0)
 			goto end;
-		if (*(int*) (o + 0x30) != -1) {
-			q = (OBJECT_INSTANCE*) gm_QueryEntities(C->f_5d.s32, 1, 1, *(int*) (o + 0x30));
+		if (((CH_CHARACTER_RECORD*) o)->f_30 != -1) {
+			q = (OBJECT_INSTANCE*) gm_QueryEntities(C->f_5d.s32, 1, 1, ((CH_CHARACTER_RECORD*) o)->f_30);
 			if (q != 0 && q->type.u16 != 0xfd) {
 				name = (char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[q->type.u16];
 				sprintf(buf, g_68b214, strupr(name + 1));
@@ -169,9 +170,9 @@ int __cdecl cm_ExChrGotoBuilding(char* e, char* out)
 		}
 	} else {
 		/* chunk 4: native ins 400-499 */
-		if (*(int*) (o + 0x2c) != A->entity_id.s32
-		    && *(int*) (o + 0x2c) != -1) {
-			k = d3_GetContextIndex(*(int*) (o + 0x88));
+		if (((CH_CHARACTER_RECORD*) o)->f_2c != A->entity_id.s32
+		    && ((CH_CHARACTER_RECORD*) o)->f_2c != -1) {
+			k = d3_GetContextIndex(((CH_CHARACTER_RECORD*) o)->f_88);
 			if (k < 0)
 				goto end;
 			d3_SelectSceneContext(k, 1);
@@ -220,7 +221,7 @@ after:
 		if (e[0x1d] != 0) {
 			u = d3_FindSceneObject(0, 0x100, 0, e + 0x1d);
 		} else if (B->f_61.s32 != 0) {
-			if (*(int*) (o + 0x124) != 0) {
+			if (((CH_CHARACTER_RECORD*) o)->f_124 != 0) {
 				u = he_PickRandomTransporterDummy(B->f_61.p);
 			} else {
 				u = d3_FindSceneObject(B->f_61.s32, 0x100, 0,
@@ -270,7 +271,7 @@ after:
 			strcpy(r + 0x70, e + 0x3d);
 	} else {
 		/* chunk 8: native ins 800-899 */
-		if (B->entity_id.s32 != *(int*) (o + 0x2c)) {
+		if (B->entity_id.s32 != ((CH_CHARACTER_RECORD*) o)->f_2c) {
 			d3_SelectSceneContext(0, 1);
 			u = d3_FindSceneObject(B->f_61.s32, 0x100, 0,
 			    (char*) &str_dummy_TUER);
@@ -306,7 +307,7 @@ after:
 			}
 			ch_CreateAction(o, 0x38, 1);
 		} else if (q->type.u16 == 0xfd) {
-			if (B->entity_id.s32 == *(int*) (o + 0x2c))
+			if (B->entity_id.s32 == ((CH_CHARACTER_RECORD*) o)->f_2c)
 				goto saved_exit;
 			k = init_AllocateGebaeudeSceneSlot((char *) B);
 			if (k < 0)
@@ -319,7 +320,7 @@ after:
 			}
 			ch_CreateAction(o, 0x38, 1);
 			d3_SelectSceneContext(k, 1);
-			if (*(int*) (o + 0x124) != 0)
+			if (((CH_CHARACTER_RECORD*) o)->f_124 != 0)
 				u = d3_FindSceneObject(0, 0x100, 0, (char*) &g_68b0f4);
 			else
 				u = d3_FindSceneObject(0, 0x100, 0, g_675908);

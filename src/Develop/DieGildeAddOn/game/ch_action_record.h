@@ -52,6 +52,7 @@ typedef struct CH_ACTION_RECORD {
         char *p;
         int s32;
         unsigned short *u16p;
+        char c;
     } f_17c;
     union { /* +0x180 */
         char *p;

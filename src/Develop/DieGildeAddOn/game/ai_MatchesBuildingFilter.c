@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern unsigned char* lpGebaeudePROT;
 extern short* gm_CityEntity;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
@@ -34,7 +35,7 @@ unsigned int __cdecl ai_MatchesBuildingFilter(short* requester, int* filterSpec,
 	if (filterSpec[3] < 0) {
 		if (gebaeude[0x5a] & 1)
 			return 0;
-		if (!*(int*) (gebaeude + 0x61))
+		if (!((BUILDING_RECORD*) gebaeude)->f_61.s32)
 			return 0;
 	}
 	if ((filterSpec[2] & lo) || (filterSpec[3] & hi))
@@ -52,29 +53,29 @@ unsigned int __cdecl ai_MatchesBuildingFilter(short* requester, int* filterSpec,
 			accept = 1;
 			break;
 		case 1:
-			accept = *(unsigned short*) (gebaeude + 0x27) == 0xffff;
+			accept = ((BUILDING_RECORD*) gebaeude)->slot_index.u16 == 0xffff;
 			break;
 		case 2:
-			accept = *(unsigned short*) (gebaeude + 0x27) != 0xffff;
+			accept = ((BUILDING_RECORD*) gebaeude)->slot_index.u16 != 0xffff;
 			break;
 		case 3:
-			if ((*(short*) (gebaeude + 0x27)) == *requester || *(unsigned short*) (gebaeude + 0x27) == 0xffff) {
+			if ((((BUILDING_RECORD*) gebaeude)->slot_index.s16) == *requester || ((BUILDING_RECORD*) gebaeude)->slot_index.u16 == 0xffff) {
 				accept = 1;
 				break;
 			}
 			goto zero;
 		case 4:
-			other = *(short*) (gebaeude + 0x27);
+			other = ((BUILDING_RECORD*) gebaeude)->slot_index.s16;
 			accept = other == *requester;
 			break;
 		case 5:
-			accept = (*(short*) (gebaeude + 0x27)) != *requester;
+			accept = (((BUILDING_RECORD*) gebaeude)->slot_index.s16) != *requester;
 			break;
 		case 6:
-			other = (*(short*) (gebaeude + 0x27));
+			other = (((BUILDING_RECORD*) gebaeude)->slot_index.s16);
 			goto compare;
 		case 7:
-			other = (*(short*) (gebaeude + 0x27));
+			other = (((BUILDING_RECORD*) gebaeude)->slot_index.s16);
 			if (other == *requester)
 				goto zero;
 			requester = gm_CityEntity;
@@ -88,10 +89,10 @@ unsigned int __cdecl ai_MatchesBuildingFilter(short* requester, int* filterSpec,
 			break;
 		}
 	}
-	if ((filterSpec[0x14 / 4] & 1) && *(unsigned short*) (gebaeude + 0x27) != 0xffff) {
+	if ((filterSpec[0x14 / 4] & 1) && ((BUILDING_RECORD*) gebaeude)->slot_index.u16 != 0xffff) {
 		q = (short*) (filterSpec + 7);
 		for (i = 0; i < 4; i++, q++) {
-			if ((*(short*) (gebaeude + 0x27)) == *q && *q != -1) {
+			if ((((BUILDING_RECORD*) gebaeude)->slot_index.s16) == *q && *q != -1) {
 				inlist = 0;
 				break;
 			}

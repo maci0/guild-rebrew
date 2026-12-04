@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_texture_tl.h"
 typedef struct Bits8 {
 	unsigned char b0 : 1;
 	unsigned char b1 : 1;
@@ -22,7 +23,7 @@ int __cdecl d3_GetTextureMemorySize(char* a)
 		r = 0x70;
 		if (((Bits8*) (a + 0x54))->b1) {
 			((Bits8*) (a + 0x54))->b6 = 1;
-			a = d3_TextureBank + *(int*) (a + 0x44) * 0x70;
+			a = d3_TextureBank + ((D3_TEXTURE_TL*) a)->f_44 * 0x70;
 		}
 		if (!((Bits8*) (a + 0x54))->b6) {
 			((Bits8*) (a + 0x54))->b6 = 1;

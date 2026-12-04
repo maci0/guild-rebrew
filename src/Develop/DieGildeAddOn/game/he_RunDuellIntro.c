@@ -1,5 +1,7 @@
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct {
 	char* e;
 	int tile;
@@ -25,7 +27,7 @@ extern int d2_DialogButtonAction;
 extern char gm_InWorldHud;
 extern char* g_7747b8;
 
-int __cdecl he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
 char* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_CompareGameTime(void*, void*);
 void __cdecl he_DeclineDuell(char*, char*, unsigned char*);
@@ -69,12 +71,12 @@ void __cdecl he_RunDuellIntro(char* o)
 
 	v6 = 0;
 	v4 = 0;
-	entity = he_StartHandlungSearch(1, 1, *(int*) (o + 0xac));
+	entity = he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) o)->f_ac.s32);
 	if (entity != 0) {
-		v6 = gm_LookupEntityRecordById(*(int*) (entity + 0xb0));
-		v4 = gm_LookupEntityRecordById(*(int*) (entity + 0xac));
+		v6 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) entity)->f_b0);
+		v4 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) entity)->f_ac.s32);
 	}
-	state = *(int*) (o + 0x70);
+	state = ((HE_ACTION_RECORD*) o)->f_70;
 	if (state != -1 && state != -2 && entity != 0 && v6 != 0 && v4 != 0) {
 		switch (state) {
 		case 1:
@@ -115,13 +117,13 @@ void __cdecl he_RunDuellIntro(char* o)
 					((D2_CONTROL_TL*) d2_Controls)[s.tile].associated_object = s.e;
 				}
 				d2_SetForm(*(int*) (*(int*) (o + 0x74) + 8), 3);
-				io_AppendText((char*) (0x1d6b), (int) *(unsigned short*) (entity + 0xb4),
-				    (int) *(unsigned short*) v4, (int) *(unsigned short*) (entity + 0xb6),
-				    (int) *(unsigned short*) v4);
+				io_AppendText((char*) (0x1d6b), (int) ((HE_ACTION_RECORD*) entity)->f_b4.u16,
+				    (int) ((ENTITY_SLOT*) v4)->entity_index.u16, (int) *(unsigned short*) (entity + 0xb6),
+				    (int) ((ENTITY_SLOT*) v4)->entity_index.u16);
 				*(pos14_7f4c00*) (o + 0x44) = gm_GameTime;
 				*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
 				gm_AddTime(o + 0x52, 2, 0, 0);
-				(*(int*) (o + 0x70))++;
+				(((HE_ACTION_RECORD*) o)->f_70)++;
 				return;
 			}
 			break;

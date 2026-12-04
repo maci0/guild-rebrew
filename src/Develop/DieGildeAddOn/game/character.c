@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/ch_action_record.h"
+#include "Develop/Units/d3/d3sm_map_record.h"
 #ifndef REBREW_SERVER
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 #endif
@@ -252,7 +253,7 @@ int __cdecl ch_PlaceOnGround(void* object, int force)
 		*(int*) &pos[1] = *(int*) (node + 0x50);
 		*(int*) &pos[2] = *(int*) (node + 0x54);
 		if (d3sm_3D2SuperMap(map, pos, &col, &row, &height)) {
-			cell = *(int*) (*(char**) (map + 0x24) + (*(int*) (map + 0x20) * row + col) * 0x1c);
+			cell = *(int*) (((D3SM_MAP_RECORD*) map)->f_24.p + (((D3SM_MAP_RECORD*) map)->f_20 * row + col) * 0x1c);
 			if (force != 0 || (cell != 0 && cell != 0xd)) {
 				if (*(int*) (*(char**) (obj + 0x88) + 0xac) != 0) {
 					d3_GetFloorHeight(*(char**) (*(char**) (obj + 0x88) + 0xac), pos, 1, &col, &row, &height);

@@ -2,6 +2,7 @@
 
 
 // SIZE 0x10
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct job {
 	int house;
 	int item;
@@ -27,26 +28,26 @@ void __cdecl he_RunPoliticians(char* u)
 	int n;
 	int i;
 
-	if (*(int*) (u + 0x70) != -1 && *(int*) (u + 0x70) != -2) {
+	if (((HE_ACTION_RECORD*) u)->f_70 != -1 && ((HE_ACTION_RECORD*) u)->f_70 != -2) {
 		if (u[0x78] & 4) {
 			return;
 		}
-		if (*(int*) (u + 0x84) != -1 && cm_GetCommandStatus(*(int*) (u + 0x84)) == 0) {
+		if (((HE_ACTION_RECORD*) u)->f_84 != -1 && cm_GetCommandStatus(((HE_ACTION_RECORD*) u)->f_84) == 0) {
 			return;
 		}
 		*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 5, 0);
 		n = 0;
-		*(int*) (u + 0x84) = -1;
-		if (*(unsigned short*) (u + 0x56) >= 0x11) {
+		((HE_ACTION_RECORD*) u)->f_84 = -1;
+		if (((HE_ACTION_RECORD*) u)->f_56.u16 >= 0x11) {
 			for (i = 0; i < 10; i++) {
 				if (he_ReturnPoliticianFromJob(&((struct job*) (u + 0xac))[i]) == 2) {
 					n++;
 				}
 			}
 			if (n == 0) {
-				*(unsigned short*) (u + 0x56) = n;
-				(*(int*) (u + 0x52))++;
+				((HE_ACTION_RECORD*) u)->f_56.u16 = n;
+				(((HE_ACTION_RECORD*) u)->f_52)++;
 			}
 			cm_SendSetHE(0, u);
 			return;
@@ -62,8 +63,8 @@ void __cdecl he_RunPoliticians(char* u)
 			}
 		}
 		for (i = 0; i < 10; i++) {
-			*(int*) (u + 0x84) = he_TryDispatchNpcAction(&((struct job*) (u + 0xac))[i], n, 0);
-			if (*(int*) (u + 0x84) != -1) {
+			((HE_ACTION_RECORD*) u)->f_84 = he_TryDispatchNpcAction(&((struct job*) (u + 0xac))[i], n, 0);
+			if (((HE_ACTION_RECORD*) u)->f_84 != -1) {
 				*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 				gm_AddTime((pos14_7f4c00*) (u + 0x52), 0, 1, 0);
 				break;

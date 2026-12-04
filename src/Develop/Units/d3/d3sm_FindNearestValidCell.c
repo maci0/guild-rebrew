@@ -1,6 +1,7 @@
 #include <math.h>
 #include <stdlib.h>
 
+#include "Develop/Units/d3/d3sm_map_record.h"
 /* ADDRESS: GOLD 0x0045efb0 */
 /* ADDRESS: GOLDTL 0x0045b7e0 */
 /* ADDRESS: GOLDDE 0x004508a0 */
@@ -19,7 +20,7 @@ char __cdecl d3sm_FindNearestValidCell(int grid, int startCol, int startRow, int
 	if (grid == 0) {
 		return 0;
 	}
-	base = *(int**) (grid + 0x24);
+	base = ((D3SM_MAP_RECORD*) grid)->f_24.ip;
 	if (base == 0) {
 		return 0;
 	}
@@ -29,7 +30,7 @@ char __cdecl d3sm_FindNearestValidCell(int grid, int startCol, int startRow, int
 	if (outRow == 0) {
 		return 0;
 	}
-	n = *(int*) (grid + 0x20);
+	n = ((D3SM_MAP_RECORD*) grid)->f_20;
 	for (; i < n; i++) {
 		rowEnd = (n - 1 < i + startRow) ? n - 1 : i + startRow;
 		row = (startRow - i < 0) ? 0 : startRow - i;
@@ -39,7 +40,7 @@ char __cdecl d3sm_FindNearestValidCell(int grid, int startCol, int startRow, int
 			col = (startCol - span < 0) ? 0 : startCol - span;
 			while (col <= colEnd) {
 				if (row >= 0 && row < n && col >= 0 && col < n) {
-					type = base[(*(int*) (grid + 0x20) * row + col) * 7];
+					type = base[(((D3SM_MAP_RECORD*) grid)->f_20 * row + col) * 7];
 					if (type != 0 && type != 0x0d) {
 						*outCol = col;
 						*outRow = row;

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 int __cdecl cm_SendSetHE(int, char*);
 
 #include "Develop/client_types.h"
@@ -19,7 +20,7 @@ void __cdecl he_RunSpecialOffices(char* o)
 	if (o[0x78] & 4) {
 		return;
 	}
-	switch (*(int*) (o + 0x70)) {
+	switch (((HE_ACTION_RECORD*) o)->f_70) {
 	case 0:
 		amt_RetireExpiredRulers();
 		gm_AddTime((pos14_7f4c00*) (o + 0x52), 2, 0, 0);

@@ -2,6 +2,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/ch_character_record.h"
 extern char* evt_CurrentScript;
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 void __cdecl evt_LogScriptError(char* g, int h, const char* msg);
@@ -19,7 +20,7 @@ char* __cdecl CreateCharacter(char** a, float* b, float* c, float* d)
 	if (o == 0) {
 		evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), "object not created");
 	} else {
-		*(int*) (o + 0x30) = *(int*) (evt_CurrentScript + 0x104);
+		((CH_CHARACTER_RECORD*) o)->f_30 = *(int*) (evt_CurrentScript + 0x104);
 	}
 	return o;
 }

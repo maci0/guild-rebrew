@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct Rec {
 	unsigned short id;       /* 0x000 */
 	unsigned char type;      /* 0x002 */
@@ -55,9 +56,9 @@ void __cdecl he_RunBetriebsPruefung(char* event)
 	int a;
 	int b;
 
-	e = gm_StartFilteredEntitySearch(1, 1, *(int*) (event + 0xb0));
-	record = gm_LookupEntityRecordById(*(int*) (event + 0xac));
-	state = *(int*) (event + 0x70);
+	e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_b0);
+	record = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) event)->f_ac.s32);
+	state = ((HE_ACTION_RECORD*) event)->f_70;
 	if (state == -2 || record == 0 || e == 0 || e->slot_index.u16 == 0xffff) {
 		he_FreeAction(event);
 		return;
@@ -69,14 +70,14 @@ void __cdecl he_RunBetriebsPruefung(char* event)
 		ch_StartMovement(record->entity_id.s32, e->entity_id.s32, -1, 0, 1, "BetriebsPr");
 		*(pos14_7f4c00*) (event + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
 		gm_AddTime((int*) (event + 0x52), 0, 10, 0);
-		*(int*) (event + 0x70) = 1;
+		((HE_ACTION_RECORD*) event)->f_70 = 1;
 		return;
 	case 1:
 		*(pos14_7f4c00*) (event + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
 		gm_AddTime((int*) (event + 0x52), 0, 4, 0);
 		p = record->f_184.p;
 		if (*(int*) (p + 0x128)) {
-			*(int*) (event + 0x70) = 1;
+			((HE_ACTION_RECORD*) event)->f_70 = 1;
 			return;
 		}
 		f = (flt_100_0 - (float) gm_GetEntityMood((char *) e)) * 0.01f;
@@ -90,37 +91,37 @@ void __cdecl he_RunBetriebsPruefung(char* event)
 		}
 		if (!(f > 0.2) && found == 0) {
 			io_FormatTextBuffer(buf, 0x1a76, e->slot_index.u16, e);
-			a = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (event + 8)].entity_id);
+			a = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) event)->house].entity_id);
 			he_PostEntityMessage(a, a, buf, 0, 0x5f0, "_NACHRICHTEN_HS_88");
-			io_FormatTextBuffer(buf, 0x1a78, *(unsigned short*) (event + 8), e);
+			io_FormatTextBuffer(buf, 0x1a78, ((HE_ACTION_RECORD*) event)->house, e);
 			b = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[e->slot_index.u16].entity_id);
 			he_MessageBoxQuickjump(b, b, buf, 0, 0x5f0, e->entity_id.s32, -1, 0,
 				"_NACHRICHTEN_HS_86");
-			*(int*) (event + 0x70) = 2;
+			((HE_ACTION_RECORD*) event)->f_70 = 2;
 			return;
 		}
 		x = (gm_CalculateGebaeudeValue((char *) e, 100) * f * 0.07f);
-		cm_RequestTransferCurrencyNoKill((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (event + 8)].entity_id),
+		cm_RequestTransferCurrencyNoKill((*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) event)->house].entity_id),
 			(*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[e->slot_index.u16].entity_id), 0, x);
-		type = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (event + 8)].entity_type);
+		type = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) event)->house].entity_type);
 		if (type == 6 || type == 7) {
 			io_FormatTextBuffer(buf, 0x1a75, x, e->slot_index.u16, e);
-			a = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (event + 8)].entity_id);
+			a = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) event)->house].entity_id);
 			he_PostEntityMessage(a, a, buf, 0, 0x5f0, "_NACHRICHTEN_HS_87");
 		}
 		type = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[e->slot_index.u16].entity_type);
 		if (type == 6 || type == 7) {
-			io_FormatTextBuffer(buf, 0x1a77, *(unsigned short*) (event + 8), e, x);
+			io_FormatTextBuffer(buf, 0x1a77, ((HE_ACTION_RECORD*) event)->house, e, x);
 			b = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[e->slot_index.u16].entity_id);
 			he_MessageBoxQuickjump(b, b, buf, 0, 0x5f0, e->entity_id.s32, -1, 0,
 				"_NACHRICHTEN_HS_86");
 		}
-		*(int*) (event + 0x70) = 2;
+		((HE_ACTION_RECORD*) event)->f_70 = 2;
 		return;
 	case 2:
 		he_AssignActionSlot((char *) e, 0, record->entity_index.u16, 0);
 		cm_SendCancelCharacterActions(record->entity_id.s32);
-		ch_StartMovement(record->entity_id.s32, *(int*) (event + 0xb4), *(int*) (event + 0xb8), 0,
+		ch_StartMovement(record->entity_id.s32, ((HE_ACTION_RECORD*) event)->f_b4.s32, ((HE_ACTION_RECORD*) event)->f_b8, 0,
 			0, "BetriebsPr");
 		he_FreeAction(event);
 		return;

@@ -3,9 +3,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 
+#include "Develop/Units/Msx/sbs_set_record.h"
 char* __cdecl sbs_GetNextSample(char* p, char* dst, int n);
-char* __cdecl sbs_GetFirstSet(char* dst, int n);
-char* __cdecl sbs_GetNextSet(char* p, char* dst, int n);
+SBS_SET_RECORD* __cdecl sbs_GetFirstSet(char* dst, int n);
+SBS_SET_RECORD* __cdecl sbs_GetNextSet(char* p, char* dst, int n);
 int __cdecl sbs_GetFileSize(char* name);
 
 
@@ -13,7 +14,7 @@ int __cdecl sbs_GetFileSize(char* name);
 /* ADDRESS: GOLDTL 0x00425980 */
 int __cdecl sbs_UpdateSampleSizes(char* lang)
 {
-	char* v;
+	SBS_SET_RECORD* v;
 	char name[0x100];
 	char vname[0x100];
 	char* s;
@@ -36,9 +37,9 @@ int __cdecl sbs_UpdateSampleSizes(char* lang)
 			*(int*) (sbs_BankManager + 0x34) += *(int*) (s + 0x100);
 			s = sbs_GetNextSample(s, name, 0x100);
 		}
-		for (v = sbs_GetFirstSet(vname, 0x100); v != 0; v = sbs_GetNextSet(v, vname, 0x100)) {
+		for (v = sbs_GetFirstSet(vname, 0x100); v != 0; v = sbs_GetNextSet((char *) v, vname, 0x100)) {
 			s = sbs_GetFirstSetSample(vname, name, 0x100);
-			*(int*) (v + 0x34) = 0;
+			v->f_34 = 0;
 			while (s != 0) {
 				p = strstr(name, "%lang");
 				if (p != 0) {
@@ -51,7 +52,7 @@ int __cdecl sbs_UpdateSampleSizes(char* lang)
 					return -1;
 				}
 				*(int*) (sbs_BankManager + 0x34) += *(int*) (s + 0x100);
-				*(int*) (v + 0x34) += *(int*) (s + 0x100);
+				v->f_34 += *(int*) (s + 0x100);
 				s = sbs_GetNextSample(s, name, 0x100);
 			}
 		}

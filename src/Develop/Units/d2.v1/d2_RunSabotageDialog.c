@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern float g_6628ac;
 extern float g_662b10;
 extern char g_6ac494[];
@@ -123,8 +124,8 @@ int __cdecl d2_RunSabotageDialog(unsigned short* obj, unsigned char* record)
 		}
 		if (d2_DialogButtonAction == 2 && evid != -1 && d2_CurrentElementId == evid) {
 			ev[4] = 0x19;
-			*(int*) (ev + 8) = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
-			*(int*) (ev + 0xc) = *(int*) (d2_VisitedBuilding + 1);
+			((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
+			((HE_MESSAGE_HEADER*) ev)->f_c = *(int*) (d2_VisitedBuilding + 1);
 			ev[0x36] = 1;
 			*(int*) (ev + 0x7c) = value;
 			*(int*) (ev + 0x58) = *(int*) (record + 1);

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
 extern char* txt_TextEntries[];
 extern char* g_14a5770[];
@@ -63,22 +64,22 @@ int __cdecl gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a
 		}
 		return 1;
 	case 2:
-		if (*(unsigned char*) (p + 0xd)) {
+		if (((ENTITY_SLOT*) p)->is_active.u8) {
 			if (!p[0x40]) {
-				sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (p + 0xd)], 1, 4), p + 0x30);
+				sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8], 1, 4), p + 0x30);
 			} else {
-				sprintf(nameOut, "%s %s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (p + 0xd)], 1, 4), p + 0x30, p + 0x40);
+				sprintf(nameOut, "%s %s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8], 1, 4), p + 0x30, p + 0x40);
 			}
 		} else {
 			sprintf(nameOut, "%s", p + 0x30);
 		}
 		return 1;
 	case 3:
-		if (*(unsigned char*) (p + 0x166)) {
+		if (((ENTITY_SLOT*) p)->f_166.u8) {
 			if (p[0x40]) {
-				sprintf(nameOut, "%s %s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + *(unsigned char*) (p + 0x166)], 1, 4), p + 0x30, p + 0x40);
+				sprintf(nameOut, "%s %s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8], 1, 4), p + 0x30, p + 0x40);
 			} else {
-				sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + *(unsigned char*) (p + 0x166)], 1, 4), p + 0x30);
+				sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8], 1, 4), p + 0x30);
 			}
 		} else if (p[0x40]) {
 			sprintf(nameOut, "%s %s", p + 0x30, p + 0x40);
@@ -95,10 +96,10 @@ int __cdecl gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a
 		}
 		goto ret_one;
 	case 4:
-		if (*(unsigned char*) (p + 0x164)) {
-			sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x18f : 0x130) + *(unsigned char*) (p + 0x164)], 1, 4), p + 0x30);
-		} else if (*(unsigned char*) (p + 0x165)) {
-			sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x230 : 0x20d) + *(unsigned char*) (p + 0x165)], 1, 4), p + 0x30);
+		if (((ENTITY_SLOT*) p)->age.u8) {
+			sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x18f : 0x130) + ((ENTITY_SLOT*) p)->age.u8], 1, 4), p + 0x30);
+		} else if (((ENTITY_SLOT*) p)->active.u8) {
+			sprintf(nameOut, "%s %s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x230 : 0x20d) + ((ENTITY_SLOT*) p)->active.u8], 1, 4), p + 0x30);
 		} else {
 			sprintf(nameOut, "%s", p + 0x30);
 		}
@@ -112,7 +113,7 @@ int __cdecl gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a
 		}
 		return 1;
 	case 5:
-		sprintf(nameOut, "%s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + *(unsigned char*) (p + 0x166)], 1, 4));
+		sprintf(nameOut, "%s", io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8], 1, 4));
 		return 1;
 	case 6:
 		if (p[0x40]) {
@@ -141,11 +142,11 @@ int __cdecl gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a
 		}
 		goto ret_one;
 	case 8:
-		if (*(unsigned char*) (p + 0xd)) {
-			strcpy((char*) b3, io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (p + 0xd)], a2, 4));
+		if (((ENTITY_SLOT*) p)->is_active.u8) {
+			strcpy((char*) b3, io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8], a2, 4));
 		}
-		if (*(unsigned char*) (p + 0x166)) {
-			strcpy((char*) b2, io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + *(unsigned char*) (p + 0x166)], a2, 4));
+		if (((ENTITY_SLOT*) p)->f_166.u8) {
+			strcpy((char*) b2, io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + ((ENTITY_SLOT*) p)->f_166.u8], a2, 4));
 		}
 		if (a2 == 2) {
 			if (ENDS_APOSTROPHE((char*) p + 0x30)) {
@@ -156,30 +157,30 @@ int __cdecl gm_FormatEntityTitleAndName(int entityIndex, unsigned char a2, int a
 		} else {
 			strcpy((char*) b1, p + 0x30);
 		}
-		if (*(unsigned char*) (p + 0x166)) {
+		if (((ENTITY_SLOT*) p)->f_166.u8) {
 			sprintf(nameOut, "%s %s", (char*) b2, (char*) b1);
 		} else {
 			sprintf(nameOut, "%s %s", (char*) b3, (char*) b1);
 		}
 		return 1;
 	case 9:
-		if (*(unsigned int*) (p + 0x1cc) & 0x3e00) {
-			if (*(unsigned int*) (p + 0x1cc) & 0x1000) {
+		if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x3e00) {
+			if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x1000) {
 				i = 0x26;
-			} else if (*(unsigned int*) (p + 0x1cc) & 0x2000) {
+			} else if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x2000) {
 				i = 0x27;
-			} else if (*(unsigned int*) (p + 0x1cc) & 0x800) {
+			} else if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x800) {
 				i = 0x25;
-			} else if (*(unsigned int*) (p + 0x1cc) & 0x400) {
+			} else if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x400) {
 				i = 0x24;
 			} else {
-				i = (*(unsigned int*) (p + 0x1cc) & 0x200) != 0 ? 0x23 : 0;
+				i = (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x200) != 0 ? 0x23 : 0;
 			}
 		} else {
-			i = *(unsigned char*) (p + 0x166);
+			i = ((ENTITY_SLOT*) p)->f_166.u8;
 		}
-		if (*(unsigned char*) (p + 0xd)) {
-			strcpy((char*) b3, io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + *(unsigned char*) (p + 0xd)], a2, 4));
+		if (((ENTITY_SLOT*) p)->is_active.u8) {
+			strcpy((char*) b3, io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x11e : 0x114) + ((ENTITY_SLOT*) p)->is_active.u8], a2, 4));
 		}
 		if (i != 0) {
 			strcpy((char*) b2, io_SelectDelimitedString(txt_TextEntries[(p[9] != 0 ? 0x27b : 0x253) + i], a2, 4));

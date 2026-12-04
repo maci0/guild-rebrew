@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 void __cdecl he_FreeAction(char*);
 
 #include "Develop/client_types.h"
@@ -18,7 +19,7 @@ void __cdecl he_RunAction0x90(char* o)
 	pos14_7f4c00* p;
 	char* e;
 
-	if (*(int*) (o + 0x70) == -2 || *(int*) (o + 0x70) == -1) {
+	if (((HE_ACTION_RECORD*) o)->f_70 == -2 || ((HE_ACTION_RECORD*) o)->f_70 == -1) {
 		he_FreeAction(o);
 	}
 	if (o[0x78] & 4) {
@@ -26,21 +27,21 @@ void __cdecl he_RunAction0x90(char* o)
 	}
 	p = (pos14_7f4c00*) (o + 0x52);
 	*p = gm_GameTime;
-	e = gm_StartFilteredEntitySearch(1, 1, *(int*) (o + 0xac));
+	e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) o)->f_ac.s32);
 	if (e == 0) {
 		cm_SendSetHE(-1, o);
 		return;
 	}
-	if (*(int*) (o + 0x70) != 0) {
+	if (((HE_ACTION_RECORD*) o)->f_70 != 0) {
 		return;
 	}
-	if (*(int*) (o + 0xb8) < 4) {
-		he_ApplyBuildingAura((Bld57aa*) e, *(int*) (o + 0xb0), *(int*) (o + 0xb4), *(int*) (o + 0xb8));
+	if (((HE_ACTION_RECORD*) o)->f_b8 < 4) {
+		he_ApplyBuildingAura((Bld57aa*) e, ((HE_ACTION_RECORD*) o)->f_b0, ((HE_ACTION_RECORD*) o)->f_b4.s32, ((HE_ACTION_RECORD*) o)->f_b8);
 		gm_AddTime(p, 0, 0x1e, 0);
-		(*(int*) (o + 0xb8))++;
+		(((HE_ACTION_RECORD*) o)->f_b8)++;
 		cm_SendSetHE(0, o);
 	} else {
-		*(int*) (o + 0x70) = -1;
+		((HE_ACTION_RECORD*) o)->f_70 = -1;
 		gm_AddTime(p, 0x16, 0, 0);
 		cm_SendSetHE(-1, o);
 	}

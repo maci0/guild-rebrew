@@ -3,6 +3,8 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern unsigned char g_entity_base[];
 extern char gm_EntityIdField[];
 
@@ -27,7 +29,7 @@ void __cdecl ai_SendAction0x8f(char* e)
 	rec = (ENTITY_RECORD*) gm_EntitySlotTable;
 	do {
 		if (rec->entity_index != 0xffff
-		    && *(int*) &rec->unk_16c == *(int*) (e + 0x16c)
+		    && *(int*) &rec->unk_16c == ((ENTITY_SLOT*) e)->home_building.s32
 		    && rec->unk_165[0] != 0
 		    && (q = *(char**) rec->unk_17c) != 0
 		    && *(unsigned char*) q == 0x8f) {
@@ -38,7 +40,7 @@ void __cdecl ai_SendAction0x8f(char* e)
 	if (cnt <= 0) {
 		return;
 	}
-	q = *(char**) (e + 0x16c);
+	q = ((ENTITY_SLOT*) e)->home_building.p;
 	if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) q].category != 0x1d) {
 		return;
 	}
@@ -47,9 +49,9 @@ void __cdecl ai_SendAction0x8f(char* e)
 		return;
 	}
 	memset(s, 0, 0xf8);
-	q = *(char**) (e + 0x16c); s[4] = 0x8f;
-	*(int*) (s + 8) = *(int*) (*(unsigned short*) (q + 0x27) * 0x21c + gm_EntityIdField);
-	*(int*) (s + 0xc) = *(int*) (q + 1);
+	q = ((ENTITY_SLOT*) e)->home_building.p; s[4] = 0x8f;
+	((HE_MESSAGE_HEADER*) s)->f_8.s32 = *(int*) (*(unsigned short*) (q + 0x27) * 0x21c + gm_EntityIdField);
+	((HE_MESSAGE_HEADER*) s)->f_c = *(int*) (q + 1);
 	*(pos14_7f4c00*) (s + 0x28) = gm_GameTime;
 
 
@@ -68,7 +70,7 @@ void __cdecl ai_SendAction0x8f(char* e)
 		if (*(unsigned short*) p == 0xffff) {
 			goto next;
 		}
-		if (*(int*) (p + 0x16c) != *(int*) (e + 0x16c)) {
+		if (*(int*) (p + 0x16c) != ((ENTITY_SLOT*) e)->home_building.s32) {
 			goto next;
 		}
 		if (p[0x165] == 0) {

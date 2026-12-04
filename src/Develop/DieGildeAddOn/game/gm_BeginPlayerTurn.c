@@ -25,6 +25,7 @@
 #include "he_tables.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern HE_AP_EVENT he_ApEvents[256];	/* 0x007dcae0 */
 
 #pragma pack(2)
@@ -499,7 +500,7 @@ void __cdecl gm_BeginPlayerTurn(void)
 		char* p;
 
 		p = gm_StartFilteredEntitySearch(1, 0, 0x44);
-		obj = gm_QueryEntities(*(int*) (p + 0x5d), 1, 4, 0x1d);
+		obj = gm_QueryEntities(((BUILDING_RECORD*) p)->f_5d.s32, 1, 4, 0x1d);
 		if (obj != 0) {
 			char* s;
 			int ent;

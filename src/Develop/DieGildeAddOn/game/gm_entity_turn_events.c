@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 typedef struct {
 	int who;
 	unsigned short op;
@@ -54,8 +55,8 @@ int __cdecl gm_SendRandomTurnEvents(int maxExtra, int entityId)
 	g_7728e0 = GetTickCount();
 	memset(packet, 0, sizeof(packet));
 	packet[4] = 0x42;
-	*(int*) (packet + 8) = entityId;
-	*(int*) (packet + 0xc) = -1;
+	((HE_MESSAGE_HEADER*) packet)->f_8.s32 = entityId;
+	((HE_MESSAGE_HEADER*) packet)->f_c = -1;
 	*(pos14_7f4c00*) (packet + 0x28) = (*&gm_GameTime);
 	packet[0x36] = 1;
 	for (i = 0; i < count; i++) {

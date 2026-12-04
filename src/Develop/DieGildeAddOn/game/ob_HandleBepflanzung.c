@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/Units/d3/d3_object_view_tl.h"
 extern char* d3_CurrentFloor;
 extern int g_1040494;
 extern int g_6a25b8;
@@ -42,7 +43,7 @@ void __cdecl d3_AnimateObjectTransform(int a, float* p, int b, int c, int d);
 void __cdecl d2_SelectRadioGroup(int a, int b);
 int __cdecl plt_FindPlantInfo(int a);
 void __cdecl d3_DestroyObject(int a);
-int __cdecl d3_LoadObjectFile(char* a, int b, int c);
+D3_OBJECT_VIEW_TL* __cdecl d3_LoadObjectFile(char* a, int b, int c);
 void __cdecl d3_VisitObjectAttachments(int a, int p);
 void __cdecl ReportClientMessage(char* a);
 void __cdecl d2_ClearRadioGroup(int a);
@@ -301,11 +302,11 @@ void __cdecl ob_HandleBepflanzung(char* gebaeude)
 				memset(color, 0, 4);
 				color[2] = 1;
 				color[0] = 0xdc;
-				*(unsigned char*) ((char*) v6 + 0x215) =
-					*(unsigned char*) ((char*) v6 + 0x215) & 0x7f;
+				((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 =
+					((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 & 0x7f;
 				d3_VisitObjectAttachments(v6, (int) color);
-				*(unsigned char*) ((char*) v6 + 0x215) =
-					*(unsigned char*) ((char*) v6 + 0x215) | 0x80;
+				((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 =
+					((D3_OBJECT_VIEW_TL*) v6)->zusatz_flag.u8 | 0x80;
 			}
 			v33 = v23;
 		}

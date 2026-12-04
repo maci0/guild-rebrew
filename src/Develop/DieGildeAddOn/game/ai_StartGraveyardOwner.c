@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Blk24 {
 	unsigned char kind;
 	char pad1[3];
@@ -53,7 +54,7 @@ int __cdecl ai_StartGraveyardOwner(int a1, char* e, int a3, Blk24* o1, Blk24* o2
 	if (e[2] == 3) {
 		return 0;
 	}
-	if (gm_CheckStatLevel(*(unsigned short*) e, 0xd) == 0) {
+	if (gm_CheckStatLevel(((ENTITY_SLOT*) e)->entity_index.u16, 0xd) == 0) {
 		return 0;
 	}
 	if (ai_FindEntityInFavorRange(e, 4, f, 0, 100.0f, &targetId) == 0) {

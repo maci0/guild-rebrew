@@ -1,5 +1,6 @@
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -9,7 +10,7 @@ void __cdecl he_FreeAction(char* obj);
 void __cdecl gm_AddTime(void* clock, int arg2, int arg3, int arg4);
 
 /* ADDRESS: GOLDTL 0x00551c20 */
-void __cdecl he_AllocTalentBoost(char* obj)
+void __cdecl he_AllocTalentBoost(HE_ACTION_RECORD* obj)
 {
 	char* otherAction;
 	unsigned int idx;
@@ -18,38 +19,38 @@ void __cdecl he_AllocTalentBoost(char* obj)
 	unsigned char tilt;
 	int t;
 
-	idx = *(unsigned short*) (obj + 8);
-	type = *(unsigned char*) (obj + 0xae);
+	idx = obj->house;
+	type = obj->f_ac.u8[2];
 	shade = *(unsigned char*) (type + idx * 0x21c + 0x7f4d20);
 	if (*(float*) 0x66413c <= (float) shade) {
-		he_FreeAction(obj);
+		he_FreeAction((char *) obj);
 		return;
 	}
 	{
 		otherAction = he_StartHandlungSearch(2, 2, idx, 0, 0x60);
 		while (otherAction != 0) {
 			if (otherAction != obj) {
-				he_FreeAction(obj);
+				he_FreeAction((char *) obj);
 				return;
 			}
 			otherAction = he_fn_Handlung();
 		}
-		idx = *(unsigned short*) (obj + 8);
-		type = *(unsigned char*) (obj + 0xae);
+		idx = obj->house;
+		type = obj->f_ac.u8[2];
 		shade = *(unsigned char*) (type + idx * 0x21c + 0x7f4d20);
 		t = ((float) shade * *(float*) 0x664168 + flt_1_0);
 		tilt = t;
 		tilt = (tilt + 2);
 		tilt = (tilt * 2);
-		*(unsigned char*) (obj + 0xac) = 0x15;
-		*(int*) (obj + 0x70) = 0;
-		*(unsigned char*) (obj + 0xad) = tilt;
-		*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
+		obj->f_ac.u8[0] = 0x15;
+		obj->f_70 = 0;
+		obj->f_ac.u8[1] = tilt;
+		*(pos14_7f4c00*) (((char *) obj) + 0x52) = gm_GameTime;
 		if (gm_AllEntitiesControllable != 0) {
-			gm_AddTime(obj + 0x52, 0, 0, 1);
+			gm_AddTime(((char *) obj) + 0x52, 0, 0, 1);
 		} else {
-			gm_AddTime(obj + 0x52, 5, 0, 0);
+			gm_AddTime(((char *) obj) + 0x52, 5, 0, 0);
 		}
-		*(pos14_7f4c00*) (obj + 0x44) = gm_GameTime;
+		*(pos14_7f4c00*) (((char *) obj) + 0x44) = gm_GameTime;
 	}
 }

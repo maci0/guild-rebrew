@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct Ent {
 	unsigned short id;
 	unsigned char kind;
@@ -30,7 +31,7 @@ int __cdecl gm_CanEvaluateMaster(ENTITY_SLOT* e)
 	if (!p) {
 		return 0;
 	}
-	idx = *(unsigned short*) (p + 0x27);
+	idx = ((BUILDING_RECORD*) p)->slot_index.u16;
 	if (idx == 0xffff) {
 		return 0;
 	}

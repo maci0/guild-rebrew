@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct Slots {
 	int v[0x2d];
 	char* obj;
@@ -11,7 +12,7 @@ extern unsigned char gm_ActiveTownIndex;
 extern float g_664174;
 
 int* __cdecl gm_GetChainNodeAtIndex(int, int);
-char* __cdecl gm_SearchTable67(int);
+BUILDING_RECORD* __cdecl gm_SearchTable67(int);
 int __cdecl gm_CollectBuildingStock(char*, Slots*, int);
 short* __cdecl gm_ResolveParentEntity(short*);
 int __cdecl gm_CalcEntityInventoryStats(char*, Slots*);
@@ -75,12 +76,12 @@ void __cdecl he_UnloadTransportCargoAtStop(OBJECT_INSTANCE* route, int difficult
 				c = gm_eval_SlotVoll(src, *(int*) rec, n);
 				if (c > 0) {
 					val = 0;
-					if (pkt->slot_index.u16 != *(unsigned short*) v4) {
+					if (pkt->slot_index.u16 != ((ENTITY_SLOT*) v4)->entity_index.u16) {
 						if (((char)(((BUILDING_PROTOTYPE*)t)->category)) == 0xa) {
-							val = (gm_GetSeasonPrice(*(unsigned short*) item, gm_ActiveTownIndex) *
+							val = (gm_GetSeasonPrice(((OBJECT_INSTANCE*) item)->type.u16, gm_ActiveTownIndex) *
 								     g_664174);
 						} else {
-							val = (gm_GetSeasonPrice(*(unsigned short*) item, gm_ActiveTownIndex) *
+							val = (gm_GetSeasonPrice(((OBJECT_INSTANCE*) item)->type.u16, gm_ActiveTownIndex) *
 								     pkt->f_49.f32);
 						}
 					}

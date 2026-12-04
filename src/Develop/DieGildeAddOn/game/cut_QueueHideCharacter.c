@@ -1,6 +1,8 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/ch_action_record.h"
 typedef struct {
 	short v[7];
 } stamp14;
@@ -21,7 +23,7 @@ void __cdecl cut_QueueHideCharacter(int* a)
 	if (a[1] == 0 || a[0] == -1)
 		return;
 	e = gm_LookupEntityRecordIn32SlotTable(a[0]);
-	o = ch_CreateQueuedAction(*(int*) (e + 0x184), ch_HideAttachedCharacter, 5, 0x2e, 1);
-	*(char**) (o + 0x17c) = e;
+	o = ch_CreateQueuedAction(((ENTITY_SLOT*) e)->f_184.s32, ch_HideAttachedCharacter, 5, 0x2e, 1);
+	((CH_ACTION_RECORD*) o)->f_17c.p = e;
 	*(stamp14*) (o + 0xf0) = g_68bf38;
 }

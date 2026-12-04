@@ -1,5 +1,6 @@
 /* Gold scan/time operands and cleanup field verified at 0x00564c50. */
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern unsigned char g_entity_base[];
 #if defined(REBREW_GOLD)
 #define HAUSBRAND_VOICE_FIELD (0x20c)
@@ -96,21 +97,21 @@ void __cdecl he_RunHausbrand(char *action)
 	int d;
 	float f;
 
-	if ((*(unsigned char *)(action + 0x78) & 2) &&
-	    (n = *(int *)(action + 0x84)) != -1) {
+	if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) &&
+	    (n = ((HE_ACTION_RECORD*) action)->f_84) != -1) {
 		if (!cm_GetCommandStatus(n))
 			return;
-		*(int *)(action + 0x84) = -1;
+		((HE_ACTION_RECORD*) action)->f_84 = -1;
 	}
-	switch (*(int *)(action + 0x70)) {
+	switch (((HE_ACTION_RECORD*) action)->f_70) {
 	case 0:
-		e = gm_StartFilteredEntitySearch(1, 1, *(int *)(action + 0xac));
+		e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
 		if (e != 0) {
 			if (e->f_5a.u8[0] & 1) {
-				*(int *)(action + 0x70) = -1;
+				((HE_ACTION_RECORD*) action)->f_70 = -1;
 				return;
 			}
-			if (*(unsigned char *)(action + 0xb4) >= 3)
+			if (((HE_ACTION_RECORD*) action)->f_b4.u8 >= 3)
 				goto inc_step;
 			{
 				char names[3][64] = {"dummy_FAHNE", "dummy_RAUCH_0", "dummy_BRAND"};
@@ -141,7 +142,7 @@ void __cdecl he_RunHausbrand(char *action)
 						}
 					}
 					r = d3_FindSceneObject((char *)e->f_61.s32, 0x100, 0,
-							 &names[*(unsigned char *)(action + 0xb4)][0]);
+							 &names[((HE_ACTION_RECORD*) action)->f_b4.u8][0]);
 					if (r != 0) {
 						d3_TransformPoint(r, r + 0x4c, pos);
 					} else {
@@ -155,15 +156,15 @@ void __cdecl he_RunHausbrand(char *action)
 						pos[1] = pos[1] - 20.0;
 						m = evt_LoadGfxScript(g_6a6b0c);
 						if (m != 0) {
-							sprintf(m, g_6a6afc, *(int *)(action + 4),
-								*(unsigned char *)(action + 0xb4));
+							sprintf(m, g_6a6afc, ((HE_ACTION_RECORD*) action)->serial,
+								((HE_ACTION_RECORD*) action)->f_b4.u8);
 							evt_CallScriptFunction((int)m, 3, pos[0], pos[1],
 								     pos[2]);
 							*(int *)(m + 0x104) = 0;
 						}
 					}
-				} else if (*(unsigned char *)(action + 0x78) & 2) {
-					*(int *)(action + 0x84) = cm_SendSetHE(-1, action);
+				} else if (((HE_ACTION_RECORD*) action)->flags.u8 & 2) {
+					((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
 					return;
 				}
 				*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
@@ -179,7 +180,7 @@ void __cdecl he_RunHausbrand(char *action)
 			}
 		} else {
 inc_step:
-			(*(int *)(action + 0x70))++;
+			(((HE_ACTION_RECORD*) action)->f_70)++;
 		}
 		if (e == 0) {
 			*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
@@ -187,8 +188,8 @@ inc_step:
 
 
 		}
-		if ((*(unsigned char *)(action + 0x78) & 2) &&
-		    *(unsigned char *)(action + 0xb4) == 1) {
+		if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) &&
+		    ((HE_ACTION_RECORD*) action)->f_b4.u8 == 1) {
 			i = 0;
 			n = (int)gm_FindNearestBuildingByKind((char *) e, 3);
 			if (n != 0) {
@@ -214,15 +215,15 @@ inc_step:
 				} while ((int)h < ((int) g_entity_base + 0x184));
 			}
 		}
-		if (*(unsigned char *)(action + 0xb4) >= 3)
+		if (((HE_ACTION_RECORD*) action)->f_b4.u8 >= 3)
 			break;
-		*(unsigned char *)(action + 0xb4) = *(unsigned char *)(action + 0xb4) + 1;
+		((HE_ACTION_RECORD*) action)->f_b4.u8 = ((HE_ACTION_RECORD*) action)->f_b4.u8 + 1;
 		return;
 	case 1:
-		if (!(*(unsigned char *)(action + 0x78) & 2))
+		if (!(((HE_ACTION_RECORD*) action)->flags.u8 & 2))
 			return;
-		e = gm_StartFilteredEntitySearch(1, 1, *(int *)(action + 0xac));
-		if (*(int *)(action + 0xb0) > 0) {
+		e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
+		if (((HE_ACTION_RECORD*) action)->f_b0 > 0) {
 			if (e != 0) {
 				float pos[3];
 				float tmp;
@@ -236,21 +237,21 @@ inc_step:
 					dtmp = *(int *)d3_RainEffect * 0.002;
 					f = 1.0 + dtmp * 0.7;
 				}
-				*(int *)(action + 0xb0) =
-					((float)*(int *)(action + 0xb0) - n * f);
+				((HE_ACTION_RECORD*) action)->f_b0 =
+					((float)((HE_ACTION_RECORD*) action)->f_b0 - n * f);
 				gm_AdjustGebaeudeCondition((char *) e, -n);
 				if (e->slot_index.u16 == gm_LocalPlayerSlot &&
-				    *(unsigned int *)(action + 0xfc) + 0x20d < (unsigned int)tb_TimerTicks) {
+				    ((HE_ACTION_RECORD*) action)->f_fc.u32 + 0x20d < (unsigned int)tb_TimerTicks) {
 					d = e->f_5c.c - n;
 					if (d <= 0) {
 						d3snd_QueueSound(-8, 0, g_6a6ad0, 2, 100);
-						*(int *)(action + 0xfc) = tb_TimerTicks;
+						((HE_ACTION_RECORD*) action)->f_fc.s32 = tb_TimerTicks;
 					} else if (d <= 0xa) {
 						d3snd_QueueSound(-8, 0, g_6a6ad0, 1, 100);
-						*(int *)(action + 0xfc) = tb_TimerTicks;
+						((HE_ACTION_RECORD*) action)->f_fc.s32 = tb_TimerTicks;
 					} else if (d <= 0x19) {
 						d3snd_QueueSound(-8, 0, g_6a6ad0, 0, 100);
-						*(int *)(action + 0xfc) = tb_TimerTicks;
+						((HE_ACTION_RECORD*) action)->f_fc.s32 = tb_TimerTicks;
 					}
 				}
 				*(pos14_7f4c00*) (action + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
@@ -263,8 +264,8 @@ inc_step:
 
 				e = 0;
 				gm_AddTime(action + 0x52, 0, 4, 0);
-				if (*(unsigned char *)(action + 0xb4) < 3)
-					*(int *)(action + 0x70) = 0;
+				if (((HE_ACTION_RECORD*) action)->f_b4.u8 < 3)
+					((HE_ACTION_RECORD*) action)->f_70 = 0;
 				i = 0;
 				p = (int *)(action + 0xb8);
 				n = 0x10;
@@ -272,7 +273,7 @@ inc_step:
 					if (*p != -1) {
 						if (e == 0) {
 							e = gm_StartFilteredEntitySearch(1, 1,
-										 *(int *)(action + 0xac));
+										 ((HE_ACTION_RECORD*) action)->f_ac.s32);
 							i = (int)gm_FindNearestBuildingByKind((char *) e, 3);
 						}
 						r = gm_LookupEntityRecordById(*p);
@@ -298,17 +299,17 @@ inc_step:
 					p++;
 				} while (--n);
 			}
-			if (*(int *)(action + 0xb0) > 0 && e != 0)
+			if (((HE_ACTION_RECORD*) action)->f_b0 > 0 && e != 0)
 				return;
 		}
-		*(int *)(action + 0x84) = cm_SendSetHE(-1, action);
+		((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
 		return;
 	case 0xfffffffe:
 	case 0xffffffff: {
 		char buf[0x40];
 
-		e = gm_StartFilteredEntitySearch(1, 1, *(int *)(action + 0xac));
-		if ((*(unsigned char *)(action + 0x78) & 2) && e != 0) {
+		e = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
+		if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) && e != 0) {
 			p = (int *)(action + 0xb8);
 			i = 0x10;
 			do {
@@ -320,7 +321,7 @@ inc_step:
 			} while (--i);
 		}
 		for (i = 0; i < 3; i++) {
-			sprintf(buf, g_6a6afc, *(int *)(action + 4), i);
+			sprintf(buf, g_6a6afc, ((HE_ACTION_RECORD*) action)->serial, i);
 			n = evt_FindScriptByName(buf);
 			if (n != 0)
 				evt_RequestScriptExit((char *)n);

@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int d2_CurrentWindowId;
 extern char* lpObjektePROT;
 extern char* d2_Controls;
@@ -181,7 +182,7 @@ int __cdecl d2_RunMetalProduktionDialog(char* building)
 							req.flag36 = 1;
 							req.neg5c = -1;
 							req.f68 = *(unsigned int*) (building + 1);
-							req.f6c = *(unsigned int*) (q + 2);
+							req.f6c = ((OBJECT_INSTANCE*) q)->entity_id.u32;
 							m = cm_SendCopyEntityData(&req);
 							while (!cm_GetCommandStatus(m))
 								main_RunFrameLoop(0, 0x20007);

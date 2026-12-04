@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	int id;
 	int f4;
@@ -32,12 +33,12 @@ int __cdecl cut_AssignGuardOrder(char* rec, char* e)
 	int h;
 
 	h = *(int*) (((char*)d3_ActiveScene) + 0xb0);
-	if (d3sm_3D2SuperMap(h, (float*) (*(char**) (*(char**) (e + 0x184) + 0x34) + 0x4c), &c, &a, &b) != 0 &&
+	if (d3sm_3D2SuperMap(h, (float*) (*(char**) (((ENTITY_SLOT*) e)->f_184.p + 0x34) + 0x4c), &c, &a, &b) != 0 &&
 	    gm_FindBestBalancedTile(e, c, a, 8, &c, &a) != 0) {
 		r = gm_FindOrCreateEntitySlot(rec, e);
 		r->fc = 0;
 		l = *r;
-		l.id = *(int*) (e + 4);
+		l.id = ((ENTITY_SLOT*) e)->entity_id.s32;
 		l.f4 = 7;
 		*(int*) l.name = c;
 		*(int*) (l.name + 4) = a;

@@ -6,6 +6,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct GOLDTL_Msg481 {
 	int f0;                         /* 0x00 */
 	unsigned char f4;               /* 0x04 */
@@ -112,7 +113,7 @@ void __cdecl ai_CalcMeisterDiebe(Master47de* master)
 			break;
 		}
 		if (gm_ResolveEntityById(0, (int*) &ent, 0, *(int*) (found + 6)) != 0
-		    && *(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(unsigned int) *(unsigned short*) ent])) == 2) {
+		    && *(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[(unsigned int) ((OBJECT_INSTANCE*) ent)->type.u16])) == 2) {
 			handle = (unsigned char*) found;
 		}
 		found = gm_NextEntityQueryMatch();

@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 char* __cdecl gm_LookupEntityRecordById(int);
 float __cdecl gm_RandomFloat01(void);
 void __cdecl he_RewardRandomItemOrGold0a4(char*);
@@ -9,13 +10,13 @@ void __cdecl he_GrantScaledGold0a4(char*);
 void __cdecl he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x005639d0 */
-void __cdecl he_UpdateEvent0a4(char* o)
+void __cdecl he_UpdateEvent0a4(HE_ACTION_RECORD* o)
 {
 	char* x;
 	float r;
 
-	x = gm_LookupEntityRecordById(*(int*) (o + 0xc));
-	if (*(int*) (o + 0x70) != -1 && *(int*) (o + 0x70) != -2 && x != 0) {
+	x = gm_LookupEntityRecordById(o->owner);
+	if (o->f_70 != -1 && o->f_70 != -2 && x != 0) {
 		r = gm_RandomFloat01();
 		if (r > 0.8f) {
 			he_RewardRandomItemOrGold0a4(x);
@@ -25,5 +26,5 @@ void __cdecl he_UpdateEvent0a4(char* o)
 			he_GrantScaledGold0a4(x);
 		}
 	}
-	he_FreeAction(o);
+	he_FreeAction((char *) o);
 }

@@ -3,6 +3,7 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
@@ -16,7 +17,7 @@ void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, in
 void __cdecl he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00589070 */
-void __cdecl d2_AcceptLoanOffer(char* building, char* offer)
+void __cdecl d2_AcceptLoanOffer(char* building, HE_ACTION_RECORD* offer)
 {
 	char txt[0x200];
 	char msg[0x400];
@@ -24,26 +25,26 @@ void __cdecl d2_AcceptLoanOffer(char* building, char* offer)
 	ENTITY_SLOT* slot;
 	ENTITY_TABLE_ENTRY* p;
 
-	g = gm_LookupEntityRecordById(*(int*) (offer + 0xb0));
-	io_FormatTextBuffer(msg, 0x18d5, *(int*) (offer + 0xb4));
+	g = gm_LookupEntityRecordById(offer->f_b0);
+	io_FormatTextBuffer(msg, 0x18d5, offer->f_b4.s32);
 	if (building == 0) {
 		return;
 	}
-	if (gm_CheckEntityStock(g, *(int*) (offer + 0xb4), (*(char*)&gm_ActiveTownIndex)) == 0) {
+	if (gm_CheckEntityStock(g, offer->f_b4.s32, (*(char*)&gm_ActiveTownIndex)) == 0) {
 		return;
 	}
 	if (d2_ShowModalMessageBox(msg, 1) == 0) {
 		return;
 	}
 	slot = ((ENTITY_SLOT*) &((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (building + 0x27)]);
-	cm_RequestMoveCredits(*(int*) (building + 1), *(int*) (offer + 0xb0), (*(char*)&gm_ActiveTownIndex), *(int*) (offer + 0xb4));
+	cm_RequestMoveCredits(*(int*) (building + 1), offer->f_b0, (*(char*)&gm_ActiveTownIndex), offer->f_b4.s32);
 	p = (ENTITY_TABLE_ENTRY*) gm_GetEntityTableEntry((char*) (g));
 	if (p != 0) {
-		p->f_48 += *(int*) (offer + 0xb4);
+		p->f_48 += offer->f_b4.s32;
 	}
 	if (slot->entity_state.c != 5) {
-		io_FormatTextBuffer(txt, 0x18d8, *g, building, *(int*) (offer + 0xb4));
+		io_FormatTextBuffer(txt, 0x18d8, *g, building, offer->f_b4.s32);
 		he_MessageBoxQuickjump(slot->entity_id.s32, -1, txt, 0, 0x5ec, *(int*) (building + 1), -1, 0, 0);
 	}
-	he_FreeAction(offer);
+	he_FreeAction((char *) offer);
 }

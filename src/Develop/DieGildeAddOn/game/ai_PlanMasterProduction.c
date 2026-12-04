@@ -3,9 +3,10 @@
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int ai_MeisterDebugState;
 extern int g_100dc3c;
-int __cdecl gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 void __cdecl ai_CollectBuildingGoodsPlan(int, int, int);
 void __cdecl ai_TryHireWorker(int);
 void __cdecl gm_TryAutoUpgradeBuildingSlots(int, int, int);
@@ -76,11 +77,11 @@ void __cdecl ai_PlanMasterProduction(Master47de* master)
 
 	entityRecord = (int) master;
 	found = 0;
-	rec0 = (void *) gm_QueryEntities(*(int *) (*(int *) (entityRecord + 0x16c) + 0x5d), 2, 6, 0, 0xff);
+	rec0 = (void *) gm_QueryEntities(*(int *) (((ENTITY_SLOT*) entityRecord)->home_building.s32 + 0x5d), 2, 6, 0, 0xff);
 	if (rec0 == 0) {
 		return;
 	}
-	rec1 = (void *) gm_QueryEntities(*(int *) (*(int *) (entityRecord + 0x16c) + 0x5d), 2, 6, 0, 0x2a);
+	rec1 = (void *) gm_QueryEntities(*(int *) (((ENTITY_SLOT*) entityRecord)->home_building.s32 + 0x5d), 2, 6, 0, 0x2a);
 	if (rec1 == 0) {
 		return;
 	}
@@ -94,23 +95,23 @@ void __cdecl ai_PlanMasterProduction(Master47de* master)
 	gm_UpdateWorkerArrival(entityRecord);
 	mode = gm_GameTimeHour;
 	if (mode == 8 || mode == 0xd) {
-		if ((*(unsigned int *) (entityRecord + 0x1b4) & 0x100) == 0) {
-			*(unsigned short *) (entityRecord + 0x1bc) = 0;
-			*(unsigned int *) (entityRecord + 0x1b4) |= 0x100;
-		} else if (*(unsigned short *) (entityRecord + 0x1bc) != 0) {
+		if ((((ENTITY_SLOT*) entityRecord)->f_1b4.u32 & 0x100) == 0) {
+			((ENTITY_SLOT*) entityRecord)->f_1bc = 0;
+			((ENTITY_SLOT*) entityRecord)->f_1b4.u32 |= 0x100;
+		} else if (((ENTITY_SLOT*) entityRecord)->f_1bc != 0) {
 			int n;
 
 			n = ai_ProductionGoodsCount;
 			if (n > 0) {
 				for (i = 0; i < n; i++) {
 					sp = (void *) (i * 0x58 + (int) ai_ProductionGoodsPlans);
-					if (*(int *) sp == (int) *(unsigned short *) (entityRecord + 0x1bc)) {
+					if (*(int *) sp == (int) ((ENTITY_SLOT*) entityRecord)->f_1bc) {
 						if (*(int *) ((char *) sp + 0x40) >=
 							    (int) *(unsigned short *) (*(int *) sp * 0x41 + 0x36 + *(int *) ADDR_99EC10) &&
 						    ai_CanProduceGood(entityRecord, sp, 1) != 0) {
 							*(unsigned int *) ((char *) sp + 0x54) |= 8;
 							ai_PlanGoodIngredients(entityRecord, sp);
-							*(unsigned short *) (entityRecord + 0x1bc) = *(unsigned short *) sp;
+							((ENTITY_SLOT*) entityRecord)->f_1bc = *(unsigned short *) sp;
 							goto tail;
 						}
 						goto type6;
@@ -125,26 +126,26 @@ void __cdecl ai_PlanMasterProduction(Master47de* master)
 		n = ai_ProductionGoodsCount;
 		for (i = 0; i < n; i++) {
 			sp = (void *) (i * 0x58 + (int) ai_ProductionGoodsPlans);
-			if (*(int *) sp == (int) *(unsigned short *) (entityRecord + 0x1bc)) {
+			if (*(int *) sp == (int) ((ENTITY_SLOT*) entityRecord)->f_1bc) {
 				if (*(int *) ((char *) sp + 0x40) >=
 					    (int) *(unsigned short *) (*(int *) sp * 0x41 + 0x36 + *(int *) ADDR_99EC10) &&
 				    ai_CanProduceGood(entityRecord, sp, 1) != 0) {
 					*(unsigned int *) ((char *) sp + 0x54) |= 8;
 					ai_PlanGoodIngredients(entityRecord, sp);
-					*(unsigned short *) (entityRecord + 0x1bc) = *(unsigned short *) sp;
+					((ENTITY_SLOT*) entityRecord)->f_1bc = *(unsigned short *) sp;
 					found = 1;
 				}
 				break;
 			}
 		}
-		*(unsigned int *) (entityRecord + 0x1b4) &= 0xfffffeffu;
+		((ENTITY_SLOT*) entityRecord)->f_1b4.u32 &= 0xfffffeffu;
 		if (found != 0) {
 			goto tail;
 		}
 	}
 type6:
-	if (*(char *) ((int) *(unsigned short *) (*(int *) (entityRecord + 0x16c) + 0x27) * 0x21c + 0x7f4ca2) == 6) {
-		gate = hp_PickWeightedProdItem(*(int *) (entityRecord + 0x16c));
+	if (*(char *) ((int) *(unsigned short *) (((ENTITY_SLOT*) entityRecord)->home_building.s32 + 0x27) * 0x21c + 0x7f4ca2) == 6) {
+		gate = hp_PickWeightedProdItem(((ENTITY_SLOT*) entityRecord)->home_building.s32);
 		if (gate != 0) {
 			for (i = 0; i < 0x20; i++) {
 				sp = (void *) (i * 0x58 + (int) ai_ProductionGoodsPlans);
@@ -163,7 +164,7 @@ type6:
 							if (ai_CanProduceGood(entityRecord, sp, 1) != 0) {
 								*(unsigned int *) ((char *) sp + 0x54) |= 8;
 								ai_PlanGoodIngredients(entityRecord, sp);
-								*(unsigned short *) (entityRecord + 0x1bc) = *(unsigned short *) sp;
+								((ENTITY_SLOT*) entityRecord)->f_1bc = *(unsigned short *) sp;
 								sprintf(msg,
 									"Produktion von %s starten, da Humanplayer es so will.",
 									*(int *) sp * 0x41 + 1 + *(int *) ADDR_99EC10);
@@ -171,7 +172,7 @@ type6:
 							}
 							if (ai_CanProduceGood(entityRecord, sp, 0) != 0) {
 								ai_PlanGoodIngredients(entityRecord, sp);
-								*(unsigned short *) (entityRecord + 0x1bc) = *(unsigned short *) sp;
+								((ENTITY_SLOT*) entityRecord)->f_1bc = *(unsigned short *) sp;
 								sprintf(msg,
 									"Produktion von %s starten obwohl Rohstoffe fehlen, da der spieler es so will",
 									*(int *) sp * 0x41 + 1 + *(int *) ADDR_99EC10);
@@ -226,7 +227,7 @@ shuffle:
 			    ai_CanProduceGood(entityRecord, (void *) (off + (int) ai_ProductionGoodsPlans), 1) != 0) {
 				*(unsigned int *) (off + ((int) ai_ProductionGoodsPlans + 0x54)) |= 8;
 				ai_PlanGoodIngredients(entityRecord, (void *) (off + (int) ai_ProductionGoodsPlans));
-				*(unsigned short *) (entityRecord + 0x1bc) = *(unsigned short *) (off + (int) ai_ProductionGoodsPlans);
+				((ENTITY_SLOT*) entityRecord)->f_1bc = *(unsigned short *) (off + (int) ai_ProductionGoodsPlans);
 				sprintf(msg, "Produktion von %s starten",
 					*(int *) (off + (int) ai_ProductionGoodsPlans) * 0x41 + 1 + *(int *) ADDR_99EC10);
 				goto tail;
@@ -259,14 +260,14 @@ shuffle:
 				    *(int *) (off + ((int) ai_ProductionGoodsPlans + 0x3c)) <= have &&
 			    ai_CanProduceGood(entityRecord, (void *) (off + (int) ai_ProductionGoodsPlans), 0) != 0) {
 				ai_PlanGoodIngredients(entityRecord, (void *) (off + (int) ai_ProductionGoodsPlans));
-				*(unsigned short *) (entityRecord + 0x1bc) = *(unsigned short *) (off + (int) ai_ProductionGoodsPlans);
+				((ENTITY_SLOT*) entityRecord)->f_1bc = *(unsigned short *) (off + (int) ai_ProductionGoodsPlans);
 				sprintf(msg, "Produktion von %s starten obwohl Rohstoffe fehlen",
 					*(int *) (off + (int) ai_ProductionGoodsPlans) * 0x41 + 1 + *(int *) ADDR_99EC10);
 				goto tail;
 			}
 		}
 	}
-	*(unsigned short *) (entityRecord + 0x1bc) = 0;
+	((ENTITY_SLOT*) entityRecord)->f_1bc = 0;
 tail:
 	ai_RequestProductionGoods((int) rec1);
 	ai_PlanResourceRestock(entityRecord, (int) rec1);
@@ -318,7 +319,7 @@ tail:
 			pp += 0x10;
 		}
 	}
-	if (ai_MeisterDebugState == *(int *) (entityRecord + 0x16c)) {
+	if (ai_MeisterDebugState == ((ENTITY_SLOT*) entityRecord)->home_building.s32) {
 		int *pp;
 
 		pp = (int *) ((int) ai_ProductionGoodsPlans + 4);
@@ -355,20 +356,20 @@ tail:
 	while ((int) sp < 0x85a0a2) {
 		if (*((char *) sp + 6) != 0 && *(short *) ((char *) sp - 2) != -1 &&
 		    *(char *) sp != 0xa) {
-			if (*(int *) ((char *) sp + 0x16a) == *(int *) (entityRecord + 0x16c) &&
+			if (*(int *) ((char *) sp + 0x16a) == ((ENTITY_SLOT*) entityRecord)->home_building.s32 &&
 			    *((char *) sp + 0x163) != 0 &&
 			    *(int *) ((char *) sp + 0x182) != 0 &&
 			    *(int *) (*(int *) ((char *) sp + 0x182) + 0x2c) ==
 				    *(int *) (*(int *) ((char *) sp + 0x16a) + 1) &&
 			    (*(char **) ((char *) sp + 0x17a) == 0 ||
 			     **(char **) ((char *) sp + 0x17a) == 4)) {
-				he_AssignActionSlot(*(int *) (entityRecord + 0x16c), 0, *(short *) ((char *) sp - 2), 0);
+				he_AssignActionSlot(((ENTITY_SLOT*) entityRecord)->home_building.s32, 0, *(short *) ((char *) sp - 2), 0);
 				arg.cur++;
 			}
 		}
 		sp = ((char *) sp + 0x21c);
 	}
-	if (ai_MeisterDebugState == *(int *) (entityRecord + 0x16c)) {
+	if (ai_MeisterDebugState == ((ENTITY_SLOT*) entityRecord)->home_building.s32) {
 		g_100dc34 = arg.cur;
 	}
 	ai_StartGrabpflege(entityRecord);
@@ -413,7 +414,7 @@ tail:
 				arg.kind = 4;
 				arg.entry = ((char *) fl - 0x54);
 				ai_DispatchMeisterAction(&arg);
-				if (ai_MeisterDebugState == *(int *) (entityRecord + 0x16c) && g_100dc3c < 4) {
+				if (ai_MeisterDebugState == ((ENTITY_SLOT*) entityRecord)->home_building.s32 && g_100dc3c < 4) {
 					int dst;
 
 					dst = g_100dc3c * 0x58 + 0x100ddc0;
@@ -425,7 +426,7 @@ tail:
 			arg.kind = 0x8c;
 			arg.entry = ((char *) fl - 0x54);
 			ai_DispatchMeisterAction(&arg);
-			if (ai_MeisterDebugState == *(int *) (entityRecord + 0x16c) && g_100dc3c < 4) {
+			if (ai_MeisterDebugState == ((ENTITY_SLOT*) entityRecord)->home_building.s32 && g_100dc3c < 4) {
 				int dst;
 
 				dst = g_100dc3c * 0x58 + 0x100ddc0;

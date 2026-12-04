@@ -103,6 +103,7 @@ typedef struct D3_OBJECT_VIEW_GOLD {
         void *vp;
     } f_1e8;
     union { /* +0x1ec */
+        float f32;
         int *ip;
         char *p;
         unsigned char u8;

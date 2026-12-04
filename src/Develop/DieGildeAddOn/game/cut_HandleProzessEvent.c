@@ -1,7 +1,8 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned short* cut_ActivePlayerEntity;
 
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl ai_ShouldConfessTrialTorture(int*);
 int __cdecl IsRandomSecondChoice(int*);
 int __cdecl ai_SelectRandomTorture(int*);
@@ -22,7 +23,7 @@ void __cdecl cut_HandleProzessEvent(char* context, int* ev)
 	case 0:
 		if (*(int*) (context + 0x10) == ev[6]) {
 			e = gm_LookupEntityRecordById(ev[6]);
-			*(float*) (context + 0x98) = *(int*) (e + 0x24) + *(float*) (e + 0x1c);
+			*(float*) (context + 0x98) = ((ENTITY_SLOT*) e)->f_24 + ((ENTITY_SLOT*) e)->scale.f32;
 			*(int*) (context + 0x94) = ai_ShouldConfessTrialTorture(ev);
 		}
 		break;

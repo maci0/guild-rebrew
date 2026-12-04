@@ -3,12 +3,13 @@
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/ch_character_record.h"
 extern int io_RightButtonReleased, d2_CurrentElementId, g_7e2468;
 extern char str_empty[], g_7e23e8;
 void __cdecl ch_SetVisible(void* obj, int value);
 void __cdecl ch_SetToDummy(void* obj, void* dev);
 void __cdecl ch_DestroyCharacter(void* obj);
-void* __cdecl ch_CreateAtPosition(char* name, void* pos);
+CH_CHARACTER_RECORD* __cdecl ch_CreateAtPosition(char* name, void* pos);
 void __cdecl ch_CreateAction(void* obj, int mode, int value);
 void* __cdecl evt_LoadGfxScript(char* script);
 void __cdecl evt_CallScriptFunction(void* obj, int argc, ...);
@@ -150,7 +151,7 @@ unsigned int __cdecl d2_ChooseCharacterModel(int jobCode)
 			idx += 1;
 		}
 		if (obj != 0) {
-			*(unsigned char*) ((char*) obj + 0x8c) |= 8;
+			((CH_CHARACTER_RECORD*) obj)->f_8c |= 8;
 		}
 		if (prev != idx) {
 			view = evt_LoadGfxScript("Effekte/choose_character.esc");
@@ -167,7 +168,7 @@ unsigned int __cdecl d2_ChooseCharacterModel(int jobCode)
 					if (!main_RunFrameLoop(0, 0x12d6)) {
 						break;
 					}
-				} while (*(int*) ((char*) obj + 0x128) != 0);
+				} while (((CH_CHARACTER_RECORD*) obj)->f_128 != 0);
 				ch_DestroyCharacter(obj);
 			}
 			if (g_7e23e8 == 0) {
@@ -189,8 +190,8 @@ unsigned int __cdecl d2_ChooseCharacterModel(int jobCode)
 			obj = ch_CreateAtPosition(name, pos);
 			ch_SetToDummy(obj, dev);
 			ch_SetVisible(obj, 0);
-			*(unsigned char*) (*(int*) ((char*) obj + 0x34) + MODEL_SELECTION_FLAG_OFFSET) &= MODEL_SELECTION_FLAG_MASK;
-			*(unsigned char*) ((char*) obj + 0x8c) |= 8;
+			*(unsigned char*) (((CH_CHARACTER_RECORD*) obj)->f_34.s32 + MODEL_SELECTION_FLAG_OFFSET) &= MODEL_SELECTION_FLAG_MASK;
+			((CH_CHARACTER_RECORD*) obj)->f_8c |= 8;
 			ch_CreateAction(obj, 0x38, 1);
 			prev = idx;
 		}

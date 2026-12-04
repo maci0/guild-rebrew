@@ -1,5 +1,6 @@
 
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #define MAXV(a, b) (((a) > (b)) ? (a) : (b))
 #define MINV(a, b) (((a) < (b)) ? (a) : (b))
 
@@ -57,13 +58,13 @@ void __cdecl RunSimUnfall(char* s)
 	float y;
 	Player* p;
 
-	if (*(int*) (s + 0x70) == -2) {
+	if (((HE_ACTION_RECORD*) s)->f_70 == -2) {
 		he_FreeAction(s);
 		return;
 	}
 	io_FormatTextBuffer(buf, "-------> RunSimUnfall: calculating at <Day = %i Time = %i.2:%i.2>", ((Clock*) &gm_GameTime)->day,
 		((Clock*) &gm_GameTime)->hour, ((Clock*) &gm_GameTime)->minute);
-	if (*(int*) (s + 0xb0) == 0) {
+	if (((HE_ACTION_RECORD*) s)->f_b0 == 0) {
 		steps[0] = 1;
 		steps[1] = 3;
 		steps[2] = 5;
@@ -80,13 +81,13 @@ void __cdecl RunSimUnfall(char* s)
 		steps[13] = 0x2fb;
 		steps[14] = 0x2fd;
 		steps[15] = 0x2ff;
-		*(int*) (s + 0xb0) = steps[gm_RandomMod(16)];
-		*(int*) (s + 0xac) = gm_RandomMod(0x300);
+		((HE_ACTION_RECORD*) s)->f_b0 = steps[gm_RandomMod(16)];
+		((HE_ACTION_RECORD*) s)->f_ac.s32 = gm_RandomMod(0x300);
 	}
-	if (*(int*) (s + 0x70) != 0) {
+	if (((HE_ACTION_RECORD*) s)->f_70 != 0) {
 		return;
 	}
-	idx = *(int*) (s + 0xac);
+	idx = ((HE_ACTION_RECORD*) s)->f_ac.s32;
 	count = 12;
 	do {
 		p = &((Player*) gm_EntitySlotTable)[idx];
@@ -100,14 +101,14 @@ void __cdecl RunSimUnfall(char* s)
 				he_HandleAccidentOutcome(s, p, &((Player*) gm_EntitySlotTable)[((Player*) gm_EntitySlotTable)[idx].home->x27], ((Player*) gm_EntitySlotTable)[idx].home, f, 0);
 			}
 		}
-		idx = (*(int*) (s + 0xb0) + idx) % 0x300;
-		(*(int*) (s + 0xb4))++;
+		idx = (((HE_ACTION_RECORD*) s)->f_b0 + idx) % 0x300;
+		(((HE_ACTION_RECORD*) s)->f_b4.s32)++;
 	} while (--count != 0);
-	*(int*) (s + 0xac) = idx;
-	if (*(int*) (s + 0xb4) >= 0x300) {
-		*(int*) (s + 0xac) = 0;
-		*(int*) (s + 0xb0) = 0;
-		*(int*) (s + 0xb4) = 0;
+	((HE_ACTION_RECORD*) s)->f_ac.s32 = idx;
+	if (((HE_ACTION_RECORD*) s)->f_b4.s32 >= 0x300) {
+		((HE_ACTION_RECORD*) s)->f_ac.s32 = 0;
+		((HE_ACTION_RECORD*) s)->f_b0 = 0;
+		((HE_ACTION_RECORD*) s)->f_b4.s32 = 0;
 		((Clock*) (s + 0x52))->day++;
 		((Clock*) (s + 0x52))->minute = 0;
 		((Clock*) (s + 0x52))->hour = 10;

@@ -9,6 +9,7 @@
 // SIZE 0xe
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
 
@@ -21,13 +22,13 @@ int __cdecl hst_CmdBrand(void)
 
 	memset(m, 0, sizeof(m));
 	m[4] = 0x4e;
-	*(int*) (m + 8) = *(int*) (gm_CityEntity + 4);
-	*(int*) (m + 0xc) = -1;
+	((HE_MESSAGE_HEADER*) m)->f_8.s32 = *(int*) (gm_CityEntity + 4);
+	((HE_MESSAGE_HEADER*) m)->f_c = -1;
 	*(int*) (m + 0x58) = -1;
 	m[0x36] = 1;
 	*(int*) (m + 0x9c) = 1000;
 	*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
-	*(short*) (m + 0x2c) = 7;
+	((HE_MESSAGE_HEADER*) m)->f_2c.s16 = 7;
 	cm_SendCopyEntityData(m);
 	return 1;
 }

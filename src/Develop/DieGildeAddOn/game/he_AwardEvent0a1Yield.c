@@ -1,6 +1,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct {
 	int id;
 	int a;
@@ -43,11 +44,11 @@ void __cdecl he_AwardEvent0a1Yield(char* entity)
 	int i;
 	void* resolvedTarget;
 
-	ownerRec = gm_LookupEntityRecordById(*(int*) (entity + 0xc));
+	ownerRec = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) entity)->owner);
 	if (ownerRec == 0) {
 		return;
 	}
-	gm_ResolveEntityById(&resolvedTarget, 0, 0, *(int*) (entity + 0x10));
+	gm_ResolveEntityById(&resolvedTarget, 0, 0, ((HE_ACTION_RECORD*) entity)->f_10);
 	if (resolvedTarget == 0) {
 		return;
 	}
@@ -75,7 +76,7 @@ void __cdecl he_AwardEvent0a1Yield(char* entity)
 						cm_SendSellObjekt(ownerRec->entity_id.s32, -1, id, 1, gm_ActiveTownIndex, 0);
 						goto next;
 					}
-					*(int*) (entity + 0xac) += (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex);
+					((HE_ACTION_RECORD*) entity)->f_ac.s32 += (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex);
 					goto next;
 				}
 				if (counts.total < 6) {
@@ -84,7 +85,7 @@ void __cdecl he_AwardEvent0a1Yield(char* entity)
 					cm_SendSellObjekt(ownerRec->entity_id.s32, -1, id, 1, gm_ActiveTownIndex, 0);
 					goto next;
 				}
-				*(int*) (entity + 0xac) += (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex);
+				((HE_ACTION_RECORD*) entity)->f_ac.s32 += (int) gm_GetSeasonPrice(id, gm_ActiveTownIndex);
 			}
 next:
 			p++;

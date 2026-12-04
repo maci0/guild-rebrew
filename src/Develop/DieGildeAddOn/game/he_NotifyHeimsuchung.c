@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char io_MessageFormatBuf[];
 extern char g_6ab4b8[];
 
@@ -15,11 +16,11 @@ void __cdecl he_NotifyHeimsuchung(void* subject, void* recipient, void* target)
 	case 0:
 	case 2:
 		io_FormatTextBuffer(io_MessageFormatBuf, 0x409b, gm_RandomMod(3) + 0x409c,
-		    *(unsigned short*) subject, target, *(unsigned short*) subject);
+		    ((ENTITY_SLOT*) subject)->entity_index.u16, target, ((ENTITY_SLOT*) subject)->entity_index.u16);
 		break;
 	case 1:
 		io_FormatTextBuffer(io_MessageFormatBuf, 0x409b, gm_RandomMod(3) + 0x409c,
-		    *(unsigned short*) subject, (void*) *(unsigned short*) subject, (int) target);
+		    ((ENTITY_SLOT*) subject)->entity_index.u16, (void*) ((ENTITY_SLOT*) subject)->entity_index.u16, (int) target);
 		break;
 	}
 	he_PostEntityMessage(*(int*) ((char*) recipient + 4), -1, io_MessageFormatBuf, 1, 0x5fb, g_6ab4b8);

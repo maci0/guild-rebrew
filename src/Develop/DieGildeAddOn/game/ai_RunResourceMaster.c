@@ -7,6 +7,8 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/plant_info.h"
 #pragma pack(push, 1)
 #include "production_goods.h"
 extern char str_PFLANZBAR[10];
@@ -98,7 +100,7 @@ char* __cdecl gm_QueryEntities(int, int, int, ...);
 char* __cdecl gm_NextEntityQueryMatch(void);
 char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 char* __cdecl plt_FindPlantInfo(int);
-void* __cdecl gm_FindCityItemHolder(int);
+OBJECT_INSTANCE* __cdecl gm_FindCityItemHolder(int);
 void __cdecl ai_CollectBuildingGoodsPlan(char*, char*, char*);
 int __cdecl ai_CanProduceGood(char*, int*, int);
 void __cdecl ai_PlanGoodIngredients(char*, int*);
@@ -181,7 +183,7 @@ void __cdecl ai_RunResourceMaster(Master47de* master)
 	ai_BuyStallGoods((char *) meister);
 	if ((meister->f_1c8.u8 & 0x10) == 0
 	    && ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category != 0xb) {
-		q = gm_QueryEntities(*(int*) (prod_slot + 0x14), 1, 4, 0x17);
+		q = gm_QueryEntities(((OBJECT_INSTANCE*) prod_slot)->children, 1, 4, 0x17);
 		if (q != 0) {
 			while (*(int*) (q + 0xe) != 1) {
 				q = gm_NextEntityQueryMatch();
@@ -192,21 +194,22 @@ void __cdecl ai_RunResourceMaster(Master47de* master)
 			}
 			{
 				char m[0xf8];
+	HE_MESSAGE_HEADER* m_record = (HE_MESSAGE_HEADER*) m;
 				memset(m, 0, sizeof(m));
 				h = (BUILDING_RECORD*) meister->home_building.p;
 				m[4] = 9;
-				*(int*) (m + 8) = *(int*) (gm_EntityIdField +
+				m_record->f_8.s32 = *(int*) (gm_EntityIdField +
 				                           h->slot_index.u16 * 0x21c);
-				*(int*) (m + 0xc) = h->entity_id.s32;
-				*(int*) (m + 0x10) = 0;
-				*(int*) (m + 0x14) = 0;
-				*(int*) (m + 0x28) = *(int*) &gm_GameTime;
-				*(int*) (m + 0x2c) = gm_GameTimeHour;
-				*(int*) (m + 0x30) = gm_GameTimeSliceDword;
-				*(short*) (m + 0x34) = gm_GameTimeTailWord;
+				m_record->f_c = h->entity_id.s32;
+				m_record->f_10 = 0;
+				m_record->f_14 = 0;
+				m_record->f_28 = *(int*) &gm_GameTime;
+				m_record->f_2c.s32 = gm_GameTimeHour;
+				m_record->f_30 = gm_GameTimeSliceDword;
+				m_record->f_34.s16 = gm_GameTimeTailWord;
 				m[0x36] = 1;
 				*(int*) (m + 0x58) = h->entity_id.s32;
-				*(int*) (m + 0x5c) = *(int*) (prod_slot + 2);
+				*(int*) (m + 0x5c) = ((OBJECT_INSTANCE*) prod_slot)->entity_id.s32;
 				*(int*) (m + 0x60) = store_slot->entity_id.s32;
 				cm_SendCopyEntityData(m);
 			}
@@ -243,10 +246,10 @@ done_m:
 	goto scan;
 
 found:
-	if ((int) *(unsigned char*) (craft_slot + 0x1c) < ai_ProductionGoodsPlans[i].min_1) {
+	if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[0] < ai_ProductionGoodsPlans[i].min_1) {
 		goto scan;
 	}
-	if ((int) *(unsigned char*) (craft_slot + 0x1d) < ai_ProductionGoodsPlans[i].min_2) {
+	if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[1] < ai_ProductionGoodsPlans[i].min_2) {
 		goto scan;
 	}
 	if (ai_ProductionGoodsPlans[i].unk_40 < (int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036) {
@@ -285,10 +288,10 @@ scan:
 		if (ai_ProductionGoodsPlans[i].flags & 4) {
 			continue;
 		}
-		if ((int) *(unsigned char*) (craft_slot + 0x1c) < ai_ProductionGoodsPlans[i].min_1) {
+		if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[0] < ai_ProductionGoodsPlans[i].min_1) {
 			continue;
 		}
-		if ((int) *(unsigned char*) (craft_slot + 0x1d) < ai_ProductionGoodsPlans[i].min_2) {
+		if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[1] < ai_ProductionGoodsPlans[i].min_2) {
 			continue;
 		}
 		if (ai_ProductionGoodsPlans[i].unk_40 < (int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036) {
@@ -328,10 +331,10 @@ after:
 		if (ai_ProductionGoodsPlans[i].flags & 4) {
 			continue;
 		}
-		if ((int) *(unsigned char*) (craft_slot + 0x1c) < ai_ProductionGoodsPlans[i].min_1) {
+		if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[0] < ai_ProductionGoodsPlans[i].min_1) {
 			continue;
 		}
-		if ((int) *(unsigned char*) (craft_slot + 0x1d) < ai_ProductionGoodsPlans[i].min_2) {
+		if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[1] < ai_ProductionGoodsPlans[i].min_2) {
 			continue;
 		}
 		if (ai_ProductionGoodsPlans[i].unk_40 < (int) ((OBJECT_PROTOTYPE*) lpObjektePROT)[ai_ProductionGoodsPlans[i].goods_id].value_036) {
@@ -475,10 +478,10 @@ after:
 				                             + i * *p2 + j) != ch) {
 					continue;
 				}
-				if (plt_CheckZoneAvailability(n, j, i, *(unsigned char*) (g + 0x42)) == 0) {
+				if (plt_CheckZoneAvailability(n, j, i, ((PLANT_INFO_VIEW*) g)->f_42.u8) == 0) {
 					continue;
 				}
-				cm_SendChainRecordLookup(*(int*) (meister->home_building.p + 1), j, i, *(unsigned short*) g, 0, -1);
+				cm_SendChainRecordLookup(*(int*) (meister->home_building.p + 1), j, i, ((PLANT_INFO_VIEW*) g)->f_0, 0, -1);
 				v++;
 			}
 		}

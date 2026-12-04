@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct EvRec EvRec;
 struct EvRec {
 	unsigned char f00;
@@ -26,7 +27,7 @@ void __cdecl he_FreeAction(void*);
 
 /* ADDRESS: GOLDTL 0x0055a0b0 */
 /* ADDRESS: GOLDDE 0x005403f0 */
-void __cdecl he_RunOfficeAudit(char* action)
+void __cdecl he_RunOfficeAudit(HE_ACTION_RECORD* action)
 {
 	int cnt;
 	int i;
@@ -40,9 +41,9 @@ void __cdecl he_RunOfficeAudit(char* action)
 	unsigned char* r;
 	ENTITY_SLOT* v3;
 
-	idx = *(int*) (action + 0x70);
+	idx = action->f_70;
 	if (idx == 0xc) {
-		if (*(int*) (action + 0xac) == 0) {
+		if (action->f_ac.s32 == 0) {
 			io_FormatTextBuffer(buf, 0x10bc, (unsigned char*) gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4);
 		} else {
 			io_FormatTextBuffer(buf, 0x10be, (unsigned char*) gm_CityDisplayNames + gm_ActiveTownIndex * 0x2f4);
@@ -54,16 +55,16 @@ void __cdecl he_RunOfficeAudit(char* action)
 			}
 			p += 0x21c;
 		} while ((int) p < ((int) g_entity_base + 0x2));
-		*(int*) (action + 0x70) = 0;
+		action->f_70 = 0;
 		gm_AddTime((unsigned char*) action + 0x52, 1, 0, 0);
 		return;
 	} else {
 		if (idx >= 0 && idx < 6) {
-			cnt = amt_FindOfficeSlotsByKind(*(int*) (action + 0xb0 + idx * 4), 6, arr);
+			cnt = amt_FindOfficeSlotsByKind(*(int*) (((char *) action) + 0xb0 + idx * 4), 6, arr);
 			for (i = 0, r = (unsigned char*) arr; i < cnt; i++) {
 					v3 = gm_LookupEntityRecordById(*(int*) (r + 4));
 					if (v3 != 0 && amt_GetRoleTemplate(r[8], tmp)) {
-						if (*(int*) (action + 0xac) == 1
+						if (action->f_ac.s32 == 1
 						    && ((unsigned char) *(tmp + 2) == 9 || ((*(2 + tmp)) & 0xFF) == 6)) {
 							if ((short) gm_RandomMod(3) != 0) {
 								amt_SendOfficeCommand(*r, 0, 0, 4, 0xff);
@@ -85,7 +86,7 @@ void __cdecl he_RunOfficeAudit(char* action)
 							} while ((int) p < ((int) g_entity_base + 0x4));
 							if (n != 0) {
 								if ((v3->entity_state.u8 == 6 || v3->entity_state.u8 == 7)) {
-									if (!(*(int*) (action + 0xac) != 0)) {
+									if (!(action->f_ac.s32 != 0)) {
 										io_FormatTextBuffer(buf, 0x10bd, v3->entity_index.u16);
 										he_PostEntityMessage(v3->entity_id.s32, -1, buf, 1, 0x5fd, str_empty);
 									} else {
@@ -98,7 +99,7 @@ void __cdecl he_RunOfficeAudit(char* action)
 					}
 					r = r + 0x18;
 			}
-			(*(int*) (action + 0x70))++;
+			(action->f_70)++;
 			gm_AddTime((unsigned char*) action + 0x52, 1, 0, 0);
 			return;
 		}

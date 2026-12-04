@@ -3,6 +3,7 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_message_envelope.h"
 extern unsigned char g_entity_base[];
 
 typedef struct {
@@ -165,12 +166,12 @@ int __cdecl ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 		sprintf(buf, "ai_CalcAngriff(): Meister %s greift an '%s' ", attackerName, cand + 5);
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x49;
-		*(int*) (msg + 8) = *(int*) (gm_EntityIdField + *(unsigned short*) (attackerRec->home_building.p + 0x27) * 0x21c);
-		*(int*) (msg + 0xc) = *(int*) (attackerRec->home_building.p + 1);
-		*(int*) (msg + 0x28) = *(int*) &gm_GameTime;
-		*(int*) (msg + 0x2c) = gm_GameTime.b;
-		*(int*) (msg + 0x30) = gm_GameTime.c;
-		*(short*) (msg + 0x34) = gm_GameTime.d;
+		((HE_MESSAGE_ENVELOPE*) msg)->f_8 = *(int*) (gm_EntityIdField + *(unsigned short*) (attackerRec->home_building.p + 0x27) * 0x21c);
+		((HE_MESSAGE_ENVELOPE*) msg)->f_c = *(int*) (attackerRec->home_building.p + 1);
+		((HE_MESSAGE_ENVELOPE*) msg)->f_28 = *(int*) &gm_GameTime;
+		((HE_MESSAGE_ENVELOPE*) msg)->f_2c = gm_GameTime.b;
+		((HE_MESSAGE_ENVELOPE*) msg)->f_30 = gm_GameTime.c;
+		((HE_MESSAGE_ENVELOPE*) msg)->f_34 = gm_GameTime.d;
 		msg[0x36] = 1;
 		*(int*) (msg + 0x58) = *(int*) (cand + 1);
 		*(int*) (msg + 0x5c) = *(int*) (attackerRec->home_building.p + 1);
@@ -198,7 +199,7 @@ int __cdecl ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 				*(int*) (msg + 0x38 + n * 4) = -1;
 			}
 		}
-		if (*(int*) (msg + 0x38) == -1) {
+		if (((HE_MESSAGE_ENVELOPE*) msg)->f_38 == -1) {
 			return 1;
 		}
 		cm_SendCopyEntityData(msg);
@@ -223,12 +224,12 @@ int __cdecl ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 	sprintf(buf, "ai_CalcAngriff(): Meister %s spioniert bei '%s'", attackerName, cand + 5);
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x40;
-	*(int*) (msg + 8) = *(int*) (gm_EntityIdField + *(unsigned short*) (attackerRec->home_building.p + 0x27) * 0x21c);
-	*(int*) (msg + 0xc) = *(int*) (attackerRec->home_building.p + 1);
-	*(int*) (msg + 0x28) = *(int*) &gm_GameTime;
-	*(int*) (msg + 0x2c) = gm_GameTime.b;
-	*(int*) (msg + 0x30) = gm_GameTime.c;
-	*(short*) (msg + 0x34) = gm_GameTime.d;
+	((HE_MESSAGE_ENVELOPE*) msg)->f_8 = *(int*) (gm_EntityIdField + *(unsigned short*) (attackerRec->home_building.p + 0x27) * 0x21c);
+	((HE_MESSAGE_ENVELOPE*) msg)->f_c = *(int*) (attackerRec->home_building.p + 1);
+	((HE_MESSAGE_ENVELOPE*) msg)->f_28 = *(int*) &gm_GameTime;
+	((HE_MESSAGE_ENVELOPE*) msg)->f_2c = gm_GameTime.b;
+	((HE_MESSAGE_ENVELOPE*) msg)->f_30 = gm_GameTime.c;
+	((HE_MESSAGE_ENVELOPE*) msg)->f_34 = gm_GameTime.d;
 	msg[0x36] = 1;
 	*(int*) (msg + 0x58) = *(int*) (cand + 1);
 	*(int*) (msg + 0x5c) = *(int*) (attackerRec->home_building.p + 1);

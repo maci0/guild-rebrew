@@ -3,6 +3,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/Units/d3/d3_object_view_gold.h"
 void __cdecl d3_TransformPoint(char* src, char* pos, float* out);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int);
 BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
@@ -36,7 +37,7 @@ void __cdecl lc_RefreshBuildingVegetation(char* sceneNode)
 			p = gm_FindNextFilteredEntity();
 		}
 	}
-	for (s = *(char**) (sceneNode + 0x1fc); s != 0; s = *(char**) (s + 0x1f0)) {
+	for (s = *(char**) (sceneNode + 0x1fc); s != 0; s = ((D3_OBJECT_VIEW_GOLD*) s)->f_1f0.p) {
 		if (strncmp(s, "bk_", 3) == 0 || strncmp(s, "!bk_", 4) == 0) {
 			d3_TransformPoint(s, s + 0x4c, pa);
 			p = gm_StartFilteredEntitySearch(1, 6);

@@ -17,6 +17,8 @@
 /* Native record strides: the walk frame is 0x58 bytes, the building frame
  * 0xc0. Indexing through these types is what turns the multiplies into the
  * lea chains MSVC emits for array subscripts. */
+#include "Develop/Units/d3/d3_anim.h"
+#include "Develop/Units/d3/d3_object_animation.h"
 typedef struct WalkRec {
 	char b[0x58];
 } WalkRec;
@@ -160,18 +162,18 @@ char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 					goto slotnext;
 				}
 				flags = SB(slot + 0x6d);
-				lo = SI(owner + 0x150);
+				lo = ((D3_ANIM*) owner)->f_150;
 				if (flags & 0x10) {
-					hi = SI(owner + 0x148) - 1;
+					hi = ((D3_ANIM*) owner)->f_148 - 1;
 					if (SB(owner + 0x169) == 0) {
 						SI(slot + 0xc) = 0;
 					}
 				} else {
-					hi = SI(owner + 0x154);
+					hi = ((D3_ANIM*) owner)->f_154;
 				}
-				max = SI(owner + 0x148);
+				max = ((D3_ANIM*) owner)->f_148;
 				SB(slot + 0x6d) = (flags & ~0x20);
-				SI(owner + 0x158) = g_6b8008;
+				((D3_ANIM*) owner)->f_158 = g_6b8008;
 				d3_InvalidateSubTreeFlags(o, 1);
 
 				/* interval to clock fraction */
@@ -220,7 +222,7 @@ char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 						SI(slot + 4) = d3_StepAnimFrame(
 							*(ClampBlk*) (slot + 0x6c),
 							SI(slot), lo, hi, max);
-						frames = SP(owner + 0x15c);
+						frames = ((D3_ANIM*) owner)->f_15c.p;
 						SI(slot + 8) = QI(frames +
 							SI(slot + 4) * 0xc0, 4) + SI(slot + 8);
 						goto geom;
@@ -249,13 +251,13 @@ char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 						}
 					}
 					SI(slot) = hi;
-					frames = SP(owner + 0x15c);
+					frames = ((D3_ANIM*) owner)->f_15c.p;
 					SI(slot + 8) = QI(BF(hi), 4) + SI(slot + 8);
 					goto clamp1;
 				}
 
 				/* forward step */
-				frames = SP(owner + 0x15c);
+				frames = ((D3_ANIM*) owner)->f_15c.p;
 				cur = SI(slot);
 				if (SI(slot + 8) < QI(BF(cur), 4)) {
 					goto geom;
@@ -300,7 +302,7 @@ char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 
 	geom:
 				if (SB(slot + 0x74) & 4) {
-					frames = SP(owner + 0x15c);
+					frames = ((D3_ANIM*) owner)->f_15c.p;
 					cur = SI(slot);
 					r = QI(BF(cur), 4) / 2;
 					if (SI(slot + 8) >= 0 &&
@@ -324,7 +326,7 @@ char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				if (off < 0) {
 					goto adv;
 				}
-				frames = SP(owner + 0x15c);
+				frames = ((D3_ANIM*) owner)->f_15c.p;
 				if (off >= QI(BF(SI(slot)), 4)) {
 					if (!(SB(slot + 0x6d) & 2)) {
 						goto adv;
@@ -361,7 +363,7 @@ char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 							SI(slot + 0x24) = QI(SP(slot + 0x30), 0x50);
 							SI(slot + 0x28) = QI(SP(slot + 0x30), 0x54);
 						}
-						frames = SP(owner + 0x15c);
+						frames = ((D3_ANIM*) owner)->f_15c.p;
 						prev = SI(slot + 4);
 						t = (float) SI(slot + 8) /
 							(float) QI(BF(cur), 4);
@@ -426,28 +428,28 @@ char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 	if (st == 0) {
 		return 1;
 	}
-	if (!(SB(st + 0x34) & 2)) {
+	if (!(((D3_OBJECT_ANIMATION*) st)->f_34 & 2)) {
 		return 1;
 	}
-	cnt = SI(st);
-	sfr = SP(st + 0x40);
-	flags = SB(st + 0x2d);
-	SB(st + 0x2d) = (flags & ~0x20);
+	cnt = ((D3_OBJECT_ANIMATION*) st)->f_0;
+	sfr = ((D3_OBJECT_ANIMATION*) st)->f_40.p;
+	flags = ((D3_OBJECT_ANIMATION*) st)->f_2d;
+	((D3_OBJECT_ANIMATION*) st)->f_2d = (flags & ~0x20);
 	bit = ((flags & ~0x20) >> 1) & 1;
 	if (!(bit)) {
-		cur = SI(st + 4);
-		fs->f14 = (float) SI(st + 0xc) / (float) QI(WR(cur), 0);
+		cur = ((D3_OBJECT_ANIMATION*) st)->f_4;
+		fs->f14 = (float) ((D3_OBJECT_ANIMATION*) st)->f_c / (float) QI(WR(cur), 0);
 		fs->f18 = 1.0f - fs->f14;
 	} else {
-		cur = SI(st + 8);
-		fs->f18 = (float) SI(st + 0xc) / (float) QI(WR(cur), 0);
+		cur = ((D3_OBJECT_ANIMATION*) st)->f_8;
+		fs->f18 = (float) ((D3_OBJECT_ANIMATION*) st)->f_c / (float) QI(WR(cur), 0);
 		fs->f14 = 1.0f - fs->f18;
 	}
 
-	if (SB(st + 0x2d) & 4) {
+	if (((D3_OBJECT_ANIMATION*) st)->f_2d & 4) {
 		if (bit) {
-			prev = SI(st + 4);
-			cur = SI(st + 8);
+			prev = ((D3_OBJECT_ANIMATION*) st)->f_4;
+			cur = ((D3_OBJECT_ANIMATION*) st)->f_8;
 			fs->neg[0] = -SF(WR(cur) + 0x20);
 			fs->neg[1] = -SF(WR(cur) + 0x24);
 			fs->neg[2] = -SF(WR(cur) + 0x28);
@@ -483,8 +485,8 @@ char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 				d3_SetObjectRotation(o, fs->vec);
 			}
 		} else {
-			prev = SI(st + 4);
-			cur = SI(st + 8);
+			prev = ((D3_OBJECT_ANIMATION*) st)->f_4;
+			cur = ((D3_OBJECT_ANIMATION*) st)->f_8;
 			g = fs->f18;
 			fs->vec[0] = d3_EvalHermiteSpline(SF(sfr + cur * 0x58 + 4),
 				SF(sfr + prev * 0x58 + 4),
@@ -522,8 +524,8 @@ char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 			}
 		}
 	} else {
-		prev = SI(st + 4);
-		cur = SI(st + 8);
+		prev = ((D3_OBJECT_ANIMATION*) st)->f_4;
+		cur = ((D3_OBJECT_ANIMATION*) st)->f_8;
 		fs->vec[0] = SF(sfr + prev * 0x58 + 4) * fs->f18 +
 			SF(sfr + cur * 0x58 + 4) * fs->f14;
 		fs->vec[1] = SF(sfr + prev * 0x58 + 8) * fs->f18 +
@@ -551,14 +553,14 @@ char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 	}
 
 	/* drop the frame table of the segment that just ended */
-	flags = SB(st + 0x2d);
+	flags = ((D3_OBJECT_ANIMATION*) st)->f_2d;
 	fs->sb = 0;
 	if ((flags & 4) && (flags & 0x10) && !(flags & 1) &&
-	    !(SB(st + 0x34) & 0x20)) {
-		cur = SI(st);
-		if (SI(st + 4) < cur - 1) {
-			SB(st + 0x34) |= 0x20;
-			sfr = SP(st + 0x40) + cur * 0x58;
+	    !(((D3_OBJECT_ANIMATION*) st)->f_34 & 0x20)) {
+		cur = ((D3_OBJECT_ANIMATION*) st)->f_0;
+		if (((D3_OBJECT_ANIMATION*) st)->f_4 < cur - 1) {
+			((D3_OBJECT_ANIMATION*) st)->f_34 |= 0x20;
+			sfr = ((D3_OBJECT_ANIMATION*) st)->f_40.p + cur * 0x58;
 			SI(sfr - 0x38) = 0;
 			SI(sfr - 0x34) = 0;
 			SI(sfr - 0x30) = 0;
@@ -575,73 +577,73 @@ char __cdecl d3_UpdateSceneObjectAnimCallback(char* o, void* ctx)
 	}
 
 	/* walk clock carry */
-	flags = SB(st + 0x34);
+	flags = ((D3_OBJECT_ANIMATION*) st)->f_34;
 	bit = (flags >> 1) & 1;
 	f = (float) bit * SF(st + 0x38) * (float) delta + SF(st + 0x3c);
 	SF(st + 0x3c) = f;
-	if (SB(st + 0x2d) & 2) {
-		SI(st + 0xc) -= (int) f;
+	if (((D3_OBJECT_ANIMATION*) st)->f_2d & 2) {
+		((D3_OBJECT_ANIMATION*) st)->f_c -= (int) f;
 	} else {
-		SI(st + 0xc) += (int) f;
+		((D3_OBJECT_ANIMATION*) st)->f_c += (int) f;
 	}
 	SF(st + 0x3c) = f - (float) (int) f;
 
-	sfr = SP(st + 0x40);
-	flags = SB(st + 0x2d);
+	sfr = ((D3_OBJECT_ANIMATION*) st)->f_40.p;
+	flags = ((D3_OBJECT_ANIMATION*) st)->f_2d;
 adv2:
 	if (flags & 2) {
-		if (SI(st + 0xc) >= 0) {
+		if (((D3_OBJECT_ANIMATION*) st)->f_c >= 0) {
 			goto chk2;
 		}
-		if (SI(st + 8) > 0) {
+		if (((D3_OBJECT_ANIMATION*) st)->f_8 > 0) {
 			goto back2;
 		}
 		if (flags & 0x10) {
-			SI(st + 4) = 0;
-			SI(st + 0xc) = 0;
+			((D3_OBJECT_ANIMATION*) st)->f_4 = 0;
+			((D3_OBJECT_ANIMATION*) st)->f_c = 0;
 			fs->sb = 1;
 			goto cl2;
 		}
 		if (flags & 1) {
-			SI(st + 0xc) = -SI(st + 0xc);
-			SB(st + 0x34) &= ~0x10;
-			SB(st + 0x2d) = (flags & ~2);
-			SI(st + 4) = 0;
+			((D3_OBJECT_ANIMATION*) st)->f_c = -((D3_OBJECT_ANIMATION*) st)->f_c;
+			((D3_OBJECT_ANIMATION*) st)->f_34 &= ~0x10;
+			((D3_OBJECT_ANIMATION*) st)->f_2d = (flags & ~2);
+			((D3_OBJECT_ANIMATION*) st)->f_4 = 0;
 			goto dec2c;
 		}
 		prev = cnt - 1;
-		SI(st + 4) = prev;
-		SI(st + 0xc) = SI(st + 0xc) + QI(WR(prev), 0);
-		SB(st + 0x34) &= ~0x10;
+		((D3_OBJECT_ANIMATION*) st)->f_4 = prev;
+		((D3_OBJECT_ANIMATION*) st)->f_c = ((D3_OBJECT_ANIMATION*) st)->f_c + QI(WR(prev), 0);
+		((D3_OBJECT_ANIMATION*) st)->f_34 &= ~0x10;
 		goto dec2c;
 	back2:
-		prev = SI(st + 4) - 1;
+		prev = ((D3_OBJECT_ANIMATION*) st)->f_4 - 1;
 		if (prev == 0 && (flags & 0x10)) {
 			fs->sb = 1;
-			SI(st + 4) = 0;
-			SI(st + 0xc) = 0;
+			((D3_OBJECT_ANIMATION*) st)->f_4 = 0;
+			((D3_OBJECT_ANIMATION*) st)->f_c = 0;
 			goto cl2;
 		}
-		SB(st + 0x34) &= ~0x10;
-		SI(st + 0xc) = SI(st + 0xc) + QI(sfr + SI(st + 8) * 0x58, 0);
-		SI(st + 4) = prev;
+		((D3_OBJECT_ANIMATION*) st)->f_34 &= ~0x10;
+		((D3_OBJECT_ANIMATION*) st)->f_c = ((D3_OBJECT_ANIMATION*) st)->f_c + QI(sfr + ((D3_OBJECT_ANIMATION*) st)->f_8 * 0x58, 0);
+		((D3_OBJECT_ANIMATION*) st)->f_4 = prev;
 		goto cl2;
 	dec2c:
-		if ((unsigned char) SB(st + 0x2c) > 0) {
-			SB(st + 0x2c) = (SB(st + 0x2c) - 1);
-			if (SB(st + 0x2c) == 1) {
-				SB(st + 0x2d) |= 0x10;
+		if ((unsigned char) ((D3_OBJECT_ANIMATION*) st)->f_2c > 0) {
+			((D3_OBJECT_ANIMATION*) st)->f_2c = (((D3_OBJECT_ANIMATION*) st)->f_2c - 1);
+			if (((D3_OBJECT_ANIMATION*) st)->f_2c == 1) {
+				((D3_OBJECT_ANIMATION*) st)->f_2d |= 0x10;
 			}
 		}
 	cl2:
-		SI(st + 8) = d3_StepAnimFrame(*(ClampBlk*) (st + 0x2c),
-			SI(st + 4), 0, cnt - 1, cnt);
+		((D3_OBJECT_ANIMATION*) st)->f_8 = d3_StepAnimFrame(*(ClampBlk*) (st + 0x2c),
+			((D3_OBJECT_ANIMATION*) st)->f_4, 0, cnt - 1, cnt);
 		goto place2;
 	}
 
 	/* forward step */
-	cur = SI(st + 4);
-	off = SI(st + 0xc);
+	cur = ((D3_OBJECT_ANIMATION*) st)->f_4;
+	off = ((D3_OBJECT_ANIMATION*) st)->f_c;
 	if (off < QI(WR(cur), 0)) {
 		goto chk2;
 	}
@@ -652,10 +654,10 @@ adv2:
 	if (!(flags & 1)) {
 		goto fwd2;
 	}
-	SB(st + 0x2d) = (flags | 2);
-	SI(st + 4) = SI(st + 8);
-	SI(st + 0xc) = QI(WR(cur), 0) -
-		((SB(st + 0x34) >> 1) & 1) - 1;
+	((D3_OBJECT_ANIMATION*) st)->f_2d = (flags | 2);
+	((D3_OBJECT_ANIMATION*) st)->f_4 = ((D3_OBJECT_ANIMATION*) st)->f_8;
+	((D3_OBJECT_ANIMATION*) st)->f_c = QI(WR(cur), 0) -
+		((((D3_OBJECT_ANIMATION*) st)->f_34 >> 1) & 1) - 1;
 	goto cl2b;
 fwd2:
 	if (cur < cnt - 1) {
@@ -668,54 +670,54 @@ fwd2:
 			}
 		}
 	prune:
-		if ((SB(st + 0x34) & 0x10) && !(flags & 0x11) && (flags & 4)) {
-			d3_ComputeSplineTangents(sfr + (SI(st) - 1) * 0x58, sfr, sfr + 0x58);
-			SB(st + 0x34) &= ~0x10;
+		if ((((D3_OBJECT_ANIMATION*) st)->f_34 & 0x10) && !(flags & 0x11) && (flags & 4)) {
+			d3_ComputeSplineTangents(sfr + (((D3_OBJECT_ANIMATION*) st)->f_0 - 1) * 0x58, sfr, sfr + 0x58);
+			((D3_OBJECT_ANIMATION*) st)->f_34 &= ~0x10;
 		}
-		SI(st + 0xc) = SI(st + 0xc) - QI(sfr + SI(st + 4) * 0x58, 0);
-		SI(st + 4) = SI(st + 4) + 1;
+		((D3_OBJECT_ANIMATION*) st)->f_c = ((D3_OBJECT_ANIMATION*) st)->f_c - QI(sfr + ((D3_OBJECT_ANIMATION*) st)->f_4 * 0x58, 0);
+		((D3_OBJECT_ANIMATION*) st)->f_4 = ((D3_OBJECT_ANIMATION*) st)->f_4 + 1;
 		goto cl2b;
 	}
 
 reset:
 	if (flags & 0x10) {
 		if (flags & 1) {
-			SB(st + 0x2d) = (flags | 2);
-			SI(st + 4) = SI(st + 8);
-			SI(st + 0xc) = QI(WR(cur), 0) -
-				((SB(st + 0x34) >> 1) & 1) - 1;
+			((D3_OBJECT_ANIMATION*) st)->f_2d = (flags | 2);
+			((D3_OBJECT_ANIMATION*) st)->f_4 = ((D3_OBJECT_ANIMATION*) st)->f_8;
+			((D3_OBJECT_ANIMATION*) st)->f_c = QI(WR(cur), 0) -
+				((((D3_OBJECT_ANIMATION*) st)->f_34 >> 1) & 1) - 1;
 			goto cl2b;
 		}
-		SI(st) = SI(st) - 1;
+		((D3_OBJECT_ANIMATION*) st)->f_0 = ((D3_OBJECT_ANIMATION*) st)->f_0 - 1;
 		fs->sb = 1;
-		SI(st + 4) = SI(st);
-		SI(st + 0xc) = QI(sfr + SI(st + 4) * 0x58, 0) - 1;
+		((D3_OBJECT_ANIMATION*) st)->f_4 = ((D3_OBJECT_ANIMATION*) st)->f_0;
+		((D3_OBJECT_ANIMATION*) st)->f_c = QI(sfr + ((D3_OBJECT_ANIMATION*) st)->f_4 * 0x58, 0) - 1;
 		goto cl2b;
 	}
 	if (flags & 1) {
-		SB(st + 0x2d) = (flags | 2);
-		SI(st + 4) = SI(st + 8);
-		SI(st + 0xc) = QI(WR(cur), 0) -
-			((SB(st + 0x34) >> 1) & 1) - 1;
+		((D3_OBJECT_ANIMATION*) st)->f_2d = (flags | 2);
+		((D3_OBJECT_ANIMATION*) st)->f_4 = ((D3_OBJECT_ANIMATION*) st)->f_8;
+		((D3_OBJECT_ANIMATION*) st)->f_c = QI(WR(cur), 0) -
+			((((D3_OBJECT_ANIMATION*) st)->f_34 >> 1) & 1) - 1;
 		goto cl2b;
 	}
-	SI(st + 0xc) = off - QI(WR(cur), 0);
-	SI(st + 4) = 0;
-	if ((unsigned char) SB(st + 0x2c) > 0) {
-		SB(st + 0x2c) = (SB(st + 0x2c) - 1);
-		if (SB(st + 0x2c) == 1) {
-			SB(st + 0x2d) |= 0x10;
+	((D3_OBJECT_ANIMATION*) st)->f_c = off - QI(WR(cur), 0);
+	((D3_OBJECT_ANIMATION*) st)->f_4 = 0;
+	if ((unsigned char) ((D3_OBJECT_ANIMATION*) st)->f_2c > 0) {
+		((D3_OBJECT_ANIMATION*) st)->f_2c = (((D3_OBJECT_ANIMATION*) st)->f_2c - 1);
+		if (((D3_OBJECT_ANIMATION*) st)->f_2c == 1) {
+			((D3_OBJECT_ANIMATION*) st)->f_2d |= 0x10;
 		}
 	}
 
 cl2b:
-	SI(st + 8) = d3_StepAnimFrame(*(ClampBlk*) (st + 0x2c),
-		SI(st + 4), 0, cnt - 1, cnt);
+	((D3_OBJECT_ANIMATION*) st)->f_8 = d3_StepAnimFrame(*(ClampBlk*) (st + 0x2c),
+		((D3_OBJECT_ANIMATION*) st)->f_4, 0, cnt - 1, cnt);
 	goto place2;
 
 place2:
 	if (fs->sb) {
-		frames = sfr + SI(st + 8) * 0x58;
+		frames = sfr + ((D3_OBJECT_ANIMATION*) st)->f_8 * 0x58;
 		fs->vec[0] = SF(frames + 4) + SF(st + 0x14);
 		fs->vec[1] = SF(frames + 8) + SF(st + 0x18);
 		fs->vec[2] = SF(frames + 0xc) + SF(st + 0x1c);
@@ -724,9 +726,9 @@ place2:
 		fs->vec[1] = SF(frames + 0x18) + SF(st + 0x24);
 		fs->vec[2] = SF(frames + 0x1c) + SF(st + 0x28);
 		d3_SetObjectRotation(o, fs->vec);
-		if (SB(st + 0x2d) & 8) {
-			SB(st + 0x34) &= ~2;
-			SB(st + 0x2d) |= 0x20;
+		if (((D3_OBJECT_ANIMATION*) st)->f_2d & 8) {
+			((D3_OBJECT_ANIMATION*) st)->f_34 &= ~2;
+			((D3_OBJECT_ANIMATION*) st)->f_2d |= 0x20;
 			return 1;
 		}
 		d3_FreeObjectAnimation(o);
@@ -734,21 +736,21 @@ place2:
 	}
 
 chk2:
-	if (SI(st + 0xc) < 0) {
-		flags = SB(st + 0x2d);
+	if (((D3_OBJECT_ANIMATION*) st)->f_c < 0) {
+		flags = ((D3_OBJECT_ANIMATION*) st)->f_2d;
 		goto adv2;
 	}
-	if (SI(st + 0xc) >= QI(sfr + SI(st + 4) * 0x58, 0)) {
-		if (!(SB(st + 0x2d) & 2)) {
-			flags = SB(st + 0x2d);
+	if (((D3_OBJECT_ANIMATION*) st)->f_c >= QI(sfr + ((D3_OBJECT_ANIMATION*) st)->f_4 * 0x58, 0)) {
+		if (!(((D3_OBJECT_ANIMATION*) st)->f_2d & 2)) {
+			flags = ((D3_OBJECT_ANIMATION*) st)->f_2d;
 			goto adv2;
 		}
 	}
-	if (SI(st + 0xc) >= QI(sfr + SI(st + 8) * 0x58, 0)) {
+	if (((D3_OBJECT_ANIMATION*) st)->f_c >= QI(sfr + ((D3_OBJECT_ANIMATION*) st)->f_8 * 0x58, 0)) {
 		return 1;
 	}
-	if (SB(st + 0x2d) & 2) {
-		flags = SB(st + 0x2d);
+	if (((D3_OBJECT_ANIMATION*) st)->f_2d & 2) {
+		flags = ((D3_OBJECT_ANIMATION*) st)->f_2d;
 		goto adv2;
 	}
 	return 1;

@@ -4,6 +4,7 @@
 #include <string.h>
 
 // SIZE 0x50
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	int a;
 	int size;
@@ -28,7 +29,7 @@ extern __int64 gm_TargetPersonTypeMask;
 extern char s_6accdc[];
 
 int __cdecl amt_GetRoleTemplate(int, Info*);
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/game/aemter.h"
 void __cdecl cm_SendLogAction(char*);
 int __cdecl cm_RequestChangeBits(int, int, int, int, int);
@@ -82,7 +83,7 @@ int __cdecl d2_ShowAbsetzenDialog(unsigned char* e, int* o)
 		cm_SendLogAction(s_6accdc);
 		amt_AssignEntityOfficeDefault(q, t);
 		cm_RequestChangeBits(*(int*) (t + 4), 0x1c8, 4, 0x200000, 0);
-		cm_RequestCopyEntityData(*(int*) (e + 4), *(int*) (q + 4), -0x28, 1);
+		cm_RequestCopyEntityData(*(int*) (e + 4), ((ENTITY_SLOT*) q)->entity_id.s32, -0x28, 1);
 		cm_SendTraceEnd(s_6accdc);
 		return 0x10;
 	}

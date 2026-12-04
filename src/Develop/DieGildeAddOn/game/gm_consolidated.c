@@ -1,5 +1,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/he_message_35.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -45,14 +47,14 @@ int __cdecl aip_ExecPamphlet(char* actor, int a2, char* x)
 	gm_StartFilteredEntitySearch(1, 5, 0xa);
 	msg[4] = 0x35;
 	msg[0x36] = 2;
-	*(int*) (msg + 8) = *(int*) (actor + 4);
-	*(int*) (msg + 0xc) = *(int*) (actor + 4);
-	*(int*) (msg + 0x58) = (*(int*)&gm_GameTime);
-	*(int*) (msg + 0x5c) = (*(int*)&gm_GameTimeHour);
-	*(int*) (msg + 0x60) = gm_GameTimeSliceDword;
-	*(short*) (msg + 0x64) = gm_GameTimeTailWord;
+	((HE_MESSAGE_35*) msg)->f_8 = *(int*) (actor + 4);
+	((HE_MESSAGE_35*) msg)->f_c = *(int*) (actor + 4);
+	((HE_MESSAGE_35*) msg)->f_58 = (*(int*)&gm_GameTime);
+	((HE_MESSAGE_35*) msg)->f_5c = (*(int*)&gm_GameTimeHour);
+	((HE_MESSAGE_35*) msg)->f_60 = gm_GameTimeSliceDword;
+	((HE_MESSAGE_35*) msg)->f_64 = gm_GameTimeTailWord;
 	msg[0x6d] = gm_RandomMod(0x1d);
-	*(int*) (msg + 0x68) = target->entity_id.s32;
+	((HE_MESSAGE_35*) msg)->f_68 = target->entity_id.s32;
 	cm_SendLogAction(s_67fb2c);
 	cm_SendCopyEntityData(msg);
 	cm_SendTraceEnd(s_67fb2c);
@@ -78,8 +80,8 @@ int __cdecl aip_ExecDrohen(char* actor, int a2, char* x)
 	f = gm_CalcSkillDuelScore(actor, (char *) target, 4);
 	if (gm_RandomFloat01() + f >= 1.0f) {
 		msg[4] = 0x2e;
-		*(int*) (msg + 8) = target->entity_id.s32;
-		*(int*) (msg + 0xc) = -1;
+		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = target->entity_id.s32;
+		((HE_MESSAGE_HEADER*) msg)->f_c = -1;
 		msg[0x36] = 2;
 		*(int*) (msg + 0x5c) = *(int*) (actor + 4);
 		*(int*) (msg + 0x58) = target->entity_id.s32;
@@ -95,18 +97,19 @@ int __cdecl aip_ExecDrohen(char* actor, int a2, char* x)
 int __cdecl aip_ExecAnschwaerzen(char* actor, int a2, char* x)
 {
 	char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 
-	*(int*) (msg + 8) = *(int*) (x + 8);
+	msg_record->f_8.s32 = *(int*) (x + 8);
 	*(int*) (msg + 0x5c) = *(int*) (actor + 4);
 	*(int*) (msg + 0x58) = *(int*) (x + 4);
 	*(int*) (msg + 0x60) = *(int*) (x + 8);
-	*(int*) (msg + 0x28) = (*(int*)&gm_GameTime);
+	msg_record->f_28 = (*(int*)&gm_GameTime);
 	msg[4] = 0x2f;
-	*(int*) (msg + 0xc) = -1;
+	msg_record->f_c = -1;
 	msg[0x36] = 1;
-	*(int*) (msg + 0x2c) = (*(int*)&gm_GameTimeHour);
-	*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
-	*(short*) (msg + 0x34) = gm_GameTimeTailWord;
+	msg_record->f_2c.s32 = (*(int*)&gm_GameTimeHour);
+	msg_record->f_30 = gm_GameTimeSliceDword;
+	msg_record->f_34.s16 = gm_GameTimeTailWord;
 	cm_SendLogAction(s_67fb50);
 	cm_SendCopyEntityData(msg);
 	cm_RequestModifyHealth(*(int*) (actor + 4), -3);

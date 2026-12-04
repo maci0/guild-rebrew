@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_EntitySlotTable[];
 extern int g_14b5280;
 extern int cm_PacketDeltaBase;
@@ -27,7 +28,7 @@ void __cdecl cm_SendCopyEntityData(int);
  * clears the entity's event flag and frees its track. */
 /* ADDRESS: GOLDTL 0x00569760 */
 /* ADDRESS: GOLDDE 0x0054f7a0 */
-void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
+void __cdecl he_RunEntfuehrungHostage(HE_ACTION_RECORD* eventTrack)
 {
 	float f;
 	ENTITY_SLOT* p;
@@ -42,18 +43,18 @@ void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
 		char text[0x200];
 	} b;
 
-	if (*(int*) (eventTrack + 0x70) < -2) {
+	if (eventTrack->f_70 < -2) {
 		return;
 	}
-	if (*(int*) (eventTrack + 0x70) >= 0) {
-		if (*(int*) (eventTrack + 0x70) != 0) {
+	if (eventTrack->f_70 >= 0) {
+		if (eventTrack->f_70 != 0) {
 			return;
 		}
 
-		e = gm_LookupEntityRecordById(*(int*) (eventTrack + 0xac));
-		rec = gm_StartFilteredEntitySearch(1, 1, *(int*) (eventTrack + 0xb0));
+		e = gm_LookupEntityRecordById(eventTrack->f_ac.s32);
+		rec = gm_StartFilteredEntitySearch(1, 1, eventTrack->f_b0);
 		if (rec == 0 || e == 0) {
-			*(int*) (eventTrack + 0x70) = -1;
+			eventTrack->f_70 = -1;
 			return;
 		}
 		p = (ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[rec->slot_index.u16];
@@ -63,7 +64,7 @@ void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
 		if (e->f_1b1.u8 <= 0) {
 			int idx;
 			idx = -1;
-			if ((*(unsigned char*) (eventTrack + 0x78) & 2) != 0) {
+			if ((eventTrack->flags.u8 & 2) != 0) {
 				io_FormatTextBuffer(b.text, (char*) 0x19da);
 				he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, b.text, 0, 0x5fb, 0);
 				if (e->f_184.s32 != 0) {
@@ -78,16 +79,16 @@ void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
 				             (char*) &idx);
 				cm_RequestChangeAttribute();
 			}
-			he_FreeAction(eventTrack);
+			he_FreeAction((char *) eventTrack);
 			return;
 		}
 
 		pl = gm_FindBuildingOwner((int) rec);
-		if ((*(unsigned char*) (eventTrack + 0x78) & 2) == 0) {
+		if ((eventTrack->flags.u8 & 2) == 0) {
 			return;
 		}
 		he_RegisterApEvent(p->entity_index.u16, (char*) g_14b5280, -2, 0);
-		io_FormatTextBuffer(b.text, (char*) 0x19c2, eventTrack + 0xb4);
+		io_FormatTextBuffer(b.text, (char*) 0x19c2, ((char *) eventTrack) + 0xb4);
 		he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, b.text, 0, 0x5f0, 0);
 		if (pl == 0) {
 			return;
@@ -114,13 +115,13 @@ void __cdecl he_RunEntfuehrungHostage(char* eventTrack)
 		*(int*) (b.msg + 0x58) = eid;
 		*(int*) (b.msg + 0x60) = award;
 		*(int*) (b.msg + 0x5c) = ((ENTITY_RECORD*) gm_EntitySlotTable)[
-		                                  *(unsigned short*) (eventTrack + 8)].entity_id;
+		                                  eventTrack->house].entity_id;
 		cm_SendCopyEntityData((int) b.msg);
 	} else {
-		e = gm_LookupEntityRecordById(*(int*) (eventTrack + 0xac));
+		e = gm_LookupEntityRecordById(eventTrack->f_ac.s32);
 		if (e != 0) {
 			e->f_1b1.c = 0;
 		}
-		he_FreeAction(eventTrack);
+		he_FreeAction((char *) eventTrack);
 	}
 }

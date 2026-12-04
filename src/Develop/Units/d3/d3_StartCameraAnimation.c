@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object_animation.h"
 typedef struct {
 	unsigned char unbekannt_000;
 	unsigned char bits_1;
@@ -22,14 +23,14 @@ extern char* d3_ActiveCamera;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d3_ActiveCameraAnimation;
 
-int* __cdecl d3_CreateObjectAnimation(char* a0, flags_00412900 a1, int a2, frame_00412900* a3);
+D3_OBJECT_ANIMATION* __cdecl d3_CreateObjectAnimation(char* a0, flags_00412900 a1, int a2, frame_00412900* a3);
 
 /* ADDRESS: GOLDTL 0x00412900 */
 int* __cdecl d3_StartCameraAnimation(char* obj, float* pos, int id)
 {
 	flags_00412900 flags;
 	frame_00412900 frames[5];
-	unsigned char* r;
+	D3_OBJECT_ANIMATION* r;
 	float x0;
 
 	x0 = *(float*) 0x67750c;
@@ -67,9 +68,9 @@ int* __cdecl d3_StartCameraAnimation(char* obj, float* pos, int id)
 	frames[4].drehung[0] = pos[0] - *(float*) (d3_ActiveCamera + 0x84);
 	frames[4].drehung[1] = pos[1] - *(float*) (d3_ActiveCamera + 0x88);
 	frames[4].drehung[2] = pos[2] - *(float*) (d3_ActiveCamera + 0x8c);
-	r = (unsigned char*) d3_CreateObjectAnimation(d3_ActiveCamera, flags, 5, frames);
+	r = d3_CreateObjectAnimation(d3_ActiveCamera, flags, 5, frames);
 	d3_CameraAnimating = 1;
 	d3_ActiveCameraAnimation = (int) r;
-	r[0x2d] |= 8;
+	r->f_2d |= 8;
 	return (int*) r;
 }

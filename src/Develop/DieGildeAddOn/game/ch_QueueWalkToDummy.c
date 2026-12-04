@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/ch_action_record.h"
 #if defined(REBREW_GOLD)
 #define d3sm_3D2SuperMap d3_SampleHeightmap
 #define d3_GetContextIndex d3_GetSceneContextIndex
@@ -34,10 +35,10 @@ char* __cdecl ch_QueueWalkToDummy(char* owner, char* e)
 	if (d3sm_3D2SuperMap(g, v, &a, &b, &c)) {
 		result = ch_CreateAction(owner, 0x2d, a, b, d3_GetContextIndex(*(char**) (e + CH_WALK_DUMMY_SCENE)));
 		if (result != 0) {
-			*(int*) (result + 0x160) |= 0x10;
-			*(float*) (result + 0x144) = v[0];
-			*(float*) (result + 0x148) = v[1];
-			*(float*) (result + 0x14c) = v[2];
+			((CH_ACTION_RECORD*) result)->f_160 |= 0x10;
+			((CH_ACTION_RECORD*) result)->f_144 = v[0];
+			((CH_ACTION_RECORD*) result)->f_148 = v[1];
+			((CH_ACTION_RECORD*) result)->f_14c = v[2];
 		}
 	}
 	return result;

@@ -11,6 +11,7 @@
 // SIZE 0xe
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct
 {
 	int x0;
@@ -60,7 +61,7 @@ int __cdecl d2_SendFriedhofUpgradeWorkerCmd(char* building, unsigned short* work
 		} else {
 			pkt.x60 = -1;
 		}
-		pkt.x58 = *(int*) (worker + 2);
+		pkt.x58 = ((ENTITY_SLOT*) worker)->entity_id.s32;
 		pkt.x5c = level;
 		cm_SendCopyEntityData(&pkt);
 		return 1;

@@ -2,6 +2,8 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/g_7f4ca2.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char str_fmt_s[];
 
 extern unsigned short gm_LocalPlayerSlot;
@@ -36,26 +38,26 @@ void __cdecl gm_AddTime(void*, int, int, int);
 char* __cdecl cut_FindCutsceneById(int);
 int __cdecl cut_RemoveParticipant(int, int);
 void __cdecl cm_RequestRemoveCutsceneParticipant(int, int);
-int __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl d2_EnterBuildingObjekt(char*, int, char*);
 void __cdecl io_ClearInputState(void);
 void __cdecl d2_CloseActionPopup(char*);
 
 /* ADDRESS: GOLDTL 0x0055f590 */
 /* ADDRESS: GOLDDE 0x005457a0 */
-void __cdecl he_StartEventMessagebox(char* e)
+void __cdecl he_StartEventMessagebox(HE_ACTION_RECORD* e)
 {
-    *(int*) (e + 0x70) = 0;
-    *(int*) (e + 0xec) = 0;
-    if (gm_SlotTableKindView[*(unsigned short*) (e + 8)].kind == 6)
+    e->f_70 = 0;
+    e->f_ec = 0;
+    if (gm_SlotTableKindView[e->house].kind == 6)
         return;
-    he_FreeAction(e);
+    he_FreeAction((char *) e);
 }
 
 /* One stage of the event message-box tick; state lives at +0x70. */
 /* ADDRESS: GOLDTL 0x0055f5c0 */
 /* ADDRESS: GOLDDE 0x005457d0 */
-void __cdecl he_RunEventMessagebox(char* e)
+void __cdecl he_RunEventMessagebox(HE_ACTION_RECORD* e)
 {
     char text[0x80];
     char* win;
@@ -63,132 +65,132 @@ void __cdecl he_RunEventMessagebox(char* e)
     char* str;
     int state;
 
-    if (gm_LocalPlayerSlot != *(unsigned short*) (e + 8))
+    if (gm_LocalPlayerSlot != e->house)
         return;
     if (!gm_InWorldHud)
         return;
 
-    switch (*(int*) (e + 0x70)) {
+    switch (e->f_70) {
     case 0:
-        if (*(unsigned char*) (e + 0xf0) & 2) {
+        if (e->f_f0.u8 & 2) {
             win = 0;
-            if (*(unsigned char*) (e + 0xf0) & 1)
-                d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox_QJ_BIG", *(int*) (e + 0xac));
+            if (e->f_f0.u8 & 1)
+                d2_CreateActionPopupSlot((char *) e, 0, 0, "misc\\EventMessagebox_QJ_BIG", e->f_ac.s32);
             else
-                d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox_QJ", *(int*) (e + 0xac));
-            if (*(int*) (e + 0x74) == 0) {
-                he_FreeAction(e);
+                d2_CreateActionPopupSlot((char *) e, 0, 0, "misc\\EventMessagebox_QJ", e->f_ac.s32);
+            if (*(int*) (((char *) e) + 0x74) == 0) {
+                he_FreeAction((char *) e);
                 return;
             }
             if (d2_VisitedBuilding != 0)
                 win = d2_VisitedBuilding;
             else if (d2_InteriorBuilding != 0)
                 win = d2_InteriorBuilding;
-            d2_SetForm(*(int*) (*(int*) (e + 0x74) + 8), 1);
-            if (win != 0 && *(int*) (win + 1) == *(int*) (e + 0xb0) && *(unsigned char*) (e + 0xbc) == 0
-                && ((sv_SelectedBuilding != 0 && *(int*) (sv_SelectedBuilding + 2) == *(int*) (e + 0xb4)) || *(int*) (e + 0xb4) == -1)) {
+            d2_SetForm(*(int*) (*(int*) (((char *) e) + 0x74) + 8), 1);
+            if (win != 0 && *(int*) (win + 1) == e->f_b0 && *(unsigned char*) (((char *) e) + 0xbc) == 0
+                && ((sv_SelectedBuilding != 0 && *(int*) (sv_SelectedBuilding + 2) == e->f_b4.s32) || e->f_b4.s32 == -1)) {
                 io_AppendText(0x1ba2);
             } else {
                 io_AppendText(0x1ba1);
             }
-        } else if (*(unsigned char*) (e + 0xf0) & 1) {
-            d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox_BIG", *(int*) (e + 0xac));
-            if (*(int*) (e + 0x74) == 0)
+        } else if (e->f_f0.u8 & 1) {
+            d2_CreateActionPopupSlot((char *) e, 0, 0, "misc\\EventMessagebox_BIG", e->f_ac.s32);
+            if (*(int*) (((char *) e) + 0x74) == 0)
                 goto done;
-            d2_SetForm(*(int*) (*(int*) (e + 0x74) + 8), 1);
+            d2_SetForm(*(int*) (*(int*) (((char *) e) + 0x74) + 8), 1);
             io_AppendText(0x1ba3);
-        } else if (*(unsigned char*) (e + 0xf0) & 0x20) {
-            d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMsgbox_History", *(int*) (e + 0xac));
-            if (*(int*) (e + 0x74) == 0)
+        } else if (e->f_f0.u8 & 0x20) {
+            d2_CreateActionPopupSlot((char *) e, 0, 0, "misc\\EventMsgbox_History", e->f_ac.s32);
+            if (*(int*) (((char *) e) + 0x74) == 0)
                 goto done;
-            d2_SetForm(*(int*) (*(int*) (e + 0x74) + 8), 1);
+            d2_SetForm(*(int*) (*(int*) (((char *) e) + 0x74) + 8), 1);
             io_AppendText(0x1ba3);
-        } else if (*(unsigned char*) (e + 0xf0) & 4) {
-            d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox_Cutscenes", *(int*) (e + 0xac));
-        } else if (*(unsigned char*) (e + 0xf0) & 0x40) {
-            d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox_Help", *(int*) (e + 0xac));
+        } else if (e->f_f0.u8 & 4) {
+            d2_CreateActionPopupSlot((char *) e, 0, 0, "misc\\EventMessagebox_Cutscenes", e->f_ac.s32);
+        } else if (e->f_f0.u8 & 0x40) {
+            d2_CreateActionPopupSlot((char *) e, 0, 0, "misc\\EventMessagebox_Help", e->f_ac.s32);
         } else {
-            d2_CreateActionPopupSlot(e, 0, 0, "misc\\EventMessagebox", *(int*) (e + 0xac));
-            if (*(int*) (e + 0x74) == 0)
+            d2_CreateActionPopupSlot((char *) e, 0, 0, "misc\\EventMessagebox", e->f_ac.s32);
+            if (*(int*) (((char *) e) + 0x74) == 0)
                 goto done;
-            d2_SetForm(*(int*) (*(int*) (e + 0x74) + 8), 1);
+            d2_SetForm(*(int*) (*(int*) (((char *) e) + 0x74) + 8), 1);
             io_AppendText(0x7d);
         }
 done:
-        if (*(int*) (e + 0x74) == 0) {
-            he_FreeAction(e);
+        if (*(int*) (((char *) e) + 0x74) == 0) {
+            he_FreeAction((char *) e);
             return;
         }
-        d2_CenterDialogWindows(*(int*) (*(int*) (e + 0x74) + 8));
-        d2_SetForm(*(int*) (*(int*) (e + 0x74) + 8), 0);
-        io_AppendText((int) str_fmt_s, *(int*) (e + 0x7c));
+        d2_CenterDialogWindows(*(int*) (*(int*) (((char *) e) + 0x74) + 8));
+        d2_SetForm(*(int*) (*(int*) (((char *) e) + 0x74) + 8), 0);
+        io_AppendText((int) str_fmt_s, *(int*) (((char *) e) + 0x7c));
         if (gm_InWorldHud != 2)
             sb_PlayVoice((int) g_7747b8, "NeueMessage_s_01", 1, 0x3f, 0x7f, 0, 0);
-        if (*(unsigned char*) (e + 0xf0) & 8)
-            d2_HighlightSelectedControl(*(int*) (e + 0x74));
-        if (*(unsigned char*) (e + 0xf0) & 0x10) {
-            str = *(char**) (e + 0x7c);
+        if (e->f_f0.u8 & 8)
+            d2_HighlightSelectedControl(*(int*) (((char *) e) + 0x74));
+        if (e->f_f0.u8 & 0x10) {
+            str = *(char**) (((char *) e) + 0x7c);
             str = str + strlen(str) + 1;
             memcpy(text, str, strlen(str) + 1);
-            *(int*) (e + 0xec) = d3snd_QueueSound(-7, 0, text, 0, 0x7d0);
+            e->f_ec = d3snd_QueueSound(-7, 0, text, 0, 0x7d0);
         }
-        *(pos14_7f4c00*) (e + 0x44) = gm_GameTime;
-        *(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
+        *(pos14_7f4c00*) (((char *) e) + 0x44) = gm_GameTime;
+        *(pos14_7f4c00*) (((char *) e) + 0x52) = gm_GameTime;
 
 
 
 
 
 
-        if (*(unsigned char*) (e + 0xf0) & 4) {
-            gm_AddTime(e + 0x52, 0x18, 0, 0);
+        if (e->f_f0.u8 & 4) {
+            gm_AddTime(((char *) e) + 0x52, 0x18, 0, 0);
         } else {
-            gm_AddTime(e + 0x52, 8, 0, 0);
-            if (*(unsigned short*) (e + 0x56) < 6)
-                gm_AddTime(e + 0x52, 8, 0, 0);
+            gm_AddTime(((char *) e) + 0x52, 8, 0, 0);
+            if (e->f_56.u16 < 6)
+                gm_AddTime(((char *) e) + 0x52, 8, 0, 0);
         }
-        *(int*) (e + 0x70) = *(int*) (e + 0x70) + 1;
+        e->f_70 = e->f_70 + 1;
         return;
     case 1:
         state = -1;
-        if (*(unsigned char*) (e + 0xf0) & 4) {
-            rec = cut_FindCutsceneById(*(int*) (e + 0xb8));
+        if (e->f_f0.u8 & 4) {
+            rec = cut_FindCutsceneById(e->f_b8);
             if (rec == 0) {
-                *(int*) (e + 0x70) = state;
+                e->f_70 = state;
                 goto tail;
             }
             if (gm_CompareGameTime(&gm_GameTime, rec + 0x18) <= 0)
                 goto tail;
             if (*(unsigned char*) (rec + 0x26) & 0x80) {
-                if (!((*(unsigned char*) (e + 0xf0) & 2)
-                      && *(int*) (e + 0xb0) != -1
+                if (!((e->f_f0.u8 & 2)
+                      && e->f_b0 != -1
                       && (*(unsigned char*) (rec + 0x26) & 0x10)))
                     *(int*) (rec + 4) = 1;
                 goto exit_b;
             }
             if (gm_ClientModeFlags & 8) {
-                cut_RemoveParticipant(*(int*) (e + 0xb8), *(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField));
+                cut_RemoveParticipant(e->f_b8, *(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField));
             } else if (gm_ClientModeFlags & 4) {
-                cm_RequestRemoveCutsceneParticipant(*(int*) (e + 0xb8), *(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField));
+                cm_RequestRemoveCutsceneParticipant(e->f_b8, *(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField));
             }
-            *(int*) (e + 0x70) = state;
+            e->f_70 = state;
             goto tail;
-        } else if (gm_CompareGameTime(&gm_GameTime, e + 0x52) > 0) {
+        } else if (gm_CompareGameTime(&gm_GameTime, ((char *) e) + 0x52) > 0) {
             goto exit_clear;
         }
 tail:
-        if (*(int*) (e + 0x74) == 0)
+        if (*(int*) (((char *) e) + 0x74) == 0)
             return;
-        if (g_100f884 != *(int*) (*(int*) (e + 0x74) + 8)) {
+        if (g_100f884 != *(int*) (*(int*) (((char *) e) + 0x74) + 8)) {
             if (!g_7749e8)
                 return;
-            if (tp_d2_ActiveHudSlot != *(int*) (e + 0x74))
+            if (tp_d2_ActiveHudSlot != *(int*) (((char *) e) + 0x74))
                 return;
         }
         if (d2_DialogButtonAction == -1) {
             if (!g_7749e8)
                 return;
-            if (tp_d2_ActiveHudSlot != *(int*) (e + 0x74))
+            if (tp_d2_ActiveHudSlot != *(int*) (((char *) e) + 0x74))
                 return;
             goto test_dl;
         }
@@ -200,25 +202,25 @@ test_dl:
                 goto exit_a;
 body1:
             {
-                unsigned char flags = *(unsigned char*) (e + 0xf0);
+                unsigned char flags = e->f_f0.u8;
                 if (flags & 4) {
-                    rec = cut_FindCutsceneById(*(int*) (e + 0xb8));
+                    rec = cut_FindCutsceneById(e->f_b8);
                     if (rec != 0) {
                         if (*(unsigned char*) (rec + 0x26) & 0x80) {
                             if (!((flags & 2)
-                                  && *(int*) (e + 0xb0) != -1
+                                  && e->f_b0 != -1
                                   && (*(unsigned char*) (rec + 0x26) & 0x10)))
                                 *(int*) (rec + 4) = 1;
                         } else if (gm_ClientModeFlags & 8) {
-                            cut_RemoveParticipant(*(int*) (e + 0xb8), *(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField));
+                            cut_RemoveParticipant(e->f_b8, *(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField));
                         } else if (gm_ClientModeFlags & 4) {
-                            cm_RequestRemoveCutsceneParticipant(*(int*) (e + 0xb8), *(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField));
+                            cm_RequestRemoveCutsceneParticipant(e->f_b8, *(int*) (gm_LocalPlayerSlot * 0x21c + (unsigned long)&gm_EntityIdField));
                         }
                     }
                 }
-                if ((flags & 0x10) && *(int*) (e + 0xec) != 0) {
-                    sb_StopVoice(*(void**) (e + 0xec), 0);
-                    *(int*) (e + 0xec) = 0;
+                if ((flags & 0x10) && e->f_ec != 0) {
+                    sb_StopVoice(*(void**) (((char *) e) + 0xec), 0);
+                    e->f_ec = 0;
                 }
                 if (flags & 0x40) {
                     if (!(*&gm_ClientModeFlags & 4))
@@ -229,30 +231,30 @@ body1:
                 g_6b5c8c = 1;
                 io_ClearInputState();
             }
-            d2_CloseActionPopup(e);
-            he_FreeAction(e);
+            d2_CloseActionPopup((char *) e);
+            he_FreeAction((char *) e);
 exit_a:
             g_7749e8 = 0;
             return;
         } else {
-            if (*(unsigned char*) (e + 0xf0) & 4) {
-                rec = cut_FindCutsceneById(*(int*) (e + 0xb8));
-                if (!((*(unsigned char*) (e + 0xf0) & 2)
-                      && *(int*) (e + 0xb0) != -1
+            if (e->f_f0.u8 & 4) {
+                rec = cut_FindCutsceneById(e->f_b8);
+                if (!((e->f_f0.u8 & 2)
+                      && e->f_b0 != -1
                       && (*(unsigned char*) (rec + 0x26) & 0x10)))
                     *(int*) (rec + 4) = 1;
             }
-            if (*(unsigned char*) (e + 0xf0) & 2) {
-                rec = (char*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
+            if (e->f_f0.u8 & 2) {
+                rec = (char*) gm_StartFilteredEntitySearch(1, 1, e->f_b0);
                 if (rec == 0)
                     return;
-                d2_EnterBuildingObjekt(rec, *(int*) (e + 0xb4), e + 0xbc);
+                d2_EnterBuildingObjekt(rec, e->f_b4.s32, ((char *) e) + 0xbc);
             }
-            if ((*(unsigned char*) (e + 0xf0) & 0x10) && *(int*) (e + 0xec) != 0) {
-                sb_StopVoice(*(void**) (e + 0xec), 0);
-                *(int*) (e + 0xec) = 0;
+            if ((e->f_f0.u8 & 0x10) && e->f_ec != 0) {
+                sb_StopVoice(*(void**) (((char *) e) + 0xec), 0);
+                e->f_ec = 0;
             }
-            if (*(unsigned char*) (e + 0xf0) & 0x40) {
+            if (e->f_f0.u8 & 0x40) {
                 if (!(*&gm_ClientModeFlags & 4))
                     *(int*) &tb_TimerPaused = 0;
             }
@@ -263,19 +265,19 @@ exit_a:
             goto exit_b;
         }
 exit_clear:
-        if (*(unsigned char*) (e + 0xf0) & 0x40) {
+        if (e->f_f0.u8 & 0x40) {
             if (!(*&gm_ClientModeFlags & 4))
                 *(int*) &tb_TimerPaused = 0;
         }
 exit_b:
-        d2_CloseActionPopup(e);
-        he_FreeAction(e);
+        d2_CloseActionPopup((char *) e);
+        he_FreeAction((char *) e);
         return;
     case -2:
     case -1:
-        if ((*(unsigned char*) (e + 0xf0) & 0x10) && *(int*) (e + 0xec) != 0) {
-            sb_StopVoice(*(void**) (e + 0xec), 0);
-            *(int*) (e + 0xec) = 0;
+        if ((e->f_f0.u8 & 0x10) && e->f_ec != 0) {
+            sb_StopVoice(*(void**) (((char *) e) + 0xec), 0);
+            e->f_ec = 0;
         }
         goto exit_clear;
     default:

@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char g_6a6234[];
 extern char g_68b7ac[];
 extern char g_6a6248[];
@@ -54,7 +56,7 @@ extern void __cdecl he_MessageBoxQuickjump(int, int, char*, int, int, int, int, 
 #pragma optimize("y", off)
 /* ADDRESS: GOLDTL 0x0055c270 */
 /* ADDRESS: GOLDDE 0x005424c0 */
-void __cdecl he_RunUpgradeDummy(char* o)
+void __cdecl he_RunUpgradeDummy(HE_ACTION_RECORD* o)
 {
 	unsigned char* rec;
 	BUILDING_RECORD* e;
@@ -66,30 +68,30 @@ void __cdecl he_RunUpgradeDummy(char* o)
 	int fill_count;
 	char buf[0x400];
 
-	switch (*(int*) (o + 0x70)) {
+	switch (o->f_70) {
 	case 0:
-		*(int*) (o + 0x70) = 1;
+		o->f_70 = 1;
 		break;
 	case 1:
-		if (gm_CompareGameTime(o + 0x52, (char*) ((int) &gm_GameTime)) < 0) {
-			e = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*) (o + 0x10));
+		if (gm_CompareGameTime(((char *) o) + 0x52, (char*) ((int) &gm_GameTime)) < 0) {
+			e = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, o->f_10);
 			if (e == 0) {
-				he_FreeAction(o);
+				he_FreeAction((char *) o);
 				return;
 			}
-			h = gm_QueryEntities(e->f_5d.s32, 1, 1, *(int*) (o + 0xb0));
-			*(int*) (o + 0xb4) = cm_SendSellObjekt(*(int*) (o + 0xb0), -1,
-				*(unsigned short*) (o + 0xac), 1, *(char*) &gm_ActiveTownIndex, 0);
-			(*(int*) (o + 0x70))++;
+			h = gm_QueryEntities(e->f_5d.s32, 1, 1, o->f_b0);
+			o->f_b4.s32 = cm_SendSellObjekt(o->f_b0, -1,
+				o->f_ac.u16, 1, *(char*) &gm_ActiveTownIndex, 0);
+			(o->f_70)++;
 		}
 		break;
 	case 2:
-		if (cm_GetCommandStatus(*(int*) (o + 0xb4)) == 0)
+		if (cm_GetCommandStatus(o->f_b4.s32) == 0)
 			break;
-		rec = (unsigned char*) cm_GetCommandResult(*(int*) (o + 0xb4));
-		e = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*) (o + 0x10));
+		rec = (unsigned char*) cm_GetCommandResult(o->f_b4.s32);
+		e = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, o->f_10);
 		if (e == 0 || rec == 0) {
-			he_FreeAction(o);
+			he_FreeAction((char *) o);
 			return;
 		}
 		if (*(unsigned short*) rec == 0x1f9) {
@@ -133,37 +135,37 @@ void __cdecl he_RunUpgradeDummy(char* o)
 			char tmp[0x80];
 			char name[0x80];
 
-			h = gm_QueryEntities(e->f_5d.s32, 1, 1, *(int*) (o + 0xb0));
+			h = gm_QueryEntities(e->f_5d.s32, 1, 1, o->f_b0);
 			src = (unsigned char*) (g_item_def_table +
-				*(unsigned short*) (o + 0xac) * 0x41);
-			if (h != 0 && *(unsigned short*) h != 0xfd) {
+				o->f_ac.u16 * 0x41);
+			if (h != 0 && ((OBJECT_INSTANCE*) h)->type.u16 != 0xfd) {
 				kind = 0x606;
 				if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[e->type.u8].category != 6) {
 					p = (unsigned char*) gm_FindBuildingOwner((char*) e);
 					if (p != 0 && p[2] == 1 && (p[0x1b4] & 1) != 0 &&
-					    *(int*) (o + 0xb8) != 0)
+					    o->f_b8 != 0)
 						kind = 0x60b;
 				}
 				strcpy(tmp, (char*) src + 1);
 				_strupr(tmp);
 				sprintf(name, (char*) &g_68b7ac, tmp);
-				io_FormatTextBuffer(buf, 0x1c2b, e, *(unsigned short*) (o + 0xac) * 2 + 0x9a8);
+				io_FormatTextBuffer(buf, 0x1c2b, e, o->f_ac.u16 * 2 + 0x9a8);
 				he_MessageBoxQuickjump(*&((ENTITY_RECORD*) &gm_EntitySlotTable)[
 						e->slot_index.u16].entity_id,
-					*(int*) (o + 0x10), buf, 0, kind, e->entity_id.s32,
-					*(int*) (o + 0xb0), name, (char*) &g_6a6248);
+					o->f_10, buf, 0, kind, e->entity_id.s32,
+					o->f_b0, name, (char*) &g_6a6248);
 			} else {
 				kind = 0x606;
 				if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[e->type.u8].category != 6) {
 					p = (unsigned char*) gm_FindBuildingOwner((char*) e);
 					if (p != 0 && p[2] == 1 && (p[0x1b4] & 1) != 0 &&
-					    *(int*) (o + 0xb8) != 0)
+					    o->f_b8 != 0)
 						kind = 0x60b;
 				}
-				io_FormatTextBuffer(buf, 0x1c2d, e, *(unsigned short*) (o + 0xac) * 2 + 0x9a8);
+				io_FormatTextBuffer(buf, 0x1c2d, e, o->f_ac.u16 * 2 + 0x9a8);
 				he_MessageBoxQuickjump(*&((ENTITY_RECORD*) &gm_EntitySlotTable)[
 						e->slot_index.u16].entity_id,
-					*(int*) (o + 0x10), buf, 0, kind, e->entity_id.s32,
+					o->f_10, buf, 0, kind, e->entity_id.s32,
 					-1, 0, (char*) &g_6a6234);
 			}
 			rec[0x13] |= 0xa0;
@@ -171,14 +173,14 @@ void __cdecl he_RunUpgradeDummy(char* o)
 		{
 			Req55c270 m;
 
-			h = gm_QueryEntities(e->f_5d.s32, 1, 1, *(int*) (o + 0xb0));
+			h = gm_QueryEntities(e->f_5d.s32, 1, 1, o->f_b0);
 			*(pos14_7f4c00*) &m = gm_GameTime;
 			gm_AddTime((pos14_7f4c00*) &m, 0, 0, 1);
 			m.id = e->entity_id.s32;
-			m.x4 = *(int*) (h + 2);
+			m.x4 = ((OBJECT_INSTANCE*) h)->entity_id.s32;
 			cm_RequestSysMessage(4, &m);
 		}
-		he_FreeAction(o);
+		he_FreeAction((char *) o);
 		return;
 	}
 }

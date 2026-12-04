@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern Rec24_99f5a0 gm_DisasterState;
 extern char* gm_CityEntity;
 
@@ -47,6 +48,7 @@ int __cdecl gm_UpdateDisasterState()
 	int st[9];
 	int sel[16];
 	unsigned char ev[0xf8];
+	HE_MESSAGE_HEADER* ev_record = (HE_MESSAGE_HEADER*) ev;
 	int msg[10];
 	int phase;
 	int nextPhase;
@@ -138,18 +140,18 @@ int __cdecl gm_UpdateDisasterState()
 	st[7] = nextPhase;
 	if (nextPhase == 1) {
 		ev[4] = 'Y';
-		*(int*) (ev + 8) = *(int*) (gm_CityEntity + 4);
-		*(int*) (ev + 0xc) = -1;
-		*(int*) (ev + 0x28) = gm_GameTime;
-		*(int*) (ev + 0x2c) = gm_GameTimeHour;
-		*(int*) (ev + 0x30) = gm_GameTimeSliceDword;
-		*(unsigned short*) (ev + 0x34) = gm_GameTimeTailWord;
+		ev_record->f_8.s32 = *(int*) (gm_CityEntity + 4);
+		ev_record->f_c = -1;
+		ev_record->f_28 = gm_GameTime;
+		ev_record->f_2c.s32 = gm_GameTimeHour;
+		ev_record->f_30 = gm_GameTimeSliceDword;
+		ev_record->f_34.u16 = gm_GameTimeTailWord;
 		ev[0x36] = 2;
 		*(int*) (ev + 0x58) = (gm_RandomMod(3) & 0xffff) * 3;
-		*(int*) (ev + 0x28) = gm_GameTime;
-		*(int*) (ev + 0x2c) = gm_GameTimeHour;
-		*(int*) (ev + 0x30) = gm_GameTimeSliceDword;
-		*(unsigned short*) (ev + 0x34) = gm_GameTimeTailWord;
+		ev_record->f_28 = gm_GameTime;
+		ev_record->f_2c.s32 = gm_GameTimeHour;
+		ev_record->f_30 = gm_GameTimeSliceDword;
+		ev_record->f_34.u16 = gm_GameTimeTailWord;
 		((Time14*) (ev + 0x28))->min = 0;
 		if ((unsigned short) gm_GameTimeHour < 0x17 && (unsigned short) gm_GameTimeHour >= 7) {
 			gm_AddTime((Time14*) (ev + 0x28), gm_RandomMod(4) & 0xffff, (gm_RandomMod(2) & 0xffff) * 30, 0);
@@ -158,13 +160,13 @@ int __cdecl gm_UpdateDisasterState()
 		}
 	} else if (nextPhase == 2) {
 		ev[4] = 'N';
-		*(int*) (ev + 8) = *(int*) (gm_CityEntity + 4);
-		*(int*) (ev + 0xc) = -1;
+		ev_record->f_8.s32 = *(int*) (gm_CityEntity + 4);
+		ev_record->f_c = -1;
 		*(int*) (ev + 0x58) = -1;
-		*(int*) (ev + 0x28) = gm_GameTime;
-		*(int*) (ev + 0x2c) = gm_GameTimeHour;
-		*(int*) (ev + 0x30) = gm_GameTimeSliceDword;
-		*(unsigned short*) (ev + 0x34) = gm_GameTimeTailWord;
+		ev_record->f_28 = gm_GameTime;
+		ev_record->f_2c.s32 = gm_GameTimeHour;
+		ev_record->f_30 = gm_GameTimeSliceDword;
+		ev_record->f_34.u16 = gm_GameTimeTailWord;
 		ev[0x36] = 1;
 		*(int*) (ev + 0x74) = 1000;
 		((Time14*) (ev + 0x28))->min = 0;
@@ -176,12 +178,12 @@ int __cdecl gm_UpdateDisasterState()
 	} else if (nextPhase == 3) {
 state3:
 		ev[4] = 'P';
-		*(int*) (ev + 8) = *(int*) (gm_CityEntity + 4);
-		*(int*) (ev + 0x28) = gm_GameTime;
-		*(int*) (ev + 0xc) = -1;
-		*(int*) (ev + 0x2c) = gm_GameTimeHour;
-		*(int*) (ev + 0x30) = gm_GameTimeSliceDword;
-		*(unsigned short*) (ev + 0x34) = gm_GameTimeTailWord;
+		ev_record->f_8.s32 = *(int*) (gm_CityEntity + 4);
+		ev_record->f_28 = gm_GameTime;
+		ev_record->f_c = -1;
+		ev_record->f_2c.s32 = gm_GameTimeHour;
+		ev_record->f_30 = gm_GameTimeSliceDword;
+		ev_record->f_34.u16 = gm_GameTimeTailWord;
 		ev[0x36] = 2;
 		*(int*) (ev + 0x58) = -1;
 		*(int*) (ev + 0x74) = 1000;

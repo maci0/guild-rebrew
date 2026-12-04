@@ -2,6 +2,8 @@
 
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_03.h"
 extern void __cdecl he_FreeAction(char*);
 extern char* __cdecl gm_LookupEntityRecordById(int);
 extern void __cdecl he_AssignActionSlot(int, int, int, char*);
@@ -29,7 +31,7 @@ extern pos14_7f4c00 gm_GameTime;
 #endif
 /* ADDRESS: GOLDTL 0x00554170 */
 /* ADDRESS: GOLDDE 0x0053a520 */
-void __cdecl he_RunUmlandPatrol(char* obj)
+void __cdecl he_RunUmlandPatrol(HE_ACTION_RECORD* obj)
 {
 	unsigned char msg[0x114];
 	pos14_7f4c00 stamp;
@@ -45,82 +47,82 @@ void __cdecl he_RunUmlandPatrol(char* obj)
 	found = 0;
 	added = 0;
 
-	if (*(int*) (obj + 0x70) == -2) {
-		if (*(unsigned char*) (obj + 0x78) & 4) {
-			he_FreeAction(obj);
+	if (obj->f_70 == -2) {
+		if (obj->flags.u8 & 4) {
+			he_FreeAction((char *) obj);
 			return;
 		}
-		*(int*) (obj + 0x70) = 5;
+		obj->f_70 = 5;
 		added = 1;
 	}
-	if (*(int*) (obj + 0x70) == -1) {
-		he_FreeAction(obj);
+	if (obj->f_70 == -1) {
+		he_FreeAction((char *) obj);
 		return;
 	}
-	if (*(unsigned char*) (obj + 0x78) & 4)
+	if (obj->flags.u8 & 4)
 		return;
-	time = (pos14_7f4c00*) (obj + 0x52);
-	*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;
-	switch (*(int*) (obj + 0x70)) {
+	time = (pos14_7f4c00*) (((char *) obj) + 0x52);
+	*(pos14_7f4c00*) (((char *) obj) + 0x52) = gm_GameTime;
+	switch (obj->f_70) {
 	case 0:
-		iter = obj + 0x8c;
+		iter = ((char *) obj) + 0x8c;
 		for (count = 6; count != 0; count--) {
 			rec = gm_LookupEntityRecordById(*(int*) iter);
 			if (rec != 0 && *(int*) (rec + 0x184) != 0) {
-				he_AssignActionSlot(0, 0, *(unsigned short*) rec, obj);
+				he_AssignActionSlot(0, 0, *(unsigned short*) rec, (char *) obj);
 				cm_SendCancelCharacterActions(*(int*) (rec + 4));
-				ch_StartMovement(*(int*) (rec + 4), -1, -1, obj + 0xac, 1, (char*) ADDR_6A5C7C);
+				ch_StartMovement(*(int*) (rec + 4), -1, -1, ((char *) obj) + 0xac, 1, (char*) ADDR_6A5C7C);
 			}
 			iter += 4;
 		}
 		gm_AddTime(time, 0, 5, 0);
-		*(int*) (obj + 0x84) = cm_SendSetHE(1, obj);
+		obj->f_84 = cm_SendSetHE(1, (char *) obj);
 		return;
 	case 1:
-		iter = obj + 0x8c;
+		iter = ((char *) obj) + 0x8c;
 		while (count < 6) {
 			rec = gm_LookupEntityRecordById(*(int*) iter);
 			if (rec != 0 && *(int*) (rec + 0x184) != 0 && *(int*) (*(char**) (rec + 0x184) + 0x128) != 0) {
 				gm_AddTime(time, 0, 4, 0);
-				*(int*) (obj + 0x84) = cm_SendSetHE(1, obj);
+				obj->f_84 = cm_SendSetHE(1, (char *) obj);
 				return;
 			}
 			count++;
 			iter += 4;
 		}
-		*(pos14_7f4c00*) (obj + 0x44) = gm_GameTime;
+		*(pos14_7f4c00*) (((char *) obj) + 0x44) = gm_GameTime;
 		gm_AddTime(time, 0, 0xa, 0);
-		*(int*) (obj + 0x84) = cm_SendSetHE(2, obj);
+		obj->f_84 = cm_SendSetHE(2, (char *) obj);
 		return;
 	case 2:
-		stamp = *(pos14_7f4c00*) (obj + 0x44);
+		stamp = *(pos14_7f4c00*) (((char *) obj) + 0x44);
 		gm_AddTime(&stamp, 0x18, 0, 0);
 		if (gm_CompareGameTime(&gm_GameTime, &stamp) > 0) {
 			gm_AddTime(time, 0, 2, 0);
-			*(int*) (obj + 0x84) = cm_SendSetHE(5, obj);
+			obj->f_84 = cm_SendSetHE(5, (char *) obj);
 			return;
 		}
 		found = he_StartHandlungSearch(1, 0, 0x48);
 		if (found != 0) {
 			for (;;) {
-				if (strcmp(obj + 0xac, found + 0xac) == 0 &&
-				    *(unsigned short*) (obj + 8) != *(unsigned short*) (found + 8))
+				if (strcmp(((char *) obj) + 0xac, found + 0xac) == 0 &&
+				    obj->house != ((HE_ACTION_RECORD*) found)->house)
 					break;
 				found = he_fn_Handlung();
 				if (found == 0)
 					goto not_found;
 			}
 			if (gm_RandomMod(2) != 0 &&
-			    *(unsigned short*) (obj + 8) != *(unsigned short*) (found + 8)) {
+			    obj->house != ((HE_ACTION_RECORD*) found)->house) {
 				memset(msg, 0, sizeof(msg));
 				msg[8] = 3;
 				msg[0x26] = 0xa2;
-				*(int*) (msg + 0xc) = *(int*) ((unsigned int) *(unsigned short*) 0x774970 * 0x21c + 0x7f4ca4);
-				*(int*) (msg + 0x14) = -1;
+				((CM_CUTSCENE_PACKET_03*) msg)->f_c = *(int*) ((unsigned int) *(unsigned short*) 0x774970 * 0x21c + 0x7f4ca4);
+				((CM_CUTSCENE_PACKET_03*) msg)->f_14 = -1;
 				msg[0x30] = 2;
 				msg[0x7c] = 4;
-				*(int*) (msg + 0x34) = *(int*) ((unsigned int) *(unsigned short*) (obj + 8) * 0x21c + 0x7f4ca4);
-				*(int*) (msg + 0x38) = *(int*) ((unsigned int) *(unsigned short*) (found + 8) * 0x21c + 0x7f4ca4);
+				((CM_CUTSCENE_PACKET_03*) msg)->f_34 = *(int*) ((unsigned int) obj->house * 0x21c + 0x7f4ca4);
+				((CM_CUTSCENE_PACKET_03*) msg)->f_38 = *(int*) ((unsigned int) ((HE_ACTION_RECORD*) found)->house * 0x21c + 0x7f4ca4);
 				for (i = 0; i < 0x10; i++) {
 					*(int*) (msg + 0x80 + i * 4) = -1;
 					*(int*) (msg + 0xc0 + i * 4) = -1;
@@ -136,77 +138,77 @@ void __cdecl he_RunUmlandPatrol(char* obj)
 				for (i = 0, idx = 0; i < 6; i++) {
 					if (idx >= 6)
 						break;
-					if (*(int*) (obj + 0x8c + i * 4) != -1) {
-						*(int*) (msg + 0xc0 + idx * 4) = *(int*) (obj + 0x8c + i * 4);
+					if (*(int*) (((char *) obj) + 0x8c + i * 4) != -1) {
+						*(int*) (msg + 0xc0 + idx * 4) = *(int*) (((char *) obj) + 0x8c + i * 4);
 						idx++;
 					}
 				}
 				*(pos14_7f4c00*) (msg + 0x18) = gm_GameTime;
-				*(int*) (msg + 0x100) = -1;
-				*(int*) (msg + 0x104) = -1;
-				*(int*) (msg + 0x108) = -1;
-				*(int*) (msg + 0x10c) = *(int*) (obj + 0xcc);
+				((CM_CUTSCENE_PACKET_03*) msg)->f_100 = -1;
+				((CM_CUTSCENE_PACKET_03*) msg)->f_104 = -1;
+				((CM_CUTSCENE_PACKET_03*) msg)->f_108 = -1;
+				((CM_CUTSCENE_PACKET_03*) msg)->f_10c = obj->f_cc.s32;
 				gm_AddTime((pos14_7f4c00*) (msg + 0x18), 0x1e, 0, 0);
-				*(int*) (obj + 0xd8) = cm_EnqueueStagedPacket(msg);
-				*(int*) (obj + 0x70) = 3;
+				obj->f_d8 = cm_EnqueueStagedPacket(msg);
+				obj->f_70 = 3;
 				gm_AddTime(time, 0, 0xa, 0);
-				*(int*) (obj + 0x84) = cm_SendSetHE(3, obj);
+				obj->f_84 = cm_SendSetHE(3, (char *) obj);
 				return;
 			}
 		}
 	not_found:
 		gm_AddTime(time, 0, 0xa, 0);
 		if (d3_CurrentContextIndex == 0) {
-			rec = d3_FindSceneObject(0, 0x140, 0, obj + 0xac);
+			rec = d3_FindSceneObject(0, 0x140, 0, ((char *) obj) + 0xac);
 			if (rec != 0) {
 				float pos[4];
 
 				d3_TransformPoint(rec, rec + 0x4c, pos);
-				he_CharacterBehavior(obj, (int) pos);
+				he_CharacterBehavior((char *) obj, (int) pos);
 			}
 		}
-		*(int*) (obj + 0x84) = cm_SendSetHE(2, obj);
+		obj->f_84 = cm_SendSetHE(2, (char *) obj);
 		return;
 	case 3:
 		gm_AddTime(time, 0, 1, 0);
-		if (cm_GetCommandStatus(*(int*) (obj + 0xd8)) != 0) {
-			rec = cm_GetCommandResult(*(int*) (obj + 0xd8));
+		if (cm_GetCommandStatus(obj->f_d8) != 0) {
+			rec = cm_GetCommandResult(obj->f_d8);
 			if (rec != 0) {
-				*(int*) (obj + 0xd4) = *(int*) rec;
-				*(int*) (obj + 0x84) = cm_SendSetHE(4, obj);
+				obj->f_d4 = *(int*) rec;
+				obj->f_84 = cm_SendSetHE(4, (char *) obj);
 				return;
 			}
-			*(int*) (obj + 0x84) = cm_SendSetHE(5, obj);
+			obj->f_84 = cm_SendSetHE(5, (char *) obj);
 			return;
 		}
-		*(int*) (obj + 0x84) = cm_SendSetHE(3, obj);
+		obj->f_84 = cm_SendSetHE(3, (char *) obj);
 		return;
 	case 4:
 		gm_AddTime(time, 0, 5, 0);
-		if (cut_FindCutsceneById(*(int*) (obj + 0xd4)) != 0) {
-			*(int*) (obj + 0x84) = cm_SendSetHE(4, obj);
+		if (cut_FindCutsceneById(obj->f_d4) != 0) {
+			obj->f_84 = cm_SendSetHE(4, (char *) obj);
 			return;
 		}
-		*(int*) (obj + 0x84) = cm_SendSetHE(5, obj);
+		obj->f_84 = cm_SendSetHE(5, (char *) obj);
 		return;
 	case 5:
-		iter = obj + 0x8c;
+		iter = ((char *) obj) + 0x8c;
 		for (count = 6; count != 0; count--) {
 			rec = gm_LookupEntityRecordById(*(int*) iter);
 			if (rec != 0 && *(int*) (rec + 0x184) != 0) {
 				he_AssignActionSlot(0, 0, *(unsigned short*) rec, 0);
 				cm_SendCancelCharacterActions(*(int*) (rec + 4));
-				ch_StartMovement(*(int*) (rec + 4), *(int*) (obj + 0xcc), *(int*) (obj + 0xd0), 0, 0,
+				ch_StartMovement(*(int*) (rec + 4), obj->f_cc.s32, obj->f_d0.s32, 0, 0,
 					     (char*) ADDR_6A5C7C);
 			}
 			iter += 4;
 		}
 		gm_AddTime(time, 0, 2, 0);
 		if (added) {
-			he_FreeAction(obj);
+			he_FreeAction((char *) obj);
 			return;
 		}
-		*(int*) (obj + 0x84) = cm_SendSetHE(-1, obj);
+		obj->f_84 = cm_SendSetHE(-1, (char *) obj);
 		return;
 	default:
 		return;

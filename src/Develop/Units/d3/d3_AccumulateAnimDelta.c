@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_building_anim_slot.h"
 struct AnimFrame {
 	char pad0[4];
 	int len;
@@ -25,8 +26,8 @@ void __cdecl d3_AccumulateAnimDelta(char* node, char* an, int t, int key, int fl
 	float acc[4];
 
 	keylen = FRAMES_431330(an)[key].len;
-	cur = *(int*) (an + 0xc);
-	curt = *(int*) (an + 0x10);
+	cur = ((D3_BUILDING_ANIM_SLOT*) an)->f_c;
+	curt = ((D3_BUILDING_ANIM_SLOT*) an)->f_10;
 	curlen = FRAMES_431330(an)[cur].len;
 	if (t == curt && key == cur) {
 		return;
@@ -71,6 +72,6 @@ void __cdecl d3_AccumulateAnimDelta(char* node, char* an, int t, int key, int fl
 		d[2] += *(float*) (node + 0x54);
 		d3_SetNodePosition(node, d);
 	}
-	*(int*) (an + 0xc) = key;
-	*(int*) (an + 0x10) = t;
+	((D3_BUILDING_ANIM_SLOT*) an)->f_c = key;
+	((D3_BUILDING_ANIM_SLOT*) an)->f_10 = t;
 }

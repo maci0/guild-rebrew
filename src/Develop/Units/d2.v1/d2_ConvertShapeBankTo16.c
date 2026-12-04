@@ -17,7 +17,7 @@ void* __cdecl d2_ConvertShapeBankTo16(D2_SHAPE_BANK* bank, int mode, int keepOri
 {
 	int size = bank->f_30;
 	int sum = 0;
-	char* n;
+	D2_SHAPE_BANK* n;
 	char* p;
 	int total;
 
@@ -29,9 +29,9 @@ void* __cdecl d2_ConvertShapeBankTo16(D2_SHAPE_BANK* bank, int mode, int keepOri
 	if (bank->f_34 == 2 && mode == 1) {
 		n = m_alloc(size - sum, s_67da58);
 		memcpy(n, bank, 0x845);
-		*(int*) (n + 0x30) = 0;
-		*(unsigned char*) (n + 0x34) = 1;
-		*(unsigned short*) (n + 0x2a) = 0;
+		n->f_30 = 0;
+		n->f_34 = 1;
+		n->f_2a = 0;
 		for (total = 0; total < bank->f_2a; total++) {
 			p = (char*) shp_ConvertTo16(((char *) bank) + ((int*) (((char *) bank) + 0x45))[total], 1);
 			d2_AppendShapeToBank(p, n);
@@ -39,8 +39,8 @@ void* __cdecl d2_ConvertShapeBankTo16(D2_SHAPE_BANK* bank, int mode, int keepOri
 				m_FreeTracked(p);
 		}
 		if (bank->f_3e != 0) {
-			*(int*) (n + 0x3e) = *(int*) (n + 0x30);
-			memcpy(n + *(int*) (n + 0x30), ((char *) bank) + bank->f_3e,
+			n->f_3e = n->f_30;
+			memcpy(((char *) n) + n->f_30, ((char *) bank) + bank->f_3e,
 				bank->f_43 * 8);
 		}
 		if (keepOriginal == 0)
@@ -51,9 +51,9 @@ void* __cdecl d2_ConvertShapeBankTo16(D2_SHAPE_BANK* bank, int mode, int keepOri
 		return bank;
 	n = m_alloc(size + sum, s_67da58);
 	memcpy(n, bank, 0x845);
-	*(int*) (n + 0x30) = 0;
-	*(unsigned char*) (n + 0x34) = 1;
-	*(unsigned short*) (n + 0x2a) = 0;
+	n->f_30 = 0;
+	n->f_34 = 1;
+	n->f_2a = 0;
 	for (total = 0; total < bank->f_2a; total++) {
 		p = (char*) shp_ConvertTo16(((char *) bank) + ((int*) (((char *) bank) + 0x45))[total], 1);
 		d2_AppendShapeToBank(p, n);
@@ -61,8 +61,8 @@ void* __cdecl d2_ConvertShapeBankTo16(D2_SHAPE_BANK* bank, int mode, int keepOri
 			m_FreeTracked(p);
 	}
 	if (bank->f_3e != 0) {
-		*(int*) (n + 0x3e) = *(int*) (n + 0x30);
-		memcpy(n + *(int*) (n + 0x30), ((char *) bank) + bank->f_3e,
+		n->f_3e = n->f_30;
+		memcpy(((char *) n) + n->f_30, ((char *) bank) + bank->f_3e,
 			bank->f_43 * 8);
 	}
 	if (keepOriginal == 0)

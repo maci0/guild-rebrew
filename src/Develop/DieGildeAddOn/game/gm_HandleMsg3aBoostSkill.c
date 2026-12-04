@@ -1,6 +1,7 @@
 #include <string.h>
 
-unsigned char* __cdecl gm_LookupEntityRecordById(int);
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 unsigned short __cdecl gm_RandomMod(unsigned short);
 void __cdecl cm_RequestModifyEntityLevel(int, int, int);
 void __cdecl io_FormatTextBuffer(void*, int, ...);
@@ -26,8 +27,8 @@ int __cdecl gm_HandleMsg3aBoostSkill(int* request)
 	room = 0xfc - entity[skill + 0x80];
 	if (room <= 0)
 		return 0x400;
-	cm_RequestModifyEntityLevel(*(int*) (entity + 4), skill, (char) MIN(room, gm_RandomMod(0x11) + 8));
+	cm_RequestModifyEntityLevel(((ENTITY_SLOT*) entity)->entity_id.s32, skill, (char) MIN(room, gm_RandomMod(0x11) + 8));
 	io_FormatTextBuffer(buf, *(unsigned short*) (request + 1) + 0x12e7, skill + 0x16b7);
-	he_PostEntityMessage(*(int*) (entity + 4), *(int*) (entity + 4), buf, strlen(buf) > 0x100, 0x603, 0);
+	he_PostEntityMessage(((ENTITY_SLOT*) entity)->entity_id.s32, ((ENTITY_SLOT*) entity)->entity_id.s32, buf, strlen(buf) > 0x100, 0x603, 0);
 	return 0;
 }

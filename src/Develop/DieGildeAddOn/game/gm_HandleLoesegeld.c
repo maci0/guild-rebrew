@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char g_7f4c00[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
@@ -45,22 +46,22 @@ void __cdecl gm_HandleLoesegeld(char* action)
 	int pkt;
 	int entity;
 
-	v3 = gm_LookupEntityRecordById(*(int*) (action + 0xac));
-	v4 = gm_LookupEntityRecordById(*(int*) (action + 0xb0));
+	v3 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
+	v4 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_b0);
 	if (v3 != 0 && v4 != 0) {
 		if (v3->entity_state.c != 6 && v3->entity_state.c != 7) {
-			if (*(int*) (action + 0x70) == 0 || *(int*) (action + 0x70) == 2) {
+			if (((HE_ACTION_RECORD*) action)->f_70 == 0 || ((HE_ACTION_RECORD*) action)->f_70 == 2) {
 				if (gm_CompareGameTime(action + 0x52, (char*) &g_7f4c00) > 0)
 					return;
-				*(int*) (action + 0x70) = 2;
+				((HE_ACTION_RECORD*) action)->f_70 = 2;
 			}
 		}
-		switch (*(int*) (action + 0x70)) {
+		switch (((HE_ACTION_RECORD*) action)->f_70) {
 		case 0:
 			d2_CreateActionPopupSlot(action, 0, 0, "locations\\diebesgilde\\Diebesgilde_Loesegeld_Msg", 0x5ec);
 			d2_SetForm(*(int*) (*(int*) (action + 0x74) + 8), 0);
-			io_AppendText((char*) (0x19cb), *(int*) (action + 0xb4));
-			(*(int*) (action + 0x70))++;
+			io_AppendText((char*) (0x19cb), ((HE_ACTION_RECORD*) action)->f_b4.s32);
+			(((HE_ACTION_RECORD*) action)->f_70)++;
 			return;
 		case 1:
 			if (g_100f884 != *(int*) (*(int*) (action + 0x74) + 8))
@@ -69,9 +70,9 @@ void __cdecl gm_HandleLoesegeld(char* action)
 				return;
 			if (d2_DialogButtonAction == LOESEGELD_PAY_ACTION) {
 				v[2] = -1;
-				pkt = gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0x10));
+				pkt = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_10);
 				io_FormatTextBuffer(buf, 0x19d4, v3->entity_index.u16,
-				    *(int*) (action + 0xb4), v3->entity_index.u16);
+				    ((HE_ACTION_RECORD*) action)->f_b4.s32, v3->entity_index.u16);
 				he_PostEntityMessage(v4->entity_id.s32, v4->entity_id.s32,
 				    buf, 0, 0x5fa, 0);
 				if (pkt != 0) {
@@ -83,7 +84,7 @@ void __cdecl gm_HandleLoesegeld(char* action)
 				cm_SendBlockCharacter(v3->entity_id.s32,
 				    -(int) v3->f_1b1.u8, 0);
 				cm_RequestTransferCurrencyNoKill(v4->entity_id.s32, v3->entity_id.s32,
-				    gm_ActiveTownIndex, *(int*) (action + 0xb4));
+				    gm_ActiveTownIndex, ((HE_ACTION_RECORD*) action)->f_b4.s32);
 				if (v3->f_184.s32 != 0
 				    && he_GetEntityHomeTarget((unsigned short *) v3, &v[1], &v[0], 0) != 0)
 					ch_StartMovement(v3->entity_id.s32, v[1], v[0], 0, 0,
@@ -94,14 +95,14 @@ void __cdecl gm_HandleLoesegeld(char* action)
 					cm_AppendPacketFieldValue(4, 1, 0x69, (action + 0xb4));
 					cm_RequestChangeAttribute();
 					if (entity != 0)
-						*(int*) (entity + 0x20) += *(int*) (action + 0xb4);
-					*(int*) (pkt + 0x4d) += *(int*) (action + 0xb4);
+						*(int*) (entity + 0x20) += ((HE_ACTION_RECORD*) action)->f_b4.s32;
+					*(int*) (pkt + 0x4d) += ((HE_ACTION_RECORD*) action)->f_b4.s32;
 				}
-				*(int*) (action + 0x70) = 3;
+				((HE_ACTION_RECORD*) action)->f_70 = 3;
 				goto done_case1;
 			}
 			if (d2_DialogButtonAction == 1) {
-				pkt = gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0x10));
+				pkt = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_10);
 				if (pkt == 0)
 					break;
 				io_FormatTextBuffer(buf, 0x19d5, v3->entity_index.u16);
@@ -110,17 +111,17 @@ void __cdecl gm_HandleLoesegeld(char* action)
 				    -1, 0, 0);
 			}
 done_case1:
-			*(int*) (action + 0x70) = -1;
+			((HE_ACTION_RECORD*) action)->f_70 = -1;
 			return;
 		case 2:
 			if ((unsigned short) gm_RandomMod(100) > 0x14) {
 				v[1] = -1;
-				pkt = gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0x10));
+				pkt = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_10);
 				if (pkt == 0)
 					break;
 				io_FormatTextBuffer(buf, 0x19d4, v3->entity_index.u16,
-				    *(int*) (action + 0xb4), v3->entity_index.u16);
-				he_PostEntityMessage(v4->entity_id.s32, *(int*) (action + 0x10),
+				    ((HE_ACTION_RECORD*) action)->f_b4.s32, v3->entity_index.u16);
+				he_PostEntityMessage(v4->entity_id.s32, ((HE_ACTION_RECORD*) action)->f_10,
 				    buf, 0, 0x5fa, 0);
 				cm_BeginPacketFieldDelta((char*) pkt, *(int*) (pkt + 1));
 				cm_AppendPacketFieldDelta(4, 1, (pkt - cm_PacketDeltaBase) + 0x65, &v[1]);
@@ -128,7 +129,7 @@ done_case1:
 				cm_SendBlockCharacter(v3->entity_id.s32,
 				    -(int) v3->f_1b1.u8, 0);
 				cm_RequestTransferCurrencyNoKill(v4->entity_id.s32, v3->entity_id.s32,
-				    gm_ActiveTownIndex, *(int*) (action + 0xb4));
+				    gm_ActiveTownIndex, ((HE_ACTION_RECORD*) action)->f_b4.s32);
 				if (v3->f_184.s32 != 0
 				    && he_GetEntityHomeTarget((unsigned short *) v3, &v[2], &v[0], 0) != 0)
 					ch_StartMovement(v3->entity_id.s32, v[2], v[0], 0, 0,
@@ -138,9 +139,9 @@ done_case1:
 				cm_RequestChangeAttribute();
 				entity = gm_GetEntityTableEntry((char*) v4);
 				if (entity != 0)
-					*(int*) (entity + 0x20) += *(int*) (action + 0xb4);
-				*(int*) (pkt + 0x4d) += *(int*) (action + 0xb4);
-				*(int*) (action + 0x70) = 3;
+					*(int*) (entity + 0x20) += ((HE_ACTION_RECORD*) action)->f_b4.s32;
+				*(int*) (pkt + 0x4d) += ((HE_ACTION_RECORD*) action)->f_b4.s32;
+				((HE_ACTION_RECORD*) action)->f_70 = 3;
 				return;
 			}
 			io_FormatTextBuffer(buf, 0x19d5, v3->entity_index.u16);
@@ -151,14 +152,14 @@ done_case1:
 		case 3:
 			pkt = he_StartHandlungSearch(1, 0, 0x3d);
 			if (pkt != 0) {
-				while (*(int*) (pkt + 0xac) != *(int*) (action + 0xac)) {
+				while (*(int*) (pkt + 0xac) != ((HE_ACTION_RECORD*) action)->f_ac.s32) {
 					pkt = he_fn_Handlung();
 					if (pkt != 0)
 						continue;
 					he_FreeAction(action);
 					return;
 				}
-				*(int*) (action + 0x84) = cm_SendSetHE(-1, action);
+				((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
 			}
 			break;
 		case -2:

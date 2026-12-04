@@ -1,7 +1,9 @@
+#include "Develop/DieGildeAddOn/game/cut_entity_slot.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* g_772eb4; extern int g_772f2c; extern unsigned short* cut_CombatDefenderEntity; extern int d3_ActiveScene;
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordIn32SlotTable(int id);
 unsigned short __cdecl gm_RandomMod(int code);
-char* __cdecl gm_FindOrCreateEntitySlot(int a, char* s);
+CUT_ENTITY_SLOT* __cdecl gm_FindOrCreateEntitySlot(int a, char* s);
 int __cdecl cut_FindCombatTarget(char* s);
 char* __cdecl d3_FindNearestEscapeNode(char* s);
 int __cdecl d3_TransformPoint(char* a, char* b, void* c);
@@ -21,7 +23,7 @@ int __cdecl cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 	char* base;
 	char* list;
 	char* s;
-	char* slotPtr;
+	CUT_ENTITY_SLOT* slotPtr;
 	char* targetPtr;
 	char* found;
 	int tmp[11];
@@ -81,8 +83,8 @@ int __cdecl cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 			return 0;
 		}
 		slotPtr = gm_FindOrCreateEntitySlot(ctx, found);
-		*(int*) slotPtr = *(int*) (found + 4);
-		*(int*) (slotPtr + 4) = 5;
+		slotPtr->f_0 = ((ENTITY_SLOT*) found)->entity_id.s32;
+		slotPtr->f_4 = 5;
 		return (int) slotPtr;
 	}
 	for (i = 0; i < 0x10; i++) {
@@ -101,7 +103,7 @@ int __cdecl cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 				continue;
 			}
 			targetPtr = (char*) status;
-			tmp[0] = *(int*) (s + 4);
+			tmp[0] = ((ENTITY_SLOT*) s)->entity_id.s32;
 			tmp[1] = 2;
 			tmp[5] = *(int*) (targetPtr + 4);
 			cm_SendUpdateCutsceneEntitySlot(*(int*) (ctx + 0x10), tmp);
@@ -115,7 +117,7 @@ int __cdecl cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 			if (status != 0) {
 				continue;
 			}
-			tmp[0] = *(int*) (s + 4);
+			tmp[0] = ((ENTITY_SLOT*) s)->entity_id.s32;
 			tmp[1] = 3;
 			tmp[4] = map_x;
 			tmp[5] = countC0;

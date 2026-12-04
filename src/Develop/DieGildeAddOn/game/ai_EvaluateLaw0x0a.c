@@ -9,7 +9,7 @@ int __cdecl gm_MapEntityStatRange(int);
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 void __cdecl gm_GetLawEntry(int, int*);
 float __cdecl gm_GetBuildingLevelRatio(void);
-int __cdecl gm_GetGuildHall(int);
+BUILDING_RECORD* __cdecl gm_GetGuildHall(int);
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl gm_SumQueryEntryValues(int, char);
 int __cdecl amt_CalcTotalOfficeSalaries(void);
@@ -28,7 +28,7 @@ int __cdecl ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 	OBJECT_INSTANCE* p;
 	float f;
 	int d;
-	int owner;
+	BUILDING_RECORD* owner;
 
 	mode = gm_MapEntityStatRange(*(unsigned char*) (actor + 0x164));
 	cnt = 0;
@@ -58,7 +58,7 @@ int __cdecl ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 				r--;
 			}
 			owner = gm_GetGuildHall(1);
-			p = gm_QueryEntities(*(int*) ((char*) owner + 0x5d), 2, 6, 0, 0x115);
+			p = gm_QueryEntities(owner->f_5d.s32, 2, 6, 0, 0x115);
 			cur = gm_SumQueryEntryValues(p->children, gm_ActiveTownIndex);
 			if (cur < amt_CalcTotalOfficeSalaries() * 3) {
 				r = r + 1 + (gm_RandomMod(3) & 0xffff);

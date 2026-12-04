@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_EntityIdField[];
 extern char g_6a68b0[];
 extern int cm_PacketDeltaBase;
@@ -18,7 +19,7 @@ void __cdecl he_FreeAction(int a0);
 /* ADDRESS: GOLD 0x0055de60 */
 /* ADDRESS: GOLDTL 0x00566110 */
 /* ADDRESS: GOLDDE 0x0054c220 */
-void __cdecl he_HandleEntlassen(int event)
+void __cdecl he_HandleEntlassen(HE_ACTION_RECORD* event)
 {
 	ENTITY_SLOT* ent;
 	int v6;
@@ -28,11 +29,11 @@ void __cdecl he_HandleEntlassen(int event)
 	unsigned short v2;
 
 	v6 = 0;
-	switch (*(int*) (event + 0x70)) {
+	switch (event->f_70) {
 	case 0:
-		ent = gm_LookupEntityRecordById(*(int*) (event + 0xac));
+		ent = gm_LookupEntityRecordById(event->f_ac.s32);
 		if (ent == 0 || ent->health.c == 0) {
-			*(int*) (event + 0x70) = -1;
+			event->f_70 = -1;
 			return;
 		}
 		v6 = 0;
@@ -56,11 +57,11 @@ void __cdecl he_HandleEntlassen(int event)
 				ch_StartMovement(ent->entity_id.s32, v8, -1, 0, 1, (char*) &g_6a68b0);
 			}
 		}
-		he_FreeAction(event);
+		he_FreeAction((int) event);
 		break;
 	case -2:
 	case -1:
-		he_FreeAction(event);
+		he_FreeAction((int) event);
 		break;
 	}
 }

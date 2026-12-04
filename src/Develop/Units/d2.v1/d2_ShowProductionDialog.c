@@ -235,7 +235,7 @@ int __cdecl d2_ShowProductionDialog(char* building)
 									msg.timestamp.d = (unsigned short) gm_GameTimeTailWord;
 									msg.f58 = *(int*) (building + 1);
 									msg.f5c = p1->entity_id.s32;
-									msg.f60 = *(int*) (p3 + 2);
+									msg.f60 = ((OBJECT_INSTANCE*) p3)->entity_id.s32;
 									k = cm_SendCopyEntityData((char*) &msg);
 									e = (char*) cm_GetCommandStatus(k);
 									while (e == 0) {
@@ -268,7 +268,7 @@ int __cdecl d2_ShowProductionDialog(char* building)
 									msg.timestamp.b = gm_GameTimeHour;
 									msg.timestamp.d = (unsigned short) gm_GameTimeTailWord;
 									msg.f5c = *(int*) (building + 1);
-									msg.f60 = *(int*) (p3 + 2);
+									msg.f60 = ((OBJECT_INSTANCE*) p3)->entity_id.s32;
 									k = cm_SendCopyEntityData((char*) &msg);
 									e = (char*) cm_GetCommandStatus(k);
 									while (e == 0) {
@@ -369,7 +369,7 @@ int __cdecl d2_ShowProductionDialog(char* building)
 					prev = *(unsigned short*) (g_item_def_table + i * 0x41 + k);
 					*(int*) (q + 0x10) = prev;
 					if (v != 0) {
-						e = gm_QueryEntities(*(int*) (p2 + 0x14), 1, 0, v);
+						e = gm_QueryEntities(((OBJECT_INSTANCE*) p2)->children, 1, 0, v);
 						if (e == 0) {
 							*(int*) p = 0;
 						}
@@ -395,7 +395,7 @@ int __cdecl d2_ShowProductionDialog(char* building)
 				i = *(int*) (p - 0x50);
 				v = *(unsigned short*) (g_item_def_table + i * 0x41 + 0x36);
 				*(int*) p *= v;
-				e = gm_QueryEntities(*(int*) (p2 + 0x14), 1, 0, i);
+				e = gm_QueryEntities(((OBJECT_INSTANCE*) p2)->children, 1, 0, i);
 				if (e != 0) {
 					*(int*) (p + 4) = gm_GetMsgField(p2, e);
 				}

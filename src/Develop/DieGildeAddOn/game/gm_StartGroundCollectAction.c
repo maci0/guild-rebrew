@@ -1,6 +1,7 @@
 
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/ch_action_record.h"
 typedef struct {
 	int v[9];
 } blk24;
@@ -37,7 +38,7 @@ void __cdecl gm_StartGroundCollectAction(int* args)
 	*(int*) (*(char**) (p + 0x204) + 0xa) = *s;
 #endif
 	o = ch_CreateQueuedAction(e->f_184.s32, cut_CollectGroundItem, 5, 0x2e, 1);
-	*(char**) (o + 0x17c) = (char *) e;
-	*(char**) (o + 0x180) = p;
+	((CH_ACTION_RECORD*) o)->f_17c.p = (char *) e;
+	((CH_ACTION_RECORD*) o)->f_180.p = p;
 	*(blk24*) (o + 0xf0) = ch_PickupAnimName;
 }

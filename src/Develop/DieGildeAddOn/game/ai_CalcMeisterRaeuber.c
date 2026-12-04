@@ -6,6 +6,7 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 typedef struct {
 	unsigned short demand;
 	unsigned short supply;
@@ -62,6 +63,7 @@ void __cdecl ai_CalcMeisterRaeuber(Master47de* master)
 	ENTITY_SLOT* meister;
 	char buf[0x400];
 	char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	BUILDING_RECORD* bld;
 	char* res;
 	char* p;
@@ -246,12 +248,12 @@ attack:
 			msg[4] = 0x62;
 			bld = (BUILDING_RECORD*) meister->home_building.p;
 			idx = bld->slot_index.u16;
-			*(int*) (msg + 8) = ((ENTITY_RECORD*)(gm_EntityIdField - 4))[idx].entity_id;
-			*(int*) (msg + 0xc) = bld->entity_id.s32;
-			*(int*) (msg + 0x28) = *(int*) &gm_GameTime;
-			*(int*) (msg + 0x2c) = gm_GameTime.b;
-			*(int*) (msg + 0x30) = gm_GameTime.c;
-			*(short*) (msg + 0x34) = gm_GameTime.d;
+			msg_record->f_8.s32 = ((ENTITY_RECORD*)(gm_EntityIdField - 4))[idx].entity_id;
+			msg_record->f_c = bld->entity_id.s32;
+			msg_record->f_28 = *(int*) &gm_GameTime;
+			msg_record->f_2c.s32 = gm_GameTime.b;
+			msg_record->f_30 = gm_GameTime.c;
+			msg_record->f_34.s16 = gm_GameTime.d;
 			msg[0x36] = 2;
 			*(int*) (msg + 0x58) = -1;
 			*(int*) (msg + 0x5c) = *(int*) (cand + 1);
@@ -287,12 +289,12 @@ send48:
 		msg[4] = 0x48;
 		bld = (BUILDING_RECORD*) meister->home_building.p;
 		idx = bld->slot_index.u16;
-		*(int*) (msg + 8) = ((ENTITY_RECORD*)(gm_EntityIdField - 4))[idx].entity_id;
-		*(int*) (msg + 0xc) = bld->entity_id.s32;
-		*(int*) (msg + 0x28) = *(int*) &gm_GameTime;
-		*(int*) (msg + 0x2c) = gm_GameTime.b;
-		*(int*) (msg + 0x30) = gm_GameTime.c;
-		*(short*) (msg + 0x34) = gm_GameTime.d;
+		msg_record->f_8.s32 = ((ENTITY_RECORD*)(gm_EntityIdField - 4))[idx].entity_id;
+		msg_record->f_c = bld->entity_id.s32;
+		msg_record->f_28 = *(int*) &gm_GameTime;
+		msg_record->f_2c.s32 = gm_GameTime.b;
+		msg_record->f_30 = gm_GameTime.c;
+		msg_record->f_34.s16 = gm_GameTime.d;
 		msg[0x36] = 2;
 		r = gm_RandomMod(8);
 		strcpy(msg + 0x58, g_AmbushLocationNames[r]);
@@ -325,7 +327,7 @@ send48:
 				*(int*) (msg + 0x38 + i * 4) = -1;
 			}
 		}
-		if (*(int*) (msg + 0x38) == -1) {
+		if (msg_record->f_38 == -1) {
 			return;
 		}
 		if (scanned < 2) {

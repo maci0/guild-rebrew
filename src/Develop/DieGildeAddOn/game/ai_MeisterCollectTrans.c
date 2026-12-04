@@ -4,6 +4,8 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/he_message_0f.h"
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int g_7f4c06;
@@ -45,6 +47,7 @@ void __cdecl ai_MeisterCollectTrans(ENTITY_SLOT* e)
 	int iter;
 	OBJECT_INSTANCE* out2;
 	unsigned char pkt[0xf8];
+	HE_MESSAGE_HEADER* pkt_record = (HE_MESSAGE_HEADER*) pkt;
 	char buf[0x400];
 	BUILDING_PROTOTYPE *row;
 	HE_ACTION_RECORD* u;
@@ -105,16 +108,16 @@ void __cdecl ai_MeisterCollectTrans(ENTITY_SLOT* e)
 						type = *(int*) (gm_EntityIdField +
 						                *(unsigned short*) (e->home_building.p + 0x27) * 0x21c);
 						pkt[0x36] = 2;
-						*(int*) (pkt + 0x28) = gm_GameTime;
-						*(int*) (pkt + 0x2c) = gm_GameTimeHour;
-						*(int*) (pkt + 0x30) = gm_GameTimeSliceDword;
-						*(unsigned short*) (pkt + 0x34) = gm_GameTimeTailWord;
-						*(int*) (pkt + 0x08) = type;
-						*(int*) (pkt + 0x0c) = -1;
-						*(int*) (pkt + 0x58) = *(int*) (slot + 2);
-						*(int*) (pkt + 0x5c) = found->entity_id.s32;
-						*(int*) (pkt + 0x60) = *(int*) (e->home_building.p + 1);
-						*(int*) (pkt + 0xa0) = -1;
+						pkt_record->f_28 = gm_GameTime;
+						pkt_record->f_2c.s32 = gm_GameTimeHour;
+						pkt_record->f_30 = gm_GameTimeSliceDword;
+						pkt_record->f_34.u16 = gm_GameTimeTailWord;
+						pkt_record->f_8.s32 = type;
+						pkt_record->f_c = -1;
+						((HE_MESSAGE_0F*) pkt)->f_58 = *(int*) (slot + 2);
+						((HE_MESSAGE_0F*) pkt)->f_5c = found->entity_id.s32;
+						((HE_MESSAGE_0F*) pkt)->f_60 = *(int*) (e->home_building.p + 1);
+						((HE_MESSAGE_0F*) pkt)->f_a0 = -1;
 						cm_SendCopyEntityData(pkt);
 						sprintf(buf, str_ai_MeisterCollectTrans_Verlorener_Transporter_wi, (char*) found + 5, e->home_building.p + 5);
 					}

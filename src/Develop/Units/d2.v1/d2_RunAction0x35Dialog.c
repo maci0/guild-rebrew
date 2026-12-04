@@ -1,6 +1,7 @@
 
 
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/he_message_35.h"
 #pragma intrinsic(memset)
 
 // SIZE 0x21c
@@ -106,14 +107,14 @@ int __cdecl d2_RunAction0x35Dialog(unsigned short* obj)
 				gm_StartFilteredEntitySearch(1, 5, 0xa);
 				ev[4] = 0x35;
 				ev[0x36] = 2;
-				*(int*) (ev + 8) = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
-				*(int*) (ev + 0xc) = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
-				*(int*) (ev + 0x58) = (*(int*)&gm_GameTime);
-				*(int*) (ev + 0x5c) = (*(int*)&gm_GameTimeHour);
-				*(int*) (ev + 0x60) = gm_GameTimeSliceDword;
-				*(short*) (ev + 0x64) = gm_GameTimeTailWord;
+				((HE_MESSAGE_35*) ev)->f_8 = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+				((HE_MESSAGE_35*) ev)->f_c = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+				((HE_MESSAGE_35*) ev)->f_58 = (*(int*)&gm_GameTime);
+				((HE_MESSAGE_35*) ev)->f_5c = (*(int*)&gm_GameTimeHour);
+				((HE_MESSAGE_35*) ev)->f_60 = gm_GameTimeSliceDword;
+				((HE_MESSAGE_35*) ev)->f_64 = gm_GameTimeTailWord;
 				ev[0x6d] = gm_RandomMod(0x1d);
-				*(int*) (ev + 0x68) = *(int*) (obj + 2);
+				((HE_MESSAGE_35*) ev)->f_68 = *(int*) (obj + 2);
 				cm_SendCopyEntityData(ev);
 				res = 1;
 				d2_DialogCloseRequested = 1;

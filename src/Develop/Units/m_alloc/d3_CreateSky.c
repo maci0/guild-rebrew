@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_sky_record.h"
 extern volatile int gm_GameTicks;
 
 void* __cdecl m_alloc(int size, char* tag);
@@ -8,19 +9,19 @@ void __cdecl d3_ResetSkyDomeNormals(char* p, int a);
 /* ADDRESS: GOLDDE 0x0044f2a0 */
 char* __cdecl d3_CreateSky(int a, int b, int c)
 {
-	char* p;
+	D3_SKY_RECORD* p;
 
 	p = m_alloc(0x390, "d3_sky:Create");
 	if (p != 0) {
-		*(int*) (p + 8) = -1;
-		*(int*) (p + 0x24) = 0;
-		*(int*) (p + 0x18) = a;
-		*(int*) (p + 0x28) = gm_GameTicks;
-		*(int*) (p + 0x2c) = 0;
-		*(int*) (p + 0x1c) = b;
-		*(int*) (p + 0x20) = c;
-		d3_CreateSkyDomeBuffers(p);
-		d3_ResetSkyDomeNormals(p, 1);
+		p->f_8 = -1;
+		p->f_24 = 0;
+		p->f_18 = a;
+		p->f_28 = gm_GameTicks;
+		p->f_2c = 0;
+		p->f_1c = b;
+		p->f_20 = c;
+		d3_CreateSkyDomeBuffers((char *) p);
+		d3_ResetSkyDomeNormals((char *) p, 1);
 	}
-	return p;
+	return (char *) p;
 }

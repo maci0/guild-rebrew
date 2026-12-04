@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/special_object_offer.h"
 extern int d2_InventoryPanelEntity;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* lpObjektePROT;
@@ -45,7 +46,7 @@ unsigned int __cdecl d2_UpdateActiveItemSlots(void)
 					if (*(int*) (*slot + 0x21) != 0) {
 						d2_SetElementEnabled(slot[-1], 0);
 						*(float*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[slot[-1]].value_1f4)) = 1.0
-						    - (float) *(int*) (*slot + 0x1c) / *(int*) (used + 4);
+						    - (float) *(int*) (*slot + 0x1c) / ((SPECIAL_OBJECT_OFFER*) used)->f_4;
 					}
 					else {
 						d2_SetElementEnabled(slot[-1], 1);
@@ -94,7 +95,7 @@ unsigned int __cdecl d2_UpdateActiveItemSlots(void)
 							if (match->f_21.s32 != 0) {
 								d2_SetElementEnabled(handle, 0);
 								*(float*) (((char*)&((D2_CONTROL_TL*)d2_Controls)[handle].value_1f4)) = 1.0
-								    - (float) match->f_1c.s32 / *(int*) (used + 4);
+								    - (float) match->f_1c.s32 / ((SPECIAL_OBJECT_OFFER*) used)->f_4;
 							}
 							else {
 								d2_SetElementEnabled(handle, 1);

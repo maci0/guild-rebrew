@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern unsigned char g_entity_base[];
 typedef struct {
 	unsigned char valid;
@@ -102,7 +103,7 @@ int __cdecl ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, Pos*
 							a.valid = 1;
 							a.v[0] = slot.b;
 							b.valid = 4;
-							b.v[0] = *(int*) (p + 1);
+							b.v[0] = ((BUILDING_RECORD*) p)->entity_id.s32;
 							a.v[1] = 1;
 							b.v[1] = -1;
 							b.v[3] = 0x1b;

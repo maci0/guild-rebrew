@@ -1,5 +1,6 @@
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/command/cm_crime_report.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -34,6 +35,7 @@ int __cdecl gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int lo
 #define gm_GameTime (*(pos14_7f4c00*) 0x79cca0)
 #endif
 	char rec[36];
+	CM_CRIME_REPORT* rec_record = (CM_CRIME_REPORT*) rec;
 	CRIME_REPORT_MSG msg;
 	char* h1;
 	int origActorId;
@@ -48,39 +50,39 @@ int __cdecl gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int lo
 	h1 = gm_LookupEntityRecordById(origActorId);
 	gm_LookupEntityRecordById(targetId);
 	gm_ResolveEntityById((char**)&actorId, 0, 0, locationId);
-	switch ((unsigned char) *(int*) (rec + 0x14)) {
+	switch ((unsigned char) rec_record->f_14) {
 	case 1:
-		if (*(int*) (rec + 0x18) != id) {
+		if (rec_record->f_18 != id) {
 			goto fail;
 		}
 		break;
 	case 2:
-		if (*(int*) (rec + 0x18) == id) {
+		if (rec_record->f_18 == id) {
 			goto fail;
 		}
 		break;
 	case 6:
-		if (*(int*) (rec + 0x18) > id) {
+		if (rec_record->f_18 > id) {
 			goto fail;
 		}
 		break;
 	case 5:
-		if (*(int*) (rec + 0x18) >= id) {
+		if (rec_record->f_18 >= id) {
 			goto fail;
 		}
 		break;
 	case 4:
-		if (*(int*) (rec + 0x18) < id) {
+		if (rec_record->f_18 < id) {
 			goto fail;
 		}
 		break;
 	case 3:
-		if (*(int*) (rec + 0x18) <= id) {
+		if (rec_record->f_18 <= id) {
 			goto fail;
 		}
 		break;
 	case 7:
-		if (*(int*) (rec + 0x18) == id || *(int*) (rec + 0x18) == 2) {
+		if (rec_record->f_18 == id || rec_record->f_18 == 2) {
 			goto fail;
 		}
 		break;
@@ -101,7 +103,7 @@ int __cdecl gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int lo
 	msg.e = rec[0];
 	msg.b = targetId;
 	msg.c = origActorId;
-	msg.d = *(short*) (rec + 0x10);
+	msg.d = rec_record->f_10;
 	msg.h = 1;
 	msg.g = locationId;
 	return cm_SendAddStraftat(&msg);

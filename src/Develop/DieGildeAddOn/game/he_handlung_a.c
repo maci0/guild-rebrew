@@ -1,11 +1,13 @@
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-char* __cdecl he_StartHandlungSearch(int a, int b, int c);
-char* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int a, int b, int c);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 
-char* __cdecl he_StartHandlungSearch(int a, int b, int c);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int a, int b, int c);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
 
 /* ADDRESS: GOLD 0x0050a150 */
 /* ADDRESS: GOLDTL 0x0050d5d0 */
@@ -21,7 +23,7 @@ int __cdecl he_GetActiveKrediteByBorrower(int id, char* owner, char** out)
 		if (count >= 9) {
 			break;
 		}
-		if (*(int*) (action + 0xb0) == *(int*) (((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[id] + 4)) && (owner == 0 || *(int*) (action + 0xac) == *(int*) (owner + 1))) {
+		if (((HE_ACTION_RECORD*) action)->f_b0 == *(int*) (((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[id] + 4)) && (owner == 0 || ((HE_ACTION_RECORD*) action)->f_ac.s32 == *(int*) (owner + 1))) {
 			out[count++] = action;
 		}
 		action = he_fn_Handlung();
@@ -44,9 +46,9 @@ int __cdecl he_GetActiveKrediteByLender(int key, char* obj, unsigned int id, cha
 		if (count >= 9) {
 			break;
 		}
-		lender = gm_StartFilteredEntitySearch(1, 1, *(int*) (action + 0xac));
-		if (lender != 0 && *(unsigned short*) (lender + 0x27) == key && (obj == 0 || obj == lender)
-		    && (id == 0xffff || *(int*) (((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[id] + 4)) == *(int*) (action + 0xb0))) {
+		lender = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_ac.s32);
+		if (lender != 0 && ((BUILDING_RECORD*) lender)->slot_index.u16 == key && (obj == 0 || obj == lender)
+		    && (id == 0xffff || *(int*) (((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[id] + 4)) == ((HE_ACTION_RECORD*) action)->f_b0)) {
 			out[count++] = action;
 		}
 		action = he_fn_Handlung();

@@ -1,5 +1,7 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern unsigned char gm_ActiveTownIndex;
 extern float g_66433c;
 extern float g_664160;
@@ -9,7 +11,7 @@ extern int ai_FeudTargetEntity;
 int __cdecl gm_GetSeasonTreasury(char*, char);
 int __cdecl gm_CalcPersonWealth(unsigned short);
 int __cdecl gm_CheckPrivilege(int, char*, int*);
-int __cdecl gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl ai_SelectBestMethod(int, unsigned short, int, void*, void*);
 int __cdecl gm_GetLawEntry(int, void*);
 unsigned short __cdecl gm_RandomMod(int);
@@ -119,7 +121,7 @@ main:
 		goto fail;
 	}
 	entry = gm_EntitySlotTable + (idx & 0xffff) * 0x21c;
-	if (*(int*) (entry + 0x194) < 2) {
+	if (((ENTITY_SLOT*) entry)->f_194.s32 < 2) {
 		goto fail;
 	}
 	v = gm_CalcSkillDuelScore(e, entry, 3);
@@ -144,7 +146,7 @@ main:
 		goto fail;
 	}
 	out1->type = 7;
-	out1->a = *(int*) (entry + 4);
+	out1->a = ((ENTITY_SLOT*) entry)->entity_id.s32;
 	out1->b = 1;
 	out1->pad3 = vb;
 	out1->value = (*(int*) (rec + 0x18) * 2 + 1);

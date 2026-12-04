@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object_animation.h"
 extern char g_6750e8[];
 extern char vfs_RootDir[];
 extern char gm_GameTicks[];
@@ -21,7 +22,7 @@ int __cdecl d3_StepAnimFrame(T4321a0, int, int, int, int);
 /* ADDRESS: GOLDDE 0x00442900 */
 char* __cdecl d3_LoadObjectAnim(char* path, char* object, char loop)
 {
-	char* r;
+	D3_OBJECT_ANIMATION* r;
 	void* h;
 	char* p;
 	int hdr;
@@ -37,46 +38,46 @@ char* __cdecl d3_LoadObjectAnim(char* path, char* object, char loop)
 		h = vfs_Tfopen(p, (char*) &g_6750e8, *(void**) &vfs_RootDir);
 		fcn_004011f0(h, &hdr);
 		if (hdr == 0x3a610001) {
-			r = m_alloc(0x44, "d3_io:ObjAnim");
+			r = (D3_OBJECT_ANIMATION*) m_alloc(0x44, "d3_io:ObjAnim");
 			fcn_004011f0(h, r);
-			fcn_004011f0(h, r + 0x2c);
+			fcn_004011f0(h, ((char *) r) + 0x2c);
 			((unsigned char*) r)[0x2d] &= 0xdf;
 			((unsigned char*) r)[0x34] =
 				((((unsigned char*) r)[0x34] ^ ((unsigned char) loop << 1)) & 2)
 				^ ((unsigned char*) r)[0x34];
-			n = bio_rd_array_quick(h, 0x58, (void**) (r + 0x40));
-			if (n != *(int*) r) {
+			n = bio_rd_array_quick(h, 0x58, (void**) (((char *) r) + 0x40));
+			if (n != r->f_0) {
 				ReportClientMessage("d3_LoadObjectAnim: Wrong number of KeyFrames in saved array!");
 			}
-			*(int*) (*(char**) (r + 0x40) + (*(int*) r - 1) * 0x58) =
-				*(int*) (*(char**) (r + 0x40) + (*(int*) r - 2) * 0x58);
-			*(int*) (r + 0x14) = *(int*) (object + 0x4c);
-			*(int*) (r + 0x18) = *(int*) (object + 0x50);
-			*(int*) (r + 0x1c) = *(int*) (object + 0x54);
-			*(int*) (r + 0x20) = *(int*) (object + 0x84);
-			*(int*) (r + 0x24) = *(int*) (object + 0x88);
-			*(int*) (r + 0x28) = *(int*) (object + 0x8c);
-			for (i = 0; i < *(int*) r; i++) {
-				*(int*) (*(char**) (r + 0x40) + i * 0x58) *= 3;
+			*(int*) (r->f_40.p + (r->f_0 - 1) * 0x58) =
+				*(int*) (r->f_40.p + (r->f_0 - 2) * 0x58);
+			r->f_14 = *(int*) (object + 0x4c);
+			r->f_18 = *(int*) (object + 0x50);
+			r->f_1c = *(int*) (object + 0x54);
+			r->f_20 = *(int*) (object + 0x84);
+			r->f_24 = *(int*) (object + 0x88);
+			r->f_28 = *(int*) (object + 0x8c);
+			for (i = 0; i < r->f_0; i++) {
+				*(int*) (r->f_40.p + i * 0x58) *= 3;
 			}
 			if (((unsigned char*) r)[0x2d] & 2) {
-				n = *(int*) r;
+				n = r->f_0;
 				i = n - 1;
-				*(int*) (r + 4) = i;
-				*(int*) (r + 0xc) =
-					*(int*) (*(char**) (r + 0x40) + i * 0x58) - 1;
-				*(int*) (r + 8) =
-					d3_StepAnimFrame(*(T4321a0*) (r + 0x2c), i, 0, i, n);
+				r->f_4 = i;
+				r->f_c =
+					*(int*) (r->f_40.p + i * 0x58) - 1;
+				r->f_8 =
+					d3_StepAnimFrame(*(T4321a0*) (((char *) r) + 0x2c), i, 0, i, n);
 			}
 			else {
-				*(int*) (r + 8) = 1;
-				*(int*) (r + 4) = 0;
-				*(int*) (r + 0xc) = 0;
+				r->f_8 = 1;
+				r->f_4 = 0;
+				r->f_c = 0;
 			}
 		}
 		CloseVfsStream(h);
 	}
-	*(char**) (object + 0x1d0) = r;
+	*(char**) (object + 0x1d0) = (char *) r;
 	*(int*) (object + 0x40) = *(int*) &gm_GameTicks;
-	return r;
+	return (char *) r;
 }

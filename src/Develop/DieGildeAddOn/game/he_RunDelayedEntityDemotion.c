@@ -6,6 +6,7 @@
 // SIZE 0xf8
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct msg {
 	char pad0[4];
 	unsigned char kind;
@@ -28,32 +29,32 @@ void __cdecl cm_RequestSetEntityLevel(int, int);
 void __cdecl he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x0054b140 */
-void __cdecl he_RunMeisterpruefungFinish(char* action)
+void __cdecl he_RunMeisterpruefungFinish(HE_ACTION_RECORD* action)
 {
 	struct msg msg;
 	ENTITY_SLOT* entity;
 
-	switch (*(int*) (action + 0x70)) {
+	switch (action->f_70) {
 	case -2:
 	case -1:
-		he_FreeAction(action);
+		he_FreeAction((char *) action);
 		break;
 	case 0:
-		(*(int*) (action + 0xb8))--;
-		entity = gm_LookupEntityRecordById(*(int*) (action + 0xac));
-		if (*(int*) (action + 0xb8) < 0 && entity != 0) {
+		(action->f_b8)--;
+		entity = gm_LookupEntityRecordById(action->f_ac.s32);
+		if (action->f_b8 < 0 && entity != 0) {
 			if (entity->entity_state.c == 6 || entity->entity_state.c == 7) {
 				memset(&msg, 0, sizeof(msg));
 				msg.kind = 0x26;
 				msg.target = -1;
 				msg.code = 9;
-				msg.owner = *(int*) (action + 0xac);
+				msg.owner = action->f_ac.s32;
 				msg.when = gm_GameTime;
-				msg.who = *(int*) (action + 0xac);
+				msg.who = action->f_ac.s32;
 				cm_SendCopyEntityData(&msg);
 			}
 			cm_RequestSetEntityLevel(entity->entity_id.s32, entity->age.u8 - 1);
-			he_FreeAction(action);
+			he_FreeAction((char *) action);
 		}
 		break;
 	}

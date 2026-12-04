@@ -3,6 +3,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 int __cdecl gv_FindEntityGraveyardSlot(void *, void **, void **);
 int __cdecl gm_GetEntitySlotIndex(void *, void *);
 void __cdecl gv_RequestAddCandidateToOfficePool(void *, void *, int, int);
@@ -74,8 +75,8 @@ void __cdecl gm_TransferEntityBuildings(void *fromEntity, void *toEntity)
 		}
 		if (toEntity == (void *) gm_CityEntity && type != 2 && (((unsigned char *) ent)[0x5a] & 1) == 0) {
 			pkt[4] = 0x1b;
-			*(int *) (pkt + 8) = *(int *) (gm_CityEntity + 4);
-			*(int *) (pkt + 0xc) = -1;
+			((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int *) (gm_CityEntity + 4);
+			((HE_MESSAGE_HEADER*) pkt)->f_c = -1;
 			pkt[0x36] = 2;
 			*(int *) (pkt + 0x58) = ent->entity_id.s32;
 			*(int *) (pkt + 0x5c) = gm_CalculateGebaeudeValue(ent, *((signed char *) ent + 0x5c));
@@ -87,8 +88,8 @@ void __cdecl gm_TransferEntityBuildings(void *fromEntity, void *toEntity)
 					if (recipient != *(int *) ((char *) fromEntity + 4)) {
 						memset(pkt, 0, 0xf8);
 						pkt[4] = 0x31;
-						*(int *) (pkt + 8) = *(int *) (gm_CityEntity + 4);
-						*(int *) (pkt + 0xc) = ent->entity_id.s32;
+						((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int *) (gm_CityEntity + 4);
+						((HE_MESSAGE_HEADER*) pkt)->f_c = ent->entity_id.s32;
 						*(pos14_7f4c00 *) (pkt + 0x28) = gm_GameTime;
 						pkt[0x36] = 1;
 						*(int *) (pkt + 0x58) = recipient;

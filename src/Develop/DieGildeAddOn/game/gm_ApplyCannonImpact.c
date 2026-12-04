@@ -1,6 +1,7 @@
 #include <math.h>
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/he_message_envelope.h"
 extern float flt_0_0002;
 extern float flt_0_005;
 extern float flt_0_03;
@@ -258,18 +259,18 @@ void __cdecl gm_ApplyCannonImpact(int applyDamage, int impactId, int projectileP
 			if (out.slot[i].type == 1) {
 				msg[4] = 0x4f;
 				if (*(unsigned short*) (p + 0x27) == 0xffff) {
-					*(int*) (msg + 8) = *(int*) (gm_CityEntity + 4);
+					((HE_MESSAGE_ENVELOPE*) msg)->f_8 = *(int*) (gm_CityEntity + 4);
 				} else {
-					*(int*) (msg + 8) =
+					((HE_MESSAGE_ENVELOPE*) msg)->f_8 =
 					    *(int*) (gm_EntityIdField +
 					             (*(unsigned short*) (p + 0x27) &
 					              0xffff) * 0x21c);
 				}
-				*(int*) (msg + 0xc) = *(int*) (p + 1);
-				*(int*) (msg + 0x28) = *(int*) &gm_GameTime;
-				*(int*) (msg + 0x2c) = gm_GameTimeHour;
-				*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
-				*(short*) (msg + 0x34) = gm_GameTimeTailWord;
+				((HE_MESSAGE_ENVELOPE*) msg)->f_c = *(int*) (p + 1);
+				((HE_MESSAGE_ENVELOPE*) msg)->f_28 = *(int*) &gm_GameTime;
+				((HE_MESSAGE_ENVELOPE*) msg)->f_2c = gm_GameTimeHour;
+				((HE_MESSAGE_ENVELOPE*) msg)->f_30 = gm_GameTimeSliceDword;
+				((HE_MESSAGE_ENVELOPE*) msg)->f_34 = gm_GameTimeTailWord;
 				msg[0x36] = 2;
 				*(int*) (msg + 0x58) = *(int*) (p + 1);
 				*(int*) (msg + 0x5c) =

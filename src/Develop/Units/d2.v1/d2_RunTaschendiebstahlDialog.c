@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char g_7e4260[];
 #include "Develop/client_types.h"
 
@@ -49,8 +50,8 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int, int, int);
-int __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 int __cdecl cm_SendCopyEntityData(Packet*);
 void __cdecl d3snd_PlayWorkerOrderVoice(void);
 int __cdecl io_FormatTextBuffer(char*, int, int);
@@ -93,7 +94,7 @@ int __cdecl d2_RunTaschendiebstahlDialog(int unused, char* param)
 					*(unsigned short*) (d2_InteriorBuilding + 0x27), 3,
 					*(int*) (d2_InteriorBuilding + 1));
 				while (dlg2 != 0) {
-					if (*(int*) (dlg2 + 0xac) == *(int*) (param + 1))
+					if (((HE_ACTION_RECORD*) dlg2)->f_ac.s32 == *(int*) (param + 1))
 						break;
 					dlg2 = he_fn_Handlung();
 				}

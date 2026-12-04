@@ -3,6 +3,7 @@
 #include "Develop/Units/d2.v1/d2_window_view.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_18.h"
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -124,15 +125,15 @@ int __cdecl d2_RunSpionageDialog(char* rec)
 				if (d2_CurrentElementId == sel[0]
 					&& gm_CheckEntityStock(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]), n, gm_ActiveTownIndex) != 0) {
 					pkt[4] = 0x18;
-					*(int*) (pkt + 8) = *&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
-					*(int*) (pkt + 0xc) = -1;
+					((HE_MESSAGE_18*) pkt)->f_8 = *&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id;
+					((HE_MESSAGE_18*) pkt)->f_c = -1;
 					pkt[0x36] = 2;
-					*(int*) (pkt + 0x70) = *(int*) (rec + 4);
+					((HE_MESSAGE_18*) pkt)->f_70 = *(int*) (rec + 4);
 					ea = *(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].ptr_170;
-					*(int*) (pkt + 0x58) = ea != 0 ? *(int*) (ea + 1) : -1;
-					*(int*) (pkt + 0x90) = n;
+					((HE_MESSAGE_18*) pkt)->f_58 = ea != 0 ? *(int*) (ea + 1) : -1;
+					((HE_MESSAGE_18*) pkt)->f_90 = n;
 					cm_SendLogAction("spionage");
-					*(int*) (pkt + 0x94) = d2_GetControlValue(row2);
+					((HE_MESSAGE_18*) pkt)->f_94 = d2_GetControlValue(row2);
 					cm_SendCopyEntityData(pkt);
 					cm_SendTraceEnd("spionage");
 					io_FormatTextBuffer(buf, 0x42bf, *(unsigned short*) rec);

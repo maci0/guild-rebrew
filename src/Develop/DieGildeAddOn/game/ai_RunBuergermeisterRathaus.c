@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char g_67eb10[];
 #include <string.h>
 
@@ -9,7 +11,7 @@ extern short gm_GameTimeTailWord;
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-char* __cdecl gm_FindPublicTreasury(int k);
+OBJECT_INSTANCE* __cdecl gm_FindPublicTreasury(int k);
 void __cdecl cm_SendLogAction(char* s);
 void __cdecl cm_SendTraceEnd(char* s);
 int __cdecl gm_GetTypeProductValue(int k);
@@ -26,6 +28,7 @@ void __cdecl cm_SendCopyEntityData(char* msg);
 int __cdecl ai_RunBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, unsigned char* out)
 {
 	char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	char* dialog;
 
 	dialog = gm_FindPublicTreasury(1);
@@ -39,17 +42,17 @@ int __cdecl ai_RunBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, 
 		return 0;
 	}
 	memset(msg, 0, sizeof(msg));
-	*(int*) (msg + 8) = *(int*) (rec + 4);
+	msg_record->f_8.s32 = *(int*) (rec + 4);
 	msg[4] = 0x1e;
-	*(int*) (msg + 0xc) = *(int*) (out + 4);
+	msg_record->f_c = *(int*) (out + 4);
 	msg[0x36] = 1;
-	*(int*) (msg + 0x28) = (*(int*)&gm_GameTime);
-	*(int*) (msg + 0x2c) = (*(int*)&gm_GameTimeHour);
-	*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
-	*(short*) (msg + 0x34) = gm_GameTimeTailWord;
+	msg_record->f_28 = (*(int*)&gm_GameTime);
+	msg_record->f_2c.s32 = (*(int*)&gm_GameTimeHour);
+	msg_record->f_30 = gm_GameTimeSliceDword;
+	msg_record->f_34.s16 = gm_GameTimeTailWord;
 	*(int*) (msg + 0x58) = *(int*) (out + 4);
 	cm_SendLogAction((char*) &g_67eb10);
-	cm_RequestMoveCredits(-1, *(int*) (dialog + 2), (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (obj + 4)) * 0.3f));
+	cm_RequestMoveCredits(-1, ((OBJECT_INSTANCE*) dialog)->entity_id.s32, (*(char*)&gm_ActiveTownIndex), (gm_GetTypeProductValue(*(int*) (obj + 4)) * 0.3f));
 	cm_SendCopyEntityData(msg);
 	cm_SendTraceEnd((char*) &g_67eb10);
 	return 0x31;

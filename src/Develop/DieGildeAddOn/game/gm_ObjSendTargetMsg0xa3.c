@@ -1,6 +1,8 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -25,7 +27,7 @@ extern short gm_GameTimeTailWord;
 
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 char* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl cm_SendCopyEntityData(char*);
 char* __cdecl gm_LookupSpecialObjectRecord(int, int*);
 void __cdecl d2_ShowUseObjDialog(char*);
@@ -36,6 +38,7 @@ int __cdecl gm_ObjSendTargetMsg0xa3(char* e, char* request)
 	int out;
 	Req req;
 	char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	char text[0x100];
 	char buf[0x200];
 	char line[0x400];
@@ -59,18 +62,18 @@ int __cdecl gm_ObjSendTargetMsg0xa3(char* e, char* request)
 	if (r == 0) {
 		return 0;
 	}
-	*(int*) (msg + 8) = *(int*) (r + 4);
+	msg_record->f_8.s32 = ((ENTITY_SLOT*) r)->entity_id.s32;
 	msg[4] = 0xa3;
-	*(int*) (msg + 0xc) = -1;
-	*(int*) (msg + 0x28) = (*(int*)&gm_GameTime);
-	*(int*) (msg + 0x2c) = (*(int*)&gm_GameTimeHour);
-	*(int*) (msg + 0x30) = gm_GameTimeSliceDword;
-	*(short*) (msg + 0x34) = gm_GameTimeTailWord;
+	msg_record->f_c = -1;
+	msg_record->f_28 = (*(int*)&gm_GameTime);
+	msg_record->f_2c.s32 = (*(int*)&gm_GameTimeHour);
+	msg_record->f_30 = gm_GameTimeSliceDword;
+	msg_record->f_34.s16 = gm_GameTimeTailWord;
 	msg[0x36] = 1;
 	cm_SendCopyEntityData(msg);
 	if (e[2] == 6) {
 		p = gm_LookupSpecialObjectRecord(**(unsigned short**) request, &out);
-		io_FormatTextBuffer(buf, *(unsigned short*) (p + 0x18) + 1, *(unsigned short*) r);
+		io_FormatTextBuffer(buf, *(unsigned short*) (p + 0x18) + 1, ((ENTITY_SLOT*) r)->entity_index.u16);
 		io_FormatTextBuffer(line, 0xfe8, buf);
 		d2_ShowUseObjDialog(line);
 	}

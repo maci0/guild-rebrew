@@ -1,5 +1,7 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Stat {
 	int v[9];
 } Stat;
@@ -28,7 +30,7 @@ extern char gm_EntitySlotTable[];
 
 int __cdecl gm_GetSeasonTreasury(char* e, unsigned char flag);
 int __cdecl ai_SelectBestMethod(int kind, int id, int n, Msg* b1, Msg* b2);
-int __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
 void __cdecl gm_GetLawEntry(int size, Stat* st);
 unsigned short __cdecl gm_RandomMod(int a);
 int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
@@ -110,12 +112,12 @@ int __cdecl ai_StartSabotieren(int who, char* entity, int busy, Msg* out1, Msg* 
 		if (id != -1 || ai_FindEntityInFavorRange(entity, 6, ff, 0, (float)gm_RandomMod(0x20) + 19.0f, &id) != 0) {
 			gm_ResolveEntityById(&targetRec, 0, 0, id);
 			if (targetRec != 0) {
-				if (*(unsigned short*)(targetRec + 0x27) != 0xffff) {
-					if (he_HasNoActiveAction0x88(gm_EntitySlotTable + *(unsigned short*)(targetRec + 0x27) * 0x21c, entity) != 0) {
+				if (((BUILDING_RECORD*) targetRec)->slot_index.u16 != 0xffff) {
+					if (he_HasNoActiveAction0x88(gm_EntitySlotTable + ((BUILDING_RECORD*) targetRec)->slot_index.u16 * 0x21c, entity) != 0) {
 						memset(buf, 0, 0x220);
 						buf[0] = 1;
 						v4 = ((float)gm_CalculateGebaeudeValue((int*)targetRec, 100) * 0.05f + (float)gm_CalcPersonWealth(*(unsigned short*)entity) * 0.02f);
-						owner = gm_EntitySlotTable + *(unsigned short*)(targetRec + 0x27) * 0x21c;
+						owner = gm_EntitySlotTable + ((BUILDING_RECORD*) targetRec)->slot_index.u16 * 0x21c;
 						if ((gm_CheckPrivilege(0x1b, entity, buf) & 2) != 0) {
 							v4 = v4 / 2;
 						}
@@ -135,12 +137,12 @@ int __cdecl ai_StartSabotieren(int who, char* entity, int busy, Msg* out1, Msg* 
 								}
 								return r;
 							}
-							if (he_HasNoActiveEvent04b(gm_EntitySlotTable + *(unsigned short*)(targetRec + 0x27) * 0x21c, entity) != 0) {
-								if (he_HasNoActiveAction0x2e(gm_EntitySlotTable + *(unsigned short*)(targetRec + 0x27) * 0x21c, entity) != 0) {
+							if (he_HasNoActiveEvent04b(gm_EntitySlotTable + ((BUILDING_RECORD*) targetRec)->slot_index.u16 * 0x21c, entity) != 0) {
+								if (he_HasNoActiveAction0x2e(gm_EntitySlotTable + ((BUILDING_RECORD*) targetRec)->slot_index.u16 * 0x21c, entity) != 0) {
 									if (he_HasNoActiveAction0x62((int*)targetRec) != 0) {
-										if (he_HasNoActiveAction0x88(gm_EntitySlotTable + *(unsigned short*)(targetRec + 0x27) * 0x21c, entity) != 0) {
+										if (he_HasNoActiveAction0x88(gm_EntitySlotTable + ((BUILDING_RECORD*) targetRec)->slot_index.u16 * 0x21c, entity) != 0) {
 											out1->kind = 4;
-											out1->a = *(int*)(targetRec + 1);
+											out1->a = ((BUILDING_RECORD*) targetRec)->entity_id.s32;
 											out1->d = v4;
 											out1->b = 1;
 											out1->f = (st.v[6] * 2 + 1);

@@ -15,6 +15,7 @@
 
 
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
 
@@ -109,14 +110,14 @@ int __cdecl cm_ParseChurchDebugArgument(int a1, int a2, char* argumentText)
 	num = MAX(MIN(num, k / 3), 1);
 	memset(m, 0, sizeof(m));
 	m[4] = 0x81;
-	*(int*) (m + 8) = *(int*) (gm_CityEntity + 4);
+	((HE_MESSAGE_HEADER*) m)->f_8.s32 = *(int*) (gm_CityEntity + 4);
 	*(int*) (m + 0x60) = faith;
-	*(int*) (m + 0xc) = -1;
+	((HE_MESSAGE_HEADER*) m)->f_c = -1;
 	m[0x36] = 2;
 	*(int*) (m + 0x58) = k;
 	*(int*) (m + 0x5c) = num;
 	*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
-	*(short*) (m + 0x2c) = 8;
+	((HE_MESSAGE_HEADER*) m)->f_2c.s16 = 8;
 	*(int*) (m + 0x2e) = 0;
 	cm_SendCopyEntityData(m);
 	return 1;

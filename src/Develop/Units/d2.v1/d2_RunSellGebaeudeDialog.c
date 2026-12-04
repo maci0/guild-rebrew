@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern int io_RightButtonReleased;
 extern char gm_EntityIdField[];
 /* Dialog message loop for 0x6ac5d8: validates the click id through
@@ -82,9 +83,9 @@ void __cdecl d2_RunSellGebaeudeDialog(BUILDING_RECORD* e)
 			                          gm_LocalPlayerSlot * 0x21c),
 			                 gm_ConvertUnitsToAmount(d2_GetControlValue(ctl), gm_ActiveTownIndex), gm_ActiveTownIndex)) {
 				pkt[4] = 0x21;
-				*(int*) (pkt + 8) = *(int*) (gm_EntityIdField +
+				((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = *(int*) (gm_EntityIdField +
 				                             e->filter_25.u16 * 0x21c);
-				*(int*) (pkt + 0xc) = -1;
+				((HE_MESSAGE_HEADER*) pkt)->f_c = -1;
 				pkt[0x36] = 9;
 				*(int*) (pkt + 0x58) = e->entity_id.s32;
 				*(int*) (pkt + 0x5c) = gm_ConvertUnitsToAmount(

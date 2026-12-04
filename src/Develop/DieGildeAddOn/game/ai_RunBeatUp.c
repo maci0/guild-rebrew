@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #pragma intrinsic(memset)
 
 extern AM_METHOD am_Methods[];
@@ -26,8 +27,8 @@ int __cdecl ai_RunBeatUp(int actor, char* request)
         return 0;
     memset(buf, 0, sizeof(buf));
     buf[4] = 0x1a;
-    *(int*) (buf + 8) = *(int*) (actor + 4);
-    *(int*) (buf + 0xc) =
+    ((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (actor + 4);
+    ((HE_MESSAGE_HEADER*) buf)->f_c =
         (*(int*) (actor + 0x170) != 0) ? *(int*) (*(int*) (actor + 0x170) + 1) : -1;
     paramVal = *(int*) (request + 0x10);
     buf[0x36] = 1;

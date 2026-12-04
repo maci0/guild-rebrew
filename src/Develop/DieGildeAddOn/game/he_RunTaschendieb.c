@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char str_Taschendieb[12];
 extern char str_NACHRICHTEN_HS_19[19];
 extern char str_empty[];
@@ -36,7 +37,7 @@ int __cdecl he_FreeAction(int);
 
 /* ADDRESS: GOLDTL 0x00552a60 */
 /* ADDRESS: GOLDDE 0x00538e10 */
-void __cdecl he_RunTaschendieb(int event)
+void __cdecl he_RunTaschendieb(HE_ACTION_RECORD* event)
 {
 	int v4;
 	int v5;
@@ -59,49 +60,49 @@ void __cdecl he_RunTaschendieb(int event)
 	v14 = 0;
 	v17 = 0;
 	v15 = 0;
-	v5 = (int) gm_LookupEntityRecordById(*(int*) (event + 0xd4));
-	v6 = gm_StartFilteredEntitySearch(1, 1, *(int*) (event + 0x10));
+	v5 = (int) gm_LookupEntityRecordById(event->f_d4);
+	v6 = gm_StartFilteredEntitySearch(1, 1, event->f_10);
 	v18 = v5;
 	if (v6 != 0 && *(unsigned short*) (v6 + 0x27) != 0xffff) {
 		v5 = *(unsigned short*) (v6 + 0x27) * 0x21c + 0x7f4ca0;
 		v18 = v5;
 	}
-	if (*(int*) (event + 0x70) != -2 && v5 != 0) {
+	if (event->f_70 != -2 && v5 != 0) {
 		v14 = 0;
 		do {
-			if (6 <= *(unsigned char*) (event + 0xd2)) {
+			if (6 <= event->f_d0.u8[2]) {
 				if (v14 == 0) {
-					*(char*) (event + 0xd2) = 0;
+					event->f_d0.c[2] = 0;
 					return;
 				}
 				break;
 			}
 			v14 = gm_LookupEntityRecordById(
-			    *(int*) (event + 0x8c + *(unsigned char*) (event + 0xd2) * 4));
-			v17 = *(unsigned char*) (event + 0xd2);
-			*(unsigned char*) (event + 0xd2) = *(unsigned char*) (event + 0xd2) + 1;
+			    *(int*) (((int) event) + 0x8c + event->f_d0.u8[2] * 4));
+			v17 = event->f_d0.u8[2];
+			event->f_d0.u8[2] = event->f_d0.u8[2] + 1;
 		} while (v14 == 0);
-		*(int*) (event + 0x70) = 0x1e0 < v4;
-		t = (int*) (event + 0x52);
+		event->f_70 = 0x1e0 < v4;
+		t = (int*) (((int) event) + 0x52);
 		t[0] = gm_GameTime;
 		t[1] = *(int*) &gm_GameTimeHour;
 		t[2] = gm_GameTimeSliceDword;
 		*(unsigned short*) (t + 3) = gm_GameTimeTailWord;
 		gm_AddTime(t, 0, 6, 0);
-		*(unsigned char*) (event + 0xd2) =
-		    (*(unsigned char*) (event + 0xd2) % 6);
+		event->f_d0.u8[2] =
+		    (event->f_d0.u8[2] % 6);
 		v15 = (int) v14;
 	} else {
-		*(int*) (event + 0x70) = 1;
+		event->f_70 = 1;
 	}
-	if (*(int*) (event + 0x70) != 0) {
-		if (*(int*) (event + 0x70) == 1) {
-			v4 = gm_StartFilteredEntitySearch(1, 1, *(int*) (event + 0x10));
+	if (event->f_70 != 0) {
+		if (event->f_70 == 1) {
+			v4 = gm_StartFilteredEntitySearch(1, 1, event->f_10);
 			v14 = 0;
 			v15 = 0;
 			if (v4 != 0 && v5 != 0) {
 				v5 = gm_SetupEntityQuery(v4);
-				v16 = (int*) (event + 0x8c);
+				v16 = (int*) (((int) event) + 0x8c);
 				v17 = 6;
 				do {
 					v14 = gm_LookupEntityRecordById(*v16);
@@ -146,13 +147,13 @@ void __cdecl he_RunTaschendieb(int event)
 					}
 				}
 			}
-			he_FreeAction(event);
+			he_FreeAction((int) event);
 			return;
 		}
 	} else if (v15 != 0
 	    && *(int*) (*(int*) (v15 + 0x184) + 0x128) == 0) {
 		v8 = (unsigned char*) gm_StartFilteredEntitySearch(1, 1,
-		    *(int*) (event + 0xac + v17 * 4));
+		    *(int*) (((int) event) + 0xac + v17 * 4));
 		v13[0] = 10;
 		v13[1] = 5;
 		v13[2] = 7;
@@ -165,7 +166,7 @@ void __cdecl he_RunTaschendieb(int event)
 			v9 = (gm_RandomMod(((v6 + 1) * v6))
 			    & 0xffff) + v6 * 2;
 			v5 = gm_ConvertUnitsToAmount(v9 * 2, gm_ActiveTownIndex);
-			if (*(char*) (event + 0xd8) != 0) {
+			if (*(char*) (((int) event) + 0xd8) != 0) {
 				v4 = 0;
 				v6 = 0x20;
 				do {
@@ -185,7 +186,7 @@ void __cdecl he_RunTaschendieb(int event)
 						break;
 					}
 				} while (v6);
-				*(char*) (event + 0xd8) = *(char*) (event + 0xd8) - 1;
+				*(char*) (((int) event) + 0xd8) = *(char*) (((int) event) + 0xd8) - 1;
 				if (v4 != 0) {
 					v11 = *(unsigned char*) (v4 + 0x82)
 					    - v14->slot_name.u8[2];
@@ -231,10 +232,10 @@ void __cdecl he_RunTaschendieb(int event)
 			} while (v9 != 0);
 			v9 = v13[gm_RandomMod(v5) & 0xffff];
 		}
-		he_AssignActionSlot(v9, 0, v14->entity_index.u16, event);
+		he_AssignActionSlot(v9, 0, v14->entity_index.u16, (int) event);
 		cm_SendCancelCharacterActions(v14->entity_id.s32);
 		ch_StartMovement(v14->entity_id.s32, *(int*) ((char*) v9 + 1),
 		    -1, 0, 1, str_Taschendieb);
-		*(int*) (event + 0xac + v17 * 4) = *(int*) ((char*) v9 + 1);
+		*(int*) (((int) event) + 0xac + v17 * 4) = *(int*) ((char*) v9 + 1);
 	}
 }

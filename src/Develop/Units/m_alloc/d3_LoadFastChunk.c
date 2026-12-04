@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_mesh.h"
 typedef struct {
 	unsigned char a;
 	unsigned char b;
@@ -24,7 +25,7 @@ extern char* d3_TextureBank;
 /* ADDRESS: GOLDDE 0x00444e70 */
 int __cdecl d3_LoadFastChunk(unsigned int a0, unsigned int a1, int a2, int a3, int a4)
 {
-	unsigned char* chunk;
+	D3_MESH* chunk;
 	void* inputStream;
 	int v10;
 	int v11;
@@ -56,65 +57,65 @@ int __cdecl d3_LoadFastChunk(unsigned int a0, unsigned int a1, int a2, int a3, i
 	if (inputStream != 0) {
 		chunk = m_alloc(0x2a4, "d3_io_fl:LoadFastChunk(obj)");
 		strncpy((char*)chunk, (char*)a1, 0x3f);
-		fcn_004011f0(inputStream, chunk + 0x1e4);
-		fcn_004011f0(inputStream, chunk + 0x44);
-		fcn_004011f0(inputStream, chunk + 0x4c);
-		v11 = *(int*)(chunk + 0x44);
+		fcn_004011f0(inputStream, ((unsigned char *) chunk) + 0x1e4);
+		fcn_004011f0(inputStream, ((unsigned char *) chunk) + 0x44);
+		fcn_004011f0(inputStream, ((unsigned char *) chunk) + 0x4c);
+		v11 = chunk->f_44;
 		if (v11 > 0) {
-			*(unsigned int*)(chunk + 0x40) = (unsigned int)m_alloc((v11 * 3 + 0x18) * 8, "d3_io_fl:LoadFastChunk(pol)");
+			*(unsigned int*)(((unsigned char *) chunk) + 0x40) = (unsigned int)m_alloc((v11 * 3 + 0x18) * 8, "d3_io_fl:LoadFastChunk(pol)");
 			v28 = 0;
 			if (v11 + 8 > 0) {
 				do {
-					vfs_ReadVec3(inputStream, (void*)(*(int*)(chunk + 0x40) + v28 * 0x18));
-					vfs_ReadVec3(inputStream, (void*)(*(int*)(chunk + 0x40) + v28 * 0x18 + 0xc));
+					vfs_ReadVec3(inputStream, (void*)(chunk->f_40 + v28 * 0x18));
+					vfs_ReadVec3(inputStream, (void*)(chunk->f_40 + v28 * 0x18 + 0xc));
 					v28 += 1;
-				} while (v28 < *(int*)(chunk + 0x44) + 8);
+				} while (v28 < chunk->f_44 + 8);
 			}
 		}
-		vfs_ReadDword(inputStream, chunk + 0x1d4);
-		v11 = *(int*)(chunk + 0x4c);
-		*(unsigned int*)(chunk + 0x48) = (unsigned int)m_alloc(v11 * 0x38, "d3_io_fl:LoadFastChunk(poi)");
+		vfs_ReadDword(inputStream, ((unsigned char *) chunk) + 0x1d4);
+		v11 = chunk->f_4c;
+		*(unsigned int*)(((unsigned char *) chunk) + 0x48) = (unsigned int)m_alloc(v11 * 0x38, "d3_io_fl:LoadFastChunk(poi)");
 		v11 = 0;
-		if (*(int*)(chunk + 0x4c) > 0) {
+		if (chunk->f_4c > 0) {
 			do {
 				v10 = v11 * 0x38;
-				fcn_004011f0(inputStream, (void*)(v10 + 0x18 + *(int*)(chunk + 0x48)));
-				fcn_004011f0(inputStream, (void*)(v10 + 0x1c + *(int*)(chunk + 0x48)));
-				fcn_004011f0(inputStream, (void*)(v10 + 0x20 + *(int*)(chunk + 0x48)));
+				fcn_004011f0(inputStream, (void*)(v10 + 0x18 + chunk->f_48));
+				fcn_004011f0(inputStream, (void*)(v10 + 0x1c + chunk->f_48));
+				fcn_004011f0(inputStream, (void*)(v10 + 0x20 + chunk->f_48));
 				vfs_ReadVec3(inputStream, v14);
-				*(float*)(v10 + *(int*)(chunk + 0x48)) = v14[0];
-				*(float*)(v10 + 8 + *(int*)(chunk + 0x48)) = v14[1];
-				*(float*)(v10 + 0x10 + *(int*)(chunk + 0x48)) = v14[2];
+				*(float*)(v10 + chunk->f_48) = v14[0];
+				*(float*)(v10 + 8 + chunk->f_48) = v14[1];
+				*(float*)(v10 + 0x10 + chunk->f_48) = v14[2];
 				vfs_ReadVec3(inputStream, v14);
-				*(float*)(v10 + 4 + *(int*)(chunk + 0x48)) = v14[0];
-				*(float*)(v10 + 0xc + *(int*)(chunk + 0x48)) = v14[1];
-				*(float*)(v10 + 0x14 + *(int*)(chunk + 0x48)) = v14[2];
-				vfs_ReadVec3(inputStream, (void*)(v10 + 0x2c + *(int*)(chunk + 0x48)));
-				*(unsigned int*)(v10 + 0x24 + *(int*)(chunk + 0x48)) = 0xffffffff;
-				if (*(int*)(chunk + 0x1e4) > 0xfe) {
-					fcn_004011f0(inputStream, (void*)(v10 + 0x28 + *(int*)(chunk + 0x48)));
+				*(float*)(v10 + 4 + chunk->f_48) = v14[0];
+				*(float*)(v10 + 0xc + chunk->f_48) = v14[1];
+				*(float*)(v10 + 0x14 + chunk->f_48) = v14[2];
+				vfs_ReadVec3(inputStream, (void*)(v10 + 0x2c + chunk->f_48));
+				*(unsigned int*)(v10 + 0x24 + chunk->f_48) = 0xffffffff;
+				if (chunk->f_1e4 > 0xfe) {
+					fcn_004011f0(inputStream, (void*)(v10 + 0x28 + chunk->f_48));
 				} else {
 					vfs_ReadByte(inputStream, &v15);
 					if ((v15 & 0xff) != 0xff) {
-						*(unsigned int*)(v10 + 0x28 + *(int*)(chunk + 0x48)) = v15 & 0xff;
+						*(unsigned int*)(v10 + 0x28 + chunk->f_48) = v15 & 0xff;
 					} else {
-						*(unsigned int*)(v10 + 0x28 + *(int*)(chunk + 0x48)) = 0xffffffff;
+						*(unsigned int*)(v10 + 0x28 + chunk->f_48) = 0xffffffff;
 					}
 				}
 				v11 += 1;
-			} while (v11 < *(int*)(chunk + 0x4c));
+			} while (v11 < chunk->f_4c);
 		}
-		if ((a2 != 0) && (a3 > 0) && (a4 == *(int*)(chunk + 0x1e4))) {
-			*(int*)(chunk + 0x1e8) = a3;
-			*(int*)(chunk + 0x200) = a2;
+		if ((a2 != 0) && (a3 > 0) && (a4 == chunk->f_1e4)) {
+			chunk->f_1e8.s32 = a3;
+			chunk->f_200.s32 = a2;
 			v3 = 1;
 		} else {
-			v10 = *(int*)(chunk + 0x1e4);
-			*(unsigned int*)(chunk + 0x1e8) = 1;
-			*(unsigned int*)(chunk + 0x200) = (unsigned int)m_alloc(v10 << 6, "d3_io_fl:LoadFastChunk(texset)");
+			v10 = chunk->f_1e4;
+			chunk->f_1e8.u32 = 1;
+			chunk->f_200.u32 = (unsigned int)m_alloc(v10 << 6, "d3_io_fl:LoadFastChunk(texset)");
 		}
 		v28 = 0;
-		if (*(int*)(chunk + 0x1e4) > 0) {
+		if (chunk->f_1e4 > 0) {
 			v6 = (char*)v15;
 			do {
 				v10 = v28 * 0x40;
@@ -141,30 +142,30 @@ int __cdecl d3_LoadFastChunk(unsigned int a0, unsigned int a1, int a2, int a3, i
 				if (v17[0] != 0) {
 					if (!v3) {
 						s = v17;
-						d = (char*)(*(int*)(chunk + 0x200) + v10);
+						d = (char*)(chunk->f_200.s32 + v10);
 						do {
 							*d = *s;
 							s += 1;
 							d += 1;
 						} while (*(d - 1) != 0);
 					}
-					v6 = d3_LoadOrReuseTexture((void*)(*(int*)(chunk + 0x200) + v10), v27, (((((unsigned int)v31 << 4) | (unsigned int)v33) << 1) | (unsigned int)v32) << 1 | 1,
+					v6 = d3_LoadOrReuseTexture((void*)(chunk->f_200.s32 + v10), v27, (((((unsigned int)v31 << 4) | (unsigned int)v33) << 1) | (unsigned int)v32) << 1 | 1,
 					    ((unsigned int)v23 << 4) | (unsigned int)v24[0]);
 				} else if (v16[0] != 0) {
 					if (!v3) {
 						s = v16;
-						d = (char*)(*(int*)(chunk + 0x200) + v10);
+						d = (char*)(chunk->f_200.s32 + v10);
 						do {
 							*d = *s;
 							s += 1;
 							d += 1;
 						} while (*(d - 1) != 0);
 					}
-					v6 = d3_LoadOrReuseTexture((void*)(*(int*)(chunk + 0x200) + v10), v27, (((((unsigned int)v31 << 4) | (unsigned int)v33) << 1) | (unsigned int)v32) << 1,
+					v6 = d3_LoadOrReuseTexture((void*)(chunk->f_200.s32 + v10), v27, (((((unsigned int)v31 << 4) | (unsigned int)v33) << 1) | (unsigned int)v32) << 1,
 					    ((unsigned int)v23 << 4) | (unsigned int)v24[0]);
 				} else if ((v18[0] != 0) && (!v3)) {
 					s = v18;
-					d = (char*)(*(int*)(chunk + 0x200) + v10);
+					d = (char*)(chunk->f_200.s32 + v10);
 					do {
 						*d = *s;
 						s += 1;
@@ -177,23 +178,23 @@ int __cdecl d3_LoadFastChunk(unsigned int a0, unsigned int a1, int a2, int a3, i
 					v25 = -1;
 				}
 				v10 = 0;
-				if (*(int*)(chunk + 0x4c) > 0) {
+				if (chunk->f_4c > 0) {
 					do {
-						v11 = *(int*)(chunk + 0x48) + v10 * 0x38;
+						v11 = chunk->f_48 + v10 * 0x38;
 						if (*(int*)(v11 + 0x28) == v28) {
 							*(int*)(v11 + 0x24) = v25;
 						}
 						v10 += 1;
-					} while (v10 < *(int*)(chunk + 0x4c));
+					} while (v10 < chunk->f_4c);
 				}
 				v28 += 1;
-			} while (v28 < *(int*)(chunk + 0x1e4));
+			} while (v28 < chunk->f_1e4);
 		}
 		fcn_004011f0(inputStream, &v25);
-		*(char*)(chunk + 0x2a0) = (v25 & 0xff);
+		chunk->f_2a0 = (v25 & 0xff);
 		v11 = 0;
 		if (v25 > 0) {
-			v10 = (int)(chunk + 0xb4);
+			v10 = (int)(((unsigned char *) chunk) + 0xb4);
 			do {
 				vfs_ReadCString(inputStream, (char*)(v10 - 0x40));
 				vfs_ReadVec3(inputStream, (void*)v10);

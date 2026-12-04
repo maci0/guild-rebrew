@@ -6,6 +6,7 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
 BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch();
@@ -16,7 +17,7 @@ void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 int __cdecl cm_SendSetHE(int, char*);
 
 /* ADDRESS: GOLDDE 0x00533ce0 */
-void __cdecl he_InitStreife(char* e)
+void __cdecl he_InitStreife(HE_ACTION_RECORD* e)
 {
 	int cand[8];
 	int order[8];
@@ -32,18 +33,18 @@ void __cdecl he_InitStreife(char* e)
 	int i;
 
 	n = 0;
-	if ((e[0x78] & 4) != 0) {
+	if ((e->flags.c & 4) != 0) {
 		return;
 	}
-	*(pos14_7f4c00*) (e + 0x44) = gm_GameTime;
+	*(pos14_7f4c00*) (((char *) e) + 0x44) = gm_GameTime;
 	memset(cand, 0xff, sizeof(cand));
-	me = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xac));
+	me = gm_StartFilteredEntitySearch(1, 1, e->f_ac.s32);
 	for (o = gm_StartFilteredEntitySearch(1, 6); o != 0; o = gm_FindNextFilteredEntity()) {
 		if (n >= 8) {
 			break;
 		}
 		a = o->f_61.p;
-		if (a != 0 && o->entity_id.s32 != me->entity_id.s32 && o->entity_id.s32 != *(int*) (e + 0xb0) && o->type.c != 0x47) {
+		if (a != 0 && o->entity_id.s32 != me->entity_id.s32 && o->entity_id.s32 != e->f_b0 && o->type.c != 0x47) {
 			b = me->f_61.p;
 			dx = *(float*) (a + 0x4c) - *(float*) (b + 0x4c);
 			dy = *(float*) (a + 0x50) - *(float*) (b + 0x50);
@@ -54,21 +55,21 @@ void __cdecl he_InitStreife(char* e)
 		}
 	}
 	if (n != 0) {
-		memset(e + 0xb4, 0xff, 16);
+		memset(((char *) e) + 0xb4, 0xff, 16);
 		gm_GenerateShuffledIndices(n, order);
 		for (i = 0; i < n; i++) {
 			if (i >= 4) {
 				break;
 			}
-			((int*) (e + 0xb4))[i] = cand[order[i]];
+			((int*) (((char *) e) + 0xb4))[i] = cand[order[i]];
 		}
 	}
-	sprintf(buf, "STREIFE_INIT: Target: %i, Way: %i, %i, %i, %i, Start: %i", *(int*) (e + 0xac), *(int*) (e + 0xb4),
-	    *(int*) (e + 0xb8), *(int*) (e + 0xbc), *(int*) (e + 0xc0), *(int*) (e + 0xb0));
-	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
-	gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 0, 1);
-	*(int*) (e + 0xd8) = 0;
-	e[0xdc] = 0;
-	*(int*) (e + 0xd4) = -1;
-	*(int*) (e + 0x84) = cm_SendSetHE(0, e);
+	sprintf(buf, "STREIFE_INIT: Target: %i, Way: %i, %i, %i, %i, Start: %i", e->f_ac.s32, e->f_b4.s32,
+	    e->f_b8, e->f_bc, e->f_c0, e->f_b0);
+	*(pos14_7f4c00*) (((char *) e) + 0x52) = gm_GameTime;
+	gm_AddTime((pos14_7f4c00*) (((char *) e) + 0x52), 0, 0, 1);
+	e->f_d8 = 0;
+	e->f_dc.c = 0;
+	e->f_d4 = -1;
+	e->f_84 = cm_SendSetHE(0, (char *) e);
 }

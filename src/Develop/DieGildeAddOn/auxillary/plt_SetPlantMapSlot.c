@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/auxillary/plant.h"
 #include "Develop/Units/d3/d3_object.h"
 
+#include "Develop/DieGildeAddOn/game/plant_info.h"
 extern int g_7728f8;
 
 typedef struct PLANT_SLOT {
@@ -80,7 +81,7 @@ selected:
 	slot->a = a2;
 	slot->b = a3;
 	if (info != 0) {
-		slot->d = *(unsigned char*) (info + 0x42);
+		slot->d = ((PLANT_INFO_VIEW*) info)->f_42.u8;
 	} else {
 		slot->d = 0;
 	}

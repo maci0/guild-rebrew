@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/Units/m_alloc/shp_shape_header.h"
 extern unsigned short shp_HalfPixelMask16;
 extern char str_d2_shp_NewShape[16];
 
@@ -17,7 +18,7 @@ int __cdecl shp_Convert24To16(char* raw)
 	int k;
 	unsigned short work[0x480];
 	int offs[0x360];
-	int* res;
+	SHP_SHAPE_HEADER* res;
 	char* p;
 	char* s;
 	int size;
@@ -30,17 +31,17 @@ int __cdecl shp_Convert24To16(char* raw)
 
 
 
-		*res = 0x32;
-		*(unsigned char*) ((char*) res + 0xc) = 1;
-		*(int*) ((char*) res + 0x26) = 0;
-		*(int*) ((char*) res + 0x2e) = 0;
+		res->f_0.s32 = 0x32;
+		res->f_c = 1;
+		res->f_26.s32 = 0;
+		res->f_2e.s32 = 0;
 		p = (char*) src + 0x36;
 		out = (char*) res + 0x36;
 		in = (char*) src + 0x32;
 		s = (char*) res + 0x32;
 		for (j = 0; j < *(unsigned short*) ((char*) src + 0xa); j++) {
 			*(int*) s = *in;
-			*res += 4;
+			res->f_0.s32 += 4;
 			offs[j] = (s - (char*) res);
 			for (i = 0; i < *(unsigned int*) in; i++) {
 				*(int*) out = (((unsigned int) *(int*) p * 2) / 3);
@@ -59,9 +60,9 @@ int __cdecl shp_Convert24To16(char* raw)
 					}
 				}
 				memcpy(out + 8, work, *(unsigned int*) (p + 4) * 2);
-				*(int*) ((char*) res + 0x26) += 1;
-				*(int*) ((char*) res + 0x2e) += *(int*) (p + 4);
-				*res += *(int*) (p + 4) * 2 + 8;
+				res->f_26.s32 += 1;
+				res->f_2e.s32 += *(int*) (p + 4);
+				res->f_0.s32 += *(int*) (p + 4) * 2 + 8;
 				p += *(int*) (p + 4) * 3 + 8;
 				out += *(int*) (out + 4) * 2 + 8;
 			}
@@ -70,9 +71,9 @@ int __cdecl shp_Convert24To16(char* raw)
 			p += 4;
 			out += 4;
 		}
-		*(int*) ((char*) res + 0x2a) = *res;
-		*res += *(unsigned short*) ((char*) res + 0xa) * 4;
-		shp_WriteFrameOffsets(offs, res);
+		res->f_2a.s32 = res->f_0.s32;
+		res->f_0.s32 += res->f_a.u16 * 4;
+		shp_WriteFrameOffsets(offs, (int *) res);
 		return (int) res;
 	}
 	size = *src - *(int*) ((char*) src + 0x2e);
@@ -81,10 +82,10 @@ int __cdecl shp_Convert24To16(char* raw)
 
 
 
-	*(int*) ((char*) res + 0x26) = -1;
-	*res = 0x32;
-	*(unsigned char*) ((char*) res + 0xc) = 1;
-	*(int*) ((char*) res + 0x2e) = 0;
+	res->f_26.s32 = -1;
+	res->f_0.s32 = 0x32;
+	res->f_c = 1;
+	res->f_2e.s32 = 0;
 	out = (char*) res + 0x32;
 	j = 0;
 	if (*(unsigned short*) ((char*) src + 0xa) != 0) {
@@ -106,10 +107,10 @@ int __cdecl shp_Convert24To16(char* raw)
 
 
 			size = *(unsigned short*) ((char*) src + 6) * 2;
-			*res += size; out += size;
+			res->f_0.s32 += size; out += size;
 			j++;
 		} while (j < *(unsigned short*) ((char*) src + 0xa));
 	}
-	*(int*) ((char*) res + 0x2a) = 0;
+	res->f_2a.s32 = 0;
 	return (int) res;
 }

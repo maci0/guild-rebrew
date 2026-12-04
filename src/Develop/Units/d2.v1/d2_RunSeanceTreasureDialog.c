@@ -2,6 +2,7 @@
 
 
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #pragma intrinsic(memset)
 
 // SIZE 0x21c
@@ -75,17 +76,18 @@ void __cdecl d2_RunSeanceTreasureDialog(char* e, char* res)
 	}
 	else {
 		char ev[0xf8];
+	HE_MESSAGE_HEADER* ev_record = (HE_MESSAGE_HEADER*) ev;
 
 		amt = MIN(MAX((int) (gm_CalcPersonWealth(gm_LocalPlayerSlot) * 0.25f), 0x27100), 0xc3500);
 		cm_RequestMoveCredits(((struct house*)gm_EntitySlotTable)[gm_LocalPlayerSlot].handle, -1, gm_ActiveTownIndex, amt);
 		memset(ev, 0, sizeof(ev));
 		ev[4] = 0x8e;
-		*(int*) (ev + 8) = ((struct house*)gm_EntitySlotTable)[gm_LocalPlayerSlot].handle;
-		*(int*) (ev + 0xc) = *(int*) (e + 1);
-		*(int*) (ev + 0x28) = (*(int*)&gm_GameTime);
-		*(int*) (ev + 0x2c) = (*(int*)&gm_GameTimeHour);
-		*(int*) (ev + 0x30) = gm_GameTimeSliceDword;
-		*(short*) (ev + 0x34) = gm_GameTimeTailWord;
+		ev_record->f_8.s32 = ((struct house*)gm_EntitySlotTable)[gm_LocalPlayerSlot].handle;
+		ev_record->f_c = *(int*) (e + 1);
+		ev_record->f_28 = (*(int*)&gm_GameTime);
+		ev_record->f_2c.s32 = (*(int*)&gm_GameTimeHour);
+		ev_record->f_30 = gm_GameTimeSliceDword;
+		ev_record->f_34.s16 = gm_GameTimeTailWord;
 		ev[0x36] = 1;
 		*(int*) (ev + 0x58) = amt;
 		cm_SendCopyEntityData(ev);

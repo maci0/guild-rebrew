@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* lpGebaeudePROT;
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -19,7 +20,7 @@ float __cdecl gm_CalcBuildingProductivity(unsigned char* buildingData, int count
 	int count;
 	int i;
 	char* typePrototype;
-	char* e;
+	ENTITY_SLOT* e;
 	char* ent;
 	int* arr;
 
@@ -31,12 +32,12 @@ float __cdecl gm_CalcBuildingProductivity(unsigned char* buildingData, int count
 	bonus = 0.0f;
 	typePrototype = (char*)&((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(int) *buildingData];
 	a = gm_GetBuildingTechEffect(buildingData, 1, 1) * 0.01 + 1.0;
-	e = gm_FindBuildingOwner((int) buildingData);
+	e = (ENTITY_SLOT*) gm_FindBuildingOwner((int) buildingData);
 	if (e == 0) {
-		e = (char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[(int) *(unsigned short*) (buildingData + 0x27)];
+		e = (ENTITY_SLOT*) &((ENTITY_RECORD*)gm_EntitySlotTable)[(int) *(unsigned short*) (buildingData + 0x27)];
 	}
-	if (*(unsigned char*) (e + 2) == 6 || *(unsigned char*) (e + 2) == 7) {
-		f = (*(unsigned char*) (e + 0x81) * 0.000992063492063492);
+	if (e->entity_state.u8 == 6 || e->entity_state.u8 == 7) {
+		f = (e->slot_name.u8[1] * 0.000992063492063492);
 	} else {
 		f = 0.0f;
 	}

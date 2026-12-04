@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int g_772f2c;
 extern unsigned short* cut_ActivePlayerEntity;
 extern unsigned short* cut_CombatDefenderEntity;
@@ -66,7 +67,7 @@ void __cdecl cut_UpdateCombatTeamOrders(char* a0)
 				continue;
 			}
 			x = gm_FindOrCreateEntitySlot(a0, e);
-			x[0] = *(int*) (e + 4);
+			x[0] = ((ENTITY_SLOT*) e)->entity_id.s32;
 			x[1] = 2;
 			x[4] = *(int*) (t + 4);
 		} else {
@@ -76,7 +77,7 @@ void __cdecl cut_UpdateCombatTeamOrders(char* a0)
 				continue;
 			}
 			x = gm_FindOrCreateEntitySlot(a0, e);
-			x[0] = *(int*) (e + 4);
+			x[0] = ((ENTITY_SLOT*) e)->entity_id.s32;
 			x[1] = 3;
 			x[4] = col;
 			x[5] = row;

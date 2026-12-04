@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 char str_NACHRICHTEN_DOMIZIL_12[] = "_NACHRICHTEN_DOMIZIL_12";
 
 
@@ -10,6 +12,6 @@ void __cdecl he_MessageBoxQuickjump(int, int, void*, int, int, int, int, int, vo
 void __cdecl he_NotifyDomizilStatus(void* recipient, void* subject, int variant)
 {
 	io_FormatTextBuffer(io_MessageFormatBuf, 0x4070, subject, variant + 0x4071);
-	he_MessageBoxQuickjump(*(int*) ((char*) recipient + 4), -1, io_MessageFormatBuf, 1, 0x5ec,
-	    *(int*) ((char*) subject + 1), -1, 0, str_NACHRICHTEN_DOMIZIL_12);
+	he_MessageBoxQuickjump(((ENTITY_SLOT*) recipient)->entity_id.s32, -1, io_MessageFormatBuf, 1, 0x5ec,
+	    ((BUILDING_RECORD*) subject)->entity_id.s32, -1, 0, str_NACHRICHTEN_DOMIZIL_12);
 }

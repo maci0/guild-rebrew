@@ -2,6 +2,7 @@
 
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct Cmd {
 	int handle;
 	unsigned short text;
@@ -97,7 +98,7 @@ int __cdecl gm_HandleMsg24FineWorkshop(Cmd* cmd)
 		if (*shop == 'G') {
 			io_FormatTextBuffer(text, cmd->text + 0x12e7, ((Player*)gm_TownTable)[0].name);
 		} else {
-			io_FormatTextBuffer(text, cmd->text + 0x12e7, ((Player*)gm_TownTable)[*(int*) (work + 0x65)].name, amount);
+			io_FormatTextBuffer(text, cmd->text + 0x12e7, ((Player*)gm_TownTable)[((BUILDING_RECORD*) work)->f_65.s32].name, amount);
 		}
 		he_PostEntityMessage(e->handle, e->handle, text, 0x100 < strlen(text), 0x5ef, 0);
 	}

@@ -9,6 +9,7 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
 
@@ -26,32 +27,32 @@ void __cdecl he_RunAction0x9d(char* u)
 	char* h2;
 	ENTITY_RECORD* h;
 
-	if (*(int*) (u + 0x70) != -1 && *(int*) (u + 0x70) != -2) {
+	if (((HE_ACTION_RECORD*) u)->f_70 != -1 && ((HE_ACTION_RECORD*) u)->f_70 != -2) {
 		if (u[0x78] & 4) {
 			return;
 		}
-		if (*(int*) (u + 0x84) != -1 && cm_GetCommandStatus(*(int*) (u + 0x84)) == 0) {
+		if (((HE_ACTION_RECORD*) u)->f_84 != -1 && cm_GetCommandStatus(((HE_ACTION_RECORD*) u)->f_84) == 0) {
 			return;
 		}
-		*(int*) (u + 0x84) = -1;
+		((HE_ACTION_RECORD*) u)->f_84 = -1;
 		*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
-		h2 = gm_LookupEntityRecordById(*(int*) (u + 0xb0));
-		if (h2 == 0 || (&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (u + 8)])->entity_index == 0xffff) {
-			*(int*) (u + 0x84) = cm_SendSetHE(-1, u);
+		h2 = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_b0);
+		if (h2 == 0 || (&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house])->entity_index == 0xffff) {
+			((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
 			return;
 		}
-		h = ((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[*(unsigned short*) (u + 8)]);
-		switch (*(int*) (u + 0x70)) {
+		h = ((ENTITY_RECORD *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house]);
+		switch (((HE_ACTION_RECORD*) u)->f_70) {
 		case 0:
-			he_DispatchZigeunerEvent(h, h2, *(int*) (u + 0xac));
+			he_DispatchZigeunerEvent(h, h2, ((HE_ACTION_RECORD*) u)->f_ac.s32);
 			gm_AddTime((pos14_7f4c00*) (u + 0x52), 0x18, 0, 0);
-			*(short*) (u + 0x56) = 6;
-			*(int*) (u + 0x58) = gm_RandomMod(4) * 15 + 5;
-			*(int*) (u + 0x84) = cm_SendSetHE(1, u);
+			((HE_ACTION_RECORD*) u)->f_56.s16 = 6;
+			((HE_ACTION_RECORD*) u)->f_58 = gm_RandomMod(4) * 15 + 5;
+			((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(1, u);
 			break;
 		case 1:
-			he_ChargeOrCurseZigeuner(h, *(int*) (u + 0xac));
-			*(int*) (u + 0x84) = cm_SendSetHE(-1, u);
+			he_ChargeOrCurseZigeuner(h, ((HE_ACTION_RECORD*) u)->f_ac.s32);
+			((HE_ACTION_RECORD*) u)->f_84 = cm_SendSetHE(-1, u);
 			break;
 		}
 	} else {

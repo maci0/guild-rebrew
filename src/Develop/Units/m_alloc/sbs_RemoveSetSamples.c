@@ -2,15 +2,17 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-char* __cdecl sbs_FindSet(char* name);
+#include "Develop/Units/Msx/sbs_sample_entry.h"
+#include "Develop/Units/Msx/sbs_set_record.h"
+SBS_SET_RECORD* __cdecl sbs_FindSet(char* name);
 void __cdecl m_FreeTracked(void* p);
 
 /* ADDRESS: GOLDTL 0x00424130 */
 int __cdecl sbs_RemoveSetSamples(char* set, char* name)
 {
-	char* scope;
-	char* e;
-	char* prev;
+	SBS_SET_RECORD* scope;
+	SBS_SAMPLE_ENTRY* e;
+	SBS_SAMPLE_ENTRY* prev;
 	char* next;
 	int r;
 
@@ -19,15 +21,15 @@ int __cdecl sbs_RemoveSetSamples(char* set, char* name)
 	scope = sbs_FindSet(set);
 	if (scope != 0) {
 		if (name != 0) {
-			for (e = *(char**) (scope + 0x38); e != 0; e = *(char**) (e + 0x104)) {
-				if (strcmp(e, name) == 0) {
+			for (e = (SBS_SAMPLE_ENTRY*) scope->f_38.p; e != 0; e = (SBS_SAMPLE_ENTRY*) e->f_104) {
+				if (strcmp((char *) e, name) == 0) {
 					if (prev != 0) {
-						*(char**) (prev + 0x104) = *(char**) (e + 0x104);
+						prev->f_104 = e->f_104;
 					} else {
-						*(char**) (scope + 0x38) = *(char**) (e + 0x104);
+						scope->f_38.p = e->f_104;
 					}
-					*(int*) (scope + 0x34) -= *(int*) (e + 0x100);
-					*(int*) (sbs_BankManager + 0x34) -= *(int*) (e + 0x100);
+					scope->f_34 -= e->f_100;
+					*(int*) (sbs_BankManager + 0x34) -= e->f_100;
 					m_FreeTracked(e);
 					g_6b7d6c++;
 					break;
@@ -35,16 +37,16 @@ int __cdecl sbs_RemoveSetSamples(char* set, char* name)
 				prev = e;
 			}
 		} else {
-			e = *(char**) (scope + 0x38);
+			e = (SBS_SAMPLE_ENTRY*) scope->f_38.p;
 			while (e != 0) {
-				next = *(char**) (e + 0x104);
-				*(int*) (scope + 0x34) -= *(int*) (e + 0x100);
-				*(int*) (sbs_BankManager + 0x34) -= *(int*) (e + 0x100);
+				next = e->f_104;
+				scope->f_34 -= e->f_100;
+				*(int*) (sbs_BankManager + 0x34) -= e->f_100;
 				m_FreeTracked(e);
 				g_6b7d6c++;
 				e = next;
 			}
-			*(char**) (scope + 0x38) = 0;
+			scope->f_38.p = 0;
 		}
 	} else {
 		r = -1;

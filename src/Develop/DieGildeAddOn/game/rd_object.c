@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "Develop/Units/d3/d3_object_view_tl.h"
 int __cdecl vfs_ReadByte(void* stream, void* dst);
 char* __cdecl vfs_ReadCString(void* stream, char* dst);
 int __cdecl vfs_ReadDword(void* stream, void* dst);
@@ -9,7 +10,7 @@ void __cdecl vfs_ReadVec3(void* stream, void* dst);
 void __cdecl ReportClientMessage(const char* msg);
 void __cdecl d3_SetNodePosition(char* object, void* vector);
 void __cdecl d3_SetObjectRotation(char* object, void* vector);
-char* __cdecl d3_SpawnObject(int kind, char* name);
+D3_OBJECT_VIEW_TL* __cdecl d3_SpawnObject(int kind, char* name);
 void __cdecl d3_RegisterSceneObjectTl(char* object);
 void __cdecl d3_AppendObjectSibling(char* object, char* sibling);
 void __cdecl d3_AttachSceneNode(char* object, char* child);
@@ -122,10 +123,10 @@ char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsign
 			}
 		}
 		object = d3_SpawnObject(kind, name);
-		kind = *(int*) (object + 0x218);
-		*(int*) (object + 0x204) = aux_a;
-		*(int*) (object + 0x220) = aux_b;
-		*(char**) (object + 0x1fc) = parent;
+		kind = ((D3_OBJECT_VIEW_TL*) object)->flags2.s32;
+		((D3_OBJECT_VIEW_TL*) object)->f_204.s32 = aux_a;
+		((D3_OBJECT_VIEW_TL*) object)->art_kopie = aux_b;
+		((D3_OBJECT_VIEW_TL*) object)->eltern.p = parent;
 		if (parent != 0) {
 			object[0x214] = (object[0x214] & 0xfe);
 		}
@@ -270,14 +271,14 @@ char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsign
 				if (version >= 0x3a6c000cu) {
 					vfs_ReadDword(stream, object + 0x8c);
 				} else {
-					*(int*) (object + 0x8c) = 0x3f800000;
+					((D3_OBJECT_VIEW_TL*) object)->f_8c.s32 = 0x3f800000;
 				}
-				*(int*) (object + 0x90) = *(int*) (object + 0x84);
-				*(int*) (object + 0x94) = *(int*) (object + 0x88);
-				*(int*) (object + 0x98) = *(int*) (object + 0x8c);
-				*(int*) (object + 0x84) = 0;
-				*(int*) (object + 0x88) = 0;
-				*(int*) (object + 0x8c) = 0;
+				((D3_OBJECT_VIEW_TL*) object)->f_90.s32 = ((D3_OBJECT_VIEW_TL*) object)->f_84.s32;
+				((D3_OBJECT_VIEW_TL*) object)->f_94.s32 = ((D3_OBJECT_VIEW_TL*) object)->f_88.s32;
+				((D3_OBJECT_VIEW_TL*) object)->f_98.s32 = ((D3_OBJECT_VIEW_TL*) object)->f_8c.s32;
+				((D3_OBJECT_VIEW_TL*) object)->f_84.s32 = 0;
+				((D3_OBJECT_VIEW_TL*) object)->f_88.s32 = 0;
+				((D3_OBJECT_VIEW_TL*) object)->f_8c.s32 = 0;
 				vfs_ReadVec3(stream, object + 0x5c);
 				vfs_ReadVec3(stream, object + 0x4c);
 				if (version >= 0x3a6c00a1u) {
@@ -298,18 +299,18 @@ char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsign
 					}
 				} else {
 					for (i = 0; i < 7; i++) {
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x28) = *(int*) (object + 0x90);
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x24) = *(int*) (object + 0x94);
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x2c) = *(int*) (object + 0x98);
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x00) = *(int*) (object + 0x4c);
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x04) = *(int*) (object + 0x50);
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x08) = *(int*) (object + 0x54);
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x18) = *(int*) (object + 0x5c);
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x1c) = *(int*) (object + 0x60);
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x20) = *(int*) (object + 0x64);
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x0c) = *(int*) (object + 0x90);
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x10) = *(int*) (object + 0x94);
-						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x14) = *(int*) (object + 0x98);
+						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x28) = ((D3_OBJECT_VIEW_TL*) object)->f_90.s32;
+						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x24) = ((D3_OBJECT_VIEW_TL*) object)->f_94.s32;
+						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x2c) = ((D3_OBJECT_VIEW_TL*) object)->f_98.s32;
+						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x00) = ((D3_OBJECT_VIEW_TL*) object)->f_4c.s32;
+						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x04) = ((D3_OBJECT_VIEW_TL*) object)->f_50.s32;
+						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x08) = ((D3_OBJECT_VIEW_TL*) object)->f_54.s32;
+						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x18) = ((D3_OBJECT_VIEW_TL*) object)->f_5c.s32;
+						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x1c) = ((D3_OBJECT_VIEW_TL*) object)->f_60.s32;
+						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x20) = ((D3_OBJECT_VIEW_TL*) object)->f_64.s32;
+						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x0c) = ((D3_OBJECT_VIEW_TL*) object)->f_90.s32;
+						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x10) = ((D3_OBJECT_VIEW_TL*) object)->f_94.s32;
+						*(int*) (RD_LIGHTS(object) + i * 0x38 + 0x14) = ((D3_OBJECT_VIEW_TL*) object)->f_98.s32;
 					}
 				}
 			}
@@ -331,7 +332,7 @@ char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsign
 		}
 	} else {
 		object = d3_SpawnObject(1, "STRANGEFUCK");
-		*(char**) (object + 0x1fc) = parent;
+		((D3_OBJECT_VIEW_TL*) object)->eltern.p = parent;
 		if (parent != 0) {
 			object[0x214] = (object[0x214] & 0xfe);
 		}
@@ -342,7 +343,7 @@ char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsign
 	if (b != 0) {
 		d3_AttachSceneNode(object, rd_object(stream, object, version, resources));
 	}
-	if (*(char**) (object + 0x1fc) == 0 && placeholder == 0) {
+	if (((D3_OBJECT_VIEW_TL*) object)->eltern.p == 0 && placeholder == 0) {
 		d3_RegisterSceneObjectTl(object);
 	}
 	vfs_ReadByte(stream, &sibling);
@@ -359,10 +360,11 @@ char* __cdecl rd_object(void* stream, char* parent, unsigned int version, unsign
 		d3_ReadObjectEvents(stream, object);
 	}
 	if (object != 0) {
-		if (*(int*) (object + 0x218) != 0 && *(int*) (object + 0x220) != 4 && *(int*) (object + 0x220) != 3 && *(int*) (object + 0x220) != 2) {
-			*(int*) (object + 0x224) = 0;
+		if (((D3_OBJECT_VIEW_TL*) object)->flags2.s32 != 0 && ((D3_OBJECT_VIEW_TL*) object)->art_kopie != 4 && ((D3_OBJECT_VIEW_TL*) object)->art_kopie != 3 &&
+			((D3_OBJECT_VIEW_TL*) object)->art_kopie != 2) {
+			((D3_OBJECT_VIEW_TL*) object)->unbekannt_220.s32 = 0;
 		} else {
-			*(int*) (object + 0x224) = -1;
+			((D3_OBJECT_VIEW_TL*) object)->unbekannt_220.s32 = -1;
 		}
 		if (resources != 0 && RD_DRAW(object) != 0) {
 			for (off = 0; off < 3; off++) {

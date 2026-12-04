@@ -4,18 +4,19 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#include "Develop/DieGildeAddOn/command/cm_cancel_character_actions_cmd.h"
 int __cdecl sprintf(char*, char*, ...);
 char* __cdecl ch_FindCharacterByName(char*);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 void __cdecl ch_CreateAction(char*, int, int);
 
 /* ADDRESS: GOLDDE 0x004b7fa0 */
-int __cdecl cm_ExCancelCharacterActions(char* x, char* out)
+int __cdecl cm_ExCancelCharacterActions(CM_CANCEL_CHARACTER_ACTIONS_CMD* x, char* out)
 {
 	char buf[0x80];
 	char* o;
 
-	sprintf(buf, g_68b0d8, *(int*) (x + 0x10));
+	sprintf(buf, g_68b0d8, x->f_10);
 	o = ch_FindCharacterByName(buf);
 	if (o == 0)
 		return 2;

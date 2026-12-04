@@ -3,6 +3,7 @@
 
 #include "Develop/Units/d3/d3_animation.h"
 
+#include "Develop/Units/d3/d3_building_anim_slot.h"
 extern int gv_00675318;
 extern int ch_AttachFrameValue;
 void __cdecl vfs_ToSlashes(char* name);
@@ -54,14 +55,14 @@ char* __cdecl ch_AttachAni(char* obj, char* name, unsigned char force)
             return 0;
         }
         if (d3_GetContextIndex(*(int*) (obj + 0x88)) == 0) {
-            *(int*) (anim + 0x3c) = -1;
+            ((D3_BUILDING_ANIM_SLOT*) anim)->f_3c = -1;
         } else {
 #if defined(REBREW_GOLDDE)
             int frame = ch_AttachFrameValue;
 #else
             int frame = gv_00675318;
 #endif
-            *(int*) (anim + 0x3c) = frame;
+            ((D3_BUILDING_ANIM_SLOT*) anim)->f_3c = frame;
         }
     }
     *(char**) (obj + 0x70) = anim;

@@ -2,6 +2,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_EntitySlotTable[];
 extern char g_6a5e88[];
 extern char gm_ActiveTownIndex;
@@ -28,7 +29,7 @@ void __cdecl gm_AddTime(int*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00555510 */
 /* ADDRESS: GOLDDE 0x0053b8c0 */
-void __cdecl gm_SimulateWirtshaus(char* action)
+void __cdecl gm_SimulateWirtshaus(HE_ACTION_RECORD* action)
 {
 	struct {
 		unsigned char* p0;
@@ -49,8 +50,8 @@ void __cdecl gm_SimulateWirtshaus(char* action)
 	char* p;
 	OBJECT_INSTANCE* q;
 
-	if (*(int*) (action + 0x70) == -2) {
-		he_FreeAction(action);
+	if (action->f_70 == -2) {
+		he_FreeAction((char *) action);
 		return;
 	}
 	count = sizeof(ent); dst = (char*) ent;
@@ -89,10 +90,10 @@ void __cdecl gm_SimulateWirtshaus(char* action)
 			p += 0xc;
 		} while ((*(int*) p = (int) gm_FindNextFilteredEntity()) != 0);
 	}
-	if (*(int*) (action + 0x70) != 0) {
+	if (action->f_70 != 0) {
 		return;
 	}
-	i = *(int*) (action + 0xac);
+	i = action->f_ac.s32;
 	end = i + 0x180;
 	for (; i < end; i++) {
 		if (gm_FindMatchingSimEntry((short*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[i]), (int*) ent, &idx) != 0) {
@@ -165,14 +166,14 @@ void __cdecl gm_SimulateWirtshaus(char* action)
 			}
 		}
 	}
-	*(int*) (action + 0xac) = end;
+	action->f_ac.s32 = end;
 	if (end >= 0x300) {
-		*(int*) (action + 0xac) = 0;
-		*(int*) (action + 0xb0) = 0;
-		*(int*) (action + 0x52) = *(int*) (action + 0x52) + 1;
-		*(unsigned short*) (action + 0x56) = 0x16;
-		*(int*) (action + 0x58) = 0x1e;
+		action->f_ac.s32 = 0;
+		action->f_b0 = 0;
+		action->f_52 = action->f_52 + 1;
+		action->f_56.u16 = 0x16;
+		action->f_58 = 0x1e;
 		return;
 	}
-	gm_AddTime((int*) (action + 0x52), 0, 0xf, 0);
+	gm_AddTime((int*) (((char *) action) + 0x52), 0, 0xf, 0);
 }

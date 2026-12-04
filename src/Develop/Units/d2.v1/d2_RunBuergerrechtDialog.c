@@ -15,6 +15,7 @@
 
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 typedef struct {
 	char b[0x2f4];
 } Row5a92;
@@ -115,9 +116,9 @@ void __cdecl d2_RunBuergerrechtDialog(char* p)
 						rep stosb
 					}
 				}
-				*(int*) (msg + 8) = ent->entity_id;
+				((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ent->entity_id;
 				msg[4] = 0x69;
-				*(int*) (msg + 0xc) = -1;
+				((HE_MESSAGE_HEADER*) msg)->f_c = -1;
 				msg[0x36] = 9;
 				*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
 				if (d2_IsTutorialInactive() == 0) {
@@ -156,9 +157,9 @@ void __cdecl d2_RunBuergerrechtDialog(char* p)
 								rep stosb
 							}
 						}
-						*(int*) (msg + 8) = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id;
+						((HE_MESSAGE_HEADER*) msg)->f_8.s32 = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_id;
 						msg[4] = 0x69;
-						*(int*) (msg + 0xc) = -1;
+						((HE_MESSAGE_HEADER*) msg)->f_c = -1;
 						msg[0x36] = 9;
 						*(pos14_7f4c00*) (msg + 0x28) = st;
 						msg[0x58] = 2;

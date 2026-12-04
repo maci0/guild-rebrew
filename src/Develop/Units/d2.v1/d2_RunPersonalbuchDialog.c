@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char str_Buch[5];
 extern char str_Buch_Personalbuch_2[20];
 extern char str_Buch_Personalbuch_3[20];
@@ -136,6 +137,7 @@ void __cdecl d2_RunPersonalbuchDialog(char* building, char* winCtx)
 	int hE;
 	Row gage;
 	char pkt[0xfc];
+	HE_MESSAGE_HEADER* pkt_record = (HE_MESSAGE_HEADER*) pkt;
 	Row rows[12];
 	char txtName[0x60];
 	char txtNum[0x80];
@@ -381,16 +383,16 @@ after_gage:
 			}
 		}
 		memset(pkt, 0, 0xf8);
-		*(int*) (pkt + 0x0c) = *(int*) (building + 1);
-		*(unsigned char*) (pkt + 4) = 7;
-		*(unsigned char*) (pkt + 0x36) = 1;
-		*(int*) (pkt + 0x30) = *(int*) 0x7f4c08;
+		pkt_record->f_c = *(int*) (building + 1);
+		pkt_record->f_4.u8 = 7;
+		pkt_record->f_36.u8 = 1;
+		pkt_record->f_30 = *(int*) 0x7f4c08;
 		*(int*) (pkt + 0x5c) = 1;
-		*(int*) (pkt + 8) = *(int*) (0x7f4ca4
+		pkt_record->f_8.s32 = *(int*) (0x7f4ca4
 		                             + *(unsigned short*) 0x774970 * 0x21c);
-		*(int*) (pkt + 0x28) = *(int*) 0x7f4c00;
-		*(int*) (pkt + 0x2c) = *(int*) ADDR_7F4C04;
-		*(unsigned short*) (pkt + 0x34) = *(unsigned short*) 0x7f4c0c;
+		pkt_record->f_28 = *(int*) 0x7f4c00;
+		pkt_record->f_2c.s32 = *(int*) ADDR_7F4C04;
+		pkt_record->f_34.u16 = *(unsigned short*) 0x7f4c0c;
 		if (gm_CheckEntityType((int) building)) {
 			*(int*) (pkt + 0x5c) = -1;
 		} else {
@@ -416,15 +418,15 @@ packet2:
 			io_AppendText((char*) 0x6811b0);
 		}
 		memset(pkt, 0, 0xf8);
-		*(unsigned char*) (pkt + 4) = 0x31;
-		*(unsigned char*) (pkt + 0x36) = 1;
-		*(int*) (pkt + 0x0c) = *(int*) (building + 1);
-		*(int*) (pkt + 8) = *(int*) (0x7f4ca4
+		pkt_record->f_4.u8 = 0x31;
+		pkt_record->f_36.u8 = 1;
+		pkt_record->f_c = *(int*) (building + 1);
+		pkt_record->f_8.s32 = *(int*) (0x7f4ca4
 		                             + *(unsigned short*) 0x774970 * 0x21c);
-		*(int*) (pkt + 0x28) = *(int*) 0x7f4c00;
-		*(int*) (pkt + 0x2c) = *(int*) ADDR_7F4C04;
-		*(unsigned short*) (pkt + 0x34) = *(unsigned short*) 0x7f4c0c;
-		*(int*) (pkt + 0x30) = *(int*) 0x7f4c08;
+		pkt_record->f_28 = *(int*) 0x7f4c00;
+		pkt_record->f_2c.s32 = *(int*) ADDR_7F4C04;
+		pkt_record->f_34.u16 = *(unsigned short*) 0x7f4c0c;
+		pkt_record->f_30 = *(int*) 0x7f4c08;
 		*(int*) (pkt + 0x5c) = *(int*) (gage.obj + 4);
 		cm_SendCopyEntityData(pkt);
 		for (i = 0; i < 3; i++) {

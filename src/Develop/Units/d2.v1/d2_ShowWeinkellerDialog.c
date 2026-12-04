@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char g_14a5320[];
 extern char gm_EntitySlotTable[];
 extern int io_RightButtonReleased;
@@ -47,7 +48,7 @@ void __cdecl d2_ShowWeinkellerDialog(void)
 		else if ((mode = *&d2_DialogButtonAction) == WEINKELLER_OK_ACTION) {
 			n = 0;
 			if (gm_CountChildren(slot, &n) != 0) {
-				gm_ApplyEntityHealthDelta(*(unsigned short*) slot, -2000);
+				gm_ApplyEntityHealthDelta(((ENTITY_SLOT*) slot)->entity_index.u16, -2000);
 			}
 			else {
 				d2_ShowModalMessageBox((char*) *(int*) ((int) &g_14a5320 + (n != 0 ? 0x42d3 : 0x42d2) * 4), 0);

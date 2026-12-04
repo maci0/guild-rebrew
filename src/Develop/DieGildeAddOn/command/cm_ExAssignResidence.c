@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/cm_assign_residence_cmd.h"
 typedef struct Kind {
 	unsigned char type;
 	char pad1[0x24c];
@@ -27,18 +28,18 @@ void __cdecl gm_GetBuildingSlotLimits(int, struct BUILDING_SLOT_LIMITS*);
 /* ADDRESS: GOLD 0x004cab40 */
 /* ADDRESS: GOLDTL 0x004cb6f0 */
 /* ADDRESS: GOLDDE 0x004b8ed0 */
-int __cdecl cm_ExAssignResidence(char* a1, char* out)
+int __cdecl cm_ExAssignResidence(CM_ASSIGN_RESIDENCE_CMD* a1, char* out)
 {
 	struct BUILDING_SLOT_LIMITS info;
 	unsigned char* e;
 	unsigned char* old;
 	ENTITY_SLOT* p;
 
-	e = gm_StartFilteredEntitySearch(1, 1, *(int*) (a1 + 0x10));
+	e = gm_StartFilteredEntitySearch(1, 1, a1->f_10);
 	if (e == 0)
 		return 1;
-	p = (ENTITY_SLOT*) gm_LookupEntityRecordById(*(int*) (a1 + 0x14));
-	if (p == 0 && *(int*) (a1 + 0x14) != -1)
+	p = (ENTITY_SLOT*) gm_LookupEntityRecordById(a1->f_14);
+	if (p == 0 && a1->f_14 != -1)
 		return 1;
 	if (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[e[0]].category == 1) {
 		gm_GetBuildingSlotLimits(e[0], &info);

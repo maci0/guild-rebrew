@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/cutscene_record.h"
 void* __cdecl cm_ChkCutsceneReady(void* p);
-void* __cdecl cut_FindCutsceneById(int id);
+CUTSCENE_RECORD* __cdecl cut_FindCutsceneById(int id);
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 
 /* Attach counterpart of 0x004cd500: rejects an already attached command, marks
@@ -11,7 +12,7 @@ ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 /* ADDRESS: GOLDDE 0x004bad70 */
 int __cdecl cm_ExCutsceneReady(int* a, unsigned char* result)
 {
-	void* rec;
+	CUTSCENE_RECORD* rec;
 	ENTITY_SLOT* e;
 	int i;
 
@@ -26,7 +27,7 @@ int __cdecl cm_ExCutsceneReady(int* a, unsigned char* result)
 	}
 	rec = cut_FindCutsceneById(*(int*) ((char*) a + 0x10));
 	if (rec != 0) {
-		*(int*) ((char*) rec + 0x28) = 1;
+		rec->f_28 = 1;
 	}
 	for (i = 0; i < 16; i++) {
 		e = gm_LookupEntityRecordById(*(int*) ((char*) a + 0x14 + i * 4));

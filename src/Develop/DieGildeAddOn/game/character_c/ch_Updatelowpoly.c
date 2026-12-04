@@ -1,6 +1,9 @@
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/ch_action_record.h"
+#include "Develop/Units/d3/d3_anim.h"
+#include "Develop/Units/d3/d3_building_anim_slot.h"
 extern char d3_Universes[];
 
 #if defined(REBREW_GOLD)
@@ -20,7 +23,7 @@ void __cdecl d3_UpdateObjectLighting(char*);
 int __cdecl CompareVector3WithinTolerance(float*, float*, float);
 void __cdecl d3_SetNodePosition(char*, float*);
 void __cdecl d3_SetObjectRotation(char*, float*);
-int __cdecl d3_FindAnimByName(char*);
+D3_ANIM* __cdecl d3_FindAnimByName(char*);
 void __cdecl d3_LoadAnimStream(char*, char*, int);
 char* __cdecl d3_AttachAnimationToContext(char*, char*, D3_ANIMATION_OPTIONS);
 char* __cdecl vfs_ToSlashes(char*);
@@ -176,7 +179,7 @@ void __cdecl d3_UpdateObjectLighting(char*);
 void __cdecl d3_SetObjectPosition(void*, float*);
 int __cdecl d3_GetContextIndex(void*);
 void __cdecl ch_EnsureCharacterMeshes(char*);
-char* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(), unsigned char, int, ...);
+CH_ACTION_RECORD* __cdecl ch_CreateQueuedAction(char*, void (__cdecl*)(), unsigned char, int, ...);
 void __cdecl evt_LogScriptError(char*, int, const char*);
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -322,7 +325,7 @@ void __cdecl ch_Updatelowpoly(char* obj)
 					return;
 				}
 				*(int*) (*(char**) (*(char**) (obj + 0x22c) + 0x1cc) + 0x328) = **(int**) (obj + 0x70);
-				*(int*) (anim + 0x3c) = -1;
+				((D3_BUILDING_ANIM_SLOT*) anim)->f_3c = -1;
 				return;
 			}
 			if (*(char**) (obj + 0x70) == 0

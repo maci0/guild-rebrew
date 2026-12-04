@@ -1,6 +1,8 @@
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_ActiveTownIndex;
 
-char* __cdecl gm_LookupEntityRecordById(int a1);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a1);
 int __cdecl gm_GetSeasonTreasury(char* entity, char season);
 void __cdecl cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
 void __cdecl he_FreeAction(void* u);
@@ -9,7 +11,7 @@ float __cdecl gm_ApplyEntityHealthDelta(unsigned short id, int delta);
 /* Releases every played sound of the behaviour when its counter ran out. */
 /* ADDRESS: GOLDTL 0x0057a180 */
 /* ADDRESS: GOLDDE 0x0055ffe0 */
-void __cdecl he_RunDeathPactCollection(char* action)
+void __cdecl he_RunDeathPactCollection(HE_ACTION_RECORD* action)
 {
 	char* entity;
 	char* sound;
@@ -18,17 +20,17 @@ void __cdecl he_RunDeathPactCollection(char* action)
 	int found;
 	int count;
 
-	if (*(int*) (action + 0x70) < -2) {
+	if (action->f_70 < -2) {
 		return;
 	}
-	if (*(int*) (action + 0x70) > 0) {
+	if (action->f_70 > 0) {
 		return;
 	}
-	entity = gm_LookupEntityRecordById(*(int*) (action + 0xc));
+	entity = gm_LookupEntityRecordById(action->owner);
 	if (entity != 0) {
 		count = gm_GetSeasonTreasury(entity, gm_ActiveTownIndex);
-		if (count > *(int*) (action + 0xac)) {
-			cm_RequestMoveCredits(-1, *(int*) (entity + 4), gm_ActiveTownIndex, *(int*) (action + 0xac));
+		if (count > action->f_ac.s32) {
+			cm_RequestMoveCredits(-1, ((ENTITY_SLOT*) entity)->entity_id.s32, gm_ActiveTownIndex, action->f_ac.s32);
 			he_FreeAction(action);
 			return;
 		}
@@ -38,14 +40,14 @@ void __cdecl he_RunDeathPactCollection(char* action)
 			if (*p != -1) {
 				sound = gm_LookupEntityRecordById(*p);
 				if (sound != 0) {
-					gm_ApplyEntityHealthDelta(*(unsigned short*) sound, -1001);
+					gm_ApplyEntityHealthDelta(((ENTITY_SLOT*) sound)->entity_index.u16, -1001);
 					found = 1;
 				}
 			}
 			p++;
 		}
 		if (found == 0) {
-			gm_ApplyEntityHealthDelta(*(unsigned short*) entity, -1001);
+			gm_ApplyEntityHealthDelta(((ENTITY_SLOT*) entity)->entity_index.u16, -1001);
 		}
 		he_FreeAction(action);
 	}

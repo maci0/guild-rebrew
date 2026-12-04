@@ -2,18 +2,19 @@
 
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/command/cm_modify_health_cmd.h"
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 
 /* ADDRESS: GOLDDE 0x004bae00 */
-int __cdecl cm_ExModifyHealth(char* cmd, char* result)
+int __cdecl cm_ExModifyHealth(CM_MODIFY_HEALTH_CMD* cmd, char* result)
 {
 	ENTITY_SLOT* e;
 	int v;
 
-	e = gm_LookupEntityRecordById(*(int*) (cmd + 0x10));
+	e = gm_LookupEntityRecordById(cmd->f_10);
 	if (result != 0) {
 		result[0] = 2;
 		result[1] = 0;
@@ -21,7 +22,7 @@ int __cdecl cm_ExModifyHealth(char* cmd, char* result)
 	}
 	if (e == 0)
 		return 1;
-	v = *(int*) (cmd + 0x14) + e->f_194.s32;
+	v = cmd->f_14 + e->f_194.s32;
 	e->f_194.s32 = MIN(MAX(v, 0), 0x32);
 	if (result != 0)
 		result[0] = 1;

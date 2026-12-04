@@ -2,6 +2,8 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
 extern char gm_EntityIdField[];
 extern char gm_EntitySlotTable[];
@@ -32,7 +34,7 @@ void __cdecl d2_CenterForm(int, int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl main_RunFrameLoop(void*, int);
-int __cdecl gm_SearchTable67(int);
+BUILDING_RECORD* __cdecl gm_SearchTable67(int);
 void __cdecl d2_DrawCombatParticipants(char*, int, int);
 int __cdecl d2_DrawPartyStoreItems(int, int, int);
 char* __cdecl gm_GetEntityTableEntry(char*);
@@ -139,7 +141,7 @@ void __cdecl d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 				looked = gm_LookupEntityRecordIn32SlotTable(*id);
 				looked_kind = looked[8];
 				if (looked_kind != 0 && looked_kind != 4 &&
-					*(int*) (*(int*) (*(int*) (looked + 0x184) + 0x34) + 0x218) != 1) {
+					*(int*) (*(int*) (((ENTITY_SLOT*) looked)->f_184.s32 + 0x34) + 0x218) != 1) {
 					tally++;
 				}
 			}
@@ -150,7 +152,7 @@ void __cdecl d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 				looked = gm_LookupEntityRecordIn32SlotTable(*id);
 				looked_kind = looked[8];
 				if (looked_kind != 0 && looked_kind != 4 &&
-					*(int*) (*(int*) (*(int*) (looked + 0x184) + 0x34) + 0x218) != 1) {
+					*(int*) (*(int*) (((ENTITY_SLOT*) looked)->f_184.s32 + 0x34) + 0x218) != 1) {
 					n++;
 				}
 			}

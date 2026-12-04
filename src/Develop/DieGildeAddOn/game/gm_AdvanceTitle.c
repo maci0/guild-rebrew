@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char g_85a0a2[];
 extern char g_6653a0[];
 extern char gm_SlotTableKindView[];
@@ -38,6 +39,7 @@ void __cdecl gm_AdvanceTitle(unsigned int entityIndex)
 {
 	char text[0x200];
 	char msg[0xf8];
+	HE_MESSAGE_HEADER* msg_record = (HE_MESSAGE_HEADER*) msg;
 	ENTITY_SLOT* slot;
 	char* other;
 	BUILDING_RECORD* found;
@@ -113,15 +115,15 @@ void __cdecl gm_AdvanceTitle(unsigned int entityIndex)
                 rep stosb
             }
 			}
-			*(unsigned char*) (msg + 4) = 0x69;
-			*(int*) (msg + 8) = slot->entity_id.s32;
-			*(int*) (msg + 0x28) = gm_GameTime.a;
-			*(int*) (msg + 0x2c) = gm_GameTime.b;
-			*(int*) (msg + 0x30) = gm_GameTime.c;
-			*(short*) (msg + 0x34) = gm_GameTime.d;
-			*(int*) (msg + 0xc) = -1;
-			*(unsigned char*) (msg + 0x36) = 9;
-			*(short*) (msg + 0x2c) = 7;
+			msg_record->f_4.u8 = 0x69;
+			msg_record->f_8.s32 = slot->entity_id.s32;
+			msg_record->f_28 = gm_GameTime.a;
+			msg_record->f_2c.s32 = gm_GameTime.b;
+			msg_record->f_30 = gm_GameTime.c;
+			msg_record->f_34.s16 = gm_GameTime.d;
+			msg_record->f_c = -1;
+			msg_record->f_36.u8 = 9;
+			msg_record->f_2c.s16 = 7;
 			*(int*) (msg + 0x2e) = 0;
 			msg[0x58] = *((unsigned char*)&entityIndex + 3);
 			*(int*) (msg + 0x5c) = slot->entity_id.s32;
@@ -161,15 +163,15 @@ void __cdecl gm_AdvanceTitle(unsigned int entityIndex)
                 rep stosb
             }
 				}
-				*(int*) (msg + 8) = *(int*) (other + 2);
-				*(int*) (msg + 0x28) = gm_GameTime.a;
-				*(int*) (msg + 0x2c) = gm_GameTime.b;
-				*(int*) (msg + 0x30) = gm_GameTime.c;
-				*(unsigned char*) (msg + 4) = 0x69;
-				*(int*) (msg + 0xc) = -1;
-				*(unsigned char*) (msg + 0x36) = 9;
-				*(short*) (msg + 0x34) = gm_GameTime.d;
-				*(short*) (msg + 0x2c) = 7;
+				msg_record->f_8.s32 = *(int*) (other + 2);
+				msg_record->f_28 = gm_GameTime.a;
+				msg_record->f_2c.s32 = gm_GameTime.b;
+				msg_record->f_30 = gm_GameTime.c;
+				msg_record->f_4.u8 = 0x69;
+				msg_record->f_c = -1;
+				msg_record->f_36.u8 = 9;
+				msg_record->f_34.s16 = gm_GameTime.d;
+				msg_record->f_2c.s16 = 7;
 				*(int*) (msg + 0x2e) = 0;
 				if (slot->entity_state.c == 5) {
 					gm_AddTime(msg + 0x28, gm_RandomMod(4),

@@ -2,6 +2,7 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(push, 1)
 
 
@@ -41,19 +42,19 @@ void __cdecl he_RunApTraitAction(char* t)
 	ENTITY_SLOT* p;
 	ENTITY_TABLE_ENTRY* q;
 
-	if (*(int*) (t + 0x70) == -2 || *(int*) (t + 0x70) == -1) {
+	if (((HE_ACTION_RECORD*) t)->f_70 == -2 || ((HE_ACTION_RECORD*) t)->f_70 == -1) {
 		he_FreeAction(t);
 		return;
 	}
 	if (t[0x78] & 4)
 		return;
-	if (*(int*) (t + 0x84) != -1 && cm_GetCommandStatus(*(int*) (t + 0x84)) == 0)
+	if (((HE_ACTION_RECORD*) t)->f_84 != -1 && cm_GetCommandStatus(((HE_ACTION_RECORD*) t)->f_84) == 0)
 		return;
-	*(int*) (t + 0x84) = -1;
-	switch (*(int*) (t + 0x70)) {
+	((HE_ACTION_RECORD*) t)->f_84 = -1;
+	switch (((HE_ACTION_RECORD*) t)->f_70) {
 	case 0:
-		e = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (t + 8)]);
-		p = gm_LookupEntityRecordById(*(int*) (t + 0xac));
+		e = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) t)->house]);
+		p = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) t)->f_ac.s32);
 		if (p == 0) {
 			*(pos14_7f4c00*) (t + 0x52) = (*&gm_GameTime);
 			cm_SendSetHE(-1, t);
@@ -62,13 +63,13 @@ void __cdecl he_RunApTraitAction(char* t)
 		gm_IncreaseEntitySkill(e, *(unsigned char*) (t + 0xb8));
 		gm_IncreaseEntitySkill(e, *(unsigned char*) (t + 0xb9));
 		io_FormatTextBuffer(buf, 0x1a9e, e->entity_index);
-		*(int*) (t + 0x70) = (unsigned char) (++t[0xba]) >= 5;
-		*(short*) (t + 0x56) += 0x18;
-		he_RegisterApEvent(p->entity_index.u16, buf, 0, -*(int*) (t + 0xb4));
+		((HE_ACTION_RECORD*) t)->f_70 = (unsigned char) (++t[0xba]) >= 5;
+		((HE_ACTION_RECORD*) t)->f_56.s16 += 0x18;
+		he_RegisterApEvent(p->entity_index.u16, buf, 0, -((HE_ACTION_RECORD*) t)->f_b4.s32);
 		return;
 	case 1:
-		e = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (t + 8)]);
-		p = gm_LookupEntityRecordById(*(int*) (t + 0xac));
+		e = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) t)->house]);
+		p = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) t)->f_ac.s32);
 		if (p == 0) {
 			*(pos14_7f4c00*) (t + 0x52) = (*&gm_GameTime);
 			cm_SendSetHE(-1, t);

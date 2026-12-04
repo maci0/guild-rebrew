@@ -1,5 +1,7 @@
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct {
 	int btn;
 	int bar;
@@ -36,9 +38,9 @@ void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetFormWindow(int, int);
 void __cdecl d2_CreateWindowScrollbar(int x, int y, int owner, int other, int arg5, int* id2, int* id1, int* id3);
-unsigned char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-unsigned char* __cdecl gm_FindNextFilteredEntity(void);
-char* __cdecl gm_FindBuildingOwner(unsigned char*);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
+ENTITY_SLOT* __cdecl gm_FindBuildingOwner(unsigned char*);
 int __cdecl d2_AddElementToWindow(short x, short y, int id, int win);
 void __cdecl io_FormatTextBuffer(char*, char*, ...);
 
@@ -52,7 +54,7 @@ void __cdecl d2_DestroyForm(int);
 int __cdecl d2_InitMeisterListeDialog(void)
 {
 	int n;
-	char* m;
+	ENTITY_SLOT* m;
 	char buf[0x100];
 	int h;
 	int k;
@@ -82,18 +84,18 @@ int __cdecl d2_InitMeisterListeDialog(void)
 	e = gm_StartFilteredEntitySearch(1, 4, gm_LocalPlayerSlot);
 	if (e != 0) {
 		do {
-			m = gm_FindBuildingOwner(e);
-			if (m != 0 && *(unsigned short*) m != gm_LocalPlayerSlot) {
+			m = (ENTITY_SLOT*) gm_FindBuildingOwner(e);
+			if (m != 0 && m->entity_index.u16 != gm_LocalPlayerSlot) {
 				d2_SetForm(h, 2);
 				g_777d00[n].btn = d2_AddElementToWindow(0, n * 0x3e, *e + 0x427, d2_CurrentWindowId);
 				io_FormatTextBuffer(buf, g_6ac870, *e * 14 + 0x48e, e + 5);
 				g_777d00[n].name_text = d2_ShowTxt(0x40, n * 0x3e + 8, buf, d2_CurrentWindowId);
 				((Font5c89*)g_f8f080)[g_777d00[n].name_text].w = 0xa0;
 				d2_AssignElementFont(g_777d00[n].name_text, 0x54);
-				io_FormatTextBuffer(buf, g_68be7c, *(int*) (m + 0x1b8));
+				io_FormatTextBuffer(buf, g_68be7c, m->f_1b8);
 				g_777d00[n].value_text = d2_ShowTxt(0x180, n * 0x3e + 0x14, buf, d2_CurrentWindowId);
 				g_777d00[n].bar = d2_AddWindowInputIcon(0xea, n * 0x3e + 0x14, 0x40, 0x40, 0x82, d2_CurrentWindowId);
-				d2_SetElementValue(g_777d00[n].bar, 0x3e8, 0x2328, gm_AmountToUnits(*(int*) (e + 0x39), gm_ActiveTownIndex));
+				d2_SetElementValue(g_777d00[n].bar, 0x3e8, 0x2328, gm_AmountToUnits(((BUILDING_RECORD*) e)->f_39, gm_ActiveTownIndex));
 				g_777d00[n].value = d2_GetControlValue(g_777d00[n].bar);
 				g_777d00[n].e = e;
 				n++;

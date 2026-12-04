@@ -2,6 +2,7 @@
 #include <stddef.h>
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* Private inferred views; only the accessed offsets and extents are known. */
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
     char *entity;
     int control;
@@ -135,7 +136,7 @@ void __cdecl d2_RunZigeunerBlutracheDialog(void *arg)
             if (d2_CurrentElementId == buttons[0]) {
                 if (d2_CheckActionBlocker((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot], cost) == 1) {
                     p = items[0].entity;
-                    io_FormatTextBuffer(text, 0x41bf, *(unsigned short *)p);
+                    io_FormatTextBuffer(text, 0x41bf, ((ENTITY_SLOT*) p)->entity_index.u16);
                     n = 0;
                     for (i = 1; i < 5; ++i) {
                         if (items[i].entity) {
@@ -166,7 +167,7 @@ void __cdecl d2_RunZigeunerBlutracheDialog(void *arg)
                         request.kind = 6;
                         p = d2_OpenTargetPicker(&request, g_14b59f0[i != 0], 0, 0);
                         items[i].entity = p;
-                        cache[i] = p ? *(int *)(p + 4) : -1;
+                        cache[i] = p ? ((ENTITY_SLOT*) p)->entity_id.s32 : -1;
                         refresh = 1;
                         break;
                     }
@@ -175,7 +176,7 @@ void __cdecl d2_RunZigeunerBlutracheDialog(void *arg)
         } else if (gm_GameTicks > last + 140u) {
             for (i = 0; i < 5; ++i) {
                 p = items[i].entity;
-                if (p && (*(unsigned short *)p == 0xffff || *(int *)(p + 4) != cache[i])) {
+                if (p && (((ENTITY_SLOT*) p)->entity_index.u16 == 0xffff || ((ENTITY_SLOT*) p)->entity_id.s32 != cache[i])) {
                     items[i].entity = 0;
                     cache[i] = -1;
                 }

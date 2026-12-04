@@ -3,6 +3,8 @@
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 /* SIZE 0x21c */
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 typedef struct {
 	char p0[4];
 	int f4;
@@ -139,9 +141,9 @@ void __cdecl d2_ShowGeliebteDialog(char *building)
 						memset(msg, 0, sizeof(msg));
 						msg[4] = 0x6f;
 						msg[0x36] = 2;
-						*(int *) (msg + 8) = gm_EntitySlotTable[gm_LocalPlayerSlot].f4;
-						*(int *) (msg + 0xc) = *(int *) (building + 1);
-						*(int *) (msg + 0x5c) = *(int *) (sel + 2);
+						((HE_MESSAGE_HEADER*) msg)->f_8.s32 = gm_EntitySlotTable[gm_LocalPlayerSlot].f4;
+						((HE_MESSAGE_HEADER*) msg)->f_c = *(int *) (building + 1);
+						*(int *) (msg + 0x5c) = ((ENTITY_SLOT*) sel)->entity_id.s32;
 						*(int *) (msg + 0x58) = gm_EntitySlotTable[gm_LocalPlayerSlot].f4;
 						cm_SendCopyEntityData(msg);
 					}

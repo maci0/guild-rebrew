@@ -1,6 +1,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char g_slot_table[2];
 unsigned short __cdecl sim_FindAndMatchParents(unsigned int);
 short __cdecl gm_CreateCharacterEntity(int, int, int, int, char*, int, int, int);
@@ -36,7 +37,7 @@ char* __cdecl sim_CreateCitizenFromFlags(unsigned char flags, int a2, int a3, in
 		if (queryEntity != 0) {
 			s = (char*) sim_StartEntityQueryByType((unsigned char*) queryEntity);
 			if (s != 0) {
-				init_SpawnBuildingCharacter(*(int*) (rec + 4), *(int*) (queryEntity + 1),
+				init_SpawnBuildingCharacter(((ENTITY_SLOT*) rec)->entity_id.s32, *(int*) (queryEntity + 1),
 					*(int*) (s + 2), 0, 0);
 			}
 		}

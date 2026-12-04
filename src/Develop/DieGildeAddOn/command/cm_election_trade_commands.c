@@ -1,5 +1,6 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -109,7 +110,7 @@ int __cdecl cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* ou
 		if (h == 0) {
 			return 1;
 		}
-		p = gm_QueryEntities(*(int*) (h + 0x5d), 2, 6, 0, 0x12d);
+		p = gm_QueryEntities(((BUILDING_RECORD*) h)->f_5d.s32, 2, 6, 0, 0x12d);
 		if (p == 0) {
 			return 1;
 		}
@@ -138,7 +139,7 @@ int __cdecl cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* ou
 		if (h == 0) {
 			return 1;
 		}
-		p = gm_QueryEntities(*(int*) (h + 0x5d), 2, 6, 0, 0x12d);
+		p = gm_QueryEntities(((BUILDING_RECORD*) h)->f_5d.s32, 2, 6, 0, 0x12d);
 		if (p == 0) {
 			return 1;
 		}
@@ -164,15 +165,15 @@ int __cdecl cm_ClientExJoinLeaveElection(CM_JOIN_LEAVE_ELECTION_CMD* s, char* ou
 		if (h == 0) {
 			return 1;
 		}
-		if (*(unsigned short*) (h + 0x27) != 0xffff) {
-			e = ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (h + 0x27)]);
+		if (((BUILDING_RECORD*) h)->slot_index.u16 != 0xffff) {
+			e = ((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((BUILDING_RECORD*) h)->slot_index.u16]);
 			if (e != 0 && e != gm_CityEntity &&
 			    e[8] != 0 &&
-			    *(unsigned char*) (e + 2) != 0xf) {
+			    ((ENTITY_SLOT*) e)->entity_state.u8 != 0xf) {
 				return 1;
 			}
 		}
-		p = gm_QueryEntities(*(int*) (h + 0x5d), 2, 6, 0, 0x12d);
+		p = gm_QueryEntities(((BUILDING_RECORD*) h)->f_5d.s32, 2, 6, 0, 0x12d);
 		if (p == 0) {
 			return 1;
 		}

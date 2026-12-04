@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int cut_BombSampleBank;
 extern unsigned short* cut_ActivePlayerEntity;
 extern int g_68b79c;
@@ -8,7 +9,7 @@ extern int cut_CombatActive;
 WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(char*);
 void __cdecl d3_SpawnBombObject(char*);
 void __cdecl sb_PlayVoice(int, char*, int, int, int, int, int);
-unsigned short* __cdecl gm_FindEntityActiveItem(char*);
+OBJECT_INSTANCE* __cdecl gm_FindEntityActiveItem(char*);
 void __cdecl cm_BeginPacketFieldDelta(char*, int);
 void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
 void __cdecl cm_RequestChangeAttribute(void);
@@ -37,7 +38,7 @@ void __cdecl cut_FinishBombThrow(char* a0)
 			if (e != 0) {
 				int v = -1;
 
-				cm_BeginPacketFieldDelta(e, *(int*) (e + 2));
+				cm_BeginPacketFieldDelta(e, ((OBJECT_INSTANCE*) e)->entity_id.s32);
 				cm_AppendPacketFieldValue(4, 1, (int) e - cm_PacketDeltaBase + 0x20, &v);
 				cm_RequestChangeAttribute();
 			}

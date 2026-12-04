@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char str_dollar_C[];
 extern char g_7f4c00[];
 extern int g_100f884;
@@ -24,7 +25,7 @@ void __cdecl he_RunMeisterpruefung(char* a)
 {
 	int state;
 
-	state = *(int*) (a + 0x70);
+	state = ((HE_ACTION_RECORD*) a)->f_70;
 	if (state == -2) {
 		if (*(int*) (a + 0x74) != 0)
 			d2_CloseActionPopup(a);
@@ -36,7 +37,7 @@ void __cdecl he_RunMeisterpruefung(char* a)
 		if (gm_CompareGameTime((void*) &g_7f4c00, a + 0x52) > 0)
 			goto activate;
 		if (*(int*) (a + 0x74) == 0) {
-			*(int*) (a + 0x70) = 0;
+			((HE_ACTION_RECORD*) a)->f_70 = 0;
 			return;
 		}
 		if (*&g_100f884 != *(int*) (*(int*) (a + 0x74) + 8))
@@ -66,8 +67,8 @@ void __cdecl he_RunMeisterpruefung(char* a)
 	d2_CenterDialogWindows(*(int*) (*(int*) (a + 0x74) + 8));
 	d2_SetForm(*(int*) (*(int*) (a + 0x74) + 8), 0);
 	io_AppendText((char*) ((int) &str_dollar_C));
-	io_AppendText((char*) (0x411c), *(int*) (a + 0xb8));
+	io_AppendText((char*) (0x411c), ((HE_ACTION_RECORD*) a)->f_b8);
 	d3snd_QueueSound(-7, 0, "_NACHRICHTEN_FRIEDHOF_07", -1, 0);
-	*(int*) (a + 0x70) = 1;
+	((HE_ACTION_RECORD*) a)->f_70 = 1;
 	}
 }

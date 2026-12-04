@@ -2,6 +2,7 @@
 
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/he_message_72.h"
 extern pos14_7f4c00 gm_GameTime;
 extern float g_662a94;
 extern float flt_0_0;
@@ -71,14 +72,14 @@ double __cdecl gm_AgeAndUpdateEntity(char* entity)
 			cm_SendSetAttribute();
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x72;
-			*(int*) (msg + 8) = *(int*) (entity + 4);
-			*(int*) (msg + 0xc) = -1;
+			((HE_MESSAGE_72*) msg)->f_8 = *(int*) (entity + 4);
+			((HE_MESSAGE_72*) msg)->f_c = -1;
 
 			msg[0x36] = 2;
 			*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 
 
-			*(int*) (msg + 0x58) = *(int*) (entity + 4);
+			((HE_MESSAGE_72*) msg)->f_58 = *(int*) (entity + 4);
 			cm_SendCopyEntityData(msg);
 			e = *(int*) (entity + 0x16c);
 			if (e != 0 && *(unsigned short*) (e + 0x27) != 0xffff) {
@@ -187,14 +188,14 @@ double __cdecl gm_AgeAndUpdateEntity(char* entity)
 			gm_QueuedCommandCount += 1;
 			memset(msg, 0, sizeof(msg));
 			msg[4] = 0x72;
-			*(int*) (msg + 8) = *(int*) (entity + 4);
-			*(int*) (msg + 0xc) = -1;
+			((HE_MESSAGE_72*) msg)->f_8 = *(int*) (entity + 4);
+			((HE_MESSAGE_72*) msg)->f_c = -1;
 
 
 			msg[0x36] = 2;
 			*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 
-			*(int*) (msg + 0x58) = *(int*) (entity + 4);
+			((HE_MESSAGE_72*) msg)->f_58 = *(int*) (entity + 4);
 			cm_SendCopyEntityData(msg);
 			gm_QueuedCommandCount += 1;
 			e = *(int*) (entity + 0x16c);
@@ -256,14 +257,14 @@ double __cdecl gm_AgeAndUpdateEntity(char* entity)
 		gm_QueuedCommandCount += 1;
 		memset(msg, 0, sizeof(msg));
 		msg[4] = 0x72;
-		*(int*) (msg + 8) = *(int*) (entity + 4);
-		*(int*) (msg + 0xc) = -1;
+		((HE_MESSAGE_72*) msg)->f_8 = *(int*) (entity + 4);
+		((HE_MESSAGE_72*) msg)->f_c = -1;
 
 		msg[0x36] = 2;
 		*(pos14_7f4c00*) (msg + 0x28) = gm_GameTime;
 
 
-		*(int*) (msg + 0x58) = *(int*) (entity + 4);
+		((HE_MESSAGE_72*) msg)->f_58 = *(int*) (entity + 4);
 		cm_SendCopyEntityData(msg);
 		gm_QueuedCommandCount += 1;
 		e = *(int*) (entity + 0x16c);

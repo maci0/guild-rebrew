@@ -1,7 +1,9 @@
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-int __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a, int b, int c);
 void* __cdecl gm_QueryEntities(int a, int b, int c, int d, int e);
 void* __cdecl gm_LookupEntityRecordById(int id);
 void __cdecl he_AssignActionSlot(int a, int b, int c, void* d);
@@ -22,8 +24,8 @@ void __cdecl he_StartRohstoffsuchen(char* event)
 	int* p;
 
 	found = 0;
-	obj = gm_StartFilteredEntitySearch(1, 1, *(int*) (event + 0x10));
-	h = gm_QueryEntities(*(int*) (obj + 0x5d), 2, found, 0xfd, 6);
+	obj = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) event)->f_10);
+	h = gm_QueryEntities(((BUILDING_RECORD*) obj)->f_5d.s32, 2, found, 0xfd, 6);
 	p = (int*) (event + 0x8c);
 	for (i = 4; i != 0; i--) {
 		q = gm_LookupEntityRecordById(*p);
@@ -37,10 +39,10 @@ void __cdecl he_StartRohstoffsuchen(char* event)
 		he_FreeAction(event);
 		return;
 	}
-	*(int*) (event + 0xb0) = 0;
+	((HE_ACTION_RECORD*) event)->f_b0 = 0;
 	*(pos14_7f4c00*) (event + 0xb8) = gm_GameTime;
-	*(int*) (event + 0xb4) = 0x168;
+	((HE_ACTION_RECORD*) event)->f_b4.s32 = 0x168;
 	*(pos14_7f4c00*) (event + 0x52) = gm_GameTime;
-	*(int*) (event + 0x70) = 0;
+	((HE_ACTION_RECORD*) event)->f_70 = 0;
 	gm_AddTime(event + 0x52, 0, 5, 0);
 }

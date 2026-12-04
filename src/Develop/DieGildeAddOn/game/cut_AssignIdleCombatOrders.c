@@ -1,5 +1,6 @@
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	int id;
 	int f4;
@@ -16,7 +17,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned short* cut_CombatDefenderEntity;
 
-char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
 ent2c* __cdecl gm_FindOrCreateEntitySlot(char*, char*);
 int __cdecl cm_GetCommandStatus(int);
 void __cdecl cut_AssignCombatUnitOrder(char*, char*);
@@ -49,7 +50,7 @@ void __cdecl cut_AssignIdleCombatOrders(char* team)
 		unitSlot = gm_FindOrCreateEntitySlot(teamSlot, unit);
 		if (unitSlot->f8 == 1 || cm_GetCommandStatus(unitSlot->f8) != 0) {
 			unitSlot->f8 = -1;
-			if (unitSlot->f4 == 0 && *(int*) (*(char**) (*(char**) (unit + 0x184) + 0x34) + 0x218) != 1)
+			if (unitSlot->f4 == 0 && *(int*) (*(char**) (((ENTITY_SLOT*) unit)->f_184.p + 0x34) + 0x218) != 1)
 				cut_AssignCombatUnitOrder(teamSlot, unit);
 		}
 	}

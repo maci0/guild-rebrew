@@ -5,6 +5,7 @@
 
 // SIZE 0x10
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct search {
 	char* who;
 	float range;
@@ -15,9 +16,9 @@ struct search {
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-char* __cdecl he_StartHandlungSearch(int, int, int, ...);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl gm_LookupEntityRecordById(int);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, ...);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl cm_SendCancelCharacterActions(int);
 void __cdecl cm_RequestPlayAnimation(int, char*, int);
 int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
@@ -47,7 +48,7 @@ int __cdecl he_DetectNearbyPatrolAction(struct search* query)
 		if (found != 0) {
 			break;
 		}
-		if (*(int*) (patrol + 0xd4) != -1 || *(int*) (patrol + 0xc) == *(int*) (query->house + 0xc)) {
+		if (((HE_ACTION_RECORD*) patrol)->f_d4 != -1 || ((HE_ACTION_RECORD*) patrol)->owner == *(int*) (query->house + 0xc)) {
 			continue;
 		}
 		for (j = 0; j < 4; j++) {
@@ -78,7 +79,7 @@ int __cdecl he_DetectNearbyPatrolAction(struct search* query)
 			cm_RequestPlayAnimation(((int*) (found + 0xc4))[j], "gestik/abfaellig", gm_RandomMod(2) + 1);
 		}
 	}
-	*(int*) (found + 0xd4) = *(int*) (query->house + 4);
+	((HE_ACTION_RECORD*) found)->f_d4 = *(int*) (query->house + 4);
 	*(pos14_7f4c00*) (found + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (found + 0x52), 0, 8, 0);
 	cm_SendSetHE(0x400, found);

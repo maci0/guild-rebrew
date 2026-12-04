@@ -127,9 +127,9 @@ int __cdecl cm_SendSellObjekt(int, int, int, int, int, int);
 int __cdecl cm_RequestClearLagerslot(int, int);
 int __cdecl cm_SendCopyEntityData(void*);
 int __cdecl gm_AddTime(void*, int, int, int);
-char* __cdecl gm_QueryEntities(int, int, int, ...);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, ...);
 char* __cdecl gm_NextEntityQueryMatch(void);
-int __cdecl gm_FindCityItemHolder(int);
+OBJECT_INSTANCE* __cdecl gm_FindCityItemHolder(int);
 float __cdecl eval_ObjektPreis2Credits(int, int);
 float __cdecl gm_GetSeasonPrice(int, unsigned char);
 int __cdecl gm_CollectBuildingStock(char*, void*, int);
@@ -242,7 +242,7 @@ int __cdecl ai_MeisterTradeAllgemein(ENTITY_SLOT* o, char* bld)
 			{
 				char* tp = o->home_building.p;
 				unsigned short slot =
-				    *(unsigned short*) (tp + 0x27);
+				    ((BUILDING_RECORD*) tp)->slot_index.u16;
 				char* mp = (char*) 0x7f4ca0 + slot * 0x21c;
 
 				if (o->f_1b8 >= 0xc80) {
@@ -323,8 +323,8 @@ clear_stack:
 			char* tp = o->home_building.p;
 
 			gm_CollectBuildingStock(tp, v.nslot, 0);
-			r = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (tp + 0x5d), 3, 6, 4,
-			    0x1d, 3, *(unsigned short*) (tp + 0x27));
+			r = (OBJECT_INSTANCE*) gm_QueryEntities(((BUILDING_RECORD*) tp)->f_5d.s32, 3, 6, 4,
+			    0x1d, 3, ((BUILDING_RECORD*) tp)->slot_index.u16);
 		}
 		if (r == 0) {
 			return 1;

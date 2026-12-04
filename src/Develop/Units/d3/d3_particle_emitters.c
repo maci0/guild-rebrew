@@ -1,3 +1,5 @@
+#include "Develop/Units/d3/d3_emitter_particle.h"
+#include "Develop/Units/d3/d3_particle_emitter.h"
 extern const float flt_0_0;
 #include <math.h>
 
@@ -302,232 +304,232 @@ char __cdecl d3_UpdateDriftEmitter(void* a1, unsigned int tick)
 
 	e = a1;
 	cnt = 1;
-	if (*(int*) (e + 0x24) == tick) {
+	if (((D3_PARTICLE_EMITTER*) e)->f_24.s32 == tick) {
 		return 1;
 	}
-	t = sqrt(*(float*) (e + 0x74) * *(float*) (e + 0x74) +
-		*(float*) (e + 0x78) * *(float*) (e + 0x78) +
-		*(float*) (e + 0x7c) * *(float*) (e + 0x7c));
+	t = sqrt(((D3_PARTICLE_EMITTER*) e)->f_74 * ((D3_PARTICLE_EMITTER*) e)->f_74 +
+		((D3_PARTICLE_EMITTER*) e)->f_78 * ((D3_PARTICLE_EMITTER*) e)->f_78 +
+		((D3_PARTICLE_EMITTER*) e)->f_7c * ((D3_PARTICLE_EMITTER*) e)->f_7c);
 	len = t;
-	if (*(unsigned char*) (e + 0xd4) & 0x80) {
-		wanted = ((float) *(int*) (e + 0xd8) * *(float*) (e + 0xb4));
+	if (((D3_PARTICLE_EMITTER*) e)->f_d4 & 0x80) {
+		wanted = ((float) ((D3_PARTICLE_EMITTER*) e)->f_d8 * ((D3_PARTICLE_EMITTER*) e)->f_b4);
 	} else {
-		wanted = *(int*) (e + 0xd8);
+		wanted = ((D3_PARTICLE_EMITTER*) e)->f_d8;
 	}
-	if (*(int*) (e + 0xdc) != 0 &&
-		*(unsigned char*) (*(int*) (e + 0xdc) + 0x5c) > 0) {
-		cnt = *(unsigned char*) (*(int*) (e + 0xdc) + 0x5c);
+	if (((D3_PARTICLE_EMITTER*) e)->f_dc.s32 != 0 &&
+		*(unsigned char*) (((D3_PARTICLE_EMITTER*) e)->f_dc.s32 + 0x5c) > 0) {
+		cnt = *(unsigned char*) (((D3_PARTICLE_EMITTER*) e)->f_dc.s32 + 0x5c);
 	}
-	*(float*) (e + 0x38) = 1.0f / (float) *(int*) (e + 0xc4);
-	*(float*) (e + 0x3c) = 1.0f /
-		(float) (*(int*) (e + 0xcc) - *(int*) (e + 0xc8));
-	*(float*) (e + 0x40) = 1.0f / *(float*) (e + 0x70);
-	*(float*) (e + 0x44) = *(float*) (e + 0x6c) / *(float*) (e + 0x68);
-	p = *(char**) (e + 0x28);
+	((D3_PARTICLE_EMITTER*) e)->f_38 = 1.0f / (float) ((D3_PARTICLE_EMITTER*) e)->f_c4;
+	((D3_PARTICLE_EMITTER*) e)->f_3c = 1.0f /
+		(float) (((D3_PARTICLE_EMITTER*) e)->f_cc - ((D3_PARTICLE_EMITTER*) e)->f_c8);
+	((D3_PARTICLE_EMITTER*) e)->f_40 = 1.0f / ((D3_PARTICLE_EMITTER*) e)->f_70;
+	((D3_PARTICLE_EMITTER*) e)->f_44 = ((D3_PARTICLE_EMITTER*) e)->f_6c / ((D3_PARTICLE_EMITTER*) e)->f_68;
+	p = ((D3_PARTICLE_EMITTER*) e)->f_28.p;
 	n = 0;
-	for (i = 0; i < *(int*) (e + 0xd8); i++, p += STRIDE_453470) {
-		if (!(*(unsigned char*) (p + 0x51) & 1)) {
+	for (i = 0; i < ((D3_PARTICLE_EMITTER*) e)->f_d8; i++, p += STRIDE_453470) {
+		if (!(((D3_EMITTER_PARTICLE*) p)->flags & 1)) {
 			if (n >= wanted) {
 				continue;
 			}
-			if (*(unsigned char*) (e + 0xd4) & 0x80 &&
-				!(*(unsigned char*) (e + 0xd5) & 2)) {
+			if (((D3_PARTICLE_EMITTER*) e)->f_d4 & 0x80 &&
+				!(((D3_PARTICLE_EMITTER*) e)->f_d5 & 2)) {
 				continue;
 			}
 			n++;
-			*(float*) (p + 0x10) = (float) rand() * RAND_UNIT_453470 *
+			((D3_EMITTER_PARTICLE*) p)->f10 = (float) rand() * RAND_UNIT_453470 *
 				TWO_PI_F_453470;
-			*(float*) (p + 0x14) = (float) rand() * RAND_UNIT_453470 *
+			((D3_EMITTER_PARTICLE*) p)->f14 = (float) rand() * RAND_UNIT_453470 *
 				TWO_PI_F_453470;
-			*(float*) (p + 0x18) = (float) rand() * RAND_UNIT_453470 *
+			((D3_EMITTER_PARTICLE*) p)->f18 = (float) rand() * RAND_UNIT_453470 *
 				TWO_PI_F_453470;
-			*(float*) (p + 0x1c) = (float) rand() * RAND_UNIT_453470 *
+			((D3_EMITTER_PARTICLE*) p)->f1c = (float) rand() * RAND_UNIT_453470 *
 				TWO_PI_F_453470;
-			*(float*) (p + 0x0c) = (float) rand() * RAND_UNIT_453470 *
+			((D3_EMITTER_PARTICLE*) p)->f0c = (float) rand() * RAND_UNIT_453470 *
 				TWO_PI_F_453470;
-			*(unsigned char*) (p + 0x50) = (i % cnt);
-			*(unsigned char*) (p + 0x4e) = (unsigned char) (rand() &
-				*(unsigned char*) (e + 0xd3)) +
-				*(unsigned char*) (e + 0xd2);
-			*(unsigned char*) (p + 0x4d) = (unsigned char) (rand() &
-				*(unsigned char*) (e + 0xd3)) +
-				*(unsigned char*) (e + 0xd1);
-			*(unsigned char*) (p + 0x4c) = (unsigned char) (rand() &
-				*(unsigned char*) (e + 0xd3)) +
-				*(unsigned char*) (e + 0xd0);
-			*(unsigned char*) (p + 0x4f) = 0;
-			*(unsigned int*) (p + 0x30) = tick;
+			((D3_EMITTER_PARTICLE*) p)->f50 = (i % cnt);
+			((D3_EMITTER_PARTICLE*) p)->f4e = (unsigned char) (rand() &
+				((D3_PARTICLE_EMITTER*) e)->f_d0.u8[3]) +
+				((D3_PARTICLE_EMITTER*) e)->f_d0.u8[2];
+			((D3_EMITTER_PARTICLE*) p)->f4d = (unsigned char) (rand() &
+				((D3_PARTICLE_EMITTER*) e)->f_d0.u8[3]) +
+				((D3_PARTICLE_EMITTER*) e)->f_d0.u8[1];
+			((D3_EMITTER_PARTICLE*) p)->f4c = (unsigned char) (rand() &
+				((D3_PARTICLE_EMITTER*) e)->f_d0.u8[3]) +
+				((D3_PARTICLE_EMITTER*) e)->f_d0.u8[0];
+			((D3_EMITTER_PARTICLE*) p)->f4f.u8 = 0;
+			((D3_EMITTER_PARTICLE*) p)->f30 = tick;
 			v[0] = (float) rand() * RAND_UNIT_453470 - 0.5f;
 			v[1] = (float) rand() * RAND_UNIT_453470 - 0.5f;
 			v[2] = 0.0f;
 			d3_NormalizeVector(v);
-			if (!(*(unsigned char*) (e + 0xd4) & 0x60)) {
-				*(unsigned int*) (p + 0x34) = tick;
+			if (!(((D3_PARTICLE_EMITTER*) e)->f_d4 & 0x60)) {
+				((D3_EMITTER_PARTICLE*) p)->f34.u32 = tick;
 				r = (float) rand() * RAND_UNIT_453470 *
-					*(float*) (e + 0x68);
-				*(float*) (p + 0x20) = v[0] * r;
-				*(float*) (p + 0x24) = v[1] * r;
-				*(float*) (p + 0x28) = v[2] * r;
-				if (*(float*) (e + 0x68) != flt_0_0) {
-					r = r * *(float*) (e + 0x44);
+					((D3_PARTICLE_EMITTER*) e)->f_68;
+				((D3_EMITTER_PARTICLE*) p)->f20 = v[0] * r;
+				((D3_EMITTER_PARTICLE*) p)->f24 = v[1] * r;
+				((D3_EMITTER_PARTICLE*) p)->f28 = v[2] * r;
+				if (((D3_PARTICLE_EMITTER*) e)->f_68 != flt_0_0) {
+					r = r * ((D3_PARTICLE_EMITTER*) e)->f_44;
 				} else {
-					*(float*) (p + 0x20) = 0.0f;
-					*(float*) (p + 0x24) = 0.0f;
-					*(float*) (p + 0x28) = 0.0f;
+					((D3_EMITTER_PARTICLE*) p)->f20 = 0.0f;
+					((D3_EMITTER_PARTICLE*) p)->f24 = 0.0f;
+					((D3_EMITTER_PARTICLE*) p)->f28 = 0.0f;
 					r = (float) rand() * RAND_UNIT_453470 *
-						*(float*) (e + 0x6c);
+						((D3_PARTICLE_EMITTER*) e)->f_6c;
 				}
 				v[0] = v[0] * r;
 				v[1] = v[1] * r;
-				v[2] = *(float*) (e + 0x70);
-				v[0] -= *(float*) (p + 0x20);
-				v[1] -= *(float*) (p + 0x24);
-				v[2] -= *(float*) (p + 0x28);
+				v[2] = ((D3_PARTICLE_EMITTER*) e)->f_70;
+				v[0] -= ((D3_EMITTER_PARTICLE*) p)->f20;
+				v[1] -= ((D3_EMITTER_PARTICLE*) p)->f24;
+				v[2] -= ((D3_EMITTER_PARTICLE*) p)->f28;
 				d3_NormalizeVector(v);
 			} else {
-				if (*(float*) (e + 0x68) != flt_0_0) {
+				if (((D3_PARTICLE_EMITTER*) e)->f_68 != flt_0_0) {
 					r = (float) rand() * RAND_UNIT_453470 *
-						*(float*) (e + 0x68);
-					*(float*) (p + 0x20) = v[0] * r;
-					*(float*) (p + 0x24) = v[1] * r;
-					*(float*) (p + 0x28) = v[2] * r;
-					r = r * *(float*) (e + 0x44);
+						((D3_PARTICLE_EMITTER*) e)->f_68;
+					((D3_EMITTER_PARTICLE*) p)->f20 = v[0] * r;
+					((D3_EMITTER_PARTICLE*) p)->f24 = v[1] * r;
+					((D3_EMITTER_PARTICLE*) p)->f28 = v[2] * r;
+					r = r * ((D3_PARTICLE_EMITTER*) e)->f_44;
 				} else {
-					*(float*) (p + 0x20) = 0.0f;
-					*(float*) (p + 0x24) = 0.0f;
-					*(float*) (p + 0x28) = 0.0f;
+					((D3_EMITTER_PARTICLE*) p)->f20 = 0.0f;
+					((D3_EMITTER_PARTICLE*) p)->f24 = 0.0f;
+					((D3_EMITTER_PARTICLE*) p)->f28 = 0.0f;
 					r = (float) rand() * RAND_UNIT_453470 *
-						*(float*) (e + 0x6c);
+						((D3_PARTICLE_EMITTER*) e)->f_6c;
 				}
 				v[0] = v[0] * r;
 				v[1] = v[1] * r;
-				v[2] = *(float*) (e + 0x70);
-				v[0] -= *(float*) (p + 0x20);
-				v[1] -= *(float*) (p + 0x24);
-				v[2] -= *(float*) (p + 0x28);
+				v[2] = ((D3_PARTICLE_EMITTER*) e)->f_70;
+				v[0] -= ((D3_EMITTER_PARTICLE*) p)->f20;
+				v[1] -= ((D3_EMITTER_PARTICLE*) p)->f24;
+				v[2] -= ((D3_EMITTER_PARTICLE*) p)->f28;
 				d3_NormalizeVector(v);
 				r = (float) rand() * RAND_UNIT_453470;
-				*(int*) (p + 0x34) = ((double) tick -
-					(float) *(int*) (e + 0xcc) * r);
-				r = r * *(float*) (e + 0x70);
-				*(float*) (p + 0x20) += v[0] * r;
-				*(float*) (p + 0x24) += v[1] * r;
-				*(float*) (p + 0x28) += v[2] * r;
+				((D3_EMITTER_PARTICLE*) p)->f34.s32 = ((double) tick -
+					(float) ((D3_PARTICLE_EMITTER*) e)->f_cc * r);
+				r = r * ((D3_PARTICLE_EMITTER*) e)->f_70;
+				((D3_EMITTER_PARTICLE*) p)->f20 += v[0] * r;
+				((D3_EMITTER_PARTICLE*) p)->f24 += v[1] * r;
+				((D3_EMITTER_PARTICLE*) p)->f28 += v[2] * r;
 			}
-			*(float*) (p) = v[0] * len;
-			*(float*) (p + 4) = v[1] * len;
-			*(float*) (p + 8) = v[2] * len;
+			((D3_EMITTER_PARTICLE*) p)->f00 = v[0] * len;
+			((D3_EMITTER_PARTICLE*) p)->f04 = v[1] * len;
+			((D3_EMITTER_PARTICLE*) p)->f08 = v[2] * len;
 			v[0] = (float) rand() * RAND_UNIT_453470;
 			v[1] = (float) rand() * RAND_UNIT_453470;
 			v[2] = (float) rand() * RAND_UNIT_453470;
-			v[0] *= *(float*) (e + 0x8c);
-			v[1] *= *(float*) (e + 0x90);
-			v[2] *= *(float*) (e + 0x94);
-			*(float*) (p) += v[0];
-			*(float*) (p + 4) += v[1];
-			*(float*) (p + 8) += v[2];
-			v[0] = sin(*(float*) (p + 0x10));
-			v[1] = sin(*(float*) (p + 0x14));
-			v[2] = sin(*(float*) (p + 0x18));
-			v[3] = sin(*(float*) (p + 0x1c));
-			*(float*) (p + 0x38) = v[0] * *(float*) (e + 0x48) +
-				*(float*) (p + 0x20);
-			*(float*) (p + 0x3c) = v[1] * *(float*) (e + 0x4c) +
-				*(float*) (p + 0x24);
-			*(float*) (p + 0x40) = v[2] * *(float*) (e + 0x50) +
-				*(float*) (p + 0x28);
-			*(float*) (p + 0x48) = v[3] * *(float*) (e + 0x54) +
-				*(float*) (e + 0xe4);
-			*(unsigned char*) (p + 0x51) |= 1;
+			v[0] *= ((D3_PARTICLE_EMITTER*) e)->f_8c;
+			v[1] *= ((D3_PARTICLE_EMITTER*) e)->f_90;
+			v[2] *= ((D3_PARTICLE_EMITTER*) e)->f_94;
+			((D3_EMITTER_PARTICLE*) p)->f00 += v[0];
+			((D3_EMITTER_PARTICLE*) p)->f04 += v[1];
+			((D3_EMITTER_PARTICLE*) p)->f08 += v[2];
+			v[0] = sin(((D3_EMITTER_PARTICLE*) p)->f10);
+			v[1] = sin(((D3_EMITTER_PARTICLE*) p)->f14);
+			v[2] = sin(((D3_EMITTER_PARTICLE*) p)->f18);
+			v[3] = sin(((D3_EMITTER_PARTICLE*) p)->f1c);
+			((D3_EMITTER_PARTICLE*) p)->f38 = v[0] * ((D3_PARTICLE_EMITTER*) e)->f_48 +
+				((D3_EMITTER_PARTICLE*) p)->f20;
+			((D3_EMITTER_PARTICLE*) p)->f3c = v[1] * ((D3_PARTICLE_EMITTER*) e)->f_4c +
+				((D3_EMITTER_PARTICLE*) p)->f24;
+			((D3_EMITTER_PARTICLE*) p)->f40.f32 = v[2] * ((D3_PARTICLE_EMITTER*) e)->f_50 +
+				((D3_EMITTER_PARTICLE*) p)->f28;
+			((D3_EMITTER_PARTICLE*) p)->f48 = v[3] * ((D3_PARTICLE_EMITTER*) e)->f_54 +
+				((D3_PARTICLE_EMITTER*) e)->f_e4.f32;
+			((D3_EMITTER_PARTICLE*) p)->flags |= 1;
 		} else {
 			unsigned int d;
 
-			d = tick - *(unsigned int*) (p + 0x30);
+			d = tick - ((D3_EMITTER_PARTICLE*) p)->f30;
 			dt = d;
 			if (dt > 150.0f) {
-				*(unsigned int*) (p + 0x34) +=
-					tick - *(unsigned int*) (p + 0x30);
+				((D3_EMITTER_PARTICLE*) p)->f34.u32 +=
+					tick - ((D3_EMITTER_PARTICLE*) p)->f30;
 				dt = 0.0f;
 			}
-			age = (tick - *(unsigned int*) (p + 0x34));
-			*(unsigned int*) (p + 0x30) = tick;
-			if (*(unsigned char*) (e + 0xd4) & 0x1f) {
-				*(unsigned char*) (p + 0x50) = (
-					(age / (*(unsigned char*) (e + 0xd4) & 0x1f)) %
+			age = (tick - ((D3_EMITTER_PARTICLE*) p)->f34.u32);
+			((D3_EMITTER_PARTICLE*) p)->f30 = tick;
+			if (((D3_PARTICLE_EMITTER*) e)->f_d4 & 0x1f) {
+				((D3_EMITTER_PARTICLE*) p)->f50 = (
+					(age / (((D3_PARTICLE_EMITTER*) e)->f_d4 & 0x1f)) %
 					cnt);
 			}
-			*(float*) (p + 0x10) += dt * *(float*) (e + 0x58);
-			*(float*) (p + 0x14) += dt * *(float*) (e + 0x5c);
-			*(float*) (p + 0x18) += dt * *(float*) (e + 0x60);
-			*(float*) (p + 0x1c) += dt * *(float*) (e + 0x64);
-			*(float*) (p + 0x10) = fmod(*(float*) (p + 0x10),
+			((D3_EMITTER_PARTICLE*) p)->f10 += dt * ((D3_PARTICLE_EMITTER*) e)->f_58;
+			((D3_EMITTER_PARTICLE*) p)->f14 += dt * ((D3_PARTICLE_EMITTER*) e)->f_5c;
+			((D3_EMITTER_PARTICLE*) p)->f18 += dt * ((D3_PARTICLE_EMITTER*) e)->f_60;
+			((D3_EMITTER_PARTICLE*) p)->f1c += dt * ((D3_PARTICLE_EMITTER*) e)->f_64;
+			((D3_EMITTER_PARTICLE*) p)->f10 = fmod(((D3_EMITTER_PARTICLE*) p)->f10,
 				6.2831854820251465);
-			*(float*) (p + 0x14) = fmod(*(float*) (p + 0x14),
+			((D3_EMITTER_PARTICLE*) p)->f14 = fmod(((D3_EMITTER_PARTICLE*) p)->f14,
 				6.2831854820251465);
-			*(float*) (p + 0x18) = fmod(*(float*) (p + 0x18),
+			((D3_EMITTER_PARTICLE*) p)->f18 = fmod(((D3_EMITTER_PARTICLE*) p)->f18,
 				6.2831854820251465);
-			*(float*) (p + 0x1c) = fmod(*(float*) (p + 0x1c),
+			((D3_EMITTER_PARTICLE*) p)->f1c = fmod(((D3_EMITTER_PARTICLE*) p)->f1c,
 				6.2831854820251465);
-			*(float*) (p + 0x0c) = fmod(
-				*(float*) (p + 0x0c) + dt * *(float*) (e + 0xbc),
+			((D3_EMITTER_PARTICLE*) p)->f0c = fmod(
+				((D3_EMITTER_PARTICLE*) p)->f0c + dt * ((D3_PARTICLE_EMITTER*) e)->f_bc,
 				6.2831854820251465);
-			*(float*) (p) += dt * *(float*) (e + 0x98);
-			*(float*) (p + 4) += dt * *(float*) (e + 0x9c);
-			*(float*) (p + 8) += dt * *(float*) (e + 0xa0);
-			v[0] = *(float*) (e + 0x80) + *(float*) (p);
-			v[1] = *(float*) (e + 0x84) + *(float*) (p + 4);
-			v[2] = *(float*) (e + 0x88) + *(float*) (p + 8);
-			*(float*) (p + 0x20) += dt * v[0];
-			*(float*) (p + 0x24) += dt * v[1];
-			*(float*) (p + 0x28) += dt * v[2];
-			v[0] = sin(*(float*) (p + 0x10));
-			v[1] = sin(*(float*) (p + 0x14));
-			v[2] = sin(*(float*) (p + 0x18));
-			v[3] = sin(*(float*) (p + 0x1c));
-			*(float*) (p + 0x38) = v[0] * *(float*) (e + 0x48) +
-				*(float*) (p + 0x20);
-			*(float*) (p + 0x3c) = v[1] * *(float*) (e + 0x4c) +
-				*(float*) (p + 0x24);
-			*(float*) (p + 0x40) = v[2] * *(float*) (e + 0x50) +
-				*(float*) (p + 0x28);
-			*(float*) (p + 0x48) = v[3] * *(float*) (e + 0x54) +
-				*(float*) (e + 0xe4);
-			*(float*) (p + 0x44) = *(float*) (e + 0xb8) *
-				(float) sin(*(float*) (p + 0x0c)) +
-				*(float*) (e + 0xc0);
-			if ((*(float*) (e + 0xb0) < 0.0f &&
-					*(float*) (p + 0x40) < *(float*) (e + 0xb0)) ||
-				(*(float*) (e + 0xb0) > 0.0f &&
-					*(float*) (p + 0x40) > *(float*) (e + 0xb0))) {
-				*(int*) (p + 0x40) = *(int*) (e + 0xb0);
-				*(float*) (p) *= *(float*) (e + 0xa4);
-				*(float*) (p + 4) *= *(float*) (e + 0xa8);
-				*(float*) (p + 8) *= *(float*) (e + 0xac);
+			((D3_EMITTER_PARTICLE*) p)->f00 += dt * ((D3_PARTICLE_EMITTER*) e)->f_98;
+			((D3_EMITTER_PARTICLE*) p)->f04 += dt * ((D3_PARTICLE_EMITTER*) e)->f_9c;
+			((D3_EMITTER_PARTICLE*) p)->f08 += dt * ((D3_PARTICLE_EMITTER*) e)->f_a0;
+			v[0] = ((D3_PARTICLE_EMITTER*) e)->f_80 + ((D3_EMITTER_PARTICLE*) p)->f00;
+			v[1] = ((D3_PARTICLE_EMITTER*) e)->f_84 + ((D3_EMITTER_PARTICLE*) p)->f04;
+			v[2] = ((D3_PARTICLE_EMITTER*) e)->f_88 + ((D3_EMITTER_PARTICLE*) p)->f08;
+			((D3_EMITTER_PARTICLE*) p)->f20 += dt * v[0];
+			((D3_EMITTER_PARTICLE*) p)->f24 += dt * v[1];
+			((D3_EMITTER_PARTICLE*) p)->f28 += dt * v[2];
+			v[0] = sin(((D3_EMITTER_PARTICLE*) p)->f10);
+			v[1] = sin(((D3_EMITTER_PARTICLE*) p)->f14);
+			v[2] = sin(((D3_EMITTER_PARTICLE*) p)->f18);
+			v[3] = sin(((D3_EMITTER_PARTICLE*) p)->f1c);
+			((D3_EMITTER_PARTICLE*) p)->f38 = v[0] * ((D3_PARTICLE_EMITTER*) e)->f_48 +
+				((D3_EMITTER_PARTICLE*) p)->f20;
+			((D3_EMITTER_PARTICLE*) p)->f3c = v[1] * ((D3_PARTICLE_EMITTER*) e)->f_4c +
+				((D3_EMITTER_PARTICLE*) p)->f24;
+			((D3_EMITTER_PARTICLE*) p)->f40.f32 = v[2] * ((D3_PARTICLE_EMITTER*) e)->f_50 +
+				((D3_EMITTER_PARTICLE*) p)->f28;
+			((D3_EMITTER_PARTICLE*) p)->f48 = v[3] * ((D3_PARTICLE_EMITTER*) e)->f_54 +
+				((D3_PARTICLE_EMITTER*) e)->f_e4.f32;
+			((D3_EMITTER_PARTICLE*) p)->f44 = ((D3_PARTICLE_EMITTER*) e)->f_b8 *
+				(float) sin(((D3_EMITTER_PARTICLE*) p)->f0c) +
+				((D3_PARTICLE_EMITTER*) e)->f_c0;
+			if ((((D3_PARTICLE_EMITTER*) e)->f_b0.f32 < 0.0f &&
+					((D3_EMITTER_PARTICLE*) p)->f40.f32 < ((D3_PARTICLE_EMITTER*) e)->f_b0.f32) ||
+				(((D3_PARTICLE_EMITTER*) e)->f_b0.f32 > 0.0f &&
+					((D3_EMITTER_PARTICLE*) p)->f40.f32 > ((D3_PARTICLE_EMITTER*) e)->f_b0.f32)) {
+				((D3_EMITTER_PARTICLE*) p)->f40.s32 = ((D3_PARTICLE_EMITTER*) e)->f_b0.s32;
+				((D3_EMITTER_PARTICLE*) p)->f00 *= ((D3_PARTICLE_EMITTER*) e)->f_a4;
+				((D3_EMITTER_PARTICLE*) p)->f04 *= ((D3_PARTICLE_EMITTER*) e)->f_a8;
+				((D3_EMITTER_PARTICLE*) p)->f08 *= ((D3_PARTICLE_EMITTER*) e)->f_ac;
 			}
-			if (age < *(int*) (e + 0xc4)) {
+			if (age < ((D3_PARTICLE_EMITTER*) e)->f_c4) {
 				p[0x4f] = (char) MAX(0.0f, MIN(255.0f,
 					(1.0f - (float) (*(int*) (e + 0xc4) - age) *
 					*(float*) (e + 0x38)) * *(float*) (p + 0x44)));
-			} else if (age < *(int*) (e + 0xc8)) {
+			} else if (age < ((D3_PARTICLE_EMITTER*) e)->f_c8) {
 				p[0x4f] = (char) MAX(0.0f, MIN(255.0f,
 					*(float*) (p + 0x44)));
-			} else if (age < *(int*) (e + 0xcc)) {
+			} else if (age < ((D3_PARTICLE_EMITTER*) e)->f_cc) {
 				p[0x4f] = (char) MAX(0.0f, MIN(255.0f,
 					(float) (*(int*) (e + 0xcc) - age) *
 					*(float*) (p + 0x44) * *(float*) (e + 0x3c)));
 			} else {
-				*(unsigned char*) (p + 0x51) &= 0xfe;
-				(*(int*) (e + 0x20))++;
+				((D3_EMITTER_PARTICLE*) p)->flags &= 0xfe;
+				(((D3_PARTICLE_EMITTER*) e)->f_20.s32)++;
 			}
 		}
 	}
-	if (*(unsigned char*) (e + 0xd4) & 0x20) {
-		*(unsigned char*) (e + 0xd4) &= 0xdf;
+	if (((D3_PARTICLE_EMITTER*) e)->f_d4 & 0x20) {
+		((D3_PARTICLE_EMITTER*) e)->f_d4 &= 0xdf;
 	}
-	if (*(unsigned char*) (e + 0xd5) & 2) {
-		*(unsigned char*) (e + 0xd5) &= 0xfd;
+	if (((D3_PARTICLE_EMITTER*) e)->f_d5 & 2) {
+		((D3_PARTICLE_EMITTER*) e)->f_d5 &= 0xfd;
 	}
-	*(unsigned int*) (e + 0x24) = tick;
-	return !((*(unsigned char*) (e + 0xd5) & 1) &&
-		*(int*) (e + 0x20) >= wanted);
+	((D3_PARTICLE_EMITTER*) e)->f_24.u32 = tick;
+	return !((((D3_PARTICLE_EMITTER*) e)->f_d5 & 1) &&
+		((D3_PARTICLE_EMITTER*) e)->f_20.s32 >= wanted);
 }

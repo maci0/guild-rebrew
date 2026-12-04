@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 #if defined(REBREW_GOLD)
 #define SLOT_TABLE_END 0x7d60f0
 #else
@@ -11,7 +12,7 @@ extern int gm_QueuedCommandCount;
 extern unsigned char gm_ActiveTownIndex;
 extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-char* __cdecl gm_FindPublicTreasury(int a);
+OBJECT_INSTANCE* __cdecl gm_FindPublicTreasury(int a);
 int __cdecl gm_GetLawEntry(int idx, void* dst);
 int __cdecl gm_ConvertUnitsToAmount(int a, unsigned char b);
 void __cdecl cm_StepCommandQueue(void);
@@ -67,7 +68,7 @@ int __cdecl gm_UpdateBuildingSubsidies()
 				}
 			}
 			if (*e == 1) {
-				cm_RequestTransferCurrencyNoKill(*(int*) (handle + 2), *(int*) (rec + 4), 0, n);
+				cm_RequestTransferCurrencyNoKill(((OBJECT_INSTANCE*) handle)->entity_id.s32, *(int*) (rec + 4), 0, n);
 			inc:
 				gm_QueuedCommandCount++;
 			}

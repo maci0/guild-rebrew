@@ -4,6 +4,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern float g_10092c0[16];
 extern char g_67eac4[];
 
@@ -28,12 +29,12 @@ int __cdecl ai_RunSabotieren(char* actor, char* cmd)
 	}
 	memset(msg, 0, sizeof(msg));
 	msg[4] = 0x19;
-	*(int*) (msg + 8) = *(int*) (actor + 4);
+	((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (actor + 4);
 	o = *(char**) (actor + 0x170);
 	if (o != 0) {
-		*(int*) (msg + 0xc) = *(int*) (o + 1);
+		((HE_MESSAGE_HEADER*) msg)->f_c = *(int*) (o + 1);
 	} else {
-		*(int*) (msg + 0xc) = -1;
+		((HE_MESSAGE_HEADER*) msg)->f_c = -1;
 	}
 	msg[0x36] = 1;
 	*(int*) (msg + 0x58) = t->entity_id.s32;

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern double g_662908;
 
 unsigned short __cdecl gm_RandomMod(int);
@@ -87,7 +88,7 @@ unsigned int __cdecl gm_ApplyRandomAffliction(unsigned short* objectContext)
 		flags.b23 = value;
 	}
 	v = flags;
-	cm_BeginPacketFieldDelta(objectContext, *(int*) ((char*) objectContext + 4));
+	cm_BeginPacketFieldDelta(objectContext, ((ENTITY_SLOT*) objectContext)->entity_id.s32);
 	cm_AppendPacketFieldDelta(4, 1, 0x2c, &v);
 	cm_RequestChangeAttribute();
 	gm_ApplyEntityHealthDelta(*objectContext, -n);

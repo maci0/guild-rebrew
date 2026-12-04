@@ -3,6 +3,7 @@
 
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct
 {
 	int x0;
@@ -15,7 +16,7 @@ typedef struct
 
 extern __int64 gm_TargetPersonTypeMask;
 
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_CalcBecircenFavor(char*, char*, int);
 void __cdecl cm_RequestModifyHealth(int, int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
@@ -44,7 +45,7 @@ int __cdecl gm_HandleBecircen(char* e, char* o)
 		n = *(int*) (o + 4);
 		v = gm_CalcBecircenFavor(e, p, n);
 		cm_RequestModifyHealth(*(int*) (e + 4), -n);
-		cm_RequestCopyEntityData(*(int*) (e + 4), *(int*) (p + 4), v, 1);
+		cm_RequestCopyEntityData(*(int*) (e + 4), ((ENTITY_SLOT*) p)->entity_id.s32, v, 1);
 		return 0x10;
 	} else {
 		Query q;

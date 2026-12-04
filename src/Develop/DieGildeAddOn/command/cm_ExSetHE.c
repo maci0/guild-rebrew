@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern unsigned char cm_IncomingPacketData[];
 #include <stdio.h>
 #include <string.h>
@@ -12,7 +13,7 @@ typedef struct Hdr14 {
 #pragma pack(pop)
 // SIZE 0xe
 
-char* __cdecl he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
 
 /* Serializes one entity (cmd+0x14..cmd+0x3e) into the fresh record returned by
  * he_StartHandlungSearch and copies the 0xa0-byte message template into it. Native extent
@@ -38,7 +39,7 @@ int __cdecl cm_ExSetHE(char* cmd, char* result)
 	*(Hdr14*) (p + 0x44) = *(Hdr14*) (cmd + 0x14);
 	*(Hdr14*) (p + 0x52) = *(Hdr14*) (cmd + 0x22);
 	*(Hdr14*) (p + 0x60) = *(Hdr14*) (cmd + 0x30);
-	*(int*) (p + 0x70) = *(signed char*) (cmd + 0x3e);
+	((HE_ACTION_RECORD*) p)->f_70 = *(signed char*) (cmd + 0x3e);
 	memcpy(p + 0xac, (void*) &cm_IncomingPacketData, 0xa0);
 	if (result != 0) {
 		result[0] = 1;

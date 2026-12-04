@@ -2,6 +2,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 #pragma pack(push, 1)
 // SIZE 0x24d
 typedef struct {
@@ -112,9 +113,9 @@ void __cdecl he_RunBuildingOfferAction(Order_5635b0* o)
 				if (gm_RandomMod(100) > f * 50.0f) {
 					memset(m, 0, sizeof(m));
 					m[4] = 0x6e;
-					*(int*) (m + 0xc) = -1;
+					((HE_MESSAGE_HEADER*) m)->f_c = -1;
 					m[0x36] = 1;
-					*(int*) (m + 8) = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[o->ent].entity_id;
+					((HE_MESSAGE_HEADER*) m)->f_8.s32 = ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[o->ent].entity_id;
 					*(pos14_7f4c00*) (m + 0x28) = (*&gm_GameTime);
 					*(int*) (m + 0x60) = o->who;
 					*(int*) (m + 0x68) = o->value;

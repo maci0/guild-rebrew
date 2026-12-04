@@ -3,6 +3,7 @@
 
 // SIZE 0x2f4
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct player {
 	char name[0x54];
 	unsigned short id;
@@ -29,24 +30,24 @@ int __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void __cdecl he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x0054b9d0 */
-void __cdecl he_RunAction0x27(char* u)
+void __cdecl he_RunAction0x27(HE_ACTION_RECORD* u)
 {
 	char text[0x400];
 	BUILDING_RECORD* e;
 
-	switch (*(int*) (u + 0x70)) {
+	switch (u->f_70) {
 	case 0:
-		e = gm_StartFilteredEntitySearch(1, 1, *(int*) (u + 0xac));
+		e = gm_StartFilteredEntitySearch(1, 1, u->f_ac.s32);
 		if (e != 0) {
-			io_FormatTextBuffer(text, 0x190b, ((struct player*)gm_TownTable)[*(unsigned char*) (u + 0xb0)].name, *(int*) (u + 0xb4));
-			he_PostEntityMessage(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (u + 8)].entity_id, -1, text, 0, 0x5ff, 0);
-			cm_SendSellObjekt(e->entity_id.s32, -1, ((struct player*)gm_TownTable)[*(unsigned char*) (u + 0xb0)].id, *(int*) (u + 0xb4), gm_ActiveTownIndex, 0);
+			io_FormatTextBuffer(text, 0x190b, ((struct player*)gm_TownTable)[*(unsigned char*) (((char *) u) + 0xb0)].name, u->f_b4.s32);
+			he_PostEntityMessage(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[u->house].entity_id, -1, text, 0, 0x5ff, 0);
+			cm_SendSellObjekt(e->entity_id.s32, -1, ((struct player*)gm_TownTable)[*(unsigned char*) (((char *) u) + 0xb0)].id, u->f_b4.s32, gm_ActiveTownIndex, 0);
 		}
-		he_FreeAction(u);
+		he_FreeAction((char *) u);
 		return;
 	case -2:
 	case -1:
-		he_FreeAction(u);
+		he_FreeAction((char *) u);
 		break;
 	}
 }

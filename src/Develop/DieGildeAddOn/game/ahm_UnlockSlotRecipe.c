@@ -4,6 +4,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct
 {
 	int tag;
@@ -37,7 +38,7 @@ int __cdecl ahm_UnlockSlotRecipe(char* p, int id)
 	}
 	memset(&m, 0, sizeof(m));
 	m.tag = 0x61616452;
-	m.id = *(int*) (p + 4);
+	m.id = ((ENTITY_SLOT*) p)->entity_id.s32;
 	m.x8 = q[0];
 	m.x10 = q[2];
 	return cm_RequestAhmCommand(&m);

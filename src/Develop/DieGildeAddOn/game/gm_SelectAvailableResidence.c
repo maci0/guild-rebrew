@@ -4,8 +4,8 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct { int word[2]; } QUERY_LIMIT;
 int __cdecl gm_GetBuildingSlotLimits(int, int*);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_FindNextFilteredEntity(void);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_FindNextFilteredEntity(void);
 void __cdecl d3_TransformPoint(int, int, float*);
 int __cdecl gm_RandomMod(unsigned short);
 
@@ -59,7 +59,7 @@ char* __cdecl gm_SelectAvailableResidence(int unused, int nearEntity)
 					best = e;
 				} else {
 					if ((float) e->f_65.u8 / (float) (n & 0xffff)
-					    < (float) *(unsigned char*) (best + 0x65) / (float) (best_n & 0xffff)) {
+					    < (float) ((BUILDING_RECORD*) best)->f_65.u8 / (float) (best_n & 0xffff)) {
 						best = e;
 					}
 				}

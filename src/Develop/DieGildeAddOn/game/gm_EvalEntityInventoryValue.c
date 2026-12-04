@@ -2,6 +2,7 @@
 
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern unsigned char* lpGebaeudePROT;
 extern float flt_0_0;
 extern float g_665bf4;
@@ -10,10 +11,10 @@ extern float g_6652c8;
 extern double g_664e60;
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
-char* __cdecl gm_QueryEntities(int obj, int mode, ...);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int obj, int mode, ...);
 int __cdecl gm_GetMsgField(char* pkt, char* q);
 float __cdecl eval_ObjektPreis2Credits(int id, int pct);
-char* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDDE 0x004f7370 */
 int __cdecl gm_EvalEntityInventoryValue(BUILDING_RECORD* o, int* out)
@@ -45,12 +46,12 @@ int __cdecl gm_EvalEntityInventoryValue(BUILDING_RECORD* o, int* out)
 	sum = 0;
 	q = gm_QueryEntities(o->f_5d.s32, 2, 6, 0, 0x2a);
 	if (q != 0) {
-		for (e = gm_QueryEntities(*(int*) (q + 0x14), 1, 5); e != 0; e = gm_NextEntityQueryMatch()) {
+		for (e = gm_QueryEntities(((OBJECT_INSTANCE*) q)->children, 1, 5); e != 0; e = gm_NextEntityQueryMatch()) {
 			c = (gm_GetMsgField(q, e) * g_664e60);
 			if (c < 1) {
 				c = 1;
 			}
-			sum += eval_ObjektPreis2Credits(*(unsigned short*) e, 100) * c;
+			sum += eval_ObjektPreis2Credits(((OBJECT_INSTANCE*) e)->type.u16, 100) * c;
 		}
 	}
 	out[1] = sum;

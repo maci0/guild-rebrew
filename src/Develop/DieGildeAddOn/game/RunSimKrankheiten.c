@@ -1,5 +1,6 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(push, 1)
 typedef struct {
 	int day;
@@ -51,7 +52,7 @@ void __cdecl he_FreeAction(char*);
  * order and rolls an illness for each one. */
 /* ADDRESS: GOLDTL 0x00556ed0 */
 /* ADDRESS: GOLDDE 0x0053d230 */
-void __cdecl RunSimKrankheiten(char* s)
+void __cdecl RunSimKrankheiten(HE_ACTION_RECORD* s)
 {
 	float x;
 	float y;
@@ -68,13 +69,13 @@ void __cdecl RunSimKrankheiten(char* s)
 	char* home2;
 	unsigned char* q;
 
-	if (*(int*) (s + 0x70) == -2) {
-		he_FreeAction(s);
+	if (s->f_70 == -2) {
+		he_FreeAction((char *) s);
 		return;
 	}
 	io_FormatTextBuffer(buf, "-------> RunSimKrankheiten: calculating at <Day = %i Time = %i.2:%i.2>",
 	    ((Clock*) &gm_GameTime)->day, ((Clock*) &gm_GameTime)->hour, ((Clock*) &gm_GameTime)->minute);
-	if (*(int*) (s + 0xb0) == 0) {
+	if (s->f_b0 == 0) {
 		steps[0] = 1;
 		steps[1] = 3;
 		steps[2] = 5;
@@ -91,13 +92,13 @@ void __cdecl RunSimKrankheiten(char* s)
 		steps[13] = 0x2fb;
 		steps[14] = 0x2fd;
 		steps[15] = 0x2ff;
-		*(int*) (s + 0xb0) = steps[gm_RandomMod(16) & 0xffff];
-		*(int*) (s + 0xac) = gm_RandomMod(0x300) & 0xffff;
+		s->f_b0 = steps[gm_RandomMod(16) & 0xffff];
+		s->f_ac.s32 = gm_RandomMod(0x300) & 0xffff;
 	}
-	if (*(int*) (s + 0x70) != 0) {
+	if (s->f_70 != 0) {
 		return;
 	}
-	idx = *(int*) (s + 0xac);
+	idx = s->f_ac.s32;
 	count = 12;
 	do {
 		p = &gm_EntitySlotTable[idx];
@@ -121,7 +122,7 @@ void __cdecl RunSimKrankheiten(char* s)
 					home2 = gm_EntitySlotTable[idx].home2;
 					if (home2 != 0 && *(unsigned short*) (home2 + 0x27) != 0xffff
 					    && (q = (unsigned char*) &gm_EntitySlotTable[*(unsigned short*) (home2 + 0x27)]) != 0) {
-						he_ResolveAccidentOutcome(s, (char*) p, (char*) q, home2, r, g);
+						he_ResolveAccidentOutcome((char *) s, (char*) p, (char*) q, home2, r, g);
 					} else {
 						if (g < gm_GetEntityHealth((char*) p)
 						    && (gm_EntitySlotTable[idx].type == 6 || gm_EntitySlotTable[idx].type == 7)) {
@@ -132,22 +133,22 @@ void __cdecl RunSimKrankheiten(char* s)
 				}
 			}
 		}
-		idx = (*(int*) (s + 0xb0) + idx) % 0x300;
-		*(int*) (s + 0xb4) = *(int*) (s + 0xb4) + 1;
+		idx = (s->f_b0 + idx) % 0x300;
+		s->f_b4.s32 = s->f_b4.s32 + 1;
 	} while (--count != 0);
-	*(int*) (s + 0xac) = idx;
-	if (*(int*) (s + 0xb4) >= 0x300) {
-		*(unsigned short*) (s + 0x56) = 10;
-		*(int*) (s + 0xac) = 0;
-		*(int*) (s + 0xb0) = 0;
-		*(int*) (s + 0xb4) = 0;
-		*(int*) (s + 0x52) = *(int*) (s + 0x52) + 1;
+	s->f_ac.s32 = idx;
+	if (s->f_b4.s32 >= 0x300) {
+		s->f_56.u16 = 10;
+		s->f_ac.s32 = 0;
+		s->f_b0 = 0;
+		s->f_b4.s32 = 0;
+		s->f_52 = s->f_52 + 1;
 		return;
 	}
-	gm_AddTime((pos14_7f4c00*) (s + 0x52), 0, 0x1e, 0);
-	if (*(unsigned short*) (s + 0x56) >= 0x12) {
-		*(int*) (s + 0x58) = 0;
-		*(unsigned short*) (s + 0x56) = 10;
-		*(int*) (s + 0x52) = *(int*) (s + 0x52) + 1;
+	gm_AddTime((pos14_7f4c00*) (((char *) s) + 0x52), 0, 0x1e, 0);
+	if (s->f_56.u16 >= 0x12) {
+		s->f_58 = 0;
+		s->f_56.u16 = 10;
+		s->f_52 = s->f_52 + 1;
 	}
 }

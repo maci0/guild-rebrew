@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/rgb.h"
+#include "Develop/Units/m_alloc/shp_shape_header.h"
 extern unsigned char shp_KeyColorBlue[3];
 extern unsigned int shp_KeyColorRedMask;
 extern char str_shp_t_ShapeHeader[18];
@@ -36,7 +37,7 @@ unsigned int* __cdecl shp_GrabBit24(int originX, int originY, unsigned int width
     int stride;
     int total;
     int tbl[864];
-    unsigned int* buf;
+    SHP_SHAPE_HEADER* buf;
     unsigned int* out;
     unsigned int* rowhdr;
     unsigned int* run;
@@ -77,14 +78,14 @@ unsigned int* __cdecl shp_GrabBit24(int originX, int originY, unsigned int width
         maxy = 0;
         miny = 0;
     }
-    *(unsigned short*) ((char*) buf + 4) = minx;
-    *(unsigned short*) ((char*) buf + 6) = (maxx + 1);
-    *(unsigned short*) ((char*) buf + 8) = miny;
-    *(unsigned short*) ((char*) buf + 0xa) = (maxy + 1);
-    *(unsigned short*) ((char*) buf + 0xe) = minx;
-    *(unsigned short*) ((char*) buf + 0x10) = miny;
-    *(unsigned short*) ((char*) buf + 0x12) = (maxx + 1);
-    *(unsigned short*) ((char*) buf + 0x14) = (maxy + 1);
+    buf->f_4.u16 = minx;
+    buf->f_6.u16 = (maxx + 1);
+    buf->f_8.u16 = miny;
+    buf->f_a.u16 = (maxy + 1);
+    buf->f_e.u16 = minx;
+    buf->f_10.u16 = miny;
+    buf->f_12.u16 = (maxx + 1);
+    buf->f_14.u16 = (maxy + 1);
     if (d2_CompareRgb((char*) &shp_KeyColorRedMask, ref)) {
         for (y = 0; y < (int) height; y++) {
             for (x = 0; x < (int) width; x++) {
@@ -102,21 +103,21 @@ unsigned int* __cdecl shp_GrabBit24(int originX, int originY, unsigned int width
             }
         }
     }
-    *(unsigned short*) ((char*) buf + 0x16) = minx;
-    *(unsigned short*) ((char*) buf + 0x18) = miny;
-    *(unsigned short*) ((char*) buf + 0x1a) = maxx;
-    *(unsigned short*) ((char*) buf + 0x1c) = maxy;
-    buf[0] = 0x32;
-    for (r = 0; r < (int) *(unsigned short*) ((char*) buf + 0xa); r++) {
+    buf->f_16.u16 = minx;
+    buf->f_18.u16 = miny;
+    buf->f_1a.u16 = maxx;
+    buf->f_1c.u16 = maxy;
+    buf->f_0.u32 = 0x32;
+    for (r = 0; r < (int) buf->f_a.u16; r++) {
         runs = 0;
-        rowhdr = (unsigned int*) ((char*) buf + buf[0]);
-        buf[0] += 4;
-        run = (unsigned int*) ((char*) buf + buf[0]);
+        rowhdr = (unsigned int*) ((char*) buf + buf->f_0.u32);
+        buf->f_0.u32 += 4;
+        run = (unsigned int*) ((char*) buf + buf->f_0.u32);
         tbl[r] = (char*) rowhdr - (char*) buf;
-        for (x = 0; x < (int) *(unsigned short*) ((char*) buf + 6); x++) {
+        for (x = 0; x < (int) buf->f_6.u16; x++) {
             run[0] = 0;
             run[1] = 0;
-            while (x < (int) *(unsigned short*) ((char*) buf + 6)) {
+            while (x < (int) buf->f_6.u16) {
                 if (d2_CompareRgb((char*) (pixels + (x + (originY + r) * SHP_PITCH(rowStride) + originX) * 3), (char*) &SHP_KEY_RGB)) {
                     break;
                 }
@@ -124,28 +125,28 @@ unsigned int* __cdecl shp_GrabBit24(int originX, int originY, unsigned int width
                 run[0]++;
             }
             run[0] *= 3;
-            for (; run[1] + x < *(unsigned short*) ((char*) buf + 6); run[1]++) {
+            for (; run[1] + x < buf->f_6.u16; run[1]++) {
                 if (!d2_CompareRgb((char*) (pixels + (run[1] + (originY + r) * SHP_PITCH(rowStride) + x + originX) * 3), (char*) &SHP_KEY_RGB)) {
                     break;
                 }
             }
             memcpy(run + 2, (char*) (pixels + ((originY + r) * SHP_PITCH(rowStride) + originX + x) * 3), run[1] * 3);
             x += run[1] - 1;
-            *(unsigned int*) ((char*) buf + 0x2e) += run[1];
-            buf[0] += run[1] * 3 + 8;
-            run = (unsigned int*) ((char*) buf + buf[0]);
+            buf->f_2e.u32 += run[1];
+            buf->f_0.u32 += run[1] * 3 + 8;
+            run = (unsigned int*) ((char*) buf + buf->f_0.u32);
             total++;
             runs++;
         }
         *rowhdr = runs;
     }
-    *(unsigned int*) ((char*) buf + 0x2a) = buf[0];
-    buf[0] += *(unsigned short*) ((char*) buf + 0xa) * 4;
+    buf->f_2a.u32 = buf->f_0.u32;
+    buf->f_0.u32 += buf->f_a.u16 * 4;
     shp_WriteFrameOffsets(tbl, (char*) buf);
     *((char*) buf + 0xd) = a5;
-    *(int*) ((char*) buf + 0x26) = total;
-    out = m_alloc(buf[0], str_shp_t_ShapeHeader);
-    memcpy(out, buf, buf[0]);
+    buf->f_26.s32 = total;
+    out = m_alloc(buf->f_0.u32, str_shp_t_ShapeHeader);
+    memcpy(out, buf, buf->f_0.u32);
     m_FreeTracked(buf);
     return out;
 }

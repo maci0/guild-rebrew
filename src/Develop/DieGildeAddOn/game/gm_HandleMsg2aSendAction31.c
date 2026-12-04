@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct Req {
 	int id;
 	unsigned short x4;
@@ -44,9 +45,9 @@ extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_HasActiveSpecialObject(void*, int);
-char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 char* __cdecl gm_AddObjekt(void);
 
 unsigned short __cdecl gm_RandomMod(int);
@@ -88,7 +89,7 @@ int __cdecl gm_HandleMsg2aSendAction31(Req* r)
 		if (buildingCount >= 8) {
 			break;
 		}
-		if (gm_GetBuildingTypeCategory(*(unsigned char*) e) == 1) {
+		if (gm_GetBuildingTypeCategory(((BUILDING_RECORD*) e)->type.u8) == 1) {
 			list[buildingCount] = e;
 			buildingCount++;
 		}

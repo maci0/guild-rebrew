@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/command/cm_sell_objekt_cmd.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char gm_EntitySlotTable[];
 int __cdecl cm_ResolveSpecialEntityId(char*, int);
 int __cdecl gm_ResolveEntityById(int*, char**, int*, int);
@@ -49,13 +51,13 @@ int __cdecl cm_ChkClientSellObjekt(CM_SELL_OBJEKT_CMD* request)
 			return 1;
 		}
 		if (v14 != 0) {
-			if (*(unsigned short*) (v14 + 0x27) != 0xffff) {
-				obj = *(unsigned short*) (v14 + 0x27) * 0x21c + (int) &gm_EntitySlotTable;
+			if (((BUILDING_RECORD*) v14)->slot_index.u16 != 0xffff) {
+				obj = ((BUILDING_RECORD*) v14)->slot_index.u16 * 0x21c + (int) &gm_EntitySlotTable;
 			} else {
 				obj = 0;
 			}
 		} else if (record != 0) {
-			type = *(unsigned short*) record;
+			type = ((OBJECT_INSTANCE*) record)->type.u16;
 			if ((type == 0x2a || type == 0x116 || type == 0x1dd) &&
 			    gm_eval_SlotVoll(record, request->f_18, request->f_1f) <
 				    request->f_1f) {

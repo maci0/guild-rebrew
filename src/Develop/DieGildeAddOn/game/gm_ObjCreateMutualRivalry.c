@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -20,7 +21,7 @@ extern __int64 gm_TargetPersonTypeMask;
 
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 char* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl cm_RequestCopyEntityData(int, int, int, int);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 
@@ -49,7 +50,7 @@ int __cdecl gm_ObjCreateMutualRivalry(char* e, char* request)
 			goto done;
 		}
 		req.pad[0] = 3;
-		*(short*) &req.pad[2] = *(short*) a;
+		*(short*) &req.pad[2] = ((ENTITY_SLOT*) a)->entity_index.s16;
 		io_FormatTextBuffer(text, 0x9e);
 		b = d2_OpenTargetPicker(&req, text, 0, 0);
 	} else {
@@ -61,15 +62,15 @@ int __cdecl gm_ObjCreateMutualRivalry(char* e, char* request)
 	}
 	if (b != 0) {
 		result = 1;
-		cm_RequestCopyEntityData(*(int*) (a + 4), *(int*) (b + 4), -0x19, result);
-		cm_RequestCopyEntityData(*(int*) (b + 4), *(int*) (a + 4), -0x19, result);
+		cm_RequestCopyEntityData(((ENTITY_SLOT*) a)->entity_id.s32, ((ENTITY_SLOT*) b)->entity_id.s32, -0x19, result);
+		cm_RequestCopyEntityData(((ENTITY_SLOT*) b)->entity_id.s32, ((ENTITY_SLOT*) a)->entity_id.s32, -0x19, result);
 		if (a[2] == 6 || a[2] == 7) {
-			io_FormatTextBuffer(msg, 0xfee, *(unsigned short*) b);
-			he_PostEntityMessage(*(int*) (a + 4), -1, msg, 0, 0x5fb, 0);
+			io_FormatTextBuffer(msg, 0xfee, ((ENTITY_SLOT*) b)->entity_index.u16);
+			he_PostEntityMessage(((ENTITY_SLOT*) a)->entity_id.s32, -1, msg, 0, 0x5fb, 0);
 		}
 		if (b[2] == 6 || b[2] == 7) {
-			io_FormatTextBuffer(msg, 0xfee, *(unsigned short*) a);
-			he_PostEntityMessage(*(int*) (b + 4), -1, msg, 0, 0x5fb, 0);
+			io_FormatTextBuffer(msg, 0xfee, ((ENTITY_SLOT*) a)->entity_index.u16);
+			he_PostEntityMessage(((ENTITY_SLOT*) b)->entity_id.s32, -1, msg, 0, 0x5fb, 0);
 		}
 	}
 done:

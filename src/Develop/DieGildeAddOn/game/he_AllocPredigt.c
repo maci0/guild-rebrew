@@ -4,6 +4,7 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(1)
 // SIZE 0x7
 struct target7 {
@@ -35,9 +36,9 @@ void __cdecl he_AllocPredigt(char* u)
 	}
 	*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0x18, 0, 0);
-	*(short*) (u + 0x56) = 7;
-	*(int*) (u + 0x58) = 0;
-	gm_ResolveEntityById((void**) (&found), 0, 0, *(int*) (u + 0x10));
+	((HE_ACTION_RECORD*) u)->f_56.s16 = 7;
+	((HE_ACTION_RECORD*) u)->f_58 = 0;
+	gm_ResolveEntityById((void**) (&found), 0, 0, ((HE_ACTION_RECORD*) u)->f_10);
 	if (found == 0) {
 		cm_SendSetHE(-1, u);
 		return;
@@ -48,6 +49,6 @@ void __cdecl he_AllocPredigt(char* u)
 		t.id = -1;
 		cm_RequestAllocThemaPredigt(found->entity_id.s32, t);
 	}
-	*(int*) (u + 0x84) = -1;
+	((HE_ACTION_RECORD*) u)->f_84 = -1;
 	cm_SendSetHE(0, u);
 }

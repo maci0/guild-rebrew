@@ -3,6 +3,7 @@
 
 /* Message object handed to cm_SendCopyEntityData. Field offsets and the 0xf8 extent
  * come from the reference stores and its `rep stosd` clear. */
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct ACCIDENT_DEATH_MSG {
 	int f0;                     /* 0x00 */
 	unsigned char f4;           /* 0x04, 0x71 */
@@ -46,7 +47,7 @@ int __cdecl he_MessageBoxQuickjump(int a, int b, char* text, int c, int d,
 
 /* ADDRESS: GOLDTL 0x00549580 */
 /* ADDRESS: GOLDDE 0x0052fac0 */
-void __cdecl he_HandleAccidentOutcome(int action, char* subject, char* owner,
+void __cdecl he_HandleAccidentOutcome(HE_ACTION_RECORD* action, char* subject, char* owner,
                                       char* home, float health, int silent)
 {
 	char* p;
@@ -69,7 +70,7 @@ void __cdecl he_HandleAccidentOutcome(int action, char* subject, char* owner,
 		memset(&msg, 0, 0xf8);
 		msg.f4 = 0x71;
 		if (action) {
-			msg.f8 = gm_EntityIdField[*(unsigned short*) (action + 8) * 0x87];
+			msg.f8 = gm_EntityIdField[action->house * 0x87];
 		} else {
 			msg.f8 = *(int*) (owner + 4);
 		}

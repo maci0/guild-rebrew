@@ -1,7 +1,9 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 unsigned short __cdecl gm_RandomMod(unsigned short n);
-char* __cdecl gm_LookupEntityRecordById(int id);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 int __cdecl amt_GetRoleTemplate(int kind, int* out);
 int __cdecl amt_FindOfficeSlotsByKind(int kind, int max, void* out);
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
@@ -57,7 +59,7 @@ int __cdecl ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 			if (*(int*) (actorEntity + 4) != r) {
 				pick = gm_LookupEntityRecordById(r);
 				if (pick != 0) {
-					f = gm_CalcEntityFavor(*(unsigned short*) actorEntity, *(unsigned short*) pick, 1);
+					f = gm_CalcEntityFavor(*(unsigned short*) actorEntity, ((ENTITY_SLOT*) pick)->entity_index.u16, 1);
 					r = gm_RandomMod(0x1e);
 					if ((float) r + g_662c98 > f) {
 						break;
@@ -78,7 +80,7 @@ int __cdecl ai_SelectThemaPredigt(char* actorEntity, char* sermonObj)
 	}
 	if (pick != 0) {
 		b = 1;
-		cm_BeginPacketFieldDelta(sermonObj, *(int*) (sermonObj + 2));
+		cm_BeginPacketFieldDelta(sermonObj, ((OBJECT_INSTANCE*) sermonObj)->entity_id.s32);
 		cm_AppendPacketFieldDelta(4, 1, 0x1e, pick + 4);
 		cm_AppendPacketFieldDelta(1, 1, 0x22, &b);
 		b = gm_RandomMod(8);
@@ -96,7 +98,7 @@ other:
 	}
 	m = -1;
 	b = 1;
-	cm_BeginPacketFieldDelta(sermonObj, *(int*) (sermonObj + 2));
+	cm_BeginPacketFieldDelta(sermonObj, ((OBJECT_INSTANCE*) sermonObj)->entity_id.s32);
 	cm_AppendPacketFieldDelta(4, 1, 0x1e, &m);
 	cm_AppendPacketFieldDelta(1, 1, 0x22, &b);
 	b = -1;

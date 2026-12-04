@@ -3,6 +3,8 @@
 #include "Develop/rebrew_types.h"
 #include "Develop/rebrew_globals.h"
 
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 void __cdecl cm_SendLogAction(char* name);
 void __cdecl cm_SendTraceEnd(char* name);
 int __cdecl gm_GetTypeProductValue(int id);
@@ -14,6 +16,7 @@ int __cdecl amt_ExecGebaeudeBauen(char* kontext, char* ziel, char* aktion);
 int __cdecl RunBuergermeister(char* objekt, char* ziel, char* aktion)
 {
     char paket[0xf8];
+	HE_MESSAGE_HEADER* paket_record = (HE_MESSAGE_HEADER*) paket;
     char* spieler;
 
     spieler = gm_FindPublicTreasury(1);
@@ -23,16 +26,16 @@ int __cdecl RunBuergermeister(char* objekt, char* ziel, char* aktion)
     if (*aktion == 4) {
         memset(paket, 0, sizeof(paket));
         paket[4] = 0x1e;
-        *(int*) (paket + 8) = *(int*) (objekt + 4);
-        *(int*) (paket + 0xc) = *(int*) (aktion + 4);
+        paket_record->f_8.s32 = *(int*) (objekt + 4);
+        paket_record->f_c = *(int*) (aktion + 4);
         paket[0x36] = 1;
-        *(int*) (paket + 0x28) = gm_CurrentYear;
-        *(int*) (paket + 0x2c) = gm_GameTimeHour;
-        *(int*) (paket + 0x30) = gm_GameTimeSliceDword;
-        *(short*) (paket + 0x34) = gm_GameTimeTailWord;
+        paket_record->f_28 = gm_CurrentYear;
+        paket_record->f_2c.s32 = gm_GameTimeHour;
+        paket_record->f_30 = gm_GameTimeSliceDword;
+        paket_record->f_34.s16 = gm_GameTimeTailWord;
         *(int*) (paket + 0x58) = *(int*) (aktion + 4);
         cm_SendLogAction("upgr_arbeiter_unterk");
-        cm_RequestMoveCredits(-1, *(int*) (spieler + 2), gm_ActiveTownIndex,
+        cm_RequestMoveCredits(-1, ((OBJECT_INSTANCE*) spieler)->entity_id.s32, gm_ActiveTownIndex,
             (gm_GetTypeProductValue(*(int*) (ziel + 4)) * 0.3f));
         cm_SendCopyEntityData(paket);
         cm_SendTraceEnd("upgr_arbeiter_unterk");
@@ -40,7 +43,7 @@ int __cdecl RunBuergermeister(char* objekt, char* ziel, char* aktion)
     } else {
         cm_SendLogAction("bau_arbeiter_unterk");
         if (amt_ExecGebaeudeBauen(gm_CityEntity, ziel, aktion)) {
-            cm_RequestMoveCredits(-1, *(int*) (spieler + 2), gm_ActiveTownIndex,
+            cm_RequestMoveCredits(-1, ((OBJECT_INSTANCE*) spieler)->entity_id.s32, gm_ActiveTownIndex,
                 gm_GetTypeProductValue(*(int*) (ziel + 4)));
             cm_SendTraceEnd("bau_arbeiter_unterk");
             return 0x2e;

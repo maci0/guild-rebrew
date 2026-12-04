@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int d2_CurrentWindowId;
 extern char d2_ProductionPanels[];
 extern char* d2_Controls;
@@ -27,7 +28,7 @@ void __cdecl d2_CreateWindowScrollbar(int, int, int, int);
 int __cdecl gm_QueryEntities(int, int, ...);
 int __cdecl he_StartHandlungSearch(int, int, int, int, int);
 int __cdecl he_fn_Handlung(void);
-unsigned short* __cdecl gm_NextEntityQueryMatch(void);
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 void __cdecl d3snd_PlayWorkerOrderVoice(void);
 int __cdecl cm_SendCopyEntityData(void*);
 int __cdecl cm_GetCommandStatus(int);
@@ -177,8 +178,8 @@ int __cdecl d2_RunProductionTradeDialog(char* building)
 							req.c34 = gm_GameTimeTailWord;
 							req.id = *(unsigned short*) (d2_ProductionPanels + k * 0x58);
 							req.f68 = req.f12;
-							req.f70 = *(unsigned int*) (r + 2);
-							req.f6c = *(unsigned int*) (q + 2);
+							req.f70 = ((OBJECT_INSTANCE*) r)->entity_id.u32;
+							req.f6c = ((OBJECT_INSTANCE*) q)->entity_id.u32;
 							m = cm_SendCopyEntityData(&req);
 							while (!cm_GetCommandStatus(m))
 								main_RunFrameLoop(0, 0x20007);

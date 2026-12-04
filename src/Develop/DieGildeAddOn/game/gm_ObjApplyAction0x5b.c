@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -20,7 +21,7 @@ extern __int64 gm_TargetPersonTypeMask;
 
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 char* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 int __cdecl gm_HasActiveSpecialObject(char*, int);
 float __cdecl gm_RandomFloat01(void);
 void __cdecl cm_SendBlockCharacter(int, int, int);
@@ -52,11 +53,11 @@ int __cdecl gm_ObjApplyAction0x5b(char* e, char* action)
 		return 0;
 	}
 	if (gm_HasActiveSpecialObject(r, 0x2c4) == 0 || gm_RandomFloat01() > g_662a6c) {
-		cm_SendBlockCharacter(*(int*) (r + 4), 1, 0);
+		cm_SendBlockCharacter(((ENTITY_SLOT*) r)->entity_id.s32, 1, 0);
 	}
 	*(int*) (action + 0x10) = 1;
 	if (e[2] == 6) {
-		io_FormatTextBuffer(text, 0x10a9, *(unsigned short*) r);
+		io_FormatTextBuffer(text, 0x10a9, ((ENTITY_SLOT*) r)->entity_index.u16);
 		io_FormatTextBuffer(msg, 0xfe8, text);
 		d2_ShowUseObjDialog(msg);
 	}

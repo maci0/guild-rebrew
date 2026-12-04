@@ -46,7 +46,7 @@ int __cdecl gm_ScoreBuildingSlotChain(unsigned char* building)
 			handle = gm_QueryEntities(*(int*) (building + 0x5d), 1, 0, id);
 			if (handle != 0) {
 				match_count += 1;
-				p = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (handle + 0x14), 1, 5);
+				p = (OBJECT_INSTANCE*) gm_QueryEntities(((OBJECT_INSTANCE*) handle)->children, 1, 5);
 				while (p != 0) {
 					want = gm_MatchCraftedItemKind(p);
 					repeats = 1;

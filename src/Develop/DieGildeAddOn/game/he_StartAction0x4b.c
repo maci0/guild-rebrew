@@ -3,6 +3,7 @@
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char g_6a59fc[];
 
@@ -19,15 +20,15 @@ void __cdecl he_StartAction0x4b(char* u)
 	ENTITY_SLOT* a;
 	ENTITY_SLOT* b;
 
-	*(int*) (u + 0x84) = -1;
+	((HE_ACTION_RECORD*) u)->f_84 = -1;
 	if (u[0x78] & 4) {
 		return;
 	}
 	*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 	gm_AddTime((pos14_7f4c00*) (u + 0x52), 0x18, 0, 0);
 	if (u[0x78] & 2) {
-		b = gm_LookupEntityRecordById(*(int*) (u + 0xb0));
-		a = gm_LookupEntityRecordById(*(int*) (u + 0xac));
+		b = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_b0);
+		a = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 		if (a == 0 || b == 0) {
 			*(pos14_7f4c00*) (u + 0x52) = gm_GameTime;
 			cm_SendSetHE(-1, u);

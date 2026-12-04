@@ -10,6 +10,7 @@
  */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #if defined(REBREW_GOLD)
 extern char d2_RadioGroups[];
 #endif
@@ -41,7 +42,7 @@ void __cdecl cm_BeginPacketFieldDelta(int, int);
 void __cdecl cm_AppendPacketFieldDelta(int, int, unsigned short, int*);
 void __cdecl cm_AppendPacketFieldValue(int, int, int, int*);
 void __cdecl cm_RequestChangeAttribute(void);
-int __cdecl gm_FindBuildingOwner(int);
+ENTITY_SLOT* __cdecl gm_FindBuildingOwner(int);
 int __cdecl main_RunFrameLoop(int, int);
 void __cdecl d2_ClearRadioGroup(int); void __cdecl d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -170,7 +171,7 @@ void __cdecl d2_OpenPlayerStats(void)
 						cm_RequestChangeAttribute();
 						q = gm_FindBuildingOwner(*(int*) i);
 						n = n - *(int*) (*(int*) i + 0x39);
-						cm_BeginPacketFieldDelta(q, *(int*) (q + 4));
+						cm_BeginPacketFieldDelta(q, ((ENTITY_SLOT*) q)->entity_id.s32);
 						cm_AppendPacketFieldValue(4, 1, (q - *(int*) &cm_PacketDeltaBase) + 0x1b8, &n);
 						cm_RequestChangeAttribute();
 						*(int*) (i - 4) = d2_GetControlValue(*(int*) (i - 0x10));

@@ -2,6 +2,7 @@
 
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* g_14a9a28;
 extern char str_empty[];
 
@@ -61,9 +62,9 @@ int __cdecl gm_NotifyGeburt(char* event)
 	child = gm_LookupEntityRecordById(*(int*) (event + 0x38));
 	if (parent == 0 || child == 0)
 		return 0;
-	spouse = gm_LookupEntityRecordById(*(int*) (parent + 0x5c));
+	spouse = gm_LookupEntityRecordById(((ENTITY_SLOT*) parent)->f_5c);
 	if (spouse == 0 || spouse[2] == 0xf) {
-		cm_RequestKillSpieler(*(int*) (child + 4), 1);
+		cm_RequestKillSpieler(((ENTITY_SLOT*) child)->entity_id.s32, 1);
 		return 0;
 	}
 	if (parent[2] == 6 || parent[2] == 7) {
@@ -95,7 +96,7 @@ void __cdecl cut_PlayBirthCutscene(char* event)
 		int v;
 
 		v = 8;
-		cm_BeginPacketFieldDelta(child, *(int*) (child + 4));
+		cm_BeginPacketFieldDelta(child, ((ENTITY_SLOT*) child)->entity_id.s32);
 		cm_AppendPacketFieldDelta(1, 1, 2, &v);
 		cm_RequestChangeAttribute();
 	}
@@ -143,7 +144,7 @@ void __cdecl cut_PlayBirthCutscene(char* event)
 		if (main_RunFrameLoop(0, cut_EventLoopFlags) == 0 || g_7747f0 != 0)
 			break;
 	}
-	cm_BeginPacketFieldDelta(child, *(int*) (child + 4));
+	cm_BeginPacketFieldDelta(child, ((ENTITY_SLOT*) child)->entity_id.s32);
 	cm_AppendPacketFieldDelta(1, 0x10, 0x30, buf);
 	cm_RequestChangeAttribute();
 	d2_DestroyForm(sc);

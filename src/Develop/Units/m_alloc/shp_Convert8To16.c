@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/Units/m_alloc/shp_shape_header.h"
 extern unsigned short shp_HalfPixelMask16;
 extern char str_d2_shp_NewShape[16];
 extern char str_shp_Convert8To16_Converting_of_NoReadAndSkip_Sha[70];
@@ -13,11 +14,11 @@ extern char g_100eb80[];
 /* ADDRESS: GOLDTL 0x00479110 */
 int __cdecl shp_Convert8To16(char* raw)
 {
-	int* src;
+	SHP_SHAPE_HEADER* src;
 	unsigned short pal[256];
 	unsigned short work[0x480];
 	int offs[0x360];
-	int* res;
+	SHP_SHAPE_HEADER* res;
 	unsigned char* s;
 	unsigned char* d2;
 	unsigned int* q;
@@ -28,17 +29,17 @@ int __cdecl shp_Convert8To16(char* raw)
 	unsigned int j;
 	char flag;
 
-	src = (int*) raw;
-	if (*(int*) ((char*) src + 0x26) == -1) {
+	src = (SHP_SHAPE_HEADER*) raw;
+	if (src->f_26.s32 == -1) {
 		ReportClientMessage(str_shp_Convert8To16_Converting_of_NoReadAndSkip_Sha);
 		return 0;
 	}
-	res = m_alloc(*(unsigned int*) ((char*) src + 0x2e) + *src, str_d2_shp_NewShape);
+	res = m_alloc(src->f_2e.u32 + src->f_0.s32, str_d2_shp_NewShape);
 	memcpy(res, src, 0x32);
-	*(int*) ((char*) res + 0x26) = 0;
-	*(int*) ((char*) res + 0x2e) = 0;
-	*res = 0x32;
-	*(unsigned char*) ((char*) res + 0xc) = 1;
+	res->f_26.s32 = 0;
+	res->f_2e.s32 = 0;
+	res->f_0.s32 = 0x32;
+	res->f_c = 1;
 	s = (unsigned char*) src + 0x36;
 	q = (unsigned int*) ((char*) src + 0x32);
 	d2 = (unsigned char*) res + 0x36;
@@ -46,10 +47,10 @@ int __cdecl shp_Convert8To16(char* raw)
 	for (i = 0; i < 0x100; i++) {
 		pal[i] = d2_PackColorForPixelFormat(g_100eb80[i * 4], g_100eb80[i * 4 + 1], g_100eb80[i * 4 + 2]);
 	}
-	for (i = 0; i < *(unsigned short*) ((char*) src + 0xa); i++) {
+	for (i = 0; i < src->f_a.u16; i++) {
 		*hdr = *q;
 		offs[i] = (char*) hdr - (char*) res;
-		*res += 4;
+		res->f_0.s32 += 4;
 		for (counter = 0; counter < *q; counter++) {
 			*(unsigned int*) d2 = *(unsigned int*) s * 2;
 			*(unsigned int*) (d2 + 4) = *(unsigned int*) (s + 4);
@@ -62,9 +63,9 @@ int __cdecl shp_Convert8To16(char* raw)
 				}
 			}
 			memcpy(d2 + 8, work, count * 2);
-			*(int*) ((char*) res + 0x26) += 1;
-			*(unsigned int*) ((char*) res + 0x2e) += *(unsigned int*) (s + 4);
-			*res += *(unsigned int*) (s + 4) * 2 + 8;
+			res->f_26.s32 += 1;
+			res->f_2e.u32 += *(unsigned int*) (s + 4);
+			res->f_0.s32 += *(unsigned int*) (s + 4) * 2 + 8;
 			s += *(unsigned int*) (s + 4) + 8;
 			d2 += *(unsigned int*) (d2 + 4) * 2 + 8;
 		}
@@ -73,8 +74,8 @@ int __cdecl shp_Convert8To16(char* raw)
 		q = (unsigned int*) s;
 		s += 4;
 	}
-	*(int*) ((char*) res + 0x2a) = *res;
-	*res += *(unsigned short*) ((char*) res + 0xa) * 4;
-	shp_WriteFrameOffsets(offs, res);
+	res->f_2a.s32 = res->f_0.s32;
+	res->f_0.s32 += res->f_a.u16 * 4;
+	shp_WriteFrameOffsets(offs, (int *) res);
 	return (int) res;
 }

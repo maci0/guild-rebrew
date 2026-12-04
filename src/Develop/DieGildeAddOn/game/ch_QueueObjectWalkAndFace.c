@@ -1,3 +1,5 @@
+#include "Develop/Units/d3/d3_object_view_gold.h"
+#include "Develop/DieGildeAddOn/game/ch_action_record.h"
 extern float d3_UnitAxisVectors[3];
 
 
@@ -25,11 +27,11 @@ void __cdecl ch_QueueObjectWalkAndFace(char* owner, char* e)
 	d3_TransformDirection(e, d3_UnitAxisVectors, b);
 	ang = d3_SignedPlanarAngle(d3_UnitAxisVectors, b);
 	if (d3_SampleHeightmap(g, a, &x, &y, &z)) {
-		r = ch_CreateAction(owner, 0x2d, x, y, d3_GetSceneContextIndex(*(char**) (e + 0x208)));
-		*(int*) (r + 0x160) |= 0x10;
-		*(float*) (r + 0x144) = a[0];
-		*(float*) (r + 0x148) = a[1];
-		*(float*) (r + 0x14c) = a[2];
+		r = ch_CreateAction(owner, 0x2d, x, y, d3_GetSceneContextIndex(((D3_OBJECT_VIEW_GOLD*) e)->f_208));
+		((CH_ACTION_RECORD*) r)->f_160 |= 0x10;
+		((CH_ACTION_RECORD*) r)->f_144 = a[0];
+		((CH_ACTION_RECORD*) r)->f_148 = a[1];
+		((CH_ACTION_RECORD*) r)->f_14c = a[2];
 		ch_CreateAction(owner, 7, (int) (-ang * 57.29577791868204), 1);
 	}
 }

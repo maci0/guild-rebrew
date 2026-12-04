@@ -1,6 +1,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(push, 1)
 typedef struct Bld {
 	unsigned char kind;
@@ -23,7 +24,7 @@ void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x00558d10 */
 /* ADDRESS: GOLDDE 0x0053f070 */
-void __cdecl he_PickNextSensenmannTarget(char* e)
+void __cdecl he_PickNextSensenmannTarget(HE_ACTION_RECORD* e)
 {
 	char buf[0x200];
 	pos14_7f4c00* clock;
@@ -34,9 +35,9 @@ void __cdecl he_PickNextSensenmannTarget(char* e)
 	unsigned int bit_hi;
 	int n;
 
-	clock = (pos14_7f4c00*) (e + 0x52);
+	clock = (pos14_7f4c00*) (((char *) e) + 0x52);
 	*clock = gm_GameTime;
-	idx = *(int*) (e + 0xb8);
+	idx = e->f_b8;
 	n = 0x100;
 	do {
 		bit_hi = 0;
@@ -53,17 +54,17 @@ void __cdecl he_PickNextSensenmannTarget(char* e)
 		}
 		p = 0;
 		n--;
-		idx = (idx + *(int*) (e + 0xbc)) % 256;
+		idx = (idx + e->f_bc) % 256;
 	} while (n != 0);
-	*(int*) (e + 0xb8) = (*(int*) (e + 0xbc) + idx) % 256;
+	e->f_b8 = (e->f_bc + idx) % 256;
 	if (p == 0) {
-		he_FreeAction(e);
+		he_FreeAction((char *) e);
 	} else {
 		io_FormatTextBuffer(buf, "EvtSensenmann: next target = %G", p);
 	}
-	*(int*) (e + 0xb4) = p->id;
-	if (he_SpawnSensenmann(e) == 0) {
-		he_FreeAction(e);
+	e->f_b4.s32 = p->id;
+	if (he_SpawnSensenmann((char *) e) == 0) {
+		he_FreeAction((char *) e);
 	}
 	gm_AddTime(clock, 0, 0xf, 0);
 }

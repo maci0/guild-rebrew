@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern int gm_AllEntitiesControllable;
 
 #include "Develop/client_types.h"
@@ -22,8 +23,8 @@ void __cdecl he_InitEvent0a0(char* o)
 		gm_AddTime((pos14_7f4c00*) (o + 0x52), 1, 0, 0);
 	} else {
 		gm_AddTime((pos14_7f4c00*) (o + 0x52), 0x18, 0, 0);
-		*(short*) (o + 0x56) = gm_RandomMod(2) + 0x13;
+		((HE_ACTION_RECORD*) o)->f_56.s16 = gm_RandomMod(2) + 0x13;
 	}
-	*(int*) (o + 0x58) = 0;
-	*(int*) (o + 0x84) = cm_SendSetHE(0, o);
+	((HE_ACTION_RECORD*) o)->f_58 = 0;
+	((HE_ACTION_RECORD*) o)->f_84 = cm_SendSetHE(0, o);
 }

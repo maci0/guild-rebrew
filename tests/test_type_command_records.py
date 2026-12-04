@@ -1,0 +1,59 @@
+"""Low-access-count command views use the existing record rewriter's real CLI."""
+
+from __future__ import annotations
+
+import subprocess
+import sys
+import tomllib
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = ROOT / "scripts/records.toml"
+RECORDS = tomllib.loads(CONFIG.read_text())["records"]
+COMMANDS = [
+    "cm_modify_health_cmd", "cm_set_entity_level_cmd", "cm_modify_entity_level_cmd",
+    "cm_reduce_lifespan_cmd", "cm_update_residence_decor_cmd", "cm_assign_residence_cmd",
+    "cm_clear_storage_slot_cmd", "cm_change_player_he_cmd", "cm_clear_evidence_link_cmd",
+    "cm_link_evidence_cmd", "cm_block_character_cmd", "cm_cancel_character_actions_cmd",
+]
+
+
+@pytest.mark.parametrize("record_id", COMMANDS)
+def test_command_view_cli(tmp_path: Path, record_id: str) -> None:
+    spec = RECORDS[record_id]
+    handler, index = spec["seed_params"][0].split(":")
+    assert index == "0"
+    assert spec["stride"] == 0x9c
+    (tmp_path / "rebrew-project.toml").write_text("[project]\nname = 'command-test'\n")
+    source = tmp_path / "src/command.c"
+    source.parent.mkdir()
+    original = (
+        f"int __cdecl {handler}(char *cmd, char *result)\n"
+        "{\n    return *(int *)(cmd + 0x10);\n}\n"
+        "int unrelated(char *cmd) { return *(int *)(cmd + 0x10); }\n"
+    )
+    source.write_text(original)
+    args = [sys.executable, str(ROOT / "scripts/type_records.py"),
+            "--config", str(CONFIG), "--record", record_id, "--jobs", "1", str(source)]
+
+    def run(extra: list[str]) -> str:
+        result = subprocess.run(args + extra, text=True, capture_output=True, check=False)
+        assert result.returncode == 0, result.stdout + result.stderr
+        return result.stdout
+
+    run([])
+    assert source.read_text() == original
+    header = tmp_path / spec["header"]
+    assert not header.exists()
+    run(["--apply"])
+    rewritten = source.read_text()
+    assert f'{spec["struct_name"]}*' in rewritten or f'{spec["struct_name"]} *' in rewritten
+    assert "return cmd->f_10;" in rewritten
+    assert "int unrelated(char *cmd) { return *(int *)(cmd + 0x10); }" in rewritten
+    assert "int f_10; /* +0x010 */" in header.read_text()
+    header_bytes = header.read_bytes()
+    run(["--apply"])
+    assert source.read_text() == rewritten
+    assert header.read_bytes() == header_bytes

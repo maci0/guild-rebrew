@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern char cm_LastBuildingId[];
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -42,8 +43,8 @@ int __cdecl cm_CreateGebaeude(int cmd, char* result)
 	building = gm_AllocGebaeude(*(unsigned char*) (cmd + 0x14), i);
 	if (building == (char*) 0)
 		return 1;
-	(*(int*)cm_LastBuildingId) = *(int*) (building + 1);
-	*(unsigned short*) (building + 0x5a) = *(unsigned short*) (cmd + 0x1a);
+	(*(int*)cm_LastBuildingId) = ((BUILDING_RECORD*) building)->entity_id.s32;
+	((BUILDING_RECORD*) building)->f_5a.u16 = *(unsigned short*) (cmd + 0x1a);
 	if (*(int*) (cmd + 0x1c) != 0) {
 		*(copy_12_dwords*) (building + 0x65) = *(copy_12_dwords*) (cmd + 0x20);
 	}

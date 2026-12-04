@@ -2,6 +2,7 @@
  * map, graveyard and alchemist records of special buildings, then the
  * building-site boxes. */
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern unsigned char* g_entity_ptr;
 extern int g_aux_entity_count;
 extern int g_aux_entity_buffer;
@@ -96,28 +97,28 @@ int __cdecl ls_WriteBuildingEntityState(char* file)
 		}
 		if (esi[0] == 0x1e) {
 			for (j = 0; j < 0x40; j++) {
-				if (vfs_fwrite((void*) (*(int*) (esi + 0x71) + j * 0x18), 4, 1, file) <= 0) {
+				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->f_71.s32 + j * 0x18), 4, 1, file) <= 0) {
 					return 0;
 				}
-				if (vfs_fwrite((void*) (*(int*) (esi + 0x71) + j * 0x18 + 4), 4, 1, file) <= 0) {
+				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->f_71.s32 + j * 0x18 + 4), 4, 1, file) <= 0) {
 					return 0;
 				}
-				if (vfs_fwrite((void*) (*(int*) (esi + 0x71) + j * 0x18 + 8), 1, 1, file) <= 0) {
+				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->f_71.s32 + j * 0x18 + 8), 1, 1, file) <= 0) {
 					return 0;
 				}
-				if (vfs_fwrite((void*) (*(int*) (esi + 0x71) + j * 0x18 + 9), 1, 1, file) <= 0) {
+				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->f_71.s32 + j * 0x18 + 9), 1, 1, file) <= 0) {
 					return 0;
 				}
-				if (vfs_fwrite((void*) (*(int*) (esi + 0x71) + j * 0x18 + 0xa), 2, 1, file) <= 0) {
+				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->f_71.s32 + j * 0x18 + 0xa), 2, 1, file) <= 0) {
 					return 0;
 				}
-				if (vfs_fwrite((void*) (*(int*) (esi + 0x71) + j * 0x18 + 0x10), 4, 1, file) <= 0) {
+				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->f_71.s32 + j * 0x18 + 0x10), 4, 1, file) <= 0) {
 					return 0;
 				}
-				if (vfs_fwrite((void*) (*(int*) (esi + 0x71) + j * 0x18 + 0xc), 1, 1, file) <= 0) {
+				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->f_71.s32 + j * 0x18 + 0xc), 1, 1, file) <= 0) {
 					return 0;
 				}
-				if (vfs_fwrite((void*) (*(int*) (esi + 0x71) + j * 0x18 + 0xd), 1, 1, file) <= 0) {
+				if (vfs_fwrite((void*) (((BUILDING_RECORD*) esi)->f_71.s32 + j * 0x18 + 0xd), 1, 1, file) <= 0) {
 					return 0;
 				}
 			}

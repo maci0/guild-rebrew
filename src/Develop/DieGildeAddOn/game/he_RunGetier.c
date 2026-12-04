@@ -1,3 +1,7 @@
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char g_6a6510[];
 extern char g_7f4c00[];
 extern char gm_ActiveTownIndex[];
@@ -11,10 +15,10 @@ void __cdecl ch_StartMovement(int, int, int, int, int, char*);
 int __cdecl gm_AddTime(unsigned int*, int, int, int);
 int __cdecl gm_CompareGameTime(int, int);
 unsigned short __cdecl gm_RandomMod(int);
-int __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 int __cdecl gm_QueryEntities(int, int, int, ...);
-int __cdecl gm_FindBuildingPrimarySlot(int);
-int __cdecl gm_FindBuildingOwner(int);
+OBJECT_INSTANCE* __cdecl gm_FindBuildingPrimarySlot(int);
+ENTITY_SLOT* __cdecl gm_FindBuildingOwner(int);
 int __cdecl gm_GetBuildingTechEffect(int, int, int);
 float __cdecl gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 void __cdecl cm_SendSellObjekt(int, int, int, int, unsigned char, int);
@@ -27,7 +31,7 @@ int __cdecl strlen(char*);
 
 /* ADDRESS: GOLDTL 0x005609c0 */
 /* ADDRESS: GOLDDE 0x00546b90 */
-void __cdecl he_RunGetier(char* jobState)
+void __cdecl he_RunGetier(HE_ACTION_RECORD* jobState)
 {
 	char text[256];
 	char name[256];
@@ -40,33 +44,33 @@ void __cdecl he_RunGetier(char* jobState)
 	int v19;
 	int len;
 
-	switch (*(int*) (jobState + 0x70)) {
+	switch (jobState->f_70) {
 	case 0:
 		i = 0;
-		if (*(unsigned char*) (jobState + 0xac) != 0) {
-			while (i < *(unsigned char*) (jobState + 0xac)) {
-				ent = gm_LookupEntityRecordById(*(int*) (jobState + 0x8c + i * 4));
+		if (jobState->f_ac.u8[0] != 0) {
+			while (i < jobState->f_ac.u8[0]) {
+				ent = gm_LookupEntityRecordById(*(int*) (((char *) jobState) + 0x8c + i * 4));
 				if (ent != 0 && *(int*) (ent + 0x16c) != 0) {
-					cm_SendCancelCharacterActions(*(int*) (jobState + 0x8c + i * 4));
-					ch_StartMovement(*(int*) (jobState + 0x8c + i * 4),
+					cm_SendCancelCharacterActions(*(int*) (((char *) jobState) + 0x8c + i * 4));
+					ch_StartMovement(*(int*) (((char *) jobState) + 0x8c + i * 4),
 						*(int*) (*(int*) (ent + 0x16c) + 1),
-						*(int*) (jobState + 0xb4), 0, 0, (char*) &g_6a6510);
+						jobState->f_b4.s32, 0, 0, (char*) &g_6a6510);
 				}
 				i += 1;
 			}
 		}
-		*(pos14_7f4c00*) (jobState + 0x52) = gm_GameTime;
-		gm_AddTime((unsigned int*) (jobState + 0x52), 2, gm_RandomMod(0x1e), 0);
-		*(int*) (jobState + 0x70) = *(int*) (jobState + 0x70) + 1;
+		*(pos14_7f4c00*) (((char *) jobState) + 0x52) = gm_GameTime;
+		gm_AddTime((unsigned int*) (((char *) jobState) + 0x52), 2, gm_RandomMod(0x1e), 0);
+		jobState->f_70 = jobState->f_70 + 1;
 		return;
 	case 1:
 		break;
 	case -2:
 	case -1:
 		i = 0;
-		if (*(unsigned char*) (jobState + 0xac) != 0) {
-			while (i < *(unsigned char*) (jobState + 0xac)) {
-				ent = gm_LookupEntityRecordById(*(int*) (jobState + 0x8c + i * 4));
+		if (jobState->f_ac.u8[0] != 0) {
+			while (i < jobState->f_ac.u8[0]) {
+				ent = gm_LookupEntityRecordById(*(int*) (((char *) jobState) + 0x8c + i * 4));
 				if (ent != 0) {
 					he_AssignActionSlot(*(int*) ((unsigned short*) ent + 0xb6), 0,
 						*(unsigned short*) ent, 0);
@@ -80,43 +84,43 @@ void __cdecl he_RunGetier(char* jobState)
 		return;
 	}
 	/* state 1: wait for the delay, then spawn the object */
-	if (gm_CompareGameTime((int) (jobState + 0x52), (int) &g_7f4c00) >= 0) {
+	if (gm_CompareGameTime((int) (((char *) jobState) + 0x52), (int) &g_7f4c00) >= 0) {
 		return;
 	}
-	rec = gm_StartFilteredEntitySearch(1, 1, *(int*) (jobState + 0x10));
+	rec = gm_StartFilteredEntitySearch(1, 1, jobState->f_10);
 	if (rec == 0) {
-		*(int*) (jobState + 0x70) = -1;
+		jobState->f_70 = -1;
 		return;
 	}
-	v19 = gm_QueryEntities(*(int*) (rec + 0x5d), 1, 0, 0xdd);
+	v19 = gm_QueryEntities(((BUILDING_RECORD*) rec)->f_5d.s32, 1, 0, 0xdd);
 	if (v19 == 0) {
 		v19 = gm_FindBuildingPrimarySlot(rec);
 	}
-	ent = gm_QueryEntities(*(int*) (rec + 0x5d), 2, 6, 0, 0x2a);
+	ent = gm_QueryEntities(((BUILDING_RECORD*) rec)->f_5d.s32, 2, 6, 0, 0x2a);
 	if (ent != 0) {
 		tmp = gm_FindBuildingOwner(rec);
 		f = (double) gm_GetBuildingTechEffect(rec, 0xb, 1) * 0.01 + g_6629c8;
 		len = ((gm_RandomMod(5) + 5) * f);
-		cm_SendSellObjekt(*(int*) (ent + 2), -1, *(unsigned short*) (jobState + 0xae),
+		cm_SendSellObjekt(*(int*) (ent + 2), -1, *(unsigned short*) (((char *) jobState) + 0xae),
 			len, *(unsigned char*) &gm_ActiveTownIndex, 0);
 		io_FormatTextBuffer(text, 0x1809, 0x1805, rec);
 		io_FormatTextBuffer(name, 0x180a, len,
-			*(unsigned short*) (jobState + 0xae) * 2 + 0x9a8);
+			*(unsigned short*) (((char *) jobState) + 0xae) * 2 + 0x9a8);
 		strcat(text, name);
-		slot = *(unsigned short*) (jobState + 8) * 0x21c;
+		slot = jobState->house * 0x21c;
 		if ((*(unsigned char*) (slot + ((int) &g_7f4c00 + 0xa2)) == 6
 				|| *(unsigned char*) (slot + ((int) &g_7f4c00 + 0xa2)) == 7)
-			&& (tmp == 0 || (*(unsigned char*) (tmp + 0x1b4) & 1) == 0)) {
+			&& (tmp == 0 || (((ENTITY_SLOT*) tmp)->f_1b4.u8 & 1) == 0)) {
 			if (v19 != 0) {
 				he_MessageBoxQuickjump(*(int*) (slot + ((int) &g_7f4c00 + 0xa4)), -1, text, 0, 0x5ec,
-					*(int*) (rec + 1), -1, 0, 0);
-				*(int*) (jobState + 0x70) = -1;
+					((BUILDING_RECORD*) rec)->entity_id.s32, -1, 0, 0);
+				jobState->f_70 = -1;
 				return;
 			}
 			/* native reads *(int*) (v19 + 2) with v19 == 0 here (0x560c80) */
 			he_MessageBoxQuickjump(*(int*) (slot + ((int) &g_7f4c00 + 0xa4)), -1, text, 0, 0x5ec,
-				*(int*) (rec + 1), *(int*) (v19 + 2), 0, 0);
+				((BUILDING_RECORD*) rec)->entity_id.s32, ((OBJECT_INSTANCE*) v19)->entity_id.s32, 0, 0);
 		}
 	}
-	*(int*) (jobState + 0x70) = -1;
+	jobState->f_70 = -1;
 }

@@ -1,6 +1,10 @@
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_04.h"
+#include "Develop/DieGildeAddOn/command/cm_cutscene_packet_06.h"
+#include "Develop/DieGildeAddOn/game/he_message_72.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern unsigned char io_LastKeyScancode;
 extern char str_empty[];
 extern char* d2_SelectedBuilding;
@@ -57,11 +61,11 @@ void __cdecl d2_DispatchDebugHotkey(void)
 		}
 		slot_buf[8] = 4;
 		slot_buf[0x26] = 0x22;
-		*(int*) (slot_buf + 0x14) = -1;
+		((CM_CUTSCENE_PACKET_04*) slot_buf)->f_14 = -1;
 		slot_buf[0x30] = 2;
 		slot_val = *(int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4);
-		*(int*) (slot_buf + 0x0c) = slot_val;
-		*(int*) (slot_buf + 0x34) = slot_val;
+		((CM_CUTSCENE_PACKET_04*) slot_buf)->f_c = slot_val;
+		((CM_CUTSCENE_PACKET_04*) slot_buf)->f_34 = slot_val;
 		l2 = (int*) (slot_buf + 0x34);
 		n = 1;
 		for (i = 0; i < 768 && n < 2; i++) {
@@ -109,11 +113,11 @@ void __cdecl d2_DispatchDebugHotkey(void)
 			return;
 		}
 		act_buf[4] = 0x47;
-		*(int*) (act_buf + 0x0c) = -1;
+		((HE_MESSAGE_HEADER*) act_buf)->f_c = -1;
 		act_buf[0x36] = 2;
 		slot_val = *(int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4);
 		*(pos14_7f4c00*) (act_buf + 0x28) = gm_GameTime;
-		*(int*) (act_buf + 8) = slot_val;
+		((HE_MESSAGE_HEADER*) act_buf)->f_8.s32 = slot_val;
 		*(int*) (act_buf + 0x5c) = slot_val;
 		*(unsigned short*) (act_buf + 0x62) = 0x1d76;
 		*(unsigned short*) (act_buf + 0x60) = 0x1d6d;
@@ -189,11 +193,11 @@ void __cdecl d2_DispatchDebugHotkey(void)
 			((int*) seat_buf)[i] = 0;
 		}
 		seat_buf[4] = 0x72;
-		*(int*) (seat_buf + 0x0c) = -1;
+		((HE_MESSAGE_72*) seat_buf)->f_c = -1;
 		seat_buf[0x36] = 2;
-		*(int*) (seat_buf + 8) = *(int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4);
+		((HE_MESSAGE_72*) seat_buf)->f_8 = *(int*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca4);
 		*(pos14_7f4c00*) (seat_buf + 0x28) = gm_GameTime;
-		*(int*) (seat_buf + 0x5c) = *(int*) (d2_SelectedPerson + 4);
+		((HE_MESSAGE_72*) seat_buf)->f_5c = *(int*) (d2_SelectedPerson + 4);
 		cm_SendCopyEntityData(seat_buf);
 		return;
 	}
@@ -224,13 +228,13 @@ void __cdecl d2_DispatchDebugHotkey(void)
 			}
 		}
 		slot_val = *(int*) (slot_off + 0x7f4ca4);
-		*(int*) (slot_buf + 0x0c) = slot_val;
-		*(int*) (slot_buf + 0x34) = slot_val;
+		((CM_CUTSCENE_PACKET_06*) slot_buf)->f_c = slot_val;
+		((CM_CUTSCENE_PACKET_06*) slot_buf)->f_34 = slot_val;
 		slot_buf[8] = 6;
 		slot_buf[0x26] = 0x20;
-		*(int*) (slot_buf + 0x14) = -1;
+		((CM_CUTSCENE_PACKET_06*) slot_buf)->f_14 = -1;
 		slot_buf[0x30] = 2;
-		*(int*) (slot_buf + 0x38) = *(int*) (n * 0x21c + 0x7f4ca4);
+		((CM_CUTSCENE_PACKET_06*) slot_buf)->f_38 = *(int*) (n * 0x21c + 0x7f4ca4);
 		*(pos14_7f4c00*) (slot_buf + 0x18) = gm_GameTime;
 		gm_AddTime((pos14_7f4c00*) (slot_buf + 0x18), 0, 0x1e, 0);
 		cm_EnqueueStagedPacket(slot_buf);
@@ -263,7 +267,7 @@ void __cdecl d2_DispatchDebugHotkey(void)
 		for (i = 0; i < 0x1f; i++) {
 			((int*) seat_buf)[i] = 0;
 		}
-		*(int*) seat_buf = -1;
+		((HE_MESSAGE_HEADER*) seat_buf)->f_0.s32 = -1;
 		cm_RequestSysMessage(0x11, seat_buf);
 		return;
 	}

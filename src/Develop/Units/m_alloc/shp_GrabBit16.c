@@ -1,5 +1,6 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/rgb.h"
+#include "Develop/Units/m_alloc/shp_shape_header.h"
 extern char str_shp_t_GrabBit8_ShapeHeader[27];
 extern char str_shp_t_ShapeHeader[18];
 
@@ -21,7 +22,7 @@ void __cdecl m_FreeTracked(void* p);
 /* ADDRESS: GOLDTL 0x004781e0 */
 unsigned int* __cdecl shp_GrabBit16(int x, int y, int width, int height, int srcBuf, char flags, int srcPitch)
 {
-	char* shapeBuf;
+	SHP_SHAPE_HEADER* shapeBuf;
 	unsigned int* result;
 	unsigned short y0;
 	unsigned short* q;
@@ -41,7 +42,7 @@ unsigned int* __cdecl shp_GrabBit16(int x, int y, int width, int height, int src
 	y0 = 0;
 	y1 = height;
 	x1 = width;
-	shapeBuf = m_alloc(height * (width * 8 + 4) + 0x32, str_shp_t_GrabBit8_ShapeHeader);
+	shapeBuf = (SHP_SHAPE_HEADER*) m_alloc(height * (width * 8 + 4) + 0x32, str_shp_t_GrabBit8_ShapeHeader);
 	i = 0;
 	if (height > 0) {
 #if defined(REBREW_GOLD)
@@ -106,56 +107,56 @@ unsigned int* __cdecl shp_GrabBit16(int x, int y, int width, int height, int src
 		y1 = 0;
 		y0 = 0;
 	}
-	*(unsigned short*) (shapeBuf + 4) = x1;
-	*(unsigned short*) (shapeBuf + 6) = x0 + 1;
-	*(unsigned short*) (shapeBuf + 8) = y1;
-	*(unsigned short*) (shapeBuf + 0xa) = y0 + 1;
-	*(unsigned short*) (shapeBuf + 0xe) = x1;
-	*(unsigned short*) (shapeBuf + 0x10) = y1;
-	*(unsigned short*) (shapeBuf + 0x12) = x0 + 1;
-	*(unsigned short*) (shapeBuf + 0x14) = y0 + 1;
-	*(unsigned short*) (shapeBuf + 0x16) = x1;
-	*(unsigned short*) (shapeBuf + 0x18) = y1;
-	*(unsigned short*) (shapeBuf + 0x1a) = x0;
-	*(unsigned short*) (shapeBuf + 0x1c) = y0;
-	*(unsigned int*) shapeBuf = 0x32;
+	shapeBuf->f_4.u16 = x1;
+	shapeBuf->f_6.u16 = x0 + 1;
+	shapeBuf->f_8.u16 = y1;
+	shapeBuf->f_a.u16 = y0 + 1;
+	shapeBuf->f_e.u16 = x1;
+	shapeBuf->f_10.u16 = y1;
+	shapeBuf->f_12.u16 = x0 + 1;
+	shapeBuf->f_14.u16 = y0 + 1;
+	shapeBuf->f_16.u16 = x1;
+	shapeBuf->f_18.u16 = y1;
+	shapeBuf->f_1a.u16 = x0;
+	shapeBuf->f_1c.u16 = y0;
+	shapeBuf->f_0.u32 = 0x32;
 	SHP_PACK_RGB(SHP_KEY_RGB.r, SHP_KEY_RGB.g, SHP_KEY_RGB.b);
-	dst = shapeBuf + *(unsigned int*) shapeBuf;
+	dst = ((char *) shapeBuf) + shapeBuf->f_0.u32;
 	i = 0;
-	if (*(unsigned short*) (shapeBuf + 0xa) > 0) {
+	if (shapeBuf->f_a.u16 > 0) {
 #if defined(REBREW_GOLD)
-		bytes = *(unsigned short*) (shapeBuf + 6) * 2;
+		bytes = shapeBuf->f_6.u16 * 2;
 		rowstride = SHP_PITCH(srcPitch) * 2;
 		row = (char*) (srcBuf + (y * SHP_PITCH(srcPitch) + x) * 2);
 		do {
 			memcpy(dst, row, bytes);
-			*(unsigned int*) (shapeBuf + 0x2e) += *(unsigned short*) (shapeBuf + 6);
-			*(unsigned int*) shapeBuf += *(unsigned short*) (shapeBuf + 6) * 2;
-			bytes = *(unsigned short*) (shapeBuf + 6) * 2;
+			shapeBuf->f_2e.u32 += shapeBuf->f_6.u16;
+			shapeBuf->f_0.u32 += shapeBuf->f_6.u16 * 2;
+			bytes = shapeBuf->f_6.u16 * 2;
 			dst += bytes;
 			i++;
 			row += rowstride;
-		} while (i < *(unsigned short*) (shapeBuf + 0xa));
+		} while (i < shapeBuf->f_a.u16);
 #else
 		rowstride = srcPitch * 2;
-		bytes = *(unsigned short*) (shapeBuf + 6) * 2;
+		bytes = shapeBuf->f_6.u16 * 2;
 		row = (char*) (srcBuf + (y * srcPitch + x) * 2);
 		do {
 			memcpy(dst, row, bytes);
-			*(unsigned int*) shapeBuf += *(unsigned short*) (shapeBuf + 6) * 2;
-			*(unsigned int*) (shapeBuf + 0x2e) += *(unsigned short*) (shapeBuf + 6);
-			bytes = *(unsigned short*) (shapeBuf + 6) * 2;
+			shapeBuf->f_0.u32 += shapeBuf->f_6.u16 * 2;
+			shapeBuf->f_2e.u32 += shapeBuf->f_6.u16;
+			bytes = shapeBuf->f_6.u16 * 2;
 			dst += bytes;
 			i++;
 			row += rowstride;
-		} while (i < *(unsigned short*) (shapeBuf + 0xa));
+		} while (i < shapeBuf->f_a.u16);
 #endif
 	}
-	*(unsigned int*) (shapeBuf + 0x2a) = 0;
-	shapeBuf[0xd] = flags;
-	*(unsigned int*) (shapeBuf + 0x26) = 0xffffffff;
-	result = (unsigned int*) m_alloc(*(unsigned int*) shapeBuf, str_shp_t_ShapeHeader);
-	totalBytes = *(unsigned int*) shapeBuf;
+	shapeBuf->f_2a.u32 = 0;
+	shapeBuf->f_d = flags;
+	shapeBuf->f_26.u32 = 0xffffffff;
+	result = (unsigned int*) m_alloc(shapeBuf->f_0.u32, str_shp_t_ShapeHeader);
+	totalBytes = shapeBuf->f_0.u32;
 	memcpy(result, shapeBuf, totalBytes);
 	m_FreeTracked(shapeBuf);
 	return result;

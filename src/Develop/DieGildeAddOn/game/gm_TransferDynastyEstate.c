@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern char* gm_CityEntity;
 extern char* lpObjektePROT;
 extern unsigned char* g_entity_ptr;
@@ -56,7 +57,7 @@ int __cdecl gm_TransferDynastyEstate(int sourceId, int targetId)
 		ep = g_entity_ptr + i * 0xa9;
 		if (*ep != 0) {
 			if (gm_GetBuildingTypeCategory(*ep & 0xff) == 2) {
-				if (*(unsigned short*) (ep + 0x27) == p->entity_index) {
+				if (((BUILDING_RECORD*) ep)->slot_index.u16 == p->entity_index) {
 					owner = *(unsigned short*) gm_CityEntity;
 					gm_AssignBuildingOwner(ep, owner, owner);
 				}

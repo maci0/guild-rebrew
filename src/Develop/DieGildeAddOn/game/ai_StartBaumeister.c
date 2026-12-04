@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct Blk24 {
 	unsigned char kind;
 	char pad1[3];
@@ -20,7 +21,7 @@ extern unsigned char* lpGebaeudeINST;
 extern unsigned char* lpGebaeudePROT;
 
 unsigned short __cdecl gm_RandomMod(int n);
-char* __cdecl gm_GetGuildHall(int n);
+BUILDING_RECORD* __cdecl gm_GetGuildHall(int n);
 OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 int __cdecl gm_SumQueryEntryValues(int a, unsigned char b);
 int __cdecl ai_SelectBestMethod(int kind, int id, int n, Blk24* b1, Blk24* b2);
@@ -37,7 +38,7 @@ int __cdecl ai_StartBaumeister(OBJECT_INSTANCE* a1, char* e, int a3, Blk24* o1, 
 	int n[3];
 	int val;
 	int r;
-	char* q;
+	BUILDING_RECORD* q;
 	char lvl;
 
 	fr[0] = 0;
@@ -51,7 +52,7 @@ int __cdecl ai_StartBaumeister(OBJECT_INSTANCE* a1, char* e, int a3, Blk24* o1, 
 	if (q == 0) {
 		return 0;
 	}
-	a1 = gm_QueryEntities(*(int*) (q + 0x5d), 2, 6, 0, 0x115);
+	a1 = gm_QueryEntities(q->f_5d.s32, 2, 6, 0, 0x115);
 	val = gm_SumQueryEntryValues(a1->children, gm_ActiveTownIndex);
 	if (val < (gm_RandomMod(3000) + 1000) * 32) {
 		return 0;

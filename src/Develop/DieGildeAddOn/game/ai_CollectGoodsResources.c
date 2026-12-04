@@ -7,6 +7,7 @@
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct Stats {
 	int x0;
 	int n;
@@ -37,8 +38,8 @@ extern unsigned char gm_ActiveTownIndex;
 float __cdecl gm_GetSeasonPrice(int id, unsigned char k);
 int __cdecl gm_GetMsgObjektField(char* b, int id);
 int __cdecl gm_eval_SlotVoll(char*, int, int);
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int);
-char* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 char* __cdecl gm_FindRecordById(int);
 int __cdecl gm_CalcEntityInventoryStats(char* e, Stats* s);
 
@@ -104,7 +105,7 @@ void __cdecl ai_CollectGoodsResources(ENTITY_SLOT* a, char* b)
 		}
 	}
 	for (e = he_StartHandlungSearch(2, 0, 0xb, 3, *(int*) (a->home_building.p + 1)); e != 0; e = he_fn_Handlung()) {
-		r = gm_FindRecordById(*(int*) (e + 0xac));
+		r = gm_FindRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (r == 0) {
 			continue;
 		}

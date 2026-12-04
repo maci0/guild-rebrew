@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/ch_action_record.h"
 #ifndef REBREW_SERVER
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 #endif
@@ -93,7 +94,7 @@ int __cdecl TakeObjectScript(char** ch, char** ani, int* kind, char** dummy, uns
 			strcpy(task + 0x130, (*(D3_OBJECT_DRAW_DATA**) (*dummy + 0x1ec))->teile[0].name);
 		}
 		strcpy(task + 0x90, *func);
-		*(int*) (task + 0x17c) = evt_ActiveContextId;
+		((CH_ACTION_RECORD*) task)->f_17c.s32 = evt_ActiveContextId;
 	}
 	if (*(int*) (evt_CurrentScript + 0xc84) == 1) {
 		*(int (__cdecl**)()) (evt_CurrentScript + 0xc60) = (int (__cdecl*)()) TakeObjectScript;

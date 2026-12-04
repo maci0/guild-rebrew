@@ -3,6 +3,7 @@
 #include <string.h>
 
 // SIZE 0xf8
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct msg {
 	char pad0[4];
 	unsigned char kind;
@@ -57,7 +58,7 @@ void __cdecl he_RunMeisterpruefungExam(char* u)
 	struct msg m;
 	int v;
 
-	if (*(int*) (u + 0x70) == -1 || *(int*) (u + 0x70) == -2) {
+	if (((HE_ACTION_RECORD*) u)->f_70 == -1 || ((HE_ACTION_RECORD*) u)->f_70 == -2) {
 		if (*(char**) (u + 0x74) != 0) {
 			d2_CloseActionPopup(u);
 		}
@@ -67,11 +68,11 @@ void __cdecl he_RunMeisterpruefungExam(char* u)
 	if (gm_CompareGameTime(&gm_GameTime, (pos14_7f4c00*) (u + 0x44)) == -1) {
 		return;
 	}
-	switch (*(int*) (u + 0x70)) {
+	switch (((HE_ACTION_RECORD*) u)->f_70) {
 	case 0:
-		t = gm_CalcPersonWealth(*(unsigned short*) (u + 8));
+		t = gm_CalcPersonWealth(((HE_ACTION_RECORD*) u)->house);
 		v = (t * 0.05f);
-		*(int*) (u + 0xb0) = v;
+		((HE_ACTION_RECORD*) u)->f_b0 = v;
 		if (*(char**) (u + 0x74) == 0) {
 			d2_CreateActionPopupSlot(u, 0, 0, "Berufe\\Messagebox_Meisterpruef", 0x5ec);
 		}
@@ -81,8 +82,8 @@ void __cdecl he_RunMeisterpruefungExam(char* u)
 		}
 		d2_SetForm(*(int*) (*(char**) (u + 0x74) + 8), 0);
 		io_AppendText((char*) ((int) "$C"));
-		io_AppendText((char*) (0x10b4), *(unsigned short*) (u + 8), v);
-		*(int*) (u + 0x70) = 1;
+		io_AppendText((char*) (0x10b4), ((HE_ACTION_RECORD*) u)->house, v);
+		((HE_ACTION_RECORD*) u)->f_70 = 1;
 		break;
 	case 1:
 		if (gm_CompareGameTime(&gm_GameTime, (pos14_7f4c00*) (u + 0x52)) > 0) {
@@ -91,7 +92,7 @@ void __cdecl he_RunMeisterpruefungExam(char* u)
 			return;
 		}
 		if (*(char**) (u + 0x74) == 0) {
-			*(int*) (u + 0x70) = 0;
+			((HE_ACTION_RECORD*) u)->f_70 = 0;
 			return;
 		}
 		if (g_100f884 != *(int*) (*(char**) (u + 0x74) + 8) || d2_DialogButtonAction == -1) {
@@ -99,14 +100,14 @@ void __cdecl he_RunMeisterpruefungExam(char* u)
 		}
 		if (d2_DialogButtonAction == EXAM_ACCEPT_BUTTON) {
 			memset(&m, 0, sizeof(m));
-			v = *(int*) (u + 0xb0);
-			cm_RequestTransferCurrencyNoKill(((ENTITY_RECORD*)gm_CityEntity)->entity_id, ((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (u + 8)].entity_id, gm_ActiveTownIndex, v);
+			v = ((HE_ACTION_RECORD*) u)->f_b0;
+			cm_RequestTransferCurrencyNoKill(((ENTITY_RECORD*)gm_CityEntity)->entity_id, ((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id, gm_ActiveTownIndex, v);
 			m.kind = 0x56;
 			m.target = -1;
 			m.code = 0x11;
 			m.who = 4;
 			m.other = v;
-			m.owner = ((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (u + 8)].entity_id;
+			m.owner = ((ENTITY_RECORD*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) u)->house].entity_id;
 			cm_SendCopyEntityData(&m);
 			d2_CloseActionPopup(u);
 			he_FreeAction(u);

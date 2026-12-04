@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -62,7 +63,7 @@ int __cdecl he_PickNearestWirtshaus(char*, int, char**, int*, int*);
 
 /* ADDRESS: GOLDTL 0x00567590 */
 /* ADDRESS: GOLDDE 0x0054d5d0 */
-void __cdecl he_RunDailyRoutine(char* action)
+void __cdecl he_RunDailyRoutine(HE_ACTION_RECORD* action)
 {
 	char* p;
 	BUILDING_RECORD* q;
@@ -87,7 +88,7 @@ void __cdecl he_RunDailyRoutine(char* action)
 	v18 = 0;
 	found = 0;
 	hour = gm_GetSeason((int*) &gm_GameTime);
-	switch (*(int*) (action + 0x70)) {
+	switch (action->f_70) {
 	case 0:
 		idx = 0;
 		p = (char*) DAILY_7F4E0C;
@@ -124,7 +125,7 @@ void __cdecl he_RunDailyRoutine(char* action)
 								    + (v10[1] - v11[1]) * (v10[1] - v11[1])
 								    + (v10[2] - v11[2]) * (v10[2] - v11[2]));
 								if (!(dist < g_665ec4)) {
-									*(int*) (action + 0xac) = idx;
+									action->f_ac.s32 = idx;
 									goto next0;
 								}
 							}
@@ -136,7 +137,7 @@ void __cdecl he_RunDailyRoutine(char* action)
 							}
 						}
 					}
-					*(int*) (action + 0xac) = idx;
+					action->f_ac.s32 = idx;
 				}
 			}
 next0:
@@ -144,11 +145,11 @@ next0:
 			idx += 1;
 		}
 		if (found != 0) {
-			*(int*) (action + 0x52) = *(int*) &gm_GameTime;
-			*(int*) (action + 0x56) = gm_GameTimeHour;
-			*(int*) (action + 0x5a) = gm_GameTimeSliceDword;
-			*(unsigned short*) (action + 0x5e) = gm_GameTimeTailWord;
-			gm_AddTime(action + 0x52, 0, 5, 0);
+			action->f_52 = *(int*) &gm_GameTime;
+			*(int*) (((char *) action) + 0x56) = gm_GameTimeHour;
+			*(int*) (((char *) action) + 0x5a) = gm_GameTimeSliceDword;
+			action->f_5e.u16 = gm_GameTimeTailWord;
+			gm_AddTime(((char *) action) + 0x52, 0, 5, 0);
 		}
 		if ((float) (gm_GameTimeHour & 0xffff) < g_696540[hour]) {
 			return;
@@ -167,20 +168,20 @@ next0:
 			}
 			p += 0x21c;
 		}
-		*(int*) (action + 0x52) = *(int*) &gm_GameTime;
-		*(int*) (action + 0x56) = gm_GameTimeHour;
-		*(int*) (action + 0x5a) = gm_GameTimeSliceDword;
-		*(unsigned short*) (action + 0x5e) = gm_GameTimeTailWord;
-		sim_SetSyncParams((int*) (action + 0x52), g_696550[hour], 0, 0);
-		*(int*) (action + 0x70) = 1;
-		*(int*) (action + 0xac) = 0;
+		action->f_52 = *(int*) &gm_GameTime;
+		*(int*) (((char *) action) + 0x56) = gm_GameTimeHour;
+		*(int*) (((char *) action) + 0x5a) = gm_GameTimeSliceDword;
+		action->f_5e.u16 = gm_GameTimeTailWord;
+		sim_SetSyncParams((int*) (((char *) action) + 0x52), g_696550[hour], 0, 0);
+		action->f_70 = 1;
+		action->f_ac.s32 = 0;
 		return;
 	case 1:
 		if ((signed char) gm_ClientModeFlags < 0) {
 			he_FreeAction(action);
 			return;
 		}
-		if (*(int*) &gm_GameTime != *(int*) (action + 0x44)) {
+		if (*(int*) &gm_GameTime != action->f_44) {
 			he_FreeAction(action);
 			return;
 		}
@@ -232,7 +233,7 @@ next0:
 after1:
 						*(unsigned int*) (p + 0x44) |= 0x800;
 						cm_RequestChangeBits(*(int*) (p - 0x180), 0x1c8, 4, 0x800, 0x1000);
-						*(int*) (action + 0xac) = idx;
+						action->f_ac.s32 = idx;
 						found += 1;
 					}
 				}
@@ -272,17 +273,17 @@ after1:
 				*(unsigned int*) (p + 0x5c) |= 0x800;
 				cm_RequestChangeBits(*(int*) (p - 0x168), 0x1c8, 4, 0x800, 0x1000);
 				moved += 1;
-				*(int*) (action + 0xac) = idx;
+				action->f_ac.s32 = idx;
 			}
 			p += 0x21c;
 			idx += 1;
 		}
 		if (moved != 0) {
-			*(int*) (action + 0x52) = *(int*) &gm_GameTime;
-			*(int*) (action + 0x56) = gm_GameTimeHour;
-			*(int*) (action + 0x5a) = gm_GameTimeSliceDword;
-			*(unsigned short*) (action + 0x5e) = gm_GameTimeTailWord;
-			gm_AddTime(action + 0x52, 0, 5, 0);
+			action->f_52 = *(int*) &gm_GameTime;
+			*(int*) (((char *) action) + 0x56) = gm_GameTimeHour;
+			*(int*) (((char *) action) + 0x5a) = gm_GameTimeSliceDword;
+			action->f_5e.u16 = gm_GameTimeTailWord;
+			gm_AddTime(((char *) action) + 0x52, 0, 5, 0);
 		}
 		if ((float) (gm_GameTimeHour & 0xffff) <= g_696550[hour] + 2.0f) {
 			return;

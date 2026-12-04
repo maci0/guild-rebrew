@@ -1,6 +1,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 int __cdecl gm_StartFilteredEntitySearch(int, int, int);
 
 /* ADDRESS: GOLDDE 0x00563610 */
@@ -10,7 +11,7 @@ int __cdecl he_FindNextTargetBuilding0a1(char* e)
 	int n;
 	int r;
 
-	idx = *(int*) (e + 0xbc);
+	idx = ((HE_ACTION_RECORD*) e)->f_bc;
 	r = 0;
 	n = 3;
 	do {

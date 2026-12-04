@@ -7,6 +7,7 @@
 
 // SIZE 0xe
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct
 {
 	int x0;
@@ -54,8 +55,8 @@ void __cdecl d2_SetOverlayAnimation(int, int);
 void __cdecl d2_SetForm(int, int);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_GetWindowListItem(int, int, int);
-char* __cdecl he_StartHandlungSearch(int, int, int, int, int, int, int);
-char* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 int __cdecl cm_SendCopyEntityData(Packet*);
 void __cdecl d3snd_PlayWorkerOrderVoice(void);
 int __cdecl d2_ShowModalMessageBox(int, int);
@@ -92,7 +93,7 @@ int __cdecl d2_OpenTaschendiebstahlDialog(int unused, char* e)
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == btn1) {
 				for (p = he_StartHandlungSearch(3, 0, 0x49, 2, *(unsigned short*) (d2_VisitedBuilding + 0x27), 3, *(int*) (d2_VisitedBuilding + 1)); p != 0; p = he_fn_Handlung()) {
-					if (*(int*) (p + 0xac) == *(int*) (e + 1)) {
+					if (((HE_ACTION_RECORD*) p)->f_ac.s32 == *(int*) (e + 1)) {
 						break;
 					}
 				}

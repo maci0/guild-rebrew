@@ -3,6 +3,7 @@
 
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 int __cdecl gm_ApplyRandomDisease(char*, int*, int*);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, char*);
@@ -27,6 +28,6 @@ void __cdecl he_ShowZigeunerMessage(char* a, char* b)
 		}
 		io_FormatTextBuffer(buf1, 0x41de, v0 + 0x1632);
 		io_FormatTextBuffer(buf2, id, buf1);
-		he_PostEntityMessage(*(int*) (b + 4), -1, buf2, 1, 0x5fb, tag);
+		he_PostEntityMessage(((ENTITY_SLOT*) b)->entity_id.s32, -1, buf2, 1, 0x5fb, tag);
 	}
 }

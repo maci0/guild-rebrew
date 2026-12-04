@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char str_upgrade_meister_ai[19];
 extern char* lpObjektePROT;
 extern float g_664138, g_662a7c, g_662a6c;
@@ -52,6 +53,7 @@ void __cdecl ai_BuyStallGoods(ENTITY_SLOT* actor)
 	int cand;
 	float amountf;
 	unsigned char pkt2[0xf8];
+	HE_MESSAGE_HEADER* pkt2_record = (HE_MESSAGE_HEADER*) pkt2;
 	unsigned char pkt1[0xf8];
 	char* p;
 	BUILDING_PROTOTYPE* row;
@@ -94,9 +96,9 @@ void __cdecl ai_BuyStallGoods(ENTITY_SLOT* actor)
 			memset(pkt1, 0, 0xf8);
 			p = actor->home_building.p;
 			pkt1[4] = 0x1c;
-			*(int*) (pkt1 + 0xc) = -1;
+			((HE_MESSAGE_HEADER*) pkt1)->f_c = -1;
 			pkt1[0x36] = 1;
-			*(int*) (pkt1 + 8) = ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[*(unsigned short*) (p + 0x27)].entity_id;
+			((HE_MESSAGE_HEADER*) pkt1)->f_8.s32 = ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[*(unsigned short*) (p + 0x27)].entity_id;
 			*(int*) (pkt1 + 0x58) = *(int*) (p + 1);
 			*(int*) (pkt1 + 0x5c) = 100 - p[0x5c];
 			cm_SendLogAction(g_67e330);
@@ -181,12 +183,12 @@ have:
 			memset(pkt2, 0, 0xf8);
 			building = (BUILDING_RECORD*) actor->home_building.p;
 			pkt2[4] = 2;
-			*(int*) (pkt2 + 8) = ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[building->filter_25.u16].entity_id;
-			*(int*) (pkt2 + 0xc) = building->entity_id.s32;
-			*(int*) (pkt2 + 0x28) = gm_GameTime;
-			*(int*) (pkt2 + 0x2c) = gm_GameTimeHour;
-			*(int*) (pkt2 + 0x30) = gm_GameTimeSliceDword;
-			*(unsigned short*) (pkt2 + 0x34) = gm_GameTimeTailWord;
+			pkt2_record->f_8.s32 = ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[building->filter_25.u16].entity_id;
+			pkt2_record->f_c = building->entity_id.s32;
+			pkt2_record->f_28 = gm_GameTime;
+			pkt2_record->f_2c.s32 = gm_GameTimeHour;
+			pkt2_record->f_30 = gm_GameTimeSliceDword;
+			pkt2_record->f_34.u16 = gm_GameTimeTailWord;
 			pkt2[0x36] = 1;
 			*(unsigned short*) (pkt2 + 0x58) = found;
 			*(int*) (pkt2 + 0x5c) = *(int*) (p + 2);

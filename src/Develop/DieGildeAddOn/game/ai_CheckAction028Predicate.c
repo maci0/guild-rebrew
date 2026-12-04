@@ -11,6 +11,7 @@
 
 
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern char* ai_FeudTargetEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -22,7 +23,7 @@ typedef struct F8 {
 // SIZE 0x8
 
 int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
-char* __cdecl gm_StartFilteredEntitySearch(int a, int b, int id);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int a, int b, int id);
 
 
 /* ADDRESS: GOLDTL 0x004a8ed0 */
@@ -63,6 +64,6 @@ int __cdecl ai_CheckAction028Predicate(char* unused1, char* actor, char* unused3
 	}
 	out[0] = 7;
 	*(int*) (out + 4) = t->entity_id;
-	*(int*) (out + 8) = *(int*) (q + 1);
+	*(int*) (out + 8) = ((BUILDING_RECORD*) q)->entity_id.s32;
 	return 1;
 }

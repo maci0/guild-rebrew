@@ -1,6 +1,7 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern char* g_entity_type_table;
 extern char* d2_Controls;
 extern int d2_CurrentWindowId;
@@ -57,6 +58,7 @@ void __cdecl d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a
 	int dlg;
 	int handles[3];
 	char pkt[0xf8];
+	HE_MESSAGE_HEADER* pkt_record = (HE_MESSAGE_HEADER*) pkt;
 	char buf[0x100];
 	int i;
 	int j;
@@ -171,13 +173,13 @@ void __cdecl d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a
 					memset(pkt, 0, sizeof(pkt));
 					pkt[4] = 0x14;
 					pkt[0x36] = 1;
-					*(int*) (pkt + 8) = *&((ENTITY_RECORD*)0x7f4ca0)[*(unsigned short*) (targetBuilding + 0x27)].entity_id;
-					*(int*) (pkt + 0x28) = gm_GameTime;
-					*(int*) (pkt + 0xc) = *(int*) (targetBuilding + 1);
-					*(int*) (pkt + 0x30) = gm_GameTimeSliceDword;
-					*(int*) (pkt + 0x2c) = gm_GameTimeHour;
+					pkt_record->f_8.s32 = *&((ENTITY_RECORD*)0x7f4ca0)[*(unsigned short*) (targetBuilding + 0x27)].entity_id;
+					pkt_record->f_28 = gm_GameTime;
+					pkt_record->f_c = *(int*) (targetBuilding + 1);
+					pkt_record->f_30 = gm_GameTimeSliceDword;
+					pkt_record->f_2c.s32 = gm_GameTimeHour;
 					*(unsigned short*) (pkt + 0x5a) = ids[i];
-					*(short*) (pkt + 0x34) = gm_GameTimeTailWord;
+					pkt_record->f_34.s16 = gm_GameTimeTailWord;
 					*(int*) (pkt + 0x5c) = *(int*) (a1 + 2);
 					j = 0;
 					p = (int) gm_EntityIdField;

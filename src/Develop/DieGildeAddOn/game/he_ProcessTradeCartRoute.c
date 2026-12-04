@@ -4,6 +4,8 @@
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int gm_GameTime;
 extern unsigned char gm_ActiveTownIndex;
 extern int cm_PacketDeltaBase;
@@ -73,7 +75,7 @@ void __cdecl he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 	if (age < threshold) {
 		unsigned int eid;
 		memset(&job, 0, sizeof(job));
-		eid = *(unsigned int*) (entity + 4);
+		eid = ((ENTITY_SLOT*) entity)->entity_id.u32;
 		job.f08 = eid;
 		job.f0c = eid;
 		job.timestamp.a = gm_GameTime;
@@ -89,7 +91,7 @@ void __cdecl he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 		job.f5c = 100 - (unsigned char) rec->f_12.c;
 		price = eval_ObjektPreis2Credits(rec->type.u16, 100) * g_665ee8;
 		value = (price * (float) (100 - (unsigned char) rec->f_12.c));
-		cm_RequestMoveCredits(-1, *(unsigned int*) (entity + 4), gm_ActiveTownIndex, value);
+		cm_RequestMoveCredits(-1, ((ENTITY_SLOT*) entity)->entity_id.u32, gm_ActiveTownIndex, value);
 		cm_SendCopyEntityData((int) &job);
 		return;
 	}
@@ -128,7 +130,7 @@ void __cdecl he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 		if (found != 0) {
 			memset(&job, 0, sizeof(job));
 			job.f9e = 1;
-			job.f08 = *(unsigned int*) (entity + 4);
+			job.f08 = ((ENTITY_SLOT*) entity)->entity_id.u32;
 			job.f04 = 0x0f;
 			job.f0c = -1;
 			job.timestamp.a = gm_GameTime;
@@ -156,17 +158,17 @@ extern char* __cdecl gm_QueryEntities(int, int, int, int, int);
  * phase is 0, walks every matching cart and hands it to he_ProcessTradeCartRoute, then reschedules. */
 /* ADDRESS: GOLDTL 0x00570870 */
 /* ADDRESS: GOLDDE 0x00556830 */
-void __cdecl he_RunRouteSupervisor(char* h)
+void __cdecl he_RunRouteSupervisor(HE_ACTION_RECORD* h)
 {
 	char* e;
 	int phase;
 
 	if (!gm_InWorldHud)
 		return;
-	if (*(int*) (h + 0x84) != -1 && !cm_GetCommandStatus(*(int*) (h + 0x84)))
+	if (h->f_84 != -1 && !cm_GetCommandStatus(h->f_84))
 		return;
-	phase = *(int*) (h + 0x70);
-	*(int*) (h + 0x84) = -1;
+	phase = h->f_70;
+	h->f_84 = -1;
 	if (phase >= -2) {
 		if (phase >= 0) {
 			if (phase == 0) {
@@ -174,16 +176,16 @@ void __cdecl he_RunRouteSupervisor(char* h)
 				e = gm_QueryEntities(0, 2, 7, 4, 0x1d);
 				if (e) {
 					do {
-						if (*(int*) (e + 0x29) && !(e[0x20] & 1) && !(e[0x13] & 0x20) && e[0x33])
+						if (((OBJECT_INSTANCE*) e)->f_29.s32 && !(e[0x20] & 1) && !(e[0x13] & 0x20) && e[0x33])
 							he_ProcessTradeCartRoute((int) h, e);
 						e = (char*) gm_NextEntityQueryMatch();
 					} while (e);
 				}
-				*(pos14_7f4c00*) (h + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
-				gm_AddTime(h + 0x52, 0, 0xf, 0);
+				*(pos14_7f4c00*) (((char *) h) + 0x52) = *(pos14_7f4c00*) &gm_GameTime;
+				gm_AddTime(((char *) h) + 0x52, 0, 0xf, 0);
 			}
 		} else {
-			he_FreeAction(h);
+			he_FreeAction((char *) h);
 		}
 	}
 }

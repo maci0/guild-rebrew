@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned short* cut_CombatDefenderEntity;
 
 char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
@@ -32,7 +33,7 @@ void __cdecl cut_AssignCombatTeamOrders(char* teamActor)
 	rec = 0;
 	w = cut_GetCombatActionWeights(teamActor);
 	for (i = 0; i < ((unsigned char*) g_772eb4)[0x30]; i++) {
-		if (*(int*) (g_772eb4 + 0x34 + i * 4) == *(int*) (teamActor + 4)) {
+		if (*(int*) (g_772eb4 + 0x34 + i * 4) == ((ENTITY_SLOT*) teamActor)->entity_id.s32) {
 			rec = cut_ParticipantSlots + i * 0x35c;
 			break;
 		}

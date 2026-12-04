@@ -1,0 +1,38 @@
+[settings]
+minimum_accesses = 10
+
+[families.entity_message]
+type_prefix = "HE_MESSAGE"
+header_dir = "src/Develop/DieGildeAddOn/game"
+stride = 0xf8
+buffer_sizes = [0xf8, 0xfc]
+discriminator_offset = 4
+tag_mask = 0xff
+sinks = ["cm_SendCopyEntityData"]
+
+[families.cutscene_packet]
+type_prefix = "CM_CUTSCENE_PACKET"
+header_dir = "src/Develop/DieGildeAddOn/command"
+stride = 0x114
+buffer_sizes = [0x114]
+discriminator_offset = 8
+tag_mask = 0xff
+sinks = ["cm_EnqueueStagedPacket", "cm_SendAllocCutscene"]
+
+[families.client_command]
+type_prefix = "CM_PACKET"
+header_dir = "src/Develop/DieGildeAddOn/command"
+stride = 0x9c
+buffer_sizes = [0x9c]
+discriminator_offset = 0
+tag_mask = 0xff
+sinks = ["cm_EnqueueClientPacket"]
+
+[families.server_wire_command]
+type_prefix = "SRV_WIRE_COMMAND"
+header_dir = "src/Develop/DieGildeAddOnServer"
+stride = 0x99
+buffer_sizes = [0x99]
+discriminator_offset = 0
+tag_mask = 0xff
+sinks = ["srv_PutConnSCommand"]

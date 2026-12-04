@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char gm_TownTable[];
 
-unsigned short* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 char* __cdecl he_StartHandlungSearch(int, int, int);
 char* __cdecl he_fn_Handlung(void);
 
@@ -59,7 +59,7 @@ int __cdecl gm_PostRepairBuildingMessage(int* a1)
 	gm_ResolveEntityById((void**) (&x2), 0, 0, *(int*) (s + 0xb0));
 	gm_ResolveEntityById((void**) (&x1), 0, 0, *(int*) (s + 0xb4));
 	if (*x2 == 'G')
-		io_FormatTextBuffer(buf, *(unsigned short*) (a1 + 1) + 0x12e7, gm_TownTable + *(int*) (x2 + 0x65) * 756, gm_TownTable, cnt, gm_TownTable);
+		io_FormatTextBuffer(buf, *(unsigned short*) (a1 + 1) + 0x12e7, gm_TownTable + ((BUILDING_RECORD*) x2)->f_65.s32 * 756, gm_TownTable, cnt, gm_TownTable);
 	else
 		io_FormatTextBuffer(buf, *(unsigned short*) (a1 + 1) + 0x12e7, gm_TownTable, gm_TownTable + x1->f_65.s32 * 756, cnt, gm_TownTable + x1->f_65.s32 * 756);
 	he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, buf, strlen(buf) > 0x100, 0x5ef, 0);

@@ -1,6 +1,8 @@
 #include <string.h>
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
 char* __cdecl gm_LookupEntityRecordById(int id);
@@ -8,7 +10,7 @@ void __cdecl he_AssignActionSlot(int, int, int, char*);
 int __cdecl gm_IsEntityAtBuilding(char*, char*);
 void __cdecl he_FreeAction(char* unit);
 int __cdecl gm_ResolveEntityById(void**, void**, void**, int);
-unsigned short* __cdecl gm_SetupEntityQuery(unsigned char*);
+BUILDING_RECORD* __cdecl gm_SetupEntityQuery(unsigned char*);
 void __cdecl cm_SendCancelCharacterActions(int);
 int __cdecl ch_StartMovement(int, int, int, char*, int, char*);
 void __cdecl cm_RequestPlayAnimation(int, char*, int);
@@ -20,7 +22,7 @@ int __cdecl gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x0057d0d0 */
 /* ADDRESS: GOLDDE 0x00562f00 */
-void __cdecl he_UpdateEvent0a1(char* entity)
+void __cdecl he_UpdateEvent0a1(HE_ACTION_RECORD* entity)
 {
 	int found;
 	int mode;
@@ -39,7 +41,7 @@ void __cdecl he_UpdateEvent0a1(char* entity)
 	mode = 0;
 	{
 	int objs[4];
-	ids = (int*) (entity + 0x8c);
+	ids = (int*) (((char *) entity) + 0x8c);
 	memset(objs, 0, sizeof(objs));
 	i = 4;
 	do {
@@ -54,23 +56,23 @@ void __cdecl he_UpdateEvent0a1(char* entity)
 		ids++;
 		i--;
 	} while (i != 0);
-	v = *(int*) (entity + 0x70);
+	v = entity->f_70;
 	if (v == -1 || v == -2 || n == 0) {
 		for (i = 0; i < n; i++) {
 			he_AssignActionSlot(0, 0, *(unsigned short*) objs[i], 0);
 		}
-		he_FreeAction(entity);
+		he_FreeAction((char *) entity);
 		return;
 	}
 	if (v == 0) {
 	mode = -1;
-	if (*(int*) (entity + 0xb0) > 0) {
-		found = he_FindNextTargetBuilding0a1(entity);
+	if (entity->f_b0 > 0) {
+		found = he_FindNextTargetBuilding0a1((char *) entity);
 		flag = 1;
-		*(int*) (entity + 0xbc) = *(int*) (entity + 0xbc) + 1;
+		entity->f_bc = entity->f_bc + 1;
 	}
 	else {
-		gm_ResolveEntityById((void**) &found, 0, 0, *(int*) (entity + 0x10));
+		gm_ResolveEntityById((void**) &found, 0, 0, entity->f_10);
 		flag = 0;
 		if (found != 0) {
 			q = (char*) gm_SetupEntityQuery((unsigned char*) found);
@@ -80,29 +82,29 @@ void __cdecl he_UpdateEvent0a1(char* entity)
 		}
 	}
 	if (found == 0) {
-		*(int*) (entity + 0x70) = -1;
-		*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
+		entity->f_70 = -1;
+		*(pos14_7f4c00*) (((char *) entity) + 0x52) = gm_GameTime;
 		return;
 	}
-	*(int*) (entity + 0xd0) = *(int*) (found + 1);
+	entity->f_d0.s32 = *(int*) (found + 1);
 	for (i = 0; i < n; i++) {
 		o = (char*) objs[i];
-		he_AssignActionSlot(0, 0, *(unsigned short*) o, entity);
+		he_AssignActionSlot(0, 0, *(unsigned short*) o, (char *) entity);
 		cm_SendCancelCharacterActions(*(int*) (o + 4));
 		ch_StartMovement(*(int*) (o + 4), *(int*) (found + 1), mode, 0, flag, "Bettler");
 	}
-	*(int*) (entity + 0x70) = 1;
-	*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
-	gm_AddTime(entity + 0x52, 0, 10, 0);
+	entity->f_70 = 1;
+	*(pos14_7f4c00*) (((char *) entity) + 0x52) = gm_GameTime;
+	gm_AddTime(((char *) entity) + 0x52, 0, 10, 0);
 		return;
 	}
-		gm_ResolveEntityById((void**) &found, 0, 0, *(int*) (entity + 0xd0));
+		gm_ResolveEntityById((void**) &found, 0, 0, entity->f_d0.s32);
 		if (found == 0) {
-			*(int*) (entity + 0x70) = -1;
-			*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
+			entity->f_70 = -1;
+			*(pos14_7f4c00*) (((char *) entity) + 0x52) = gm_GameTime;
 			return;
 		}
-		if (*(int*) (entity + 0x70) == 1) {
+		if (entity->f_70 == 1) {
 			char anim[10][64] = {
 				"zirkus/anfeuern",
 				"zirkus/handstand",
@@ -118,24 +120,24 @@ void __cdecl he_UpdateEvent0a1(char* entity)
 
 			for (i = 0; i < n; i++) {
 				if (gm_IsEntityAtBuilding((char*) objs[i], (char*) found) == 0) {
-					*(int*) (entity + 0x70) = 1;
-					*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
-					gm_AddTime(entity + 0x52, 0, 5, 0);
+					entity->f_70 = 1;
+					*(pos14_7f4c00*) (((char *) entity) + 0x52) = gm_GameTime;
+					gm_AddTime(((char *) entity) + 0x52, 0, 5, 0);
 					return;
 				}
 			}
-			if (*(int*) (entity + 0xb0) <= 0) {
+			if (entity->f_b0 <= 0) {
 				for (i = 0; i < n; i++) {
 					he_AssignActionSlot(0, 0, *(unsigned short*) objs[i], 0);
 				}
-				he_AwardEvent0a1Yield(entity);
-				*(int*) (entity + 0x70) = -1;
-				*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
+				he_AwardEvent0a1Yield((char *) entity);
+				entity->f_70 = -1;
+				*(pos14_7f4c00*) (((char *) entity) + 0x52) = gm_GameTime;
 				return;
 			}
-			*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
-			gm_AddTime(entity + 0x52, 2, 0, 0);
-			*(int*) (entity + 0x70) = 2;
+			*(pos14_7f4c00*) (((char *) entity) + 0x52) = gm_GameTime;
+			gm_AddTime(((char *) entity) + 0x52, 2, 0, 0);
+			entity->f_70 = 2;
 			for (i = 0; i < n; i++) {
 				o = (char*) objs[i];
 				if (*(int*) (o + 0x184) != 0) {
@@ -150,14 +152,14 @@ void __cdecl he_UpdateEvent0a1(char* entity)
 			}
 			return;
 		}
-		if (*(int*) (entity + 0x70) == 2) {
+		if (entity->f_70 == 2) {
 			for (i = 0; i < n; i++) {
 				cm_SendCancelCharacterActions(*(int*) (objs[i] + 4));
 			}
-			he_AccumulateEvent0a1Yield(entity, n);
-			*(int*) (entity + 0xb0) = *(int*) (entity + 0xb0) - 0x78;
-			*(pos14_7f4c00*) (entity + 0x52) = gm_GameTime;
-			*(int*) (entity + 0x70) = 0;
+			he_AccumulateEvent0a1Yield((char *) entity, n);
+			entity->f_b0 = entity->f_b0 - 0x78;
+			*(pos14_7f4c00*) (((char *) entity) + 0x52) = gm_GameTime;
+			entity->f_70 = 0;
 		}
 	}
 }

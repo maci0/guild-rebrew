@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
 extern char* txt_TextEntries[];
 extern char* g_14a5770[];
@@ -173,17 +174,17 @@ int __cdecl io_FormatEntityNameMarkup(int entityIndex, unsigned char a2, unsigne
 		}
 		break;
 	case 9:
-		if (*(unsigned int*) (p + 0x1cc) & 0x3e00) {
-			if (*(unsigned int*) (p + 0x1cc) & 0x1000) {
+		if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x3e00) {
+			if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x1000) {
 				i = 0x26;
-			} else if (*(unsigned int*) (p + 0x1cc) & 0x2000) {
+			} else if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x2000) {
 				i = 0x27;
-			} else if (*(unsigned int*) (p + 0x1cc) & 0x800) {
+			} else if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x800) {
 				i = 0x25;
-			} else if (*(unsigned int*) (p + 0x1cc) & 0x400) {
+			} else if (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x400) {
 				i = 0x24;
 			} else {
-				i = (*(unsigned int*) (p + 0x1cc) & 0x200) != 0 ? 0x23 : 0;
+				i = (((ENTITY_SLOT*) p)->entity_flags.u32 & 0x200) != 0 ? 0x23 : 0;
 			}
 		} else {
 			i = p[0x166];

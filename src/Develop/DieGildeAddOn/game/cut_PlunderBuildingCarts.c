@@ -1,6 +1,7 @@
 /* Sums the price of the entities resolved from a building's three linked
  * entries and books the result on the player's record. */
 
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern unsigned short* g_772e98;
 extern char* cut_CombatDefenderEntity;
 extern unsigned char gm_ActiveTownIndex;
@@ -48,7 +49,7 @@ int __cdecl cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacke
 				}
 				soldQty = v;
 				if (rec != 0) {
-					cm_SendSellObjekt(*(int*) (rec + 2), *(int*) (ent + 6),
+					cm_SendSellObjekt(((OBJECT_INSTANCE*) rec)->entity_id.s32, *(int*) (ent + 6),
 					    *(unsigned short*) ent, soldQty, gm_ActiveTownIndex, 0);
 				} else {
 					cm_SendSellObjekt(-1, *(int*) (ent + 6),

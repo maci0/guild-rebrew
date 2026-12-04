@@ -3,6 +3,7 @@
 
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct Ent {
 	unsigned short id;
 	unsigned char kind;
@@ -94,7 +95,7 @@ int __cdecl cut_NotifyDuell(char* event)
 			link = b->link;
 		}
 		if (link != 0) {
-			n = *(int*) (link + 1);
+			n = ((BUILDING_RECORD*) link)->entity_id.s32;
 		}
 		gm_TryRecordCrime(0x14, 1, a->handle, b->handle, n);
 	}

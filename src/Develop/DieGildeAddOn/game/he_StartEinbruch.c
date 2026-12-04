@@ -1,9 +1,10 @@
 #include "Develop/client_types.h"
 
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* Finds a record other than the entity whose 0xac field matches the entity's,
@@ -19,7 +20,7 @@ void __cdecl he_StartEinbruch(char* action)
 	if (cur != 0) {
 		do {
 			if (cur != action &&
-			    *(int*) (cur + 0xac) == *(int*) (action + 0xac)) {
+			    ((HE_ACTION_RECORD*) cur)->f_ac.s32 == *(int*) (action + 0xac)) {
 				break;
 			}
 			cur = he_fn_Handlung();

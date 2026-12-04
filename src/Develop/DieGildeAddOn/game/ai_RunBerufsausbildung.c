@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
 void __cdecl cm_SendCopyEntityData(char* msg);
 
 /* ADDRESS: GOLD 0x004a1360 */
@@ -8,11 +9,11 @@ int __cdecl ai_RunBerufsausbildung(char* actor, char* x, char* y)
 	char msg[0xf8];
 
 	if (x[0] == 7 && y[0] == 0x17) {
-		*(int*) (msg + 8) = *(int*) (x + 4);
+		((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) (x + 4);
 		msg[0x36] = 0x12;
 		*(int*) (msg + 0x58) = *(int*) (actor + 4);
 		msg[4] = 0x5e;
-		*(int*) (msg + 0xc) = -1;
+		((HE_MESSAGE_HEADER*) msg)->f_c = -1;
 		msg[0x5c] = y[4];
 		*(int*) (msg + 0x60) = *(int*) (y + 0x10);
 		cm_SendCopyEntityData(msg);

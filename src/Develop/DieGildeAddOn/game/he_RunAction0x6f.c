@@ -1,6 +1,7 @@
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
@@ -23,13 +24,13 @@ void __cdecl he_RunAction0x6f(char* e)
 	ENTITY_SLOT* b;
 	int r;
 
-	a = gm_LookupEntityRecordById(*(int*) (e + 0xb0));
-	b = gm_LookupEntityRecordById(*(int*) (e + 0xac));
-	if (*(int*) (e + 0x70) == -1) {
+	a = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b0);
+	b = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
+	if (((HE_ACTION_RECORD*) e)->f_70 == -1) {
 		he_FreeAction(e);
 		return;
 	}
-	if (*(int*) (e + 0x70) == -2) {
+	if (((HE_ACTION_RECORD*) e)->f_70 == -2) {
 		if ((e[0x78] & 4) != 0) {
 			he_FreeAction(e);
 			return;
@@ -37,7 +38,7 @@ void __cdecl he_RunAction0x6f(char* e)
 		if (a != 0) {
 			cm_RequestChangeBits(a->entity_id.s32, 0x1c8, 4, 0, 0x800000);
 			if (b != 0) {
-				cm_RequestCopyEntityData(b->entity_id.s32, a->entity_id.s32, (-8 - *(int*) (e + 0xb4)) * 5, 1);
+				cm_RequestCopyEntityData(b->entity_id.s32, a->entity_id.s32, (-8 - ((HE_ACTION_RECORD*) e)->f_b4.s32) * 5, 1);
 			}
 		}
 		he_FreeAction(e);
@@ -48,11 +49,11 @@ void __cdecl he_RunAction0x6f(char* e)
 	}
 	if (a == 0) {
 		gm_AddTime(e + 0x52, 0, 2, 0);
-		*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
+		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 		return;
 	}
-	if (*(int*) (e + 0x70) == 2) {
-		r = cm_GetCommandStatus(*(int*) (e + 0x84));
+	if (((HE_ACTION_RECORD*) e)->f_70 == 2) {
+		r = cm_GetCommandStatus(((HE_ACTION_RECORD*) e)->f_84);
 		if (r == 0) {
 			return;
 		}
@@ -68,14 +69,14 @@ void __cdecl he_RunAction0x6f(char* e)
 		return;
 	}
 	if (b != 0 && b->health.c != 0) {
-		if (*(int*) (e + 0x70) == 1) {
+		if (((HE_ACTION_RECORD*) e)->f_70 == 1) {
 			cm_RequestChangeBits(a->entity_id.s32, 0x1c8, 4, 0, 0x800000);
-			cm_RequestCopyEntityData(b->entity_id.s32, a->entity_id.s32, (-2 - *(int*) (e + 0xb4)) * 5, 1);
+			cm_RequestCopyEntityData(b->entity_id.s32, a->entity_id.s32, (-2 - ((HE_ACTION_RECORD*) e)->f_b4.s32) * 5, 1);
 			gm_AddTime(e + 0x52, 0, 2, 0);
-			*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
+			((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 			return;
 		}
-		if (*(int*) (e + 0x70) == 3) {
+		if (((HE_ACTION_RECORD*) e)->f_70 == 3) {
 			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
 			cm_SendSetHE(0, e);
 			return;
@@ -85,13 +86,13 @@ void __cdecl he_RunAction0x6f(char* e)
 		} else {
 			io_FormatTextBuffer(buf, 0xb5, a->entity_index.u16);
 		}
-		he_RegisterApEvent(*(unsigned short*) (e + 8), buf, -*(int*) (e + 0xb8), 0);
-		(*(int*) (e + 0xb4))++;
+		he_RegisterApEvent(((HE_ACTION_RECORD*) e)->house, buf, -((HE_ACTION_RECORD*) e)->f_b8, 0);
+		(((HE_ACTION_RECORD*) e)->f_b4.s32)++;
 		gm_AddTime(e + 0x52, 0x18, 0, 0);
-		*(int*) (e + 0x84) = cm_SendSetHE(0, e);
+		((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(0, e);
 		return;
 	}
 	cm_RequestChangeBits(a->entity_id.s32, 0x1c8, 4, 0, 0x800000);
 	gm_AddTime(e + 0x52, 0, 2, 0);
-	*(int*) (e + 0x84) = cm_SendSetHE(-1, e);
+	((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(-1, e);
 }

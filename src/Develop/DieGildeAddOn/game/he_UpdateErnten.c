@@ -9,6 +9,10 @@
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/plant_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_28.h"
+#include "Develop/DieGildeAddOn/game/plant_info.h"
 extern pos14_7f4c00 gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -42,7 +46,7 @@ char* __cdecl plt_FindPlantInfo(int);
 
 /* ADDRESS: GOLDTL 0x00565ab0 */
 /* ADDRESS: GOLDDE 0x0054bc00 */
-void __cdecl he_UpdateErnten(char* ev)
+void __cdecl he_UpdateErnten(HE_ACTION_RECORD* ev)
 {
 	char* v8;
 	char* plantInfo;
@@ -51,23 +55,24 @@ void __cdecl he_UpdateErnten(char* ev)
 	char* v24;
 	char spname[0x40];
 	char pkt[0xf8];
+	HE_MESSAGE_HEADER* pkt_record = (HE_MESSAGE_HEADER*) pkt;
 	char path[0x80];
 	char erm[0x80];
 	PLANT_RECORD* v5;
 
-	v4 = gm_StartFilteredEntitySearch(1, 1, *(int*) (ev + 0xac));
+	v4 = gm_StartFilteredEntitySearch(1, 1, ev->f_ac.s32);
 	if (v4 != 0) {
 		v24 = v4->f_71.p;
-		v5 = plt_FindRecordById(v24, *(int*) (ev + 0xb8));
-		v15 = gm_LookupEntityRecordById(*(int*) (ev + 0xb0));
+		v5 = plt_FindRecordById(v24, ev->f_b8);
+		v15 = gm_LookupEntityRecordById(ev->f_b0);
 		if (v5 != 0) {
 			if (v15 != 0) {
-				if (v5->f_10 == -1 || v5->f_10 == *(int*) (ev + 4)) {
+				if (v5->f_10 == -1 || v5->f_10 == ev->serial) {
 					v8 = v15->f_184.p;
 					plantInfo = plt_FindPlantInfo(v5->f_a.u16);
-					switch (*(int*) (ev + 0x70)) {
+					switch (ev->f_70) {
 					case 0:
-						if (!cm_GetCommandStatus(*(int*) (ev + 0xc0))) {
+						if (!cm_GetCommandStatus(ev->f_c0)) {
 							return;
 						}
 						if (d3_CurrentContextIndex == init_AllocateGebaeudeSceneSlot((unsigned char*) v4)) {
@@ -81,37 +86,37 @@ void __cdecl he_UpdateErnten(char* ev)
 								EVT_SCRIPT_RECORD* script = evt_LoadScript(path);
 
 								if (script != 0) {
-									sprintf(spname, "sp_%i", *(int*) (ev + 0xb0));
+									sprintf(spname, "sp_%i", ev->f_b0);
 									evt_CallScriptFunction((char *) script, 3, spname, v5->f_14,
-									             (int) v5->f_d.c / (int) *(unsigned char*) (plantInfo + 0x43));
+									             (int) v5->f_d.c / (int) ((PLANT_INFO_VIEW*) plantInfo)->f_43.u8);
 									script->f_c94 = (int) v8;
 									*(int*) (v8 + 0x28) = script->f_100;
-									*(int*) (ev + 0xb4) = script->f_100;
+									ev->f_b4.s32 = script->f_100;
 								}
 							}
 						}
 						else {
-							*(int*) (ev + 0xc0) = -1;
+							ev->f_c0 = -1;
 						}
-						*(pos14_7f4c00*) (ev + 0x52) = gm_GameTime;
-						gm_AddTime(ev + 0x52, 0, 0, 1);
-						*(int*) (ev + 0x70) = *(int*) (ev + 0x70) + 1;
+						*(pos14_7f4c00*) (((char *) ev) + 0x52) = gm_GameTime;
+						gm_AddTime(((char *) ev) + 0x52, 0, 0, 1);
+						ev->f_70 = ev->f_70 + 1;
 						return;
 					case 1:
-						*(int*) (ev + 0xc0) = -1;
+						ev->f_c0 = -1;
 						{
 							unsigned short type = v5->f_a.u16;
 							char* def = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[type]);
 
-							*(pos14_7f4c00*) (ev + 0x52) = gm_GameTime;
-							gm_AddTime(ev + 0x52, 0,
+							*(pos14_7f4c00*) (((char *) ev) + 0x52) = gm_GameTime;
+							gm_AddTime(((char *) ev) + 0x52, 0,
 							             ((double) (v5->f_d.c * ((OBJECT_PROTOTYPE *)def)->value_022) * 0.25), 0);
 						}
-						*(int*) (ev + 0x70) = *(int*) (ev + 0x70) + 1;
+						ev->f_70 = ev->f_70 + 1;
 						return;
 					case 2:
-						if (*(int*) (ev + 0xb4) != -1) {
-							evt_RequestScriptExit(evt_FindScriptById(*(int*) (ev + 0xb4)));
+						if (ev->f_b4.s32 != -1) {
+							evt_RequestScriptExit(evt_FindScriptById(ev->f_b4.s32));
 						}
 						if (d3_CurrentContextIndex == init_AllocateGebaeudeSceneSlot((unsigned char*) v4)) {
 							void* found;
@@ -124,18 +129,18 @@ void __cdecl he_UpdateErnten(char* ev)
 								EVT_SCRIPT_RECORD* script = evt_LoadScript(path);
 
 								if (script != 0) {
-									sprintf(spname, "sp_%i", *(int*) (ev + 0xb0));
+									sprintf(spname, "sp_%i", ev->f_b0);
 									evt_CallScriptFunction((char *) script, 3, spname, v5->f_14,
-									             (int) v5->f_d.c / (int) *(unsigned char*) (plantInfo + 0x43));
+									             (int) v5->f_d.c / (int) ((PLANT_INFO_VIEW*) plantInfo)->f_43.u8);
 									script->f_c94 = (int) v8;
 									*(int*) (v8 + 0x28) = script->f_100;
-									*(int*) (ev + 0xb4) = script->f_100;
+									ev->f_b4.s32 = script->f_100;
 								}
 							}
 						}
-						*(pos14_7f4c00*) (ev + 0x52) = gm_GameTime;
-						gm_AddTime(ev + 0x52, 0, 10, 0);
-						*(int*) (ev + 0x70) = *(int*) (ev + 0x70) + 1;
+						*(pos14_7f4c00*) (((char *) ev) + 0x52) = gm_GameTime;
+						gm_AddTime(((char *) ev) + 0x52, 0, 10, 0);
+						ev->f_70 = ev->f_70 + 1;
 						return;
 					case 3:
 						{
@@ -145,7 +150,7 @@ void __cdecl he_UpdateErnten(char* ev)
 							int k;
 							int c;
 
-							cm_SendChainRecordLookup(*(int*) (ev + 0xac), v5->f_8.c, v5->f_9.c, 0, 0, -1);
+							cm_SendChainRecordLookup(ev->f_ac.s32, v5->f_8.c, v5->f_9.c, 0, 0, -1);
 							rec = gm_QueryEntities(v4->f_5d.s32, 2, 0, 0x2a, 6);
 							if (rec != 0) {
 								cm_SendSellObjekt(rec->entity_id.s32, -1, v5->f_a.u16,
@@ -154,13 +159,13 @@ void __cdecl he_UpdateErnten(char* ev)
 							k = 0;
 							p = v24 + 0xd;
 							for (;;) {
-								if (*p != -1 && *(int*) (p - 0xd) != *(int*) (ev + 0xb8)
+								if (*p != -1 && *(int*) (p - 0xd) != ev->f_b8
 								    && *p >= v5->f_d.c
 								    && v5->f_a.s16 == *(short*) (p - 3)) {
-									if (v5->f_8.u8 < (unsigned char) p[-5] + 2 + *(unsigned char*) (plantInfo + 0x42)
-									    && (int) v5->f_8.u8 > ((unsigned char) p[-5] - *(unsigned char*) (plantInfo + 0x42) - 2)
-									    && v5->f_9.u8 < (unsigned char) p[-4] + 2 + *(unsigned char*) (plantInfo + 0x42)
-									    && (int) v5->f_9.u8 > ((unsigned char) p[-4] - *(unsigned char*) (plantInfo + 0x42) - 2)) {
+									if (v5->f_8.u8 < (unsigned char) p[-5] + 2 + ((PLANT_INFO_VIEW*) plantInfo)->f_42.u8
+									    && (int) v5->f_8.u8 > ((unsigned char) p[-5] - ((PLANT_INFO_VIEW*) plantInfo)->f_42.u8 - 2)
+									    && v5->f_9.u8 < (unsigned char) p[-4] + 2 + ((PLANT_INFO_VIEW*) plantInfo)->f_42.u8
+									    && (int) v5->f_9.u8 > ((unsigned char) p[-4] - ((PLANT_INFO_VIEW*) plantInfo)->f_42.u8 - 2)) {
 										rec2 = v24 + k * 0x18;
 										if (rec2 != 0) {
 											int id;
@@ -168,19 +173,19 @@ void __cdecl he_UpdateErnten(char* ev)
 
 											memset(pkt, 0, 0xf8);
 											pkt[4] = 0x28;
-											*(int*) (pkt + 8) = *(int*) (gm_EntityIdField + *(unsigned short*) (ev + 8) * (int)sizeof(ENTITY_RECORD));
+											pkt_record->f_8.s32 = *(int*) (gm_EntityIdField + ev->house * (int)sizeof(ENTITY_RECORD));
 											id = v4->entity_id.s32;
-											*(int*) (pkt + 0x0c) = id;
-											*(int*) (pkt + 0x10) = 1;
-											*(int*) (pkt + 0x14) = 0;
-											*(int*) (pkt + 0x28) = gm_GameTime.a;
-											*(int*) (pkt + 0x2c) = gm_GameTime.b;
-											*(int*) (pkt + 0x30) = gm_GameTime.c;
-											*(short*) (pkt + 0x34) = gm_GameTime.d;
+											pkt_record->f_c = id;
+											pkt_record->f_10 = 1;
+											pkt_record->f_14 = 0;
+											pkt_record->f_28 = gm_GameTime.a;
+											pkt_record->f_2c.s32 = gm_GameTime.b;
+											pkt_record->f_30 = gm_GameTime.c;
+											pkt_record->f_34.s16 = gm_GameTime.d;
 											pkt[0x36] = 1;
-											*(int*) (pkt + 0x58) = id;
-											*(int*) (pkt + 0x5c) = *(int*) (ev + 0xb0);
-											*(int*) (pkt + 0x64) = first;
+											((HE_MESSAGE_28*) pkt)->f_58 = id;
+											((HE_MESSAGE_28*) pkt)->f_5c = ev->f_b0;
+											((HE_MESSAGE_28*) pkt)->f_64 = first;
 											cm_SendCopyEntityData((int) pkt);
 										}
 										break;
@@ -198,8 +203,8 @@ void __cdecl he_UpdateErnten(char* ev)
 						}
 					case -1:
 					case -2:
-						cm_SendChainRecordLookup(*(int*) (ev + 0xac), v5->f_8.c, v5->f_9.c,
-						             v5->f_a.u16, 0, *(int*) (ev + 4));
+						cm_SendChainRecordLookup(ev->f_ac.s32, v5->f_8.c, v5->f_9.c,
+						             v5->f_a.u16, 0, ev->serial);
 						he_FreeAction(ev);
 						return;
 					default:

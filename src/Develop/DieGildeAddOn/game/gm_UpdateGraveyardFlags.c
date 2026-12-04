@@ -1,4 +1,5 @@
-char* __cdecl gm_NextEntityQueryMatch(void);
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+OBJECT_INSTANCE* __cdecl gm_NextEntityQueryMatch(void);
 
 // SIZE 0x21c
 struct s_7f4ca0 {
@@ -16,7 +17,7 @@ extern char gm_EntitySlotTable[];
 
 
 
-char* __cdecl gm_QueryEntities(int, int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0051a500 */
 void __cdecl gm_UpdateGraveyardFlags(void)
@@ -28,7 +29,7 @@ void __cdecl gm_UpdateGraveyardFlags(void)
 		*(int*) (e + 0x20) = 0;
 		for (i = 0; i < 768; i++) {
 			if (((struct s_7f4ca0*)gm_EntitySlotTable)[i].id != 0xffff && ((struct s_7f4ca0*)gm_EntitySlotTable)[i].kind == 1 && ((struct s_7f4ca0*)gm_EntitySlotTable)[i].p != 0 &&
-			    *(int*) (((struct s_7f4ca0*)gm_EntitySlotTable)[i].p + 1) == *(int*) (e + 0x1c) && (((struct s_7f4ca0*)gm_EntitySlotTable)[i].flags & 1) != 0) {
+			    *(int*) (((struct s_7f4ca0*)gm_EntitySlotTable)[i].p + 1) == ((OBJECT_INSTANCE*) e)->f_1c.s32 && (((struct s_7f4ca0*)gm_EntitySlotTable)[i].flags & 1) != 0) {
 				*(int*) (e + 0x20) |= 1;
 			}
 		}

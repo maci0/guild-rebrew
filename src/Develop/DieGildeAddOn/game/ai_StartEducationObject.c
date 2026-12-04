@@ -2,6 +2,8 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* SIZE 0x10 */
+#include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/special_object_offer.h"
 typedef struct Slot {
 	int id;
 	int a;
@@ -42,7 +44,7 @@ typedef struct UseObjectQuery {
 extern float g_1009638;
 extern float g_1009658;
 extern float flt_0_5;
-char* __cdecl gm_QueryEntities(int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int);
 int __cdecl gm_LookupSpecialObject(int);
 
 /* Method 0x1d (UseObject) start callback: looks up the target object record and its
@@ -68,7 +70,7 @@ int __cdecl ai_RunUseObjectAps(char* ctx, int* arg)
 	r = 0;
 	if (!e)
 		return r;
-	rec = (char*) gm_LookupSpecialObject(*(unsigned short*) e);
+	rec = (char*) gm_LookupSpecialObject(((OBJECT_INSTANCE*) e)->type.u16);
 	if (rec) {
 		q.e = e;
 		q.a = -1;
@@ -77,11 +79,11 @@ int __cdecl ai_RunUseObjectAps(char* ctx, int* arg)
 		q.d = 0;
 		if (gm_UseSpecialObject(ctx, &q) == 1) {
 			if (q.c == 1) {
-				g_1009658 = g_1009638 * *(float*) (rec + 0xc);
+				g_1009658 = g_1009638 * ((SPECIAL_OBJECT_OFFER*) rec)->f_c;
 				return 0x1d;
 			}
 			if (q.c == -1) {
-				t = g_1009638 * *(float*) (rec + 0xc);
+				t = g_1009638 * ((SPECIAL_OBJECT_OFFER*) rec)->f_c;
 				g_1009658 = -(t * AI_USE_OBJECT_NEGATIVE_SCALE);
 			}
 			return 0x1d;

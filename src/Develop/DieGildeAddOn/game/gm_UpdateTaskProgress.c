@@ -17,6 +17,8 @@
  * so the compiler cannot share those tails either.
  */
 #include "Develop/DieGildeAddOn/game/weapon_spec.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 extern int cut_CombatCancelledEntity;		/* 0x00772ea4 */
 extern int d3_ActiveScene, g_68b79c, cut_ActivePlayerEntity; extern double dbl_0_01, g_664128; extern float g_664144;
 void __cdecl cm_RequestChangeBits(int, int, int, int, int);
@@ -28,8 +30,8 @@ void __cdecl d3_GridPointToWorld(int, int, int, float*);
 int __cdecl CompareVector3WithinTolerance(float*, float*, float);
 char* __cdecl gm_LookupEntityRecordById(int);
 char* __cdecl gm_LookupEntityRecordIn32SlotTable(int);
-char* __cdecl gm_GetEquippedCombatGear(char*);
-unsigned short* __cdecl gm_FindEntityActiveItem(char*);
+WEAPON_SPEC* __cdecl gm_GetEquippedCombatGear(char*);
+OBJECT_INSTANCE* __cdecl gm_FindEntityActiveItem(char*);
 float __cdecl gm_CalcEntityFlatDistance(char*, int);
 float __cdecl gm_GetEntityGridDistance(void*, int, int);
 unsigned short __cdecl gm_RandomMod(int);
@@ -203,7 +205,7 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 			tgt = gm_LookupEntityRecordIn32SlotTable(p->f10);
 			if (tgt) {
 				if (*((unsigned char*)tgt + 8) == 0
-				    || *(int*)((*(int*)(*(int*)(tgt + 0x184) + 0x34)) + 0x218) == 1
+				    || *(int*)((*(int*)(((ENTITY_SLOT*) tgt)->f_184.s32 + 0x34)) + 0x218) == 1
 				    || obj == 0 || *((unsigned char*)obj + 8) == 0) {
 					msg.f[0] = *(int*)(obj + 4);
 					msg.f[1] = 0;
@@ -289,7 +291,7 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 						u += *((unsigned char*)ent + 5);
 						if (tgt)
 							p->f24 = ((double)u
-							    * *(float*)(tgt + 0x1c)
+							    * ((ENTITY_SLOT*) tgt)->scale.f32
 							    * 0.01);
 						else
 							p->f24 = ((double)u
@@ -354,7 +356,7 @@ void __cdecl gm_UpdateTaskProgress(char* context)
 					break;
 				if (tgt) {
 					if (!d3sm_3D2SuperMap(base,
-						(float*)((*(int*)(*(int*)(tgt + 0x184) + 0x34)) + 0x4c),
+						(float*)((*(int*)(((ENTITY_SLOT*) tgt)->f_184.s32 + 0x34)) + 0x4c),
 						&p->f14, &p->f18, &v28))
 						break;
 				}

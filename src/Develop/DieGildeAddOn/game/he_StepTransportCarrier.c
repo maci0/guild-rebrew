@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct Level {
 	unsigned char kind;
 	char pad1[0x24c];
@@ -32,7 +33,7 @@ extern char* d2_InteriorBuilding;
 extern int d3_CurrentContextIndex;
 
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
-char* __cdecl gm_FindRecordById(int);
+OBJECT_INSTANCE* __cdecl gm_FindRecordById(int);
 void __cdecl he_ApplyTransportSpeedModifiers(char*, char*);
 void __cdecl cm_SendCancelCharacterActions(int);
 int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);
@@ -49,7 +50,7 @@ void __cdecl d2_RunTradeInventoryPanel(void*, int);
 /* ADDRESS: GOLD 0x005558e0 */
 /* ADDRESS: GOLDTL 0x0055dab0 */
 /* ADDRESS: GOLDDE 0x00543cc0 */
-void __cdecl he_StepTransportCarrier(char* e)
+void __cdecl he_StepTransportCarrier(HE_ACTION_RECORD* e)
 {
 	BUILDING_RECORD* s44;
 	char* b;
@@ -63,39 +64,39 @@ void __cdecl he_StepTransportCarrier(char* e)
 
 	s44 = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 0, 0x44);
 	gm_StartFilteredEntitySearch(1, 0, 0x45);
-	b = gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb0));
-	c = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, *(int*) (e + 0xb4));
+	b = gm_StartFilteredEntitySearch(1, 1, e->f_b0);
+	c = (BUILDING_RECORD*) gm_StartFilteredEntitySearch(1, 1, e->f_b4.s32);
 	saved = d3_CurrentContextIndex;
-	r = (OBJECT_INSTANCE*) gm_FindRecordById(*(int*) (e + 0xac));
+	r = (OBJECT_INSTANCE*) gm_FindRecordById(e->f_ac.s32);
 	if (r == 0) {
 		return;
 	}
-	he_ApplyTransportSpeedModifiers(e, (char *) r);
-	if (e[0xd0] == 0) {
+	he_ApplyTransportSpeedModifiers((char *) e, (char *) r);
+	if (e->f_d0.c[0] == 0) {
 		cm_SendCancelCharacterActions(r->entity_id.s32);
 		if (!gm_IsWarehouse(b)) {
 			cm_SendCreateAction0x38(r->entity_id.s32, 1);
 		}
 		ch_StartMovement(r->entity_id.s32, c->entity_id.s32, -1, 0, 0, "Trans");
 		if (!gm_IsWarehouse(b)) {
-			*(int*) (e + 0xec) = cm_RequestMoveObjekt(s44->entity_id.s32, *(int*) (b + 1), r->entity_id.s32);
+			e->f_ec = cm_RequestMoveObjekt(s44->entity_id.s32, ((BUILDING_RECORD*) b)->entity_id.s32, r->entity_id.s32);
 		}
-		e[0xd0] = 1;
+		e->f_d0.c[0] = 1;
 	} else if (ch_IsEntityNearBuildingDoor((char *) r, (char *) c)) {
-		*(int*) (e + 0xec) = cm_RequestMoveObjekt(c->entity_id.s32, s44->entity_id.s32, r->entity_id.s32);
+		e->f_ec = cm_RequestMoveObjekt(c->entity_id.s32, s44->entity_id.s32, r->entity_id.s32);
 		if (c->type.u8 == 0x47) {
 			io_FormatTextBuffer(msg, 0x1c3b, 1, 0x1c39, gm_TownTable + c->f_65.s32 * 0x2f4);
 			if ((main_FrameHandlerStack[g_774650][0] != (int) d2_RunTradeInventoryPanel || d2_InteriorBuilding != ((char *) c)) &&
-			    !(r->f_20.c & 1) && e[0xf2] == 0) {
-				he_MessageBoxQuickjump(gm_EntitySlotTable[*(unsigned short*) (e + 8)].id, r->entity_id.s32, msg, 0,
+			    !(r->f_20.c & 1) && e->f_f2 == 0) {
+				he_MessageBoxQuickjump(gm_EntitySlotTable[e->house].id, r->entity_id.s32, msg, 0,
 				    0x609, c->entity_id.s32, -1, 0, "_NACHRICHTEN_HS_60");
 			}
-		} else if (*(unsigned char*) b == 0x47) {
-			io_FormatTextBuffer(msg, 0x1c3d, 1, 0x1c39, gm_TownTable + *(int*) (b + 0x65) * 0x2f4,
+		} else if (((BUILDING_RECORD*) b)->type.u8 == 0x47) {
+			io_FormatTextBuffer(msg, 0x1c3d, 1, 0x1c39, gm_TownTable + ((BUILDING_RECORD*) b)->f_65.s32 * 0x2f4,
 			    c->slot_index.u16, c);
 			if ((main_FrameHandlerStack[g_774650][0] != (int) d2_RunTradeInventoryPanel || d2_InteriorBuilding != ((char *) c)) &&
-			    !(r->f_20.c & 1) && e[0xf2] == 0) {
-				he_MessageBoxQuickjump(gm_EntitySlotTable[*(unsigned short*) (e + 8)].id, r->entity_id.s32, msg, 0,
+			    !(r->f_20.c & 1) && e->f_f2 == 0) {
+				he_MessageBoxQuickjump(gm_EntitySlotTable[e->house].id, r->entity_id.s32, msg, 0,
 				    0x609, c->entity_id.s32, -1, 0, "_NACHRICHTEN_HS_59");
 			}
 		} else {
@@ -121,17 +122,17 @@ void __cdecl he_StepTransportCarrier(char* e)
 				}
 			}
 			if ((main_FrameHandlerStack[g_774650][0] != (int) d2_RunTradeInventoryPanel || d2_InteriorBuilding != ((char *) c)) &&
-			    !(r->f_20.c & 1) && e[0xf2] == 0) {
+			    !(r->f_20.c & 1) && e->f_f2 == 0) {
 				if (text[0] != 0) {
-					he_MessageBoxQuickjump(gm_EntitySlotTable[*(unsigned short*) (e + 8)].id, r->entity_id.s32,
+					he_MessageBoxQuickjump(gm_EntitySlotTable[e->house].id, r->entity_id.s32,
 					    msg, 0, code, c->entity_id.s32, -1, 0, text);
 				} else {
-					he_MessageBoxQuickjump(gm_EntitySlotTable[*(unsigned short*) (e + 8)].id, r->entity_id.s32,
+					he_MessageBoxQuickjump(gm_EntitySlotTable[e->house].id, r->entity_id.s32,
 					    msg, 0, code, c->entity_id.s32, -1, 0, 0);
 				}
 			}
 		}
-		*(int*) (e + 0x84) = cm_SendSetHE(3, e);
+		e->f_84 = cm_SendSetHE(3, (char *) e);
 	}
 	d3_SelectSceneContext(saved, 1);
 }

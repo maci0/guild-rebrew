@@ -12,6 +12,7 @@
 
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern unsigned char gm_ActiveTownIndex;
 extern char g_699874[];
 extern char g_6a6b70[];
@@ -29,7 +30,7 @@ int __cdecl ch_StartMovement(int who, int key, int target, char* name, int mode,
 void __cdecl he_FreeAction(char*);
 
 /* ADDRESS: GOLDDE 0x00553f50 */
-void __cdecl he_RunInitBetrieb(char* u)
+void __cdecl he_RunInitBetrieb(HE_ACTION_RECORD* u)
 {
 	int site;
 	int target;
@@ -38,13 +39,13 @@ void __cdecl he_RunInitBetrieb(char* u)
 	BUILDING_RECORD* t;
 	ENTITY_RECORD* h;
 
-	switch (*(int*) (u + 0x70)) {
+	switch (u->f_70) {
 	case 0:
-		if (cm_GetCommandStatus(*(int*) (u + 0xac)) == 0) {
+		if (cm_GetCommandStatus(u->f_ac.s32) == 0) {
 			break;
 		}
-		p = cm_GetCommandResult(*(int*) (u + 0xac));
-		t = gm_SearchTable67(*(int*) (u + 0xb4));
+		p = cm_GetCommandResult(u->f_ac.s32);
+		t = gm_SearchTable67(u->f_b4.s32);
 		if (p == 0 || t == 0) {
 			goto kill;
 		}
@@ -54,16 +55,16 @@ void __cdecl he_RunInitBetrieb(char* u)
 			cm_SendSetGebBesitzer(t->entity_id.s32, *(int*) (p + 4), *(int*) (p + 4));
 		}
 		cm_RequestMoveCredits(*(int*) (p + 4), -1, gm_ActiveTownIndex, gm_ConvertUnitsToAmount(0xbb8, gm_ActiveTownIndex));
-		if (*(int*) (u + 0xbc) == 0) {
+		if (u->f_bc == 0) {
 			goto kill;
 		}
 		h = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[t->filter_25.u16]);
 		if (h != 0) {
 			if (h->entity_state == 6 || h->entity_state == 7) {
-				io_FormatTextBuffer(text, 0x17e6, t, *(unsigned short*) p, *(int*) (u + 0xbc));
+				io_FormatTextBuffer(text, 0x17e6, t, *(unsigned short*) p, u->f_bc);
 				he_MessageBoxQuickjump(h->entity_id, -1, text, 0, 0x5ec, t->entity_id.s32, -1, 0, g_699874);
 			}
-			cm_RequestMoveCredits(h->entity_id, -1, gm_ActiveTownIndex, *(int*) (u + 0xbc));
+			cm_RequestMoveCredits(h->entity_id, -1, gm_ActiveTownIndex, u->f_bc);
 		}
 		cm_SendSetGebBesitzer(t->entity_id.s32, *(int*) (p + 4), *(int*) (p + 4));
 		if (he_GetEntityReturnTarget(p, &site, &target) != 0) {
@@ -72,7 +73,7 @@ void __cdecl he_RunInitBetrieb(char* u)
 	case -2:
 	case -1:
 kill:
-		he_FreeAction(u);
+		he_FreeAction((char *) u);
 		break;
 	}
 }

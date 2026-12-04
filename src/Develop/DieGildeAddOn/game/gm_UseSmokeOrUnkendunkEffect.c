@@ -1,6 +1,8 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+#include "Develop/DieGildeAddOn/game/building_record.h"
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
@@ -8,7 +10,7 @@ extern short gm_GameTimeTailWord;
 extern unsigned char gm_SlotTableKindView[];
 extern unsigned int gm_EntityIdField[];
 
-int __cdecl gm_StartFilteredEntitySearch(int, int, int);
+BUILDING_RECORD* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 int __cdecl d2_RunCityScrollMapDialog(int, int*, char*, int, int);
 int __cdecl cm_SendCopyEntityData(char*);
 int __cdecl io_FormatTextBuffer(char*, int, ...);
@@ -49,6 +51,7 @@ static __inline void fill0_5dc5e0(char* dst, int size)
 int __cdecl gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
 {
 	char buf[0xf8];
+	HE_MESSAGE_HEADER* buf_record = (HE_MESSAGE_HEADER*) buf;
 	char* pkt;
 	unsigned int ent;
 	char kind;
@@ -72,15 +75,15 @@ int __cdecl gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
 			goto done;
 		}
 		fill0_5dc5e0(buf, 0xf8);
-		*(int*) (buf + 0x28) = gm_GameTime;
-		*(int*) (buf + 8) = *(int*) (entity + 4);
-		*(int*) (buf + 0x30) = gm_GameTimeSliceDword;
-		*(int*) (buf + 0x2c) = gm_GameTimeHour;
+		buf_record->f_28 = gm_GameTime;
+		buf_record->f_8.s32 = *(int*) (entity + 4);
+		buf_record->f_30 = gm_GameTimeSliceDword;
+		buf_record->f_2c.s32 = gm_GameTimeHour;
 		buf[4] = 0x76;
-		*(int*) (buf + 0xc) = -1;
-		*(unsigned short*) (buf + 0x34) = gm_GameTimeTailWord;
+		buf_record->f_c = -1;
+		buf_record->f_34.u16 = gm_GameTimeTailWord;
 		buf[0x36] = 0x0a;
-		*(int*) (buf + 0x58) = *(int*) (pkt + 1);
+		*(int*) (buf + 0x58) = ((BUILDING_RECORD*) pkt)->entity_id.s32;
 		*(unsigned short*) (buf + 0x6e) = 0x178;
 		cm_SendCopyEntityData(buf); fill0_5dc5e0(buf, 0xf8);
 	} else {
@@ -89,43 +92,43 @@ int __cdecl gm_UseSmokeOrUnkendunkEffect(char* entity, int* target)
 			goto done;
 		}
 		fill0_5dc5e0(buf, 0xf8);
-		*(int*) (buf + 0x28) = gm_GameTime;
-		*(int*) (buf + 8) = *(int*) (entity + 4);
-		*(int*) (buf + 0x30) = gm_GameTimeSliceDword;
-		*(int*) (buf + 0x2c) = gm_GameTimeHour;
+		buf_record->f_28 = gm_GameTime;
+		buf_record->f_8.s32 = *(int*) (entity + 4);
+		buf_record->f_30 = gm_GameTimeSliceDword;
+		buf_record->f_2c.s32 = gm_GameTimeHour;
 		buf[4] = 0x76;
-		*(int*) (buf + 0xc) = -1;
-		*(unsigned short*) (buf + 0x34) = gm_GameTimeTailWord;
+		buf_record->f_c = -1;
+		buf_record->f_34.u16 = gm_GameTimeTailWord;
 		buf[0x36] = 0x0a;
-		*(int*) (buf + 0x58) = *(int*) (pkt + 1);
+		*(int*) (buf + 0x58) = ((BUILDING_RECORD*) pkt)->entity_id.s32;
 		*(unsigned short*) (buf + 0x6e) = 0x178;
 		cm_SendCopyEntityData(buf); fill0_5dc5e0(buf, 0xf8);
 	}
 
-	*(int*) (buf + 0x28) = gm_GameTime;
-	*(int*) (buf + 8) = *(int*) (entity + 4);
-	*(int*) (buf + 0x30) = gm_GameTimeSliceDword;
-	*(int*) (buf + 0x2c) = gm_GameTimeHour;
+	buf_record->f_28 = gm_GameTime;
+	buf_record->f_8.s32 = *(int*) (entity + 4);
+	buf_record->f_30 = gm_GameTimeSliceDword;
+	buf_record->f_2c.s32 = gm_GameTimeHour;
 	buf[4] = 0x77;
-	*(int*) (buf + 0xc) = -1;
-	*(unsigned short*) (buf + 0x34) = gm_GameTimeTailWord;
+	buf_record->f_c = -1;
+	buf_record->f_34.u16 = gm_GameTimeTailWord;
 	buf[0x36] = 1;
-	*(int*) (buf + 0x58) = *(int*) (pkt + 1);
+	*(int*) (buf + 0x58) = ((BUILDING_RECORD*) pkt)->entity_id.s32;
 	cm_SendCopyEntityData(buf);
 
 	cm_BeginPacketFieldDelta((char*) *target, *(int*) (*target + 2));
 	cm_AppendPacketFieldDelta(4, 1, (char*) *target + 0x25 - cm_PacketDeltaBase, pkt + 1);
 	cm_RequestChangeAttribute();
-	cm_RequestChangeBits(*(int*) (pkt + 1), 0x5a, 2, 0x20, 0);
+	cm_RequestChangeBits(((BUILDING_RECORD*) pkt)->entity_id.s32, 0x5a, 2, 0x20, 0);
 
-	if (*(unsigned short*) (pkt + 0x27) != 0xffff) {
-		ent = *(unsigned short*) (pkt + 0x27);
+	if (((BUILDING_RECORD*) pkt)->slot_index.u16 != 0xffff) {
+		ent = ((BUILDING_RECORD*) pkt)->slot_index.u16;
 		kind = gm_SlotTableKindView[ent * 0x21c];
 		if (kind == 6 || kind == 7) {
 			char text[0x800];
 
 			io_FormatTextBuffer(text, 0xff2, pkt);
-			ent = *(unsigned short*) (pkt + 0x27);
+			ent = ((BUILDING_RECORD*) pkt)->slot_index.u16;
 			he_PostEntityMessage(*(int*) (&gm_EntityIdField[ent * 0x87]), -1, text, 0, 0x5fb, 0);
 		}
 	}

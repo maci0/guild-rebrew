@@ -1,12 +1,13 @@
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
 
 ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int id);
 void __cdecl gm_AddTime(pos14_7f4c00*, int, int, int);
-char* __cdecl he_StartHandlungSearch(int, int, int);
-char* __cdecl he_fn_Handlung(void);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 int __cdecl cm_RequestUpdateStraftatState(int, int, int, int);
@@ -22,8 +23,8 @@ void __cdecl he_StartCourtTrial(char* action)
 	char* existing;
 	pos14_7f4c00* stamp;
 
-	accused = gm_LookupEntityRecordById(*(int*) (action + 0xb0));
-	accuser = gm_LookupEntityRecordById(*(int*) (action + 0xac));
+	accused = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_b0);
+	accuser = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) action)->f_ac.s32);
 	stamp = (pos14_7f4c00*) (action + 0xc5);
 	*stamp = gm_GameTime;
 	gm_AddTime(stamp, 0x18, 0, 0);
@@ -34,17 +35,17 @@ void __cdecl he_StartCourtTrial(char* action)
 		return;
 	}
 	for (existing = he_StartHandlungSearch(1, 0, 0x2c); existing != 0; existing = he_fn_Handlung()) {
-		if (*(int*) (existing + 4) == *(int*) (action + 4)) {
+		if (((HE_ACTION_RECORD*) existing)->serial == ((HE_ACTION_RECORD*) action)->serial) {
 			continue;
 		}
 		if (existing[0xc4] != action[0xc4]) {
 			continue;
 		}
-		if (*(int*) (existing + 0xac) == *(int*) (action + 0xac)) {
+		if (((HE_ACTION_RECORD*) existing)->f_ac.s32 == ((HE_ACTION_RECORD*) action)->f_ac.s32) {
 			io_FormatTextBuffer(buf, 0x1bbe, accuser->entity_index.u16, accused->entity_index.u16);
 			he_PostEntityMessage(accuser->entity_id.s32, accuser->entity_id.s32, buf, 0, 0x5f5, 0);
 			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
-			*(int*) (action + 0x84) = cm_SendSetHE(-1, action);
+			((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(-1, action);
 			return;
 		}
 		if (*(int*) (action + 0xc5) > *(int*) (existing + 0xc5)) {
@@ -55,6 +56,6 @@ void __cdecl he_StartCourtTrial(char* action)
 		*(short*) (action + 0xc9) = 0xa;
 		*(int*) (action + 0xcb) = 0;
 	}
-	*(int*) (action + 0xd4) = cm_RequestUpdateStraftatState(*(int*) (action + 0xac), *(int*) (action + 0xb0), *(int*) (action + 4), 1);
-	*(int*) (action + 0x84) = cm_SendSetHE(0, action);
+	((HE_ACTION_RECORD*) action)->f_d4 = cm_RequestUpdateStraftatState(((HE_ACTION_RECORD*) action)->f_ac.s32, ((HE_ACTION_RECORD*) action)->f_b0, ((HE_ACTION_RECORD*) action)->serial, 1);
+	((HE_ACTION_RECORD*) action)->f_84 = cm_SendSetHE(0, action);
 }

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
 int __cdecl sprintf(char* buf, const char* fmt, ...);
 
@@ -28,7 +29,7 @@ void __cdecl cut_HandleOfficeSessionEvent(char* obj, int* request)
 	if (entity[0x166] == 0) {
 		return;
 	}
-	if (*(unsigned char*) (entity + 0x1b1) > 0) {
+	if (((ENTITY_SLOT*) entity)->f_1b1.u8 > 0) {
 		return;
 	}
 	if (request[0] == 1) {

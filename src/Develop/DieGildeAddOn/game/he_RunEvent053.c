@@ -1,4 +1,5 @@
 #include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern unsigned char g_entity_base[];
 extern char gm_SlotTableKindView[];
 
@@ -22,7 +23,7 @@ void __cdecl cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 
 /* ADDRESS: GOLDTL 0x005505b0 */
 /* ADDRESS: GOLDDE 0x00536a10 */
-void __cdecl he_RunEvent053(int a)
+void __cdecl he_RunEvent053(HE_ACTION_RECORD* a)
 {
 #if defined(REBREW_GOLDDE)
 #define gm_CityDisplayNames ((char*) 0x810120)
@@ -39,7 +40,7 @@ void __cdecl he_RunEvent053(int a)
 
 
 
-	if (*(int*) (a + 0x70) == -2) {
+	if (a->f_70 == -2) {
 		he_FreeAction((void*) a);
 		return;
 	}

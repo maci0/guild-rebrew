@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned int nt_LocalShardIndex;
@@ -22,7 +23,7 @@ int __cdecl ai_IsEntityTurnActive(char* entity)
 	}
 	if (gm_PlayerCount != 0) {
 		turn_slice = nt_ClientSocket;
-		seed = *(unsigned int*) (entity + 4);
+		seed = ((ENTITY_SLOT*) entity)->entity_id.u32;
 		if (turn_slice != -1) {
 			if (seed % gm_PlayerCount != nt_LocalShardIndex) {
 				return 0;

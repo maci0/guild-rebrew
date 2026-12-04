@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3sm_map_record.h"
 extern char g_14cfc20[];
 extern char g_675ad8[];
 #include <string.h>
@@ -102,15 +103,15 @@ unsigned int __cdecl ch_BuildWalkPath(int rec, int gridContext)
 			v15 = 1;
 		}
 		else {
-			if (v15 > *(int*) (gridContext + 0x20) - 2)
-				v15 = *(int*) (gridContext + 0x20) - 2;
+			if (v15 > ((D3SM_MAP_RECORD*) gridContext)->f_20 - 2)
+				v15 = ((D3SM_MAP_RECORD*) gridContext)->f_20 - 2;
 		}
 		if (v14 < 1) {
 			v14 = 1;
 		}
 		else {
-			if (v14 > *(int*) (gridContext + 0x20) - 2)
-				v14 = *(int*) (gridContext + 0x20) - 2;
+			if (v14 > ((D3SM_MAP_RECORD*) gridContext)->f_20 - 2)
+				v14 = ((D3SM_MAP_RECORD*) gridContext)->f_20 - 2;
 		}
 		if (*(unsigned char*) (obj + 4) & 4)
 			*(unsigned int*) (rec + 0x160) &= 0xffffffef;

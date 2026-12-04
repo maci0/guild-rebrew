@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 void* __cdecl memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
@@ -36,7 +37,7 @@ extern __int64 gm_TargetPersonTypeMask;
 
 void __cdecl io_FormatTextBuffer(char*, int, ...);
 char* __cdecl d2_OpenTargetPicker(Req*, char*, int, int);
-char* __cdecl gm_LookupEntityRecordById(int);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int);
 void __cdecl cm_SendCopyEntityData(Msg*);
 void __cdecl he_PostEntityMessage(int, int, char*, int, int, int);
 char* __cdecl gm_LookupSpecialObjectRecord(int, int*);
@@ -80,24 +81,24 @@ int __cdecl gm_UseSkillModifier82Stats3And5(char* e, char* request)
 		req.d = g_66601c;
 		r = d2_OpenTargetPicker(&req, text, 0, 0);
 		if (r != 0) {
-			send_hit(*(int*) (r + 4));
+			send_hit(((ENTITY_SLOT*) r)->entity_id.s32);
 			if (r[2] == 6 || r[2] == 7) {
 				io_FormatTextBuffer(msg, 0xffb);
-				he_PostEntityMessage(*(int*) (r + 4), -1, msg, 0, 0x5fb, 0);
+				he_PostEntityMessage(((ENTITY_SLOT*) r)->entity_id.s32, -1, msg, 0, 0x5fb, 0);
 			}
 			p = gm_LookupSpecialObjectRecord(**(unsigned short**) request, &out);
 			*(int*) (request + 0x10) = 1;
-			io_FormatTextBuffer(msg, 0xfe8, *(unsigned short*) (p + 0x18) + 1, *(unsigned short*) r);
+			io_FormatTextBuffer(msg, 0xfe8, *(unsigned short*) (p + 0x18) + 1, ((ENTITY_SLOT*) r)->entity_index.u16);
 			d2_ShowUseObjDialog(msg);
 			return 1;
 		}
 	} else {
 		r = gm_LookupEntityRecordById(*(int*) (request + 4));
 		if (r != 0) {
-			send_hit(*(int*) (r + 4));
+			send_hit(((ENTITY_SLOT*) r)->entity_id.s32);
 			if (r[2] == 6 || r[2] == 7) {
 				io_FormatTextBuffer(msg, 0xffb);
-				he_PostEntityMessage(*(int*) (r + 4), -1, msg, 0, 0x5fb, 0);
+				he_PostEntityMessage(((ENTITY_SLOT*) r)->entity_id.s32, -1, msg, 0, 0x5fb, 0);
 			}
 			return 1;
 		}

@@ -3,9 +3,11 @@
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-char* __cdecl he_StartHandlungSearch(int n, ...);
-char* __cdecl he_fn_Handlung(void);
-char* __cdecl gm_LookupEntityRecordById(int a1);
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/he_message_header.h"
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int n, ...);
+HE_ACTION_RECORD* __cdecl he_fn_Handlung(void);
+ENTITY_SLOT* __cdecl gm_LookupEntityRecordById(int a1);
 char* __cdecl io_FormatTextBuffer(char* buf, int id, ...);
 int __cdecl io_AppendText(char*, ...);
 int __cdecl d2_LoadForm(int a, int b, char* name);
@@ -69,9 +71,9 @@ int __cdecl d2_RunCourtshipDialog(int entity, int* request)
 	id = -1;
 	e = he_StartHandlungSearch(1, 0, 0x41);
 	while (e != 0) {
-		if (*(int*) (e + 0xac) == *(int*) (entity + 4)) {
+		if (((HE_ACTION_RECORD*) e)->f_ac.s32 == *(int*) (entity + 4)) {
 			mode = 2;
-			id = *(int*) (e + 0xb0);
+			id = ((HE_ACTION_RECORD*) e)->f_b0;
 			if (e[0xbb] == 1) {
 				mode = 3;
 			}
@@ -92,8 +94,8 @@ int __cdecl d2_RunCourtshipDialog(int entity, int* request)
 		}
 		memset(buf, 0, 0xf8);
 		*(pos14_7f4c00*) (buf + 0x28) = gm_GameTime;
-		*(int*) (buf + 0x08) = *(int*) (entity + 4);
-		*(int*) (buf + 0x0c) = *(int*) (entity + 4);
+		((HE_MESSAGE_HEADER*) buf)->f_8.s32 = *(int*) (entity + 4);
+		((HE_MESSAGE_HEADER*) buf)->f_c = *(int*) (entity + 4);
 		*(int*) (buf + 0x58) = *(int*) (entity + 4);
 		buf[0x04] = 0x41;
 		buf[0x36] = 2;
@@ -121,9 +123,9 @@ int __cdecl d2_RunCourtshipDialog(int entity, int* request)
 		io_AppendText((char*) (0x1d31), p->entity_index.u16);
 	} else if (mode == 4) {
 		p = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
-		lv[0] = *(int*) (e + 0xc0);
-		lv[1] = *(int*) (e + 0xc4);
-		lv[2] = *(int*) (e + 0xc8);
+		lv[0] = ((HE_ACTION_RECORD*) e)->f_c0;
+		lv[1] = ((HE_ACTION_RECORD*) e)->f_c4.s32;
+		lv[2] = ((HE_ACTION_RECORD*) e)->f_c8.s32;
 		base = p->is_active.u8;
 		s = e + 0xbc;
 		for (i = 0; i < 0xc; i += 4) {
@@ -190,7 +192,7 @@ int __cdecl d2_RunCourtshipDialog(int entity, int* request)
 						gm_AddTime(e + 0x52, 0, 1, 0);
 					}
 					e[0xba] = 0;
-					*(int*) (e + 0x84) = cm_SendSetHE(0, (unsigned char*) e);
+					((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(0, (unsigned char*) e);
 					cm_RequestMoveCredits(-1, *(int*) (entity + 4), gm_ActiveTownIndex, q);
 					d2_ShowModalMessageBox(buf2, 0);
 					mode = mode;
@@ -200,7 +202,7 @@ int __cdecl d2_RunCourtshipDialog(int entity, int* request)
 				p = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
 				io_FormatTextBuffer(buf3, 0x1cfa, p->entity_index.u16);
 				e[0xba] = 0;
-				*(int*) (e + 0x84) = cm_SendSetHE(0, (unsigned char*) e);
+				((HE_ACTION_RECORD*) e)->f_84 = cm_SendSetHE(0, (unsigned char*) e);
 				d2_ShowModalMessageBox(buf3, 0);
 				d2_DialogCloseRequested = 1;
 			}

@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_object_view_tl.h"
 extern const float d3_UnitAxisVectors[3];
 extern void __cdecl d3_TransformPoint(char*, char*, float*);
 extern void __cdecl d3_NormalizeVector(float*);
@@ -10,7 +11,7 @@ extern void __cdecl d3_AnimateObjectTransform(int, float*, float*, int, int);
  * horizontal delta by two arccosines; arguments outside [-1,1] clamp to the
  * domain edge and the sign of the delta selects the branch. */
 /* ADDRESS: GOLDTL 0x0052d1f0 */
-void __cdecl d3_EmitOrientedNodeEffect(char* effectNode)
+void __cdecl d3_EmitOrientedNodeEffect(D3_OBJECT_VIEW_TL* effectNode)
 {
 	float base[4];
 	float pos[4];
@@ -20,7 +21,7 @@ void __cdecl d3_EmitOrientedNodeEffect(char* effectNode)
 	float dot;
 	float s[3];
 
-	d3_TransformPoint(effectNode, effectNode + 0x4c, base);
+	d3_TransformPoint((char *) effectNode, ((char *) effectNode) + 0x4c, base);
 	level[0] = 0.0f;
 	level[1] = 0.0f;
 	level[2] = -1.0f;
@@ -28,9 +29,9 @@ void __cdecl d3_EmitOrientedNodeEffect(char* effectNode)
 	angles[1] = 0.0f;
 	angles[2] = 0.0f;
 	dir[1] = 0.0f;
-	s[0] = (*(float*) (effectNode + 0x19c) + *(float*) (effectNode + 0x18c)) * *(float*) 0x6628a8 - *(float*) (effectNode + 0x1ac) * *(float*) 0x6628a0;
-	s[1] = (*(float*) (effectNode + 0x1a0) + *(float*) (effectNode + 0x190)) * *(float*) 0x6628a8 - *(float*) (effectNode + 0x1b0) * *(float*) 0x6628a0;
-	s[2] = (*(float*) (effectNode + 0x1a4) + *(float*) (effectNode + 0x194)) * *(float*) 0x6628a8 - *(float*) (effectNode + 0x1b4) * *(float*) 0x6628a0;
+	s[0] = (effectNode->f_19c + effectNode->f_18c) * *(float*) 0x6628a8 - effectNode->f_1ac * *(float*) 0x6628a0;
+	s[1] = (effectNode->f_1a0 + effectNode->f_190) * *(float*) 0x6628a8 - effectNode->f_1b0 * *(float*) 0x6628a0;
+	s[2] = (effectNode->f_1a4 + effectNode->f_194) * *(float*) 0x6628a8 - effectNode->f_1b4 * *(float*) 0x6628a0;
 	pos[0] = s[0] * 600.0f;
 	pos[1] = s[1] * 600.0f;
 	pos[2] = s[2] * 600.0f;

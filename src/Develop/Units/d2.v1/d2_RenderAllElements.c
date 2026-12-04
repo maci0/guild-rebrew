@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/m_alloc/shp_shape_header.h"
+#include "Develop/Units/d2.v1/d2_control_view_gold.h"
 extern char str_FONT[6];
 extern char str_fmt_i_pct[5];
 
@@ -135,235 +137,235 @@ void __cdecl d2_RenderAllElements(int clearAll)
 		if (i >= 0x2fe)
 			goto done_loop;
 		ent = (*(char***) 0x6ed964)[i];
-		dx = *(short*) (ent + 0x10);
-		dy = *(short*) (ent + 0x12);
-		if ((!*(int*) (ent + 0x40) || !*(int*) (*(char**) (ent + 0x40) + 0x198))
-		    && *(int*) (ent + 4) && !*(int*) (ent + 0x38)) {
-			left = *(short*) (ent + 0x1e);
-			right = *(short*) (ent + 0x20);
-			top = *(short*) (ent + 0x22);
-			bottom = *(short*) (ent + 0x24);
-			child = *(char**) (ent + 0x30);
+		dx = ((D2_CONTROL_VIEW_GOLD*) ent)->f_10;
+		dy = ((D2_CONTROL_VIEW_GOLD*) ent)->f_12;
+		if ((!((D2_CONTROL_VIEW_GOLD*) ent)->f_40.s32 || !*(int*) (((D2_CONTROL_VIEW_GOLD*) ent)->f_40.p + 0x198))
+		    && ((D2_CONTROL_VIEW_GOLD*) ent)->f_4 && !((D2_CONTROL_VIEW_GOLD*) ent)->f_38) {
+			left = ((D2_CONTROL_VIEW_GOLD*) ent)->f_1e;
+			right = ((D2_CONTROL_VIEW_GOLD*) ent)->f_20;
+			top = ((D2_CONTROL_VIEW_GOLD*) ent)->f_22;
+			bottom = ((D2_CONTROL_VIEW_GOLD*) ent)->f_24;
+			child = ((D2_CONTROL_VIEW_GOLD*) ent)->f_30.p;
 			while (child) {
 				bx = 0;
 				by = 0;
 				if ((*(unsigned char*) (child + 0x0c) & 4) && !ent[0x6e]) {
 					bank = d2_GetResourceData(*(int*) (child + 0x278));
 					entry = (char*) d2_GetResourceBankEntry((int) bank, 4);
-					by = *(unsigned short*) (entry + 0x0a);
+					by = ((SHP_SHAPE_HEADER*) entry)->f_a.u16;
 					entry = (char*) d2_GetResourceBankEntry((int) bank, 6);
-					bx = *(unsigned short*) (entry + 0x06);
+					bx = ((SHP_SHAPE_HEADER*) entry)->f_6.u16;
 				}
 				e2 = (char*) g_00f8f080 + *(int*) (child + 0x26c) * 0x2ec;
-				if (left <= *(short*) (e2 + 0x1e) + bx)
-					left = *(short*) (e2 + 0x1e) + bx;
-				if (right >= *(short*) (e2 + 0x20) - bx)
-					right = *(short*) (e2 + 0x20) - bx;
-				if (top <= *(short*) (e2 + 0x22) + by)
-					top = *(short*) (e2 + 0x22) + by;
-				if (bottom >= *(short*) (e2 + 0x24) - by)
-					bottom = *(short*) (e2 + 0x24) - by;
-				child = *(char**) (e2 + 0x30);
+				if (left <= ((D2_CONTROL_VIEW_GOLD*) e2)->f_1e + bx)
+					left = ((D2_CONTROL_VIEW_GOLD*) e2)->f_1e + bx;
+				if (right >= ((D2_CONTROL_VIEW_GOLD*) e2)->f_20 - bx)
+					right = ((D2_CONTROL_VIEW_GOLD*) e2)->f_20 - bx;
+				if (top <= ((D2_CONTROL_VIEW_GOLD*) e2)->f_22 + by)
+					top = ((D2_CONTROL_VIEW_GOLD*) e2)->f_22 + by;
+				if (bottom >= ((D2_CONTROL_VIEW_GOLD*) e2)->f_24 - by)
+					bottom = ((D2_CONTROL_VIEW_GOLD*) e2)->f_24 - by;
+				child = ((D2_CONTROL_VIEW_GOLD*) e2)->f_30.p;
 			}
-			if (*(int*) 0x6ed9bc && (*(int*) (ent + 0x30) != *(int*) 0x6ed9b8 || !*(int*) (*(char**) 0x6ed9bc + 0x30))) {
+			if (*(int*) 0x6ed9bc && (((D2_CONTROL_VIEW_GOLD*) ent)->f_30.s32 != *(int*) 0x6ed9b8 || !*(int*) (*(char**) 0x6ed9bc + 0x30))) {
 				d2_SetClipRect(0, 0, g_00fb9072, g_00fb9070);
 				d2_DrawElementTooltip(*(char**) 0x6ed9bc);
-				*(int*) 0x6ed9b8 = *(int*) (ent + 0x30);
+				*(int*) 0x6ed9b8 = ((D2_CONTROL_VIEW_GOLD*) ent)->f_30.s32;
 				*(int*) 0x6ed9bc = 0;
 			}
 			d2_SetClipRect(left, top, right, bottom);
 			surf = g_77250c;
-			switch (*(int*) (ent + 0x18)) {
+			switch (((D2_CONTROL_VIEW_GOLD*) ent)->f_18) {
 			case 1:
-				if (*(int*) (ent + 0x1d4) != -1) {
-					font = d2_GetResourceData(*(int*) (ent + 0x1d4));
-					d2_DrawShapeFrame(dx + *(int*) (ent + 0x1d8), dy + *(int*) (ent + 0x1dc),
+				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1d4 != -1) {
+					font = d2_GetResourceData(((D2_CONTROL_VIEW_GOLD*) ent)->f_1d4);
+					d2_DrawShapeFrame(dx + ((D2_CONTROL_VIEW_GOLD*) ent)->f_1d8, dy + ((D2_CONTROL_VIEW_GOLD*) ent)->f_1dc,
 					                  surf, font, *(unsigned char*) &d2_ResourceOffset);
 				}
-				if (*(int*) (ent + 0x1c0) & 2) {
-					if ((char*) g_00f8f080 + d2_CurrentElementId * 0x2ec == ent || !*(int*) (ent + 0x28)) {
-						if (!*(int*) (ent + 0x3c)) {
-							if (*(int*) (ent + 0x1c0) & 1)
-								*(int*) (ent + 0x2c) = 1;
+				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c0 & 2) {
+					if ((char*) g_00f8f080 + d2_CurrentElementId * 0x2ec == ent || !((D2_CONTROL_VIEW_GOLD*) ent)->f_28) {
+						if (!((D2_CONTROL_VIEW_GOLD*) ent)->f_3c) {
+							if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c0 & 1)
+								((D2_CONTROL_VIEW_GOLD*) ent)->f_2c = 1;
 						}
-						else if (*(int*) (ent + 0x1c0) & 1)
-							*(int*) (ent + 0x2c) = 0;
+						else if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c0 & 1)
+							((D2_CONTROL_VIEW_GOLD*) ent)->f_2c = 0;
 					}
-					else if (*(int*) (ent + 0x1c0) & 1)
-						*(int*) (ent + 0x2c) = 0;
+					else if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c0 & 1)
+						((D2_CONTROL_VIEW_GOLD*) ent)->f_2c = 0;
 				}
-				v = *(int*) (ent + 0x70);
+				v = ((D2_CONTROL_VIEW_GOLD*) ent)->f_70;
 				if (v != 0 && v != 1 && v != -1) {
-					d2_DrawOrMeasureSpriteFrame(dx, dy, (char*) surf, *(char**) (ent + 0x0c), 0, v, *(int*) (ent + 0x2c) ? 1 : 0);
+					d2_DrawOrMeasureSpriteFrame(dx, dy, (char*) surf, ((D2_CONTROL_VIEW_GOLD*) ent)->f_c.p, 0, v, ((D2_CONTROL_VIEW_GOLD*) ent)->f_2c ? 1 : 0);
 				}
 				else {
-					if (!*(int*) (ent + 0x58))
-						d2_DrawShapeFrame(dx, dy, surf, *(char**) (ent + 0x0c), 0);
-					if (*(int*) (ent + 0x2c))
-						d2_DrawShapeFrameHighlighted(dx, dy, surf, *(char**) (ent + 0x0c), 0);
-					else if (*(int*) (ent + 0x58))
-						d2_DrawShapeFrameDispatch(dx, dy, (void*) surf, *(void**) (ent + 0x0c), 0);
-					else if (*(int*) (ent + 0x50))
-						shp_ShowShapeFromBankMode2(dx, dy, surf, *(void**) (ent + 0x0c), 0);
+					if (!((D2_CONTROL_VIEW_GOLD*) ent)->f_58)
+						d2_DrawShapeFrame(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->f_c.p, 0);
+					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_2c)
+						d2_DrawShapeFrameHighlighted(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->f_c.p, 0);
+					else if (((D2_CONTROL_VIEW_GOLD*) ent)->f_58)
+						d2_DrawShapeFrameDispatch(dx, dy, (void*) surf, ((D2_CONTROL_VIEW_GOLD*) ent)->f_c.vp, 0);
+					else if (((D2_CONTROL_VIEW_GOLD*) ent)->f_50)
+						shp_ShowShapeFromBankMode2(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->f_c.vp, 0);
 				}
 				break;
 			case 4:
-				d2_DrawAnimSlotFrame(*(int*) (ent + 0x78), surf);
+				d2_DrawAnimSlotFrame(((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32, surf);
 				break;
 			case 5:
 			case 8:
-				if (*(int*) (ent + 0x1d4) != -1) {
-					font = d2_GetResourceData(*(int*) (ent + 0x1d4));
-					d2_DrawShapeFrame(dx + *(int*) (ent + 0x1d8), dy + *(int*) (ent + 0x1dc),
+				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1d4 != -1) {
+					font = d2_GetResourceData(((D2_CONTROL_VIEW_GOLD*) ent)->f_1d4);
+					d2_DrawShapeFrame(dx + ((D2_CONTROL_VIEW_GOLD*) ent)->f_1d8, dy + ((D2_CONTROL_VIEW_GOLD*) ent)->f_1dc,
 					                  surf, font, *(unsigned char*) &d2_ResourceOffset);
 				}
-				if ((char*) g_00f8f080 + d2_CurrentElementId * 0x2ec != ent && *(int*) (ent + 0x28)) {
-					if (*(int*) (ent + 0x1c0) & 1)
-						*(int*) (ent + 0x2c) = 0;
+				if ((char*) g_00f8f080 + d2_CurrentElementId * 0x2ec != ent && ((D2_CONTROL_VIEW_GOLD*) ent)->f_28) {
+					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c0 & 1)
+						((D2_CONTROL_VIEW_GOLD*) ent)->f_2c = 0;
 				}
-				else if (*(int*) (ent + 0x1c0) & 1)
-					*(int*) (ent + 0x2c) = 1;
-				v = *(int*) (ent + 0x70);
+				else if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c0 & 1)
+					((D2_CONTROL_VIEW_GOLD*) ent)->f_2c = 1;
+				v = ((D2_CONTROL_VIEW_GOLD*) ent)->f_70;
 				if (v != 0 && v != 1 && v != -1) {
-					d2_DrawOrMeasureSpriteFrame(dx, dy, (char*) surf, *(char**) (ent + 0x0c), *(int*) (ent + 0x78), v, *(int*) (ent + 0x2c) ? 1 : 0);
+					d2_DrawOrMeasureSpriteFrame(dx, dy, (char*) surf, ((D2_CONTROL_VIEW_GOLD*) ent)->f_c.p, ((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32, v, ((D2_CONTROL_VIEW_GOLD*) ent)->f_2c ? 1 : 0);
 				}
-				else if (*(int*) (ent + 0x2c))
-					d2_DrawShapeFrameHighlighted(dx, dy, surf, *(char**) (ent + 0x0c), *(int*) (ent + 0x78));
-				else if (*(int*) (ent + 0x58))
-					d2_DrawShapeFrameDispatch(dx, dy, (void*) surf, *(void**) (ent + 0x0c), *(int*) (ent + 0x78));
-				else if (*(int*) (ent + 0x50)) {
-					if (*(float*) (ent + 0x1e4) == 0.0f)
-						shp_ShowShapeFromBankMode2(dx, dy, surf, *(void**) (ent + 0x0c), *(int*) (ent + 0x78));
+				else if (((D2_CONTROL_VIEW_GOLD*) ent)->f_2c)
+					d2_DrawShapeFrameHighlighted(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->f_c.p, ((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32);
+				else if (((D2_CONTROL_VIEW_GOLD*) ent)->f_58)
+					d2_DrawShapeFrameDispatch(dx, dy, (void*) surf, ((D2_CONTROL_VIEW_GOLD*) ent)->f_c.vp, ((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32);
+				else if (((D2_CONTROL_VIEW_GOLD*) ent)->f_50) {
+					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4 == 0.0f)
+						shp_ShowShapeFromBankMode2(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->f_c.vp, ((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32);
 					else
-						d2_DrawShapeFrame(dx, dy, surf, *(char**) (ent + 0x0c), *(int*) (ent + 0x78));
+						d2_DrawShapeFrame(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->f_c.p, ((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32);
 				}
 				else
-					d2_DrawShapeFrame(dx, dy, surf, *(char**) (ent + 0x0c), *(int*) (ent + 0x78));
-				if (*(float*) (ent + 0x1e4) != 0.0f) {
-					y2 = (int) ((1.0f - *(float*) (ent + 0x1e4)) * (float) *(short*) (ent + 0x16)) + dy;
+					d2_DrawShapeFrame(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->f_c.p, ((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32);
+				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4 != 0.0f) {
+					y2 = (int) ((1.0f - ((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4) * (float) ((D2_CONTROL_VIEW_GOLD*) ent)->f_16) + dy;
 					if (bottom < y2)
 						y2 = bottom;
 					d2_SetClipRect(left, top, right, y2);
-					shp_ShowShapeFromBankMode2(dx, dy, surf, *(void**) (ent + 0x0c), *(int*) (ent + 0x78));
+					shp_ShowShapeFromBankMode2(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->f_c.vp, ((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32);
 					d2_SetClipRect(left, top, right, bottom);
-					if (d2_CurrentElementId != *(int*) ent) {
-						f = *(float*) (ent + 0x1e4);
+					if (d2_CurrentElementId != ((D2_CONTROL_VIEW_GOLD*) ent)->f_0) {
+						f = ((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4;
 						if (f > 0.99f)
 							f = 0.99f;
 						sprintf(buf, "%d%%", (int) (f * 100.0));
 						d2_SetCurrentFont(d2_DefaultFontId + 1);
-						d2_RenderWrappedText(dx, dy + *(short*) (ent + 0x16) - 0xf,
-						                     *(unsigned short*) (*(char**) (ent + 0x0c) + 6),
-						                     *(short*) (ent + 0x16), surf, buf, 0x28);
+						d2_RenderWrappedText(dx, dy + ((D2_CONTROL_VIEW_GOLD*) ent)->f_16 - 0xf,
+						                     *(unsigned short*) (((D2_CONTROL_VIEW_GOLD*) ent)->f_c.p + 6),
+						                     ((D2_CONTROL_VIEW_GOLD*) ent)->f_16, surf, buf, 0x28);
 					}
 				}
 				if (ent[0x7c]) {
-					if (*(short*) (ent + 0x74))
-						d2_SetCurrentFont(*(short*) (ent + 0x74));
-					if (*(int*) (ent + 0x30))
+					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_74)
+						d2_SetCurrentFont(((D2_CONTROL_VIEW_GOLD*) ent)->f_74);
+					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_30.s32)
 						d2_SetClipRect(left, top, right, bottom);
 					else
 						d2_SetClipRect(0, 0, g_00fb9072, g_00fb9070);
 					flags = 0;
-					if (*(int*) (ent + 0x2c))
+					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_2c)
 						flags = 2;
-					else if (*(int*) (ent + 0x50))
+					else if (((D2_CONTROL_VIEW_GOLD*) ent)->f_50)
 						flags = 1;
-					if (*(int*) (ent + 0x5c))
+					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_5c)
 						flags |= 8;
-					if (*(int*) (ent + 0x60))
+					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_60)
 						flags |= 0x10;
-					d2_QueryElementResourceSize(*(int*) ent, &w2, &h2);
-					if (*(int*) (ent + 0x1cc) != -1)
-						t = dx + *(int*) (ent + 0x1cc);
+					d2_QueryElementResourceSize(((D2_CONTROL_VIEW_GOLD*) ent)->f_0, &w2, &h2);
+					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1cc != -1)
+						t = dx + ((D2_CONTROL_VIEW_GOLD*) ent)->f_1cc;
 					else
 						t = w2 + dx + 6;
-					if (*(int*) (ent + 0x1d0) != -1)
-						v = dy + *(int*) (ent + 0x1d0);
+					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1d0 != -1)
+						v = dy + ((D2_CONTROL_VIEW_GOLD*) ent)->f_1d0;
 					else
 						v = dy - 1;
-					d2_RenderWrappedText(t, v, *(short*) (ent + 0x14), *(short*) (ent + 0x16),
+					d2_RenderWrappedText(t, v, ((D2_CONTROL_VIEW_GOLD*) ent)->f_14, ((D2_CONTROL_VIEW_GOLD*) ent)->f_16,
 					                     surf, ent + 0x7c, flags);
 				}
 				if (ent[0xbc]) {
 					if ((char*) g_00f8f080 + d2_CurrentElementId * 0x2ec == ent && !tp_d2_SelectedControl
-					    && !(*(int*) (ent + 0x1c0) & 0x40) && !*(int*) (ent + 0x3c)) {
+					    && !(((D2_CONTROL_VIEW_GOLD*) ent)->f_1c0 & 0x40) && !((D2_CONTROL_VIEW_GOLD*) ent)->f_3c) {
 						*(int*) 0x6ed9bc = (int) ent;
-						*(int*) 0x6ed9b8 = *(int*) (ent + 0x30);
+						*(int*) 0x6ed9b8 = ((D2_CONTROL_VIEW_GOLD*) ent)->f_30.s32;
 					}
 				}
 				break;
 			case 9:
-				d2_DrawTextButton(*(int*) ent, surf);
+				d2_DrawTextButton(((D2_CONTROL_VIEW_GOLD*) ent)->f_0, surf);
 				break;
 			case 0x11:
-				if (*(short*) (ent + 0x1c) > 0) {
-					((void (__cdecl *)(int, int, int, int)) 0x541cb0)(dx, dy, surf, *(int*) (ent + 0x0c));
+				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c > 0) {
+					((void (__cdecl *)(int, int, int, int)) 0x541cb0)(dx, dy, surf, ((D2_CONTROL_VIEW_GOLD*) ent)->f_c.s32);
 				}
 				break;
 			case 0x40:
-				if (*(short*) (ent + 0x1c) <= 0)
+				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c <= 0)
 					break;
-				if (*(int*) (ent + 0x30)) {
-					child = *(char**) (ent + 0x30);
-					fcn_00479cc0(*(short*) (ent + 0x1e), *(short*) (ent + 0x22), *(short*) (child + 8), *(short*) (child + 0x0a), (char*) surf);
+				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_30.s32) {
+					child = ((D2_CONTROL_VIEW_GOLD*) ent)->f_30.p;
+					fcn_00479cc0(((D2_CONTROL_VIEW_GOLD*) ent)->f_1e, ((D2_CONTROL_VIEW_GOLD*) ent)->f_22, *(short*) (child + 8), *(short*) (child + 0x0a), (char*) surf);
 				}
-				d2_DrawWindow(*(int*) (ent + 0x78), surf);
-				d2_AddDirtyRect(dx, dy, *(short*) (ent + 0x14), *(short*) (ent + 0x16));
+				d2_DrawWindow(((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32, surf);
+				d2_AddDirtyRect(dx, dy, ((D2_CONTROL_VIEW_GOLD*) ent)->f_14, ((D2_CONTROL_VIEW_GOLD*) ent)->f_16);
 				fcn_00479cc0(0, 0, g_00fb9072, g_00fb9070, (char*) surf);
 				break;
 			case 0x41:
-				d2_DrawField(*(int*) (ent + 0x78), surf);
+				d2_DrawField(((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32, surf);
 				break;
 			case 0x43:
-				if (*(short*) (ent + 0x1c) <= 0 || *(int*) (ent + 0x68))
+				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c <= 0 || ((D2_CONTROL_VIEW_GOLD*) ent)->f_68)
 					break;
-				if (*(int*) (ent + 0x1c0) & 2) {
-					if ((char*) g_00f8f080 + d2_CurrentElementId * 0x2ec == ent || *(int*) (ent + 0x28)) {
-						if (*(int*) (ent + 0x1c0) & 1)
-							*(int*) (ent + 0x2c) = 1;
+				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c0 & 2) {
+					if ((char*) g_00f8f080 + d2_CurrentElementId * 0x2ec == ent || ((D2_CONTROL_VIEW_GOLD*) ent)->f_28) {
+						if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c0 & 1)
+							((D2_CONTROL_VIEW_GOLD*) ent)->f_2c = 1;
 					}
-					else if (*(int*) (ent + 0x1c0) & 1)
-						*(int*) (ent + 0x2c) = 0;
+					else if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c0 & 1)
+						((D2_CONTROL_VIEW_GOLD*) ent)->f_2c = 0;
 				}
-				if (*(short*) (ent + 0x1c) == 2)
-					*(short*) (ent + 0x1c) = 1;
-				d2_SetCurrentFont(*(short*) (ent + 0x74));
+				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c == 2)
+					((D2_CONTROL_VIEW_GOLD*) ent)->f_1c = 1;
+				d2_SetCurrentFont(((D2_CONTROL_VIEW_GOLD*) ent)->f_74);
 				flags = 0;
-				if (*(int*) (ent + 0x2c))
+				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_2c)
 					flags = 2;
-				else if (*(int*) (ent + 0x50))
+				else if (((D2_CONTROL_VIEW_GOLD*) ent)->f_50)
 					flags = 1;
-				if (*(int*) (ent + 0x5c))
+				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_5c)
 					flags |= 8;
-				if (*(int*) (ent + 0x60))
+				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_60)
 					flags |= 0x10;
-				if (*(int*) (ent + 0x44))
+				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_44)
 					flags |= 4;
-				if (*(int*) (ent + 0x1c0) & 0x80)
-					d2_SetTextColor(*(unsigned char*) (ent + 0x1e0), *(unsigned char*) (ent + 0x1e1), *(unsigned char*) (ent + 0x1e2));
-				d2_RenderWrappedText(dx, dy, *(short*) (ent + 0x14), *(short*) (ent + 0x16),
-				                     surf, *(char**) (ent + 0x78), flags);
-				d2_AddDirtyRect(dx, dy, *(short*) (ent + 0x14), *(short*) (ent + 0x16));
+				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_1c0 & 0x80)
+					d2_SetTextColor(((D2_CONTROL_VIEW_GOLD*) ent)->f_1e0, ((D2_CONTROL_VIEW_GOLD*) ent)->f_1e1, ((D2_CONTROL_VIEW_GOLD*) ent)->f_1e2);
+				d2_RenderWrappedText(dx, dy, ((D2_CONTROL_VIEW_GOLD*) ent)->f_14, ((D2_CONTROL_VIEW_GOLD*) ent)->f_16,
+				                     surf, ((D2_CONTROL_VIEW_GOLD*) ent)->f_78.p, flags);
+				d2_AddDirtyRect(dx, dy, ((D2_CONTROL_VIEW_GOLD*) ent)->f_14, ((D2_CONTROL_VIEW_GOLD*) ent)->f_16);
 				d2_SetCurrentFont(d2_DefaultFontId);
 				break;
 			case 0x44:
-				d2_StepFadeOverlay(*(void**) (ent + 0x0c));
+				d2_StepFadeOverlay(((D2_CONTROL_VIEW_GOLD*) ent)->f_c.vp);
 				break;
 			case 0x45:
-				if (*(int*) (ent + 0x30)) {
-					child = *(char**) (ent + 0x30);
-					fcn_00479cc0(*(short*) (ent + 0x1e), *(short*) (ent + 0x22), *(short*) (child + 8), *(short*) (child + 0x0a), (char*) surf);
+				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_30.s32) {
+					child = ((D2_CONTROL_VIEW_GOLD*) ent)->f_30.p;
+					fcn_00479cc0(((D2_CONTROL_VIEW_GOLD*) ent)->f_1e, ((D2_CONTROL_VIEW_GOLD*) ent)->f_22, *(short*) (child + 8), *(short*) (child + 0x0a), (char*) surf);
 				}
-				d2_DrawValueGauge(*(int*) ent, surf);
-				d2_AddDirtyRect(dx, dy, *(short*) (ent + 0x14), *(short*) (ent + 0x16));
+				d2_DrawValueGauge(((D2_CONTROL_VIEW_GOLD*) ent)->f_0, surf);
+				d2_AddDirtyRect(dx, dy, ((D2_CONTROL_VIEW_GOLD*) ent)->f_14, ((D2_CONTROL_VIEW_GOLD*) ent)->f_16);
 				fcn_00479cc0(0, 0, g_00fb9072, g_00fb9070, (char*) surf);
 				break;
 			case 0x47:
-				*(short*) (ent + 0x22) = top;
-				*(short*) (ent + 0x24) = bottom;
-				d2_DrawBitmapElement(*(int*) ent, surf);
-				d2_AddDirtyRect(dx, dy, *(short*) (ent + 0x14), *(short*) (ent + 0x16));
+				((D2_CONTROL_VIEW_GOLD*) ent)->f_22 = top;
+				((D2_CONTROL_VIEW_GOLD*) ent)->f_24 = bottom;
+				d2_DrawBitmapElement(((D2_CONTROL_VIEW_GOLD*) ent)->f_0, surf);
+				d2_AddDirtyRect(dx, dy, ((D2_CONTROL_VIEW_GOLD*) ent)->f_14, ((D2_CONTROL_VIEW_GOLD*) ent)->f_16);
 				break;
 			}
 		}

@@ -1,5 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Blk24 {
 	unsigned char kind;
 	char pad1[3];
@@ -23,8 +25,8 @@ typedef struct F8 {
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 unsigned short __cdecl gm_RandomMod(int n);
-int __cdecl gm_QueryEntities(int, int, int, int, int);
-int __cdecl he_StartHandlungSearch(int, int, int, int, int);
+OBJECT_INSTANCE* __cdecl gm_QueryEntities(int, int, int, int, int);
+HE_ACTION_RECORD* __cdecl he_StartHandlungSearch(int, int, int, int, int);
 int __cdecl ai_SelectRankedCandidates(char* e, int a, int* p, int b, float r, unsigned short* out);
 int __cdecl ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
 
@@ -58,12 +60,12 @@ int __cdecl ai_PlanHauchDesVerfalls(char* e, BUILDING_RECORD* q, Blk24* b1, Blk2
 	b2->d = 4;
 	v = p->current_building.s32;
 	if (v != 0) {
-		b2->b = *(int*) (v + 1);
+		b2->b = ((BUILDING_RECORD*) v)->entity_id.s32;
 		return 1;
 	}
 	v = p->home_building.s32;
 	if (v != 0) {
-		b2->b = *(int*) (v + 1);
+		b2->b = ((BUILDING_RECORD*) v)->entity_id.s32;
 		return 1;
 	}
 	{

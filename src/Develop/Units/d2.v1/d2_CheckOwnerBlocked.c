@@ -1,7 +1,8 @@
 
 
 
-void* __cdecl gm_FindBuildingOwner(void*);
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+ENTITY_SLOT* __cdecl gm_FindBuildingOwner(void*);
 void  __cdecl io_FormatTextBuffer(void*, int, ...);
 int   __cdecl d2_ShowModalMessageBox(void*, int);
 
@@ -9,11 +10,11 @@ int   __cdecl d2_ShowModalMessageBox(void*, int);
 int __cdecl d2_CheckOwnerBlocked(void* entity)
 {
 	char buf[0x100];
-	void* p;
+	ENTITY_SLOT* p;
 
 	p = gm_FindBuildingOwner(entity);
-	if (p != 0 && (*(unsigned char*) ((char*) p + 0x1b4) & 1)) {
-		io_FormatTextBuffer(buf, 0x78, *(unsigned short*) p);
+	if (p != 0 && (p->f_1b4.u8 & 1)) {
+		io_FormatTextBuffer(buf, 0x78, p->entity_index.u16);
 		d2_ShowModalMessageBox(buf, 0x100);
 		return 1;
 	}

@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_particle_system.h"
 void __cdecl d3_UpdateDirectedEmitter();
 void __cdecl d3_UpdateDriftEmitter();
 #include "Develop/Units/d3/d3_object.h"
@@ -5,7 +6,7 @@ void __cdecl d3_UpdateDriftEmitter();
 
 #pragma optimize("y", off)
 
-int __cdecl d3_CreateParticleSystem(int, int, int, int, int, int);
+D3_PARTICLE_SYSTEM* __cdecl d3_CreateParticleSystem(int, int, int, int, int, int);
 void __cdecl d3_SetEffectPosition(void*, int);
 void __cdecl d3_SetEffectDirection(void*, void*, int);
 
@@ -13,7 +14,7 @@ void __cdecl d3_SetEffectDirection(void*, void*, int);
 /* ADDRESS: GOLDDE 0x00449d10 */
 int __cdecl d3_CreateParticleEmitter(int a0, int a1, int a2, int a3, int* a4, int a5, int* a6)
 {
-	int* s;
+	D3_PARTICLE_SYSTEM* s;
 
 
 	int v;
@@ -21,11 +22,11 @@ int __cdecl d3_CreateParticleEmitter(int a0, int a1, int a2, int a3, int* a4, in
 	s = 0;
 	v = *a6;
 	if (v == 0) {
-		s = (int*) d3_CreateParticleSystem(a2, a3, (int) a4, a5, a0, (int) d3_UpdateDirectedEmitter);
+		s = d3_CreateParticleSystem(a2, a3, (int) a4, a5, a0, (int) d3_UpdateDirectedEmitter);
 	} else if (v == 1) {
-		s = (int*) d3_CreateParticleSystem(a2, a3, (int) a4, a5, a0, (int) d3_UpdateDriftEmitter);
+		s = d3_CreateParticleSystem(a2, a3, (int) a4, a5, a0, (int) d3_UpdateDriftEmitter);
 	} else if (v == 2) {
-		s = (int*) d3_CreateParticleSystem(a2, a3, (int) a4, a5, a0, (int) d3_StepParticleEmitter);
+		s = d3_CreateParticleSystem(a2, a3, (int) a4, a5, a0, (int) d3_StepParticleEmitter);
 	}
 	if (s != 0) {
 		d3_SetEffectPosition(s, a1);
@@ -49,9 +50,9 @@ copy_tail:
 			rep movsb
 		}
 		d3_SetEffectDirection(s, (char*) s + 0x74, 0);
-		if (*(unsigned char*) ((char*) s + 0xd5) & 1) {
-			s[8] = 0;
-			*(unsigned char*) ((char*) s + 0xd5) |= 2;
+		if (s->f_d5 & 1) {
+			s->f_20 = 0;
+			s->f_d5 |= 2;
 		}
 	}
 	return (int) s;

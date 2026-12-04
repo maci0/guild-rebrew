@@ -1,6 +1,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(push, 1)
 
 
@@ -46,20 +47,20 @@ void __cdecl he_StartDuellChallenge(char* t)
 	int i;
 
 	*(pos14_7f4c00*) (t + 0x52) = (*&gm_GameTime);
-	*(int*) (t + 0x70) = 2;
+	((HE_ACTION_RECORD*) t)->f_70 = 2;
 	if ((t[0x78] & 2) == 0)
 		return;
-	firstEntity = gm_LookupEntityRecordById(*(int*) (t + 0xac));
-	secondEntity = gm_LookupEntityRecordById(*(int*) (t + 0xb0));
+	firstEntity = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) t)->f_ac.s32);
+	secondEntity = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) t)->f_b0);
 	if (firstEntity == 0 || (firstEntity->f_1c8.s32 & 0x100) || secondEntity == 0 || (secondEntity->f_1c8.s32 & 0x200)) {
 		*(pos14_7f4c00*) (t + 0x52) = (*&gm_GameTime);
 		gm_AddTime((pos14_7f4c00*) (t + 0x52), 0, 2, 0);
-		*(int*) (t + 0x84) = cm_SendSetHE(-1, t);
+		((HE_ACTION_RECORD*) t)->f_84 = cm_SendSetHE(-1, t);
 		return;
 	}
-	if (*(int*) (t + 0xb4) != 0) {
+	if (((HE_ACTION_RECORD*) t)->f_b4.s32 != 0) {
 		gm_AddTime((pos14_7f4c00*) (t + 0x52), 0x18, 0, 0);
-		*(int*) (t + 0x58) = 0;
+		((HE_ACTION_RECORD*) t)->f_58 = 0;
 		if (secondEntity->entity_state.c == 6 || secondEntity->entity_state.c == 7) {
 			io_FormatTextBuffer(buf, 0x1e18, firstEntity->entity_index.u16);
 			he_PostEntityMessage(secondEntity->entity_id.s32, -1, buf, 0, 0x5fb, g_6a5af4);
@@ -67,7 +68,7 @@ void __cdecl he_StartDuellChallenge(char* t)
 		impactValue = -4;
 	} else {
 		gm_AddTime((pos14_7f4c00*) (t + 0x52), 0x60, 0, 0);
-		*(int*) (t + 0x58) = 0;
+		((HE_ACTION_RECORD*) t)->f_58 = 0;
 		impactValue = -2;
 		if (secondEntity->entity_state.c == 6 || secondEntity->entity_state.c == 7) {
 			io_FormatTextBuffer(buf, 0x1d5b, firstEntity->entity_index.u16, firstEntity->entity_index.u16);

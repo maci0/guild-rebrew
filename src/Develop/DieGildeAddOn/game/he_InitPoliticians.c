@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/he_action_record.h"
 int __cdecl cm_SendSetHE(int, char*);
 
 #include "Develop/client_types.h"
@@ -19,7 +20,7 @@ void __cdecl he_InitPoliticians(char* o)
 {
 	int i;
 
-	*(int*) (o + 0x70) = 0;
+	((HE_ACTION_RECORD*) o)->f_70 = 0;
 	if ((o[0x78] & 4) == 0) {
 		for (i = 0; i < 10; i++) {
 			((struct POLITICIANS_SLOT*) (o + 0xac))[i].a = -1;
@@ -30,8 +31,8 @@ void __cdecl he_InitPoliticians(char* o)
 			((struct POLITICIANS_SLOT*) (o + 0xac))[i].c[3] = 0;
 		}
 		*(pos14_7f4c00*) (o + 0x52) = gm_GameTime;
-		*(short*) (o + 0x56) = 0xb;
-		*(int*) (o + 0x58) = 0;
-		*(int*) (o + 0x84) = cm_SendSetHE(0, o);
+		((HE_ACTION_RECORD*) o)->f_56.s16 = 0xb;
+		((HE_ACTION_RECORD*) o)->f_58 = 0;
+		((HE_ACTION_RECORD*) o)->f_84 = cm_SendSetHE(0, o);
 	}
 }

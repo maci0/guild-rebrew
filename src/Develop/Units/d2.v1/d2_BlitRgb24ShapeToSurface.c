@@ -1,10 +1,11 @@
+#include "Develop/Units/d2.v1/d2_surface_record.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 #include <string.h>
 /* ADDRESS: GOLDTL 0x0047a990 */
 /* ADDRESS: GOLDDE 0x00469980 */
-unsigned int __cdecl d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char* surface)
+unsigned int __cdecl d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, D2_SURFACE_RECORD* surface)
 {
 	u32* v1;
 	u16 v10;
@@ -34,7 +35,7 @@ unsigned int __cdecl d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char*
 		if (*(u16*) (shape + 10) > 0) {
 			do {
 				v21 = 0;
-				v11 = (u16*) (*(int*) (surface + 0x1c) + ((v8 + y) * *(int*) (surface + 0x10) + x) * 2);
+				v11 = (u16*) (surface->f_1c.s32 + ((v8 + y) * surface->f_10 + x) * 2);
 				if (*v13 > 0) {
 					do {
 						for (loopIndex = 0; loopIndex < (int) (*v15 / 3); loopIndex++) {
@@ -77,7 +78,7 @@ unsigned int __cdecl d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char*
 	}
 	v20 = *(u16*) (shape + 10);
 	v8 = *(u16*) (shape + 6);
-	v18 = (u16*) (*(int*) (surface + 0x1c) + (*(int*) (surface + 0x10) * y + x) * 2);
+	v18 = (u16*) (surface->f_1c.s32 + (surface->f_10 * y + x) * 2);
 	v9 = (u8*) (shape + 0x32);
 	if (v20 > 0) {
 		do {
@@ -103,7 +104,7 @@ unsigned int __cdecl d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char*
 					v12 -= 1;
 				} while (v12);
 			}
-			v18 = v18 + *(int*) (surface + 0x10) - v8;
+			v18 = v18 + surface->f_10 - v8;
 			v20 -= 1;
 		} while (v20);
 		return 1;
