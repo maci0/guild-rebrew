@@ -1,153 +1,158 @@
+#include "Develop/DieGildeAddOn/game/entity_record.h"
+typedef struct Loc {
+	unsigned char kind;      /* 0x000 */
+	char pad1[0x0c];
+	unsigned char xd;        /* 0x00d */
+	char pad_e[0x158];       /* 0x00e..0x165 */
+	unsigned char x166;      /* 0x166 */
+	char pad167[0xbc];       /* 0x167..0x222 */
+	unsigned char list[6];   /* 0x223 */
+	char pad229[0x24];       /* 0x229..0x24c */
+} Loc;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/DieGildeAddOn/game/spiel.h"
 
 extern char* g_entity_type_table;
-
 extern int gm_AllEntitiesControllable;
-int gm_MapBuildingCatToGuildSlot(int);
+int gm_GetBuildingTypeCategory(int id);
+int gm_MapBuildingCatToGuildSlot(int kind);
 
 /* ADDRESS: GOLD 0x005020e0 */
-int gm_IsBuildingTypeAllowed(unsigned int arg0, int arg1)
+unsigned int gm_IsBuildingTypeAllowed(int buildingType, int playerIndex)
 {
-	int list[8];
-	int cat;
-	unsigned char* type;
-	int stat;
-	unsigned char* rec;
-	int i;
+	Loc* rec;
+	unsigned char* rb;
+	int arr[8];
+	int type;
+	int slot;
+	int loc;
 	int n;
-	unsigned char* p;
-	unsigned char c;
+	int j;
+	int i;
+	int lvl;
 
-	cat = gm_GetBuildingTypeCategory(arg0);
-	type = (unsigned char*) (g_entity_type_table + arg0 + arg0 * 588);
-	stat = gm_CheckStatLevel(arg1, gm_MapBuildingCatToGuildSlot(*type));
-	if (arg1 == 0xffff) {
+	type = gm_GetBuildingTypeCategory(buildingType);
+	rec = &((Loc*) g_entity_type_table)[buildingType];
+	slot = gm_MapBuildingCatToGuildSlot(rec->kind);
+	loc = gm_CheckStatLevel(playerIndex, slot);
+	if (playerIndex == 0xffff) {
 		return 0;
 	}
-	rec = (unsigned char*) gm_EntitySlotTable + arg1 * 0x21c;
-	if (gm_AllEntitiesControllable != 0 && (rec[2] == 6 || rec[2] == 7)) {
+	rb = (unsigned char*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[playerIndex]);
+	if (gm_AllEntitiesControllable != 0 && (rb[2] == 6 || rb[2] == 7)) {
 		return 1;
 	}
-	if (cat == 1) {
+	if (type == 1) {
 		for (i = 0; i < 6; i++) {
-			if (type[0x223 + i] == 0) {
+			if (rec->list[i] == 0) {
 				break;
 			}
-			if (stat == type[0x223 + i]) {
+			if (loc == rec->list[i]) {
 				return 1;
 			}
 		}
-		n = gm_FindBuildingPrototypesByCategory(*type, list);
-		for (i = 0; i < n; i++) {
-			p = (unsigned char*) (g_entity_type_table + list[i] + list[i] * 588);
-			{
-				int j;
-
-				for (j = 0; j < 6; j++) {
-					if (p[0x223 + j] == 0) {
-						break;
-					}
-					if (stat == p[0x223 + j]) {
-						return 2;
-					}
+		n = gm_FindBuildingPrototypesByCategory(rec->kind, arr);
+		for (j = 0; j < n; j++) {
+			rec = &((Loc*) g_entity_type_table)[arr[j]];
+			for (i = 0; i < 6; i++) {
+				if (rec->list[i] == 0) {
+					break;
+				}
+				if (loc == rec->list[i]) {
+					return 2;
 				}
 			}
 		}
 		return 0;
 	}
-	if (cat == 2) {
+	if (type == 2) {
 		return 0;
-	} else if (cat == 3) {
-		if (!((rec[0x166] == 0xf && (*type == 1 || *type == rec[0x166] || *type == 6))
-		    || (rec[0x166] == 0xa && *type == 3))) {
-			return 0;
+	}
+	if (type == 3) {
+		if (rb[0x166] == 0x0f) {
+			if (rec->kind == 1 || rec->kind == 0x0f || rec->kind == 6) {
+				return 1;
+			}
 		}
-		return 1;
-	} else if (cat == 7) {
-		if (*type == 0x13) {
+		if (rb[0x166] == 0x0a && rec->kind == 3) {
+			return 1;
+		}
+		return 0;
+	}
+	if (type == 7) {
+		if (rec->kind == 0x13) {
 			for (i = 0; i < 6; i++) {
-				if (type[0x223 + i] == 0) {
+				if (rec->list[i] == 0) {
 					break;
 				}
-				if (stat == type[0x223 + i]) {
+				if (loc == rec->list[i]) {
 					return 1;
 				}
 			}
-			n = gm_FindBuildingPrototypesByCategory(0x13, list);
-			for (i = 0; i < n; i++) {
-				p = (unsigned char*) (g_entity_type_table + list[i] + list[i] * 588);
-				{
-					int j;
-
-					for (j = 0; j < 6; j++) {
-						if (p[0x223 + j] == 0) {
-							break;
-						}
-						if (stat == p[0x223 + j]) {
-							return 2;
-						}
+			n = gm_FindBuildingPrototypesByCategory(0x13, arr);
+			for (j = 0; j < n; j++) {
+				rec = &((Loc*) g_entity_type_table)[arr[j]];
+				for (i = 0; i < 6; i++) {
+					if (rec->list[i] == 0) {
+						break;
+					}
+					if (loc == rec->list[i]) {
+						return 2;
 					}
 				}
 			}
 		}
 		return 0;
 	}
-	if (cat == 4) {
+	if (type == 4) {
 		for (i = 0; i < 6; i++) {
-			if (type[0x223 + i] == 0) {
+			if (rec->list[i] == 0) {
 				break;
 			}
-			if (stat == type[0x223 + i]) {
+			if (loc == rec->list[i]) {
 				return 1;
 			}
 		}
 		return 0;
 	}
-	if (cat == 6) {
-		int thresh = 0;
-
-		switch (arg0) {
+	if (type == 6) {
+		lvl = 0;
+		switch (buildingType) {
 		case 4:
-			thresh = 1;
+			lvl = 1;
 			break;
 		case 5:
-			thresh = 3;
+			lvl = 3;
 			break;
 		case 6:
-		case 0x4b:
-		case 0x4c:
-		case 0x4d:
-			thresh = 4;
+		case 75:
+		case 76:
+		case 77:
+			lvl = 4;
 			break;
 		case 7:
-			thresh = 5;
+			lvl = 5;
 			break;
 		}
-		return (rec[0xd] < thresh) + 1;
+		return (rb[0x0d] < lvl) + 1;
 	}
-	if (cat == 8) {
+	if (type == 8) {
 		for (i = 0; i < 6; i++) {
-			if (type[0x223 + i] == 0) {
+			if (rec->list[i] == 0) {
 				break;
 			}
-			if (stat == type[0x223 + i]) {
+			if (loc == rec->list[i]) {
 				return 1;
 			}
 		}
-		n = gm_FindBuildingPrototypesByCategory(*type, list);
-		for (i = 0; i < n; i++) {
-			p = (unsigned char*) (g_entity_type_table + list[i] + list[i] * 588);
-			{
-				int j;
-
-				for (j = 0; j < 6; j++) {
-					if (p[0x223 + j] == 0) {
-						break;
-					}
-					if (stat == p[0x223 + j]) {
-						return 2;
-					}
+		n = gm_FindBuildingPrototypesByCategory(rec->kind, arr);
+		for (j = 0; j < n; j++) {
+			rec = &((Loc*) g_entity_type_table)[arr[j]];
+			for (i = 0; i < 6; i++) {
+				if (rec->list[i] == 0) {
+					break;
+				}
+				if (loc == rec->list[i]) {
+					return 2;
 				}
 			}
 		}

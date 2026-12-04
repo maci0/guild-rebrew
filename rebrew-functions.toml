@@ -817450,32 +817450,45 @@ name = "d2_RunBeatupDialog"
 symbol = "_d2_RunBeatupDialog"
 kind = "FUNCTION"
 ["GOLD.0x005020e0"]
-size = 1040
+size = 1034
 file = "src/Develop/DieGildeAddOn/game/gm_IsBuildingTypeAllowed.c"
 symbol = "_gm_IsBuildingTypeAllowed"
 name = "gm_IsBuildingTypeAllowed"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:24+00:00"
-blocker = "Application code — pending per-function decompilation"
-status = "STUB"
+updated_by = "test"
+updated_at = "2026-12-04T16:01:51+00:00"
+status = "RELOC"
+toolchain = "msvc-6.0-sp5-pp"
+similarity = 96.4735516372796
 
 ["GOLD.0x005020e0".verification]
-source_hash = "6c164c649fced4050c7be03bf91750cba6ade776c7406b8152db6587e965befd"
-reference_hash = "3540bf766839509ebf1510e03b670ed72eb7058c157a018477d880dd9013a880"
-reference_size = "1040"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "ef2ecd23a397c312787a5168f35626e270b719056edf9090192e18f6ae8d6d10"
-toolchain = "(default)"
+source_hash = "d47aa1f51af1d81205389ecca8a93c9cd6cfa6019172976ab2cd2ab70105b299"
+reference_hash = "6aedcf08ddb16c701973ed7a3d1b40f20ed453ea85f4911dc682931ea92a0d71"
+reference_size = "1034"
+headers_hash = "5d60a0176d34714a0f279364db30de5c28a4aa9949d371599e2f4d49e998c79b"
+compiler_hash = "b8b80cae878ddd7003c470d5f91a1a92c754a11253dfeb2df15ca0b9b55957da"
+toolchain = "msvc-6.0-sp5-pp"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5020e0"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "b3d0e89d55cbf43612185779ab5a1ab1ef4237f0179dee1b5ac2fad42d736c99"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-11-09T07:09:31+00:00"
+defines = "REBREW_GOLD"
+input_hash = "bf35a9bc27b62b9ab326e49370a7b61150ee9c11ef2829f42c6f92bb9bc1ae59"
+aligned_pairs = 383
+target_instructions = 395
+candidate_instructions = 399
+hunks = 3
+similarity = 96.4735516372796
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-04T16:01:51+00:00"
+
+
+[["GOLD.0x005020e0".status_history]]
+old_status = "STUB"
+new_status = "RELOC"
+changed_at = "2026-12-04T16:01:51.909229+00:00"
+updated_by = "test"
 ["GOLD.0x005190e0"]
 size = 1035
 updated_by = "test"
