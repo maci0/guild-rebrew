@@ -29,7 +29,7 @@ int __cdecl ch_CountCharactersNear(int a1, int a2, float* position, float tolera
 			}
 		}
 		p++;
-	} while ((int) p < 0x14696e0);
+	} while ((int) p < ((int) g_1468ae0 + 0xc00));
 	return count;
 }
 #else

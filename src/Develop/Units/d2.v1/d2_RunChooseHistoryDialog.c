@@ -87,7 +87,7 @@ int __cdecl d2_RunChooseHistoryDialog(void)
 	}
 	d2_SelectRadioGroup(dlg, mode);
 label_53dd68:
-	r = main_RunFrameLoop(0x53dc20, 0xc6);
+	r = main_RunFrameLoop((int) d2_RunChooseHistoryDialog, 0xc6);
 	for (;;) {
 		if (!r) {
 			d2_ClearRadioGroup(dlg);
@@ -196,6 +196,6 @@ label_53df85:
 				d2_DialogCloseRequested = 1;
 			}
 		}
-		r = main_RunFrameLoop(0x53dc20, 0xc6);
+		r = main_RunFrameLoop((int) d2_RunChooseHistoryDialog, 0xc6);
 	}
 }

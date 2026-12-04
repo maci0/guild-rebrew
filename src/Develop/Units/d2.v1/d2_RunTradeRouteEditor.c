@@ -92,7 +92,7 @@ int __cdecl d2_RunTradeRouteEditor(char *obj)
 	d2_LayoutCenteredButtonRow(d2_CurrentWindowId, 5, forms, 3,
 		*(int *) 0x14b5e90, *(int *) 0x14b5e94, *(int *) 0x14b5e98);
 	form0 = forms[0]; form1 = forms[1]; form2 = forms[2];
-	while (main_RunFrameLoop((void *) 0x4bfe00, 0x657c7) != 0) {
+	while (main_RunFrameLoop((void *) d2_RunTradeRouteEditor, 0x657c7) != 0) {
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}

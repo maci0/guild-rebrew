@@ -1,3 +1,4 @@
+void __cdecl d3_FreeObjectLightNodes(void);
 void __cdecl d3_VisitSceneObjectsUntilStopped(int, int, int, int, int);
 void __cdecl d3_DestroyEffect(int);
 
@@ -7,7 +8,7 @@ unsigned char __cdecl d3_RefreshObjectEffects(int obj, int *pair)
 	int p;
 	int n;
 
-	d3_VisitSceneObjectsUntilStopped(*pair, 0, 7, 0x452e30, obj);
+	d3_VisitSceneObjectsUntilStopped(*pair, 0, 7, (int) d3_FreeObjectLightNodes, obj);
 	*(int *)(obj + 0x208) = pair[1];
 	p = *(int *)(*pair + 0xa4);
 	while (p != 0xfb9280) {

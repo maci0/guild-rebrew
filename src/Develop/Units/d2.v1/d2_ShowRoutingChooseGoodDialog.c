@@ -128,7 +128,7 @@ tail:
 	items[n] = t;
 	*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].value_05c) = 1;
 	*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[t].flags_1d0) = 3;
-	while (main_RunFrameLoop(0x4be560, 0x657c7)) {
+	while (main_RunFrameLoop((int) d2_ShowRoutingChooseGoodDialog, 0x657c7)) {
 		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = 1;
 		}

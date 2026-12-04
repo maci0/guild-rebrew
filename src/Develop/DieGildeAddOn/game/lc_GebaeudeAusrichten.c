@@ -386,7 +386,7 @@ platzieren:
 			}
 			d2_DialogCloseRequested = 1;
 		}
-		if (main_RunFrameLoop((int) 0x5988b0, 0x657c7) == 0) {
+		if (main_RunFrameLoop((int) lc_GebaeudeAusrichten, 0x657c7) == 0) {
 			break;
 		}
 		pNaechster = 0;

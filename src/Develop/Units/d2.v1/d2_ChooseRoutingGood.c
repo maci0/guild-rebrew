@@ -120,7 +120,7 @@ unsigned int __cdecl d2_ChooseRoutingGood(int a0, int a1, unsigned int a2)
 				}
 			}
 		}
-		if (!main_RunFrameLoop((void*) 0x4bec20, 0x657c7)) {
+		if (!main_RunFrameLoop((void*) d2_ChooseRoutingGood, 0x657c7)) {
 			d2_ClearRadioGroup(k);
 			d2_DestroyForm(g);
 			io_ClearInputState();

@@ -429,7 +429,7 @@ after_input:
 			}
 			d2_SyncWareProduktionSlotGrid(building, entry);
 			d2_RefreshWorkshopInventoryGrids(saved, 1, 0, building);
-			if (!main_RunFrameLoop((void*) 0x5944d0, 0x677c7)) {
+			if (!main_RunFrameLoop((void*) d2_RunProduktionDialog, 0x677c7)) {
 				d2_SetForm(saved, 2);
 				building[0x59] = (unsigned char) ((*(int*) (d2_CurrentWindowId * 0x3cc + 0x10161a0) +
 				                             *(int*) (d2_CurrentWindowId * 0x3cc + 0x1016198)) /

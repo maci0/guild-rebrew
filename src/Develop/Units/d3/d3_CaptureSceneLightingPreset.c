@@ -1,3 +1,4 @@
+void __cdecl d3_SaveObjectKeyframe(void);
 int __cdecl d3_VisitSceneObjects(int, int, int, int, int);
 void __cdecl d3_SaveSceneLightingPreset(int);
 
@@ -11,7 +12,7 @@ void __cdecl d3_CaptureSceneLightingPreset(unsigned idx, int arg, char flag)
 	if (idx >= 7) {
 		return;
 	}
-	d3_VisitSceneObjects(*(int*) 0x67a370, 0, arg, 0x445d60, idx);
+	d3_VisitSceneObjects(*(int*) 0x67a370, 0, arg, (int) d3_SaveObjectKeyframe, idx);
 	base = idx * 96;
 	t1 = *(int*) 0x67bbdc;
 	t2 = *(int*) 0x67bbe0;

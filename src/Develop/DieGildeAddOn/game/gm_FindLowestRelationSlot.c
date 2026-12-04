@@ -1,5 +1,6 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+extern char gm_EntityRelationMatrix[0x300][0x300];
 /* ADDRESS: GOLDTL 0x0050fe80 */
 int __cdecl gm_FindLowestRelationSlot(char *base)
 {
@@ -12,7 +13,7 @@ int __cdecl gm_FindLowestRelationSlot(char *base)
 	best_index = -1;
 	for (i = 0; i < 768; i++) {
 		if (*(unsigned short *) (((char *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[i])) != 0xffff) {
-			value = (signed char) base[0x869480 + i * 0x300];
+			value = (signed char) base[(int) gm_EntityRelationMatrix + i * 0x300];
 			if (value < best) {
 				best = value;
 				best_index = i;

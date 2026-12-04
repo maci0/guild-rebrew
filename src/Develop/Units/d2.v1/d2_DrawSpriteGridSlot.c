@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+extern char d2_DisplayCounters[];
 
 int __cdecl d2_LockSurface(void*);
 int __cdecl d3_UnlockSurfaceHandle(void*);
@@ -51,7 +52,7 @@ void __cdecl d2_DrawSpriteGridSlot(char* obj, int x, int y)
     old_font = *(int*) 0x5fe718;
     d2_SetCurrentFont(*(int*) 0x5fe73c + 1);
     index = 0;
-    for (cur = 0xf8ab80; cur < 0xf8abc8; cur += 12) {
+    for (cur = (int) d2_DisplayCounters; cur < ((int) d2_DisplayCounters + 0x48); cur += 12) {
         entry = (int*) cur;
         if (*entry == -1)
             continue;

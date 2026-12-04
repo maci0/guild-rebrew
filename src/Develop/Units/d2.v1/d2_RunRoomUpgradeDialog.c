@@ -238,6 +238,6 @@ void __cdecl d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 		io_AppendText((char*) (0x17cf), productionBuilding,
 		             (int) (unsigned char) *(base + 0x21) - total - removed,
 		             0x17d4);
-	} while (main_RunFrameLoop((void*) 0x5c2a40, 0x657c7) != 0);
+	} while (main_RunFrameLoop((void*) d2_RunRoomUpgradeDialog, 0x657c7) != 0);
 	d2_DestroyForm(han);
 }

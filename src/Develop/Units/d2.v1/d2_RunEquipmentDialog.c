@@ -312,7 +312,7 @@ label_5c76eb:
 			} while ((int) p4 < 0x777cb0);
 		}
 	}
-	v7 = main_RunFrameLoop(0x5c72f0, v18);
+	v7 = main_RunFrameLoop((int) d2_RunEquipmentDialog, v18);
 	if (v7 != 0) {
 		goto label_5c7466;
 	}

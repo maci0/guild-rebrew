@@ -69,7 +69,7 @@ void __cdecl ch_ApplyCharacterSeparation(char* character)
 		}
 next:
 		p++;
-	} while ((int) p < 0x14d0c20);
+	} while ((int) p < ((int) ch_CharacterSlots + 0xc00));
 	list[i] = 0;
 	for (i = 0; list[i] != 0; i++) {
 		if (i >= 0xf) {

@@ -8,7 +8,7 @@ void __cdecl d2_RunDefaultBuildingInterior(void)
 {
 	int r;
 	do {
-		r = main_RunFrameLoop((void*) 0x58f700, 0x67fff);
+		r = main_RunFrameLoop((void*) d2_RunDefaultBuildingInterior, 0x67fff);
 	} while (r != 0);
 }
 #else

@@ -1,3 +1,4 @@
+extern char d2_FormPageWindows[];
 int __cdecl d2_SelectFont(int);
 int __cdecl d2_DrawWordWrappedText(int, int, int, int, int, int, int);
 
@@ -10,7 +11,7 @@ void __cdecl d2_DrawActiveFormLabels(void)
 	int* tbl;
 
 	d2_SelectFont(0x54);
-	for (rec = 0x1038144; rec < 0x1040484; rec += 0x2bc) {
+	for (rec = (int) d2_FormPageWindows; rec < ((int) d2_FormPageWindows + 0x8340); rec += 0x2bc) {
 		if (*(int*) (rec + 0x18c) != 1) {
 			continue;
 		}

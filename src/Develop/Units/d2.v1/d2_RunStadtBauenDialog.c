@@ -122,7 +122,7 @@ void __cdecl d2_RunStadtBauenDialog(void)
 		} while (c != 0);
 		((D2_CONTROL_TL*)d2_Controls)[raw].value_1cc = 0x54;
 		d2_FormatCurrencyString(cost, gm_ActiveTownIndex, key);
-		ent = d2_EqualizeWindowButtonWidths(ofs + 2, row, 0x6b5c60, d2_CurrentWindowId);
+		ent = d2_EqualizeWindowButtonWidths(ofs + 2, row, (int) &str_empty, d2_CurrentWindowId);
 		d2_SetElementFont(ent, 0x54);
 		d2_SetLabelText(ent, key);
 		ofs += 0x60;
@@ -179,7 +179,7 @@ void __cdecl d2_RunStadtBauenDialog(void)
 		}
 		if (io_RightButtonReleased != 0)
 			d2_DialogCloseRequested = 1;
-		if (main_RunFrameLoop(0x599b00, 0x657c7) == 0) {
+		if (main_RunFrameLoop((int) d2_RunStadtBauenDialog, 0x657c7) == 0) {
 			if (dlg != -1)
 				d2_DestroyForm(dlg);
 			g_7746f8 = 0;

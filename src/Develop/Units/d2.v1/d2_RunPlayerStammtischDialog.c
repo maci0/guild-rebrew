@@ -5,6 +5,7 @@ extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+void __cdecl d2_RunStammtischDialog(void);
 extern char str_empty[];
 
 int __cdecl d2_LoadForm(int, int, char*);
@@ -178,7 +179,7 @@ void __cdecl d2_RunPlayerStammtischDialog(int building, int table)
 				d2_ShowModalMessageBox(buf, 0);
 			}
 		}
-		if (!main_RunFrameLoop((void*) 0x5a1e40, 0x677c7)) {
+		if (!main_RunFrameLoop((void*) d2_RunStammtischDialog, 0x677c7)) {
 			d2_DestroyForm(win);
 			return;
 		}

@@ -1813,7 +1813,7 @@ l_5bd632:
 	} else {
 		*(int*) 0x774698 = 0;
 	}
-	if (main_RunFrameLoop(0x5ba910, 0x657c7) != 0) {
+	if (main_RunFrameLoop((int) d2_RunTradeInventoryPanel, 0x657c7) != 0) {
 		goto l_5bb193;
 	}
 	d2_CloseInventoryPanel();

@@ -1,3 +1,4 @@
+extern char gm_MarketStockTable[];
 char* __cdecl gm_StartFilteredEntitySearch(int, int, int);
 char* __cdecl gm_FindNextFilteredEntity(void);
 
@@ -13,7 +14,7 @@ int __cdecl gm_CalcMarketEntityDemand(int a0, int a1)
 	char* e;
 
 	sum = 0;
-	row = (char*) 0x7d6a70 + a0 * 0x2a90 + a1 * 0x80;
+	row = gm_MarketStockTable + a0 * 0x2a90 + a1 * 0x80;
 	g = row + 0x40;
 	if (*g == 0) {
 		return 0;

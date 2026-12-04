@@ -1,5 +1,6 @@
 #include <string.h>
 #include <stdlib.h>
+extern unsigned char g_slot_table[2];
 
 void* __cdecl gm_LookupEntityRecordById(int id);
 void __cdecl hst_SplitFormatPrefix(char* text, char* prefix, int* position, int* remaining);
@@ -36,7 +37,7 @@ int __cdecl hst_FormatRandomWealthyPerson(int mode, int* pairs, int index, char*
         record = (char*)gm_LookupEntityRecordById(pairs[index*2+1]);
         if (record == 0 || *(unsigned char*)(record+8) == 0) return 0;
     } else {
-        record = (char*)0x770b80;
+        record = (char*) g_slot_table;
         for (i = 0; i < 768; ++i, record += 0x21c) {
             if (eligible(i)) {
                 value = gm_CalcPersonWealth((unsigned short)i);
@@ -55,7 +56,7 @@ int __cdecl hst_FormatRandomWealthyPerson(int mode, int* pairs, int index, char*
             }
         }
         if (!found) return 0;
-        record = (char*)0x770b80 + ids[gm_RandomMod(5)]*0x21c;
+        record = (char*) g_slot_table + ids[gm_RandomMod(5)]*0x21c;
         if (mode == 0) pairs[index*2+1] = *(int*)(record+4);
     }
     io_FormatTextBuffer(output, (int)buffer, *(unsigned short*)record);

@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern char d3_SceneRootSentinel[];
 extern int g_fc52f0, d3_SceneRootSentinelTail, g_fb98f4, g_fb9598;
 char __cdecl d3_MatchObjectTypeMask(int, unsigned int);
 
@@ -32,7 +33,7 @@ char __cdecl d3_VisitSceneNodes(char* scene, char* node, unsigned int flags, voi
             *(int*) (scene + 0xa8) = g_fb9598;
         }
         p = *(char**) (scene + 0x80);
-        while (p != 0 && p != (char*) 0xfc2700) {
+        while (p != 0 && p != d3_SceneRootSentinel) {
             d3_VisitSceneNodes(scene, p, flags, callback);
             p = *(char**) (p + 0x1f0);
         }

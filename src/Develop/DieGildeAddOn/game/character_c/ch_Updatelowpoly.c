@@ -1,6 +1,7 @@
 #include <math.h>
 #include <stdio.h>
 #include <string.h>
+extern char d3_Universes[];
 
 #if defined(REBREW_GOLD)
 typedef struct D3_ANIMATION_OPTIONS {
@@ -58,7 +59,7 @@ void __cdecl ch_Updatelowpoly(char* character)
             }
             return;
         }
-        if (I32(character + 0x88) == 0xfd7ba0) {
+        if (I32(character + 0x88) == (int) d3_Universes) {
             if (I32(0x631064) != 1 || !I32(0xfc2dec)) {
                 goto lowpoly_model;
             }

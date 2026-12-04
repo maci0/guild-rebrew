@@ -1,4 +1,5 @@
 #include <string.h>
+extern char g_7f4ca2[1];
 
 
 extern char g_770b80[];
@@ -116,7 +117,7 @@ void __cdecl gm_CheckWealthRankMilestone(unsigned int packedId)
 		    && *(char*) (slot + 2) != 7) {
 			return;
 		}
-		other = (char*) 0x770b82;
+		other = g_7f4ca2;
 		v = 0;
 		do {
 			if (v >= *(unsigned char*) 0x6248a4) {

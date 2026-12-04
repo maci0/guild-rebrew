@@ -269,7 +269,7 @@ void __cdecl d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 	f.cnt = i;
 
 	d2_SetOverlayAnimation(0, 0);
-	while (main_RunFrameLoop((void*) 0x5b7880, 0x677c7)) {
+	while (main_RunFrameLoop((void*) d2_RunSoeldnerbuchDialog, 0x677c7)) {
 		if (*(int*) 0x14ce8e0) {
 			*(int*) 0x774654 = 1;
 		}

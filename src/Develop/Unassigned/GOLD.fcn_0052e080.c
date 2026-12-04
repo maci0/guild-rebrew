@@ -1,3 +1,4 @@
+extern char g_f8aae0[];
 void __cdecl d2_SetCurrentFont(int);
 void __cdecl d2_RenderWrappedText(int, int, int, int, int, char*, int);
 void __cdecl d2_AddDirtyRect(int, int, int, int);
@@ -9,7 +10,7 @@ void __cdecl d2_DrawHoverTooltip(void)
         d2_SetCurrentFont(0x54);
         d2_RenderWrappedText(*(short*) 0xf8a674 - 0x36,
                              *(short*) 0xf8a676 + 0x34, 0xa0, 0x60,
-                             *(int*) 0x6ed924, (char*) 0xf8aae0, 0xa8);
+                             *(int*) 0x6ed924, g_f8aae0, 0xa8);
         d2_AddDirtyRect(*(int*) 0x6ed970, *(int*) 0x6ed974,
                      *(int*) 0x6ed968, *(int*) 0x6ed96c);
     }

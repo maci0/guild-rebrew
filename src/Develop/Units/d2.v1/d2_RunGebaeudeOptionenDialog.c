@@ -466,7 +466,7 @@ tail_changed:
 		changed = 1;
 loop_test:
 		;
-	} while (main_RunFrameLoop((void*) 0x5c3f10, 0x657c7) != 0);
+	} while (main_RunFrameLoop((void*) d2_RunGebaeudeOptionenDialog, 0x657c7) != 0);
 
 	if (v.h38 != -1) {
 		s = (char*) d2_GetControlValue(v.h38);

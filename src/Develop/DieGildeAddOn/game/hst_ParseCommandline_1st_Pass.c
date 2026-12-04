@@ -1,4 +1,6 @@
 #include <string.h>
+extern char g_1007bc0[272];
+extern char hst_CommandNames[27][64];
 
 typedef struct Slot {
 	int x0;
@@ -151,7 +153,7 @@ int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
             sprintf(token, (char*)0x601de8, textRef-*(int*)0x601038);
             return 0;
         }
-        group = 0xf83540 + slot*0x44;
+        group = (int) g_1007bc0 + slot*0x44;
         if (*(int*)group == 0) return 0;
         p = label+7;
     } else p = label;
@@ -168,7 +170,7 @@ int __cdecl hst_ParseCommandline_2nd_Pass(int textRef)
                     start = token+8;
                 } else start = token+2;
                 for (index = 0; index < 27; ++index) {
-                    name = (char*)0x601050 + index*0x40;
+                    name = (char*) hst_CommandNames + index*0x40;
                     if (memcmp(start, name, strlen(name)) == 0) break;
                 }
                 if (index < 27)

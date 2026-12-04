@@ -156,7 +156,7 @@ void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 	d2_SetOverlayAnimation(0, 0);
 	d2_SyncWareProduktionSlotGrid((int) gebaeude, handles[3]);
 	d2_RefreshWorkshopInventoryGrids(menu, 1, 0, (int) gebaeude);
-	sel = main_RunFrameLoop(0x58d5f0, 0x677c7);
+	sel = main_RunFrameLoop((int) d2_RunRohstoffsuchenDialog, 0x677c7);
 	while (sel) {
 		d2_SyncWareProduktionSlotGrid((int) gebaeude, handles[3]);
 		d2_RefreshWorkshopInventoryGrids(menu, 1, 0, (int) gebaeude);
@@ -252,7 +252,7 @@ void __cdecl d2_RunRohstoffsuchenDialog(unsigned char* gebaeude)
 			d2_DialogCloseRequested = 1;
 		}
 next:
-		sel = main_RunFrameLoop(0x58d5f0, 0x677c7);
+		sel = main_RunFrameLoop((int) d2_RunRohstoffsuchenDialog, 0x677c7);
 		menu = ids[3];
 	}
 	sv_ClearObjectSelection();

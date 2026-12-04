@@ -1,3 +1,4 @@
+extern char str_dollar_C[];
 extern int __cdecl d2_LoadForm(int a, int b, char *name);
 void __cdecl d2_CenterDialogWindows(int obj);
 void __cdecl d2_SetForm(int obj, int a);
@@ -34,7 +35,7 @@ void __cdecl d2_ShowApPanel(void)
 				if (p[i * 2] != 0 && q[i * 2] == v) {
 					*(int *) (p[i * 2] + 8) = d2_GetControlValue(q[i * 2]);
 					d2_SetForm(dlg, 0);
-					io_AppendText((char*) (0x6811b0));
+					io_AppendText(str_dollar_C);
 					d2_PopulateDealSummaryList(dlg, 0, *(unsigned short *) 0x774970, 0);
 					break;
 				}
