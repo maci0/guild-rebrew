@@ -91,7 +91,6 @@ char d2_RadioGroups[1] = {0};
 char * d2_RedrawInfo1 = 0;
 char * d2_RedrawInfo2 = 0;
 int d2_RenderSurfaceWidth = 0;
-int d2_RouteRadioGroupId = 0;
 int d2_ScreenSurface = 0;
 char * d2_SelectedBuilding = 0;
 int d2_SelectedEntityUiFlags = 0;

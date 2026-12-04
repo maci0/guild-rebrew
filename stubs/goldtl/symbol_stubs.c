@@ -2201,7 +2201,6 @@ int gm_AmbientAnimalRetireCursor = 0;
 unsigned int gm_AmbientAnimalSpawnTick = 0;
 int gm_QueuedAnimalModelCount = 0;
 int plt_NextPlantSlotId = 0;
-int d2_RouteRadioSlotCount = 0;
 char* d2_SelectedRoutePointObj = 0;
 int g_772908 = 0;
 char msx_SeasonTrackLogBuf[1] = {0};

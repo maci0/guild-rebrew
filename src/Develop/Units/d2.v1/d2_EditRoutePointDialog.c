@@ -1,16 +1,14 @@
 #include "Develop/Units/d2.v1/d2_route_state.h"
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
-typedef struct TradeProto { unsigned char kind; unsigned char rest[0x24c]; } TradeProto;
+#ifdef REBREW_GOLD
+#define BUILDING_PROTOTYPE_ENTITY_CHAR
+#endif
+#include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern int d2_CurrentWindowId;
 extern int d2_DialogButtonAction;
 extern int d2_CurrentElementId;
-extern int d2_RouteRadioSlotCount;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_RouteRadioGroupId;
 extern int io_RightButtonReleased;
 extern int g_14b5e9c;
 extern int g_14b5ea4;
@@ -60,18 +58,17 @@ void d2_ClearRouteMarkerGroup(void);
 #define POINT_VISIBILITY d2_SetFormVisible
 #define POINT_CLEAR_SLOT d2_ClearRouteMarkerSlot
 #define POINT_CLEAR_GROUP d2_ClearRouteMarkerGroup
-#define lpGebaeudePROT (*(unsigned char**)0x7e3f30)
+#define POINT_BUILDING_TABLE g_entity_type_table
 #define s_681718 ((char*)0x602ab0)
 #define s_68170c ((char*)0x602aa4)
 #define g_14b5e9c (*(int*)0x144ad3c)
 #define g_14b5ea4 (*(int*)0x144ad44)
 #define g_14b5e88 (*(char**)0x144ad28)
 #define g_14b5e8c (*(char**)0x144ad2c)
-#define d2_RouteRadioSlotCount (*(int*)0x6f0750)
-#define d2_RouteRadioGroupId (*(int*)0x602a70)
-#define POINT_FIELD(index, field, offset) (*(int*)(*(char**)0xf8f080 + (index)*0x2ec + (offset)))
-#define POINT_WIDTH(index) (*(unsigned short*)(*(char**)0xf8f080 + (index)*0x2ec + 0x14))
+#define POINT_FIELD(index, field, offset) (*(int*)((char*)&d2_Controls[index] + (offset)))
+#define POINT_WIDTH(index) (*(unsigned short*)&d2_Controls[index].w)
 #else
+#define POINT_BUILDING_TABLE lpGebaeudePROT
 #define POINT_FORM_WINDOW d2_GetFormWindow
 #define POINT_VISIBILITY d2_SetGroupVisibility
 #define POINT_CLEAR_SLOT d2_ClearRoutePointSlot
@@ -113,7 +110,7 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 		return;
 	}
 	POINT_VISIBILITY(uiContext[0], 0);
-	types = (char*)&((TradeProto*)lpGebaeudePROT)[*(unsigned char*)tbl];
+	types = (char*)&((BUILDING_PROTOTYPE*)POINT_BUILDING_TABLE)[*(unsigned char*)tbl];
 	h = d2_LoadForm(0, 0, s_681718);
 	d2_CenterDialogWindows(h);
 	first = POINT_FORM_WINDOW(h, 2);

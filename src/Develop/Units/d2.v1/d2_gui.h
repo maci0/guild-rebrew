@@ -555,7 +555,7 @@ void d2_RestoreHudAfterPause(void);
 void d2_RestoreHudPanels(void);
 void d2_ResumeTutorialUpdates(void);
 void d2_RollSeanceAudioPairs(int n, int* a, int* b, int base);
-extern int d2_RouteRadioGroupId;
+#include "Develop/Units/d2.v1/d2_route_state.h"
 void d2_RunAblassDialog(int churchBuilding, int message);
 void d2_RunAdvancedGfxOptionsDialog(void);
 void d2_RunAlchemistryWorkshopDialog(char* e);

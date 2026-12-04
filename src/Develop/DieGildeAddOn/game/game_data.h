@@ -293,7 +293,6 @@ extern int hst_HistoryTextBase;
 extern int hst_HistoryTextCursor;
 extern int hst_DueEventStartOffset;
 extern int hst_DueEventReadOffset;
-extern int d2_RouteRadioGroupId;
 extern int cut_CombatActive;
 extern int cut_EventLoopFlags;
 extern int gm_NextEntityId;

@@ -9,7 +9,6 @@
 /* Global variable stubs */
 #include <time.h>
 
-int d2_RouteRadioSlotCount = 0;
 char g_86834c[1] = {0};
 
 /* Function stubs */

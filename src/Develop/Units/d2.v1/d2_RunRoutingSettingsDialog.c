@@ -21,7 +21,6 @@ extern int g_14b5ec0;
 extern int g_14b5ec4;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_RouteRadioSlotCount;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
 int d2_LoadForm(int, int, char*);

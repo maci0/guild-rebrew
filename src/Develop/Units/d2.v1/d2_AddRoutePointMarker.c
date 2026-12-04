@@ -1,8 +1,8 @@
+#include "Develop/Units/d2.v1/d2_route_state.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char g_86834c[];
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
 extern char* tp_ch_PathGrid;
-extern int d2_RouteRadioSlotCount;
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 typedef struct MapPos {

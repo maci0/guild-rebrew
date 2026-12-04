@@ -18,7 +18,6 @@ int d2_ClipBottom = 0;
 int d2_DialogCenterY = 0;
 void* d2_DirtyRects = 0;
 int d2_RenderSurfaceWidth = 0;
-int d2_RouteRadioGroupId = 0;
 float d2_UiScale = 0;
 int d3_BinaryChunkDepth = 0;
 int d3_FrontViewCamera = 0;
