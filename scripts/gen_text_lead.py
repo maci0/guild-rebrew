@@ -47,7 +47,7 @@ for m in re.finditer(r'^ 0001:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8})\s+f\s+(\S+)$',
     va = int(m.group(2), 16)
     first_by_obj[obj] = min(first_by_obj.get(obj, va), va)
 
-rows = tomllib.loads((ROOT / 'rebrew-functions.toml').read_text())
+rows = {k: v for p in [ROOT / 'rebrew-functions.toml', *sorted((ROOT / 'rebrew-functions.d').glob('*.toml'))] for k, v in tomllib.loads(p.read_text()).items()}
 expected = {}
 for key, row in rows.items():
     if not key.startswith('GOLDTL.') or not isinstance(row, dict) or not row.get('name'):

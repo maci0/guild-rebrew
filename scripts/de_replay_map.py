@@ -15,7 +15,8 @@ from rebrew.cli import require_config
 from rebrew.metadata.functions import load_metadata
 
 ref, out_rows, out_names = sys.argv[1:4]
-old = tomllib.loads(subprocess.run(["git", "show", f"{ref}:rebrew-functions.toml"], capture_output=True, text=True, check=True).stdout)
+git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True, check=True).stdout  # no in-process reader for a committed tree
+old = {k: v for p in git("ls-tree", "--name-only", ref, "rebrew-functions.toml", "rebrew-functions.d/").split() for k, v in tomllib.loads(git("show", f"{ref}:{p}")).items()}
 cur = load_metadata(require_config(target="GildeGold_TL.exe", json_mode=True).metadata_dir)
 olds = {}
 for k, v in old.items():
