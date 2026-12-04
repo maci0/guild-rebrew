@@ -1,4 +1,5 @@
 #include <string.h>
+extern char g_7f4ca2[1];
 
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
