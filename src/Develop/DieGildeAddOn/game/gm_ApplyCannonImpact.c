@@ -1,6 +1,7 @@
 #include <math.h>
 
 #include "Develop/client_types.h"
+extern float flt_100_0;
 
 extern pos14_7f4c00 gm_GameTime;
 extern int gm_GameTimeHour;
@@ -14,7 +15,6 @@ extern char gm_EntityIdField[];
 #define CANNON_FLT_662A3C 0x5eb91c
 #define CANNON_FLT_664138 0x5eceb0
 #define CANNON_FLT_662B30 0x5eba04
-#define CANNON_FLT_662CF8 0x5ebb40
 #define CANNON_FLT_6640CC 0x5ebb68
 #define CANNON_FLT_6628BC 0x5eb79c
 #define CANNON_FLT_6652C8 0x5ee024
@@ -27,7 +27,6 @@ extern char g_677640[];
 #define CANNON_FLT_662A3C 0x662a3c
 #define CANNON_FLT_664138 0x664138
 #define CANNON_FLT_662B30 0x662b30
-#define CANNON_FLT_662CF8 0x662cf8
 #define CANNON_FLT_6640CC 0x6640cc
 #define CANNON_FLT_6628BC 0x6628bc
 #define CANNON_FLT_6652C8 0x6652c8
@@ -189,13 +188,13 @@ void __cdecl gm_ApplyCannonImpact(int applyDamage, int impactId, int projectileP
 			scale = s1;
 		}
 		scale = scale * *(float*) (in + 0x58);
-		if (scale <= *(float*) CANNON_FLT_662CF8) {
+		if (scale <= flt_100_0) {
 			continue;
 		}
 		count = count + 1;
 		tmp = scale * 0.01f;
-		if (tmp >= *(float*) CANNON_FLT_662CF8) {
-			tmp = *(float*) CANNON_FLT_662CF8;
+		if (tmp >= flt_100_0) {
+			tmp = flt_100_0;
 		}
 		best = rec;
 		for (i = 0; i < 3; i++) {
