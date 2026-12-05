@@ -1076312,10 +1076312,11 @@ name = "inflate_blocks"
 kind = "LIBRARY"
 symbol = "_inflate_blocks"
 size = 3140
-status = "NEAR_MATCHING"
-similarity = 96.57690552259243
+status = "RELOC"
+similarity = 96.7594705613875
 updated_by = "test"
-updated_at = "2026-12-05T03:36:56+00:00"
+updated_at = "2026-12-05T04:27:12+00:00"
+cflags = "/O2 /Gd /Op"
 
 ["SERVERDE.0x10003c00".verification]
 source_hash = "000f64dfdb65901f6a73622d5cc80e8cc4c7df7b907b1e1a8cecc71d2ec6d1b6"
@@ -1076323,21 +1076324,28 @@ reference_hash = "3a98a4f9e8a52c5aa5b0c134083073fbea22a39d61d538c7fbc49de0ac454a
 reference_size = "3140"
 headers_hash = "3241fbe14d2d0a2605109b8f581435c678275ad63d009255f652b5216a0ee68f"
 compiler_hash = "584e175e0e5212ef32936d8897094dfed46694027f14c80d09c6e3bf86567eac"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
+toolchain = "msvc-6.0-sp5-pp"
+cflags = "/O2 /Gd /Op"
 module = "SERVERDE"
 va = "0x10003c00"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER\u0000REBREW_SERVERDE"
-input_hash = "8627096afba1b82e9332fa73c5036abe1c521fc08fe075367c34ca3b4cae4049"
-aligned_pairs = 1058
+input_hash = "40c49678021809837d15a5da2b94ee731a972f651e6bd8cc2c72ec41a591001e"
+aligned_pairs = 1060
 target_instructions = 1093
 candidate_instructions = 1098
-hunks = 15
-similarity = 96.57690552259243
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-05T04:14:24+00:00"
+hunks = 11
+similarity = 96.7594705613875
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-05T04:27:12+00:00"
+
+
+[["SERVERDE.0x10003c00".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-05T04:27:12.054337+00:00"
+updated_by = "test"
 ["SERVERDE.0x100048d0"]
 file = "references/zlib/infcodes.c"
 name = "inflate_codes"
