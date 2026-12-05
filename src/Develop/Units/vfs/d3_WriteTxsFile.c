@@ -9,7 +9,6 @@ typedef struct
 extern struct VFS_DIR* vfs_RootDir;
 
 char* d3_AppendVfsAssetPath(char* s, char* sub);
-void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 void vfs_WriteInt(void* s, int v);
 void vfs_WriteCString(void* s, TXS_TILE_NAME* t);
 #include "Develop/Units/vfs/vfs.h"

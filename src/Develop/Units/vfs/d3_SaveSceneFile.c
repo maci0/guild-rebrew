@@ -23,7 +23,6 @@ extern float d3_SceneFogStart;
 extern float d3_SceneFogEnd;
 extern char d3_CurrentLightingPreset[];
 
-void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 void vfs_WriteInt(void* s, int v);
 void vfs_WriteInt32(void* s, int v);
 void vfs_WriteVec3(void* s, int* v);

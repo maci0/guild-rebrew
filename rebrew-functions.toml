@@ -171276,26 +171276,26 @@ name = "d3_SaveSceneFile"
 similarity = 93.87755102040816
 
 ["GOLDTL.0x00446cd0".verification]
-source_hash = "6694e3eaebe59ad846ef7d28321731ea6431675f860e3b8c574bd5c2ecfdaccd"
+source_hash = "7e4d8ac87c5b8a855ab71187630b4ab034d4afcaecd24fc79b4adb5ea4ea3f5f"
 reference_hash = "0cb5909d47f6b4e54bc425271b23d06dc1dbb196bfeedea7ae21376a3400f838"
 reference_size = "283"
-headers_hash = "18d02d667c5ea5b354cb0b197c4a021a4a0fa868abde12fcdabf1f34eb1d905d"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+headers_hash = "ba6bafa2f50ac60192b2e6f113fde48c9c0f096d2be3649200af2cb435a9a9f7"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x446cd0"
 context_hash = ""
 defines = "(none)"
-input_hash = "132492dbe41c90d7aa50fcf69db15a4fa4a9443b5bb386d7bb4661bc97fb55ae"
+input_hash = "d5b595aeba4fbeedf3a6aca2bacb50ea983003c6b98a89f596b9f9fcc85e08c4"
 aligned_pairs = 92
 target_instructions = 98
 candidate_instructions = 98
 hunks = 6
 similarity = 93.87755102040816
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T11:56:24+00:00"
+writer = "test"
+measured_at = "2026-12-05T18:23:15+00:00"
 
 ["GOLDTL.0x00446df0"]
 size = 382
@@ -171965,26 +171965,26 @@ name = "d3_WriteTxsFile"
 similarity = 97.0873786407767
 
 ["GOLDTL.0x0044b200".verification]
-source_hash = "458f4e956baf1f70d896cde0722a32b4647c53bc135aee1c970923fddb32e5ca"
+source_hash = "c67d76bb8f164287d07f557c78d2fa05a22a404cf21bb1fff3641d0857da811e"
 reference_hash = "c68a44081490a7c2961918a10bac118703330808addce41cc4a92d114b710df4"
 reference_size = "318"
-headers_hash = "7164331ac61e36dfe9edcf9ee801bc9c6339944d031dd8e4e5dc2dc5724a0fc6"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+headers_hash = "8b218953346edce0a7306ce6237f6cc2eb93092a5b49e8157665242ad9d21a0a"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x44b200"
 context_hash = ""
 defines = "(none)"
-input_hash = "54b83a21ba3ceec4077a9963529a659528fb794907168127c2d7a14bc5ea23af"
+input_hash = "7d63477b4e61bff9f2b3359ae93e3fb6bb8b4f17719e6f5ed3f518e0f9836765"
 aligned_pairs = 100
 target_instructions = 103
 candidate_instructions = 103
 hunks = 3
 similarity = 97.0873786407767
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T11:56:24+00:00"
+writer = "test"
+measured_at = "2026-12-05T18:23:17+00:00"
 
 ["GOLDTL.0x0044c0c0"]
 size = 32
