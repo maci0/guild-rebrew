@@ -12,7 +12,7 @@ extern int g_14b56f0;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-extern int g_14ad100;
+extern int d2_ContactTransportTextId;
 extern int g_14b5734;
 
 int RegisterStatusText(char*, int, int);
@@ -51,7 +51,7 @@ void d2_RunFriedhofActions(int arg)
 			createHelperAction = RegisterStatusText("contact_GEHILFEN_ERSCHAFFEN", g_14b57e0, 0x28);
 			insuranceAction = RegisterStatusText("contact_VERSICHERUNG", g_14b56f0, 0x2b);
 			burialPlanAction = RegisterStatusText("contact_LIEGEPLAN", g_14b5730, 0x13);
-			transportAction = RegisterStatusText("contact_TRANSPORT", g_14ad100, 0x15);
+			transportAction = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
 		}
 		rentGraveAction = RegisterStatusText("contact_GRAB_MIETEN", g_14b5734, 0x16);
 		if (sv_ClickedObjekt != 0) {

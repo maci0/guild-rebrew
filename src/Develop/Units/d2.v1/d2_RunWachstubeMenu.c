@@ -31,8 +31,8 @@ void d2_RunWachstubeMenu(char* e)
 			regen = RegisterStatusText("contact_REGENERATION", g_14ad168, 0x17);
 		}
 		if (d2_SelectedEntityUiFlags & 0x400) {
-			lager = RegisterStatusText("contact_LAGER", g_14ad0f0, 0xe);
-			transport = RegisterStatusText("contact_TRANSPORT", g_14ad100, 0x15);
+			lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
+			transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == lager) {

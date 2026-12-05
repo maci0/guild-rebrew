@@ -38,9 +38,9 @@ void d2_RunZigeunerInteriorHud(int a)
 	while (main_RunFrameLoop(d2_RunZigeunerInteriorHud, 0x67fff) != 0) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
 			zig = RegisterStatusText("contact_ZUTATEN_SUCHEN_ZIGEUNER", g_14b5b94, 0x16);
-			trans = RegisterStatusText("contact_TRANSPORT", g_14ad100, 0x15);
+			trans = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
 			prod = RegisterStatusText("contact_PRODUKTION_ZIGEUNER", g_14ad0f8, 0x13);
-			lager = RegisterStatusText("contact_LAGER", g_14ad0f0, 0xe);
+			lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
 			betteln = RegisterStatusText("contact_BETTELN", g_14b5ab4, 0x2c);
 		}
 		if (d2_SelectedEntityUiFlags & 0x400) {

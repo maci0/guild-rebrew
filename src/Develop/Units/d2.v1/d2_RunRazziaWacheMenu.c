@@ -40,12 +40,12 @@ void d2_RunRazziaWacheMenu(int building)
 	if (main_RunFrameLoop((void*) d2_RunRazziaWacheMenu, 0x67fff) != 0) {
 		do {
 			if (d2_SelectedEntityUiFlags & 0x200) {
-				a = RegisterStatusText(s_6a9580, g_14ad0f0, 0xe);
+				a = RegisterStatusText(s_6a9580, d2_ContactLagerTextId, 0xe);
 				b = RegisterStatusText(s_6aa5ac, g_14ad118, 0xd);
 				c = RegisterStatusText(s_6ab3cc, g_14ad160, 0x16);
 				d = RegisterStatusText(s_6aa544, g_14ad140, 0x17);
 				e = RegisterStatusText(s_6ab3b0, g_14a5554, 0xc);
-				f = RegisterStatusText(s_6a956c, g_14ad100, 0x15);
+				f = RegisterStatusText(s_6a956c, d2_ContactTransportTextId, 0x15);
 			}
 			if (sv_ClickedObjekt != 0 && (d2_SelectedEntityUiFlags & 0x200)) {
 				if (sv_ClickedObjekt == a) {

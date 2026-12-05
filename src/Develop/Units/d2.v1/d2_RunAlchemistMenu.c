@@ -51,8 +51,8 @@ void d2_RunAlchemistMenu(char* a, char* b)
 		}
 		if (d2_SelectedEntityUiFlags & 0x400) {
 			contract = RegisterStatusText("contact_CONTRACT", g_14b5400, 0xe);
-			store = RegisterStatusText("contact_LAGER", g_14ad0f0, 0xe);
-			transport = RegisterStatusText("contact_TRANSPORT", g_14ad100, 0x15);
+			store = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
+			transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
 			alchcontract = RegisterStatusText("contact_ALCHIMISTENVERTRAG", g_14b53fc, 0x16);
 		}
 		if (sv_ClickedObjekt != 0) {

@@ -49,8 +49,8 @@ void d2_RunParfumerieProductionMenu(char* building, int searchArg)
 			prod = RegisterStatusText("contact_PRODUKTION_PARFUMERIE", g_14ad1f8, 0x13);
 		}
 		if (d2_SelectedEntityUiFlags & 0x400) {
-			lager = RegisterStatusText("contact_LAGER", g_14ad0f0, 0xe);
-			transport = RegisterStatusText("contact_TRANSPORT", g_14ad100, 0x15);
+			lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
+			transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
 			meister = RegisterStatusText("ob_MEISTERBRIEF", g_14a7d28, 0x16);
 			personal = RegisterStatusText("ob_PERSONALBUCH", g_14a7b50, 0xc);
 		}
@@ -100,8 +100,8 @@ void d2_RunMixingProductionMenu(char* e, int a2)
 		if (d2_SelectedEntityUiFlags & 0x400) {
 			meister = RegisterStatusText("ob_MEISTERBRIEF", g_14a7d28, 0x16);
 			personal = RegisterStatusText("ob_PERSONALBUCH", g_14a7b50, 0xc);
-			lager = RegisterStatusText("contact_LAGER", g_14ad0f0, 0xe);
-			transport = RegisterStatusText("contact_TRANSPORT", g_14ad100, 0x15);
+			lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
+			transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
 		}
 		d2_OpenContactEinkaufPanel(e);
 		if (sv_ClickedObjekt != 0) {

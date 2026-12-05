@@ -40,11 +40,11 @@ void d2_RunSteinbruchInteriorHud(char* e)
 	d2_ClearStatusTextSlots();
 	while (main_RunFrameLoop((void*) d2_RunSteinbruchInteriorHud, 0x67fff) != 0) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
-			lager = RegisterStatusText("contact_LAGER", g_14ad0f0, 0xe);
+			lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
 			abbau = RegisterStatusText("contact_ABBAU", g_14ad208, 0xa);
 			suchen = RegisterStatusText("contact_SUCHEN_STEIN", g_14ad238, 0x16);
 			prod = RegisterStatusText("contact_PRODUKTION", g_14ad0f8, 0x13);
-			transport = RegisterStatusText("contact_TRANSPORT", g_14ad100, 0x15);
+			transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
 			gelage = RegisterStatusText("contact_GELAGE", g_14ad0e8, 0x16);
 			if (gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x35) != 0) {
 				sp = RegisterStatusText("ob_STROHPUPPE", g_14abc30, 0x17);

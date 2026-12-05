@@ -36,8 +36,8 @@ void d2_RunSchmiedeInteriorHud(char* e)
 	while (main_RunFrameLoop((void*) d2_RunSchmiedeInteriorHud, 0x67fff) != 0) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
 			a = RegisterStatusText("contact_PRODUKTION_METALL", g_14ad0f8, 0x13);
-			b = RegisterStatusText("contact_TRANSPORT", g_14ad100, 0x15);
-			c = RegisterStatusText("contact_LAGER", g_14ad0f0, 0xe);
+			b = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
+			c = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
 			d = RegisterStatusText("contact_GELAGE", g_14ad0e8, 0x16);
 			if (gm_QueryEntities(*(int*) (e + 0x5d), 2, 6, 0, 0x35) != 0) {
 				f = RegisterStatusText("ob_STROHPUPPE", g_14abc30, 0x17);

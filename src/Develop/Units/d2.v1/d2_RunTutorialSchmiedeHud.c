@@ -42,12 +42,12 @@ void d2_RunTutorialSchmiedeHud(char* e)
 		}
 		if (d2_SelectedEntityUiFlags & 0x400) {
 			if (d2_IsTutorialActionAllowed(0x10) == 1) {
-				lager = RegisterStatusText("contact_LAGER", g_14ad0f0, 0xe);
+				lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
 			} else {
 				lager = 0;
 			}
 			if (d2_IsTutorialActionAllowed(0x100) == 1) {
-				transport = RegisterStatusText("contact_TRANSPORT", g_14ad100, 0x15);
+				transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
 			} else {
 				transport = 0;
 			}

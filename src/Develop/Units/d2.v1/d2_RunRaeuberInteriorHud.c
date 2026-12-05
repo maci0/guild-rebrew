@@ -80,9 +80,9 @@ void d2_RunRaeuberInteriorHud(char* e)
 				g = RegisterStatusText(s_6aa514, g_14ad168, 0x17);
 			}
 			if (d2_SelectedEntityUiFlags & 0x400) {
-				h = RegisterStatusText(s_6a9580, g_14ad0f0, 0xe);
+				h = RegisterStatusText(s_6a9580, d2_ContactLagerTextId, 0xe);
 				i = RegisterStatusText(s_6aa3d0, g_14ad0e8, 0xe);
-				j = RegisterStatusText(s_6aa508, g_14ad100, 0x15);
+				j = RegisterStatusText(s_6aa508, d2_ContactTransportTextId, 0x15);
 			}
 			d3_UpdateBuildingInteriorState();
 			if (sv_ClickedObjekt != 0) {

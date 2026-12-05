@@ -48,8 +48,8 @@ void d2_RunSchneiderMenu(char* obj, int arg)
 			build = RegisterStatusText(s_6ad3e0, g_14b5bb8, 0xc);
 		}
 		if (d2_SelectedEntityUiFlags & 0x400) {
-			stats = RegisterStatusText(s_6a9580, g_14ad0f0, 0xe);
-			family = RegisterStatusText(s_6a956c, g_14ad100, 0x15);
+			stats = RegisterStatusText(s_6a9580, d2_ContactLagerTextId, 0xe);
+			family = RegisterStatusText(s_6a956c, d2_ContactTransportTextId, 0x15);
 			title = RegisterStatusText(s_6aa34c, g_14a7b50, 0xc);
 			diary = RegisterStatusText(s_6a9924, g_14a7d28, 0x16);
 		}

@@ -35,10 +35,10 @@ void d2_RunHolzfaellerInteriorHud(char* e)
 	x = *(int*) (e + 0x71);
 	while (main_RunFrameLoop((void*) d2_RunHolzfaellerInteriorHud, 0x67fff) != 0) {
 		if (d2_SelectedEntityUiFlags & 0x200) {
-			lager = RegisterStatusText("contact_LAGER", g_14ad0f0, 0xe);
+			lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
 			holz = RegisterStatusText("contact_PRODUKTION_HOLZ", g_14ad288, 0x13);
 			gelage = RegisterStatusText("contact_GELAGE", g_14ad0e8, 0x16);
-			transport = RegisterStatusText("contact_TRANSPORT", g_14ad100, 0x15);
+			transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
 			zs = RegisterStatusText("ob_ZIELSCHEIBE", g_14abc2c, 0xc);
 			sp = RegisterStatusText("ob_STROHPUPPE", g_14abc30, 0xc);
 		}

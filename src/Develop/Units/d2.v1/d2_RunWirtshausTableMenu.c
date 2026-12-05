@@ -85,8 +85,8 @@ ready:
 	for (;;) {
 		d2_OpenContactEinkaufPanel(app);
 		if ((d2_SelectedEntityUiFlags & 0x200) != 0) {
-			first = RegisterStatusText(str_contact_TRANSPORT, g_14ad100, 0x15);
-			second = RegisterStatusText(str_contact_LAGER, g_14ad0f0, 0xe);
+			first = RegisterStatusText(str_contact_TRANSPORT, d2_ContactTransportTextId, 0x15);
+			second = RegisterStatusText(str_contact_LAGER, d2_ContactLagerTextId, 0xe);
 			third = RegisterStatusText(str_ob_MEISTERBRIEF, g_14a7d28, 0x16);
 #if defined(REBREW_GOLDDE)
 			/* DE pushes ob_KARTENTISCH directly at 0x5886b4. */
