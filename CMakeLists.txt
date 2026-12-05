@@ -394,7 +394,7 @@ if(REBREW_BUILD_SERVERDE)
       --first-va adler32.c=0x10001000
       --first-va crc32.c=0x100011d0
       --first-va deflate.c=0x10001310
-      --first-va gzio.c=0x100035e0
+      --first-va gzio.c=0x100034b0
       --first-va infblock.c=0x10003ae0
       --first-va infcodes.c=0x10004890
       --first-va inffast.c=0x10004ff0
@@ -1138,7 +1138,8 @@ if (MSVC_FOR_DECOMP)
     set_source_files_properties("${_SERVERDE_EXP}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
     target_sources(server_de_dll PRIVATE "${_SERVERDE_EXP}")
     set_property(TARGET server_de_dll APPEND PROPERTY LINK_DEPENDS
-      "${PROJECT_SOURCE_DIR}/layout/server_de.dll/native-archive-includes.rsp")
+      "${PROJECT_SOURCE_DIR}/layout/server_de.dll/native-archive-includes.rsp"
+      "${PROJECT_SOURCE_DIR}/layout/server_de.dll/common-data-order.txt")
     set_property(TARGET server_de_dll PROPERTY RULE_LAUNCH_LINK
       "\"${CMAKE_COMMAND}\" -E env SOURCE_DATE_EPOCH=${_SERVERDE_LINK_EPOCH}")
     target_link_options(server_de_dll PRIVATE

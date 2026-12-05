@@ -1,6 +1,9 @@
 crc_table
+deflate_copyright
 configuration_table
 border
+mark
+inflate_copyright
 cplens
 cplext
 cpdist
@@ -15,10 +18,17 @@ _dist_code
 _length_code
 base_length
 base_dist
+unz_copyright
 g_const_1_over_32767
 g_const_neg_1_0
 g_const_0_0
 _real@3f800000
+g_file_extension_names
+g_type_adjustments
+g_type_adjustments_count
+g_type_adjustments_secondary
+g_type_adjustments_secondary_count
+g_type_multipliers
 _real@447a0000
 g_const_2
 _real@408f400000000000
@@ -33,9 +43,11 @@ _real@40000000
 _real@41f00000
 _real@40e00000
 g_const_0_001
+g_cost_rate_table
 g_const_0_25
 g_game_speed_table
 g_output_share
+g_output_adjustments
 g_worker_entry_count
 g_field_worker_count
 g_field_entry_count
@@ -49,6 +61,7 @@ _real@41000000
 _real@40800000
 g_const_half
 _real@3ff0000000000000
+g_interval_values
 g_dynasty_initial_trait_offset
 g_const_0_2
 g_player_trait_ranges
