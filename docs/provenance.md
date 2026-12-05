@@ -37968,3 +37968,17 @@ operands to the canonical stub slot. Receipts:
 Decision owner: user readability/structure goal.
 
 - 2026-12-05 | German server reproduction requested by maci. Shared the transmit queue with the three clients and replaced the undersized packet, status and staging stubs with the native array extents. Verified all 672 bytes of the three German object contributions against each original client after resolving every operand. The German link discards the routines and their storage. It adds 32 input fixups, reserves 59,604 of 61,236 bytes, and differs only at file offsets 0x260 and 0x261. The historical input choice is inferred. Both clients linked, the English identity gate passed, all 314 German function verdicts held and all 775 data comparisons passed. The 13 affected client type bindings passed their compiler assertions with unchanged defining-source and reference hashes. All five lints passed. The suite passed 120 tests and nine subtests with five fixture warnings.
+
+## 2026-12-05: replace leftover address labels in Error-adjacent comments
+
+Change: Updated three comments that still named already-renamed globals by
+their old address labels: `d2_RenderToSurface`, `d3_ActiveFogPalette`, and
+`d3_FrustumCornerRays`.
+
+Reason: comments were the last address-shaped references after the code and
+metadata already used the evidenced names.
+
+Evidence: comment-only edits; `rebrew lint --all-targets` 0/0. No compiler or
+link step required.
+
+Decision owner: user readability/structure goal.

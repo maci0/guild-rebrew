@@ -1,5 +1,5 @@
 
-/* Guarded COM call: if g_007725ec is set, call [ecx+0x1c] with it. */
+/* Guarded COM call: if d2_RenderToSurface is set, call [ecx+0x1c] with it. */
 extern int d2_RenderToSurface; /* 0x007725ec */
 typedef void (__stdcall *comfn_t)(int self);
 

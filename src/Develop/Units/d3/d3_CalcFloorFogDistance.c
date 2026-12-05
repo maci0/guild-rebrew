@@ -1,5 +1,5 @@
 /* Quad/frustum clipping test against the basis matrix at camRot and the five
- * stored planes (0xfc2960 in Gold, g_10425a0 in GoldTL), returning the nearest
+ * stored planes (d3_FrustumCornerRays), returning the nearest
  * positive crossing. */
 
 #include <math.h>
