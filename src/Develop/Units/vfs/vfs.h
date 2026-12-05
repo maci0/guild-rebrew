@@ -86,7 +86,7 @@ extern char txt_TextRecords[][0x50];
 void txt_TrimTrailingSpaces(char* s);
 unsigned int vfs_CalcCrc32(unsigned char* buf, unsigned int n);
 extern char vfs_CaseSensitive;
-int vfs_FileExists(int a);
+int vfs_FileExists(char* path);
 char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags);
 char vfs_ReadBmpInfo(const char* name, int* width, int* height, int* bpp);
 int vfs_ReadByte(void* a, void* b);

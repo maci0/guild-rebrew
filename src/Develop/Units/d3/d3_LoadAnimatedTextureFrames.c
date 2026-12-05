@@ -2,12 +2,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "Develop/Units/vfs/vfs.h"
 
 #if defined(REBREW_GOLD)
 
 #include "Develop/Units/d3/client_scene_resources.h"
 
-int vfs_FileExists(int);
 int d3_ResolveTexturePath(char*);
 
 /* ADDRESS: GOLD 0x00460370 */
@@ -52,7 +52,7 @@ void d3_LoadAnimatedTextureFrames(SCENE_RESOURCE* t, unsigned int style, unsigne
 					*q = 0;
 				}
 				sprintf(name, "%s/%s%i.bmp", p, buf1, n + 1);
-				if (vfs_FileExists((int) name) != 0) {
+				if (vfs_FileExists(name) != 0) {
 					sprintf(name, "%s%i", buf1, n + 1);
 					d3_LoadTexture(name, outStyle, flags, flags2);
 				} else {
@@ -116,7 +116,6 @@ typedef struct Col {
 	unsigned char d;
 } Col;
 
-char vfs_FileExists(char*);
 char* d3_FindTextureByName(const char*);
 int d3_ResolveTexturePath(char*);
 Tex* d3_LoadOrReuseTexture(char*, Col, unsigned int, unsigned int);
@@ -165,7 +164,8 @@ void d3_LoadAnimatedTextureFrames(Tex* t, Col c, unsigned int flags, unsigned in
 					*q = 0;
 				}
 				sprintf(name, "%s/%s%i.bmp", p, buf1, n + 1);
-				if (vfs_FileExists(name) != 0) {
+				/* The native caller tests the low byte of the boolean result. */
+				if ((char) vfs_FileExists(name) != 0) {
 					sprintf(name, "%s%i", buf1, n + 1);
 					d3_LoadOrReuseTexture(name, out, flags, flags2);
 				} else {
