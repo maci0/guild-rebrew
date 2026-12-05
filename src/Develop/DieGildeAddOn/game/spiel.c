@@ -3293,60 +3293,15 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 }
 #pragma optimize("", on)
 #endif
-/* Client-only: the building's market store, else its first store item
- * (discarded). */
-void* gm_FindBuildingStore(unsigned char* building)
-{
-	unsigned char* type;
-	unsigned short* slot;
-	void* found;
-	int category;
-	int item;
-	int i;
-
-	found = 0;
-	category = gm_GetBuildingTypeCategory(building[0]);
-	type = (unsigned char*) g_entity_type_table + building[0] * 0x24d;
-	if (category == 1 || category == 7 || category == 8) {
-		if (type[0] == 0x1d) {
-			item = 0x205;
-		}
-		else if (type[0] == 0x16) {
-			item = 0x12e;
-		}
-		else if (type[0] == 4) {
-			item = 0x54;
-		}
-		else if (type[0] == 0x1f) {
-			item = 0xfd;
-		}
-		else {
-			item = 0;
-		}
-		if (item != 0) {
-			found = gm_ff_Objekt(*(int*) (building + 0x5d), 1, 0, item);
-			if (found != 0) {
-				return found;
-			}
-		}
-	}
-	else if (category == 4) {
-		return gm_ff_Objekt(*(int*) (building + 0x5d), 1, 0, 0xf7);
-	}
-	else if (gm_CheckEntityType(building) != 0) {
-		return gm_ff_Objekt(*(int*) (building + 0x5d), 1, 0, 0xfd);
-	}
-	slot = (unsigned short*) (type + 0x23);
-	for (i = 0; i < 0x40; i++, slot++) {
-		if (*slot != 0xffff) {
-			item = *slot & 0x7fff;
-			if (g_item_def_table[item * 0x41] == 2 && item != 0xfd) {
-				return gm_ff_Objekt(*(int*) (building + 0x5d), 1, 0, item);
-			}
-		}
-	}
-	return found;
-}
+#if defined(REBREW_SERVER)
+#define lpGebaeudePROT g_entity_type_table
+#define lpObjektePROT g_item_def_table
+#define gm_QueryEntities gm_ff_Objekt
+#include "gm_FindBuildingPrimarySlot.c"
+#undef gm_QueryEntities
+#undef lpObjektePROT
+#undef lpGebaeudePROT
+#endif
 
 /* ADDRESS: GOLDDE 0x004efeb0 */
 /* ADDRESS: SERVERDE 0x10016040 */
@@ -3487,20 +3442,11 @@ void* gm_SearchTable67(int id)
 	return 0;
 }
 
-/* Client-only (TL 0x504eb0, discarded): the building type whose name is name, or 0. */
-int gm_FindBuildingTypeByName(char* name)
-{
-	int i;
-
-	for (i = 0; i < 0x58; i++) {
-		if (strcmpi(name, g_entity_type_table + i * 0x24d + 1) == 0) {
-			return i;
-		}
-	}
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_FindBuildingTypeByName(): unknown building", 1);
-	return 0;
-}
+#if defined(REBREW_SERVER)
+#define lpGebaeudePROT g_entity_type_table
+#include "gm_FindGebaeudePrototypeByName.c"
+#undef lpGebaeudePROT
+#endif
 
 /* Client-only building-type queries (discarded). */
 
@@ -3547,6 +3493,12 @@ int gm_CheckEntityType(unsigned char* entity_ptr)
 	}
 	return 0;
 }
+
+#if defined(REBREW_SERVER)
+#define lpObjektePROT g_item_def_table
+#include "gm_GetWareIconId.c"
+#undef lpObjektePROT
+#endif
 
 /* Client-only: the residents of `building` grouped by trade: two worker
  * lists (the building type's two trades), the master's index and the other
