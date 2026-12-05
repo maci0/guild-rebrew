@@ -35,7 +35,7 @@ extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_DialogCloseRequested;
 extern int g_7e242c;
-extern int g_7e2468;
+extern int d2_PlayerHeadIcon;
 extern int main_LoopFlags;
 
 #if defined(REBREW_GOLD)
@@ -58,7 +58,7 @@ void hst_SetHistoryScrollMode(unsigned char);
 #define io_LastKeyScancode (*(char*)0x1468410)
 #define d2_SuppressOverlay (*(int*)0x6ed9d4)
 #define g_7e242c (*(int*)0x75e5ec)
-#define g_7e2468 (*(int*)0x75e628)
+#define d2_PlayerHeadIcon (*(int*)0x75e628)
 #define main_LoopFlags (*(int*)0x760638)
 #define HISTORY_MODE_ADDRESS 0x6f365c
 #define HISTORY_SCROLL_MODE_VALUE (*(unsigned char*)0x6f0724)
@@ -240,7 +240,7 @@ label_53df85:
 								*(int *) HISTORY_STATS_ADDRESS = *p;
 								*(char *) (HISTORY_STATS_ADDRESS + 4) = *(unsigned short *) &p[1];
 #endif
-								g_7e2468 =
+								d2_PlayerHeadIcon =
 								    gm_FindHeadIconIndex((const char *) HISTORY_HEAD_NAME_ADDRESS) + 0x639;
 								goto label_53df85;
 							}

@@ -4,7 +4,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/ch_character_record.h"
-extern int io_RightButtonReleased, d2_CurrentElementId, g_7e2468;
+extern int io_RightButtonReleased, d2_CurrentElementId, d2_PlayerHeadIcon;
 extern char str_empty[], d2_PlayerGender;
 void ch_SetVisible(void* obj, int value);
 void ch_SetToDummy(void* obj, void* dev);
@@ -35,7 +35,7 @@ char* d3_FindSceneObjectGold(char*, int, char*, char*);
 #define d2_CurrentElementId (*(int*)0x5fe710)
 #define d2_DialogButtonAction (*(int*)0xf8a668)
 #define d2_DialogCloseRequested (*(int*)0x6f22a0)
-#define g_7e2468 (*(int*)0x75e628)
+#define d2_PlayerHeadIcon (*(int*)0x75e628)
 #define d2_PlayerGender (*(char*)0x75e5a8)
 #define str_empty ((char*)0x631090)
 #define MODEL_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].value_04c)
@@ -189,7 +189,7 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 			}
 			obj = 0;
 			strcpy(MODEL_SELECTION_NAME, name);
-			g_7e2468 = gm_FindHeadIconIndex(name) + 0x639;
+			d2_PlayerHeadIcon = gm_FindHeadIconIndex(name) + 0x639;
 			obj = ch_CreateAtPosition(name, pos);
 			ch_SetToDummy(obj, dev);
 			ch_SetVisible(obj, 0);

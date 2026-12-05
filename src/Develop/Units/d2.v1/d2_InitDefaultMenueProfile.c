@@ -21,7 +21,7 @@ extern char d2_PlayerFaith;
 extern char d2_PlayerFirstName[];
 extern char d2_PlayerFamilyName[];
 extern char g_7e2430[5];
-extern int g_7e2468;
+extern int d2_PlayerHeadIcon;
 extern char* g_14b4fa8;
 extern char* g_14b4fac;
 extern char str_patrizier_MANN2[];
@@ -43,7 +43,7 @@ void d2_InitDefaultMenueProfile(void)
 	d2_PlayerCoatOfArms = 0x59a;
 	(*(unsigned char*)&d2_PlayerGender) = 0;
 	(*(unsigned char*)&d2_PlayerFaith) = 0;
-	g_7e2468 = gm_FindHeadIconIndex(str_patrizier_MANN2) + 0x639;
+	d2_PlayerHeadIcon = gm_FindHeadIconIndex(str_patrizier_MANN2) + 0x639;
 	strcpy(d2_PlayerFirstName, g_14b4fa8);
 	strcpy(d2_PlayerFamilyName, g_14b4fac);
 	r = gm_GetStatRecord((*(unsigned char*)&g_7e23e3));
