@@ -1,8 +1,8 @@
 # Build and compare
 
-Build and verify `server.dll` against the original. See
-[client comparison builds](../stubs/README.md) for the EXEs and
-[current work](TODO.md) for the latest measurements.
+The English and German editions both produce a file named `server.dll`. Set up
+the shared environment below, then follow the recipe for your edition.
+[English server](#build-the-server) · [German v2.06 server](#build-the-german-server) · [Client comparison builds](../stubs/README.md)
 
 ## Prerequisites
 
@@ -47,11 +47,13 @@ Supply your own game files at these ignored paths. These are the reference hashe
 | Path | Bytes | SHA-256 |
 | --- | ---: | --- |
 | `original/Server/server.dll` | 286,720 | `3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1` |
+| `original/de/server.dll` | 266,240 | `b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06` |
 | `original/Europa1400Gold_TL.exe` | 2,850,888 | `6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45` |
 | `original/Europa1400Gold.exe` | 2,301,952 | `7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8` |
 
-Only the DLL is needed for the server recipe. A different hash is a different
-reference, even if the filename agrees.
+Each server recipe uses its own edition's DLL. CMake reads the reference PE
+timestamps during configuration. The German build also needs the import
+libraries listed in its recipe.
 
 ## Prepare compiler images
 
@@ -62,16 +64,14 @@ git clone https://github.com/maci0/recompile-toolchains.git ../recompile-toolcha
 export REBREW_TOOLCHAINS_DIR="$PWD/../recompile-toolchains"
 ```
 
-Build the two server images:
+Prepare the linker and CRT image for both editions.
 
 ```sh
-uv run --frozen rebrew toolchain build msvc-6.0-sp5
 uv run --frozen rebrew toolchain build msvc-6.0-sp5-crt
 ```
 
-The server compiles with plain VC6 SP5, `/MT` and LIBCMT. Its link uses the
-`msvc-6.0-sp5-crt` image. [Build facts](general-knowledge.md#configured-build)
-cover the client compiler/runtime contexts.
+Each recipe below prepares its edition's VC6 compiler image. Both editions
+use `/MT` and link LIBCMT. [Build facts](general-knowledge.md#configured-build)
 
 The `-docker.cmake` toolchain filename is historical: the driver runs the
 configured backend. Its header comment and the gate's recovery hint still say
@@ -81,9 +81,11 @@ Docker and use `--toolchain`, which needs CMake 3.21+. The commands below use th
 
 ## Build the server
 
-Use a fresh build directory:
+Build the plain VC6 SP5 compiler image for the English edition and configure
+a fresh build directory.
 
 ```sh
+uv run --frozen rebrew toolchain build msvc-6.0-sp5
 uv run --frozen cmake -G "Unix Makefiles" -S . -B build/server-example \
   -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-docker.cmake" \
   -DCMAKE_BUILD_TYPE=Release \
@@ -137,9 +139,13 @@ separately; see [measurement rules](measure-traps.md).
 
 ## Build the German server
 
-The German v2.06 `server.dll` (target `server_de.dll`, reference
-`original/de/server.dll`, SHA-256 `b341730b...`) links from the same tree with
-`-DREBREW_BUILD_SERVERDE=ON`. It also needs the `msvc-6.0-sp5-pp` image:
+Before configuring, put the German v2.06 DLL at `original/de/server.dll`
+and the Visual Studio .NET 2003 Platform SDK import libraries in
+`references/vs2003-psdk/lib/`. Check the library hashes against the
+[Platform SDK input list](platform-sdk-inputs.md#local-files).
+
+Prepare the shared linker image as described above, then build the VC6 SP5
+Processor Pack compiler image. Use a separate build directory for this edition.
 
 ```sh
 uv run --frozen rebrew toolchain build msvc-6.0-sp5-pp
@@ -149,16 +155,21 @@ uv run --frozen cmake -G "Unix Makefiles" -S . -B build/serverde \
   -DREBREW_BUILD_SERVER=OFF -DREBREW_BUILD_SERVERDE=ON \
   -DREBREW_BUILD_GOLD=OFF -DREBREW_BUILD_GOLDTL=OFF \
   -DREBREW_DEBUG_INFO=OFF
-uv run --frozen cmake --build build/serverde --parallel "$(nproc)"
-cmp original/de/server.dll build/serverde/server.dll
-uv run --frozen rebrew binary score --built build/serverde/server.dll \
-  --target server_de.dll --json
+uv run --frozen cmake --build build/serverde --target server_de_dll --parallel "$(nproc)"
 ```
 
-Install the hash-checked Visual Studio .NET 2003 import libraries in
-`references/vs2003-psdk/lib` for the native import hints and thunk layout.
-See [Platform SDK inputs](platform-sdk-inputs.md). The German server shares the
-English data-owner files and selects German extents where the native operands
-establish them. The raw DLL is 266,240 bytes. Its SHA-256 is
+CMake writes `server.dll` and `server.map` in `build/serverde/`. Use
+`server_de.dll` as the Rebrew target name. Compare the raw DLL and run the
+data and whole-binary checks against the same file.
+
+```sh
+cmp original/de/server.dll build/serverde/server.dll
+sha256sum build/serverde/server.dll
+uv run --frozen rebrew verify --target server_de.dll \
+  --built build/serverde/server.dll \
+  --data --whole-binary --raw-link --dry-run --json
+```
+
+For an exact build, `cmp` exits 0 and the 266,240-byte DLL has SHA-256
 `b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06`.
 See [how discarded functions determined the relocation section size](de/decisions.md#german-server-file-identity).

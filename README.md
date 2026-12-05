@@ -11,7 +11,7 @@ editions. The targets are the English `server.dll`, `Europa1400Gold_TL.exe`
 
 ## Start here
 
-- [Build and compare the server](docs/build.md) using the pinned environment and your own legally obtained game files.
+- Build and compare the [English server.dll](docs/build.md#build-the-server) or [German v2.06 server.dll](docs/build.md#build-the-german-server) with your own copy of the game.
 - [Build the client comparison scaffolds](stubs/README.md).
 - [Choose a reconstruction task](docs/TODO.md) and read the [project rules](AGENTS.md).
 - [Find contributor guides, research and release notes](docs/README.md).
@@ -20,12 +20,15 @@ editions. The targets are the English `server.dll`, `Europa1400Gold_TL.exe`
 
 Both server DLLs match their shipped files byte for byte. The English DLL is
 286,720 bytes and the German v2.06 DLL is 266,240 bytes. The German raw link
-matches all 249 game functions, all 65 compiled library functions and all
-58,524 initialized data bytes. [Build and verify the German server](docs/build.md#build-the-german-server)
+matches all 249 game functions and all 65 compiled library functions. All
+58,524 initialized data bytes are verified, and all 674 tracked data records
+are at their original addresses. LINK reproduces the 61,236-byte virtual
+`.reloc` section directly. [How discarded functions determined its size](docs/de/decisions.md#german-server-file-identity)
 
-Both English client builds use placeholders and differ from their references.
-The charts show stored verdicts for all five targets and compare raw files
-where a build is available. [Current work](docs/TODO.md)
+The December 5 snapshot records C matches for 4,476 of 5,257 functions in
+English GoldTL, 3,272 of 4,414 in English Gold, and 3,858 of 4,851 in German
+GoldTL. Both English client builds still use placeholders. The German client
+has stored function verdicts and no raw build in this comparison. [Current work](docs/TODO.md)
 
 Code accounting includes libraries and padding. C function matches count object
 `EXACT`, linked `EXACT` and `RELOC` for game functions, excluding whole-function
