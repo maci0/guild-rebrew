@@ -3487,6 +3487,104 @@
     "name": "fcn.10018690"
   },
   {
+    "va": 268535552,
+    "size": 6,
+    "name": "fcn.10018700",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268535558,
+    "size": 6,
+    "name": "fcn.10018706",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268535564,
+    "size": 6,
+    "name": "fcn.1001870c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268535570,
+    "size": 6,
+    "name": "fcn.10018712",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268535576,
+    "size": 6,
+    "name": "fcn.10018718",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268535582,
+    "size": 6,
+    "name": "fcn.1001871e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268535588,
+    "size": 6,
+    "name": "fcn.10018724",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
     "va": 268535594,
     "size": 49,
     "name": "fcn.1001872a"
@@ -3555,6 +3653,20 @@
     "va": 268536803,
     "size": 45,
     "name": "fcn.10018be3"
+  },
+  {
+    "va": 268536848,
+    "size": 17,
+    "name": "fcn.10018c10",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 17,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
   },
   {
     "va": 268536865,
@@ -3715,6 +3827,20 @@
     "name": "fcn.1001925d"
   },
   {
+    "va": 268538553,
+    "size": 9,
+    "name": "fcn.100192b9",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 9,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
     "va": 268538562,
     "size": 164,
     "name": "fcn.100192c2"
@@ -3726,7 +3852,7 @@
   },
   {
     "va": 268538800,
-    "size": 254,
+    "size": 272,
     "name": "fcn.100193b0",
     "extent_history": [
       {
@@ -3735,6 +3861,20 @@
         "reason": "LIBCMT.LIB stock object extents for server_de.dll",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      },
+      {
+        "old_size": 254,
+        "new_size": 261,
+        "reason": "Include _strncpy tail (0x100194b0..0x100194b5) before alignment nops",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:06:45.587367+00:00"
+      },
+      {
+        "old_size": 261,
+        "new_size": 272,
+        "reason": "Include _strncpy trailing lea esp,[esp] alignment bytes up to 0x100194c0",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:19.987927+00:00"
       }
     ]
   },
@@ -3754,6 +3894,20 @@
         "reason": "LIBCMT.LIB stock object extents for server_de.dll",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268539392,
+    "size": 24,
+    "name": "fcn.10019600",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 24,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
       }
     ]
   },
@@ -3781,6 +3935,34 @@
     "va": 268539630,
     "size": 204,
     "name": "fcn.100196ee"
+  },
+  {
+    "va": 268539840,
+    "size": 821,
+    "name": "fcn.100197c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 821,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268540661,
+    "size": 329,
+    "name": "fcn.10019af5",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 329,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
   },
   {
     "va": 268540992,
@@ -3826,6 +4008,34 @@
     "va": 268542285,
     "size": 51,
     "name": "fcn.1001a14d"
+  },
+  {
+    "va": 268542336,
+    "size": 168,
+    "name": "fcn.1001a180",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 168,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268542504,
+    "size": 20,
+    "name": "fcn.1001a228",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 20,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
   },
   {
     "va": 268542524,
@@ -4127,6 +4337,20 @@
     "name": "fcn.1001cdc4"
   },
   {
+    "va": 268553700,
+    "size": 34,
+    "name": "fcn.1001cde4",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 34,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
     "va": 268553734,
     "size": 88,
     "name": "fcn.1001ce06",
@@ -4141,6 +4365,48 @@
     ]
   },
   {
+    "va": 268553822,
+    "size": 16,
+    "name": "fcn.1001ce5e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 16,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268553838,
+    "size": 35,
+    "name": "fcn.1001ce6e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 35,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268553873,
+    "size": 9,
+    "name": "fcn.1001ce91",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 9,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
     "va": 268553882,
     "size": 19,
     "name": "fcn.1001ce9a",
@@ -4151,6 +4417,48 @@
         "reason": "LIBCMT.LIB stock object extents for server_de.dll",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268553901,
+    "size": 15,
+    "name": "fcn.1001cead",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 15,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268553916,
+    "size": 189,
+    "name": "fcn.1001cebc",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 189,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268554105,
+    "size": 26,
+    "name": "fcn.1001cf79",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 26,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
       }
     ]
   },
@@ -4210,6 +4518,48 @@
         "reason": "LIBCMT.LIB stock object extents for server_de.dll",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268556523,
+    "size": 90,
+    "name": "fcn.1001d8eb",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 90,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268556613,
+    "size": 78,
+    "name": "fcn.1001d945",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 78,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268556691,
+    "size": 24,
+    "name": "fcn.1001d993",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 24,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
       }
     ]
   },
@@ -4283,6 +4633,20 @@
     ]
   },
   {
+    "va": 268558320,
+    "size": 224,
+    "name": "fcn.1001dff0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 224,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
     "va": 268558544,
     "size": 317,
     "name": "fcn.1001e0d0",
@@ -4293,6 +4657,34 @@
         "reason": "LIBCMT.LIB stock object extents for server_de.dll",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268558861,
+    "size": 318,
+    "name": "fcn.1001e20d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 318,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268559179,
+    "size": 58,
+    "name": "fcn.1001e34b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 58,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
       }
     ]
   },
@@ -4325,6 +4717,20 @@
     "va": 268560374,
     "size": 339,
     "name": "fcn.1001e7f6"
+  },
+  {
+    "va": 268560713,
+    "size": 129,
+    "name": "fcn.1001e949",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 129,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
   },
   {
     "va": 268560842,
@@ -4574,6 +4980,20 @@
     ]
   },
   {
+    "va": 268567341,
+    "size": 9,
+    "name": "fcn.1002032d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 9,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
     "va": 268567360,
     "size": 132,
     "name": "fcn.10020340",
@@ -4730,6 +5150,20 @@
     ]
   },
   {
+    "va": 268572560,
+    "size": 51,
+    "name": "fcn.10021790",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 51,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      }
+    ]
+  },
+  {
     "va": 268572612,
     "size": 63,
     "name": "fcn.100217c4"
@@ -4785,6 +5219,20 @@
         "reason": "LIBCMT.LIB stock object extents for server_de.dll",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268574880,
+    "size": 6,
+    "name": "fcn.100220a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T02:07:08.292442+00:00"
       }
     ]
   }

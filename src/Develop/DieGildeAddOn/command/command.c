@@ -4877,12 +4877,20 @@ int cm_ExAllocThemaPredigt(int cmd, char* result)
 	if (obj == 0) {
 		return 1;
 	}
+#if defined(REBREW_SERVERDE)
+	dst = obj + 0x1c;
+	f = 0x99099 * (unsigned char) *(char*) (cmd + 3);
+	*(int*) ((int) g_connections + 0x264208 + f * 4) = *(int*) (obj + 2);
+	obj[0x12] = 0x40;
+	memcpy(dst, cmd + 0x18, 7);
+#else
 	f = 0x99099 * (unsigned char) *(char*) (cmd + 3);
 	cmd += 0x18;
 	dst = obj + 0x1c;
 	*(int*) ((int) g_connections + 0x264208 + f * 4) = *(int*) (obj + 2);
 	obj[0x12] = 0x40;
 	memcpy(dst, cmd, 7);
+#endif
 	obj[0x22] = 0;
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\command.c", 0x40db,
 	                   "cm_ExAllocThemaPredigt(): Executed", 1);
