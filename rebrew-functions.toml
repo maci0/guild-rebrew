@@ -1067002,7 +1067002,6 @@ name = "gv_MoveSlotEntry"
 kind = "FUNCTION"
 symbol = "_gv_MoveSlotEntry"
 size = 668
-toolchain = "msvc-6.0-sp5-pp"
 status = "EXACT"
 updated_by = "verify"
 updated_at = "2026-12-05T04:56:35+00:00"
@@ -1067533,7 +1067532,6 @@ blocker = "Matches RELOC with plain msvc-6.0-sp5 (--toolchain --no-promote) but 
 status = "EXACT"
 updated_by = "verify"
 updated_at = "2026-12-05T09:31:57+00:00"
-toolchain = "msvc-6.0-sp5-pp"
 
 ["SERVERDE.0x10014f90".verification]
 source_hash = "f5efe488452b03b309e0ed62163ee17bc87a4f9079a6d2671dd632e6f994734e"
@@ -1069159,7 +1069157,6 @@ status = "EXACT"
 similarity = 100.0
 updated_by = "test"
 updated_at = "2026-12-03T08:34:22+00:00"
-toolchain = "msvc-6.0-sp5-pp"
 
 ["SERVERDE.0x10014f00".verification]
 source_hash = "f5efe488452b03b309e0ed62163ee17bc87a4f9079a6d2671dd632e6f994734e"
@@ -1069559,7 +1069556,6 @@ size = 125
 status = "EXACT"
 updated_by = "verify"
 updated_at = "2026-12-05T09:31:57+00:00"
-toolchain = "msvc-6.0-sp5-pp"
 
 ["SERVERDE.0x10014f10".verification]
 source_hash = "f5efe488452b03b309e0ed62163ee17bc87a4f9079a6d2671dd632e6f994734e"
