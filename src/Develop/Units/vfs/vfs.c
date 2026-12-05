@@ -1387,12 +1387,6 @@ char vfs_RemoveFile(char* path, VFS_DIR* root)
 /* Opens path below root (TL client 0x42ff50; its messages name it vfs:Open and vfs_Tfopen). mode letters:
  * R or W read or write, B or T binary or text, Z or N gzip or plain. A file inside a zip archive opens as
  * the archive member; a loose or new file through gzopen or fopen. */
-/* Opens path below root (TL client 0x42ff50; its messages name it vfs:Open and vfs_Tfopen). mode letters:
- * R or W read or write, B or T binary or text, Z or N gzip or plain. A file inside a zip archive opens as
- * the archive member; a loose or new file through gzopen or fopen. */
-/* Opens path below root (TL client 0x42ff50; its messages name it vfs:Open and vfs_Tfopen). mode letters:
- * R or W read or write, B or T binary or text, Z or N gzip or plain. A file inside a zip archive opens as
- * the archive member; a loose or new file through gzopen or fopen. */
 void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 {
 	extern int unzGoToFilePos(char* file, unsigned long pos, unsigned long num);
