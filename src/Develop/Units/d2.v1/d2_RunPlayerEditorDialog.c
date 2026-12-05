@@ -4,8 +4,8 @@
 
 #include "Develop/Units/d3/d3_object_view_tl.h"
 extern char io_GameIniPath[];      /* ini file path */
-extern char g_7e23ea[];      /* first name buffer (0x20) */
-extern char g_7e240a[];      /* family name buffer (0x20) */
+extern char d2_PlayerFirstName[];      /* first name buffer (0x20) */
+extern char d2_PlayerFamilyName[];      /* family name buffer (0x20) */
 extern char io_LastKeyScancode;       /* last pressed key */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -18,9 +18,9 @@ extern int g_102cbcc[];
 extern char d2_WindowMetricsView[];
 extern char d2_MenuPlayerSetup[];
 extern unsigned char g_7e23e1; extern unsigned char g_7e23e2;
-extern int g_7e23e4;
-extern char g_7e23e8;
-extern char g_7e23e9;
+extern int d2_PlayerCoatOfArms;
+extern char d2_PlayerGender;
+extern char d2_PlayerFaith;
 extern int g_14abe74;
 extern int g_14abe78;
 extern int g_14abe80;
@@ -121,11 +121,11 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	redraw = 1;
 	result = 0;
 	sel = 0;
-	GetPrivateProfileStringA("Network", "Name", "Vorname", g_7e23ea, 0x20, io_GameIniPath);
-	GetPrivateProfileStringA("Network", "Familienname", "Nachname", g_7e240a, 0x20, io_GameIniPath);
-	g_7e23e4 = GetPrivateProfileIntA("Network", "Wappen", 0, io_GameIniPath) + 0x59a;
-	g_7e23e8 = GetPrivateProfileIntA("Network", "Geschlecht", 0, io_GameIniPath);
-	g_7e23e9 = GetPrivateProfileIntA("Network", "Glauben", 0, io_GameIniPath);
+	GetPrivateProfileStringA("Network", "Name", "Vorname", d2_PlayerFirstName, 0x20, io_GameIniPath);
+	GetPrivateProfileStringA("Network", "Familienname", "Nachname", d2_PlayerFamilyName, 0x20, io_GameIniPath);
+	d2_PlayerCoatOfArms = GetPrivateProfileIntA("Network", "Wappen", 0, io_GameIniPath) + 0x59a;
+	d2_PlayerGender = GetPrivateProfileIntA("Network", "Geschlecht", 0, io_GameIniPath);
+	d2_PlayerFaith = GetPrivateProfileIntA("Network", "Glauben", 0, io_GameIniPath);
 	h = d2_LoadForm(0, 0, "Menu\\CHOOSEPLAYER");
 	D2_CENTER_DIALOG_WINDOWS(h);
 	txt_GetCitySelectInfo((char*) ADDR_9BAA76, text);
@@ -159,10 +159,10 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	}
 	d2_SetForm(h, 6);
 	elem6 = d2_GetWindowListItem(h, 6, io_AppendText((char*) (0x7e)));
-	d2_SetElementValue(first, g_7e23ea);
-	d2_SetElementValue(second, g_7e240a);
+	d2_SetElementValue(first, d2_PlayerFirstName);
+	d2_SetElementValue(second, d2_PlayerFamilyName);
 	for (i = 0; i < 8; i++) {
-		if (D2_CTL_V008(ids[i]) == g_7e23e4) {
+		if (D2_CTL_V008(ids[i]) == d2_PlayerCoatOfArms) {
 			d2_SelectRadioGroup(group, i);
 			break;
 		}
@@ -170,9 +170,9 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	d2_SetBildArgument(first, 0xc);
 	d2_SetBildArgument(second, 0xc);
 	w8 = d2_CreateRadioGroup(2, sex0, sex1);
-	d2_SelectRadioGroup(w8, (*(int*) &g_7e23e8) & 0xff);
+	d2_SelectRadioGroup(w8, (*(int*) &d2_PlayerGender) & 0xff);
 	w24 = d2_CreateRadioGroup(2, faith0, faith1);
-	d2_SelectRadioGroup(w24, g_7e23e9 & 0xff);
+	d2_SelectRadioGroup(w24, d2_PlayerFaith & 0xff);
 	d2_ResetSelectionAndInput();
 	io_LastKeyScancode = 0;
 	for (i = 0; i < 8; i++)
@@ -240,7 +240,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 		if (sel == 0) {
 			if (io_LastKeyScancode == 0x1c) {
 				s = d2_GetControlValue(first);
-				strcpy(g_7e23ea, s);
+				strcpy(d2_PlayerFirstName, s);
 				sel = 1;
 				redraw = 1;
 				io_LastKeyScancode = 0;
@@ -249,7 +249,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 		else if (sel == 1) {
 			if (io_LastKeyScancode == 0x1c) {
 				s = d2_GetControlValue(second);
-				strcpy(g_7e240a, s);
+				strcpy(d2_PlayerFamilyName, s);
 				sel = 2;
 				redraw = 1;
 				io_LastKeyScancode = 0;
@@ -259,12 +259,12 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 			d2_UpdateRadioGroup(w8);
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == sex0) {
-					g_7e23e8 = 0;
+					d2_PlayerGender = 0;
 					sel = 3;
 					redraw = 1;
 				}
 				else if (d2_CurrentElementId == sex1) {
-					g_7e23e8 = 1;
+					d2_PlayerGender = 1;
 					sel = 3;
 					redraw = 1;
 				}
@@ -274,12 +274,12 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 			d2_UpdateRadioGroup(w24);
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == faith1) {
-					g_7e23e9 = 1;
+					d2_PlayerFaith = 1;
 					sel = 4;
 					redraw = 1;
 				}
 				else if (d2_CurrentElementId == faith0) {
-					g_7e23e9 = 0;
+					d2_PlayerFaith = 0;
 					sel = 4;
 					redraw = 1;
 				}
@@ -306,7 +306,7 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 			d2_MenuPlayerSetup[0] = 0;
 			(*(char *)&g_7e23e1) = 0;
 			(*(char *)&g_7e23e2) = 0x12;
-			g_7e23e4 = D2_CTL_V008(g_102cbcc[group * 35 + d2_RadioGroupItems[group * 35]]);
+			d2_PlayerCoatOfArms = D2_CTL_V008(g_102cbcc[group * 35 + d2_RadioGroupItems[group * 35]]);
 			if (gm_SelectedMissionIndex != -1 && param != 0) {
 				result = 1;
 			} else {
@@ -319,13 +319,13 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 			d2_ClearRadioGroup(w24);
 			d2_ClearRadioGroup(group);
 			D2_DESTROY_FORM(h);
-			WritePrivateProfileStringA("Network", "Name", g_7e23ea, io_GameIniPath);
-			WritePrivateProfileStringA("Network", "Familienname", g_7e240a, io_GameIniPath);
-			itoa(g_7e23e4 - 0x59a, digit, 10);
+			WritePrivateProfileStringA("Network", "Name", d2_PlayerFirstName, io_GameIniPath);
+			WritePrivateProfileStringA("Network", "Familienname", d2_PlayerFamilyName, io_GameIniPath);
+			itoa(d2_PlayerCoatOfArms - 0x59a, digit, 10);
 			WritePrivateProfileStringA("Network", "Wappen", digit, io_GameIniPath);
-			itoa((*(int*) &g_7e23e8) & 0xff, digit, 10);
+			itoa((*(int*) &d2_PlayerGender) & 0xff, digit, 10);
 			WritePrivateProfileStringA("Network", "Geschlecht", digit, io_GameIniPath);
-			itoa(g_7e23e9 & 0xff, digit, 10);
+			itoa(d2_PlayerFaith & 0xff, digit, 10);
 			WritePrivateProfileStringA("Network", "Glauben", digit, io_GameIniPath);
 			return result;
 		}

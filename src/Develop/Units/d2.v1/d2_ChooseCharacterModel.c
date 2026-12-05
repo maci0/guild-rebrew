@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/ch_character_record.h"
 extern int io_RightButtonReleased, d2_CurrentElementId, g_7e2468;
-extern char str_empty[], g_7e23e8;
+extern char str_empty[], d2_PlayerGender;
 void ch_SetVisible(void* obj, int value);
 void ch_SetToDummy(void* obj, void* dev);
 void ch_DestroyCharacter(void* obj);
@@ -36,7 +36,7 @@ char* d3_FindSceneObjectGold(char*, int, char*, char*);
 #define d2_DialogButtonAction (*(int*)0xf8a668)
 #define d2_DialogCloseRequested (*(int*)0x6f22a0)
 #define g_7e2468 (*(int*)0x75e628)
-#define g_7e23e8 (*(char*)0x75e5a8)
+#define d2_PlayerGender (*(char*)0x75e5a8)
 #define str_empty ((char*)0x631090)
 #define MODEL_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].value_04c)
 #define MODEL_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].flags_1c0)
@@ -174,7 +174,7 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 				} while (((CH_CHARACTER_RECORD*) obj)->f_128.s32 != 0);
 				ch_DestroyCharacter(obj);
 			}
-			if (g_7e23e8 == 0) {
+			if (d2_PlayerGender == 0) {
 				idx = idx % count;
 				if (idx < 0) {
 					idx = count - 1;

@@ -1,9 +1,9 @@
-extern char g_7e23ea[];
-extern char g_7e240a[];
+extern char d2_PlayerFirstName[];
+extern char d2_PlayerFamilyName[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_7e23e4;
-extern char g_7e23e8;
-extern char g_7e23e9;
+extern int d2_PlayerCoatOfArms;
+extern char d2_PlayerGender;
+extern char d2_PlayerFaith;
 extern char g_7e23e3;
 
 
@@ -15,17 +15,17 @@ void d2_ShowChooseProfessionDialog(int);
 
 int d2_RunCreatePlayerWizard(char* p, char* s)
 {
-	strcpy(g_7e23ea, p + 0x30);
-	strcpy(g_7e240a, s);
+	strcpy(d2_PlayerFirstName, p + 0x30);
+	strcpy(d2_PlayerFamilyName, s);
 	strcpy(d2_SelectedPlayerName, "Eurer Stadt");
 	d2_RunChoosePlayerDialog(0xc6, 1);
 	d2_ShowChooseProfessionDialog(0xc6);
-	strcpy(p + 0x30, g_7e23ea);
-	strcpy(s, g_7e240a);
+	strcpy(p + 0x30, d2_PlayerFirstName);
+	strcpy(s, d2_PlayerFamilyName);
 	*(short*) (p + 0xa) = 0x12;
-	*(int*) (p + 0x54) = g_7e23e4;
-	p[9] = g_7e23e8;
-	p[0xc] = g_7e23e9;
+	*(int*) (p + 0x54) = d2_PlayerCoatOfArms;
+	p[9] = d2_PlayerGender;
+	p[0xc] = d2_PlayerFaith;
 	p[0x164] = g_7e23e3;
 	return 1;
 }

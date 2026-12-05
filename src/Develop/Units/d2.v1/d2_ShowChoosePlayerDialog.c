@@ -8,11 +8,11 @@ extern char d2_WindowMetricsView[];
 extern char d2_MenuPlayerSetup[];
 extern unsigned char g_7e23e1;
 extern unsigned char g_7e23e2;
-extern int g_7e23e4;
-extern char g_7e23e8;
-extern char g_7e23e9;
-extern char g_7e23ea[];
-extern char g_7e240a[];
+extern int d2_PlayerCoatOfArms;
+extern char d2_PlayerGender;
+extern char d2_PlayerFaith;
+extern char d2_PlayerFirstName[];
+extern char d2_PlayerFamilyName[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -66,7 +66,7 @@ unsigned int d2_ShowChoosePlayerDialog(int a0)
 		((D2_CONTROL_TL*) d2_Controls)[slot].value_060 = 1;
 	}
 	for (i = 0; i < 8; i++) {
-		if (g_7e23e4 == i + 0x59a) {
+		if (d2_PlayerCoatOfArms == i + 0x59a) {
 			slot = items[i];
 			((D2_CONTROL_TL*) d2_Controls)[slot].disabled = 1;
 			((D2_CONTROL_TL*) d2_Controls)[slot].value_068 = 1;
@@ -90,11 +90,11 @@ unsigned int d2_ShowChoosePlayerDialog(int a0)
 	w4 = d2_GetWindowListItem(win, 0, 5);
 	*(unsigned int*) (d2_BildArgument2 + ((D2_CONTROL_TL*) d2_Controls)[w3].value_088 * 0x160) = 0xc;
 	*(unsigned int*) (d2_BildArgument2 + ((D2_CONTROL_TL*) d2_Controls)[w4].value_088 * 0x160) = 0xc;
-	if (g_7e23ea[0]) {
-		d2_CreateGuiWindow(w3, g_7e23ea);
-		d2_CreateGuiWindow(w4, g_7e240a);
+	if (d2_PlayerFirstName[0]) {
+		d2_CreateGuiWindow(w3, d2_PlayerFirstName);
+		d2_CreateGuiWindow(w4, d2_PlayerFamilyName);
 		for (i = 0; i < 8; i++) {
-			if (((D2_CONTROL_TL*) d2_Controls)[items[i]].value_008 == g_7e23e4) {
+			if (((D2_CONTROL_TL*) d2_Controls)[items[i]].value_008 == d2_PlayerCoatOfArms) {
 				((D2_CONTROL_TL*) d2_Controls)[items[i]].value_038 = 1;
 				((D2_CONTROL_TL*) d2_Controls)[items[i]].value_03c = 1;
 				sel = items[i];
@@ -116,7 +116,7 @@ unsigned int d2_ShowChoosePlayerDialog(int a0)
 			d2_MenuPlayerSetup[8] = (d2_GetControlValue(r3) + 'w');
 			d2_MenuPlayerSetup[9] = (d2_GetControlValue(r4) + 'z');
 			src = (char*) d2_GetControlValue(w3);
-			dst = g_7e23ea;
+			dst = d2_PlayerFirstName;
 			do {
 				ch = *src;
 				src++;
@@ -124,7 +124,7 @@ unsigned int d2_ShowChoosePlayerDialog(int a0)
 				dst++;
 			} while (ch);
 			src = (char*) d2_GetControlValue(w4);
-			dst = g_7e240a;
+			dst = d2_PlayerFamilyName;
 			do {
 				ch = *src;
 				src++;
