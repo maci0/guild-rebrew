@@ -21,9 +21,9 @@ typedef struct {
 
 extern char* d2_FileObjTable;
 extern char* d2_CurrentWindow;
-extern int g_14abb40;
-extern int g_14abb44;
-extern int g_14abb48;
+extern int d2_AmtButton1Text;
+extern int d2_AmtButton2Text;
+extern int d2_AmtButton3Text;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_locations_rathaus_amtsbewerbung2[];
 extern unsigned char g_slot_table[414720];
@@ -63,9 +63,9 @@ int amt_SubmitOfficeApplication(char*, int);
 #else
 #define AMT_ENTITIES ((ENTITY_RECORD*)gm_EntitySlotTable)
 #define AMT_FORM str_locations_rathaus_amtsbewerbung2
-#define AMT_BUTTON1 g_14abb40
-#define AMT_BUTTON2 g_14abb44
-#define AMT_BUTTON3 g_14abb48
+#define AMT_BUTTON1 d2_AmtButton1Text
+#define AMT_BUTTON2 d2_AmtButton2Text
+#define AMT_BUTTON3 d2_AmtButton3Text
 #define AMT_WINDOW_WIDTH (((int*)d2_CurrentWindow)[3])
 #endif
 /* ADDRESS: GOLD 0x005a0370 */

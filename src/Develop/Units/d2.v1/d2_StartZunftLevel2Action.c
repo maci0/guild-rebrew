@@ -6,7 +6,7 @@ typedef struct {
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
-extern int g_14aad38;
+extern int d2_ActionFailedMessage;
 extern int g_14aac9c;
 extern char g_7d4190[];
 
@@ -27,7 +27,7 @@ void d2_StartZunftLevel2Action(void)
 	r = amt_CanUpgradeBuildingTier2(&((ZUNFT_UPGRADE_ENTITY_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot]);
 	if (r != 1) {
 		if (r == -1) {
-			d2_ShowModalMessageBox(g_14aad38, 0);
+			d2_ShowModalMessageBox(d2_ActionFailedMessage, 0);
 			return;
 		}
 		d2_CheckActionBlocker(&((ZUNFT_UPGRADE_ENTITY_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 5);

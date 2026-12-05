@@ -24,8 +24,8 @@ extern int g_10162f4;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char* d2_CurrentWindow;
-extern int g_14ab738;
-extern int g_14b5278;
+extern int d2_WechselButton1Text;
+extern int d2_WechselButton2Text;
 extern char str_empty[];
 
 int d2_LoadForm(int, int, char*);
@@ -90,8 +90,8 @@ void d2_SetElementEnabledVisibility(int, int);
 #else
 #define WECHSEL_FORM str_locations_geldleihe_Wechsel
 #define WECHSEL_EMPTY str_empty
-#define WECHSEL_BUTTON1 g_14ab738
-#define WECHSEL_BUTTON2 g_14b5278
+#define WECHSEL_BUTTON1 d2_WechselButton1Text
+#define WECHSEL_BUTTON2 d2_WechselButton2Text
 #define WECHSEL_ACCEPT 2
 #define WECHSEL_FRAME d2_DrawPanelFrame
 #define WECHSEL_TEXT d2_EqualizeWindowButtonWidths

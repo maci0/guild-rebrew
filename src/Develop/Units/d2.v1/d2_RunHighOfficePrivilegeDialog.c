@@ -17,7 +17,7 @@ typedef struct
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-extern int g_14aad38;
+extern int d2_ActionFailedMessage;
 extern int g_14aad18;
 extern int g_14aacf8;
 extern int g_14aacd0;
@@ -37,7 +37,7 @@ void d2_RunHighOfficePrivilegeDialog(void)
 	r = amt_CheckHighOfficeEligibility((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot]);
 	if (r != 1) {
 		if (r == -1) {
-			d2_ShowModalMessageBox(g_14aad38, 0);
+			d2_ShowModalMessageBox(d2_ActionFailedMessage, 0);
 			return;
 		}
 		d2_CheckActionBlocker((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot], 8);

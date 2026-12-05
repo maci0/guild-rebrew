@@ -3,7 +3,7 @@
 extern char g_14aac34[];
 extern char g_14aac38[];
 extern char g_14aac3c[];
-extern int g_14aad38;
+extern int d2_ActionFailedMessage;
 extern int d2_DialogCloseRequested;
 extern unsigned char g_slot_table[414720];
 #if defined(REBREW_GOLD)
@@ -44,7 +44,7 @@ extern int d2_CurrentElementId;
 #else
 #define ZUNFT_ENTITIES ((ENTITY_RECORD*)gm_EntitySlotTable)
 #define ZUNFT_FORM "LOCATIONS\\ZUNFTHAUS\\LEVEL1"
-#define ZUNFT_ERROR g_14aad38
+#define ZUNFT_ERROR d2_ActionFailedMessage
 #define ZUNFT_BUTTON1 (*(char**)&g_14aac34)
 #define ZUNFT_BUTTON2 (*(char**)&g_14aac38)
 #define ZUNFT_BUTTON3 (*(char**)&g_14aac3c)
