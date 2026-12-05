@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
@@ -8,11 +9,6 @@ int am_StartDummyRechtschaffenheit(int a1, int a2, int a3);
 int am_RunDummyRechtschaffenheit(void);
 int am_RunDummySicherheit(void);
 int am_RunDummyFortpflanzung(void);
-#ifdef REBREW_GOLD
-int cm_TestCommandResult(int cmd, int dummy, int result);
-#else
-int cm_TestCommandResult(int cmd, int dummy, char* result);
-#endif
 int cm_RunDummyUnversehrtheit(void);
 int ai_StartDummyBeruf(int a1, int a2, int a3);
 int cm_RunDummyBeruf(void);
@@ -138,11 +134,7 @@ int am_RegisterGameMethods(char* e)
 	d.type = 0x1;
 	strcpy(d.name, "DummyUnversehrtheit");
 	d.score = ai_ComputeBaseActionScore;
-#ifdef REBREW_GOLD
 	d.start = cm_TestCommandResult;
-#else
-	d.start = cm_TestCommandResult;
-#endif
 	d.run = cm_RunDummyUnversehrtheit;
 	d.flags = 0x1;
 	if (am_RegisterMethod(&d, e) == 0) {

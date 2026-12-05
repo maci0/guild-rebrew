@@ -49579,18 +49579,18 @@ status = "EXACT"
 similarity = 100.0
 
 ["GOLD.0x00496020".verification]
-source_hash = "5d73d605e531da77b45685a0579dd5ebe8fc90fda533617be1ca650765dca726"
+source_hash = "6bd3272c0339170cf5e380b9bdd05b41a7b7919eb33baaf3e68e15f70775a794"
 reference_hash = "6c0af9eae650422263c6d2602b5a59c49182ff32ae24023939ed0bc976725eb9"
 reference_size = "23"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "efae6f1de98a63540a6d0e54718606d86a3ad37fda0ff146bb106fb0b3c54bf2"
+headers_hash = "7b8334e182023fe67b101981e8ca28d360ced0e1e241d37ff381d7c1d6cf4e18"
+compiler_hash = "a5d9972e7c1dc56c7bfac3433ced39c7cbbb5984b9d1206fe734bbd539409a57"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x496020"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "2f16ea46b9a60ca6e71ab10e2f341f7993c3a79303d0bf3f22142d65f2fd0f80"
+input_hash = "9be2df8d8ad73a6c751210b3a9618525a1b60ca316484b890a767bd32942641e"
 aligned_pairs = 10
 target_instructions = 10
 candidate_instructions = 10
@@ -49598,7 +49598,7 @@ hunks = 0
 similarity = 100.0
 status = "EXACT"
 writer = "test"
-measured_at = "2026-11-25T17:00:14+00:00"
+measured_at = "2026-12-05T21:11:38+00:00"
 
 [["GOLD.0x00496020".status_history]]
 old_status = "EXACT"
@@ -54384,10 +54384,10 @@ status = "RELOC"
 similarity = 88.95440251572327
 
 ["GOLD.0x004a16f0".verification]
-source_hash = "6e1d853255bee53fa3e43a550a7da34e38b7019aa957ecba96d1fbbcb48e6cf8"
+source_hash = "da76fc68d59b4a5b972418ef7b79e40dbbd50cc9a06dd83ed9e5798219abf2df"
 reference_hash = "0bd5dd47304ac8958d51424e0ae227de392333153307cb1e80610d206a591930"
 reference_size = "9106"
-headers_hash = "25109272c3178f04a0354fb25ac93c4c3af68fba25f618492863b59a5c7d3952"
+headers_hash = "4f87c9e101a8dc6d7275d063ee69922077e42cc46b213dfbab12936d28e9cc06"
 compiler_hash = "a5d9972e7c1dc56c7bfac3433ced39c7cbbb5984b9d1206fe734bbd539409a57"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -54395,7 +54395,7 @@ module = "GOLD"
 va = "0x4a16f0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "d4f1b091067707006b27ca7c729cfed0b813d6d78e34a6586cbf2c1f6848a10b"
+input_hash = "d9667a4e9d0aebcdeb8b2856bd6c8db9047133fffb795ba2a2b0274b15031cf9"
 aligned_pairs = 2263
 target_instructions = 2544
 candidate_instructions = 2544
@@ -54403,7 +54403,7 @@ hunks = 146
 similarity = 88.95440251572327
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-05T20:47:31+00:00"
+measured_at = "2026-12-05T21:11:39+00:00"
 
 [["GOLD.0x004a16f0".status_history]]
 old_status = "RELOC"
@@ -203103,26 +203103,26 @@ name = "cm_TestCommandResult"
 similarity = 100.0
 
 ["GOLDTL.0x004959f0".verification]
-source_hash = "5d73d605e531da77b45685a0579dd5ebe8fc90fda533617be1ca650765dca726"
+source_hash = "6bd3272c0339170cf5e380b9bdd05b41a7b7919eb33baaf3e68e15f70775a794"
 reference_hash = "6c0af9eae650422263c6d2602b5a59c49182ff32ae24023939ed0bc976725eb9"
 reference_size = "23"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+headers_hash = "7b8334e182023fe67b101981e8ca28d360ced0e1e241d37ff381d7c1d6cf4e18"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4959f0"
 context_hash = ""
 defines = "(none)"
-input_hash = "3c6e9e9cff63bf6530b788f6827e2d7ddffd4c7392cb194d89e3372e6506a923"
+input_hash = "053e324430bfe95d70310e50af14ee7e029827706d79327168c6bb9d7bdb8672"
 aligned_pairs = 10
 target_instructions = 10
 candidate_instructions = 10
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "EXACT"
-measured_at = "2026-11-28T11:56:26+00:00"
+writer = "test"
+measured_at = "2026-12-05T21:11:33+00:00"
 
 [["GOLDTL.0x004959f0".status_history]]
 old_status = "EXACT"
@@ -205670,10 +205670,10 @@ name = "am_RegisterGameMethods"
 similarity = 88.95440251572327
 
 ["GOLDTL.0x004a1130".verification]
-source_hash = "6e1d853255bee53fa3e43a550a7da34e38b7019aa957ecba96d1fbbcb48e6cf8"
+source_hash = "da76fc68d59b4a5b972418ef7b79e40dbbd50cc9a06dd83ed9e5798219abf2df"
 reference_hash = "830d1b879d406c1acfb5b722214377eab65d06dc10b9b60f1207e75580b5e275"
 reference_size = "9106"
-headers_hash = "25109272c3178f04a0354fb25ac93c4c3af68fba25f618492863b59a5c7d3952"
+headers_hash = "4f87c9e101a8dc6d7275d063ee69922077e42cc46b213dfbab12936d28e9cc06"
 compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -205681,7 +205681,7 @@ module = "GOLDTL"
 va = "0x4a1130"
 context_hash = ""
 defines = "(none)"
-input_hash = "7f344f821feb3320f2f4404d0bcf74e9d723629dd51dbb6cdd53627753473108"
+input_hash = "3809febea46b93a1f5b3571f1406e230707e0382e5ec8a01c46f2f821c8fd349"
 aligned_pairs = 2263
 target_instructions = 2544
 candidate_instructions = 2544
@@ -205689,7 +205689,7 @@ hunks = 146
 similarity = 88.95440251572327
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-05T20:47:26+00:00"
+measured_at = "2026-12-05T21:11:35+00:00"
 
 ["GOLDTL.0x004a34d0"]
 size = 83
@@ -860657,12 +860657,12 @@ source_hash = "7cbbeeed9e97dc29fdab15f21d17b58c763fc9b56c1dee840c5a02ee326cf32f"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x5a8708, 0x5a87ae. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/am_RegisterGameMethods.c".am_RegisterGameMethods.GOLD]
-source_hash = "6565f19fdabe92a7ee64e31c9938f01a634dd8bbc9af5ad9aff87e4393c3fd8c"
-evidence = "Inference: very likely original inline assembly, not a claim of recovered macro name or authorship. Positive structural evidence in docs/msvc6-allocator.md (hand-written asm section): the same fixed-EBX fill/copy core across 725 diverse native sites, versus varying allocated scratch registers around ordinary compiler expansions, plus operand homing including a literal 0x3f0 spilled and reloaded before the core. This is stronger than an unsuccessful C search; stock-library exclusions and byte agreement only corroborate it. Fresh Goal85 check: this target registry contains all 60 complete 26-byte fill cores (8d0c7f...03cbf3aa) inside its 9106-byte body; all 60 source blocks were preserved in Goal84. Whole-function byte agreement, callback bindings and raw-link provider/placement are separate and are not established by this receipt."
+source_hash = "eef2ca9d136f0bf356284175c25b261812a2577e46ec7da8784345971aa6cd59"
+evidence = "Inference: very likely original inline assembly, not a claim of recovered macro name or authorship. Positive structural evidence in docs/msvc6-allocator.md (hand-written asm section): the same fixed-EBX fill/copy core across 725 diverse native sites, versus varying allocated scratch registers around ordinary compiler expansions, plus operand homing including a literal 0x3f0 spilled and reloaded before the core. This is stronger than an unsuccessful C search; stock-library exclusions and byte agreement only corroborate it. Fresh Goal85 check: this target registry contains all 60 complete 26-byte fill cores (8d0c7f...03cbf3aa) inside its 9106-byte body; all 60 source blocks were preserved in Goal84. Whole-function byte agreement, callback bindings and raw-link provider/placement are separate and are not established by this receipt. Rechecked 2026-12-06: all 60 source assembly blocks are unchanged after the declaration cleanup, both native first cores retain the documented structure, and the full object body and relocations are unchanged."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/am_RegisterGameMethods.c".am_RegisterGameMethods.GOLDTL]
-source_hash = "6565f19fdabe92a7ee64e31c9938f01a634dd8bbc9af5ad9aff87e4393c3fd8c"
-evidence = "Inference: very likely original inline assembly, not a claim of recovered macro name or authorship. Positive structural evidence in docs/msvc6-allocator.md (hand-written asm section): the same fixed-EBX fill/copy core across 725 diverse native sites, versus varying allocated scratch registers around ordinary compiler expansions, plus operand homing including a literal 0x3f0 spilled and reloaded before the core. This is stronger than an unsuccessful C search; stock-library exclusions and byte agreement only corroborate it. Fresh Goal85 check: this target registry contains all 60 complete 26-byte fill cores (8d0c7f...03cbf3aa) inside its 9106-byte body; all 60 source blocks were preserved in Goal84. Whole-function byte agreement, callback bindings and raw-link provider/placement are separate and are not established by this receipt."
+source_hash = "eef2ca9d136f0bf356284175c25b261812a2577e46ec7da8784345971aa6cd59"
+evidence = "Inference: very likely original inline assembly, not a claim of recovered macro name or authorship. Positive structural evidence in docs/msvc6-allocator.md (hand-written asm section): the same fixed-EBX fill/copy core across 725 diverse native sites, versus varying allocated scratch registers around ordinary compiler expansions, plus operand homing including a literal 0x3f0 spilled and reloaded before the core. This is stronger than an unsuccessful C search; stock-library exclusions and byte agreement only corroborate it. Fresh Goal85 check: this target registry contains all 60 complete 26-byte fill cores (8d0c7f...03cbf3aa) inside its 9106-byte body; all 60 source blocks were preserved in Goal84. Whole-function byte agreement, callback bindings and raw-link provider/placement are separate and are not established by this receipt. Rechecked 2026-12-06: all 60 source assembly blocks are unchanged after the declaration cleanup, both native first cores retain the documented structure, and the full object body and relocations are unchanged."
 
 [source.definitions."src/Develop/Units/d3/d3_AttachModelPart.c".copy0.GOLDTL]
 source_hash = "9748e16ddb0be1862dc54dfa94dbf1b5c07fa32e34e589e26a0fd7f715cb8256"
@@ -919312,10 +919312,10 @@ updated_by = "rehome"
 updated_at = "2026-12-01T03:28:16+00:00"
 
 ["GOLDDE.0x0048fb60".verification]
-source_hash = "6e1d853255bee53fa3e43a550a7da34e38b7019aa957ecba96d1fbbcb48e6cf8"
+source_hash = "da76fc68d59b4a5b972418ef7b79e40dbbd50cc9a06dd83ed9e5798219abf2df"
 reference_hash = "7d505fe02159f71fb6826eb8febb038bd1d3dd81f49a3a57dfa0c60e48dac961"
 reference_size = "9106"
-headers_hash = "25109272c3178f04a0354fb25ac93c4c3af68fba25f618492863b59a5c7d3952"
+headers_hash = "4f87c9e101a8dc6d7275d063ee69922077e42cc46b213dfbab12936d28e9cc06"
 compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -919323,7 +919323,7 @@ module = "GOLDDE"
 va = "0x48fb60"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "c8bc10970ab4fe5a38d6c53a42ca707df0f898f56ceafcb6fe10980d99545036"
+input_hash = "b7bed3d5760ad4065e208293fe58f61e5348b20fbfbbd7242dbcd352db578883"
 aligned_pairs = 2263
 target_instructions = 2544
 candidate_instructions = 2544
@@ -919331,7 +919331,7 @@ hunks = 146
 similarity = 88.95440251572327
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-05T20:47:36+00:00"
+measured_at = "2026-12-05T21:11:43+00:00"
 ["GOLDDE.0x004b2110"]
 file = "src/Develop/DieGildeAddOn/command/cm_AppendCommandSyncField.c"
 name = "cm_AppendCommandSyncField"
@@ -925788,26 +925788,26 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:56+00:00"
 
 ["GOLDDE.0x004844a0".verification]
-source_hash = "dde0cdf2b2fb76dfa6bcc45058032ebda5466f538107aa6881e1204faa35a164"
+source_hash = "6bd3272c0339170cf5e380b9bdd05b41a7b7919eb33baaf3e68e15f70775a794"
 reference_hash = "6c0af9eae650422263c6d2602b5a59c49182ff32ae24023939ed0bc976725eb9"
 reference_size = "23"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+headers_hash = "7b8334e182023fe67b101981e8ca28d360ced0e1e241d37ff381d7c1d6cf4e18"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4844a0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "ebcd52f695f436efe23c70cb115e95746cb0454f78190dd9ac382d4b02b23951"
+input_hash = "f08a305472508853b236e54a978fc0f7d4ddff9f6471849cf6d550c397bf420e"
 aligned_pairs = 10
 target_instructions = 10
 candidate_instructions = 10
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "EXACT"
-measured_at = "2026-11-28T15:52:56+00:00"
+writer = "test"
+measured_at = "2026-12-05T21:11:42+00:00"
 ["GOLDDE.0x004d1a20"]
 file = "src/Develop/DieGildeAddOn/game/cut_RunTurnRound.c"
 name = "cut_RunTurnRound"

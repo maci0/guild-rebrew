@@ -1,3 +1,5 @@
+#include "Develop/DieGildeAddOn/command/command.h"
+
 /* Inferred name: the independent TL method-start callback at 0x4959f0.
  * command.c owns the separate cm_MarkAndReturn dispatch handler. */
 
