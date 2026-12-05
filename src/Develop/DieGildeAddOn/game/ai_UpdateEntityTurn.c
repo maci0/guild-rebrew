@@ -3,7 +3,7 @@ extern char g_85a0a2[];
 extern char g_10085d0[];
 extern char lpGebaeudeINST[];
 extern char gm_SlotTableKindView[];
-extern int g_7f4c06;
+extern int gm_GameTimeMinute;
 extern char ai_FeudTargetEntity[];
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -107,7 +107,7 @@ void ai_UpdateEntityTurn(AI_TURN_ENTITY* entity)
 					x230 = proto->x230;
 					cm_RequestAssignWorker(building, 1, x230, x223);
 					sprintf(buf, "%li:%02li - %s stellt Meister f\374r '%s' ein", *(unsigned short*) &gm_GameTimeHour,
-					 *&g_7f4c06, (char*) entity + 0x30, building->name);
+					 *&gm_GameTimeMinute, (char*) entity + 0x30, building->name);
 				}
 			}
 		}

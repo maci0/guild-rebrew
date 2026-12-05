@@ -25,7 +25,7 @@ typedef struct Cmd {
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern int g_7f4c06;
+extern int gm_GameTimeMinute;
 extern int g_7f4c0a;
 
 char* gm_LookupSpecialObject(int);
@@ -88,7 +88,7 @@ int gm_UseSpecialObject(Ent* ent, Cmd* cmd)
 			cm_AppendPacketFieldDelta(1, 1, ((char*) cmd->rec - cm_PacketDeltaBase + 0x20), &one);
 			cm_AppendPacketFieldDelta(4, 1, ((char*) cmd->rec - cm_PacketDeltaBase + 0x2d), &(*(int*)&gm_GameTime));
 			cm_AppendPacketFieldDelta(2, 1, ((char*) cmd->rec - cm_PacketDeltaBase + 0x31), &(*(short*)&gm_GameTimeHour));
-			cm_AppendPacketFieldDelta(4, 1, ((char*) cmd->rec - cm_PacketDeltaBase + 0x33), &g_7f4c06);
+			cm_AppendPacketFieldDelta(4, 1, ((char*) cmd->rec - cm_PacketDeltaBase + 0x33), &gm_GameTimeMinute);
 			cm_AppendPacketFieldDelta(4, 1, ((char*) cmd->rec - cm_PacketDeltaBase + 0x37), &g_7f4c0a);
 			cm_RequestChangeAttribute();
 		}

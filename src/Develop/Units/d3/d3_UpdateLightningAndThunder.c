@@ -4,7 +4,7 @@
 extern int d3_RainEffect;
 extern int d3_SnowEffect;
 extern unsigned short gm_GameTimeHour;
-extern int g_7f4c06;
+extern int gm_GameTimeMinute;
 extern int g_7e4408[];
 extern int gm_SnowProbability[];
 extern int g_7e4468;
@@ -43,13 +43,13 @@ void d3_UpdateLightningAndThunder(void)
 	if (d3_CurrentContextIndex == 0) {
 		if ((unsigned short) (*(int*)&gm_GameTimeHour) >= 0xb && (unsigned short) (*(int*)&gm_GameTimeHour) <= 0x11 && gm_SnowProbability[(unsigned short) (*(int*)&gm_GameTimeHour)] != 0
 		    && gm_SnowProbability[(unsigned short) (*(int*)&gm_GameTimeHour) + 1] == 0
-		    && g_7f4c06 > 0x1e) {
+		    && gm_GameTimeMinute > 0x1e) {
 			if (gm_RandomMod(0x80) > 0x60 && (*(int*)&SonnenstrahlenObjekt) == 0) {
 				CreateSonnenstrahlen();
 			}
 			d3_LastStormHour = (unsigned short) (*(int*)&gm_GameTimeHour);
 		}
-		if (d3_LastStormHour != -1 && (unsigned short) (*(int*)&gm_GameTimeHour) > d3_LastStormHour && g_7f4c06 > 0x1e) {
+		if (d3_LastStormHour != -1 && (unsigned short) (*(int*)&gm_GameTimeHour) > d3_LastStormHour && gm_GameTimeMinute > 0x1e) {
 			if ((*(int*)&SonnenstrahlenObjekt) != 0) {
 				StopSonnenstrahlen(SonnenstrahlenObjekt, 1);
 			}
