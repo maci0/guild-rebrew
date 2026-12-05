@@ -2438,7 +2438,7 @@
   },
   {
     "va": 268503472,
-    "size": 960,
+    "size": 958,
     "name": "fcn.100109b0",
     "extent_history": [
       {
@@ -2447,6 +2447,13 @@
         "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      },
+      {
+        "old_size": 960,
+        "new_size": 958,
+        "reason": "Trailing 0x90 alignment padding (14B on gm_Open, 2B on gv_ExAllocGraveyardWorker)",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T01:09:32.720507+00:00"
       }
     ]
   },
@@ -2588,8 +2595,17 @@
   },
   {
     "va": 268514880,
-    "size": 224,
-    "name": "fcn.10013640"
+    "size": 217,
+    "name": "fcn.10013640",
+    "extent_history": [
+      {
+        "old_size": 224,
+        "new_size": 217,
+        "reason": "7 bytes trailing 0x90 padding after ret at 0x10013718",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:55:32.755061+00:00"
+      }
+    ]
   },
   {
     "va": 268515104,
@@ -2721,7 +2737,7 @@
   },
   {
     "va": 268517408,
-    "size": 160,
+    "size": 145,
     "name": "fcn.10014020",
     "extent_history": [
       {
@@ -2730,6 +2746,13 @@
         "reason": "German twins of English server functions absent from the German inventory: each lies between two existing EN/DE pairs in the same link order as its English twin, its role matches (callers/callees, jump table), and its 16-byte-aligned slot equals the size the shared definition compiles to with the Processor Pack compiler for 18 of 22 (srv_LoadBuf, ahm_GetCommandPayloadSize, gv_ExAllocGraveyardWorker and gm_InitObjektHersteller differ and need German variants). Extents end at the last instruction or, for ahm_GetCommandPayloadSize, at the end of its inline jump table (0x1000bcc0).",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-12-02T02:31:25.241968+00:00"
+      },
+      {
+        "old_size": 160,
+        "new_size": 145,
+        "reason": "15 bytes trailing 0x90 padding after ret at 0x100140b0",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:51:17.711790+00:00"
       }
     ]
   },
@@ -2754,7 +2777,7 @@
   },
   {
     "va": 268518128,
-    "size": 640,
+    "size": 626,
     "name": "fcn.100142f0",
     "extent_history": [
       {
@@ -2763,6 +2786,13 @@
         "reason": "German server functions paired to their English twins by link order between docs/de/map-server-en-de*.csv anchors; each start and extent from a fresh rebrew binary functions enumeration of original/de/server.dll; the English body compiled for server_de.dll at the German address measures RELOC, NEAR_MATCHING or SIZE_MISMATCH with similarity >= 0.7 (.scratch/cross/de-server-selected.tsv)",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-11-30T02:54:05.054238+00:00"
+      },
+      {
+        "old_size": 640,
+        "new_size": 626,
+        "reason": "Trailing 0x90 alignment padding (14B on gm_Open, 2B on gv_ExAllocGraveyardWorker)",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T01:09:32.720507+00:00"
       }
     ]
   },
@@ -3003,7 +3033,7 @@
   },
   {
     "va": 268524592,
-    "size": 1040,
+    "size": 1026,
     "name": "fcn.10015c30",
     "extent_history": [
       {
@@ -3012,6 +3042,13 @@
         "reason": "German server functions paired to their English twins by link order between docs/de/map-server-en-de*.csv anchors; each start and extent from a fresh rebrew binary functions enumeration of original/de/server.dll; the English body compiled for server_de.dll at the German address measures RELOC, NEAR_MATCHING or SIZE_MISMATCH with similarity >= 0.7 (.scratch/cross/de-server-selected.tsv)",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-11-30T02:54:05.054238+00:00"
+      },
+      {
+        "old_size": 1040,
+        "new_size": 1026,
+        "reason": "14 bytes trailing 0x90 padding after switch index table at 0x10016031",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T01:02:53.943770+00:00"
       }
     ]
   },

@@ -2320,6 +2320,10 @@ int ls_LoadTownData(void* file)
 	int ptr;
 	int ptr2;
 	void* ctx;
+#if defined(REBREW_SERVERDE)
+	char* inner;
+	int i;
+#endif
 
 	ctx = (void*) file;
 	count = 0x3e;
@@ -2330,8 +2334,10 @@ int ls_LoadTownData(void* file)
 	}
 
 	for (ptr = (int) g_entity_end + 8; ptr < (int) g_entity_end + 0xd4d8; ptr += 0x2a90) {
+#if !defined(REBREW_SERVERDE)
 		char* inner;
 		int i;
+#endif
 		char* hdr = (char*) (ptr - 8);
 		if (!ls_ReadVfsDataChecked(hdr, 4, 1, ctx)) {
 			return 0;
@@ -2393,10 +2399,15 @@ int ls_LoadTownData(void* file)
 
 	ptr2 = (int) g_city_records + 0x48;
 	while (ptr2 < (int) g_city_records + 0xc18) {
+#if defined(REBREW_SERVERDE)
+		char* q = (char*) (ptr2 - 8);
+		char* b = (char*) (ptr2 - 0x48);
+#else
 		char* q = (char*) (ptr2 - 8);
 		char* b = (char*) (ptr2 - 0x48);
 		char* inner;
 		int i;
+#endif
 
 		if (!ls_ReadVfsDataChecked(q - 0x40, 0x20, 1, ctx)) {
 			return 0;
@@ -2426,12 +2437,24 @@ int ls_LoadTownData(void* file)
 			return 0;
 		}
 
+#if defined(REBREW_SERVERDE)
+		i = 0;
+		inner = (char*) (ptr2 + 0x1c);
+		do {
+			if (!ls_ReadVfsDataChecked(inner, 8, 1, ctx)) {
+				return 0;
+			}
+			i++;
+			inner += 8;
+		} while (i < 10);
+#else
 		inner = (char*) (ptr2 + 0x1c);
 		for (i = 0; i < 10; i++, inner += 8) {
 			if (!ls_ReadVfsDataChecked(inner, 8, 1, ctx)) {
 				return 0;
 			}
 		}
+#endif
 
 		i = 0;
 		inner = b + 0xb4;
