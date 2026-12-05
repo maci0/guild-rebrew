@@ -1,9 +1,9 @@
 
 
 
-extern int g_10058e0;
+extern int g_aux_entity_count;
 typedef struct BoxRec BoxRec;
-extern BoxRec* g_10058e4;
+extern BoxRec* g_aux_entity_buffer;
 extern char str_rd_GetBKSize_Unbekannter_Bauplatz_s[];
 
 int strcmpi(char*, char*);
@@ -15,9 +15,9 @@ char* rd_GetBKSize(char* name)
 	char buf[0x40];
 	int i;
 
-	for (i = 0; i < g_10058e0; i++) {
-		if (strcmpi(name, (char*) g_10058e4 + i * 0x60) == 0)
-			return (char*) g_10058e4 + i * 0x60;
+	for (i = 0; i < g_aux_entity_count; i++) {
+		if (strcmpi(name, (char*) g_aux_entity_buffer + i * 0x60) == 0)
+			return (char*) g_aux_entity_buffer + i * 0x60;
 	}
 	sprintf(buf, str_rd_GetBKSize_Unbekannter_Bauplatz_s, name);
 	return 0;

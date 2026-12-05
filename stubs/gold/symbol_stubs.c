@@ -56,8 +56,6 @@ int d2_ActiveDragState = 0;
 short d2_LastDrawnShapeWidth = 0;
 short d2_LastDrawnShapeHeight = 0;
 int d2_TutorialPaused = 0;
-int cm_CommandSyncEnd = 0;
-int cm_CommandSyncStart = 0;
 int d2_SavedMouseBottomBound = 0;
 int d2_SavedMouseTopBound = 0;
 int d2_ScreenHalfHeight = 0;
@@ -69,11 +67,8 @@ short d2_ViewportWidth = 0;
 int g_01467380 = 0;
 int g_01467382 = 0;
 int io_LeftButtonHeld = 0;
-char cm_RecvCommandSlot = 0;
 unsigned int g_1005820 = 0;
 int g_10058a0[8] = {0};
-int g_10058e0 = 0;
-void* g_10058e4 = 0;
 int g_10069a4 = 0;
 int g_10069a8 = 0;
 char g_10069c0 = 0;
@@ -1422,11 +1417,9 @@ int g_9baadc = 0;
 char g_9baae0[1] = {0};
 int g_9badd0 = 0;
 int lb_LobbySessionParam = 0;
-char cm_CommandQueuePool[1] = {0};
 int g_active_player_count = 0;
 int cm_LastSyncCount = 0;
 int cm_NextLocalTickDeadline = 0;
-char* cm_CommandQueueFreeHead = 0;
 unsigned int cm_AttributePacketBytes = 0;
 char g_aed220[1] = {0};
 unsigned char g_aed224 = 0;
@@ -1435,7 +1428,6 @@ char g_aed2a0[1] = {0};
 unsigned char g_aed2a4 = 0;
 unsigned char g_aed2a5[1] = {0};
 unsigned int cm_SecondaryPacketBytes = 0;
-char* cm_CommandQueueHead = 0;
 unsigned int cm_LoadBufSize = 0;
 int g_aed32c = 0;
 int g_alloc_root_count = 0;
@@ -2643,10 +2635,6 @@ int __cdecl fcn_004c3f70(void)
 	return 0;
 }
 
-int __cdecl cm_EnqueueCommand(void* a)
-{
-	return 0;
-}
 
 
 

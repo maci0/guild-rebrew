@@ -20,8 +20,8 @@ typedef struct Query {
 	char path[0x80];
 } Query;
 
-extern int g_10058e0;
-extern BoxRec* g_10058e4;
+extern int g_aux_entity_count;
+extern BoxRec* g_aux_entity_buffer;
 
 int _strnicmp(const char* a, const char* b, int n);
 void d3_VisitSceneObjects(int, int, int, int (*)(), Query*);
@@ -63,12 +63,12 @@ void d3_PlaceBuildingProxyBoxes(char* name)
 	}
 	o = q.list[0];
 	if (_strnicmp(name, "bk_", 3) == 0 || _strnicmp(name, "!bk_", 4) == 0) {
-		for (i = 0; i < g_10058e0; i++) {
-			if (strcmpi(name, g_10058e4[i].name) == 0) {
+		for (i = 0; i < g_aux_entity_count; i++) {
+			if (strcmpi(name, g_aux_entity_buffer[i].name) == 0) {
 				break;
 			}
 		}
-		if (i >= g_10058e0) {
+		if (i >= g_aux_entity_count) {
 #if defined(REBREW_GOLD)
 			d3_SetIdentityMatrix4x4(m);
 			v = (*(BoxFn*) (*(char**) (*(char**) (o + 0x1cc) + 0x10) + 0x1f4))(o, *(char**) (o + 0x1cc), m);
@@ -77,23 +77,23 @@ void d3_PlaceBuildingProxyBoxes(char* name)
 			m[0] = m[5] = m[10] = m[15] = 1.0f;
 			v = (*(BoxFn*) (*(char**) (*(char**) (o + 0x1cc) + 0x318) + 0x1f0))(o, *(char**) (o + 0x1cc), m);
 #endif
-			g_10058e4 = realloc(g_10058e4, (g_10058e0 + 1) * sizeof(BoxRec));
-			strcpy(g_10058e4[g_10058e0].name, name);
-			g_10058e4[g_10058e0].lo[0] = v->p[0];
-			g_10058e4[g_10058e0].lo[1] = v->p[1];
-			g_10058e4[g_10058e0].lo[2] = v->p[2];
-			g_10058e4[g_10058e0].hi[0] = v->p[0];
-			g_10058e4[g_10058e0].hi[1] = v->p[1];
-			g_10058e4[g_10058e0].hi[2] = v->p[2];
+			g_aux_entity_buffer = realloc(g_aux_entity_buffer, (g_aux_entity_count + 1) * sizeof(BoxRec));
+			strcpy(g_aux_entity_buffer[g_aux_entity_count].name, name);
+			g_aux_entity_buffer[g_aux_entity_count].lo[0] = v->p[0];
+			g_aux_entity_buffer[g_aux_entity_count].lo[1] = v->p[1];
+			g_aux_entity_buffer[g_aux_entity_count].lo[2] = v->p[2];
+			g_aux_entity_buffer[g_aux_entity_count].hi[0] = v->p[0];
+			g_aux_entity_buffer[g_aux_entity_count].hi[1] = v->p[1];
+			g_aux_entity_buffer[g_aux_entity_count].hi[2] = v->p[2];
 			for (i = 1; i < 8; i++) {
-				g_10058e4[g_10058e0].lo[0] = (double)v[i].p[0] < (double)g_10058e4[g_10058e0].lo[0] ? v[i].p[0] : g_10058e4[g_10058e0].lo[0];
-				g_10058e4[g_10058e0].lo[1] = (double)v[i].p[1] < (double)g_10058e4[g_10058e0].lo[1] ? v[i].p[1] : g_10058e4[g_10058e0].lo[1];
-				g_10058e4[g_10058e0].lo[2] = (double)v[i].p[2] < (double)g_10058e4[g_10058e0].lo[2] ? v[i].p[2] : g_10058e4[g_10058e0].lo[2];
-				g_10058e4[g_10058e0].hi[0] = (double)v[i].p[0] > (double)g_10058e4[g_10058e0].hi[0] ? v[i].p[0] : g_10058e4[g_10058e0].hi[0];
-				g_10058e4[g_10058e0].hi[1] = (double)v[i].p[1] > (double)g_10058e4[g_10058e0].hi[1] ? v[i].p[1] : g_10058e4[g_10058e0].hi[1];
-				g_10058e4[g_10058e0].hi[2] = (double)v[i].p[2] > (double)g_10058e4[g_10058e0].hi[2] ? v[i].p[2] : g_10058e4[g_10058e0].hi[2];
+				g_aux_entity_buffer[g_aux_entity_count].lo[0] = (double)v[i].p[0] < (double)g_aux_entity_buffer[g_aux_entity_count].lo[0] ? v[i].p[0] : g_aux_entity_buffer[g_aux_entity_count].lo[0];
+				g_aux_entity_buffer[g_aux_entity_count].lo[1] = (double)v[i].p[1] < (double)g_aux_entity_buffer[g_aux_entity_count].lo[1] ? v[i].p[1] : g_aux_entity_buffer[g_aux_entity_count].lo[1];
+				g_aux_entity_buffer[g_aux_entity_count].lo[2] = (double)v[i].p[2] < (double)g_aux_entity_buffer[g_aux_entity_count].lo[2] ? v[i].p[2] : g_aux_entity_buffer[g_aux_entity_count].lo[2];
+				g_aux_entity_buffer[g_aux_entity_count].hi[0] = (double)v[i].p[0] > (double)g_aux_entity_buffer[g_aux_entity_count].hi[0] ? v[i].p[0] : g_aux_entity_buffer[g_aux_entity_count].hi[0];
+				g_aux_entity_buffer[g_aux_entity_count].hi[1] = (double)v[i].p[1] > (double)g_aux_entity_buffer[g_aux_entity_count].hi[1] ? v[i].p[1] : g_aux_entity_buffer[g_aux_entity_count].hi[1];
+				g_aux_entity_buffer[g_aux_entity_count].hi[2] = (double)v[i].p[2] > (double)g_aux_entity_buffer[g_aux_entity_count].hi[2] ? v[i].p[2] : g_aux_entity_buffer[g_aux_entity_count].hi[2];
 			}
-			g_10058e0++;
+			g_aux_entity_count++;
 		}
 	}
 	for (j = 0; j < q.count; j++) {

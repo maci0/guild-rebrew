@@ -215456,26 +215456,26 @@ blocker_delta = 6
 similarity = 98.62385321100918
 
 ["GOLDTL.0x004bd1e0".verification]
-source_hash = "7896e58da1cebe4eb8fa5b8daba8e48376606b8af8be678524bfac92584321c1"
+source_hash = "1a921a6ede093b0c0cc516e3d53200f64ec36724cec1fe0c486845a250dbcabf"
 reference_hash = "7b3f187ba37066ea4d1fadec93bcf21c052a3d6de755dd910219edc6434293ec"
 reference_size = "758"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+compiler_hash = "0806b27fa9e90e507a07676b89841c82bc790c568d1ee89f1a517a7a5b2142f9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4bd1e0"
 context_hash = ""
 defines = "(none)"
-input_hash = "57a01340db7fc29ba70c2a6c7ffcc55a4d85b16c1376dd7b7b130837d76f4f05"
+input_hash = "0ba0bd16d39ac790a8b0b5e4da9067b10db2ff64f6d42bbb7d670018edd25389"
 aligned_pairs = 215
 target_instructions = 218
 candidate_instructions = 218
 hunks = 4
 similarity = 98.62385321100918
-writer = "verify"
 status = "NEAR_MATCHING"
-measured_at = "2026-11-28T11:56:26+00:00"
+writer = "test"
+measured_at = "2026-12-05T09:53:40+00:00"
 
 [["GOLDTL.0x004bd1e0".status_history]]
 old_status = "STUB"
@@ -918947,32 +918947,39 @@ name = "cm_EnqueueCommand"
 kind = "FUNCTION"
 symbol = "_cm_EnqueueCommand"
 size = 166
-status = "NEAR_MATCHING"
-similarity = 96.22641509433963
+status = "RELOC"
+similarity = 100.0
 updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+updated_at = "2026-12-05T09:53:32+00:00"
 
 ["GOLDDE.0x004b2400".verification]
-source_hash = "61c7c407a916b68a9208ba15e8a3f4571a0b88461c35c0d1594b6385be64acfa"
+source_hash = "840b7dd807a61156c029c811b803f57e5623b5402936d30926f7c98304c46eaf"
 reference_hash = "a8a3e79298a5af00dbde0084702db506ccd91e5376883e5815d2a631530f49cc"
 reference_size = "166"
-headers_hash = "bb5978b12302aadeb571ade6a632a31ef522dd9b857c8ce04875a8fd3df2700e"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+headers_hash = "a1c07bad571d466c990d6644737c00bd8625720b4011d13411d08fa9ead9a089"
+compiler_hash = "0806b27fa9e90e507a07676b89841c82bc790c568d1ee89f1a517a7a5b2142f9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4b2400"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "664997d46c6ff62ba4bbb3a90973ed09979fbb302c4fde9a4ecb22c0a1a95e25"
-aligned_pairs = 51
+input_hash = "83e47f8036b7926071cd2ab12008900f9c93167073bf2ce1e64e6e258e6a9a17"
+aligned_pairs = 53
 target_instructions = 53
 candidate_instructions = 53
-hunks = 4
-similarity = 96.22641509433963
+hunks = 0
+similarity = 100.0
 writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-11-28T15:52:57+00:00"
+status = "RELOC"
+measured_at = "2026-12-05T09:53:32+00:00"
+
+
+[["GOLDDE.0x004b2400".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-05T09:53:32.354473+00:00"
+updated_by = "verify"
 ["GOLDDE.0x004b3320"]
 file = "src/Develop/DieGildeAddOn/command/cm_EnqueueStagedPacket.c"
 name = "cm_EnqueueStagedPacket"
