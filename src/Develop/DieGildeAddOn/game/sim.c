@@ -497,8 +497,7 @@ unsigned char* sim_ClaimResident(char* who, int kind, int group)
 				if ((c == 2 || e[9] == c) &&
 				    (*(unsigned short*) (who + 0x27) == 0xffff ||
 				     gm_GetRelationship(*(unsigned short*) (who + 0x27), i) > -30)) {
-					*(int*) (e + 0x1c8) |= 0x2000;
-					return e;
+					goto found;
 				}
 			}
 		}
@@ -513,13 +512,14 @@ unsigned char* sim_ClaimResident(char* who, int kind, int group)
 		if (*(unsigned short*) e != 0xffff && !(*(int*) (e + 0x1c8) & 0x2000) && e[2] <= 1 && e[0x164] == group &&
 		    *(int*) (e + 0x16c) == 0 && (c == 2 || e[9] == c) &&
 		    (*(unsigned short*) (who + 0x27) == 0xffff || gm_GetRelationship(*(unsigned short*) (who + 0x27), i) > -30)) {
-			*(int*) (e + 0x1c8) |= 0x2000;
-			return e;
+			goto found;
 		}
 	}
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\sim.c", __LINE__, "sim_ClaimResident(): no free resident found", 1);
 	return 0;
+found:
+	e = g_slot_table + i * 0x21c;
+	*(int*) (e + 0x1c8) |= 0x2000;
+	return e;
 }
 
 #if !defined(REBREW_SERVER)

@@ -6797,7 +6797,7 @@ int gm_DaytimeMinutesBetween(char* from, char* to)
 	*(short*) (cur + 0xc) = *(short*) (from + 0xc);
 	if (*(int*) cur < *(int*) to) {
 		m = (float) (*(unsigned short*) (cur + 4) * 60 + *(int*) (cur + 6));
-		m = m < 360.0f ? 360.0f : (m > 1380.0f ? 1380.0f : m);
+		m = min(max(360.0f, m), 1380.0f);
 		total = (int) (1380.0f - (int) m);
 		(*(int*) cur)++;
 		sim_SetSyncParams(cur, 6, 0, 0);
@@ -6809,10 +6809,10 @@ int gm_DaytimeMinutesBetween(char* from, char* to)
 		total = (int) (total + 1020.0f);
 	}
 	m = (float) (*(unsigned short*) (to + 4) * 60 + *(int*) (to + 6));
-	m = m < 360.0f ? 360.0f : (m > 1380.0f ? 1380.0f : m);
+	m = min(max(360.0f, m), 1380.0f);
 	total += (int) m;
 	m = (float) (*(unsigned short*) (cur + 4) * 60 + *(int*) (cur + 6));
-	m = m < 360.0f ? 360.0f : (m > 1380.0f ? 1380.0f : m);
+	m = min(max(360.0f, m), 1380.0f);
 	return total - (int) m;
 }
 
