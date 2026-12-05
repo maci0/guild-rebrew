@@ -8,7 +8,7 @@
 #define FAVOR_TITLE (*(int*)0x0143fc2c)
 #else
 #define FAVOR_WINDOWS ((D2_WIN*)d2_Windows)
-#define FAVOR_TITLE g_14aad8c
+#define FAVOR_TITLE d2_FavorTitleText
 #endif
 // SIZE 0x3cc
 
@@ -24,7 +24,7 @@ typedef struct
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
 #endif
-extern int g_14aad8c;
+extern int d2_FavorTitleText;
 
 int d2_ClearAndScrollSubform(int, int, int);
 void d2_ShowCenteredText(int, int, int, int, int);

@@ -18,7 +18,7 @@ typedef struct
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
 #endif
-extern int g_14aadc8;
+extern int d2_OfficeTitleText;
 #include "Develop/DieGildeAddOn/game/aemter.h"
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
@@ -27,7 +27,7 @@ extern int g_14aadc8;
 #define OFFICE_NAMES amt_OfficeNames
 #else
 #define OFFICE_WINDOWS ((D2_WIN*)d2_Windows)
-#define OFFICE_TITLE g_14aadc8
+#define OFFICE_TITLE d2_OfficeTitleText
 #define OFFICE_NAMES amt_OfficeNames
 #endif
 

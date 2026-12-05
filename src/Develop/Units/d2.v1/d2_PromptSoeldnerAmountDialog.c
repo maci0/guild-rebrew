@@ -10,7 +10,7 @@ typedef struct
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char io_LastKeyScancode;
-extern int g_14abbf4;
+extern int d2_SoeldnerMessageText;
 extern char s_68d704[];
 
 int gm_CheckEntityStock(Player*, int, char);
@@ -36,7 +36,7 @@ void d2_DestroyForm(int);
 #define SOELDNER_FORM s_68d704
 #define SOELDNER_PLAYER ((Player*) &((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot])
 #define SOELDNER_LOOP main_LoopFlags
-#define SOELDNER_MESSAGE g_14abbf4
+#define SOELDNER_MESSAGE d2_SoeldnerMessageText
 #define SOELDNER_KEY io_LastKeyScancode
 #define SOELDNER_ACCEPT 2
 #endif

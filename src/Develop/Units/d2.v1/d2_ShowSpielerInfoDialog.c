@@ -8,7 +8,7 @@ extern char *d2_Controls;
 #endif
 
 
-extern int g_14ad084;
+extern int d2_PlayerInfoPartnerLabel;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int d2_DialogButtonAction;
@@ -64,7 +64,7 @@ extern char str_minus[2];
 #define PLAYER_INFO_FLAG(id) (((D2_CONTROL_TL*)d2_Controls)[(id)].value_06c)
 #define PLAYER_INFO_WIDTH(id) (((D2_CONTROL_TL*)d2_Controls)[(id)].width)
 #define PLAYER_INFO_WINDOW_WIDTH (((D2_WIN*)d2_Windows)[d2_CurrentWindowId].width)
-#define PLAYER_INFO_PARTNER_LABEL g_14ad084
+#define PLAYER_INFO_PARTNER_LABEL d2_PlayerInfoPartnerLabel
 #endif
 
 /* ADDRESS: GOLDTL 0x005d1790 */

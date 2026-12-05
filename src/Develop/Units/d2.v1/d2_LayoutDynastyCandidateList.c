@@ -9,8 +9,8 @@
 #define DYNASTY_LABELS ((int*)0x0143fc04)
 #else
 #define DYNASTY_WINDOWS ((D2_WIN*)d2_Windows)
-#define DYNASTY_TITLE g_14aad60
-#define DYNASTY_LABELS g_14aad64
+#define DYNASTY_TITLE d2_DynastyTitleText
+#define DYNASTY_LABELS d2_DynastyLabelsText
 #endif
 // SIZE 0x3cc
 
@@ -28,8 +28,8 @@ typedef struct
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
 #endif
-extern int g_14aad60;
-extern int g_14aad64[];
+extern int d2_DynastyTitleText;
+extern int d2_DynastyLabelsText[];
 
 int d2_ClearAndScrollSubform(int, int, int);
 void d2_ShowCenteredText(int, int, int, int, int);
