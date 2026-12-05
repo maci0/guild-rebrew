@@ -174,7 +174,6 @@
 #pragma comment(linker, "/INCLUDE:_strcmp")
 #pragma comment(linker, "/INCLUDE:_strcspn")
 #pragma comment(linker, "/INCLUDE:_strpbrk")
-#pragma comment(linker, "/INCLUDE:___crtGetStringTypeA")
 #endif
 
 #if !defined(REBREW_SERVERDE)

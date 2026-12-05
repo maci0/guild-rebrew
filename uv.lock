@@ -27,7 +27,7 @@ overrides = [
     { name = "python-flirt", marker = "python_full_version == '3.15.*' and implementation_name == 'cpython' and platform_machine != 'AMD64' and sys_platform == 'win32'", url = "https://github.com/maci0/lancelot/releases/download/python-flirt-v0.10.2-relumea.1/python_flirt-0.10.2%2Brelumea.1.tar.gz" },
     { name = "python-flirt", marker = "python_full_version == '3.15.*' and implementation_name != 'cpython'", url = "https://github.com/maci0/lancelot/releases/download/python-flirt-v0.10.2-relumea.1/python_flirt-0.10.2%2Brelumea.1.tar.gz" },
 ]
-excludes = [{ package = { name = "recoverage", version = "8.8.2" }, dependencies = ["rebrew"] }]
+excludes = [{ package = { name = "recoverage", version = "9.6.1" }, dependencies = ["rebrew"] }]
 
 [[package]]
 name = "angr"
@@ -496,9 +496,9 @@ requires-dist = [
     { name = "isort", marker = "extra == 'dev'", specifier = ">=9.0.2" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=2.4.1" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=9.2.0" },
-    { name = "rebrew", extras = ["binsync"], marker = "extra == 'binsync'", url = "https://github.com/maci0/rebrew/releases/download/v6.105.0/rebrew-6.105.0-py3-none-any.whl" },
-    { name = "rebrew", extras = ["prove"], url = "https://github.com/maci0/rebrew/releases/download/v6.105.0/rebrew-6.105.0-py3-none-any.whl" },
-    { name = "recoverage", marker = "extra == 'dashboard'", url = "https://github.com/maci0/recoverage/releases/download/v8.8.2/recoverage-8.8.2-py3-none-any.whl" },
+    { name = "rebrew", extras = ["binsync"], marker = "extra == 'binsync'", url = "https://github.com/maci0/rebrew/releases/download/v6.105.1/rebrew-6.105.1-py3-none-any.whl" },
+    { name = "rebrew", extras = ["prove"], url = "https://github.com/maci0/rebrew/releases/download/v6.105.1/rebrew-6.105.1-py3-none-any.whl" },
+    { name = "recoverage", marker = "extra == 'dashboard'", url = "https://github.com/maci0/recoverage/releases/download/v9.6.1/recoverage-9.6.1-py3-none-any.whl" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.17.3" },
 ]
 provides-extras = ["dashboard", "binsync", "dev"]
@@ -1375,8 +1375,8 @@ wheels = [
 
 [[package]]
 name = "rebrew"
-version = "6.105.0"
-source = { url = "https://github.com/maci0/rebrew/releases/download/v6.105.0/rebrew-6.105.0-py3-none-any.whl" }
+version = "6.105.1"
+source = { url = "https://github.com/maci0/rebrew/releases/download/v6.105.1/rebrew-6.105.1-py3-none-any.whl" }
 dependencies = [
     { name = "cachetools" },
     { name = "capstone" },
@@ -1405,7 +1405,7 @@ dependencies = [
     { name = "typer" },
 ]
 wheels = [
-    { url = "https://github.com/maci0/rebrew/releases/download/v6.105.0/rebrew-6.105.0-py3-none-any.whl", hash = "sha256:6c03da64cae513c2715f389b7f70aff54f9764ad0a00318dc945531c545546de" },
+    { url = "https://github.com/maci0/rebrew/releases/download/v6.105.1/rebrew-6.105.1-py3-none-any.whl", hash = "sha256:291a79ac9ca8f5404562a00de0a2ba5923a22c2d273c83b84a77fa31949ecf38" },
 ]
 
 [package.optional-dependencies]
@@ -1449,39 +1449,37 @@ provides-extras = ["prove", "binsync", "pgsql"]
 
 [[package]]
 name = "recoverage"
-version = "8.8.2"
-source = { url = "https://github.com/maci0/recoverage/releases/download/v8.8.2/recoverage-8.8.2-py3-none-any.whl" }
+version = "9.6.1"
+source = { url = "https://github.com/maci0/recoverage/releases/download/v9.6.1/recoverage-9.6.1-py3-none-any.whl" }
 dependencies = [
     { name = "bottle" },
     { name = "brotli" },
-    { name = "click" },
     { name = "rcssmin" },
     { name = "rich" },
     { name = "typer" },
     { name = "zstandard" },
 ]
 wheels = [
-    { url = "https://github.com/maci0/recoverage/releases/download/v8.8.2/recoverage-8.8.2-py3-none-any.whl", hash = "sha256:fe59e9e6fae8465e1e9b350f7c25ff888e5b1aabbf88c4aa081f6cd5d0a2e0b3" },
+    { url = "https://github.com/maci0/recoverage/releases/download/v9.6.1/recoverage-9.6.1-py3-none-any.whl", hash = "sha256:dbd2667b0d479f1b62b3326c38c472cbd21741b2c78c0f13929a824629070481" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "bottle", specifier = ">=0.13" },
-    { name = "brotli", specifier = ">=1.1" },
-    { name = "capstone", marker = "extra == 'capstone'", specifier = ">=5.0" },
-    { name = "click", specifier = ">=8.0" },
-    { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.14" },
-    { name = "packaging", marker = "extra == 'dev'", specifier = ">=26.3" },
-    { name = "playwright", marker = "extra == 'playwright'", specifier = ">=1.62" },
-    { name = "pygments", marker = "extra == 'pygments'", specifier = ">=2.21.0" },
-    { name = "pytest", marker = "extra == 'dev'", specifier = ">=9.1.1" },
-    { name = "pytest-playwright", marker = "extra == 'playwright'", specifier = ">=0.9.0" },
-    { name = "rcssmin", specifier = ">=1.1" },
-    { name = "rebrew", url = "https://github.com/maci0/rebrew/releases/download/v6.14.2/rebrew-6.14.2-py3-none-any.whl" },
-    { name = "rich", specifier = ">=15.0.0" },
-    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.16.7" },
-    { name = "typer", specifier = ">=0.27.2" },
-    { name = "zstandard", specifier = ">=0.22" },
+    { name = "bottle", specifier = ">=0.13,<1" },
+    { name = "brotli", specifier = ">=1.1,<2" },
+    { name = "capstone", marker = "extra == 'capstone'", specifier = ">=5.0,<6" },
+    { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.14,<3" },
+    { name = "packaging", marker = "extra == 'dev'", specifier = ">=26.3,<27" },
+    { name = "playwright", marker = "extra == 'playwright'", specifier = ">=1.62,<2" },
+    { name = "pygments", marker = "extra == 'pygments'", specifier = ">=2.21.0,<3" },
+    { name = "pytest", marker = "extra == 'dev'", specifier = ">=9.1.1,<10" },
+    { name = "pytest-playwright", marker = "extra == 'playwright'", specifier = ">=0.9.0,<1" },
+    { name = "rcssmin", specifier = ">=1.1,<2" },
+    { name = "rebrew", url = "https://github.com/maci0/rebrew/releases/download/v6.101.0/rebrew-6.101.0-py3-none-any.whl" },
+    { name = "rich", specifier = ">=15.0.0,<16" },
+    { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.16.7,<1" },
+    { name = "typer", specifier = ">=0.27.2,<1" },
+    { name = "zstandard", specifier = ">=0.22,<1" },
 ]
 provides-extras = ["dev", "capstone", "playwright", "pygments"]
 
