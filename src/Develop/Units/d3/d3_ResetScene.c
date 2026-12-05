@@ -1,7 +1,6 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-typedef D3_SCENE_CONTEXT_SLOT D3_SCENE_CONTEXT_SLOT;
 // SIZE 0x3dc
 
 typedef void (* D3_NODE_CLEANUP_FN)(char* node);
