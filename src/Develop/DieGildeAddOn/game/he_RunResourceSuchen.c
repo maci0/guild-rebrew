@@ -5,7 +5,7 @@
 extern char gm_GameTime[];
 extern char* lpObjektePROT;
 extern unsigned short gm_CollectedTradeItemCount;
-extern int g_90d520[];
+extern int gm_CollectedTradeItemIds[];
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 unsigned short gm_RandomMod(unsigned short);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
@@ -65,7 +65,7 @@ void he_RunResourceSuchen(char* obj)
 					1, gm_ActiveTownIndex, 0);
 				gm_CollectTradeItemsByKind((int) ref1);
 				for (count = 0; count < (int) gm_CollectedTradeItemCount; count++) {
-					n = g_90d520[count];
+					n = gm_CollectedTradeItemIds[count];
 					rec = ((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[n]);
 					if (*rec == 0x17) {
 						continue;
@@ -77,7 +77,7 @@ void he_RunResourceSuchen(char* obj)
 						if (off >= 4) {
 							if (more) {
 								cm_SendSellObjekt(ref2->entity_id.s32, -1,
-									g_90d520[count], 3, gm_ActiveTownIndex, 0);
+									gm_CollectedTradeItemIds[count], 3, gm_ActiveTownIndex, 0);
 							}
 							break;
 						}
