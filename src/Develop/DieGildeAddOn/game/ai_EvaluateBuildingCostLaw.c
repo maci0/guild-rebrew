@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 
 /* ADDRESS: GOLD 0x004915e0 */
@@ -6,7 +7,7 @@
 /* ADDRESS: GOLDDE 0x0047fa60 */
 int ai_EvaluateBuildingCostLaw(char* e, int unused, int* out)
 {
-	int info[9];
+	GM_LAW_ENTRY info;
 	int n;
 	int level;
 
@@ -15,8 +16,8 @@ int ai_EvaluateBuildingCostLaw(char* e, int unused, int* out)
 		level = n;
 	else
 		level = 4;
-	gm_GetLawEntry(6, info);
-	if (level != info[6]) {
+	gm_GetLawEntry(6, &info);
+	if (level != info.value) {
 		*out = level;
 		return 1;
 	}

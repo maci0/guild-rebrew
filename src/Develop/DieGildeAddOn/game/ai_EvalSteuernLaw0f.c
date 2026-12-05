@@ -4,6 +4,7 @@
 extern pos14_7f4c00 gm_GameTime;
 
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 char* gm_GetGuildHall(int k);
 char* gm_QueryEntities(int, int, int, int, int);
 int gm_SumQueryEntryValues(int a, char b);
@@ -11,7 +12,7 @@ int gm_SumQueryEntryValues(int a, char b);
 /* ADDRESS: GOLDDE 0x004801f0 */
 int ai_EvalSteuernLaw0f(char* entity, char* unused, int* out)
 {
-	int info[9];
+	GM_LAW_ENTRY info;
 	char* p;
 	int v;
 	int t;
@@ -20,7 +21,7 @@ int ai_EvalSteuernLaw0f(char* entity, char* unused, int* out)
 	if ((*(int*)&gm_GameTime) < 4) {
 		return 0;
 	}
-	gm_GetLawEntry(0xf, info);
+	gm_GetLawEntry(0xf, &info);
 	gm_GetBuildingLevelRatio();
 	p = gm_GetGuildHall(1);
 	p = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
@@ -35,14 +36,14 @@ int ai_EvalSteuernLaw0f(char* entity, char* unused, int* out)
 	} else {
 		lvl = (v <= t * 6) + 2;
 	}
-	if (abs(info[6] - lvl) < 2) {
+	if (abs(info.value - lvl) < 2) {
 		return 0;
 	}
-	if (lvl > info[6]) {
-		lvl = info[6] + 1;
-	} else if (lvl < info[6]) {
-		lvl = info[6] - 1;
+	if (lvl > info.value) {
+		lvl = info.value + 1;
+	} else if (lvl < info.value) {
+		lvl = info.value - 1;
 	}
-	*out = max(min(lvl, info[2]), info[1]);
+	*out = max(min(lvl, info.maximum), info.minimum);
 	return 1;
 }

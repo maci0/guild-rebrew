@@ -8,6 +8,7 @@ extern double dbl_0_66;
 int gm_MapEntityStatRange(int);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 float gm_GetBuildingLevelRatio(void);
 int gm_GetGuildHall(int);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
@@ -20,7 +21,7 @@ int gm_RandomMod(int n);
 /* ADDRESS: GOLDDE 0x0047fcd0 */
 int ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 {
-	int lawInfo[9];
+	GM_LAW_ENTRY lawInfo;
 	int mode;
 	int cnt;
 	int r;
@@ -44,15 +45,15 @@ int ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 			cnt++;
 		}
 		if (cnt != 0) {
-			gm_GetLawEntry(10, lawInfo);
+			gm_GetLawEntry(10, &lawInfo);
 			f = gm_GetBuildingLevelRatio();
-			d = lawInfo[2] - lawInfo[1];
+			d = lawInfo.maximum - lawInfo.minimum;
 			if (f < g_664188) {
-				r = ((float) d * flt_0_22 + lawInfo[1]);
+				r = ((float) d * flt_0_22 + lawInfo.minimum);
 			} else if (f < dbl_0_66) {
-				r = ((float) d * flt_0_44 + lawInfo[1]);
+				r = ((float) d * flt_0_44 + lawInfo.minimum);
 			} else {
-				r = ((float) d * flt_0_66 + lawInfo[1]);
+				r = ((float) d * flt_0_66 + lawInfo.minimum);
 			}
 			if (mode == 1 || mode == 2 || mode == 3 || mode == 5) {
 				r--;
@@ -63,14 +64,14 @@ int ai_EvaluateLaw0x0a(char* actor, int unused, int* outValue)
 			if (cur < amt_CalcTotalOfficeSalaries() * 3) {
 				r = r + 1 + (gm_RandomMod(3) & 0xffff);
 			}
-			if (lawInfo[6] - 3 > r) {
-				*outValue = lawInfo[6] - (gm_RandomMod(2) & 0xffff) - 1;
-				*outValue = lawInfo[1] > *outValue ? lawInfo[1] : *outValue;
+			if (lawInfo.value - 3 > r) {
+				*outValue = lawInfo.value - (gm_RandomMod(2) & 0xffff) - 1;
+				*outValue = lawInfo.minimum > *outValue ? lawInfo.minimum : *outValue;
 				return 1;
 			}
-			if (lawInfo[6] + 3 < r) {
-				*outValue = (gm_RandomMod(2) & 0xffff) + lawInfo[6] + 1;
-				*outValue = lawInfo[2] < *outValue ? lawInfo[2] : *outValue;
+			if (lawInfo.value + 3 < r) {
+				*outValue = (gm_RandomMod(2) & 0xffff) + lawInfo.value + 1;
+				*outValue = lawInfo.maximum < *outValue ? lawInfo.maximum : *outValue;
 				return 1;
 			}
 		}

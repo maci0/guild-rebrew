@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 
 /* ADDRESS: GOLDTL 0x00490580 */
@@ -10,7 +11,7 @@ int ai_EvaluateLaw0x01(char* e, int unused, int* choice)
 	int n;
 	float z;
 	float w;
-	int info[9];
+	GM_LAW_ENTRY info;
 	float m;
 	int job;
 	char* p;
@@ -30,15 +31,15 @@ int ai_EvaluateLaw0x01(char* e, int unused, int* choice)
 	else
 		m = m + 5.0f;
 	m = (float) n / ((float) (0x28 - (int) *(unsigned short*) (e + 0xa)) * 0.1f + m);
-	gm_GetLawEntry(1, info);
-	if (m > 1.0f && info[6] == 0) {
+	gm_GetLawEntry(1, &info);
+	if (m > 1.0f && info.value == 0) {
 		if (m > 1.4f || z > y) {
 			*choice = 1;
 			return 1;
 		}
 		return 0;
 	}
-	if (m < 0.5f && info[6] == 1
+	if (m < 0.5f && info.value == 1
 		&& (w > y || *(unsigned char*) (e + 0x166) == 0x11)) {
 		*choice = 0;
 		return 1;
@@ -46,12 +47,12 @@ int ai_EvaluateLaw0x01(char* e, int unused, int* choice)
 	p = amt_FindOfficeHolderByType(0x11);
 	if (p != 0) {
 		r = gm_CalcEntityFavor(*(unsigned short*) p, *(unsigned short*) e, 1);
-		if (info[6] == 1) {
+		if (info.value == 1) {
 			if (r > 0.75f) {
 				*choice = 0;
 				return 1;
 			}
-		} else if (info[6] == 0 && r < 0.25f) {
+		} else if (info.value == 0 && r < 0.25f) {
 			*choice = 1;
 			return 1;
 		}

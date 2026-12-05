@@ -3,11 +3,12 @@ extern unsigned char* lpGebaeudeINST;
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 /* ADDRESS: GOLDDE 0x00480ff0 */
 int ai_EvaluateLaw0x08(char* e, int unused, int* out)
 {
-	int info[9];
+	GM_LAW_ENTRY info;
 	float m;
 	float s;
 	float x;
@@ -42,16 +43,16 @@ int ai_EvaluateLaw0x08(char* e, int unused, int* out)
 	if (cnt == 0) {
 		return 0;
 	}
-	gm_GetLawEntry(8, info);
+	gm_GetLawEntry(8, &info);
 	if (e[2] == 5) {
 		if (owned) {
-			if (info[6] != 1) {
+			if (info.value != 1) {
 				return 0;
 			}
 			*out = 0;
 			return 1;
 		}
-		if (info[6] != 0) {
+		if (info.value != 0) {
 			return 0;
 		}
 		*out = 1;
@@ -62,16 +63,16 @@ int ai_EvaluateLaw0x08(char* e, int unused, int* out)
 	} else {
 		x = m * 0.8f;
 	}
-	if (x < 1.0f && info[6] == 0) {
+	if (x < 1.0f && info.value == 0) {
 		if (!(z > y)) {
 			return 0;
 		}
 		*out = 1;
 		return 1;
 	}
-	if (!(x > 1.0) || info[6] != 1 || !(w > y)) {
+	if (!(x > 1.0) || info.value != 1 || !(w > y)) {
 		return 0;
 	}
 	*out = 0;
-	return info[6];
+	return info.value;
 }

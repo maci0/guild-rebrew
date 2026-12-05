@@ -1,11 +1,12 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 /* ADDRESS: GOLDDE 0x00480c30 */
 int ai_EvaluateLaw0x18(char* e, int unused, int* out)
 {
-	int info[9];
+	GM_LAW_ENTRY info;
 	float m;
 	float x;
 	float y;
@@ -22,17 +23,17 @@ int ai_EvaluateLaw0x18(char* e, int unused, int* out)
 	if (job == 11 || job == 12) {
 		x *= 1.1f;
 	}
-	gm_GetLawEntry(0x18, info);
-	if (x < 1.0f && info[6] == 0) {
+	gm_GetLawEntry(0x18, &info);
+	if (x < 1.0f && info.value == 0) {
 		if (!(z > y)) {
 			return 0;
 		}
 		*out = 1;
 		return 1;
 	}
-	if (!(x > 1.0) || info[6] != 1 || !(w > y)) {
+	if (!(x > 1.0) || info.value != 1 || !(w > y)) {
 		return 0;
 	}
 	*out = 0;
-	return info[6];
+	return info.value;
 }

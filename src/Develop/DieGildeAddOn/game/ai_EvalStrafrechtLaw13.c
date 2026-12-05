@@ -1,11 +1,12 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 /* ADDRESS: GOLDDE 0x00480640 */
 int ai_EvalStrafrechtLaw13(char* actor, int unused, int* out)
 {
-	int info[9];
+	GM_LAW_ENTRY info;
 	float skill_val;
 	float weight;
 	float axis_good;
@@ -18,17 +19,17 @@ int ai_EvalStrafrechtLaw13(char* actor, int unused, int* out)
 	axis_good = ((*(float*) (actor + 0xf4) - 2.0) * *(float*) (actor + 0xfc));
 	axis_evil = ((*(float*) (actor + 0x10c) - 2.0) * *(float*) (actor + 0x114));
 	weight = skill_val * 0.8f;
-	gm_GetLawEntry(0x13, info);
-	if (weight < 1.0f && info[6] == 0) {
+	gm_GetLawEntry(0x13, &info);
+	if (weight < 1.0f && info.value == 0) {
 		if (!(axis_good > axis_evil)) {
 			return 0;
 		}
 		*out = 1;
 		return 1;
 	}
-	if (!(weight > 1.0) || info[6] != 1 || !(axis_evil > axis_good)) {
+	if (!(weight > 1.0) || info.value != 1 || !(axis_evil > axis_good)) {
 		return 0;
 	}
 	*out = 0;
-	return info[6];
+	return info.value;
 }
