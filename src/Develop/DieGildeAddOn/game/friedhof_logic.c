@@ -2068,11 +2068,16 @@ fail_ffff:
 #endif
 	if (*(int*) entry == *(int*) ((char*) slot + 4)) {
 		int n;
+#if defined(REBREW_SERVERDE)
+		n = 0;
+#endif
 		count = g_worker_entry_count[*(int*) ((char*) req + 0xc)];
 		if (count > 0) {
 			slot_ptr = *(void**) ((char*) slot + 0x10);
-#if GV_ADDON_CLIENT
+#if GV_ADDON_CLIENT || defined(REBREW_SERVERDE)
+#if !defined(REBREW_SERVERDE)
 			n = 0;
+#endif
 			do {
 				if (*(int*)slot_ptr != -1 && *(int*)slot_ptr != *(int*)entry) {
 					*(int*)((char*)slot + 4) = *(int*)slot_ptr;

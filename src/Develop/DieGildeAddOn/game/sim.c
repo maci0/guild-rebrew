@@ -765,6 +765,29 @@ char* sim_CreateCitizenClient(unsigned char flags, int a2, int a3, int a4, int a
 }
 #endif
 
+#if defined(REBREW_SERVERDE)
+/* ADDRESS: SERVERDE 0x10013f80 */
+char* sim_CreateCitizenServer(unsigned char flags, int a2, int a3, int a4, int a5)
+{
+	int i;
+
+	if (flags & 1) {
+		i = sim_FindAndMatchParents(a3) & 0xffff;
+		if (i != 0xffff && (flags & 2)) {
+			g_slot_table[i * 0x21c + 0x165] = (unsigned char) a5;
+			g_slot_table[i * 0x21c + 0x164] = (unsigned char) a4;
+		}
+	} else {
+		i = gm_AllocSpieler(a2, -1, -1, a3, 0, a4 & 0xff, a5 & 0xff, 2)
+			& 0xffff;
+	}
+	if (i == 0xffff) {
+		return 0;
+	}
+	return (char*) (g_slot_table + i * 0x21c);
+}
+#endif
+
 #if defined(REBREW_SERVER)
 /* Client-only: calls `visit` for every file below `dir` (discarded). */
 void sim_WalkDirectory(char* dir, int arg, void (* visit)(char* path))
@@ -1036,6 +1059,28 @@ void sim_AdvanceGameClock(SIM_CLOCK* clock, int arg2, int arg3, int arg4)
 	 * `p4`, a plain `unsigned short*` alias of x04, gives the target's
 	 * `xor esi,esi` + `mov si,word[ecx+4]`; a volatile ushort read emits a
 	 * 6-byte `and esi,0xffff` instead. */
+#if defined(REBREW_SERVERDE)
+	{
+		int m = clock->x06 + (arg4 + clock->x0a) / 60;
+		clock->x0a = (arg4 + clock->x0a) % 60;
+		clock->x06 = m;
+		clock->x04 += (unsigned short) ((arg3 + m) / 60);
+		clock->x06 = (arg3 + m) % 60;
+	}
+	minutes = clock->x04 + arg2;
+	if (minutes >= 24) {
+		days = (unsigned int) minutes / 24;
+		minutes -= days * 24;
+		clock->x00 += days;
+	}
+	if (minutes < 0) {
+		days = (unsigned int) (-1 - minutes) / 24 + 1;
+		clock->x00 -= days;
+		clock->x04 = (unsigned short) (minutes + days * 24);
+		return;
+	}
+	clock->x04 = (unsigned short) minutes;
+#else
 	clock->x06 = clock->x06 + (arg4 + clock->x0a) / 60;
 	clock->x0a = (arg4 + clock->x0a) % 60;
 	clock->x04 = (unsigned short) (clock->x04 + (arg3 + clock->x06) / 60);
@@ -1057,6 +1102,7 @@ void sim_AdvanceGameClock(SIM_CLOCK* clock, int arg2, int arg3, int arg4)
 		} while (--days != 0);
 	}
 	clock->x04 = (unsigned short) minutes;
+#endif
 }
 #pragma optimize("", on)
 #endif

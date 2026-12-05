@@ -619,6 +619,125 @@ int gm_GetSeason(int* time)
 /* ADDRESS: SERVERDE 0x100140f0 */
 void gm_InitObjektHersteller(void)
 {
+#if defined(REBREW_SERVERDE)
+	int* table_cursor; extern char g_minimum_manufacturer[]; extern char g_manufacturer_types[];
+	int i;
+	char* record_base;
+	int record_index;
+	int same_count;
+	int run_length;
+	int prev_type;
+	char* record;
+	int entity_type;
+	int comp_count;
+
+	table_cursor = (int*) &g_manufacturer_types;
+	for (i = 0x19; i != 0; i--) {
+		*table_cursor = 0;
+		table_cursor++;
+	}
+
+	table_cursor = (int*) &g_minimum_manufacturer;
+	for (i = 0x2dc; i != 0; i--) {
+		*table_cursor = 0x58;
+		table_cursor++;
+	}
+
+	record_base = *(char**) &g_entity_type_table;
+	same_count = 0;
+	run_length = 0;
+
+	((int*) g_manufacturer_types)[8] = 0x2f;
+	((int*) g_manufacturer_types)[7] = 0x32;
+	((int*) g_manufacturer_types)[6] = 0x29;
+	((int*) g_manufacturer_types)[10] = 0x21;
+	((int*) g_manufacturer_types)[14] = 0x1e;
+	((int*) g_manufacturer_types)[15] = 0x1f;
+	((int*) g_manufacturer_types)[16] = 0x20;
+	((int*) g_manufacturer_types)[11] = 0x17;
+	((int*) g_manufacturer_types)[12] = 0x35;
+	((int*) g_manufacturer_types)[9] = 0x14;
+
+	prev_type = 0x58;
+	record_index = 0;
+	record = record_base;
+	do {
+		entity_type = *(unsigned char*) record;
+		if (entity_type != prev_type) {
+			same_count = 0;
+			prev_type = entity_type;
+			run_length = 0;
+			if (record_index < 0x58) {
+				int idx = record_index;
+				char* scan = record;
+				while (idx < 0x58) {
+					if (*(unsigned char*) scan != entity_type) {
+						break;
+					}
+					run_length++;
+					scan += 0x24d;
+					idx++;
+				}
+			}
+		} else {
+			same_count++;
+		}
+
+		comp_count = 0;
+		if ((unsigned int) *(unsigned char*) (record + 0x22) > 0u) {
+			unsigned short* comp_ptr = (unsigned short*) (record + 0x23);
+			do {
+				unsigned short entry = *comp_ptr;
+				if (entry != 0xffff) {
+					int ent_idx = entry & 0x7fff;
+					int mfr_start = *(unsigned char*) (g_item_def_table + (ent_idx << 6) + ent_idx + 0x21);
+					char* mfr_record;
+					int mfr_type;
+					int consec;
+					int new_val;
+
+					mfr_start = *(int*) (mfr_start * 4 + (int) g_manufacturer_types);
+					mfr_record = *(char**) &g_entity_type_table + mfr_start * 0x24d;
+					mfr_type = *(unsigned char*) mfr_record;
+					consec = 0;
+					if (mfr_start < 0x58) {
+						int j = mfr_start;
+						char* scan = mfr_record;
+						while (j < 0x58) {
+							if (*(unsigned char*) scan != mfr_type) {
+								break;
+							}
+							consec++;
+							j++;
+							scan += 0x24d;
+						}
+					}
+					mfr_start += (consec * same_count) / run_length;
+					new_val = *(int*) (ent_idx * 4 + (int) g_minimum_manufacturer);
+					if (mfr_start < new_val) {
+						((int*) g_minimum_manufacturer)[ent_idx] = mfr_start;
+					}
+				}
+				comp_count++;
+				comp_ptr++;
+			} while (comp_count < *(unsigned char*) (record + 0x22));
+		}
+		record_index++;
+		record += 0x24d;
+	} while (record_index < 0x58);
+
+	{
+		int* min_ptr = (int*) &g_minimum_manufacturer;
+		unsigned char* type_ptr = (unsigned char*) (g_item_def_table + 0x21);
+		do {
+			if (*min_ptr == 0x58) {
+				*min_ptr = *(int*) (*type_ptr * 4 + (int) g_manufacturer_types);
+			}
+			min_ptr++;
+			type_ptr += 0x41;
+		} while ((int) min_ptr < (int) ((char*) &g_minimum_manufacturer + 0xb70));
+	}
+#else
 	int* table_cursor; extern char g_minimum_manufacturer[]; extern char g_manufacturer_types[];
 	int i;
 	int* mfr_table;
@@ -738,6 +857,25 @@ void gm_InitObjektHersteller(void)
 					mfr_start = *(int*) (mfr_start * 4 + (int) g_manufacturer_types);
 
 					mfr_record = record_base + mfr_start * 0x24d;
+#if defined(REBREW_SERVERDE)
+					mfr_type = *(unsigned char*) mfr_record;
+					consec = 0;
+
+					if (mfr_start < 0x58) {
+						int j;
+						char* scan;
+						j = mfr_start;
+						scan = mfr_record;
+						while (j < 0x58) {
+							if (*(unsigned char*) scan != mfr_type) {
+								break;
+							}
+							consec++;
+							j++;
+							scan += 0x24d;
+						}
+					}
+#else
 					mfr_type_alias = &mfr_type;
 					*mfr_type_alias = *(unsigned char*) mfr_record;
 					consec = 0;
@@ -758,6 +896,7 @@ void gm_InitObjektHersteller(void)
 							scan += 0x24d;
 						}
 					}
+#endif
 
 					mfr_start += (consec * same_count) / run_length;
 					new_val = *(int*) (ent_idx * 4 + (int) g_minimum_manufacturer);
@@ -792,6 +931,7 @@ void gm_InitObjektHersteller(void)
 			type_ptr += 0x41;
 		} while ((int) min_ptr < (int) ((char*) &g_minimum_manufacturer + 0xb70));
 	}
+#endif
 }
 
 /* Round-548: cross-TU path share with the spiel module's named definition.  The
@@ -872,6 +1012,18 @@ int gm_Open(char* map_id)
 	src_player_ptr = (unsigned int*) &g_player_record_src;
 	dst_player_ptr = (unsigned int*) &g_player_record_dst;
 	do {
+#if defined(REBREW_SERVERDE)
+		unsigned int* copy_dst;
+		unsigned int* base;
+		base = dst_player_ptr + 2;
+		copy_dst = dst_player_ptr + 3;
+		base[-3] = src_player_ptr[-0x14];
+		player_field = *src_player_ptr;
+		base[-2] = 1000;
+		base[-1] = player_field;
+		copy_dst[-1] = 1000;
+		memcpy((void*) copy_dst, (void*) &g_producer_id_table, 0x2a80);
+#else
 		unsigned int* copy_dst;
 		unsigned int* base;
 		base = dst_player_ptr + 2;
@@ -882,6 +1034,7 @@ int gm_Open(char* map_id)
 		base[-1] = player_field;
 		copy_dst[-1] = 1000;
 		memcpy((void*) copy_dst, (void*) &g_producer_id_table, 0x2a80);
+#endif
 		src_player_ptr = src_player_ptr + 0xbd;
 		dst_player_ptr = dst_player_ptr + 0xaa4;
 	} while ((int) src_player_ptr < (int) ((char*) &g_player_record_src + 0xec4));
@@ -961,8 +1114,12 @@ int gm_Open(char* map_id)
 			slot_ptr = slot_ptr + 1;
 			slot_counter = slot_counter + -1;
 		} while (slot_counter != 0);
+#if defined(REBREW_SERVERDE)
+		*(char*) (g_entity_type_table + row_index * 0x24d + 0x21) += producible_count;
+#else
 		*(char*) (g_entity_type_table + row_index * 0x24d + 0x21) =
 			*(char*) (g_entity_type_table + row_index * 0x24d + 0x21) + producible_count;
+#endif
 		row_index = row_index + 1;
 	} while (row_index < 0x58);
 	/* Original seeds the RNG from the system timer before the exit log
@@ -2864,6 +3021,7 @@ void gm_SetBuildingWorkerLimits(unsigned char* building)
 }
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 #pragma optimize("y", off)
+/* ADDRESS: SERVERDE 0x10015c30 */
 char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 {
 	char* geb;
@@ -3665,6 +3823,7 @@ void gm_AssignBuildingOwner(Estate* building, unsigned short owner, int slot)
 
 
 /* ADDRESS: GOLDDE 0x004f1380 */
+/* ADDRESS: SERVERDE 0x10016370 */
 char* gm_AllocRaum(char* geb, int obj_id)
 {
 	char* obj;
@@ -5149,8 +5308,7 @@ int gm_CanMarry(char* a, char* b)
  * The low four bits at offset 0x50 select a 172-byte record. */
 
 
-#ifdef REBREW_SERVER
-/* ADDRESS: SERVERDE 0x10016bf0 */
+#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 short* gm_GetEntityTableEntry(char* param)
 {
 	char type;
@@ -5171,6 +5329,7 @@ short* gm_GetEntityTableEntry(char* param)
 }
 #else
 /* ADDRESS: GOLDDE 0x004f4600 */
+/* ADDRESS: SERVERDE 0x10016bf0 */
 short* gm_GetEntityTableEntry(char* param)
 {
 	char type;
@@ -5180,9 +5339,16 @@ short* gm_GetEntityTableEntry(char* param)
 	if (type == 6 || type == 7 || type == 5) {
 		if ((*(unsigned short*) (param + 0x50) & 0x8000) != 0) {
 			table_index = *(unsigned short*) (param + 0x50) & 0xf;
+#if defined(REBREW_SERVERDE)
+			if (table_index < 0 || table_index >= 0x10) {
+				return (short*) 0;
+			}
+			return (short*) (&g_entity_base[table_index * 0xac]);
+#else
 			if (table_index >= 0 && table_index < 0x10) {
 				return (short*) (&g_entity_base[table_index * 0xac]);
 			}
+#endif
 		}
 	}
 	return (short*) 0;

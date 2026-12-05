@@ -731,7 +731,13 @@ int ahm_ClampFloatValue(float* arg1, float* arg2)
 
 	sum = arg1[4] + arg2[1];
 #if defined(REBREW_SERVERDE)
-	if (!(sum > g_const_0_0) || sum < 1.0f) { if (!(sum > g_const_0_0)) clamp = g_const_0_0; else clamp = sum; } else clamp = 1.0f;
+	if (sum > g_const_0_0 && !(sum < 1.0f)) {
+		clamp = 1.0f;
+	} else if (!(sum > g_const_0_0)) {
+		clamp = g_const_0_0;
+	} else {
+		clamp = sum;
+	}
 	arg2[1] = clamp;
 	return 1;
 #endif
@@ -896,7 +902,7 @@ char* ahm_InitRandomEntity(void)
 	unsigned int idx;
 	int counter;
 	unsigned int off;
-	float* table_cursor;
+	volatile float* table_cursor;
 	int n;
 
 	idx = gm_RandomMod(0x20) & 0xffff;
@@ -910,7 +916,7 @@ char* ahm_InitRandomEntity(void)
 	return 0;
 found:
 	off = idx * 244;
-	table_cursor = (float*) ((unsigned int) g_alchemy_random_table + AVATAR_BASE + 0x30 + off);
+	table_cursor = (volatile float*) ((unsigned int) g_alchemy_random_table + AVATAR_BASE + 0x30 + off);
 	n = 0xe;
 	do {
 		/* volatile pins the store right after the multiply; without it

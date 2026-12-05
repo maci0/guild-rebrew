@@ -261,7 +261,27 @@ int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 		result = srv_PutConnSCommand(player, msg);
 		return (result + 1 == 0) ? -1 : 0;
 	}
-	for (conn = (unsigned char*) g_connections; (int) conn < (int) g_connections + 0x1321320;
+#if defined(REBREW_SERVERDE)
+	{
+		int off;
+		for (off = 0; off < 0x1321320; off += 0x264264) {
+			conn = (unsigned char*) g_connections + off;
+			if ((*(unsigned int*) conn & 1) == 0) continue;
+			if ((*(unsigned int*) conn & 0x200) == 0) continue;
+			if (conn == (unsigned char*) player) continue;
+			if (*(int*) (conn + 0x264218) == *(int*) (rec + 0xc)) {
+				*(int*) (rec + 0xc) = *(int*) ((char*) player + 0x264218);
+				break;
+			}
+		}
+	}
+#else
+	for (conn = (unsigned char*) g_connections;
+#if defined(REBREW_SERVERDE)
+	     conn < (unsigned char*) g_connections + 0x1321320;
+#else
+	     (int) conn < (int) g_connections + 0x1321320;
+#endif
 	     conn += 0x264264) {
 		if ((*(unsigned int*) conn & 1) == 0) continue;
 		if ((*(unsigned int*) conn & 0x200) == 0) continue;
@@ -271,9 +291,15 @@ int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 			break;
 		}
 	}
+#endif
 	*(int*) (rec + 4) = *(int*) ((char*) player + 0x264210);
 	memcpy((char*) player + 0x26420c, rec, 0x57);
-	for (conn = (unsigned char*) g_connections; (int) conn < (int) g_connections + 0x1321320;
+	for (conn = (unsigned char*) g_connections;
+#if defined(REBREW_SERVERDE)
+	     conn < (unsigned char*) g_connections + 0x1321320;
+#else
+	     (int) conn < (int) g_connections + 0x1321320;
+#endif
 	     conn += 0x264264) {
 		if ((*(unsigned int*) conn & 1) == 0) continue;
 		if ((*(unsigned int*) conn & 0x200) == 0) continue;
