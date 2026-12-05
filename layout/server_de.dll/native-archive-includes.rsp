@@ -53,6 +53,7 @@
 /INCLUDE:_toupper
 /INCLUDE:__pctype
 /INCLUDE:___mb_cur_max
+/INCLUDE:__XcptActTab
 /INCLUDE:__except_handler3
 /INCLUDE:__write
 /INCLUDE:_memcpy
