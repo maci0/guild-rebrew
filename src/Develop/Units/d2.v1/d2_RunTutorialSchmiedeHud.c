@@ -35,7 +35,7 @@ void d2_RunTutorialSchmiedeHud(char* e)
 				prod = 0;
 			}
 			if (d2_IsTutorialActionAllowed(0x80) == 1) {
-				meister = RegisterStatusText("ob_MEISTERBRIEF", g_14a7d28, 0x16);
+				meister = RegisterStatusText("ob_MEISTERBRIEF", d2_MeisterbriefTextId, 0x16);
 			} else {
 				meister = 0;
 			}

@@ -34,7 +34,7 @@ void d2_RunSchreibstubeMenu(char* e)
 			lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
 			transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
 			personal = RegisterStatusText("ob_PERSONALBUCH", g_14a7b50, 0xc);
-			meister = RegisterStatusText("ob_MEISTERBRIEF", g_14a7d28, 0xc);
+			meister = RegisterStatusText("ob_MEISTERBRIEF", d2_MeisterbriefTextId, 0xc);
 		}
 		if (sv_ClickedObjekt != 0 && (d2_SelectedEntityUiFlags & 0x200)) {
 			if (sv_ClickedObjekt == personal) {

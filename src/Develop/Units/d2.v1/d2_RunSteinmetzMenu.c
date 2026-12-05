@@ -33,7 +33,7 @@ void d2_RunSteinmetzMenu(char* e)
 			prod = RegisterStatusText("contact_PRODUKTION_STEINMETZ", g_14ad270, 0x13);
 		}
 		if (d2_SelectedEntityUiFlags & 0x400) {
-			meister = RegisterStatusText("ob_MEISTERBRIEF", g_14a7d28, 0x16);
+			meister = RegisterStatusText("ob_MEISTERBRIEF", d2_MeisterbriefTextId, 0x16);
 			lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
 			transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
 			personal = RegisterStatusText("ob_PERSONALBUCH", g_14a7b50, 0xc);

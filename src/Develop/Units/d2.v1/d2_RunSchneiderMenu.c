@@ -51,7 +51,7 @@ void d2_RunSchneiderMenu(char* obj, int arg)
 			stats = RegisterStatusText(s_6a9580, d2_ContactLagerTextId, 0xe);
 			family = RegisterStatusText(s_6a956c, d2_ContactTransportTextId, 0x15);
 			title = RegisterStatusText(s_6aa34c, g_14a7b50, 0xc);
-			diary = RegisterStatusText(s_6a9924, g_14a7d28, 0x16);
+			diary = RegisterStatusText(s_6a9924, d2_MeisterbriefTextId, 0x16);
 		}
 		if (sv_ClickedObjekt) {
 			if (sv_ClickedObjekt == stats) {

@@ -32,7 +32,7 @@ void d2_RunBrauenMenu(char* e)
 			prod = RegisterStatusText("contact_PRODUKTION_BRAUEN", g_14ad290, 0x2d);
 		}
 		if (d2_SelectedEntityUiFlags & 0x400) {
-			meister = RegisterStatusText("ob_MEISTERBRIEF", g_14a7d28, 0x16);
+			meister = RegisterStatusText("ob_MEISTERBRIEF", d2_MeisterbriefTextId, 0x16);
 			personal = RegisterStatusText("ob_PERSONALBUCH", g_14a7b50, 0xc);
 			transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
 			lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);

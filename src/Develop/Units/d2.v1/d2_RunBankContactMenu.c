@@ -3,7 +3,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char g_14ad1b0[];
 extern char d2_SelectedEntityUiFlags[];
-extern char g_14a7d28[];
+extern char d2_MeisterbriefTextId[];
 extern char sv_ClickedObjekt[];
 int main_RunFrameLoop(void* p, int n);
 char* RegisterStatusText(char* name, int id, int len);
@@ -27,10 +27,10 @@ void d2_RunBankContactMenu(char* subject)
 		return;
 	}
 	do {
-		s1 = RegisterStatusText("contact_GELDWECHSEL", *(int*) ((int) &g_14a7d28 + 0x39c8), 0x10);
-		s2 = RegisterStatusText("contact_KREDITE", *(int*) ((int) &g_14a7d28 + 0x3918), 0x10);
+		s1 = RegisterStatusText("contact_GELDWECHSEL", *(int*) ((int) &d2_MeisterbriefTextId + 0x39c8), 0x10);
+		s2 = RegisterStatusText("contact_KREDITE", *(int*) ((int) &d2_MeisterbriefTextId + 0x3918), 0x10);
 		if (*(int*) &d2_SelectedEntityUiFlags & 0x200) {
-			s3 = RegisterStatusText("contact_MEISTERBRIEF", *(int*) &g_14a7d28, 0x16);
+			s3 = RegisterStatusText("contact_MEISTERBRIEF", *(int*) &d2_MeisterbriefTextId, 0x16);
 			s4 = RegisterStatusText("contact_VERMOEGENSUEBERSICHT", *(int*) &g_14ad1b0, 0x16);
 		}
 		obj = *(char**) &sv_ClickedObjekt;

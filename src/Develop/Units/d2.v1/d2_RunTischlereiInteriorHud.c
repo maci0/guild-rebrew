@@ -34,7 +34,7 @@ void d2_RunTischlereiInteriorHud(char* e)
 		if (d2_SelectedEntityUiFlags & 0x400) {
 			lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
 			transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
-			meister = RegisterStatusText("ob_MEISTERBRIEF", g_14a7d28, 0xc);
+			meister = RegisterStatusText("ob_MEISTERBRIEF", d2_MeisterbriefTextId, 0xc);
 			personal = RegisterStatusText("ob_PERSONALBUCH", g_14a7b50, 0xc);
 		}
 		d2_OpenContactEinkaufPanel(e);

@@ -257,7 +257,7 @@ extern int d3_RenderedVertexCount;
 extern int hst_CommandlineErrorFlag;
 extern int txt_EntryVariantKinds[];
 extern int g_14a7b50;
-extern int g_14a7d28;
+extern int d2_MeisterbriefTextId;
 extern int g_14abc2c;
 extern int g_14abc30;
 extern int g_14abc98;
