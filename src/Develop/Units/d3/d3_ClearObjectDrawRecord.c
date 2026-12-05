@@ -1,9 +1,9 @@
 #include <string.h>
 #include "Develop/Units/d3/client_scene_resources.h"
+#include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct GOLD_RESET_COLOR { unsigned char a, b, c, d; } GOLD_RESET_COLOR;
 void d3_ChangeObjectTransparency(void*, void*, GOLD_RESET_COLOR);
-void d3_ReleaseAnim(void*, int);
 
 /* ADDRESS: GOLD 0x0043cc90 */
 void d3_ClearObjectDrawRecord(char* record)
