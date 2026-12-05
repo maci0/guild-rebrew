@@ -691,10 +691,12 @@ char* gm_FindFallbackPublicBuilding(char* entity, int* id, int* sub)
  * from parent entities. Allocates entity memory, assigns random
  * stats via gm_AllocSpieler, and links to home. */
 
-
-void* sim_CreateCitizen(unsigned char flags, int citizen_type, int parent_id, unsigned char stat_a, unsigned char stat_b)
+/* ADDRESS: SERVERDE 0x10013f80 */
+char* sim_CreateCitizen(char flags, unsigned int citizen_type, int parent_id, unsigned char stat_a, unsigned char stat_b, unsigned short* workplace)
 {
 	unsigned int new_entity_slot;
+
+	(void) workplace;
 
 	if ((flags & 1) != 0) {
 		new_entity_slot = sim_FindAndMatchParents(parent_id) & 0xffff;
@@ -765,28 +767,6 @@ char* sim_CreateCitizenClient(unsigned char flags, int a2, int a3, int a4, int a
 }
 #endif
 
-#if defined(REBREW_SERVERDE)
-/* ADDRESS: SERVERDE 0x10013f80 */
-char* sim_CreateCitizenServer(unsigned char flags, int a2, int a3, int a4, int a5)
-{
-	int i;
-
-	if (flags & 1) {
-		i = sim_FindAndMatchParents(a3) & 0xffff;
-		if (i != 0xffff && (flags & 2)) {
-			g_slot_table[i * 0x21c + 0x165] = (unsigned char) a5;
-			g_slot_table[i * 0x21c + 0x164] = (unsigned char) a4;
-		}
-	} else {
-		i = gm_AllocSpieler(a2, -1, -1, a3, 0, a4 & 0xff, a5 & 0xff, 2)
-			& 0xffff;
-	}
-	if (i == 0xffff) {
-		return 0;
-	}
-	return (char*) (g_slot_table + i * 0x21c);
-}
-#endif
 
 #if defined(REBREW_SERVER)
 /* Client-only: calls `visit` for every file below `dir` (discarded). */

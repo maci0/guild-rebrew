@@ -32,13 +32,17 @@ unsigned char g_dynamic_entities = 0;
 char g_gap_1009aca3 = 0;
 char g_gap_1009aca4[88] = {0};
 int g_some_limit = 0;
+#if defined(REBREW_SERVERDE)
+char g_gap_100978e8[2648] = {0};
+#else
 char g_gap_1009ad00[2656] = {0};
+#endif
 char g_entity_end[4] = {0};
 unsigned int g_player_record_dst = 0;
 char g_gap_1009b768[8] = {0};
 char * g_slot_array = 0;
 #if defined(REBREW_SERVERDE)
-char g_gap_1009b774[54448] = {0};
+char g_gap_10098358[54456] = {0};
 #else
 char g_gap_1009b774[54460] = {0};
 #endif

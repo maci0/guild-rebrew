@@ -154,7 +154,8 @@ uv run --frozen rebrew binary score --built build/serverde/server.dll \
   --target server_de.dll --json
 ```
 
-The link is not byte-identical yet. Its data comes from the English layout's
-data-owner files ([open item O15](de/decisions.md#open)), and it links VC6's import
-libraries instead of the [Visual Studio .NET 2003 ones](platform-sdk-inputs.md)
-the reference used.
+Install the hash-checked Visual Studio .NET 2003 import libraries in
+`references/vs2003-psdk/lib` for the native import hints and thunk layout.
+See [Platform SDK inputs](platform-sdk-inputs.md). The German server shares the
+English data-owner files and selects German extents where the native operands
+establish them. See [German layout decisions](de/decisions.md#open).

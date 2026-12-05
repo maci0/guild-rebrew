@@ -86,7 +86,7 @@ typedef struct coords_16 {
 	int data[4];
 } coords_16;
 
-char* sim_CreateCitizen(char, uint, int, uchar, uchar, ushort*);
+char* sim_CreateCitizen(char, unsigned int, int, unsigned char, unsigned char, unsigned short*);
 void sim_StartEntityQueryByType(uchar*);
 int* ahm_QueryEntityBuildingType(int);
 int sim_PriorityUpdate(char*, char*);

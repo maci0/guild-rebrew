@@ -14,7 +14,7 @@ int rand(void);
 void srv_SeedRandom(int);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 char* gm_LookupEntityRecordById(int);
-char* sim_CreateCitizen(char, uint, int, uchar, uchar, ushort*);
+char* sim_CreateCitizen(char, unsigned int, int, unsigned char, unsigned char, unsigned short*);
 char* sim_StartEntityQueryByType(uchar*);
 char* gm_FindBuildingPrimarySlot(ushort*);
 void init_SpawnBuildingCharacter(int, int, int, int, int);
