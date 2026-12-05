@@ -43,7 +43,7 @@ char d3_VisitSceneObjects(char* scene, char* node, unsigned int flags, char (* c
 			*(int*) (scene + 0x80) = (*(int*)&d3_ObjectListHead);
 			*(int*) (scene + 0x84) = (*(int*)&d3_SceneRootSentinelTail);
 			*(int*) (scene + 0xa4) = (*(int*)&d3_SceneRenderListHead);
-			*(int*) (scene + 0xa8) = (*(int*)&g_1040958);
+			*(int*) (scene + 0xa8) = (*(int*)&d3_SceneRenderListTail);
 		}
 		for (n = *(char**) (scene + 0x80); n != 0 && n != d3_SceneObjectSentinel; n = *(char**) (n + 0x1f4)) {
 			if (!d3_VisitSceneObjects(scene, n, flags, cb, ctx)) {

@@ -176,7 +176,7 @@ extern char gm_TownRegionTable[];
 extern char cut_Cutscenes[];
 extern char cut_ParticipantSlots[];
 extern char* gm_CardGameState;
-extern char* g_1040958;
+extern char* d3_SceneRenderListTail;
 extern char* d3_SceneRenderListHead;
 extern char* g_1042320;
 extern char* d3_SceneRootSentinelTail;

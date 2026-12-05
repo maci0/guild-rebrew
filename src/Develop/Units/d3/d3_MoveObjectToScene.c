@@ -47,7 +47,7 @@ void d3_InflateObject(char*);
 #define d3_ObjectListHead (*(int*)0xfc52f0)
 #define d3_SceneRootSentinelTail (*(int*) &d3_SceneRootSentinelTail)
 #define d3_SceneRenderListHead (*(int*)0xfb98f4)
-#define g_1040958 (*(int*)0xfb9598)
+#define d3_SceneRenderListTail (*(int*)0xfb9598)
 #define d3_SceneObjectSentinel d3_SceneRootSentinel
 #define d3_SceneObjectHeadSentinel (*(char*)0xfc5100)
 #define d3_VisitSceneObjects(s, o, mask, fn, ctx) d3_VisitSceneObjectsUntilStopped((char*)(s), (char*)(o), (mask), (char (*)(char*, void*))(fn), (ctx))
@@ -73,7 +73,7 @@ char d3_MoveObjectToScene(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_CTX* to)
 		from->head = (*(D3_SCENE_OBJ**)&d3_ObjectListHead);
 		from->tail = (*(D3_SCENE_OBJ**)&d3_SceneRootSentinelTail);
 		from->fa4 = (*(void**)&d3_SceneRenderListHead);
-		from->fa8 = (*(void**)&g_1040958);
+		from->fa8 = (*(void**)&d3_SceneRenderListTail);
 	}
 	for (p = from->head; p != &(*(D3_SCENE_OBJ*)d3_SceneObjectSentinel); p = p->next) {
 		if (p == o) {
@@ -97,7 +97,7 @@ char d3_MoveObjectToScene(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_CTX* to)
 		(*(D3_SCENE_OBJ**)&d3_ObjectListHead) = from->head;
 		(*(D3_SCENE_OBJ**)&d3_SceneRootSentinelTail) = from->tail;
 		(*(void**)&d3_SceneRenderListHead) = from->fa4;
-		(*(void**)&g_1040958) = from->fa8;
+		(*(void**)&d3_SceneRenderListTail) = from->fa8;
 	}
 	ctx.from = from;
 	ctx.to = to;
@@ -106,7 +106,7 @@ char d3_MoveObjectToScene(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_CTX* to)
 		to->head = (*(D3_SCENE_OBJ**)&d3_ObjectListHead);
 		to->tail = (*(D3_SCENE_OBJ**)&d3_SceneRootSentinelTail);
 		to->fa4 = (*(void**)&d3_SceneRenderListHead);
-		to->fa8 = (*(void**)&g_1040958);
+		to->fa8 = (*(void**)&d3_SceneRenderListTail);
 	} else if (to->head == 0) {
 		d3_InitSceneLevel(to);
 	}
@@ -122,7 +122,7 @@ char d3_MoveObjectToScene(D3_SCENE_OBJ* o, D3_SCENE_CTX* from, D3_SCENE_CTX* to)
 		(*(D3_SCENE_OBJ**)&d3_ObjectListHead) = to->head;
 		(*(D3_SCENE_OBJ**)&d3_SceneRootSentinelTail) = to->tail;
 		(*(void**)&d3_SceneRenderListHead) = to->fa4;
-		(*(void**)&g_1040958) = to->fa8;
+		(*(void**)&d3_SceneRenderListTail) = to->fa8;
 	}
 	return 1;
 }

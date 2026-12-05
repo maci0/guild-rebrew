@@ -38008,3 +38008,13 @@ Decision owner: user readability/structure goal.
 - 2026-12-05 | German v2.06 server reproduction requested by maci. Restored compiler inputs for the command senders, network save buffer, health updates, market delta and broadcast sender. The German build uses the stock zlib version literal from compress.c and a tentative 16-bit send offset. LINK now emits the original relocation section virtual size of 61,236 bytes. A fresh source build and the canonical build matched all 266,240 bytes, SHA-256 b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06. All 314 functions, 775 data comparisons and 3,099 live relocations passed. Both English clients linked, the English DLL passed its full gate, five lints passed and 120 tests plus nine subtests passed. The released clients independently support the compiled bodies. The exact original discarded input set and the identity of the two difficulty defaults remain inferred. Updated the README, build instructions and three progress graphs from the verified snapshot.
 
 - 2026-12-05 | At maci’s request, documented why the German server needed 48 more input fixups to reproduce the relocation header. Checked the 19 absolute fixups in the discarded entity health update against the object and link map. Compared the raw DLL with the release and confirmed all 266,240 bytes match, including the 61,236-byte virtual size and the 6,564-byte directory with 3,099 live relocations.
+
+## 2026-12-05: name the scene render-list tail
+
+Change: Renamed GoldTL global `g_1040958` to `d3_SceneRenderListTail` in the declaration, the call sites, the Gold address macro in `d3_MoveObjectToScene`, and the GoldTL stub.
+
+Reason: The global is the tail of the scene render list. It sits beside `d3_SceneRenderListHead`, starts at the head sentinel, and moves when a particle system is appended or the active scene is unlinked.
+
+Evidence: Source-target match counts stayed full RELOC on every bound target: CreateParticleSystem 491/491, VisitSceneObjects 288/288, TraverseSceneObjects 244/244, UnlinkFromRenderList 119/119, MoveObjectToScene 507/507 (Gold 516/516), InitRenderVertexBuffer 127/127, SelectSceneContext 1223/1223. `rebrew lint` reported 0 errors. Both clients linked after the stub rename.
+
+Decision owner: user readability/structure goal.

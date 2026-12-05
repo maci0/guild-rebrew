@@ -23,6 +23,6 @@ void d3_UnlinkFromRenderList(char* node)
 	}
 	if (owner == ((char*)d3_ActiveScene)) {
 		d3_SceneRenderListHead = *(char**) (owner + 0xa4);
-		g_1040958 = *(char**) (owner + 0xa8);
+		d3_SceneRenderListTail = *(char**) (owner + 0xa8);
 	}
 }

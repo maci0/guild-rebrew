@@ -81,7 +81,7 @@ char d3_SelectSceneContext(int contextIndex, char a1)
 			CTX_TABLE[d3_CurrentContextIndex].f80 = 0;
 		}
 		CTX_TABLE[d3_CurrentContextIndex].fa4 = d3_SceneRenderListHead;
-		CTX_TABLE[d3_CurrentContextIndex].fa8 = g_1040958;
+		CTX_TABLE[d3_CurrentContextIndex].fa8 = d3_SceneRenderListTail;
 		if (CTX_TABLE[d3_CurrentContextIndex].fa4 == d3_SceneRenderListTailSentinel
 			&& CTX_TABLE[d3_CurrentContextIndex].fa8 == d3_SceneRenderListTailSentinel) {
 			CTX_TABLE[d3_CurrentContextIndex].fa8 = 0;
@@ -163,7 +163,7 @@ char d3_SelectSceneContext(int contextIndex, char a1)
 		d3_ObjectListHead = CTX_TABLE[contextIndex].f80;
 		d3_SceneRootSentinelTail = CTX_TABLE[contextIndex].f84;
 		d3_SceneRenderListHead = CTX_TABLE[contextIndex].fa4;
-		g_1040958 = CTX_TABLE[contextIndex].fa8;
+		d3_SceneRenderListTail = CTX_TABLE[contextIndex].fa8;
 		d3_CurrentFloor = CTX_TABLE[contextIndex].fac;
 		d3_ActiveSky = CTX_TABLE[contextIndex].fb8;
 		g_67a37c = CTX_TABLE[contextIndex].f3cc;
