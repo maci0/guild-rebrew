@@ -1,12 +1,12 @@
 #ifdef REBREW_GOLD
 #include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/d3/d3_animation.h"
 void d3_SelectSceneContext(int, int);
 void d3_DisposeObject(char*);
 void d3_DestroyEffect(char*);
 void d3_DestroyFloor(char*);
 void d3_DestroySky(char*);
 void d3_DestroyAllEffects(void);
-void d3_ReleaseAnim(char*, char);
 void d3_DestroyActiveSky(void);
 void d3_ShutdownFloorTiles(void);
 void d3_ResetGeometryScratchState(void);
