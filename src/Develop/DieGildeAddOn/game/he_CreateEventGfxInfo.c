@@ -16,7 +16,7 @@ extern char str_ob_SCHWARZES_BRETT[];
 extern char str_ob_TRIBUENE[];
 extern char str_he_schlaege[];
 extern char str_he_ausrufezeichen[];
-extern unsigned char g_slot_table[414720];
+extern unsigned char g_slot_table[];
 
 char* gm_SearchTable67(int id);
 unsigned short* gm_LookupEntityRecordById(int id);

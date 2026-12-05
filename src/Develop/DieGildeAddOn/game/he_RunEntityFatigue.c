@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 
 void he_FreeAction(char* e);
 float gm_CalcActionCompletionTime(int idx, int* info);

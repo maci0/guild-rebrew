@@ -16,7 +16,7 @@ typedef struct {
 	char pad2[0x21c - 0x178];
 } Ent;
 
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 #define ACTION_ENTITIES ((Ent*)g_slot_table)
 #define ACTION_CLOCK (*(pos14_7f4c00*)0x770ae0)
 

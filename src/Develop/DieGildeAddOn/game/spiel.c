@@ -29,7 +29,7 @@ extern char g_query_flag2;
 extern unsigned char* g_query_filter_base;
 extern unsigned short* gm_QueryCursor;
 extern unsigned short* g_entity_table_end;
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 extern char g_entity_state_base[2];
 extern unsigned char g_entity_type_bytes[1];
 #include "../../game_structs.h"

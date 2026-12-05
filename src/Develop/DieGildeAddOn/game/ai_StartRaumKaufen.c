@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 typedef struct { char x00[0x21]; unsigned char x21; char x22[0x22b]; } BUILDING_LIMIT_VIEW;
 BUILDING_RECORD* gm_SearchTable67(int);
 unsigned short* gm_QueryEntities(int, int, int, int);

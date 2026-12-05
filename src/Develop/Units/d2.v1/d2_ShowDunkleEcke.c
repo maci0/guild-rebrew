@@ -5,7 +5,7 @@ extern char* d2_CurrentWindow;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char g_slot_table[414720];
+extern unsigned char g_slot_table[];
 
 /* Slot row passed to d2_BuildPersonStatusDesc/d2_DrawPersonCard. */
 struct sel {

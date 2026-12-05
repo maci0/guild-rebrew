@@ -8,7 +8,7 @@ extern float flt_0_8;
 extern float g_6640b4;
 extern char* lpGebaeudePROT;
 extern char* lpGebaeudeINST;
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern unsigned char g_entity_base[];
 unsigned short gm_RandomMod(int n);

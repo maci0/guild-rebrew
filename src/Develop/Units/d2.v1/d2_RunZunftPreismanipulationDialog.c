@@ -5,7 +5,7 @@ extern char g_14aac38[];
 extern char g_14aac3c[];
 extern int d2_ActionFailedMessage;
 extern int d2_DialogCloseRequested;
-extern unsigned char g_slot_table[414720];
+extern unsigned char g_slot_table[];
 #if defined(REBREW_GOLD)
 int d2_AddElementToWindow(short, short, int, int);
 #else

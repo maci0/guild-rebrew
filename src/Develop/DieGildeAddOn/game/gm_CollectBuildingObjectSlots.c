@@ -1,5 +1,5 @@
 extern char* g_entity_type_table;
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 
 #pragma pack(push, 1)
 typedef struct {

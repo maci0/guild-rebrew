@@ -17,7 +17,7 @@ extern char str_STADTWAPPEN_s[16];
  * 0x01015ea0; the created ids are kept in the g_6a25xx globals.
  */
 
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 
 extern unsigned short gm_LocalPlayerSlot;
 #ifndef REBREW_GOLD

@@ -9,7 +9,7 @@
 #include "Develop/rebrew_globals.h"
 
 #include "Develop/DieGildeAddOn/game/preset_character.h"
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 extern int gm_AllEntitiesControllable;
 
 int gm_RandomMod(unsigned short n);

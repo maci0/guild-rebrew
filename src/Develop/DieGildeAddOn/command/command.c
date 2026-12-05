@@ -56,7 +56,7 @@ unsigned short* gm_StartFilteredEntitySearch(int, ...);
 char* gm_AllocObjekt(int, int, int);
 extern int rand(void);
 
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 
 char* gm_AllocObjekt(int, int, int);
 

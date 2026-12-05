@@ -26,7 +26,7 @@ extern int d2_AmtButton2Text;
 extern int d2_AmtButton3Text;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_locations_rathaus_amtsbewerbung2[];
-extern unsigned char g_slot_table[414720];
+extern unsigned char g_slot_table[];
 
 int amt_FindOfficeSlotByType(int, void*);
 int d2_LoadForm(int, int, char*);

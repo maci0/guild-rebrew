@@ -8,7 +8,7 @@
 #include "Develop/rebrew_globals.h"
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 extern char str_empty[];
 
 BUILDING_RECORD* gm_SearchStruct(void);
