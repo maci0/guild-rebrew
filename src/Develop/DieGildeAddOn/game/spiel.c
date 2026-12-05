@@ -1096,6 +1096,29 @@ int gm_Open(char* map_id)
 		"gm_Open(): ---- Das dusselige Datendesign hinbiegen !! -----",
 		1
 	);
+#if defined(REBREW_SERVERDE)
+	for (row_index = 0; row_index < 0x58; row_index++) {
+		producible_count = 0;
+		slot_counter = 0x40;
+		slot_ptr = (unsigned short*) (g_entity_type_table + row_index * 0x24d + 0x23);
+		for (; slot_counter != 0; slot_counter--, slot_ptr++) {
+			slot_entry = *slot_ptr;
+			if (slot_entry != 0xffff) {
+				slot_idx = slot_entry & 0x7fff;
+				def_row = g_item_def_table + slot_idx * 0x40;
+				cat_p = (char*) slot_idx;
+				cat_p += (int) def_row;
+				item_category = *(volatile char*) cat_p;
+				if (((item_category == '\x02') || (item_category == '\x06')) && (slot_idx != 0xfd) &&
+					((slot_entry & 0x8000) != 0)) {
+					producible_count = producible_count + 1;
+				}
+			}
+		}
+		*(char*) (g_entity_type_table + row_index * 0x24d + 0x21) =
+			*(char*) (g_entity_type_table + row_index * 0x24d + 0x21) + producible_count;
+	}
+#else
 	row_index = 0;
 	do {
 		producible_count = 0;
@@ -1121,6 +1144,7 @@ int gm_Open(char* map_id)
 			*(char*) (g_entity_type_table + row_index * 0x24d + 0x21) + producible_count;
 		row_index = row_index + 1;
 	} while (row_index < 0x58);
+#endif
 	/* Original seeds the RNG from the system timer before the exit log
 	 * (fcn.1001a140 = srand(timeGetTime())). */
 	srv_SeedRandomWithTime();
@@ -3215,13 +3239,8 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		/* 0x40 entries of 0x18 bytes, indexed: c2 strength-reduces the index
 		 * and emits the reference's `[eax+edx-0xb]` operand order. */
 		for (count = 0; count < 0x40; count++) {
-#if defined(REBREW_SERVERDE)
-			*(char*) (count * 0x18 + *(int*) (geb + 0x71) + 0xd) = (char) 0xff;
-			*(int*) (count * 0x18 + *(int*) (geb + 0x71) + 0x14) = 0;
-#else
 			*((char*) *(int*) (geb + 0x71) + count * 0x18 + 0xd) = (char) 0xff;
 			*(int*) ((char*) *(int*) (geb + 0x71) + count * 0x18 + 0x14) = 0;
-#endif
 		}
 		/* fall through into 0x1f/0x20 stores */
 	case 0x1f:
@@ -5351,13 +5370,17 @@ short* gm_GetEntityTableEntry(char* param)
 	type = param[2];
 	if (type == 6 || type == 7 || type == 5) {
 		if ((*(unsigned short*) (param + 0x50) & 0x8000) != 0) {
-			table_index = *(unsigned short*) (param + 0x50) & 0xf;
 #if defined(REBREW_SERVERDE)
-			if (table_index < 0 || table_index >= 0x10) {
+			table_index = *(short*) (param + 0x50) & 0xf;
+			if (table_index < 0) {
+				return (short*) 0;
+			}
+			if (table_index >= 0x10) {
 				return (short*) 0;
 			}
 			return (short*) (&g_entity_base[table_index * 0xac]);
 #else
+			table_index = *(unsigned short*) (param + 0x50) & 0xf;
 			if (table_index >= 0 && table_index < 0x10) {
 				return (short*) (&g_entity_base[table_index * 0xac]);
 			}
@@ -5416,6 +5439,9 @@ int gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 	char* dst;
 	int i;
 	int level;
+#if defined(REBREW_SERVERDE)
+	int inner_cnt;
+#endif
 	int range;
 	unsigned short obj_type;
 
@@ -5502,6 +5528,18 @@ int gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 	counter = 0x300;
 	do {
 		ent = dst;
+#if defined(REBREW_SERVERDE)
+		inner_cnt = 8;
+		do {
+			if (*(int*) ent == from_id) {
+				*(int*) ent = to_id;
+			} else if (*(int*) ent == to_id) {
+				*(int*) ent = from_id;
+			}
+			ent += 4;
+			inner_cnt--;
+		} while (inner_cnt != 0);
+#else
 		level = 8;
 		do {
 			if (*(int*) ent == from_id) {
@@ -5512,6 +5550,7 @@ int gm_ChangePlayerIdentityImpl(int from_id, int to_id, int unused)
 			ent += 4;
 			level--;
 		} while (level != 0);
+#endif
 		dst += 0x21c;
 		counter--;
 	} while (counter != 0);

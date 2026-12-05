@@ -1967,10 +1967,16 @@ fail_ffff:
 	 * at 0x10011dbf) where memset computes it straight into edi, 5 bytes
 	 * short (shapes 197).  Through the g_slot_table symbol it is a `lea`;
 	 * through the raw address it is `add edx,0x100358fc`. */
+#if defined(REBREW_SERVERDE)
+	*(volatile unsigned short*) grave = 0xffff;
 	for (j = 0; j < 8; j++)
 		*(int*) (g_slot_table + 0x5c + off + j * 4) = -1;
-#if GV_ADDON_CLIENT || defined(REBREW_SERVERDE)
+#else
+	for (j = 0; j < 8; j++)
+		*(int*) (g_slot_table + 0x5c + off + j * 4) = -1;
+#if GV_ADDON_CLIENT
 	*(unsigned short*) grave = 0xffff;
+#endif
 #endif
 	/* Stores in the reference's order, compiled without /Ow.  Plain /O2
 	 * chains no stores, so equal-priority stores issue in source order.
@@ -1985,7 +1991,21 @@ fail_ffff:
 	{
 		unsigned char type;
 
-#if GV_ADDON_CLIENT || defined(REBREW_SERVERDE)
+#if defined(REBREW_SERVERDE)
+		g_citizen_count++;
+		*(int*) (grave + 4) = gm_NextObjectId++;
+		*(unsigned short*) ((char*) g_slot_table + off) = (unsigned short) chosen;
+		*(unsigned char*) (grave + 2) = 0x14;
+		*(int*) (grave + 0x170) = (int) entity;
+		*(int*) (grave + 0x16c) = (int) entity;
+		*(int*) (grave + 0x1f0) = 0;
+		*(int*) (grave + 0x210) = -1;
+		*(unsigned char*) (grave + 0x215) = 0;
+		*(unsigned char*) (grave + 0x216) = 0;
+		*(unsigned char*) (grave + 0x217) = 0;
+		*(unsigned char*) (grave + 0x218) = 1;
+#else
+#if GV_ADDON_CLIENT
 		g_citizen_count++;
 		*(int*) (grave + 4) = gm_NextObjectId++;
 		*(unsigned short*) ((char*) g_slot_table + off) = (unsigned short) chosen;
@@ -2006,6 +2026,7 @@ fail_ffff:
 		*(unsigned char*) (grave + 0x216) = 0;
 		*(unsigned char*) (grave + 0x217) = 0;
 		*(unsigned char*) (grave + 0x218) = 1;
+#endif
 		*(int*) (grave + 0x1e4) = 0x3f800000; /* 1.0f */
 		*(unsigned char*) (grave + 8) = 0x64;
 		*(unsigned short*) (grave + 0xa) = 0x10;
