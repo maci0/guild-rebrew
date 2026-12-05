@@ -13,12 +13,13 @@ typedef struct {
 extern AM_METHOD am_Methods[];
 extern unsigned char g_slot_table[];
 
+/* The native end cursor is 0x28 bytes past the 73-record table. */
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x483c40: addresses read from its body (D18) */
-#define ADDR_100AF9C 0xfb2adc
+#define METHOD_END_CURSOR 0xfb2adc
 #elif defined(REBREW_GOLD)
-#define ADDR_100AF9C 0xf8691c
+#define METHOD_END_CURSOR 0xf8691c
 #else
-#define ADDR_100AF9C 0x100af9c
+#define METHOD_END_CURSOR 0x100af9c
 #endif
 /* ADDRESS: GOLDTL 0x00495180 */
 /* ADDRESS: GOLDDE 0x00483c40 */
@@ -101,7 +102,7 @@ int ai_SelectEntityMethod(int entityId)
 				memcpy(bestYy, posB, 0x18);
 			}
 		}
-	} while (++i, (int) ((char*) ++plan + 0x28) < ADDR_100AF9C);
+	} while (++i, (int) ((char*) ++plan + 0x28) < METHOD_END_CURSOR);
 	if (bx != 0.0f && bx >= by) {
 		p[0x131] = (char) kindX;
 		memcpy(p + 0x134, bestX, 0x18);

@@ -655581,7 +655581,7 @@ blocker_delta = 2
 similarity = 98.21428571428571
 
 ["GOLDTL.0x00495180".verification]
-source_hash = "eef2c452485967456002445738c312370baea00b3b1dfcd3aa7a26ed1674f272"
+source_hash = "4e972eeac7ba37adcd8559422a596ea3d943380de71547ae91daf5104604a55c"
 reference_hash = "0f89458d31fbde701811eb7f113474a8302e36c5cd848a17ea3ad47395e34da5"
 reference_size = "625"
 headers_hash = "9b8b14415fa564e62590414a5042e67a1e70a95c247842d66657b3fe76d7de58"
@@ -655592,7 +655592,7 @@ module = "GOLDTL"
 va = "0x495180"
 context_hash = ""
 defines = "(none)"
-input_hash = "9fc5fecc5e4365a94662a7252bb3359709a8d04dfa86e6732130a4e03ba365f1"
+input_hash = "60952ad0adec2250e836be75a66cdc5abf99fc527fd255f00a816fa84f62fc1b"
 aligned_pairs = 165
 target_instructions = 168
 candidate_instructions = 168
@@ -655600,7 +655600,7 @@ hunks = 3
 similarity = 98.21428571428571
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-05T20:46:32+00:00"
+measured_at = "2026-12-05T21:07:55+00:00"
 
 [["GOLDTL.0x00495180".status_history]]
 old_status = "STUB"
@@ -791376,7 +791376,7 @@ status = "NEAR_MATCHING"
 similarity = 98.21428571428571
 
 ["GOLD.0x004957c0".verification]
-source_hash = "eef2c452485967456002445738c312370baea00b3b1dfcd3aa7a26ed1674f272"
+source_hash = "4e972eeac7ba37adcd8559422a596ea3d943380de71547ae91daf5104604a55c"
 reference_hash = "e30d407062d7d145dc2ff34aac14e5b27ef0fcaa7875ad209ecd162b49cd5a11"
 reference_size = "625"
 headers_hash = "9b8b14415fa564e62590414a5042e67a1e70a95c247842d66657b3fe76d7de58"
@@ -791387,7 +791387,7 @@ module = "GOLD"
 va = "0x4957c0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "16d2579ec953a2d83cf0dec44f00e5f34b18b2c2f93a91345a6ff4e2ff04ea5b"
+input_hash = "cff558a4ea850d2a5885723b0b65751f98b8e353c55ffb3220ff4fc7892b8f07"
 aligned_pairs = 165
 target_instructions = 168
 candidate_instructions = 168
@@ -791395,7 +791395,7 @@ hunks = 3
 similarity = 98.21428571428571
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-05T20:46:40+00:00"
+measured_at = "2026-12-05T21:07:57+00:00"
 
 [["GOLD.0x004957c0".binding_history]]
 action = "retire"
@@ -940642,7 +940642,7 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:56+00:00"
 
 ["GOLDDE.0x00483c40".verification]
-source_hash = "eef2c452485967456002445738c312370baea00b3b1dfcd3aa7a26ed1674f272"
+source_hash = "4e972eeac7ba37adcd8559422a596ea3d943380de71547ae91daf5104604a55c"
 reference_hash = "0048583e26c04436a12daf9e3dbe63910f352e8eedd9d5ba262ec34815c8124c"
 reference_size = "625"
 headers_hash = "9b8b14415fa564e62590414a5042e67a1e70a95c247842d66657b3fe76d7de58"
@@ -940653,7 +940653,7 @@ module = "GOLDDE"
 va = "0x483c40"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "e4f4b72bb5a1b100769a6fb7b5030b1f41398ad439603e61ff8ee350c661fc0c"
+input_hash = "f68d0b589de76378200ce5018e55aabe29a1540ebabee0491948d1255ca093d3"
 aligned_pairs = 165
 target_instructions = 168
 candidate_instructions = 168
@@ -940661,7 +940661,7 @@ hunks = 3
 similarity = 98.21428571428571
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-05T20:46:49+00:00"
+measured_at = "2026-12-05T21:08:00+00:00"
 ["GOLDDE.0x00499190"]
 file = "src/Develop/DieGildeAddOn/game/ai_SelectOfficeCandidate.c"
 name = "ai_SelectOfficeCandidate"
