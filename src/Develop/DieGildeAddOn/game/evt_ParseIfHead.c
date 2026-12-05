@@ -28,7 +28,7 @@ struct frame_427280 {
 };
 /* SIZE 0xb0 */
 
-extern char g_14cb3c0[];
+extern char evt_KeywordIf[];
 
 void evt_ReadToken(int lex, struct tok_427280* t);
 int evt_EvaluateExpression(int a);
@@ -40,7 +40,7 @@ void evt_LogScriptError(char* g, int h, const char* msg);
 
 #if defined(REBREW_GOLD)
 /* Native Gold token text and expression entry. */
-#define g_14cb3c0 ((char *)0x1460280)
+#define evt_KeywordIf ((char *)0x1460280)
 #define evt_EvaluateExpression ((int (*)(int))0x429f30)
 #endif
 
@@ -55,7 +55,7 @@ int evt_ParseIfHead(void)
 	int type;
 	int num;
 
-	pos = LEX_427280 - strlen(g_14cb3c0);
+	pos = LEX_427280 - strlen(evt_KeywordIf);
 	evt_ReadToken(LEX_427280, &t);
 	if (t.type != evt_TOKEN_DELIMITER || t.u.num != 0xc) {
 		evt_LogScriptError(evt_CurrentScript, LEX_427280, "Syntax error: '(' missing!");

@@ -2,7 +2,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/script_token_kinds.h"
-extern char g_14cb3b0[]; extern int crt_MbCurMax, crt_CtypeTablePtr;
+extern char evt_KeywordWhile[]; extern int crt_MbCurMax, crt_CtypeTablePtr;
 extern char* evt_CurrentScript;
 extern int evt_LastTokenKind;
 extern int evt_BraceDepth;
@@ -61,7 +61,7 @@ void evt_ReadToken(char* s, void* t_arg)
 			break;
 		}
 		for (j = 1; j < 0x1e; j++) {
-			if (s[i] == *(char*) (((int) &g_14cb3b0 + 0x490) + j * 5)) {
+			if (s[i] == *(char*) (((int) &evt_KeywordWhile + 0x490) + j * 5)) {
 				if (j == 0x1d) {
 					if (crt_MbCurMax > 1) {
 						r = _isctype(s[i - 1], 4);
@@ -74,8 +74,8 @@ void evt_ReadToken(char* s, void* t_arg)
 				}
 				if (i - start == 0) {
 					for (j = 1; j < 0x1e; j++) {
-						if (evt_MatchTokenPrefix(s + i, (char*) (((int) &g_14cb3b0 + 0x490) + j * 5))) {
-							i += (int) strlen((char*) (((int) &g_14cb3b0 + 0x490) + j * 5));
+						if (evt_MatchTokenPrefix(s + i, (char*) (((int) &evt_KeywordWhile + 0x490) + j * 5))) {
+							i += (int) strlen((char*) (((int) &evt_KeywordWhile + 0x490) + j * 5));
 							break;
 						}
 					}
@@ -92,14 +92,14 @@ void evt_ReadToken(char* s, void* t_arg)
 
 	c = buf[0];
 	for (j = 1; j < 9; j++) {
-		if (c == *(g_14cb3b0 + (j - 1) * 0x10) && evt_MatchTokenPrefix(buf, (g_14cb3b0 + (j - 1) * 0x10)) != 0) {
+		if (c == *(evt_KeywordWhile + (j - 1) * 0x10) && evt_MatchTokenPrefix(buf, (evt_KeywordWhile + (j - 1) * 0x10)) != 0) {
 			t->type = evt_TOKEN_KEYWORD;
 			t->u.num = j;
 			return;
 		}
 	}
 	for (j = 1; j < 0x1e; j++) {
-		if (c == *(char*) (((int) &g_14cb3b0 + 0x490) + j * 5) && evt_MatchTokenPrefix(buf, (char*) (((int) &g_14cb3b0 + 0x490) + j * 5)) != 0) {
+		if (c == *(char*) (((int) &evt_KeywordWhile + 0x490) + j * 5) && evt_MatchTokenPrefix(buf, (char*) (((int) &evt_KeywordWhile + 0x490) + j * 5)) != 0) {
 			t->type = evt_TOKEN_DELIMITER;
 			t->u.num = j;
 			if (j == 0xe) {

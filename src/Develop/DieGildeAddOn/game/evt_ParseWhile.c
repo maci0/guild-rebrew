@@ -28,7 +28,7 @@ struct frame_427070 {
 };
 // SIZE 0xb0
 
-extern char g_14cb3b0[];
+extern char evt_KeywordWhile[];
 
 void evt_ReadToken(int lex, struct tok_427070* t);
 int evt_EvaluateExpression(int a);
@@ -49,7 +49,7 @@ int evt_ParseWhile(void)
 	int pos;
 	int cond;
 
-	pos = LEX_427070 - strlen(g_14cb3b0);
+	pos = LEX_427070 - strlen(evt_KeywordWhile);
 	evt_ReadToken(LEX_427070, &t);
 	if (t.type != evt_TOKEN_DELIMITER || t.u.num != 0xc) {
 		evt_LogScriptError(evt_CurrentScript, LEX_427070, "Syntax error: '(' missing!");

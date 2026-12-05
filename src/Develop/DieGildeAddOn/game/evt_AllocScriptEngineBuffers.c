@@ -7,8 +7,8 @@ extern char str_evt_console[12];
 extern char str_evt_errorline[14];
 extern char str_evt_script[11];
 extern char str_space_lit[2];
-extern char g_14cb3b0[];
-extern char g_14cb3c0[];
+extern char evt_KeywordWhile[];
+extern char evt_KeywordIf[];
 extern void * evt_ScriptErrorLog;
 extern char str_and[3];
 
@@ -111,13 +111,13 @@ int evt_AllocScriptEngineBuffers(void)
     *(unsigned char *)0x14cb89c = *(unsigned char *)ADDR_679742;
     *(unsigned short *)0x14cb8a4 = *(unsigned short *)0x67973c;
     *(unsigned short *)0x14cb8a9 = *(unsigned short *)0x679738;
-    strcpy(g_14cb3b0, "while");
+    strcpy(evt_KeywordWhile, "while");
     *(unsigned char *)0x14cb3a2 = *(unsigned char *)0x67972e;
     *(unsigned long *)0x14cb3d0 = *(unsigned long *)0x679724;
 
     *(unsigned short *)0x14cb3a0 = *(unsigned short *)0x67972c;
     *(unsigned long *)0x14cb3e0 = *(unsigned long *)0x67971c;
-    strcpy(g_14cb3c0, "if");
+    strcpy(evt_KeywordIf, "if");
 
     *(unsigned long *)0x14cb3f4 = *(unsigned long *)0x679710;
     *(unsigned short *)0x14cb3d4 = *(unsigned short *)0x679728;
