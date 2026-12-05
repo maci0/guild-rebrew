@@ -1,6 +1,9 @@
 /* Game .bss that follows the CRT's. Historical gen_bss_layout.py output; generator removed. See docs/tooling-upstream.md. */
 
-#if !defined(REBREW_SERVERDE)
+#if defined(REBREW_SERVERDE)
+/* Native clock operands put the start of this contribution on a 16-byte boundary. */
+__declspec(align(16))
+#else
 char g_gap_10035878[8] = {0};
 #endif
 int gm_CurrentYear = 0;
