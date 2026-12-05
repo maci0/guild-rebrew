@@ -250154,26 +250154,26 @@ name = "d3_RegisterFackelSlot"
 similarity = 87.5
 
 ["GOLDTL.0x00514d00".verification]
-source_hash = "255ee0e4c1609a57f04f1367f0992ff39e3bfc4ef7e306eddf53cb16dc61ad13"
+source_hash = "fcf1f2548c6d74b23cef8c09386d0fe12aacaae602288c551825693a0e140b09"
 reference_hash = "4f46aa61fe395af5451d8c3a6ae7b47eb3067513f4a913e5e52d03e6ddb6f487"
 reference_size = "48"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x514d00"
 context_hash = ""
 defines = "(none)"
-input_hash = "53a698f75b37de0e62811a9231775bfe707570d1d56a4b399253ae8ecd32acc2"
+input_hash = "45733dca606c744af4648a216e721c93dfc15d8d79dd6385f10571644cf0ed3a"
 aligned_pairs = 14
 target_instructions = 16
 candidate_instructions = 16
 hunks = 2
 similarity = 87.5
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T11:56:28+00:00"
+writer = "test"
+measured_at = "2026-12-05T16:55:13+00:00"
 
 ["GOLDTL.0x00514d80"]
 size = 169
