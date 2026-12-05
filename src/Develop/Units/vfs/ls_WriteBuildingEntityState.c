@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/auxillary/bk_box.h"
 /* Writes the building table read back by ls_LoadBuildingEntityState, the plant
  * map, graveyard and alchemist records of special buildings, then the
  * building-site boxes. */
@@ -5,7 +6,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 extern unsigned char* g_entity_ptr;
 extern int g_aux_entity_count;
-extern int g_aux_entity_buffer;
+
 
 unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 void* realloc(void* p, unsigned int size);
@@ -145,15 +146,15 @@ int ls_WriteBuildingEntityState(char* file)
 	if (vfs_fwrite(&g_aux_entity_count, 4, 1, file) <= 0) {
 		return 0;
 	}
-	g_aux_entity_buffer = (int) realloc((void*) g_aux_entity_buffer, g_aux_entity_count * 0x60);
+	g_aux_entity_buffer = realloc((void*) g_aux_entity_buffer, g_aux_entity_count * 0x60);
 	for (i = 0; i < g_aux_entity_count; i++) {
-		if (vfs_fwrite((void*) (g_aux_entity_buffer + i * 0x60), 0x40, 1, file) <= 0) {
+		if (vfs_fwrite((void*) ((char*) g_aux_entity_buffer + i * 0x60), 0x40, 1, file) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite((void*) (g_aux_entity_buffer + i * 0x60 + 0x40), 0x10, 1, file) <= 0) {
+		if (vfs_fwrite((void*) ((char*) g_aux_entity_buffer + i * 0x60 + 0x40), 0x10, 1, file) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite((void*) (g_aux_entity_buffer + i * 0x60 + 0x50), 0x10, 1, file) <= 0) {
+		if (vfs_fwrite((void*) ((char*) g_aux_entity_buffer + i * 0x60 + 0x50), 0x10, 1, file) <= 0) {
 			return 0;
 		}
 	}

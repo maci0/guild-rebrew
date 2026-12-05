@@ -152,7 +152,7 @@ C source may carry an optional address immediately above a definition or variabl
 
 ```c
 /* ADDRESS: GOLDTL 0x10001234 */
-void function_name(void)
+void __cdecl function_name(void)
 {
     /* stub */
 }
@@ -257,7 +257,7 @@ identified by allocation/use sites; static instances keep their data VAs.
 
 - **C89 only**: no `for(int i=...)`, declare all variables at block top
 - **Comments in code**: use `/* */` (C89). Do not add a `// FUNCTION:` line; identity is a `MODULE.0xVA` row
-- **Symbol decoration**: `_func` for `cdecl` (the `/Gd` default; omitted in C source), `_func@N` for `__stdcall` (spelled `WINAPI`/`CALLBACK` for Win32 entry points/callbacks when `<windows.h>` is included)
+- **Symbol decoration**: `_func` for `__cdecl`, `_func@N` for `__stdcall`
 - **No `/GS`** (buffer security), no `__declspec(noinline)`
 - **Execution**: CL.EXE/LINK.EXE use the pinned toolchain image via the configured docker, podman or experimental unshare backend; no host wine/wibo fallback
 
@@ -400,33 +400,35 @@ below are project-specific and survive that refresh.
 
 ## Local setup
 
-Run Rebrew through `uv run --frozen rebrew` from the checkout root. GoldTL is the
-default target. Select `server.dll` or `Europa1400Gold.exe` explicitly for those
-builds. The compiler backend is `unshare`. The GoldTL resource step invokes
-Docker directly. [Build guide](docs/build.md)
+From the checkout root, run `uv run --frozen rebrew`. GoldTL is default.
+Select `server.dll` or `Europa1400Gold.exe` explicitly for those builds.
+The compiler uses `unshare`; GoldTL resources invoke Docker directly.
+Use `--image-headers` to review dead casts against the pinned MSVC SDK.
+[Build guide](docs/build.md)
 
-Use `--image-headers` when reviewing dead casts from the pinned MSVC SDK.
-Verify the changed source in every edition that compiles it.
-
-This checkout reads metadata from SQLite first and writes to both SQLite and the
-tracked TOML replica. A clone reads TOML until its first write initializes the
-ignored `rebrew-metadata.sqlite3` file.
-
-## Provenance ledger
-
-Append the date, change, reason, evidence, decision owner and verification for
-each deliverable change. Record reversals in new entries. [Provenance ledger](docs/provenance.md)
+Metadata reads SQLite first and writes SQLite and tracked TOML. Clones read
+TOML until their first write creates ignored `rebrew-metadata.sqlite3`.
 
 ## Commits
 
-Commit and push often: each finished, gated step (a batch, a merge, a move, a
-fix) is committed and pushed to `main` at once, never left uncommitted in the
-tree. Commit only on a full gate pass: both clients link, the server raw link is
-byte-identical, lint is 0 errors and 0 warnings on all targets, and no stored
-status falls. Work that cannot pass the gate yet is pushed to a `wip/` branch so
-it is never only local; `main` takes the gated version.
+For every deliverable change, append its date, change, reason, evidence,
+decision owner and verification to the [provenance ledger](docs/provenance.md).
+Record reversals in new entries.
+
+Verify every edition that compiles changed source. For shared source,
+declarations, function or global names, or providers, relink every target
+that compiles affected files and require zero new LNK2001, LNK2019 and LNK2005.
+
+Commit and push each finished batch, merge, move or fix immediately. Gate
+`main` on both clients linking, server raw-link byte identity, zero lint
+errors and warnings on all targets, and no stored status falls. Push ungated
+work to `wip/`.
 
 ## Game compiler policy
+
+Keep ordinary cdecl declarations implicit under the canonical `/Gd` flags. Use
+`WINAPI` and `CALLBACK` for Win32 entry points and callbacks when `<windows.h>`
+is included. These project spellings override the generic scaffold examples.
 
 Compile game functions with the canonical flags for their whole translation unit
 and target. A per-function flag search is a `--no-promote` diagnostic, and its
@@ -436,24 +438,20 @@ Independently compiled libraries and runtime code keep their own flag contexts.
 
 ## Assembly and linker gaps
 
-Assembly is allowed for evidenced padding, and where there is positive evidence
-that the original source used assembly. A byte match, a failed C search, a
-blocker or `REBREW_ALLOW_NAKED` is not that evidence. Record reviewed original
+Use assembly only for evidenced padding or positively evidenced original
+assembly. Byte agreement, failed C searches, blockers and
+`REBREW_ALLOW_NAKED` do not establish provenance. Record reviewed original
 assembly per definition and target with `source document-assembly`. A
-whole-function reconstruction with `source = "naked"` stays a work item: its
-byte verdict is not C recovery, and it is not padding.
+`source = "naked"` whole-function reconstruction remains a work item,
+regardless of byte verdict. Exclude it from C recovery and padding.
 
-A compiled TU and a retained contribution are separate facts. Check object
-contributions, the selected link inputs, archive extraction and `/OPT:REF`
-before explaining a gap. One target can drop a compiled TU's contributions, and
-a gap on its own shows neither a missing source function nor room to insert bytes.
+Before explaining a link gap, check object contributions, selected inputs,
+archive extraction and `/OPT:REF`. A target can discard compiled contributions.
+A gap alone proves neither missing source nor room for bytes.
 
-RELOC masks relocation operands, so a masked verdict cannot show that a call
-or data operand names the right symbol. EXACT establishes bytes for its comparison
-scope; it does not alone establish the selected linked provider. Before committing
-a change to a shared source, declaration, function or global name, or provider,
-relink every target that compiles the
-affected files and require zero new LNK2001, LNK2019 and LNK2005.
+RELOC masks call and data operands and cannot validate their symbols. EXACT
+establishes bytes within its comparison scope. Identify the selected provider
+separately.
 
 ## Upstream Rebrew
 

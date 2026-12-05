@@ -1,11 +1,8 @@
+#include "Develop/DieGildeAddOn/auxillary/bk_box.h"
 #include <string.h>
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-typedef struct BoxRec {
-	char name[0x40];
-	float lo[4];
-	float hi[4];
-} BoxRec;
+
 
 typedef struct BoxVtx {
 	float p[3];
@@ -21,7 +18,7 @@ typedef struct Query {
 } Query;
 
 extern int g_aux_entity_count;
-extern BoxRec* g_aux_entity_buffer;
+
 
 int _strnicmp(const char* a, const char* b, int n);
 void d3_VisitSceneObjects(int, int, int, int (*)(), Query*);
@@ -77,7 +74,7 @@ void d3_PlaceBuildingProxyBoxes(char* name)
 			m[0] = m[5] = m[10] = m[15] = 1.0f;
 			v = (*(BoxFn*) (*(char**) (*(char**) (o + 0x1cc) + 0x318) + 0x1f0))(o, *(char**) (o + 0x1cc), m);
 #endif
-			g_aux_entity_buffer = realloc(g_aux_entity_buffer, (g_aux_entity_count + 1) * sizeof(BoxRec));
+			g_aux_entity_buffer = realloc(g_aux_entity_buffer, (g_aux_entity_count + 1) * sizeof(BK_BOX));
 			strcpy(g_aux_entity_buffer[g_aux_entity_count].name, name);
 			g_aux_entity_buffer[g_aux_entity_count].lo[0] = v->p[0];
 			g_aux_entity_buffer[g_aux_entity_count].lo[1] = v->p[1];

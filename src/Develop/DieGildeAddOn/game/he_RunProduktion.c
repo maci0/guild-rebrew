@@ -12,7 +12,7 @@
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern unsigned char* lpGebaeudePROT;
-extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
+#include "Develop/DieGildeAddOn/command/command_status_queue.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 struct unit;
 BUILDING_RECORD* gm_SearchTable67(int id);

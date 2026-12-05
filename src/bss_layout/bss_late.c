@@ -1,3 +1,4 @@
+#include "../Develop/DieGildeAddOn/auxillary/bk_box.h"
 /* Game .bss that follows the CRT's. Historical gen_bss_layout.py output; generator removed. See docs/tooling-upstream.md. */
 
 #if defined(REBREW_SERVERDE)
@@ -81,7 +82,7 @@ char g_gap_101de465 = 0;
 char g_gap_101de466 = 0;
 char g_gap_101de467 = 0;
 char g_gap_101de468[244] = {0};
-int g_aux_entity_buffer = 0;
+BK_BOX* g_aux_entity_buffer = 0;
 int g_recv_game_buffer = 0;
 char g_gap_101de564[28] = {0};
 unsigned char g_save_session_state[24] = {0};

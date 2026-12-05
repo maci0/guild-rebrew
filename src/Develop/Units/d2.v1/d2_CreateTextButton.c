@@ -34,7 +34,7 @@ extern short d2_ScreenHeight; /* 0x00fb9070 */
 #ifdef REBREW_GOLD
 extern short d2_ViewportWidth; /* 0x00fb9072 */
 #endif
-extern short d2_DefaultFontId; /* 0x005fe73c */
+extern int d2_DefaultFontId; /* 0x005fe73c */
 
 #ifndef REBREW_GOLD
 extern char* d2_Controls;

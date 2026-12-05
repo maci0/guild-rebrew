@@ -1,5 +1,5 @@
 #include "Develop/client_types.h"
-extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
+#include "Develop/DieGildeAddOn/command/command_status_queue.h"
 
 
 /* ADDRESS: GOLDTL 0x004c4450 */

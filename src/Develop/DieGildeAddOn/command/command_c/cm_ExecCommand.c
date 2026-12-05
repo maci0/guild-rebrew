@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 extern int cm_LastSyncCount;
-extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
+#include "Develop/DieGildeAddOn/command/command_status_queue.h"
 
 int sprintf(char*, const char*, ...);
 int cm_IsQueuedCommandComplete(char*);

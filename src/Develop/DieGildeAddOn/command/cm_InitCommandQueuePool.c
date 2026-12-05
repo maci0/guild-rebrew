@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/command/command.h"
-extern char cm_CommandStatusQueue[];
+#include "Develop/DieGildeAddOn/command/command_status_queue.h"
 /* ADDRESS: GOLDTL 0x004c3ed0 */
 void cm_InitCommandQueuePool(void)
 {
@@ -31,7 +31,7 @@ void cm_InitCommandQueuePool(void)
 	*(int*) 0x1005768 = z;
 	*(int*) 0x1005760 = z;
 	one = -1;
-	for (e = cm_CommandStatusQueue; (int) e < ((int) cm_CommandStatusQueue + 0x50000); e += 0xa) {
+	for (e = (char*) cm_CommandStatusQueue; (int) e < ((int) cm_CommandStatusQueue + 0x50000); e += 0xa) {
 		*(int*) (e + 2) = one;
 		e[0] = 1;
 	}

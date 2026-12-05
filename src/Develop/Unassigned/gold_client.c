@@ -11,7 +11,7 @@ struct SAVED_SCENE_REF {
 #pragma pack()
 
 #include "Develop/client_types.h"
-extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
+#include "Develop/DieGildeAddOn/command/command_status_queue.h"
 #define ls_SavedSceneRefs ((struct SAVED_SCENE_REF *)((char *)cm_CommandStatusQueue + 1))
 
 void d3_SelectSceneContext(int, int);

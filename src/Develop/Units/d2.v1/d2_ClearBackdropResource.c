@@ -1,6 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_BackdropResourceId;
-extern int d2_BackdropSurface;
+extern void* d2_BackdropSurface;
 
 /* ADDRESS: GOLDTL 0x00469e70 */
 /* ADDRESS: GOLDDE 0x0045d790 */

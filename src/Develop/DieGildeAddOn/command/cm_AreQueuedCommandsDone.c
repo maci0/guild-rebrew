@@ -2,7 +2,7 @@
 
 extern unsigned int cm_CommandSyncStart;
 extern unsigned int cm_CommandSyncEnd;
-extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
+#include "Develop/DieGildeAddOn/command/command_status_queue.h"
 
 /* ADDRESS: GOLDDE 0x004b1ed0 */
 int cm_AreQueuedCommandsDone(void)

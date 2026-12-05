@@ -12,7 +12,7 @@ typedef struct pkt99_payload {
 extern int nt_ConnectionClosed;
 extern int cm_StagedRawPacketLen;
 extern unsigned char cm_RawPacketPayloadBuf[0x400];
-extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
+#include "Develop/DieGildeAddOn/command/command_status_queue.h"
 
 int ahm_GetCommandPayloadSize(unsigned char*);
 

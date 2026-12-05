@@ -13,7 +13,7 @@ typedef struct CMD_QUEUE_NODE_99 {
 } CMD_QUEUE_NODE_99;
 #pragma pack(pop)
 /* SIZE 0x99 */
-extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
+#include "Develop/DieGildeAddOn/command/command_status_queue.h"
 extern unsigned int cm_CommandSyncStart;
 extern unsigned int cm_CommandSyncEnd;
 

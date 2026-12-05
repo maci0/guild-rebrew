@@ -690,9 +690,9 @@ symbol = "Cell502450"
 size = 128
 native_size = 128
 extent = "stride"
-evidence = "Existing inferred client table layout, no complete array extent or storage owner claim. TL0x502450/Gold0x4ff8c0 native index arithmetic: row=((a*17*5*8)+a)*16=0x2a90*a, cell=b<<7; word+0x10,float+0x18. TL town0x524040 independently steps0x2a90. .scratch/goal82-vfs/town-record-game-native.json, town-record-gold-native.json, town-contract-after.json. Rebound 2026-11-28 after its source file was renamed and naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
+evidence = "Existing inferred client table layout, no complete array extent or storage owner claim. TL0x502450/Gold0x4ff8c0 native index arithmetic: row=((a*17*5*8)+a)*16=0x2a90*a, cell=b<<7; word+0x10,float+0x18. TL town0x524040 independently steps0x2a90. .scratch/goal82-vfs/town-record-game-native.json, town-record-gold-native.json, town-contract-after.json. Rebound 2026-11-28 after its source file was renamed and naming renames changed identifiers in its source; definition, native extent and offsets unchanged. Reviewed 2026-12-05: removed an unused competing global declaration; the complete type definitions and prior native layout evidence are unchanged. Compiler sizeof and all recorded offsetof assertions repeated."
 cflags = "/O2 /Gd"
-source_hash = "2498b396755d2094508436cc5c005b576aa3ed176d6852ff967e1bf7dc235f68"
+source_hash = "8f83ca2d58c90527ae3558a3b21b8637575ec22055ebc8e19e5bd17c4c558fbf"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
@@ -711,9 +711,9 @@ symbol = "Cell502450"
 size = 128
 native_size = 128
 extent = "stride"
-evidence = "Existing inferred client table layout, no complete array extent or storage owner claim. TL0x502450/Gold0x4ff8c0 native index arithmetic: row=((a*17*5*8)+a)*16=0x2a90*a, cell=b<<7; word+0x10,float+0x18. TL town0x524040 independently steps0x2a90. .scratch/goal82-vfs/town-record-game-native.json, town-record-gold-native.json, town-contract-after.json. Rebound 2026-11-28 after its source file was renamed and naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
+evidence = "Existing inferred client table layout, no complete array extent or storage owner claim. TL0x502450/Gold0x4ff8c0 native index arithmetic: row=((a*17*5*8)+a)*16=0x2a90*a, cell=b<<7; word+0x10,float+0x18. TL town0x524040 independently steps0x2a90. .scratch/goal82-vfs/town-record-game-native.json, town-record-gold-native.json, town-contract-after.json. Rebound 2026-11-28 after its source file was renamed and naming renames changed identifiers in its source; definition, native extent and offsets unchanged. Reviewed 2026-12-05: removed an unused competing global declaration; the complete type definitions and prior native layout evidence are unchanged. Compiler sizeof and all recorded offsetof assertions repeated."
 cflags = "/O2 /Gd"
-source_hash = "2498b396755d2094508436cc5c005b576aa3ed176d6852ff967e1bf7dc235f68"
+source_hash = "8f83ca2d58c90527ae3558a3b21b8637575ec22055ebc8e19e5bd17c4c558fbf"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
@@ -731,9 +731,9 @@ symbol = "Row502450"
 size = 10896
 native_size = 10896
 extent = "stride"
-evidence = "Existing inferred client table layout, no complete array extent or storage owner claim. TL0x502450/Gold0x4ff8c0 native index arithmetic: row=((a*17*5*8)+a)*16=0x2a90*a, cell=b<<7; word+0x10,float+0x18. TL town0x524040 independently steps0x2a90. .scratch/goal82-vfs/town-record-game-native.json, town-record-gold-native.json, town-contract-after.json. Rebound 2026-11-28 after its source file was renamed and naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
+evidence = "Existing inferred client table layout, no complete array extent or storage owner claim. TL0x502450/Gold0x4ff8c0 native index arithmetic: row=((a*17*5*8)+a)*16=0x2a90*a, cell=b<<7; word+0x10,float+0x18. TL town0x524040 independently steps0x2a90. .scratch/goal82-vfs/town-record-game-native.json, town-record-gold-native.json, town-contract-after.json. Rebound 2026-11-28 after its source file was renamed and naming renames changed identifiers in its source; definition, native extent and offsets unchanged. Reviewed 2026-12-05: removed an unused competing global declaration; the complete type definitions and prior native layout evidence are unchanged. Compiler sizeof and all recorded offsetof assertions repeated."
 cflags = "/O2 /Gd"
-source_hash = "2498b396755d2094508436cc5c005b576aa3ed176d6852ff967e1bf7dc235f68"
+source_hash = "8f83ca2d58c90527ae3558a3b21b8637575ec22055ebc8e19e5bd17c4c558fbf"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
@@ -748,9 +748,9 @@ symbol = "Row502450"
 size = 10896
 native_size = 10896
 extent = "stride"
-evidence = "Existing inferred client table layout, no complete array extent or storage owner claim. TL0x502450/Gold0x4ff8c0 native index arithmetic: row=((a*17*5*8)+a)*16=0x2a90*a, cell=b<<7; word+0x10,float+0x18. TL town0x524040 independently steps0x2a90. .scratch/goal82-vfs/town-record-game-native.json, town-record-gold-native.json, town-contract-after.json. Rebound 2026-11-28 after its source file was renamed and naming renames changed identifiers in its source; definition, native extent and offsets unchanged."
+evidence = "Existing inferred client table layout, no complete array extent or storage owner claim. TL0x502450/Gold0x4ff8c0 native index arithmetic: row=((a*17*5*8)+a)*16=0x2a90*a, cell=b<<7; word+0x10,float+0x18. TL town0x524040 independently steps0x2a90. .scratch/goal82-vfs/town-record-game-native.json, town-record-gold-native.json, town-contract-after.json. Rebound 2026-11-28 after its source file was renamed and naming renames changed identifiers in its source; definition, native extent and offsets unchanged. Reviewed 2026-12-05: removed an unused competing global declaration; the complete type definitions and prior native layout evidence are unchanged. Compiler sizeof and all recorded offsetof assertions repeated."
 cflags = "/O2 /Gd"
-source_hash = "2498b396755d2094508436cc5c005b576aa3ed176d6852ff967e1bf7dc235f68"
+source_hash = "8f83ca2d58c90527ae3558a3b21b8637575ec22055ebc8e19e5bd17c4c558fbf"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
@@ -1342,3 +1342,57 @@ objekt = 56
 idleCounter = 60
 playbackControl = 68
 keepVoice = 80
+
+[types."aux.bk_box".GOLDTL]
+file = "src/Develop/DieGildeAddOn/auxillary/bk_box.h"
+symbol = "BK_BOX"
+size = 96
+native_size = 96
+extent = "stride"
+evidence = "Inferred building-site box record, preserving the existing plant and renderer views. Native serialization in Gold 0x519d50, TL 0x51ecf0 and German 0x507fc0 steps 0x60 and transfers the 0x40-byte name followed by two 0x10-byte vector regions. Existing renderer field layouts and heap allocation arithmetic corroborate offsets 0x40 and 0x50. This is a record stride, not a complete heap allocation or original type-name claim. Native receipt .scratch/conflict-audit/bk-buffer/native-record-stride.json."
+cflags = "/O2 /Gd"
+source_hash = "712e598260ca27bffd2b42eee76dc5bc06c70c72f76f3b589ec3c529d93f5595"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."aux.bk_box".GOLDTL.offsets]
+name = 0
+lo = 64
+hi = 80
+
+[types."aux.bk_box".GOLD]
+file = "src/Develop/DieGildeAddOn/auxillary/bk_box.h"
+symbol = "BK_BOX"
+size = 96
+native_size = 96
+extent = "stride"
+evidence = "Inferred building-site box record, preserving the existing plant and renderer views. Native serialization in Gold 0x519d50, TL 0x51ecf0 and German 0x507fc0 steps 0x60 and transfers the 0x40-byte name followed by two 0x10-byte vector regions. Existing renderer field layouts and heap allocation arithmetic corroborate offsets 0x40 and 0x50. This is a record stride, not a complete heap allocation or original type-name claim. Native receipt .scratch/conflict-audit/bk-buffer/native-record-stride.json."
+cflags = "/O2 /Gd"
+source_hash = "712e598260ca27bffd2b42eee76dc5bc06c70c72f76f3b589ec3c529d93f5595"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."aux.bk_box".GOLD.offsets]
+name = 0
+lo = 64
+hi = 80
+
+[types."aux.bk_box".GOLDDE]
+file = "src/Develop/DieGildeAddOn/auxillary/bk_box.h"
+symbol = "BK_BOX"
+size = 96
+native_size = 96
+extent = "stride"
+evidence = "Inferred building-site box record, preserving the existing plant and renderer views. Native serialization in Gold 0x519d50, TL 0x51ecf0 and German 0x507fc0 steps 0x60 and transfers the 0x40-byte name followed by two 0x10-byte vector regions. Existing renderer field layouts and heap allocation arithmetic corroborate offsets 0x40 and 0x50. This is a record stride, not a complete heap allocation or original type-name claim. Native receipt .scratch/conflict-audit/bk-buffer/native-record-stride.json."
+cflags = "/O2 /Gd"
+source_hash = "712e598260ca27bffd2b42eee76dc5bc06c70c72f76f3b589ec3c529d93f5595"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types."aux.bk_box".GOLDDE.offsets]
+name = 0
+lo = 64
+hi = 80

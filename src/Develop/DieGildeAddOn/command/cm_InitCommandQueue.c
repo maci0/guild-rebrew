@@ -3,7 +3,7 @@
 
 extern char* cm_CommandQueueFreeHead;
 extern char* cm_CommandQueueHead;
-extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
+#include "Develop/DieGildeAddOn/command/command_status_queue.h"
 CLIENT_QUEUED_PACKET cm_CommandQueuePool[0x2000];
 CLIENT_QUEUED_PACKET cm_RecvCommandSlot;
 

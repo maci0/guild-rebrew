@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_empty[];
 extern int vfs_RootDir;
-extern int cm_CommandStatusQueue[32768];
+#include "Develop/DieGildeAddOn/command/command_status_queue.h"
 extern char str_d3_fl_Floor[12];
 extern char str_d3_fl_Height[13];
 extern char str_d3_fl_Texture[14];

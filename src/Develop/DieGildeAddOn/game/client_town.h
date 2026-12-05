@@ -27,6 +27,5 @@ typedef struct {
 } Row502450;
 /* Native row stride 0x2a90; complete array extent and owner unknown. */
 
-extern Row502450 gm_SeasonTable[];
 
 #endif

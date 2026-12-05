@@ -1,9 +1,10 @@
+#include "Develop/DieGildeAddOn/auxillary/bk_box.h"
 
 
 
 extern int g_aux_entity_count;
-typedef struct BoxRec BoxRec;
-extern BoxRec* g_aux_entity_buffer;
+
+
 extern char str_rd_GetBKSize_Unbekannter_Bauplatz_s[];
 
 int strcmpi(char*, char*);

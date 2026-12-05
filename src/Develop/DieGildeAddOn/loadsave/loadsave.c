@@ -8,7 +8,7 @@ extern char g_dynasty_initial_trait_offset[];
 #include "../../Units/m_alloc/m_alloc.h"
 #include "../../Units/vfs/vfs.h"
 #include "../game/entity.h"
-
+#include "Develop/DieGildeAddOn/auxillary/bk_box.h"
 #include <stdlib.h>
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
@@ -84,7 +84,7 @@ extern unsigned int ls_ID2Ptr(void);
  * production slots, worker assignments, and field states
  * for graveyard buildings. */
 
-extern int g_aux_entity_buffer; /* 0x101de55c */
+/* The box-buffer pointer is declared by bk_box.h. */
 
 extern int g_recv_game_buffer;
 
@@ -628,15 +628,15 @@ int ls_SaveBuildingEntityState(void* file)
 	if (vfs_fwrite(&g_aux_entity_count, 4, 1, file) <= 0) {
 		return 0;
 	}
-	g_aux_entity_buffer = (int) realloc((void*) g_aux_entity_buffer, g_aux_entity_count * 0x60);
+	g_aux_entity_buffer = realloc((void*) g_aux_entity_buffer, g_aux_entity_count * 0x60);
 	for (i = 0; i < g_aux_entity_count; i++) {
-		if (vfs_fwrite((void*) (g_aux_entity_buffer + i * 0x60), 0x40, 1, file) <= 0) {
+		if (vfs_fwrite((void*) ((char*) g_aux_entity_buffer + i * 0x60), 0x40, 1, file) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite((void*) (g_aux_entity_buffer + i * 0x60 + 0x40), 0x10, 1, file) <= 0) {
+		if (vfs_fwrite((void*) ((char*) g_aux_entity_buffer + i * 0x60 + 0x40), 0x10, 1, file) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite((void*) (g_aux_entity_buffer + i * 0x60 + 0x50), 0x10, 1, file) <= 0) {
+		if (vfs_fwrite((void*) ((char*) g_aux_entity_buffer + i * 0x60 + 0x50), 0x10, 1, file) <= 0) {
 			return 0;
 		}
 	}
@@ -1523,7 +1523,7 @@ int gv_AllocGraveyardField(int);
 int ahm_AllocAhmInfo(void* stream, int slot);
 extern int g_file_version; /* 0x1002d4ec */
 extern int g_aux_entity_count; /* 0x101de454 */
-extern int g_aux_entity_buffer; /* 0x101de55c */
+/* The box-buffer pointer is declared by bk_box.h. */
 
 
 /* Loads graveyard-specific data from a save file. Reads
@@ -1779,15 +1779,15 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 		return 0;
 	}
 
-	g_aux_entity_buffer = (int) realloc((void*) g_aux_entity_buffer, g_aux_entity_count * 0x60);
+	g_aux_entity_buffer = realloc((void*) g_aux_entity_buffer, g_aux_entity_count * 0x60);
 	for (load_result = 0; load_result < g_aux_entity_count; load_result++) {
-		if (!ls_ReadVfsDataChecked((void*) (g_aux_entity_buffer + load_result * 0x60), 0x40, 1, stream_ctx)) {
+		if (!ls_ReadVfsDataChecked((void*) ((char*) g_aux_entity_buffer + load_result * 0x60), 0x40, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((void*) (g_aux_entity_buffer + load_result * 0x60 + 0x40), 0x10, 1, stream_ctx)) {
+		if (!ls_ReadVfsDataChecked((void*) ((char*) g_aux_entity_buffer + load_result * 0x60 + 0x40), 0x10, 1, stream_ctx)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((void*) (g_aux_entity_buffer + load_result * 0x60 + 0x50), 0x10, 1, stream_ctx)) {
+		if (!ls_ReadVfsDataChecked((void*) ((char*) g_aux_entity_buffer + load_result * 0x60 + 0x50), 0x10, 1, stream_ctx)) {
 			return 0;
 		}
 	}

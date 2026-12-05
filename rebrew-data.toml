@@ -20430,22 +20430,22 @@ measured_at = "2026-11-14T03:08:40+00:00"
 file = "src/bss_layout/bss_late.c"
 name = "g_aux_entity_buffer"
 kind = "GLOBAL"
-type = "int"
+type = "BK_BOX *"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "auxiliary entity buffer (realloc'd)"
 updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_at = "2026-12-05T15:36:52+00:00"
+status = "EXACT"
 
 ["SERVER.0x101de55c".verification]
 status = "EXACT"
 writer = "verify"
-input_hash = "1abeab6810e8bf9fbe9d6656de3c9c551a223f39b1f8a75ad3295dd8c0c87888"
-definition_hash = "cf97a73477ae1e7564c5ffe40d13258b9c788a4240485df2b00e3a1e4547eb6e"
+input_hash = "ed64402808f36a10a450636e7e81c086d24d778a43c8961d0a4602441d72688d"
+definition_hash = "9ef022a4fe008583baec001f1fac5f5de95fab65cb9f10eb26fbce3bdfd7592f"
 built_va = "0x101de55c"
 placement_method = "link-symbol"
-measured_at = "2026-11-14T03:08:40+00:00"
+measured_at = "2026-12-05T15:36:52+00:00"
 
 ["SERVER.0x101de560"]
 file = "src/bss_layout/bss_late.c"
@@ -27389,23 +27389,41 @@ updated_by = "data"
 updated_at = "2026-11-26T00:09:52+00:00"
 
 ["GOLDTL.0x010058e4"]
-type = "int"
+type = "BK_BOX *"
 name = "g_aux_entity_buffer"
 size = 4
 section = ".bss"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-11-26T00:09:54+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T15:47:11+00:00"
+status = "DISPLACED"
 
+["GOLDTL.0x010058e4".verification]
+status = "DISPLACED"
+writer = "verify"
+input_hash = "c7ba71664feb4c086ffe9ce61fc494201ba30ce6a4c66a847adf8abe5a8e5c8d"
+definition_hash = "13648d90510b0cca5bbdd98929cf4ed0dd1014683e641acf5308d74115e5b121"
+built_va = "0x9a5dd4"
+placement_method = "link-symbol"
+measured_at = "2026-12-05T15:47:11+00:00"
 ["GOLD.0x00f812e4"]
-type = "int"
+type = "BK_BOX *"
 name = "g_aux_entity_buffer"
 size = 4
 section = ".bss"
 kind = "GLOBAL"
-updated_by = "data"
-updated_at = "2026-11-26T00:09:56+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T15:47:11+00:00"
+status = "DISPLACED"
 
+["GOLD.0x00f812e4".verification]
+status = "DISPLACED"
+writer = "verify"
+input_hash = "2d9c546ad79db7068723f15e492c26cd16ef47b1fa258cc184e462eb25572eac"
+definition_hash = "884e19b34e5865a998d1031031bd7192936798a1f22cb34ce2522190b1b04d53"
+built_va = "0x721ad8"
+placement_method = "link-symbol"
+measured_at = "2026-12-05T15:47:11+00:00"
 ["GOLDTL.0x006808a4"]
 type = "char[10]"
 name = "str_historie_prefix"
@@ -30680,8 +30698,10 @@ section = ".data"
 kind = "GLOBAL"
 name = "g_aux_entity_buffer"
 size = 4
-type = "int"
+type = "BK_BOX *"
 section = ".data"
+updated_by = "data"
+updated_at = "2026-12-05T15:33:29+00:00"
 
 ["GOLDDE.0x0062bd28"]
 kind = "GLOBAL"
@@ -62365,13 +62385,22 @@ updated_by = "data"
 updated_at = "2026-12-04T15:19:41+00:00"
 
 ["GOLD.0x006f1be0"]
-type = "unsigned char"
+type = "char"
 name = "gm_QueryActive"
 size = 1
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:19:41+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T15:47:11+00:00"
+status = "DISPLACED"
 
+["GOLD.0x006f1be0".verification]
+status = "DISPLACED"
+writer = "verify"
+input_hash = "0889be136b90369331a04abdce74e85beb46f1831b67e608d2f2fc8b339781f0"
+definition_hash = "baeff470f6a1cc4a4e2e5e6cd1cf5306ed675ea0a1b625232401cd1096d3d2d6"
+built_va = "0x98711c"
+placement_method = "link-symbol"
+measured_at = "2026-12-05T15:47:11+00:00"
 ["GOLD.0x006f1be4"]
 type = "int"
 name = "gm_QueryResultCount"
@@ -74302,13 +74331,22 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:00+00:00"
 
 ["GOLDTL.0x00773d90"]
-type = "unsigned char"
+type = "char"
 name = "gm_QueryActive"
 size = 1
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:00+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T15:47:11+00:00"
+status = "DISPLACED"
 
+["GOLDTL.0x00773d90".verification]
+status = "DISPLACED"
+writer = "verify"
+input_hash = "979a2757f45a6ee98390ff8d4c6676af75242eff4df1890b15b5fc352b0667f8"
+definition_hash = "cba27fa67c00312e94c47a504ad528e1da2936cfb61a6f75baa1058e4a1da4b1"
+built_va = "0xc2b2fc"
+placement_method = "link-symbol"
+measured_at = "2026-12-05T15:47:11+00:00"
 ["GOLDTL.0x00773d94"]
 type = "int"
 name = "gm_QueryResultCount"
@@ -86446,12 +86484,12 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:21+00:00"
 
 ["GOLDDE.0x0071d0b0"]
-type = "unsigned char"
+type = "char"
 name = "gm_QueryActive"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:21+00:00"
+updated_at = "2026-12-05T15:45:09+00:00"
 
 ["GOLDDE.0x0071d0b4"]
 type = "int"

@@ -1,6 +1,6 @@
 # Reconstruction objective
 
-Recover the readable C89 source the developers most likely wrote for Europa 1400. From that one tree, each edition's original toolchain must reproduce its complete reference file byte for byte.
+Recover the developers' likely readable C89 source in one tree. Each edition’s original toolchain must reproduce its complete reference file byte for byte.
 
 | Target | Edition | Reference binary |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Recover the readable C89 source the developers most likely wrote for Europa 1400
 | `GildeGold_TL.exe` | German v2.06 D3D8 client | `original/de/GildeGold_TL.exe` |
 | `server_de.dll` | German v2.06 server | `original/de/server.dll` |
 
-Both server builds produce a file named `server.dll`. Select the German build by its target name, `server_de.dll`. [Target configuration](rebrew-project.toml)
+Both servers build as `server.dll`. Select the German target with `server_de.dll`. [Target configuration](rebrew-project.toml)
 
 ## Priorities
 
@@ -28,7 +28,7 @@ Both server builds produce a file named `server.dll`. Select the German build by
 
 ## Working rules
 
-1. Pick the highest-priority unfinished item in the [work queue](docs/TODO.md) and confirm its current measurement.
+1. Confirm the current measurement of the highest-priority unfinished [work item](docs/TODO.md).
 2. Make the smallest faithful change supported by the binary, a known library, or confirmed source. Use the evidenced compiler and flags for the whole translation unit. Preserve attested spellings and mark inferred names. [Naming conventions](docs/naming_conventions.md)
 3. Keep all five targets buildable and reverify each affected edition. Report raw-file agreement, accounted `.text` bytes, game C recovery, and data verification separately per target. Libraries and padding count toward `.text` coverage. Exclude them and whole-function assembly from game C totals. Report `RELOC` as a masked match and `PROVEN` as a bounded semantic result. [Measurement rules](docs/measure-traps.md)
 4. Record the change, reason, evidence, owner, and verification in the [provenance ledger](docs/provenance.md). Commit and push to `main` when both English clients link, the English server gate passes, all five targets lint with zero errors and warnings, and no stored function status falls. Repeat until all five targets meet the acceptance criteria. [Project rules](AGENTS.md#commits)

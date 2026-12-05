@@ -1,9 +1,6 @@
+#include "Develop/DieGildeAddOn/auxillary/bk_box.h"
 // SIZE 0x60
-typedef struct BoxRec {
-	char name[0x40];
-	float lo[4];
-	float hi[4];
-} BoxRec;
+
 
 // SIZE 0x50
 typedef struct BoxVtx {
@@ -14,7 +11,7 @@ typedef struct BoxVtx {
 typedef BoxVtx* (* BoxFn)(char* name, char* obj, float* m);
 
 extern int g_aux_entity_count;
-extern BoxRec* g_aux_entity_buffer;
+
 
 int _strnicmp(const char* a, const char* b, int n);
 int strcmpi(const char* a, const char* b);
@@ -41,7 +38,7 @@ char d3_CollectBkBoundingBox(char* name)
 	m[1] = m[2] = m[3] = m[4] = m[6] = m[7] = m[8] = m[9] = m[11] = m[12] = m[13] = m[14] = 0.0f;
 	m[0] = m[5] = m[10] = m[15] = 1.0f;
 	v = (*(BoxFn*) (*(char**) (obj + 0x318) + 0x1f0))(name, obj, m);
-	g_aux_entity_buffer = realloc(g_aux_entity_buffer, (g_aux_entity_count + 1) * sizeof(BoxRec));
+	g_aux_entity_buffer = realloc(g_aux_entity_buffer, (g_aux_entity_count + 1) * sizeof(BK_BOX));
 	d = g_aux_entity_buffer[g_aux_entity_count].name;
 	strcpy(d, name);
 	g_aux_entity_buffer[g_aux_entity_count].lo[0] = v->p[0];

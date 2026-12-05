@@ -8,7 +8,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern float g_100b0e0;
 extern int g_100b0f4, ai_TradeCartCount, ai_ResourceCount, ai_ProductionGoodsCount;
-extern char* ai_TradeCartList[];
+extern void* ai_TradeCartList[16];
 typedef struct {
 	int x0;
 	int n;

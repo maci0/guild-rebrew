@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/auxillary/bk_box.h"
 /* Client building-table reader. Stream is an opaque VFS pointer, not a VFS_FILE. */
 
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -13,7 +14,7 @@ void* memset(void* dst, int value, unsigned int count);
 extern unsigned char* g_entity_ptr;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_aux_entity_count;
-extern int g_aux_entity_buffer;
+
 
 /* ADDRESS: GOLD 0x0051d580 */
 /* ADDRESS: GOLDTL 0x00522510 */
@@ -211,15 +212,15 @@ int ls_LoadClientBuildingEntityState(void* stream)
 		return 0;
 	}
 
-	g_aux_entity_buffer = (int) realloc((void*) g_aux_entity_buffer, g_aux_entity_count * 0x60);
+	g_aux_entity_buffer = realloc((void*) g_aux_entity_buffer, g_aux_entity_count * 0x60);
 	for (load_result = 0; load_result < g_aux_entity_count; load_result++) {
-		if (!ls_ReadVfsDataChecked((void*) (g_aux_entity_buffer + load_result * 0x60), 0x40, 1, stream)) {
+		if (!ls_ReadVfsDataChecked((void*) ((char*) g_aux_entity_buffer + load_result * 0x60), 0x40, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((void*) (g_aux_entity_buffer + load_result * 0x60 + 0x40), 0x10, 1, stream)) {
+		if (!ls_ReadVfsDataChecked((void*) ((char*) g_aux_entity_buffer + load_result * 0x60 + 0x40), 0x10, 1, stream)) {
 			return 0;
 		}
-		if (!ls_ReadVfsDataChecked((void*) (g_aux_entity_buffer + load_result * 0x60 + 0x50), 0x10, 1, stream)) {
+		if (!ls_ReadVfsDataChecked((void*) ((char*) g_aux_entity_buffer + load_result * 0x60 + 0x50), 0x10, 1, stream)) {
 			return 0;
 		}
 	}

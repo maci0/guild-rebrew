@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
-#include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/command/command_status_queue.h"
 
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 

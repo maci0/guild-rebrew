@@ -1,5 +1,5 @@
 extern char d3_Universes[];
-extern char ch_UpdateTime[];
+extern int ch_UpdateTime;
 extern char flt_64_0[];
 extern char d3_ActiveScene[];
 extern float flt_30_0;

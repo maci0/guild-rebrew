@@ -8,11 +8,11 @@ extern char* lpObjektePROT;
 extern int g_69938c;
 extern unsigned int g_699390;
 extern unsigned short g_699394;
-extern unsigned char gm_QueryFilterState[2];
+extern unsigned char gm_QueryFilterState;
 extern unsigned char g_773d9a;
 extern unsigned char g_773d98;
 extern unsigned char g_773d99;
-extern unsigned char gm_QueryActive;
+extern char gm_QueryActive;
 extern int g_773d94;
 extern int g_868058;
 extern unsigned short* lpObjekteINST;
@@ -35,7 +35,7 @@ unsigned short* gm_QueryEntities(int container_id, int arg_count, ...)
 	g_69938c = 0x7fff;
 	g_699390 = 0xffffffff;
 	g_699394 = 0xffff;
-	gm_QueryFilterState[0] = 0xff;
+	gm_QueryFilterState = 0xff;
 	g_773d9a = 0;
 
 	flag1 = 0;
@@ -68,7 +68,7 @@ unsigned short* gm_QueryEntities(int container_id, int arg_count, ...)
 				arg_ptr++;
 				break;
 			case 4:
-				gm_QueryFilterState[0] = *(char*) (arg_ptr + 1);
+				gm_QueryFilterState = *(char*) (arg_ptr + 1);
 				arg_ptr++;
 				break;
 			case 5:

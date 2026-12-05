@@ -277,7 +277,7 @@ char rd_AddBKBox(char* name)
 	extern int strcmpi(const char* a, const char* b);
 	extern void* realloc(void* p, unsigned int size);
 	extern int g_aux_entity_count;
-	extern int g_aux_entity_buffer;
+	extern BK_BOX* g_aux_entity_buffer;
 	float m[16];
 	BK_VERTEX* v;
 	char* d;
@@ -298,7 +298,7 @@ char rd_AddBKBox(char* name)
 	m[1] = m[2] = m[3] = m[4] = m[6] = m[7] = m[8] = m[9] = m[11] = m[12] = m[13] = m[14] = 0.0f;
 	m[0] = m[5] = m[10] = m[15] = 1.0f;
 	v = (*(BK_GET_VERTICES*) (*(char**) (obj + 0x318) + 0x1f0))(name, obj, m);
-	g_aux_entity_buffer = (int) realloc((void*) g_aux_entity_buffer, (g_aux_entity_count + 1) * sizeof(BK_BOX));
+	g_aux_entity_buffer = realloc((void*) g_aux_entity_buffer, (g_aux_entity_count + 1) * sizeof(BK_BOX));
 	d = ((BK_BOX*) g_aux_entity_buffer)[g_aux_entity_count].name;
 	while ((*d++ = *name++) != 0) {
 	}
@@ -344,7 +344,7 @@ BK_BOX* plt_LookupBauplatzBox(char* name)
 	extern int strcmpi(const char* a, const char* b);
 	extern int sprintf(char* buf, const char* fmt, ...);
 	extern int g_aux_entity_count;
-	extern int g_aux_entity_buffer;
+	extern BK_BOX* g_aux_entity_buffer;
 	char buf[0x40];
 	int i;
 

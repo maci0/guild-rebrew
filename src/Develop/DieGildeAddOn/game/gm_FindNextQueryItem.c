@@ -2,7 +2,8 @@
 extern int g_773d8c, g_773d94, g_868058, g_69938c;
 extern unsigned int g_699390;
 extern unsigned short g_699394;
-extern unsigned char gm_QueryActive, g_773d98, g_773d99, g_773d9a;
+extern char gm_QueryActive;
+extern unsigned char g_773d98, g_773d99, g_773d9a;
 extern unsigned short* gm_QueryCursor;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 /* ADDRESS: GOLDTL 0x00502a20 */

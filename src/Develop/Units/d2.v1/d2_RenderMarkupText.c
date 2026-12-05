@@ -137,7 +137,6 @@ extern int d2_SuppressTextOutput;
 extern int d2_MarkupTextColor;
 extern int d2_ClipLeft;
 extern int d2_ClipTop;
-extern int txt_TextEntries;
 
 int d2_FindResourceByName(char* name);
 void d2_SelectFont(int font);
