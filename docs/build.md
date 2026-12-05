@@ -161,4 +161,4 @@ See [Platform SDK inputs](platform-sdk-inputs.md). The German server shares the
 English data-owner files and selects German extents where the native operands
 establish them. The raw DLL is 266,240 bytes. Its SHA-256 is
 `b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06`.
-See [German linker inputs](de/decisions.md#german-server-file-identity).
+See [how discarded functions determined the relocation section size](de/decisions.md#german-server-file-identity).

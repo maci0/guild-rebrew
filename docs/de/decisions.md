@@ -92,7 +92,9 @@ The three client reassemblers have the same 210 instruction bytes and 14 alignme
 
 ### German server file identity
 
-LINK 6.00.8447 writes a 6,564-byte relocation directory and a 61,236-byte virtual section. From the previous 60,660-byte result, the following changes account for the 48 additional input relocations. The linker writes the header directly.
+The last two differing file bytes, at offsets `0x260` and `0x261`, were in the `.reloc` section header's `VirtualSize`. All four on-disk section payloads already matched. The relocation directory was already 6,564 bytes and described the same 3,099 addresses that the loader must adjust if the DLL moves.
+
+LINK 6.00.8447 counts absolute address fixups in its input objects when reserving virtual space for `.reloc`, including fixups in functions it discards under `/OPT:REF`. Those discarded functions leave no entries in the emitted relocation directory. In this build, each extra x86 COFF `DIR32` fixup increased the reservation by 12 bytes. Compiling the shared routines and correcting the other inputs below added a net 48 fixups. The reservation rose from 60,660 to 61,236 bytes (48 × 12 = 576). LINK wrote the matching header directly.
 
 | Compiled input | Change in absolute relocations |
 | --- | ---: |
@@ -103,6 +105,8 @@ LINK 6.00.8447 writes a 6,564-byte relocation directory and a 61,236-byte virtua
 | Broadcast sender | +2 |
 | Stock zlib compression API | +1 |
 | 16-bit send offset in the network sender | -1 |
+
+For example, the German build compiles `gm_ApplyEntityHealthDelta` in `sim.c`. Its function section in `sim.c.obj` has 19 absolute fixups, including eight references to `gm_CurrentYear`. LINK discards the function, so its name is absent from `server.map`, yet those fixups account for 228 bytes of the reservation.
 
 The German objects reproduce 2,448 instruction and alignment bytes across 17 routines in each client with relocation operands masked. The broadcast routine uses the server SDK call through the sendto import thunk. The released German server calls that same thunk at 0x100011ba. All three original clients call the IAT slot directly. The two adjacent difficulty defaults in the clients are 1.0 and 0.5. The entity-copy sender reads both. Each server has one such pair in initialized data, between the office and alchemy units. Neither released server retains a reference to the pair. Its identity and the original set of discarded functions therefore remain inferred.
 
