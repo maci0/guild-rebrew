@@ -1296,7 +1296,7 @@ measured_at = "2026-10-17T12:44:33+00:00"
 file = "src/Develop/DieGildeAddOn/game/client_tables.c"
 name = "gm_MissionSpecs"
 kind = "DATA"
-type = "Entry680bd0[48]"
+type = "GM_MISSION_SPEC[48]"
 section = ".data"
 updated_by = "data"
 updated_at = "2026-11-30T05:16:31+00:00"
@@ -22064,14 +22064,16 @@ input_hash = "358b140fe5350a5723270143c4e557e0a0a99ad9fb8d2e8f190bcf2e1d23d2ff"
 definition_hash = "e862ce09be1d4893d0ef26723af927c50805ce55cf112768c0ef64b3032c8713"
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x00a68d40"]
-file = "src/Develop/DieGildeAddOn/command/client_packet_queue.h"
+file = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
 name = "cm_IncomingPacketData"
 kind = "GLOBAL"
-type = "unsigned char[]"
+type = "unsigned char[1024]"
 section = ".data"
 note = "Incomplete assembled incoming bytebuffer declaration;248/276/860-byte consumer views do not establish full allocation. Separate from outgoing g_aed32c. Owner/full extent/backing unresolved; Goal66 native reassembly and operand proof."
-updated_by = "rename"
-updated_at = "2026-11-28T12:32:27+00:00"
+updated_by = "data"
+updated_at = "2026-12-05T10:49:22+00:00"
+storage_kind = "object"
+size = 1024
 
 ["GOLD.0x00a68d40".verification]
 status = "DISPLACED"
@@ -27642,7 +27644,7 @@ updated_at = "2026-11-30T05:16:31+00:00"
 name = "gm_MissionSpecs"
 file = "src/Develop/DieGildeAddOn/game/client_tables.c"
 kind = "DATA"
-type = "Entry680bd0[48]"
+type = "GM_MISSION_SPEC[48]"
 size = 1344
 section = ".data"
 storage_kind = "object"
@@ -27666,7 +27668,7 @@ updated_at = "2026-11-30T05:16:31+00:00"
 name = "gm_MissionSpecs"
 file = "src/Develop/DieGildeAddOn/game/client_tables.c"
 kind = "DATA"
-type = "Entry680bd0[48]"
+type = "GM_MISSION_SPEC[48]"
 size = 1344
 section = ".data"
 storage_kind = "object"
@@ -28810,8 +28812,13 @@ section = ".rdata"
 ["GOLDTL.0x00aed340"]
 kind = "GLOBAL"
 name = "cm_IncomingPacketData"
-type = "unsigned char[]"
+type = "unsigned char[1024]"
 section = ".data"
+storage_kind = "object"
+size = 1024
+file = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
+updated_by = "data"
+updated_at = "2026-12-05T10:49:20+00:00"
 
 ["GOLD.0x0075ec60"]
 kind = "GLOBAL"
@@ -30865,8 +30872,13 @@ section = ".data"
 ["GOLDDE.0x00a94f00"]
 kind = "GLOBAL"
 name = "cm_IncomingPacketData"
-type = "unsigned char[]"
+type = "unsigned char[1024]"
 section = ".data"
+storage_kind = "object"
+size = 1024
+file = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
+updated_by = "data"
+updated_at = "2026-12-05T10:49:18+00:00"
 
 ["GOLDDE.0x00fb5760"]
 kind = "GLOBAL"
@@ -32502,7 +32514,9 @@ name = "cm_ReassembledCommandLen"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:19+00:00"
+updated_at = "2026-12-05T10:49:20+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
 
 ["GOLDTL.0x0100e74c"]
 type = "int"
@@ -47217,7 +47231,9 @@ name = "cm_ReassembledCommandLen"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:41+00:00"
+updated_at = "2026-12-05T10:49:18+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
 
 ["GOLDDE.0x00fb628c"]
 type = "int"
@@ -106401,3 +106417,13 @@ section = ".data"
 file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 updated_by = "data"
 updated_at = "2026-12-05T10:10:31+00:00"
+
+["GOLD.0x00f81164"]
+storage_kind = "object"
+type = "int"
+name = "cm_ReassembledCommandLen"
+size = 4
+section = ".data"
+file = "src/Develop/DieGildeAddOn/command/cm_ReassembleQueuedCommand.c"
+updated_by = "data"
+updated_at = "2026-12-05T10:49:22+00:00"

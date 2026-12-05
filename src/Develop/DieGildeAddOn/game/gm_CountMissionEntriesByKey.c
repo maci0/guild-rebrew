@@ -1,4 +1,4 @@
-#include "g_680bd0.h"
+#include "gm_mission_spec.h"
 
 /* ADDRESS: GOLD 0x004b3b40 */
 /* ADDRESS: GOLDTL 0x004b3cb0 */

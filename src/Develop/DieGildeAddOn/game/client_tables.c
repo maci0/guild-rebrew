@@ -2,7 +2,7 @@
 #include "Develop/Units/Msx/id_group.h"
 #include "client_table_names.h"
 #include "g_68e020.h"
-#include "g_680bd0.h"
+#include "gm_mission_spec.h"
 #include "head_set.h"
 #include "character_stat_record.h"
 
@@ -672,7 +672,7 @@ HEAD_SET gm_FemaleHeadSets[95] = {
 /* ADDRESS: GOLDTL 0x00680bd0 */
 /* ADDRESS: GOLD 0x00601f68 */
 /* ADDRESS: GOLDDE 0x0062b220 */
-Entry680bd0 gm_MissionSpecs[48] = {
+GM_MISSION_SPEC gm_MissionSpecs[48] = {
 	{0, -1, {-1, -1, -1, -1, -1}},
 	{1, 0, {6913, 3, 3, 10000, -1}},
 	{2, 0, {6916, 4, 4, 4, -1}},

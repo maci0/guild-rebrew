@@ -1,4 +1,4 @@
-#include "g_680bd0.h"
+#include "gm_mission_spec.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
