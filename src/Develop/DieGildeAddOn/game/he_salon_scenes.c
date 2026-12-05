@@ -26,7 +26,7 @@ extern unsigned char* cut_BlackFadeOverlay;
 extern unsigned char* lpGebaeudePROT;
 extern int d3_UniverseStateFlags;
 extern int he_SalonSceneFlags;
-extern char g_1043695[];
+extern char ch_SceneBusyTable[];
 extern char str_BLACK[];
 
 int d2_ClearSurface(int);
@@ -98,7 +98,7 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 			if (!gm_CheckEntityType(entity)) {
 				if (init_SceneContextIndices[sceneId] != -2) {
 					if (init_SceneContextIndices[sceneId] == -1 ||
-					    g_1043695[init_SceneContextIndices[sceneId] * 0x3dc]) {
+					    ch_SceneBusyTable[init_SceneContextIndices[sceneId] * 0x3dc]) {
 						init_LoadObjektScene(sceneId);
 					}
 					d3_SelectSceneContext(init_SceneContextIndices[sceneId], 0);
@@ -108,7 +108,7 @@ void cut_SwitchEntityScene(unsigned char* entity, unsigned int sceneId)
 			else {
 				if (d3_BuildingCategorySceneIndices[((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*entity].category]) {
 					if (d3_BuildingCategorySceneIndices[((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*entity].category] == -1 ||
-					    g_1043695[d3_BuildingCategorySceneIndices[((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*entity].category] * 0x3dc]) {
+					    ch_SceneBusyTable[d3_BuildingCategorySceneIndices[((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*entity].category] * 0x3dc]) {
 						init_LoadGebaeudeScene(((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*entity].category);
 					}
 					d3_SelectSceneContext(d3_BuildingCategorySceneIndices[((BUILDING_PROTOTYPE*)lpGebaeudePROT)[*entity].category], 0);

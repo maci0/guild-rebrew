@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
 extern int d3_CurrentContextIndex;
-extern char g_1043695[];
+extern char ch_SceneBusyTable[];
 
 char* ch_FindCharacterByName(char*);
 char* gm_FindRecordById(int);
@@ -21,7 +21,7 @@ char* ch_CreateAction(char*, int, int);
 #define CHR_DUMMY_SCENE_BUSY ((char*)0x00fd7f75)
 #define CHR_DUMMY_SCENE_STRIDE 992
 #else
-#define CHR_DUMMY_SCENE_BUSY g_1043695
+#define CHR_DUMMY_SCENE_BUSY ch_SceneBusyTable
 #define CHR_DUMMY_SCENE_STRIDE 988
 #endif
 

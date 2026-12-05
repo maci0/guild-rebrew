@@ -222744,18 +222744,18 @@ name = "cm_ExChrWalkToDummy"
 similarity = 96.47887323943662
 
 ["GOLDTL.0x004ca3d0".verification]
-source_hash = "d746e2a33bc809932ef9cdc6d0115825824591563b8c7ad3a506cc4a09c4e21c"
+source_hash = "1fe890014e8b4859950f24677fa11a1c54ce2ba25e47ab55f7cd528a1e697647"
 reference_hash = "6820418860753d190881e5071720869e0555ec1a86216d11dfc55ba2d3c99efb"
 reference_size = "386"
-headers_hash = "bcfed8989a65316d528c4fbf2dcc921cfd09f7859850188ddf205892129cabdd"
-compiler_hash = "e52d3e9d079fa16ec8c4416973b428be6b1d26f2f439a3dd4b70b7e76d4905d4"
+headers_hash = "839dceabca9cec9a6c53a15dea1b40097cc1139da46fe4b4b83d86399ba9f550"
+compiler_hash = "0806b27fa9e90e507a07676b89841c82bc790c568d1ee89f1a517a7a5b2142f9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4ca3d0"
 context_hash = ""
 defines = "(none)"
-input_hash = "13aaa43e802d8c6b14b62b11be15ff5b1f900c8e8929980c561cf218a8fb6e54"
+input_hash = "63f0a18f4885b8b36a18ec077cf507d2853eb4fcd21e334cefb8543f91b8effe"
 aligned_pairs = 137
 target_instructions = 142
 candidate_instructions = 142
@@ -222763,7 +222763,7 @@ hunks = 5
 similarity = 96.47887323943662
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-01T07:32:02+00:00"
+measured_at = "2026-12-05T11:54:00+00:00"
 
 ["GOLDTL.0x004ca560"]
 size = 604
@@ -228081,18 +228081,18 @@ name = "he_RunSalonEvent"
 similarity = 98.4375
 
 ["GOLDTL.0x004e4180".verification]
-source_hash = "f30e9095150f06af63aa5d00fbf73f74caec8b18bcab55a4c424dca156404243"
+source_hash = "c13720475c62d194ed5d1d7db22e68393376dd6a3122ef2898269f1490905b59"
 reference_hash = "54928bd77126f98c743a060a56b87f715701ab0aabe5fcdf49f08d13bc091eaa"
 reference_size = "165"
-headers_hash = "f32ad755f5b8fbfdbcbf149af0e4bf0cf973b8fd072c1f97c5ddad4d4a8162f4"
-compiler_hash = "ffc0ebf8d1a439515bfdc59c5bf46f5cbe14c10f24cfcbd48c773e69d97f5884"
+headers_hash = "035d768ac42d6681dc48dbe6861aeaaec66fb471ecb31c5c738109e2f19d0402"
+compiler_hash = "0806b27fa9e90e507a07676b89841c82bc790c568d1ee89f1a517a7a5b2142f9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4e4180"
 context_hash = ""
 defines = "(none)"
-input_hash = "8c36be9cf59178846460ea86b2d8fc4f7ea9830affc8dc547b0abfdbb226dcfd"
+input_hash = "ba8e87b63e8264658813991d7291ccec2662b07834ca4861d7deb8b42feea954"
 aligned_pairs = 63
 target_instructions = 64
 candidate_instructions = 64
@@ -228100,7 +228100,7 @@ hunks = 1
 similarity = 98.4375
 status = "RELOC"
 writer = "test"
-measured_at = "2026-11-30T19:03:26+00:00"
+measured_at = "2026-12-05T11:54:08+00:00"
 
 ["GOLDTL.0x004e4430"]
 size = 17
@@ -900873,18 +900873,18 @@ new_status = "RELOC"
 changed_at = "2026-10-26T18:19:08.839325+00:00"
 updated_by = "test"
 ["GOLDTL.0x004e4230".verification]
-source_hash = "f30e9095150f06af63aa5d00fbf73f74caec8b18bcab55a4c424dca156404243"
+source_hash = "c13720475c62d194ed5d1d7db22e68393376dd6a3122ef2898269f1490905b59"
 reference_hash = "c308cdb5da3db961925461fa27c562b8026e0338c0eccc02d9105360df465817"
 reference_size = "501"
-headers_hash = "f32ad755f5b8fbfdbcbf149af0e4bf0cf973b8fd072c1f97c5ddad4d4a8162f4"
-compiler_hash = "ffc0ebf8d1a439515bfdc59c5bf46f5cbe14c10f24cfcbd48c773e69d97f5884"
+headers_hash = "035d768ac42d6681dc48dbe6861aeaaec66fb471ecb31c5c738109e2f19d0402"
+compiler_hash = "0806b27fa9e90e507a07676b89841c82bc790c568d1ee89f1a517a7a5b2142f9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4e4230"
 context_hash = ""
 defines = "(none)"
-input_hash = "6723670674d5c52641d91430fd7720989159a556f79dee718bb251e1d076bf2b"
+input_hash = "01ce2382f75d6256ca1ae3ebdc3354c8a3c885ea973ba5b5fee477d178b420e2"
 aligned_pairs = 152
 target_instructions = 160
 candidate_instructions = 160
@@ -900892,7 +900892,7 @@ hunks = 8
 similarity = 95.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-11-30T19:03:26+00:00"
+measured_at = "2026-12-05T11:54:08+00:00"
 ["GOLDTL.0x004f8570"]
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
 kind = "FUNCTION"
