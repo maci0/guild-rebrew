@@ -1,9 +1,9 @@
-#include "Develop/Units/d3/g_9baa20.h"
+#include "Develop/Units/d3/lb_lobby_player_id_table.h"
 #include "Develop/Units/d3/d3_object.h"
 
 extern int g_9baadc;
 extern unsigned char g_9baa96;
-extern Rec9baa20 lb_LobbyPlayerIdTable;
+extern LB_LOBBY_PLAYER_ID_TABLE lb_LobbyPlayerIdTable;
 extern int g_9baa24[8];
 
 

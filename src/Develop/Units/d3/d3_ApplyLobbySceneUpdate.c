@@ -1,6 +1,6 @@
 #include <string.h>
 
-#include "Develop/Units/d3/g_9baa20.h"
+#include "Develop/Units/d3/lb_lobby_player_id_table.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
 #pragma pack(1)
@@ -19,7 +19,7 @@ struct NET_CHAT_LOG_PAYLOAD {
 };
 // SIZE 0x48
 
-extern Rec9baa20 lb_LobbyPlayerIdTable;
+extern LB_LOBBY_PLAYER_ID_TABLE lb_LobbyPlayerIdTable;
 extern int g_9baa08;
 extern int d3_LobbySceneDirty;
 
@@ -38,7 +38,7 @@ int d3_ApplyLobbySceneUpdate(char* rec, char* out)
 		out[0] = 2;
 	switch (*(int*) (rec + 0x10)) {
 	case 0:
-		lb_LobbyPlayerIdTable = *(Rec9baa20*) (rec + 0x14);
+		lb_LobbyPlayerIdTable = *(LB_LOBBY_PLAYER_ID_TABLE*) (rec + 0x14);
 		break;
 	case 1:
 		r = d3_LookupSceneEntry(*(int*) (rec + 0x14));

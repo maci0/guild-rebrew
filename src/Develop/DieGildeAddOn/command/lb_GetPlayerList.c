@@ -1,10 +1,10 @@
-#include "Develop/Units/d3/g_9baa20.h"
+#include "Develop/Units/d3/lb_lobby_player_id_table.h"
 
-extern Rec9baa20 lb_LobbyPlayerIdTable;
+extern LB_LOBBY_PLAYER_ID_TABLE lb_LobbyPlayerIdTable;
 
 /* ADDRESS: GOLDTL 0x004ce180 */
 /* ADDRESS: GOLDDE 0x004bb930 */
-Rec9baa20* lb_GetPlayerList(void)
+LB_LOBBY_PLAYER_ID_TABLE* lb_GetPlayerList(void)
 {
 	return &lb_LobbyPlayerIdTable;
 }

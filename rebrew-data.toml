@@ -64061,7 +64061,7 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLD.0x00936420"]
-type = "Rec9baa20"
+type = "LB_LOBBY_PLAYER_ID_TABLE"
 name = "lb_LobbyPlayerIdTable"
 size = 36
 section = ".data"
@@ -76158,7 +76158,7 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDTL.0x009baa20"]
-type = "Rec9baa20"
+type = "LB_LOBBY_PLAYER_ID_TABLE"
 name = "lb_LobbyPlayerIdTable"
 size = 36
 section = ".data"
@@ -88310,7 +88310,7 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDE.0x009625e0"]
-type = "Rec9baa20"
+type = "LB_LOBBY_PLAYER_ID_TABLE"
 name = "lb_LobbyPlayerIdTable"
 size = 36
 section = ".data"
