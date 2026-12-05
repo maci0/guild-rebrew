@@ -6457,6 +6457,12 @@ int gm_ListGuildHouses(char* player, void** out)
 	return n;
 }
 
+#if defined(REBREW_SERVERDE)
+#define lpGebaeudePROT g_entity_type_table
+#include "gm_GetBuildingProtLevel.c"
+#include "gm_HasLevelFor.c"
+#undef lpGebaeudePROT
+#elif defined(REBREW_LEGACY_SERVER_LAYOUT)
 int gm_GetBuildingLevel(unsigned char* building)
 {
 	unsigned char* type;
@@ -6477,7 +6483,6 @@ int gm_GetBuildingLevel(unsigned char* building)
 	return type[0x247];
 }
 
-#if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_HasLevelFor(unsigned char* building, unsigned char* other)
 {
 	unsigned char* type;
