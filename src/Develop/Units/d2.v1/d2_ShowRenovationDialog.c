@@ -26,9 +26,9 @@ int d2_ShowModalMessageBox(char*, int);
 int main_RunFrameLoop(void*, int);
 
 
-/* Renovation order dialog of the currently selected building. The handler
- * polls its own dialog until the user closes it and dispatches the order to
- * the owning building or to the local player entity. */
+/* Poll the selected building's renovation dialog until the user closes it.
+ * Send the order to the owning building
+ * or the local player entity. */
 /* ADDRESS: GOLDTL 0x005c2580 */
 /* ADDRESS: GOLDDE 0x005a49c0 */
 void d2_ShowRenovationDialog(unsigned char* eArg)

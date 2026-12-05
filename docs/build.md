@@ -1,13 +1,12 @@
 # Build and compare
 
-The English and German editions both produce a file named `server.dll`. Set up
-the shared environment below, then follow the recipe for your edition.
+Both editions build `server.dll`. Set up the shared environment, then follow your edition's recipe.
 [English server](#build-the-server) · [German v2.06 server](#build-the-german-server) · [Client comparison builds](../stubs/README.md)
 
 ## Prerequisites
 
-These commands use Linux x86_64. Install Git, CMake 3.19+, Make, a C compiler,
-Docker and util-linux. On Debian/Ubuntu:
+On Linux x86_64, install Git, CMake 3.19+, Make, a C compiler, Docker and
+util-linux. On Debian/Ubuntu:
 
 ```sh
 sudo apt-get install git cmake make build-essential docker.io util-linux
@@ -20,10 +19,9 @@ docker info
 unshare --user --map-root-user true
 ```
 
-The configured compiler backend is `unshare`. Docker prepares its immutable
-toolchain filesystems. The runner also needs rootless overlayfs, `openat2`,
-`pidfd_open` and `close_range`.
-The namespace command alone does not test all requirements. See the
+The `unshare` compiler backend uses immutable toolchain filesystems prepared
+by Docker. The runner also needs rootless overlayfs, `openat2`, `pidfd_open`
+and `close_range`. The namespace check covers only part of these requirements. See the
 [toolchain guide](https://github.com/maci0/rebrew/blob/main/docs/TOOLCHAIN.md#experimental-unshare-backend).
 
 ## Project environment
@@ -37,8 +35,8 @@ uv sync --frozen
 uv run --frozen rebrew --version
 ```
 
-Run the commands below from the checkout root. `.python-version` selects the
-interpreter. `pyproject.toml` and `uv.lock` pin dependencies.
+Run from the checkout root. `.python-version` selects Python.
+`pyproject.toml` and `uv.lock` pin dependencies.
 
 ## Check CMake listfiles
 

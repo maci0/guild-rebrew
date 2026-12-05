@@ -116,7 +116,7 @@ extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
 extern int d3_MegaCamera;
 extern int d3_CurrentFloor;
 extern int d3_ActiveScene;
-extern int d3_RenderNodePool;
+extern void* d3_RenderNodePool;
 
 void d3_SelectSceneContext(int a, int b);
 void d3_DisposeObject(char* p);
@@ -126,7 +126,8 @@ void d3_FreeSkyDome(int a);
 void m_FreeTracked(void* p);
 void d3_ReleaseRenderVertexBuffer(void);
 #include "Develop/Units/d3/d3_animation.h"
-void m_pool_free_all(int* p);
+struct M_POOL_BLOCK;
+void m_pool_free_all(struct M_POOL_BLOCK** head);
 void d3_DestroySkySystem(void);
 void d3s_ReleaseCache(void);
 void d3_ShutdownNoop(void);
@@ -195,7 +196,7 @@ void d3_Shutdown(void)
 	while (d3_AnimListHead != d3_AnimListSentinel) {
 		d3_ReleaseAnim(d3_AnimListHead, 1);
 	}
-	m_pool_free_all(&d3_RenderNodePool);
+	m_pool_free_all((struct M_POOL_BLOCK**) &d3_RenderNodePool);
 	d3_DestroySkySystem();
 	d3s_ReleaseCache();
 	d3_ShutdownNoop();
