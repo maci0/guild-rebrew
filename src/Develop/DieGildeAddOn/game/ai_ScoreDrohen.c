@@ -6,7 +6,6 @@ typedef struct Stat0049c800 {
 } Stat0049c800;
 
 extern void gm_GetLawEntry(int a, Stat0049c800* p);
-extern int ai_ComputeActionScore(float* a0, float* a1, int a2, char* a3, int* p);
 
 
 /* ADDRESS: GOLDTL 0x0049c800 */

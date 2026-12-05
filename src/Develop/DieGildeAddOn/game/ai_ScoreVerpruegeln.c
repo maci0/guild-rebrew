@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 extern int gm_GetLawEntry(int idx, void* dst);
-extern int ai_ComputeActionScore(float* a0, float* a1, int a2, char* a3, int* rec);
 
 /* ADDRESS: GOLDTL 0x004995b0 */
 /* ADDRESS: GOLDDE 0x00487ff0 */

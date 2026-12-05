@@ -4,7 +4,6 @@
    0x49d03b, not an independent function. The real function entry is
    0x49d030 and its extent runs to the ret at 0x49d0c8 (152 bytes). */
 extern int gm_GetLawEntry(int idx, void* out);
-extern int ai_ComputeActionScore(float* a1, float* a2, int a3, char* a4, int* s);
 
 /* ADDRESS: GOLDTL 0x0049d030 */
 /* ADDRESS: GOLDDE 0x0048ba70 */

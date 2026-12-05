@@ -5,7 +5,6 @@ typedef struct Stat {
 // SIZE 0x24
 
 void gm_GetLawEntry(int a, Stat* st);
-int ai_ComputeActionScore(float* o1, float* o2, int a3, char* e, Stat* st);
 
 /* ADDRESS: GOLD 0x0049d4a0 */
 /* ADDRESS: GOLDTL 0x0049cee0 */
@@ -23,7 +22,7 @@ int ai_ScoreBeleidigen(float* o1, float* o2, int a3, char* e, int skip, int a6, 
 	*o2 = 0;
 	gm_GetLawEntry(4, &st);
 	if (st.v[6]) {
-		return ai_ComputeActionScore(o1, o2, a3, e, &st);
+		return ai_ComputeActionScore(o1, o2, a3, e, st.v);
 	}
 	return ai_ComputeBaseActionScore(o1, o2, a3, e, 0, (void*) a6, (void*) a7);
 }

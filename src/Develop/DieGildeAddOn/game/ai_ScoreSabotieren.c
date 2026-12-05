@@ -5,7 +5,6 @@ typedef struct Stat {
 } Stat;
 
 void gm_GetLawEntry(int a, Stat* st);
-int ai_ComputeActionScore(float* o1, float* o2, int a3, char* e, int* st);
 
 /* ADDRESS: GOLD 0x004995c0 */
 /* ADDRESS: GOLDTL 0x00499000 */
