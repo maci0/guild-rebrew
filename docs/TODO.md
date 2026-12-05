@@ -45,23 +45,24 @@ and use placeholders. Rebuild before reporting a new working-tree result. [Serve
    `cm_ExProdObjekt`, `gm_ResolveEntityRecord`, `gm_AssignBuildingOwner` and
    `gm_ResolveEntitySlot`. The earlier `gm_ff_Objekt` review was incomplete.
    Check current bindings and whole-TU results first. [Provenance](provenance.md)
-4. Revisit the seven GoldTL zlib candidates still bound to loose game sources.
-   The November 8 vendor comparison identified the bodies below, and the
-   binder refused those definitions at the time. Preview each binding with the
-   current CLI. A later parser fix enabled `inflate_blocks_sync_point`
-   (0x00460a40), now `LIBRARY` and `EXACT` on `references/zlib/infblock.c`.
-   The comparison found no vendor match for `fcn_00401000`.
+4. Resolve four GoldTL zlib candidates still bound to loose game sources.
+   The vendored `deflateCopy`, `deflate_fast`, `inflate_blocks` and `inflate`
+   bodies each compare as `RELOC` at the native addresses below, but their
+   relocation bindings remain unresolved. The current GoldTL link map contains
+   both the vendored and loose bodies at different addresses. Trace their
+   callers, selected object contributions and placement before replacing a
+   provider; removing a duplicate must preserve the existing linked bytes.
+   The other three rows formerly listed here are already bound as `LIBRARY`:
+   `inflate_set_dictionary`, `zError` and `zcfree`. The comparison found no
+   vendor match for `fcn_00401000`.
    [Vendoring](vendoring.md) · [Provenance](provenance.md)
 
-   | GoldTL VA | zlib candidate |
-   | --- | --- |
-   | 0x0045dfd0 | `deflateCopy` |
-   | 0x0045e520 | `deflate_fast` |
-   | 0x0045fd70 | `inflate_blocks` |
-   | 0x00460a00 | `inflate_set_dictionary` |
-   | 0x004616e0 | `inflate` |
-   | 0x00465800 | `zError` |
-   | 0x00465840 | `zcfree` |
+   | GoldTL VA | Vendored candidate | Current loose verdict |
+   | --- | --- | --- |
+   | 0x0045dfd0 | `deflateCopy` | `RELOC` |
+   | 0x0045e520 | `deflate_fast` | `RELOC` |
+   | 0x0045fd70 | `inflate_blocks` | `NEAR_MATCHING` |
+   | 0x004616e0 | `inflate` | `RELOC` |
 
 5. Review unknown names and source placement as evidence becomes available.
    Check shared declarations and data bindings before renaming a file or
