@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern __int64 gm_TargetPersonTypeMask;
-extern int g_66601c;
+extern int gm_TargetPersonFilter;
 char* gm_LookupEntityRecordById(int);
 int io_FormatTextBuffer(char*, int, ...);
 int d2_OpenTargetPicker(int*, char*, int, int);
@@ -43,7 +43,7 @@ unsigned int gm_LowerTargetStandingWithPeers(ENTITY_RECORD_VIEW* actor, unsigned
 		query[0] = 0;
 		query[1] = 0x400;
 		query[4] = 6;
-		query[3] = g_66601c;
+		query[3] = gm_TargetPersonFilter;
 		target = (ENTITY_RECORD_VIEW*) d2_OpenTargetPicker((int*) query, pickerTitle, 0, 0);
 	} else {
 		target = (ENTITY_RECORD_VIEW*) gm_LookupEntityRecordById(request[1]);

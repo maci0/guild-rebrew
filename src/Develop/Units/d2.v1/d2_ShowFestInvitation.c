@@ -42,7 +42,7 @@ typedef struct {
 } Party5c18e0;
 extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntityIdField[];
-extern int d2_DialogButtonAction, io_RightButtonReleased, d2_CurrentElementId; extern int gm_TargetPersonTypeMask, g_66601c, d2_CurrentWindowId,
+extern int d2_DialogButtonAction, io_RightButtonReleased, d2_CurrentElementId; extern int gm_TargetPersonTypeMask, gm_TargetPersonFilter, d2_CurrentWindowId,
 	d2_DialogCloseRequested; extern unsigned short gm_LocalPlayerSlot;
 int d3_FreeObjectAnimation();
 int d3_SetNodePosition();
@@ -136,7 +136,7 @@ void d2_ShowFestInvitation(int a0,int a1)
   v30 = 5;
   v15[1] = 0x400;
   v15[2] = gm_TargetPersonTypeMask;
-  v15[3] = g_66601c;
+  v15[3] = gm_TargetPersonFilter;
   gm_AddTime(&timer,0x18,0,0);
   timer.b = 0x14;
   *(unsigned short*) &timer.c = 0;

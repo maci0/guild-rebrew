@@ -11,7 +11,7 @@
 #include "Develop/Units/d3/d3_object.h"
 
 extern char gm_EntitySlotTable[];
-extern int gm_TargetPersonTypeMask; extern int g_66601c;
+extern int gm_TargetPersonTypeMask; extern int gm_TargetPersonFilter;
 extern int io_RightButtonReleased;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 void d2_ShowGreenMessageBox(int, int, int);
@@ -59,7 +59,7 @@ void d2_RunEhrerbietungDialog(char* entity)
     query[0] = 1;
     query[1] = 0x400;
     query[4] = 6;
-    query[2] = gm_TargetPersonTypeMask; query[3] = g_66601c;
+    query[2] = gm_TargetPersonTypeMask; query[3] = gm_TargetPersonFilter;
     target = (char*) d2_OpenTargetPicker((char*) query, *(int*) (EHRE_TEXT_BASE + 8), 0, 0);
     if (target == 0) {
         d3_EndCameraAndUiMode();

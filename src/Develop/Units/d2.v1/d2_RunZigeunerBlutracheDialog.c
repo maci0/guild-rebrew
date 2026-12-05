@@ -29,7 +29,7 @@ typedef char request_excluded_check[offsetof(REQUEST, excluded) == 0x1c ? 1 : -1
 extern int d2_CurrentWindowId, g_14b59e8, g_14b59ec;
 extern int g_14b59fc, g_14b5a00, io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_DialogButtonAction, d2_CurrentElementId, gm_TargetPersonTypeMask, g_66601c;
+extern int d2_DialogButtonAction, d2_CurrentElementId, gm_TargetPersonTypeMask, gm_TargetPersonFilter;
 extern volatile unsigned int gm_GameTicks;
 #ifndef REBREW_GOLD
 extern char *d2_FileObjTable, *d2_Controls;
@@ -163,7 +163,7 @@ void d2_RunZigeunerBlutracheDialog(void *arg)
                         for (j = 0; j < 5; ++j) {
                             if (j != i) request.excluded[n++] = items[j].entity ? *(unsigned short *)items[j].entity : 0xffff;
                         }
-                        request.field8 = gm_TargetPersonTypeMask; request.fieldc = g_66601c;
+                        request.field8 = gm_TargetPersonTypeMask; request.fieldc = gm_TargetPersonFilter;
                         request.field14 = 2;
                         request.enabled = 1; request.size = 0x400;
                         request.kind = 6;

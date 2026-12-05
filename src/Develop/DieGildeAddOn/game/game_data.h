@@ -274,7 +274,7 @@ extern int io_RightButtonHeld;
 extern int io_MiddleButtonHeld;
 extern int gm_RandomSearchSteps[];
 extern int ai_SmallCellSearchSteps[];
-extern int g_66601c;
+extern int gm_TargetPersonFilter;
 extern int ch_RenderSceneId;
 extern int ch_RenderSectorId;
 extern int d2_MouseRightBoundary;

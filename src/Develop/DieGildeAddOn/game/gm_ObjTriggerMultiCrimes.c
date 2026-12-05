@@ -49,7 +49,7 @@ int gm_ObjTriggerMultiCrimes(char* ent, int* arg)
 		desc[0] = 1;
 		desc[1] = 0x400;
 		desc[4] = 6;
-		desc[3] = g_66601c;
+		desc[3] = gm_TargetPersonFilter;
 		obj = d2_OpenTargetPicker(desc, name, 0, 0);
 		if (obj == 0) {
 			goto end;

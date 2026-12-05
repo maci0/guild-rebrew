@@ -18,7 +18,7 @@ typedef struct {
 extern D2_RESIDENCE_ENTITY gm_EntitySlotTable[];
 extern int io_RightButtonReleased;
 extern int gm_TargetPersonTypeMask;
-extern int g_66601c;
+extern int gm_TargetPersonFilter;
 
 int d2_LoadForm(int, int, char *);
 void d2_SetForm(int, int);
@@ -124,7 +124,7 @@ void d2_ShowGeliebteDialog(char *building)
 				box[4] = 6;
 				box[1] = (gm_EntitySlotTable[gm_LocalPlayerSlot].b9 != 0) ? 0x20409 : 0x2040a;
 				box[2] = gm_TargetPersonTypeMask;
-				box[3] = g_66601c;
+				box[3] = gm_TargetPersonFilter;
 				io_FormatTextBuffer(text_a, 0x1a53);
 				io_FormatTextBuffer(text_b, 0x1a54);
 				sel = d2_OpenTargetPicker(box, text_a, text_b, 0);

@@ -14,7 +14,7 @@ extern int g_14abc90;
 extern int g_14abc94;
 extern int io_RightButtonReleased;
 extern int gm_TargetPersonTypeMask;
-extern int g_66601c;
+extern int gm_TargetPersonFilter;
 
 int d2_LoadForm(int a, int b, const char* name);
 void d2_SetForm(int dialog, int slot);
@@ -123,7 +123,7 @@ void d2_RunGeliebteDetailDialog(int a0, unsigned short* a1, int a2)
 					flags[1] = 0x20400;
 					flags[4] = 6;
 					flags[2] = gm_TargetPersonTypeMask;
-					flags[3] = g_66601c;
+					flags[3] = gm_TargetPersonFilter;
 					io_FormatTextBuffer(cmd, 0x1a53);
 					io_FormatTextBuffer(buf, 0x1a54);
 					v10 = d2_OpenTargetPicker(flags,

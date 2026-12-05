@@ -29,6 +29,6 @@ void d2_OpenStraftatAccusePicker(void)
 	d.flags = 0x400;
 	d.w = (*(int*)&gm_TargetPersonTypeMask);
 	d.caps = 6;
-	d.h = g_66601c;
+	d.h = gm_TargetPersonFilter;
 	d2_OpenTargetPicker(&d, g_14ab080, 0, d2_RunStraftatAccuseDialog);
 }

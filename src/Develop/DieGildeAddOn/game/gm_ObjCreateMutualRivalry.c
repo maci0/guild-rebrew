@@ -44,7 +44,7 @@ int gm_ObjCreateMutualRivalry(char* e, char* request)
 		req.a = 0;
 		req.size = 0x400;
 		req.kind = 6;
-		req.d = g_66601c;
+		req.d = gm_TargetPersonFilter;
 		a = d2_OpenTargetPicker(&req, text, 0, 0);
 		if (a == 0) {
 			goto done;

@@ -4,7 +4,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 extern int gm_TargetPersonTypeMask;
-extern int g_66601c;
+extern int gm_TargetPersonFilter;
 
 int gm_LookupEntityRecordById(unsigned int);
 unsigned short gm_RandomMod(unsigned short);
@@ -74,7 +74,7 @@ int gm_RunDuelChallengeAction(char* actor, char* request)
 	init[1] = 0x400;
 	init[4] = 6;
 	init[2] = gm_TargetPersonTypeMask;
-	init[3] = g_66601c;
+	init[3] = gm_TargetPersonFilter;
 	io_FormatTextBuffer(name, 0x1d66);
 	found = d2_OpenTargetPicker(init, name, 0, (void*) d2_ShowDuelChallengeDialog);
 	if (found != 0 && (*(unsigned int*) (found + 0x1c8) & 0x400) != 0) {

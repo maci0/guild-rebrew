@@ -26,7 +26,7 @@ extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntitySlotTable[];
 extern char gm_EntityIdField[];
 extern int io_RightButtonReleased;
-extern int gm_TargetPersonTypeMask, g_66601c;
+extern int gm_TargetPersonTypeMask, gm_TargetPersonFilter;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char str_Locations_zigeuner_blutrache[29];
 extern char str_RAUSWURF[9];
@@ -102,7 +102,7 @@ void d2_RunBlutracheDialog(char* entity)
 	memset(query, 0, sizeof(query));
 	memset(query + 7, -1, 8 * sizeof(int));
 	query[2] = gm_TargetPersonTypeMask;
-	query[3] = g_66601c;
+	query[3] = gm_TargetPersonFilter;
 	query[0] = 1;
 	query[1] = 0x400;
 	query[4] = 6;

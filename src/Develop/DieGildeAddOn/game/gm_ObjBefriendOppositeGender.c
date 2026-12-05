@@ -35,7 +35,7 @@ int gm_ObjBefriendOppositeGender(char* ent, int* arg)
 		desc[1] = ((((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot].gender != 0) + 1) | 0x400;
 		desc[4] = 6;
 		desc[2] = (*(int*)&gm_TargetPersonTypeMask);
-		desc[3] = g_66601c;
+		desc[3] = gm_TargetPersonFilter;
 		obj = d2_OpenTargetPicker(desc, name, 0, 0);
 		if (obj == 0) {
 			goto end;

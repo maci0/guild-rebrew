@@ -26,7 +26,7 @@ typedef struct {
 
 
 extern const int gm_TargetPersonTypeMask;
-extern int g_66601c;
+extern int gm_TargetPersonFilter;
 extern int io_RightButtonReleased;
 
 
@@ -121,7 +121,7 @@ unsigned int d2_ShowExpelWorkerDialog(char* entity, int* action)
 	found.size = 0x410;
 	found.kind = 6;
 	found.cd_lo = gm_TargetPersonTypeMask;
-	found.cd_hi = g_66601c;
+	found.cd_hi = gm_TargetPersonFilter;
 	found.a = 0;
 #if defined(REBREW_GOLDDE)
 	io_FormatTextBuffer(name, 0x1ddc); /* the German v2.06 client has its own text id here */

@@ -77,7 +77,7 @@ int gm_UseSkillModifier82Stats3And5(char* e, char* request)
 		req.a = 0;
 		req.size = 0x400;
 		req.kind = 6;
-		req.d = g_66601c;
+		req.d = gm_TargetPersonFilter;
 		r = d2_OpenTargetPicker(&req, text, 0, 0);
 		if (r != 0) {
 			send_hit(((ENTITY_SLOT*) r)->entity_id.s32);

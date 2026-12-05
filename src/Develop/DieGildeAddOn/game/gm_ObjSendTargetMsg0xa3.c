@@ -46,7 +46,7 @@ int gm_ObjSendTargetMsg0xa3(char* e, char* request)
 		req.a = 1;
 		req.size = 0x400;
 		req.kind = 6;
-		req.d = g_66601c;
+		req.d = gm_TargetPersonFilter;
 		r = d2_OpenTargetPicker(&req, text, 0, 0);
 	}
 	else {

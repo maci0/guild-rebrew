@@ -56,7 +56,7 @@ extern char gm_EntityIdField[];
 char str_dollar_C[] = "$C";
 extern volatile int gm_GameTicks;
 extern int gm_TargetPersonTypeMask;
-extern int g_66601c;
+extern int gm_TargetPersonFilter;
 extern char str_dollar_C[];
 
 unsigned short* gm_QueryEntities(int container, int count, int arg, int arg2);
@@ -120,7 +120,7 @@ void d2_SetElementEnabledVisibility(int, int);
 #define SERMON_PLAYER ((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot])
 #define SERMON_PLAYER_ID (((ENTITY_RECORD*)(gm_EntityIdField - 4))[gm_LocalPlayerSlot].entity_id)
 #define SERMON_MASK gm_TargetPersonTypeMask
-#define SERMON_FILTER g_66601c
+#define SERMON_FILTER gm_TargetPersonFilter
 #endif
 #define SERMON_BUILDING_ID (((BUILDING_RECORD*)building)->entity_id.s32)
 #define SERMON_OWNER (((BUILDING_RECORD*)building)->slot_index.u16)
