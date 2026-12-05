@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 unsigned short gm_RandomMod(int n);
-int ai_CalculateMatchingMethodEffects(float* o1, float* o2, int a3, char* e, int a5, int a6, int a7);
 
 /* ADDRESS: GOLD 0x0049f4f0 */
 /* ADDRESS: GOLDTL 0x0049ef30 */
@@ -23,7 +22,7 @@ int ai_ScoreChangeProfession(float* firstScore, float* secondScore, int a3, char
 					return ai_ComputeBaseActionScore(firstScore, secondScore, a3, e, 0, (void*) a6, (void*) a7);
 				}
 			} else {
-				ai_CalculateMatchingMethodEffects(firstScore, secondScore, a3, e, 0, a6, a7);
+				ai_CalculateMatchingMethodEffects(firstScore, secondScore, a3, e, 0, (void*) a6, (void*) a7);
 				*firstScore = *firstScore + *firstScore;
 				*secondScore = *secondScore * 3.0f;
 				return 1;

@@ -23,5 +23,7 @@ typedef struct AM_METHOD {
 int am_RegisterMethod(AM_METHOD* method, char* read_profile);
 int ai_ComputeBaseActionScore(float* firstScore, float* secondScore, int method,
  void* actor, int unused, void* firstResult, void* secondResult);
+int ai_CalculateMatchingMethodEffects(float* firstScore, float* secondScore, int method,
+ void* actor, int unused, void* firstResult, void* secondResult);
 int am_StartDummySicherheit(int actorKind, int unused, int busy);
 #endif

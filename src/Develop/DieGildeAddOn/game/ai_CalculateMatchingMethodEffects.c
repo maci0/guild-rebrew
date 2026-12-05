@@ -33,8 +33,10 @@ extern AM_METHOD am_Methods[];
 
 /* ADDRESS: GOLDTL 0x004a4550 */
 /* ADDRESS: GOLDDE 0x00492f50 */
-int ai_CalculateMatchingMethodEffects(float* s1, float* s2, int idx, Actor* e)
+int ai_CalculateMatchingMethodEffects(float* s1, float* s2, int idx, void* actor,
+	int unused, void* firstResult, void* secondResult)
 {
+	Actor* e = actor;
 	AM_METHOD* t;
 	float k;
 	int found;

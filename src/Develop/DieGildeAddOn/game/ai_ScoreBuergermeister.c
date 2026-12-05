@@ -3,8 +3,6 @@
 extern double dbl_0_4_f32;
 
 float gm_GetCityStatsSummary(char* p);
-int ai_CalculateMatchingMethodEffects(float* a0, float* a1, int a2, char* a3, int a4,
-    int a5, int a6);
 
 /* ADDRESS: GOLDTL 0x0049d220 */
 /* ADDRESS: GOLDDE 0x0048bc60 */
@@ -23,7 +21,8 @@ int ai_ScoreBuergermeister(float* scoreFirst, float* scoreSecond, int a2, char* 
     *scoreSecond = 0.0f;
     gm_GetCityStatsSummary((char*) buf);
     if ((float) ((*(float*) (candidateRecord + 0x100) - 2.0) * dbl_0_4_f32) < buf[3]) {
-        ai_CalculateMatchingMethodEffects(scoreFirst, scoreSecond, a2, candidateRecord, a4, a5, a6);
+        ai_CalculateMatchingMethodEffects(scoreFirst, scoreSecond, a2, candidateRecord,
+            a4, (void*) a5, (void*) a6);
         t = *scoreFirst;
         *scoreFirst = t * flt_3_0;
         t = *scoreSecond;
