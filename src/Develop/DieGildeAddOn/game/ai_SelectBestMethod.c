@@ -13,7 +13,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-extern char am_Methods[];
+extern AM_METHOD am_Methods[];
 
 
 /* ADDRESS: GOLDDE 0x00483ec0 */
@@ -57,7 +57,7 @@ int ai_SelectBestMethod(int who, int idx, int arg, void *out1_p, void *out2_p)
 		me->unk_218 = 1;
 	}
 	for (i = 0; i < 73; i++) {
-		pl = &((AM_METHOD*)am_Methods)[i];
+		pl = &am_Methods[i];
 		if (pl->type == am_METHOD_NONE || pl->type == me->unk_132 || ai_IsMethodActive(pl->type) != 0) {
 			continue;
 		}
