@@ -1,15 +1,7 @@
-
-
-
-// SIZE 0xa
-typedef struct {
-	unsigned char state;
-	char pad[9];
-} Slot10;
+#include "Develop/client_types.h"
 
 extern unsigned int cm_CommandSyncStart;
 extern unsigned int cm_CommandSyncEnd;
-#include "Develop/client_types.h"
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 
 /* ADDRESS: GOLDDE 0x004b1ed0 */
@@ -26,10 +18,10 @@ int cm_AreQueuedCommandsDone(void)
 		if (i >= end) {
 			break;
 		}
-		if (((Slot10*)cm_CommandStatusQueue)[i & 0x7fff].state == 0) {
+		if (cm_CommandStatusQueue[i & 0x7fff].f0 == 0) {
 			return 0;
 		}
-		if (((Slot10*)cm_CommandStatusQueue)[i & 0x7fff].state == 2) {
+		if (cm_CommandStatusQueue[i & 0x7fff].f0 == 2) {
 			r = -1;
 		}
 		i++;

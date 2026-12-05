@@ -1105,9 +1105,26 @@ typedef struct ChainNode {
 #define nt_ConnectionClosed nt_Closed
 #define nt_ClientSocket nt_Socket
 #define nt_SendBuffer nt_SendCmd
+#define nt_CloseClientConnection nt_Disconnect
+#define nt_FlushSend nt_Send
 extern unsigned int nt_Socket;
+int nt_Send(void);
+void nt_Disconnect(void);
+#include "cm_InitCommandQueue.c"
+#include "cm_SendCommandQueueInit.c"
+#include "cm_FlushCommandQueue.c"
 #include "cm_FlushPendingDataPackets.c"
+#include "cm_IsQueuedCommandComplete.c"
 #include "cm_EnqueueClientPacket.c"
+#include "cm_GetCommandStatus.c"
+#include "cm_GetCommandResult.c"
+#include "cm_BeginCommandSync.c"
+#include "cm_EndCommandSync.c"
+#include "cm_AreQueuedCommandsDone.c"
+#include "cm_EnqueueCommand.c"
+#include "cm_RecycleCommandQueueNode.c"
+#undef nt_FlushSend
+#undef nt_CloseClientConnection
 #undef nt_ConnectionClosed
 #undef nt_ClientSocket
 #undef nt_SendBuffer

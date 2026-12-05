@@ -13,7 +13,6 @@ typedef struct CMD_QUEUE_NODE_99 {
 } CMD_QUEUE_NODE_99;
 #pragma pack(pop)
 /* SIZE 0x99 */
-extern char cm_CommandQueuePool[];
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 extern unsigned int cm_CommandSyncStart;
 extern unsigned int cm_CommandSyncEnd;
@@ -21,14 +20,14 @@ extern unsigned int cm_CommandSyncEnd;
 
 /* Gold pool and save trailer addresses verified at 0x00520340. */
 #if defined(REBREW_GOLD)
-#define cm_CommandQueuePool ((char*) 0x9367e0)
+#define cm_CommandQueuePool ((CLIENT_QUEUED_PACKET*) 0x9367e0)
 #define cm_ClientPacketPool ((CLIENT_QUEUED_PACKET*) 0xa69140)
 #define cm_CommandQueueFreeHead (*(char**) 0xa68c00)
 #define cm_CommandTick (*(int*) 0xf81168)
 #define cm_CommandSyncStart (*(unsigned int*) 0xf8121c)
 #define cm_CommandSyncEnd (*(unsigned int*) 0xa68c04)
 #elif defined(REBREW_GOLDDE)
-#define cm_CommandQueuePool ((char*) 0x9629a0)
+#define cm_CommandQueuePool ((CLIENT_QUEUED_PACKET*) 0x9629a0)
 #define cm_ClientPacketPool ((CLIENT_QUEUED_PACKET*) 0xa95300)
 #define cm_CommandTick (*(int*) &cm_CommandTick)
 #else
@@ -45,7 +44,7 @@ int ls_LoadCommandQueue(void* fp)
 	int n;
 	int i;
 
-	for (r = cm_CommandQueuePool + 0x91; (int) r < (int) cm_CommandQueuePool + 0x132091; r += 0x99) {
+	for (r = (char*)cm_CommandQueuePool + 0x91; (int) r < (int) cm_CommandQueuePool + 0x132091; r += 0x99) {
 		if (!ls_ReadVfsDataChecked(r - 0x91, 0x99, 1, fp)) {
 			goto read_failed;
 		}

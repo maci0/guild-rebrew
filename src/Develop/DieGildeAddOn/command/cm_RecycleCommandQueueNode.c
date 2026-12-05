@@ -1,7 +1,5 @@
-
-
-
-#include "Develop/DieGildeAddOn/game/game_data.h"
+extern char* cm_CommandQueueFreeHead;
+extern char* cm_CommandQueueHead;
 
 /* ADDRESS: GOLDDE 0x004b24b0 */
 void cm_RecycleCommandQueueNode(char* node)

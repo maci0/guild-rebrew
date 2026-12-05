@@ -1,7 +1,7 @@
 extern unsigned int cm_CommandTick;
-extern int cm_CommandSyncStart;
+unsigned int cm_CommandSyncStart;
 
-#if defined(REBREW_GOLD)
+#if defined(REBREW_GOLD) || defined(REBREW_SERVERDE)
 /* ADDRESS: GOLD 0x004c3b30 */
 void cm_BeginCommandSync(void)
 {

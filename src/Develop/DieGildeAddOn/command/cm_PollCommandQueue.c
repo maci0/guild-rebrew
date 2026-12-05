@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 extern char* nt_RecvBuffer;
 extern int cm_PolledCommandCount;
-extern char cm_RecvCommandSlot;
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
 void nt_Recv(void);
 
@@ -20,10 +20,10 @@ int cm_PollCommandQueue(void)
 	}
 	do {
 		cm_PolledCommandCount++;
-		if (cm_EnqueueCommand((&cm_RecvCommandSlot)) != 0) {
+		if (cm_EnqueueCommand((char*)&cm_RecvCommandSlot) != 0) {
 			return 1;
 		}
-		nt_RecvBuffer = (&cm_RecvCommandSlot);
+		nt_RecvBuffer = (char*)&cm_RecvCommandSlot;
 		nt_Recv();
 	} while (nt_RecvBuffer == 0);
 	return 0;

@@ -1,46 +1,28 @@
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 
-
-
-#pragma pack(1)
-typedef struct node99 {
-	char f0;
-	char f1;
-	char f2;
-	char f3;
-	int f4;
-	int f8;
-	int fc;
-	unsigned short f10;
-	char data[0x7f];
-	struct node99* prev;
-	struct node99* next;
-} node99;
-// SIZE 0x99
-#pragma pack()
-
-#include "Develop/DieGildeAddOn/game/game_data.h"
+extern char* cm_CommandQueueHead;
 
 /* ADDRESS: GOLDDE 0x004b1bd0 */
-int cm_IsQueuedCommandComplete(node99* n)
+int cm_IsQueuedCommandComplete(CLIENT_QUEUED_PACKET* n)
 {
-	node99* p;
-	node99* q;
+	CLIENT_QUEUED_PACKET* p;
+	CLIENT_QUEUED_PACKET* q;
 	int len;
 	int off;
 
-	if (n->f0 == 7 || n->fc == 0)
+	if (n->type == 7 || n->nextseq == 0)
 		return 1;
-	for (p = ((node99*)cm_CommandQueueHead); p != 0; p = p->next) {
-		if (p->f3 == n->f3 && p->f8 == n->fc)
+	for (p = ((CLIENT_QUEUED_PACKET*)cm_CommandQueueHead); p != 0; p = p->next) {
+		if (p->flag == n->flag && p->cur == n->nextseq)
 			break;
 	}
 	if (p == 0)
 		return 0;
-	len = p->f10;
+	len = *(unsigned short*)p->data;
 	q = p;
 	for (off = 0x7e; off < len; off += 0x80) {
-		for (p = ((node99*)cm_CommandQueueHead); p != 0; p = p->next) {
-			if (p->f3 == q->f3 && p->f8 == q->fc)
+		for (p = ((CLIENT_QUEUED_PACKET*)cm_CommandQueueHead); p != 0; p = p->next) {
+			if (p->flag == q->flag && p->cur == q->nextseq)
 				break;
 		}
 		if (p == 0)

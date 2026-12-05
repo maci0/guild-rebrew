@@ -7,6 +7,6 @@ extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 int cm_GetCommandResult(int slot_idx)
 {
 	if (slot_idx >= 0 && slot_idx < 0x8000)
-		return *(int*) &((unsigned char(*)[10])cm_CommandStatusQueue)[slot_idx][6];
+		return cm_CommandStatusQueue[slot_idx].f6;
 	return 0;
 }

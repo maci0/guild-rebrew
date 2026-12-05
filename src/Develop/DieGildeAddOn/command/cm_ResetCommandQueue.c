@@ -16,9 +16,9 @@ typedef COMMAND_STATUS_SLOT cell10;
 /* SIZE 0xa */
 
 extern int cm_SessionQuitEntityId;
-extern char cm_CommandQueuePool[];
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char cm_RecvCommandSlot;
+
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 extern char* nt_RecvBuffer;
 extern volatile int gm_GameTicks;
@@ -44,14 +44,14 @@ void cm_ResetCommandQueue(void)
 	}
 	(*(node99**)&cm_CommandQueueFreeHead) = ((node99*)cm_CommandQueuePool);
 	(*(int*)&cm_CommandQueueHead) = 0;
-	cm_RecvCommandSlot = 0;
+	cm_RecvCommandSlot.type = 0;
 	cm_CommandTick = 0;
 	cm_CommandQueueCount = 0;
 	for (i = 0; i < 0x8000; i++) {
 		cm_CommandStatusQueue[i].f2 = -1;
 		cm_CommandStatusQueue[i].f0 = 1;
 	}
-	nt_RecvBuffer = &cm_RecvCommandSlot;
+	nt_RecvBuffer = (char*)&cm_RecvCommandSlot;
 	cm_SendCommandQueueInit();
 	if (cm_RecvSceneInitPacket() != 0)
 		nt_CloseClientConnection();

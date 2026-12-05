@@ -1,41 +1,42 @@
 #include <string.h>
 
-#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+#ifndef REBREW_SERVERDE
 #include "Develop/Units/net/net.h"
+#endif
 
-unsigned short ahm_GetCommandPayloadSize(char* n);
+char* cm_CommandQueueFreeHead;
+char* cm_CommandQueueHead;
+int ahm_GetCommandPayloadSize(unsigned char* packet);
 
+/* ADDRESS: GOLD 0x004c4080 */
 /* ADDRESS: GOLDTL 0x004c49f0 */
 /* ADDRESS: GOLDDE 0x004b2400 */
 int cm_EnqueueCommand(char* src)
 {
-	char* p;
-	char* q;
-	char** pn;
+    CLIENT_QUEUED_PACKET* node;
+    CLIENT_QUEUED_PACKET* tail;
 
-	p = cm_CommandQueueFreeHead;
-	if (p == 0) {
-		if (nt_ClientSocket != -1) {
-			nt_CloseClientConnection();
-		}
-		return 1;
-	}
-	pn = (char**) (cm_CommandQueueFreeHead + 0x95);
-	cm_CommandQueueFreeHead = *pn;
-	memcpy(p, src, 0x99);
-	*(unsigned short*) (p + 1) = ahm_GetCommandPayloadSize(p);
-	q = cm_CommandQueueHead;
-	if (q != 0) {
-		while (*(char**) (q + 0x95) != 0) {
-			q = *(char**) (q + 0x95);
-		}
-		*(char**) (p + 0x91) = q;
-		*pn = 0;
-		*(char**) (q + 0x95) = p;
-	} else {
-		*(char**) (p + 0x91) = 0;
-		*pn = 0;
-		cm_CommandQueueHead = p;
-	}
-	return 0;
+    node = (CLIENT_QUEUED_PACKET*)cm_CommandQueueFreeHead;
+    if (node == 0) {
+        if (nt_ClientSocket != -1)
+            nt_CloseClientConnection();
+        return 1;
+    }
+    cm_CommandQueueFreeHead = (char*)((CLIENT_QUEUED_PACKET*)cm_CommandQueueFreeHead)->next;
+    memcpy(node, src, sizeof(*node));
+    node->crc = ahm_GetCommandPayloadSize((unsigned char*)node);
+    tail = (CLIENT_QUEUED_PACKET*)cm_CommandQueueHead;
+    if (tail != 0) {
+        while (tail->next != 0)
+            tail = tail->next;
+        node->prev = tail;
+        node->next = 0;
+        tail->next = node;
+    } else {
+        node->prev = 0;
+        node->next = 0;
+        cm_CommandQueueHead = (char*)node;
+    }
+    return 0;
 }
