@@ -45,12 +45,15 @@
 /INCLUDE:___loctotime_t
 /INCLUDE:__mtinitlocks
 /INCLUDE:__mtinit
+/INCLUDE:__commode
+/INCLUDE:__newmode
 /INCLUDE:__callnewh
 /INCLUDE:__GetLinkerVersion
 /INCLUDE:___sbh_heap_init
 /INCLUDE:__global_unwind2
 /INCLUDE:__cfltcvt_tab
-/INCLUDE:___init_dummy
+/INCLUDE:___setlc_active
+/INCLUDE:___lc_handle
 /INCLUDE:__pctype
 /INCLUDE:___mb_cur_max
 /INCLUDE:__except_handler3
@@ -79,7 +82,9 @@
 /INCLUDE:_wctomb
 /INCLUDE:__aulldiv
 /INCLUDE:__aullrem
+/INCLUDE:__timezone
 /INCLUDE:___tzset
+/INCLUDE:__lpdays
 /INCLUDE:_gmtime
 /INCLUDE:_strtol
 /INCLUDE:_strncmp
@@ -102,6 +107,7 @@
 /INCLUDE:___addl
 /INCLUDE:___strgtold12
 /INCLUDE:_$I10_OUTPUT
+/INCLUDE:___lc_time_curr
 /INCLUDE:__strcmpi
 /INCLUDE:__strnicmp
 /INCLUDE:__setmode_lk
@@ -113,6 +119,7 @@
 /INCLUDE:___crtsetenv
 /INCLUDE:__mbschr
 /INCLUDE:__strdup
+/INCLUDE:___lconv_c
 /INCLUDE:_deflate_copyright
 /INCLUDE:_inflate_copyright
 /INCLUDE:_unz_copyright
