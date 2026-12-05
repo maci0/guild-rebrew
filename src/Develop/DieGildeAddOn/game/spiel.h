@@ -168,9 +168,11 @@ int ai_RunDeathPact(char* actor, char* home, int req, char* out);
 int ai_RunHandleGrave(int a1, char* p, char* q);
 int ai_RunPamphlete(char* a, int b, int c);
 int ai_ScoreBerufsausbildung(float* s1, float* s2, int idx, char* actor, int flag, int a6, int a7);
-int ai_ScoreDrohen(int* out1, int* out2, int a2, int a3, int a4, int a5, int a6);
+int ai_ScoreDrohen(float* firstScore, float* secondScore, int methodIndex,
+    unsigned char* entity, int extra, int* firstResult, int* secondResult);
 int ai_ScoreSabotieren(float* firstScore, float* secondScore, int idx, char* entity, int extraA, int extraB, int extraC);
-int ai_ScoreVerpruegeln(unsigned int* outFirst, unsigned int* outSecond, unsigned int methodIndex, unsigned char* entity, unsigned int extra1, unsigned int extra2, unsigned int extra3);
+int ai_ScoreVerpruegeln(float* outFirst, float* outSecond, int methodIndex,
+    unsigned char* entity, int extra, int* firstResult, int* secondResult);
 void ai_SendAction0x8f(char* e);
 int ai_StartDrohen(int a0, unsigned short* a1, int a2, int* a3, int* a4);
 void ai_StartGrabpflege(char* obj);
