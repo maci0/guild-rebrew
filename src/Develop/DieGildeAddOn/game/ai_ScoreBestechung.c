@@ -42,15 +42,12 @@ float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 char* he_StartHandlungSearch(int type, int a, int b);
 char* he_fn_Handlung(void);
 int gm_GetLawEntry(int idx, void* dst);
-int ai_ComputeActionScore(float* a0, float* a1, int idx, Actor* e, int* rec);
+int ai_ComputeActionScore(float* a0, float* a1, int idx, char* e, int* rec);
 
-/* Prices the stored goods of the selected warehouse and reports the
-   cheapest one as action type 7; otherwise falls back to the plain
-   building-deal calculators. */
 /* ADDRESS: GOLDTL 0x004964e0 */
 /* ADDRESS: GOLDDE 0x00484f80 */
 int ai_ScoreBestechung(float* firstScore, float* secondScore, int idx, Actor* actor, int busy,
-	char* resultData, int extra)
+	char* firstResult, int* secondResult)
 {
 	AM_METHOD* method;
 	Entry* entry;
@@ -111,9 +108,9 @@ int ai_ScoreBestechung(float* firstScore, float* secondScore, int idx, Actor* ac
 			}
 			if (bi != -1) {
 				chosen = sv[bi];
-				resultData[0] = 7;
-				*(int*) (resultData + 4) = *(int*) (chosen + 4);
-				*(int*) (resultData + 8) = 1;
+				firstResult[0] = 7;
+				*(int*) (firstResult + 4) = *(int*) (chosen + 4);
+				*(int*) (firstResult + 8) = 1;
 				goto calc;
 			}
 			goto fallback;
@@ -122,9 +119,9 @@ int ai_ScoreBestechung(float* firstScore, float* secondScore, int idx, Actor* ac
 fallback:
 	gm_GetLawEntry(0x10, rec);
 	if (rec[6] != 0) {
-		return ai_ComputeActionScore(firstScore, secondScore, idx, actor, rec);
+		return ai_ComputeActionScore(firstScore, secondScore, idx, (char*) actor, rec);
 	}
-	return ai_ComputeBaseActionScore(firstScore, secondScore, idx, actor, 0, resultData, (void*) extra);
+	return ai_ComputeBaseActionScore(firstScore, secondScore, idx, actor, 0, firstResult, secondResult);
 calc:
 	for (i = 0; i < 4; i++) {
 		if (method->effects[i].value > 0.0f) {

@@ -16,7 +16,9 @@ int ai_RunDummyVergnuegen(void);
 int ai_StartBildung(void);
 int ai_RunBildung(void);
 int ai_StartBildungBeruf(void);
-int ai_ScoreBestechung(void);
+struct Actor;
+int ai_ScoreBestechung(float* firstScore, float* secondScore, int idx, struct Actor* actor,
+	int busy, char* firstResult, int* secondResult);
 int ai_StartBestechung(void);
 int ai_RunBestechung(void);
 int ai_StartAmtsbewerbung(void);
