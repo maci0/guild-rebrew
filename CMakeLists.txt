@@ -109,9 +109,9 @@ add_c_warning(parentheses)
 # references/zlib and references/minizip must equal their pinned pristine
 # upstream plus references/vendor/<name>/*.patch; any drift stops configure.
 if(EXISTS "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
-  set(_VENDOR_REBREW "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
+  set(REBREW_BIN "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
 else()
-  find_program(_VENDOR_REBREW rebrew REQUIRED)
+  find_program(REBREW_BIN rebrew REQUIRED)
 endif()
 file(GLOB_RECURSE _VENDOR_INPUTS CONFIGURE_DEPENDS
   "${PROJECT_SOURCE_DIR}/references/vendor/*"
@@ -121,13 +121,65 @@ file(GLOB_RECURSE _VENDOR_INPUTS CONFIGURE_DEPENDS
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
   ${_VENDOR_INPUTS})
 execute_process(
-  COMMAND "${_VENDOR_REBREW}" library vendor
+  COMMAND "${REBREW_BIN}" library vendor
           references/vendor/zlib/vendor.toml references/vendor/minizip/vendor.toml
           --root "${PROJECT_SOURCE_DIR}"
   RESULT_VARIABLE _VENDOR_RC)
 if(NOT _VENDOR_RC EQUAL 0)
   message(FATAL_ERROR "Vendored sources differ from pristine upstream + patches")
 endif()
+
+function(rebrew_load_target_inputs image edition)
+  string(TOLOWER "${edition}" suffix)
+  set(manifest "${CMAKE_BINARY_DIR}/rebrew-sources-${suffix}.cmake")
+  execute_process(
+    COMMAND "${REBREW_BIN}" build cmake-sources --target "${image}" -o "${manifest}"
+    WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
+    COMMAND_ERROR_IS_FATAL ANY)
+  include("${manifest}")
+  set(${edition}_SOURCES "${REBREW_SOURCES}" PARENT_SCOPE)
+  set(${edition}_EXTERNAL_LIBS "${REBREW_EXTERNAL_LIBS}" PARENT_SCOPE)
+endfunction()
+
+# LIB stamps the export directory. LINK stamps the PE header separately.
+function(rebrew_server_exports target image subdir)
+  execute_process(
+    COMMAND "${REBREW_BIN}" binary pe --target "${image}" --json
+    WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
+    OUTPUT_VARIABLE pe
+    COMMAND_ERROR_IS_FATAL ANY)
+  string(JSON reference GET "${pe}" binary)
+  string(JSON link_epoch GET "${pe}" timestamp)
+  string(JSON export_epoch GET "${pe}" export_timestamp)
+  foreach(epoch IN ITEMS "${link_epoch}" "${export_epoch}")
+    if(NOT "${epoch}" MATCHES "^[0-9]+$" OR epoch GREATER 2147483647)
+      message(FATAL_ERROR "${image}: native Wine clock requires a timestamp in 0..2147483647, got ${epoch}")
+    endif()
+  endforeach()
+  string(REPLACE ";" "\;" reference "${reference}")
+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+    "${PROJECT_SOURCE_DIR}/rebrew-project.toml" "${reference}")
+  set(export_dir "${CMAKE_CURRENT_BINARY_DIR}/${subdir}")
+  set(exp "${export_dir}/server.exp")
+  if(DEFINED REBREW_CMAKE_AR_COMMAND)
+    set(archive_command ${REBREW_CMAKE_AR_COMMAND})
+  else()
+    set(archive_command "${CMAKE_AR}")
+  endif()
+  add_custom_command(OUTPUT "${exp}"
+    BYPRODUCTS "${export_dir}/server.lib"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${export_dir}"
+    COMMAND "${CMAKE_COMMAND}" -E env "SOURCE_DATE_EPOCH=${export_epoch}"
+      ${archive_command} /nologo /MACHINE:IX86
+      "/DEF:${PROJECT_SOURCE_DIR}/src/server.def" "/OUT:${export_dir}/server.lib"
+    DEPENDS "${PROJECT_SOURCE_DIR}/src/server.def" "${reference}"
+      "${PROJECT_SOURCE_DIR}/rebrew-project.toml"
+    VERBATIM)
+  set_source_files_properties("${exp}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
+  target_sources(${target} PRIVATE "${exp}")
+  set_property(TARGET ${target} PROPERTY RULE_LAUNCH_LINK
+    "\"${CMAKE_COMMAND}\" -E env SOURCE_DATE_EPOCH=${link_epoch}")
+endfunction()
 
 # ---------------------------------------------------------------------------
 # server.dll target
@@ -140,23 +192,7 @@ if(REBREW_BUILD_SERVER)
   # metadata-selected (rebrew build cmake-sources), not globbed: a GOLD/GOLDTL-only
   # TU linked into server.dll is a composition break (foreign bytes at best,
   # duplicate symbols at worst).
-  if(EXISTS "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
-    set(_REBREW_SRC_BIN "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
-  else()
-    find_program(_REBREW_SRC_BIN rebrew REQUIRED)
-  endif()
-  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-               "${PROJECT_SOURCE_DIR}/rebrew-functions.toml")
-  execute_process(
-    COMMAND "${_REBREW_SRC_BIN}" build cmake-sources --target "server.dll"
-            -o ${CMAKE_BINARY_DIR}/rebrew-sources-server.cmake
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    RESULT_VARIABLE _REBREW_SOURCES_RC)
-  if(NOT _REBREW_SOURCES_RC EQUAL 0)
-    message(FATAL_ERROR "rebrew build cmake-sources failed for server.dll")
-  endif()
-  include(${CMAKE_BINARY_DIR}/rebrew-sources-server.cmake)
-  set(SERVER_SOURCES ${REBREW_SOURCES})
+  rebrew_load_target_inputs("server.dll" SERVER)
 
   list(FILTER SERVER_SOURCES INCLUDE REGEX "\\.c$")
   # Exclude leading-underscore probes from the metadata-selected source list.
@@ -211,7 +247,7 @@ if(REBREW_BUILD_SERVER)
   list(APPEND SERVER_SOURCES ${ZLIB_SOURCES} ${MINIZIP_SOURCES})
   list(REMOVE_DUPLICATES SERVER_SOURCES)
   execute_process(
-    COMMAND "${_REBREW_SRC_BIN}" build order-sources ${SERVER_SOURCES}
+    COMMAND "${REBREW_BIN}" build order-sources ${SERVER_SOURCES}
       --target server.dll --module SERVER
       --first-va adler32.c=0x10001000
       --first-va crc32.c=0x100011f0
@@ -255,53 +291,18 @@ if(REBREW_BUILD_SERVER)
   )
 
   # Link unchanged stock archives in config order.
-  target_link_libraries(server_dll PRIVATE ${REBREW_EXTERNAL_LIBS} bss_late)
+  target_link_libraries(server_dll PRIVATE ${SERVER_EXTERNAL_LIBS} bss_late)
 
   set_property(TARGET server_dll PROPERTY OUTPUT_NAME "server")
   set_property(TARGET server_dll PROPERTY PREFIX "")
   set_property(TARGET server_dll PROPERTY SUFFIX ".dll")
 
   if(MSVC_FOR_DECOMP)
-    # Native LIB owns the export timestamp; native LINK owns the COFF timestamp.
-    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-      "${PROJECT_SOURCE_DIR}/rebrew-project.toml")
-    execute_process(
-      COMMAND "${_REBREW_SRC_BIN}" binary pe --target server.dll --json
-      WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
-      RESULT_VARIABLE _SERVER_TIMESTAMP_RC OUTPUT_VARIABLE _SERVER_TIMESTAMPS
-      OUTPUT_STRIP_TRAILING_WHITESPACE)
-    if(NOT _SERVER_TIMESTAMP_RC EQUAL 0)
-      message(FATAL_ERROR "Cannot read native server build timestamps")
+    rebrew_server_exports(server_dll server.dll native-export)
+    if(IS_DIRECTORY "${PROJECT_SOURCE_DIR}/cmake/toolchain-overlays")
+      set_property(TARGET server_dll APPEND_STRING PROPERTY RULE_LAUNCH_LINK
+        " \"REBREW_TOOLCHAIN_OVERLAY_DIR=${PROJECT_SOURCE_DIR}/cmake/toolchain-overlays\"")
     endif()
-    string(JSON _SERVER_LINK_EPOCH GET "${_SERVER_TIMESTAMPS}" timestamp)
-    string(JSON _SERVER_EXPORT_EPOCH GET "${_SERVER_TIMESTAMPS}" export_timestamp)
-    string(JSON _SERVER_REFERENCE GET "${_SERVER_TIMESTAMPS}" binary)
-    foreach(_epoch IN ITEMS _SERVER_LINK_EPOCH _SERVER_EXPORT_EPOCH)
-      if(NOT "${${_epoch}}" MATCHES "^[0-9]+$" OR "${${_epoch}}" GREATER 2147483647)
-        message(FATAL_ERROR "Native Wine clock requires ${_epoch} in 0..2147483647")
-      endif()
-    endforeach()
-    string(REPLACE ";" "\\;" _SERVER_REFERENCE "${_SERVER_REFERENCE}")
-    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_SERVER_REFERENCE}")
-    set(_SERVER_EXPORT_DIR "${CMAKE_CURRENT_BINARY_DIR}/native-export")
-    set(_SERVER_EXP "${_SERVER_EXPORT_DIR}/server.exp")
-    set(_SERVER_ARCHIVE_COMMAND "${CMAKE_AR}")
-    if (DEFINED REBREW_CMAKE_AR_COMMAND)
-      set(_SERVER_ARCHIVE_COMMAND ${REBREW_CMAKE_AR_COMMAND})
-    endif()
-    add_custom_command(OUTPUT "${_SERVER_EXP}"
-      BYPRODUCTS "${_SERVER_EXPORT_DIR}/server.lib"
-      COMMAND "${CMAKE_COMMAND}" -E make_directory "${_SERVER_EXPORT_DIR}"
-      COMMAND "${CMAKE_COMMAND}" -E env "SOURCE_DATE_EPOCH=${_SERVER_EXPORT_EPOCH}"
-        ${_SERVER_ARCHIVE_COMMAND} /nologo /MACHINE:IX86
-        "/DEF:${PROJECT_SOURCE_DIR}/src/server.def" "/OUT:${_SERVER_EXPORT_DIR}/server.lib"
-      DEPENDS "${PROJECT_SOURCE_DIR}/src/server.def" "${_SERVER_REFERENCE}"
-        "${PROJECT_SOURCE_DIR}/rebrew-project.toml"
-      VERBATIM)
-    set_source_files_properties("${_SERVER_EXP}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
-    target_sources(server_dll PRIVATE "${_SERVER_EXP}")
-    set_property(TARGET server_dll PROPERTY RULE_LAUNCH_LINK
-      "\"${CMAKE_COMMAND}\" -E env SOURCE_DATE_EPOCH=${_SERVER_LINK_EPOCH} \"REBREW_TOOLCHAIN_OVERLAY_DIR=${PROJECT_SOURCE_DIR}/cmake/toolchain-overlays\"")
   else()
     target_sources(server_dll PRIVATE "${PROJECT_SOURCE_DIR}/src/server.def")
   endif()
@@ -341,22 +342,7 @@ endif()
 # compiled by the Processor Pack code generator (docs/de/decisions.md D11, D14).
 
 if(REBREW_BUILD_SERVERDE)
-  if(EXISTS "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
-    set(_REBREW_SERVERDE_BIN "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
-  else()
-    find_program(_REBREW_SERVERDE_BIN rebrew REQUIRED)
-  endif()
-  execute_process(
-    COMMAND "${_REBREW_SERVERDE_BIN}" build cmake-sources --target "server_de.dll"
-            -o ${CMAKE_BINARY_DIR}/rebrew-sources-serverde.cmake
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    RESULT_VARIABLE _REBREW_SERVERDE_RC)
-  if(NOT _REBREW_SERVERDE_RC EQUAL 0)
-    message(FATAL_ERROR "rebrew build cmake-sources failed for server_de.dll")
-  endif()
-  include(${CMAKE_BINARY_DIR}/rebrew-sources-serverde.cmake)
-  set(SERVERDE_SOURCES ${REBREW_SOURCES})
-  set(SERVERDE_EXTERNAL_LIBS ${REBREW_EXTERNAL_LIBS})
+  rebrew_load_target_inputs("server_de.dll" SERVERDE)
   # The German server links the Platform SDK import libraries of Visual Studio .NET 2003
   # (docs/de/decisions.md O16, docs/platform-sdk-inputs.md); without the local copies the
   # link keeps VC6's.
@@ -380,7 +366,7 @@ if(REBREW_BUILD_SERVERDE)
 
   # First VAs are the lowest SERVERDE row of each vendored file.
   execute_process(
-    COMMAND "${_REBREW_SERVERDE_BIN}" build order-sources ${SERVERDE_SOURCES}
+    COMMAND "${REBREW_BIN}" build order-sources ${SERVERDE_SOURCES}
       --target server_de.dll --module SERVERDE
       --first-va adler32.c=0x10001000
       --first-va crc32.c=0x100011d0
@@ -504,21 +490,7 @@ endfunction()
 if(REBREW_BUILD_GOLD)
   # Same rule as server.dll: marker-selected, never globbed. The shared tree
   # holds SERVER/GOLDTL TUs that must not link into the GOLD client.
-  if(EXISTS "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
-    set(_REBREW_GOLD_BIN "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
-  else()
-    find_program(_REBREW_GOLD_BIN rebrew REQUIRED)
-  endif()
-  execute_process(
-    COMMAND "${_REBREW_GOLD_BIN}" build cmake-sources --target "Europa1400Gold.exe"
-            -o ${CMAKE_BINARY_DIR}/rebrew-sources-gold.cmake
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    RESULT_VARIABLE _REBREW_GOLD_RC)
-  if(NOT _REBREW_GOLD_RC EQUAL 0)
-    message(FATAL_ERROR "rebrew build cmake-sources failed for Europa1400Gold.exe")
-  endif()
-  include(${CMAKE_BINARY_DIR}/rebrew-sources-gold.cmake)
-  set(GOLD_SOURCES ${REBREW_SOURCES})
+  rebrew_load_target_inputs("Europa1400Gold.exe" GOLD)
   rebrew_append_client_zlib(GOLD_SOURCES)
   rebrew_apply_scaffold_omits(GOLD_SOURCES
     "${PROJECT_SOURCE_DIR}/stubs/gold/omitted-sources.cmake")
@@ -761,7 +733,7 @@ if(REBREW_BUILD_GOLD)
     target_sources(europa1400gold PRIVATE src/Develop/DieGildeAddOn/game/client_tables.c)
 
 
-    target_link_libraries(europa1400gold PRIVATE ${REBREW_EXTERNAL_LIBS})
+    target_link_libraries(europa1400gold PRIVATE ${GOLD_EXTERNAL_LIBS})
 
     target_include_directories(europa1400gold PRIVATE
       "${PROJECT_SOURCE_DIR}/src"
@@ -781,21 +753,7 @@ endif()
 
 if(REBREW_BUILD_GOLDTL)
   # Same rule as server.dll: marker-selected, never globbed.
-  if(EXISTS "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
-    set(_REBREW_GOLDTL_BIN "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
-  else()
-    find_program(_REBREW_GOLDTL_BIN rebrew REQUIRED)
-  endif()
-  execute_process(
-    COMMAND "${_REBREW_GOLDTL_BIN}" build cmake-sources --target "Europa1400Gold_TL.exe"
-            -o ${CMAKE_BINARY_DIR}/rebrew-sources-goldtl.cmake
-    WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    RESULT_VARIABLE _REBREW_GOLDTL_RC)
-  if(NOT _REBREW_GOLDTL_RC EQUAL 0)
-    message(FATAL_ERROR "rebrew build cmake-sources failed for Europa1400Gold_TL.exe")
-  endif()
-  include(${CMAKE_BINARY_DIR}/rebrew-sources-goldtl.cmake)
-  set(GOLDTL_SOURCES ${REBREW_SOURCES})
+  rebrew_load_target_inputs("Europa1400Gold_TL.exe" GOLDTL)
   # zlib is compiled here and the archive's zlib members stay out of
   # d3dx8-includes.rsp; minizip's unzip.c comes from this helper too.
   rebrew_append_client_zlib(GOLDTL_SOURCES)
@@ -910,7 +868,7 @@ if(REBREW_BUILD_GOLDTL)
   # Sort inputs by first-function VA using bindings and explicit overrides.
   # Verify actual linked placement after the link.
   execute_process(
-    COMMAND "${_REBREW_GOLDTL_BIN}" build order-sources ${GOLDTL_SOURCES}
+    COMMAND "${REBREW_BIN}" build order-sources ${GOLDTL_SOURCES}
       --target "Europa1400Gold_TL.exe" --module GOLDTL
       --first-va adler32.c=0x45d3f0
       --first-va crc32.c=0x45d600
@@ -955,7 +913,7 @@ if(REBREW_BUILD_GOLDTL)
     # which drags 14 imports the reference does not have.
     set(_GOLDTL_EXTERNAL_LIBS)
     set(_GOLDTL_CTL_LIBS)
-    foreach(_lib IN LISTS REBREW_EXTERNAL_LIBS)
+    foreach(_lib IN LISTS GOLDTL_EXTERNAL_LIBS)
       if(_lib MATCHES "CTLFWR32")
         list(APPEND _GOLDTL_CTL_LIBS "${_lib}")
       else()
@@ -988,7 +946,7 @@ if(REBREW_BUILD_GOLDTL)
     set(_GOLDTL_CTL_STUB "${CMAKE_CURRENT_BINARY_DIR}/ctl_locale_stubs.obj")
     add_custom_command(
       OUTPUT "${_GOLDTL_CTL_STUB}"
-      COMMAND "${_REBREW_GOLDTL_BIN}" build driver cl --
+      COMMAND "${REBREW_BIN}" build driver cl --
         /REBREW_TOOLCHAIN:msvc-6.0-sp5-pp /c /TP /MT
         "/Fo${_GOLDTL_CTL_STUB}"
         "${PROJECT_SOURCE_DIR}/stubs/goldtl/ctl_locale_stubs.cpp"
@@ -1116,37 +1074,10 @@ if (MSVC_FOR_DECOMP)
     target_compile_options(server_de_dll PRIVATE
       "/REBREW_TOOLCHAIN:msvc-6.0-sp5-pp"
       "SHELL:/FI \"${PROJECT_SOURCE_DIR}/src/Develop/Units/Error/serverde_build.h\"")
-    execute_process(
-      COMMAND "${_REBREW_SERVERDE_BIN}" binary pe --target server_de.dll --json
-      WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
-      RESULT_VARIABLE _SERVERDE_PE_RC OUTPUT_VARIABLE _SERVERDE_PE
-      OUTPUT_STRIP_TRAILING_WHITESPACE)
-    if(NOT _SERVERDE_PE_RC EQUAL 0)
-      message(FATAL_ERROR "Cannot read native server_de.dll build timestamps")
-    endif()
-    string(JSON _SERVERDE_LINK_EPOCH GET "${_SERVERDE_PE}" timestamp)
-    string(JSON _SERVERDE_EXPORT_EPOCH GET "${_SERVERDE_PE}" export_timestamp)
-    set(_SERVERDE_EXPORT_DIR "${CMAKE_CURRENT_BINARY_DIR}/native-export-de")
-    set(_SERVERDE_EXP "${_SERVERDE_EXPORT_DIR}/server.exp")
-    set(_SERVERDE_ARCHIVE_COMMAND "${CMAKE_AR}")
-    if(DEFINED REBREW_CMAKE_AR_COMMAND)
-      set(_SERVERDE_ARCHIVE_COMMAND ${REBREW_CMAKE_AR_COMMAND})
-    endif()
-    add_custom_command(OUTPUT "${_SERVERDE_EXP}"
-      BYPRODUCTS "${_SERVERDE_EXPORT_DIR}/server.lib"
-      COMMAND "${CMAKE_COMMAND}" -E make_directory "${_SERVERDE_EXPORT_DIR}"
-      COMMAND "${CMAKE_COMMAND}" -E env "SOURCE_DATE_EPOCH=${_SERVERDE_EXPORT_EPOCH}"
-        ${_SERVERDE_ARCHIVE_COMMAND} /nologo /MACHINE:IX86
-        "/DEF:${PROJECT_SOURCE_DIR}/src/server.def" "/OUT:${_SERVERDE_EXPORT_DIR}/server.lib"
-      DEPENDS "${PROJECT_SOURCE_DIR}/src/server.def" "${PROJECT_SOURCE_DIR}/rebrew-project.toml"
-      VERBATIM)
-    set_source_files_properties("${_SERVERDE_EXP}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
-    target_sources(server_de_dll PRIVATE "${_SERVERDE_EXP}")
+    rebrew_server_exports(server_de_dll server_de.dll native-export-de)
     set_property(TARGET server_de_dll APPEND PROPERTY LINK_DEPENDS
       "${PROJECT_SOURCE_DIR}/layout/server_de.dll/native-archive-includes.rsp"
       "${PROJECT_SOURCE_DIR}/layout/server_de.dll/common-data-order.txt")
-    set_property(TARGET server_de_dll PROPERTY RULE_LAUNCH_LINK
-      "\"${CMAKE_COMMAND}\" -E env SOURCE_DATE_EPOCH=${_SERVERDE_LINK_EPOCH}")
     target_link_options(server_de_dll PRIVATE
       "/REBREW_TOOLCHAIN:msvc-6.0-sp5-crt"
       "/OPT:REF" "/NODEFAULTLIB:LIBCMTD"
@@ -1179,13 +1110,11 @@ foreach(_client europa1400gold europa1400gold_tl)
     if(MSVC_FOR_DECOMP)
       if(_client STREQUAL "europa1400gold")
         set(_client_reference_target "Europa1400Gold.exe")
-        set(_client_rebrew_bin "${_REBREW_GOLD_BIN}")
       else()
         set(_client_reference_target "Europa1400Gold_TL.exe")
-        set(_client_rebrew_bin "${_REBREW_GOLDTL_BIN}")
       endif()
       execute_process(
-        COMMAND "${_client_rebrew_bin}" binary pe --target "${_client_reference_target}" --json
+        COMMAND "${REBREW_BIN}" binary pe --target "${_client_reference_target}" --json
         WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
         RESULT_VARIABLE _client_timestamp_rc OUTPUT_VARIABLE _client_timestamps
         OUTPUT_STRIP_TRAILING_WHITESPACE)
@@ -1234,11 +1163,6 @@ endforeach()
 # metadata and project defaults. Both TOML inputs are configure dependencies;
 # the next build reconfigures. Source comments do not select compiler flags.
 function(rebrew_apply_cflags target_name cmake_target source_list suffix)
-  if(EXISTS "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
-    set(REBREW_BIN "${PROJECT_SOURCE_DIR}/.venv/bin/rebrew")
-  else()
-    find_program(REBREW_BIN rebrew REQUIRED)
-  endif()
   set(_rebrew_sources_txt "${CMAKE_BINARY_DIR}/rebrew-sources${suffix}.txt")
   set(_rebrew_cflags_cmake "${CMAKE_BINARY_DIR}/rebrew-cflags${suffix}.cmake")
   file(WRITE "${_rebrew_sources_txt}" "")
@@ -1314,7 +1238,7 @@ endif()
 # The deliverable is the raw toolchain output; verification reports remaining differences.
 if(MSVC_FOR_DECOMP AND TARGET server_dll)
   add_custom_target(final
-    COMMAND "${_REBREW_SRC_BIN}" verify --whole-binary --built "$<TARGET_FILE:server_dll>" --json --target server.dll
+    COMMAND "${REBREW_BIN}" verify --whole-binary --built "$<TARGET_FILE:server_dll>" --json --target server.dll
     DEPENDS server_dll
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
     COMMENT "Verify raw server.dll against the reference"
