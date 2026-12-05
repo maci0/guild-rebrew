@@ -9,7 +9,7 @@ typedef struct
 
 typedef struct
 {
-	int obj;
+	char* texture;
 	char pad04[0x158 - 0x4];
 } D3_TERRAIN_PART;
 // SIZE 0x158
@@ -72,8 +72,8 @@ int d3_GetTerrainMemorySize(D3_TERRAIN_TEX* t, char flag)
 		if (PARTS(t) != 0) {
 			r += t->nparts * sizeof(D3_TERRAIN_PART);
 			for (i = 0; i < t->nparts; i++) {
-				if (PARTS(t)[i].obj != 0) {
-					r += d3_GetTextureMemorySize(PARTS(t)[i].obj, 1);
+				if (PARTS(t)[i].texture != 0) {
+					r += d3_GetTextureMemorySize(PARTS(t)[i].texture, 1);
 				}
 			}
 		}

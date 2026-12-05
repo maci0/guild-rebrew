@@ -181984,7 +181984,7 @@ name = "d3_GetTerrainMemorySize"
 similarity = 100.0
 
 ["GOLDTL.0x00459d90".verification]
-source_hash = "d80d5045f5620738e96bfa30be60d371d7ed98962f8db92bf8d95772bcfe4508"
+source_hash = "84e7330eb0109c2b06686e93092d46ea2f5d19fd9bca123087579d3febdb0c60"
 reference_hash = "d98d4eb58903377e9caa4a8d90e6b761cace4083d05efd6e6a44314ee6528e24"
 reference_size = "262"
 headers_hash = "f11dc5a5cd6ed4a60ba1182b4788b483fea2be6642aaf50627eb1b0d3bafc9fb"
@@ -181995,7 +181995,7 @@ module = "GOLDTL"
 va = "0x459d90"
 context_hash = ""
 defines = "(none)"
-input_hash = "a52115854f3611ba778f7fa9f49e16fbd6560acbe65a39f3fa141cdfe26c81f1"
+input_hash = "33c783850113c5e822b7b1200762f9c09abf823d534b0fd92dc6746574ec00b4"
 aligned_pairs = 98
 target_instructions = 98
 candidate_instructions = 98
@@ -182003,7 +182003,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-05T17:04:53+00:00"
+measured_at = "2026-12-05T17:07:56+00:00"
 
 ["GOLDTL.0x00459ea0"]
 size = 644
