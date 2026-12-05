@@ -12,7 +12,7 @@ struct SAVED_SCENE_REF {
 
 #include "Develop/client_types.h"
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
-#define g_f31161 ((struct SAVED_SCENE_REF *)((char *)cm_CommandStatusQueue + 1))
+#define ls_SavedSceneRefs ((struct SAVED_SCENE_REF *)((char *)cm_CommandStatusQueue + 1))
 
 void d3_SelectSceneContext(int, int);
 int gm_LookupEntityRecordById(int);
@@ -40,18 +40,18 @@ void ls_ResolveSavedSceneRefs(void)
 	}
 	d3_SelectSceneContext(save, 1);
 	for (i = 0; i < 0x8000; i++) {
-		if (g_f31161[i].ref != 0) {
-			if (g_f31161[i].type == 1) {
-				g_f31161[i].ref = gm_LookupEntityRecordById(g_f31161[i].ref);
+		if (ls_SavedSceneRefs[i].ref != 0) {
+			if (ls_SavedSceneRefs[i].type == 1) {
+				ls_SavedSceneRefs[i].ref = gm_LookupEntityRecordById(ls_SavedSceneRefs[i].ref);
 			}
-			if (g_f31161[i].type == 3) {
-				g_f31161[i].ref = gm_FindRecordById(g_f31161[i].ref);
+			if (ls_SavedSceneRefs[i].type == 3) {
+				ls_SavedSceneRefs[i].ref = gm_FindRecordById(ls_SavedSceneRefs[i].ref);
 			}
-			if (g_f31161[i].type == 2) {
-				g_f31161[i].ref = gm_SearchTable67(g_f31161[i].ref);
+			if (ls_SavedSceneRefs[i].type == 2) {
+				ls_SavedSceneRefs[i].ref = gm_SearchTable67(ls_SavedSceneRefs[i].ref);
 			}
-			if (g_f31161[i].type == 9) {
-				g_f31161[i].ref = cut_FindCutsceneById(g_f31161[i].ref);
+			if (ls_SavedSceneRefs[i].type == 9) {
+				ls_SavedSceneRefs[i].ref = cut_FindCutsceneById(ls_SavedSceneRefs[i].ref);
 			}
 		}
 	}
