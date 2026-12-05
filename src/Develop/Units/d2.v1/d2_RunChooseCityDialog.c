@@ -16,7 +16,7 @@ extern char str_stadt_s[9];
 extern char* sv_ClickedObjekt;
 extern char* d2_HoveredSceneObject;
 extern int d2_DialogButtonAction;
-extern char* txt_TextEntries[];
+#include "Develop/Units/vfs/txt_text_entries.h"
 extern int main_LoopFlags;
 extern unsigned char gm_PlayerCount;
 extern int vfs_RootDir;
@@ -101,7 +101,6 @@ void d2_FreeWindowSlot(int);
 #define d2_CurrentElementId (*(int*)0x5fe710)
 #define sv_ClickedObjekt (*(char**)0x6f22e4)
 #define d2_HoveredSceneObject (*(char**)0x6f22e8)
-#define txt_TextEntries ((char**)0x143a1c0)
 #define main_LoopFlags (*(int*)0x760638)
 #define cut_EventLoopFlags (*(int*)0x60d340)
 #define gm_PlayerCount (*(unsigned char*)0x6248a4)

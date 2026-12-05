@@ -1,3 +1,4 @@
+#include "Develop/Units/vfs/txt_text_entries.h"
 #include "Develop/Units/d2.v1/d2_route_state.h"
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -10,10 +11,14 @@ extern int d2_DialogButtonAction;
 extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int io_RightButtonReleased;
-extern int g_14b5e9c;
-extern int g_14b5ea4;
-extern char* g_14b5e88;
-extern char* g_14b5e8c;
+
+/* Inferred text-resource roles; indices agree in all three clients. */
+enum {
+	d2_TEXT_ROUTE_POINT_UPPER_LABEL = 17114,
+	d2_TEXT_ROUTE_POINT_LOWER_LABEL = 17115,
+	d2_TEXT_ROUTE_POINT_CLOSE = 17119,
+	d2_TEXT_ROUTE_POINT_REMOVE = 17121
+};
 
 void* gm_SearchTable67(int);
 char* gm_FindRecordById(int);
@@ -57,10 +62,6 @@ void d2_ClearRouteMarkerGroup(void);
 #define POINT_CLEAR_SLOT d2_ClearRouteMarkerSlot
 #define POINT_CLEAR_GROUP d2_ClearRouteMarkerGroup
 #define POINT_BUILDING_TABLE g_entity_type_table
-#define g_14b5e9c (*(int*)0x144ad3c)
-#define g_14b5ea4 (*(int*)0x144ad44)
-#define g_14b5e88 (*(char**)0x144ad28)
-#define g_14b5e8c (*(char**)0x144ad2c)
 #define POINT_FIELD(index, field, offset) (*(int*)((char*)&d2_Controls[index] + (offset)))
 #define POINT_WIDTH(index) (*(unsigned short*)&d2_Controls[index].w)
 #else
@@ -114,7 +115,7 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 	d2_SetForm(h, 1);
 	io_AppendText("$Z%2N3$A%1G", *(unsigned short*) (tbl + 0x27), tbl);
 	d2_SetForm(h, 3);
-	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 2, g_14b5e9c, g_14b5ea4);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 2, txt_TextEntries[d2_TEXT_ROUTE_POINT_CLOSE], txt_TextEntries[d2_TEXT_ROUTE_POINT_REMOVE]);
 	selA = ids[0];
 	selB = ids[1];
 	
@@ -132,11 +133,11 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 		d2_ResetElementTriple((char*) &nodeB[k][0]);
 	}
 	d2_AddElementToWindow(0x6e, 0x1a, *(unsigned short*) rec + 0x4ae, first);
-	i = d2_ShowTxt(0x6e, 2, g_14b5e88, first);
+	i = d2_ShowTxt(0x6e, 2, txt_TextEntries[d2_TEXT_ROUTE_POINT_UPPER_LABEL], first);
 	POINT_FIELD(i, value_06c, 0x5c) = 1;
 	POINT_WIDTH(i) = 0xcd;
 	d2_AddElementToWindow(0x6e, 0x88, *(unsigned short*) rec + 0x4ae, first);
-	i = d2_ShowTxt(0x6e, 0x70, g_14b5e8c, first);
+	i = d2_ShowTxt(0x6e, 0x70, txt_TextEntries[d2_TEXT_ROUTE_POINT_LOWER_LABEL], first);
 	POINT_FIELD(i, value_06c, 0x5c) = 1;
 	POINT_WIDTH(i) = 0xcd;
 	if (n > 0) {

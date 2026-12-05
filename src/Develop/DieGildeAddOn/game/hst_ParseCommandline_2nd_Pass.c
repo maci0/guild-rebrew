@@ -4,7 +4,7 @@
 extern char hst_HistoryGroups[];
 
 extern int hst_CommandlineErrorFlag;
-extern int* txt_TextEntries[];
+#include "Develop/Units/vfs/txt_text_entries.h"
 extern int hst_CommandTagFourcc;
 extern int hst_HistoryTextBase;
 extern char str_SET_cmd[5];
@@ -43,7 +43,6 @@ int hst_ParseCommandline_2nd_Pass(int textRef)
 {
 #if defined(REBREW_GOLDDE)
 #define hst_CommandlineErrorFlag (*(int*) 0xff7ce0)
-#define txt_TextEntries ((int**) 0x144a280)
 #define hst_CommandTagFourcc (*(int*) 0x62ad9d)
 #define hst_HistoryTextBase (*(int*) 0x62a2f0)
 #define hst_CommandNames ((char (*)[64]) 0x62a308)
@@ -163,7 +162,6 @@ int hst_ParseCommandline_2nd_Pass(int textRef)
 #undef HST_COMMAND_CALLBACKS
 #if defined(REBREW_GOLDDE)
 #undef hst_CommandlineErrorFlag
-#undef txt_TextEntries
 #undef str_SET_cmd
 #undef hst_CommandTagFourcc
 #undef hst_HistoryTextBase

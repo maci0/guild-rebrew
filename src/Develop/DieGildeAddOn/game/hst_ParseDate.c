@@ -1,7 +1,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* txt_TextEntries[];
+#include "Develop/Units/vfs/txt_text_entries.h"
 extern char gm_CityDisplayNames[];
 
 int sprintf(char*, const char*, ...);
@@ -85,7 +85,6 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 #if defined(REBREW_GOLDDE)
 #define hst_CommandlineErrorFlag (*(int*) 0xff7ce0)
 #define hst_HistoryTextBase (*(int*) 0x62a2f0)
-#define txt_TextEntries ((char**) 0x144a280)
 #define gm_CityDisplayNames ((char*) 0x810120)
 #define HST_DATE_DIAGNOSTIC 0x62b1d4
 #define HST_DATE_FORMAT_YEAR 0x62b1cc
@@ -242,7 +241,6 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 #if defined(REBREW_GOLDDE)
 #undef hst_CommandlineErrorFlag
 #undef hst_HistoryTextBase
-#undef txt_TextEntries
 #undef gm_ActiveTownIndex
 #undef gm_CityDisplayNames
 #endif

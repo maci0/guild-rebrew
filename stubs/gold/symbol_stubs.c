@@ -172,7 +172,6 @@ int txt_EntryVariantKinds[1] = {0};
 char* g_143c860[1] = {0};
 char txt_TextBanks[1] = {0};
 int g_149d188[1] = {0};
-char* txt_TextEntries[1] = {0};
 int g_14a5508 = 0;
 int g_14a5538 = 0;
 int g_14a5548 = 0;

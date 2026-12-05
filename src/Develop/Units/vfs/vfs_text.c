@@ -18,7 +18,7 @@ typedef struct {
 } TEXT_BANK_ENTRY;
 
 extern char txt_TextRecords[][0x50];
-extern char* txt_TextEntries[];
+#include "Develop/Units/vfs/txt_text_entries.h"
 typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
 

@@ -52,7 +52,7 @@
  */
 
 extern int hst_CommandlineErrorFlag;
-extern char* txt_TextEntries[];
+#include "Develop/Units/vfs/txt_text_entries.h"
 extern int txt_EntryVariantKinds[];
 extern char* g_14a5400[];
 extern char* g_14a540c[];
@@ -97,7 +97,6 @@ int sprintf(char*, const char*, ...);
 /* Native operand pairs TL0x51af00 / DE0x505970; these are views, not storage. */
 #if defined(REBREW_GOLDDE)
 #define hst_CommandlineErrorFlag (*(int*)0xff7ce0)
-#define txt_TextEntries ((char **)0x144a280)
 #define txt_EntryVariantKinds ((int*)0x115ff20)
 #define g_14a5400 ((char **)0x144a360)
 #define g_14a540c ((char **)0x144a36c)
@@ -754,7 +753,6 @@ done:
 #undef IO_FORMAT_ENTITY_BASE
 #if defined(REBREW_GOLDDE)
 #undef hst_CommandlineErrorFlag
-#undef txt_TextEntries
 #undef txt_EntryVariantKinds
 #undef g_14a5400
 #undef g_14a540c

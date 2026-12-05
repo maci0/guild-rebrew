@@ -17,7 +17,7 @@ extern char g_13350d0[];
 extern char txt_TextRecords[][0x50];
 extern char txt_LabelNames[][0x50];
 extern char txt_FullLabelNames[][0x50];
-extern char* txt_TextEntries[];
+#include "Develop/Units/vfs/txt_text_entries.h"
 extern int txt_LabelEntryIndices[];
 extern int g_14b731c[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -46,7 +46,6 @@ char* strncat(char* dst, char* src, int n);
 #define txt_TextRecords ((char (*)[0x50])0xfe7e40)
 #define txt_LabelNames ((char (*)[0x50])0x1161e80)
 #define txt_FullLabelNames ((char (*)[0x50])0x12c9fa0)
-#define txt_TextEntries ((char **)0x143a1c0)
 #define txt_LabelEntryIndices ((int *)0x144c1e0)
 #define g_14b731c ((int *)0x144c1dc)
 #define txt_LabelDepths ((unsigned char *)0x14359c0)
