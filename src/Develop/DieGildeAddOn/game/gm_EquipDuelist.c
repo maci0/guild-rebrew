@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* g_773db4[];
+extern char* gm_DuelistEquippedItems[];
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
 int cm_SendSellObjekt(int a, int b, int c, int d, char e, int f);
@@ -20,42 +20,42 @@ void gm_EquipDuelist(char* obj, unsigned char mode)
 	}
 	if (mode == 1) {
 		i = gm_FindFirstFreeDuelistSlot((int*) (obj + 0x80));
-		*(int*) (obj + 0x80 + i * 4) = *(int*) (g_773db4[i] + 4);
-		gm_RemoveSpecialTableItems(g_773db4[i]);
-		cm_SendSellObjekt(*(int*) (g_773db4[i] + 4), -1, 0x156, 1, (*(char*)&gm_ActiveTownIndex), 0);
-		gm_ApplyEntityHealthDelta(*(unsigned short*) g_773db4[i], -*(int*) (g_773db4[i] + 0x24));
+		*(int*) (obj + 0x80 + i * 4) = *(int*) (gm_DuelistEquippedItems[i] + 4);
+		gm_RemoveSpecialTableItems(gm_DuelistEquippedItems[i]);
+		cm_SendSellObjekt(*(int*) (gm_DuelistEquippedItems[i] + 4), -1, 0x156, 1, (*(char*)&gm_ActiveTownIndex), 0);
+		gm_ApplyEntityHealthDelta(*(unsigned short*) gm_DuelistEquippedItems[i], -*(int*) (gm_DuelistEquippedItems[i] + 0x24));
 		v = 0xa8;
-		cm_BeginPacketFieldDelta(g_773db4[i], *(int*) (g_773db4[i] + 4));
-		cm_AppendPacketFieldDelta(1, 1, (g_773db4[i] - cm_PacketDeltaBase + 0x83), &v);
+		cm_BeginPacketFieldDelta(gm_DuelistEquippedItems[i], *(int*) (gm_DuelistEquippedItems[i] + 4));
+		cm_AppendPacketFieldDelta(1, 1, (gm_DuelistEquippedItems[i] - cm_PacketDeltaBase + 0x83), &v);
 		cm_RequestChangeAttribute();
 		i = gm_FindFirstFreeDuelistSlot((int*) (obj + 0x80));
-		*(int*) (obj + 0x80 + i * 4) = *(int*) (g_773db4[i] + 4);
-		gm_RemoveSpecialTableItems(g_773db4[i]);
-		cm_SendSellObjekt(*(int*) (g_773db4[i] + 4), -1, 0x156, 1, (*(char*)&gm_ActiveTownIndex), 0);
-		gm_ApplyEntityHealthDelta(*(unsigned short*) g_773db4[i], -*(int*) (g_773db4[i] + 0x24));
+		*(int*) (obj + 0x80 + i * 4) = *(int*) (gm_DuelistEquippedItems[i] + 4);
+		gm_RemoveSpecialTableItems(gm_DuelistEquippedItems[i]);
+		cm_SendSellObjekt(*(int*) (gm_DuelistEquippedItems[i] + 4), -1, 0x156, 1, (*(char*)&gm_ActiveTownIndex), 0);
+		gm_ApplyEntityHealthDelta(*(unsigned short*) gm_DuelistEquippedItems[i], -*(int*) (gm_DuelistEquippedItems[i] + 0x24));
 		v = 0xa8;
-		cm_BeginPacketFieldDelta(g_773db4[i], *(int*) (g_773db4[i] + 4));
-		cm_AppendPacketFieldDelta(1, 1, (g_773db4[i] - cm_PacketDeltaBase + 0x83), &v);
+		cm_BeginPacketFieldDelta(gm_DuelistEquippedItems[i], *(int*) (gm_DuelistEquippedItems[i] + 4));
+		cm_AppendPacketFieldDelta(1, 1, (gm_DuelistEquippedItems[i] - cm_PacketDeltaBase + 0x83), &v);
 		cm_RequestChangeAttribute();
 	}
 	else if (mode == 2 || mode == 3) {
 		i = gm_FindFirstFreeDuelistSlot((int*) (obj + 0x80));
-		*(int*) (obj + 0x80 + i * 4) = *(int*) (g_773db4[i] + 4);
-		gm_RemoveSpecialTableItems(g_773db4[i]);
-		cm_SendSellObjekt(*(int*) (g_773db4[i] + 4), -1, 0x158, 1, (*(char*)&gm_ActiveTownIndex), 0);
-		gm_ApplyEntityHealthDelta(*(unsigned short*) g_773db4[i], -*(int*) (g_773db4[i] + 0x24));
+		*(int*) (obj + 0x80 + i * 4) = *(int*) (gm_DuelistEquippedItems[i] + 4);
+		gm_RemoveSpecialTableItems(gm_DuelistEquippedItems[i]);
+		cm_SendSellObjekt(*(int*) (gm_DuelistEquippedItems[i] + 4), -1, 0x158, 1, (*(char*)&gm_ActiveTownIndex), 0);
+		gm_ApplyEntityHealthDelta(*(unsigned short*) gm_DuelistEquippedItems[i], -*(int*) (gm_DuelistEquippedItems[i] + 0x24));
 		v = 0xd2;
-		cm_BeginPacketFieldDelta(g_773db4[i], *(int*) (g_773db4[i] + 4));
-		cm_AppendPacketFieldDelta(1, 1, (g_773db4[i] - cm_PacketDeltaBase + 0x83), &v);
+		cm_BeginPacketFieldDelta(gm_DuelistEquippedItems[i], *(int*) (gm_DuelistEquippedItems[i] + 4));
+		cm_AppendPacketFieldDelta(1, 1, (gm_DuelistEquippedItems[i] - cm_PacketDeltaBase + 0x83), &v);
 		cm_RequestChangeAttribute();
 		i = gm_FindFirstFreeDuelistSlot((int*) (obj + 0x80));
-		*(int*) (obj + 0x80 + i * 4) = *(int*) (g_773db4[i] + 4);
-		gm_RemoveSpecialTableItems(g_773db4[i]);
-		cm_SendSellObjekt(*(int*) (g_773db4[i] + 4), -1, 0x160, 1, (*(char*)&gm_ActiveTownIndex), 0);
-		gm_ApplyEntityHealthDelta(*(unsigned short*) g_773db4[i], -*(int*) (g_773db4[i] + 0x24));
+		*(int*) (obj + 0x80 + i * 4) = *(int*) (gm_DuelistEquippedItems[i] + 4);
+		gm_RemoveSpecialTableItems(gm_DuelistEquippedItems[i]);
+		cm_SendSellObjekt(*(int*) (gm_DuelistEquippedItems[i] + 4), -1, 0x160, 1, (*(char*)&gm_ActiveTownIndex), 0);
+		gm_ApplyEntityHealthDelta(*(unsigned short*) gm_DuelistEquippedItems[i], -*(int*) (gm_DuelistEquippedItems[i] + 0x24));
 		v = 0xd2;
-		cm_BeginPacketFieldDelta(g_773db4[i], *(int*) (g_773db4[i] + 4));
-		cm_AppendPacketFieldDelta(1, 1, (g_773db4[i] - cm_PacketDeltaBase + 0x83), &v);
+		cm_BeginPacketFieldDelta(gm_DuelistEquippedItems[i], *(int*) (gm_DuelistEquippedItems[i] + 4));
+		cm_AppendPacketFieldDelta(1, 1, (gm_DuelistEquippedItems[i] - cm_PacketDeltaBase + 0x83), &v);
 		cm_RequestChangeAttribute();
 	}
 }

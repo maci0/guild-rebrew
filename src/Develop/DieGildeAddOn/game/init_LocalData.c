@@ -12,7 +12,7 @@ typedef struct {
 
 extern char* gm_RichterKatholisch;
 extern char* gm_RichterEvangelisch;
-extern char* g_773db4[];
+extern char* gm_DuelistEquippedItems[];
 
 void d3_SelectSceneContext(int, int);
 #include "Develop/Units/Error/error_message.h"
@@ -49,7 +49,7 @@ void init_LocalData(void)
 			}
 		}
 	}
-	p = ((ENTITY_RECORD**)g_773db4);
+	p = ((ENTITY_RECORD**)gm_DuelistEquippedItems);
 	for (i = 0; i < 768; i++) {
 		if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i].entity_type == 0xb) {
 			*p++ = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[i]);
