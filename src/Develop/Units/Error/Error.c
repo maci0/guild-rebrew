@@ -1,4 +1,4 @@
-extern char g_14ce724[];
+extern char err_LogFileHandle[];
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
@@ -19,9 +19,9 @@ __declspec(noreturn) void exit(int);
 #if !defined(REBREW_SERVER)
 extern int err_PanicCallback;
 extern unsigned int err_LogOutputFlags;
-extern char g_14cc600[];
-extern HWND g_14ce600;
-extern char g_14ce620[];
+extern char err_LogMessageBuffer[];
+extern HWND err_OwnerWindow;
+extern char err_LogDirBuffer[];
 extern char s_fmt_path_join[];
 extern char s_LogFile_has_been_deleted[];
 extern char s_error_log_banner[];
@@ -1237,13 +1237,13 @@ void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d)
 	SetUnhandledExceptionFilter((LPTOP_LEVEL_EXCEPTION_FILTER) CrashDumpClientUnhandledExceptionFilter);
 	now = time(0);
 	GetWindowTextA((HWND) c, path, 0x100);
-	GetModuleFileNameA(0, g_14ce620, 0x104);
-	*strrchr(g_14ce620, 0x5c) = 0;
-	sprintf(g_14cc600, s_error_log_banner, path, ctime((long*) &now));
+	GetModuleFileNameA(0, err_LogDirBuffer, 0x104);
+	*strrchr(err_LogDirBuffer, 0x5c) = 0;
+	sprintf(err_LogMessageBuffer, s_error_log_banner, path, ctime((long*) &now));
 	if (g_log_mode_flags & 1) {
 		string_cursor = g_log_format_table;
 		do {
-			sprintf(buf, s_fmt_path_join, g_14ce620, string_cursor);
+			sprintf(buf, s_fmt_path_join, err_LogDirBuffer, string_cursor);
 			file = fopen(buf, "at");
 			if (file != 0) {
 				fseek(file, 0, 2);
@@ -1263,7 +1263,7 @@ void InitializeLogAndErrorHandler(int a, int b, unsigned int c, unsigned int d)
 	}
 	string_cursor = (char*) g_log_level_table;
 	do {
-		DispatchLogOutput(g_14cc600, g_log_mode_flags, *(int*) string_cursor);
+		DispatchLogOutput(err_LogMessageBuffer, g_log_mode_flags, *(int*) string_cursor);
 		string_cursor += 4;
 	} while ((int) string_cursor < (int) g_log_format_table);
 }
@@ -1301,10 +1301,10 @@ void ShutdownClientLogAndErrorHandler(void)
 	}
 	if (*(unsigned char*) &err_LogOutputFlags & 8) {
 		FreeConsole();
-		*(int*) &g_14ce724 = 0;
+		*(int*) &err_LogFileHandle = 0;
 	}
 	*(int*) &err_PanicCallback = 0;
-	*(int*) &g_14ce600 = 0;
+	*(int*) &err_OwnerWindow = 0;
 	*(int*) &err_LogOutputFlags = 0;
 }
 #endif
@@ -1408,8 +1408,8 @@ void ReportClientMessage(const char* msg)
 		return;
 	}
 	if (err_LogOutputFlags & 0xd) {
-		sprintf(g_14cc600, "MESSAGE: %s\n", msg);
-		DispatchLogOutput(g_14cc600, err_LogOutputFlags, 1);
+		sprintf(err_LogMessageBuffer, "MESSAGE: %s\n", msg);
+		DispatchLogOutput(err_LogMessageBuffer, err_LogOutputFlags, 1);
 	}
 	if (err_LogOutputFlags & 2) {
 		MessageBoxA(0, msg, "Message:", 0x1030);

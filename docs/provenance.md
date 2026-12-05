@@ -37923,3 +37923,22 @@ Decision owner: user readability/structure goal.
 Limits: GOLD/SERVER paths still use `g_panic_callback` / `g_log_mode_flags`;
 metadata types remain `void (*)(void)` / `int` while GOLDTL C keeps the int
 views required by the existing store/clear patterns.
+
+## 2026-12-05: align Error.c log buffers with err_* metadata names
+
+Change: Renamed address-shaped `g_14cc600`, `g_14ce600`, `g_14ce620`, and
+`g_14ce724` to the existing managed data names `err_LogMessageBuffer`,
+`err_OwnerWindow`, `err_LogDirBuffer`, and `err_LogFileHandle` in
+`src/Develop/Units/Error/Error.c` and the matching Gold/GoldTL stub
+definitions. Declaration shapes were kept so codegen stays stable.
+
+Reason: same partial-rename gap as the panic/flag globals; `rebrew data
+resolve` already names these rows while source still used `g_<va>` spellings,
+and `rebrew source rename --data` refuses because the row names exist.
+
+Evidence: GOLDTL/GOLDDE Initialize/Shutdown/Report/LogClientMessage stay
+RELOC with full match counts; lint 0/0 all five targets; server raw sha256
+identical; clean HEAD-vs-patch client A/B keeps both images byte-identical.
+Receipts: `.scratch/readability-err-buffers/`.
+
+Decision owner: user readability/structure goal.

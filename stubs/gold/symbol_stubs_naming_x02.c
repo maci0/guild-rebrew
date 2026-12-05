@@ -9,7 +9,7 @@
 /* Global variable stubs */
 #include <time.h>
 
-char g_14ce724[1] = {0};
+char err_LogFileHandle[1] = {0};
 char io_NetSyncStateShort0[1] = {0};
 char io_NetSyncStateShort2[1] = {0};
 char io_NetSyncStateShort4[1] = {0};
