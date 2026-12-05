@@ -1,10 +1,12 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/spiel.h"
 char* gm_StartFilteredEntitySearch(int a, int b, int c);
 unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x004a03d0 */
 /* ADDRESS: GOLDDE 0x0048ee00 */
-int ai_ScoreUpgradeZunft(float* o1, float* o2, int a3, char* e, int a5, int a6, int a7)
+int ai_ScoreUpgradeZunft(float* o1, float* o2, int a3, unsigned char* e,
+	int a5, int* firstResult, int* secondResult)
 {
 	unsigned char kind;
 	char* found;
@@ -28,10 +30,10 @@ int ai_ScoreUpgradeZunft(float* o1, float* o2, int a3, char* e, int a5, int a6, 
 		return 0;
 	}
 	if (found[0x5c] < gm_RandomMod(0x10) + 0x32) {
-		ai_CalculateMatchingMethodEffects(o1, o2, a3, e, a5, (void*) a6, (void*) a7);
+		ai_CalculateMatchingMethodEffects(o1, o2, a3, e, a5, firstResult, secondResult);
 		*o1 = *o1 * 3.0f;
 		*o2 = *o2 * 3.0f;
 		return 1;
 	}
-	return ai_ComputeBaseActionScore(o1, o2, a3, e, a5, (void*) a6, (void*) a7);
+	return ai_ComputeBaseActionScore(o1, o2, a3, e, a5, firstResult, secondResult);
 }

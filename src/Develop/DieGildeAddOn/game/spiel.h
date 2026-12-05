@@ -69,7 +69,8 @@ int ai_RunUsePrivs(int a, int b, int c);
 int ai_RunWohnsitzKaufen(int a1, char* a2);
 int ai_ScoreAmtsbewerbung(float* o1, float* o2, int actionIdx, unsigned char* entity,
     int skip, int* firstResult, int* secondResult);
-int ai_ScoreBuergermeister(float* scoreFirst, float* scoreSecond, int a2, char* candidateRecord, int a4, int a5, int a6);
+int ai_ScoreBuergermeister(float* scoreFirst, float* scoreSecond, int a2,
+    unsigned char* candidateRecord, int a4, int* firstResult, int* secondResult);
 int ai_ScoreErpressen(float* firstOut, float* secondOut, int a3, unsigned char* entity,
     int flag, int* firstResult, int* secondResult);
 int ai_ScoreUseParfuem(float* o1, float* o2, int idx, char* entity, int extra_a, int extra_b, char* p);
@@ -175,6 +176,8 @@ int ai_ScoreDrohen(float* firstScore, float* secondScore, int methodIndex,
     unsigned char* entity, int extra, int* firstResult, int* secondResult);
 int ai_ScoreSabotieren(float* firstScore, float* secondScore, int idx,
     unsigned char* entity, int extra, int* firstResult, int* secondResult);
+int ai_ScoreUpgradeZunft(float* o1, float* o2, int a3, unsigned char* entity,
+    int extra, int* firstResult, int* secondResult);
 int ai_ScoreVerpruegeln(float* outFirst, float* outSecond, int methodIndex,
     unsigned char* entity, int extra, int* firstResult, int* secondResult);
 void ai_SendAction0x8f(char* e);

@@ -92,7 +92,6 @@ int ai_StartZunftPreismanipulation(void);
 int ai_RunZunftPreismanipulation(void);
 int ai_RunZunftAufruhr(int a, char* e);
 int ai_StartZunftLevel3(int a1, char* e, int a3, char* out);
-int ai_ScoreUpgradeZunft(void);
 int ai_StartUpgradeZunft(void);
 int ai_RunUpgradeZunft(void);
 int ai_StartBerufsausbildung(void);
