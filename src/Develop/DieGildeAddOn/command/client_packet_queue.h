@@ -2,14 +2,13 @@
 #define CLIENT_PACKET_QUEUE_H
 
 /* Reconstructed queue interface; original header path is unproved. */
-/* Assembled incoming command bytes; storage owner and full extent are unresolved. */
-/* ADDRESS: GOLDTL 0x00aed340 */
-/* ADDRESS: GOLD 0x00a68d40 */
-extern unsigned char cm_IncomingPacketData[];
+extern unsigned char cm_IncomingPacketData[1024];
+extern int cm_ReassembledCommandLen;
 
 char* cut_AllocCutscene(void* source);
 
 struct pkt99;
+int cm_ReassembleQueuedCommand(struct pkt99* request);
 int cm_EnqueueClientPacket(struct pkt99* packet);
 
 #endif

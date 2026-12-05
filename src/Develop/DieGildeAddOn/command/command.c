@@ -1115,6 +1115,7 @@ void nt_Disconnect(void);
 #include "cm_FlushCommandQueue.c"
 #include "cm_FlushPendingDataPackets.c"
 #include "cm_IsQueuedCommandComplete.c"
+#include "cm_ReassembleQueuedCommand.c"
 #include "cm_EnqueueClientPacket.c"
 #include "cm_GetCommandStatus.c"
 #include "cm_GetCommandResult.c"

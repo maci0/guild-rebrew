@@ -11,9 +11,6 @@
 
 
 /* Function stubs */
-void __cdecl cm_ReassembleQueuedCommand(char* a)
-{
-}
 
 
 

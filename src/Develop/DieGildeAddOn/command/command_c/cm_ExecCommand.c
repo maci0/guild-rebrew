@@ -7,7 +7,6 @@ extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
 
 int sprintf(char*, const char*, ...);
 int cm_IsQueuedCommandComplete(char*);
-void cm_ReassembleQueuedCommand(char*);
 void main_ExitToFrameHandler(int);
 
 #if defined(REBREW_GOLD)
@@ -93,7 +92,7 @@ int cm_ExecCommand(void)
 				*(int*) (node + 0x91) = 0;
 				*(char**) slot = cm_CommandQueueFreeHead;
 				cm_CommandQueueFreeHead = node;
-				cm_ReassembleQueuedCommand(node);
+				cm_ReassembleQueuedCommand((struct pkt99*)node);
 				if ((unsigned char) *node < 0x6a) {
 					if (*(int*) (node + 4) == -1) {
 						cell = 0;

@@ -11,7 +11,6 @@
 
 int ai_ResourceRequestCount = 0;
 int ai_TradeCartCount = 0;
-int cm_ReassembledCommandLen = 0;
 int cut_AttackerPainSampleBank = 0;
 int cut_DefenderPainSampleBank = 0;
 char d2_FormsPath[256] = {0};

@@ -57,7 +57,7 @@ int cm_FlushPendingDataPackets(void);
 extern char cm_GameSpeedSetting[];
 int cm_GetBuildingSlotCount(unsigned char* cmd);
 int cm_GetCommandStatus(int i);
-extern unsigned char cm_IncomingPacketData[];
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 void cm_InitCommandQueue(void);
 void cm_InitCommandQueuePool(void);
 void cm_InitCrimeRecords(void);
@@ -68,7 +68,6 @@ extern char cm_LastObjectId[];
 extern char * cm_LoadBuf;
 extern unsigned int cm_LoadBufOffset;
 extern unsigned char cm_RawPacketPayloadBuf[1024];
-extern int cm_ReassembledCommandLen;
 int cm_RecvSceneInitPacket(void);
 void cm_RecycleCommandQueueNode(char* node);
 void cm_RequestCancelEntityEvent(int entity_id);
