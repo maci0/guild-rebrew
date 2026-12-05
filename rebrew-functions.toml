@@ -8622,23 +8622,29 @@ file = "src/Develop/Units/vfs/vfs_ReadBmpInfo.c"
 symbol = "_vfs_ReadBmpInfo"
 kind = "FUNCTION"
 name = "vfs_ReadBmpInfo"
+similarity = 98.50746268656717
 
 ["GOLD.0x00401410".verification]
-source_hash = "12e34fd1394f8ab78a7730ab6efa5401851db35def91adebe44061e0fc0b1e9c"
+source_hash = "1eca0f820ac1f34155f40de14df825facf5a1c8e701454836aa9a002b71e58c0"
 reference_hash = "934198d2a62dad1c0541a4098a77ff86d68f4c89e024a72048ea2e2e9e32ab9e"
 reference_size = "177"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "ef2ecd23a397c312787a5168f35626e270b719056edf9090192e18f6ae8d6d10"
+compiler_hash = "a5d9972e7c1dc56c7bfac3433ced39c7cbbb5984b9d1206fe734bbd539409a57"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x401410"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "817e544a99f6f5635655f457163d5ca087b9b94dc61164d79d573bd8399b79aa"
-writer = "verify"
+defines = "REBREW_GOLD"
+input_hash = "0a1f11afc9cf96ab68611c4a49d593383be88d9d859c6fc96c0660cf2833fca4"
+aligned_pairs = 66
+target_instructions = 67
+candidate_instructions = 67
+hunks = 1
+similarity = 98.50746268656717
 status = "RELOC"
-measured_at = "2026-11-09T07:09:30+00:00"
+writer = "test"
+measured_at = "2026-12-05T18:29:11+00:00"
 
 [["GOLD.0x00401410".status_history]]
 old_status = "RELOC"
@@ -138709,26 +138715,26 @@ name = "vfs_ReadBmpInfo"
 similarity = 98.50746268656717
 
 ["GOLDTL.0x00401590".verification]
-source_hash = "18a33d63063370f07170339299488a5fcb5c38e4ca5d247589ed684b6f5c6a9f"
+source_hash = "1eca0f820ac1f34155f40de14df825facf5a1c8e701454836aa9a002b71e58c0"
 reference_hash = "dc14f1274fb49c43987f33bdf1c03508d4d8c009f5fb8cd76697dc54d802c594"
 reference_size = "177"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x401590"
 context_hash = ""
 defines = "(none)"
-input_hash = "c7934f848bc8217c6e560aa9dc49b4252b85a79e413ab0f7456e9d21f183ff03"
+input_hash = "770bbe08a65c3e0d01b7db3833c33a840adb0c12cbdccb44142051cd215ac735"
 aligned_pairs = 66
 target_instructions = 67
 candidate_instructions = 67
 hunks = 1
 similarity = 98.50746268656717
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T11:56:23+00:00"
+writer = "test"
+measured_at = "2026-12-05T18:29:23+00:00"
 
 [["GOLDTL.0x00401590".status_history]]
 old_status = "RELOC"
@@ -674948,18 +674954,18 @@ blocker = "Application code — pending per-function decompilation"
 similarity = 58.615136876006446
 
 ["GOLDTL.0x00401650".verification]
-source_hash = "8aaf4d181411530f729536e0d13ce1f283cf3b814dd2fdf50bffc81c0906de26"
+source_hash = "4bb27d31c3a2a63bb99e8145e6b4798ac53a471908e96f5a9ed685dc4ede5e12"
 reference_hash = "fc6cd2cbb44cacab11f34c9c9f544b0ea7e4228f5f89e5919b448fe0c2166b54"
 reference_size = "1718"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e52d3e9d079fa16ec8c4416973b428be6b1d26f2f439a3dd4b70b7e76d4905d4"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x401650"
 context_hash = ""
 defines = "(none)"
-input_hash = "35b101db8b0ae5a16534209b66db430b8fbb923bb7ac6f506042d9a21a5391b1"
+input_hash = "2cee4d1774ffeaebdf67bcaadb7e2465b9d9e039ef495b8e1fd98e54b7390c1b"
 aligned_pairs = 364
 target_instructions = 644
 candidate_instructions = 598
@@ -674967,7 +674973,7 @@ hunks = 122
 similarity = 58.615136876006446
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-01T12:54:45+00:00"
+measured_at = "2026-12-05T18:31:50+00:00"
 
 [["GOLDTL.0x00401650".status_history]]
 old_status = "STUB"
@@ -840430,18 +840436,18 @@ similarity = 46.79802955665024
 blocker = "Gold REBREW_GOLD branch uses three ordinary C memcpy row swaps and canonical flags; the raw-source inline asm and optimize pragma belong only to inactive TL/DE variants. Gold compiles1661B vs native1718B,285 aligned pairs,62 matched bytes: native row copies401944/40196d/401993 are inline while C uses memcpy, with different stack/register allocation. No original-source assembly provenance is claimed for Gold."
 
 ["GOLD.0x004014d0".verification]
-source_hash = "8aaf4d181411530f729536e0d13ce1f283cf3b814dd2fdf50bffc81c0906de26"
+source_hash = "4bb27d31c3a2a63bb99e8145e6b4798ac53a471908e96f5a9ed685dc4ede5e12"
 reference_hash = "930bccb4e8b2a368cc03f58b0d731570b0ef1c43c599a59aeb01f23bfaf12dda"
 reference_size = "1718"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "945e70f1dc059a380ad91c2f5692e4ca29f810e5bfa659704bb64fe708a811f4"
+compiler_hash = "a5d9972e7c1dc56c7bfac3433ced39c7cbbb5984b9d1206fe734bbd539409a57"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4014d0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "f6f8eb56ac11d6f1505dd26ad2e09fc38902d4217df6c1a9950516c1d532cff8"
+input_hash = "92f9ca5d71b5b496f0dfd9b6463903e2c5e7d01ab329f7e854c1ea393393a482"
 aligned_pairs = 285
 target_instructions = 644
 candidate_instructions = 574
@@ -840449,7 +840455,7 @@ hunks = 157
 similarity = 46.79802955665024
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-01T12:54:48+00:00"
+measured_at = "2026-12-05T18:31:53+00:00"
 
 [["GOLD.0x004014d0".binding_history]]
 action = "retire"
@@ -1058826,18 +1058832,18 @@ updated_by = "rehome"
 updated_at = "2026-12-01T03:55:32+00:00"
 
 ["GOLDDE.0x004014d0".verification]
-source_hash = "8aaf4d181411530f729536e0d13ce1f283cf3b814dd2fdf50bffc81c0906de26"
+source_hash = "4bb27d31c3a2a63bb99e8145e6b4798ac53a471908e96f5a9ed685dc4ede5e12"
 reference_hash = "f1e3e27a3e0427b1e2ef08afce112798c38ea9231756c6e195f235ea1d43dbf1"
 reference_size = "1718"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e52d3e9d079fa16ec8c4416973b428be6b1d26f2f439a3dd4b70b7e76d4905d4"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4014d0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "e9288ead91ccc9cb9bc46701f9847648889479a5aaaeb90a8780b0dbe71de5b6"
+input_hash = "587b5dc8035205f39552be8ce4e42de1e5e8d39673b7b07287f5ed4a4221c00e"
 aligned_pairs = 364
 target_instructions = 644
 candidate_instructions = 598
@@ -1058845,7 +1058851,7 @@ hunks = 122
 similarity = 58.615136876006446
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-01T12:54:50+00:00"
+measured_at = "2026-12-05T18:31:51+00:00"
 ["GOLDDE.0x00459890"]
 file = "src/Develop/Units/m_alloc/vfs_ShutdownResources.c"
 name = "vfs_ShutdownResources"
@@ -1062348,26 +1062354,26 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:53+00:00"
 
 ["GOLDDE.0x00401410".verification]
-source_hash = "cdf080ce39abef7b319d3e2c705f140cb5cee02675d16dd150f4515bd0b23907"
+source_hash = "1eca0f820ac1f34155f40de14df825facf5a1c8e701454836aa9a002b71e58c0"
 reference_hash = "83a0eaecbdd22a31b8f1fa087acc344a4ca60bb00230886a16b493b946177a7d"
 reference_size = "177"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x401410"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "22b3ea388b463a788b889a9e95a91fc2185365461b4aeff89d95237d254aca66"
+input_hash = "65027421f9d296b382c0cf1d3f1d1ac97636dd6dfe7900c656205ab4d1abd717"
 aligned_pairs = 66
 target_instructions = 67
 candidate_instructions = 67
 hunks = 1
 similarity = 98.50746268656717
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T15:52:53+00:00"
+writer = "test"
+measured_at = "2026-12-05T18:29:19+00:00"
 ["GOLDDE.0x00401180"]
 file = "src/Develop/Units/vfs/vfs_ReadByte.c"
 name = "vfs_ReadByte"

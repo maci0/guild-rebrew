@@ -2,21 +2,7 @@
 
 
 #include <stdlib.h>
-
-// SIZE 0x28
-typedef struct {
-	unsigned int biSize;
-	int biWidth;
-	int biHeight;
-	unsigned short biPlanes;
-	unsigned short biBitCount;
-	unsigned int biCompression;
-	unsigned int biSizeImage;
-	int biXPelsPerMeter;
-	int biYPelsPerMeter;
-	unsigned int biClrUsed;
-	unsigned int biClrImportant;
-} BmpInfoHeader;
+#include <windows.h>
 
 typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
@@ -28,7 +14,7 @@ void CloseVfsStream(void* f);
 /* ADDRESS: GOLDDE 0x00401410 */
 char vfs_ReadBmpInfo(const char* name, int* width, int* height, int* bpp)
 {
-	BmpInfoHeader bih;
+	BITMAPINFOHEADER bih;
 	char result;
 	void* f;
 
