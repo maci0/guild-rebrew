@@ -1,4 +1,4 @@
-extern char txt_LabelNames[0x47ff][0x50];
+#include "Develop/Units/vfs/txt_text_entries.h"
 extern int txt_LabelEntryIndices[];
 #include <stdio.h>
 #include <string.h>

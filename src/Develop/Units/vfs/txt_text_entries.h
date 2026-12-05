@@ -4,5 +4,6 @@
 /* Native loaders clear 0x4800 four-byte pointers in each client. */
 #define txt_TEXT_ENTRY_COUNT 18432
 extern char* txt_TextEntries[txt_TEXT_ENTRY_COUNT];
+extern char txt_LabelNames[txt_TEXT_ENTRY_COUNT][0x50];
 
 #endif

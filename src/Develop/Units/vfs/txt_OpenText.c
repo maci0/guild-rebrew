@@ -15,7 +15,6 @@ extern char txt_TextSourceDir[];
 extern char txt_HeaderFileName[];
 extern char g_13350d0[];
 extern char txt_TextRecords[][0x50];
-extern char txt_LabelNames[][0x50];
 extern char txt_FullLabelNames[][0x50];
 #include "Develop/Units/vfs/txt_text_entries.h"
 extern int txt_LabelEntryIndices[];
