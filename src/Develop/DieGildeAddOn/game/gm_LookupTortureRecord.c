@@ -1,11 +1,11 @@
-#include "g_664260.h"
+#include "gm_torture_multiplier.h"
 
-extern Mult664260 gm_TortureMultipliers[7];
+extern GM_TORTURE_MULTIPLIER gm_TortureMultipliers[7];
 
 
 /* ADDRESS: GOLDTL 0x00493f50 */
 /* ADDRESS: GOLDDE 0x00482d30 */
-Mult664260* gm_LookupTortureRecord(int key)
+GM_TORTURE_MULTIPLIER* gm_LookupTortureRecord(int key)
 {
 	int i;
 

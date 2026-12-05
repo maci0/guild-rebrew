@@ -1,6 +1,6 @@
-#include "g_664260.h"
+#include "gm_torture_multiplier.h"
 
-extern Mult664260 gm_TortureMultipliers[7];
+extern GM_TORTURE_MULTIPLIER gm_TortureMultipliers[7];
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
 

@@ -26931,7 +26931,7 @@ updated_by = "data"
 updated_at = "2026-11-25T23:46:18+00:00"
 
 ["GOLDTL.0x00664260"]
-type = "Mult664260[7]"
+type = "GM_TORTURE_MULTIPLIER[7]"
 name = "gm_TortureMultipliers"
 size = 112
 section = ".rdata"
@@ -26940,7 +26940,7 @@ updated_by = "rename"
 updated_at = "2026-11-28T12:13:52+00:00"
 
 ["GOLD.0x005ecfd8"]
-type = "Mult664260[7]"
+type = "GM_TORTURE_MULTIPLIER[7]"
 name = "gm_TortureMultipliers"
 size = 112
 section = ".rdata"
@@ -30527,7 +30527,7 @@ section = ".rdata"
 kind = "GLOBAL"
 name = "gm_TortureMultipliers"
 size = 112
-type = "Mult664260[7]"
+type = "GM_TORTURE_MULTIPLIER[7]"
 section = ".rdata"
 
 ["GOLDDE.0x00fb0064"]
