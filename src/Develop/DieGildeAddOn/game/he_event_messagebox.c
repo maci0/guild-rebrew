@@ -1,7 +1,7 @@
 #include <string.h>
 
 #include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/g_7f4ca2.h"
+#include "Develop/DieGildeAddOn/game/gm_slot_table_kind.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
@@ -20,7 +20,7 @@ extern int he_ActivePromptActorId;
 extern int io_LeftButtonPressed;
 extern int io_MessageBoxClickPending;
 extern pos14_7f4c00 gm_GameTime;
-extern Slot7f4ca2 gm_SlotTableKindView[768];
+extern GM_SLOT_TABLE_KIND gm_SlotTableKindView[768];
 extern int gm_EntityIdField;
 
 int gm_CompareGameTime(void*, void*);

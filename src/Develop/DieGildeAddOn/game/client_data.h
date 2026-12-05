@@ -2,7 +2,7 @@
 #define CLIENT_DATA_H
 
 #include "Develop/client_types.h"
-#include "Develop/DieGildeAddOn/game/g_7f4ca2.h"
+#include "Develop/DieGildeAddOn/game/gm_slot_table_kind.h"
 
 /* Client data views; declarations allocate no storage. */
 #ifdef REBREW_GOLD
@@ -18,7 +18,7 @@ extern D2_FORM_RECORD d2_Forms[];
 extern Page_1038144 d2_FormPageWindows[];
 extern Slot_779d00 main_CameraBookmarks[];
 extern pos14_7f4c00 gm_GameTime;
-extern Slot7f4ca2 gm_SlotTableKindView[768];
+extern GM_SLOT_TABLE_KIND gm_SlotTableKindView[768];
 extern Rec18_68da68 amt_OfficeSlots[42];
 
 #endif

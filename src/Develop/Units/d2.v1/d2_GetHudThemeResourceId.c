@@ -1,8 +1,8 @@
-#include "Develop/DieGildeAddOn/game/g_7f4ca2.h"
+#include "Develop/DieGildeAddOn/game/gm_slot_table_kind.h"
 
 extern char io_OptPanelMode;
 
-extern Slot7f4ca2 gm_SlotTableKindView[768];
+extern GM_SLOT_TABLE_KIND gm_SlotTableKindView[768];
 
 
 

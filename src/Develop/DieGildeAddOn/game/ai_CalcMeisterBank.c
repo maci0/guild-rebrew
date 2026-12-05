@@ -1,6 +1,6 @@
 #include <stdlib.h>
 
-#include "Develop/DieGildeAddOn/game/g_7f4ca2.h"
+#include "Develop/DieGildeAddOn/game/gm_slot_table_kind.h"
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
@@ -22,7 +22,7 @@ void cm_RequestMoveCredits(int, int, char, int);
 void cm_SendTraceEnd(char*);
 void cm_RequestChangeAttribute(void);
 
-extern Slot7f4ca2 gm_SlotTableKindView[768];
+extern GM_SLOT_TABLE_KIND gm_SlotTableKindView[768];
 extern int cm_PacketDeltaBase;
 
 typedef struct Master47de Master47de;
