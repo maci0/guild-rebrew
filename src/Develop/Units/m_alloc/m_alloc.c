@@ -12,7 +12,7 @@ extern int m_AllocationBalance;
 extern int m_TrackedSlotCapacity;
 extern TRACKED_MEMORY_BLOCK* m_TrackedSlotArray;
 extern int m_AllocatedBlockCount;
-extern int g_6b6f68;
+extern int m_AllocatedBytes;
 #endif
 
 #pragma intrinsic(memset, strcmp, strcpy)
@@ -59,24 +59,24 @@ extern void LogMessageInternal(const char*, int, const char*, int);
 
 extern int m_AllocationBalance;          /* 0x10034638 */
 
-/* m_init — allocates and zeroes the packet pool (0x100068E0).
+/* m_init â allocates and zeroes the packet pool (0x100068E0).
  * Target 162 bytes; compiled 146. Of the 16-byte size delta, 12 bytes are the
  * target's dest-alignment memset prelude and 4 are the length's register
  * assignment around it (measured per region by .scratch/ipp-l3/accounting.py).
  * The prelude is (lea ecx,[edi+edi*2]; and ecx,3; sub
- * ebx,ecx; jle; rep stosb; ...; rep stosd; ...; rep stosb) — an
+ * ebx,ecx; jle; rep stosb; ...; rep stosd; ...; rep stosb) â an
  * unreproducible msvc6 expansion on this toolchain: msvc6 SP6 always
  * materializes runtime counts fresh into ecx and emits the plain
  * dword+tail form (docs/msvc6-allocator.md, "m_PoolAlloc /
  * srv_InitBuildingTypeTable" section). Probed 2026-08-27 for this exact
  * body: 15 C formulations (locals, unsigned/volatile/memory-resident
  * counts, dest-copy, reordered statements) x /O2 /Gd /Oy- plus an
- * /O1 /Ox /O2 /G5 /G6 /GB /Oi /Og- flag sweep — zero prelude hits.
+ * /O1 /Ox /O2 /G5 /G6 /GB /Oi /Og- flag sweep â zero prelude hits.
  * Re-tested 2026-09-04, and the "unknown dest alignment" theory is
  * disproved: srv_InitBuildingTypeTable 0x1000b046 emits the prelude for a
  * link-time-constant dest (0x101de5a0, dword-aligned) with a constant
  * 0x3f0 length, where alignment is fully known. The prelude is also
- * not a whole-TU property — m_AllocTracked contains both forms, and
+ * not a whole-TU property â m_AllocTracked contains both forms, and
  * gv_AllocGraveyardField 0x10010a94 (same m_AllocTracked dest, runtime
  * count) emits the plain form. What every one of the 6 prelude sites
  * shares is that both memset operands are reloaded from stack slots
@@ -96,7 +96,7 @@ extern int m_AllocationBalance;          /* 0x10034638 */
  * constant lengths up to 0x7ffffff0, non-zero fill, both operands homed
  * via volatile or address-taken locals, operands round-tripped through
  * globals, __inline and static wrappers, hand-written align-up splits)
- * — zero prelude hits. The template is also absent from LIBC.LIB, so it
+ * â zero prelude hits. The template is also absent from LIBC.LIB, so it
  * is not an out-of-line CRT memset the linker inlined.
  * What DOES reproduce it byte-for-byte is an __asm block naming the two
  * operands as C variables (.scratch/memset_probe/a3.c): that alone
@@ -123,22 +123,22 @@ extern int m_AllocationBalance;          /* 0x10034638 */
  * The /Oy- conflict is resolved: `#pragma optimize("y", off)` around this
  * one function emits `push ebp; mov ebp,esp` with no CFLAGS header and no
  * effect on the file-mate m_FreeTracked (0x10006820, still RELOC 188/188).
- * That fixed instructions 0-2 and the epilogue; see msvc6-c-shapes.md §13.
+ * That fixed instructions 0-2 and the epilogue; see msvc6-c-shapes.md Â§13.
  * Note this entry's toml also carries cflags "/O2 /Gd /Oy-" from an earlier
  * attempt, so removing the pragma today scores the same 105; the pragma is
  * kept because it is the mechanism that does not depend on that flag.
  * The residual delta is the prelude itself, and it is not a scheduling or
- * residency problem — it is a different template. Two independent proofs:
+ * residency problem â it is a different template. Two independent proofs:
  *   (a) `sub r,r` + `jle` with no intervening `test` does not exist in
  *       msvc6 output. Every C spelling of "difference <= 0" emits
  *       `sub; test; jle` (.scratch/ipp/p29.c, p30.c: 13 spellings), and
- *       `sub`+`jle` occurs at exactly 6 addresses in the whole binary —
+ *       `sub`+`jle` occurs at exactly 6 addresses in the whole binary â
  *       the 6 prelude sites, nowhere else (.scratch/ipp/subjle_scan.txt,
  *       576 catalog functions disassembled).
  *   (b) the inlined memset always orders its two reps
  *       `shr ecx,2; rep stosd; and ecx,3; rep stosb`. The prelude runs
  *       `rep stosb` FIRST, then `shr; rep stosd`, then a third `rep stosb`
- *       — three reps against the template's two, in a different order.
+ *       â three reps against the template's two, in a different order.
  * So the asm conclusion stands for a byte match.
  * Everything else matches: prologue, malloc call, the six zero stores,
  * and the tail (g_alloc_root_name/_4 assignments hoisted above the
@@ -215,11 +215,11 @@ void* m_alloc(unsigned int size, const char* file_and_line);
 //   whole-.text masked        53.37% -> 63.66%   game 92.08% -> 92.16%
 //
 // 2026-09-13 (round 118): node zero-stores in REVERSE order (next/count/
-// size_max/count_max/size_total/count_total) — object +1/+1 both rulers,
+// size_max/count_max/size_total/count_total) â object +1/+1 both rulers,
 // linked 93 -> 92 (-1, confirmed after full rebuild).  The reversed order
 // contradicts the target's 0x14-first emission, so the gain is a downstream
 // scheduling accident, not a region fix; kept for the byte.  Aligned 230
-// -> 225 falls — position beat alignment again.
+// -> 225 falls â position beat alignment again.
 //
 // The span fix is the point: 656 vs 672 broke position alignment for every
 // symbol after this object (docs/TODO.md round 104).  The file was never
@@ -500,13 +500,13 @@ void* m_alloc(unsigned int size, const char* file_and_line);
 /* Client bindings refer to existing tracker storage. */
 #ifndef REBREW_SERVER
 extern int m_PeakBytes;
-extern int g_6b6f74;
+extern int m_PeakBlockCount;
 extern struct ALLOC_GROUP_NODE m_AllocRoot;
 #define g_array_ptr m_TrackedSlotArray
 #define m_TrackedCapacity m_TrackedSlotCapacity
 #define g_alloc_root_name m_AllocRoot
-#define g_stat1 g_6b6f68
-#define g_stat4 g_6b6f74
+#define g_stat1 m_AllocatedBytes
+#define g_stat4 m_PeakBlockCount
 #endif
 
 /* ADDRESS: GOLDDE 0x0041b660 */
@@ -812,7 +812,7 @@ void m_FreeTracked(void* ptr)
 	free(ptr);
 	m_AllocatedBlockCount--;
 	s->pool->count_total--;
-	g_6b6f68 -= size;
+	m_AllocatedBytes -= size;
 	s->pool->size_total -= size;
 #endif
 }
@@ -911,10 +911,10 @@ extern void LogMessageInternal(const char*, int, const char*, int);
 /* Client spellings name the same tracker state; these aliases allocate no storage. */
 #ifndef REBREW_SERVER
 extern int m_PeakBytes;
-extern int g_6b6f74;
+extern int m_PeakBlockCount;
 extern struct ALLOC_GROUP_NODE m_AllocRoot;
-#define g_stat1 g_6b6f68
-#define g_stat4 g_6b6f74
+#define g_stat1 m_AllocatedBytes
+#define g_stat4 m_PeakBlockCount
 #define g_alloc_root_name m_AllocRoot
 #define g_array_ptr m_TRACKED_SLOTS
 #define m_TrackedCapacity m_TRACKED_SLOT_COUNT
@@ -1002,15 +1002,15 @@ void m_ReportGroupInfo(const char* toggle)
 
 
 #ifndef REBREW_SERVER
-extern int g_6b6f7c;
+extern int m_ReportGroupsOnShutdown;
 extern char* g_14cc5e4;
 #include "Develop/Units/Error/error_message.h"
-#define g_stat1 g_6b6f68
-#define g_stat4 g_6b6f74
+#define g_stat1 m_AllocatedBytes
+#define g_stat4 m_PeakBlockCount
 #define g_array_ptr m_TRACKED_SLOTS
 #define m_TrackedCapacity m_TRACKED_SLOT_COUNT
 #define g_list_head g_14cc5e4
-#define g_alloc_report_groups g_6b6f7c
+#define g_alloc_report_groups m_ReportGroupsOnShutdown
 #define ReportMessage ReportClientMessage
 #endif
 /* ADDRESS: GOLDDE 0x0041bbb0 */
