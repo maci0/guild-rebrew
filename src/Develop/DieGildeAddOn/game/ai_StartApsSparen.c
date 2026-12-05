@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 
 extern AM_METHOD am_Methods[];
-extern char flt_0_0[];
+extern float flt_0_0;
 typedef struct B18_499cc0 {
 	char c0;
 	char pad1[3];
@@ -37,12 +37,12 @@ int ai_StartApsSparen(int a1, unsigned short* a2, int a3, B18_499cc0* out1, B18_
 	if (id != 0) {
 		method = &am_Methods[id];
 		for (i = 0; i < 4; i++) {
-			if (method->effects[i].type == 0 && method->effects[i].value < *(float*) &flt_0_0) {
+			if (method->effects[i].type == 0 && method->effects[i].value < flt_0_0) {
 				return 0x1a;
 			}
 		}
 		for (i = 0; i < 4; i++) {
-			if (method->other_effects[i].type == 0 && method->other_effects[i].value < *(float*) &flt_0_0) {
+			if (method->other_effects[i].type == 0 && method->other_effects[i].value < flt_0_0) {
 				return 0x1a;
 			}
 		}
