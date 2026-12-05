@@ -17,7 +17,7 @@ typedef struct
 	unsigned short pad6;
 } fcn_00466550_Glyph;
 
-extern UI_FIELD g_102d140[];
+extern UI_FIELD d2_UiFields[];
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
@@ -240,7 +240,7 @@ void d2_DrawField(int idx, int surf)
 	char buf2[32];
 	char buf3[40];
 
-	f = &g_102d140[idx];
+	f = &d2_UiFields[idx];
 	d2_SelectFont(f->font);
 	flags = f->flags;
 	if (flags & 1) {

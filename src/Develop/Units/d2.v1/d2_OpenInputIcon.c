@@ -38,7 +38,7 @@ typedef struct
 // SIZE 0x2f4
 
 #include "Develop/client_types.h"
-extern UI_FIELD g_102d140[];
+extern UI_FIELD d2_UiFields[];
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char s_67d47c[];
 extern char s_67d474[];
@@ -136,8 +136,8 @@ int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 	char buf[24];
 
 	i = 1;
-	if (((fcn_00467240_Fld*)g_102d140)[1].used != 0) {
-		while (((fcn_00467240_Fld*)g_102d140)[i].used != 0) {
+	if (((fcn_00467240_Fld*)d2_UiFields)[1].used != 0) {
+		while (((fcn_00467240_Fld*)d2_UiFields)[i].used != 0) {
 			i++;
 		}
 		if (i > 0x7f) {
@@ -145,7 +145,7 @@ int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 			return -1;
 		}
 	}
-	f = &((fcn_00467240_Fld*)g_102d140)[i];
+	f = &((fcn_00467240_Fld*)d2_UiFields)[i];
 	f->idx = i;
 	f->x = x;
 	f->y = y;

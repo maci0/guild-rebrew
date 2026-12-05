@@ -46,7 +46,7 @@ typedef struct {
 
 
 extern Win2_469 d2_Windows[0x60];
-extern UI_FIELD g_102d140[0x10];
+extern UI_FIELD d2_UiFields[0x10];
 
 /* ADDRESS: GOLDTL 0x00469c40 */
 /* ADDRESS: GOLDDE 0x0045d560 */
@@ -131,8 +131,8 @@ void d2_PositionControl(int a1, int a2, int index)
 		}
 		break;
 	case 0x41:
-		g_102d140[e->value_088].x = a1;
-		g_102d140[e->value_088].y = e->y;
+		d2_UiFields[e->value_088].x = a1;
+		d2_UiFields[e->value_088].y = e->y;
 		break;
 	}
 }

@@ -10,7 +10,7 @@ extern char* d2_Controls;
 extern void** d2_ZOrderStack;
 extern int d2_MaxAllocatedElementId;
 extern UI_FIELD* tp_d2_SelectedControl;
-extern UI_FIELD g_102d140[];
+extern UI_FIELD d2_UiFields[];
 
 void d2_ReleaseSurface(void* surf);
 void d2_ClearAnimationSlot(int h);
@@ -51,10 +51,10 @@ void d2_DestroyElement(int id)
 		break;
 	case 0x41:
 		n = (*(D2_CONTROL_TL*) e).value_088;
-		if (tp_d2_SelectedControl == &g_102d140[n]) {
+		if (tp_d2_SelectedControl == &d2_UiFields[n]) {
 			tp_d2_SelectedControl = 0;
 		}
-		f = &g_102d140[n];
+		f = &d2_UiFields[n];
 		if (f->def != -1) {
 			d2_SubRefcount(f->def);
 		}

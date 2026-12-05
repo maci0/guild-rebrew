@@ -93,7 +93,7 @@ typedef struct {
 	char pad4[0x88];
 } List8c_102cbc8;
 
-/* g_102d140 */
+/* d2_UiFields */
 typedef struct {
 	int idx;
 	int x;

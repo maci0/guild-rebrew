@@ -21,7 +21,7 @@ typedef struct
 } D2_FIELD_ELEMENT_WORDS;
 // SIZE 0x2f4
 
-extern UI_FIELD g_102d140[];
+extern UI_FIELD d2_UiFields[];
 #ifndef REBREW_GOLD
 extern char* d2_FileObjTable;
 #endif
@@ -120,8 +120,8 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 	D2_CREATED_FIELD* f;
 
 	i = 1;
-	if (g_102d140[1].used != 0) {
-		while (g_102d140[i].used != 0) {
+	if (d2_UiFields[1].used != 0) {
+		while (d2_UiFields[i].used != 0) {
 			i++;
 		}
 		if (i > 0x7f) {
@@ -129,7 +129,7 @@ int d2_CreateField(int x, int y, int def, unsigned char flags)
 			return -1;
 		}
 	}
-	f = &g_102d140[i];
+	f = &d2_UiFields[i];
 	f->x = x;
 	f->y = y;
 	f->def = def;

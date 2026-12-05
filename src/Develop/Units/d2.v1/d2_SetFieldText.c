@@ -22,7 +22,7 @@ typedef struct
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern UI_FIELD g_102d140[];
+extern UI_FIELD d2_UiFields[];
 
 int d2_MeasureTextWidth(char* s, int font);
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -34,7 +34,7 @@ void d2_SetFieldText(int fld, char* text)
 	char* cur;
 	int len;
 
-	f = &((D2_TEXT_FIELD*)g_102d140)[fld];
+	f = &((D2_TEXT_FIELD*)d2_UiFields)[fld];
 	e = (char*) *(int*) (&((D2_CONTROL_TL*) d2_Controls)[f->ent].parent);
 	if (e == 0) {
 		return;
