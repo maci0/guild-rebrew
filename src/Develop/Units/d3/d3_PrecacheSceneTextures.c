@@ -1,6 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
-extern unsigned char* d3_TextureBank;
-extern unsigned int d3_TextureBankCount;
+#include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 int d3_VisitSceneNodes(int, int, int, void*);
 int d3_BuildFloorTileTextures(int);
@@ -14,7 +13,7 @@ void d3_PrecacheSceneTextures(char buildFloor)
 	typedef void (__stdcall* method_t)(void*);
 
 	for (i = 0; i < d3_TextureBankCount; i++)
-		d3_TextureBank[i * 0x80 + 0x68] &= 0x7f;
+		d3_TextureBank[i].flags &= 0x7f;
 	obj = d3d_Device;
 	((method_t) (*(void**) (*(char**) obj + 0x24)))(obj);
 	d3_VisitSceneNodes((int) d3_ActiveScene, 0, 0x40, (void*) d3_PrecacheObjectTextures);
