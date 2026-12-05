@@ -47,7 +47,7 @@ extern int g_14ac5e8;            /* 0x014ac5e8 */
 extern int g_14ac5ec;            /* 0x014ac5ec */
 
 extern char cut_ParticipantSlots[];          /* 0x009b0e20 */
-extern cmd_entry g_9b0844[];     /* 0x009b0844 */
+extern cmd_entry cut_CmdEntryTable[];     /* 0x009b0844 */
 
 extern char s_68d580[]; /* "cut_type:%i" */
 extern char s_68b300[]; /* 0x0068b300 */
@@ -128,9 +128,9 @@ label_4e526f:
 			if (*(unsigned char*) (cut_ActivePlayerEntity + 2) == 6) {
 				cut_ClockDeadline = cut_TurnDurationTicks + cut_CurrentTick;
 				cut_ClockExpired = 0;
-				(g_9b0844)[cutscene[8]].f0(rec, id);
-			} else if ((g_9b0844)[cutscene[8]].f4 != 0) {
-				(g_9b0844)[cutscene[8]].f4(rec, id);
+				(cut_CmdEntryTable)[cutscene[8]].f0(rec, id);
+			} else if ((cut_CmdEntryTable)[cutscene[8]].f4 != 0) {
+				(cut_CmdEntryTable)[cutscene[8]].f4(rec, id);
 			}
 			d2_SetForm(*(int*) (cutscene + 0x2c), 0);
 			io_AppendText((char*) ((int) ((char*) rec + 0x14)));
@@ -151,8 +151,8 @@ label_4e526f:
 							&& rec->f8 == 0) {
 						c1 = *rec;
 						cut_ActivePlayerEntity = ent;
-						if ((g_9b0844)[cutscene[8]].f4 != 0) {
-							(g_9b0844)[cutscene[8]].f4(&c1, id);
+						if ((cut_CmdEntryTable)[cutscene[8]].f4 != 0) {
+							(cut_CmdEntryTable)[cutscene[8]].f4(&c1, id);
 						}
 						c1.f8 = 1;
 						c1.fc = 0;
@@ -174,7 +174,7 @@ label_4e526f:
 					c1 = ((rec35c*) cut_ParticipantSlots)[i];
 					cut_ClockDeadline = cut_TurnDurationTicks + cut_CurrentTick;
 					cut_ClockExpired = 0;
-					(g_9b0844)[cutscene[8]].f0(&c1, id);
+					(cut_CmdEntryTable)[cutscene[8]].f0(&c1, id);
 					c1.f8 = 1;
 					c1.fc = 0;
 					cm_StageRawPacketPayload(0x35c, &c1);
@@ -214,7 +214,7 @@ label_4e526f:
 					d2_AppendPendingPlayerNames(cutscene);
 					cut_ClockDeadline = cut_TurnDurationTicks + cut_CurrentTick;
 					cut_ClockExpired = 0;
-					(g_9b0844)[cutscene[8]].f0(&c1, id);
+					(cut_CmdEntryTable)[cutscene[8]].f0(&c1, id);
 					c1.f8 = 1;
 					c1.fc = 0;
 					cm_StageRawPacketPayload(0x35c, &c1);
@@ -236,8 +236,8 @@ label_4e526f:
 							cut_DuelTurnPhase = i;
 							c2 = ((rec35c*) cut_ParticipantSlots)[i];
 							cut_ActivePlayerEntity = ent;
-							if ((g_9b0844)[cutscene[8]].f4 != 0) {
-								(g_9b0844)[cutscene[8]].f4(&c2, id);
+							if ((cut_CmdEntryTable)[cutscene[8]].f4 != 0) {
+								(cut_CmdEntryTable)[cutscene[8]].f4(&c2, id);
 							}
 							c2.f8 = 1;
 							c2.fc = 0;
