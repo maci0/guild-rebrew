@@ -3899,7 +3899,7 @@
   },
   {
     "va": 268539392,
-    "size": 24,
+    "size": 23,
     "name": "fcn.10019600",
     "extent_history": [
       {
@@ -3908,6 +3908,13 @@
         "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      },
+      {
+        "old_size": 24,
+        "new_size": 23,
+        "reason": "Trim trailing __fpclear (1B) from __fpmath and int3/_NLG_Destination data from __NLG_Dispatch (5B)",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T04:07:29.366810+00:00"
       }
     ]
   },
@@ -3952,7 +3959,7 @@
   },
   {
     "va": 268540661,
-    "size": 329,
+    "size": 119,
     "name": "fcn.10019af5",
     "extent_history": [
       {
@@ -3961,6 +3968,41 @@
         "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      },
+      {
+        "old_size": 329,
+        "new_size": 119,
+        "reason": "Split merged LIBCMT thread.obj functions (_beginthread, _threadstart@4, _endthread)",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T04:05:18.864981+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268540780,
+    "size": 147,
+    "name": "fcn.10019b6c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 147,
+        "reason": "Split merged LIBCMT thread.obj functions (_beginthread, _threadstart@4, _endthread)",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T04:05:18.864981+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268540927,
+    "size": 63,
+    "name": "fcn.10019bff",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 63,
+        "reason": "Split merged LIBCMT thread.obj functions (_beginthread, _threadstart@4, _endthread)",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T04:05:18.864981+00:00"
       }
     ]
   },
@@ -4422,7 +4464,7 @@
   },
   {
     "va": 268553901,
-    "size": 15,
+    "size": 5,
     "name": "fcn.1001cead",
     "extent_history": [
       {
@@ -4431,6 +4473,13 @@
         "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      },
+      {
+        "old_size": 15,
+        "new_size": 5,
+        "reason": "Trim trailing __fpclear (1B) from __fpmath and int3/_NLG_Destination data from __NLG_Dispatch (5B)",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T04:07:29.366810+00:00"
       }
     ]
   },
@@ -4450,7 +4499,7 @@
   },
   {
     "va": 268554105,
-    "size": 26,
+    "size": 27,
     "name": "fcn.1001cf79",
     "extent_history": [
       {
@@ -4459,6 +4508,13 @@
         "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      },
+      {
+        "old_size": 26,
+        "new_size": 27,
+        "reason": "Include 3-byte ret imm16 omitted from inventory",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T04:03:41.858226+00:00"
       }
     ]
   },
@@ -5151,7 +5207,7 @@
   },
   {
     "va": 268572560,
-    "size": 51,
+    "size": 52,
     "name": "fcn.10021790",
     "extent_history": [
       {
@@ -5160,6 +5216,13 @@
         "reason": "Admit 31 LIBCMT and IAT thunk VAs verified in build-serverde/server.map",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-12-05T02:07:08.292442+00:00"
+      },
+      {
+        "old_size": 51,
+        "new_size": 52,
+        "reason": "Include 3-byte ret imm16 omitted from inventory",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T04:03:41.858226+00:00"
       }
     ]
   },

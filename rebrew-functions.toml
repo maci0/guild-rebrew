@@ -1086558,3 +1086558,114 @@ name = "strcat"
 kind = "LIBRARY"
 updated_by = "match"
 updated_at = "2026-12-05T04:00:24+00:00"
+
+["SERVERDE.0x1001cf79"]
+size = 27
+file = "src/library_libcmt.h"
+symbol = "__seh_longjmp_unwind@4"
+name = "_seh_longjmp_unwind"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T04:04:01+00:00"
+
+["SERVERDE.0x10019af5"]
+size = 119
+file = "src/library_libcmt.h"
+symbol = "__beginthread"
+name = "_beginthread"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T04:05:23+00:00"
+
+["SERVERDE.0x10019b6c"]
+size = 147
+file = "src/library_libcmt.h"
+symbol = "__threadstart@4"
+name = "_threadstart"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T04:05:29+00:00"
+
+["SERVERDE.0x10019bff"]
+size = 63
+file = "src/library_libcmt.h"
+symbol = "__endthread"
+name = "_endthread"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T04:05:35+00:00"
+
+["KERNEL32.0x100220a0"]
+file = "src/library_kernel32.h"
+kind = "LIBRARY"
+name = "RtlUnwind"
+symbol = "RtlUnwind"
+
+["WS2_32.0x10018700"]
+file = "src/library_ws2_32.h"
+kind = "LIBRARY"
+name = "closesocket"
+symbol = "_closesocket@4"
+
+["WS2_32.0x10018706"]
+file = "src/library_ws2_32.h"
+kind = "LIBRARY"
+name = "sendto"
+symbol = "_sendto@24"
+
+["WS2_32.0x1001870c"]
+file = "src/library_ws2_32.h"
+kind = "LIBRARY"
+name = "bind"
+symbol = "_bind@12"
+
+["WS2_32.0x10018712"]
+file = "src/library_ws2_32.h"
+kind = "LIBRARY"
+name = "htons"
+symbol = "_htons@4"
+
+["WS2_32.0x10018718"]
+file = "src/library_ws2_32.h"
+kind = "LIBRARY"
+name = "htonl"
+symbol = "_htonl@4"
+
+["WS2_32.0x1001871e"]
+file = "src/library_ws2_32.h"
+kind = "LIBRARY"
+name = "setsockopt"
+symbol = "_setsockopt@20"
+
+["WS2_32.0x10018724"]
+file = "src/library_ws2_32.h"
+kind = "LIBRARY"
+name = "socket"
+symbol = "_socket@12"
+
+["SERVERDE.0x10019600"]
+size = 23
+file = "src/library_libcmt.h"
+symbol = "__fpmath"
+name = "_fpmath"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T04:07:34+00:00"
+
+["SERVERDE.0x1001a228"]
+size = 20
+file = "src/library_libcmt.h"
+symbol = "___endstdio"
+name = "__endstdio"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T04:07:39+00:00"
+
+["SERVERDE.0x1001cead"]
+size = 5
+file = "src/library_libcmt.h"
+symbol = "__NLG_Dispatch"
+name = "_NLG_Dispatch"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T04:07:45+00:00"
