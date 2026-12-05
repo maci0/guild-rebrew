@@ -37,7 +37,7 @@ int gm_RandomMod(int n);
 void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
 int ai_SelectRankedCandidates(char* e, int a, unsigned int* colors, int c, float r, unsigned short* ids);
 int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
-int ai_SelectBestMethod(int kind, int id, int a3, Msg* b, Msg* a);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 
 /* ADDRESS: GOLDTL 0x0049b1f0 */
 /* ADDRESS: GOLDDE 0x00489c30 */

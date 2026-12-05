@@ -23,7 +23,7 @@ extern int ai_FindEntityInFavorRange(unsigned short *a0, int a1, int a2, int a3,
 extern int gm_ResolveEntityById(void **a0, void **a1, void **a2, int a3);
 extern int gm_SumQueryEntryValues(int a0, unsigned char a1);
 extern unsigned short gm_RandomMod(int a0);
-extern int ai_SelectBestMethod(int a0, int a1, int a2, void *a3, void *a4);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 extern int ai_FindMissingBuildingUpgrade(void *a0, void *a1, char *a2, int a3);
 extern float gm_GetCityStatsSummary(float *a0);
 

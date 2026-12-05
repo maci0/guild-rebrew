@@ -13,7 +13,7 @@ typedef struct Msg {
 
 extern int amt_SelectOfficeCandidates(void* p, int n, void* out);
 extern int ai_SelectPrivilegeAction(int a1, char* e, int a3, Msg* in, Msg* out);
-extern int ai_SelectBestMethod(int kind, int id, int a3, Msg* b, Msg* a);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 extern unsigned short gm_RandomMod(unsigned short n);
 
 

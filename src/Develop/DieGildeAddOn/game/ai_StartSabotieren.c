@@ -27,7 +27,7 @@ typedef struct F8 {
 extern char* ai_FeudTargetEntity;
 
 int gm_GetSeasonTreasury(char* e, unsigned char flag);
-int ai_SelectBestMethod(int kind, int id, int n, Msg* b1, Msg* b2);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 int gm_QueryEntities(int a, int b, int c, int d, int e);
 void gm_GetLawEntry(int size, Stat* st);
 unsigned short gm_RandomMod(int a);

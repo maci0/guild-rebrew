@@ -30,7 +30,7 @@ typedef struct Msg {
 } Msg;
 
 void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
-int ai_SelectBestMethod(int kind, int id, int a3, Msg* a, Msg* b);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 int gm_RandomMod(int n);
 
 typedef struct UseObjectQuery {

@@ -21,7 +21,7 @@ typedef struct Msg {
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int, int, int);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
-int ai_SelectBestMethod(int, int, int, void*, void*);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 void cm_RequestChangeBits(int, int, int, int, int);
 void cm_SendSlotAddNCta(void*);
 int gm_RandomMod(int);

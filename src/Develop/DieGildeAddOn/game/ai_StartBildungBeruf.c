@@ -13,7 +13,7 @@ typedef struct {
 	int f5;
 } AI_METHOD_OUT;
 
-int ai_SelectBestMethod(int a, int b, int c, AI_METHOD_OUT* a4, AI_METHOD_OUT* a5);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 int* gm_GetStatRecord(AI_STAT_RECORD* out, int id);
 int he_StartHandlungSearch(int a, ...);
 int gm_RandomMod(unsigned short a);

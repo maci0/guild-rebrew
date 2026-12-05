@@ -26,7 +26,7 @@ typedef struct Counts {
 
 unsigned short gm_RandomMod(int n);
 void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
-int ai_SelectBestMethod(int kind, int id, int a3, Msg* b, Msg* a);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 
 /* ADDRESS: GOLDTL 0x0049a590 */
 /* ADDRESS: GOLDDE 0x00488fd0 */

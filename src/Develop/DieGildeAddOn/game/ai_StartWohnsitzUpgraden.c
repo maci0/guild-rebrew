@@ -10,7 +10,7 @@ typedef struct Msg {
 // SIZE 0x18
 
 int ai_FindMissingBuildingUpgrade(int* x, int* y, void* home, int a4);
-int ai_SelectBestMethod(int kind, int id, int a3, Msg* b, Msg* a);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 
 /* ADDRESS: GOLDTL 0x00498570 */
 /* ADDRESS: GOLDDE 0x00486ff0 */

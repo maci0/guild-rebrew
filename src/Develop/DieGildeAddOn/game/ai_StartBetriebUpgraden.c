@@ -17,7 +17,7 @@ typedef struct F8 {
 
 int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
 int ai_FindMissingBuildingUpgrade(int* a, int* b, char* q, int c);
-int ai_SelectBestMethod(int kind, int id, int n, Blk24* b1, Blk24* b2);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 void gm_ResolveEntityById(void** out, int, int, int id);
 
 extern float flt_0_44;

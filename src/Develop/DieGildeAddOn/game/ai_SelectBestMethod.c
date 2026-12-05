@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/method_ids.h"
 #include "Develop/DieGildeAddOn/game/client_method_result.h"
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 

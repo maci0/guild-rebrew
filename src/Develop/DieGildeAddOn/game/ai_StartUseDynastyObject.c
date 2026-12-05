@@ -31,7 +31,7 @@ void* gm_LookupEntityRecordById(int handle);
 void* he_StartHandlungSearch(int a, int b, int c);
 void* he_fn_Handlung(void);
 void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
-int ai_SelectBestMethod(int type, int id, int n, Msg* a, Msg* b);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 
 /* ADDRESS: GOLDTL 0x0049adb0 */
 /* ADDRESS: GOLDDE 0x004897f0 */

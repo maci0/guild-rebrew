@@ -31,7 +31,7 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
 int gm_SumQueryEntryValues(int, unsigned char);
 unsigned short gm_RandomMod(int);
-int ai_SelectBestMethod(int kind, int id, int n, Blk24* b1, Blk24* b2);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 int gm_CalcBuildingRepairCost(char*, int);
 int ai_FindMissingBuildingUpgrade(int* a, int* b, char* q, int c);
 int gm_GetSeasonTreasury(char*, unsigned char);

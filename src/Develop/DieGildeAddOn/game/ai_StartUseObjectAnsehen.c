@@ -44,7 +44,7 @@ typedef struct Rec18 {
 
 int gm_RandomMod(unsigned short n);
 void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
-int ai_SelectBestMethod(int who, int idx, int arg, void* out1, void* out2);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 int amt_GetRoleTemplate(int idx, Rec18* out);
 int ai_SelectRankedCandidates(char* e, int a, int* b, float c, float r, unsigned short* out);
 

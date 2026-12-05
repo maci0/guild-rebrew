@@ -34,7 +34,7 @@ extern int g_7f4e0c[];
 int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
 void gm_ResolveEntityById(char** out, int a2, int a3, int a4);
 void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
-int ai_SelectBestMethod(int kind, int id, int a3, Pos* b, Pos* a);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 int gm_RandomMod(unsigned short n);
 
 

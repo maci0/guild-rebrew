@@ -10,7 +10,7 @@ typedef struct {
 	int f5;
 } Out495a80;
 
-int ai_SelectBestMethod(int, int, int, Out495a80*, Out495a80*);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 int gm_CheckPrivilege(int, char*, int*);
 int gm_GetCitySkillAverage(int); /* 0x4fbd20, metadata name is stale */
 int gm_QueryEntities(int, int, int, int);

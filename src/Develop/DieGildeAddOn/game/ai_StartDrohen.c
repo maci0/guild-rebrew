@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 unsigned short* gm_QueryEntities(int container_id, int arg_count, ...);
-int ai_SelectBestMethod(int who, int idx, int arg, void* out1, void* out2);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 int ai_SelectDrohenTarget(char* e, void* a, void* b);
 float gm_RandomFloat01(void);
 

@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 
 int abs(int);
-int ai_SelectBestMethod(int, int, int, Cmd*, Cmd*);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 int gm_QueryEntities(int, int, int, int, int);
 int gm_RandomMod(unsigned short);
 float gm_RandomFloat01(void);

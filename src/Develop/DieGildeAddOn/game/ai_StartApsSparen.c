@@ -12,7 +12,7 @@ typedef struct B18_499cc0 {
 	int f14;
 } B18_499cc0;
 
-int ai_SelectBestMethod(int kind, int id, int a3, B18_499cc0* b1, B18_499cc0* b2);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 
 /* ADDRESS: GOLDTL 0x00499cc0 */
 /* ADDRESS: GOLDDE 0x00488700 */

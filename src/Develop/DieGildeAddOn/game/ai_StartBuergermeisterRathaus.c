@@ -25,7 +25,7 @@ int gm_ResolveEntityById(void** out, int a, int b, int c);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
 int gm_SumQueryEntryValues(int a, unsigned char b);
 int ai_FindMissingBuildingUpgrade(int* a, int* b, char* q, int c);
-int ai_SelectBestMethod(int kind, int id, int n, Blk24* b1, Blk24* b2);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 float gm_GetCityStatsSummary(char* p);
 unsigned short gm_RandomMod(int n);
 

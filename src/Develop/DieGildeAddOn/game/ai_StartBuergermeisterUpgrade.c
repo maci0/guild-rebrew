@@ -23,7 +23,7 @@ typedef struct F8 {
 int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);
 
 int ai_FindMissingBuildingUpgrade(int* a, int* b, char* q, int c);
-int ai_SelectBestMethod(int kind, int id, int n, void* b1, void* b2);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 
 /* ADDRESS: GOLDDE 0x0048c200 */
 int ai_StartBuergermeisterUpgrade(int kind, char* e, int busy, Blk24* o1, Blk24* o2)

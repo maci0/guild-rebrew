@@ -30,7 +30,7 @@ typedef struct Counts {
 
 unsigned short gm_RandomMod(int n);
 void gm_CheckEntityObjectSlots(char* e, int n, Slot* slots, Counts* cnt);
-int ai_SelectBestMethod(int kind, int id, int a3, void* b, void* a);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 
 /* Each arm declares its own message pair (block scope) so the pair lands in
  * the reference slots; every arm keeps its own call-and-copy tail, which c2

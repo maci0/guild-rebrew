@@ -14,7 +14,7 @@ typedef struct Msg {
 
 unsigned short gm_RandomMod(int n);
 char* gm_QueryEntities(int, int, int, int, int);
-int ai_SelectBestMethod(int kind, int id, int n, Msg* b1, Msg* b2);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 
 /* ADDRESS: GOLDTL 0x0049cb20 */
 /* ADDRESS: GOLDDE 0x0048b560 */

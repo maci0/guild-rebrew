@@ -11,7 +11,7 @@ int gm_QueryEntities(int, int, int, int, int);
 int gm_SumQueryEntryValues(int, unsigned char);
 float gm_GetCityStatsSummary(char*);
 int gm_RandomMod(int);
-int ai_SelectBestMethod(int, int, int, void*, void*);
+#include "Develop/DieGildeAddOn/game/client_method_selector.h"
 int ai_PrepareBuildSite(int, char*, int, void*, void*, int);
 
 /* ADDRESS: GOLDTL 0x0049d300 */
