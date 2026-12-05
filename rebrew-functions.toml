@@ -649381,18 +649381,18 @@ blocker = "Application code — pending per-function decompilation"
 similarity = 91.46757679180887
 
 ["GOLDTL.0x00440670".verification]
-source_hash = "a78b42f0e9ca7e1cb6234edd2cc5725c72b9175df0e2c5b8de6e440eeb81cb55"
+source_hash = "fafd2b5e6de7aae772f9e6ef9e743c1dee3c467977ff9b6cdc7bce4aec1639eb"
 reference_hash = "b71786b9adc0ba11a15d7ecb701b093a6d17ed0baa06b0b969583235d2329cd8"
 reference_size = "508"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7acdf395da3989b14df4a08684b3eaff9240a8ca0d11f5b51e78e472dd94870c"
+headers_hash = "75364da4903744d20efb7c1292c4836c2a6878ce6112553f7431f911e984121b"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x440670"
 context_hash = ""
 defines = "(none)"
-input_hash = "a95bb34e19c345a281b481b9785826ad8b004debe8a181773ae6c5b5690645e8"
+input_hash = "90f4fb51de971e6675aa019b90910aa84861dd5a2307d1a701c15692fb755372"
 aligned_pairs = 134
 target_instructions = 148
 candidate_instructions = 145
@@ -649400,7 +649400,7 @@ hunks = 14
 similarity = 91.46757679180887
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-02T21:35:40+00:00"
+measured_at = "2026-12-05T16:59:53+00:00"
 
 [["GOLDTL.0x00440670".status_history]]
 old_status = "STUB"
@@ -773543,26 +773543,26 @@ status = "SIZE_MISMATCH"
 similarity = 87.71929824561403
 
 ["GOLD.0x00442ed0".verification]
-source_hash = "a78b42f0e9ca7e1cb6234edd2cc5725c72b9175df0e2c5b8de6e440eeb81cb55"
+source_hash = "fafd2b5e6de7aae772f9e6ef9e743c1dee3c467977ff9b6cdc7bce4aec1639eb"
 reference_hash = "37db441fe9dde681097fd6046617c2dee2a96c0572b215fae064af44db9a34d4"
 reference_size = "492"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "2007364c4102af72ad5c122cc437b0af08ce6759a9bd0a7220853c5c55607f3a"
+headers_hash = "75364da4903744d20efb7c1292c4836c2a6878ce6112553f7431f911e984121b"
+compiler_hash = "a5d9972e7c1dc56c7bfac3433ced39c7cbbb5984b9d1206fe734bbd539409a57"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x442ed0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "102e11867212598e0191a9ab165cb60c6d64de8bc4a1d3dd08b1af47fcce1153"
+input_hash = "bd0bc27f5bf0110ffd8d390e9d9e430d737a91c3ce493757fa5c7f3ed78885fb"
 aligned_pairs = 125
 target_instructions = 142
 candidate_instructions = 143
 hunks = 16
 similarity = 87.71929824561403
-writer = "verify"
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-02T21:35:48+00:00"
+writer = "test"
+measured_at = "2026-12-05T17:00:06+00:00"
 
 [["GOLD.0x00442ed0".binding_history]]
 action = "retire"
@@ -1049342,18 +1049342,18 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:54+00:00"
 
 ["GOLDDE.0x00439030".verification]
-source_hash = "a78b42f0e9ca7e1cb6234edd2cc5725c72b9175df0e2c5b8de6e440eeb81cb55"
+source_hash = "fafd2b5e6de7aae772f9e6ef9e743c1dee3c467977ff9b6cdc7bce4aec1639eb"
 reference_hash = "0813feb2c4c404f8da579cde38319d7b5e80c8126d1542e11d92be8bda5578fe"
 reference_size = "508"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7acdf395da3989b14df4a08684b3eaff9240a8ca0d11f5b51e78e472dd94870c"
+headers_hash = "75364da4903744d20efb7c1292c4836c2a6878ce6112553f7431f911e984121b"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x439030"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "c2c87e2b792ff9090f3f47d816e244424435df5d19a814bd4fb32d83b77e9829"
+input_hash = "a9c5d7a106fca91d995de01df603c736be926eec3015120a9ba472b725030638"
 aligned_pairs = 134
 target_instructions = 148
 candidate_instructions = 145
@@ -1049361,7 +1049361,7 @@ hunks = 14
 similarity = 91.46757679180887
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-02T21:35:44+00:00"
+measured_at = "2026-12-05T17:00:19+00:00"
 ["GOLDDE.0x00451b90"]
 file = "src/Develop/Units/d3/d3_UpdateAnimatedTextures.c"
 name = "d3_UpdateAnimatedTextures"

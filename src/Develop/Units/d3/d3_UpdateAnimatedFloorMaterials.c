@@ -1,7 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 
-extern int d3_TextureBank;
+extern char* d3_TextureBank;
 extern int g_662ea8[];
 extern double dbl_two_pi;
 extern double dbl_2_7;
@@ -51,7 +51,7 @@ void d3_UpdateAnimatedFloorMaterials(unsigned int time, unsigned int count, char
 		if (e != 0) {
 			if (*(unsigned char*) (e + FLOOR_TEXTURE_FRAME_COUNT) > 0 && (*(unsigned char*) (e + FLOOR_TEXTURE_FRAME_RATE) & 0xf) > 0) {
 				*(int*) (matList + 4) = d3_FindTextureVariant(
-				    (int) (e - (char*) d3_TextureBank) / FLOOR_TEXTURE_RECORD_SIZE,
+				    (int) (e - d3_TextureBank) / FLOOR_TEXTURE_RECORD_SIZE,
 				    (time / g_662ea8[*(unsigned char*) (e + FLOOR_TEXTURE_FRAME_RATE) & 0xf]) % *(unsigned char*) (e + FLOOR_TEXTURE_FRAME_COUNT));
 			}
 		}
