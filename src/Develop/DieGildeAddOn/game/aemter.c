@@ -4338,7 +4338,7 @@ int amt_CheckHighOfficeEligibility(unsigned char* obj)
 #endif
 
 #if !defined(REBREW_SERVER)
-extern Rec15_699058 g_699058[37];
+extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 /* ADDRESS: GOLDTL 0x004eb3e0 */
 /* ADDRESS: GOLDDE 0x004d7830 */
 unsigned int gm_ExecZunftPreismanipulation(char* self, int* packet)
@@ -4390,19 +4390,19 @@ unsigned int gm_ExecZunftPreismanipulation(char* self, int* packet)
 	if (v20 == 0)
 		return 0;
 	k = 0;
-	q = (unsigned char*) g_699058;
+	q = (unsigned char*) gm_RecipeTable;
 	do {
 		if (*q == v20)
 			goto found;
 		q += 0x15;
 		k++;
-	} while ((int) q < (int) (g_699058 + 37));
+	} while ((int) q < (int) (gm_RecipeTable + 37));
 	return 0;
 found:
 	if (k >= 0x25)
 		return 0;
 	n = 0;
-	q = (unsigned char*) g_699058 + k * 0x15 + 1;
+	q = (unsigned char*) gm_RecipeTable + k * 0x15 + 1;
 	for (i = 0; i < 10; i++) {
 		if (*(unsigned short*) q != 0) {
 			ids[n] = *(unsigned short*) q;

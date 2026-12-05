@@ -21,7 +21,7 @@ typedef struct Calc {
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern Rec15_699058 g_699058[37];
+extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 
 float gm_GetSeasonPrice(int id, unsigned char a);
 float eval_ObjektPreis2Credits(int id, int k);
@@ -35,7 +35,7 @@ int ai_EvalRecipePriceRatios(Calc* p)
 	float sum;
 
 	for (i = 0; i < 0x25; i++) {
-		if (((Recipe*)g_699058)[i].id == p->id) {
+		if (((Recipe*)gm_RecipeTable)[i].id == p->id) {
 			break;
 		}
 	}
@@ -44,8 +44,8 @@ int ai_EvalRecipePriceRatios(Calc* p)
 	}
 	n = 0;
 	for (k = 0; k < 10; k++) {
-		if (((Recipe*)g_699058)[i].goods[k] != 0) {
-			p->goods[n] = ((Recipe*)g_699058)[i].goods[k];
+		if (((Recipe*)gm_RecipeTable)[i].goods[k] != 0) {
+			p->goods[n] = ((Recipe*)gm_RecipeTable)[i].goods[k];
 			n++;
 		}
 	}

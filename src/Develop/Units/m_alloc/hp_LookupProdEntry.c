@@ -9,7 +9,7 @@ typedef struct {
 
 extern Entry hp_SpecialProdEntries[];
 #include "Develop/client_types.h"
-extern Rec15_699058 g_699058[37];
+extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 
 /* ADDRESS: GOLDDE 0x005964a0 */
 Entry* hp_LookupProdEntry(char* c)
@@ -24,8 +24,8 @@ Entry* hp_LookupProdEntry(char* c)
 		}
 	}
 	for (i = 0; i < 37; i++) {
-		if (((Entry*)g_699058)[i].key == *c) {
-			return &((Entry*)g_699058)[i];
+		if (((Entry*)gm_RecipeTable)[i].key == *c) {
+			return &((Entry*)gm_RecipeTable)[i];
 		}
 	}
 	return 0;

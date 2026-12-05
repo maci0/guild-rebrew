@@ -223,12 +223,12 @@ typedef struct {
 	char pad4[0x20];
 } Slot_68ff80;
 
-/* g_699058 */
+/* gm_RecipeTable */
 #pragma pack(push, 1)
 typedef struct {
 	unsigned char k;
 	unsigned short ids[10];
-} Rec15_699058;
+} GM_RECIPE_ENTRY;
 #pragma pack()
 
 /* g_7731b8 */

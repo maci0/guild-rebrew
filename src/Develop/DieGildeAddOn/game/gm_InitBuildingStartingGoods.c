@@ -3,11 +3,11 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #pragma pack(push, 1)
-typedef Rec15_699058 Rec15;
+typedef GM_RECIPE_ENTRY Rec15;
 // SIZE 0x15
 #pragma pack(pop)
 
-extern Rec15_699058 g_699058[37];
+extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 
 OBJECT_INSTANCE* gm_QueryEntities(int list, int a, int b, int c, ...);
 
@@ -19,7 +19,7 @@ void gm_InitBuildingStartingGoods(BUILDING_RECORD* e)
 	int j;
 
 	for (i = 0; i < 37; i++) {
-		if (e->type.u8 == g_699058[i].k) {
+		if (e->type.u8 == gm_RecipeTable[i].k) {
 			o = gm_QueryEntities(e->f_5d.s32, 2, 6, 0, 0xff);
 			if (o == 0) {
 				o = (OBJECT_INSTANCE*) gm_AllocObjekt(e->entity_id.s32, 0xff, 1);
@@ -28,8 +28,8 @@ void gm_InitBuildingStartingGoods(BUILDING_RECORD* e)
 				}
 			}
 			for (j = 0; j < 10; j++) {
-				if (g_699058[i].ids[j] != 0 && !gm_QueryEntities(o->children, 1, 0, g_699058[i].ids[j])) {
-					gm_AllocObjekt(o->entity_id.s32, g_699058[i].ids[j], 2);
+				if (gm_RecipeTable[i].ids[j] != 0 && !gm_QueryEntities(o->children, 1, 0, gm_RecipeTable[i].ids[j])) {
+					gm_AllocObjekt(o->entity_id.s32, gm_RecipeTable[i].ids[j], 2);
 				}
 			}
 		}
