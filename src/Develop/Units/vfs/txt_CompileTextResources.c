@@ -15,12 +15,9 @@ extern char txt_TextSourceDir[];
 extern char txt_HeaderFileName[];
 extern char g_13350d0[];
 extern char txt_TextRecords[][0x50];
-extern char txt_FullLabelNames[][0x50];
 #include "Develop/Units/vfs/txt_text_entries.h"
-extern int txt_LabelEntryIndices[];
 extern int g_14b731c[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char txt_LabelDepths[];
 extern char str_empty[];
 extern int txt_LabelCount;
 #include "txt_text_buffer.h"

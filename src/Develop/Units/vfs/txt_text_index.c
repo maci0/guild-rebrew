@@ -1,5 +1,4 @@
 #include "Develop/Units/vfs/txt_text_entries.h"
-extern int txt_LabelEntryIndices[];
 #include <stdio.h>
 #include <string.h>
 

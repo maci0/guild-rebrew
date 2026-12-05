@@ -3,7 +3,7 @@
 extern void* txt_TextBuffer;
 #include "Develop/Units/vfs/vfs.h"
 extern int g_14b731c[];
-extern char txt_FullLabelNames[][0x50];
+#include "Develop/Units/vfs/txt_text_entries.h"
 #include <string.h>
 
 #pragma intrinsic(memset, strlen, strcpy, strcat)
