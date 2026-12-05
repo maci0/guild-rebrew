@@ -12594,13 +12594,17 @@
   },
   {
     "va": 4838560,
-    "size": 76,
-    "name": "fcn.0049d4a0"
-  },
-  {
-    "va": 4838636,
-    "size": 84,
-    "name": "case.0x46d15d.5"
+    "size": 153,
+    "name": "fcn.0049d4a0",
+    "extent_history": [
+      {
+        "old_size": 76,
+        "new_size": 153,
+        "reason": "The alleged entry is inside the instruction at 0x49d4e9; the switch table at 0x46d1ec points only to 0x46d164, 0x46d176, 0x46d188 and 0x46d1ae.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-05T19:11:57.131804+00:00"
+      }
+    ]
   },
   {
     "va": 4838720,
