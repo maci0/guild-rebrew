@@ -3919,6 +3919,20 @@
     ]
   },
   {
+    "va": 268539415,
+    "size": 1,
+    "name": "fcn.10019617",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1,
+        "reason": "The raw link map places LIBCMT fpinit.obj symbol __fpclear here. Both images contain its one-byte RET between __fpmath and __cfltcvt_init.",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T05:37:44.480723+00:00"
+      }
+    ]
+  },
+  {
     "va": 268539416,
     "size": 56,
     "name": "fcn.10019618"

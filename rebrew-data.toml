@@ -90874,3 +90874,12 @@ updated_by = "data"
 updated_at = "2026-12-04T23:55:41+00:00"
 kind = "GLOBAL"
 size = 73728
+
+["SERVERDE.0x1001ceb4"]
+storage_kind = "span"
+size = 8
+section = ".text"
+kind = "DATA"
+note = "VC20XC00 is the eight-byte prefix of the stock LIBCMT exsup3.obj .text contribution, immediately before __except_handler3 at object offset eight. The raw link and reference agree."
+updated_by = "data"
+updated_at = "2026-12-05T05:38:15+00:00"
