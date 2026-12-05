@@ -56,8 +56,8 @@ void d3_UpdateCharacterBoxSelection(void)
 	int i;
 
 	if (d3_SelectionBoxActive != 0) {
-		d3_SelectionBoxEndX = MIN(MAX(g_1042570, io_ActiveCursorX), d3_ViewportRight - 1);
-		d3_SelectionBoxEndY = MIN(MAX(g_1042574, io_ActiveCursorY), d3_ViewportBottom - 1);
+		d3_SelectionBoxEndX = MIN(MAX(d3_ViewportLeft, io_ActiveCursorX), d3_ViewportRight - 1);
+		d3_SelectionBoxEndY = MIN(MAX(d3_ViewportTop, io_ActiveCursorY), d3_ViewportBottom - 1);
 		x0 = MIN(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
 		y0 = MIN(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
 		x1 = MAX(d3_SelectionBoxStartX, d3_SelectionBoxEndX);

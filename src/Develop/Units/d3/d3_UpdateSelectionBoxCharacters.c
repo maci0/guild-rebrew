@@ -58,8 +58,8 @@ void d3_UpdateSelectionBoxCharacters(void)
 	if (d3_SelectionBoxActive == 0) {
 		return;
 	}
-	d3_SelectionBoxEndX = MINV(MAXV(g_1042570, io_ActiveCursorX), d3_ViewportRight - 1);
-	d3_SelectionBoxEndY = MINV(MAXV(g_1042574, io_ActiveCursorY), d3_ViewportBottom - 1);
+	d3_SelectionBoxEndX = MINV(MAXV(d3_ViewportLeft, io_ActiveCursorX), d3_ViewportRight - 1);
+	d3_SelectionBoxEndY = MINV(MAXV(d3_ViewportTop, io_ActiveCursorY), d3_ViewportBottom - 1);
 	x0 = MINV(d3_SelectionBoxStartX, d3_SelectionBoxEndX);
 	y0 = MINV(d3_SelectionBoxStartY, d3_SelectionBoxEndY);
 	x1 = MAXV(d3_SelectionBoxStartX, d3_SelectionBoxEndX);

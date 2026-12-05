@@ -12,8 +12,8 @@ extern double dbl_1_0_alt;
 #if defined(REBREW_GOLD)
 /* Native Gold camera, viewport and unit-float loads. */
 #define d3_ActiveCamera (*(char**)0xfc2dec)
-#define g_1042570 (*(int*)0xfc2930)
-#define g_1042574 (*(int*)0xfc2934)
+#define d3_ViewportLeft (*(int*)0xfc2930)
+#define d3_ViewportTop (*(int*)0xfc2934)
 #define d3_ViewportRight (*(int*)0xfc2938)
 #define d3_ViewportBottom (*(int*)0xfc293c)
 extern float flt_1;
@@ -93,11 +93,11 @@ void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 	u0 = ((*(float*) (d3_ActiveCamera + 0x18c + 0 * 4)) + (*(float*) (d3_ActiveCamera + 0x18c + 8 * 4))) * 0.0f - (*(float*) (d3_ActiveCamera + 0x18c + 4 * 4)) * flt_1_0;
 	u1 = ((*(float*) (d3_ActiveCamera + 0x18c + 1 * 4)) + (*(float*) (d3_ActiveCamera + 0x18c + 9 * 4))) * 0.0f - (*(float*) (d3_ActiveCamera + 0x18c + 5 * 4)) * flt_1_0;
 	u2 = ((*(float*) (d3_ActiveCamera + 0x18c + 2 * 4)) + (*(float*) (d3_ActiveCamera + 0x18c + 10 * 4))) * 0.0f - (*(float*) (d3_ActiveCamera + 0x18c + 6 * 4)) * flt_1_0;
-	hw = ((d3_ViewportRight - g_1042570) >> 1);
-	hh = ((d3_ViewportBottom - g_1042574) >> 1);
+	hw = ((d3_ViewportRight - d3_ViewportLeft) >> 1);
+	hh = ((d3_ViewportBottom - d3_ViewportTop) >> 1);
 	half = (hw > hh) ? hw : hh;
-	cx = (float) g_1042570 + hw;
-	cy = (float) g_1042574 + hh;
+	cx = (float) d3_ViewportLeft + hw;
+	cy = (float) d3_ViewportTop + hh;
 	i = 0;
 	r = self->list;
 	while (i < self->count) {

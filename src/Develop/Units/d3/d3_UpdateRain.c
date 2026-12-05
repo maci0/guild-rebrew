@@ -8,8 +8,8 @@ extern char* d3_ActiveCamera;
 #if defined(REBREW_GOLD)
 /* Native Gold camera and viewport views; particle and matrix layouts agree. */
 #define d3_ActiveCamera (*(char**)0xfc2dec)
-#define g_1042570 (*(int*)0xfc2930)
-#define g_1042574 (*(int*)0xfc2934)
+#define d3_ViewportLeft (*(int*)0xfc2930)
+#define d3_ViewportTop (*(int*)0xfc2934)
 #define d3_ViewportRight (*(int*)0xfc2938)
 #define d3_ViewportBottom (*(int*)0xfc293c)
 #endif
@@ -108,11 +108,11 @@ void d3_UpdateRain(Rain415710* self, float dt)
 	u[0] = (m[8] + m[0]) * 0.0f - m[4] * 0.75f;
 	u[1] = (m[9] + m[1]) * 0.0f - m[5] * 0.75f;
 	u[2] = (m[10] + m[2]) * 0.0f - m[6] * 0.75f;
-	hw = ((d3_ViewportRight - g_1042570) >> 1);
-	hh = ((d3_ViewportBottom - g_1042574) >> 1);
+	hw = ((d3_ViewportRight - d3_ViewportLeft) >> 1);
+	hh = ((d3_ViewportBottom - d3_ViewportTop) >> 1);
 	half = (hw > hh) ? hw : hh;
-	cx = (float) g_1042570 + hw;
-	cy = (float) g_1042574 + hh;
+	cx = (float) d3_ViewportLeft + hw;
+	cy = (float) d3_ViewportTop + hh;
 	s = self->segs;
 	i = 0;
 	if (self->count > 0) {
