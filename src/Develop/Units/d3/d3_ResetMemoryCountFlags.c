@@ -22,7 +22,7 @@ void d3_ResetMemoryCountFlags(unsigned int flags)
 	}
 	i = 0;
 	if ((flags & 0x10) == 0) {
-		for (p = g_1042320; p != d3_AnimListSentinel; p = *(char**) (p + 0x160)) {
+		for (p = d3_AnimListHead; p != d3_AnimListSentinel; p = *(char**) (p + 0x160)) {
 			p[0x16a] = 0;
 		}
 	}

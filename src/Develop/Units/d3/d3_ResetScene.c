@@ -74,8 +74,8 @@ void d3_ResetScene(void)
 	while (d3_ModelListHead != d3_ModelListSentinel) {
 		(*(D3_NODE_CLEANUP_FN*) (d3_ModelListHead + 0x1ec))(d3_ModelListHead);
 	}
-	while (g_1042320 != d3_AnimListSentinel) {
-		d3_ReleaseAnim(g_1042320, 1);
+	while (d3_AnimListHead != d3_AnimListSentinel) {
+		d3_ReleaseAnim(d3_AnimListHead, 1);
 	}
 	d3_ShutdownTextures();
 }

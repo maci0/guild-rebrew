@@ -192,8 +192,8 @@ void d3_Shutdown(void)
 	while (d3_ModelListHead != d3_ModelListSentinel) {
 		(*(node_fn_439490*) (d3_ModelListHead + 0x1ec))(d3_ModelListHead);
 	}
-	while (g_1042320 != d3_AnimListSentinel) {
-		d3_ReleaseAnim(g_1042320, 1);
+	while (d3_AnimListHead != d3_AnimListSentinel) {
+		d3_ReleaseAnim(d3_AnimListHead, 1);
 	}
 	m_pool_free_all(&d3_RenderNodePool);
 	d3_DestroySkySystem();

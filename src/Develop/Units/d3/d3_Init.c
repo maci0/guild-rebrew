@@ -110,7 +110,7 @@ char d3_Init(D3_INIT_CONFIG* cfg)
 	g_1042efc = g_1042a40;
 	g_1052ba0 = 0;
 	g_1042324 = 0;
-	g_1042320 = d3_AnimListSentinel;
+	d3_AnimListHead = d3_AnimListSentinel;
 	d3_AnimListTail = g_10421c0;
 	d3_ObjectBasePathDir = 0;
 	if (n > 8)
