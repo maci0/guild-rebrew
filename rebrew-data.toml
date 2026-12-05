@@ -57129,7 +57129,7 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLD.0x00600f48"]
-type = "Entry2c *"
+type = "HST_HISTORICAL_ENTRY *"
 name = "hst_HistoricalOfficeEntries"
 size = 4
 section = ".data"
@@ -57137,7 +57137,7 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLD.0x00600f4c"]
-type = "Entry2c *"
+type = "HST_HISTORICAL_ENTRY *"
 name = "hst_HistoricalRulerEntries"
 size = 4
 section = ".data"
@@ -67930,7 +67930,7 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDTL.0x0067fbb0"]
-type = "Entry2c *"
+type = "HST_HISTORICAL_ENTRY *"
 name = "hst_HistoricalOfficeEntries"
 size = 4
 section = ".data"
@@ -67938,7 +67938,7 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDTL.0x0067fbb4"]
-type = "Entry2c *"
+type = "HST_HISTORICAL_ENTRY *"
 name = "hst_HistoricalRulerEntries"
 size = 4
 section = ".data"
@@ -80387,7 +80387,7 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDE.0x0062a200"]
-type = "Entry2c *"
+type = "HST_HISTORICAL_ENTRY *"
 name = "hst_HistoricalOfficeEntries"
 size = 4
 section = ".data"
@@ -80395,7 +80395,7 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDE.0x0062a204"]
-type = "Entry2c *"
+type = "HST_HISTORICAL_ENTRY *"
 name = "hst_HistoricalRulerEntries"
 size = 4
 section = ".data"

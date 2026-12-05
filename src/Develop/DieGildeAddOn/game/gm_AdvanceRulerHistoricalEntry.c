@@ -1,7 +1,7 @@
-#include "Develop/DieGildeAddOn/game/g_67fbb0.h"
+#include "Develop/DieGildeAddOn/game/hst_historical_entry.h"
 
 extern int hst_HistoricalRulerEntryCount;
-extern Entry2c* hst_HistoricalRulerEntries;
+extern HST_HISTORICAL_ENTRY* hst_HistoricalRulerEntries;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
