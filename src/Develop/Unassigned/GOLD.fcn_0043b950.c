@@ -1,0 +1,76 @@
+extern float g_fe73c8;
+extern float g_fe73c4;
+extern int g_fc2930;
+extern int g_fc2934;
+extern float g_fc5348;
+extern float g_fe73b4;
+extern float g_fc2564;
+extern int g_fc2df4;
+extern int g_fc2df0;
+extern char g_63345c;
+extern float g_fe75f8;
+extern float g_fe75fc;
+extern int g_fe73a4;
+extern float g_fe75b8;
+extern float g_fe7604;
+extern float g_fc2dd4;
+extern int g_fc2938;
+extern int g_fc293c;
+extern char g_631222;
+extern char g_631223;
+extern float g_fc2944;
+extern float g_fe73a8;
+extern float g_fc5328;
+extern float g_fc2ddc;
+extern float g_5ebaa0;
+extern float g_5eb780;
+
+void __cdecl fcn_00436de0(float, float, float, float, float, float);
+void __cdecl fcn_004391d0(void);
+void __cdecl fcn_0043b6e0(int);
+/* ADDRESS: GOLD 0x0043b950 */
+void __cdecl fcn_0043b950(float w, float h, float x, float y, float znear, float zfar, float dist, int sw, int sh)
+{
+    int left;
+    int top;
+    int right;
+    int bottom;
+
+    if (g_fe73c8 == w && g_fe73c4 == h && g_fc2930 == x && g_fc2934 == y
+        && g_fc5348 == dist && g_fe73b4 == znear && g_fc2564 == zfar
+        && g_fc2df4 == sw && g_fc2df0 == sh)
+        return;
+
+    if (g_63345c)
+        fcn_00436de0(w, h, x, y, znear, zfar);
+
+    g_fc2df4 = sw;
+    g_fc2df0 = sh;
+    g_fe73c8 = w;
+    g_fe73c4 = h;
+    g_fe75fc = (g_fe75f8 = w * 0.5f) + x;
+    g_fe73a4 = (int)((h + y) * g_5ebaa0);
+    g_fe73b4 = znear;
+    g_fc2564 = zfar;
+    g_fe7604 = (g_fe75b8 = h * 0.5f) + y;
+    g_fc2dd4 = g_5eb780 / zfar;
+    left = (int)(x + 0.5f);
+    top = (int)(y + 0.5f);
+    right = (int)(w + x);
+    bottom = (int)(h + y);
+    if (left != g_fc2930 || right != g_fc2938 || top != g_fc2934 || bottom != g_fc293c) {
+        g_fc2930 = left;
+        g_fc2934 = top;
+        g_fc2938 = right;
+        g_fc293c = bottom;
+        g_631222 = 0;
+        g_631223 = 0;
+    }
+    g_fe73a8 = x;
+    g_fc5328 = y;
+    g_fc2ddc = 1.0f;
+    g_fc2944 = dist * -1.0f;
+    g_fc5348 = dist;
+    fcn_004391d0();
+    fcn_0043b6e0(0);
+}

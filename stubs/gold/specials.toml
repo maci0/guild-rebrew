@@ -2174,3 +2174,7 @@ impl = ""
 
 [specials.d2_DrawLawCandidateStatus]
 impl = ""
+
+# 2026-12-05 daily integration: real definitions now exist; no placeholder.
+[specials.fcn_004797c0]
+impl = ""

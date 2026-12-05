@@ -11,27 +11,28 @@ void d3_SetObjectEulerRotation(char*, int, int, int);
 void d3_SetNodePosition(char*, int*);
 void d3_SetObjectRotation(char*, int*);
 
+extern char* g_fc2dec;
 /* ADDRESS: GOLD 0x00413310 */
 void d3_CalcObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 {
 	float* p;
 	char* mesh;
 	int i;
-	int savedCameraPosition[3];
 	int savedCameraRotation[3];
+	int savedCameraPosition[4];
 
 	if (*(int*) (obj + 0x1cc) == 0)
 		return;
-	savedCameraPosition[0] = *(int*) (d3_ActiveCamera + 0x4c);
-	savedCameraPosition[1] = *(int*) (d3_ActiveCamera + 0x50);
-	savedCameraPosition[2] = *(int*) (d3_ActiveCamera + 0x54);
-	savedCameraRotation[0] = *(int*) (d3_ActiveCamera + 0x84);
-	savedCameraRotation[1] = *(int*) (d3_ActiveCamera + 0x88);
-	savedCameraRotation[2] = *(int*) (d3_ActiveCamera + 0x8c);
-	d3_SetNodePositionXYZ((int) d3_ActiveCamera, 0, 0, 0);
-	d3_SetObjectEulerRotation(d3_ActiveCamera, 0, 0, 0);
+	savedCameraPosition[0] = *(int*) (g_fc2dec + 0x4c);
+	savedCameraPosition[1] = *(int*) (g_fc2dec + 0x50);
+	savedCameraPosition[2] = *(int*) (g_fc2dec + 0x54);
+	savedCameraRotation[0] = *(int*) (g_fc2dec + 0x84);
+	savedCameraRotation[1] = *(int*) (g_fc2dec + 0x88);
+	savedCameraRotation[2] = *(int*) (g_fc2dec + 0x8c);
+	d3_SetNodePositionXYZ(g_fc2dec, 0, 0, 0);
+	d3_SetObjectEulerRotation(g_fc2dec, 0, 0, 0);
 	d3_UpdateObjectLodMesh(obj);
-	d3_InvalidateSubTreeFlags((int) obj, 1);
+	d3_InvalidateSubTreeFlags(obj, 1);
 	mesh = *(char**) (obj + 0x1cc);
 	p = (float*) (*(char**) mesh + *(int*) (mesh + 8) * 0x50);
 	minBounds[0] = p[0];
@@ -50,8 +51,8 @@ void d3_CalcObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 		maxBounds[2] = __max(maxBounds[2], p[2]);
 		p += 0x14;
 	}
-	d3_SetNodePosition(d3_ActiveCamera, savedCameraPosition);
-	d3_SetObjectRotation(d3_ActiveCamera, savedCameraRotation);
+	d3_SetNodePosition(g_fc2dec, savedCameraPosition);
+	d3_SetObjectRotation(g_fc2dec, savedCameraRotation);
 }
 #else
 /* ADDRESS: GOLDTL 0x00414ab0 */

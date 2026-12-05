@@ -1,29 +1,40 @@
 #include <string.h>
 
-extern void* d3_TextureBank;
-extern unsigned int d3_TextureBankCount;
-extern unsigned int d3_TextureCount;
-extern int gm_GameTicks;
-char* m_alloc(int, const char*);
-void d3_InitSurfaceCache(int);
+extern int g_fb9084;
+extern int g_fb91b8;
+extern int g_fb9078;
+extern int g_5fd0b0;
+extern int g_fb91b0;
+extern int g_fb91a8;
+extern void *g_fb9074;
+extern void *g_fb91a4;
+extern int g_fb91a0;
+extern int g_fb90a0[32];
+extern int g_fb9120[32];
+extern int g_fb91ac;
+extern int g_6333cc;
 
+void * __cdecl m_alloc(int size, const char *msg);
+void __cdecl d3_InitSurfaceCache(int mode);
 /* ADDRESS: GOLD 0x0045fa70 */
-void d3_InitTextureStorage(int textures, int hicol, int flags, int mode)
+void __cdecl d3_InitTextureStorage(int textures, int hicol, int flags, int mode)
 {
-    d3_TextureBankCount = textures;
-    *(int*) 0xfb91b8 = 0;
-    *(int*) 0xfb9078 = hicol;
-    *(int*) 0x5fd0b0 = flags;
-    *(int*) 0xfb91b0 = 0;
-    d3_TextureCount = 0;
-    d3_TextureBank = m_alloc(textures * 0x80, "d3_ts:InitTextures(tex)");
-    if (hicol > 0)
-        *(char**) 0xfb91a4 = m_alloc(hicol * 0x308, "d3_ts:InitTextures(hicol)");
+    int zero;
+    g_fb9084 = textures;
+    zero = 0;
+    g_fb91b8 = zero;
+    g_fb9078 = hicol;
+    g_5fd0b0 = flags;
+    g_fb91b0 = zero;
+    g_fb91a8 = zero;
+    g_fb9074 = m_alloc(textures << 7, "d3_ts:InitTextures(tex)");
+    if (hicol > zero)
+        g_fb91a4 = m_alloc(hicol * 0x308, "d3_ts:InitTextures(hicol)");
     else
-        *(char**) 0xfb91a4 = 0;
-    memset((void*) 0xfb90a0, 0, 0x80);
-    *(int*) 0xfb91a0 = 0;
-    memset((void*) 0xfb9120, 0, 0x80);
-    *(int*) 0xfb91ac = gm_GameTicks;
+        g_fb91a4 = zero;
+    memset(g_fb90a0, 0, 0x80);
+    g_fb91a0 = zero;
+    memset(g_fb9120, 0, 0x80);
+    g_fb91ac = g_6333cc;
     d3_InitSurfaceCache(mode);
 }

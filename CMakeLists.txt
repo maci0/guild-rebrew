@@ -721,6 +721,9 @@ if(REBREW_BUILD_GOLD)
   # that no GOLD body defines yet (from its link log).
   rebrew_append_scaffold(GOLD_SOURCES
     "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_upsync.c")
+  # Daily integration 2026-12-05: names the newly bound bodies call that no body defines yet.
+  rebrew_append_scaffold(GOLD_SOURCES
+    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_daily_20261205.c")
 
   # Preserve Gold contribution order for the two named D2 source files.
   set(_gold_init_controls "${PROJECT_SOURCE_DIR}/src/Develop/Units/d2.v1/d2_InitScreenControls.c")
@@ -864,6 +867,9 @@ if(REBREW_BUILD_GOLDTL)
   # body defines yet (rebrew build symbol-stubs from the GoldTL link log; placeholders link, they do not run).
   rebrew_append_scaffold(GOLDTL_SOURCES
     "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_de_twins.c")
+  # Daily integration 2026-12-05: names the newly bound bodies call that no body defines yet.
+  rebrew_append_scaffold(GOLDTL_SOURCES
+    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_daily_20261205.c")
   # Two shim definitions call GOLD-side symbols; the callee bodies belong to
   # the other client and are not part of this image, so the symbols come from
   # link_scaffold.c instead of dragging that target's closures in.

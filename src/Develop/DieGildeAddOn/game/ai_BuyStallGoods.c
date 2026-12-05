@@ -7,13 +7,6 @@ extern char str_upgrade_meister_ai[19];
 extern char* lpObjektePROT;
 extern float flt_0_005, flt_128_0, flt_0_75;
 extern char str_renovieren[];
-#pragma pack(push, 1)
-typedef struct {
-    unsigned char unknown000[0x22], count;
-    unsigned short entries[0x40];
-    unsigned char unknown0a3[0x1aa];
-} BuildingProto487470;
-#pragma pack(pop)
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 extern int lpGebaeudePROT;
@@ -23,6 +16,7 @@ extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern char gm_EntitySlotTable[];
 extern char gm_SlotTableKindView[];
+extern char g_770b80[];
 extern unsigned char gm_ActiveTownIndex;
 unsigned short gm_RandomMod(int);
 int gm_GetEntityMood(unsigned char* e);
@@ -39,14 +33,9 @@ void cm_SendCopyEntityData(void*);
  * The candidate list of the stall belongs to the entity table row of the
  * current shop; the first pass prefers a partner that the guild filter does
  * not already lock out, the fallback pass only accepts the first free one. */
-#if defined(REBREW_GOLD)
-#define ENTITY_TABLE_BASE 0x770b80
-#else
-#define ENTITY_TABLE_BASE 0x7f4ca0
-#endif
-
 /* ADDRESS: GOLDTL 0x00487470 */
 /* ADDRESS: GOLDDE 0x00476420 */
+/* ADDRESS: GOLD 0x00487fa0 */
 void ai_BuyStallGoods(ENTITY_SLOT* actor)
 {
 	unsigned int found;
@@ -64,6 +53,10 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 	char kind;
 	unsigned short w;
 	unsigned short* entry;
+	union {
+		const char* address;
+		char kind;
+	} object;
 
 	found = 0;
 	cand = 0xfd;
@@ -79,7 +72,7 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 	}
 	p = (char*) actor->home_building.s32;
 	actor->f_1b4.s32 |= 0x400;
-	kind = ((ENTITY_RECORD*)gm_EntitySlotTable)[*(unsigned short*) (p + 0x27)].entity_state;
+	kind = ((ENTITY_RECORD*)g_770b80)[*(unsigned short*) (p + 0x27)].entity_state;
 	if (kind != 6 && kind != 7) {
 		return;
 	}
@@ -95,30 +88,29 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 			memset(pkt1, 0, 0xf8);
 			p = actor->home_building.p;
 			pkt1[4] = 0x1c;
+			id = *(unsigned short*) (p + 0x27);
 			((HE_MESSAGE_HEADER*) pkt1)->f_c.s32 = -1;
 			pkt1[0x36] = 1;
-			((HE_MESSAGE_HEADER*) pkt1)->f_8.s32 = ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[*(unsigned short*) (p + 0x27)].entity_id;
+			((HE_MESSAGE_HEADER*) pkt1)->f_8.s32 = ((ENTITY_RECORD*)g_770b80)[id].entity_id;
 			*(int*) (pkt1 + 0x58) = *(int*) (p + 1);
 			*(int*) (pkt1 + 0x5c) = 100 - p[0x5c];
 			cm_SendLogAction(str_renovieren);
 			p = actor->home_building.p;
 			cm_RequestMoveCredits(-1,
-						 ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[*(unsigned short*) (p + 0x27)].entity_id,
+						 ((ENTITY_RECORD*)g_770b80)[*(unsigned short*) (p + 0x27)].entity_id,
 						 gm_ActiveTownIndex,
 						 amountf);
 			cm_SendCopyEntityData(pkt1);
 			cm_SendTraceEnd(str_renovieren);
-			p = actor->home_building.p;
-			other = gm_GetEntityTableEntry(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (p + 0x27)]));
+			other = gm_GetEntityTableEntry(g_770b80 + 4 * (135 * ((BUILDING_RECORD*)actor->home_building.p)->slot_index.u16));
 			if (other != 0) {
 				other->f_44 = ((float) other->f_44 + amountf);
 			}
 			actor->f_1b8 = ((float) actor->f_1b8 - amountf);
 		}
 	}
-	p = (char*) actor->home_building.s32;
-	id = *(unsigned char*) p;
-	row = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[id];
+	building = (BUILDING_RECORD*)actor->home_building.p;
+	row = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[building->type.u8];
 	if (row->component_count > 0) {
 		i = 0;
 		entry = row->components;
@@ -128,9 +120,10 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 			}
 			w = *entry;
 			if (w & 0x7fff) {
+				object.address = (const char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[w & 0x7fff];
+				object.kind = *object.address;
 				id = w & 0x7fff;
-				kind = *(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]));
-				if (kind != 2 && kind != 6) {
+				if (object.kind != 2 && object.kind != 6) {
 					if (cand != 0xfd && gm_QueryEntities(*(int*) (actor->home_building.s32 + 0x5d), 2, 6, 0, id) == 0) {
 						found = *entry & 0x7fff;
 					}
@@ -157,9 +150,10 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 		}
 		w = *entry;
 		if (w & 0x7fff) {
+			object.address = (const char*)&((OBJECT_PROTOTYPE*)lpObjektePROT)[w & 0x7fff];
+			object.kind = *object.address;
 			id = w & 0x7fff;
-			kind = *(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]));
-			if (kind != 2 && kind != 6) {
+			if (object.kind != 2 && object.kind != 6) {
 				if (cand == 0xfd && gm_QueryEntities(*(int*) (actor->home_building.s32 + 0x5d), 2, 6, 0, id) == 0) {
 					found = *entry & 0x7fff;
 				}
@@ -182,24 +176,25 @@ have:
 			memset(pkt2, 0, 0xf8);
 			building = (BUILDING_RECORD*) actor->home_building.p;
 			pkt2[4] = 2;
-			((HE_MESSAGE_HEADER*) pkt2)->f_8.s32 = ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[building->filter_25.u16].entity_id;
+			((HE_MESSAGE_HEADER*) pkt2)->f_8.s32 = ((ENTITY_RECORD*)g_770b80)[building->filter_25.u16].entity_id;
 			((HE_MESSAGE_HEADER*) pkt2)->f_c.s32 = building->entity_id.s32;
 			((HE_MESSAGE_HEADER*) pkt2)->f_28 = gm_GameTime;
 			((HE_MESSAGE_HEADER*) pkt2)->f_2c.s32 = gm_GameTimeHour;
 			((HE_MESSAGE_HEADER*) pkt2)->f_30 = gm_GameTimeSliceDword;
 			((HE_MESSAGE_HEADER*) pkt2)->f_34.u16 = gm_GameTimeTailWord;
+			w = found;
 			pkt2[0x36] = 1;
-			*(unsigned short*) (pkt2 + 0x58) = found;
 			*(int*) (pkt2 + 0x5c) = *(int*) (p + 2);
+			*(unsigned short*) (pkt2 + 0x58) = w;
 			*(int*) (pkt2 + 0x64) = 1;
-			other = gm_GetEntityTableEntry(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[building->filter_25.u16]));
+			other = gm_GetEntityTableEntry(g_770b80 + 4 * (135 * building->filter_25.u16));
 			if (other != 0) {
 				other->f_40 = other->f_40 + amount;
 			}
 			cm_SendLogAction(str_upgrade_meister_ai);
 			building = (BUILDING_RECORD*) actor->home_building.p;
 			cm_RequestMoveCredits(-1,
-						 ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[building->filter_25.u16].entity_id,
+						 ((ENTITY_RECORD*)g_770b80)[building->filter_25.u16].entity_id,
 						 gm_ActiveTownIndex,
 						 amount);
 			cm_SendCopyEntityData(pkt2);
