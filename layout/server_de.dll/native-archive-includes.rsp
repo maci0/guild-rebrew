@@ -43,6 +43,7 @@
 /INCLUDE:_asctime
 /INCLUDE:_localtime
 /INCLUDE:___loctotime_t
+/INCLUDE:___lc_time_intl
 /INCLUDE:__mtinitlocks
 /INCLUDE:__mtinit
 /INCLUDE:__commode

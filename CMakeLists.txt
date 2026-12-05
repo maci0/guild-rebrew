@@ -418,6 +418,9 @@ if(REBREW_BUILD_SERVERDE)
   string(REPLACE "\n" ";" SERVERDE_SOURCES "${_SERVERDE_ORDERED}")
 
   add_library(server_de_dll SHARED ${SERVERDE_SOURCES})
+  if(EXISTS "${_SERVERDE_PSDK}/kernel32.lib")
+    target_link_directories(server_de_dll BEFORE PRIVATE "${_SERVERDE_PSDK}")
+  endif()
   target_include_directories(server_de_dll PRIVATE
     "${PROJECT_SOURCE_DIR}/src/Develop"
     "${PROJECT_SOURCE_DIR}/src"
@@ -1150,10 +1153,8 @@ if (MSVC_FOR_DECOMP)
     target_link_options(server_de_dll PRIVATE
       "/REBREW_TOOLCHAIN:msvc-6.0-sp5-crt"
       "/OPT:REF" "/NODEFAULTLIB:LIBCMTD"
-      # The reference folds LIBCMT's two identical static strncnt copies onto a_map.obj's, this
-      # link's folding keeps a_cmp.obj's; NOICF keeps a_map.obj exact and leaves a_cmp.obj
-      # 0x2b bytes long (docs/de/decisions.md O17).
-      "/OPT:NOICF"
+      # Fold the two stock strncnt bodies at the native a_map.obj address.
+      "/OPT:ICF"
       # LIBCMT objects in the reference's order, one /INCLUDE per object.
       "@${PROJECT_SOURCE_DIR}/layout/server_de.dll/native-archive-includes.rsp"
       # selectany and literal COMDATs in the German binary's order (O18; .scratch/de/r5/cdo_de.py).
