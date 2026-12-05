@@ -3,7 +3,7 @@
 
 #include <stdio.h>
 
-#include "Develop/DieGildeAddOn/game/g_68e020.h"
+#include "Develop/DieGildeAddOn/game/gm_preset_character_slot.h"
 
 extern char str_Inconsistent_Avatar_count_fmt[];
 extern char str_Avatar_not_found_in_savegame[];

@@ -1,5 +1,5 @@
-#ifndef G_68E020_H
-#define G_68E020_H
+#ifndef GM_PRESET_CHARACTER_SLOT_H
+#define GM_PRESET_CHARACTER_SLOT_H
 
 /* GOLDTL 0x68e020: 32 entries keyed by a FourCC; state 0xff marks one the
  * savegame did not mention. */
@@ -14,9 +14,9 @@ typedef struct {
 	unsigned short unknown_f0;
 	unsigned char state;
 	char padf3;
-} Entry68e020;
+} GM_PRESET_CHARACTER_SLOT;
 /* Size 0xf4. */
 
-extern Entry68e020 gm_PresetCharacterSlots[32];
+extern GM_PRESET_CHARACTER_SLOT gm_PresetCharacterSlots[32];
 
 #endif

@@ -1,7 +1,7 @@
 #include "client_game_tables.h"
 #include "Develop/Units/Msx/id_group.h"
 #include "client_table_names.h"
-#include "g_68e020.h"
+#include "gm_preset_character_slot.h"
 #include "gm_mission_spec.h"
 #include "head_set.h"
 #include "character_stat_record.h"
@@ -9,7 +9,7 @@
 /* ADDRESS: GOLDTL 0x0068e020 */
 /* ADDRESS: GOLD 0x0060f2f0 */
 /* ADDRESS: GOLDDE 0x006385a0 */
-Entry68e020 gm_PresetCharacterSlots[32] = {
+GM_PRESET_CHARACTER_SLOT gm_PresetCharacterSlots[32] = {
 	{ /* mVen */
 		0x6d56656e, "Maven", "of Reading", {0x40, 0x20, 0x60, 0x60, 0x40, 0x00, 0x00, 0x00},
 		{

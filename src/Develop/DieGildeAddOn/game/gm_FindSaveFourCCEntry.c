@@ -1,4 +1,4 @@
-#include "Develop/DieGildeAddOn/game/g_68e020.h"
+#include "Develop/DieGildeAddOn/game/gm_preset_character_slot.h"
 
 
 /* ADDRESS: GOLDTL 0x004ef000 */

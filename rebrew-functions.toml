@@ -234646,26 +234646,26 @@ name = "gm_PickUnusedPresetCharacter"
 similarity = 88.88888888888889
 
 ["GOLDTL.0x004eef70".verification]
-source_hash = "70caf49c8afbc84873f94a5f499c2656c0b1fa783aa3abad69e6ee89c3d9f64b"
+source_hash = "87ff68c6079e15454d598d42bd2fc3714a4ad505b73cecddcbb38877b4784fdc"
 reference_hash = "8b7532031f961ccc33291644f0a5eb74e1ee64338ee5153c444d3c6a2c0011dc"
 reference_size = "109"
-headers_hash = "b607a495b8c771c8bc4f62757b6086f0036e61181c30f795bc3c4238c05bb0ed"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+headers_hash = "9bcf8bcd852b3c85c7ff5d3a2c5651284e6d1b0832dfe04061065a36de8d5c41"
+compiler_hash = "0806b27fa9e90e507a07676b89841c82bc790c568d1ee89f1a517a7a5b2142f9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4eef70"
 context_hash = ""
 defines = "(none)"
-input_hash = "1cd02b63e3c5147014ff64ac3f6d92ae5197be60ae6674232645c30cfc7d10d7"
+input_hash = "914ba7aef4ba8a9464a0216c4259418e34cd8e06560f687d98d37168cb86f02f"
 aligned_pairs = 32
 target_instructions = 36
 candidate_instructions = 36
 hunks = 3
 similarity = 88.88888888888889
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T11:56:27+00:00"
+writer = "test"
+measured_at = "2026-12-05T10:52:47+00:00"
 
 [["GOLDTL.0x004eef70".status_history]]
 old_status = "RELOC"
@@ -234690,26 +234690,26 @@ name = "gm_CountUnusedPresetCharacters"
 similarity = 90.0
 
 ["GOLDTL.0x004eefe0".verification]
-source_hash = "1da43d8753bd8ab03c73d10392b36c3f4a97df6a9971b790bafb89e3c4d5b96e"
+source_hash = "d92e7929b3c0013f0b56e49138cd7e2dd70901f6a17216e027681a82afa70df2"
 reference_hash = "b7c53c90caa19640251d07b6573e10e5f6693bb3fc90a0b5915e00fe471ab74f"
 reference_size = "30"
-headers_hash = "b607a495b8c771c8bc4f62757b6086f0036e61181c30f795bc3c4238c05bb0ed"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+headers_hash = "9bcf8bcd852b3c85c7ff5d3a2c5651284e6d1b0832dfe04061065a36de8d5c41"
+compiler_hash = "0806b27fa9e90e507a07676b89841c82bc790c568d1ee89f1a517a7a5b2142f9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4eefe0"
 context_hash = ""
 defines = "(none)"
-input_hash = "c4060320596450e6240d8194e12421168a4ff5f93019777cf9a7fd2326d76117"
+input_hash = "013d59a33b0435ceef511f1a057a6c7e3e1c156bf415a62ce140da9916d4a284"
 aligned_pairs = 9
 target_instructions = 10
 candidate_instructions = 10
 hunks = 1
 similarity = 90.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T11:56:27+00:00"
+writer = "test"
+measured_at = "2026-12-05T10:52:38+00:00"
 
 ["GOLDTL.0x004ef040"]
 size = 138
@@ -903272,26 +903272,26 @@ new_status = "RELOC"
 changed_at = "2026-10-27T17:16:56.260069+00:00"
 updated_by = "test"
 ["GOLDTL.0x004ef000".verification]
-source_hash = "282d9523aacfe657afb0984f6110ce9a5f3c391156c773a720d743be6d37c414"
+source_hash = "ef294ece634dccfc0d4b30a7c4b9f0766fde77fb8871b1e25c1bd463c8bfd392"
 reference_hash = "2294b70a9139d1b656507b0575e4428b4f36d3992d0aa4b75397fc81be037d64"
 reference_size = "49"
-headers_hash = "b607a495b8c771c8bc4f62757b6086f0036e61181c30f795bc3c4238c05bb0ed"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+headers_hash = "9bcf8bcd852b3c85c7ff5d3a2c5651284e6d1b0832dfe04061065a36de8d5c41"
+compiler_hash = "0806b27fa9e90e507a07676b89841c82bc790c568d1ee89f1a517a7a5b2142f9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4ef000"
 context_hash = ""
 defines = "(none)"
-input_hash = "583691c460d34bb5672f7b934604dc70f9aca46e5b814e64c53a18dfc15edb5b"
+input_hash = "59e5f00b3147d6a82017d5ae3c8cb2ead074725cbe0683e2312ba5e65459015e"
 aligned_pairs = 14
 target_instructions = 16
 candidate_instructions = 16
 hunks = 2
 similarity = 87.5
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T11:56:27+00:00"
+writer = "test"
+measured_at = "2026-12-05T10:52:29+00:00"
 ["GOLDTL.0x004f8140"]
 note = "Inferred address-only GOLDTL identity for a native inventory start whose only row was the GOLD target's row at the same VA; stub body is an unreconstructed work item, not a match."
 kind = "FUNCTION"
