@@ -285861,18 +285861,18 @@ name = "d2_EditSlotTextInput"
 similarity = 95.45454545454545
 
 ["GOLDTL.0x005e0b40".verification]
-source_hash = "cca3b14e0d3024031e5221dc2e6407b27fa15ad45b9afede48cde824bbe32166"
+source_hash = "3451b78405f34b0092041d0f9e3ec69f596760fc85a2b0ae4fca2e99ea1ed12c"
 reference_hash = "05371080d9748e50b840c09a0b5bd64c676de7a46135a3e74ebb461e67e332e0"
 reference_size = "259"
-headers_hash = "2a26bb88eba56573a75da4b37b054cceb092305353db495a6fb191f82fe14a18"
-compiler_hash = "3c4fbd58bb512c842b86173a1146bfa1e4f817c5f6ce7871ca4107fa31318776"
+headers_hash = "b4de234d6a295610a2a3911fc7f31c0b10ab6684c380f27eb51a19cd18b3bff9"
+compiler_hash = "0806b27fa9e90e507a07676b89841c82bc790c568d1ee89f1a517a7a5b2142f9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5e0b40"
 context_hash = ""
 defines = "(none)"
-input_hash = "6c18cce92e78bdfcfe6b9283dc7959dbcdd81754ee6aa08c2c41eee148ef7460"
+input_hash = "a3305d8fe7c9972ea6a254a9b5b5f1232a4b32814b877577a441106b81fd9978"
 aligned_pairs = 84
 target_instructions = 88
 candidate_instructions = 88
@@ -285880,7 +285880,7 @@ hunks = 4
 similarity = 95.45454545454545
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-03T23:21:21+00:00"
+measured_at = "2026-12-05T13:09:51+00:00"
 
 ["GOLDTL.0x005e0c50"]
 size = 823

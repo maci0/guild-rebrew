@@ -4,8 +4,8 @@
 extern char* d2_Controls;
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_102d150[];
-extern char g_102d29c[];
+extern char d2_SlotInputArg1[];
+extern char d2_SlotInputArg2[];
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int tp_d2_SelectedControl;
@@ -27,8 +27,8 @@ void d2_DestroyGuiElement(int);
 #define d2_DestroyElement d2_DestroyGuiElement
 #else
 #define SLOT_INPUT_BILD_INDEX(h) (*(int*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[h].value_088))
-#define SLOT_INPUT_ARG1 g_102d150
-#define SLOT_INPUT_ARG2 g_102d29c
+#define SLOT_INPUT_ARG1 d2_SlotInputArg1
+#define SLOT_INPUT_ARG2 d2_SlotInputArg2
 #endif
 
 /* ADDRESS: GOLDDE 0x005c20a0 */
