@@ -26,8 +26,22 @@ typedef char request_excluded_check[offsetof(REQUEST, excluded) == 0x1c ? 1 : -1
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d3/d3_object.h"
-extern int d2_CurrentWindowId, g_14b59e8, g_14b59ec;
-extern int g_14b59fc, g_14b5a00, io_RightButtonReleased;
+extern int d2_CurrentWindowId, io_RightButtonReleased;
+#ifdef REBREW_GOLD
+#include "Develop/Units/vfs/txt_text_entries.h"
+#define g_14b59e8 ((int) txt_TextEntries[0x41b2])
+#define g_14b59ec ((int) txt_TextEntries[0x41b3])
+#define g_14b59f0 (&txt_TextEntries[0x41b4])
+#define g_14b59fc ((int) txt_TextEntries[0x41b7])
+#define g_14b5a00 ((int) txt_TextEntries[0x41b8])
+#define d2_CenterDialogWindows d2_CenterTopLevelWindows
+#define d2_InitWindowBounds d2_UpdateWindowSpriteBounds
+#define d2_SetElementEnabled d2_SetElementEnabledVisibility
+#define d2_DestroyForm d2_FreeWindowSlot
+#else
+extern int g_14b59e8, g_14b59ec, g_14b59fc, g_14b5a00;
+extern char *g_14b59f0[2];
+#endif
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int d2_DialogButtonAction, d2_CurrentElementId, gm_TargetPersonTypeMask, gm_TargetPersonFilter;
 extern volatile unsigned int gm_GameTicks;
@@ -35,7 +49,6 @@ extern volatile unsigned int gm_GameTicks;
 extern char *d2_FileObjTable, *d2_Controls;
 #endif
 extern char d2_WindowMetricsView[], str_dollar_C[];
-extern char *g_14b59f0[2];
 
 void d2_ShowGreenMessageBox(int, int, int);
 int d2_LoadForm(int, int, char *);
@@ -92,15 +105,21 @@ void d2_RunZigeunerBlutracheDialog(void *arg)
     d2_SetForm(window, 0);
     d2_InitWindowBounds(d2_CurrentWindowId);
     d2_SetForm(window, 1);
-    items[0].x = (*(int *)(d2_WindowMetricsView + d2_CurrentWindowId * 972) - *(short *)(d2_FileObjTable + 0x1ebd8)) / 2;
+#ifdef REBREW_GOLD
+#define WINDOW_WIDTH (*(short *)(d2_WindowMetricsView + d2_CurrentWindowId * 964))
+#else
+#define WINDOW_WIDTH (*(int *)(d2_WindowMetricsView + d2_CurrentWindowId * 972))
+#endif
+    items[0].x = (WINDOW_WIDTH - *(short *)(d2_FileObjTable + 0x1ebd8)) / 2;
     items[0].y = 30;
-    items[1].x = (*(int *)(d2_WindowMetricsView + d2_CurrentWindowId * 972) - *(short *)(d2_FileObjTable + 0x1ebd8)) / 3 - 10;
+    items[1].x = (WINDOW_WIDTH - *(short *)(d2_FileObjTable + 0x1ebd8)) / 3 - 10;
     items[1].y = 125;
-    items[2].x = (*(int *)(d2_WindowMetricsView + d2_CurrentWindowId * 972) - *(short *)(d2_FileObjTable + 0x1ebd8)) * 2 / 3 + 10;
+    items[2].x = (WINDOW_WIDTH - *(short *)(d2_FileObjTable + 0x1ebd8)) * 2 / 3 + 10;
     items[2].y = 125;
-    items[3].x = (*(int *)(d2_WindowMetricsView + d2_CurrentWindowId * 972) - *(short *)(d2_FileObjTable + 0x1ebd8)) / 3 - 100;
+    items[3].x = (WINDOW_WIDTH - *(short *)(d2_FileObjTable + 0x1ebd8)) / 3 - 100;
     items[3].y = 220;
-    items[4].x = (*(int *)(d2_WindowMetricsView + d2_CurrentWindowId * 972) - *(short *)(d2_FileObjTable + 0x1ebd8)) * 2 / 3 + 100;
+    items[4].x = (WINDOW_WIDTH - *(short *)(d2_FileObjTable + 0x1ebd8)) * 2 / 3 + 100;
+#undef WINDOW_WIDTH
     items[4].y = 220;
     d2_SetForm(window, 3);
     d2_CreateButtonRow(d2_CurrentWindowId, 0, buttons, 2, g_14b59fc, g_14b5a00);
@@ -119,12 +138,21 @@ void d2_RunZigeunerBlutracheDialog(void *arg)
                 d2_DrawPersonCard(items[i].x, items[i].y, d2_CurrentWindowId, 0x54, &items[i], 1);
                 if (i < count) {
                     d2_SetElementEnabled(items[i].control, 1);
+#ifdef REBREW_GOLD
+                    d2_Controls[items[i].control].f4c = 1;
+                    d2_Controls[items[i].control].flags = 3;
+                    *(char**) ((char*) &d2_Controls[items[i].control] + 0x2e8) = items[i].entity;
+                    *(int*) ((char*) &d2_Controls[items[i].control] + 0x50) = 0;
+                } else {
+                    *(int*) ((char*) &d2_Controls[items[i].control] + 0x50) = 1;
+#else
                     ((D2_CONTROL_TL*) d2_Controls)[items[i].control].value_05c = 1;
                     ((D2_CONTROL_TL*) d2_Controls)[items[i].control].flags_1d0 = 3;
                     *(char**) (&((D2_CONTROL_TL*) d2_Controls)[items[i].control].associated_object) = items[i].entity;
                     ((D2_CONTROL_TL*) d2_Controls)[items[i].control].value_060 = 0;
                 } else {
                     ((D2_CONTROL_TL*) d2_Controls)[items[i].control].value_060 = 1;
+#endif
                 }
                 cost += (items[i].entity && i) ? (amt_GetRoleLevel((unsigned char)items[i].entity[0x166]) / 3 + 2) : 0;
             }
