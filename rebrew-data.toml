@@ -89911,481 +89911,925 @@ type = "const float"
 name = "flt_neg_1_0"
 size = 4
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x10024330".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "cd0aeac5c1b89aa77552f67bafda04f7b72c3db81e876fd99d3a218a05ff6a8c"
+definition_hash = "4956c51b8431822947094d35ea2db5ca37abfefb54ed58a62550a1a0cf50d87c"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x100246a8"]
 type = "const float"
 name = "flt_1000_0"
 size = 4
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x100246a8".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "7c40bb0d63aea17dc38fc74e4d4641405bb935b348002242236ac5bf5a88f12a"
+definition_hash = "b0cf95acdd311377d2c6eb9bc2a5eb002bf152c7309374058e6741a32711e898"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x100246c8"]
 type = "const float"
 name = "flt_252_0"
 size = 4
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x100246c8".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "8dc9644aa881777d3453dc910b1a7ee46f845e75a02aafa0ce9d59bb14a2797c"
+definition_hash = "c0ea889191d9e8c474d36432bc93f02b06d0cf8681bece622551c7fdf96f14ab"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x100246d8"]
 type = "const float"
 name = "flt_0_33"
 size = 4
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x100246d8".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "95dba472192d620536de3fbb6b1b9cfa2ec4244b2b96e1877a96a4040dc14072"
+definition_hash = "fe91b039c33e44efa1574d38a682f6030e3e4c5508ed1827b4f20d0c479d1716"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x100246dc"]
 type = "const float"
 name = "flt_0_2"
 size = 4
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x100246dc".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "2549c813cc917fdc3dc0ab6702209855fc76e79d1db2de95e550e1128aa3f404"
+definition_hash = "581499108c91d28a3b74d50349d2cc7cfd71378a00415c76185d39146b4617a2"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x100246e0"]
 type = "const float"
 name = "flt_2_0"
 size = 4
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x100246e0".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "fe2e5a22781eebb3d41b53487d2d50cf9147cf63cc4d22466a19cfae3e6f4c16"
+definition_hash = "88f3d8d849029408dc9bb7e125086f5f882f0b4c33f3a70e1cb31caf8f73c009"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x1002474c"]
 type = "const float[4]"
 name = "g_output_share"
 size = 16
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "EXACT"
 
+["SERVERDE.0x1002474c".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "3e16ec7a25ec49f73629c85c76d7ce8fa5bdee0c176872338028aff4928ddb77"
+definition_hash = "f46da7b74dc70091a55b8b79f3fec40081483655028baeedfdd688a537e6afb2"
+built_va = "0x1002474c"
+placement_method = "link-symbol"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x1002476c"]
 type = "const int[4]"
 name = "gm_PowerOfTwoMasks"
 size = 16
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x1002476c".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "9e2a6ba503782a4461cd105bb8c80cc19af21f29a3139b24aa4913b5a6629e7e"
+definition_hash = "a7b18bd00336d8ac3f1dbff0c7b7ef2e3440aa274fdfa1a50ce4bf8c9c7e9bf9"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x1002479c"]
 type = "const int[4][4]"
 name = "gv_SlotWorkerCountTable"
 size = 64
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x1002479c".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "9986f364e0c17608468640c092cb5157cfbebbdb7468aead61e92b37d7136338"
+definition_hash = "141828f1cf1c0427e6606f0cb4fd0612f8c368dfd15d55898570d7c3b4a0cd2f"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x100247dc"]
 type = "const float"
 name = "flt_42_0"
 size = 4
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x100247dc".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "d58d3b669a32415c8bd46684e574a44b74a86b4b4866608befc0c250d0919980"
+definition_hash = "e3c116686d9c126e6347572c5b9edfb5efa0ac81666ba787a839bb6505b064c7"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x100247e4"]
 type = "const float"
 name = "flt_8_0"
 size = 4
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x100247e4".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "2ce3c00b62442a9273715b3429faba8b4719e72dc58d16a8530f1488b9253eb7"
+definition_hash = "ce4da861766902a461feceb6f2d06856cc90b793918bab58c6b96a52607f94bb"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x10024fc0"]
 type = "const double"
 name = "dbl_inv_720"
 size = 8
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x10024fc0".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "3c3ec72e32c055e08cd7aa8057b6f731547909118300546479239b4b487b121c"
+definition_hash = "8b812744abd59bd207549b382d42d2856847bf1aa7c4f2c89c4f9ac5d6644f8a"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x10024fc8"]
 type = "const float"
 name = "flt_896_0"
 size = 4
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x10024fc8".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "8b3d425c2625165adc663c6d0f8921ab5e4c94e25f8723397cb32f4a6b80bdf7"
+definition_hash = "bec8b49938043e38e9ad2d82791ac5a0c1636b5f55977954031beda4d6c905b6"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x10024fd0"]
 type = "const float"
 name = "flt_2_2"
 size = 4
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x10024fd0".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "93863796994650458c30cccd5c37cc0e019e8d4f9e693663d7f6f5aa120bc1b9"
+definition_hash = "a7b72fd6b6a582619581bb8ebff6e7d5765d22312c1ac4efbda78d683ea4650e"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x10024fd4"]
 type = "const float"
 name = "flt_1_5"
 size = 4
 section = ".rdata"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x10024fd4".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "c3f615163c490894fcde94c4270b5d14fafed3f800b814c421e197ea6d994b3c"
+definition_hash = "620b93377ed2acf6e810cc2dff6a6d16b2c28f791ee5311ce36274d23c6744d1"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x10026040"]
 type = "int[3]"
 name = "g_log_level_table"
 size = 12
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "EXACT"
 
+["SERVERDE.0x10026040".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "17ea89610642af3d7472635e4e969b469b6392f68b0498a78b76a4b7ec098c17"
+definition_hash = "9d3e009cbecf7cf6287c997e55fb7f94aa74c17c5c13304fbc51b24ee2f12593"
+built_va = "0x10026040"
+placement_method = "link-symbol"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x10026050"]
 type = "char[3][32]"
 name = "g_log_format_table"
 size = 96
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "EXACT"
 
+["SERVERDE.0x10026050".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "671c3dffb177780ba2246aea6e95aef171e10a4bbdfe961240ff04f3ee41f091"
+definition_hash = "562f6fc7f411e710a2a7b52ce38113b30fd5db2e955ef1cbb631385683020d17"
+built_va = "0x10026050"
+placement_method = "link-symbol"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x100260b0"]
 type = "char[2]"
 name = "g_log_newline"
 size = 2
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "EXACT"
 
+["SERVERDE.0x100260b0".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "49ceaed4d14f49e074c62895f1f39e9ee77494eed99eb846f1299d35e450421d"
+definition_hash = "41dcde3d8d77490612d792ea7011d7c73db9b45beb7dc8e62322c4ca9acfa57e"
+built_va = "0x100260b0"
+placement_method = "link-symbol"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x100260c8"]
 type = "const char[6]"
 name = "s_fmt_path_join"
 size = 6
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x100260c8".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "654b075ca936aad2abb4159706b61f7c20c7e1487ba6f545700bac020aa38cac"
+definition_hash = "9f566fe71dfa8be2669240d2b4aff206c96750e41edb60f54f8bac3997936090"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x10026294"]
 type = "const char[27]"
 name = "s_LogFile_has_been_deleted"
 size = 27
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x10026294".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "92767b150005823311ea6c98519c4945d9bdc66c5d9e727b31868af041cf9517"
+definition_hash = "044f6b9f7bad1e82f0fd7fac7dcf4632226d591be34f45ae48cd4ffc3fba1144"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x100262b8"]
 type = "const char[80]"
 name = "s_error_log_banner"
 size = 80
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x100262b8".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "f9e98a86dad28f9b3c55b5aa8b0b3bf1b67ff4a1d6cecf2d5f45aba92e2f415a"
+definition_hash = "c9b24858b7e6e352580940635ac2c4d580b6112c2d47ca14a531a42b086bc238"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x10027688"]
 type = "const uInt[17]"
 name = "zlib_InflateBitMasks"
 size = 68
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x10027688".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "049a6ecb96b33dc7d8b3d787f36009116852052654943f4210a5b745a5d86a58"
+definition_hash = "fd9b5b332d59350d9459bcdd2685c5ea0486f361aced50aa1aae44cc81dc08ba"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x100282b8"]
 type = "char[52]"
 name = "str_amt_fio_LoadAemter_count_read_is_i_expected"
 size = 52
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x100282b8".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "c4b336cdff1a87c2dbdc15154bd9eca0ec85165c02eddb541e8cd60f0eae5bbf"
+definition_hash = "826e3494fcd613e6be18a34970100971008e3e2d21b0bfc6079dfda210ec51e3"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x1002a9c0"]
 type = "char[7]"
 name = "str_ls_tmp"
 size = 7
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x1002a9c0".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "7f41654f0ef43e651e24ca35e2c4bc939a8c3e97f2a6bc0b5f05273c3bee99e6"
+definition_hash = "3f20a1c0f52c4dd4da94041f2a4e95e559c21c8229b789048f5b797370d0ef7f"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x1002dcc4"]
 type = "int"
 name = "gm_NextEntityId"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x1002dcc4".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "93a3a1b20592a974c1246b0004867de9280b77a48c4be23b1867de8fffd8fe63"
+definition_hash = "a6355e1be4e8392dd72e512a4a968d8c364003a747c2e71a1ca823bea5d23f7a"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x1002dcec"]
 type = "int"
 name = "gm_QueryFilterMaxId"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x1002dcec".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "a9609c0df5d38b43be55c0e57b34bb9d2068fb19cc844c3a45322ffd6189662b"
+definition_hash = "85ebbf054f4334b32a48d5db0f6ad6ad1eb1e69df540f38faa1e40e7aae7c2db"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x1002dcf0"]
 type = "unsigned int"
 name = "gm_QueryFilterOwner"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x1002dcf0".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "a3b4be5eb704f759d81b0634212420d5d2dedbcc562832165b8178be86f7091c"
+definition_hash = "1db1950901fdeaad63e34a378b23d721e28827c85f5e6e56b3fad1b77dc520f9"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x1002dcf4"]
 type = "unsigned short"
 name = "gm_QueryFilterType"
 size = 2
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x1002dcf4".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "93f2b6e54d734c330ea58dadb96c5314159ac57ba0bf88f499103f40df74e429"
+definition_hash = "6f9fb0bccd2385b4c565e65f798c8001b960c656ade996111927c4b8a96c0780"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x1002dcf6"]
 type = "unsigned char"
 name = "gm_QueryFilterState"
 size = 1
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "EXACT"
 
+["SERVERDE.0x1002dcf6".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "aa8985734a0899c736b027a2d250ed48cbd84a1e806505aa86c1476926f98bee"
+definition_hash = "b55addafb6bb1eba04f6d0d6c5cfa5d52f79d505ac83df366beb06c4b2e9d0c9"
+built_va = "0x1002dcf6"
+placement_method = "link-symbol"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x1002e0e4"]
 type = "char[54]"
 name = "str_gm_AddObjekt_Parent_not_found_ObjProt_i_Meng"
 size = 54
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x1002e0e4".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "df2c5162ded159d30a38c9e7da26a0021054cbdb0fa7ab6c638f2aac0951bdbc"
+definition_hash = "a5315291c7621680bf333d1a23cc25dfb6f03e14cbc9089cb4ea752536cc4dc0"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x100308c4"]
 type = "unsigned short **"
 name = "crt_CtypeTablePtr"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x100308c4".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "257a5bd7670ca016fe9ab3aea3283f22cc9588a6f1aaa21d7169b9d4b97765b8"
+definition_hash = "76c7428817c54314ea70b0cf5a9823fed81ebc0446c57247959e7b2eb0503c90"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x10030ad0"]
 type = "int"
 name = "crt_MbCurMax"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x10030ad0".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "40d29ddda29b121f3d0e6a2f44bfd93252b3fba9ee13ee1f974db708b17d20a5"
+definition_hash = "0ed9a9329022127f8ad5896257cd54991bb2d59d6fdabe37a9995c2c0ec7375c"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x10031200"]
 type = "void (*)(void)"
 name = "err_PanicCallback"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x10031200".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "1b011a722c74a06c14c8c4d41ed3ac381fb37cd1e7a20a71da3b414c6ff53f5c"
+definition_hash = "baa1710fa48cd1d65af001915d2e2f6c5de1a6ea6c988dda3b99d408a1cee429"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x10031208"]
 type = "unsigned int"
 name = "err_LogOutputFlags"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x10031208".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "d486d17b33d675ca19d6bdaae67ecac3c3b31749808882ebdc9438898f58b5c7"
+definition_hash = "1de20db325d26aefbbb967dd8d457acd73ca8d6372dabdaceab7095e19a3d915"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x10031214"]
 type = "int"
 name = "m_TrackedSlotCapacity"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x10031214".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "653d84fb26c917c360b35a4a4b792b8cfba9675863bcced75a6eada57e5383ec"
+definition_hash = "a606527770cb40526679683a3426c2fe14d1fa9c5dd542695700eef333981c6b"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x10031218"]
 type = "int"
 name = "m_AllocatedBytes"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x10031218".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "c9084f2ff966075b0d56be42ae53dff9a69356a0aba04e1a7bf3c59c0a2aac7f"
+definition_hash = "2394f0de7c1ff15afb995b3f9a2e06bee27088a2f39ef42b2546a05e10c17cfb"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x1003121c"]
 type = "int"
 name = "m_AllocatedBlockCount"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:41:22+00:00"
+status = "EXACT"
 
+["SERVERDE.0x1003121c".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "308210ac426b01feee5d991eec51339237b2dffeaf3c8c6d6d37821b31cdb1fd"
+definition_hash = "7fd33169c9d03f2988f1cebc951cffa81348bfdf6fe134bba5f9283b008c5c3d"
+built_va = "0x1003121c"
+placement_method = "link-symbol"
+measured_at = "2026-12-05T03:41:22+00:00"
 ["SERVERDE.0x10031220"]
 type = "int"
 name = "m_PeakBytes"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:41:22+00:00"
+status = "EXACT"
 
+["SERVERDE.0x10031220".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "c0707b7a4a6b6b020d1712633a7970cd9d438e4e7f718ba71affb286e519ea22"
+definition_hash = "bb8f70e64591444e9f54e274ad682ca8983d7e633b067a05a55fbf16d1fc3e0d"
+built_va = "0x10031220"
+placement_method = "link-symbol"
+measured_at = "2026-12-05T03:41:22+00:00"
 ["SERVERDE.0x10031224"]
 type = "int"
 name = "m_PeakBlockCount"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x10031224".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "68d6afd70ef74410230eb95c44bd9f9ef0333e519aa422428965625233f02f15"
+definition_hash = "3c37b6a71eca1b829ce8d54e60f4c9290a5b33f80d95da7d1e4ab916d47be1f1"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x10031228"]
 type = "int"
 name = "m_AllocationBalance"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:41:22+00:00"
+status = "EXACT"
 
+["SERVERDE.0x10031228".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "28d8d368b1fa89ed71285e7224df9062122400cd08d36b207211f8ad034e90fc"
+definition_hash = "10d7881edf4902aad585c8f138a44c54becb833586a2e6e0d6c0513caa0fe603"
+built_va = "0x10031228"
+placement_method = "link-symbol"
+measured_at = "2026-12-05T03:41:22+00:00"
 ["SERVERDE.0x1003122c"]
 type = "int"
 name = "m_ReportGroupsOnShutdown"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x1003122c".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "c85a814e6a11d5c2f365d18b0403818e7667aa941344ed85cbd1ac582a937949"
+definition_hash = "2039c89b67cb0f265b7f690301c15878ee435c34ff6923ef5b449fc660d4db6b"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x10031230"]
 type = "TRACKED_MEMORY_BLOCK *"
 name = "m_TrackedSlotArray"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:10:11+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x10031230".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "b3ab5f8d9115dacdfc21eb6c3802b251b186381824c6280a8ee273bfe5b673cb"
+definition_hash = "af2fbb733080b21a95a19b574eec6eea20c366e81816ca9a0009e4ada4ca044f"
+measured_at = "2026-12-05T03:10:11+00:00"
 ["SERVERDE.0x10031268"]
 type = "int"
 name = "vfs_OpenStreamCount"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:41:22+00:00"
+status = "EXACT"
 
+["SERVERDE.0x10031268".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "b6c2ac27af099ca1efa41fff995915bf76a1fca03e4e4bec50a81e5e01eb1ce9"
+definition_hash = "d0db5d049d6402c41484c3ee03cc0ee5f4b526d8e88b9060d42fd9c1ce901543"
+built_va = "0x10031268"
+placement_method = "link-symbol"
+measured_at = "2026-12-05T03:41:22+00:00"
 ["SERVERDE.0x1003201c"]
 type = "int"
 name = "gm_DynastySequenceCounter"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T02:40:13+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x1003201c".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "273cb92bbcda13e8ff4c59352ae26fdcfa71886ac309d5c043403930e13f9a6d"
+definition_hash = "18be3cc7ec32f7862613109e55f9e8a727ab78c71ad63b71b113d5ab878214bc"
+measured_at = "2026-12-05T02:40:13+00:00"
 ["SERVERDE.0x10032020"]
 type = "int"
 name = "gm_CurrentHumanFamilyCount"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:41:22+00:00"
+status = "EXACT"
 
+["SERVERDE.0x10032020".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "9980cb73e189fa4d7a31a2af4499f99b1296d9aebc15346211028954378fd849"
+definition_hash = "6cb4f80c074ccdb8daeb13f39847c8a2d28ace01a1c51f9b2739a60f5b13902e"
+built_va = "0x10032020"
+placement_method = "link-symbol"
+measured_at = "2026-12-05T03:41:22+00:00"
 ["SERVERDE.0x10032024"]
 type = "int"
 name = "gm_CitizenCount"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T02:40:13+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x10032024".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "bb3ae2f0d574135ec49e0608ce7f211e297fd9d37682c71ac2855f2df05eea3b"
+definition_hash = "224c3d79e5f6488165a33eae9a76da0b40c5b0f7cd7e5e10fcb3f64ea7676024"
+measured_at = "2026-12-05T02:40:13+00:00"
 ["SERVERDE.0x10032040"]
 type = "int"
 name = "gm_QueryLimit"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T02:40:13+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x10032040".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "759f39a2192f221532c450f52e73491c142c3b4ead9ffbd3fd574cca6bd9810c"
+definition_hash = "3bbe4c395dd26ea3dcc0af5d46fe6709103ae93f68f44e6a0f98445d12f05337"
+measured_at = "2026-12-05T02:40:13+00:00"
 ["SERVERDE.0x10032044"]
 type = "unsigned char"
 name = "gm_QueryActive"
 size = 1
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:41:22+00:00"
+status = "EXACT"
 
+["SERVERDE.0x10032044".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "516d898138acef3898c7ef169b67bcbffd4d54f581daf057b607daec017d89c6"
+definition_hash = "7dbc3252b87d86700a58a1465d71694cac39fb7e22d2a540789b8d5cdebc4ab0"
+built_va = "0x10032044"
+placement_method = "link-symbol"
+measured_at = "2026-12-05T03:41:22+00:00"
 ["SERVERDE.0x10032048"]
 type = "int"
 name = "gm_QueryResultCount"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T02:40:13+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x10032048".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "12291bdec87b775d24c3a161c1765a67a5d5394cae283b8fcb8bbb697f12db10"
+definition_hash = "12a72bdbec3f1b467dc05f13fda928907a8d9d0ff11cf822a428a49f83cfed61"
+measured_at = "2026-12-05T02:40:13+00:00"
 ["SERVERDE.0x1003204c"]
 type = "unsigned char"
 name = "gm_QueryFilterFlag1"
 size = 1
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T02:40:13+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x1003204c".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "40c259b9f5ba8ef8eeb698f8ec36d122a10582f81d4423fad7932158e6ba7064"
+definition_hash = "43f85918fba95f6f071e212e124b255ebec367c4982956d991fead9041234d68"
+measured_at = "2026-12-05T02:40:13+00:00"
 ["SERVERDE.0x1003204d"]
 type = "unsigned char"
 name = "gm_QueryFilterFlag2"
 size = 1
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T02:40:13+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x1003204d".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "b23a2668f515e9ca7eece9b309819c9ddb806e6daefd10ecbbab6e7353ee42b0"
+definition_hash = "02427e52ca6df33f5672d95657baf2321b91f06d657679d76e84b77d466a5215"
+measured_at = "2026-12-05T02:40:13+00:00"
 ["SERVERDE.0x1003204e"]
 type = "unsigned char"
 name = "gm_QueryFilterFlag3"
 size = 1
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T02:40:13+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x1003204e".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "2ef322d65c529a07ea8082a35330af382f16d9460892c873e7807ea4a34b2924"
+definition_hash = "9112bce7fb3f2ee03bb10d065a1178ad8ecaefd7332784706e601f9aa7b6b95b"
+measured_at = "2026-12-05T02:40:13+00:00"
 ["SERVERDE.0x10032058"]
 type = "unsigned short *"
 name = "gm_QueryCursor"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T03:41:22+00:00"
+status = "EXACT"
 
+["SERVERDE.0x10032058".verification]
+status = "EXACT"
+writer = "verify"
+input_hash = "a0507334c60de103dec6b1a630116fc5c4d67b12e310f23d88d31bd4c29a55dd"
+definition_hash = "d94b245c86bba19d14d68c9a056a102abd62fe42042b14ab7ed5c5c86b4fc201"
+built_va = "0x10032058"
+placement_method = "link-symbol"
+measured_at = "2026-12-05T03:41:22+00:00"
 ["SERVERDE.0x10032068"]
 type = "char *[8]"
 name = "gm_DuelistEquippedItems"
 size = 32
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T02:40:13+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x10032068".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "2ad2b531a78fe812feb5f092db805b1183106c7d85b3bc9b512d52e358f58169"
+definition_hash = "10db8275366608228f001afb1b803edc1b13417cf220c1330e1f2df5026023bb"
+measured_at = "2026-12-05T02:40:13+00:00"
 ["SERVERDE.0x100a5818"]
 type = "int"
 name = "gm_QueryMatchCount"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T02:40:13+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x100a5818".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "fd84fbe981a24ba66fd803e9130c965b253c2238f5ced3dd291b78178cedc555"
+definition_hash = "a7da628b2faa08e719cbffaa3b692e75204cab7624bdedd2369c74da468cb7b4"
+measured_at = "2026-12-05T02:40:13+00:00"
 ["SERVERDE.0x11760c80"]
 type = "struct ALLOC_GROUP_NODE"
 name = "m_AllocRoot"
 size = 40
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T02:40:13+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x11760c80".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "d5406511abb79402f2b745647efb63c9f4852520a6926f5e7c4d47176b4e4672"
+definition_hash = "1a702be414b0b133bf4087b647c300ed0421ef1f38aa71576a4b4051c1f1733d"
+measured_at = "2026-12-05T02:40:13+00:00"
 ["SERVERDE.0x11760cc0"]
 type = "char[8192]"
 name = "err_LogMessageBuffer"
 size = 8192
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T02:40:13+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x11760cc0".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "1864c4ec8acc69083e2602f12441fd4d69b4ac74f4be1cc37136c7e0fd39a31c"
+definition_hash = "b4f957c291f0ee3358bdaef01c9d7b8121471f39c6eb7ea7cf22ceace29ccdbd"
+measured_at = "2026-12-05T02:40:13+00:00"
 ["SERVERDE.0x11762cc0"]
 type = "HWND"
 name = "err_OwnerWindow"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T02:40:13+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x11762cc0".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "45dfacf32f59376186f51aa835a22f0bb32f82cf407012789937dd39c3a6acb1"
+definition_hash = "34c4b9172495c142663be59ae4746f1e7de6844b980435b0cebf210ec92d5f44"
+measured_at = "2026-12-05T02:40:13+00:00"
 ["SERVERDE.0x11762ce0"]
 type = "char[260]"
 name = "err_LogDirBuffer"
 size = 260
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T02:40:13+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x11762ce0".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "4b37e3df61be16d6cf5a06c75be244830319edd494dd3cc203813c0508a02064"
+definition_hash = "76fdc83b41d40c5da561a72c1e2fa60b86aacd358c878e81bf49327e5ea468e6"
+measured_at = "2026-12-05T02:40:13+00:00"
 ["SERVERDE.0x11762de4"]
 type = "int"
 name = "err_LogFileHandle"
 size = 4
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:29+00:00"
+updated_by = "verify"
+updated_at = "2026-12-05T02:40:13+00:00"
+status = "VERIFIED"
 
+["SERVERDE.0x11762de4".verification]
+status = "VERIFIED"
+writer = "verify"
+input_hash = "7cef13be4ece21673162dd1ddc6817583c13bd86d2fb22723f564c8165a95b3e"
+definition_hash = "bbf7a6066f0de3be73e58329fec74cc08b50e2b6598596606796240f493c71cc"
+measured_at = "2026-12-05T02:40:13+00:00"
 ["GOLD.0x006f0758"]
 storage_kind = "object"
 type = "ROUTING_NODE *"

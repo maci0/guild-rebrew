@@ -100,7 +100,7 @@
 #endif
 
 #if defined(REBREW_SERVERDE)
-char g_gap_de_bss_head[12] = {0};
+char g_gap_de_bss_head[4] = {0};
 #endif
 
 int m_TrackedCapacity = 0;
