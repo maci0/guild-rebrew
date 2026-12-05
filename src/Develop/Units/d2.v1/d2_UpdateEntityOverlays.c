@@ -7,7 +7,7 @@ typedef struct
 } Ent21c;
 // SIZE 0x21c
 
-extern int gm_SmallEntityTable[];
+extern char gm_SmallEntityTable[];
 
 void d2_OpenEntityStatusPopup(int, Ent21c*);
 
