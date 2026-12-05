@@ -14,7 +14,7 @@ typedef struct
 } D3_TERRAIN_PART;
 // SIZE 0x158
 
-typedef struct
+struct D3_TERRAIN_TEX
 {
 	int size;
 	int size2;
@@ -29,7 +29,7 @@ typedef struct
 	D3_TERRAIN_CELL cells[8][8];
 	char pad7f58[0x8035 - 0x7f58];
 	unsigned char nparts;
-} D3_TERRAIN_TEX;
+};
 // SIZE 0x8038
 
 #define PARTS(t) (*(D3_TERRAIN_PART**) ((char*) (t) + 0x7da0))

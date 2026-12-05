@@ -8,6 +8,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/client_scene_loader.h"
 extern int g_773d8c;
 extern char s_6ab7e4[];
 extern char s_6ab7cc[];
@@ -27,7 +28,6 @@ void d2_SetElementFont(int, int);
 int main_RunFrameLoop(void*, int);
 int io_AppendText(char*, ...);
 int d3sm_GetMemorySize(int);
-int d3_GetTerrainMemorySize(int, int);
 int d2_UpdateWindowDrag(char*);
 void d2_CloseWindow(int);
 
@@ -61,7 +61,7 @@ void d2_ShowMemoryStats(void)
 		v = d3sm_GetMemorySize(*(int*) (((char*)d3_ActiveScene) + 0xb0));
 		total += v;
 		io_AppendText((char*) ((int) s_6ab778), v);
-		v = d3_GetTerrainMemorySize(d3_CurrentFloor, 1);
+		v = d3_GetTerrainMemorySize((D3_TERRAIN_TEX*) d3_CurrentFloor, 1);
 		total += v;
 		io_AppendText((char*) ((int) s_6ab764), v);
 		v = d3_GetSceneMemorySize(0x1ff, 0x28, 0);

@@ -58,6 +58,11 @@ int d3_GetTextureMemorySize(char* a, int unused);
 #endif
 
 #ifndef REBREW_SERVER
+typedef struct D3_TERRAIN_TEX D3_TERRAIN_TEX;
+int d3_GetTerrainMemorySize(D3_TERRAIN_TEX* terrain, char flag);
+#endif
+
+#ifndef REBREW_SERVER
 void d3_PackTextureFlags(unsigned char* a, unsigned char* o1, unsigned char* o2);
 #endif
 

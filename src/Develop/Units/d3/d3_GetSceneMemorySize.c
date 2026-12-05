@@ -1,4 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
@@ -10,7 +11,6 @@ typedef struct Count {
 
 
 void d3_VisitSceneObjects(int, int, int, void*, void*);
-int d3_GetTerrainMemorySize(int, int);
 int d3sm_GetMemorySize(int);
 
 int d3_GetSceneMemorySize(int mask, int flags, char keep)
@@ -25,7 +25,7 @@ int d3_GetSceneMemorySize(int mask, int flags, char keep)
 	c.n = 0;
 	d3_VisitSceneObjects(d3_ActiveScene, 0, mask, d3_AccumulateObjectMemorySize, &c);
 	if ((flags & 0x200) != 0 && d3_CurrentFloor != 0) {
-		c.n += d3_GetTerrainMemorySize(d3_CurrentFloor, 1);
+		c.n += d3_GetTerrainMemorySize((D3_TERRAIN_TEX*) d3_CurrentFloor, 1);
 		r = c.n;
 	} else {
 		r = c.n;
