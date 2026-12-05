@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #pragma pack(1)
 // SIZE 0xa
-struct ref_fb5761 {
+struct LS_SAVED_SCENE_REF {
 	char type;
 	char pad[4];
 	int ref;
@@ -11,7 +11,7 @@ struct ref_fb5761 {
 };
 #pragma pack()
 
-extern struct ref_fb5761 g_fb5761[0x8000];
+extern struct LS_SAVED_SCENE_REF ls_SavedSceneRefs[0x8000];
 
 
 void d3_SelectSceneContext(int, int);
@@ -37,18 +37,18 @@ void ls_RebindSavedSceneRefs(void)
 	}
 	d3_SelectSceneContext(save, 1);
 	for (i = 0; i < 0x8000; i++) {
-		if (g_fb5761[i].ref != 0) {
-			if (g_fb5761[i].type == 1) {
-				g_fb5761[i].ref = gm_LookupEntityRecordById(g_fb5761[i].ref);
+		if (ls_SavedSceneRefs[i].ref != 0) {
+			if (ls_SavedSceneRefs[i].type == 1) {
+				ls_SavedSceneRefs[i].ref = gm_LookupEntityRecordById(ls_SavedSceneRefs[i].ref);
 			}
-			if (g_fb5761[i].type == 3) {
-				g_fb5761[i].ref = gm_FindRecordById(g_fb5761[i].ref);
+			if (ls_SavedSceneRefs[i].type == 3) {
+				ls_SavedSceneRefs[i].ref = gm_FindRecordById(ls_SavedSceneRefs[i].ref);
 			}
-			if (g_fb5761[i].type == 2) {
-				g_fb5761[i].ref = gm_SearchTable67(g_fb5761[i].ref);
+			if (ls_SavedSceneRefs[i].type == 2) {
+				ls_SavedSceneRefs[i].ref = gm_SearchTable67(ls_SavedSceneRefs[i].ref);
 			}
-			if (g_fb5761[i].type == 9) {
-				g_fb5761[i].ref = cut_FindCutsceneById(g_fb5761[i].ref);
+			if (ls_SavedSceneRefs[i].type == 9) {
+				ls_SavedSceneRefs[i].ref = cut_FindCutsceneById(ls_SavedSceneRefs[i].ref);
 			}
 		}
 	}
