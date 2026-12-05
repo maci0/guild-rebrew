@@ -1,8 +1,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-void d3_ReleaseSceneResourceRef(void*);
+#include "Develop/Units/d3/client_scene_resources.h"
 
 /* Inferred name; native reference count owns the stock geometry and textures. */
-extern char * d3_TextureBank;
 /* ADDRESS: GOLD 0x0044cd40 */
 void d3_ReleaseStockModel(char* model)
 {
@@ -23,7 +22,7 @@ void d3_ReleaseStockModel(char* model)
     for (i = 0; i < *(int*)(model + 0x4c); i++) {
         index = *(int*)(*(char**)(model + 0x48) + i * 0x38 + 0x24);
         if (index != -1 && released[index] == 0) {
-            d3_ReleaseSceneResourceRef(d3_TextureBank + index * 0x80);
+            d3_ReleaseSceneResourceRef(&d3_TextureBank[index]);
             index = *(int*)(*(char**)(model + 0x48) + i * 0x38 + 0x24);
             released[index] = 1;
         }
