@@ -559,6 +559,8 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d2.v1/GOLD.fcn_00585030.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c
     src/Develop/Unassigned/GOLD.fcn_004c9400.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_PropagateTextureAliasState.c
+    src/Develop/Unassigned/GOLD.fcn_00461130.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)
