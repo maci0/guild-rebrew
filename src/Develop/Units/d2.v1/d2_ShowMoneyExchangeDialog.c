@@ -22,9 +22,9 @@ extern char str_empty[];
 extern char str_locations_geldleihe_Wechsel[];
 extern char str_kredit[];
 extern char str_locations_geldleihe_geldleihe_WechselGebuehren[];
-extern int g_14ab710;
-extern int g_14ab718;
-extern int g_14ab6fc;
+extern int d2_ExchSameCurrencyText;
+extern int d2_ExchSuccessText;
+extern int d2_ExchTooltipText;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
@@ -100,9 +100,9 @@ void d2_ResetSelectedControl(void);
 #define EXCH_CLEAR d2_ClearSelectedControl
 #define EXCH_FORM str_locations_geldleihe_Wechsel
 #define EXCH_EMPTY str_empty
-#define EXCH_TOOLTIP g_14ab6fc
-#define EXCH_SAME_CURRENCY g_14ab710
-#define EXCH_SUCCESS g_14ab718
+#define EXCH_TOOLTIP d2_ExchTooltipText
+#define EXCH_SAME_CURRENCY d2_ExchSameCurrencyText
+#define EXCH_SUCCESS d2_ExchSuccessText
 #define EXCH_LOG str_kredit
 #define EXCH_REGIONS ADDR_8680B4
 #define EXCH_PLAYER_ID (*(int*)(gm_LocalPlayerSlot * 0x21c + gm_EntityIdField))

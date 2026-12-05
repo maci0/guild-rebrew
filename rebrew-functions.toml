@@ -680373,18 +680373,18 @@ blocker = "Application code — pending per-function decompilation"
 similarity = 68.82086167800453
 
 ["GOLDTL.0x005a59d0".verification]
-source_hash = "5e8d5807e664fe1f9624e30cdfa7c02963e470eb04e0c74cb49ba4c9b5828b2b"
+source_hash = "f279cba4f28254a40fb7b62053d449721213d71153cb1720963b9b4dde5b6497"
 reference_hash = "fa49abf16d668cfb914617a53b514c943a32224e60b680b018f5e7c965a1fa0b"
 reference_size = "2962"
-headers_hash = "857c9f24db270fa57d82ccbe0f20cac9dba6ee076ddc9545ba7d92d549f5a5e7"
-compiler_hash = "14421ca417ffb50386d5b9e43e48f91ec3cdc6fe69cb916bdee0669b86c82c03"
+headers_hash = "7b1fc1b6d50c764fc40b32335557b97cd3e206fdab4d58e5cab60e53db11a556"
+compiler_hash = "0806b27fa9e90e507a07676b89841c82bc790c568d1ee89f1a517a7a5b2142f9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5a59d0"
 context_hash = ""
 defines = "(none)"
-input_hash = "9957ed6ad3dd2b2bbcc36c4ddb25aec6170336c8ea06fd93aea0719849f01a0b"
+input_hash = "429610887a55a37009a0d53ec7def0b1028ad4044bfcfc58b71e25987046aabf"
 aligned_pairs = 607
 target_instructions = 884
 candidate_instructions = 880
@@ -680392,7 +680392,7 @@ hunks = 166
 similarity = 68.82086167800453
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-04T10:37:24+00:00"
+measured_at = "2026-12-05T11:31:57+00:00"
 
 [["GOLDTL.0x005a59d0".status_history]]
 old_status = "STUB"
