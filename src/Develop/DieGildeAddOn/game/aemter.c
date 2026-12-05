@@ -440,12 +440,7 @@ unsigned int amt_ValidateAndAssignOffice(unsigned int* arg1)
 	OFFICE_ROLE_TEMPLATE copy;
 	int i;
 	int j;
-#if defined(REBREW_SERVERDE)
-	unsigned char amt;
-#define OFFICE_AMT amt
-#else
 #define OFFICE_AMT (*(unsigned char*) &arg1)
-#endif
 	cmd = (unsigned char*) arg1;
 	rec = gm_LookupEntityRecordById(*(int*) cmd);
 	if (rec == 0)
@@ -476,25 +471,15 @@ unsigned int amt_ValidateAndAssignOffice(unsigned int* arg1)
 			return 0;
 		copy = g_office_role_templates[((OFFICE_SLOT*) g_office_slots)[i].mamt];
 #if defined(REBREW_SERVERDE)
-		if (copy.f0 != (int) OFFICE_AMT || copy.f10 == 0)
-			return 0;
-		if (((OFFICE_SLOT*) g_office_slots)[i].mplayerid != -1 ||
-		    ((OFFICE_SLOT*) g_office_slots)[i].status != 3 ||
-		    ((OFFICE_SLOT*) g_office_slots)[i].pcount >= 4 ||
-		    ((OFFICE_SLOT*) g_office_slots)[j].mplayerid != -1 ||
-		    ((OFFICE_SLOT*) g_office_slots)[j].pcount >= 4)
-			return 0;
-		rec[0x168] = OFFICE_AMT;
-		((OFFICE_SLOT*) g_office_slots)[i].pcount++;
-		((OFFICE_SLOT*) g_office_slots)[j].pcount++;
-		return 1;
+		arg1_alias = (unsigned int*) &arg1;
+		arg1_value = *(volatile unsigned int*) arg1_alias;
 #else
 		arg1_alias = (unsigned int*) &arg1;
 		arg1_value = *arg1_alias;
+#endif
 		f0v = copy.f0;
 		if (f0v != (int) (arg1_value & 0xff) || copy.f10 == 0)
 			return 0;
-#endif
 		{
 			int type_i;
 			int type_j;

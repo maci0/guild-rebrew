@@ -622,10 +622,10 @@ void gm_InitObjektHersteller(void)
 #if defined(REBREW_SERVERDE)
 	int* table_cursor; extern char g_minimum_manufacturer[]; extern char g_manufacturer_types[];
 	int i;
-	char* record_base;
 	int record_index;
+	unsigned short* comp_ptr;
 	int same_count;
-	int run_length;
+	volatile int run_length;
 	int prev_type;
 	char* record;
 	int entity_type;
@@ -637,13 +637,14 @@ void gm_InitObjektHersteller(void)
 		table_cursor++;
 	}
 
+	record_index = 0;
 	table_cursor = (int*) &g_minimum_manufacturer;
 	for (i = 0x2dc; i != 0; i--) {
 		*table_cursor = 0x58;
 		table_cursor++;
 	}
 
-	record_base = *(char**) &g_entity_type_table;
+	record = *(char**) &g_entity_type_table;
 	same_count = 0;
 	run_length = 0;
 
@@ -659,8 +660,6 @@ void gm_InitObjektHersteller(void)
 	((int*) g_manufacturer_types)[9] = 0x14;
 
 	prev_type = 0x58;
-	record_index = 0;
-	record = record_base;
 	do {
 		entity_type = *(unsigned char*) record;
 		if (entity_type != prev_type) {
@@ -674,8 +673,8 @@ void gm_InitObjektHersteller(void)
 					if (*(unsigned char*) scan != entity_type) {
 						break;
 					}
-					run_length++;
 					scan += 0x24d;
+					run_length++;
 					idx++;
 				}
 			}
@@ -685,7 +684,7 @@ void gm_InitObjektHersteller(void)
 
 		comp_count = 0;
 		if ((unsigned int) *(unsigned char*) (record + 0x22) > 0u) {
-			unsigned short* comp_ptr = (unsigned short*) (record + 0x23);
+			comp_ptr = (unsigned short*) (record + 0x23);
 			do {
 				unsigned short entry = *comp_ptr;
 				if (entry != 0xffff) {
@@ -1115,7 +1114,8 @@ int gm_Open(char* map_id)
 			slot_counter = slot_counter + -1;
 		} while (slot_counter != 0);
 #if defined(REBREW_SERVERDE)
-		*(char*) (g_entity_type_table + row_index * 0x24d + 0x21) += producible_count;
+		*(char*) (g_entity_type_table + row_index * 0x24d + 0x21) =
+			*(char*) (g_entity_type_table + row_index * 0x24d + 0x21) + (char) producible_count;
 #else
 		*(char*) (g_entity_type_table + row_index * 0x24d + 0x21) =
 			*(char*) (g_entity_type_table + row_index * 0x24d + 0x21) + producible_count;
@@ -4024,7 +4024,11 @@ void gm_KillSpieler(unsigned int index, int arg2)
 		do {
 			base_cursor = base;
 			for (j = 0; j < 8; j++) {
+#if defined(REBREW_SERVERDE)
+				if (*(volatile int*) base_cursor == *(volatile int*) (entity + 4)) {
+#else
 				if (*base_cursor == *(int*) (entity + 4)) {
+#endif
 					*base_cursor = -1;
 				}
 				base_cursor++;
@@ -4032,7 +4036,11 @@ void gm_KillSpieler(unsigned int index, int arg2)
 			base = (int*) ((char*) base + 0x21c);
 		} while ((int) base < (int) ((char*) &g_entity_ref_table + 0x65400));
 		memset(entity, 0, 0x21c);
+#if defined(REBREW_SERVERDE)
+		*(volatile unsigned short*) entity = 0xffff;
+#else
 		*(unsigned short*) entity = 0xffff;
+#endif
 		*(int*) ((char*) &g_entity_id_field + index * 0x21c) = -1;
 		/* Written as a dword loop, not memset: msvc6 expands both to the same
 		 * `rep stosd`, but only this form sets edi before ecx as the original
@@ -5340,15 +5348,12 @@ short* gm_GetEntityTableEntry(char* param)
 		if ((*(unsigned short*) (param + 0x50) & 0x8000) != 0) {
 			table_index = *(unsigned short*) (param + 0x50) & 0xf;
 #if defined(REBREW_SERVERDE)
-			if (table_index < 0 || table_index >= 0x10) {
-				return (short*) 0;
+			if (table_index >= 0 && table_index < 0x10) {
 			}
-			return (short*) (&g_entity_base[table_index * 0xac]);
-#else
+#endif
 			if (table_index >= 0 && table_index < 0x10) {
 				return (short*) (&g_entity_base[table_index * 0xac]);
 			}
-#endif
 		}
 	}
 	return (short*) 0;

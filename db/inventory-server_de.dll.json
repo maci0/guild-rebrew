@@ -2777,7 +2777,7 @@
   },
   {
     "va": 268518128,
-    "size": 626,
+    "size": 625,
     "name": "fcn.100142f0",
     "extent_history": [
       {
@@ -2793,6 +2793,13 @@
         "reason": "Trailing 0x90 alignment padding (14B on gm_Open, 2B on gv_ExAllocGraveyardWorker)",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-12-05T01:09:32.720507+00:00"
+      },
+      {
+        "old_size": 626,
+        "new_size": 625,
+        "reason": "0x10014560 is ret (c3), followed by 15 bytes of 0x90 nop padding",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T01:29:46.533501+00:00"
       }
     ]
   },
