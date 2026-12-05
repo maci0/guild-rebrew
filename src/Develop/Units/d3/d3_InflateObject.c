@@ -1,8 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
-extern unsigned int d3_TextureBankCount;
-extern void* d3_TextureBank;
 
 typedef struct {
     char prefix[0x40];
@@ -37,16 +36,6 @@ typedef struct {
     char** materials;
 } INFLATED_BANK;
 
-typedef struct {
-    char pad00[0x68];
-    unsigned char f68;
-    char pad69[3];
-    unsigned char alpha;
-    unsigned char pad6d;
-    unsigned char flags;
-    char pad6f[0x11];
-} D3_MATERIAL;
-
 typedef union {
     unsigned int u32;
     struct {
@@ -63,7 +52,7 @@ void d3_InflateObject(char* object)
     INFLATED_BANK* bank;
     INFLATED_FACE* face;
     char* source;
-    D3_MATERIAL* material;
+    SCENE_RESOURCE* material;
     int* mapping;
     int group;
     unsigned char fresh_faces;
@@ -148,14 +137,14 @@ void d3_InflateObject(char* object)
             if (*(int*)(face->source + 0x24) >= 0) {
                 material_index = mapping[*(int*)(face->source + 0x24)];
                 if (material_index < 0) {
-                    material_index = (D3_MATERIAL*)bank->materials[next_material++] - (D3_MATERIAL*)d3_TextureBank;
+                    material_index = (SCENE_RESOURCE*)bank->materials[next_material++] - d3_TextureBank;
                     mapping[*(int*)(face->source + 0x24)] = material_index;
                 }
-                face->material = (char*)((D3_MATERIAL*)d3_TextureBank + material_index);
-                material = (D3_MATERIAL*)face->material;
-                if (material->alpha < 0xff || (material->flags & 3)) {
+                face->material = (char*)(d3_TextureBank + material_index);
+                material = (SCENE_RESOURCE*)face->material;
+                if (material->alpha < 0xff || (material->color_flags & 3)) {
                     color.bgra.a = material->alpha;
-                    if (material->flags & 1) {
+                    if (material->color_flags & 1) {
                         color.bgra.b = material->alpha;
                         color.bgra.g = material->alpha;
                         color.bgra.r = material->alpha;
@@ -169,9 +158,9 @@ void d3_InflateObject(char* object)
                         face->vertex[j]->specular = color.u32;
                     }
                 }
-                face->flags = (face->flags & 0xf7) | ((material->f68 & 1) << 3);
+                face->flags = (face->flags & 0xf7) | ((material->flags & 1) << 3);
                 for (j = 0; j < 3; j++) {
-                    face->vertex[j]->mode = material->f68 & 1;
+                    face->vertex[j]->mode = material->flags & 1;
                 }
             } else {
                 face->material = 0;

@@ -13,7 +13,11 @@ typedef struct SCENE_RESOURCE {
 	void *com60;
 	void *com64;
 	unsigned char flags;
-	char pad69[7];
+	char pad69[3];
+	unsigned char alpha;
+	char pad6d;
+	unsigned char color_flags;
+	char pad6f;
 	unsigned char byte70;
 	unsigned char byte71;
 	char pad72[2];

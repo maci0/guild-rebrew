@@ -803004,18 +803004,18 @@ blocker = "Application code — pending per-function decompilation"
 similarity = 96.82539682539682
 
 ["GOLD.0x0043dbc0".verification]
-source_hash = "3de406637b40252af85a909fba22daafd4c6d52114b6882fed782b65a74f92ad"
+source_hash = "e7f9f510c16072f21ea09b472fe0e3300b3655b28b9c03491c6e1f10d19c54d0"
 reference_hash = "33e61fc99f4d945a7cfb84712419de2879583da4d9806b16e043cfb5d85f48cd"
 reference_size = "748"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "2007364c4102af72ad5c122cc437b0af08ce6759a9bd0a7220853c5c55607f3a"
+headers_hash = "3514035bd5374c3091c5e96daa9a480e87f92ddcf9f760ca78d93901814cd4c8"
+compiler_hash = "a5d9972e7c1dc56c7bfac3433ced39c7cbbb5984b9d1206fe734bbd539409a57"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x43dbc0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "99cc1f3928069c44301a47e1b99984b768474fc1075f8ed19ee8fe62fcd19c6f"
+input_hash = "2d8c99b61606f2d56505aa368eaa9f2cdaa1ef7fdc88c3f8399581bdbde32e7c"
 aligned_pairs = 244
 target_instructions = 252
 candidate_instructions = 252
@@ -803023,7 +803023,7 @@ hunks = 5
 similarity = 96.82539682539682
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-03T01:24:40+00:00"
+measured_at = "2026-12-05T17:18:00+00:00"
 
 [["GOLD.0x0043dbc0".binding_history]]
 action = "retire"
