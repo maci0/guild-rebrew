@@ -143,24 +143,37 @@ function(rebrew_load_target_inputs image edition)
   set(${edition}_EXTERNAL_LIBS "${REBREW_EXTERNAL_LIBS}" PARENT_SCOPE)
 endfunction()
 
-# LIB stamps the export directory. LINK stamps the PE header separately.
-function(rebrew_server_exports target image subdir)
+# Track the reference image and give LINK its original PE timestamp.
+function(rebrew_use_native_link_time target image)
   execute_process(
     COMMAND "${REBREW_BIN}" binary pe --target "${image}" --json
     WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
     OUTPUT_VARIABLE pe
     COMMAND_ERROR_IS_FATAL ANY)
-  string(JSON reference GET "${pe}" binary)
   string(JSON link_epoch GET "${pe}" timestamp)
-  string(JSON export_epoch GET "${pe}" export_timestamp)
-  foreach(epoch IN ITEMS "${link_epoch}" "${export_epoch}")
-    if(NOT "${epoch}" MATCHES "^[0-9]+$" OR epoch GREATER 2147483647)
-      message(FATAL_ERROR "${image}: native Wine clock requires a timestamp in 0..2147483647, got ${epoch}")
-    endif()
-  endforeach()
+  if(NOT "${link_epoch}" MATCHES "^[0-9]+$" OR link_epoch GREATER 2147483647)
+    message(FATAL_ERROR "${image}: native Wine clock requires a link timestamp in 0..2147483647, got ${link_epoch}")
+  endif()
+  string(JSON reference GET "${pe}" binary)
   string(REPLACE ";" "\;" reference "${reference}")
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
     "${PROJECT_SOURCE_DIR}/rebrew-project.toml" "${reference}")
+  set_property(TARGET ${target} PROPERTY RULE_LAUNCH_LINK
+    "\"${CMAKE_COMMAND}\" -E env SOURCE_DATE_EPOCH=${link_epoch}")
+  if(ARGC GREATER 2)
+    set(${ARGV2} "${pe}" PARENT_SCOPE)
+  endif()
+endfunction()
+
+# LIB stamps the export directory separately from the PE header.
+function(rebrew_server_exports target image subdir)
+  rebrew_use_native_link_time(${target} "${image}" pe)
+  string(JSON export_epoch GET "${pe}" export_timestamp)
+  if(NOT "${export_epoch}" MATCHES "^[0-9]+$" OR export_epoch GREATER 2147483647)
+    message(FATAL_ERROR "${image}: native Wine clock requires an export timestamp in 0..2147483647, got ${export_epoch}")
+  endif()
+  string(JSON reference GET "${pe}" binary)
+  string(REPLACE ";" "\;" reference "${reference}")
   set(export_dir "${CMAKE_CURRENT_BINARY_DIR}/${subdir}")
   set(exp "${export_dir}/server.exp")
   if(DEFINED REBREW_CMAKE_AR_COMMAND)
@@ -179,8 +192,19 @@ function(rebrew_server_exports target image subdir)
     VERBATIM)
   set_source_files_properties("${exp}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
   target_sources(${target} PRIVATE "${exp}")
-  set_property(TARGET ${target} PROPERTY RULE_LAUNCH_LINK
-    "\"${CMAKE_COMMAND}\" -E env SOURCE_DATE_EPOCH=${link_epoch}")
+endfunction()
+
+# Link the late BSS archive after the stock libraries in both server editions.
+function(rebrew_add_server target bss_target source_var)
+  add_library(${target} SHARED ${${source_var}})
+  add_library(${bss_target} STATIC "${PROJECT_SOURCE_DIR}/src/bss_layout/bss_late.c")
+  target_include_directories(${target} PRIVATE
+    # src/Develop mirrors the original source tree. src/ also holds build scaffolding.
+    "${PROJECT_SOURCE_DIR}/src/Develop"
+    "${PROJECT_SOURCE_DIR}/src"
+    "${PROJECT_SOURCE_DIR}/references/zlib-1.1.3")
+  target_link_libraries(${target} PRIVATE ${ARGN} ${bss_target})
+  set_target_properties(${target} PROPERTIES OUTPUT_NAME server PREFIX "" SUFFIX ".dll")
 endfunction()
 
 # Apply the edition's native source order and first-VA overrides.
@@ -283,23 +307,7 @@ if(REBREW_BUILD_SERVER)
   # Early BSS owners are ordinary objects. The bss_late static archive follows
   # the stock libraries to place its retained BSS later.
   list(FILTER SERVER_SOURCES EXCLUDE REGEX "/bss_late\\.c$")
-  add_library(server_dll SHARED ${SERVER_SOURCES})
-  add_library(bss_late STATIC "${PROJECT_SOURCE_DIR}/src/bss_layout/bss_late.c")
-
-  target_include_directories(server_dll PRIVATE
-    # Unified tree: src/Develop mirrors D:\Develop (game headers live at its
-    # root); src/ holds rebrew scaffolding (generated bss_layout/, .def files).
-    "${PROJECT_SOURCE_DIR}/src/Develop"
-    "${PROJECT_SOURCE_DIR}/src"
-    "${PROJECT_SOURCE_DIR}/references/zlib-1.1.3"
-  )
-
-  # Link unchanged stock archives in config order.
-  target_link_libraries(server_dll PRIVATE ${SERVER_EXTERNAL_LIBS} bss_late)
-
-  set_property(TARGET server_dll PROPERTY OUTPUT_NAME "server")
-  set_property(TARGET server_dll PROPERTY PREFIX "")
-  set_property(TARGET server_dll PROPERTY SUFFIX ".dll")
+  rebrew_add_server(server_dll bss_late SERVER_SOURCES ${SERVER_EXTERNAL_LIBS})
 
   if(MSVC_FOR_DECOMP)
     rebrew_server_exports(server_dll server.dll native-export)
@@ -394,20 +402,11 @@ if(REBREW_BUILD_SERVERDE)
   list(FILTER SERVERDE_SOURCES EXCLUDE REGEX "/(compress|readonly_strings)\\.c$")
   list(FIND SERVERDE_SOURCES "${PROJECT_SOURCE_DIR}/references/zlib/crc32.c" _crc32_index)
   list(INSERT SERVERDE_SOURCES ${_crc32_index} "${PROJECT_SOURCE_DIR}/references/zlib/compress.c")
-  add_library(server_de_dll SHARED ${SERVERDE_SOURCES})
+  rebrew_add_server(server_de_dll bss_late_de SERVERDE_SOURCES ${SERVERDE_EXTERNAL_LIBS})
   if(EXISTS "${_SERVERDE_PSDK}/kernel32.lib")
     target_link_directories(server_de_dll BEFORE PRIVATE "${_SERVERDE_PSDK}")
   endif()
-  target_include_directories(server_de_dll PRIVATE
-    "${PROJECT_SOURCE_DIR}/src/Develop"
-    "${PROJECT_SOURCE_DIR}/src"
-    "${PROJECT_SOURCE_DIR}/references/zlib-1.1.3")
-  add_library(bss_late_de STATIC "${PROJECT_SOURCE_DIR}/src/bss_layout/bss_late.c")
   target_compile_definitions(bss_late_de PRIVATE REBREW_SERVERDE)
-  target_link_libraries(server_de_dll PRIVATE ${SERVERDE_EXTERNAL_LIBS} bss_late_de)
-  set_property(TARGET server_de_dll PROPERTY OUTPUT_NAME "server")
-  set_property(TARGET server_de_dll PROPERTY PREFIX "")
-  set_property(TARGET server_de_dll PROPERTY SUFFIX ".dll")
   list(LENGTH SERVERDE_SOURCES _SERVERDE_COUNT)
   message(STATUS "server_de.dll: ${_SERVERDE_COUNT} source files")
 endif()
@@ -452,6 +451,19 @@ function(rebrew_add_client_scaffolds source_var edition)
     endif()
   endforeach()
   set(${source_var} ${_sources} PARENT_SCOPE)
+endfunction()
+
+# Restore Gold's reviewed object order when a translation unit is renamed.
+function(rebrew_gold_source_before source anchor)
+  set(_sources ${GOLD_SOURCES})
+  set(_source "${PROJECT_SOURCE_DIR}/${source}")
+  list(REMOVE_ITEM _sources "${_source}")
+  list(FIND _sources "${PROJECT_SOURCE_DIR}/${anchor}" _index)
+  if(_index LESS 0)
+    message(FATAL_ERROR "Gold contribution order anchor is missing: ${anchor}")
+  endif()
+  list(INSERT _sources ${_index} "${_source}")
+  set(GOLD_SOURCES "${_sources}" PARENT_SCOPE)
 endfunction()
 
 # ---------------------------------------------------------------------------
@@ -533,35 +545,13 @@ if(REBREW_BUILD_GOLD)
     # Placeholders for the 2026-12-01 upstream-sync replay.
     symbol_stubs_upsync.c)
 
-  # Preserve Gold contribution order for the two named D2 source files.
-  set(_gold_init_controls "${PROJECT_SOURCE_DIR}/src/Develop/Units/d2.v1/d2_InitScreenControls.c")
-  list(REMOVE_ITEM GOLD_SOURCES "${_gold_init_controls}")
-  list(FIND GOLD_SOURCES "${PROJECT_SOURCE_DIR}/src/Develop/Unassigned/GOLD.fcn_0052e080.c"
-       _gold_init_controls_index)
-  if(_gold_init_controls_index LESS 0)
-    message(FATAL_ERROR "Gold screen-control contribution order anchor is missing")
-  endif()
-  list(INSERT GOLD_SOURCES ${_gold_init_controls_index} "${_gold_init_controls}")
-
-  set(_gold_render_form "${PROJECT_SOURCE_DIR}/src/Develop/Units/d2.v1/d2_RenderFormRecord.c")
-  list(REMOVE_ITEM GOLD_SOURCES "${_gold_render_form}")
-  list(FIND GOLD_SOURCES "${PROJECT_SOURCE_DIR}/src/Develop/Units/d2.v1/GOLD.fcn_00585030.c"
-       _gold_render_form_index)
-  if(_gold_render_form_index LESS 0)
-    message(FATAL_ERROR "Gold form-record contribution order anchor is missing")
-  endif()
-  list(INSERT GOLD_SOURCES ${_gold_render_form_index} "${_gold_render_form}")
-
-  # Keep the reviewed Gold contribution order when naming the radio-image TU.
-  # Gold otherwise uses path order; changing it moves unrelated compiled code.
-  set(_gold_radio_images "${PROJECT_SOURCE_DIR}/src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c")
-  list(FIND GOLD_SOURCES "${PROJECT_SOURCE_DIR}/src/Develop/Unassigned/GOLD.fcn_004c9400.c"
-       _gold_radio_images_index)
-  if(_gold_radio_images_index LESS 0)
-    message(FATAL_ERROR "Gold radio-image contribution order anchor is missing")
-  endif()
-  list(REMOVE_ITEM GOLD_SOURCES "${_gold_radio_images}")
-  list(INSERT GOLD_SOURCES ${_gold_radio_images_index} "${_gold_radio_images}")
+  # Gold otherwise uses path order, which would move unrelated code after a rename.
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_InitScreenControls.c
+    src/Develop/Unassigned/GOLD.fcn_0052e080.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RenderFormRecord.c
+    src/Develop/Units/d2.v1/GOLD.fcn_00585030.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c
+    src/Develop/Unassigned/GOLD.fcn_004c9400.c)
 
   if(GOLD_SOURCES)
     add_executable(europa1400gold WIN32 ${GOLD_SOURCES})
@@ -807,19 +797,14 @@ if (MSVC_FOR_DECOMP)
   set(CMAKE_C_FLAGS_RELWITHDEBINFO "/Zi /D \"NDEBUG\"")
   set(CMAKE_C_FLAGS_MINSIZEREL "/O1 /D \"NDEBUG\"")
 
-  set(CMAKE_EXE_LINKER_FLAGS "/machine:I386")
-  set(CMAKE_EXE_LINKER_FLAGS_DEBUG "/incremental:yes /debug")
-  set(CMAKE_EXE_LINKER_FLAGS_RELEASE "/incremental:no")
-  set(CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO "/incremental:no /debug")
-  set(CMAKE_EXE_LINKER_FLAGS_MINSIZEREL "/incremental:no")
-
+  foreach(_link_kind IN ITEMS EXE SHARED)
+    set(CMAKE_${_link_kind}_LINKER_FLAGS "/machine:I386")
+    set(CMAKE_${_link_kind}_LINKER_FLAGS_DEBUG "/incremental:yes /debug")
+    set(CMAKE_${_link_kind}_LINKER_FLAGS_RELEASE "/incremental:no")
+    set(CMAKE_${_link_kind}_LINKER_FLAGS_RELWITHDEBINFO "/incremental:no /debug")
+    set(CMAKE_${_link_kind}_LINKER_FLAGS_MINSIZEREL "/incremental:no")
+  endforeach()
   set(CMAKE_STATIC_LINKER_FLAGS "/machine:I386")
-
-  set(CMAKE_SHARED_LINKER_FLAGS "/machine:I386")
-  set(CMAKE_SHARED_LINKER_FLAGS_DEBUG "/incremental:yes /debug")
-  set(CMAKE_SHARED_LINKER_FLAGS_RELEASE "/incremental:no")
-  set(CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO "/incremental:no /debug")
-  set(CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL "/incremental:no")
 
   if(TARGET server_dll)
     set_property(TARGET server_dll APPEND PROPERTY LINK_DEPENDS
@@ -892,24 +877,7 @@ foreach(_client europa1400gold europa1400gold_tl)
       else()
         set(_client_reference_target "Europa1400Gold_TL.exe")
       endif()
-      execute_process(
-        COMMAND "${REBREW_BIN}" binary pe --target "${_client_reference_target}" --json
-        WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
-        RESULT_VARIABLE _client_timestamp_rc OUTPUT_VARIABLE _client_timestamps
-        OUTPUT_STRIP_TRAILING_WHITESPACE)
-      if(NOT _client_timestamp_rc EQUAL 0)
-        message(FATAL_ERROR "Cannot read native ${_client_reference_target} build timestamp")
-      endif()
-      string(JSON _client_link_epoch GET "${_client_timestamps}" timestamp)
-      string(JSON _client_reference GET "${_client_timestamps}" binary)
-      if(NOT "${_client_link_epoch}" MATCHES "^[0-9]+$" OR _client_link_epoch GREATER 2147483647)
-        message(FATAL_ERROR "Native Wine clock requires client timestamp in 0..2147483647")
-      endif()
-      string(REPLACE ";" "\\;" _client_reference "${_client_reference}")
-      set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-        "${PROJECT_SOURCE_DIR}/rebrew-project.toml" "${_client_reference}")
-      set_property(TARGET ${_client} PROPERTY RULE_LAUNCH_LINK
-        "\"${CMAKE_COMMAND}\" -E env SOURCE_DATE_EPOCH=${_client_link_epoch}")
+      rebrew_use_native_link_time(${_client} "${_client_reference_target}")
       target_include_directories(${_client} PRIVATE
         "${PROJECT_SOURCE_DIR}/src/Develop"
         "${PROJECT_SOURCE_DIR}/references/zlib-1.1.3")
