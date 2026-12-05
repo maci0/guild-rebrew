@@ -4490,105 +4490,11 @@ int gm_GetRangeBuildingKind(int range)
 	return 0;
 }
 
-int gm_GetSkillPair(int skill, int* first, int* second)
-{
-	switch (skill) {
-	case 2:
-		*first = 1;
-		*second = 0;
-		return 1;
-	case 4:
-		*first = 1;
-		*second = 2;
-		return 1;
-	case 5:
-		*first = 1;
-		*second = 0;
-		return 1;
-	case 6:
-		*first = 0;
-		*second = 1;
-		return 1;
-	case 7:
-		*first = 4;
-		*second = 1;
-		return 1;
-	case 8:
-		*first = 0;
-		*second = 3;
-		return 1;
-	case 9:
-		*first = 0;
-		*second = 4;
-		return 1;
-	case 10:
-		*first = 3;
-		*second = 2;
-		return 1;
-	case 11:
-		*first = 2;
-		*second = 3;
-		return 1;
-	case 12:
-		*first = 3;
-		*second = 2;
-		return 1;
-	case 13:
-		*first = 2;
-		*second = 0;
-		return 1;
-	}
-	*first = 1;
-	*second = 0;
-	return 1;
-}
-
-int gm_GetStatFirstItem(int stat)
-{
-	int range;
-
-	range = gm_MapEntityStatRange(stat);
-	if (range == 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetStatFirstItem(): range not found", 1);
-		return 0;
-	}
-	switch (range) {
-	case 11:
-		return 0xb;
-	case 9:
-		return 0xe;
-	case 7:
-		return 0x14;
-	case 6:
-		return 0x17;
-	case 8:
-		return 0x1a;
-	case 5:
-		return 0x21;
-	case 12:
-		return 0x27;
-	case 1:
-		return 0x29;
-	case 10:
-		return 0x2c;
-	case 2:
-		return 0x2f;
-	case 3:
-		return 0x32;
-	case 4:
-		return 0x35;
-	case 13:
-		return 0x48;
-	case 15:
-		return 0x51;
-	case 14:
-		return 0x4e;
-	}
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetStatFirstItem(): item not found", 1);
-	return 0;
-}
+#if defined(REBREW_SERVER)
+/* These adjacent job lookups are compiled in spiel.c and discarded by LINK. */
+#include "gm_GetJobTrainingAttributes.c"
+#include "gm_stat_range.c"
+#endif
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 int gm_GetItemGuild(int item)

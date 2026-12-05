@@ -1,3 +1,4 @@
+#if !defined(REBREW_SERVER)
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLD 0x00503fa0 */
@@ -43,6 +44,7 @@ int gm_JobToBuildingCategory(int a)
 	}
 	return 0;
 }
+#endif
 
 /* ADDRESS: GOLD 0x00504290 */
 /* ADDRESS: GOLDTL 0x005072c0 */
