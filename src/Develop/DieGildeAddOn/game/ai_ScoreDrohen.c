@@ -1,15 +1,17 @@
+#include "Develop/DieGildeAddOn/game/spiel.h"
+
 typedef struct Stat0049c800 {
 	int v[9];
 } Stat0049c800;
 
 extern void gm_GetLawEntry(int a, Stat0049c800* p);
-extern void ai_ComputeActionScore(void* a0, void* a1, int a2, int a3, Stat0049c800* p);
-extern void ai_ComputeBaseActionScore(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6);
+extern int ai_ComputeActionScore(void* a0, void* a1, int a2, int a3, Stat0049c800* p);
+extern int ai_ComputeBaseActionScore(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6);
 
 
 /* ADDRESS: GOLDTL 0x0049c800 */
 /* ADDRESS: GOLDDE 0x0048b240 */
-void ai_ScoreDrohen(int* out1, int* out2, int a2, int a3, int a4, int a5, int a6)
+int ai_ScoreDrohen(int* out1, int* out2, int a2, int a3, int a4, int a5, int a6)
 {
 	Stat0049c800 st;
 
@@ -17,8 +19,7 @@ void ai_ScoreDrohen(int* out1, int* out2, int a2, int a3, int a4, int a5, int a6
 	*out2 = 0;
 	gm_GetLawEntry(0x13, &st);
 	if (st.v[6] != 0) {
-		ai_ComputeActionScore(out1, out2, a2, a3, &st);
-		return;
+		return ai_ComputeActionScore(out1, out2, a2, a3, &st);
 	}
-	ai_ComputeBaseActionScore(out1, out2, a2, a3, a4, a5, a6);
+	return ai_ComputeBaseActionScore(out1, out2, a2, a3, a4, a5, a6);
 }
