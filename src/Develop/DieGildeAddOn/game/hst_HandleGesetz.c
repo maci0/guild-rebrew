@@ -1,7 +1,7 @@
 #include <string.h>
 
 int atoi(char*);
-int gm_GetLawEntry(int, void*);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 void gm_SetLawValue(unsigned short*, unsigned char, int);
 
 struct HST_LAW_BOUNDS {

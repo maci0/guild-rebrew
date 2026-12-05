@@ -227,7 +227,7 @@ void srv_FormatStatFamily(char* x, char* out);
 
 int amt_GetOfficeGroup(int);
 int amt_GetRoleTemplate(int, Rec18_68da68*);
-void gm_GetLawEntry(int, int*);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 #endif
 
 #if defined(REBREW_SERVER)

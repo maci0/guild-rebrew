@@ -13,7 +13,7 @@ extern unsigned char gm_ActiveTownIndex;
 extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 char* gm_FindPublicTreasury(int a);
-int gm_GetLawEntry(int idx, void* dst);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 int gm_ConvertUnitsToAmount(int a, unsigned char b);
 void cm_StepCommandQueue(void);
 int gm_AccumulateTyped2(char* rec);

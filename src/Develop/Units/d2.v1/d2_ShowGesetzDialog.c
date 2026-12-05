@@ -15,7 +15,7 @@ int d2_GetWindowListItem(int, int, int);
 void d2_SetElementEnabled(int, int);
 void d2_SetForm(int, int);
 void cm_RequestChangeBits(int, int, int, int, int);
-int gm_GetLawEntry(int, void*);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 int gm_SetLawValue(char*, unsigned char, int);
 int io_AppendText(char*, ...);
 int d2_CheckActionBlocker(char*, int);

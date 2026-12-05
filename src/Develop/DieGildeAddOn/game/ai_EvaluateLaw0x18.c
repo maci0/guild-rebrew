@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int gm_GetLawEntry(int idx, void* dst);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 
 /* ADDRESS: GOLDDE 0x00480c30 */
 int ai_EvaluateLaw0x18(char* e, int unused, int* out)

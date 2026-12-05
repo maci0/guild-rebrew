@@ -23,7 +23,7 @@ extern unsigned short gm_RandomMod(int);
 extern char* he_StartHandlungSearch(int, int, int, int, int);
 extern char* he_fn_Handlung(void);
 extern int gm_GenerateLoanOffers(char*, short*, int, int*);
-extern int gm_GetLawEntry(int, int*);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 
 /* ADDRESS: GOLDTL 0x0049e900 */
 /* ADDRESS: GOLDDE 0x0048d330 */

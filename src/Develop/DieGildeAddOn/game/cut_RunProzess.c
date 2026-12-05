@@ -11,7 +11,7 @@ extern float flt_0_002;
 extern char g_9b1210[];
 extern char g_9b156c[];
 
-int gm_GetLawEntry(int idx, void* dst);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 char* gm_LookupEntityRecordById(int id);
 int evt_StartGfxScript(int a1, int a2);
 void cut_WaitForScript(int a1);

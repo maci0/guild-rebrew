@@ -37,7 +37,7 @@ extern char gm_ActiveTownIndex;
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
 float gm_GetEntitySkill(PREDIGT_ENTITY* e, int k);
-int gm_GetLawEntry(int idx, PREDIGT_LAW_STAT* dst);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 int gm_GetBuildingTechEffect(char* a, int b, int c);
 float gm_RandomFloat01(void);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);

@@ -1,6 +1,6 @@
 
 
-void gm_GetLawEntry(int, int*);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 
 void gm_ComputeLawNormalizedRatios(float* out)
 {

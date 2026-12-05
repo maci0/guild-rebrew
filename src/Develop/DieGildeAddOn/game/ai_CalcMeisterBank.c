@@ -10,7 +10,7 @@ typedef struct Stat {
 } Stat;
 // SIZE 0x24
 
-int gm_GetLawEntry(int idx, void* dst);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 struct unit* he_StartHandlungSearch(int n, ...);
 int he_fn_Handlung(void);
 unsigned short gm_RandomMod(unsigned short n);

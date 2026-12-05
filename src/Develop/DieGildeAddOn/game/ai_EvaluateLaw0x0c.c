@@ -11,7 +11,7 @@ typedef struct Ent {
 } Ent;
 // SIZE 0x165
 
-void gm_GetLawEntry(int a, Stat* st);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 #include "Develop/client_types.h"

@@ -4,7 +4,7 @@ typedef struct Stat {
 	int v[9];
 } Stat;
 
-void gm_GetLawEntry(int a, Stat* st);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 
 /* ADDRESS: GOLD 0x004995c0 */
 /* ADDRESS: GOLDTL 0x00499000 */

@@ -5,7 +5,7 @@ typedef struct Stat {
 } Stat;
 // SIZE 0x24
 
-void gm_GetLawEntry(int a, Stat* st);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 char* gm_LookupEntityRecordById(int id);
 float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 

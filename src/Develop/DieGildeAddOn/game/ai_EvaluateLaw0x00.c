@@ -3,7 +3,7 @@ int gm_MapEntityStatRange(int);
 float gm_GetEntitySkill(char*, int);
 int gm_GetCitySkillAverage(int);
 int gm_SumStraftatSeverity(int);
-void gm_GetLawEntry(int, char*);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 int gm_RandomMod(int);
 
 /* ADDRESS: GOLDTL 0x004903c0 */

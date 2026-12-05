@@ -1,6 +1,6 @@
 
 
-void gm_GetLawEntry(int, int*);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 
 /* k indexes both arrays, so the out address is derived from the weight
    pointer; the product goes through a float temporary, so its load issues

@@ -7,7 +7,7 @@
 #define EVIDENCE_KIND_FIELD 0x9a381c
 #define EVIDENCE_ENTITY_FIELD 0x9a3816
 #endif
-int gm_GetLawEntry(int idx, void* dst);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 ENTITY_SLOT* gm_LookupEntityRecordById(int a1);
 float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 

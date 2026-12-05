@@ -5,7 +5,7 @@ typedef struct Stat0049c800 {
 	int v[9];
 } Stat0049c800;
 
-extern void gm_GetLawEntry(int a, Stat0049c800* p);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 
 
 /* ADDRESS: GOLDTL 0x0049c800 */

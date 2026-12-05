@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern pos14_7f4c00 gm_GameTime;
 
-int gm_GetLawEntry(int idx, void* dst);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 char* gm_GetGuildHall(int k);
 char* gm_QueryEntities(int, int, int, int, int);
 int gm_SumQueryEntryValues(int a, char b);

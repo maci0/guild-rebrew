@@ -1,4 +1,4 @@
-int gm_GetLawEntry(int idx, void* dst);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 
 
 /* ADDRESS: GOLD 0x004915e0 */

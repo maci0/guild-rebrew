@@ -7,7 +7,7 @@ extern double dbl_0_66;
 
 int gm_MapEntityStatRange(int);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
-void gm_GetLawEntry(int, int*);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 float gm_GetBuildingLevelRatio(void);
 int gm_GetGuildHall(int);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);

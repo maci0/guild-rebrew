@@ -41,7 +41,7 @@ char* gm_LookupEntityRecordById(int id);
 float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 char* he_StartHandlungSearch(int type, int a, int b);
 char* he_fn_Handlung(void);
-int gm_GetLawEntry(int idx, void* dst);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 
 /* ADDRESS: GOLDTL 0x004964e0 */
 /* ADDRESS: GOLDDE 0x00484f80 */

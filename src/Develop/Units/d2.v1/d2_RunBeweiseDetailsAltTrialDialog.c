@@ -32,7 +32,7 @@ void d2_AddWindowScrollButtons(int x, int y, int win, int target, int id);
 void d2_SetOverlayAnimation(int, int);
 int io_AppendText(char*, ...);
 void d2_ShowWrappedText(int, int, int, int, int);
-int gm_GetLawEntry(int, D2_ALT_TRIAL_LAW_STAT*);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 int d2_AddElementToWindow(int x, int y, int id, int win);
 int gm_CheckPrivilege(int, unsigned short*, int*);
 int main_RunFrameLoop(void*, int);

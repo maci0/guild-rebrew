@@ -12,7 +12,7 @@ int gm_CalcPersonWealth(unsigned short);
 int gm_CheckPrivilege(int, char*, int*);
 int gm_QueryEntities(int, int, int, int, int);
 int ai_SelectBestMethod(int, unsigned short, int, void*, void*);
-int gm_GetLawEntry(int, void*);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 unsigned short gm_RandomMod(int);
 float gm_RandomFloat01(void);
 int ai_SelectRankedCandidates(char*, int, int*, int, float, unsigned short*);

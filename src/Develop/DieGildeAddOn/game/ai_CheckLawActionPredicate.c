@@ -4,7 +4,7 @@ typedef struct Stat {
 } Stat;
 // SIZE 0x24
 
-int gm_GetLawEntry(int a, Stat* st);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 
 /* ADDRESS: GOLDTL 0x004a8b70 */
 /* ADDRESS: GOLDDE 0x00496ec0 */

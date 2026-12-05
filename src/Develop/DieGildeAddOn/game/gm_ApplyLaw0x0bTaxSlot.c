@@ -4,7 +4,7 @@ extern float flt_0_0;
 extern int gm_QueuedCommandCount;
 extern int g_99f7f0;
 
-int gm_GetLawEntry(int k, int* info);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 void cm_RequestTransferCurrencyNoKill(int a, int b, int c, int d);
 
 /* ADDRESS: GOLDDE 0x004e85a0 */

@@ -4,7 +4,7 @@
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int gm_GetLawEntry(int idx, void* dst);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 char* gm_LookupEntityRecordById(int a1);
 int gm_ResolveEntityById(char** out, int a2, int a3, int a4);
 double gm_RandomFloat01(void);

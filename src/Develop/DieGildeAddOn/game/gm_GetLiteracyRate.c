@@ -1,7 +1,7 @@
 
 
 
-int gm_GetLawEntry(int k, int* info);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 
 /* ADDRESS: GOLDDE 0x004e8090 */
 float gm_GetJusticeRating(void)

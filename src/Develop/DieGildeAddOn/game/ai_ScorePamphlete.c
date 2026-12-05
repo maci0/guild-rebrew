@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
-int gm_GetLawEntry(int, void*);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 
 /* ADDRESS: GOLDTL 0x0049ca80 */
 /* ADDRESS: GOLDDE 0x0048b4c0 */

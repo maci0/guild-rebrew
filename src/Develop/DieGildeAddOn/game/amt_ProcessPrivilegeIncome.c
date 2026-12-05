@@ -41,7 +41,7 @@ extern float flt_1_1_2[];
 extern int gm_QueuedCommandCount;
 
 int amt_GetRoleTemplate(int idx, Rec18* out);
-int gm_GetLawEntry(int idx, void* dst);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 char* gm_GetGuildHall(int n);
 char* gm_QueryEntities(int, int, int, int, int);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);

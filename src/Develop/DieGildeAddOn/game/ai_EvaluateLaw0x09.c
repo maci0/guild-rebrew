@@ -2,7 +2,7 @@ extern int gm_GameTime;
 extern char gm_ActiveTownIndex;
 
 int gm_MapEntityStatRange(int);
-void gm_GetLawEntry(int, int*);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 float gm_GetBuildingLevelRatio(void);
 int gm_GetGuildHall(int);
 int gm_QueryEntities(int, int, int, int, int);

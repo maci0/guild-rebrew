@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-int gm_GetLawEntry(int k, int* info);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 
 /* ADDRESS: GOLDDE 0x004f7f90 */
 int gm_CalcBuildingCost(unsigned char* p, int k)

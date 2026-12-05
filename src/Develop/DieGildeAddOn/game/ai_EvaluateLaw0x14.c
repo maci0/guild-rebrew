@@ -2,7 +2,7 @@
 
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-void gm_GetLawEntry(int a, void* out);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 
 /* ADDRESS: GOLDTL 0x004918a0 */
 /* ADDRESS: GOLDDE 0x00480750 */

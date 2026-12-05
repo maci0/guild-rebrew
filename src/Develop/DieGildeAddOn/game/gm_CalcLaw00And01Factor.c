@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern const double dbl_0_75;
 
-void gm_GetLawEntry(int, int*);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 
 /* ADDRESS: GOLDDE 0x004e7eb0 */
 double gm_CalcLaw00And01Factor(void)

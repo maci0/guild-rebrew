@@ -1,4 +1,4 @@
-int gm_GetLawEntry(int, void*);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 float gm_RandomFloat01(void);
 void cm_RequestChangeFloat(int, int, float);
 void cm_BeginPacketFieldDelta(void*, int);

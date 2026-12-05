@@ -21,7 +21,7 @@ extern Rec18 g_9a9224[42];
 extern Tab18 g_68da6c[];
 extern float flt_1_1_2[];
 
-void gm_GetLawEntry(int kind, int* out);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 
 /* ADDRESS: GOLDDE 0x004d8b60 */
 int amt_CalcTotalOfficeSalaries(void)

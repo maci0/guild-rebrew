@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-int gm_GetLawEntry(int, int*);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 void d2_SetForm(int, int);
 int d2_AddElementToWindow(int, int, int, int);
 int io_AppendText(char*, ...);

@@ -15,7 +15,7 @@ extern float flt_lit1_1;
 int gm_MapEntityStatRange(int a);
 float gm_GetEntitySkill(char* p, int a);
 int gm_GetCitySkillAverage(int a);
-void gm_GetLawEntry(int a, void* out);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 
 /* ADDRESS: GOLDTL 0x004909f0 */
 /* ADDRESS: GOLDDE 0x0047f8a0 */

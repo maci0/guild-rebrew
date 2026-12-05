@@ -33,7 +33,7 @@ extern float flt_1_0;
 unsigned short gm_RandomMod(int);
 void* he_StartHandlungSearch(int, ...);
 char* gm_StartFilteredEntitySearch(int, ...);
-void gm_GetLawEntry(int, struct stats*);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 int gm_CalculateGebaeudeValue(char*, int);
 float gm_RandomFloat01(void);
 void cm_SendCopyEntityData(struct msg*);

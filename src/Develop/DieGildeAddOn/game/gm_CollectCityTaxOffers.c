@@ -28,7 +28,7 @@ typedef struct {
 extern int gm_QueuedCommandCount;
 extern int g_99f6e0;
 
-void gm_GetLawEntry(int kind, Offer* o);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 char* gm_GetGuildHall(int n);
 char* gm_QueryEntities(int obj, int mode, ...);
 void cm_RequestTransferCurrencyNoKill(int a, int b, int c, int d);

@@ -24,7 +24,7 @@ void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 void gm_FormatLawName(char *, int);
 int d2_GetWindowListItem(int, int, int);
-void gm_GetLawEntry(int, Law *);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 void d2_UpdatePagedPanel(Book *);
 int main_RunFrameLoop(void *, int);
 void d3_CloseBookPagerDialog(Book *);

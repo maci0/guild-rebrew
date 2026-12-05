@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int amt_GetRoleTemplate(int, OFFICE_ROLE_TEMPLATE*);
-int gm_GetLawEntry(int, void*);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 
 /* Inferred name; Gold office and title tables are native operands 4e5e81..4e5f84. */
 /* ADDRESS: GOLD 0x004e5e50 */

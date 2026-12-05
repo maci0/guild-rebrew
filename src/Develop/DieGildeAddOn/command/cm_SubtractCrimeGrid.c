@@ -16,7 +16,7 @@ typedef CRIME_GRID_CELL Cell;
 
 extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
 
-void gm_GetLawEntry(int kind, Offer* o);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 
 unsigned short gm_RandomMod(int n);
 void gm_PosToStatsGrid(char* pos, int* x, int* y);

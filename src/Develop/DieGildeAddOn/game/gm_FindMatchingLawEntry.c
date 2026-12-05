@@ -14,7 +14,7 @@ struct info_577940 {
 
 
 
-void gm_GetLawEntry(int, struct info_577940*);
+#include "Develop/DieGildeAddOn/game/game_law.h"
 
 /* ADDRESS: GOLDDE 0x0055d860 */
 int gm_FindMatchingLawEntry(int x)
