@@ -12,13 +12,13 @@ typedef struct D2_WIN {
 	int slot;
 	char pad270[0x3c4 - 0x270];
 } D2_WIN;
-extern short d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #define D2_FORM_WIN0(w) (*(int*) ((char*) d2_FormPageWindows + (w) * 0x2ac))
 #define ADDR_7F4CA0 0x770b80
 #define ADDR_699058 0x61a328
 #define ADDR_699059 0x61a329
 #else
-extern int d2_ViewportWidth;          /* 0x01040494 */
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"          /* 0x01040494 */
 #define D2_FORM_WIN0(w) (d2_FormPageWindows[(w)].i[0])
 #define ADDR_7F4CA0 0x7f4ca0
 #define ADDR_699058 0x699058

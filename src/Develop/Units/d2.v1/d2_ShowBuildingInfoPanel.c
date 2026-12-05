@@ -39,7 +39,7 @@ extern int d2_InfoPanelSlotIconIds[4];
 extern int d2_InfoPanelInventoryBtnId;
 extern int d2_InfoPanelTopButtonId;
 #ifndef REBREW_GOLD
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 extern char str_panel_infopanel_gebaeude[];
 extern char str_Z_s_A_s_A_s[];

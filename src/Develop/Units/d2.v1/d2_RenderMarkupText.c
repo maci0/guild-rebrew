@@ -120,7 +120,7 @@ int _isctype(int c, int type);
 #undef d2_Controls
 #undef d2_GetResourceData
 #undef d2_FileObjTable
-extern int d2_Controls; extern int d2_FontHeight; extern int d2_SharedTempX; extern int d2_SharedTempY; extern int d2_ScreenHeight; extern int d2_ViewportWidth; extern int d2_CurrentFont;
+extern int d2_Controls; extern int d2_FontHeight; extern int d2_SharedTempX; extern int d2_SharedTempY; extern int d2_CurrentFont;
 extern int d2_DefaultFontSpaceWidth;
 extern int d2_WinIconsResourceId;
 extern int d2_DefaultFont;

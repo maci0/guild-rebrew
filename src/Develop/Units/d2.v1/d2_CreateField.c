@@ -34,8 +34,8 @@ extern char s_67d46c[];
 #include "Develop/Units/Error/error_message.h"
 int d2_FindResourceByName(char* name);
 #if defined(REBREW_GOLD)
-extern short d2_ScreenHeight;
-extern short d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 int d2_AllocGuiElement(void);
 #endif
 

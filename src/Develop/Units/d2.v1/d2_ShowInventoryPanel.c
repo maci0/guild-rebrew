@@ -8,10 +8,10 @@ typedef D2_ITEM_BUTTON Btn;
 
 extern int d2_InventoryPanelWindowId;
 #ifdef REBREW_GOLD
-extern short d2_ScreenHeight;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #ifdef REBREW_GOLD
-extern short d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];

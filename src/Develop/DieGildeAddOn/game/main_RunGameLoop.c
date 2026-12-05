@@ -45,8 +45,8 @@ extern int d3_ViewportLeft_2;			/* 0x006a3764 */
 extern int d3_ViewportTop_2;			/* 0x006a3768 */
 extern int d3_ViewportRight_2;			/* 0x006a376c */
 extern int d3_ViewportBottom_2;			/* 0x006a3770 */
-extern int d2_ScreenHeight;			/* 0x01040490 */
-extern int d2_ViewportWidth;			/* 0x01040494 */
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"			/* 0x01040490 */
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"			/* 0x01040494 */
 extern int d3_ProjectionDist;			/* 0x010432a4 */
 extern int d3_ViewportZFar;			/* 0x010421a0 */
 extern int d3_ViewportZNear;			/* 0x010529c8 */

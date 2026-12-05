@@ -21,10 +21,10 @@ extern unsigned char g_slot_table[];
 
 extern unsigned short gm_LocalPlayerSlot;
 #ifndef REBREW_GOLD
-extern int d2_ScreenHeight;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #ifndef REBREW_GOLD
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 extern int d2_HudRightBarSurface;
 extern int d2_HudBottomRightSurface;

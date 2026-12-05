@@ -5,8 +5,8 @@
 #include "Develop/Units/vfs/vfs.h"
 void m_ShutdownAllocator(void);
 
-extern short d2_ScreenHeight;
-extern short d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 /* ADDRESS: GOLDDE 0x0051ff90 */
 /* ADDRESS: GOLD 0x00531c80 */
 void main_ShutdownClientSubsystems(void)

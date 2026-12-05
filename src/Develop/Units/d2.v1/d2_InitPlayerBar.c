@@ -40,7 +40,7 @@ extern int d2_PlayerBarFormId;
 extern char d2_PlayerBarEntityFilterMode;
 extern unsigned char main_ResolutionIndex;
 #ifndef REBREW_GOLD
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 extern char str_Misc_PlayerBar_1[];
 extern char str_Misc_PlayerBar[];

@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #ifndef REBREW_GOLD
-extern int d2_ScreenHeight;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #ifndef REBREW_GOLD
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 extern int d2_LoadingScreenFormId;
 
@@ -11,10 +11,10 @@ extern int d2_LoadingScreenFormId;
 
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 #ifdef REBREW_GOLD
-extern short d2_ScreenHeight;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #ifdef REBREW_GOLD
-extern short d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 extern int d2_ScreenSurface;
 extern char str_BLACK[6];

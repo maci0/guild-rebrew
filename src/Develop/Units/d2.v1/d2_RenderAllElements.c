@@ -19,8 +19,8 @@ typedef struct
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_ScreenSurface;
 #if defined(REBREW_GOLD)
-extern short d2_ScreenHeight;
-extern short d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 extern int tp_d2_SelectedControl;
 extern int d2_CurrentElementId;
 
@@ -42,8 +42,8 @@ void d2_DrawAnimSlotFrame(int slot, int dst);
 int d2_QueryElementResourceSize(int id, int* out, int* out2);
 void d2_StepFadeOverlay(void* s);
 #else
-extern int d2_ScreenHeight;
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 extern unsigned g_1052be4;
 extern unsigned g_1052bec;
 extern int d2_RenderedFrameCounter;

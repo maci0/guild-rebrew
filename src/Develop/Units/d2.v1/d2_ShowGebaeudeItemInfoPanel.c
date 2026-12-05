@@ -11,7 +11,7 @@ typedef struct {
 
 extern int d2_InfoPanelFormId;
 #ifndef REBREW_GOLD
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 extern char str_panel_infopanel_gebaeude[];
 extern char str_Z_s_A_gt_s_lt_A_s[];

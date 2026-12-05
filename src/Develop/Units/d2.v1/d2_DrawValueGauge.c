@@ -347,8 +347,8 @@ extern int d2_SharedTempX;			/* 0x0102d020 */
 extern int d2_SharedTempY;			/* 0x0102d024 */
 extern int d2_SliderCaptureX;			/* 0x0102d028 */
 extern int d2_MouseX;			/* 0x0100f1e8 */
-extern int d2_ScreenHeight;			/* 0x01040490 */
-extern int d2_ViewportWidth;			/* 0x01040494 */
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"			/* 0x01040490 */
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"			/* 0x01040494 */
 
 #include "Develop/Units/d2.v1/d2_surface.h"
 

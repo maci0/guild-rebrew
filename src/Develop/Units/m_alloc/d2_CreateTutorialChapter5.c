@@ -35,7 +35,7 @@ extern char str_FTInitChapter5Intro[];
 
 extern char str_TUTORIAL_CHAPTER_5_sbf[];
 extern int g_774a0c;
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 int* m_alloc(int size, char* tag);
 void d2_FreeTutorialNodes(int*);
 void d2_GrantTutorialLumber(void);

@@ -25,13 +25,13 @@ typedef struct D2_CENTER_ELEMENT_SLOT {
 extern char* d2_Controls;
 #endif
 #ifndef REBREW_GOLD
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 
 void d2_PositionControl(int x, int y, int slot);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
-extern short d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 void d2_MoveElement(int x, int y, int slot);
 #endif
 /* ADDRESS: GOLDDE 0x0045ca10 */

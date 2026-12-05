@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
-extern short d2_ViewportWidth;
-extern short d2_ScreenHeight;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 #define SCREEN_W d2_ViewportWidth
 #define SCREEN_H d2_ScreenHeight
 #define ADDR_772EB8 0x6f0d08

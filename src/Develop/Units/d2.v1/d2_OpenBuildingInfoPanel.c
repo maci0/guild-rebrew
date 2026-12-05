@@ -4,7 +4,7 @@
 
 
 #ifndef REBREW_GOLD
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 extern char str_panel_infopanel_standard[];
 extern char str_panel_infopanel_gebaeude[];

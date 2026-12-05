@@ -7,12 +7,12 @@ extern char flt_525_0[];
 extern char* d3_ActiveCamera;
 extern float d3_ZeroVec4[4];
 #ifndef REBREW_GOLD
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 extern float flt_30_0;
 extern float flt_75_0;
 #ifdef REBREW_GOLD
-extern short d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 extern int d2_ScreenSurface;
 

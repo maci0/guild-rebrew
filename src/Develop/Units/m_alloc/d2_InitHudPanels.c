@@ -33,10 +33,10 @@ typedef struct {
 } Control;
 
 #ifndef REBREW_GOLD
-extern int d2_ScreenHeight;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #ifndef REBREW_GOLD
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 extern int d2_HudClockRectSlot;
 extern int d2_HudTopBarWindowId;

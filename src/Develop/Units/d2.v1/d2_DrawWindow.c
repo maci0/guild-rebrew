@@ -22,8 +22,8 @@
 extern int d2_SuppressTextOutput;
 extern char* d2_Controls;
 extern char* d2_FileObjTable;
-extern int d2_ScreenHeight;
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 extern int d2_WinBorderResourceId;
 extern int d2_WinBorderPergaResourceId;
 

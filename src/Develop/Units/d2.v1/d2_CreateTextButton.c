@@ -29,10 +29,10 @@ extern GuiEnt* d2_Controls; /* 0x00f8f080 */
 extern D2_RES_DEF* d2_FileObjTable; /* 0x006ed918 */
 #endif
 #ifdef REBREW_GOLD
-extern short d2_ScreenHeight; /* 0x00fb9070 */
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h" /* 0x00fb9070 */
 #endif
 #ifdef REBREW_GOLD
-extern short d2_ViewportWidth; /* 0x00fb9072 */
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h" /* 0x00fb9072 */
 #endif
 extern int d2_DefaultFontId; /* 0x005fe73c */
 
@@ -43,10 +43,10 @@ extern char* d2_Controls;
 extern char* d2_FileObjTable;
 #endif
 #ifndef REBREW_GOLD
-extern int d2_ScreenHeight;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #ifndef REBREW_GOLD
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 
 int d2_AllocGuiElement(void);
