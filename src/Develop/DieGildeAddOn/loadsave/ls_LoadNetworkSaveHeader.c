@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/vfs/vfs.h"
 extern char str_rb[3];
 
 /* Loads the network savegame header and publishes the net slot record. */
@@ -34,7 +35,7 @@ extern char str_gamedata_network_s_SAV[];
 extern char str_127_0_0_1[];
 extern char lb_SavedPlayerFirstName[];
 extern char lb_SavedPlayerLastName[];
-extern int vfs_RootDir;
+extern struct VFS_DIR* vfs_RootDir;
 extern int gm_ClientModeFlags;
 extern unsigned char gm_PlayerCount;
 extern short nt_ServerPort;
@@ -42,9 +43,6 @@ extern int lb_NetSessionFlags;
 extern int lb_NetSessionDifficulty;
 extern int lb_NetSessionMapOrSpeed;
 extern int lb_NetSessionStartYear;
-
-void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
-int CloseVfsStream(void* stream);
 
 #if defined(REBREW_GOLD)
 #define nt_LocalSessionInfo (*(struct netinfo*)0x75e6e0)
@@ -55,7 +53,7 @@ int CloseVfsStream(void* stream);
 #define str_127_0_0_1 ((char*)0x624b44)
 #define lb_SavedPlayerFirstName ((char*)0x9367a0)
 #define lb_SavedPlayerLastName ((char*)0x9367b0)
-#define vfs_RootDir (*(int*)0x6333fc)
+#define vfs_RootDir (*(struct VFS_DIR**)0x6333fc)
 #define gm_ClientModeFlags (*(int*)0x6f23f8)
 #define gm_PlayerCount (*(unsigned char*)0x6248a4)
 #define nt_ServerPort (*(short*)0x75e6c4)
@@ -77,7 +75,7 @@ int ls_LoadNetworkSaveHeader(void)
 
 	if (d2_RunLoadNetworkGameDialog()) {
 		sprintf(path, str_gamedata_network_s_SAV, ls_NetworkSavePath);
-		f = vfs_Tfopen(path, str_rb, (struct VFS_DIR*) vfs_RootDir);
+		f = vfs_Tfopen(path, str_rb, vfs_RootDir);
 		if (f != 0) {
 			ls_LoadSavegameHeader(f, hdr);
 			gm_PlayerCount = hdr[0x31];
