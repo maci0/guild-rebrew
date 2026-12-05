@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <string.h>
 
 #include "Develop/Units/d2.v1/text_log_record.h"
