@@ -538,7 +538,7 @@ int ai_RunUseSeance(void);
 int ai_RunWohnsitzUpgraden(void);
 int ai_RunZunftAufruhr(int a, char* e);
 int ai_ScoreBeleidigen(float* o1, float* o2, int a3, char* e, int skip, int a6, int a7);
-int ai_ScoreChangeProfession(float* firstScore, float* secondScore, int a3, char* e, int skip, int a6, int a7);
+int ai_ScoreChangeProfession(float* firstScore, float* secondScore, int a3, unsigned char* e, int skip, int* a6, int* a7);
 int ai_SelectAnschwaerzenTargets(short* entity, int unused, char* result);
 int ai_SelectEntityMethod(int entityId);
 int ai_SelectPamphletTarget(char* actor, char* unused, char* out);

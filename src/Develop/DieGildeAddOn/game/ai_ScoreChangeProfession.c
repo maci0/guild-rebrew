@@ -5,7 +5,8 @@ unsigned short gm_RandomMod(int n);
 /* ADDRESS: GOLD 0x0049f4f0 */
 /* ADDRESS: GOLDTL 0x0049ef30 */
 /* ADDRESS: GOLDDE 0x0048d960 */
-int ai_ScoreChangeProfession(float* firstScore, float* secondScore, int a3, char* e, int skip, int a6, int a7)
+int ai_ScoreChangeProfession(float* firstScore, float* secondScore, int a3,
+	unsigned char* e, int skip, int* firstResult, int* secondResult)
 {
 	int n;
 
@@ -15,14 +16,16 @@ int ai_ScoreChangeProfession(float* firstScore, float* secondScore, int a3, char
 		*firstScore = -1.0e30f;
 		*secondScore = -1.0e30f;
 	} else if (e[2] == 5 && !e[0x169]) {
-		n = gm_GetOppositeStatIndex(*(unsigned char*) (e + 0x164));
+		n = gm_GetOppositeStatIndex(e[0x164]);
 		if (n >= 3) {
 			if (n < 6) {
 				if (gm_RandomMod(n - 1)) {
-					return ai_ComputeBaseActionScore(firstScore, secondScore, a3, e, 0, (void*) a6, (void*) a7);
+					return ai_ComputeBaseActionScore(firstScore, secondScore, a3, e, 0,
+						firstResult, secondResult);
 				}
 			} else {
-				ai_CalculateMatchingMethodEffects(firstScore, secondScore, a3, e, 0, (void*) a6, (void*) a7);
+				ai_CalculateMatchingMethodEffects(firstScore, secondScore, a3, e, 0,
+					firstResult, secondResult);
 				*firstScore = *firstScore + *firstScore;
 				*secondScore = *secondScore * 3.0f;
 				return 1;
