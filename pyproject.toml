@@ -4,7 +4,7 @@ version = "1.28.0"
 description = "Europa 1400 (The Guild) decompilation project: byte-identical C89 source reconstruction"
 requires-python = ">=3.15"
 dependencies = [
-    "rebrew[prove]==6.105.1",
+    "rebrew[prove]==6.105.2",
 ]
 
 [project.optional-dependencies]
@@ -12,7 +12,7 @@ dashboard = [
     "recoverage==9.6.1",
 ]
 binsync = [
-    "rebrew[binsync]==6.105.1",
+    "rebrew[binsync]==6.105.2",
 ]
 dev = [
     "mypy>=2.4.1",
@@ -47,7 +47,7 @@ override-dependencies = [
 ]
 
 [tool.uv.sources]
-rebrew = { url = "https://github.com/maci0/rebrew/releases/download/v6.105.1/rebrew-6.105.1-py3-none-any.whl" }
+rebrew = { url = "https://github.com/maci0/rebrew/releases/download/v6.105.2/rebrew-6.105.2-py3-none-any.whl" }
 recoverage = { url = "https://github.com/maci0/recoverage/releases/download/v9.6.1/recoverage-9.6.1-py3-none-any.whl" }
 
 [tool.ruff]
