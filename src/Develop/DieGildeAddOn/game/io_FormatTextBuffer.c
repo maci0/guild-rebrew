@@ -54,9 +54,9 @@
 extern int hst_CommandlineErrorFlag;
 #include "Develop/Units/vfs/txt_text_entries.h"
 extern int txt_EntryVariantKinds[];
-extern char* g_14a5400[];
-extern char* g_14a540c[];
-extern char* g_14a5418[];
+extern char* io_DirectivePrefixB[];
+extern char* io_DirectivePrefixU[];
+extern char* io_DirectivePrefixE[];
 extern char* g_14a5450[];
 extern char* d2_ObjektNameTable[];
 extern int crt_MbCurMax;
@@ -98,9 +98,9 @@ int sprintf(char*, const char*, ...);
 #if defined(REBREW_GOLDDE)
 #define hst_CommandlineErrorFlag (*(int*)0xff7ce0)
 #define txt_EntryVariantKinds ((int*)0x115ff20)
-#define g_14a5400 ((char **)0x144a360)
-#define g_14a540c ((char **)0x144a36c)
-#define g_14a5418 ((char **)0x144a378)
+#define io_DirectivePrefixB ((char **)0x144a360)
+#define io_DirectivePrefixU ((char **)0x144a36c)
+#define io_DirectivePrefixE ((char **)0x144a378)
 #define g_14a5450 ((char **)0x144a3b0)
 #define d2_ObjektNameTable ((char **)0x144c920)
 #define crt_MbCurMax (*(int*)0x65c0b0)
@@ -250,9 +250,9 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 			}
 			if (grammar_state == 1 || grammar_state == 2) {
 				if (text.buf[i - 1] == 's' && flag == 0) {
-					res = io_SelectDelimitedString(g_14a540c[kind], r, 4);
+					res = io_SelectDelimitedString(io_DirectivePrefixU[kind], r, 4);
 				} else {
-					res = io_SelectDelimitedString(g_14a540c[kind], r, 8);
+					res = io_SelectDelimitedString(io_DirectivePrefixU[kind], r, 8);
 				}
 				if (e > -1) {
 					k = io_CopyTrailingDigits(text.buf, e, slot258);
@@ -265,9 +265,9 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				}
 			} else if (grammar_state == 3 || grammar_state == 4) {
 				if (text.buf[i - 1] == 's' && flag == 0) {
-					res = io_SelectDelimitedString(g_14a5400[kind], r, 4);
+					res = io_SelectDelimitedString(io_DirectivePrefixB[kind], r, 4);
 				} else {
-					res = io_SelectDelimitedString(g_14a5400[kind], r, 8);
+					res = io_SelectDelimitedString(io_DirectivePrefixB[kind], r, 8);
 				}
 				if (e > -1) {
 					k = io_CopyTrailingDigits(text.buf, e, slot198);
@@ -280,9 +280,9 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				}
 			} else if (grammar_state == 5 || grammar_state == 6) {
 				if (text.buf[i - 1] == 's' && flag == 0) {
-					res = io_SelectDelimitedString(g_14a5418[kind], r, 4);
+					res = io_SelectDelimitedString(io_DirectivePrefixE[kind], r, 4);
 				} else {
-					res = io_SelectDelimitedString(g_14a5418[kind], r, 8);
+					res = io_SelectDelimitedString(io_DirectivePrefixE[kind], r, 8);
 				}
 				if (e > -1) {
 					k = io_CopyTrailingDigits(text.buf, e, slot218);
@@ -647,7 +647,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				e--;
 			}
 			if (grammar_state == 1 || grammar_state == 2) {
-				res = io_SelectDelimitedString(g_14a540c[kind], r, 4);
+				res = io_SelectDelimitedString(io_DirectivePrefixU[kind], r, 4);
 				if (e > -1) {
 					k = io_CopyTrailingDigits(text.buf, e, slot1d8);
 					sprintf(text.tmp, str_s_s_s, res, slot1d8, slot98);
@@ -658,7 +658,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					text.tmp[0] = toupper(text.tmp[0]);
 				}
 			} else if (grammar_state == 3 || grammar_state == 4) {
-				res = io_SelectDelimitedString(g_14a5400[kind], r, 4);
+				res = io_SelectDelimitedString(io_DirectivePrefixB[kind], r, 4);
 				if (e > -1) {
 					k = io_CopyTrailingDigits(text.buf, e, slot118);
 					sprintf(text.tmp, str_s_s_s, res, slot118, slot98);
@@ -669,7 +669,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					text.tmp[0] = toupper(text.tmp[0]);
 				}
 			} else if (grammar_state == 5 || grammar_state == 6) {
-				res = io_SelectDelimitedString(g_14a5418[kind], r, 4);
+				res = io_SelectDelimitedString(io_DirectivePrefixE[kind], r, 4);
 				if (e > -1) {
 					k = io_CopyTrailingDigits(text.buf, e, slot158);
 					sprintf(text.tmp, str_s_s_s, res, slot158, slot98);
@@ -754,9 +754,9 @@ done:
 #if defined(REBREW_GOLDDE)
 #undef hst_CommandlineErrorFlag
 #undef txt_EntryVariantKinds
-#undef g_14a5400
-#undef g_14a540c
-#undef g_14a5418
+#undef io_DirectivePrefixB
+#undef io_DirectivePrefixU
+#undef io_DirectivePrefixE
 #undef g_14a5450
 #undef d2_ObjektNameTable
 #undef crt_MbCurMax

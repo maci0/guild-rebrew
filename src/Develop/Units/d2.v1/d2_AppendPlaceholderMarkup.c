@@ -19,9 +19,9 @@
 extern int hst_CommandlineErrorFlag;
 extern char* txt_TextEntries[];
 extern int txt_EntryVariantKinds[];
-extern char* g_14a5400[];
-extern char* g_14a540c[];
-extern char* g_14a5418[];
+extern char* io_DirectivePrefixB[];
+extern char* io_DirectivePrefixU[];
+extern char* io_DirectivePrefixE[];
 extern char* g_14a5450[];
 extern char* g_14a7bb0[];
 extern int crt_MbCurMax;
@@ -195,9 +195,9 @@ body:
 			}
 			if (state == 1 || state == 2) {
 				if (buf[i - 1] == 's' && flag == 0) {
-					res = io_SelectDelimitedString(g_14a540c[0], r, 4);
+					res = io_SelectDelimitedString(io_DirectivePrefixU[0], r, 4);
 				} else {
-					res = io_SelectDelimitedString(g_14a540c[0], r, 8);
+					res = io_SelectDelimitedString(io_DirectivePrefixU[0], r, 8);
 				}
 				if (e < 0) {
 					sprintf(tmp, str_s_s, res, st.tmpl);
@@ -211,9 +211,9 @@ body:
 			}
 			if (state == 3 || state == 4) {
 				if (buf[i - 1] == 's' && flag == 0) {
-					res = io_SelectDelimitedString(g_14a5400[0], r, 4);
+					res = io_SelectDelimitedString(io_DirectivePrefixB[0], r, 4);
 				} else {
-					res = io_SelectDelimitedString(g_14a5400[0], r, 8);
+					res = io_SelectDelimitedString(io_DirectivePrefixB[0], r, 8);
 				}
 				if (e > -1) {
 					k = i - io_CopyTrailingDigits(buf, e, b1);
@@ -227,9 +227,9 @@ body:
 			}
 			if (state == 5 || state == 6) {
 				if (buf[i - 1] == 's' && flag == 0) {
-					res = io_SelectDelimitedString(g_14a5418[0], r, 4);
+					res = io_SelectDelimitedString(io_DirectivePrefixE[0], r, 4);
 				} else {
-					res = io_SelectDelimitedString(g_14a5418[0], r, 8);
+					res = io_SelectDelimitedString(io_DirectivePrefixE[0], r, 8);
 				}
 				if (e > -1) {
 					k = i - io_CopyTrailingDigits(buf, e, b2);
@@ -601,21 +601,21 @@ body:
 			}
 			if (state == 1 || state == 2) {
 				sprintf(tmp, str_s_s,
-					io_SelectDelimitedString(g_14a540c[(*(int*) (num + 0xc))], r, 4),
+					io_SelectDelimitedString(io_DirectivePrefixU[(*(int*) (num + 0xc))], r, 4),
 					s98);
 				if (main_GetLanguage() == 0 && state == 2) {
 					tmp[0] = toupper((unsigned char) tmp[0]);
 				}
 			} else if (state == 3 || state == 4) {
 				sprintf(tmp, str_s_s,
-					io_SelectDelimitedString(g_14a5400[(*(int*) (num + 0xc))], r, 4),
+					io_SelectDelimitedString(io_DirectivePrefixB[(*(int*) (num + 0xc))], r, 4),
 					s98);
 				if (main_GetLanguage() == 0 && state == 4) {
 					tmp[0] = toupper((unsigned char) tmp[0]);
 				}
 			} else {
 				sprintf(tmp, str_s_s,
-					io_SelectDelimitedString(g_14a5418[(*(int*) (num + 0xc))], r, 4),
+					io_SelectDelimitedString(io_DirectivePrefixE[(*(int*) (num + 0xc))], r, 4),
 					s98);
 				if (main_GetLanguage() == 0 && state == 6) {
 					tmp[0] = toupper((unsigned char) tmp[0]);
