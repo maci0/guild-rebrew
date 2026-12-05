@@ -725186,18 +725186,18 @@ status = "NEAR_MATCHING"
 similarity = 86.0
 
 ["GOLD.0x0045fa70".verification]
-source_hash = "9a37cb1bd251c44779e5ae84ea239f59265aa0b074b546a34f52a5223f96a55c"
+source_hash = "6a70644e725c6a9fe7d0cb72bc91a959754afa05dddad948aefb906676b5178a"
 reference_hash = "643551241a4ff3fcb059dd70f9b4babb629e5e92d19a3bd1a0a5603317c24be2"
 reference_size = "175"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "1b68e1b6510b65b620dd1e43d4a6a5510d9e81873c153312d87b83d223bef1fb"
+headers_hash = "581a26e7a9e5dfb8e1fc39e1206a9b898dd839bc3aa0e62b04e7acf279d86574"
+compiler_hash = "a5d9972e7c1dc56c7bfac3433ced39c7cbbb5984b9d1206fe734bbd539409a57"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x45fa70"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "7420dc2f0d69aee6a2fae2dd1c282b351c4c20ed2b813dcac95993876dbeb9ec"
+defines = "REBREW_GOLD"
+input_hash = "93ac75a72d0c606c3f6ba9c837a0637f920a7f98171acef38753cff1c83d1548"
 aligned_pairs = 43
 target_instructions = 50
 candidate_instructions = 50
@@ -725205,7 +725205,7 @@ hunks = 9
 similarity = 86.0
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-11-14T03:52:28+00:00"
+measured_at = "2026-12-05T17:15:08+00:00"
 
 [["GOLD.0x0045fa70".status_history]]
 old_status = "STUB"

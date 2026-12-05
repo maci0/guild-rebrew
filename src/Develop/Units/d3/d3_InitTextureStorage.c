@@ -1,10 +1,9 @@
 #include <string.h>
+#include "Develop/Units/d3/client_scene_resources.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
 
-extern void* d3_TextureBank;
-extern unsigned int d3_TextureBankCount;
 extern unsigned int d3_TextureCount;
 extern int gm_GameTicks;
-char* m_alloc(int, const char*);
 void d3_InitSurfaceCache(int);
 
 /* ADDRESS: GOLD 0x0045fa70 */
