@@ -37984,3 +37984,19 @@ link step required.
 Decision owner: user readability/structure goal.
 
 - 2026-12-05 | German server reproduction requested by maci. Restored the receive pool, the queue links and the status accessors. Eleven object bodies reproduce all 976 aligned bytes per original client with every call and data address resolved. Gold 0x004c4080 is a 166-byte queue insertion function followed by ten alignment bytes. Rebound its retired row and replaced the link stub with the verified shared C body. The German raw link reserves 60,156 of 61,236 bytes and differs only at offsets 0x260 and 0x261. All 314 function checks, 775 data comparisons and 3,099 live relocations passed. Both client links, the English identity gate, all five lints and 120 tests with nine subtests passed.
+
+## 2026-12-05: unify BK aux entity globals under g_aux_entity_* names
+
+Change: Replaced `g_10058e0` / `g_10058e4` in `d3_CollectBkBoundingBox`,
+`d3_PlaceBuildingProxyBoxes`, and `rd_GetBKSize` with the existing
+`g_aux_entity_count` / `g_aux_entity_buffer` names already used by loadsave and
+`bss_late`. Removed the duplicate hex stub definitions from Gold/GoldTL stubs.
+
+Reason: finish a partial data-row rename; metadata already resolves those VAs
+to the aux-entity names.
+
+Evidence: match counts unchanged (Collect/Place NEAR_MATCHING 752/758 and
+985/991; GetBKSize RELOC 107/107); lint 0/0 on GoldTL; server raw identical at
+commit time; clients link after stub dedupe.
+
+Decision owner: user readability/structure goal.
