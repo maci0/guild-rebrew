@@ -1,7 +1,6 @@
 typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
 
-void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 unsigned int vfs_fwrite(void*, int, int, void*);
 #include "Develop/Units/vfs/vfs.h"
 

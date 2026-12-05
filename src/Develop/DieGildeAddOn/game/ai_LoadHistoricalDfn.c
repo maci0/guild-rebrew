@@ -22,7 +22,6 @@ typedef struct Table {
 extern struct VFS_DIR* vfs_RootDir;
 extern char str_hmt_CreateBinaryFile[];
 
-void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 unsigned int vfs_ReadData(char* buf, int size, int count, char* stream);
 #include "Develop/Units/vfs/vfs.h"
 void* m_alloc(int size, char* tag);
