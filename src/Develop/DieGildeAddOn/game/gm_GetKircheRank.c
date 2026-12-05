@@ -1,31 +1,24 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-typedef struct
-{
-	unsigned short id;
-	unsigned char x2;
-	char pad3[0x1a9];
-	int x1ac;
-	char pad1b0[0x6c];
-} Ent21c;
-// SIZE 0x21c
-
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 
 /* ADDRESS: GOLDDE 0x004f9340 */
 int gm_GetKircheRank(int entityIdx, int add)
 {
-	int r;
-	int v;
+	int rank;
+	int value;
 	int j;
 
-	r = 1;
+	rank = 1;
 	if (entityIdx < 0 || entityIdx >= 0x300) {
 		return 0;
 	}
-	v = ((Ent21c*)gm_EntitySlotTable)[entityIdx].x1ac + add;
+	value = ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[entityIdx].value_1ac + add;
 	for (j = 0; j < 768; j++) {
-		if (v <= ((Ent21c*)gm_EntitySlotTable)[j].x1ac && ((Ent21c*)gm_EntitySlotTable)[j].id != 0xffff && ((Ent21c*)gm_EntitySlotTable)[j].x2 < 10 && j != entityIdx) {
-			r++;
+		if (value <= ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[j].value_1ac &&
+		    ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[j].entity_index != 0xffff &&
+		    ((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[j].entity_type < 10 && j != entityIdx) {
+			rank++;
 		}
 	}
-	return r;
+	return rank;
 }

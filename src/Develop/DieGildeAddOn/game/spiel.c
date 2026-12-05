@@ -7664,6 +7664,7 @@ int gm_GetTypeGuild(int type_index, int* guild)
 	return found;
 }
 
+#if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 int gm_GetWealthRank(int slot, int extra)
 {
 	unsigned char* e;
@@ -7685,10 +7686,14 @@ int gm_GetWealthRank(int slot, int extra)
 	}
 	return rank;
 }
+#endif
 
 #if defined(REBREW_SERVER)
 #include "entity_record.h"
 #define gm_EntitySlotTable g_slot_table
+#if defined(REBREW_SERVERDE)
+#include "gm_GetKircheRank.c"
+#endif
 #include "gm_GetKircheTop5.c"
 #undef gm_EntitySlotTable
 #endif

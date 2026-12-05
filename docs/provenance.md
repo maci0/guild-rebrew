@@ -37942,3 +37942,5 @@ identical; clean HEAD-vs-patch client A/B keeps both images byte-identical.
 Receipts: `.scratch/readability-err-buffers/`.
 
 Decision owner: user readability/structure goal.
+
+- 2026-12-05 | German server reproduction requested by maci. Compiled the shared church ranking function next to the top-five ranking in the German game unit. Resolving all three entity table operands reproduces all 112 bytes at German client 0x004f9340, GoldTL 0x0050e600 and Gold 0x0050b170. LINK discards the function in the server, so its historical inclusion is inferred. Two German build trees produced the same DLL. The relocation section now measures 59,220 bytes against 61,236, with differences only at offsets 0x260 and 0x261. All 314 German functions, 775 data comparisons, 3,099 live relocations and three client source checks passed. Both clients linked, the English whole-file gate passed, all five lints were clean, and every stored function status held. Recorded the native LINK control for tentative definitions and the two rejected broadcast trials in docs/de/decisions.md.
