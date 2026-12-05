@@ -51,7 +51,7 @@ extern int g_entity_id_counter;
 
 
 int amt_ClearEntityLinks(char* entity);
-int compute_size(char* pkt);
+int compute_size(char*, int);
 char* gm_AllocObjekt(int parent_id, int type, int param3);
 char* gm_AllocRaum(char* geb, int obj_id);
 int gm_CheckEntityType(unsigned char* entity_ptr);
@@ -7254,7 +7254,7 @@ int gm_GetStoreItemField(char* store, int item)
  * specific field from the packet's payload section. */
 
 /* ADDRESS: SERVERDE 0x10018360 */
-int compute_size(char* pkt)
+int compute_size(char* pkt, int unused)
 {
 	if (*(short*) pkt == 0x1dd) {
 		return (*(int*) (pkt + 0xe) + 2) * 5;
