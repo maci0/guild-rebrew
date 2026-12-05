@@ -4,6 +4,7 @@
 
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+#include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/vfs/vfs.h"
 
 extern int sprintf(char* buf, const char* fmt, ...);
@@ -18,8 +19,6 @@ extern void d3_RemoveObjectAnim(char*);
 extern int d3_GetContextIndex(int);
 extern int m_alloc(int, const char*);
 extern void d3_GridPointToWorld(char*, int, int, float*);
-extern int d3_FindAnimByName(char*);
-extern void d3_ReleaseAnim(int, int);
 extern void d3_RemoveObjectAnimation(int, char*);
 extern char* ch_AttachAni(char*, char*, int);
 extern char* ch_AdjustHeightToGround(char*);
@@ -65,8 +64,8 @@ void ch_WalkOnPath58(char* obj)
 		if (*(int*) (inst + 0x7c) != 0) {
 			sprintf(buf, "morph_%i", (int) inst);
 			d3_RemoveObjectAnimation(*(int*) (*(int*) (inst + 0x34) + 0x1ec) + 0xf4, buf);
-			r = d3_FindAnimByName(buf);
-			d3_ReleaseAnim(r, 1);
+			r = (int) d3_FindAnimByName(buf);
+			d3_ReleaseAnim((char*) r, 1);
 			*(int*) (inst + 0x7c) = 0;
 		}
 		d3_RemoveObjectAnim(*(char**) (inst + 0x34));
@@ -111,8 +110,8 @@ void ch_WalkOnPath58(char* obj)
 			if (*(int*) (inst + 0x7c) != 0) {
 				sprintf(buf, "morph_%i", (int) inst);
 				d3_RemoveObjectAnimation(*(int*) (*(int*) (inst + 0x34) + 0x1ec) + 0xf4, buf);
-				r = d3_FindAnimByName(buf);
-				d3_ReleaseAnim(r, 1);
+				r = (int) d3_FindAnimByName(buf);
+				d3_ReleaseAnim((char*) r, 1);
 				*(int*) (inst + 0x7c) = 0;
 			}
 			d3_RemoveObjectAnim(*(char**) (inst + 0x34));
