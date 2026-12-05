@@ -609154,11 +609154,11 @@ updated_by = ""
 ["SERVER.0x1001e6e4"]
 size = 32
 file = "src/library_libcmt.h"
-symbol = "__except_handler3"
+symbol = "__global_unwind2"
 kind = "LIBRARY"
-name = "except_handler3"
-updated_by = "rehome"
-updated_at = "2026-11-21T19:00:26+00:00"
+name = "_global_unwind2"
+updated_by = "match"
+updated_at = "2026-12-05T06:34:29+00:00"
 
 [["SERVER.0x1001e6e4".status_history]]
 old_status = "EXACT"
@@ -609166,13 +609166,13 @@ new_status = "UNKNOWN"
 changed_at = "2026-10-04T06:16:38.081141+00:00"
 updated_by = ""
 ["SERVER.0x1001e704"]
-size = 43
+size = 34
 file = "src/library_libcmt.h"
 symbol = "__unwind_handler"
 kind = "LIBRARY"
-name = "__unwind_handler"
-updated_by = "rehome"
-updated_at = "2026-11-21T19:00:26+00:00"
+name = "_unwind_handler"
+updated_by = "match"
+updated_at = "2026-12-05T06:34:29+00:00"
 
 [["SERVER.0x1001e704".status_history]]
 old_status = "EXACT"
@@ -609180,13 +609180,13 @@ new_status = "UNKNOWN"
 changed_at = "2026-10-04T06:16:38.081141+00:00"
 updated_by = ""
 ["SERVER.0x1001e726"]
-size = 104
+size = 88
 file = "src/library_libcmt.h"
 symbol = "__local_unwind2"
 kind = "LIBRARY"
-name = "local_unwind2"
-updated_by = "rehome"
-updated_at = "2026-11-21T19:00:26+00:00"
+name = "_local_unwind2"
+updated_by = "match"
+updated_at = "2026-12-05T06:34:29+00:00"
 
 [["SERVER.0x1001e726".status_history]]
 old_status = "EXACT"
@@ -609196,11 +609196,11 @@ updated_by = ""
 ["SERVER.0x1001e78e"]
 size = 35
 file = "src/library_libcmt.h"
-symbol = "___abnormal_termination"
+symbol = "__abnormal_termination"
 kind = "LIBRARY"
-name = "__abnormal_termination"
-updated_by = "rehome"
-updated_at = "2026-11-21T19:00:26+00:00"
+name = "_abnormal_termination"
+updated_by = "match"
+updated_at = "2026-12-05T06:34:29+00:00"
 
 [["SERVER.0x1001e78e".status_history]]
 old_status = "EXACT"
@@ -609210,11 +609210,11 @@ updated_by = ""
 ["SERVER.0x1001e7b1"]
 size = 9
 file = "src/library_libcmt.h"
-symbol = "___NLG_Notify1"
+symbol = "__NLG_Notify1"
 kind = "LIBRARY"
-name = "__NLG_Notify1"
-updated_by = "rehome"
-updated_at = "2026-11-21T19:00:26+00:00"
+name = "_NLG_Notify1"
+updated_by = "match"
+updated_at = "2026-12-05T06:34:29+00:00"
 
 [["SERVER.0x1001e7b1".status_history]]
 old_status = "EXACT"
@@ -609222,13 +609222,13 @@ new_status = "UNKNOWN"
 changed_at = "2026-10-04T06:16:38.081141+00:00"
 updated_by = ""
 ["SERVER.0x1001e7ba"]
-size = 24
+size = 19
 file = "src/library_libcmt.h"
-symbol = "_EH3_save_context"
+symbol = "__NLG_Notify"
 kind = "LIBRARY"
-name = "EH3_save_context"
-updated_by = "rehome"
-updated_at = "2026-11-21T19:00:26+00:00"
+name = "_NLG_Notify"
+updated_by = "match"
+updated_at = "2026-12-05T06:34:29+00:00"
 
 [["SERVER.0x1001e7ba".status_history]]
 old_status = "EXACT"
@@ -609238,11 +609238,11 @@ updated_by = ""
 ["SERVER.0x1001e899"]
 size = 27
 file = "src/library_libcmt.h"
-symbol = "seh_local_unwind_thunk"
+symbol = "__seh_longjmp_unwind@4"
 kind = "LIBRARY"
-name = "seh_local_unwind_thunk"
-updated_by = "rehome"
-updated_at = "2026-11-21T19:00:26+00:00"
+name = "_seh_longjmp_unwind"
+updated_by = "match"
+updated_at = "2026-12-05T06:34:29+00:00"
 
 [["SERVER.0x1001e899".status_history]]
 old_status = "EXACT"
@@ -1089737,3 +1089737,21 @@ file = "src/library_libcmt.h"
 symbol = "__fpclear"
 name = "_fpclear"
 kind = "LIBRARY"
+
+["SERVER.0x1001e77e"]
+size = 16
+updated_by = "match"
+updated_at = "2026-12-05T06:34:29+00:00"
+kind = "LIBRARY"
+name = "_NLG_Return2"
+file = "src/library_libcmt.h"
+symbol = "__NLG_Return2"
+
+["SERVER.0x1001e7cd"]
+size = 5
+updated_by = "match"
+updated_at = "2026-12-05T06:34:29+00:00"
+kind = "LIBRARY"
+name = "_NLG_Dispatch"
+file = "src/library_libcmt.h"
+symbol = "__NLG_Dispatch"

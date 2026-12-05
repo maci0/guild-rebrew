@@ -3654,13 +3654,87 @@
   },
   {
     "va": 268560166,
-    "size": 148,
-    "name": "fcn.1001e726"
+    "size": 88,
+    "name": "fcn.1001e726",
+    "extent_history": [
+      {
+        "old_size": 148,
+        "new_size": 88,
+        "reason": "The complete relocated LIBCMT exsup.obj (238 bytes) and exsup3.obj (224 bytes) match both shipped DLLs. The COFF symbols and raw maps locate the CRT entries. exsup.obj ends with five bytes of __NLG_Dispatch, followed by two alignment bytes and the eight-byte VC20XC00 prefix of exsup3.obj.",
+        "binary_hash": "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1",
+        "changed_at": "2026-12-05T06:34:00.392850+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268560254,
+    "size": 16,
+    "name": "fcn.1001e77e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 16,
+        "reason": "The complete relocated LIBCMT exsup.obj (238 bytes) and exsup3.obj (224 bytes) match both shipped DLLs. The COFF symbols and raw maps locate the CRT entries. exsup.obj ends with five bytes of __NLG_Dispatch, followed by two alignment bytes and the eight-byte VC20XC00 prefix of exsup3.obj.",
+        "binary_hash": "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1",
+        "changed_at": "2026-12-05T06:34:00.392850+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268560270,
+    "size": 35,
+    "name": "fcn.1001e78e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 35,
+        "reason": "The complete relocated LIBCMT exsup.obj (238 bytes) and exsup3.obj (224 bytes) match both shipped DLLs. The COFF symbols and raw maps locate the CRT entries. exsup.obj ends with five bytes of __NLG_Dispatch, followed by two alignment bytes and the eight-byte VC20XC00 prefix of exsup3.obj.",
+        "binary_hash": "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1",
+        "changed_at": "2026-12-05T06:34:00.392850+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268560305,
+    "size": 9,
+    "name": "fcn.1001e7b1",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 9,
+        "reason": "The complete relocated LIBCMT exsup.obj (238 bytes) and exsup3.obj (224 bytes) match both shipped DLLs. The COFF symbols and raw maps locate the CRT entries. exsup.obj ends with five bytes of __NLG_Dispatch, followed by two alignment bytes and the eight-byte VC20XC00 prefix of exsup3.obj.",
+        "binary_hash": "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1",
+        "changed_at": "2026-12-05T06:34:00.392850+00:00"
+      }
+    ]
   },
   {
     "va": 268560314,
-    "size": 34,
-    "name": "fcn.1001e7ba"
+    "size": 19,
+    "name": "fcn.1001e7ba",
+    "extent_history": [
+      {
+        "old_size": 34,
+        "new_size": 19,
+        "reason": "The complete relocated LIBCMT exsup.obj (238 bytes) and exsup3.obj (224 bytes) match both shipped DLLs. The COFF symbols and raw maps locate the CRT entries. exsup.obj ends with five bytes of __NLG_Dispatch, followed by two alignment bytes and the eight-byte VC20XC00 prefix of exsup3.obj.",
+        "binary_hash": "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1",
+        "changed_at": "2026-12-05T06:34:00.392850+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268560333,
+    "size": 5,
+    "name": "fcn.1001e7cd",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 5,
+        "reason": "The complete relocated LIBCMT exsup.obj (238 bytes) and exsup3.obj (224 bytes) match both shipped DLLs. The COFF symbols and raw maps locate the CRT entries. exsup.obj ends with five bytes of __NLG_Dispatch, followed by two alignment bytes and the eight-byte VC20XC00 prefix of exsup3.obj.",
+        "binary_hash": "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1",
+        "changed_at": "2026-12-05T06:34:00.392850+00:00"
+      }
+    ]
   },
   {
     "va": 268560348,

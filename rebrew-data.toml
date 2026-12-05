@@ -106323,3 +106323,12 @@ definition_hash = "54f97cd11f81998fe06c4d528bd09341cb0b8e1ea40f63662f5131ecc7e24
 built_va = "0x10031ffc"
 placement_method = "link-symbol"
 measured_at = "2026-12-05T06:28:35+00:00"
+
+["SERVER.0x1001e7d4"]
+storage_kind = "span"
+size = 8
+section = ".text"
+kind = "DATA"
+note = "VC20XC00 is the eight-byte prefix of the stock LIBCMT exsup3.obj .text contribution. __except_handler3 begins at object offset eight. The relocated archive contribution matches the shipped DLL."
+updated_by = "data"
+updated_at = "2026-12-05T06:34:33+00:00"
