@@ -962,8 +962,31 @@
   },
   {
     "va": 4240688,
-    "size": 112,
-    "name": "fcn.0040b530"
+    "size": 78,
+    "name": "fcn.0040b530",
+    "extent_history": [
+      {
+        "old_size": 112,
+        "new_size": 78,
+        "reason": "Distinct verified native bodies end before padding and are followed by separate verified entry points.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-05T19:09:23.653077+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4240768,
+    "size": 26,
+    "name": "fcn.0040b580",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 26,
+        "reason": "Distinct verified native bodies end before padding and are followed by separate verified entry points.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-05T19:09:23.653077+00:00"
+      }
+    ]
   },
   {
     "va": 4240800,
@@ -1152,8 +1175,31 @@
   },
   {
     "va": 4243392,
-    "size": 272,
-    "name": "fcn.0040bfc0"
+    "size": 206,
+    "name": "fcn.0040bfc0",
+    "extent_history": [
+      {
+        "old_size": 272,
+        "new_size": 206,
+        "reason": "Distinct verified native bodies end before padding and are followed by separate verified entry points.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-05T19:09:23.653077+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4243600,
+    "size": 51,
+    "name": "fcn.0040c090",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 51,
+        "reason": "Distinct verified native bodies end before padding and are followed by separate verified entry points.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-05T19:09:23.653077+00:00"
+      }
+    ]
   },
   {
     "va": 4243664,
@@ -14529,8 +14575,31 @@
   },
   {
     "va": 4942368,
-    "size": 464,
-    "name": "fcn.004b6a20"
+    "size": 238,
+    "name": "fcn.004b6a20",
+    "extent_history": [
+      {
+        "old_size": 464,
+        "new_size": 238,
+        "reason": "Distinct verified native bodies end before padding and are followed by separate verified entry points.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-05T19:09:23.653077+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4942608,
+    "size": 216,
+    "name": "fcn.004b6b10",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 216,
+        "reason": "Distinct verified native bodies end before padding and are followed by separate verified entry points.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-05T19:09:23.653077+00:00"
+      }
+    ]
   },
   {
     "va": 4942832,
@@ -22337,8 +22406,31 @@
   },
   {
     "va": 5283312,
-    "size": 186,
-    "name": "fcn.00509df0"
+    "size": 108,
+    "name": "fcn.00509df0",
+    "extent_history": [
+      {
+        "old_size": 186,
+        "new_size": 108,
+        "reason": "Distinct verified native bodies end before padding and are followed by separate verified entry points.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-05T19:09:23.653077+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5283424,
+    "size": 74,
+    "name": "fcn.00509e60",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 74,
+        "reason": "Distinct verified native bodies end before padding and are followed by separate verified entry points.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-05T19:09:23.653077+00:00"
+      }
+    ]
   },
   {
     "va": 5283504,
