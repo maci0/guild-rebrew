@@ -3,6 +3,7 @@
 
 #include <stdio.h>
 #include <string.h>
+#include "Develop/Units/vfs/vfs.h"
 
 // SIZE 0x18
 typedef struct {
@@ -25,8 +26,7 @@ typedef struct {
 
 typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
-
-DirList* vfs_FindPathNode(char*, int);
+struct VFS_DIR* vfs_FindPathNode(char* path, struct VFS_DIR* root);
 
 /* ADDRESS: GOLDDE 0x005c0fd0 */
 int vfs_ListFilesByExtension(char* dir, char* ext, FileSlot* out)
@@ -38,7 +38,7 @@ int vfs_ListFilesByExtension(char* dir, char* ext, FileSlot* out)
 	DirEntry* e;
 	char* p;
 
-	list = vfs_FindPathNode(dir, (int) vfs_RootDir);
+	list = (DirList*) vfs_FindPathNode(dir, vfs_RootDir);
 	if (list == 0) {
 		return 0;
 	}

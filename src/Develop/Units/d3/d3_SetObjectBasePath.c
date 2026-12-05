@@ -1,11 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char vfs_RootDir[];
-
-
-int vfs_FindPathNode(int, int);
+#include "Develop/Units/vfs/vfs.h"
+extern struct VFS_DIR* vfs_RootDir;
+struct VFS_DIR* vfs_FindPathNode(char* path, struct VFS_DIR* root);
 
 /* ADDRESS: GOLDDE 0x00440180 */
 void d3_SetObjectBasePath(int path)
 {
-	*&d3_ObjectBasePathDir = vfs_FindPathNode(path, *(int*) &vfs_RootDir);
+	d3_ObjectBasePathDir = (int) vfs_FindPathNode((char*) path, vfs_RootDir);
 }

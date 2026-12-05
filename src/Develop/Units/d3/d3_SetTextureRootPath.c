@@ -1,11 +1,10 @@
+#include "Develop/Units/vfs/vfs.h"
 extern int d3_TextureRootDir;
-extern char vfs_RootDir[];
-
-
-int vfs_FindPathNode(int, int);
+extern struct VFS_DIR* vfs_RootDir;
+struct VFS_DIR* vfs_FindPathNode(char* path, struct VFS_DIR* root);
 
 /* ADDRESS: GOLDDE 0x00451010 */
 void d3_SetTextureRootPath(int path)
 {
-	*&d3_TextureRootDir = vfs_FindPathNode(path, *(int*) &vfs_RootDir);
+	d3_TextureRootDir = (int) vfs_FindPathNode((char*) path, vfs_RootDir);
 }
