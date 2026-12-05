@@ -38033,3 +38033,5 @@ Reason: The global is the tail of the scene render list. It sits beside `d3_Scen
 Evidence: Source-target match counts stayed full RELOC on every bound target: CreateParticleSystem 491/491, VisitSceneObjects 288/288, TraverseSceneObjects 244/244, UnlinkFromRenderList 119/119, MoveObjectToScene 507/507 (Gold 516/516), InitRenderVertexBuffer 127/127, SelectSceneContext 1223/1223. `rebrew lint` reported 0 errors. Both clients linked after the stub rename.
 
 Decision owner: user readability/structure goal.
+
+- 2026-12-05 | Repository consolidation requested by maci. Merged 16 client readability branches, preserved the separate naming ledger entries and resolved overlapping definitions against their callers and existing names. Rechecked 23 client type bindings against the shipped executable hashes and target compiler layout assertions. The updated fields are source and header hashes. Both server files matched their originals, both English clients linked, all five lints passed with zero warnings and no stored function verdict fell. The test suite passed 120 tests and nine subtests.
