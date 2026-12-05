@@ -1,22 +1,15 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-typedef struct
-{
-	char pad[0x1c];
-	char kind;
-	unsigned char sub;
-	char tail[6];
-} Rec24;
-// SIZE 0x24
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 
 /* ADDRESS: GOLDDE 0x004e0a40 */
-int gm_FindLawByKindAndSub(char* obj, int sub, Rec24* out)
+int gm_FindLawByKindAndSub(char* obj, int sub, GM_LAW_ENTRY* out)
 {
 	int i;
 
 	for (i = 0; i < 29; i++) {
-		if (obj[0x166] == ((Rec24*)gm_LawEntries)[i].kind && sub == ((Rec24*)gm_LawEntries)[i].sub) {
-			*out = ((Rec24*)gm_LawEntries)[i];
+		if (obj[0x166] == ((GM_LAW_ENTRY*)gm_LawEntries)[i].kind && sub == ((GM_LAW_ENTRY*)gm_LawEntries)[i].sub) {
+			*out = ((GM_LAW_ENTRY*)gm_LawEntries)[i];
 			return 1;
 		}
 	}

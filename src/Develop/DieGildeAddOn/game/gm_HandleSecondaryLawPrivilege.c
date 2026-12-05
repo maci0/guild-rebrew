@@ -1,11 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-typedef struct {
-	unsigned char id;
-	char pad[0x23];
-} Rec24;
-// SIZE 0x24
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
-int gm_FindLawByKindAndSub(char*, int, Rec24*);
 int gm_FormatLawName(void*, int);
 
 
@@ -14,7 +9,7 @@ int gm_FormatLawName(void*, int);
 /* ADDRESS: GOLDDE 0x004e40d0 */
 int gm_HandleSecondaryLawPrivilege(char* e, int* s)
 {
-	Rec24 rec;
+	GM_LAW_ENTRY rec;
 	int r;
 	char* p;
 

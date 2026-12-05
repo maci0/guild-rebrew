@@ -1,12 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
-
-// SIZE 0x24
-typedef struct {
-	char pad0[0x18];
-	int amount;
-	char pad1c[0x24 - 0x1c];
-} Offer;
 
 // SIZE 0x38
 typedef struct {
@@ -36,7 +30,7 @@ void cm_RequestTransferCurrencyNoKill(int a, int b, int c, int d);
 /* ADDRESS: GOLDDE 0x004e8130 */
 int gm_CollectCityTaxOffers(unsigned short id, Slots* s, unsigned char flags)
 {
-	Offer offer;
+	GM_LAW_ENTRY offer;
 	int i;
 	int n;
 	int v;
@@ -53,7 +47,7 @@ int gm_CollectCityTaxOffers(unsigned short id, Slots* s, unsigned char flags)
 		return 0;
 	}
 	n = ((Obj *)&((ENTITY_RECORD_VIEW *)gm_EntitySlotTable)[id])->count;
-	f = n * (offer.amount * 0.01f);
+	f = n * (offer.value * 0.01f);
 	if (!(f > 0.0f)) {
 		f = 0.0f;
 	}
@@ -61,7 +55,7 @@ int gm_CollectCityTaxOffers(unsigned short id, Slots* s, unsigned char flags)
 	if (n > 0) {
 		s->used[i] = 1;
 		s->value[i] = v;
-		s->amount[i] = offer.amount;
+		s->amount[i] = offer.value;
 		if (flags & 1) {
 			p = gm_GetGuildHall(1);
 			p = gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x115);

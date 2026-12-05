@@ -3,16 +3,7 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-typedef struct Cand {
-	unsigned char id;
-	unsigned char kind;
-	char pad2[0x14 - 2];
-	char active;
-	char pad15[3];
-	int ptr;
-	char pad1c[0x24 - 0x1c];
-} Cand;
-// SIZE 0x24
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -65,8 +56,8 @@ int gm_ObjTriggerRandomCrime(char* ent, int* arg)
 	twice = gm_HasActiveSpecialObject(ent, 0x2c5) != 0;
 	n = 0;
 	for (i = 0; i < 29; i++) {
-		if (((Cand*)gm_LawEntries)[i].kind == 2 && ((Cand*)gm_LawEntries)[i].active && ((Cand*)gm_LawEntries)[i].ptr) {
-			list[n++] = ((Cand*)gm_LawEntries)[i].id;
+		if (((GM_LAW_ENTRY*)gm_LawEntries)[i].category == 2 && ((GM_LAW_ENTRY*)gm_LawEntries)[i].active && ((GM_LAW_ENTRY*)gm_LawEntries)[i].value) {
+			list[n++] = ((GM_LAW_ENTRY*)gm_LawEntries)[i].id;
 		}
 	}
 	if (n == 0) {
