@@ -1,9 +1,11 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#ifndef REBREW_SERVERDE
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-void* FindSlotEntryFiltered(int a, unsigned char* rec, void* prev, void* filter, int mask);
-int gm_SameEntityId(void);
+void* FindSlotEntryFiltered(void* argument, void* record, void* prev, void* filter, int mask);
+int gm_SameEntityId(int* wanted, int* entry);
+#endif
 
 /* ADDRESS: GOLDDE 0x004e07a0 */
 int gv_FindEntityGraveSlot(int entity, unsigned char** out_building, void** out_slot)
@@ -17,7 +19,7 @@ int gv_FindEntityGraveSlot(int entity, unsigned char** out_building, void** out_
 	rec = lpGebaeudeINST;
 	for (i = 0; i < 256; i++, rec += 0xa9) {
 		if (rec[0] != 0 && ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[rec[0]].category == 0x1d) {
-			r = FindSlotEntryFiltered(entity, rec, 0, (void*) gm_SameEntityId, 0xff);
+			r = FindSlotEntryFiltered((void*) entity, rec, 0, (void*) gm_SameEntityId, 0xff);
 			if (r != 0) {
 				*out_building = rec;
 				*out_slot = r;

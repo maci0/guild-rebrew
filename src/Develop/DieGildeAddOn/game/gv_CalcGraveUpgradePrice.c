@@ -3,7 +3,9 @@
 
 extern float g_output_share[];
 
+#ifndef REBREW_SERVERDE
 #include "Develop/DieGildeAddOn/game/spiel.h"
+#endif
 
 /* ADDRESS: GOLDDE 0x004e0610 */
 int gv_CalcGraveUpgradePrice(int entity, int currentTier, int targetTier, int* ownerShareOut)
