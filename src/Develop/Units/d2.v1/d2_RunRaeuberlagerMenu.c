@@ -13,7 +13,7 @@ extern int g_14abaa4;
 extern int g_14abaf4;
 extern int g_14ad108;
 extern int g_14ad178;
-extern int g_14a7c98;
+extern int d2_DiebesgildeInfoTextId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char s_6ab260[];
@@ -77,7 +77,7 @@ void d2_RunRaeuberlagerMenu(unsigned char* building)
 					c = RegisterStatusText(s_6aa584, g_14ad108, 0x17);
 				}
 				d = RegisterStatusText(s_6ab230, g_14ad178, 0x17);
-				e = RegisterStatusText(s_6ab214, g_14a7c98, 0x16);
+				e = RegisterStatusText(s_6ab214, d2_DiebesgildeInfoTextId, 0x16);
 			}
 			if (d2_SelectedEntityUiFlags & 0x400) {
 				f = RegisterStatusText(s_6aa34c, d2_PersonalbuchTextId, 0xc);
