@@ -6,7 +6,7 @@ typedef Msg_aed340 Msg;
 
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_aed438[];
+extern char cm_MessageBoxText[];
 extern int he_NextEventSerial;
 
 char *gm_LookupEntityRecordById(int);
@@ -48,14 +48,14 @@ int cm_ExCreateEvent(char *packet, char *reply)
 	}
 	if (*w == 0x11) {
 		if (w[0xf0] & 0x10) {
-			s2 = g_aed438 + strlen(g_aed438) + 1;
-			*(char **) (w + 0x7c) = m_alloc(strlen(s2) + strlen(g_aed438) + 2, "messagebox");
-			strcpy(*(char **) (w + 0x7c), g_aed438);
-			strcpy(*(char **) (w + 0x7c) + strlen(g_aed438) + 1, s2);
-			*(int *) (w + 0x80) = strlen(s2) + strlen(g_aed438) + 2;
+			s2 = cm_MessageBoxText + strlen(cm_MessageBoxText) + 1;
+			*(char **) (w + 0x7c) = m_alloc(strlen(s2) + strlen(cm_MessageBoxText) + 2, "messagebox");
+			strcpy(*(char **) (w + 0x7c), cm_MessageBoxText);
+			strcpy(*(char **) (w + 0x7c) + strlen(cm_MessageBoxText) + 1, s2);
+			*(int *) (w + 0x80) = strlen(s2) + strlen(cm_MessageBoxText) + 2;
 		} else {
-			*(char **) (w + 0x7c) = m_alloc(strlen(g_aed438) + 1, "messagebox");
-			strcpy(*(char **) (w + 0x7c), g_aed438);
+			*(char **) (w + 0x7c) = m_alloc(strlen(cm_MessageBoxText) + 1, "messagebox");
+			strcpy(*(char **) (w + 0x7c), cm_MessageBoxText);
 			*(int *) (w + 0x80) = strlen(*(char **) (w + 0x7c)) + 1;
 		}
 	}

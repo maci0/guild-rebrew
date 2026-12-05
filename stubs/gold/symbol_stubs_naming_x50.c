@@ -36,7 +36,7 @@ int msx_LastLocationCheckTick = 0;
 char d3_GroupsPath[1] = {0};
 int g_9b4bc0[32] = {0};
 int d2_EntityStatusPopupWinIds[32] = {0};
-char g_aed438[1] = {0};
+char cm_MessageBoxText[1] = {0};
 
 /* Function stubs */
 
