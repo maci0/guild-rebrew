@@ -36,8 +36,14 @@ and use placeholders. Rebuild before reporting a new working-tree result. [Serve
    backing objects, then relink and check placement, imports, data and the whole
    file. Gold's `ai_ComputeActionScore` placeholder has a void return while
    the shared interface and reconstructed implementations return an integer.
-   Recover its Gold provider and return behavior before replacing the stub.
-   [Data ownership](data-ownership.md)
+   Nine native Gold calls target the 529-byte function at `0x004a4c10`,
+   including calls at `0x00499610` and `0x0049c113`. Its prologue reads the
+   law record at offset `0x0c`, and its return copies a result to EAX. The
+   current Gold inventory includes this entry, although an older source-binding
+   retirement says it was absorbed into a merged extent. The related shared C
+   implementation currently emits 527 bytes for Gold and does not match.
+   Recover the Gold body and reconcile its binding and link placement before
+   replacing the placeholder. [Data ownership](data-ownership.md)
 2. Recover GoldTL and Gold bodies from native evidence. The top GoldTL function
    actions on November 24 were `fcn_005ba910` (`SIZE_MISMATCH`),
    `cut_RunProzess` (0x004dcf50, `STUB`) and `io_AppendText` (`STUB`).
