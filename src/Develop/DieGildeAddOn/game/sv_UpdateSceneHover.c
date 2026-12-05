@@ -15,7 +15,7 @@ typedef struct D2_CONTROL_TL {
 #endif
 extern short io_ActiveCursorX;
 extern int d2_ObjektNameTable[];
-extern char g_14a6558[];
+extern char gm_BuildingNameTable[];
 extern char d2_HoverTextBuffer[];
 extern int d2_OverlayAnimSlotId;
 extern char* sv_PrevHoveredSceneObject;
@@ -160,11 +160,11 @@ void sv_UpdateSceneHover(void)
 		d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, sv_HoveredBuilding, 0, 0);
 		if (sv_HoveredBuilding && !(sv_HoveredBuilding[0x5a] & 1)) {
 			if (sv_HoveredBuilding[5]) {
-				sprintf(d2_HoverTextBuffer, s_6a2308, *(unsigned int*) ((unsigned int) *(unsigned char*) sv_HoveredBuilding * 0x38 + (int) g_14a6558), sv_HoveredBuilding + 5);
+				sprintf(d2_HoverTextBuffer, s_6a2308, *(unsigned int*) ((unsigned int) *(unsigned char*) sv_HoveredBuilding * 0x38 + (int) gm_BuildingNameTable), sv_HoveredBuilding + 5);
 				sv_HoverCategoryFlag = d2_ScratchEntityUiFlags;
 				target = sv_HoveredBuilding;
 			} else {
-				field = *(char**) ((unsigned int) *(unsigned char*) sv_HoveredBuilding * 0x38 + (int) g_14a6558);
+				field = *(char**) ((unsigned int) *(unsigned char*) sv_HoveredBuilding * 0x38 + (int) gm_BuildingNameTable);
 				strcpy(d2_HoverTextBuffer, field);
 				target = sv_HoveredBuilding;
 				sv_HoverCategoryFlag = d2_ScratchEntityUiFlags;
@@ -229,7 +229,7 @@ void sv_UpdateSceneHover(void)
 						if (sv_SelectedBuilding) {
 							v = d2_ObjektNameTable[*(unsigned short*) sv_SelectedBuilding * 2];
 						} else {
-							v = *(unsigned int*) ((unsigned int) *(unsigned char*) target * 0x38 + (int) g_14a6558);
+							v = *(unsigned int*) ((unsigned int) *(unsigned char*) target * 0x38 + (int) gm_BuildingNameTable);
 						}
 					} else {
 						v = d2_ObjektNameTable[*sv_HoveredInteriorItem * 2];
@@ -247,17 +247,17 @@ void sv_UpdateSceneHover(void)
 		if (d2_ScratchEntityUiFlags & 1) {
 			d2_CursorStateId = 0xb;
 			if (target[5]) {
-				sprintf(d2_HoverTextBuffer, s_6a2ff8, *(unsigned int*) ((unsigned int) *(unsigned char*) target * 0x38 + (int) g_14a6558), target + 5, *(char**) ADDR_14A552C);
+				sprintf(d2_HoverTextBuffer, s_6a2ff8, *(unsigned int*) ((unsigned int) *(unsigned char*) target * 0x38 + (int) gm_BuildingNameTable), target + 5, *(char**) ADDR_14A552C);
 				cur = d2_HoveredSceneObject;
 				goto done;
 			}
-			v = *(unsigned int*) ((unsigned int) *(unsigned char*) target * 0x38 + (int) g_14a6558);
+			v = *(unsigned int*) ((unsigned int) *(unsigned char*) target * 0x38 + (int) gm_BuildingNameTable);
 			name = s_68b3f8;
 			text = *(char**) ADDR_14A552C;
 		} else {
 			text = target + 5;
 			if (!target[5]) {
-				field = *(char**) ((unsigned int) *(unsigned char*) target * 0x38 + (int) g_14a6558);
+				field = *(char**) ((unsigned int) *(unsigned char*) target * 0x38 + (int) gm_BuildingNameTable);
 				name = d2_HoverTextBuffer;
 				do {
 					c = *field;
@@ -268,7 +268,7 @@ void sv_UpdateSceneHover(void)
 				cur = d2_HoveredSceneObject;
 				goto done;
 			}
-			v = *(unsigned int*) ((unsigned int) *(unsigned char*) target * 0x38 + (int) g_14a6558);
+			v = *(unsigned int*) ((unsigned int) *(unsigned char*) target * 0x38 + (int) gm_BuildingNameTable);
 			name = s_6a2308;
 		}
 		sprintf(d2_HoverTextBuffer, name, v, text);

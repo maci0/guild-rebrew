@@ -11,7 +11,7 @@
 
 int d2_Forms[1] = {0};
 char d2_HoverTextBuffer[1] = {0};
-char g_14a6558[1] = {0};
+char gm_BuildingNameTable[1] = {0};
 int g_14ad0c8 = 0;
 int g_14ad0cc = 0;
 int g_14ad0d0 = 0;
