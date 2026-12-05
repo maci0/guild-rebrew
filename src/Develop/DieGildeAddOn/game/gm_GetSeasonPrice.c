@@ -3,7 +3,9 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+#ifndef REBREW_SERVER
 float eval_ObjektPreis2Credits(int, int);
+#endif
 
 /* ADDRESS: GOLDDE 0x004f6b90 */
 float gm_GetSeasonPrice(int id, unsigned char a)

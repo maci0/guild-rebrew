@@ -6256,19 +6256,10 @@ double eval_ObjektPreis2Credits(int entity_index, int param2)
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x50bb50, discarded): the season's price of item id from the season's 0x55-entry
  * table in g_slot_array (gm_FindSlotById's records), else its production value. */
-float gm_GetSeasonPrice(int id, unsigned char season)
-{
-	int i;
-
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetSeasonPrice(): enter", 1);
-	for (i = 0; i < 0x55; i++) {
-		if (*(unsigned short*) ((char*) &g_slot_array + season * 0x2a90 + i * 0x80) == id) {
-			return *(float*) ((char*) &g_slot_array + 0x38 + season * 0x2a90 + i * 0x80);
-		}
-	}
-	return eval_ObjektPreis2Credits(id, 100);
-}
+#include "season_slots.h"
+#define gm_MarketStockTable ((char*)&g_slot_array)
+#include "gm_GetSeasonPrice.c"
+#undef gm_MarketStockTable
 #endif
 
 /* Client-only mood, store and building-level helpers (discarded). */
@@ -6839,6 +6830,16 @@ int gm_SumBuildingProductionValues(char* obj, int param2)
 	}
 	return (int) ((param2 * g_const_0_01) * total);
 }
+
+#if defined(REBREW_SERVER)
+#define gm_EntitySlotTable ((char (*)[0x21c])g_slot_table)
+#define gm_ActiveTownIndex g_current_season
+#define gm_QueryEntities gm_ff_Objekt
+#include "gm_CalcOwnerAndStockValue.c"
+#undef gm_QueryEntities
+#undef gm_ActiveTownIndex
+#undef gm_EntitySlotTable
+#endif
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
 /* Client-only (TL 0x50d170, discarded): a building type's +0x249 count times 0xf00 plus the production
@@ -7680,34 +7681,12 @@ int gm_GetWealthRank(int slot, int extra)
 	return rank;
 }
 
-void gm_GetRichestFive(int* ids, int* wealth)
-{
-	unsigned char* e;
-	int i;
-	int j;
-
-	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", __LINE__, "gm_GetRichestFive(): enter", 1);
-	for (i = 0; i < 5; i++) {
-		ids[i] = 0xffff;
-		wealth[i] = 0;
-	}
-	for (i = 0, e = g_slot_table; i < 0x300; i++, e += 0x21c) {
-		if (*(int*) (e + 4) != -1 && e[2] < 10 && *(int*) (e + 0x1ac) > wealth[4]) {
-			wealth[4] = *(int*) (e + 0x1ac);
-			ids[4] = *(unsigned short*) e;
-			for (j = 3; j > -1; j--) {
-				if (*(int*) (e + 0x1ac) <= wealth[j] || e[2] >= 10) {
-					break;
-				}
-				wealth[j + 1] = wealth[j];
-				ids[j + 1] = ids[j];
-				wealth[j] = *(int*) (e + 0x1ac);
-				ids[j] = *(unsigned short*) e;
-			}
-		}
-	}
-}
+#if defined(REBREW_SERVER)
+#include "entity_record.h"
+#define gm_EntitySlotTable g_slot_table
+#include "gm_GetKircheTop5.c"
+#undef gm_EntitySlotTable
+#endif
 
 int gm_GetRelationship(int a, int b)
 {
