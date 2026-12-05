@@ -2203,7 +2203,7 @@ int gv_HasGravediggerRoom(unsigned char* building, int* count)
 }
 
 #if defined(REBREW_SERVERDE)
-/* Compile the six consecutive client helpers in the German graveyard unit.
+/* Compile the consecutive client helpers in the German graveyard unit.
  * LINK counts their relocations before discarding their bodies. */
 #define gm_ActiveTownIndex g_current_season
 #define gm_ConvertUnitsToAmount gm_UnitsToAmount
@@ -2212,7 +2212,10 @@ int gv_HasGravediggerRoom(unsigned char* building, int* count)
 #define gv_MatchEntityGraveyardSlot gv_eval_SameField
 #define gm_SameEntityId gv_eval_SameOwner
 #define gm_QueryEntities gm_ff_Objekt
+#define gm_CityEntity gv_SlotTableEnd
+#define gm_IsSlotEntryValid gv_eval_SlotBelegt
 
+#include "gv_FindLowestCostSlot.c"
 #include "gv_CalcGravePrice.c"
 #include "gv_CalcGraveUpgradePrice.c"
 #include "spiel_client_004f.c"

@@ -2,11 +2,15 @@
 
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#if defined(REBREW_SERVERDE)
+unsigned short* gm_ff_Objekt(int container, int arg_count, int first_arg, ...);
+#else
 extern char* gm_CityEntity;
 
 int gm_QueryEntities(int a, int b, int c, int d, int e);
 unsigned char* FindSlotEntryFiltered(int a, char* e, unsigned char* prev, void* filter, int mask);
 int gm_IsSlotEntryValid(void);
+#endif
 
 /* ADDRESS: GOLDDE 0x004e0470 */
 unsigned char* gv_FindLowestCostSlot(BUILDING_RECORD* building, unsigned char lim)
