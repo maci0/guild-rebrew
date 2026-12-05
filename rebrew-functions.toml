@@ -1091461,3 +1091461,8 @@ symbol = "__NLG_Dispatch"
 size = 486
 updated_by = "fix-sizes"
 updated_at = "2026-12-05T19:04:58+00:00"
+
+["GOLD.0x005d8730"]
+size = 1709
+updated_by = "fix-sizes"
+updated_at = "2026-12-05T19:14:24+00:00"
