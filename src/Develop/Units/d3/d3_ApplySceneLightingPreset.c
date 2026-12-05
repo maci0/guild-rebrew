@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_7e4530;
+extern int gm_SnowMode;
 extern float d3_SummerAmbientColorPresets[7][4];
 extern float d3_WinterAmbientColorPresets[7][4];
 #include "Develop/client_types.h"
@@ -25,7 +25,7 @@ void d3_ApplySceneLightingPreset(void)
 
 	if (*(int*) (((char*)d3_ActiveScene) + 0xac) != 0) {
 		d3_VisitSceneObjects(((char*)d3_ActiveScene), 0, 8, (void*) d3_ApplyLightingVectorsToObject, 0);
-		if (g_7e4530 == 0) {
+		if (gm_SnowMode == 0) {
 			src = d3_SummerAmbientColorPresets;
 		} else {
 			src = d3_WinterAmbientColorPresets;
