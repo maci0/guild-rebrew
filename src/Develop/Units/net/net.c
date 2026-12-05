@@ -10,13 +10,10 @@
  * server.c reads the strings by name and must not spell the same text as a literal, or the bytes are
  * emitted twice. */
 
+/* The shared network reporter calls the external logger in all three clients. */
+#undef LogMessageInternal
 #include "../Error/error.h"
 #include <winsock2.h>
-
-#if !defined(REBREW_SERVER)
-void LogMessageInternal(char* module, unsigned int line, char* msg, int severity);
-#define LogMessageInternal LogMessageInternal
-#endif
 
 #if defined(REBREW_SERVER)
 char s_Unknown_winsock_error_u[] = "Unknown winsock error %u!!!";
@@ -24,7 +21,7 @@ char s_Unknown_winsock_error_u[] = "Unknown winsock error %u!!!";
 #define s_Unknown_winsock_error_u "Unknown winsock error %u!!!"
 #endif
 
-/* The German server has none of the following texts: its log calls are compiled out (D14). */
+/* The English server retains named strings. The other builds pool these literals. */
 #if defined(REBREW_SERVER) && !defined(REBREW_SERVERDE)
 
 char s_WSAECONNRESET[] =
@@ -200,11 +197,17 @@ void nt_LogWinsockError(int err_code)
 }
 
 #if defined(REBREW_SERVER)
+#if defined(REBREW_LEGACY_SERVER_LAYOUT)
+#define NT_LAYOUT_LOG LogMessageInternal
+#else
+#define NT_LAYOUT_LOG(file, line, msg, level) ((void) 0)
+#endif
+
 /* TL 0x420b70 */
 void nt_ResetStats(void)
 {
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-	LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, "nt_ResetStats(): enter", 1);
+	NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, "nt_ResetStats(): enter", 1);
 	memset(nt_CmdStats, 0, sizeof(nt_CmdStats));
 	nt_RecvPackets = 0;
 	nt_RecvBytes = 0;
@@ -218,7 +221,7 @@ void nt_CountCmd(unsigned char* cmd, unsigned int len, char received)
 	int col;
 
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-	LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, "nt_CountCmd(): enter", 1);
+	NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, "nt_CountCmd(): enter", 1);
 	if (cmd != 0 && len > *cmd && *cmd < 0x6a) {
 		col = received ? 0 : 2;
 		nt_CmdStats[*cmd][col]++;
@@ -236,7 +239,7 @@ void nt_FormatStats(void)
 	sprintf(total, "Recv: %u Packets w/ %u bytes, Send: %u Packets w/ %u bytes",
 		nt_RecvPackets, nt_RecvBytes, nt_SendPackets, nt_SendBytes);
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-	LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, total, 1);
+	NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, total, 1);
 	for (type = 0; type < 0x6a; type++) {
 		sprintf(line,
 			"%u. Recv: %u Packets (%02f%%) w/ %u bytes (%02f%%), Send: %u Packets (%02f%%) w/ %u bytes (%02f%%)",
@@ -246,7 +249,7 @@ void nt_FormatStats(void)
 			nt_CmdStats[type][2], (double) nt_CmdStats[type][2] * 100.0 / (double) nt_SendPackets,
 			nt_CmdStats[type][3], (double) nt_CmdStats[type][3] * 100.0 / (double) nt_SendBytes);
 		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, line, 1);
+		NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, line, 1);
 	}
 }
 
@@ -258,7 +261,7 @@ char* nt_GetLocalIp(void)
 	struct hostent* h;
 
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-	LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, "nt_GetLocalIp(): enter", 1);
+	NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, "nt_GetLocalIp(): enter", 1);
 	if (nt_LocalIp[0] == 0) {
 		if (nt_WsaStarted == 0) {
 			WSAStartup(2, &wsa);
@@ -303,7 +306,7 @@ int nt_Connect(char* host, int port)
 	nt_Closed = 0;
 	if (host == 0) {
 		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Connect(): host == NULL", 1);
+		NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Connect(): host == NULL", 1);
 		goto done;
 	}
 	WSAStartup(2, &wsa);
@@ -313,31 +316,31 @@ int nt_Connect(char* host, int port)
 		opt = 1;
 		if (setsockopt(s, SOL_SOCKET, SO_REUSEADDR, (char*) &opt, 4) == SOCKET_ERROR) {
 			/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-			LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Connect(): setsockopt SO_REUSEADDR failed", 1);
+			NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Connect(): setsockopt SO_REUSEADDR failed", 1);
 			goto fail;
 		}
 		opt = 1;
 		if (setsockopt(s, SOL_SOCKET, SO_DONTLINGER, (char*) &opt, 4) == SOCKET_ERROR) {
 			/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-			LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Connect(): setsockopt SO_DONTLINGER failed", 1);
+			NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Connect(): setsockopt SO_DONTLINGER failed", 1);
 			goto fail;
 		}
 		opt = 0x40000;
 		if (setsockopt(s, SOL_SOCKET, SO_RCVBUF, (char*) &opt, 4) == SOCKET_ERROR) {
 			/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-			LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Connect(): setsockopt SO_RCVBUF failed", 1);
+			NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Connect(): setsockopt SO_RCVBUF failed", 1);
 			goto fail;
 		}
 		opt = 0x20000;
 		if (setsockopt(s, SOL_SOCKET, SO_SNDBUF, (char*) &opt, 4) == SOCKET_ERROR) {
 			/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-			LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Connect(): setsockopt SO_SNDBUF failed", 1);
+			NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Connect(): setsockopt SO_SNDBUF failed", 1);
 			goto fail;
 		}
 		opt = 1;
 		if (ioctlsocket(s, FIONBIO, (unsigned long*) &opt) == SOCKET_ERROR) {
 			/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-			LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Connect(): ioctlsocket FIONBIO failed", 1);
+			NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Connect(): ioctlsocket FIONBIO failed", 1);
 			goto fail;
 		}
 		addr.sin_family = AF_INET;
@@ -346,7 +349,7 @@ int nt_Connect(char* host, int port)
 			h = gethostbyname(host);
 			if (h == 0) {
 				/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-				LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Connect(): Unknown host", 1);
+				NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Connect(): Unknown host", 1);
 				goto fail;
 			}
 			addr.sin_addr.s_addr = *(unsigned long*) h->h_addr_list[0];
@@ -382,13 +385,13 @@ connected:
 	if (getsockopt(s, SOL_SOCKET, SO_SNDBUF, (char*) &opt, &len) != SOCKET_ERROR) {
 		sprintf(buf, "getsockopt SO_SNDBUF: %d", opt);
 		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, buf, 1);
+		NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, buf, 1);
 	}
 	len = 4;
 	if (getsockopt(s, SOL_SOCKET, SO_RCVBUF, (char*) &opt, &len) != SOCKET_ERROR) {
 		sprintf(buf, "getsockopt SO_RCVBUF: %d", opt);
 		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-		LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, buf, 1);
+		NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, buf, 1);
 	}
 	nt_Socket = s;
 	res = s;
@@ -400,7 +403,7 @@ done:
 void nt_Disconnect(void)
 {
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-	LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Disconnect(): enter", 1);
+	NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Disconnect(): enter", 1);
 	if (nt_Socket != INVALID_SOCKET) {
 		shutdown(nt_Socket, 2);
 		closesocket(nt_Socket);
@@ -421,7 +424,7 @@ int nt_Recv(void)
 	int err;
 
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-	LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Recv(): enter", 1);
+	NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Recv(): enter", 1);
 	if (nt_Socket == INVALID_SOCKET) {
 		return 1;
 	}
@@ -470,17 +473,17 @@ int nt_Recv(void)
 					"nt_Recv(): Received a Command with Count == cm_LastSyncCount, cmd->Count is %li, LastRequCnt is %li",
 					*(int*) (cmd + 8), cm_LastSyncCount);
 				/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-				LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, buf, 1);
+				NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, buf, 1);
 			} else if (cmd[0] == 0x20 && cmd[0x10] == 0xe) {
 				sprintf(buf, "nt_Recv(): Received Sync, cmd->Count is %li, LastRequCnt is %li",
 					*(int*) (cmd + 8), nt_LastRequCount);
 				/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-				LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, buf, 1);
+				NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, buf, 1);
 			} else {
 				sprintf(buf, "nt_Recv(): Lost a Command, cmd->Count is %li, nt_LastRequCount is %li",
 					*(int*) (cmd + 8), nt_LastRequCount);
 				/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-				LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, buf, 1);
+				NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, buf, 1);
 				nt_LastRequCount = *(int*) (cmd + 8);
 			}
 		}
@@ -497,7 +500,7 @@ int nt_Send(void)
 	int err;
 
 	/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-	LogMessageInternal("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Send(): enter", 1);
+	NT_LAYOUT_LOG("D:\\develop\\units\\net\\net.c", __LINE__, "nt_Send(): enter", 1);
 	if (nt_Socket == INVALID_SOCKET) {
 		return 1;
 	}
