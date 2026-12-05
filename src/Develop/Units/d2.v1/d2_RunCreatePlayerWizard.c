@@ -4,7 +4,7 @@ extern char d2_PlayerFamilyName[];
 extern int d2_PlayerCoatOfArms;
 extern char d2_PlayerGender;
 extern char d2_PlayerFaith;
-extern char g_7e23e3;
+extern char d2_PlayerProfession;
 
 
 
@@ -26,6 +26,6 @@ int d2_RunCreatePlayerWizard(char* p, char* s)
 	*(int*) (p + 0x54) = d2_PlayerCoatOfArms;
 	p[9] = d2_PlayerGender;
 	p[0xc] = d2_PlayerFaith;
-	p[0x164] = g_7e23e3;
+	p[0x164] = d2_PlayerProfession;
 	return 1;
 }

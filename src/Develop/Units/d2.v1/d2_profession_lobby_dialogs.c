@@ -13,7 +13,7 @@ typedef struct
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* g_14a5ad8[];
-extern char g_7e23e3;
+extern char d2_PlayerProfession;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char s_6a3f8c[];
 
@@ -115,7 +115,7 @@ int d2_ChooseProfession(int a1)
 		if (d2_DialogButtonAction != -1) {
 			for (i = 0; i < 11; i++) {
 				if (d2_CurrentElementId == btns[i]) {
-					g_7e23e3 = gm_GetRangeStatId(types[i], 1);
+					d2_PlayerProfession = gm_GetRangeStatId(types[i], 1);
 					d2_DialogCloseRequested = 1;
 					r = 1;
 					break;

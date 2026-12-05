@@ -14,7 +14,7 @@ typedef struct {
 extern char d2_MenuPlayerSetup[];
 extern unsigned char g_7e23e1;
 extern unsigned char g_7e23e2;
-extern char g_7e23e3;
+extern char d2_PlayerProfession;
 extern int d2_PlayerCoatOfArms;
 extern char d2_PlayerGender;
 extern char d2_PlayerFaith;
@@ -38,7 +38,7 @@ void d2_InitDefaultMenueProfile(void)
 
 	(*(unsigned char*)d2_MenuPlayerSetup) = 0x4b;
 	g_7e23e1 = 0x18;
-	(*(unsigned char*)&g_7e23e3) = 0x33;
+	(*(unsigned char*)&d2_PlayerProfession) = 0x33;
 	g_7e23e2 = 0x10;
 	d2_PlayerCoatOfArms = 0x59a;
 	(*(unsigned char*)&d2_PlayerGender) = 0;
@@ -46,6 +46,6 @@ void d2_InitDefaultMenueProfile(void)
 	g_7e2468 = gm_FindHeadIconIndex(str_patrizier_MANN2) + 0x639;
 	strcpy(d2_PlayerFirstName, g_14b4fa8);
 	strcpy(d2_PlayerFamilyName, g_14b4fac);
-	r = gm_GetStatRecord((*(unsigned char*)&g_7e23e3));
+	r = gm_GetStatRecord((*(unsigned char*)&d2_PlayerProfession));
 	*(Name5*) g_7e2430 = *(Name5*) &r;
 }
