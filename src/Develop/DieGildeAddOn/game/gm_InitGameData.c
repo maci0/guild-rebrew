@@ -7,7 +7,7 @@
 
 extern unsigned int g_868118;
 extern unsigned int g_85ab84;
-extern unsigned int g_6965d8[0xaa0];
+extern unsigned int gm_ProducerInitDataTable[0xaa0];
 
 void* m_alloc(int, char*);
 
@@ -38,7 +38,7 @@ int gm_InitGameData(char* dir)
 		base[-2] = 1000;
 		base[-1] = *src;
 		base[0] = 1000;
-		memcpy(copy_dst, g_6965d8, sizeof(g_6965d8));
+		memcpy(copy_dst, gm_ProducerInitDataTable, sizeof(gm_ProducerInitDataTable));
 		src += 0xbd;
 		dst += 0xaa4;
 	} while ((int) src < (int) &g_868118 + 0xbd * 4 * 5);

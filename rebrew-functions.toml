@@ -242509,26 +242509,26 @@ name = "gm_InitGameData"
 similarity = 91.62303664921467
 
 ["GOLDTL.0x00501040".verification]
-source_hash = "a750a8a2a454e400bef3d85cf4822ddef981ba676af2611f3b812a9d2a257a83"
+source_hash = "f21d3f6dfa2204edfccd7d9e445f0c8207e247bf4d68239dcfa7c64c0b97f90c"
 reference_hash = "b4027d22d84d836b64b93a9bab9c5a356dbc9e8510fa771f0b71116627c39c4e"
 reference_size = "623"
-headers_hash = "ded772e68ffb5977b4402869a3b132aced1dab7a324662514e6b89c8e31a4312"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+headers_hash = "799e0b5cc23a8a30de50713d25393108b49d7bb1685547d9c25ca97380b23ac5"
+compiler_hash = "0806b27fa9e90e507a07676b89841c82bc790c568d1ee89f1a517a7a5b2142f9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x501040"
 context_hash = ""
 defines = "(none)"
-input_hash = "61f721c95dd18d38f55053e290093c78e6c189b432a45e99d42d8fcb774bbc91"
+input_hash = "292bd14229c64030e2fe4ac098c6002dd80ae57ea52dfd7ae1e380d06f365aea"
 aligned_pairs = 175
 target_instructions = 192
 candidate_instructions = 190
 hunks = 15
 similarity = 91.62303664921467
-writer = "verify"
 status = "SIZE_MISMATCH"
-measured_at = "2026-11-28T11:56:27+00:00"
+writer = "test"
+measured_at = "2026-12-05T10:37:25+00:00"
 
 [["GOLDTL.0x00501040".status_history]]
 old_status = "RELOC"
