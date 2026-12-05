@@ -67,9 +67,11 @@ int ai_RunUseAmt(int a1, int a2, int a3);
 int ai_RunUseObjectGemeinheit(char* e, int* p, int* q);
 int ai_RunUsePrivs(int a, int b, int c);
 int ai_RunWohnsitzKaufen(int a1, char* a2);
-int ai_ScoreAmtsbewerbung(float* o1, float* o2, int actionIdx, char* entity, int skip, int extraA, int extraB);
+int ai_ScoreAmtsbewerbung(float* o1, float* o2, int actionIdx, unsigned char* entity,
+    int skip, int* firstResult, int* secondResult);
 int ai_ScoreBuergermeister(float* scoreFirst, float* scoreSecond, int a2, char* candidateRecord, int a4, int a5, int a6);
-int ai_ScoreErpressen(int* firstOut, int* secondOut, int a3, int a4, int a5, int a6, int a7);
+int ai_ScoreErpressen(float* firstOut, float* secondOut, int a3, unsigned char* entity,
+    int flag, int* firstResult, int* secondResult);
 int ai_ScoreUseParfuem(float* o1, float* o2, int idx, char* entity, int extra_a, int extra_b, char* p);
 int ai_SendHeimsuchung(char* actor, char* home, int unused, char* req);
 unsigned int ai_StartChangeProfession(int a0, char* a1, int a2, int* a3, int* a4);
@@ -167,10 +169,12 @@ int ai_RunEhrerbietung(char* entity, char* action);
 int ai_RunDeathPact(char* actor, char* home, int req, char* out);
 int ai_RunHandleGrave(int a1, char* p, char* q);
 int ai_RunPamphlete(char* a, int b, int c);
-int ai_ScoreBerufsausbildung(float* s1, float* s2, int idx, char* actor, int flag, int a6, int a7);
+int ai_ScoreBerufsausbildung(float* s1, float* s2, int idx, unsigned char* actor,
+    int flag, int* firstResult, int* secondResult);
 int ai_ScoreDrohen(float* firstScore, float* secondScore, int methodIndex,
     unsigned char* entity, int extra, int* firstResult, int* secondResult);
-int ai_ScoreSabotieren(float* firstScore, float* secondScore, int idx, char* entity, int extraA, int extraB, int extraC);
+int ai_ScoreSabotieren(float* firstScore, float* secondScore, int idx,
+    unsigned char* entity, int extra, int* firstResult, int* secondResult);
 int ai_ScoreVerpruegeln(float* outFirst, float* outSecond, int methodIndex,
     unsigned char* entity, int extra, int* firstResult, int* secondResult);
 void ai_SendAction0x8f(char* e);
