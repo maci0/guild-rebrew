@@ -19,7 +19,7 @@
 extern int hst_CommandlineErrorFlag;
 extern char* txt_TextEntries[];
 extern int txt_EntryVariantKinds[];
-extern char* g_14a5400[];
+extern char* io_DirectivePrefixB[];
 extern char* io_DirectivePrefixU[];
 extern char* g_14a5418[];
 extern char* g_14a5450[];
@@ -211,9 +211,9 @@ body:
 			}
 			if (state == 3 || state == 4) {
 				if (buf[i - 1] == 's' && flag == 0) {
-					res = io_SelectDelimitedString(g_14a5400[0], r, 4);
+					res = io_SelectDelimitedString(io_DirectivePrefixB[0], r, 4);
 				} else {
-					res = io_SelectDelimitedString(g_14a5400[0], r, 8);
+					res = io_SelectDelimitedString(io_DirectivePrefixB[0], r, 8);
 				}
 				if (e > -1) {
 					k = i - io_CopyTrailingDigits(buf, e, b1);
@@ -608,7 +608,7 @@ body:
 				}
 			} else if (state == 3 || state == 4) {
 				sprintf(tmp, str_s_s,
-					io_SelectDelimitedString(g_14a5400[(*(int*) (num + 0xc))], r, 4),
+					io_SelectDelimitedString(io_DirectivePrefixB[(*(int*) (num + 0xc))], r, 4),
 					s98);
 				if (main_GetLanguage() == 0 && state == 4) {
 					tmp[0] = toupper((unsigned char) tmp[0]);

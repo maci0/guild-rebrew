@@ -54,7 +54,7 @@
 extern int hst_CommandlineErrorFlag;
 #include "Develop/Units/vfs/txt_text_entries.h"
 extern int txt_EntryVariantKinds[];
-extern char* g_14a5400[];
+extern char* io_DirectivePrefixB[];
 extern char* io_DirectivePrefixU[];
 extern char* g_14a5418[];
 extern char* g_14a5450[];
@@ -98,7 +98,7 @@ int sprintf(char*, const char*, ...);
 #if defined(REBREW_GOLDDE)
 #define hst_CommandlineErrorFlag (*(int*)0xff7ce0)
 #define txt_EntryVariantKinds ((int*)0x115ff20)
-#define g_14a5400 ((char **)0x144a360)
+#define io_DirectivePrefixB ((char **)0x144a360)
 #define io_DirectivePrefixU ((char **)0x144a36c)
 #define g_14a5418 ((char **)0x144a378)
 #define g_14a5450 ((char **)0x144a3b0)
@@ -265,9 +265,9 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				}
 			} else if (grammar_state == 3 || grammar_state == 4) {
 				if (text.buf[i - 1] == 's' && flag == 0) {
-					res = io_SelectDelimitedString(g_14a5400[kind], r, 4);
+					res = io_SelectDelimitedString(io_DirectivePrefixB[kind], r, 4);
 				} else {
-					res = io_SelectDelimitedString(g_14a5400[kind], r, 8);
+					res = io_SelectDelimitedString(io_DirectivePrefixB[kind], r, 8);
 				}
 				if (e > -1) {
 					k = io_CopyTrailingDigits(text.buf, e, slot198);
@@ -658,7 +658,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					text.tmp[0] = toupper(text.tmp[0]);
 				}
 			} else if (grammar_state == 3 || grammar_state == 4) {
-				res = io_SelectDelimitedString(g_14a5400[kind], r, 4);
+				res = io_SelectDelimitedString(io_DirectivePrefixB[kind], r, 4);
 				if (e > -1) {
 					k = io_CopyTrailingDigits(text.buf, e, slot118);
 					sprintf(text.tmp, str_s_s_s, res, slot118, slot98);
@@ -754,7 +754,7 @@ done:
 #if defined(REBREW_GOLDDE)
 #undef hst_CommandlineErrorFlag
 #undef txt_EntryVariantKinds
-#undef g_14a5400
+#undef io_DirectivePrefixB
 #undef io_DirectivePrefixU
 #undef g_14a5418
 #undef g_14a5450
