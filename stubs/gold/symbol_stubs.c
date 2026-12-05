@@ -746,7 +746,6 @@ int d2_HudPlayerStatsButtonId = 0;
 int d2_HudMsgFilterBtnId = 0;
 int d2_HudCityMapButtonId = 0;
 int d2_HudCompassButtonId = 0;
-int g_6a259c = 0;
 int d2_HudPlayerTitleButtonId = 0;
 int d2_HudTreasuryLabelId = 0;
 int d2_PlayerBarFormId = 0;

@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_6a259c;
+extern int d2_HudUnusedBtnId;
 extern int d2_HudTreasuryLabelId;
 
 
@@ -21,7 +21,7 @@ int d2_IsHudOverlayControl(int x)
 	if (d2_HudPlayerStatsButtonId == x) {
 		return 1;
 	}
-	if (g_6a259c == x) {
+	if (d2_HudUnusedBtnId == x) {
 		return 1;
 	}
 	if (d2_HudCityMapButtonId == x) {

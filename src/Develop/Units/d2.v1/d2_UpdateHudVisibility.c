@@ -13,7 +13,7 @@ extern int d2_HudVisibleFlag;
 extern Win_1015f40 d2_Windows[0x60];
 extern int d2_GroundplanElements[15];
 extern int d2_HudMsgFilterBtnId;
-extern int g_6a259c;
+extern int d2_HudUnusedBtnId;
 extern int d2_HudTreasuryLabelId;
 
 void d2_SetFormVisibility(int h, int v);
@@ -50,8 +50,8 @@ void d2_UpdateHudVisibility(int show)
 	if (d2_HudMsgFilterBtnId != -1) {
 		d2_SetSlotVisibility(d2_HudMsgFilterBtnId, show);
 	}
-	if (g_6a259c != -1) {
-		d2_SetSlotVisibility(g_6a259c, show);
+	if (d2_HudUnusedBtnId != -1) {
+		d2_SetSlotVisibility(d2_HudUnusedBtnId, show);
 	}
 	if (d2_HudCityMapButtonId != -1) {
 		d2_SetSlotVisibility(d2_HudCityMapButtonId, show);

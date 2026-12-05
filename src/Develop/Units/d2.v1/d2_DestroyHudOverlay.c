@@ -2,7 +2,7 @@
 
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_6a259c;
+extern int d2_HudUnusedBtnId;
 extern int d2_HudMsgFilterBtnId;
 extern int d2_HudTreasuryLabelId;
 
@@ -31,9 +31,9 @@ void d2_DestroyHudOverlay(void)
 		d2_DestroyElement(d2_HudCityStatsButtonId);
 		d2_HudCityStatsButtonId = -1;
 	}
-	if (g_6a259c != -1) {
-		d2_DestroyElement(g_6a259c);
-		g_6a259c = -1;
+	if (d2_HudUnusedBtnId != -1) {
+		d2_DestroyElement(d2_HudUnusedBtnId);
+		d2_HudUnusedBtnId = -1;
 	}
 	if (d2_HudInventoryButtonId != -1) {
 		d2_DestroyElement(d2_HudInventoryButtonId);

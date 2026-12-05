@@ -37946,3 +37946,23 @@ Decision owner: user readability/structure goal.
 - 2026-12-05 | German server reproduction requested by maci. Compiled the shared church ranking function next to the top-five ranking in the German game unit. Resolving all three entity table operands reproduces all 112 bytes at German client 0x004f9340, GoldTL 0x0050e600 and Gold 0x0050b170. LINK discards the function in the server, so its historical inclusion is inferred. Two German build trees produced the same DLL. The relocation section now measures 59,220 bytes against 61,236, with differences only at offsets 0x260 and 0x261. All 314 German functions, 775 data comparisons, 3,099 live relocations and three client source checks passed. Both clients linked, the English whole-file gate passed, all five lints were clean, and every stored function status held. Recorded the native LINK control for tentative definitions and the two rejected broadcast trials in docs/de/decisions.md.
 
 - 2026-12-05 | German server reproduction requested by maci. Rebuilt the German DLL after a concurrent source comparison made 66 object verdicts ineligible for raw-link promotion. Its SHA-256 stayed 27185fb023ccd82975b70c6c19d723cb8ebfd40c6909d9ae37626bf8745f98a8. Raw-link verification compared and promoted all 66 bodies, restoring all 314 stored EXACT verdicts. The remaining file differences are at 0x260 and 0x261.
+
+## 2026-12-05: unify HUD unused-button id under d2_HudUnusedBtnId
+
+Change: Replaced remaining `g_6a259c` uses in `d2_DestroyHudOverlay`,
+`d2_IsHudOverlayControl`, and `d2_UpdateHudVisibility` with the existing
+`d2_HudUnusedBtnId` name already used by `d2_SetHudVisibility`. Renamed the
+GoldTL stub slot in place and removed the duplicate Gold stub definition so
+both clients link one storage owner.
+
+Reason: finish a partial global rename; metadata already resolves GOLDTL
+`0x6a259c` as `d2_HudUnusedBtnId`.
+
+Evidence: GOLDTL Destroy/Is/Update stay RELOC 310/148/377; Gold Destroy RELOC
+310; GOLDDE Destroy/Update RELOC 310/377; lint 0/0; server raw identical; both
+clients link with a single `_d2_HudUnusedBtnId` map entry. GoldTL image
+byte-identical on in-place stub rename; Gold retargets the former `g_6a259c`
+operands to the canonical stub slot. Receipts:
+`.scratch/readability-hud-btn/`.
+
+Decision owner: user readability/structure goal.
