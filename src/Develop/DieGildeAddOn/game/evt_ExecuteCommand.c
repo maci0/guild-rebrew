@@ -28,7 +28,7 @@ typedef struct Vm {
 
 extern char* evt_CurrentScript;
 extern int evt_LastTokenKind;
-extern char g_14cb440[];
+extern char evt_StringResult[];
 extern int evt_NativeMathResultBits;
 
 int evt_EvaluateExpression(int);
@@ -68,7 +68,7 @@ int evt_ExecuteCommand(Cmd* c)
 			u.c = v;
 			args[i] = u.i;
 		} else if (c->types[i] == evt_TYPE_STRING) {
-			strcpy(strs[i], g_14cb440);
+			strcpy(strs[i], evt_StringResult);
 			args[i] = (int) strs[i];
 		}
 	}

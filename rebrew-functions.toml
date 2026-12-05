@@ -159833,18 +159833,18 @@ name = "evt_ParseVariableAssignment"
 similarity = 99.35064935064936
 
 ["GOLDTL.0x00428d50".verification]
-source_hash = "5411ed8f04ac055cf59185ad4734d61b984191bcdf0e9f8f694ed641e83bf440"
+source_hash = "40dc197f39bce6bfe2e324c6c8d46844d602c957cd2df3e5e14b23562919852d"
 reference_hash = "8a40abdbea1abb6753b024c12d2aa438faf30b923dad41a1f4b13bf9fc810c43"
 reference_size = "404"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "ffc0ebf8d1a439515bfdc59c5bf46f5cbe14c10f24cfcbd48c773e69d97f5884"
+headers_hash = "1cdec4fed3d8650ffeaff4ba612494bf1387b786ea990488d953889947edcab5"
+compiler_hash = "0806b27fa9e90e507a07676b89841c82bc790c568d1ee89f1a517a7a5b2142f9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x428d50"
 context_hash = ""
 defines = "(none)"
-input_hash = "ef699b1980bcca2b338c49b9f304dfb04b4f25a0de124b2203c1df9c5f35714b"
+input_hash = "24a6d54ec62e8c18ab3513aef969493df21b01f00289b499a4f1e7f9d12c5eeb"
 aligned_pairs = 153
 target_instructions = 154
 candidate_instructions = 154
@@ -159852,7 +159852,7 @@ hunks = 1
 similarity = 99.35064935064936
 status = "RELOC"
 writer = "test"
-measured_at = "2026-11-30T18:32:26+00:00"
+measured_at = "2026-12-05T13:13:21+00:00"
 
 ["GOLDTL.0x00428ef0"]
 size = 720
@@ -159866,26 +159866,26 @@ name = "evt_ExecuteCommand"
 similarity = 91.47609147609148
 
 ["GOLDTL.0x00428ef0".verification]
-source_hash = "8020b1a61dcb9176270c0e82f2f79b375bd96f8b8d08c706f2d5efef20580fce"
+source_hash = "bf4d0a8050192b36b2475943b910ca73e8a9dfdacf98aae6b8ed2d9188474b9b"
 reference_hash = "29392b6a64fc4767580262a6759023ca1532538846abce19e33d2f07f6b67178"
 reference_size = "720"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+headers_hash = "80734d0ea99c29486bea3fc6c03b7811a9acfc57d844cb16f5b322bb54a2c4bf"
+compiler_hash = "0806b27fa9e90e507a07676b89841c82bc790c568d1ee89f1a517a7a5b2142f9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x428ef0"
 context_hash = ""
 defines = "(none)"
-input_hash = "73abe1a64a3b4ad18e687abb71fa1101e93032c748437bca81c63c177cb29e83"
+input_hash = "7824ae1493c531a52cc09fc9c295636149beba4903ec6c31a875c98419f1c056"
 aligned_pairs = 220
 target_instructions = 240
 candidate_instructions = 241
 hunks = 6
 similarity = 91.47609147609148
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T11:56:24+00:00"
+writer = "test"
+measured_at = "2026-12-05T13:12:57+00:00"
 
 ["GOLDTL.0x004291c0"]
 size = 720
@@ -670535,29 +670535,29 @@ updated_at = "2026-11-28T00:42:45+00:00"
 status = "SIZE_MISMATCH"
 blocker = "C89 evaluator body reconstructed; 1300/1360 bytes, dispatch/register-allocation delta remains"
 blocker_delta = 60
-similarity = 64.07322654462243
+similarity = 63.61556064073226
 
 ["GOLDTL.0x00428800".verification]
-source_hash = "50c96f44ed5cd92e7d4ab3fb277a567841eecd086bcd17d92aba29d90d70734f"
+source_hash = "c472d50d70577292e20b22b7e9680b022b0bf6f9f41a49629f03dd300d2964a4"
 reference_hash = "7ec6425fc6130e2d7ece0cf11be56af793bc917a931ce4f49280ff3bc419c96f"
 reference_size = "1360"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+headers_hash = "ccb81d2a5b10130fb408867575c2207a6b724454e93570f637649738afa4f419"
+compiler_hash = "0806b27fa9e90e507a07676b89841c82bc790c568d1ee89f1a517a7a5b2142f9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x428800"
 context_hash = ""
 defines = "(none)"
-input_hash = "6557db17b587829da28b4b3af9bebfb8ed5f41015d1f2171d61d47bd86c14973"
-aligned_pairs = 280
+input_hash = "b4a55e4b986ae17ac163db13dd6845cea1b98c2dbd19aa600e6a3e2b56ebd05f"
+aligned_pairs = 278
 target_instructions = 410
 candidate_instructions = 464
 hunks = 63
-similarity = 64.07322654462243
-writer = "verify"
+similarity = 63.61556064073226
 status = "SIZE_MISMATCH"
-measured_at = "2026-11-28T11:56:24+00:00"
+writer = "test"
+measured_at = "2026-12-05T13:12:32+00:00"
 
 [["GOLDTL.0x00428800".status_history]]
 old_status = "STUB"

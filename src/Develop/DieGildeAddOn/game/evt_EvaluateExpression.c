@@ -45,7 +45,7 @@ struct sym_428800 {
 
 extern char* evt_CurrentScript;
 extern char* evt_MemberScopeScript;
-extern char g_14cb440[];
+extern char evt_StringResult[];
 
 int evt_EvaluateExpression(char* pEnd);
 char* evt_FindLogicalOp(char* s, int unused, char* end);
@@ -132,7 +132,7 @@ int evt_EvaluateExpression(char* pEnd)
 					break;
 				case 6:
 					n = (int) (sym->data + index * 0x60);
-					{ char* src = (char*) n; char* dst = g_14cb440; char c; do { c = *src++; *dst++ = c; } while (c); }
+					{ char* src = (char*) n; char* dst = evt_StringResult; char c; do { c = *src++; *dst++ = c; } while (c); }
 					break;
 				case 7:
 					break;
@@ -142,7 +142,7 @@ int evt_EvaluateExpression(char* pEnd)
 			} else if (t.type == evt_TOKEN_FLOAT) {
 				/* float literals are not evaluated here */
 			} else if (t.type == evt_TOKEN_STRING) {
-				{ int i = 0; do { g_14cb440[i] = t.u.text[i]; } while (t.u.text[i++]); n = (int) g_14cb440; }
+				{ int i = 0; do { evt_StringResult[i] = t.u.text[i]; } while (t.u.text[i++]); n = (int) evt_StringResult; }
 			} else if (t.type == evt_TOKEN_TEXT) {
 				sprintf(msg, "Unknown symbol: '%s'", t.u.text);
 				evt_LogScriptError(evt_CurrentScript, *(int*) (evt_CurrentScript + 0x118), msg);
