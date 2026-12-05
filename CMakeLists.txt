@@ -6,7 +6,6 @@ cmake_policy(SET CMP0091 NEW)
 project(rebrew C)
 
 include(CheckCSourceCompiles)
-include(CMakeDependentOption)
 include(CMakePushCheckState)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
@@ -337,7 +336,6 @@ if(REBREW_BUILD_SERVER)
     endif()
   endif()
 
-  message(STATUS "server.dll: src/ (${SERVER_SOURCES_COUNT} source files)")
   list(LENGTH SERVER_SOURCES SERVER_SOURCES_COUNT)
   message(STATUS "server.dll: found ${SERVER_SOURCES_COUNT} source files")
 
@@ -414,6 +412,15 @@ endif()
 # ---------------------------------------------------------------------------
 # Client comparison link helpers
 # ---------------------------------------------------------------------------
+
+# Both clients link the shared table definitions after their selected sources.
+function(rebrew_add_client target output source_var)
+  add_executable(${target} WIN32 ${${source_var}})
+  target_sources(${target} PRIVATE src/Develop/DieGildeAddOn/game/client_tables.c)
+  target_include_directories(${target} PRIVATE "${PROJECT_SOURCE_DIR}/src")
+  set_target_properties(${target} PROPERTIES OUTPUT_NAME "${output}" SUFFIX ".exe")
+endfunction()
+
 # Reuse vendored zlib sources in client comparison builds.
 # The helper omits minigzip; GoldTL adds it back below.
 function(rebrew_append_client_zlib source_var)
@@ -554,18 +561,8 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Unassigned/GOLD.fcn_004c9400.c)
 
   if(GOLD_SOURCES)
-    add_executable(europa1400gold WIN32 ${GOLD_SOURCES})
-    target_sources(europa1400gold PRIVATE src/Develop/DieGildeAddOn/game/client_tables.c)
-
+    rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)
     target_link_libraries(europa1400gold PRIVATE ${GOLD_EXTERNAL_LIBS})
-
-    target_include_directories(europa1400gold PRIVATE
-      "${PROJECT_SOURCE_DIR}/src"
-    )
-
-    set_property(TARGET europa1400gold PROPERTY OUTPUT_NAME "Europa1400Gold")
-    set_property(TARGET europa1400gold PROPERTY SUFFIX ".exe")
-
   else()
     message(STATUS "Europa1400Gold: cmake-sources selected no TUs — skipping")
   endif()
@@ -673,9 +670,7 @@ if(REBREW_BUILD_GOLDTL)
     --first-va pngwrite.obj=0x0062f059)
 
   if(GOLDTL_SOURCES)
-    add_executable(europa1400gold_tl WIN32 ${GOLDTL_SOURCES})
-    target_sources(europa1400gold_tl PRIVATE src/Develop/DieGildeAddOn/game/client_tables.c)
-
+    rebrew_add_client(europa1400gold_tl Europa1400Gold_TL GOLDTL_SOURCES)
 
     # Move CTLFWR32 to the end: it sits before LIBCMT in the configured list and
     # its Util.Obj satisfies common CRT symbols for the C++ archive members,
@@ -706,10 +701,6 @@ if(REBREW_BUILD_GOLDTL)
     # layout/Europa1400Gold_TL.exe/d3dx8-includes.rsp as historical evidence.
     # readd-symbols.rsp still forces archive symbols. The explicit member list
     # is currently empty; neither list proves original provider selection.
-    target_include_directories(europa1400gold_tl PRIVATE
-      "${PROJECT_SOURCE_DIR}/src"
-    )
-
     # Compile the C++ CTL globals explicitly with /TP.
     # Link the resulting object after the archives; the member list is optional.
     set(_GOLDTL_CTL_STUB "${CMAKE_CURRENT_BINARY_DIR}/ctl_locale_stubs.obj")
@@ -768,9 +759,6 @@ if(REBREW_BUILD_GOLDTL)
     add_custom_target(goldtl_resource DEPENDS "${_GOLDTL_RES}")
     add_dependencies(europa1400gold_tl goldtl_resource)
     target_link_libraries(europa1400gold_tl PRIVATE "${_GOLDTL_RES}")
-
-    set_property(TARGET europa1400gold_tl PROPERTY OUTPUT_NAME "Europa1400Gold_TL")
-    set_property(TARGET europa1400gold_tl PROPERTY SUFFIX ".exe")
 
   else()
     message(STATUS "Europa1400Gold_TL: cmake-sources selected no TUs — skipping")
