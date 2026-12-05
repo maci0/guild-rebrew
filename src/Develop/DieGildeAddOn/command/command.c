@@ -4862,6 +4862,7 @@ int cm_ChainRecordLookup(int cmd, char* result)
  * for a church/religious building entity. */
 
 #if defined(REBREW_SERVER)
+/* ADDRESS: SERVERDE 0x1000e200 */
 int cm_ExAllocThemaPredigt(int cmd, char* result)
 {
 	int field;

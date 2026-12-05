@@ -260,6 +260,20 @@
     ]
   },
   {
+    "va": 268448944,
+    "size": 294,
+    "name": "fcn.100034b0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 294,
+        "reason": "Admit 8 missing <0x10018700 functions (zlib check_header/zcfree + zufall/command/lobbycommands) verified in build-serverde/server.map and binary disassembly",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T01:57:37.543117+00:00"
+      }
+    ]
+  },
+  {
     "va": 268449248,
     "size": 128,
     "name": "fcn.100035e0"
@@ -838,6 +852,20 @@
     "name": "fcn.100086b0"
   },
   {
+    "va": 268469952,
+    "size": 5,
+    "name": "fcn.100086c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 5,
+        "reason": "Admit 8 missing <0x10018700 functions (zlib check_header/zcfree + zufall/command/lobbycommands) verified in build-serverde/server.map and binary disassembly",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T01:57:37.543117+00:00"
+      }
+    ]
+  },
+  {
     "va": 268469968,
     "size": 296,
     "name": "fcn.100086d0",
@@ -883,6 +911,20 @@
     "va": 268471424,
     "size": 19,
     "name": "fcn.10008c80"
+  },
+  {
+    "va": 268471456,
+    "size": 12,
+    "name": "fcn.10008ca0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 12,
+        "reason": "Admit 8 missing <0x10018700 functions (zlib check_header/zcfree + zufall/command/lobbycommands) verified in build-serverde/server.map and binary disassembly",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T01:57:37.543117+00:00"
+      }
+    ]
   },
   {
     "va": 268471472,
@@ -1875,6 +1917,20 @@
     ]
   },
   {
+    "va": 268493312,
+    "size": 143,
+    "name": "fcn.1000e200",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 143,
+        "reason": "Admit 8 missing <0x10018700 functions (zlib check_header/zcfree + zufall/command/lobbycommands) verified in build-serverde/server.map and binary disassembly",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T01:57:37.543117+00:00"
+      }
+    ]
+  },
+  {
     "va": 268493456,
     "size": 160,
     "name": "fcn.1000e290"
@@ -2590,6 +2646,62 @@
         "reason": "German server functions paired to their English twins by link order between docs/de/map-server-en-de*.csv anchors; each start and extent from a fresh rebrew binary functions enumeration of original/de/server.dll; the English body compiled for server_de.dll at the German address measures RELOC, NEAR_MATCHING or SIZE_MISMATCH with similarity >= 0.7 (.scratch/cross/de-server-selected.tsv)",
         "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
         "changed_at": "2026-11-30T02:54:05.054238+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268513824,
+    "size": 153,
+    "name": "fcn.10013220",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 153,
+        "reason": "Admit 8 missing <0x10018700 functions (zlib check_header/zcfree + zufall/command/lobbycommands) verified in build-serverde/server.map and binary disassembly",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T01:57:37.543117+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268513984,
+    "size": 167,
+    "name": "fcn.100132c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 167,
+        "reason": "Admit 8 missing <0x10018700 functions (zlib check_header/zcfree + zufall/command/lobbycommands) verified in build-serverde/server.map and binary disassembly",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T01:57:37.543117+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268514160,
+    "size": 568,
+    "name": "fcn.10013370",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 568,
+        "reason": "Admit 8 missing <0x10018700 functions (zlib check_header/zcfree + zufall/command/lobbycommands) verified in build-serverde/server.map and binary disassembly",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T01:57:37.543117+00:00"
+      }
+    ]
+  },
+  {
+    "va": 268514736,
+    "size": 135,
+    "name": "fcn.100135b0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 135,
+        "reason": "Admit 8 missing <0x10018700 functions (zlib check_header/zcfree + zufall/command/lobbycommands) verified in build-serverde/server.map and binary disassembly",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T01:57:37.543117+00:00"
       }
     ]
   },

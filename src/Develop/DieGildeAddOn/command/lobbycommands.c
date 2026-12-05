@@ -7,6 +7,7 @@ extern unsigned char g_connections[0x264264];
 // SIZE 0x24
 typedef struct { int count; int ids[8]; } PlayerList9;
 
+/* ADDRESS: SERVERDE 0x10013220 */
 int lb_ExPlayerlist(unsigned int* player, unsigned char* msg)
 {
 	PlayerList9 list;
@@ -38,6 +39,7 @@ int lb_ExPlayerlist(unsigned int* player, unsigned char* msg)
 /* Lobby handler: sends the lobby configuration (map, rules,
  * game settings) to a requesting client. */
 
+/* ADDRESS: SERVERDE 0x100132c0 */
 int lb_ExPlayerReadyStatus(unsigned int* player, unsigned char* msg)
 {
 	int value;
@@ -90,12 +92,14 @@ extern int srv_MaxPlayers;
  * Iterates player slots and writes connection info into the
  * response packet. */
 
+/* ADDRESS: SERVERDE 0x10013370 */
 int lb_ExPlayerHasJoined(char* player, char* msg)
 {
 	PlayerSlot* slot;
 	PlayerSlot* slot2;
 	unsigned int flags;
 	int count;
+	int off;
 	int* slot_cursor;
 	int arr[8];
 	char buf[0x100];
@@ -136,6 +140,45 @@ join:
 
 	m14 = msg + 0x14;
 	slot = (PlayerSlot*) g_connections;
+#if defined(REBREW_SERVERDE)
+	off = 0;
+	*(unsigned int*) (m14 + 4) = 0;
+	{
+		for (; off < 0x1321320;
+		     off += 0x264264, slot = (PlayerSlot*) ((char*) slot + 0x264264)) {
+			flags = slot->flags;
+			if ((flags & 1) && (flags & 0x200) && (char*) slot != player &&
+			    *(int*) ((char*) slot + 0x264218) == *(int*) (m14 + 0xc)) {
+				int n = 8;
+				arr[0] = 0; arr[1] = 0; arr[2] = 0; arr[3] = 0;
+				arr[4] = 0; arr[5] = 0; arr[6] = 0; arr[7] = 0;
+				slot_cursor = arr;
+				slot2 = (PlayerSlot*) g_connections;
+				do {
+					flags = slot2->flags;
+					if ((flags & 1) && (flags & 0x200) && (char*) slot2 != player) {
+						if (*(int*) ((char*) slot2 + 0x264218) >= 0 &&
+						    *(int*) ((char*) slot2 + 0x264218) < 8) {
+							*slot_cursor = 1;
+						}
+					}
+					slot2 = (PlayerSlot*) ((char*) slot2 + 0x264264);
+					slot_cursor++;
+					n--;
+				} while (n != 0);
+				count = 0;
+				while (count < 8) {
+					if (arr[count] == 0) {
+						*(unsigned int*) (m14 + 0xc) = count;
+						break;
+					}
+					count++;
+				}
+				break;
+			}
+		}
+	}
+#else
 	*(unsigned int*) (m14 + 4) = 0;
 	for (; (int) slot < (int) g_connections + 0x1321320;
 	     slot = (PlayerSlot*) ((char*) slot + 0x264264)) {
@@ -166,6 +209,7 @@ join:
 			break;
 		}
 	}
+#endif
 
 	sprintf(buf, "lb_ExPlayerHasJoined: before <<memcpy>>: %i", *(unsigned int*) player);
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\command\\lobbycommands.c", 0x2dd, buf, 1);
@@ -199,6 +243,7 @@ join:
 /* Broadcasts a connection-state change to all active lobby
  * connections. Returns 0 on success, -1 on failure. */
 
+/* ADDRESS: SERVERDE 0x100135b0 */
 int lb_BroadcastStateChange(unsigned int* a, unsigned int* b, unsigned char* c)
 {
 	unsigned int status;
@@ -263,25 +308,19 @@ int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 	}
 #if defined(REBREW_SERVERDE)
 	{
-		int off;
-		for (off = 0; off < 0x1321320; off += 0x264264) {
-			conn = (unsigned char*) g_connections + off;
-			if ((*(unsigned int*) conn & 1) == 0) continue;
-			if ((*(unsigned int*) conn & 0x200) == 0) continue;
-			if (conn == (unsigned char*) player) continue;
-			if (*(int*) (conn + 0x264218) == *(int*) (rec + 0xc)) {
-				*(int*) (rec + 0xc) = *(int*) ((char*) player + 0x264218);
-				break;
+		int off = 0;
+		for (conn = (unsigned char*) g_connections; off < 0x1321320; off += 0x264264, conn += 0x264264) {
+			if ((*(unsigned int*) conn & 1) != 0 && (*(unsigned int*) conn & 0x200) != 0 && conn != (unsigned char*) player) {
+				if (*(int*) (conn + 0x264218) == *(int*) (rec + 0xc)) {
+					*(int*) (rec + 0xc) = *(int*) ((char*) player + 0x264218);
+					break;
+				}
 			}
 		}
 	}
 #else
 	for (conn = (unsigned char*) g_connections;
-#if defined(REBREW_SERVERDE)
-	     conn < (unsigned char*) g_connections + 0x1321320;
-#else
 	     (int) conn < (int) g_connections + 0x1321320;
-#endif
 	     conn += 0x264264) {
 		if ((*(unsigned int*) conn & 1) == 0) continue;
 		if ((*(unsigned int*) conn & 0x200) == 0) continue;
@@ -296,7 +335,7 @@ int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 	memcpy((char*) player + 0x26420c, rec, 0x57);
 	for (conn = (unsigned char*) g_connections;
 #if defined(REBREW_SERVERDE)
-	     conn < (unsigned char*) g_connections + 0x1321320;
+	     (int) conn < (int) (g_connections + 0x1321320);
 #else
 	     (int) conn < (int) g_connections + 0x1321320;
 #endif

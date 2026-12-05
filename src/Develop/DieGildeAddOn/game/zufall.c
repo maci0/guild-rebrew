@@ -68,6 +68,7 @@ void srv_SeedRandomWithTime(void)
 }
 
 /* ADDRESS: GOLDDE 0x00427f80 */
+/* ADDRESS: SERVERDE 0x100086c0 */
 void srv_SeedRandom(unsigned int seed)
 {
 	srand(seed);
