@@ -56,7 +56,7 @@ extern int hst_CommandlineErrorFlag;
 extern int txt_EntryVariantKinds[];
 extern char* io_DirectivePrefixB[];
 extern char* io_DirectivePrefixU[];
-extern char* g_14a5418[];
+extern char* io_DirectivePrefixE[];
 extern char* g_14a5450[];
 extern char* d2_ObjektNameTable[];
 extern int crt_MbCurMax;
@@ -100,7 +100,7 @@ int sprintf(char*, const char*, ...);
 #define txt_EntryVariantKinds ((int*)0x115ff20)
 #define io_DirectivePrefixB ((char **)0x144a360)
 #define io_DirectivePrefixU ((char **)0x144a36c)
-#define g_14a5418 ((char **)0x144a378)
+#define io_DirectivePrefixE ((char **)0x144a378)
 #define g_14a5450 ((char **)0x144a3b0)
 #define d2_ObjektNameTable ((char **)0x144c920)
 #define crt_MbCurMax (*(int*)0x65c0b0)
@@ -280,9 +280,9 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				}
 			} else if (grammar_state == 5 || grammar_state == 6) {
 				if (text.buf[i - 1] == 's' && flag == 0) {
-					res = io_SelectDelimitedString(g_14a5418[kind], r, 4);
+					res = io_SelectDelimitedString(io_DirectivePrefixE[kind], r, 4);
 				} else {
-					res = io_SelectDelimitedString(g_14a5418[kind], r, 8);
+					res = io_SelectDelimitedString(io_DirectivePrefixE[kind], r, 8);
 				}
 				if (e > -1) {
 					k = io_CopyTrailingDigits(text.buf, e, slot218);
@@ -669,7 +669,7 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					text.tmp[0] = toupper(text.tmp[0]);
 				}
 			} else if (grammar_state == 5 || grammar_state == 6) {
-				res = io_SelectDelimitedString(g_14a5418[kind], r, 4);
+				res = io_SelectDelimitedString(io_DirectivePrefixE[kind], r, 4);
 				if (e > -1) {
 					k = io_CopyTrailingDigits(text.buf, e, slot158);
 					sprintf(text.tmp, str_s_s_s, res, slot158, slot98);
@@ -756,7 +756,7 @@ done:
 #undef txt_EntryVariantKinds
 #undef io_DirectivePrefixB
 #undef io_DirectivePrefixU
-#undef g_14a5418
+#undef io_DirectivePrefixE
 #undef g_14a5450
 #undef d2_ObjektNameTable
 #undef crt_MbCurMax

@@ -3858,7 +3858,7 @@ void __cdecl fcn_005b46e0(char *a) {}
  * No Gold native storage claim. */
 char* io_DirectivePrefixB[1] = {0};
 char* io_DirectivePrefixU[1] = {0};
-char* g_14a5418[1] = {0};
+char* io_DirectivePrefixE[1] = {0};
 char* g_14a5450[1] = {0};
 char str_i_c[1] = {0};
 char str_s_s_3[1] = {0};
