@@ -1060,23 +1060,24 @@ void sim_AdvanceGameClock(SIM_CLOCK* clock, int arg2, int arg3, int arg4)
 	 * `xor esi,esi` + `mov si,word[ecx+4]`; a volatile ushort read emits a
 	 * 6-byte `and esi,0xffff` instead. */
 #if defined(REBREW_SERVERDE)
-	{
-		int m = clock->x06 + (arg4 + clock->x0a) / 60;
-		clock->x0a = (arg4 + clock->x0a) % 60;
-		clock->x06 = m;
-		clock->x04 += (unsigned short) ((arg3 + m) / 60);
-		clock->x06 = (arg3 + m) % 60;
-	}
-	minutes = clock->x04 + arg2;
+	clock->x06 = clock->x06 + (arg4 + clock->x0a) / 60;
+	clock->x0a = (arg4 + clock->x0a) % 60;
+	clock->x04 = (unsigned short) (clock->x04 + (arg3 + clock->x06) / 60);
+	minutes = *p4;
+	clock->x06 = (arg3 + clock->x06) % 60;
+	minutes += *(volatile int*) &arg2;
 	if (minutes >= 24) {
-		days = (unsigned int) minutes / 24;
-		minutes -= days * 24;
-		clock->x00 += days;
+		int x00 = *(volatile int*) &clock->x00;
+		unsigned int d = (unsigned int) minutes / 24;
+		minutes -= d * 24;
+		clock->x00 = x00 + d;
 	}
 	if (minutes < 0) {
-		days = (unsigned int) (-1 - minutes) / 24 + 1;
-		clock->x00 -= days;
-		clock->x04 = (unsigned short) (minutes + days * 24);
+		int x00 = *(volatile int*) &clock->x00;
+		unsigned int d = (unsigned int) (-1 - minutes) / 24 + 1;
+		clock->x00 = x00 - d;
+		minutes += d * 24;
+		clock->x04 = (unsigned short) minutes;
 		return;
 	}
 	clock->x04 = (unsigned short) minutes;

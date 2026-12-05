@@ -141,11 +141,10 @@ join:
 	m14 = msg + 0x14;
 	slot = (PlayerSlot*) g_connections;
 #if defined(REBREW_SERVERDE)
-	off = 0;
 	*(unsigned int*) (m14 + 4) = 0;
 	{
-		for (; off < 0x1321320;
-		     off += 0x264264, slot = (PlayerSlot*) ((char*) slot + 0x264264)) {
+		for (; (int) slot - (int) g_connections < 0x1321320;
+		     slot = (PlayerSlot*) ((char*) slot + 0x264264)) {
 			flags = slot->flags;
 			if ((flags & 1) && (flags & 0x200) && (char*) slot != player &&
 			    *(int*) ((char*) slot + 0x264218) == *(int*) (m14 + 0xc)) {
@@ -307,14 +306,11 @@ int lb_ExPlayerRecordBroadcast(unsigned int* player, unsigned char* msg)
 		return (result + 1 == 0) ? -1 : 0;
 	}
 #if defined(REBREW_SERVERDE)
-	{
-		int off = 0;
-		for (conn = (unsigned char*) g_connections; off < 0x1321320; off += 0x264264, conn += 0x264264) {
-			if ((*(unsigned int*) conn & 1) != 0 && (*(unsigned int*) conn & 0x200) != 0 && conn != (unsigned char*) player) {
-				if (*(int*) (conn + 0x264218) == *(int*) (rec + 0xc)) {
-					*(int*) (rec + 0xc) = *(int*) ((char*) player + 0x264218);
-					break;
-				}
+	for (conn = (unsigned char*) g_connections; (int) conn - (int) g_connections < 0x1321320; conn += 0x264264) {
+		if ((*(unsigned int*) conn & 1) != 0 && (*(unsigned int*) conn & 0x200) != 0 && conn != (unsigned char*) player) {
+			if (*(int*) (conn + 0x264218) == *(int*) (rec + 0xc)) {
+				*(int*) (rec + 0xc) = *(int*) ((char*) player + 0x264218);
+				break;
 			}
 		}
 	}
