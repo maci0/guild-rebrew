@@ -2,6 +2,7 @@
 
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/client_method_result.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 int am_StartDummyRechtschaffenheit(int a1, int a2, int a3);
@@ -84,8 +85,6 @@ int ai_RunBuergermeisterRathaus(void);
 int ai_StartBuergermeisterKerker(void);
 int ai_StartBaumeister(void);
 int ai_RunBaumeister(void);
-int ai_ScoreDunkleEcke(void);
-int ai_StartDunkleEcke(void);
 int ai_RunDunkleEcke(char* e, char* a, char* b);
 int ai_StartKreditNehmen(void);
 int ai_RunKreditNehmen(void);

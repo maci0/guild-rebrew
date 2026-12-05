@@ -1,19 +1,14 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/client_method_result.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-typedef struct Blk24 {
-	int v[6];
-} Blk24;
-// SIZE 0x18
 
 extern unsigned short gm_GameTimeHour;
 
-int ai_FindDunkleEckeTarget(unsigned short* e, Blk24* o1, Blk24* o2);
-
 /* ADDRESS: GOLDDE 0x0048d080 */
-int ai_ScoreDunkleEcke(float* o1, float* o2, int a3, unsigned short* e, int skip, Blk24* firstResult, Blk24* secondResult)
+int ai_ScoreDunkleEcke(float* o1, float* o2, int a3, unsigned short* e, int skip, AM_METHOD_RESULT* firstResult, AM_METHOD_RESULT* secondResult)
 {
-	Blk24 b1;
-	Blk24 b2;
+	AM_METHOD_RESULT b1;
+	AM_METHOD_RESULT b2;
 	int r;
 
 	*o1 = -1.0e30f;

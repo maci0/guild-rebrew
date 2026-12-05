@@ -3,20 +3,12 @@ extern float flt_0_05;
 extern float flt_0_5;
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+#include "Develop/DieGildeAddOn/game/client_method_result.h"
 typedef struct Rec18 {
 	char pad0[8];
 	unsigned char x8;
 	char pad9[0xf];
 } Rec18;
-
-typedef struct Msg {
-	unsigned char type;
-	char pad1[3];
-	unsigned int object;
-	char pad8[8];
-	unsigned int param;
-	char pad14[4];
-} Msg;
 
 typedef struct Bld24d {
 	char pad0[0x247];
@@ -35,11 +27,9 @@ double gm_RandomFloat01(void);
 int amt_GetRoleTemplate(int, Rec18*);
 int gm_GetStraftatEvidenceOffer(unsigned int, void*, void*, void*, void*);
 
-typedef Msg Blk24;
-
 /* ADDRESS: GOLDTL 0x004ab1a0 */
 /* ADDRESS: GOLDDE 0x004994e0 */
-int ai_FindDunkleEckeStraftat(unsigned short* subject, Blk24* firstMessage, Blk24* secondMessage)
+int ai_FindDunkleEckeStraftat(unsigned short* subject, AM_METHOD_RESULT* firstMessage, AM_METHOD_RESULT* secondMessage)
 {
 	Rec18 rec;
 	int found[16];

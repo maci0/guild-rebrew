@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/client_method_result.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct Kind {
@@ -18,7 +19,7 @@ HE_ACTION_RECORD* he_StartHandlungSearch(int a, int b, int c, int d, int e);
 
 /* ADDRESS: GOLDTL 0x004ab010 */
 /* ADDRESS: GOLDDE 0x00499350 */
-int ai_FindDunkleEckeTarget(unsigned short* actor, char* first_out, char* second_out)
+int ai_FindDunkleEckeTarget(unsigned short* actor, AM_METHOD_RESULT* first_out, AM_METHOD_RESULT* second_out)
 {
 	BUILDING_RECORD* building;
 	OBJECT_INSTANCE* room;
@@ -27,10 +28,10 @@ int ai_FindDunkleEckeTarget(unsigned short* actor, char* first_out, char* second
 		if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[building->type.u8].level > 1) {
 			room = gm_QueryEntities(building->f_5d.s32, 1, 0, 0x120);
 			if (room && gm_QueryEntities(room->children, 1, 0, 0x12c) && !he_StartHandlungSearch(2, 0, 0x74, 3, building->entity_id.s32)) {
-				first_out[0] = 4;
-				*(int*) (first_out + 4) = building->entity_id.s32;
-				second_out[0] = 1;
-				*(int*) (second_out + 4) = room->entity_id.s32;
+				first_out->type = 4;
+				first_out->object = building->entity_id.s32;
+				second_out->type = 1;
+				second_out->object = room->entity_id.s32;
 				return 1;
 			}
 		}

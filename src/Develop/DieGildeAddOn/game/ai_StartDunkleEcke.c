@@ -1,21 +1,12 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/client_method_result.h"
 #include <string.h>
 
-typedef struct Blk24 {
-	unsigned char kind;
-	char pad1[3];
-	int v[5];
-} Blk24;
-// SIZE 0x18
-
-int ai_FindDunkleEckeTarget(unsigned short* e, Blk24* o1, Blk24* o2);
-int ai_FindDunkleEckeStraftat(unsigned short* e, Blk24* o1, Blk24* o2);
-
 /* ADDRESS: GOLDDE 0x0048d180 */
-int ai_StartDunkleEcke(int a1, unsigned short* e, int a3, Blk24* o1, Blk24* o2)
+int ai_StartDunkleEcke(int a1, unsigned short* e, int a3, AM_METHOD_RESULT* o1, AM_METHOD_RESULT* o2)
 {
-	Blk24 b1;
-	Blk24 b2;
+	AM_METHOD_RESULT b1;
+	AM_METHOD_RESULT b2;
 	int r;
 
 	r = gm_CheckStatLevel(*e, 4);
@@ -23,7 +14,7 @@ int ai_StartDunkleEcke(int a1, unsigned short* e, int a3, Blk24* o1, Blk24* o2)
 		memset(&b1, 0, sizeof(b1));
 		memset(&b2, 0, sizeof(b2));
 		if (r != 0 && gm_GetOppositeStatIndex(r) > 2) {
-			if (o1->kind == 4 && o2->kind == 1) {
+			if (o1->type == 4 && o2->type == 1) {
 				return 0x32;
 			}
 			if (ai_FindDunkleEckeTarget(e, &b1, &b2) != 0) {

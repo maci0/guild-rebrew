@@ -1422,3 +1422,57 @@ binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
 name = 0
 lo = 64
 hi = 80
+
+[types."am.method-result".GOLDTL]
+file = "src/Develop/DieGildeAddOn/game/client_method_result.h"
+symbol = "AM_METHOD_RESULT"
+size = 24
+native_size = 24
+extent = "allocation"
+evidence = "Two six-dword local result buffers are cleared at 0x49e79d; the target finder writes a byte type and object at +4 starting at 0x4ab0b2, and the crime finder writes the parameter at +0x10 at 0x4ab3bb."
+cflags = "/O2 /Gd"
+source_hash = "511dc51541f016d0ce5a6106bf20d1972e099d8446a20f5b0f8f10f470f19b54"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."am.method-result".GOLDTL.offsets]
+type = 0
+object = 4
+param = 16
+
+[types."am.method-result".GOLD]
+file = "src/Develop/DieGildeAddOn/game/client_method_result.h"
+symbol = "AM_METHOD_RESULT"
+size = 24
+native_size = 24
+extent = "allocation"
+evidence = "Two six-dword local result buffers are cleared at 0x49ed5d; the target finder writes a byte type and object at +4 starting at 0x4aaf92, and the crime finder writes the parameter at +0x10 at 0x4ab29b."
+cflags = "/O2 /Gd"
+source_hash = "511dc51541f016d0ce5a6106bf20d1972e099d8446a20f5b0f8f10f470f19b54"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."am.method-result".GOLD.offsets]
+type = 0
+object = 4
+param = 16
+
+[types."am.method-result".GOLDDE]
+file = "src/Develop/DieGildeAddOn/game/client_method_result.h"
+symbol = "AM_METHOD_RESULT"
+size = 24
+native_size = 24
+extent = "allocation"
+evidence = "Two six-dword local result buffers are cleared at 0x48d1cd; the target finder writes a byte type and object at +4 starting at 0x4993f2, and the crime finder writes the parameter at +0x10 at 0x4996fb."
+cflags = "/O2 /Gd"
+source_hash = "511dc51541f016d0ce5a6106bf20d1972e099d8446a20f5b0f8f10f470f19b54"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types."am.method-result".GOLDDE.offsets]
+type = 0
+object = 4
+param = 16
