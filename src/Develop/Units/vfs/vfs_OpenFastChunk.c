@@ -3,7 +3,6 @@
 extern struct VFS_DIR* vfs_RootDir;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 int vfs_ReadData(char* buf, int size, int count, char* stream);
 int vfs_ReadStreamToken(void*);
 int fcn_004011f0(void* stream, void* dst);
