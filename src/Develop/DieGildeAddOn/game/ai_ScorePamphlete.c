@@ -1,12 +1,13 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 /* ADDRESS: GOLDTL 0x0049ca80 */
 /* ADDRESS: GOLDDE 0x0048b4c0 */
 int ai_ScorePamphlete(float* firstScore, float* secondScore, int a3, unsigned char* entity,
 	int skip, int* firstResult, int* secondResult)
 {
-	int local[9];
+	GM_LAW_ENTRY law;
 
 	if (skip != 0) {
 		*firstScore = -1.0e30f;
@@ -15,9 +16,9 @@ int ai_ScorePamphlete(float* firstScore, float* secondScore, int a3, unsigned ch
 	}
 	*firstScore = 0;
 	*secondScore = 0;
-	gm_GetLawEntry(3, local);
-	if (local[6] != 0) {
-		return ai_ComputeActionScore(firstScore, secondScore, a3, (char*) entity, local);
+	gm_GetLawEntry(3, &law);
+	if (law.value != 0) {
+		return ai_ComputeActionScore(firstScore, secondScore, a3, (char*) entity, (int*) &law);
 	}
 	return ai_ComputeBaseActionScore(firstScore, secondScore, a3, entity, 0,
 		firstResult, secondResult);

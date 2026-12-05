@@ -1,11 +1,8 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-typedef struct Stat0049c800 {
-	int v[9];
-} Stat0049c800;
-
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 
 /* ADDRESS: GOLDTL 0x0049c800 */
@@ -13,13 +10,13 @@ typedef struct Stat0049c800 {
 int ai_ScoreDrohen(float* firstScore, float* secondScore, int methodIndex,
 	unsigned char* entity, int extra, int* firstResult, int* secondResult)
 {
-	Stat0049c800 st;
+	GM_LAW_ENTRY law;
 
 	*firstScore = 0.0f;
 	*secondScore = 0.0f;
-	gm_GetLawEntry(0x13, &st);
-	if (st.v[6] != 0) {
-		return ai_ComputeActionScore(firstScore, secondScore, methodIndex, (char*) entity, st.v);
+	gm_GetLawEntry(0x13, &law);
+	if (law.value != 0) {
+		return ai_ComputeActionScore(firstScore, secondScore, methodIndex, (char*) entity, (int*) &law);
 	}
 	return ai_ComputeBaseActionScore(firstScore, secondScore, methodIndex, entity,
 		extra, firstResult, secondResult);

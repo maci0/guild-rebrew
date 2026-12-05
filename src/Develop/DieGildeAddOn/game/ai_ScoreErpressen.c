@@ -4,13 +4,14 @@
    0x49d03b, not an independent function. The real function entry is
    0x49d030 and its extent runs to the ret at 0x49d0c8 (152 bytes). */
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 /* ADDRESS: GOLDTL 0x0049d030 */
 /* ADDRESS: GOLDDE 0x0048ba70 */
 int ai_ScoreErpressen(float* firstOut, float* secondOut, int a3, unsigned char* entity,
 	int flag, int* firstResult, int* secondResult)
 {
-	int s[9];
+	GM_LAW_ENTRY law;
 	float* firstScore;
 	float* secondScore;
 
@@ -23,9 +24,9 @@ int ai_ScoreErpressen(float* firstOut, float* secondOut, int a3, unsigned char* 
 	}
 	*firstScore = 0;
 	*secondScore = 0;
-	gm_GetLawEntry(0x16, s);
-	if (s[6] != 0) {
-		return ai_ComputeActionScore(firstScore, secondScore, a3, (char*) entity, s);
+	gm_GetLawEntry(0x16, &law);
+	if (law.value != 0) {
+		return ai_ComputeActionScore(firstScore, secondScore, a3, (char*) entity, (int*) &law);
 	}
 	return ai_ComputeBaseActionScore(firstScore, secondScore, a3, entity, 0,
 		firstResult, secondResult);

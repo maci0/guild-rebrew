@@ -38259,3 +38259,9 @@ Decision owner: user readability/structure goal.
 Replaced the byte stride and value offset in `gm_law_entries.c` with access through the existing `GM_LAW_ENTRY` record. Native `gm_GetLawEntry` copies nine dwords per entry, and `gm_ApplyLawChange` writes the value at offset `0x18`; the existing record captures both facts. Decision owner: reconstruction workflow. The native table's storage owner remains unresolved, so the linked placeholder was left unchanged.
 
 Verification: Rebrew 6.107 source-target tests produced identical function bodies, relocations and verdicts before and after for all three client editions. The client builds with the frozen project environment (Rebrew 6.108) retained their previous hashes; both server DLLs matched their reference files byte for byte. All five targets passed lint with zero errors and warnings, no stored function status changed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.
+
+## 2026-12-06: action scoring law records
+
+Replaced anonymous nine-integer law buffers in six action-scoring functions with the existing `GM_LAW_ENTRY` type and its value field. Each buffer is filled by `gm_GetLawEntry`, and the prior element-six access corresponds to the evidenced value at offset `0x18`. The shared scoring interface still takes an integer pointer, so its existing signature remains in place. Decision owner: user type consistency and exact-reproduction requirements.
+
+Verification: Rebrew 6.107 produced identical bodies, relocation evidence and verdicts in all 13 affected edition comparisons. Client builds with the frozen project environment (Rebrew 6.108) retained their previous hashes, both server DLLs matched their references byte for byte, all five targets passed lint without errors or warnings, and no stored function status changed. No LNK2001, LNK2019 or LNK2005 errors appeared.
