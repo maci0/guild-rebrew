@@ -6,7 +6,11 @@
 #include "zutil.h"
 #include "infblock.h"
 
+#if defined(REBREW_SERVERDE)
+#define g_zlib_version ZLIB_VERSION
+#else
 extern char g_zlib_version[];
+#endif
 
 struct inflate_blocks_state {int dummy;}; /* for buggy compilers */
 

@@ -49,3 +49,7 @@ void CloseBroadcastSocket(void)
 		g_broadcast_ff = (unsigned int) INVALID_SOCKET;
 	}
 }
+
+#if defined(REBREW_SERVERDE)
+#include "nt_SendBroadcast.c"
+#endif

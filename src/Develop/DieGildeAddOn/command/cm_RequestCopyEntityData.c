@@ -1,10 +1,16 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command_ids.h"
+#if defined(REBREW_SERVERDE)
+extern float g_alchemy_one, g_alchemy_half;
+#define ai_DifficultyRate g_alchemy_half
+#define ai_DifficultyFactor g_alchemy_one
+#else
 extern float ai_DifficultyRate;
+#endif
 
 
 
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLDDE 0x004b2e80 */
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode)
@@ -18,5 +24,10 @@ void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode)
 	*(int*) (buf + 0x1c) = mode;
 	*(int*) (buf + 0x20) = (*(int*)&ai_DifficultyRate);
 	*(int*) (buf + 0x24) = ai_DifficultyFactor;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((struct pkt99*)buf);
 }
+
+#if defined(REBREW_SERVERDE)
+#undef ai_DifficultyRate
+#undef ai_DifficultyFactor
+#endif

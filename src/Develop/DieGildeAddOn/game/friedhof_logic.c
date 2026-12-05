@@ -2144,6 +2144,11 @@ fail_ffff:
 
 /* Client-only: the graveyard's upgrade bonus, 0.0125 per point of its
  * upgrades (discarded). */
+#if defined(REBREW_SERVERDE)
+float gv_GetUpgradeBonus(char*);
+#include "gv_DecayGravediggerHealth.c"
+#endif
+
 float gv_GetUpgradeBonus(char* graveyard)
 {
 	unsigned short* gm_ff_Objekt(int container, int arg_count, int first_arg, ...);

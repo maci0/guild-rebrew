@@ -1,7 +1,5 @@
-
-
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLDDE 0x004b2e40 */
 void cm_RequestChangeFloat(int entity_id, int offset, int delta)
@@ -12,5 +10,5 @@ void cm_RequestChangeFloat(int entity_id, int offset, int delta)
 	*(int*) (buf + 0x10) = entity_id;
 	*(int*) (buf + 0x14) = offset;
 	*(int*) (buf + 0x18) = delta;
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((struct pkt99*)buf);
 }

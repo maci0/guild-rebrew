@@ -33,7 +33,14 @@ typedef struct
 
 
 #include "Develop/client_types.h"
+#if defined(REBREW_SERVERDE)
+#define SIM_HEALTH_CLOCK (*(pos14_7f4c00*)&gm_CurrentYear)
+#define SIM_HEALTH_SLOTS g_slot_table
+#else
 extern pos14_7f4c00 gm_GameTime;
+#define SIM_HEALTH_CLOCK gm_GameTime
+#define SIM_HEALTH_SLOTS gm_EntitySlotTable
+#endif
 
 
 int cm_AppendCommandSyncField(unsigned char type, unsigned char count, short id, char* data);
@@ -51,7 +58,7 @@ float gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 	char msg[0xf8];
 	HEALTH_DELTA_ENTITY_VIEW* e;
 
-	e = &((HEALTH_DELTA_ENTITY_VIEW*)gm_EntitySlotTable)[id];
+	e = &((HEALTH_DELTA_ENTITY_VIEW*)SIM_HEALTH_SLOTS)[id];
 	if (e->id == 0xffff || e->kind == 10 || e->alive == 0)
 		return -1.0f;
 	if (e->kind != 0x14) {
@@ -67,7 +74,7 @@ float gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = e->h;
 			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 			msg[0x36] = 2;
-			*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
+			*(pos14_7f4c00*) (msg + 0x28) = SIM_HEALTH_CLOCK;
 			*(int*) (msg + 0x58) = e->h;
 			cm_SendCopyEntityData(msg);
 			return 0.0f;
@@ -93,7 +100,7 @@ float gm_ApplyEntityHealthDelta(unsigned short id, int delta)
 			((HE_MESSAGE_HEADER*) msg)->f_8.s32 = e->h;
 			((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 			msg[0x36] = 2;
-			*(pos14_7f4c00*) (msg + 0x28) = (*&gm_GameTime);
+			*(pos14_7f4c00*) (msg + 0x28) = SIM_HEALTH_CLOCK;
 			*(int*) (msg + 0x58) = e->h;
 			cm_SendCopyEntityData(msg);
 			return 0.0f;

@@ -150,6 +150,7 @@ uv run --frozen cmake -G "Unix Makefiles" -S . -B build/serverde \
   -DREBREW_BUILD_GOLD=OFF -DREBREW_BUILD_GOLDTL=OFF \
   -DREBREW_DEBUG_INFO=OFF
 uv run --frozen cmake --build build/serverde --parallel "$(nproc)"
+cmp original/de/server.dll build/serverde/server.dll
 uv run --frozen rebrew binary score --built build/serverde/server.dll \
   --target server_de.dll --json
 ```
@@ -158,4 +159,6 @@ Install the hash-checked Visual Studio .NET 2003 import libraries in
 `references/vs2003-psdk/lib` for the native import hints and thunk layout.
 See [Platform SDK inputs](platform-sdk-inputs.md). The German server shares the
 English data-owner files and selects German extents where the native operands
-establish them. See [German layout decisions](de/decisions.md#open).
+establish them. The raw DLL is 266,240 bytes. Its SHA-256 is
+`b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06`.
+See [German linker inputs](de/decisions.md#german-server-file-identity).

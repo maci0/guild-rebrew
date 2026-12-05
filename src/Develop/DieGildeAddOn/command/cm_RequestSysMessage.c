@@ -1,12 +1,9 @@
-
-
-
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 #pragma intrinsic(memcpy, memset)
 
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLDDE 0x004b3130 */
 void cm_RequestSysMessage(char kind, char* data)
@@ -18,5 +15,5 @@ void cm_RequestSysMessage(char kind, char* data)
 	if (data != 0) {
 		memcpy(buf + 0x11, data, 0x7c);
 	}
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((struct pkt99*)buf);
 }

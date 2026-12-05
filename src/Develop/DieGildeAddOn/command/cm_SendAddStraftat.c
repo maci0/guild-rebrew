@@ -5,7 +5,11 @@
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
+#if defined(REBREW_SERVERDE)
+extern int g_sequence_counter;
+#define cm_LastCrimeId g_sequence_counter
+#endif
 
 
 /* ADDRESS: GOLDDE 0x004b31c0 */
@@ -18,5 +22,9 @@ void cm_SendAddStraftat(void* crimeRecord)
 	*(int*) (buf + 0x10) = cm_LastCrimeId;
 	*(int*) (buf + 0x35) = 1;
 	*(int*) (buf + 0x39) = rand();
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((struct pkt99*)buf);
 }
+
+#if defined(REBREW_SERVERDE)
+#undef cm_LastCrimeId
+#endif

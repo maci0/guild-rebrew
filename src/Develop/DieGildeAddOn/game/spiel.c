@@ -1494,6 +1494,10 @@ int gm_IsRawItem(int item)
 }
 #endif
 
+#if defined(REBREW_SERVERDE)
+#include "../command/cm_SendRandomMarktSlotDelta.c"
+#endif
+
 /* Client-only season-table helpers (TL 0x5016f0, 0x502450; discarded). The 5 x 0x2a90 season tables are
  * the server's g_town_records (0x1009b760, 54480 bytes): the client's at 0x85ab80 sit at the offset
  * g_slot_array (0x85ab90) and g_entity_type_table (0x868050) have, and gm_GetSeasonPrice reads them.

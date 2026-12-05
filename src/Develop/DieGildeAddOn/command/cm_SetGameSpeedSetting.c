@@ -1,9 +1,6 @@
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int cm_RequestSysMessage(int, void*);
+void cm_RequestSysMessage(char kind, char* data);
 
 /* ADDRESS: GOLDDE 0x004b2270 */
 void cm_SetGameSpeedSetting(unsigned int speed)

@@ -1128,6 +1128,12 @@ void nt_Disconnect(void);
 #include "cm_AppendCommandSyncField.c"
 #include "cm_BeginSecondaryPacketDelta.c"
 #include "cm_AppendDesireDelta.c"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#define cm_GameSpeedSetting ((char*)&cm_GameSpeedIndex)
+#include "cm_SetGameSpeedSetting.c"
+#include "cm_RequestIncreaseGameSpeed.c"
+#include "cm_SendDecreaseGameSpeed.c"
+#undef cm_GameSpeedSetting
 #include "cm_EnqueueCommand.c"
 #include "cm_RecycleCommandQueueNode.c"
 #undef nt_FlushSend
@@ -1239,6 +1245,13 @@ int cm_ChkCutsceneReady();
 #include "cm_RequestChangeAttribute.c"
 #include "cm_SendSetAttribute.c"
 #include "cm_SendChangeDesire.c"
+#include "cm_RequestChangeFloat.c"
+#include "cm_RequestCopyEntityData.c"
+#include "cm_SendCopyEntityData.c"
+#include "../../Units/m_alloc/cm_SendRawEntityPacket.c"
+#include "cm_RequestUpdateGameTime.c"
+#include "cm_RequestSysMessage.c"
+#include "cm_SendAddStraftat.c"
 #endif
 
 int(* g_dispatch_table[106])(unsigned char* pkt, int param) = {
@@ -1491,6 +1504,10 @@ extern int g_sequence_counter;
  * match structurally. */
 
 #if defined(REBREW_SERVER) /* the clients link their own twin of this function */
+#if defined(REBREW_SERVERDE)
+#include "cm_SendMarktSlotDelta.c"
+#endif
+
 /* ADDRESS: SERVERDE 0x1000bde0 */
 int cm_ChkMoveCredits(int cmd, char* result)
 {
@@ -2102,6 +2119,11 @@ int cm_RejectCommand(void)
 {
 	return 1;
 }
+#endif
+
+#if defined(REBREW_SERVERDE)
+#include "cm_AllocateLoadBuffer.c"
+#include "cm_AppendLoadChunk.c"
 #endif
 
 int cm_ExAllocRaum(int cmd, char* result)

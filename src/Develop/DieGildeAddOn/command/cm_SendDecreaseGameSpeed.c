@@ -2,7 +2,7 @@
 
 
 
-void cm_RequestSysMessage(int, void*);
+void cm_RequestSysMessage(char kind, char* data);
 
 /* ADDRESS: GOLDDE 0x004b22d0 */
 void cm_SendDecreaseGameSpeed(void)

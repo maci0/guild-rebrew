@@ -1,7 +1,14 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_SERVERDE)
+#define gm_CityEntity gv_SlotTableEnd
+#define gv_CalcDecayReduction gv_GetUpgradeBonus
+#define flt_50_0 50.0f
+#define flt_0_0 0.0f
+#else
 extern char* gm_CityEntity;
 extern float flt_50_0;
 extern float flt_0_0;
+#endif
 
 void cm_RequestChangeFloat(int id, int kind, float v);
 
@@ -28,3 +35,10 @@ int gm_DecayServantHealth(char* entity)
 	}
 	return 1;
 }
+
+#if defined(REBREW_SERVERDE)
+#undef gm_CityEntity
+#undef gv_CalcDecayReduction
+#undef flt_50_0
+#undef flt_0_0
+#endif

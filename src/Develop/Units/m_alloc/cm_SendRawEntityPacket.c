@@ -1,15 +1,15 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern char str_tmp[4];
-#if defined(REBREW_GOLDDE)
-#define RAW_PACKET_ALLOC_TAG str_tmp
+#if defined(REBREW_SERVERDE)
+#define RAW_PACKET_ALLOC_TAG "tmp"
 #else
+extern char str_tmp[4];
 #define RAW_PACKET_ALLOC_TAG str_tmp
 #endif
 #include <string.h>
 
 int gm_LookupEntityRecordById(int value);
-void cm_StageRawPacketPayload(unsigned short size, void* p);
-int cm_EnqueueClientPacket(void* rec);
+int cm_StageRawPacketPayload(unsigned short size, void* p);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLDTL 0x004c5580 */
 /* ADDRESS: GOLDDE 0x004b2f40 */
@@ -26,5 +26,5 @@ int cm_SendRawEntityPacket(char* rec, int size, char* src)
 	memcpy(p + 0xf8, src, size);
 	cm_StageRawPacketPayload(size + 0xf8, p);
 	m_FreeTracked(p);
-	return cm_EnqueueClientPacket(tmp);
+	return cm_EnqueueClientPacket((struct pkt99*)tmp);
 }

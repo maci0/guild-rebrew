@@ -1,6 +1,3 @@
-
-
-
 typedef struct {
 	unsigned short id;
 	char pad2[0xe];
@@ -37,8 +34,8 @@ typedef struct {
 // SIZE 0x9c
 #pragma pack()
 
-char* gm_FindSlotById(int, int);
-int cm_EnqueueClientPacket(msg9c*);
+char* gm_FindSlotById(unsigned int, unsigned int);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLDDE 0x004b3a90 */
 int cm_SendMarktSlotDelta(slot80* e, unsigned char kind)
@@ -66,5 +63,5 @@ int cm_SendMarktSlotDelta(slot80* e, unsigned char kind)
 	m.f23 = l.f24;
 	m.f27 = l.f2c;
 	m.f2b = l.f38;
-	return cm_EnqueueClientPacket(&m);
+	return cm_EnqueueClientPacket((struct pkt99*)&m);
 }

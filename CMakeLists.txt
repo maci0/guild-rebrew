@@ -372,7 +372,7 @@ if(REBREW_BUILD_SERVERDE)
   # exist; their contents and positions are English (docs/de/decisions.md O15).
   foreach(_data_tu
       src/bss_layout/bss_head.c src/bss_layout/bss_head2.c
-      src/Develop/Units/net/net.c src/Develop/Units/vfs/readonly_strings.c
+      src/Develop/Units/net/net.c
       src/Develop/DieGildeAddOn/game/spiel_data.c src/Develop/DieGildeAddOn/game/game_float_constants.c
       src/Develop/DieGildeAddOn/game/type_adjustments.c)
     list(APPEND SERVERDE_SOURCES "${PROJECT_SOURCE_DIR}/${_data_tu}")
@@ -410,6 +410,10 @@ if(REBREW_BUILD_SERVERDE)
 
   # bss_late_de supplies this unit after the stock libraries.
   list(FILTER SERVERDE_SOURCES EXCLUDE REGEX "/bss_late\\.c$")
+  # The first zlib version literal comes from the discarded compression API.
+  list(FILTER SERVERDE_SOURCES EXCLUDE REGEX "/(compress|readonly_strings)\\.c$")
+  list(FIND SERVERDE_SOURCES "${PROJECT_SOURCE_DIR}/references/zlib/crc32.c" _crc32_index)
+  list(INSERT SERVERDE_SOURCES ${_crc32_index} "${PROJECT_SOURCE_DIR}/references/zlib/compress.c")
   add_library(server_de_dll SHARED ${SERVERDE_SOURCES})
   if(EXISTS "${_SERVERDE_PSDK}/kernel32.lib")
     target_link_directories(server_de_dll BEFORE PRIVATE "${_SERVERDE_PSDK}")

@@ -18,11 +18,10 @@ editions. The targets are the English `server.dll`, `Europa1400Gold_TL.exe`
 
 ## Reconstruction status
 
-The English server matches all 286,720 reference bytes. The German v2.06 server
-matches 266,238 of 266,240 bytes. All four sections match on disk. The two
-different bytes are in the PE header field for the virtual size of `.reloc`.
-All 249 German game functions have an exact match, and all 58,524 initialized
-data bytes are verified. [Release measurements](docs/releases/1.29.0.md)
+Both server DLLs match their shipped files byte for byte. The English DLL is
+286,720 bytes and the German v2.06 DLL is 266,240 bytes. The German raw link
+matches all 249 game functions, all 65 compiled library functions and all
+58,524 initialized data bytes. [Build and verify the German server](docs/build.md#build-the-german-server)
 
 Both English client builds use placeholders and differ from their references.
 The charts show stored verdicts for all five targets and compare raw files

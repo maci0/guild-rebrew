@@ -126,6 +126,10 @@ float gm_GetEntityMaxHealth(void*);
 /* Client-only family check (the Gold T&L client's sim order).  No server
  * function calls it, so /OPT:REF discards it; its absolute fixups still count
  * toward LINK's .reloc reservation. */
+#if defined(REBREW_SERVERDE)
+#include "gm_ApplyEntityHealthDelta.c"
+#endif
+
 int sim_IsUnrelated(unsigned char* entity)
 {
 	int id;

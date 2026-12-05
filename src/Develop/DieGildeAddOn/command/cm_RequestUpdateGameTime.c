@@ -1,9 +1,14 @@
 #include "Develop/client_types.h"
+#if defined(REBREW_SERVERDE)
+#define CM_GAME_CLOCK ((char*)&gm_CurrentYear)
+#else
 extern pos14_7f4c00 gm_GameTime;
+#define CM_GAME_CLOCK ((char*)&gm_GameTime)
+#endif
 
 
 
-int cm_EnqueueClientPacket(void*);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 typedef struct
 {
@@ -14,14 +19,14 @@ typedef struct
 } Quad4;
 // SIZE 0x10
 
-int gm_CompareGameTime(void*, char*);
+int gm_CompareGameTime(char*, char*);
 
 /* ADDRESS: GOLDDE 0x004b30c0 */
 int cm_RequestUpdateGameTime(Quad4* stamp)
 {
 	char buf[0x9c];
 
-	if (gm_CompareGameTime(stamp, ((char*)&gm_GameTime)) == 0) {
+	if (gm_CompareGameTime((char*)stamp, CM_GAME_CLOCK) == 0) {
 		return -1;
 	}
 	buf[0] = 0x1e;
@@ -29,5 +34,5 @@ int cm_RequestUpdateGameTime(Quad4* stamp)
 	*(int*) (buf + 0x14) = stamp->b;
 	*(int*) (buf + 0x18) = stamp->c;
 	*(short*) (buf + 0x1c) = stamp->d;
-	return cm_EnqueueClientPacket(buf);
+	return cm_EnqueueClientPacket((struct pkt99*)buf);
 }

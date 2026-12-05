@@ -5,7 +5,12 @@
 #define g_stream_pool vfs_StreamPool
 #endif
 #include "vfs.h"
+#if defined(REBREW_SERVERDE)
+#define VFS_ZLIB_VERSION ZLIB_VERSION
+#else
 extern char g_zlib_version[];
+#define VFS_ZLIB_VERSION g_zlib_version
+#endif
 #include "../Error/error.h"
 #include "../m_alloc/m_alloc.h"
 #include "zlib.h"
@@ -2621,7 +2626,7 @@ void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 		*(int*) (stream + 0x110) = 0;
 		*(int*) (stream + 0x120) = 0;
 		*(int*) (stream + 0x124) = 0;
-		if (inflateInit2_((void*) (stream + 0x100), -0xf, (char*) &g_zlib_version, 0x38) == 0) {
+		if (inflateInit2_((void*) (stream + 0x100), -0xf, VFS_ZLIB_VERSION, 0x38) == 0) {
 			goto finalize;
 		}
 		goto cleanup;
@@ -2647,7 +2652,7 @@ void* vfs_OpenStream(unsigned char* buf, unsigned int size, char* mode_flags)
 		*(int*) (stream + 0x120) = 0;
 		*(int*) (stream + 0x124) = 0;
 		*(int*) (stream + 0x138) = crc32(0, 0, 0);
-		if (deflateInit2_((void*) (stream + 0x100), -1, 8, -0xf, 8, 0, (char*) &g_zlib_version, 0x38) != 0) {
+		if (deflateInit2_((void*) (stream + 0x100), -1, 8, -0xf, 8, 0, VFS_ZLIB_VERSION, 0x38) != 0) {
 			goto cleanup;
 		}
 		*(int*) (stream + 0x114) = 0xa;
@@ -2937,3 +2942,7 @@ void vfs_exit(char verbose)
 #endif
 
 #undef REBREW_VFS_LAYOUT_LOG
+
+#if defined(REBREW_SERVERDE)
+#include "readonly_strings.c"
+#endif

@@ -1,12 +1,9 @@
-
-
-
 #include "Develop/DieGildeAddOn/command/command_ids.h"
-void cm_StageRawPacketPayload(int, int);
-int cm_EnqueueClientPacket(void*);
+int cm_StageRawPacketPayload(unsigned short n, void* src);
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 
 /* ADDRESS: GOLDDE 0x004b2ef0 */
-void cm_SendCopyEntityData(int packet)
+void cm_SendCopyEntityData(char* packet)
 {
 	char buf[0x9c];
 	int i;
@@ -21,5 +18,5 @@ void cm_SendCopyEntityData(int packet)
 		cursor++;
 	}
 	cm_StageRawPacketPayload(0xf8, packet);
-	cm_EnqueueClientPacket(buf);
+	cm_EnqueueClientPacket((struct pkt99*)buf);
 }

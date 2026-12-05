@@ -123,7 +123,11 @@ __declspec(selectany) SOCKET nt_Socket = 0;
 __declspec(selectany) unsigned char* nt_RecvCmd = 0;
 __declspec(selectany) unsigned char* nt_SendCmd = 0;
 __declspec(selectany) unsigned short nt_RecvDone = 0;
+#if defined(REBREW_SERVERDE)
+unsigned short nt_SendDone;
+#else
 __declspec(selectany) unsigned short nt_SendDone = 0;
+#endif
 __declspec(selectany) int nt_Closed = 0;
 /* Per command type: received packets, received bytes, sent packets, sent bytes. */
 __declspec(selectany) unsigned int nt_CmdStats[0x6a][4] = {0};

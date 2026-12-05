@@ -51,8 +51,12 @@
 
 #include "deflate.h"
 
-/* Shared writable version string, preceding the static version pointer. */
+#if defined(REBREW_SERVERDE)
+#define g_zlib_version ZLIB_VERSION
+#else
+/* English link: the named string precedes the static version pointer. */
 char g_zlib_version[] = ZLIB_VERSION;
+#endif
 
 __declspec(selectany) const char deflate_copyright[] =
    " deflate 1.1.3 Copyright 1995-1998 Jean-loup Gailly ";
