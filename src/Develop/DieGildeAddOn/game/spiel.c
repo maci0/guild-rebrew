@@ -60,7 +60,11 @@ int gm_FreeObjectListRecursive(LinkedNode** head);
 int gm_GetBuildingTypeCategory(int arg1);
 short* gm_GetEntityTableEntry(char* param);
 
+#if defined(REBREW_SERVERDE)
+unsigned short gm_RandomMod(unsigned short n);
+#else
 int gm_RandomMod(unsigned short n);
+#endif
 int gm_RemoveObjectByType(int a, int b);
 char* gm_SearchStruct(void);
 #define SPIEL_EARLY_STAT_DECLARATIONS /* Preserve the original VC6 declaration order. */
@@ -637,14 +641,12 @@ void gm_InitObjektHersteller(void)
 		table_cursor++;
 	}
 
-	record_index = 0;
 	table_cursor = (int*) &g_minimum_manufacturer;
 	for (i = 0x2dc; i != 0; i--) {
 		*table_cursor = 0x58;
 		table_cursor++;
 	}
 
-	record = *(char**) &g_entity_type_table;
 	same_count = 0;
 	run_length = 0;
 
@@ -660,6 +662,8 @@ void gm_InitObjektHersteller(void)
 	((int*) g_manufacturer_types)[9] = 0x14;
 
 	prev_type = 0x58;
+	record_index = 0;
+	record = *(char**) &g_entity_type_table;
 	do {
 		entity_type = *(unsigned char*) record;
 		if (entity_type != prev_type) {
@@ -1113,13 +1117,8 @@ int gm_Open(char* map_id)
 			slot_ptr = slot_ptr + 1;
 			slot_counter = slot_counter + -1;
 		} while (slot_counter != 0);
-#if defined(REBREW_SERVERDE)
-		*(char*) (g_entity_type_table + row_index * 0x24d + 0x21) =
-			*(char*) (g_entity_type_table + row_index * 0x24d + 0x21) + (char) producible_count;
-#else
 		*(char*) (g_entity_type_table + row_index * 0x24d + 0x21) =
 			*(char*) (g_entity_type_table + row_index * 0x24d + 0x21) + producible_count;
-#endif
 		row_index = row_index + 1;
 	} while (row_index < 0x58);
 	/* Original seeds the RNG from the system timer before the exit log
@@ -3216,8 +3215,13 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		/* 0x40 entries of 0x18 bytes, indexed: c2 strength-reduces the index
 		 * and emits the reference's `[eax+edx-0xb]` operand order. */
 		for (count = 0; count < 0x40; count++) {
+#if defined(REBREW_SERVERDE)
+			*(char*) (count * 0x18 + *(int*) (geb + 0x71) + 0xd) = (char) 0xff;
+			*(int*) (count * 0x18 + *(int*) (geb + 0x71) + 0x14) = 0;
+#else
 			*((char*) *(int*) (geb + 0x71) + count * 0x18 + 0xd) = (char) 0xff;
 			*(int*) ((char*) *(int*) (geb + 0x71) + count * 0x18 + 0x14) = 0;
+#endif
 		}
 		/* fall through into 0x1f/0x20 stores */
 	case 0x1f:
@@ -4038,10 +4042,11 @@ void gm_KillSpieler(unsigned int index, int arg2)
 		memset(entity, 0, 0x21c);
 #if defined(REBREW_SERVERDE)
 		*(volatile unsigned short*) entity = 0xffff;
+		*(volatile int*) ((char*) &g_entity_id_field + index * 0x21c) = -1;
 #else
 		*(unsigned short*) entity = 0xffff;
-#endif
 		*(int*) ((char*) &g_entity_id_field + index * 0x21c) = -1;
+#endif
 		/* Written as a dword loop, not memset: msvc6 expands both to the same
 		 * `rep stosd`, but only this form sets edi before ecx as the original
 		 * does. A memset call emits `mov ecx,8` first. */
@@ -5348,12 +5353,15 @@ short* gm_GetEntityTableEntry(char* param)
 		if ((*(unsigned short*) (param + 0x50) & 0x8000) != 0) {
 			table_index = *(unsigned short*) (param + 0x50) & 0xf;
 #if defined(REBREW_SERVERDE)
-			if (table_index >= 0 && table_index < 0x10) {
+			if (table_index < 0 || table_index >= 0x10) {
+				return (short*) 0;
 			}
-#endif
+			return (short*) (&g_entity_base[table_index * 0xac]);
+#else
 			if (table_index >= 0 && table_index < 0x10) {
 				return (short*) (&g_entity_base[table_index * 0xac]);
 			}
+#endif
 		}
 	}
 	return (short*) 0;
@@ -5613,6 +5621,9 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 	for (i = 0; i < 8; i++) {
 		*(int*) (g_slot_table + 0x5c + idx * 0x21c + i * 4) = -1;
 	}
+#if defined(REBREW_SERVERDE)
+	g_citizen_count++;
+#endif
 	*(unsigned short*) slot = (unsigned short) idx;
 	slot[2] = (char) type;
 	*(int*) (slot + 0x170) = 0;
@@ -5620,7 +5631,9 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 	*(int*) (slot + 0x1f0) = 0;
 	*(int*) (slot + 0x210) = -1;
 	slot[0x215] = 0;
+#if !defined(REBREW_SERVERDE)
 	g_citizen_count++;
+#endif
 	slot[0x216] = 0;
 	slot[0x217] = 0;
 	slot[0x218] = 1;
@@ -5628,6 +5641,20 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 	LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\spiel.c", 0x2637, work, 8);
 	*(int*) (slot + 4) = gm_NextObjectId;
 	gm_NextObjectId++;
+#if defined(REBREW_SERVERDE)
+	*(int*) (slot + 0x1e4) = 0x3f800000; /* 1.0f */
+	slot[8] = 0x64;
+	*(unsigned short*) (slot + 0xa) = (unsigned short) arg4;
+	slot[0x164] = (char) arg6;
+	slot[0x166] = 0;
+	slot[0x165] = (char) arg7;
+	slot[0x1f4] = 0;
+	*(int*) (slot + 0x190) = 4;
+	*(int*) (slot + 0x194) = 0;
+	slot[0xd] = 1;
+	*(int*) (slot + 0x18c) = -1;
+	*(int*) (slot + 0x20c) = -1;
+#else
 	*(int*) (slot + 0x1e4) = 0x3f800000; /* 1.0f */
 	slot[0x164] = (char) arg6;
 	slot[8] = 0x64;
@@ -5640,6 +5667,7 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 	slot[0xd] = 1;
 	*(int*) (slot + 0x18c) = -1;
 	*(int*) (slot + 0x20c) = -1;
+#endif
 	if (slot[2] == 3 || slot[2] == 0x10 || slot[2] == 0x13) {
 		*(int*) (slot + 0x1e8) = 1;
 		slot[0xd] = 2;
@@ -5647,11 +5675,19 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 	if (slot[2] == 0x10) {
 		/* entity type 0x10: citizen with randomized traits from ahm */
 		char* ent;
+#if defined(REBREW_SERVERDE)
+		unsigned short u_idx;
+#endif
 
 		ent = ahm_InitRandomEntity();
 		slot[2] = 3;
 		if (ent != (char*) 0) {
+#if defined(REBREW_SERVERDE)
+			u_idx = (unsigned short) gm_RandomMod(8);
+			idx = u_idx;
+#else
 			idx = gm_RandomMod(8) & 0xffff;
+#endif
 			*(int*) (slot + 0x1f0) = *(int*) ent;
 			slot[0x164] = ent[0xd4];
 			slot[9] = ent[0xd5];
@@ -5690,9 +5726,15 @@ unsigned short gm_AllocSpieler(int type, int mother_id, int father_id, int arg4,
 				for (n = (int) (age - *(float*) (slot + 0x20)); n > 0; n--) {
 					acc = acc - decay_citizen + decay_citizen / acc;
 				}
+#if defined(REBREW_SERVERDE)
+				if (!(acc > 1.0f)) {
+					acc = 1.0f;
+				}
+#else
 				if (acc <= 1.0f) {
 					acc = 1.0f;
 				}
+#endif
 				*(float*) (slot + 0x1c) = acc;
 				return *(unsigned short*) slot;
 			}
@@ -6092,9 +6134,15 @@ draw_tail:
 		for (n = (int) (age - *(float*) (slot + 0x20)); n > 0; n--) {
 			decay = decay - acc + acc / decay;
 		}
+#if defined(REBREW_SERVERDE)
+		if (!(decay > 1.0f)) {
+			decay = 1.0f;
+		}
+#else
 		if (decay <= 1.0f) {
 			decay = 1.0f;
 		}
+#endif
 		*(float*) (slot + 0x1c) = decay;
 	}
 	memset(slot + 0x1b4, 0, 0x10);
