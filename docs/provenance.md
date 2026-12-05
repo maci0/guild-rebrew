@@ -38024,3 +38024,12 @@ Decision owner: user readability/structure goal.
 - 2026-12-05 | At maci’s request, consolidated CMake source and library discovery for the four build targets and shared the server export rule. Both editions now track their reference DLL when generating exports. The English link also succeeded in a clean checkout without a local overlay directory. Both raw DLLs matched their releases, including 652 English and 775 German data comparisons. All 8,456 client compile commands and both client link recipes matched their baselines. Relinking the same client objects reproduced both pre-change EXEs byte for byte. The suite passed 120 tests and nine subtests. Project lint reported 35 existing client type-evidence warnings and no errors.
 
 - 2026-12-05 | At maci’s request, merged the shared CMake rules and server build documentation. Preserved both provenance entries. Rechecked the 27 stale client type bindings against the original executable hashes and the target compiler size and offset assertions. Rechecked the inline assembly in four Gold definitions against the five documented native instruction sequences. Only evidence hashes changed. Both English clients built from source, both server DLLs matched the shipped files byte for byte, all five targets passed lint with zero warnings, and 120 tests plus nine subtests passed.
+## 2026-12-05: name the scene render-list tail
+
+Change: Renamed GoldTL global `g_1040958` to `d3_SceneRenderListTail` in the declaration, the call sites, the Gold address macro in `d3_MoveObjectToScene`, and the GoldTL stub.
+
+Reason: The global is the tail of the scene render list. It sits beside `d3_SceneRenderListHead`, starts at the head sentinel, and moves when a particle system is appended or the active scene is unlinked.
+
+Evidence: Source-target match counts stayed full RELOC on every bound target: CreateParticleSystem 491/491, VisitSceneObjects 288/288, TraverseSceneObjects 244/244, UnlinkFromRenderList 119/119, MoveObjectToScene 507/507 (Gold 516/516), InitRenderVertexBuffer 127/127, SelectSceneContext 1223/1223. `rebrew lint` reported 0 errors. Both clients linked after the stub rename.
+
+Decision owner: user readability/structure goal.
