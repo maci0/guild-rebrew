@@ -1,14 +1,13 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-typedef Slot_1043340 D3_SCENE_CONTEXT_SLOT;
 // SIZE 0x3dc
 
 typedef void (* D3_NODE_CLEANUP_FN)(char* node);
 
 extern char d3_Initialized;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern Slot_1043340 g_1043340[64];
+extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
 extern int d3_MegaCamera;
 
 void d3_SelectSceneContext(int a, int b);
@@ -28,7 +27,7 @@ void d3_ResetScene(void)
 	}
 	saved = d3_CurrentContextIndex;
 	for (i = 0; i < 64; i++) {
-		if (i != saved && g_1043340[i].used != 0) {
+		if (i != saved && d3_SceneContextSlots[i].used != 0) {
 			d3_SelectSceneContext(i, 1);
 			while (d3_ObjectListHead != d3_SceneObjectSentinel) {
 				d3_DisposeObject(d3_ObjectListHead);

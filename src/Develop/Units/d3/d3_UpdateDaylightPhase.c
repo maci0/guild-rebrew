@@ -36,7 +36,7 @@ extern int d3_DaylightNightStartSec;
 extern unsigned char* d3_CloudSkyLayer;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-extern Slot_1043340 g_1043340[64];
+extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
 extern int g_7e4468;
 extern int g_7e446c;
 extern volatile int gm_GameTicks;
@@ -90,7 +90,7 @@ void d3_UpdateDaylightPhase(char* now)
 	if (d3_CloudSkyLayer != 0) {
 		light = d3_CloudSkyLayer[DAYLIGHT_CUR_BYTE_OFF] * 0.003921569f;
 	}
-	if (((Slot_52a960*)g_1043340)[d3_CurrentContextIndex].f2c != 0 && (unsigned int) gm_GameTicks < (unsigned int) (g_7e4468 + g_7e446c)) {
+	if (((Slot_52a960*)d3_SceneContextSlots)[d3_CurrentContextIndex].f2c != 0 && (unsigned int) gm_GameTicks < (unsigned int) (g_7e4468 + g_7e446c)) {
 		d3_InterpolateSceneFog(0, 2, 1.0f);
 		d3_DaylightLightingFrozen = 1;
 		return;
@@ -114,7 +114,7 @@ void d3_UpdateDaylightPhase(char* now)
 	x = (v * 0.01);
 	v = x;
 	idx = v % 7;
-	if (d3_LastDaylightPhaseIndex != idx && ((Slot_52a960*)g_1043340)[d3_CurrentContextIndex].f2c != 0) {
+	if (d3_LastDaylightPhaseIndex != idx && ((Slot_52a960*)d3_SceneContextSlots)[d3_CurrentContextIndex].f2c != 0) {
 		if (idx >= 0 && d3_DaylightLampStage == 0) {
 			d3_VisitSceneObjects(d3_ActiveScene, 0, 6, d3_ToggleSceneObjFlag, 0);
 			d3_DaylightLampStage++;

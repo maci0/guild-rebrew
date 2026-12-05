@@ -112,7 +112,7 @@ typedef void (* node_fn_439490)(char* node);
 extern char d3_Initialized;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
-extern Slot_1043340 g_1043340[64];
+extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
 extern int d3_MegaCamera;
 extern int d3_CurrentFloor;
 extern int d3_ActiveScene;
@@ -147,7 +147,7 @@ void d3_Shutdown(void)
 	saved = d3_CurrentContextIndex;
 	d3_Initialized = 0;
 	for (i = 0; i < 64; i++) {
-		if (i != saved && ((Slot_439490*)g_1043340)[i].used != 0) {
+		if (i != saved && ((Slot_439490*)d3_SceneContextSlots)[i].used != 0) {
 			d3_SelectSceneContext(i, 1);
 			while (d3_ObjectListHead != d3_SceneObjectSentinel) {
 				d3_DisposeObject(d3_ObjectListHead);

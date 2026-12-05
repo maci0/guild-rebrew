@@ -52,7 +52,7 @@ extern int g_7e446c;
 extern int d3_LastDaylightTimelinePos;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char d3_DaylightLampStage;
-extern Slot_1043340 g_1043340[64];
+extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
 extern Tabs_7e43a8 gm_HourlyWeatherSlots;
 extern float d3_SkyLayer0ParamU;
 extern float d3_SkyLayer0ParamV;
@@ -194,7 +194,7 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 	d3_SetSkyLayerScrollSpeed(d3_ActiveSky, d3_SkyLayers[2], 0);
 	player = d3_CurrentContextIndex;
 	for (i = 0; i < 64; i++) {
-		if (((D3_CONTEXT_SLOT*) g_1043340)[i].f2c != 0) {
+		if (((D3_CONTEXT_SLOT*) d3_SceneContextSlots)[i].f2c != 0) {
 			d3_SelectSceneContext(i, 1);
 			d3_ApplySceneLightingPreset();
 		}
