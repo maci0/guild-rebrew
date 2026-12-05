@@ -49,6 +49,7 @@
 /INCLUDE:___sbh_heap_init
 /INCLUDE:__global_unwind2
 /INCLUDE:__cfltcvt_tab
+/INCLUDE:___init_dummy
 /INCLUDE:_toupper
 /INCLUDE:__pctype
 /INCLUDE:___mb_cur_max

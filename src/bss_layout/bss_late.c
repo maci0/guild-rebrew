@@ -91,7 +91,7 @@ unsigned int g_player_slot_field = 0;
 char g_gap_101deb18[20058888] = {0};
 unsigned int g_player_slot_overflow = 0;
 #if defined(REBREW_SERVERDE)
-char g_gap_114ffe24[2507352] = {0};
+char g_gap_114ffe24[2507344] = {0};
 #else
 char g_gap_114ffe24[2507360] = {0};
 #endif
