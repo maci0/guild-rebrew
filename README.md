@@ -18,10 +18,15 @@ editions. The targets are the English `server.dll`, `Europa1400Gold_TL.exe`
 
 ## Reconstruction status
 
-The existing English server build matches its reference byte for byte. Both
-English client builds use placeholders and differ from their references. The
-charts show stored verdicts for all five targets and raw-file comparisons where
-a build is available. [Current work](docs/TODO.md)
+The English server matches all 286,720 reference bytes. The German v2.06 server
+matches 266,238 of 266,240 bytes. All four sections match on disk. The two
+different bytes are in the PE header field for the virtual size of `.reloc`.
+All 249 German game functions have an exact match, and all 58,524 initialized
+data bytes are verified. [Release measurements](docs/releases/1.29.0.md)
+
+Both English client builds use placeholders and differ from their references.
+The charts show stored verdicts for all five targets and compare raw files
+where a build is available. [Current work](docs/TODO.md)
 
 Code accounting includes libraries and padding. C function matches count object
 `EXACT`, linked `EXACT` and `RELOC` for game functions, excluding whole-function

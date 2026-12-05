@@ -530906,6 +530906,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_InitObjektHersteller"
 kind = "FUNCTION"
 name = "gm_InitObjektHersteller"
+similarity = 90.80459770114942
 
 ["SERVER.0x100156c0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -530922,9 +530923,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "52cbe0bb4721fae288a4fb5040eeb51805cecb39b52241665a4bb97a1641a067"
-status = "EXACT"
+aligned_pairs = 158
+target_instructions = 174
+candidate_instructions = 174
+hunks = 15
+similarity = 90.80459770114942
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x100156c0".status_history]]
 old_status = "RELOC"
@@ -532113,6 +532119,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_Open"
 kind = "FUNCTION"
 name = "gm_Open"
+similarity = 86.1788617886179
 
 ["SERVER.0x10015950".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -532129,9 +532136,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "3dfb409de07a949505d8d4f8e6acf808a7527a1488d30b000a50e29f555cf54b"
-status = "EXACT"
+aligned_pairs = 212
+target_instructions = 246
+candidate_instructions = 246
+hunks = 34
+similarity = 86.1788617886179
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10015950".status_history]]
 old_status = "RELOC"
@@ -533317,6 +533329,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_ResetAllEntities"
 kind = "FUNCTION"
 name = "gm_ResetAllEntities"
+similarity = 100.0
 
 ["SERVER.0x10015cb0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -533333,9 +533346,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "dc258bf746d92135dad0f777b240924d2102cae12d61884c045edca53ec70e12"
-status = "EXACT"
+aligned_pairs = 20
+target_instructions = 20
+candidate_instructions = 20
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10015cb0".status_history]]
 old_status = "RELOC"
@@ -534522,6 +534540,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_CleanupObjectEntities"
 kind = "FUNCTION"
 name = "gm_CleanupObjectEntities"
+similarity = 100.0
 
 ["SERVER.0x10015cf0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -534538,9 +534557,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "4a480bb2091074ba8d5e2131da712d6c371731ddbbacf0ffedf5a63c5899c452"
-status = "EXACT"
+aligned_pairs = 62
+target_instructions = 62
+candidate_instructions = 62
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10015cf0".status_history]]
 old_status = "RELOC"
@@ -535726,6 +535750,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_FindRecordById"
 kind = "FUNCTION"
 name = "gm_FindRecordById"
+similarity = 100.0
 
 ["SERVER.0x10015dc0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -535742,9 +535767,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "1f3704f9cc2c669315572cb11e34cead7b30782603e528bf31df7422b088ae48"
-status = "EXACT"
+aligned_pairs = 23
+target_instructions = 23
+candidate_instructions = 23
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10015dc0".status_history]]
 old_status = "RELOC"
@@ -536930,6 +536960,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_CleanupAllEntities"
 kind = "FUNCTION"
 name = "gm_CleanupAllEntities"
+similarity = 100.0
 
 ["SERVER.0x10015e00".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -536946,9 +536977,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "f4474177b316e146228f9f9e1fe3761be551ddadcda343b2f6ef39abe5813e7e"
-status = "EXACT"
+aligned_pairs = 44
+target_instructions = 44
+candidate_instructions = 44
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10015e00".status_history]]
 old_status = "RELOC"
@@ -538134,6 +538170,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_ResolveEntityById"
 kind = "FUNCTION"
 name = "gm_ResolveEntityById"
+similarity = 98.75
 
 ["SERVER.0x10015e90".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -538150,9 +538187,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "ab84c858a931d718f9bc830d85c81e4acbf62b9b8d9e66a7e6e18dd5ee709863"
-status = "EXACT"
+aligned_pairs = 79
+target_instructions = 80
+candidate_instructions = 80
+hunks = 1
+similarity = 98.75
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10015e90".status_history]]
 old_status = "RELOC"
@@ -539340,6 +539382,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_ObjectsAvailble"
 kind = "FUNCTION"
 name = "gm_ObjectsAvailble"
+similarity = 98.68995633187772
 
 ["SERVER.0x10015f70".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -539356,9 +539399,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "31f61d72954c3f6c051244c107af0b3ffb65c65700a66c3246a8459b40073138"
-status = "EXACT"
+aligned_pairs = 226
+target_instructions = 229
+candidate_instructions = 229
+hunks = 3
+similarity = 98.68995633187772
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10015f70".status_history]]
 old_status = "RELOC"
@@ -540550,6 +540598,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_FindSlotById"
 kind = "FUNCTION"
 name = "gm_FindSlotById"
+similarity = 93.10344827586206
 
 ["SERVER.0x10016240".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -540566,9 +540615,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "fb3eb21d4c5217fcfc2e64e7f5986850945fe892777f9712d32821b4464d6193"
-status = "EXACT"
+aligned_pairs = 27
+target_instructions = 29
+candidate_instructions = 29
+hunks = 2
+similarity = 93.10344827586206
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10016240".status_history]]
 old_status = "EXACT"
@@ -541762,6 +541816,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_NextEntityQueryMatch"
 kind = "FUNCTION"
 name = "gm_NextEntityQueryMatch"
+similarity = 97.16312056737588
 
 ["SERVER.0x10016290".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -541778,9 +541833,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "b07f3ea2da83f25ebdfcbeb15b258fe1f714dfef1c4b1c05caf5ac2ff0705193"
-status = "EXACT"
+aligned_pairs = 137
+target_instructions = 141
+candidate_instructions = 141
+hunks = 4
+similarity = 97.16312056737588
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10016290".status_history]]
 old_status = "RELOC"
@@ -542968,6 +543028,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_ff_Objekt"
 kind = "FUNCTION"
 name = "gm_ff_Objekt"
+similarity = 82.53968253968253
 
 ["SERVER.0x10016460".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -542984,9 +543045,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "1a9b14c3691e212e8ae89242ef3ed8d771539354c01a3871e3d12e3a73baba63"
-status = "EXACT"
+aligned_pairs = 78
+target_instructions = 92
+candidate_instructions = 97
+hunks = 4
+similarity = 82.53968253968253
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10016460".status_history]]
 old_status = "RELOC"
@@ -544174,6 +544240,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_AllocateObjectSlot"
 kind = "FUNCTION"
 name = "gm_AllocateObjectSlot"
+similarity = 100.0
 
 ["SERVER.0x100165a0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -544190,9 +544257,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "bba02281f8d5a7b0f9ffac9c9e2f1648f58b7a9928592fa389d1dfb4945b0a4b"
-status = "EXACT"
+aligned_pairs = 14
+target_instructions = 14
+candidate_instructions = 14
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x100165a0".status_history]]
 old_status = "RELOC"
@@ -545378,6 +545450,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_RemoveObjectByType"
 kind = "FUNCTION"
 name = "gm_RemoveObjectByType"
+similarity = 100.0
 
 ["SERVER.0x100165d0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -545394,9 +545467,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "e396744447492973d57f364c480f351cc48fa43aede867c4fb569929ce288d04"
-status = "EXACT"
+aligned_pairs = 75
+target_instructions = 75
+candidate_instructions = 75
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x100165d0".status_history]]
 old_status = "RELOC"
@@ -546617,6 +546695,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_RemoveLinkedNodeById"
 kind = "FUNCTION"
 name = "gm_RemoveLinkedNodeById"
+similarity = 100.0
 
 ["SERVER.0x10016680".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -546633,9 +546712,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "64b008503c742264250d24fcb6a7f73ec77801ce469f66db5c230965e9cd9556"
-status = "EXACT"
+aligned_pairs = 65
+target_instructions = 65
+candidate_instructions = 65
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10016680".status_history]]
 old_status = "RELOC"
@@ -547821,6 +547905,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_FreeObjectListRecursive"
 kind = "FUNCTION"
 name = "gm_FreeObjectListRecursive"
+similarity = 100.0
 
 ["SERVER.0x10016710".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -547837,9 +547922,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "e373047e8e7254b2719c94f37963d04139e9262e0bfcd098a7021324dfd9a802"
-status = "EXACT"
+aligned_pairs = 31
+target_instructions = 31
+candidate_instructions = 31
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10016710".status_history]]
 old_status = "RELOC"
@@ -549051,6 +549141,7 @@ name = "gm_AllocObjekt"
 symbol = "_gm_AllocObjekt"
 kind = "FUNCTION"
 status = "EXACT"
+similarity = 78.05486284289277
 
 ["SERVER.0x10016760".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -549067,9 +549158,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "5ebb3b4ae5a79156891fd7623943a5ff07dae9deb3037d9311f5f246593babd0"
-status = "EXACT"
+aligned_pairs = 313
+target_instructions = 335
+candidate_instructions = 467
+hunks = 15
+similarity = 78.05486284289277
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10016760".status_history]]
 old_status = "RELOC"
@@ -550307,6 +550403,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_AddObjekt"
 kind = "FUNCTION"
 name = "gm_AddObjekt"
+similarity = 95.6043956043956
 
 ["SERVER.0x10016cd0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -550323,9 +550420,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "14cd37e5f75d25e2b0d389e3bcad2c22c213d10b203d2e54cabb2d7fb7bb1390"
-status = "EXACT"
+aligned_pairs = 87
+target_instructions = 91
+candidate_instructions = 91
+hunks = 4
+similarity = 95.6043956043956
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10016cd0".status_history]]
 old_status = "RELOC"
@@ -551524,6 +551626,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_SubObjekt"
 kind = "FUNCTION"
 name = "gm_SubObjekt"
+similarity = 97.14285714285714
 
 ["SERVER.0x10016de0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -551540,9 +551643,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "e9e2aef039d872e2a14d8ed0e28654b61c6473bde21f18fce8ad6a7c018e84c3"
-status = "EXACT"
+aligned_pairs = 68
+target_instructions = 70
+candidate_instructions = 70
+hunks = 2
+similarity = 97.14285714285714
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10016de0".status_history]]
 old_status = "RELOC"
@@ -552754,6 +552862,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_SubObjectNoKill"
 kind = "FUNCTION"
 name = "gm_SubObjectNoKill"
+similarity = 97.43589743589743
 
 ["SERVER.0x10016ea0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -552770,9 +552879,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "b3fb18a6ea57c5fc1900c2df3793d08bf766d805c3364548a581b7b9ccafc6cc"
-status = "EXACT"
+aligned_pairs = 76
+target_instructions = 78
+candidate_instructions = 78
+hunks = 2
+similarity = 97.43589743589743
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10016ea0".status_history]]
 old_status = "RELOC"
@@ -553982,6 +554096,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_FindNextFilteredEntity"
 kind = "FUNCTION"
 name = "gm_FindNextFilteredEntity"
+similarity = 100.0
 
 ["SERVER.0x10016f80".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -553998,9 +554113,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "f72ac43106b2b65730abfa5c759dcbf9bb37739569c77b3dc0ab110c8020f6b9"
-status = "EXACT"
+aligned_pairs = 118
+target_instructions = 118
+candidate_instructions = 118
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10016f80".status_history]]
 old_status = "RELOC"
@@ -555186,6 +555306,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_StartFilteredEntitySearch"
 kind = "FUNCTION"
 name = "gm_StartFilteredEntitySearch"
+similarity = 84.44444444444444
 
 ["SERVER.0x100170e0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -555202,9 +555323,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "35ad3ca331effc0840fb6b0202460c269845150b1a633b87dfbe00a7bcdaf948"
-status = "EXACT"
+aligned_pairs = 76
+target_instructions = 89
+candidate_instructions = 91
+hunks = 2
+similarity = 84.44444444444444
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x100170e0".status_history]]
 old_status = "RELOC"
@@ -556390,6 +556516,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_SearchStruct"
 kind = "FUNCTION"
 name = "gm_SearchStruct"
+similarity = 100.0
 
 ["SERVER.0x10017210".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -556406,9 +556533,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "6bf744e57259d29912f672197889c849a23aee4812c24ad598cb4fbb542d75b7"
-status = "EXACT"
+aligned_pairs = 15
+target_instructions = 15
+candidate_instructions = 15
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10017210".status_history]]
 old_status = "RELOC"
@@ -557594,6 +557726,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_CleanupBuildingEntity"
 kind = "FUNCTION"
 name = "gm_CleanupBuildingEntity"
+similarity = 86.45833333333334
 
 ["SERVER.0x10017240".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -557610,9 +557743,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "217ef9c4b5619874aff4bcf500d3056838f9ce602665bddd97601b26f7a011f9"
-status = "EXACT"
+aligned_pairs = 83
+target_instructions = 95
+candidate_instructions = 97
+hunks = 6
+similarity = 86.45833333333334
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10017240".status_history]]
 old_status = "RELOC"
@@ -558799,6 +558937,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_AllocBuildingDefaults"
 kind = "FUNCTION"
 name = "gm_AllocBuildingDefaults"
+similarity = 94.66666666666667
 
 ["SERVER.0x10017330".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -558815,9 +558954,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "df84d85bafca3612fef82ec02d999d96ab11f37908923a8f26676b17b8df7a6d"
-status = "EXACT"
+aligned_pairs = 71
+target_instructions = 75
+candidate_instructions = 75
+hunks = 4
+similarity = 94.66666666666667
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10017330".status_history]]
 old_status = "RELOC"
@@ -560027,6 +560171,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_SetBuildingWorkerLimits"
 kind = "FUNCTION"
 name = "gm_SetBuildingWorkerLimits"
+similarity = 100.0
 
 ["SERVER.0x10017400".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -560043,9 +560188,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "5c86f69926e5f76c25e298a36c14930c5521fdf21ad812037372f70b8e8e0003"
-status = "EXACT"
+aligned_pairs = 69
+target_instructions = 69
+candidate_instructions = 69
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10017400".status_history]]
 old_status = "RELOC"
@@ -561233,6 +561383,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_AllocGebaeude"
 kind = "FUNCTION"
 name = "gm_AllocGebaeude"
+similarity = 91.86875891583452
 
 ["SERVER.0x100174d0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -561249,9 +561400,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "34cd5a40f8841ec33174000ddac061c509822eed5a4a9a2b522451a4d9c075a4"
-status = "EXACT"
+aligned_pairs = 322
+target_instructions = 346
+candidate_instructions = 355
+hunks = 11
+similarity = 91.86875891583452
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x100174d0".status_history]]
 old_status = "RELOC"
@@ -562443,6 +562599,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_SetupEntityQuery"
 kind = "FUNCTION"
 name = "gm_SetupEntityQuery"
+similarity = 100.0
 
 ["SERVER.0x10017910".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -562459,9 +562616,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "adb496fdbe06d79c17dad7a8a96560ce1571939ea1ff03c85d538ce258a2b8a2"
-status = "EXACT"
+aligned_pairs = 60
+target_instructions = 60
+candidate_instructions = 60
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10017910".status_history]]
 old_status = "RELOC"
@@ -563647,6 +563809,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetBuildingTypeCategory"
 kind = "FUNCTION"
 name = "gm_GetBuildingTypeCategory"
+similarity = 63.829787234042556
 
 ["SERVER.0x100179b0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -563663,9 +563826,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "e2148b6d924d57b39681de49b4f90f9dbf371be7b6e62e7f8edffa929432109a"
-status = "EXACT"
+aligned_pairs = 45
+target_instructions = 70
+candidate_instructions = 71
+hunks = 2
+similarity = 63.829787234042556
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x100179b0".status_history]]
 old_status = "RELOC"
@@ -564851,6 +565019,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_SearchTable67"
 kind = "FUNCTION"
 name = "gm_SearchTable67"
+similarity = 100.0
 
 ["SERVER.0x10017a70".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -564867,9 +565036,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "b7bd411c90f9768d3e288304734fb22d7e14a66c4b7bfd9515db555f08d43786"
-status = "EXACT"
+aligned_pairs = 23
+target_instructions = 23
+candidate_instructions = 23
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10017a70".status_history]]
 old_status = "RELOC"
@@ -566055,6 +566229,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_CheckEntityType"
 kind = "FUNCTION"
 name = "gm_CheckEntityType"
+similarity = 100.0
 
 ["SERVER.0x10017ab0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -566071,9 +566246,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "9ba4295bd75d2417e4925bdd90e2c574fc9a42b6f979b507bde8203227e68714"
-status = "EXACT"
+aligned_pairs = 32
+target_instructions = 32
+candidate_instructions = 32
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10017ab0".status_history]]
 old_status = "RELOC"
@@ -567259,6 +567439,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_AssignBuildingOwner"
 kind = "FUNCTION"
 name = "gm_AssignBuildingOwner"
+similarity = 93.06930693069307
 
 ["SERVER.0x10017b00".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -567275,9 +567456,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "30fa488ce070d8b18813e4db7f3b5e7aeccdd637466b14a4acfd214878b5df16"
-status = "EXACT"
+aligned_pairs = 94
+target_instructions = 101
+candidate_instructions = 101
+hunks = 7
+similarity = 93.06930693069307
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10017b00".status_history]]
 old_status = "RELOC"
@@ -568463,6 +568649,7 @@ name = "gm_AllocRaum"
 symbol = "_gm_AllocRaum"
 kind = "FUNCTION"
 status = "EXACT"
+similarity = 97.46835443037975
 
 ["SERVER.0x10017c40".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -568479,9 +568666,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "a2abc7bbd5cff857c53d308f9cddc13dea57c673b315f91bf9d3fae99f8bc6de"
-status = "EXACT"
+aligned_pairs = 231
+target_instructions = 237
+candidate_instructions = 237
+hunks = 6
+similarity = 97.46835443037975
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:03+00:00"
 
 [["SERVER.0x10017c40".status_history]]
 old_status = "RELOC"
@@ -569738,6 +569930,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_RemoveObjectWrapper"
 kind = "FUNCTION"
 name = "gm_RemoveObjectWrapper"
+similarity = 100.0
 
 ["SERVER.0x10017f30".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -569754,9 +569947,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "c6a9439b3849fdbb8793a1ae673a3ed14e12a7eb0cc090787e51ccd1da7e536d"
-status = "EXACT"
+aligned_pairs = 13
+target_instructions = 13
+candidate_instructions = 13
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:28+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10017f30".status_history]]
 old_status = "RELOC"
@@ -570955,6 +571153,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_RemoveEntityLink"
 kind = "FUNCTION"
 name = "gm_RemoveEntityLink"
+similarity = 100.0
 
 ["SERVER.0x10017f60".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -570971,9 +571170,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "ffab0089092d88b3302770eebc7b01488b8570481a38e25d5a254047a6998cc0"
-status = "EXACT"
+aligned_pairs = 15
+target_instructions = 15
+candidate_instructions = 15
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10017f60".status_history]]
 old_status = "RELOC"
@@ -572173,6 +572377,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_InitEntityIfValid"
 kind = "FUNCTION"
 name = "gm_InitEntityIfValid"
+similarity = 100.0
 
 ["SERVER.0x10017f90".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -572189,9 +572394,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "62e67f1f35996842d1dde3f73a8fbe11a9a51fb2da85bc77bebb07bea2d916fd"
-status = "EXACT"
+aligned_pairs = 9
+target_instructions = 9
+candidate_instructions = 9
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10017f90".status_history]]
 old_status = "RELOC"
@@ -573390,6 +573600,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_KillSpieler"
 kind = "FUNCTION"
 name = "gm_KillSpieler"
+similarity = 89.28571428571429
 
 ["SERVER.0x10017fb0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -573406,9 +573617,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "41b5d2bf71daef08aa10b4b93d52f5206afd1f45cd7b59f2af4f215a44b35052"
-status = "EXACT"
+aligned_pairs = 75
+target_instructions = 84
+candidate_instructions = 84
+hunks = 7
+similarity = 89.28571428571429
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10017fb0".status_history]]
 old_status = "RELOC"
@@ -574594,6 +574810,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_KillAllSpieler"
 kind = "FUNCTION"
 name = "gm_KillAllSpieler"
+similarity = 92.0
 
 ["SERVER.0x100180d0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -574610,9 +574827,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "888bd6f8b1cce746882895875b6c362168e38f6886a03e35877baa1b00ba56ef"
-status = "EXACT"
+aligned_pairs = 23
+target_instructions = 25
+candidate_instructions = 25
+hunks = 2
+similarity = 92.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x100180d0".status_history]]
 old_status = "RELOC"
@@ -575798,6 +576020,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_IsInRange"
 kind = "FUNCTION"
 name = "gm_IsInRange"
+similarity = 100.0
 
 ["SERVER.0x10018130".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -575814,9 +576037,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "185f9b9e996272b772e76eded331a1fc14d849930383df3091548f040046f25c"
-status = "EXACT"
+aligned_pairs = 12
+target_instructions = 12
+candidate_instructions = 12
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10018130".status_history]]
 old_status = "RELOC"
@@ -577014,6 +577242,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_EntityClassCheck"
 kind = "FUNCTION"
 name = "gm_EntityClassCheck"
+similarity = 81.48148148148148
 
 ["SERVER.0x10018150".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -577030,9 +577259,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "efbd0200f41ea4d1d10801628e20a312786aa50317ef041a46894ecfb8846e09"
-status = "EXACT"
+aligned_pairs = 22
+target_instructions = 25
+candidate_instructions = 29
+hunks = 2
+similarity = 81.48148148148148
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10018150".status_history]]
 old_status = "RELOC"
@@ -578230,6 +578464,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_CheckStatLevel"
 kind = "FUNCTION"
 name = "gm_CheckStatLevel"
+similarity = 91.42857142857143
 
 ["SERVER.0x100181a0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -578246,9 +578481,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "5e634e19d482ef9d6f6d70b4bf05bf38bf52272ccb71f64153c50ddef4e53777"
-status = "EXACT"
+aligned_pairs = 32
+target_instructions = 35
+candidate_instructions = 35
+hunks = 3
+similarity = 91.42857142857143
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x100181a0".status_history]]
 old_status = "RELOC"
@@ -579434,6 +579674,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_MapEntityStatRange"
 kind = "FUNCTION"
 name = "gm_MapEntityStatRange"
+similarity = 69.02654867256636
 
 ["SERVER.0x10018200".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -579450,9 +579691,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "94c3e8fe56e3d3146fc1ecded3fa5b93593434629afa42e345c76701d67e4ea4"
-status = "EXACT"
+aligned_pairs = 78
+target_instructions = 110
+candidate_instructions = 116
+hunks = 2
+similarity = 69.02654867256636
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10018200".status_history]]
 old_status = "RELOC"
@@ -580683,6 +580929,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_RandomStatModifier"
 kind = "FUNCTION"
 name = "gm_RandomStatModifier"
+similarity = 100.0
 
 ["SERVER.0x10018450".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -580699,9 +580946,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "8619247b053b59713560386cb270dbbf4058cf8cd433a1f135cc87ac8b119fea"
-status = "EXACT"
+aligned_pairs = 27
+target_instructions = 27
+candidate_instructions = 27
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10018450".status_history]]
 old_status = "RELOC"
@@ -581905,6 +582157,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_LookupEntityRecordById"
 kind = "FUNCTION"
 name = "gm_LookupEntityRecordById"
+similarity = 83.33333333333334
 
 ["SERVER.0x100184a0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -581921,9 +582174,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "8b48f51ea3489116f5c2b5af358c75073a9a4ac1429cb6437321358c0aecd2ea"
-status = "EXACT"
+aligned_pairs = 15
+target_instructions = 18
+candidate_instructions = 18
+hunks = 3
+similarity = 83.33333333333334
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x100184a0".status_history]]
 old_status = "EXACT"
@@ -583117,6 +583375,7 @@ name = "gm_GetEntityTableEntry"
 symbol = "_gm_GetEntityTableEntry"
 kind = "FUNCTION"
 status = "EXACT"
+similarity = 95.83333333333334
 
 ["SERVER.0x100184e0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -583133,9 +583392,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "774191183666239bc87f8d61003a6aba11a5d2cbd0c30beac7f640e321754a12"
-status = "EXACT"
+aligned_pairs = 23
+target_instructions = 24
+candidate_instructions = 24
+hunks = 1
+similarity = 95.83333333333334
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x100184e0".status_history]]
 old_status = "RELOC"
@@ -584515,6 +584779,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_ChangePlayerIdentityImpl"
 kind = "FUNCTION"
 name = "gm_ChangePlayerIdentityImpl"
+similarity = 95.7983193277311
 
 ["SERVER.0x10018530".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -584531,9 +584796,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "4576a944a40933873d6ec5bb7014cd4381c27fc98cae3a4b5cf081498e429bc4"
-status = "EXACT"
+aligned_pairs = 228
+target_instructions = 238
+candidate_instructions = 238
+hunks = 10
+similarity = 95.7983193277311
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10018530".status_history]]
 old_status = "RELOC"
@@ -585719,6 +585989,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_AllocSpieler"
 kind = "FUNCTION"
 name = "gm_AllocSpieler"
+similarity = 96.875
 
 ["SERVER.0x10018850".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -585735,9 +586006,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "22d994a1ffc3f28ec912cf45c19ea54afb22c7dfa2286f70abe8ca969d513b2a"
-status = "EXACT"
+aligned_pairs = 1023
+target_instructions = 1056
+candidate_instructions = 1056
+hunks = 28
+similarity = 96.875
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10018850".status_history]]
 old_status = "RELOC"
@@ -586917,6 +587193,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_QueryEntitySum"
 kind = "FUNCTION"
 name = "gm_QueryEntitySum"
+similarity = 96.875
 
 ["SERVER.0x100196c0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -586933,9 +587210,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "7ed9908b1e16b34ada3c53a88418e9369ace0e2a6ee7c0e888bb804e228ca79c"
-status = "EXACT"
+aligned_pairs = 31
+target_instructions = 32
+candidate_instructions = 32
+hunks = 1
+similarity = 96.875
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x100196c0".status_history]]
 old_status = "RELOC"
@@ -588121,6 +588403,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_eval_ObjektPreis2Credits"
 kind = "FUNCTION"
 name = "eval_ObjektPreis2Credits"
+similarity = 99.1869918699187
 
 ["SERVER.0x10019720".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -588137,9 +588420,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "95660bcf78840911b95b6d2f40dde7038f6ca28f1c5e93cc29511e3a452da583"
-status = "EXACT"
+aligned_pairs = 122
+target_instructions = 123
+candidate_instructions = 123
+hunks = 1
+similarity = 99.1869918699187
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10019720".status_history]]
 old_status = "RELOC"
@@ -589333,6 +589621,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_SumBuildingProductionValues"
 kind = "FUNCTION"
 name = "gm_SumBuildingProductionValues"
+similarity = 100.0
 
 ["SERVER.0x100198b0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -589349,9 +589638,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "d629032fc8ae2e07fc9fcb8a43a7f71b343fc26a665a1b83318a7171b2629bb2"
-status = "EXACT"
+aligned_pairs = 124
+target_instructions = 124
+candidate_instructions = 124
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x100198b0".status_history]]
 old_status = "RELOC"
@@ -590537,6 +590831,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_AccumulateTyped2"
 kind = "FUNCTION"
 name = "gm_AccumulateTyped2"
+similarity = 96.29629629629629
 
 ["SERVER.0x10019a20".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -590553,9 +590848,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "6d442ff42c4627f7c150c4c294ef9ef2f9a2b200c53fec1c380aa9a30106294d"
-status = "EXACT"
+aligned_pairs = 26
+target_instructions = 27
+candidate_instructions = 27
+hunks = 1
+similarity = 96.29629629629629
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10019a20".status_history]]
 old_status = "RELOC"
@@ -591741,6 +592041,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_EntityQuerySum"
 kind = "FUNCTION"
 name = "gm_EntityQuerySum"
+similarity = 100.0
 
 ["SERVER.0x10019a70".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -591757,9 +592058,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "68e56a8aad0c06d922e5ed6af80264941cbf898fa7ece1d1e7c1fbe9a7de3dbf"
-status = "EXACT"
+aligned_pairs = 41
+target_instructions = 41
+candidate_instructions = 41
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10019a70".status_history]]
 old_status = "RELOC"
@@ -592957,6 +593263,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_ResolveParentEntity"
 kind = "FUNCTION"
 name = "gm_ResolveParentEntity"
+similarity = 96.66666666666667
 
 ["SERVER.0x10019ae0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -592973,9 +593280,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "f84b65ea5b8b95f060ccf9c865f8664a40bfbdf26a93d5af7bf892b2e999d63f"
-status = "EXACT"
+aligned_pairs = 29
+target_instructions = 30
+candidate_instructions = 30
+hunks = 1
+similarity = 96.66666666666667
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10019ae0".status_history]]
 old_status = "RELOC"
@@ -594161,6 +594473,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_GetEntityType"
 kind = "FUNCTION"
 name = "gm_GetEntityType"
+similarity = 100.0
 
 ["SERVER.0x10019b40".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -594177,9 +594490,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "a85b48664a0e6089072c068a136a511f23240e3874b88e2e63af27b123b55306"
-status = "EXACT"
+aligned_pairs = 26
+target_instructions = 26
+candidate_instructions = 26
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10019b40".status_history]]
 old_status = "RELOC"
@@ -595377,6 +595695,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_EntityAccumulate"
 kind = "FUNCTION"
 name = "gm_EntityAccumulate"
+similarity = 100.0
 
 ["SERVER.0x10019b80".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -595393,9 +595712,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "1acb1419241a2318aee7dc8fb930e8601ec53b954afd05c2a14108c85d6b7408"
-status = "EXACT"
+aligned_pairs = 33
+target_instructions = 33
+candidate_instructions = 33
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10019b80".status_history]]
 old_status = "RELOC"
@@ -596593,6 +596917,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_CalcPersonWealth"
 kind = "FUNCTION"
 name = "gm_CalcPersonWealth"
+similarity = 95.65217391304348
 
 ["SERVER.0x10019be0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -596609,9 +596934,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "b38ac631d7446020a11c26434fce43c73c29bd2ec4ed7ea95e8f5e3c78f1710b"
-status = "EXACT"
+aligned_pairs = 44
+target_instructions = 46
+candidate_instructions = 46
+hunks = 1
+similarity = 95.65217391304348
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10019be0".status_history]]
 old_status = "RELOC"
@@ -597797,6 +598127,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_FindEntityByOwner"
 kind = "FUNCTION"
 name = "gm_FindEntityByOwner"
+similarity = 92.10526315789474
 
 ["SERVER.0x10019c60".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -597813,9 +598144,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "ae87a96ee2be8ee116dbcfbd33c87afc77e100466a9abee3b13a5c0490ec3dac"
-status = "EXACT"
+aligned_pairs = 35
+target_instructions = 38
+candidate_instructions = 38
+hunks = 3
+similarity = 92.10526315789474
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10019c60".status_history]]
 old_status = "EXACT"
@@ -599073,6 +599409,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_eval_SlotVoll"
 kind = "FUNCTION"
 name = "gm_eval_SlotVoll"
+similarity = 98.88888888888889
 
 ["SERVER.0x10019d30".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -599089,9 +599426,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "639330f745868045be4e16d9c82a6679b049fc6c21a0186d37ddc1e26cfabb26"
-status = "EXACT"
+aligned_pairs = 178
+target_instructions = 180
+candidate_instructions = 180
+hunks = 2
+similarity = 98.88888888888889
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10019d30".status_history]]
 old_status = "RELOC"
@@ -600278,6 +600620,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_CheckInventoryCapacity"
 kind = "FUNCTION"
 name = "gm_CheckInventoryCapacity"
+similarity = 100.0
 
 ["SERVER.0x10019ed0".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -600294,9 +600637,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "9e542ac86bedbcb45b403897cdbe8a61f74f404ecd1ce5b9ba310e3b8396f7b6"
-status = "EXACT"
+aligned_pairs = 138
+target_instructions = 138
+candidate_instructions = 138
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x10019ed0".status_history]]
 old_status = "RELOC"
@@ -601482,6 +601830,7 @@ file = "src/Develop/DieGildeAddOn/game/spiel.c"
 symbol = "_gm_EntitySetField"
 kind = "FUNCTION"
 name = "gm_EntitySetField"
+similarity = 100.0
 
 ["SERVER.0x1001a060".verification]
 source_hash = "97d779a6717cb997b1d93c956c24fc4433702396adbb4217e6ff6a81c0231873"
@@ -601498,9 +601847,14 @@ defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
 linked_image = "build/server.dll"
 linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
 input_hash = "664f315dc5fc614d70cb0cf45506a9acaded3a79f557f29c09bc0de4a0ec8a4f"
-status = "EXACT"
+aligned_pairs = 37
+target_instructions = 37
+candidate_instructions = 37
+hunks = 0
+similarity = 100.0
 writer = "verify"
-measured_at = "2026-12-05T07:22:29+00:00"
+status = "EXACT"
+measured_at = "2026-12-05T07:30:04+00:00"
 
 [["SERVER.0x1001a060".status_history]]
 old_status = "RELOC"
