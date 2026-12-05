@@ -1,4 +1,4 @@
-extern int cm_CommandTick;
+extern unsigned int cm_CommandTick;
 extern int cm_CommandSyncEnd;
 
 #if defined(REBREW_GOLD)

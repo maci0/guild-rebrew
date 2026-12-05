@@ -17,6 +17,8 @@ typedef struct pkt99 {
 } CLIENT_QUEUED_PACKET;
 #pragma pack(pop)
 
+extern unsigned int cm_CommandTick;
+extern CLIENT_QUEUED_PACKET* cm_CommandQueueCount;
 extern CLIENT_QUEUED_PACKET cm_ClientPacketPool[0x8000];
 
 #endif

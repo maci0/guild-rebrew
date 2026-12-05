@@ -1100,6 +1100,19 @@ typedef struct ChainNode {
 } ChainNode;
 #pragma pack(pop)
 
+#if defined(REBREW_SERVERDE)
+/* The client and server network units use different names for the same fields. */
+#define nt_ConnectionClosed nt_Closed
+#define nt_ClientSocket nt_Socket
+#define nt_SendBuffer nt_SendCmd
+extern unsigned int nt_Socket;
+#include "cm_FlushPendingDataPackets.c"
+#include "cm_EnqueueClientPacket.c"
+#undef nt_ConnectionClosed
+#undef nt_ClientSocket
+#undef nt_SendBuffer
+#endif
+
 /* ADDRESS: GOLDDE 0x004b2740 */
 /* ADDRESS: SERVERDE 0x1000bcc0 */
 int cm_CheckCommandGroup(char* cmd_payload)
@@ -1196,6 +1209,10 @@ int cm_ValidateGeneric();
 int cm_ChkElectionOrTrade();
 int cm_ChkJoinLeaveElection();
 int cm_ChkCutsceneReady();
+
+#if defined(REBREW_SERVERDE)
+#include "cm_StageRawPacketPayload.c"
+#endif
 
 int(* g_dispatch_table[106])(unsigned char* pkt, int param) = {
     (int(*)(unsigned char*, int)) cm_ChkCommandType, (int(*)(unsigned char*, int)) cm_MarkAndReturn,

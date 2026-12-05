@@ -15,8 +15,6 @@ typedef struct CMD_QUEUE_NODE_99 {
 /* SIZE 0x99 */
 extern char cm_CommandQueuePool[];
 extern COMMAND_STATUS_SLOT cm_CommandStatusQueue[0x8000];
-extern int cm_CommandQueueCount;
-extern int cm_CommandTick;
 extern unsigned int cm_CommandSyncStart;
 extern unsigned int cm_CommandSyncEnd;
 
@@ -109,7 +107,7 @@ read_failed: return 0;
 	if (n == -1) {
 		cm_CommandQueueCount = 0;
 	} else {
-		cm_CommandQueueCount = (int) &(cm_ClientPacketPool)[n];
+		cm_CommandQueueCount = &cm_ClientPacketPool[n];
 	}
 	if (!ls_ReadVfsDataChecked(&cm_CommandTick, 4, 1, fp)) {
 		return 0;

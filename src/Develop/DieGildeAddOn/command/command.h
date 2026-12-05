@@ -43,7 +43,7 @@ int cm_AreQueuedCommandsDone(void);
 extern char cm_AttributePacketData[];
 void cm_BeginCommandSync(void);
 void cm_BeginSecondaryPacketDelta(int* p);
-extern int cm_CommandQueueCount;
+extern struct pkt99* cm_CommandQueueCount;
 extern char * cm_CommandQueueFreeHead;
 extern char * cm_CommandQueueHead;
 extern unsigned int cm_CommandSyncEnd;

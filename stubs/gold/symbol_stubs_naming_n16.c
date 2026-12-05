@@ -31,7 +31,6 @@ char ch_MorphAnimFmt[1] = {0};
 
 char ch_StepSampleName[1] = {0};
 char cm_AttributePacketData[1] = {0};
-int cm_CommandStatusQueue[32768] = {0};
 int cm_CrimeEvidenceLinks[2048] = {0};
 int cm_CrimeRecords[512] = {0};
 unsigned char cm_IncomingPacketData[1] = {0};

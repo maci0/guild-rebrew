@@ -11,7 +11,6 @@
 
 int ai_ResourceRequestCount = 0;
 int ai_TradeCartCount = 0;
-int cm_CommandQueueCount = 0;
 int d2_WorkerOverlayCartCount = 0;
 int d3_RasterHeightParam = 0;
 const double dbl_0_66 = 0;
