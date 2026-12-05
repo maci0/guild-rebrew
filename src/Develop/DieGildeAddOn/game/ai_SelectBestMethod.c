@@ -1,10 +1,5 @@
-// SIZE 0x18
 #include "Develop/DieGildeAddOn/game/method_ids.h"
-typedef struct {
-	unsigned char valid;
-	char pad1[3];
-	int v[5];
-} Pos;
+#include "Develop/DieGildeAddOn/game/client_method_result.h"
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
@@ -19,8 +14,8 @@ extern AM_METHOD am_Methods[];
 /* ADDRESS: GOLDDE 0x00483ec0 */
 int ai_SelectBestMethod(int who, int idx, int arg, void *out1_p, void *out2_p)
 {
-	Pos *out1;
-	Pos *out2;
+	AM_METHOD_RESULT *out1;
+	AM_METHOD_RESULT *out2;
 	float best1;
 	float best2;
 	float s1;
@@ -28,12 +23,12 @@ int ai_SelectBestMethod(int who, int idx, int arg, void *out1_p, void *out2_p)
 	int i;
 	int res2;
 	int res1;
-	Pos p1;
-	Pos p2;
-	Pos primaryFirst;
-	Pos primarySecond;
-	Pos secondaryFirst;
-	Pos secondarySecond;
+	AM_METHOD_RESULT p1;
+	AM_METHOD_RESULT p2;
+	AM_METHOD_RESULT primaryFirst;
+	AM_METHOD_RESULT primarySecond;
+	AM_METHOD_RESULT secondaryFirst;
+	AM_METHOD_RESULT secondarySecond;
 	ENTITY_RECORD *me;
 	AM_METHOD *pl;
 	int r;
@@ -45,11 +40,11 @@ int ai_SelectBestMethod(int who, int idx, int arg, void *out1_p, void *out2_p)
 	best2 = -1e30f;
 	res1 = 0;
 	res2 = 0;
-	primaryFirst.valid = 0;
-	secondaryFirst.valid = 0;
+	primaryFirst.type = 0;
+	secondaryFirst.type = 0;
 	me = ((ENTITY_RECORD*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[idx]);
-	primarySecond.valid = 0;
-	secondarySecond.valid = 0;
+	primarySecond.type = 0;
+	secondarySecond.type = 0;
 	if (ai_IsMethodActive(who) != 0) {
 		return 0;
 	}
@@ -65,11 +60,11 @@ int ai_SelectBestMethod(int who, int idx, int arg, void *out1_p, void *out2_p)
 		p1 = *out1;
 		p2 = *out2;
 		if (pl->score != 0) {
-			((void (*)(float *, float *, int, ENTITY_RECORD *, int, Pos *, Pos *)) pl->score)(&s1, &s2, i, me, arg, &p1, &p2);
+			((int (*)(float *, float *, int, ENTITY_RECORD *, int, AM_METHOD_RESULT *, AM_METHOD_RESULT *)) pl->score)(&s1, &s2, i, me, arg, &p1, &p2);
 		}
 		if (s1 >= best1 || s2 >= best2) {
 			if (pl->start != 0) {
-				r = ((int (*)(int, ENTITY_RECORD *, int, Pos *, Pos *)) pl->start)(who, me, arg, &p1, &p2);
+				r = ((int (*)(int, ENTITY_RECORD *, int, AM_METHOD_RESULT *, AM_METHOD_RESULT *)) pl->start)(who, me, arg, &p1, &p2);
 				if (r != 0) {
 					if (s1 >= best1) {
 						best1 = s1;
