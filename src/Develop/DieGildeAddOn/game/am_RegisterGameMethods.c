@@ -55,7 +55,8 @@ int ai_StartUseObjectSicherheit(void);
 int ai_RunSecurityObject(char* e, int* p);
 int ai_StartUseParfuem(int a1, int a2, int a3, unsigned char* a4);
 int ai_RunUseParfuem(char* actor, int* itemArgs, int* animData);
-int ai_ScoreUseTrank(void);
+int ai_ScoreUseTrank(float* firstScore, float* secondScore, int idx, unsigned char* entity,
+	int extra, int* firstResult, int* secondResult);
 int cm_StartUseTrank(int a1, int a2, int a3, unsigned char* a4);
 int ai_RunUseTrank(void);
 int ai_RunSpionage(void);
@@ -64,7 +65,8 @@ int ai_RunObjektKaufen(int* a, char* e, int* b);
 int ai_StartAblassKaufen(void);
 int ai_RunAblassKaufen(void);
 int ai_StartUseAmt(void);
-int ai_ScorePamphlete(void);
+int ai_ScorePamphlete(float* firstScore, float* secondScore, int a3, unsigned char* entity,
+	int skip, int* firstResult, int* secondResult);
 int ai_StartPamphlete(void);
 int ai_StartAnschwaerzen(void);
 int ai_ScoreBeleidigen(float* o1, float* o2, int a3, char* e, int skip, int a6, int a7);
