@@ -1,9 +1,9 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 int cm_GetCommandStatus(int a0); int cm_GetCommandResult(int a0);
 int gm_GetEntityTableEntry(int a0);
 int cm_RequestTransferCurrencyNoKill(int a0, int a1, unsigned char a2, int a3);
-void he_AssignActionSlot(int a0, int a1, int a2, int a3);
 int gm_StartFilteredEntitySearch(int a0, int a1, int a2);
 int ch_StartMovement(int a0, int a1, int a2, int a3, int a4, int a5);
 int gm_LookupEntityRecordById(int a0);
@@ -59,7 +59,7 @@ void he_RunPruegel(int eventCursor)
 			}
 			*(int*) (eventBase + 0xc8) = *(int*) (v7 + 4);
 			cm_RequestTransferCurrencyNoKill(-1, *(int*) (*(unsigned short*) (eventBase + 8) * 0x21c + (unsigned long)&gm_EntityIdField), *&gm_ActiveTownIndex, *(int*) (eventBase + 0xd8));
-			he_AssignActionSlot(0, 0, *(unsigned short*) v7, eventBase);
+			he_AssignActionSlot(0, 0, *(unsigned short*) v7, (unsigned char*) eventBase);
 			*(int*) (eventBase + 0x70) = *(int*) (eventBase + 0x70) + 1;
 			*(int*) (eventBase + 0xcc) = -1;
 			return;

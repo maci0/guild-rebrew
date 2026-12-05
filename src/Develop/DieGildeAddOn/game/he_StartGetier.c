@@ -2,6 +2,7 @@
 
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 #pragma pack(2)
 // SIZE 0xe
 struct pos14 {
@@ -13,7 +14,6 @@ struct pos14 {
 #pragma pack()
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-void he_AssignActionSlot(int, int, int, char*);
 void gm_AddTime(struct pos14*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00546b10 */
@@ -25,7 +25,7 @@ void he_StartGetier(char* e)
 	for (i = 0; i < *(unsigned char*) (e + 0xac); i++) {
 		p = gm_LookupEntityRecordById(((int*) (e + 0x8c))[i]);
 		if (p != 0) {
-			he_AssignActionSlot(0, 0, p->entity_index.u16, e);
+			he_AssignActionSlot(0, 0, p->entity_index.u16, (unsigned char*) e);
 		}
 	}
 	*(struct pos14*) (e + 0x52) = *(struct pos14*) (e + 0x44);

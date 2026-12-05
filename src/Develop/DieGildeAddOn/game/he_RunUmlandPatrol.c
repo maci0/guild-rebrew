@@ -3,10 +3,10 @@
 #include "Develop/client_types.h"
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/command/cm_cutscene_packet_03.h"
 extern void he_FreeAction(char*);
 extern char* gm_LookupEntityRecordById(int);
-extern void he_AssignActionSlot(int, int, int, char*);
 extern void cm_SendCancelCharacterActions(int);
 extern int ch_StartMovement(int, int, int, char*, int, char*);
 extern int cm_SendSetHE(int, char*);
@@ -68,7 +68,7 @@ void he_RunUmlandPatrol(char* obj)
 		for (count = 6; count != 0; count--) {
 			rec = gm_LookupEntityRecordById(*(int*) iter);
 			if (rec != 0 && *(int*) (rec + 0x184) != 0) {
-				he_AssignActionSlot(0, 0, *(unsigned short*) rec, obj);
+				he_AssignActionSlot(0, 0, *(unsigned short*) rec, (unsigned char*) obj);
 				cm_SendCancelCharacterActions(*(int*) (rec + 4));
 				ch_StartMovement(*(int*) (rec + 4), -1, -1, obj + 0xac, 1, (char*) ADDR_6A5C7C);
 			}

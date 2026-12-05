@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern double dbl_inv_90;
 extern char str_Kraeuter[8];
@@ -28,7 +29,6 @@ void* gm_FindNextFilteredEntity(void);
 int gm_LookupEntityRecordById(int);
 void ch_StartMovement(int, int, int, int, int, char*);
 int gm_IsEntityAtBuilding(int, int);
-void he_AssignActionSlot(int, int, int, int);
 int gm_QueryEntities(int, int, ...);
 int gm_GetBuildingTechEffect(unsigned char*, int, int);
 int gm_RandomMod(unsigned short);

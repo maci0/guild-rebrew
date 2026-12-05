@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 extern char* gm_LookupEntityRecordById(int);
-extern void he_AssignActionSlot(int, int, int, int);
 extern char* gm_StartFilteredEntitySearch(int, int, int);
 extern void ch_StartMovement(int, int, int, int, int, char*);
 extern int gm_FindFilteredEntity(char*, int, int, char*, int, int, unsigned int*);
@@ -77,7 +77,7 @@ void he_RunDeathPact(char* event)
 		if (ent->health.u8 != 0) {
 			switch (state) {
 			case 0:
-				he_AssignActionSlot(0, 0, ent->entity_index.u16, (int) event);
+				he_AssignActionSlot(0, 0, ent->entity_index.u16, (unsigned char*) event);
 				((HE_ACTION_RECORD*) event)->f_84 = -1;
 				((HE_ACTION_RECORD*) event)->f_70 += 1;
 				return;
