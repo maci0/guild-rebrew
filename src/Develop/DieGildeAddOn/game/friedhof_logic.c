@@ -342,10 +342,16 @@ void* gv_FindWorkerSlot(void* building, int* entity)
 
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
-int gm_RandomMod(int range);
+int gm_RandomMod(unsigned short range);
 void* FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor,
                                     void* filter, int type);
 int gv_eval_SlotFrei(void* unused, int* p);
+
+#if defined(REBREW_SERVERDE)
+#define lpGebaeudePROT g_entity_type_table
+#include "gv_PickRandomFieldEntry.c"
+#undef lpGebaeudePROT
+#endif
 
 /* Spawns up to *count* graveyard workers for the entity.  Validates the
  * entity type (0x1d) and maturity level (1..3), then fills each spawned
@@ -1850,7 +1856,6 @@ fail7:
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
 extern void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
-extern int gm_RandomMod(int n);
 extern float gm_RandomFloat01(void);
 extern void* memset(void* dest, int c, unsigned int size);
 extern char* strcpy(char* dest, const char* src);
@@ -2168,39 +2173,13 @@ float gv_GetUpgradeBonus(char* graveyard)
 	}
 	return sum * 0.0125f;
 }
-/* Client-only: whether a graveyard (kind 0x1d) has room for another
- * gravedigger; *count gets the current number (discarded). */
-int gv_HasGravediggerRoom(unsigned char* building, int* count)
-{
-	unsigned char* kind;
-	unsigned char* e;
-	int cap;
-	int n;
-
-	kind = (unsigned char*) (g_entity_type_table + *building * 0x24d);
-	if (kind[0] != 0x1d) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\friedhof_logic.c", __LINE__, "gv_HasGravediggerRoom(): building is no graveyard", 1);
-		return -1;
-	}
-	if (*(int*) (building + 0x65) == 0) {
-		/* placeholder: inferred server log call, see msvc6-link-layout 5f */
-		LogMessageInternal("D:\\Develop\\DieGildeAddOn\\game\\friedhof_logic.c", __LINE__, "gv_HasGravediggerRoom(): no graveyard data", 1);
-		return -1;
-	}
-	cap = kind[0x232] + kind[0x231];
-	n = 0;
-	for (e = g_slot_table + 0x16c; e < g_slot_table + 0x16c + 0x65400; e += 0x21c) {
-		if (*(unsigned short*) (e - 0x16c) != 0xffff && *(char*) (e - 0x16a) == 0x14 &&
-		    *(unsigned char**) e == building) {
-			n++;
-		}
-	}
-	if (count != 0) {
-		*count = n;
-	}
-	return n < cap;
-}
+#if defined(REBREW_SERVER)
+#define lpGebaeudePROT g_entity_type_table
+#define gm_EntitySlotTable ((char*) g_slot_table)
+#include "gv_CanHireGraveyardWorker.c"
+#undef gm_EntitySlotTable
+#undef lpGebaeudePROT
+#endif
 
 #if defined(REBREW_SERVERDE)
 /* Compile the consecutive client helpers in the German graveyard unit.

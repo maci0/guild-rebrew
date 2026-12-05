@@ -37870,3 +37870,32 @@ Decision owner: lane183, requested NOSOURCE continuation. GOLD.0x0053e850 reboun
 - 2026-12-05 | German server reconstruction requested by maci. Compiled the shared figure writer in the German loadsave unit after the entity writer. Its zero-filled fallback uses a seven-float array for the overlapping 16-byte and 12-byte writes. All 624 aligned bytes match each original client after resolving 16 calls to vfs_fwrite and two operands for the same empty literal. The server discards this body, so its historical inclusion remains inferred. The two fixups raise the German reservation to 59,136 bytes against 61,236. Both build trees produced the same DLL, with differences only at 0x260 and 0x261. All 314 German functions, 775 data comparisons, 3,099 live relocations and three client writer checks passed. The English DLL passed its identity gate, both client outputs reproduced their previous files, all five lints were clean and every stored function status held. A separate pair of verbose German trial links showed identical extraction order for all 291 archive loads but selected opposite strncnt copies. Corrected the explanation in O17.
 
 - 2026-12-05 | German server reproduction requested by maci. The prototype-level lookup and its caller occupy 240 consecutive bytes in each original client. After resolving the prototype pointer, the call, both local table references and all three case destinations, the German server object reproduces all 240 bytes in each edition. The switch remaps categories 2, 5 and 7 to the first return block. The German spiel unit now compiles this shared pair. The linker discards both, so the original server input is inferred. The recovered switch adds five absolute fixups. Two build trees produced the same German DLL, with 59,196 bytes reserved against 61,236 and only offsets 0x260 and 0x261 differing. All 314 German functions, 775 data comparisons, 3,099 live relocations and six client function checks passed. The English server gate passed, both clients linked, five lints were clean, and no stored status fell. Removing the redundant client helper changed provisional file agreement by -91 bytes in Gold and +313 in GoldTL.
+
+- 2026-12-05 | German server reproduction requested by maci. The graveyard unit now compiles the field picker after the worker-slot lookup and uses the shared hiring check in both server editions. Each 144-byte body agrees with all three original clients after resolving the building prototype, entity slots, stat-count call and random-number call. The two existing inferred diagnostics remain specific to the English server. LINK discards the German bodies, so their historical inclusion remains inferred. Two build trees produced the same DLL. The new picker adds one input relocation, taking the reservation to 59,208 of 61,236 bytes. Only offsets 0x260 and 0x261 differ. All 314 German functions, 775 data comparisons and 3,099 live relocations passed. The English DLL passed the whole-file gate, both clients linked, all six client source checks passed, all five lints were clean and no stored status fell.
+
+## 2026-12-05: name LogClientMessage panic and log-flag globals
+
+Change: In `src/Develop/Units/Error/Error.c`, replaced the remaining
+`*(int*)0x6b6f48` / `*(int*)0x6b6f50` loads in GoldTL `LogClientMessage`
+with the file's existing `g_6b6f48` / `g_6b6f50` declarations, matching
+`ReportClientMessage` in the same translation unit.
+
+Reason: remove avoidable hardcoded addresses where the named globals are
+already declared and used by the sibling client logger.
+
+Evidence: `rebrew test 0x0041daf0` stays RELOC 59/59 (reloc_count 6);
+`ReportClientMessage` 0x0041d9e0 stays RELOC 119/119; `rebrew lint
+--all-targets` 0/0 on all five targets; server raw `build/server.dll`
+sha256 equals `original/Server/server.dll`; Gold client image identical
+across HEAD vs patch A/B; GoldTL differs by exactly 6 bytes at the two
+`mov eax, [imm32]` immediates (0x6b6f48/0x6b6f50 -> stub-backed
+`_g_6b6f48`/`_g_6b6f50` at 0x00882c88/0x00882c8c), the same symbol
+resolution `ReportClientMessage` already uses. Receipts under
+`.scratch/readability-logclientmessage/`.
+
+Decision owner: user readability/structure goal.
+
+Limits: metadata still names these rows `err_PanicCallback` /
+`err_LogOutputFlags`; source keeps the existing `g_*` spellings until a
+reviewed `rebrew source rename --data`. Stub BSS owners remain; no claim
+that client images match the original game layout.
