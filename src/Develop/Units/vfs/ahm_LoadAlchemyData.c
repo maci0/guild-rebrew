@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
+#include "Develop/Units/vfs/vfs.h"
 
 struct VFS_DIR;
 
@@ -8,11 +9,9 @@ extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 extern int ahm_RecipePrototypeCount;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 
-void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 unsigned int vfs_ReadData(char* buf, unsigned int size, unsigned int count, void* f);
 char* m_alloc(unsigned int size, char* label);
 void m_FreeTracked(void* p);
-void CloseVfsStream(void* f);
 
 /* Loads the alchemy card deck tables. The file starts with a magic dword,
  * then the prototype row count and rows, then the recipe row count and
