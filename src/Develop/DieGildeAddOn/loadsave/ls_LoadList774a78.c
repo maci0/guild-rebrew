@@ -1,9 +1,9 @@
 
 
 
-#include "Develop/DieGildeAddOn/loadsave/g_774a78.h"
+#include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
 
-extern struct Node* hp_ProdEntryList;
+extern HP_PROD_ENTRY* hp_ProdEntryList;
 extern char s_6ab408[];
 
 void ls_FreeList774a78(void);
@@ -54,7 +54,7 @@ int ls_LoadList774a78(void* fh)
 		if (hp_ProdEntryList != 0) {
 			*(char**) (p + 0x48) = (char*) hp_ProdEntryList;
 		}
-		hp_ProdEntryList = (Node*) p;
+		hp_ProdEntryList = (HP_PROD_ENTRY*) p;
 	}
 	for (e = (char*) hp_ProdEntryList; e != 0; e = *(char**) (e + 0x48)) {
 		if (ls_ReadVfsDataChecked(e, 4, 1, fh) == 0) {

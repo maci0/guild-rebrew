@@ -1,15 +1,15 @@
-#ifndef G_774A78_H
-#define G_774A78_H
+#ifndef HP_PROD_ENTRY_H
+#define HP_PROD_ENTRY_H
 
 /* GOLDTL 0x774a78: head of a singly linked list of these. */
-typedef struct Node {
+typedef struct HP_PROD_ENTRY {
 	int id;
 	int f4;
 	char pad8[0xc - 0x8];
 	char recs[7][8];
 	float scale;
-	struct Node* next;
-} Node;
-// SIZE 0x4c
+	struct HP_PROD_ENTRY* next;
+} HP_PROD_ENTRY;
+/* SIZE 0x4c */
 
 #endif

@@ -1,9 +1,9 @@
 
 
 
-#include "Develop/DieGildeAddOn/loadsave/g_774a78.h"
+#include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
 
-extern struct Node* hp_ProdEntryList;
+extern HP_PROD_ENTRY* hp_ProdEntryList;
 
 int vfs_fwrite(void*, int, int, int);
 

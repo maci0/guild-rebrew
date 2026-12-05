@@ -1,6 +1,6 @@
-#include "Develop/DieGildeAddOn/loadsave/g_774a78.h"
+#include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
 
-extern struct Node* hp_ProdEntryList;
+extern HP_PROD_ENTRY* hp_ProdEntryList;
 extern char s_6ab3f4[];
 
 char* hp_LookupProdEntry(char*);
@@ -67,7 +67,7 @@ char* hp_AddProdSetting(char* a)
 			*(int*) (p + 4) = rand();
 			*(float*) (p + 0x44) = 1.0f;
 			hp_UpdateProdSetting(a, p);
-			hp_ProdEntryList = (Node*) p;
+			hp_ProdEntryList = (HP_PROD_ENTRY*) p;
 			return p + 0xc;
 		}
 	}
@@ -109,7 +109,7 @@ char* hp_AddProdSetting(char* a)
 			*(float*) (p + 0x44) = 1.0f;
 			hp_UpdateProdSetting(a, p);
 			*(char**) (p + 0x48) = (char*) hp_ProdEntryList;
-			hp_ProdEntryList = (Node*) p;
+			hp_ProdEntryList = (HP_PROD_ENTRY*) p;
 			return p + 0xc;
 		}
 	}

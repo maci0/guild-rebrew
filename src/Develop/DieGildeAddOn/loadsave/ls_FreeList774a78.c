@@ -1,7 +1,7 @@
-#include "Develop/DieGildeAddOn/loadsave/g_774a78.h"
+#include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-extern struct Node* hp_ProdEntryList;
+extern HP_PROD_ENTRY* hp_ProdEntryList;
 
 /* ADDRESS: GOLD 0x005a8a70 */
 /* ADDRESS: GOLDTL 0x005b1ef0 */

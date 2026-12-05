@@ -22661,7 +22661,7 @@ measured_at = "2026-10-17T12:44:33+00:00"
 name = "hp_ProdEntryList"
 section = ".data"
 kind = "GLOBAL"
-note = "Existing reconstructed g_774a78 spelling, original identifier unknown. List-head DIR32 proven by shared lookup and other Node-pointer users. Identity only in virtual .data tail; complete allocation, backing, type and storage owner withheld. No new C storage or library provider. Evidence: .scratch/goal89-tu-wrapper/shared-proof.json."
+note = "Existing reconstructed g_774a78 spelling, original identifier unknown. List-head DIR32 proven by shared lookup and other HP_PROD_ENTRY-pointer users. Identity only in virtual .data tail; complete allocation, backing, type and storage owner withheld. No new C storage or library provider. Evidence: .scratch/goal89-tu-wrapper/shared-proof.json."
 updated_by = "data"
 updated_at = "2026-12-04T15:20:34+00:00"
 
@@ -25823,11 +25823,11 @@ built_va = "0x880ab0"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00774a78"]
-type = "struct Node *"
+type = "HP_PROD_ENTRY *"
 name = "hp_ProdEntryList"
 section = ".bss"
 file = "src/Develop/Units/m_alloc/hp_prod_settings.c"
-note = "Type conflict canonicalized: majority .c declaration 'struct Node *' (4 of 5 .c files)."
+note = "Type conflict canonicalized: majority .c declaration 'HP_PROD_ENTRY *' (4 of 5 .c files)."
 updated_by = "rehome"
 updated_at = "2026-11-30T10:17:29+00:00"
 
@@ -31675,7 +31675,7 @@ section = ".data"
 ["GOLDDE.0x0071db98"]
 kind = "GLOBAL"
 name = "hp_ProdEntryList"
-type = "struct Node *"
+type = "HP_PROD_ENTRY *"
 section = ".data"
 
 ["GOLDDE.0x0071dba0"]

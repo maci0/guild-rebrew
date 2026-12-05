@@ -1,4 +1,4 @@
-#include "Develop/DieGildeAddOn/loadsave/g_774a78.h"
+#include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #ifdef REBREW_GOLD
@@ -8,7 +8,7 @@
 #endif
 
 
-extern Node* hp_ProdEntryList;
+extern HP_PROD_ENTRY* hp_ProdEntryList;
 
 
 /* ADDRESS: GOLDTL 0x005b1a80 */
