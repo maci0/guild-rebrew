@@ -186,7 +186,7 @@ binsync_state_dir = "binsync-serverde"
 check_known_bindings = true
 # REBREW_SERVERDE marks German-server code that differs from the English server
 # (docs/de/decisions.md D14), as REBREW_GOLDDE does for the German client.
-defines = ["REBREW_SERVER", "REBREW_LEGACY_SERVER_LAYOUT", "REBREW_SERVERDE"]
+defines = ["REBREW_SERVER", "REBREW_SERVERDE"]
 # `rebrew toolchain detect original/de/server.dll`: 9 Processor-Pack x87 compares, 0 plain
 # (the English server.dll is plain), so the German server uses the Processor Pack code generator.
 # The forced include compiles diagnostic logging out, as in the German build (decisions.md D14).

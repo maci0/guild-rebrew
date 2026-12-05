@@ -5,14 +5,14 @@ usage: uv run --frozen python scripts/de_dedupe_anchors.py [--apply]
 `de_bind_twins.py` placed a German anchor above every definition of the bound name; where a file
 holds alternative definitions under #if (server / client / Gold), only one is compiled for the
 German target. The #if stack above each copy is evaluated with that target's defines (GOLDDE:
-REBREW_GOLDDE; SERVERDE: REBREW_SERVER, REBREW_LEGACY_SERVER_LAYOUT, REBREW_SERVERDE); the anchor is
+REBREW_GOLDDE; SERVERDE: REBREW_SERVER, REBREW_SERVERDE); the anchor is
 kept on the compiled copy and removed from the others. Ambiguous cases are reported and left alone.
 """
 import re, sys
 from collections import defaultdict
 from pathlib import Path
 
-DEFINES = {"GOLDDE": {"REBREW_GOLDDE"}, "SERVERDE": {"REBREW_SERVER", "REBREW_LEGACY_SERVER_LAYOUT", "REBREW_SERVERDE"}}
+DEFINES = {"GOLDDE": {"REBREW_GOLDDE"}, "SERVERDE": {"REBREW_SERVER", "REBREW_SERVERDE"}}
 ANCHOR = re.compile(r"^/\* ADDRESS: (GOLDDE|SERVERDE) (0x[0-9a-f]+) \*/\n", re.M)
 
 def evaluate(expr, defs):

@@ -206,7 +206,7 @@ int srv_LoadBuf(void);
 #include "server_internal.h"
 
 
-#if !defined(REBREW_SERVER) || !defined(REBREW_LEGACY_SERVER_LAYOUT) || defined(REBREW_SERVERDE)
+#if !(defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT))
 #include "../DieGildeAddOn/game/spiel.h"
 #include "server_stats.h"
 #endif
@@ -1916,7 +1916,7 @@ void srv_FormatStatAemter(unsigned char* entity, char* out)
 }
 #endif
 
-#if !defined(REBREW_SERVER) || !defined(REBREW_LEGACY_SERVER_LAYOUT) || defined(REBREW_SERVERDE)
+#if !(defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT))
 /* Name and unit inferred from the adjacent client statistic formatters. */
 /* ADDRESS: GOLDDE 0x004d3cc0 */
 void srv_FormatStatTreasury(unsigned short* entity, char* out)

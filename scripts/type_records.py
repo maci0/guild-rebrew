@@ -31,7 +31,7 @@ TARGET_DEFINES: dict[str, tuple[str, ...]] = {
     "GOLD": ("-DREBREW_GOLD",),
     "GOLDDE": ("-DREBREW_GOLDDE",),
     "SERVER": ("-DREBREW_SERVER", "-DREBREW_LEGACY_SERVER_LAYOUT"),
-    "SERVERDE": ("-DREBREW_SERVER", "-DREBREW_LEGACY_SERVER_LAYOUT", "-DREBREW_SERVERDE"),
+    "SERVERDE": ("-DREBREW_SERVER", "-DREBREW_SERVERDE"),
 }
 
 # Portable C89 types allowed inside generated packed record structs:
