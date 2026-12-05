@@ -1421,7 +1421,8 @@ void ReportClientMessage(const char* msg)
  * with source module path, line number, message text, and
  * severity level (1=error, 8=info, etc.). */
 
-#if !defined(REBREW_SERVERDE) /* the German server has no LogMessageInternal (serverde_build.h) */
+/* German callers inline the empty logger. LINK discards the shared implementation. */
+#undef LogMessageInternal
 /* ADDRESS: SERVER 0x10003640 */
 /* ADDRESS: GOLD 0x00422330 */
 /* ADDRESS: GOLDTL 0x0041da60 */
@@ -1444,7 +1445,6 @@ void LogMessageInternal(char* module, unsigned int line, char* msg, int severity
 		DispatchLogOutput((char*) &g_log_message_buffer, *(int*) &g_log_mode_flags, severity);
 	}
 }
-#endif
 
 /* Writes a message to the log outputs as it is, without a source location.
  * Client-only code (TL 0x41daf0, unreferenced there and absent from

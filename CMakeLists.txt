@@ -408,6 +408,8 @@ if(REBREW_BUILD_SERVERDE)
   endif()
   string(REPLACE "\n" ";" SERVERDE_SOURCES "${_SERVERDE_ORDERED}")
 
+  # bss_late_de supplies this unit after the stock libraries.
+  list(FILTER SERVERDE_SOURCES EXCLUDE REGEX "/bss_late\\.c$")
   add_library(server_de_dll SHARED ${SERVERDE_SOURCES})
   if(EXISTS "${_SERVERDE_PSDK}/kernel32.lib")
     target_link_directories(server_de_dll BEFORE PRIVATE "${_SERVERDE_PSDK}")

@@ -144,7 +144,7 @@ The German v2.06 `server.dll` (target `server_de.dll`, reference
 ```sh
 uv run --frozen rebrew toolchain build msvc-6.0-sp5-pp
 uv run --frozen cmake -G "Unix Makefiles" -S . -B build/serverde \
-  -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-docker.cmake" \
+  -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-pp-docker.cmake" \
   -DCMAKE_BUILD_TYPE=Release \
   -DREBREW_BUILD_SERVER=OFF -DREBREW_BUILD_SERVERDE=ON \
   -DREBREW_BUILD_GOLD=OFF -DREBREW_BUILD_GOLDTL=OFF \
