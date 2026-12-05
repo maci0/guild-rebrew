@@ -33,7 +33,6 @@ extern int evt_NormalizeDebugOffsets[0x800];
 extern int evt_NextScriptId;
 extern char evt_ScriptPath[];
 
-void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/vfs/vfs.h"
 char *m_alloc(int, char *);
