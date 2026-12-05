@@ -35,7 +35,6 @@ extern struct VFS_DIR* vfs_RootDir;
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 extern char str_rb[3];
 
-void* vfs_Tfopen(const char* cpath, const char* cmode, struct VFS_DIR* root);
 void ch_ClearCharacters(void);
 void d3_ClearAllSceneContexts(void);
 int d3_LoadSceneAndTerrain(void* stream);

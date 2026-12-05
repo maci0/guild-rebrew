@@ -17,7 +17,6 @@ extern int ai_NextTurnEntityIndex;
 struct VFS_DIR;
 extern struct VFS_DIR* vfs_RootDir;
 
-void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 unsigned int vfs_fwrite(const void* data, int size, int count, void* stream);
 int ls_SaveFiguresAndAnimQueue(void* stream);
 int ls_SaveMarketsAndSeasons(void* stream);
