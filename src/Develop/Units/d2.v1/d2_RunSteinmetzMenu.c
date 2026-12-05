@@ -36,7 +36,7 @@ void d2_RunSteinmetzMenu(char* e)
 			meister = RegisterStatusText("ob_MEISTERBRIEF", d2_MeisterbriefTextId, 0x16);
 			lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
 			transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
-			personal = RegisterStatusText("ob_PERSONALBUCH", g_14a7b50, 0xc);
+			personal = RegisterStatusText("ob_PERSONALBUCH", d2_PersonalbuchTextId, 0xc);
 		}
 		if (sv_ClickedObjekt != 0) {
 			if (sv_ClickedObjekt == prod) {

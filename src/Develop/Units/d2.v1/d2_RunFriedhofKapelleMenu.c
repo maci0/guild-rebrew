@@ -49,7 +49,7 @@ void d2_RunFriedhofKapelleMenu(char* e)
 			r1 = RegisterStatusText(str_contact_PRODUKTION_FRIEDHOFSKAPELLE, g_14b5874, 0x13);
 			r2 = RegisterStatusText(str_contact_TRANSPORT, d2_ContactTransportTextId, 0x15);
 			r3 = RegisterStatusText(str_ob_MEISTERBRIEF, d2_MeisterbriefTextId, 0xc);
-			r4 = RegisterStatusText(str_ob_GEHILFENBUCH, g_14a7b50, 0xc);
+			r4 = RegisterStatusText(str_ob_GEHILFENBUCH, d2_PersonalbuchTextId, 0xc);
 			r5 = RegisterStatusText(str_contact_LAGER, d2_ContactLagerTextId, 0xe);
 			he_DispatchEntityInteractReturn(e);
 		}

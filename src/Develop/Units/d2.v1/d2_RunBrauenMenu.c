@@ -33,7 +33,7 @@ void d2_RunBrauenMenu(char* e)
 		}
 		if (d2_SelectedEntityUiFlags & 0x400) {
 			meister = RegisterStatusText("ob_MEISTERBRIEF", d2_MeisterbriefTextId, 0x16);
-			personal = RegisterStatusText("ob_PERSONALBUCH", g_14a7b50, 0xc);
+			personal = RegisterStatusText("ob_PERSONALBUCH", d2_PersonalbuchTextId, 0xc);
 			transport = RegisterStatusText("contact_TRANSPORT", d2_ContactTransportTextId, 0x15);
 			lager = RegisterStatusText("contact_LAGER", d2_ContactLagerTextId, 0xe);
 		}

@@ -44,7 +44,7 @@ void d2_RunZigeunerInteriorHud(int a)
 			betteln = RegisterStatusText("contact_BETTELN", g_14b5ab4, 0x2c);
 		}
 		if (d2_SelectedEntityUiFlags & 0x400) {
-			personal = RegisterStatusText("contact_PERSONALBUCH", g_14a7b50, 0xc);
+			personal = RegisterStatusText("contact_PERSONALBUCH", d2_PersonalbuchTextId, 0xc);
 			meister = RegisterStatusText("contact_MEISTERBRIEF", d2_MeisterbriefTextId, 0xc);
 		}
 		if (sv_ClickedObjekt != 0) {

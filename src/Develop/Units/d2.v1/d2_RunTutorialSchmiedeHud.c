@@ -52,7 +52,7 @@ void d2_RunTutorialSchmiedeHud(char* e)
 				transport = 0;
 			}
 			if (d2_IsTutorialActionAllowed(0x40) == 1) {
-				personal = RegisterStatusText("ob_PERSONALBUCH", g_14a7b50, 0xc);
+				personal = RegisterStatusText("ob_PERSONALBUCH", d2_PersonalbuchTextId, 0xc);
 			} else {
 				personal = 0;
 			}
