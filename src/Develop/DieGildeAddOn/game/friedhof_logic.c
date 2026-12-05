@@ -1978,8 +1978,7 @@ fail_ffff:
 	*(unsigned short*) grave = 0xffff;
 #endif
 #endif
-	/* Stores in the reference's order, compiled without /Ow.  Plain /O2
-	 * chains no stores, so equal-priority stores issue in source order.
+	/* Plain /O2 issues equal-priority stores in source order.
 	 * The slot-index store through the symbol may alias every later `grave`
 	 * store and lifts it above them.  The citizen store's only successor is
 	 * the `req` read, which may alias it, so it ties with the +2 store and
@@ -1993,7 +1992,7 @@ fail_ffff:
 
 #if defined(REBREW_SERVERDE)
 		g_citizen_count++;
-		*(int*) (grave + 4) = gm_NextObjectId++;
+		*(int*) (grave + 4) = gm_NextObjectId;
 		*(unsigned short*) ((char*) g_slot_table + off) = (unsigned short) chosen;
 		*(unsigned char*) (grave + 2) = 0x14;
 		*(int*) (grave + 0x170) = (int) entity;
@@ -2004,6 +2003,7 @@ fail_ffff:
 		*(unsigned char*) (grave + 0x216) = 0;
 		*(unsigned char*) (grave + 0x217) = 0;
 		*(unsigned char*) (grave + 0x218) = 1;
+		gm_NextObjectId++;
 #else
 #if GV_ADDON_CLIENT
 		g_citizen_count++;

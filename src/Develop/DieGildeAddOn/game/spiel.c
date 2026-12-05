@@ -3229,18 +3229,18 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		*(int*) (geb + 0x30) = 0x13880;
 		break;
 	case 0x1e:
-		/* The reference writes the allocation only to geb+0x71 and then reads
-		 * the pointer back out of that field for every use: the first store
-		 * issues from the call's own result (still in eax), the second
-		 * reloads `mov ecx,[esi+0x71]` because the intervening char store may
-		 * alias the field.  Keeping a second copy in `s.record` was an extra
-		 * store plus three extra reloads. */
+		/* Reload the allocation for each store because the byte field may alias the pointer. */
 		*(int*) (geb + 0x71) = (int) m_alloc(0x600, "f3_gm:PlantMap");
 		/* 0x40 entries of 0x18 bytes, indexed: c2 strength-reduces the index
 		 * and emits the reference's `[eax+edx-0xb]` operand order. */
 		for (count = 0; count < 0x40; count++) {
+#if defined(REBREW_SERVERDE)
+			*(char*) (0xd + count * 0x18 + *(unsigned int*) (geb + 0x71)) = (char) 0xff;
+			*(int*) (0x14 + count * 0x18 + *(unsigned int*) (geb + 0x71)) = 0;
+#else
 			*((char*) *(int*) (geb + 0x71) + count * 0x18 + 0xd) = (char) 0xff;
 			*(int*) ((char*) *(int*) (geb + 0x71) + count * 0x18 + 0x14) = 0;
+#endif
 		}
 		/* fall through into 0x1f/0x20 stores */
 	case 0x1f:
@@ -4059,20 +4059,19 @@ void gm_KillSpieler(unsigned int index, int arg2)
 			base = (int*) ((char*) base + 0x21c);
 		} while ((int) base < (int) ((char*) &g_entity_ref_table + 0x65400));
 		memset(entity, 0, 0x21c);
-#if defined(REBREW_SERVERDE)
-		*(volatile unsigned short*) entity = 0xffff;
-		*(volatile int*) ((char*) &g_entity_id_field + index * 0x21c) = -1;
-#else
 		*(unsigned short*) entity = 0xffff;
 		*(int*) ((char*) &g_entity_id_field + index * 0x21c) = -1;
-#endif
-		/* Written as a dword loop, not memset: msvc6 expands both to the same
-		 * `rep stosd`, but only this form sets edi before ecx as the original
-		 * does. A memset call emits `mov ecx,8` first. */
 		base_cursor = (int*) ((char*) &g_entity_ref_table + index * 0x21c);
+#if defined(REBREW_SERVERDE)
+		j = 8;
+		do {
+			base_cursor[8 - j] = -1;
+		} while (--j);
+#else
 		for (j = 0; j < 8; j++) {
 			base_cursor[j] = -1;
 		}
+#endif
 		if (arg2 == 1) {
 			sprintf(buffer, "gm_KillSpieler: Killing Player <id = %i> permanently", entity_id);
 		}
@@ -4080,6 +4079,7 @@ void gm_KillSpieler(unsigned int index, int arg2)
 		sprintf(buffer, "gm_KillSpieler: Killing Player <id = %i>, holding data", entity_id);
 	}
 }
+
 
 /* Initializes entity slots to default/empty values. Zeros
  * link fields and sets capacity counters. */
@@ -5368,26 +5368,26 @@ short* gm_GetEntityTableEntry(char* param)
 	int table_index;
 
 	type = param[2];
+#if defined(REBREW_SERVERDE)
+	table_index = ((type == 6 || type == 7 || type == 5) &&
+	               (*(unsigned short*) (param + 0x50) & 0x8000))
+	                  ? (*(short*) (param + 0x50) & 0xf)
+	                  : -1;
+	if (table_index < 0 || table_index >= 16) {
+		return (short*) 0;
+	}
+	return (short*) (&g_entity_base[table_index * 0xac]);
+#else
 	if (type == 6 || type == 7 || type == 5) {
 		if ((*(unsigned short*) (param + 0x50) & 0x8000) != 0) {
-#if defined(REBREW_SERVERDE)
-			table_index = *(short*) (param + 0x50) & 0xf;
-			if (table_index < 0) {
-				return (short*) 0;
-			}
-			if (table_index >= 0x10) {
-				return (short*) 0;
-			}
-			return (short*) (&g_entity_base[table_index * 0xac]);
-#else
 			table_index = *(unsigned short*) (param + 0x50) & 0xf;
 			if (table_index >= 0 && table_index < 0x10) {
 				return (short*) (&g_entity_base[table_index * 0xac]);
 			}
-#endif
 		}
 	}
 	return (short*) 0;
+#endif
 }
 #endif
 

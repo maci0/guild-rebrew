@@ -719,10 +719,6 @@ int ahm_SearchAndSet(SRC* src, TGT* tgt)
 	return 0;
 }
 
-/* Clears a slot if it matches a target value. Used during
- * alchemy cleanup to remove specific entity references. */
-
-
 /* ADDRESS: SERVERDE 0x1000b680 */
 int ahm_ClampFloatValue(float* arg1, float* arg2)
 {
@@ -736,7 +732,11 @@ int ahm_ClampFloatValue(float* arg1, float* arg2)
 	}
 	if (!(sum > g_const_0_0)) {
 		clamp = g_const_0_0;
-		arg2[1] = clamp;
+		/* MSVC folds the two stores after scheduling the return value. */
+		if ((unsigned int) arg2 & 3)
+			*(float*) ((char*) arg2 + sizeof(float)) = clamp;
+		else
+			arg2[1] = clamp;
 		return 1;
 	}
 	clamp = sum;
@@ -908,7 +908,8 @@ char* ahm_InitRandomEntity(void)
 	unsigned int idx;
 	int counter;
 	unsigned int off;
-	volatile float* table_cursor;
+	float* table_cursor;
+	double scaled;
 	int n;
 
 	idx = gm_RandomMod(0x20) & 0xffff;
@@ -922,19 +923,18 @@ char* ahm_InitRandomEntity(void)
 	return 0;
 found:
 	off = idx * 244;
-	table_cursor = (volatile float*) ((unsigned int) g_alchemy_random_table + AVATAR_BASE + 0x30 + off);
+	table_cursor = (float*) ((unsigned int) g_alchemy_random_table + AVATAR_BASE + 0x30 + off);
 	n = 0xe;
 	do {
-		/* volatile pins the store right after the multiply; without it
-		 * MSVC6 sinks it past the pointer bump to `fstp [eax-0xc]`. */
-		*(volatile float*) table_cursor = table_cursor[-1] * g_const_0_001;
+		scaled = table_cursor[-1] * g_const_0_001;
+		*table_cursor = (float) scaled;
 		table_cursor += 3;
-		n--;
-	} while (n != 0);
+	} while (--n);
 	*(unsigned char*) ((unsigned int) g_alchemy_random_table + AVATAR_BASE + 0xf2 + off) = 1;
 	return (char*) ((unsigned int) g_alchemy_random_table + AVATAR_BASE + off);
 }
 
+/* Each avatar has 14 scaled attributes at 12-byte intervals. */
 /* Client-only avatar-table helpers (discarded; see above).  The 32 0xf4-byte
  * avatar records (FourCC key, name, state at +0xf2) start four bytes into
  * g_alchemy_random_table. */
@@ -1445,9 +1445,15 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 		return 0x39;
 	case 0x16:
 	case 0x17:
-		cursor = (*cmd_payload == 0x16) ? (cmd_payload + 0x15) : (cmd_payload + 0x15);
+		/* Both attribute commands have a 21-byte header. The native code compares the opcode here. */
+		if (*cmd_payload == 0x16) {
+			cursor = cmd_payload + 0x15;
+			total_size = 0x15;
+		} else {
+			cursor = cmd_payload + 0x15;
+			total_size = 0x15;
+		}
 		count = cmd_payload[0x14];
-		total_size = 0x15;
 		while (count > 0) {
 			entry_size = cursor[1] * *cursor + 4;
 			total_size = total_size + entry_size;

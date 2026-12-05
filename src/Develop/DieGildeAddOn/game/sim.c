@@ -1066,12 +1066,9 @@ void sim_AdvanceGameClock(SIM_CLOCK* clock, int arg2, int arg3, int arg4)
 	minutes = *p4;
 	clock->x06 = (arg3 + clock->x06) % 60;
 	minutes += *(volatile int*) &arg2;
-	if (minutes >= 24) {
-		int x00 = *(volatile int*) &clock->x00;
-		unsigned int d = (unsigned int) minutes / 24;
-		x00 += d;
-		minutes -= d * 24;
-		clock->x00 = x00;
+	while (minutes >= 24) {
+		clock->x00++;
+		minutes -= 24;
 	}
 	if (minutes < 0) {
 		int x00 = *(volatile int*) &clock->x00;
