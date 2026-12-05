@@ -76594,7 +76594,7 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:31+00:00"
 
 ["GOLDTL.0x0100f200"]
-type = "Slot100f200[64]"
+type = "D2_HUD_RECT_SLOT[64]"
 name = "d2_HudRectSlots"
 size = 1536
 section = ".data"
@@ -88746,7 +88746,7 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:31+00:00"
 
 ["GOLDDE.0x00fb6700"]
-type = "Slot100f200[64]"
+type = "D2_HUD_RECT_SLOT[64]"
 name = "d2_HudRectSlots"
 size = 1536
 section = ".data"

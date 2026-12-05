@@ -49,14 +49,14 @@ SOUND_VOICE* sb_PlayVoice(char* bank, const char* name, int loop, int pan, int v
 #define MOUSE_HOVERED_RECT (*(int*) 0x5febb4)
 #define MOUSE_FONT_HEIGHT (*(int*) 0xf8f084)
 #else
-#include "Develop/Units/d2.v1/g_100f200.h"
+#include "Develop/Units/d2.v1/d2_hud_rect_slot.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 extern int io_PolledCursorState[]; extern short io_PolledCursorY; extern char str_MausclickLinks_s_01[];
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
 extern D2_RADIO_GROUP g_102cbc4[8];
-extern Slot100f200 d2_HudRectSlots[];
+extern D2_HUD_RECT_SLOT d2_HudRectSlots[];
 /* Refreshes the current selection/building view state. */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -75,7 +75,7 @@ void sb_PlayVoice(int handle, char* text, int a, int b, int c, int d, int e);
 void d2_CreateGuiWindow(int object, int selected);
 void d2_WindowScrollChangedNoop(int index);
 
-typedef Slot100f200 MouseRect;
+typedef D2_HUD_RECT_SLOT MouseRect;
 
 #define MOUSE_RECT_TABLE d2_HudRectSlots
 #define MOUSE_RADIO g_102cbc4
