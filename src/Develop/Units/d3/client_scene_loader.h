@@ -54,7 +54,7 @@ char* d3_FindCachedModel(const char* name);
 #endif
 
 #ifndef REBREW_SERVER
-int d3_GetTextureMemorySize(char* a);
+int d3_GetTextureMemorySize(char* a, int unused);
 #endif
 
 #ifndef REBREW_SERVER

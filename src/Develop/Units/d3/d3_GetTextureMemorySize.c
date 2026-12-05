@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d3/d3_texture_tl.h"
 typedef struct Bits8 {
 	unsigned char b0 : 1;
@@ -14,7 +15,7 @@ typedef struct Bits8 {
 extern char* d3_TextureBank;
 
 /* ADDRESS: GOLDTL 0x00459d00 */
-int d3_GetTextureMemorySize(char* a)
+int d3_GetTextureMemorySize(char* a, int unused)
 {
 	int r;
 

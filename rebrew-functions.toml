@@ -181918,26 +181918,26 @@ name = "d3_GetTextureMemorySize"
 similarity = 100.0
 
 ["GOLDTL.0x00459d00".verification]
-source_hash = "f754f1d8bf007d82c69b47830ac062dbc0031b4206039b0ee1ffc041972cab79"
+source_hash = "b7709513236adc63041812f9828ca1970f9e00abe59e66a592dd4e886abcd45e"
 reference_hash = "de1028e5e483ea8cd39c97d07918ff0a6a0dc00e42e2d855d61e397e8eb2c244"
 reference_size = "72"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+headers_hash = "374761a9ec6d3473ee83e775be1a0d3903948c2d8e56c7ca5824dd8b527673d8"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x459d00"
 context_hash = ""
 defines = "(none)"
-input_hash = "2e776449deb3fcae7598a8ca187c2559f28565e55b10d172938f28a898c49ec3"
+input_hash = "ecb51ac3b97da27414332f42ab951da5e9f3d63a5b9830cfa72cbd5d811f59a7"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T11:56:25+00:00"
+writer = "test"
+measured_at = "2026-12-05T17:04:57+00:00"
 
 ["GOLDTL.0x00459d50"]
 size = 57
@@ -181984,26 +181984,26 @@ name = "d3_GetTerrainMemorySize"
 similarity = 100.0
 
 ["GOLDTL.0x00459d90".verification]
-source_hash = "32593ebcf6b5653aadd9ff4f73f0352a0f4c00d01f64108c1823f95ec8350fbd"
+source_hash = "d80d5045f5620738e96bfa30be60d371d7ed98962f8db92bf8d95772bcfe4508"
 reference_hash = "d98d4eb58903377e9caa4a8d90e6b761cace4083d05efd6e6a44314ee6528e24"
 reference_size = "262"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+headers_hash = "f11dc5a5cd6ed4a60ba1182b4788b483fea2be6642aaf50627eb1b0d3bafc9fb"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x459d90"
 context_hash = ""
 defines = "(none)"
-input_hash = "e9dd55e63bd3c7515eaf36795c44f91244212bed3f92bb481a32018125bef71e"
+input_hash = "a52115854f3611ba778f7fa9f49e16fbd6560acbe65a39f3fa141cdfe26c81f1"
 aligned_pairs = 98
 target_instructions = 98
 candidate_instructions = 98
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T11:56:25+00:00"
+writer = "test"
+measured_at = "2026-12-05T17:04:53+00:00"
 
 ["GOLDTL.0x00459ea0"]
 size = 644
@@ -182017,26 +182017,26 @@ name = "d3_CalculateObjectMemorySize"
 similarity = 100.0
 
 ["GOLDTL.0x00459ea0".verification]
-source_hash = "3d26c939801d92f5fcbd779977c122dfff0e874bfa5217ea3f435dea21e7017e"
+source_hash = "f337bd41bb03df6af3cef468402172ba2f09da42efe7e76cc10b1ceb3aba0545"
 reference_hash = "5a5981b8201c332fdfca68887e363dc642ab4ee37ee09168285a59d5b4ca0bab"
 reference_size = "644"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+headers_hash = "f3e2da47940f5bd1c197252bb496e1473dcc97e771e3c033f549ccc4586003d1"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x459ea0"
 context_hash = ""
 defines = "(none)"
-input_hash = "7684dded60a7dd34dabe7b1e19da5c02472b0eb9a8e24239adcfa30782109f5f"
+input_hash = "b23c23617e5326175e36ec929dfe53bc749b448c27fced802187230ae9765aba"
 aligned_pairs = 197
 target_instructions = 197
 candidate_instructions = 197
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T11:56:25+00:00"
+writer = "test"
+measured_at = "2026-12-05T17:04:59+00:00"
 
 ["GOLDTL.0x0045a130"]
 size = 61
@@ -182083,26 +182083,26 @@ name = "d3_GetAllTexturesMemorySize"
 similarity = 100.0
 
 ["GOLDTL.0x0045a170".verification]
-source_hash = "18494f1e18ce8052738a4de97c672c326280328edf8892d8a5f1575260ef6d37"
+source_hash = "5f7093e715a2082d5c764079f349046c6fa31d6053d0bcabb24ee00df935e4aa"
 reference_hash = "1984a9b2de4fb16dd8ccd01f0a3ef8997e1fdb02ce9a970a4f757cdf8ee82274"
 reference_size = "71"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+headers_hash = "f11dc5a5cd6ed4a60ba1182b4788b483fea2be6642aaf50627eb1b0d3bafc9fb"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x45a170"
 context_hash = ""
 defines = "(none)"
-input_hash = "489442afafcf8901ec9b8b4a1ef4c7c44c2059b09e927a8eedf7d2d07b375030"
+input_hash = "6925b120046d725526cb4e09cd55cbd65640726689619e307feac92f5d7ca03d"
 aligned_pairs = 30
 target_instructions = 30
 candidate_instructions = 30
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T11:56:25+00:00"
+writer = "test"
+measured_at = "2026-12-05T17:04:55+00:00"
 
 ["GOLDTL.0x0045a1c0"]
 size = 61
