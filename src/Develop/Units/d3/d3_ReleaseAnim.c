@@ -1,11 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_animation.h"
+#include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 #include "Develop/Units/d3/d3_anim.h"
-extern unsigned int d3_AnimCacheBudget;
-
-unsigned int d3_GetAnimSize(char*);
 
 /* Drops a reference to an animation; an unreferenced one stays cached
  * while the cache has room, otherwise it is unlinked and freed. */
