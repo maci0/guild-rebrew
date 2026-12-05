@@ -4,7 +4,7 @@
 <rect width="715" height="1220" rx="16" fill="#101820"/>
 <g font-family="DejaVu Sans, sans-serif">
 <text x="24" y="33" font-size="19" fill="#f1f6fa" text-anchor="start">DATA VERIFICATION</text>
-<text x="691" y="32" font-size="12" fill="#aebdca" text-anchor="end">2026-12-05 06:04 UTC</text>
+<text x="691" y="32" font-size="12" fill="#aebdca" text-anchor="end">2026-12-05 06:30 UTC</text>
 <text x="24" y="57" font-size="13" fill="#aebdca" text-anchor="start">Initialized bytes, data records and EXACT placement · separate measures</text>
 <rect x="24" y="80" width="667" height="204" rx="10" fill="#18242f" stroke="#2a3b49"/>
 <text x="40" y="107" font-size="16" fill="#f1f6fa" text-anchor="start">server.dll</text>
@@ -65,20 +65,20 @@
 <text x="40" y="920" font-size="11" fill="#aebdca" text-anchor="start">Bytes: 0 drift · 154,575 unchecked · 140,417 untracked</text>
 <rect x="24" y="944" width="667" height="204" rx="10" fill="#18242f" stroke="#2a3b49"/>
 <text x="40" y="971" font-size="16" fill="#f1f6fa" text-anchor="start">server_de.dll</text>
-<text x="40" y="995" font-size="12" fill="#aebdca" text-anchor="start">Initialized data bytes verified · 24,596 / 58,524 bytes</text>
-<text x="675" y="995" font-size="17" fill="#55dbac" text-anchor="end">42.0%</text>
+<text x="40" y="995" font-size="12" fill="#aebdca" text-anchor="start">Initialized data bytes verified · 58,524 / 58,524 bytes</text>
+<text x="675" y="995" font-size="17" fill="#55dbac" text-anchor="end">100.0%</text>
 <rect x="40" y="1004" width="635" height="10" fill="#394a59"/>
-<rect x="40" y="1004" width="266.87" height="10" fill="#55dbac"/>
-<text x="40" y="1038" font-size="12" fill="#aebdca" text-anchor="start">Verified records (incl. BSS/views) · 70 / 70 records</text>
+<rect x="40" y="1004" width="635.00" height="10" fill="#55dbac"/>
+<text x="40" y="1038" font-size="12" fill="#aebdca" text-anchor="start">Verified records (incl. BSS/views) · 674 / 674 records</text>
 <text x="675" y="1038" font-size="17" fill="#39bdf8" text-anchor="end">100.0%</text>
 <rect x="40" y="1047" width="635" height="10" fill="#394a59"/>
 <rect x="40" y="1047" width="635.00" height="10" fill="#39bdf8"/>
-<text x="40" y="1081" font-size="12" fill="#aebdca" text-anchor="start">EXACT records at reference VA · 22 / 70 records</text>
-<text x="675" y="1081" font-size="17" fill="#c3a7ff" text-anchor="end">31.4%</text>
+<text x="40" y="1081" font-size="12" fill="#aebdca" text-anchor="start">EXACT records at reference VA · 668 / 674 records</text>
+<text x="675" y="1081" font-size="17" fill="#c3a7ff" text-anchor="end">99.1%</text>
 <rect x="40" y="1090" width="635" height="10" fill="#394a59"/>
-<rect x="40" y="1090" width="199.57" height="10" fill="#c3a7ff"/>
+<rect x="40" y="1090" width="629.35" height="10" fill="#c3a7ff"/>
 <text x="40" y="1120" font-size="11" fill="#aebdca" text-anchor="start">0 displaced · 0 other drift · 0 unchecked records</text>
-<text x="40" y="1136" font-size="11" fill="#aebdca" text-anchor="start">Bytes: 0 drift · 0 unchecked · 33,928 untracked</text>
+<text x="40" y="1136" font-size="11" fill="#aebdca" text-anchor="start">Bytes: 0 drift · 0 unchecked · 0 untracked</text>
 <text x="24" y="1170" font-size="11" fill="#aebdca" text-anchor="start">Byte bar covers initialized .data + .rdata; excludes BSS and copied imports.</text>
 <text x="24" y="1190" font-size="11" fill="#aebdca" text-anchor="start">Stored verdicts; records include BSS/views. Content checks do not establish storage ownership.</text>
 <text x="24" y="1209" font-size="11" fill="#aebdca" text-anchor="start">Placement: map/COFF symbols, bounded aliases and section-relative layout spans.</text>
