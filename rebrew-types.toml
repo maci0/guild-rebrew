@@ -559,6 +559,30 @@ effects = 48
 saved_effects = 80
 other_effects = 112
 flags = 144
+
+[types."am.method".GOLDDE]
+file = "src/Develop/DieGildeAddOn/game/client_method_registry.h"
+symbol = "AM_METHOD"
+size = 148
+native_size = 148
+extent = "stride"
+evidence = "German 0x483990 copies 37 dwords into the indexed table at 0xfb0080 and uses effect offsets 0x30 and 0x50; 0x4832e0 clears 0x49 records. The reconstructed register function is 579/579 RELOC."
+cflags = "/O2 /Gd"
+source_hash = "265c1796f53bebd821e6d7964a66c6b869de0974b8aa0a8cc74851ac76d63bcd"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types."am.method".GOLDDE.offsets]
+type = 0
+name = 1
+score = 36
+start = 40
+run = 44
+effects = 48
+saved_effects = 80
+other_effects = 112
+flags = 144
 [types."d3.universe-view".GOLDTL]
 file = "src/Develop/DieGildeAddOn/game/init_EnsureObjektSceneContext.c"
 symbol = "D3_UNIVERSE_VIEW"

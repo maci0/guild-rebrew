@@ -73,7 +73,7 @@ These are leads from earlier comparisons. Check current diffs before retrying.
 
 | GoldTL VA | What to check |
 | --- | --- |
-| 0x00499950 | A named-float candidate reached `RELOC` (250 bytes). Verify the extent, owner and bindings for the eight float addresses at 0x01009354 through 0x0100938c, stride 8. |
+| 0x00499950 | The 250-byte body is `RELOC`, and all eight method operands validate inside the evidenced 0x49-record table. Recover the table's storage owner and native placement; the client placeholders allocate only four bytes. |
 | 0x00495180 | The retained form matches 623 of 625 bytes. It emits `test eax, eax` where the reference reuses zero in `cmp eax, esi`. A redundant zero check matched the bytes in scratch. Look for a faithful form with one check. |
 | 0x00418210 | The November 11 result matched 880 of 904 bytes. The native code reuses the dead `obj` argument slot for `len`, conversion temporaries and `alive`. Declaration order and added scopes did not recover the stack slots. |
 | 0x004cf000, 0x004da170, 0x005d0460 | Review x87 scheduling and tail-call formation against native TU neighbours. The related 0x004cefb0 now has stored `EXACT`. |
