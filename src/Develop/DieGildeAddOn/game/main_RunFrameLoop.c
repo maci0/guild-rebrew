@@ -35,7 +35,7 @@ extern int d2_VisitedBuilding;
 extern int d2_InteriorBuilding;
 extern int ch_RenderSceneId;
 extern int ch_UpdateCharactersEnabled;
-extern int g_7e4534;
+extern int gm_AppliedWeatherHour;
 extern int d3_CurrentFloor;
 extern int d3_ActiveRain;
 extern int io_MiddleButtonHeld;
@@ -342,7 +342,7 @@ int main_RunFrameLoop(int a0, unsigned int flags)
 		d3_UpdateCannonProjectiles();
 	}
 	p = (char *) (flags & 0x4000);
-	if (p != 0 && (gm_GameTimeHour & 0xffff) != g_7e4534) {
+	if (p != 0 && (gm_GameTimeHour & 0xffff) != gm_AppliedWeatherHour) {
 		d3_UpdateWeatherAndSkyBlend();
 	}
 	if (main_FrameSkipRenderFlag != 0) {

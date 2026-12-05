@@ -42,8 +42,8 @@ extern unsigned char gm_ActiveTownIndex;
 extern char gm_TownTable[];
 extern int gm_TownWeatherChance;
 extern int gm_SnowProbability;
-extern int g_7e4530;
-extern int g_7e4534;
+extern int gm_SnowMode;
+extern int gm_AppliedWeatherHour;
 extern int d3_RainEffect;
 extern int d3_SnowEffect;
 extern int d3_SkyLayers[6];
@@ -103,9 +103,9 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 	gm_SnowProbability = ((int*) (gm_TownTable + 0x118))[gm_ActiveTownIndex * 189 + mode];
 	if (flag != 0) {
 		if (mode == 3) {
-			g_7e4530 = (gm_RandomMod(100) < gm_TownWeatherChance / 2) + 1;
+			gm_SnowMode = (gm_RandomMod(100) < gm_TownWeatherChance / 2) + 1;
 		} else {
-			g_7e4530 = 0;
+			gm_SnowMode = 0;
 		}
 		for (i = 0; i < 24; i++) {
 			gm_HourlyWeatherSlots.a[i] = 0;
@@ -123,7 +123,7 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 			} else {
 				gm_HourlyWeatherSlots.a[i] = 0;
 			}
-			if (g_7e4530 == 0 && gm_HourlyWeatherSlots.a[i] >= 999) {
+			if (gm_SnowMode == 0 && gm_HourlyWeatherSlots.a[i] >= 999) {
 				gm_HourlyWeatherSlots.b[i] = gm_RandomMod(3);
 			} else {
 				gm_HourlyWeatherSlots.b[i] = 0;
@@ -140,15 +140,15 @@ void gm_UpdateWeatherAndSky(void* now, int flag)
 	gm_InitWeatherWave(mode, gm_GameTime.a, (Vec24*) &gm_HourlyWeatherSlots.c, (Vec24*) &gm_HourlyWeatherSlots.d);
 	g_7e4468 = 0;
 	g_7e446c = 0;
-	g_7e4534 = -1;
+	gm_AppliedWeatherHour = -1;
 	maxv = 0;
 	for (i = 0; i < 24; i++) {
 		if (maxv <= gm_HourlyWeatherSlots.a[i]) {
 			maxv = gm_HourlyWeatherSlots.a[i];
 		}
 	}
-	if (g_7e4530 != 0) {
-		if (g_7e4530 == 1) {
+	if (gm_SnowMode != 0) {
+		if (gm_SnowMode == 1) {
 			if (d3_RainEffect != 0) {
 				d3_DestroyRain(d3_RainEffect);
 				d3_RainEffect = 0;

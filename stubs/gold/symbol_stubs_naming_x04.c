@@ -43,7 +43,7 @@ int d2_ProdSettingsFocusMode = 0;
 char io_OptNightWatchman[1] = {0};
 int d3_LastDaylightTimelinePos = 0;
 int gm_TownWeatherChance = 0;
-int g_7e4534 = 0;
+int gm_AppliedWeatherHour = 0;
 char g_9b4908[1] = {0};
 
 /* String literal globals */

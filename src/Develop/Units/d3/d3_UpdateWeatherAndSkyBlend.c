@@ -6,7 +6,7 @@
  * slot limit and pushes the blended positions to the scene object 0x6b89c0. */
 
 extern int gm_GameTimeHour;
-extern int g_7e4534;
+extern int gm_AppliedWeatherHour;
 extern int d3_RainEffect;
 extern int d3_SnowEffect;
 extern int gm_HourlyWeatherSlots[0x18];
@@ -43,29 +43,29 @@ void d3_UpdateWeatherAndSkyBlend(void)
 	int i;
 	char* name;
 
-	g_7e4534 = gm_GameTimeHour & 0xffff;
+	gm_AppliedWeatherHour = gm_GameTimeHour & 0xffff;
 	if (d3_SnowEffect != 0) {
-		d3_SetSnowEffectOptions(d3_SnowEffect, 1, 1, gm_HourlyWeatherSlots[g_7e4534], 1000);
+		d3_SetSnowEffectOptions(d3_SnowEffect, 1, 1, gm_HourlyWeatherSlots[gm_AppliedWeatherHour], 1000);
 	}
 	if (d3_RainEffect != 0) {
 		if (d3_SnowEffect != 0) {
-			if (gm_HourlyWeatherSlots[g_7e4534] & 1) {
-				d3_SetRainEffectOptions(d3_RainEffect, 1, 1, gm_HourlyWeatherSlots[g_7e4534] / 5, 1000);
+			if (gm_HourlyWeatherSlots[gm_AppliedWeatherHour] & 1) {
+				d3_SetRainEffectOptions(d3_RainEffect, 1, 1, gm_HourlyWeatherSlots[gm_AppliedWeatherHour] / 5, 1000);
 			} else {
 				d3_SetRainEffectOptions(d3_RainEffect, 1, 1, 0, 1000);
 			}
 		} else {
-			d3_SetRainEffectOptions(d3_RainEffect, 1, 1, gm_HourlyWeatherSlots[g_7e4534], 1000);
+			d3_SetRainEffectOptions(d3_RainEffect, 1, 1, gm_HourlyWeatherSlots[gm_AppliedWeatherHour], 1000);
 		}
 	}
-	f1 = g_7e4470[g_7e4534];
-	f2 = g_7e44d0[g_7e4534];
-	lim = gm_HourlyWeatherSlots[(g_7e4534 + 0x17) % 0x18];
-	if (lim <= gm_HourlyWeatherSlots[g_7e4534]) {
-		lim = gm_HourlyWeatherSlots[g_7e4534];
+	f1 = g_7e4470[gm_AppliedWeatherHour];
+	f2 = g_7e44d0[gm_AppliedWeatherHour];
+	lim = gm_HourlyWeatherSlots[(gm_AppliedWeatherHour + 0x17) % 0x18];
+	if (lim <= gm_HourlyWeatherSlots[gm_AppliedWeatherHour]) {
+		lim = gm_HourlyWeatherSlots[gm_AppliedWeatherHour];
 	}
-	if (lim <= gm_HourlyWeatherSlots[(g_7e4534 + 1) % 0x18]) {
-		lim = gm_HourlyWeatherSlots[(g_7e4534 + 1) % 0x18];
+	if (lim <= gm_HourlyWeatherSlots[(gm_AppliedWeatherHour + 1) % 0x18]) {
+		lim = gm_HourlyWeatherSlots[(gm_AppliedWeatherHour + 1) % 0x18];
 	}
 	if (d3_SnowEffect != 0) {
 		d3_SetSnowEffectOptions(d3_SnowEffect, 1, 2, (int) ((double) -f1 * (double) lim * 2.0),

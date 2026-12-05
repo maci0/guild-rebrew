@@ -4,7 +4,7 @@
 #include "Develop/Units/vfs/vfs.h"
 typedef Tabs_7e43a8 Tabs;
 
-extern int g_7e4530;
+extern int gm_SnowMode;
 extern Tabs_7e43a8 gm_HourlyWeatherSlots;
 
 unsigned int vfs_fwrite(void* p, int size, int n, int f);
@@ -14,7 +14,7 @@ int ls_SaveWeatherAndSlots(int stream)
 {
 	int i;
 
-	if (vfs_fwrite(&g_7e4530, 4, 1, stream) <= 0) {
+	if (vfs_fwrite(&gm_SnowMode, 4, 1, stream) <= 0) {
 		return 0;
 	}
 	for (i = 0; i < 24; i++) {

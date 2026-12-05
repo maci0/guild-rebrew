@@ -7,7 +7,7 @@
 #define LIGHT_DAY_ALT 0x6a29a8
 #define LIGHT_NIGHT_ALT 0x6a2af8
 #endif
-extern int g_7e4530;
+extern int gm_SnowMode;
 /* ADDRESS: GOLDTL 0x0052a320 */
 /* ADDRESS: GOLDDE 0x00513530 */
 char d3_ApplyLightingVectorsToObject(char* e)
@@ -17,7 +17,7 @@ char d3_ApplyLightingVectorsToObject(char* e)
 	int i;
 	char** meshSlot;
 
-	if (g_7e4530 == 0) {
+	if (gm_SnowMode == 0) {
 		if (e[0x215] & 4)
 			base = (char*) LIGHT_DAY_ALT;
 		else
