@@ -3452,18 +3452,36 @@
   },
   {
     "va": 268537284,
-    "size": 103,
-    "name": "fcn.10018dc4"
-  },
-  {
-    "va": 268537387,
-    "size": 95,
-    "name": "fcn.10018e2b"
-  },
-  {
-    "va": 268537482,
-    "size": 54,
-    "name": "fcn.10018e8a"
+    "size": 252,
+    "name": "fcn.10018dc4",
+    "extent_history": [
+      {
+        "old_size": 103,
+        "new_size": 198,
+        "reason": "Merge CRT SEH funclets into parent functions (__heap_alloc, _free, _realloc) and retire split _calloc/_XcptFilter entry",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:49.375476+00:00",
+        "merged": {
+          "va": 268537387,
+          "size": 95,
+          "name": "fcn.10018e2b",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 198,
+        "new_size": 252,
+        "reason": "Merge CRT SEH funclets into parent functions (__heap_alloc, _free, _realloc) and retire split _calloc/_XcptFilter entry",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:49.375476+00:00",
+        "merged": {
+          "va": 268537482,
+          "size": 54,
+          "name": "fcn.10018e8a",
+          "extent_history": []
+        }
+      }
+    ]
   },
   {
     "va": 268537536,
@@ -3487,18 +3505,43 @@
   },
   {
     "va": 268538128,
-    "size": 106,
-    "name": "fcn.10019110"
-  },
-  {
-    "va": 268538234,
-    "size": 88,
-    "name": "fcn.1001917a"
-  },
-  {
-    "va": 268538322,
-    "size": 45,
-    "name": "fcn.100191d2"
+    "size": 233,
+    "name": "fcn.10019110",
+    "extent_history": [
+      {
+        "old_size": 106,
+        "new_size": 194,
+        "reason": "Merge CRT SEH funclets into parent functions (__heap_alloc, _free, _realloc) and retire split _calloc/_XcptFilter entry",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:49.375476+00:00",
+        "merged": {
+          "va": 268538234,
+          "size": 88,
+          "name": "fcn.1001917a",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 194,
+        "new_size": 239,
+        "reason": "Merge CRT SEH funclets into parent functions (__heap_alloc, _free, _realloc) and retire split _calloc/_XcptFilter entry",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:49.375476+00:00",
+        "merged": {
+          "va": 268538322,
+          "size": 45,
+          "name": "fcn.100191d2",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 239,
+        "new_size": 233,
+        "reason": "LIBCMT.LIB stock object extents for server_de.dll",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
   },
   {
     "va": 268538368,
@@ -3527,8 +3570,17 @@
   },
   {
     "va": 268538800,
-    "size": 272,
-    "name": "fcn.100193b0"
+    "size": 254,
+    "name": "fcn.100193b0",
+    "extent_history": [
+      {
+        "old_size": 272,
+        "new_size": 254,
+        "reason": "LIBCMT.LIB stock object extents for server_de.dll",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
   },
   {
     "va": 268539072,
@@ -3537,8 +3589,17 @@
   },
   {
     "va": 268539264,
-    "size": 152,
-    "name": "fcn.10019580"
+    "size": 128,
+    "name": "fcn.10019580",
+    "extent_history": [
+      {
+        "old_size": 152,
+        "new_size": 128,
+        "reason": "LIBCMT.LIB stock object extents for server_de.dll",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
   },
   {
     "va": 268539416,
@@ -3577,13 +3638,23 @@
   },
   {
     "va": 268541096,
-    "size": 729,
-    "name": "fcn.10019ca8"
-  },
-  {
-    "va": 268541825,
-    "size": 86,
-    "name": "fcn.10019f81"
+    "size": 815,
+    "name": "fcn.10019ca8",
+    "extent_history": [
+      {
+        "old_size": 729,
+        "new_size": 815,
+        "reason": "Merge CRT SEH funclets into parent functions (__heap_alloc, _free, _realloc) and retire split _calloc/_XcptFilter entry",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:49.375476+00:00",
+        "merged": {
+          "va": 268541825,
+          "size": 86,
+          "name": "fcn.10019f81",
+          "extent_history": []
+        }
+      }
+    ]
   },
   {
     "va": 268541911,
@@ -3812,8 +3883,17 @@
   },
   {
     "va": 268549037,
-    "size": 29,
-    "name": "fcn.1001bbad"
+    "size": 72,
+    "name": "fcn.1001bbad",
+    "extent_history": [
+      {
+        "old_size": 29,
+        "new_size": 72,
+        "reason": "LIBCMT.LIB stock object extents for server_de.dll",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
   },
   {
     "va": 268549109,
@@ -3892,13 +3972,31 @@
   },
   {
     "va": 268553734,
-    "size": 148,
-    "name": "fcn.1001ce06"
+    "size": 88,
+    "name": "fcn.1001ce06",
+    "extent_history": [
+      {
+        "old_size": 148,
+        "new_size": 88,
+        "reason": "LIBCMT.LIB stock object extents for server_de.dll",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
   },
   {
     "va": 268553882,
-    "size": 34,
-    "name": "fcn.1001ce9a"
+    "size": 19,
+    "name": "fcn.1001ce9a",
+    "extent_history": [
+      {
+        "old_size": 34,
+        "new_size": 19,
+        "reason": "LIBCMT.LIB stock object extents for server_de.dll",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
   },
   {
     "va": 268554132,
@@ -3947,8 +4045,17 @@
   },
   {
     "va": 268556482,
-    "size": 131,
-    "name": "fcn.1001d8c2"
+    "size": 41,
+    "name": "fcn.1001d8c2",
+    "extent_history": [
+      {
+        "old_size": 131,
+        "new_size": 41,
+        "reason": "LIBCMT.LIB stock object extents for server_de.dll",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
   },
   {
     "va": 268556715,
@@ -4007,18 +4114,31 @@
   },
   {
     "va": 268558304,
-    "size": 240,
-    "name": "fcn.1001dfe0"
+    "size": 16,
+    "name": "fcn.1001dfe0",
+    "extent_history": [
+      {
+        "old_size": 240,
+        "new_size": 16,
+        "reason": "LIBCMT.LIB stock object extents for server_de.dll",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
   },
   {
     "va": 268558544,
-    "size": 290,
-    "name": "fcn.1001e0d0"
-  },
-  {
-    "va": 268558834,
-    "size": 156,
-    "name": "fcn.1001e1f2"
+    "size": 317,
+    "name": "fcn.1001e0d0",
+    "extent_history": [
+      {
+        "old_size": 290,
+        "new_size": 317,
+        "reason": "LIBCMT.LIB stock object extents for server_de.dll",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
   },
   {
     "va": 268559237,
@@ -4102,8 +4222,17 @@
   },
   {
     "va": 268562496,
-    "size": 120,
-    "name": "fcn.1001f040"
+    "size": 105,
+    "name": "fcn.1001f040",
+    "extent_history": [
+      {
+        "old_size": 120,
+        "new_size": 105,
+        "reason": "LIBCMT.LIB stock object extents for server_de.dll",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
   },
   {
     "va": 268562608,
@@ -4162,8 +4291,17 @@
   },
   {
     "va": 268565184,
-    "size": 83,
-    "name": "fcn.1001fac0"
+    "size": 88,
+    "name": "fcn.1001fac0",
+    "extent_history": [
+      {
+        "old_size": 83,
+        "new_size": 88,
+        "reason": "memset.obj body + tail 0x1001fb13 (matches SERVER.0x10021240 size 88)",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:43:48.637384+00:00"
+      }
+    ]
   },
   {
     "va": 268565272,
@@ -4267,13 +4405,31 @@
   },
   {
     "va": 268567159,
-    "size": 201,
-    "name": "fcn.10020277"
+    "size": 182,
+    "name": "fcn.10020277",
+    "extent_history": [
+      {
+        "old_size": 201,
+        "new_size": 182,
+        "reason": "LIBCMT.LIB stock object extents for server_de.dll",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
   },
   {
     "va": 268567360,
-    "size": 144,
-    "name": "fcn.10020340"
+    "size": 132,
+    "name": "fcn.10020340",
+    "extent_history": [
+      {
+        "old_size": 144,
+        "new_size": 132,
+        "reason": "LIBCMT.LIB stock object extents for server_de.dll",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
   },
   {
     "va": 268567504,
@@ -4302,8 +4458,17 @@
   },
   {
     "va": 268568458,
-    "size": 27,
-    "name": "fcn.1002078a"
+    "size": 51,
+    "name": "fcn.1002078a",
+    "extent_history": [
+      {
+        "old_size": 27,
+        "new_size": 51,
+        "reason": "LIBCMT.LIB stock object extents for server_de.dll",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
   },
   {
     "va": 268568509,
@@ -4372,8 +4537,17 @@
   },
   {
     "va": 268571311,
-    "size": 673,
-    "name": "fcn.100212af"
+    "size": 659,
+    "name": "fcn.100212af",
+    "extent_history": [
+      {
+        "old_size": 673,
+        "new_size": 659,
+        "reason": "LIBCMT.LIB stock object extents for server_de.dll",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
   },
   {
     "va": 268571984,
@@ -4387,8 +4561,17 @@
   },
   {
     "va": 268572449,
-    "size": 111,
-    "name": "fcn.10021721"
+    "size": 97,
+    "name": "fcn.10021721",
+    "extent_history": [
+      {
+        "old_size": 111,
+        "new_size": 97,
+        "reason": "LIBCMT.LIB stock object extents for server_de.dll",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
   },
   {
     "va": 268572612,
@@ -4437,7 +4620,16 @@
   },
   {
     "va": 268574823,
-    "size": 46,
-    "name": "fcn.10022067"
+    "size": 43,
+    "name": "fcn.10022067",
+    "extent_history": [
+      {
+        "old_size": 46,
+        "new_size": 43,
+        "reason": "LIBCMT.LIB stock object extents for server_de.dll",
+        "binary_hash": "b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06",
+        "changed_at": "2026-12-05T00:46:57.493176+00:00"
+      }
+    ]
   }
 ]

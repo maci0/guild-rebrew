@@ -1084272,3 +1084272,306 @@ updated_at = "2026-12-03T02:56:04+00:00"
 size = 1280
 updated_by = "fix-sizes"
 updated_at = "2026-12-04T08:53:52+00:00"
+
+["SERVERDE.0x1001fac0"]
+size = 88
+file = "src/library_libcmt.h"
+symbol = "_memset"
+name = "memset"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:44:00+00:00"
+
+["SERVERDE.0x100187f5"]
+size = 49
+file = "src/library_libcmt.h"
+symbol = "__fsopen"
+name = "_fsopen"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:47:07+00:00"
+
+["SERVERDE.0x10018dc4"]
+size = 252
+file = "src/library_libcmt.h"
+symbol = "__heap_alloc"
+name = "_heap_alloc"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:47:11+00:00"
+
+["SERVERDE.0x10019110"]
+size = 233
+file = "src/library_libcmt.h"
+symbol = "_free"
+name = "free"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:47:16+00:00"
+
+["SERVERDE.0x100193b0"]
+size = 254
+file = "src/library_libcmt.h"
+symbol = "_strncpy"
+name = "strncpy"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:47:20+00:00"
+
+["SERVERDE.0x10019580"]
+size = 128
+file = "src/library_libcmt.h"
+symbol = "_strstr"
+name = "strstr"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:47:24+00:00"
+
+["SERVERDE.0x10019ca8"]
+size = 815
+file = "src/library_libcmt.h"
+symbol = "_realloc"
+name = "realloc"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:47:28+00:00"
+
+["SERVERDE.0x1001bbad"]
+size = 72
+file = "src/library_libcmt.h"
+symbol = "___sbh_heap_init"
+name = "__sbh_heap_init"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:47:32+00:00"
+
+["SERVERDE.0x1001e0d0"]
+size = 317
+file = "src/library_libcmt.h"
+symbol = "_calloc"
+name = "calloc"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:47:36+00:00"
+
+["SERVERDE.0x1001f040"]
+size = 105
+file = "src/library_libcmt.h"
+symbol = "__wctomb_lk"
+name = "_wctomb_lk"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:47:40+00:00"
+
+["SERVERDE.0x1001f861"]
+size = 23
+file = "src/library_libcmt.h"
+symbol = "_strtol"
+name = "strtol"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:47:44+00:00"
+
+["SERVERDE.0x10020277"]
+size = 182
+file = "src/library_libcmt.h"
+symbol = "___dtold"
+name = "__dtold"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:47:48+00:00"
+
+["SERVERDE.0x10020340"]
+size = 132
+file = "src/library_libcmt.h"
+symbol = "_strcmp"
+name = "strcmp"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:47:52+00:00"
+
+["SERVERDE.0x1002078a"]
+size = 51
+file = "src/library_libcmt.h"
+symbol = "_CPtoLCID"
+name = "CPtoLCID"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:47:57+00:00"
+
+["SERVERDE.0x100212af"]
+size = 659
+file = "src/library_libcmt.h"
+symbol = "_$I10_OUTPUT"
+name = "I10_OUTPUT"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:48:01+00:00"
+
+["SERVERDE.0x10021721"]
+size = 97
+file = "src/library_libcmt.h"
+symbol = "__setmode_lk"
+name = "_setmode_lk"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:48:05+00:00"
+
+["SERVERDE.0x10022067"]
+size = 43
+file = "src/library_libcmt.h"
+symbol = "__strdup"
+name = "_strdup"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:48:09+00:00"
+
+["SERVERDE.0x1001ce06"]
+size = 88
+file = "src/library_libcmt.h"
+symbol = "__local_unwind2"
+name = "_local_unwind2"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:48:34+00:00"
+
+["SERVERDE.0x1001d8c2"]
+size = 41
+file = "src/library_libcmt.h"
+symbol = "__ms_p5_mp_test_fdiv"
+name = "_ms_p5_mp_test_fdiv"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:48:39+00:00"
+
+["SERVERDE.0x1001ce9a"]
+size = 19
+file = "src/library_libcmt.h"
+symbol = "__NLG_Notify"
+name = "_NLG_Notify"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:48:43+00:00"
+
+["SERVERDE.0x1001dfe0"]
+size = 16
+file = "src/library_libcmt.h"
+symbol = "_strcpy"
+name = "strcpy"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:48:47+00:00"
+
+["SERVERDE.0x1001a23c"]
+size = 47
+file = "src/library_libcmt.h"
+symbol = "__lock_file"
+name = "_lock_file"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:48:51+00:00"
+
+["SERVERDE.0x1001a26b"]
+size = 35
+file = "src/library_libcmt.h"
+symbol = "__lock_file2"
+name = "_lock_file2"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:48:55+00:00"
+
+["SERVERDE.0x1001a28e"]
+size = 47
+file = "src/library_libcmt.h"
+symbol = "__unlock_file"
+name = "_unlock_file"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:48:59+00:00"
+
+["SERVERDE.0x1001a2bd"]
+size = 35
+file = "src/library_libcmt.h"
+symbol = "__unlock_file2"
+name = "_unlock_file2"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:49:03+00:00"
+
+["SERVERDE.0x1002011e"]
+size = 22
+file = "src/library_libcmt.h"
+symbol = "__ld12tod"
+name = "_ld12tod"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:49:08+00:00"
+
+["SERVERDE.0x10020134"]
+size = 22
+file = "src/library_libcmt.h"
+symbol = "__ld12tof"
+name = "_ld12tof"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:49:12+00:00"
+
+["SERVERDE.0x1002014a"]
+size = 45
+file = "src/library_libcmt.h"
+symbol = "__atodbl"
+name = "_atodbl"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:49:16+00:00"
+
+["SERVERDE.0x10020177"]
+size = 45
+file = "src/library_libcmt.h"
+symbol = "__atoflt"
+name = "_atoflt"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-05T00:49:21+00:00"
+
+["SERVERDE.0x10018be3"]
+file = "src/library_libcmt.h"
+name = "_cinit"
+kind = "LIBRARY"
+symbol = "__cinit"
+size = 45
+
+["SERVERDE.0x100194c0"]
+file = "src/library_libcmt.h"
+name = "strchr"
+kind = "LIBRARY"
+symbol = "_strchr"
+size = 192
+
+["SERVERDE.0x10019618"]
+file = "src/library_libcmt.h"
+name = "_cfltcvt_init"
+kind = "LIBRARY"
+symbol = "__cfltcvt_init"
+size = 56
+
+["SERVERDE.0x10019fd7"]
+file = "src/library_libcmt.h"
+name = "_CRT_INIT@12"
+kind = "LIBRARY"
+symbol = "__CRT_INIT@12"
+size = 217
+
+["SERVERDE.0x1001b7e0"]
+file = "src/library_libcmt.h"
+name = "_mtterm"
+kind = "LIBRARY"
+symbol = "__mtterm"
+size = 30
+
+["SERVERDE.0x1001f195"]
+file = "src/library_libcmt.h"
+name = "__tzset"
+kind = "LIBRARY"
+symbol = "___tzset"
+size = 46
