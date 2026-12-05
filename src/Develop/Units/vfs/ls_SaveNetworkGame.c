@@ -33,7 +33,6 @@ extern char str_empty[];
 
 void cm_SaveGameAndWait(int, char*);
 void ls_LoadSavePreview(char*);
-void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 int ls_WriteSaveHeader(void* stream, int flags);
 #include "Develop/Units/vfs/vfs.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"

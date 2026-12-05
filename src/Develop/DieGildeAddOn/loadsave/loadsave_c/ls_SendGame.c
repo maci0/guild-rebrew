@@ -6,7 +6,6 @@ typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 void vfs_fseek(void*, int, int);
 long fcn_00430c50(char*);
 char* m_alloc(int, char*);

@@ -107201,23 +107201,29 @@ file = "src/Develop/DieGildeAddOn/loadsave/loadsave_c/ls_SendGame.c"
 symbol = "_ls_SendGame"
 kind = "FUNCTION"
 name = "ls_SendGame"
+similarity = 98.44961240310077
 
 ["GOLD.0x00520a60".verification]
-source_hash = "8aebf9ee99cf8da851c9abc6c64d0289508156443311a850784f086c041d41d1"
+source_hash = "7ede8858993fd156c545f0d281d0e68c19ab5ba68e3f496ea69d53c26b272f0e"
 reference_hash = "985a8ee3b05e490e675c79ef81a9282f1d0ae4ef7bfa3f90e6e55164ea32ed20"
 reference_size = "332"
-headers_hash = "aeddc78b4d7c31a441226571a0fc35e3d7eba3063e44ccdf11154dc1b9ead7b8"
-compiler_hash = "ef2ecd23a397c312787a5168f35626e270b719056edf9090192e18f6ae8d6d10"
+headers_hash = "5a7f3a83c43e4393a23eb9126fa8a992647d46905f96438a59f66242c66b93ed"
+compiler_hash = "a5d9972e7c1dc56c7bfac3433ced39c7cbbb5984b9d1206fe734bbd539409a57"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x520a60"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "24daeeb20e1b0335cd03913dd9b7313402dfa5729bf1b45d33d8662ce11f7336"
-writer = "verify"
+defines = "REBREW_GOLD"
+input_hash = "01519253469ffb07e6af2535dee1ccb827533f2e54b410cfaba9d5ab48f41403"
+aligned_pairs = 127
+target_instructions = 129
+candidate_instructions = 129
+hunks = 2
+similarity = 98.44961240310077
 status = "RELOC"
-measured_at = "2026-11-09T07:09:31+00:00"
+writer = "test"
+measured_at = "2026-12-05T18:11:06+00:00"
 
 [["GOLD.0x00520a60".status_history]]
 old_status = "RELOC"
@@ -132894,18 +132900,18 @@ name = "ls_SaveNetworkGame"
 similarity = 90.74074074074075
 
 ["GOLD.0x005d7680".verification]
-source_hash = "eafa141d96e97d5bed8d5ab9f80c9ec9137f2942d24d61b9af842b23233e8e29"
+source_hash = "6a475d747731f3cbe249dca67066f9d31259fbfc2f4cd36aac401e658bdb3497"
 reference_hash = "efc0d2cdda92daa08a59604b71c90c185287117c0563110d76be2c7f1c14b5dd"
 reference_size = "567"
-headers_hash = "b54b2719233d412ff589c7fd5c2c375910ef2a82f496a9797873afec9a8d9311"
-compiler_hash = "18da14e469da59edd068fd2031719fbda62c70b8b1a70b2abcde445621e3f985"
+headers_hash = "69e564b734068e6759eaac174c88b9d5ff8e2686c2558fa8adb389ea4978dc27"
+compiler_hash = "a5d9972e7c1dc56c7bfac3433ced39c7cbbb5984b9d1206fe734bbd539409a57"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5d7680"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "de29b44e05a3b718cff518610c70729b4f808da094573b54994eecb291d7477b"
+input_hash = "f4e4297dfd89db6f24f2f25e32bb3127beeb4a4822528340e59138a0eb64bc71"
 aligned_pairs = 147
 target_instructions = 162
 candidate_instructions = 162
@@ -132913,7 +132919,7 @@ hunks = 15
 similarity = 90.74074074074075
 status = "RELOC"
 writer = "test"
-measured_at = "2026-11-26T14:21:03+00:00"
+measured_at = "2026-12-05T18:11:05+00:00"
 
 ["GOLD.0x005d7cf0"]
 size = 747
@@ -252063,26 +252069,26 @@ name = "ls_SendGame"
 similarity = 98.44961240310077
 
 ["GOLDTL.0x005259f0".verification]
-source_hash = "42b5fb7051d281c8dcf64130465ab9a1165701e6afa86f934fcf3484aa6daa50"
+source_hash = "7ede8858993fd156c545f0d281d0e68c19ab5ba68e3f496ea69d53c26b272f0e"
 reference_hash = "aa592fb9ee1143107af78ee161d69741d90041013825a939221cd51bedfc8c3d"
 reference_size = "332"
-headers_hash = "28f5360d45bef775862ef1805d010aa894f753ac2073d19a77e1bec5b8770bad"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+headers_hash = "5a7f3a83c43e4393a23eb9126fa8a992647d46905f96438a59f66242c66b93ed"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5259f0"
 context_hash = ""
 defines = "(none)"
-input_hash = "6912e296f41ad30a9d2cb5d1ab09f69f16655ad0576375043773ece35212fe21"
+input_hash = "c5616d6ed12d19455e002cd3b7025c344646b0e729550e8b0e21fd047204ed3e"
 aligned_pairs = 127
 target_instructions = 129
 candidate_instructions = 129
 hunks = 2
 similarity = 98.44961240310077
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T11:56:28+00:00"
+writer = "test"
+measured_at = "2026-12-05T18:11:01+00:00"
 
 ["GOLDTL.0x00525b40"]
 size = 824
@@ -286615,26 +286621,26 @@ name = "ls_SaveNetworkGame"
 similarity = 90.74074074074075
 
 ["GOLDTL.0x005e41b0".verification]
-source_hash = "739d220f342b87a67a2846d11e9e3fa810f5544a911daef4ab34a4c87da5a14a"
+source_hash = "6a475d747731f3cbe249dca67066f9d31259fbfc2f4cd36aac401e658bdb3497"
 reference_hash = "5072069aa20f184fefd2472b77615b941d73fedea02be1d62708639f49da6135"
 reference_size = "567"
-headers_hash = "b54b2719233d412ff589c7fd5c2c375910ef2a82f496a9797873afec9a8d9311"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+headers_hash = "69e564b734068e6759eaac174c88b9d5ff8e2686c2558fa8adb389ea4978dc27"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5e41b0"
 context_hash = ""
 defines = "(none)"
-input_hash = "d0e4fb58d00bc9b36556afccbfda8ab8d6e7ee4f5c3c55dbf1f31d49e5ce7a0f"
+input_hash = "723c8766f039ebdfdc1a1af4b5ec080a5995c85446020ade0aa1b26ef82bc4ac"
 aligned_pairs = 147
 target_instructions = 162
 candidate_instructions = 162
 hunks = 15
 similarity = 90.74074074074075
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T11:56:30+00:00"
+writer = "test"
+measured_at = "2026-12-05T18:11:03+00:00"
 
 ["GOLDTL.0x005e4820"]
 size = 332
@@ -1003887,26 +1003893,26 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:59+00:00"
 
 ["GOLDDE.0x0050ecc0".verification]
-source_hash = "799b4d5628fca5bf694844526cd395649010e266c71adc86b2f062efa74e8cba"
+source_hash = "7ede8858993fd156c545f0d281d0e68c19ab5ba68e3f496ea69d53c26b272f0e"
 reference_hash = "6f42c800d4723fb636f70af013bca73020dc02671d05bb3d350fd6a0a63d727f"
 reference_size = "332"
-headers_hash = "236d1417d617a1523efb095d609bab2d53d85f79d520f8a2e879bb93a7df237a"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+headers_hash = "5a7f3a83c43e4393a23eb9126fa8a992647d46905f96438a59f66242c66b93ed"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x50ecc0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "c6e4d404f2eba26ad0219b278a226eab093f8481ff9ed4a6662823a3b3791b74"
+input_hash = "0d90878adfe44948c6546484e2878f31826e917644bde112005e8e766ddf5bd3"
 aligned_pairs = 127
 target_instructions = 129
 candidate_instructions = 129
 hunks = 2
 similarity = 98.44961240310077
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T15:52:59+00:00"
+writer = "test"
+measured_at = "2026-12-05T18:10:56+00:00"
 ["GOLDDE.0x005c15f0"]
 file = "src/Develop/DieGildeAddOn/loadsave/ls_AssignSavegameSlot.c"
 name = "ls_AssignSavegameSlot"
@@ -1060351,26 +1060357,26 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:53:02+00:00"
 
 ["GOLDDE.0x005c55c0".verification]
-source_hash = "8296def4650ae241f87fd2c94e6a39079768f9f450ee31dd90a0ba65eb2223f3"
+source_hash = "6a475d747731f3cbe249dca67066f9d31259fbfc2f4cd36aac401e658bdb3497"
 reference_hash = "04343a683de24ad0191d0383ef9b04ec22fabad9711b4f4b40d2ebde03901fa3"
 reference_size = "567"
-headers_hash = "63853ee33a6ddc17bdbba5a9ea07ab72d0fd73a9a03eeda235a7ceef284217c3"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+headers_hash = "69e564b734068e6759eaac174c88b9d5ff8e2686c2558fa8adb389ea4978dc27"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x5c55c0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "2ba97e19bd2c3f7179fb78946b6039a7779ad24ddb981bb40a2a8d20fa3923ba"
+input_hash = "7ac558fd238ff3a05f3ddd7168ad9d34c1412c8cd12295bdb2bdbab85c3a6984"
 aligned_pairs = 147
 target_instructions = 162
 candidate_instructions = 162
 hunks = 15
 similarity = 90.74074074074075
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T15:53:02+00:00"
+writer = "test"
+measured_at = "2026-12-05T18:10:54+00:00"
 ["GOLDDE.0x0050a800"]
 file = "src/Develop/Units/vfs/ls_SaveNodePools.c"
 name = "ls_SaveNodePools"
