@@ -1,5 +1,8 @@
 /* Game .bss that follows the CRT's. Historical gen_bss_layout.py output; generator removed. See docs/tooling-upstream.md. */
 
+#if defined(REBREW_SERVERDE)
+char g_gap_de_bss_late[976] = {0};
+#endif
 char g_gap_10035878[8] = {0};
 int gm_CurrentYear = 0;
 unsigned short g_current_hour = 0;
@@ -33,7 +36,11 @@ char g_entity_end[4] = {0};
 unsigned int g_player_record_dst = 0;
 char g_gap_1009b768[8] = {0};
 char * g_slot_array = 0;
+#if defined(REBREW_SERVERDE)
+char g_gap_1009b774[54448] = {0};
+#else
 char g_gap_1009b774[54460] = {0};
+#endif
 char* g_entity_type_table = 0;
 unsigned short* g_query_base = 0;
 int g_query_match_count = 0;
@@ -42,7 +49,11 @@ unsigned char g_city_records[84] = {0};
 unsigned int g_entity_slot_table[1] = {0};
 char g_gap_100a8c98[96] = {0};
 unsigned int g_player_record_src = 0;
+#if defined(REBREW_SERVERDE)
+char g_gap_100a8cfc[2832] = {0};
+#else
 char g_gap_100a8cfc[2836] = {0};
+#endif
 char g_gap_100a9810[16] = {0};
 char g_relationship_matrix_primary[589824] = {0};
 int g_manufacturer_types[25] = {0};
@@ -79,7 +90,11 @@ unsigned char g_connections[20] = {0};
 unsigned int g_player_slot_field = 0;
 char g_gap_101deb18[20058888] = {0};
 unsigned int g_player_slot_overflow = 0;
+#if defined(REBREW_SERVERDE)
+char g_gap_114ffe24[2507352] = {0};
+#else
 char g_gap_114ffe24[2507360] = {0};
+#endif
 int srv_MaxPlayers = 0;
 int srv_ListenPort = 0;
 int g_chain_id_start = 0;
@@ -101,5 +116,10 @@ int g_owner_window = 0;
 char g_gap_117660e4[28] = {0};
 char g_log_buffer[260] = {0};
 int g_log_file_handle = 0;
+#if defined(REBREW_SERVERDE)
+unsigned char _dpad_1009aca4[88];
+unsigned char _dpad_100a8cfc[2832];
+#else
 unsigned char _dpad_1009aca4[88];
 unsigned char _dpad_100a8cfc[2836];
+#endif

@@ -1,4 +1,5 @@
 /* Game .bss up to the CRT's. Historical gen_bss_layout.py output; generator removed. See docs/tooling-upstream.md. */
+#if !defined(REBREW_SERVERDE)
 #pragma comment(linker, "/include:_memmove")
 #pragma comment(linker, "/include:_srand")
 #pragma comment(linker, "/include:__ftol")
@@ -96,6 +97,11 @@
 #pragma comment(linker, "/include:_strcmp")
 #pragma comment(linker, "/include:_strcspn")
 #pragma comment(linker, "/include:_strpbrk")
+#endif
+
+#if defined(REBREW_SERVERDE)
+char g_gap_de_bss_head[12] = {0};
+#endif
 
 int m_TrackedCapacity = 0;
 int g_stat1 = 0;
@@ -116,7 +122,11 @@ char g_gap_10034677 = 0;
 int vfs_OpenStreamCount = 0;
 int g_connection_counter = 0;
 int srv_ShutdownRequested = 0;
+#if defined(REBREW_SERVERDE)
+char g_gap_10034684[3456] = {0};
+#else
 char g_gap_10034684[3460] = {0};
+#endif
 int g_sequence_counter = 0;
 int g_dynamic_count = 0;
 char g_gap_10035410[28] = {0};
