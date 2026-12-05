@@ -6,7 +6,7 @@
 
 | Task | Guide |
 | --- | --- |
-| Verify the server against its reference | [Server build and gate](build.md) |
+| Build and verify either server DLL | [English server and gate](build.md#build-the-server) · [German v2.06 server](build.md#build-the-german-server) |
 | Link and compare the clients | [Client comparison builds](../stubs/README.md) |
 | Choose work and see current measurements | [Current work](TODO.md) |
 | Read project rules and completion criteria | [AGENTS.md](../AGENTS.md), [objective](../goal.md) |
