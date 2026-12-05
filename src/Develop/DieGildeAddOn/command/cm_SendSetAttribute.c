@@ -1,10 +1,10 @@
-#include "Develop/DieGildeAddOn/command/command.h"
+#include "Develop/DieGildeAddOn/command/client_packet_builder.h"
+#include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include <string.h>
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 #pragma intrinsic(memcpy, memset)
 
-void cm_EnqueueClientPacket(void*);
 
 /* ADDRESS: GOLDDE 0x004b2d60 */
 void cm_SendSetAttribute(void)
@@ -12,6 +12,6 @@ void cm_SendSetAttribute(void)
 	char buf[0x9c];
 
 	buf[0] = cmdt_SET_ATTRIBUTE;
-	memcpy(buf + 0x10, cm_AttributePacketData, 0x7c);
-	cm_EnqueueClientPacket(buf);
+	memcpy(buf + 0x10, &cm_AttributePacketData, sizeof(cm_AttributePacketData));
+	cm_EnqueueClientPacket((struct pkt99*)buf);
 }

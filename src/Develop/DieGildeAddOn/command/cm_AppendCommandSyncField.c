@@ -1,9 +1,4 @@
-
-
-
-extern unsigned int cm_AttributePacketBytes;
-extern unsigned char g_aed224;
-extern char g_aed225[];
+#include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
 /* ADDRESS: GOLDDE 0x004b2110 */
 int cm_AppendCommandSyncField(unsigned char type, unsigned char count, short id, char* data)
@@ -19,8 +14,8 @@ int cm_AppendCommandSyncField(unsigned char type, unsigned char count, short id,
 	n = size + cm_AttributePacketBytes + 4;
 	if (n >= 0x77)
 		return 1;
-	p = g_aed225 + cm_AttributePacketBytes;
-	g_aed224++;
+	p = (char*)cm_AttributePacketData.data + cm_AttributePacketBytes;
+	cm_AttributePacketData.count++;
 	cm_AttributePacketBytes = n;
 	*p++ = type;
 	*p++ = count;

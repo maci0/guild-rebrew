@@ -3517,13 +3517,15 @@ section = ".data"
 section = ".data"
 
 ["GOLD.0x00a68c20"]
-file = "src/Develop/DieGildeAddOn/command/cm_RequestChangeAttribute.c"
+file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 name = "cm_AttributePacketData"
 kind = "GLOBAL"
-type = "char[]"
+type = "COMMAND_PACKET_DELTA"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:31:00+00:00"
+updated_by = "data"
+updated_at = "2026-12-05T10:10:31+00:00"
+storage_kind = "object"
+size = 124
 
 ["GOLD.0x00a68c20".verification]
 status = "DISPLACED"
@@ -3535,10 +3537,12 @@ measured_at = "2026-10-17T12:44:33+00:00"
 file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 name = "cm_SecondaryPacketDelta"
 kind = "GLOBAL"
-type = "char[]"
+type = "COMMAND_PACKET_DELTA"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:36:36+00:00"
+updated_by = "data"
+updated_at = "2026-12-05T10:10:31+00:00"
+storage_kind = "object"
+size = 124
 
 ["GOLD.0x00a68ca0".verification]
 status = "DISPLACED"
@@ -3547,13 +3551,15 @@ input_hash = "6d0d1167bd9b7d37cc4415f4c940eaaedb47ea1bdfc3b316c1245d90340bca9e"
 definition_hash = "a90592b93d53eac76974037ec5951fd31191e45d8e1d73c95a3291e9b194a72e"
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x00a68d2c"]
-file = "src/Develop/DieGildeAddOn/command/client_packet_builder.h"
+file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 name = "cm_PacketDeltaBase"
 kind = "GLOBAL"
-type = "char *"
+type = "char*"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:20:33+00:00"
+updated_by = "data"
+updated_at = "2026-12-05T10:10:31+00:00"
+storage_kind = "object"
+size = 4
 
 ["GOLD.0x00a68d2c".verification]
 status = "DISPLACED"
@@ -7421,13 +7427,15 @@ built_va = "0x9a5278"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00aed220"]
-file = "src/Develop/DieGildeAddOn/command/cm_RequestChangeAttribute.c"
+file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 name = "cm_AttributePacketData"
 kind = "GLOBAL"
-type = "char[]"
+type = "COMMAND_PACKET_DELTA"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:31:00+00:00"
+updated_by = "data"
+updated_at = "2026-12-05T10:10:28+00:00"
+storage_kind = "object"
+size = 124
 
 ["GOLDTL.0x00aed220".verification]
 status = "DISPLACED"
@@ -7441,10 +7449,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 name = "cm_SecondaryPacketDelta"
 kind = "GLOBAL"
-type = "char[]"
+type = "COMMAND_PACKET_DELTA"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:36:36+00:00"
+updated_by = "data"
+updated_at = "2026-12-05T10:10:28+00:00"
+storage_kind = "object"
+size = 124
 
 ["GOLDTL.0x00aed2a0".verification]
 status = "DISPLACED"
@@ -24618,13 +24628,15 @@ built_va = "0x70a51c"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x00aed32c"]
-type = "int"
+type = "char*"
 name = "cm_PacketDeltaBase"
-section = ".bss"
-file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterBank.c"
+section = ".data"
+file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (11 of 20 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:20:33+00:00"
+updated_by = "data"
+updated_at = "2026-12-05T10:10:28+00:00"
+storage_kind = "object"
+size = 4
 
 ["GOLDTL.0x00aed32c".verification]
 status = "DISPLACED"
@@ -30734,20 +30746,35 @@ section = ".data"
 ["GOLDDE.0x00a94e60"]
 kind = "GLOBAL"
 name = "cm_SecondaryPacketDelta"
-type = "char[]"
+type = "COMMAND_PACKET_DELTA"
 section = ".data"
+storage_kind = "object"
+size = 124
+file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
+updated_by = "data"
+updated_at = "2026-12-05T10:10:25+00:00"
 
 ["GOLDDE.0x00a94de0"]
 kind = "GLOBAL"
 name = "cm_AttributePacketData"
-type = "char[]"
+type = "COMMAND_PACKET_DELTA"
 section = ".data"
+storage_kind = "object"
+size = 124
+file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
+updated_by = "data"
+updated_at = "2026-12-05T10:10:25+00:00"
 
 ["GOLDDE.0x00a94eec"]
 kind = "GLOBAL"
 name = "cm_PacketDeltaBase"
-type = "int"
+type = "char*"
 section = ".data"
+storage_kind = "object"
+size = 4
+file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
+updated_by = "data"
+updated_at = "2026-12-05T10:10:25+00:00"
 
 ["GOLDDE.0x00a94ee4"]
 kind = "GLOBAL"
@@ -64071,7 +64098,9 @@ name = "cm_AttributePacketBytes"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-05T10:10:31+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLD.0x00a68d20"]
 type = "unsigned int"
@@ -64079,7 +64108,9 @@ name = "cm_SecondaryPacketBytes"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-05T10:10:31+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLD.0x00a68d30"]
 type = "int"
@@ -76164,7 +76195,9 @@ name = "cm_AttributePacketBytes"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-05T10:10:28+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLDTL.0x00aed320"]
 type = "unsigned int"
@@ -76172,7 +76205,9 @@ name = "cm_SecondaryPacketBytes"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-05T10:10:28+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLDTL.0x00aed330"]
 type = "int"
@@ -88320,7 +88355,9 @@ name = "cm_AttributePacketBytes"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-05T10:10:25+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/cm_BeginPacketFieldDelta.c"
 
 ["GOLDDE.0x00a94ee0"]
 type = "unsigned int"
@@ -88328,7 +88365,9 @@ name = "cm_SecondaryPacketBytes"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-05T10:10:25+00:00"
+storage_kind = "object"
+file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
 
 ["GOLDDE.0x00a94ef0"]
 type = "int"
@@ -106332,3 +106371,33 @@ kind = "DATA"
 note = "VC20XC00 is the eight-byte prefix of the stock LIBCMT exsup3.obj .text contribution. __except_handler3 begins at object offset eight. The relocated archive contribution matches the shipped DLL."
 updated_by = "data"
 updated_at = "2026-12-05T06:34:33+00:00"
+
+["GOLDDE.0x00a94ef4"]
+storage_kind = "object"
+type = "int*"
+name = "cm_SecondaryPacketSource"
+size = 4
+section = ".data"
+file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
+updated_by = "data"
+updated_at = "2026-12-05T10:10:25+00:00"
+
+["GOLDTL.0x00aed334"]
+storage_kind = "object"
+type = "int*"
+name = "cm_SecondaryPacketSource"
+size = 4
+section = ".data"
+file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
+updated_by = "data"
+updated_at = "2026-12-05T10:10:28+00:00"
+
+["GOLD.0x00a68d34"]
+storage_kind = "object"
+type = "int*"
+name = "cm_SecondaryPacketSource"
+size = 4
+section = ".data"
+file = "src/Develop/DieGildeAddOn/command/cm_BeginSecondaryPacketDelta.c"
+updated_by = "data"
+updated_at = "2026-12-05T10:10:31+00:00"

@@ -40,7 +40,6 @@ extern int g_game_speed_value;
 
 #ifndef REBREW_SERVER
 int cm_AreQueuedCommandsDone(void);
-extern char cm_AttributePacketData[];
 void cm_BeginCommandSync(void);
 void cm_BeginSecondaryPacketDelta(int* p);
 extern struct pkt99* cm_CommandQueueCount;
@@ -103,7 +102,6 @@ int cm_RunApsSparen(void);
 int cm_RunDummyBeruf(void);
 int cm_RunDummyUnversehrtheit(void);
 extern int cm_SaveRequestSlot;
-extern char cm_SecondaryPacketDelta[];
 int cm_SendAllocClientSpieler(int a, int b, short c, char d, int e, char f, char g, char* s1, char* s2);
 int cm_SendAllocCutscene(void* source);
 void cm_SendBlockCharacter(int entityId, int delta, int vacateOffices);

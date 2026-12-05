@@ -1,9 +1,11 @@
-#include "Develop/DieGildeAddOn/command/command.h"
-
-
+#include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include <string.h>
 
-#pragma intrinsic(memcpy, memset)
+#pragma intrinsic(memset)
+
+COMMAND_PACKET_DELTA cm_SecondaryPacketDelta;
+unsigned int cm_SecondaryPacketBytes;
+int* cm_SecondaryPacketSource;
 
 /* ADDRESS: GOLDDE 0x004b21f0 */
 void cm_BeginSecondaryPacketDelta(int* p)
@@ -11,11 +13,9 @@ void cm_BeginSecondaryPacketDelta(int* p)
 	int v;
 
 	v = p[1];
-	cm_SecondaryPacketDelta[4] = 0;
-	*(int*) cm_SecondaryPacketDelta = v;
-	memset(cm_SecondaryPacketDelta + 5, 0, 119);
-	*(int*) (cm_SecondaryPacketDelta + 0x80) = 0;
-	*(int*) (cm_SecondaryPacketDelta + 0x94) = (int) p;
+	cm_SecondaryPacketDelta.count = 0;
+	cm_SecondaryPacketDelta.id = v;
+	memset(cm_SecondaryPacketDelta.data, 0, sizeof(cm_SecondaryPacketDelta.data));
+	cm_SecondaryPacketBytes = 0;
+	cm_SecondaryPacketSource = p;
 }
-unsigned char _dpad_aed220[128];
-unsigned char _dpad_aed2a0[124];

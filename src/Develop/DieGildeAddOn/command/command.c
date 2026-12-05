@@ -1121,6 +1121,12 @@ void nt_Disconnect(void);
 #include "cm_BeginCommandSync.c"
 #include "cm_EndCommandSync.c"
 #include "cm_AreQueuedCommandsDone.c"
+#include "cm_BeginPacketFieldDelta.c"
+#include "cm_AppendPacketFieldDelta.c"
+#include "cm_AppendPacketFieldValue.c"
+#include "cm_AppendCommandSyncField.c"
+#include "cm_BeginSecondaryPacketDelta.c"
+#include "cm_AppendDesireDelta.c"
 #include "cm_EnqueueCommand.c"
 #include "cm_RecycleCommandQueueNode.c"
 #undef nt_FlushSend
@@ -1229,6 +1235,9 @@ int cm_ChkCutsceneReady();
 
 #if defined(REBREW_SERVERDE)
 #include "cm_StageRawPacketPayload.c"
+#include "cm_RequestChangeAttribute.c"
+#include "cm_SendSetAttribute.c"
+#include "cm_SendChangeDesire.c"
 #endif
 
 int(* g_dispatch_table[106])(unsigned char* pkt, int param) = {

@@ -1,11 +1,5 @@
-
-
-
+#include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include <string.h>
-
-extern unsigned int cm_AttributePacketBytes;
-extern unsigned char g_aed224;
-extern char g_aed225[];
 
 /* ADDRESS: GOLDDE 0x004b2080 */
 int cm_AppendPacketFieldValue(unsigned char type, unsigned char count, short id, void* data)
@@ -18,9 +12,9 @@ int cm_AppendPacketFieldValue(unsigned char type, unsigned char count, short id,
 	n = cm_AttributePacketBytes + type * count + 4;
 	if (n >= 0x77)
 		return 1;
-	p = g_aed225 + cm_AttributePacketBytes;
+	p = (char*)cm_AttributePacketData.data + cm_AttributePacketBytes;
 	cm_AttributePacketBytes = n;
-	g_aed224++;
+	cm_AttributePacketData.count++;
 	*p++ = type;
 	*p++ = count;
 	*(short*) p = id;

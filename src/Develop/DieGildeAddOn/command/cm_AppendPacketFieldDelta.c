@@ -1,13 +1,4 @@
-extern unsigned int cm_AttributePacketBytes;
-struct msgbuf_4c4570 {
-	unsigned char n;
-	unsigned char data[0x77];
-};
-// SIZE 0x78
-
-extern unsigned char g_aed224;
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
-
 
 /* ADDRESS: GOLDTL 0x004c4570 */
 /* ADDRESS: GOLDDE 0x004b1f80 */
@@ -23,9 +14,9 @@ int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned 
 	need = count * size + cm_AttributePacketBytes + 4;
 	if (need >= 0x77)
 		return 1;
-	p = (*(struct msgbuf_4c4570*)&g_aed224).data + cm_AttributePacketBytes;
+	p = cm_AttributePacketData.data + cm_AttributePacketBytes;
 	cm_AttributePacketBytes = need;
-	(*(struct msgbuf_4c4570*)&g_aed224).n++;
+	cm_AttributePacketData.count++;
 	*p++ = size;
 	*p++ = count;
 	*(unsigned short*) p = off;

@@ -38000,3 +38000,5 @@ Evidence: match counts unchanged (Collect/Place NEAR_MATCHING 752/758 and
 commit time; clients link after stub dedupe.
 
 Decision owner: user readability/structure goal.
+
+- 2026-12-05 | German server reconstruction requested by maci. Recovered both 124-byte field-delta buffers, their byte counters and source pointers from the three original clients. Removed three manual padding arrays and their duplicate client storage stubs. Six builders and three senders reproduce 1,040 aligned bytes in each client with every operand resolved. The canonical build and a fresh source snapshot produced the same German DLL. Its sole differences from the reference are at 0x260 and 0x261, with the linker reserving 60,564 of 61,236 bytes. All 314 German functions, 775 data rows and 3,099 live relocations passed. Both clients linked, the English DLL passed its identity gate, all five lints were clear and 120 tests plus nine subtests passed. The German linker discarded the nine bodies, so their original inclusion remains inferred.

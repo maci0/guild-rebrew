@@ -30,13 +30,10 @@ unsigned char ch_DefaultMirrorFlag = 0;
 char ch_MorphAnimFmt[1] = {0};
 
 char ch_StepSampleName[1] = {0};
-char cm_AttributePacketData[1] = {0};
 int cm_CrimeEvidenceLinks[2048] = {0};
 int cm_CrimeRecords[512] = {0};
 unsigned char cm_IncomingPacketData[1] = {0};
 unsigned int cm_LoadBufOffset = 0;
-int cm_PacketDeltaBase = 0;
-char cm_SecondaryPacketDelta[1] = {0};
 int cut_ActivePlayerEntity = 0;
 int cut_CombatCancelledEntity = 0;
 int cut_CombatResolved = 0;
