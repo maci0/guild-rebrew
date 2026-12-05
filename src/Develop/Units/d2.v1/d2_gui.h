@@ -497,7 +497,7 @@ void d2_OpenUeberfallDialog(char* a);
 extern char * d2_OverlaySprites[];
 void d2_PauseTutorialUpdates(void);
 extern int d2_PlayerStatsActiveTab;
-extern unsigned char d2_PlotRadius;
+#include "d2_plot_radius.h"
 void d2_PollRadioSlotControl(int* p);
 void d2_PollRadioSlots(void);
 int d2_PollTutorialVoiceDone(void);
