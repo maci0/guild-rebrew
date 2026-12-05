@@ -5,7 +5,6 @@ extern int ahm_DrawSlotYStep;
 extern int ahm_DrawSlotXCursor;
 extern int ahm_DrawSlotXStep;
 extern int ahm_PlayerPrototypeDrawIdx;
-extern ALCHEMY_DRAW_SLOT ahm_DrawSlots[3];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 

@@ -7,7 +7,6 @@ extern int ahm_DrawSlotXCursor;
 extern int ahm_DrawSlotXStep;
 extern int ahm_PlayerPrototypeDrawIdx;
 extern int ahm_AlchemyRngSeed;
-extern ALCHEMY_DRAW_SLOT ahm_DrawSlots[3];
 
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 

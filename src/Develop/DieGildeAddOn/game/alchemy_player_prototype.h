@@ -30,6 +30,9 @@ typedef struct {
 	int b;
 } ALCHEMY_RECIPE_PROTOTYPE;
 // SIZE 0xc
+extern ALCHEMY_DRAW_SLOT ahm_DrawSlots[3];
+ALCHEMY_DRAW_SLOT* ahm_GetDrawSlot(int i);
+int ahm_CalcRecipeScore(ALCHEMY_DRAW_SLOT* slot);
 void ahm_ClearDrawSlot(ALCHEMY_DRAW_SLOT* slot);
 ALCHEMY_RECIPE_PROTOTYPE* ahm_FindRecipePrototypeByKey(int key);
 float ahm_CalcResearchStep(char* actor, ALCHEMY_RECIPE_PROTOTYPE* recipe, int* maxDuration);

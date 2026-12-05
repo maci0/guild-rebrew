@@ -3,7 +3,6 @@
 
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 
-extern ALCHEMY_DRAW_SLOT ahm_DrawSlots[3];
 
 /* ADDRESS: GOLDDE 0x004da4c0 */
 void ahm_ClearDrawSlot(ALCHEMY_DRAW_SLOT* slot)

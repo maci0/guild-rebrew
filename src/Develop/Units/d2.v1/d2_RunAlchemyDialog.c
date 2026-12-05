@@ -10,8 +10,6 @@ extern int d2_WindowMetricsView[1];
 #endif
 
 int gm_FindOrAllocHeadSet(int, int);
-void * ahm_GetDrawSlot(int);
-int ahm_CalcRecipeScore(void *);
 void * d2_LoadForm(int, int, void *);
 void d2_SetOverlayAnimation(int, int);
 void d2_CenterDialogWindows(void *);
@@ -42,7 +40,7 @@ void d2_RunAlchemyDialog(char* a0)
 	char msg[992];
 	char buf[256];
 	unsigned int pt[2];
-	void *rec[3];
+	ALCHEMY_DRAW_SLOT* rec[3];
 	int val[3];
 	int item[3];
 	int count;
@@ -59,14 +57,14 @@ void d2_RunAlchemyDialog(char* a0)
 	unsigned int exp;
 	int *fields;
 	int *ent;
-	char *rp;
+	ALCHEMY_DRAW_SLOT* rp;
 
 	memset(rec, 0, sizeof(rec));
 	count = 0;
 	pt[0] = gm_FindOrAllocHeadSet(0, 0x52);
 	for (i = 0; i < 3; i++) {
 		r = ahm_GetDrawSlot(i);
-		if (*(int *)r != 0) {
+		if (((ALCHEMY_DRAW_SLOT*) r)->active != 0) {
 			rec[count] = r;
 			val[count] = ahm_CalcRecipeScore(r);
 			count++;
@@ -105,7 +103,7 @@ void d2_RunAlchemyDialog(char* a0)
 			d2_AddToRadioGroup(idx, item[i]);
 			r = rec[off / 4];
 			rp = r;
-			io_FormatTextBuffer(buf, 0x68b3f8, *(unsigned int *)(0x14b5908 + *(int *)(rp + 0x10) * 4), *(unsigned int *)(0x14b596c + *(int *)(rp + 0x14) * 4));
+			io_FormatTextBuffer(buf, 0x68b3f8, *(unsigned int *)(0x14b5908 + rp->y * 4), *(unsigned int *)(0x14b596c + rp->x * 4));
 			id = d2_EqualizeWindowButtonWidths(0, y - 0x30, buf, keep);
 			base = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
@@ -117,26 +115,26 @@ void d2_RunAlchemyDialog(char* a0)
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
 			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0x50;
 			d2_SetElementFont(id, 0x54);
-			d2_DrawSegmentedBar(0x8c, y - 0x1a, *(unsigned char *)(rp + 4), 0x4df);
+			d2_DrawSegmentedBar(0x8c, y - 0x1a, (unsigned char) rp->v.b, 0x4df);
 			io_FormatTextBuffer(buf, 0x679060, *(unsigned int *)0x14b58ec);
 			id = d2_EqualizeWindowButtonWidths(0x50, y - 0xd, buf, keep);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
 			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0x50;
 			d2_SetElementFont(id, 0x54);
-			d2_DrawSegmentedBar(0x8c, y - 0xd, *(unsigned char *)(rp + 5), 0x4df);
+			d2_DrawSegmentedBar(0x8c, y - 0xd, (unsigned char) rp->v.c, 0x4df);
 			io_FormatTextBuffer(buf, 0x679060, *(unsigned int *)0x14b58f0);
 			id = d2_EqualizeWindowButtonWidths(0x50, y, buf, keep);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
 			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0x50;
 			d2_SetElementFont(id, 0x54);
-			d2_DrawSegmentedBar(0x8c, y, *(unsigned char *)(rp + 6), 0x4df);
+			d2_DrawSegmentedBar(0x8c, y, (unsigned char) rp->v.d, 0x4df);
 			io_FormatTextBuffer(buf, 0x679060, *(unsigned int *)0x14b58f4);
 			id = d2_EqualizeWindowButtonWidths(0x50, y + 0xd, buf, keep);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
 			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0x50;
 			d2_SetElementFont(id, 0x54);
-			d2_DrawSegmentedBar(0x8c, y + 0xd, *(unsigned char *)(rp + 7), 0x4df);
-			io_FormatTextBuffer(buf, 0x403f, *(unsigned char *)(rp + 8));
+			d2_DrawSegmentedBar(0x8c, y + 0xd, (unsigned char) rp->v.e, 0x4df);
+			io_FormatTextBuffer(buf, 0x403f, (unsigned char) rp->v.k);
 			id = d2_EqualizeWindowButtonWidths(0xfa, y - 0x1b, buf, keep);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
 			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0xfa;
@@ -144,7 +142,7 @@ void d2_RunAlchemyDialog(char* a0)
 			id = d2_EqualizeWindowButtonWidths(0xfa, y - 0xe, buf, keep);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
 			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0xfa;
-			io_FormatTextBuffer(buf, 0x4041, *(int *)(rp + 0xc) * 2 + 0x9a8);
+			io_FormatTextBuffer(buf, 0x4041, rp->v.f * 2 + 0x9a8);
 			id = d2_EqualizeWindowButtonWidths(0xfa, y - 1, buf, keep);
 			ent = (int *)((unsigned int)d2_Controls + id * 0x2f4);
 			ent[0x18 / 4] = *(int *)((char*) d2_WindowMetricsView + keep * 0x3cc) - 0xfa;
