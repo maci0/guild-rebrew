@@ -1,12 +1,11 @@
+#include "Develop/Units/vfs/vfs.h"
+
 extern char str_rb[3];
-extern int vfs_RootDir;
-void* vfs_Tfopen(const char*, const char*, void*);
+extern struct VFS_DIR* vfs_RootDir;
 int vfs_ReadData(char* buf, int size, int count, char* stream);
-long fcn_00430c50(char* a);
 int vfs_ReadStreamToken(void* h);
 int fcn_004011f0(void* a, void* x);
 int vfs_fseek(char* s, int off, int whence);
-void CloseVfsStream(void* f);
 
 /* ADDRESS: GOLDTL 0x0044f010 */
 int vfs_SeekFastChunkOffset(char* a1)
@@ -16,7 +15,7 @@ int vfs_SeekFastChunkOffset(char* a1)
 	int result;
 	int marker;
 
-	stream = vfs_Tfopen(a1, str_rb, *(void**) &vfs_RootDir);
+	stream = vfs_Tfopen(a1, str_rb, vfs_RootDir);
 	if (stream == 0)
 		return -1;
 	vfs_ReadData((char*) &local[1], 4, 1, stream);

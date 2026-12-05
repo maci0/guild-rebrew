@@ -863354,29 +863354,29 @@ kind = "FUNCTION"
 updated_by = "rename"
 updated_at = "2026-11-27T13:44:51+00:00"
 status = "RELOC"
-similarity = 100.0
+similarity = 98.7012987012987
 
 ["GOLDTL.0x0044f010".verification]
-source_hash = "273ca1e87c8999de751d840fa8c47f4b834ec862a1de12ea0d1350dc30e6c043"
+source_hash = "276b9bb223e753e2139cc277d7147c12239f5eb389c921722146d3ea6ad350d0"
 reference_hash = "764822bf7ee0a239e24326714d76307bfe7150bcefc7c79cef99e9f23e235e80"
 reference_size = "205"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "0a9ba95be2f4ffdd4bfc1fc20b832df1256e19788d1dd1d7f61345e670ed4c4c"
+headers_hash = "8b218953346edce0a7306ce6237f6cc2eb93092a5b49e8157665242ad9d21a0a"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x44f010"
 context_hash = ""
 defines = "(none)"
-input_hash = "ecb5ae7c02394e84c35662c0dc58293959e6c12855ccbcb8f05fbece8def8bca"
-aligned_pairs = 77
+input_hash = "2f4d4766975a41b633c2fad4529dde88a6401715b7fef3b04c923612700da18c"
+aligned_pairs = 76
 target_instructions = 77
 candidate_instructions = 77
-hunks = 0
-similarity = 100.0
-writer = "verify"
+hunks = 1
+similarity = 98.7012987012987
 status = "RELOC"
-measured_at = "2026-11-28T11:56:25+00:00"
+writer = "test"
+measured_at = "2026-12-05T18:58:57+00:00"
 
 [["GOLDTL.0x0044f010".status_history]]
 old_status = "NEAR_MATCHING"
