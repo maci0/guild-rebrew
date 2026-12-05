@@ -6,7 +6,6 @@ extern char str_ls_tmp[];
 
 void d2_SetBackdropResource(int);
 void ls_CaptureSavePreview(void);
-void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 unsigned char* m_alloc(int, char*);
 void gfx_UnpackPixelRgb(int, unsigned char*, unsigned char*, unsigned char*);
 int vfs_fwrite(void*, int, int, void*);

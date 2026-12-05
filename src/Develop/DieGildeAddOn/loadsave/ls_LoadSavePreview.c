@@ -6,7 +6,6 @@ typedef struct VFS_DIR VFS_DIR;
 extern VFS_DIR* vfs_RootDir;
 extern char str_ls_tmp[];
 
-void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 unsigned char* m_alloc(int, char*);
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 unsigned short d2_PackColorForPixelFormat(unsigned char, unsigned char, unsigned char);
