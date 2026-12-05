@@ -22,6 +22,7 @@
 /INCLUDE:__fpmath
 /INCLUDE:__cfltcvt_init
 /INCLUDE:_srand
+/INCLUDE:_toupper
 /INCLUDE:_memmove
 /INCLUDE:__beginthread
 /INCLUDE:__ftol
@@ -50,10 +51,8 @@
 /INCLUDE:__global_unwind2
 /INCLUDE:__cfltcvt_tab
 /INCLUDE:___init_dummy
-/INCLUDE:_toupper
 /INCLUDE:__pctype
 /INCLUDE:___mb_cur_max
-/INCLUDE:__XcptActTab
 /INCLUDE:__except_handler3
 /INCLUDE:__write
 /INCLUDE:_memcpy
@@ -64,11 +63,14 @@
 /INCLUDE:__ms_p5_test_fdiv
 /INCLUDE:__forcdecpt
 /INCLUDE:___crtLCMapStringA
+/INCLUDE:__isctype
 /INCLUDE:_strcpy
 /INCLUDE:_calloc
+/INCLUDE:__XcptActTab
 /INCLUDE:__setenvp
 /INCLUDE:__setargv
 /INCLUDE:___crtGetEnvironmentStringsA
+/INCLUDE:__FF_MSGBANNER
 /INCLUDE:__fcloseall
 /INCLUDE:__alloc_osfhnd
 /INCLUDE:__isatty
