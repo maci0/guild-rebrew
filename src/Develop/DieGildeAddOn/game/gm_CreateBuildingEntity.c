@@ -38,7 +38,7 @@ typedef struct {
 	char* name;
 	char* unknown04;
 	char* alias[12];
-} BuildingNames5043d0;
+} BUILDING_NAME_ROW;
 /* SIZE 0x38 */
 
 /* Plot record allocated for type 0x1e. */
@@ -52,7 +52,7 @@ typedef struct {
 #pragma pack(pop)
 
 /* View of the native Gold building-name table, not new storage. */
-#define BUILDING_NAMES ((BuildingNames5043d0*)0x143b3f8)
+#define BUILDING_NAMES ((BUILDING_NAME_ROW*)0x143b3f8)
 
 /* Inferred name; native Gold building allocation and initialization. */
 /* ADDRESS: GOLD 0x00501580 */
