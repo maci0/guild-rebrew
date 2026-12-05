@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 
 #include <string.h>
@@ -13,7 +14,7 @@ int gm_GetLawEntry(int idx, void* dst)
 	if (idx >= 0x1d) {
 		return 0;
 	}
-	memcpy(dst, (void*) (gm_LawEntries + idx * 36), 36);
+	memcpy(dst, &((GM_LAW_ENTRY*)gm_LawEntries)[idx], sizeof(GM_LAW_ENTRY));
 	return 1;
 }
 
@@ -36,7 +37,7 @@ int gm_ApplyLawChange(char* msg)
 	if (gm_GetLawEntry(*(unsigned char*) (msg + 4), rec) == 0) {
 		return 0;
 	}
-	*(int*) (gm_LawEntries + *(unsigned char*) (msg + 4) * 36 + 0x18) = *(int*) (msg + 5);
+	((GM_LAW_ENTRY*)gm_LawEntries)[*(unsigned char*) (msg + 4)].value = *(int*) (msg + 5);
 	if (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id != *(int*) msg) {
 		entity = gm_LookupEntityRecordById(*(int*) msg);
 		if (entity != 0) {
