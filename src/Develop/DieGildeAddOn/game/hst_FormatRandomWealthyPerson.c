@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 #include <stdlib.h>
-extern unsigned char g_slot_table[414720];
+extern unsigned char g_slot_table[];
 
 void* gm_LookupEntityRecordById(int id);
 void io_FormatTextBuffer(void* output, int format, ...);

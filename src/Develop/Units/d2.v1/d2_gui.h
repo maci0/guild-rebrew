@@ -30,8 +30,8 @@ typedef struct D2_BILD_GROESSE {
 #include "Develop/Units/d2.v1/gold_gui.h"
 typedef GuiEnt D2_GUI_ITEM;
 extern GuiEnt* d2_Controls;
-extern short d2_ScreenHeight;
-extern short d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 #else
 /* // SIZE 0x2f4 */
 typedef struct D2_CONTROL_TL {
@@ -134,8 +134,8 @@ typedef struct D2_GUI_ITEM {
     char pad8c[0x2f4 - 0x8c];
 } D2_GUI_ITEM;
 extern char* d2_Controls;
-extern int d2_ScreenHeight;
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 #endif
 
 extern char* d2_FileObjTable;
@@ -497,7 +497,7 @@ void d2_OpenUeberfallDialog(char* a);
 extern char * d2_OverlaySprites[];
 void d2_PauseTutorialUpdates(void);
 extern int d2_PlayerStatsActiveTab;
-extern unsigned char d2_PlotRadius;
+#include "d2_plot_radius.h"
 void d2_PollRadioSlotControl(int* p);
 void d2_PollRadioSlots(void);
 int d2_PollTutorialVoiceDone(void);

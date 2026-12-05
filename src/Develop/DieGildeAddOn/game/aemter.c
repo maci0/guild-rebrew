@@ -23,7 +23,7 @@ extern double dbl_0_2;
 #endif
 
 #if !defined(REBREW_SERVER)
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 #endif
 
 extern char g_office_slots[0x3f0];

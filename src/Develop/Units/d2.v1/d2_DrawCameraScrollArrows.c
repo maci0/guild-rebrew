@@ -12,13 +12,13 @@ extern int d2_ScreenSurface;
 extern int d2_CenterX;
 extern int d2_DialogCenterY;
 #ifdef REBREW_GOLD
-extern short d2_ScreenHeight;
-extern short d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 #define SCREEN_H d2_ScreenHeight
 #define SCREEN_W d2_ViewportWidth
 #else
-extern int d2_ScreenHeight;
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 #define SCREEN_H d2_ScreenHeight
 #define SCREEN_W d2_ViewportWidth
 #endif

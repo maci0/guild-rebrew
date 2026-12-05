@@ -2,8 +2,8 @@
 #include <math.h>
 
 extern char d2_KanoneShiftSpeedKey;
-extern int d2_ScreenHeight;
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 extern float flt_1_0;
 extern float flt_0_0;
 extern float flt_0_8;

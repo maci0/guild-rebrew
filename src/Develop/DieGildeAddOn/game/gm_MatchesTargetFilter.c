@@ -1,4 +1,4 @@
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 extern void* gm_CityEntity;
 
 int gm_LookupEntityRecordById(int);

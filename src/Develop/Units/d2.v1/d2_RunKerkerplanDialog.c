@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern unsigned char g_slot_table[414720];
+extern unsigned char g_slot_table[];
 
 int gm_QueryEntities(int container_id, int arg_count, ...);
 int d2_LoadForm(int, int, char*);

@@ -20,7 +20,7 @@ void d2_MoveElement(short x, short y, int slot);
 #else
 extern char d2_ScreenHalfWidth[];
 extern char d2_UiCenterScale[];
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 void d2_PositionControl(int, int, int);
 #include "Develop/client_types.h"
 typedef D2_FORM_RECORD Obj;

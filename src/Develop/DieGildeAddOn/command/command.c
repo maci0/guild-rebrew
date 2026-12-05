@@ -56,7 +56,7 @@ unsigned short* gm_StartFilteredEntitySearch(int, ...);
 char* gm_AllocObjekt(int, int, int);
 extern int rand(void);
 
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 
 char* gm_AllocObjekt(int, int, int);
 
@@ -1101,13 +1101,14 @@ typedef struct ChainNode {
 #pragma pack(pop)
 
 #if defined(REBREW_SERVERDE)
+#include <winsock2.h>
 /* The client and server network units use different names for the same fields. */
 #define nt_ConnectionClosed nt_Closed
 #define nt_ClientSocket nt_Socket
 #define nt_SendBuffer nt_SendCmd
 #define nt_CloseClientConnection nt_Disconnect
 #define nt_FlushSend nt_Send
-extern unsigned int nt_Socket;
+extern SOCKET nt_Socket;
 int nt_Send(void);
 void nt_Disconnect(void);
 #include "cm_InitCommandQueue.c"

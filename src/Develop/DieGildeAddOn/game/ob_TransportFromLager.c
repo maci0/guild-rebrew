@@ -15,7 +15,7 @@ extern Slot_778da0 d2_TradeCartUiSlots[16];
 
 extern char* g_entity_type_table;    /* 0x00868050 */
 #include "Develop/DieGildeAddOn/game/game_player.h"      /* 0x00774970 */
-extern unsigned char g_slot_table[2]; /* 0x007f4ca0 */
+extern unsigned char g_slot_table[]; /* 0x007f4ca0 */
 extern float flt_1;                  /* 0x006628a0 */
 extern float flt_0_0;               /* 0x006628a8 */
 extern double dbl_1_0;               /* 0x006629c8 */

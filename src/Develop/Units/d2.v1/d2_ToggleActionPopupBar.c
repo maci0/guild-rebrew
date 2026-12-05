@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #ifndef REBREW_GOLD
-extern int d2_ScreenHeight;
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 #endif
 extern int d2_ActionPopupCount;
 extern int d2_ActionPopupSelectedIndex;

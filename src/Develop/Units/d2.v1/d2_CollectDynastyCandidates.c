@@ -44,7 +44,7 @@ int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 Node* he_fn_Handlung(void);
 Node* he_StartHandlungSearch(int, int, int);
 
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 
 
 #if defined(REBREW_GOLD)

@@ -1,5 +1,5 @@
 #include <stdio.h>
-extern unsigned char g_slot_table[414720];
+extern unsigned char g_slot_table[];
 
 #ifndef REBREW_GOLD
 extern char str_he_AllocNone_Invalid_HE_Type[];

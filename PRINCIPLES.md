@@ -2,8 +2,8 @@
 
 ## 1. Idempotency First
 
-Repeating a command with unchanged inputs must be safe. Identical writes preserve
-content and timestamps; retries must not destroy evidence.
+Commands must safely repeat on unchanged inputs. Identical writes preserve
+content and timestamps. Retries must preserve evidence.
 
 ## 2. Config-Driven Execution
 
@@ -24,7 +24,8 @@ byte verdict. Placeholder-size results must not erase an existing STUB.
 
 ## 5. Byte-Identical Ground Truth
 
-Use complete reference/object/raw-image comparisons for the corresponding claim.
+Support each claim with the corresponding complete reference/object/raw-image comparison.
+Preserve the raw link and measure reference-derived postlink changes separately.
 A score, rename or comment edit earns no verdict; reverify changed inputs.
 
 ## 6. Safe by Default (Shadow Workspaces)
@@ -95,5 +96,4 @@ separate. Never hand-edit managed stores or put STATUS in C.
 
 Source rewrites use atomic replacement. Local TOML and SQLite stores use
 locked writes and return to mode `0444`. PostgreSQL uses database permissions.
-Atomicity covers each published file or store. Operations spanning several
-files need their own coordination.
+Atomicity covers each published file or store. Coordinate multi-file operations separately.

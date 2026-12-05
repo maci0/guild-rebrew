@@ -19,8 +19,8 @@ void d2_CloseWindow(int);
 
 #if defined(REBREW_GOLD)
 
-extern short d2_ScreenHeight;
-extern short d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 
 /* ADDRESS: GOLD 0x005d7cf0 */
 void d2_ShowCreditsScreen(void)
@@ -90,8 +90,8 @@ void d2_ShowCreditsScreen(void)
 
 #else
 
-extern int d2_ScreenHeight;
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 extern Win_1015f40 d2_Windows[0x60];
 
 /* ADDRESS: GOLDTL 0x005e4970 */

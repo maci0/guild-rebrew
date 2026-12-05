@@ -84,8 +84,8 @@ extern int d2_DirtyMaxX;
 extern int d2_DirtyMaxY;
 extern int d2_DirtyMinX;
 extern int d2_DirtyMinY;
-extern int d2_ScreenHeight;
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 extern int d3_ViewportLeft_2;
 extern int d3_ViewportTop_2;
 extern int d3_ViewportRight_2;

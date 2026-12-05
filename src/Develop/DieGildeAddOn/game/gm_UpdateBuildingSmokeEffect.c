@@ -3,7 +3,7 @@ extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int lpGebaeudePROT;
 extern int d3_CurrentContextIndex;
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern float gm_BuildingOpenHours[];
 extern float gm_BuildingCloseHours[];

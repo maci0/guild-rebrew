@@ -32,7 +32,7 @@ int shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, unsigned c
 #else
 extern char* d2_CurrentFontBank;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 extern int d2_DefaultFontSpacing;
 extern int d2_LastTextHeight;
 extern int d2_LastTextWidth;

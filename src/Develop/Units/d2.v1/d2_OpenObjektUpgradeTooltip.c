@@ -16,10 +16,10 @@ typedef struct D2_WIN {
 	int slot;
 	char pad270[0x3c4 - 0x270];
 } D2_WIN;
-extern short d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #define D2_FORM_STRIDE 684
 #else
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #define D2_FORM_STRIDE 700
 #endif
 extern D2_FORM_RECORD d2_Forms[];

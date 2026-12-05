@@ -2,7 +2,7 @@
  * and the averaged fill level, then updates the row's animation values. */
 
 extern int gm_QueuedCommandCount;
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 extern int cm_PacketDeltaBase;
 extern double dbl_1_0_alt;
 #include "Develop/DieGildeAddOn/game/game_data.h"

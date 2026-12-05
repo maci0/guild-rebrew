@@ -121,8 +121,8 @@ typedef struct
 extern Win_1015f40 d2_Windows[0x60];
 extern char* d2_Controls;
 extern char* d2_FileObjTable;
-extern int d2_ScreenHeight;
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 
 fcn_0046eda0_Surf* d2_CreateSurface(fcn_0046eda0_Desc* d, int kind);
 void d2_BlitSurfaceToSurface(int a1, int a2, int w, int h, fcn_0046eda0_Surf* src, int a6, int a7, fcn_0046eda0_Surf* dst);

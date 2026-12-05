@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 float gm_RandomFloat01(void);
 void cm_RequestCopyEntityData(int, int, int, int);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);

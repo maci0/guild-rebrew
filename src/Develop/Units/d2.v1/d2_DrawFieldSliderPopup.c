@@ -31,8 +31,8 @@ void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
 void d2_SelectFont(int font);
 void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
 #if !defined(REBREW_GOLD)
-extern int d2_ScreenHeight;
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 #endif
 #if defined(REBREW_GOLD)
 typedef struct
@@ -53,8 +53,8 @@ typedef struct
 } D2_POPUP_ELEMENT_GOLD;
 
 extern char* d2_Controls;
-extern short d2_ScreenHeight;
-extern short d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 extern short io_CursorYGold;
 
 D2_POPUP_GLYPH_GOLD* d2_GetResourceBankEntry(char* font, int c);

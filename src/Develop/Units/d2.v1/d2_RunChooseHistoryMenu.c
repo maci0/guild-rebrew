@@ -9,8 +9,8 @@ extern char g_7e2430[5];
 extern char d2_PlayerProfession;
 extern int g_14abee0[];
 extern int d2_DialogCloseRequested;
-extern int d2_ViewportWidth;
-extern int d2_ScreenHeight;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 int d3_SelectSceneContext();
 int d2_CreateRadioGroup();
 int d2_AddToRadioGroup();

@@ -15,7 +15,7 @@ typedef struct {
 
 extern int d2_PersonPanelPortraitId;
 #ifndef REBREW_GOLD
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 extern int g_14b5f10;
 #include "Develop/DieGildeAddOn/game/game_player.h"

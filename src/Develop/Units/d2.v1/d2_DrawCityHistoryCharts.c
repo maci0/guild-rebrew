@@ -1,6 +1,8 @@
 extern char str_fmt_i[];
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
+/* Native chart code updates only the low byte of the plot radius. */
+#define PLOT_RADIUS_BYTE (*(unsigned char*) &d2_PlotRadius)
 extern int d2_WindowMetricsView;
 extern int g_1015f50;
 #ifndef REBREW_GOLD
@@ -72,16 +74,16 @@ void d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int win)
 	float y;
 
 	m = 0;
-	saved = d2_PlotRadius;
+	saved = PLOT_RADIUS_BYTE;
 	d2_ClearPaintbox();
 	d2_ClearWindowChildren(win, 1);
-	d2_PlotRadius = 1;
+	PLOT_RADIUS_BYTE = 1;
 	w = CHART_WINDOW_WIDTH;
 	h = CHART_WINDOW_HEIGHT;
 	step = (w - 0x69) / 16;
 	if (flags & 1)
 		m = d2_DrawHistoryGraph(*(Arg *) &g, w - 1, h);
-	d2_PlotRadius = 1;
+	PLOT_RADIUS_BYTE = 1;
 	if (flags & 2)
 		d2_DrawMoodHistoryGraph(*(Arg *) &g, w - 1, h);
 	if (flags & 4)
@@ -90,7 +92,7 @@ void d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int win)
 		d2_DrawYellowHistoryGraph(*(GRAPH_VALUE *) &g, w - 1, h);
 	if (flags & 0x10)
 		d2_DrawMagentaHistoryGraph(*(GRAPH_VALUE *) &g, w - 1, h);
-	d2_PlotRadius = 0;
+	PLOT_RADIUS_BYTE = 0;
 	d2_DrawLine(0x2d, 8, 0x2d, h - 0x13, 0x10, 0x10, 0x10);
 	d2_DrawLine(0x2d, h - 0x13, w - 0x3b, h - 0x13, 0x10, 0x10, 0x10);
 	y = (float) h - flt_30_0;
@@ -152,5 +154,5 @@ void d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int win)
 		id = d2_EqualizeWindowButtonWidths(0x2d, h - 0xd, loc.buf, d2_CurrentWindowId);
 		CHART_WIDTH = d;
 	}
-	d2_PlotRadius = saved;
+	PLOT_RADIUS_BYTE = saved;
 }

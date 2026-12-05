@@ -15,10 +15,10 @@ struct ctlinfo {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #ifndef REBREW_GOLD
-extern int d2_ScreenHeight;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #ifndef REBREW_GOLD
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 extern float d3_ViewportZFar;
 extern char str_Misc_Loading_net[];
@@ -41,10 +41,10 @@ int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
 void d2_RenderAndPresentFrame(void);
 #include "Develop/DieGildeAddOn/game/client_timer.h"
 #ifdef REBREW_GOLD
-extern short d2_ScreenHeight;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #ifdef REBREW_GOLD
-extern short d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 void d2_LoadingScreenTimerCallback(void);
 

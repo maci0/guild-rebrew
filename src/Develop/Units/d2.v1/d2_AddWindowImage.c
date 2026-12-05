@@ -19,19 +19,19 @@ extern GOLD_GUI_WINDOW d2_Windows[];
 extern GuiEnt* d2_Controls;
 #endif
 #ifdef REBREW_GOLD
-extern short d2_ScreenHeight;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #ifdef REBREW_GOLD
-extern short d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
 #endif
 #ifndef REBREW_GOLD
-extern int d2_ScreenHeight;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #ifndef REBREW_GOLD
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 extern char s_67d420[];
 

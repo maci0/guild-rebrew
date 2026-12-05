@@ -32,7 +32,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 extern int g_14b5650;
 extern int g_14b5674;
 extern int he_GraveSlotTextIds[];

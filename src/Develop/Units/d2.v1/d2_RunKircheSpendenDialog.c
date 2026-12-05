@@ -7,7 +7,7 @@
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_s_s_2[];
-extern unsigned char g_slot_table[414720];
+extern unsigned char g_slot_table[];
 
 typedef struct {
 	int d;

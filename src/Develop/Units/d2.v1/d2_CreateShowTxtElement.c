@@ -27,8 +27,8 @@ extern int d2_FontHeight;
 #define SHOWTXT_MEASURE d2_CalcTextWidth
 #else
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_ScreenHeight;
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 extern char str_d2_ShowTxt[];
 
 int d2_AllocateElement(void);

@@ -1,5 +1,5 @@
 #include <stdarg.h>
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 
 /* ADDRESS: GOLDTL 0x00506e70 */
 int gm_HasEntityClassOrGrade(unsigned int entity_id, int count, ...)

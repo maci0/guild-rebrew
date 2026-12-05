@@ -4,8 +4,8 @@ extern int d2_ScreenshotIndex;
 extern char main_GfxPath[];
 extern char str_sgamedata_screenshots_gilde_04i_bmp[];
 extern char* g_14b5f14;
-extern short d2_ScreenHeight;
-extern short d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 
 void d2_ShowStatusBanner(char*);
 int main_RunFrameLoop(void*, int);

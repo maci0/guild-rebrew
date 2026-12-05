@@ -39,7 +39,7 @@ struct msg {
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_Locations_Domizil_kabinett_spy[31];
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 
 void* d2_OpenTargetPicker(void*, char*, int, int);
 int d2_LoadForm(int, int, char*);

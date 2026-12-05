@@ -20,8 +20,8 @@ extern int d2_Open(HWND, int, int, char*, char*);
 extern void d2_InitOverlayState(void);
 extern int sprintf(char*, const char*, ...);
 extern int d2_MainHwnd;
-extern int d2_ScreenHeight;
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char d2_FormsPath[256];
 extern char str_D3D8_1_failed[15];

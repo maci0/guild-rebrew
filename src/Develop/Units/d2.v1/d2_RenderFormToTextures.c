@@ -7,10 +7,10 @@ extern Win_1015f40 d2_Windows[0x60];
 extern char* d2_Controls;
 #endif
 #ifndef REBREW_GOLD
-extern int d2_ScreenHeight;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #ifndef REBREW_GOLD
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char s_67d7a0[];

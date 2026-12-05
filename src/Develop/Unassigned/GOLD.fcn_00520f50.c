@@ -8,9 +8,9 @@ extern int io_MouseTopBound;
 extern int io_MouseRightBound;
 extern int io_MouseBottomBound;
 /* ADDRESS: GOLD 0x00fb9072 */
-extern short d2_ViewportWidth;
+extern D2_SCREEN_DIMENSION d2_ViewportWidth;
 /* ADDRESS: GOLD 0x00fb9070 */
-extern short d2_ScreenHeight;
+extern D2_SCREEN_DIMENSION d2_ScreenHeight;
 void d2_SetOverlayAnimation(int a, int b);
 void d2_SetMouseTooltip(char* text);
 extern void d2_ShowStatusBanner(char *);

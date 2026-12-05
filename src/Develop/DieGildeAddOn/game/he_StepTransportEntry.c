@@ -23,7 +23,7 @@ typedef struct {
 	char pad1[0x24c];
 } GebProt_55e4a0;
 extern char* tp_ch_PathGrid[];
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 void* gm_StartFilteredEntitySearch(int a, ...);
 OBJECT_INSTANCE* gm_FindRecordById(int id);

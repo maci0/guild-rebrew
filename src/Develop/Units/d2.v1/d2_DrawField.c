@@ -70,8 +70,8 @@ typedef struct
 	char pad1e8[0x104];
 } D2_FIELD_ENT_GOLD;
 
-extern short d2_ScreenHeight;
-extern short d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 extern int d2_ScreenSurface;
 
 int d2_CalcTextWidth(char* s, int font);

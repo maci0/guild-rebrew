@@ -18,7 +18,7 @@ extern unsigned char g_entity_type_bytes[1];
 extern int gm_RandomMod(unsigned short range);
 unsigned int gm_AllocSpieler(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8);
 void plt_TableLookup(unsigned int a, unsigned short* b);
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 /* 0x10035a05: the byte at +0x165 of each 0x21c-byte g_slot_table record. */
 #define g_stat_b_array ((unsigned char*) g_slot_table + 0x165)
 unsigned short* gm_ff_Objekt(int, int, int, ...);

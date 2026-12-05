@@ -58,7 +58,7 @@ extern void* gm_FindRecordById(int);
 
 /* Common globals */
 extern int gm_NextObjectId;
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 
 /* __FILE__ string for LogMessageInternal calls in command.c */
 

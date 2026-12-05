@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 extern unsigned char gm_ActiveTownIndex;
 extern int cm_PacketDeltaBase;
 

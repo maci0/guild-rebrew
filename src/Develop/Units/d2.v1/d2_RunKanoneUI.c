@@ -5,7 +5,7 @@
 #include "Develop/Units/d2.v1/d2_cannon_state.h"
 typedef unsigned char u8;
 #if !defined(REBREW_GOLD)
-extern int d2_ScreenHeight, d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 extern int d2_DialogButtonAction, d2_DirtyMaxX, d2_DirtyMaxY, d2_DirtyMinX, d2_DirtyMinY, io_RightButtonReleased,
 	d2_CurrentElementId, d3_ViewportLeft_2, d3_ViewportTop_2, d3_ViewportRight_2, d3_ViewportBottom_2,

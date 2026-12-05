@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 unsigned short* sim_StartEntityQueryByType(unsigned char*);
 int init_SpawnBuildingCharacter(int, int, int, int, int);
 

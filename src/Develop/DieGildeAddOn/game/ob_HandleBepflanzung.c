@@ -3,7 +3,7 @@
 #include "Develop/Units/d3/d3_object_view_tl.h"
 extern char* d3_CurrentFloor;
 #ifndef REBREW_GOLD
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 extern int d2_InfoPanelFormId;
 extern int d2_CurrentWindowId;

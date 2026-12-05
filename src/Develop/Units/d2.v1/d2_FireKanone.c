@@ -62,7 +62,7 @@ typedef struct {
 #include "Develop/Units/d3/d3_object.h"
 extern float flt_50_0, flt_neg_5_0, flt_neg_3_0, flt_7874_0;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 
 int d2_GetControlValue(int slot);
 int gm_CanFireCannonShot(char* a0, int a1, int a2, int a3, int* o1, int* o2);

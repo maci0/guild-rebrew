@@ -10,7 +10,7 @@ typedef struct {
 } AI_METHOD_PLAN;
 
 extern char am_Methods[];
-extern unsigned char g_slot_table[2];
+extern unsigned char g_slot_table[];
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x483c40: addresses read from its body (D18) */
 #define ADDR_100AF9C 0xfb2adc

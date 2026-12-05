@@ -33,8 +33,8 @@ extern char str_dummy_RHETORIK_FRAU[20];
 extern char str_Menu_CHOOSECITY_HEADER[23];
 extern char str_Sky_Mittel_02[14];
 extern char str_BLACK[6];
-extern int d2_ScreenHeight;
-extern int d2_ViewportWidth;
+#include "Develop/Units/d2.v1/d2_screen_dimensions.h"
+
 extern int d2_DialogCloseRequested;
 extern int sv_ClickedObjekt;
 extern char d2_PlayerProfession;
