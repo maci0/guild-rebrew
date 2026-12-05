@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/Units/d3/d3_object.h"
 void main_RunGameLoop();
-extern char g_85a0a4[];
+extern char gm_EntitySlotTableEnd[];
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -192,7 +192,7 @@ void gm_RunRoundUpdate(void)
 			}
 			entPtr = &entPtr[0x21c];
 			tmpIdx += 1;
-		} while ((int) entPtr < ((int) &g_85a0a4 + 0x4));
+		} while ((int) entPtr < ((int) &gm_EntitySlotTableEnd + 0x4));
 		cm_StepCommandQueue();
 		Sleep(100);
 		gm_UpdateActiveEntities();
@@ -233,7 +233,7 @@ void gm_RunRoundUpdate(void)
 		do {
 			cm_RequestCopyEntityData(0xffffffff, *ptr, 0, 3);
 			ptr = &ptr[0x87];
-		} while ((int) ptr < (int) &g_85a0a4);
+		} while ((int) ptr < (int) &gm_EntitySlotTableEnd);
 		cm_RequestCopyEntityData(0xffffffff, 0xffffffff, 0, 4);
 		gm_ReplenishOfficeCandidates();
 	} else {
@@ -243,7 +243,7 @@ void gm_RunRoundUpdate(void)
 	do {
 		*ptr = 0;
 		ptr = &ptr[0x87];
-	} while ((int) ptr < ((int) &g_85a0a4 + 0x1e8));
+	} while ((int) ptr < ((int) &gm_EntitySlotTableEnd + 0x1e8));
 	if (cut_PendingCutscenesReady) {
 		if (gm_RoundSkipPromptFlag && !(gm_ClientModeFlags & 4)) {
 			tmpVal = d2_CreateScrollPerga();

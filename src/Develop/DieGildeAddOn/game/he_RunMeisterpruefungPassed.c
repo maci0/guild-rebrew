@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char gm_CityDisplayNames[];
-extern char g_85a0a4[];
+extern char gm_EntitySlotTableEnd[];
 extern char gm_GameTime[];
 extern char gm_EntityIdField[];
 extern int he_ActivePromptActorId; extern char d2_UiActionModalActive;
@@ -90,7 +90,7 @@ void he_RunMeisterpruefungPassed(int action)
 				kind = *(p - 2);
 				if ((kind == 6 || kind == 7) && *(int*) p != ent->entity_id.s32)
 					he_PostEntityMessage(*(int*) p, -1, buf, 0, 0x5fe, 0);
-			} while (p += 0x21c, (int) p < (int) &g_85a0a4);
+			} while (p += 0x21c, (int) p < (int) &gm_EntitySlotTableEnd);
 			ent->f_1c8.u32 &= 0x7fffffff;
 		}
 		((HE_ACTION_RECORD*) action)->f_70 = ((HE_ACTION_RECORD*) action)->f_70 + 1;

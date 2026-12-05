@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-extern char g_85a0a4[];
+extern char gm_EntitySlotTableEnd[];
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include <string.h>
 
@@ -49,6 +49,6 @@ int gm_SendPlayerMorningEvents(void)
 		}
 		n++;
 		rec += 0x21c;
-	} while ((int) rec < (int) &g_85a0a4);
+	} while ((int) rec < (int) &gm_EntitySlotTableEnd);
 	return 1;
 }
