@@ -7,7 +7,7 @@ void gm_ResetAllEntities(void);
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 int ahm_AllocAhmInfo(void* stream, int entity);
-int gv_AllocGraveyardField(int entity);
+int gv_AllocGraveyardField(unsigned char* entity);
 void* realloc(void* p, unsigned int size);
 void* memset(void* dst, int value, unsigned int count);
 
@@ -159,7 +159,7 @@ int ls_LoadClientBuildingEntityState(void* stream)
 					if (!ls_ReadVfsDataChecked(building_entity + 0x65, 0x30, 1, stream)) {
 						return 0;
 					}
-					((BUILDING_RECORD*) building_entity)->f_65.s32 = gv_AllocGraveyardField((int) building_entity);
+					((BUILDING_RECORD*) building_entity)->f_65.s32 = gv_AllocGraveyardField((unsigned char*) building_entity);
 					goto label_tail;
 				}
 				if (load_result == 0) {

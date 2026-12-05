@@ -672423,18 +672423,18 @@ status = "RELOC"
 similarity = 99.3975903614458
 
 ["GOLDTL.0x00522510".verification]
-source_hash = "74315a80e066e0811786016327a4b49b5e96df36638a5fe9073cf63864eed6a6"
+source_hash = "a39049a3c28ff683a664045c8a6c8154e191d62c254e8f20b1aa7078c857b09d"
 reference_hash = "520b445a37b7466483b169cadf96be3f26da5a1ff73fb3780fbf41798ab96971"
 reference_size = "1455"
-headers_hash = "23accac4689af3ddabf84c4324334aa71d2daac97a2d364d66ef073c0b3c69e5"
-compiler_hash = "0806b27fa9e90e507a07676b89841c82bc790c568d1ee89f1a517a7a5b2142f9"
+headers_hash = "3a77f32b5593c7c94ee08e683f3c094acc17544f9b80a3f58b9c8d67c0272b1f"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x522510"
 context_hash = ""
 defines = "(none)"
-input_hash = "1df849f2b8420dceea147e546e8dc4fe2cbda9b0120c27d921689c56200e1255"
+input_hash = "0690444a87f5e44e5c61faf2f4e920e553522e0a290f2fc5e69060d861f3ead3"
 aligned_pairs = 495
 target_instructions = 498
 candidate_instructions = 498
@@ -672442,7 +672442,7 @@ hunks = 3
 similarity = 99.3975903614458
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-05T15:36:23+00:00"
+measured_at = "2026-12-05T18:52:57+00:00"
 ["GOLDTL.0x00497ec0"]
 size = 1446
 file = "src/Develop/DieGildeAddOn/game/ai_StartWohnsitzBauen.c"
@@ -835886,18 +835886,18 @@ status = "RELOC"
 similarity = 99.3975903614458
 
 ["GOLD.0x0051d580".verification]
-source_hash = "74315a80e066e0811786016327a4b49b5e96df36638a5fe9073cf63864eed6a6"
+source_hash = "a39049a3c28ff683a664045c8a6c8154e191d62c254e8f20b1aa7078c857b09d"
 reference_hash = "8ffe2bced5c5f452433fcbf51e77688c679b643dbb666160a3178fb0a4011623"
 reference_size = "1455"
-headers_hash = "23accac4689af3ddabf84c4324334aa71d2daac97a2d364d66ef073c0b3c69e5"
-compiler_hash = "8d60ce5b354439cc524854b7357a4b576b9394795f3be8c412482e3cbcd2a070"
+headers_hash = "3a77f32b5593c7c94ee08e683f3c094acc17544f9b80a3f58b9c8d67c0272b1f"
+compiler_hash = "a5d9972e7c1dc56c7bfac3433ced39c7cbbb5984b9d1206fe734bbd539409a57"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x51d580"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "4232d1f9e2754caf02f49f6825ffceffb47cbb4fe65fce6d996c22706eeeb006"
+input_hash = "57b685971f510a5dac9c92b3330629b8d325bae9edd1cf660fcaab7b8fa2fe87"
 aligned_pairs = 495
 target_instructions = 498
 candidate_instructions = 498
@@ -835905,7 +835905,7 @@ hunks = 3
 similarity = 99.3975903614458
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-05T15:36:26+00:00"
+measured_at = "2026-12-05T18:53:05+00:00"
 
 [["GOLD.0x0051d580".binding_history]]
 action = "retire"
@@ -1003503,18 +1003503,18 @@ updated_by = "rehome"
 updated_at = "2026-11-30T05:01:46+00:00"
 
 ["GOLDDE.0x0050b7e0".verification]
-source_hash = "74315a80e066e0811786016327a4b49b5e96df36638a5fe9073cf63864eed6a6"
+source_hash = "a39049a3c28ff683a664045c8a6c8154e191d62c254e8f20b1aa7078c857b09d"
 reference_hash = "09ec56b40a5e15377a1d13ab71e8f88e64cf4b8e244936bb9fbfe82ff237fdab"
 reference_size = "1455"
-headers_hash = "23accac4689af3ddabf84c4324334aa71d2daac97a2d364d66ef073c0b3c69e5"
-compiler_hash = "0806b27fa9e90e507a07676b89841c82bc790c568d1ee89f1a517a7a5b2142f9"
+headers_hash = "3a77f32b5593c7c94ee08e683f3c094acc17544f9b80a3f58b9c8d67c0272b1f"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x50b7e0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "ebe3646f993726a7b3c12cd94255d7b9cb6421fa4204c791ffd1cd3eaa7a745d"
+input_hash = "ec05314b0b0703ae019bed693290cc725f90d65c54a1ba7c86b1f5657610f019"
 aligned_pairs = 495
 target_instructions = 498
 candidate_instructions = 498
@@ -1003522,7 +1003522,7 @@ hunks = 3
 similarity = 99.3975903614458
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-05T15:36:29+00:00"
+measured_at = "2026-12-05T18:53:03+00:00"
 ["GOLDDE.0x0050d310"]
 file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadTownData.c"
 name = "ls_LoadTownData"

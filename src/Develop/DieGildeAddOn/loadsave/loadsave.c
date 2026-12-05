@@ -1517,9 +1517,6 @@ extern int g_citizen_count;
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
 
-int gv_AllocGraveyardField(int);
-
-
 int ahm_AllocAhmInfo(void* stream, int slot);
 extern int g_file_version; /* 0x1002d4ec */
 extern int g_aux_entity_count; /* 0x101de454 */
@@ -1726,7 +1723,7 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 					if (!ls_ReadVfsDataChecked(esi + 0x65, 0x30, 1, stream_ctx)) {
 						return 0;
 					}
-					*(int*) (esi + 0x65) = gv_AllocGraveyardField((int) esi);
+					*(int*) (esi + 0x65) = gv_AllocGraveyardField((unsigned char*) esi);
 					goto label_10012d72;
 				}
 				if (load_result == 0) {
