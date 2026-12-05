@@ -45,8 +45,6 @@ extern char main_ResolutionIndex;
 extern char str_Misc_PlayerBar_1[];
 extern char str_Misc_PlayerBar[];
 extern int d2_CurrentWindowId;
-#include "Develop/client_types.h"
-extern Slot_f8f110 g_f8f110[];
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
@@ -76,13 +74,13 @@ void d2_OpenPlayerBar(int unused, char arg)
 		d2_SetForm(d2_PlayerBarFormId, 2);
 		id = d2_GetWindowListItem(d2_PlayerBarFormId, 2, 0);
 		((Ent*)d2_Controls)[id].f1d0 = 3;
-		((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[d2_CurrentWindowId].child[0] = id;
+		d2_Windows[d2_CurrentWindowId].child[0] = id;
 		((Ent*)d2_Controls)[id].owner = owner;
 		id = d2_GetWindowListItem(d2_PlayerBarFormId, 2, 1);
 		((Ent*)d2_Controls)[id].f1d0 = 3;
-		((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[d2_CurrentWindowId].child[1] = id;
+		d2_Windows[d2_CurrentWindowId].child[1] = id;
 		((Ent*)d2_Controls)[id].owner = owner;
-		((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[owner].step = 0x4e;
+		d2_Windows[owner].step = 0x4e;
 		if (d2_PlayerBarFormId != -1) {
 			if (d2_InfoPanelFormId != -1) {
 				d2_SetFormVisibility(d2_InfoPanelFormId, 0);

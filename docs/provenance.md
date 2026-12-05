@@ -37985,6 +37985,16 @@ Decision owner: user readability/structure goal.
 
 - 2026-12-05 | German server reproduction requested by maci. Restored the receive pool, the queue links and the status accessors. Eleven object bodies reproduce all 976 aligned bytes per original client with every call and data address resolved. Gold 0x004c4080 is a 166-byte queue insertion function followed by ten alignment bytes. Rebound its retired row and replaced the link stub with the verified shared C body. The German raw link reserves 60,156 of 61,236 bytes and differs only at offsets 0x260 and 0x261. All 314 function checks, 775 data comparisons and 3,099 live relocations passed. Both client links, the English identity gate, all five lints and 120 tests with nine subtests passed.
 
+## 2026-12-05: use d2_Windows for the g_f8f110 window anchor
+
+Change: Replaced Gold window accesses through `g_f8f110 + 0x10` with `d2_Windows` in `d2_DrawWindowFrame`, `d2_SetHudVisibility`, `d2_AddSpinControl`, `d2_OpenPlayerBar`, and the Gold branch of `main_OpenEngine`. Removed the unused Gold stub. Left the unused `Slot_f8f110` typedef in `client_types.h`.
+
+Reason: every access is a `GOLD_GUI_WINDOW` field on the table at `0xf8f120`. The `0x10` addend is the distance from that anchor to `d2_Windows`. The typedef's `panel` field is never read.
+
+Evidence: native operands are `0xf8f120` plus the field offset (margin `0x398`, id `0x26c`, child `0x3a8`, step `0x264`, height `0xa`). Match counts unchanged: DrawWindowFrame 386/386, SetHudVisibility 379/379, AddSpinControl 461/461, OpenPlayerBar 532/532, main_OpenEngine Gold 913/913, GoldTL 907/907, GoldDE 905/905. `rebrew lint` 0 errors. Both clients linked.
+
+Decision owner: readability pass for `g_f8f110`.
+
 ## 2026-12-05: unify BK aux entity globals under g_aux_entity_* names
 
 Change: Replaced `g_10058e0` / `g_10058e4` in `d3_CollectBkBoundingBox`,

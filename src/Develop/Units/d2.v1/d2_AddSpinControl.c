@@ -12,7 +12,6 @@
 
 
 
-/* The same array seen from 0xf8f120: the tail stores address it there. */
 // SIZE 0x3c4
 
 
@@ -39,9 +38,6 @@ typedef struct {
 	char pad1e4[0x2ec - 0x1e4];
 } Ent;
 
-#include "Develop/client_types.h"
-extern Slot_f8f110 g_f8f110[];
-
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
@@ -56,17 +52,17 @@ int d2_AddSpinControl(int x, int y, int owner, int other, int arg5, int* id2, in
 
 	s = &d2_Windows[other];
 	*id1 = d2_AddElementToWindow(x, y, 3, owner);
-	((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[owner].child[0] = *id1;
+	d2_Windows[owner].child[0] = *id1;
 	((Ent*)d2_Controls)[*id1].f4c = 1;
 	((Ent*)d2_Controls)[*id1].f1c0 = 3;
 	*id2 = d2_AddElementToWindow(x, y + 0x2a, 4, owner);
-	((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[owner].child[1] = *id2;
+	d2_Windows[owner].child[1] = *id2;
 	((Ent*)d2_Controls)[*id2].f4c = 1;
 	((Ent*)d2_Controls)[*id2].f1c0 = 3;
 	((Ent*)d2_Controls)[*id2].f1e0 = other;
 	((Ent*)d2_Controls)[*id1].f1e0 = other;
 	*id3 = d2_ShowTxt(x - 0x13, y + 0x19, str_empty, owner);
-	((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[owner].child[2] = *id3;
+	d2_Windows[owner].child[2] = *id3;
 	((Ent*)d2_Controls)[*id3].f74 = 0x54;
 	((Ent*)d2_Controls)[*id3].f5c = 1;
 	((Ent*)d2_Controls)[*id3].f14 = 0x30;

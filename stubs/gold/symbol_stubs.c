@@ -1486,7 +1486,6 @@ char* lpObjektePROT = 0;
 unsigned char* lpObjektePROT_ptr = (unsigned char*) &lpObjektePROT;
 unsigned char* _lpObjektePROT = (unsigned char*) &lpObjektePROT;
 
-int g_f8f110[1] = {0};
 char g_f8f368[1] = {0};
 short g_f8f39c[1] = {0};
 int g_fa6158[1] = {0};
