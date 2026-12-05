@@ -28,7 +28,6 @@ void io_FormatTextBuffer(char *, int, ...);
 void he_MessageBoxQuickjump(int, int, char *, int, int, int, int, int, int);
 void cm_SendCopyEntityData(Msg *);
 float gm_GetEntityMaxHealth(char *);
-void he_AssignActionSlot(int, int, int, int);
 char *evt_FindScriptById(int);
 int evt_RequestScriptExit(char *);
 int ch_StartMovement(int who, int key, int target, char* name, int mode, char* text);

@@ -34,7 +34,6 @@ extern char s_6a5960[];
 extern char s_6a5968[];
 extern char s_6a597c[];
 
-void he_AssignActionSlot(int a, int b, int id, int c);
 int evt_FindScriptById(int a);
 void evt_RequestScriptExit(int a);
 int cm_SendCopyEntityData(ACCIDENT_DEATH_MSG* msg);

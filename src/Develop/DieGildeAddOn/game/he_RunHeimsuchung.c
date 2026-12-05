@@ -12,7 +12,6 @@ int ch_StartMovement(unsigned int, unsigned int, int, int, int, char*);
 void gm_AddTime(char*, int, int, int);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-void he_AssignActionSlot(int, int, int, int);
 void he_FreeAction(char*);
 
 
@@ -34,7 +33,7 @@ void he_RunHeimsuchung(char* obj)
 	}
 	state = ((HE_ACTION_RECORD*) obj)->f_70;
 	if (state == -1 || state == -2) {
-		he_AssignActionSlot(0, 0, lager->entity_index.u16, (int) obj);
+		he_AssignActionSlot(0, 0, lager->entity_index.u16, (unsigned char*) obj);
 		he_FreeAction(obj);
 		return;
 	}
@@ -52,7 +51,7 @@ void he_RunHeimsuchung(char* obj)
 		if (cm_GetCommandStatus(-1) == 0) {
 			return;
 		}
-		he_AssignActionSlot(0, 0, lager->entity_index.u16, (int) obj);
+		he_AssignActionSlot(0, 0, lager->entity_index.u16, (unsigned char*) obj);
 		res = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) obj)->f_ac.s32);
 		if (res == 0) {
 			*(pos14_7f4c00*) (obj + 0x52) = gm_GameTime;

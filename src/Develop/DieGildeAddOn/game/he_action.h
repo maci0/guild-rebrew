@@ -1,6 +1,9 @@
 #ifndef HE_ACTION_H
 #define HE_ACTION_H
 
+struct BUILDING_RECORD;
+void he_AssignActionSlot(struct BUILDING_RECORD* activeRec, char* sceneObj, int index, unsigned char* newShown);
+
 /* Native action stride is 0x14c. */
 typedef struct HE_ACTION {
 	unsigned char kind;

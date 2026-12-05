@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+#include "Develop/DieGildeAddOn/game/he_action.h"
 extern char str_Spionage_next_target_G[];
 /* Spionage job.  Picks a spy target in the watched house's neighbourhood,
    books the operation and walks it through the spy states until the report
@@ -85,7 +86,7 @@ void he_RunSpionage(char* ctx)
 			((HE_ACTION_RECORD*) ctx)->f_d8 = *(int*) (ent + 4);
 			cm_RequestTransferCurrencyNoKill(-1, *(int*) (gm_EntitySlotTable
 			    + ((HE_ACTION_RECORD*) ctx)->house * 0x21c + 4), gm_ActiveTownIndex, ((HE_ACTION_RECORD*) ctx)->f_e4);
-			he_AssignActionSlot(0, 0, *(unsigned short*) ent, ctx);
+			he_AssignActionSlot(0, 0, *(unsigned short*) ent, (unsigned char*) ctx);
 			*(pos14_7f4c00*)(ctx + 0x52) = gm_GameTime;
 			((HE_ACTION_RECORD*) ctx)->f_84 = cm_SendSetHE(1, ctx);
 			return;
