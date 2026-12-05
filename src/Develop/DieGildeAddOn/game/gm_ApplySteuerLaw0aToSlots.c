@@ -1,12 +1,6 @@
 
 
 
-// SIZE 0x24
-typedef struct {
-	char pad0[0x18];
-	int amount;
-	char pad1c[0x24 - 0x1c];
-} Offer;
 
 // SIZE 0x38
 typedef struct {
@@ -30,6 +24,7 @@ extern int gm_QueuedCommandCount;
 extern int g_99f724;
 
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 char* gm_GetGuildHall(int n);
 char* gm_QueryEntities(int obj, int mode, ...);
 void cm_RequestTransferCurrencyNoKill(int a, int b, int c, int d);
@@ -37,7 +32,7 @@ void cm_RequestTransferCurrencyNoKill(int a, int b, int c, int d);
 /* ADDRESS: GOLDDE 0x004e8230 */
 int gm_ApplySteuerLaw0aToSlots(unsigned short id, Slots* slots, unsigned char flags)
 {
-	Offer offer;
+	GM_LAW_ENTRY offer;
 	int i;
 	int wealth;
 	int tax_amount;
@@ -54,7 +49,7 @@ int gm_ApplySteuerLaw0aToSlots(unsigned short id, Slots* slots, unsigned char fl
 		return 0;
 	}
 	wealth = (*&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].value_19c);
-	calc_amount = wealth * (offer.amount * 0.01f);
+	calc_amount = wealth * (offer.value * 0.01f);
 	if (!(calc_amount > 0.0f)) {
 		calc_amount = 0.0f;
 	}
@@ -62,7 +57,7 @@ int gm_ApplySteuerLaw0aToSlots(unsigned short id, Slots* slots, unsigned char fl
 	if (wealth > 0) {
 		slots->used[i] = 2;
 		slots->value[i] = tax_amount;
-		slots->amount[i] = offer.amount;
+		slots->amount[i] = offer.value;
 		if (flags & 1) {
 			treasury = gm_GetGuildHall(1);
 			treasury = gm_QueryEntities(*(int*) (treasury + 0x5d), 2, 6, 0, 0x115);

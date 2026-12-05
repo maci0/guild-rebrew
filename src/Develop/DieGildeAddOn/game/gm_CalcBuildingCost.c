@@ -1,10 +1,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 /* ADDRESS: GOLDDE 0x004f7f90 */
 int gm_CalcBuildingCost(unsigned char* p, int k)
 {
-	int info[9];
+	GM_LAW_ENTRY info;
 	int total;
 	float m;
 
@@ -13,6 +14,6 @@ int gm_CalcBuildingCost(unsigned char* p, int k)
 	if (p[0x166] != 0xe) {
 		m = 1.0f;
 	}
-	gm_GetLawEntry(6, info);
-	return (((4 - info[6]) * 0.1f + 0.8f) * total * m);
+	gm_GetLawEntry(6, &info);
+	return (((4 - info.value) * 0.1f + 0.8f) * total * m);
 }

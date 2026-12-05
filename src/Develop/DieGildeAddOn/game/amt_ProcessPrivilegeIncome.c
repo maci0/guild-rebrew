@@ -42,6 +42,7 @@ extern int gm_QueuedCommandCount;
 
 int amt_GetRoleTemplate(int idx, Rec18* out);
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 char* gm_GetGuildHall(int n);
 char* gm_QueryEntities(int, int, int, int, int);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
@@ -53,7 +54,7 @@ int amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
 {
 	PRIVILEGE_INCOME_INFO* out = out_ptr;
 	Rec18 q;
-	int info[9];
+	GM_LAW_ENTRY info;
 	float mult;
 	char* w;
 	int r;
@@ -82,8 +83,8 @@ int amt_ProcessPrivilegeIncome(unsigned short id, int pay, void* out_ptr)
 		(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].health) > 0
 	    && ((((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].class_166) != 0 || (((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].grade) != 0 ||
 	    	((*(int*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].flags_1cc) & 0xe00) != 0)) {
-		gm_GetLawEntry(0xf, info);
-		mult = flt_1_1_2[info[6]];
+		gm_GetLawEntry(0xf, &info);
+		mult = flt_1_1_2[info.value];
 		amt_GetRoleTemplate((((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].grade), &q);
 		out->vb = ((q.xc << 5) * mult);
 		amt_GetRoleTemplate((((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[id].class_166), &q);

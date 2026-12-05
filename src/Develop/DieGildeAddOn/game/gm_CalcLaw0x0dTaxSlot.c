@@ -1,10 +1,4 @@
-// SIZE 0x24
 #include "Develop/DieGildeAddOn/game/game_data.h"
-typedef struct {
-	char pad0[0x18];
-	int amount;
-	char pad1c[0x24 - 0x1c];
-} Offer;
 
 // SIZE 0x38
 typedef struct {
@@ -26,6 +20,7 @@ typedef struct {
 extern int g_99f768;
 
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 char* gm_GetGuildHall(int n);
 char* gm_QueryEntities(int obj, int mode, ...);
 void cm_RequestTransferCurrencyNoKill(int a, int b, char c, int d);
@@ -35,7 +30,7 @@ int gm_AccumulateTyped2(Obj* o);
 int gm_CalcLaw0x0dTaxSlot(unsigned short id, Slots* s, unsigned char flags)
 {
 	int amt;
-	Offer offer;
+	GM_LAW_ENTRY offer;
 	int i;
 	int n;
 	int v;
@@ -43,7 +38,7 @@ int gm_CalcLaw0x0dTaxSlot(unsigned short id, Slots* s, unsigned char flags)
 	char* p;
 
 	gm_GetLawEntry(0xd, &offer);
-	amt = offer.amount;
+	amt = offer.value;
 	p = gm_GetGuildHall(1);
 	gm_QueryEntities(*(int*) (p + 0x5d), 2, 6, 0, 0x115);
 	for (i = 0; i < 6; i++) {

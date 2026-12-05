@@ -22,17 +22,18 @@ extern Tab18 g_68da6c[];
 extern float flt_1_1_2[];
 
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 /* ADDRESS: GOLDDE 0x004d8b60 */
 int amt_CalcTotalOfficeSalaries(void)
 {
-	int buf[9];
+	GM_LAW_ENTRY buf;
 	int mult;
 	int total;
 	int i;
 
-	gm_GetLawEntry(0xf, buf);
-	mult = flt_1_1_2[buf[6]];
+	gm_GetLawEntry(0xf, &buf);
+	mult = flt_1_1_2[buf.value];
 	total = 0;
 	for (i = 0; i < 42; i++) {
 		if (g_9a9224[i].id != -1) {
