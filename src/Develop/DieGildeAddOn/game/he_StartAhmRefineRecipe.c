@@ -8,7 +8,6 @@ extern pos14_7f4c00 gm_GameTime;
 extern float flt_0_0;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-float ahm_CalcResearchStep(char*, char*, int*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 unsigned short* gm_QueryEntities(int, int, ...);
 void he_FreeAction(char*);
@@ -17,7 +16,7 @@ void he_FreeAction(char*);
 void he_StartAhmRefineRecipe(char* u)
 {
 	ENTITY_SLOT* h;
-	char* p;
+	ALCHEMY_RECIPE_PROTOTYPE* p;
 
 	h = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) u)->f_ac.s32);
 	if (h != 0) {

@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 extern float flt_0_0;
 
 
@@ -7,7 +8,7 @@ int ahm_CalcResearchDuration(char*, char*);
 
 /* ADDRESS: GOLDTL 0x004ecd50 */
 /* ADDRESS: GOLDDE 0x004d91a0 */
-float ahm_CalcResearchStep(char* actor, unsigned int* recipe, int* maxDuration)
+float ahm_CalcResearchStep(char* actor, ALCHEMY_RECIPE_PROTOTYPE* recipe, int* maxDuration)
 {
 	float x;
 	int* obj;
@@ -16,7 +17,7 @@ float ahm_CalcResearchStep(char* actor, unsigned int* recipe, int* maxDuration)
 	int amount;
 
 	x = ahm_GetEssenceValue(actor, 2);
-	obj = ahm_FindRecipeSlot(actor, *recipe);
+	obj = ahm_FindRecipeSlot(actor, recipe->key);
 	if (obj == 0) {
 		return 0.0f;
 	}

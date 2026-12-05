@@ -9,7 +9,7 @@ int ahm_AccumulateClampedValue(void *a, void *b);
 #endif
 
 #ifndef REBREW_SERVER
-float ahm_ConsumeEssenceCapacity(int entityId, int which, int* cap);
+float ahm_ConsumeEssenceCapacity(char* entity, int which, int* cap);
 #endif
 
 #ifndef REBREW_SERVER
