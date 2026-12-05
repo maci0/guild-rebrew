@@ -18,7 +18,7 @@ int ai_ScorePamphlete(float* firstScore, float* secondScore, int a3, unsigned ch
 	*secondScore = 0;
 	gm_GetLawEntry(3, &law);
 	if (law.value != 0) {
-		return ai_ComputeActionScore(firstScore, secondScore, a3, (char*) entity, (int*) &law);
+		return ai_ComputeActionScore(firstScore, secondScore, a3, (char*) entity, &law);
 	}
 	return ai_ComputeBaseActionScore(firstScore, secondScore, a3, entity, 0,
 		firstResult, secondResult);

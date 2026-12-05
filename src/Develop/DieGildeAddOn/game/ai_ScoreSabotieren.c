@@ -15,7 +15,7 @@ int ai_ScoreSabotieren(float* firstScore, float* secondScore, int idx,
 	*secondScore = 0;
 	gm_GetLawEntry(0x18, &law);
 	if (law.value && (entity[2] != 5 || !(entity[0x1c8] & 2))) {
-		return ai_ComputeActionScore(firstScore, secondScore, idx, (char*) entity, (int*) &law);
+		return ai_ComputeActionScore(firstScore, secondScore, idx, (char*) entity, &law);
 	}
 	return ai_ComputeBaseActionScore(firstScore, secondScore, idx, entity, extra,
 		firstResult, secondResult);

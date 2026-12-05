@@ -15,7 +15,7 @@ int ai_ScoreVerpruegeln(float* outFirst, float* outSecond, int methodIndex,
     *outSecond = 0.0f;
     gm_GetLawEntry(0x15, &actionDef);
     if (actionDef.value && (entity[2] != 5 || !(entity[0x1c8] & 2))) {
-        return ai_ComputeActionScore(outFirst, outSecond, methodIndex, (char*) entity, (int*) &actionDef);
+        return ai_ComputeActionScore(outFirst, outSecond, methodIndex, (char*) entity, &actionDef);
     }
     return ai_ComputeBaseActionScore(outFirst, outSecond, methodIndex, entity,
         extra, firstResult, secondResult);

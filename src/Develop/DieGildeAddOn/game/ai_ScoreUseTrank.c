@@ -15,7 +15,7 @@ int ai_ScoreUseTrank(float* firstScore, float* secondScore, int idx, unsigned ch
 		return 0;
 	gm_GetLawEntry(0x12, &lawInfo);
 	if (lawInfo.value != 0)
-		return ai_ComputeActionScore(firstScore, secondScore, idx, (char*) entity, (int*) &lawInfo);
+		return ai_ComputeActionScore(firstScore, secondScore, idx, (char*) entity, &lawInfo);
 	return ai_ComputeBaseActionScore(firstScore, secondScore, idx, entity, extra,
 		firstResult, secondResult);
 }

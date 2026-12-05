@@ -34,7 +34,10 @@ and use placeholders. Rebuild before reporting a new working-tree result. [Serve
    `g_773e18` and `g_773e1c` and the string overlap at
    `g_6a42f8`/`g_6a42fc` before allocating storage. Establish complete extents and
    backing objects, then relink and check placement, imports, data and the whole
-   file. [Data ownership](data-ownership.md)
+   file. Gold's `ai_ComputeActionScore` placeholder has a void return while
+   the shared interface and reconstructed implementations return an integer.
+   Recover its Gold provider and return behavior before replacing the stub.
+   [Data ownership](data-ownership.md)
 2. Recover GoldTL and Gold bodies from native evidence. The top GoldTL function
    actions on November 24 were `fcn_005ba910` (`SIZE_MISMATCH`),
    `cut_RunProzess` (0x004dcf50, `STUB`) and `io_AppendText` (`STUB`).

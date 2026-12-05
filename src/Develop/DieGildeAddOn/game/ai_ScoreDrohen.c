@@ -16,7 +16,7 @@ int ai_ScoreDrohen(float* firstScore, float* secondScore, int methodIndex,
 	*secondScore = 0.0f;
 	gm_GetLawEntry(0x13, &law);
 	if (law.value != 0) {
-		return ai_ComputeActionScore(firstScore, secondScore, methodIndex, (char*) entity, (int*) &law);
+		return ai_ComputeActionScore(firstScore, secondScore, methodIndex, (char*) entity, &law);
 	}
 	return ai_ComputeBaseActionScore(firstScore, secondScore, methodIndex, entity,
 		extra, firstResult, secondResult);

@@ -42,6 +42,7 @@ float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 char* he_StartHandlungSearch(int type, int a, int b);
 char* he_fn_Handlung(void);
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 /* ADDRESS: GOLDTL 0x004964e0 */
 /* ADDRESS: GOLDDE 0x00484f80 */
@@ -58,7 +59,7 @@ int ai_ScoreBestechung(float* firstScore, float* secondScore, int idx, Actor* ac
 	int i;
 	int v;
 	int w;
-	int rec[9];
+	GM_LAW_ENTRY rec;
 
 	if (busy != 0) {
 		*firstScore = -1e30f;
@@ -116,9 +117,9 @@ int ai_ScoreBestechung(float* firstScore, float* secondScore, int idx, Actor* ac
 		}
 	}
 fallback:
-	gm_GetLawEntry(0x10, rec);
-	if (rec[6] != 0) {
-		return ai_ComputeActionScore(firstScore, secondScore, idx, (char*) actor, rec);
+	gm_GetLawEntry(0x10, &rec);
+	if (rec.value != 0) {
+		return ai_ComputeActionScore(firstScore, secondScore, idx, (char*) actor, &rec);
 	}
 	return ai_ComputeBaseActionScore(firstScore, secondScore, idx, actor, 0, firstResult, secondResult);
 calc:
