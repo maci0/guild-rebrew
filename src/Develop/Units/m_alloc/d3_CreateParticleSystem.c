@@ -2,7 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/d3/d3_particle_system.h"
-extern int d3_TextureBank;
+extern char* d3_TextureBank;
 int d3_LoadOrReuseTexture(char* name, int flags, int a3, int a4);
 void d3_LoadTextureSurfaceTl(int h);
 
@@ -22,7 +22,7 @@ char* d3_CreateParticleSystem(unsigned int entryCount, char* assetName, int a2, 
 			d3_LoadTextureSurfaceTl(assetHandle);
 			s = m_alloc(0x31c, "d3_par:ParticleSystem");
 			s->f_dc = assetHandle;
-			i = (assetHandle - d3_TextureBank) / 0x70;
+			i = (assetHandle - (int)d3_TextureBank) / 0x70;
 			s->f_d8.s32 = entryCount;
 			s->f_e4.f32 = a3;
 			s->f_e0 = i;
