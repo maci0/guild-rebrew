@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-int ai_ComputeBaseActionScore(float* s1, float* s2, int idx, char* e);
 int ai_StartDomizil(void);
 int ai_StartSecretRoom(void);
 int ai_StartAlchemistryItems(void);

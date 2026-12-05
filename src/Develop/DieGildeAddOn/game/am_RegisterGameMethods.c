@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-int ai_ComputeBaseActionScore(float* s1, float* s2, int idx, char* e);
 int am_StartDummyRechtschaffenheit(int a1, int a2, int a3);
 int am_RunDummyRechtschaffenheit(void);
 int am_RunDummySicherheit(void);

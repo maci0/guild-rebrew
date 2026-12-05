@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Blk24 {
 	int v[6];
@@ -7,7 +8,6 @@ typedef struct Blk24 {
 extern unsigned short gm_GameTimeHour;
 
 int ai_FindDunkleEckeTarget(unsigned short* e, Blk24* o1, Blk24* o2);
-int ai_ComputeBaseActionScore(float* o1, float* o2, int a3, unsigned short* e, int a5, Blk24* a6, Blk24* a7);
 int ai_CalculateMatchingMethodEffects(float* o1, float* o2, int a3, unsigned short* e, int a5, Blk24* a6, Blk24* a7);
 
 /* ADDRESS: GOLDDE 0x0048d080 */

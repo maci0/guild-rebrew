@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 // SIZE 0x29
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Unit {
@@ -15,7 +16,6 @@ typedef struct Unit {
 
 char* gm_LookupEntityRecordById(int id);
 char* he_StartHandlungSearch(int, int, int, int, int);
-int ai_ComputeBaseActionScore(float* s1, float* s2, int idx, char* e, int a5, int a6, int a7);
 
 /* ADDRESS: GOLD 0x004a1000 */
 /* ADDRESS: GOLDTL 0x004a0a40 */
@@ -58,7 +58,7 @@ int ai_ScoreBerufsausbildung(float* s1, float* s2, int idx, char* actor, int fla
 	}
 	*s1 = 0;
 	*s2 = 0;
-	ai_ComputeBaseActionScore(s1, s2, idx, actor, 0, a6, a7);
+	ai_ComputeBaseActionScore(s1, s2, idx, actor, 0, (void*) a6, (void*) a7);
 	eligible = best->level + 4 >= best->need;
 	*s1 *= eligible;
 	*s2 *= eligible;

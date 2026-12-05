@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 typedef struct Stat {
 	int v[9];
 } Stat;
@@ -5,7 +6,6 @@ typedef struct Stat {
 
 void gm_GetLawEntry(int a, Stat* st);
 int ai_ComputeActionScore(float* o1, float* o2, int a3, char* e, Stat* st);
-int ai_ComputeBaseActionScore(float* o1, float* o2, int a3, char* e, int a5, int a6, int a7);
 
 /* ADDRESS: GOLD 0x004995c0 */
 /* ADDRESS: GOLDTL 0x00499000 */
@@ -20,5 +20,5 @@ int ai_ScoreSabotieren(float* firstScore, float* secondScore, int idx, char* ent
 	if (st.v[6] && (entity[2] != 5 || !(entity[0x1c8] & 2))) {
 		return ai_ComputeActionScore(firstScore, secondScore, idx, entity, &st);
 	}
-	return ai_ComputeBaseActionScore(firstScore, secondScore, idx, entity, extraA, extraB, extraC);
+	return ai_ComputeBaseActionScore(firstScore, secondScore, idx, entity, extraA, (void*) extraB, (void*) extraC);
 }

@@ -1,4 +1,4 @@
-int ai_ComputeBaseActionScore(float* o1, float* o2, int a3, char* e, int a5, int a6, int a7);
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 
 /* ADDRESS: GOLD 0x004973e0 */
 /* ADDRESS: GOLDTL 0x00496dc0 */
@@ -19,7 +19,7 @@ int ai_ScoreAmtsbewerbung(float* o1, float* o2, int actionIdx, char* entity, int
 	} else {
 		scale = 1.0f;
 	}
-	ai_ComputeBaseActionScore(o1, o2, actionIdx, entity, 0, extraA, extraB);
+	ai_ComputeBaseActionScore(o1, o2, actionIdx, entity, 0, (void*) extraA, (void*) extraB);
 	*o1 = scale * *o1;
 	*o2 = scale * *o2;
 	return 1;

@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int ai_ComputeBaseActionScore(float* s1, float* s2, int idx, char* e);
 int ai_StartGraveyardOwner(void);
 int ai_StartHandleGrave(void);
 

@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/aemter.h"
 
-int ai_ComputeBaseActionScore(float* s1, float* s2, int idx, char* e);
 int ai_StartBlutrache(void);
 
 /* ADDRESS: GOLDTL 0x004abff0 */

@@ -42,8 +42,6 @@ float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 char* he_StartHandlungSearch(int type, int a, int b);
 char* he_fn_Handlung(void);
 int gm_GetLawEntry(int idx, void* dst);
-int ai_ComputeBaseActionScore(float* a0, float* a1, int idx, Actor* e, int a4,
-	char* a5, int a6);
 int ai_ComputeActionScore(float* a0, float* a1, int idx, Actor* e, int* rec);
 
 /* Prices the stored goods of the selected warehouse and reports the
@@ -126,7 +124,7 @@ fallback:
 	if (rec[6] != 0) {
 		return ai_ComputeActionScore(firstScore, secondScore, idx, actor, rec);
 	}
-	return ai_ComputeBaseActionScore(firstScore, secondScore, idx, actor, 0, resultData, extra);
+	return ai_ComputeBaseActionScore(firstScore, secondScore, idx, actor, 0, resultData, (void*) extra);
 calc:
 	for (i = 0; i < 4; i++) {
 		if (method->effects[i].value > 0.0f) {

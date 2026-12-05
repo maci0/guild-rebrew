@@ -1,6 +1,6 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 int gm_GetLawEntry(int, void*);
 int ai_ComputeActionScore(void*, void*, int, int, void*);
-int ai_ComputeBaseActionScore(void*, void*, int, int, int, int, int);
 
 /* ADDRESS: GOLDTL 0x0049ca80 */
 /* ADDRESS: GOLDDE 0x0048b4c0 */
@@ -19,5 +19,6 @@ int ai_ScorePamphlete(int* firstScore, int* secondScore, int a3, int a4, int a5,
 	if (*(int*) (local + 0x18) != 0) {
 		return ai_ComputeActionScore(firstScore, secondScore, a3, a4, local);
 	}
-	return ai_ComputeBaseActionScore(firstScore, secondScore, a3, a4, 0, a6, a7);
+	return ai_ComputeBaseActionScore((float*) firstScore, (float*) secondScore, a3,
+		(void*) a4, 0, (void*) a6, (void*) a7);
 }

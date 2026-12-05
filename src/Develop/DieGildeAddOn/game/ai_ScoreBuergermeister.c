@@ -1,9 +1,8 @@
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern double dbl_0_4_f32;
 
 float gm_GetCityStatsSummary(char* p);
-int ai_ComputeBaseActionScore(float* a0, float* a1, int a2, char* a3, int a4,
-    int a5, int a6);
 int ai_CalculateMatchingMethodEffects(float* a0, float* a1, int a2, char* a3, int a4,
     int a5, int a6);
 
@@ -31,5 +30,5 @@ int ai_ScoreBuergermeister(float* scoreFirst, float* scoreSecond, int a2, char* 
         *scoreSecond = t * flt_3_0;
         return 1;
     }
-    return ai_ComputeBaseActionScore(scoreFirst, scoreSecond, a2, candidateRecord, a4, a5, a6);
+    return ai_ComputeBaseActionScore(scoreFirst, scoreSecond, a2, candidateRecord, a4, (void*) a5, (void*) a6);
 }
