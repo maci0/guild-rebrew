@@ -40,6 +40,27 @@ uv run --frozen rebrew --version
 Run the commands below from the checkout root. `.python-version` selects the
 interpreter. `pyproject.toml` and `uv.lock` pin dependencies.
 
+## Check CMake listfiles
+
+The `cmake-lint` pre-commit hook checks changed `CMakeLists.txt` and `.cmake`
+files. To check every tracked listfile from the checkout root, run:
+
+```sh
+git ls-files -z -- 'CMakeLists.txt' ':(glob)**/CMakeLists.txt' '*.cmake' |
+  xargs -0 uvx --python 3.14 --from cmakelang==0.6.13 cmake-lint --config-files=.cmake-format.json --
+```
+
+The pinned `cmakelang` release needs Python 3.14 because its lexer fails
+under Python 3.15. Use the same environment to preview formatting or generate
+a standalone HTML view of a listfile:
+
+```sh
+mkdir -p output
+uvx --python 3.14 --from cmakelang==0.6.13 cmake-format CMakeLists.txt > output/CMakeLists.formatted.txt
+uvx --python 3.14 --from cmakelang==0.6.13 --with jinja2==3.1.6 \
+  cmake-annotate --format page -o output/CMakeLists.html CMakeLists.txt
+```
+
 ## Reference inputs
 
 Supply your own game files at these ignored paths. These are the reference hashes:

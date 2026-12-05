@@ -1,5 +1,6 @@
 if(NOT DEFINED XP_ARCHIVE OR NOT EXISTS "${XP_ARCHIVE}")
-  message(FATAL_ERROR "Provide the pristine XP SP1 D3DX8 archive at ${XP_ARCHIVE} (SHA-256 c02e4fedf3e2e0964a1eed98ca02b28d68a0a7ac184594b04212216253bfbd9d)")
+  message(FATAL_ERROR "Provide the pristine XP SP1 D3DX8 archive at ${XP_ARCHIVE} "
+    "(SHA-256 c02e4fedf3e2e0964a1eed98ca02b28d68a0a7ac184594b04212216253bfbd9d)")
 endif()
 file(SHA256 "${XP_ARCHIVE}" _xp_archive_hash)
 if(NOT _xp_archive_hash STREQUAL "c02e4fedf3e2e0964a1eed98ca02b28d68a0a7ac184594b04212216253bfbd9d")

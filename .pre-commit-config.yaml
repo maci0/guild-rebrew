@@ -1,6 +1,12 @@
 repos:
 -   repo: local
     hooks:
+    -   id: cmake-lint
+        name: cmake-lint
+        entry: uvx --python 3.14 --from cmakelang==0.6.13 cmake-lint --config-files=.cmake-format.json --
+        language: system
+        files: '(^|/)CMakeLists\.txt$|\.cmake$'
+
     -   id: clang-format
         name: clang-format
         entry: clang-format -i --style=file

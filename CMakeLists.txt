@@ -77,11 +77,12 @@ message(STATUS "MSVC for decompilation: ${MSVC_FOR_DECOMP}")
 # Warning helpers
 # ---------------------------------------------------------------------------
 
-function(add_c_warning WARNING)
+# Probe the compiler before enabling a warning for the build.
+function(add_c_warning warning_name)
   if(REBREW_WERROR)
-    set(compiler_option "-Werror=${WARNING}")
+    set(compiler_option "-Werror=${warning_name}")
   else()
-    set(compiler_option "-W${WARNING}")
+    set(compiler_option "-W${warning_name}")
   endif()
   string(MAKE_C_IDENTIFIER "COMPILER_SUPPORTS${compiler_option}" varname)
 
@@ -129,6 +130,7 @@ if(NOT _VENDOR_RC EQUAL 0)
   message(FATAL_ERROR "Vendored sources differ from pristine upstream + patches")
 endif()
 
+# Load the edition's source and external-library lists from Rebrew metadata.
 function(rebrew_load_target_inputs image edition)
   string(TOLOWER "${edition}" suffix)
   set(manifest "${CMAKE_BINARY_DIR}/rebrew-sources-${suffix}.cmake")
@@ -181,6 +183,41 @@ function(rebrew_server_exports target image subdir)
     "\"${CMAKE_COMMAND}\" -E env SOURCE_DATE_EPOCH=${link_epoch}")
 endfunction()
 
+# Apply the edition's native source order and first-VA overrides.
+function(rebrew_order_sources source_var image module)
+  execute_process(
+    COMMAND "${REBREW_BIN}" build order-sources ${${source_var}} --target "${image}" --module "${module}" ${ARGN}
+    WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
+    OUTPUT_VARIABLE ordered
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+    RESULT_VARIABLE order_rc)
+  if(NOT order_rc EQUAL 0)
+    message(FATAL_ERROR "rebrew build order-sources failed for ${image}")
+  endif()
+  string(REPLACE "\n" ";" ordered "${ordered}")
+  set(${source_var} "${ordered}" PARENT_SCOPE)
+endfunction()
+
+# These vendored files sit outside the metadata-selected src/ tree.
+set(REBREW_ZLIB_SOURCES
+  adler32.c
+  compress.c
+  crc32.c
+  deflate.c
+  gzio.c
+  infblock.c
+  infcodes.c
+  inffast.c
+  inflate.c
+  inftrees.c
+  infutil.c
+  trees.c
+  uncompr.c
+  zutil.c
+)
+list(TRANSFORM REBREW_ZLIB_SOURCES PREPEND "${PROJECT_SOURCE_DIR}/references/zlib/")
+list(APPEND REBREW_ZLIB_SOURCES "${PROJECT_SOURCE_DIR}/references/minizip/unzip.c")
+
 # ---------------------------------------------------------------------------
 # server.dll target
 # ---------------------------------------------------------------------------
@@ -204,8 +241,6 @@ if(REBREW_BUILD_SERVER)
   # dllcrt0.obj for /ENTRY, which defines _amsg_exit itself (LNK2005 otherwise).
   list(FILTER SERVER_SOURCES EXCLUDE REGEX "/crt_region/")
 
-
-
   if(NOT MSVC_FOR_DECOMP)
     set(_MSVC_ONLY_SOURCES
       "crt_memset.c"
@@ -219,62 +254,31 @@ if(REBREW_BUILD_SERVER)
     endforeach()
   endif()
 
-  set(ZLIB_SOURCES
-    "${PROJECT_SOURCE_DIR}/references/zlib/adler32.c"
-    "${PROJECT_SOURCE_DIR}/references/zlib/compress.c"
-    "${PROJECT_SOURCE_DIR}/references/zlib/crc32.c"
-    "${PROJECT_SOURCE_DIR}/references/zlib/deflate.c"
-    "${PROJECT_SOURCE_DIR}/references/zlib/gzio.c"
-    "${PROJECT_SOURCE_DIR}/references/zlib/infblock.c"
-    "${PROJECT_SOURCE_DIR}/references/zlib/infcodes.c"
-    "${PROJECT_SOURCE_DIR}/references/zlib/inffast.c"
-    "${PROJECT_SOURCE_DIR}/references/zlib/inflate.c"
-    "${PROJECT_SOURCE_DIR}/references/zlib/inftrees.c"
-    "${PROJECT_SOURCE_DIR}/references/zlib/infutil.c"
-    "${PROJECT_SOURCE_DIR}/references/zlib/trees.c"
-    "${PROJECT_SOURCE_DIR}/references/zlib/uncompr.c"
-    "${PROJECT_SOURCE_DIR}/references/zlib/zutil.c"
-  )
-  # minizip's unzip.c, vendored beside zlib (docs/vendoring.md); its rows are
-  # outside src/, so cmake-sources does not list it.
-  set(MINIZIP_SOURCES "${PROJECT_SOURCE_DIR}/references/minizip/unzip.c")
-
-
   # Order objects by original function VA and omit zlib files absent from
   # the original. The --first-va table supplies the
   # vendored files' first-function VAs (pristine vendor C remains unchanged); the
   # --exclude list drops files absent from the original server.dll.
-  list(APPEND SERVER_SOURCES ${ZLIB_SOURCES} ${MINIZIP_SOURCES})
+  list(APPEND SERVER_SOURCES ${REBREW_ZLIB_SOURCES})
   list(REMOVE_DUPLICATES SERVER_SOURCES)
-  execute_process(
-    COMMAND "${REBREW_BIN}" build order-sources ${SERVER_SOURCES}
-      --target server.dll --module SERVER
-      --first-va adler32.c=0x10001000
-      --first-va crc32.c=0x100011f0
-      --first-va deflate.c=0x10001330
-      --first-va infblock.c=0x10003d20
-      --first-va infcodes.c=0x10004b80
-      --first-va inffast.c=0x10005390
-      --first-va inflate.c=0x10005720
-      --first-va inftrees.c=0x10005d00
-      --first-va infutil.c=0x10006440
-      --first-va net.c=0x10006c80
-      --first-va trees.c=0x10006ec0
-      --first-va unzip.c=0x10008a50
-      --first-va bss_head.c=0x10001000
-      --first-va zutil.c=0x100092e0
-      --first-va bss_head2.c=0x100092e1
-      --first-va spiel_data.c=0x100156b0
-      --first-va gzio.c=0x100036d0
-      --exclude compress.c --exclude uncompr.c
-    WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
-    OUTPUT_VARIABLE ORDERED_SOURCES
-    OUTPUT_STRIP_TRAILING_WHITESPACE
-    RESULT_VARIABLE ORDER_RC)
-  if(NOT ORDER_RC EQUAL 0)
-    message(FATAL_ERROR "rebrew build order-sources failed")
-  endif()
-  string(REPLACE "\n" ";" SERVER_SOURCES "${ORDERED_SOURCES}")
+  rebrew_order_sources(SERVER_SOURCES server.dll SERVER
+    --first-va adler32.c=0x10001000
+    --first-va crc32.c=0x100011f0
+    --first-va deflate.c=0x10001330
+    --first-va infblock.c=0x10003d20
+    --first-va infcodes.c=0x10004b80
+    --first-va inffast.c=0x10005390
+    --first-va inflate.c=0x10005720
+    --first-va inftrees.c=0x10005d00
+    --first-va infutil.c=0x10006440
+    --first-va net.c=0x10006c80
+    --first-va trees.c=0x10006ec0
+    --first-va unzip.c=0x10008a50
+    --first-va bss_head.c=0x10001000
+    --first-va zutil.c=0x100092e0
+    --first-va bss_head2.c=0x100092e1
+    --first-va spiel_data.c=0x100156b0
+    --first-va gzio.c=0x100036d0
+    --exclude compress.c --exclude uncompr.c)
 
   # Early BSS owners are ordinary objects. The bss_late static archive follows
   # the stock libraries to place its retained BSS later.
@@ -365,34 +369,24 @@ if(REBREW_BUILD_SERVERDE)
   endforeach()
 
   # First VAs are the lowest SERVERDE row of each vendored file.
-  execute_process(
-    COMMAND "${REBREW_BIN}" build order-sources ${SERVERDE_SOURCES}
-      --target server_de.dll --module SERVERDE
-      --first-va adler32.c=0x10001000
-      --first-va crc32.c=0x100011d0
-      --first-va deflate.c=0x10001310
-      --first-va gzio.c=0x100034b0
-      --first-va infblock.c=0x10003ae0
-      --first-va infcodes.c=0x10004890
-      --first-va inffast.c=0x10004ff0
-      --first-va inflate.c=0x10005350
-      --first-va inftrees.c=0x10005930
-      --first-va infutil.c=0x10006050
-      --first-va trees.c=0x10006930
-      --first-va unzip.c=0x10008380
-      --first-va zutil.c=0x10008c80
-      --first-va bss_head.c=0x10001000
-      --first-va net.c=0x1000692f
-      --first-va bss_head2.c=0x10008c81
-      --first-va spiel_data.c=0x100140ef
-    WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
-    OUTPUT_VARIABLE _SERVERDE_ORDERED
-    OUTPUT_STRIP_TRAILING_WHITESPACE
-    RESULT_VARIABLE _SERVERDE_ORDER_RC)
-  if(NOT _SERVERDE_ORDER_RC EQUAL 0)
-    message(FATAL_ERROR "rebrew build order-sources failed for server_de.dll")
-  endif()
-  string(REPLACE "\n" ";" SERVERDE_SOURCES "${_SERVERDE_ORDERED}")
+  rebrew_order_sources(SERVERDE_SOURCES server_de.dll SERVERDE
+    --first-va adler32.c=0x10001000
+    --first-va crc32.c=0x100011d0
+    --first-va deflate.c=0x10001310
+    --first-va gzio.c=0x100034b0
+    --first-va infblock.c=0x10003ae0
+    --first-va infcodes.c=0x10004890
+    --first-va inffast.c=0x10004ff0
+    --first-va inflate.c=0x10005350
+    --first-va inftrees.c=0x10005930
+    --first-va infutil.c=0x10006050
+    --first-va trees.c=0x10006930
+    --first-va unzip.c=0x10008380
+    --first-va zutil.c=0x10008c80
+    --first-va bss_head.c=0x10001000
+    --first-va net.c=0x1000692f
+    --first-va bss_head2.c=0x10008c81
+    --first-va spiel_data.c=0x100140ef)
 
   # bss_late_de supplies this unit after the stock libraries.
   list(FILTER SERVERDE_SOURCES EXCLUDE REGEX "/bss_late\\.c$")
@@ -423,47 +417,26 @@ endif()
 # ---------------------------------------------------------------------------
 # Reuse vendored zlib sources in client comparison builds.
 # The helper omits minigzip; GoldTL adds it back below.
-
 function(rebrew_append_client_zlib source_var)
   set(_sources ${${source_var}})
-  set(_zlib_names
-    adler32.c
-    compress.c
-    crc32.c
-    deflate.c
-    gzio.c
-    infblock.c
-    infcodes.c
-    inffast.c
-    inflate.c
-    inftrees.c
-    infutil.c
-    trees.c
-    uncompr.c
-    zutil.c
-  )
-  foreach(_name IN LISTS _zlib_names)
-    set(_path "${PROJECT_SOURCE_DIR}/references/zlib/${_name}")
+  foreach(_path IN LISTS REBREW_ZLIB_SOURCES)
     if(NOT _path IN_LIST _sources)
       list(APPEND _sources "${_path}")
     endif()
   endforeach()
-  set(_unzip "${PROJECT_SOURCE_DIR}/references/minizip/unzip.c")
-  if(NOT _unzip IN_LIST _sources)
-    list(APPEND _sources "${_unzip}")
-  endif()
   list(FILTER _sources EXCLUDE REGEX "/minigzip\\.c$")
   set(${source_var} ${_sources} PARENT_SCOPE)
 endfunction()
 
-# Apply reviewed comparison-build omissions by path.
-# This helper does not validate replacement providers or change metadata.
-function(rebrew_apply_scaffold_omits source_var omit_file)
+# Apply reviewed omissions, then append optional scaffolds in link order.
+function(rebrew_add_client_scaffolds source_var edition)
   set(_sources ${${source_var}})
+  set(_scaffold_dir "${PROJECT_SOURCE_DIR}/stubs/${edition}")
+  set(_omit_file "${_scaffold_dir}/omitted-sources.cmake")
   set(REBREW_SCAFFOLD_OMITS "")
-  file(GLOB _omit_presence CONFIGURE_DEPENDS "${omit_file}")
-  if(EXISTS "${omit_file}")
-    include("${omit_file}")
+  file(GLOB _omit_presence CONFIGURE_DEPENDS "${_omit_file}")
+  if(EXISTS "${_omit_file}")
+    include("${_omit_file}")
   endif()
   foreach(_omit IN LISTS REBREW_SCAFFOLD_OMITS)
     if(NOT IS_ABSOLUTE "${_omit}")
@@ -471,15 +444,13 @@ function(rebrew_apply_scaffold_omits source_var omit_file)
     endif()
     list(REMOVE_ITEM _sources "${_omit}")
   endforeach()
-  set(${source_var} ${_sources} PARENT_SCOPE)
-endfunction()
-
-function(rebrew_append_scaffold source_var scaffold_path)
-  set(_sources ${${source_var}})
-  file(GLOB _scaffold_presence CONFIGURE_DEPENDS "${scaffold_path}")
-  if(EXISTS "${scaffold_path}")
-    list(APPEND _sources "${scaffold_path}")
-  endif()
+  foreach(_name IN LISTS ARGN)
+    set(_path "${_scaffold_dir}/${_name}")
+    file(GLOB _scaffold_presence CONFIGURE_DEPENDS "${_path}")
+    if(EXISTS "${_path}")
+      list(APPEND _sources "${_path}")
+    endif()
+  endforeach()
   set(${source_var} ${_sources} PARENT_SCOPE)
 endfunction()
 
@@ -492,211 +463,75 @@ if(REBREW_BUILD_GOLD)
   # holds SERVER/GOLDTL TUs that must not link into the GOLD client.
   rebrew_load_target_inputs("Europa1400Gold.exe" GOLD)
   rebrew_append_client_zlib(GOLD_SOURCES)
-  rebrew_apply_scaffold_omits(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/omitted-sources.cmake")
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs.c")
-  # Placeholders for the externals symbol_stubs.c did not cover (generated by
-  # rebrew build symbol-stubs from the 2026-11-08 link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_extra.c")
-  # Callees of the adopted shared bodies that Gold has no definition for
-  # (generated from the 2026-11-09 link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_adopted.c")
-  # The same for the 2026-11-11 adoptions: GoldTL names that Gold defines under
-  # other names or not at all (generated from that day's link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_adopted2.c")
-  # GoldTL global names that shared bodies adopted in the 2026-11-13 matching
-  # lanes use and Gold does not define (generated from that day's link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_adopted3.c")
-  # Functions the 2026-11-26 naming lanes renamed in shared callers whose Gold rows still have
-  # no body under the new name (generated from that day's link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming.c")
-  # The same for the 2026-11-27 naming batch n06 (generated from that day's link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming2.c")
-  # Naming batch n07: names shared callers use that no Gold body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_n07.c")
-  # Naming batch n08: names shared callers use that no Gold body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_n08.c")
-  # Naming batch n09: names shared callers use that no Gold body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_n09.c")
-  # Naming batch n10: names shared callers use that no Gold body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_n10.c")
-  # Naming batch n11: names shared callers use that no Gold body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_n11.c")
-  # Naming batch n12: names shared callers use that no Gold body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_n12.c")
-  # Naming batch n13: names shared callers use that no Gold body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_n13.c")
-  # Naming batch n14: names shared callers use that no Gold body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_n14.c")
-  # Naming batch n15: names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_n15.c")
-  # Naming batch n16: names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_n16.c")
-  # Naming batch prs: names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_prs.c")
-  # Naming batch n17: names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_n17.c")
-  # Cross-import batch x01 (Gold rows rebound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x01.c")
-  # Cross-import batch x02 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x02.c")
-  # Cross-import batch x03 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x03.c")
-  # Cross-import batch x04 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x04.c")
-  # Cross-import batch x05 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x05.c")
-  # Cross-import batch x06 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x06.c")
-  # Cross-import batch x07 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x07.c")
-  # Cross-import batch x08 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x08.c")
-  # Cross-import batch x09 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x09.c")
-  # Cross-import batch x11 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x11.c")
-  # Cross-import batch x13 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x13.c")
-  # Cross-import batch x15 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x15.c")
-  # Cross-import batch x33 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x33.c")
-  # Cross-import batch x36 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x36.c")
-  # Cross-import batch x38 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x38.c")
-  # Cross-import batch x39 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x39.c")
-  # Cross-import batch x40 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x40.c")
-  # Cross-import batch x41 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x41.c")
-  # Cross-import batch x42 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x42.c")
-  # Cross-import batch x43 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x43.c")
-  # Cross-import batch merges (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_merges.c")
-  # Cross-import batch x44 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x44.c")
-  # Cross-import batch x48 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x48.c")
-  # Cross-import batch x49 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x49.c")
-  # Cross-import batch x50 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x50.c")
-  # Cross-import batch x51 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x51.c")
-  # Cross-import batch x52 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x52.c")
-  # Cross-import batch x53 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x53.c")
-  # Cross-import batch x54 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x54.c")
-  # Cross-import batch x55 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x55.c")
-  # Cross-import batch x56 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x56.c")
-  # Cross-import batch x57 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x57.c")
-  # Cross-import batch x58 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x58.c")
-  # Cross-import batch x59 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x59.c")
-  # Cross-import batch x60 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x60.c")
-  # Cross-import batch rd1 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_rd1.c")
-  # Cross-import batch x62 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x62.c")
-  # Cross-import batch x64 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x64.c")
-  # Cross-import batch x65 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x65.c")
-  # Cross-import batch x67 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x67.c")
-  # Cross-import batch rd3 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_rd3.c")
-  # Cross-import batch names2 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_names2.c")
-  # Cross-import batch rd4 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_rd4.c")
-  # Cross-import batch x71 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x71.c")
-  # Cross-import batch x73 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x73.c")
-  # Cross-import batch x76 (rows bound onto shared bodies): names GOLD callers use that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_naming_x76.c")
-  # Upstream-sync replay of swarm/wave-0 (2026-12-01): names the newly bound Gold bodies call
-  # that no GOLD body defines yet (from its link log).
-  rebrew_append_scaffold(GOLD_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_upsync.c")
+  # Keep the naming, adoption and cross-import placeholders in link-log order.
+  rebrew_add_client_scaffolds(GOLD_SOURCES gold
+    symbol_stubs.c
+    symbol_stubs_extra.c
+    symbol_stubs_adopted.c
+    symbol_stubs_adopted2.c
+    symbol_stubs_adopted3.c
+    symbol_stubs_naming.c
+    symbol_stubs_naming2.c
+    symbol_stubs_naming_n07.c
+    symbol_stubs_naming_n08.c
+    symbol_stubs_naming_n09.c
+    symbol_stubs_naming_n10.c
+    symbol_stubs_naming_n11.c
+    symbol_stubs_naming_n12.c
+    symbol_stubs_naming_n13.c
+    symbol_stubs_naming_n14.c
+    symbol_stubs_naming_n15.c
+    symbol_stubs_naming_n16.c
+    symbol_stubs_naming_prs.c
+    symbol_stubs_naming_n17.c
+    symbol_stubs_naming_x01.c
+    symbol_stubs_naming_x02.c
+    symbol_stubs_naming_x03.c
+    symbol_stubs_naming_x04.c
+    symbol_stubs_naming_x05.c
+    symbol_stubs_naming_x06.c
+    symbol_stubs_naming_x07.c
+    symbol_stubs_naming_x08.c
+    symbol_stubs_naming_x09.c
+    symbol_stubs_naming_x11.c
+    symbol_stubs_naming_x13.c
+    symbol_stubs_naming_x15.c
+    symbol_stubs_naming_x33.c
+    symbol_stubs_naming_x36.c
+    symbol_stubs_naming_x38.c
+    symbol_stubs_naming_x39.c
+    symbol_stubs_naming_x40.c
+    symbol_stubs_naming_x41.c
+    symbol_stubs_naming_x42.c
+    symbol_stubs_naming_x43.c
+    symbol_stubs_naming_merges.c
+    symbol_stubs_naming_x44.c
+    symbol_stubs_naming_x48.c
+    symbol_stubs_naming_x49.c
+    symbol_stubs_naming_x50.c
+    symbol_stubs_naming_x51.c
+    symbol_stubs_naming_x52.c
+    symbol_stubs_naming_x53.c
+    symbol_stubs_naming_x54.c
+    symbol_stubs_naming_x55.c
+    symbol_stubs_naming_x56.c
+    symbol_stubs_naming_x57.c
+    symbol_stubs_naming_x58.c
+    symbol_stubs_naming_x59.c
+    symbol_stubs_naming_x60.c
+    symbol_stubs_naming_rd1.c
+    symbol_stubs_naming_x62.c
+    symbol_stubs_naming_x64.c
+    symbol_stubs_naming_x65.c
+    symbol_stubs_naming_x67.c
+    symbol_stubs_naming_rd3.c
+    symbol_stubs_naming_names2.c
+    symbol_stubs_naming_rd4.c
+    symbol_stubs_naming_x71.c
+    symbol_stubs_naming_x73.c
+    symbol_stubs_naming_x76.c
+    # Placeholders for the 2026-12-01 upstream-sync replay.
+    symbol_stubs_upsync.c)
 
   # Preserve Gold contribution order for the two named D2 source files.
   set(_gold_init_controls "${PROJECT_SOURCE_DIR}/src/Develop/Units/d2.v1/d2_InitScreenControls.c")
@@ -732,7 +567,6 @@ if(REBREW_BUILD_GOLD)
     add_executable(europa1400gold WIN32 ${GOLD_SOURCES})
     target_sources(europa1400gold PRIVATE src/Develop/DieGildeAddOn/game/client_tables.c)
 
-
     target_link_libraries(europa1400gold PRIVATE ${GOLD_EXTERNAL_LIBS})
 
     target_include_directories(europa1400gold PRIVATE
@@ -757,79 +591,34 @@ if(REBREW_BUILD_GOLDTL)
   # zlib is compiled here and the archive's zlib members stay out of
   # d3dx8-includes.rsp; minizip's unzip.c comes from this helper too.
   rebrew_append_client_zlib(GOLDTL_SOURCES)
-  rebrew_apply_scaffold_omits(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/omitted-sources.cmake")
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs.c")
-  # Placeholders for the externals symbol_stubs.c did not cover (generated by
-  # rebrew build symbol-stubs from the 2026-11-08 link log).
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_extra.c")
-  # Conflicting fastcall signatures need distinct C translation units.
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/abi_stubs.c")
-  # Zero-valued definitions for data symbols with a row but no owning TU yet.
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/data_scaffold.c")
-  # Fastcall band placeholders that complete the comparison link.
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/link_scaffold.c")
-  # Naming batch n13: Gold renames that GoldTL callers of Gold-address placeholders now use (from its link log).
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_n13.c")
-  # Naming batch n15: names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_n15.c")
-  # Naming batch n16: names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_n16.c")
-  # Naming batch prs: names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_prs.c")
-  # Naming batch n17: names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_n17.c")
-  # Cross-import batch x09 (rows bound onto shared bodies): names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_x09.c")
-  # Cross-import batch x43 (rows bound onto shared bodies): names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_x43.c")
-  # Cross-import batch rd1 (rows bound onto shared bodies): names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_rd1.c")
-  # Cross-import batch x66 (rows bound onto shared bodies): names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_x66.c")
-  # Cross-import batch x68 (rows bound onto shared bodies): names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_x68.c")
-  # Cross-import batch x69 (rows bound onto shared bodies): names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_x69.c")
-  # Cross-import batch rd3 (rows bound onto shared bodies): names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_rd3.c")
-  # Cross-import batch names2 (rows bound onto shared bodies): names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_names2.c")
-  # Cross-import batch rd4 (rows bound onto shared bodies): names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_rd4.c")
-  # Cross-import batch x71 (rows bound onto shared bodies): names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_x71.c")
-  # Cross-import batch x73 (rows bound onto shared bodies): names GOLDTL callers use that no GOLDTL body defines yet (from its link log).
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_naming_x73.c")
-  # German twins: data globals that raw English addresses in shared bodies now name and no GOLDTL
-  # body defines yet (rebrew build symbol-stubs from the GoldTL link log; placeholders link, they do not run).
-  rebrew_append_scaffold(GOLDTL_SOURCES
-    "${PROJECT_SOURCE_DIR}/stubs/goldtl/symbol_stubs_de_twins.c")
-  # Two shim definitions call GOLD-side symbols; the callee bodies belong to
-  # the other client and are not part of this image, so the symbols come from
-  # link_scaffold.c instead of dragging that target's closures in.
-
+  # Keep the naming, adoption and cross-import placeholders in link-log order.
+  rebrew_add_client_scaffolds(GOLDTL_SOURCES goldtl
+    symbol_stubs.c
+    symbol_stubs_extra.c
+    # Conflicting fastcall signatures require separate translation units.
+    abi_stubs.c
+    # Data rows without a source owner use zero-valued placeholders.
+    data_scaffold.c
+    # Fastcall placeholders and GOLD-side callees complete the comparison link.
+    link_scaffold.c
+    symbol_stubs_naming_n13.c
+    symbol_stubs_naming_n15.c
+    symbol_stubs_naming_n16.c
+    symbol_stubs_naming_prs.c
+    symbol_stubs_naming_n17.c
+    symbol_stubs_naming_x09.c
+    symbol_stubs_naming_x43.c
+    symbol_stubs_naming_rd1.c
+    symbol_stubs_naming_x66.c
+    symbol_stubs_naming_x68.c
+    symbol_stubs_naming_x69.c
+    symbol_stubs_naming_rd3.c
+    symbol_stubs_naming_names2.c
+    symbol_stubs_naming_rd4.c
+    symbol_stubs_naming_x71.c
+    symbol_stubs_naming_x73.c
+    # German twin globals named by shared callers.
+    symbol_stubs_de_twins.c)
 
   # The reference carries zlib's minigzip functions at 0x462500-0x462930
   # (error, gz_uncompress, file_compress, file_uncompress, main), so the TL
@@ -867,41 +656,31 @@ if(REBREW_BUILD_GOLDTL)
 
   # Sort inputs by first-function VA using bindings and explicit overrides.
   # Verify actual linked placement after the link.
-  execute_process(
-    COMMAND "${REBREW_BIN}" build order-sources ${GOLDTL_SOURCES}
-      --target "Europa1400Gold_TL.exe" --module GOLDTL
-      --first-va adler32.c=0x45d3f0
-      --first-va crc32.c=0x45d600
-      --first-va deflate.c=0x45da70
-      --first-va gzio.c=0x45ee00
-      --first-va infblock.c=0x45fc50
-      --first-va infcodes.c=0x460a50
-      --first-va inffast.c=0x4611b0
-      --first-va inflate.c=0x461560
-      --first-va inftrees.c=0x462200
-      --first-va trees.c=0x462da0
-      --first-va unzip.c=0x4645a0
-      --first-va minigzip.c=0x462500
-      --first-va xp-cd3dximage.obj=0x0061e196
-      --first-va xp-jerror.obj=0x0062ecc6
-      --first-va jcomapi.obj=0x0063e84b
-      --first-va jdmarker.obj=0x0062d5df
-      --first-va png.obj=0x0062fcce
-      --first-va pngget.obj=0x0062f9df
-      --first-va pngread.obj=0x0062d059
-      --first-va pngrtran.obj=0x0062fd99
-      --first-va pngrutil.obj=0x0063f638
-      --first-va pngset.obj=0x00631aa6
-      --first-va pngtrans.obj=0x00630bfa
-      --first-va pngwrite.obj=0x0062f059
-    WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}"
-    OUTPUT_VARIABLE GOLDTL_ORDERED
-    OUTPUT_STRIP_TRAILING_WHITESPACE
-    RESULT_VARIABLE GOLDTL_ORDER_RC)
-  if(NOT GOLDTL_ORDER_RC EQUAL 0)
-    message(FATAL_ERROR "rebrew build order-sources failed for Europa1400Gold_TL.exe")
-  endif()
-  string(REPLACE "\n" ";" GOLDTL_SOURCES "${GOLDTL_ORDERED}")
+  rebrew_order_sources(GOLDTL_SOURCES "Europa1400Gold_TL.exe" GOLDTL
+    --first-va adler32.c=0x45d3f0
+    --first-va crc32.c=0x45d600
+    --first-va deflate.c=0x45da70
+    --first-va gzio.c=0x45ee00
+    --first-va infblock.c=0x45fc50
+    --first-va infcodes.c=0x460a50
+    --first-va inffast.c=0x4611b0
+    --first-va inflate.c=0x461560
+    --first-va inftrees.c=0x462200
+    --first-va trees.c=0x462da0
+    --first-va unzip.c=0x4645a0
+    --first-va minigzip.c=0x462500
+    --first-va xp-cd3dximage.obj=0x0061e196
+    --first-va xp-jerror.obj=0x0062ecc6
+    --first-va jcomapi.obj=0x0063e84b
+    --first-va jdmarker.obj=0x0062d5df
+    --first-va png.obj=0x0062fcce
+    --first-va pngget.obj=0x0062f9df
+    --first-va pngread.obj=0x0062d059
+    --first-va pngrtran.obj=0x0062fd99
+    --first-va pngrutil.obj=0x0063f638
+    --first-va pngset.obj=0x00631aa6
+    --first-va pngtrans.obj=0x00630bfa
+    --first-va pngwrite.obj=0x0062f059)
 
   if(GOLDTL_SOURCES)
     add_executable(europa1400gold_tl WIN32 ${GOLDTL_SOURCES})
