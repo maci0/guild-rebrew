@@ -724,6 +724,25 @@ if(REBREW_BUILD_GOLD)
   rebrew_append_scaffold(GOLD_SOURCES
     "${PROJECT_SOURCE_DIR}/stubs/gold/symbol_stubs_upsync.c")
 
+  # Preserve Gold contribution order for the two named D2 source files.
+  set(_gold_init_controls "${PROJECT_SOURCE_DIR}/src/Develop/Units/d2.v1/d2_InitScreenControls.c")
+  list(REMOVE_ITEM GOLD_SOURCES "${_gold_init_controls}")
+  list(FIND GOLD_SOURCES "${PROJECT_SOURCE_DIR}/src/Develop/Unassigned/GOLD.fcn_0052e080.c"
+       _gold_init_controls_index)
+  if(_gold_init_controls_index LESS 0)
+    message(FATAL_ERROR "Gold screen-control contribution order anchor is missing")
+  endif()
+  list(INSERT GOLD_SOURCES ${_gold_init_controls_index} "${_gold_init_controls}")
+
+  set(_gold_render_form "${PROJECT_SOURCE_DIR}/src/Develop/Units/d2.v1/d2_RenderFormRecord.c")
+  list(REMOVE_ITEM GOLD_SOURCES "${_gold_render_form}")
+  list(FIND GOLD_SOURCES "${PROJECT_SOURCE_DIR}/src/Develop/Units/d2.v1/GOLD.fcn_00585030.c"
+       _gold_render_form_index)
+  if(_gold_render_form_index LESS 0)
+    message(FATAL_ERROR "Gold form-record contribution order anchor is missing")
+  endif()
+  list(INSERT GOLD_SOURCES ${_gold_render_form_index} "${_gold_render_form}")
+
   # Keep the reviewed Gold contribution order when naming the radio-image TU.
   # Gold otherwise uses path order; changing it moves unrelated compiled code.
   set(_gold_radio_images "${PROJECT_SOURCE_DIR}/src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c")

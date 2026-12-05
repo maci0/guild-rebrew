@@ -767386,7 +767386,7 @@ symbol = "_d3_RenderSkyLayer"
 kind = "FUNCTION"
 ["GOLD.0x00521eb0"]
 size = 464
-file = "src/Develop/Unassigned/GOLD.fcn_00521eb0.c"
+file = "src/Develop/Units/d2.v1/d2_InitScreenControls.c"
 symbol = "_d2_InitScreenControls"
 name = "d2_InitScreenControls"
 kind = "FUNCTION"
@@ -837835,7 +837835,7 @@ symbol = "_d2_ShowServerBrowser"
 kind = "FUNCTION"
 ["GOLD.0x004713b0"]
 size = 1742
-file = "src/Develop/Units/d2.v1/GOLD.fcn_004713b0.c"
+file = "src/Develop/Units/d2.v1/d2_RenderFormRecord.c"
 symbol = "_d2_RenderFormRecord"
 name = "d2_RenderFormRecord"
 kind = "FUNCTION"
