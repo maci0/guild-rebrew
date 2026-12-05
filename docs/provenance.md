@@ -37899,3 +37899,27 @@ Limits: metadata still names these rows `err_PanicCallback` /
 `err_LogOutputFlags`; source keeps the existing `g_*` spellings until a
 reviewed `rebrew source rename --data`. Stub BSS owners remain; no claim
 that client images match the original game layout.
+
+## 2026-12-05: align Error.c globals with err_PanicCallback metadata names
+
+Change: Renamed address-shaped `g_6b6f48` / `g_6b6f50` to the existing
+managed data names `err_PanicCallback` / `err_LogOutputFlags` in
+`src/Develop/Units/Error/Error.c` and the Gold/GoldTL symbol stubs.
+Kept the established `int` / `unsigned int` views so codegen stays stable.
+
+Reason: finish the partial data-row rename; source still used `g_*` spellings
+while `rebrew data resolve` already reported `err_PanicCallback` /
+`err_LogOutputFlags`. `rebrew source rename --data` refuses the rename because
+those row names already exist.
+
+Evidence: `rebrew test` RELOC 59/59 (`LogClientMessage`), 119/119
+(`ReportClientMessage`), 83/83 (`ShutdownClientLogAndErrorHandler`) on GOLDTL
+and matching GOLDDE shutdown/report; lint 0/0 all five targets; server raw
+sha256 identical; both client images byte-identical to the pre-rename rebuild
+(stub slots unchanged). Receipts: `.scratch/readability-err-globals/`.
+
+Decision owner: user readability/structure goal.
+
+Limits: GOLD/SERVER paths still use `g_panic_callback` / `g_log_mode_flags`;
+metadata types remain `void (*)(void)` / `int` while GOLDTL C keeps the int
+views required by the existing store/clear patterns.

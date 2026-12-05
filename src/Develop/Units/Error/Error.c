@@ -17,8 +17,8 @@ extern char g_log_message_buffer[];
 __declspec(noreturn) void exit(int);
 
 #if !defined(REBREW_SERVER)
-extern int g_6b6f48;
-extern unsigned int g_6b6f50;
+extern int err_PanicCallback;
+extern unsigned int err_LogOutputFlags;
 extern char g_14cc600[];
 extern HWND g_14ce600;
 extern char g_14ce620[];
@@ -1297,15 +1297,15 @@ void ShutdownClientLogAndErrorHandler(void)
 	int a;
 
 	for (a = (int) &g_log_level_table; a < ((int) &g_log_level_table + 0x30); a += 4) {
-		DispatchLogOutput("Error-Handler closed.\n", *(int*) &g_6b6f50, *(int*) a);
+		DispatchLogOutput("Error-Handler closed.\n", *(int*) &err_LogOutputFlags, *(int*) a);
 	}
-	if (*(unsigned char*) &g_6b6f50 & 8) {
+	if (*(unsigned char*) &err_LogOutputFlags & 8) {
 		FreeConsole();
 		*(int*) &g_14ce724 = 0;
 	}
-	*(int*) &g_6b6f48 = 0;
+	*(int*) &err_PanicCallback = 0;
 	*(int*) &g_14ce600 = 0;
-	*(int*) &g_6b6f50 = 0;
+	*(int*) &err_LogOutputFlags = 0;
 }
 #endif
 
@@ -1400,18 +1400,18 @@ void ReportMessage(char* msg)
 /* ADDRESS: GOLDDE 0x0041b550 */
 void ReportClientMessage(const char* msg)
 {
-	if (g_6b6f48 == 0) {
+	if (err_PanicCallback == 0) {
 		MessageBoxA(0, "ERROR-Handler has not been started...", "Error!", 0x10030);
 		return;
 	}
-	if (g_6b6f50 == 0) {
+	if (err_LogOutputFlags == 0) {
 		return;
 	}
-	if (g_6b6f50 & 0xd) {
+	if (err_LogOutputFlags & 0xd) {
 		sprintf(g_14cc600, "MESSAGE: %s\n", msg);
-		DispatchLogOutput(g_14cc600, g_6b6f50, 1);
+		DispatchLogOutput(g_14cc600, err_LogOutputFlags, 1);
 	}
-	if (g_6b6f50 & 2) {
+	if (err_LogOutputFlags & 2) {
 		MessageBoxA(0, msg, "Message:", 0x1030);
 	}
 }
@@ -1465,12 +1465,12 @@ void LogMessage(char* msg)
 /* ADDRESS: GOLDTL 0x0041daf0 */
 void LogClientMessage(int msg)
 {
-	if (g_6b6f48 == 0) {
+	if (err_PanicCallback == 0) {
 		MessageBoxA(0, "ERROR-Handler has not been started...", "Error!", 0x10030);
 		return;
 	}
-	if (g_6b6f50 & 1) {
-		DispatchLogOutput((const char*) msg, g_6b6f50, 1);
+	if (err_LogOutputFlags & 1) {
+		DispatchLogOutput((const char*) msg, err_LogOutputFlags, 1);
 	}
 }
 #endif
