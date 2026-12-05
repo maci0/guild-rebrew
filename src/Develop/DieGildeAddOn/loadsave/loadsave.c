@@ -1026,6 +1026,10 @@ int ls_SaveEntities(void* file)
 	return 1;
 }
 
+#if defined(REBREW_SERVERDE)
+#include "../../Units/vfs/vfs_WriteFigure.c"
+#endif
+
 /* Client-only (TL 0x520310, discarded): writes the five town tables and four city records that
  * ls_LoadTownData reads back, always with 0x55 records per town. */
 int ls_SaveTownData(void* file)

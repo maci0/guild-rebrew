@@ -45,13 +45,12 @@ typedef struct {
 	char x170[0x30];
 } Figure;
 
-unsigned int vfs_fwrite(void*, int, int, void*);
+unsigned int vfs_fwrite(void*, int, int, char*);
 
 /* ADDRESS: GOLDDE 0x00509020 */
 int vfs_WriteFigure(Figure* o, int value, void* f)
 {
-	float pos[3];
-	float rot[4];
+	float fallback[7];
 
 	if (vfs_fwrite(o, 4, 1, f) <= 0) {
 		return 0;
@@ -82,17 +81,17 @@ int vfs_WriteFigure(Figure* o, int value, void* f)
 			return 0;
 		}
 	} else {
-		pos[0] = 0.0f;
-		pos[1] = 0.0f;
-		pos[2] = 0.0f;
-		rot[0] = 0.0f;
-		rot[1] = 0.0f;
-		rot[2] = 0.0f;
-		rot[3] = 0.0f;
-		if (vfs_fwrite(pos, 0x10, 1, f) <= 0) {
+		fallback[0] = 0.0f;
+		fallback[1] = 0.0f;
+		fallback[2] = 0.0f;
+		fallback[3] = 0.0f;
+		fallback[4] = 0.0f;
+		fallback[5] = 0.0f;
+		fallback[6] = 0.0f;
+		if (vfs_fwrite(fallback, 0x10, 1, f) <= 0) {
 			return 0;
 		}
-		if (vfs_fwrite(rot, 0xc, 1, f) <= 0) {
+		if (vfs_fwrite(fallback + 3, 0xc, 1, f) <= 0) {
 			return 0;
 		}
 	}
