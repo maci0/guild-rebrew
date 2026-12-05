@@ -104,7 +104,7 @@ char d3_Init(D3_INIT_CONFIG* cfg)
 	d3_ObjectListHead = d3_SceneObjectSentinel;
 	d3_SceneRootSentinelTail = (&d3_SceneObjectHeadSentinel);
 	d3_ActiveCamera = 0;
-	g_1042c38 = d3_ModelListSentinel;
+	d3_ModelListHead = d3_ModelListSentinel;
 	g_1042ef8 = 0;
 	g_1042c3c = 0;
 	g_1042efc = g_1042a40;

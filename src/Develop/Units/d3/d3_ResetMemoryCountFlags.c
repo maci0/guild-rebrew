@@ -16,7 +16,7 @@ void d3_ResetMemoryCountFlags(unsigned int flags)
 	unsigned int i;
 
 	if ((flags & 4) == 0) {
-		for (p = g_1042c38; p != d3_ModelListSentinel; p = *(char**) (p + 0x1f8)) {
+		for (p = d3_ModelListHead; p != d3_ModelListSentinel; p = *(char**) (p + 0x1f8)) {
 			p[0x2a1] &= 0xfe;
 		}
 	}

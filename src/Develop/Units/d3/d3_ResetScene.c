@@ -71,8 +71,8 @@ void d3_ResetScene(void)
 	}
 	d3_ReleaseRenderVertexBuffer();
 	d3_InitRenderVertexBuffer();
-	while (g_1042c38 != d3_ModelListSentinel) {
-		(*(D3_NODE_CLEANUP_FN*) (g_1042c38 + 0x1ec))(g_1042c38);
+	while (d3_ModelListHead != d3_ModelListSentinel) {
+		(*(D3_NODE_CLEANUP_FN*) (d3_ModelListHead + 0x1ec))(d3_ModelListHead);
 	}
 	while (g_1042320 != d3_AnimListSentinel) {
 		d3_ReleaseAnim(g_1042320, 1);

@@ -180,7 +180,7 @@ extern char* g_1040958;
 extern char* d3_SceneRenderListHead;
 extern char* g_1042320;
 extern char* d3_SceneRootSentinelTail;
-extern char* g_1042c38;
+extern char* d3_ModelListHead;
 extern char* d3_ObjectListHead;
 extern char* g_14a5dbc[];
 extern char* gm_FemaleNames[];

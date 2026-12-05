@@ -31,7 +31,7 @@ char d3_ResetDeviceObjects(void)
 
 	r = 0;
 	d3_ReleaseVertexBufferPtr();
-	for (o = g_1042c38; o != d3_ModelListSentinel; o = *(char**) (o + 0x1f8)) {
+	for (o = d3_ModelListHead; o != d3_ModelListSentinel; o = *(char**) (o + 0x1f8)) {
 		if (*(IRes**) (o + 0x268) != 0) {
 			d3_LastReleaseRefCount = (*(IRes**) (o + 0x268))->v->Release(*(IRes**) (o + 0x268));
 			*(IRes**) (o + 0x268) = 0;
