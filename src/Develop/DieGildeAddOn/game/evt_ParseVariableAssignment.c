@@ -20,7 +20,7 @@ struct var_428d50 {
 // SIZE 0x30
 
 extern char* evt_CurrentScript;
-extern char g_14cb440[];
+extern char evt_StringResult[];
 
 void evt_ReadToken(int lex, struct tok_428d50* t);
 int evt_EvaluateExpression(int a);
@@ -54,7 +54,7 @@ int evt_ParseVariableAssignment(struct var_428d50* v)
 			((float*) v->data)[idx] = evt_EvaluateExpression(0);
 		} else if (v->type == evt_TYPE_STRING) {
 			if (evt_EvaluateExpression(0) != 0) {
-				strcpy(v->data + idx * 0x60, g_14cb440);
+				strcpy(v->data + idx * 0x60, evt_StringResult);
 			}
 		}
 		break;
