@@ -411,9 +411,8 @@ TOML until their first write creates ignored `rebrew-metadata.sqlite3`.
 
 ## Commits
 
-For every deliverable change, append its date, change, reason, evidence,
-decision owner and verification to the [provenance ledger](docs/provenance.md).
-Record reversals in new entries.
+Log each deliverable's date, change, reason, evidence, decision owner and
+verification in the [provenance ledger](docs/provenance.md). Log reversals separately.
 
 Verify every edition that compiles changed source. For shared source,
 declarations, function or global names, or providers, relink every target
@@ -430,11 +429,10 @@ Keep ordinary cdecl declarations implicit under the canonical `/Gd` flags. Use
 `WINAPI` and `CALLBACK` for Win32 entry points and callbacks when `<windows.h>`
 is included. These project spellings override the generic scaffold examples.
 
-Compile game functions with the canonical flags for their whole translation unit
-and target. A per-function flag search is a `--no-promote` diagnostic, and its
-flags do not become a production override. When native evidence shows a different
-original TU or library compilation context, apply those flags to the whole TU.
-Independently compiled libraries and runtime code keep their own flag contexts.
+Use canonical flags per game TU and target. Per-function flag searches are
+`--no-promote` diagnostics and never production overrides. Apply flags for an
+evidenced original TU or library context to the whole TU. Independently compiled
+libraries and runtime code keep their own flags.
 
 ## Assembly and linker gaps
 
