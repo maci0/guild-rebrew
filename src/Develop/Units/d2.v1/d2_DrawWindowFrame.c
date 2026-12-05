@@ -7,8 +7,6 @@
 
 
 
-#include "Develop/client_types.h"
-extern Slot_f8f110 g_f8f110[];
 extern int d2_CurrentWindowId;
 extern unsigned char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
@@ -56,8 +54,8 @@ void d2_DrawWindowFrame(int wnd, int page, int icon)
 		d2_AddElementToWindow(0x1f7, 0x43, 0x73e, wnd);
 		d2_AddElementToWindow(0, 0x1a8, 0x73c, wnd);
 	}
-	((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[d2_CurrentWindowId].margin[0] = 0x18;
-	((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[d2_CurrentWindowId].margin[1] = 0x18;
-	((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[d2_CurrentWindowId].margin[2] = 0x18;
-	((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[d2_CurrentWindowId].margin[3] = 0x18;
+	d2_Windows[d2_CurrentWindowId].margin[0] = 0x18;
+	d2_Windows[d2_CurrentWindowId].margin[1] = 0x18;
+	d2_Windows[d2_CurrentWindowId].margin[2] = 0x18;
+	d2_Windows[d2_CurrentWindowId].margin[3] = 0x18;
 }

@@ -59,10 +59,10 @@ char* d3_CreateParticleSystem(unsigned int entryCount, char* assetName, int a2, 
 			d3_InitSceneObject(((char *) s) + 0xe8);
 			s->f_2e4 = a4;
 			s->f_2f4 = d3_ActiveScene;
-			s->f_318 = g_1040958;
+			s->f_318 = d3_SceneRenderListTail;
 			s->f_314 = d3_SceneRenderListTailSentinel;
-			*(char**) (g_1040958 + 0x314) = (char *) s;
-			g_1040958 = (char *) s;
+			*(char**) (d3_SceneRenderListTail + 0x314) = (char *) s;
+			d3_SceneRenderListTail = (char *) s;
 		}
 	}
 	return (char *) s;

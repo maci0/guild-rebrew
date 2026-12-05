@@ -17,7 +17,7 @@ extern int d2_CurrentWindowId;
 extern char str_Menu_CHOOSEPROFESSION[];
 extern int d2_DialogButtonAction;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char g_7e23e3;
+extern char d2_PlayerProfession;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int d2_LoadForm(int, int, char*);
@@ -48,7 +48,7 @@ void d2_FreeWindowSlot(int);
 #define d2_CurrentElementId (*(int*)0x5fe710)
 #define g_14a5ad8 ((char**)0x143a978)
 #define str_Menu_CHOOSEPROFESSION ((char*)0x6250b4)
-#define g_7e23e3 (*(char*)0x75e5a3)
+#define d2_PlayerProfession (*(char*)0x75e5a3)
 #define PROFESSION_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].value_04c)
 #define PROFESSION_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*)d2_Controls)[id].flags_1c0)
 #define PROFESSION_CONTROL_LABEL(id) ((char*)&((D2_CONTROL_GOLD*)d2_Controls)[id] + 0xbc)
@@ -105,7 +105,7 @@ int d2_ShowChooseProfessionDialog(int flags)
 		if (d2_DialogButtonAction != -1) {
 			for (i = 0; i < 11; i++) {
 				if (d2_CurrentElementId == ids[i]) {
-					(*(unsigned char*)&g_7e23e3) = gm_GetRangeStatId(types[i], 1);
+					(*(unsigned char*)&d2_PlayerProfession) = gm_GetRangeStatId(types[i], 1);
 					d2_DialogCloseRequested = 1;
 					result = 1;
 					break;

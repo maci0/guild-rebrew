@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char str_NACHTWAECHTER_NACHTS_ENDE[];
 extern char io_OptNightWatchman[];
-extern int g_7f4c06;
+extern int gm_GameTimeMinute;
 #include "Develop/DieGildeAddOn/game/client_data.h"
 extern int gm_GetSeason(char*); extern void d3snd_QueueSound(int, int, char*, int, int);
 extern void he_FreeAction(char*);
@@ -105,8 +105,8 @@ void he_RunNightWatchmanAnnouncements(char* action)
 		((HE_ACTION_RECORD*) action)->f_70 += 1;
 		return;
 	case 2:
-		if (*(unsigned short*) &gm_GameTimeHour < 0x16 || *&g_7f4c06 < 0x1e ||
-		    *&g_7f4c06 >= 0x32) {
+		if (*(unsigned short*) &gm_GameTimeHour < 0x16 || *&gm_GameTimeMinute < 0x1e ||
+		    *&gm_GameTimeMinute >= 0x32) {
 			*(pos14_7f4c00*) (action + 0x52) = gm_GameTime;
 			goto sync_time;
 		}

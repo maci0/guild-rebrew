@@ -7,7 +7,7 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
-extern int g_7f4c06;
+extern int gm_GameTimeMinute;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern char gm_SlotTableKindView[];
@@ -62,7 +62,7 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 		}
 		e->f_1b4.s32 = flags | 0x80;
 		sprintf(buf, str_ai_MeisterCollectTrans_Check_um_li_li_Uhr, *(unsigned short*) &gm_GameTimeHour,
-		        g_7f4c06);
+		        gm_GameTimeMinute);
 		count = 0;
 		n136 = 0;
 		slot = (char*) lpObjekteINST;
@@ -157,7 +157,7 @@ next:
 				             gm_ActiveTownIndex, t);
 				cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, 0x136, 1, gm_ActiveTownIndex, 0);
 				sprintf(buf, str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche, *(unsigned short*) &gm_GameTimeHour,
-				        g_7f4c06, e->home_building.p + 5);
+				        gm_GameTimeMinute, e->home_building.p + 5);
 				e->f_1c8.s32 |= 8;
 				return;
 			} else {
@@ -181,7 +181,7 @@ next:
 				             gm_ActiveTownIndex, t);
 				cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, id, 1, gm_ActiveTownIndex, 0);
 				sprintf(buf, str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche, *(unsigned short*) &gm_GameTimeHour,
-				        g_7f4c06, e->home_building.p + 5);
+				        gm_GameTimeMinute, e->home_building.p + 5);
 				e->f_1c8.s32 |= 8;
 				return;
 			}
@@ -225,7 +225,7 @@ next:
 		             gm_ActiveTownIndex, t);
 		cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, 0x135, 1, gm_ActiveTownIndex, 0);
 		sprintf(buf, str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche, *(unsigned short*) &gm_GameTimeHour,
-		        g_7f4c06, e->home_building.p + 5);
+		        gm_GameTimeMinute, e->home_building.p + 5);
 		e->f_1c8.s32 |= 8;
 	} else {
 		e->f_1b4.s32 &= ~0x80;

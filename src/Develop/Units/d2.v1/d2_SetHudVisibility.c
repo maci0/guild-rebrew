@@ -1,7 +1,6 @@
 /* Twin of GOLDTL 0x5270c0; the GOLD slot records are 0x3c4 bytes, not 0x3cc. */
 
 // SIZE 0x3c4
-#include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
@@ -9,7 +8,6 @@ extern int d2_InfoPanelFormId;
 extern int d2_HudVisibleFlag;
 extern int d2_EventBarToggleButtonId;
 extern int d2_HudTopBarWindowId;
-extern Slot_f8f110 g_f8f110[];
 extern int d2_GroundplanElements[15];
 extern int d2_HudFamilyTreeButtonId;
 extern int d2_HudRankingButtonId;
@@ -74,7 +72,7 @@ void d2_SetHudVisibility(int show)
 		d2_ApplyElementEnabled(d2_HudTreasuryLabelId, show);
 	}
 	if (d2_HudTopBarWindowId != -1) {
-		d2_ApplyElementEnabled(((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[d2_HudTopBarWindowId].id, show);
+		d2_ApplyElementEnabled(d2_Windows[d2_HudTopBarWindowId].id, show);
 	}
 	for (i = 0; i < 15; i++) {
 		if (d2_GroundplanElements[i] != -1) {

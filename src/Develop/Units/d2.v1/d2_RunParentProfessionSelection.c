@@ -37,7 +37,7 @@ extern int d2_ScreenHeight;
 extern int d2_ViewportWidth;
 extern int d2_DialogCloseRequested;
 extern int sv_ClickedObjekt;
-extern char g_7e23e3;
+extern char d2_PlayerProfession;
 
 typedef struct {
 	float a;
@@ -245,7 +245,7 @@ slot_found:
 				    (Vec3 *) (d3_ActiveCamera + 0x120), 0x50, 8);
 				if (d2_RunChooseTalentDialog()) {
 					if (d2_ShowChooseProfessionDialog(0xc6) &&
-					    d2_ChooseCharacterModel((unsigned char) g_7e23e3)) {
+					    d2_ChooseCharacterModel((unsigned char) d2_PlayerProfession)) {
 						d2_DialogCloseRequested = 1;
 						ret = 1;
 					} else if (!ret) {

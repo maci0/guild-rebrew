@@ -30,7 +30,7 @@ extern short *sv_SelectedBuilding;
 extern int *gm_MarketEntity;
 extern int *d3_RainEffect;
 extern unsigned char *lpGebaeudePROT;
-extern char g_772b10;
+extern char gm_AmbientLogBuf;
 
 extern float flt_inv_32767;
 
@@ -148,20 +148,20 @@ int gm_UpdateAmbientAudio(void)
 		    (unsigned) (rand() % 2000 + *(int *) (offset + 0x681840)) || metric >= 100) {
 			if (metric > 0x64 || gm_AmbientLastSeason == 3) {
 				if (gm_AmbientSecondaryVoice != 0) {
-					sprintf(&g_772b10, s_689f48, gm_AmbientSecondaryVoice);
+					sprintf(&gm_AmbientLogBuf, s_689f48, gm_AmbientSecondaryVoice);
 					sb_StopVoice(gm_AmbientSecondaryVoice, 0);
 					gm_AmbientSecondaryVoice = 0;
 					*(int *) ((char *) gm_AmbientSecondaryVoice + 0x18) = 0; /* stores through the just-cleared pointer, as in the original */
 				}
 				if (gm_AmbientPrimaryVoice != 0) {
-					sprintf(&g_772b10, s_689ee8, gm_AmbientPrimaryVoice);
+					sprintf(&gm_AmbientLogBuf, s_689ee8, gm_AmbientPrimaryVoice);
 					sb_StopVoice(gm_AmbientPrimaryVoice, 0);
 					*(int *) ((char *) gm_AmbientPrimaryVoice + 0x18) = 0;
 					gm_AmbientPrimaryVoice = 0;
 				}
 			}
 			else {
-				sprintf(&g_772b10, s_689fac, gm_AmbientPrimaryVoice, gm_AmbientSecondaryVoice);
+				sprintf(&gm_AmbientLogBuf, s_689fac, gm_AmbientPrimaryVoice, gm_AmbientSecondaryVoice);
 				if (gm_AmbientSecondaryVoice != 0) {
 					sb_SetVoiceVolume(gm_AmbientSecondaryVoice,
 					    (int) (f * *(float *) (gm_AmbientLastSeason * 100 + 0x681838)
@@ -187,14 +187,14 @@ int gm_UpdateAmbientAudio(void)
 				else {
 					i = 0;
 				}
-				sprintf(&g_772b10, s_68a0d0, gm_AmbientPrimaryVoice, i);
+				sprintf(&gm_AmbientLogBuf, s_68a0d0, gm_AmbientPrimaryVoice, i);
 				gm_AmbientPrimaryVoice = sb_PlayVoice(0, s_68a0c4,
 				    rand() % *(int *) (gm_AmbientLastSeason * 100 + 0x68183c) + 2,
 				    0x3f,
 				    (f * *(float *) (gm_AmbientLastSeason * 100 + 0x681838)
 					* 127.0f),
 				    0, 0);
-				sprintf(&g_772b10, s_68a09c, gm_AmbientPrimaryVoice);
+				sprintf(&gm_AmbientLogBuf, s_68a09c, gm_AmbientPrimaryVoice);
 			}
 join:
 			if (gm_AmbientLastSeason == 1) {
@@ -202,17 +202,17 @@ join:
 					gm_AmbientSecondaryVoice = sb_PlayVoice(0, s_68a0c4, 0, 0x3f,
 					    (int) (*(float *) (gm_AmbientLastSeason * 100 + 0x681838) * f
 						* 127.0f) >> 1, 0, 0);
-					sprintf(&g_772b10, s_68a070, gm_AmbientSecondaryVoice);
+					sprintf(&gm_AmbientLogBuf, s_68a070, gm_AmbientSecondaryVoice);
 				}
 				else {
 					sb_SetVoiceVolume(gm_AmbientSecondaryVoice,
 					    (int) (*(float *) (gm_AmbientLastSeason * 100 + 0x681838) * f
 						* 127.0f) >> 1);
-					sprintf(&g_772b10, s_68a03c, gm_AmbientSecondaryVoice);
+					sprintf(&gm_AmbientLogBuf, s_68a03c, gm_AmbientSecondaryVoice);
 				}
 			}
 			else if (gm_AmbientSecondaryVoice != 0) {
-				sprintf(&g_772b10, s_689ff0, gm_AmbientSecondaryVoice);
+				sprintf(&gm_AmbientLogBuf, s_689ff0, gm_AmbientSecondaryVoice);
 				sb_StopVoice(gm_AmbientSecondaryVoice, 0);
 				gm_AmbientSecondaryVoice = 0;
 				*(int *) ((char *) gm_AmbientSecondaryVoice + 0x18) = 0; /* stores through the just-cleared pointer, as in the original */
@@ -276,13 +276,13 @@ join:
 			gm_AmbientLastSeason = gm_GetSeason(&gm_GameTime);
 		}
 		if (gm_AmbientSecondaryVoice != 0) {
-			sprintf(&g_772b10, s_689e68, gm_AmbientSecondaryVoice);
+			sprintf(&gm_AmbientLogBuf, s_689e68, gm_AmbientSecondaryVoice);
 			sb_StopVoice(gm_AmbientSecondaryVoice, 0);
 			*(int *) ((char *) gm_AmbientSecondaryVoice + 0x18) = 0;
 			gm_AmbientSecondaryVoice = 0;
 		}
 		if (gm_AmbientPrimaryVoice != 0) {
-			sprintf(&g_772b10, s_689e18, gm_AmbientPrimaryVoice);
+			sprintf(&gm_AmbientLogBuf, s_689e18, gm_AmbientPrimaryVoice);
 			sb_StopVoice(gm_AmbientPrimaryVoice, 0);
 			*(int *) ((char *) gm_AmbientPrimaryVoice + 0x18) = 0;
 			gm_AmbientPrimaryVoice = 0;

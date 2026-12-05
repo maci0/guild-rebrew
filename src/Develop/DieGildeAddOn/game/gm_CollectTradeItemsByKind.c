@@ -10,7 +10,7 @@ typedef GM_RECIPE_ENTRY Rec15;
 extern char* lpObjektePROT;
 extern GM_RECIPE_ENTRY gm_RecipeTable[37];
 extern unsigned short gm_CollectedTradeItemCount;
-extern int g_90d520[];
+extern int gm_CollectedTradeItemIds[];
 
 /* ADDRESS: GOLDDE 0x004eed60 */
 int gm_CollectTradeItemsByKind(unsigned char* p)
@@ -35,7 +35,7 @@ int gm_CollectTradeItemsByKind(unsigned char* p)
 	gm_CollectedTradeItemCount = 0;
 	for (j = 0; j < 10; j++) {
 		if (r->ids[j] != 0) {
-			g_90d520[gm_CollectedTradeItemCount++] = r->ids[j];
+			gm_CollectedTradeItemIds[gm_CollectedTradeItemCount++] = r->ids[j];
 		}
 	}
 	return 0;

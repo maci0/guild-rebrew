@@ -27,7 +27,7 @@ void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar,
 	int right;
 	int bottom;
 
-	if (d3_ViewportWidthF == w && d3_ViewportHeightF == h && g_1042570 == x && g_1042574 == y && d3_ProjectionDist == dist && d3_ViewportZNear == znear
+	if (d3_ViewportWidthF == w && d3_ViewportHeightF == h && d3_ViewportLeft == x && d3_ViewportTop == y && d3_ProjectionDist == dist && d3_ViewportZNear == znear
 	    && d3_ViewportZFar == zfar && (*(int*)&d3_ViewportScreenWidth) == sw && (*(int*)&d3_ViewportScreenHeight) == sh) {
 		return;
 	}
@@ -49,9 +49,9 @@ void d3_SetViewport(float w, float h, float x, float y, float znear, float zfar,
 	top = (y + 0.5f);
 	right = (w + x);
 	bottom = (h + y);
-	if (left != g_1042570 || right != d3_ViewportRight || top != g_1042574 || bottom != d3_ViewportBottom) {
-		g_1042570 = left;
-		g_1042574 = top;
+	if (left != d3_ViewportLeft || right != d3_ViewportRight || top != d3_ViewportTop || bottom != d3_ViewportBottom) {
+		d3_ViewportLeft = left;
+		d3_ViewportTop = top;
 		d3_ViewportRight = right;
 		d3_ViewportBottom = bottom;
 	}

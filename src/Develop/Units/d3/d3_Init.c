@@ -104,13 +104,13 @@ char d3_Init(D3_INIT_CONFIG* cfg)
 	d3_ObjectListHead = d3_SceneObjectSentinel;
 	d3_SceneRootSentinelTail = (&d3_SceneObjectHeadSentinel);
 	d3_ActiveCamera = 0;
-	g_1042c38 = d3_ModelListSentinel;
+	d3_ModelListHead = d3_ModelListSentinel;
 	g_1042ef8 = 0;
 	g_1042c3c = 0;
 	g_1042efc = g_1042a40;
 	g_1052ba0 = 0;
 	g_1042324 = 0;
-	g_1042320 = d3_AnimListSentinel;
+	d3_AnimListHead = d3_AnimListSentinel;
 	d3_AnimListTail = g_10421c0;
 	d3_ObjectBasePathDir = 0;
 	if (n > 8)

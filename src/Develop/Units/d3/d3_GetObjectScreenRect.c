@@ -171,9 +171,9 @@ char d3_GetObjectScreenRect(char* obj, int* rc)
 		rc[3] = rc[3] > iy ? rc[3] : iy;
 		rec += 0x14;
 	} while (--i != 0);
-	rc[0] = rc[0] > g_1042570 ? rc[0] : g_1042570;
+	rc[0] = rc[0] > d3_ViewportLeft ? rc[0] : d3_ViewportLeft;
 	rc[2] = rc[2] < d3_ViewportRight - 1 ? rc[2] : d3_ViewportRight - 1;
-	rc[1] = rc[1] > g_1042574 ? rc[1] : g_1042574;
+	rc[1] = rc[1] > d3_ViewportTop ? rc[1] : d3_ViewportTop;
 	rc[3] = rc[3] < d3_ViewportBottom - 1 ? rc[3] : d3_ViewportBottom - 1;
 	return 1;
 }

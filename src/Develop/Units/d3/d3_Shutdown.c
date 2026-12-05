@@ -112,7 +112,7 @@ typedef void (* node_fn_439490)(char* node);
 extern char d3_Initialized;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
-extern Slot_1043340 g_1043340[64];
+extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
 extern int d3_MegaCamera;
 extern int d3_CurrentFloor;
 extern int d3_ActiveScene;
@@ -147,7 +147,7 @@ void d3_Shutdown(void)
 	saved = d3_CurrentContextIndex;
 	d3_Initialized = 0;
 	for (i = 0; i < 64; i++) {
-		if (i != saved && ((Slot_439490*)g_1043340)[i].used != 0) {
+		if (i != saved && ((Slot_439490*)d3_SceneContextSlots)[i].used != 0) {
 			d3_SelectSceneContext(i, 1);
 			while (d3_ObjectListHead != d3_SceneObjectSentinel) {
 				d3_DisposeObject(d3_ObjectListHead);
@@ -189,11 +189,11 @@ void d3_Shutdown(void)
 		m_FreeTracked(*(void**) (((char*)d3_ActiveScene) + 0x3c8));
 		*(void**) (((char*)d3_ActiveScene) + 0x3c8) = 0;
 	}
-	while (g_1042c38 != d3_ModelListSentinel) {
-		(*(node_fn_439490*) (g_1042c38 + 0x1ec))(g_1042c38);
+	while (d3_ModelListHead != d3_ModelListSentinel) {
+		(*(node_fn_439490*) (d3_ModelListHead + 0x1ec))(d3_ModelListHead);
 	}
-	while (g_1042320 != d3_AnimListSentinel) {
-		d3_ReleaseAnim(g_1042320, 1);
+	while (d3_AnimListHead != d3_AnimListSentinel) {
+		d3_ReleaseAnim(d3_AnimListHead, 1);
 	}
 	m_pool_free_all(&d3_RenderNodePool);
 	d3_DestroySkySystem();

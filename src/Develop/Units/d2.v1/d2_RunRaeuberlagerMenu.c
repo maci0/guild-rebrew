@@ -80,7 +80,7 @@ void d2_RunRaeuberlagerMenu(unsigned char* building)
 				e = RegisterStatusText(s_6ab214, g_14a7c98, 0x16);
 			}
 			if (d2_SelectedEntityUiFlags & 0x400) {
-				f = RegisterStatusText(s_6aa34c, g_14a7b50, 0xc);
+				f = RegisterStatusText(s_6aa34c, d2_PersonalbuchTextId, 0xc);
 				g = RegisterStatusText(s_6a9924, d2_MeisterbriefTextId, 0x16);
 			}
 			if (sv_ClickedObjekt != 0) {

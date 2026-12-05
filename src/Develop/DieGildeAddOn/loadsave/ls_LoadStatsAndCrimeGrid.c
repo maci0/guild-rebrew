@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_99f5e4;
 extern int g_99f5e8;
-extern int g_99f5ec;
+extern int gm_MissingResidenceRate;
 extern int g_99f604;
 extern float gm_CityPopulationSlope;
 extern char gm_LastCityPopTime[];
@@ -30,17 +30,17 @@ unsigned int ls_LoadStatsAndCrimeGrid(unsigned int stream)
 		return 0;
 	if (!ls_ReadVfsDataChecked(&g_99f5e8, 4, 1, (void*) stream))
 		return 0;
-	if (!ls_ReadVfsDataChecked(&g_99f5ec, 4, 1, (void*) stream))
+	if (!ls_ReadVfsDataChecked(&gm_MissingResidenceRate, 4, 1, (void*) stream))
 		return 0;
-	if (!ls_ReadVfsDataChecked((void*) ((int) &g_99f5ec + 0x4), 4, 1, (void*) stream))
+	if (!ls_ReadVfsDataChecked((void*) ((int) &gm_MissingResidenceRate + 0x4), 4, 1, (void*) stream))
 		return 0;
-	if (!ls_ReadVfsDataChecked((void*) ((int) &g_99f5ec + 0x8), 4, 1, (void*) stream))
+	if (!ls_ReadVfsDataChecked((void*) ((int) &gm_MissingResidenceRate + 0x8), 4, 1, (void*) stream))
 		return 0;
-	if (!ls_ReadVfsDataChecked((void*) ((int) &g_99f5ec + 0xc), 4, 1, (void*) stream))
+	if (!ls_ReadVfsDataChecked((void*) ((int) &gm_MissingResidenceRate + 0xc), 4, 1, (void*) stream))
 		return 0;
-	if (!ls_ReadVfsDataChecked((void*) ((int) &g_99f5ec + 0x10), 4, 1, (void*) stream))
+	if (!ls_ReadVfsDataChecked((void*) ((int) &gm_MissingResidenceRate + 0x10), 4, 1, (void*) stream))
 		return 0;
-	if (!ls_ReadVfsDataChecked((void*) ((int) &g_99f5ec + 0x14), 4, 1, (void*) stream))
+	if (!ls_ReadVfsDataChecked((void*) ((int) &gm_MissingResidenceRate + 0x14), 4, 1, (void*) stream))
 		return 0;
 	if (!ls_ReadVfsDataChecked(&g_99f604, 4, 1, (void*) stream))
 		return 0;

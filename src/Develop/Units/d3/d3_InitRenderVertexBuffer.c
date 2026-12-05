@@ -24,7 +24,7 @@ void d3_InitRenderVertexBuffer(void)
 	d3_SceneRenderListHead = d3_SceneRenderListTailSentinel;
 	g_1040954 = 0;
 	g_1040c78 = 0;
-	g_1040958 = g_1040960;
+	d3_SceneRenderListTail = g_1040960;
 	d3_RenderVertexStride = stride;
 	((CreateVertexBufferFn) ((D3D_DEVICE_VIEW*)d3_Direct3DDevice8)->vtbl->unk_00[23])((d3_Direct3DDevice8), d3_RenderVertexBufferCapacity * stride, 0x248, fvf, 0, &tp_d3_RenderVertexBuffer);
 	d3_RenderVertexBufferCursor = 0;

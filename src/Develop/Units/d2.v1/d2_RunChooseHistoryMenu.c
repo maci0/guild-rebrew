@@ -6,7 +6,7 @@ extern char str_patrizier_MANN2[16];
 extern char str_BLACK[6];
 extern int d2_PlayerHeadIcon;
 extern char g_7e2430[5];
-extern char g_7e23e3;
+extern char d2_PlayerProfession;
 extern int g_14abee0[];
 extern int d2_DialogCloseRequested;
 extern int d2_ViewportWidth;
@@ -135,7 +135,7 @@ int d2_RunChooseHistoryMenu(void)
 					}
 				} else if (r == 0) {
 					if (d2_ShowChooseProfessionDialog(0xc6) != 0) {
-						v11 = gm_GetStatRecord((unsigned char) g_7e23e3);
+						v11 = gm_GetStatRecord((unsigned char) d2_PlayerProfession);
 						*(Name5_53e020*) g_7e2430 = *(Name5_53e020*) &v11;
 						d2_PlayerHeadIcon = gm_FindHeadIconIndex((int) str_patrizier_MANN2) + 0x639;
 					} else {

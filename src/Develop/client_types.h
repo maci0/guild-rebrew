@@ -147,11 +147,11 @@ typedef struct {
 	float f8;
 } Pal_1041d20;
 
-/* g_1043340 */
+/* d3_SceneContextSlots */
 typedef struct {
 	int used;
 	char pad4[0x3d8];
-} Slot_1043340;
+} D3_SCENE_CONTEXT_SLOT;
 
 /* g_14cbbe0 */
 typedef struct {

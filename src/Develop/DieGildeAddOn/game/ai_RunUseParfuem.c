@@ -8,7 +8,7 @@ typedef struct Req {
 } Req;
 // SIZE 0x14
 
-extern float g_1008574[];
+extern float am_MethodEffectValues[];
 extern float g_10099d0[8];
 
 unsigned short* gm_QueryEntities(int a, int b, int c, int d);
@@ -34,17 +34,17 @@ int ai_RunUseParfuem(char* actor, int* itemArgs, int* animData)
 		req.arg = animData[2];
 		if (gm_UseSpecialObject(actor, &req) == 1) {
 			if (req.dir == 1) {
-				g_10099d0[0] = g_1008574[animData[4] * 37 + 0] * props[3];
-				g_10099d0[2] = g_1008574[animData[4] * 37 + 2] * props[3];
-				g_10099d0[4] = g_1008574[animData[4] * 37 + 4] * props[3];
-				g_10099d0[6] = g_1008574[animData[4] * 37 + 6] * props[3];
+				g_10099d0[0] = am_MethodEffectValues[animData[4] * 37 + 0] * props[3];
+				g_10099d0[2] = am_MethodEffectValues[animData[4] * 37 + 2] * props[3];
+				g_10099d0[4] = am_MethodEffectValues[animData[4] * 37 + 4] * props[3];
+				g_10099d0[6] = am_MethodEffectValues[animData[4] * 37 + 6] * props[3];
 				return 0x23;
 			}
 			if (req.dir == -1) {
-				g_10099d0[0] = -(g_1008574[animData[4] * 37 + 0] * props[3] * 0.5f);
-				g_10099d0[2] = -(g_1008574[animData[4] * 37 + 2] * props[3] * 0.5f);
-				g_10099d0[4] = -(g_1008574[animData[4] * 37 + 4] * props[3] * 0.5f);
-				g_10099d0[6] = -(g_1008574[animData[4] * 37 + 6] * props[3] * 0.5f);
+				g_10099d0[0] = -(am_MethodEffectValues[animData[4] * 37 + 0] * props[3] * 0.5f);
+				g_10099d0[2] = -(am_MethodEffectValues[animData[4] * 37 + 2] * props[3] * 0.5f);
+				g_10099d0[4] = -(am_MethodEffectValues[animData[4] * 37 + 4] * props[3] * 0.5f);
+				g_10099d0[6] = -(am_MethodEffectValues[animData[4] * 37 + 6] * props[3] * 0.5f);
 			}
 			return 0x23;
 		}

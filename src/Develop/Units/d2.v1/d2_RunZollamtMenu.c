@@ -39,7 +39,7 @@ void d2_RunZollamtMenu(char* building)
 			if (d2_SelectedEntityUiFlags & 0x200) {
 				a = RegisterStatusText(s_6ab3a0, g_14abcbc, 0x16);
 				b = RegisterStatusText(s_6ab394, g_14abcd8, 0x16);
-				c = RegisterStatusText(s_6aa34c, g_14a7b50, 0xc);
+				c = RegisterStatusText(s_6aa34c, d2_PersonalbuchTextId, 0xc);
 				d = RegisterStatusText(s_6a9924, d2_MeisterbriefTextId, 0x16);
 				if (gm_QueryEntities(*(int*) (building + 0x5d), 2, 6, 0, 0x147) != 0) {
 					e = RegisterStatusText(s_6ab384, g_14abce4, 0x16);

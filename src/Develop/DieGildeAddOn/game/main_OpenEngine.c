@@ -27,7 +27,6 @@ extern int main_SoundEnabledInitFlag;
 extern int d2_SuppressOverlay;
 extern char str_project_game[];
 extern Screen g_fb1024[];
-extern Slot_f8f110 g_f8f110[];
 extern short d2_ScreenHeight;
 extern short d2_ViewportWidth;
 extern char g_75e760[];
@@ -94,8 +93,8 @@ int main_OpenEngine(void)
 	d2_ResetDisplaySurface();
 	screen = d2_LoadForm(0, 0, "Misc\\Loading_main");
 	d2_CenterWindowAxes(g_fb1024[screen].image, 3);
-	d2_MoveElement(0, d2_ScreenHeight - ((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[g_fb1024[screen].window].height - 0x30,
-		((GOLD_GUI_WINDOW*) ((char*) g_f8f110 + 0x10))[g_fb1024[screen].window].id);
+	d2_MoveElement(0, d2_ScreenHeight - d2_Windows[g_fb1024[screen].window].height - 0x30,
+		d2_Windows[g_fb1024[screen].window].id);
 	d2_CenterWindowAxes(g_fb1024[screen].window, 1);
 	io_AppendText(0x73, g_75e760);
 	nt_ConnectToHost(0, 0);

@@ -3,7 +3,7 @@
 #include "Develop/Units/d3/d3_object.h"
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern int g_7f4c06;
+extern int gm_GameTimeMinute;
 
 
 int sprintf(char*, const char*, ...);
@@ -28,7 +28,7 @@ void main_LoadCitySelectionScene(char* name, int net)
 	}
 	(*(int*)&gm_GameTime) = 0;
 	(*(short*)&gm_GameTimeHour) = 6;
-	g_7f4c06 = 0;
+	gm_GameTimeMinute = 0;
 	ls_SaveGame(path, "city", 2);
 	gm_KillAllSpieler();
 	gm_ResetAllEntities();

@@ -28,7 +28,7 @@ char* d3_FindAnimByName(const char* name)
 {
 	char* p;
 
-	for (p = g_1042320; p != d3_AnimListSentinel; p = *(char**) (p + 0x160)) {
+	for (p = d3_AnimListHead; p != d3_AnimListSentinel; p = *(char**) (p + 0x160)) {
 		if (strcmpi(name, p) == 0) {
 			return p;
 		}

@@ -13,7 +13,7 @@ typedef struct {
 } Slot;
 
 #include "Develop/client_types.h"
-extern Slot_1043340 g_1043340[64];
+extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
 extern int d3_MegaCamera;
 
 void d3_ClearSceneState(void);
@@ -47,7 +47,7 @@ char d3_DisposeSceneContext(int idx)
 	ok = 0;
 	if (idx >= 0 && idx < 0x40) {
 		if (idx != d3_CurrentContextIndex) {
-			if (((Slot*)g_1043340)[idx].used != 0) {
+			if (((Slot*)d3_SceneContextSlots)[idx].used != 0) {
 				prev = d3_CurrentContextIndex;
 				d3_SelectSceneContext(idx, 1);
 				while (((void*)d3_ObjectListHead) != &(*d3_SceneObjectSentinel)) {
@@ -64,9 +64,9 @@ char d3_DisposeSceneContext(int idx)
 					d3_FreeSkyDome(d3_ActiveSky);
 					d3_ActiveSky = 0;
 				}
-				if (((Slot*)g_1043340)[idx].res != 0) {
-					m_FreeTracked(((Slot*)g_1043340)[idx].res);
-					((Slot*)g_1043340)[idx].res = 0;
+				if (((Slot*)d3_SceneContextSlots)[idx].res != 0) {
+					m_FreeTracked(((Slot*)d3_SceneContextSlots)[idx].res);
+					((Slot*)d3_SceneContextSlots)[idx].res = 0;
 				}
 				d3_UniverseStateFlags = 0;
 				d3_MegaCamera = 0;

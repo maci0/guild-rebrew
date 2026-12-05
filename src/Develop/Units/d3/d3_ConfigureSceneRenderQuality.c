@@ -14,7 +14,7 @@ typedef struct Flags {
 } Flags;
 
 #include "Develop/client_types.h"
-extern Slot_1043340 g_1043340[64];
+extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
 extern unsigned int d3_ShadowMaxTextureSize;
 extern Flags d3_RenderQualityFlags;
 extern unsigned char d3_TextureMipSkip;
@@ -32,7 +32,7 @@ void d3_ConfigureSceneRenderQuality(unsigned char a1, int a2, unsigned char a3, 
 	save = d3_CurrentContextIndex;
 	d3_ResetSceneAuxSlots();
 	for (i = 0; i < 64; i++) {
-		if (i != (unsigned int)save && ((Player*)g_1043340)[i].active != 0) {
+		if (i != (unsigned int)save && ((Player*)d3_SceneContextSlots)[i].active != 0) {
 			d3_SelectSceneContext(i, 1);
 			d3_ResetSceneAuxSlots();
 		}

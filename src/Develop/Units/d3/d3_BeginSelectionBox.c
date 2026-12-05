@@ -16,8 +16,8 @@ void d3_BeginSelectionBox(void)
 	int a;
 	int b;
 
-	a = MIN_(MAX_(g_1042570, io_ActiveCursorX), d3_ViewportRight - 1);
-	b = MIN_(MAX_(g_1042574, io_ActiveCursorY), d3_ViewportBottom - 1);
+	a = MIN_(MAX_(d3_ViewportLeft, io_ActiveCursorX), d3_ViewportRight - 1);
+	b = MIN_(MAX_(d3_ViewportTop, io_ActiveCursorY), d3_ViewportBottom - 1);
 	d3_SelectionBoxStartX = a;
 	d3_SelectionBoxEndX = a;
 	d3_SelectionBoxActive = 1;

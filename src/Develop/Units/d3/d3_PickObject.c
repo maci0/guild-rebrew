@@ -34,8 +34,8 @@ char* d3_PickObject(int cam, float a, float b, int flags)
 	ctx.mask = 0;
 	ctx.cam = cam;
 	if (d3_QuadViewEnabled != 0) {
-		ctx.x = (d3_ViewportRight - g_1042570) * 0.5f - a;
-		ctx.y = (d3_ViewportBottom - g_1042574) * 0.5f - b;
+		ctx.x = (d3_ViewportRight - d3_ViewportLeft) * 0.5f - a;
+		ctx.y = (d3_ViewportBottom - d3_ViewportTop) * 0.5f - b;
 	} else {
 		ctx.x = d3_ViewportCenterX - a;
 		ctx.y = d3_ViewportCenterY - b;

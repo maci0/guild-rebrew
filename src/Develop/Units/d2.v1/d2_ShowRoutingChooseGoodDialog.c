@@ -7,7 +7,7 @@ extern char* d2_Controls;
 extern unsigned char* lpGebaeudePROT;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern unsigned short gm_CollectedTradeItemCount;
-extern int g_90d520[];
+extern int gm_CollectedTradeItemIds[];
 extern int d2_ObjektNameTable[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 int d2_LoadForm(int, int, char*);
@@ -37,7 +37,7 @@ extern char* g_entity_type_table;
 #define ADDR_6816E8 0x602a80
 #define lpGebaeudePROT (*(unsigned char**) &g_entity_type_table)
 #define gm_CollectedTradeItemCount (*(unsigned short*)0x76fdc4)
-#define g_90d520 ((int*)0x889400)
+#define gm_CollectedTradeItemIds ((int*)0x889400)
 #define d2_ObjektNameTable ((int*)0x143c860)
 #define ROUTE_VALUE(t, field, offset) (*(unsigned int*)(*(char**)0xf8f080 + (t)*0x2ec + (offset)))
 #define ROUTE_NAME(t) (*(char**)0xf8f080 + (t)*0x2ec + 0xbc)
@@ -87,7 +87,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 				ROUTE_VALUE(t, value_05c, 0x4c) = 1;
 				ROUTE_VALUE(t, flags_1d0, 0x1c0) = 3;
 				ROUTE_VALUE(t, value_1e4, 0x1d4) = 0x525;
-				g_90d520[n] = e->type.u16;
+				gm_CollectedTradeItemIds[n] = e->type.u16;
 				n++;
 			}
 			e = gm_NextEntityQueryMatch();
@@ -110,7 +110,7 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 				ROUTE_VALUE(t, value_05c, 0x4c) = 1;
 				ROUTE_VALUE(t, flags_1d0, 0x1c0) = 3;
 				ROUTE_VALUE(t, value_1e4, 0x1d4) = 0x525;
-				g_90d520[n] = e->type.u16;
+				gm_CollectedTradeItemIds[n] = e->type.u16;
 				n++;
 			}
 			e = gm_NextEntityQueryMatch();
@@ -120,10 +120,10 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 		q = gm_QueryEntities(building->f_5d.s32, 2, 0, 0xff, 6);
 		n = 0;
 		for (i = 0; i < gm_CollectedTradeItemCount; i++) {
-			e = gm_QueryEntities(q->children, 1, 0, g_90d520[n]);
+			e = gm_QueryEntities(q->children, 1, 0, gm_CollectedTradeItemIds[n]);
 			if (e && e->f_e > 1) {
 				t = d2_AddElementToWindow((n % 4) * 0x40, (n / 4) * 0x40,
-					g_90d520[n] + 0xdf, d2_CurrentWindowId);
+					gm_CollectedTradeItemIds[n] + 0xdf, d2_CurrentWindowId);
 				items[n] = t;
 				ROUTE_VALUE(t, value_05c, 0x4c) = 1;
 				ROUTE_VALUE(t, flags_1d0, 0x1c0) = 0x23;
@@ -131,14 +131,14 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 				ROUTE_VALUE(t, value_1dc, 0x1cc) = 4;
 				ROUTE_VALUE(t, value_1e0, 0x1d0) = 0xf;
 				sprintf(ROUTE_NAME(t),
-					"%s", d2_ObjektNameTable[g_90d520[n] * 2]);
+					"%s", d2_ObjektNameTable[gm_CollectedTradeItemIds[n] * 2]);
 				n++;
 			}
 		}
 	}
 tail:
 	gm_CollectedTradeItemCount = n;
-	g_90d520[n] = 0;
+	gm_CollectedTradeItemIds[n] = 0;
 	t = d2_AddElementToWindow((n % 4) * 0x40 + 7, (n / 4) * 0x40 + 7, 0x527, d2_CurrentWindowId);
 	items[n] = t;
 	ROUTE_VALUE(t, value_05c, 0x4c) = 1;
@@ -150,7 +150,7 @@ tail:
 		if (d2_DialogButtonAction != -1) {
 			for (t = 0; t < gm_CollectedTradeItemCount + 1; t++) {
 				if (d2_CurrentElementId == items[t]) {
-					ret = g_90d520[t];
+					ret = gm_CollectedTradeItemIds[t];
 					d2_DialogCloseRequested = 1;
 					break;
 				}

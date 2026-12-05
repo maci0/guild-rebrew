@@ -12,7 +12,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 extern char* lpGebaeudePROT;
 extern int gm_NextEntityId;
-extern char g_14a6558[];
+extern char gm_BuildingNameTable[];
 extern char* lpGebaeudeINST;
 extern int lpObjektePROT;
 extern char str_empty;
@@ -50,7 +50,7 @@ typedef struct {
 	char* name;
 	char* unknown04;
 	char* alias[12];
-} BuildingNames5043d0;
+} BUILDING_NAME_ROW;
 /* SIZE 0x38 */
 
 /* Plot record allocated for type 0x1e. */
@@ -150,9 +150,9 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	}
 	}
 	n = 0;
-	alias = ((BuildingNames5043d0*) g_14a6558)[type].alias;
+	alias = ((BUILDING_NAME_ROW*) gm_BuildingNameTable)[type].alias;
 	if (**alias != 0) {
-		strcpy(((char *) geb) + 5, ((BuildingNames5043d0*) g_14a6558)[type].name);
+		strcpy(((char *) geb) + 5, ((BUILDING_NAME_ROW*) gm_BuildingNameTable)[type].name);
 		i = 0;
 	} else {
 		geb->f_5.c = str_empty;
@@ -164,7 +164,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 		if (**alias == 0) {
 			continue;
 		}
-		strcpy(tmp, ((BuildingNames5043d0*) g_14a6558)[type].alias[i]);
+		strcpy(tmp, ((BUILDING_NAME_ROW*) gm_BuildingNameTable)[type].alias[i]);
 		for (j = 0; j < 0x100; j++) {
 			if (lpGebaeudeINST[j * 0xa9] != 0 && strcmp(lpGebaeudeINST + j * 0xa9 + 5, tmp) == 0) {
 				break;

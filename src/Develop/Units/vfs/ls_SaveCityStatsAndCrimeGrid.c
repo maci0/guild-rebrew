@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_99f5e4;
 extern int g_99f5e8;
-extern int g_99f5ec;
+extern int gm_MissingResidenceRate;
 extern int g_99f604;
 extern float gm_CityPopulationSlope;
 extern char gm_LastCityPopTime[];
@@ -32,22 +32,22 @@ int ls_SaveCityStatsAndCrimeGrid(char* fp)
 	if (vfs_fwrite(&g_99f5e8, 4, 1, fp) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite(&g_99f5ec, 4, 1, fp) <= 0) {
+	if (vfs_fwrite(&gm_MissingResidenceRate, 4, 1, fp) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) ((int) &g_99f5ec + 0x4), 4, 1, fp) <= 0) {
+	if (vfs_fwrite((void*) ((int) &gm_MissingResidenceRate + 0x4), 4, 1, fp) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) ((int) &g_99f5ec + 0x8), 4, 1, fp) <= 0) {
+	if (vfs_fwrite((void*) ((int) &gm_MissingResidenceRate + 0x8), 4, 1, fp) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) ((int) &g_99f5ec + 0xc), 4, 1, fp) <= 0) {
+	if (vfs_fwrite((void*) ((int) &gm_MissingResidenceRate + 0xc), 4, 1, fp) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) ((int) &g_99f5ec + 0x10), 4, 1, fp) <= 0) {
+	if (vfs_fwrite((void*) ((int) &gm_MissingResidenceRate + 0x10), 4, 1, fp) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((void*) ((int) &g_99f5ec + 0x14), 4, 1, fp) <= 0) {
+	if (vfs_fwrite((void*) ((int) &gm_MissingResidenceRate + 0x14), 4, 1, fp) <= 0) {
 		return 0;
 	}
 	if (vfs_fwrite(&g_99f604, 4, 1, fp) <= 0) {
