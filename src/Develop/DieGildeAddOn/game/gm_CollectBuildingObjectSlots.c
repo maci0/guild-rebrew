@@ -1,7 +1,7 @@
 extern char* g_entity_type_table;
 extern unsigned char g_slot_table[2];
 
-#pragma pack(1)
+#pragma pack(push, 1)
 typedef struct {
 	unsigned char pad0[0x223];
 	unsigned char subkind1;
@@ -21,12 +21,11 @@ typedef struct {
 	unsigned char* owner;
 	unsigned char pad170[0x21c - 0x170];
 } BUILDING_SLOT_ENTRY;
-#pragma pack()
+#pragma pack(pop)
 
 typedef struct {
 	int count;
-	int first[12];
-	int second[12];
+	int workers[24];
 	int other[12];
 	int special;
 } BUILDING_SLOTS;
@@ -45,7 +44,7 @@ int gm_CollectBuildingObjectSlots(unsigned char* building, BUILDING_SLOTS* out)
 	type = &((BUILDING_TYPE_INFO*) g_entity_type_table)[building[0]];
 	out->count = 0;
 	for (i = 0; i < 0x18; i++) {
-		out->first[i] = 0xffff;
+		out->workers[i] = 0xffff;
 	}
 	for (i = 0; i < 0xc; i++) {
 		out->other[i] = 0xffff;
@@ -58,10 +57,10 @@ int gm_CollectBuildingObjectSlots(unsigned char* building, BUILDING_SLOTS* out)
 	for (i = 0; i < 0x300; i++) {
 		if (((BUILDING_SLOT_ENTRY*) g_slot_table)[i].owner == building) {
 			if (type->kind1 == ((BUILDING_SLOT_ENTRY*) g_slot_table)[i].kind) {
-				out->first[n1++] = ((BUILDING_SLOT_ENTRY*) g_slot_table)[i].id;
+				out->workers[n1++] = ((BUILDING_SLOT_ENTRY*) g_slot_table)[i].id;
 			}
 			else if (type->kind2 == ((BUILDING_SLOT_ENTRY*) g_slot_table)[i].kind) {
-				out->second[n2++] = ((BUILDING_SLOT_ENTRY*) g_slot_table)[i].id;
+				out->workers[12 + n2++] = ((BUILDING_SLOT_ENTRY*) g_slot_table)[i].id;
 			}
 			else if (type->subkind1 != 0 && type->subkind2 != 0
 			    && (type->subkind1 == ((BUILDING_SLOT_ENTRY*) g_slot_table)[i].subkind
