@@ -380,7 +380,7 @@ if(REBREW_BUILD_SERVERDE)
   # shortcut: the English layout's data-owner TUs supply the globals until German data rows
   # exist; their contents and positions are English (docs/de/decisions.md O15).
   foreach(_data_tu
-      src/bss_layout/bss_head.c src/bss_layout/bss_head2.c src/bss_layout/bss_late.c
+      src/bss_layout/bss_head.c src/bss_layout/bss_head2.c
       src/Develop/Units/net/net.c src/Develop/Units/vfs/readonly_strings.c
       src/Develop/DieGildeAddOn/game/spiel_data.c src/Develop/DieGildeAddOn/game/game_float_constants.c
       src/Develop/DieGildeAddOn/game/type_adjustments.c)
@@ -422,7 +422,9 @@ if(REBREW_BUILD_SERVERDE)
     "${PROJECT_SOURCE_DIR}/src/Develop"
     "${PROJECT_SOURCE_DIR}/src"
     "${PROJECT_SOURCE_DIR}/references/zlib-1.1.3")
-  target_link_libraries(server_de_dll PRIVATE ${SERVERDE_EXTERNAL_LIBS})
+  add_library(bss_late_de STATIC "${PROJECT_SOURCE_DIR}/src/bss_layout/bss_late.c")
+  target_compile_definitions(bss_late_de PRIVATE REBREW_SERVERDE)
+  target_link_libraries(server_de_dll PRIVATE ${SERVERDE_EXTERNAL_LIBS} bss_late_de)
   set_property(TARGET server_de_dll PROPERTY OUTPUT_NAME "server")
   set_property(TARGET server_de_dll PROPERTY PREFIX "")
   set_property(TARGET server_de_dll PROPERTY SUFFIX ".dll")
@@ -1057,6 +1059,9 @@ if (MSVC_FOR_DECOMP)
     # bss_late too: compiled -MD it names MSVCRT as a default library, and LINK then resolves late CRT
     # references (such as the OLDNAMES alias targets) to MSVCRT.dll imports instead of LIBCMT members.
     set_property(TARGET server_dll bss_late PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+  endif()
+  if(TARGET server_de_dll)
+    set_property(TARGET server_de_dll bss_late_de PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
   endif()
 
   set(CMAKE_C_FLAGS "/W3 /D \"WIN32\" /D \"_WINDOWS\" /D \"_WIN32_WINNT=0x0400\"")

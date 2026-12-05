@@ -1,9 +1,8 @@
 /* Game .bss that follows the CRT's. Historical gen_bss_layout.py output; generator removed. See docs/tooling-upstream.md. */
 
-#if defined(REBREW_SERVERDE)
-char g_gap_de_bss_late[976] = {0};
-#endif
+#if !defined(REBREW_SERVERDE)
 char g_gap_10035878[8] = {0};
+#endif
 int gm_CurrentYear = 0;
 unsigned short g_current_hour = 0;
 char g_gap_10035886 = 0;
@@ -12,7 +11,9 @@ int g_clock_copy_mid = 0;
 short g_clock_copy_tail = 0;
 char g_gap_1003588e = 0;
 char g_gap_1003588f = 0;
+#if !defined(REBREW_SERVERDE)
 char g_gap_10035890[16] = {0};
+#endif
 unsigned char g_slot_table[2] = {0};
 short g_entity_state_base = 0;
 int g_entity_id_field = 0;
