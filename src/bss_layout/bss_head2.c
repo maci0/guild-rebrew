@@ -99,9 +99,7 @@
 #pragma comment(linker, "/include:_strpbrk")
 #endif
 
-#if defined(REBREW_SERVERDE)
-#endif
-
+#if !defined(REBREW_SERVERDE)
 int m_TrackedCapacity = 0;
 int g_stat1 = 0;
 int m_AllocatedBlockCount = 0;
@@ -110,7 +108,12 @@ int g_stat4 = 0;
 int m_AllocationBalance = 0;
 int g_alloc_report_groups = 0;
 void* g_array_ptr = 0;
+#endif
+#if defined(REBREW_SERVERDE)
+char g_gap_10034644[32] = {0};
+#else
 char g_gap_10034644[36] = {0};
+#endif
 void* g_vfs_root = 0;
 void* g_vfs_item_pool = 0;
 void* g_stream_pool = 0;

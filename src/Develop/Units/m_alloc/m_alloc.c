@@ -1442,3 +1442,14 @@ unsigned char _dpad_100288ab[141];
 unsigned char _dpad_10028940[428];
 unsigned char _dpad_10028b04[92];
 #endif
+
+#if defined(REBREW_SERVERDE)
+int m_TrackedCapacity = 0;
+int g_stat1 = 0;
+int m_AllocatedBlockCount = 0;
+int m_PeakBytes = 0;
+int g_stat4 = 0;
+int m_AllocationBalance = 0;
+int g_alloc_report_groups = 0;
+void* g_array_ptr = 0;
+#endif
