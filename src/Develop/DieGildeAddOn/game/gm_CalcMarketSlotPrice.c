@@ -26,7 +26,7 @@ float gm_CalcMarketSlotPrice(int season, int slot)
 	double scale;
 	double price;
 
-	id = ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].objekt_id;
+	id = ((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].objekt_id;
 	def = lpObjektePROT + id * 0x41;
 	store = gm_FindCityItemHolder(id);
 	if (store == 0 && season != gm_ActiveTownIndex) {
@@ -41,16 +41,16 @@ float gm_CalcMarketSlotPrice(int season, int slot)
 	if (e != 0) {
 		stock = *(int*) (e + 0xe);
 	}
-	last = ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].price;
-	scale = ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].price_factor / ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].basis;
-	scale *= ((stock > ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].basis && *def != 0x17)
-		? ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].basis / (stock < 1.0 ? 1.0 : stock)
+	last = ((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].price;
+	scale = ((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].price_factor / ((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].basis;
+	scale *= ((stock > ((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].basis && *def != 0x17)
+		? ((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].basis / (stock < 1.0 ? 1.0 : stock)
 		: flt_1);
 	scale = scale > 0.25 ? scale : 0.25;
 	scale = scale < dbl_5_0 ? scale : 5.0;
 	stock = scale;
-	price = (eval_ObjektPreis2Credits(id, 100) * stock - last) * 0.4f + ((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].price;
-	if (((MARKET_STOCK_TABLE*) g_85ab80)[season].slots[slot].price <= 0.0f) {
+	price = (eval_ObjektPreis2Credits(id, 100) * stock - last) * 0.4f + ((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].price;
+	if (((MARKET_STOCK_TABLE*) gm_SeasonTable)[season].slots[slot].price <= 0.0f) {
 		if (eval_ObjektPreis2Credits(id, 100) < 512.0f) {
 			price = 512.0f;
 		} else {

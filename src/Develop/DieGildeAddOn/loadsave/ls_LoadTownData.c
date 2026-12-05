@@ -25,7 +25,7 @@ int ls_LoadTownData(void* stream)
 		}
 	}
 
-	for (ptr = (int)g_85ab80 + 8; ptr < (int)g_85ab80 + 0xd4d8; ptr += 0x2a90) {
+	for (ptr = (int)gm_SeasonTable + 8; ptr < (int)gm_SeasonTable + 0xd4d8; ptr += 0x2a90) {
 		char* inner;
 		int i;
 		char* hdr;

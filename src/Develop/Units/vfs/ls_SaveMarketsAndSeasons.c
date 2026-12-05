@@ -16,7 +16,7 @@ unsigned int ls_SaveMarketsAndSeasons(unsigned int stream)
 	if (vfs_fwrite(&i, 4, 1, (char*) stream) <= 0)
 		return 0;
 	for (i = 0; i < 5; i++) {
-		row = (char*) g_85ab80 + i * 0x2a90;
+		row = (char*) gm_SeasonTable + i * 0x2a90;
 		if (vfs_fwrite(row, 4, 1, (char*) stream) <= 0)
 			return 0;
 		if (vfs_fwrite(row + 4, 4, 1, (char*) stream) <= 0)

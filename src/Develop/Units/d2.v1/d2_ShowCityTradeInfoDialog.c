@@ -73,7 +73,7 @@ void d2_ShowCityTradeInfoDialog(char* building)
 				d2_SetForm(idx, 1);
 				io_AppendText((char*) 0x1a11);
 				d2_SetForm(idx, 5);
-				io_AppendText((char*) 0x1a14, *(int*) (building + 0x65) * 0x2f4 + gm_TownTable, g_85ab80[*(int*) (building + 0x65)].unk_00);
+				io_AppendText((char*) 0x1a14, *(int*) (building + 0x65) * 0x2f4 + gm_TownTable, gm_SeasonTable[*(int*) (building + 0x65)].unk_00);
 				windowData = d2_Windows + *(int*) (idx * 700 + (int) &g_103814c) * 0x3cc;
 				sprintf(name, "Wappen128_ns_Stadt_%s", (char*) (*(int*) (building + 0x65) * 0x2f4 + (int) gm_TownTable));
 				d2_SetBackgroundTexture(name, ((D2_WIN_VIEW_TL*) windowData)->f_0);

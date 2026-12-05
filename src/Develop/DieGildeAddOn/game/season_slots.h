@@ -38,7 +38,7 @@ typedef struct {
 } SEASON_TABLE;
 /* // SIZE 0x2a90 */
 
-extern SEASON_TABLE g_85ab80[];
+extern SEASON_TABLE gm_SeasonTable[];
 
 /* Inferred names; unknown bytes and byte views retain their extent. */
 typedef struct MARKET_STOCK_SLOT {
@@ -78,6 +78,6 @@ typedef struct MARKET_STOCK_TABLE {
 } MARKET_STOCK_TABLE;
 /* // SIZE 0x2a90 */
 
-/* First-slot interior view of g_85ab80; not an allocation. */
+/* First-slot interior view of gm_SeasonTable; not an allocation. */
 extern char gm_MarketStockTable[];
 #endif

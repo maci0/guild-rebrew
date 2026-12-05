@@ -20,15 +20,15 @@ int gm_CalcTownSlotTargetStock(int a, int b)
 	unsigned short w;
 	OBJECT_PROTOTYPE* o;
 
-	w = g_85ab80[a].slots[b].objekt_id;
+	w = gm_SeasonTable[a].slots[b].objekt_id;
 	o = &((OBJECT_PROTOTYPE*)lpObjektePROT)[w];
 	if ((*(char *)&o->kind) == 0x17 || (*(char *)&o->kind) == 0x25) {
 		return 0;
 	}
 	if (a == 0) {
-		return (gm_CityPopulation * g_85ab80[0].slots[b].unk_08 * dbl_0_0025 + 0.5);
+		return (gm_CityPopulation * gm_SeasonTable[0].slots[b].unk_08 * dbl_0_0025 + 0.5);
 	}
-	return (g_85ab80[a].unk_00 * g_85ab80[a].slots[b].unk_08 * dbl_0_0005);
+	return (gm_SeasonTable[a].unk_00 * gm_SeasonTable[a].slots[b].unk_08 * dbl_0_0005);
 }
 
 extern float flt_0_0;
@@ -46,7 +46,7 @@ int gm_CalcTownSlotProductionSupply(int a, int b)
 	unsigned char* e;
 
 	sum = 0;
-	c = (char*) &g_85ab80[a].slots[b].objekt_id;
+	c = (char*) &gm_SeasonTable[a].slots[b].objekt_id;
 	if (c[0x40] == 0) {
 		return 0;
 	}
