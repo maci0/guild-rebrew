@@ -4261,7 +4261,7 @@ measured_at = "2026-10-17T12:44:33+00:00"
 file = "src/Develop/Units/net/nt_SendBroadcast.c"
 name = "nt_BroadcastAddr"
 kind = "GLOBAL"
-type = "struct sin_402220"
+type = "struct NT_SOCKADDR_IN"
 section = ".data"
 updated_by = "rename"
 updated_at = "2026-11-28T12:19:32+00:00"
@@ -28297,7 +28297,7 @@ section = ".data"
 ["GOLDTL.0x01552000"]
 kind = "GLOBAL"
 name = "nt_BroadcastAddr"
-type = "struct sin_402220"
+type = "struct NT_SOCKADDR_IN"
 section = ".data"
 
 ["GOLDTL.0x00662360"]
@@ -29203,7 +29203,7 @@ section = ".data"
 ["GOLDDE.0x014f6f20"]
 kind = "GLOBAL"
 name = "nt_BroadcastAddr"
-type = "struct sin_402220"
+type = "struct NT_SOCKADDR_IN"
 section = ".data"
 
 ["GOLDDE.0x006152e4"]
@@ -65273,7 +65273,7 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLD.0x014eaaf0"]
-type = "struct sin_402220"
+type = "struct NT_SOCKADDR_IN"
 name = "nt_BroadcastBindAddr"
 size = 16
 section = ".data"
@@ -77802,7 +77802,7 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDTL.0x01552010"]
-type = "struct sin_402220"
+type = "struct NT_SOCKADDR_IN"
 name = "nt_BroadcastBindAddr"
 size = 16
 section = ".data"
@@ -89938,7 +89938,7 @@ updated_by = "data"
 updated_at = "2026-12-04T15:20:32+00:00"
 
 ["GOLDDE.0x014f6f30"]
-type = "struct sin_402220"
+type = "struct NT_SOCKADDR_IN"
 name = "nt_BroadcastBindAddr"
 size = 16
 section = ".data"

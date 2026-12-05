@@ -1,7 +1,7 @@
-#include "g_1552000.h"
+#include "nt_sockaddr_in.h"
 #include "Develop/Units/net/net.h"
 
-extern struct sin_402220 nt_BroadcastBindAddr;
+extern struct NT_SOCKADDR_IN nt_BroadcastBindAddr;
 
 __declspec(dllimport) int __stdcall WSAStartup(unsigned short, void*);
 __declspec(dllimport) int __stdcall socket(int, int, int);

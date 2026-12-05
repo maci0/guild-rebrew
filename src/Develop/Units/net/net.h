@@ -39,8 +39,8 @@ extern char s_WSAEWOULDBLOCK[];
 extern char s_WSANOTINITIALISED[];
 
 #ifndef REBREW_SERVER
-struct sin_402220;
-extern struct sin_402220 nt_BroadcastAddr;
+struct NT_SOCKADDR_IN;
+extern struct NT_SOCKADDR_IN nt_BroadcastAddr;
 extern int nt_BroadcastSocket;
 void nt_CloseBroadcastSocket(void);
 void nt_CloseClientConnection(void);
