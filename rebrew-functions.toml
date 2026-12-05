@@ -124598,7 +124598,7 @@ name = "d2_RunGildeInfoHud"
 similarity = 89.83050847457628
 
 ["GOLD.0x00593f60".verification]
-source_hash = "70cdcf1a2e945f7a0541a6d73f159fe56fbe584cb860795335f7dac1cda24c9b"
+source_hash = "f5c2780a8ab0eb51e0dda3af8f2525be4a480464c344a85e678079678255f410"
 reference_hash = "151b5a56dce320e54da6d7db201cd1f570240e7622f73d46615993bd8f4ad9a8"
 reference_size = "186"
 headers_hash = "2ba6bab89979e3804c3877b6e9775be4df6d293bdbb4905c7876b857987c4b76"
@@ -124609,7 +124609,7 @@ module = "GOLD"
 va = "0x593f60"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "5ce51538298ace37f99b854f575f256ea9c9ffb358eeaf9008c76f87cbed5a74"
+input_hash = "eee55f3d834b8f002bdb41fc17f460bb81af849ea5662f1fd4193c9eba838fe2"
 aligned_pairs = 53
 target_instructions = 59
 candidate_instructions = 59
@@ -124617,7 +124617,7 @@ hunks = 6
 similarity = 89.83050847457628
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-05T13:27:03+00:00"
+measured_at = "2026-12-05T14:34:03+00:00"
 
 ["GOLD.0x00594020"]
 size = 562
@@ -126479,7 +126479,7 @@ name = "d2_RunRaeuberlagerMenu"
 similarity = 93.29268292682927
 
 ["GOLD.0x005a4e90".verification]
-source_hash = "c4a2c721a4ccd231270633f24acd0de32aeb12269974305488b8144bc665737e"
+source_hash = "d9a6a4780fc24da0c0a47c24be38cae83d698c27c358f880717ba646230d25ef"
 reference_hash = "112adebec4866cbfd04aac26e8a34f1bae4a75a4841b357c519447d4c13cde0f"
 reference_size = "522"
 headers_hash = "2ba6bab89979e3804c3877b6e9775be4df6d293bdbb4905c7876b857987c4b76"
@@ -126490,7 +126490,7 @@ module = "GOLD"
 va = "0x5a4e90"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "fa621d0154f14da21ba7fa6288e55a30a73d0c30e21abca2b28c3ce666a8e4e1"
+input_hash = "83fa02b27e0a49d1e4f2d7e9b56dad69433df3903c1fe3f4a0cf50ebf1f8742d"
 aligned_pairs = 153
 target_instructions = 164
 candidate_instructions = 164
@@ -126498,7 +126498,7 @@ hunks = 11
 similarity = 93.29268292682927
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-05T13:23:25+00:00"
+measured_at = "2026-12-05T14:34:24+00:00"
 
 ["GOLD.0x005a50a0"]
 size = 28
@@ -274400,7 +274400,7 @@ name = "d2_RunGildeInfoHud"
 similarity = 89.83050847457628
 
 ["GOLDTL.0x0059cd20".verification]
-source_hash = "70cdcf1a2e945f7a0541a6d73f159fe56fbe584cb860795335f7dac1cda24c9b"
+source_hash = "f5c2780a8ab0eb51e0dda3af8f2525be4a480464c344a85e678079678255f410"
 reference_hash = "5b6213934506ae67dc6b5321b817132a51ef3bd0074deafeed70682255de6318"
 reference_size = "186"
 headers_hash = "2ba6bab89979e3804c3877b6e9775be4df6d293bdbb4905c7876b857987c4b76"
@@ -274411,7 +274411,7 @@ module = "GOLDTL"
 va = "0x59cd20"
 context_hash = ""
 defines = "(none)"
-input_hash = "85d551151edd82c48b2b105e48389eb68c89dd14a71617af38ea32d00ab0e750"
+input_hash = "508cddf46f0000acb69bb095b86d8d687ec472d164fe9d41ebac92aca351e516"
 aligned_pairs = 53
 target_instructions = 59
 candidate_instructions = 59
@@ -274419,7 +274419,7 @@ hunks = 6
 similarity = 89.83050847457628
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-05T13:26:37+00:00"
+measured_at = "2026-12-05T14:33:53+00:00"
 
 ["GOLDTL.0x0059cde0"]
 size = 562
@@ -277129,7 +277129,7 @@ name = "d2_RunRaeuberlagerMenu"
 similarity = 93.29268292682927
 
 ["GOLDTL.0x005ae1b0".verification]
-source_hash = "c4a2c721a4ccd231270633f24acd0de32aeb12269974305488b8144bc665737e"
+source_hash = "d9a6a4780fc24da0c0a47c24be38cae83d698c27c358f880717ba646230d25ef"
 reference_hash = "7caa2de16519c42f1529674bf719726881b2e75a5def7a88fe9c130dcbb6b920"
 reference_size = "522"
 headers_hash = "2ba6bab89979e3804c3877b6e9775be4df6d293bdbb4905c7876b857987c4b76"
@@ -277140,7 +277140,7 @@ module = "GOLDTL"
 va = "0x5ae1b0"
 context_hash = ""
 defines = "(none)"
-input_hash = "0c871f0d19752b05201c956429a02f6bac4ca6752dd6f428600c2a6c8005f8e5"
+input_hash = "40302e066039a9975dda54368544fdeecc2e874c7605ffb2e395e7022606cba3"
 aligned_pairs = 153
 target_instructions = 164
 candidate_instructions = 164
@@ -277148,7 +277148,7 @@ hunks = 11
 similarity = 93.29268292682927
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-05T13:22:57+00:00"
+measured_at = "2026-12-05T14:34:14+00:00"
 
 ["GOLDTL.0x005ae3c0"]
 size = 28
