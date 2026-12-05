@@ -1465,12 +1465,12 @@ void LogMessage(char* msg)
 /* ADDRESS: GOLDTL 0x0041daf0 */
 void LogClientMessage(int msg)
 {
-	if (*(int*) 0x6b6f48 == 0) {
+	if (g_6b6f48 == 0) {
 		MessageBoxA(0, "ERROR-Handler has not been started...", "Error!", 0x10030);
 		return;
 	}
-	if (*(int*) 0x6b6f50 & 1) {
-		DispatchLogOutput((const char*) msg, *(int*) 0x6b6f50, 1);
+	if (g_6b6f50 & 1) {
+		DispatchLogOutput((const char*) msg, g_6b6f50, 1);
 	}
 }
 #endif

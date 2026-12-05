@@ -153944,18 +153944,18 @@ name = "LogClientMessage"
 similarity = 89.47368421052632
 
 ["GOLDTL.0x0041daf0".verification]
-source_hash = "4f9d9bbb08e107867c3bf3e51274a059d08c530b11f3e48dcbddcedc0cdc975f"
+source_hash = "0c957ee4166175c96f4306c1f04810b250afe5751514cfc9c32b38937b584446"
 reference_hash = "ed3b24a0c82be4aec01fc6ccf0f9ecb9a5862a14b18adb00d904e288eaafd566"
 reference_size = "59"
-headers_hash = "e14f92f57f35f08be92f811ac185174c5ea8659697a3c9f84fdd548a315499b5"
-compiler_hash = "f0cd7e3d0b24d18829e36cfa017f6a518b5acbcb4475e1849c2c1270496d5899"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
+headers_hash = "03b0862a0f7293e1c51486f2f1ee99ea5197f4f54a44ae29b57ff7e5bbd6b86f"
+compiler_hash = "0806b27fa9e90e507a07676b89841c82bc790c568d1ee89f1a517a7a5b2142f9"
+toolchain = "msvc-6.0-sp5"
+cflags = "/D /D /D /D /O2 /Gd"
 module = "GOLDTL"
 va = "0x41daf0"
 context_hash = ""
 defines = "(none)"
-input_hash = "b4c5548bbbbf19d0a7522ddc084770ce4e619e2f49baf8743bf86dacbd04a913"
+input_hash = "289114b2ff42162c646e589ccab4ff921ddba0310ad187958aa4eacefbd4cf22"
 aligned_pairs = 17
 target_instructions = 19
 candidate_instructions = 19
@@ -153963,7 +153963,7 @@ hunks = 1
 similarity = 89.47368421052632
 status = "RELOC"
 writer = "test"
-measured_at = "2026-11-30T21:45:48+00:00"
+measured_at = "2026-12-05T09:10:22+00:00"
 
 ["GOLDTL.0x0041db30"]
 size = 55
