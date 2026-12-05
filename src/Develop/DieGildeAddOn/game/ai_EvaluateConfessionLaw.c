@@ -1,7 +1,4 @@
-typedef struct Stat {
-	int v[9];
-} Stat;
-// SIZE 0x24
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 #include "Develop/DieGildeAddOn/game/game_law.h"
 
@@ -9,10 +6,10 @@ typedef struct Stat {
 /* ADDRESS: GOLDDE 0x0047f670 */
 int ai_EvaluateConfessionLaw(char* entity, int unused, int* out)
 {
-	Stat st;
+	GM_LAW_ENTRY st;
 
 	gm_GetLawEntry(2, &st);
-	if (entity[0xc] == 0 && st.v[6] == 1) {
+	if (entity[0xc] == 0 && st.value == 1) {
 		if (*(float*) (entity + 0x1d0) < 0.4f) {
 			*out = 2;
 		} else {
@@ -20,7 +17,7 @@ int ai_EvaluateConfessionLaw(char* entity, int unused, int* out)
 		}
 		return 1;
 	}
-	if (entity[0xc] == 1 && st.v[6] == 0) {
+	if (entity[0xc] == 1 && st.value == 0) {
 		if (*(float*) (entity + 0x1d0) < 0.4f) {
 			*out = 2;
 		} else {
@@ -28,7 +25,7 @@ int ai_EvaluateConfessionLaw(char* entity, int unused, int* out)
 		}
 		return 1;
 	}
-	if (st.v[6] == 2 && *(float*) (entity + 0x1d0) > 0.8f) {
+	if (st.value == 2 && *(float*) (entity + 0x1d0) > 0.8f) {
 		*out = (entity[0xc] != 0);
 		return 1;
 	}

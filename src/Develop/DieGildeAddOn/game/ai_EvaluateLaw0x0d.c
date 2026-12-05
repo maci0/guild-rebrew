@@ -1,9 +1,6 @@
 #include <stdlib.h>
 
-typedef struct Stat {
-	int v[9];
-} Stat;
-// SIZE 0x24
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 typedef struct Ent {
 	char pad0[0xac];
@@ -24,16 +21,16 @@ typedef struct Ent {
 /* ADDRESS: GOLDDE 0x00480060 */
 int ai_EvaluateLaw0x0d(Ent* e, int unused, int* out)
 {
-	Stat st;
+	GM_LAW_ENTRY st;
 	float v;
 	int d;
 	int x;
 
 	v = MAXF(MINF((3.0f - e->mood) * (*(float*) ((char*) e + 0x1c) * (1.0f / 700.0f)), 1.0f), 0.0f);
 	gm_GetLawEntry(0xd, &st);
-	d = st.v[2] - st.v[1];
-	x = (d * v + st.v[1]);
-	if (abs(x - st.v[6]) > 3) {
+	d = st.maximum - st.minimum;
+	x = (d * v + st.minimum);
+	if (abs(x - st.value) > 3) {
 		*out = x;
 		return 1;
 	}

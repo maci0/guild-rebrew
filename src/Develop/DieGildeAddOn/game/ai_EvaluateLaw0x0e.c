@@ -1,7 +1,4 @@
-typedef struct Stat {
-	int v[9];
-} Stat;
-// SIZE 0x24
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 typedef struct Ent {
 	char pad0[0xac];
@@ -24,7 +21,7 @@ unsigned short gm_RandomMod(int n);
 /* ADDRESS: GOLDDE 0x00480120 */
 int ai_EvaluateLaw0x0e(Ent* entity, int unused, int* out)
 {
-	Stat st;
+	GM_LAW_ENTRY st;
 	int r;
 	int d;
 
@@ -33,15 +30,15 @@ int ai_EvaluateLaw0x0e(Ent* entity, int unused, int* out)
 		return 0;
 	}
 	gm_GetLawEntry(0xe, &st);
-	d = st.v[2] - st.v[1];
+	d = st.maximum - st.minimum;
 	if (r == 9) {
-		if (st.v[6] < (int) (d * 0.55f + st.v[1])) {
-			*out = st.v[2] - gm_RandomMod(6);
+		if (st.value < (int) (d * 0.55f + st.minimum)) {
+			*out = st.maximum - gm_RandomMod(6);
 			return 1;
 		}
 	} else {
-		if (st.v[6] > (int) (d * 0.45f + st.v[1])) {
-			*out = st.v[1] + gm_RandomMod(6);
+		if (st.value > (int) (d * 0.45f + st.minimum)) {
+			*out = st.minimum + gm_RandomMod(6);
 			return 1;
 		}
 	}

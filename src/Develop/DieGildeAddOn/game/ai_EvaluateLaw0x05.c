@@ -1,7 +1,4 @@
-typedef struct Stat {
-	int v[9];
-} Stat;
-// SIZE 0x24
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 typedef struct Ent {
 	char pad0[0xac];
@@ -18,7 +15,7 @@ typedef struct Ent {
 /* ADDRESS: GOLDDE 0x0047f9d0 */
 int ai_EvaluateLaw0x05(Ent* entity, int unused, int* out)
 {
-	Stat st;
+	GM_LAW_ENTRY st;
 	int target;
 	int clamped;
 	int jobCategory;
@@ -34,7 +31,7 @@ int ai_EvaluateLaw0x05(Ent* entity, int unused, int* out)
 		clamped = 1;
 	}
 	gm_GetLawEntry(5, &st);
-	if (clamped != st.v[6]) {
+	if (clamped != st.value) {
 		*out = clamped;
 		return 1;
 	}

@@ -1,7 +1,4 @@
-typedef struct Stat {
-	int v[9];
-} Stat;
-// SIZE 0x24
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 typedef struct Ent {
 	char pad0[0xac];
@@ -21,7 +18,7 @@ typedef struct Ent {
 /* ADDRESS: GOLDDE 0x0047feb0 */
 int ai_EvaluateLaw0x0b(Ent* e, int unused, int* out)
 {
-	Stat st;
+	GM_LAW_ENTRY st;
 	int r;
 	int d;
 	int x;
@@ -29,18 +26,18 @@ int ai_EvaluateLaw0x0b(Ent* e, int unused, int* out)
 
 	r = gm_MapEntityStatRange(e->job);
 	gm_GetLawEntry(0xb, &st);
-	d = st.v[2] - st.v[1];
+	d = st.maximum - st.minimum;
 	if (r == 7) {
-		x = ((e->mood - 2.0) * d + st.v[1]);
-		c = MINV(MAXV(st.v[1], x), st.v[2]);
-		if (c > st.v[6]) {
+		x = ((e->mood - 2.0) * d + st.minimum);
+		c = MINV(MAXV(st.minimum, x), st.maximum);
+		if (c > st.value) {
 			*out = c;
 			return 1;
 		}
 	} else {
-		x = ((3.0f - e->mood) * d + st.v[1]);
-		c = MINV(MAXV(st.v[1], x), st.v[2]);
-		if (c < st.v[6]) {
+		x = ((3.0f - e->mood) * d + st.minimum);
+		c = MINV(MAXV(st.minimum, x), st.maximum);
+		if (c < st.value) {
 			*out = c;
 			return 1;
 		}
