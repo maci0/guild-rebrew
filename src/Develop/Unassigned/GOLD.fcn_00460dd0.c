@@ -1,34 +1,32 @@
-#include "Develop/Units/d3/d3_object.h"
-extern char * d3_TextureBank;
+#include "Develop/Units/d3/client_scene_resources.h"
 /* ADDRESS: GOLD 0x00460dd0 */
-void d3_PropagateTextureAliasState(int obj)
+void d3_PropagateTextureAliasState(SCENE_RESOURCE* obj)
 {
-	int base;
+	SCENE_RESOURCE* base;
 	unsigned int n;
 	unsigned int i;
 	int idx;
-	int p;
+	SCENE_RESOURCE* p;
 
-	if ((*(unsigned char *)(obj + 0x68) & 2) != 0 || *(unsigned char *)obj == 0x2a)
+	if ((obj->flags & 2) != 0 || obj->name[0] == 0x2a)
 		return;
-	base = *(int *) &d3_TextureBank;
+	base = d3_TextureBank;
 	n = d3_TextureBankCount;
-	idx = (obj - base) >> 7;
+	idx = ((char*)obj - (char*)base) >> 7;
 	i = 0;
 	if (n > 0) {
-		p = base + 0x68;
+		p = base;
 		do {
-			if (*(int *)(p - 0x28) > 0 && (*(unsigned char *)p & 2) != 0
-				&& *(int *)(p - 0x1c) == idx) {
-				*(int *)(p - 8) = *(int *)(obj + 0x60);
-				*(int *)(p - 4) = *(int *)(obj + 0x64);
-				*(int *)(p - 0x24) = *(int *)(obj + 0x44);
-				*(int *)(p + 0xc) = *(int *)(obj + 0x74);
-				*(int *)(p + 0x10) = *(int *)(obj + 0x78);
+			if (p->level > 0 && (p->flags & 2) != 0 && p->alias == idx) {
+				p->com60 = obj->com60;
+				p->com64 = obj->com64;
+				p->tracked = obj->tracked;
+				p->shifted = obj->shifted;
+				p->value = obj->value;
 			}
 			n = d3_TextureBankCount;
 			i++;
-			p += 0x80;
+			p++;
 		} while (i < n);
 	}
 }
