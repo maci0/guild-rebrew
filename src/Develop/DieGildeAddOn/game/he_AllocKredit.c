@@ -60,7 +60,7 @@ void he_AllocKredit(char* e)
 		return;
 	}
 	v = 0;
-	r = gm_QueryEntities(q->f_5d.s32, 1, 0, ((struct rec*)g_8680b4)[gm_ActiveTownIndex].v);
+	r = gm_QueryEntities(q->f_5d.s32, 1, 0, ((struct rec*)gm_TownRegionTable)[gm_ActiveTownIndex].v);
 	if (r != 0) {
 		v = r->f_e;
 	}

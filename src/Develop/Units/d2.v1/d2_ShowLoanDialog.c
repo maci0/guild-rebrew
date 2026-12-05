@@ -89,7 +89,7 @@ void d2_ShowLoanDialog(char* p)
 	*(int*) (arg + ADDR_10162F0) = 0x18;
 	*(int*) (arg + ADDR_10162F4) = 0x18;
 	d2_SetForm(dialog, 1);
-	io_AppendText((char*) (0x18c9), *(unsigned short*) (g_8680b4 + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8);
+	io_AppendText((char*) (0x18c9), *(unsigned short*) (gm_TownRegionTable + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8);
 	d2_SetOverlayAnimation(0, 0);
 	while (main_RunFrameLoop(d2_ShowLoanDialog, 0x677c7) != 0) {
 		if (refresh) {

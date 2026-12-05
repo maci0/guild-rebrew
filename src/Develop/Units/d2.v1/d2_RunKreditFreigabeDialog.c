@@ -1,5 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char g_8680b4[];
+extern char gm_TownRegionTable[];
 extern char gm_EntitySlotTable[];
 extern int io_RightButtonReleased;
 extern int d2_PendingTradeCartCostDelta;
@@ -36,7 +36,7 @@ void d2_SetElementValue(int element, ...);
 #define FREIGABE_ENTITIES 0x770b80
 #else
 #define FREIGABE_FORM "locations\\geldleihe\\geldleihe_KreditFreigabe"
-#define FREIGABE_REGIONS ((int)&g_8680b4)
+#define FREIGABE_REGIONS ((int)&gm_TownRegionTable)
 #define FREIGABE_PENDING d2_PendingTradeCartCostDelta
 #define FREIGABE_ACCEPT 2
 #define FREIGABE_CONTROL d2_CreateGuiWindow

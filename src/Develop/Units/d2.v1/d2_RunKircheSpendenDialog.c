@@ -61,7 +61,7 @@ void d2_SetElementValue(int, ...);
 #define SPEND_ID(n) (*(int*)((n) * 0x21c + (int)gm_EntityIdField))
 #define SPEND_SIDE(n) (*(unsigned char*)(gm_EntityIdField + (n) * 0x21c + 8))
 #define SPEND_ID_BASE gm_EntityIdField
-#define SPEND_REGIONS g_8680b4
+#define SPEND_REGIONS gm_TownRegionTable
 #endif
 /* ADDRESS: GOLD 0x005a1c40 */
 /* ADDRESS: GOLDTL 0x005aaf60 */

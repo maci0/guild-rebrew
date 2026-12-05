@@ -43,7 +43,7 @@ int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 #define KREDIT_MARGIN(offset) (*(int*)&((D2_WIN*)d2_Windows)[d2_CurrentWindowId].pad3a8[offset])
 #define KREDIT_BUTTON d2_KreditButtonText
 #define KREDIT_ENTITIES gm_EntitySlotTable
-#define KREDIT_REGIONS g_8680b4
+#define KREDIT_REGIONS gm_TownRegionTable
 #define KREDIT_ACCEPT 2
 #endif
 

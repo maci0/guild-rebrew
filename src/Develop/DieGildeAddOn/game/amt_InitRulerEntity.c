@@ -93,7 +93,7 @@ void amt_InitRulerEntity(int mode, int unused, unsigned short owner, RULER_ENTIT
 		g->b80[i] = (gm_RandomMod(0x2a) + 210.0f);
 	}
 	g->bd = 9;
-	gm_AddObjekt(g->handle, *(unsigned short*) (g_8680b4 + gm_ActiveTownIndex * 0x2f4), 16000000);
+	gm_AddObjekt(g->handle, *(unsigned short*) (gm_TownRegionTable + gm_ActiveTownIndex * 0x2f4), 16000000);
 	k = 0xffff;
 	for (i = 0; i < 768 && k == 0xffff; i++) {
 		if (((ENTITY_RECORD*)gm_EntitySlotTable)[i].entity_state == 6) {

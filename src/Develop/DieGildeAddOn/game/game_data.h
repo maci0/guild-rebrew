@@ -172,7 +172,7 @@ extern char d2_SelectedPlayerName[];
 extern char nt_IniHostName[];
 extern char ls_NetworkSavePath[];
 extern char gm_MarketStockTable[];
-extern char g_8680b4[];
+extern char gm_TownRegionTable[];
 extern char cut_Cutscenes[];
 extern char cut_ParticipantSlots[];
 extern char* gm_CardGameState;

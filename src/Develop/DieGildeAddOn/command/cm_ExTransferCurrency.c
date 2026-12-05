@@ -29,14 +29,14 @@ int cm_ExTransferCurrency(CM_TRANSFER_CURRENCY_CMD* obj, char* out)
 	if (h != -1) {
 		h = cm_ResolveSpecialEntityId(obj, h);
 		obj->h14 = h;
-		w = *(unsigned short*) ((int) &g_8680b4 + (unsigned int) obj->idx1c * 0x2f4);
+		w = *(unsigned short*) ((int) &gm_TownRegionTable + (unsigned int) obj->idx1c * 0x2f4);
 		gm_SubObjectNoKill(h, w, obj->f1d);
 	}
 	h = obj->h10;
 	if (h != -1) {
 		h = cm_ResolveSpecialEntityId(obj, h);
 		obj->h10 = h;
-		w = *(unsigned short*) ((int) &g_8680b4 + (unsigned int) obj->idx1c * 0x2f4);
+		w = *(unsigned short*) ((int) &gm_TownRegionTable + (unsigned int) obj->idx1c * 0x2f4);
 		gm_AddObjekt(h, w, obj->f1d);
 	}
 	if (out != 0) {

@@ -67,10 +67,10 @@ int gv_RentGravePlot(char* req)
 		*(int*) (slot->f_10 + j * 0x44) = -1;
 	}
 	if (*(int*) (req + 0x13) > 0) {
-		gm_SubObjectNoKill(entity2->entity_id.s32, (unsigned short) ((int*)g_8680b4)[gm_ActiveTownIndex * 189],
+		gm_SubObjectNoKill(entity2->entity_id.s32, (unsigned short) ((int*)gm_TownRegionTable)[gm_ActiveTownIndex * 189],
 			*(int*) (req + 0x13));
 		gm_AddObjekt(*(int*) ((char *)&((ENTITY_RECORD*)gm_EntitySlotTable)[entity1->slot_index.u16] + 4),
-			(unsigned short) ((int*)g_8680b4)[gm_ActiveTownIndex * 189],
+			(unsigned short) ((int*)gm_TownRegionTable)[gm_ActiveTownIndex * 189],
 			(int) (*(int*) (req + 0x13) * g_output_share[*(int*) (req + 0xc)]));
 		off = entity1->slot_index.u16 * (int)sizeof(ENTITY_RECORD);
 		player = gm_EntitySlotTable + off;
