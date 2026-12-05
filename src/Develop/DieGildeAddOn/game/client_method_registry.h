@@ -9,7 +9,7 @@ typedef struct AM_EFFECT {
 
 typedef struct AM_METHOD {
  unsigned char type;
- char name[0x23];
+ char name[0x20];
  /* Existing opaque callback address views; invocation contracts remain unresolved. */
  void* score;
  void* start;
