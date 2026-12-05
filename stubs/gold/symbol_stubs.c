@@ -3857,7 +3857,7 @@ void __cdecl fcn_005b46e0(char *a) {}
 /* Same placeholders the GoldTL link already emits for the io_Text bodies.
  * No Gold native storage claim. */
 char* g_14a5400[1] = {0};
-char* g_14a540c[1] = {0};
+char* io_DirectivePrefixU[1] = {0};
 char* g_14a5418[1] = {0};
 char* g_14a5450[1] = {0};
 char str_i_c[1] = {0};
