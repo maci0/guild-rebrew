@@ -1,4 +1,6 @@
-extern char am_Methods[];
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
+
+extern AM_METHOD am_Methods[];
 extern char flt_0_0[];
 typedef struct B18_499cc0 {
 	char c0;
@@ -18,7 +20,7 @@ int ai_StartApsSparen(int a1, unsigned short* a2, int a3, B18_499cc0* out1, B18_
 {
 	B18_499cc0 b1;
 	B18_499cc0 b2;
-	unsigned char* rec;
+	AM_METHOD* method;
 	int id;
 	int i;
 
@@ -33,14 +35,14 @@ int ai_StartApsSparen(int a1, unsigned short* a2, int a3, B18_499cc0* out1, B18_
 	b2.f4 = 0;
 	id = ai_SelectBestMethod(0x1a, *a2, 0, &b1, &b2);
 	if (id != 0) {
-		rec = (unsigned char*) ((int) &am_Methods + id * 0x94);
+		method = &am_Methods[id];
 		for (i = 0; i < 4; i++) {
-			if (rec[0x30 + i * 8] == 0 && *(float*) (rec + 0x34 + i * 8) < *(float*) &flt_0_0) {
+			if (method->effects[i].type == 0 && method->effects[i].value < *(float*) &flt_0_0) {
 				return 0x1a;
 			}
 		}
 		for (i = 0; i < 4; i++) {
-			if (rec[0x70 + i * 8] == 0 && *(float*) (rec + 0x74 + i * 8) < *(float*) &flt_0_0) {
+			if (method->other_effects[i].type == 0 && method->other_effects[i].value < *(float*) &flt_0_0) {
 				return 0x1a;
 			}
 		}

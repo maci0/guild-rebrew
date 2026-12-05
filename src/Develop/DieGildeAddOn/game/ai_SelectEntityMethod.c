@@ -1,4 +1,5 @@
 #include <string.h>
+#include "Develop/DieGildeAddOn/game/client_method_registry.h"
 
 typedef struct {
 	unsigned char kind;
@@ -9,7 +10,7 @@ typedef struct {
 	unsigned int flags : 8;
 } AI_METHOD_PLAN;
 
-extern char am_Methods[];
+extern AM_METHOD am_Methods[];
 extern unsigned char g_slot_table[];
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x483c40: addresses read from its body (D18) */
