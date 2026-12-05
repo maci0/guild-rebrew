@@ -4,11 +4,11 @@ typedef unsigned short u16;
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
-int ahm_GetWorkshopOwner(int a1);
+struct BUILDING_RECORD;
+void* ahm_GetWorkshopOwner(struct BUILDING_RECORD* building);
 int gm_CheckEntityStock(void* tbl, int a2, char a3);
 int d2_ShowModalMessageBox(void* buf, int a2);
 void io_FormatTextBuffer(void* buf, int id, ...);
-int ahm_DispatchAlchemistCommand(int a1, int a2);
 int main_RunFrameLoop(int a1, int a2);
 void cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
 
@@ -28,23 +28,23 @@ void cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
 
 /* ADDRESS: GOLDTL 0x00584f00 */
 /* ADDRESS: GOLDDE 0x0056abc0 */
-int d2_DispatchAlchemyOrder(int building, char* order, int cost)
+int d2_DispatchAlchemyOrder(char* building, ALCHEMY_DRAW_SLOT* order, int cost)
 {
     char buf[0x200];
-    int h;
+    void* h;
     int r;
 
-    h = ahm_GetWorkshopOwner(building);
+    h = ahm_GetWorkshopOwner((struct BUILDING_RECORD*) building);
     if (gm_CheckEntityStock((void*) (540 * gm_LocalPlayerSlot + (int) gm_EntitySlotTable), cost,
                      gm_ActiveTownIndex) != 0) {
         if (h != 0) {
             d2_ShowModalMessageBox((void*) *(int*) AHM_ERR_BUSY_STR, 0x100);
         } else {
             io_FormatTextBuffer(buf, 0x4044,
-                         *(int*) (AHM_ORDER_NAME1_TBL + *(int*) (order + 0x10) * 4),
-                         *(int*) (AHM_ORDER_NAME2_TBL + *(int*) (order + 0x14) * 4));
+                         *(int*) (AHM_ORDER_NAME1_TBL + order->y * 4),
+                         *(int*) (AHM_ORDER_NAME2_TBL + order->x * 4));
             if (d2_ShowModalMessageBox(buf, 1) != 0) {
-                r = ahm_DispatchAlchemistCommand(building, (int) order);
+                r = ahm_DispatchAlchemistCommand(building, order);
                 if (r != -1) {
                     int q;
 
@@ -54,7 +54,7 @@ int d2_DispatchAlchemyOrder(int building, char* order, int cost)
                     } while (q == 0);
                 }
                 if (cm_GetCommandStatus(r) == 1) {
-                    ahm_ClearDrawSlot((int) order);
+                    ahm_ClearDrawSlot(order);
                     cm_RequestMoveCredits(-1, *(int*) (gm_EntityIdField + 540 * gm_LocalPlayerSlot),
                                  gm_ActiveTownIndex, cost);
                     return 1;

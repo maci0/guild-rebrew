@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 #include "Develop/Units/d3/d3_object.h"
 extern int d2_DialogCloseRequested;
 #include <string.h>
@@ -26,7 +27,7 @@ void d2_CreateButtonRow(int, int, void *, int, int, int);
 void d2_SetElementEnabled(void *, int);
 int main_RunFrameLoop(int, int);
 void d2_DestroyForm(void *);
-int d2_DispatchAlchemyOrder(int, void *, int);
+int d2_DispatchAlchemyOrder(char*, ALCHEMY_DRAW_SLOT*, int);
 void d2_ShowGreenMessageBox(void *, char *, int);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56a570: addresses read from its body (D18) */
@@ -165,7 +166,7 @@ void d2_RunAlchemyDialog(char* a0)
 			if (*(unsigned int *)ADDR_67D370 == pt[0]) {
 				for (id = 0; id < 3; id++) {
 					if (exp == (unsigned int)id) {
-						if (d2_DispatchAlchemyOrder((int)a0, rec[id], val[id])) {
+						if (d2_DispatchAlchemyOrder(a0, rec[id], val[id])) {
 							d2_DialogCloseRequested = 1;
 						}
 					}

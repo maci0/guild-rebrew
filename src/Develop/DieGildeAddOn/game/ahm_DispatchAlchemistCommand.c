@@ -25,19 +25,19 @@ typedef struct
 int cm_SendAllocAlchemist(Msg24* m);
 
 /* ADDRESS: GOLDDE 0x004da660 */
-int ahm_DispatchAlchemistCommand(char* building, char* order)
+int ahm_DispatchAlchemistCommand(char* building, ALCHEMY_DRAW_SLOT* order)
 {
 	Msg24 m;
-	char* recipe;
+	ALCHEMY_RECIPE_PROTOTYPE* recipe;
 
-	recipe = (char*) ahm_FindRecipePrototypeByKey(*(int*) (order + 0xc));
+	recipe = ahm_FindRecipePrototypeByKey(order->v.f);
 	if (recipe == 0) {
 		return -1;
 	}
 	m.x8 = *(int*) (building + 1);
-	m.v = *(V12*) (order + 4);
-	m.x18 = *(int*) (order + 0x10);
-	m.x1c = *(int*) (order + 0x14);
-	m.x20 = *(int*) (recipe + 8);
+	m.v = *(V12*) &order->v;
+	m.x18 = order->y;
+	m.x1c = order->x;
+	m.x20 = recipe->b;
 	return cm_SendAllocAlchemist(&m);
 }
