@@ -19081,8 +19081,31 @@
   },
   {
     "va": 5159552,
-    "size": 1232,
-    "name": "fcn.004eba80"
+    "size": 735,
+    "name": "fcn.004eba80",
+    "extent_history": [
+      {
+        "old_size": 1232,
+        "new_size": 735,
+        "reason": "Gold loader ends at ret 0x4ebd5e; a separate prologue starts 0x4ebd60 and returns at 0x4ebf45.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-05T19:04:57.866523+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5160288,
+    "size": 486,
+    "name": "fcn.004ebd60",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 486,
+        "reason": "Gold loader ends at ret 0x4ebd5e; a separate prologue starts 0x4ebd60 and returns at 0x4ebf45.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-05T19:04:57.866523+00:00"
+      }
+    ]
   },
   {
     "va": 5160784,

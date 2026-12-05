@@ -829020,20 +829020,20 @@ name = "d2_RunHandelSuchenDialog"
 symbol = "_d2_RunHandelSuchenDialog"
 kind = "FUNCTION"
 ["GOLD.0x004eba80"]
-size = 1232
-updated_by = "verify"
-updated_at = "2026-12-02T22:25:05+00:00"
+size = 735
+updated_by = "test"
+updated_at = "2026-12-05T19:05:13+00:00"
 file = "src/Develop/Units/vfs/ahm_LoadAlchemyData.c"
 name = "ahm_LoadAlchemyData"
 symbol = "_ahm_LoadAlchemyData"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
-similarity = 70.58823529411765
+status = "RELOC"
+similarity = 97.43589743589743
 
 ["GOLD.0x004eba80".verification]
 source_hash = "f5b86f35dac2f2d724c93b04f11efaec11d791d6a4e599a5a1e29d0c4328c917"
-reference_hash = "ca5473de9ba386afe2aeb5be806d9a15d3c2b9fd612fe463cb8fbe4dba4c1933"
-reference_size = "1232"
+reference_hash = "217c4e8bacf99a8ee1b8e0d20b48224f46cf7fbf479f7694db94c2510b182991"
+reference_size = "735"
 headers_hash = "18c3281cc10d07e14fa7a39813a0a2063756bd956b3a2431405cccf8287bfbe4"
 compiler_hash = "a5d9972e7c1dc56c7bfac3433ced39c7cbbb5984b9d1206fe734bbd539409a57"
 toolchain = "(default)"
@@ -829042,15 +829042,15 @@ module = "GOLD"
 va = "0x4eba80"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "3c931925b14e63a71f98e1baae2ad7a1b097992246a776ab9714d87debb0aa4b"
+input_hash = "58559b5a622e61206c60c419e393a660ac3dea2aa84790b5cf68fe8aa22a390d"
 aligned_pairs = 228
-target_instructions = 412
+target_instructions = 234
 candidate_instructions = 234
-hunks = 6
-similarity = 70.58823529411765
-status = "SIZE_MISMATCH"
+hunks = 5
+similarity = 97.43589743589743
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-05T19:01:38+00:00"
+measured_at = "2026-12-05T19:05:13+00:00"
 
 [["GOLD.0x004eba80".binding_history]]
 action = "retire"
@@ -829117,6 +829117,12 @@ file = "src/Develop/Units/vfs/ahm_LoadAlchemyData.c"
 name = "ahm_LoadAlchemyData"
 symbol = "_ahm_LoadAlchemyData"
 kind = "FUNCTION"
+
+[["GOLD.0x004eba80".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-05T19:05:13.912349+00:00"
+updated_by = "test"
 ["GOLD.0x00402ba0"]
 size = 1223
 file = "src/Develop/DieGildeAddOn/game/character_c/ch_Updatelowpoly.c"
@@ -1091450,3 +1091456,8 @@ kind = "LIBRARY"
 name = "_NLG_Dispatch"
 file = "src/library_libcmt.h"
 symbol = "__NLG_Dispatch"
+
+["GOLD.0x004ebd60"]
+size = 486
+updated_by = "fix-sizes"
+updated_at = "2026-12-05T19:04:58+00:00"
