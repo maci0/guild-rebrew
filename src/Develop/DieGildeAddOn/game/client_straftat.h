@@ -19,4 +19,6 @@ typedef struct {
 
 extern STRAFTAT_RECORD cm_CrimeRecords[512];
 
+int cm_SendAddStraftat(void* crimeRecord);
+
 #endif

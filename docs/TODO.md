@@ -44,6 +44,11 @@ and use placeholders. Rebuild before reporting a new working-tree result. [Serve
    implementation currently emits 527 bytes for Gold and does not match.
    Recover the Gold body and reconcile its binding and link placement before
    replacing the placeholder. [Data ownership](data-ownership.md)
+   The law table has two distinct linked placeholders: a one-byte
+   `gm_LawEntries` and a 1,044-byte zeroed `g_68ff68`. The native GoldTL
+   table at `0x0068ff68` and Gold table at `0x00611238` each contain 29
+   initialized 36-byte records with callback pointers. Establish their source
+   owner and reconstruct the initialized records before merging placeholders.
 2. Recover GoldTL and Gold bodies from native evidence. The top GoldTL function
    actions on November 24 were `fcn_005ba910` (`SIZE_MISMATCH`),
    `cut_RunProzess` (0x004dcf50, `STUB`) and `io_AppendText` (`STUB`).

@@ -4,11 +4,11 @@
 
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/client_straftat.h"
 char* gm_LookupEntityRecordById(int a1);
 int gm_ResolveEntityById(char** out, int a2, int a3, int a4);
 double gm_RandomFloat01(void);
 int gm_HasActiveSpecialObject(char* a1, int a2);
-int cm_SendAddStraftat(void* a1);
 
 #pragma pack(1)
 typedef struct {
