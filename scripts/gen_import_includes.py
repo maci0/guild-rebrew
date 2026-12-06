@@ -43,10 +43,24 @@ def main() -> None:
     if not imports:
         raise SystemExit(f"cannot read imports from {cfg.target_binary}")
     # Proven WinSock ordinal spellings in this server's import recipe.
-    ordinals = {1: "accept", 2: "bind", 3: "closesocket", 8: "htonl", 9: "htons",
-                10: "ioctlsocket", 13: "listen", 16: "recv", 19: "send",
-                20: "sendto", 21: "setsockopt", 22: "shutdown", 23: "socket",
-                111: "WSAGetLastError", 115: "WSAStartup", 116: "WSACleanup"}
+    ordinals = {
+        1: "accept",
+        2: "bind",
+        3: "closesocket",
+        8: "htonl",
+        9: "htons",
+        10: "ioctlsocket",
+        13: "listen",
+        16: "recv",
+        19: "send",
+        20: "sendto",
+        21: "setsockopt",
+        22: "shutdown",
+        23: "socket",
+        111: "WSAGetLastError",
+        115: "WSAStartup",
+        116: "WSACleanup",
+    }
     by_dll: dict[str, list[dict]] = {}
     for imp in imports:
         by_dll.setdefault(imp["dll"].upper(), []).append(imp)

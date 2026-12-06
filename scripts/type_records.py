@@ -205,9 +205,7 @@ def load_records_config(config_path: Path) -> tuple[list[str], dict[str, RecordS
             OutParamSpec(function=str(op["function"]), param_index=int(op["param_index"]))
             for op in table.get("out_params", [])
         )
-        field_records = {
-            int(str(k), 0): str(v) for k, v in table.get("field_records", {}).items()
-        }
+        field_records = {int(str(k), 0): str(v) for k, v in table.get("field_records", {}).items()}
         name_sources = tuple(
             NameSourceSpec(
                 header=ns.get("header"),
@@ -220,6 +218,10 @@ def load_records_config(config_path: Path) -> tuple[list[str], dict[str, RecordS
         for entry in table.get("seed_params", []):
             fn_name, idx_str = str(entry).rsplit(":", 1)
             seed_params_list.append((fn_name, int(idx_str)))
+        seed_locals_list: list[tuple[str, str]] = []
+        for entry in table.get("seed_locals", []):
+            fn_name, var_name = str(entry).rsplit(":", 1)
+            seed_locals_list.append((fn_name, var_name))
         records[rec_id] = RecordSpec(
             record_id=rec_id,
             struct_name=str(table["struct_name"]),
@@ -237,7 +239,7 @@ def load_records_config(config_path: Path) -> tuple[list[str], dict[str, RecordS
             skip_files=tuple(str(x) for x in table.get("skip_files", [])),
             targets=tuple(str(x) for x in table.get("targets", [])),
             existing_header=bool(table.get("existing_header", False)),
-            seed_locals=tuple(tuple(str(x).rsplit(":", 1)) for x in table.get("seed_locals", [])),
+            seed_locals=tuple(seed_locals_list),
             consumer_params=tuple(
                 OutParamSpec(str(cp["function"]), int(cp["param_index"]))
                 for cp in table.get("consumer_params", [])
@@ -245,7 +247,9 @@ def load_records_config(config_path: Path) -> tuple[list[str], dict[str, RecordS
             stack_storage=bool(table.get("stack_storage", False)),
             field_limit=int(table["field_limit"]) if "field_limit" in table else None,
             access_views=bool(table.get("access_views", False)),
-            access_macros=tuple((str(k), str(v)) for k, v in settings.get("access_macros", {}).items()),
+            access_macros=tuple(
+                (str(k), str(v)) for k, v in settings.get("access_macros", {}).items()
+            ),
         )
     if not default_records:
         default_records = list(records.keys())
@@ -322,9 +326,8 @@ def strip_parens_implicit(node: dict[str, Any]) -> dict[str, Any]:
 
 def strip_all_casts(node: dict[str, Any]) -> dict[str, Any]:
     cur = node
-    while (
-        cur.get("kind") in ("ImplicitCastExpr", "ParenExpr", "CStyleCastExpr")
-        and cur.get("inner")
+    while cur.get("kind") in ("ImplicitCastExpr", "ParenExpr", "CStyleCastExpr") and cur.get(
+        "inner"
     ):
         cur = cur["inner"][0]
     return cur
@@ -392,7 +395,9 @@ def decl_name_span(node: dict[str, Any]) -> tuple[int, int] | None:
     return (b, b + int(loc.get("tokLen", 0)))
 
 
-def clang_flags_for(root: Path, defines: tuple[str, ...], extra_includes: tuple[Path, ...] = ()) -> list[str]:
+def clang_flags_for(
+    root: Path, defines: tuple[str, ...], extra_includes: tuple[Path, ...] = ()
+) -> list[str]:
     flags = [
         CLANG_BIN,
         "-fsyntax-only",
@@ -535,11 +540,7 @@ def harvest_field_names(spec: RecordSpec, root: Path) -> dict[int, tuple[str, bo
                     for fname, off_int, _qtype, _sz, is_arr in compute_record_field_offsets(
                         decl, packed=packed
                     ):
-                        if (
-                            fname
-                            and off_int not in names
-                            and not PLACEHOLDER_FIELD_RE.match(fname)
-                        ):
+                        if fname and off_int not in names and not PLACEHOLDER_FIELD_RE.match(fname):
                             names[off_int] = (fname, is_arr)
     return names
 
@@ -699,7 +700,11 @@ def harvest_existing_struct_access_map(
             if node.get("kind") == "RecordType"
         }
         for decl in ast.get("inner", []):
-            if decl.get("kind") == "RecordDecl" and str(decl.get("id")) in alias_ids and decl.get("completeDefinition"):
+            if (
+                decl.get("kind") == "RecordDecl"
+                and str(decl.get("id")) in alias_ids
+                and decl.get("completeDefinition")
+            ):
                 walk_fields(decl, 0, "")
                 break
     return amap
@@ -895,7 +900,9 @@ def build_struct_layout(
                 access_map[(off, tp)] = fname
             else:
                 lines.append(f"    union {{ /* +0x{off:03x} */")
-                for tp in sorted(tlist, key=lambda t: (-PORTABLE_TYPES[t][0], PORTABLE_TYPES[t][1])):
+                for tp in sorted(
+                    tlist, key=lambda t: (-PORTABLE_TYPES[t][0], PORTABLE_TYPES[t][1])
+                ):
                     suf = PORTABLE_TYPES[tp][1]
                     lines.append(f"        {format_decl(tp, suf)};")
                     access_map[(off, tp)] = f"{fname}.{suf}"
@@ -975,9 +982,7 @@ def build_struct_layout(
     )
 
 
-def match_seed_expr(
-    node: dict[str, Any], records: dict[str, RecordSpec]
-) -> str | None:
+def match_seed_expr(node: dict[str, Any], records: dict[str, RecordSpec]) -> str | None:
     """Return record_id if ``node`` is a direct seed expression (table+idx*stride, producer call, etc.)."""
     n = strip_all_casts(node)
     k = n.get("kind")
@@ -1010,7 +1015,11 @@ def match_seed_expr(
 
     def is_stride_mul(expr: dict[str, Any], stride: int) -> bool:
         e = strip_all_casts(expr)
-        if e.get("kind") == "BinaryOperator" and e.get("opcode") == "*" and len(e.get("inner", [])) == 2:
+        if (
+            e.get("kind") == "BinaryOperator"
+            and e.get("opcode") == "*"
+            and len(e.get("inner", [])) == 2
+        ):
             a, b = e["inner"]
             return eval_int(a) == stride or eval_int(b) == stride
         return False
@@ -1170,7 +1179,9 @@ def collect_struct_member_offsets_from_ast(ast: dict[str, Any]) -> dict[str, dic
                         am = re.match(r"^(.+?)\s*\[(\d+)\]$", sq)
                         if am:
                             et = normalize_type(am.group(1))
-                            sub_max = max(sub_max, PORTABLE_TYPES.get(et, (1, ""))[0] * int(am.group(2)))
+                            sub_max = max(
+                                sub_max, PORTABLE_TYPES.get(et, (1, ""))[0] * int(am.group(2))
+                            )
                         else:
                             sub_max = max(sub_max, PORTABLE_TYPES.get(sq, (4, ""))[0])
                     if fname:
@@ -1213,7 +1224,8 @@ def _summarize_single_function(
     calls: list[dict[str, Any]] = []
     consumers = {
         (cp.function, cp.param_index): rid
-        for rid, spec in records.items() for cp in spec.consumer_params
+        for rid, spec in records.items()
+        for cp in spec.consumer_params
     }
 
     for c in inner:
@@ -1427,7 +1439,7 @@ def _summarize_single_function(
 
 
 def summarize_file_worker(
-    args: tuple[Path, Path, dict[str, RecordSpec], str]
+    args: tuple[Path, Path, dict[str, RecordSpec], str],
 ) -> tuple[str, list[FunctionSummary]]:
     """Parse one C file with clang for ``target_name`` and extract function summaries."""
     path, root, records, target_name = args
@@ -1607,7 +1619,11 @@ def run_fixed_point_propagation(
         for fn_name, var_name in spec.seed_locals:
             for fn in fn_by_name.get(fn_name, []):
                 for vid, decl in fn.decls.items():
-                    if decl["role"] == "local" and decl["name"] == var_name and (vid not in fn.mutated_vars or spec.access_views):
+                    if (
+                        decl["role"] == "local"
+                        and decl["name"] == var_name
+                        and (vid not in fn.mutated_vars or spec.access_views)
+                    ):
                         key = (fn.file_rel, fn.name, vid)
                         state[key] = rec_id
                         local_views.add(key)
@@ -1766,7 +1782,11 @@ def count_casts_in_ast(ast: dict[str, Any], abs_path: str) -> int:
     def walk(node: dict[str, Any]) -> None:
         nonlocal count, cur_file
         cur_file = track_node_file(node, cur_file)
-        if node.get("kind") == "CStyleCastExpr" and cur_file == abs_path and node_byte_span(node) is not None:
+        if (
+            node.get("kind") == "CStyleCastExpr"
+            and cur_file == abs_path
+            and node_byte_span(node) is not None
+        ):
             count += 1
         for ch in node.get("inner", []) or []:
             walk(ch)
@@ -1803,7 +1823,9 @@ def get_callee_param_types(call_node: dict[str, Any]) -> tuple[str, list[str] | 
     return (cname, [normalize_type(p) for p in parts], variadic)
 
 
-def _ancestor_skip(stack: list[dict[str, Any]], start_idx: int) -> tuple[int, dict[str, Any] | None]:
+def _ancestor_skip(
+    stack: list[dict[str, Any]], start_idx: int
+) -> tuple[int, dict[str, Any] | None]:
     j = start_idx - 1
     while j >= 0 and stack[j].get("kind") in ("ImplicitCastExpr", "ParenExpr"):
         j -= 1
@@ -1853,7 +1875,9 @@ def _collect_var_uses_and_producer_calls(
         )
 
 
-def record_access_span(node: dict[str, Any], raw: bytes, spec: RecordSpec) -> tuple[int, int] | None:
+def record_access_span(
+    node: dict[str, Any], raw: bytes, spec: RecordSpec
+) -> tuple[int, int] | None:
     """Locate an ordinary access or an explicitly reviewed pure accessor macro."""
     direct = node_byte_span(node)
     if direct is not None:
@@ -1863,12 +1887,14 @@ def record_access_span(node: dict[str, Any], raw: bytes, spec: RecordSpec) -> tu
     expansion = begin.get("expansionLoc", {}).get("offset")
     if spelling is None or expansion is None:
         return None
-    line = raw[raw.rfind(b"\n", 0, spelling) + 1:raw.find(b"\n", spelling)]
+    line = raw[raw.rfind(b"\n", 0, spelling) + 1 : raw.find(b"\n", spelling)]
     definition = re.fullmatch(rb"\s*#\s*define\s+(\w+)(\([^)]*\))\s+(.+)", line)
     if definition is None:
         return None
+
     def compact(value: bytes) -> bytes:
         return re.sub(rb"\s+", b"", value)
+
     signature = compact(definition[1] + definition[2]).decode()
     expected = dict(spec.access_macros).get(signature)
     if expected is None or compact(definition[3]) != compact(expected.encode()):
@@ -1880,7 +1906,7 @@ def record_access_span(node: dict[str, Any], raw: bytes, spec: RecordSpec) -> tu
             return None
         depth = 0
         for pos in range(opening, len(raw)):
-            char = raw[pos:pos + 1]
+            char = raw[pos : pos + 1]
             if re.fullmatch(rb"[\w\s()+*,\-&\[\]]", char) is None:
                 return None
             depth += int(char == b"(") - int(char == b")")
@@ -1900,7 +1926,9 @@ def record_access_span(node: dict[str, Any], raw: bytes, spec: RecordSpec) -> tu
     if not positions:
         return None
     candidates: list[tuple[int, int]] = []
-    for match in re.finditer(rb"\b" + re.escape(definition[1]) + rb"\s*\(", raw[outer[0]:outer[1]]):
+    for match in re.finditer(
+        rb"\b" + re.escape(definition[1]) + rb"\s*\(", raw[outer[0] : outer[1]]
+    ):
         span = invocation(outer[0] + match.start())
         if span is not None and all(span[0] <= pos < span[1] for pos in positions):
             candidates.append(span)
@@ -1924,7 +1952,7 @@ def plan_stack_record_view(
     if not pointer_view and (array is None or size < layout.spec.stride or decl.get("inner")):
         return None
     span = node_byte_span(decl)
-    if span is None or (not layout.spec.access_views and raw[span[1]:span[1] + 1] != b";"):
+    if span is None or (not layout.spec.access_views and raw[span[1] : span[1] + 1] != b";"):
         return None
     name = str(decl["name"])
     alias = name + "_record"
@@ -1951,10 +1979,18 @@ def plan_stack_record_view(
         access_span = record_access_span(node, raw, layout.spec)
         if member is None or access_span is None:
             continue
-        prefix = b" " if access_span[0] and C_IDENT_CHAR_RE.match(raw[access_span[0] - 1:access_span[0]]) else b""
+        prefix = (
+            b" "
+            if access_span[0] and C_IDENT_CHAR_RE.match(raw[access_span[0] - 1 : access_span[0]])
+            else b""
+        )
         access = f"{name}.{member}" if storage else f"{alias}->{member}"
         if layout.spec.access_views:
-            access = f"{name}->{member}" if base_type == layout.spec.struct_name else f"(({layout.spec.struct_name}*) {name})->{member}"
+            access = (
+                f"{name}->{member}"
+                if base_type == layout.spec.struct_name
+                else f"(({layout.spec.struct_name}*) {name})->{member}"
+            )
         edits.append(ByteEdit(*access_span, prefix + access.encode("latin-1")))
         removed += sum(
             n.get("kind") == "CStyleCastExpr" and node_byte_span(n) is not None
@@ -1967,18 +2003,28 @@ def plan_stack_record_view(
         return None
     derefs = len(edits)
     if storage:
+        # storage passed the size == stride check above, and only an array declaration sets size
+        assert array is not None
         covered = [(edit.start, edit.end) for edit in edits]
         added = 0
 
         def raw_uses(node: dict[str, Any], parents: list[dict[str, Any]]) -> None:
             nonlocal added
-            if node.get("kind") == "DeclRefExpr" and node.get("referencedDecl", {}).get("id") == decl["id"]:
+            if (
+                node.get("kind") == "DeclRefExpr"
+                and node.get("referencedDecl", {}).get("id") == decl["id"]
+            ):
                 ref_span = node_byte_span(node)
                 if ref_span is None or any(a <= ref_span[0] < b for a, b in covered):
                     return
-                significant = [p for p in parents if p.get("kind") not in ("ImplicitCastExpr", "ParenExpr")]
+                significant = [
+                    p for p in parents if p.get("kind") not in ("ImplicitCastExpr", "ParenExpr")
+                ]
                 parent = significant[-1] if significant else {}
-                if parent.get("kind") == "UnaryExprOrTypeTraitExpr" and parent.get("name") == "sizeof":
+                if (
+                    parent.get("kind") == "UnaryExprOrTypeTraitExpr"
+                    and parent.get("name") == "sizeof"
+                ):
                     return
                 if parent.get("kind") == "UnaryOperator" and parent.get("opcode") == "&":
                     return
@@ -1987,7 +2033,9 @@ def plan_stack_record_view(
                 elif parent.get("kind") == "CallExpr":
                     _, types, _ = get_callee_param_types(parent)
                     args = parent.get("inner", [])[1:]
-                    index = next((i for i, arg in enumerate(args) if strip_parens_implicit(arg) is node), -1)
+                    index = next(
+                        (i for i, arg in enumerate(args) if strip_parens_implicit(arg) is node), -1
+                    )
                     if types is None or (0 <= index < len(types) and types[index] == "void *"):
                         replacement = f"&{name}"
                     else:
@@ -2081,7 +2129,21 @@ def plan_edits_for_single_ast(
                     while ret_end > dspan[0] and raw_bytes[ret_end - 1 : ret_end] in (b" ", b"\t"):
                         ret_end -= 1
                     old_ret = raw_bytes[dspan[0] : ret_end].decode("latin-1").strip()
-                    if old_ret in ("char*", "char *", "unsigned short*", "unsigned short *", "void*", "void *", "int", "unsigned char*", "unsigned char *", "short*", "short *", "int*", "int *"):
+                    if old_ret in (
+                        "char*",
+                        "char *",
+                        "unsigned short*",
+                        "unsigned short *",
+                        "void*",
+                        "void *",
+                        "int",
+                        "unsigned char*",
+                        "unsigned char *",
+                        "short*",
+                        "short *",
+                        "int*",
+                        "int *",
+                    ):
                         producer_protos[fname].append(
                             (dspan[0], ret_end, old_ret, producer_to_rec[fname])
                         )
@@ -2105,7 +2167,11 @@ def plan_edits_for_single_ast(
                 while i >= 0 and stack[i].get("kind") in ("ImplicitCastExpr", "ParenExpr"):
                     i -= 1
                 p = stack[i] if i >= 0 else {}
-                if p.get("kind") == "CallExpr" and p.get("inner") and strip_all_casts(p["inner"][0]) is node:
+                if (
+                    p.get("kind") == "CallExpr"
+                    and p.get("inner")
+                    and strip_all_casts(p["inner"][0]) is node
+                ):
                     pass  # normal direct call
                 elif p.get("kind") == "CallExpr":
                     # Passed as function pointer argument; allow only if expected param is void *
@@ -2115,7 +2181,12 @@ def plan_edits_for_single_ast(
                         if strip_all_casts(a) is node:
                             arg_idx = ai
                             break
-                    if ptypes is None or arg_idx < 0 or arg_idx >= len(ptypes) or ptypes[arg_idx] != "void *":
+                    if (
+                        ptypes is None
+                        or arg_idx < 0
+                        or arg_idx >= len(ptypes)
+                        or ptypes[arg_idx] != "void *"
+                    ):
                         fn_addr_unsafe.add(rname)
                 elif p.get("kind") == "CStyleCastExpr":
                     pass  # explicit cast
@@ -2196,11 +2267,16 @@ def plan_edits_for_single_ast(
             if rel_path in records[found_rec].skip_files:
                 continue
             orig_t = node_qual_type(dnode)
-            if ("[" in orig_t and dnode.get("kind") == "VarDecl") or records[found_rec].access_views:
+            if ("[" in orig_t and dnode.get("kind") == "VarDecl") or records[
+                found_rec
+            ].access_views:
                 if str(dnode.get("storageClass") or "") in ("static", "extern"):
                     continue
                 stack_plan = plan_stack_record_view(
-                    raw_bytes, dnode, body, layouts[found_rec],
+                    raw_bytes,
+                    dnode,
+                    body,
+                    layouts[found_rec],
                     {str(d.get("name", "")) for d in decl_nodes.values()},
                 )
                 dspan = node_byte_span(dnode)
@@ -2221,7 +2297,9 @@ def plan_edits_for_single_ast(
                 pidx = param_index_by_id[vid]
                 proto_ok = True
                 for pr in protos:
-                    pr_params = [c for c in pr.get("inner", []) or [] if c.get("kind") == "ParmVarDecl"]
+                    pr_params = [
+                        c for c in pr.get("inner", []) or [] if c.get("kind") == "ParmVarDecl"
+                    ]
                     if not pr_params and "()" in node_qual_type(pr):
                         continue  # K&R empty-paren forward decl is compatible with any param types
                     if pidx >= len(pr_params) or node_byte_span(pr_params[pidx]) is None:
@@ -2232,7 +2310,9 @@ def plan_edits_for_single_ast(
             cand_rec_by_id[vid] = found_rec
 
         # Collect all uses of candidate variables (and all calls to producer functions)
-        uses_by_var: dict[str, list[tuple[dict[str, Any], list[dict[str, Any]]]]] = defaultdict(list)
+        uses_by_var: dict[str, list[tuple[dict[str, Any], list[dict[str, Any]]]]] = defaultdict(
+            list
+        )
         _collect_var_uses_and_producer_calls(
             body, [], cand_rec_by_id, producer_to_rec, uses_by_var, producer_call_nodes
         )
@@ -2275,7 +2355,9 @@ def plan_edits_for_single_ast(
                 edits.append(ByteEdit(dspan[0], nspan[1], new_decl_prefix))
                 pidx = param_index_by_id[vid]
                 for pr in local_protos.get(fn_name, []):
-                    pr_params = [c for c in pr.get("inner", []) or [] if c.get("kind") == "ParmVarDecl"]
+                    pr_params = [
+                        c for c in pr.get("inner", []) or [] if c.get("kind") == "ParmVarDecl"
+                    ]
                     if not pr_params and "()" in node_qual_type(pr):
                         continue
                     pspan = node_byte_span(pr_params[pidx])
@@ -2330,7 +2412,12 @@ def plan_edits_for_single_ast(
                 gpop = str(gp.get("opcode", "")) if gp else ""
 
                 # Case A: Assignment LHS `v = rhs`
-                if pk == "BinaryOperator" and pop == "=" and p is not None and strip_parens_implicit(p["inner"][0]) is ref_node:
+                if (
+                    pk == "BinaryOperator"
+                    and pop == "="
+                    and p is not None
+                    and strip_parens_implicit(p["inner"][0]) is ref_node
+                ):
                     ok_rhs, rhs_edits, cr, ca = plan_assignment_rhs_edit(
                         p["inner"][1],
                         raw_bytes,
@@ -2357,7 +2444,11 @@ def plan_edits_for_single_ast(
                 # Subcase B1: v inside `v + K` inside `(T*)` inside `*`
                 if pk == "BinaryOperator" and pop in ("+", "-") and gpk == "CStyleCastExpr":
                     gg_idx, ggp = _ancestor_skip(stack, gp_idx)
-                    if ggp is not None and ggp.get("kind") == "UnaryOperator" and ggp.get("opcode") == "*":
+                    if (
+                        ggp is not None
+                        and ggp.get("kind") == "UnaryOperator"
+                        and ggp.get("opcode") == "*"
+                    ):
                         ct = node_qual_type(gp) if gp else ""
                         if ct.endswith("*"):
                             res_off = extract_var_plus_byte_offset(p) if p else None
@@ -2372,7 +2463,11 @@ def plan_edits_for_single_ast(
                     gg_idx, ggp = _ancestor_skip(stack, gp_idx)
                     if ggp is not None and ggp.get("kind") == "CStyleCastExpr":
                         ggg_idx, gggp = _ancestor_skip(stack, gg_idx)
-                        if gggp is not None and gggp.get("kind") == "UnaryOperator" and gggp.get("opcode") == "*":
+                        if (
+                            gggp is not None
+                            and gggp.get("kind") == "UnaryOperator"
+                            and gggp.get("opcode") == "*"
+                        ):
                             ct = node_qual_type(ggp)
                             if ct.endswith("*"):
                                 res_off = extract_var_plus_byte_offset(gp) if gp else None
@@ -2396,7 +2491,11 @@ def plan_edits_for_single_ast(
                     gg_idx, ggp = _ancestor_skip(stack, gp_idx)
                     if ggp is not None and ggp.get("kind") == "CStyleCastExpr":
                         ggg_idx, gggp = _ancestor_skip(stack, gg_idx)
-                        if gggp is not None and gggp.get("kind") == "UnaryOperator" and gggp.get("opcode") == "*":
+                        if (
+                            gggp is not None
+                            and gggp.get("kind") == "UnaryOperator"
+                            and gggp.get("opcode") == "*"
+                        ):
                             ct = node_qual_type(ggp)
                             if ct.endswith("*"):
                                 res_off = extract_var_plus_byte_offset(gp) if gp else None
@@ -2412,7 +2511,12 @@ def plan_edits_for_single_ast(
                     deref_inner_casts = 0
                     deref_offset = 0
                     deref_type = node_qual_type(p) if p else ""
-                elif pk == "BinaryOperator" and pop in ("+", "-") and gpk == "UnaryOperator" and gpop == "*":
+                elif (
+                    pk == "BinaryOperator"
+                    and pop in ("+", "-")
+                    and gpk == "UnaryOperator"
+                    and gpop == "*"
+                ):
                     res_off = extract_var_plus_byte_offset(p) if p else None
                     if res_off is not None and res_off[0] == vid:
                         deref_node = gp
@@ -2421,7 +2525,11 @@ def plan_edits_for_single_ast(
                         deref_type = node_qual_type(gp) if gp else ""
 
                 # Subcase B6: constant subscript `v[K]`
-                elif pk == "ArraySubscriptExpr" and p is not None and strip_parens_implicit(p["inner"][0]) is ref_node:
+                elif (
+                    pk == "ArraySubscriptExpr"
+                    and p is not None
+                    and strip_parens_implicit(p["inner"][0]) is ref_node
+                ):
                     iv = eval_int(p["inner"][1])
                     scale = ptr_elem_size(orig_t)
                     if iv is not None and scale is not None:
@@ -2464,7 +2572,9 @@ def plan_edits_for_single_ast(
                     # Unmapped or conflicted offset deref (e.g. local struct pointer `*(Vert**)(v + K)`
                     # or overlapping byte view `v[K]`): fall back to `((orig_t) v)` at this site only.
                     if pk in ("BinaryOperator", "ArraySubscriptExpr", "UnaryOperator"):
-                        edits.append(ByteEdit(rspan[0], rspan[1], f"(({orig_t}) {vname})".encode("latin-1")))
+                        edits.append(
+                            ByteEdit(rspan[0], rspan[1], f"(({orig_t}) {vname})".encode("latin-1"))
+                        )
                         casts_added += 1
                         continue
                     aborted = True
@@ -2555,7 +2665,11 @@ def plan_edits_for_single_ast(
                 if pk == "BinaryOperator" and pop in ("&&", "||"):
                     continue
                 if pk == "BinaryOperator" and pop in ("==", "!=") and p is not None:
-                    other_side = p["inner"][1] if strip_parens_implicit(p["inner"][0]) is ref_node else p["inner"][0]
+                    other_side = (
+                        p["inner"][1]
+                        if strip_parens_implicit(p["inner"][0]) is ref_node
+                        else p["inner"][0]
+                    )
                     if is_null_literal_expr(other_side):
                         # If other_side is `(char*)0`, replace with `0`
                         os_stripped = strip_parens_implicit(other_side)
@@ -2572,14 +2686,18 @@ def plan_edits_for_single_ast(
                             continue
                     if node_qual_type(other_side) == "void *":
                         continue
-                    edits.append(ByteEdit(rspan[0], rspan[1], f"(({orig_t}) {vname})".encode("latin-1")))
+                    edits.append(
+                        ByteEdit(rspan[0], rspan[1], f"(({orig_t}) {vname})".encode("latin-1"))
+                    )
                     casts_added += 1
                     continue
 
                 # Case E: Bare `v + K` or `v - K` in non-deref context (e.g. `strcpy(buf, v + 0x30)`)
                 if pk == "BinaryOperator" and pop in ("+", "-") and p is not None:
                     # Cast v back to orig_t so pointer scaling is unchanged
-                    edits.append(ByteEdit(rspan[0], rspan[1], f"(({orig_t}) {vname})".encode("latin-1")))
+                    edits.append(
+                        ByteEdit(rspan[0], rspan[1], f"(({orig_t}) {vname})".encode("latin-1"))
+                    )
                     casts_added += 1
                     continue
 
@@ -2600,10 +2718,15 @@ def plan_edits_for_single_ast(
                     if ptypes is None or (variadic and arg_idx >= len(ptypes)):
                         # Unprototyped or variadic arg: 32-bit pointer passes identically
                         continue
-                    if arg_idx < len(ptypes) and ptypes[arg_idx] in ("void *", f"{spec.struct_name} *"):
+                    if arg_idx < len(ptypes) and ptypes[arg_idx] in (
+                        "void *",
+                        f"{spec.struct_name} *",
+                    ):
                         continue
                     # Otherwise cast argument to orig_t
-                    edits.append(ByteEdit(rspan[0], rspan[1], f"({orig_t}) {vname}".encode("latin-1")))
+                    edits.append(
+                        ByteEdit(rspan[0], rspan[1], f"({orig_t}) {vname}".encode("latin-1"))
+                    )
                     casts_added += 1
                     continue
 
@@ -2622,14 +2745,23 @@ def plan_edits_for_single_ast(
                                     arg_idx = ai
                                     break
                             if 0 <= arg_idx < len(ptypes) and ptypes[arg_idx] == "void **":
-                                edits.append(ByteEdit(pspan[0], pspan[1], f"(void**) &{vname}".encode("latin-1")))
+                                edits.append(
+                                    ByteEdit(
+                                        pspan[0], pspan[1], f"(void**) &{vname}".encode("latin-1")
+                                    )
+                                )
                                 casts_added += 1
                                 continue
                     aborted = True
                     break
 
                 # Case H: Bare `v` on RHS of another assignment `dst = v`
-                if pk == "BinaryOperator" and pop == "=" and p is not None and strip_parens_implicit(p["inner"][1]) is ref_node:
+                if (
+                    pk == "BinaryOperator"
+                    and pop == "="
+                    and p is not None
+                    and strip_parens_implicit(p["inner"][1]) is ref_node
+                ):
                     dst_e = strip_parens_implicit(p["inner"][0])
                     if dst_e.get("kind") == "DeclRefExpr":
                         did = str(dst_e.get("referencedDecl", {}).get("id", ""))
@@ -2637,7 +2769,9 @@ def plan_edits_for_single_ast(
                             continue
                     if node_qual_type(dst_e) in ("void *", f"{spec.struct_name} *"):
                         continue
-                    edits.append(ByteEdit(rspan[0], rspan[1], f"({orig_t}) {vname}".encode("latin-1")))
+                    edits.append(
+                        ByteEdit(rspan[0], rspan[1], f"({orig_t}) {vname}".encode("latin-1"))
+                    )
                     casts_added += 1
                     continue
 
@@ -2645,7 +2779,9 @@ def plan_edits_for_single_ast(
                 if pk == "ReturnStmt":
                     if fn_ret_type in ("void *", f"{spec.struct_name} *"):
                         continue
-                    edits.append(ByteEdit(rspan[0], rspan[1], f"({orig_t}) {vname}".encode("latin-1")))
+                    edits.append(
+                        ByteEdit(rspan[0], rspan[1], f"({orig_t}) {vname}".encode("latin-1"))
+                    )
                     casts_added += 1
                     continue
 
@@ -2683,10 +2819,16 @@ def plan_edits_for_single_ast(
         if pk == "UnaryOperator" and pop == "!":
             continue
         if pk == "BinaryOperator" and pop in ("==", "!="):
-            other = pnode["inner"][1] if strip_parens_implicit(pnode["inner"][0]) is call_node else pnode["inner"][0]
+            other = (
+                pnode["inner"][1]
+                if strip_parens_implicit(pnode["inner"][0]) is call_node
+                else pnode["inner"][0]
+            )
             if is_null_literal_expr(other):
                 continue
-        if pk in ("IfStmt", "WhileStmt", "ForStmt") or (pk == "BinaryOperator" and pop in ("&&", "||")):
+        if pk in ("IfStmt", "WhileStmt", "ForStmt") or (
+            pk == "BinaryOperator" and pop in ("&&", "||")
+        ):
             continue
         if pk == "BinaryOperator" and pop == "=":
             lhs = strip_parens_implicit(pnode["inner"][0])
@@ -2697,7 +2839,10 @@ def plan_edits_for_single_ast(
                 found_kept = False
                 for fdef in local_defs:
                     for n in _iter_ast(fdef):
-                        if n.get("kind") in ("VarDecl", "ParmVarDecl") and str(n.get("id", "")) == ref_id:
+                        if (
+                            n.get("kind") in ("VarDecl", "ParmVarDecl")
+                            and str(n.get("id", "")) == ref_id
+                        ):
                             sp = node_byte_span(n)
                             if sp in kept_var_ids_by_decl:
                                 found_kept = True
@@ -2759,7 +2904,11 @@ def plan_assignment_rhs_edit(
 
     # Check if RHS is a direct call to a locally-upgraded producer returning STRUCT_NAME*
     callee_name = _call_callee_name(r_strip)
-    if callee_name and callee_name in upgraded_producers and producer_to_rec.get(callee_name) == rec_id:
+    if (
+        callee_name
+        and callee_name in upgraded_producers
+        and producer_to_rec.get(callee_name) == rec_id
+    ):
         return (True, [], 0, 0)
 
     # If RHS already has type void * or STRUCT_NAME *, no cast needed
@@ -2892,14 +3041,14 @@ def wrap_long_c_lines(raw: bytes) -> bytes:
     for line in raw.splitlines(keepends=True):
         macro = continuation or line.lstrip().startswith(b"#")
         continuation = line.rstrip(b"\r\n").endswith(b"\\")
-        indent = re.match(rb"[ \t]*", line).group() + b"\t"
+        indent = line[: len(line) - len(line.lstrip(b" \t"))] + b"\t"
         while not macro and len(line.rstrip(b"\r\n")) > 200:
             spaces = [m for m in token.finditer(line) if m[1] and len(indent) < m.start() <= 160]
             if not spaces:
                 break
             cut = spaces[-1]
-            output.append(line[:cut.start()] + b"\n")
-            line = indent + line[cut.end():]
+            output.append(line[: cut.start()] + b"\n")
+            line = indent + line[cut.end() :]
         output.append(line)
     return b"".join(output)
 
@@ -2970,7 +3119,9 @@ def rewrite_one_file(
     def _plan_all(
         allowed_producers: set[str] | None,
     ) -> tuple[
-        list[dict[tuple[int, int], tuple[str, list[ByteEdit], int, int, int, list[tuple[str, int]]]]],
+        list[
+            dict[tuple[int, int], tuple[str, list[ByteEdit], int, int, int, list[tuple[str, int]]]]
+        ],
         dict[str, list[tuple[int, int, str, str]]],
         set[str],
     ]:
@@ -3097,7 +3248,12 @@ def rewrite_one_file(
                 v_add = max(v_add, ca)
                 v_derefs = max(v_derefs, dr)
             view_only = any(layouts[rid].spec.access_views for rid in rec_ids)
-            if not ok_all or len(rec_ids) != 1 or v_derefs == 0 or (v_rem <= v_add and not view_only):
+            if (
+                not ok_all
+                or len(rec_ids) != 1
+                or v_derefs == 0
+                or (v_rem <= v_add and not view_only)
+            ):
                 continue
             if apply_byte_edits(orig_bytes, [*final_edits, *var_edits]) is None:
                 continue
@@ -3122,7 +3278,17 @@ def rewrite_one_file(
     if not final_edits:
         wrapped = wrap_long_c_lines(orig_bytes)
         return FileRewriteResult(
-            path, rel, wrapped != orig_bytes, wrapped, orig_bytes, casts_before, casts_before, 0, 0, 0, 0
+            path,
+            rel,
+            wrapped != orig_bytes,
+            wrapped,
+            orig_bytes,
+            casts_before,
+            casts_before,
+            0,
+            0,
+            0,
+            0,
         )
 
     rewritten = apply_byte_edits(orig_bytes, final_edits)
@@ -3162,7 +3328,7 @@ def rewrite_worker(
         dict[str, set[tuple[str, int]]],
         set[tuple[str, str]],
         set[str] | None,
-    ]
+    ],
 ) -> FileRewriteResult:
     return rewrite_one_file(*args)
 
@@ -3320,9 +3486,7 @@ def format_gate_evidence(verdicts: dict[str, list[GateRowVerdict]] | None) -> st
     parts: list[str] = []
     for tgt in sorted(verdicts):
         short_t = tgt.replace("Europa1400", "").replace(".exe", "").replace(".dll", "")
-        row_strs = [
-            f"{r.status} {r.obj_size} {r.match_count}" for r in verdicts[tgt]
-        ]
+        row_strs = [f"{r.status} {r.obj_size} {r.match_count}" for r in verdicts[tgt]]
         parts.append(f"{short_t}: {', '.join(row_strs)}")
     return "; ".join(parts)
 
@@ -3393,7 +3557,9 @@ def run_tool(
     # Phase 1 & 2: Summarize and run fixed-point propagation per target layout family
     def _run_propagation_for(
         tname: str, t_recs: dict[str, RecordSpec]
-    ) -> tuple[list[FunctionSummary], dict[tuple[str, str, str], str], dict[str, set[tuple[str, int]]]]:
+    ) -> tuple[
+        list[FunctionSummary], dict[tuple[str, str, str], str], dict[str, set[tuple[str, int]]]
+    ]:
         w_args = [(f, root, t_recs, tname) for f in scan_files]
         sums: list[FunctionSummary] = []
         if jobs > 1 and len(w_args) > 4:
@@ -3422,9 +3588,7 @@ def run_tool(
     gold_summaries: list[FunctionSummary] = []
     if need_gold_prop:
         gold_records = {
-            rid: spec
-            for rid, spec in records.items()
-            if not spec.targets or "GOLD" in spec.targets
+            rid: spec for rid, spec in records.items() if not spec.targets or "GOLD" in spec.targets
         }
         gold_summaries, var_records_gold, discovered_gold = _run_propagation_for(
             "GOLD", gold_records
@@ -3487,9 +3651,7 @@ def run_tool(
                 if len(tset) == 1:
                     only_t = next(iter(tset))
                     sz = PORTABLE_TYPES[only_t][0]
-                    has_interior = any(
-                        ioff in existing for ioff in range(off + 1, off + sz)
-                    )
+                    has_interior = any(ioff in existing for ioff in range(off + 1, off + sz))
                     if not has_interior:
                         locked_scalar_spans.append((off, off + sz))
         for off, tcounts in collected[rid].items():
@@ -3574,17 +3736,32 @@ def run_tool(
     kept_net_casts = 0
     partial_files = 0
 
-    def recover_view_groups(item: FileRewriteResult, before: dict[str, list[GateRowVerdict]]) -> tuple[int, int]:
+    def recover_view_groups(
+        item: FileRewriteResult, before: dict[str, list[GateRowVerdict]]
+    ) -> tuple[int, int]:
         """A rejected TU may still admit independent record views without ABI edits."""
         kept_groups = 0
         net_casts = 0
-        ids = sorted({rid for variables in var_records_by_target.values()
-                      for (file_rel, _fn, _var), rid in variables.items()
-                      if file_rel == item.rel_path and rid in layouts and layouts[rid].spec.access_views})
+        ids = sorted(
+            {
+                rid
+                for variables in var_records_by_target.values()
+                for (file_rel, _fn, _var), rid in variables.items()
+                if file_rel == item.rel_path and rid in layouts and layouts[rid].spec.access_views
+            }
+        )
         for rid in ids:
-            partial = rewrite_one_file(item.path, root, var_records_by_target,
-                                       {rid: layouts[rid]}, records, header_declared_fns,
-                                       discovered_params, protected_defs, file_bound_targets.get(item.rel_path))
+            partial = rewrite_one_file(
+                item.path,
+                root,
+                var_records_by_target,
+                {rid: layouts[rid]},
+                records,
+                header_declared_fns,
+                discovered_params,
+                protected_defs,
+                file_bound_targets.get(item.rel_path),
+            )
             if not partial.changed:
                 continue
             item.path.write_bytes(partial.new_bytes)
@@ -3625,7 +3802,9 @@ def run_tool(
                 need_live_before.append(r)
 
         if need_live_before:
-            print(f"Measuring live 'before' baseline on {len(need_live_before)} non-EXACT/RELOC file(s)...")
+            print(
+                f"Measuring live 'before' baseline on {len(need_live_before)} non-EXACT/RELOC file(s)..."
+            )
             if jobs > 1 and len(need_live_before) > 1:
                 with ThreadPoolExecutor(max_workers=jobs) as tex:
                     live_before = list(
@@ -3640,7 +3819,9 @@ def run_tool(
         for r in changed_results:
             r.path.write_bytes(r.new_bytes)
 
-        print(f"Gating {len(changed_results)} rewritten file(s) across all targets (jobs={jobs})...")
+        print(
+            f"Gating {len(changed_results)} rewritten file(s) across all targets (jobs={jobs})..."
+        )
         if jobs > 1 and len(changed_results) > 1:
             with ThreadPoolExecutor(max_workers=jobs) as tex2:
                 after_list = list(
@@ -3705,7 +3886,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Write generated headers and rewritten C files (default is dry-run).",
     )
     p.add_argument(
-        "--messages", action="store_true",
+        "--messages",
+        action="store_true",
         help="Then recover type-selected stack packets with type_messages.py and the same gate.",
     )
     p.add_argument(
@@ -3773,6 +3955,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     if result == 0 and args.messages:
         from type_messages import run_tool as run_messages
+
         return run_messages(args.paths, args.apply, args.gate, args.log, args.jobs)
     return result
 
