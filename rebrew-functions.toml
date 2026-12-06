@@ -685316,10 +685316,10 @@ kind = "FUNCTION"
 ["GOLD.0x004e3290"]
 size = 17
 updated_by = "rehome"
-updated_at = "2026-12-06T14:59:19+00:00"
-file = "src/Develop/DieGildeAddOn/game/GOLD.fcn_004e3290.c"
-name = "fcn_004e3290"
-symbol = "_fcn_004e3290"
+updated_at = "2026-12-06T15:30:27+00:00"
+file = "src/Develop/DieGildeAddOn/game/cut_UnloadSampleBank.c"
+name = "cut_UnloadSampleBank"
+symbol = "_cut_UnloadSampleBank"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 100.0
@@ -695950,10 +695950,10 @@ measured_at = "2026-10-22T08:36:01+00:00"
 ["GOLD.0x0044f680"]
 size = 66
 updated_by = "rehome"
-updated_at = "2026-12-06T14:56:07+00:00"
-file = "src/Develop/Units/d3/GOLD.fcn_0044f680.c"
-name = "fcn_0044f680"
-symbol = "_fcn_0044f680"
+updated_at = "2026-12-06T15:30:03+00:00"
+file = "src/Develop/Units/d3/d3_AllocBgiPolyBuffer.c"
+name = "d3_AllocBgiPolyBuffer"
+symbol = "_d3_AllocBgiPolyBuffer"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 100.0
@@ -698973,10 +698973,10 @@ kind = "LIBRARY"
 ["GOLD.0x00479770"]
 size = 79
 updated_by = "rehome"
-updated_at = "2026-12-06T14:57:00+00:00"
-file = "src/Develop/Units/d2.v1/GOLD.fcn_00479770.c"
-name = "fcn_00479770"
-symbol = "_fcn_00479770"
+updated_at = "2026-12-06T15:30:18+00:00"
+file = "src/Develop/Units/d2.v1/d2_CloneSurface.c"
+name = "d2_CloneSurface"
+symbol = "_d2_CloneSurface"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 100.0
@@ -702948,10 +702948,10 @@ kind = "LIBRARY"
 ["GOLD.0x0043cb20"]
 size = 87
 updated_by = "rehome"
-updated_at = "2026-12-06T14:55:48+00:00"
-file = "src/Develop/Units/d3/GOLD.fcn_0043cb20.c"
-name = "fcn_0043cb20"
-symbol = "_fcn_0043cb20"
+updated_at = "2026-12-06T15:29:49+00:00"
+file = "src/Develop/Units/d3/d3_AppendObjectSibling.c"
+name = "d3_AppendObjectSibling"
+symbol = "_d3_AppendObjectSibling"
 kind = "FUNCTION"
 status = "EXACT"
 similarity = 100.0
@@ -705969,10 +705969,10 @@ measured_at = "2026-10-22T08:35:55+00:00"
 ["GOLD.0x00479b80"]
 size = 82
 updated_by = "rehome"
-updated_at = "2026-12-06T14:57:32+00:00"
-file = "src/Develop/Units/d2.v1/GOLD.fcn_00479b80.c"
-name = "fcn_00479b80"
-symbol = "_fcn_00479b80"
+updated_at = "2026-12-06T15:30:37+00:00"
+file = "src/Develop/Units/d2.v1/d2_SetPixel16.c"
+name = "d2_SetPixel16"
+symbol = "_d2_SetPixel16"
 kind = "FUNCTION"
 status = "EXACT"
 similarity = 100.0
@@ -861616,9 +861616,6 @@ purpose = "Inferred canonical declaration home for the existing opaque video-lis
 
 [source.files."src/Develop/DieGildeAddOn/game/spiel_c/GOLDTL.gm_ChangePlayerIdentityImpl.c".GOLDTL]
 purpose = "retired mis-bound claim: native at 0x513d40 is a name/registration function (group-152 evidence)"
-
-[source.files."src/Develop/Unassigned/GOLD.fcn_0040c630.c".GOLD]
-purpose = "Retained Gold-only source candidate; canonical function identity is owned by another translation unit."
 
 [source.files."src/Develop/Units/d2.v1/d2_DestroyCardGameForm.c".GOLDTL]
 purpose = "client helper body; kept out of the server build, which references none of its own"

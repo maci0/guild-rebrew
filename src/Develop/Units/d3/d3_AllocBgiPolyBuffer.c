@@ -1,3 +1,21 @@
+#if defined(REBREW_GOLD)
+#include "Develop/Units/m_alloc/m_alloc.h"
+#include "Develop/Units/vfs/vfs.h"
+
+/* ADDRESS: GOLD 0x0044f680 */
+void d3_AllocBgiPolyBuffer(void* stream, char* object)
+{
+	int* count;
+
+	count = (int*) (object + 0x14);
+	vfs_ReadDword(stream, count);
+	if (*count > 0 && *(void**) (object + 0x20) == 0) {
+		*(int*) (object + 0x18) = 0;
+		*(int*) (object + 0x1c) = 0;
+		*(void**) (object + 0x20) = m_alloc(0xe0000, (char*) 0x5fc918);
+	}
+}
+#else
 int fcn_004011f0(void* a, void* b);
 void* m_alloc(int size, char* tag);
 
@@ -15,3 +33,4 @@ void d3_AllocBgiPolyBuffer(void* a, char* s)
 		*(void**) (s + 0x20) = m_alloc(0xe0000, "d3_io_b:BGIPolyBuffer");
 	}
 }
+#endif

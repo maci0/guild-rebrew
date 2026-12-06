@@ -53,7 +53,6 @@ void dd_ReleaseDisplayResources(void);
 void dd_ReleaseSurface(void* a);
 unsigned char dd_RestoreAllSurfacesIfActive(void);
 char dd_SetSurfaceStringTag(void* surface, char* text, unsigned char tag);
-char* fcn_0043c570(int kind, char* name);
 void fcn_00479cc0(int a, int b, int c, int d, char* e);
 void main_Menue(void);
 int msx_FindSampleIndex(int key);

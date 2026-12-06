@@ -13,7 +13,7 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
     char *camera, *slot;
     int i;
     if (!level || level->f_80 || level->f_a4) return 0;
-    camera = fcn_0043c570(3, str_MegaCam);
+    camera = d3_SpawnObject(3, str_MegaCam);
     level->f_8c = 0;
     level->f_90 = 0;
     level->f_94 = -256.0f;
