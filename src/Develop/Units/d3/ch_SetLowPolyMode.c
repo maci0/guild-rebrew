@@ -2,8 +2,6 @@
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 
 
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 int d3_GetContextIndex(int p);
 void d3_SelectSceneContext(int a, int b);

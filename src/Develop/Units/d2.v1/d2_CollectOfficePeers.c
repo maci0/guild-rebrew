@@ -10,13 +10,6 @@ typedef struct Sel {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
-
 int amt_CollectOfficeCandidates(int k, int max, char** out);
 int d2_BuildPersonStatusDesc(Sel* s);
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);

@@ -20,7 +20,6 @@ int d2_FindResourceByName(const char* name)
 	return -1;
 }
 #else
-extern char* d2_FileObjTable;
 
 /* ADDRESS: GOLDTL 0x00465950 */
 /* ADDRESS: GOLDDE 0x00459580 */

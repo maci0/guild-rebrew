@@ -59,7 +59,6 @@ HE_ACTION_RECORD* he_fn_Handlung(void);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 int main_RunFrameLoop(void*, int);
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char str_dollar_C[];
 extern char str_dollar_A[3];
 #if defined(REBREW_GOLD)
 #define ADDR_1016198 0xf8f368

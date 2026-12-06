@@ -27,7 +27,6 @@ void cm_RequestChangeAttribute(void);
 void d2_DestroyForm(int a);
 
 #if defined(REBREW_GOLD)
-void d2_SetElementValue(int element, ...);
 #define FREIGABE_FORM ((char*)0x62babc)
 #define FREIGABE_REGIONS 0x7e3f94
 #define FREIGABE_PENDING (*(int*)0x6f22dc)

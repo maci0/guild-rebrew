@@ -14,7 +14,6 @@ extern int d2_SceneTooltipFormId;
 extern int d2_CityScrollMapDragEnabled;
 extern float flt_5_33;
 extern volatile int gm_GameTicks;
-extern int d2_CurrentWindowId;
 extern char* d2_CurrentWindow;
 extern int d2_CityMapHeight;
 extern int d2_CityMapWidth;

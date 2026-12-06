@@ -41,14 +41,12 @@ typedef struct {
 } Book;
 
 extern char str_empty[];
-extern char str_empty[];
 
 void d2_UpdateFormPageTextures(int, char*, char*);
 void d3_AttachObjectAnim(Model*, char*, int);
 void d2_SetFormTextures(int, char*, char*);
 void d3_ApplyObjectAnimation(Model*, char*, int);
 void d2_HandleBookPageButton(Book*);
-void* sb_PlayVoice(char*, const char*, int, int, int, int, int);
 void* sb_PlayVoice(char*, const char*, int, int, int, int, int);
 
 #if defined(REBREW_GOLD)

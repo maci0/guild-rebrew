@@ -1,6 +1,5 @@
 #include "Develop/Units/vfs/vfs.h"
 extern int txt_TextBankBuffers[];
-extern int txt_TextBankBuffers[];
 
 
 int m_FreeTracked(int);

@@ -8,17 +8,6 @@ typedef long (__stdcall* D3_SHADOW_STREAM_FN)(D3D_DEVICE_VIEW*, unsigned int, vo
 typedef long (__stdcall* D3_SHADOW_INDICES_FN)(D3D_DEVICE_VIEW*, void*, unsigned int);
 
 
-
-
-
-
-
-
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDDE 0x0044e4e0 */

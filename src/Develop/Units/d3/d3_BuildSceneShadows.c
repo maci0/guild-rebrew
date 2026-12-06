@@ -5,18 +5,6 @@ typedef long (__stdcall* D3_SET_TRANSFORM_FN)(D3D_DEVICE_VIEW*, int, void*);
 typedef long (__stdcall* D3_SET_TEXTURE_FN)(D3D_DEVICE_VIEW*, int, void*);
 
 
-
-
-
-
-
-
-
-
-
-
-
-
 extern unsigned char d3_ShadowRenderEnabled;
 extern char* d3_VisibleObjectListHead;
 extern char* d3_CulledObjectListHead;

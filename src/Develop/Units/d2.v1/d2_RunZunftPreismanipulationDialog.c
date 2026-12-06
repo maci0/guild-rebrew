@@ -25,7 +25,6 @@ int d2_ShowModalMessageBox(void*, int);
 int d2_CreateButtonRow(int, int, int*, int, ...);
 void d2_InitWindowBounds(int);
 int main_RunFrameLoop(void*, int);
-extern int d2_DialogButtonAction; extern int d2_CurrentWindowId; extern unsigned short gm_LocalPlayerSlot; extern char gm_EntitySlotTable[];
 #if defined(REBREW_GOLD)
 void d2_UpdateWindowSpriteBounds(int);
 extern int d2_CurrentElementId;

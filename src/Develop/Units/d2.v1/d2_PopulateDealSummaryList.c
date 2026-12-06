@@ -12,10 +12,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
 extern D2_DEAL_SUMMARY_BTN d2_DealSummaryButtons[256];
 
 

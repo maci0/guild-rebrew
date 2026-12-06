@@ -24,9 +24,7 @@ void d3_InvalidateSceneRenderCache(unsigned char a)
     }
 }
 #else
-extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d3_CurrentFloor;
 
 char d3_InvalidateNodeRenderCacheCallback(void* p, int arg);
 void d3_VisitSceneObjects(int list, int a, int mask, char(* fn)(void*, int), int arg);

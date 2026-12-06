@@ -1,8 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
 
 
-
-
 unsigned int vfs_fwrite(void*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00509b30 */

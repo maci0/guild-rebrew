@@ -1,12 +1,6 @@
 #include "Develop/Units/d2.v1/d2_surface.h"
 
 
-
-
-
-
-
-
 typedef struct
 {
 	char pad0[0x50];

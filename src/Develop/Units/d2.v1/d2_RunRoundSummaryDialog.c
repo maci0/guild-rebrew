@@ -23,7 +23,6 @@ extern int d2_DialogButtonAction;
 extern char io_LastKeyScancode;
 extern char gm_GameTime[];
 extern char gm_EntitySlotTable[];
-extern double dbl_0_01;
 extern char gm_EntityIdField[];
 
 int io_AppendText(char*, ...);

@@ -39,7 +39,6 @@ int gfx_CreateSurface(int* descriptor, int flags);
 #define OVERLAY_CREATE(desc, fmt) ((void*) gfx_CreateSurface((int*) (desc), (fmt)))
 #else
 extern char* d2_CursorShapeBank;
-extern short d2_CursorStateId;
 extern void* d2_OverlayCursorSurface;
 extern TexSlot d2_OverlayTexSlots[3];
 extern TexSlot d2_OverlayLargeTexSlot;

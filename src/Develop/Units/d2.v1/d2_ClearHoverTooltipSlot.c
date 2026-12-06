@@ -1,5 +1,4 @@
 extern char d2_HoverTooltipSlots[];
-extern char d2_HoverTooltipSlots[];
 
 /* ADDRESS: GOLD 0x0052c4d0 */
 /* ADDRESS: GOLDTL 0x00531c00 */

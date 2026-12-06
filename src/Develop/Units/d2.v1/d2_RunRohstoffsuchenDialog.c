@@ -2,7 +2,6 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 extern char* lpGebaeudePROT;
-extern char* lpObjektePROT;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;

@@ -36,7 +36,6 @@ extern int d2_DialogButtonAction;
 extern int d2_DialogCloseRequested;
 extern int g_7e242c;
 extern int d2_PlayerHeadIcon;
-extern int main_LoopFlags;
 
 #if defined(REBREW_GOLD)
 void d2_CenterTopLevelWindows(int);

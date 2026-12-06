@@ -57,11 +57,8 @@ extern int gm_GameTicks;
 extern int io_RightButtonReleased;
 extern int g_14abc44;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d3_FocusedEntityObject;
 extern char* sv_SelectedBuilding;
-extern int sv_SelectedPersonCount;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern int d2_SelectedPerson;
 
 extern char gm_EntitySlotTable[];
 extern char gm_EntityIdField[];
@@ -72,9 +69,6 @@ extern char s_6ac7ec[];
 extern char s_6ac7fc[];
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern int gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 
 void d2_SetBackgroundTexture(const char*, int);
 int d2_LoadForm(int, int, char*);

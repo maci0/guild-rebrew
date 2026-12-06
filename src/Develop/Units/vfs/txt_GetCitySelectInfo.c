@@ -1,8 +1,6 @@
 extern char* txt_TextEntries[];
 
 
-
-
 #include <string.h>
 
 int sprintf(char*, const char*, ...);

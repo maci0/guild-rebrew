@@ -1,5 +1,4 @@
 extern unsigned int vfs_Crc32Table[];
-extern unsigned int vfs_Crc32Table[];
 
 /* Client twin of GOLD's vfs_CalcCrc32 (0x401000, 52 B): same crc32 over a */
 /* 256-entry table, but the client's table sits at 0x6624a0 (GOLD's at */

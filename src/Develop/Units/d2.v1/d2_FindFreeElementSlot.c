@@ -1,7 +1,6 @@
 #include "Develop/Units/d2.v1/d2_capacity.h"
 
 extern char* d2_Controls;
-extern char * d2_Controls;
 
 #if defined(REBREW_GOLD)
 /* GOLD twin of GOLDTL d2_FindFreeElementSlot: 0x2ff slots of 0x2ec bytes here,

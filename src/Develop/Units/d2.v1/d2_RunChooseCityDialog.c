@@ -14,15 +14,11 @@ extern char str_dollar_A[3];
 extern char str_rb[3];
 extern char str_stadt_s[9];
 extern char* sv_ClickedObjekt;
-extern char* d2_HoveredSceneObject;
-extern int d2_DialogButtonAction;
 #include "Develop/Units/vfs/txt_text_entries.h"
-extern int main_LoopFlags;
 extern unsigned char gm_PlayerCount;
 extern int vfs_RootDir;
 extern int g_14b5e50;
 extern int g_14b5e54;
-extern int d2_CurrentWindowId;
 
 void d3_ClearSceneObjectCache(void);
 void d2_ClearStatusTextSlots(void);
@@ -38,7 +34,6 @@ int vfs_Tfopen(char*, char*, int);
 int d2_InitScreenControls(int, char*);
 void CloseVfsStream(int);
 char* d3_SpawnCityMapMarker(char*);
-int sprintf(char*, const char*, ...);
 int txt_FindEntryIndex(char*);
 void RegisterStatusText(char*, char*, int);
 char* d3_CreateSceneModelObject(int, void*, void*, char*);

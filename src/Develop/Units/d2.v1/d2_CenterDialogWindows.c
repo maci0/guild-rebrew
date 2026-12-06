@@ -1,16 +1,6 @@
 #include "Develop/Units/d2.v1/d2_window_view.h"
 
 
-
-
-
-
-
-
-
-
-
-
 /* SIZE 0x3cc */
 typedef struct Obj {
 	int pad0;

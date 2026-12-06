@@ -21,7 +21,6 @@ int io_FormatTextBuffer(void*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_WindowMetricsView[1];
 extern int he_GraveSlotTextIds[];
-extern char str_dollar_C[];
 extern int gm_PowerOfTwoMasks[];
 #if defined(REBREW_GOLD)
 #define HIRE_BTN_TEXT_ADDR 0x144ad84

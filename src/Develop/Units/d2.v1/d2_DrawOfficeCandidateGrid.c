@@ -11,7 +11,6 @@ int io_FormatTextBuffer();
 int d2_ShowCenteredText();
 int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
-extern char * d2_FileObjTable; extern int d2_CurrentWindowId; extern unsigned short gm_LocalPlayerSlot;
 /* ADDRESS: GOLDTL 0x005c9f10 */
 /* ADDRESS: GOLDDE 0x005ab9a0 */
 int d2_DrawOfficeCandidateGrid(int a0, int a1, int a2, int a3, int a4, unsigned short* a5)

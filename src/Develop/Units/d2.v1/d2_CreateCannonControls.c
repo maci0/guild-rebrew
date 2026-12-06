@@ -31,9 +31,7 @@ void d2_SetValueGaugeLabel(int id, int value);
 void d2_SetValueGaugeStepLabels(int slot, int n, ...);
 int d2_AddWindowValueGauge(int x, int y, int a3, int a4, int a5, int a6, int a7, int win);
 float gm_GetNormalizedWeatherStrength(int a0);
-extern char d2_WindowElementIdView[]; extern float flt_100_0; extern int gm_GameTicks; extern char * d2_FileObjTable; extern int d2_CurrentWindowId;
-#ifdef REBREW_GOLD
-#endif
+extern int gm_GameTicks; extern int d2_CurrentWindowId;
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x56f090: addresses read from its body (D18) */
 #define ADDR_9A9214 0xb08689
 #define ADDR_9A9218 0xb48689

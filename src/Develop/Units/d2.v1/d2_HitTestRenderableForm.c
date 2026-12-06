@@ -4,7 +4,7 @@
 #ifndef REBREW_GOLD
 extern int d2_SliderCaptureX, d2_SliderCaptureY, d2_HitWindowResult, d2_CurrentElementId; extern char* d2_Controls;
 #endif
-char* d3_FindTextureByName(char*); 
+char* d3_FindTextureByName(char*);
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_Windows[96];
 #if defined(REBREW_GOLD)

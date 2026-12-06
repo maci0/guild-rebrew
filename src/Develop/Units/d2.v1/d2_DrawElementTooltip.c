@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_ScreenSurface;
 #if defined(REBREW_GOLD)
 int d2_SetCurrentFont(int font);
 int d2_LockSurface(char* s);

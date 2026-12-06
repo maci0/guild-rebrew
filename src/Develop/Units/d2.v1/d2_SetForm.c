@@ -17,7 +17,6 @@ extern GOLD_GUI_WINDOW d2_Windows[]; /* 0x00f8f120 */
 extern GuiObj d2_Forms[]; /* 0x00fb1020 */
 #endif
 extern int d2_CurrentFormIndex; /* 0x006ed958 */
-extern int d2_CurrentWindowId; /* 0x006ed938 */
 #ifdef REBREW_GOLD
 extern GOLD_GUI_WINDOW* d2_CurrentWindow; /* 0x006ed980 */
 #endif

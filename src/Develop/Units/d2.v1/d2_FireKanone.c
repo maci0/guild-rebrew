@@ -60,7 +60,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-extern float flt_50_0, flt_neg_5_0, flt_neg_3_0, flt_7874_0;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char g_slot_table[];
 

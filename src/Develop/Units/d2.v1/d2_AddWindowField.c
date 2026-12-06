@@ -2,8 +2,6 @@
 extern char str_Too_many_objects_on_window[28];
 
 
-
-
 /* SIZE 0x3cc */
 
 typedef struct

@@ -104,7 +104,6 @@ typedef struct D3_SHADOW_H_CTX {
 } D3_SHADOW_H_CTX;
 
 extern float flt_1_0000ep10;
-extern float flt_1_0000ep10;
 
 void d3_TransformPoint(void* o, int* p, void* out);
 

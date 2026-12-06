@@ -30,7 +30,6 @@ extern char str_XXXXXXXXX[];
 extern int str_Spielername;
 extern int g_6a2394;
 extern int g_6a2398;
-extern char str_fmt_i[];
 extern char str_s_s_3[];
 extern char str_s_i[];
 extern char str_io_Text_Missing_Random_Text_e_g_r1[];
@@ -41,9 +40,6 @@ extern char str_s_s[];
 extern char str_s_s_s[];
 extern char str_i_c[];
 extern char str_space_lit[];
-extern char str_char_i[];
-extern char str_pct_0[];
-extern char g_6a238e[];
 
 int sprintf(char*, const char*, ...);
 int io_SelectDelimitedString(char*, int, int);

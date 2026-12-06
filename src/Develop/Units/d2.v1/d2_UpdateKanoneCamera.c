@@ -12,7 +12,6 @@ extern float flt_quarter_pi;
 extern float flt_neg_twelfth_pi;
 extern float flt_inv_90_0;
 extern float flt_inv_120_0;
-extern float flt_1_6;
 extern double dbl_two_pi;
 
 #define MAX(a, b) ((a) < (b) ? (b) : (a))

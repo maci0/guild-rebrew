@@ -1,22 +1,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 typedef struct Tex {
 	char pad0[0x20];
 	int handle;

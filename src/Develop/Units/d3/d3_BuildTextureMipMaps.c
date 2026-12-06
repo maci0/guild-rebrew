@@ -132,7 +132,7 @@ void d3d_LoadTextureResources(char *a0,int *a1,int *a2,int *a3,unsigned int a4,u
   int *v55;
   int *v56;
   int *v58;
-  
+
   a5 = (int *)width;
   a6 = (int *)height;
   v4 = a2;

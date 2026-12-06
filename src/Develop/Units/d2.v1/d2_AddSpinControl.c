@@ -4,21 +4,7 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 
 
-
-
-
-
-
-
-
-
 /* SIZE 0x3c4 */
-
-
-
-
-
-
 
 
 /* SIZE 0x2ec */

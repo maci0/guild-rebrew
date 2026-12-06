@@ -6,12 +6,12 @@ void d3_SetRenderMaterialState(int a1, int a2, int a3, int a4, int a5);
 typedef struct BlitSurf BlitSurf;
 typedef struct BlitSurf {
 	char pad0[0xc];
-	int pitch;              
-	int f10;                
-	unsigned char bpp;      
+	int pitch;
+	int f10;
+	unsigned char bpp;
 	char pad15[3];
-	int f18;                
-	char* bits;             
+	int f18;
+	char* bits;
 #if defined(REBREW_GOLD)
 	struct BlitDirectDrawSurface* a;
 	int left;
@@ -22,16 +22,16 @@ typedef struct BlitSurf {
 	int f38;
 	int flag;
 #else
-	void* a;                
-	void* b;                
+	void* a;
+	void* b;
 	char pad28[4];
-	int left;               
-	int top;                
-	int right;              
-	int bottom;             
-	int locked;             
+	int left;
+	int top;
+	int right;
+	int bottom;
+	int locked;
 	char pad40[4];
-	int flag;               
+	int flag;
 #endif
 } BlitSurf;
 

@@ -8,26 +8,17 @@
 
 #ifndef REBREW_SERVER
 #include "memtrack.h"
-extern int m_AllocationBalance;
 extern int m_TrackedSlotCapacity;
 extern TRACKED_MEMORY_BLOCK* m_TrackedSlotArray;
-extern int m_AllocatedBlockCount;
 extern int m_AllocatedBytes;
 #endif
 
 #pragma intrinsic(memset, strcmp, strcpy)
 
-extern int g_alloc_root_name; /* 0x117640a0 */
-void ReportFatalError(char*, unsigned int, char*); 
-void ReportMessage(char* msg); 
+void ReportFatalError(char*, unsigned int, char*);
+void ReportMessage(char* msg);
 
-extern int g_stat1;
 
-extern int m_AllocatedBlockCount;
-
-extern int m_PeakBytes;
-
-extern int g_stat4;
 void free(void* ptr);
 void m_ReportGroupInfo(const char* toggle);
 void* m_alloc(unsigned int size, const char* file_and_line);
@@ -57,7 +48,6 @@ extern void LogMessageInternal(const char*, int, const char*, int);
  * regular `.data` precedes its COMDATs, so the stubs were displacing the very
  * text they stood in for). */
 
-extern int m_AllocationBalance;          /* 0x10034638 */
 
 /* m_init â allocates and zeroes the packet pool (0x100068E0).
  * Target 162 bytes; compiled 146. Of the 16-byte size delta, 12 bytes are the
@@ -178,12 +168,8 @@ extern int m_AllocationBalance;          /* 0x10034638 */
 #pragma intrinsic(strcmp, strcpy)
 #pragma function(memset)
 
-void ReportFatalError(char*, unsigned int, char*); /* 0x10003520 */
-void ReportMessage(char* msg); /* Single arg log? */
 void* malloc(unsigned int size); /* 0x1001a7f7 - game malloc */
-extern int m_AllocationBalance;
 /* g_alloc_root: the reference cannot prove its address nonzero and keeps the loop-head test. */
-void* m_alloc(unsigned int size, const char* file_and_line);
 /* Allocates tracked memory. Wraps the CRT allocator with allocation
  * tracking: records the source location string, updates group
  * counters, and maintains the allocation list. */
@@ -499,7 +485,6 @@ void* m_alloc(unsigned int size, const char* file_and_line);
 
 /* Client bindings refer to existing tracker storage. */
 #ifndef REBREW_SERVER
-extern int m_PeakBytes;
 extern int m_PeakBlockCount;
 extern struct ALLOC_GROUP_NODE m_AllocRoot;
 #define g_array_ptr m_TrackedSlotArray
@@ -710,8 +695,6 @@ void* m_alloc(unsigned int size, const char* tag)
 #define g_default_group_name_4 (*(const int*) ("_main_:" + 4))
 extern void LogMessageInternal(char* file, unsigned int line, char* msg, int level);
 extern void ReportFatalError(char* modulePath, unsigned int lineNumber, char* message);
-extern void free(void* ptr);
-extern void* malloc(unsigned int size);
 
 /* shortcut: legacy global names differ by build; remove these bindings after shared declarations are recovered. */
 #ifdef REBREW_SERVER
@@ -892,7 +875,6 @@ void m_init(int n)
 	g_list_head = 0;
 }
 #pragma optimize("", on)
-extern int m_AllocationBalance;
 
 #include <stdio.h>
 #include <string.h>
@@ -901,8 +883,6 @@ extern int m_AllocationBalance;
 
 #pragma intrinsic(memset, strcmp, strcpy)
 
-void m_ReportGroupInfo(const char* toggle);
-extern void LogMessageInternal(const char*, int, const char*, int);
 
 /* SIZE 0x28 */
 #include "group_node.h"
@@ -910,9 +890,6 @@ extern void LogMessageInternal(const char*, int, const char*, int);
 
 /* Client spellings name the same tracker state; these aliases allocate no storage. */
 #ifndef REBREW_SERVER
-extern int m_PeakBytes;
-extern int m_PeakBlockCount;
-extern struct ALLOC_GROUP_NODE m_AllocRoot;
 #define g_stat1 m_AllocatedBytes
 #define g_stat4 m_PeakBlockCount
 #define g_alloc_root_name m_AllocRoot

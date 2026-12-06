@@ -4,8 +4,6 @@
 #include "Develop/Units/d3/d3_object.h"
 extern int d3_PrefixObjectCount;
 extern char** d3_PrefixObjectList;
-extern int d3_PrefixObjectCount;
-extern char** d3_PrefixObjectList;
 extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -14,9 +12,7 @@ void d3_TransformPoint(char* src, char* pos, float* out);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 void d3_VisitSceneObjects(int, int, int, void*, int);
-BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int);
 char* gm_AddObjekt(void);
-BUILDING_RECORD* gm_FindNextFilteredEntity(void);
 #include "Develop/Units/d3/client_scene_transform.h"
 
 #if defined(REBREW_GOLD)

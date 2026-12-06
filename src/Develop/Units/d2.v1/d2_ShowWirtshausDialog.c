@@ -32,7 +32,7 @@
  * action helpers (0x5a0cd0, 0x492d60, 0x493000) and formats the result lines.
  * Stack slots are bound to the native frame offsets (frame 0x390). */
 extern int d2_DialogCloseRequested; extern int io_RightButtonReleased; extern int d2_DialogButtonAction;
-extern int d2_CurrentWindowId; extern unsigned char gm_ActiveTownIndex; extern unsigned short gm_LocalPlayerSlot; extern unsigned short gm_GameTimeHour; extern char gm_EntityIdField[];
+extern int d2_CurrentWindowId; extern unsigned char gm_ActiveTownIndex; extern unsigned short gm_LocalPlayerSlot; extern unsigned short gm_GameTimeHour;
 #include <math.h>
 #include <string.h>
 

@@ -42,7 +42,7 @@ char* d3_CreateParticleSystem(unsigned int entryCount, char* assetName, int a2, 
 			s->f_20 = 0;
 			stamp = gm_GameTicks;
 			for (i = 0; i < s->f_d8.s32; i++) {
-		
+
 				*(int*) (s->f_28.p + i * 0x54 + 0x38) = 0;
 				*(int*) (s->f_28.p + i * 0x54 + 0x3c) = 0;
 				*(int*) (s->f_28.p + i * 0x54 + 0x40) = 0;

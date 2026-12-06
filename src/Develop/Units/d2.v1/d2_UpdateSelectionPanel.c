@@ -33,7 +33,6 @@ extern char* lpObjektePROT;
 extern Win_1015f40 d2_Windows[0x60];
 #endif
 
-extern float flt_0_0;
 
 
 extern char str_Z_s_A_s[];

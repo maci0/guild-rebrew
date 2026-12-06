@@ -28,7 +28,6 @@ typedef struct {
 } FLOOR_PART_REC;
 
 extern char str_empty[];
-extern char str_empty[];
 
 void* m_alloc(int size, const char* tag);
 void m_FreeTracked(void* p);

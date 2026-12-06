@@ -1,7 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
 extern char d3_OctreePaletteGreen[];
-extern char d3_OctreePaletteGreen[];
-extern char d3_OctreePaletteBlue[];
 extern char d3_OctreePaletteBlue[];
 
 /* ADDRESS: GOLD 0x00420780 */

@@ -17,7 +17,6 @@ typedef struct {
 	char p52[2];
 } Rec;
 
-extern int _ftol(void);
 extern int rand(void);
 extern float flt_0_8;
 extern float flt_1_5259255em6;

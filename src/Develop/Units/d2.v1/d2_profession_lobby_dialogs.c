@@ -39,8 +39,6 @@ extern int d2_LobbyChatPrevLineCount;
 extern char* d2_LobbyLocalPlayerEntry;
 extern char* g_14b5d58;
 
-void d2_SetForm(int, int);
-int io_AppendText(char*, ...);
 D3_OBJECT_VIEW_TL* d3_GetSceneEntry(int);
 int sprintf(char*, const char*, ...);
 

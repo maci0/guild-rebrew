@@ -3,13 +3,6 @@ typedef int (__stdcall* D2_SET_TEXTURE_FN)(D3D_DEVICE_VIEW*, int, int);
 typedef int (__stdcall* D2_SET_STREAM_SOURCE_FN)(D3D_DEVICE_VIEW*, int, int, int);
 
 
-
-
-
-
-
-
-
 extern int d2_QuadVertexBufferBound;
 
 

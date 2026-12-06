@@ -1,28 +1,28 @@
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include <string.h>
-extern void * d3_Direct3DDevice8; extern int tp_d2_QuadVertexBuffer; extern int d2_RenderToSurface;
+extern int tp_d2_QuadVertexBuffer; extern int d2_RenderToSurface;
 int d2_BuildQuadVertices(int a1, int a2, int a3, int a4, void* out);
 void d3_SetRenderMaterialState(int a1, int a2, int a3, int a4, int a5);
 
 typedef struct BlitSurf BlitSurf;
 typedef struct BlitSurf {
 	char pad0[0xc];
-	int pitch;              
-	int f10;                
-	unsigned char bpp;      
+	int pitch;
+	int f10;
+	unsigned char bpp;
 	char pad15[3];
-	int f18;                
-	char* bits;             
-	void* a;                
-	void* b;                
+	int f18;
+	char* bits;
+	void* a;
+	void* b;
 	char pad28[4];
-	int left;               
-	int top;                
-	int right;              
-	int bottom;             
-	int locked;             
+	int left;
+	int top;
+	int right;
+	int bottom;
+	int locked;
 	char pad40[4];
-	int flag;               
+	int flag;
 } BlitSurf;
 
 int d2_LockSurface(BlitSurf* s);

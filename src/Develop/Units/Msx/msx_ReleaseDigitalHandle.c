@@ -1,7 +1,6 @@
 #include "Develop/Units/Msx/msx.h"
 typedef int (__stdcall* g_662454_f)(int);
 extern g_662454_f imp_AIL_digital_handle_release;
-extern g_662454_f imp_AIL_digital_handle_release;
 
 
 #include "Develop/DieGildeAddOn/game/game_data.h"

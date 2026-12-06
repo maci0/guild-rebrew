@@ -19,9 +19,6 @@
 #include <string.h>
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-#ifndef REBREW_GOLD
-extern char* d2_FileObjTable;			/* 0x00772500 */
-#endif
 extern int d2_CurrentWindowId;			/* 0x00772514 */
 #include "Develop/DieGildeAddOn/game/client_data.h"
 extern int d2_DialogButtonAction;			/* 0x0100f1dc */
@@ -31,7 +28,6 @@ extern char* d2_Controls;		/* 0x01015ea0 */
 extern int io_RightButtonReleased;			/* 0x014ce8e0 */
 extern int d2_DialogCloseRequested;			/* 0x00774654 */
 extern int d2_CurrentElementId;			/* 0x0067d370 */
-extern char gm_EntitySlotTable[];			/* 0x007f4ca0 */
 
 void d2_DispatchTutorialInput(int, int, int, int);
 int gm_LookupEntityRecordById(unsigned int);
@@ -240,7 +236,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					d2_AddElementToWindow(idx, 0xc,
 					    *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id]) + 0x18c),
 					    d2_CurrentWindowId);
-					
+
 					*(int*) (TREE_CONTROL(tabA[0].text) + TREE_FLAGS_OFFSET) = 3;
 					*(int*) (TREE_CONTROL(tabA[0].text) + TREE_OBJECT_OFFSET) =
 					    (int) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id]));
@@ -261,7 +257,7 @@ void d2_RunStammbaumDialog(int a0, int a1, int a2, int a3)
 					d2_AddElementToWindow(idx, 0xc,
 					    *(int*) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id]) + 0x18c),
 					    d2_CurrentWindowId);
-					
+
 					*(int*) (TREE_CONTROL(tabA[1].text) + TREE_FLAGS_OFFSET) = 3;
 					*(int*) (TREE_CONTROL(tabA[1].text) + TREE_OBJECT_OFFSET) =
 					    (int) (((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[id]));

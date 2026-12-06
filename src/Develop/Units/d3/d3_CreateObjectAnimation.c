@@ -30,9 +30,9 @@ int* d3_CreateObjectAnimation(char* a0, D3_ANIMATION_OPTIONS flags, int frameCou
 		*(D3_ANIMATION_OPTIONS*) (animation + 0xb) = flags;
 		animation[4] = 100;
 		animation[0xe] = 0x3f800000;
-		
+
 		animation[0xf] = 0;
-		
+
 		*(unsigned char*) ((char*) animation + 0x2d) = *(unsigned char*) ((char*) animation + 0x2d) & 0xdf;
 		*(unsigned char*) ((char*) animation + 0x34) = *(unsigned char*) ((char*) animation + 0x34) & 0xdf | 0x10;
 		v3 = (int*) m_alloc(frameCount * 0x58, str_d3_int_CrObjAnimFrameData);
@@ -77,7 +77,7 @@ int* d3_CreateObjectAnimation(char* a0, D3_ANIMATION_OPTIONS flags, int frameCou
 			animation[1] = v6;
 			animation[3] = *(int*) (animation[0x10] + v6 * 0x58) - 1;
 			animation[2] = d3_StepAnimFrame(*(D3_ANIMATION_OPTIONS*) (animation + 0xb), v6, 0, v6, v6);
-		
+
 		}
 		d3_BuildAnimSplineTangents(animation);
 	}

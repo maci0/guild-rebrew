@@ -6,8 +6,6 @@
 #define BUILDING_PROTOTYPE_ENTITY_CHAR
 #endif
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
 extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int io_RightButtonReleased;
@@ -118,7 +116,7 @@ void d2_EditRoutePointDialog(int* route_point, int* uiContext)
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 2, txt_TextEntries[d2_TEXT_ROUTE_POINT_CLOSE], txt_TextEntries[d2_TEXT_ROUTE_POINT_REMOVE]);
 	selA = ids[0];
 	selB = ids[1];
-	
+
 	n = counts[*(unsigned short*) rec - 0x134];
 	item = gm_QueryEntities(*(int*) (rec + 0x14), 1, 0, 0x1dd);
 	value = gm_GetStorageSlotCapacity((int) item, 0);

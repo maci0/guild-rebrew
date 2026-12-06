@@ -3,13 +3,6 @@ typedef int (__stdcall* Shader47c4e0Fn)(D3D_DEVICE_VIEW*, int);
 typedef int (__stdcall* Stream47c4e0Fn)(D3D_DEVICE_VIEW*, int, int, int);
 
 
-
-
-
-
-
-
-
 extern int d2_QuadVertexBufferBound;
 extern int tp_d2_QuadVertexBuffer;
 

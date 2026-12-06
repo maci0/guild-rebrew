@@ -5,8 +5,6 @@ extern char io_OptPanelMode;
 extern GM_SLOT_TABLE_KIND gm_SlotTableKindView[768];
 
 
-
-
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 /* ADDRESS: GOLDDE 0x005102b0 */

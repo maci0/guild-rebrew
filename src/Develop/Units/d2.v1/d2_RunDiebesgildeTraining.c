@@ -4,7 +4,7 @@
 #include "Develop/Units/d3/d3_object.h"
 /* SIZE 0x40 */
 
- 
+
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int d2_LoadForm(int, int, char*);

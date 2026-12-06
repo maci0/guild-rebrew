@@ -18,9 +18,7 @@ extern char* sv_SelectedBuilding;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern char gm_EntityIdField[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern int d2_DialogCloseRequested;
 
 void* memset(void*, int, unsigned int);
 char* itoa(int, char*, int);

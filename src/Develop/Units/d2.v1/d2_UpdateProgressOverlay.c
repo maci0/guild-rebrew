@@ -24,7 +24,6 @@ typedef struct D2_PROGRESS_SURF {
 	int height;
 } D2_PROGRESS_SURF;
 
-extern int d2_ScreenSurface;
 void d2_DestroyGuiElement(int h);
 void d2_BlitSurfaceToSurface(int x, int y, int w, int h, void* src, int sx, int sy, void* dst);
 int d2_ClearSurface(char* surface);

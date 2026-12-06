@@ -17,7 +17,6 @@ typedef struct
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d2_ScreenSurface;
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
@@ -50,7 +49,6 @@ extern int d2_RenderedFrameCounter;
 extern int d2_CurrentFontBank;
 extern int d2_ZOrderStack;
 extern int d2_LastTextHeight;
-extern int d2_ResourceOffset;
 extern int d2_CursorHotspotOffsetX;
 extern int d2_CursorHotspotOffsetY;
 extern int d2_TooltipTargetElemId;

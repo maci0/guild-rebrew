@@ -3,8 +3,6 @@
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
 
-
-
 void d3_SelectSceneContext(int, int);
 int d3_FindSceneObject(int, int, char*, int);
 

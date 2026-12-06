@@ -1,5 +1,4 @@
 extern int sv_ClickedObjekt;
-extern int sv_ClickedObjekt;
 
 
 

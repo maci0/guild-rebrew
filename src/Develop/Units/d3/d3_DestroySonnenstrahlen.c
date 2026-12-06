@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d3_CurrentContextIndex;
 
 int d3_GetSceneContextIndex(char*);
 char d3_SelectSceneContext(int, char);

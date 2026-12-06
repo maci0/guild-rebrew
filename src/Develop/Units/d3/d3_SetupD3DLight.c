@@ -35,16 +35,6 @@ typedef struct {
 typedef int (__stdcall* D3D8_SET_LIGHT_FN)(D3D_DEVICE_VIEW*, int, D3_D3DLIGHT8*);
 
 
-
-
-
-
-
-
-
-
-
-
 extern double dbl_flt_max;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float flt_epsilon;

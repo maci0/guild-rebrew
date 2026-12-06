@@ -21,27 +21,27 @@ extern char g_zlib_version[];
 int unzCloseCurrentFile(char*);
 int unzClose(char*);
 typedef struct VFS_INFLATE {
-	void* inbuf;            
-	char* next_in;          
-	unsigned int avail_in;  
+	void* inbuf;
+	char* next_in;
+	unsigned int avail_in;
 	char pad_00c[4];
-	char* next_out;         
-	unsigned int avail_out; 
-	unsigned int total_out; 
+	char* next_out;
+	unsigned int avail_out;
+	unsigned int total_out;
 	char pad_01c[0x20];
-	int in_off;             
+	int in_off;
 	char pad_040[0x10];
-	unsigned int crc;       
+	unsigned int crc;
 	char pad_054[4];
-	unsigned int remaining; 
-	unsigned int cap;       
-	void* file;             
-	int flag;               
-	int base_off;           
+	unsigned int remaining;
+	unsigned int cap;
+	void* file;
+	int flag;
+	int base_off;
 } VFS_INFLATE;
 /* SIZE 0x6c */
 extern unsigned int crc32(unsigned int crc, unsigned char* buf, unsigned int len);
-extern int inflate(void* zstrm, int flush); 
+extern int inflate(void* zstrm, int flush);
 
 #include "../../DieGildeAddOn/game/entity.h"
 
@@ -2882,7 +2882,6 @@ int vfs_init(char* name, char flag)
 /* Existing client storage and native callees; these declarations allocate nothing. */
 #ifndef REBREW_SERVER
 extern VFS_DIR* vfs_RootDir;
-extern int vfs_OpenStreamCount;
 #include "Develop/Units/Error/error_message.h"
 
 #ifdef REBREW_GOLD

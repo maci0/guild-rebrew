@@ -29,8 +29,8 @@ void d2_FormatCurrencyString(int value, unsigned char mode, char* dst)
 			n = strlen(digits);
 			p = ((double) (strlen(digits) - 1) * flt_one_third
 				+ strlen(digits));
-			
-			
+
+
 			i = strlen(digits);
 			if (i >= 0) {
 				char* c;
@@ -56,8 +56,8 @@ void d2_FormatCurrencyString(int value, unsigned char mode, char* dst)
 		n = strlen(digits);
 		p = ((double) (strlen(digits) - 1) * flt_one_third
 			+ (int) strlen(digits));
-		
-		
+
+
 		i = strlen(digits);
 		if (i >= 0) {
 			char* c;

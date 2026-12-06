@@ -83,46 +83,46 @@ void d2_ShowFestInvitation(int a0,int a1)
 {
   unsigned int *v1;
   int v10;
-  unsigned int v11; 
+  unsigned int v11;
   int v12;
   unsigned int v13;
   unsigned int *v14;
-  unsigned int v15 [20]; 
+  unsigned int v15 [20];
   pos14_7f4c00 timer;
   Party5c18e0 party;
-  int buttons[2]; 
+  int buttons[2];
   int v17 [6];
-  unsigned int v18; 
-  char v19; 
+  unsigned int v18;
+  char v19;
   unsigned short *v2;
   int v20 [4];
-  int commit; 
+  int commit;
   char buttonLabelA [256];
   char buttonLabelB [256];
   char message [0xf8];
-  int v27; 
-  unsigned int v28; 
-  unsigned int v29; 
+  int v27;
+  unsigned int v28;
+  unsigned int v29;
   int v3;
-  unsigned int v30; 
-  int v36; 
-  unsigned int v37; 
-  int v38; 
- 
+  unsigned int v30;
+  int v36;
+  unsigned int v37;
+  int v38;
+
   int v4;
- 
- 
+
+
   unsigned int v5;
-  unsigned int v56; 
-  int v57; 
-  int v58; 
-  int v59; 
-  unsigned char v6; 
-  int v60; 
-  int v61; 
-  unsigned int v62; 
-  unsigned short *v7; 
-  int v8; 
+  unsigned int v56;
+  int v57;
+  int v58;
+  int v59;
+  unsigned char v6;
+  int v60;
+  int v61;
+  unsigned int v62;
+  unsigned short *v7;
+  int v8;
   unsigned int v9;
   timer = gm_GameTime;
   memset(v15, 0, sizeof(v15));
@@ -148,7 +148,7 @@ void d2_ShowFestInvitation(int a0,int a1)
   v8 = gm_QueryEntities(*(unsigned int *)(v10 + 0x5d),1,0,0x18);
   v10 = a1;
   v37 = (v8 != 0);
-  if (v12) { 
+  if (v12) {
     timer = *(pos14_7f4c00*) (v12 + 0x52);
     v14 = (unsigned int*) (a1 + 0x1c);
     v12 = 0;
@@ -249,7 +249,7 @@ label_5c221e:
     } while (v8);
     v27 = v10;
     if (v10) {
-      if (v37) { 
+      if (v37) {
         d2_SetForm(v28,1);
         io_AppendText(str_dollar_C);
         io_AppendText((char*) (0x1779));
@@ -327,7 +327,7 @@ label_5c221e:
             party.a = v29;
             do {
               v2 = *(unsigned short **)((int)v20 + v12);
-              if (v2) { 
+              if (v2) {
                 v11 = io_AppendText((char*) (0x176a),*v2);
                 *(unsigned int *)((int)v17 + v12) = d2_GetWindowListItem(v9,1,v11);
                 party.members[party.count].ent = v2;
@@ -362,9 +362,9 @@ label_5c221e:
               v27 = 0;
               d2_DialogCloseRequested = 1;
             }
-            if (d2_CurrentElementId != v36) { 
-              if (d2_CurrentElementId != commit) { 
-                if (d2_CurrentElementId != v38) { 
+            if (d2_CurrentElementId != v36) {
+              if (d2_CurrentElementId != commit) {
+                if (d2_CurrentElementId != v38) {
                   v10 = 0;
                   do {
                     if (d2_CurrentElementId == *(int *)((int)v17 + v10)) {

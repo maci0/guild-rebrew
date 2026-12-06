@@ -22,7 +22,6 @@ extern void d2_DestroyForm(int a0);
 extern int d2_ClearRadioGroup(int a0);
 extern float eval_ObjektPreis2Credits(int a0, int a1);
 extern int gm_CheckEntityStock(char *a0, int a1, unsigned char a2);
-extern int d2_ShowModalMessageBox(char *a0, int a1);
 extern void d2_SetControlText(int a0, char *a1);
 extern void d2_CenterElement(int a0);
 extern void cm_RequestTransferCurrencyNoKill(int a0, int a1, char a2, int a3);

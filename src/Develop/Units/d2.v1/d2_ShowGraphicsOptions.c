@@ -133,7 +133,6 @@ extern char str_menu_options_gfx[17];
 #define GFX_OPTIONS_RESOLUTION_LIMIT 2
 #endif
 
-extern int d2_DialogButtonAction;
 int d2_LoadForm(int, int, char *);
 void d2_CenterForm(int, int);
 int d2_SetForm(int, int);

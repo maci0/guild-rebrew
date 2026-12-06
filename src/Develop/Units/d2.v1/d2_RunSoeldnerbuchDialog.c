@@ -310,7 +310,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 						cm_RequestCopyEntityData(
 						    *(int*) ((int) &((ENTITY_RECORD*) 0x7f4ca0)[*(unsigned short*)
 						                   (int) &gm_LocalPlayerSlot
-						
+
 						] + 4),
 						    *(int*) (p + 4), y, 0);
 						cm_SendTraceEnd(ADDR_6AC2BC);
@@ -490,7 +490,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 			if (f.rows[i].obj == 0) {
 				n = gm_GetHireWage(
 				    (unsigned char*) ((int) &((ENTITY_RECORD*) 0x7f4ca0)[*(unsigned short*) (building + 0x27)
-						
+
 						]),
 				    building[0], -1, 1);
 				d2_SetForm(f.rows[i].win, 2);
@@ -528,7 +528,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 				f.msg.b36 = 1;
 				f.msg.f30 = *(int*) 0x7f4c08;
 				f.msg.f08 = *(int*) ((int) &((ENTITY_RECORD*) 0x7f4ca0)[*(unsigned short*) 0x774970
-						
+
 						] + 4);
 				f.msg.f28 = *(int*) 0x7f4c00;
 				f.msg.f2c = *(int*) 0x7f4c04;
@@ -562,7 +562,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 				f.msg.type = 0x31;
 				f.msg.b36 = 1;
 				f.msg.f08 = *(int*) ((int) &((ENTITY_RECORD*) 0x7f4ca0)[*(unsigned short*) 0x774970
-						
+
 						] + 4);
 				f.msg.f0c = *(int*) (building + 1);
 				f.msg.f28 = *(int*) 0x7f4c00;
@@ -585,7 +585,7 @@ void d2_RunSoeldnerbuchDialog(unsigned char* building, int buildingId)
 				f.msg.type = 0x32;
 				f.msg.b36 = 2;
 				f.msg.f08 = *(int*) ((int) &((ENTITY_RECORD*) 0x7f4ca0)[*(unsigned short*) 0x774970
-						
+
 						] + 4);
 				f.msg.f0c = *(int*) (building + 1);
 				f.msg.f28 = *(int*) 0x7f4c00;

@@ -3,7 +3,6 @@
 #include <stdio.h>
 
 extern int io_RightButtonReleased;
-extern int d2_DialogButtonAction;
 extern int d2_DialogCloseRequested;
 int d2_LoadForm(int, int, char*);
 void d2_SetForm(int, int);

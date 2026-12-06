@@ -4,9 +4,6 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 
 
-
-
-
 extern int d2_CurrentWindowId;
 extern unsigned char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;

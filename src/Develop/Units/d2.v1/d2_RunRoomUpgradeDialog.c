@@ -16,8 +16,6 @@ extern char gm_EntitySlotTable[];
 extern char gm_EntityIdField[];
 extern int d2_CurrentWindowId;
 extern int gm_DifficultyLevel;
-extern double dbl_0_25;
-extern double dbl_0_5;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char gm_ActiveTownIndex;
 extern int d2_CurrentElementId;

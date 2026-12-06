@@ -72,7 +72,6 @@ typedef struct
 
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
-extern int d2_ScreenSurface;
 
 int d2_CalcTextWidth(char* s, int font);
 void d2_SetCurrentFont(int font);

@@ -80,7 +80,6 @@ int cm_RequestClearLagerslot(int, int);
 int d2_RunCityScrollMapDialog(int, int, int, int, int);
 int gm_CheckEntityType(int);
 int d3snd_PlayWorkerOrderVoice(void);
-int ob_TransportFromLager(int, int, int, int, int, float, int, int);
 void gm_CalcEntityInventoryStats(int, int*);
 int main_RunFrameLoop(int, int);
 

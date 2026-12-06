@@ -13,7 +13,6 @@ char* fcn_00475000(char*);
 int gm_GetBuildingTypeCategory(int);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
-int d2_LoadBmp24Surface(char*);
 int d2_CompareRgb(void*, void*);
 void d2_ReadSurfacePixel(int, int, int, void*);
 #if defined(REBREW_GOLD)

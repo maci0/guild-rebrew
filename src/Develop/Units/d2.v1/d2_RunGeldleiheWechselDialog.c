@@ -17,10 +17,6 @@ extern char str_locations_geldleihe_Wechsel[];
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
-extern int g_10162e8;
-extern int g_10162ec;
-extern int g_10162f0;
-extern int g_10162f4;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char* d2_CurrentWindow;

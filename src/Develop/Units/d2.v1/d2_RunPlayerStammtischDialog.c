@@ -7,7 +7,6 @@ extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 void d2_RunStammtischDialog(void);
-extern char str_empty[];
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);

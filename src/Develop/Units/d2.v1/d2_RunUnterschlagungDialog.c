@@ -7,7 +7,6 @@ typedef unsigned short u16;
 extern int d2_DialogButtonAction; extern float flt_0_005;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern float flt_0_005;
 
 void* d2_LoadForm(int a, int b, char* name);
 void d2_SetOverlayAnimation(int a, int b);

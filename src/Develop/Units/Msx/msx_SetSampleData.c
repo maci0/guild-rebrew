@@ -2,7 +2,6 @@
 #include "Develop/Units/Msx/msx.h"
 typedef int (__stdcall* g_662398_f)(int, int, int, int, int);
 extern g_662398_f msx_SetNamedSampleFileFn;
-extern g_662398_f msx_SetNamedSampleFileFn;
 
 
 /* ADDRESS: GOLDDE 0x00424ee0 */

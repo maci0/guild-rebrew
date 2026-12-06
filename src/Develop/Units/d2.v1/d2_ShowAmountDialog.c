@@ -3,8 +3,6 @@ extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 
-
-
 int d2_CreateWindow(int, int, int, int, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);

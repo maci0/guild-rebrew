@@ -338,7 +338,6 @@ extern char* d2_Controls;			/* 0x01015ea0 element table */
 extern float flt_0_0;			/* 0x006628a8 */
 extern float flt_1_0;			/* 0x006628a0 */
 extern float flt_100_0;			/* 0x00662cf8 */
-extern double dbl_0_5;			/* 0x00662908 */
 extern int d2_FontHeight;			/* 0x01015ea4 */
 extern int d2_CurrentElementId;			/* 0x0067d370 */
 extern int d2_CurrentFont;			/* 0x0067d378 */
@@ -351,10 +350,6 @@ extern int d2_MouseX;			/* 0x0100f1e8 */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"			/* 0x01040494 */
 
 #include "Develop/Units/d2.v1/d2_surface.h"
-
-
-
-
 
 
 extern char str_67d43c[];

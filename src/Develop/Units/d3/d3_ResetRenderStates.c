@@ -1,20 +1,6 @@
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #include <string.h>
 
 void* d3_Direct3DDevice8 = 0;

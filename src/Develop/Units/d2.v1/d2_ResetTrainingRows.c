@@ -1,20 +1,9 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_training_rows.h"
- 
-
 
 
 /* SIZE 0x40 */
- 
- 
- 
- 
- 
- 
- 
- 
- 
- 
+
 
 /* ADDRESS: GOLDDE 0x005a8c50 */
 void d2_ResetTrainingRows(void)

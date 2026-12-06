@@ -36,7 +36,7 @@ typedef struct EMITTER_PARTICLE {
 	char f50;
 	char flags;
 	char pad52[2];
-} EMITTER_PARTICLE; 
+} EMITTER_PARTICLE;
 
 typedef struct PARTICLE_EMITTER {
 	char pad00[0x20];

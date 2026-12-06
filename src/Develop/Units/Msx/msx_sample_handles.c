@@ -5,7 +5,6 @@ typedef void (__stdcall* g_66244c_f)(int, int);
 extern g_66244c_f imp_AIL_set_preference;
 
 
-int msx_CountActiveWaveDrivers(void);
 
 int msx_FindWaveDriverIndex(int*);
 int msx_FindFreeSampleSlot(int*);

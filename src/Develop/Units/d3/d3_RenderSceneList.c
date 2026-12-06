@@ -5,19 +5,6 @@ typedef long (__stdcall* SetVertexShaderFn)(D3D_DEVICE_VIEW*, unsigned int);
 typedef long (__stdcall* SetStreamSourceFn)(D3D_DEVICE_VIEW*, unsigned int, void*, unsigned int);
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 extern unsigned int d3_RenderVertexStride;
 extern unsigned int d3_RenderVertexFvf;
 #include "Develop/DieGildeAddOn/game/game_data.h"

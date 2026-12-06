@@ -1,5 +1,4 @@
 void d2_BlitShape(int, int, int, char*);
-void d2_BlitShape(int, int, int, char*);
 
 /* ADDRESS: GOLDTL 0x00479ed0 */
 int shp_ShowShapeFromBankRle(int x, int y, int surface, char* h, int idx)

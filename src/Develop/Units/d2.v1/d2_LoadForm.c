@@ -19,8 +19,6 @@ extern int vfs_RootDir;
 extern char s_67d268[];
 extern char s_67d774[];
 extern char s_67d474[];
-extern char s_67d798[];
-extern char* txt_TextEntries[];
 
 void* vfs_Tfopen(const char* name, const char* mode, void* root);
 unsigned int vfs_ReadData(void* buf, unsigned int size, unsigned int count, void* stream);

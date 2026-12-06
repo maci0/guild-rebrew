@@ -4,7 +4,6 @@ extern signed char gm_SelectedMissionIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_DialogButtonAction;
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);

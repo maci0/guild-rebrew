@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-extern pos14_7f4c00 gm_GameTime; extern char gm_EntityIdField[];
+extern pos14_7f4c00 gm_GameTime;
 extern int d2_DialogCloseRequested;
 
 #include "Develop/Units/d2.v1/d2_gui.h"

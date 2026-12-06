@@ -4,7 +4,6 @@
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
-extern unsigned char* lpGebaeudePROT;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern unsigned short gm_CollectedTradeItemCount;
 extern int gm_CollectedTradeItemIds[];

@@ -10,8 +10,6 @@ extern char str_Variation_s_loaded_MemUsed_is_now_d_bytes[47];
 extern int sb_WaveDriver;
 extern volatile int gm_GameTicks;
 extern int sb_MaxSampleMemory;
-extern int sb_WaveDriver;
-extern volatile int gm_GameTicks;
 extern int sb_EnsureSampleMemory(int need);
 
 typedef struct {

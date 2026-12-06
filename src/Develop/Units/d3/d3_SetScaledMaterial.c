@@ -13,14 +13,6 @@ typedef struct {
 typedef int (__stdcall* Material450b20Fn)(D3D_DEVICE_VIEW*, Material*);
 
 
-
-
-
-
-
-
-
-
 extern float d3_DefaultMaterialDiffuseG;
 extern float d3_DefaultMaterialDiffuseB;
 

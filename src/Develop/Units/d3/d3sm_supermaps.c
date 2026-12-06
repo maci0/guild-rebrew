@@ -6,11 +6,6 @@ void d3_SelectSceneContext(int a, int b);
 void d3_InitUniverse(int flags);
 int d3sm_CreateMap(int a, int b, int c);
 void ch_BackupGrid(int r);
-int d3_GetContextIndex(char* p);
-void d3_SelectSceneContext(int a, int b);
-void d3_InitUniverse(int flags);
-int d3sm_CreateMap(int a, int b, int c);
-void ch_BackupGrid(int r);
 
 /* ADDRESS: GOLD 0x00402140 */
 /* ADDRESS: GOLDTL 0x00402610 */

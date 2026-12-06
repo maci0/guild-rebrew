@@ -1,6 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int* d2_TutorialState;
-extern int* d2_TutorialState;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLD 0x00576680 */

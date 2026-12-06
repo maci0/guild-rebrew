@@ -3,7 +3,7 @@ extern int* d2_TutorialState;
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 void d2_SetFormVisibility(int, int);
-extern int* d2_TutorialState; extern char d2_TutorialActive[];
+extern char d2_TutorialActive[];
 
 void d2_DestroyForm(int);
 int d2_StartTutorial();

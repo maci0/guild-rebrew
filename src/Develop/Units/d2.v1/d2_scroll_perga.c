@@ -12,7 +12,6 @@ extern char* d2_CurrentWindow;
 extern char* d2_Controls;
 #endif
 
-void d2_SetForm(int, int);
 
 #if !defined(REBREW_GOLD)
 int d2_ScrollPergaForm = 0xffffffff;

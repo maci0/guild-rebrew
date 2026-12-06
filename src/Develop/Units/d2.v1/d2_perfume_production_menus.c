@@ -15,14 +15,6 @@ void d2_ShowHandelSearch(char*, int);
 void d2_OpenMeisterbriefDialog(char*);
 extern int g_14ad1f0;
 
-int main_RunFrameLoop(void*, int);
-int RegisterStatusText(char*, int, int);
-void d2_RunProduktionDialog(char*);
-void d2_OpenTransportPanel(char*);
-void d2_ShowPersonalbuch(char*, char*);
-void d2_ShowLagerOptions(char*, int);
-void d2_ShowHandelSearch(char*, int);
-void d2_OpenMeisterbriefDialog(char*);
 
 /* ADDRESS: GOLD 0x00595fb0 */
 /* ADDRESS: GOLDTL 0x0059f190 */

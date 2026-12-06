@@ -21,21 +21,6 @@ extern unsigned char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);

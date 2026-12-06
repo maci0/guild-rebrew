@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 extern int plt_NextPlantSlotId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char* lpGebaeudePROT;
 
 #include "Develop/DieGildeAddOn/auxillary/plant.h"
 int plt_CheckZoneAvailability(void*, unsigned int, unsigned int, unsigned int);

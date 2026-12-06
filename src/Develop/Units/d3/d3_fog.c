@@ -23,7 +23,6 @@ typedef long (__stdcall* FloatRenderStateFn)(D3D_DEVICE_VIEW*, int, float);
 extern float d3_SceneFogStart;
 extern float d3_SceneFogEnd;
 
-void d3_SetViewport(float, float, float, float, float, float, float, float, float);
 
 /* ADDRESS: GOLD 0x0043a610 */
 /* ADDRESS: GOLDTL 0x00438840 */

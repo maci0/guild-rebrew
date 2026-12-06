@@ -23,16 +23,6 @@ typedef struct Slot {
 #include "Develop/Units/d2.v1/d2_window_view.h"
 
 
-
-
-
-
-
-
-
-
-
-
 /* SIZE 0x3cc */
 #include "Develop/client_types.h"
 typedef D2_FORM_RECORD Obj;

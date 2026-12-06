@@ -13,7 +13,6 @@ extern char* d2_Controls;
 #endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
-extern int d2_CurrentWindowId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/vfs/vfs.h"
 extern char io_GameIniPath[];

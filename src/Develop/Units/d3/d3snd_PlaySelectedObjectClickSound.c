@@ -1,12 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
 void d3snd_PlayObjectClickSound(ENTITY_RECORD*);
 
 

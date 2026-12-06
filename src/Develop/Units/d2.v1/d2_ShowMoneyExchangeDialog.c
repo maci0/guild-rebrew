@@ -21,7 +21,6 @@ extern char d2_Windows[];
 extern char str_empty[];
 extern char str_locations_geldleihe_Wechsel[];
 extern char str_kredit[];
-extern char str_locations_geldleihe_geldleihe_WechselGebuehren[];
 extern int d2_ExchSameCurrencyText;
 extern int d2_ExchSuccessText;
 extern int d2_ExchTooltipText;
@@ -163,7 +162,7 @@ int d2_ShowMoneyExchangeDialog(BUILDING_RECORD* a0)
 	EXCH_FONT(h2) = 0x54;
 	EXCH_VALUE54(e4) = 1;
 	d2_SetForm(dialogId, 0);
-	
+
 #if defined(REBREW_GOLD)
     v7 = d2_CurrentWindowId * 964;
 #endif

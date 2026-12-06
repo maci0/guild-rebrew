@@ -3,8 +3,6 @@
 float d3_SignedPlanarAngle(int, int);
 
 extern char d3_NegPi[];
-extern char d3_NegPi[];
-extern char d3_TwoPi[];
 extern char d3_TwoPi[];
 /* ADDRESS: GOLD 0x00453b30 */
 /* ADDRESS: GOLDTL 0x004514d0 */

@@ -71,7 +71,6 @@ extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern float flt_0_1;
 extern float flt_9_0;
-extern double dbl_0_5;
 
 void d2_DispatchTutorialInput(int a, int b, int c, int d);
 int gm_GetBuildingTypeCategory(int a);

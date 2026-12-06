@@ -73,7 +73,6 @@ extern int g_10161cc[];
 
 int d2_CreateChildWindow(int, int, int, int, int, int);
 int d2_AddElementToWindow(int, int, int, int);
-int io_AppendText(char*, ...);
 
 /* ADDRESS: GOLDTL 0x006abb00 */
 int d2_InventoryPanelWindowId = 0xffffffff;

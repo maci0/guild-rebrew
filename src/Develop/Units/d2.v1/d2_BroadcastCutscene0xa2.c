@@ -10,12 +10,6 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
 #define HOUSES 768
 
 

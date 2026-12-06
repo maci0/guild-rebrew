@@ -18,14 +18,7 @@ void d2_DestroyForm(int);
 extern int cut_DuelTurnCounter;
 
 char* gm_LookupEntityRecordById(int);
-int d2_LoadForm(int, int, char*);
-void d2_CenterForm(int, int);
-void d2_SetForm(int, int);
-int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
-int d2_AddWindowValueGauge(int, int, int, int, int, int, int, int);
-int main_RunFrameLoop(void*, int);
-void d2_DestroyForm(int);
 
 void d2_PromptDuellAcceptDialog(void);
 void d2_PromptDuellChoiceDialog(void);
