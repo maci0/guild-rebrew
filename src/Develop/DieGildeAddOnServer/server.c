@@ -23,21 +23,11 @@ int srv_AcceptConnections(void);
 void srv_CleanupSockets(void);
 int srv_ReceivePacketHeader(unsigned int* conn);
 void srv_LogWinsockError(int err_code);
-
-#include "../Units/Error/error.h"
-#include "../Units/m_alloc/m_alloc.h"
-
 int ProcessSendData(void);
-
-#include "server_internal.h"
-
 int srv_SendPlayerData(unsigned int*);
-
 int srv_PutConnSCommand(unsigned int* player, unsigned char* data);
-int srv_QueueCommandForProcessing(unsigned int* conn, unsigned char* pkt); 
+int srv_QueueCommandForProcessing(unsigned int* conn, unsigned char* pkt);
 int ahm_GetCommandPayloadSize(unsigned char* cmd_payload);
-
-void srv_LogWinsockError(int err_code);
 void srv_InitBuildingTypeTable(void);
 
 
@@ -66,10 +56,6 @@ extern int g_game_speed_value; /* 0x1002c3f0 */
 
 extern char g_module_path[0x104]; /* 0x101de9a0 */
 
-
-int srv_QueueCommandForProcessing(unsigned int* conn, unsigned char* pkt); /* 0x1000a8f0 */
-extern int srv_ReceivePacketHeader(unsigned int* conn);
-extern int srv_QueueCommandForProcessing(unsigned int* conn, unsigned char* pkt);
 
 /* srv_LoadBuf: drains the receive buffers of all connected
  * player slots. For each connected slot, loops calling
@@ -104,39 +90,20 @@ extern int srv_QueueCommandForProcessing(unsigned int* conn, unsigned char* pkt)
  *     exits share one `xor eax,eax` epilogue. */
 
 
-void srv_InitBuildingTypeTable(void);
-int srv_Init(void);
 void m_ShutdownAllocator();
 int srv_CreateListenSocket(int port);
 void m_init(int);
-int srv_SendPlayerData(unsigned int*);
 
 extern unsigned int g_next_tick_time; /* 0x101deaf0 */
 
-
-#include "../Units/Error/error.h"
-#include "../Units/m_alloc/m_alloc.h"
-
-#include <stdio.h>
-#include <string.h>
-#include <windows.h>
-#include <winsock2.h>
 __declspec(dllimport) unsigned int __stdcall timeGetTime(void);
 extern void srand(unsigned int); /* CRT srand */
 
-/* Command layer (local externs — server.c uses different signatures) */
-int srv_PutConnSCommand(unsigned int* player, unsigned char* data);
-int cm_ClosePlayerConnection(unsigned int* player_slot);
+/* Command layer (local externs -- server.c uses different signatures) */
 int cm_ProcessCommandQueue(void);
-/* Entity lifecycle (local externs) */
-/* Network functions (local externs — signatures differ from net.h) */
-int srv_AcceptConnections(void);
-void srv_CleanupSockets(void);
+/* Network functions (local externs -- signatures differ from net.h) */
 int srv_LoadBuf(void);
-int ProcessSendData(void);
 int SendBroadcastPacket(unsigned char* data, int size);
-
-int srv_Init(void);
 int sim_AdvanceGameClock(int* clock_state, int a2, int a3, int a4);
 
 /* ServerMainThread: the main server orchestration loop.
@@ -184,26 +151,10 @@ int sim_AdvanceGameClock(int* clock_state, int a2, int a3, int a4);
 extern int g_players_synced; /* 0x11764090: every player sent 0x20 */
 
 
-#include "../Units/Error/error.h"
-#include "../Units/m_alloc/m_alloc.h"
-
 #include <process.h>
-#include <stdio.h>
-#include <string.h>
-#include <windows.h>
-#include <winsock2.h>
-#include "rebrew_types.h"
-#include "rebrew_globals.h"
 
-/* Command layer (local externs — server.header uses different signatures) */
-int srv_PutConnSCommand(unsigned int* player, unsigned char* data);
-int cm_ClosePlayerConnection(unsigned int* player_slot);
+/* Command layer (local externs -- server.c uses different signatures) */
 int lb_ExLobbyServerCommand(unsigned int*, int);
-
-/* Entity lifecycle (local externs) */
-/* Network functions (local externs — signatures differ from net.h) */
-int srv_LoadBuf(void);
-#include "server_internal.h"
 
 
 #if !(defined(REBREW_SERVER) && defined(REBREW_LEGACY_SERVER_LAYOUT))
@@ -845,7 +796,7 @@ srv_done:
 /* closesocket = 0x10024198, shutdown = 0x10024174 */
 
 
-// SIZE 0x10 — struct sockaddr_in (Winsock system struct)
+/* SIZE 0x10 -- struct sockaddr_in (Winsock system struct) */
 #if defined(REBREW_SERVER)
 int srv_CreateListenSocket(int port)
 {
@@ -987,8 +938,6 @@ void srv_CleanupSockets(void)
  * with the dst head reopened the sprintf cluster (546).
  */
 
-
-extern int sprintf(char*, const char*, ...);
 
 #if defined(REBREW_SERVER)
 int srv_AcceptConnections(void)
@@ -1573,16 +1522,8 @@ void list_unlink_relink(char* ctx, char* node)
  * pair, and writes response data back to clients. */
 
 
-#include <string.h>
-#include "rebrew_types.h"
-#include "rebrew_globals.h"
-
-#include "server_internal.h"
-
 extern int (* g_dispatch_table[106])(unsigned char*, int); /* 0x1002c3f8 */
 int cm_CheckCommandGroup(char* cmd_payload);
-int srv_PutConnSCommand(unsigned int* player, unsigned char* data);
-extern void LogMessageInternal(char* file, unsigned int line, char* msg, int level);
 
 /* ADDRESS: SERVERDE 0x1000a1b0 */
 int cm_ProcessCommandQueue(void* a)
@@ -2005,17 +1946,17 @@ void srv_FormatStatDumpEnd(void)
  * sub ebx,ecx; jle; rep stosb/stosd/stosb) with the count spilled to
  * [ebp-4] and an ebp frame. No C formulation or flag/toolchain
  * combination (msvc4.0-7.0, SP1-SP6, ~45 shapes, 96-flag sweep)
- * reproduces it — msvc6 always emits `mov ecx,0xfc; rep stosd` for the
+ * reproduces it -- msvc6 always emits `mov ecx,0xfc; rep stosd` for the
  * constant count, so the function compiles to 334B (261/372 matching);
  * everything after the memset (loop + 42 constant stores with their
  * mov al,N grouping) is byte-identical. See docs/msvc6-allocator.md
- * "m_PoolAlloc / srv_InitBuildingTypeTable — blocked (alignment-prefixed
+ * "m_PoolAlloc / srv_InitBuildingTypeTable -- blocked (alignment-prefixed
  * memset)".
  *
- * Re-verified 2026-08-27: ~130 further probes (base 6.0 + SP1-SP6 ×
+ * Re-verified 2026-08-27: ~130 further probes (base 6.0 + SP1-SP6 x
  * /Og- /Oi /Oy- /O1 /Ox /G6, param-operand and struct-copy memsets,
  * volatile/address-taken counts and dests, full-function bodies through
- * `rebrew test`) confirm 261/372 / 334B is the ceiling — every variant
+ * `rebrew test`) confirm 261/372 / 334B is the ceiling -- every variant
  * compiles to the plain dword+tail memset. The prelude appears in the
  * target only when the count is memory-resident; msvc6's inliner emits
  * the plain form for any C shape.
@@ -2216,9 +2157,7 @@ void srv_FormatStatDumpEnd(void)
  * the DIR32 patch preserves each operand's addend (symbol_va + addend)
  * and no longer writes compiled offsets into the original blob. The
  * high loop bound is required because angr's LoopSeer counts each
- * rep-stosd iteration — the memset alone is 252 iterations. */
-
-extern char g_office_slots[0x3f0];
+ * rep-stosd iteration -- the memset alone is 252 iterations. */
 
 
 #pragma optimize("y", off)

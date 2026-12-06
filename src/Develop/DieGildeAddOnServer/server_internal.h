@@ -4,7 +4,7 @@
 #include "../game_common.h"
 
 /* Server Core Lifecycle */
-extern int srv_Init(int port);
+extern int srv_Init(void);
 #if defined(REBREW_SERVERDE)
 #define SERVER_THREAD_RET void
 #define SERVER_THREAD_CC
@@ -28,10 +28,10 @@ typedef int(* handler_func)(unsigned char* pkt, int param);
  * these decorated symbols; the comments below are name references.
  * This header supplies no LIBRARY bindings for these functions. */
 
-// _DllMain@12
+/* _DllMain@12 */
 
 
-// _ServerMainThread@4
+/* _ServerMainThread@4 */
 
 
 #ifndef REBREW_SERVER
