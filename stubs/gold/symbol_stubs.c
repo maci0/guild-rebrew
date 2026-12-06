@@ -399,6 +399,7 @@ char d2_RadioGroups[1] = {0};
 int d2_RenderSurfaceWidth = 0;
 char d2_ResourceBaseDir[1] = {0};
 int d2_ResourceOffset = 0;
+signed char d2_ResourceResolutionTier = 0;
 int d2_RunEntfuehrungDialog = 0;
 int d2_RunPaymentTargetDialog = 0;
 int d2_RunRaeuberlagerTargetDialog = 0;
@@ -472,9 +473,11 @@ int d3_ActiveCamera = 0;
 int d3_ActiveFogPalette[6] = {0};
 int d3_ActiveFogPaletteIndex = 0;
 int d3_ActiveSky = 0;
-unsigned int d3_AnimCacheBudget = 0;
+int d3_AnimCacheBudget = 0;
 int d3_AnimListHead = 0;
 char d3_AnimListSentinel[1] = {0};
+char * d3_AnimListTail = 0;
+char d3_AnimationBaseDir[1] = {0};
 int d3_ApplyLightingVectorsToObject = 0;
 const float d3_BasisUpX = 0;
 const float d3_BasisUpY = 0;
@@ -733,7 +736,7 @@ int d3snd_WorkerOrderSampleBank = 0;
 unsigned short d3sndw_SlotCount = 0;
 int d3sndw_SlotStates = 0;
 int d3sndw_SlotWaterIds = 0;
-const char dbl_0_0[1] = {0};
+const double dbl_0_0 = 0;
 const double dbl_0_001 = 0;
 const char dbl_0_006[1] = {0};
 const double dbl_0_01 = 0;
@@ -809,7 +812,7 @@ char evt_CameraFlightErrStr[1] = {0};
 void * evt_CommandEntryTable = 0;
 void * evt_CommandLineArgs = 0;
 void * evt_ConsoleBuffer = 0;
-char evt_CurrentScript[1] = {0};
+char * evt_CurrentScript = 0;
 int evt_DefaultEmitterConfig = 0;
 char * evt_GfxScriptStack[32] = {0};
 int evt_GfxScriptStackDepth = 0;
@@ -898,7 +901,7 @@ const float flt_40_0 = 0;
 const float flt_45_0 = 0;
 const float flt_500_0 = 0;
 const float flt_50_0 = 0;
-const float flt_5_0 = 0;
+const int flt_5_0 = 0;
 float flt_5_33 = 0;
 const float flt_6 = 0;
 const float flt_60_0 = 0;
@@ -1543,7 +1546,7 @@ int gm_CurrentHistoricalOfficeId = 0;
 int gm_CurrentHistoricalRulerId = 0;
 int gm_CurrentHumanFamilyCount = 0;
 int gm_CurrentYear = 0;
-int gm_DaylightPhaseSchedule[5] = {0};
+int gm_DaylightPhaseSchedule[6] = {0};
 const int gm_DaylightScheduleTable[1] = {0};
 int gm_DebugSetupLogFlag = 0;
 int gm_DifficultyLevel = 0;
@@ -1573,7 +1576,7 @@ char * gm_HeadIconEntries = 0;
 int gm_HourlyWeatherSlots = 0;
 char gm_InWorldHud = 0;
 int gm_ItemSupplierCount = 0;
-float gm_LastCityPopTime[1] = {0};
+int gm_LastCityPopTime = 0;
 int gm_LastDomizilActionTick = 0;
 unsigned short gm_LastGameTimeHour = 0;
 int gm_LastStampedItemTime = 0;
@@ -1615,7 +1618,7 @@ char gm_RoundTaxStatHistory[1] = {0};
 int gm_SeasonTable = 0;
 signed char gm_SelectedMissionIndex = 0;
 char gm_SimCityStatsRecord[1] = {0};
-char gm_SlotTableKindView[1] = {0};
+int gm_SlotTableKindView[768] = {0};
 char gm_SmallEntityTable[1] = {0};
 int gm_SnowMode = 0;
 int gm_SnowProbability = 0;
@@ -1853,7 +1856,7 @@ int main_PreloadedSampleBanks[128] = {0};
 int main_QuitAppFlag = 0;
 unsigned char main_ResolutionIndex = 0;
 int main_SoundEnabledInitFlag = 0;
-char main_WindowActivated = 0;
+unsigned char main_WindowActivated = 0;
 int msx_AmbientDriver = 0;
 unsigned char msx_AudioExtraSettings[4] = {0};
 int msx_AudioVolumeSettings = 0;
@@ -2353,6 +2356,7 @@ char str_d2_shp_NewShape[16] = {0};
 char str_d3_AddObjectDrawData[21] = {0};
 char str_d3_CloneObject[15] = {0};
 char str_d3_CloneObject_lightinfo[26] = {0};
+char str_d3_LoadAnimStream_already_in_stock[1] = {0};
 char str_d3e_RegisterEvent_eventtable[1] = {0};
 char str_d3e_RegisterSceneEvent_eventtable[1] = {0};
 char str_d3sndw_Init[1] = {0};
@@ -2574,13 +2578,13 @@ int txt_TextBanks = 0;
 char * txt_TextBuffer = 0;
 int txt_TextBufferSize = 0;
 char txt_TextRecords[1] = {0};
-char vfs_CaseSensitive = 0;
+int vfs_CaseSensitive = 0;
 char vfs_ConfigLineBuffer[1] = {0};
 const unsigned int vfs_Crc32Table[1] = {0};
 char vfs_ItemPool[1] = {0};
 int vfs_OpenStreamCount = 0;
 int vfs_RootDir = 0;
-char vfs_StreamPool[1] = {0};
+int vfs_StreamPool = 0;
 unsigned short word_774970 = 0;
 unsigned short word_7f4c0c = 0;
 
@@ -4173,6 +4177,10 @@ void __cdecl d2_SetValueGaugeStepLabels(int slot, int n, ...)
 {
 }
 
+void __cdecl d2_Show(int resource_id, int arg)
+{
+}
+
 void __cdecl d2_ShowBriberyDialog(void)
 {
 }
@@ -4354,9 +4362,8 @@ int __cdecl d3_BindAnimTrackNodes(void)
 	return 0;
 }
 
-int __cdecl d3_BlendSceneLightingPreset(unsigned int a0, float t, float scale, int a3)
+void __cdecl d3_BlendSceneLightingPreset(int a, float b, float c, int d)
 {
-	return 0;
 }
 
 void __cdecl d3_BuildBasisMatrixFromDir(int b, int c, float* m)
@@ -4531,6 +4538,11 @@ void __cdecl d3_InitUniverse(int a)
 }
 
 int __cdecl d3_InterpolateObjectKeyframe(void)
+{
+	return 0;
+}
+
+int __cdecl d3_LoadBinaryAnimStream(void)
 {
 	return 0;
 }
@@ -4850,6 +4862,14 @@ void __cdecl fcn_0042e9d0(void* p)
 char* __cdecl fcn_0042f240(unsigned int* a, char* b, char* c, char* d)
 {
 	return (void*) 0;
+}
+
+void __cdecl fcn_0043a7d0(void)
+{
+}
+
+void __cdecl fcn_0043b080(void)
+{
 }
 
 char __cdecl fcn_0043b670(char* a, void* b)
@@ -5805,9 +5825,8 @@ int __cdecl main_PlayOutroMovie(void)
 	return 0;
 }
 
-int __cdecl main_PumpWindowMessages(void)
+void __cdecl main_PumpWindowMessages(void)
 {
-	return 0;
 }
 
 void __cdecl main_RunGameLoop(int v)
