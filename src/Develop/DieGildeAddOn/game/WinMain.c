@@ -20,22 +20,9 @@ typedef struct {
 	char pad280[0x3cc - 0x280];
 } Window;
 
-extern int main_SoundEnabledInitFlag;
 extern unsigned char main_ResolutionIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char str_project_game[];
 #include "Develop/client_types.h"
-extern Page_1038144 d2_FormPageWindows[];
-extern Win_1015f40 d2_Windows[0x60];
-extern char g_7e25a0[];
-extern char* d3snd_SystemSampleBank;
-extern char main_IniDirPath[];
-extern int ahm_ReloadProtoParam;
-extern int ahm_ReloadProtoFlag;
-extern char d2_MenuPlayerSetup[];
-extern char main_WindowActivated;
-extern int d3e_EventHandlerResolver;
-extern unsigned int d3_AnimCacheBudget;
 
 void txt_OpenText(char*, int);
 int txt_LoadTextFileDefinition(char*);

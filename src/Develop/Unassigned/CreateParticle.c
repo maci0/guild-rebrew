@@ -48,7 +48,6 @@ void d3_UpdateBloodParticles(void);
 #if defined(REBREW_GOLD)
 #include <stdlib.h>
 #define rand rand
-#define d3_CreateParticleSystem ((int* (*)(int, const char*, Bytes4, float, int, void (*)(void))) 0x455820)
 #endif
 
 /* ADDRESS: GOLDTL 0x0040fb80 */
