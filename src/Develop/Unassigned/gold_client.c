@@ -20,7 +20,6 @@ int gm_FindRecordById(int);
 int gm_SearchTable67(int);
 int cut_FindCutsceneById(int);
 
-void d3_SelectSceneContext(int, int);
 void d3_WriteSceneFile(int, int);
 
 /* ADDRESS: GOLD 0x00519ad0 */

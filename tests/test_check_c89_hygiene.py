@@ -64,18 +64,23 @@ def test_fixes_cpp_comments_em_dashes_ws_and_blanks(tmp_path: Path) -> None:
 
 
 def test_skips_type_bound_headers_by_default(tmp_path: Path) -> None:
+    trans = tmp_path / "trans.h"
+    trans_orig = "// included by bound.h\nint y;\n"
+    trans.write_text(trans_orig, encoding="utf-8")
+
     hdr = tmp_path / "bound.h"
-    original = "/* bound \u2014 keep */\n// comment\nint x;\n"
+    original = '#include "trans.h"\n/* bound \u2014 keep */\n// comment\nint x;\n'
     hdr.write_text(original, encoding="utf-8")
     (tmp_path / "rebrew-types.toml").write_text(
         '[types."demo.type".GOLDTL]\nfile = "bound.h"\n',
         encoding="utf-8",
     )
 
-    res = _run_tool(["--apply", "--json", "-j", "1", str(hdr)], cwd=tmp_path)
+    res = _run_tool(["--apply", "--json", "-j", "1", str(hdr), str(trans)], cwd=tmp_path)
     assert res.returncode == 0, res.stderr
     data = json.loads(res.stdout)
     assert data["files_actionable"] == 0
-    assert data["files_type_bound_skipped"] == 1
+    assert data["files_type_bound_skipped"] == 2
     assert hdr.read_text(encoding="utf-8") == original
-    assert _run_tool(["--check", "-j", "1", str(hdr)], cwd=tmp_path).returncode == 0
+    assert trans.read_text(encoding="utf-8") == trans_orig
+    assert _run_tool(["--check", "-j", "1", str(hdr), str(trans)], cwd=tmp_path).returncode == 0

@@ -47,8 +47,18 @@ class FileResult:
     changed: bool
 
 
+INCLUDE_LOCAL_RE = re.compile(r'^\s*#\s*include\s*"([^"]+)"', re.MULTILINE)
+
+
+def _resolve_local_include(inc: str, includer: Path, root: Path) -> Path | None:
+    for cand in (includer.parent / inc, root / "src" / inc, root / "src/Develop" / inc):
+        if cand.is_file():
+            return cand.resolve()
+    return None
+
+
 def load_type_bound_paths(root: Path) -> set[Path]:
-    """Return resolved paths referenced by ``rebrew-types.toml``."""
+    """Return resolved paths referenced by ``rebrew-types.toml`` or included by them."""
     types_toml = root / "rebrew-types.toml"
     bound: set[Path] = set()
     if not types_toml.is_file():
@@ -61,6 +71,8 @@ def load_type_bound_paths(root: Path) -> set[Path]:
     types_tbl = data.get("types")
     if not isinstance(types_tbl, dict):
         return bound
+
+    queue: list[Path] = []
     for entry in types_tbl.values():
         if not isinstance(entry, dict):
             continue
@@ -70,7 +82,22 @@ def load_type_bound_paths(root: Path) -> set[Path]:
             fn = sub.get("file")
             if isinstance(fn, str) and fn:
                 p = Path(fn)
-                bound.add((p if p.is_absolute() else (root / p)).resolve())
+                resolved = (p if p.is_absolute() else (root / p)).resolve()
+                if resolved not in bound:
+                    bound.add(resolved)
+                    queue.append(resolved)
+
+    while queue:
+        cur = queue.pop()
+        if not cur.is_file():
+            continue
+        txt = cur.read_text(encoding="utf-8", errors="replace")
+        for m in INCLUDE_LOCAL_RE.finditer(txt):
+            inc_path = _resolve_local_include(m.group(1), cur, root)
+            if inc_path is not None and inc_path not in bound:
+                bound.add(inc_path)
+                queue.append(inc_path)
+
     return bound
 
 

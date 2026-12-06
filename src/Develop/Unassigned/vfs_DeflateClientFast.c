@@ -98,7 +98,7 @@ block_state vfs_DeflateClientFast(s, flush)
                      * always MIN_MATCH bytes ahead.
                      */
                 } while (--s->match_length != 0);
-                s->strstart++; 
+                s->strstart++;
             } else
 #endif
 	    {
@@ -117,7 +117,7 @@ block_state vfs_DeflateClientFast(s, flush)
             /* No match, output a literal byte */
             _tr_tally_lit (s, s->window[s->strstart], bflush);
             s->lookahead--;
-            s->strstart++; 
+            s->strstart++;
         }
         if (bflush) FLUSH_BLOCK(s, 0);
     }
