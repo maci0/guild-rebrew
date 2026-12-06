@@ -3,6 +3,7 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 /* ADDRESS: GOLDTL 0x004918a0 */
 /* ADDRESS: GOLDDE 0x00480750 */
@@ -14,7 +15,7 @@ int ai_EvaluateLaw0x14(char* entity, int unused, int* out)
 	float score;
 	float partial;
 	int curVal;
-	char info[0x24];
+	GM_LAW_ENTRY info;
 
 	(void) unused;
 	gm_MapEntityStatRange((unsigned char) entity[0x164]);
@@ -25,8 +26,8 @@ int ai_EvaluateLaw0x14(char* entity, int unused, int* out)
 	fC = ((*(float*) (entity + 0x100) - 2.0) * *(float*) (entity + 0x108));
 	fB = ((*(float*) (entity + 0x10c) - 2.0) * *(float*) (entity + 0x114));
 	score = (partial * 1.1f);
-	gm_GetLawEntry(0x14, info);
-	curVal = *(int*) (info + 0x18);
+	gm_GetLawEntry(0x14, &info);
+	curVal = info.value;
 	if (score < 1.0f && curVal == 0) {
 		if (fB > fA) {
 			*out = 1;

@@ -13,6 +13,7 @@ int gm_CheckPrivilege(int, char*, int*);
 int gm_QueryEntities(int, int, int, int, int);
 int ai_SelectBestMethod(int, unsigned short, int, void*, void*);
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 unsigned short gm_RandomMod(int);
 float gm_RandomFloat01(void);
 int ai_SelectRankedCandidates(char*, int, int*, int, float, unsigned short*);
@@ -44,7 +45,7 @@ int ai_StartBeatUp(int unused0, char* e, int busy, AI_BEATUP_MSG* out1, AI_BEATU
 	AI_BEATUP_MSG msg0;
 	AI_BEATUP_MSG msg1;
 	int mask;
-	char rec[0x24];
+	GM_LAW_ENTRY rec;
 	int buf[0x88];
 	char* entry;
 	int r;
@@ -103,8 +104,8 @@ fail:
 		return 0;
 	}
 main:
-	gm_GetLawEntry(0x15, rec);
-	if (*(int*) (rec + 0x18) != 0) {
+	gm_GetLawEntry(0x15, &rec);
+	if (rec.value != 0) {
 		if (gm_RandomMod(3) == 0 && ai_FeudTargetEntity == 0) {
 			goto fail;
 		}
@@ -147,7 +148,7 @@ main:
 	out1->a = ((ENTITY_SLOT*) entry)->entity_id.s32;
 	out1->b = 1;
 	out1->pad3 = vb;
-	out1->value = (*(int*) (rec + 0x18) * 2 + 1);
+	out1->value = (rec.value * 2 + 1);
 	return 0x18;
 copy_out:
 	*out1 = msg0;

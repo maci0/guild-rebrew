@@ -38285,3 +38285,11 @@ Replaced three 36-byte law buffers with `GM_LAW_ENTRY` and used its value field 
 The same review found that `gm_ApplyFaithLaw` passes a 28-byte array to the 36-byte copy. GoldTL native `0x004fd785` reserves 40 bytes and `0x004fd79d` addresses the 36-byte record within that frame. A full-record trial changed object bytes in all three editions despite improving instruction alignment, so the trial was reverted and the defect recorded in the work queue. Gold scorer source-order and declaration-order trials did not recover a match and were also reverted.
 
 Verification: client builds with the frozen project environment (Rebrew 6.108) retained their previous hashes, both server DLLs matched their references, and all five targets passed lint without errors or warnings. No stored function status changed, metadata backends agreed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.
+
+## 2026-12-06: law records in action and bounds checks
+
+Replaced five anonymous law buffers with `GM_LAW_ENTRY` and used the evidenced minimum, maximum and value fields. These routines obtain the complete record from `gm_GetLawEntry`; the existing narrow index declaration in `gm_SetLawValue` remains because changing it previously altered code generation. Decision owner: user type consistency and exact-reproduction requirements. Rebrew 6.107 comparisons retained identical bodies, relocations and verdicts across all 12 affected editions.
+
+Retested the `gm_ApplyFaithLaw` destination with a 36-byte array, integer array, union and alternate declaration orders. All five trials changed the object body, so they were reverted; the undersized destination remains open work.
+
+Verification: client builds with the frozen project environment (Rebrew 6.108) retained their previous hashes, both server DLLs matched their references, and all five lint runs passed without errors or warnings. No stored function status changed, metadata backends agreed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.

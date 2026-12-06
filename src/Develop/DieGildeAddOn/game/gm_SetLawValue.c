@@ -12,17 +12,19 @@ typedef struct
 // SIZE 0xc
 #pragma pack(pop)
 
-int gm_GetLawEntry(unsigned char k, int* info);
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
+
+int gm_GetLawEntry(unsigned char k, GM_LAW_ENTRY* info);
 int cm_RequestSetLaw(Msg0c* m);
 
 /* ADDRESS: GOLDDE 0x004e0920 */
 int gm_SetLawValue(unsigned short* entity, unsigned char lawId, int value)
 {
 	Msg0c m;
-	int info[9];
+	GM_LAW_ENTRY info;
 	int id;
 
-	if (!gm_GetLawEntry(lawId, info)) {
+	if (!gm_GetLawEntry(lawId, &info)) {
 		return -1;
 	}
 	if (entity == 0) {
@@ -33,10 +35,10 @@ int gm_SetLawValue(unsigned short* entity, unsigned char lawId, int value)
 		}
 		id = *(int*) (entity + 2);
 	}
-	if (value < info[1]) {
-		value = info[1];
-	} else if (value > info[2]) {
-		value = info[2];
+	if (value < info.minimum) {
+		value = info.minimum;
+	} else if (value > info.maximum) {
+		value = info.maximum;
 	}
 	m.id = id;
 	m.k = lawId;

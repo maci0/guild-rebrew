@@ -24,6 +24,7 @@ extern char* he_StartHandlungSearch(int, int, int, int, int);
 extern char* he_fn_Handlung(void);
 extern int gm_GenerateLoanOffers(char*, short*, int, int*);
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 /* ADDRESS: GOLDTL 0x0049e900 */
 /* ADDRESS: GOLDDE 0x0048d330 */
@@ -48,7 +49,7 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 #endif
 	int v[4];
 	int rec[9];
-	int msg[9];
+	GM_LAW_ENTRY law;
 	float score[4];
 	int n;
 	int i;
@@ -113,9 +114,9 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 		n = gm_GenerateLoanOffers((char *) e2, target, 3, rec);
 		if (n <= 0)
 			return 0;
-		gm_GetLawEntry(0xe, msg);
+		gm_GetLawEntry(0xe, &law);
 		for (i = 0; i < n; i++)
-			score[i + 1] = (float) (msg[6] - 2) / rec[i * 3 + 2] * (rec[i * 3 + 1] * *(float*) AI_CREDIT_RATE_SCALE) * rec[i * 3];
+			score[i + 1] = (float) (law.value - 2) / rec[i * 3 + 2] * (rec[i * 3 + 1] * *(float*) AI_CREDIT_RATE_SCALE) * rec[i * 3];
 		d = flt_0_0;
 		best = -1;
 		for (i = 0; i < n; i++) {
@@ -152,10 +153,10 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 	n = gm_GenerateLoanOffers((char *) e2, target, 3, rec);
 	if (n <= 0)
 		return 0;
-	gm_GetLawEntry(0xe, msg);
+	gm_GetLawEntry(0xe, &law);
 	for (i = 0; i < n; i++) {
 		if ((unsigned int) rec[i * 3] > *(unsigned int*) (out1 + 8))
-			score[i + 1] = (float) (msg[6] - 2) / rec[i * 3 + 2] * (rec[i * 3 + 1] * *(float*) AI_CREDIT_RATE_SCALE) * rec[i * 3];
+			score[i + 1] = (float) (law.value - 2) / rec[i * 3 + 2] * (rec[i * 3 + 1] * *(float*) AI_CREDIT_RATE_SCALE) * rec[i * 3];
 		else
 			score[i + 1] = g_662a94;
 	}
