@@ -824197,36 +824197,36 @@ symbol = "_cm_ExSysMessage"
 kind = "FUNCTION"
 ["GOLD.0x004f6270"]
 size = 208
-updated_by = "fix-sizes"
-updated_at = "2026-12-03T02:18:59+00:00"
+updated_by = "test"
+updated_at = "2026-12-06T09:13:37+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_HandlePrivilegeSlot23.c"
 name = "gm_HandlePrivilegeSlot23"
 symbol = "_gm_HandlePrivilegeSlot23"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
-similarity = 31.60377358490566
+status = "RELOC"
+similarity = 98.50746268656717
 
 ["GOLD.0x004f6270".verification]
-source_hash = "d14b55dbe3787a6517db915ef783666ebe91d5d375c364d725e941da7f93c31a"
-reference_hash = "8633710c0f2c710998cca304190f4ad40e35b7b12e67e9b8c72beeef074be6ae"
-reference_size = "1088"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "2007364c4102af72ad5c122cc437b0af08ce6759a9bd0a7220853c5c55607f3a"
+source_hash = "37410a90d2c221a229a40d67fb64fa6c15a56a8e643dedc741992f041c33cbf7"
+reference_hash = "b6643f3edf89c46d645021e0bfba4b45e1c22248af96ddd049820c449412de67"
+reference_size = "208"
+headers_hash = "d42004fe9ea3fd3530c9b4648ec457702e873040e5ce2d07e440d2906fdf0396"
+compiler_hash = "88ab4672b6dac5fdae81b74f435443bdcc0b938feab4057266418b6bfe6eaf23"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4f6270"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "30ce9124c4fe4ccfd5b7cab4f5551ab0e0e7843abf0eddbfe8438006f6996835"
-aligned_pairs = 67
-target_instructions = 357
+input_hash = "771955df2d4813617dab17c49ec5f0ddf150e39f25cb714b0960127228cd4227"
+aligned_pairs = 66
+target_instructions = 67
 candidate_instructions = 67
-hunks = 3
-similarity = 31.60377358490566
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-03T00:20:33+00:00"
+hunks = 1
+similarity = 98.50746268656717
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-06T09:13:37+00:00"
 
 [["GOLD.0x004f6270".binding_history]]
 action = "retire"
@@ -824293,6 +824293,12 @@ file = "src/Develop/DieGildeAddOn/game/gm_HandlePrivilegeSlot23.c"
 name = "gm_HandlePrivilegeSlot23"
 symbol = "_gm_HandlePrivilegeSlot23"
 kind = "FUNCTION"
+
+[["GOLD.0x004f6270".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-06T09:13:37.917980+00:00"
+updated_by = "test"
 ["GOLD.0x004ec500"]
 size = 1082
 updated_by = "rehome"
@@ -957970,38 +957976,43 @@ name = "d2_ShowBuildingStatsDetail"
 kind = "FUNCTION"
 symbol = "_d2_ShowBuildingStatsDetail"
 size = 560
-status = "NEAR_MATCHING"
-similarity = 96.19565217391305
-updated_by = "rehome"
-updated_at = "2026-12-02T08:48:29+00:00"
+status = "RELOC"
+similarity = 97.82608695652173
+updated_by = "test"
+updated_at = "2026-12-06T09:14:12+00:00"
 
 ["GOLDDE.0x005aa5d0".verification]
-source_hash = "98e112a0ae80babc4cd293818c8557464b2b981943547b3e219f78007b0b22ca"
+source_hash = "4458049890d68ff684d62abe562e504b8c12bb7a33f4c8f5486f1359f6393382"
 reference_hash = "b660afa93ace8fe55348302adada6dc281b82428baa3fced6a6c51b1bc243f65"
 reference_size = "560"
-headers_hash = "65ae0be224c7f8554d41fe9b91967931b2d2f60ec1fcbc5748b0a9ac08d724dc"
-compiler_hash = "e52d3e9d079fa16ec8c4416973b428be6b1d26f2f439a3dd4b70b7e76d4905d4"
+headers_hash = "cf931da0a146a4ccdb03e9c1c73ce57aedff9be4128c7530aee35e261ecb10c7"
+compiler_hash = "e3ddd77a703f53fa740d488f1f91364380fec2e2679799a21ea7d38d2123a597"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x5aa5d0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "f22cb5b64d494822b9f99abf758568a57a2897e0c80d1d981eefa83a1453a39e"
-aligned_pairs = 177
+input_hash = "a91ab6a4801bf15e41bed08bf512cd860aff726da7f65ee0582504ab83e349a9"
+aligned_pairs = 180
 target_instructions = 184
 candidate_instructions = 184
-hunks = 6
-similarity = 96.19565217391305
-status = "NEAR_MATCHING"
+hunks = 5
+similarity = 97.82608695652173
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-01T09:00:36+00:00"
-
+measured_at = "2026-12-06T09:14:12+00:00"
 
 [["GOLDDE.0x005aa5d0".status_history]]
 old_status = "RELOC"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-01T09:00:36.953250+00:00"
+updated_by = "test"
+
+[["GOLDDE.0x005aa5d0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-06T09:14:12.586241+00:00"
 updated_by = "test"
 ["GOLDDE.0x005bce80"]
 file = "src/Develop/Units/d2.v1/d2_ShowChooseProfessionDialog2.c"
