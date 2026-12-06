@@ -16,9 +16,6 @@ void d2_ShowLagerOptions(char*, int);
 void d2_RunDomizilKabinettDialog(char*, char*);
 void d2_ShowModalMessageBox(int, int);
 void d2_RunProduktionDialog(char*);
-#ifdef REBREW_GOLD
-#define d2_ShowAlchemyFormulaBook fcn_0057c950
-#endif
 
 
 /* ADDRESS: GOLDDE 0x00570790 */

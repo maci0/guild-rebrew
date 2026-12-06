@@ -9,9 +9,6 @@ int ecmd_Rnd();
 int GetTime();
 int RunScriptString();
 int StopScript();
-#ifdef REBREW_GOLD
-#define ecmd_Sleep fcn_0040c630
-#endif
 int ecmd_Sleep();
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int KillLocalScripts();

@@ -34,9 +34,6 @@ extern int evt_NativeMathResultBits;
 int evt_EvaluateExpression(int);
 void evt_LogScriptError(Vm* g, int h, const char* msg);
 void evt_RequestScriptExit(Vm*);
-#ifdef REBREW_GOLD
-#define ecmd_Sleep fcn_0040c630
-#endif
 int ecmd_Sleep();
 
 /* ADDRESS: GOLDDE 0x00423910 */

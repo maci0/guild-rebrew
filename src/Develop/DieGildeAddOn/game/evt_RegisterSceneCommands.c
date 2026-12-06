@@ -70,7 +70,7 @@ extern char str_SetEmitterMaxTrigger[21];
 extern char str_TriggerEmitter[15];
 extern char str_SetParticlePos[15];
 extern char str_SelectAllTextureSets[21];
-void fcn_0040d8d0(void);
+void CreateObject(void);
 #if defined(REBREW_GOLD)
 void ecmd_KillParticle(void);
 #else
@@ -81,7 +81,6 @@ void ecmd_SetTransient(void);
 void ecmd_KillEmitter(void);
 void evt_SetEmitterDirection(void);
 void SetEmitterSize(void);
-void fcn_0040f320(void);
 void d3_UpdateParticleTimeAndAlpha(void);
 void evt_SetEmitterColor(void);
 void evt_SetEmitterFlags(void);
@@ -103,7 +102,7 @@ int SetEmitterRebirthFill();
 /* ADDRESS: GOLD 0x0040f960 */
 void evt_RegisterSceneCommands(void)
 {
-	evt_ImportCommand(str_CreateObject, (void*) fcn_0040d8d0, 1, 4, 7, 7, 7, 6);
+	evt_ImportCommand(str_CreateObject, (void*) CreateObject, 1, 4, 7, 7, 7, 6);
 	evt_ImportCommand(str_CreateObjectAtDummy, (void*) CreateObjectAtDummy, 1, 2, 6, 1);
 	evt_ImportCommand(str_CreateObjectGroupAtDummy, (void*) CreateObjectGroupAtDummy, 1, 2, 6, 1);
 	evt_ImportCommand(str_KillObject, (void*) ecmd_KillObject, 5, 1, 1);
@@ -149,7 +148,7 @@ void evt_RegisterSceneCommands(void)
 	evt_ImportCommand(str_SetEmitterPhasespeed, (void*) SetEmitterPhasespeed, 1, 6, 1, 1, 1, 1, 1, 1);
 	evt_ImportCommand(str_SetEmitterDirection, (void*) evt_SetEmitterDirection, 1, 4, 1, 1, 1, 1);
 	evt_ImportCommand(str_SetEmitterSize, (void*) SetEmitterSize, 1, 4, 1, 1, 1, 1);
-	evt_ImportCommand(str_SetEmitterVelocity, (void*) fcn_0040f320, 1, 4, 1, 1, 1, 1);
+	evt_ImportCommand(str_SetEmitterVelocity, (void*) SetEmitterVelocity, 1, 4, 1, 1, 1, 1);
 	evt_ImportCommand(str_SetEmitterAcceleration, (void*) SetEmitterAcceleration, 1, 4, 1, 1, 1, 1);
 	evt_ImportCommand(str_SetEmitterRndVelocity, (void*) SetEmitterRndVelocity, 1, 4, 1, 1, 1, 1);
 	evt_ImportCommand(str_SetEmitterPlane, (void*) SetEmitterPlane, 1, 5, 1, 1, 1, 1, 1);

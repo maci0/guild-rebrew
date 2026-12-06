@@ -1,5 +1,30 @@
 extern char* evt_CurrentScript;
 
+#if defined(REBREW_GOLD)
+#include "Develop/DieGildeAddOn/game/game_data.h"
+int m_is_tracked(void* pointer);
+void evt_LogScriptError(char* script, unsigned int position, const char* message);
+
+/* SetEmitterVelocity: sets a particle emitter's velocity in hundredths. */
+/* ADDRESS: GOLD 0x0040f320 */
+int SetEmitterVelocity(char** handle, int* x, int* y, int* z)
+{
+	char* p = *handle;
+	float fy, fz;
+
+	if (!m_is_tracked(p)) {
+		char* script = evt_CurrentScript;
+		evt_LogScriptError(script, *(unsigned int*) (script + 0x118), "SetEmitterVelocity: invalid handle...");
+		return 0;
+	}
+	fy = *y * flt_0_01;
+	fz = *z * flt_0_01;
+	*(float*) (p + 0x78) = *x * flt_0_01;
+	*(float*) (p + 0x7c) = fy;
+	*(float*) (p + 0x80) = fz;
+	return 0;
+}
+#else
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 void evt_LogScriptError(char*, int, const char*);
 
@@ -27,3 +52,4 @@ int SetEmitterVelocity(char** obj, int* x, int* y, int* z)
 	*(float*) (o + 0x88) = vz;
 	return 0;
 }
+#endif
