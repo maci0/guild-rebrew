@@ -33,12 +33,10 @@ extern int gm_PowerOfTwoMasks[];
 #include "Develop/Units/d2.v1/gold_window.h"
 int d2_ShowTxt(short, short, char*, int);
 int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
-int fcn_0046bf00(int, int, int, int, int);
-void fcn_0046c250(int, int);
+int d2_AddWindowTextButton(int, int, int, int, int);
+void d2_SetElementWidth(int, int);
 #define d2_EqualizeWindowButtonWidths d2_ShowTxt
 #define d2_CreateWindowScrollbar d2_AddSpinControl
-#define d2_AddWindowTextButton fcn_0046bf00
-#define d2_SetElementWidth fcn_0046c250
 #define HIRE_WIDTH(n) (d2_Windows[(n)].width)
 #define HIRE_HEIGHT(n) (d2_Windows[(n)].height)
 #define HIRE_SCROLL(n) (d2_Windows[(n)].scroll)

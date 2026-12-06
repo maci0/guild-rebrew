@@ -1,4 +1,5 @@
 #include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 
 /* ADDRESS: GOLD 0x00533860 */
 int d2_AddStatusTextButton(int a, int b, int c)
@@ -6,10 +7,10 @@ int d2_AddStatusTextButton(int a, int b, int c)
 	int r;
 	int off;
 
-	r = fcn_0046bf00(0x20, a * 43 + 10, 0xbf, b, c);
+	r = d2_AddWindowTextButton(0x20, a * 43 + 10, 0xbf, b, c);
 	off = r * 187 * 4;
 	*(int *)((char *)*(int *)0xf8f080 + off + 0x5c) = 1;
-	fcn_0046c250(r, 0x12c);
+	d2_SetElementWidth(r, 0x12c);
 	return r;
 }
 

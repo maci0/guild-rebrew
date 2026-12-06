@@ -18,7 +18,7 @@ int d2_AddElementToWindow(short x, short y, int image, int window);
 void d2_SetControlText(int img, char* text);
 int d2_AppendWindowText(int x, int y, char* text, int win);
 void d2_SetEditControlText(int img, char* text);
-int fcn_0046bf00(int x, int y, int image, int table, int win);
+int d2_AddWindowTextButton(int x, int y, int image, int table, int win);
 int d2_DrawShapeFrame(int x, int y, int surf, void* bank, int index);
 int _isctype(int c, int type);
 
@@ -29,7 +29,7 @@ int _isctype(int c, int type);
 #define MARKUP_MOVE d2_MoveElement
 #define MARKUP_FONT d2_SetCurrentFont
 #define MARKUP_MEASURE d2_CalcTextWidth
-#define MARKUP_BUTTON fcn_0046bf00
+#define MARKUP_BUTTON d2_AddWindowTextButton
 #define MARKUP_FIELD_TEXT d2_SetFieldEntryText
 #define MARKUP_APPEND(x, y, img, win) d2_AppendWindowText((x), (y), (char*) (img), (win))
 #define MARKUP_EDIT_TEXT(img, text) d2_SetEditControlText((img), (char*) (text))

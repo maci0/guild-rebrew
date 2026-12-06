@@ -1,3 +1,19 @@
+#if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/d2_gui.h"
+#include <stddef.h>
+
+typedef char GUI_GROESSE_PRUEFUNG[sizeof(GuiEnt) == 0x2ec ? 1 : -1];
+typedef char GUI_BREITE_PRUEFUNG[offsetof(GuiEnt, w) == 0x14 ? 1 : -1];
+
+void fcn_0046c1c0(int element);
+
+/* ADDRESS: GOLD 0x0046c250 */
+void d2_SetElementWidth(int element, int breite)
+{
+	d2_Controls[element].w = breite;
+	fcn_0046c1c0(element);
+}
+#else
 /* ADDRESS: GOLDTL 0x01015ea0 */
 extern char* d2_Controls;
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -10,3 +26,4 @@ void d2_SetElementWidth(int index, int width)
 	((D2_CONTROL_TL*)d2_Controls)[index].width = width;
 	d2_CenterElement(index);
 }
+#endif

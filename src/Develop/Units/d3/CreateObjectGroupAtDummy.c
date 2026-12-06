@@ -5,8 +5,7 @@ int d3_LoadObjectFile(char* name, int a, int b);
 void d3_SetNodePosition(char* h, float* pos);
 #include "Develop/Units/d3/d3_camera.h"
 #if defined(REBREW_GOLD)
-void fcn_00458900(void* obj, int rotation);
-#define d3_GetObjectEulerRotation fcn_00458900
+void d3_GetObjectEulerRotation(void* obj, int rotation);
 void d3_UpdateObjectHierarchyLighting(char* obj);
 #endif
 void d3_SetObjectRotation(char* h, float* v);
