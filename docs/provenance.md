@@ -38313,3 +38313,11 @@ Verification: client builds used the frozen project environment (Rebrew 6.108); 
 Made the two existing float-to-integer conversions in `he_TriggerLeaseOffer` explicit, preserving their truncation while removing the associated compiler warnings. Decision owner: user warning cleanup and exact-reproduction requirements. Rebrew 6.107 reported identical bodies, relocations and verdicts for all three affected editions.
 
 Verification: both client builds using the frozen project environment (Rebrew 6.108) compiled the affected source without those warnings and retained their preceding hashes. Both server DLLs matched their references, all five lint runs passed without errors or warnings, no stored function status changed, metadata backends agreed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.
+
+## 2026-12-06: crime law comparison record
+
+Replaced the generated `CM_CRIME_REPORT` view in the two crime-report routines with `GM_LAW_ENTRY`. The copied object is a law entry: GoldTL `0x004f4f71` calls `gm_GetLawEntry`, then `0x004f4fab` selects a comparison using its byte at `0x14` and compares the value at `0x18`. Renamed that field from `active` to `comparison`, and exposed the observed 16-bit field at `0x10` without assigning a semantic name. Removed the duplicate generated header and its generator configuration. Decision owner: user type ownership and native-evidence requirements.
+
+The four directly changed functions retained identical object bodies; the report functions changed only compiler-generated local relocation names. The 68 direct header users were checked across 193 edition comparisons; no stored comparison status fell. Three existing stubs still measured as size mismatches and were not promoted. All three native law-entry type bindings were reviewed and rebound with their unchanged size and updated offsets.
+
+Verification: both clients built with the frozen project environment (Rebrew 6.108) retained their previous hashes, both server DLLs matched their references, and all five targets passed lint and type checks. The record and declaration tooling tests passed 32 tests. Metadata backends agreed, no stored status changed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors. Compiler warnings in the rebuilt files also appeared in an earlier build.

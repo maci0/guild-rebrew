@@ -80,7 +80,6 @@ default_records = [
     "d3_particle_system",
     "gv_field_record",
     "shp_shape_header",
-    "cm_crime_report",
     "cm_cut_command55",
     "cm_cutscene_header",
     "d2_bmp_info_header",
@@ -1571,13 +1570,6 @@ header = "src/Develop/DieGildeAddOn/command/cm_cut_command55.h"
 include = "Develop/DieGildeAddOn/command/cm_cut_command55.h"
 stride = 0x9c
 seed_locals = ["cm_SendCutCommand55:buf"]
-
-[records.cm_crime_report]
-struct_name = "CM_CRIME_REPORT"
-header = "src/Develop/DieGildeAddOn/command/cm_crime_report.h"
-include = "Develop/DieGildeAddOn/command/cm_crime_report.h"
-stride = 0x24
-seed_locals = ["gm_SubmitCrimeReport:rec", "gm_TryRecordCrime:rec"]
 
 [[records.he_action.consumer_params]]
 function = "he_FreeAction"

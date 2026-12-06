@@ -56,7 +56,7 @@ int gm_ObjTriggerRandomCrime(char* ent, int* arg)
 	twice = gm_HasActiveSpecialObject(ent, 0x2c5) != 0;
 	n = 0;
 	for (i = 0; i < 29; i++) {
-		if (((GM_LAW_ENTRY*)gm_LawEntries)[i].category == 2 && ((GM_LAW_ENTRY*)gm_LawEntries)[i].active && ((GM_LAW_ENTRY*)gm_LawEntries)[i].value) {
+		if (((GM_LAW_ENTRY*)gm_LawEntries)[i].category == 2 && ((GM_LAW_ENTRY*)gm_LawEntries)[i].comparison && ((GM_LAW_ENTRY*)gm_LawEntries)[i].value) {
 			list[n++] = ((GM_LAW_ENTRY*)gm_LawEntries)[i].id;
 		}
 	}

@@ -7,8 +7,10 @@ typedef struct GM_LAW_ENTRY {
 	char pad2[2];
 	int minimum;
 	int maximum;
-	char pad0c[8];
-	char active;
+	char pad0c[4];
+	short unknown10;
+	char pad12[2];
+	unsigned char comparison;
 	char pad15[3];
 	int value;
 	char kind;

@@ -1,6 +1,6 @@
 #include "Develop/client_types.h"
 
-#include "Develop/DieGildeAddOn/command/cm_crime_report.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
@@ -33,8 +33,7 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 #if defined(REBREW_GOLDDE)
 #define gm_GameTime (*(pos14_7f4c00*) 0x79cca0)
 #endif
-	char rec[36];
-	CM_CRIME_REPORT* rec_record = (CM_CRIME_REPORT*) rec;
+	GM_LAW_ENTRY rec;
 	CRIME_REPORT_MSG msg;
 	char* h1;
 	int origActorId;
@@ -43,45 +42,45 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 
 
 	origActorId = actorId;
-	if (!gm_GetLawEntry(idx, rec)) {
+	if (!gm_GetLawEntry(idx, &rec)) {
 		goto fail;
 	}
 	h1 = gm_LookupEntityRecordById(origActorId);
 	gm_LookupEntityRecordById(targetId);
 	gm_ResolveEntityById((char**)&actorId, 0, 0, locationId);
-	switch ((unsigned char) rec_record->f_14) {
+	switch (rec.comparison) {
 	case 1:
-		if (rec_record->f_18 != id) {
+		if (rec.value != id) {
 			goto fail;
 		}
 		break;
 	case 2:
-		if (rec_record->f_18 == id) {
+		if (rec.value == id) {
 			goto fail;
 		}
 		break;
 	case 6:
-		if (rec_record->f_18 > id) {
+		if (rec.value > id) {
 			goto fail;
 		}
 		break;
 	case 5:
-		if (rec_record->f_18 >= id) {
+		if (rec.value >= id) {
 			goto fail;
 		}
 		break;
 	case 4:
-		if (rec_record->f_18 < id) {
+		if (rec.value < id) {
 			goto fail;
 		}
 		break;
 	case 3:
-		if (rec_record->f_18 <= id) {
+		if (rec.value <= id) {
 			goto fail;
 		}
 		break;
 	case 7:
-		if (rec_record->f_18 == id || rec_record->f_18 == 2) {
+		if (rec.value == id || rec.value == 2) {
 			goto fail;
 		}
 		break;
@@ -99,10 +98,10 @@ int gm_TryRecordCrime(int idx, int id, int actorId, int targetId, int locationId
 	}
 	msg.pos = gm_GameTime;
 	msg.f = id;
-	msg.e = rec[0];
+	msg.e = rec.id;
 	msg.b = targetId;
 	msg.c = origActorId;
-	msg.d = rec_record->f_10;
+	msg.d = rec.unknown10;
 	msg.h = 1;
 	msg.g = locationId;
 	return cm_SendAddStraftat(&msg);

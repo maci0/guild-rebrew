@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-#include "Develop/DieGildeAddOn/command/cm_crime_report.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 #include "Develop/DieGildeAddOn/game/game_law.h"
 char* gm_LookupEntityRecordById(int a1);
 int gm_ResolveEntityById(char** out, int a2, int a3, int a4);
@@ -29,8 +29,7 @@ typedef struct {
 /* ADDRESS: GOLD 0x004f2e30 */
 int gm_SubmitCrimeReport(int idx, int id, int actorId, int targetId, int locationId)
 {
-	char rec[36];
-	CM_CRIME_REPORT* rec_record = (CM_CRIME_REPORT*) rec;
+	GM_LAW_ENTRY rec;
 	CRIME_REPORT_MSG msg;
 	char* h1;
 	int origActorId;
@@ -38,46 +37,46 @@ int gm_SubmitCrimeReport(int idx, int id, int actorId, int targetId, int locatio
 	float f;
 
 
-	if (!gm_GetLawEntry(idx, rec)) {
+	if (!gm_GetLawEntry(idx, &rec)) {
 		goto fail;
 	}
 	origActorId = actorId;
 	h1 = gm_LookupEntityRecordById(origActorId);
 	gm_LookupEntityRecordById(targetId);
 	gm_ResolveEntityById((char**)&actorId, 0, 0, locationId);
-	switch ((unsigned char) rec_record->f_14) {
+	switch (rec.comparison) {
 	case 1:
-		if (rec_record->f_18 != id) {
+		if (rec.value != id) {
 			goto fail;
 		}
 		break;
 	case 2:
-		if (rec_record->f_18 == id) {
+		if (rec.value == id) {
 			goto fail;
 		}
 		break;
 	case 6:
-		if (rec_record->f_18 > id) {
+		if (rec.value > id) {
 			goto fail;
 		}
 		break;
 	case 5:
-		if (rec_record->f_18 >= id) {
+		if (rec.value >= id) {
 			goto fail;
 		}
 		break;
 	case 4:
-		if (rec_record->f_18 < id) {
+		if (rec.value < id) {
 			goto fail;
 		}
 		break;
 	case 3:
-		if (rec_record->f_18 <= id) {
+		if (rec.value <= id) {
 			goto fail;
 		}
 		break;
 	case 7:
-		if (rec_record->f_18 == id || rec_record->f_18 == 2) {
+		if (rec.value == id || rec.value == 2) {
 			goto fail;
 		}
 		break;
@@ -95,10 +94,10 @@ int gm_SubmitCrimeReport(int idx, int id, int actorId, int targetId, int locatio
 	}
 	msg.pos = *(pos14_7f4c00*)0x770ae0;
 	msg.f = id;
-	msg.e = rec[0];
+	msg.e = rec.id;
 	msg.b = targetId;
 	msg.c = origActorId;
-	msg.d = rec_record->f_10;
+	msg.d = rec.unknown10;
 	msg.h = 1;
 	msg.g = locationId;
 	return cm_SendAddStraftat(&msg);
