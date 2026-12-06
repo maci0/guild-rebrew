@@ -4,3 +4,5 @@
 *.c text eol=lf
 *.h text eol=lf
 *.sh text eol=lf
+# Parallel sessions append to the end of the provenance ledger.
+docs/provenance.md merge=union

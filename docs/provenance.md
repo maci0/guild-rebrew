@@ -38463,3 +38463,9 @@ Deleted scripts whose passes are applied and that nothing outside this set, thei
 Kept `gen_import_includes` (generates `layout/server.dll/import-includes.rsp`, which `CMakeLists.txt` links, and is listed in `docs/tooling-upstream.md`) and the German replay set `de_bind_twins`, `de_replay_map`, `de_replay_rows`, `de_dedupe_anchors`, `de_port_edits`, `de_replay_fixups` (the procedure in `docs/de/README.md` names them or consumes their output). `docs/de/decisions.md` D12 still names the deleted symbolizers as the record of that decision.
 
 Evidence: `rg -F <name>` over the tree, excluding `.git`, `.venv` and `.scratch`, finds the deleted names only in this ledger and `docs/de/decisions.md`. Verification: the Python suite passed 88 tests and 9 subtests (120 before; the 32 removed tests belonged to the deleted scripts). No C source or metadata changed.
+
+## 2026-12-06: union merge for the provenance ledger
+
+Set `merge=union` on `docs/provenance.md` in `.gitattributes`, so entries that parallel sessions append to its end merge without a conflict. Decision owner: user tooling-hygiene request.
+
+Verification: in a throwaway worktree, two branches carrying the attribute each appended an entry; `git merge` completed cleanly with both entries and no conflict markers. The same appends without the attribute conflicted. Union merge drops the blank line it treats as common to both appends, so the second entry's heading follows the first entry's last line directly. The throwaway worktree and its four branches were removed.
