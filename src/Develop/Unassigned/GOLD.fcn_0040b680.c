@@ -3,7 +3,7 @@ EVT_SCRIPT_RECORD* evt_LoadGfxScript(int id);
 extern int fcn_00429ab0(char *, int, int);
 extern char * evt_CurrentScript;
 /* ADDRESS: GOLD 0x0040b680 */
-char *fcn_0040b680(int *name, int *value)
+char *ecmd_RunScriptIntGold(int *name, int *value)
 {
     EVT_SCRIPT_RECORD* p;
     p = evt_LoadGfxScript(*name);

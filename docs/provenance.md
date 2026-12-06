@@ -38409,3 +38409,11 @@ Verification: the Python suite passed 120 tests and 9 subtests with five fixture
 Bound the `gm_SumContainerGold` iterator call to the existing `gm_NextEntityQueryMatch` identity. Gold native code at `0x005086cd` calls `0x004ffcc0`, the recorded iterator entry, while the previous placeholder linked to a zero-return stub. Decision owner: user evidence-backed naming and original-behavior requirements. The function's object body remains identical and `RELOC`; its call operand is now validated against the native target instead of unresolved.
 
 Verification: both clients linked and both server DLLs matched their references. The incomplete Gold client changed three bytes in the call displacement because the link now selects the iterator instead of the stub; all three bytes differed from the reference at the same file offsets before and after. GoldTL remained unchanged. All five lint runs passed, no stored status changed, and the metadata backends agreed. The unused Gold scaffold stub remains pending a separate placement review.
+
+## 2026-12-06: gold script command name
+
+Named Gold `0x0040b680` `ecmd_RunScriptIntGold`. Native registrations at `0x0040b93a` and `0x0040b96d` associate it with `RunScriptInt` and `RunScriptString`; its body matches the existing GoldTL and German `ecmd_RunScriptInt` implementation. The edition suffix distinguishes this independently compiled definition from the Gold scaffold using the common symbol. Decision owner: user evidence-backed naming and binary-matching requirements.
+
+Retained the address-based filename because moving it changes the order of linked Gold objects. A trial with a descriptive filename changed 292 linked bytes and lost 17 same-offset matches against the reference. Replacing the duplicate scaffold and moving the file changed 86,732 linked bytes and lost 1,732 same-offset matches. Both trials were reverted.
+
+Verification: the function retained identical object bytes, relocations and its `RELOC` verdict. Both client builds retained their previous hashes, both server DLLs matched their references, all five lint runs passed, no stored status changed, and metadata backends agreed. No LNK2001, LNK2019 or LNK2005 errors appeared.

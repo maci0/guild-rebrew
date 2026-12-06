@@ -710673,28 +710673,28 @@ symbol = "_fcn_0040f320"
 kind = "FUNCTION"
 ["GOLD.0x0040b680"]
 size = 99
-updated_by = "test"
-updated_at = "2026-11-30T21:19:26+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-06T02:03:59+00:00"
 file = "src/Develop/Unassigned/GOLD.fcn_0040b680.c"
-name = "fcn_0040b680"
-symbol = "_fcn_0040b680"
+name = "ecmd_RunScriptIntGold"
+symbol = "_ecmd_RunScriptIntGold"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x0040b680".verification]
-source_hash = "4066e6f17d8feb660e8a15299d534312cca96da8f5d015f821380ebd9b2db4d9"
+source_hash = "b2e1114e8f7762c84d3a33df5adf058de04769631c03318fa2471e19a87d5abe"
 reference_hash = "78c7e0dccd37619396525fc021c9a0e13d262f6a2169e0d02be8f4c2029f98f5"
 reference_size = "99"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "662a410bcd7104feec863d8f36187f01a5900af95f82c3419d2be8e91cd02aa2"
+headers_hash = "8d42a2ef35640830bc537b782f1c5345dcd8b77aed8d291be6955a8d3a78529e"
+compiler_hash = "138f0a7687460908ac9a4b3380567c471f120a55c5b851f584391afff33fc45e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x40b680"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "dac5edd32cedc7391300b084a64e406fdb07010e0578f08ead14349c4c3121b7"
+input_hash = "c7c21e59db7627a63209547c44118ba8b9c840be54211868292a9510e5973e0e"
 aligned_pairs = 30
 target_instructions = 30
 candidate_instructions = 30
@@ -710702,7 +710702,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-11-30T21:19:26+00:00"
+measured_at = "2026-12-06T02:04:17+00:00"
 
 [["GOLD.0x0040b680".status_history]]
 old_status = "SIZE_MISMATCH"
