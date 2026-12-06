@@ -14781,9 +14781,9 @@ changed_at = "2026-10-22T03:04:47.731853+00:00"
 updated_by = "test"
 ["GOLD.0x0040edc0"]
 size = 65
-updated_by = "rename"
-updated_at = "2026-12-02T02:58:17+00:00"
-file = "src/Develop/Unassigned/GOLD.fcn_0040edc0.c"
+updated_by = "rehome"
+updated_at = "2026-12-06T08:46:27+00:00"
+file = "src/Develop/DieGildeAddOn/command/command_c/ecmd_KillParticle.c"
 name = "ecmd_KillParticle"
 symbol = "_ecmd_KillParticle"
 kind = "FUNCTION"
