@@ -47,13 +47,9 @@ extern int d2_MaxBmpTextureSize;
 extern char d2_Windows[];
 extern char* d2_OverlaySprites[];
 extern int d2_DirtyMaxX;
-extern int d2_DirtyMaxY;
-extern int d2_DirtyMinX;
-extern int d2_DirtyMinY;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 extern int d2_Forms[];
-extern char d2_RadioGroups[];
 extern FILE* d2_ResourceFile;
 extern char d2_ResourceFilePath[];
 extern char d2_ResourceBaseDir[];
