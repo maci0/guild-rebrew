@@ -2,7 +2,7 @@
 extern int* msx_WaveDrivers[16];
 /* ADDRESS: GOLD 0x0042c2c0 */
 
-int fcn_0042c2c0(int key)
+int msx_FindStreamIndexGold(int streamHandle)
 {
 	int i;
 	int j;
@@ -10,7 +10,7 @@ int fcn_0042c2c0(int key)
 	for (i = 0; i < 0x10; i++) {
 		if (msx_WaveDrivers[i] != 0) {
 			for (j = 0; j < msx_WaveDrivers[i][6]; j++) {
-				if (msx_StreamHandles[i][j] == key) {
+				if (msx_StreamHandles[i][j] == streamHandle) {
 					return j;
 				}
 			}

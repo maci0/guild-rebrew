@@ -58,7 +58,7 @@ int fcn_0042be00(int a1, int a2);
 int fcn_0042be40(int a1, int a2);
 int fcn_0042c010(int a1, int a2);
 int fcn_0042c050(int a1, int a2);
-int fcn_0042c2c0(int key);
+int msx_FindStreamIndexGold(int key);
 char* fcn_0043c570(int kind, char* name);
 void fcn_00458900(void* a1, int a2);
 int fcn_0046bf00(int a, int b, int c, int d, int i);

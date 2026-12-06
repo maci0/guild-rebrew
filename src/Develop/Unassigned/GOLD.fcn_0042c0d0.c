@@ -9,7 +9,7 @@ int msx_SetStreamPosition(int a1, int a2)
 
 	r = 0;
 	if (msx_Initialized != 0) {
-		if (fcn_0042c2c0(a1) >= 0) {
+		if (msx_FindStreamIndexGold(a1) >= 0) {
 			(*(F *)0x5eb330)(a1, a2);
 		} else {
 			r = -1;

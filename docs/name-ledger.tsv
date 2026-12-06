@@ -5952,3 +5952,6 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-06	GOLD.0x0040b680	fcn_0040b680	ecmd_RunScriptIntGold	inferred	high	GOLDTL.0x0040c4c0	Gold native registration associates the callback with RunScriptInt and RunScriptString; body matches the existing GoldTL and German script command. The Gold suffix distinguishes the scaffold symbol.
 2026-12-06	GOLD.0x0042bd00	fcn_0042bd00	msx_InitSampleGold	inferred	high	GOLDTL.0x0042a7c0	Wrapper validates the sample handle and calls the AIL_init_sample import at 0x005eb2fc.
 2026-12-06	GOLD.0x0042bd90	fcn_0042bd90	msx_EndSampleGold	inferred	high	GOLDTL.0x0042a880	Wrapper validates the sample handle and calls the AIL_end_sample import at 0x005eb2f0.
+2026-12-06	GOLD.0x0042bfe0	fcn_0042bfe0	msx_StartStreamGold	inferred	high	GOLDTL.0x0042ad60	Validates the stream handle and calls the AIL_start_stream import at 0x005eb344.
+2026-12-06	GOLD.0x0042c090	fcn_0042c090	msx_SetStreamLoopCountGold	inferred	high	GOLDTL.0x0042ae90	Validates the stream handle and calls the AIL_set_stream_loop_count import at 0x005eb334.
+2026-12-06	GOLD.0x0042c2c0	fcn_0042c2c0	msx_FindStreamIndexGold	inferred	high	GOLDTL.0x0042b200	Scans each registered wave driver and its stream handles, returning the matching stream index or -1.

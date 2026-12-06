@@ -1,16 +1,16 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Unassigned/unassigned.h"
-typedef void (__stdcall *fcn_0042bfe0_f)(int);
+typedef void (__stdcall *AIL_START_STREAM_FN)(int);
 
 /* ADDRESS: GOLD 0x0042bfe0 */
-int fcn_0042bfe0(int a1)
+int msx_StartStreamGold(int streamHandle)
 {
 	int r;
 
 	r = 0;
 	if (msx_Initialized != 0) {
-		if (fcn_0042c2c0(a1) >= 0) {
-			(*(fcn_0042bfe0_f *) 0x5eb344)(a1);
+		if (msx_FindStreamIndexGold(streamHandle) >= 0) {
+			(*(AIL_START_STREAM_FN *) 0x5eb344)(streamHandle);
 		} else {
 			r = -1;
 		}

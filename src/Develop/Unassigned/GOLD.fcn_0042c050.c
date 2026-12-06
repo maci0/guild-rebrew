@@ -9,7 +9,7 @@ int fcn_0042c050(int a1, int a2)
 
 	r = 0;
 	if (msx_Initialized != 0) {
-		if (fcn_0042c2c0(a1) >= 0) {
+		if (msx_FindStreamIndexGold(a1) >= 0) {
 			(*(F *)0x5eb33c)(a1, a2);
 		} else {
 			r = -1;
