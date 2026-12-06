@@ -545,6 +545,12 @@ def harvest_field_names(spec: RecordSpec, root: Path) -> dict[int, tuple[str, bo
     return names
 
 
+def _is_unnamed_record_type(qtype: str) -> bool:
+    return (qtype.startswith("union ") or qtype.startswith("struct ")) and (
+        "(unnamed" in qtype or "(anonymous" in qtype
+    )
+
+
 def harvest_accesses_from_existing_header(
     header_path: Path,
     struct_name: str,
@@ -576,7 +582,7 @@ def harvest_accesses_from_existing_header(
             qtype = node_qual_type(child)
             # Check if this FieldDecl uses an anonymous nested union/struct
             anon_rec: dict[str, Any] | None = None
-            if ("union (" in qtype or "struct (" in qtype) and pending_anon:
+            if _is_unnamed_record_type(qtype) and pending_anon:
                 # Match the most recently defined inner RecordDecl
                 _, anon_rec = pending_anon.popitem()
             if anon_rec is not None:
@@ -650,7 +656,7 @@ def harvest_existing_struct_access_map(
             fname = str(child.get("name") or "")
             qtype = node_qual_type(child)
             anon_rec: dict[str, Any] | None = None
-            if ("union (" in qtype or "struct (" in qtype) and pending_anon:
+            if _is_unnamed_record_type(qtype) and pending_anon:
                 _, anon_rec = pending_anon.popitem()
             if anon_rec is not None:
                 cur_base = base_off if is_union else base_off + off
@@ -1168,7 +1174,7 @@ def collect_struct_member_offsets_from_ast(ast: dict[str, Any]) -> dict[str, dic
                     continue
                 fname = str(child.get("name") or "")
                 qtype = node_qual_type(child)
-                if ("union (" in qtype or "struct (" in qtype) and pending:
+                if _is_unnamed_record_type(qtype) and pending:
                     _, sub = pending.popitem()
                     # Calculate packed union size
                     sub_max = 0
