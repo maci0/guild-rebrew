@@ -57,10 +57,16 @@ behavior still needs separate confirmation.
 
 ## Assets and research links
 
+The [community research index](community-research.md) records the public
+edition fingerprints, asset and script references, patch test cases and
+reviewed repository revisions. See its [related repositories](community-research.md#related-maci0-repositories)
+for the standalone hook history, asset catalogue, GoldTL audio observations
+and verified server and BGF anchors.
+
 | Resource | Research use |
 | --- | --- |
 | [Edition database](https://github.com/europa1400-community/europa1400-database) | Build and version metadata |
-| `europa1400-community/europa1400-decompilation` (HTTP 404 on 2026-11-13) | Historical analysis; [local review](community-research.md) |
+| [Community wiki](https://europa1400-wiki.eulenet.io/s/wiki) | Release history, script syntax and historical Ghidra notes |
 | [.NET tools](https://github.com/europa1400-community/Europa1400.Tools) | Asset structures and decoders |
 | [Python tools](https://github.com/europa1400-community/europa1400-tools) | Asset conversion |
 | [ImHex patterns](https://github.com/europa1400-community/europa1400-imhex) | Binary formats |

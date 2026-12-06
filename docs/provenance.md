@@ -38500,3 +38500,19 @@ Verification: a Rebrew scaffold refresh preserved the entire project-owned
 section. Scaffold checks reported identical drift before and after the rule.
 All five lint targets reported zero errors and the existing W033 warning.
 Only documentation changed. The warning keeps the change on a WIP branch.
+## 2026-12-06 — public Europa 1400 research intake
+
+Expanded the community research index with the organization repositories, the
+public wiki, and related maci0 repositories. The user requested the intake to
+make edition, format, and runtime evidence discoverable. Revision links and
+the source review in [community research](community-research.md) record where
+each claim came from. Candidate names and patch behavior remain source leads.
+
+Verified the five local SHA-256 identities, four historical MD5 entries,
+all 26 German server fingerprints and nine unique English hits. Confirmed
+both zlib stream hook identities, the three GoldTL material tags and the
+local packet header reading. Checked pinned document paths and wiki links.
+Both clients linked and both server builds matched the reference bytes. This
+documentation commit changes no stored verdicts. All five lint targets had
+zero errors and the existing W033 warning for generated instructions, so this
+batch goes to a WIP branch.
