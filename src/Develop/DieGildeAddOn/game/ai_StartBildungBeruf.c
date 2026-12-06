@@ -146,7 +146,7 @@ int ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
 		if (*(unsigned int*) (obj + 0x194) < costs[loop]) {
 			marks[loop] = 0;
 		} else if ((float) tmp8 != g_66413c) {
-			
+
 			action.ratios[loop] = ((double) tmp8 / (double) extra.values[loop]);
 		} else {
 			marks[loop] = 0;

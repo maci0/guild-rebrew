@@ -5,11 +5,6 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
 /* SIZE 0x2f4 */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"

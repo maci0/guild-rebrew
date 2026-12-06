@@ -5,8 +5,6 @@ void he_FreeAction(char*);
 extern pos14_7f4c00 gm_GameTime;
 
 
-
-
 char* gm_LookupSpecialObject(int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 

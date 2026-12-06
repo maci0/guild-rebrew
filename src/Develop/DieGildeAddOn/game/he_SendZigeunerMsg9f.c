@@ -21,8 +21,6 @@ struct msg {
 };
 
 
-
-
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/he_action.h"
 

@@ -1,17 +1,10 @@
 #include <string.h>
 
 
-
-
 /* SIZE 0xe */
 
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
 
 
 #include "Develop/client_types.h"

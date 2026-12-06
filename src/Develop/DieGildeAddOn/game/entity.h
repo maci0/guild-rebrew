@@ -4,7 +4,7 @@
 #include "../../game_common.h"
 #include "../../game_structs.h"
 
-/* Shared entity/slot globals — majority types across TUs (Round-558). */
+/* Shared entity/slot globals -- majority types across TUs (Round-558). */
 extern unsigned short* g_entity_table_end; /* 0x1003546c */
 extern unsigned char g_slot_table[];
 extern int vfs_OpenStreamCount;
@@ -19,32 +19,32 @@ extern int gm_CurrentHumanFamilyCount; /* 0x10035430, attested: "gm_AllocSpieler
 extern BuildingDefaults g_building_defaults[]; /* spiel_data.c */
 extern unsigned char g_entity_base[];
 
-// SIZE 0x21c — 768 entries at g_slot_table (0x100358a0).
-//
-// Field map merged from two independently gathered sources, then each claim
-// checked against the reference rather than trusted:
-//   - the offset sweep over the tree (every `slot + 0xNN` in use), and
-//   - a historical spiel62.c header map derived from EXE cross-reference.
-// The two agree on every offset they share; the sweep supplies the scalar fields
-// the map omits, the map supplies the large blocks the sweep cannot see.
-//
-// WIDTH CORRECTIONS against the previous stub, each measured on the reference:
-//   +0x28 was `unsigned short`; it is a 4-byte int.  Disassembly at 0x10016978 is
-//   `mov edx,[0x10035880]` (g_current_year) / `dec edx` / `mov [esi+0x28],edx`,
-//   and [r+0x28] appears with 66 dword encodings against 2 word encodings.  The old
-//   width shifted every later field by 2, so anything using the struct past 0x28
-//   would have addressed the wrong bytes.
-//   +0x2C.. the old `pad9[0x28-9]` is replaced by the real fields at 0x10-0x24.
-//
-// NOT a field of this record: `+0x27`.  It is read as a 2-byte slot index in
-// cm_ChkJoinLeaveElection / cm_ExSellObjekt and scaled by 0x21c, but the base there is
-// the record gm_StartFilteredEntitySearch returns, which walks with stride 0xa9
-// (server spiel.c:2505: `list_head += 0xa9`, reading +0x25 and +0x27). A word at 0x27 cannot
-// coexist with the 4-byte season_born at 0x28, and disassembly puts them on different
-// bases.  Do not add +0x27 here.
-//
-// Pads are real: either fields no surviving code touches, or alignment.  A guessed name
-// is worse than a gap.  sizeof == 0x21c is load-bearing -- it IS the array stride.
+/* SIZE 0x21c -- 768 entries at g_slot_table (0x100358a0). */
+/* */
+/* Field map merged from two independently gathered sources, then each claim */
+/* checked against the reference rather than trusted: */
+/*   - the offset sweep over the tree (every `slot + 0xNN` in use), and */
+/*   - a historical spiel62.c header map derived from EXE cross-reference. */
+/* The two agree on every offset they share; the sweep supplies the scalar fields */
+/* the map omits, the map supplies the large blocks the sweep cannot see. */
+/* */
+/* WIDTH CORRECTIONS against the previous stub, each measured on the reference: */
+/*   +0x28 was `unsigned short`; it is a 4-byte int.  Disassembly at 0x10016978 is */
+/*   `mov edx,[0x10035880]` (g_current_year) / `dec edx` / `mov [esi+0x28],edx`, */
+/*   and [r+0x28] appears with 66 dword encodings against 2 word encodings.  The old */
+/*   width shifted every later field by 2, so anything using the struct past 0x28 */
+/*   would have addressed the wrong bytes. */
+/*   +0x2C.. the old `pad9[0x28-9]` is replaced by the real fields at 0x10-0x24. */
+/* */
+/* NOT a field of this record: `+0x27`.  It is read as a 2-byte slot index in */
+/* cm_ChkJoinLeaveElection / cm_ExSellObjekt and scaled by 0x21c, but the base there is */
+/* the record gm_StartFilteredEntitySearch returns, which walks with stride 0xa9 */
+/* (server spiel.c:2505: `list_head += 0xa9`, reading +0x25 and +0x27). A word at 0x27 cannot */
+/* coexist with the 4-byte season_born at 0x28, and disassembly puts them on different */
+/* bases.  Do not add +0x27 here. */
+/* */
+/* Pads are real: either fields no surviving code touches, or alignment.  A guessed name */
+/* is worse than a gap.  sizeof == 0x21c is load-bearing -- it IS the array stride. */
 typedef struct EntityStruct {
     unsigned short entity_index;  /* +0x000  self-index; 0xffff = free slot */
     unsigned char entity_state;  /* +0x002  0xf dead/free; 3/0x10/0x13 type tests */

@@ -252,9 +252,6 @@ extern char str_sgebaeude_s_ogr[];
 extern char str_amt_calc_zuenfte_could_not_find_a_free_place[];
 
 
-
-
-
 typedef struct {
 	int x0;
 	int x1;

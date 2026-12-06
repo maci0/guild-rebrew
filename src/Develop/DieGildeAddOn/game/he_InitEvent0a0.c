@@ -5,8 +5,6 @@ extern int gm_AllEntitiesControllable;
 extern pos14_7f4c00 gm_GameTime;
 
 
-
-
 unsigned short gm_RandomMod(int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 int cm_SendSetHE(int, char*);

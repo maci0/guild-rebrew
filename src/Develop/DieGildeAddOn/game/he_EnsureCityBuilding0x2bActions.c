@@ -23,8 +23,6 @@ struct msg {
 };
 
 
-
-
 #include <string.h>
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);

@@ -11,7 +11,7 @@ extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
- 
+
 extern float flt_0_44;
 extern int gm_PowerOfTwoMasks[];
 #if defined(REBREW_GOLD)

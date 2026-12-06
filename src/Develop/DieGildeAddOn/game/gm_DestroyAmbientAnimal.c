@@ -3,10 +3,6 @@
 #include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
 
 
-
-
-
-
 extern int gm_ActiveAmbientAnimalCount;
 
 void ch_DestroyCharacter(char*);

@@ -4,8 +4,6 @@ unsigned short gm_RandomMod(int);
 extern pos14_7f4c00 gm_GameTime;
 
 
-
-
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00562550 */

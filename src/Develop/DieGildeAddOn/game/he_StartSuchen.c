@@ -3,8 +3,6 @@ unsigned short gm_RandomMod(int);
 #include "Develop/client_types.h"
 
 
-
-
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x00558710 */

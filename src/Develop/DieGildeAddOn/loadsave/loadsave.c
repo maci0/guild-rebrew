@@ -23,8 +23,6 @@ extern unsigned int ls_ID2Ptr(void);
 #include "../game/entity.h"
 
 
-
-
 extern int g_citizen_count;
 
 extern unsigned int gm_LookupEntityRecordById(unsigned int);
@@ -32,7 +30,7 @@ extern int gm_ResolveEntityById(void**, void**, void**, int);
 extern void gm_EntitySetField(void);
 unsigned short* gm_StartFilteredEntitySearch(int, int, int, ...);
 
-extern int g_query_limit; 
+extern int g_query_limit;
 extern int g_entity_id_counter;
 extern int g_sequence_counter;
 
@@ -68,11 +66,6 @@ extern int g_save_extra_field;
 extern int g_aux_entity_count; /* 0x101de454 */
 
 extern int g_save_info[2];
-
-
-
-
-
 
 
 int amt_fio_LoadAemter(void* stream, int version);
@@ -2247,8 +2240,6 @@ int ls_LoadEntities(void* ctx)
 #include <stdlib.h>
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
-
-
 
 
 /* ls_LoadTownData -- two-phase save load.  Phase 1 walks the per-player

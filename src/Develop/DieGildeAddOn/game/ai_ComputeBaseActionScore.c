@@ -1,19 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 typedef struct Rate {
 	float f;
 	int x4;

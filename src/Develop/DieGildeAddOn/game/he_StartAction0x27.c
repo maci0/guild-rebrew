@@ -5,8 +5,6 @@ void he_FreeAction(char*);
 extern pos14_7f4c00 gm_GameTime;
 
 
-
-
 char* gm_StartFilteredEntitySearch(int, int, int);
 void gm_GetBuildingTechEffect(char*, int, int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);

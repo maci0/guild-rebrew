@@ -5,11 +5,6 @@ extern float flt_0_02;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
 /* SIZE 0x21c */
 
 

@@ -246,11 +246,11 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 			e = (char*) arr[2 + i];
 			if (e == ((char *) subjectEnt))
 				continue;
-			
+
 			for (j = 0; j < n; j++) {
 				if (ai_ActionCandidates[j].entity == e) {
 					ai_ActionCandidates[j].flags |= 2;
-					
+
 					break;
 				}
 			}
@@ -278,11 +278,11 @@ void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg)
 				flag |= 4;
 			if (!flag)
 				continue;
-			
+
 			for (j = 0; j < n; j++) {
 				if (ai_ActionCandidates[j].entity == q) {
 					ai_ActionCandidates[j].flags |= flag;
-					
+
 					break;
 				}
 			}

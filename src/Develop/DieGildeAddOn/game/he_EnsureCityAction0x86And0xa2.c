@@ -21,8 +21,6 @@ struct msg {
 };
 
 
-
-
 #include <string.h>
 
 char* he_StartHandlungSearch(int, int, int, ...);

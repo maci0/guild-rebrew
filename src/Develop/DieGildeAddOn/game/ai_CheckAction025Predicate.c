@@ -1,13 +1,6 @@
 #include "entity_record.h"
 
 
-
-
-
-
-
-
-
 unsigned short gm_RandomMod(int n);
 int ai_SelectRankedCandidates(int a, int n, int* lim, int a4, float r, unsigned short* ids);
 

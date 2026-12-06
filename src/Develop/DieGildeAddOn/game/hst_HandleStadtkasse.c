@@ -17,8 +17,6 @@ int gm_AmountToUnits(int, unsigned char);
 void io_FormatTextBuffer(void*, int, ...);
 
 
-
-
 /* The reference builds a frame (push ebp; mov ebp,esp; sub esp,0x20c) and
  * addresses the 0x200 scratch buffer off ebp; section 13 of
  * archived docs/msvc6-c-shapes.md.

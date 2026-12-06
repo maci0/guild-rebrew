@@ -14,25 +14,6 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* Statistics block filled by gm_CalcEntityInventoryStats. */
 typedef struct Stats {
 	int x0;
@@ -53,7 +34,7 @@ typedef struct Lvl {
 } Lvl;
 #pragma pack(pop)
 
- 
+
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* lpObjektePROT;
 extern char* lpGebaeudePROT;

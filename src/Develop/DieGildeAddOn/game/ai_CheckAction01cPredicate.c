@@ -4,12 +4,6 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
 unsigned short gm_RandomMod(int n);
 int ai_SelectRankedCandidates(char* e, int a, int* b, int c, float r, int* out);
 

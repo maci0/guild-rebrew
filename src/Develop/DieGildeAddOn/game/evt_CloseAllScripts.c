@@ -2,8 +2,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 
-
-
 /* ADDRESS: GOLDDE 0x00424300 */
 void evt_CloseAllScripts(void)
 {

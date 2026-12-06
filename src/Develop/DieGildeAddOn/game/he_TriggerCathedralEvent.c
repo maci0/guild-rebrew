@@ -32,13 +32,6 @@ struct msg {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
-
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, ...);
 HE_ACTION_RECORD* he_fn_Handlung(void);

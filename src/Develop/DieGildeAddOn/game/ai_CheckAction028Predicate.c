@@ -2,15 +2,6 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/building_record.h"
 extern char* ai_FeudTargetEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"

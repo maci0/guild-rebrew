@@ -3,8 +3,6 @@
 void he_AddEventDeal(int id, int owner, char* name, int amount, void* pos);
 
 
-
-
 #include <string.h>
 
 void he_AddEventDeal(int id, int owner, char* name, int amount, void* pos)

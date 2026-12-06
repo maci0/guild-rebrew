@@ -71,16 +71,16 @@ char* gm_SearchStruct(void);
 unsigned short* gm_ff_Objekt(int container_id, int arg_count, int first_arg, ...);
 
 
-extern int g_active_player_count; 
-extern unsigned char g_current_season; 
+extern int g_active_player_count;
+extern unsigned char g_current_season;
 
 void* gm_FindNextFilteredEntity(void);
 void* gm_NextEntityQueryMatch(void);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
-extern int g_query_filter_max_id; 
-extern int g_query_filter_owner; 
-extern unsigned short g_query_filter_type; 
+extern int g_query_filter_max_id;
+extern int g_query_filter_owner;
+extern unsigned short g_query_filter_type;
 
 unsigned short gm_GetEntityType(short* entity);
 
@@ -88,37 +88,35 @@ extern unsigned char gm_QueryFilterState;
 
 void* gm_NextEntityQueryMatch(void);
 
-extern int g_query_limit; 
+extern int g_query_limit;
 
 
-
-
-extern int g_query_limit;      
-extern int gm_NextObjectId;   
+extern int g_query_limit;
+extern int gm_NextObjectId;
 
 
 char* gm_AllocateObjectSlot(void);
 short* gm_ResolveParentEntity(short*);
-int sprintf(char* buffer, const char* format, ...); 
+int sprintf(char* buffer, const char* format, ...);
 
 
 
-extern unsigned char* g_query_filter_base; 
+extern unsigned char* g_query_filter_base;
 
-extern unsigned char g_filter_extra5; 
+extern unsigned char g_filter_extra5;
 
-extern int g_query_filter_extra1; 
+extern int g_query_filter_extra1;
 
-extern short g_query_filter_extra2; 
+extern short g_query_filter_extra2;
 
-extern short g_query_filter_extra3; 
+extern short g_query_filter_extra3;
 
-extern unsigned char g_query_filter_extra4; 
-extern char g_dynasty_name_ready; 
-extern char g_dynasty_scan_flag; 
-extern int g_dynasty_scan_count; 
+extern unsigned char g_query_filter_extra4;
+extern char g_dynasty_name_ready;
+extern char g_dynasty_scan_flag;
+extern int g_dynasty_scan_count;
 
-extern int g_dynasty_name; 
+extern int g_dynasty_name;
 
 
 void* gm_FindNextFilteredEntity(void);
@@ -141,7 +139,7 @@ int gv_AllocGraveyardField(char* geb);
 void gv_SpawnEntities(char* geb, int param);
 void gm_SetBuildingWorkerLimits(unsigned char* geb);
 void gm_AllocBuildingDefaults(unsigned char* geb);
-extern int gm_NextObjectId; 
+extern int gm_NextObjectId;
 
 #pragma pack(push, 1)
 struct blk14 {
@@ -157,13 +155,13 @@ void* gm_NextEntityQueryMatch(void);
 
 unsigned short* gm_SetupEntityQuery(unsigned char*);
 
-char* gm_FindEntityByOwner(int); 
+char* gm_FindEntityByOwner(int);
 
 #define PTR_10035A10(idx) (*(unsigned char***) (((idx) * 0x21c) + ((int) g_slot_table + 0x170)))
 #define BYTE_100358A2(idx) (*(unsigned char*) (((idx) * 0x21c) + ((int) g_slot_table + 2)))
 #define DWORD_100358A4(idx) (*(unsigned int*) (((idx) * 0x21c) + ((int) g_slot_table + 4)))
 
-extern int g_query_limit;              
+extern int g_query_limit;
 
 
 int gm_EntityAccumulate(void*);
@@ -174,9 +172,9 @@ void gm_KillAllSpieler(void);
 int gm_MapEntityStatRange(int);
 int gm_LookupEntityRecordById(int);
 
-int sprintf(char* buffer, const char* format, ...); 
+int sprintf(char* buffer, const char* format, ...);
 
-extern unsigned short* g_entity_table_end; 
+extern unsigned short* g_entity_table_end;
 
 int gm_LookupEntityRecordById(int);
 #if defined(REBREW_SERVER)
@@ -189,13 +187,13 @@ int gm_AddObjekt(int, int, int);
 void gm_KillSpieler(int, int);
 
 
-extern int g_citizen_count; 
-extern double g_const_2; 
-extern double g_const_0_001; 
-extern double g_const_0_2; 
-extern float g_const_0_6; 
-extern double g_const_8; 
-extern double g_const_900; 
+extern int g_citizen_count;
+extern double g_const_2;
+extern double g_const_0_001;
+extern double g_const_0_2;
+extern float g_const_0_6;
+extern double g_const_8;
+extern double g_const_900;
 int gm_EntityClassCheck(int);
 int gm_IsInRange(int);
 double gm_RandomFloat01(void);
@@ -215,9 +213,9 @@ struct traits5 {
 extern char g_relationship_matrix_primary[];
 extern char g_relationship_matrix_secondary[];
 
-extern const float g_const_0_25; 
+extern const float g_const_0_25;
 
-extern unsigned char g_stat_table[780]; 
+extern unsigned char g_stat_table[780];
 /* German server: one more zero record precedes the second block (spiel_data.c). */
 #if defined(REBREW_SERVERDE)
 #define g_stat_table_30dda (g_stat_table + 96 * 6)
@@ -225,21 +223,21 @@ extern unsigned char g_stat_table[780];
 #define g_stat_table_30dda (g_stat_table + 95 * 6)
 #endif
 
-extern int g_next_family_index; 
-extern int gm_CurrentHumanFamilyCount; 
+extern int g_next_family_index;
+extern int gm_CurrentHumanFamilyCount;
 
 double eval_ObjektPreis2Credits(int, unsigned char);
 int gm_SumBuildingProductionValues(char*, int);
 int gm_EntityQuerySum(int);
-char* gm_FindEntityByOwner(int); 
-int gm_GetMsgField(char*, char*); 
-int ahm_LookupEntityInTable(int); 
+char* gm_FindEntityByOwner(int);
+int gm_GetMsgField(char*, char*);
+int ahm_LookupEntityInTable(int);
 
 
 extern int rand(void);
 
 double gm_RandomFloat01(void);
-extern const float g_const_0_0; 
+extern const float g_const_0_0;
 
 extern char gm_QueryActive;
 

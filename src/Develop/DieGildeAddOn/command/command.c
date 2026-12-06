@@ -33,8 +33,6 @@ typedef struct copy_12_dwords {
 } copy_12_dwords;
 
 
-
-
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
@@ -1345,8 +1343,6 @@ extern unsigned int amt_ValidateAndAssignOffice(unsigned int*);
 int amt_ExecuteOfficeAssignment(char*);
 
 
-
-
 #ifdef __clang__
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wint-to-pointer-cast"
@@ -1406,7 +1402,7 @@ void ahm_ApplyColorComponent(void*, void*);
 void ahm_FireEntityAndCleanup(void*, void*, void*);
 void ahm_ClampFloatValue(void*, void*);
 #include "../game/alchemistry_logic.h"
-int ahm_AllocateEntitySlot(int obj, int tgt, int src); 
+int ahm_AllocateEntitySlot(int obj, int tgt, int src);
 
 /* Execution handler: creates a new citizen (Buerger) entity.
  * Seeds RNG state into the command packet, resolves the GI_Id

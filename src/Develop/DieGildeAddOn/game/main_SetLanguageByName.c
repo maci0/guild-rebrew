@@ -2,8 +2,6 @@ extern int main_LanguageId;
 extern char str_GERMAN[5][64];
 
 
-
-
 #include <string.h>
 
 /* ADDRESS: GOLDDE 0x005072b0 */

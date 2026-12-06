@@ -5,8 +5,6 @@ int cm_SendSetHE(int, char*);
 extern pos14_7f4c00 gm_GameTime;
 
 
-
-
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x0053a480 */

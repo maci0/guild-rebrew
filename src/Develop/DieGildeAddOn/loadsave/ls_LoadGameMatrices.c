@@ -2,8 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
 
 
-
-
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 
 /* ADDRESS: GOLDDE 0x0050d8e0 */

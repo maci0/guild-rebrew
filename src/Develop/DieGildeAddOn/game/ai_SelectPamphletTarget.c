@@ -5,12 +5,6 @@
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
 
-
-
-
-
-
-
 unsigned short gm_RandomMod(int n);
 int ai_SelectRankedCandidates(char* e, int a, int* b, float c, float r, int* out);
 int he_HasNoActiveAction0x88(ENTITY_RECORD* t, char* e);

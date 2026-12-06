@@ -6,8 +6,6 @@ void he_FreeAction(char*);
 extern pos14_7f4c00 gm_GameTime;
 
 
-
-
 unsigned short* gm_LookupEntityRecordById(int);
 char* gm_SearchTable67(int);
 char* gm_QueryEntities(int, int, int, int);

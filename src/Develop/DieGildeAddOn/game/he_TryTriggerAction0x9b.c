@@ -23,13 +23,6 @@ struct msg {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
-
 int he_HasNoActiveAction0x9b(ENTITY_RECORD*);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
 #include "Develop/DieGildeAddOn/game/spiel.h"

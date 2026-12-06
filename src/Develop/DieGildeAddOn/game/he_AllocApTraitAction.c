@@ -5,8 +5,6 @@ int cm_SendSetHE(int, char*);
 extern pos14_7f4c00 gm_GameTime;
 
 
-
-
 char* he_StartHandlungSearch(int, int, int, ...);
 char* he_fn_Handlung(void);
 

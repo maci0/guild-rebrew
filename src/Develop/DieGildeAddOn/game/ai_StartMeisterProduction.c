@@ -38,7 +38,7 @@ typedef struct {
 } Req; /* 0x24 */
 
 extern char* lpObjektePROT;  /* +0x41 stride goods records: type byte, name */
- 
+
 extern int ai_ResourceCount;        /* ware count */
 extern int ai_ProductionGoodsCount;        /* building count */
 extern int ai_MeisterDebugState;

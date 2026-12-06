@@ -16,9 +16,6 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 
-
-
-
 extern int gm_LocalPrngState;
 
 __declspec(dllimport) unsigned long __stdcall GetTickCount(void);

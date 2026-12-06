@@ -4,12 +4,6 @@
 #include "entity_record.h"
 
 
-
-
-
-
-
-
 extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

@@ -26,11 +26,6 @@ struct msg {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
 extern pos14_7f4c00 gm_GameTime;
 
 

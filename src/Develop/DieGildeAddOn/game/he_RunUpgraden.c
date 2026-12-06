@@ -16,12 +16,6 @@ struct house {
 /* SIZE 0xe */
 
 
-
-
-
-
-
-
 extern pos14_7f4c00 gm_GameTime;
 extern struct house gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"

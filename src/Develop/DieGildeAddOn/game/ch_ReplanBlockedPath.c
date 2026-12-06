@@ -63,33 +63,33 @@ int ch_ReplanBlockedPath(int a0,int a1,int *a2)
   unsigned int *v11;
   char *v12;
   unsigned int v13;
-  int *v14; 
-  unsigned int v15; 
-  unsigned int v16; 
-  unsigned int v17; 
-  unsigned int v18; 
-  unsigned int v19; 
+  int *v14;
+  unsigned int v15;
+  unsigned int v16;
+  unsigned int v17;
+  unsigned int v18;
+  unsigned int v19;
   int v2;
   unsigned int v20 [95];
   char v21 [4];
-  unsigned int v22; 
-  int *v23; 
-  int *v24; 
+  unsigned int v22;
+  int *v23;
+  int *v24;
   char v25 [2048];
-  unsigned int v26; 
+  unsigned int v26;
   int v27;
   int v28;
   unsigned int *v29;
   unsigned int *v3;
   float v31;
-  float v32; 
-  float v33; 
-  unsigned int v34; 
-  unsigned int v35; 
-  int v36; 
-  int v37; 
-  char v4; 
-  short v5; 
+  float v32;
+  float v33;
+  unsigned int v34;
+  unsigned int v35;
+  int v36;
+  int v37;
+  char v4;
+  short v5;
   int v6;
   unsigned char *v7;
   unsigned int v8;
@@ -139,7 +139,7 @@ int ch_ReplanBlockedPath(int a0,int a1,int *a2)
     do {
       v8 = v11[2];
       if (!v8) break;
-      if (v8 & 2) { 
+      if (v8 & 2) {
         if (*v11 == v15 && (int *)v11[1] == v14)
           goto label_408905;
       }
@@ -255,7 +255,7 @@ label_40892d:
       v27 = v36;
       if (v27 > 3)
         v27 = 3;
-      if (*(int *)(a2[v26] + 0x124)) 
+      if (*(int *)(a2[v26] + 0x124))
         v6 = *(int *)(v28 + 0xf8) - 2;
       else {
         v6 = *(int *)(v28 + 0xf8);
@@ -283,7 +283,7 @@ label_40892d:
       if ((*(int **)(a2[v28] + 0x124)) && (v4 = d3sm_3D2SuperMap(v35,**(int **)(a2[v28] + 0x124) + 0x4c,&v23,&v22,v21), v4)) {
         v34 = 0;
         v27 = v36;
-        ch_MarkGridDiamond(v23,v22,v37,v34,v27 * 2); 
+        ch_MarkGridDiamond(v23,v22,v37,v34,v27 * 2);
       }
     }
     else {
@@ -343,11 +343,11 @@ label_40892d:
       v22 = v26;
       (*(int *)(CH_PATH_RESULT + 8)) = CH_PATH_STORAGE;
       (*(int *)(CH_PATH_RESULT + 4)) = 0x200;
-      if (*(int *)(*(int *)(v35 + 0x24) + (int)(*(int *)(v35 + 0x20) * v15 + (int)v24) * 0x1c) == 0xd) { 
+      if (*(int *)(*(int *)(v35 + 0x24) + (int)(*(int *)(v35 + 0x20) * v15 + (int)v24) * 0x1c) == 0xd) {
         if ((*(int *)(a0 + 0x88) == (int) d3_Universes) || (v27 = 2, d3_CurrentFloor))
           v27 = 5;
         v4 = ch_FindWalkableCell(v35,*(int *)(a0 + 0x34) + 0x4c,v28 + 0x144,v24,v15,&v14,&v26,v36 * v27,*(unsigned int *)(v28 + 0x160) | 1);
-        if (v4) { 
+        if (v4) {
           v24 = v14;
           v15 = v26;
           v8 = v26;

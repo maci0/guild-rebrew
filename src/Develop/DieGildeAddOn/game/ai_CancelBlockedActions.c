@@ -14,13 +14,11 @@ typedef struct Ent {
 #include "Develop/DieGildeAddOn/game/production_goods.h"
 
 
-
-
 /* SIZE 0x58 */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/client_types.h"
- 
+
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);

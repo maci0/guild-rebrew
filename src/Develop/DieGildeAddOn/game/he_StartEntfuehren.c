@@ -6,8 +6,6 @@ char* gm_LookupEntityRecordById(int);
 extern pos14_7f4c00 gm_GameTime;
 
 
-
-
 char* he_StartHandlungSearch(int, int, int, ...);
 char* he_fn_Handlung(void);
 char* gm_StartFilteredEntitySearch(int, int, int);

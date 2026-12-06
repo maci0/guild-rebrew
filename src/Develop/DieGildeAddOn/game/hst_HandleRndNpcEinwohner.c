@@ -2,8 +2,6 @@
 extern char gm_EntityIdField[];
 
 
-
-
 void* gm_LookupEntityRecordById(int);
 void hst_SplitFormatPrefix(char*, char*, char**, int*);
 int atoi(char*);

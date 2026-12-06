@@ -5,11 +5,6 @@
 #pragma pack(push, 1)
 
 
-
-
-
-
-
 /* SIZE 0xe */
 #pragma pack(pop)
 

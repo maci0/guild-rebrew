@@ -31,8 +31,6 @@ char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #endif
 
 
-
-
 /* Steps a change-room event: puts the character's exit object into the new
  * room and queues the walk-in events. */
 /* ADDRESS: GOLDTL 0x004066d0 */

@@ -13,8 +13,6 @@ struct hm_6a2900 {
 extern struct hm_6a2900 gm_DaylightPhaseSchedule[6];
 
 
-
-
 int gm_GetSeason(int);
 
 /* ADDRESS: GOLDDE 0x00513aa0 */

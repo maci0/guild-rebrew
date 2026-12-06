@@ -4,8 +4,6 @@
 #include "Develop/DieGildeAddOn/game/head_set.h"
 
 
-
-
 /* SIZE 0x44 */
 
 

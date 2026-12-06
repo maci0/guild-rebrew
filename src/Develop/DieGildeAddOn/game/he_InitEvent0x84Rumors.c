@@ -4,8 +4,6 @@ extern char he_RumorMessageOrder[];
 extern pos14_7f4c00 gm_GameTime;
 
 
-
-
 char* he_StartHandlungSearch(int, int, int, ...);
 void gm_GenerateShuffledIndices(int, char*);
 

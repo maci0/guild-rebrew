@@ -39,9 +39,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
 extern pos14_7f4c00 gm_GameTime;
 
 extern char s_6acd1c[];

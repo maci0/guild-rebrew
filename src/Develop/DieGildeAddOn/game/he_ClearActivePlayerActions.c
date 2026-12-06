@@ -21,8 +21,6 @@ struct msg {
 };
 
 
-
-
 char* he_StartHandlungSearch(int, int, int, ...);
 void he_FreeAction(char*);
 void cm_SendCopyEntityData(struct msg*);

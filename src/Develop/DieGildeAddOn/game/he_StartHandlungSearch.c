@@ -6,9 +6,6 @@
 #include "Develop/DieGildeAddOn/game/he_action.h"
 
 
-
-
-
 #include "Develop/client_types.h"
 
 extern HE_ACTION* he_HandlungSearchCursor;

@@ -199,8 +199,6 @@ void vfs_ToSlashes(char*);
 int d3_RemoveObjectAnim(char*);
 
 
-
-
 D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
 void d3_InvalidateSubTreeFlags(char*, int);
 void ch_PreloadCharacterMotions(char*, int, ...);

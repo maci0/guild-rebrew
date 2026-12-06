@@ -104,16 +104,6 @@ void ob_HandleBepflanzung(char* gebaeude)
 	unsigned char color[4];
 
 
-
-
-
-
-
-
-
-
-
-
 	char v14[256];
 	char v15[256];
 

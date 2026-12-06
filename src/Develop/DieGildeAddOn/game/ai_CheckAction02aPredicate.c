@@ -4,11 +4,6 @@
 #include "entity_record.h"
 
 
-
-
-
-
-
 extern float flt_77_0;
 extern float flt_60_0_ai;
 

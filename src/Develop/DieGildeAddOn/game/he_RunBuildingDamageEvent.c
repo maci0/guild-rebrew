@@ -5,13 +5,6 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
-
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 unsigned char* gm_StartFilteredEntitySearch(int, int, unsigned short);
 unsigned char* gm_AddObjekt(void);

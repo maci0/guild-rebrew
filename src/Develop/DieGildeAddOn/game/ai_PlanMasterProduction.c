@@ -30,8 +30,6 @@ void ai_MeisterTrade(int, int);
 void ai_DispatchMeisterAction(void *);
 
 
-
-
 typedef struct {
 	int v[0x10];
 } MEISTER_COPY_BLK64;

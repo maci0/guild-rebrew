@@ -5,10 +5,6 @@
 /* SIZE 0xe */
 
 
-
-
-
-
 #pragma pack()
 
 
@@ -29,14 +25,6 @@ struct ACTION_MSG {
 
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
-
-
-
-
 
 
 #include <string.h>

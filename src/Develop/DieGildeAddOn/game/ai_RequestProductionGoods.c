@@ -3,7 +3,7 @@
 /* SIZE 0x58 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
- 
+
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 void cm_RequestClearLagerslot(int, int);

@@ -5,8 +5,6 @@ void he_FreeAction(char*);
 extern pos14_7f4c00 gm_GameTime;
 
 
-
-
 unsigned short* gm_LookupEntityRecordById(int);
 void he_AssignActionSlot(int, int, int, char*);
 void gm_AddTime(pos14_7f4c00*, int, int, int);

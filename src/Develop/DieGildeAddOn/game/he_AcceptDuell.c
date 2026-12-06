@@ -4,8 +4,6 @@ void cm_SendSetHE(int, char*);
 #include "Develop/client_types.h"
 
 
-
-
 void cm_RequestChangeBits(int, int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);

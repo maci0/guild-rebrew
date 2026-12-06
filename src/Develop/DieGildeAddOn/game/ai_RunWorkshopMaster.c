@@ -17,15 +17,6 @@ typedef struct {
 #include "production_goods.h"
 
 
-
-
-
-
-
-
-
-
-
 /* SIZE 0x40, resource entry */
 typedef struct {
 	int id;				/* +0x00 */
@@ -42,7 +33,7 @@ typedef struct {
 
 extern char* lpObjektePROT;			/* entity type table, entry stride 0x41 */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
- 
+
 extern int ai_ProductionGoodsCount;			/* production entry count */
 extern char g_100b0c4[];		/* resource entry table, stride 0x40 */
 extern int ai_ResourceCount;			/* resource entry count */

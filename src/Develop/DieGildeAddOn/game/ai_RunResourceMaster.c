@@ -64,7 +64,7 @@ typedef struct Msg {
 } Msg;
 #pragma pack(pop)
 
- 
+
 extern Ent gm_EntitySlotTable[];
 extern unsigned char* lpGebaeudePROT;
 extern char* lpObjektePROT;

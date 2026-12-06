@@ -6,8 +6,6 @@ int cm_SendSetHE(int, char*);
 extern pos14_7f4c00 gm_GameTime;
 
 
-
-
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void gm_TryRecordCrime(int, int, int, int, int);
 

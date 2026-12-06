@@ -41,8 +41,6 @@ float gm_GetEntityHealth(ENTITY_HEALTH_OBJ* p)
 }
 
 
-
-
 typedef struct
 {
 	unsigned short id;

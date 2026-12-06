@@ -5,8 +5,6 @@ void he_FreeAction(char*);
 extern pos14_7f4c00 gm_GameTime;
 
 
-
-
 char* gm_StartFilteredEntitySearch(int, int, int);
 int cm_SendSetHE(int, char*);
 typedef struct Bld57aa Bld57aa;

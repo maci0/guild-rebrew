@@ -19,8 +19,6 @@ struct msg {
 };
 
 
-
-
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDE 0x005357e0 */

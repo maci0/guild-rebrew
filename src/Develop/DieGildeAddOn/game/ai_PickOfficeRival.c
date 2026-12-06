@@ -1,13 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
-
 typedef struct Rec18 {
 	char pad0[8];
 	unsigned char x8;

@@ -13,15 +13,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
-
-
-
 int amt_GetRoleTemplate(int, rec18*);
 unsigned short gm_RandomMod(int);
 void amt_AdjustOfficeHoldersFavor(ENTITY_RECORD*, int, int);

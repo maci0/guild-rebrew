@@ -24,14 +24,6 @@ struct msg {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-
-
-
-
-
-
-
-
 char* he_StartHandlungSearch(int, int, int, ...);
 void he_FreeAction(char*);
 void cm_SendCopyEntityData(struct msg*);

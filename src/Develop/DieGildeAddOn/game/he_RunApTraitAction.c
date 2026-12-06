@@ -6,20 +6,11 @@
 #pragma pack(push, 1)
 
 
-
-
-
-
-
 /* SIZE 0xe */
 #pragma pack(pop)
 
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-
-
-
-
 
 
 extern pos14_7f4c00 gm_GameTime;

@@ -3,11 +3,6 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
 
-
-
-
-
-
 typedef struct {
 	char pad0[0x164];
 	unsigned char stat;

@@ -8,8 +8,6 @@ extern unsigned char* lpGebaeudePROT;
 extern int vfs_RootDir;
 
 
-
-
 int vfs_ResolvePath(char* a, int b, int c, char* out);
 int gm_CalcBuildingCost(int a, int b);
 char* _strupr(char* s);
@@ -21,7 +19,7 @@ void cm_SendCopyEntityData(int a1);
 extern char str_sgebaeude_s_c_ogr[22];
 extern char str_sgebaeude_s_ogr[19];
 extern char str_amt_ExecGebaeudeBauen_Keine_Group_fuer_s_gefunde[53];
-extern char str_sgebaeude_s_ogr[]; 
+extern char str_sgebaeude_s_ogr[];
 extern char d3_GroupsPath[256];
 
 void ReportClientMessage(const char*);
@@ -48,18 +46,6 @@ int amt_ExecGebaeudeBauen(int a0, char* a1, char* a2)
 	char path[260];
 	char resolvedPath[256];
 	char event[0xf8];
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 	int v3;
