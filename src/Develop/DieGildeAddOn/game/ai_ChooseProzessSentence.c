@@ -1,11 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-typedef struct Stat {
-	int v[9];
-} Stat;
-// SIZE 0x24
-
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 char* gm_LookupEntityRecordById(int id);
 float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 
@@ -13,7 +9,7 @@ float gm_CalcEntityFavor(unsigned int a0, unsigned int a1, unsigned int a2);
 /* ADDRESS: GOLDDE 0x00482b30 */
 int ai_ChooseProzessSentence(unsigned short* home, char* p)
 {
-	Stat st;
+	GM_LAW_ENTRY st;
 	int r;
 	float f;
 	float d;
@@ -21,7 +17,7 @@ int ai_ChooseProzessSentence(unsigned short* home, char* p)
 
 	r = gm_CalcProzessBasePenalty(p);
 	gm_GetLawEntry(0, &st);
-	f = (5.0f - st.v[6]) * 0.1f + 0.7f;
+	f = (5.0f - st.value) * 0.1f + 0.7f;
 	q = gm_LookupEntityRecordById(*(int*) (p + 0x18));
 	d = gm_CalcEntityFavor(((ENTITY_SLOT*) q)->entity_index.u16, *home, 1);
 	if (!(d > f * 66.666f)) {

@@ -17,13 +17,6 @@ struct msg {
 	char pad60[0x98];
 };
 
-// SIZE 0x24
-struct stats {
-	char pad0[0x18];
-	int level;
-	char pad1c[8];
-};
-
 extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
 
@@ -34,6 +27,7 @@ unsigned short gm_RandomMod(int);
 void* he_StartHandlungSearch(int, ...);
 char* gm_StartFilteredEntitySearch(int, ...);
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 int gm_CalculateGebaeudeValue(char*, int);
 float gm_RandomFloat01(void);
 void cm_SendCopyEntityData(struct msg*);
@@ -42,7 +36,7 @@ void cm_SendCopyEntityData(struct msg*);
 void he_TriggerLeaseOffer(void)
 {
 	char* cand[3];
-	struct stats info;
+	GM_LAW_ENTRY info;
 	struct msg m;
 	char* a;
 	char* b;
@@ -80,7 +74,7 @@ void he_TriggerLeaseOffer(void)
 	idx = gm_RandomMod(n);
 	gm_GetLawEntry(7, &info);
 	pick = cand[idx];
-	amount = ((*(int*) (pick + 0x65) + *(int*) (pick + 0x69)) * (((5 - info.level) * 0.1f + flt_0_7) * flt_0_5));
+	amount = ((*(int*) (pick + 0x65) + *(int*) (pick + 0x69)) * (((5 - info.value) * 0.1f + flt_0_7) * flt_0_5));
 	m.kind = 0x67;
 	m.when = gm_GameTime;
 	m.player = *(int*) (gm_CityEntity + 4);
