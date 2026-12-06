@@ -8,10 +8,9 @@ void SetMasterVolume(int vol);
 
 #if defined(REBREW_GOLD)
 /* Gold uses independently bound stream wrappers and its native fade-duration global. */
-int fcn_0042c010(int handle, int paused);
-int fcn_0042c050(int handle, int volume);
-#define msx_PauseStream fcn_0042c010
-#define msx_SetStreamVolume fcn_0042c050
+#include "msx_handle_ops.h"
+#define msx_PauseStream msx_PauseStreamChecked
+#define msx_SetStreamVolume msx_SetStreamVolumeChecked
 #define msx_TrackFadeDuration (*(int*) 0x005f74c0)
 #endif
 

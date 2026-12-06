@@ -1,9 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/Msx/msx_handle_ops.h"
 typedef void (__stdcall *AIL_END_SAMPLE_FN)(int);
 
 /* ADDRESS: GOLD 0x0042bd90 */
-int msx_EndSampleGold(int sampleHandle)
+int msx_EndSampleChecked(int sampleHandle)
 {
 	int r;
 

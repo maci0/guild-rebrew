@@ -1,8 +1,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Msx/msx_handle_ops.h"
 extern int* msx_WaveDrivers[16];
 /* ADDRESS: GOLD 0x0042c2c0 */
 
-int msx_FindStreamIndexGold(int streamHandle)
+int msx_FindRegisteredStreamIndex(int streamHandle)
 {
 	int i;
 	int j;

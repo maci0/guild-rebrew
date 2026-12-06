@@ -1,16 +1,17 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Unassigned/unassigned.h"
-typedef void (__stdcall *F)(int, int);
+#include "Develop/Units/Msx/msx_handle_ops.h"
+typedef void (__stdcall *AIL_SET_STREAM_VOLUME_FN)(int, int);
 
 /* ADDRESS: GOLD 0x0042c050 */
-int fcn_0042c050(int a1, int a2)
+int msx_SetStreamVolumeChecked(int streamHandle, int volume)
 {
 	int r;
 
 	r = 0;
 	if (msx_Initialized != 0) {
-		if (msx_FindStreamIndexGold(a1) >= 0) {
-			(*(F *)0x5eb33c)(a1, a2);
+		if (msx_FindRegisteredStreamIndex(streamHandle) >= 0) {
+			(*(AIL_SET_STREAM_VOLUME_FN *)0x5eb33c)(streamHandle, volume);
 		} else {
 			r = -1;
 		}

@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Unassigned/unassigned.h"
+#include "Develop/Units/Msx/msx_handle_ops.h"
 typedef void (__stdcall *F)(int, int);
 
 /* ADDRESS: GOLD 0x0042c0d0 */
@@ -9,7 +10,7 @@ int msx_SetStreamPosition(int a1, int a2)
 
 	r = 0;
 	if (msx_Initialized != 0) {
-		if (msx_FindStreamIndexGold(a1) >= 0) {
+		if (msx_FindRegisteredStreamIndex(a1) >= 0) {
 			(*(F *)0x5eb330)(a1, a2);
 		} else {
 			r = -1;
