@@ -153,3 +153,21 @@ def test_conditional_include_does_not_cover_other_branches(tmp_path: Path) -> No
     assert res.returncode == 0, res.stderr
     assert json.loads(res.stdout)["total_removed"] == 0
     assert c_file.read_text(encoding="utf-8") == original
+
+
+def test_conditional_header_decl_not_treated_as_unconditional(tmp_path: Path) -> None:
+    hdr = tmp_path / "unguarded.h"
+    hdr.write_text(
+        "#if !defined(REBREW_GOLD)\n" "extern int g_not_gold;\n" "#endif\n",
+        encoding="utf-8",
+    )
+    c_file = tmp_path / "gold_user.c"
+    original = (
+        '#include "unguarded.h"\n' "extern int g_not_gold;\n" "int f(void) { return g_not_gold; }\n"
+    )
+    c_file.write_text(original, encoding="utf-8")
+
+    res = _run_tool(["--apply", "--json", "-j", "1", str(c_file)], cwd=tmp_path)
+    assert res.returncode == 0, res.stderr
+    assert json.loads(res.stdout)["total_removed"] == 0
+    assert c_file.read_text(encoding="utf-8") == original

@@ -453,6 +453,15 @@ def _resolve_header(inc: str, c_path: Path, root: Path) -> Path | None:
     return None
 
 
+def _is_unconditional_in_header(pp_path: tuple[tuple[str, int], ...]) -> bool:
+    if not pp_path:
+        return True
+    if len(pp_path) == 1:
+        cond, branch = pp_path[0]
+        return branch == 0 and cond.startswith("ifndef ") and "REBREW_" not in cond
+    return False
+
+
 def _load_header_decls(header_path: Path, cache: dict[Path, dict[str, str]]) -> dict[str, str]:
     """Return ``normalized_sig -> header_rel`` for unconditional decls in ``header_path``."""
     if header_path in cache:
@@ -460,11 +469,9 @@ def _load_header_decls(header_path: Path, cache: dict[Path, dict[str, str]]) -> 
     txt = header_path.read_text(encoding="utf-8", errors="replace")
     toks = tokenize_c(txt)
     decls = find_declarations(toks, top_level_only=True)
-    # Only consider declarations at pp_depth <= 1 (e.g. inside the header's own #ifndef GUARD)
-    # where branch_index == 0 so we don't match #if defined(REBREW_GOLD)-only items unconditionally.
     out: dict[str, str] = {}
     for d in decls:
-        if len(d.pp_path) <= 1 and all(b == 0 for _, b in d.pp_path):
+        if _is_unconditional_in_header(d.pp_path):
             out[d.normalized] = str(header_path)
     cache[header_path] = out
     return out
