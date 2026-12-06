@@ -34,7 +34,6 @@ struct link_403ce0 {
 };
 
 extern float flt_0_0;
-extern float flt_70_0;
 
 struct link_403ce0* m_alloc(int size, const char* tag);
 void d3_SetNodePosition(struct node_403ce0*, float*);

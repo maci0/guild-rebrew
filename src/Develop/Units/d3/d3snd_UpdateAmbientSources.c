@@ -43,7 +43,6 @@ extern int d3snd_AmbientVoiceSlotB;
 extern volatile int gm_GameTicks;
 extern int d3snd_AmbientLastUpdateTick;
 extern float flt_1_0;
-extern float flt_0_0;
 extern float flt_0_0005;
 extern float flt_63_0;
 extern float d3_TwoPi;

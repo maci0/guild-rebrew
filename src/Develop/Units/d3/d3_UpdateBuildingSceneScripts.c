@@ -13,7 +13,6 @@ extern char* lpObjektePROT;
 typedef struct JobProto { unsigned char kind; unsigned char rest[0x24c]; } JobProto;
 extern unsigned int d3_LastSceneScriptTick;
 
-extern float gm_BuildingOpenHours[];
 extern float gm_BuildingCloseHours[];
 extern int vfs_RootDir;
 

@@ -2,7 +2,6 @@
 #include "Develop/Units/d3/d3_draw_part_tl.h"
 extern int d3_FrameUpdatedObjectCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float flt_0_125;
 
 int d3_SelectObjectLod(unsigned int a0);
 void d3_UpdateObjectCameraTransform(unsigned int a0, char* a1, int a2);

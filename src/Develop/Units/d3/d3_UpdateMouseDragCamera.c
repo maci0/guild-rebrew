@@ -3,7 +3,6 @@
 #include "Develop/Units/d3/d3_object.h"
 /* Scene camera; inferred owner in d3_camera.h. */
 
-extern double dbl_two_pi;
 extern double dbl_2_5;
 extern double dbl_neg_1_0;
 extern float flt_0_0;

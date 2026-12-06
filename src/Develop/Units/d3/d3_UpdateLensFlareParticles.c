@@ -1,9 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-extern float flt_0_59;
-extern float flt_0_61;
-extern float flt_neg_0_37;
-extern float flt_4_8;
 extern double dbl_9_6;
 
 int rand(void);

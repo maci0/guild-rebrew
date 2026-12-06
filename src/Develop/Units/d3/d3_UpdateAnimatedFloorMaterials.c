@@ -3,12 +3,8 @@
 
 extern char* d3_TextureBank;
 extern int g_662ea8[];
-extern double dbl_two_pi;
-extern double dbl_2_7;
 extern double dbl_2_4;
-extern double dbl_pi;
 extern double dbl_2_5;
-extern double dbl_2_2;
 extern double dbl_2_6;
 
 int d3_FindTextureVariant(int, int);

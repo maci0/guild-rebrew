@@ -32,11 +32,6 @@ void sb_StopVoice(int* voice, int a2);
 int _ftol(void);
 int rand(void);
 
-extern float flt_500_0;
-extern float flt_1_0;
-extern float flt_inv_32767;
-extern float flt_127_0;
-extern float flt_350_0;
 
 #define dbl_2600 2600.0f
 #define flt_889 88.9f

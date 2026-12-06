@@ -13,10 +13,8 @@ typedef struct {
 extern char txt_ResourceOutputDir[];
 extern char txt_TextSourceDir[];
 extern char txt_HeaderFileName[];
-extern char g_13350d0[];
 extern char txt_TextRecords[][0x50];
 #include "Develop/Units/vfs/txt_text_entries.h"
-extern int g_14b731c[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_empty[];
 extern int txt_LabelCount;

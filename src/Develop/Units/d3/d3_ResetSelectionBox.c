@@ -3,8 +3,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 extern int d3_SelectionBoxActive; /* 0x00760440 */
-extern float flt_0_0;
-extern double dbl_1_0_alt;
 
 void d3_ResetSelectionBox(void)
 {

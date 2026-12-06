@@ -11,7 +11,6 @@ extern char io_ShiftKeyDown;
 extern char g_14cf71d;
 extern char d3_DebugMouseAxisXEnabled;
 extern char d3_DebugMouseAxisYEnabled;
-extern char d3_QuadViewEnabled;
 extern int d3_DebugObjLastMouseX;
 extern int d3_DebugObjLastMouseY;
 extern int d3_DebugObjLeftDragActive;

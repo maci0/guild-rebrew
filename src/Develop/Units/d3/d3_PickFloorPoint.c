@@ -17,8 +17,6 @@ extern void* d3_ActiveCamera;
 extern char d3_D3DViewport[];
 extern float d3_ProjectionMatrix[16];
 extern float d3_FrameMaxDepth;
-extern float flt_1_0;
-extern float flt_0_0;
 
 double sqrt(double);
 float* __stdcall fcn_005ec410(float*, float, float, float);

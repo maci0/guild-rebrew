@@ -17,7 +17,6 @@ extern int d2_MaxTextureSize;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_TextureSurfaceCount;
 extern int d2_TextureMemoryBytes;
-extern char g_772c44[];
 
 void* m_alloc(int, char*);
 void m_FreeTracked(void*);
