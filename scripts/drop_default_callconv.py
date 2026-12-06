@@ -381,7 +381,10 @@ def _header_includes_windows(
             if im:
                 inc = im.group(2).replace("\\", "/")
                 low = inc.lower()
-                if low in config.direct_windows_headers or Path(low).name in config.direct_windows_headers:
+                if (
+                    low in config.direct_windows_headers
+                    or Path(low).name in config.direct_windows_headers
+                ):
                     found = True
                     break
                 target = _resolve_include(rp, inc, root, config)
@@ -546,9 +549,7 @@ def discover_win32_callbacks_and_macros(
         if not has_trigger:
             continue
         file_texts[path] = text
-        code_tokens = [
-            t for t in tokenize_c(text) if t.kind not in ("comment",)
-        ]
+        code_tokens = [t for t in tokenize_c(text) if t.kind not in ("comment",)]
         n = len(code_tokens)
         for idx, tok in enumerate(code_tokens):
             if tok.kind != "ident":
@@ -608,7 +609,11 @@ def discover_win32_callbacks_and_macros(
             for idx, tok in enumerate(code_tokens):
                 if tok.kind == "ident" and tok.text in cc_macro_defs:
                     # Skip the `#define <MACRO>` line itself.
-                    if idx >= 2 and code_tokens[idx - 1].text == "define" and code_tokens[idx - 2].text == "#":
+                    if (
+                        idx >= 2
+                        and code_tokens[idx - 1].text == "define"
+                        and code_tokens[idx - 2].text == "#"
+                    ):
                         continue
                     if (
                         idx + 2 < n
@@ -866,8 +871,12 @@ def plan_file_edits(
     tokens = tokenize_c(text)
     code_tokens = [t for t in tokens if t.kind != "comment"]
 
-    cdecl_count = sum(1 for t in code_tokens if t.kind == "ident" and t.text in config.default_tokens)
-    stdcall_count = sum(1 for t in code_tokens if t.kind == "ident" and t.text in config.stdcall_tokens)
+    cdecl_count = sum(
+        1 for t in code_tokens if t.kind == "ident" and t.text in config.default_tokens
+    )
+    stdcall_count = sum(
+        1 for t in code_tokens if t.kind == "ident" and t.text in config.stdcall_tokens
+    )
 
     if cdecl_count == 0 and stdcall_count == 0:
         return [], 0, 0
@@ -1128,9 +1137,7 @@ def run_cli(argv: list[str] | None = None) -> int:
         prefix = "APPLIED" if args.apply else ("CHECK" if args.check else "WOULD_CHANGE")
         for r in changed_reports:
             rel = (
-                r.path.relative_to(root).as_posix()
-                if r.path.is_relative_to(root)
-                else str(r.path)
+                r.path.relative_to(root).as_posix() if r.path.is_relative_to(root) else str(r.path)
             )
             print(
                 f"{prefix} {rel}: __cdecl {r.cdecl_before} -> {r.cdecl_after}, "

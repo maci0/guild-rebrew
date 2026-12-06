@@ -12,6 +12,7 @@ import platform
 import sys
 import sysconfig
 from importlib.metadata import distribution
+from pathlib import Path
 
 import pytest
 
@@ -63,5 +64,5 @@ def test_qualified_flirt_module_hash() -> None:
     assert files is not None
     matches = [entry for entry in files if entry.as_posix().endswith(relative)]
     assert [entry.as_posix() for entry in matches] == [relative]
-    found = hashlib.sha256(matches[0].locate().read_bytes()).hexdigest()
+    found = hashlib.sha256(Path(matches[0].locate()).read_bytes()).hexdigest()
     assert found == digest

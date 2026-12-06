@@ -11,9 +11,7 @@ and reads configuration from ``scripts/consolidate_decls.toml``.
 from __future__ import annotations
 
 import argparse
-import os
 import re
-import sys
 import tomllib
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -139,7 +137,7 @@ def eval_pp_condition(directive: str, defines: dict[str, int]) -> bool:
     tokens = _PP_TOK_RE.findall(expr)
     try:
         return bool(_PpParser(tokens, defines).parse())
-    except (IndexError, ValueError):
+    except IndexError, ValueError:
         return False
 
 
@@ -596,7 +594,9 @@ def normalize_param_type(param: str, keywords: frozenset[str]) -> str:
         elif args_raw == "void":
             args_n = "void"
         else:
-            args_n = ", ".join(normalize_param_type(a, keywords) for a in _split_top_level(args_raw))
+            args_n = ", ".join(
+                normalize_param_type(a, keywords) for a in _split_top_level(args_raw)
+            )
         return f"{ret_n} ({cc} *)({args_n})"
 
     # Regular parameter: strip trailing parameter name if preceded by a type
@@ -639,7 +639,9 @@ def normalize_var_type(base: str, stars: str, arr: str) -> str:
     return f"{b}{a}"
 
 
-def normalize_fnptr_var(ret: str, cc: str, args_raw: str, arr: str, keywords: frozenset[str]) -> str:
+def normalize_fnptr_var(
+    ret: str, cc: str, args_raw: str, arr: str, keywords: frozenset[str]
+) -> str:
     """Normalize a function-pointer variable type."""
     ret_n = _norm_base_specifiers(ret)
     cc_n = cc or "__cdecl"
@@ -753,7 +755,11 @@ def _parse_top_level_statements(
         stmt_buf = []
         stmt_start_line = None
 
-        if not joined or joined.startswith(("typedef ", "struct ", "union ", "enum ")) and "{" in joined:
+        if (
+            not joined
+            or joined.startswith(("typedef ", "struct ", "union ", "enum "))
+            and "{" in joined
+        ):
             return
         if joined.startswith("typedef "):
             return
@@ -776,7 +782,9 @@ def _parse_top_level_statements(
                 if m_var and not is_static:
                     name = m_var.group("name")
                     if name not in keywords:
-                        nt = normalize_var_type(m_var.group("base"), m_var.group(2), m_var.group("arr"))
+                        nt = normalize_var_type(
+                            m_var.group("base"), m_var.group(2), m_var.group("arr")
+                        )
                         decls.append(
                             ParsedDecl(
                                 kind="var_def",
@@ -1192,11 +1200,13 @@ def scan_headers(
                     guarded_map[d.name] |= gms
 
         inc_win = bool(
-            re.search(r'^\s*#\s*include\s*[<"](?:windows|winsock|winsock2|d3d8)\.h[>"]', text, re.I | re.M)
+            re.search(
+                r'^\s*#\s*include\s*[<"](?:windows|winsock|winsock2|d3d8)\.h[>"]', text, re.I | re.M
+            )
         )
         if inc_win:
             def_types |= _WIN32_COMMON_TYPES
-        if re.search(r'^\s*#\s*include\s*<stdio\.h>', text, re.I | re.M):
+        if re.search(r"^\s*#\s*include\s*<stdio\.h>", text, re.I | re.M):
             def_types.add("FILE")
 
         headers[rel_src] = HeaderInfo(
@@ -1279,10 +1289,10 @@ def dir_to_module_header(rel_dir_in_src: str, cfg: ToolConfig) -> str:
     best_prefix = ""
     best_hdr = ""
     for prefix, hdr in cfg.module_headers.items():
-        if rel_dir_in_src == prefix or rel_dir_in_src.startswith(prefix + "/"):
-            if len(prefix) > len(best_prefix):
-                best_prefix = prefix
-                best_hdr = hdr
+        matches = rel_dir_in_src == prefix or rel_dir_in_src.startswith(prefix + "/")
+        if matches and len(prefix) > len(best_prefix):
+            best_prefix = prefix
+            best_hdr = hdr
     if best_hdr:
         return best_hdr
     leaf = Path(rel_dir_in_src).name.split(".", 1)[0].lower()
@@ -1684,7 +1694,9 @@ def parse_c_files(
 
         has_dllimport = "__declspec(dllimport)" in text or "__declspec( dllimport )" in text
         has_win_inc = bool(
-            re.search(r'^\s*#\s*include\s*[<"](?:windows|winsock|winsock2|d3d8)\.h[>"]', text, re.I | re.M)
+            re.search(
+                r'^\s*#\s*include\s*[<"](?:windows|winsock|winsock2|d3d8)\.h[>"]', text, re.I | re.M
+            )
         )
 
         result[rel_root] = SourceFileInfo(
@@ -1778,10 +1790,12 @@ def build_module_additions(
                     continue
                 if not (d.active_targets & overlap):
                     continue
-                if d.kind in ("var_extern", "proto", "func_def", "var_def"):
-                    if d.norm_type and d.norm_type != norm_type:
-                        return True
-            other_incs = tuple(sorted(ih for ih in (inc_file.all_includes or inc_file.includes) if ih != hdr_rel))
+                declares = d.kind in ("var_extern", "proto", "func_def", "var_def")
+                if declares and d.norm_type and d.norm_type != norm_type:
+                    return True
+            other_incs = tuple(
+                sorted(ih for ih in (inc_file.all_includes or inc_file.includes) if ih != hdr_rel)
+            )
             if other_incs:
                 if other_incs not in other_hdr_cache:
                     other_hdr_cache[other_incs] = header_closure(list(other_incs), headers)[0]
@@ -1814,7 +1828,9 @@ def build_module_additions(
     additions: dict[str, list[tuple[str, str, bool, list[str]]]] = defaultdict(list)
     added_names_per_hdr: dict[str, set[str]] = defaultdict(set)
     rec_hdr_map = record_type_headers or {}
-    needed_rec_includes: dict[str, set[str]] = extra_includes_out if extra_includes_out is not None else defaultdict(set)
+    needed_rec_includes: dict[str, set[str]] = (
+        extra_includes_out if extra_includes_out is not None else defaultdict(set)
+    )
 
     def _check_vis_with_records(hdr_rel: str, raw_decl: str) -> tuple[bool, list[str], list[str]]:
         if hdr_rel in headers:
@@ -1847,7 +1863,9 @@ def build_module_additions(
         sig = next(iter(sigs))
         def_files_set = {rel for rel, _ in defs}
         # Only place in module header if prototyped in another .c file with matching signature
-        if not any(d.norm_type == sig and rel not in def_files_set for rel, d in c_protos_by_name[name]):
+        if not any(
+            d.norm_type == sig and rel not in def_files_set for rel, d in c_protos_by_name[name]
+        ):
             continue
         # Pick owning module from first defining file under src/
         owner_files = sorted(rel for rel, _ in defs)
@@ -1860,7 +1878,7 @@ def build_module_additions(
 
         def_targets = frozenset().union(*(d.active_targets for _, d in defs))
         client_only = bool(client_mods) and not bool(def_targets & server_mods)
-        needed_targets = frozenset(client_mods) if client_only else all_mod_names
+        needed_targets = frozenset(client_mods) if client_only else frozenset(all_mod_names)
 
         present, h_conflict = already_in_header_or_deps(hdr_rel, name, sig, needed_targets)
         if present or h_conflict:
@@ -1883,7 +1901,10 @@ def build_module_additions(
 
     # 2. Data globals
     candidate_var_names = sorted(
-        set(data_by_target.keys()) | set(var_defs_by_name.keys()) | set(c_externs_by_name.keys()) | set(decisions.keys())
+        set(data_by_target.keys())
+        | set(var_defs_by_name.keys())
+        | set(c_externs_by_name.keys())
+        | set(decisions.keys())
     )
     for name in candidate_var_names:
         if name in cfg.skip_header_symbols:
@@ -1941,7 +1962,9 @@ def build_module_additions(
                         raw_decl = d.raw_decl
                         break
                 if not raw_decl:
-                    raw_decl = f"extern {ext_items[0][1].raw_base_type} {ext_items[0][1].raw_declarator};"
+                    raw_decl = (
+                        f"extern {ext_items[0][1].raw_base_type} {ext_items[0][1].raw_declarator};"
+                    )
 
         if not raw_decl or not norm_t:
             continue
@@ -1950,51 +1973,64 @@ def build_module_additions(
             owner_set = {rel for rel, _ in var_defs_by_name.get(name, [])}
             if name in data_owner_files:
                 owner_set.add(data_owner_files[name])
-            if not any(d.norm_type == norm_t and rel not in owner_set for rel, d in c_externs_by_name.get(name, [])):
+            if not any(
+                d.norm_type == norm_t and rel not in owner_set
+                for rel, d in c_externs_by_name.get(name, [])
+            ):
                 continue
 
         # Determine owning module header: C def -> rebrew-data.toml file -> prefix
-        hdr_rel: str | None = None
+        var_hdr: str | None = None
         if name in var_defs_by_name:
             owner_rel = sorted(rel for rel, _ in var_defs_by_name[name])[0]
             owner_dir = Path(owner_rel).relative_to("src").parent.as_posix()
             if owner_dir not in (".", "Develop", "bss_layout", "crt_region"):
-                hdr_rel = dir_to_module_header(owner_dir, cfg)
+                var_hdr = dir_to_module_header(owner_dir, cfg)
         elif name in data_owner_files and data_owner_files[name].startswith("src/"):
             owner_dir = Path(data_owner_files[name]).relative_to("src").parent.as_posix()
             if owner_dir not in (".", "Develop", "bss_layout", "crt_region"):
-                hdr_rel = dir_to_module_header(owner_dir, cfg)
+                var_hdr = dir_to_module_header(owner_dir, cfg)
         else:
-            hdr_rel = name_to_module_header_by_prefix(name, cfg)
+            var_hdr = name_to_module_header_by_prefix(name, cfg)
 
-        if not hdr_rel or hdr_rel in ("rebrew_globals.h", "Develop/rebrew_globals.h", "Develop/crt_globals.h"):
+        if not var_hdr or var_hdr in (
+            "rebrew_globals.h",
+            "Develop/rebrew_globals.h",
+            "Develop/crt_globals.h",
+        ):
             continue
 
         # Determine whether client-only
-        ext_targets = frozenset().union(*(d.active_targets for _, d in c_externs_by_name.get(name, [])))
-        def_targets = frozenset().union(*(d.active_targets for _, d in var_defs_by_name.get(name, [])))
+        ext_targets = frozenset().union(
+            *(d.active_targets for _, d in c_externs_by_name.get(name, []))
+        )
+        def_targets = frozenset().union(
+            *(d.active_targets for _, d in var_defs_by_name.get(name, []))
+        )
         data_targets = frozenset(data_by_target.get(name, {}).keys())
         used_targets = ext_targets | def_targets | data_targets
-        client_only = bool(client_mods) and bool(used_targets) and not bool(used_targets & server_mods)
-        needed_targets = frozenset(client_mods) if client_only else all_mod_names
+        client_only = (
+            bool(client_mods) and bool(used_targets) and not bool(used_targets & server_mods)
+        )
+        needed_targets = frozenset(client_mods) if client_only else frozenset(all_mod_names)
 
-        present, h_conflict = already_in_header_or_deps(hdr_rel, name, norm_t, needed_targets)
+        present, h_conflict = already_in_header_or_deps(var_hdr, name, norm_t, needed_targets)
         if present or h_conflict:
             continue
-        if name in added_names_per_hdr[hdr_rel]:
+        if name in added_names_per_hdr[var_hdr]:
             continue
 
-        vis_ok, fwd_structs, rec_incs = _check_vis_with_records(hdr_rel, raw_decl)
+        vis_ok, fwd_structs, rec_incs = _check_vis_with_records(var_hdr, raw_decl)
         if not vis_ok:
             continue
 
-        if header_has_conflict_with_existing_includers(hdr_rel, name, norm_t, needed_targets):
+        if header_has_conflict_with_existing_includers(var_hdr, name, norm_t, needed_targets):
             continue
 
-        additions[hdr_rel].append((name, raw_decl, client_only, fwd_structs))
-        added_names_per_hdr[hdr_rel].add(name)
+        additions[var_hdr].append((name, raw_decl, client_only, fwd_structs))
+        added_names_per_hdr[var_hdr].add(name)
         for rh in rec_incs:
-            needed_rec_includes[hdr_rel].add(rh)
+            needed_rec_includes[var_hdr].add(rh)
 
     return dict(additions)
 
@@ -2100,7 +2136,9 @@ def rewrite_c_file(
         list(info.includes), headers, virtual_header_includes
     )
 
-    def covered_by(decl_map: dict[str, list[tuple[str, frozenset[str]]]], name: str, norm_t: str) -> bool:
+    def covered_by(
+        decl_map: dict[str, list[tuple[str, frozenset[str]]]], name: str, norm_t: str
+    ) -> bool:
         covered: set[str] = set()
         for h_nt, h_tgs in decl_map.get(name, []):
             if h_nt == norm_t:
@@ -2132,13 +2170,9 @@ def rewrite_c_file(
             return False
         if d.name in conflicts and d.name not in decisions:
             return False
-        if d.pp_block_id is not None and (d.pp_block_id, d.name) not in agreeing_pp_names:
-            return False
-        return True
+        return d.pp_block_id is None or (d.pp_block_id, d.name) in agreeing_pp_names
 
-    already_hdr_files = header_closure_files(
-        list(info.includes), headers, virtual_header_includes
-    )
+    already_hdr_files = header_closure_files(list(info.includes), headers, virtual_header_includes)
     already_win = info.has_windows_include or any(
         headers[h].includes_windows for h in already_hdr_files if h in headers
     )
@@ -2194,9 +2228,13 @@ def rewrite_c_file(
     # First pass: mark declarations already covered by existing includes BEFORE that declaration
     deleted_indices: set[int] = set()
     needed_headers: set[str] = set()
-    scope_cache: dict[tuple[str, ...], tuple[dict[str, list[tuple[str, frozenset[str]]]], dict[str, set[str]]]] = {}
+    scope_cache: dict[
+        tuple[str, ...], tuple[dict[str, list[tuple[str, frozenset[str]]]], dict[str, set[str]]]
+    ] = {}
 
-    def _scope_map(hdrs_tuple: tuple[str, ...]) -> tuple[dict[str, list[tuple[str, frozenset[str]]]], dict[str, set[str]]]:
+    def _scope_map(
+        hdrs_tuple: tuple[str, ...],
+    ) -> tuple[dict[str, list[tuple[str, frozenset[str]]]], dict[str, set[str]]]:
         if hdrs_tuple not in scope_cache:
             c_map, _ = header_closure(list(hdrs_tuple), headers, virtual_header_includes)
             m_map: dict[str, list[tuple[str, frozenset[str]]]] = defaultdict(list)
@@ -2360,7 +2398,7 @@ def rewrite_c_file(
                 lines_to_delete.add(ln)
 
     # Remove #if / #elif / #else / #endif wrappers if all non-blank lines inside became deleted
-    for bid, blk in info.pp_blocks.items():
+    for blk in info.pp_blocks.values():
         if blk.end_line == 0 or blk.has_other_code:
             continue
         inner_lines = [
@@ -2432,18 +2470,20 @@ def rewrite_c_file(
     # Collapse runs of >= 3 blank lines into at most 2 blank lines
     cleaned: list[str] = []
     blank_run = 0
-    for ln in out_lines:
-        if not ln.strip():
+    for out_line in out_lines:
+        if not out_line.strip():
             blank_run += 1
             if blank_run <= 2:
-                cleaned.append(ln)
+                cleaned.append(out_line)
         else:
             blank_run = 0
-            cleaned.append(ln)
+            cleaned.append(out_line)
     while cleaned and not cleaned[0].strip():
         cleaned.pop(0)
 
-    new_text = info.newline.join(cleaned) + (info.newline if info.raw_text.endswith(("\n", "\r")) else "")
+    new_text = info.newline.join(cleaned) + (
+        info.newline if info.raw_text.endswith(("\n", "\r")) else ""
+    )
     return new_text, ext_removed, proto_removed, added_includes
 
 
@@ -2458,7 +2498,9 @@ def run_consolidation(
     cfg = load_tool_config(Path(__file__).resolve().parent)
     all_targets = load_targets(root, cfg)
     conflicts = load_conflicts(root, cfg.conflicts_file)
-    dec_paths = tuple(str(p) for p in decisions_override) if decisions_override else cfg.decisions_files
+    dec_paths = (
+        tuple(str(p) for p in decisions_override) if decisions_override else cfg.decisions_files
+    )
     decisions = load_decisions(root, dec_paths)
 
     headers = scan_headers(root, all_targets, cfg.c89_keywords)
@@ -2495,8 +2537,8 @@ def run_consolidation(
 
     for h_rel, hinfo in headers.items():
         c_decls, vis = header_closure([h_rel], headers)
-        for name, items in c_decls.items():
-            virtual_decls[h_rel][name].extend(items)
+        for name, name_decls in c_decls.items():
+            virtual_decls[h_rel][name].extend(name_decls)
         if h_rel in mod_hdr_set:
             for name in hinfo.decls_by_name:
                 if h_rel not in symbol_candidate_headers[name]:
@@ -2510,9 +2552,7 @@ def run_consolidation(
             )
             virtual_types[h_rel] = vis_extra
         elif virtual_header_includes.get(h_rel):
-            _, vis_extra = header_closure(
-                sorted(virtual_header_includes[h_rel]), headers
-            )
+            _, vis_extra = header_closure(sorted(virtual_header_includes[h_rel]), headers)
             virtual_types[h_rel] |= vis_extra
         for name, raw_decl, client_only, _fwds in items:
             tgs = client_mods if (client_only and client_mods) else all_mod_names
@@ -2586,10 +2626,13 @@ def run_consolidation(
     headers_to_write: list[tuple[str, str]] = []
     src_dir = root / "src"
     for h_rel, items in sorted(additions.items()):
-        if target_paths and h_rel not in used_new_headers:
-            # Also write if any selected .c file is inside that module and already includes h_rel
-            if not any(h_rel in info.includes for info in selected_c):
-                continue
+        # Also write if any selected .c file is inside that module and already includes h_rel
+        if (
+            target_paths
+            and h_rel not in used_new_headers
+            and not any(h_rel in info.includes for info in selected_c)
+        ):
+            continue
         new_h_text = render_updated_header(
             src_dir,
             h_rel,
@@ -2597,7 +2640,9 @@ def run_consolidation(
             items,
             extra_includes=virtual_header_includes.get(h_rel),
         )
-        old_h_text = headers[h_rel].abs_path.read_text(encoding="latin-1") if h_rel in headers else ""
+        old_h_text = (
+            headers[h_rel].abs_path.read_text(encoding="latin-1") if h_rel in headers else ""
+        )
         if new_h_text != old_h_text:
             headers_to_write.append((h_rel, new_h_text))
 

@@ -1,4 +1,5 @@
 """Regression check for independent verifier input handling."""
+
 import runpy
 import struct
 import subprocess
@@ -6,7 +7,6 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/verify_objective.py"
 
@@ -22,8 +22,15 @@ class VerifyObjectiveInputTest(unittest.TestCase):
                 for flags in ([], ["-O"]):
                     with self.subTest(size=len(payload), flags=flags):
                         result = subprocess.run(
-                            [sys.executable, *flags, str(SCRIPT),
-                             "--ref", str(image), "--build", str(image)],
+                            [
+                                sys.executable,
+                                *flags,
+                                str(SCRIPT),
+                                "--ref",
+                                str(image),
+                                "--build",
+                                str(image),
+                            ],
                             capture_output=True,
                             text=True,
                         )
@@ -41,14 +48,16 @@ class VerifyObjectiveInputTest(unittest.TestCase):
         struct.pack_into("<I", image, opt + 16, 0x1000)
         struct.pack_into("<I", image, opt + 28, 0x10000000)
         struct.pack_into("<II", image, opt + 104, 0x24000, 40)
-        for i, (name, rva, size) in enumerate((
-            (b".text", 0x1000, 0x22846),
-            (b".rdata", 0x24000, 0x200),
-            (b".data", 0x25000, 0x200),
-            (b".reloc", 0x26000, 0x200),
-        )):
+        for i, (name, rva, size) in enumerate(
+            (
+                (b".text", 0x1000, 0x22846),
+                (b".rdata", 0x24000, 0x200),
+                (b".data", 0x25000, 0x200),
+                (b".reloc", 0x26000, 0x200),
+            )
+        ):
             offset = opt + 0xE0 + i * 40
-            image[offset:offset + len(name)] = name
+            image[offset : offset + len(name)] = name
             struct.pack_into("<IIII", image, offset + 8, size, rva, 0x200, 0x200 + i * 0x200)
         struct.pack_into("<IIIII", image, 0x400, 0x24040, 0, 0, 0x241E0, 0x24040)
         for i in range(100):

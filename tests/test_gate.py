@@ -28,30 +28,34 @@ def _adapter(index: int, path: Path, *args: str) -> int:
     [None, "function", "baseline", "data", "file", "layout", "unchecked", "missing-check"],
 )
 def test_verification_rejects_drift(tmp_path: Path, failure: str | None) -> None:
-    report = {
+    summary = {"passed": 3, "total": 3, "failed": 0}
+    data: dict[str, object] = {"matched": 1, "compared": 1, "mismatched": [], "missing": []}
+    checks = {
+        k: {"match": True}
+        for k in ("file", "sections", "exports", "imports", "rsrc", "headers", "layout")
+    }
+    whole: dict[str, object] = {
+        "match": True,
+        **checks,
+        "relocations": {"match": True, "missing": [], "added": []},
+    }
+    report: dict[str, object] = {
         "functions_checked": True,
-        "summary": {"passed": 3, "total": 3, "failed": 0},
-        "data": {"matched": 1, "compared": 1, "mismatched": [], "missing": []},
-        "whole_binary": {
-            "match": True,
-            **{
-                k: {"match": True}
-                for k in ("file", "sections", "exports", "imports", "rsrc", "headers", "layout")
-            },
-            "relocations": {"match": True, "missing": [], "added": []},
-        },
+        "summary": summary,
+        "data": data,
+        "whole_binary": whole,
     }
     if failure == "function":
-        report["summary"]["failed"] = 1
+        summary["failed"] = 1
     elif failure == "baseline":
-        report["summary"]["passed"] = 1
+        summary["passed"] = 1
     elif failure == "data":
-        report["data"]["mismatched"] = ["drift"]
+        data["mismatched"] = ["drift"]
     elif failure == "file":
-        report["whole_binary"]["file"]["match"] = False
-        report["whole_binary"]["match"] = False
+        checks["file"]["match"] = False
+        whole["match"] = False
     elif failure == "layout":
-        report["whole_binary"]["layout"]["match"] = False
+        checks["layout"]["match"] = False
     elif failure == "unchecked":
         report["functions_checked"] = False
     elif failure == "missing-check":
@@ -114,7 +118,9 @@ def test_pin_check_rejects_missing_generated_input(tmp_path: Path, missing: str)
     assert "no per-file toolchain pins" not in result.stdout
 
 
-@pytest.mark.parametrize("failure", [None, "build", "verify-command", "verify-report", "pin-input", "wine"])
+@pytest.mark.parametrize(
+    "failure", [None, "build", "verify-command", "verify-report", "pin-input", "wine"]
+)
 def test_gate_entry_point_propagates_failures(
     tmp_path: Path, monkeypatch, failure: str | None
 ) -> None:
