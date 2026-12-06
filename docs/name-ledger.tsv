@@ -5966,3 +5966,4 @@ GOLD.0x00413960	d3_CreateFlightAnimation	inferred	high	Verified TL414fb0/native 
 2026-12-06	GOLD.0x0042c090	msx_SetStreamLoopCountGold	msx_SetStreamLoopCountChecked	inferred	high	GOLDTL.0x0042ae90	Renamed the checked stream loop-count wrapper to remove an edition suffix.
 2026-12-06	GOLD.0x0042c2c0	msx_FindStreamIndexGold	msx_FindRegisteredStreamIndex	inferred	high	GOLDTL.0x0042b200	Renamed the registered stream-handle table search to remove an edition suffix.
 2026-12-06	GOLD.0x0040b680	ecmd_RunScriptIntGold	ecmd_RunScriptWithArgument	inferred	high	GOLDTL.0x0040c4c0	The callback is registered for RunScriptInt and RunScriptString and passes one argument to the loaded script.
+2026-12-06	GOLD.0x004b6ef0	gm_HandleEntityMsg0bGold	gm_HandleEntityMsg0b	inferred	high	-	Native entity-message dispatch table slot 0x0b at 0x0060257c points to this handler; removed the edition suffix.

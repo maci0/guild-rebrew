@@ -49,7 +49,7 @@ int gm_HandleEntityMsg08(void *request)
 #endif
 }
 #ifdef REBREW_GOLD
-int gm_HandleEntityMsg0bGold(void *request)
+int gm_HandleEntityMsg0b(void *request)
 {
     return RandomMoneyTransfer(request, 2.0, 1.0 / 120.0);
 }

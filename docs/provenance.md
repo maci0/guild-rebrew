@@ -38437,3 +38437,9 @@ Named five remaining sample and stream wrappers for the operations identified by
 The cross-target source organization review for the sample-volume pair reports that a direct merge would introduce definitions in targets that did not previously compile them. The implementations retain separate source bindings and existing link positions pending a verified shared form. The new header consolidates their declarations without changing storage or object ownership.
 
 Verification: all 15 directly reviewed sources retained their previous object bodies and verdicts; the six stream-index calls validate against their native target. The two caller functions retain their existing size mismatches and relocation conflicts, which were also present before these renames. The 62 former shared-header users passed 109 edition comparisons without a lower verdict. Both client builds retained their previous hashes, both server DLLs matched their references, and all five lint and type checks passed. One unchanged graphics type was rebound after its included header changed. No stored status changed, metadata backends agreed, and no LNK2001, LNK2019 or LNK2005 errors appeared.
+
+## 2026-12-06: entity message handler name
+
+Renamed the message handler to `gm_HandleEntityMsg0b`, removing the edition suffix. Native dispatch table entry `0x0060257c`, slot `0x0b`, points to `0x004b6ef0`; the name follows the existing neighboring message-handler convention. Decision owner: user naming and binary-matching requirements.
+
+Verification: all six function and edition comparisons in the shared translation unit retained identical object bodies, relocations and `RELOC` verdicts. Both clients linked with their previous hashes, both server DLLs matched their references, all five lint runs passed, no stored status changed, and metadata backends agreed. The checks were repeated with the committed Rebrew 6.108.0 package; the separate local dependency update was left untouched.
