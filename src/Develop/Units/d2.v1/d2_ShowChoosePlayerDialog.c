@@ -6,11 +6,7 @@ extern int d2_DialogButtonAction;
 extern int tp_d2_HoveredControl;
 extern char d2_WindowMetricsView[];
 extern char d2_MenuPlayerSetup[];
-extern unsigned char g_7e23e1;
-extern unsigned char g_7e23e2;
 extern int d2_PlayerCoatOfArms;
-extern char d2_PlayerGender;
-extern char d2_PlayerFaith;
 extern char d2_PlayerFirstName[];
 extern char d2_PlayerFamilyName[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"

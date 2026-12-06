@@ -12,7 +12,6 @@ extern short gm_GameTimeTailWord;
 extern float flt_0_25;
 extern float g_662924;
 extern float flt_30_0;
-extern float flt_5_0;
 extern float flt_0_25;
 extern char str_fmt_i[3];
 

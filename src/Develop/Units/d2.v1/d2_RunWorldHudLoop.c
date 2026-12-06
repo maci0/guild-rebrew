@@ -14,7 +14,6 @@ extern unsigned char d3snd_AmbientEnabled;
 extern char gm_InWorldHud;
 extern int gm_TurnTickCounter;
 extern int gm_GameTimeHour;
-extern int g_7f4e10;
 extern char gm_EntitySlotTable[];
 extern char str_empty[];
 extern int gm_GameTime;

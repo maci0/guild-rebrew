@@ -10,10 +10,6 @@ extern char str_d2_Plot_Window_is_not_a_paintbox[34];
 
 typedef D2_FORM_RECORD Obj;
 
-extern D2_FORM_RECORD d2_Forms[];
-extern char* d2_CurrentWindow;
-extern char s_67d54c[];
-extern char s_67d7d0[];
 
 void ReportClientMessage(char*);
 void d2_LockSurface(void*);

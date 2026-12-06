@@ -17,15 +17,7 @@ typedef struct VfsEntry {
 
 void d2_Show(int resource_id, int arg);
 
-#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x004690a0 */
-void* d2_GetResourceData(int resource_id)
-{
-	/* Stub: provider restored; native behavior and full C contract unrecovered. */
-	return 0;
-}
-
-#else
 /* ADDRESS: GOLDTL 0x00466190 */
 /* ADDRESS: GOLDDE 0x00459d10 */
 void* d2_GetResourceData(int resource_id)
@@ -48,5 +40,3 @@ void* d2_GetResourceData(int resource_id)
 	}
 	return ((VfsEntry*)d2_FileObjTable)[resource_id].data;
 }
-
-#endif

@@ -27,11 +27,6 @@ extern int d2_HudTreasuryCitySlot;
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
-extern int g_10162e8;
-extern int g_10162ec;
-extern int g_10162f0;
-extern int g_10162f4;
-extern int g_68a2a8;
 extern int str_empty;
 extern int d2_CurrentElementId;
 

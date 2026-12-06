@@ -31,7 +31,11 @@ int d2_CreateGebaeudeListPanel(void)
 	d2_SetForm(h, 1);
 	io_AppendText((char*) (0xb2));
 	d2_SetForm(h, 2);
+#if defined(REBREW_GOLD)
+	d2_PlayerStatsBuildingCount = d2_PopulateOwnerBuildingList(p, 0x80, (int*) ((int) &d2_PlayerStatsBuildingCount + 0x1d60));
+#else
 	d2_PlayerStatsBuildingCount = d2_PopulateOwnerBuildingList(p, 0x80, (int*) ((int) &d2_PlayerStatsBuildingCount + 0x35c8));
+#endif
 	d2_SetForm(h, 0);
 	d2_CreateWindowScrollbar(0x206, 0x167, d2_CurrentWindowId,
 				 d2_GetFormWindow(h, 2), 0x40, &c, &b, &a);

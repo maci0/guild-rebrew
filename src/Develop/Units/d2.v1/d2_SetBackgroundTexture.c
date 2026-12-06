@@ -11,9 +11,6 @@ void* d3_LoadTextureWithDefaultTint(const char* name, int a2);
 #include "Develop/Units/Error/error_message.h"
 typedef D2_FORM_RECORD Obj;
 
-extern D2_FORM_RECORD d2_Forms[];
-extern char* d2_CurrentWindow;
-extern char s_67d7d0[];
 
 #include "d2_plot_radius.h"
 

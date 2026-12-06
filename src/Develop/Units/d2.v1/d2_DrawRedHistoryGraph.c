@@ -15,7 +15,6 @@ typedef struct {
 } GRAPH_VALUE;
 
 extern GRAPH_SAMPLE gm_CityHistorySamples[16];
-extern float g_662a94;
 
 void d2_DrawLine(int, int, int, int, int, int, int);
 

@@ -26,7 +26,6 @@ extern char s_005feaf4[]; /* 0x005feaf4 */
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
 #endif
-extern char s_67d54c[];
 #ifndef REBREW_GOLD
 extern D2_FORM_RECORD d2_Forms[];
 #endif

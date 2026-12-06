@@ -21,7 +21,6 @@ extern unsigned short gm_GameTimeHour;
 extern char str_Locations_Friedhof_Friedhof[];
 extern char str_GEIST_KOMMT[];
 extern char str_GEIST_KOMMT_NICHT[];
-extern float flt_1_0;
 
 float gm_RandomFloat01(void);
 #include "Develop/DieGildeAddOn/game/spiel.h"

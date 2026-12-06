@@ -54,7 +54,6 @@ extern char* d2_CurrentWindow;
 extern volatile int gm_GameTicks;
 extern int g_14b5af8;
 extern int g_14b5afc;
-extern float flt_1_0;
 
 void gm_AddTime(void*, int, int, int);
 int gm_RandomMod(int);

@@ -11,15 +11,7 @@ extern char* d3_AnimListTail;
 
 #include "Develop/Units/d3/d3_animation.h"
 
-#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x0044e4a0 */
-char* d3_LoadAnimStream(char* name, char* a, int b)
-{
-	/* Stub: provider restored; native behavior and full C contract unrecovered. */
-	return 0;
-}
-
-#else
 /* ADDRESS: GOLDTL 0x0044c620 */
 /* ADDRESS: GOLDDE 0x00442ac0 */
 char* d3_LoadAnimStream(char* name, char* a, int b)
@@ -43,5 +35,3 @@ char* d3_LoadAnimStream(char* name, char* a, int b)
 	}
 	return o;
 }
-
-#endif
