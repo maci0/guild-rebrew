@@ -33,6 +33,8 @@ int d2_CreateGebaeudeListPanel(void)
 	d2_SetForm(h, 2);
 #if defined(REBREW_GOLD)
 	d2_PlayerStatsBuildingCount = d2_PopulateOwnerBuildingList(p, 0x80, (int*) ((int) &d2_PlayerStatsBuildingCount + 0x1d60));
+#elif defined(REBREW_GOLDDE) /* GOLDDE body pushes 0x720ea0 = &d2_PlayerStatsBuildingCount (0x71e458) + 0x2a48 */
+	d2_PlayerStatsBuildingCount = d2_PopulateOwnerBuildingList(p, 0x80, (int*) ((int) &d2_PlayerStatsBuildingCount + 0x2a48));
 #else
 	d2_PlayerStatsBuildingCount = d2_PopulateOwnerBuildingList(p, 0x80, (int*) ((int) &d2_PlayerStatsBuildingCount + 0x35c8));
 #endif

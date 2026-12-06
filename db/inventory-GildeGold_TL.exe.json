@@ -6045,8 +6045,31 @@
   },
   {
     "va": 4503328,
-    "size": 278,
-    "name": "fcn.0044b720"
+    "size": 32,
+    "name": "fcn.0044b720",
+    "extent_history": [
+      {
+        "old_size": 278,
+        "new_size": 32,
+        "reason": "GOLDDE 0x44b720 returns at 0x44b73f (32B, d3_RasterizeFlatHeightSpan twin of GOLDTL 0x455f60); a separate prologue at 0x44b740 starts the 246B d3_FillDiamondAreaIfHeight twin of GOLDTL 0x455f80, ending at 0x44b835 before padding to 0x44b840",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T21:55:07.391983+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4503360,
+    "size": 246,
+    "name": "fcn.0044b740",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 246,
+        "reason": "GOLDDE 0x44b720 returns at 0x44b73f (32B, d3_RasterizeFlatHeightSpan twin of GOLDTL 0x455f60); a separate prologue at 0x44b740 starts the 246B d3_FillDiamondAreaIfHeight twin of GOLDTL 0x455f80, ending at 0x44b835 before padding to 0x44b840",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T21:55:07.391983+00:00"
+      }
+    ]
   },
   {
     "va": 4503616,
