@@ -2510,13 +2510,6 @@ typedef struct VfsFlags {
 /* SIZE 0x1 */
 
 long unztell(void* file);
-#if defined(REBREW_GOLD)
-#define fcn_0045fa50(h) gztell(h)
-#define fcn_0064e30c(h) ftell((FILE*) (h))
-#else
-long fcn_0045fa50(void* h);
-long fcn_0064e30c(void* h);
-#endif
 
 /* ADDRESS: GOLDTL 0x00430c50 */
 /* ADDRESS: GOLDDE 0x0042a460 */
@@ -2535,23 +2528,19 @@ long fcn_00430c50(char* a)
 				if (((VfsFlags*) (a + 0x13c))->zip) {
 					r = unztell(h);
 				} else if (((VfsFlags*) (a + 0x13c))->gz) {
-					r = fcn_0045fa50(h);
+					r = gztell(h);
 				} else {
-					r = fcn_0064e30c(h);
+					r = ftell((FILE*) (h));
 				}
 			} else if (((VfsFlags*) (a + 0x13c))->gz) {
-				r = fcn_0045fa50(h);
+				r = gztell(h);
 			} else {
-				r = fcn_0064e30c(h);
+				r = ftell((FILE*) (h));
 			}
 		}
 	}
 	return r;
 }
-#if defined(REBREW_GOLD)
-#undef fcn_0045fa50
-#undef fcn_0064e30c
-#endif
 #endif
 
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)

@@ -23,7 +23,7 @@ void d2_RunPersonDialog(char*);
 void d3_TransformPoint(char*, char*, float*);
 int d2_CreateElement(int, int, int);
 void d2_PositionControl(int, int, int);
-char* fcn_0050d490(char*);
+short* gm_ResolveParentEntity(short*);
 
 #if defined(REBREW_GOLD)
 #include <math.h>
@@ -33,7 +33,6 @@ void ShowPersonTooltip(char*);
 int d2_CreateElementAt(short, short, int);
 void d2_MoveElement(short, short, int);
 void d2_DestroyGuiElement(int);
-short* gm_ResolveParentEntity(short*);
 #define ADDR_86834C 0x7e422c
 #define ADDR_868350 0x7e4230
 #define ADDR_1015F40 0xf8f120
@@ -67,7 +66,6 @@ short* gm_ResolveParentEntity(short*);
 #define MAP_CREATE d2_CreateElementAt
 #define MAP_MOVE d2_MoveElement
 #define MAP_DESTROY d2_DestroyGuiElement
-#define MAP_RESOLVE(p) ((char*) gm_ResolveParentEntity((short*) (p)))
 #define MAP_WIN_X (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->x)
 #define MAP_WIN_Y (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->y)
 #define MAP_WIN_WIDTH (((GOLD_GUI_WINDOW*)d2_CurrentWindow)->width)
@@ -109,7 +107,6 @@ short* gm_ResolveParentEntity(short*);
 #define MAP_CREATE d2_CreateElement
 #define MAP_MOVE d2_PositionControl
 #define MAP_DESTROY d2_DestroyElement
-#define MAP_RESOLVE(p) fcn_0050d490(p)
 #define MAP_WIN_X (*(int*) (d2_CurrentWindow + 4))
 #define MAP_WIN_Y (*(int*) (d2_CurrentWindow + 8))
 #define MAP_WIN_WIDTH (*(int*) (d2_CurrentWindow + 0xc))
@@ -246,7 +243,7 @@ void d2_UpdateCityScrollMap(int* state)
 				goto check;
 			}
 			if (id != 0 && *(int*) (obj + 0x124) != 0) {
-				p = MAP_RESOLVE((char*) id);
+				p = (char*) gm_ResolveParentEntity((short*) id);
 				if (p == 0) {
 					goto check;
 				}

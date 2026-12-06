@@ -8,8 +8,6 @@ extern int g_14b731c[];
 
 #pragma intrinsic(memset, strlen, strcpy, strcat)
 
-char* fcn_0064e790(const char* s, int c);
-
 /* ADDRESS: GOLD 0x0042c4b0 */
 /* ADDRESS: GOLDTL 0x0042b810 */
 /* ADDRESS: GOLDDE 0x004257a0 */
@@ -59,7 +57,7 @@ int txt_ParseTextVariants(char* text, int index)
 			q = txt_SkipLeadingSpaces(p);
 			if (q != 0) {
 				txt_TrimTrailingSpaces(q);
-				r = fcn_0064e790(q, '[');
+				r = strchr(q, '[');
 				if (r == 0) {
 					strcpy(v18, q);
 				}
@@ -68,12 +66,12 @@ int txt_ParseTextVariants(char* text, int index)
 						memset(v18, 0, sizeof(v18));
 						strncpy(v18, q, (r - q));
 					}
-					s = fcn_0064e790(r, '/');
+					s = strchr(r, '/');
 					if (s != 0) {
 						r++;
 						memset(v15, 0, sizeof(v15));
 						strncpy(v15, r, (s - r) - 1);
-						t = fcn_0064e790(s, ']');
+						t = strchr(s, ']');
 						if (t == 0) {
 							return 0;
 						}
@@ -87,7 +85,7 @@ int txt_ParseTextVariants(char* text, int index)
 						}
 					}
 					else {
-						t = fcn_0064e790(r, ']');
+						t = strchr(r, ']');
 						if (t == 0) {
 							return 0;
 						}

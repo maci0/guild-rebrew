@@ -66,14 +66,12 @@ int d2_OpenInputIcon(int x, int y, int w, int h, unsigned char flags)
 	char buf[24];
 
 	i = 1;
-	if (((fcn_00467240_Fld*) 0xfa6020)[1].used != 0) {
-		while (((fcn_00467240_Fld*) 0xfa6020)[i].used != 0) {
-			i++;
-		}
-		if (i > 0x7f) {
-			ReportClientMessage(str_d2_OpenInputIcon_Too_many_inputs_on_screen);
-			return -1;
-		}
+	while (((fcn_00467240_Fld*) 0xfa6020)[i].used != 0) {
+		i++;
+	}
+	if (i > 0x7f) {
+		ReportClientMessage(str_d2_OpenInputIcon_Too_many_inputs_on_screen);
+		return -1;
 	}
 	f = &((fcn_00467240_Fld*) 0xfa6020)[i];
 	f->idx = i;
