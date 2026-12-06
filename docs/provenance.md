@@ -38343,3 +38343,11 @@ Verification: 72 direct header users were checked across 203 edition comparisons
 Named the law entry's `0x0c` integer `severity` and its `0x10` integer `initial_count`; both names are inferred. Crime severity is accumulated by `gm_SumStraftatSeverity`, weights the crime grid, and controls repeated indicators in evidence dialogs. The other field is copied into the crime record counter and used as the grid calculation's divisor; `gs_RemoveStraftat` decrements that counter before removal. Decision owner: user evidence-backed naming requirements. The 36-byte layout and offsets are unchanged and the three client type bindings were reviewed and refreshed.
 
 Verification: 72 direct header users were checked across 203 edition comparisons; three existing stubs still measured as size mismatches and were not promoted. Directly changed functions retained identical object bodies. Client builds using the frozen project environment (Rebrew 6.108) retained their previous hashes, both server DLLs matched their references, and all five lint and type checks passed. No stored status changed, metadata backends agreed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.
+
+## 2026-12-06: evidence dialog law records
+
+Replaced three private law views in evidence and candidate displays with `GM_LAW_ENTRY`, using the inferred severity and existing value fields. These views are populated by `gm_GetLawEntry` and their previous offsets match the shared layout. Decision owner: user type consistency and exact-reproduction requirements. Rebrew 6.107 produced identical bodies, relocations and verdicts in all eight affected edition comparisons.
+
+A similar trial in `d2_RunBeweiseDetailsAltTrialDialog` changed its GoldTL verdict from `RELOC` to `NEAR_MATCHING`; that trial was reverted pending a matching-safe source form.
+
+Verification: both client builds using the frozen project environment (Rebrew 6.108) retained their previous hashes, both server DLLs matched their references, and all five lint runs passed without errors or warnings. No stored status changed, metadata backends agreed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.

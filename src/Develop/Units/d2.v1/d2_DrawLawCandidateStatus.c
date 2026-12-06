@@ -4,6 +4,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 void d2_SetForm(int, int);
 int d2_AddElementToWindow(int, int, int, int);
 int io_AppendText(char*, ...);
@@ -11,13 +12,13 @@ int io_AppendText(char*, ...);
 /* ADDRESS: GOLDDE 0x005ab080 */
 void d2_DrawLawCandidateStatus(int* o)
 {
-	int info[9];
+	GM_LAW_ENTRY info;
 	int i;
 
 	if (o[0] != -1) {
-		if (gm_GetLawEntry(o[5], info) != 0 && info[6] != 0 && info[3] != 0) {
+		if (gm_GetLawEntry(o[5], &info) != 0 && info.value != 0 && info.severity != 0) {
 			d2_SetForm(o[0], o[1]);
-			for (i = 0; i < info[3]; i++) {
+			for (i = 0; i < info.severity; i++) {
 				d2_AddElementToWindow(5 + i * 16, 5, 0x526, d2_CurrentWindowId);
 			}
 		}

@@ -12,13 +12,6 @@ typedef struct {
 #pragma pack(pop)
 
 typedef struct {
-	int pad[3];
-	int count;
-	int pad2[5];
-} Stat5bfd;
-// SIZE 0x24
-
-typedef struct {
 	int name;
 	int pad[4];
 } Kind5bfd;
@@ -41,6 +34,7 @@ void d2_SetOverlayAnimation(int, int);
 int io_AppendText(char*, ...);
 void d2_ShowWrappedText(int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 int d2_AddElementToWindow(int x, int y, int id, int win);
 int gm_CheckPrivilege(int, unsigned short*, int*);
 int main_RunFrameLoop(void*, int);
@@ -50,7 +44,7 @@ void d2_DestroyForm(int);
 void d2_ShowBeweiseDetails(unsigned short* who, unsigned short* e)
 {
 	int h;
-	Stat5bfd st;
+	GM_LAW_ENTRY st;
 	int list[32];
 	int q[0x88];
 	Rec5bfd recs[32];
@@ -82,8 +76,8 @@ void d2_ShowBeweiseDetails(unsigned short* who, unsigned short* e)
 	d2_SetForm(h, 2);
 	for (k = 0; k < n; k++) {
 		d2_ShowWrappedText(g_14aa314[recs[k].kind].name, 10, k * 0x28 + 10, 0x13b, 0x55);
-		if (gm_GetLawEntry(recs[k].kind, &st) != 0 && st.count != 0) {
-			for (i = 0; i < st.count; i++) {
+		if (gm_GetLawEntry(recs[k].kind, &st) != 0 && st.severity != 0) {
+			for (i = 0; i < st.severity; i++) {
 				d2_AddElementToWindow(i * 0x10 + 0x154, k * 0x28 + 10, 0x526, d2_CurrentWindowId);
 			}
 		}
