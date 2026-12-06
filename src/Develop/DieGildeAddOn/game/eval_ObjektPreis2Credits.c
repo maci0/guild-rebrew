@@ -103,11 +103,9 @@ typedef struct BUILDING_PRICE_ROW {
 } BUILDING_PRICE_ROW;
 
 extern float flt_0_0;
-extern double dbl_0_5;
 
 
 extern float flt_4;
-extern float g_662acc;
 extern double g_665bd8;
 extern float g_665be0;
 

@@ -188,7 +188,6 @@ float d3_ComputeYawToTarget(char*, float*);
 void d3_SetObjectRotation(char*, float*);
 char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 void d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
-extern float flt_0_0;
 #include "../../../Units/d3/d3_animation.h"
 
 #include "../../../Units/d3/d3_camera.h"
@@ -204,7 +203,6 @@ int d3_RemoveObjectAnim(char*);
 
 
 
-extern char str_empty[];
 D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
 void d3_InvalidateSubTreeFlags(char*, int);
 void ch_PreloadCharacterMotions(char*, int, ...);

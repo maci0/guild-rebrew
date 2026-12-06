@@ -30,10 +30,7 @@ extern char str_empty[];
 extern float flt_100_0;
 extern float flt_0_0125;
 extern float flt_20_0;
-extern float flt_0_02;
-extern double dbl_0_5;
 extern double dbl_25_0;
-extern float flt_0_75;
 
 int gm_RandomMod(unsigned short);
 double gm_RandomFloat01(void);

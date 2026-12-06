@@ -5,8 +5,6 @@
 extern unsigned short* cut_CombatAttackerEntity;
 extern char* cut_CombatDefenderEntity;
 extern unsigned char gm_ActiveTownIndex;
-extern double dbl_0_5;
-extern float flt_1_0;
 
 char* gm_QueryEntities(int, ...);
 short* gm_ResolveParentEntity(short*);

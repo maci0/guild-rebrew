@@ -12,8 +12,6 @@ extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern float gm_BuildingOpenHours[];
 extern float gm_BuildingCloseHours[];
-extern float flt_1_0;
-extern float g_662918;
 extern float flt_7000_0;
 extern char* lpGebaeudePROT;
 extern char str_empty[];

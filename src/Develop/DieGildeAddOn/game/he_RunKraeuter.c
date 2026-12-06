@@ -15,8 +15,6 @@ extern unsigned char* lpGebaeudePROT;
 typedef struct { unsigned char kind; unsigned char unknown01[0x24c]; } Building560290;
 extern float gm_BuildingOpenHours[];
 extern float gm_BuildingCloseHours[];
-extern double dbl_1_0_alt;
-extern double dbl_0_5;
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern unsigned char gm_ActiveTownIndex;

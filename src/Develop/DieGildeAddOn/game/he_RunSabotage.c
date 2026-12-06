@@ -9,8 +9,6 @@ extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern float flt_1_0;
-extern float flt_32_0;
 
 
 extern int lpGebaeudePROT;
