@@ -38307,3 +38307,9 @@ Verification: Rebrew 6.107 source-target comparisons covered all three editions,
 Replaced three private law record views with `GM_LAW_ENTRY` in the law dialog, sentence selection and lease offer code. Each is filled by `gm_GetLawEntry`; the accessed ID, category, bounds and value fields follow the existing native-backed layout. Decision owner: user type consistency and exact-reproduction requirements. Rebrew 6.107 comparisons retained identical function bodies and verdicts across nine edition comparisons. The dialog object's relocation labels changed only in compiler-generated local names; both linked clients retained their previous hashes.
 
 Verification: client builds used the frozen project environment (Rebrew 6.108); both server DLLs matched their references. All five lint runs passed with zero errors and warnings, no stored status changed, metadata backends agreed, and no LNK2001, LNK2019 or LNK2005 errors appeared. The lease offer's float-to-integer compiler warnings also appeared in the preceding build.
+
+## 2026-12-06: lease offer integer conversions
+
+Made the two existing float-to-integer conversions in `he_TriggerLeaseOffer` explicit, preserving their truncation while removing the associated compiler warnings. Decision owner: user warning cleanup and exact-reproduction requirements. Rebrew 6.107 reported identical bodies, relocations and verdicts for all three affected editions.
+
+Verification: both client builds using the frozen project environment (Rebrew 6.108) compiled the affected source without those warnings and retained their preceding hashes. Both server DLLs matched their references, all five lint runs passed without errors or warnings, no stored function status changed, metadata backends agreed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.
