@@ -50,7 +50,7 @@ int gm_CalcLaw0x0cTaxSlot(unsigned short id, Slots* s, unsigned char flags)
 	if (!(f > 0.0f)) {
 		f = 0.0f;
 	}
-	v = f;
+	v = (int) f;
 	for (i = 0; i < 6; i++) {
 		if (s->used[i] == 0) {
 			break;

@@ -54,7 +54,7 @@ int gm_CalcLaw0x0dTaxSlot(unsigned short id, Slots* s, unsigned char flags)
 	if (!(f > 0.0f)) {
 		f = 0.0f;
 	}
-	v = f;
+	v = (int) f;
 	if (n > 0) {
 		s->used[i] = 3;
 		s->value[i] = v;
