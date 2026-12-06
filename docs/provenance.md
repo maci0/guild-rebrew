@@ -38443,3 +38443,15 @@ Verification: all 15 directly reviewed sources retained their previous object bo
 Renamed the message handler to `gm_HandleEntityMsg0b`, removing the edition suffix. Native dispatch table entry `0x0060257c`, slot `0x0b`, points to `0x004b6ef0`; the name follows the existing neighboring message-handler convention. Decision owner: user naming and binary-matching requirements.
 
 Verification: all six function and edition comparisons in the shared translation unit retained identical object bodies, relocations and `RELOC` verdicts. Both clients linked with their previous hashes, both server DLLs matched their references, all five lint runs passed, no stored status changed, and metadata backends agreed. The checks were repeated with the committed Rebrew 6.108.0 package; the separate local dependency update was left untouched.
+
+## 2026-12-06 — repository brevity rule
+
+Added the user-requested rule for edits to Markdown and code comments.
+Repository-wide reviews include untouched text. The rule preserves meaning,
+scope, precedence, actionable details, directives, and behavior. The project
+owns the rule below the generated scaffold boundary.
+
+Verification: a Rebrew scaffold refresh preserved the entire project-owned
+section. Scaffold checks reported identical drift before and after the rule.
+All five lint targets reported zero errors and the existing W033 warning.
+Only documentation changed. The warning keeps the change on a WIP branch.

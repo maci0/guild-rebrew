@@ -415,6 +415,21 @@ Commit and push each finished batch, merge, move or fix immediately. Gate
 errors and warnings on all targets, and no stored status falls. Push ungated
 work to `wip/`.
 
+## Brevity
+
+Apply these rules whenever you edit Markdown prose or code comments. A
+repository-wide brevity review covers every Markdown file and code comment,
+including text outside recent changes.
+
+- Use the fewest words that preserve exact meaning, technical precision,
+  intent, and clarity. Remove redundancy, unnecessary qualifiers, and verbose
+  phrasing. Prefer compact, unambiguous structure.
+- Merge overlapping statements only when their meaning, scope, and precedence
+  stay intact. Preserve every constraint, invariant, requirement, prohibition,
+  exception, verification step, path, command, reference, status, and decision.
+- Keep functional code and machine-readable directives unchanged. Preserve
+  behavior and all actionable information. Avoid new assumptions.
+
 ## Game compiler policy
 
 Keep ordinary cdecl declarations implicit under the canonical `/Gd` flags. Use
