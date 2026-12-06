@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 float gm_RandomFloat01(void);
 void cm_RequestChangeFloat(int, int, float);
 void cm_BeginPacketFieldDelta(void*, int);
@@ -31,7 +32,7 @@ extern int gm_QueuedCommandCount;
 /* ADDRESS: GOLDDE 0x004e92b0 */
 void gm_ApplyFaithLaw(void)
 {
-	char info[0x1c];
+	GM_LAW_ENTRY info;
 	char* p;
 	int mode;
 	unsigned char kind;
@@ -41,8 +42,8 @@ void gm_ApplyFaithLaw(void)
 	if ((gm_GameTime % 4) != 0) {
 		return;
 	}
-	gm_GetLawEntry(2, info);
-	mode = *(int*) (info + 0x18);
+	gm_GetLawEntry(2, &info);
+	mode = info.value;
 	if (mode == 2) {
 		p = (char*) FAITH_SCAN_START;
 		gm_QueuedCommandCount = 0;

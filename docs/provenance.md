@@ -38293,3 +38293,11 @@ Replaced five anonymous law buffers with `GM_LAW_ENTRY` and used the evidenced m
 Retested the `gm_ApplyFaithLaw` destination with a 36-byte array, integer array, union and alternate declaration orders. All five trials changed the object body, so they were reverted; the undersized destination remains open work.
 
 Verification: client builds with the frozen project environment (Rebrew 6.108) retained their previous hashes, both server DLLs matched their references, and all five lint runs passed without errors or warnings. No stored function status changed, metadata backends agreed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.
+
+## 2026-12-06: faith law record extent correction
+
+Replaced the 28-byte destination in `gm_ApplyFaithLaw` with `GM_LAW_ENTRY`, which supplies the full 36 bytes copied by `gm_GetLawEntry`. The native body reserves a 40-byte frame in all three client editions and uses the same frame size in both epilogues. This corrects the source-level overwrite and exposes the existing value field. Decision owner: user original-behavior and matching requirements.
+
+This reverses the earlier decision to defer the full-record trial. Instruction-level comparison shows that the compiled body changes only the allocation and two cleanup immediates from `0x20` to the native `0x28`; no other object bytes or relocations change. Each edition remains `SIZE_MISMATCH`, but aligned instruction pairs rise from 114 to 117 and positional matching rises from 89 to 90 bytes, without losing a previously matching byte. Both linked clients differ from their previous builds at exactly those three bytes; none of those positions had matched its reference before or after. The clients remain incomplete and are not byte-identical to the original executables.
+
+Verification: Rebrew 6.107 source-target comparisons covered all three editions, and `rebrew binary score` reported unchanged same-offset reference agreement for both rebuilt clients. Builds used the frozen project environment (Rebrew 6.108); both server DLLs matched their references. All five lint runs passed with zero errors and warnings, no stored status fell, metadata backends agreed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.
