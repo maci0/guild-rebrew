@@ -24,7 +24,7 @@ int gm_CalcMarketEntityDemand(int a0, int a1)
 		if (*g != 0) {
 			e = gm_StartFilteredEntitySearch(1, 5, (unsigned char) *g);
 			while (e != 0) {
-				sum = ((float) sum + *(float*) (g + 4));
+				sum = ( sum + *(float*) (g + 4));
 				e = gm_FindNextFilteredEntity();
 			}
 		}

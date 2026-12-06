@@ -10,7 +10,7 @@ struct hm_6a2900 {
 };
 #pragma pack()
 
-extern struct hm_6a2900 gm_DaylightPhaseSchedule[5];
+extern struct hm_6a2900 gm_DaylightPhaseSchedule[6];
 
 
 
@@ -24,7 +24,7 @@ void gm_UpdateDaylightSchedule(int date)
 	int i;
 
 	season = gm_GetSeason(date);
-	for (i = 0; i < 5; i++) {
+	for (i = 0; i < 6; i++) {
 		gm_DaylightPhaseSchedule[i].h = gm_DaylightScheduleTable[season][i] / 60;
 		gm_DaylightPhaseSchedule[i].m = gm_DaylightScheduleTable[season][i] - gm_DaylightPhaseSchedule[i].h * 60;
 		gm_DaylightPhaseSchedule[i].v = (gm_DaylightPhaseSchedule[i].h * 60 + gm_DaylightPhaseSchedule[i].m) * 60;
