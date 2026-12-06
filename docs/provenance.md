@@ -38417,3 +38417,9 @@ Named Gold `0x0040b680` `ecmd_RunScriptIntGold`. Native registrations at `0x0040
 Retained the address-based filename because moving it changes the order of linked Gold objects. A trial with a descriptive filename changed 292 linked bytes and lost 17 same-offset matches against the reference. Replacing the duplicate scaffold and moving the file changed 86,732 linked bytes and lost 1,732 same-offset matches. Both trials were reverted.
 
 Verification: the function retained identical object bytes, relocations and its `RELOC` verdict. Both client builds retained their previous hashes, both server DLLs matched their references, all five lint runs passed, no stored status changed, and metadata backends agreed. No LNK2001, LNK2019 or LNK2005 errors appeared.
+
+## 2026-12-06: gold sample wrapper names
+
+Named Gold `0x0042bd00` `msx_InitSampleGold` and `0x0042bd90` `msx_EndSampleGold`, and named their sample-handle parameters and callback types. Their import slots at `0x005eb2fc` and `0x005eb2f0` resolve to `AIL_init_sample` and `AIL_end_sample`; GoldTL has corresponding `msx_InitSample` and `msx_EndSample` wrappers. The edition suffix distinguishes the independently compiled Gold definitions. Decision owner: user evidence-backed naming and binary-matching requirements.
+
+Verification: both functions retained identical object bodies, relocations and `RELOC` verdicts. Both client builds retained their previous hashes, both server DLLs matched their references, all five lint runs passed, no stored status changed, and metadata backends agreed. No LNK2001, LNK2019 or LNK2005 errors appeared. The address-based filenames remain pending a link-order-safe move.

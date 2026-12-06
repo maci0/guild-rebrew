@@ -1,16 +1,16 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Unassigned/unassigned.h"
-typedef void (__stdcall *fcn_0042bd90_f)(int);
+typedef void (__stdcall *AIL_END_SAMPLE_FN)(int);
 
 /* ADDRESS: GOLD 0x0042bd90 */
-int fcn_0042bd90(int a1)
+int msx_EndSampleGold(int sampleHandle)
 {
 	int r;
 
 	r = 0;
 	if (msx_Initialized != 0) {
-		if (msx_FindSampleIndex(a1) >= 0) {
-			(*(fcn_0042bd90_f *)0x5eb2f0)(a1);
+		if (msx_FindSampleIndex(sampleHandle) >= 0) {
+			(*(AIL_END_SAMPLE_FN *)0x5eb2f0)(sampleHandle);
 		} else {
 			r = -1;
 		}
