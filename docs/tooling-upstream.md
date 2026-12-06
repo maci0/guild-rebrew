@@ -47,8 +47,7 @@ the returned digest. [AGENTS.md](../AGENTS.md) owns metadata and upstream repair
 | `scripts/gen_import_includes.py` | Native import retention/order recipe |
 
 Layout generators do not establish original storage owners.
-`scripts/gen_text_lead.py` is disabled by default and is not a reconstruction
-procedure. The BSS and data-lead generators were removed on 2026-11-12; their
+The BSS and data-lead generators were removed on 2026-11-12; their
 outputs (`src/bss_layout/*.c`) remain committed. Recreating those generators
 would risk reassigning ADDRESS bindings and splitting complete objects. Retired
 split-link, copied-CRT and replacement-import emitters are not build alternatives.

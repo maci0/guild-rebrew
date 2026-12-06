@@ -18,21 +18,50 @@ import csv
 import sys
 from collections import defaultdict
 from pathlib import Path
+from typing import TypedDict
 
 from rebrew.cli import require_config
 from rebrew.metadata.anchors import add_address_anchor
 from rebrew.metadata.functions import load_metadata, record_function_rows, set_fields_batch
 
 ROOT = Path(__file__).resolve().parent.parent
-MODES = {
-    "client": dict(target="GildeGold_TL.exe", en="GOLDTL", de="GOLDDE",
-                   maps=["docs/de/map-en-de.csv", "docs/de/map-en-de-aligned.csv", "docs/de/map-en-de-native.csv",
-                         "docs/de/map-en-de-sig.csv", "docs/de/map-en-de-measured.csv",
-                         "docs/de/map-en-de-gapmnem.csv", "docs/de/map-en-de-callee.csv",
-                         "docs/de/map-en-de-global.csv", "docs/de/map-en-de-review.csv"]),
-    "server": dict(target="server_de.dll", en="SERVER", de="SERVERDE",
-                   maps=["docs/de/map-server-en-de.csv", "docs/de/map-server-en-de-native.csv",
-                         "docs/de/map-server-en-de-callee.csv", "docs/de/map-server-en-de-review.csv"]),
+
+
+class Mode(TypedDict):
+    target: str
+    en: str
+    de: str
+    maps: list[str]
+
+
+MODES: dict[str, Mode] = {
+    "client": Mode(
+        target="GildeGold_TL.exe",
+        en="GOLDTL",
+        de="GOLDDE",
+        maps=[
+            "docs/de/map-en-de.csv",
+            "docs/de/map-en-de-aligned.csv",
+            "docs/de/map-en-de-native.csv",
+            "docs/de/map-en-de-sig.csv",
+            "docs/de/map-en-de-measured.csv",
+            "docs/de/map-en-de-gapmnem.csv",
+            "docs/de/map-en-de-callee.csv",
+            "docs/de/map-en-de-global.csv",
+            "docs/de/map-en-de-review.csv",
+        ],
+    ),
+    "server": Mode(
+        target="server_de.dll",
+        en="SERVER",
+        de="SERVERDE",
+        maps=[
+            "docs/de/map-server-en-de.csv",
+            "docs/de/map-server-en-de-native.csv",
+            "docs/de/map-server-en-de-callee.csv",
+            "docs/de/map-server-en-de-review.csv",
+        ],
+    ),
 }
 BINDABLE = {"EXACT", "RELOC", "NEAR_MATCHING", "SIZE_MISMATCH"}
 COPIED_FIELDS = ("cflags", "toolchain")
@@ -49,19 +78,26 @@ def pair_rank(name: str, row: dict) -> int:
     return 0 if row.get("method", "") in ("", "hash") else 2
 
 
+def read_csv(path: Path) -> list[dict[str, str]]:
+    with open(path, encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
 def pairs(maps):
     ranked = sorted(
         (pair_rank(name, row), i, int(row["en_va"], 16), int(row["de_va"], 16))
         for name in maps
-        for i, row in enumerate(csv.DictReader(open(ROOT / name, encoding="utf-8")))
+        for i, row in enumerate(read_csv(ROOT / name))
     )
     out: dict[int, int] = {}
     used: set[int] = set()
-    exclude = ROOT / "docs/de/map-exclude.csv"  # pairs bound once, measured, and deliberately left unbound
+    # pairs bound once, measured, and deliberately left unbound
+    exclude = ROOT / "docs/de/map-exclude.csv"
     skip = set()
     if exclude.exists():
-        for row in csv.DictReader(open(exclude, encoding="utf-8")):
-            skip.add((int(row["en_va"], 16), int(row["de_va"], 16)))  # only this pair; either side may pair elsewhere
+        for row in read_csv(exclude):
+            # only this pair; either side may pair elsewhere
+            skip.add((int(row["en_va"], 16), int(row["de_va"], 16)))
     for _, _, en, de in ranked:
         if (en, de) in skip:
             continue
@@ -87,7 +123,8 @@ def main() -> int:
         if row.get("status") not in BINDABLE:
             skipped[f"{en_mod} {row.get('status')}"] += 1
             continue
-        if meta.get((de_mod, de), {}).get("file"):  # a row with only a SIZE (from repair-extents --sync-rows) is not a binding
+        # a row with only a SIZE (from repair-extents --sync-rows) is not a binding
+        if meta.get((de_mod, de), {}).get("file"):
             skipped[f"{de_mod} already bound"] += 1
             continue
         by_file[row["file"]].append((en, de, row))
@@ -118,13 +155,21 @@ def main() -> int:
     # Same row shape as `rebrew source register`, restricted to the German anchors added here
     # (registering whole files would also re-validate unrelated pre-existing anchors).
     functions = [
-        {"module": de_mod, "va": de,
-         "identity": {"file": row["file"], "name": row["name"], "kind": "FUNCTION", "symbol": row["symbol"]}}
+        {
+            "module": de_mod,
+            "va": de,
+            "identity": {
+                "file": row["file"],
+                "name": row["name"],
+                "kind": "FUNCTION",
+                "symbol": row["symbol"],
+            },
+        }
         for en, de, row in bound
     ]
     record_function_rows(cfg.metadata_dir, functions)
     updates = []
-    for en, de, row in bound:
+    for _en, de, row in bound:
         fields = {"size": row["size"]}
         fields.update({k: row[k] for k in COPIED_FIELDS if k in row})
         updates.append({"module": de_mod, "va": de, "fields": fields})

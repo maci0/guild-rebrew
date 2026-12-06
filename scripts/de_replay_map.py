@@ -10,32 +10,61 @@ rows keep their vendored file. rows.json feeds scripts/de_replay_rows.py. names.
 English definition name of <old-ref> to its current name (by address, all English modules) for
 scripts/de_port_edits.py --names.
 """
-import collections, json, os, subprocess, sys, tomllib
+
+import collections
+import json
+import os
+import subprocess
+import sys
+import tomllib
+
 from rebrew.cli import require_config
 from rebrew.metadata.functions import load_metadata
 
 ref, out_rows, out_names = sys.argv[1:4]
-git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True, check=True).stdout  # no in-process reader for a committed tree
-old = {k: v for p in git("ls-tree", "--name-only", ref, "rebrew-functions.toml", "rebrew-functions.d/").split() for k, v in tomllib.loads(git("show", f"{ref}:{p}")).items()}
+
+
+def git(*a: str) -> str:
+    # no in-process reader for a committed tree
+    return subprocess.run(["git", *a], capture_output=True, text=True, check=True).stdout
+
+
+old = {
+    k: v
+    for p in git(
+        "ls-tree", "--name-only", ref, "rebrew-functions.toml", "rebrew-functions.d/"
+    ).split()
+    for k, v in tomllib.loads(git("show", f"{ref}:{p}")).items()
+}
 cur = load_metadata(require_config(target="GildeGold_TL.exe", json_mode=True).metadata_dir)
 olds = {}
 for k, v in old.items():
     if isinstance(v, dict) and "." in k and k.split(".")[1].startswith("0x"):
         olds[(k.split(".")[0], int(k.split(".")[1], 16))] = v
-twin = {}
+twin: dict[tuple[str, str, str | None], int] = {}
 for (m, va), v in olds.items():
-    if m in ("GOLDTL", "SERVER", "GOLD") and v.get("file") and v.get("name"): twin.setdefault((m, v["file"], v["name"]), va)
+    if m in ("GOLDTL", "SERVER", "GOLD") and v.get("file") and v.get("name"):
+        twin.setdefault((m, v["file"], v["name"]), va)
 by_sym = collections.defaultdict(set)
-for (m, va), r in cur.items():
-    if r.get("symbol") and r.get("file"): by_sym[(m, r["symbol"])].add((r["file"], r.get("name"), r["symbol"]))
+for (m, _va), row in cur.items():
+    if row.get("symbol") and row.get("file"):
+        by_sym[(m, row["symbol"])].add((row["file"], row.get("name"), row["symbol"]))
 names = {}
 for (m, va), v in olds.items():
     r = cur.get((m, va))
-    if m in ("GOLDTL", "SERVER", "GOLD") and v.get("name") and r and r.get("name") and r["name"] != v["name"]:
+    if (
+        m in ("GOLDTL", "SERVER", "GOLD")
+        and v.get("name")
+        and r
+        and r.get("name")
+        and r["name"] != v["name"]
+    ):
         names[v["name"]] = r["name"]
-rows, how = [], collections.Counter()
+rows: list[dict[str, object]] = []
+how: collections.Counter[tuple[str, str]] = collections.Counter()
 for (m, va), v in olds.items():
-    if m not in ("GOLDDE", "SERVERDE") or not v.get("file"): continue
+    if m not in ("GOLDDE", "SERVERDE") or not v.get("file"):
+        continue
     en = "GOLDTL" if m == "GOLDDE" else "SERVER"
     new = None
     if v.get("kind") == "LIBRARY" and os.path.exists(v["file"]):
@@ -43,13 +72,28 @@ for (m, va), v in olds.items():
     else:
         eva = twin.get((en, v["file"], v.get("name")))
         r = cur.get((en, eva)) if eva is not None else None
-        if r and r.get("file") and r.get("symbol"): new, h = (r["file"], r["name"], r["symbol"]), "twin address"
-        elif len(by_sym.get((en, v.get("symbol")), ())) == 1: new, h = next(iter(by_sym[(en, v["symbol"])])), "symbol"
-        elif os.path.exists(v["file"]): new, h = (v["file"], v.get("name"), v.get("symbol")), "same path"
-        else: h = "UNMAPPED"
+        if r and r.get("file") and r.get("symbol"):
+            new, h = (r["file"], r["name"], r["symbol"]), "twin address"
+        elif len(by_sym.get((en, v.get("symbol")), ())) == 1:
+            new, h = next(iter(by_sym[(en, v["symbol"])])), "symbol"
+        elif os.path.exists(v["file"]):
+            new, h = (v["file"], v.get("name"), v.get("symbol")), "same path"
+        else:
+            h = "UNMAPPED"
     how[(m, h)] += 1
-    rows.append({"module": m, "va": va, "old_file": v["file"], "new_file": new[0] if new else None,
-                 "name": new[1] if new else v.get("name"), "symbol": new[2] if new else v.get("symbol"),
-                 **{x: v.get(x) for x in ("kind", "size", "cflags", "toolchain", "blocker", "status")}})
-json.dump(rows, open(out_rows, "w")); json.dump(names, open(out_names, "w"))
+    rows.append(
+        {
+            "module": m,
+            "va": va,
+            "old_file": v["file"],
+            "new_file": new[0] if new else None,
+            "name": new[1] if new else v.get("name"),
+            "symbol": new[2] if new else v.get("symbol"),
+            **{x: v.get(x) for x in ("kind", "size", "cflags", "toolchain", "blocker", "status")},
+        }
+    )
+with open(out_rows, "w") as handle:
+    json.dump(rows, handle)
+with open(out_names, "w") as handle:
+    json.dump(names, handle)
 print(dict(how), "renamed English definitions:", len(names))

@@ -427,11 +427,7 @@ def _advance_loc_obj(
         state.file = str(loc_obj["file"])
     if "line" in loc_obj:
         state.line = int(loc_obj["line"])
-    if (
-        "offset" in loc_obj
-        and "includedFrom" not in loc_obj
-        and state.file == target_file
-    ):
+    if "offset" in loc_obj and "includedFrom" not in loc_obj and state.file == target_file:
         off = int(loc_obj["offset"])
         return (
             PlainLoc(
@@ -473,9 +469,7 @@ def _collect_implicit_nonbuiltin_funcs(ast: dict[str, Any]) -> set[str]:
     def walk(node: dict[str, Any]) -> None:
         if node.get("kind") == "FunctionDecl" and node.get("isImplicit"):
             inner = node.get("inner") or []
-            has_builtin = any(
-                isinstance(c, dict) and c.get("kind") == "BuiltinAttr" for c in inner
-            )
+            has_builtin = any(isinstance(c, dict) and c.get("kind") == "BuiltinAttr" for c in inner)
             if not has_builtin:
                 nid = node.get("id")
                 if isinstance(nid, str):
@@ -602,9 +596,7 @@ def _has_error_subtree(node: dict[str, Any]) -> bool:
     return bool(node.get("containsErrors") or node.get("kind") == "RecoveryExpr")
 
 
-def _operand_uses_implicit_nonbuiltin_call(
-    node: dict[str, Any], implicit_funcs: set[str]
-) -> bool:
+def _operand_uses_implicit_nonbuiltin_call(node: dict[str, Any], implicit_funcs: set[str]) -> bool:
     """True if the cast operand is a call to an implicitly-declared non-builtin function."""
     cur = _strip_parens_and_lval_decay(node)
     if cur.get("kind") != "CallExpr":
@@ -709,9 +701,7 @@ def _try_subscript_edit(
     )
 
 
-def analyze_ast_for_config(
-    ast: dict[str, Any], raw: bytes, target_file: str
-) -> list[CastObs]:
+def analyze_ast_for_config(ast: dict[str, Any], raw: bytes, target_file: str) -> list[CastObs]:
     """Walk one Clang AST JSON tree and classify every CStyleCastExpr in target_file."""
     implicit_funcs = _collect_implicit_nonbuiltin_funcs(ast)
 
@@ -860,12 +850,14 @@ def _classify_cast(
     if source and source == target and cast_kind == "NoOp":
         # Avoid stripping array-to-pointer decay if parent is an array VarDecl initializer.
         if not (
-            parent is not None
-            and parent.get("kind") == "VarDecl"
-            and "[" in node_type(parent)
+            parent is not None and parent.get("kind") == "VarDecl" and "[" in node_type(parent)
         ):
             dead_kind = "same-type"
-    elif cast_kind == "ArrayToPointerDecay" and source.endswith("]") and is_object_pointer_type(target):
+    elif (
+        cast_kind == "ArrayToPointerDecay"
+        and source.endswith("]")
+        and is_object_pointer_type(target)
+    ):
         # Clang occasionally puts ArrayToPointerDecay directly on CStyleCastExpr.
         elem_type = normalize_type(re.sub(r"\[[^\]]*\]$", "", source).strip())
         if f"{elem_type} *" == target:
@@ -1101,9 +1093,7 @@ def _count_unique_casts(per_cfg: dict[str, list[CastObs]]) -> int:
     return len(keys) + macro_max
 
 
-def process_file(
-    path: Path, configs: tuple[TargetConfig, ...], *, apply: bool
-) -> FileReport:
+def process_file(path: Path, configs: tuple[TargetConfig, ...], *, apply: bool) -> FileReport:
     """Analyze one file and optionally apply dead-cast deletions to fixed point."""
     original_bytes = path.read_bytes()
     current_bytes = original_bytes

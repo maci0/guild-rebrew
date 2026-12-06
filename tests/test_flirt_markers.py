@@ -17,31 +17,66 @@ SDIST = "python_flirt-0.10.2%2Brelumea.1.tar.gz"
 # CPython linux/x86_64 wheel marker; PEP 508 cannot exclude them.
 CASES = (
     (
-        {"implementation_name": "cpython", "python_version": "3.15", "sys_platform": "linux", "platform_machine": "x86_64"},
+        {
+            "implementation_name": "cpython",
+            "python_version": "3.15",
+            "sys_platform": "linux",
+            "platform_machine": "x86_64",
+        },
         "manylinux_2_28_x86_64.whl",
     ),
     (
-        {"implementation_name": "cpython", "python_version": "3.15", "sys_platform": "linux", "platform_machine": "aarch64"},
+        {
+            "implementation_name": "cpython",
+            "python_version": "3.15",
+            "sys_platform": "linux",
+            "platform_machine": "aarch64",
+        },
         "manylinux_2_28_aarch64.whl",
     ),
     (
-        {"implementation_name": "cpython", "python_version": "3.15", "sys_platform": "darwin", "platform_machine": "arm64"},
+        {
+            "implementation_name": "cpython",
+            "python_version": "3.15",
+            "sys_platform": "darwin",
+            "platform_machine": "arm64",
+        },
         "macosx_11_0_arm64.whl",
     ),
     (
-        {"implementation_name": "cpython", "python_version": "3.15", "sys_platform": "win32", "platform_machine": "AMD64"},
+        {
+            "implementation_name": "cpython",
+            "python_version": "3.15",
+            "sys_platform": "win32",
+            "platform_machine": "AMD64",
+        },
         "win_amd64.whl",
     ),
     (
-        {"implementation_name": "pypy", "python_version": "3.15", "sys_platform": "linux", "platform_machine": "x86_64"},
+        {
+            "implementation_name": "pypy",
+            "python_version": "3.15",
+            "sys_platform": "linux",
+            "platform_machine": "x86_64",
+        },
         SDIST,
     ),
     (
-        {"implementation_name": "cpython", "python_version": "3.16", "sys_platform": "linux", "platform_machine": "x86_64"},
+        {
+            "implementation_name": "cpython",
+            "python_version": "3.16",
+            "sys_platform": "linux",
+            "platform_machine": "x86_64",
+        },
         SDIST,
     ),
     (
-        {"implementation_name": "cpython", "python_version": "3.15", "sys_platform": "linux", "platform_machine": "ppc64le"},
+        {
+            "implementation_name": "cpython",
+            "python_version": "3.15",
+            "sys_platform": "linux",
+            "platform_machine": "ppc64le",
+        },
         SDIST,
     ),
 )
