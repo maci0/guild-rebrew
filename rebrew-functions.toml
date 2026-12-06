@@ -680285,18 +680285,18 @@ blocker_delta = 274
 similarity = 74.86559139784946
 
 ["GOLDTL.0x00541620".verification]
-source_hash = "8b543e35e8cf72f5ae3a542c6d1298a50d7b0f011b819f48875294bc90432e70"
+source_hash = "a342b5dd184839a711814956eaa84eb3ff2c45134bf7774eadbc72a0916f61d0"
 reference_hash = "cb66b34e029d9cf677eb97e3f38fbc2d64a79b7d4e9c49e4bbfc6b90f114b6a7"
 reference_size = "2511"
-headers_hash = "3078ca2032b05d9ee47bb3b5dc70772feabca254dc6f86cb4fb121fdccafbe23"
-compiler_hash = "3c4fbd58bb512c842b86173a1146bfa1e4f817c5f6ce7871ca4107fa31318776"
+headers_hash = "85f3df4cff3f2ddc2c0579e9f732240397cb1f774a89aa5896d475a4b27015e1"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x541620"
 context_hash = ""
 defines = "(none)"
-input_hash = "599ad2ee08592310476d1fd4fd0c21044fbb42f210e900e5755d20db4240e1c5"
+input_hash = "8a923ffe59c2a34746ed0209d528894463ee871bf2eb4845a740cf0ec8a65bd9"
 aligned_pairs = 557
 target_instructions = 742
 candidate_instructions = 746
@@ -680304,7 +680304,7 @@ hunks = 134
 similarity = 74.86559139784946
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-04T05:06:17+00:00"
+measured_at = "2026-12-06T01:31:31+00:00"
 
 [["GOLDTL.0x00541620".status_history]]
 old_status = "STUB"
@@ -849689,18 +849689,18 @@ status = "SIZE_MISMATCH"
 similarity = 65.24064171122996
 
 ["GOLD.0x00539ad0".verification]
-source_hash = "8b543e35e8cf72f5ae3a542c6d1298a50d7b0f011b819f48875294bc90432e70"
+source_hash = "a342b5dd184839a711814956eaa84eb3ff2c45134bf7774eadbc72a0916f61d0"
 reference_hash = "65d61d8777612f0db1787bfacd3c9a72f0293a80b678e04ef298f5f7ba81b7d2"
 reference_size = "2521"
-headers_hash = "3078ca2032b05d9ee47bb3b5dc70772feabca254dc6f86cb4fb121fdccafbe23"
-compiler_hash = "a8771bdfa7f2a9950fb13d6b5e0a3f80b6c3ef04cb01c18280d61a55f332a70e"
+headers_hash = "85f3df4cff3f2ddc2c0579e9f732240397cb1f774a89aa5896d475a4b27015e1"
+compiler_hash = "a5d9972e7c1dc56c7bfac3433ced39c7cbbb5984b9d1206fe734bbd539409a57"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x539ad0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "9789806351be11ad6e5259415537879f5c57899214ea4025273c1b0c2ed482b0"
+input_hash = "42777900ff0625f6ec560cfb5922a372d790ec29c76e4419a2c567ecddea8eb6"
 aligned_pairs = 488
 target_instructions = 744
 candidate_instructions = 752
@@ -849708,7 +849708,7 @@ hunks = 152
 similarity = 65.24064171122996
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-04T05:06:27+00:00"
+measured_at = "2026-12-06T01:31:36+00:00"
 
 [["GOLD.0x00539ad0".binding_history]]
 action = "retire"
@@ -1027042,18 +1027042,18 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:53:00+00:00"
 
 ["GOLDDE.0x00527eb0".verification]
-source_hash = "8b543e35e8cf72f5ae3a542c6d1298a50d7b0f011b819f48875294bc90432e70"
+source_hash = "a342b5dd184839a711814956eaa84eb3ff2c45134bf7774eadbc72a0916f61d0"
 reference_hash = "40fa09138837334fdab58ffc7833aaa876d648075d1ee07b47bc75f21b5b0610"
 reference_size = "2511"
-headers_hash = "3078ca2032b05d9ee47bb3b5dc70772feabca254dc6f86cb4fb121fdccafbe23"
-compiler_hash = "3c4fbd58bb512c842b86173a1146bfa1e4f817c5f6ce7871ca4107fa31318776"
+headers_hash = "85f3df4cff3f2ddc2c0579e9f732240397cb1f774a89aa5896d475a4b27015e1"
+compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x527eb0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "8ffe96eaba7612154996863f4fc3919311bf83633bb33811911808c5057220b7"
+input_hash = "249edafcf6e388a0dfd6c5f24d9d2212eaac90e8d51c886a76cb97f32e68f57d"
 aligned_pairs = 557
 target_instructions = 742
 candidate_instructions = 746
@@ -1027061,7 +1027061,7 @@ hunks = 134
 similarity = 74.86559139784946
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-04T05:06:35+00:00"
+measured_at = "2026-12-06T01:31:39+00:00"
 ["GOLDDE.0x004ad460"]
 file = "src/Develop/Units/d2.v1/d2_RunRoutingSettingsDialog.c"
 name = "d2_RunRoutingSettingsDialog"

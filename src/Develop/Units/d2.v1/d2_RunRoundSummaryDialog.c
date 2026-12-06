@@ -129,13 +129,15 @@ void d2_CenterTopLevelWindows(int);
 #define ADDR_7F4E09 0x7f4e09
 #endif
 #endif
+/* Keep this include here to preserve compiler declaration order. */
+#include "Develop/DieGildeAddOn/game/tax_slots.h"
 /* ADDRESS: GOLD 0x00539ad0 */
 /* ADDRESS: GOLDTL 0x00541620 */
 /* ADDRESS: GOLDDE 0x00527eb0 */
 void d2_RunRoundSummaryDialog(void)
 {
 	unsigned char panel[0x114];
-	struct { unsigned char names[6]; int vals[6]; int vals2[6]; } revenue;
+	GM_TAX_SLOTS revenue;
 
 	int dlg;
 	int info[0x15];
@@ -330,14 +332,14 @@ void d2_RunRoundSummaryDialog(void)
 		i = 0;
 		do {
 
-			if (revenue.names[i] == 0) {
+			if (revenue.used[i] == 0) {
 				break;
 			}
-			io_AppendText((char*) (SUMMARY_TAX_FORMAT), revenue.names[i] + 0x1f64,
-				revenue.vals2[i], revenue.vals[i]);
-			b200 += revenue.vals[i];
-			d1f8 -= revenue.vals[i];
-			f1e8 += revenue.vals[i];
+			io_AppendText((char*) (SUMMARY_TAX_FORMAT), revenue.used[i] + 0x1f64,
+				revenue.amount[i], revenue.value[i]);
+			b200 += revenue.value[i];
+			d1f8 -= revenue.value[i];
+			f1e8 += revenue.value[i];
 			i++;
 
 		} while (i < 6);

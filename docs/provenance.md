@@ -38385,3 +38385,15 @@ Verification: Rebrew 6.107 confirmed identical bodies, relocations and verdicts 
 Replaced raw identifier and integer-array offsets in `gm_ApplyLaw0x0bTaxSlot` with the shared tax slot fields. The routine receives the buffer cleared by `gm_CalcEntityTaxSlots` and writes the same offsets used by the other tax producers. Made its existing float-to-integer conversion explicit, removing the compiler warning. Decision owner: user type consistency and exact-reproduction requirements. Rebrew 6.107 confirmed identical bodies, relocations and `RELOC` verdicts in all three client editions.
 
 Verification: both client builds using the frozen project environment (Rebrew 6.108) retained their previous hashes, both server DLLs matched their references, and all five lint runs passed. No stored status changed, metadata backends agreed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.
+
+## 2026-12-06: round summary tax layout
+
+Replaced the round summary's anonymous tax slot view with `GM_TAX_SLOTS`. The summary reads the identifiers and arrays populated by `gm_CalcEntityTaxSlots`. Kept the shared header after the address macros because an earlier include changes the generated body in two editions. Decision owner: user type consistency and exact-reproduction requirements. Rebrew 6.107 confirmed the existing object bodies and relocations remain unchanged in all three editions; the function retains its existing size mismatches.
+
+Verification: both client builds with Rebrew 6.108 retained their previous hashes, both server DLLs matched their references, all five lint runs passed, and no stored status changed. The Python suite passed 120 tests and 9 subtests with five fixture warnings.
+
+## 2026-12-06: update rebrew dependency
+
+Updated the pinned Rebrew dependency and lockfile from 6.107.0 to 6.108.0. Decision owner: user-provided dependency update and release request.
+
+Verification: the frozen environment built both clients without changing their preceding hashes, both server DLLs matched their references, and the Python suite passed 120 tests and 9 subtests with five fixture warnings. All five lint runs passed and no stored status changed.
