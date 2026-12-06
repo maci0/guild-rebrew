@@ -1,18 +1,18 @@
 
 
 typedef struct IUnk IUnk;
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct IUnkVtbl {
 	long (__stdcall* QueryInterface)(IUnk*, void*, void**);
 	unsigned long (__stdcall* AddRef)(IUnk*);
 	unsigned long (__stdcall* Release)(IUnk*);
 } IUnkVtbl;
-// SIZE 0x4
+/* SIZE 0x4 */
 struct IUnk {
 	IUnkVtbl* v;
 };
 
-// SIZE 0x34
+/* SIZE 0x34 */
 typedef struct Sub {
 	int head[4];
 	IUnk* a;
@@ -20,7 +20,7 @@ typedef struct Sub {
 	int rest[7];
 } Sub;
 
-// SIZE 0x1f4
+/* SIZE 0x1f4 */
 typedef struct Cell {
 	Sub sub[8];
 	IUnk* main;

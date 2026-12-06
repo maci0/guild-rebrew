@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-// SIZE 0xc8
+/* SIZE 0xc8 */
 
 #include "Develop/client_types.h"
 extern s_7e46c0 d2_StatusTextObjectCache[32];

@@ -3,7 +3,7 @@
 
 typedef void (* Handler)(void*, int);
 
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	const char* name;
 	int fn;

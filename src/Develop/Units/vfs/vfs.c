@@ -39,14 +39,12 @@ typedef struct VFS_INFLATE {
 	int flag;               
 	int base_off;           
 } VFS_INFLATE;
-// SIZE 0x6c
+/* SIZE 0x6c */
 extern unsigned int crc32(unsigned int crc, unsigned char* buf, unsigned int len);
 extern int inflate(void* zstrm, int flush); 
 
 #include "../../DieGildeAddOn/game/entity.h"
 
-int unzCloseCurrentFile(char*);
-int unzClose(char*);
 int gzclose(int);
 
 extern char g_stream_pool[];
@@ -2885,8 +2883,6 @@ int vfs_init(char* name, char flag)
 #ifndef REBREW_SERVER
 extern VFS_DIR* vfs_RootDir;
 extern int vfs_OpenStreamCount;
-extern char vfs_StreamPool[];
-extern char vfs_CaseSensitive;
 #include "Develop/Units/Error/error_message.h"
 
 #ifdef REBREW_GOLD

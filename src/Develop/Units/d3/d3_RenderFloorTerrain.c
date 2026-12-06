@@ -4,16 +4,16 @@ typedef long (__stdcall* D3_TERRAIN_SET_TEXTURE_FN)(D3D_DEVICE_VIEW*, int, int);
 
 
 typedef struct MObj MObj;
-// SIZE 0x20
+/* SIZE 0x20 */
 typedef struct MObjVtbl {
 	void (__stdcall* slots[8])(MObj*, int);
 } MObjVtbl;
-// SIZE 0x4
+/* SIZE 0x4 */
 struct MObj {
 	MObjVtbl* v;
 };
 
-// SIZE 0x34
+/* SIZE 0x34 */
 typedef struct Occ {
 	MObj* a;
 	MObj* b;
@@ -23,7 +23,7 @@ typedef struct Occ {
 	char pad18[0x1c];
 } Occ;
 
-// SIZE 0x1f4
+/* SIZE 0x1f4 */
 typedef struct Cell {
 	char pad[0x14];
 	Occ occ[8];

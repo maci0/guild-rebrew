@@ -7,7 +7,7 @@ typedef struct Group {
 	int sel;
 	int ids[33];
 } Group;
-// SIZE 0x8c
+/* SIZE 0x8c */
 
 extern Group g_00fa5aa4[8]; /* 0x00fa5aa4 */
 #ifdef REBREW_GOLD

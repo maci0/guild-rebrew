@@ -1,4 +1,4 @@
-// SIZE 0x8
+/* SIZE 0x8 */
 #include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct {
 	void* fn;

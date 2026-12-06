@@ -63,7 +63,7 @@ typedef struct Slot {
 	char down;
 	char pad2ee[0x2f4 - 0x2ee];
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"

@@ -105,7 +105,7 @@ typedef struct {
 	int used;
 	char pad4[0x3d8];
 } Slot_439490;
-// SIZE 0x3dc
+/* SIZE 0x3dc */
 
 typedef void (* node_fn_439490)(char* node);
 

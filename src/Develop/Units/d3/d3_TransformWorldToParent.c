@@ -1,7 +1,7 @@
 typedef struct Mat04497f0 {
 	float m[4][4];
 } Mat04497f0;
-// SIZE 0x40
+/* SIZE 0x40 */
 
 typedef struct Vec04497f0 {
 	float x;
@@ -14,13 +14,13 @@ typedef struct Obj04497f0 {
 	struct Obj04497f0* parent;
 } Obj04497f0;
 
-// The x/y rows group their first two products in parentheses and the z row
-// does not; that grouping is what places each faddp as in the reference.
+/* The x/y rows group their first two products in parentheses and the z row */
+/* does not; that grouping is what places each faddp as in the reference. */
 
 typedef struct D3_MAT44 {
 	float m[4][4];
 } D3_MAT44;
-// SIZE 0x40
+/* SIZE 0x40 */
 
 typedef struct D3_VEC3 {
 	float x;

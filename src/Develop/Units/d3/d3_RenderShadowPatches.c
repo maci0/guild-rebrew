@@ -1,4 +1,4 @@
-// SIZE 0x40
+/* SIZE 0x40 */
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 typedef struct {
 	float m[4][4];
@@ -6,7 +6,7 @@ typedef struct {
 
 typedef struct Ent Ent;
 
-// SIZE 0x218
+/* SIZE 0x218 */
 struct Ent {
 	char p0[0x4c];
 	float x;

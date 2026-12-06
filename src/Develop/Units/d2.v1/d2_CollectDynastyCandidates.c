@@ -18,7 +18,7 @@ typedef struct Ent {
 	int sel[8];               /* 0x5c */
 	char pad7c[0x21c - 0x7c];
 } Ent;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 /* One 0x38-byte result row. */
 typedef struct Row {
@@ -28,7 +28,7 @@ typedef struct Row {
 	int val;                  /* 0x30 */
 	char pad34[4];            /* 0x34 */
 } Row;
-// SIZE 0x38
+/* SIZE 0x38 */
 
 /* Iterator node returned by he_StartHandlungSearch / he_fn_Handlung. */
 typedef struct Node {
@@ -36,7 +36,7 @@ typedef struct Node {
 	int keyac;                /* 0xac */
 	int b0;                   /* 0xb0 */
 } Node;
-// SIZE 0xb4
+/* SIZE 0xb4 */
 
 int gm_LookupEntityRecordById(int);
 void d2_BuildPersonStatusDesc(Row*);

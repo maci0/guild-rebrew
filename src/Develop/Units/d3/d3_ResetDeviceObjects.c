@@ -1,10 +1,10 @@
 typedef struct IRes IRes;
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	void* slots[2];
 	unsigned long (__stdcall* Release)(IRes*);
 } IResVtbl;
-// SIZE 0x4
+/* SIZE 0x4 */
 struct IRes {
 	IResVtbl* v;
 };

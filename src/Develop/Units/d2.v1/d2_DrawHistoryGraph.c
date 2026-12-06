@@ -3,12 +3,12 @@
 
 #include "Develop/client_types.h"
 typedef Pt5d36_99ec2c Pt5d36;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 typedef struct {
 	int f[10];
 } Arg5d36;
-// SIZE 0x28
+/* SIZE 0x28 */
 
 extern Pt5d36_99ec2c g_99ec2c[16];
 #include "Develop/DieGildeAddOn/game/game_data.h"

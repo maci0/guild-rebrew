@@ -10,7 +10,7 @@ typedef struct D2_PIXEL_SURFACE {
 	int x1;
 	int y1;
 } D2_PIXEL_SURFACE;
-// SIZE 0x3c
+/* SIZE 0x3c */
 
 typedef struct Surf {
 	char pad0[0x10];
@@ -24,7 +24,7 @@ typedef struct Surf {
 	int x1;
 	int y1;
 } Surf;
-// SIZE 0x3c
+/* SIZE 0x3c */
 
 int d3_PackSurfaceRgb(unsigned char r, unsigned char g, unsigned char b);
 short d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b);

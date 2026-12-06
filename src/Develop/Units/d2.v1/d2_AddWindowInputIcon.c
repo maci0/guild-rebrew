@@ -4,19 +4,19 @@ extern char str_Too_many_objects_on_window[28];
 
 
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 typedef struct
 {
 	int i[0x2f4 / 4];
 } D2_INPUT_ICON_ENT;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 typedef struct
 {
 	int i[0x160 / 4];
 } D2_INPUT_ICON_TEX;
-// SIZE 0x160
+/* SIZE 0x160 */
 
 #include "Develop/client_types.h"
 #ifndef REBREW_GOLD

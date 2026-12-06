@@ -6,7 +6,7 @@ typedef struct {
 	unsigned char b169;
 	char pad16a[0xb2];
 } ZUNFT_ENTITY_VIEW;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 typedef struct {
 	int kind;
@@ -14,7 +14,7 @@ typedef struct {
 	int cost;
 	int pad[2];
 } ZUNFT_LEVEL2_REQUEST;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 #define MAX5AA1(a, b) ((a) > (b) ? (a) : (b))
 

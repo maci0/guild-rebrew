@@ -19,7 +19,7 @@ typedef struct
 	int x220;
 	int x224;
 } Obj;
-// SIZE 0x228
+/* SIZE 0x228 */
 
 extern float d3_ZeroVec4[4];
 extern char str_dummy_s[9];

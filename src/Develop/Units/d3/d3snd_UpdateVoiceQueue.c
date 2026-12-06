@@ -11,7 +11,7 @@ struct D3SND_VOICE_NODE {
 	int started;
 	struct D3SND_VOICE_NODE* next;
 };
-// SIZE 0x10
+/* SIZE 0x10 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

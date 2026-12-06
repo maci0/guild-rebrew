@@ -11,7 +11,7 @@ typedef struct {
 	int f_c;
 } Screen;
 #endif
-// SIZE 0x10
+/* SIZE 0x10 */
 
 extern char* d2_CurrentWindow;
 #include "Develop/DieGildeAddOn/game/game_data.h"

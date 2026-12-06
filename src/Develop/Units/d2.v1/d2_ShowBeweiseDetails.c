@@ -8,14 +8,14 @@ typedef struct {
 	unsigned char kind;
 	char p1d[0x10];
 } Rec5bfd;
-// SIZE 0x2d
+/* SIZE 0x2d */
 #pragma pack(pop)
 
 typedef struct {
 	int name;
 	int pad[4];
 } Kind5bfd;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

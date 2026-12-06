@@ -2,7 +2,7 @@ typedef struct
 {
 	char b[0x4a4];
 } D3_MODEL_PART;
-// SIZE 0x4a4
+/* SIZE 0x4a4 */
 
 typedef struct
 {
@@ -10,7 +10,7 @@ typedef struct
 	D3_MODEL_PART parts[3];
 	D3_MODEL_PART extra;
 } D3_MODEL_MESH;
-// SIZE 0x1384
+/* SIZE 0x1384 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/client_scene_loader.h"

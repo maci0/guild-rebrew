@@ -7,7 +7,7 @@ typedef struct Vert {
 	float z;
 	char padc[0xc];
 } Vert;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 
 /* Stores the bounding radius of o's vertices at 0x1d4 and appends the eight

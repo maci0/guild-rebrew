@@ -6,7 +6,7 @@ typedef struct
 	char pad0050[0x7e24 - 0x50];
 	char names[8][0x40];
 } D3_FLOOR_TEXTURES;
-// SIZE 0x8024
+/* SIZE 0x8024 */
 
 int d3_LoadFloorTexture(D3_FLOOR_TEXTURES*, char* name, int slot);
 

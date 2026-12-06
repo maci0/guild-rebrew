@@ -6,7 +6,7 @@ typedef struct {
 	int (*pad[0x17]);
 	int (__stdcall* setup)(void*, int, int, int, int, int);
 } fcn_00418680_vtbl;
-// SIZE 0x60
+/* SIZE 0x60 */
 
 /* ADDRESS: GOLDDE 0x00416480 */
 void d3_CreateRenderVertexBuffers(void)

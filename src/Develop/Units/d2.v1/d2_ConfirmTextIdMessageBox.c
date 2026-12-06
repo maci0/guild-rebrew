@@ -10,7 +10,7 @@ typedef struct Obj2f4 {
 	int kind;
 	char pad24[0x2f4 - 0x24];
 } Obj2f4;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 extern volatile int gm_GameTicks;
 extern char d2_ConfirmTextMsgBoxLock;

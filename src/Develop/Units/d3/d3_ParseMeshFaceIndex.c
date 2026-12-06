@@ -6,7 +6,7 @@ typedef struct
 	int c;
 	char pad24[0x38 - 0x24];
 } D3_MESH_FACE_REC;
-// SIZE 0x38
+/* SIZE 0x38 */
 
 typedef struct
 {
@@ -17,7 +17,7 @@ typedef struct
 	char pad24[0x2c - 0x24];
 	int base;
 } D3_MESH_FACE_CTX;
-// SIZE 0x30
+/* SIZE 0x30 */
 
 extern char s_662d18[];
 

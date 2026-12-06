@@ -4,7 +4,7 @@
 #include <string.h>
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 typedef struct
 {
@@ -21,7 +21,7 @@ typedef struct
 	int x5c;
 	char pad60[0x98];
 } Packet;
-// SIZE 0xf8
+/* SIZE 0xf8 */
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"

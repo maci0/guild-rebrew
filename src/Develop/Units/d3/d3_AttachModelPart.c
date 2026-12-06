@@ -2,7 +2,7 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-// SIZE 0x288
+/* SIZE 0x288 */
 typedef struct {
 	char name[0x44];
 	int x44;
@@ -15,7 +15,7 @@ typedef struct {
 	int* tex;
 } Mesh;
 
-// SIZE 0x4a4
+/* SIZE 0x4a4 */
 typedef struct {
 	char p0[0x310];
 	int x310;
@@ -27,7 +27,7 @@ typedef struct {
 	char b4a1;
 } Obj;
 
-// SIZE 0x4a4
+/* SIZE 0x4a4 */
 typedef struct {
 	char p0[0xf4];
 	char xf4[0x310];
@@ -37,7 +37,7 @@ typedef struct {
 	char p410[0x94];
 } Sub;
 
-// SIZE 0x163d
+/* SIZE 0x163d */
 typedef struct {
 	Sub subs[3];
 	char pdec[0xf4];
@@ -46,7 +46,7 @@ typedef struct {
 	unsigned char count;
 } Set;
 
-// SIZE 0x1f0
+/* SIZE 0x1f0 */
 typedef struct {
 	char p0[0x1cc];
 	void* cur;
@@ -90,7 +90,7 @@ static __inline void copy0(void* dst, void* src, int size)
 	}
 }
 
-// FUNCTION: GOLDTL 0x00449ba0
+/* FUNCTION: GOLDTL 0x00449ba0 */
 
 /* ADDRESS: GOLDDE 0x00440280 */
 void d3_AttachModelPart(Ent* e, Obj* o, int id)

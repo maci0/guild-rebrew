@@ -5,7 +5,7 @@ typedef struct {
 	char pad2c[0x18];
 	int(__stdcall* f44)(fcn_00476060_com*, int);
 } fcn_00476060_vtbl;
-// SIZE 0x48
+/* SIZE 0x48 */
 struct fcn_00476060_com {
 	fcn_00476060_vtbl* vtbl;
 };

@@ -25,7 +25,7 @@ typedef struct
 	int f50;
 	int f54;
 } D3_INIT_CONFIG;
-// SIZE 0x58
+/* SIZE 0x58 */
 
 extern D3_INIT_CONFIG d3_InitConfig;
 extern char d3_EditorModeEnabled;

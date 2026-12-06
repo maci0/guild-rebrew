@@ -5,7 +5,7 @@ extern char str_d2_OpenInputIcon_Too_many_inputs_on_screen[49];
 extern char str_FONT[6];
 extern char str_0_ii[7];
 typedef UI_FIELD D2_CREATED_FIELD;
-// SIZE 0x160
+/* SIZE 0x160 */
 
 typedef struct
 {
@@ -13,13 +13,13 @@ typedef struct
 	short w;
 	short h;
 } D2_FIELD_RES_DEF;
-// SIZE 0x54
+/* SIZE 0x54 */
 
 typedef struct
 {
 	int i[0x2f4 / 4];
 } D2_FIELD_ELEMENT_WORDS;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 extern UI_FIELD d2_UiFields[];
 #ifndef REBREW_GOLD

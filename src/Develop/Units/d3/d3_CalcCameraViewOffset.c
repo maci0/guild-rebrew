@@ -5,7 +5,7 @@ float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
 
 /* 0x24 bytes between the camera vector and the matrix keep the matrix
  * at [esp+0x30] inside a 0x70-byte frame. */
-// SIZE 0x64
+/* SIZE 0x64 */
 struct D3_CAMERA_TRANSPOSE_BLK {
 	char hole[0x24];
 	float m[16];

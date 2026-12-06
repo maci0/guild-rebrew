@@ -7,7 +7,7 @@ typedef struct
 	int pad2;
 	int base;
 } F4dRec;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 
 /* ADDRESS: GOLDDE 0x00443880 */

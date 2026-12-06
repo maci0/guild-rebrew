@@ -1,7 +1,7 @@
 extern char* evt_CurrentScript;
 
 
-// SIZE 0x2
+/* SIZE 0x2 */
 typedef struct {
 	unsigned char kind : 5;
 	unsigned char f5 : 1;

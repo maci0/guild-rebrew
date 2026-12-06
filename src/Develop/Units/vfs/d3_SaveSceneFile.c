@@ -4,7 +4,7 @@ typedef struct
 	int a;
 	int b;
 } D3_CAM_KEY;
-// SIZE 0xc
+/* SIZE 0xc */
 #include "Develop/Units/d3/d3_object.h"
 typedef struct
 {
@@ -12,7 +12,7 @@ typedef struct
 	int dir[3];
 	D3_CAM_KEY keys[6];
 } fcn_00446cd0_Cam;
-// SIZE 0x60
+/* SIZE 0x60 */
 
 extern struct VFS_DIR* vfs_RootDir;
 extern char s_6790b0[];

@@ -3,12 +3,12 @@
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(push, 2)
-// SIZE 0xe
+/* SIZE 0xe */
 
 
 #pragma pack(pop)
 
-// SIZE 0x38
+/* SIZE 0x38 */
 typedef struct {
 	unsigned short* house;
 	char pad4[0x28];

@@ -12,7 +12,7 @@ typedef struct
 	int pad[14];
 	int id;
 } Req;
-// SIZE 0x50
+/* SIZE 0x50 */
 
 int d2_CheckOwnerBlocked(char*);
 void d2_InitPlayerBar(char*, int);

@@ -2,7 +2,7 @@
 typedef struct {
 	char b[0x21c];
 } ZUNFT_UPGRADE_ENTITY_VIEW;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"

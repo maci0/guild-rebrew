@@ -1,6 +1,6 @@
 
-// One call after both if/else pairs: msvc6 duplicates the call tail into
-// each arm of the second test, as the reference does.
+/* One call after both if/else pairs: msvc6 duplicates the call tail into */
+/* each arm of the second test, as the reference does. */
 
 #include "Develop/Units/d2.v1/d2_window_view.h"
 
@@ -11,7 +11,7 @@
 
 
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 #include "Develop/client_types.h"
 

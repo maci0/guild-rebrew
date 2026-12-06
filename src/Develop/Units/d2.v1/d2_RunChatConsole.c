@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct House {
 	char pad0[2];
 	char kind;
@@ -13,7 +13,7 @@ typedef struct House {
 	char pad58[0x1c4];
 } House;
 
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 typedef struct Ctl {
 	char pad0[0x58];
 	int f58;
@@ -21,7 +21,7 @@ typedef struct Ctl {
 	House* house;
 } Ctl;
 
-// SIZE 0x80
+/* SIZE 0x80 */
 typedef struct Chat {
 	int names[8];
 	char text[0x60];

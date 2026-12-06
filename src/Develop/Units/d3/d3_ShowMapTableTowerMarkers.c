@@ -8,7 +8,7 @@ typedef struct {
 	int b;
 	char pad2[0x2ac];
 } MAP_TABLE_MARKER;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 extern char gm_TownTable[];
 extern char str_dummy_Kartentisch_LINKS_OBEN[];

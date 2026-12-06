@@ -5,7 +5,7 @@ typedef struct
 	char active;
 	char tail[0x93];
 } Ent21c;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 extern char gm_SmallEntityTable[];
 

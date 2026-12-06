@@ -5,7 +5,7 @@ typedef struct {
 	unsigned char b;
 } Rgb5b52;
 
-// SIZE 0x1c
+/* SIZE 0x1c */
 typedef struct {
 	int type;
 	char pad4[0x18];

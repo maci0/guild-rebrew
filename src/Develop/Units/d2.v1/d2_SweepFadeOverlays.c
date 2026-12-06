@@ -1,7 +1,7 @@
 #include "client_sprites.h"
 
 
-// d2_TickFadeOverlays — table: if(n && *(int*)n&8) { d2_FreeOverlaySprite(n); *p=0; } else if(n) *(int*)n|=4.
+/* d2_TickFadeOverlays -- table: if(n && *(int*)n&8) { d2_FreeOverlaySprite(n); *p=0; } else if(n) *(int*)n|=4. */
 
 /* ADDRESS: GOLDDE 0x00466330 */
 void d2_SweepFadeOverlays(void)

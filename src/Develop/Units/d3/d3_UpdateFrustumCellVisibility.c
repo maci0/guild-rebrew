@@ -2,20 +2,20 @@
 
 
 
-// SIZE 0x1
+/* SIZE 0x1 */
 typedef struct Res {
 	unsigned char lo : 6;
 	unsigned char b6 : 1;
 	unsigned char b7 : 1;
 } Res;
 
-// SIZE 0x8
+/* SIZE 0x8 */
 typedef struct Link {
 	char* e;
 	struct Link* next;
 } Link;
 
-// SIZE 0x44
+/* SIZE 0x44 */
 typedef struct Cell {
 	struct Cell* child[4];
 	int pad[11];

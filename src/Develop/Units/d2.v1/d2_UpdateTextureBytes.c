@@ -1,4 +1,4 @@
-// SIZE 0x50
+/* SIZE 0x50 */
 typedef struct {
 	char pad0[0x4c];
 	int f4c;

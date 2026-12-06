@@ -7,7 +7,7 @@ typedef struct
 	int flags;
 	char pad[0x168];
 } Slot170;
-// SIZE 0x170
+/* SIZE 0x170 */
 
 #include "Develop/client_types.h"
 extern Slot170_7731b8 gm_CannonTowers[8];

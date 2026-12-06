@@ -3,7 +3,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 
 
-// SIZE 0x274
+/* SIZE 0x274 */
 typedef struct {
 	char* obj;
 	char* next;
@@ -17,7 +17,7 @@ typedef struct {
 	char pad273;
 } Pager;
 
-// SIZE 0x2bc
+/* SIZE 0x2bc */
 typedef struct {
 	char pad0[4];
 	char* a;

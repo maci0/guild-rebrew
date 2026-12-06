@@ -1,6 +1,6 @@
 #include <math.h>
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct {
 	float x;
 	float y;
@@ -8,7 +8,7 @@ typedef struct {
 	float w;
 } Vec4;
 
-// SIZE 0x80
+/* SIZE 0x80 */
 typedef struct {
 	char pad0[0x4c];
 	float x;

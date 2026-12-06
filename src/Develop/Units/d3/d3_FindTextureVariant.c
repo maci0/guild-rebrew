@@ -1,4 +1,4 @@
-// SIZE 0x4
+/* SIZE 0x4 */
 #include "Develop/Units/d3/d3_object.h"
 typedef struct Col {
 	unsigned char a;
@@ -9,7 +9,7 @@ typedef struct Col {
 	unsigned char d;
 } Col;
 
-// SIZE 0x70
+/* SIZE 0x70 */
 typedef struct Tex {
 	char name[0x40];
 	int refs;

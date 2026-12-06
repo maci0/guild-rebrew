@@ -3,7 +3,7 @@ typedef struct Item {
 	int refs;
 	int size;
 } Item;
-// SIZE 0x50
+/* SIZE 0x50 */
 
 typedef struct Group {
 	char pad0[0x24];
@@ -12,7 +12,7 @@ typedef struct Group {
 	int pad2c;
 	void* extra;
 } Group;
-// SIZE 0x34
+/* SIZE 0x34 */
 
 extern int d2_TextureMemoryBytes;
 extern int d2_TextureSurfaceCount;

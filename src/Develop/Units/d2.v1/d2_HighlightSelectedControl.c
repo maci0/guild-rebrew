@@ -2,7 +2,7 @@
 extern int d2_ActionPopupSelectedIndex;
 extern volatile int tb_TimerPaused;
 
-// SIZE 0xc
+/* SIZE 0xc */
 struct D2_ACTIVE_HUD_SLOT {
 	unsigned char* e;
 	int s;

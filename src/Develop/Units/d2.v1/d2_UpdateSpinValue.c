@@ -10,7 +10,7 @@ typedef struct Spin {
 	char text[0x100];
 	int value;
 } Spin;
-// SIZE 0x130
+/* SIZE 0x130 */
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 

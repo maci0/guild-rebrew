@@ -1,7 +1,7 @@
 #include "Develop/client_types.h"
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct
@@ -20,7 +20,7 @@ typedef struct
 	int x5c;
 	char pad60[0x98];
 } Packet;
-// SIZE 0xf8
+/* SIZE 0xf8 */
 
 typedef struct
 {
@@ -31,7 +31,7 @@ typedef struct
 	unsigned char x188;
 	char pad189[0x93];
 } Player;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

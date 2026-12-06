@@ -11,7 +11,7 @@ typedef struct
 	unsigned char f5e;
 	char pad73[0x80 - 0x73];
 } D3_TEX_ANIM_SLOT;
-// SIZE 0x80
+/* SIZE 0x80 */
 #else
 typedef struct
 {
@@ -23,7 +23,7 @@ typedef struct
 	unsigned char f5e;
 	char pad5f[0x70 - 0x5f];
 } D3_TEX_ANIM_SLOT;
-// SIZE 0x70
+/* SIZE 0x70 */
 #endif
 
 extern char* d3_TextureBank;

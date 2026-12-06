@@ -16,14 +16,14 @@ typedef struct TexSlot {
 	int b;
 	void* tex;
 } TexSlot;
-// SIZE 0xc
+/* SIZE 0xc */
 
 typedef struct Tag {
 	int id;
 	int val;
 	int pad;
 } Tag;
-// SIZE 0xc
+/* SIZE 0xc */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

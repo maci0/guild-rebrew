@@ -1,4 +1,4 @@
-// SIZE 0x30
+/* SIZE 0x30 */
 #include "Develop/Units/Msx/msx.h"
 typedef struct {
 	int h;

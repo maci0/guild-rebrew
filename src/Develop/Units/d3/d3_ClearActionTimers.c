@@ -9,7 +9,7 @@ typedef struct
 	char* owner;
 	int arg;
 } Timer14;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 extern Timer14 d3_ActionTimers[16];
 

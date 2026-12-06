@@ -11,6 +11,6 @@ typedef struct {
 	void* ptr;
 	int size;
 } TRACKED_MEMORY_BLOCK;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 #endif

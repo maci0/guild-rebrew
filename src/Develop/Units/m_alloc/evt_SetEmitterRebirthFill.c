@@ -2,7 +2,7 @@ extern char* evt_CurrentScript;
 extern char str_SetEmitterRebirthFill_invalid_handle[];
 
 
-// SIZE 0xcd
+/* SIZE 0xcd */
 typedef struct {
 	char pad[0xcc];
 	unsigned char b0 : 6;

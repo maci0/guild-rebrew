@@ -10,7 +10,7 @@ typedef struct Anim {
 	short y;
 	short pad12;
 } Anim;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 #include "Develop/client_types.h"
 extern Anim_100e7a0 d2_AnimationSlots[0x30];

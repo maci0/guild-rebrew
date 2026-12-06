@@ -6,7 +6,7 @@ typedef struct
 	char name[0x40];
 	char pad0c0[0xe0 - 0xc0];
 } D3_AGI_MATERIAL;
-// SIZE 0xe0
+/* SIZE 0xe0 */
 
 typedef struct
 {
@@ -15,7 +15,7 @@ typedef struct
 	int pad0c;
 	D3_AGI_MATERIAL* recs;
 } D3_MAT_PARSER_CTX;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 extern char s_662d1c[];
 

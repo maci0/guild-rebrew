@@ -50,13 +50,13 @@ void d3_EncodeTextureFlags(unsigned char* s, unsigned char* p, unsigned char* q)
 #else
 #include "Develop/Units/d3/client_scene_loader.h"
 
-// SIZE 0x40
+/* SIZE 0x40 */
 typedef struct {
 	char used;
 	char p1[0x3f];
 } Cell;
 
-// SIZE 0x204
+/* SIZE 0x204 */
 typedef struct {
 	char p0[0x1e4];
 	int count;
@@ -65,13 +65,13 @@ typedef struct {
 	Cell* cells;
 } Mesh;
 
-// SIZE 0x5c
+/* SIZE 0x5c */
 typedef struct {
 	char p0[0x58];
 	int x58;
 } Tex;
 
-// SIZE 0x4a2
+/* SIZE 0x4a2 */
 typedef struct {
 	char p0[0x318];
 	Mesh* mesh;
@@ -80,7 +80,7 @@ typedef struct {
 	unsigned char lod;
 } Obj;
 
-// SIZE 0x215
+/* SIZE 0x215 */
 typedef struct {
 	char p0[0x1ec];
 	int x1ec;

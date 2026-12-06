@@ -7,7 +7,7 @@ typedef struct {
 	int (*f1)(void);
 	int (__stdcall* release)(void*);
 } D3_VBUF_VTBL;
-// SIZE 0xc
+/* SIZE 0xc */
 
 /* ADDRESS: GOLDDE 0x00416440 */
 void d3_ReleaseRenderVertexBuffers(void)

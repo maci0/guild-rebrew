@@ -4,7 +4,7 @@ typedef struct Rec38 {
 	int b;
 	char pad2c[0xc];
 } Rec38;
-// SIZE 0x38
+/* SIZE 0x38 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

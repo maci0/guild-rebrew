@@ -1,4 +1,4 @@
-// SIZE 0x4
+/* SIZE 0x4 */
 typedef struct {
 	unsigned char r;
 	unsigned char g;

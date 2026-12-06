@@ -14,7 +14,7 @@ typedef struct {
 	float z;
 } D3_D3DLIGHT_VEC3;
 
-// SIZE 0x68
+/* SIZE 0x68 */
 typedef struct {
 	unsigned int Type;
 	D3_D3DLIGHT_COLOR Diffuse;

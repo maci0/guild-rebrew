@@ -1,4 +1,4 @@
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 struct house {
 	unsigned short id;
@@ -10,12 +10,12 @@ struct house {
 	char pad1cd[0x4f];
 };
 
-// SIZE 0x44
+/* SIZE 0x44 */
 struct rec44 {
 	int v[0x11];
 };
 
-// SIZE 0x58
+/* SIZE 0x58 */
 struct result {
 	int kind;
 	int cost;

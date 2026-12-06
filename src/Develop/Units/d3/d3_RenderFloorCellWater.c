@@ -2,7 +2,7 @@
 
 #include "Develop/Units/d3/d3_floor_cell.h"
 typedef struct IDev IDev;
-// SIZE 0x158
+/* SIZE 0x158 */
 typedef struct IDevVtbl {
 	void* s0[11];
 	long (__stdcall* Lock)(IDev*, int, int, void**, int);

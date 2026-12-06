@@ -1,4 +1,4 @@
-// SIZE 0xc
+/* SIZE 0xc */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 struct slot {
 	unsigned char* obj;
@@ -6,7 +6,7 @@ struct slot {
 	int dlg;
 };
 
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 struct gadget {
 	char pad0[0x38];
 	int focus;

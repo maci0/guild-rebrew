@@ -1,9 +1,9 @@
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 typedef struct {
 	char pad0[0x5c];
 	int f5c;
@@ -14,7 +14,7 @@ typedef struct {
 	char pad1f4[0x2f4 - 0x1f4];
 } Ent;
 
-// SIZE 0x28
+/* SIZE 0x28 */
 typedef struct {
 	int a;
 	int pad4;
@@ -27,7 +27,7 @@ typedef struct {
 	char pad20[8];
 } Row;
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	char pad0[0x164];
 	char group;

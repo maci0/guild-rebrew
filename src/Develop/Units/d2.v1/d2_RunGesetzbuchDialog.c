@@ -7,14 +7,14 @@ typedef struct {
 	int text;
 	char pad1c[8];
 } Law;
-// SIZE 0x24
+/* SIZE 0x24 */
 
 typedef struct {
 	char pad0[0x228];
 	int left;
 	int right;
 } Book;
-// SIZE 0x230
+/* SIZE 0x230 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"

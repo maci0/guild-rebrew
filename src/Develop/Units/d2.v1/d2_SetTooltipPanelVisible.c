@@ -1,5 +1,5 @@
 
-// d2_SetTooltipPanelVisible — if([0x62571c]!=-1) d2_SetFormVisibility([0x6faa60], a).
+/* d2_SetTooltipPanelVisible -- if([0x62571c]!=-1) d2_SetFormVisibility([0x6faa60], a). */
 
 int d2_SetFormVisibility(int, int);
 

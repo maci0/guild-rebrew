@@ -7,18 +7,18 @@ typedef struct {
 	int *ids;
 	int count;
 } Screen;
-// SIZE 0x30
+/* SIZE 0x30 */
 
 typedef struct {
 	char pad0[0x20];
 	int kind;
 	char pad24[0x2d0];
 } Obj2f4;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/client_types.h"
 typedef List8c_102cbc8 List8c;
-// SIZE 0x8c
+/* SIZE 0x8c */
 
 extern volatile int gm_GameTicks;
 extern char d2_GreenMsgBoxActiveLock;

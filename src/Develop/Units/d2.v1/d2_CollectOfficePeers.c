@@ -5,7 +5,7 @@ typedef struct Sel {
 	int x30;
 	int x34;
 } Sel;
-// SIZE 0x38
+/* SIZE 0x38 */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 

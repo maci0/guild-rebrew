@@ -8,7 +8,7 @@ typedef struct Spin {
 	char pad29[0x12c - 0x29];
 	int value;
 } Spin;
-// SIZE 0x130
+/* SIZE 0x130 */
 
 extern int tp_d2_SelectedControl;
 extern int io_LeftButtonDragLock;

@@ -3,7 +3,7 @@
 
 #include <stdio.h>
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct {
 	unsigned long d1;
 	unsigned short d2;

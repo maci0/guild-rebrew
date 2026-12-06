@@ -8,6 +8,6 @@ typedef struct {
 	char pad428[0x504 - 0x428];
 	void* data;
 } DISPLAY_ADAPTER_INFO;
-// SIZE 0x508
+/* SIZE 0x508 */
 
 #endif

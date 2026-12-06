@@ -1,25 +1,25 @@
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	float x;
 	float y;
 	float z;
 } Vec3;
 
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	int color;
 	float f4;
 	float f8;
 } Pal;
 
-// SIZE 0x60
+/* SIZE 0x60 */
 typedef struct {
 	Vec3 a;
 	Vec3 b;
 	Pal pal[6];
 } Slot;
 
-// SIZE 0x218
+/* SIZE 0x218 */
 typedef struct {
 	char p0[0x1f4];
 	void* next;
@@ -31,7 +31,7 @@ typedef struct {
 	char p215[3];
 } Ent;
 
-// SIZE 0x3dc
+/* SIZE 0x3dc */
 typedef struct {
 	char p0[0x80];
 	Ent* e80;

@@ -33,7 +33,7 @@ static __inline void fill0(char* dst, int size)
 	}
 }
 
-// SIZE 0x8038
+/* SIZE 0x8038 */
 typedef struct {
 	unsigned int n;
 	int x4;
@@ -52,7 +52,7 @@ typedef struct {
 	unsigned char x8037;
 } Grid;
 
-// FUNCTION: GOLDTL 0x0043f6b0
+/* FUNCTION: GOLDTL 0x0043f6b0 */
 
 /* ADDRESS: GOLDDE 0x00438260 */
 void d3_InitFloorGrid(Grid* g)

@@ -4,7 +4,7 @@ typedef struct Ctl {
 	int f20;
 	char pad24[0x2d0];
 } Ctl;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 typedef struct Screen {
 	char pad0[0xc];
@@ -14,7 +14,7 @@ typedef struct Screen {
 	int* ids;
 	int count;
 } Screen;
-// SIZE 0x30
+/* SIZE 0x30 */
 
 extern volatile int gm_GameTicks;
 extern char d2_ModalMsgBoxActiveLock;

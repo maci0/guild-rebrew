@@ -12,7 +12,7 @@ typedef struct {
 	short count;
 } D2_MARKUP_WINDOW;
 #else
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 typedef struct {
 	char pad0[0x10];
 	int x10;
@@ -25,7 +25,7 @@ typedef struct {
 } D2_MARKUP_TILE;
 #endif
 
-// SIZE 0x10c
+/* SIZE 0x10c */
 typedef struct {
 	char text[0x100];
 	unsigned char b100;
@@ -42,7 +42,7 @@ typedef struct {
 #endif
 } D2_MARKUP_TOKEN;
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 #include "Develop/Units/d2.v1/d2_win.h"
 
 

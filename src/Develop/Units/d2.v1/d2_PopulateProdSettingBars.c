@@ -12,7 +12,7 @@ typedef struct
 	char pad1d4[0x11c];
 	char* x2f0;
 } Ctl;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 typedef struct
 {
@@ -21,14 +21,14 @@ typedef struct
 	unsigned char b5;
 	char pad6[2];
 } Entry;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 typedef struct
 {
 	char type;
 	char pad1[64];
 } Rec65;
-// SIZE 0x41
+/* SIZE 0x41 */
 
 #ifndef REBREW_GOLD
 extern char* d2_Controls;

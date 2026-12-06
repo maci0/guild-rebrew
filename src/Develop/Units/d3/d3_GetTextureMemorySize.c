@@ -10,7 +10,7 @@ typedef struct Bits8 {
 	unsigned char b6 : 1;
 	unsigned char b7 : 1;
 } Bits8;
-// SIZE 0x1
+/* SIZE 0x1 */
 
 extern char* d3_TextureBank;
 

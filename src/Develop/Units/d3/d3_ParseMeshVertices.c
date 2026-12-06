@@ -1,4 +1,4 @@
-// SIZE 0x18
+/* SIZE 0x18 */
 typedef struct Vert {
 	float x;
 	float y;

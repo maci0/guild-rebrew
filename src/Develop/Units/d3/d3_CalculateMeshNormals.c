@@ -1,19 +1,19 @@
 
 
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct Vec3 {
 	float x;
 	float y;
 	float z;
 } Vec3;
 
-// SIZE 0x18
+/* SIZE 0x18 */
 typedef struct Vert {
 	Vec3 pos;
 	Vec3 n;
 } Vert;
 
-// SIZE 0x38
+/* SIZE 0x38 */
 typedef struct Face {
 	int pad[6];
 	int idx[3];

@@ -1,14 +1,14 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 struct D3_MESH_COM_IFACE;
 
-// SIZE 0xc
+/* SIZE 0xc */
 struct D3_MESH_COM_VTBL {
 	long (__stdcall* QueryInterface)(struct D3_MESH_COM_IFACE*, void*, void**);
 	unsigned long (__stdcall* AddRef)(struct D3_MESH_COM_IFACE*);
 	unsigned long (__stdcall* Release)(struct D3_MESH_COM_IFACE*);
 };
 
-// SIZE 0x4
+/* SIZE 0x4 */
 struct D3_MESH_COM_IFACE {
 	struct D3_MESH_COM_VTBL* vtbl;
 };

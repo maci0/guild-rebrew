@@ -1,6 +1,6 @@
 
-// if (rows > 0) while (rows != 0) {...}, not a do-while: that form puts dst
-// and rows in the dead surf/spr parameter slots like the reference.
+/* if (rows > 0) while (rows != 0) {...}, not a do-while: that form puts dst */
+/* and rows in the dead surf/spr parameter slots like the reference. */
 
 typedef struct D2_GFX_SURFACE16 {
 	char pad0[0x10];
@@ -8,7 +8,7 @@ typedef struct D2_GFX_SURFACE16 {
 	char pad14[8];
 	unsigned short* bits;
 } D2_GFX_SURFACE16;
-// SIZE 0x20
+/* SIZE 0x20 */
 
 void d2_DrawRleShape16(int x, int y, D2_GFX_SURFACE16* surf, unsigned char* spr)
 {

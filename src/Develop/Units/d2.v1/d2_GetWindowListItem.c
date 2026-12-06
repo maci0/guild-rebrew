@@ -4,7 +4,7 @@
 #include "Develop/client_types.h"
 
 typedef D2_FORM_RECORD Obj;
-// SIZE 0x2bc
+/* SIZE 0x2bc */
 
 #ifdef REBREW_GOLD
 extern GuiObj d2_Forms[];

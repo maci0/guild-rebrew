@@ -1,4 +1,4 @@
-// SIZE 0x18
+/* SIZE 0x18 */
 #include "Develop/Units/vfs/vfs.h"
 typedef struct Vert {
 	float x;

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 
-// SIZE 0x10
+/* SIZE 0x10 */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 struct offer {
 	int id;
@@ -10,14 +10,14 @@ struct offer {
 	float val;
 };
 
-// SIZE 0x38
+/* SIZE 0x38 */
 struct deal {
 	int state;
 	int pad4;
 	struct offer e[3];
 };
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 

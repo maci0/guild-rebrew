@@ -8,6 +8,6 @@ typedef struct {
 	int b;
 	int a;
 } TEXT_LOG_RECORD;
-// SIZE 0x6c
+/* SIZE 0x6c */
 
 #endif

@@ -1,5 +1,5 @@
 /* Entity row walked by d2_RunSeance. */
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct

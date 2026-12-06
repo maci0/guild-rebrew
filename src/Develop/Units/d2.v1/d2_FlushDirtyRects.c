@@ -1,4 +1,4 @@
-/* Inferred name: d2_FlushDirtyRects — blits queued dirty rectangles for the
+/* Inferred name: d2_FlushDirtyRects -- blits queued dirty rectangles for the
  * active software buffer from back surface (0x6ed92c) to front surface
  * (g_77250c, 0x6ed924) via d2_BlitSurfaceToSurface (0x479470), then resets the
  * dirty-rect count at ((int*)0x6ed9a4)[*(int*)0x63120c]. */

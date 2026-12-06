@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-// SIZE 0x8
+/* SIZE 0x8 */
 typedef struct Count {
 	int n;
 	int flags;

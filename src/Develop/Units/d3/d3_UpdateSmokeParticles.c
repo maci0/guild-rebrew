@@ -1,4 +1,4 @@
-// SIZE 0x54
+/* SIZE 0x54 */
 struct key_417f00 {
 	float gain;
 	float decay;

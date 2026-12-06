@@ -4,7 +4,7 @@ typedef struct
 	unsigned char x247;
 	char pad248[5];
 } Shop;
-// SIZE 0x24d
+/* SIZE 0x24d */
 
 extern unsigned char* lpGebaeudePROT;
 extern int d2_SelectedEntityUiFlags;

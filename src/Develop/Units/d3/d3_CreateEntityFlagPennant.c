@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-// SIZE 0x21c
+/* SIZE 0x21c */
 struct s_7f4ca0 {
 	char pad[2];
 	char kind;

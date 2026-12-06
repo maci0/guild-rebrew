@@ -10,7 +10,7 @@ typedef struct {
 	int f80;
 	char pad84[0x270];
 } D2_ELEMENT_SCALE_SLOT;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #ifdef REBREW_GOLD
 extern GuiEnt* d2_Controls;

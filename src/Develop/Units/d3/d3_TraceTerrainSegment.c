@@ -4,14 +4,14 @@
 #include <math.h>
 #include <stdlib.h>
 
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	float x;
 	float y;
 	float z;
 } V3;
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct {
 	float x;
 	float y;

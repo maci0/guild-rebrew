@@ -20,7 +20,7 @@ typedef struct VfsEntry {
 	short w50;
 	short w52;
 } VfsEntry;
-// SIZE 0x54
+/* SIZE 0x54 */
 
 extern int d2_ResourceCount;
 extern int str_ellipsis;

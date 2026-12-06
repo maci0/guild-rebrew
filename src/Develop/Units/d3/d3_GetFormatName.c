@@ -1,6 +1,6 @@
 
 
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	int a;
 	int b;

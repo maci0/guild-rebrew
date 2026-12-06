@@ -63,7 +63,7 @@ void d2_DestroySurface(int surface);
 #define RESIZE_SCREEN_HEIGHT d2_ScreenHeight
 #define RESIZE_SCREEN_WIDTH d2_ViewportWidth
 #else
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 typedef struct
 {
 	char pad0[0x14];
@@ -93,7 +93,7 @@ typedef struct
 	char pad0[0x54];
 } fcn_0046eda0_Def;
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 typedef struct
 {
 	int pad0;

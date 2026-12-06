@@ -14,7 +14,7 @@ struct sel {
 	int used;            /* 0x30 */
 	char pad34[4];
 };
-// SIZE 0x38
+/* SIZE 0x38 */
 
 /* Item record passed to cm_SendCopyEntityData. */
 typedef struct Rec {

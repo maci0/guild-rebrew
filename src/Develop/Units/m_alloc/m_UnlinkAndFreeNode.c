@@ -1,7 +1,7 @@
 
 
 
-// m_UnlinkAndFreeNode — unlink a from 0x38/0x3c chain; free; return 1.
+/* m_UnlinkAndFreeNode -- unlink a from 0x38/0x3c chain; free; return 1. */
 
 int m_FreeTracked(int);
 

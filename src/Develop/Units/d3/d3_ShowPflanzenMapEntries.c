@@ -4,7 +4,7 @@ typedef struct {
 	char padE[0x6];
 	void* obj;
 } D3_PFLANZEN_MAP_ENTRY;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 void init_SetPflanzenMap(D3_PFLANZEN_MAP_ENTRY*, void*);
 void d3_SetSubtreeVisible(void*, int);

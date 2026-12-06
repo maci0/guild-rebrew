@@ -2,7 +2,7 @@ extern int d3_SceneCellTree;
 extern signed char init_SceneContextIndices[];
 extern signed char d3_BuildingCategorySceneIndices[];
 
-// SIZE 0x3e0
+/* SIZE 0x3e0 */
 struct GOLD_SCENE_CONTEXT_SLOT {
 	int p;
 	char pad[0x3dc];

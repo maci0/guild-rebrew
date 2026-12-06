@@ -5,7 +5,7 @@ typedef struct {
 	char pad6[0x12];
 	void** nodes;
 } D2_ANIM_TRACK_LIST;
-// SIZE 0x1c
+/* SIZE 0x1c */
 
 
 /* ADDRESS: GOLDTL 0x0047b5d0 */

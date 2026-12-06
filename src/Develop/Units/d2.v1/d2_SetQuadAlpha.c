@@ -7,7 +7,7 @@ typedef struct {
 	float u;
 	float v;
 } D2_QUAD_VERTEX;
-// SIZE 0x1c
+/* SIZE 0x1c */
 
 
 /* ADDRESS: GOLDTL 0x0047b9f0 */

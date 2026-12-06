@@ -1,4 +1,4 @@
-// SIZE 0x4
+/* SIZE 0x4 */
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct Col {
@@ -8,7 +8,7 @@ typedef struct Col {
 	unsigned char d;
 } Col;
 
-// SIZE 0x7c
+/* SIZE 0x7c */
 typedef struct Slot {
 	char* name;
 	int rest[30];

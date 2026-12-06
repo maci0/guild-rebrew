@@ -5,7 +5,7 @@ typedef struct
 	int x4;
 	int x8;
 } Tip;
-// SIZE 0xc
+/* SIZE 0xc */
 
 extern char* d2_SelectedBuilding;
 extern char* gm_MarketEntity;

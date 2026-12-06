@@ -2,7 +2,7 @@ typedef struct
 {
 	int v[6];
 } D3_OBJ_MORPH_SLOT;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 typedef struct
 {
@@ -10,21 +10,21 @@ typedef struct
 	int n;
 	char pad08[0x38 - 0x8];
 } D3_ANIM_LEVEL_DESC;
-// SIZE 0x38
+/* SIZE 0x38 */
 
 typedef struct
 {
 	char pad000[0x30];
 	D3_ANIM_LEVEL_DESC lvl[7];
 } D3_OBJ_ANIM_BANK;
-// SIZE 0x1b8
+/* SIZE 0x1b8 */
 
 typedef struct
 {
 	char pad000[0x9c];
 	D3_OBJ_MORPH_SLOT rec[10];
 } D3_OBJ_INIT_VIEW;
-// SIZE 0x18c
+/* SIZE 0x18c */
 
 void d3_SetObjectEulerRotation(char* o, int a, int b, int c);
 void d3_SetNodePositionXYZ(char* o, int a, int b, int c);

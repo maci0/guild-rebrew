@@ -4,7 +4,7 @@ struct D3_ANIM_FRAME {
 	float rot[3];
 	char pad38[0x88];
 };
-// SIZE 0xc0
+/* SIZE 0xc0 */
 
 void d3_SetNodePosition(char* node, float* v);
 void d3_SetObjectRotation(char* node, float* v);

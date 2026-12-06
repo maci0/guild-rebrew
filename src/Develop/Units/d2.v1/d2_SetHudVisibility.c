@@ -1,6 +1,6 @@
 /* Twin of GOLDTL 0x5270c0; the GOLD slot records are 0x3c4 bytes, not 0x3cc. */
 
-// SIZE 0x3c4
+/* SIZE 0x3c4 */
 #include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 

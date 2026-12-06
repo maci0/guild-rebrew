@@ -7,7 +7,7 @@ typedef struct
 	int f034;
 	int f038;
 } D2_CLIP_RECT_CTX;
-// SIZE 0x3c
+/* SIZE 0x3c */
 
 
 void d2_SetClipRect(int a, int b, int c, int d);

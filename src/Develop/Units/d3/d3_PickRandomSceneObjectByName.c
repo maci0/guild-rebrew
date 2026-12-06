@@ -6,7 +6,7 @@ typedef struct {
 	char* list[0x20];
 	int n;
 } pickctx;
-// SIZE 0xa4
+/* SIZE 0xa4 */
 
 
 int d3_CollectSceneObjectsByName(char*, pickctx*);

@@ -4,7 +4,7 @@
 #include <string.h>
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
@@ -24,7 +24,7 @@ typedef struct
 	int x60;
 	char pad64[0x94];
 } Packet;
-// SIZE 0xf8
+/* SIZE 0xf8 */
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

@@ -1,14 +1,14 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	char pad0[0x80];
 	unsigned char levels[5];
 	char pad85[0x21c - 0x85];
 } Obj;
 
-// SIZE 0x204
+/* SIZE 0x204 */
 typedef struct {
 	int ids[64];
 	int vals[64];

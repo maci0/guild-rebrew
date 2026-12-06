@@ -3,7 +3,7 @@ struct D2_DISPLAY_COUNTER_SLOT {
 	int count;
 	int extra;
 };
-// SIZE 0xc
+/* SIZE 0xc */
 
 #include "Develop/client_types.h"
 

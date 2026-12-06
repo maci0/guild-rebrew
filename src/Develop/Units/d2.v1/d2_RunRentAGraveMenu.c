@@ -10,7 +10,7 @@ typedef struct
 	int x20;
 	unsigned char x24;
 } Req;
-// SIZE 0x28
+/* SIZE 0x28 */
 
 extern int g_14b5780;
 extern int g_14b5784;

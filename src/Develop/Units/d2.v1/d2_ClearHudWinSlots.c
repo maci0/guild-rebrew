@@ -1,5 +1,5 @@
 
-// fcn_004cec00 — for slots: if(*p!=-1){ d2_CloseWindow(*p); *p=-1; }.
+/* fcn_004cec00 -- for slots: if(*p!=-1){ d2_CloseWindow(*p); *p=-1; }. */
 
 int d2_CloseWindow(int);
 

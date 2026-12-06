@@ -11,7 +11,7 @@ typedef struct
 	char pad14[0x38];
 	int x4c;
 } Query;
-// SIZE 0x50
+/* SIZE 0x50 */
 
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"

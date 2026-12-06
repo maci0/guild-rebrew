@@ -16,7 +16,7 @@ typedef struct
 	int x1d0;
 	char pad1d4[0x2f4 - 0x1d4];
 } Ctl;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 extern int* lb_LobbyPlayerList;
 extern int d2_NetLobbyForm;

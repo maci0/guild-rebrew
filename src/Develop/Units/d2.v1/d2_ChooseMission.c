@@ -10,7 +10,7 @@ struct list_4b3fe0 {
 	int sel;
 	int items[34];
 };
-// SIZE 0x8c
+/* SIZE 0x8c */
 
 #include "Develop/client_types.h"
 extern List8c_102cbc8 d2_RadioGroupItems[];

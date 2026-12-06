@@ -6,7 +6,7 @@ typedef struct
 	int x4;
 	char pad8[0xc];
 } Req;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"

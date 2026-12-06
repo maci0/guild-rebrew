@@ -9,7 +9,7 @@ typedef struct
 	int x24;
 	int x28;
 } Sel;
-// SIZE 0x2c
+/* SIZE 0x2c */
 
 #ifdef REBREW_GOLD
 #define SND_TABLE_ADDR 0x770b80

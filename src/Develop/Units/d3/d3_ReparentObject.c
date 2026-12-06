@@ -1,12 +1,12 @@
 #include "Develop/Units/d3/d3_object.h"
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	float x;
 	float y;
 	float z;
 } Vec3;
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct {
 	float x;
 	float y;
@@ -14,12 +14,12 @@ typedef struct {
 	float w;
 } Vec4;
 
-// SIZE 0x40
+/* SIZE 0x40 */
 typedef struct {
 	float m[4][4];
 } Mat;
 
-// SIZE 0x38
+/* SIZE 0x38 */
 typedef struct {
 	char p0[0xc];
 	char xc[0x2c];
@@ -27,7 +27,7 @@ typedef struct {
 
 typedef struct Ent Ent;
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 struct Ent {
 	char p0[0x4c];
 	Vec3 pos;

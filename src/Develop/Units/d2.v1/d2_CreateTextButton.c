@@ -7,20 +7,20 @@ typedef struct
 	char pad00[0x52];
 	short f52;
 } D2_RES_DEF;
-// SIZE 0x54
+/* SIZE 0x54 */
 
 typedef struct
 {
 	int i[0x2f4 / 4];
 } D2_TEXT_BTN_ENT;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 typedef struct
 {
 	char pad00[0x52];
 	short f52;
 } D2_TEXT_BTN_DEF;
-// SIZE 0x54
+/* SIZE 0x54 */
 
 #ifdef REBREW_GOLD
 extern GuiEnt* d2_Controls; /* 0x00f8f080 */

@@ -5,7 +5,7 @@
 #endif
 
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 typedef struct
 {
@@ -13,7 +13,7 @@ typedef struct
 	int icon;
 	char* obj;
 } Row;
-// SIZE 0xc
+/* SIZE 0xc */
 
 #if defined(REBREW_GOLD)
 typedef struct

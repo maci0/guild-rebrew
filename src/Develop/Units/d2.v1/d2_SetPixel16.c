@@ -12,7 +12,7 @@ typedef struct {
 	int clip_right;
 	int clip_bottom;
 } D2_GFX_SURFACE;
-// SIZE 0x3c
+/* SIZE 0x3c */
 
 
 /* ADDRESS: GOLDTL 0x00476ca0 */

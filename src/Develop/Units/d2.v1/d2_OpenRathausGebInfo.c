@@ -7,18 +7,18 @@ typedef struct
 	char* obj;
 	int flags;
 } Row;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 typedef struct
 {
 	char pad[0x21c];
 } Player;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 #include "Develop/Units/d2.v1/d2_win.h"
 
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/client_types.h"

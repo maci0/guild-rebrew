@@ -7,7 +7,7 @@ typedef struct
 	int kind;
 	int pad[15];
 } Req;
-// SIZE 0x50
+/* SIZE 0x50 */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 

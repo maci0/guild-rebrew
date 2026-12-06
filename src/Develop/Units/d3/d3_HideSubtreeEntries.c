@@ -4,7 +4,7 @@ typedef struct {
 	char padE[0x6];
 	void* obj;
 } SUBTREE_SLOT_ENTRY;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 void d3_SetSubtreeVisible(void*, int);
 

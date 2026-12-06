@@ -1,4 +1,4 @@
-// SIZE 0x14
+/* SIZE 0x14 */
 #include "Develop/Units/d2.v1/d2_gui.h"
 struct page {
 	char pad0[8];
@@ -7,7 +7,7 @@ struct page {
 	int voice;
 };
 
-// SIZE 0x20
+/* SIZE 0x20 */
 struct fsm {
 	int state;
 	int next;

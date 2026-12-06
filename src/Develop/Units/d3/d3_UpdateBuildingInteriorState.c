@@ -9,7 +9,7 @@ typedef struct
 	char type;
 	char pad1[64];
 } Rec65;
-// SIZE 0x41
+/* SIZE 0x41 */
 
 extern char* lpObjektePROT;
 extern unsigned char* d2_InteriorBuilding;

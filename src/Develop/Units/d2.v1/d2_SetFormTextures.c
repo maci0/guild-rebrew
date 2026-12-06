@@ -10,7 +10,7 @@ typedef struct Obj {
 	char name2[0x40];
 	char pad234[0x2bc - 0x234];
 } Obj;
-// SIZE 0x2bc
+/* SIZE 0x2bc */
 
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"

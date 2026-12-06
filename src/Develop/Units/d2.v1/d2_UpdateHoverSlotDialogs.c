@@ -1,4 +1,4 @@
-// SIZE 0xc
+/* SIZE 0xc */
 #include "Develop/Units/d2.v1/d2_gui.h"
 struct slot {
 	unsigned char* obj;
@@ -6,7 +6,7 @@ struct slot {
 	int dlg;
 };
 
-// SIZE 0x2ec
+/* SIZE 0x2ec */
 struct gadget {
 	char pad0[0x28];
 	int focus;

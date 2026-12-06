@@ -6,7 +6,7 @@ struct CITY_MAP_SLOT {
 	char* obj;
 	char pad8[0x10];
 };
-// SIZE 0x18
+/* SIZE 0x18 */
 
 struct CITY_MAP_PANEL {
 	char pad0[0xdc];
@@ -14,7 +14,7 @@ struct CITY_MAP_PANEL {
 	char pad277c[0x28];
 	int count;
 };
-// SIZE 0x27a8
+/* SIZE 0x27a8 */
 
 
 /* ADDRESS: GOLDTL 0x004bfca0 */

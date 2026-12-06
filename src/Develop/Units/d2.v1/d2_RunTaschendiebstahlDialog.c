@@ -5,7 +5,7 @@ extern char ch_ContextCharacters[];
 #include "Develop/client_types.h"
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 typedef struct {
 	int x0;
@@ -23,7 +23,7 @@ typedef struct {
 	int x60;
 	char pad64[0x94];
 } Packet;
-// SIZE 0xf8
+/* SIZE 0xf8 */
 
 typedef struct {
 	char pad0[4];
@@ -32,7 +32,7 @@ typedef struct {
 	unsigned char x188;
 	char pad189[0x93];
 } Player;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 extern char gm_EntitySlotTable[];
 extern char* d2_InteriorBuilding;

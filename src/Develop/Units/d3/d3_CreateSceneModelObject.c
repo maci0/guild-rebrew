@@ -11,7 +11,7 @@ typedef struct MODEL_LOD_SLOT {
 	int** tex;
 	char pad8[0x4a4 - 8];
 } MODEL_LOD_SLOT;
-// SIZE 0x4a4
+/* SIZE 0x4a4 */
 
 typedef struct MODEL_LOD_SET {
 	char pad0[0x40c];

@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-// SIZE 0x90
+/* SIZE 0x90 */
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 typedef struct {
 	char pad0[0x4c];
@@ -13,7 +13,7 @@ typedef struct {
 	int rz;
 } View;
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	char pad0[0x21c];
 } Rec;

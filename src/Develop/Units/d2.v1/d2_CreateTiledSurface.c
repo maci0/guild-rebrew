@@ -10,7 +10,7 @@ typedef struct TexDesc {
 	int fmt;
 	int rest2[0xc];
 } TexDesc;
-// SIZE 0x5c
+/* SIZE 0x5c */
 
 typedef struct Tex {
 	char pad0[0x24];
@@ -35,7 +35,7 @@ typedef struct Tiles {
 	int* hdr;
 	int tile;
 } Tiles;
-// SIZE 0x38
+/* SIZE 0x38 */
 
 extern int d2_MaxTextureSize;
 extern int d2_UseDxt5Textures;

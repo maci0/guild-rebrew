@@ -5,7 +5,7 @@ typedef struct {
 	unsigned char flags;
 	char pad52[2];
 } Item;
-// SIZE 0x54
+/* SIZE 0x54 */
 
 typedef struct {
 	float f0;
@@ -15,7 +15,7 @@ typedef struct {
 	char pad2c[0xac];
 	int count;
 } Owner;
-// SIZE 0xdc
+/* SIZE 0xdc */
 
 void d3_ResetParticleEmitter(Owner *o, float f, int v)
 {

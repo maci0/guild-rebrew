@@ -5,7 +5,7 @@ typedef struct {
 	int f20;
 	char pad24[0x38];
 } D2_CLONE_SURFACE_SRC;
-// SIZE 0x5c
+/* SIZE 0x5c */
 
 typedef struct {
 	char pad0[0x4];

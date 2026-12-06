@@ -3,7 +3,7 @@ typedef struct Nibbles {
 	unsigned char lo : 4;
 	unsigned char hi : 4;
 } Nibbles;
-// SIZE 0x1
+/* SIZE 0x1 */
 
 
 /* ADDRESS: GOLDTL 0x004428d0 */

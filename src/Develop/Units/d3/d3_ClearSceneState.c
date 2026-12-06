@@ -1,18 +1,18 @@
-// SIZE 0xc
+/* SIZE 0xc */
 #include "Develop/client_types.h"
 typedef VECTOR3 Vec3;
 #include "Develop/Units/d3/d3_object.h"
-// SIZE 0xc
+/* SIZE 0xc */
 typedef Pal_1041d20 Pal;
 
-// SIZE 0x60
+/* SIZE 0x60 */
 typedef struct {
 	Vec3 a;
 	Vec3 b;
 	Pal pal[6];
 } Slot;
 
-// SIZE 0x3dc
+/* SIZE 0x3dc */
 typedef struct {
 	unsigned char b0;
 	char p1[0x7f];
@@ -24,7 +24,7 @@ typedef struct {
 	char p3d6[6];
 } Level;
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 typedef struct {
 	char p0[0x3c8];
 	int x3c8;

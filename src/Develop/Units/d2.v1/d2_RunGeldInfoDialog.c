@@ -6,21 +6,21 @@ typedef struct {
 	int fc;
 	int pad10[3];
 } D2_GELD_INFO_TAB;
-// SIZE 0x1c
+/* SIZE 0x1c */
 
 typedef struct {
 	int bar;
 	int btn;
 	char* e;
 } D2_GELD_INFO_LINE;
-// SIZE 0xc
+/* SIZE 0xc */
 
 typedef struct {
 	char pad[0x178];
 	int f178;
 	char pad17c[0xa0];
 } D2_GELD_INFO_ENTITY;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 extern D2_GELD_INFO_TAB d2_GeldInfoSlots[16];
 #include "Develop/DieGildeAddOn/game/entity_record.h"

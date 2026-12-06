@@ -10,7 +10,7 @@ typedef struct D2_SLIDER_STATE {
 	char pad29[0x12c - 0x29];
 	int value;
 } D2_SLIDER_STATE;
-// SIZE 0x130
+/* SIZE 0x130 */
 
 extern D2_SLIDER_STATE* tp_d2_SelectedControl; /* 0x006ed9dc */
 extern int io_LeftButtonDragLock; /* 0x0146739c */

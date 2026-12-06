@@ -1,6 +1,6 @@
 
-// y = s->y assigned after x in each arm schedules the load between the two
-// divisions.
+/* y = s->y assigned after x in each arm schedules the load between the two */
+/* divisions. */
 
 typedef struct D2_CENTER_PARENT_RECT {
 	int pad0;
@@ -19,7 +19,7 @@ typedef struct D2_CENTER_ELEMENT_SLOT {
 	int used;
 	char pad70[0x2f4 - 0x70];
 } D2_CENTER_ELEMENT_SLOT;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #ifndef REBREW_GOLD
 extern char* d2_Controls;

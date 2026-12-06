@@ -1,4 +1,4 @@
-// SIZE 0x90
+/* SIZE 0x90 */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 typedef struct {

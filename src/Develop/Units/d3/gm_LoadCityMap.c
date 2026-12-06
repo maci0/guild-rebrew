@@ -3,14 +3,14 @@
 
 #include <string.h>
 
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 typedef struct {
 	char name[0x54];
 	short used;
 	char pad56[0x2f4 - 0x56];
 } Variant;
 
-// SIZE 0x40
+/* SIZE 0x40 */
 typedef struct {
 	unsigned short slot;
 	char pad2[2];
@@ -19,13 +19,13 @@ typedef struct {
 	char name[0x10];
 } Figure;
 
-// SIZE 0xb4
+/* SIZE 0xb4 */
 typedef struct {
 	char pad0[0xb0];
 	int view;
 } Scene;
 
-// SIZE 0x4
+/* SIZE 0x4 */
 typedef struct {
 	int kind;
 } Device;

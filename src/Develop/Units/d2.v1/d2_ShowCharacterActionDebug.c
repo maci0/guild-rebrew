@@ -1,6 +1,6 @@
 #include <string.h>
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 #include "Develop/Units/d2.v1/d2_win.h"
 
 
@@ -10,7 +10,7 @@
 
 
 
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 typedef struct {
 	char pad0[0x5c];
 	int used;
@@ -18,7 +18,7 @@ typedef struct {
 	void* ent;
 } Ctl_5b4c80;
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	unsigned short slot;
 	char pad2[0x21a];

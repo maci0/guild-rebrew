@@ -2,7 +2,7 @@
 
 #include <stdlib.h>
 
-// SIZE 0x54
+/* SIZE 0x54 */
 typedef struct {
 	char pad0[0x4c];
 	unsigned char r;
@@ -13,7 +13,7 @@ typedef struct {
 	char pad52[2];
 } Particle;
 
-// SIZE 0xdc
+/* SIZE 0xdc */
 typedef struct {
 	float a;
 	float b;

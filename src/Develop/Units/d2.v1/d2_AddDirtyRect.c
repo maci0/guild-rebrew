@@ -6,7 +6,7 @@ typedef struct DirtyRect {
 	int w;
 	int h;
 } DirtyRect;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern DirtyRect* d2_DirtyRects;

@@ -2,7 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
-// SIZE 0x6a
+/* SIZE 0x6a */
 struct netinfo {
 	short a;
 	short b;
@@ -15,7 +15,7 @@ struct netinfo {
 };
 
 extern struct netinfo nt_LocalSessionInfo;
-// SIZE 0x70
+/* SIZE 0x70 */
 struct netslot {
 	struct netinfo info;
 	int x;

@@ -49,7 +49,7 @@ typedef struct WinRec {
 	int x3c4;            /* 0x3c4 */
 	int x3c8;            /* 0x3c8 */
 } WinRec;
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 /* Draw entity: 0x2f4 bytes in the g_1015ea0 table. */
 typedef struct Ent {
@@ -72,7 +72,7 @@ typedef struct Ent {
 	int x88;             /* 0x088 */
 	char pad8c[0x268];
 } Ent;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* d2_CurrentWindow;

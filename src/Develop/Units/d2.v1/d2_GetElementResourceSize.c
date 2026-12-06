@@ -20,7 +20,7 @@ typedef struct Slot {
 	char* buf;
 	char pad90[0x2f4 - 0x90];
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 
 char* d2_GetResourceData(int idx);

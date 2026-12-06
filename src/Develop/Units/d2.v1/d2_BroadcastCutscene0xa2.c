@@ -6,7 +6,7 @@
 #include "Develop/DieGildeAddOn/command/cm_cutscene_packet_03.h"
 #pragma intrinsic(memset)
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 

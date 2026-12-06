@@ -14,7 +14,7 @@ typedef struct S0045b920 {
 	int pad24;
 	unsigned char* data;
 } S0045b920;
-// SIZE 0x2c
+/* SIZE 0x2c */
 
 /* ADDRESS: GOLDDE 0x004509e0 */
 char d3_GridPointToWorld(S0045b920* g, int x, int z, float* out)

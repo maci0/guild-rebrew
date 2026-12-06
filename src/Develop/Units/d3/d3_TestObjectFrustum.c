@@ -35,7 +35,7 @@ Res d3_CalcObjectFrustumMask(char* object, char* model, int context)
 #else
 
 
-// SIZE 0x1
+/* SIZE 0x1 */
 typedef struct Res {
 	unsigned char lo : 6;
 	unsigned char b6 : 1;

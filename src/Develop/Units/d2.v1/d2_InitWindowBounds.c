@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 struct D2_RES_BOUNDS;
 
-// SIZE 0x54
+/* SIZE 0x54 */
 struct D2_RES_BOUNDS {
 	char pad[0x50];
 	short x;
@@ -9,7 +9,7 @@ struct D2_RES_BOUNDS {
 };
 
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 struct s_1015f4c {
 	int x;
 	int y;

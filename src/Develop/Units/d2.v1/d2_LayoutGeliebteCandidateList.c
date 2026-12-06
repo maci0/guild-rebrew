@@ -10,7 +10,7 @@
 #define GELIEBTE_WINDOWS ((D2_WIN*)d2_Windows)
 #define GELIEBTE_TITLE d2_GeliebteTitleText
 #endif
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 typedef struct
 {
@@ -19,7 +19,7 @@ typedef struct
 	int x14;
 	char pad18[0x20];
 } Item;
-// SIZE 0x38
+/* SIZE 0x38 */
 
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];

@@ -7,7 +7,7 @@ typedef struct {
 	char pad1[3];
 	int fill;
 } D3_DISPLAY_CONFIG;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 #include "Develop/DieGildeAddOn/game/client_input.h"
 int io_ReadRegistryString(int h, const char* name, char* out);

@@ -3,7 +3,7 @@ extern int d2_ResourceCount;
 extern signed char d2_ResourceResolutionTier;
 #endif
 
-// SIZE 0x54
+/* SIZE 0x54 */
 typedef struct {
 	char p0[0x30];
 	int x30;

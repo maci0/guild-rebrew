@@ -17,7 +17,7 @@ typedef struct
 	int f9c;
 	char pad_a0[0x254];
 } SLIDER_THUMB_DEF;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* ADDRESS: GOLDTL 0x00467870 */
 int d2_ComputeSliderThumbPos(int idx, int* out1, int* out2)

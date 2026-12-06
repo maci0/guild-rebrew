@@ -1,14 +1,14 @@
 #include "Develop/Units/d2.v1/d2_win.h"
 
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 typedef struct {
 	char pad0[0xc];
 	int slot;
 	char pad10[0x2ac];
 } Dlg;
-// SIZE 0x2bc
+/* SIZE 0x2bc */
 
 typedef struct {
 	char pad0[0x4c];
@@ -17,7 +17,7 @@ typedef struct {
 	int x60;
 	char pad64[0x290];
 } City;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 typedef struct {
 	int x0;
@@ -25,7 +25,7 @@ typedef struct {
 	int b;
 	char padc[0x14];
 } Pick;
-// SIZE 0x20
+/* SIZE 0x20 */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

@@ -1,7 +1,7 @@
 
 
 
-// SIZE 0x15
+/* SIZE 0x15 */
 typedef struct {
 	char key;
 	char rest[0x14];

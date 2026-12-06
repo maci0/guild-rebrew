@@ -7,13 +7,13 @@ typedef struct
 {
 	int i[0x3cc / 4];
 } D2_FORM_WIN;
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 typedef struct
 {
 	int i[0x2f4 / 4];
 } D2_FORM_ENT;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 typedef struct
 {
@@ -27,7 +27,7 @@ typedef struct
 	int back[2];
 	char pad1b4[0x2bc - 0x1b4];
 } D2_FORM_PAGE;
-// SIZE 0x2bc
+/* SIZE 0x2bc */
 
 typedef struct
 {
@@ -38,7 +38,7 @@ typedef struct
 	int fmt;
 	char pad2c[0x5c - 0x2c];
 } D2_FORM_TEX_DESC;
-// SIZE 0x5c
+/* SIZE 0x5c */
 
 /* Gold window table 0xf8f120; the Gold record is 0x3c4 bytes, not the shared
  * Win_1015f40 size, so rows are addressed with the native stride. */

@@ -3,7 +3,7 @@ typedef struct {
 	char pad0[0x38];
 	int(__stdcall* f38)(D2_TEX_COM*, int, void*);
 } D2_TEX_VTBL;
-// SIZE 0x3c
+/* SIZE 0x3c */
 struct D2_TEX_COM {
 	D2_TEX_VTBL* vtbl;
 };

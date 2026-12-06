@@ -11,7 +11,7 @@ typedef struct Sprite {
 	int t1;
 	void* tex;
 } Sprite;
-// SIZE 0x64
+/* SIZE 0x64 */
 
 
 void* m_alloc(int size, const char* tag);

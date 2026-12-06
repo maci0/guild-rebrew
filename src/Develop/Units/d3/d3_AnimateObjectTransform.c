@@ -7,7 +7,7 @@ typedef struct
 	float b;
 	float c;
 } Vec3;
-// SIZE 0xc
+/* SIZE 0xc */
 
 #include "Develop/Units/d3/d3_animation.h"
 

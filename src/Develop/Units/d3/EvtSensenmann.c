@@ -4,11 +4,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 
-// Plague event ("Sensenmann") state step: plays the plague track, then walks
-// the event state at +0x70 (0 = pick the next target building, 2 = act on
-// it). The target search tries up to 256 slots of the 0x90e094 table,
-// stepping by +0xbc modulo 256, for a building whose kind bit is in the
-// 0x807c4110 / bit-32 mask.
+/* Plague event ("Sensenmann") state step: plays the plague track, then walks */
+/* the event state at +0x70 (0 = pick the next target building, 2 = act on */
+/* it). The target search tries up to 256 slots of the 0x90e094 table, */
+/* stepping by +0xbc modulo 256, for a building whose kind bit is in the */
+/* 0x807c4110 / bit-32 mask. */
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(push, 1)
@@ -19,15 +19,15 @@ typedef struct Bld {
 	unsigned short x27;
 	char pad29[0x80];
 } Bld;
-// SIZE 0xa9
+/* SIZE 0xa9 */
 
 typedef struct Level {
 	unsigned char kind;
 	char pad1[0x24c];
 } Level;
-// SIZE 0x24d
+/* SIZE 0x24d */
 
-// SIZE 0xe
+/* SIZE 0xe */
 struct pos14 {
 	int a;
 	int b;

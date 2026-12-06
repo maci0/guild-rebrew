@@ -1,7 +1,7 @@
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 typedef struct Mesh435410 Mesh435410;
 
-// SIZE 0x60
+/* SIZE 0x60 */
 typedef struct {
 	void* fn[24];
 } VT435410;

@@ -61,14 +61,14 @@ typedef struct Win {
 	int up_btn;
 	char pad3c0[0x3cc - 0x3c0];
 } Win;
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 typedef struct Slot {
 	char pad0[0x1f0];
 	int win;
 	char pad1f4[0x2f4 - 0x1f4];
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 extern int d2_HoveredControlId;
 extern int d2_HoverPreviousControlId;

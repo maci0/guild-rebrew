@@ -4,7 +4,7 @@
 
 #include "Develop/client_types.h"
 typedef Slot170_7731b8 Slot170;
-// SIZE 0x170
+/* SIZE 0x170 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern Slot170_7731b8 gm_CannonTowers[8];

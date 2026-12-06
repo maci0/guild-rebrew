@@ -7,19 +7,19 @@ typedef struct ComVtbl {
 	char pad0[0x3c];
 	int(__stdcall* m3c)(Com* self, int a, int* out);
 } ComVtbl;
-// SIZE 0x40
+/* SIZE 0x40 */
 
 struct Com {
 	ComVtbl* v;
 };
-// SIZE 0x4
+/* SIZE 0x4 */
 
 typedef struct Target {
 	char pad0[0x20];
 	Com* com;
 	int handle;
 } Target;
-// SIZE 0x28
+/* SIZE 0x28 */
 
 typedef struct Desc {
 	char pad0[0x20];
@@ -28,7 +28,7 @@ typedef struct Desc {
 	int one;
 	char pad44[0x5c - 0x44];
 } Desc;
-// SIZE 0x5c
+/* SIZE 0x5c */
 
 char* d2_CreateSurface(Desc* d, int kind);
 int d2_BlitSurfaceCore(int x, int y, int w, int h, char* img, int sx, int sy, Target* t);

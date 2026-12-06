@@ -9,7 +9,7 @@ struct NET_SCENE_ENTRY {
 	short w;
 	char b;
 };
-// SIZE 0x57
+/* SIZE 0x57 */
 #pragma pack()
 
 struct NET_CHAT_LOG_PAYLOAD {
@@ -17,7 +17,7 @@ struct NET_CHAT_LOG_PAYLOAD {
 	int b;
 	char text[0x40];
 };
-// SIZE 0x48
+/* SIZE 0x48 */
 
 extern LB_LOBBY_PLAYER_ID_TABLE lb_LobbyPlayerIdTable;
 extern int g_9baa08;

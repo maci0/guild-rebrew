@@ -1,6 +1,6 @@
 #include <string.h>
 
-// SIZE 0x5c
+/* SIZE 0x5c */
 typedef struct {
 	int flags;
 	int width;
@@ -10,14 +10,14 @@ typedef struct {
 	char pad2c[0x30];
 } SurfaceDesc;
 
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	int handle;
 	int width;
 	int height;
 } Surface;
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct {
 	int left;
 	int top;
@@ -25,7 +25,7 @@ typedef struct {
 	int bottom;
 } Rect;
 
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 typedef struct {
 	char pad0[0x5c];
 	int visible;

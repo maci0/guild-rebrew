@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-/* d3_ParseMatVOffset — store the current value into the record's 0xd8 slot. */
+/* d3_ParseMatVOffset -- store the current value into the record's 0xd8 slot. */
 
 void* strtok(int, int);
 float atof(void*);

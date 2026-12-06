@@ -10,7 +10,7 @@ typedef struct Sprite {
 	int t1;
 	void* tex;
 } Sprite;
-// SIZE 0x64
+/* SIZE 0x64 */
 
 #include "Develop/Units/d2.v1/client_sprites.h"
 #include "Develop/Units/d2.v1/d2_gui.h"

@@ -5,9 +5,9 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 typedef D2_RADIO_GROUP Group;
-// SIZE 0x8c
+/* SIZE 0x8c */
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	unsigned short id;
 	unsigned char type;

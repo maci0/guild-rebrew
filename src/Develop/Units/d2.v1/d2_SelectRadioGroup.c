@@ -1,6 +1,6 @@
 #include "Develop/client_types.h"
 typedef D2_RADIO_GROUP Group;
-// SIZE 0x8c
+/* SIZE 0x8c */
 
 extern D2_RADIO_GROUP g_102cbc4[8];
 

@@ -9,7 +9,7 @@ typedef struct
 	unsigned char x223;
 	char pad224[0x29];
 } Shop;
-// SIZE 0x24d
+/* SIZE 0x24d */
 
 extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"

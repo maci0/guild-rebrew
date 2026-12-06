@@ -1,10 +1,10 @@
 #include "Develop/client_types.h"
 typedef D2_ITEM_BUTTON Btn;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 #include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-// SIZE 0x3c4
+/* SIZE 0x3c4 */
 
 extern int d2_InventoryPanelWindowId;
 #ifdef REBREW_GOLD

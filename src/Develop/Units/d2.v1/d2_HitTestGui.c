@@ -57,7 +57,7 @@ typedef struct Slot {
 	unsigned char flags1d0;
 	char pad1d1[0x2f4 - 0x1d1];
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/Units/d2.v1/d2_win.h"
 
@@ -65,7 +65,7 @@ typedef struct Slot {
 
 
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 extern char* d2_Controls;
 #include "Develop/client_types.h"

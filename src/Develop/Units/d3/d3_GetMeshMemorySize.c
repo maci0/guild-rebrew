@@ -8,7 +8,7 @@ typedef struct Bits8 {
 	unsigned char b6 : 1;
 	unsigned char b7 : 1;
 } Bits8;
-// SIZE 0x1
+/* SIZE 0x1 */
 
 /* ADDRESS: GOLDTL 0x00459c70 */
 int d3_GetMeshMemorySize(char* a)

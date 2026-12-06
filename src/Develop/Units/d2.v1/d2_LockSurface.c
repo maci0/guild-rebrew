@@ -22,8 +22,8 @@ typedef struct SURFACE_DESC479010 {
 	unsigned long pad28[21];
 } SURFACE_DESC479010;
 
-// The len/count stores written once per arm; msvc6 merges the tails from
-// the data store onward.
+/* The len/count stores written once per arm; msvc6 merges the tails from */
+/* the data store onward. */
 
 typedef struct D2_LOCKED_RECT {
 	int len;
@@ -62,7 +62,7 @@ typedef struct D2_LOCK_SURFACE {
 	char pad40[0x50 - 0x40];
 	int open;
 } D2_LOCK_SURFACE;
-// SIZE 0x54
+/* SIZE 0x54 */
 
 #if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00479010 */

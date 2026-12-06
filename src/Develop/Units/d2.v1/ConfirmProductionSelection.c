@@ -18,7 +18,7 @@ typedef struct
 	int ids[4];
 	char pad80[0x78];
 } Packet;
-// SIZE 0xf8
+/* SIZE 0xf8 */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 

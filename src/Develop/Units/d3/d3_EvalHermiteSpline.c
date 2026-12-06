@@ -1,5 +1,5 @@
-// Hermite blend. The parentheses around the first two terms keep c2 from
-// evaluating the third product first.
+/* Hermite blend. The parentheses around the first two terms keep c2 from */
+/* evaluating the third product first. */
 
 /* ADDRESS: GOLDTL 0x004517e0 */
 /* ADDRESS: GOLDDE 0x004473c0 */

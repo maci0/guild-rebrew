@@ -4,7 +4,7 @@ typedef struct
 {
 	int i[0x2f4 / 4];
 } D2_SHOWTXT_ENT;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)

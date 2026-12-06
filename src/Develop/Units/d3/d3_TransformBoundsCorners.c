@@ -13,7 +13,7 @@ typedef struct Corner {
 	float z;
 	char padc[0x50 - 0xc];
 } Corner;
-// SIZE 0x50
+/* SIZE 0x50 */
 
 extern Corner d3_TransformedBoundsCorners[8];
 

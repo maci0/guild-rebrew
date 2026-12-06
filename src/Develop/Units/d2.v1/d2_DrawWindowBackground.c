@@ -19,9 +19,9 @@ typedef struct
 	short w;
 	short h;
 } D2_BG_TEX_DEF;
-// SIZE 0x54
+/* SIZE 0x54 */
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 typedef struct
 {
 	int pad0;

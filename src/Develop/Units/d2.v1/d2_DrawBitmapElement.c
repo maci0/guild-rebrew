@@ -9,7 +9,7 @@ typedef struct Slot {
 	char* surf;
 	char pad90[0x2f4 - 0x90];
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 typedef struct Rect4 {
 	int left;
@@ -17,7 +17,7 @@ typedef struct Rect4 {
 	int right;
 	int bottom;
 } Rect4;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 #ifndef REBREW_GOLD
 extern char* d2_Controls;

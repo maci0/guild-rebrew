@@ -4,7 +4,7 @@
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-// SIZE 0x24
+/* SIZE 0x24 */
 typedef struct {
 	unsigned short id;
 	char pad2[0x1a];
@@ -12,14 +12,14 @@ typedef struct {
 	int f20;
 } Entry;
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	char pad0[0x54];
 	int f54;
 	char pad58[0x1c4];
 } House;
 
-// SIZE 0x2ec
+/* SIZE 0x2ec */
 typedef struct {
 	char pad0[0x4c];
 	int shown;

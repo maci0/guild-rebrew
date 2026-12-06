@@ -1,4 +1,4 @@
-// SIZE 0x38
+/* SIZE 0x38 */
 #include "Develop/Units/vfs/vfs.h"
 typedef struct Face {
 	float uv[3][2];

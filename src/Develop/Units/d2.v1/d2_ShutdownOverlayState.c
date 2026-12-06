@@ -4,21 +4,21 @@ typedef struct TexDesc {
 	int h;
 	int rest[0x14];
 } TexDesc;
-// SIZE 0x5c
+/* SIZE 0x5c */
 
 typedef struct TexSlot {
 	int a;
 	int b;
 	void* tex;
 } TexSlot;
-// SIZE 0xc
+/* SIZE 0xc */
 
 typedef struct Tag {
 	int id;
 	int val;
 	int pad;
 } Tag;
-// SIZE 0xc
+/* SIZE 0xc */
 
 extern void* d2_OverlayCursorSurface;
 extern TexSlot d2_OverlayTexSlots[3];

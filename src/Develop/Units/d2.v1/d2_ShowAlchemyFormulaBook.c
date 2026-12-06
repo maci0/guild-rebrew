@@ -1,4 +1,4 @@
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 typedef struct {
 	char pad0[0x18];
 	int x18;
@@ -12,7 +12,7 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 typedef struct {
 	char pad0[0xc];
 	int xc;

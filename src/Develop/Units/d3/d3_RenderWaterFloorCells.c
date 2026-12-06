@@ -1,7 +1,7 @@
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 
 
-// SIZE 0x1f4
+/* SIZE 0x1f4 */
 typedef struct Cell {
 	char pad[0x1ee];
 	char on;

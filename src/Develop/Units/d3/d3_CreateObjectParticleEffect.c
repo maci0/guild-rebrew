@@ -3,7 +3,7 @@
 #include <string.h>
 #include "Develop/Units/d3/client_scene_loader.h"
 
-// SIZE 0x4
+/* SIZE 0x4 */
 typedef struct {
 	unsigned char a;
 	unsigned char b;
@@ -11,14 +11,14 @@ typedef struct {
 	unsigned char d;
 } Bytes4;
 
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	float x;
 	float y;
 	float z;
 } V3;
 
-// SIZE 0xd4
+/* SIZE 0xd4 */
 typedef struct {
 	V3 pos;
 	float h;

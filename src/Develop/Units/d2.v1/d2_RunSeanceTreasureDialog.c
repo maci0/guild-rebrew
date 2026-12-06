@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #pragma intrinsic(memset)
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 struct house {
 	unsigned short id;
 	unsigned char type;

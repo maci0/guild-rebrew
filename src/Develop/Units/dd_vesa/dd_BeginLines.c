@@ -1,7 +1,7 @@
 
 
 typedef struct DD_LINE_VB DD_LINE_VB;
-// SIZE 0x4
+/* SIZE 0x4 */
 struct DD_LINE_VB {
 	int (__stdcall** vt)(DD_LINE_VB*, int, int, void*, int);
 };

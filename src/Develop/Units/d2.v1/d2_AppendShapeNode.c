@@ -15,7 +15,7 @@ typedef struct {
 	char pad6[0x12];
 	D2_SHAPE_NODE** nodes;
 } D2_SHAPE_BANK;
-// SIZE 0x1c
+/* SIZE 0x1c */
 
 
 /* ADDRESS: GOLDTL 0x0047ac20 */

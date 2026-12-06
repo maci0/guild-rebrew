@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/auxillary/bk_box.h"
-// SIZE 0x60
+/* SIZE 0x60 */
 
 
-// SIZE 0x50
+/* SIZE 0x50 */
 typedef struct BoxVtx {
 	float p[3];
 	char padc[0x44];

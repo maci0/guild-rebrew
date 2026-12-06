@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
-// SIZE 0x50
+/* SIZE 0x50 */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	int a;
@@ -14,7 +14,7 @@ typedef struct {
 	int pad3c[5];
 } Req;
 
-// SIZE 0x18
+/* SIZE 0x18 */
 typedef struct {
 	int f0;
 	int f4;

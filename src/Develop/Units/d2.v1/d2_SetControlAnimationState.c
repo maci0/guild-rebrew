@@ -5,12 +5,12 @@ typedef struct Slot {
 	int result;
 	char pad8c[0x2f4 - 0x8c];
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef Anim_100e7a0 Anim;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 extern Anim_100e7a0 d2_AnimationSlots[0x30];
 #include "Develop/Units/d2.v1/d2_gui.h"

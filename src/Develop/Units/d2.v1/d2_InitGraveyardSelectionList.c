@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 struct gadget {
 	char pad0[0x38];
 	int focus;
@@ -13,12 +13,12 @@ struct gadget {
 	char* image;
 };
 
-// SIZE 0x41
+/* SIZE 0x41 */
 struct icon {
 	char pad[0x41];
 };
 
-// SIZE 0x34
+/* SIZE 0x34 */
 struct seldlg {
 	int dlg;
 	char pad4[0xc];

@@ -10,7 +10,7 @@ typedef struct VfsEntry {
 	int link;
 	int pad;
 } VfsEntry;
-// SIZE 0x54
+/* SIZE 0x54 */
 
 extern char* d2_FileObjTable;
 extern char* d2_CurrentFontBank;

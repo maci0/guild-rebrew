@@ -15,7 +15,7 @@
 typedef struct {
 	char b[0x2f4];
 } D2_GOODS_PROTO_ROW;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 
 extern char str_locations_geldleihe_geldleihe_WechselGeldbote[];

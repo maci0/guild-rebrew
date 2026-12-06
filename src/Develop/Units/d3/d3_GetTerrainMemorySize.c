@@ -5,14 +5,14 @@ typedef struct
 	int used;
 	char pad04[0x1f4 - 0x4];
 } D3_TERRAIN_CELL;
-// SIZE 0x1f4
+/* SIZE 0x1f4 */
 
 typedef struct
 {
 	char* texture;
 	char pad04[0x158 - 0x4];
 } D3_TERRAIN_PART;
-// SIZE 0x158
+/* SIZE 0x158 */
 
 struct D3_TERRAIN_TEX
 {
@@ -30,7 +30,7 @@ struct D3_TERRAIN_TEX
 	char pad7f58[0x8035 - 0x7f58];
 	unsigned char nparts;
 };
-// SIZE 0x8038
+/* SIZE 0x8038 */
 
 #define PARTS(t) (*(D3_TERRAIN_PART**) ((char*) (t) + 0x7da0))
 

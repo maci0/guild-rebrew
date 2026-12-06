@@ -10,7 +10,7 @@ typedef struct S00469900 {
 	int f4c;
 	int pad50;
 } S00469900;
-// SIZE 0x54
+/* SIZE 0x54 */
 
 extern volatile int gm_GameTicks;
 

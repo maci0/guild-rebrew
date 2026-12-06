@@ -1,7 +1,7 @@
 
 
 #if defined(REBREW_GOLD)
-// SIZE 0x80
+/* SIZE 0x80 */
 typedef struct Tex {
 	char name[0x40];
 	int refs;
@@ -15,7 +15,7 @@ typedef struct Tex {
 	char pad71[0xf];
 } Tex;
 #else
-// SIZE 0x70
+/* SIZE 0x70 */
 typedef struct Tex {
 	char name[0x40];
 	int refs;

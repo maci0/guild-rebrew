@@ -5,7 +5,7 @@
 #include <string.h>
 #include "Develop/Units/vfs/vfs.h"
 
-// SIZE 0x18
+/* SIZE 0x18 */
 typedef struct {
 	char* name;
 	int pad[5];
@@ -17,7 +17,7 @@ typedef struct {
 	DirEntry* items;
 } DirList;
 
-// SIZE 0x210
+/* SIZE 0x210 */
 typedef struct {
 	char pad[9];
 	char name[0x100];

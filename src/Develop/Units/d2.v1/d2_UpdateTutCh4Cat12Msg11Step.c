@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-// SIZE 0x3c
+/* SIZE 0x3c */
 struct fsm {
 	int state;
 	int next;
@@ -13,13 +13,13 @@ struct fsm {
 };
 
 #pragma pack(1)
-// SIZE 0x24d
+/* SIZE 0x24d */
 struct good {
 	unsigned char kind;
 	char pad[0x24c];
 };
 
-// SIZE 0x29
+/* SIZE 0x29 */
 struct item {
 	unsigned char good;
 	char pad1[0x26];

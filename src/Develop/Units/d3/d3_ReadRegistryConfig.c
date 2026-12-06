@@ -20,7 +20,7 @@ typedef struct {
 	float window_far_z;     /* 0x50 */
 	float viewdistance;     /* 0x54 */
 } D3dRegCfg_44c940;
-// SIZE 0x58
+/* SIZE 0x58 */
 
 int io_OpenRegistryKey(const char* sub, int mode);
 #include "Develop/DieGildeAddOn/game/client_input.h"

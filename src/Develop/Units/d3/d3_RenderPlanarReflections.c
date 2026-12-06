@@ -1,9 +1,9 @@
-// SIZE 0x40
+/* SIZE 0x40 */
 typedef struct {
 	float m[4][4];
 } Mat;
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct {
 	float a;
 	float b;
@@ -11,7 +11,7 @@ typedef struct {
 	float d;
 } Plane;
 
-// SIZE 0x2a2
+/* SIZE 0x2a2 */
 typedef struct {
 	char p0[0x26c];
 	Plane plane;
@@ -19,20 +19,20 @@ typedef struct {
 	unsigned char flags;
 } Model;
 
-// SIZE 0x31c
+/* SIZE 0x31c */
 typedef struct {
 	char p0[0x318];
 	Model* model;
 } Inst;
 
-// SIZE 0x88
+/* SIZE 0x88 */
 typedef struct {
 	char p0[8];
 	Mat a;
 	Mat b;
 } Xform;
 
-// SIZE 0x217
+/* SIZE 0x217 */
 typedef struct {
 	char p0[0x1cc];
 	Inst* inst;

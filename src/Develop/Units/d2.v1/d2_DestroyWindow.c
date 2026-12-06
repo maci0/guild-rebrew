@@ -4,7 +4,7 @@ typedef struct
 {
 	int i[0x3cc / 4];
 } fcn_0046f390_Win;
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"

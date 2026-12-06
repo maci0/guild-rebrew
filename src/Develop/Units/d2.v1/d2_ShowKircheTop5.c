@@ -12,13 +12,13 @@ typedef struct
 	int x30;
 	int x34;
 } Item;
-// SIZE 0x38
+/* SIZE 0x38 */
 
 typedef struct
 {
 	char pad[0x21c];
 } Player;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 extern char* d2_CurrentWindow;
 extern char* g_14a6554;

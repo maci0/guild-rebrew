@@ -1,4 +1,4 @@
-// d3_DestroyAllEffects — while([0xfb98f4] != 0xfb9280) d3_DestroyEffect([0xfb98f4]).
+/* d3_DestroyAllEffects -- while([0xfb98f4] != 0xfb9280) d3_DestroyEffect([0xfb98f4]). */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 int d3_DestroyEffect(int);

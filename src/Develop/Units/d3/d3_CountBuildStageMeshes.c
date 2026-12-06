@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-// SIZE 0x108
+/* SIZE 0x108 */
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct list {
 	int handle;

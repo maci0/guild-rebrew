@@ -6,13 +6,13 @@ typedef struct {
 	unsigned char pct;
 	char pad[3];
 } Share;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 typedef struct {
 	char pad0[0xc];
 	Share e[7];
 } Owner;
-// SIZE 0x44
+/* SIZE 0x44 */
 
 unsigned char* hp_LookupProdEntry(int);
 

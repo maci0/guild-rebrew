@@ -1,7 +1,7 @@
 
 
 
-// SIZE 0x14
+/* SIZE 0x14 */
 typedef struct {
 	int w;
 	int pad[3];

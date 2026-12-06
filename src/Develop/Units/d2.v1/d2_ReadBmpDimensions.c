@@ -14,7 +14,7 @@ typedef struct BmpInfo {
 	int clr_used;
 	int clr_important;
 } BmpInfo;
-// SIZE 0x28
+/* SIZE 0x28 */
 
 extern char s_6750e8[];
 

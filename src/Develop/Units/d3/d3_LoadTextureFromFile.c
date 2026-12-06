@@ -3,14 +3,14 @@
 
 struct unk_436ff0;
 
-// SIZE 0xc
+/* SIZE 0xc */
 struct unkvtbl_436ff0 {
 	long (__stdcall* QueryInterface)(struct unk_436ff0*, void*, void**);
 	unsigned long (__stdcall* AddRef)(struct unk_436ff0*);
 	unsigned long (__stdcall* Release)(struct unk_436ff0*);
 };
 
-// SIZE 0x4
+/* SIZE 0x4 */
 struct unk_436ff0 {
 	struct unkvtbl_436ff0* vtbl;
 };

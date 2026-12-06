@@ -8,7 +8,7 @@ struct TRACKED_VOICE_NODE {
 	int f8;
 	TRACKED_VOICE_NODE* next;
 };
-// SIZE 0x10
+/* SIZE 0x10 */
 
 extern int d3snd_FanfareActive;
 #include "Develop/DieGildeAddOn/game/game_data.h"

@@ -1,6 +1,6 @@
 #include <string.h>
 
-// SIZE 0xf8
+/* SIZE 0xf8 */
 #include "Develop/client_types.h"
 struct msg {
 	int f0;
@@ -19,7 +19,7 @@ struct msg {
 	char pad64[0x94];
 };
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 

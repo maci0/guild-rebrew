@@ -8,7 +8,7 @@ typedef struct {
 	int value;
 	int task;
 } Action6fCandidate;
-// SIZE 0x38
+/* SIZE 0x38 */
 
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);

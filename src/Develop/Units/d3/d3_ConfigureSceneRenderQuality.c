@@ -1,4 +1,4 @@
-// SIZE 0x3dc
+/* SIZE 0x3dc */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 typedef struct Player {
@@ -6,7 +6,7 @@ typedef struct Player {
 	char rest[0x3d8];
 } Player;
 
-// SIZE 0x1
+/* SIZE 0x1 */
 typedef struct Flags {
 	unsigned char lo : 2;
 	unsigned char on : 3;

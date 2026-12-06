@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-// SIZE 0x40
+/* SIZE 0x40 */
 struct cb_57eba0 {
 	char pad[0x3c];
 	int (* fn)(int*);
 };
 
-// SIZE 0x1c
+/* SIZE 0x1c */
 struct host_57eba0 {
 	char pad[0x18];
 	struct cb_57eba0* cb;

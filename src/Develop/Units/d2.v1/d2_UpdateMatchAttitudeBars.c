@@ -1,7 +1,7 @@
 
 
 
-// SIZE 0x38
+/* SIZE 0x38 */
 typedef struct {
 	unsigned short* who;
 	int f4;

@@ -4,17 +4,17 @@ extern char str_Too_many_objects_on_window[28];
 
 
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 typedef struct
 {
 	int i[0x2f4 / 4];
 } D2_WIN_FIELD_ENT;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/client_types.h"
 typedef Tex_102d278 D2_WIN_FIELD_TEX;
-// SIZE 0x160
+/* SIZE 0x160 */
 
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];

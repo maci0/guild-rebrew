@@ -10,7 +10,7 @@ typedef struct
 	int fmt;
 	char pad40[0x54 - 0x40];
 } fcn_004659c0_Def;
-// SIZE 0x54
+/* SIZE 0x54 */
 
 extern int d2_ResourceCacheBytes;
 extern int d2_ResourceCacheLimit;

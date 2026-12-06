@@ -29,13 +29,13 @@ typedef struct
 	int f154;
 	char pad158[0x160 - 0x158];
 } fcn_00467240_Fld;
-// SIZE 0x160
+/* SIZE 0x160 */
 
 typedef struct
 {
 	int i[0x2f4 / 4];
 } fcn_00467240_Ent;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/client_types.h"
 extern UI_FIELD d2_UiFields[];

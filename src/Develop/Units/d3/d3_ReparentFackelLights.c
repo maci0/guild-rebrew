@@ -12,7 +12,7 @@
 #define OFF_OBJ_NEXT 0x1f4
 #endif
 
-// SIZE 0x84
+/* SIZE 0x84 */
 struct FACKEL_OBJ_LIST {
 	char* a[32];
 	int n;

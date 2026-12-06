@@ -6,12 +6,12 @@
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 
-// SIZE 0xc
+/* SIZE 0xc */
 
 #include "Develop/client_types.h"
 extern D2_ACTION_POPUP_SLOT d2_ActionPopupSlots[16];
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 extern s_1015f4c d2_WindowMetricsView[];
 #ifdef REBREW_GOLD

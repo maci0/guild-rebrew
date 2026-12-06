@@ -4,26 +4,26 @@
 
 typedef struct Font Font;
 
-// SIZE 0x2c
+/* SIZE 0x2c */
 typedef struct {
 	void* m[10];
 	long (__stdcall* OnResetDevice)(Font* self);
 } FontVtbl;
 
-// SIZE 0x4
+/* SIZE 0x4 */
 struct Font {
 	FontVtbl* vtbl;
 };
 
 typedef struct Device Device;
 
-// SIZE 0x60
+/* SIZE 0x60 */
 typedef struct {
 	void* m[23];
 	long (__stdcall* CreateVertexBuffer)(Device* self, unsigned int len, unsigned int usage, unsigned int fvf, int pool, void** out);
 } DeviceVtbl;
 
-// SIZE 0x4
+/* SIZE 0x4 */
 struct Device {
 	DeviceVtbl* vtbl;
 };

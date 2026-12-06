@@ -10,7 +10,7 @@ typedef struct {
 	int ent;
 	int count;
 } Row;
-// SIZE 0x1c
+/* SIZE 0x1c */
 
 typedef struct {
 	char pad0[0x18];
@@ -23,19 +23,19 @@ typedef struct {
 	int f6c;
 	char pad70[0x2f4 - 0x70];
 } Ent;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 typedef struct {
 	char pad0[0xc];
 	int w;
 } Screen;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 typedef struct {
 	int name;
 	int pad4;
 } Name;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 extern char* d2_CurrentWindow;
 extern char str_empty[];

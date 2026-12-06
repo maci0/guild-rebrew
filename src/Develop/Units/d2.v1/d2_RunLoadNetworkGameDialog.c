@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
-// SIZE 0x220
+/* SIZE 0x220 */
 typedef struct {
 	int f0;
 	int id;

@@ -1,6 +1,6 @@
 #include <math.h>
 
-// SIZE 0x54
+/* SIZE 0x54 */
 struct key_417bf0 {
 	char pad0[0x10];
 	float dir[3];
@@ -15,7 +15,7 @@ struct key_417bf0 {
 	char pad50[4];
 };
 
-// SIZE 0xe8
+/* SIZE 0xe8 */
 struct track_417bf0 {
 	char pad0[8];
 	float lift;

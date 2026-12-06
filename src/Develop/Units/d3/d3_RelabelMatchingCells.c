@@ -1,7 +1,7 @@
 
 
 
-// SIZE 0x1c
+/* SIZE 0x1c */
 typedef struct Cell {
 	int v;
 	int pad[6];

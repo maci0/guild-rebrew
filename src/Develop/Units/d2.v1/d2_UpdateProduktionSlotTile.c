@@ -11,7 +11,7 @@ extern char* lpGebaeudePROT;
 /* Private layout views inferred from native accesses; they allocate no
  * storage and are visible only to this translation unit. */
 
-// SIZE 0x38
+/* SIZE 0x38 */
 typedef struct {
 	int id;
 	int f04;

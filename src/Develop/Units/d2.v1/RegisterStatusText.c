@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 
-// SIZE 0xc8
+/* SIZE 0xc8 */
 typedef struct {
 	char* obj;
 	char name[0x40];

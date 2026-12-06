@@ -19,7 +19,7 @@ typedef struct Slot {
 	char* buf;
 	char pad90[0x2f4 - 0x90];
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 #include "Develop/Units/d2.v1/d2_window_view.h"
 
 
@@ -33,10 +33,10 @@ typedef struct Slot {
 
 
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 #include "Develop/client_types.h"
 typedef D2_FORM_RECORD Obj;
-// SIZE 0x2bc
+/* SIZE 0x2bc */
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 

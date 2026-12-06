@@ -12,7 +12,7 @@ typedef struct
 	int x5c;
 	char pad60[0x98];
 } Packet;
-// SIZE 0xf8
+/* SIZE 0xf8 */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 

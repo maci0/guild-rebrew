@@ -29,7 +29,7 @@ typedef struct D2_SCROLL_WINDOW {
 	int total;
 	char pad268[0x3cc - 0x268];
 } D2_SCROLL_WINDOW;
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];

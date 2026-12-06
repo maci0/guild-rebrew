@@ -5,7 +5,7 @@
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
-// SIZE 0x114
+/* SIZE 0x114 */
 typedef struct {
 	int h0;
 	int h4;

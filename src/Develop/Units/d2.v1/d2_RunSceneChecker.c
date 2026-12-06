@@ -1,4 +1,4 @@
-// SIZE 0x3
+/* SIZE 0x3 */
 #include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct {
 	unsigned char r;
@@ -6,7 +6,7 @@ typedef struct {
 	unsigned char b;
 } Rgb5b4f;
 
-// SIZE 0x1c
+/* SIZE 0x1c */
 typedef struct {
 	int type;
 	char pad4[0x18];

@@ -8,7 +8,7 @@ typedef struct Query {
 	char name[0x208];      /* 0x014 */
 	char* p;               /* 0x21c */
 } Query;
-// SIZE 0x220
+/* SIZE 0x220 */
 
 /* House record in the g_7f4ca0 slot table. */
 typedef struct House {
@@ -20,7 +20,7 @@ typedef struct House {
 	int f1c8;                    /* 0x1c8 */
 	char pad1cc[0x21c - 0x1cc];  /* 0x1cc */
 } House;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 /* Display record in the g_1015ea0 table. */
 typedef struct Slot {
@@ -30,7 +30,7 @@ typedef struct Slot {
 	int f60;                     /* 0x060 */
 	char pad64[0x2f4 - 0x64];    /* 0x064 */
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #ifndef REBREW_GOLD
 extern char* d2_Controls;

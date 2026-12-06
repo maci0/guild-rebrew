@@ -5,7 +5,7 @@
 
 #pragma intrinsic(memcpy, strcmp, strcpy)
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct {
 	short family;
 	unsigned short port;
@@ -13,7 +13,7 @@ typedef struct {
 	char zero[8];
 } SockAddr;
 
-// SIZE 0x80
+/* SIZE 0x80 */
 typedef struct {
 	char name[0x10];
 	char info[0x6c];

@@ -14,13 +14,13 @@ typedef struct {
 	unsigned char idx;
 	char pad[2];
 } COLOR_OCTREE_NODE;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 typedef struct {
 	unsigned char lvl;
 	char pad;
 	unsigned short idx;
 } OctRef;
-// SIZE 0x4
+/* SIZE 0x4 */
 
 #endif

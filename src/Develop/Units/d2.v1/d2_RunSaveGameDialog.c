@@ -1,13 +1,13 @@
 #include <stdio.h>
 
-// SIZE 0x210
+/* SIZE 0x210 */
 typedef struct {
 	char pad0[9];
 	char name[0x80];
 	char text[0x187];
 } Rec;
 
-// SIZE 0x220
+/* SIZE 0x220 */
 typedef struct {
 	char id;
 	char pad1[3];
@@ -17,11 +17,11 @@ typedef struct {
 	Rec rec;
 } Slot;
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 #include "Develop/Units/d2.v1/d2_win.h"
 
 
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 #if !defined(REBREW_GOLD)
 typedef struct {
 	char pad0[0x10];
@@ -46,7 +46,7 @@ extern char s_6ad004[];
 extern char* g_14ac648;
 extern char ls_SaveSlotIndex;
 
-// SIZE 0x9600
+/* SIZE 0x9600 */
 typedef struct {
 	int v[0x2580];
 } Blob;

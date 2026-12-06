@@ -1,5 +1,5 @@
 #pragma pack(2)
-// SIZE 0xe
+/* SIZE 0xe */
 typedef struct {
 	int day;
 	unsigned short hour;
@@ -17,7 +17,7 @@ typedef struct {
 	char pad30[0x3dc - 0x30];
 #endif
 } Slot_52a960;
-// SIZE 0x3dc
+/* SIZE 0x3dc */
 
 #ifdef REBREW_GOLD
 #define DAYLIGHT_CUR_BYTE_OFF 0x26

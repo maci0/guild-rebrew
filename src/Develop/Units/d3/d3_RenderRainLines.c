@@ -3,7 +3,7 @@
 typedef struct Device Device;
 typedef struct VBuf VBuf;
 
-// SIZE 0x14
+/* SIZE 0x14 */
 typedef struct {
 	float x;
 	float y;
@@ -12,7 +12,7 @@ typedef struct {
 	unsigned int color;
 } Vertex;
 
-// SIZE 0x14c
+/* SIZE 0x14c */
 typedef struct {
 	void *m[70];
 	long (__stdcall *DrawPrimitive)(Device *self, int type, unsigned int start, unsigned int count);
@@ -22,24 +22,24 @@ typedef struct {
 	long (__stdcall *SetStreamSource)(Device *self, unsigned int n, VBuf *vb, unsigned int stride);
 } DeviceVtbl;
 
-// SIZE 0x4
+/* SIZE 0x4 */
 struct Device {
 	DeviceVtbl *vtbl;
 };
 
-// SIZE 0x34
+/* SIZE 0x34 */
 typedef struct {
 	void *m[11];
 	long (__stdcall *Lock)(VBuf *self, unsigned int off, unsigned int size, Vertex **out, unsigned int flags);
 	long (__stdcall *Unlock)(VBuf *self);
 } VBufVtbl;
 
-// SIZE 0x4
+/* SIZE 0x4 */
 struct VBuf {
 	VBufVtbl *vtbl;
 };
 
-// SIZE 0x28
+/* SIZE 0x28 */
 typedef struct {
 	char pad0[8];
 	float fade;
@@ -50,7 +50,7 @@ typedef struct {
 	float y1;
 } Seg;
 
-// SIZE 0x40
+/* SIZE 0x40 */
 typedef struct {
 	int count;
 	char pad4[4];

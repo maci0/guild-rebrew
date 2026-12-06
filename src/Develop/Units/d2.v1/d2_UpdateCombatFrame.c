@@ -9,7 +9,7 @@ typedef struct {
 	int f24;
 	int f28;
 } ent2c;
-// SIZE 0x2c
+/* SIZE 0x2c */
 
 #include "Develop/DieGildeAddOn/game/cutscene_clock.h"
 extern int cut_TurnDurationTicks;

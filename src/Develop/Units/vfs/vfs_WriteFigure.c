@@ -1,13 +1,13 @@
 
 
 
-// SIZE 0x3d6
+/* SIZE 0x3d6 */
 typedef struct {
 	char pad0[0x3d5];
 	unsigned char hidden;
 } Model;
 
-// SIZE 0x219
+/* SIZE 0x219 */
 typedef struct {
 	char pad0[0x4c];
 	char pos[0x10];
@@ -17,13 +17,13 @@ typedef struct {
 	unsigned char state;
 } Body;
 
-// SIZE 0x6c
+/* SIZE 0x6c */
 typedef struct Link {
 	char pad0[0x68];
 	char* name;
 } Link;
 
-// SIZE 0x1a0
+/* SIZE 0x1a0 */
 typedef struct {
 	int id;
 	char pad4[4];

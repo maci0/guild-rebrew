@@ -1,6 +1,6 @@
 extern int d3_ActiveFogPaletteIndex;
 
-// SIZE 0x4
+/* SIZE 0x4 */
 typedef struct {
 	unsigned char c0;
 	unsigned char c1;
@@ -8,7 +8,7 @@ typedef struct {
 	unsigned char c3;
 } Col;
 
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	unsigned char c0;
 	unsigned char c1;

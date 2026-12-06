@@ -1,5 +1,5 @@
 #pragma pack(1)
-// SIZE 0x2d
+/* SIZE 0x2d */
 typedef struct {
 	int id;
 	char name[0xe];
@@ -14,12 +14,12 @@ typedef struct {
 } Order;
 #pragma pack()
 
-// SIZE 0x8
+/* SIZE 0x8 */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 typedef Pair_99f800 Pair;
 
-// SIZE 0x24
+/* SIZE 0x24 */
 typedef Slot_68ff80 Slot;
 
 extern Slot_68ff80 g_68ff80[29];

@@ -1,4 +1,4 @@
-// SIZE 0x1c
+/* SIZE 0x1c */
 typedef struct {
 	float x;
 	float y;
@@ -9,12 +9,12 @@ typedef struct {
 	float v;
 } Vert;
 
-// SIZE 0xa8
+/* SIZE 0xa8 */
 typedef struct {
 	Vert v[6];
 } Verts;
 
-// SIZE 0xac
+/* SIZE 0xac */
 typedef struct {
 	Verts vs;
 	int pad;
@@ -49,7 +49,7 @@ struct Tex {
 	TexVtbl* vtbl;
 };
 
-// SIZE 0x20
+/* SIZE 0x20 */
 typedef struct {
 	char pad0[0x18];
 	int width;

@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-// SIZE 0x50
+/* SIZE 0x50 */
 typedef struct {
 	int size;
 	int flags;

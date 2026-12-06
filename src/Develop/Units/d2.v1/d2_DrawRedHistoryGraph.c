@@ -1,11 +1,11 @@
 
 
 
-// SIZE 0x14
+/* SIZE 0x14 */
 #include "Develop/client_types.h"
 typedef GRAPH_SAMPLE Sample;
 
-// SIZE 0x28
+/* SIZE 0x28 */
 typedef struct {
 	int id;
 	float a;

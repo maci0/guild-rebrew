@@ -7,7 +7,7 @@ typedef struct
 	int x4c;
 	char pad50[0x2f4 - 0x50];
 } Ctl;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #ifndef REBREW_GOLD
 extern char* d2_Controls;

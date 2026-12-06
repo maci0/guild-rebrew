@@ -1,14 +1,14 @@
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	float x;
 	float y;
 	float z;
 } V3;
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct {
 	float x;
 	float y;
@@ -16,7 +16,7 @@ typedef struct {
 	float w;
 } V4;
 
-// SIZE 0x68
+/* SIZE 0x68 */
 typedef struct {
 	V4 cur;
 	V4 start;

@@ -1,5 +1,5 @@
 #include "Develop/Units/d2.v1/d2_win.h"
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 #include "Develop/Units/d2.v1/control_kinds.h"
 typedef struct Slot {
@@ -7,7 +7,7 @@ typedef struct Slot {
 	int type;
 	char pad24[0x2f4 - 0x24];
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/client_types.h"
 #include "Develop/Units/m_alloc/m_alloc.h"

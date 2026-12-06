@@ -7,14 +7,14 @@ typedef struct {
 	int f8;
 	int fc;
 } KANONE_HIT_SLOT;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 typedef struct {
 	int head0;
 	int head4;
 	KANONE_HIT_SLOT s[3];
 } KANONE_HIT_GROUP;
-// SIZE 0x38
+/* SIZE 0x38 */
 
 /* ADDRESS: GOLDDE 0x0056f050 */
 void d2_ResetKanoneHitTable(void)

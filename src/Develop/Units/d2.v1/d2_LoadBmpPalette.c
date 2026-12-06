@@ -14,7 +14,7 @@ typedef struct BmpInfo {
 	int clr_used;
 	int clr_important;
 } BmpInfo;
-// SIZE 0x28
+/* SIZE 0x28 */
 
 typedef struct Quad {
 	unsigned char b;
@@ -22,7 +22,7 @@ typedef struct Quad {
 	unsigned char r;
 	unsigned char a;
 } Quad;
-// SIZE 4
+/* SIZE 4 */
 
 extern char s_6750e8[];
 

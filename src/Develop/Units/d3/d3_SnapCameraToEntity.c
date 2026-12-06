@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	float x;
 	float y;
 	float z;
 } Vec3;
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct {
 	float x;
 	float y;
@@ -41,7 +41,7 @@ typedef struct Ent {
 typedef struct House {
 	char pad0[0x21c];
 } House;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"

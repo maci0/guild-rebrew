@@ -8,7 +8,7 @@ typedef struct
 	int* xc;
 	int x10;
 } Req;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"

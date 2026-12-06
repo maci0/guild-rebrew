@@ -11,7 +11,7 @@ typedef struct
 	char pad1d4[0x11c];
 	char* x2f0;
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #ifndef REBREW_GOLD
 extern char* d2_Controls;

@@ -5,7 +5,7 @@ typedef struct Win {
 	int count;
 	char pad30[0x3cc - 0x30];
 } Win;
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 typedef struct Slot {
 	char pad0[0x18];
@@ -16,7 +16,7 @@ typedef struct Slot {
 	int visible;
 	char pad70[0x2f4 - 0x70];
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

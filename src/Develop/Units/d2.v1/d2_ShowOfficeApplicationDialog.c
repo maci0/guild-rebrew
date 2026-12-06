@@ -4,7 +4,7 @@ typedef struct
 	int x4;
 	int x8;
 } Ent;
-// SIZE 0xc
+/* SIZE 0xc */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 

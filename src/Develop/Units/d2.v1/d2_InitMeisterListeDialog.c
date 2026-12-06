@@ -9,14 +9,14 @@ typedef struct {
 	int value;
 	unsigned char* e;
 } Row5c89;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 typedef struct {
 	char pad[0x14];
 	short w;
 	char pad2[0x2ec - 0x16];
 } Font5c89;
-// SIZE 0x2ec
+/* SIZE 0x2ec */
 
 extern Row5c89 d2_MeisterListeRows[128];
 extern int d2_ScrollbarDownButtonId;

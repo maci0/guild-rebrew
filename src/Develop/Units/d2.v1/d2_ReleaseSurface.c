@@ -4,7 +4,7 @@ typedef struct {
 	char pad0[0x8];
 	int(__stdcall* release)(D2_SURFACE_COM*);
 } D2_SURFACE_COM_VTBL;
-// SIZE 0xc
+/* SIZE 0xc */
 struct D2_SURFACE_COM {
 	D2_SURFACE_COM_VTBL* vtbl;
 };

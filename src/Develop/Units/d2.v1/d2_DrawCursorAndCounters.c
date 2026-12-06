@@ -1,14 +1,14 @@
 #include <stdio.h>
 #include <string.h>
 
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	int id;
 	int value;
 	int p8;
 } Item;
 
-// SIZE 0x14
+/* SIZE 0x14 */
 typedef struct {
 	char p0[0xe];
 	short x;
@@ -16,14 +16,14 @@ typedef struct {
 	char p12[2];
 } Slot;
 
-// SIZE 0x54
+/* SIZE 0x54 */
 typedef struct {
 	char p0[0x50];
 	short x50;
 	char p52[2];
 } Cls;
 
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	char p0[4];
 	int w;

@@ -6,7 +6,7 @@ extern float d3_WinterAmbientColorPresets[7][4];
 extern float d3_SceneAmbientColorG;
 extern float d3_SceneAmbientColorB;
 #include "Develop/Units/d3/d3_object.h"
-// SIZE 0x60
+/* SIZE 0x60 */
 struct s_1041d80 {
 	float v[3];
 	char pad[0x54];

@@ -6,7 +6,7 @@ typedef struct Cell0455e60 {
 	int kind;
 	char pad4[0x1c - 4];
 } Cell0455e60;
-// SIZE 0x1c
+/* SIZE 0x1c */
 
 /* ADDRESS: GOLDDE 0x0044b620 */
 void d3_RasterizeHeightSpanAndMarkGrid(int fixed, int unused, int kind, int n, unsigned char* heights, Cell0455e60* grid, int cx, int cy, int size, int r)

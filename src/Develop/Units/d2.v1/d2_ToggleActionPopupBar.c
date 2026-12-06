@@ -6,12 +6,12 @@
 extern int d2_ActionPopupCount;
 extern int d2_ActionPopupSelectedIndex;
 
-// SIZE 0xc
+/* SIZE 0xc */
 
 #include "Develop/client_types.h"
 extern D2_ACTION_POPUP_SLOT d2_ActionPopupSlots[16];
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 extern s_1015f4c d2_WindowMetricsView[];
 

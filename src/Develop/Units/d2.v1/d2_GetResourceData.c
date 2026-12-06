@@ -11,7 +11,7 @@ typedef struct VfsEntry {
 	int link;
 	int pad;
 } VfsEntry;
-// SIZE 0x54
+/* SIZE 0x54 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

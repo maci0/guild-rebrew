@@ -1,10 +1,10 @@
-// SIZE 0x2bc
+/* SIZE 0x2bc */
 struct dlgslot {
 	int ctl;
 	char pad[0x2b8];
 };
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 struct ctlinfo {
 	int y;
 	char pad4[0x268];

@@ -15,7 +15,7 @@ typedef struct BmpInfo {
 	int clr_used;
 	int clr_important;
 } BmpInfo;
-// SIZE 0x28
+/* SIZE 0x28 */
 
 typedef struct Surface {
 	char pad0[0x10];

@@ -11,7 +11,7 @@ typedef struct Node {
 	char pad204[0x10];
 	unsigned char root : 1;
 } Node;
-// SIZE 0x218
+/* SIZE 0x218 */
 
 void d3_AppendObjectSibling(Node* a, Node* b);
 void d3_RegisterSceneObjectTl(Node* b);

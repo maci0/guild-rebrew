@@ -5,7 +5,7 @@ typedef struct {
 	int kind;
 	char pad4[0x10];
 } Lane;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 typedef struct {
 	int id;
@@ -16,14 +16,14 @@ typedef struct {
 	int field;
 	int value;
 } Watch;
-// SIZE 0x38
+/* SIZE 0x38 */
 
 typedef struct {
 	char pad0[0x20];
 	int type;
 	char pad24[0x2f4 - 0x24];
 } Ent;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/client_types.h"
 

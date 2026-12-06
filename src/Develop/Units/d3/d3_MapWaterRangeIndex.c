@@ -6,7 +6,7 @@ typedef struct Range14 {
 	unsigned char tag;
 	char pad11[3];
 } Range14;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 /* ADDRESS: GOLDTL 0x0043c070 */
 /* ADDRESS: GOLDDE 0x00434d30 */

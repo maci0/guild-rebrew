@@ -1,5 +1,5 @@
 #if defined(REBREW_GOLD)
-// SIZE 0x214
+/* SIZE 0x214 */
 struct node_403ce0 {
 	char pad0[0x211];
 	unsigned char pad211_0 : 1;
@@ -13,7 +13,7 @@ struct node_403ce0 {
 	unsigned char moving : 1;
 };
 #else
-// SIZE 0x218
+/* SIZE 0x218 */
 struct node_403ce0 {
 	char pad0[0x214];
 	unsigned char pad214 : 7;
@@ -26,7 +26,7 @@ struct node_403ce0 {
 };
 #endif
 
-// SIZE 0x18
+/* SIZE 0x18 */
 struct link_403ce0 {
 	struct node_403ce0* node;
 	char pad[0x10];

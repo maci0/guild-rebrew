@@ -1,7 +1,7 @@
 
 
 
-// SIZE 0x10
+/* SIZE 0x10 */
 struct fsm {
 	int state;
 	int next;

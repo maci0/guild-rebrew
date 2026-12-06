@@ -1,5 +1,5 @@
 
-// d3_ReleaseAndDetachSceneSlot — d3_ReleaseSceneSlotById(a); if([0x6f1c28]) d3_RemoveSubTreeFromCellTree(a, [0x6f1c28]).
+/* d3_ReleaseAndDetachSceneSlot -- d3_ReleaseSceneSlotById(a); if([0x6f1c28]) d3_RemoveSubTreeFromCellTree(a, [0x6f1c28]). */
 
 int d3_ReleaseSceneSlotById(int);
 int d3_RemoveSubTreeFromCellTree(int, int);

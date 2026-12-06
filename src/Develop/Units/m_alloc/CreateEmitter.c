@@ -3,7 +3,7 @@
 typedef struct EMITTER_CONFIG EMITTER_CONFIG;
 
 /* 0xa4 bytes at g_14cfb60. */
-// SIZE 0xa4
+/* SIZE 0xa4 */
 struct EMITTER_CONFIG {
 	int head;
 	char pad4[0x30];

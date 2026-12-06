@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <stdio.h>
 
-// SIZE 0x1c
+/* SIZE 0x1c */
 typedef struct {
 	int win;
 	int items[6];
 } CARD_ROW_WIN;
 
-// SIZE 0x34
+/* SIZE 0x34 */
 typedef struct {
 	int pad0;
 	unsigned char* info;
@@ -17,7 +17,7 @@ typedef struct {
 	char pad30[4];
 } CARD_PLAYER_SLOT;
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 typedef struct {
 	char pad0[0xc];
 	int w;
@@ -25,7 +25,7 @@ typedef struct {
 	char pad14[0x3b8];
 } D2_CARD_WIN;
 
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 typedef struct {
 	char pad0[0x18];
 	int w;
@@ -36,13 +36,13 @@ typedef struct {
 	char pad70[0x284];
 } D2_CARD_CTL;
 
-// SIZE 0x54
+/* SIZE 0x54 */
 typedef struct {
 	char pad0[0x52];
 	short w;
 } D2_CARD_GFX;
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	char pad0[0x18c];
 	int icon;

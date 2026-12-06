@@ -10,7 +10,7 @@ typedef struct
 	int x10;
 	char name[0x348];
 } Player35c;
-// SIZE 0x35c
+/* SIZE 0x35c */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_dollar_A[];

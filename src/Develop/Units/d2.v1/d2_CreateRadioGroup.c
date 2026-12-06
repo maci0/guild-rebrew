@@ -3,7 +3,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef D2_RADIO_GROUP Group;
-// SIZE 0x8c
+/* SIZE 0x8c */
 
 typedef struct Slot {
 	char pad0[0x58];
@@ -12,7 +12,7 @@ typedef struct Slot {
 	int flags;
 	char pad1d4[0x2f4 - 0x1d4];
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 extern D2_RADIO_GROUP g_102cbc4[8];
 extern char s_67d4b0[];

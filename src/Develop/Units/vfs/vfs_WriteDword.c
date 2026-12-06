@@ -1,5 +1,5 @@
 
-// fcn_00401320 — vfs_fwrite(&x, 4, 1, a).
+/* fcn_00401320 -- vfs_fwrite(&x, 4, 1, a). */
 
 unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 

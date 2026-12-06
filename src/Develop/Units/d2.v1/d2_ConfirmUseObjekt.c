@@ -7,7 +7,7 @@ typedef struct Req {
 	int dir;
 	int pad;
 } Req;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 typedef struct Rec {
 	char pad0[0x10];
@@ -20,14 +20,14 @@ typedef struct Btn {
 	int btn;
 	unsigned short* item;
 } Btn;
-// SIZE 8
+/* SIZE 8 */
 
 typedef struct Ent {
 	char pad0[0x1ec];
 	int mask;
 	char pad1f0[0x21c - 0x1f0];
 } Ent;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 typedef struct Player {
 	int pad0;

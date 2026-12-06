@@ -1,13 +1,13 @@
 #include <math.h>
 
-// SIZE 0xc0
+/* SIZE 0xc0 */
 struct D3_MORPH_FRAME {
 	char pad0[4];
 	int length;
 	char pad8[0xb8];
 };
 
-// SIZE 0x160
+/* SIZE 0x160 */
 struct D3_MORPH_ANIM {
 	char pad0[0x148];
 	int count;
@@ -15,7 +15,7 @@ struct D3_MORPH_ANIM {
 	struct D3_MORPH_FRAME* frames;
 };
 
-// SIZE 0x70
+/* SIZE 0x70 */
 struct D3_MORPH_BLEND {
 	int cur;
 	int next;

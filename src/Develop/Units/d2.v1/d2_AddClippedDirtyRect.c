@@ -4,7 +4,7 @@ typedef struct ClipRect {
 	int w;
 	int h;
 } ClipRect;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern ClipRect* d2_DirtyRectBuffers[2];

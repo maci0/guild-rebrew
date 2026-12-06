@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 
 
-// SIZE 0x3c4
+/* SIZE 0x3c4 */
 
 typedef struct
 {
@@ -13,7 +13,7 @@ typedef struct
 	char pad30[4];
 	int x34;
 } Item;
-// SIZE 0x38
+/* SIZE 0x38 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"

@@ -1,5 +1,5 @@
 
-// fcn_00426170 — if(b) a[5] |= 0x10; else a[5] &= ~0x10.
+/* fcn_00426170 -- if(b) a[5] |= 0x10; else a[5] &= ~0x10. */
 
 /* ADDRESS: GOLDTL 0x004225e0 */
 /* ADDRESS: GOLDDE 0x0041f460 */

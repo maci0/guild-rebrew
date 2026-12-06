@@ -7,7 +7,7 @@ void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 typedef struct
 {
@@ -26,7 +26,7 @@ typedef struct
 	int x64;
 	char pad68[0x90];
 } Packet;
-// SIZE 0xf8
+/* SIZE 0xf8 */
 
 typedef struct
 {
@@ -36,7 +36,7 @@ typedef struct
 	unsigned char x188;
 	char pad189[0x93];
 } Player;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"

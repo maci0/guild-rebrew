@@ -13,7 +13,7 @@ typedef struct
 	int saved_context;
 #endif
 } MsgBox;
-// SIZE 0x60
+/* SIZE 0x60 */
 
 extern char* d2_CurrentWindow;
 extern int d2_CityMapPreviewSurface;

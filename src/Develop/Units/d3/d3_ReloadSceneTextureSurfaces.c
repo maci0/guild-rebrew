@@ -10,7 +10,7 @@ typedef struct D3_TEX_RELOAD_REC {
 	unsigned char flags;
 	char pad55[0x70 - 0x55];
 } D3_TEX_RELOAD_REC;
-// SIZE 0x70
+/* SIZE 0x70 */
 
 
 extern char* d3_TextureBank;

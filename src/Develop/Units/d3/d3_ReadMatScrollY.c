@@ -5,7 +5,7 @@ typedef struct
 	char field;
 	char pad00ca[0xe0 - 0xca];
 } D3_MAT_CHUNK_REC;
-// SIZE 0xe0
+/* SIZE 0xe0 */
 
 typedef struct
 {
@@ -15,7 +15,7 @@ typedef struct
 	int pad00c;
 	D3_MAT_CHUNK_REC* recs;
 } D3_MAT_CHUNK_CTX;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 
 /* ADDRESS: GOLDTL 0x0044dbd0 */

@@ -9,7 +9,7 @@ typedef struct {
 	char f20;
 	char pad21[3];
 } rec24;
-// SIZE 0x24
+/* SIZE 0x24 */
 
 
 unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);

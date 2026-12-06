@@ -14,7 +14,7 @@ typedef struct Slot {
 	int len;
 	char padd4[0x2f4 - 0xd4];
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #ifdef REBREW_GOLD
 extern GuiEnt* d2_Controls; /* 0x00f8f080 */

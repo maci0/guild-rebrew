@@ -2,7 +2,7 @@
 extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-// SIZE 0x84
+/* SIZE 0x84 */
 struct D3_WIMPEL_NODE_LIST {
 	int n;
 	char* a[32];

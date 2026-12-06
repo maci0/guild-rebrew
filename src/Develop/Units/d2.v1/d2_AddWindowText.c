@@ -3,13 +3,13 @@
 #include "Develop/Units/d2.v1/d2_win.h"
 
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 typedef struct
 {
 	int i[0x2f4 / 4];
 } fcn_0046fdf0_Ent;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];

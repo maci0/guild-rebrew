@@ -8,7 +8,7 @@
 
 
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 #include "Develop/client_types.h"
 

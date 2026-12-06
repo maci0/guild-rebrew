@@ -1,11 +1,11 @@
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	float x;
 	float y;
 	float z;
 } Vec3;
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct {
 	float x;
 	float y;
@@ -13,7 +13,7 @@ typedef struct {
 	float w;
 } Vec4;
 
-// SIZE 0x90
+/* SIZE 0x90 */
 typedef struct {
 	char pad0[0x4c];
 	Vec3 pos;

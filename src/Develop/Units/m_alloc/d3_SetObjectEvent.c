@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-// SIZE 0x84
+/* SIZE 0x84 */
 typedef struct Event {
 	int id;
 	char name[0x80];

@@ -8,7 +8,7 @@ typedef struct {
 	int h;
 	char pad14[0x24];
 } TRADE_CART_SLOT;
-// SIZE 0x38
+/* SIZE 0x38 */
 
 #include "Develop/client_types.h"
 extern Slot_778da0 d2_TradeCartUiSlots[16];

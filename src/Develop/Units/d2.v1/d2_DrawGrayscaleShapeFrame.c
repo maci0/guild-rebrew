@@ -9,7 +9,7 @@ typedef struct Shape {
 	unsigned short h;
 	unsigned char type;
 } Shape;
-// SIZE 0xd
+/* SIZE 0xd */
 
 typedef struct Bank {
 	char magic[8];
@@ -22,13 +22,13 @@ typedef struct Bank {
 	unsigned int size;
 	unsigned char type;
 } Bank;
-// SIZE 0x35
+/* SIZE 0x35 */
 
 typedef struct Tex {
 	char pad0[0x10];
 	int pw;
 } Tex;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 extern char s_67da68[];
 

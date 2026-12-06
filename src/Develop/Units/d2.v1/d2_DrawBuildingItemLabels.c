@@ -1,33 +1,33 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
 #pragma pack(push, 1)
-// SIZE 0x61
+/* SIZE 0x61 */
 typedef struct {
 	char pad0[0x5d];
 	int home;
 } Player;
 
-// SIZE 0x41
+/* SIZE 0x41 */
 typedef struct {
 	unsigned char type;
 	char pad1[0x40];
 } Ware;
 #pragma pack(pop)
 
-// SIZE 0x18
+/* SIZE 0x18 */
 typedef struct {
 	char pad0[0x14];
 	int home;
 } Estate;
 
-// SIZE 0x1c
+/* SIZE 0x1c */
 typedef struct {
 	unsigned short slot;
 	char pad2[0x16];
 	void* model;
 } Unit;
 
-// SIZE 0x8
+/* SIZE 0x8 */
 typedef struct {
 	char* name;
 	int pad4;

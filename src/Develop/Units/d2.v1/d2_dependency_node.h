@@ -20,7 +20,7 @@ typedef struct DEPENDENCY_DIAGRAM_NODE {
 	unsigned char state;
 	unsigned char unk_31[3];
 } DEPENDENCY_DIAGRAM_NODE;
-// SIZE 0x34
+/* SIZE 0x34 */
 
 extern Rec34_7f3f00 d2_DependencyDiagramNodes[];
 

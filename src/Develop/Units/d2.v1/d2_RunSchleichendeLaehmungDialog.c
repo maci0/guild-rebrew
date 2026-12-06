@@ -24,7 +24,7 @@ typedef struct F8 {
     int mask;
     int b;
 } F8;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 extern KABINETT_ENTITY_SLOT gm_EntitySlotTable[];
 extern pos14_7f4c00 gm_GameTime;

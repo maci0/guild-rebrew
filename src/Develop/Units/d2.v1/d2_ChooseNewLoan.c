@@ -3,18 +3,18 @@
 #include "Develop/DieGildeAddOn/game/he_message_23.h"
 #pragma intrinsic(memset)
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-// SIZE 0xc
+/* SIZE 0xc */
 struct want {
 	int n;
 	int x;
 	int y;
 };
 
-// SIZE 0x14
+/* SIZE 0x14 */
 struct line {
 	int n;
 	int x;

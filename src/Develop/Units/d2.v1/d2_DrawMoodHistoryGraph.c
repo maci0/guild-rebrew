@@ -5,12 +5,12 @@ typedef struct {
 	float v;
 	float pad[4];
 } MOOD_GRAPH_SAMPLE;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 typedef struct {
 	float f[10];
 } MOOD_GRAPH_VALUES;
-// SIZE 0x28
+/* SIZE 0x28 */
 
 #include "Develop/client_types.h"
 extern Pt5d36_99ec2c g_99ec2c[16];

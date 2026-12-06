@@ -3,7 +3,7 @@
 void* memcpy(void*, const void*, unsigned int);
 #pragma intrinsic(memcpy)
 
-// SIZE 0x5c
+/* SIZE 0x5c */
 typedef struct {
 	int x0;
 	int w;
@@ -13,7 +13,7 @@ typedef struct {
 	char p2c[0x30];
 } Desc;
 
-// SIZE 0x20
+/* SIZE 0x20 */
 typedef struct {
 	char p0[0x10];
 	int pitch;
@@ -21,7 +21,7 @@ typedef struct {
 	short* bits;
 } Surf;
 
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 typedef struct {
 	char p0[8];
 	int x08;
@@ -84,7 +84,7 @@ static __inline void fill0(char* dst, int size)
 	}
 }
 
-// FUNCTION: GOLDTL 0x00469140
+/* FUNCTION: GOLDTL 0x00469140 */
 
 /* ADDRESS: GOLDDE 0x0045cac0 */
 int d2_CreateBitmapElement(int x, int y, int w, int h, char* src)

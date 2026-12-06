@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 
-// SIZE 0x8038
+/* SIZE 0x8038 */
 struct D3_FLOOR_HEADER {
 	int kind;
 	char pad[0x8032];

@@ -1,7 +1,7 @@
 typedef struct SceneMatrix {
 	float m[16];
 } SceneMatrix;
-// SIZE 0x40
+/* SIZE 0x40 */
 
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 typedef int (__stdcall* SetTransformFn)(D3D_DEVICE_VIEW*, int, void*);
@@ -32,7 +32,7 @@ typedef struct AlphaRenderNode {
 	struct AlphaRenderNode* prev;
 	struct AlphaRenderNode* next;
 } AlphaRenderNode;
-// SIZE 0x2c
+/* SIZE 0x2c */
 
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

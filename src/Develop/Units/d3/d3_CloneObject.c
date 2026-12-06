@@ -130,7 +130,7 @@ typedef struct Obj {
 	char pad1f0[0x214 - 0x1f0];
 	unsigned char flags[0x14];
 } Obj;
-// SIZE 0x228
+/* SIZE 0x228 */
 
 void* m_alloc(int size, char* tag);
 void d3_InitSceneObject(Obj* o);

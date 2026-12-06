@@ -6,7 +6,7 @@
 
 
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct
@@ -17,7 +17,7 @@ typedef struct
 	int x178;
 	char pad17c[0xa0];
 } Player;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 #include "Develop/client_types.h"
 

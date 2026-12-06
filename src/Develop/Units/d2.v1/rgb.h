@@ -7,6 +7,6 @@ typedef struct RGB_COLOR {
 	unsigned char g;
 	unsigned char b;
 } RGB_COLOR;
-// SIZE 0x3
+/* SIZE 0x3 */
 
 #endif

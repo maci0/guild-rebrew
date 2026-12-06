@@ -8,7 +8,7 @@ typedef struct Job {
 	int id;
 	char pad8[0x1c];
 } Job;
-// SIZE 0x24
+/* SIZE 0x24 */
 
 typedef struct Spec {
 	int op;
@@ -23,7 +23,7 @@ typedef struct Req {
 	int x10;
 	char pad14[0x68];
 } Req;
-// SIZE 0x7c
+/* SIZE 0x7c */
 
 
 #include "Develop/DieGildeAddOn/game/game_player.h"

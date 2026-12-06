@@ -13,7 +13,7 @@ typedef struct
 	int pad[14];
 	int id;
 } Req;
-// SIZE 0x50
+/* SIZE 0x50 */
 
 extern int sv_ClickedObjekt;
 extern int g_14aaf18;

@@ -3,7 +3,7 @@
 
 
 #pragma pack(push, 1)
-// SIZE 0x24d
+/* SIZE 0x24d */
 typedef struct {
 	unsigned char kind;
 	char pad1[0x222];
@@ -11,7 +11,7 @@ typedef struct {
 	char pad224[0x29];
 } Office;
 
-// SIZE 0x25
+/* SIZE 0x25 */
 typedef struct {
 	unsigned char office;
 	char pad1[4];
@@ -19,7 +19,7 @@ typedef struct {
 } Player;
 #pragma pack(pop)
 
-// SIZE 0x290
+/* SIZE 0x290 */
 typedef struct {
 	char pad0[0x28c];
 	int style;

@@ -1,6 +1,6 @@
 #include <stdlib.h>
 
-// SIZE 0x30
+/* SIZE 0x30 */
 #include "Develop/client_types.h"
 #include "Develop/Units/Msx/msx.h"
 typedef SOUND_VOICE Voice;

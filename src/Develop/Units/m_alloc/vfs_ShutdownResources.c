@@ -15,7 +15,7 @@ typedef struct VfsEntry {
 	int stamp;
 	char pad[8];
 } VfsEntry;
-// SIZE 0x54
+/* SIZE 0x54 */
 
 extern char* d2_FileObjTable;
 extern int d2_ResourceCacheBytes;

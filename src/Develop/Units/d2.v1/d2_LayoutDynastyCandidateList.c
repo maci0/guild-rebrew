@@ -12,7 +12,7 @@
 #define DYNASTY_TITLE d2_DynastyTitleText
 #define DYNASTY_LABELS d2_DynastyLabelsText
 #endif
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 typedef struct
 {
@@ -23,7 +23,7 @@ typedef struct
 	int x2c;
 	char pad30[8];
 } Item;
-// SIZE 0x38
+/* SIZE 0x38 */
 
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];

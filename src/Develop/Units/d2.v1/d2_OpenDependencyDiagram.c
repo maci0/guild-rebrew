@@ -1,5 +1,5 @@
 #if defined(REBREW_GOLD)
-// SIZE 0x3c4
+/* SIZE 0x3c4 */
 typedef struct {
 	char pad0[8];
 	short width;
@@ -7,13 +7,13 @@ typedef struct {
 	char padc[0x3c4 - 0xc];
 } Slot;
 
-// SIZE 0x2ac
+/* SIZE 0x2ac */
 typedef struct {
 	int owner;
 	char pad4[0x2ac - 4];
 } Item;
 #else
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 typedef struct {
 	char pad0[0xc];
 	int width;
@@ -21,14 +21,14 @@ typedef struct {
 	char pad14[0x3cc - 0x14];
 } Slot;
 
-// SIZE 0x2bc
+/* SIZE 0x2bc */
 typedef struct {
 	int owner;
 	char pad4[0x2bc - 4];
 } Item;
 #endif
 
-// SIZE 0x34
+/* SIZE 0x34 */
 #include "Develop/Units/d2.v1/d2_dependency_node.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"

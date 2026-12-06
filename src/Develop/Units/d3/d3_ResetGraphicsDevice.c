@@ -7,7 +7,7 @@ typedef struct
 	char pad[0x38];
 	int (__stdcall* fn)(void*, void*);
 } D3_DEVICE_RESET_VTBL;
-// SIZE 0x3c
+/* SIZE 0x3c */
 
 /* ADDRESS: GOLDDE 0x00419490 */
 char d3_ResetGraphicsDevice(void)

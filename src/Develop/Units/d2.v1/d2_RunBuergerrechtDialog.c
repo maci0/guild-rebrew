@@ -1,7 +1,7 @@
 #include "Develop/client_types.h"
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
@@ -11,7 +11,7 @@
 typedef struct {
 	char b[0x2f4];
 } Row5a92;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 
 #include "Develop/DieGildeAddOn/game/game_player.h"

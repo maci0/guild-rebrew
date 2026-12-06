@@ -1,5 +1,5 @@
 #include "Develop/Units/vfs/vfs.h"
-// SIZE 0x60
+/* SIZE 0x60 */
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_floor_tl.h"
 typedef struct {
@@ -10,7 +10,7 @@ typedef struct {
 	char pad5f[1];
 } FLOOR_MODEL_HDR;
 
-// SIZE 0x158
+/* SIZE 0x158 */
 typedef struct {
 	FLOOR_MODEL_HDR* model;
 	int pad4;

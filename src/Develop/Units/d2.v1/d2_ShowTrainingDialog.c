@@ -7,7 +7,7 @@ void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 typedef struct
 {
@@ -26,7 +26,7 @@ typedef struct
 	int x60;
 	char pad64[0x94];
 } Packet;
-// SIZE 0xf8
+/* SIZE 0xf8 */
 
 typedef struct
 {
@@ -36,14 +36,14 @@ typedef struct
 	unsigned char x188;
 	char pad189[0x93];
 } Player;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 typedef struct
 {
 	unsigned char x0;
 	char pad1[0x24c];
 } Shop;
-// SIZE 0x24d
+/* SIZE 0x24d */
 
 extern char gm_EntitySlotTable[];
 extern unsigned char* lpGebaeudePROT;

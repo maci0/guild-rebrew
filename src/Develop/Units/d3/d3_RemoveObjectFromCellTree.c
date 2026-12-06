@@ -1,12 +1,12 @@
 
 
-// SIZE 0x8
+/* SIZE 0x8 */
 typedef struct Link {
 	char* e;
 	struct Link* next;
 } Link;
 
-// SIZE 0x44
+/* SIZE 0x44 */
 typedef struct Cell {
 	struct Cell* child[4];
 	int pad[8];

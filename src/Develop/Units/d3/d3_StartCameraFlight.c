@@ -2,7 +2,7 @@
 #include <stdarg.h>
 #include <string.h>
 
-// SIZE 0x58
+/* SIZE 0x58 */
 typedef struct {
 	int type;
 	float pos[3];
@@ -11,7 +11,7 @@ typedef struct {
 	char pad20[0x38];
 } Ent4cf450;
 
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	unsigned char b0;
 	unsigned char r0 : 2;

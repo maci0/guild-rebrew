@@ -5,7 +5,7 @@ typedef struct {
 	int p;
 	int t;
 } rec8;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 extern char d3_ActiveBombs[];
 extern char str_ob_BOMBE[];

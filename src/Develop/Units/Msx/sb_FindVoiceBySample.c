@@ -1,6 +1,6 @@
 #include "Develop/Units/Msx/msx.h"
 
-// SIZE 0x30
+/* SIZE 0x30 */
 typedef struct {
 	int a;
 	int key;

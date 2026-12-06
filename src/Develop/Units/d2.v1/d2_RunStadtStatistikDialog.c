@@ -3,7 +3,7 @@
 typedef struct Gfx {
 	float f[10];
 } Gfx;
-// SIZE 0x28
+/* SIZE 0x28 */
 
 /* Draw entity: 0x2f4 bytes in the g_1015ea0 table. */
 typedef struct Ent {
@@ -12,7 +12,7 @@ typedef struct Ent {
 	int x5c;             /* 0x05c */
 	char pad60[0x294];
 } Ent;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #ifndef REBREW_GOLD
 extern char* d2_Controls;

@@ -6,7 +6,7 @@ struct AnimFrame {
 	float pos[3];
 	char pad2c[0x94];
 };
-// SIZE 0xc0
+/* SIZE 0xc0 */
 
 void d3_SetNodePosition(char* node, float* v);
 

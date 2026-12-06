@@ -1,4 +1,4 @@
-// vfs_SkipInt — vfs_ReadDword(arg, &x) with x=0.
+/* vfs_SkipInt -- vfs_ReadDword(arg, &x) with x=0. */
 
 #include "Develop/Units/vfs/vfs.h"
 

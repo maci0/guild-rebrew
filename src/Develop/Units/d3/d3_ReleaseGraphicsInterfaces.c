@@ -2,14 +2,14 @@
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 struct unk_41b4b0;
 
-// SIZE 0xc
+/* SIZE 0xc */
 struct unkvtbl_41b4b0 {
 	long (__stdcall* QueryInterface)(struct unk_41b4b0*, void*, void**);
 	unsigned long (__stdcall* AddRef)(struct unk_41b4b0*);
 	unsigned long (__stdcall* Release)(struct unk_41b4b0*);
 };
 
-// SIZE 0x4
+/* SIZE 0x4 */
 struct unk_41b4b0 {
 	struct unkvtbl_41b4b0* vtbl;
 };

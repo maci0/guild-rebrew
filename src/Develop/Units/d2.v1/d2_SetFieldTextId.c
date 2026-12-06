@@ -12,13 +12,13 @@ typedef struct
 	int len;
 	char pad15c[0x160 - 0x15c];
 } D2_TEXTID_FIELD;
-// SIZE 0x160
+/* SIZE 0x160 */
 
 typedef struct
 {
 	int i[0x2f4 / 4];
 } D2_TEXTID_FIELD_ENT;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

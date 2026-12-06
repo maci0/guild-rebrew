@@ -8,7 +8,7 @@ typedef struct Bits8 {
 	unsigned char b6 : 1;
 	unsigned char b7 : 1;
 } Bits8;
-// SIZE 0x1
+/* SIZE 0x1 */
 
 typedef struct Key4 {
 	unsigned char id;
@@ -16,7 +16,7 @@ typedef struct Key4 {
 	Bits8 f;
 	unsigned char d;
 } Key4;
-// SIZE 0x4
+/* SIZE 0x4 */
 
 void d3_CloneTexture(unsigned char* a, Key4 k, char c);
 

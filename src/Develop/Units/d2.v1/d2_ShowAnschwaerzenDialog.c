@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #pragma intrinsic(memset)
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 

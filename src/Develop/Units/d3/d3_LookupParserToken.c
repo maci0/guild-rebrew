@@ -2,7 +2,7 @@
 
 #include <string.h>
 
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct Ent {
 	char* name;
 	int a;

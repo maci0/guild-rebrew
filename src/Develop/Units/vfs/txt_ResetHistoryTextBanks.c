@@ -7,7 +7,7 @@ typedef struct {
 	int a;
 	HISTORY_BANK_ENTRY e[8];
 } HISTORY_BANK_SLOT;
-// SIZE 0x44
+/* SIZE 0x44 */
 
 typedef struct {
 	char name[0x74];

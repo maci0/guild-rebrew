@@ -14,7 +14,7 @@ extern volatile unsigned int gm_GameTicks;
 /* Private layout views inferred from native accesses; they allocate no
  * storage and are visible only to this translation unit. */
 
-// SIZE 0x38
+/* SIZE 0x38 */
 typedef struct {
 	void* ent;
 	int key1;
@@ -22,7 +22,7 @@ typedef struct {
 	char pad0c[0x2c];
 } SelRow_5ccca0;
 
-// SIZE 0x14
+/* SIZE 0x14 */
 typedef struct {
 	int bild;
 	unsigned int count;

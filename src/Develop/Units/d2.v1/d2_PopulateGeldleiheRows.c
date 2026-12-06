@@ -11,7 +11,7 @@ typedef struct
 	int x6c;
 	char pad70[0x2f4 - 0x70];
 } Ctl;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 typedef struct
 {
@@ -22,7 +22,7 @@ typedef struct
 	unsigned char owner;
 	char pad11[0xb];
 } Row;
-// SIZE 0x1c
+/* SIZE 0x1c */
 
 typedef struct
 {

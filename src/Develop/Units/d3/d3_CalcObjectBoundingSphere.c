@@ -2,7 +2,7 @@
 
 #include <math.h>
 
-// SIZE 0x50
+/* SIZE 0x50 */
 typedef struct {
 	float x;
 	float y;
@@ -10,7 +10,7 @@ typedef struct {
 	char pad[0x44];
 } GOLD_BBOX_CORNER;
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct {
 	float x;
 	float y;

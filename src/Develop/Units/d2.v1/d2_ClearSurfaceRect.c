@@ -1,7 +1,7 @@
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
-// SIZE 0x40
+/* SIZE 0x40 */
 typedef struct {
 	char p0[0x10];
 	int pitch;

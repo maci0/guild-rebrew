@@ -1,7 +1,7 @@
 typedef struct Player {
 	char name[0x2f4];
 } Player;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 typedef struct Share {
 	int amount;
@@ -9,7 +9,7 @@ typedef struct Share {
 	int goal;
 } Share;
 
-// SIZE 0x2ec
+/* SIZE 0x2ec */
 typedef struct {
 	char pad0[0x4c];
 	int shown;
@@ -18,7 +18,7 @@ typedef struct {
 	char pad1c4[0x2ec - 0x1c4];
 } Slot;
 
-// SIZE 0xf8
+/* SIZE 0xf8 */
 struct msg {
 	int f0;
 	char b4;
@@ -36,7 +36,7 @@ struct msg {
 	char pad66[0x92];
 };
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

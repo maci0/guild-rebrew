@@ -1,7 +1,7 @@
 #include "d2_capacity.h"
 
 
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 typedef struct {
 	char pad0[0x20];
 	int alive;
@@ -12,7 +12,7 @@ typedef struct {
 	char pad54[0x2a0];
 } Unit;
 
-// SIZE 0x2bc
+/* SIZE 0x2bc */
 typedef struct {
 	char pad0[0x190];
 	int x190;

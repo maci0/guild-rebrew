@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #pragma pack(push, 1)
-// SIZE 0x61
+/* SIZE 0x61 */
 typedef struct {
 	unsigned char office;
 	char pad1[0x26];
@@ -9,14 +9,14 @@ typedef struct {
 	int home;
 } Player;
 
-// SIZE 0x24d
+/* SIZE 0x24d */
 typedef struct {
 	unsigned char kind;
 	char pad1[0x24c];
 } Office;
 #pragma pack(pop)
 
-// SIZE 0x228
+/* SIZE 0x228 */
 typedef struct {
 	char pad0[0x224];
 	int shown;

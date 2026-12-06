@@ -7,7 +7,7 @@ typedef struct {
 	int w;
 	char* p;
 } D2_DEAL_SUMMARY_BTN;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 

@@ -5,29 +5,29 @@ typedef struct LockedRect {
 	int pitch;
 	unsigned char* bits;
 } LockedRect;
-// SIZE 8
+/* SIZE 8 */
 
 typedef struct D3DTexVt {
 	void* pad[16];
 	int(__stdcall* LockRect)(void* self, int level, LockedRect* lr, void* rect, int flags);
 } D3DTexVt;
-// SIZE 0x44
+/* SIZE 0x44 */
 
 typedef struct D3DTex {
 	D3DTexVt* vt;
 } D3DTex;
-// SIZE 4
+/* SIZE 4 */
 
 typedef struct D3DSurfVt {
 	void* pad[9];
 	int(__stdcall* LockRect)(void* self, LockedRect* lr, void* rect, int flags);
 } D3DSurfVt;
-// SIZE 0x28
+/* SIZE 0x28 */
 
 typedef struct D3DSurf {
 	D3DSurfVt* vt;
 } D3DSurf;
-// SIZE 4
+/* SIZE 4 */
 
 typedef struct Tex {
 	int pad0[2];
@@ -45,7 +45,7 @@ typedef struct Tex {
 	int valid;
 	int height;
 } Tex;
-// SIZE 0x58
+/* SIZE 0x58 */
 
 int d2_LockSurface(void* surface);
 void d2_UnlockSurface(Tex* tex);

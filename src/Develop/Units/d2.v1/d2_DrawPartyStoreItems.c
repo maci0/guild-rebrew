@@ -29,7 +29,7 @@ typedef struct Slot {
 	int color;
 	char pad88[0x2f4 - 0x88];
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"

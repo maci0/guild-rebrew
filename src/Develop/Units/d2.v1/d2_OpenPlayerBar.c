@@ -1,11 +1,11 @@
 /* Twin of GOLDTL 0x52a0c0; GOLD has 0x2ec-byte entities (fields 0x10 lower), 0x3c4-byte slots and a 16-bit base value at 0xfb9072. */
 
-// SIZE 0x3c4
+/* SIZE 0x3c4 */
 #include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 
-// SIZE 0x2ec
+/* SIZE 0x2ec */
 typedef struct {
 	char pad0[0x4c];
 	int f5c;
@@ -16,7 +16,7 @@ typedef struct {
 	char pad1e4[0x2ec - 0x1e4];
 } Ent;
 
-// SIZE 0x28
+/* SIZE 0x28 */
 typedef struct {
 	int a;
 	int pad4;
@@ -29,7 +29,7 @@ typedef struct {
 	char pad20[8];
 } Row;
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	char pad0[0x164];
 	char group;

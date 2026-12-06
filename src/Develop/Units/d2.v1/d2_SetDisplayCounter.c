@@ -3,7 +3,7 @@ typedef struct Tag {
 	int val;
 	int pad;
 } Tag;
-// SIZE 0xc
+/* SIZE 0xc */
 
 #include "Develop/client_types.h"
 

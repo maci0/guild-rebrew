@@ -4,7 +4,7 @@ typedef struct {
 	int c;
 	int d;
 } Msg;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 typedef void (* MsgFn)(Msg*);
 
@@ -19,7 +19,7 @@ typedef struct {
 	int next;
 	int alt_key;
 } Cfg;
-// SIZE 0x50
+/* SIZE 0x50 */
 
 typedef struct {
 	int state;
@@ -37,7 +37,7 @@ typedef struct {
 	char pad40[0x50 - 0x40];
 	int arg;
 } Seq;
-// SIZE 0x54
+/* SIZE 0x54 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"

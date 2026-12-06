@@ -1,5 +1,5 @@
 
-// SIZE 0x38
+/* SIZE 0x38 */
 typedef struct Row {
 	char* who;
 	int id;
@@ -12,7 +12,7 @@ typedef struct Row {
 	int b;
 } Row;
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 struct s_1015f4c {
 	int x;
 	int y;

@@ -2,7 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
-// SIZE 0x6a
+/* SIZE 0x6a */
 struct netinfo {
 	short a;
 	short b;
@@ -15,7 +15,7 @@ struct netinfo {
 };
 
 extern struct netinfo nt_LocalSessionInfo;
-// SIZE 0x70
+/* SIZE 0x70 */
 struct netslot {
 	struct netinfo info;
 	int x;
@@ -28,7 +28,7 @@ extern char main_CitiesDataPath[];
 extern unsigned char gm_PlayerCount;
 extern short nt_ServerPort;
 extern float d3_ViewportZFar;
-// SIZE 4
+/* SIZE 4 */
 struct shortpair {
 	short lo;
 	short hi;

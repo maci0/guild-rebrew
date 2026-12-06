@@ -1,4 +1,4 @@
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct D3_LIGHT_SLOT {
 	int a;
 	int used;

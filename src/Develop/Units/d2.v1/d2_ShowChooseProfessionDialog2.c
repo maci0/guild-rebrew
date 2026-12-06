@@ -1,7 +1,7 @@
 #include "Develop/client_types.h"
 
 
-// SIZE 0xf8
+/* SIZE 0xf8 */
 struct msg {
 	int f0;
 	char b4;
@@ -35,7 +35,7 @@ typedef struct Req {
 #include "Develop/Units/d2.v1/d2_window_view.h"
 
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 typedef struct Slot {
 	char pad0[0x5c];
@@ -46,7 +46,7 @@ typedef struct Slot {
 	int style;
 	char pad1d4[0x2f4 - 0x1d4];
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 typedef struct Font {
 	char pad0[0x1d978];

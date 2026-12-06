@@ -7,7 +7,7 @@ typedef struct Vtx {
 	float u;
 	float v;
 } Vtx;
-// SIZE 0x1c
+/* SIZE 0x1c */
 
 /* ADDRESS: GOLDTL 0x0047b8b0 */
 /* ADDRESS: GOLDDE 0x0046a8a0 */

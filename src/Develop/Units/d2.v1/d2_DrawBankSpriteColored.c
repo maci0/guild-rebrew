@@ -4,7 +4,7 @@ typedef struct {
 	char pad0[0x18];
 	int* items;
 } D2_SPRITE_BANK_SET;
-// SIZE 0x1c
+/* SIZE 0x1c */
 
 extern RGB_COLOR d2_ActiveTextColorRgb;
 

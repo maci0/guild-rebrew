@@ -14,7 +14,7 @@ typedef struct
 	unsigned int x25;
 	char p29[4];
 } Rec2d;
-// SIZE 0x2d
+/* SIZE 0x2d */
 #pragma pack(pop)
 
 /* ADDRESS: GOLDDE 0x004e2560 */

@@ -1,4 +1,4 @@
-// SIZE 0x84
+/* SIZE 0x84 */
 #include "Develop/Units/d3/d3_object.h"
 typedef struct Event {
 	int id;

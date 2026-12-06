@@ -8,7 +8,7 @@ struct RT_POINT_NODE {
 	RT_POINT_NODE* prev;
 	RT_POINT_NODE* next;
 };
-// SIZE 0x40
+/* SIZE 0x40 */
 
 extern char str_rt_point[];
 

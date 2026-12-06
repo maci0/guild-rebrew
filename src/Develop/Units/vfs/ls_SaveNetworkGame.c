@@ -1,19 +1,19 @@
 #include <stdio.h>
 #include <string.h>
 
-// SIZE 0x8
+/* SIZE 0x8 */
 typedef struct {
 	int id;
 	int pad;
 } Peer;
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-// SIZE 0x7c
+/* SIZE 0x7c */
 typedef struct {
 	int handle;
 	unsigned int crc;

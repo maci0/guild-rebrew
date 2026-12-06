@@ -4,7 +4,7 @@
 #pragma intrinsic(memset)
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 typedef struct {
 	int pad0;
@@ -13,13 +13,13 @@ typedef struct {
 	char active;
 	char pad189[0x93];
 } ENTITY_SLOT_VIEW;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 typedef struct {
 	char* name;
 	int pad;
 } OBJEKT_NAME_ENTRY;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"

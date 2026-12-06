@@ -9,7 +9,7 @@ typedef struct BmpFileHeader {
 	unsigned short reserved2;
 	unsigned int off_bits;
 } BmpFileHeader;
-// SIZE 0xe
+/* SIZE 0xe */
 #pragma pack(pop)
 
 typedef struct BmpInfo {
@@ -29,14 +29,14 @@ typedef struct BmpInfo {
 	unsigned char red;
 	unsigned char reserved;
 } BmpInfo;
-// SIZE 0x2c
+/* SIZE 0x2c */
 
 typedef struct RGB_COLOR {
 	unsigned char r;
 	unsigned char g;
 	unsigned char b;
 } RGB_COLOR;
-// SIZE 0x3
+/* SIZE 0x3 */
 
 
 /* Writes a top-down 24-bit BMP from w*h RGB pixels (rows of at most 1024).

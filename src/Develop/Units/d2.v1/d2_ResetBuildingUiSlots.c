@@ -9,7 +9,7 @@ typedef struct
 	int xc;
 	int x10;
 } Pair;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 typedef struct
 {
@@ -24,11 +24,11 @@ typedef struct
 	int x50;
 	int x54;
 } Panel;
-// SIZE 0x58
+/* SIZE 0x58 */
 
 #include "Develop/client_types.h"
 typedef Slot_778da0 Slot;
-// SIZE 0x38
+/* SIZE 0x38 */
 
 extern Pair g_778d48[4];
 extern Pair d2_WareOutputLanes[2];

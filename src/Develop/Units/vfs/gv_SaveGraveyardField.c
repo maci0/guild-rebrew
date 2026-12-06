@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 int vfs_fwrite(void* buf, int elementSize, int elementCount, void* streamCtx);
 
-// SIZE 0x24
+/* SIZE 0x24 */
 typedef struct {
 	int id;           /* 0x00 */
 	int type;         /* 0x04 */

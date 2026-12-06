@@ -1,11 +1,11 @@
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	int a;
 	int b;
 	int c;
 } Trip;
 #include "Develop/Units/d3/d3_object.h"
-// SIZE 0x60
+/* SIZE 0x60 */
 typedef struct {
 	int hdr[6];
 	char data[0x48];

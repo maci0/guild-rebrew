@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-/* d3_DetachEntitySceneSubtree — notify the helper while a global handle is live. */
+/* d3_DetachEntitySceneSubtree -- notify the helper while a global handle is live. */
 
 void d3_RemoveSubTreeFromCellTree(int, int);
 

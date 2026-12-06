@@ -2,7 +2,7 @@
 
 #include <string.h>
 
-// SIZE 0x7c
+/* SIZE 0x7c */
 typedef struct Slot {
 	char* name;
 	int a;

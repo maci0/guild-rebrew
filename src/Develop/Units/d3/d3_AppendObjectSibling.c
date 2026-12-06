@@ -7,7 +7,7 @@ typedef struct Node {
 	char pad204[0x10];
 	unsigned char root : 1;
 } Node;
-// SIZE 0x218
+/* SIZE 0x218 */
 
 /* ADDRESS: GOLDTL 0x00439ba0 */
 /* ADDRESS: GOLDDE 0x00432ab0 */

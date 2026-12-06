@@ -1,7 +1,7 @@
 #include "Develop/Units/Msx/msx.h"
 #include <string.h>
 
-// SIZE 0x40
+/* SIZE 0x40 */
 typedef struct {
 	int id;
 	char name[0x3c];
@@ -9,7 +9,7 @@ typedef struct {
 
 typedef struct Bank Bank;
 
-// SIZE 0x140
+/* SIZE 0x140 */
 struct Bank {
 	char pad0[0x134];
 	int count;

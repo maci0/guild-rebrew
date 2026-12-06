@@ -1,7 +1,7 @@
 
 
 
-// SIZE 0x10
+/* SIZE 0x10 */
 struct step {
 	int f0;
 	int kind;
@@ -9,7 +9,7 @@ struct step {
 	int sound;
 };
 
-// SIZE 0x5c
+/* SIZE 0x5c */
 struct lesson {
 	char pad0[0x50];
 	unsigned int count;
@@ -17,7 +17,7 @@ struct lesson {
 	struct step* steps;
 };
 
-// SIZE 0x50
+/* SIZE 0x50 */
 struct tutor {
 	char pad0[0x14];
 	int sound;

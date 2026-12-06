@@ -12,7 +12,7 @@ typedef struct F8 {
 	int mask;
 	int b;
 } F8;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 int d2_CheckActionBlocker(char* a1, int a2);
 int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);

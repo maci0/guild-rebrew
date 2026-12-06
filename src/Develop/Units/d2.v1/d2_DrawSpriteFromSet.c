@@ -1,4 +1,4 @@
-// SIZE 0x1c
+/* SIZE 0x1c */
 typedef struct {
 	char pad0[0x18];
 	int* items;

@@ -1,4 +1,4 @@
-// d3_IsPowerOfTwo: popcount32(value) == 1.
+/* d3_IsPowerOfTwo: popcount32(value) == 1. */
 
 /* ADDRESS: GOLDTL 0x0044cba0 */
 /* ADDRESS: GOLDDE 0x00442b90 */
@@ -16,8 +16,8 @@ unsigned char d3_IsPowerOfTwo(int value)
 
 
 
-// Lives beside d3_IsPowerOfTwo on purpose: with the callee defined in the same
-// TU, c2 knows the size check writes no memory and keeps h in edi across it.
+/* Lives beside d3_IsPowerOfTwo on purpose: with the callee defined in the same */
+/* TU, c2 knows the size check writes no memory and keeps h in edi across it. */
 
 #include <string.h>
 

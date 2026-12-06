@@ -1,4 +1,4 @@
-/* d2_RunDefaultBuildingInterior — do r = main_RunFrameLoop(0x58f700, 0x67fff); while (r != 0). */
+/* d2_RunDefaultBuildingInterior -- do r = main_RunFrameLoop(0x58f700, 0x67fff); while (r != 0). */
 
 int main_RunFrameLoop(void*, int);
 

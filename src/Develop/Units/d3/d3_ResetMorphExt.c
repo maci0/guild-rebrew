@@ -9,7 +9,7 @@ typedef struct Ent7c {
 	unsigned char b1 : 1;
 	char pad71[0xb];
 } Ent7c;
-// SIZE 0x7c
+/* SIZE 0x7c */
 
 /* ADDRESS: GOLDTL 0x00439e10 */
 /* ADDRESS: GOLDDE 0x00432d20 */

@@ -7,7 +7,7 @@ typedef struct {
 	int b;
 	int c;
 } ACTION_POPUP_SLOT_545930;
-// SIZE 0xc
+/* SIZE 0xc */
 
 #include "Develop/client_types.h"
 extern D2_ACTION_POPUP_SLOT d2_ActionPopupSlots[16];

@@ -1,6 +1,6 @@
 #include <string.h>
 
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 struct gadget {
 	char pad0[0x5c];
 	int visible;

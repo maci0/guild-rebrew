@@ -5,7 +5,7 @@ typedef struct Slot {
 	char pad[0xe8];
 	char text[0x2f4 - 0xe8];
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 

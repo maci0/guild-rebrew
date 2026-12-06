@@ -2,7 +2,7 @@
 #include "Develop/Units/Msx/msx.h"
 extern int* sb_BankListHead;
 
-// SIZE 0x40
+/* SIZE 0x40 */
 typedef struct Sample {
 	char pad0[0x36];
 	unsigned char kind;
@@ -13,7 +13,7 @@ typedef struct Sample {
 
 typedef struct Bank Bank;
 
-// SIZE 0x144
+/* SIZE 0x144 */
 struct Bank {
 	char pad0[0x134];
 	int count;

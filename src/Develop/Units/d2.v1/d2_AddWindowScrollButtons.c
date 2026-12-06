@@ -4,13 +4,13 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 typedef struct
 {
 	int i[0x2f4 / 4];
 } D2_SCROLL_BTN_ENT;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #ifdef REBREW_GOLD
 extern GOLD_GUI_WINDOW d2_Windows[]; /* 0x00f8f120 */

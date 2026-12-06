@@ -47,7 +47,7 @@ typedef struct
 {
 	int i[0x2f4 / 4];
 } D2_CTRL_TEXT_ENT;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 extern char* d2_Controls;
 #include "Develop/DieGildeAddOn/game/game_data.h"

@@ -4,7 +4,7 @@ typedef struct
 {
 	char b[0x40];
 } TXS_TILE_NAME;
-// SIZE 0x40
+/* SIZE 0x40 */
 
 extern struct VFS_DIR* vfs_RootDir;
 

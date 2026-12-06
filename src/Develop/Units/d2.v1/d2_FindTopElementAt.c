@@ -22,7 +22,7 @@ typedef struct Slot {
 	int result;
 	char pad8c[0x2f4 - 0x8c];
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #ifndef REBREW_GOLD
 extern char* d2_Controls;

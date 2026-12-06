@@ -7,7 +7,7 @@ typedef struct {
 	float u;
 	float v;
 } fcn_0047b9a0_vertex;
-// SIZE 0x1c
+/* SIZE 0x1c */
 
 
 /* ADDRESS: GOLDTL 0x0047b9a0 */

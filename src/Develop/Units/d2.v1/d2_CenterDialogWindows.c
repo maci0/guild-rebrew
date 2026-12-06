@@ -11,7 +11,7 @@
 
 
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 typedef struct Obj {
 	int pad0;
 	int wins[0x60];
@@ -23,14 +23,14 @@ typedef struct Obj {
 	int active;
 	char pad1a4[0x2bc - 0x1a4];
 } Obj;
-// SIZE 0x2bc
+/* SIZE 0x2bc */
 
 typedef struct Slot {
 	char pad0[0x40];
 	void* link;
 	char pad44[0x2f4 - 0x44];
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/client_types.h"
 #ifndef REBREW_GOLD

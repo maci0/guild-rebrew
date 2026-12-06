@@ -7,13 +7,13 @@ typedef struct
 	unsigned short f4;
 	unsigned short h;
 } D2_POPUP_GLYPH;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 typedef struct
 {
 	int i[0x2f4 / 4];
 } D2_POPUP_ELEMENT;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #ifndef REBREW_GOLD
 extern char* d2_Controls;

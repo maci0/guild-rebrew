@@ -25,7 +25,7 @@ typedef struct Slot {
 	int result;
 	char pad8c[0x2f4 - 0x8c];
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 extern void** d2_ZOrderStack;
 extern char s_67d59c[];

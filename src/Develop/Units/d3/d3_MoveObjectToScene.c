@@ -9,7 +9,7 @@ typedef struct D3_SCENE_OBJ
 	struct D3_SCENE_OBJ* prev;
 	struct D3_SCENE_CTX* scene;
 } D3_SCENE_OBJ;
-// SIZE 0x200
+/* SIZE 0x200 */
 
 typedef struct D3_SCENE_CTX
 {
@@ -20,14 +20,14 @@ typedef struct D3_SCENE_CTX
 	void* fa4;
 	void* fa8;
 } D3_SCENE_CTX;
-// SIZE 0xac
+/* SIZE 0xac */
 
 typedef struct
 {
 	D3_SCENE_CTX* from;
 	D3_SCENE_CTX* to;
 } D3_SCENE_MOVE_CTX;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 extern int d3_ActiveScene;
 #include "Develop/DieGildeAddOn/game/game_data.h"

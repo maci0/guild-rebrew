@@ -8,7 +8,7 @@ typedef struct {
 	char* list[0x20];
 	int n;
 } pickctx;
-// SIZE 0xa4
+/* SIZE 0xa4 */
 
 /* ADDRESS: GOLDDE 0x004aa910 */
 int d3_CollectSceneObjectsByName(char* name, pickctx* c)

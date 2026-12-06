@@ -4,18 +4,18 @@ typedef struct
 {
 	int i[0x3cc / 4];
 } D2_FORM_WINDOW;
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 typedef struct
 {
 	int i[0x2f4 / 4];
 } D2_FORM_ENTRY_VIEW;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef Page_1038144 D2_FORM_PAGE_VIEW;
-// SIZE 0x2bc
+/* SIZE 0x2bc */
 
 extern Win_1015f40 d2_Windows[0x60];
 #include "Develop/Units/d2.v1/d2_gui.h"

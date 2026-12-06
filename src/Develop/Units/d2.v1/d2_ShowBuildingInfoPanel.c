@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/client_types.h"
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 #include "Develop/Units/d2.v1/d2_window_view.h"
 
 
@@ -13,7 +13,7 @@ typedef struct {
 	void* link;
 } D2_CTRL_VIEW;
 #else
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 typedef struct {
 	char pad0[0x5c];
 	int shown;
@@ -22,12 +22,12 @@ typedef struct {
 } D2_CTRL_VIEW;
 #endif
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	char pad0[0x21c];
 } ENTITY_REC_VIEW;
 
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 typedef struct {
 	char pad0[0x2f4];
 } DYNASTY_REC_VIEW;

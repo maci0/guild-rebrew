@@ -1,6 +1,6 @@
 extern float d3_DefaultMaterialDiffuseR;
 
-// SIZE 0x44
+/* SIZE 0x44 */
 typedef struct {
 	float diffuse[4];
 	float ambient[4];

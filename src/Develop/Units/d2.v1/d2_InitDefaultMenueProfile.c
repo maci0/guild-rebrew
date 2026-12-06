@@ -1,12 +1,12 @@
 
 
 
-// SIZE 0x6
+/* SIZE 0x6 */
 typedef struct {
 	char c[6];
 } Name6;
 
-// SIZE 0x5
+/* SIZE 0x5 */
 typedef struct {
 	char c[5];
 } Name5;

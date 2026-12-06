@@ -3,7 +3,7 @@ typedef struct {
 	float y;
 	float z;
 } Vec3;
-// SIZE 0xc
+/* SIZE 0xc */
 
 /* the centre accumulator is a 4-float vector; only x, y and z are summed */
 typedef struct {
@@ -12,12 +12,12 @@ typedef struct {
 	float z;
 	float w;
 } Vec4;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 typedef struct {
 	float m[4][4];
 } Mat4;
-// SIZE 0x40
+/* SIZE 0x40 */
 
 typedef float* (* BoundsFn)(char*, char*, int);
 

@@ -12,7 +12,7 @@ typedef struct
 	int pad[14];
 	int id;
 } Req;
-// SIZE 0x50
+/* SIZE 0x50 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"

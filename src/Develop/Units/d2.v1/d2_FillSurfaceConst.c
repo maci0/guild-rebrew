@@ -4,7 +4,7 @@ typedef struct {
 	char pad14[0x8];
 	short* pixels;
 } D2_IMAGE_16;
-// SIZE 0x20
+/* SIZE 0x20 */
 
 
 /* ADDRESS: GOLDTL 0x00475f40 */

@@ -1,4 +1,4 @@
-/* d2_DrawDependencyLine — draw dependency diagram line with fixed style. */
+/* d2_DrawDependencyLine -- draw dependency diagram line with fixed style. */
 
 void d2_DrawLine(int, int, int, int, int, int, int);
 

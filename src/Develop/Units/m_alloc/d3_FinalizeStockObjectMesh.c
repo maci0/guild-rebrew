@@ -1,13 +1,13 @@
 
 
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	float x;
 	float y;
 	float z;
 } StockVec3;
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct {
 	float a;
 	float b;
@@ -15,18 +15,18 @@ typedef struct {
 	float d;
 } StockPlane;
 
-// SIZE 0x18
+/* SIZE 0x18 */
 typedef struct {
 	StockVec3 pos;
 	StockVec3 n;
 } StockVertex;
 
-// SIZE 0x18
+/* SIZE 0x18 */
 typedef struct {
 	int uv[6];
 } StockUv;
 
-// SIZE 0x38
+/* SIZE 0x38 */
 typedef struct {
 	StockUv uv;
 	int idx[3];
@@ -35,14 +35,14 @@ typedef struct {
 	StockVec3 n;
 } StockFace;
 
-// SIZE 0x70
+/* SIZE 0x70 */
 typedef struct {
 	char pad0[0x54];
 	unsigned char flags;
 	char pad55[0x1b];
 } StockMaterial;
 
-// SIZE 0x2a4
+/* SIZE 0x2a4 */
 typedef struct {
 	char pad0[0x40];
 	StockVertex* verts;

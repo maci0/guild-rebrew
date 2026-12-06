@@ -7,6 +7,6 @@ typedef struct TexSlot {
 	int refs;
 	char pad[0x3c];
 } TexSlot;
-// SIZE 0x80
+/* SIZE 0x80 */
 
 #endif

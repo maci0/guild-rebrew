@@ -8,7 +8,7 @@ typedef struct
 	char pade[6];
 	void* obj;
 } fcn_004bceb0_Entry;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 
 #include "Develop/DieGildeAddOn/auxillary/plant.h"

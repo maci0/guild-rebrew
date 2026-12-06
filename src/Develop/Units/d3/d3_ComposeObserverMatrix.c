@@ -2,7 +2,7 @@ typedef struct
 {
 	float m[4][4];
 } D3_MAT4X4;
-// SIZE 0x40
+/* SIZE 0x40 */
 
 void d3_BuildViewMatrix(char* a, int b, D3_MAT4X4* m, D3_MAT4X4* out);
 D3_MAT4X4* __stdcall fcn_005eb970(D3_MAT4X4* out, D3_MAT4X4* a, D3_MAT4X4* b);

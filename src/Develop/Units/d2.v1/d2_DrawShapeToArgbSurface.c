@@ -10,7 +10,7 @@ typedef struct Surface {
 	char pad14[0x1c - 0x14];
 	unsigned int* bits;
 } Surface;
-// SIZE 0x20
+/* SIZE 0x20 */
 
 typedef struct Run {
 	unsigned int skip;

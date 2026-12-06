@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-// SIZE 0x3dc
+/* SIZE 0x3dc */
 typedef struct {
 	int used;
 	char p4[0x344];

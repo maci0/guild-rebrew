@@ -1,6 +1,6 @@
 int* gm_GetEquippedCombatGear(char*);
 
-// SIZE 0x20
+/* SIZE 0x20 */
 
 #include "Develop/client_types.h"
 extern s_7e2ac0 he_ActionJobNames[48];

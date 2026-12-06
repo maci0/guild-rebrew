@@ -1,4 +1,4 @@
-// SIZE 0x70
+/* SIZE 0x70 */
 typedef struct Item {
 	char pad[0x54];
 	unsigned char flags;

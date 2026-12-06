@@ -9,7 +9,7 @@ typedef struct
 	char pad70[0x280];
 	int x2f0;
 } Ctl;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 typedef struct
 {

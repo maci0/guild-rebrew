@@ -1,4 +1,4 @@
-// SIZE 0x188
+/* SIZE 0x188 */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 #include "Develop/Units/vfs/vfs.h"

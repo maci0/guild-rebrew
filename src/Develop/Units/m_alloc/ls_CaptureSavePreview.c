@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 
-// SIZE 0x5c
+/* SIZE 0x5c */
 typedef struct {
 	int pad0;
 	int w;
@@ -11,7 +11,7 @@ typedef struct {
 	int pad2[12];
 } TexDesc;
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct {
 	int left;
 	int top;

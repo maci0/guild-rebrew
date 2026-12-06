@@ -8,7 +8,7 @@ typedef struct GUI_ENTRY {
 	int label;
 	char* unit;
 } GUI_ENTRY;
-// SIZE 0x20
+/* SIZE 0x20 */
 
 typedef struct Slot {
 	char pad0[0x18];
@@ -21,7 +21,7 @@ typedef struct Slot {
 	int color;
 	char pad88[0x2f4 - 0x88];
 } Slot;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -41,7 +41,7 @@ typedef struct D2_WIN {
 #endif
 
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 typedef struct Game {
 	unsigned short id;

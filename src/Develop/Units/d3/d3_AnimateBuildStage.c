@@ -8,7 +8,7 @@ typedef struct {
 	int y;
 	int z;
 } D3_VEC3_BUILD;
-// SIZE 0xc
+/* SIZE 0xc */
 
 void d3_AnimateObjectTransform(char*, char*, D3_VEC3_BUILD*, int, int);
 

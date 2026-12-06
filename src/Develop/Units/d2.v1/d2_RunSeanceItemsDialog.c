@@ -1,10 +1,10 @@
 #include <string.h>
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-// SIZE 0x10
+/* SIZE 0x10 */
 struct offer {
 	int id;
 	int taken;
@@ -12,7 +12,7 @@ struct offer {
 	int padc;
 };
 
-// SIZE 0xc
+/* SIZE 0xc */
 struct level {
 	int n;
 	int total;

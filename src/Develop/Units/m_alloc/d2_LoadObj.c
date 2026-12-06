@@ -12,7 +12,7 @@ typedef struct VfsEntry {
 	int stamp;
 	char pad[8];
 } VfsEntry;
-// SIZE 0x54
+/* SIZE 0x54 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern FILE* d2_ResourceFile;

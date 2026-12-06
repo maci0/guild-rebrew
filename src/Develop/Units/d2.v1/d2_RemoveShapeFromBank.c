@@ -8,7 +8,7 @@ typedef struct Shape {
 	unsigned short h;
 	unsigned char type;
 } Shape;
-// SIZE 0xd
+/* SIZE 0xd */
 
 typedef struct Bank {
 	char magic[8];
@@ -21,7 +21,7 @@ typedef struct Bank {
 	unsigned int size;
 	unsigned char type;
 } Bank;
-// SIZE 0x35
+/* SIZE 0x35 */
 
 /* ADDRESS: GOLDTL 0x00479a20 */
 int d2_RemoveShapeFromBank(Bank* b, int idx)

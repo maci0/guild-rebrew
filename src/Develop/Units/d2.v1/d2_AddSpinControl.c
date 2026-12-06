@@ -1,6 +1,6 @@
 
 
-// SIZE 0x3c4
+/* SIZE 0x3c4 */
 #include "Develop/Units/d2.v1/gold_window.h"
 
 
@@ -12,7 +12,7 @@
 
 
 
-// SIZE 0x3c4
+/* SIZE 0x3c4 */
 
 
 
@@ -21,7 +21,7 @@
 
 
 
-// SIZE 0x2ec
+/* SIZE 0x2ec */
 typedef struct {
 	char pad0[0x14];
 	short f14;

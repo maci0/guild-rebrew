@@ -1,11 +1,11 @@
-// SIZE 0x8
+/* SIZE 0x8 */
 #include "Develop/Units/d3/d3_object.h"
 typedef struct Hit {
 	char* e;
 	float d;
 } Hit;
 
-// SIZE 0x58
+/* SIZE 0x58 */
 typedef struct Ctx {
 	Hit hits[9];
 	int cam;

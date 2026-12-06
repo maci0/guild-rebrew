@@ -5,7 +5,7 @@ typedef struct
 {
 	char pad[0x21c];
 } Player;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"

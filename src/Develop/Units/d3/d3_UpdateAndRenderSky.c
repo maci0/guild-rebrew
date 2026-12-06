@@ -19,7 +19,7 @@ typedef struct D3_SKY_LAYER_NODE {
 	unsigned char cur2a;
 	char pad2b[5];
 } D3_SKY_LAYER_NODE;
-// SIZE 0x30
+/* SIZE 0x30 */
 
 typedef struct D3_SKY_DOME_STATE {
 	char* p0;

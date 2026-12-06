@@ -1,6 +1,6 @@
 
 
-// SIZE 0x38
+/* SIZE 0x38 */
 typedef struct Face {
 	int pad[6];
 	int idx[3];

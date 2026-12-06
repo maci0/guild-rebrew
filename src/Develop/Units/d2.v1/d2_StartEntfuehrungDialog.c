@@ -14,7 +14,7 @@ typedef struct
 	int pad[14];
 	int id;
 } Req;
-// SIZE 0x50
+/* SIZE 0x50 */
 
 extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/DieGildeAddOn/game/game_data.h"

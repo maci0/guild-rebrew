@@ -1,5 +1,5 @@
-// The squared distance goes through dx/dy/dz statements; written as one
-// expression c2 orders the CSE'd differences y before x.
+/* The squared distance goes through dx/dy/dz statements; written as one */
+/* expression c2 orders the CSE'd differences y before x. */
 
 #include <math.h>
 
@@ -9,7 +9,7 @@ typedef struct D3_SPHERE_VEC4 {
 	float z;
 	float w;
 } D3_SPHERE_VEC4;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 typedef struct D3_BOUNDING_CORNER {
 	float x;

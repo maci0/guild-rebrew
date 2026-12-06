@@ -1,6 +1,6 @@
 
 
-// SIZE 0x58
+/* SIZE 0x58 */
 typedef struct Bone {
 	char name[0x40];
 	float a[3];

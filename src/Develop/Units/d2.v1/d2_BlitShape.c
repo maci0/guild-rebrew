@@ -1,5 +1,5 @@
 #pragma pack(push, 1)
-// SIZE 0x2a
+/* SIZE 0x2a */
 typedef struct {
 	char p0[6];
 	unsigned short h;
@@ -10,7 +10,7 @@ typedef struct {
 } Spr;
 #pragma pack(pop)
 
-// SIZE 0x20
+/* SIZE 0x20 */
 typedef struct {
 	char p0[0x10];
 	int x10;

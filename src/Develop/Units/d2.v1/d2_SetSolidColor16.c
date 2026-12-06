@@ -1,5 +1,5 @@
 
-// d2_SetSolidColor16 — r=d3_PackSurfaceRgb(a,b,c); [0xf8a638] = (r<<16)|r.
+/* d2_SetSolidColor16 -- r=d3_PackSurfaceRgb(a,b,c); [0xf8a638] = (r<<16)|r. */
 
 int d3_PackSurfaceRgb(int, int, int);
 

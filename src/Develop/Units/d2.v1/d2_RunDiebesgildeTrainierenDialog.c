@@ -2,7 +2,7 @@
 #include "Develop/Units/d2.v1/d2_training_rows.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-// SIZE 0x40
+/* SIZE 0x40 */
 
  
 #include "Develop/Units/d2.v1/client_dialog_state.h"

@@ -11,7 +11,7 @@ typedef struct
 	int x18;
 	char pad1c[0x34];
 } Query;
-// SIZE 0x50
+/* SIZE 0x50 */
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"

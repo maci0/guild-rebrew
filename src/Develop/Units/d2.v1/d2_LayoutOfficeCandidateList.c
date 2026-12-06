@@ -2,7 +2,7 @@
 
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_win.h"
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 typedef struct
 {
@@ -12,7 +12,7 @@ typedef struct
 	char pad18[0x1c];
 	int x34;
 } Item;
-// SIZE 0x38
+/* SIZE 0x38 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #ifndef REBREW_GOLD

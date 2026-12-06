@@ -6,7 +6,7 @@ typedef struct
 	int x1c8;
 	char pad1cc[0x50];
 } Player;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"

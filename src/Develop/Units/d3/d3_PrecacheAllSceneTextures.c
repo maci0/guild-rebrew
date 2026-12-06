@@ -1,4 +1,4 @@
-// SIZE 0x70
+/* SIZE 0x70 */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 typedef struct Item {

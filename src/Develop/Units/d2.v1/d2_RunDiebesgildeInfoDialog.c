@@ -5,9 +5,9 @@
 #include "Develop/Unassigned/unassigned.h"
 #include "Develop/Units/d3/d3_object.h"
 typedef D2_RADIO_GROUP Group;
-// SIZE 0x8c
+/* SIZE 0x8c */
 
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 typedef struct {
 	char pad0[0x38];
 	int shown;

@@ -1,4 +1,4 @@
-// SIZE 0x20
+/* SIZE 0x20 */
 #include "Develop/Units/m_alloc/m_alloc.h"
 typedef struct {
 	int p0;
@@ -9,7 +9,7 @@ typedef struct {
 	int x1c;
 } Surf;
 
-// SIZE 0xe
+/* SIZE 0xe */
 typedef struct {
 	char p0[0xc];
 	char kind;

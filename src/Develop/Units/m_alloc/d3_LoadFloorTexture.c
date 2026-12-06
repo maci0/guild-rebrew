@@ -9,7 +9,7 @@ typedef struct
 	unsigned char pad2;
 	unsigned char pad3;
 } fcn_0043f7e0_Tint;
-// SIZE 0x4
+/* SIZE 0x4 */
 
 typedef struct
 {
@@ -18,7 +18,7 @@ typedef struct
 	char pad0050[0x7e24 - 0x50];
 	char names[8][0x40];
 } fcn_0043f7e0_Floor;
-// SIZE 0x8024
+/* SIZE 0x8024 */
 
 int d3_ResolveTexturePath(char* name);
 int d3_LoadOrReuseTexture(char* name, fcn_0043f7e0_Tint tint, int a, int b);

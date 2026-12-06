@@ -7,13 +7,13 @@ typedef struct
 {
 	int i[0x3cc / 4];
 } D2_CHILD_WIN;
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 
 typedef struct
 {
 	int i[0x2f4 / 4];
 } D2_CHILD_WIN_ENT;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #ifdef REBREW_GOLD
 extern GOLD_GUI_WINDOW d2_Windows[];

@@ -1,4 +1,4 @@
-// SIZE 0x230
+/* SIZE 0x230 */
 typedef struct Obj {
 	char pad0[0x2c];
 	int owner;
@@ -12,14 +12,14 @@ typedef struct Obj {
 	struct Obj* rider;
 } Obj;
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	char pad0[0x184];
 	Obj* obj;
 	char pad188[0x94];
 } Entity;
 
-// SIZE 0xa4
+/* SIZE 0xa4 */
 typedef struct {
 	char pad0[0x88];
 	float zoom;
@@ -27,7 +27,7 @@ typedef struct {
 	int angle;
 } View;
 
-// SIZE 0x8c
+/* SIZE 0x8c */
 typedef struct {
 	char pad0[0x84];
 	char pos[4];
@@ -36,14 +36,14 @@ typedef struct {
 
 typedef void (* Notify)(void*, int, void*, int);
 
-// SIZE 0x218
+/* SIZE 0x218 */
 typedef struct {
 	char pad0[0x210];
 	Notify notify;
 	char arg[4];
 } Hook;
 
-// SIZE 0x3cc
+/* SIZE 0x3cc */
 typedef struct {
 	char pad0[0x3c8];
 	Hook* hook;

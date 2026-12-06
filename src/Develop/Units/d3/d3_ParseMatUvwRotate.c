@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-/* d3_ParseMatUvwRotate — store the current value into the record's 0xdc slot. */
+/* d3_ParseMatUvwRotate -- store the current value into the record's 0xdc slot. */
 
 void* strtok(int, int);
 float atof(void*);

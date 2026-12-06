@@ -4,7 +4,7 @@
 /* Allocation-group node (SIZE 0x28) shared by every tracker build.
  * Keep this layout private to memory tracking; unrelated translation units
  * do not use it. */
-// SIZE 0x28
+/* SIZE 0x28 */
 struct ALLOC_GROUP_NODE {
 	char name[0x10];
 	int size_total;   /* 0x10 */
