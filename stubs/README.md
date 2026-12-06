@@ -36,18 +36,20 @@ file establishes original provider selection.
 ## Build
 
 ```sh
-uv run --frozen cmake -G "Unix Makefiles" -S . -B build/clients \
-  -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-docker.cmake" \
+uv run --frozen cmake -G "Unix Makefiles" -S . -B build/consolidation-baseline-pp \
+  -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-pp-docker.cmake" \
   -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_RUNTIME_OUTPUT_DIRECTORY="$PWD/build" \
   -DREBREW_BUILD_SERVER=OFF \
   -DREBREW_BUILD_GOLD=ON -DREBREW_BUILD_GOLDTL=ON \
   -DREBREW_DEBUG_INFO=OFF
-uv run --frozen cmake --build build/clients --parallel 2
+uv run --frozen cmake --build build/consolidation-baseline-pp --parallel 2
 ```
 
-Use a fresh build directory. This writes the EXEs and maps to `build/`, while
-objects stay in `build/clients/`. It can replace earlier client images there.
+This writes both EXEs, their maps and objects to `build/consolidation-baseline-pp/`,
+the tree both client `raw_link` paths in `rebrew-project.toml` name
+([build trees](../docs/build.md#build-trees)). Each build replaces the previous
+client images there. The toolchain file selects the Processor Pack profile both
+client targets use.
 
 Gold uses `/ML` with LIBC; GoldTL uses `/MT` with LIBCMT. The configured backend runs
 CL/LINK/LIB in the pinned images ([toolchain filename](../docs/build.md#prepare-compiler-images)).
@@ -61,15 +63,15 @@ original providers or successful gameplay.
 
 ## Compare
 
-Use the image and map from that build. Pass `--built` because both configured
-`raw_link` paths point to `build/consolidation-baseline-pp/`. Status uses those
-configured images; these commands compare the images from this recipe.
+Compare the images that build wrote; `rebrew status` reads the same files.
 
 ```sh
 uv run --frozen rebrew verify --target Europa1400Gold.exe \
-  --built build/Europa1400Gold.exe --data --whole-binary --raw-link --dry-run --json
+  --built build/consolidation-baseline-pp/Europa1400Gold.exe \
+  --data --whole-binary --raw-link --dry-run --json
 uv run --frozen rebrew verify --target Europa1400Gold_TL.exe \
-  --built build/Europa1400Gold_TL.exe --data --whole-binary --raw-link --dry-run --json
+  --built build/consolidation-baseline-pp/Europa1400Gold_TL.exe \
+  --data --whole-binary --raw-link --dry-run --json
 ```
 
 These check existing images without a function compile pass or verdict writes.
@@ -111,7 +113,7 @@ objects explicitly. The count covers only the selected scaffold objects.
 Keep the output under ignored `build/`.
 
 ```sh
-uv run --frozen rebrew build link-providers build/Europa1400Gold.map \
+uv run --frozen rebrew build link-providers build/consolidation-baseline-pp/Europa1400Gold.map \
   --scaffold-object symbol_stubs.c.obj --scaffold-object abi_stubs.c.obj \
   --symbol '_WinMain@16' --symbol _cm_TestCommandResult \
   --symbol '_IID_IDirect*' \

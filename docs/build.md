@@ -98,34 +98,48 @@ Docker and use `--toolchain`, which needs CMake 3.21+. The commands below use th
 [equivalent](https://cmake.org/cmake/help/latest/manual/cmake.1.html#cmdoption-cmake-toolchain)
 `-DCMAKE_TOOLCHAIN_FILE=...`, which works on CMake 3.19.
 
+## Build trees
+
+Each image has one build tree. Its `raw_link` in `rebrew-project.toml` points
+there, so `rebrew status` and the commands in these recipes read the same file.
+
+| Tree | Image | Configured by | Also read by |
+| --- | --- | --- | --- |
+| `build/` | `server.dll` | [server recipe](#build-the-server) | `scripts/gate.sh`, `scripts/verify_objective.py` |
+| `build-serverde/` | German `server.dll` | [German recipe](#build-the-german-server) | |
+| `build/consolidation-baseline-pp/` | both clients | [client recipe](../stubs/README.md#build) | |
+
+The client tree is inside `build/`, so deleting `build/` deletes it too.
+
 ## Build the server
 
 Build the plain VC6 SP5 compiler image for the English edition and configure
-a fresh build directory.
+`build/`, the server tree.
 
 ```sh
 uv run --frozen rebrew toolchain build msvc-6.0-sp5
-uv run --frozen cmake -G "Unix Makefiles" -S . -B build/server-example \
+uv run --frozen cmake -G "Unix Makefiles" -S . -B build \
   -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-docker.cmake" \
   -DCMAKE_BUILD_TYPE=Release \
   -DREBREW_BUILD_SERVER=ON \
   -DREBREW_BUILD_GOLD=OFF -DREBREW_BUILD_GOLDTL=OFF \
   -DREBREW_DEBUG_INFO=OFF
-uv run --frozen cmake --build build/server-example --parallel "$(nproc)"
+uv run --frozen cmake --build build --parallel "$(nproc)"
 ```
 
-This produces `server.dll` and `server.map` in that directory. Keep each image
-with its own map. CMake reads source selection and TU flags through Rebrew.
+This produces `server.dll` and `server.map` in `build/`, the raw-link path
+`rebrew-project.toml` names for `server.dll`. Keep each image with its own map.
+CMake reads source selection and TU flags through Rebrew.
 The server target currently selects `REBREW_LEGACY_SERVER_LAYOUT` through
 `rebrew-project.toml`. Successful compilation does not establish byte identity.
 
 ## Compare the raw output
 
 ```sh
-cmp original/Server/server.dll build/server-example/server.dll
-sha256sum original/Server/server.dll build/server-example/server.dll
+cmp original/Server/server.dll build/server.dll
+sha256sum original/Server/server.dll build/server.dll
 uv run --frozen rebrew verify --target server.dll \
-  --built build/server-example/server.dll \
+  --built build/server.dll \
   --data --whole-binary --raw-link --dry-run --json
 ```
 
@@ -142,12 +156,11 @@ check fails if Wine or `i686-w64-mingw32-gcc` is absent:
 sudo apt-get install wine gcc-mingw-w64-i686
 ```
 
-The broader [server gate](../scripts/gate.sh) expects the conventional `build/`
+The broader [server gate](../scripts/gate.sh) rebuilds `build/server.dll` in that
 tree and also checks functions, lint, toolchain alignment and Wine load/exports.
 It also screens GoldTL functions against D3DX8 when that archive is present.
-Configure that tree separately with the server options above, replacing
-`build/server-example` with `build`. The gate records server verdicts in managed
-metadata; run it only while sources are stable:
+The gate records server verdicts in managed metadata; run it only while
+sources are stable:
 
 ```sh
 uv run --frozen bash scripts/gate.sh
@@ -164,28 +177,29 @@ and the Visual Studio .NET 2003 Platform SDK import libraries in
 [Platform SDK input list](platform-sdk-inputs.md#local-files).
 
 Prepare the shared linker image as described above, then build the VC6 SP5
-Processor Pack compiler image. Use a separate build directory for this edition.
+Processor Pack compiler image. This edition builds in `build-serverde/`, the
+raw-link path `rebrew-project.toml` names for `server_de.dll`.
 
 ```sh
 uv run --frozen rebrew toolchain build msvc-6.0-sp5-pp
-uv run --frozen cmake -G "Unix Makefiles" -S . -B build/serverde \
+uv run --frozen cmake -G "Unix Makefiles" -S . -B build-serverde \
   -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/toolchain-msvc-6.0-sp5-pp-docker.cmake" \
   -DCMAKE_BUILD_TYPE=Release \
   -DREBREW_BUILD_SERVER=OFF -DREBREW_BUILD_SERVERDE=ON \
   -DREBREW_BUILD_GOLD=OFF -DREBREW_BUILD_GOLDTL=OFF \
   -DREBREW_DEBUG_INFO=OFF
-uv run --frozen cmake --build build/serverde --target server_de_dll --parallel "$(nproc)"
+uv run --frozen cmake --build build-serverde --target server_de_dll --parallel "$(nproc)"
 ```
 
-CMake writes `server.dll` and `server.map` in `build/serverde/`. Use
+CMake writes `server.dll` and `server.map` in `build-serverde/`. Use
 `server_de.dll` as the Rebrew target name. Compare the raw DLL and run the
 data and whole-binary checks against the same file.
 
 ```sh
-cmp original/de/server.dll build/serverde/server.dll
-sha256sum build/serverde/server.dll
+cmp original/de/server.dll build-serverde/server.dll
+sha256sum build-serverde/server.dll
 uv run --frozen rebrew verify --target server_de.dll \
-  --built build/serverde/server.dll \
+  --built build-serverde/server.dll \
   --data --whole-binary --raw-link --dry-run --json
 ```
 
