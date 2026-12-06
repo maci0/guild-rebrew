@@ -1,6 +1,7 @@
 #include <string.h>
 #include "game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int a1, int a2, int a3);
 int gm_PosToStatsGrid(char* a1, int* a2, int* a3);
 void gm_GetLawEntry(unsigned char a1, char* a2);
@@ -34,7 +35,7 @@ void gm_RebuildCrimeGrid(void)
 	int v11;
 
 
-	int stats[9];
+	GM_LAW_ENTRY stats;
 	unsigned char v3;
 	BUILDING_RECORD* building;
 	float v20;
@@ -64,9 +65,9 @@ void gm_RebuildCrimeGrid(void)
 					v3 = ((BUILDING_PROTOTYPE *)lpGebaeudePROT)[building->type.u8].category;
 					if ((v3 < 0xb || v3 > 0xd) && v3 != 0x10) {
 						if (gm_PosToStatsGrid((char*) v8 + 0x4c, &v15, &v14) != 0) {
-							gm_GetLawEntry(record[0x1c], (char*) stats);
+							gm_GetLawEntry(record[0x1c], (char*) &stats);
 							v8 = v14 + v15 * 8;
-							v20 = (float) *(short*) (record + 0x1a) / (float) stats[4] * (float) stats[3];
+							v20 = (float) *(short*) (record + 0x1a) / (float) stats.unknown10 * (float) stats.unknown0c;
 							v21 = v20 * 0.5f;
 							*(float*) (v8 * 0x18 + CRIME_GRID_START) = v21 + *(float*) (v8 * 0x18 + CRIME_GRID_START);
 							v8 = v15 + 1 <= 8 ? v15 + 1 : 8;

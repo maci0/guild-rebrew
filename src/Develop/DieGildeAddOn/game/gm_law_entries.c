@@ -56,15 +56,15 @@ extern char g_9a3825[];
 /* ADDRESS: GOLDDE 0x004e1bb0 */
 int gm_SumStraftatSeverity(int entityId)
 {
-	int buf[9];
+	GM_LAW_ENTRY buf;
 	int sum;
 	int cursor;
 
 	sum = 0;
 	for (cursor = (int) g_9a3825; cursor < (int) (g_9a3825 + 0x5a00); cursor += 0x2d) {
 		if (*(int*) (cursor - 0xf) == entityId && *(int*) cursor == 1) {
-			gm_GetLawEntry(*(unsigned char*) (cursor - 9), buf);
-			sum += buf[3];
+			gm_GetLawEntry(*(unsigned char*) (cursor - 9), &buf);
+			sum += buf.unknown0c;
 		}
 	}
 	return sum;

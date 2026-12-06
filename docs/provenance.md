@@ -38329,3 +38329,11 @@ Changed `cm_SendAddStraftat` to return the packet queue result and put its decla
 The same review found separate linked placeholders for `gm_LawEntries` and `g_68ff68`. The latter reserves 1,044 zero bytes, while the native Gold and GoldTL tables contain 29 initialized 36-byte records and callback pointers. Their source ownership and link placement remain unresolved; the work queue records the evidence.
 
 Verification: both clients built with the frozen project environment (Rebrew 6.108) retained their previous hashes, and both server DLLs matched their references. The German server command unit was retested and its raw link reverified, restoring linked exact verdicts. All five lint runs passed without errors or warnings, no stored status changed, metadata backends agreed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.
+
+## 2026-12-06: law record integer fields
+
+Replaced the law record's opaque bytes at `0x0c` and the partial 16-bit view at `0x10` with two 32-bit fields whose meanings remain unknown. In GoldTL `gm_RebuildCrimeGrid`, the destination of `gm_GetLawEntry` is addressed at `0x004fade8`; the native instructions at `0x004fae15` and `0x004fae1f` read its `0x10` and `0x0c` fields as 32-bit integers. Updated seven users, including a lookup that had misleading private field names. Decision owner: user type accuracy and native-evidence requirements.
+
+This supersedes the earlier partial 16-bit interpretation at `0x10`: the crime-report sender copies its low word, while the grid calculation consumes the complete integer. The seven directly affected sources retain identical object bodies and verdicts in all bound editions; the report functions' compiler-local relocation labels were renumbered.
+
+Verification: 72 direct header users were checked across 203 edition comparisons; three existing stubs still measured as size mismatches and were not promoted. Client builds using the frozen project environment (Rebrew 6.108) retained their previous hashes, both server DLLs matched their references, and all five lint and type checks passed. No stored status changed, metadata backends agreed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.

@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 extern AM_METHOD am_Methods[];
 extern float g_662918;
 extern float flt_50_0;
@@ -23,7 +24,7 @@ int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, struct GM_LAW_
 	if (p4 == 0) {
 		base = 1.0f;
 	} else {
-		base = *(int*) ((char*) p4 + 0xc);
+		base = p4->unknown0c;
 	}
 	{
 		int bonus = gm_SumStraftatSeverity(*(int*) (s + 4));

@@ -1,25 +1,12 @@
 unsigned short gm_RandomMod(int);
 
-// SIZE 0x24
-struct info_577940 {
-	char b0;
-	char type;
-	char pad[10];
-	int owner;
-	char pad2[8];
-	int kind;
-	char pad3[8];
-};
-
-
-
-
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 /* ADDRESS: GOLDDE 0x0055d860 */
 int gm_FindMatchingLawEntry(int x)
 {
-	struct info_577940 info;
+	GM_LAW_ENTRY info;
 	int y;
 	int j;
 	int n;
@@ -33,7 +20,7 @@ int gm_FindMatchingLawEntry(int x)
 		n = 0x1d;
 		do {
 			gm_GetLawEntry(s, &info);
-			if (info.kind == 1 && info.type == 2 && info.owner == y) {
+			if (info.value == 1 && info.category == 2 && info.unknown0c == y) {
 				return s;
 			}
 			n--;
