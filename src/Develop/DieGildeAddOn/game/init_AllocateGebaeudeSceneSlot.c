@@ -48,6 +48,9 @@ typedef struct D3_UNIVERSE_VIEW {
 	char unbekannt_3d6[6];
 } D3_UNIVERSE_VIEW;
 
+extern unsigned char* lpGebaeudePROT;
+extern signed char d3_BuildingCategorySceneIndices[];
+extern unsigned char* d2_InteriorBuilding;
 extern char d3_Universes[];
 
 void init_LoadGebaeudeScene(int);
