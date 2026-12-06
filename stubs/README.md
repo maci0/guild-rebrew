@@ -101,8 +101,9 @@ The generator refuses a name that a conditional macro may alias and asks for a
 `specials.toml` entry; review the ABI and add one. It also refuses one C name
 with conflicting fastcall decorations: generate those signatures into a second
 TU from a split log and add that file after `symbol_stubs.c` in the client's
-`rebrew_add_client_scaffolds` call. An entry with `impl = ""` emits nothing, so a
-name still in the log stays unresolved until the entry gets a definition.
+`rebrew_add_client_scaffolds` call in `cmake/clients.cmake`. An entry with
+`impl = ""` emits nothing, so a name still in the log stays unresolved until
+the entry gets a definition.
 
 `specials.toml` records explicit comparison capacities/initial values, not recovered
 allocations. `omitted-sources.cmake` records collision choices, not native identity.

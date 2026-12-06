@@ -1,0 +1,312 @@
+# Europa1400Gold.exe and Europa1400Gold_TL.exe comparison targets, included from CMakeLists.txt.
+
+# ---------------------------------------------------------------------------
+# Client comparison link helpers
+# ---------------------------------------------------------------------------
+
+# Both clients link the shared table definitions after their selected sources.
+function(rebrew_add_client target output source_var)
+  add_executable(${target} WIN32 ${${source_var}})
+  target_sources(${target} PRIVATE src/Develop/DieGildeAddOn/game/client_tables.c)
+  target_include_directories(${target} PRIVATE "${PROJECT_SOURCE_DIR}/src")
+  set_target_properties(${target} PROPERTIES OUTPUT_NAME "${output}" SUFFIX ".exe")
+endfunction()
+
+# Reuse vendored zlib sources in client comparison builds.
+# The helper omits minigzip; GoldTL adds it back below.
+function(rebrew_append_client_zlib source_var)
+  set(_sources ${${source_var}})
+  foreach(_path IN LISTS REBREW_ZLIB_SOURCES)
+    if(NOT _path IN_LIST _sources)
+      list(APPEND _sources "${_path}")
+    endif()
+  endforeach()
+  list(FILTER _sources EXCLUDE REGEX "/minigzip\\.c$")
+  set(${source_var} ${_sources} PARENT_SCOPE)
+endfunction()
+
+# Apply reviewed omissions, then append optional scaffolds in link order.
+function(rebrew_add_client_scaffolds source_var edition)
+  set(_sources ${${source_var}})
+  set(_scaffold_dir "${PROJECT_SOURCE_DIR}/stubs/${edition}")
+  set(_omit_file "${_scaffold_dir}/omitted-sources.cmake")
+  set(REBREW_SCAFFOLD_OMITS "")
+  file(GLOB _omit_presence CONFIGURE_DEPENDS "${_omit_file}")
+  if(EXISTS "${_omit_file}")
+    include("${_omit_file}")
+  endif()
+  foreach(_omit IN LISTS REBREW_SCAFFOLD_OMITS)
+    if(NOT IS_ABSOLUTE "${_omit}")
+      set(_omit "${PROJECT_SOURCE_DIR}/${_omit}")
+    endif()
+    list(REMOVE_ITEM _sources "${_omit}")
+  endforeach()
+  foreach(_name IN LISTS ARGN)
+    set(_path "${_scaffold_dir}/${_name}")
+    file(GLOB _scaffold_presence CONFIGURE_DEPENDS "${_path}")
+    if(EXISTS "${_path}")
+      list(APPEND _sources "${_path}")
+    endif()
+  endforeach()
+  set(${source_var} ${_sources} PARENT_SCOPE)
+endfunction()
+
+# Restore Gold's reviewed object order when a translation unit is renamed.
+function(rebrew_gold_source_before source anchor)
+  set(_sources ${GOLD_SOURCES})
+  set(_source "${PROJECT_SOURCE_DIR}/${source}")
+  list(REMOVE_ITEM _sources "${_source}")
+  list(FIND _sources "${PROJECT_SOURCE_DIR}/${anchor}" _index)
+  if(_index LESS 0)
+    message(FATAL_ERROR "Gold contribution order anchor is missing: ${anchor}")
+  endif()
+  list(INSERT _sources ${_index} "${_source}")
+  set(GOLD_SOURCES "${_sources}" PARENT_SCOPE)
+endfunction()
+
+# ---------------------------------------------------------------------------
+# Europa1400Gold.exe comparison target
+# ---------------------------------------------------------------------------
+
+if(REBREW_BUILD_GOLD)
+  # Same rule as server.dll: marker-selected, never globbed. The shared tree
+  # holds SERVER/GOLDTL TUs that must not link into the GOLD client.
+  rebrew_load_target_inputs("Europa1400Gold.exe" GOLD)
+  rebrew_append_client_zlib(GOLD_SOURCES)
+  rebrew_add_client_scaffolds(GOLD_SOURCES gold symbol_stubs.c)
+
+  # Gold otherwise uses path order, which would move unrelated code after a rename.
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_InitScreenControls.c
+    src/Develop/Unassigned/GOLD.fcn_0052e080.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RenderFormRecord.c
+    src/Develop/Units/d2.v1/GOLD.fcn_00585030.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c
+    src/Develop/Unassigned/GOLD.fcn_004c9400.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_PropagateTextureAliasState.c
+    src/Develop/Unassigned/GOLD.fcn_00461130.c)
+
+  if(GOLD_SOURCES)
+    rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)
+    target_link_libraries(europa1400gold PRIVATE ${GOLD_EXTERNAL_LIBS})
+  else()
+    message(STATUS "Europa1400Gold: cmake-sources selected no TUs — skipping")
+  endif()
+endif()
+
+# ---------------------------------------------------------------------------
+# Europa1400Gold_TL.exe comparison target
+# ---------------------------------------------------------------------------
+
+if(REBREW_BUILD_GOLDTL)
+  # Same rule as server.dll: marker-selected, never globbed.
+  rebrew_load_target_inputs("Europa1400Gold_TL.exe" GOLDTL)
+  # zlib is compiled here and the archive's zlib members stay out of
+  # d3dx8-includes.rsp; minizip's unzip.c comes from this helper too.
+  rebrew_append_client_zlib(GOLDTL_SOURCES)
+  rebrew_add_client_scaffolds(GOLDTL_SOURCES goldtl symbol_stubs.c)
+
+  # The reference carries zlib's minigzip functions at 0x462500-0x462930
+  # (error, gz_uncompress, file_compress, file_uncompress, main), so the TL
+  # scaffold compiles minigzip.c even though the helper omits it for the
+  # other targets.
+  list(APPEND GOLDTL_SOURCES "${PROJECT_SOURCE_DIR}/references/zlib/minigzip.c")
+
+  # The XP image member uses the plain-C JPEG/PNG objects selected below.
+  set(_GOLDTL_XP_D3DX "${PROJECT_SOURCE_DIR}/references/dxsdk8/lib/d3dx8-xpsp1.lib")
+  find_program(_GOLDTL_LLVM_AR NAMES llvm-ar REQUIRED)
+  set(_GOLDTL_XP_IMAGE "${CMAKE_CURRENT_BINARY_DIR}/xp-cd3dximage.obj")
+  set(_GOLDTL_XP_JERROR "${CMAKE_CURRENT_BINARY_DIR}/xp-jerror.obj")
+  set(XP_ARCHIVE "${_GOLDTL_XP_D3DX}")
+  set(XP_AR "${_GOLDTL_LLVM_AR}")
+  set(XP_OUTPUT_DIR "${CMAKE_CURRENT_BINARY_DIR}")
+  include("${PROJECT_SOURCE_DIR}/cmake/extract-xp-objects.cmake")
+  add_custom_command(
+    OUTPUT "${_GOLDTL_XP_IMAGE}" "${_GOLDTL_XP_JERROR}"
+    COMMAND "${CMAKE_COMMAND}"
+      "-DXP_ARCHIVE=${_GOLDTL_XP_D3DX}" "-DXP_AR=${_GOLDTL_LLVM_AR}"
+      "-DXP_OUTPUT_DIR=${CMAKE_CURRENT_BINARY_DIR}"
+      -P "${PROJECT_SOURCE_DIR}/cmake/extract-xp-objects.cmake"
+    DEPENDS "${_GOLDTL_XP_D3DX}" "${PROJECT_SOURCE_DIR}/cmake/extract-xp-objects.cmake"
+    COMMENT "Extract and verify XP SP1 D3DX8 objects"
+    VERBATIM)
+  set_source_files_properties("${_GOLDTL_XP_IMAGE}" "${_GOLDTL_XP_JERROR}"
+    PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_GOLDTL_XP_D3DX}")
+  list(APPEND GOLDTL_SOURCES "${_GOLDTL_XP_IMAGE}" "${_GOLDTL_XP_JERROR}")
+
+  # Supplementary objects include code and PCH records.
+  # First-VA overrides order selected code objects; unknown VAs sort last.
+  file(GLOB GOLDTL_DX8_SUPP CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/references/dxsdk8/supp/*.obj")
+  list(APPEND GOLDTL_SOURCES ${GOLDTL_DX8_SUPP})
+
+  # Sort inputs by first-function VA using bindings and explicit overrides.
+  # Verify actual linked placement after the link.
+  rebrew_order_sources(GOLDTL_SOURCES "Europa1400Gold_TL.exe" GOLDTL
+    --first-va adler32.c=0x45d3f0
+    --first-va crc32.c=0x45d600
+    --first-va deflate.c=0x45da70
+    --first-va gzio.c=0x45ee00
+    --first-va infblock.c=0x45fc50
+    --first-va infcodes.c=0x460a50
+    --first-va inffast.c=0x4611b0
+    --first-va inflate.c=0x461560
+    --first-va inftrees.c=0x462200
+    --first-va trees.c=0x462da0
+    --first-va unzip.c=0x4645a0
+    --first-va minigzip.c=0x462500
+    --first-va xp-cd3dximage.obj=0x0061e196
+    --first-va xp-jerror.obj=0x0062ecc6
+    --first-va jcomapi.obj=0x0063e84b
+    --first-va jdmarker.obj=0x0062d5df
+    --first-va png.obj=0x0062fcce
+    --first-va pngget.obj=0x0062f9df
+    --first-va pngread.obj=0x0062d059
+    --first-va pngrtran.obj=0x0062fd99
+    --first-va pngrutil.obj=0x0063f638
+    --first-va pngset.obj=0x00631aa6
+    --first-va pngtrans.obj=0x00630bfa
+    --first-va pngwrite.obj=0x0062f059)
+
+  if(GOLDTL_SOURCES)
+    rebrew_add_client(europa1400gold_tl Europa1400Gold_TL GOLDTL_SOURCES)
+
+    # Move CTLFWR32 to the end: it sits before LIBCMT in the configured list and
+    # its Util.Obj satisfies common CRT symbols for the C++ archive members,
+    # which drags 14 imports the reference does not have.
+    set(_GOLDTL_EXTERNAL_LIBS)
+    set(_GOLDTL_CTL_LIBS)
+    foreach(_lib IN LISTS GOLDTL_EXTERNAL_LIBS)
+      if(_lib MATCHES "CTLFWR32")
+        list(APPEND _GOLDTL_CTL_LIBS "${_lib}")
+      else()
+        list(APPEND _GOLDTL_EXTERNAL_LIBS "${_lib}")
+      endif()
+    endforeach()
+    list(APPEND _GOLDTL_EXTERNAL_LIBS ${_GOLDTL_CTL_LIBS})
+    target_link_libraries(europa1400gold_tl PRIVATE ${_GOLDTL_EXTERNAL_LIBS})
+    # DirectX 8 import libraries the reference imports but the project does
+    # not otherwise reference; see docs/directx-inputs.md for provenance.
+    # Their import descriptors add DDRAW,
+    # DINPUT8 and d3d8 entries to the import table when included.
+    target_link_libraries(europa1400gold_tl PRIVATE
+      "${PROJECT_SOURCE_DIR}/references/dxsdk8/lib/ddraw.lib"
+      "${PROJECT_SOURCE_DIR}/references/dxsdk8/lib/dinput8.lib"
+      "${PROJECT_SOURCE_DIR}/references/dxsdk8/lib/d3d8.lib")
+    # Force the reference's import members; see layout/.../import-includes.rsp.
+    target_link_options(europa1400gold_tl PRIVATE
+      "@${PROJECT_SOURCE_DIR}/layout/Europa1400Gold_TL.exe/import-includes.rsp")
+    # The old forced-member list was removed on 2026-10-30 and remains in
+    # layout/Europa1400Gold_TL.exe/d3dx8-includes.rsp as historical evidence.
+    # readd-symbols.rsp still forces archive symbols. The explicit member list
+    # is currently empty; neither list proves original provider selection.
+    # Compile the C++ CTL globals explicitly with /TP.
+    # Link the resulting object after the archives; the member list is optional.
+    set(_GOLDTL_CTL_STUB "${CMAKE_CURRENT_BINARY_DIR}/ctl_locale_stubs.obj")
+    add_custom_command(
+      OUTPUT "${_GOLDTL_CTL_STUB}"
+      COMMAND "${REBREW_BIN}" build driver cl --
+        /REBREW_TOOLCHAIN:msvc-6.0-sp5-pp /c /TP /MT
+        "/Fo${_GOLDTL_CTL_STUB}"
+        "${PROJECT_SOURCE_DIR}/stubs/goldtl/ctl_locale_stubs.cpp"
+      DEPENDS "${PROJECT_SOURCE_DIR}/stubs/goldtl/ctl_locale_stubs.cpp"
+      COMMENT "Compile the C++ CTL locale-global displacement (TL only)"
+      VERBATIM)
+    add_custom_target(goldtl_ctl_locale DEPENDS "${_GOLDTL_CTL_STUB}")
+    add_dependencies(europa1400gold_tl goldtl_ctl_locale)
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
+      "${PROJECT_SOURCE_DIR}/stubs/goldtl/readd-members.cmake")
+    include("${PROJECT_SOURCE_DIR}/stubs/goldtl/readd-members.cmake")
+    set(_GOLDTL_READD_OBJS "${_GOLDTL_CTL_STUB}")
+    foreach(_member IN LISTS GOLDTL_READD_MEMBERS)
+      list(APPEND _GOLDTL_READD_OBJS
+        "${PROJECT_SOURCE_DIR}/.scratch/libs/d3dx8/${_member}")
+    endforeach()
+    target_link_libraries(europa1400gold_tl PRIVATE ${_GOLDTL_READD_OBJS})
+    target_link_options(europa1400gold_tl PRIVATE
+      "@${PROJECT_SOURCE_DIR}/stubs/goldtl/readd-symbols.rsp")
+    set_property(TARGET europa1400gold_tl APPEND PROPERTY LINK_DEPENDS
+      "${PROJECT_SOURCE_DIR}/layout/Europa1400Gold_TL.exe/import-includes.rsp"
+      "${PROJECT_SOURCE_DIR}/stubs/goldtl/readd-symbols.rsp")
+
+
+    # Resource section, TL only. The reference .rsrc holds RT_ICON ids 1 and 2
+    # (32x32 and 16x16, 4bpp) under RT_GROUP_ICON id 101 in language 0x407.
+    # Both images were extracted from original/Europa1400Gold_TL.exe; rc from
+    # the msvc-6.0-sp5-pp image compiles them into a .res, and LINK builds the
+    # .rsrc section from it.
+    find_program(REBREW_DOCKER_BIN NAMES docker REQUIRED)
+    set(_GOLDTL_RES_DIR "${CMAKE_CURRENT_BINARY_DIR}/goldtl-res")
+    set(_GOLDTL_RES "${_GOLDTL_RES_DIR}/goldtl_app.res")
+    add_custom_command(
+      OUTPUT "${_GOLDTL_RES}"
+      COMMAND "${CMAKE_COMMAND}" -E make_directory "${_GOLDTL_RES_DIR}"
+      COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+        "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.ico"
+        "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.rc"
+        "${_GOLDTL_RES_DIR}"
+      COMMAND "${REBREW_DOCKER_BIN}" run --rm --network=none --pull=never
+        -v "${_GOLDTL_RES_DIR}:/work" -w /work
+        --entrypoint wine "rebrew/msvc:6.0-sp5-pp-win32"
+        /opt/msvc6.0-sp5-pp/Common/MSDev98/Bin/RC.EXE
+        /fo goldtl_app.res goldtl_app.rc
+      DEPENDS
+        "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.ico"
+        "${PROJECT_SOURCE_DIR}/stubs/goldtl/res/goldtl_app.rc"
+      COMMENT "Compile Europa1400Gold_TL resources with rc (MSVC 6)"
+      VERBATIM)
+    add_custom_target(goldtl_resource DEPENDS "${_GOLDTL_RES}")
+    add_dependencies(europa1400gold_tl goldtl_resource)
+    target_link_libraries(europa1400gold_tl PRIVATE "${_GOLDTL_RES}")
+
+  else()
+    message(STATUS "Europa1400Gold_TL: cmake-sources selected no TUs — skipping")
+  endif()
+endif()
+
+# The pinned SDK must be the selected input at configure time and at each link.
+foreach(_client europa1400gold europa1400gold_tl)
+  if(TARGET ${_client})
+    get_target_property(_client_libs ${_client} LINK_LIBRARIES)
+    list(FIND _client_libs "${MSS32_ARCHIVE}" _mss32_lib_index)
+    if(_mss32_lib_index EQUAL -1)
+      message(FATAL_ERROR "${_client} must select the pinned Miles archive in rebrew-project.toml")
+    endif()
+    set_property(TARGET ${_client} APPEND PROPERTY LINK_DEPENDS
+      "${MSS32_ARCHIVE}" "${PROJECT_SOURCE_DIR}/cmake/verify-mss32.cmake")
+    add_custom_command(TARGET ${_client} PRE_LINK
+      COMMAND "${CMAKE_COMMAND}" "-DMSS32_ARCHIVE=${MSS32_ARCHIVE}"
+              -P "${PROJECT_SOURCE_DIR}/cmake/verify-mss32.cmake"
+      VERBATIM)
+
+    # Client compilation uses each target's measured profile and runtime.
+    if(MSVC_FOR_DECOMP)
+      if(_client STREQUAL "europa1400gold")
+        set(_client_reference_target "Europa1400Gold.exe")
+      else()
+        set(_client_reference_target "Europa1400Gold_TL.exe")
+      endif()
+      rebrew_use_native_link_time(${_client} "${_client_reference_target}")
+      target_include_directories(${_client} PRIVATE
+        "${PROJECT_SOURCE_DIR}/src/Develop"
+        "${PROJECT_SOURCE_DIR}/references/zlib-1.1.3")
+      target_compile_options(${_client} PRIVATE
+        "/REBREW_TOOLCHAIN:msvc-6.0-sp5-pp")
+      target_link_options(${_client} PRIVATE
+        "/REBREW_TOOLCHAIN:msvc-6.0-sp5-pp"
+        # shortcut: retain the comparison graph until each target's native references are verified.
+        # Gold's WinMain is still a stub; GoldTL has a reconstructed body.
+        "/OPT:NOREF")
+      if(_client STREQUAL "europa1400gold")
+        set_property(TARGET ${_client} PROPERTY MSVC_RUNTIME_LIBRARY "")
+        target_compile_options(${_client} PRIVATE "/ML")
+      else()
+        set_property(TARGET ${_client} PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreaded")
+      endif()
+      if(REBREW_ALLOW_NAKED)
+        target_compile_definitions(${_client} PRIVATE REBREW_ALLOW_NAKED=1)
+      endif()
+      target_link_options(${_client} PRIVATE
+        "/MAP:$<TARGET_FILE_DIR:${_client}>/$<TARGET_FILE_BASE_NAME:${_client}>.map")
+    endif()
+  endif()
+endforeach()

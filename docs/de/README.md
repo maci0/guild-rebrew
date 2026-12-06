@@ -50,7 +50,7 @@ the previous branch state stays available as a ref (below: OLD, with BASE its me
    `.rebrew/metadata-replication.toml`); otherwise rebrew keeps reading the old branch's metadata.
    The first write re-initializes it from the TOML of the new branch.
 3. Copy the files OLD added (`git diff --name-status BASE OLD`, status A) and apply OLD's hunks of
-   `CMakeLists.txt`, `rebrew-project.toml` and `docs/provenance.md` (`git apply --3way`).
+   `CMakeLists.txt`, `cmake/server.cmake`, `rebrew-project.toml` and `docs/provenance.md` (`git apply --3way`).
 4. German rows: list OLD's GOLDDE/SERVERDE rows with the file of the current English row that has
    the same object symbol, then `scripts/de_replay_rows.py rows.json --apply` (anchors + rows through
    the locked writers; LIBRARY rows without anchors) and `scripts/de_dedupe_anchors.py --apply`.
