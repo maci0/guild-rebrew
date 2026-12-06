@@ -50,7 +50,7 @@ the previous branch state stays available as a ref (below: OLD, with BASE its me
    `.rebrew/metadata-replication.toml`); otherwise rebrew keeps reading the old branch's metadata.
    The first write re-initializes it from the TOML of the new branch.
 3. Copy the files OLD added (`git diff --name-status BASE OLD`, status A) and apply OLD's hunks of
-   `CMakeLists.txt`, `rebrew-project.toml` and `docs/provenance.md` (`git apply --3way`).
+   `CMakeLists.txt`, `cmake/server.cmake`, `rebrew-project.toml` and `docs/provenance.md` (`git apply --3way`).
 4. German rows: list OLD's GOLDDE/SERVERDE rows with the file of the current English row that has
    the same object symbol, then `scripts/de_replay_rows.py rows.json --apply` (anchors + rows through
    the locked writers; LIBRARY rows without anchors) and `scripts/de_dedupe_anchors.py --apply`.
@@ -60,5 +60,5 @@ the previous branch state stays available as a ref (below: OLD, with BASE its me
 6. Assembly evidence recorded for German modules (`source.definitions`): `document_assembly` again at
    the new locations; re-record English evidence made stale by German edits with upstream's current text.
 7. Measure all five targets, compare German verdicts with OLD and English/Gold verdicts in changed
-   files with upstream's stored ones; regenerate `stubs/goldtl/symbol_stubs_de_twins.c` from a GoldTL
+   files with upstream's stored ones; regenerate `stubs/goldtl/symbol_stubs.c` from a GoldTL
    link log; relink both clients; `scripts/gate.sh`; `rebrew lint --all-targets`.

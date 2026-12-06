@@ -1305,8 +1305,14 @@ impl = ""
 [specials.ch_QueueWalkToDummy]
 impl = ""
 
+# No selected Gold TU defines it (fresh 2026-12-06 link); signature kept from the
+# former naming placeholder. It does not establish the native ABI.
 [specials.init_SetPflanzenMap]
-impl = ""
+impl = """
+void __cdecl init_SetPflanzenMap(void* slot, int mode)
+{
+}
+"""
 
 [specials.amt_ResolveOfficeApplications]
 impl = ""
@@ -2174,3 +2180,251 @@ impl = ""
 
 [specials.d2_DrawLawCandidateStatus]
 impl = ""
+
+# Conditional callable aliases (rebrew build symbol-stubs refuses them without an entry).
+# Each keeps the signature of the placeholder that linked before the 2026-12-06 regeneration;
+# none establishes the native ABI.
+[specials.amt_ApplyForOffice]
+impl = """
+int __cdecl amt_ApplyForOffice(int a, int b)
+{
+	return 0;
+}
+"""
+
+[specials.d2_AddWindowTextButton]
+impl = """
+int __cdecl d2_AddWindowTextButton(int a, int b, int c, int d, int e)
+{
+	return 0;
+}
+"""
+
+[specials.d2_AddWindowValueGauge]
+impl = """
+int __cdecl d2_AddWindowValueGauge(int x, int y, int w, int a, int b, int c, int d, int ctx)
+{
+	return 0;
+}
+"""
+
+[specials.d2_BlitSurfaceToSurface]
+impl = """
+void __cdecl d2_BlitSurfaceToSurface(int a1, int a2, int w, int h, void* src, int a6, int a7, void* dst)
+{
+}
+"""
+
+[specials.d2_CenterDialogWindows]
+impl = """
+void __cdecl d2_CenterDialogWindows(void* obj)
+{
+}
+"""
+
+[specials.d2_CenterForm]
+impl = """
+void __cdecl d2_CenterForm(int a, int b)
+{
+}
+"""
+
+[specials.d2_ClearRoutePointSlot]
+impl = """
+void __cdecl d2_ClearRoutePointSlot(int a)
+{
+}
+"""
+
+[specials.d2_ClearSelectedControl]
+impl = """
+void __cdecl d2_ClearSelectedControl(void)
+{
+}
+"""
+
+[specials.d2_CreateElement]
+impl = """
+int __cdecl d2_CreateElement(short a, short b, int c)
+{
+	return 0;
+}
+"""
+
+[specials.d2_CreateSurface]
+impl = """
+char* __cdecl d2_CreateSurface(void* d, int kind)
+{
+	return (void*) 0;
+}
+"""
+
+[specials.d2_CreateWindowScrollbar]
+impl = """
+void __cdecl d2_CreateWindowScrollbar(int a, int b, int c, int d)
+{
+}
+"""
+
+[specials.d2_DestroyElement]
+impl = """
+void __cdecl d2_DestroyElement(int a)
+{
+}
+"""
+
+[specials.d2_DestroyForm]
+impl = """
+int __cdecl d2_DestroyForm(void* a)
+{
+	return 0;
+}
+"""
+
+[specials.d2_DrawPanelFrame]
+impl = """
+void __cdecl d2_DrawPanelFrame(int a0, int a1, int a2)
+{
+}
+"""
+
+[specials.d2_DrawSpriteFromSet]
+impl = """
+void __cdecl d2_DrawSpriteFromSet(int a0, int a1, int a2, int a3, int a4)
+{
+}
+"""
+
+[specials.d2_GetFormWindow]
+impl = """
+int __cdecl d2_GetFormWindow(int a, int b, int c, int* d, int* e, int* f)
+{
+	return 0;
+}
+"""
+
+[specials.d2_InitPlayerBar]
+impl = """
+void __cdecl d2_InitPlayerBar(char* a, int b)
+{
+}
+"""
+
+[specials.d2_InitWindowBounds]
+impl = """
+void __cdecl d2_InitWindowBounds(int a)
+{
+}
+"""
+
+[specials.d2_PackColorForPixelFormat]
+impl = """
+int __cdecl d2_PackColorForPixelFormat(unsigned char r, unsigned char g, unsigned char b)
+{
+	return 0;
+}
+"""
+
+[specials.d2_PositionControl]
+impl = """
+void __cdecl d2_PositionControl(int a, int b, int c)
+{
+}
+"""
+
+[specials.d2_ReleaseSurface]
+impl = """
+int __cdecl d2_ReleaseSurface(void* o)
+{
+	return 0;
+}
+"""
+
+[specials.d2_ResetRouteRadioGroup]
+impl = """
+void __cdecl d2_ResetRouteRadioGroup(void)
+{
+}
+"""
+
+[specials.d2_SetElementEnabled]
+impl = """
+int __cdecl d2_SetElementEnabled(int element, int a)
+{
+	return 0;
+}
+"""
+
+[specials.d2_SetElementFont]
+impl = """
+int __cdecl d2_SetElementFont(int a, int b)
+{
+	return 0;
+}
+"""
+
+[specials.d2_SetGroupVisibility]
+impl = """
+void __cdecl d2_SetGroupVisibility(int a0, int a1)
+{
+}
+"""
+
+[specials.d2_SetSlotVisibility]
+impl = """
+int __cdecl d2_SetSlotVisibility(int slot, int flag)
+{
+	return 0;
+}
+"""
+
+[specials.d3_BindEntitySceneObject]
+impl = """
+void __cdecl d3_BindEntitySceneObject(void* a, void* b, int c)
+{
+}
+"""
+
+[specials.d3_CreateSceneModelObject]
+impl = """
+int __cdecl d3_CreateSceneModelObject(int a0, float * a1, float * a2, char * a3)
+{
+	return 0;
+}
+"""
+
+[specials.d3_VisitSceneObjects]
+impl = """
+void __cdecl d3_VisitSceneObjects(int a, int b, int c, void* d, void* e)
+{
+}
+"""
+
+[specials.d3sm_3D2SuperMap]
+impl = """
+char __cdecl d3sm_3D2SuperMap(char * a, float * b, int * c, int * d, float * e)
+{
+	return 0;
+}
+"""
+
+[specials.fcn_0050d7f0]
+impl = """
+int fcn_0050d7f0 = 0;
+"""
+
+[specials.gm_CanBuildBuildingType]
+impl = """
+int __cdecl gm_CanBuildBuildingType(int k, int id)
+{
+	return 0;
+}
+"""
+
+[specials.gm_TryRecordCrime]
+impl = """
+void __cdecl gm_TryRecordCrime(int a, int b, int c, int d, int e)
+{
+}
+"""
+

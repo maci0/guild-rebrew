@@ -353,3 +353,31 @@ impl = ""
 
 [specials.g_office_float_table]
 impl = ""
+
+# Conditional callable aliases (rebrew build symbol-stubs refuses them without an entry).
+# Each keeps the signature of the placeholder that linked before the 2026-12-06 regeneration;
+# none establishes the native ABI.
+[specials.d2_CreateGuiWindow]
+impl = """
+int __cdecl d2_CreateGuiWindow(void* a, char* b)
+{
+	return 0;
+}
+"""
+
+[specials.d2_EqualizeWindowButtonWidths]
+impl = """
+int __cdecl d2_EqualizeWindowButtonWidths(int a, int b, int c, int d)
+{
+	return 0;
+}
+"""
+
+[specials.d2_FreeOverlaySprite]
+impl = """
+int __cdecl d2_FreeOverlaySprite(int a)
+{
+	return 0;
+}
+"""
+
