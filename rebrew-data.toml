@@ -4248,13 +4248,13 @@ input_hash = "2a6c3de6623cc6695a2f9bda73b611cabf5c5b62c5fe5add7be5fd82a8454cd5"
 definition_hash = "d81af8557098fd32c931becf7ceb8b57da14f66cd42f4e697fb85d06a28faa81"
 measured_at = "2026-10-17T12:44:33+00:00"
 ["GOLD.0x01468ae0"]
-file = "src/Develop/Unassigned/client_scene_transform.c"
+file = "src/Develop/DieGildeAddOn/game/character_c/client_scene_transform.c"
 name = "ch_CharacterSlots"
 kind = "GLOBAL"
 type = "void *[]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-04T15:20:34+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-06T09:17:03+00:00"
 
 ["GOLD.0x01468ae0".verification]
 status = "DISPLACED"
@@ -7944,13 +7944,13 @@ built_va = "0x8766a0"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x014d0020"]
-file = "src/Develop/Unassigned/client_scene_transform.c"
+file = "src/Develop/DieGildeAddOn/game/character_c/client_scene_transform.c"
 name = "ch_CharacterSlots"
 kind = "GLOBAL"
 type = "void *[]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-18T21:08:16+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-06T09:17:03+00:00"
 
 ["GOLDTL.0x014d0020".verification]
 status = "DISPLACED"
