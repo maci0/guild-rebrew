@@ -38469,3 +38469,9 @@ Evidence: `rg -F <name>` over the tree, excluding `.git`, `.venv` and `.scratch`
 Set `merge=union` on `docs/provenance.md` in `.gitattributes`, so entries that parallel sessions append to its end merge without a conflict. Decision owner: user tooling-hygiene request.
 
 Verification: in a throwaway worktree, two branches carrying the attribute each appended an entry; `git merge` completed cleanly with both entries and no conflict markers. The same appends without the attribute conflicted. Union merge drops the blank line it treats as common to both appends, so the second entry's heading follows the first entry's last line directly. The throwaway worktree and its four branches were removed.
+
+## 2026-12-06: pin rebrew once in pyproject
+
+Dropped `==6.108.0` from the `binsync` extra's `rebrew[binsync]` requirement; the main dependency `rebrew[prove]==6.108.0` and the `[tool.uv.sources]` wheel URL already fix the version. Decision owner: user tooling-hygiene request.
+
+Verification: `uv lock` left `uv.lock` byte-identical and `uv lock --check` passed. `uv export --frozen --extra dev` and `--extra binsync` both list `rebrew @ https://github.com/maci0/rebrew/releases/download/v6.108.0/rebrew-6.108.0-py3-none-any.whl`, and `uv sync --frozen --extra dev` installed rebrew 6.108.0 from that URL. `uv sync --frozen --extra binsync` stops building `jpype1` 1.7.1 from source on this host (no `ant`); the lock is unchanged, so that failure does not depend on this edit.
