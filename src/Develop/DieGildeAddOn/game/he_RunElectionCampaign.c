@@ -8,9 +8,6 @@
 
 
 extern pos14_7f4c00 gm_GameTime;
-extern int gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 extern int gm_CityEntity;
 extern char str_stammtisch_clear_HE[];
 

@@ -13,9 +13,6 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/game/plant_info.h"
 extern pos14_7f4c00 gm_GameTime;
-extern int gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 extern unsigned char gm_ActiveTownIndex;
 extern char gm_EntityIdField[];
 extern unsigned char* lpGebaeudePROT;

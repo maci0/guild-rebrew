@@ -6,9 +6,6 @@
 extern int tp_ch_PathGrid;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern volatile int gm_GameTicks;
-extern float flt_45_0;
-extern float flt_80_0;
-extern double dbl_0_978;
 
 int d3_SelectSceneContext(int, int);
 void d3_TransformPoint(char*, char*, float*);

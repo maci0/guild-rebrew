@@ -4,9 +4,6 @@ extern float flt_0_1;
 /* The linked float literal does not yet occupy the native address. */
 #define ART_MUL (*(float*) 0x5eb9fc)
 #else
-extern float flt_0_25;
-extern float flt_0_5;
-extern float flt_25_0;
 extern float flt_0_002;
 #define ART_MUL flt_0_002
 #endif

@@ -3,12 +3,6 @@
 #include <string.h>
 
 extern int str_gb_prefix;
-extern unsigned char* lpGebaeudePROT;
-extern int vfs_RootDir;
-extern int gm_GameTime;
-extern int gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 
 int vfs_ResolvePath(char* a, int b, int c, char* out);
 int gm_CalcBuildingCost(int a, int b);
@@ -17,18 +11,10 @@ void d3_GetObjectWorldPosition(char* a, int b);
 void d3_ComputeObjectYawToTarget(float* out, int obj);
 void cm_SendCopyEntityData(int a1);
 
-extern int d3_CurrentContextIndex;
-extern char* gm_CityEntity;
-extern int str_gb_prefix;    
-extern char d3_GroupsPath[]; 
-extern char str_sgebaeude_s_ogr[]; 
-extern char str_amt_calc_zuenfte_could_not_find_a_free_place[]; 
-
 void ReportClientMessage(const char*);
 int gm_RandomMod(int);
 int d3_SelectSceneContext(int, int);
 int d3_TransformPoint(char*, char*, int*);
-void cm_SendCopyEntityData(int a1);
 int amt_SendOfficeCommand(unsigned char, char*, char*, int, int);
 void amt_NotifyOfficeAppointed(void*, unsigned int);
 void amt_NotifyOfficeLost(void*, unsigned int);

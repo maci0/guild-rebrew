@@ -17,12 +17,8 @@ extern char* cut_ActivePlayerEntity;
 extern int cut_CombatActive;
 extern volatile int gm_GameTicks;
 extern char* ch_ContextCharacters[32];
-extern float flt_255_0;
 
-extern float flt_100_0;
-extern double dbl_0_01;
 extern double dbl_0_08;
-extern double dbl_0_25;
 
 char* gm_LookupWeaponSpec(int);
 unsigned int cut_RandMod(unsigned int);
