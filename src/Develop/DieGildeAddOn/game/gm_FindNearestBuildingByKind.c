@@ -3,7 +3,7 @@
 
 #include <math.h>
 
-// SIZE 0x10
+/* SIZE 0x10 */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {

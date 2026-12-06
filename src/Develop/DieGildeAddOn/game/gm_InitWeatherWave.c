@@ -4,7 +4,7 @@
 typedef struct Vec24 {
 	float v[24];
 } Vec24;
-// SIZE 0x60
+/* SIZE 0x60 */
 
 typedef struct Wave {
 	int id;
@@ -17,7 +17,7 @@ typedef struct Wave {
 	float shift[24];
 	float t;
 } Wave;
-// SIZE 0x1f0
+/* SIZE 0x1f0 */
 
 extern int gm_WeatherWave;
 extern float flt_60_0;

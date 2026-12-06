@@ -1,6 +1,6 @@
 #include <string.h>
 
-// SIZE 0x10
+/* SIZE 0x10 */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 struct offer {
@@ -10,7 +10,7 @@ struct offer {
 	char* seller;
 };
 
-// SIZE 0xc
+/* SIZE 0xc */
 struct level {
 	int value;
 	int b;

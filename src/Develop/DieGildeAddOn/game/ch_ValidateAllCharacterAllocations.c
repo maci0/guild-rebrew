@@ -1,5 +1,5 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
-/* ch_ValidateAllCharacterAllocations — drop every entry of a pointer table. */
+/* ch_ValidateAllCharacterAllocations -- drop every entry of a pointer table. */
 
 
 /* ADDRESS: GOLDTL 0x004e7390 */

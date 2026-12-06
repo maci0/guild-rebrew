@@ -16,7 +16,7 @@ typedef struct
 	int list[16];
 	char tail[0xa0];
 } Ent114;
-// SIZE 0x114
+/* SIZE 0x114 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

@@ -7,7 +7,7 @@ typedef struct
 {
 	int v[0x20];
 } Body20;
-// SIZE 0x80
+/* SIZE 0x80 */
 
 /* ADDRESS: GOLDDE 0x004b45e0 */
 void cm_SendAdjustResourceSlots(Body20* source)

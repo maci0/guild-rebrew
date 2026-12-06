@@ -3,7 +3,7 @@ typedef struct Seq {
 	char pad4[0xb0 - 4];
 	int xb0;
 } Seq;
-// SIZE 0xb4
+/* SIZE 0xb4 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

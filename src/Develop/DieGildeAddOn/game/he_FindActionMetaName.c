@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-// SIZE 0x20
+/* SIZE 0x20 */
 typedef struct {
 	int kind;
 	char name[16];

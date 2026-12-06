@@ -56,7 +56,7 @@ extern int g_save_extra_field;
  * production slots, worker assignments, and field states
  * for graveyard buildings. */
 
-/* ls_LoadEntities — deserializes the static-entity table from the save
+/* ls_LoadEntities -- deserializes the static-entity table from the save
  * stream.  Reads the header (2-byte id/count slot reused for the per-record
  * id read, 4-byte header field living in the ctx arg slot, extra fields),
  * then loops `header_field` times reading one entity record (0x21c stride)
@@ -65,7 +65,7 @@ extern int g_save_extra_field;
  * Byte-match note: RELOC 2268/2268.  The reference reuses ONE local slot
  * for the initial 2-byte read and the per-iteration id read (so the C uses a
  * single `id` variable), bounds the loop with `header_field`, and allocates
- * header_field to the dead ctx arg slot (sub esp,0xc — 3 frame dwords). */
+ * header_field to the dead ctx arg slot (sub esp,0xc -- 3 frame dwords). */
 
 extern int g_aux_entity_count; /* 0x101de454 */
 
@@ -96,7 +96,7 @@ int gv_AllocGraveyardField(unsigned char* field);
 extern int g_field_worker_count[4];
 extern int g_field_entry_count[4];
 
-// SIZE 0x24
+/* SIZE 0x24 */
 typedef struct {
 	int id;           /* 0x00 */
 	int type;         /* 0x04 */
@@ -2262,7 +2262,7 @@ int ls_LoadEntities(void* ctx)
 extern int g_file_version; /* 0x1002d4ec */
 
 
-/* ls_LoadTownData — two-phase save load.  Phase 1 walks the per-player
+/* ls_LoadTownData -- two-phase save load.  Phase 1 walks the per-player
  * building-slot table (0x1009b768, stride 0x2a90): 4 header dwords, then
  * `count` (default 0x3e) records of 0x80 bytes.  Phase 2 walks the town
  * records (0x100a8c88, stride 0x2f4) with name/timestamps/flags/population/
@@ -2271,7 +2271,7 @@ extern int g_file_version; /* 0x1002d4ec */
  * Byte-match note: RELOC, 1361/1361.  The
  * count-read is MSVC6-split: `&count` lands in the dead file-arg slot
  * (lea [esp+0x18]) while the phase-1 loop bound reloads the 0x3e copy at
- * [esp+0x10] — the read value is dead, exactly as in the reference build.
+ * [esp+0x10] -- the read value is dead, exactly as in the reference build.
  * Phase 1 needs the derived-sub-pointer forms (`hdr = ptr - 8`,
  * `r = inner - 8`) so MSVC6 folds them back into single-base lea [ebx-8]/
  * [edi-8] addressing instead of normalizing extra induction bases; the
@@ -2607,17 +2607,17 @@ int ls_LoadRelationships(void* stream_ctx)
 }
 
 
-// RELOC, 491/491. The entity loop indexes from the record base (rec = entity_cursor -
-// 0x170, positive offsets) so msvc6 keeps the address CSE out of the
-// null-check; with entity_cursor-relative negative offsets it hoists `lea [esi-4]` above
-// the `je` and shifts every following byte (187/491).
-// The list walks need both the target'record_cursor copy-propagation and its eax/ecx
-// roles, and those are two separate decisions. Guarding on node'record_cursor successor
-// then walking a second cursor (nxt) that is seeded from node and written
-// back at the end gives `mov ecx,eax` + `mov eax,[ecx+0x3f]`; walking node
-// itself gives the same shape with the registers swapped (461/491), and the
-// original do/while over nxt copy-propagates into `mov eax,[eax+0x3f]`
-// (488/491). Probed in .scratch/pv3/w3-w6.c.
+/* RELOC, 491/491. The entity loop indexes from the record base (rec = entity_cursor - */
+/* 0x170, positive offsets) so msvc6 keeps the address CSE out of the */
+/* null-check; with entity_cursor-relative negative offsets it hoists `lea [esi-4]` above */
+/* the `je` and shifts every following byte (187/491). */
+/* The list walks need both the target'record_cursor copy-propagation and its eax/ecx */
+/* roles, and those are two separate decisions. Guarding on node'record_cursor successor */
+/* then walking a second cursor (nxt) that is seeded from node and written */
+/* back at the end gives `mov ecx,eax` + `mov eax,[ecx+0x3f]`; walking node */
+/* itself gives the same shape with the registers swapped (461/491), and the */
+/* original do/while over nxt copy-propagates into `mov eax,[eax+0x3f]` */
+/* (488/491). Probed in .scratch/pv3/w3-w6.c. */
 
 /* ADDRESS: SERVERDE 0x10012d60 */
 unsigned int ls_ID2Ptr(void)

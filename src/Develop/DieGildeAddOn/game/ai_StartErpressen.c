@@ -9,7 +9,7 @@ typedef struct Msg {
 	int d;
 	float f;
 } Msg;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 int ai_SelectPrivTarget(int a1, int a2, int a3, Msg* a, Msg* b);
 

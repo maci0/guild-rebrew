@@ -4,7 +4,7 @@ int cm_SendSetHE(int, char*);
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-// SIZE 0x10
+/* SIZE 0x10 */
 struct POLITICIANS_SLOT {
 	int a;
 	int b;

@@ -11,7 +11,7 @@ extern char gm_BardEventEntries[];
 
 /* Return the selected bard-event record, or zero for an invalid index. */
 
-// gm_GetBardEventEntry: if((unsigned short)a < 0x33) return VA_664480 + (a&0xffff)*0x30; return 0.
+/* gm_GetBardEventEntry: if((unsigned short)a < 0x33) return VA_664480 + (a&0xffff)*0x30; return 0. */
 
 /* ADDRESS: GOLD 0x004ac1e0 */
 /* ADDRESS: GOLDTL 0x004ac300 */

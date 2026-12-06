@@ -5,7 +5,7 @@ typedef struct
 	float b;
 	int c;
 } S0c;
-// SIZE 0xc
+/* SIZE 0xc */
 
 extern float flt_0_0;
 

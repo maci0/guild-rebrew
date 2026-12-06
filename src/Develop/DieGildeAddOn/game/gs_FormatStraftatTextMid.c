@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* The caller (0x4f56b0) copies 0x2d bytes onto the stack: 11 dwords + 1 byte. */
-// SIZE 0x2d
+/* SIZE 0x2d */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct tag_req_2d {
 	char raw[0x2d];

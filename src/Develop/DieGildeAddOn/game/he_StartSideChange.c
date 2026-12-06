@@ -4,7 +4,7 @@
 typedef struct {
 	short w[7];
 } Rec14;
-// SIZE 0xe
+/* SIZE 0xe */
 
 int cm_SendSetHE(int, char*);
 

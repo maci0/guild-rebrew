@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #pragma pack(2)
-// SIZE 0xe
+/* SIZE 0xe */
 struct pos14 {
 	int a;
 	int b;

@@ -4,7 +4,7 @@ int plt_FindCoveringPlant(char* base, int x, int y);
 /* Plant records (TANNE, BUCHE, EICHE) and a zero-id terminator, walked by
  * plt_FindPlantInfo.  A struct object 8-aligns this TU's .data, which the
  * reference shows (four zero bytes at 0x1002d874). */
-// SIZE 0x46
+/* SIZE 0x46 */
 typedef struct {
 	unsigned short id;   /* +0x00 */
 	char name[0x40];     /* +0x02 */

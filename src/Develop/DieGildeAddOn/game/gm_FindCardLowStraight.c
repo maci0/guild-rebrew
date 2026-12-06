@@ -6,12 +6,12 @@ typedef struct Card {
 	int b;
 	int c;
 } Card;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 typedef struct Hand {
 	int c[5];
 } Hand;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 #include "Develop/client_types.h"
 extern Card_1007ce0 gm_CardGameSlots[24];

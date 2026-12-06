@@ -6,7 +6,7 @@
 #include "Develop/DieGildeAddOn/game/event_deal.h"
 
 #pragma pack(1)
-// SIZE 0x1e
+/* SIZE 0x1e */
 typedef struct {
 	int id;
 	EVENT_DEAL* deal;
@@ -15,7 +15,7 @@ typedef struct {
 	Pos14 pos;
 } Entry;
 
-// SIZE 0x21d
+/* SIZE 0x21d */
 typedef struct {
 	int width;
 	char pad4[0x31 - 4];
@@ -26,7 +26,7 @@ typedef struct {
 } Summary;
 #pragma pack()
 
-// SIZE 0x98
+/* SIZE 0x98 */
 typedef struct {
 	int count;
 	int ids[36];

@@ -17,7 +17,7 @@ typedef struct Ent {
 	int slots;
 	char pad178[0x21c - 0x178];
 } Ent;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 extern pos14_7f4c00 gm_GameTime;
 extern int gm_GameTimeHour;

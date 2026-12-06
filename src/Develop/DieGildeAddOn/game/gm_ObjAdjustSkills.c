@@ -1,7 +1,7 @@
 
 
 
-// SIZE 0xf8
+/* SIZE 0xf8 */
 typedef struct {
 	int h0;
 	unsigned char kind;

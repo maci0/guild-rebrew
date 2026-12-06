@@ -8,7 +8,7 @@ typedef struct
 {
 	int v[0x12];
 } CUTSCENE_READY_BODY;
-// SIZE 0x48
+/* SIZE 0x48 */
 
 /* ADDRESS: GOLDDE 0x004b42a0 */
 void cm_RequestCutsceneReady(CUTSCENE_READY_BODY* body)

@@ -1,6 +1,6 @@
 #include "Develop/Unassigned/unassigned.h"
 
-// ch_DestroyAllCharacters — clear node table 0x1468ae0..0x14696e0.
+/* ch_DestroyAllCharacters -- clear node table 0x1468ae0..0x14696e0. */
 
 int ch_DestroyCharacter(int);
 

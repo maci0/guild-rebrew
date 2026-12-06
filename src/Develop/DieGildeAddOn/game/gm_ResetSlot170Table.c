@@ -10,13 +10,13 @@ typedef struct
 	float s[3];
 	char pad[0x15c];
 } Slot170;
-// SIZE 0x170
+/* SIZE 0x170 */
 
 typedef struct
 {
 	char b[14];
 } Blob14;
-// SIZE 0xe
+/* SIZE 0xe */
 
 #include "Develop/client_types.h"
 extern Slot170_7731b8 gm_CannonTowers[8];

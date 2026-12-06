@@ -3,7 +3,7 @@
 extern char* gm_CityEntity;
 
 #pragma pack(2)
-// SIZE 0xe
+/* SIZE 0xe */
 struct pos14 {
 	int a;
 	int b;
@@ -12,7 +12,7 @@ struct pos14 {
 };
 #pragma pack()
 
-// SIZE 0xf8
+/* SIZE 0xf8 */
 struct msg {
 	int f0;
 	char b4;
@@ -29,7 +29,7 @@ struct msg {
 	char pad5[0x9b];
 };
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 

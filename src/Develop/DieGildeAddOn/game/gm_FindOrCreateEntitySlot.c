@@ -8,13 +8,13 @@ typedef struct {
 	int f4;
 	char pad8[0x24];
 } ent2c;
-// SIZE 0x2c
+/* SIZE 0x2c */
 
 typedef struct {
 	char pad0[0x94];
 	ent2c slots[16];
 } rec35c;
-// SIZE 0x3d4
+/* SIZE 0x3d4 */
 
 /* ADDRESS: GOLDDE 0x004bc260 */
 ent2c* gm_FindOrCreateEntitySlot(rec35c* rec, char* e)

@@ -9,13 +9,13 @@ typedef struct Blk24 {
 	int d;
 	float f;
 } Blk24;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 typedef struct F8 {
 	int mask;
 	int b;
 } F8;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 extern float flt_5000_0;
 extern float flt_1250_0;

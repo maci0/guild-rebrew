@@ -12,13 +12,13 @@ typedef struct Blk24 {
 	int d;
 	float f;
 } Blk24;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 typedef struct F8 {
 	int mask;
 	int b;
 } F8;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 unsigned short gm_RandomMod(int n);
 int ai_FindEntityInFavorRange(char* p, int kind, F8 f, int c, float r, int* out);

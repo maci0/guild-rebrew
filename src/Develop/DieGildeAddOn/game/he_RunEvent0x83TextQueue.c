@@ -1,7 +1,7 @@
 
 
 
-// SIZE 0x10
+/* SIZE 0x10 */
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct step {
 	int when;
@@ -11,7 +11,7 @@ struct step {
 	int msg;
 };
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 

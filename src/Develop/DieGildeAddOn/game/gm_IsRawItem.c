@@ -6,7 +6,7 @@ typedef struct
 	char type;
 	char name[0x40];
 } Name41;
-// SIZE 0x41
+/* SIZE 0x41 */
 
 extern char* lpObjektePROT;
 

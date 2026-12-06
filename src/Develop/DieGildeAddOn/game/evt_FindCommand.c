@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-// SIZE 0x4c
+/* SIZE 0x4c */
 typedef struct {
 	char name[0x4c];
 } Var;

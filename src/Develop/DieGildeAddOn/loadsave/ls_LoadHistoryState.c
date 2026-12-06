@@ -1,10 +1,10 @@
-// SIZE 0x8
+/* SIZE 0x8 */
 typedef struct {
 	int a;
 	int b;
 } Pair;
 
-// SIZE 0x44
+/* SIZE 0x44 */
 typedef struct {
 	int count;
 	Pair pairs[8];

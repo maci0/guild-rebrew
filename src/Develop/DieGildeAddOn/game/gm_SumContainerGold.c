@@ -1,5 +1,5 @@
 
-// gm_SumContainerGold — sum [n+0xe] over iteration.
+/* gm_SumContainerGold -- sum [n+0xe] over iteration. */
 
 int gm_QueryEntities(int, int, int, int);
 void* gm_NextEntityQueryMatch(void);

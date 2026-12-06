@@ -8,7 +8,7 @@ typedef struct {
 	char f20;
 	char pad2[3];
 } rec24;
-// SIZE 0x24
+/* SIZE 0x24 */
 
 extern signed char gm_SelectedMissionIndex;
 extern char gm_MissionJobs[];

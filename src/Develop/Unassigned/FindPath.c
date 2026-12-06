@@ -2,14 +2,14 @@ extern int ch_PathUseForwardSearch;
 extern int ch_PathGridMask;
 extern int ch_PathGridShift;
 
-// SIZE 0xc
+/* SIZE 0xc */
 struct path_421350 {
 	int n;
 	int max;
 	unsigned char* cells;
 };
 
-// SIZE 0x1c
+/* SIZE 0x1c */
 struct PATH_CELL_REF {
 	char pad0[0x1a];
 	unsigned short prev;

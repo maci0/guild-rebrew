@@ -1,4 +1,4 @@
-// SIZE 0x58
+/* SIZE 0x58 */
 #include "Develop/DieGildeAddOn/game/entity_table_entry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"

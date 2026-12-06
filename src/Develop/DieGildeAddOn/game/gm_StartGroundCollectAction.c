@@ -5,7 +5,7 @@
 typedef struct {
 	int v[9];
 } blk24;
-// SIZE 0x24
+/* SIZE 0x24 */
 
 extern blk24 ch_PickupAnimName;
 

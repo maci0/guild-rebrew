@@ -1,5 +1,5 @@
 /* Each record stores a kind and nine float adjustments (40 bytes). */
-// SIZE 0x28
+/* SIZE 0x28 */
 struct TypeAdjustment {
     int kind;
     float adjustments[9];

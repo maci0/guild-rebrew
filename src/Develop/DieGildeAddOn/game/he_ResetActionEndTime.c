@@ -8,7 +8,7 @@ typedef struct {
 	unsigned short fc;
 } HE_END_TIME_REC;
 #pragma pack(pop)
-// SIZE 0xe
+/* SIZE 0xe */
 
 void he_ResetActionEndTime(char* a1)
 {

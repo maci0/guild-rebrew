@@ -1,7 +1,7 @@
 
 
 
-// SIZE 0x18
+/* SIZE 0x18 */
 typedef struct {
 	unsigned char c0;
 	char pad1[3];
@@ -9,7 +9,7 @@ typedef struct {
 	char pad8[0x10];
 } rec18;
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 

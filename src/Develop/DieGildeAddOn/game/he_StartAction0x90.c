@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-// SIZE 0xf8
+/* SIZE 0xf8 */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct msg {
@@ -22,7 +22,7 @@ struct msg {
 	char pad64[0x94];
 };
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 

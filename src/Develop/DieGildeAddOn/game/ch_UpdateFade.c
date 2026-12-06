@@ -6,13 +6,13 @@ typedef struct Col {
 	unsigned char c;
 	unsigned char d;
 } Col;
-// SIZE 0x4
+/* SIZE 0x4 */
 
 typedef struct {
 	char* ent;
 	char pad4[0x7c];
 } Hit;
-// SIZE 0x80
+/* SIZE 0x80 */
 
 typedef struct {
 	char pad0[0xc];
@@ -24,7 +24,7 @@ typedef struct {
 	char pad34[0x50 - 0x34];
 	float start;
 } Fade;
-// SIZE 0x54
+/* SIZE 0x54 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

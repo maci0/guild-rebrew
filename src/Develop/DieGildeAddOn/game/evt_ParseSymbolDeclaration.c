@@ -1,6 +1,6 @@
 #include <string.h>
 
-// SIZE 0x64
+/* SIZE 0x64 */
 #include "Develop/DieGildeAddOn/game/script_token_kinds.h"
 struct tok_425fe0 {
 	int type;

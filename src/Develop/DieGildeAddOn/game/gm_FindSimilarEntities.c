@@ -10,9 +10,9 @@ typedef struct Query {
 	char name[0x20];
 	char pad3c[0x50 - 0x3c];
 } Query;
-// SIZE 0x50
+/* SIZE 0x50 */
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

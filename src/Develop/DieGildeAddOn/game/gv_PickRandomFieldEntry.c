@@ -7,7 +7,7 @@ typedef struct
 	int id;
 	char pad[0x40];
 } Rec44;
-// SIZE 0x44
+/* SIZE 0x44 */
 
 
 int cm_GetBuildingStatCount(unsigned char* e);

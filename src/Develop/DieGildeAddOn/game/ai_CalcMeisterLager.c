@@ -10,12 +10,12 @@
 #define MEISTER_FLAGS(master) (*(int*) ((master) + 0x1b4))
 #endif
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-// 0x100dc20 is one 0xb00-byte block (owner, light count at +0x18, lights at
-// +0x300); declaring it as one struct makes the light copy reload the count
-// after each store, as the reference does.
+/* 0x100dc20 is one 0xb00-byte block (owner, light count at +0x18, lights at */
+/* +0x300); declaring it as one struct makes the light copy reload the count */
+/* after each store, as the reference does. */
 
 #pragma pack(push, 1)
-// SIZE 0x43
+/* SIZE 0x43 */
 typedef struct {
 	unsigned short id;
 	char pad2[0x1a];
@@ -23,13 +23,13 @@ typedef struct {
 	char pad20[0x23];
 } Slot;
 
-// SIZE 0x41
+/* SIZE 0x41 */
 typedef struct {
 	unsigned char kind;
 	char pad1[0x40];
 } Kind;
 
-// SIZE 0x24d
+/* SIZE 0x24d */
 typedef struct {
 	char pad0[0x247];
 	unsigned char level;

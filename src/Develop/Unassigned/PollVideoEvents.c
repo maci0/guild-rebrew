@@ -1,7 +1,7 @@
 #include "Develop/Unassigned/unassigned.h"
 typedef struct Events Events;
 
-// SIZE 0x34
+/* SIZE 0x34 */
 typedef struct {
 	void* m[8];
 	long (__stdcall* GetEvent)(Events* self, long* code, long* p1, long* p2, long timeout);
@@ -9,7 +9,7 @@ typedef struct {
 	long (__stdcall* FreeEventParams)(Events* self, long code, long p1, long p2);
 } EventsVtbl;
 
-// SIZE 0x4
+/* SIZE 0x4 */
 struct Events {
 	EventsVtbl* vtbl;
 };

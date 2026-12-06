@@ -8,7 +8,7 @@ typedef struct
 	int c;
 	short d;
 } Blob14;
-// SIZE 0xe
+/* SIZE 0xe */
 #pragma pack(pop)
 
 extern Blob14 gm_LastCityPopTime;

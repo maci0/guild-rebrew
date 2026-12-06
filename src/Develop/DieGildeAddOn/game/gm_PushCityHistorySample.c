@@ -10,7 +10,7 @@ typedef struct
 	int d;
 	int e;
 } CITY_HISTORY_SAMPLE;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 #include "Develop/client_types.h"
 extern GRAPH_SAMPLE gm_CityHistorySamples[16];

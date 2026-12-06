@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Unassigned/unassigned.h"
 
-// gm_PauseGameSimulation — tb_SetCallbackPaused(0x5315f0, 1); for table: if(n && !([n+0x8c]&4)) ch_SetObjectAnimationPaused(n, 1).
+/* gm_PauseGameSimulation -- tb_SetCallbackPaused(0x5315f0, 1); for table: if(n && !([n+0x8c]&4)) ch_SetObjectAnimationPaused(n, 1). */
 
 int tb_SetCallbackPaused(int, int);
 int ch_SetObjectAnimationPaused(void*, int);

@@ -17,7 +17,7 @@ typedef struct {
 	float f38;
 	char pad3c[0x44];
 } slot80;
-// SIZE 0x80
+/* SIZE 0x80 */
 
 char* gm_FindSlotById(int, int);
 

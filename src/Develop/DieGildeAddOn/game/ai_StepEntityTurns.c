@@ -1,10 +1,10 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct
 {
 	unsigned short id;

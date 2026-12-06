@@ -6,7 +6,7 @@ typedef struct Small3i {
 	int a;
 	int b;
 } Small3i;
-// SIZE 0xc
+/* SIZE 0xc */
 
 extern char str_stammtisch_join_AI_Plr[];
 extern char str_stammtisch_leave_AI_Plr[];

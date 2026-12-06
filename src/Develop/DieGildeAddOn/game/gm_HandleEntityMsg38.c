@@ -7,7 +7,7 @@ typedef struct Rec {
 	char type;
 	char pad1[0x40];
 } Rec;
-// SIZE 0x41
+/* SIZE 0x41 */
 #pragma pack(pop)
 
 

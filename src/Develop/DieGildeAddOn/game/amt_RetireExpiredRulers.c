@@ -15,7 +15,7 @@ struct HISTORICAL_OFFICE_SLOT {
 	int id;
 	int pad[4];
 };
-// SIZE 0x18
+/* SIZE 0x18 */
 
 
 /* ADDRESS: GOLD 0x004ace40 */

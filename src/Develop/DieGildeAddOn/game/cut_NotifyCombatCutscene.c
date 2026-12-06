@@ -13,7 +13,7 @@ typedef struct Stats {
 	int xb0;
 	char* xb4;
 } Stats;
-// SIZE 0xb8
+/* SIZE 0xb8 */
 
 extern char* g_14a9aa8;
 extern char* g_14a9ab4;
@@ -29,9 +29,9 @@ int cut_GetBuildingCombatType(int);
 void io_FormatTextBuffer(char*, int, ...);
 void he_SendCmdMessage(char*, char*, char*, char*);
 
-// Sends the two parties of a transfer (+0x34, +0x38) their message pair,
-// chosen by the flag byte at +0x7c (1, 2 or 4). With flag 1 set, every
-// listed record (+0x100, -1 = none) must exist and hold a positive total.
+/* Sends the two parties of a transfer (+0x34, +0x38) their message pair, */
+/* chosen by the flag byte at +0x7c (1, 2 or 4). With flag 1 set, every */
+/* listed record (+0x100, -1 = none) must exist and hold a positive total. */
 
 /* ADDRESS: GOLDTL 0x004d74b0 */
 /* ADDRESS: GOLDDE 0x004c4400 */

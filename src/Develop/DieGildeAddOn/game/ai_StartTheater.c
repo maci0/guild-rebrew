@@ -1,4 +1,4 @@
-// SIZE 0x24c
+/* SIZE 0x24c */
 typedef struct Kind {
 	unsigned char type;
 	char pad1[0x246];

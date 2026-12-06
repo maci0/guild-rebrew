@@ -5,7 +5,7 @@ __declspec(dllimport) int __stdcall DestroyWindow(void* hwnd);
 
 typedef struct VIDEO_CONTROL VIDEO_CONTROL;
 
-// SIZE 0x28
+/* SIZE 0x28 */
 typedef struct {
 	void* fn[10];
 } VIDEO_CONTROL_VTBL;

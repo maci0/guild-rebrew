@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 struct s_7f4ca0 {
 	unsigned short id;
 	char kind;

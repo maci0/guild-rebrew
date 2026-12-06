@@ -11,7 +11,7 @@ typedef struct Ent {
 	char ready;
 	char pad167[0x21c - 0x167];
 } Ent;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 
 int gm_RandomMod(int);

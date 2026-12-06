@@ -6,7 +6,7 @@
 typedef struct {
 	short v[7];
 } stamp14;
-// SIZE 0xe
+/* SIZE 0xe */
 
 extern char he_ActionNames[];
 

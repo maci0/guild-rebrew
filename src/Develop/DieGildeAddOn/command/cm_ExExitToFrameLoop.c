@@ -1,5 +1,5 @@
 
-// cm_ExExitToFrameLoop — main_ExitToFrameHandler(0x53bd80); if(arg2) *arg2=1; return 0.
+/* cm_ExExitToFrameLoop -- main_ExitToFrameHandler(0x53bd80); if(arg2) *arg2=1; return 0. */
 
 int main_ExitToFrameHandler(int);
 

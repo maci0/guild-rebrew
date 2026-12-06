@@ -7,7 +7,7 @@ typedef struct
 {
 	int v[0x20];
 } Body20;
-// SIZE 0x80
+/* SIZE 0x80 */
 
 /* ADDRESS: GOLDDE 0x004b2880 */
 void cm_SendLoadChunk(Body20* data)

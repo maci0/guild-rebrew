@@ -52,7 +52,7 @@ int ch_AdjustHeightToGround(char* ev)
 }
 
 /* Pair list walked by ch_DownsamplePath. count at +0, bytes at +8. */
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct PathPt {
 	unsigned char x;
 	unsigned char y;

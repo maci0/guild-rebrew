@@ -6,7 +6,7 @@ typedef struct Ent {
 	unsigned char x168;
 	char pad169[0x21c - 0x169];
 } Ent;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 typedef struct Rec18 {
 	int x0;
@@ -14,7 +14,7 @@ typedef struct Rec18 {
 	unsigned char x8;
 	char pad9[0xf];
 } Rec18;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 int amt_GetRoleTemplate(int idx, Rec18* out);
 int amt_CollectOfficeSlotsByGroup(int k, int max, Rec18* out);

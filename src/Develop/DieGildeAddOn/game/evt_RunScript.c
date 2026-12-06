@@ -3,7 +3,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-// SIZE 0x84
+/* SIZE 0x84 */
 #include "Develop/DieGildeAddOn/game/script_flags.h"
 struct log_428230 {
 	int shown;

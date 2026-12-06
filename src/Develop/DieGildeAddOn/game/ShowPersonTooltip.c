@@ -1,6 +1,6 @@
 #include <string.h>
 
-// SIZE 0x38
+/* SIZE 0x38 */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct sel {

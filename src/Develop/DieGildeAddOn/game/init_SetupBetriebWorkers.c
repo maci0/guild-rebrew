@@ -3,7 +3,7 @@
 
 
 #pragma pack(push, 1)
-// SIZE 0x29
+/* SIZE 0x29 */
 typedef struct {
 	unsigned char office;
 	int id;
@@ -11,7 +11,7 @@ typedef struct {
 	unsigned short slot;
 } Player;
 
-// SIZE 0x24d
+/* SIZE 0x24d */
 typedef struct {
 	unsigned char kind;
 	char pad1[0x22f];
@@ -19,19 +19,19 @@ typedef struct {
 	char pad231[0x1c];
 } Office;
 
-// SIZE 0x6
+/* SIZE 0x6 */
 typedef struct {
 	char pad0[2];
 	int id;
 } Site;
 #pragma pack(pop)
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
 
-// SIZE 0x8
+/* SIZE 0x8 */
 typedef struct {
 	char pad0[4];
 	int id;

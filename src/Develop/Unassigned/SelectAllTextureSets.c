@@ -2,7 +2,7 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-// SIZE 0xcc
+/* SIZE 0xcc */
 struct query_40f4b0 {
 	char name[0x40];
 	char found[0x80];

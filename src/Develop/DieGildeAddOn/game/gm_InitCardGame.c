@@ -6,7 +6,7 @@
 
 #include "Develop/client_types.h"
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	char f0[2];
 	char state;
@@ -19,14 +19,14 @@ typedef struct {
 	char first[0x1dc];
 } Player;
 
-// SIZE 0x34
+/* SIZE 0x34 */
 typedef struct {
 	Player* player;
 	int portrait;
 	char pad[0x2c];
 } Seat;
 
-// SIZE 0xc0
+/* SIZE 0xc0 */
 typedef struct {
 	int f0;
 	char* owner;

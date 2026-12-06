@@ -4,7 +4,7 @@ typedef struct
 	char used;
 	char pad[0x2f3];
 } TOWN_RECORD_2F4;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;

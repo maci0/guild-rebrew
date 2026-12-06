@@ -16,7 +16,7 @@ typedef struct
 } Packed15;
 
 #pragma pack(pop)
-// SIZE 0xf
+/* SIZE 0xf */
 
 /* ADDRESS: GOLDDE 0x004b3c60 */
 int cm_SendExecuteOffice(char* data)

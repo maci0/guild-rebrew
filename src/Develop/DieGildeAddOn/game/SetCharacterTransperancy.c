@@ -4,7 +4,7 @@
 
 #include <string.h>
 
-// SIZE 0x4
+/* SIZE 0x4 */
 typedef struct {
 	unsigned char a;
 	unsigned char b;

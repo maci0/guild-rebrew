@@ -6,7 +6,7 @@
 #include "Develop/client_types.h"
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

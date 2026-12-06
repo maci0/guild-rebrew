@@ -6,7 +6,7 @@
 
 
 
-// SIZE 0x8
+/* SIZE 0x8 */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/cm_clear_evidence_link_cmd.h"

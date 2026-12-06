@@ -7,7 +7,7 @@ struct CUT_STATUS_SLOT {
 	unsigned char flag;
 	char pad9[0x213];
 };
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 extern struct CUT_STATUS_SLOT g_9b4bc0[32];
 

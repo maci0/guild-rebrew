@@ -1,6 +1,6 @@
 #include <string.h>
 
-// SIZE 0x50
+/* SIZE 0x50 */
 typedef struct {
 	int a;
 	int size;
@@ -12,7 +12,7 @@ typedef struct {
 	int pad3c[5];
 } Req;
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 

@@ -9,13 +9,13 @@ typedef struct {
 	int minute;
 	unsigned short x;
 } Clock;
-// SIZE 0xe
+/* SIZE 0xe */
 
 typedef struct {
 	char pad0[0x27];
 	unsigned short x27;
 } Home;
-// SIZE 0x29
+/* SIZE 0x29 */
 #pragma pack(pop)
 
 typedef struct {
@@ -23,7 +23,7 @@ typedef struct {
 	Home* home;
 	char pad170[0xac];
 } Player;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"

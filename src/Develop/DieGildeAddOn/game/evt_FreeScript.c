@@ -1,7 +1,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <string.h>
 
-// SIZE 0x30
+/* SIZE 0x30 */
 struct EVT_SYMBOL {
 	char pad0[0x2c];
 	void* data;

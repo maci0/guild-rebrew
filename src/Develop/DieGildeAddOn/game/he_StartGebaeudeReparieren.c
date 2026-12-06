@@ -2,7 +2,7 @@
 
 #include "Develop/client_types.h"
 
-// SIZE 0xc4
+/* SIZE 0xc4 */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 struct unit {
 	char pad0[8];
@@ -21,7 +21,7 @@ struct unit {
 	char padc6[2];
 };
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 

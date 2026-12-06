@@ -9,7 +9,7 @@ typedef struct
 	int v;
 	char pad[3];
 } Msg0c;
-// SIZE 0xc
+/* SIZE 0xc */
 #pragma pack(pop)
 
 #include "Develop/DieGildeAddOn/game/game_law_record.h"

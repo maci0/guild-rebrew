@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"

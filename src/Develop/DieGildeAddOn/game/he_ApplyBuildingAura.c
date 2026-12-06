@@ -1,6 +1,6 @@
 #include <math.h>
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-// SIZE 0x58
+/* SIZE 0x58 */
 typedef struct {
 	char pad0[0x4c];
 	float x;
@@ -9,7 +9,7 @@ typedef struct {
 } Pos57aa;
 
 #pragma pack(push, 1)
-// SIZE 0xa9
+/* SIZE 0xa9 */
 typedef struct {
 	unsigned char office;
 	char pad1[0x26];
@@ -19,14 +19,14 @@ typedef struct {
 	char pad65[0x44];
 } Bld57aa;
 
-// SIZE 0x24d
+/* SIZE 0x24d */
 typedef struct {
 	unsigned char kind;
 	char pad1[0x24c];
 } Office57aa;
 #pragma pack(pop)
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	unsigned short id;
 	unsigned char type;
@@ -49,7 +49,7 @@ void he_ResolveAccidentOutcome(int, Unit57aa*, Unit57aa*, Bld57aa*, int, int);
 void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct {
 	float x;
 	float y;

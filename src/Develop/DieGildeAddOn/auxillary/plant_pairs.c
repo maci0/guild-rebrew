@@ -4,7 +4,7 @@
 
 /* 0x58 pairs read by plt_TableLookup; a struct
  * array, 8-aligned like the reference (four zero bytes at 0x1002da2c). */
-// SIZE 0x8
+/* SIZE 0x8 */
 typedef struct {
 	int first;
 	int second;

@@ -2,7 +2,7 @@
 
 #include <string.h>
 
-// SIZE 0x2c
+/* SIZE 0x2c */
 typedef struct Rec {
 	int id;
 	int x4;
@@ -11,7 +11,7 @@ typedef struct Rec {
 	char text[0x10];
 } Rec;
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct Table {
 	int n_first;
 	int n_second;

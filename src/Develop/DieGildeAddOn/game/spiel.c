@@ -3054,7 +3054,7 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	char* geb;
 	int count;
 	/* 0x410-byte locals block: 0x400 log buffer + 4 pointer/int slots. */
-	// SIZE 0x410
+	/* SIZE 0x410 */
 	struct {
 		char msg[0x400];
 		char* dest;
@@ -3567,7 +3567,7 @@ void gm_AssignBuildingOwner(unsigned char* building, unsigned short new_owner, u
 #include "building_prototype.h"
 
 #pragma pack(push, 1)
-// SIZE 0x65
+/* SIZE 0x65 */
 typedef struct {
 	unsigned char type;
 	int key;
@@ -3578,13 +3578,13 @@ typedef struct {
 	int placed;
 } Estate;
 
-// SIZE 0xe
+/* SIZE 0xe */
 typedef struct {
 	char pad0[0xa];
 	int id;
 } Link;
 
-// SIZE 0x1d0
+/* SIZE 0x1d0 */
 typedef struct Model {
 	char pad0[0x34];
 	struct Model* body;
@@ -3596,7 +3596,7 @@ typedef struct Model {
 	int visible;
 } Model;
 
-// SIZE 0x43
+/* SIZE 0x43 */
 typedef struct {
 	unsigned short kind;
 	char pad2[8];
@@ -3611,7 +3611,7 @@ typedef struct {
 } Obj;
 #pragma pack(pop)
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	char pad0[2];
 	unsigned char type;
@@ -3624,7 +3624,7 @@ typedef struct {
 	char pad174[0xa8];
 } Entity;
 
-// SIZE 0x170
+/* SIZE 0x170 */
 typedef struct {
 	char pad0[0x165];
 	char busy;
@@ -4907,7 +4907,7 @@ void gm_ShuffleBytes(unsigned char n, unsigned char* arr)
  * delta value for stat variation during entity creation
  * or level-up events. */
 
-//   PROVEN (msvc6: float-cast compare with fcomp [const], shared ternary call)
+/* PROVEN (msvc6: float-cast compare with fcomp [const], shared ternary call) */
 
 /* ADDRESS: GOLDDE 0x004f3f70 */
 /* ADDRESS: SERVERDE 0x10016b60 */
@@ -6748,39 +6748,39 @@ int gm_GetBuildingFoodStock(char* building, void* stock, int producers)
 /* Sums production values across all buildings of a type.
  * Aggregates daily/weekly output for economic reporting. */
 
-//   RELOC 355/355. Four fixes took it from 218: indexing the item table inline
-//   rather than through a `char*` local emits the original's folded
-//   `mov al,[eax+edx]`; the second query result must go to its own local
-//   instead of overwriting `query_result`, because the original keeps the outer query in
-//   esi across the branch; the epilogue multiply order is
-//   `(param2 * g_const_0_01) * total`, which emits fild/fmul/fimul, where the
-//   `(double)` casts emitted fld/fimul/fimul; and the inner call's `query_result+0x14`
-//   load stays inside the argument list, which is what emits the original's
-//   `push eax` / `mov eax,[esi+0x14]` / ... / `push eax` schedule. Hoisting
-//   that load into a local (`qbase`) materialises it into ecx before the
-//   pushes and costs 5 bytes.
-//   The last fix was the whole-function esi/edi role swap that made the hoist
-//   look necessary. It is decided by the OUTER call's first argument: reading
-//   `*query_result` into an `int` local and passing that, instead of passing `*query_result`
-//   directly, puts the query in esi and the cursor in edi as the original has
-//   them, and it also reproduces the original's
-//   `mov dl,[esi+0x12]` / `xor eax,eax` / `mov ax,[esi]` order. The local's
-//   width matters: `unsigned short` emits an `and eax,0xffff` widen and
-//   reorders the two field reads (SIZE_MISMATCH, 167); `int` is exact.
-//   Dead ends measured on the hoisted shape (all 350, register swap right but
-//   schedule wrong): dead-hoist beside the inline load, `register int`,
-//   comma/assignment folded into the argument, address-only and `int*`/`char*`
-//   alias hoists, `((int*) query_result)[5]`, `*(int*)(query_result + 0xa)` in short units, hoisting
-//   the masked id instead, and hoisting the outer call's `obj+0x5d`.
-//   Dead ends on the inline shape (all 343, schedule right but registers
-//   swapped): declaration order (all 10 positions for comp_ptr), `register`
-//   qualifiers on either pointer, swapping the init order of `query_result` and
-//   `comp_ptr` (336), a `volatile int*` inline load (337), `query_result`/`sub`/
-//   `have_query` retyped, a `!=` loop bound, an end-pointer loop bound, and
-//   hoisting `next_comp` above the branch. A redundant `if (query_result != 0)` guard
-//   around the inner call flips the registers but reverts the schedule, and
-//   `query_result == comp_ptr` style dead compares flip them at the cost of a
-//   `sub esp,8` frame and a `have_query` spill.
+/* RELOC 355/355. Four fixes took it from 218: indexing the item table inline */
+/* rather than through a `char*` local emits the original's folded */
+/* `mov al,[eax+edx]`; the second query result must go to its own local */
+/* instead of overwriting `query_result`, because the original keeps the outer query in */
+/* esi across the branch; the epilogue multiply order is */
+/* `(param2 * g_const_0_01) * total`, which emits fild/fmul/fimul, where the */
+/* `(double)` casts emitted fld/fimul/fimul; and the inner call's `query_result+0x14` */
+/* load stays inside the argument list, which is what emits the original's */
+/* `push eax` / `mov eax,[esi+0x14]` / ... / `push eax` schedule. Hoisting */
+/* that load into a local (`qbase`) materialises it into ecx before the */
+/* pushes and costs 5 bytes. */
+/* The last fix was the whole-function esi/edi role swap that made the hoist */
+/* look necessary. It is decided by the OUTER call's first argument: reading */
+/* `*query_result` into an `int` local and passing that, instead of passing `*query_result` */
+/* directly, puts the query in esi and the cursor in edi as the original has */
+/* them, and it also reproduces the original's */
+/* `mov dl,[esi+0x12]` / `xor eax,eax` / `mov ax,[esi]` order. The local's */
+/* width matters: `unsigned short` emits an `and eax,0xffff` widen and */
+/* reorders the two field reads (SIZE_MISMATCH, 167); `int` is exact. */
+/* Dead ends measured on the hoisted shape (all 350, register swap right but */
+/* schedule wrong): dead-hoist beside the inline load, `register int`, */
+/* comma/assignment folded into the argument, address-only and `int*`/`char*` */
+/* alias hoists, `((int*) query_result)[5]`, `*(int*)(query_result + 0xa)` in short units, hoisting */
+/* the masked id instead, and hoisting the outer call's `obj+0x5d`. */
+/* Dead ends on the inline shape (all 343, schedule right but registers */
+/* swapped): declaration order (all 10 positions for comp_ptr), `register` */
+/* qualifiers on either pointer, swapping the init order of `query_result` and */
+/* `comp_ptr` (336), a `volatile int*` inline load (337), `query_result`/`sub`/ */
+/* `have_query` retyped, a `!=` loop bound, an end-pointer loop bound, and */
+/* hoisting `next_comp` above the branch. A redundant `if (query_result != 0)` guard */
+/* around the inner call flips the registers but reverts the schedule, and */
+/* `query_result == comp_ptr` style dead compares flip them at the cost of a */
+/* `sub esp,8` frame and a `have_query` spill. */
 /* ADDRESS: SERVERDE 0x10017f10 */
 int gm_SumBuildingProductionValues(char* obj, int param2)
 {

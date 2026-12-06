@@ -2,7 +2,7 @@ void _cropzeros(void);
 void _forcdecpt(void);
 void _positive(void);
 /* ADDRESS: GOLD 0x005de62f */
-// fcn_005de62f: init 7 function-pointer globals.
+/* fcn_005de62f: init 7 function-pointer globals. */
 
 void InitializeFloatConversionDispatch(void)
 {

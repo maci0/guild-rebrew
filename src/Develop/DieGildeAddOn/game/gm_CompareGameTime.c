@@ -9,7 +9,7 @@ typedef struct
 	int min;
 	int sec;
 } Time;
-// SIZE 0xe
+/* SIZE 0xe */
 #pragma pack(pop)
 
 /* ADDRESS: GOLDDE 0x004ec3f0 */

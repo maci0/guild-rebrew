@@ -8,7 +8,7 @@ typedef struct {
 	char pad4[0x18];
 	int f1c;
 } GM_ACTION_REC;
-// SIZE 0x20
+/* SIZE 0x20 */
 
 
 /* ADDRESS: GOLDDE 0x004a2940 */

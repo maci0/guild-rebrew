@@ -2,7 +2,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #include <string.h>
 
-// SIZE 0x2c
+/* SIZE 0x2c */
 typedef struct {
 	float ox;
 	float oy;

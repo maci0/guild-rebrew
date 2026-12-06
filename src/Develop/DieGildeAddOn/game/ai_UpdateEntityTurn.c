@@ -16,7 +16,7 @@ typedef struct AI_TURN_ENTITY {
 	unsigned int seed;
 	char pad8[0x21c - 8];
 } AI_TURN_ENTITY;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 typedef struct AI_TURN_BUILDING {
 	unsigned char kind;
@@ -27,7 +27,7 @@ typedef struct AI_TURN_BUILDING {
 	unsigned char x5a;
 	char pad5b[0xa9 - 0x5b];
 } AI_TURN_BUILDING;
-// SIZE 0xa9
+/* SIZE 0xa9 */
 
 typedef struct AI_TURN_PROTO {
 	unsigned char kind;
@@ -37,7 +37,7 @@ typedef struct AI_TURN_PROTO {
 	unsigned char x230;
 	char pad231[0x24d - 0x231];
 } AI_TURN_PROTO;
-// SIZE 0x24d
+/* SIZE 0x24d */
 #pragma pack(pop)
 
 extern unsigned char* lpGebaeudePROT;

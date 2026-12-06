@@ -2,20 +2,20 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #pragma pack(push, 1)
-// SIZE 0xa9
+/* SIZE 0xa9 */
 typedef struct {
 	unsigned char office;
 	int id;
 	char pad5[0xa4];
 } Player;
 
-// SIZE 0x24d
+/* SIZE 0x24d */
 typedef struct {
 	unsigned char kind;
 	char pad1[0x222];

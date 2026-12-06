@@ -11,7 +11,7 @@ typedef struct Hdr14 {
 	short xc;
 } Hdr14;
 #pragma pack(pop)
-// SIZE 0xe
+/* SIZE 0xe */
 
 char* he_StartHandlungSearch(int, int, int);
 

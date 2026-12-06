@@ -1,7 +1,7 @@
 #include <stdarg.h>
 #include <string.h>
 
-// SIZE 0x4c
+/* SIZE 0x4c */
 struct cmd_429ed0 {
 	char name[0x20];
 	int nargs;

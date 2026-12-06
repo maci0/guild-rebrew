@@ -1,4 +1,4 @@
-// cm_ChkGraveyardTransfer — set b header; r=gv_MoveSlotEntry(a+0x10); if(b&&!r) b[0]=1.
+/* cm_ChkGraveyardTransfer -- set b header; r=gv_MoveSlotEntry(a+0x10); if(b&&!r) b[0]=1. */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

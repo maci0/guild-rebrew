@@ -1,11 +1,11 @@
 #include <stdlib.h>
 #include <windows.h>
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 typedef struct {
 	char pad0[0x48];
 	signed char count;
@@ -13,13 +13,13 @@ typedef struct {
 } Variant;
 
 #pragma pack(push, 1)
-// SIZE 0x6
+/* SIZE 0x6 */
 typedef struct {
 	char pad0[2];
 	int id;
 } Unit;
 
-// SIZE 0x61
+/* SIZE 0x61 */
 typedef struct {
 	char pad0[0x5d];
 	int home;

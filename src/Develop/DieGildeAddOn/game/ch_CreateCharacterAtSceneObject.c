@@ -1,6 +1,6 @@
 
 
-// SIZE 0x208
+/* SIZE 0x208 */
 typedef struct {
 	char pad0[0x48];
 	int x48;
@@ -8,7 +8,7 @@ typedef struct {
 	struct Figure* owner;
 } Model;
 
-// SIZE 0x241
+/* SIZE 0x241 */
 typedef struct Figure {
 	char pad0[0x2c];
 	int active;

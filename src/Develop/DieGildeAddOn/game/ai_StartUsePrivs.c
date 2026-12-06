@@ -6,7 +6,7 @@ typedef struct Buf18 {
 	int f8;
 	int pad[3];
 } Buf18;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 int ai_SelectPrivTarget(int, int, int, void*, void*);
 

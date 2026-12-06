@@ -10,7 +10,7 @@ extern char gm_EntitySlotTableEnd[];
 
 
 #pragma pack()
-// SIZE 0xe
+/* SIZE 0xe */
 
 
 void cm_SendCopyEntityData(void*);

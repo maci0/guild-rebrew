@@ -13,7 +13,7 @@ typedef struct Ent {
 	unsigned int flags;
 	char pad1b8[0x21c - 0x1b8];
 } Ent;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 extern unsigned short gm_GameTimeHour;
 

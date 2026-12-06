@@ -13,7 +13,7 @@ typedef struct
 	int x15;
 	char pad[3];
 } GV_WORKER_ALLOC_MSG;
-// SIZE 0x1c
+/* SIZE 0x1c */
 #pragma pack(pop)
 
 extern char* gm_CityEntity;

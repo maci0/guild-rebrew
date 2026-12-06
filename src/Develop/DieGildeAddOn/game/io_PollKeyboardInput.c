@@ -78,7 +78,7 @@ extern char io_LastKeyScancode;
 typedef struct DevData DevData;
 
 /* DIDEVICEOBJECTDATA, 0x14 bytes. */
-// SIZE 0x14
+/* SIZE 0x14 */
 struct DevData {
 	unsigned int ofs;
 	unsigned int data;

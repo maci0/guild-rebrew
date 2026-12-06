@@ -1,18 +1,18 @@
 #include "Develop/Unassigned/video_list_node.h"
 struct VIDEO_CTRL_OBJ;
 
-// SIZE 0x20
+/* SIZE 0x20 */
 struct VIDEO_CTRL_VTBL {
 	char pad0[0x1c];
 	long (__stdcall* Run)(struct VIDEO_CTRL_OBJ*);
 };
 
-// SIZE 0x4
+/* SIZE 0x4 */
 struct VIDEO_CTRL_OBJ {
 	struct VIDEO_CTRL_VTBL* vtbl;
 };
 
-// SIZE 0x1c
+/* SIZE 0x1c */
 struct VIDEO_PUMP_MSG {
 	void* hwnd;
 	unsigned int message;

@@ -6,7 +6,7 @@ typedef struct
 	int id;
 	char pad[0x28];
 } Slot2c;
-// SIZE 0x2c
+/* SIZE 0x2c */
 
 typedef struct
 {
@@ -14,7 +14,7 @@ typedef struct
 	Slot2c slots[16];
 	char tail[8];
 } Player35c;
-// SIZE 0x35c
+/* SIZE 0x35c */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

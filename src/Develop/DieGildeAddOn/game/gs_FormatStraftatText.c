@@ -5,7 +5,7 @@ typedef struct
 {
 	char b[0x2d];
 } S2d;
-// SIZE 0x2d
+/* SIZE 0x2d */
 
 int gs_FormatStraftatTextLow(int a, S2d s, int c);
 int gs_FormatStraftatTextMid(int a, S2d s, int c);

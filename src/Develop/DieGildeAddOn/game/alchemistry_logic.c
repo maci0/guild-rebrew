@@ -39,13 +39,13 @@ extern unsigned char g_alchemy_random_table[];
 
 int* ahm_LookupEntityInTable(int);
 
-// SIZE 0x8
+/* SIZE 0x8 */
 typedef struct {
 	int key;
 	int val;
 } PAIR;
 
-// SIZE 0x14
+/* SIZE 0x14 */
 typedef struct {
 	char hdr[8];
 	int key;
@@ -53,7 +53,7 @@ typedef struct {
 	int val;
 } SRC;
 
-// SIZE 0x3c
+/* SIZE 0x3c */
 typedef struct {
 	char hdr[0xc];
 	PAIR entries[6];
@@ -1364,7 +1364,7 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 	int total_size;
 	int entry_size;
 
-	// switch table (103 cases) at 0x1000c864
+	/* switch table (103 cases) at 0x1000c864 */
 #if defined(REBREW_SERVERDE)
 	/* One return per case, in the clients' order: the Processor Pack compiler keeps
 	 * the German flat jump table and block order only in this spelling. */

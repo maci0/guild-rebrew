@@ -4,7 +4,7 @@ typedef struct Kind {
 	unsigned char type;
 	char pad1[0x24c];
 } Kind;
-// SIZE 0x24d
+/* SIZE 0x24d */
 #define BUILDING_PROTOTYPE_ENTITY_CHAR
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 struct BUILDING_SLOT_LIMITS {
@@ -12,7 +12,7 @@ struct BUILDING_SLOT_LIMITS {
 	short pad2;
 	int pad4;
 };
-// SIZE 0x8
+/* SIZE 0x8 */
 
 extern unsigned char* lpGebaeudePROT;
 

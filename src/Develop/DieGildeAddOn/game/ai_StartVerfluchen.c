@@ -4,7 +4,7 @@ typedef struct Kind {
 	unsigned char type;
 	char pad1[0x24c];
 } Kind;
-// SIZE 0x24d
+/* SIZE 0x24d */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern unsigned char* lpGebaeudePROT;
 extern unsigned char* lpGebaeudeINST;

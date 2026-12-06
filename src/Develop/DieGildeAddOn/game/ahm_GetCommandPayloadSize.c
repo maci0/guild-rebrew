@@ -1,6 +1,6 @@
-// Client twin of ahm_GetCommandPayloadSize (SERVER 0x1000c710): payload
-// length by command byte. SIZE covers the 103-entry jump table stored after
-// the code.
+/* Client twin of ahm_GetCommandPayloadSize (SERVER 0x1000c710): payload */
+/* length by command byte. SIZE covers the 103-entry jump table stored after */
+/* the code. */
 
 #include "Develop/DieGildeAddOn/command/command_ids.h"
 /* ADDRESS: GOLDTL 0x004c3a50 */

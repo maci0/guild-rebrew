@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-// SIZE 0x4c
+/* SIZE 0x4c */
 #include "Develop/client_types.h"
 typedef CH_ACTION_DECLARATION Entry;
 

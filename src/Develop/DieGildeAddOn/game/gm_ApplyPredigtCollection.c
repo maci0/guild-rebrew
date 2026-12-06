@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct
 {
 	unsigned short id;

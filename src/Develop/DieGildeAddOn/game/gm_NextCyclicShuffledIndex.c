@@ -1,5 +1,5 @@
 
-// gm_NextCyclicShuffledIndex — out = [0x9afe00 + ([0x772f60] % [0x68bfc8])*4] % a; [0x772f60]++; return out.
+/* gm_NextCyclicShuffledIndex -- out = [0x9afe00 + ([0x772f60] % [0x68bfc8])*4] % a; [0x772f60]++; return out. */
 
 #if defined(REBREW_GOLD)
 #define SHUFFLE_CNT_ADDR 0x6f0db0

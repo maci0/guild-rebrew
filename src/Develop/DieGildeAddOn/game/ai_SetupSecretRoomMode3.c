@@ -4,7 +4,7 @@ typedef struct Ent {
 	char pad2[0x178 - 2];
 	int stock;
 } Ent;
-// SIZE 0x17c
+/* SIZE 0x17c */
 
 
 #include "Develop/DieGildeAddOn/game/spiel.h"

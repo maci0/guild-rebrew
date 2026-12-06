@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-// SIZE 0xb8
+/* SIZE 0xb8 */
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct {
 	int max;

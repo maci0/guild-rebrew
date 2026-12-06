@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	char pad0[0x16c];
 	unsigned char* home;

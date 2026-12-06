@@ -8,7 +8,7 @@ typedef struct Ent {
 	char padb0[0x164 - 0xb0];
 	unsigned char job;
 } Ent;
-// SIZE 0x165
+/* SIZE 0x165 */
 
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"

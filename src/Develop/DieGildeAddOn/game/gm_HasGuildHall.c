@@ -1,6 +1,6 @@
 
 
-// gm_HasGuildHall — boolean gm_GetGuildHall(arg).
+/* gm_HasGuildHall -- boolean gm_GetGuildHall(arg). */
 
 int gm_GetGuildHall(int);
 

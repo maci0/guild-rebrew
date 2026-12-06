@@ -1,7 +1,7 @@
 #include "Develop/Unassigned/unassigned.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* ADDRESS: GOLD 0x00479cc0 */
-// fcn_00479cc0: if(e){ e[0x24]=a; e[0x28]=b; e[0x2c]=a+c; e[0x30]=b+d; }.
+/* fcn_00479cc0: if(e){ e[0x24]=a; e[0x28]=b; e[0x2c]=a+c; e[0x30]=b+d; }. */
 
 void fcn_00479cc0(int a, int b, int c, int d, char* e)
 {

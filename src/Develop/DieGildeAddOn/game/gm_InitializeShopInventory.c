@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #pragma pack(push, 1)
-// SIZE 0x69
+/* SIZE 0x69 */
 typedef struct {
 	char pad0[0x5d];
 	int home;
@@ -8,14 +8,14 @@ typedef struct {
 	int variant;
 } Estate;
 
-// SIZE 0x6
+/* SIZE 0x6 */
 typedef struct {
 	char pad0[2];
 	int id;
 } Shop;
 #pragma pack(pop)
 
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 typedef struct {
 	char pad0[0x2ac];
 	unsigned short buy[16];

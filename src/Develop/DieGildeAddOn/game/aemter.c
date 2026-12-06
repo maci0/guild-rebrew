@@ -38,7 +38,7 @@ typedef struct {
 	unsigned char rank;
 	char pad9[3];
 } OFFICE_PICK;
-// SIZE 0xc
+/* SIZE 0xc */
 
 typedef struct {
 	short lo;

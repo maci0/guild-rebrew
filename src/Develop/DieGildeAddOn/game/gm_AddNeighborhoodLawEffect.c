@@ -2,7 +2,7 @@
 
 
 
-// SIZE 0x24
+/* SIZE 0x24 */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 typedef struct {
 	char pad0[0xc];
@@ -10,7 +10,7 @@ typedef struct {
 	char pad10[0x24 - 0x10];
 } Offer;
 
-// SIZE 0x18
+/* SIZE 0x18 */
 #include "Develop/client_types.h"
 typedef CRIME_GRID_CELL Cell;
 

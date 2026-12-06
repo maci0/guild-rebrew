@@ -6,7 +6,7 @@ typedef struct F8 {
 	int mask;
 	int b;
 } F8;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

@@ -12,7 +12,7 @@ typedef struct
 	int x68[5];
 	char pad7c[0x1a0];
 } Ent21c;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 
 #pragma pack(push, 1)
@@ -25,7 +25,7 @@ typedef struct
 	unsigned int x25;
 	char p29[4];
 } Rec2d;
-// SIZE 0x2d
+/* SIZE 0x2d */
 #pragma pack(pop)
 
 #include "Develop/client_types.h"

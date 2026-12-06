@@ -1,7 +1,7 @@
-// Collects the goods ids of the two id lists (VA_100E760, VA_100E720) into the
-// segment table, then adds each production record's stock to the matching
-// segments. The second list prices its entries by the first list's id at the
-// same index.
+/* Collects the goods ids of the two id lists (VA_100E760, VA_100E720) into the */
+/* segment table, then adds each production record's stock to the matching */
+/* segments. The second list prices its entries by the first list's id at the */
+/* same index. */
 
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
 
@@ -18,7 +18,7 @@ typedef struct Stats {
 	int xb0;
 	char* xb4;
 } Stats;
-// SIZE 0xb8
+/* SIZE 0xb8 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

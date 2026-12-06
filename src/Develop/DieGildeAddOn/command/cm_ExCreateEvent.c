@@ -2,7 +2,7 @@
 
 #include "Develop/client_types.h"
 typedef Msg_aed340 Msg;
-// SIZE 0xf8
+/* SIZE 0xf8 */
 
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

@@ -46,7 +46,7 @@ extern float flt_100_0;
 
 typedef struct { int word[2]; } QUERY_LIMIT;
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	unsigned short id;
 	unsigned char type;
@@ -72,7 +72,7 @@ typedef struct {
 	int min;
 	int sec;
 } Time;
-// SIZE 0xe
+/* SIZE 0xe */
 #pragma pack(pop)
 
 #pragma pack(push, 2)
@@ -1002,7 +1002,7 @@ void gm_CollectPopulationStats(void)
 
 
 #pragma pack(push, 1)
-// SIZE 0xe
+/* SIZE 0xe */
 typedef struct {
 	int x00;             /* +0x00 */
 	unsigned short x04;  /* +0x04 */

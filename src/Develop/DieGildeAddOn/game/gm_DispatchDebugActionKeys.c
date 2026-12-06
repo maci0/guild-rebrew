@@ -13,7 +13,7 @@ typedef struct {
 	int d;
 	float f;
 } Blk24;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 char* gm_LookupEntityRecordById(int);
 int ai_StartGraveyardOwner(int, char*, int, Blk24*, Blk24*);

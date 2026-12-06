@@ -23,7 +23,7 @@ typedef struct Obj {
 typedef struct Player {
 	char name[0x2f4];
 } Player;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 
 Ent* gm_LookupEntityRecordById(int);

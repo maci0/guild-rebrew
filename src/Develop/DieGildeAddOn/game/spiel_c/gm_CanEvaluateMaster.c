@@ -8,7 +8,7 @@ typedef struct Ent {
 	unsigned int seed;
 	char pad8[0x21c - 8];
 } Ent;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_data.h"

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 char str_cut_getrandseed_i[] = "cut_getrandseed: %i";
 extern char str_cut_getrandseed_i[];
-/* cut_GetRandSeed — format a message with the current global string. */
+/* cut_GetRandSeed -- format a message with the current global string. */
 
 int sprintf(char*, char*, ...);
 

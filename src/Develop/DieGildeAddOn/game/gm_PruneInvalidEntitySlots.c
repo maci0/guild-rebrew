@@ -8,7 +8,7 @@ typedef struct
 	int x60;
 	int x64;
 } Sub68;
-// SIZE 0x68
+/* SIZE 0x68 */
 
 typedef struct
 {
@@ -22,7 +22,7 @@ typedef struct
 	void* fn;
 	void* ctx;
 } Slot170;
-// SIZE 0x170
+/* SIZE 0x170 */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"

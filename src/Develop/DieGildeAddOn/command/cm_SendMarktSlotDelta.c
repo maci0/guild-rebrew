@@ -14,7 +14,7 @@ typedef struct {
 	float f38;
 	char pad3c[0x44];
 } slot80;
-// SIZE 0x80
+/* SIZE 0x80 */
 
 #pragma pack(1)
 typedef struct {
@@ -31,7 +31,7 @@ typedef struct {
 	float f2b;
 	char pad2f[0x6d];
 } msg9c;
-// SIZE 0x9c
+/* SIZE 0x9c */
 #pragma pack()
 
 char* gm_FindSlotById(unsigned int, unsigned int);

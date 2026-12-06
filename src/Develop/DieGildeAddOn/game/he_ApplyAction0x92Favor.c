@@ -4,7 +4,7 @@
 extern float g_output_share[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
-// SIZE 0x21c
+/* SIZE 0x21c */
 struct s_7f4ca0 {
 	char pad[2];
 	char kind;

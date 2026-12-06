@@ -7,7 +7,7 @@ typedef struct
 	short extra;
 } ACTION_CLOCK14;
 #pragma pack()
-// SIZE 0xe
+/* SIZE 0xe */
 
 int gm_RandomMod(int code);
 int gm_AddTime(char* sel, int a, int b, int c);

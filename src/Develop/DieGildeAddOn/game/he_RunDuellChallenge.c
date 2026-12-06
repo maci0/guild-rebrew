@@ -1,6 +1,6 @@
 #include "Develop/client_types.h"
 #pragma pack(push, 2)
-// SIZE 0xe
+/* SIZE 0xe */
 
 
 
@@ -9,7 +9,7 @@
 
 #pragma pack(pop)
 
-// SIZE 0x8
+/* SIZE 0x8 */
 typedef struct {
 	unsigned short slot;
 	unsigned char type;
@@ -17,7 +17,7 @@ typedef struct {
 	int id;
 } Entity_54f0c0;
 
-// SIZE 0xb8
+/* SIZE 0xb8 */
 typedef struct {
 	char pad0[0x52];
 	pos14_7f4c00 stamp;

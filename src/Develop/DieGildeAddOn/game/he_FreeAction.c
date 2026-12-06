@@ -1,6 +1,6 @@
 #include <string.h>
 
-// SIZE 0xc
+/* SIZE 0xc */
 struct slot {
 	void* obj;
 	int ctl;

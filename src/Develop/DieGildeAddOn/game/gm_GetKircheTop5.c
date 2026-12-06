@@ -11,7 +11,7 @@ typedef struct
 	int x1ac;
 	char pad1b0[0x6c];
 } Ent21c;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 

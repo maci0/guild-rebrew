@@ -7,7 +7,7 @@ typedef struct
 	char type;
 	char pad[0x24c];
 } Tile;
-// SIZE 0x24d
+/* SIZE 0x24d */
 
 
 /* ADDRESS: GOLDDE 0x004c23a0 */

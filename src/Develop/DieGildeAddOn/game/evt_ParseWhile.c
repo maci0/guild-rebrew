@@ -9,7 +9,7 @@ struct tok_427070 {
 		int num;
 	} u;
 };
-// SIZE 0x64
+/* SIZE 0x64 */
 
 struct loop_427070 {
 	int pos;
@@ -18,7 +18,7 @@ struct loop_427070 {
 	char skip;
 	char padd[3];
 };
-// SIZE 0x10
+/* SIZE 0x10 */
 
 struct frame_427070 {
 	char pad0[8];
@@ -26,7 +26,7 @@ struct frame_427070 {
 	char padc[0x24];
 	struct loop_427070 loop[8];
 };
-// SIZE 0xb0
+/* SIZE 0xb0 */
 
 extern char evt_KeywordWhile[];
 

@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-// SIZE 0x64
+/* SIZE 0x64 */
 #include "Develop/DieGildeAddOn/game/script_flags.h"
 #include "Develop/DieGildeAddOn/game/script_token_kinds.h"
 struct tok_4291c0 {
@@ -13,7 +13,7 @@ struct tok_4291c0 {
 	} u;
 };
 
-// SIZE 0x10
+/* SIZE 0x10 */
 struct frame_4291c0 {
 	int pos;
 	int x4;
@@ -22,7 +22,7 @@ struct frame_4291c0 {
 	char padd[3];
 };
 
-// SIZE 0x40 (f[] runs on past the declared element)
+/* SIZE 0x40 (f[] runs on past the declared element) */
 struct stack_4291c0 {
 	char pad0[8];
 	int count;

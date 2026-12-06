@@ -1,13 +1,13 @@
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include <string.h>
 
-// SIZE 0x40
+/* SIZE 0x40 */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	int id[16];
 } Ids;
 
-// SIZE 0x48
+/* SIZE 0x48 */
 typedef struct {
 	int who;
 	Ids ids;

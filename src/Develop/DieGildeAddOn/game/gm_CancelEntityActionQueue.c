@@ -1,4 +1,4 @@
-/* gm_CancelEntityActionQueue — tail-call the handler with the record's field. */
+/* gm_CancelEntityActionQueue -- tail-call the handler with the record's field. */
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 ENTITY_SLOT* gm_LookupEntityRecordIn32SlotTable(int);

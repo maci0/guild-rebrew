@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
-// SIZE 0x7c
+/* SIZE 0x7c */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
@@ -21,7 +21,7 @@ typedef struct Ent {
 	int handle;
 	char pad8[0x21c - 8];
 } Ent;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int count, ...);

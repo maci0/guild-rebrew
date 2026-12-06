@@ -4,7 +4,7 @@ typedef struct {
 	int c;
 	int d;
 } FOURTH_CARD_SLOT;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 typedef struct {
 	char pad0[0x18];

@@ -6,7 +6,7 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(1)
-// SIZE 0x7
+/* SIZE 0x7 */
 struct target7 {
 	char a;
 	char b;

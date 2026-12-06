@@ -1,7 +1,7 @@
 
 
 
-// ch_DequeueIfIdle — if(!a[0xc]) { ch_SetVisible(a[0x14], a[0x30]); ch_RemoveQueueEntry(a); }.
+/* ch_DequeueIfIdle -- if(!a[0xc]) { ch_SetVisible(a[0x14], a[0x30]); ch_RemoveQueueEntry(a); }. */
 
 int ch_SetVisible(int, int);
 int ch_RemoveQueueEntry(void*);

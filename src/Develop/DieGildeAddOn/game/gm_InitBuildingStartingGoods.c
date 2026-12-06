@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #pragma pack(push, 1)
 typedef GM_RECIPE_ENTRY Rec15;
-// SIZE 0x15
+/* SIZE 0x15 */
 #pragma pack(pop)
 
 extern GM_RECIPE_ENTRY gm_RecipeTable[37];

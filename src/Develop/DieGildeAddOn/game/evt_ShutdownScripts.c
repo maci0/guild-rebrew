@@ -1,10 +1,10 @@
-// SIZE 0xc98
+/* SIZE 0xc98 */
 typedef struct {
 	char used;
 	char pad1[0xc97];
 } Ctx;
 
-// SIZE 0x4c
+/* SIZE 0x4c */
 typedef struct {
 	char name[0x4c];
 } Var;

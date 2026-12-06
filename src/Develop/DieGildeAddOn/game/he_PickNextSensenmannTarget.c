@@ -11,7 +11,7 @@ typedef struct Bld {
 	unsigned short x27;
 	char pad29[0x80];
 } Bld;
-// SIZE 0xa9
+/* SIZE 0xa9 */
 #pragma pack(pop)
 
 extern pos14_7f4c00 gm_GameTime;

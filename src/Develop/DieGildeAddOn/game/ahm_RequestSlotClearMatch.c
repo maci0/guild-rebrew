@@ -12,7 +12,7 @@ typedef struct
 	int x10;
 	int x14;
 } Msg18;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 int ahm_CheckFlag(char* p);
 int ahm_FindRecipeSlot(char* p, int id);

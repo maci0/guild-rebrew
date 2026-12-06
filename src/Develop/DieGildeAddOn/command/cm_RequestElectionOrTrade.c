@@ -8,7 +8,7 @@ typedef struct
 {
 	int v[5];
 } ELECTION_TRADE_BODY;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 /* ADDRESS: GOLDDE 0x004b40c0 */
 void cm_RequestElectionOrTrade(ELECTION_TRADE_BODY* body)

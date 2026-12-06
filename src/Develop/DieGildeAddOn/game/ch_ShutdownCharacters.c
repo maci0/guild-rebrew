@@ -1,4 +1,4 @@
-// SIZE 0x194
+/* SIZE 0x194 */
 typedef struct {
 	char pad0[9];
 	char kind;

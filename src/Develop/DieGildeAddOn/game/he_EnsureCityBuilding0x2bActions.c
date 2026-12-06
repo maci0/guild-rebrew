@@ -5,7 +5,7 @@ extern char* gm_CityEntity;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
 
-// SIZE 0xf8
+/* SIZE 0xf8 */
 struct msg {
 	int f0;
 	char b4;

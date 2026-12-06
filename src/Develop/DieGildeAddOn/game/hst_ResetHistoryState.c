@@ -2,13 +2,13 @@ typedef struct {
 	int a;
 	int b;
 } pair8;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 typedef struct {
 	int flag;
 	pair8 slot[8];
 } rec44;
-// SIZE 0x44
+/* SIZE 0x44 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/vfs.h"

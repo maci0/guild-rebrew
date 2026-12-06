@@ -1,14 +1,14 @@
 #include <stdio.h>
 #include <string.h>
 
-// SIZE 0x50
+/* SIZE 0x50 */
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct modelent {
 	int k[4];
 	char name[0x40];
 };
 
-// SIZE 0xc
+/* SIZE 0xc */
 struct vec3 {
 	float x;
 	float y;

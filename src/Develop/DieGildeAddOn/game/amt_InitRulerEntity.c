@@ -1,10 +1,10 @@
 #include <string.h>
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 
-// SIZE 0x1d0
+/* SIZE 0x1d0 */
 typedef struct {
 	unsigned short id;
 	unsigned char state;

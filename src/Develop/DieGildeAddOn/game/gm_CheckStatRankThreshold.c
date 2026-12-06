@@ -1,4 +1,4 @@
-// gm_CheckStatRankThreshold — gm_GetOppositeStatIndex(a[0x164]) >= b[0x14].
+/* gm_CheckStatRankThreshold -- gm_GetOppositeStatIndex(a[0x164]) >= b[0x14]. */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

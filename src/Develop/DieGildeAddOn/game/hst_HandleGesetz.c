@@ -11,7 +11,7 @@ struct HST_LAW_BOUNDS {
 	int lo;
 	int hi;
 };
-// SIZE 0xc
+/* SIZE 0xc */
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))

@@ -3,7 +3,7 @@
 void* memset(void*, int, unsigned int);
 #pragma intrinsic(memset)
 
-// SIZE 0x50
+/* SIZE 0x50 */
 typedef struct {
 	int a;
 	int size;
@@ -14,7 +14,7 @@ typedef struct {
 	int id;
 } Req;
 
-// SIZE 0xf8
+/* SIZE 0xf8 */
 typedef struct {
 	int h;
 	unsigned char type;

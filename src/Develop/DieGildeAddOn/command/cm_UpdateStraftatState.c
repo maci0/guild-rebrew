@@ -4,7 +4,7 @@
 #include "Develop/client_types.h"
 #pragma pack(push, 1)
 typedef Rec2d_9a3800 Rec2d;
-// SIZE 0x2d
+/* SIZE 0x2d */
 #pragma pack(pop)
 
 typedef struct
@@ -12,7 +12,7 @@ typedef struct
 	int a;
 	int b;
 } Pair;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];

@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <string.h>
 
-// SIZE 0xf8
+/* SIZE 0xf8 */
 #include "Develop/client_types.h"
 struct msg {
 	int f0;
@@ -21,7 +21,7 @@ struct msg {
 };
 
 #pragma pack(2)
-// SIZE 0xd6
+/* SIZE 0xd6 */
 typedef struct {
 	char pad0[8];
 	unsigned short w8;
@@ -35,7 +35,7 @@ typedef struct {
 } Obj;
 #pragma pack()
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 

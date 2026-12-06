@@ -2,7 +2,7 @@
 
 
 #pragma pack(2)
-// SIZE 0xe
+/* SIZE 0xe */
 struct pos14 {
 	int a;
 	int b;
@@ -12,7 +12,7 @@ struct pos14 {
 #pragma pack()
 
 #pragma pack(1)
-// SIZE 0x41
+/* SIZE 0x41 */
 struct rec {
 	char pad0[0x22];
 	unsigned int base;
@@ -20,7 +20,7 @@ struct rec {
 };
 #pragma pack()
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 struct house {
 	unsigned short id;
 	unsigned char type;

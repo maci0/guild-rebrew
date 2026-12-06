@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	unsigned short slot;
 	unsigned char type;
@@ -18,7 +18,7 @@ typedef struct {
 	char pad198[0x84];
 } Entity;
 
-// SIZE 0xf8
+/* SIZE 0xf8 */
 typedef struct {
 	char pad0[4];
 	unsigned char type;

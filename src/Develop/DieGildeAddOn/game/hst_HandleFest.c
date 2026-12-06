@@ -6,7 +6,7 @@
 
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"

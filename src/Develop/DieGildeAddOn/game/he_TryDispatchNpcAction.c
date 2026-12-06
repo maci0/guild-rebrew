@@ -2,7 +2,7 @@
 
 
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 struct house {
 	unsigned short id;
 	unsigned char type;
@@ -15,7 +15,7 @@ struct house {
 	char pad1f4[0x28];
 };
 
-// SIZE 0x8
+/* SIZE 0x8 */
 typedef struct F8 {
 	int mask;
 	int b;

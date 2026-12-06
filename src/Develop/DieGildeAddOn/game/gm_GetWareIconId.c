@@ -2,14 +2,14 @@
 
 
 #pragma pack(push, 1)
-// SIZE 0x41
+/* SIZE 0x41 */
 typedef struct {
 	unsigned char type;
 	char pad1[0x40];
 } Ware;
 #pragma pack(pop)
 
-// SIZE 0x8
+/* SIZE 0x8 */
 typedef struct {
 	int ware;
 	int icon;

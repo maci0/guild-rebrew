@@ -2,7 +2,7 @@
 
 
 /* Same by-value request struct as gs_FormatStraftatTextMid: caller 0x4f56b0 copies 0x2d bytes. */
-// SIZE 0x2d
+/* SIZE 0x2d */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct tag_GS_STRAFTAT_REC_HIGH {

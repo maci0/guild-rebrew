@@ -14,7 +14,7 @@ typedef struct
 	int f11;
 	char pad[7];
 } GV_MOVE_SLOT_MSG;
-// SIZE 0x1c
+/* SIZE 0x1c */
 
 #pragma pack(pop)
 

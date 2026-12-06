@@ -1,4 +1,4 @@
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"

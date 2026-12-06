@@ -1,6 +1,6 @@
 #include "Develop/client_types.h"
 typedef Card_1007ce0 Card;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 extern Card_1007ce0 gm_CardGameSlots[24];
 

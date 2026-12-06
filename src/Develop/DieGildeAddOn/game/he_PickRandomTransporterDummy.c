@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-// SIZE 0x84
+/* SIZE 0x84 */
 struct list_55d630 {
 	char* a[32];
 	int n;

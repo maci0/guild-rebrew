@@ -1,6 +1,6 @@
 #include <string.h>
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct House_554b90 {
 	unsigned short id;
@@ -14,7 +14,7 @@ typedef struct House_554b90 {
 } House_554b90;
 
 #pragma pack(push, 1)
-// SIZE 0xe
+/* SIZE 0xe */
 typedef struct Pos_554b90 {
 	int a;
 	int b;

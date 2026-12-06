@@ -2,7 +2,7 @@
 struct EFFECT_RGBA;
 
 
-// SIZE 0x4
+/* SIZE 0x4 */
 struct EFFECT_RGBA {
 	unsigned char r;
 	unsigned char g;

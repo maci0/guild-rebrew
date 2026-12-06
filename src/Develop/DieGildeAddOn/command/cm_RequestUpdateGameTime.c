@@ -17,7 +17,7 @@ typedef struct
 	int c;
 	short d;
 } Quad4;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 int gm_CompareGameTime(char*, char*);
 

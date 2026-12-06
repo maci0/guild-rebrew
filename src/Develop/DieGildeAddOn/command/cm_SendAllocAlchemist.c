@@ -8,7 +8,7 @@ typedef struct
 {
 	int v[9];
 } Body9;
-// SIZE 0x24
+/* SIZE 0x24 */
 
 /* ADDRESS: GOLDDE 0x004b44f0 */
 void cm_SendAllocAlchemist(Body9* source)

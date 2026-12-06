@@ -16,7 +16,7 @@ typedef struct
 	int xb0;
 	char* xb4;
 } Stats;
-// SIZE 0xb8
+/* SIZE 0xb8 */
 
 char* gm_QueryEntities(int list, int a, int b, ...);
 char* gm_NextEntityQueryMatch(void);

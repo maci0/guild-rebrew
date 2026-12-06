@@ -3,7 +3,7 @@
 
 #include <stdlib.h>
 
-// SIZE 0x8
+/* SIZE 0x8 */
 typedef struct {
 	short slot;
 	unsigned char type;

@@ -1,7 +1,7 @@
 typedef struct {
 	char c[0x19];
 } blk19;
-// SIZE 0x19
+/* SIZE 0x19 */
 
 blk19 str_bewegung_zu_boden_sinken = { "bewegung/zu_boden_sinken" };
 #include "Develop/DieGildeAddOn/game/game_data.h"

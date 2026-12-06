@@ -11,14 +11,14 @@ struct rterr_entry { int num; char* text; };
 /* V5 ("old") sbh structures (winheap.h __old_sbh_*). */
 typedef char            OldPara[16];
 
-// SIZE 0x8
+/* SIZE 0x8 */
 typedef struct __old_region_map
 {
     int                 free_paras_in_page;
     unsigned int        last_failed_alloc;
 } OLD_SBH_REGION_MAP;
 
-// SIZE 0x1000
+/* SIZE 0x1000 */
 typedef struct __old_sbh_page
 {
     unsigned char *     p_starting_alloc_map;
@@ -28,7 +28,7 @@ typedef struct __old_sbh_page
     OldPara             alloc_blocks[240];
 } OLD_SBH_PAGE;
 
-// SIZE 0x2020
+/* SIZE 0x2020 */
 typedef struct __old_sbh_region
 {
     struct __old_sbh_region * p_next_region;

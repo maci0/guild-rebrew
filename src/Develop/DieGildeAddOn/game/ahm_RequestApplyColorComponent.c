@@ -1,6 +1,6 @@
 #include <string.h>
 
-// SIZE 0x18
+/* SIZE 0x18 */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"

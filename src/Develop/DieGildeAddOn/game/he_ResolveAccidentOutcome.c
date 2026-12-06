@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 
 typedef struct {
@@ -21,7 +21,7 @@ typedef struct {
 	int f58;
 	char pad5c[0x9c];
 } Msg;
-// SIZE 0xf8
+/* SIZE 0xf8 */
 
 
 void io_FormatTextBuffer(char *, int, ...);

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 
 
-// SIZE 0x80
+/* SIZE 0x80 */
 typedef struct {
 	unsigned short id;
 	char pad2[2];

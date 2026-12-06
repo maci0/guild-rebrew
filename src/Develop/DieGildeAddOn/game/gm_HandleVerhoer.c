@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include <string.h>
 
-// SIZE 0x50
+/* SIZE 0x50 */
 typedef struct {
 	int a;
 	int size;
@@ -10,7 +10,7 @@ typedef struct {
 	int pad14[15];
 } Req;
 
-// SIZE 0x18
+/* SIZE 0x18 */
 typedef struct {
 	int f0;
 	char pad4[0x14];

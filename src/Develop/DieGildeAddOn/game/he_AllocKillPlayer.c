@@ -3,7 +3,7 @@
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(2)
-// SIZE 0xe
+/* SIZE 0xe */
 struct pos14 {
 	int a;
 	int b;

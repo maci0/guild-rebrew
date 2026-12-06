@@ -6,7 +6,7 @@ typedef struct {
 	char pad[0x40];
 } SEASON_SLOT_KIND_HDR;
 #pragma pack(pop)
-// SIZE 0x41
+/* SIZE 0x41 */
 
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"

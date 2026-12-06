@@ -4,7 +4,7 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/client_placement.h"
 
-// SIZE 0x50
+/* SIZE 0x50 */
 typedef struct {
 	char name[0x20];
 	int ids[12];

@@ -6,7 +6,7 @@ typedef struct Req {
 	int dir;
 	int pad;
 } Req;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 extern float g_10096cc;
 extern float g_10096ec;

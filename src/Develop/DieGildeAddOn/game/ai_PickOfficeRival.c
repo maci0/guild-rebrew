@@ -13,7 +13,7 @@ typedef struct Rec18 {
 	unsigned char x8;
 	char pad9[0xf];
 } Rec18;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 
 

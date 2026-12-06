@@ -1,4 +1,4 @@
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	unsigned short id;
 	char pad0[2];

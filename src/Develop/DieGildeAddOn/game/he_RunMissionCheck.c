@@ -1,4 +1,4 @@
-// SIZE 0x24
+/* SIZE 0x24 */
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef struct {
 	int f0;
@@ -9,12 +9,12 @@ typedef struct {
 	char pad2[3];
 } rec24;
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 
 
-// SIZE 0x7c
+/* SIZE 0x7c */
 struct req {
 	int who;
 	char pad4[0x78];

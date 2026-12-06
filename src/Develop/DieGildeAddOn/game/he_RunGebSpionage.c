@@ -16,7 +16,7 @@ typedef struct {
 	char f1a;		/* +0x1a */
 	char f1b;		/* +0x1b */
 } Msg56;
-// SIZE 0x1c
+/* SIZE 0x1c */
 #pragma pack()
 
 extern pos14_7f4c00 gm_GameTime;

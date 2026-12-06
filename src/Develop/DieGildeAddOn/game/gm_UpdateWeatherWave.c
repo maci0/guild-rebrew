@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
-// SIZE 0xe
+/* SIZE 0xe */
 
 
-// SIZE 0x1f0
+/* SIZE 0x1f0 */
 typedef struct {
 	int a;
 	int b;

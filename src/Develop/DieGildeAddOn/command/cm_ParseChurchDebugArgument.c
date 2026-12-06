@@ -3,9 +3,9 @@
 
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 

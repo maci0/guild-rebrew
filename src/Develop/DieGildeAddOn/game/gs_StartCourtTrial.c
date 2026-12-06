@@ -16,7 +16,7 @@ typedef struct Msg {
 	int who[4];
 	char pad70[0xf8 - 0x70];
 } Msg;
-// SIZE 0xf8
+/* SIZE 0xf8 */
 
 typedef struct Ent {
 	unsigned short id;
@@ -28,7 +28,7 @@ typedef struct Ent {
 	unsigned char rank;
 	char pad167[0x21c - 0x167];
 } Ent;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"

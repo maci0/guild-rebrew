@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
-// SIZE 0xe
+/* SIZE 0xe */
 
 
-// SIZE 0xf8
+/* SIZE 0xf8 */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 typedef struct {
@@ -21,7 +21,7 @@ typedef struct {
 	char pad60[0x98];
 } CITIZENSHIP_MSG;
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	unsigned short id;
 	unsigned char type;

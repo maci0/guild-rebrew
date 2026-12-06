@@ -1,4 +1,4 @@
-// SIZE 0x64
+/* SIZE 0x64 */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/script_token_kinds.h"
 typedef struct {

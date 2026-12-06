@@ -1,13 +1,13 @@
 #include "Develop/Unassigned/unassigned.h"
 typedef struct Snd Snd;
 
-// SIZE 0x20
+/* SIZE 0x20 */
 typedef struct {
 	void* m[7];
 	long (__stdcall* SetVolume)(Snd* self, long vol);
 } SndVtbl;
 
-// SIZE 0x4
+/* SIZE 0x4 */
 struct Snd {
 	SndVtbl* vtbl;
 };

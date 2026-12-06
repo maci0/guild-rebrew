@@ -2,7 +2,7 @@
 struct RGBA_COLOR;
 
 
-// SIZE 0x4
+/* SIZE 0x4 */
 struct RGBA_COLOR {
 	unsigned char r;
 	unsigned char g;

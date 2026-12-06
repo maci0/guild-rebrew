@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #pragma pack(push, 1)
-// SIZE 0x24d
+/* SIZE 0x24d */
 typedef struct {
 	char type;
 	char pad1[0x24c];
@@ -12,17 +12,17 @@ typedef struct {
 #pragma pack(pop)
 
 #pragma pack(push, 2)
-// SIZE 0xe
+/* SIZE 0xe */
 
 
 #pragma pack(pop)
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-// SIZE 0xbc
+/* SIZE 0xbc */
 typedef struct {
 	char pad0[8];
 	unsigned short ent;

@@ -13,7 +13,7 @@ typedef struct Cmd {
 	ScriptFn fn;
 	int ret;
 } Cmd;
-// SIZE 0x48
+/* SIZE 0x48 */
 
 typedef struct Vm {
 	char pad0[0x118];
@@ -24,7 +24,7 @@ typedef struct Vm {
 	int args[8];
 	int waiting;
 } Vm;
-// SIZE 0xc88
+/* SIZE 0xc88 */
 
 extern char* evt_CurrentScript;
 extern int evt_LastTokenKind;

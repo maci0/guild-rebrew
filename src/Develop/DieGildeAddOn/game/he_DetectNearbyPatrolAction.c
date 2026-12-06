@@ -3,7 +3,7 @@
 
 #include <math.h>
 
-// SIZE 0x10
+/* SIZE 0x10 */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct search {

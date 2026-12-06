@@ -31,7 +31,7 @@ unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
 #include "player_slot.h"
 
-// SIZE 0x30
+/* SIZE 0x30 */
 typedef struct copy_12_dwords {
 	uint data[12];
 } copy_12_dwords;
@@ -81,7 +81,7 @@ void gm_SubObjectNoKill(unsigned int, unsigned int, unsigned int);
 int gm_RemoveLinkedNodeById(int*, int);
 unsigned short* gm_ff_Objekt(int, int, int, ...);
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct coords_16 {
 	int data[4];
 } coords_16;
@@ -1092,7 +1092,7 @@ int cm_ExSimSpecialAction();
 extern dispatch_fn g_chain_handler_table[];
 
 #pragma pack(push, 1)
-// SIZE 0x99
+/* SIZE 0x99 */
 typedef struct ChainNode {
 	unsigned char cmd;      /* +0x00 */
 	char pad[0x94];
@@ -1440,7 +1440,7 @@ extern unsigned short* gm_NextEntityQueryMatch(void);
 extern char* gm_AllocObjekt(int, int, int);
 
 #pragma pack(1)
-// SIZE 0xe
+/* SIZE 0xe */
 typedef struct war_event_fields {
 	int f0;
 	int f4;
@@ -1495,7 +1495,7 @@ extern int g_sequence_counter;
  * invalid entity or insufficient balance, 0 when the move is allowed.
  *
  * Byte-match note: same Finding 7-family allocator fixed-point (archived docs/
- * msvc6-allocator.md Finding 33) — the reference hoists the arg3
+ * msvc6-allocator.md Finding 33) -- the reference hoists the arg3
  * address lea above the pre-resolve field store (esi-based, folded
  * `mov [esi+0x14],eax`); MSVC6 8168 emits the out-param leas after the
  * arg4 push and either reloads the param for the store or materializes
@@ -3475,7 +3475,7 @@ int cm_ExMoveObjekt(int cmd, char* result)
  * object type, then removes it via gm_RemoveObjectByType.
  *
  * Byte-match note: same Finding 7-family allocator fixed-point as the
- * other resolve-with-&cmd handlers — the reference keeps the short*
+ * other resolve-with-&cmd handlers -- the reference keeps the short*
  * base in esi and folds `mov [esi+0x10],eax`, passing &cmd in the
  * middle of gm_ResolveEntityById(0, &cmd, 0, field); every C shape
  * either CSE-hoists `lea esi,[eax+0x10]` (extra edi push, archived docs/

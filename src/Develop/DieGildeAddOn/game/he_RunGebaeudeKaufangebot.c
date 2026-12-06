@@ -5,7 +5,7 @@
 typedef struct Gfx {
 	float f[10];
 } Gfx;
-// SIZE 0x28
+/* SIZE 0x28 */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char* lpGebaeudePROT;

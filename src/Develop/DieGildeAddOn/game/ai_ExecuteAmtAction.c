@@ -13,7 +13,7 @@ typedef struct Query {
 	int d;
 	char* p;
 } Query;
-// SIZE 0x220
+/* SIZE 0x220 */
 
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);

@@ -3,7 +3,7 @@
 
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
@@ -20,7 +20,7 @@ struct slot_4b11a0 {
 	int id;
 	int pad[4];
 };
-// SIZE 0x18
+/* SIZE 0x18 */
 
 
 /* ADDRESS: GOLD 0x004b1060 */

@@ -5,7 +5,7 @@ typedef struct
 	float b;
 	int c;
 } S0c;
-// SIZE 0xc
+/* SIZE 0xc */
 
 int gm_RandomMod(unsigned short n);
 int gm_GetKindRecord(int, S0c*);

@@ -13,7 +13,7 @@ struct HST_LAW_RANGE {
 	int pad0c[3];
 	int cur;
 };
-// SIZE 0x1c
+/* SIZE 0x1c */
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))

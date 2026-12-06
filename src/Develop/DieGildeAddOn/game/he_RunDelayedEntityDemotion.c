@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-// SIZE 0xf8
+/* SIZE 0xf8 */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"

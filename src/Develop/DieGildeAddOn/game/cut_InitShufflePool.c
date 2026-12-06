@@ -1,7 +1,7 @@
 extern char g_9afe00[];
 extern char cut_ShufflePoolLimit[];
 extern char cut_ShufflePoolPos[];
-/* cut_InitShufflePool — register the name and clear the pending flag. */
+/* cut_InitShufflePool -- register the name and clear the pending flag. */
 
 void gm_GenerateShuffledIndices(int, int);
 

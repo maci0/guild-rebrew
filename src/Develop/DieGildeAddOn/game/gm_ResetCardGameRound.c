@@ -1,7 +1,7 @@
 
 
 
-// SIZE 0x34
+/* SIZE 0x34 */
 typedef struct {
 	int ids[5];
 	int f14;
@@ -12,7 +12,7 @@ typedef struct {
 	int pad[3];
 } CARD_SEAT_STATE;
 
-// SIZE 0xc0
+/* SIZE 0xc0 */
 typedef struct {
 	int f0;
 	int f4;
@@ -21,7 +21,7 @@ typedef struct {
 	char tail[0x18];
 } State;
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct {
 	int a;
 	int b;

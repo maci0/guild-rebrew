@@ -15,7 +15,7 @@ typedef struct Ent {
 	char busy;
 	char pad1b2[0x21c - 0x1b2];
 } Ent;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 typedef struct Cmd {
 	char pad0[0x34];

@@ -5,7 +5,7 @@
 #define ANIMATION_BLOCK_OFFSET 0x390
 #endif
 
-// SIZE 0x76
+/* SIZE 0x76 */
 struct anim_406410 {
 	char pad0[0x6c];
 	char started;

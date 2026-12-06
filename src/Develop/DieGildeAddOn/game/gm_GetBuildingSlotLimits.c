@@ -3,7 +3,7 @@ extern char gm_BuildingSlotLimits[];
 
 
 
-// SIZE 0x8
+/* SIZE 0x8 */
 typedef struct {
 	int a;
 	int b;

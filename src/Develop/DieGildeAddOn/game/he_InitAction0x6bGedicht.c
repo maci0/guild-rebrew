@@ -1,4 +1,4 @@
-// SIZE 0xe
+/* SIZE 0xe */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

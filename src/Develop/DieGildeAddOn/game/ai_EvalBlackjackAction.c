@@ -17,7 +17,7 @@ typedef struct
 	unsigned char arr1[0x10];
 	int f4c;
 } BLACKJACK_STATE;
-// SIZE 0x50
+/* SIZE 0x50 */
 
 /* ADDRESS: GOLDTL 0x00492e50 */
 /* ADDRESS: GOLDDE 0x00481d00 */

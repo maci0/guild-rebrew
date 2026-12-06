@@ -1,6 +1,6 @@
 #include <string.h>
 
-// SIZE 0xb0
+/* SIZE 0xb0 */
 #include "Develop/DieGildeAddOn/game/script_flags.h"
 struct frame_427b40 {
 	char* name;
@@ -11,7 +11,7 @@ struct frame_427b40 {
 	char pad30[0x80];
 };
 
-// SIZE 0xc3c
+/* SIZE 0xc3c */
 struct script_427b40 {
 	char pad0[0x118];
 	int line;

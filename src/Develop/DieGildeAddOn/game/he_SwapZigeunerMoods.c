@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include <string.h>
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 struct house {
 	unsigned short id;
 	unsigned char type;

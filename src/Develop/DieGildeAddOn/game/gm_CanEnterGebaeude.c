@@ -6,7 +6,7 @@
 #include <string.h>
 #pragma intrinsic(strcpy, strcat)
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	char pad0[0x1b1];
 	unsigned char f1b1;

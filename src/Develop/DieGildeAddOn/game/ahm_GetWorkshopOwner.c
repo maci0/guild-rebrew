@@ -8,7 +8,7 @@ typedef struct
 	char type;
 	char pad[0x24c];
 } Tile;
-// SIZE 0x24d
+/* SIZE 0x24d */
 
 
 void* gm_LookupEntityRecordById(int);

@@ -1,4 +1,4 @@
-/* he_RunDailyActionMaintenance — run the six subsystem resets, then the final pass. */
+/* he_RunDailyActionMaintenance -- run the six subsystem resets, then the final pass. */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

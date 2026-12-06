@@ -17,7 +17,7 @@ typedef struct
 } GV_RENT_GRAVE_MSG;
 
 #pragma pack(pop)
-// SIZE 0x20
+/* SIZE 0x20 */
 
 int gv_EnqueueSlotCommand(void*);
 

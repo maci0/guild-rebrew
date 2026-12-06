@@ -1,4 +1,4 @@
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct
 {
 	unsigned short id;
@@ -18,7 +18,7 @@ typedef struct
 	unsigned char x8;
 	char pad9[0xf];
 } ZUNFT_GROUP_SLOT;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 int amt_GetRoleTemplate(int idx, ZUNFT_GROUP_SLOT* out);
 int amt_CollectOfficeSlotsByGroup(int k, int max, ZUNFT_GROUP_SLOT* out);

@@ -15,7 +15,7 @@ extern char str_dummy_DUELL_BETRUG_B[21];
 extern char str_B[2];
 extern char str_A[2];
 extern char str_cut_MainDuell_Could_not_create_character[44];
-/* cut_MainDuell — duel cutscene driver: creates the two duelant entities from
+/* cut_MainDuell -- duel cutscene driver: creates the two duelant entities from
    the 0x21c-byte entity snapshots, builds the intro dialog pages and scores the
    duel. */
 typedef struct {

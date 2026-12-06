@@ -24,7 +24,7 @@ typedef struct {
 	int fc90;
 	char padc94[4];
 } Script;
-// SIZE 0xc98
+/* SIZE 0xc98 */
 
 extern struct VFS_DIR* vfs_RootDir;
 extern int evt_LoadedScriptLen;

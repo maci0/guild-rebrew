@@ -9,7 +9,7 @@
 
 
 #pragma pack(pop)
-// SIZE 0xe
+/* SIZE 0xe */
 
 
 extern pos14_7f4c00 gm_GameTime;

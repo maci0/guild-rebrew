@@ -10,7 +10,7 @@ typedef struct Ent {
 	unsigned char task;
 	char pad181[0x21c - 0x181];
 } Ent;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 
 unsigned short gm_RandomMod(int n);

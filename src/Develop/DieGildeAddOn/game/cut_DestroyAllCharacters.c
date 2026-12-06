@@ -1,5 +1,5 @@
 
-// cut_DestroyAllCharacters — for table: if(*p) cut_DestroyActiveCharacter(*p).
+/* cut_DestroyAllCharacters -- for table: if(*p) cut_DestroyActiveCharacter(*p). */
 
 int cut_DestroyActiveCharacter(int);
 

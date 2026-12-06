@@ -2,7 +2,7 @@
 
 #include <string.h>
 
-// SIZE 0x18
+/* SIZE 0x18 */
 typedef struct Msg {
 	unsigned char type;
 	char pad[3];
@@ -13,7 +13,7 @@ typedef struct Msg {
 	float f;
 } Msg;
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct Slot {
 	int id;
 	int a;
@@ -21,7 +21,7 @@ typedef struct Slot {
 	char* item;
 } Slot;
 
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct Counts {
 	int total;
 	int blocked;

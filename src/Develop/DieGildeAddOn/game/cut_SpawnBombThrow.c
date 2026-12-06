@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct {
 	char* obj;
 	int handle;
@@ -9,7 +9,7 @@ typedef struct {
 	int b;
 } Slot4cf450;
 
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	unsigned char b0;
 	unsigned char r0 : 2;
@@ -24,7 +24,7 @@ typedef struct {
 	unsigned char pad9[3];
 } Flags4cf450;
 
-// SIZE 0x58
+/* SIZE 0x58 */
 typedef struct {
 	int type;
 	float pos[3];
@@ -33,7 +33,7 @@ typedef struct {
 	char pad20[0x58 - 0x20];
 } Ent4cf450;
 
-// SIZE 0xb4
+/* SIZE 0xb4 */
 typedef struct {
 	char pad0[0xb0];
 	int map;

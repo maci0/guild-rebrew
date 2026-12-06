@@ -5,7 +5,7 @@ typedef struct Player {
 	int y;
 	char pad48[0x2f4 - 0x48];
 } Player;
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 
 typedef struct Share {
 	int amount;

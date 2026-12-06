@@ -1,4 +1,4 @@
-// SIZE 0x1
+/* SIZE 0x1 */
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"

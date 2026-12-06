@@ -2,7 +2,7 @@
 
 #include <string.h>
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
@@ -14,7 +14,7 @@ typedef struct Ent {
 	char pad8[0x21c - 8];
 } Ent;
 
-// SIZE 0x24d
+/* SIZE 0x24d */
 typedef struct Race {
 	char pad0[0x240];
 	unsigned char cap_x;

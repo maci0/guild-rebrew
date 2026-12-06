@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 void ch_SetVisible(char*, int);
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 struct s_7f4ca0 {
 	char pad[0x184];
 	char* d;

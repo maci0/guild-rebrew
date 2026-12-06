@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(1)
-// SIZE 0x24d
+/* SIZE 0x24d */
 struct good {
 	unsigned char kind;
 	char pad1[0x24c];

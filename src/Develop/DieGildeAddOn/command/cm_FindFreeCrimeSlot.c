@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 #pragma pack(push, 1)
 
-// SIZE 0x2d
+/* SIZE 0x2d */
 #pragma pack(pop)
 
 

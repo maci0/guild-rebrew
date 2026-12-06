@@ -7,7 +7,7 @@ typedef struct F8 {
 	int mask;
 	int b;
 } F8;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 typedef struct Msg {
 	char kind;
@@ -17,7 +17,7 @@ typedef struct Msg {
 	int d;
 	float f;
 } Msg;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int, int, int);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);

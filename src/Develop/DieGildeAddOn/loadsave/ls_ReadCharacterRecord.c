@@ -1,7 +1,7 @@
 
 
 
-// SIZE 0x228
+/* SIZE 0x228 */
 typedef struct {
 	char pad0[8];
 	char name[0x20];

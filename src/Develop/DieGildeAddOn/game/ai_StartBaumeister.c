@@ -11,7 +11,7 @@ typedef struct Blk24 {
 	int d;
 	float f;
 } Blk24;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

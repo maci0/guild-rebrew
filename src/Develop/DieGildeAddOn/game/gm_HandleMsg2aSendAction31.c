@@ -7,7 +7,7 @@ typedef struct Req {
 	int id;
 	unsigned short x4;
 } Req;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
@@ -28,7 +28,7 @@ typedef struct Packet {
 	int x58;
 	char pad5c[0x9c];
 } Packet;
-// SIZE 0xf8
+/* SIZE 0xf8 */
 
 
 #include "Develop/client_types.h"

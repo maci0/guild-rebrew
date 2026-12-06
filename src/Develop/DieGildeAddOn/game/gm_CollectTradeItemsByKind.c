@@ -4,7 +4,7 @@
 #include "Develop/client_types.h"
 #pragma pack(push, 1)
 typedef GM_RECIPE_ENTRY Rec15;
-// SIZE 0x15
+/* SIZE 0x15 */
 #pragma pack(pop)
 
 extern char* lpObjektePROT;

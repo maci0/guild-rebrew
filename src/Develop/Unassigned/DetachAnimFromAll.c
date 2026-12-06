@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-// SIZE 0xcc
+/* SIZE 0xcc */
 struct query_40f400 {
 	char name[0x40];
 	char found[0x80];

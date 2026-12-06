@@ -1,6 +1,6 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/production_goods.h"
-// SIZE 0x58
+/* SIZE 0x58 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
  

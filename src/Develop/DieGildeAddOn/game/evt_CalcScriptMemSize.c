@@ -1,12 +1,12 @@
 
-// SIZE 0x30
+/* SIZE 0x30 */
 typedef struct {
 	char pad[0x24];
 	int n;
 	char pad2[0x30 - 0x28];
 } EVT_VAR_INFO;
 
-// SIZE 0x124
+/* SIZE 0x124 */
 typedef struct {
 	char pad[0x108];
 	EVT_VAR_INFO* recs;

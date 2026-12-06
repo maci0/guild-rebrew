@@ -1,6 +1,6 @@
 #include <string.h>
 
-// SIZE 0x190
+/* SIZE 0x190 */
 typedef struct Figure {
 	unsigned short id;
 	char pad2[2];
@@ -11,7 +11,7 @@ typedef struct Figure {
 	int icon;
 } Figure;
 
-// SIZE 0x44
+/* SIZE 0x44 */
 #include "Develop/DieGildeAddOn/game/head_set.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
  

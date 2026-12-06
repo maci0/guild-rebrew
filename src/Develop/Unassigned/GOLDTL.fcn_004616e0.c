@@ -18,7 +18,7 @@ typedef enum {
 	BAD
 } inflate_mode;
 
-// SIZE 0x18
+/* SIZE 0x18 */
 struct internal_state {
 	inflate_mode mode;
 	union {

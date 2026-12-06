@@ -12,7 +12,7 @@ typedef struct
 	int x10;
 	char pad14[0x3c];
 } Query;
-// SIZE 0x50
+/* SIZE 0x50 */
 
 
 char* gm_LookupEntityRecordById(int);

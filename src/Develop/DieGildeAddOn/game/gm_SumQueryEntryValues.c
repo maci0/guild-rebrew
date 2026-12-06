@@ -1,4 +1,4 @@
-/* gm_SumQueryEntryValues — sum one field over the query matches. */
+/* gm_SumQueryEntryValues -- sum one field over the query matches. */
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);

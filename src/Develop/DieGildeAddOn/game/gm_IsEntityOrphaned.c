@@ -12,7 +12,7 @@ typedef struct
 	int x68[5];
 	char pad7c[0x1a0];
 } Ent21c;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 
 /* ADDRESS: GOLDDE 0x004eb270 */

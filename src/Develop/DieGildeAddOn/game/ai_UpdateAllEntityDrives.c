@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-// for slots: if([p]!=0xffff) ai_UpdateEntityDrives(p).
+/* for slots: if([p]!=0xffff) ai_UpdateEntityDrives(p). */
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern unsigned char g_slot_table[];

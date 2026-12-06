@@ -8,7 +8,7 @@ typedef struct {
 	int f6;
 } fcn_00500d20_rec;
 #pragma pack(pop)
-// SIZE 0xa
+/* SIZE 0xa */
 
 /* ADDRESS: GOLDDE 0x004ec460 */
 int gm_GetElapsedMinutes(fcn_00500d20_rec* start, fcn_00500d20_rec* end)

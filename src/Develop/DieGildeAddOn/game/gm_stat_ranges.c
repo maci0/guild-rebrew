@@ -13,7 +13,7 @@ int gm_CheckStatInRange(int a)
 	return 2;
 }
 
-// gm_IsInRange
+/* gm_IsInRange */
 
 
 

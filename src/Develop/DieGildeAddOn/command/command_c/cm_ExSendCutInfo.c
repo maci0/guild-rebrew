@@ -8,7 +8,7 @@ struct cut_4c9d10 {
 	int id;
 	int rest[210];
 };
-// SIZE 0x35c
+/* SIZE 0x35c */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"

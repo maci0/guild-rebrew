@@ -1,5 +1,5 @@
 /*
- * GOLDTL 0x4f6520 — table-scan counter (real body; NOT the server
+ * GOLDTL 0x4f6520 -- table-scan counter (real body; NOT the server
  * cm_ChkCutsceneReady body the import originally carried).
  *
  * Decoded from disasm: validates arg0 via gm_LookupEntityRecordById, indexes 0x7f4ca0 by

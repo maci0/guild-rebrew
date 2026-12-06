@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 struct house {
 	unsigned short id;
 	unsigned char type;
@@ -19,9 +19,9 @@ struct house {
 	char pad7c[0x1a0];
 };
 
-// SIZE 0x14c
+/* SIZE 0x14c */
 
-// SIZE 0x114
+/* SIZE 0x114 */
 struct building {
 	int handle;
 	char pad4[4];

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
-// SIZE 0x30
+/* SIZE 0x30 */
 struct var_425d90 {
 	unsigned int type : 4;
 	char name[0x20];

@@ -4,7 +4,7 @@ typedef struct
 	void* pad[2];
 	int (__stdcall* Release)(void*);
 } D3S_CACHE_VTBL;
-// SIZE 0xc
+/* SIZE 0xc */
 
 extern unsigned long d3_LastReleaseRefCount;
 extern unsigned int d3_ShadowMaxTextureSize;

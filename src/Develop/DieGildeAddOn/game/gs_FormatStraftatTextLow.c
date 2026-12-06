@@ -7,7 +7,7 @@ char str_Hm_das_ist_doch_nicht_verboten[] = "Hm, das ist doch nicht verboten";
 #include <string.h>
 
 /* Same by-value request struct as gs_FormatStraftatTextMid: caller 0x4f56b0 copies 0x2d bytes. */
-// SIZE 0x2d
+/* SIZE 0x2d */
 typedef struct tag_req_2d_b {
 	char raw[0x2d];
 } GS_STRAFTAT_REC;

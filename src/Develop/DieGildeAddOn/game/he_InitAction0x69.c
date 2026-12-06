@@ -2,7 +2,7 @@
 
 
 #pragma pack(2)
-// SIZE 0xe
+/* SIZE 0xe */
 struct pos14 {
 	int a;
 	int b;

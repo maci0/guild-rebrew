@@ -12,7 +12,7 @@ typedef struct
 	short b;
 	char c;
 } ASSIGN_OFFICE_CMD;
-// SIZE 0x7
+/* SIZE 0x7 */
 
 #pragma pack(pop)
 

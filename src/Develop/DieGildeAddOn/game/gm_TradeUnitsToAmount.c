@@ -1,5 +1,5 @@
 
-// gm_TradeUnitsToAmount: (param1) * table[param2].
+/* gm_TradeUnitsToAmount: (param1) * table[param2]. */
 
 extern char gm_CharacterStatRecords[];
 /* ADDRESS: GOLD 0x00508620 */

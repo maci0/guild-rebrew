@@ -3,7 +3,7 @@
 
 
 #pragma pack(push, 2)
-// SIZE 0xe
+/* SIZE 0xe */
 
 
 

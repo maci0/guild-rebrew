@@ -10,7 +10,7 @@
 
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 #pragma pack(pop)
 
 

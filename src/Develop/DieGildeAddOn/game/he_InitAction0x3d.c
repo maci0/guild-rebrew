@@ -4,7 +4,7 @@
 
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;

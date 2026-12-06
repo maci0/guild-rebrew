@@ -15,7 +15,7 @@ struct D3_AMBIENT_POINT {
 	float z;
 	float w;
 };
-// SIZE 0x10
+/* SIZE 0x10 */
 
 
 /* ADDRESS: GOLDTL 0x004bc090 */

@@ -15,7 +15,7 @@ typedef struct
 	float f20;
 	int x24;
 } ENTITY_HEALTH_OBJ;
-// SIZE 0x28
+/* SIZE 0x28 */
 
 extern float g_662a94;
 
@@ -57,7 +57,7 @@ typedef struct
 	float hi;
 	float max;
 } ENTITY_HEALTH_VIEW;
-// SIZE 0x24
+/* SIZE 0x24 */
 
 
 /* ADDRESS: GOLDDE 0x004eaa70 */

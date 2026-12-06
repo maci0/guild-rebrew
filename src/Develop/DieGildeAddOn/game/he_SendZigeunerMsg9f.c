@@ -3,7 +3,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern pos14_7f4c00 gm_GameTime;
 
-// SIZE 0xf8
+/* SIZE 0xf8 */
 struct msg {
 	int f0;
 	char b4;

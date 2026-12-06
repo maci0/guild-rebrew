@@ -9,7 +9,7 @@ typedef struct {
 	char f14;
 	char pad15[0x347];
 } rec35c;
-// SIZE 0x35c
+/* SIZE 0x35c */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

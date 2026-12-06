@@ -8,7 +8,7 @@ typedef struct Rec {
 	unsigned short div;
 	char pad38[9];
 } Rec;
-// SIZE 0x41
+/* SIZE 0x41 */
 #pragma pack(pop)
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/production_goods.h"

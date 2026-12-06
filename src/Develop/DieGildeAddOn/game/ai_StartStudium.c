@@ -10,19 +10,19 @@ typedef struct Blk24 {
 	int d;
 	float f;
 } Blk24;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 typedef struct Share {
 	int amount;
 	int kind;
 	int goal;
 } Share;
-// SIZE 0xc
+/* SIZE 0xc */
 
 typedef struct Rec6 {
 	unsigned char c[6];
 } Rec6;
-// SIZE 0x6
+/* SIZE 0x6 */
 
 #define MAXV(a, b) (((a) > (b)) ? (a) : (b))
 

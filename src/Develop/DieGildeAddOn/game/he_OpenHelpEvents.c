@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include <string.h>
 
-// SIZE 0x10
+/* SIZE 0x10 */
 struct helpev {
 	int a;
 	int b;

@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 
 
-// SIZE 0xc
+/* SIZE 0xc */
 struct slot {
 	int id;
 	int item;
@@ -12,7 +12,7 @@ struct slot {
 	unsigned char fb;
 };
 
-// SIZE 0x188
+/* SIZE 0x188 */
 struct obj {
 	char pad0[4];
 	int handle;

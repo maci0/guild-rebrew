@@ -1,7 +1,7 @@
 
 
 
-// SIZE 0xc98
+/* SIZE 0xc98 */
 typedef struct {
 	char name[0xc98];
 } T426d00;

@@ -4,7 +4,7 @@
 #pragma pack(push, 2)
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 #pragma pack(pop)
 
 typedef struct {
@@ -22,7 +22,7 @@ typedef struct {
 	int b4;
 	int b8;
 } Ent;
-// SIZE 0xbc
+/* SIZE 0xbc */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
-// SIZE 0x44
+/* SIZE 0x44 */
 #include "Develop/DieGildeAddOn/game/head_set.h"
 extern char str_s_HEAD_i_ICON_bmp[19];
 extern char str_s_HEAD_i_s_ICON_bmp[22];

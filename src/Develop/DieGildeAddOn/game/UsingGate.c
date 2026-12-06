@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-// SIZE 0x3dc
+/* SIZE 0x3dc */
 struct room_4066d0 {
 	char* map;
 	char pad[0x3d8];

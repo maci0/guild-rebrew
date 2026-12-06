@@ -10,7 +10,7 @@ typedef struct {
 	unsigned char b6 : 1;
 	unsigned char b7 : 1;
 } Bits8_4027b0;
-// SIZE 0x1
+/* SIZE 0x1 */
 
 typedef struct {
 	unsigned char id;
@@ -18,7 +18,7 @@ typedef struct {
 	Bits8_4027b0 f;
 	unsigned char d;
 } Key4_4027b0;
-// SIZE 0x4
+/* SIZE 0x4 */
 
 typedef struct {
 	char* obj;
@@ -26,7 +26,7 @@ typedef struct {
 	char pad5[3];
 	int start;
 } Fade_4027b0;
-// SIZE 0xc
+/* SIZE 0xc */
 
 extern int ch_FadeSlots[0x30];
 #include "Develop/DieGildeAddOn/game/game_data.h"

@@ -13,7 +13,7 @@ typedef struct {
 	int f24;
 	int f28;
 } ent2c;
-// SIZE 0x2c
+/* SIZE 0x2c */
 
 extern int d3_ActiveScene;
 

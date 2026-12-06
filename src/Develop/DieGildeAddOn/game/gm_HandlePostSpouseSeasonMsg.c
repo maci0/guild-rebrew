@@ -3,7 +3,7 @@
 #include "Develop/client_types.h"
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
@@ -20,7 +20,7 @@ struct PACKED_DATE_MSG {
 	int b;
 	int c;
 };
-// SIZE 0xc
+/* SIZE 0xc */
 
 
 /* ADDRESS: GOLD 0x004bb250 */

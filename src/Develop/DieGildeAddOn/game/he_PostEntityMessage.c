@@ -3,7 +3,7 @@
 
 #include <string.h>
 
-// SIZE 0xf8
+/* SIZE 0xf8 */
 struct msg {
 	char pad0[4];
 	unsigned char kind;

@@ -16,7 +16,7 @@ typedef struct {
 	unsigned char x168;
 	char pad169[0xb3];
 } Ent;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 typedef struct {
 	int x0;
@@ -26,21 +26,21 @@ typedef struct {
 	unsigned char x10;
 	char pad11[7];
 } Rec;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 typedef struct {
 	int kind;
 	char pad4[0x218];
 	Ent* ent;
 } Req;
-// SIZE 0x220
+/* SIZE 0x220 */
 
 typedef struct {
 	unsigned char type;
 	char pad1[3];
 	int h;
 } Order;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 int amt_GetRoleTemplate(int idx, Rec* out);
 #include "Develop/DieGildeAddOn/game/aemter.h"

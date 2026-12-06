@@ -11,7 +11,7 @@ typedef struct
 	int b;
 	char c;
 } Small3;
-// SIZE 0x9
+/* SIZE 0x9 */
 
 #pragma pack(pop)
 

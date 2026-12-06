@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-// SIZE 0x14
+/* SIZE 0x14 */
 typedef struct {
 	DWORD dwSize;
 	DWORD dwHeaderSize;

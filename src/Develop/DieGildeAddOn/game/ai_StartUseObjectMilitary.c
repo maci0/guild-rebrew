@@ -8,7 +8,7 @@ typedef struct {
 	float f14;
 } Pos;
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct {
 	int id;
 	int a;
@@ -16,14 +16,14 @@ typedef struct {
 	char* item;
 } Slot;
 
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	int total;
 	int blocked;
 	int free;
 } Counts;
 
-// SIZE 0x8
+/* SIZE 0x8 */
 typedef struct {
 	int mask;
 	int b;

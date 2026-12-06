@@ -12,7 +12,7 @@ typedef struct
 	int b;
 	short c;
 } Small10;
-// SIZE 0xa
+/* SIZE 0xa */
 
 #pragma pack(pop)
 

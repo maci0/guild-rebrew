@@ -3,7 +3,7 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdio.h>
 
-// SIZE 0x75
+/* SIZE 0x75 */
 #include "Develop/Units/d3/d3sm_map_record.h"
 struct anim_409ae0 {
 	char pad0[0x5c];

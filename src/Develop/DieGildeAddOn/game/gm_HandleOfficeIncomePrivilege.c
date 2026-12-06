@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct {
 	short x0;
 	unsigned char b2;

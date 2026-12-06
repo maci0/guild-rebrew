@@ -5,7 +5,7 @@ typedef struct Slots {
 	int v[0x2d];
 	char* obj;
 } Slots;
-// SIZE 0xb8
+/* SIZE 0xb8 */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float flt_1_1;

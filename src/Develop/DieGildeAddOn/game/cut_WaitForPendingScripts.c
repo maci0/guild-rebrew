@@ -7,7 +7,7 @@ typedef struct
 	unsigned char flags;
 	char tail[0xb73];
 } Obj;
-// SIZE 0xc98
+/* SIZE 0xc98 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

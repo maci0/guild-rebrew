@@ -7,7 +7,7 @@ typedef struct {
 	int n;
 	float f;
 } stat12;
-// SIZE 0xc
+/* SIZE 0xc */
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);

@@ -1,13 +1,13 @@
 
 
-// SIZE 0xc
+/* SIZE 0xc */
 typedef struct {
 	char* e;
 	char b;
 	int c;
 } E402950;
 
-// SIZE 0x4
+/* SIZE 0x4 */
 typedef struct {
 	unsigned char r;
 	unsigned char g;

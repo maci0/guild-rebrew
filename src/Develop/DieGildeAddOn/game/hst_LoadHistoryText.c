@@ -8,7 +8,7 @@ typedef struct Slot {
 	Pair p[4];
 	char pad24[0x20];
 } Slot;
-// SIZE 0x44
+/* SIZE 0x44 */
 
 typedef struct Text {
 	char name[0x60];
@@ -17,7 +17,7 @@ typedef struct Text {
 	int x68;
 	char pad6c[8];
 } Text;
-// SIZE 0x74
+/* SIZE 0x74 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/vfs.h"

@@ -1,4 +1,4 @@
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct player {
@@ -7,7 +7,7 @@ struct player {
 	char pad56[0x29e];
 };
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

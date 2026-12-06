@@ -3,7 +3,7 @@ typedef struct Recipe {
 	unsigned char id;
 	unsigned short goods[10];
 } Recipe;
-// SIZE 0x15
+/* SIZE 0x15 */
 #pragma pack(pop)
 
 typedef struct Calc {
@@ -17,7 +17,7 @@ typedef struct Calc {
 	int best;
 	int worst;
 } Calc;
-// SIZE 0xb4
+/* SIZE 0xb4 */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

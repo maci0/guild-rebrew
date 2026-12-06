@@ -11,7 +11,7 @@ struct OFFICE_SLOT_INFO {
 	unsigned char kind;
 	char pad9[15];
 };
-// SIZE 0x18
+/* SIZE 0x18 */
 
 
 /* ADDRESS: GOLDTL 0x004aae50 */

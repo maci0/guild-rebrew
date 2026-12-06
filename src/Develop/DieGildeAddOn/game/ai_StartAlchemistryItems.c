@@ -6,7 +6,7 @@ typedef struct Slot {
 	int b;
 	char* item;
 } Slot;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 typedef struct Counts {
 	int total;
@@ -18,7 +18,7 @@ typedef struct F8 {
 	int mask;
 	int b;
 } F8;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 typedef struct Msg {
 	unsigned char type;
@@ -29,7 +29,7 @@ typedef struct Msg {
 	int d;
 	float f;
 } Msg;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

@@ -1,7 +1,7 @@
 extern char evt_CurrentScript[];
 
 
-// SIZE 0x217
+/* SIZE 0x217 */
 typedef struct {
 	char pad[0x216];
 	unsigned char b0 : 2;

@@ -5,7 +5,7 @@ typedef struct Info {
 	unsigned char level;
 	char pad9[0x18 - 9];
 } Info;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 int amt_GetRoleTemplate(int job, Info* info);

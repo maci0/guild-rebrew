@@ -10,7 +10,7 @@ typedef struct
 	char flag;
 	char pad[0x1f];
 } CUT_ENTITY_SLOT_MSG;
-// SIZE 0x2c
+/* SIZE 0x2c */
 
 CUT_ENTITY_SLOT_MSG* gm_FindOrCreateEntitySlot(char*, char*);
 void cm_SendUpdateCutsceneEntitySlot(int, CUT_ENTITY_SLOT_MSG*);

@@ -1,7 +1,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <stdio.h>
 
-// SIZE 0x7c
+/* SIZE 0x7c */
 typedef struct {
 	int who;
 	char pad4[0x7c - 4];

@@ -16,7 +16,7 @@ typedef struct pkt99 {
 	char text[0x20];
 	char rest[0x3c];
 } pkt99;
-// SIZE 0x99
+/* SIZE 0x99 */
 #pragma pack()
 
 char* gm_LookupEntityRecordById(int);

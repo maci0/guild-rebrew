@@ -2,7 +2,7 @@
 typedef struct {
 	char c[0x18];
 } DuelActionAnim;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int cut_DuelHudFormId;

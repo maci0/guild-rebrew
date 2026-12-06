@@ -6,7 +6,7 @@ typedef struct Val {
 	int x8;
 	int xc;
 } Val;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int hst_DueEventEndOffset;

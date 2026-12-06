@@ -11,7 +11,7 @@ struct BATTLE_UNIT_SLOT {
 	int active;
 	char pad8[0x24];
 };
-// SIZE 0x2c
+/* SIZE 0x2c */
 
 
 /* ADDRESS: GOLDTL 0x004d4640 */

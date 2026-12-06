@@ -1,17 +1,17 @@
 #pragma pack(1)
-// SIZE 0x2d
+/* SIZE 0x2d */
 typedef struct {
 	int id;
 	char pad4[0x2d - 4];
 } Order;
 #pragma pack()
 
-// SIZE 0x8
+/* SIZE 0x8 */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 typedef Pair_99f800 Pair;
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	unsigned short id;
 	unsigned char type;

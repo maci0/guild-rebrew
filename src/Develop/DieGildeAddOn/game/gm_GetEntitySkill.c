@@ -12,7 +12,7 @@ typedef struct {
 	char pad85[0x1cc - 0x85];
 	unsigned int flags;
 } Unit;
-// SIZE 0x1d0
+/* SIZE 0x1d0 */
 
 typedef struct {
 	char pad0[0xac];
@@ -22,7 +22,7 @@ typedef struct {
 	float bonus_a;
 	float bonus_b;
 } Mod;
-// SIZE 0xb8
+/* SIZE 0xb8 */
 
 Mod* he_StartHandlungSearch(int, int, int, ...);
 Mod* he_fn_Handlung(void);

@@ -1,4 +1,4 @@
-// SIZE 0x10
+/* SIZE 0x10 */
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct job {
 	int house;

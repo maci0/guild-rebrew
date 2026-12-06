@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-// SIZE 0xc
+/* SIZE 0xc */
 struct SIM_ENTITY_ENTRY {
 	char* e;
 	int a;

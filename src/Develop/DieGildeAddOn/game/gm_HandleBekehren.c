@@ -1,4 +1,4 @@
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/command/command.h"
 typedef struct {
 	unsigned short id;

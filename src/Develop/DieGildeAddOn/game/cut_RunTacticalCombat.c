@@ -24,7 +24,7 @@ typedef struct Unit {
 typedef struct Slot {
 	char pad0[0x35c];
 } Slot;
-// SIZE 0x35c
+/* SIZE 0x35c */
 
 typedef struct Game {
 	int pad0;

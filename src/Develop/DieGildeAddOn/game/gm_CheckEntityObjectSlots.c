@@ -2,7 +2,7 @@ typedef struct Rec {
 	char type;
 	char rest[0x40];
 } Rec;
-// SIZE 0x41
+/* SIZE 0x41 */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 typedef struct Slot {
 	int id;

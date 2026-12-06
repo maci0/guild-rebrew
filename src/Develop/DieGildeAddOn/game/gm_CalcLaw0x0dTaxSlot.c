@@ -2,7 +2,7 @@
 
 #include "Develop/DieGildeAddOn/game/tax_slots.h"
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	char pad0[4];
 	int owner;

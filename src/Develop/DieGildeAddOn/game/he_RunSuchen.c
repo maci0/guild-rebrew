@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(1)
-// SIZE 0x41
+/* SIZE 0x41 */
 struct rec {
 	char pad0[0x36];
 	unsigned short level;
@@ -13,7 +13,7 @@ struct rec {
 };
 #pragma pack()
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 struct house {
 	unsigned short id;
 	unsigned char type;

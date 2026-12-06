@@ -2,7 +2,7 @@
 #include <string.h>
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
@@ -13,7 +13,7 @@ typedef struct Kind {
 	unsigned char slots_b;
 	char pad233[0x24d - 0x233];
 } Kind;
-// SIZE 0x24d
+/* SIZE 0x24d */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

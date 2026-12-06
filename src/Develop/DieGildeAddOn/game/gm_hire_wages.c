@@ -47,7 +47,7 @@ int gm_MapBuildingCatToGuildSlot(int k)
 	return 0;
 }
 
-// SIZE 0x24d
+/* SIZE 0x24d */
 typedef struct {
 	unsigned char type;
 	char pad1[0x24c];

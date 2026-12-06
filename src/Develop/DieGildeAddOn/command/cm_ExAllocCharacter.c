@@ -9,7 +9,7 @@ struct ALLOC_CHAR_RECORD {
 	int owner;
 	char pad170[0xac];
 };
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/Units/net/net.h"

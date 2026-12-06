@@ -10,7 +10,7 @@ typedef struct Msg {
 	int d;
 	float f;
 } Msg;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 typedef struct Slot {
 	int id;
@@ -29,7 +29,7 @@ typedef struct F8 {
 	unsigned int mask;
 	int b;
 } F8;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 extern char* ai_FeudTargetEntity;
 

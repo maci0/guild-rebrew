@@ -5,7 +5,7 @@
 
 #include <string.h>
 
-// SIZE 0x50
+/* SIZE 0x50 */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 typedef struct {
 	int a;
@@ -19,14 +19,14 @@ typedef struct {
 } Req;
 
 #pragma pack(1)
-// SIZE 0x29
+/* SIZE 0x29 */
 typedef struct {
 	char pad0[0x27];
 	unsigned short w27;
 } Unit;
 #pragma pack()
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	unsigned short id;
 	unsigned char b2;

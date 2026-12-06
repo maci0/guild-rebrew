@@ -12,7 +12,7 @@ typedef struct Ent {
 	unsigned char level;
 	char pad1c6[0x21c - 0x1c6];
 } Ent;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"

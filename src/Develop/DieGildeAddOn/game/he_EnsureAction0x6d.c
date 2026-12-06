@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 #pragma pack(2)
-// SIZE 0xe
+/* SIZE 0xe */
 
 
 
@@ -14,7 +14,7 @@
 
 extern pos14_7f4c00 gm_GameTime;
 
-// SIZE 0xf8
+/* SIZE 0xf8 */
 struct ACTION_MSG {
 	int f0;
 	char b4;
@@ -27,7 +27,7 @@ struct ACTION_MSG {
 	char pad3[0xc1];
 };
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 

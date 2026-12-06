@@ -9,7 +9,7 @@ typedef struct Msg {
 	int d;
 	float f;
 } Msg;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, ...);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);

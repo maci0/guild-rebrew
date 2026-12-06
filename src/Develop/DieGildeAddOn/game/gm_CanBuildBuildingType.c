@@ -10,7 +10,7 @@ typedef struct Loc {
 	unsigned char list[6];   /* 0x223 */
 	char pad229[0x24];       /* 0x229..0x24c */
 } Loc;
-// SIZE 0x24d
+/* SIZE 0x24d */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 

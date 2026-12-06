@@ -7,14 +7,14 @@ typedef struct Ent {
 	char pad8[0x1c - 8];
 	float mood;
 } Ent;
-// SIZE 0x20
+/* SIZE 0x20 */
 
 typedef struct Cmd {
 	char pad0[0xc];
 	int shown;
 	int done;
 } Cmd;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 void cm_RequestChangeFloat(int, int, float);
 void io_FormatTextBuffer(char*, int, ...);

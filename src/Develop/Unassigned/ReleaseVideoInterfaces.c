@@ -1,13 +1,13 @@
 struct unk_41f7f0;
 
-// SIZE 0xc
+/* SIZE 0xc */
 struct unkvtbl_41f7f0 {
 	long (__stdcall* QueryInterface)(struct unk_41f7f0*, void*, void**);
 	unsigned long (__stdcall* AddRef)(struct unk_41f7f0*);
 	unsigned long (__stdcall* Release)(struct unk_41f7f0*);
 };
 
-// SIZE 0x4
+/* SIZE 0x4 */
 struct unk_41f7f0 {
 	struct unkvtbl_41f7f0* vtbl;
 };

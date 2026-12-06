@@ -1,7 +1,7 @@
 typedef struct {
 	int v[6];
 } ROUTE_BLOCK;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 typedef struct ROUTE_NODE ROUTE_NODE;
 struct ROUTE_NODE {

@@ -3,13 +3,13 @@
 
 #include <string.h>
 
-// SIZE 0x30
+/* SIZE 0x30 */
 typedef struct {
 	int v[12];
 } ALLOC_RAUM_BLK;
 
 #pragma pack(push, 1)
-// SIZE 0x9c
+/* SIZE 0x9c */
 typedef struct {
 	unsigned char type;
 	char pad0[0x13];

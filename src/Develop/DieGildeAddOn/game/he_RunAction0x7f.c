@@ -6,12 +6,12 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #pragma pack(push, 2)
-// SIZE 0xe
+/* SIZE 0xe */
 
 
 #pragma pack(pop)
 
-// SIZE 0xf8
+/* SIZE 0xf8 */
 typedef struct {
 	char pad0[4];
 	unsigned char kind;

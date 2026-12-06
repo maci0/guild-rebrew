@@ -16,7 +16,7 @@ typedef struct
 } GV_SPAWN_ENTITIES_MSG;
 
 #pragma pack(pop)
-// SIZE 0x20
+/* SIZE 0x20 */
 
 int gv_EnqueueSlotCommand(void*);
 

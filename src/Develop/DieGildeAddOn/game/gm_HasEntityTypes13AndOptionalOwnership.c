@@ -6,7 +6,7 @@ typedef struct {
 	int n;
 	float f;
 } stat12;
-// SIZE 0xc
+/* SIZE 0xc */
 
 extern float flt_1_0;
 

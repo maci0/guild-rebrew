@@ -1,7 +1,7 @@
 
 
 
-// SIZE 0x188
+/* SIZE 0x188 */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 typedef Tabs_7e43a8 Tabs;

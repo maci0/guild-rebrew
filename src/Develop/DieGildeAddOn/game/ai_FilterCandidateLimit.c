@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 
 typedef struct {
@@ -9,7 +9,7 @@ typedef struct {
 	int f4;
 	GAME_TIMESTAMP st;
 } holder;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 #include "Develop/client_types.h"
 

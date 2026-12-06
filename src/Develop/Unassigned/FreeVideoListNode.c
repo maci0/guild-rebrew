@@ -3,7 +3,7 @@
 
 typedef struct Node Node;
 
-// SIZE 0x8
+/* SIZE 0x8 */
 struct Node {
 	Node* next;
 	Node* prev;

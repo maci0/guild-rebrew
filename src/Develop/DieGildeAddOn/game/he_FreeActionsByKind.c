@@ -1,4 +1,4 @@
-/* he_FreeActionsByKind — drain the entries selected by the record's first word. */
+/* he_FreeActionsByKind -- drain the entries selected by the record's first word. */
 
 void* he_StartHandlungSearch(int, int, int);
 void he_CancelInvalidBuildingAction(void*);

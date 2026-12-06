@@ -6,7 +6,7 @@ typedef struct Ent {
 	int flags;
 	char pad1cc[0x21c - 0x1cc];
 } Ent;
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 unsigned short gm_RandomMod(int n);

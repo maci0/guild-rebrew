@@ -6,7 +6,7 @@
 #include <string.h>
 
 #pragma pack(push, 2)
-// SIZE 0xe
+/* SIZE 0xe */
 
 
 
@@ -15,7 +15,7 @@
 
 #pragma pack(pop)
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	unsigned short slot;
 	unsigned char type;
@@ -24,7 +24,7 @@ typedef struct {
 	char pad8[0x21c - 8];
 } Entity;
 
-// SIZE 0x2e
+/* SIZE 0x2e */
 typedef struct {
 	char pad0[0x1c];
 	int ids[4];
@@ -33,14 +33,14 @@ typedef struct {
 } Group;
 
 #pragma pack(push, 1)
-// SIZE 0x61
+/* SIZE 0x61 */
 typedef struct {
 	char pad0[0x5d];
 	int home;
 } Player;
 #pragma pack(pop)
 
-// SIZE 0xbe
+/* SIZE 0xbe */
 typedef struct {
 	char pad0[8];
 	unsigned short ent;
@@ -58,13 +58,13 @@ typedef struct {
 	unsigned char b;
 } Order;
 
-// SIZE 0x8
+/* SIZE 0x8 */
 typedef struct {
 	Entity* ent;
 	int value;
 } Member;
 
-// SIZE 0x34
+/* SIZE 0x34 */
 typedef struct {
 	Entity* ent;
 	Member members[4];

@@ -9,7 +9,7 @@ typedef struct {
 	unsigned short fc;
 } ACTION_TIME_REC;
 #pragma pack(pop)
-// SIZE 0xe
+/* SIZE 0xe */
 
 /* ADDRESS: GOLDDE 0x00547420 */
 void he_InitAction0x17(char* object)

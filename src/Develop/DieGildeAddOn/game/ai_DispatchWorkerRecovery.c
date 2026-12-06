@@ -1,9 +1,9 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
-// The second scan indexes g_7f4ca0[i] directly and decrements cnt inside each
-// call arm; an entity pointer or a shared decrement moves the strength-reduced
-// anchor field and reorders the tail.
+/* The second scan indexes g_7f4ca0[i] directly and decrements cnt inside each */
+/* call arm; an entity pointer or a shared decrement moves the strength-reduced */
+/* anchor field and reorders the tail. */
 
 #include <string.h>
 
@@ -37,7 +37,7 @@ typedef struct WORKER_RECOVERY_ENTITY {
 	int flags2;
 	char pad1cc[0x21c - 0x1cc];
 } WORKER_RECOVERY_ENTITY;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 #pragma pack(push, 2)
 

@@ -7,7 +7,7 @@ typedef struct Msg {
 	int d;
 	float f;
 } Msg;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 int ai_FindMissingBuildingUpgrade(int* x, int* y, void* home, int a4);
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"

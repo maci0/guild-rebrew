@@ -10,13 +10,13 @@
 typedef struct House {
 	char pad0[0x21c];
 } House;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 typedef struct Query {
 	int kind;
 	char pad4[0x220 - 4];
 } Query;
-// SIZE 0x220
+/* SIZE 0x220 */
 
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"

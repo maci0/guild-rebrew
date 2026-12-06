@@ -7,7 +7,7 @@ typedef struct
 	char* ref;
 	char tail[0x94];
 } Ent21c;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 
 /* ADDRESS: GOLDDE 0x004bed70 */

@@ -3,7 +3,7 @@
 
 #include "Develop/client_types.h"
 typedef Rec18_68da68 Rec18;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 extern Rec18_68da68 amt_OfficeSlots[42];
 

@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 extern char cm_LastBuildingId[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-// SIZE 0x30
+/* SIZE 0x30 */
 typedef struct {
 	int d[12];
 } copy_12_dwords;

@@ -1,7 +1,7 @@
 
 
 
-// SIZE 0x14c
+/* SIZE 0x14c */
 #include "Develop/client_types.h"
 struct unit {
 	unsigned char kind;
@@ -16,7 +16,7 @@ struct unit {
 	char pad74[0xd8];
 };
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 struct house {
 	unsigned short id;
 	unsigned char type;

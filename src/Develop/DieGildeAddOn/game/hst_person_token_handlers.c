@@ -8,7 +8,7 @@ int atoi(char*);
 int gm_AmountToUnits(int, unsigned char);
 void io_FormatTextBuffer(void*, int, ...);
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	unsigned short id;
 	char pad0[2];
@@ -923,7 +923,7 @@ send:
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 typedef struct Msg {
 	int h0;
@@ -944,7 +944,7 @@ typedef struct Msg {
 	unsigned char one;
 	char p7e[0x114 - 0x7e];
 } Msg;
-// SIZE 0x114
+/* SIZE 0x114 */
 
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"

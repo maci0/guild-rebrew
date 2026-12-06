@@ -4,13 +4,13 @@ typedef struct {
 	unsigned short pad18;
 	unsigned short next;
 } PATH_LINK_NODE;
-// SIZE 0x1c
+/* SIZE 0x1c */
 
 typedef struct {
 	char pad[0x24];
 	PATH_LINK_NODE* table;
 } PATH_LINK_GRID;
-// SIZE 0x28
+/* SIZE 0x28 */
 
 /* ADDRESS: GOLDTL 0x00421f10 */
 /* ADDRESS: GOLDDE 0x0041ede0 */

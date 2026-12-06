@@ -912,7 +912,7 @@ extern void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
 
 /* 4-byte value plus its trailing flag byte, copied as one 5-byte unit. */
 #pragma pack(push, 1)
-// SIZE 0x5
+/* SIZE 0x5 */
 struct slot_tail {
 	int value;
 	char flag;

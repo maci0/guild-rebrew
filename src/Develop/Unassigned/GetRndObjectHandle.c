@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-// SIZE 0xc4
+/* SIZE 0xc4 */
 typedef struct {
 	int list[0x20];
 	int count;

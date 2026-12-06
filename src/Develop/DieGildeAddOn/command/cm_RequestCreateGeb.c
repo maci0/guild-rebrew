@@ -5,12 +5,12 @@
 typedef struct {
 	int v[4];
 } quad16;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 typedef struct {
 	int v[3];
 } tri12;
-// SIZE 0xc
+/* SIZE 0xc */
 
 extern char str_cm_RequestCreateGeb_pos[];
 

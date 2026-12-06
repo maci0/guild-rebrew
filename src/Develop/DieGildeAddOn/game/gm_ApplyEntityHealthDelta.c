@@ -6,7 +6,7 @@ void* memset(void*, int, unsigned int);
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct
 {
 	unsigned short id;
@@ -29,7 +29,7 @@ typedef struct
 #include "Develop/client_types.h"
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 
 #include "Develop/client_types.h"

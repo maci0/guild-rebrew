@@ -1,4 +1,4 @@
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	unsigned short slot;
 	unsigned char type;
@@ -7,13 +7,13 @@ typedef struct {
 	char pad8[0x214];
 } BANQUET_ENTITY;
 
-// SIZE 0x8
+/* SIZE 0x8 */
 typedef struct {
 	BANQUET_ENTITY* ent;
 	int value;
 } BANQUET_GUEST;
 
-// SIZE 0x34
+/* SIZE 0x34 */
 typedef struct {
 	BANQUET_ENTITY* ent;
 	BANQUET_GUEST members[4];

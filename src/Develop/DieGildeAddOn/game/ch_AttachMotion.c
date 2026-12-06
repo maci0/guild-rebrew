@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-// SIZE 0x4c
+/* SIZE 0x4c */
 #include "Develop/Units/d3/d3_building_anim_slot.h"
 struct kind_404150 {
 	char pad[5];

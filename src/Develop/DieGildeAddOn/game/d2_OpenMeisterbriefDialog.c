@@ -4,7 +4,7 @@ typedef struct
 {
 	char pad[0x21c];
 } Player;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 typedef struct
 {
@@ -13,7 +13,7 @@ typedef struct
 	unsigned char lv[6];
 	char pad229[0x24];
 } Shop;
-// SIZE 0x24d
+/* SIZE 0x24d */
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
 

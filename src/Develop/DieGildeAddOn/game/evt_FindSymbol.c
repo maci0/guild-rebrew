@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
-// SIZE 0x30
+/* SIZE 0x30 */
 struct sym_4260f0 {
 	int kind;
 	char name[0x2c];

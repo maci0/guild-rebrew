@@ -1,7 +1,7 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef slot_1007ce8 CARD_HAND_SLOT;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 typedef struct {
 	char pad0[0x8];

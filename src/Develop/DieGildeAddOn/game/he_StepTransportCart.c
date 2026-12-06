@@ -3,16 +3,16 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char d3_Universes[];
 
-// Transport event step: on the first call starts the transport (flag
-// +0xd0); afterwards, once the carrier arrived (within 100 units of +0xd8)
-// or +0xd4 ran past 6, files the arrival message and schedules the next
-// step (+0x84).
+/* Transport event step: on the first call starts the transport (flag */
+/* +0xd0); afterwards, once the carrier arrived (within 100 units of +0xd8) */
+/* or +0xd4 ran past 6, files the arrival message and schedules the next */
+/* step (+0x84). */
 
 typedef struct Level {
 	unsigned char kind;
 	char pad1[0x24c];
 } Level;
-// SIZE 0x24d
+/* SIZE 0x24d */
 
 typedef struct Slot21c {
 	char pad0[2];
@@ -21,13 +21,13 @@ typedef struct Slot21c {
 	int id;
 	char pad8[0x214];
 } Slot21c;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 typedef struct Handler {
 	void(* fn)(void*, int);
 	int arg;
 } Handler;
-// SIZE 8
+/* SIZE 8 */
 
 extern unsigned char* lpGebaeudePROT;
 extern int d3_CurrentContextIndex;

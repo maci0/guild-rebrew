@@ -10,7 +10,7 @@ typedef struct Msg {
 	int d;
 	float f;
 } Msg;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 
 char* gm_FindRecordById(int);

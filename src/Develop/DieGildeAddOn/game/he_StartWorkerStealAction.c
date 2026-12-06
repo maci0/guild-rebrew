@@ -8,7 +8,7 @@ typedef struct {
 	unsigned short fc;
 } HE_ACTION_TIMESTAMP;
 #pragma pack(pop)
-// SIZE 0xe
+/* SIZE 0xe */
 
 void he_StartWorkerStealAction(char* obj)
 {

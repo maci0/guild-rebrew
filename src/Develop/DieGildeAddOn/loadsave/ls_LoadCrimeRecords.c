@@ -6,7 +6,7 @@ typedef struct
 	int id;
 	char pad4[0x20];
 } CRIME_SLOT_STUB;
-// SIZE 0x24
+/* SIZE 0x24 */
 
 #pragma pack(push, 1)
 typedef struct
@@ -22,7 +22,7 @@ typedef struct
 	int g;
 	char pad29[4];
 } CRIME_RECORD;
-// SIZE 0x2d
+/* SIZE 0x2d */
 #pragma pack(pop)
 
 typedef struct

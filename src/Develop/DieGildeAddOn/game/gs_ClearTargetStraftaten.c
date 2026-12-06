@@ -1,10 +1,10 @@
-// SIZE 0x8
+/* SIZE 0x8 */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 typedef Pair_99f800 Pair;
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	unsigned short id;
 	unsigned char type;

@@ -1,5 +1,5 @@
 
-// gm_GetSeasonFromDate — (short)a[1] % 4.
+/* gm_GetSeasonFromDate -- (short)a[1] % 4. */
 
 /* ADDRESS: GOLDTL 0x00500e00 */
 /* ADDRESS: GOLDDE 0x004ec510 */

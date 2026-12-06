@@ -7,14 +7,14 @@ typedef struct {
 	char p15[7];
 	int x1c;
 } Surf0047b210;
-// SIZE 0x20
+/* SIZE 0x20 */
 
 typedef struct {
 	char p0[0xc];
 	char kind;
 	char mode;
 } Img0047b210;
-// SIZE 0xe
+/* SIZE 0xe */
 
 Img0047b210* fcn_00479f30(int, int, int, int, int, int, short);
 Img0047b210* fcn_0047a7c0(int, int, int, int, int, int, short);

@@ -13,7 +13,7 @@ typedef struct
 	int f;
 	char pad[9];
 } GV_SLOT_CMD_MSG;
-// SIZE 0x20
+/* SIZE 0x20 */
 #pragma pack(pop)
 
 int gv_EnqueueSlotCommand(GV_SLOT_CMD_MSG* m);

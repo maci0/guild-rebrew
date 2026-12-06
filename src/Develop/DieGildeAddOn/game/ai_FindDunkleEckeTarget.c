@@ -7,7 +7,7 @@ typedef struct Kind {
 	unsigned char cap;
 	char pad248[0x24d - 0x248];
 } Kind;
-// SIZE 0x24d
+/* SIZE 0x24d */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

@@ -8,7 +8,7 @@ typedef struct
 	int b;
 	int c;
 } Triple3;
-// SIZE 0xc
+/* SIZE 0xc */
 
 void cm_SendSetCharacterPosition(int entityId, Triple3* firstTriple, Triple3* secondTriple)
 {

@@ -1,6 +1,6 @@
 #include <string.h>
 
-// SIZE 0x8c
+/* SIZE 0x8c */
 typedef struct {
 	unsigned char spouse_look;
 	unsigned char child_look;
@@ -17,7 +17,7 @@ typedef struct {
 	int emblem;
 } Setup;
 
-// SIZE 0x208
+/* SIZE 0x208 */
 typedef struct {
 	unsigned short slot;
 	char pad2[2];

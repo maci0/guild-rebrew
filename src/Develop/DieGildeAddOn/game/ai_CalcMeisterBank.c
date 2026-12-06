@@ -8,7 +8,7 @@
 typedef struct Stat {
 	int v[9];
 } Stat;
-// SIZE 0x24
+/* SIZE 0x24 */
 
 #include "Develop/DieGildeAddOn/game/game_law.h"
 struct unit* he_StartHandlungSearch(int n, ...);

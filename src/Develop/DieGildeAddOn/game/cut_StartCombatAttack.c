@@ -7,7 +7,7 @@
 typedef struct {
 	int v[9];
 } blk24;
-// SIZE 0x24
+/* SIZE 0x24 */
 
 blk24 ch_PickupAnimName = { { 0x7a657073, 0x2f6c6169, 0x686e6965, 0x646e6561, 0x765f6769, 0x625f6d6f, 0x6e65646f, 0x68656e5f, 0x006e656d } };
 

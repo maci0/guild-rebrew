@@ -9,7 +9,7 @@ typedef struct
 	int kind;
 	float f;
 } Rec16;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 typedef struct
 {
@@ -17,7 +17,7 @@ typedef struct
 	int pad4;
 	Rec16 recs[3];
 } Set;
-// SIZE 0x38
+/* SIZE 0x38 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"

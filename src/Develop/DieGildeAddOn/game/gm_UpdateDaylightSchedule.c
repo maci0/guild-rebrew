@@ -1,7 +1,7 @@
 extern int gm_DaylightScheduleTable[][6];
 
 #pragma pack(1)
-// SIZE 0xa
+/* SIZE 0xa */
 struct hm_6a2900 {
 	char h;
 	char m;

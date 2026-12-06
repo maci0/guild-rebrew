@@ -8,7 +8,7 @@ typedef struct {
 	int a;
 	char name[0x40];
 } info48;
-// SIZE 0x48
+/* SIZE 0x48 */
 
 typedef struct {
 	char kind;
@@ -17,7 +17,7 @@ typedef struct {
 	info48 info;
 	char pad5c[0x40];
 } msg9c;
-// SIZE 0x9c
+/* SIZE 0x9c */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

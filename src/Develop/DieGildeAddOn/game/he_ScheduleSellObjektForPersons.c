@@ -16,7 +16,7 @@ extern char gm_EntityIdField[];
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-// SIZE 0xe
+/* SIZE 0xe */
 
 /* ADDRESS: GOLDTL 0x004b1740 */
 /* ADDRESS: GOLDDE 0x0049fa60 */

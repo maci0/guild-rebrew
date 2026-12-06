@@ -3,7 +3,7 @@ typedef struct {
 	int canFullBet;
 	char pad28[0xc];
 } CardGameSlot;
-// SIZE 0x34
+/* SIZE 0x34 */
 
 typedef struct {
 	CardGameSlot slots[3];

@@ -6,7 +6,7 @@ struct BUILDING_OWNERSHIP_STATS {
 	int count;
 	float ratio;
 };
-// SIZE 0xc
+/* SIZE 0xc */
 
 
 /* ADDRESS: GOLDTL 0x004b4dc0 */

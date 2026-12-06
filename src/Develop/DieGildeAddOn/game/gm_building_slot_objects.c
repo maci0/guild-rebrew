@@ -12,7 +12,7 @@ typedef struct {
 	char pad[0x40];
 } Obj50bec0;
 #pragma pack(pop)
-// SIZE 0x24d, 0x41
+/* SIZE 0x24d, 0x41 */
 
 extern char* lpObjektePROT;
 

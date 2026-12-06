@@ -9,7 +9,7 @@ struct tok_428d50 {
 		int num;
 	} u;
 };
-// SIZE 0x64
+/* SIZE 0x64 */
 
 struct var_428d50 {
 	int type : 4;
@@ -17,7 +17,7 @@ struct var_428d50 {
 	char pad4b[0x28];
 	char* data;
 };
-// SIZE 0x30
+/* SIZE 0x30 */
 
 extern char* evt_CurrentScript;
 extern char evt_StringResult[];

@@ -13,7 +13,7 @@ typedef struct Rec {
 	char* home;              /* 0x16c */
 	char pad170[0x21c - 0x170];
 } Rec;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"

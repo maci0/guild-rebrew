@@ -2,7 +2,7 @@
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-// SIZE 0xcc
+/* SIZE 0xcc */
 typedef struct {
 	char name[0x40];
 	char name2[0x80];

@@ -13,7 +13,7 @@ typedef struct Ent {
 	int flags;
 	char pad1d0[0x21c - 0x1d0];
 } Ent;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 typedef struct Rec18 {
 	char pad0[8];
@@ -22,7 +22,7 @@ typedef struct Rec18 {
 	int xc;
 	char pad10[8];
 } Rec18;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 typedef struct PRIVILEGE_INCOME_INFO {
 	unsigned char a;
@@ -33,7 +33,7 @@ typedef struct PRIVILEGE_INCOME_INFO {
 	int vb;
 	int vc;
 } PRIVILEGE_INCOME_INFO;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/command/command.h"

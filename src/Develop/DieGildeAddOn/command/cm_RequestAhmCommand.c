@@ -8,7 +8,7 @@ typedef struct
 {
 	int v[6];
 } Body6;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 /* ADDRESS: GOLDDE 0x004b4530 */
 void cm_RequestAhmCommand(Body6* source)

@@ -2,7 +2,7 @@
 extern unsigned char* lpGebaeudeINST;
 
 #pragma pack(1)
-// SIZE 0xa
+/* SIZE 0xa */
 struct LS_SAVED_SCENE_REF {
 	char type;
 	char pad[4];

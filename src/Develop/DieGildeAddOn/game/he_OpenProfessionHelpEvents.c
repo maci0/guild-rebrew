@@ -7,7 +7,7 @@ extern char he_HelpEvents[];
 extern short g_77e0a4;
 extern int g_77e0a8;
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 
 

@@ -12,7 +12,7 @@ typedef struct
 } S14b;
 
 #pragma pack(pop)
-// SIZE 0xe
+/* SIZE 0xe */
 
 int gm_RandomMod(int);
 void he_FreeAction(void*);

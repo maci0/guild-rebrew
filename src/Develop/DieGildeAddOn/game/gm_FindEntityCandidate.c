@@ -15,7 +15,7 @@ typedef struct Query {
 	int x40;
 	char pad44[0x50 - 0x44];
 } Query;
-// SIZE 0x50
+/* SIZE 0x50 */
 
 
 extern char* ai_FeudTargetEntity;

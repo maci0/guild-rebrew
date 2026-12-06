@@ -4,7 +4,7 @@ typedef struct {
 	char pad[0x40];
 } GM_OBJ_PROTOTYPE_KIND_VIEW;
 #pragma pack(pop)
-// SIZE 0x41
+/* SIZE 0x41 */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

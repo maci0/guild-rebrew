@@ -7,7 +7,7 @@ typedef struct
 	short s;
 	char c;
 } ShortChar;
-// SIZE 0x4
+/* SIZE 0x4 */
 
 int cm_EnqueueClientPacket(void*);
 

@@ -1,4 +1,4 @@
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 struct house {
 	unsigned short id;

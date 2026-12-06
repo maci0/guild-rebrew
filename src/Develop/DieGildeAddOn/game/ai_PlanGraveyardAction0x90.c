@@ -4,7 +4,7 @@ typedef struct F8 {
 	int mask;
 	int b;
 } F8;
-// SIZE 0x8
+/* SIZE 0x8 */
 
 extern char* ai_FeudTargetEntity;
 

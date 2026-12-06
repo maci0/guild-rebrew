@@ -5,7 +5,7 @@ extern char str_rt_load[8];
 typedef struct Rec24 {
 	int v[6];
 } Rec24;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 typedef struct Rec64 {
 	int id;
@@ -14,7 +14,7 @@ typedef struct Rec64 {
 	Rec24 b;
 	int pad[2];
 } Rec64;
-// SIZE 0x40
+/* SIZE 0x40 */
 
 int ls_ReadVfsDataChecked(void* dst, int size, int count, int handle);
 void* m_alloc(int size, char* file);

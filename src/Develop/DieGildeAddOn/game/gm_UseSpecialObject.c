@@ -8,7 +8,7 @@ typedef struct Ent {
 	char pad174[0x1ec - 0x174];
 	int flags;
 } Ent;
-// SIZE 0x1f0
+/* SIZE 0x1f0 */
 
 typedef struct Cmd {
 	unsigned short* rec;
@@ -16,7 +16,7 @@ typedef struct Cmd {
 	int shown;
 	int done;
 } Cmd;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 #include "offer.h"
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"

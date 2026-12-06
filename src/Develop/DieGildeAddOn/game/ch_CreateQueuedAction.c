@@ -5,7 +5,7 @@
 
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 
-// SIZE 0x4c
+/* SIZE 0x4c */
 typedef struct {
 	void (* handler)(CH_ACTION* t);
 	unsigned char kind;

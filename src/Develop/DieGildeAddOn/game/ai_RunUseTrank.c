@@ -6,7 +6,7 @@ typedef struct Req {
 	int dir;
 	int pad;
 } Req;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 extern float am_MethodEffectValues[];
 extern float g_1009a64[8];

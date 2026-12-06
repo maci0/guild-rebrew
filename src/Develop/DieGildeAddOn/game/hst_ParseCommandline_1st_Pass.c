@@ -5,7 +5,7 @@ typedef struct Slot {
 	int x0;
 	char pad4[0x40];
 } Slot;
-// SIZE 0x44
+/* SIZE 0x44 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* txt_TextEntries[];

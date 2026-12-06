@@ -1,7 +1,7 @@
 #include "Develop/Unassigned/unassigned.h"
 struct VIDEO_WIN_OBJ;
 
-// SIZE 0xa4
+/* SIZE 0xa4 */
 struct VIDEO_WIN_VTBL {
 	char pad0[0x88];
 	long (__stdcall* GetVideoSize)(struct VIDEO_WIN_OBJ*, long*, long*);
@@ -10,12 +10,12 @@ struct VIDEO_WIN_VTBL {
 	long (__stdcall* GetWindowPosition)(struct VIDEO_WIN_OBJ*, long*, long*, long*, long*);
 };
 
-// SIZE 0x4
+/* SIZE 0x4 */
 struct VIDEO_WIN_OBJ {
 	struct VIDEO_WIN_VTBL* vtbl;
 };
 
-// SIZE 0x10
+/* SIZE 0x10 */
 struct VIDEO_FIT_RECT {
 	long left;
 	long top;

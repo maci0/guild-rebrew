@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #pragma pack(2)
-// SIZE 0xe
+/* SIZE 0xe */
 struct pos14 {
 	int a;
 	int b;
@@ -9,18 +9,18 @@ struct pos14 {
 };
 #pragma pack()
 
-// SIZE 0xa0
+/* SIZE 0xa0 */
 struct blob160 {
 	int v[0x28];
 };
 
-// SIZE 0x14c
+/* SIZE 0x14c */
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-// SIZE 0xf8
+/* SIZE 0xf8 */
 struct spawn {
 	char pad0[4];
 	unsigned char kind;

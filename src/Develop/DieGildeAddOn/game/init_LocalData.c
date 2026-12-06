@@ -1,10 +1,10 @@
-// SIZE 0x21c
+/* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
-// SIZE 0x2f4
+/* SIZE 0x2f4 */
 typedef struct {
 	char name[0x2f4];
 } Variant;

@@ -8,7 +8,7 @@ typedef struct Query {
 	int kind;
 	char pad4[0x220 - 4];
 } Query;
-// SIZE 0x220
+/* SIZE 0x220 */
 
 
 int gm_CheckPrivilege(int k, char* e, Query* q);

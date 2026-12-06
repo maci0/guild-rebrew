@@ -10,7 +10,7 @@ typedef struct Rec {
 	int x5d;
 	char pad61[0x48];
 } Rec;
-// SIZE 0xa9
+/* SIZE 0xa9 */
 #pragma pack()
 
 typedef struct Act {
@@ -19,7 +19,7 @@ typedef struct Act {
 	int a;
 	int b;
 } Act;
-// SIZE 0xc
+/* SIZE 0xc */
 
 extern unsigned char* lpGebaeudeINST;
 extern int ai_SmallCellSearchSteps[];

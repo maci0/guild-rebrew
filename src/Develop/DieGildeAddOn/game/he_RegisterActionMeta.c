@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-// SIZE 0x20
+/* SIZE 0x20 */
 struct s_7e2ac0 {
 	int key;
 	char name[16];

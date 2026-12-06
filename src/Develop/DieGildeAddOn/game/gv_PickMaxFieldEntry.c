@@ -7,7 +7,7 @@ typedef struct
 	unsigned char b[5];
 	char pad29[0x1b];
 } Rec44;
-// SIZE 0x44
+/* SIZE 0x44 */
 
 int gv_PickMaxFieldEntry(Rec44* arr, int n)
 {

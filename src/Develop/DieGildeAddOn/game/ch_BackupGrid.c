@@ -1,4 +1,4 @@
-// SIZE 0x1c
+/* SIZE 0x1c */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	int v;

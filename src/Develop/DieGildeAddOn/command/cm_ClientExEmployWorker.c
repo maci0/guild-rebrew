@@ -3,7 +3,7 @@ typedef unsigned short ushort;
 typedef unsigned char uchar;
 typedef unsigned int uint;
 
-// SIZE 0x10
+/* SIZE 0x10 */
 typedef struct coords_16 {
 	int data[4];
 } coords_16;

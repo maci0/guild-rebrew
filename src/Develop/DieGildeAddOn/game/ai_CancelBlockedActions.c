@@ -9,14 +9,14 @@ typedef struct Ent {
 	char* host;
 	char pad180[0x21c - 0x180];
 } Ent;
-// SIZE 0x21c
+/* SIZE 0x21c */
 
 #include "Develop/DieGildeAddOn/game/production_goods.h"
 
 
 
 
-// SIZE 0x58
+/* SIZE 0x58 */
 
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/client_types.h"

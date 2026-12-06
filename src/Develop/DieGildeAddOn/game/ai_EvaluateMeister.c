@@ -4,7 +4,7 @@
 #include <stdio.h>
 
 #pragma pack(push, 1)
-// SIZE 0x29
+/* SIZE 0x29 */
 typedef struct {
 	unsigned char office;
 	char pad1[4];
@@ -12,19 +12,19 @@ typedef struct {
 	unsigned short owner;
 } Bld47de;
 
-// SIZE 0x24d
+/* SIZE 0x24d */
 typedef struct {
 	unsigned char kind;
 	char pad1[0x24c];
 } Office47de;
 #pragma pack(pop)
 
-// SIZE 0x21c
+/* SIZE 0x21c */
 typedef struct {
 	char pad0[0x21c];
 } Ent47de;
 
-// SIZE 0x1bc
+/* SIZE 0x1bc */
 typedef struct {
 	unsigned short id;
 	char pad2[0x2e];
@@ -37,7 +37,7 @@ typedef struct {
 } Master47de;
 
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
-// SIZE 0xe
+/* SIZE 0xe */
 
 
 #include "Develop/client_types.h"

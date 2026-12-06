@@ -1,6 +1,6 @@
 #include "Develop/Unassigned/unassigned.h"
 typedef struct VIDEO_WIN_VIS_IFACE VIDEO_WIN_VIS_IFACE;
-// SIZE 0x4
+/* SIZE 0x4 */
 struct VIDEO_WIN_VIS_IFACE {
 	int (__stdcall** vt)(VIDEO_WIN_VIS_IFACE*, int);
 };

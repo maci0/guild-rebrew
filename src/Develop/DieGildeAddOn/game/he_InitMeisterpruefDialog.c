@@ -4,7 +4,7 @@
 typedef struct {
 	short w[7];
 } Rec14;
-// SIZE 0xe
+/* SIZE 0xe */
 
 void gm_AddTime(char*, int, int, int);
 

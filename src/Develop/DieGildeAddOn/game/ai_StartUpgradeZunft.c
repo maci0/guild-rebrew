@@ -13,7 +13,7 @@ typedef struct Blk24 {
 	int d;
 	int e;
 } Blk24;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 /* SIZE 0x24d */
 typedef struct {

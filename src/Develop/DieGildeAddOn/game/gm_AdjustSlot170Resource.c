@@ -1,6 +1,6 @@
 
 
-// SIZE 0x68
+/* SIZE 0x68 */
 typedef struct {
 	int d[0x1a];
 } SLOT170_ACTION_BLK;

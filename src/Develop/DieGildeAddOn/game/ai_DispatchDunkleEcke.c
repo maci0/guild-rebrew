@@ -1,9 +1,9 @@
 #include "Develop/client_types.h"
 #pragma pack(push, 1)
-// SIZE 0xe
+/* SIZE 0xe */
 
 
-// SIZE 0xf8
+/* SIZE 0xf8 */
 typedef struct {
 	int hdr;
 	unsigned char type;

@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 
-// SIZE 0x84
+/* SIZE 0x84 */
 struct log_425bf0 {
 	int line;
 	char text[0x80];

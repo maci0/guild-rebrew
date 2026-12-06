@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 typedef struct {
 	char pad0[0x8];

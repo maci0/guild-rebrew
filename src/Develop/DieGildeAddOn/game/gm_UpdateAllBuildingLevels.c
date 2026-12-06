@@ -1,7 +1,7 @@
 
 
 
-// gm_UpdateAllTitles — for(i=0;i<0x300;i++) gm_CheckWealthRankMilestone(i).
+/* gm_UpdateAllTitles -- for(i=0;i<0x300;i++) gm_CheckWealthRankMilestone(i). */
 
 int gm_CheckWealthRankMilestone(int);
 

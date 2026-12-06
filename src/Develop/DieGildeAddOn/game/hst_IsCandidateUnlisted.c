@@ -7,7 +7,7 @@ typedef struct {
 	int a;
 	HST_GROUP_SLOT_PAIR e[8];
 } HST_GROUP_SLOT_DESC;
-// SIZE 0x44
+/* SIZE 0x44 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

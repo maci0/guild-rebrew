@@ -18,7 +18,7 @@ struct BUY_GOOD_MSG {
 	int what;
 	int amount;
 };
-// SIZE 0x14
+/* SIZE 0x14 */
 
 
 /* ADDRESS: GOLD 0x004ab2c0 */

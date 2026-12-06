@@ -10,7 +10,7 @@ typedef struct
 	int b;
 	int c;
 } Small3i;
-// SIZE 0xc
+/* SIZE 0xc */
 
 /* ADDRESS: GOLDDE 0x004b4100 */
 void cm_RequestJoinLeaveElection(Small3i* data)
