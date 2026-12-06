@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 int msx_FindWaveDriverIndex(char*);
 
+/* ADDRESS: GOLD 0x0042c200 */
 /* ADDRESS: GOLDDE 0x004254f0 */
 int msx_FindFreeSampleSlot(char* audioDevice)
 {

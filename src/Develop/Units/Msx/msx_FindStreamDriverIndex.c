@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+/* ADDRESS: GOLD 0x0042c340 */
 /* ADDRESS: GOLDTL 0x0042b280 */
 /* ADDRESS: GOLDDE 0x00425630 */
 int msx_FindStreamDriverIndex(int id)

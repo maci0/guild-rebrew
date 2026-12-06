@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+/* ADDRESS: GOLD 0x0042c300 */
 /* ADDRESS: GOLDTL 0x0042b240 */
 /* ADDRESS: GOLDDE 0x004255f0 */
 int msx_FindSampleDriverIndex(int id)

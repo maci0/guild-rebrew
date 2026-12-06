@@ -81,7 +81,7 @@ if(REBREW_BUILD_GOLD)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RenderFormRecord.c
     src/Develop/Units/d2.v1/GOLD.fcn_00585030.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c
-    src/Develop/Unassigned/GOLD.fcn_004c9400.c)
+    src/Develop/DieGildeAddOn/command/cm_ExRemoveCutsceneParticipant.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_PropagateTextureAliasState.c
     src/Develop/Unassigned/d3_ReloadTextureSurfaces.c)
 

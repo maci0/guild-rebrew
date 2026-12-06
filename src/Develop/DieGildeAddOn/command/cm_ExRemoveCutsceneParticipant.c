@@ -3,6 +3,7 @@
 int cut_FindCutsceneById(int);
 #include "Develop/DieGildeAddOn/game/cutscene.h"
 
+/* ADDRESS: GOLD 0x004c9400 */
 /* ADDRESS: GOLDDE 0x004b7780 */
 int cm_ExRemoveCutsceneParticipant(char* request, char* output)
 {
