@@ -38397,3 +38397,9 @@ Verification: both client builds with Rebrew 6.108 retained their previous hashe
 Updated the pinned Rebrew dependency and lockfile from 6.107.0 to 6.108.0. Decision owner: user-provided dependency update and release request.
 
 Verification: the frozen environment built both clients without changing their preceding hashes, both server DLLs matched their references, and the Python suite passed 120 tests and 9 subtests with five fixture warnings. All five lint runs passed and no stored status changed.
+
+## 2026-12-06: release 1.34.0
+
+Updated the existing project version, lockfile and release notes for the next minor source checkpoint. Decision owner: user release request. No additional branches or worktrees required merging.
+
+Verification: the Python suite passed 120 tests and 9 subtests with five fixture warnings; both clients linked with unchanged hashes, both server DLLs matched their references, and all five lint runs passed. Client reconstruction remains incomplete.
