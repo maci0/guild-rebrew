@@ -1,12 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-// SIZE 0x38
-typedef struct {
-	unsigned char used[6];
-	char pad6[2];
-	int value[6];
-	int amount[6];
-} Slots;
+#include "Develop/DieGildeAddOn/game/tax_slots.h"
 
 // SIZE 0x21c
 typedef struct {
@@ -27,7 +21,7 @@ void cm_RequestTransferCurrencyNoKill(int a, int b, char c, int d);
 int gm_AccumulateTyped2(Obj* o);
 
 /* ADDRESS: GOLDDE 0x004e8330 */
-int gm_CalcLaw0x0dTaxSlot(unsigned short id, Slots* s, unsigned char flags)
+int gm_CalcLaw0x0dTaxSlot(unsigned short id, GM_TAX_SLOTS* s, unsigned char flags)
 {
 	int amt;
 	GM_LAW_ENTRY offer;

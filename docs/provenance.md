@@ -38373,3 +38373,9 @@ Made the existing float-to-integer conversions in `gm_CalcLaw0x0cTaxSlot` and `g
 The unrelated `gm_UpdateBuildingSubsidies` definition still warns because its declared integer return has no source return statement. Its only known caller ignores the result, while the German native epilogue at `0x004e88b1` returns the value left by earlier operations. This does not establish the original return contract; its shared declaration also appears in a header with thousands of users. Preserve the declaration pending stronger evidence and a complete impact review.
 
 Verification: both client builds using the frozen project environment (Rebrew 6.108) retained their previous hashes and emitted no warnings for the two changed functions. Both server DLLs matched their references, all five lint runs passed, metadata backends agreed, no stored status changed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.
+
+## 2026-12-06: shared tax slot layout
+
+Consolidated four duplicate tax slot layouts and their conflicting caller declarations in `tax_slots.h`. The GoldTL builder at `0x004fcb66` clears fourteen 32-bit words, and its producers access six identifiers and integer arrays at offsets `0x08` and `0x20`. Registered the 56-byte layout for all three client editions. The producer return types and flag widths now agree with their definitions. Decision owner: user type consistency and native-evidence requirements.
+
+Verification: Rebrew 6.107 confirmed identical bodies, relocations and verdicts across all 15 affected function and edition comparisons. Both client builds using the frozen project environment (Rebrew 6.108) retained their previous hashes, both server DLLs matched their references, and all five lint and type checks passed. No stored status changed, metadata backends agreed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.

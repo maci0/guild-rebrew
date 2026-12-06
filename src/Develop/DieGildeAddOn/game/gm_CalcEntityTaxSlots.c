@@ -5,10 +5,7 @@ extern char gm_EntitySlotTable[];
 int gm_CheckEntityAgeLimit(unsigned short id);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int amt_CheckZunftTaxLaw(int k);
-void gm_CollectCityTaxOffers(unsigned short id, int* out, int c);
-void gm_ApplySteuerLaw0aToSlots(unsigned short id, int* out, int c);
-void gm_CalcLaw0x0dTaxSlot(unsigned short id, int* out, int c);
-void gm_CalcLaw0x0cTaxSlot(unsigned short id, int* out, int c);
+#include "Develop/DieGildeAddOn/game/tax_slots.h"
 
 /* ADDRESS: GOLDTL 0x004fcb50 */
 /* ADDRESS: GOLDDE 0x004e8680 */
@@ -28,14 +25,14 @@ int gm_CalcEntityTaxSlots(unsigned short id, int* out, int flag)
 		return 0;
 	}
 	if (amt_CheckZunftTaxLaw(gm_MapEntityStatRange(*(unsigned char*) (gm_EntitySlotTable + offset + 0x164))) != 0) {
-		gm_ApplySteuerLaw0aToSlots(id, out, flag);
+		gm_ApplySteuerLaw0aToSlots(id, (GM_TAX_SLOTS*) out, (unsigned char) flag);
 	} else {
-		gm_CollectCityTaxOffers(id, out, flag);
+		gm_CollectCityTaxOffers(id, (GM_TAX_SLOTS*) out, (unsigned char) flag);
 	}
 	gm_ApplyLaw0x0bTaxSlot(id, out, flag);
 	if (*(int*) (gm_EntitySlotTable + offset + 0x1a8) > 0) {
-		gm_CalcLaw0x0dTaxSlot(id, out, flag);
+		gm_CalcLaw0x0dTaxSlot(id, (GM_TAX_SLOTS*) out, (unsigned char) flag);
 	}
-	gm_CalcLaw0x0cTaxSlot(id, out, flag);
+	gm_CalcLaw0x0cTaxSlot(id, (GM_TAX_SLOTS*) out, (unsigned char) flag);
 	return 1;
 }

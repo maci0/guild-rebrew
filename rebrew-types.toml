@@ -1554,3 +1554,57 @@ sub = 29
 check = 32
 initial_count = 16
 severity = 12
+
+[types."gm.tax-slots".GOLDTL]
+file = "src/Develop/DieGildeAddOn/game/tax_slots.h"
+symbol = "GM_TAX_SLOTS"
+size = 56
+native_size = 56
+extent = "allocation"
+evidence = "Tax slot builder 0x004fcb50 clears 0x38 bytes and passes the buffer to the law tax slot producers. Those producers use six byte identifiers followed by six values and six amounts at offsets 0x08 and 0x20."
+cflags = "/O2 /Gd"
+source_hash = "3ea7732183562fc1503740fd59d68e9c11f183405f13db3dd11fcf4d49981331"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
+binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
+
+[types."gm.tax-slots".GOLDTL.offsets]
+used = 0
+value = 8
+amount = 32
+
+[types."gm.tax-slots".GOLD]
+file = "src/Develop/DieGildeAddOn/game/tax_slots.h"
+symbol = "GM_TAX_SLOTS"
+size = 56
+native_size = 56
+extent = "allocation"
+evidence = "Tax slot builder 0x004fa4b0 clears 0x38 bytes and passes the buffer to the law tax slot producers. Those producers use six byte identifiers followed by six values and six amounts at offsets 0x08 and 0x20."
+cflags = "/O2 /Gd"
+source_hash = "3ea7732183562fc1503740fd59d68e9c11f183405f13db3dd11fcf4d49981331"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
+binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
+
+[types."gm.tax-slots".GOLD.offsets]
+used = 0
+value = 8
+amount = 32
+
+[types."gm.tax-slots".GOLDDE]
+file = "src/Develop/DieGildeAddOn/game/tax_slots.h"
+symbol = "GM_TAX_SLOTS"
+size = 56
+native_size = 56
+extent = "allocation"
+evidence = "Tax slot builder 0x004e8680 clears 0x38 bytes and passes the buffer to the law tax slot producers. Those producers use six byte identifiers followed by six values and six amounts at offsets 0x08 and 0x20."
+cflags = "/O2 /Gd"
+source_hash = "3ea7732183562fc1503740fd59d68e9c11f183405f13db3dd11fcf4d49981331"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+context_hash = "407b7b4efeb71c544f184acf1df52de32cbe41773109c5516905b3345fadd765"
+binary_hash = "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0"
+
+[types."gm.tax-slots".GOLDDE.offsets]
+used = 0
+value = 8
+amount = 32
