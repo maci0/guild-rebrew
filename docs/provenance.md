@@ -38379,3 +38379,9 @@ Verification: both client builds using the frozen project environment (Rebrew 6.
 Consolidated four duplicate tax slot layouts and their conflicting caller declarations in `tax_slots.h`. The GoldTL builder at `0x004fcb66` clears fourteen 32-bit words, and its producers access six identifiers and integer arrays at offsets `0x08` and `0x20`. Registered the 56-byte layout for all three client editions. The producer return types and flag widths now agree with their definitions. Decision owner: user type consistency and native-evidence requirements.
 
 Verification: Rebrew 6.107 confirmed identical bodies, relocations and verdicts across all 15 affected function and edition comparisons. Both client builds using the frozen project environment (Rebrew 6.108) retained their previous hashes, both server DLLs matched their references, and all five lint and type checks passed. No stored status changed, metadata backends agreed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.
+
+## 2026-12-06: tax law slot access
+
+Replaced raw identifier and integer-array offsets in `gm_ApplyLaw0x0bTaxSlot` with the shared tax slot fields. The routine receives the buffer cleared by `gm_CalcEntityTaxSlots` and writes the same offsets used by the other tax producers. Made its existing float-to-integer conversion explicit, removing the compiler warning. Decision owner: user type consistency and exact-reproduction requirements. Rebrew 6.107 confirmed identical bodies, relocations and `RELOC` verdicts in all three client editions.
+
+Verification: both client builds using the frozen project environment (Rebrew 6.108) retained their previous hashes, both server DLLs matched their references, and all five lint runs passed. No stored status changed, metadata backends agreed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.
