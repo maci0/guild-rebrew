@@ -415,6 +415,14 @@ Commit and push each finished batch, merge, move or fix immediately. Gate
 errors and warnings on all targets, and no stored status falls. Push ungated
 work to `wip/`.
 
+Check every checkpoint commit with
+`uv run --frozen python scripts/checkpoint_check.py` (`--base REV`, default
+`HEAD`). It fails on a status that fell or lost its binding since the base, a
+status above what `rebrew verify --no-promote` measures on all five targets
+(linked EXACT recorded by `scripts/gate.sh` counts as EXACT), and a STUB whose
+compiled size equals the target size. Reviewed exceptions go in
+`scripts/checkpoint_exceptions.txt`, one `MODULE 0xVA reason` per line.
+
 ## Game compiler policy
 
 Keep ordinary cdecl declarations implicit under the canonical `/Gd` flags. Use
