@@ -21,7 +21,6 @@ extern pos14_7f4c00 gm_GameTime;
 extern char* gm_CityEntity;
 
 extern float flt_0_7;
-extern float flt_1_0;
 
 unsigned short gm_RandomMod(int);
 void* he_StartHandlungSearch(int, ...);

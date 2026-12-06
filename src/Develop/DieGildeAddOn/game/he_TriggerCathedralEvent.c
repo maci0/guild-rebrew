@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern char* gm_CityEntity;
 
 #pragma pack(2)
 /* SIZE 0xe */

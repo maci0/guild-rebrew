@@ -21,9 +21,7 @@ void cm_SendCopyEntityData(int a1);
 extern char str_sgebaeude_s_c_ogr[22];
 extern char str_sgebaeude_s_ogr[19];
 extern char str_amt_ExecGebaeudeBauen_Keine_Group_fuer_s_gefunde[53];
-extern char* gm_CityEntity;
 extern char str_sgebaeude_s_ogr[]; 
-extern char str_amt_calc_zuenfte_could_not_find_a_free_place[]; 
 extern char d3_GroupsPath[256];
 
 void ReportClientMessage(const char*);

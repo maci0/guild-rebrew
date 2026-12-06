@@ -12,7 +12,6 @@ extern float gm_BuildingOpenHours[];
 extern float gm_BuildingCloseHours[];
 extern char s_6a2e68[];
 extern char s_6a2e70[];
-extern char s_6a2e78[];
 
 extern void he_FreeAction(char*);
 extern int cm_SendSetHE(char, char*);
@@ -25,7 +24,6 @@ extern int init_EnsureObjektSceneContext(char*);
 extern int init_AllocateGebaeudeSceneSlot(unsigned char*);
 extern void* evt_FindScriptById(int);
 extern void evt_RequestScriptExit(char*);
-extern int main_RunFrameLoop(void);
 
 /* SIZE 0x188 */
 typedef struct {

@@ -20,7 +20,6 @@ extern int d2_CurrentElementId;
 #include "game_player.h"
 extern char gm_ActiveTownIndex;
 extern char io_LastKeyScancode;
-extern double dbl_0_5;
 
 unsigned short* gm_QueryEntities(int a, int b, int c, int d);
 unsigned short* gm_NextEntityQueryMatch(void);
