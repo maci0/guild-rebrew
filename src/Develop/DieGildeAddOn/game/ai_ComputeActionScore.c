@@ -24,7 +24,7 @@ int ai_ComputeActionScore(float* o0, float* o1, int idx, char* s, struct GM_LAW_
 	if (p4 == 0) {
 		base = 1.0f;
 	} else {
-		base = p4->unknown0c;
+		base = p4->severity;
 	}
 	{
 		int bonus = gm_SumStraftatSeverity(*(int*) (s + 4));

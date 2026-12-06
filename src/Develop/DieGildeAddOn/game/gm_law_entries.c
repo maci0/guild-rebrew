@@ -64,7 +64,7 @@ int gm_SumStraftatSeverity(int entityId)
 	for (cursor = (int) g_9a3825; cursor < (int) (g_9a3825 + 0x5a00); cursor += 0x2d) {
 		if (*(int*) (cursor - 0xf) == entityId && *(int*) cursor == 1) {
 			gm_GetLawEntry(*(unsigned char*) (cursor - 9), &buf);
-			sum += buf.unknown0c;
+			sum += buf.severity;
 		}
 	}
 	return sum;

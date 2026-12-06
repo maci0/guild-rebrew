@@ -97,7 +97,7 @@ int gm_SubmitCrimeReport(int idx, int id, int actorId, int targetId, int locatio
 	msg.e = rec.id;
 	msg.b = targetId;
 	msg.c = origActorId;
-	msg.d = (short) rec.unknown10;
+	msg.d = (short) rec.initial_count;
 	msg.h = 1;
 	msg.g = locationId;
 	return cm_SendAddStraftat(&msg);

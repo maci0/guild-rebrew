@@ -27,7 +27,7 @@ int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, short* outE
 		idx = FindStraftatIndexById(id);
 		if (idx != -1) {
 			if (gm_GetLawEntry(*(unsigned char*) (EVIDENCE_KIND_FIELD + idx * 0x2d), &rec) != 0) {
-				sum = rec.unknown0c;
+				sum = rec.severity;
 				if (sum != 0) {
 					o = gm_LookupEntityRecordById(*(int*) (EVIDENCE_ENTITY_FIELD + idx * 0x2d));
 					if (o != 0) {

@@ -67,7 +67,7 @@ void gm_RebuildCrimeGrid(void)
 						if (gm_PosToStatsGrid((char*) v8 + 0x4c, &v15, &v14) != 0) {
 							gm_GetLawEntry(record[0x1c], (char*) &stats);
 							v8 = v14 + v15 * 8;
-							v20 = (float) *(short*) (record + 0x1a) / (float) stats.unknown10 * (float) stats.unknown0c;
+							v20 = (float) *(short*) (record + 0x1a) / (float) stats.initial_count * (float) stats.severity;
 							v21 = v20 * 0.5f;
 							*(float*) (v8 * 0x18 + CRIME_GRID_START) = v21 + *(float*) (v8 * 0x18 + CRIME_GRID_START);
 							v8 = v15 + 1 <= 8 ? v15 + 1 : 8;

@@ -20,7 +20,7 @@ int gm_FindMatchingLawEntry(int x)
 		n = 0x1d;
 		do {
 			gm_GetLawEntry(s, &info);
-			if (info.value == 1 && info.category == 2 && info.unknown0c == y) {
+			if (info.value == 1 && info.category == 2 && info.severity == y) {
 				return s;
 			}
 			n--;
