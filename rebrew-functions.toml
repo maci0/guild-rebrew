@@ -102956,23 +102956,29 @@ file = "src/Develop/DieGildeAddOn/game/gm_SumContainerGold.c"
 symbol = "_gm_SumContainerGold"
 kind = "FUNCTION"
 name = "gm_SumContainerGold"
+similarity = 100.0
 
 ["GOLD.0x005086b0".verification]
-source_hash = "f83574384f394afefc91793b9b3a9c467386522bb0970750e2a6f562e7147db4"
+source_hash = "69842abfc010bf5d5bcf1d46bf6ff4a00c76bfaaa6c8392bf9151baa1fea6a3b"
 reference_hash = "bc6a9ffe6c47f6002050c1c01ca740297d4558af4c679ea74f29c0467d7f70e1"
 reference_size = "42"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "ef2ecd23a397c312787a5168f35626e270b719056edf9090192e18f6ae8d6d10"
+compiler_hash = "138f0a7687460908ac9a4b3380567c471f120a55c5b851f584391afff33fc45e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5086b0"
 context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "011e5b21cf9ccb8ca6e0da20da6ab5a90c120e14a0a98c221441d13dfb1c1c70"
-writer = "verify"
+defines = "REBREW_GOLD"
+input_hash = "4a005c6b3ee799a42e35fb31ab91cf7bdd63d1d85aea0210b2d1cf27a562bf8c"
+aligned_pairs = 18
+target_instructions = 18
+candidate_instructions = 18
+hunks = 0
+similarity = 100.0
 status = "RELOC"
-measured_at = "2026-11-09T07:09:31+00:00"
+writer = "test"
+measured_at = "2026-12-06T01:48:12+00:00"
 
 [["GOLD.0x005086b0".status_history]]
 old_status = "STUB"

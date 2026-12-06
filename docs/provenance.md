@@ -38403,3 +38403,9 @@ Verification: the frozen environment built both clients without changing their p
 Updated the existing project version, lockfile and release notes for the next minor source checkpoint. Decision owner: user release request. No additional branches or worktrees required merging.
 
 Verification: the Python suite passed 120 tests and 9 subtests with five fixture warnings; both clients linked with unchanged hashes, both server DLLs matched their references, and all five lint runs passed. Client reconstruction remains incomplete.
+
+## 2026-12-06: bind gold container query iterator
+
+Bound the `gm_SumContainerGold` iterator call to the existing `gm_NextEntityQueryMatch` identity. Gold native code at `0x005086cd` calls `0x004ffcc0`, the recorded iterator entry, while the previous placeholder linked to a zero-return stub. Decision owner: user evidence-backed naming and original-behavior requirements. The function's object body remains identical and `RELOC`; its call operand is now validated against the native target instead of unresolved.
+
+Verification: both clients linked and both server DLLs matched their references. The incomplete Gold client changed three bytes in the call displacement because the link now selects the iterator instead of the stub; all three bytes differed from the reference at the same file offsets before and after. GoldTL remained unchanged. All five lint runs passed, no stored status changed, and the metadata backends agreed. The unused Gold scaffold stub remains pending a separate placement review.

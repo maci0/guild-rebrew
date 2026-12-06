@@ -2,7 +2,7 @@
 // gm_SumContainerGold — sum [n+0xe] over iteration.
 
 int gm_QueryEntities(int, int, int, int);
-int fcn_004ffcc0(void);
+void* gm_NextEntityQueryMatch(void);
 
 int gm_SumContainerGold(int containerId)
 {
@@ -13,7 +13,7 @@ int gm_SumContainerGold(int containerId)
 	if (entry != 0) {
 		do {
 			total += *(int*) (entry + 0xe);
-			entry = (char*) fcn_004ffcc0();
+			entry = gm_NextEntityQueryMatch();
 		} while (entry != 0);
 	}
 	return total;
