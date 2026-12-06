@@ -38443,3 +38443,11 @@ Verification: all 15 directly reviewed sources retained their previous object bo
 Renamed the message handler to `gm_HandleEntityMsg0b`, removing the edition suffix. Native dispatch table entry `0x0060257c`, slot `0x0b`, points to `0x004b6ef0`; the name follows the existing neighboring message-handler convention. Decision owner: user naming and binary-matching requirements.
 
 Verification: all six function and edition comparisons in the shared translation unit retained identical object bodies, relocations and `RELOC` verdicts. Both clients linked with their previous hashes, both server DLLs matched their references, all five lint runs passed, no stored status changed, and metadata backends agreed. The checks were repeated with the committed Rebrew 6.108.0 package; the separate local dependency update was left untouched.
+
+## 2026-12-06: slot search name
+
+Renamed `gv_FindSlotEntryFilteredGold` and its source file to `gv_FindSlotEntryFiltered`, removing the edition suffix while retaining the existing slot-search description. Decision owner: user naming and binary-matching requirements.
+
+The existing `FindSlotEntryFiltered` implementation in `friedhof_logic.c` also produces a `RELOC` object comparison against Gold `0x004ef7c0`, with operands masked. A cross-target organization review reported conditional duplicate definitions, foreign definitions and unresolved source contexts in that multi-function translation unit. The definitions remain separate until a shared form can preserve linked placement and verified operand bindings.
+
+Verification: all six affected function and edition comparisons retained identical object bodies and verdicts; renamed caller relocation symbols changed as expected. The separate Gold helper retains its existing size mismatch, and the graveyard update retains its existing near-match verdicts. Both client builds retained their previous hashes, both server DLLs matched their references, all five lint runs passed, no stored status changed, metadata backends agreed, and no LNK2001, LNK2019 or LNK2005 errors appeared.

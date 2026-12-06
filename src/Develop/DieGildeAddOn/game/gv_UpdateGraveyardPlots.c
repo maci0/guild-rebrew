@@ -15,9 +15,9 @@ extern short gm_GameTimeTailWord;
 extern float flt_0_44;
 extern int gm_PowerOfTwoMasks[];
 #if defined(REBREW_GOLD)
-extern void* gv_FindSlotEntryFilteredGold(void* a, void* b, int c, void* d, int e);
+extern void* gv_FindSlotEntryFiltered(void* a, void* b, int c, void* d, int e);
 extern int gv_GetEntryIndexByKind(char* a, void* e);
-#define FindSlotEntryFiltered gv_FindSlotEntryFilteredGold
+#define FindSlotEntryFiltered gv_FindSlotEntryFiltered
 #define gm_GetEntitySlotIndex gv_GetEntryIndexByKind
 #define flt_inv_255 (*(float*) 0x5eba6c)
 #define flt_15_0 ((float*) 0x5ee044)
