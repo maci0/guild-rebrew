@@ -12,7 +12,6 @@ typedef struct {
 	int f184;
 	char pad188[0x21c - 0x188];
 } Ent525670;
-extern char* g_entity_type_table;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 extern int gm_LookupEntityRecordById(int);
 extern int gm_StartFilteredEntitySearch(int, int, int);

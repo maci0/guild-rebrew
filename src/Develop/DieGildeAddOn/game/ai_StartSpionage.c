@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern double dbl_10;
 extern float flt_0_005;
 extern float flt_0_22;
 extern float g_664188;

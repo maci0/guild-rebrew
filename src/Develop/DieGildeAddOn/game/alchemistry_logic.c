@@ -26,7 +26,6 @@ float g_alchemy_half = 0.5f;
 #if defined(REBREW_SERVER) || defined(REBREW_GOLD)
 #define AHM_BUILDING_PROTOTYPES g_entity_type_table
 #else
-extern unsigned char* lpGebaeudePROT;
 #define AHM_BUILDING_PROTOTYPES ((char*)lpGebaeudePROT)
 #endif
 extern unsigned char g_alchemy_random_table[];
@@ -278,10 +277,7 @@ float ahm_GetRecipeBonus(char* entity, int key)
 
 
 int gm_ResolveEntityById(void** dynamic, int zero1, int zero2, int id);
-int gm_RandomMod(int range);
-void gm_AddObjekt(int p1, int p2, int p3);
 
-extern unsigned short* gm_ff_Objekt(int, int, int, ...);
 extern void gm_RemoveObjectByType(int*, int);
 void init_SpawnBuildingCharacter(int, int, int, int, int);
 void ch_AssignHeadIcon(unsigned short*);
@@ -641,7 +637,6 @@ int ahm_AllocateEntitySlot(int obj, int tgt, int src)
 #if !defined(REBREW_SERVER)
 extern int nt_ClientSocket;
 extern int gm_NextEntityId;
-extern unsigned char gm_ActiveTownIndex;
 char* gm_QueryEntities(int a, int b, int c, int d, int e);
 void gm_RefreshLocalMarketStock(int season);
 

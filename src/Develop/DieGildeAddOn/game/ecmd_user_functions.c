@@ -7,7 +7,6 @@ extern char str_CallUserFunction_Invalid_userfunction[];
 void evt_LogScriptError(void*, int, void*);
 extern char str_CallUserFunctionExtended_Invalid_userfunction[];
 
-void evt_LogScriptError(void*, int, void*);
 
 /* Iterate the 128 0xc98-byte records behind g_6b7e94 and call evt_RequestScriptExit
  * for each active record whose owner differs from g_6b7e98's record. */

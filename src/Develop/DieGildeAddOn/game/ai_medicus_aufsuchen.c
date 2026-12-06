@@ -2,7 +2,6 @@
 
 int gm_CheckPrivilege(int a1, char* a2, int a3);
 
-int gm_CheckPrivilege(int a1, char* a2, int a3);
 
 /* ADDRESS: GOLDTL 0x00498f50 */
 /* ADDRESS: GOLDDE 0x00487990 */

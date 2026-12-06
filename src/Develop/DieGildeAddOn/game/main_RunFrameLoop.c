@@ -96,7 +96,6 @@ extern char str_QUICKSAVE[];
 extern int CursorOsBypass;
 extern int msx_AudioVolumeSettings;
 extern float flt_inv_127;
-extern float flt_one_third;
 
 extern void *memcpy(void *, const void *, unsigned int);
 

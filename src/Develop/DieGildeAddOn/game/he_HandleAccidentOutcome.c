@@ -21,7 +21,6 @@ typedef struct ACCIDENT_DEATH_MSG {
 	char pad5c[0x9c];
 } ACCIDENT_DEATH_MSG;
 
-extern float flt_0_0;
 extern float flt_0_5;
 extern int gm_GameTime;
 extern int gm_GameTimeHour;

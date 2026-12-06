@@ -2,7 +2,7 @@ unsigned short* gm_StartFilteredEntitySearch(int, ...);
 unsigned short* gm_NextEntityQueryMatch(void);
 void* gm_QueryEntities(int, int, ...);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* d2_VisitedBuilding; extern unsigned char* d2_InteriorBuilding; extern int* d2_SelectedItem;
+extern int* d2_SelectedItem;
 extern char* d2_SelectedBuilding; extern char* d3_FocusedEntityObject; extern char sv_SelectionGuardFlag; extern int sv_SelectionClearedFlag;
 /* ADDRESS: GOLDTL 0x00530510 */
 /* ADDRESS: GOLDDE 0x00518e90 */

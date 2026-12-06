@@ -1,5 +1,4 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
-extern char str_fmt_s[];
 
 void io_FormatTextBuffer(void*, int, ...);
 

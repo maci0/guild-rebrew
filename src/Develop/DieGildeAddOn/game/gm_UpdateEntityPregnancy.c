@@ -7,7 +7,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/command/cm_cutscene_packet_07.h"
-extern float flt_neg_0_5;
 extern int gm_QueuedCommandCount;
 extern float gm_PregnancyAgeWeights[];
 

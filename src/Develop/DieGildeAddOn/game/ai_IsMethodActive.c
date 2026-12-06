@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int ai_ActiveMethodStack[];
-extern int ai_ActiveMethodStack[];
 
 /* ADDRESS: GOLD 0x00495790 */
 /* ADDRESS: GOLDTL 0x00495150 */

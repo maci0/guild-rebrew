@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char gm_InWorldHud;
-extern char gm_InWorldHud;
 
 
 /* ADDRESS: GOLDDE 0x005c5470 */

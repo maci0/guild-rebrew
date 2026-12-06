@@ -3,7 +3,6 @@
 extern int io_ActiveInputState[];
 extern short io_MouseY;
 extern short io_MouseWheelDelta;
-extern short io_ActiveCursorY;
 extern int io_MiddleButtonHeld;
 extern int io_MouseAcquireFlags;
 

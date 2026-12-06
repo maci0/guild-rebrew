@@ -18,7 +18,6 @@ typedef struct {
 } Pos14;
 #pragma pack(pop)
 
-extern short gm_GameTimeTailWord;
 extern int he_ActivePromptActorId;
 extern int d2_DialogButtonAction;
 

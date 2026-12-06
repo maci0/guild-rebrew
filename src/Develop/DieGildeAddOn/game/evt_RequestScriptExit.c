@@ -6,7 +6,6 @@ char* evt_FindDefinition(char* c, const char* name);
 void evt_EnterFunction(char* c, char* d);
 void evt_RunGfxScript(char* c);
 void evt_LogScriptError(char* c, int h, const char* msg);
-void evt_LogScriptError(char* c, int h, const char* msg);
 
 /* ADDRESS: GOLDDE 0x00423180 */
 int evt_RequestScriptExit(char* c)

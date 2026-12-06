@@ -9,7 +9,6 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char gm_EntitySlotTable[];
-extern char gm_EntityIdField[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern double dbl_1_0_alt;

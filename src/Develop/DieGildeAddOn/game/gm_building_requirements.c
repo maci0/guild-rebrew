@@ -8,8 +8,6 @@ unsigned char* gm_StartFilteredEntitySearch(int, ...);
 unsigned char* gm_FindNextFilteredEntity(void);
 int gm_GetElapsedMinutes(void*, void*);
 
-unsigned char* gm_StartFilteredEntitySearch(int, ...);
-unsigned char* gm_FindNextFilteredEntity(void);
 void* gm_QueryEntities(int, int, int, int, int);
 
 /* ADDRESS: GOLD 0x004b46f0 */

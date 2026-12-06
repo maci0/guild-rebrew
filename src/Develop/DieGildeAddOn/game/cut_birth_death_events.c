@@ -19,7 +19,6 @@ extern char io_LastKeyScancode;
 extern int tp_d2_SelectedControl;
 extern int he_Event0x85Enabled;
 
-char* gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 void cm_AppendPacketFieldDelta(int, int, int, void*);
@@ -43,7 +42,6 @@ void evt_StopScriptIfActive(int);
 void cut_WaitForScript(int);
 void cut_UnloadSampleBank(int);
 
-char* gm_LookupEntityRecordById(int);
 float gm_GetEntityHealth(char*);
 
 /* ADDRESS: GOLD 0x004e0e90 */

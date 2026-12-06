@@ -10,7 +10,7 @@ GV_SLOT_ENTRY* FindSlotEntryFiltered(char* a1, char* a2, int a3, int a4, int a5)
 int gm_GetSeasonTreasury(int a, char b);
 int gm_GetEntitySlotIndex(int a, int* b);
 int gm_RandomMod(int a);
-extern unsigned char* lpGebaeudeINST; extern unsigned char gm_ActiveTownIndex; extern float flt_0_22;
+extern unsigned char* lpGebaeudeINST; extern float flt_0_22;
 /* ADDRESS: GOLDTL 0x0048fe70 */
 /* ADDRESS: GOLDDE 0x0047ed40 */
 int ai_StartHandleGrave(int unused0, char* actorEntity, int busy, int* out1, int* out2, int* out3)

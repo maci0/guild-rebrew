@@ -7,7 +7,6 @@
 typedef struct { int values[3]; } LOAN_OFFER;
 
 extern unsigned char gm_ActiveTownIndex;
-extern double dbl_0_2;
 extern double dbl_0_01, dbl_1_0_alt, dbl_0_25, dbl_0_5, dbl_0_7, dbl_1_5;
 extern float flt_50_0, flt_5_0;
 

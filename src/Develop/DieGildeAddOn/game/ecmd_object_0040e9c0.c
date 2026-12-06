@@ -1,12 +1,7 @@
 extern char* evt_CurrentScript;
 void evt_LogScriptError(char* g, int h, const char* msg);
 #include "Develop/Units/d3/d3_animation.h"
-void evt_LogScriptError(char* g, int h, const char* msg);
-void evt_LogScriptError(char* g, int h, const char* msg);
-void evt_LogScriptError(char* g, int h, const char* msg);
-void evt_LogScriptError(char* g, int h, const char* msg);
 void d3_ReplaceObjectModel(char* e, int v);
-void evt_LogScriptError(char* g, int h, const char* msg);
 
 /* ADDRESS: GOLDTL 0x0040e9c0 */
 /* ADDRESS: GOLDDE 0x0040d7c0 */

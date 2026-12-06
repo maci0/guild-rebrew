@@ -15,19 +15,11 @@ void cm_SendCopyEntityData(char* msg);
 void cm_SendTraceEnd(char* s);
 extern char s_67fb40[];
 
-ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 #include "Develop/DieGildeAddOn/game/spiel.h"
 float gm_RandomFloat01(void);
-void cm_SendLogAction(char* s);
-void cm_SendCopyEntityData(char* msg);
 void cm_RequestModifyHealth(int id, int k);
-void cm_SendTraceEnd(char* s);
 extern char s_67fb50[];
 
-void cm_SendLogAction(char* s);
-void cm_SendCopyEntityData(char* msg);
-void cm_RequestModifyHealth(int id, int k);
-void cm_SendTraceEnd(char* s);
 
 /* ADDRESS: GOLDTL 0x004aaa60 */
 /* ADDRESS: GOLDDE 0x00498da0 */

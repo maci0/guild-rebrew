@@ -32,7 +32,6 @@ extern int *d3_RainEffect;
 extern unsigned char *lpGebaeudePROT;
 extern char gm_AmbientLogBuf;
 
-extern float flt_inv_32767;
 
 
 extern char s_689e18[];

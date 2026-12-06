@@ -14,11 +14,7 @@ EVT_SCRIPT_RECORD* evt_LoadGfxScript(const char* name);
 
 
 void ch_RunAnimationScript();
-char* ch_CreateQueuedAction(char*, void (*)(), unsigned char, int, ...);
-void evt_LogScriptError(char*, int, const char*);
 
-char* ch_CreateQueuedAction(char*, void (*)(), unsigned char, int, ...);
-void evt_LogScriptError(char*, int, const char*);
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 

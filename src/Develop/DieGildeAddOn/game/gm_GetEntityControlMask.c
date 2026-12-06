@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int gm_AllEntitiesControllable;
-extern int gm_AllEntitiesControllable;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* ADDRESS: GOLD 0x004ce170 */
 /* ADDRESS: GOLDTL 0x004cef70 */

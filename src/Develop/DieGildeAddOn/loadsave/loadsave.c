@@ -14,7 +14,6 @@ extern char g_dynasty_initial_trait_offset[];
 #include "rebrew_globals.h"
 #include "../../download_state.h"
 #include "loadsave.h"
-extern int g_file_version; 
 
 
 extern unsigned int ls_ID2Ptr(void);
@@ -44,7 +43,6 @@ int g_file_version = 0x1005a;
 char g_save_header_tail[] = "Savegame";
 
 extern int g_active_player_count; /* 0x1003543c */
-extern unsigned short* g_entity_table_end; /* 0x1003546c */
 
 extern int g_save_header_aux;
 
@@ -78,7 +76,6 @@ extern int g_save_info[2];
 
 
 int amt_fio_LoadAemter(void* stream, int version);
-extern unsigned int ls_ID2Ptr(void);
 
 /* Loads graveyard-specific data from a save file. Reads
  * production slots, worker assignments, and field states
@@ -1304,10 +1301,8 @@ int ls_ReadVfsDataChecked(void* outBuffer, int elementSize, int elementCount, vo
 #include <stdlib.h>
 
 
-extern int g_file_version; /* 0x1002d4ec */
 
 #include "save_header_tail.h"
-extern char g_save_header_tail[]; /* 0x1002d4f0 */
 #if !defined(REBREW_SERVER)
 extern char s_ls_tmp_1002d4fc; /* 0x1002d4fc */
 extern unsigned short ls_SavePreviewPixels[];
@@ -1449,7 +1444,6 @@ int ls_LoadSavegameHeader(void* stream, char* dest)
 }
 
 void gm_CleanupObjectEntities(void);
-extern int g_query_limit; /* 0x10035450 */
 /* ADDRESS: SERVER 0x100127d0 */
 /* ADDRESS: GOLDTL 0x00522390 */
 /* ADDRESS: GOLD 0x0051d400 */
@@ -1500,7 +1494,6 @@ int ls_LoadExistingEntities(void* arg1)
  * building type, owner, upgrade level, and production
  * state for each building entity. */
 
-extern int g_citizen_count;
 
 
 /* Loads town-level data from a save file. Reads town name,
@@ -1518,8 +1511,6 @@ extern int g_citizen_count;
 #include "rebrew_globals.h"
 
 int ahm_AllocAhmInfo(void* stream, int slot);
-extern int g_file_version; /* 0x1002d4ec */
-extern int g_aux_entity_count; /* 0x101de454 */
 /* The box-buffer pointer is declared by bk_box.h. */
 
 
@@ -1803,7 +1794,6 @@ unsigned int ls_LoadBuildingEntityState(void* stream_ctx)
 #include "rebrew_globals.h"
 
 
-extern int g_file_version; /* 0x1002d4ec */
 /* 0x1009aca2: two bytes into the 0xac-byte entity records at g_entity_base. */
 #define g_dynamic_entities ((char*) g_entity_base + 2)
 
@@ -2259,7 +2249,6 @@ int ls_LoadEntities(void* ctx)
 #include "rebrew_globals.h"
 
 
-extern int g_file_version; /* 0x1002d4ec */
 
 
 /* ls_LoadTownData -- two-phase save load.  Phase 1 walks the per-player
@@ -2726,10 +2715,7 @@ unsigned int ls_ID2Ptr(void)
 }
 
 /* Canonical definitions live in Units/m_alloc/m_alloc2.c. */
-extern char g_stream_pool[1]; /* 0x10034670 */
-extern int vfs_OpenStreamCount; /* 0x10034678 */
 /* Canonical definition lives in game/spiel_c/gm_NextEntityQueryMatch.c. */
-extern int g_query_filter_owner;
 
 
 /* ADDRESS: SERVERDE 0x10012f20 */

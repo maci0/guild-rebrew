@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
-extern float flt_0_0;
 
 
 int* ahm_FindRecipeSlot(char*, unsigned int);

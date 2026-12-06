@@ -28,7 +28,6 @@ void ReportClientMessage(const char*);
 int gm_RandomMod(int);
 int d3_SelectSceneContext(int, int);
 int d3_TransformPoint(char*, char*, int*);
-void cm_SendCopyEntityData(int a1);
 int amt_SendOfficeCommand(unsigned char, char*, char*, int, int);
 void amt_NotifyOfficeAppointed(void*, unsigned int);
 void amt_NotifyOfficeLost(void*, unsigned int);
@@ -38,7 +37,6 @@ char* gm_LookupEntityRecordById(int);
 int gm_CalcPersonWealth(unsigned short);
 void lc_GetBauplatzPrefix(int, char*);
 int d3_CollectUnusedSceneObjects(char*, int*);
-void d3_ComputeObjectYawToTarget(float* out, int obj);
 int sprintf(char*, const char*, ...);
 char* strupr(char*);
 

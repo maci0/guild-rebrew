@@ -1,6 +1,4 @@
 extern int cut_CombatResolved;
-extern int cut_CombatResolved;
-extern int cut_PlunderedAmount;
 extern int cut_PlunderedAmount;
 
 /* ADDRESS: GOLD 0x004d6930 */

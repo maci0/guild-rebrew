@@ -7,7 +7,6 @@ typedef struct {
 } Row_54f4a0;
 
 extern pos14_7f4c00 gm_GameTime;
-extern float g_662924;
 
 void io_FormatTextBuffer(void*, int, ...);
 void he_PostEntityMessage(int, int, void*, int, int, void*);

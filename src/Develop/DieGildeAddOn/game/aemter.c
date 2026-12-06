@@ -1,5 +1,4 @@
 extern char dbl_1_0_alt[];
-extern double dbl_0_2;
 #include <stdio.h>
 #include "Units/Error/error.h"
 #include "game_structs.h"
@@ -68,7 +67,6 @@ extern char g_68de84[];
 extern char str_empty[];
 extern float flt_0_0;
 extern float flt_1_0;
-extern char* gm_CityEntity;
 
 typedef struct {
 	unsigned char c0;
@@ -250,9 +248,6 @@ int cm_RequestAllocSpieler(char, int, int, short, int, char, char, char);
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 extern int amt_RoleCountsByLevel[10];
-extern Rec18_68da68 g_9a9228[];
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 extern char str_sgebaeude_s_ogr[];
 extern char str_amt_calc_zuenfte_could_not_find_a_free_place[];
 

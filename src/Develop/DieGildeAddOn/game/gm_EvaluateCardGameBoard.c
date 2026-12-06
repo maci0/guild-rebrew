@@ -5,7 +5,6 @@ void cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char k, int amount)
 #include "Develop/client_types.h"
 typedef Card_1007ce0 Card;
 
-extern Card_1007ce0 gm_CardGameSlots[24];
 
 /* The 0x180-byte native table is addressed literally; no data row owns it. */
 #ifdef REBREW_GOLD

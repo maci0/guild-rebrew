@@ -8,7 +8,6 @@ int gm_AllocGebaeude(int a0, int a1);
 char* strrchr(int a0, int a1);
 int strcmpi(const char* a0, const char* a1);
 char* strcpy(char* a0, const char* a1);
-int strcmpi(const char* a0, const char* a1);
 int sprintf(char* a0, const char* a1, ...);
 
 #if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x4fb6c0: addresses read from its body (D18) */

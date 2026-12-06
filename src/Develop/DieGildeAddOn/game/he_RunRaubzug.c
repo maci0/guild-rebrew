@@ -20,7 +20,6 @@ extern char s_6a6a60[];
 extern char s_6a6a40[];
 
 extern char s_68be9c[];
-extern char s_68bea4[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 extern char str_NACHRICHTEN_HS_77[19];

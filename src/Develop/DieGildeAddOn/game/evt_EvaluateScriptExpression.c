@@ -43,7 +43,6 @@ struct sym_428800 {
 };
 
 extern char* evt_CurrentScript;
-extern char* evt_MemberScopeScript;
 extern char evt_StringResult[];
 
 int evt_EvaluateScriptExpression(char* pEnd);

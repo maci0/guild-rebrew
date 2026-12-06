@@ -2,7 +2,6 @@
 int cm_SendSetHE(int, char*);
 
 #include "Develop/client_types.h"
-extern pos14_7f4c00 gm_GameTime;
 
 
 

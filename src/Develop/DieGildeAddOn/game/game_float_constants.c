@@ -11,7 +11,6 @@
 __declspec(selectany) const double g_const_2 = 2.0;
 
 
-extern const double _g_stat_min_d;
 
 __declspec(selectany) const float g_color_scale = 252.0f;
 

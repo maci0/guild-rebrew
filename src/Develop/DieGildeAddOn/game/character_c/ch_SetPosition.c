@@ -39,8 +39,6 @@ void d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
 
 char d3_SetObjectVisible(char*, char);
 
-void d3_SetNodePosition(char*, int*);
-void d3_SetObjectRotation(char*, float*);
 int d3_RemoveObjectAnim(char*);
 
 

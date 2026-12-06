@@ -4,9 +4,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 int gm_AmountToUnits(int, char);
 
-int gm_AmountToUnits(int, char);
 
-int gm_AmountToUnits(int, char);
 
 /* ADDRESS: GOLD 0x004b4830 */
 /* ADDRESS: GOLDTL 0x004b49a0 */

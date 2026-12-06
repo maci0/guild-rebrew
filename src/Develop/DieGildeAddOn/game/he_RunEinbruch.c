@@ -9,8 +9,6 @@ extern char str_empty;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern double dbl_0_35;
 extern int d2_ObjektNameTable[];
-extern int gm_GameTime;
-extern unsigned short gm_GameTimeHour;
 
 /* Out-parameter block of the entity search helper at 0x55be70. */
 typedef struct {
@@ -53,7 +51,6 @@ int sprintf(char*, const char*, ...);
 void he_FreeAction(char*);
 int he_HasNoActiveAction0x62(char*);
 float gm_GetSeasonPrice(int id, unsigned char a);
-int gm_GetMsgField(char*, char*);
 int gm_GetMsgField(char*, char*);
 
 #if defined(REBREW_GOLDDE)

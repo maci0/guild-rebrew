@@ -41,8 +41,6 @@ extern float flt_0_0;
 
 char d3_SetObjectVisible(char*, char);
 
-void d3_SetNodePosition(char*, int*);
-void d3_SetObjectRotation(char*, float*);
 int d3_RemoveObjectAnim(char*);
 
 

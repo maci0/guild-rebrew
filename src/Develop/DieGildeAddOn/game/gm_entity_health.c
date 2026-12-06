@@ -17,7 +17,6 @@ typedef struct
 } ENTITY_HEALTH_OBJ;
 /* SIZE 0x28 */
 
-extern float g_662a94;
 
 /* ADDRESS: GOLDDE 0x004eaa00 */
 float gm_GetEntityHealth(ENTITY_HEALTH_OBJ* p)

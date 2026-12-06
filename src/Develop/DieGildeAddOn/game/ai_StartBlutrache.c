@@ -84,7 +84,6 @@ int ai_StartBlutrache(int action, char* actor, int busy, char* first, char* seco
     return 0x44;
 }
 #else
-extern unsigned char* lpGebaeudePROT;
 extern unsigned char* lpGebaeudeINST;
 int gm_QueryEntities(int, int, int, int, int);
 int ai_SelectRankedCandidates(int*, int, int*, int, float, unsigned short*);

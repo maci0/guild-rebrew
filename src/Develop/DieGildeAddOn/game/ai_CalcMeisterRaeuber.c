@@ -31,7 +31,6 @@ double gm_RandomFloat01(void);
 int gm_AccumulateTyped2(char*);
 char* gm_QueryEntities(int, int, int, int, int);
 int gm_PosToStatsGrid(int, int*, int*);
-int gm_AccumulateTyped2(char*);
 int gm_CheckEntityType(unsigned char*);
 char* gm_SetupEntityQuery(char*);
 void cm_SendCopyEntityData(char*);

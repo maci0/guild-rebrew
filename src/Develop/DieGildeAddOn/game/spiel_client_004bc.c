@@ -9,10 +9,6 @@ int ch_QueuePlayAnimation(char*, char*, int);
 char d3sm_3D2SuperMap(int, float*, int*, int*, int*);
 char* ch_CreateAction(char*, int, int, int, int);
 
-unsigned short gm_RandomMod(unsigned short);
-int ch_QueuePlayAnimation(char*, char*, int);
-char d3sm_3D2SuperMap(int, float*, int*, int*, int*);
-char* ch_CreateAction(char*, int, int, int, int);
 
 /* ADDRESS: GOLD 0x004bc030 */
 /* ADDRESS: GOLDTL 0x004bc540 */

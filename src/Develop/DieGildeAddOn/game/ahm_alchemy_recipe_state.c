@@ -16,12 +16,10 @@ void ahm_ShufflePlayerPrototypes(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 
-unsigned short gm_RandomMod(unsigned short n);
 
 extern int ahm_RecipePrototypeCount;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 
-unsigned short gm_RandomMod(unsigned short n);
 int ahm_HasRecipeSlotCapacity(int p);
 int ahm_FindRecipeSlot(int p, int id);
 

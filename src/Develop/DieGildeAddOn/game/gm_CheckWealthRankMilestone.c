@@ -6,7 +6,6 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-extern char gm_EntitySlotTable[];
 extern int gm_GameTimeHour;
 
 extern int gm_CalcPersonWealth(int);

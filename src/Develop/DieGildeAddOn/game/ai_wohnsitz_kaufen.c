@@ -8,7 +8,6 @@ extern int gm_ResidenceBuildingMaskLo;
 extern int gm_ResidenceBuildingMaskHi;
 extern float flt_0_66;
 extern float flt_neg_0_5;
-extern float flt_0_25;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 HE_ACTION_RECORD* he_StartHandlungSearch(int, ...);
 HE_ACTION_RECORD* he_fn_Handlung(void);

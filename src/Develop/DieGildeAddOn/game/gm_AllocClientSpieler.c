@@ -5,7 +5,6 @@
 #include "Develop/DieGildeAddOn/game/preset_character.h"
 typedef struct { unsigned char kind; char rest[0x24c]; } SpawnBuilding;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern int rand(void);
 extern int gm_CurrentHumanFamilyCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_773d68;

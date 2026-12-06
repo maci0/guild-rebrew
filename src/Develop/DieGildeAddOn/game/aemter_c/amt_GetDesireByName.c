@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include <string.h>
 
-extern int str_gb_prefix;
 
 int vfs_ResolvePath(char* a, int b, int c, char* out);
 int gm_CalcBuildingCost(int a, int b);
@@ -24,7 +23,6 @@ char* gm_LookupEntityRecordById(int);
 int gm_CalcPersonWealth(unsigned short);
 void lc_GetBauplatzPrefix(int, char*);
 int d3_CollectUnusedSceneObjects(char*, int*);
-void d3_ComputeObjectYawToTarget(float* out, int obj);
 int sprintf(char*, const char*, ...);
 char* strupr(char*);
 

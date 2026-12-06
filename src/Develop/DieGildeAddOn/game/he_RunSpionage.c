@@ -19,7 +19,6 @@ extern unsigned char* lpGebaeudeINST;
 #endif
 typedef struct SpyProto { unsigned char kind; unsigned char rest[0x24c]; } SpyProto;
 extern pos14_7f4c00 gm_GameTime;
-extern char s_6a6578[];
 extern char s_67ed14[];
 
 char* gm_LookupEntityRecordById(int);

@@ -146,7 +146,6 @@ void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 }
 
 extern char gm_InWorldHud;
-extern void* he_TradeCartSearchList;
 extern int cm_GetCommandStatus(int);
 extern void he_FreeAction(char*);
 extern void* gm_StartFilteredEntitySearch(int, ...);

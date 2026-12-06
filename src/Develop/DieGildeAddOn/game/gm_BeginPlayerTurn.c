@@ -73,12 +73,10 @@ extern unsigned char gm_ActiveTownIndex;		/* 0x00773d75 */
 extern int gm_CachedSeasonIndex;			/* 0x007e4314 */
 extern int hst_DueHistoryScrollActive;			/* 0x01007cd0 */
 extern pos14_7f4c00 gm_GameTime;		/* 0x007f4c00 */
-extern char gm_EntitySlotTable[];			/* slot table, stride 0x21c */
 extern unsigned char* lpGebaeudePROT;		/* entity type table */
 extern float gm_BuildingOpenHours[];
 extern float gm_BuildingCloseHours[];
 extern float flt_0_005;
-extern float flt_32_0;
 extern float flt_0_75;
 extern int d2_DirtyMaxX;
 extern int d2_DirtyMaxY;

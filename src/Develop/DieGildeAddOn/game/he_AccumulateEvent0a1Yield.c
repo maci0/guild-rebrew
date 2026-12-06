@@ -4,7 +4,6 @@
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern float flt_inv_60;
-extern float flt_1_0;
 extern double dbl_75_0;
 extern double dbl_25_0;
 

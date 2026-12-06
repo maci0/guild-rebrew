@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float g_66413c;
 extern float flt_inv_252;
-extern float flt_1_0;
 extern float g_665368;
 
 float gm_RandomFloat01(void);

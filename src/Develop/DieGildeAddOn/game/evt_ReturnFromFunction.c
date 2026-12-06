@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/client_script_runtime.h"
 extern int evt_ReturnValue;
-extern int evt_ReturnValue;
 
 
 int evt_EvaluateExpression(int);

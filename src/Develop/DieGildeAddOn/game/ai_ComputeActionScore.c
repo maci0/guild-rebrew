@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/client_method_registry.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
 extern AM_METHOD am_Methods[];
-extern float g_662918;
 extern float flt_50_0;
 extern const float flt_100_0;
 extern float flt_40_0;

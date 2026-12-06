@@ -2,7 +2,6 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
-extern int d3_CurrentContextIndex;
 extern char s_6aa1b4[];
 
 int sprintf(char*, const char*, ...);

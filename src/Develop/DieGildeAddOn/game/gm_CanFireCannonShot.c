@@ -1,6 +1,5 @@
 #include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float flt_500_0;
 
 int gm_SumQueryEntryValues(int, unsigned char);
 

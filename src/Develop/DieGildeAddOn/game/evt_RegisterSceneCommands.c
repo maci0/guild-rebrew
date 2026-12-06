@@ -76,9 +76,9 @@ void ecmd_KillParticle(void);
 #else
 int ecmd_KillParticle(int cmd);
 #endif
-void fcn_0040eef0(void);
-void fcn_0040ef40(void);
-void fcn_0040f0c0(void);
+void ecmd_SetBlocked(void);
+void ecmd_SetTransient(void);
+void ecmd_KillEmitter(void);
 void evt_SetEmitterDirection(void);
 void SetEmitterSize(void);
 void fcn_0040f320(void);
@@ -141,10 +141,10 @@ void evt_RegisterSceneCommands(void)
 	evt_ImportCommand(str_SetCameraToDummy, (void*) SetCameraToDummy, 5, 1, 6);
 	evt_ImportCommand(str_StopCameraFlight, (void*) d3_StopCameraFlight, 5, 0);
 	evt_ImportCommand(str_RenameObject, (void*) RenameObject, 1, 2, 1, 6);
-	evt_ImportCommand(str_SetBlocked, (void*) fcn_0040eef0, 1, 2, 1, 1);
-	evt_ImportCommand(str_SetTransient, (void*) fcn_0040ef40, 1, 2, 1, 1);
+	evt_ImportCommand(str_SetBlocked, (void*) ecmd_SetBlocked, 1, 2, 1, 1);
+	evt_ImportCommand(str_SetTransient, (void*) ecmd_SetTransient, 1, 2, 1, 1);
 	evt_ImportCommand(str_CreateEmitter, (void*) CreateEmitter, 1, 7, 1, 1, 1, 1, 6, 1, 1);
-	evt_ImportCommand(str_KillEmitter, (void*) fcn_0040f0c0, 1, 1, 1);
+	evt_ImportCommand(str_KillEmitter, (void*) ecmd_KillEmitter, 1, 1, 1);
 	evt_ImportCommand(str_SetEmitterAmplitude, (void*) SetEmitterAmplitude, 1, 6, 1, 1, 1, 1, 1, 1);
 	evt_ImportCommand(str_SetEmitterPhasespeed, (void*) SetEmitterPhasespeed, 1, 6, 1, 1, 1, 1, 1, 1);
 	evt_ImportCommand(str_SetEmitterDirection, (void*) evt_SetEmitterDirection, 1, 4, 1, 1, 1, 1);

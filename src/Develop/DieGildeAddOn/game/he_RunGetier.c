@@ -7,7 +7,6 @@ extern char str_Getier[];
 extern char gm_ActiveTownIndex[];
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern double dbl_0_01;
 extern double dbl_1_0_alt;
 int gm_LookupEntityRecordById(int);
 void ch_StartMovement(int, int, int, int, int, char*);

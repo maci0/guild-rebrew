@@ -24,7 +24,6 @@ typedef struct {
 	char pad60[0x98];
 } Msg5;
 
-extern float flt_0_0025;
 
 char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_FindNextFilteredEntity(void);

@@ -13,7 +13,6 @@ typedef struct {
 #include "Develop/client_types.h"
 #include "Develop/Units/Msx/msx.h"
 
-extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 extern char g_5438c0[];

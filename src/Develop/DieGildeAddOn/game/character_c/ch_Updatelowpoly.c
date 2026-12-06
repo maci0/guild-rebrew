@@ -195,8 +195,6 @@ extern char d3_Universes[];
 
 char d3_SetObjectVisible(char*, char);
 
-void d3_SetNodePosition(char*, int*);
-void d3_SetObjectRotation(char*, float*);
 void vfs_ToSlashes(char*);
 int d3_RemoveObjectAnim(char*);
 

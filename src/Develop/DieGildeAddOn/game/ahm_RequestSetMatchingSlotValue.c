@@ -12,7 +12,6 @@ typedef struct {
 	int x14;
 } Msg18F;
 
-extern float flt_0_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 int ahm_FindRecipeSlot(void* p, int id);

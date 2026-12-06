@@ -2,7 +2,6 @@
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float flt_0_0;
 
 char* gm_LookupEntityRecordById(int id);
 float gm_CalcEntityFavor(int a, int b, int c);

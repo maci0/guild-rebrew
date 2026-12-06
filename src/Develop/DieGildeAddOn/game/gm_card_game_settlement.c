@@ -29,7 +29,6 @@ typedef struct {
 #include "Develop/client_types.h"
 extern slot_1007ce8 g_1007ce8[];
 
-void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 
 /* ADDRESS: GOLDTL 0x004a8770 */
 /* ADDRESS: GOLDDE 0x00496ac0 */

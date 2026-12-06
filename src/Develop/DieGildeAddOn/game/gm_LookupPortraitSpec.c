@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
-extern char gm_EntitySlotTable[];
 extern unsigned char g_entity_type_bytes[];
 extern char gm_WorkerMaleHeadSets[];
 extern char gm_WorkerFemaleHeadSets[];

@@ -1,5 +1,4 @@
 extern int cut_SkipMode;
-extern int cut_SkipMode;
 
 
 

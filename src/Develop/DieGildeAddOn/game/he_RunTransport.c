@@ -56,7 +56,6 @@ extern int *d3_RainEffect;
 extern float flt_100_0;
 extern float flt_15_0_alt;
 extern float flt_10_0;
-extern double dbl_0_01;
 extern char str_he_RunTransport_invalid_type[];
 extern char str_Karrenrumpeln_r[];
 

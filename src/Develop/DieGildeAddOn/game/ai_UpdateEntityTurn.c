@@ -41,7 +41,6 @@ typedef struct AI_TURN_PROTO {
 #pragma pack(pop)
 
 extern unsigned char* lpGebaeudePROT;
-extern char gm_EntitySlotTable[];
 
 int ai_IsEntityTurnActive(AI_TURN_ENTITY*);
 AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY*);

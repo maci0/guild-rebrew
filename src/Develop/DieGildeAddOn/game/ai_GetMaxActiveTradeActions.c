@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char dbl_0_006[];
-extern char dbl_0_006[];
 
 /* ADDRESS: GOLD 0x0047dcf0 */
 /* ADDRESS: GOLDTL 0x0047d1b0 */

@@ -4,7 +4,6 @@
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned short gm_GameTimeHour;
 
 void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
 int gm_RandomMod(int range);

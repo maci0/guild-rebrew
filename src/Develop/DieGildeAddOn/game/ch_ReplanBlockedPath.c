@@ -4,10 +4,8 @@
 extern char str_ch_GetNewPath[14];
 extern char d3_Universes[];
 extern void* ch_PathGridMap; extern int d3_ActiveScene; extern char* d3_CurrentFloor;
-extern double dbl_0_5; extern float flt_50_0;  extern float flt_0_5; extern const float flt_1_0;
+extern float flt_50_0;  extern float flt_0_5; extern const float flt_1_0;
 extern float flt_1;
-extern float flt_0_5;
-extern float flt_50_0;
 int d3sm_GetObjectSuperMap();
 int ch_RestoreGridRegion();
 int ch_MarkGridDiamond();

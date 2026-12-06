@@ -27,7 +27,6 @@ extern unsigned short gm_BuildingSlotLimits[]; /* per-kind counters, 4 words eac
 extern unsigned short g_696180;
 extern float g_99ef90[];         /* cell table, 6 floats per entry */
 extern float g_99ef94[];
-extern float gm_LastCityPopTime[];
 extern float flt_0_7;
 extern double dbl_1_0_alt;
 extern double dbl_0_3;

@@ -23,7 +23,6 @@ extern int d3_ActiveScene;
 extern char* cut_ActiveBattleContext;
 extern int cut_ActivePlayerEntity;
 extern int cut_CombatActive;
-extern double dbl_0_01;
 extern float flt_1_25;
 
 int gm_RandomMod(int);

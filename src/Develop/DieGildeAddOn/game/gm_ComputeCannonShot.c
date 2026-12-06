@@ -32,7 +32,6 @@ int gm_CanFireCannonShot(int, int, int, int, void*, void*);
 int gm_SumQueryEntryValues(int, unsigned char);
 int gm_RandomMod(int);
 
-extern float flt_100_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 

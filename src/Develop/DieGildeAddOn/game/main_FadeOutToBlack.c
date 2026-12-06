@@ -16,7 +16,6 @@ extern int d2_LoadingScreenFormId;
 #ifdef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
-extern int d2_ScreenSurface;
 extern char str_BLACK[6];
 void d2_LoadingScreenTimerCallback(void);
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);

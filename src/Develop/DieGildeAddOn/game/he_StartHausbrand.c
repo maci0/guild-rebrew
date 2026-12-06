@@ -6,7 +6,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern float flt_1_0;
-extern float flt_0_0;
 
 void* gm_StartFilteredEntitySearch(int, ...);
 unsigned char* gm_FindNearestBuildingByKind(unsigned char*, int);

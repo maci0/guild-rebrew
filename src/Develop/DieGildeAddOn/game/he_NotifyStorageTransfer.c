@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern int he_GraveSlotTextIds[];
-extern int he_GraveSlotTextIds[];
 extern char str_empty[];
 
 

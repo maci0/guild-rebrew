@@ -1,6 +1,4 @@
 extern char he_EventCreateHandlers[];
-extern char he_EventCreateHandlers[];
-extern char he_EventDispatchHandlers[];
 extern char he_EventDispatchHandlers[];
 
 /* ADDRESS: GOLD 0x0053d860 */

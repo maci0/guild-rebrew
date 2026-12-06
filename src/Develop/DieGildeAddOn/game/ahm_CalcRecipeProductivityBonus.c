@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float flt_1_0;
 
 #include "Develop/DieGildeAddOn/game/alchemistry_logic.h"
 

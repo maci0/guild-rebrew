@@ -1,11 +1,8 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern Slot_779d00 main_CameraBookmarks[];
-extern Slot_779d00 main_CameraBookmarks[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_ShiftKeyDown[];
-extern char io_ShiftKeyDown[];
-extern char io_LastKeyScancode;
 extern char io_LastKeyScancode;
 
 

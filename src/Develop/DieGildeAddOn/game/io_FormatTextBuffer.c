@@ -64,7 +64,6 @@ extern int crt_CtypeTablePtr;
 extern int txt_EntryCount;
 extern char str_s_s_s[];
 extern char str_s_s[];
-extern char str_fmt_i[];
 extern char str_s_s_3[];
 extern char str_s_i[];
 extern char str_io_Text_Missing_Random_Text_e_g_r1[];

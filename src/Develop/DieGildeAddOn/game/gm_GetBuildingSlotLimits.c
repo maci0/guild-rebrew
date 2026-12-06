@@ -1,5 +1,4 @@
 extern char gm_BuildingSlotLimits[];
-extern char gm_BuildingSlotLimits[];
 
 
 

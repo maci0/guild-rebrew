@@ -24,7 +24,6 @@ extern char str_empty[];
 void d2_ShowStatusBanner(char*);
 int cm_RequestSysMessage(int, void*);
 void cm_StepCommandQueue(void);
-int main_RunFrameLoop(void*, int);
 void ls_CaptureSavePreview(void);
 
 /* ADDRESS: GOLDTL 0x005e3b70 */

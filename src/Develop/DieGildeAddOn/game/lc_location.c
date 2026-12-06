@@ -12,7 +12,6 @@ extern char str_Pause[];
 extern char str_empty[];
 
 void d2_ShowStatusBanner(char*);
-int main_RunFrameLoop(void*, int);
 
 /* ADDRESS: GOLDTL 0x005acf90 */
 /* ADDRESS: GOLDDE 0x00591aa0 */

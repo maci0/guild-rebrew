@@ -1,7 +1,6 @@
 #include "Develop/client_types.h"
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
-extern pos14_7f4c00 gm_GameTime;
 
 
 /* ADDRESS: GOLDTL 0x00575470 */

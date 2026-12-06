@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
 extern char* lpObjektePROT;
-extern char* lpObjektePROT;
 
 /* Owned (both targets) by src/GOLDTL.he_NotifyFeudEnded.c. */
 extern unsigned char gm_ActiveTownIndex;

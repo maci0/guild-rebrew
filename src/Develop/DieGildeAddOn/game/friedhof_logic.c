@@ -246,10 +246,8 @@ extern int cm_GetBuildingSlotCount(unsigned char* entity);
 #define gv_SlotTable (g_slot_table)
 #define gv_SlotTableEnd ((char*) g_entity_table_end)
 #else
-extern char gm_EntitySlotTable[];
 extern char gm_TownTable[];
 extern char* gm_CityEntity;
-extern unsigned char gm_ActiveTownIndex;
 extern char gv_SlotWorkerCountTable[];
 #define gv_SlotWorkerCount(worktype, index) (((int*) (gv_SlotWorkerCountTable + (worktype) * 0x10))[(index)])
 #define gv_SlotTable (gm_EntitySlotTable)
@@ -343,8 +341,6 @@ void* gv_FindWorkerSlot(void* building, int* entity)
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
 int gm_RandomMod(unsigned short range);
-void* FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor,
-                                    void* filter, int type);
 int gv_eval_SlotFrei(void* unused, int* p);
 
 #if defined(REBREW_SERVERDE)
@@ -996,7 +992,6 @@ int AssignProductionSlot(void* req)
 #include "rebrew_globals.h"
 #include "entity.h"
 /* 189 4-byte entries per object type; only the low word of each entry is read. */
-extern int gv_eval_SlotFrei(void* unused, int* p);
 extern void* FindSlotEntryFiltered(void* a, void* b, int c, int d, int e);
 extern int gm_SubObjectNoKill(int a, int b, int c); /* 0x10016ea0 */
 extern int gm_AddObjekt(int a, int b, int c);
@@ -1066,9 +1061,6 @@ int gv_HireProductionWorker(void* req)
 #include "rebrew_globals.h"
 #include "entity.h"
 /* 189 4-byte entries per object type; only the low word of each entry is read. */
-extern void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
-extern int gm_SubObjectNoKill(int a, int b, int c); /* 0x10016ea0 */
-extern int gm_AddObjekt(int a, int b, int c);
 
 /* Extends a production slot's remaining time: resolves the building's
  * entity, verifies the grave slot, then adds the building's production
@@ -1079,9 +1071,7 @@ extern int gm_AddObjekt(int a, int b, int c);
 #else
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #define g_entity_slot_table ((unsigned int*) (gm_TownTable + 0x54))
-extern unsigned char* lpGebaeudePROT;
 extern int gm_SubObjectNoKill(int a, int b, int c);
-extern int _ftol(void);
 #define gv_ExtendValidGrave(grave_id) (gm_EntitySlotTable + (grave_id) * 0x21c != gm_CityEntity)
 #define gv_ExtendType(field_id) (((BUILDING_PROTOTYPE*)lpGebaeudePROT)[(field_id)].category)
 #endif
@@ -1159,7 +1149,6 @@ unsigned int gv_ExtendProductionTime(uint32_t* building)
 
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
-void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
 #if defined(REBREW_SERVER)
 /* ADDRESS: SERVERDE 0x10010320 */
 int gv_SetGraveHolder(void* a)
@@ -1207,7 +1196,6 @@ int gv_SetGraveHolder(void* a)
 }
 #endif
 #if !defined(REBREW_SERVER)
-extern char gm_EntitySlotTable[];
 
 /* ADDRESS: GOLDTL 0x004f2a80 */
 /* ADDRESS: GOLD 0x004f0970 */
@@ -1328,7 +1316,6 @@ int gv_ActivateSection(void* cmd)
 #endif
 #if !defined(REBREW_SERVER)
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char gm_EntitySlotTable[];
 
 /* ADDRESS: GOLDTL 0x004f2c00 */
 /* ADDRESS: GOLD 0x004f0af0 */
@@ -1397,7 +1384,6 @@ int gv_ActivateSection(void* cmd)
 
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
-extern void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
 /* ADDRESS: GOLDDE 0x004dee50 */
 int gv_UpdateGraveCondition(void* building)
 {
@@ -1507,10 +1493,6 @@ int gv_ValidateEntityAction(void* cmd)
 
 extern char* gm_CityEntity;
 extern int gm_NextEntityId;
-void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
-int gv_eval_SlotFrei(void* unused, int* p);
-void* FindSlotEntryFiltered(void* filter_arg, void* entity, void* cursor,
-                                    void* filter, int type);
 #if !defined(REBREW_SERVER)
 int gm_SubObjectNoKill(int a, int b, int c);
 int gm_AddObjekt(int a, int b, int c);
@@ -1855,7 +1837,6 @@ fail7:
 
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
-extern void* gv_GetSlotEntry(void* worker, int worktype, unsigned char job);
 extern float gm_RandomFloat01(void);
 extern void* memset(void* dest, int c, unsigned int size);
 extern char* strcpy(char* dest, const char* src);

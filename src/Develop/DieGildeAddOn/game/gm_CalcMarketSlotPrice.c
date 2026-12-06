@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern float flt_1;
-extern double dbl_1_0;
 
 char* gm_FindCityItemHolder(int id);
 char* gm_FindKind47ByOwner(int owner);

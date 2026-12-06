@@ -10,7 +10,6 @@ extern float g_color_scale;
 extern const float g_const_0_0;
 
 unsigned short* gm_ff_Objekt(int, int, int, ...);
-int gm_RemoveObjectByType(void**, unsigned int);
 #include "rebrew_types.h"
 #include "rebrew_globals.h"
 
@@ -20,10 +19,7 @@ int gm_RemoveObjectByType(void**, unsigned int);
 #endif
 
 
-extern char s_Invalid__GI_Id__for_cmdt_ALLOC_S[];
 
-extern char s_cm_ExAllocSpieler___gm_AllocSpie[];
-unsigned short* gm_StartFilteredEntitySearch(int, ...);
 #ifdef __clang__
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wint-to-pointer-cast"
@@ -37,9 +33,7 @@ typedef struct copy_12_dwords {
 } copy_12_dwords;
 
 
-extern char s_Invalid__GI_Id__for_cmdt_ALLOC_B[];
 
-extern char s_gm_AllocGebaeude___failed[];
 
 #ifdef __clang__
 #pragma clang diagnostic pop
@@ -52,34 +46,25 @@ short* gm_ResolveParentEntity(short*);
 void* gm_AddObjekt(int, unsigned int, int);
 
 
-unsigned short* gm_StartFilteredEntitySearch(int, ...);
-char* gm_AllocObjekt(int, int, int);
 extern int rand(void);
 
-extern unsigned char g_slot_table[];
 
-char* gm_AllocObjekt(int, int, int);
 
 char* strncpy(char*, const char*, unsigned int);
 
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
-extern char* g_item_def_table; 
 
 extern unsigned char g_current_season;
 
 double eval_ObjektPreis2Credits(uint, int);
 int gm_EntityAccumulate(void*);
 
-unsigned short* gm_ff_Objekt(int, int, int, ...);
-char* gm_AllocObjekt(int, int, int);
-int gm_RemoveObjectByType(void**, unsigned int);
 
 void gm_SubObjectNoKill(unsigned int, unsigned int, unsigned int);
 
 int gm_RemoveLinkedNodeById(int*, int);
-unsigned short* gm_ff_Objekt(int, int, int, ...);
 
 /* SIZE 0x10 */
 typedef struct coords_16 {
@@ -92,22 +77,12 @@ int* ahm_QueryEntityBuildingType(int);
 int sim_PriorityUpdate(char*, char*);
 int ahm_ResetEntityState(char*);
 
-extern char s_cm_ExEmployWorker____Illegal_gw[];
-unsigned short* gm_StartFilteredEntitySearch(int, ...);
-char* gm_AllocObjekt(int, int, int);
 
-extern char s_cm_ExEmployWorker____Illegal_geb[];
 
-extern char s_cm_ExSetGebUpgrade____Could_not_f[];
-unsigned short* gm_ff_Objekt(int, int, int, ...);
-unsigned short* gm_StartFilteredEntitySearch(int, ...);
-extern int gm_GetFieldByType(char*, int);
-extern int gm_ResolveEntityById(void**, void**, void**, int);
 extern int gm_QueryEntitySum(int, unsigned char);
 extern void LogMessageInternal(char*, int, char*, int);
 
 
-unsigned short* gm_ff_Objekt(int, int, int, ...);
 
 extern int gm_eval_SlotVoll(char*, int, int);
 #ifdef __clang__
@@ -117,17 +92,11 @@ extern int gm_eval_SlotVoll(char*, int, int);
 #pragma clang diagnostic ignored "-Wvoid-pointer-to-int-cast"
 #endif
 
-extern char s_cm_ChkChangeBits___Invalid_actio[];
 
-extern char s_cm_ChkChangeBits___Invalid_Id[];
 
-extern char s_cm_ChkSetGebBesitzer___Invalid_I[];
-unsigned short* gm_StartFilteredEntitySearch(int, ...);
 extern int amt_ValidateOfficeCandidate(int*);
 int amt_ValidateCommand(char*);
 
-unsigned short* gm_ff_Objekt(int, int, int, ...);
-unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
 #ifdef __clang__
 #pragma clang diagnostic push
@@ -146,19 +115,12 @@ unsigned short* gm_StartFilteredEntitySearch(int, ...);
 #pragma clang diagnostic ignored "-Wvoid-pointer-to-int-cast"
 #endif
 
-extern unsigned short* g_entity_table_end; 
-unsigned short* gm_ff_Objekt(int, int, int, ...);
-unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
-extern char s_cm_ChkCutsceneReady____failed[];
 
 int printf(const char*, ...);
-extern char s_Invalid_Commandtype_in_Execution[];
 
 int gm_ChangePlayerIdentityImpl(int, int);
-extern char s_cm_ExChangePlayerIdentity___fail[];
 
-extern char s_cm_ExChangePlayerIdentity___exec[];
 
 
 #ifdef __clang__
@@ -172,19 +134,14 @@ extern char s_cm_ExChangePlayerIdentity___exec[];
 #pragma clang diagnostic pop
 #endif
 
-extern unsigned char g_connections[0x264264]; 
 
 int compute_size(char*, int);
 int gm_RemoveObjectWrapper(int, uint);
 char* gm_AllocRaum(char*, int);
 int sprintf(char*, const char*, ...);
 
-unsigned short* gm_ff_Objekt(int, int, int, ...);
-char* gm_AllocObjekt(int, int, int);
-int gm_RemoveObjectByType(void**, unsigned int);
 
 void* memcpy(void*, const void*, unsigned int);
-char* gm_AllocObjekt(int, int, int);
 #ifdef __clang__
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wint-to-pointer-cast"
@@ -198,9 +155,7 @@ char* gm_AllocObjekt(int, int, int);
 
 #define STAT(off) (*(float*) ((char*) resolved + (off)))
 
-extern int g_game_speed_table[5];
 extern int g_game_speed_value;
-extern int cm_GameSpeedIndex;
 
 typedef int(* dispatch_fn)(unsigned char*);
 
@@ -1347,7 +1302,6 @@ dispatch_fn g_chain_handler_table[106] = {
 };
 
 
-extern char s_cm_ExKillSpieler___Could_not_fin[];
 typedef unsigned long DWORD;
 
 extern int g_entity_id_counter;
@@ -1365,7 +1319,6 @@ char* plt_FindRecord(void*, unsigned int, unsigned int);
 char* plt_SetPlantMap(void*, unsigned int, unsigned int, unsigned int, unsigned int);
 
 extern int g_dynamic_count;
-unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
 #ifdef __clang__
 #pragma clang diagnostic push
@@ -1374,45 +1327,31 @@ unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
 void gm_AssignBuildingOwner(char*, uint, uint);
 
-extern char s_ex_set_owner_missing_a[];
-unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
-extern char s_ex_set_owner_missing_b[];
-extern char s_ex_set_owner_missing_c[];
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
 
 void plt_TableLookup(uint, ushort*);
 
-extern char s_cm_ExSetWohnsitz____Residence_is[];
-unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
-extern char s_ex_set_home_missing_a[];
-extern char s_ex_set_home_missing_b[];
 
-void ReportMessage(char* msg, ...);
 void gm_SetBuildingWorkerLimits(uchar*);
 void gm_AllocBuildingDefaults(uchar*);
 void gv_UpgradeField(uchar*);
 void gm_ObjectsAvailble(int);
 
-extern char s_cm_ExSetGebUpgrade____already_hi[];
-unsigned short* gm_StartFilteredEntitySearch(int, ...);
 extern unsigned int amt_ValidateAndAssignOffice(unsigned int*);
 int amt_ExecuteOfficeAssignment(char*);
 
-extern char s_cm_ExKillTransporter____invalid_t[];
 
 
-extern char s_cm_ExCreateGeb____failed[];
 
 #ifdef __clang__
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wint-to-pointer-cast"
 #endif
 
-extern char s_cm_ExCreateGeb____Could_not_find[];
 #ifdef __clang__
 #pragma clang diagnostic pop
 #endif
@@ -1425,9 +1364,6 @@ extern char s_cm_ExCreateGeb____Could_not_find[];
 #endif
 
 unsigned short* gm_ff_Objekt(int, int, int, ...);
-unsigned short* gm_StartFilteredEntitySearch(int, ...);
-unsigned short* gm_ff_Objekt(int, int, int, ...);
-unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
 int cm_ChkCutsceneReady(char*);
 
@@ -1435,9 +1371,6 @@ void amt_UpdateEntityLinks(int, int);
 int amt_SwapOfficeHolders(int*);
 
 extern void* gm_SearchTable67(int);
-extern unsigned short* gm_ff_Objekt(int, int, int, ...);
-extern unsigned short* gm_NextEntityQueryMatch(void);
-extern char* gm_AllocObjekt(int, int, int);
 
 #pragma pack(1)
 /* SIZE 0xe */
@@ -1484,7 +1417,6 @@ int ahm_AllocateEntitySlot(int obj, int tgt, int src);
 
 /* cm_ExSetHE - proper C */
 
-extern int g_chain_id_start;
 
 /* cm_ExAddStraftat - proper C */
 
@@ -1739,7 +1671,6 @@ int cm_ChkChangeBits(int cmd, char* result)
 }
 #endif
 #if !defined(REBREW_SERVER)
-int cm_ResolveSpecialEntityId(char*, int);
 
 /* ADDRESS: GOLDTL 0x004c7250 */
 /* ADDRESS: GOLD 0x004c66c0 */
@@ -3731,7 +3662,6 @@ int cm_ExSetAttribute(int cmd, char* result)
 }
 #endif
 #if !defined(REBREW_SERVER)
-int cm_ResolveSpecialEntityId(char*, int);
 
 /* ADDRESS: GOLDTL 0x004c8b10 */
 /* ADDRESS: GOLD 0x004c7f70 */
@@ -4972,7 +4902,6 @@ int cm_ExAllocThemaPredigt(int cmd, char* result)
 #if !defined(REBREW_SERVER)
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char cm_LastObjectId[];
-int cm_ResolveSpecialEntityId(char*, int);
 
 /* ADDRESS: GOLDTL 0x004ca2e0 */
 /* ADDRESS: GOLD 0x004c9740 */

@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 
-extern unsigned char gm_ActiveTownIndex; extern double dbl_2_0; extern double dbl_0_01; extern void* gm_LookupEntityRecordById(unsigned int);
+extern double dbl_2_0; extern double dbl_0_01; extern void* gm_LookupEntityRecordById(unsigned int);
 extern int gm_HasActiveSpecialObject(void*, int);
 extern void* gm_StartFilteredEntitySearch(int, int, int);
 extern void* gm_FindNextFilteredEntity(void);

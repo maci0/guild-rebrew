@@ -5,8 +5,6 @@
 char* he_StartHandlungSearch(int a, int b, int c);
 char* he_fn_Handlung(void);
 
-char* he_StartHandlungSearch(int a, int b, int c);
-char* he_fn_Handlung(void);
 char* gm_StartFilteredEntitySearch(int a, int b, int c);
 
 /* ADDRESS: GOLD 0x0050a150 */
