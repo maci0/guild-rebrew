@@ -2,7 +2,7 @@
 
 int atoi(char*);
 #include "Develop/DieGildeAddOn/game/game_law.h"
-void gm_SetLawValue(unsigned short*, unsigned char, int);
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 
 struct HST_LAW_BOUNDS {
 	char kind;

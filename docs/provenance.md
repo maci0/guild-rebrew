@@ -38359,3 +38359,9 @@ The alternate evidence dialog now reads severity through `GM_LAW_ENTRY`. Retaine
 This supersedes the earlier decision to defer the type substitution. Declaration-placement, loop and alias trials did not preserve the match; retaining the original typedef did. Rebrew 6.107 confirmed the complete body and relocation evidence match the preceding `RELOC` result.
 
 Verification: both client builds with the frozen project environment (Rebrew 6.108) retained their previous hashes, both server DLLs matched their references, and all five lint runs passed without errors or warnings. No stored status changed, metadata backends agreed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.
+
+## 2026-12-06: law setter declaration
+
+Moved the `gm_SetLawValue` declaration into the law record header and removed three conflicting local declarations. The German native body checks the entity's first word at `0x004e094f` and returns the request result after the call at `0x004e0988`; the dialog uses that result to track the command. The shared declaration therefore uses the definition's unsigned-short pointer and integer return. Decision owner: user signature consistency and native-evidence requirements.
+
+Verification: 78 direct header users were checked across 218 edition comparisons without a lower verdict. The four directly affected functions retained identical object bodies; only compiler-generated local relocation labels changed in the dialog. The three law-entry type bindings were refreshed without changing their layout. Both client builds using the frozen project environment (Rebrew 6.108) retained their previous hashes, both server DLLs matched their references, and all five lint and type checks passed. No stored status changed, metadata backends agreed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.

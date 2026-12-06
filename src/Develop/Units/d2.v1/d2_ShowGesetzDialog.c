@@ -17,7 +17,6 @@ void d2_SetForm(int, int);
 void cm_RequestChangeBits(int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #include "Develop/DieGildeAddOn/game/game_law_record.h"
-int gm_SetLawValue(char*, unsigned char, int);
 int io_AppendText(char*, ...);
 int d2_CheckActionBlocker(char*, int);
 void cm_StepCommandQueue(void);
@@ -80,7 +79,7 @@ int d2_ShowGesetzDialog(char* entity, int* request)
 		if (request[2] < rec.minimum) {
 			return 0x60;
 		}
-		gm_SetLawValue(entity, rec.id, request[2]);
+		gm_SetLawValue((unsigned short*) entity, rec.id, request[2]);
 		cm_RequestModifyHealth(*(int*) (entity + 4), -2);
 		cm_RequestChangeBits(*(int*) (recp + 4), 0x1c8, 4, limit, 0);
 		if (entity[2] != 6) {
@@ -148,7 +147,7 @@ int d2_ShowGesetzDialog(char* entity, int* request)
 						delta = d2_GetControlValue(ctl) - add;
 					}
 					r = 0x80;
-					idx = gm_SetLawValue(entity, rec.id, delta);
+					idx = gm_SetLawValue((unsigned short*) entity, rec.id, delta);
 					if (idx != -1) {
 						while (cm_GetCommandStatus(idx) == 0) {
 							cm_StepCommandQueue();
