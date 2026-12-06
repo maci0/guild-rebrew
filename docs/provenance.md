@@ -38351,3 +38351,11 @@ Replaced three private law views in evidence and candidate displays with `GM_LAW
 A similar trial in `d2_RunBeweiseDetailsAltTrialDialog` changed its GoldTL verdict from `RELOC` to `NEAR_MATCHING`; that trial was reverted pending a matching-safe source form.
 
 Verification: both client builds using the frozen project environment (Rebrew 6.108) retained their previous hashes, both server DLLs matched their references, and all five lint runs passed without errors or warnings. No stored status changed, metadata backends agreed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.
+
+## 2026-12-06: alternate evidence dialog law record
+
+The alternate evidence dialog now reads severity through `GM_LAW_ENTRY`. Retained its original local typedef as a documented compiler-order requirement: removing it changes the order of two register loads and reduces the GoldTL verdict from `RELOC` to `NEAR_MATCHING`. Keeping the declaration while using the shared record preserves the original object body and relocations. Decision owner: user type consistency and exact-reproduction requirements.
+
+This supersedes the earlier decision to defer the type substitution. Declaration-placement, loop and alias trials did not preserve the match; retaining the original typedef did. Rebrew 6.107 confirmed the complete body and relocation evidence match the preceding `RELOC` result.
+
+Verification: both client builds with the frozen project environment (Rebrew 6.108) retained their previous hashes, both server DLLs matched their references, and all five lint runs passed without errors or warnings. No stored status changed, metadata backends agreed, and the builds reported no LNK2001, LNK2019 or LNK2005 errors.

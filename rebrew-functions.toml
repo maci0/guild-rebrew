@@ -657836,10 +657836,10 @@ status = "RELOC"
 similarity = 98.14814814814815
 
 ["GOLDTL.0x005da560".verification]
-source_hash = "2a442a135b455fc866a27c61ff5f41fcc3791ae9c55c01cd6c8bcaa654005e9f"
+source_hash = "d2c0cd9cf5b3b64868af0a4e6cdfe2ceddba1de09e1c205c3dc6f8f5c98ac2df"
 reference_hash = "032ee3092c025264012fc3ffff4413a64c1d81adf5b9632317a27245c8c65207"
 reference_size = "701"
-headers_hash = "5ec9242acad0a103d07d2c8e08d8b715d3abe8749cf7902a9971cfaf871fb1be"
+headers_hash = "7fc592a8321cd19f41d99cf41d9a04e1eb59d38a10ea6cc9b8d0a9ed081bb298"
 compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
@@ -657847,7 +657847,7 @@ module = "GOLDTL"
 va = "0x5da560"
 context_hash = ""
 defines = "(none)"
-input_hash = "bd70d66ae44f4208de3f0f30c4e29f64dc6a789a1b4ba34088099986883d5220"
+input_hash = "076b4e02883be67c524071be9622703869276dd59ac5f79555b653f690eb04c2"
 aligned_pairs = 212
 target_instructions = 216
 candidate_instructions = 216
@@ -657855,7 +657855,7 @@ hunks = 5
 similarity = 98.14814814814815
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-05T23:09:25+00:00"
+measured_at = "2026-12-06T01:03:42+00:00"
 
 [["GOLDTL.0x005da560".status_history]]
 old_status = "STUB"

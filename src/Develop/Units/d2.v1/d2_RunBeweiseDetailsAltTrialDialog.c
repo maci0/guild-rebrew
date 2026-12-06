@@ -2,6 +2,7 @@
 #include <string.h>
 #pragma intrinsic(memset)
 
+/* Preserves declaration order required for the native instruction sequence. */
 typedef struct {
 	int pad[3];
 	int count;
@@ -33,6 +34,7 @@ void d2_SetOverlayAnimation(int, int);
 int io_AppendText(char*, ...);
 void d2_ShowWrappedText(int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 int d2_AddElementToWindow(int x, int y, int id, int win);
 int gm_CheckPrivilege(int, unsigned short*, int*);
 int main_RunFrameLoop(void*, int);
@@ -49,7 +51,7 @@ int d2_RunBeweiseDetailsAltTrialDialog(unsigned short* viewer, unsigned short* s
 	int result;
 	int dlg;
 	int n;
-	D2_ALT_TRIAL_LAW_STAT st;
+	GM_LAW_ENTRY st;
 	int list[32];
 	int q[0x88];
 	Rec2d_9a3800 rows[32];
@@ -86,8 +88,8 @@ int d2_RunBeweiseDetailsAltTrialDialog(unsigned short* viewer, unsigned short* s
 	d2_SetForm(dlg, 2);
 	for (k = 0; k < n; k++) {
 		d2_ShowWrappedText(g_14aa314[rows[k].x1c].name, 10, k * 0x28 + 10, 0x13b, 0x55);
-		if (gm_GetLawEntry(rows[k].x1c, &st) != 0 && st.count != 0) {
-			for (i = 0; i < st.count; i++) {
+		if (gm_GetLawEntry(rows[k].x1c, &st) != 0 && st.severity != 0) {
+			for (i = 0; i < st.severity; i++) {
 				d2_AddElementToWindow(i * 0x10 + 0x154, k * 0x28 + 10, 0x526, d2_CurrentWindowId);
 			}
 		}
