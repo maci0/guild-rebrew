@@ -130,3 +130,24 @@ def test_header_covered_duplicates(tmp_path: Path) -> None:
     assert "extern void hdr_fn(int a);" not in updated
     # #else branch declaration in header is not unconditional, so preserved
     assert "extern int g_tl_only;" in updated
+
+
+def test_conditional_include_does_not_cover_other_branches(tmp_path: Path) -> None:
+    hdr = tmp_path / "cond_hdr.h"
+    hdr.write_text("extern int g_cond;\n", encoding="utf-8")
+    c_file = tmp_path / "cond_user.c"
+    original = (
+        "#if defined(REBREW_SERVERDE)\n"
+        '#include "cond_hdr.h"\n'
+        "#endif\n"
+        "#ifdef REBREW_GOLD\n"
+        "extern int g_cond;\n"
+        "#endif\n"
+        "int f(void) { return g_cond; }\n"
+    )
+    c_file.write_text(original, encoding="utf-8")
+
+    res = _run_tool(["--apply", "--json", "-j", "1", str(c_file)], cwd=tmp_path)
+    assert res.returncode == 0, res.stderr
+    assert json.loads(res.stdout)["total_removed"] == 0
+    assert c_file.read_text(encoding="utf-8") == original

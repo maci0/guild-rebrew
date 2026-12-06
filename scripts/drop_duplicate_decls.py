@@ -364,7 +364,7 @@ def find_declarations(tokens: list[Token], top_level_only: bool = True) -> list[
                         pp_stack[-1][0] = f"elif {rest}"
                 elif d == "endif" and pp_stack:
                     pp_stack.pop()
-                elif d == "include":
+                elif d == "include" and not pp_stack:
                     im = INCLUDE_LOCAL_RE.match(tok.text)
                     if im:
                         includes_seen.append(im.group(1))
