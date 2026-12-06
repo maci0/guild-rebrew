@@ -13,7 +13,7 @@ extern char s_005feb68[]; /* 0x005feb68 */
 extern char s_005feb3c[]; /* 0x005feb3c */
 
 void ReportClientMessage(const char* msg);
-void fcn_004797c0(int, int, int, int, int);
+int __cdecl fcn_004797c0(int param_1, int param_2, int param_3, int param_4, char *param_5);
 
 #else
 #include "Develop/client_types.h"

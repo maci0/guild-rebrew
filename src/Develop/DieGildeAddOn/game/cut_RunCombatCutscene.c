@@ -1,3 +1,7 @@
+extern int g_60d344;
+extern int g_60d254;
+extern int g_60d250;
+extern int g_6f244c;
 extern unsigned short* cut_CombatAttackerEntity;
 extern char g_9b4908[];
 #ifdef REBREW_GOLD
@@ -72,6 +76,7 @@ int cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker, int u
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x004d77e0 */
 /* ADDRESS: GOLDDE 0x004c4730 */
+/* ADDRESS: GOLD 0x004d63e0 */
 void cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 {
 	int changed;
@@ -119,14 +124,14 @@ void cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 		return;
 	}
 	if (*&cut_SkipMode == 0) {
-		*(int*) ((int) &cut_CombatActive + 0x820) = 0xc8;
+		g_60d344 = 0xc8;
 		*&cut_CombatActive = p->rec;
 		cut_SetupBattleArena(p);
 		cut_RefreshCombatContextCharacters();
-		cut_PlaceCombatTeamAtDummies(p->list_b, ((int) &cut_CombatActive + 0x730));
-		cut_PlaceCombatTeamAtDummies(p->list_a, ((int) &cut_CombatActive + 0x72c));
+		cut_PlaceCombatTeamAtDummies(p->list_b, (int) &g_60d254);
+		cut_PlaceCombatTeamAtDummies(p->list_a, (int) &g_60d250);
 		cut_RunGfxCutscene(p);
-		if (*(int*) ((int) &cut_CombatAttackerEntity + 0x196c) != 0) {
+		if (g_6f244c != 0) {
 			d3_BlendSceneLightingPreset(2, 0, 1.0f, 1);
 		} else {
 			d3_UpdateDaylightPhase((char*) &gm_GameTime);

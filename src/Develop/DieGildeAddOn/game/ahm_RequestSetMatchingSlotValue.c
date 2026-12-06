@@ -1,49 +1,44 @@
 #include <string.h>
 
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/alchemy_command_tags.h"
 typedef struct {
-
-	int tag;
-	int obj;
-	int id;
-	int xc;
-	float f;
-	int x14;
+    int tag;
+    int obj;
+    int id;
+    int xc;
+    float f;
+    int x14;
 } Msg18F;
 
-#include "Develop/DieGildeAddOn/game/game_data.h"
+extern float g_6628a8;
+extern float g_6628a0;
 
-int ahm_FindRecipeSlot(void* p, int id);
-int cm_RequestAhmCommand(void* m);
+int __cdecl ahm_CheckFlag(void* p);
+int __cdecl ahm_FindRecipeSlot(void* p, int id);
+int __cdecl cm_RequestAhmCommand(void* m);
 
-/* ADDRESS: GOLDTL 0x004eea30 */
 /* ADDRESS: GOLDDE 0x004dae00 */
-int ahm_RequestSetMatchingSlotValue(ENTITY_SLOT* obj, int id, float fraction)
+/* ADDRESS: GOLDTL 0x004eea30 */
+int __cdecl ahm_RequestSetMatchingSlotValue(void* obj, int id, float fraction)
 {
-	Msg18F m;
+    Msg18F m;
+    int positive;
 
-	if (ahm_CheckFlag(obj) == 0) {
-		return -1;
-	}
-	if (ahm_FindRecipeSlot(obj, id) == 0) {
-		return -1;
-	}
-	memset(&m, 0, sizeof(m));
-	m.tag = ahm_SET_MATCHING_SLOT_VALUE;
-	m.obj = obj->entity_id.s32;
-	m.id = id;
-	if (fraction > 0.0f) {
-		if (fraction < 1.0f) {
-			m.f = fraction;
-			goto send;
-		}
-		goto clamp_one;
-	}
-	m.f = 0.0f;
-	goto send;
-clamp_one:
-	m.f = 1.0f;
-send:
-	return cm_RequestAhmCommand(&m);
+    if (ahm_CheckFlag(obj) == 0) {
+        return -1;
+    }
+    if (ahm_FindRecipeSlot(obj, id) == 0) {
+        return -1;
+    }
+    memset(&m, 0, sizeof(m));
+    m.tag = 0x61535263;
+    m.obj = *(int*) ((char*) obj + 4);
+    m.id = id;
+    if ((positive = fraction > g_6628a8) && fraction < g_6628a0) {
+        m.f = fraction;
+    } else if (!positive) {
+        m.f = 0.0f;
+    } else {
+        m.f = 1.0f;
+    }
+    return cm_RequestAhmCommand(&m);
 }

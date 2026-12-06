@@ -6,8 +6,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #if defined(REBREW_GOLD)
+extern char gm_EntitySlotTable[];
 #define TRANSPORT_ENTITY_ID_BASE (gm_EntitySlotTable + 4)
 #else
+extern char gm_EntityIdField[];
 #define TRANSPORT_ENTITY_ID_BASE gm_EntityIdField
 #endif
 
@@ -38,22 +40,23 @@ int gm_GetBuildingTechEffect(unsigned char*, int, int);
 int gm_CalcEntityInventoryStats(char*, void*);
 void ReportClientMessage(const char*);
 
-#pragma pack(1)
 typedef struct Span14 {
-	int x;
-	int y;
-	int z;
+	unsigned short x[2];
+	unsigned short y[2];
+	unsigned short z[2];
 	unsigned short w;
 } Span14;
-#pragma pack()
 
 /* ADDRESS: GOLD 0x00554f00 */
-/* ADDRESS: GOLDTL 0x0055d0d0 */
 /* ADDRESS: GOLDDE 0x005432e0 */
+/* ADDRESS: GOLDTL 0x0055d0d0 */
 void he_AllocTransport(char* action)
 {
 	OBJECT_INSTANCE* query;
-	BUILDING_RECORD* first;
+	struct {
+		BUILDING_RECORD* first;
+		int found_second;
+	} search;
 	BUILDING_RECORD* second;
 	BUILDING_RECORD* best;
 	BUILDING_RECORD* p;
@@ -65,25 +68,26 @@ void he_AllocTransport(char* action)
 	float fbest;
 	float distance;
 	double dx, dy, dz;
-	float pnew[4];
-	float pold[4];
+	struct {
+		float pnew[4];
+		float pold[4];
+	} points;
 	int found_first;
-	int found_second;
 	int i;
 	int type;
 	int v;
 	int idx;
 
 	found_first = 0;
-	found_second = 0;
+	search.found_second = 0;
 	((HE_ACTION_RECORD*) action)->f_e8 = -1;
 	((HE_ACTION_RECORD*) action)->f_d4 = 0;
 	*(Span14*) (action + 0x52) = *(Span14*) (action + 0x44);
 	action[0xd0] = 0;
 	*(Span14*) (action + 0x60) = *(Span14*) (action + 0x44);
 
-	first = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b0);
-	if (first == 0) {
+	search.first = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b0);
+	if (search.first == 0) {
 		he_FreeAction(action);
 		return;
 	}
@@ -103,16 +107,16 @@ void he_AllocTransport(char* action)
 	    (query->f_20.u8 & 1) != 0) {
 		best = second;
 		fbest = 1e8f;
-		d3_TransformPoint((char*) first->f_61.s32,
-		             (float*) (first->f_61.s32 + 0x4c), pold);
+		d3_TransformPoint((char*) search.first->f_61.s32,
+		             (float*) (search.first->f_61.s32 + 0x4c), points.pold);
 		p = gm_StartFilteredEntitySearch(1, 5, 10);
 		if (p != 0) {
 			do {
 				d3_TransformPoint((char*) p->f_61.s32,
-				             (float*) (p->f_61.s32 + 0x4c), pnew);
-				dx = (double) pnew[0] - pold[0];
-				dy = (double) pnew[1] - pold[1];
-				dz = (double) pnew[2] - pold[2];
+				             (float*) (p->f_61.s32 + 0x4c), points.pnew);
+				dx = (double) points.pnew[0] - points.pold[0];
+				dy = (double) points.pnew[1] - points.pold[1];
+				dz = (double) points.pnew[2] - points.pold[2];
 				distance = sqrt(dz * dz + dy * dy + dx * dx);
 				if (distance < fbest) {
 					best = p;
@@ -145,32 +149,32 @@ void he_AllocTransport(char* action)
 		}
 	}
 
-	if (gm_CheckEntityType((unsigned char*) first) != 0) {
+	if (gm_CheckEntityType((unsigned char*) search.first) != 0) {
 		found_first = 1;
 	}
 	if (gm_CheckEntityType((unsigned char*) second) != 0) {
-		found_second = 1;
+		search.found_second = 1;
 	}
 
-	if (found_first && !found_second) {
+	if (found_first && !search.found_second) {
 		((HE_ACTION_RECORD*) action)->f_c8.s32 = 2;
 	} else if (!found_first) {
-		if (found_second) {
+		if (search.found_second) {
 			((HE_ACTION_RECORD*) action)->f_c8.s32 = 1;
 		} else {
 			((HE_ACTION_RECORD*) action)->f_c8.s32 = 3;
 		}
 	} else {
 		((HE_ACTION_RECORD*) action)->f_c8.s32 = 4;
-		if (first == second) {
+		if (search.first == second) {
 			ReportClientMessage("he_AllocTransport(): Start and goal are the same!");
 			he_FreeAction(action);
 			return;
 		}
 	}
 
-	((HE_ACTION_RECORD*) action)->f_b8 = second->f_30 + first->f_30;
-	((HE_ACTION_RECORD*) action)->f_c4.s32 = first->entity_id.s32;
+	((HE_ACTION_RECORD*) action)->f_b8 = second->f_30 + search.first->f_30;
+	((HE_ACTION_RECORD*) action)->f_c4.s32 = search.first->entity_id.s32;
 	action[0xd0] = 0;
 	gm_AddTime((int*) (action + 0x52), 0, 0, 1);
 

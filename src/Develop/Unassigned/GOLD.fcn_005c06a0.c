@@ -1,0 +1,61 @@
+typedef struct {
+    short field_00;
+    char  pad_02[0x23e];
+    int   field_240;
+    char  pad_244[0x18];
+    int   field_25c;
+    char  pad_260[0x164];
+} SubformRow;
+
+extern SubformRow g_f8f128[];
+extern int g_6ed938;
+extern int g_143fc50;
+extern int g_143fc54[];
+
+int __cdecl d2_ClearAndScrollSubform(int, int, int);
+int __cdecl fcn_005bd210(int, int, int, int, int);
+int __cdecl fcn_005be500(int, int, int, int, int *, int);
+int __cdecl fcn_005bd2e0(int, int, int, int, int);
+void __cdecl d2_EnableDialogItems(unsigned int, int);
+/* ADDRESS: GOLD 0x005c06a0 */
+int __cdecl fcn_005c06a0(int param_1, int param_2, int param_3, unsigned int param_4, int param_5)
+{
+    int result;
+
+    if (param_4 == 0)
+        return 0;
+
+    result = d2_ClearAndScrollSubform(param_1, param_2, param_3);
+
+    fcn_005bd210(g_143fc50,
+                 (int)g_f8f128[g_6ed938].field_00 / 2,
+                 8,
+                 ((int)g_f8f128[g_6ed938].field_00 / 2) * 2,
+                 0x55);
+
+    if (param_4 > 0) {
+        int y;
+        int *p;
+        unsigned int n;
+
+        y = 0x28;
+        p = (int *)(param_5 + 0x14);
+        n = param_4;
+
+        do {
+            p[-1] = 0x4b;
+            *p = y;
+            fcn_005be500(0x4b, y, g_6ed938, 0x56, p - 5, 1);
+            fcn_005bd2e0(g_143fc54[p[6]], 0x14a, y + 0x1e, 0xc8, 0x55);
+            y += 0x70;
+            p += 0xe;
+        } while (--n);
+    }
+
+    d2_EnableDialogItems(param_4, param_5);
+
+    g_f8f128[g_6ed938].field_240 = result;
+    g_f8f128[g_6ed938].field_25c = 0x70;
+
+    return 1;
+}

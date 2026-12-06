@@ -1,11 +1,6 @@
-/* Client twin of ahm_GetCommandPayloadSize (SERVER 0x1000c710): payload */
-/* length by command byte. SIZE covers the 103-entry jump table stored after */
-/* the code. */
-
-#include "Develop/DieGildeAddOn/command/command_ids.h"
 /* ADDRESS: GOLDTL 0x004c3a50 */
 /* ADDRESS: GOLDDE 0x004b1500 */
-int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
+int __cdecl ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 {
 	int count;
 	unsigned char* cursor;
@@ -15,47 +10,47 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 	switch (*cmd_payload) {
 	case 0x3:
 		return 0x1c;
-	case cmdt_MOVE_OBJEKT:
+	case 0x13:
 		return 0x1c;
-	case cmdt_CHANGE_FLOAT:
+	case 0x1a:
 		return 0x1c;
 	case 0x25:
 		return 0x1c;
-	case cmdt_REMOVE_LINKED_OBJECT:
+	case 0x2b:
 		return 0x1c;
 	case 0x34:
 		return 0x1c;
 	case 0x36:
 		return 0x1c;
-	case cmdt_SET_GEB_BESITZER:
+	case 0x38:
 		return 0x1c;
 	case 0x47:
 		return 0x1c;
 	case 0x52:
 		return 0x1c;
-	case cmdt_JOIN_LEAVE_ELECTION:
+	case 0x54:
 		return 0x1c;
-	case cmdt_MODIFY_STAMINA:
+	case 0x5b:
 		return 0x1c;
-	case cmdt_MODIFY_STAT:
+	case 0x5d:
 		return 0x1c;
 	case 0x4:
 		return 0x11;
 	case 0x8:
 		return 0x14;
-	case cmdt_SET_HE:
+	case 0x1c:
 		return 0x14;
 	case 0x28:
 		return 0x14;
 	case 0x31:
 		return 0x14;
-	case cmdt_DESTROY_BUILDING:
+	case 0x3b:
 		return 0x14;
 	case 0x42:
 		return 0x14;
 	case 0x43:
 		return 0x14;
-	case cmdt_KILL_TRANSPORTER:
+	case 0x4a:
 		return 0x14;
 	case 0x4d:
 		return 0x14;
@@ -65,33 +60,38 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 		return 0x14;
 	case 0x69:
 		return 0x14;
-	case cmdt_ALLOC_RAUM:
+	case 0xa:
 		return 0x50;
-	case cmdt_ALLOC_SPIELER:
+	case 0xb:
 		return 0x2a;
-	case cmdt_ALLOC_CLIENT_SPIELER:
+	case 0xc:
 		return 0x49;
-	case cmdt_MOVE_CREDITS:
+	case 0xf:
 		return 0x21;
 	case 0x2c:
 		return 0x21;
-	case cmdt_SELL_OBJEKT:
+	case 0x11:
 		return 0x27;
-	case cmdt_EMPLOY_WORKER:
+	case 0x3d:
 		return 0x27;
-	case cmdt_PROD_OBJEKT:
+	case 0x12:
 		return 0x1e;
 	case 0x1e:
 		return 0x1e;
-	case cmdt_CLEAR_LAGERSLOT:
+	case 0x14:
 		return 0x16;
-	case cmdt_ALLOC_OBJEKT:
+	case 0x15:
 		return 0x39;
-	case cmdt_CHANGE_ATTRIBUTE:
-	case cmdt_SET_ATTRIBUTE:
-		cursor = (*cmd_payload == 0x16) ? (cmd_payload + 0x15) : (cmd_payload + 0x15);
+	case 0x16:
+	case 0x17:
+		if (*cmd_payload == 0x16) {
+			total_size = 0x15;
+			cursor = cmd_payload + 0x15;
+		} else {
+			total_size = 0x15;
+			cursor = cmd_payload + 0x15;
+		}
 		count = cmd_payload[0x14];
-		total_size = 0x15;
 		while (count > 0) {
 			entry_size = cursor[1] * *cursor + 4;
 			total_size = total_size + entry_size;
@@ -99,21 +99,21 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 			count = count - 1;
 		}
 		return total_size;
-	case cmdt_CHANGE_DESIRE:
+	case 0x18:
 		return cmd_payload[0x14] * 5 + 0x15;
-	case cmdt_CHANGE_BITS:
+	case 0x19:
 		return 0x24;
-	case cmdt_ELECTION_OR_TRADE:
+	case 0x53:
 		return 0x24;
 	case 0x1d:
 		return 0x5f;
-	case cmdt_SYS_MESSAGE:
+	case 0x20:
 		return ((cmd_payload[0x10] != 0xe ? -1 : 0) & 0x7c) + 0x11;
-	case cmdt_ADD_STRAFTAT:
+	case 0x22:
 		return 0x3d;
-	case cmdt_CHANGE_PLAYER_IDENTITY:
+	case 0xd:
 		return 0x18;
-	case cmdt_KILL_SPIELER:
+	case 0x21:
 		return 0x18;
 	case 0x23:
 		return 0x18;
@@ -121,7 +121,7 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 		return 0x18;
 	case 0x26:
 		return 0x18;
-	case cmdt_ALLOC_CUTSCENE:
+	case 0x27:
 		return 0x18;
 	case 0x29:
 		return 0x18;
@@ -129,19 +129,19 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 		return 0x18;
 	case 0x33:
 		return 0x18;
-	case cmdt_SET_WOHNSITZ:
+	case 0x39:
 		return 0x18;
-	case cmdt_SET_GEB_UPGRADE:
+	case 0x3a:
 		return 0x18;
-	case cmdt_MODIFY_HEALTH:
+	case 0x5a:
 		return 0x18;
 	case 0x66:
 		return 0x18;
 	case 0x68:
 		return 0x18;
-	case cmdt_ALLOC_THEMA_PREDIGT:
+	case 0x2d:
 		return 0x1f;
-	case cmdt_EXECUTE_OFFICE:
+	case 0x45:
 		return 0x1f;
 	case 0x2e:
 		return 0x20;
@@ -161,29 +161,29 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 		return 0x34;
 	case 0x4f:
 		return 0x34;
-	case cmdt_ALLOC_WAR_EVENT:
+	case 0x5e:
 		return 0x34;
-	case cmdt_ALLOC_ALCHEMIST:
+	case 0x63:
 		return 0x34;
 	case 0x40:
 		return 0x2f;
-	case cmdt_PRODUCTION:
+	case 0x60:
 		return 0x2f;
 	case 0x41:
 		return 0x4a;
-	case cmdt_ASSIGN_OFFICE:
+	case 0x44:
 		return 0x17;
 	case 0x46:
 		return 0x19;
 	case 0x48:
 		return 0x15;
-	case cmdt_ALLOC_CHARACTER:
+	case 0x49:
 		return 0x36;
 	case 0x4b:
 		return 0x90;
 	case 0x67:
 		return 0x90;
-	case cmdt_CREATE_GEB:
+	case 0x4c:
 		return 0x35;
 	case 0x4e:
 		return 0x40;
@@ -193,17 +193,17 @@ int ahm_GetCommandPayloadSize(unsigned char* cmd_payload)
 		return 0x44;
 	case 0x55:
 		return 0x61;
-	case cmdt_COND_WRITE2:
+	case 0x56:
 		return 0x38;
-	case cmdt_SIM_COMMAND:
+	case 0x5c:
 		return 0x1a;
-	case cmdt_MOVE_SLOT:
+	case 0x61:
 		return 0x29;
-	case cmdt_ALLOC_GRAVEYARD_WORKER:
+	case 0x62:
 		return 0x29;
-	case cmdt_COPY_ENTITY_DATA:
+	case 0x1b:
 		return 0x28;
-	case cmdt_SIM_SPECIAL_ACTION:
+	case 0x64:
 		return 0x28;
 	case 0x5f:
 		return 0x80;

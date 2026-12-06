@@ -11,7 +11,7 @@ extern int d2_CurrentWindowId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern pos14_7f4c00 gm_GameTime;
-/* SIZE 0xf8 */
+// SIZE 0xf8
 typedef struct {
 	int f0;
 	char b4;
@@ -27,7 +27,7 @@ typedef struct {
 	char pad60[0x98];
 } D2_ERPRESSUNG_MSG;
 
-/* SIZE 0x38 */
+// SIZE 0x38
 typedef struct {
 	int p0;
 	int f4;
@@ -65,18 +65,14 @@ void io_FormatTextBuffer(char*, int, ...);
 #define ERPRESSUNG_FORM ((char*) 0x62d4e0)
 #define ERPRESSUNG_WIDTH (*(short*) (0xf8f128 + d2_CurrentWindowId * 0x3c4))
 #define ERPRESSUNG_MESSAGE (*(char**) 0x1441704)
-#define gm_CollectEntityCrimesByGroup ((int (*)(int*, int*, int*, unsigned short)) 0x4f3dd0)
-#define d2_DrawPersonCard ((void (*)(int, int, int, int, D2_ERPRESSUNG_CRIME_REC*, int)) 0x5be500)
-#define d2_CreateRightAlignedText ((void (*)(char*, int, int, int, int)) 0x5bd2e0)
-#define d2_ShowModalMessageBox ((int (*)(char*, int)) 0x521180)
 #else
 #define ERPRESSUNG_FORM "privillegien\\erpressung"
 #define ERPRESSUNG_WIDTH (*(int*) (d2_CurrentWindowId * 0x3cc + (int) &d2_WindowMetricsView))
 #define ERPRESSUNG_MESSAGE (*(char**) &g_14ac864)
 #endif
-
 /* ADDRESS: GOLDTL 0x005d5930 */
 /* ADDRESS: GOLDDE 0x005b7190 */
+/* ADDRESS: GOLD 0x005c96a0 */
 int d2_RunErpressungDialog(void* entity, void* request)
 {
 	unsigned char* p = entity;

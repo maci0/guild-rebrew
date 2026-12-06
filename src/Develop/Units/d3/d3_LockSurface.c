@@ -6,6 +6,16 @@ typedef int (__stdcall* SurfRestore)(void*);
 /* Locks the surface, restoring it while Lock reports 0x887601c2 (surface
  * lost), publishes pitch and pixel depth, and returns the surface pointer
  * (0 on failure). The globals have no Gold data names yet. */
+extern unsigned int g_14635ac;
+extern void *g_14635a0;
+extern void *g_1463590;
+extern void *g_1463584;
+extern int g_1463588;
+extern int g_1464fac;
+extern int g_1463598;
+extern int g_14661a0;
+extern void *g_631208;
+extern void *dd_LockPrimarySurface(void *surface);
 /* ADDRESS: GOLD 0x0041de30 */
 void* d3_LockSurface(void* surface, unsigned int flags)
 {
@@ -39,32 +49,32 @@ locked:
 /* ADDRESS: GOLD 0x0041dec0 */
 char dd_LockDrawingBuffer(void)
 {
-    void* buffer;
+    void *buffer;
 
-    switch (*(unsigned int*)0x14635ac) {
+    switch (g_14635ac) {
+    case 2:
+    case 4:
+        g_1463590 = g_1463584;
+        g_1463588 = g_1464fac;
+        g_14661a0 = g_1463598;
+        return 1;
     case 0:
-        buffer = *(void**)0x14635a0;
-        if (buffer != 0) {
-            *(void**)0x1463590 = buffer;
-            *(int*)0x1463588 = -*(int*)0x1464fac;
-            *(int*)0x14661a0 = -*(int*)0x1463598;
-            return 1;
+        buffer = g_14635a0;
+        if (buffer == 0) {
+            g_1463590 = g_1463584;
+            g_1463588 = g_1464fac;
+            g_14661a0 = g_1463598;
+        } else {
+            g_1463590 = buffer;
+            g_1463588 = -g_1464fac;
+            g_14661a0 = -g_1463598;
         }
-        *(void**)0x1463590 = *(void**)0x1463584;
-        *(int*)0x1463588 = *(int*)0x1464fac;
-        *(int*)0x14661a0 = *(int*)0x1463598;
         return 1;
     case 1:
     case 3:
-        buffer = dd_LockPrimarySurface(*(void**)0x631208);
-        *(void**)0x1463590 = buffer;
+        buffer = dd_LockPrimarySurface(g_631208);
+        g_1463590 = buffer;
         return buffer != 0;
-    case 2:
-    case 4:
-        *(void**)0x1463590 = *(void**)0x1463584;
-        *(int*)0x1463588 = *(int*)0x1464fac;
-        *(int*)0x14661a0 = *(int*)0x1463598;
-        return 1;
     default:
         return 0;
     }

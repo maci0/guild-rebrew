@@ -43,14 +43,19 @@ int d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 void d2_CenterTopLevelWindows(int);
 void d2_FreeWindowSlot(int);
+extern char* g_14408e0;
+extern char* g_14408e8;
+extern char g_62c170[];
+extern double g_5eed10;
+extern ENTITY_SLOT g_770b80[];
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
-#define RANSOM_MISSING (*(char**) 0x14408e0)
-#define RANSOM_NO_ACTION (*(char**) 0x14408e8)
-#define RANSOM_FORM ((char*) 0x62c170)
+#define RANSOM_MISSING g_14408e0
+#define RANSOM_NO_ACTION g_14408e8
+#define RANSOM_FORM g_62c170
 #define RANSOM_OFFSET dbl_0_75
-#define RANSOM_LIMIT (*(double*) 0x5eed10)
-#define RANSOM_ENTITY_ID(i) (((ENTITY_SLOT*) 0x770b80)[i].entity_id.s32)
+#define RANSOM_LIMIT g_5eed10
+#define RANSOM_ENTITY_ID(i) (g_770b80[i].entity_id.s32)
 #define RANSOM_DELTA_BASE cm_PacketDeltaBase
 #else
 #define RANSOM_MISSING ((char*) g_14aba40)
@@ -149,13 +154,13 @@ void d2_RunLoesegeldDialog(char* rec)
 		if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == b1) {
 				int entityId = ent->entity_id.s32;
-				((HE_MESSAGE_HEADER*) pkt)->f_4.u8 = 0x3e;
 				((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = entityId;
 				((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = ((BUILDING_RECORD*) rec)->entity_id.s32;
-				((HE_MESSAGE_HEADER*) pkt)->f_36.u8 = 9;
 				*(int*) (pkt + 0x58) = entityId;
-				*(int*) (pkt + 0x5c) = RANSOM_ENTITY_ID(gm_LocalPlayerSlot);
+				((HE_MESSAGE_HEADER*) pkt)->f_4.u8 = 0x3e;
+				((HE_MESSAGE_HEADER*) pkt)->f_36.u8 = 9;
 				*(int*) (pkt + 0x60) = cnt;
+				*(int*) (pkt + 0x5c) = RANSOM_ENTITY_ID(gm_LocalPlayerSlot);
 				cm_SendCopyEntityData(pkt);
 				io_FormatTextBuffer(note, 0x19c5, cnt, ent->entity_index.u16);
 				d2_ShowModalMessageBox(note, 0);

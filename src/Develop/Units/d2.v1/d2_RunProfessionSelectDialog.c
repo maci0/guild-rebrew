@@ -45,8 +45,8 @@ void d2_DestroyForm(int);
 /* Build the stat-level button row for the character sheet: lay out the
    fourteen stat gauges, label them from the opposite-stat table, then run
    the modal input loop that adjusts one stat at a time. */
-/* ADDRESS: GOLDTL 0x005d97f0 */
 /* ADDRESS: GOLDDE 0x005bb050 */
+/* ADDRESS: GOLDTL 0x005d97f0 */
 unsigned int d2_RunProfessionSelectDialog(unsigned short* actor)
 {
     int nextIdx;

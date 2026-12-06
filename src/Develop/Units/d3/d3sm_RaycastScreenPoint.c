@@ -1,55 +1,59 @@
-#include "Develop/Units/d3/d3_object.h"
 #include <math.h>
 
-extern char* d3_ActiveCamera;
-#include "Develop/DieGildeAddOn/game/game_data.h"
-extern float flt_0_0;
-extern double dbl_0_0001f;
+extern char* g_6b8014;
+extern float g_1052bc0;
+extern float g_10432a4;
+extern float g_1052bc8;
+extern float g_1042584;
+extern double g_662e68;
+extern float g_6628a8;
 
-float* __stdcall D3DXMatrixTranspose(float* out, const float* in);
+void __stdcall thunk_FUN_005ebbac(float* out, float* in);
 
-/* Projects the screen point into map space and steps along the ray until a
- * map cell (x, z) is at least as high as the ray's y. */
+typedef struct {
+	float x;
+	float y;
+	float z;
+	float w;
+} d3sm_Vec4;
 /* ADDRESS: GOLDTL 0x0045bad0 */
 /* ADDRESS: GOLDDE 0x00450b90 */
 char d3sm_RaycastScreenPoint(char* e, int gx, int gy, int* ox, int* oy)
 {
 	float m[16];
-	float u;
-	float v;
-	float o[3];
-	float px;
-	float py;
-	float pz;
+	d3sm_Vec4 p;
+	d3sm_Vec4 o;
+	d3sm_Vec4 uv;
 	float t;
-	float lim;
 	int ix;
 	int iz;
 	int iw;
+	int cell;
 
 	if (e == 0) {
 		return 0;
 	}
-	o[0] = *(float*) (d3_ActiveCamera + 0x4c) - *(float*) (e + 0);
-	o[1] = *(float*) (d3_ActiveCamera + 0x50) - *(float*) (e + 4);
-	o[2] = *(float*) (d3_ActiveCamera + 0x54) - *(float*) (e + 8);
-	o[0] = o[0] / *(float*) (e + 0x10);
-	o[1] = o[1] / *(float*) (e + 0x14);
-	o[2] = o[2] / *(float*) (e + 0x18);
-	u = ((float) gx - d3_ViewportCenterX) / d3_ProjectionDist;
-	v = ((float) gy - d3_ViewportCenterY) / d3_ProjectionScaleY;
-	D3DXMatrixTranspose(m, (float*) (d3_ActiveCamera + 0x18c));
-	px = m[4] * v + m[0] * u + m[8];
-	py = m[5] * v + m[1] * u + m[9];
-	pz = m[6] * v + m[2] * u + m[10];
-	px = px / *(float*) (e + 0x10);
-	py = py / *(float*) (e + 0x14);
-	pz = pz / *(float*) (e + 0x18);
-	if (fabs(px) < dbl_0_0001f && fabs(pz) < dbl_0_0001f) {
-		ix = o[0];
-		iz = o[2];
-		if (py > flt_0_0) {
-			if ((float) *(unsigned char*) (*(int*) (e + 0x28) + *(int*) (e + 0x20) * iz + ix) < o[1]) {
+	o.x = *(float*) (g_6b8014 + 0x4c) - *(float*) (e + 0);
+	o.y = *(float*) (g_6b8014 + 0x50) - *(float*) (e + 4);
+	o.z = *(float*) (g_6b8014 + 0x54) - *(float*) (e + 8);
+	o.x = o.x / *(float*) (e + 0x10);
+	o.y = o.y / *(float*) (e + 0x14);
+	o.z = o.z / *(float*) (e + 0x18);
+	uv.x = ((float) gx - g_1052bc0) / g_10432a4;
+	uv.y = ((float) gy - g_1052bc8) / g_1042584;
+	thunk_FUN_005ebbac(m, (float*) (g_6b8014 + 0x18c));
+	p.x = m[4] * uv.y + m[0] * uv.x + m[8];
+	p.y = m[5] * uv.y + m[1] * uv.x + m[9];
+	p.z = m[6] * uv.y + m[2] * uv.x + m[10];
+	p.x = p.x / *(float*) (e + 0x10);
+	p.y = p.y / *(float*) (e + 0x14);
+	p.z = p.z / *(float*) (e + 0x18);
+	if (fabs(p.x) < g_662e68 && fabs(p.z) < g_662e68) {
+		ix = (int) o.x;
+		iz = (int) o.z;
+		if (p.y > g_6628a8) {
+			cell = *(unsigned char*) (*(int*) (e + 0x28) + *(int*) (e + 0x20) * iz + ix);
+			if ((float) cell < o.y) {
 				return 0;
 			}
 		}
@@ -57,33 +61,35 @@ char d3sm_RaycastScreenPoint(char* e, int gx, int gy, int* ox, int* oy)
 		*oy = iz;
 		return 1;
 	}
-	t = flt_1_0 / (fabs(px) > fabs(pz) ? fabs(px) : fabs(pz));
-	px = px * t;
-	py = py * t;
-	pz = pz * t;
-	if (!(o[0] >= flt_0_0)) {
+	t = 1.0f / (float) (fabs(p.x) > fabs(p.z) ? fabs(p.x) : fabs(p.z));
+	p.x = p.x * t;
+	p.y = p.y * t;
+	p.z = p.z * t;
+	if (!(o.x >= g_6628a8)) {
 		return 0;
 	}
 	iw = *(int*) (e + 0x20);
-	lim = iw;
+	t = (float) iw;
 	do {
-		if (!(o[0] < lim)) {
+		if (!(o.x < t)) {
 			return 0;
 		}
-		if (!(o[2] >= flt_0_0)) {
+		if (!(o.z >= g_6628a8)) {
 			return 0;
 		}
-		if (!(o[2] < lim)) {
+		if (!(o.z < t)) {
 			return 0;
 		}
-		if ((float) *(unsigned char*) (*(int*) (e + 0x28) + (int) o[2] * iw + (int) o[0]) >= o[1]) {
-			*ox = o[0];
-			*oy = o[2];
+		iz = (int) o.z;
+		cell = *(unsigned char*) (*(int*) (e + 0x28) + iw * iz + (int) o.x);
+		if ((float) cell >= o.y) {
+			*ox = (int) o.x;
+			*oy = (int) o.z;
 			return 1;
 		}
-		o[0] = o[0] + px;
-		o[1] = o[1] + py;
-		o[2] = o[2] + pz;
-	} while (o[0] >= flt_0_0);
+		o.x = o.x + p.x;
+		o.y = o.y + p.y;
+		o.z = o.z + p.z;
+	} while (o.x >= g_6628a8);
 	return 0;
 }
