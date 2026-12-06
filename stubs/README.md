@@ -22,14 +22,12 @@ listed in the [DirectX input guide](../docs/directx-inputs.md).
 
 ## Placeholder stubs
 
-CMake selects `symbol_stubs.c` and `symbol_stubs_extra.c` for each client.
-Gold also selects `symbol_stubs_adopted.c`, `symbol_stubs_adopted2.c` and
-`symbol_stubs_adopted3.c`.
-GoldTL adds `abi_stubs.c`, `data_scaffold.c`, `link_scaffold.c` and the C++
+Each client links one generated `symbol_stubs.c`, which defines exactly the
+names its link leaves unresolved without it. GoldTL also links the C++
 `ctl_locale_stubs.cpp` object. These supply comparison definitions, including
 zero-filled globals and empty functions. Their declarations do not establish
-native types or allocation sizes. Review all selected scaffold files when a
-real provider becomes available. GoldTL also uses `readd-symbols.rsp` to force
+native types or allocation sizes. Regenerate the file when a real provider
+becomes available. GoldTL also uses `readd-symbols.rsp` to force
 archive symbols; `readd-members.cmake` currently selects no extra members. Neither
 file establishes original provider selection.
 
@@ -78,29 +76,33 @@ Exit 1 reports differences. Add explicit function verification only when needed;
 
 ## Regenerate placeholders
 
-Create a fresh diagnostic link log without placeholder objects, leaving selected
-library/import providers on the link. Review signatures and conditional aliases
-against the target ABI before applying generator output. The commands below
-preview the historical inputs without replacing current scaffolds:
+Regenerate a client's `symbol_stubs.c` when its link gains an unresolved name
+or a real provider replaces a placeholder. `unresolved.txt` is the
+LNK2001/LNK2019 log of that client linked without `symbol_stubs.c`; the
+committed placeholder file is the generator's output for the committed log.
+Removing the file from the build recompiles every object of that target,
+because the per-file flags change. For Gold, from the checkout root:
 
 ```sh
+mv stubs/gold/symbol_stubs.c stubs/gold/symbol_stubs.c.off
+uv run --frozen cmake --build build/clients --target europa1400gold --parallel 4 2>&1 |
+  grep -E 'error LNK20(01|19)' > stubs/gold/unresolved.txt
+rm stubs/gold/symbol_stubs.c.off
 uv run --frozen rebrew build symbol-stubs --source-dir src --module GOLD \
   --reference original/Europa1400Gold.exe \
   --log stubs/gold/unresolved.txt --footer stubs/SCAFFOLD.txt \
-  --specials stubs/gold/specials.toml --output stubs/gold/symbol_stubs.c --dry-run --json
-uv run --frozen rebrew build symbol-stubs --source-dir src --module GOLDTL \
-  --reference original/Europa1400Gold_TL.exe \
-  --log stubs/goldtl/unresolved.txt --footer stubs/SCAFFOLD.txt \
-  --specials stubs/goldtl/specials.toml --output stubs/goldtl/symbol_stubs.c --dry-run --json
-uv run --frozen rebrew build symbol-stubs --source-dir src --module GOLDTL \
-  --reference original/Europa1400Gold_TL.exe \
-  --log stubs/goldtl/abi-variants.txt --output stubs/goldtl/abi_stubs.c --dry-run --json
+  --specials stubs/gold/specials.toml --output stubs/gold/symbol_stubs.c --json
 ```
 
-Checked-in unresolved logs are historical generator inputs, not a current census.
-Use a fresh log for current regeneration; do not append misses to an old list.
-Remove placeholders as real providers become available. Conflicting decorated
-signatures may need separate TUs.
+For GoldTL use `stubs/goldtl/`, target `europa1400gold_tl`, `--module GOLDTL`
+and `--reference original/Europa1400Gold_TL.exe`. Relink the client afterwards.
+
+The generator refuses a name that a conditional macro may alias and asks for a
+`specials.toml` entry; review the ABI and add one. It also refuses one C name
+with conflicting fastcall decorations: generate those signatures into a second
+TU from a split log and add that file after `symbol_stubs.c` in the client's
+`rebrew_add_client_scaffolds` call. An entry with `impl = ""` emits nothing, so a
+name still in the log stays unresolved until the entry gets a definition.
 
 `specials.toml` records explicit comparison capacities/initial values, not recovered
 allocations. `omitted-sources.cmake` records collision choices, not native identity.
@@ -112,7 +114,7 @@ Keep the output under ignored `build/`.
 
 ```sh
 uv run --frozen rebrew build link-providers build/Europa1400Gold.map \
-  --scaffold-object symbol_stubs.c.obj --scaffold-object abi_stubs.c.obj \
+  --scaffold-object symbol_stubs.c.obj \
   --symbol '_WinMain@16' --symbol _cm_TestCommandResult \
   --symbol '_IID_IDirect*' \
   --symbol _inflate --symbol _crc32 --symbol _g_slot_table --json > build/gold-symbols.json

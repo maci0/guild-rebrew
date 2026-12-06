@@ -482,75 +482,7 @@ if(REBREW_BUILD_GOLD)
   # holds SERVER/GOLDTL TUs that must not link into the GOLD client.
   rebrew_load_target_inputs("Europa1400Gold.exe" GOLD)
   rebrew_append_client_zlib(GOLD_SOURCES)
-  # Keep the naming, adoption and cross-import placeholders in link-log order.
-  rebrew_add_client_scaffolds(GOLD_SOURCES gold
-    symbol_stubs.c
-    symbol_stubs_extra.c
-    symbol_stubs_adopted.c
-    symbol_stubs_adopted2.c
-    symbol_stubs_adopted3.c
-    symbol_stubs_naming.c
-    symbol_stubs_naming2.c
-    symbol_stubs_naming_n07.c
-    symbol_stubs_naming_n08.c
-    symbol_stubs_naming_n09.c
-    symbol_stubs_naming_n10.c
-    symbol_stubs_naming_n11.c
-    symbol_stubs_naming_n12.c
-    symbol_stubs_naming_n13.c
-    symbol_stubs_naming_n14.c
-    symbol_stubs_naming_n15.c
-    symbol_stubs_naming_n16.c
-    symbol_stubs_naming_prs.c
-    symbol_stubs_naming_n17.c
-    symbol_stubs_naming_x01.c
-    symbol_stubs_naming_x02.c
-    symbol_stubs_naming_x03.c
-    symbol_stubs_naming_x04.c
-    symbol_stubs_naming_x05.c
-    symbol_stubs_naming_x06.c
-    symbol_stubs_naming_x07.c
-    symbol_stubs_naming_x08.c
-    symbol_stubs_naming_x09.c
-    symbol_stubs_naming_x11.c
-    symbol_stubs_naming_x13.c
-    symbol_stubs_naming_x15.c
-    symbol_stubs_naming_x33.c
-    symbol_stubs_naming_x36.c
-    symbol_stubs_naming_x38.c
-    symbol_stubs_naming_x39.c
-    symbol_stubs_naming_x40.c
-    symbol_stubs_naming_x41.c
-    symbol_stubs_naming_x42.c
-    symbol_stubs_naming_x43.c
-    symbol_stubs_naming_merges.c
-    symbol_stubs_naming_x44.c
-    symbol_stubs_naming_x48.c
-    symbol_stubs_naming_x49.c
-    symbol_stubs_naming_x50.c
-    symbol_stubs_naming_x51.c
-    symbol_stubs_naming_x52.c
-    symbol_stubs_naming_x53.c
-    symbol_stubs_naming_x54.c
-    symbol_stubs_naming_x55.c
-    symbol_stubs_naming_x56.c
-    symbol_stubs_naming_x57.c
-    symbol_stubs_naming_x58.c
-    symbol_stubs_naming_x59.c
-    symbol_stubs_naming_x60.c
-    symbol_stubs_naming_rd1.c
-    symbol_stubs_naming_x62.c
-    symbol_stubs_naming_x64.c
-    symbol_stubs_naming_x65.c
-    symbol_stubs_naming_x67.c
-    symbol_stubs_naming_rd3.c
-    symbol_stubs_naming_names2.c
-    symbol_stubs_naming_rd4.c
-    symbol_stubs_naming_x71.c
-    symbol_stubs_naming_x73.c
-    symbol_stubs_naming_x76.c
-    # Placeholders for the 2026-12-01 upstream-sync replay.
-    symbol_stubs_upsync.c)
+  rebrew_add_client_scaffolds(GOLD_SOURCES gold symbol_stubs.c)
 
   # Gold otherwise uses path order, which would move unrelated code after a rename.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_InitScreenControls.c
@@ -580,34 +512,7 @@ if(REBREW_BUILD_GOLDTL)
   # zlib is compiled here and the archive's zlib members stay out of
   # d3dx8-includes.rsp; minizip's unzip.c comes from this helper too.
   rebrew_append_client_zlib(GOLDTL_SOURCES)
-  # Keep the naming, adoption and cross-import placeholders in link-log order.
-  rebrew_add_client_scaffolds(GOLDTL_SOURCES goldtl
-    symbol_stubs.c
-    symbol_stubs_extra.c
-    # Conflicting fastcall signatures require separate translation units.
-    abi_stubs.c
-    # Data rows without a source owner use zero-valued placeholders.
-    data_scaffold.c
-    # Fastcall placeholders and GOLD-side callees complete the comparison link.
-    link_scaffold.c
-    symbol_stubs_naming_n13.c
-    symbol_stubs_naming_n15.c
-    symbol_stubs_naming_n16.c
-    symbol_stubs_naming_prs.c
-    symbol_stubs_naming_n17.c
-    symbol_stubs_naming_x09.c
-    symbol_stubs_naming_x43.c
-    symbol_stubs_naming_rd1.c
-    symbol_stubs_naming_x66.c
-    symbol_stubs_naming_x68.c
-    symbol_stubs_naming_x69.c
-    symbol_stubs_naming_rd3.c
-    symbol_stubs_naming_names2.c
-    symbol_stubs_naming_rd4.c
-    symbol_stubs_naming_x71.c
-    symbol_stubs_naming_x73.c
-    # German twin globals named by shared callers.
-    symbol_stubs_de_twins.c)
+  rebrew_add_client_scaffolds(GOLDTL_SOURCES goldtl symbol_stubs.c)
 
   # The reference carries zlib's minigzip functions at 0x462500-0x462930
   # (error, gz_uncompress, file_compress, file_uncompress, main), so the TL
