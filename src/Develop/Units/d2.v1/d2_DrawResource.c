@@ -1,89 +1,119 @@
-#if !defined(REBREW_GOLD)
-extern int d2_ResourceCount;
-extern signed char d2_ResourceResolutionTier;
-#endif
-
-/* SIZE 0x54 */
+#if defined(REBREW_GOLD)
 typedef struct {
-	char p0[0x30];
-	int x30;
-	int x34;
-	int p38;
-	int type;
-	int p40;
-	int flags;
-	int p48;
-	int link;
-	short w;
-	short h;
+    char pad0[0x30];
+    int x30;
+    char *data;
+    int pad38;
+    int type;
+    int pad40;
+    int flags;
+    int pad48;
+    int link;
+    short width;
+    short height;
 } Rec;
 
-extern char* d2_FileObjTable;
+typedef struct {
+    int x;
+    int y;
+} DrawPosition;
 
-int d2_GetResourceData(int);
-#if defined(REBREW_GOLD)
-int d2_LockSurface(char* s);
-int d3_UnlockSurfaceHandle(void* obj);
-void d2_DrawShapeFrame(int, int, int, char*, unsigned char);
-void d2_AddDirtyRect();
+extern Rec *g_6ed918;
+extern int g_6ed91c;
+extern signed char g_6ed934;
+
+extern char *d2_GetResourceData(int);
+extern int d2_LockSurface(char *);
+extern void d3_UnlockSurfaceHandle(void *);
+extern void d2_DrawShapeFrame(int, int, int, char *, unsigned char);
+extern void d2_AddDirtyRect(int, int, int, int);
+extern void fcn_00541cb0(int, int, int, char *);
+
+typedef void DrawResourceResult;
 #else
+extern int d2_ResourceCount;
+extern signed char d2_ResourceResolutionTier;
+
+typedef struct {
+    char p0[0x30];
+    int x30;
+    int x34;
+    int p38;
+    int type;
+    int p40;
+    int flags;
+    int p48;
+    int link;
+    short w;
+    short h;
+} Rec;
+
+extern char *d2_FileObjTable;
+int d2_GetResourceData(int);
 int d2_DrawSpriteFromSet(int, int, int, int, int);
+typedef int DrawResourceResult;
 #endif
 
-
-/* ADDRESS: GOLD 0x0046d030 */
 /* ADDRESS: GOLDTL 0x00469ea0 */
-int d2_DrawResource(int x, int y, int idx, int surface)
+/* ADDRESS: GOLD 0x0046d030 */
+DrawResourceResult d2_DrawResource(
+#if defined(REBREW_GOLD)
+    DrawPosition pos,
+#else
+    int x, int y,
+#endif
+    int idx, int surface)
 {
+#if defined(REBREW_GOLD)
+    char *data;
+    int base;
+    int type;
+
+    data = 0;
+    if (idx <= g_6ed91c) {
+        base = -1;
+        if ((g_6ed918[idx].type == 5 || g_6ed918[idx].type == 8) &&
+            g_6ed918[idx].x30 == 0) {
+            if (g_6ed918[g_6ed918[idx].link].data == 0) {
+                data = d2_GetResourceData(idx);
+            }
+            base = idx;
+            idx = g_6ed918[idx].link;
+        } else if (g_6ed918[idx].data == 0) {
+            data = d2_GetResourceData(idx);
+        }
+        if (g_6ed918[idx].flags & 2) {
+            idx += g_6ed934;
+        }
+        if (data == 0) {
+            data = g_6ed918[idx].data;
+        }
+        type = (base == -1) ? g_6ed918[idx].type : g_6ed918[base].type;
+        if (d2_LockSurface((char *)surface)) {
+            switch (type) {
+            case 1:
+            case 4:
+                d2_DrawShapeFrame((short)pos.x, (short)pos.y, surface, data, 0);
+                break;
+            case 17:
+                fcn_00541cb0(pos.x, pos.y, surface, data);
+                break;
+            case 5:
+            case 8:
+                if (base != -1) {
+                    d2_DrawShapeFrame((short)pos.x, (short)pos.y, surface, data, base - idx);
+                } else {
+                    d2_DrawShapeFrame((short)pos.x, (short)pos.y, surface, data, 0);
+                }
+                break;
+            }
+            d2_AddDirtyRect((short)pos.x, (short)pos.y, g_6ed918[idx].width, g_6ed918[idx].height);
+            d3_UnlockSurfaceHandle((void *)surface);
+        }
+    }
+#else
 	int result;
 	int base;
-#if defined(REBREW_GOLD)
-	int type;
-
-	result = 0;
-	if (idx <= *(int*) 0x6ed91c) {
-		base = -1;
-		if ((((Rec*)d2_FileObjTable)[idx].type == 5 || ((Rec*)d2_FileObjTable)[idx].type == 8) && ((Rec*)d2_FileObjTable)[idx].x30 == 0) {
-			if (((Rec*)d2_FileObjTable)[((Rec*)d2_FileObjTable)[idx].link].x34 == 0) {
-				result = d2_GetResourceData(idx);
-			}
-			base = idx;
-			idx = ((Rec*)d2_FileObjTable)[idx].link;
-		} else if (((Rec*)d2_FileObjTable)[idx].x34 == 0) {
-			result = d2_GetResourceData(idx);
-		}
-		if (((Rec*)d2_FileObjTable)[idx].flags & 2) {
-			idx += *(signed char*) 0x6ed934;
-		}
-		if (result == 0) {
-			result = ((Rec*)d2_FileObjTable)[idx].x34;
-		}
-		type = (base == -1) ? ((Rec*)d2_FileObjTable)[idx].type : ((Rec*)d2_FileObjTable)[base].type;
-		if (d2_LockSurface((char*) surface)) {
-			switch (type) {
-			case 1:
-			case 4:
-				d2_DrawShapeFrame((short) x, (short) y, surface, (char*) result, 0);
-				break;
-			case 17:
-				((void (*)(int, int, int, int)) 0x541cb0)(x, y, surface, result);
-				break;
-			case 5:
-			case 8:
-				if (base != -1) {
-					d2_DrawShapeFrame((short) x, (short) y, surface, (char*) result, (base - idx));
-				} else {
-					d2_DrawShapeFrame((short) x, (short) y, surface, (char*) result, 0);
-				}
-				break;
-			}
-			d2_AddDirtyRect((short) x, (short) y, ((Rec*)d2_FileObjTable)[idx].w, ((Rec*)d2_FileObjTable)[idx].h);
-			d3_UnlockSurfaceHandle((void*) surface);
-		}
-	}
-
-	/* Gold callers discard EAX; native has no result return. */
-#else
 	result = 0;
 	if (idx <= d2_ResourceCount) {
 		base = -1;

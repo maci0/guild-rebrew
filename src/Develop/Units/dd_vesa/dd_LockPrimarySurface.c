@@ -1,10 +1,17 @@
 /* Inferred name: locks a DirectDraw surface and publishes its pixel layout. */
+extern unsigned int g_1463568;
+extern unsigned int g_146357c;
+extern unsigned int g_1463588;
+extern unsigned int g_1464fa0;
+extern unsigned int g_1464fb4;
+extern unsigned int g_14661a0;
 /* ADDRESS: GOLD 0x0041ddb0 */
 void* dd_LockPrimarySurface(void* surface)
 {
     unsigned int desc[31];
     unsigned int bits;
     unsigned int pitch;
+    unsigned long quotient;
     int result;
 
     desc[0] = 124;
@@ -19,10 +26,12 @@ void* dd_LockPrimarySurface(void* surface)
 locked:
     bits = desc[21];
     pitch = desc[4];
-    *(unsigned int*)0x1464fb4 = bits;
-    *(unsigned int*)0x146357c = pitch;
-    *(unsigned int*)0x1463588 = pitch;
-    *(unsigned int*)0x1464fa0 = bits >> 3;
-    *(unsigned int*)0x14661a0 = pitch / *(unsigned int*)0x1463568;
+    g_1464fb4 = bits;
+    g_146357c = pitch;
+    g_1463588 = pitch;
+    quotient = pitch / g_1463568;
+    bits = bits >> 3;
+    g_1464fa0 = bits;
+    g_14661a0 = quotient;
     return (void*)desc[9];
 }

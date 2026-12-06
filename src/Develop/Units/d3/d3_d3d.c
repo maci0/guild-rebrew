@@ -1,5 +1,5 @@
 #include "d3_d3d.h"
-#include "Develop/Units/d3/d3_object.h"
+extern char str_D_develop_Units_d3_d3_d3d_c[];
 
 #ifdef REBREW_GOLD
 typedef struct Vec4Words {
@@ -11,46 +11,57 @@ typedef struct Vec4Words {
 
 typedef int (__stdcall* ObjFn)(void*, int, Vec4Words*, int, int, float, int);
 
+extern unsigned char g_631222;
+extern unsigned char g_631223;
+extern int g_631208;
+extern void *g_633420;
+extern int g_fc2930;
+extern int g_fc2934;
+extern int g_fc2938;
+extern int g_fc293c;
+extern void *g_63341c;
+extern int g_6334a0;
+extern int g_14661a4;
 /* ADDRESS: GOLD 0x00435fb0 */
-void d3_ClearViewport(void)
+void __cdecl d3_ClearViewport(void)
 {
-	Vec4Words v;
-	void* obj;
-	unsigned char first;
-	unsigned char second;
-	int mask;
-	int r;
+    int mr[4];
+    unsigned char first;
+    unsigned char second;
+    unsigned int flags;
 
-	first = *(unsigned char*) 0x631223;
-	second = *(unsigned char*) 0x631222;
-	if (first != 0 && second != 0) {
-		return;
-	}
-	mask = 0;
-	if (*(int*) 0x633420 != 0 && first == 0) {
-		mask = 2;
-	}
-	if (*(int*) 0x631208 != 0 && second == 0) {
-		mask |= 1;
-	}
-	if (mask != 0) {
-		v.a = *(int*) 0xfc2930;
-		v.b = *(int*) 0xfc2934;
-		v.c = *(int*) 0xfc2938;
-		v.d = *(int*) 0xfc293c;
-		obj = *(void**) 0x63341c;
-		r = ((ObjFn) *(void**) (*(int*) obj + 0x50))(obj, 1, &v, mask, *(int*) 0x6334a0, 1.0f, 0);
-		d3d_LastResult = r;
-		if (r != 0) {
-			d3d_LogResultError(str_D_develop_Units_d3_d3_d3d_c, 0x145, (char*) 0x5f9570);
-		}
-	}
-	*(unsigned char*) 0x631222 = 1;
-	*(unsigned char*) 0x631223 = 1;
+    first = g_631223;
+    second = g_631222;
+    if (first != 0 && second != 0)
+        return;
+
+    flags = 0;
+    if (g_633420 != 0 && first == 0)
+        flags = 2;
+    if (g_631208 != 0 && second == 0)
+        flags |= 1;
+
+    if (flags != 0) {
+        mr[0] = g_fc2930;
+        mr[1] = g_fc2934;
+        mr[2] = g_fc2938;
+        mr[3] = g_fc293c;
+
+        if ((g_14661a4 =
+             ((int (__stdcall *)(void *, int, int *, int, int, float, int))
+              (*(void ***)g_63341c)[20])
+             (g_63341c, 1, mr, flags, g_6334a0, 1.0f, 0)) != 0) {
+            d3d_LogResultError("D:\\develop\\Units\\d3\\d3_d3d.c", 0x145,
+                "d3d_Viewport->lpVtbl->Clear2(d3d_Viewport, 1, &mr, fl, d3_fog_color.col, 1.0f, 0)");
+        }
+    }
+
+    g_631222 = 1;
+    g_631223 = 1;
 }
 
 /* Inferred function name; native unit and buffer name are attested. */
-void d3d_PrecacheTexture(void* t)
+void __cdecl d3d_PrecacheTexture(void* t)
 {
     int result;
     void* device;
@@ -75,7 +86,7 @@ void d3d_PrecacheTexture(void* t)
 }
 
 /* ADDRESS: GOLD 0x004360e0 */
-void d3_PrecacheTexture(void* texture)
+void __cdecl d3_PrecacheTexture(void* texture)
 {
 	if (texture != 0) {
 		d3d_LastResult = ((int (__stdcall*)(void*, int, void*)) (*(int**) d3d_Device)[0x98 / 4])(d3d_Device, 0, texture);
@@ -90,7 +101,7 @@ void d3_PrecacheTexture(void* texture)
 }
 #endif
 
-void d3d_EndScene(void)
+void __cdecl d3d_EndScene(void)
 {
     int result;
     void* device;
@@ -116,7 +127,7 @@ typedef int (__stdcall* D3D_BLEND_METHOD)(void*, unsigned int, unsigned int);
 
 /* Inferred name: preserves Gold's cached blending and alpha-test transitions. */
 /* ADDRESS: GOLD 0x004387b0 */
-void d3d_SetBlendAndAlphaState(char blend, char additive, unsigned int test)
+void __cdecl d3d_SetBlendAndAlphaState(char blend, char additive, unsigned int test)
 {
     unsigned char key;
     int enabled;

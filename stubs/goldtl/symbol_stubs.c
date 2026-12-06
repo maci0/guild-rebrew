@@ -603,7 +603,7 @@ void * d3_AlphaRenderListHead = 0;
 unsigned char d3_AlphaTestActive = 0;
 unsigned int d3_AnimCacheBudget = 0;
 int d3_AnimListHead = 0;
-char d3_AnimListSentinel[1] = {0};
+int d3_AnimListSentinel = 0;
 char * d3_AnimListTail = 0;
 char d3_AnimationBaseDir[1] = {0};
 unsigned char d3_AnisotropicFilterEnabled = 0;
@@ -1224,7 +1224,7 @@ const float flt_4_0 = 0;
 const float flt_500_0 = 0;
 const float flt_50_0 = 0;
 const char flt_525_0[1] = {0};
-const float flt_5_0 = 0;
+const int flt_5_0 = 0;
 float flt_5_33 = 0;
 const float flt_6 = 0;
 const float flt_60_0 = 0;
@@ -1354,7 +1354,9 @@ int * g_104336c = 0;
 char g_1043378[1] = {0};
 char g_1043690[1] = {0};
 int g_1043698 = 0;
+char g_1052a40[1] = {0};
 int g_1052ba0 = 0;
+char * g_1052ba4 = 0;
 unsigned g_1052be4 = 0;
 unsigned g_1052bec = 0;
 char * g_14a5310[1] = {0};
@@ -1714,6 +1716,15 @@ char g_14cf71d = 0;
 int g_538060 = 0;
 char g_5438c0[1] = {0};
 char g_5c0d90[1] = {0};
+int g_5eb7d0 = 0;
+int g_5eb830 = 0;
+int g_5eb8a8 = 0;
+int g_5eb8d8 = 0;
+int g_5eb8e0 = 0;
+int g_5eb8e8 = 0;
+int g_5eb8f0 = 0;
+int g_5eb8f8 = 0;
+const char g_5f2900[1] = {0};
 float g_662918 = 0;
 float g_662924 = 0;
 float g_6629b4 = 0;
@@ -1737,6 +1748,11 @@ float g_678db8[1] = {0};
 float g_678dd0[1] = {0};
 int g_67a37c = 0;
 int g_67a380 = 0;
+char g_67ac98[1] = {0};
+char g_67b04c[1] = {0};
+int g_67d374 = 0;
+int g_67d388 = 0;
+int g_67d38c = 0;
 int g_67d8e8 = 0;
 char g_688128[1] = {0};
 int g_68da6c[1] = {0};
@@ -2073,7 +2089,7 @@ int gm_CurrentHistoricalOfficeId = 0;
 int gm_CurrentHistoricalRulerId = 0;
 int gm_CurrentHumanFamilyCount = 0;
 int gm_CurrentYear = 0;
-int gm_DaylightPhaseSchedule[5] = {0};
+int gm_DaylightPhaseSchedule[6] = {0};
 const int gm_DaylightScheduleTable[1] = {0};
 int gm_DebugSetupLogFlag = 0;
 int gm_DifficultyLevel = 0;
@@ -2403,7 +2419,7 @@ int main_ScreenWidth = 0;
 int main_ScreensaverWasActive = 0;
 int main_ShowIntroFlag = 0;
 int main_SoundEnabledInitFlag = 0;
-char main_WindowActivated = 0;
+unsigned char main_WindowActivated = 0;
 int main_WindowMinimized = 0;
 char main_WindowMsg[1] = {0};
 int msx_ActiveAmbientTrackIdx = 0;
@@ -3064,7 +3080,7 @@ char str_d2_ShowTxt[1] = {0};
 char str_d2_SubRefcount_invalid_refcount[1] = {0};
 char str_d2_shp_NewShape[16] = {0};
 char str_d3_AddObjectDrawData[21] = {0};
-char str_d3_LoadAnimStream_already_in_stock[1] = {0};
+int str_d3_LoadAnimStream_already_in_stock = 0;
 char str_d3_anim_CreateMorphAnim[24] = {0};
 char str_d3_anim_CreateMorphAnimFrame[29] = {0};
 char str_d3_anim_CreateMorphAnimPoints0[31] = {0};
@@ -3533,13 +3549,13 @@ char * txt_TextBuffer = 0;
 int txt_TextBufferSize = 0;
 char txt_TextRecords[1] = {0};
 char txt_TextSourceDir[1] = {0};
-char vfs_CaseSensitive = 0;
+int vfs_CaseSensitive = 0;
 char vfs_ConfigLineBuffer[1] = {0};
 const unsigned int vfs_Crc32Table[1] = {0};
 char vfs_ItemPool[1] = {0};
 int vfs_OpenStreamCount = 0;
 int vfs_RootDir = 0;
-char vfs_StreamPool[1] = {0};
+int vfs_StreamPool = 0;
 unsigned short word_774970 = 0;
 unsigned short word_7f4c0c = 0;
 const int zlib_InflateBitMasks[1] = {0};
@@ -4085,6 +4101,11 @@ void __cdecl fcn_004442be0(char* o)
 {
 }
 
+void* __cdecl fcn_00455820(int a, const char * b, int c, float d, int e, void* f)
+{
+	return (void*) 0;
+}
+
 long __cdecl fcn_0045fa50(void* h)
 {
 	return 0;
@@ -4121,6 +4142,11 @@ void __cdecl fcn_00575450(char* a)
 
 void __cdecl fcn_00575460(char* a)
 {
+}
+
+int __cdecl fcn_005de784(void)
+{
+	return 0;
 }
 
 void __stdcall fcn_005eb225(float* dst, unsigned int* src, void* ctx)

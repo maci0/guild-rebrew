@@ -1,29 +1,59 @@
+#if defined(REBREW_GOLD)
+typedef struct Owner {
+    char pad[0x198];
+    int hidden;
+} Owner;
+
+typedef struct Parent {
+    int result;
+    short x, y, width, height;
+    char pad[0x26c - 0xc];
+    int id;
+} Parent;
+
+typedef struct Slot {
+    int id;
+    int pad04;
+    int resource;
+    int pad0c;
+    short x, y, width, height;
+    int kind;
+    short pad1c;
+    short left, right, top, bottom;
+    char pad26[0x30 - 0x26];
+    Parent *parent;
+    int pad34;
+    int inactive;
+    int hidden;
+    Owner *owner;
+    int pad44;
+    int action1;
+    int action2;
+    int pad50;
+    int action3;
+    char pad58[0x78 - 0x58];
+    int window;
+    char pad7c[0x1c0 - 0x7c];
+    signed char flags;
+    char pad1c1[0x2ec - 0x1c1];
+} Slot;
+
+typedef struct WindowEnable {
+    int enabled;
+    char pad[0x3c4 - 4];
+} WindowEnable;
+
+extern Slot **g_6ed964;
+extern Slot *g_f8f080;
+extern WindowEnable g_f8f384[];
+extern int g_5fe730, g_5fe714, g_5fe710, g_5fe72c;
+
+extern int d2_HitTestWindow(int x, int y);
+extern int d2_HitTestRenderableForm(int x, int y);
+#else
 #include "d2_capacity.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-#if defined(REBREW_GOLD)
-typedef D2_CONTROL_GOLD Slot;
-typedef GuiWin HitParent;
-#define HIT_FIELD(s, gold, tl) ((s)->gold)
-#define HIT_POS(v) ((short) (v))
-#define HIT_OWNER(s) ((char*) (s)->value_040)
-#define HIT_AUX(s) (*(int*) ((char*) (s) + 0x54))
-#define HIT_PARENT(s) ((HitParent*) (s)->parent)
-#define HIT_PARENT_ID(p) ((p)->id)
-#define HIT_PARENT_X(p) ((p)->x)
-#define HIT_PARENT_Y(p) ((p)->y)
-#define HIT_PARENT_W(p) ((p)->width)
-#define HIT_PARENT_H(p) ((p)->height)
-#define HIT_PARENT_RESULT(p) (*(int*) (p))
-#define HIT_STACK (*(Slot***) 0x006ed964)
-#define HIT_CAPACITY 0x300
-#define HIT_ITEMS ((Slot*) d2_Controls)
-#define HIT_WINDOW_ENABLED(id) (*(int*) (0xf8f120 + (id) * 0x3c4 + 0x264))
-#define HIT_WINDOW (*(int*) 0x005fe730)
-#define HIT_CONTROL (*(int*) 0x005fe714)
-#define HIT_RESULT (*(int*) 0x005fe72c)
-#define HIT_INPUT_RESULT(s) (((s)->flags_1c0 & 0x10) >> 4)
-#else
 typedef int HitParent;
 typedef struct Slot {
 	int id;
@@ -71,9 +101,9 @@ extern char* d2_Controls;
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
 extern void** d2_ZOrderStack;
-extern int d2_HoverWheelWindow;
-extern int d2_HitWindowResult;
-extern int d2_HitControlId;
+extern int g_67d38c;
+extern int g_67d388;
+extern int g_67d374;
 #define HIT_FIELD(s, gold, tl) ((s)->tl)
 #define HIT_POS(v) (v)
 #define HIT_OWNER(s) ((s)->owner)
@@ -89,19 +119,97 @@ extern int d2_HitControlId;
 #define HIT_CAPACITY d2_ELEMENT_CAPACITY
 #define HIT_ITEMS ((Slot*) d2_Controls)
 #define HIT_WINDOW_ENABLED(id) (*(int*) &((D2_WIN*) d2_Windows)[id].pad3c[0x238])
-#define HIT_WINDOW d2_HoverWheelWindow
-#define HIT_CONTROL d2_HitControlId
-#define HIT_RESULT d2_HitWindowResult
+#define HIT_WINDOW g_67d38c
+#define HIT_CONTROL g_67d374
+#define HIT_RESULT g_67d388
 #define HIT_INPUT_RESULT(s) (((s)->flags1d0 & 0x10) ? 1 : 2)
-#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-int d2_HitTestRenderableForm(int x, int y);
+int __cdecl d2_HitTestRenderableForm(int x, int y);
+#endif
 
 /* ADDRESS: GOLDTL 0x0046aee0 */
 /* ADDRESS: GOLDDE 0x0045e6d0 */
+/* ADDRESS: GOLD 0x0046e450 */
 int d2_HitTestGui(int x, int y)
 {
+#if defined(REBREW_GOLD)
+    int i, hidden, left, right, top, bottom, r;
+    Slot *s, *w;
+    Parent *p;
+
+    d2_HitTestWindow(x, y);
+    g_5fe730 = -1;
+    g_5fe714 = -1;
+    for (i = 0x2ff; i >= 0; i--) {
+        hidden = 0;
+        s = g_6ed964[i];
+        if (s) {
+            if (s->owner)
+                hidden = s->owner->hidden;
+            if ((short)x >= s->x && (short)x <= s->x + s->width &&
+                (short)y >= s->y && (short)y <= s->y + s->height &&
+                !hidden && (short)y >= s->top && (short)y <= s->bottom &&
+                !s->hidden && !s->inactive &&
+                g_f8f080[s->id].kind == 0x40 && g_f8f384[s->window].enabled) {
+                g_5fe730 = s->window;
+                break;
+            }
+        }
+    }
+    for (i = 0x2ff; i >= 0; i--) {
+        s = i[g_6ed964];
+        hidden = 0;
+        if (s) {
+            if (s->owner)
+                hidden = s->owner->hidden;
+            if ((short)x >= s->x && (short)x <= s->x + s->width &&
+                (short)y >= s->y && (short)y <= s->y + s->height && !hidden) {
+                p = s->parent;
+                if (p) {
+                    w = &g_f8f080[p->id];
+                    left = p->x > w->left ? p->x : w->left;
+                    right = p->x + p->width < w->right ? p->x + p->width : w->right;
+                    top = p->y > w->top ? p->y : w->top;
+                    bottom = p->y + p->height < w->bottom ? p->y + p->height : w->bottom;
+                } else {
+                    left = s->left;
+                    right = s->right;
+                    top = s->top;
+                    bottom = s->bottom;
+                }
+                if ((short)y >= top && (short)y <= bottom &&
+                    (short)x >= left && (short)x <= right && !s->inactive &&
+                    (s->action2 || s->action1 || s->kind == 0x41 || s->action3)) {
+                    if (!s->hidden) {
+                        g_5fe714 = g_5fe710 = s->id;
+                        if (s->parent)
+                            g_5fe72c = s->parent->result;
+                        if (s->kind == 9) {
+                            int flags;
+                            flags = s->flags;
+                            if (flags < 0)
+                                flags &= 0x10;
+                            else
+                                flags &= 0x10;
+                            return (unsigned int)flags >> 4;
+                        }
+                        return s->resource;
+                    }
+                    if (g_5fe714 == -1)
+                        g_5fe714 = s->id;
+                    g_5fe710 = -1;
+                }
+            }
+        }
+    }
+    r = d2_HitTestRenderableForm((short)x, (short)y);
+    if (r == -1) {
+        g_5fe710 = -1;
+        r = -1;
+    }
+    return r;
+#else
 	int i;
 	int hidden;
 	Slot* s;
@@ -183,4 +291,5 @@ int d2_HitTestGui(int x, int y)
 		r = -1;
 	}
 	return r;
+#endif
 }
