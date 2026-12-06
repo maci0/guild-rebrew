@@ -7,7 +7,7 @@
  * reference. Copies use this type. Pack stays here; do not
  * include from entity.h (loadsave TUs). */
 #pragma pack(1)
-// SIZE 0x9
+/* SIZE 0x9 */
 struct SAVE_HEADER_LEGACY_PREFIX {
 	int a;
 	int b;

@@ -11,7 +11,7 @@ typedef struct {
 	int c;
 	short d;
 } Pos14;
-// SIZE 0xe
+/* SIZE 0xe */
 #pragma pack()
 
 typedef struct {
@@ -24,7 +24,7 @@ typedef struct {
 	Pos14 pos;
 	char name[0x80];
 } Deal;
-// SIZE 0xa4
+/* SIZE 0xa4 */
 
 #include "Develop/DieGildeAddOn/game/he_ap_event.h"
 
@@ -35,6 +35,6 @@ typedef struct {
 	int c;
 	int d;
 } Rec7dc6e0;
-// SIZE 0x10
+/* SIZE 0x10 */
 
 #endif

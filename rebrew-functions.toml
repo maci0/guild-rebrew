@@ -28326,11 +28326,11 @@ symbol = "_fcn_00438d70"
 kind = "FUNCTION"
 ["GOLD.0x0043c570"]
 size = 252
-updated_by = "test"
-updated_at = "2026-11-30T21:31:42+00:00"
-file = "src/Develop/Unassigned/GOLD.fcn_0043c570.c"
-name = "fcn_0043c570"
-symbol = "_fcn_0043c570"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:55:11+00:00"
+file = "src/Develop/Units/d3/d3_SpawnObject.c"
+name = "d3_SpawnObject"
+symbol = "_d3_SpawnObject"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 96.96969696969697
@@ -36090,9 +36090,9 @@ kind = "LIBRARY"
 ["GOLD.0x00465160"]
 size = 1064
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-12-02T03:00:00+00:00"
-file = "src/Develop/Unassigned/GOLDTL.fcn_004616e0.c"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:59:10+00:00"
+file = "src/Develop/Units/vfs/vfs_InflateClientStream.c"
 symbol = "_vfs_InflateClientStream"
 kind = "FUNCTION"
 name = "vfs_InflateClientStream"
@@ -81931,9 +81931,9 @@ measured_at = "2026-11-18T11:53:37+00:00"
 
 ["GOLD.0x004ceb70"]
 size = 11
-updated_by = "test"
-updated_at = "2026-11-30T21:48:40+00:00"
-file = "src/Develop/Unassigned/GOLD.fcn_004ceb70.c"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:58:14+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.fcn_004ceb70.c"
 name = "fcn_004ceb70"
 symbol = "_fcn_004ceb70"
 kind = "FUNCTION"
@@ -147571,8 +147571,8 @@ updated_by = "test"
 size = 73
 status = "RELOC"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Unassigned/SetBlocked.c"
+updated_at = "2026-12-06T14:56:16+00:00"
+file = "src/Develop/DieGildeAddOn/game/SetBlocked.c"
 symbol = "_SetBlocked"
 kind = "FUNCTION"
 name = "SetBlocked"
@@ -187518,9 +187518,9 @@ name = "inflateInit_"
 ["GOLDTL.0x004616e0"]
 size = 1064
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-12-02T03:00:00+00:00"
-file = "src/Develop/Unassigned/GOLDTL.fcn_004616e0.c"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:59:10+00:00"
+file = "src/Develop/Units/vfs/vfs_InflateClientStream.c"
 symbol = "_vfs_InflateClientStream"
 kind = "FUNCTION"
 name = "vfs_InflateClientStream"
@@ -685315,9 +685315,9 @@ symbol = "_fcn_004e3270"
 kind = "FUNCTION"
 ["GOLD.0x004e3290"]
 size = 17
-updated_by = "test"
-updated_at = "2026-11-30T21:50:51+00:00"
-file = "src/Develop/Unassigned/GOLD.fcn_004e3290.c"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:59:19+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.fcn_004e3290.c"
 name = "fcn_004e3290"
 symbol = "_fcn_004e3290"
 kind = "FUNCTION"
@@ -691109,10 +691109,10 @@ name = "_mbsdup"
 kind = "LIBRARY"
 ["GOLD.0x004d8c70"]
 size = 54
-updated_by = "test"
-updated_at = "2026-11-30T21:49:24+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:58:05+00:00"
 source = "naked"
-file = "src/Develop/Unassigned/GOLD.fcn_004d8c70.c"
+file = "src/Develop/Units/d2.v1/GOLD.fcn_004d8c70.c"
 name = "fcn_004d8c70"
 symbol = "_fcn_004d8c70"
 kind = "FUNCTION"
@@ -692396,12 +692396,12 @@ name = "startOneArgErrorHandling"
 kind = "LIBRARY"
 ["GOLD.0x0053d6d0"]
 size = 60
-updated_by = "test"
-updated_at = "2026-11-30T21:54:53+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:55:33+00:00"
 source = "naked"
-file = "src/Develop/Unassigned/GOLD.fcn_0053d6d0.c"
-name = "fcn_0053d6d0"
-symbol = "_fcn_0053d6d0"
+file = "src/Develop/DieGildeAddOn/game/he_RunNone.c"
+name = "he_RunNone"
+symbol = "_he_RunNone"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 100.0
@@ -695949,9 +695949,9 @@ measured_at = "2026-10-22T08:36:01+00:00"
 ["GOLD.0x005e7688".binding_history.replacement]
 ["GOLD.0x0044f680"]
 size = 66
-updated_by = "test"
-updated_at = "2026-11-30T21:37:44+00:00"
-file = "src/Develop/Unassigned/GOLD.fcn_0044f680.c"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:56:07+00:00"
+file = "src/Develop/Units/d3/GOLD.fcn_0044f680.c"
 name = "fcn_0044f680"
 symbol = "_fcn_0044f680"
 kind = "FUNCTION"
@@ -698972,9 +698972,9 @@ name = "shortsort"
 kind = "LIBRARY"
 ["GOLD.0x00479770"]
 size = 79
-updated_by = "test"
-updated_at = "2026-11-30T21:44:51+00:00"
-file = "src/Develop/Unassigned/GOLD.fcn_00479770.c"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:57:00+00:00"
+file = "src/Develop/Units/d2.v1/GOLD.fcn_00479770.c"
 name = "fcn_00479770"
 symbol = "_fcn_00479770"
 kind = "FUNCTION"
@@ -702947,9 +702947,9 @@ name = "old_sbh_find_block"
 kind = "LIBRARY"
 ["GOLD.0x0043cb20"]
 size = 87
-updated_by = "test"
-updated_at = "2026-11-30T21:31:55+00:00"
-file = "src/Develop/Unassigned/GOLD.fcn_0043cb20.c"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:55:48+00:00"
+file = "src/Develop/Units/d3/GOLD.fcn_0043cb20.c"
 name = "fcn_0043cb20"
 symbol = "_fcn_0043cb20"
 kind = "FUNCTION"
@@ -703308,9 +703308,9 @@ name = "findenv"
 kind = "LIBRARY"
 ["GOLD.0x004e3060"]
 size = 89
-updated_by = "test"
-updated_at = "2026-11-30T21:49:45+00:00"
-file = "src/Develop/Unassigned/GOLD.fcn_004e3060.c"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:58:47+00:00"
+file = "src/Develop/DieGildeAddOn/game/GOLD.fcn_004e3060.c"
 name = "fcn_004e3060"
 symbol = "_fcn_004e3060"
 kind = "FUNCTION"
@@ -705968,9 +705968,9 @@ measured_at = "2026-10-22T08:35:55+00:00"
 ["GOLD.0x004b3b70".binding_history.replacement]
 ["GOLD.0x00479b80"]
 size = 82
-updated_by = "test"
-updated_at = "2026-11-30T21:45:14+00:00"
-file = "src/Develop/Unassigned/GOLD.fcn_00479b80.c"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:57:32+00:00"
+file = "src/Develop/Units/d2.v1/GOLD.fcn_00479b80.c"
 name = "fcn_00479b80"
 symbol = "_fcn_00479b80"
 kind = "FUNCTION"
@@ -707358,8 +707358,8 @@ kind = "FUNCTION"
 ["GOLD.0x00461130"]
 size = 101
 updated_by = "rehome"
-updated_at = "2026-12-06T07:54:41+00:00"
-file = "src/Develop/Unassigned/d3_ReloadTextureSurfaces.c"
+updated_at = "2026-12-06T14:56:39+00:00"
+file = "src/Develop/Units/d3/d3_ReloadTextureSurfaces.c"
 name = "d3_ReloadTextureSurfaces"
 symbol = "_d3_ReloadTextureSurfaces"
 kind = "FUNCTION"
@@ -709266,8 +709266,8 @@ kind = "FUNCTION"
 ["GOLD.0x0052e080"]
 size = 110
 updated_by = "rehome"
-updated_at = "2026-12-06T07:54:41+00:00"
-file = "src/Develop/Unassigned/d2_DrawHoverTooltip.c"
+updated_at = "2026-12-06T14:58:37+00:00"
+file = "src/Develop/Units/d2.v1/d2_DrawHoverTooltip.c"
 name = "d2_DrawHoverTooltip"
 symbol = "_d2_DrawHoverTooltip"
 kind = "FUNCTION"
@@ -756369,9 +756369,9 @@ symbol = "_d2_CreateButtonRow"
 kind = "FUNCTION"
 ["GOLD.0x0040f390"]
 size = 110
-updated_by = "test"
-updated_at = "2026-12-01T13:41:21+00:00"
-file = "src/Develop/Unassigned/SetEmitterAcceleration.c"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:57:08+00:00"
+file = "src/Develop/DieGildeAddOn/game/SetEmitterAcceleration.c"
 name = "SetEmitterAcceleration"
 symbol = "_SetEmitterAcceleration"
 kind = "FUNCTION"
@@ -890223,12 +890223,12 @@ changed_at = "2026-12-03T10:38:04.487486+00:00"
 updated_by = "test"
 ["GOLDTL.0x0045d5f0"]
 size = 6
-file = "src/Develop/Unassigned/GetStaticDataPointer.c"
+file = "src/Develop/Units/vfs/GetStaticDataPointer.c"
 symbol = "_GetStaticDataPointer"
 name = "GetStaticDataPointer"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-12-02T03:02:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-06T15:00:00+00:00"
 status = "EXACT"
 similarity = 100.0
 
@@ -892862,12 +892862,12 @@ status = "RELOC"
 measured_at = "2026-11-28T11:56:23+00:00"
 ["GOLDTL.0x004102a0"]
 size = 110
-file = "src/Develop/Unassigned/SetEmitterAcceleration.c"
+file = "src/Develop/DieGildeAddOn/game/SetEmitterAcceleration.c"
 symbol = "_SetEmitterAcceleration"
 name = "SetEmitterAcceleration"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-11-07T20:45:32+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:57:08+00:00"
 status = "RELOC"
 similarity = 97.05882352941177
 
@@ -899857,11 +899857,11 @@ measured_at = "2026-12-02T05:11:17+00:00"
 ["GOLDTL.0x00410380"]
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
 kind = "FUNCTION"
-file = "src/Develop/Unassigned/SetEmitterPlane.c"
+file = "src/Develop/DieGildeAddOn/game/SetEmitterPlane.c"
 name = "SetEmitterPlane"
 symbol = "_SetEmitterPlane"
-updated_by = "rename"
-updated_at = "2026-11-07T20:47:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:57:41+00:00"
 status = "RELOC"
 size = 122
 similarity = 97.2972972972973
@@ -1006672,15 +1006672,15 @@ new_status = "NEAR_MATCHING"
 changed_at = "2026-12-04T15:23:05.321077+00:00"
 updated_by = "verify"
 ["GOLDDE.0x00455e50"]
-file = "src/Develop/Unassigned/GOLDTL.fcn_004616e0.c"
+file = "src/Develop/Units/vfs/vfs_InflateClientStream.c"
 name = "vfs_InflateClientStream"
 kind = "FUNCTION"
 symbol = "_vfs_InflateClientStream"
 size = 1064
 status = "RELOC"
 similarity = 91.72932330827066
-updated_by = "rename"
-updated_at = "2026-12-02T03:00:00+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:59:10+00:00"
 
 ["GOLDDE.0x00455e50".verification]
 source_hash = "a14303a000931e6353a0c870c0da9f34327b763dc9772c2a18c1d026df21c822"
@@ -1007287,15 +1007287,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-11-28T15:52:53+00:00"
 ["GOLDDE.0x0040ec00"]
-file = "src/Develop/Unassigned/SetBlocked.c"
+file = "src/Develop/DieGildeAddOn/game/SetBlocked.c"
 name = "SetBlocked"
 kind = "FUNCTION"
 symbol = "_SetBlocked"
 size = 73
 status = "RELOC"
 similarity = 95.65217391304348
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:56:16+00:00"
 
 ["GOLDDE.0x0040ec00".verification]
 source_hash = "1193339a6de4865b1720f705234b402ebe832fb53e2893fbae2863f37eaaf808"
@@ -1007319,15 +1007319,15 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-11-28T15:52:53+00:00"
 ["GOLDDE.0x0040f0a0"]
-file = "src/Develop/Unassigned/SetEmitterAcceleration.c"
+file = "src/Develop/DieGildeAddOn/game/SetEmitterAcceleration.c"
 name = "SetEmitterAcceleration"
 kind = "FUNCTION"
 symbol = "_SetEmitterAcceleration"
 size = 110
 status = "RELOC"
 similarity = 97.05882352941177
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:57:08+00:00"
 
 ["GOLDDE.0x0040f0a0".verification]
 source_hash = "4724295acd8b9e3246fc1f7f37037339ccd4f5ebbc9a1b8b6ff074ea5ade5427"
@@ -1007351,15 +1007351,15 @@ status = "RELOC"
 writer = "test"
 measured_at = "2026-12-02T05:11:05+00:00"
 ["GOLDDE.0x0040f180"]
-file = "src/Develop/Unassigned/SetEmitterPlane.c"
+file = "src/Develop/DieGildeAddOn/game/SetEmitterPlane.c"
 name = "SetEmitterPlane"
 kind = "FUNCTION"
 symbol = "_SetEmitterPlane"
 size = 122
 status = "RELOC"
 similarity = 97.2972972972973
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:57:41+00:00"
 
 ["GOLDDE.0x0040f180".verification]
 source_hash = "4f4cd50c5ec9a87cca9bcadb126ee224aa23af0fc78fe4c105defa66cb59f593"
@@ -1081860,9 +1081860,9 @@ writer = "test"
 measured_at = "2026-12-02T05:11:19+00:00"
 ["GOLD.0x0040f470"]
 size = 122
-updated_by = "verify"
-updated_at = "2026-12-02T01:27:24+00:00"
-file = "src/Develop/Unassigned/SetEmitterPlane.c"
+updated_by = "rehome"
+updated_at = "2026-12-06T14:57:41+00:00"
+file = "src/Develop/DieGildeAddOn/game/SetEmitterPlane.c"
 symbol = "_SetEmitterPlane"
 name = "SetEmitterPlane"
 kind = "FUNCTION"

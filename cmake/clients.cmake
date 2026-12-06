@@ -77,13 +77,13 @@ if(REBREW_BUILD_GOLD)
 
   # Gold otherwise uses path order, which would move unrelated code after a rename.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_InitScreenControls.c
-    src/Develop/Unassigned/d2_DrawHoverTooltip.c)
+    src/Develop/Units/d2.v1/d2_DrawHoverTooltip.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RenderFormRecord.c
     src/Develop/Units/d2.v1/GOLD.fcn_00585030.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c
     src/Develop/DieGildeAddOn/command/cm_ExRemoveCutsceneParticipant.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_PropagateTextureAliasState.c
-    src/Develop/Unassigned/d3_ReloadTextureSurfaces.c)
+    src/Develop/Units/d3/d3_ReloadTextureSurfaces.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)

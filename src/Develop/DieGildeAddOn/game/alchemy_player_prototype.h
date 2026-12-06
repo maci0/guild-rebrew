@@ -12,7 +12,7 @@ typedef struct {
 	char pad5[3];
 	int f;
 } ALCHEMY_PLAYER_PROTOTYPE;
-// SIZE 0xc
+/* SIZE 0xc */
 
 /* GOLDTL 0x772f90: 3 slots, saved and loaded field by field. */
 typedef struct {
@@ -21,7 +21,7 @@ typedef struct {
 	int y;
 	int x;
 } ALCHEMY_DRAW_SLOT;
-// SIZE 0x18
+/* SIZE 0x18 */
 
 /* GOLDTL 0x772fe4 points to g_772fe0 of these. */
 typedef struct {
@@ -29,7 +29,7 @@ typedef struct {
 	int a;
 	int b;
 } ALCHEMY_RECIPE_PROTOTYPE;
-// SIZE 0xc
+/* SIZE 0xc */
 extern ALCHEMY_DRAW_SLOT ahm_DrawSlots[3];
 ALCHEMY_DRAW_SLOT* ahm_GetDrawSlot(int i);
 int ahm_CalcRecipeScore(ALCHEMY_DRAW_SLOT* slot);

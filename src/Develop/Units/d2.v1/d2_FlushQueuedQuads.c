@@ -50,7 +50,7 @@ typedef struct {
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern Device* tp_d2_QuadVertexBuffer;
 extern Device* d3_Direct3DDevice8;
-#include "Develop/Unassigned/render_quad.h"
+#include "Develop/Units/d2.v1/render_quad.h"
 
 void d3_SetRenderMaterialState(int, int, int, int, int);
 

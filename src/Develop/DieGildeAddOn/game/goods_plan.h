@@ -19,7 +19,7 @@ typedef struct GOODS_PLAN_ENTRY {
     int unk_38;
     int flags;
 } GOODS_PLAN_ENTRY;
-// SIZE 0x40
+/* SIZE 0x40 */
 
 extern GOODS_PLAN_ENTRY ai_ResourceRequests[];
 

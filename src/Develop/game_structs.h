@@ -25,7 +25,7 @@ typedef struct PlayerSlot {
  * Removal clears the type word -- that is the `active = 0` / `id = 0` store
  * both bodies end with.  Naming follows EntityQueryRecord's vocabulary. */
 #pragma pack(push, 1)
-// SIZE 0x43
+/* SIZE 0x43 */
 typedef struct LinkedNode {
 	unsigned short type;         /* 0x00  cleared by both remove helpers */
 	int entity_id;               /* 0x02  */
@@ -37,7 +37,7 @@ typedef struct LinkedNode {
 #pragma pack(pop)
 
 /* --- Office slot table entry (0x18 bytes) --- */
-// SIZE 0x18
+/* SIZE 0x18 */
 typedef struct OFFICE_SLOT {
 	unsigned char id;        /* +0x00 */
 	unsigned char pad1[3];
@@ -56,7 +56,7 @@ typedef struct OFFICE_SLOT {
  * by aemter.c (whole-struct copy). The server command.c:1618 assignment
  * uses copy_12_dwords, a separate 0x30-byte copy at building+0x65;
  * this 0x18-byte office-role type names the two fields read here. */
-// SIZE 0x18
+/* SIZE 0x18 */
 typedef struct {
 	int f0;    /* +0x00  compared against arg1_value & 0xff */
 	int f4;    /* +0x04  */
@@ -93,7 +93,7 @@ typedef struct {
  * at +0x27 here is a slot index *into* that array.  Both records have a field
  * near 0x28, which is what made this look like one struct; see
  * measure-traps.md section 6. */
-// SIZE 0xa9
+/* SIZE 0xa9 */
 /* Packed: the reference reads a word at +0x27, an ODD offset, so the original
  * compiled this record with 1-byte packing.  Without the pragma MSVC6 pads
  * `int entity_id` to offset 4 and every field after it moves. */
@@ -113,7 +113,7 @@ typedef struct EntityQueryRecord {
  * One record per building type: server gm_AllocBuildingDefaults (spiel.c:2675) matches
  * the type byte and allocates each non-zero object id.  Defined in
  * spiel_data.c at 0x10030860. */
-// SIZE 0x15
+/* SIZE 0x15 */
 #pragma pack(push, 1)
 typedef struct BuildingDefaults {
     unsigned char building_type;    /* +0x00 */

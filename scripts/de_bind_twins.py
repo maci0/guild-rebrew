@@ -83,7 +83,7 @@ def read_csv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
-def pairs(maps):
+def pairs(maps: list[str]) -> dict[int, int]:
     ranked = sorted(
         (pair_rank(name, row), i, int(row["en_va"], 16), int(row["de_va"], 16))
         for name in maps

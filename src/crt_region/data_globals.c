@@ -39,7 +39,7 @@ int __tlsindex;            /* TLS index (__tlsindex) */
 char g_old_sbh_region_head;           /* block allocator region-list head node */
 unsigned int g_block_alloc_threshold;   /* block alloc threshold (mode 2) */
 
-// SIZE 0x8
+/* SIZE 0x8 */
 struct rterr_entry g_rterrlist[18];
 unsigned int _osver;   /* OS version dword (GetVersion) */
 unsigned int _winver;   /* (major << 8) | minor */

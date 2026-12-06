@@ -6,7 +6,7 @@ typedef struct ENTITY_CANDIDATE {
     float score;
     int flags;
 } ENTITY_CANDIDATE;
-// SIZE 0x0c
+/* SIZE 0x0c */
 
 extern ENTITY_CANDIDATE ai_ActionCandidates[];
 

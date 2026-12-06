@@ -4,8 +4,7 @@
 /* Resolves the four head icon slots (+0x34..+0x40) from the name at +4:
  * "<base>_HEAD<i>_<suffix>_ICON.bmp" first, then "<base>_HEAD<i>_ICON.bmp",
  * each matched case-insensitively against the 0x30-byte icon table
- * (count at 0x6f1b90, entries at 0x6f1b94); 0xff when neither is found.
- * DATA TODO: 0x6f1b90 and 0x6f1b94 have no Gold definitions. */
+ * (count at 0x6f1b90, entries at 0x6f1b94); 0xff when neither is found. */
 
 /* ADDRESS: GOLD 0x004fb620 */
 void gm_ResolveHeadIconSlots(char* p)

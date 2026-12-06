@@ -11,7 +11,7 @@ typedef struct
 	int pos[3];
 	int dir[3];
 	D3_CAM_KEY keys[6];
-} fcn_00446cd0_Cam;
+} D3_CAM;
 /* SIZE 0x60 */
 
 extern struct VFS_DIR* vfs_RootDir;

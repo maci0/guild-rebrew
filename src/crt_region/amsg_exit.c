@@ -19,7 +19,7 @@
  * runtime's "report mode" flags. */
 
 /* rterr_entry: int num + char* text = 8 bytes. */
-// SIZE 0x8
+/* SIZE 0x8 */
 
 extern void fcn_1001fdf8(void);   /* 0x1001fdf8 - pre-exit hook */
 extern void fcn_1001fe31(int);    /* 0x1001fe31 - __NMSG_WRITE */

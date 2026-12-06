@@ -9,7 +9,7 @@ typedef struct Tex {
 } Tex;
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Unassigned/render_quad.h"
+#include "Develop/Units/d2.v1/render_quad.h"
 
 int d2_BuildQuadVertices(int x, int y, int w, int h, RENDER_QUAD* q);
 void d2_SetQuadVertexColor(RENDER_QUAD* q, unsigned char r, unsigned char g, unsigned char b);

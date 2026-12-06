@@ -4,7 +4,7 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
 
-// SIZE 0xe
+/* SIZE 0xe */
 
 
 typedef struct {
@@ -22,13 +22,13 @@ typedef struct {
 	char active;
 	char pad31[0xe3];
 } Ent;
-// SIZE 0x114
+/* SIZE 0x114 */
 
 typedef struct {
 	EVENT_CHECK fn;
 	char pad4[0x10];
 } Kind;
-// SIZE 0x14
+/* SIZE 0x14 */
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
