@@ -4,7 +4,7 @@ void evt_LogScriptError(int, int, int);
 
 extern char * evt_CurrentScript;
 /* ADDRESS: GOLD 0x0040f0c0 */
-int fcn_0040f0c0(int *p)
+int ecmd_KillEmitter(int *p)
 {
 	int g;
 

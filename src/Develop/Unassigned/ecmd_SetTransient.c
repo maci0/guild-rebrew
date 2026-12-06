@@ -2,7 +2,7 @@ void evt_LogScriptError(int, int, int);
 
 extern char * evt_CurrentScript;
 /* ADDRESS: GOLD 0x0040ef40 */
-int fcn_0040ef40(int *slot, unsigned char *tag)
+int ecmd_SetTransient(int *slot, unsigned char *tag)
 {
 	int obj;
 	int g;
