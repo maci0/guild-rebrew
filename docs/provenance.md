@@ -38489,3 +38489,14 @@ Formatted `scripts/` and `tests/` with black, applied ruff's fixes and fixed the
 Hand fixes: file handles closed through context managers or `Path` reads, unused loop variables and an unused local dropped, `zip(..., strict=True)` where both sides have equal length by construction, nested conditions merged, reused variable names split by type, a `TypedDict` for `de_bind_twins` modes, typed fixture parts in `tests/test_gate.py`. Two change behavior on malformed input only: `type_records.py` now rejects a `seed_locals` entry without `function:variable` when loading the config instead of when using it, and `type_messages.py` leaves out accesses without a source span (macro expansions) when grouping, as its later rewrite step already did, instead of raising `TypeError`.
 
 Verification: ruff reported 130 findings and black 22 files before; afterwards ruff, black and mypy (38 errors before) pass on 26 files, also through `uvx pre-commit run <hook> --all-files`. The Python suite passed 95 tests and 9 subtests before and after. The C hooks were not run; no C source changed.
+## 2026-12-06 — repository brevity rule
+
+Added the user-requested rule for edits to Markdown and code comments.
+Repository-wide reviews include untouched text. The rule preserves meaning,
+scope, precedence, actionable details, directives, and behavior. The project
+owns the rule below the generated scaffold boundary.
+
+Verification: a Rebrew scaffold refresh preserved the entire project-owned
+section. Scaffold checks reported identical drift before and after the rule.
+All five lint targets reported zero errors and the existing W033 warning.
+Only documentation changed. The warning keeps the change on a WIP branch.
