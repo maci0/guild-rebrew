@@ -239,7 +239,9 @@ def tokenize_c(src: str) -> list[Token]:
     return tokens
 
 
-def _normalize_decl_tokens(tokens: list[Token], start_idx: int, end_idx: int) -> tuple[str, str, str] | None:
+def _normalize_decl_tokens(
+    tokens: list[Token], start_idx: int, end_idx: int
+) -> tuple[str, str, str] | None:
     """Parse a single-declarator extern or function prototype.
 
     Returns ``(ident, normalized_sig, kind)`` or ``None`` if not a candidate.
@@ -321,7 +323,9 @@ def _normalize_decl_tokens(tokens: list[Token], start_idx: int, end_idx: int) ->
 
     # Normalize: strip leading `extern` for prototype comparisons so
     # `extern int foo(void);` in .c matches `int foo(void);` in .h (and vice versa).
-    norm_toks = code_toks[1:] if (is_extern and saw_top_paren and fn_ptr_ident is None) else code_toks
+    norm_toks = (
+        code_toks[1:] if (is_extern and saw_top_paren and fn_ptr_ident is None) else code_toks
+    )
     norm = " ".join(t.text for t in norm_toks)
     kind = "extern" if is_extern else "prototype"
     return ident, norm, kind
@@ -449,9 +453,7 @@ def _resolve_header(inc: str, c_path: Path, root: Path) -> Path | None:
     return None
 
 
-def _load_header_decls(
-    header_path: Path, cache: dict[Path, dict[str, str]]
-) -> dict[str, str]:
+def _load_header_decls(header_path: Path, cache: dict[Path, dict[str, str]]) -> dict[str, str]:
     """Return ``normalized_sig -> header_rel`` for unconditional decls in ``header_path``."""
     if header_path in cache:
         return cache[header_path]
@@ -579,7 +581,9 @@ def process_source(
             line_end += 1
 
         prefix_on_line = new_src[line_start:start]
-        suffix_on_line = new_src[end : line_end - (1 if new_src[line_end - 1 : line_end] == "\n" else 0)]
+        suffix_on_line = new_src[
+            end : line_end - (1 if new_src[line_end - 1 : line_end] == "\n" else 0)
+        ]
         suffix_stripped = re.sub(r"/\*.*?\*/", "", suffix_on_line)
         suffix_stripped = re.sub(r"//.*", "", suffix_stripped)
 

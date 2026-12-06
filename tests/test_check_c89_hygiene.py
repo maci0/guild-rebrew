@@ -26,8 +26,8 @@ def test_fixes_cpp_comments_em_dashes_ws_and_blanks(tmp_path: Path) -> None:
     original = (
         "/* header \u2014 note */\n"
         "int f(void) {   \n"
-        "    const char *url = \"http://example.com\"; // inline \u2014 note\n"
-        "    const char *s = \"/* not a comment // */\";\n"
+        '    const char *url = "http://example.com"; // inline \u2014 note\n'
+        '    const char *s = "/* not a comment // */";\n'
         "\n\n\n\n\n"
         "    return 0; //*/ tricky\n"
         "}\n"
@@ -53,8 +53,8 @@ def test_fixes_cpp_comments_em_dashes_ws_and_blanks(tmp_path: Path) -> None:
     expected = (
         "/* header -- note */\n"
         "int f(void) {\n"
-        "    const char *url = \"http://example.com\"; /* inline -- note */\n"
-        "    const char *s = \"/* not a comment // */\";\n"
+        '    const char *url = "http://example.com"; /* inline -- note */\n'
+        '    const char *s = "/* not a comment // */";\n'
         "\n\n"
         "    return 0; /* * / tricky */\n"
         "}\n"

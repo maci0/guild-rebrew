@@ -445,9 +445,7 @@ def find_extern_declarations(src: str, tokens: list[Token]) -> list[ExternDecl]:
     return decls
 
 
-def _compute_identifier_uses(
-    tokens: list[Token], decls: list[ExternDecl]
-) -> dict[str, int]:
+def _compute_identifier_uses(tokens: list[Token], decls: list[ExternDecl]) -> dict[str, int]:
     """Count identifier occurrences outside comments, strings, and extern declarators."""
     decl_name_tokens: set[int] = set()
     for d in decls:
@@ -568,7 +566,9 @@ def process_source(src: str, path_str: str) -> tuple[str, FileResult]:
             line_end += 1  # include trailing newline
 
         prefix_on_line = new_src[line_start:start]
-        suffix_on_line = new_src[end : line_end - (1 if new_src[line_end - 1 : line_end] == "\n" else 0)]
+        suffix_on_line = new_src[
+            end : line_end - (1 if new_src[line_end - 1 : line_end] == "\n" else 0)
+        ]
         # Also allow trailing /* ... */ or // ... comment on the same line
         suffix_stripped = re.sub(r"/\*.*?\*/", "", suffix_on_line)
         suffix_stripped = re.sub(r"//.*", "", suffix_stripped)
@@ -629,9 +629,7 @@ def _verify_file(path: Path, root: Path) -> tuple[bool, str | None]:
     return True, None
 
 
-def _process_one(
-    path: Path, root: Path, apply: bool, verify: bool
-) -> FileResult:
+def _process_one(path: Path, root: Path, apply: bool, verify: bool) -> FileResult:
     try:
         rel = str(path.relative_to(root))
     except ValueError:

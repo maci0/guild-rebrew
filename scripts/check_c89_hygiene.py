@@ -65,7 +65,7 @@ def load_type_bound_paths(root: Path) -> set[Path]:
         return bound
     try:
         data = tomllib.loads(types_toml.read_text(encoding="utf-8", errors="replace"))
-    except (OSError, tomllib.TOMLDecodeError):
+    except OSError, tomllib.TOMLDecodeError:
         return bound
 
     types_tbl = data.get("types")
@@ -236,7 +236,9 @@ def main(argv: list[str] | None = None) -> int:
         description="Check and optionally fix C89 hygiene issues in .c/.h files."
     )
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--dry-run", action="store_true", help="Report issues without writing (default).")
+    mode.add_argument(
+        "--dry-run", action="store_true", help="Report issues without writing (default)."
+    )
     mode.add_argument("--apply", action="store_true", help="Write fixes to non-type-bound files.")
     mode.add_argument("--check", action="store_true", help="Exit 1 if any actionable issues exist.")
 
@@ -314,7 +316,12 @@ def main(argv: list[str] | None = None) -> int:
                 for r in sorted(
                     flagged,
                     key=lambda x: (
-                        -(x.cpp_comments + x.em_dashes + x.trailing_ws_lines + x.excessive_blank_runs),
+                        -(
+                            x.cpp_comments
+                            + x.em_dashes
+                            + x.trailing_ws_lines
+                            + x.excessive_blank_runs
+                        ),
                         x.path,
                     ),
                 )

@@ -116,7 +116,9 @@ def test_header_covered_duplicates(tmp_path: Path) -> None:
     c_file.write_text(original, encoding="utf-8")
 
     # --intra-only should leave header-covered untouched
-    res_intra = _run_tool(["--dry-run", "--intra-only", "--json", "-j", "1", str(c_file)], cwd=tmp_path)
+    res_intra = _run_tool(
+        ["--dry-run", "--intra-only", "--json", "-j", "1", str(c_file)], cwd=tmp_path
+    )
     assert json.loads(res_intra.stdout)["total_removed"] == 0
 
     # Full apply removes only declarations after #include "my_hdr.h" that are unconditional in header
