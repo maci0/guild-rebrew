@@ -45,8 +45,8 @@ void d2_HandleSliderDrag(void)
 	if (d2_ActiveDragState == 0) {
 		step = d2_GetValueStep((char*) tp_d2_SelectedControl);
 		d2_ActiveDragState = 1;
-		d2_SavedMouseTopBound = io_MouseTopBound;
 		d2_SavedMouseBottomBound = io_MouseBottomBound;
+		d2_SavedMouseTopBound = io_MouseTopBound;
 		spin = tp_d2_SelectedControl;
 		d2_SliderDragStartValue = spin->value;
 		d2_SliderDragStartMouseX = io_CursorXGold;
