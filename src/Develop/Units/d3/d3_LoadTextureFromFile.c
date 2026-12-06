@@ -1,18 +1,18 @@
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 #include <stdio.h>
 
-struct unk_436ff0;
+struct D3DTexture8Com;
 
 /* SIZE 0xc */
-struct unkvtbl_436ff0 {
-	long (__stdcall* QueryInterface)(struct unk_436ff0*, void*, void**);
-	unsigned long (__stdcall* AddRef)(struct unk_436ff0*);
-	unsigned long (__stdcall* Release)(struct unk_436ff0*);
+struct D3DTexture8ComVtbl {
+	long (__stdcall* QueryInterface)(struct D3DTexture8Com*, void*, void**);
+	unsigned long (__stdcall* AddRef)(struct D3DTexture8Com*);
+	unsigned long (__stdcall* Release)(struct D3DTexture8Com*);
 };
 
 /* SIZE 0x4 */
-struct unk_436ff0 {
-	struct unkvtbl_436ff0* vtbl;
+struct D3DTexture8Com {
+	struct D3DTexture8ComVtbl* vtbl;
 };
 
 extern unsigned long d3_LastReleaseRefCount;
@@ -25,7 +25,7 @@ int vfs_ReadData(char* buf, int size, int count, char* stream);
 void CloseVfsStream(void*);
 #include "Develop/Units/Error/error_message.h"
 long __stdcall fcn_006129e7(void*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned long, int, int,
-    unsigned long, unsigned long, unsigned long, void*, void*, struct unk_436ff0**);
+    unsigned long, unsigned long, unsigned long, void*, void*, struct D3DTexture8Com**);
 void m_FreeTracked(void*);
 
 
@@ -33,7 +33,7 @@ void m_FreeTracked(void*);
  * scaled down by the texture detail shift. */
 /* ADDRESS: GOLDTL 0x00436ff0 */
 /* ADDRESS: GOLDDE 0x004304f0 */
-void d3_LoadTextureFromFile(char* name, int format, struct unk_436ff0** tex, unsigned char mips, unsigned int width, unsigned int height)
+void d3_LoadTextureFromFile(char* name, int format, struct D3DTexture8Com** tex, unsigned char mips, unsigned int width, unsigned int height)
 {
 	char* buf;
 	int size;

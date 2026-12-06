@@ -58,8 +58,8 @@ void d2_ReleaseSurfaceGroup(struct Group* g);
 #endif
 
 #ifndef REBREW_SERVER
-struct unk_436ff0;
-void d3_LoadTextureFromFile(char* name, int format, struct unk_436ff0** tex, unsigned char mips, unsigned int width, unsigned int height);
+struct D3DTexture8Com;
+void d3_LoadTextureFromFile(char* name, int format, struct D3DTexture8Com** tex, unsigned char mips, unsigned int width, unsigned int height);
 #endif
 
 
