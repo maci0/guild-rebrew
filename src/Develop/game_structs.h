@@ -22,7 +22,7 @@ typedef struct PlayerSlot {
  *   `*material_iter`, cm_ExSellObjekt `*(ushort*)(cmd + 0x18)`).
  *   +0x02 int is a unique entity ID: gm_RemoveLinkedNodeById matches it
  *   against `*(int*)(entity + 2)` (gm_RemoveObjectWrapper).
- * Removal clears the type word — that is the `active = 0` / `id = 0` store
+ * Removal clears the type word -- that is the `active = 0` / `id = 0` store
  * both bodies end with.  Naming follows EntityQueryRecord's vocabulary. */
 #pragma pack(push, 1)
 // SIZE 0x43
