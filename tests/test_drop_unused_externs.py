@@ -140,3 +140,22 @@ def test_preprocessor_balance_and_special_externs(tmp_path: Path) -> None:
     # Partial multi-declarator and extern-with-initializer preserved
     assert "extern int g_partial_used, g_partial_unused;" in updated
     assert "extern int g_defined_with_init = 5;" in updated
+
+
+def test_multiline_define_macro_preserves_externs(tmp_path: Path) -> None:
+    c_file = tmp_path / "ml_macro.c"
+    original = (
+        "extern int g_macro_used;\n"
+        "extern int g_macro_unused;\n"
+        "#define USE_IT(x) \\\n"
+        "    ((x) + g_macro_used)\n"
+        "int f(int a) { return USE_IT(a); }\n"
+    )
+    c_file.write_text(original, encoding="utf-8")
+
+    res = _run_tool(["--apply", "--json", "-j", "1", str(c_file)])
+    assert res.returncode == 0, res.stderr
+    assert json.loads(res.stdout)["total_removed"] == 1
+    updated = c_file.read_text(encoding="utf-8")
+    assert "extern int g_macro_used;" in updated
+    assert "g_macro_unused" not in updated

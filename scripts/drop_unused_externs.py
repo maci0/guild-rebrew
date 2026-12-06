@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Any
 
 ADDRESS_COMMENT_RE = re.compile(r"/\*\s*ADDRESS\s*:")
-PP_DIRECTIVE_RE = re.compile(r"^\s*#\s*([A-Za-z_][A-Za-z0-9_]*)\b(.*)$")
+PP_DIRECTIVE_RE = re.compile(r"^\s*#\s*([A-Za-z_][A-Za-z0-9_]*)\b(.*)$", re.DOTALL)
 IDENT_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 TOKEN_PASTE_PREFIX_RE = re.compile(r"([A-Za-z_][A-Za-z0-9_]*)##")
 TOKEN_PASTE_SUFFIX_RE = re.compile(r"##([A-Za-z_][A-Za-z0-9_]*)")
