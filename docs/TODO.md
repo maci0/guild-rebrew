@@ -44,6 +44,11 @@ and use placeholders. Rebuild before reporting a new working-tree result. [Serve
    implementation currently emits 527 bytes for Gold and does not match.
    Recover the Gold body and reconcile its binding and link placement before
    replacing the placeholder. [Data ownership](data-ownership.md)
+   Separately, `gm_ApplyFaithLaw` passes a 28-byte array to
+   `gm_GetLawEntry`, which copies 36 bytes. The native GoldTL frame reserves
+   space for the complete record at `0x004fd79d`. Replacing the array with
+   `GM_LAW_ENTRY` changes the emitted body, so recover a matching source
+   layout before correcting the undersized destination.
 2. Recover GoldTL and Gold bodies from native evidence. The top GoldTL function
    actions on November 24 were `fcn_005ba910` (`SIZE_MISMATCH`),
    `cut_RunProzess` (0x004dcf50, `STUB`) and `io_AppendText` (`STUB`).

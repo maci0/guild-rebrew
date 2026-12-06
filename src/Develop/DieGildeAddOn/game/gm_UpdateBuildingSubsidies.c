@@ -14,6 +14,7 @@ extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 char* gm_FindPublicTreasury(int a);
 #include "Develop/DieGildeAddOn/game/game_law.h"
+#include "Develop/DieGildeAddOn/game/game_law_record.h"
 int gm_ConvertUnitsToAmount(int a, unsigned char b);
 void cm_StepCommandQueue(void);
 int gm_AccumulateTyped2(char* rec);
@@ -27,7 +28,7 @@ void cm_RequestTransferCurrencyNoKill(int a1, int a2, char a3, int a4);
 int gm_UpdateBuildingSubsidies()
 {
 	int handle;
-	char buf[0x24];
+	GM_LAW_ENTRY law;
 	int i;
 	int n;
 	int r;
@@ -36,8 +37,8 @@ int gm_UpdateBuildingSubsidies()
 	char* e;
 
 	handle = (int) gm_FindPublicTreasury(1);
-	gm_GetLawEntry(5, buf);
-	r = 0xe - *(int*) (buf + 0x18); n = gm_ConvertUnitsToAmount(r, gm_ActiveTownIndex);
+	gm_GetLawEntry(5, &law);
+	r = 0xe - law.value; n = gm_ConvertUnitsToAmount(r, gm_ActiveTownIndex);
 	i = 0;
 	gm_QueuedCommandCount = 0;
 	q = (char*) ((int) &gm_EntitySlotTable + 0x170);
