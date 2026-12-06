@@ -38423,3 +38423,20 @@ Verification: the function retained identical object bytes, relocations and its 
 Named Gold `0x0042bd00` `msx_InitSampleGold` and `0x0042bd90` `msx_EndSampleGold`, and named their sample-handle parameters and callback types. Their import slots at `0x005eb2fc` and `0x005eb2f0` resolve to `AIL_init_sample` and `AIL_end_sample`; GoldTL has corresponding `msx_InitSample` and `msx_EndSample` wrappers. The edition suffix distinguishes the independently compiled Gold definitions. Decision owner: user evidence-backed naming and binary-matching requirements.
 
 Verification: both functions retained identical object bodies, relocations and `RELOC` verdicts. Both client builds retained their previous hashes, both server DLLs matched their references, all five lint runs passed, no stored status changed, and metadata backends agreed. No LNK2001, LNK2019 or LNK2005 errors appeared. The address-based filenames remain pending a link-order-safe move.
+
+## 2026-12-06 — public Europa 1400 research intake
+
+Expanded the community research index with the organization repositories, the
+public wiki, and related maci0 repositories. The user requested the intake to
+make edition, format, and runtime evidence discoverable. Revision links and
+the source review in [community research](community-research.md) record where
+each claim came from. Candidate names and patch behavior remain source leads.
+
+Verified the five local SHA-256 identities, four historical MD5 entries,
+all 26 German server fingerprints and nine unique English hits. Confirmed
+both zlib stream hook identities, the three GoldTL material tags and the
+local packet header reading. Checked pinned document paths and wiki links.
+Both clients linked and both server builds matched the reference bytes. This
+documentation commit changes no stored verdicts. All five lint targets had
+zero errors and the existing W033 warning for generated instructions, so this
+batch goes to a WIP branch.
