@@ -13,6 +13,7 @@ extern char s_005feb68[]; /* 0x005feb68 */
 extern char s_005feb3c[]; /* 0x005feb3c */
 
 void ReportClientMessage(const char* msg);
+void fcn_004797c0(int, int, int, int, int);
 
 #else
 #include "Develop/client_types.h"
@@ -87,6 +88,25 @@ void d2_ClearPaintbox(void)
 		return;
 	}
 	d2_ClearSurface(m->unk_028);
+}
+
+/* ADDRESS: GOLD 0x00476750 */
+void d2_ClearPaintboxRect(int a, int b, int c, int d)
+{
+	char* window;
+	int paintbox;
+
+	window = (char*) d2_Windows + d2_CurrentWindowId * 0x3c4;
+	if (!*(int*) (window + 0x280)) {
+		ReportClientMessage("d2_ClearPaintbox:Invalidate window!");
+		return;
+	}
+	paintbox = *(int*) (window + 0x28);
+	if (!paintbox) {
+		ReportClientMessage("d2_ClearPaintbox:Window has no paintbox!");
+		return;
+	}
+	fcn_004797c0(a, b, c, d, paintbox);
 }
 
 #else
