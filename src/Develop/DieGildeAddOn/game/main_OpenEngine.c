@@ -211,6 +211,7 @@ extern int ahm_ReloadProtoFlag;
 extern char d2_MenuPlayerSetup[];
 extern char main_WindowActivated;
 extern int d3e_EventHandlerResolver;
+extern unsigned int d3_AnimCacheBudget;
 
 void txt_OpenText(char*, int);
 int txt_LoadTextFileDefinition(char*);
