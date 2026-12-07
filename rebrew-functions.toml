@@ -828093,26 +828093,26 @@ status = "RELOC"
 similarity = 94.04517453798768
 
 ["GOLD.0x00410f20".verification]
-source_hash = "4d3dc53d73d748203de594ec6770604134efb4eec87d265c4af925cb4995e59b"
+source_hash = "1d0cd5ced42e5cb7eff114f35e64807e672ca1ca9c7310b4a0fd7238268a8484"
 reference_hash = "9c85c3f0f94e205d356904d4ad5905cb0a9582ffc419ab2365284653f9604d80"
 reference_size = "959"
 headers_hash = "15a010495bd2ae986c34fad2f3d3410bcdaa3d263e8a127b4932e53820a8b8a8"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+compiler_hash = "72ad0fd7a6620414303fe0d195c734179c6fc0c84af4d2ef597c71f3d3128163"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x410f20"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "3964180918a8e392bbc68f3141218b9123178418fd102004d46eecf0f67f4b47"
-aligned_pairs = 181
+input_hash = "e617b467bd912f5ffe0ec504680c41885670c06bb5d14a5ab059ba57803788d0"
+aligned_pairs = 229
 target_instructions = 242
-candidate_instructions = 252
-hunks = 36
-similarity = 73.27935222672065
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-07T04:52:35+00:00"
+candidate_instructions = 245
+hunks = 2
+similarity = 94.04517453798768
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-07T05:31:59+00:00"
 
 [["GOLD.0x00410f20".binding_history]]
 action = "retire"
