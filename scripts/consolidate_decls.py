@@ -5,8 +5,8 @@ Usage:
         [--decisions PATH ...] [PATHS...]
 
 Without ``--apply``, prints planned header and source changes and writes nothing.
-``--decisions`` overrides or extends the decisions files in
-``scripts/consolidate_decls.toml``. Walks upward from the first target path,
+``--decisions`` replaces the decisions files in
+``scripts/consolidate_decls.toml`` (repeat to add several files). Walks upward from the first target path,
 then the CWD, then this script's directory to locate ``rebrew-project.toml``.
 """
 
@@ -2688,7 +2688,7 @@ def main(argv: list[str] | None = None) -> int:
         "--decisions",
         action="append",
         default=None,
-        help="Override/extra decisions.tsv path(s)",
+        help="Replace the configured decisions.tsv path(s); repeat for several files",
     )
     args = parser.parse_args(argv)
 

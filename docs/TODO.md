@@ -15,9 +15,9 @@ The English server remains byte-identical to its reference (286,720 bytes,
 249 functions. [Server gate](build.md) · [Client comparison](../stubs/README.md)
 
 `uv run --frozen rebrew lint --all-targets --json` (Rebrew 6.116.0) reported
-5,301 files passed per target with zero errors. Warnings here are unchecked
-type bindings (reference binaries absent in this worktree) and stale
-generated instruction files.
+5,301 files passed per target with zero errors. Warnings here are W031
+unchecked/stale type bindings (reference binaries absent in this worktree)
+and stale generated instruction files.
 
 ## Open work
 

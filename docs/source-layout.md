@@ -12,7 +12,7 @@ Paths in this table are relative to `src/Develop/`.
 | `DieGildeAddOn/auxillary/` | Plant subsystem; retain the attested spelling |
 | `DieGildeAddOn/loadsave/` | Save/load code |
 | `DieGildeAddOnServer/` | Server entry and shared declarations |
-| `Units/` | Error, allocation, VFS, network, audio and renderer units |
+| `Units/` | Error, allocation, VFS, network, audio, sound and renderer units |
 | `Unassigned/` | Bodies whose original module/TU remains unresolved |
 
 Reconstructed filenames and private headers may be inferred even when the parent
@@ -36,11 +36,14 @@ A file whose original unit is unknown goes to the directory of its function's su
 | --- | --- | --- |
 | `cm_`, `lb_` | `DieGildeAddOn/command/` | attested command and lobby units |
 | `ls_` | `DieGildeAddOn/loadsave/` | attested loadsave unit |
-| `gm_`, `he_`, `ai_`, `hst_`, `ahm_`, `amt_`, `ch_`, `cut_`, `gv_`, `gs_`, `lc_`, `rd_` | `DieGildeAddOn/game/` | attested game units |
+| `plt_` | `DieGildeAddOn/auxillary/` | plant subsystem (see [naming prefixes](naming_conventions.md#module-prefix-system)) |
+| `gm_`, `he_`, `ai_`, `hst_`, `ahm_`, `amt_`, `ch_`, `cut_`, `gv_`, `gs_`, `lc_`, `rd_`, `sim_` | `DieGildeAddOn/game/` | attested game units |
 | `main_`, `init_`, `io_`, `sv_`, `am_`, `ob_` | `DieGildeAddOn/game/` | inferred: client entry and state; `WinMain` is there |
 | `evt_`, `ecmd_` | `DieGildeAddOn/game/` | inferred: event scripts beside their host `hst_` |
 | `msx_` | `Units/Msx/` | attested audio unit |
 | `sb_`, `sbs_` | `Units/Msx/` | inferred: sample banks of the audio unit |
+| `snd_` | `Units/sound/` | market ambient voice helpers (`snd_PlayMarketAmbient` in `sound_control.c`) |
+| `srv_` | `DieGildeAddOnServer/` | server prefix (see [naming prefixes](naming_conventions.md#module-prefix-system)); server-named files are not moved by prefix below |
 | `nt_` | `Units/net/` | attested network unit |
 | `vfs_` | `Units/vfs/` | attested VFS unit |
 | `txt_` | `Units/vfs/` | inferred: every txt_ function loads, parses, looks up or releases text-bank data, whose type and file loader (`vfs_text.c`, `txt_loadTextFile.c`) are in the VFS unit |
@@ -48,6 +51,7 @@ A file whose original unit is unknown goes to the directory of its function's su
 | `d2_`, `gfx_`, `shp_` | `Units/d2.v1/` | attested 2D unit; `shp_` inferred |
 | `d3_`, `d3snd_`, `d3sm_`, `d3e_`, `d3d_` | `Units/d3/` | attested D3 engine; `d3sm_`, `d3e_` inferred |
 | `m_`, `hp_` | `Units/m_alloc/` | attested allocation unit; `hp_` inferred |
+| `d8_vesa` files (`d8_vesa.c`, `d3d_device_view.h`) | `Units/d8_vesa/` | D3D device view unit; no `d8_` function prefix attested |
 
 Files whose function is unnamed, and prefixes without a subsystem (`rt_`, `tb_`, `client_`,
 `gold_`, `z_`, `wr_`), stay in `Unassigned/`. Files a server row names are not
