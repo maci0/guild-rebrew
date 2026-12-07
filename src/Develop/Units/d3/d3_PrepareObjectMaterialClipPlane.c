@@ -45,7 +45,7 @@ typedef struct ClipContext {
     ClipFlags flags;
 } ClipContext;
 
-extern Object *g_63344c;
+extern void *g_63344c;
 extern char *g_fc2dec;
 
 void __cdecl m_FreeTracked(void *);

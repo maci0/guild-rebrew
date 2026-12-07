@@ -4,7 +4,7 @@ extern char d3_Universes[];
 extern int d3_CurrentContextIndex;
 extern char d3_SceneRootSentinel[];
 extern char* d3_SceneRootSentinelTail;
-extern int g_fb98f4;
+extern char *d3_SceneRenderListHead;
 extern int g_fb9598;
 extern int d3_CurrentFloor;
 extern int d3_ActiveScene;
@@ -49,7 +49,7 @@ char d3_SelectSceneContext(int index, char force)
             I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x84) = 0;
             I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0x80) = 0;
         }
-        I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa4) = g_fb98f4;
+        I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa4) = (int) d3_SceneRenderListHead;
         I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa8) = g_fb9598;
         if (I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa4) == 0xfb9280 && I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa8) == 0xfb9280) {
             I32(d3_Universes + d3_CurrentContextIndex * 0x3e0 + 0xa8) = 0;

@@ -7,7 +7,7 @@ typedef struct {
     char  pad_260[0x164];
 } SubformRow;
 
-extern SubformRow g_f8f128[];
+extern short g_f8f128[];
 extern int g_6ed938;
 extern int g_143fc50;
 extern int g_143fc54[];
@@ -28,9 +28,9 @@ int __cdecl fcn_005c06a0(int param_1, int param_2, int param_3, unsigned int par
     result = d2_ClearAndScrollSubform(param_1, param_2, param_3);
 
     fcn_005bd210(g_143fc50,
-                 (int)g_f8f128[g_6ed938].field_00 / 2,
+                 (int)((SubformRow*) g_f8f128)[g_6ed938].field_00 / 2,
                  8,
-                 ((int)g_f8f128[g_6ed938].field_00 / 2) * 2,
+                 ((int)((SubformRow*) g_f8f128)[g_6ed938].field_00 / 2) * 2,
                  0x55);
 
     if (param_4 > 0) {
@@ -54,8 +54,8 @@ int __cdecl fcn_005c06a0(int param_1, int param_2, int param_3, unsigned int par
 
     d2_EnableDialogItems(param_4, param_5);
 
-    g_f8f128[g_6ed938].field_240 = result;
-    g_f8f128[g_6ed938].field_25c = 0x70;
+    ((SubformRow*) g_f8f128)[g_6ed938].field_240 = result;
+    ((SubformRow*) g_f8f128)[g_6ed938].field_25c = 0x70;
 
     return 1;
 }

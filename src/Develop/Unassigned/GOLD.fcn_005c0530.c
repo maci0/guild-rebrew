@@ -1,7 +1,7 @@
 extern int g_6ed938;
 extern char *g_143fc38;
 extern int g_143fc3c[];
-extern short g_f8f128;
+extern short g_f8f128[];
 extern char g_f8f368[];
 extern int g_f8f384[];
 
@@ -26,7 +26,7 @@ int __cdecl fcn_005c0530(int param_1, int param_2, int param_3, unsigned int par
         return 0;
     }
     saved = d2_ClearAndScrollSubform(param_1, param_2, param_3);
-    half = *(short *)((char *)&g_f8f128 + g_6ed938 * 0x3c4) / 2;
+    half = *(short *)((char *)g_f8f128 + g_6ed938 * 0x3c4) / 2;
     io_FormatTextBuffer(buf, "%1N3", (int)*(unsigned short *)*param_5);
     dbl = half + half;
     fcn_005bd210(buf, half, 8, dbl, 0x55);

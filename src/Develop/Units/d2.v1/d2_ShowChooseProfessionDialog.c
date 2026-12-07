@@ -42,7 +42,6 @@ void d2_FreeWindowSlot(int);
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_CreateRadioGroup ((int (*)(int))0x46c480)
 #define d2_CurrentWindowId (*(int*)0x6ed938)
-#define d2_Controls (*(char**)0xf8f080)
 #define d2_DialogButtonAction (*(int*)0xf8a668)
 #define d2_DialogCloseRequested (*(int*)0x6f22a0)
 #define d2_CurrentElementId (*(int*)0x5fe710)
@@ -73,7 +72,6 @@ struct control {
     char tail[0x128];
 };
 
-extern char *d2_Controls;
 extern char *g_143a978[];
 extern int g_f8a668;
 extern int g_5fe710;

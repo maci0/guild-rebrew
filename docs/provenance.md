@@ -38621,3 +38621,7 @@ Fresh target comparisons confirmed RELOC for all 31 records whose verdict and si
 ## 2026-12-07: compile C with Wibo
 
 At the maintainer's request, CMake runs the pinned MSVC compiler through Wibo. Wine still supplies the native clock for PE links and export generation. A Wibo object comparison passed for SERVERDE 0x10013f80. Clean English SP5 and German Processor Pack builds matched both DLL references byte for byte with Rebrew 6.116.0. Client links are pending.
+
+## 2026-12-07: finish merging Gold scene and window declarations
+
+Reused main's named scene, render-list and texture storage. Matched the declaration views to their existing allocations and removed duplicate Gold link scaffold symbols. The window-field array view preserves the incoming 249-byte subform body. Removed an old profession-dialog macro that shadowed the canonical control declaration. Rechecked all three profession bindings as RELOC and compiled the touched client translation units with Wibo. The five-target data scan reports the same conflict counts as main. Kept the four reviewed scene-context assembly cores and refreshed their source fingerprint. Decision owner is the repository maintainer.

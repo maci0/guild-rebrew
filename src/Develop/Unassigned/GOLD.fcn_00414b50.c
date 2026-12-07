@@ -1,8 +1,8 @@
-extern unsigned char *g_fb9074;
-extern unsigned int g_fb9084;
+extern char *d3_TextureBank;
+extern unsigned int d3_TextureBankCount;
 extern int g_fe79c4;
 extern int g_633444;
-extern char *g_633738;
+extern int d3_CurrentFloor;
 extern char *g_5f35ec;
 extern unsigned char g_fd7c4c[];
 
@@ -28,8 +28,8 @@ void __cdecl fcn_00414b50(int param_1)
         m_FreeTracked((void *)*(int *)(param_1 + 0x38));
         *(int *)(param_1 + 0x38) = 0;
     }
-    p = g_fb9074;
-    for (; i < g_fb9084; i++) {
+    p = (unsigned char*) d3_TextureBank;
+    for (; i < d3_TextureBankCount; i++) {
         if (*(int *)(p + 0x40) > 0) {
             if (fcn_005eac10(&g_5f35ec, p, 3) == 0 && (p[0x68] & 2) == 0) {
                 if (g_fe79c4 == 0 && p[0x7d] > 8)
@@ -52,7 +52,7 @@ void __cdecl fcn_00414b50(int param_1)
         fp += 0x3e0;
         i++;
     } while ((int)fp < 0xfe744c);
-    if (g_633738 != 0)
-        d3_ReloadFloorTextureMipmaps(g_633738);
+    if (d3_CurrentFloor != 0)
+        d3_ReloadFloorTextureMipmaps((void*) d3_CurrentFloor);
     m_FreeTracked((void *)param_1);
 }

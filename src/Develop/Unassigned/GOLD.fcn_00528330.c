@@ -1,4 +1,4 @@
-extern int g_5fb5b0;
+extern int d3_ActiveScene;
 extern char g_770b82[];
 void __cdecl d3_VisitSceneObjectsUntilStopped(int, int, int, int, int);
 /* ADDRESS: GOLD 0x00528330 */
@@ -20,11 +20,11 @@ void __cdecl fcn_00528330(int param_1)
                 {
                     saved = *(int *)(*(int *)(param_1 + 0x61) + 0x1f0);
                     *(int *)(*(int *)(param_1 + 0x61) + 0x1f0) = 0;
-                    d3_VisitSceneObjectsUntilStopped(g_5fb5b0, *(int *)(param_1 + 0x61), 0x100, 0x5281c0, param_1);
+                    d3_VisitSceneObjectsUntilStopped(d3_ActiveScene, *(int *)(param_1 + 0x61), 0x100, 0x5281c0, param_1);
                     *(int *)(*(int *)(param_1 + 0x61) + 0x1f0) = saved;
                     return;
                 }
-                d3_VisitSceneObjectsUntilStopped(g_5fb5b0, *(int *)(param_1 + 0x61), 0x100, 0x5281c0, param_1);
+                d3_VisitSceneObjectsUntilStopped(d3_ActiveScene, *(int *)(param_1 + 0x61), 0x100, 0x5281c0, param_1);
             }
         }
     }

@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_fb9598, g_fb98f4;
+extern char *d3_SceneRenderListHead;
+extern int g_fb9598;
 
 /* ADDRESS: GOLD 0x004556d0 */
 void d3_UnlinkEffect(char* node)
@@ -21,7 +22,7 @@ void d3_UnlinkEffect(char* node)
 		*(int*) (prev + 0x318) = *(int*) (node + 0x318);
 	}
 	if (owner == d3_ActiveScene) {
-		g_fb98f4 = *(int*) (owner + 0xa4);
+		d3_SceneRenderListHead = *(char**) (owner + 0xa4);
 		g_fb9598 = *(int*) (owner + 0xa8);
 	}
 }

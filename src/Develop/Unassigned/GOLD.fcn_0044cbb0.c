@@ -1,4 +1,4 @@
-extern int g_5fbf78;
+extern unsigned int d3_ModelDetailMode;
 
 char * __cdecl d3_FindModelByName(char *);
 char __cdecl d3_FormatMeshAssetNames(char *, char *, int, char *, char *);
@@ -36,7 +36,7 @@ void __cdecl fcn_0044cbb0(char *param_1, int param_2, char *param_3)
         }
     }
 
-    if ((g_5fbf78 & 0x7f) == 1) {
+    if ((d3_ModelDetailMode & 0x7f) == 1) {
         for (n = 1, iVar3 = 0x198; n < 3; n++) {
             if (iVar3 >= 0x4c8)
                 return;

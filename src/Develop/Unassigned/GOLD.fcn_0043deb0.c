@@ -1,8 +1,8 @@
 extern int g_63349c;
 extern int g_633444;
-extern int g_5fb5b0;
+extern int d3_ActiveScene;
 extern int d3_CurrentTick;
-extern int g_633738;
+extern int d3_CurrentFloor;
 extern int g_633df8;
 
 void __cdecl fcn_005de7a2(char *buf, const char *fmt, ...);
@@ -15,17 +15,17 @@ char __cdecl fcn_0043deb0(int flags)
     char buf[256];
 
     fcn_005de7a2(buf, "iu %i %s (%i df: %i) -> %i",
-                 d3_CurrentTick, g_5fb5b0, g_633444, g_63349c, flags);
+                 d3_CurrentTick, d3_ActiveScene, g_633444, g_63349c, flags);
 
-    if ((flags & 2) != 0 && g_633738 != 0)
-        fcn_00441ea0(g_633738);
+    if ((flags & 2) != 0 && d3_CurrentFloor != 0)
+        fcn_00441ea0(d3_CurrentFloor);
 
     if ((flags & 1) != 0)
-        fcn_00438e60(g_5fb5b0, 0, 0x1ff, (void *)0x43dbc0);
+        fcn_00438e60(d3_ActiveScene, 0, 0x1ff, (void *)0x43dbc0);
 
     g_63349c = ~flags & 3;
 
-    if (g_63349c == 0 && g_633df8 != 0 && g_633738 == 0)
+    if (g_63349c == 0 && g_633df8 != 0 && d3_CurrentFloor == 0)
         fcn_0045e610(g_633df8, 0);
 
     return 1;

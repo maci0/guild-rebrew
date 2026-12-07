@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 extern int g_fc52f0;
 extern int d3_SceneRootSentinelTail;
-extern int g_fb98f4;
+extern char *d3_SceneRenderListHead;
 extern int g_fb9598;
 extern int d3_SceneRootSentinel;
 
@@ -44,7 +44,7 @@ char d3_VisitSceneObjectsUntilStopped(char* scene, char* node, unsigned int flag
 		if (scene == (char*) d3_ActiveScene) {
 			*(int*) (scene + 0x80) = g_fc52f0;
 			*(int*) (scene + 0x84) = d3_SceneRootSentinelTail;
-			*(int*) (scene + 0xa4) = g_fb98f4;
+			*(int*) (scene + 0xa4) = (int) d3_SceneRenderListHead;
 			*(int*) (scene + 0xa8) = g_fb9598;
 		}
 		for (n = *(char**) (scene + 0x80); n != 0 && n != (char*) &d3_SceneRootSentinel;

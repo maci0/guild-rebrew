@@ -17,10 +17,11 @@ typedef struct {
 extern Byte g_6f35c4, g_6f35c5, g_6f35c6, g_6f35c7;
 extern Byte g_6f35c8, g_6f35c9, g_6f35cb;
 extern Byte g_5f122c, g_6f25ac, g_63373c;
-extern unsigned int g_fb9260, g_fb91dc, g_5fbf78;
+extern unsigned int g_fb9260, g_fb91dc, d3_ModelDetailMode;
 extern int g_633444, g_6f35cc;
 extern unsigned char g_fd7c4c[];
-extern char *g_5fb5b0, *g_6f2308, *g_6f230c;
+extern int d3_ActiveScene;
+extern char *g_6f2308, *g_6f230c;
 extern float g_5fbd04, g_6f22d8;
 extern char g_fd7ba0[];
 extern Object *g_1468ae0[768];
@@ -71,8 +72,8 @@ void __cdecl fcn_005d5d90(void)
     }
 
     if (shadowSize != g_fb9260) {
-        d3_VisitSceneNodes(g_5fb5b0, 0, 64, d3_ClearObjectOverlayCoords);
-        d3_VisitSceneNodes(g_5fb5b0, 0, 64, d3_CleanupObjectAuxSlots);
+        d3_VisitSceneNodes((char*) d3_ActiveScene, 0, 64, d3_ClearObjectOverlayCoords);
+        d3_VisitSceneNodes((char*) d3_ActiveScene, 0, 64, d3_CleanupObjectAuxSlots);
         g_fb9260 = shadowSize;
         if (shadowSize >= g_fb91dc)
             g_fb9260 = g_fb91dc;
@@ -86,9 +87,9 @@ void __cdecl fcn_005d5d90(void)
     else if (modelOption == 1)
         modelDetail = 4;
 
-    if (modelDetail != g_5fbf78) {
+    if (modelDetail != d3_ModelDetailMode) {
         context = g_633444;
-        g_5fbf78 = modelDetail;
+        d3_ModelDetailMode = modelDetail;
         d3_SelectSceneContext(0, 0);
         fcn_0043e090(64, 3, 0);
         d3_SelectSceneContext(context, 0);

@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_fc52f0, g_fb98f4, g_fb9598;
+extern char *d3_SceneRenderListHead;
+extern int g_fc52f0, g_fb9598;
 extern float d3_ProjectionDist;
 extern char d3_SceneRootSentinel[];
 extern float flt_1;
@@ -32,7 +33,7 @@ char d3_VisitSceneNodes(char* scene, char* node, unsigned int flags, void (* cal
         if (scene == (char*) d3_ActiveScene) {
             *(int*) (scene + 0x80) = g_fc52f0;
             *(int*) (scene + 0x84) = (int) d3_SceneRootSentinelTail;
-            *(int*) (scene + 0xa4) = g_fb98f4;
+            *(int*) (scene + 0xa4) = (int) d3_SceneRenderListHead;
             *(int*) (scene + 0xa8) = g_fb9598;
         }
         p = *(char**) (scene + 0x80);
