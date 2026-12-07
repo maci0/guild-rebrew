@@ -2,15 +2,10 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char sb_LogBuffer[256];
-extern char str_sb_LoadEntry[13];
-extern char str_sb_LoadEntry_m_alloc_schlug_fehl_fuer_s[41];
-extern char str_Variation_s_loaded_MemUsed_is_now_d_bytes[47];
 
 extern int g_0063319c;
 extern volatile int g_006333cc;
 extern int g_6b7d70;
-extern int sb_WaveDriver;
-extern volatile int gm_GameTicks;
 extern int __cdecl sb_EnsureSampleMemory(int need);
 
 typedef struct {
@@ -120,7 +115,6 @@ int __cdecl sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)
 	return rc;
 }
 #else
-extern char str_rb[3];
 /* ADDRESS: GOLDTL 0x00422ad0 */
 /* ADDRESS: GOLDDE 0x0041f950 */
 int __cdecl sb_LoadEntry(char* a0, SB_LOAD_STATE* loadState)

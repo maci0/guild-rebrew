@@ -6,7 +6,6 @@ extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 extern int ahm_RecipePrototypeCount;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 extern struct VFS_DIR* vfs_RootDir;
-unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 
 /* ADDRESS: GOLDTL 0x004edae0 */
 /* ADDRESS: GOLDDE 0x004d9f30 */

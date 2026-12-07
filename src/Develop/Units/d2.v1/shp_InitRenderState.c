@@ -1,5 +1,3 @@
-extern int g_100ef80;
-extern int g_100f1bc;
 extern int shp_ShapeBlendMode;
 extern int shp_SuppressDraw;
 #if defined(REBREW_GOLD)

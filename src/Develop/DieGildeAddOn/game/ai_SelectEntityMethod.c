@@ -5,8 +5,8 @@ typedef struct {
     int rest[3];
 } Position;
 
-typedef int (__cdecl *RateMethod)(float *, float *, int, unsigned char *, int, Position *, Position *);
-typedef int (__cdecl *PickMethod)(int, unsigned char *, int, Position *, Position *);
+typedef int (*RateMethod)(float *, float *, int, unsigned char *, int, Position *, Position *);
+typedef int (*PickMethod)(int, unsigned char *, int, Position *, Position *);
 
 typedef struct {
     unsigned char kind;
@@ -24,7 +24,7 @@ extern unsigned char g_100af9c[];
 
 /* ADDRESS: GOLDDE 0x00483c40 */
 /* ADDRESS: GOLDTL 0x00495180 */
-int __cdecl ai_SelectEntityMethod(int entityId)
+int ai_SelectEntityMethod(int entityId)
 {
     Position secondPos;
     Position firstPos;

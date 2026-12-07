@@ -1,13 +1,13 @@
 extern char g_773d75;
 
-char * __cdecl gm_LookupEntityRecordById(int id);
-int __cdecl gm_GetSeasonTreasury(char *entity, char season);
-void __cdecl cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
-void __cdecl he_FreeAction(void *action);
-float __cdecl gm_ApplyEntityHealthDelta(unsigned short id, int delta);
+char * gm_LookupEntityRecordById(int id);
+int gm_GetSeasonTreasury(char *entity, char season);
+void cm_RequestMoveCredits(int a1, int a2, char a3, int a4);
+void he_FreeAction(void *action);
+float gm_ApplyEntityHealthDelta(unsigned short id, int delta);
 /* ADDRESS: GOLDDE 0x0055ffe0 */
 /* ADDRESS: GOLDTL 0x0057a180 */
-void __cdecl he_RunDeathPactCollection(char *action)
+void he_RunDeathPactCollection(char *action)
 {
     int *p;
     int i;

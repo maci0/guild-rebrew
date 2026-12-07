@@ -3,7 +3,6 @@
 
 
 #if defined(REBREW_GOLD)
-extern char d3_NegPi[];
 
 extern float g_5eb788;
 extern float g_5eb7d8;

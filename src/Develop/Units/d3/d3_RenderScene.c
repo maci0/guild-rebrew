@@ -35,7 +35,6 @@ extern int g_fb9904, g_fb9908;
 extern float g_fc5338, g_fc5344, g_fc5340, g_fc29bc;
 extern int g_633470, g_633488, g_633474, g_633484, g_633478, g_63347c, g_633480;
 extern int g_fc2dcc, g_fe75b0, g_fc7b60, g_fc2dc4, g_fe75b4, g_fc2dc0;
-char d3_VisitSceneObjectsUntilStopped(char *, char *, unsigned int, char (*)(char *, void *), void *);
 /* ADDRESS: GOLD 0x0043e200 */
 void d3_RenderScene(unsigned int pass, int overlay)
 {

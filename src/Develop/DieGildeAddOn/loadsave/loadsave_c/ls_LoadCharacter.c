@@ -5,7 +5,6 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* ch_ActionQueuePool;
-extern int d3_CurrentContextIndex;
 extern int vfs_RootDir;
 extern char s_675504[];
 extern char s_6a24a8[];
@@ -34,7 +33,6 @@ extern int ch_AttachTransport(void*, void*);
 extern void ch_SetVisible(void*, int);
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 extern unsigned char g_entity_base[];
-extern char gm_EntitySlotTable[];
 extern int d3_SelectSceneContext(int, int);
 extern unsigned short* gm_StartFilteredEntitySearch(int, ...);
 extern int init_EnsureObjektSceneContext(char*);

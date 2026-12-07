@@ -29,9 +29,7 @@ extern float flt_100_0;
 extern float g_665370;
 extern float g_66430c;
 extern float g_6628ac;
-extern double dbl_0_5;
 extern double dbl_25_0;
-extern float flt_0_75;
 
 int gm_RandomMod(unsigned short);
 double gm_RandomFloat01(void);

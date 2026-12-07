@@ -7,16 +7,11 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-extern int d3_CurrentContextIndex;
 extern char* lpObjektePROT;
 extern char gm_InWorldHud;
 extern int d2_SceneOverlayModalCount;
-extern int main_LoopFlags;
 extern char gm_ClientModeFlags;
-extern char init_SceneContextIndices[];
 extern char d3_Universes[];
-extern int d3_ActiveScene;
-extern int d3_CurrentFloor;
 extern char s_67d67c[];
 extern char s_6a1c1c[];
 extern char s_6a1c30[];

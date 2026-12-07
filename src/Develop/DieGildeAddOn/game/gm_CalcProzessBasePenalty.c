@@ -1,9 +1,9 @@
 extern float flt_1_0;
 extern float flt_0_5;
 
-double __cdecl fcn_0064fbd8(double);
-int __cdecl gm_LookupEntityRecordById(int);
-int __cdecl gm_HasActiveSpecialObject(int, int);
+double fcn_0064fbd8(double);
+int gm_LookupEntityRecordById(int);
+int gm_HasActiveSpecialObject(int, int);
 
 typedef struct Action {
     int field_00;
@@ -14,7 +14,7 @@ typedef struct Action {
 
 /* ADDRESS: GOLDDE 0x00482a30 */
 /* ADDRESS: GOLDTL 0x00493be0 */
-int __cdecl gm_CalcProzessBasePenalty(Action *action)
+int gm_CalcProzessBasePenalty(Action *action)
 {
     float f;
     float frac;

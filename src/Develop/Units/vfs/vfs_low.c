@@ -37,7 +37,6 @@ void vfs_WriteDword(int, int);
 #define stream_write vfs_WriteInt32
 #endif
 void vfs_WriteInt(int, int);
-void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root);
 void vfs_fseek(void* f, int off, int whence);
 void* m_alloc(int size, const char* tag);
 void m_FreeTracked(void* p);
