@@ -6,7 +6,7 @@ int __cdecl vfs_ReadByte(int stream, void *buffer);
 int __cdecl vfs_ReadDword(int stream, void *buffer);
 int __cdecl CloseVfsStream(int stream);
 /* ADDRESS: GOLD 0x004506e0 */
-unsigned char __cdecl fcn_004506e0(char *filename)
+unsigned char __cdecl vfs_IsVersion2File(char *filename)
 {
     int header;
     int value;

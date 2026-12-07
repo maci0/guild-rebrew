@@ -31,7 +31,7 @@ extern char *g_143a614, *g_143a63c, *g_144abf4;
 
 int __cdecl d2_SetForm(int form, int index);
 void __cdecl io_AppendText(const char *text);
-Player *__cdecl fcn_004cd5e0(int id);
+Player *__cdecl d3_GetSceneById(int id);
 int __cdecl d2_AddElementToWindow(short x, short y, int image, int window);
 int __cdecl fcn_005de7a2(char *out, const char *format, ...);
 void __cdecl d2_ShowTxt(short x, short y, const char *text, int window);
@@ -51,7 +51,7 @@ void __cdecl fcn_0058b070(void)
     io_AppendText(g_602548);
     i = 0;
     do {
-        player = fcn_004cd5e0(g_6f267c[i + 1]);
+        player = d3_GetSceneById(g_6f267c[i + 1]);
         if (player != 0) {
             index = d2_AddElementToWindow(5, y, player->icon + 0x59a, g_6ed938);
             label = player->flag == 0 ? g_143a614 : g_143a63c;

@@ -32,7 +32,7 @@ extern char *g_143b3d8[];
 extern char *g_144abe0;
 extern char *g_144abe4;
 
-extern SceneEntry *__cdecl fcn_004cd5e0(int);
+extern SceneEntry *__cdecl d3_GetSceneById(int);
 extern int __cdecl d2_SetForm(int, int);
 extern void __cdecl io_AppendText(const char *);
 extern int __cdecl d2_AddElementToWindow(short, short, int, int);
@@ -50,7 +50,7 @@ void __cdecl fcn_0058ae70(void)
     register int lineHeight;
     const char *value;
 
-    scene = fcn_004cd5e0(g_6f267c[g_6f5ea0 + 1]);
+    scene = d3_GetSceneById(g_6f267c[g_6f5ea0 + 1]);
     if (scene != 0)
         g_6f5e2c = scene->image;
 

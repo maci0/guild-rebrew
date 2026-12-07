@@ -724249,11 +724249,11 @@ changed_at = "2026-11-14T15:06:48.317589+00:00"
 updated_by = "test"
 ["GOLD.0x0043db30"]
 size = 130
-updated_by = "test"
-updated_at = "2026-12-06T08:50:58+00:00"
-file = "src/Develop/Unassigned/GOLD.fcn_0043db30.c"
-name = "fcn_0043db30"
-symbol = "_fcn_0043db30"
+updated_by = "rehome"
+updated_at = "2026-12-07T09:15:26+00:00"
+file = "src/Develop/Unassigned/d3_SetSceneVisitFlags.c"
+name = "d3_SetSceneVisitFlags"
+symbol = "_d3_SetSceneVisitFlags"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 97.43589743589743
@@ -731967,11 +731967,11 @@ symbol = "_ch_QueueTakeObjectLeft"
 kind = "FUNCTION"
 ["GOLD.0x004506e0"]
 size = 161
-updated_by = "test"
-updated_at = "2026-12-06T09:01:41+00:00"
-file = "src/Develop/Unassigned/GOLD.fcn_004506e0.c"
-name = "fcn_004506e0"
-symbol = "_fcn_004506e0"
+updated_by = "rehome"
+updated_at = "2026-12-07T09:15:26+00:00"
+file = "src/Develop/Unassigned/vfs_IsVersion2File.c"
+name = "vfs_IsVersion2File"
+symbol = "_vfs_IsVersion2File"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 98.38709677419355
@@ -882716,12 +882716,12 @@ measured_at = "2026-10-23T09:58:13+00:00"
 
 ["GOLD.0x0044f760".binding_history.replacement]
 ["GOLD.0x004cd5e0"]
-updated_by = "test"
-updated_at = "2026-12-06T16:47:56+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-07T09:15:26+00:00"
 size = 5
-file = "src/Develop/Unassigned/GOLD.fcn_004cd5e0.c"
-name = "fcn_004cd5e0"
-symbol = "_fcn_004cd5e0"
+file = "src/Develop/Unassigned/d3_GetSceneById.c"
+name = "d3_GetSceneById"
+symbol = "_d3_GetSceneById"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 100.0
