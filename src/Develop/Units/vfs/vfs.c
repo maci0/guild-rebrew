@@ -137,7 +137,11 @@ typedef struct VFS_DIR {
 	char loaded;
 } VFS_DIR;
 
+#if defined(REBREW_SERVER)
+extern VFS_DIR* g_vfs_root;
+#else
 extern void* vfs_RootDir;
+#endif
 extern char g_vfs_item_pool[];
 
 VFS_FILE* vfs_FindFile(const char* name, VFS_DIR* dir, VFS_DIR** found_dir, char recurse);

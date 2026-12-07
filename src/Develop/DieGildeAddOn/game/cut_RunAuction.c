@@ -292,7 +292,7 @@ void cut_RunAuction(int* arg)
 					break;
 				}
 			}
-			cur = gm_GameTime;
+			cur = gm_GameTime.a;
 			cm_BeginPacketFieldDelta((char*) building, *(int*) ((char*) building + 1));
 			cm_AppendPacketFieldDelta(4, 1, 0x69, &done);
 			cm_AppendPacketFieldDelta(4, 1, 0x6d, &cur);

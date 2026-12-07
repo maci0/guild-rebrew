@@ -94,7 +94,7 @@ extern unsigned int g_crc_table[256]; /* 0x100241A0 */
 extern const unsigned char g_rdata_restore[]; /* 0x100252E8 */
 extern double g_const_2; /* 0x10025688 */
 /* ADDRESS: SERVER 0x100256a4 */
-extern float g_color_scale; /* 0x100256A4 */
+extern const float g_color_scale; /* 0x100256A4 */
 extern float g_const_neg_1_0f; /* 0x100256A8 */
 extern double g_const_0_001; /* 0x100256D0 */
 /* ADDRESS: SERVER 0x10025718 */

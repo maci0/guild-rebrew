@@ -21,6 +21,7 @@ extern int cm_SessionQuitEntityId;
 
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
 extern char* nt_RecvBuffer;
+extern volatile int gm_GameTicks;
 extern unsigned int cm_NextLocalTickDeadline;
 
 

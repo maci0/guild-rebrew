@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+extern float flt_1_0;
 extern float flt_neg_14400_0;
 
 

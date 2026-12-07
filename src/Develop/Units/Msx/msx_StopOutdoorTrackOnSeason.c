@@ -4,6 +4,7 @@
 #include "Develop/client_types.h"
 #include "Develop/Units/Msx/id_group.h"
 
+extern volatile int gm_GameTicks;
 extern char gm_InWorldHud;
 extern float msx_MusicFrequency;
 extern float flt_0_0;
