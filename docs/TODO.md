@@ -11,8 +11,9 @@ reference binaries or raw builds, so accounted `.text` and raw-byte scores
 are absent here.
 
 The English server remains byte-identical to its reference (286,720 bytes,
-652 of 652 data comparisons verified). The German server also matches its
-249 functions. [Server gate](build.md) · [Client comparison](../stubs/README.md)
+652 of 652 data comparisons verified). The German server matches 248 of its
+249 functions (one `SIZE_MISMATCH` remains) and 775 of 775 data comparisons.
+[Server gate](build.md) · [Client comparison](../stubs/README.md)
 
 `uv run --frozen rebrew lint --all-targets --json` (Rebrew 6.116.0) reported
 5,301 files passed per target with zero errors. Warnings here are W031
