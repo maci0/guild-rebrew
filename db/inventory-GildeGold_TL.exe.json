@@ -27047,8 +27047,31 @@
   },
   {
     "va": 6075638,
-    "size": 119,
-    "name": "fcn.005cb4f6"
+    "size": 67,
+    "name": "fcn.005cb4f6",
+    "extent_history": [
+      {
+        "old_size": 119,
+        "new_size": 67,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:04:15.987218+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6075705,
+    "size": 52,
+    "name": "fcn.005cb539",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 52,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:04:15.987218+00:00"
+      }
+    ]
   },
   {
     "va": 6075763,
@@ -27057,8 +27080,31 @@
   },
   {
     "va": 6075805,
-    "size": 181,
-    "name": "fcn.005cb59d"
+    "size": 174,
+    "name": "fcn.005cb59d",
+    "extent_history": [
+      {
+        "old_size": 181,
+        "new_size": 174,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:04:49.894208+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6075979,
+    "size": 7,
+    "name": "fcn.005cb64b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 7,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:04:49.894208+00:00"
+      }
+    ]
   },
   {
     "va": 6076021,
@@ -27097,8 +27143,31 @@
   },
   {
     "va": 6076715,
-    "size": 253,
-    "name": "fcn.005cb92b"
+    "size": 240,
+    "name": "fcn.005cb92b",
+    "extent_history": [
+      {
+        "old_size": 253,
+        "new_size": 240,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:05:23.871662+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6076955,
+    "size": 13,
+    "name": "fcn.005cba1b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:05:23.871662+00:00"
+      }
+    ]
   },
   {
     "va": 6076968,
@@ -27127,73 +27196,423 @@
   },
   {
     "va": 6077551,
-    "size": 132,
-    "name": "fcn.005cbc6f"
+    "size": 119,
+    "name": "fcn.005cbc6f",
+    "extent_history": [
+      {
+        "old_size": 132,
+        "new_size": 119,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:05:58.114347+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6077670,
+    "size": 13,
+    "name": "fcn.005cbce6",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:05:58.114347+00:00"
+      }
+    ]
   },
   {
     "va": 6077683,
-    "size": 172,
-    "name": "fcn.005cbcf3"
+    "size": 159,
+    "name": "fcn.005cbcf3",
+    "extent_history": [
+      {
+        "old_size": 172,
+        "new_size": 159,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:06:32.494473+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6077842,
+    "size": 13,
+    "name": "fcn.005cbd92",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:06:32.494473+00:00"
+      }
+    ]
   },
   {
     "va": 6077855,
-    "size": 215,
-    "name": "fcn.005cbd9f"
+    "size": 202,
+    "name": "fcn.005cbd9f",
+    "extent_history": [
+      {
+        "old_size": 215,
+        "new_size": 202,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:07:07.574053+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6078057,
+    "size": 13,
+    "name": "fcn.005cbe69",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:07:07.574053+00:00"
+      }
+    ]
   },
   {
     "va": 6078076,
-    "size": 579,
-    "name": "fcn.005cbe7c"
+    "size": 566,
+    "name": "fcn.005cbe7c",
+    "extent_history": [
+      {
+        "old_size": 579,
+        "new_size": 566,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:07:41.344227+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6078642,
+    "size": 13,
+    "name": "fcn.005cc0b2",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:07:41.344227+00:00"
+      }
+    ]
   },
   {
     "va": 6078655,
-    "size": 128,
-    "name": "fcn.005cc0bf"
+    "size": 6,
+    "name": "fcn.005cc0bf",
+    "extent_history": [
+      {
+        "old_size": 128,
+        "new_size": 6,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:08:15.413680+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6078661,
+    "size": 109,
+    "name": "fcn.005cc0c5",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 109,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:08:15.413680+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6078770,
+    "size": 13,
+    "name": "fcn.005cc132",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:08:15.413680+00:00"
+      }
+    ]
   },
   {
     "va": 6078783,
-    "size": 579,
-    "name": "fcn.005cc13f"
+    "size": 566,
+    "name": "fcn.005cc13f",
+    "extent_history": [
+      {
+        "old_size": 579,
+        "new_size": 566,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:08:48.876142+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6079349,
+    "size": 13,
+    "name": "fcn.005cc375",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:08:48.876142+00:00"
+      }
+    ]
   },
   {
     "va": 6079368,
-    "size": 955,
-    "name": "fcn.005cc388"
+    "size": 909,
+    "name": "fcn.005cc388",
+    "extent_history": [
+      {
+        "old_size": 955,
+        "new_size": 909,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:09:23.021104+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6080277,
+    "size": 46,
+    "name": "fcn.005cc715",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 46,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:09:23.021104+00:00"
+      }
+    ]
   },
   {
     "va": 6080323,
-    "size": 138,
-    "name": "fcn.005cc743"
+    "size": 92,
+    "name": "fcn.005cc743",
+    "extent_history": [
+      {
+        "old_size": 138,
+        "new_size": 92,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:10:03.406105+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6080415,
+    "size": 46,
+    "name": "fcn.005cc79f",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 46,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:10:03.406105+00:00"
+      }
+    ]
   },
   {
     "va": 6080461,
-    "size": 126,
-    "name": "fcn.005cc7cd"
+    "size": 6,
+    "name": "fcn.005cc7cd",
+    "extent_history": [
+      {
+        "old_size": 126,
+        "new_size": 6,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:10:36.808154+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6080467,
+    "size": 92,
+    "name": "fcn.005cc7d3",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 92,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:10:36.808154+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6080559,
+    "size": 28,
+    "name": "fcn.005cc82f",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 28,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:10:36.808154+00:00"
+      }
+    ]
   },
   {
     "va": 6080593,
-    "size": 150,
-    "name": "fcn.005cc851"
+    "size": 122,
+    "name": "fcn.005cc851",
+    "extent_history": [
+      {
+        "old_size": 150,
+        "new_size": 122,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:11:10.338767+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6080715,
+    "size": 28,
+    "name": "fcn.005cc8cb",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 28,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:11:10.338767+00:00"
+      }
+    ]
   },
   {
     "va": 6080743,
-    "size": 151,
-    "name": "fcn.005cc8e7"
+    "size": 123,
+    "name": "fcn.005cc8e7",
+    "extent_history": [
+      {
+        "old_size": 151,
+        "new_size": 123,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:11:45.764076+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6080866,
+    "size": 28,
+    "name": "fcn.005cc962",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 28,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:11:45.764076+00:00"
+      }
+    ]
   },
   {
     "va": 6080894,
-    "size": 156,
-    "name": "fcn.005cc97e"
+    "size": 124,
+    "name": "fcn.005cc97e",
+    "extent_history": [
+      {
+        "old_size": 156,
+        "new_size": 124,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:12:20.004711+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6081018,
+    "size": 32,
+    "name": "fcn.005cc9fa",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 32,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:12:20.004711+00:00"
+      }
+    ]
   },
   {
     "va": 6081050,
-    "size": 271,
-    "name": "fcn.005cca1a"
+    "size": 258,
+    "name": "fcn.005cca1a",
+    "extent_history": [
+      {
+        "old_size": 271,
+        "new_size": 258,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:12:53.762864+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6081308,
+    "size": 13,
+    "name": "fcn.005ccb1c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:12:53.762864+00:00"
+      }
+    ]
   },
   {
     "va": 6081327,
-    "size": 272,
-    "name": "fcn.005ccb2f"
+    "size": 226,
+    "name": "fcn.005ccb2f",
+    "extent_history": [
+      {
+        "old_size": 272,
+        "new_size": 226,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:13:27.215489+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6081553,
+    "size": 46,
+    "name": "fcn.005ccc11",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 46,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:13:27.215489+00:00"
+      }
+    ]
   },
   {
     "va": 6081599,
@@ -27227,33 +27646,185 @@
   },
   {
     "va": 6082254,
-    "size": 170,
-    "name": "fcn.005ccece"
+    "size": 157,
+    "name": "fcn.005ccece",
+    "extent_history": [
+      {
+        "old_size": 170,
+        "new_size": 157,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:14:02.079191+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6082411,
+    "size": 13,
+    "name": "fcn.005ccf6b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:14:02.079191+00:00"
+      }
+    ]
   },
   {
     "va": 6082424,
-    "size": 340,
-    "name": "fcn.005ccf78"
+    "size": 308,
+    "name": "fcn.005ccf78",
+    "extent_history": [
+      {
+        "old_size": 340,
+        "new_size": 308,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:14:35.467166+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6082732,
+    "size": 32,
+    "name": "fcn.005cd0ac",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 32,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:14:35.467166+00:00"
+      }
+    ]
   },
   {
     "va": 6082764,
-    "size": 138,
-    "name": "fcn.005cd0cc"
+    "size": 92,
+    "name": "fcn.005cd0cc",
+    "extent_history": [
+      {
+        "old_size": 138,
+        "new_size": 92,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:15:09.524942+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6082856,
+    "size": 46,
+    "name": "fcn.005cd128",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 46,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:15:09.524942+00:00"
+      }
+    ]
   },
   {
     "va": 6082908,
-    "size": 230,
-    "name": "fcn.005cd15c"
+    "size": 217,
+    "name": "fcn.005cd15c",
+    "extent_history": [
+      {
+        "old_size": 230,
+        "new_size": 217,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:15:43.209080+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6083125,
+    "size": 13,
+    "name": "fcn.005cd235",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:15:43.209080+00:00"
+      }
+    ]
   },
   {
     "va": 6083138,
-    "size": 169,
-    "name": "fcn.005cd242"
+    "size": 6,
+    "name": "fcn.005cd242",
+    "extent_history": [
+      {
+        "old_size": 169,
+        "new_size": 6,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:16:17.410746+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6083144,
+    "size": 150,
+    "name": "fcn.005cd248",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 150,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:16:17.410746+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6083294,
+    "size": 13,
+    "name": "fcn.005cd2de",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:16:17.410746+00:00"
+      }
+    ]
   },
   {
     "va": 6083307,
-    "size": 198,
-    "name": "fcn.005cd2eb"
+    "size": 185,
+    "name": "fcn.005cd2eb",
+    "extent_history": [
+      {
+        "old_size": 198,
+        "new_size": 185,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:16:52.415015+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6083492,
+    "size": 13,
+    "name": "fcn.005cd3a4",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:16:52.415015+00:00"
+      }
+    ]
   },
   {
     "va": 6083511,
@@ -27267,8 +27838,31 @@
   },
   {
     "va": 6083829,
-    "size": 191,
-    "name": "fcn.005cd4f5"
+    "size": 155,
+    "name": "fcn.005cd4f5",
+    "extent_history": [
+      {
+        "old_size": 191,
+        "new_size": 155,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:17:11.146085+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6083984,
+    "size": 36,
+    "name": "fcn.005cd590",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 36,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:17:11.146085+00:00"
+      }
+    ]
   },
   {
     "va": 6084026,
@@ -27297,28 +27891,157 @@
   },
   {
     "va": 6084446,
-    "size": 152,
-    "name": "fcn.005cd75e"
+    "size": 139,
+    "name": "fcn.005cd75e",
+    "extent_history": [
+      {
+        "old_size": 152,
+        "new_size": 139,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:17:44.747151+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6084585,
+    "size": 13,
+    "name": "fcn.005cd7e9",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:17:44.747151+00:00"
+      }
+    ]
   },
   {
     "va": 6084604,
-    "size": 177,
-    "name": "fcn.005cd7fc"
+    "size": 164,
+    "name": "fcn.005cd7fc",
+    "extent_history": [
+      {
+        "old_size": 177,
+        "new_size": 164,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:18:19.373308+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6084768,
+    "size": 13,
+    "name": "fcn.005cd8a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:18:19.373308+00:00"
+      }
+    ]
   },
   {
     "va": 6084781,
-    "size": 175,
-    "name": "fcn.005cd8ad"
+    "size": 162,
+    "name": "fcn.005cd8ad",
+    "extent_history": [
+      {
+        "old_size": 175,
+        "new_size": 162,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:18:52.490191+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6084943,
+    "size": 13,
+    "name": "fcn.005cd94f",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:18:52.490191+00:00"
+      }
+    ]
   },
   {
     "va": 6084956,
-    "size": 75,
-    "name": "fcn.005cd95c"
+    "size": 6,
+    "name": "fcn.005cd95c",
+    "extent_history": [
+      {
+        "old_size": 75,
+        "new_size": 6,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:19:27.356825+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6084962,
+    "size": 56,
+    "name": "fcn.005cd962",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 56,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:19:27.356825+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6085018,
+    "size": 13,
+    "name": "fcn.005cd99a",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:19:27.356825+00:00"
+      }
+    ]
   },
   {
     "va": 6085037,
-    "size": 175,
-    "name": "fcn.005cd9ad"
+    "size": 162,
+    "name": "fcn.005cd9ad",
+    "extent_history": [
+      {
+        "old_size": 175,
+        "new_size": 162,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:20:01.672107+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6085199,
+    "size": 13,
+    "name": "fcn.005cda4f",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:20:01.672107+00:00"
+      }
+    ]
   },
   {
     "va": 6085218,
@@ -27387,8 +28110,31 @@
   },
   {
     "va": 6088135,
-    "size": 1177,
-    "name": "fcn.005ce5c7"
+    "size": 191,
+    "name": "fcn.005ce5c7",
+    "extent_history": [
+      {
+        "old_size": 1177,
+        "new_size": 191,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:20:36.268536+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6088326,
+    "size": 986,
+    "name": "fcn.005ce686",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 986,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:20:36.268536+00:00"
+      }
+    ]
   },
   {
     "va": 6089312,
@@ -27492,8 +28238,45 @@
   },
   {
     "va": 6091163,
-    "size": 82,
-    "name": "fcn.005cf19b"
+    "size": 42,
+    "name": "fcn.005cf19b",
+    "extent_history": [
+      {
+        "old_size": 82,
+        "new_size": 42,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:21:40.277306+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6091205,
+    "size": 35,
+    "name": "fcn.005cf1c5",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 35,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:21:40.277306+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6091240,
+    "size": 5,
+    "name": "fcn.005cf1e8",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 5,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:21:40.277306+00:00"
+      }
+    ]
   },
   {
     "va": 6091245,
@@ -27527,18 +28310,115 @@
   },
   {
     "va": 6091465,
-    "size": 51,
-    "name": "fcn.005cf2c9"
+    "size": 16,
+    "name": "fcn.005cf2c9",
+    "extent_history": [
+      {
+        "old_size": 51,
+        "new_size": 16,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:22:33.247869+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6091481,
+    "size": 35,
+    "name": "fcn.005cf2d9",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 35,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:22:33.247869+00:00"
+      }
+    ]
   },
   {
     "va": 6091516,
-    "size": 64,
-    "name": "fcn.005cf2fc"
+    "size": 16,
+    "name": "fcn.005cf2fc",
+    "extent_history": [
+      {
+        "old_size": 64,
+        "new_size": 16,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:22:56.652655+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6091532,
+    "size": 48,
+    "name": "fcn.005cf30c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 48,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:22:56.652655+00:00"
+      }
+    ]
   },
   {
     "va": 6091580,
-    "size": 250,
-    "name": "fcn.005cf33c"
+    "size": 110,
+    "name": "fcn.005cf33c",
+    "extent_history": [
+      {
+        "old_size": 250,
+        "new_size": 110,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:23:19.293349+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6091690,
+    "size": 38,
+    "name": "fcn.005cf3aa",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 38,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:23:19.293349+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6091728,
+    "size": 38,
+    "name": "fcn.005cf3d0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 38,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:23:19.293349+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6091766,
+    "size": 64,
+    "name": "fcn.005cf3f6",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 64,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:23:19.293349+00:00"
+      }
+    ]
   },
   {
     "va": 6091830,
@@ -27552,8 +28432,31 @@
   },
   {
     "va": 6091895,
-    "size": 34,
-    "name": "fcn.005cf477"
+    "size": 31,
+    "name": "fcn.005cf477",
+    "extent_history": [
+      {
+        "old_size": 34,
+        "new_size": 31,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:24:00.721936+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6091926,
+    "size": 3,
+    "name": "fcn.005cf496",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:24:00.721936+00:00"
+      }
+    ]
   },
   {
     "va": 6091929,
@@ -27857,8 +28760,31 @@
   },
   {
     "va": 6103409,
-    "size": 313,
-    "name": "fcn.005d2171"
+    "size": 294,
+    "name": "fcn.005d2171",
+    "extent_history": [
+      {
+        "old_size": 313,
+        "new_size": 294,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:24:49.735275+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6103703,
+    "size": 19,
+    "name": "fcn.005d2297",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 19,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:24:49.735275+00:00"
+      }
+    ]
   },
   {
     "va": 6103722,
@@ -27997,8 +28923,45 @@
   },
   {
     "va": 6113865,
-    "size": 2122,
-    "name": "fcn.005d4a49"
+    "size": 352,
+    "name": "fcn.005d4a49",
+    "extent_history": [
+      {
+        "old_size": 2122,
+        "new_size": 352,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:25:33.218828+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6114217,
+    "size": 627,
+    "name": "fcn.005d4ba9",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 627,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:25:33.218828+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6114844,
+    "size": 1143,
+    "name": "fcn.005d4e1c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1143,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:25:33.218828+00:00"
+      }
+    ]
   },
   {
     "va": 6115987,
@@ -28012,8 +28975,31 @@
   },
   {
     "va": 6116481,
-    "size": 809,
-    "name": "fcn.005d5481"
+    "size": 352,
+    "name": "fcn.005d5481",
+    "extent_history": [
+      {
+        "old_size": 809,
+        "new_size": 352,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:26:40.995148+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6116833,
+    "size": 457,
+    "name": "fcn.005d55e1",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 457,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:26:40.995148+00:00"
+      }
+    ]
   },
   {
     "va": 6117290,
@@ -28092,8 +29078,31 @@
   },
   {
     "va": 6129332,
-    "size": 539,
-    "name": "fcn.005d86b4"
+    "size": 121,
+    "name": "fcn.005d86b4",
+    "extent_history": [
+      {
+        "old_size": 539,
+        "new_size": 121,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:27:06.332555+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6129453,
+    "size": 418,
+    "name": "fcn.005d872d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 418,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:27:06.332555+00:00"
+      }
+    ]
   },
   {
     "va": 6129871,
@@ -28257,8 +29266,73 @@
   },
   {
     "va": 6136584,
-    "size": 285,
-    "name": "fcn.005da308"
+    "size": 117,
+    "name": "fcn.005da308",
+    "extent_history": [
+      {
+        "old_size": 285,
+        "new_size": 117,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:27:24.793468+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6136701,
+    "size": 38,
+    "name": "fcn.005da37d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 38,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:27:24.793468+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6136739,
+    "size": 43,
+    "name": "fcn.005da3a3",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 43,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:27:24.793468+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6136782,
+    "size": 63,
+    "name": "fcn.005da3ce",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 63,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:27:24.793468+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6136845,
+    "size": 24,
+    "name": "fcn.005da40d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 24,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:27:24.793468+00:00"
+      }
+    ]
   },
   {
     "va": 6136918,
@@ -28272,8 +29346,31 @@
   },
   {
     "va": 6138026,
-    "size": 1194,
-    "name": "fcn.005da8aa"
+    "size": 215,
+    "name": "fcn.005da8aa",
+    "extent_history": [
+      {
+        "old_size": 1194,
+        "new_size": 215,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:28:58.736226+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6138241,
+    "size": 979,
+    "name": "fcn.005da981",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 979,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:28:58.736226+00:00"
+      }
+    ]
   },
   {
     "va": 6139220,
@@ -28297,8 +29394,31 @@
   },
   {
     "va": 6140119,
-    "size": 126,
-    "name": "fcn.005db0d7"
+    "size": 118,
+    "name": "fcn.005db0d7",
+    "extent_history": [
+      {
+        "old_size": 126,
+        "new_size": 118,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:30:01.632394+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6140237,
+    "size": 8,
+    "name": "fcn.005db14d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 8,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:30:01.632394+00:00"
+      }
+    ]
   },
   {
     "va": 6140271,
@@ -28307,8 +29427,31 @@
   },
   {
     "va": 6140342,
-    "size": 70,
-    "name": "fcn.005db1b6"
+    "size": 39,
+    "name": "fcn.005db1b6",
+    "extent_history": [
+      {
+        "old_size": 70,
+        "new_size": 39,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:30:51.634477+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6140381,
+    "size": 31,
+    "name": "fcn.005db1dd",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 31,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:30:51.634477+00:00"
+      }
+    ]
   },
   {
     "va": 6140412,
@@ -28317,8 +29460,31 @@
   },
   {
     "va": 6140430,
-    "size": 267,
-    "name": "fcn.005db20e"
+    "size": 202,
+    "name": "fcn.005db20e",
+    "extent_history": [
+      {
+        "old_size": 267,
+        "new_size": 202,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:31:28.388699+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6140632,
+    "size": 65,
+    "name": "fcn.005db2d8",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 65,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:31:28.388699+00:00"
+      }
+    ]
   },
   {
     "va": 6140697,
@@ -28397,8 +29563,31 @@
   },
   {
     "va": 6143250,
-    "size": 769,
-    "name": "fcn.005dbd12"
+    "size": 740,
+    "name": "fcn.005dbd12",
+    "extent_history": [
+      {
+        "old_size": 769,
+        "new_size": 740,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:32:37.976039+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6143990,
+    "size": 29,
+    "name": "fcn.005dbff6",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 29,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:32:37.976039+00:00"
+      }
+    ]
   },
   {
     "va": 6144019,
@@ -28502,13 +29691,31 @@
   },
   {
     "va": 6153722,
-    "size": 322,
-    "name": "fcn.005de5fa"
+    "size": 278,
+    "name": "fcn.005de5fa",
+    "extent_history": [
+      {
+        "old_size": 322,
+        "new_size": 278,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:33:22.432027+00:00"
+      }
+    ]
   },
   {
     "va": 6154000,
-    "size": 56,
-    "name": "fcn.005de710"
+    "size": 44,
+    "name": "fcn.005de710",
+    "extent_history": [
+      {
+        "old_size": 56,
+        "new_size": 44,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:33:22.432027+00:00"
+      }
+    ]
   },
   {
     "va": 6154056,
@@ -28662,8 +29869,31 @@
   },
   {
     "va": 6168161,
-    "size": 1178,
-    "name": "fcn.005e1e61"
+    "size": 160,
+    "name": "fcn.005e1e61",
+    "extent_history": [
+      {
+        "old_size": 1178,
+        "new_size": 160,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:34:05.943740+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6168321,
+    "size": 1018,
+    "name": "fcn.005e1f01",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1018,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:34:05.943740+00:00"
+      }
+    ]
   },
   {
     "va": 6169339,
@@ -28672,8 +29902,31 @@
   },
   {
     "va": 6169374,
-    "size": 616,
-    "name": "fcn.005e231e"
+    "size": 588,
+    "name": "fcn.005e231e",
+    "extent_history": [
+      {
+        "old_size": 616,
+        "new_size": 588,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:35:07.965789+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6169962,
+    "size": 28,
+    "name": "fcn.005e256a",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 28,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:35:07.965789+00:00"
+      }
+    ]
   },
   {
     "va": 6169990,
@@ -28907,8 +30160,31 @@
   },
   {
     "va": 6180109,
-    "size": 235,
-    "name": "fcn.005e4d0d"
+    "size": 135,
+    "name": "fcn.005e4d0d",
+    "extent_history": [
+      {
+        "old_size": 235,
+        "new_size": 135,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:35:53.636267+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6180244,
+    "size": 100,
+    "name": "fcn.005e4d94",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 100,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:35:53.636267+00:00"
+      }
+    ]
   },
   {
     "va": 6180344,
@@ -28987,8 +30263,31 @@
   },
   {
     "va": 6182505,
-    "size": 276,
-    "name": "fcn.005e5669"
+    "size": 248,
+    "name": "fcn.005e5669",
+    "extent_history": [
+      {
+        "old_size": 276,
+        "new_size": 248,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:37:03.572902+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6182753,
+    "size": 28,
+    "name": "fcn.005e5761",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 28,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:37:03.572902+00:00"
+      }
+    ]
   },
   {
     "va": 6182781,
@@ -29007,8 +30306,31 @@
   },
   {
     "va": 6182865,
-    "size": 520,
-    "name": "fcn.005e57d1"
+    "size": 492,
+    "name": "fcn.005e57d1",
+    "extent_history": [
+      {
+        "old_size": 520,
+        "new_size": 492,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:37:40.683347+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6183357,
+    "size": 28,
+    "name": "fcn.005e59bd",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 28,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:37:40.683347+00:00"
+      }
+    ]
   },
   {
     "va": 6183385,
@@ -29137,8 +30459,31 @@
   },
   {
     "va": 6185729,
-    "size": 709,
-    "name": "fcn.005e6301"
+    "size": 28,
+    "name": "fcn.005e6301",
+    "extent_history": [
+      {
+        "old_size": 709,
+        "new_size": 28,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:38:20.422736+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6185757,
+    "size": 681,
+    "name": "fcn.005e631d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 681,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:38:20.422736+00:00"
+      }
+    ]
   },
   {
     "va": 6186438,
@@ -29192,13 +30537,45 @@
   },
   {
     "va": 6186801,
-    "size": 1940,
-    "name": "fcn.005e6731"
+    "size": 1884,
+    "name": "fcn.005e6731",
+    "extent_history": [
+      {
+        "old_size": 1940,
+        "new_size": 1884,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:38:59.119537+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6188685,
+    "size": 56,
+    "name": "fcn.005e6e8d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 56,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:38:59.119537+00:00"
+      }
+    ]
   },
   {
     "va": 6188741,
-    "size": 11,
-    "name": "fcn.005e6ec5"
+    "size": 5,
+    "name": "fcn.005e6ec5",
+    "extent_history": [
+      {
+        "old_size": 11,
+        "new_size": 5,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:45:06.709738+00:00"
+      }
+    ]
   },
   {
     "va": 6188752,
@@ -29247,8 +30624,31 @@
   },
   {
     "va": 6191310,
-    "size": 252,
-    "name": "fcn.005e78ce"
+    "size": 249,
+    "name": "fcn.005e78ce",
+    "extent_history": [
+      {
+        "old_size": 252,
+        "new_size": 249,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:39:39.413702+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6191559,
+    "size": 3,
+    "name": "fcn.005e79c7",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:39:39.413702+00:00"
+      }
+    ]
   },
   {
     "va": 6191587,
@@ -29392,8 +30792,59 @@
   },
   {
     "va": 6200038,
-    "size": 1009,
-    "name": "fcn.005e9ae6"
+    "size": 151,
+    "name": "fcn.005e9ae6",
+    "extent_history": [
+      {
+        "old_size": 1009,
+        "new_size": 151,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:40:17.950317+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6200189,
+    "size": 493,
+    "name": "fcn.005e9b7d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 493,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:40:17.950317+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6200682,
+    "size": 126,
+    "name": "fcn.005e9d6a",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 126,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:40:17.950317+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6200808,
+    "size": 239,
+    "name": "fcn.005e9de8",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 239,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:40:17.950317+00:00"
+      }
+    ]
   },
   {
     "va": 6201047,
@@ -29402,8 +30853,31 @@
   },
   {
     "va": 6201089,
-    "size": 152,
-    "name": "fcn.005e9f01"
+    "size": 125,
+    "name": "fcn.005e9f01",
+    "extent_history": [
+      {
+        "old_size": 152,
+        "new_size": 125,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:42:15.507908+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6201214,
+    "size": 27,
+    "name": "fcn.005e9f7e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 27,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:42:15.507908+00:00"
+      }
+    ]
   },
   {
     "va": 6201319,
@@ -29432,8 +30906,31 @@
   },
   {
     "va": 6201724,
-    "size": 51,
-    "name": "fcn.005ea17c"
+    "size": 30,
+    "name": "fcn.005ea17c",
+    "extent_history": [
+      {
+        "old_size": 51,
+        "new_size": 30,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:42:53.963229+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6201754,
+    "size": 21,
+    "name": "fcn.005ea19a",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 21,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:42:53.963229+00:00"
+      }
+    ]
   },
   {
     "va": 6201775,
@@ -29532,8 +31029,17 @@
   },
   {
     "va": 6204487,
-    "size": 50,
-    "name": "fcn.005eac47"
+    "size": 25,
+    "name": "fcn.005eac47",
+    "extent_history": [
+      {
+        "old_size": 50,
+        "new_size": 25,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:43:58.492396+00:00"
+      }
+    ]
   },
   {
     "va": 6204512,
@@ -29672,8 +31178,45 @@
   },
   {
     "va": 6211051,
-    "size": 101,
-    "name": "fcn.005ec5eb"
+    "size": 24,
+    "name": "fcn.005ec5eb",
+    "extent_history": [
+      {
+        "old_size": 101,
+        "new_size": 24,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:44:45.303871+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6211075,
+    "size": 63,
+    "name": "fcn.005ec603",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 63,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:44:45.303871+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6211138,
+    "size": 14,
+    "name": "fcn.005ec642",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:44:45.303871+00:00"
+      }
+    ]
   },
   {
     "va": 6211152,
@@ -29732,8 +31275,31 @@
   },
   {
     "va": 6216386,
-    "size": 340,
-    "name": "fcn.005edac2"
+    "size": 316,
+    "name": "fcn.005edac2",
+    "extent_history": [
+      {
+        "old_size": 340,
+        "new_size": 316,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:45:23.026683+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6216702,
+    "size": 24,
+    "name": "fcn.005edbfe",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 24,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:45:23.026683+00:00"
+      }
+    ]
   },
   {
     "va": 6216726,
@@ -29742,8 +31308,31 @@
   },
   {
     "va": 6217002,
-    "size": 1176,
-    "name": "fcn.005edd2a"
+    "size": 1106,
+    "name": "fcn.005edd2a",
+    "extent_history": [
+      {
+        "old_size": 1176,
+        "new_size": 1106,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:45:49.322150+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6218108,
+    "size": 70,
+    "name": "fcn.005ee17c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 70,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:45:49.322150+00:00"
+      }
+    ]
   },
   {
     "va": 6218178,
@@ -29767,8 +31356,241 @@
   },
   {
     "va": 6218448,
-    "size": 1936,
-    "name": "fcn.005ee2d0"
+    "size": 64,
+    "name": "fcn.005ee2d0",
+    "extent_history": [
+      {
+        "old_size": 1936,
+        "new_size": 64,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:46:27.801415+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6218512,
+    "size": 14,
+    "name": "fcn.005ee310",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:46:27.801415+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6218526,
+    "size": 178,
+    "name": "fcn.005ee31e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 178,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:46:27.801415+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6218704,
+    "size": 14,
+    "name": "fcn.005ee3d0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:46:27.801415+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6218718,
+    "size": 178,
+    "name": "fcn.005ee3de",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 178,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:46:27.801415+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6218896,
+    "size": 14,
+    "name": "fcn.005ee490",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:46:27.801415+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6218910,
+    "size": 178,
+    "name": "fcn.005ee49e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 178,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:46:27.801415+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6219088,
+    "size": 14,
+    "name": "fcn.005ee550",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:46:27.801415+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6219102,
+    "size": 322,
+    "name": "fcn.005ee55e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 322,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:46:27.801415+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6219424,
+    "size": 14,
+    "name": "fcn.005ee6a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:46:27.801415+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6219438,
+    "size": 194,
+    "name": "fcn.005ee6ae",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 194,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:46:27.801415+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6219632,
+    "size": 14,
+    "name": "fcn.005ee770",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:46:27.801415+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6219646,
+    "size": 210,
+    "name": "fcn.005ee77e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 210,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:46:27.801415+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6219856,
+    "size": 14,
+    "name": "fcn.005ee850",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:46:27.801415+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6219870,
+    "size": 338,
+    "name": "fcn.005ee85e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 338,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:46:27.801415+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6220208,
+    "size": 14,
+    "name": "fcn.005ee9b0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:46:27.801415+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6220222,
+    "size": 162,
+    "name": "fcn.005ee9be",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 162,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:46:27.801415+00:00"
+      }
+    ]
   },
   {
     "va": 6220384,
@@ -29822,8 +31644,101 @@
   },
   {
     "va": 6221824,
-    "size": 1056,
-    "name": "fcn.005ef000"
+    "size": 192,
+    "name": "fcn.005ef000",
+    "extent_history": [
+      {
+        "old_size": 1056,
+        "new_size": 192,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:48:04.219753+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6222016,
+    "size": 14,
+    "name": "fcn.005ef0c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:48:04.219753+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6222030,
+    "size": 226,
+    "name": "fcn.005ef0ce",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 226,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:48:04.219753+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6222256,
+    "size": 14,
+    "name": "fcn.005ef1b0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:48:04.219753+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6222270,
+    "size": 386,
+    "name": "fcn.005ef1be",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 386,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:48:04.219753+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6222656,
+    "size": 14,
+    "name": "fcn.005ef340",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:48:04.219753+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6222670,
+    "size": 210,
+    "name": "fcn.005ef34e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 210,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:48:04.219753+00:00"
+      }
+    ]
   },
   {
     "va": 6222880,
@@ -29832,13 +31747,325 @@
   },
   {
     "va": 6223024,
-    "size": 4422,
-    "name": "fcn.005ef4b0"
+    "size": 160,
+    "name": "fcn.005ef4b0",
+    "extent_history": [
+      {
+        "old_size": 4422,
+        "new_size": 160,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:49:01.119246+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6223184,
+    "size": 14,
+    "name": "fcn.005ef550",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:49:01.119246+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6223198,
+    "size": 98,
+    "name": "fcn.005ef55e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 98,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:49:01.119246+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6223296,
+    "size": 288,
+    "name": "fcn.005ef5c0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 288,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:49:01.119246+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6223584,
+    "size": 14,
+    "name": "fcn.005ef6e0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:49:01.119246+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6223598,
+    "size": 194,
+    "name": "fcn.005ef6ee",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 194,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:49:01.119246+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6223792,
+    "size": 14,
+    "name": "fcn.005ef7b0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:49:01.119246+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6223806,
+    "size": 242,
+    "name": "fcn.005ef7be",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 242,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:49:01.119246+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6224048,
+    "size": 446,
+    "name": "fcn.005ef8b0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 446,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:49:01.119246+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6224494,
+    "size": 690,
+    "name": "fcn.005efa6e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 690,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:49:01.119246+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6225184,
+    "size": 190,
+    "name": "fcn.005efd20",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 190,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:49:01.119246+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6225374,
+    "size": 114,
+    "name": "fcn.005efdde",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 114,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:49:01.119246+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6225488,
+    "size": 14,
+    "name": "fcn.005efe50",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:49:01.119246+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6225502,
+    "size": 130,
+    "name": "fcn.005efe5e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 130,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:49:01.119246+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6225632,
+    "size": 14,
+    "name": "fcn.005efee0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:49:01.119246+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6225646,
+    "size": 194,
+    "name": "fcn.005efeee",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 194,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:49:01.119246+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6225840,
+    "size": 1360,
+    "name": "fcn.005effb0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1360,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:49:01.119246+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6227200,
+    "size": 153,
+    "name": "fcn.005f0500",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 153,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:49:01.119246+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6227353,
+    "size": 93,
+    "name": "fcn.005f0599",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 93,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:49:01.119246+00:00"
+      }
+    ]
   },
   {
     "va": 6227446,
-    "size": 1449,
-    "name": "fcn.005f05f6"
+    "size": 179,
+    "name": "fcn.005f05f6",
+    "extent_history": [
+      {
+        "old_size": 1449,
+        "new_size": 179,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:46:19.410975+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6227625,
+    "size": 540,
+    "name": "fcn.005f06a9",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 540,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:46:19.410975+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6228165,
+    "size": 533,
+    "name": "fcn.005f08c5",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 533,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:46:19.410975+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6228698,
+    "size": 197,
+    "name": "fcn.005f0ada",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 197,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:46:19.410975+00:00"
+      }
+    ]
   },
   {
     "va": 6228895,
@@ -29852,18 +32079,241 @@
   },
   {
     "va": 6230033,
-    "size": 4417,
-    "name": "fcn.005f1011"
+    "size": 2649,
+    "name": "fcn.005f1011",
+    "extent_history": [
+      {
+        "old_size": 4417,
+        "new_size": 2649,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:51:20.293738+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6232682,
+    "size": 562,
+    "name": "fcn.005f1a6a",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 562,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:51:20.293738+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6233244,
+    "size": 207,
+    "name": "fcn.005f1c9c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 207,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:51:20.293738+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6233451,
+    "size": 80,
+    "name": "fcn.005f1d6b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 80,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:51:20.293738+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6233531,
+    "size": 235,
+    "name": "fcn.005f1dbb",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 235,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:51:20.293738+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6233766,
+    "size": 220,
+    "name": "fcn.005f1ea6",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 220,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:51:20.293738+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6233986,
+    "size": 99,
+    "name": "fcn.005f1f82",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 99,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:51:20.293738+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6234085,
+    "size": 94,
+    "name": "fcn.005f1fe5",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 94,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:51:20.293738+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6234179,
+    "size": 89,
+    "name": "fcn.005f2043",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 89,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:51:20.293738+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6234268,
+    "size": 71,
+    "name": "fcn.005f209c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 71,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:51:20.293738+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6234339,
+    "size": 111,
+    "name": "fcn.005f20e3",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 111,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:51:20.293738+00:00"
+      }
+    ]
   },
   {
     "va": 6234450,
-    "size": 448,
-    "name": "fcn.005f2152"
+    "size": 57,
+    "name": "fcn.005f2152",
+    "extent_history": [
+      {
+        "old_size": 448,
+        "new_size": 57,
+        "reason": "German d3dx8 band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:43:35.656603+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6234507,
+    "size": 210,
+    "name": "fcn.005f218b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 210,
+        "reason": "German d3dx8 band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:43:35.656603+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6234717,
+    "size": 181,
+    "name": "fcn.005f225d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 181,
+        "reason": "German d3dx8 band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:43:35.656603+00:00"
+      }
+    ]
   },
   {
     "va": 6234898,
-    "size": 6257,
-    "name": "fcn.005f2312"
+    "size": 4504,
+    "name": "fcn.005f2312",
+    "extent_history": [
+      {
+        "old_size": 6257,
+        "new_size": 4504,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:49:18.340389+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6239402,
+    "size": 421,
+    "name": "fcn.005f34aa",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 421,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:49:18.340389+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6239823,
+    "size": 1332,
+    "name": "fcn.005f364f",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1332,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:49:18.340389+00:00"
+      }
+    ]
   },
   {
     "va": 6241155,
@@ -29877,18 +32327,143 @@
   },
   {
     "va": 6245872,
-    "size": 1754,
-    "name": "fcn.005f4df0"
+    "size": 738,
+    "name": "fcn.005f4df0",
+    "extent_history": [
+      {
+        "old_size": 1754,
+        "new_size": 738,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:50:39.394384+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6246610,
+    "size": 1016,
+    "name": "fcn.005f50d2",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1016,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:50:39.394384+00:00"
+      }
+    ]
   },
   {
     "va": 6247626,
-    "size": 1064,
-    "name": "fcn.005f54ca"
+    "size": 820,
+    "name": "fcn.005f54ca",
+    "extent_history": [
+      {
+        "old_size": 1064,
+        "new_size": 820,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:51:36.455460+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6248446,
+    "size": 28,
+    "name": "fcn.005f57fe",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 28,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:51:36.455460+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6248474,
+    "size": 113,
+    "name": "fcn.005f581a",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 113,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:51:36.455460+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6248587,
+    "size": 103,
+    "name": "fcn.005f588b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 103,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:51:36.455460+00:00"
+      }
+    ]
   },
   {
     "va": 6248690,
-    "size": 654,
-    "name": "fcn.005f58f2"
+    "size": 95,
+    "name": "fcn.005f58f2",
+    "extent_history": [
+      {
+        "old_size": 654,
+        "new_size": 95,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:53:16.722784+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6248785,
+    "size": 113,
+    "name": "fcn.005f5951",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 113,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:53:16.722784+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6248898,
+    "size": 212,
+    "name": "fcn.005f59c2",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 212,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:53:16.722784+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6249110,
+    "size": 234,
+    "name": "fcn.005f5a96",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 234,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:53:16.722784+00:00"
+      }
+    ]
   },
   {
     "va": 6249344,
@@ -29897,8 +32472,31 @@
   },
   {
     "va": 6249483,
-    "size": 460,
-    "name": "fcn.005f5c0b"
+    "size": 455,
+    "name": "fcn.005f5c0b",
+    "extent_history": [
+      {
+        "old_size": 460,
+        "new_size": 455,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:56:16.628110+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6249938,
+    "size": 5,
+    "name": "fcn.005f5dd2",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 5,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:56:16.628110+00:00"
+      }
+    ]
   },
   {
     "va": 6249943,
@@ -29912,8 +32510,241 @@
   },
   {
     "va": 6250885,
-    "size": 2595,
-    "name": "fcn.005f6185"
+    "size": 339,
+    "name": "fcn.005f6185",
+    "extent_history": [
+      {
+        "old_size": 2595,
+        "new_size": 339,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:56:56.240705+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6251224,
+    "size": 85,
+    "name": "fcn.005f62d8",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 85,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:56:56.240705+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6251309,
+    "size": 57,
+    "name": "fcn.005f632d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 57,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:56:56.240705+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6251366,
+    "size": 100,
+    "name": "fcn.005f6366",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 100,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:56:56.240705+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6251466,
+    "size": 152,
+    "name": "fcn.005f63ca",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 152,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:56:56.240705+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6251618,
+    "size": 73,
+    "name": "fcn.005f6462",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 73,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:56:56.240705+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6251691,
+    "size": 67,
+    "name": "fcn.005f64ab",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 67,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:56:56.240705+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6251758,
+    "size": 171,
+    "name": "fcn.005f64ee",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 171,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:56:56.240705+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6251929,
+    "size": 130,
+    "name": "fcn.005f6599",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 130,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:56:56.240705+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6252059,
+    "size": 95,
+    "name": "fcn.005f661b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 95,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:56:56.240705+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6252154,
+    "size": 306,
+    "name": "fcn.005f667a",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 306,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:56:56.240705+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6252460,
+    "size": 113,
+    "name": "fcn.005f67ac",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 113,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:56:56.240705+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6252573,
+    "size": 200,
+    "name": "fcn.005f681d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 200,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:56:56.240705+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6252773,
+    "size": 222,
+    "name": "fcn.005f68e5",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 222,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:56:56.240705+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6252995,
+    "size": 67,
+    "name": "fcn.005f69c3",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 67,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:56:56.240705+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6253062,
+    "size": 228,
+    "name": "fcn.005f6a06",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 228,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:56:56.240705+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6253290,
+    "size": 190,
+    "name": "fcn.005f6aea",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 190,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:56:56.240705+00:00"
+      }
+    ]
   },
   {
     "va": 6253480,
@@ -29967,8 +32798,59 @@
   },
   {
     "va": 6254891,
-    "size": 277,
-    "name": "fcn.005f712b"
+    "size": 58,
+    "name": "fcn.005f712b",
+    "extent_history": [
+      {
+        "old_size": 277,
+        "new_size": 58,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:04:28.993279+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6254949,
+    "size": 147,
+    "name": "fcn.005f7165",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 147,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:04:28.993279+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6255096,
+    "size": 55,
+    "name": "fcn.005f71f8",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 55,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:04:28.993279+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6255151,
+    "size": 17,
+    "name": "fcn.005f722f",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 17,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:04:28.993279+00:00"
+      }
+    ]
   },
   {
     "va": 6255168,
@@ -30037,8 +32919,31 @@
   },
   {
     "va": 6257381,
-    "size": 273,
-    "name": "fcn.005f7ae5"
+    "size": 225,
+    "name": "fcn.005f7ae5",
+    "extent_history": [
+      {
+        "old_size": 273,
+        "new_size": 225,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:06:01.269435+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6257606,
+    "size": 48,
+    "name": "fcn.005f7bc6",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 48,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:06:01.269435+00:00"
+      }
+    ]
   },
   {
     "va": 6257654,
@@ -30147,13 +33052,31 @@
   },
   {
     "va": 6260971,
-    "size": 54,
-    "name": "fcn.005f88eb"
+    "size": 35,
+    "name": "fcn.005f88eb",
+    "extent_history": [
+      {
+        "old_size": 54,
+        "new_size": 35,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:06:40.416105+00:00"
+      }
+    ]
   },
   {
     "va": 6261006,
-    "size": 26,
-    "name": "fcn.005f890e"
+    "size": 19,
+    "name": "fcn.005f890e",
+    "extent_history": [
+      {
+        "old_size": 26,
+        "new_size": 19,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:06:40.416105+00:00"
+      }
+    ]
   },
   {
     "va": 6261032,
@@ -30247,8 +33170,31 @@
   },
   {
     "va": 6266848,
-    "size": 368,
-    "name": "fcn.005f9fe0"
+    "size": 336,
+    "name": "fcn.005f9fe0",
+    "extent_history": [
+      {
+        "old_size": 368,
+        "new_size": 336,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:07:20.287126+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6267200,
+    "size": 16,
+    "name": "fcn.005fa140",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 16,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:07:20.287126+00:00"
+      }
+    ]
   },
   {
     "va": 6267392,
@@ -30317,8 +33263,45 @@
   },
   {
     "va": 6271446,
-    "size": 403,
-    "name": "fcn.005fb1d6"
+    "size": 264,
+    "name": "fcn.005fb1d6",
+    "extent_history": [
+      {
+        "old_size": 403,
+        "new_size": 264,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:07:59.088951+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6271710,
+    "size": 35,
+    "name": "fcn.005fb2de",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 35,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:07:59.088951+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6271745,
+    "size": 104,
+    "name": "fcn.005fb301",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 104,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:07:59.088951+00:00"
+      }
+    ]
   },
   {
     "va": 6271849,
@@ -30327,13 +33310,59 @@
   },
   {
     "va": 6272060,
-    "size": 79,
-    "name": "fcn.005fb43c"
+    "size": 63,
+    "name": "fcn.005fb43c",
+    "extent_history": [
+      {
+        "old_size": 79,
+        "new_size": 63,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:09:33.654052+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6272123,
+    "size": 16,
+    "name": "fcn.005fb47b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 16,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:09:33.654052+00:00"
+      }
+    ]
   },
   {
     "va": 6272139,
-    "size": 477,
-    "name": "fcn.005fb48b"
+    "size": 474,
+    "name": "fcn.005fb48b",
+    "extent_history": [
+      {
+        "old_size": 477,
+        "new_size": 474,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:10:20.479881+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6272613,
+    "size": 3,
+    "name": "fcn.005fb665",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:10:20.479881+00:00"
+      }
+    ]
   },
   {
     "va": 6272616,
@@ -30347,8 +33376,45 @@
   },
   {
     "va": 6273389,
-    "size": 1595,
-    "name": "fcn.005fb96d"
+    "size": 227,
+    "name": "fcn.005fb96d",
+    "extent_history": [
+      {
+        "old_size": 1595,
+        "new_size": 227,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:10:59.681844+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6273616,
+    "size": 1309,
+    "name": "fcn.005fba50",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1309,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:10:59.681844+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6274925,
+    "size": 59,
+    "name": "fcn.005fbf6d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 59,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:10:59.681844+00:00"
+      }
+    ]
   },
   {
     "va": 6274984,
@@ -30447,18 +33513,101 @@
   },
   {
     "va": 6281383,
-    "size": 306,
-    "name": "fcn.005fd8a7"
+    "size": 140,
+    "name": "fcn.005fd8a7",
+    "extent_history": [
+      {
+        "old_size": 306,
+        "new_size": 140,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:12:29.711554+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6281523,
+    "size": 166,
+    "name": "fcn.005fd933",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 166,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:12:29.711554+00:00"
+      }
+    ]
   },
   {
     "va": 6281689,
-    "size": 157,
-    "name": "fcn.005fd9d9"
+    "size": 131,
+    "name": "fcn.005fd9d9",
+    "extent_history": [
+      {
+        "old_size": 157,
+        "new_size": 131,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:13:35.371378+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6281820,
+    "size": 26,
+    "name": "fcn.005fda5c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 26,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:13:35.371378+00:00"
+      }
+    ]
   },
   {
     "va": 6281846,
-    "size": 217,
-    "name": "fcn.005fda76"
+    "size": 198,
+    "name": "fcn.005fda76",
+    "extent_history": [
+      {
+        "old_size": 217,
+        "new_size": 198,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:14:40.874188+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6282044,
+    "size": 11,
+    "name": "fcn.005fdb3c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 11,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:14:40.874188+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6282055,
+    "size": 8,
+    "name": "fcn.005fdb47",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 8,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:14:40.874188+00:00"
+      }
+    ]
   },
   {
     "va": 6282063,
@@ -30617,8 +33766,31 @@
   },
   {
     "va": 6290048,
-    "size": 273,
-    "name": "fcn.005ffa80"
+    "size": 258,
+    "name": "fcn.005ffa80",
+    "extent_history": [
+      {
+        "old_size": 273,
+        "new_size": 258,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:16:11.563597+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6290306,
+    "size": 15,
+    "name": "fcn.005ffb82",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 15,
+        "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:16:11.563597+00:00"
+      }
+    ]
   },
   {
     "va": 6290321,
@@ -31387,8 +34559,31 @@
   },
   {
     "va": 6326778,
-    "size": 104,
-    "name": "fcn.006089fa"
+    "size": 88,
+    "name": "fcn.006089fa",
+    "extent_history": [
+      {
+        "old_size": 104,
+        "new_size": 88,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:55:17.215635+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6326866,
+    "size": 16,
+    "name": "fcn.00608a52",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 16,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:55:17.215635+00:00"
+      }
+    ]
   },
   {
     "va": 6326882,
@@ -31472,8 +34667,59 @@
   },
   {
     "va": 6327823,
-    "size": 233,
-    "name": "fcn.00608e0f"
+    "size": 41,
+    "name": "fcn.00608e0f",
+    "extent_history": [
+      {
+        "old_size": 233,
+        "new_size": 41,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:56:20.905901+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6327864,
+    "size": 90,
+    "name": "fcn.00608e38",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 90,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:56:20.905901+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6327954,
+    "size": 78,
+    "name": "fcn.00608e92",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 78,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:56:20.905901+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6328032,
+    "size": 24,
+    "name": "fcn.00608ee0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 24,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:56:20.905901+00:00"
+      }
+    ]
   },
   {
     "va": 6328056,
@@ -31677,8 +34923,45 @@
   },
   {
     "va": 6335064,
-    "size": 180,
-    "name": "fcn.0060aa58"
+    "size": 76,
+    "name": "fcn.0060aa58",
+    "extent_history": [
+      {
+        "old_size": 180,
+        "new_size": 76,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:58:02.749021+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6335140,
+    "size": 52,
+    "name": "fcn.0060aaa4",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 52,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:58:02.749021+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6335192,
+    "size": 52,
+    "name": "fcn.0060aad8",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 52,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:58:02.749021+00:00"
+      }
+    ]
   },
   {
     "va": 6335244,
@@ -31687,8 +34970,59 @@
   },
   {
     "va": 6335320,
-    "size": 201,
-    "name": "fcn.0060ab58"
+    "size": 76,
+    "name": "fcn.0060ab58",
+    "extent_history": [
+      {
+        "old_size": 201,
+        "new_size": 76,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:59:22.137840+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6335396,
+    "size": 52,
+    "name": "fcn.0060aba4",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 52,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:59:22.137840+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6335448,
+    "size": 52,
+    "name": "fcn.0060abd8",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 52,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:59:22.137840+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6335500,
+    "size": 21,
+    "name": "fcn.0060ac0c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 21,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T22:59:22.137840+00:00"
+      }
+    ]
   },
   {
     "va": 6335521,
@@ -31797,8 +35131,73 @@
   },
   {
     "va": 6340712,
-    "size": 260,
-    "name": "fcn.0060c068"
+    "size": 22,
+    "name": "fcn.0060c068",
+    "extent_history": [
+      {
+        "old_size": 260,
+        "new_size": 22,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:01:03.496288+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6340734,
+    "size": 13,
+    "name": "fcn.0060c07e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:01:03.496288+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6340747,
+    "size": 42,
+    "name": "fcn.0060c08b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 42,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:01:03.496288+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6340789,
+    "size": 20,
+    "name": "fcn.0060c0b5",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 20,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:01:03.496288+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6340809,
+    "size": 163,
+    "name": "fcn.0060c0c9",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 163,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:01:03.496288+00:00"
+      }
+    ]
   },
   {
     "va": 6340972,
@@ -32297,8 +35696,17 @@
   },
   {
     "va": 6360432,
-    "size": 144,
-    "name": "fcn.00610d70"
+    "size": 132,
+    "name": "fcn.00610d70",
+    "extent_history": [
+      {
+        "old_size": 144,
+        "new_size": 132,
+        "reason": "German library band extent held consecutive stock functions; each piece's relocation-masked bytes equal a GOLDTL LIBRARY row of the same size (scan .scratch/de/r9/libchain.py)",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-06T23:03:17.236036+00:00"
+      }
+    ]
   },
   {
     "va": 6360576,

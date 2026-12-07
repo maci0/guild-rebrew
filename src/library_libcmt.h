@@ -81,6 +81,8 @@
 // GOLDDE 0x00608812 182 ?_CallSETranslator@@YAHPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAX2PBU_s_FuncInfo@@H1@Z
 // GOLDDE 0x006088c8 117 ?TranslatorGuardHandler@@YA?AW4_EXCEPTION_DISPOSITION@@PAUEHExceptionRecord@@PAUTranslatorGuardRN@@PAX2@Z
 // GOLDDE 0x0060893d 123 ?_GetRangeOfTrysToCheck@@YAPBU_s_TryBlockMapEntry@@PBU_s_FuncInfo@@HHPAI1@Z
+// GOLDDE 0x006089fa 88 __local_unwind2
+// GOLDDE 0x00608a52 16 __NLG_Return2
 // GOLDDE 0x00608a62 35 __abnormal_termination
 // GOLDDE 0x00608a85 9 __NLG_Notify1
 // GOLDDE 0x00608aa8 31 __EH_prolog
@@ -92,6 +94,10 @@
 // GOLDDE 0x00608da0 31 __aullshr
 // GOLDDE 0x00608dbf 18 __setdefaultprecision
 // GOLDDE 0x00608dd1 62 __ms_p5_test_fdiv
+// GOLDDE 0x00608e0f 41 __ms_p5_mp_test_fdiv
+// GOLDDE 0x00608e38 90 __forcdecpt
+// GOLDDE 0x00608e92 78 __cropzeros
+// GOLDDE 0x00608ee0 24 __positive
 // GOLDDE 0x00608ef8 62 __fassign
 // GOLDDE 0x00608f36 97 __cftoe
 // GOLDDE 0x00608f97 194 __cftoe2
@@ -122,7 +128,14 @@
 // GOLDDE 0x0060a9e6 19 __fdivp_sti_st
 // GOLDDE 0x0060a9f9 19 __fdivrp_sti_st
 // GOLDDE 0x0060aa0c 76 __adj_fdiv_m32
+// GOLDDE 0x0060aa58 76 __adj_fdiv_m64
+// GOLDDE 0x0060aaa4 52 __adj_fdiv_m16i
+// GOLDDE 0x0060aad8 52 __adj_fdiv_m32i
 // GOLDDE 0x0060ab0c 76 __adj_fdivr_m32
+// GOLDDE 0x0060ab58 76 __adj_fdivr_m64
+// GOLDDE 0x0060aba4 52 __adj_fdivr_m16i
+// GOLDDE 0x0060abd8 52 __adj_fdivr_m32i
+// GOLDDE 0x0060ac0c 21 __safe_fdiv
 // GOLDDE 0x0060ac21 21 __safe_fdivr
 // GOLDDE 0x0060ac36 518 __fprem_common
 // GOLDDE 0x0060ae3c 178 __adj_fprem
@@ -140,6 +153,11 @@
 // GOLDDE 0x0060bff5 23 __load_CW
 // GOLDDE 0x0060c00c 25 __convertTOStoQNaN
 // GOLDDE 0x0060c025 67 __fload_withFB
+// GOLDDE 0x0060c068 22 __checkTOS_withFB
+// GOLDDE 0x0060c07e 13 __fast_exit
+// GOLDDE 0x0060c08b 42 __math_exit
+// GOLDDE 0x0060c0b5 20 __check_overflow_exit
+// GOLDDE 0x0060c0c9 163 __check_range_exit
 // GOLDDE 0x0060c16c 304 __powhlp
 // GOLDDE 0x0060c301 27 __callnewh
 // GOLDDE 0x0060c31c 45 __GetLinkerVersion
@@ -221,6 +239,7 @@
 // GOLDDE 0x00610acc 452 ?BuildCatchObject@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PBU_s_HandlerType@@PBU_s_CatchableType@@@Z
 // GOLDDE 0x00610c90 103 ?_DestructExceptionObject@@YAXPAUEHExceptionRecord@@E@Z
 // GOLDDE 0x00610cf7 35 ?AdjustPointer@@YAPAXPAXABUPMD@@@Z
+// GOLDDE 0x00610d70 132 _strcmp
 // GOLDDE 0x00610e00 62 _strcspn
 // GOLDDE 0x00610e40 58 _strpbrk
 // GOLDDE 0x00610e7a 101 __rt_probe_read4@4
