@@ -174967,9 +174967,9 @@ measured_at = "2026-12-07T04:44:57+00:00"
 ["GOLDTL.0x00439c90"]
 size = 228
 status = "RELOC"
-updated_by = "rename"
-updated_at = "2026-12-07T09:41:57+00:00"
-file = "src/Develop/Units/d3/GOLDTL.fcn_00439c90.c"
+updated_by = "rehome"
+updated_at = "2026-12-07T14:47:55+00:00"
+file = "src/Develop/Units/d3/d3_object.c"
 symbol = "_d3_ReleaseObjectResources"
 kind = "FUNCTION"
 name = "d3_ReleaseObjectResources"
@@ -1045201,15 +1045201,15 @@ status = "RELOC"
 writer = "test"
 measured_at = "2026-12-02T07:39:56+00:00"
 ["GOLDDE.0x00432ba0"]
-file = "src/Develop/Units/d3/GOLDTL.fcn_00439c90.c"
+file = "src/Develop/Units/d3/d3_object.c"
 name = "d3_ReleaseObjectResources"
 kind = "FUNCTION"
 symbol = "_d3_ReleaseObjectResources"
 size = 228
 status = "RELOC"
 similarity = 100.0
-updated_by = "rename"
-updated_at = "2026-12-07T09:41:57+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-07T14:47:55+00:00"
 
 ["GOLDDE.0x00432ba0".verification]
 source_hash = "7e47af60718e8f8a1414025f8215af4fa3dd2a8d7baac280dc7f4bb2f34fe727"
