@@ -24,6 +24,13 @@ by Docker. The runner also needs rootless overlayfs, `openat2`, `pidfd_open`
 and `close_range`. The namespace check covers only part of these requirements. See the
 [toolchain guide](https://github.com/maci0/rebrew/blob/main/docs/TOOLCHAIN.md#experimental-unshare-backend).
 
+The client builds and the SDK extraction steps also need `llvm-ar`, `7z` and
+`cabextract`. CMake fails to configure GoldTL without `llvm-ar`. On Debian/Ubuntu:
+
+```sh
+sudo apt-get install llvm p7zip-full cabextract curl
+```
+
 CMake compiles C with Wibo inside the pinned image. Timestamped links and
 export generation use Wine to reproduce the native clocks. For direct object
 comparisons, run `REBREW_RUNNER=wibo uv run --frozen rebrew test`.
@@ -73,10 +80,27 @@ Supply your own game files at these ignored paths. These are the reference hashe
 | `original/de/server.dll` | 266,240 | `b341730ba273255fb0099975f30a7b1a950e322be3a491bfd8e137781ac97f06` |
 | `original/Europa1400Gold_TL.exe` | 2,850,888 | `6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45` |
 | `original/Europa1400Gold.exe` | 2,301,952 | `7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8` |
+| `original/de/GildeGold_TL.exe` | 2,494,464 | `cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0` |
 
 Each server recipe uses its own edition's DLL. CMake reads the reference PE
-timestamps during configuration. The German build also needs the import
-libraries listed in its recipe.
+timestamps during configuration.
+
+## SDK inputs
+
+Some targets also link Microsoft and third-party SDK files. They are not
+release assets: supply them at the ignored paths below, following each guide's
+download, extraction and hash steps.
+
+| Target | SDK inputs | Guide |
+| --- | --- | --- |
+| English server | none | |
+| German server | Platform SDK import libraries in `references/vs2003-psdk/lib/` | [Platform SDK inputs](platform-sdk-inputs.md) |
+| Gold | Miles 6.1c `references/mss-6.1c/mss32.lib` | [Miles 6.1c](../references/mss-6.1c/README.md) |
+| GoldTL | Miles 6.1c, plus the five DirectX libraries in `references/dxsdk8/lib/` and the objects in `references/dxsdk8/supp/` | [Miles 6.1c](../references/mss-6.1c/README.md), [DirectX inputs](directx-inputs.md) |
+| German GoldTL | no CMake link; library matching reads `mss32.lib` and `d3dx8.lib` | as for GoldTL |
+
+`scripts/gate.sh` screens GoldTL against `references/dxsdk8/lib/d3dx8.lib`
+and skips that check when the file is missing.
 
 ## Prepare compiler images
 

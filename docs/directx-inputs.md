@@ -19,9 +19,52 @@ Paths in the tables are relative to that directory.
 | `lib/dinput8.lib` | 19,928 | `8492ccaf3e8fdee6777aa21a6b693b3389450c290e3ae1de525956811614c97d` |
 | `lib/d3d8.lib` | 2,466 | `90c3a046e41deef54eb8a68b01b527d1b2639dccee30135f1c7c72b835bc96a4` |
 
-The DirectX 8.1 SDK archive came from `DXF/DXSDK/lib/d3dx8.lib` in
-`dx81sdk_full.exe` (archive.org item `dx81sdk_full`). The October 25 entry records
-the extraction and link results. [Archive provenance](provenance.md#2026-10-25-session-round-34-d3dx8-provider-replaced-with-directx-81-sdk-archive)
+`lib/d3dx8.lib` comes from the DirectX 8.1 SDK (`dx81sdk_full.exe`,
+archive.org item `dx81sdk_full`, member `DXF/DXSDK/lib/d3dx8.lib`). The other
+four come from the Windows XP SP1 DDK (`en_winxp_sp1_ddk.exe`, archive.org item
+`en_winxp_sp1_ddk.exe`), whose cabinets `COMMON/X86DLIB2.CAB` and
+`COMMON/X86DLIB3.CAB` store them under generic member names. The October 25
+entry records the SDK extraction and link results. [Archive provenance](provenance.md#2026-10-25-session-round-34-d3dx8-provider-replaced-with-directx-81-sdk-archive)
+
+### Download and extract
+
+Needs `curl`, `7z` and `cabextract`. Work in an empty directory outside the
+checkout and run nothing from it; `7z` only unpacks the installers. Set
+`checkout` to your checkout root:
+
+```sh
+(
+  set -eu
+  checkout=/path/to/guild-rebrew
+  curl -L -o dx81sdk_full.exe https://archive.org/download/dx81sdk_full/dx81sdk_full.exe
+  curl -L -o en_winxp_sp1_ddk.exe \
+    https://archive.org/download/en_winxp_sp1_ddk.exe/en_winxp_sp1_ddk.exe
+  sha256sum -c <<'SUMS'
+73f6791e0ae7f8a1d74f71d8ebe517a79c0cbf03fd344424696fd7a3816d2d02  dx81sdk_full.exe
+6f3113bd2d9667fe5a1e2e0c3b84dec75f199d7187e7b730c003a07cf5902b6b  en_winxp_sp1_ddk.exe
+SUMS
+  7z e -olib dx81sdk_full.exe 'DXF/DXSDK/lib/d3dx8.lib'
+  7z e -ocab en_winxp_sp1_ddk.exe COMMON/X86DLIB2.CAB COMMON/X86DLIB3.CAB
+  cabextract -d cab -F X86dLIB2_FILE_19 cab/X86DLIB2.CAB
+  cabextract -d cab -F 'X86dLIB3_FILE_1[567]' cab/X86DLIB3.CAB
+  mv cab/X86dLIB2_FILE_19 lib/dinput8.lib
+  mv cab/X86dLIB3_FILE_15 lib/d3d8.lib
+  mv cab/X86dLIB3_FILE_16 lib/d3dx8-xpsp1.lib
+  mv cab/X86dLIB3_FILE_17 lib/ddraw.lib
+  sha256sum -c <<'SUMS'
+39a8e21889a7c1f0b966f04a9e7d392de14ddebb3e091dfa1e5ce3e19564fc28  lib/d3dx8.lib
+c02e4fedf3e2e0964a1eed98ca02b28d68a0a7ac184594b04212216253bfbd9d  lib/d3dx8-xpsp1.lib
+372bffe705284588bf27eeec4a09eb541336e4c1ca2c78f0ec413f509b05c43f  lib/ddraw.lib
+8492ccaf3e8fdee6777aa21a6b693b3389450c290e3ae1de525956811614c97d  lib/dinput8.lib
+90c3a046e41deef54eb8a68b01b527d1b2639dccee30135f1c7c72b835bc96a4  lib/d3d8.lib
+SUMS
+  mkdir -p "$checkout/references/dxsdk8/lib"
+  cp lib/*.lib "$checkout/references/dxsdk8/lib/"
+)
+```
+
+Then extract the [supplementary objects](#supplementary-objects) from the
+checkout root.
 
 The archive label and matching bytes do not establish the provider selected by
 the original game linker. Keep these files unchanged.
