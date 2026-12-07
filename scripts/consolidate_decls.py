@@ -1,11 +1,13 @@
 """Consolidate duplicate C89 externs and prototypes into module headers.
 
 Usage:
-    uv run --frozen python scripts/consolidate_decls.py [--apply | --check] [PATHS...]
+    uv run --frozen python scripts/consolidate_decls.py [--apply] [--check]
+        [--decisions PATH ...] [PATHS...]
 
 Without ``--apply``, prints planned header and source changes and writes nothing.
-Walks upward from CWD (or the first target path) to locate ``rebrew-project.toml``
-and reads configuration from ``scripts/consolidate_decls.toml``.
+``--decisions`` overrides or extends the decisions files in
+``scripts/consolidate_decls.toml``. Walks upward from the first target path,
+then the CWD, then this script's directory to locate ``rebrew-project.toml``.
 """
 
 from __future__ import annotations

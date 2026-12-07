@@ -1,4 +1,14 @@
-"""Recover type-selected packet views, reusing type_records' layouts and byte gate."""
+"""Recover type-selected packet views, reusing type_records' layouts and byte gate.
+
+Usage:
+    uv run --frozen python scripts/type_messages.py [--apply] [--gate]
+        [--log PATH] [--jobs N] [PATHS...]
+
+Packet families, sinks, and the minimum-access threshold live in
+``scripts/message_views.toml``. Without ``--apply``, prints what would change
+and writes nothing; with ``--gate``, each rewritten file must keep the same
+verdicts or its edit is reverted.
+"""
 
 from __future__ import annotations
 

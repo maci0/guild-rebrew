@@ -2,7 +2,8 @@
 
 usage: uv run --frozen python scripts/de_replay_fixups.py [--names names.json --data-from REF]
 
-Re-applies, idempotently, after a replay onto a new upstream tree:
+Re-applies, idempotently, after a replay onto a new upstream tree. This script
+runs at import and writes as it goes; there is no dry-run mode:
 - `#include "d2_capacity.h"` in every C file that uses d2_ELEMENT_CAPACITY without including it
   (relative inside src/Develop/Units/d2.v1, by path elsewhere);
 - in d2_SetElementValue.c, the client branch's GUI id limit as d2_ELEMENT_CAPACITY;

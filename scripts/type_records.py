@@ -1,12 +1,17 @@
 """Type raw pointer-cast record accesses into packed C89 structs via clang's AST.
 
 Usage:
-    uv run --frozen python scripts/type_records.py [--apply] [PATHS...]
+    uv run --frozen python scripts/type_records.py [--apply] [--messages]
+        [--record ID ...] [--config PATH] [--scan-root PATH] [--gate]
+        [--baseline-dir PATH] [--log PATH] [--jobs N] [--print-seeds]
+        [PATHS...]
 
 Without ``--apply``, prints what would change (generated headers and rewritten C
-files) and writes nothing. Configuration (record strides, tables, producer
-functions, out-parameters, field-to-record links, and field name sources) lives
-in ``scripts/records.toml``.
+files) and writes nothing. ``--messages`` additionally runs
+``scripts/type_messages.py`` with the same apply/gate settings.
+Configuration (record strides, tables, producer functions, out-parameters,
+field-to-record links, and field name sources) lives in
+``scripts/records.toml`` unless ``--config`` overrides it.
 """
 
 from __future__ import annotations
