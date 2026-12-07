@@ -1,9 +1,10 @@
-#include <stdlib.h>
+#include "Develop/Units/vfs/vfs.h"
 #include <string.h>
+#include <stdlib.h>
+#include <windows.h>
 
+typedef struct VFS_FILE VFS_FILE;
 typedef struct VFS_DIR VFS_DIR;
-
-/* SIZE 0x28 */
 typedef struct {
 	unsigned int biSize;
 	int biWidth;
@@ -18,14 +19,235 @@ typedef struct {
 	unsigned int biClrImportant;
 } BmpInfoHeader;
 
+extern unsigned int vfs_Crc32Table[];
 extern VFS_DIR* vfs_RootDir;
-void* vfs_Tfopen(const char* name, const char* mode, VFS_DIR* root);
+extern char vfs_ConfigLineBuffer[];
+
+char* strchr(const char*, int);
+VFS_FILE* vfs_LookupPath(char*, VFS_DIR*, VFS_DIR**);
+
+char* vfs_fgets(char* buf, int size, void* f);
+int vfs_ReadData(char* buf, int size, int count, char* stream);
+int vfs_fwrite(void* buf, int size, int count, char* stream);
+void vfs_WriteInt32(int, int);
+#ifdef REBREW_GOLD
+void vfs_WriteDword(int, int);
+#define stream_write vfs_WriteDword
+#else
+#define stream_write vfs_WriteInt32
+#endif
+void vfs_WriteInt(int, int);
+void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root);
 void vfs_fseek(void* f, int off, int whence);
-int vfs_ReadData(char* buf, int size, int count, void* f);
-void CloseVfsStream(void* f);
 void* m_alloc(int size, const char* tag);
 void m_FreeTracked(void* p);
 int d3_QuantizeImageOctree(void* dst, void* src, int w, int h, int mode, int pitch, void* fmt);
+
+/* Client twin of GOLD's vfs_CalcCrc32 (0x401000, 52 B): same crc32 over a */
+/* 256-entry table, but the client's table sits at 0x6624a0 (GOLD's at */
+/* 0x5eb380) and the loop shape that reproduces the client bytes is */
+/* `while (n > 0)` with a walking pointer. */
+
+/* ADDRESS: GOLD 0x00401000 */
+/* ADDRESS: GOLDTL 0x00401000 */
+/* ADDRESS: GOLDDE 0x00401000 */
+unsigned int vfs_CalcCrc32(unsigned char* buf, unsigned int n)
+{
+	unsigned int crc;
+
+	crc = 0xffffffffu;
+	while (n > 0) {
+		crc = vfs_Crc32Table[(crc & 0xff) ^ *buf] ^ (crc >> 8);
+		buf++;
+		n--;
+	}
+	return ~crc;
+}
+
+/* ADDRESS: GOLDDE 0x00401040 */
+/* ADDRESS: GOLD 0x00401040 */
+/* ADDRESS: GOLDTL 0x00401040 */
+char* StripPathAndExt(char* path)
+{
+	char* p;
+	char* q;
+
+	q = strchr(path, '\\');
+	p = q + 1;
+	if (q == 0) {
+		p = path;
+	}
+	q = strchr(p, '/');
+	if (q != 0) {
+		p = q + 1;
+	}
+	q = strchr(path, '.');
+	if (q != 0) {
+		*q = 0;
+	}
+	return p;
+}
+
+/* ADDRESS: GOLDDE 0x00401090 */
+/* ADDRESS: GOLD 0x00401090 */
+/* ADDRESS: GOLDTL 0x00401090 */
+int vfs_FileExists(char* path)
+{
+	/* Native code reuses the argument slot for the resolved directory. */
+	return vfs_LookupPath(path, vfs_RootDir, (VFS_DIR**) &path) != 0;
+}
+
+/* ADDRESS: GOLDDE 0x004010b0 */
+/* ADDRESS: GOLD 0x004010b0 */
+/* ADDRESS: GOLDTL 0x004010b0 */
+char* vfs_ReadConfigLine(void* stream)
+{
+	int i;
+	char* p;
+
+	while (vfs_fgets(vfs_ConfigLineBuffer, 0x100, stream)) {
+		i = strlen(vfs_ConfigLineBuffer) - 1;
+		while (i > -1 && (vfs_ConfigLineBuffer[i] == '\n' || vfs_ConfigLineBuffer[i] == '\r' ||
+				  vfs_ConfigLineBuffer[i] == '\t' || vfs_ConfigLineBuffer[i] == ' ')) {
+			i--;
+		}
+		if (i < 0) {
+			continue;
+		}
+		vfs_ConfigLineBuffer[i + 1] = 0;
+		p = vfs_ConfigLineBuffer;
+		while (*p != 0 && (*p == '\n' || *p == '\r' || *p == '\t' || *p == ' ')) {
+			p++;
+		}
+		if (*p != 0 && *p != ';') {
+			_strupr(p);
+			return p;
+		}
+	}
+	return 0;
+}
+
+/* ADDRESS: GOLDTL 0x00401180 */
+/* ADDRESS: GOLDDE 0x00401180 */
+/* ADDRESS: GOLD 0x00401180 */
+int vfs_ReadByte(void* a, void* b)
+{
+	return vfs_ReadData(b, 1, 1, a);
+}
+
+/* ADDRESS: GOLDTL 0x004011a0 */
+/* ADDRESS: GOLDDE 0x004011a0 */
+/* ADDRESS: GOLD 0x004011a0 */
+void vfs_ReadCString(void* a0, char* text)
+{
+    char* cursor;
+
+    cursor = text - 1;
+    do {
+        vfs_ReadByte(a0, cursor + 1);
+        cursor = cursor + 1;
+    } while (*cursor != 0);
+}
+
+/* ADDRESS: GOLD 0x004011d0 */
+/* ADDRESS: GOLDTL 0x004011d0 */
+/* ADDRESS: GOLDDE 0x004011d0 */
+int vfs_ReadDword(void* a, void* b)
+{
+	return vfs_ReadData(b, 4, 1, a);
+}
+
+/* ADDRESS: GOLDDE 0x00401210 */
+/* ADDRESS: GOLD 0x00401210 */
+/* ADDRESS: GOLDTL 0x00401230 */
+void vfs_WriteCString(int stream, char* text)
+{
+	vfs_fwrite(text, strlen(text) + 1, 1, stream);
+}
+
+/* ADDRESS: GOLDDE 0x00401240 */
+/* ADDRESS: GOLD 0x00401240 */
+/* ADDRESS: GOLDTL 0x00401280 */
+void vfs_ReadVec3(void* stream, void* dst)
+{
+	vfs_ReadDword(stream, dst);
+	vfs_ReadDword(stream, (char*) dst + 4);
+	vfs_ReadDword(stream, (char*) dst + 8);
+}
+
+/* ADDRESS: GOLDDE 0x00401270 */
+/* ADDRESS: GOLD 0x00401270 */
+/* ADDRESS: GOLDTL 0x004012b0 */
+void ReadVfsFourDwords(void* stream, void* dst)
+{
+	vfs_ReadDword(stream, dst);
+	vfs_ReadDword(stream, (char*) dst + 4);
+	vfs_ReadDword(stream, (char*) dst + 8);
+	vfs_ReadDword(stream, (char*) dst + 0xc);
+}
+
+/* ADDRESS: GOLD 0x4012b0 */
+/* ADDRESS: GOLDDE 0x004012b0 */
+/* ADDRESS: GOLDTL 0x004012f0 */
+void vfs_WriteVec3(int a1, int* values)
+{
+	vfs_WriteInt32(a1, values[0]);
+	vfs_WriteInt32(a1, values[1]);
+	vfs_WriteInt32(a1, values[2]);
+}
+
+/* ADDRESS: GOLDDE 0x004012e0 */
+/* ADDRESS: GOLD 0x004012e0 */
+/* ADDRESS: GOLDTL 0x00401320 */
+void vfs_WriteVec4(int stream, int* values)
+{
+	stream_write(stream, values[0]);
+	stream_write(stream, values[1]);
+	stream_write(stream, values[2]);
+	stream_write(stream, values[3]);
+}
+
+/* ADDRESS: GOLDDE 0x00401340 */
+/* ADDRESS: GOLD 0x00401340 */
+/* ADDRESS: GOLDTL 0x00401430 */
+int vfs_WriteArray(int stream, int size, int count, int buffer)
+{
+	vfs_WriteInt(stream, count);
+	vfs_WriteInt(stream, size);
+	return vfs_fwrite(buffer, size, count, stream);
+}
+
+/* ADDRESS: GOLDDE 0x00401410 */
+/* ADDRESS: GOLD 0x00401410 */
+/* ADDRESS: GOLDTL 0x00401590 */
+char vfs_ReadBmpInfo(const char* name, int* width, int* height, int* bpp)
+{
+	BITMAPINFOHEADER bih;
+	char result;
+	void* f;
+
+	result = 0;
+	f = vfs_Tfopen(name, "rb", vfs_RootDir);
+	if (f != 0) {
+		vfs_fseek(f, 0xe, 0);
+		vfs_ReadData((char*)&bih, 1, 0x28, f);
+		CloseVfsStream(f);
+		if (bih.biPlanes == 1 && (bih.biBitCount == 8 || bih.biBitCount == 0x18) &&
+		    (bih.biCompression == 1 || bih.biCompression == 0)) {
+			if (width != 0) {
+				*width = bih.biWidth;
+			}
+			if (height != 0) {
+				*height = abs(bih.biHeight);
+			}
+			if (bpp != 0) {
+				*bpp = bih.biBitCount;
+			}
+			result = 1;
+		}
+	}
+	return result;
+}
 
 #if !defined(REBREW_GOLD)
 #pragma optimize("y", off)

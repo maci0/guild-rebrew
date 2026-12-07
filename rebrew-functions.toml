@@ -8159,132 +8159,132 @@ size = 52
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-28T00:49:45+00:00"
-file = "src/Develop/Units/vfs/vfs_CalcCrc32.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_CalcCrc32"
 kind = "FUNCTION"
 name = "vfs_CalcCrc32"
 similarity = 95.45454545454545
 
 ["GOLD.0x00401000".verification]
-source_hash = "12ea519915ad503f184f0a2d235cfe5301212b33d3fa45fd51c748f79f6cedc6"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "4d09598ce127c8b5939bb67ffa76c1b9049160196419fa37cb90bec8962606bc"
 reference_size = "52"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "a07b62158597b733d1b748356abed5043d5a2dddcf1fa5dfb35fcd2cf7736cd5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x401000"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "4a5860529090f424d041a1096ed2b780d4b027350170a75dac3abe8dbadee202"
+input_hash = "bc24a12fe6913e074f5cc5243f6100618b02ad25c6dc8ddba52cbe6caf290b55"
 aligned_pairs = 21
 target_instructions = 22
 candidate_instructions = 22
 hunks = 1
 similarity = 95.45454545454545
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:33+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:35+00:00"
 
 ["GOLD.0x00401040"]
 size = 67
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-28T12:57:18+00:00"
-file = "src/Develop/Units/vfs/StripPathAndExt.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_StripPathAndExt"
 kind = "FUNCTION"
 name = "StripPathAndExt"
 similarity = 100.0
 
 ["GOLD.0x00401040".verification]
-source_hash = "4596d1faad7e2d122345e65eff812928cf04aa3ccd3ccb032179753c7f13063c"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "823b258ce7387fac11861f6f659b3b6db447260839cb410e9cd5bbf5483d6e0b"
 reference_size = "67"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "a07b62158597b733d1b748356abed5043d5a2dddcf1fa5dfb35fcd2cf7736cd5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x401040"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "1f97075c9255c820630d474bda4f1f494157fdd4bbe7d7f3b4cf103250c1c4f0"
+input_hash = "7618fdfba1928e52d35f6b762075a7dc54d844d62c730a2b5c5198ca22f7e378"
 aligned_pairs = 29
 target_instructions = 29
 candidate_instructions = 29
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:33+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:35+00:00"
 
 ["GOLD.0x00401090"]
 size = 32
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-28T00:49:55+00:00"
-file = "src/Develop/Units/vfs/vfs_FileExists.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_FileExists"
 kind = "FUNCTION"
 name = "vfs_FileExists"
 similarity = 100.0
 
 ["GOLD.0x00401090".verification]
-source_hash = "fb74d7e784ea76c5b4dbd61f2644688cb9c047a4d15f2da76d4b10c619111daa"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "fae4b7ab4328eda7ad48b1967464c278c7837bc9a908bcdf8020df5ab0a13534"
 reference_size = "32"
 headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+compiler_hash = "a07b62158597b733d1b748356abed5043d5a2dddcf1fa5dfb35fcd2cf7736cd5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x401090"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "7b12307b459c50cda78f593cdbb2ca98da7fb87667114c099149be6f4054334e"
+input_hash = "9421241ed3b15781a22ccffe0d274f307cea9f8fac54ec44fe04d59ce77f25bc"
 aligned_pairs = 12
 target_instructions = 12
 candidate_instructions = 12
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:33+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:35+00:00"
 
 ["GOLD.0x004010b0"]
 size = 193
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/Units/vfs/vfs_ReadConfigLine.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_ReadConfigLine"
 kind = "FUNCTION"
 name = "vfs_ReadConfigLine"
 similarity = 92.10526315789474
 
 ["GOLD.0x004010b0".verification]
-source_hash = "2271ef02d7c06db006c8d79e4c09ea899f0692cb2b89035962964f7e0c2a5872"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "8d6ac4ab02566106c2f8a874afd204a4d447485d69a5bddadc0b1f018031ec7f"
 reference_size = "193"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "a07b62158597b733d1b748356abed5043d5a2dddcf1fa5dfb35fcd2cf7736cd5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4010b0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "fed39f7e2b6d96a55633ed75515189309449dec98812424728b29e84c16c1ba0"
+input_hash = "3f47796acb7df4070083bba6afee14cb218d728629cf7b414f03d3efb59e5d6b"
 aligned_pairs = 70
 target_instructions = 76
 candidate_instructions = 76
 hunks = 6
 similarity = 92.10526315789474
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:33+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:35+00:00"
 
 [["GOLD.0x004010b0".status_history]]
 old_status = "RELOC"
@@ -8301,7 +8301,7 @@ updated_by = "test"
 size = 23
 updated_by = "rehome"
 updated_at = "2026-11-27T15:55:13+00:00"
-file = "src/Develop/Units/vfs/vfs_ReadByte.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_ReadByte"
 symbol = "_vfs_ReadByte"
 kind = "FUNCTION"
@@ -8309,26 +8309,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x00401180".verification]
-source_hash = "f090c1da95a4498e168d99d495ce729b5113a7d45cdb6b9fd6f6407c76bcf5ab"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "868216086c028b82f3f3ddb40b3d63868730bb137f8d885d77b1b55e688c6fb8"
 reference_size = "23"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "a07b62158597b733d1b748356abed5043d5a2dddcf1fa5dfb35fcd2cf7736cd5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x401180"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "e7a2e47de211f80ec7a709052d7d331c8047673b1719f5bb7855863aa8401598"
+input_hash = "b1a56e72e59616758714b69e093b09277784211c25939dc353ba3ae09757494a"
 aligned_pairs = 9
 target_instructions = 9
 candidate_instructions = 9
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:33+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:35+00:00"
 
 [["GOLD.0x00401180".binding_history]]
 action = "rebind"
@@ -8371,33 +8371,33 @@ size = 23
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-30T09:39:09+00:00"
-file = "src/Develop/Units/vfs/vfs_ReadDword.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_ReadDword"
 kind = "FUNCTION"
 name = "vfs_ReadDword"
 similarity = 100.0
 
 ["GOLD.0x004011d0".verification]
-source_hash = "7b33dac1f2ff75599c4a2d9730ae58378cbd3abe4b0f11d116fdd6d25155ca5b"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "2cae82878c2739356174aab842770231a3f4aaa44d2db6984c19f4f71612b9ec"
 reference_size = "23"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "a07b62158597b733d1b748356abed5043d5a2dddcf1fa5dfb35fcd2cf7736cd5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4011d0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "304e68836ead233cb768d252bae73e24dce62048832c0326ff37bc091934c11a"
+input_hash = "6b05766a290ba2a02a0ed4ef73d62b92209c64fb3807150a6025f63e3a9bd3e0"
 aligned_pairs = 9
 target_instructions = 9
 candidate_instructions = 9
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:33+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:35+00:00"
 
 ["GOLD.0x004011f0"]
 size = 23
@@ -8437,39 +8437,39 @@ size = 35
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-27T15:55:13+00:00"
-file = "src/Develop/Units/vfs/vfs_WriteCString.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_WriteCString"
 kind = "FUNCTION"
 name = "vfs_WriteCString"
 similarity = 100.0
 
 ["GOLD.0x00401210".verification]
-source_hash = "208524fd67aa8c5235481db0b2f0213a6354c19ffedf2dbe30d9e9df706123cc"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "38b136c7f534c374c5afeaaf52e690e706198a3d398513ebddab60177cb5f441"
 reference_size = "35"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "a07b62158597b733d1b748356abed5043d5a2dddcf1fa5dfb35fcd2cf7736cd5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x401210"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "2f80db54e1d4d3b653d8dbddd80317f0d4241bef0970322473c3ec6f22efd27f"
+input_hash = "816900a87f19734b7c89ff9723b6ce6fe815528a8367125d5cac98f43c52f234"
 aligned_pairs = 16
 target_instructions = 16
 candidate_instructions = 16
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:33+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:35+00:00"
 
 ["GOLD.0x00401240"]
 size = 43
 updated_by = "rehome"
 updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/Units/vfs/vfs_ReadVec3.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_ReadVec3"
 symbol = "_vfs_ReadVec3"
 kind = "FUNCTION"
@@ -8477,26 +8477,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x00401240".verification]
-source_hash = "47a8781fc38da72917168df1163e9f5383881c1eeca9ceab8431d4db3bb9924f"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "31235f1c643b04e3211bd6db528b286536965c4af76767010b8efd716cb7157e"
 reference_size = "43"
 headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+compiler_hash = "a07b62158597b733d1b748356abed5043d5a2dddcf1fa5dfb35fcd2cf7736cd5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x401240"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "1175deb570ec20cc0427acd13b8a98d00b66d91a1f1d87fb86283c4c82c3b6e0"
+input_hash = "c48c956ae1b7750aa469f5e61f8d42f7f36005653298825d674225bed23fa4a3"
 aligned_pairs = 19
 target_instructions = 19
 candidate_instructions = 19
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:33+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:35+00:00"
 
 [["GOLD.0x00401240".status_history]]
 old_status = "STUB"
@@ -8557,7 +8557,7 @@ size = 53
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-28T12:57:18+00:00"
-file = "src/Develop/Units/vfs/ReadVfsFourDwords.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_ReadVfsFourDwords"
 kind = "FUNCTION"
 name = "ReadVfsFourDwords"
@@ -8565,59 +8565,59 @@ note = "Inferred descriptive name: shared four-dword reader at TL0x4012b0/Gold0x
 similarity = 100.0
 
 ["GOLD.0x00401270".verification]
-source_hash = "b71d7637a64c3b36091d543e33d9ce8fbee2bec5155dc7232d6129c22fa04169"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "8ee57c1b78a0048efbc34555891ac2d844e61a39c264180864358ea1d2f1c704"
 reference_size = "53"
 headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+compiler_hash = "a07b62158597b733d1b748356abed5043d5a2dddcf1fa5dfb35fcd2cf7736cd5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x401270"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "4052edeec6594b48cdec30ae1f43c47fa119fe17848e0c06526977b6a7b7ea38"
+input_hash = "12e0dc91a2611b3d408cf87981619cfa82a6d86a756f92f8106aec0ed78e6092"
 aligned_pairs = 23
 target_instructions = 23
 candidate_instructions = 23
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:33+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:35+00:00"
 
 ["GOLD.0x004012e0"]
 size = 55
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-28T00:42:38+00:00"
-file = "src/Develop/Units/vfs/vfs_WriteVec4.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_WriteVec4"
 kind = "FUNCTION"
 name = "vfs_WriteVec4"
 similarity = 100.0
 
 ["GOLD.0x004012e0".verification]
-source_hash = "a129e1d67a8fed0eb88eba904b61099be27a2a439cd5d8587b6fd950d93d44ef"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "1f01b68c6db933d2716a5ac01e8aac5fc8f70585759ea5c8edb96ae996808121"
 reference_size = "55"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "a07b62158597b733d1b748356abed5043d5a2dddcf1fa5dfb35fcd2cf7736cd5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4012e0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "9189a5f4db93d7b05738b1508f249cbab9189a59d80a1132b5c3e2ef2c20cb65"
+input_hash = "b77a475907e8e9c991384cfd04a13dd1845c13fd1b400206c6faa726da6e96e8"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:33+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:35+00:00"
 
 ["GOLD.0x00401320"]
 size = 23
@@ -8657,66 +8657,66 @@ size = 49
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-27T15:55:13+00:00"
-file = "src/Develop/Units/vfs/vfs_WriteArray.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_WriteArray"
 kind = "FUNCTION"
 name = "vfs_WriteArray"
 similarity = 100.0
 
 ["GOLD.0x00401340".verification]
-source_hash = "50ac44fba4a12a352a5b9c1a51311adf96e088c6e1f95b1d7e94c10f4cb353ba"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "98ef7573d558379ffebe14bf5b3c594d1a8db9bd520ef59b458f7735443b7f46"
 reference_size = "49"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "a07b62158597b733d1b748356abed5043d5a2dddcf1fa5dfb35fcd2cf7736cd5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x401340"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "a6e80843e9b7ce71e0acf65935c10e4ae3eb4d576ecbaffc1c9b5161f9a962bb"
+input_hash = "d3b0de688da03be4886280ca3b7bd098152568402d8918165f41623804eb5c18"
 aligned_pairs = 23
 target_instructions = 23
 candidate_instructions = 23
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:33+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:35+00:00"
 
 ["GOLD.0x00401410"]
 size = 177
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-27T15:55:13+00:00"
-file = "src/Develop/Units/vfs/vfs_ReadBmpInfo.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_ReadBmpInfo"
 kind = "FUNCTION"
 name = "vfs_ReadBmpInfo"
 similarity = 98.50746268656717
 
 ["GOLD.0x00401410".verification]
-source_hash = "1eca0f820ac1f34155f40de14df825facf5a1c8e701454836aa9a002b71e58c0"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "934198d2a62dad1c0541a4098a77ff86d68f4c89e024a72048ea2e2e9e32ab9e"
 reference_size = "177"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "a07b62158597b733d1b748356abed5043d5a2dddcf1fa5dfb35fcd2cf7736cd5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x401410"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "448d10c7852cb7ffa2599d2140713b0b916c29e9ae559deadc74467c88ad0288"
+input_hash = "aebe45a104f89d98061bad80ed63ba30d88bf91231c6287768595ea59d83211e"
 aligned_pairs = 66
 target_instructions = 67
 candidate_instructions = 67
 hunks = 1
 similarity = 98.50746268656717
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:33+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:35+00:00"
 
 [["GOLD.0x00401410".status_history]]
 old_status = "RELOC"
@@ -143393,132 +143393,132 @@ size = 52
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-28T00:49:45+00:00"
-file = "src/Develop/Units/vfs/vfs_CalcCrc32.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_CalcCrc32"
 kind = "FUNCTION"
 name = "vfs_CalcCrc32"
 similarity = 95.45454545454545
 
 ["GOLDTL.0x00401000".verification]
-source_hash = "12ea519915ad503f184f0a2d235cfe5301212b33d3fa45fd51c748f79f6cedc6"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "996ec2b87d0d89a8a0910ead2a4410ff7314c85d01dc02d3dd678c5228105d2b"
 reference_size = "52"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x401000"
 context_hash = ""
 defines = "(none)"
-input_hash = "2a23ffa3dbec41b141fbe430d8c914fbbe7ed9ffa80c796f28ef937fbd23341a"
+input_hash = "75e10fb04db32b6025058ed4e0b311832760a29cdc479a7b7a03abadc8fb4e7c"
 aligned_pairs = 21
 target_instructions = 22
 candidate_instructions = 22
 hunks = 1
 similarity = 95.45454545454545
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:44:15+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:12+00:00"
 
 ["GOLDTL.0x00401040"]
 size = 67
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-28T12:57:21+00:00"
-file = "src/Develop/Units/vfs/StripPathAndExt.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_StripPathAndExt"
 kind = "FUNCTION"
 name = "StripPathAndExt"
 similarity = 100.0
 
 ["GOLDTL.0x00401040".verification]
-source_hash = "4596d1faad7e2d122345e65eff812928cf04aa3ccd3ccb032179753c7f13063c"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "845196ca1a7122e80d8bcb766b3dc774448d1b6ed44121a31079ff80d7c25fb4"
 reference_size = "67"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x401040"
 context_hash = ""
 defines = "(none)"
-input_hash = "7243141a15b2198e18079d4305c39eca060ec7ab14f8f9226663f954487aab45"
+input_hash = "503b49e5a78db8346268a0b19d5cf6b27c8c87049894a42afc6140ec8840367c"
 aligned_pairs = 29
 target_instructions = 29
 candidate_instructions = 29
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:44:15+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:12+00:00"
 
 ["GOLDTL.0x00401090"]
 size = 32
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-28T00:49:55+00:00"
-file = "src/Develop/Units/vfs/vfs_FileExists.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_FileExists"
 kind = "FUNCTION"
 name = "vfs_FileExists"
 similarity = 100.0
 
 ["GOLDTL.0x00401090".verification]
-source_hash = "fb74d7e784ea76c5b4dbd61f2644688cb9c047a4d15f2da76d4b10c619111daa"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "4bfd2f4972c1ccfd0e28622fa2862aff87c3e9f4688ff8132f47a6bdb553f5dc"
 reference_size = "32"
 headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x401090"
 context_hash = ""
 defines = "(none)"
-input_hash = "46c3a448f9293d1725de28cc656a0f6e86820d6514c4a20319bca53b7e5972f4"
+input_hash = "ea2f1ad113bd36f0759230747f8d832b219c6c9c66d15ce2a548dbdaad0a243a"
 aligned_pairs = 12
 target_instructions = 12
 candidate_instructions = 12
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:44:15+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:12+00:00"
 
 ["GOLDTL.0x004010b0"]
 size = 193
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/vfs/vfs_ReadConfigLine.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_ReadConfigLine"
 kind = "FUNCTION"
 name = "vfs_ReadConfigLine"
 similarity = 92.10526315789474
 
 ["GOLDTL.0x004010b0".verification]
-source_hash = "2271ef02d7c06db006c8d79e4c09ea899f0692cb2b89035962964f7e0c2a5872"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "38e6cd3c77ef37e456750bfc7cb4f7e3cc5b878d82a640cfb43f606e9def145b"
 reference_size = "193"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4010b0"
 context_hash = ""
 defines = "(none)"
-input_hash = "9e7db77238890bbe975e4fe08edfa90101e5943f397998065a2278a84b06e259"
+input_hash = "51ea80170d5364abfc82fad988d095d3f8194691fd49dd0ed1dc57f00f59db60"
 aligned_pairs = 70
 target_instructions = 76
 candidate_instructions = 76
 hunks = 6
 similarity = 92.10526315789474
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:44:15+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:12+00:00"
 
 [["GOLDTL.0x004010b0".status_history]]
 old_status = "RELOC"
@@ -143535,7 +143535,7 @@ updated_by = "verify"
 size = 23
 updated_by = "rehome"
 updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/vfs/vfs_ReadByte.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_ReadByte"
 symbol = "_vfs_ReadByte"
 kind = "FUNCTION"
@@ -143543,26 +143543,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLDTL.0x00401180".verification]
-source_hash = "f090c1da95a4498e168d99d495ce729b5113a7d45cdb6b9fd6f6407c76bcf5ab"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "453898fc5d44f24d707664a4b72b5775f47e4d42bc76c837e10d87914b8278da"
 reference_size = "23"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x401180"
 context_hash = ""
 defines = "(none)"
-input_hash = "1a686afea0be653e9f2f62e84e0d7956f747b312437b869aa5706e33336d2fb2"
+input_hash = "9ca2eaccd566220f1291551763f1efd938a7e95fc46fcfec359532eccb736118"
 aligned_pairs = 9
 target_instructions = 9
 candidate_instructions = 9
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:44:15+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:12+00:00"
 
 [["GOLDTL.0x00401180".binding_history]]
 action = "rebind"
@@ -143604,7 +143604,7 @@ kind = "FUNCTION"
 size = 34
 updated_by = "rehome"
 updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/vfs/vfs_ReadCString.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_ReadCString"
 symbol = "_vfs_ReadCString"
 kind = "FUNCTION"
@@ -143612,26 +143612,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLDTL.0x004011a0".verification]
-source_hash = "da4fb4047d048d76b1be43502df2851df1931ace38e2525ffc174c64539b5dcc"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "aa60b7f24a4ef1b635016c103978645c4da5d074c0304ff59bbe44a6fd548bd9"
 reference_size = "34"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4011a0"
 context_hash = ""
 defines = "(none)"
-input_hash = "b559bc90a13da35918605077a1746e338f87522321f546b81eb4ffa2f3f7c3d4"
+input_hash = "29387327b26a8573b94d5dc160ae78a68f728616b8bb22cc9b121684d994a941"
 aligned_pairs = 16
 target_instructions = 16
 candidate_instructions = 16
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:44:15+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:12+00:00"
 
 [["GOLDTL.0x004011a0".binding_history]]
 action = "retire"
@@ -144021,7 +144021,7 @@ updated_by = "verify"
 size = 23
 updated_by = "rehome"
 updated_at = "2026-11-30T05:48:37+00:00"
-file = "src/Develop/Units/vfs/vfs_ReadDword.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_ReadDword"
 symbol = "_vfs_ReadDword"
 kind = "FUNCTION"
@@ -144029,26 +144029,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLDTL.0x004011d0".verification]
-source_hash = "7b33dac1f2ff75599c4a2d9730ae58378cbd3abe4b0f11d116fdd6d25155ca5b"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "7da373de11444bed1ac529db2bfdcc396f1f11b16d5b7f6069f7111e71802c44"
 reference_size = "23"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4011d0"
 context_hash = ""
 defines = "(none)"
-input_hash = "845dd69ecdce2ae6527b0bb9039f758524c70e0f41f5bc4670ac6ce75b39d832"
+input_hash = "032aed3e1c0041657ed1e9396c7c8e7846ccd285c47363b3e804f91ea8b1547f"
 aligned_pairs = 9
 target_instructions = 9
 candidate_instructions = 9
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:44:15+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:12+00:00"
 
 [["GOLDTL.0x004011d0".binding_history]]
 action = "rebind"
@@ -144157,33 +144157,33 @@ size = 35
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/vfs/vfs_WriteCString.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_WriteCString"
 kind = "FUNCTION"
 name = "vfs_WriteCString"
 similarity = 100.0
 
 ["GOLDTL.0x00401230".verification]
-source_hash = "208524fd67aa8c5235481db0b2f0213a6354c19ffedf2dbe30d9e9df706123cc"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "5390c8f0e35d5f454c2686052489290fc78b53d6dbb56bce139be8e9a342d4f9"
 reference_size = "35"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x401230"
 context_hash = ""
 defines = "(none)"
-input_hash = "287b42591626b46a8ff0cce54480c8eedbdcbae49d211f78cf5dfc14de0cd9f3"
+input_hash = "f82b48fc60f247f902669eb98d1a681bef51a3069c2370cebfa82a877b752e6a"
 aligned_pairs = 16
 target_instructions = 16
 candidate_instructions = 16
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:44:15+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:12+00:00"
 
 ["GOLDTL.0x00401260"]
 size = 23
@@ -144223,33 +144223,33 @@ size = 43
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/vfs/vfs_ReadVec3.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_ReadVec3"
 kind = "FUNCTION"
 name = "vfs_ReadVec3"
 similarity = 100.0
 
 ["GOLDTL.0x00401280".verification]
-source_hash = "47a8781fc38da72917168df1163e9f5383881c1eeca9ceab8431d4db3bb9924f"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "46e7f478c617867d896fac6a004c40794bf1400dd3c4b21ef0ab6d7587ca1428"
 reference_size = "43"
 headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x401280"
 context_hash = ""
 defines = "(none)"
-input_hash = "d88e373982ff75e61e66c692af65af0d3e4f08753ab6ee70f3b4f631705174f6"
+input_hash = "5c3c00599b4bbbc2c0088027166a373b6f6a45615faf208fd8ae4d543952efc9"
 aligned_pairs = 19
 target_instructions = 19
 candidate_instructions = 19
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:44:16+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:12+00:00"
 
 [["GOLDTL.0x00401280".status_history]]
 old_status = "RELOC"
@@ -144567,7 +144567,7 @@ size = 53
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-28T12:57:21+00:00"
-file = "src/Develop/Units/vfs/ReadVfsFourDwords.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_ReadVfsFourDwords"
 kind = "FUNCTION"
 name = "ReadVfsFourDwords"
@@ -144575,26 +144575,26 @@ note = "Inferred descriptive name: shared four-dword reader at TL0x4012b0/Gold0x
 similarity = 100.0
 
 ["GOLDTL.0x004012b0".verification]
-source_hash = "b71d7637a64c3b36091d543e33d9ce8fbee2bec5155dc7232d6129c22fa04169"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "472ebf2eb3ae8d63506cf1d3e94bf679298c6fdf83881d13ce347c70deddd4cc"
 reference_size = "53"
 headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4012b0"
 context_hash = ""
 defines = "(none)"
-input_hash = "592c21a52f2748074baf6c1c1ddc0403199b3062b678d392accb79fb78f126f0"
+input_hash = "715d3d318e82f919b6ff34e005cfa6a952e663d25e5141b26d04e790db5d54b8"
 aligned_pairs = 23
 target_instructions = 23
 candidate_instructions = 23
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:44:16+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:12+00:00"
 
 [["GOLDTL.0x004012b0".status_history]]
 old_status = "RELOC"
@@ -144912,33 +144912,33 @@ size = 45
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/vfs/vfs_WriteVec3.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_WriteVec3"
 kind = "FUNCTION"
 name = "vfs_WriteVec3"
 similarity = 100.0
 
 ["GOLDTL.0x004012f0".verification]
-source_hash = "d6d5605404eedcd0c90792201c0ed24840b6a9a4100645d6325ed35579aff071"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "5739fbc12271e66cad3da92517d6841f5bafc782f9c1a2df2ae916fb8e2bc8bd"
 reference_size = "45"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4012f0"
 context_hash = ""
 defines = "(none)"
-input_hash = "49aa7c49f713d664bea955c7ca4031e353fe4a93d82fa5f42aa0ecb4a9bad5f7"
+input_hash = "f37a49b227e9b17d821e8e28f5ca3d85f9859859148facbbd21f380edab77851"
 aligned_pairs = 20
 target_instructions = 20
 candidate_instructions = 20
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:44:16+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:12+00:00"
 
 [["GOLDTL.0x004012f0".status_history]]
 old_status = "RELOC"
@@ -145256,33 +145256,33 @@ size = 55
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-28T00:42:45+00:00"
-file = "src/Develop/Units/vfs/vfs_WriteVec4.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_WriteVec4"
 kind = "FUNCTION"
 name = "vfs_WriteVec4"
 similarity = 100.0
 
 ["GOLDTL.0x00401320".verification]
-source_hash = "a129e1d67a8fed0eb88eba904b61099be27a2a439cd5d8587b6fd950d93d44ef"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "6de270dcc838f7e8f59d12f9549d0a6ced96971ce39d6d22c19d37aa00daa7c1"
 reference_size = "55"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x401320"
 context_hash = ""
 defines = "(none)"
-input_hash = "8b3a2aae845f251db6c275a31b1d6546d98db00f4591b3bfac2fccc655ce0dfd"
+input_hash = "ff8226858d250d98c36abad31792a4b61588e514b2a397dcc46b3c0d33237a87"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:44:16+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:12+00:00"
 
 [["GOLDTL.0x00401320".status_history]]
 old_status = "RELOC"
@@ -145754,33 +145754,33 @@ size = 49
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/vfs/vfs_WriteArray.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_WriteArray"
 kind = "FUNCTION"
 name = "vfs_WriteArray"
 similarity = 100.0
 
 ["GOLDTL.0x00401430".verification]
-source_hash = "50ac44fba4a12a352a5b9c1a51311adf96e088c6e1f95b1d7e94c10f4cb353ba"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "817f8ac0104a0565e290255f710aed791ed68a2c3453879400cdf5c7065294a8"
 reference_size = "49"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x401430"
 context_hash = ""
 defines = "(none)"
-input_hash = "6f8b4b888e96a6d21a1b27650bf853d6bdb0c566ead770481e503c34be281cf5"
+input_hash = "727f946e2e0a0b9e8f7619c4b5299a90d1fd00cecd0848653944e54f27ab5c5f"
 aligned_pairs = 23
 target_instructions = 23
 candidate_instructions = 23
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:44:16+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:12+00:00"
 
 ["GOLDTL.0x00401470"]
 size = 135
@@ -145875,33 +145875,33 @@ size = 177
 status = "RELOC"
 updated_by = "rehome"
 updated_at = "2026-11-27T15:55:19+00:00"
-file = "src/Develop/Units/vfs/vfs_ReadBmpInfo.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_ReadBmpInfo"
 kind = "FUNCTION"
 name = "vfs_ReadBmpInfo"
 similarity = 98.50746268656717
 
 ["GOLDTL.0x00401590".verification]
-source_hash = "1eca0f820ac1f34155f40de14df825facf5a1c8e701454836aa9a002b71e58c0"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "dc14f1274fb49c43987f33bdf1c03508d4d8c009f5fb8cd76697dc54d802c594"
 reference_size = "177"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x401590"
 context_hash = ""
 defines = "(none)"
-input_hash = "1d45cf284edac1ae974c4b7e350c7d2692697f5c3c52553466a9780d5009773c"
+input_hash = "834b52ab8901b41166839be51648ce77c00f867c7a72377a774c0393c41ca74b"
 aligned_pairs = 66
 target_instructions = 67
 candidate_instructions = 67
 hunks = 1
 similarity = 98.50746268656717
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:44:16+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:12+00:00"
 
 [["GOLDTL.0x00401590".status_history]]
 old_status = "RELOC"
@@ -684191,7 +684191,7 @@ changed_at = "2026-10-19T23:08:08.413235+00:00"
 updated_by = "test"
 ["GOLDTL.0x00401650"]
 size = 1718
-file = "src/Develop/Units/vfs/vfs_LoadBmpBuffer.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_LoadBmpBuffer"
 name = "vfs_LoadBmpBuffer"
 kind = "FUNCTION"
@@ -684202,26 +684202,26 @@ blocker = "Application code — pending per-function decompilation"
 similarity = 58.615136876006446
 
 ["GOLDTL.0x00401650".verification]
-source_hash = "4bb27d31c3a2a63bb99e8145e6b4798ac53a471908e96f5a9ed685dc4ede5e12"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "fc6cd2cbb44cacab11f34c9c9f544b0ea7e4228f5f89e5919b448fe0c2166b54"
 reference_size = "1718"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x401650"
 context_hash = ""
 defines = "(none)"
-input_hash = "bad5fc687011826287572754dd20a91142d099de1213643af30927dc3bd7a42a"
+input_hash = "3458e96996d08e5e22dceda5bcd9aeab0599b50472bd4da490d0756e5baf8aec"
 aligned_pairs = 364
 target_instructions = 644
 candidate_instructions = 598
 hunks = 122
 similarity = 58.615136876006446
-writer = "verify"
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-07T04:44:16+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:12+00:00"
 
 [["GOLDTL.0x00401650".status_history]]
 old_status = "STUB"
@@ -694148,7 +694148,7 @@ size = 34
 updated_by = "rehome"
 updated_at = "2026-11-28T00:42:38+00:00"
 source = "naked"
-file = "src/Develop/Units/vfs/vfs_ReadCString.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_ReadCString"
 symbol = "_vfs_ReadCString"
 kind = "FUNCTION"
@@ -694156,26 +694156,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x004011a0".verification]
-source_hash = "da4fb4047d048d76b1be43502df2851df1931ace38e2525ffc174c64539b5dcc"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "aa60b7f24a4ef1b635016c103978645c4da5d074c0304ff59bbe44a6fd548bd9"
 reference_size = "34"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "a07b62158597b733d1b748356abed5043d5a2dddcf1fa5dfb35fcd2cf7736cd5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4011a0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "c3bdbf5d9f7a42d8798085f8f5336a27f976e04a30e6d09de61f0918b8b08cb7"
+input_hash = "6c2658a215accbc32bf39960d97cc2dff672c0a5bb5c854d4883bcba9900d5d4"
 aligned_pairs = 16
 target_instructions = 16
 candidate_instructions = 16
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:33+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:35+00:00"
 
 [["GOLD.0x004011a0".binding_history]]
 action = "rebind"
@@ -851686,7 +851686,7 @@ kind = "FUNCTION"
 size = 1718
 updated_by = "blocker"
 updated_at = "2026-12-01T12:49:37+00:00"
-file = "src/Develop/Units/vfs/vfs_LoadBmpBuffer.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_LoadBmpBuffer"
 symbol = "_vfs_LoadBmpBuffer"
 kind = "FUNCTION"
@@ -851695,26 +851695,26 @@ similarity = 46.79802955665024
 blocker = "Gold REBREW_GOLD branch uses three ordinary C memcpy row swaps and canonical flags; the raw-source inline asm and optimize pragma belong only to inactive TL/DE variants. Gold compiles1661B vs native1718B,285 aligned pairs,62 matched bytes: native row copies401944/40196d/401993 are inline while C uses memcpy, with different stack/register allocation. No original-source assembly provenance is claimed for Gold."
 
 ["GOLD.0x004014d0".verification]
-source_hash = "4bb27d31c3a2a63bb99e8145e6b4798ac53a471908e96f5a9ed685dc4ede5e12"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "930bccb4e8b2a368cc03f58b0d731570b0ef1c43c599a59aeb01f23bfaf12dda"
 reference_size = "1718"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "a07b62158597b733d1b748356abed5043d5a2dddcf1fa5dfb35fcd2cf7736cd5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4014d0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "2df07a3e183ae23978fbdec01181fabadef05057bc11346d5fcc5f44fd102332"
+input_hash = "5923117d87aa33a5f5a17bc66dfd62a00634de943fdedaa08e0c1e8bb9df136f"
 aligned_pairs = 285
 target_instructions = 644
 candidate_instructions = 574
 hunks = 157
 similarity = 46.79802955665024
-writer = "verify"
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-07T04:52:33+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:35+00:00"
 
 [["GOLD.0x004014d0".binding_history]]
 action = "retire"
@@ -871501,6 +871501,7 @@ evidence = "Shared definition with GOLDTL. Its GOLDDE row measures EXACT/RELOC (
 [source.definitions."src/Develop/DieGildeAddOnServer/server.c".srv_InitBuildingTypeTable.SERVERDE]
 source_hash = "7b782d2d2d42a8d4ce6da5ab5a635f5c421790615ffdb2a32afdf650119416d4"
 evidence = "Shared definition with SERVER. Its SERVERDE row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the SERVER evidence describes. SERVER evidence: Inline fill of g_office_slots with fixed EBX count, LEA(3*EDI)&3 alignment and three REP stos passes (byte/dword/byte) matching the SERVER reference instruction sequence at the fill core; MSVC 6.0 C memset/memcpy does not emit this operand-homed REP schedule (docs/msvc6-allocator.md Finding 19)."
+
 [source.definitions."src/Develop/Units/m_alloc/m_alloc.c".m_init.GOLD]
 source_hash = "5ddc2f0f9f45c68611f38abc18f1f92de4e54108636bec2cbf9aa347ba6156f3"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4226e9. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
@@ -871520,6 +871521,7 @@ evidence = "Shared definition with GOLDTL. Its GOLDDE row measures EXACT/RELOC (
 [source.definitions."src/Develop/Units/m_alloc/m_alloc.c".m_PoolAlloc.SERVERDE]
 source_hash = "e3e35884c1b634e2c990f0ff91fb0be079ea4f04ab4fcce303f87b41f34473b1"
 evidence = "Shared definition; its SERVERDE row measures RELOC (rebrew test 2026-11-28). The native German server body at 0x100067b0 has the zero-fill core the cited evidence describes at +0xe4 (lea ecx,[edi+edi*2]; and ecx,3; rep stosb/stosd/stosb). Cited evidence: Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x41e2b4. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
+
 [source.definitions."src/Develop/Units/m_alloc/m_alloc.c".m_alloc.GOLDTL]
 source_hash = "efd6382b0fa954d168e16d0b9029999bd8359c60b8c34f1b14efa994cc5e0b10"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x41dcd3. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
@@ -871535,6 +871537,7 @@ evidence = "Shared definition with GOLDTL. Its GOLDDE row measures EXACT/RELOC (
 [source.definitions."src/Develop/Units/m_alloc/m_alloc.c".m_alloc.SERVERDE]
 source_hash = "efd6382b0fa954d168e16d0b9029999bd8359c60b8c34f1b14efa994cc5e0b10"
 evidence = "Shared definition with GOLDTL; the German server compiles the same client allocator branch (REBREW_SERVERDE, docs/de/decisions.md D14) and its SERVERDE row measures RELOC (rebrew test 2026-11-28). The native German server core at 0x100062f3 has the structure the GOLDTL evidence describes (lea ecx,[edi+edi*2]; and ecx,3; rep stosb/stosd/stosb at the same offsets as GOLDTL 0x41dcd3). GOLDTL evidence: Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x41dcd3. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
+
 [source.definitions."src/Develop/DieGildeAddOn/game/aemter.c".amt_SelectOfficeCandidates.GOLD]
 source_hash = "f5f850f9a3df011b95d30ae36b07c84191f21fef94148f1ce4c728f084a3efce"
 evidence = "GOLD 0x4e717e..0x4e7197 uses the reviewed fixed EBX count and LEA(3*EDI)&3 alignment, followed by REP STOSB, STOSD and STOSB passes. This matches the original assembly family documented in Goal108 and docs/assembly-audit.md. The office-role alias changes only C operands outside the core."
@@ -871550,6 +871553,7 @@ evidence = "Reviewed native GOLDTL 0x405180: three conditional bare INT3 debug t
 [source.definitions."src/Develop/DieGildeAddOn/game/ch_ValidateActionLinks.c".ch_ValidateActionLinks.GOLDDE]
 source_hash = "a5cb8c8c6024659f18f4018630a60d573fa3fc5d00b7bcfe99d718447ba0dea1"
 evidence = "Shared definition with GOLDTL. Its GOLDDE row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: Reviewed native GOLDTL 0x405180: three conditional bare INT3 debug traps at 0x405197, 0x4051a4 and 0x4051bb, inside the 68-byte body ending at RET 0x4051c3. The existing shared C definition has the same three assertion branches and exactly three __asm { int 3 } statements. Bare INT3 is present in the native instruction stream; on this VC6 target it supplies positive evidence of the original assembly debug instruction. No dump, padding, new source assembly, full-body byte verdict or layout/provider claim is introduced. Evidence: .scratch/goal108-assembly-provenance/tl-int3.asm.json; the existing GOLD receipt remains independent."
+
 [source.definitions."src/Develop/DieGildeAddOn/game/gm_InitCityAndTradeState.c".gm_InitCityAndTradeState.GOLD]
 source_hash = "917666579df90a20fc2fe7e235dfd32b3acdae17d90bb7d481c27f05f523a4aa"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x511507. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
@@ -871593,6 +871597,7 @@ evidence = "native 0x412f6f..0x412f9c is the reviewed fixed-EBX fill core (LEA/A
 [source.definitions."src/Develop/Units/d3/d3_ApplyObjectAnimation.c".d3_ApplyObjectAnimation.GOLDDE]
 source_hash = "ede756c2bf415b278355a826e2044375de3e99391ef607036748cdabdb2b0bc5"
 evidence = "Shared definition with GOLDTL. Its GOLDDE row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: native 0x412f6f..0x412f9c is the reviewed fixed-EBX fill core (LEA/AND/SUB then rep stosb, rep stosd, rep stosb) that MSVC6 memset never emits; same reviewed inline fill exception as fill0_42e180/fill0_5dc5e0 (r3-02, .scratch/sol/r3/02/412f10-asm.txt)"
+
 [source.definitions."src/Develop/Units/m_alloc/gfx_UnpackPixelRgb.c".gfx_UnpackPixelRgb.GOLDTL]
 source_hash = "ba2ac486a18518ab85db3ed532908e9fb03e5b293c5681f37137f03d67d0e877"
 evidence = "0x60 PUSHAD/PUSHAW at 0x41bb96 and 0x41bbb5 with full register save/restore around 16-bit and/shr mask operations; MSVC 6 does not emit PUSHAD, so the original source used an asm statement. Reconstructed as a normal C function with one inline __asm block (PUSHA/POPA opcodes via _emit 0x66/0x60/0x61, callee-saved saves via _emit because naming registers changes the compiler prologue). EXACT 317/317, reloc 0."
@@ -871624,6 +871629,7 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 [source.definitions."src/Develop/Units/m_alloc/d3_InitFloorGrid.c".fill0.GOLDDE]
 source_hash = "c65127ce69a9c50aca16f78ec379d06d164b3d9e5598a47544f5a56ab7e38bbe"
 evidence = "Shared inline helper with GOLDTL. GOLDDE rows in this file that measure EXACT/RELOC (rebrew test 2026-11-27; 0x00438260) reproduce the German native bytes including this core, so the GOLDTL evidence applies to them. GOLDTL evidence: Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x43f76b. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
+
 [source.definitions."src/Develop/Units/m_alloc/d3_LoadFloorPatch.c".copy_43fa10.GOLDTL]
 source_hash = "d10421ccdae69195e9b3e758464961a7a66dad3263ef707fa461adf4a0815ac9"
 evidence = "Reviewed fixed-EBX inline fill/copy core (LEA ECX,[EDI+EDI*2]; AND ECX,3; REP STOSB/STOSD/STOSB or MOVSB/MOVSD/MOVSB with operands homed from locals) at native 0x43fac6, 0x43fc78, 0x43fde2, 0x43fe4d, matching the documented original-assembly family (725 native sites; see existing receipts). Only this block is assembly; the rest of the definition is C."
@@ -871631,6 +871637,7 @@ evidence = "Reviewed fixed-EBX inline fill/copy core (LEA ECX,[EDI+EDI*2]; AND E
 [source.definitions."src/Develop/Units/m_alloc/d3_LoadFloorPatch.c".copy_43fa10.GOLDDE]
 source_hash = "d10421ccdae69195e9b3e758464961a7a66dad3263ef707fa461adf4a0815ac9"
 evidence = "Shared definition with GOLDTL (d3_LoadFloorPatch, GOLDDE 0x00438580 anchor added 2026-12-01). The German native body carries the same reviewed fixed-EBX inline copy core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP MOVSB/MOVSD/MOVSB, operands homed from locals) at 0x438636, 0x4387e8, 0x438952 and 0x4389bd (rebrew binary asm show --target GildeGold_TL.exe; lane 180 receipts .scratch/fleet/180/ns1/001.asm), the four sites the GOLDTL evidence names at 0x43fac6, 0x43fc78, 0x43fde2 and 0x43fe4d. GOLDTL evidence: Reviewed fixed-EBX inline fill/copy core matching the documented original-assembly family (725 native sites). Only this block is assembly; the rest of the definition is C."
+
 [source.definitions."src/Develop/Units/m_alloc/d3_CreateFloor.c".d3_CreateFloor.GOLDTL]
 source_hash = "991a15acc80eab47340ff97cf73cd6e7af328085c4b5e736908b33753ef6462d"
 evidence = "native 0x440105..0x440132 is the reviewed fixed-EBX nonzero fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3 then rep stos), which MSVC6 memset never emits; real pointer/count/value locals; same core as fcn_004c0a80 (sol-07)"
@@ -871658,6 +871665,7 @@ evidence = "Reviewed native operand homing and fixed EBX count, LEA ECX,[EDI+EDI
 [source.definitions."src/Develop/DieGildeAddOn/game/gm_UseSmokeOrUnkendunkEffect.c".fill0_5dc5e0.GOLDDE]
 source_hash = "77a8445c8cfe988435f6202a2eef9fb5ab0800c7b5d5bb950240b1046fbaa71d"
 evidence = "Reviewed native operand homing and fixed EBX count, LEA ECX,[EDI+EDI*2], AND ECX,3 and three REP STOS passes. This is the same fixed-register original inline-assembly family documented for the GoldTL definition. Native cores start at 0x5bdc3a, 0x5bdce0, 0x5bdd37 and 0x5bdddd."
+
 [source.definitions."src/Develop/Units/m_alloc/CreateEmitter.c".CreateEmitter.GOLD]
 source_hash = "9aa258043441f9c7e1beb3ffcccef5793a2044c49d6c844881721f26c05aa74d"
 evidence = "Inference: very likely original inline assembly in native GOLD parent fcn_0040fea0 at 0x40ef90, core at 0x40efa7. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes, with native operand homing shown in the saved instruction context. The same register-invariant family occurs across independent native contexts; the building-table literal-count spill/reload provides additional family evidence (Goal108). This scoped review checks the complete 26-byte core and rejects site+1. The warning/declaration edit preserves all non-CodeView sections and relocations in this target context. This is a likelihood inference, not proof from failed C searches or matching bytes. No macro name, authorship, whole-function exception, storage owner, raw-link placement or selected provider is established. Replay and hashes: .scratch/goal113-local-completion/assembly-evidence.json; prior family evidence: .scratch/goal108-assembly-provenance/."
@@ -871669,6 +871677,7 @@ evidence = "Inference: very likely original inline assembly in native GOLDTL par
 [source.definitions."src/Develop/Units/m_alloc/CreateEmitter.c".CreateEmitter.GOLDDE]
 source_hash = "9aa258043441f9c7e1beb3ffcccef5793a2044c49d6c844881721f26c05aa74d"
 evidence = "Shared definition with GOLDTL. Its GOLDDE row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: Inference: very likely original inline assembly in native GOLDTL parent fcn_0040fea0 at 0x40fea0, core at 0x40feb7. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes, with native operand homing shown in the saved instruction context. The same register-invariant family occurs across independent native contexts; the building-table literal-count spill/reload provides additional family evidence (Goal108). This scoped review checks the complete 26-byte core and rejects site+1. The warning/declaration edit preserves all non-CodeView sections and relocations in this target context. This is a likelihood inference, not proof from failed C searches or matching bytes. No macro name, authorship, whole-function exception, storage owner, raw-link placement or selected provider is established. Replay and hashes: .scratch/goal113-local-completion/assembly-evidence.json; prior family evidence: .scratch/goal108-assembly-provenance/."
+
 [source.definitions."src/Develop/Units/m_alloc/d3sndw_Init.c".d3sndw_Init.GOLD]
 source_hash = "f3b329cebdee0c5c33ced848a3756c268286fbd1ba83a912b4c6e6d43e7f07be"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x417f2f, 0x417f81. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
@@ -871680,7 +871689,6 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 [source.definitions."src/Develop/Units/vfs/SaveBMP8.c".fill0.GOLDTL]
 source_hash = "a96490e1058a711b6647278271f4d5385cd8816a4a35d68f4f6b795fab9927c1"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x401d31, 0x401d60. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
-
 
 [source.definitions."src/Develop/Units/vfs/SaveBMP24.c".fill0.GOLDTL]
 source_hash = "a96490e1058a711b6647278271f4d5385cd8816a4a35d68f4f6b795fab9927c1"
@@ -871705,6 +871713,7 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 [source.definitions."src/Develop/Units/vfs/vfs.c".vfs_fwrite.GOLDDE]
 source_hash = "2c8c0e6974365e4ce088781135b15fd17f34535c4523a8fd072b798c485ffb39"
 evidence = "Shared definition with GOLDTL. Its GOLDDE row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x4309e9. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
+
 [source.definitions."src/Develop/Units/vfs/vfs.c".vfs_AddFile.GOLDTL]
 source_hash = "2b330cab510bf18cf80b3efdbe20f75bb83cd816dd0b015843628efc494679a5"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x42e8f7, 0x42e949. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. Reviewed 2026-12-01 after one C assignment (dst = (char*) mem) moved to follow the allocation: both __asm blocks are textually unchanged (git diff) and rebrew diff 0x0042e740 shows the cores at 0x42e8f7 and 0x42e949 equal instruction for instruction."
@@ -871732,6 +871741,7 @@ evidence = "Reviewed fixed-EBX inline fill/copy core (LEA ECX,[EDI+EDI*2]; AND E
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseCommandline_2nd_Pass.c".fill0.GOLDDE]
 source_hash = "a96490e1058a711b6647278271f4d5385cd8816a4a35d68f4f6b795fab9927c1"
 evidence = "Shared definition with GOLDTL (hst_ParseCommandline_2nd_Pass, GOLDDE 0x004a0990 anchor added 2026-12-01 by lane 180). The German native body carries the same four reviewed fixed-EBX inline zero-fill cores (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, operands homed from locals) at 0x4a09c4, 0x4a09f7, 0x4a0b11 and 0x4a0c02 (lead check: rebrew binary asm show --target GildeGold_TL.exe; lane receipt .scratch/fleet/180/ns1/022.asm), as the GOLDTL body. Only this helper is assembly; the rest of the definition is C."
+
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_LoadHistoryText.c".hst_LoadHistoryText.GOLD]
 source_hash = "d11e05844bc9787fda81bf427bec8db3812a45682c777de64e4e215f901d8a86"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4b1e11. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
@@ -871743,10 +871753,10 @@ evidence = "Align-up fill/copy prelude unreachable from C under msvc-6.0-sp5 (pr
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseDate.c".fill0.GOLDDE]
 source_hash = "5cbff160cdaf5bc941b295f0addfb55fc23d8bd6906c2eb998cbebf0c701d5c3"
 evidence = "Shared definition with GOLDTL (hst_ParseDate, German 0x004a1330). German zero-fill cores at 0x4a1371 and 0x4a13a0: fixed-EBX inline core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD or MOVSB/MOVSD, operands homed from locals), the documented original-assembly family (see vfs_AddFile, d3_LoadFloorPatch). Checked with rebrew binary asm show 2026-12-01; lane 180 receipt .scratch/fleet/180/ns1/023.asm."
+
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseDate.c".copy0.GOLDTL]
 source_hash = "ae9d23e2fb94932a1828ec0353caca30e4f1c1d3eb38142d2c6ac3a5d29a5fb4"
 evidence = "Align-up fill/copy prelude unreachable from C under msvc-6.0-sp5 (probed with constant/volatile counts, array and volatile pointer dests, /Ob2, /Oi-); a RELOC sibling src/GOLDTL.fcn_004b24c0.c lines 40/65 reproduces the same prelude with small __asm blocks. Lead decision recorded in .scratch/wave2/DECISIONS.md section 'Align-up fill/copy prelude'."
-
 
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseDate.c".copy0.GOLDDE]
 source_hash = "ae9d23e2fb94932a1828ec0353caca30e4f1c1d3eb38142d2c6ac3a5d29a5fb4"
@@ -871759,6 +871769,7 @@ evidence = "Shared definition with GOLDTL. German inline cores in the function b
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_ParseDate.c".hst_ParseDate.GOLDTL]
 source_hash = "121c316ac11d55cfdd1c97af2ad2dbbd068f6c3938679c6201f8b43a58045ee2"
 evidence = "TL inline cores in the function body: text copy 0x4b3267, cache fill 0x4b335a, cache copy 0x4b338e: fixed-EBX inline core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD or MOVSB/MOVSD, operands homed from locals), the documented original-assembly family (see vfs_AddFile, d3_LoadFloorPatch). Checked with rebrew binary asm show 2026-12-01; lane 180 receipt .scratch/fleet/180/ns1/023.asm. The cache operand is an edition macro that expands to the unchanged offset g_1007ba0 here (German 0xfaf6e0). Replaces the generic pending-decompilation blocker that alone quieted W020. Reviewed again 2026-12-05 against the same three native cores; inline assembly blocks unchanged. Only the text-table declaration and edition address macro were reconciled with the canonical allocation. Receipt .scratch/readability-route-text-views/assembly-review.json."
+
 [source.definitions."src/Develop/Units/d3/d3_BuildTextureMipMaps.c".d3_BuildTextureMipMaps.GOLD]
 source_hash = "ca87a49841f50000607deb0f7220c8a71a6364ea5991f4f953b41ad0c76d56c0"
 evidence = "native 0x437228..0x437240 and 0x4372a1..0x4372b9 are two reviewed fixed-EBX fill cores (LEA ECX,[EDI+EDI*2]; AND ECX,3 then rep stosb/stosd/stosb), which MSVC6 memset never emits; same reviewed inline fill exception as fcn_00454500 and fcn_00424420"
@@ -871775,10 +871786,10 @@ evidence = "native 0x45450d..0x45452f is the reviewed fixed-EBX fill core (desti
 source_hash = "c65127ce69a9c50aca16f78ec379d06d164b3d9e5598a47544f5a56ab7e38bbe"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x4691f8. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
 
-
 [source.definitions."src/Develop/Units/d2.v1/d2_CreateBitmapElement.c".fill0.GOLDDE]
 source_hash = "c65127ce69a9c50aca16f78ec379d06d164b3d9e5598a47544f5a56ab7e38bbe"
 evidence = "Shared inline helper with GOLDTL. GOLDDE rows in this file that measure EXACT/RELOC (rebrew test 2026-11-27; 0x0045cac0) reproduce the German native bytes including this core, so the GOLDTL evidence applies to them. GOLDTL evidence: Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x4691f8. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
+
 [source.definitions."src/Develop/Units/d2.v1/d2_BlitRleSprite.c".d2_BlitRleSprite.GOLDTL]
 source_hash = "2e925fef1b14de0e09c921f2f0ead2cf216d9cebc15ab3560daa027ea00c853f"
 evidence = "Manual register bank (push edi/esi/eax/ebx/edx/ecx/ebp with duplicated edi/esi saves), shared mid-body epilogue at 0x47a55e, rep movsd run copy and and 0x3def / 0x3defbdef mask merges; 0x60 PUSHAD-family and 16-bit masks are not compiler-emitted for this routine. Reconstructed as a normal C function with an inline __asm block over 0x47a326..0x47a564; absolute scratch/mask operands emitted as native bytes. EXACT 586/586, reloc 0."
@@ -871798,6 +871809,7 @@ evidence = "Inference: very likely original inline assembly in TL parent fcn_004
 [source.definitions."src/Develop/Units/net/nt_ListenForServerAnnouncements.c".nt_ListenForServerAnnouncements.GOLDDE]
 source_hash = "e273f3f0a9d0b3a00076452ea009e45714337fab22016ea3121e095cd4147ebd"
 evidence = "Shared definition with GOLDTL. Its GOLDDE row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: Inference: very likely original inline assembly in TL parent fcn_00402370 at 0x402370; complete 26-byte fill core at 0x4023b2. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across the native family; operand homing is separately checked in both client building-table instances. This likelihood inference is independent of failed C searches. The core rejects a one-byte slide. Goal110 only renames the reserved asm operand out to hosts; complete non-CodeView sections and relocation records are identical in both client contexts. Original macro spelling and authorship remain unknown. This is no whole-function verdict, linked placement or storage/provider proof. Evidence: .scratch/goal110-full-runs/hosts-native-tl.json, warning-batch/result.json; docs/assembly-audit.md."
+
 [source.definitions."src/Develop/DieGildeAddOn/loadsave/ls_AssignSavegameSlot.c".ls_AssignSavegameSlot.GOLDTL]
 source_hash = "98802e4ccec3474539fd0ce986a030fb21a312717544f055d6a0c91423ee227e"
 evidence = "Whole-function naked assembly: the reference extent is an ABI shape MSVC 6 C mode cannot express; bytes transcribed instruction for instruction."
@@ -871841,6 +871853,7 @@ evidence = "Inference: very likely original inline assembly in native GOLDTL par
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c".hst_HandleGeld.GOLDDE]
 source_hash = "08d3308d8ae3be00a578d119f9282ff440dea37a4b9bca8867353871834c4e5b"
 evidence = "Shared definition with GOLDTL. Its GOLDDE row measures EXACT/RELOC (rebrew test 2026-11-27), so the German native bytes carry the same instruction core the GOLDTL evidence describes. GOLDTL evidence: Inference: very likely original inline assembly in native GOLDTL parent fcn_004af2f0 at 0x4af2f0, core at 0x4af36a. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes, with native operand homing shown in the saved instruction context. The same register-invariant family occurs across independent native contexts; the building-table literal-count spill/reload provides additional family evidence (Goal108). This scoped review checks the complete 26-byte core and rejects site+1. The warning/declaration edit preserves all non-CodeView sections and relocations in this target context. This is a likelihood inference, not proof from failed C searches or matching bytes. No macro name, authorship, whole-function exception, storage owner, raw-link placement or selected provider is established. Replay and hashes: .scratch/goal113-local-completion/assembly-evidence.json; prior family evidence: .scratch/goal108-assembly-provenance/."
+
 [source.definitions."src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c".hst_HandleRndKirchenberuf.GOLD]
 source_hash = "4845c0325ba41e221ea014d8548bcc742a7f8cec55b44f660ff100396b6e3619"
 evidence = "Inference: very likely original inline assembly at the reviewed native GOLD core sites 0x4af414. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md."
@@ -871916,7 +871929,6 @@ evidence = "Inference: very likely original inline assembly at the reviewed nati
 [source.definitions."src/Develop/Units/Error/PopErrorContext.c".fill0_42e180.GOLDTL]
 source_hash = "c595463228bcaa3bef1e20c4d23de40fd117d96c8a63c371fe0f20b4347a1fa7"
 evidence = "Reviewed fixed-EBX inline fill/copy core (LEA ECX,[EDI+EDI*2]; AND ECX,3; REP STOSB/STOSD/STOSB or MOVSB/MOVSD/MOVSB with operands homed from locals) at native 0x42e1af..0x42e1d5 and 0x42e1dc..0x42e205, matching the documented original-assembly family (725 native sites). Only this block is assembly; the rest of the definition is C."
-
 
 [source.files."src/crt_region/amsg_exit.c".SERVER]
 purpose = "Historical CRT replacement-link experiment, excluded from the current server build; native observations are retained, not game recovery."
@@ -880883,7 +880895,7 @@ name = "hst_SelectRichestPerson"
 symbol = "_hst_SelectRichestPerson"
 kind = "FUNCTION"
 ["GOLD.0x004012b0"]
-file = "src/Develop/Units/vfs/vfs_WriteVec3.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_WriteVec3"
 kind = "FUNCTION"
 symbol = "_vfs_WriteVec3"
@@ -880894,26 +880906,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x004012b0".verification]
-source_hash = "d6d5605404eedcd0c90792201c0ed24840b6a9a4100645d6325ed35579aff071"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "2d8d3aa86b84fc14b066c3b1ab03f4da0428c70dfb64ebf353bf3d250c3eb4ca"
 reference_size = "45"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "a07b62158597b733d1b748356abed5043d5a2dddcf1fa5dfb35fcd2cf7736cd5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4012b0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "faf846e8ba7cd760d369db1cf49f8b8c23c0ec5e48142266372ef11f39d93927"
+input_hash = "28e5e8a070d4f7e6cb6cece19e9b8d36288bbabc68a9f75264e4fc6874feda7c"
 aligned_pairs = 20
 target_instructions = 20
 candidate_instructions = 20
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:33+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:35+00:00"
 
 ["GOLD.0x0042ebc0"]
 size = 59
@@ -1070696,7 +1070708,7 @@ status = "RELOC"
 writer = "test"
 measured_at = "2026-12-02T18:02:13+00:00"
 ["GOLDDE.0x004014d0"]
-file = "src/Develop/Units/vfs/vfs_LoadBmpBuffer.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_LoadBmpBuffer"
 kind = "FUNCTION"
 symbol = "_vfs_LoadBmpBuffer"
@@ -1070708,18 +1070720,18 @@ updated_by = "rehome"
 updated_at = "2026-12-01T03:55:32+00:00"
 
 ["GOLDDE.0x004014d0".verification]
-source_hash = "4bb27d31c3a2a63bb99e8145e6b4798ac53a471908e96f5a9ed685dc4ede5e12"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "f1e3e27a3e0427b1e2ef08afce112798c38ea9231756c6e195f235ea1d43dbf1"
 reference_size = "1718"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4014d0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "587b5dc8035205f39552be8ce4e42de1e5e8d39673b7b07287f5ed4a4221c00e"
+input_hash = "5a2d8e93931266f0c2bbe2f7a55f35ff80d594a86bccddcd7cab15941cf1e902"
 aligned_pairs = 364
 target_instructions = 644
 candidate_instructions = 598
@@ -1070727,7 +1070739,7 @@ hunks = 122
 similarity = 58.615136876006446
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-05T18:31:51+00:00"
+measured_at = "2026-12-07T08:42:45+00:00"
 ["GOLDDE.0x00459890"]
 file = "src/Develop/Units/m_alloc/vfs_ShutdownResources.c"
 name = "vfs_ShutdownResources"
@@ -1071215,7 +1071227,7 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-11-28T15:52:57+00:00"
 ["GOLDDE.0x004011d0"]
-file = "src/Develop/Units/vfs/vfs_ReadDword.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_ReadDword"
 kind = "FUNCTION"
 symbol = "_vfs_ReadDword"
@@ -1071226,28 +1071238,28 @@ updated_by = "rehome"
 updated_at = "2026-11-30T05:48:37+00:00"
 
 ["GOLDDE.0x004011d0".verification]
-source_hash = "4d5e998c1c3c084ba47517121cf5dccb5c38b6bab5eb0953b33706db0dd9ede5"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "1e66fb51bbe28f82db5f4cb19d434213c712076f6a7fd37fe194f3e9a2edef35"
 reference_size = "23"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4011d0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "ad9548c3cd6640bef9e3bece396ba33760fb10499bbc22419e1bbcbe98fe3c40"
+input_hash = "a8ff23e38a340da6a4aef2d3fb0283daad65dd37bbd1198ccac31a69a07062b3"
 aligned_pairs = 9
 target_instructions = 9
 candidate_instructions = 9
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T15:52:53+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:45+00:00"
 ["GOLDDE.0x00401270"]
-file = "src/Develop/Units/vfs/ReadVfsFourDwords.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "ReadVfsFourDwords"
 kind = "FUNCTION"
 symbol = "_ReadVfsFourDwords"
@@ -1071258,26 +1071270,26 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:53+00:00"
 
 ["GOLDDE.0x00401270".verification]
-source_hash = "9dd8b5e427e697c36ad8eb05af375e883d4c6c738d12c8800482096781dbf469"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "8ee57c1b78a0048efbc34555891ac2d844e61a39c264180864358ea1d2f1c704"
 reference_size = "53"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x401270"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "8849d97fd2ff6148971b96806b4aabab965be3260b3e7d56a7c6a6547b4a8a22"
+input_hash = "af8a3d68f0c5bbe64056e37c1d547e32f17e245e681374b070a041b2885fa5e9"
 aligned_pairs = 23
 target_instructions = 23
 candidate_instructions = 23
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T15:52:53+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:45+00:00"
 ["GOLDDE.0x004170d0"]
 file = "src/Develop/Units/vfs/SetSoundControlValue.c"
 name = "SetSoundControlValue"
@@ -1071311,7 +1071323,7 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-11-28T15:52:53+00:00"
 ["GOLDDE.0x00401040"]
-file = "src/Develop/Units/vfs/StripPathAndExt.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "StripPathAndExt"
 kind = "FUNCTION"
 symbol = "_StripPathAndExt"
@@ -1071322,26 +1071334,26 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:53+00:00"
 
 ["GOLDDE.0x00401040".verification]
-source_hash = "6e0df71b645182e38dc05e45d00afe736d19668a64fc9163c794f66af53403bf"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "34fc99a99f7e01b17b4c0c6d0015daeecaf112228fc56e73ad6f81542b6ed286"
 reference_size = "67"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x401040"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "83ad1d2ccd0c2d8cf41ef33cfc64f93fdbf64dcdc15e999df7b81ea48a3acc81"
+input_hash = "fa3953af6e9e640a759936496470a3037d16e23884e5acdbee9d605bb05560dd"
 aligned_pairs = 29
 target_instructions = 29
 candidate_instructions = 29
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T15:52:53+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:45+00:00"
 ["GOLDDE.0x004d9c50"]
 file = "src/Develop/Units/vfs/ahm_LoadAlchemyData.c"
 name = "ahm_LoadAlchemyData"
@@ -1074090,7 +1074102,7 @@ status = "RELOC"
 writer = "test"
 measured_at = "2026-12-03T23:36:17+00:00"
 ["GOLDDE.0x00401000"]
-file = "src/Develop/Units/vfs/vfs_CalcCrc32.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_CalcCrc32"
 kind = "FUNCTION"
 symbol = "_vfs_CalcCrc32"
@@ -1074101,28 +1074113,28 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:53+00:00"
 
 ["GOLDDE.0x00401000".verification]
-source_hash = "52991a77fc5a9544850f0431cfe484792f46c7bda1f823dccfdcc8330096b0b6"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "91df55f8b24ab8c3fe7fdc8f2dd343ae0c813699f73766e5d4652785f96c60e2"
 reference_size = "52"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x401000"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "3d392844ef0108b349ac1b339ee1209831b3a855cf9df13cb2d676135a215bba"
+input_hash = "c2aaefa49eb74c207d205a1fe5218d2046713dca617df231993fb0546b166c76"
 aligned_pairs = 21
 target_instructions = 22
 candidate_instructions = 22
 hunks = 1
 similarity = 95.45454545454545
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T15:52:53+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:45+00:00"
 ["GOLDDE.0x00401090"]
-file = "src/Develop/Units/vfs/vfs_FileExists.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_FileExists"
 kind = "FUNCTION"
 symbol = "_vfs_FileExists"
@@ -1074133,18 +1074145,18 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:53+00:00"
 
 ["GOLDDE.0x00401090".verification]
-source_hash = "fb74d7e784ea76c5b4dbd61f2644688cb9c047a4d15f2da76d4b10c619111daa"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "2a8e4c688b1054d09044254722f7376826e195fb0df1aab5e889510afb44c7a4"
 reference_size = "32"
-headers_hash = "8b218953346edce0a7306ce6237f6cc2eb93092a5b49e8157665242ad9d21a0a"
-compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x401090"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "b10b408e905fc31b54e5b500b489071720c8a47c705291ca56ea82487fff36e1"
+input_hash = "e3ff98f0213b381d5a8ddeb5408c06dc506c0395c6a40b7bdb9e67ab8f3d1ea6"
 aligned_pairs = 12
 target_instructions = 12
 candidate_instructions = 12
@@ -1074152,7 +1074164,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-05T18:04:51+00:00"
+measured_at = "2026-12-07T08:42:45+00:00"
 ["GOLDDE.0x005c0fd0"]
 file = "src/Develop/Units/vfs/vfs_ListFilesByExtension.c"
 name = "vfs_ListFilesByExtension"
@@ -1074218,7 +1074230,7 @@ status = "RELOC"
 writer = "test"
 measured_at = "2026-12-05T18:21:11+00:00"
 ["GOLDDE.0x00401410"]
-file = "src/Develop/Units/vfs/vfs_ReadBmpInfo.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_ReadBmpInfo"
 kind = "FUNCTION"
 symbol = "_vfs_ReadBmpInfo"
@@ -1074229,18 +1074241,18 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:53+00:00"
 
 ["GOLDDE.0x00401410".verification]
-source_hash = "1eca0f820ac1f34155f40de14df825facf5a1c8e701454836aa9a002b71e58c0"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "83a0eaecbdd22a31b8f1fa087acc344a4ca60bb00230886a16b493b946177a7d"
 reference_size = "177"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "678c127f9c25daeaf7680648664f770bed396659af41abe5772a642a70e734d8"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x401410"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "65027421f9d296b382c0cf1d3f1d1ac97636dd6dfe7900c656205ab4d1abd717"
+input_hash = "750cb9c4731c1a12a9321403abbbe4a50a797e752c12a16326d5fce71dbd11e2"
 aligned_pairs = 66
 target_instructions = 67
 candidate_instructions = 67
@@ -1074248,9 +1074260,9 @@ hunks = 1
 similarity = 98.50746268656717
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-05T18:29:19+00:00"
+measured_at = "2026-12-07T08:42:45+00:00"
 ["GOLDDE.0x00401180"]
-file = "src/Develop/Units/vfs/vfs_ReadByte.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_ReadByte"
 kind = "FUNCTION"
 symbol = "_vfs_ReadByte"
@@ -1074261,28 +1074273,28 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:53+00:00"
 
 ["GOLDDE.0x00401180".verification]
-source_hash = "896c9cca49e037dddfd4f35ecf57d4ccb9513571ea33dc85f8fad1ac2356f4dd"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "201bbe427f0eeaa0e82657393a9d9e5470e3c6e3c574edbc62212507d82e28f8"
 reference_size = "23"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x401180"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "5c7e1f0e463bbe430e8ca91f81f880966a5b5df47576e1d6feb50f1045610682"
+input_hash = "54ba39d96f3e510965d16a758ca91fa88ee6583d51bfe49b15678e421a852ef1"
 aligned_pairs = 9
 target_instructions = 9
 candidate_instructions = 9
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T15:52:53+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:45+00:00"
 ["GOLDDE.0x004011a0"]
-file = "src/Develop/Units/vfs/vfs_ReadCString.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_ReadCString"
 kind = "FUNCTION"
 symbol = "_vfs_ReadCString"
@@ -1074293,28 +1074305,28 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:53+00:00"
 
 ["GOLDDE.0x004011a0".verification]
-source_hash = "f5300832ac265d3f71d5ca5dd1af90dae13d02c2f87faf7aa1282857db1c0da5"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "aa60b7f24a4ef1b635016c103978645c4da5d074c0304ff59bbe44a6fd548bd9"
 reference_size = "34"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4011a0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "e834ac53b0f77c509f81de923518afa6595c2833d5704be38365e970dbc7efa3"
+input_hash = "9bc4c8ae55eab0009e041c0e62bb20090f00b77f302ed9542553881831d30006"
 aligned_pairs = 16
 target_instructions = 16
 candidate_instructions = 16
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T15:52:53+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:45+00:00"
 ["GOLDDE.0x004010b0"]
-file = "src/Develop/Units/vfs/vfs_ReadConfigLine.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_ReadConfigLine"
 kind = "FUNCTION"
 symbol = "_vfs_ReadConfigLine"
@@ -1074325,26 +1074337,26 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:53+00:00"
 
 ["GOLDDE.0x004010b0".verification]
-source_hash = "3fda9456948ad6e6e5a83abb9da22190680325ad02fc98aab9571b23a0ceaef3"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "3eab13cf1e0fbad8793d003efb2c6e436b75c33b50b7c41db0b77ebd334cc215"
 reference_size = "193"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4010b0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "1e630f8cdb78435876997af0cee1bd5009f8618440f256af1b8a84ab5027e8fc"
+input_hash = "319033315651ea1b19f130ec4a5fe012cf5cbd57b52f33df7d2f1c9751c6dcf3"
 aligned_pairs = 70
 target_instructions = 76
 candidate_instructions = 76
 hunks = 6
 similarity = 92.10526315789474
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T15:52:53+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:45+00:00"
 ["GOLDDE.0x004434c0"]
 file = "src/Develop/Units/vfs/vfs_ReadStreamToken.c"
 name = "vfs_ReadStreamToken"
@@ -1074378,7 +1074390,7 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-11-28T15:52:54+00:00"
 ["GOLDDE.0x00401240"]
-file = "src/Develop/Units/vfs/vfs_ReadVec3.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_ReadVec3"
 kind = "FUNCTION"
 symbol = "_vfs_ReadVec3"
@@ -1074389,26 +1074401,26 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:53+00:00"
 
 ["GOLDDE.0x00401240".verification]
-source_hash = "a7c42ef8a6a207c776fc878d5e2c3232cf08a1490889e45e4424dbfc52a8f267"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "31235f1c643b04e3211bd6db528b286536965c4af76767010b8efd716cb7157e"
 reference_size = "43"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x401240"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "a44931e02c59143fc13f62e86f336eab90b22e5fcd7835e97ffde81b710eb151"
+input_hash = "53ef37362ad8b7f02602de7f59aa0912e714f920ad0b5b3a7aefd1262ddc0877"
 aligned_pairs = 19
 target_instructions = 19
 candidate_instructions = 19
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T15:52:53+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:45+00:00"
 ["GOLDDE.0x00443d80"]
 file = "src/Develop/Units/vfs/vfs_SkipCString.c"
 name = "vfs_SkipCString"
@@ -1074474,7 +1074486,7 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-11-28T15:52:54+00:00"
 ["GOLDDE.0x00401340"]
-file = "src/Develop/Units/vfs/vfs_WriteArray.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_WriteArray"
 kind = "FUNCTION"
 symbol = "_vfs_WriteArray"
@@ -1074485,26 +1074497,26 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:53+00:00"
 
 ["GOLDDE.0x00401340".verification]
-source_hash = "b2490ac46625c7a0f524ac2a16ed08511b33ce0a6fe25354da81d6ee56705cfd"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "80c28d4f9b9f3396d198f59be5e0a1149d0768291471b88033226db16d3247b1"
 reference_size = "49"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x401340"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "ca021e70e40462e85422af0d109d4ae9242b7fd89399e9ff47706eb9965b6f55"
+input_hash = "792e54038cc878d0b7470735b7cc428225ac51d25b0dc88052edecde081bdee0"
 aligned_pairs = 23
 target_instructions = 23
 candidate_instructions = 23
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T15:52:53+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:45+00:00"
 ["GOLDDE.0x004011f0"]
 file = "src/Develop/Units/vfs/vfs_WriteByte.c"
 name = "vfs_WriteByte"
@@ -1074538,7 +1074550,7 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-11-28T15:52:53+00:00"
 ["GOLDDE.0x00401210"]
-file = "src/Develop/Units/vfs/vfs_WriteCString.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_WriteCString"
 kind = "FUNCTION"
 symbol = "_vfs_WriteCString"
@@ -1074549,26 +1074561,26 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:53+00:00"
 
 ["GOLDDE.0x00401210".verification]
-source_hash = "d4a6088acaf93dd37ea528a69afc0281c381f23c32db1a7d47c6b477ea83b258"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "6bf689d3f7f19ccedafee60792940eae772f73b60677a65aa580b47588ca6ede"
 reference_size = "35"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x401210"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "36aab8611be9b31f812b14343a11a4e140972793b0b0a5b4037205f4002a0b9a"
+input_hash = "0c44a5abbfa86d83f0de2fa2f71bc9e525c90efd1318b54341407fe5a77c5404"
 aligned_pairs = 16
 target_instructions = 16
 candidate_instructions = 16
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T15:52:53+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:45+00:00"
 ["GOLDDE.0x00509020"]
 file = "src/Develop/Units/vfs/vfs_WriteFigure.c"
 name = "vfs_WriteFigure"
@@ -1074634,7 +1074646,7 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-11-28T15:52:53+00:00"
 ["GOLDDE.0x004012b0"]
-file = "src/Develop/Units/vfs/vfs_WriteVec3.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_WriteVec3"
 kind = "FUNCTION"
 symbol = "_vfs_WriteVec3"
@@ -1074645,28 +1074657,28 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:53+00:00"
 
 ["GOLDDE.0x004012b0".verification]
-source_hash = "d5ae92b1c29b1cb19cfdd35c4a046b43cfa9b0c5aead8a8cfdb424df76b38dcc"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "2d8d3aa86b84fc14b066c3b1ab03f4da0428c70dfb64ebf353bf3d250c3eb4ca"
 reference_size = "45"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4012b0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "cea403b4da65c4a56faef04451c01c98b7706c57f1fae794f8be3cf400d610b0"
+input_hash = "6a20f0b5904d76b25c779bf8f2d6b0aab406bbe8102ae703eb163193dfbb466c"
 aligned_pairs = 20
 target_instructions = 20
 candidate_instructions = 20
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T15:52:53+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:45+00:00"
 ["GOLDDE.0x004012e0"]
-file = "src/Develop/Units/vfs/vfs_WriteVec4.c"
+file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_WriteVec4"
 kind = "FUNCTION"
 symbol = "_vfs_WriteVec4"
@@ -1074677,26 +1074689,26 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:53+00:00"
 
 ["GOLDDE.0x004012e0".verification]
-source_hash = "18d92fc416442ba910d296f48faa319eb88a7b86848095a04c971a9e02e6f0fd"
+source_hash = "5cca9df138cd10081d032c5b59ab894e5824ac18186bd690fa2a9c7f99936d0f"
 reference_hash = "1f01b68c6db933d2716a5ac01e8aac5fc8f70585759ea5c8edb96ae996808121"
 reference_size = "55"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+headers_hash = "265b1982b1085eae5c0dc42704c8d6414ac06615109a3a7a9743b26f248520a9"
+compiler_hash = "3fc47b29776732ac5482ce5b504f1015d80c883310ffd37c2e932b286d84386a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4012e0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "0329b83cdc08e3ce2d984302bd151257dd0bf858a140c7191591a6d532600a00"
+input_hash = "41b760066732ea2e48c105a80de3c0c0751218c434837c099b7d50d4c56ebc5d"
 aligned_pairs = 24
 target_instructions = 24
 candidate_instructions = 24
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T15:52:53+00:00"
+writer = "test"
+measured_at = "2026-12-07T08:42:45+00:00"
 ["GOLDDE.0x004275d0"]
 file = "src/Develop/Units/vfs/vfs_text.c"
 name = "txt_FindTextBank"
