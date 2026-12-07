@@ -74,9 +74,9 @@ extern unsigned short g_current_hour; /* 0x10035884 */
 extern int g_clock_copy_mid; /* 0x10035888 */
 /* ADDRESS: SERVER 0x1003588c */
 extern short g_clock_copy_tail; /* 0x1003588C */
-/* ADDRESS: SERVER 0x100358a4 */
+/* ADDRESS: SERVER 0x1009aca0 */
 extern unsigned char g_entity_base[]; /* 0x1009ACA0 */
-/* ADDRESS: SERVER 0x1009aca2 */
+/* ADDRESS: SERVER 0x100a8c30 */
 extern char* g_entity_type_table; /* 0x100A8C30 */
 extern unsigned short* g_query_base; /* 0x100A8C34 */
 extern int g_query_match_count; /* 0x100A8C38 */
@@ -92,7 +92,7 @@ extern int g_log_file_handle; /* 0x11766204 */
 
 /* .rdata */
 /* ADDRESS: SERVER 0x100241a0 */
-extern unsigned int g_crc_table[256]; /* 0x100241A0 */
+extern unsigned int crc_table[256]; /* 0x100241A0; zlib crc32.c owns storage */
 extern const unsigned char g_rdata_restore[]; /* 0x100252E8 */
 extern double g_const_2; /* 0x10025688 */
 /* ADDRESS: SERVER 0x100256a4 */
