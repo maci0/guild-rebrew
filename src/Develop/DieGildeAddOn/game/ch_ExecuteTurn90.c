@@ -12,28 +12,7 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-typedef struct {
-	unsigned char unbekannt_000;
-	unsigned char bit_1_0 : 1;
-	unsigned char bit_1_1 : 1;
-	unsigned char bit_1_2 : 1;
-	unsigned char bit_1_3 : 1;
-	unsigned char bit_1_4 : 1;
-	unsigned char unbekannt_1_rest : 3;
-	unsigned char unbekannt_002[6];
-	unsigned char bit_8_0 : 1;
-	unsigned char bit_8_1 : 1;
-	unsigned char unbekannt_8_rest : 6;
-	unsigned char unbekannt_009[3];
-} D3_OBJ_ANIM_FLAGS;
-
-typedef struct {
-	int unbekannt_000;
-	float position[3];
-	char unbekannt_010[4];
-	float drehung[3];
-	char unbekannt_020[0x58 - 0x20];
-} D3_OBJ_ANIM_FRAME;
+#include "Develop/Units/d3/d3_object_anim.h"
 
 typedef struct {
 	float v[4];
@@ -43,7 +22,6 @@ extern float d3_UnitAxisVectors[3];
 
 void d3_TransformDirection(char*, float*, float*);
 #include "Develop/DieGildeAddOn/game/ch_action.h"
-int d3_CreateObjectAnimation(char*, D3_OBJ_ANIM_FLAGS, int, D3_OBJ_ANIM_FRAME*);
 void d3_FreeObjectAnimation(char*);
 void d3_SetObjectRotation(char*, float*);
 #include <string.h>
