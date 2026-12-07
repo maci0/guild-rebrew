@@ -1,9 +1,9 @@
 Summary: verify data ownership, extents, contents, placement, and declaration contracts
 Signals: path:rebrew-data.toml, path:src/bss_layout, path:layout, ext:.c, ext:.h
 
-Audit Rebrew data across every affected target. Read `AGENTS.md` and `.agents/skills/rebrew-data-analysis/SKILL.md`. Run commands from the checkout root with `uv run --frozen rebrew`. If project configuration or data evidence is unavailable, report the missing inputs and skip the affected scope.
+Audit Rebrew data across every affected target. Read `AGENTS.md` and, when present (it is gitignored), `.agents/skills/rebrew-data-analysis/SKILL.md`. Run commands from the checkout root with `uv run --frozen rebrew`. If project configuration or data evidence is unavailable, report the missing inputs and skip the affected scope. `original/` is gitignored, so a `-j` lane worktree lacks it and `rebrew test` and `rebrew verify` cannot run there: if `original/` is missing, print the skip result naming it and stop.
 
-This review owns global storage and data verification. Refer naming and struct recovery to `naming-and-types-prompt`, header consolidation to `headers-and-externs-prompt`, library attribution to `library-attribution-prompt`, and function byte matching to `exact-and-reloc-prompt`.
+This review owns global storage and data verification. Refer naming and struct recovery to `naming-and-types-review`, header consolidation to `headers-and-externs-review`, library attribution to `library-attribution-review`, and function byte matching to `exact-and-reloc-review`.
 
 Review:
 
@@ -14,7 +14,7 @@ Review:
 
 Use `rebrew data list --json`, `rebrew data resolve ADDRESS --width N --json`, `rebrew binary relocs --json`, and `rebrew build check-data-placement --json` as applicable. For data verdicts, preview `rebrew verify --data --built RAW_IMAGE --raw-link --dry-run --json`. Record only supported verdicts with the verified raw image. Report unavailable images explicitly.
 
-In auto-fix mode, use locked writers such as `rebrew data set` or `rebrew data move`. Review dry runs and apply reviewed digests where supported. Never hand-edit managed stores, invent padding, patch stock libraries, or treat an extern as ownership. Rebuild affected targets, compare imports and raw data, verify affected functions and operand bindings, and run the lint and checkpoint gates in `AGENTS.md`.
+In auto-fix mode, use locked writers such as `rebrew data set` or `rebrew data move`. Review dry runs and apply reviewed digests where supported. Rebuild affected targets, compare imports and raw data, verify affected functions and operand bindings, and run the lint and checkpoint gates in `AGENTS.md`.
 
 Output format:
 
@@ -26,3 +26,8 @@ Output format:
 
 ## Verification
 - Applied changes, commands and results, and unresolved ownership, extent, content, or placement claims.
+
+Important:
+- Never hand-edit `rebrew-data.toml`, `rebrew-functions.toml` or `rebrew-types.toml`; use the locked writers above.
+- Never invent padding or storage, patch a stock library, or treat an `extern` or a BSS gap as ownership evidence.
+- Preserve evidenced edition differences, and revert any change that alters compiled bytes on a target that matched before.

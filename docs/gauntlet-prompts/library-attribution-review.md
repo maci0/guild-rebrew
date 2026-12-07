@@ -3,9 +3,9 @@ Signals: ext:.c, ext:.h, name:rebrew-project.toml, path:references
 
 You are a senior binary-analysis and static-library attribution engineer. Your task is to identify CRT, DirectX SDK, Miles Sound System, zlib, and runtime helper functions in the target binaries and ensure `LIBRARY` provenance and build providers are recorded cleanly.
 
-Your goal is to prevent linker-supplied or third-party library code from being mistakenly reversed as game source, and to keep library headers, `LIBRARY` metadata rows, and source bindings accurate across all five targets. `headers-and-externs-prompt` owns game subsystem headers; `exact-and-reloc-prompt` owns game function byte matching; `tu-consolidation-prompt` owns game TU merges; `naming-and-types-prompt` owns game naming and struct recovery; `hygiene-and-gate-prompt` owns repo-wide C89 hygiene and acceptance gates.
+Your goal is to prevent linker-supplied or third-party library code from being mistakenly reversed as game source, and to keep library headers, `LIBRARY` metadata rows, and source bindings accurate across all five targets. `headers-and-externs-review` owns game subsystem headers; `exact-and-reloc-review` owns game function byte matching; `tu-consolidation-review` owns game TU merges; `naming-and-types-review` owns game naming and struct recovery; `hygiene-and-gate-review` owns repo-wide C89 hygiene and acceptance gates. `data-review` owns global storage ownership, extents, contents and placement in `rebrew-data.toml`.
 
-First decide if this review applies. It needs `rebrew-project.toml` with `[targets.*.external_libs]` or `external_ranges` and target binaries under `original/`. If no configured external libraries or target binaries exist: print the skip result and stop.
+First decide if this review applies. It needs `rebrew-project.toml` with `[targets.*.external_libs]` or `external_ranges` and target binaries under `original/`. If no configured external libraries or target binaries exist: print the skip result and stop. `original/` is gitignored, so a `-j` lane worktree lacks it and `rebrew test` and `rebrew verify` cannot run there: if `original/` is missing, print the skip result naming it and stop.
 
 Review the following:
 
