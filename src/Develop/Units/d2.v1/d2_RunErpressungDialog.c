@@ -11,7 +11,7 @@ extern int d2_CurrentWindowId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern pos14_7f4c00 gm_GameTime;
-// SIZE 0xf8
+/* SIZE 0xf8 */
 typedef struct {
 	int f0;
 	char b4;
@@ -27,7 +27,7 @@ typedef struct {
 	char pad60[0x98];
 } D2_ERPRESSUNG_MSG;
 
-// SIZE 0x38
+/* SIZE 0x38 */
 typedef struct {
 	int p0;
 	int f4;

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 from rebrew.cli import require_config
 from rebrew.config import load_config
 from rebrew.cross_import import (
@@ -50,6 +51,8 @@ def test_shared_bound_function_is_the_transferred_body() -> None:
 
     cfg_gold = require_config(target="Europa1400Gold.exe", root=ROOT)
     cfg_tl = require_config(target="Europa1400Gold_TL.exe", root=ROOT)
+    if not cfg_gold.target_binary.is_file() or not cfg_tl.target_binary.is_file():
+        pytest.skip("original client binaries not present (gitignored original/)")
     gold_bytes = target_bytes_by_va(cfg_gold, {gold[0].va: gold[0].size})
     tl_bytes = target_bytes_by_va(cfg_tl, {goldtl[0].va: goldtl[0].size})
     assert set(gold_bytes) == {gold[0].va}
