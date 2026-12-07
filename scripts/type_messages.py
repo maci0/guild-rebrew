@@ -428,9 +428,7 @@ def main() -> int:
         help="Gate every rewritten file and revert failures (see module docstring).",
     )
     parser.add_argument("--log", type=Path, help="Append per-file gate log TSV rows to this path.")
-    parser.add_argument(
-        "--jobs", type=int, default=8, help="Parallel worker count (default: 8)."
-    )
+    parser.add_argument("--jobs", type=int, default=8, help="Parallel worker count (default: 8).")
     args = parser.parse_args()
     return run_tool(args.paths, args.apply, args.gate, args.log, args.jobs)
 

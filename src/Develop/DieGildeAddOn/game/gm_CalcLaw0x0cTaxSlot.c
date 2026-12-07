@@ -1,7 +1,3 @@
-
-
-
-
 #include "Develop/DieGildeAddOn/game/tax_slots.h"
 
 /* SIZE 0x21c */

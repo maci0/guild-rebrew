@@ -1,7 +1,3 @@
-
-
-
-
 int gm_QueryEntities(int a, int b, int c, int d, int e);
 
 /* ADDRESS: GOLDDE 0x004dd500 */
