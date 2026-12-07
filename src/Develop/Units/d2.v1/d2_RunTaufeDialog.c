@@ -41,11 +41,11 @@ void d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 void d2_UpdateWindowSpriteBounds(int);
 extern char g_62bef0[];
-extern char g_770b80[];
+#include "Develop/DieGildeAddOn/game/entity.h"
 extern int g_770ae0;
 #define TAUFE_FORM g_62bef0
 #define TAUFE_BOUNDS d2_UpdateWindowSpriteBounds
-#define TAUFE_TABLE g_770b80
+#define TAUFE_TABLE g_slot_table
 #define TAUFE_YEAR g_770ae0
 #else
 #define TAUFE_FORM "Locations\\Kirche\\Taufe"

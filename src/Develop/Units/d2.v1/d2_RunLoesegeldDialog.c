@@ -47,7 +47,7 @@ extern char* g_14408e0;
 extern char* g_14408e8;
 extern char g_62c170[];
 extern double g_5eed10;
-extern ENTITY_SLOT g_770b80[];
+#include "Develop/DieGildeAddOn/game/entity.h"
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
 #define RANSOM_MISSING g_14408e0
@@ -55,7 +55,7 @@ extern ENTITY_SLOT g_770b80[];
 #define RANSOM_FORM g_62c170
 #define RANSOM_OFFSET dbl_0_75
 #define RANSOM_LIMIT g_5eed10
-#define RANSOM_ENTITY_ID(i) (g_770b80[i].entity_id.s32)
+#define RANSOM_ENTITY_ID(i) (((ENTITY_SLOT*) g_slot_table)[i].entity_id.s32)
 #define RANSOM_DELTA_BASE cm_PacketDeltaBase
 #else
 #define RANSOM_MISSING ((char*) g_14aba40)
