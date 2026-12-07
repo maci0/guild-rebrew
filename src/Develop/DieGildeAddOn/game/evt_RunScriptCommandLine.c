@@ -6,12 +6,6 @@ int _isctype(int c, int mask);
 int atoi(char* s);
 
 
-#if defined(REBREW_GOLD)
-/* Native Gold delimiter, CRT character tables and script-call entry. */
-int fcn_00429ab0();
-#define evt_CallScriptFunction fcn_00429ab0
-#endif
-
 /* Splits a script call line on spaces and runs the script with up to seven
  * arguments; numeric tokens are converted, other tokens pass as text. */
 /* Inferred name: tokenizes a script command line and dispatches arguments. */
