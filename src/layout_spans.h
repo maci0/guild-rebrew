@@ -217,10 +217,6 @@ extern unsigned char g_before_g_array_count[0x3];
  * identifiers; the marker's metadata name is the symbol. */
 
 
-
-
-
-
 extern unsigned char g_iat_after_LCMapStringA[0x4];
 
 extern unsigned char g_iat_after_GetWindowTextA[0x4];
@@ -283,9 +279,6 @@ extern unsigned char g_before_g_crt_module_filename[0x30];
 extern unsigned char g_before_pfnMessageBoxA[0x154];
 
 extern unsigned char g_before_g_current_year[0x34];
-
-
-
 
 
 extern unsigned char g_before_sbh_sizeHeaderList[0x228];

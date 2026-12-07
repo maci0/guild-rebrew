@@ -79,7 +79,7 @@ void* _acmdln;          /* GetCommandLineA result */
 int (__stdcall* g_dllmain_user_handler)(void* hmod, unsigned int reason, void* reserved); /* DllMain user handler */
 
 int g_envp_built;            /* __envp built flag */
-int g_cmdline_parsed;            
+int g_cmdline_parsed;
 unsigned char _dpad_10031627[433];
 unsigned char _dpad_10031aac[192];
 unsigned char _dpad_10033ba0[848];
