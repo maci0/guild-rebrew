@@ -24,9 +24,7 @@ extern int txt_LabelCount;
 char* m_alloc(int size, char* tag);
 void m_FreeTracked(void* p);
 void ReportClientMessage(char* msg);
-char* fcn_0064e790(char* s, int c);
 char* fgets(char* buf, int n, FILE* f);
-char* fcn_0064e2f9(char* path, char* mode);
 int fputs(char* s, FILE* f);
 char* strncat(char* dst, char* src, int n);
 
@@ -132,7 +130,7 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		strcpy(txt_ResourceOutputDir, "\\project\\DieGilde\\gfx\\textbin\\");
 	}
 
-	fp = (FILE*) fcn_0064e2f9(definitionPath, "rt");
+	fp = (FILE*) _wfopen(definitionPath, "rt");
 	if (fp == 0) {
 		MessageBoxA((HWND) 0, "Could not open Textfiledefinition!", "Error", 0x30);
 		m_FreeTracked(txt_TextBuffer);
@@ -149,14 +147,14 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		}
 		p = strstr(line, "#outputpath");
 		if (p != 0) {
-			p = fcn_0064e790(p, '"');
+			p = strchr(p, '"');
 			if (p == 0) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
 			p++;
-			q = fcn_0064e790(p, '"');
+			q = strchr(p, '"');
 			if (q == 0) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
@@ -167,14 +165,14 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		}
 		p = strstr(line, "#headerfile");
 		if (p != 0) {
-			p = fcn_0064e790(p, '"');
+			p = strchr(p, '"');
 			if (p == 0) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
 			p++;
-			q = fcn_0064e790(p, '"');
+			q = strchr(p, '"');
 			if (q == 0) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
@@ -185,14 +183,14 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 		}
 		p = strstr(line, "#include");
 		if (p != 0) {
-			p = fcn_0064e790(p, '"');
+			p = strchr(p, '"');
 			if (p == 0) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
 				return 0;
 			}
 			p++;
-			q = fcn_0064e790(p, '"');
+			q = strchr(p, '"');
 			if (q == 0) {
 				m_FreeTracked(txt_TextBuffer);
 				txt_TextBuffer = 0;
@@ -216,7 +214,7 @@ pass1_done:
 		strcpy(line, txt_TextSourceDir);
 		fileName = inc[fileIndex];
 		strcat(line, fileName);
-		fp = (FILE*) fcn_0064e2f9(line, "rt");
+		fp = (FILE*) _wfopen(line, "rt");
 		if (fp == 0) {
 			sprintf(msg, "Could not open TextFile: '%s' !", line);
 			MessageBoxA((HWND) 0, msg, "Error", 0x30);
@@ -242,7 +240,7 @@ pass1_done:
 				v10 = strlen(line);
 			}
 			if (v20 != 0) {
-				if (fcn_0064e790(line, '"') == 0 && strstr(line, "*/") != 0) {
+				if (strchr(line, '"') == 0 && strstr(line, "*/") != 0) {
 					v20 = 0;
 				}
 				v10 = strlen(line);
@@ -340,7 +338,7 @@ pass1_done:
 				case '"':
 					v10++;
 					v14++;
-					p = fcn_0064e790(line + v10, '"');
+					p = strchr(line + v10, '"');
 					k = (p - (line + v10));
 					if (k < 0) {
 						sprintf(msg, "Syntax error in file %s in line %i", fileName, lineNo);
@@ -398,7 +396,7 @@ pass1_done:
 					if (line[v10] == ',') {
 						do {
 							v10 += 2;
-							p = fcn_0064e790(line + v10, '"');
+							p = strchr(line + v10, '"');
 							k = (p - (line + v10));
 							if (k < 0) {
 								sprintf(msg, "Syntax error in file %s in line %i", fileName, lineNo);
@@ -487,7 +485,7 @@ pass1_done:
 		BANK(fileIndex).first = startEntry;
 		BANK(fileIndex).count = txt_EntryCount - 1;
 		strcat(line, ".res");
-		fp = (FILE*) fcn_0064e2f9(line, "wb");
+		fp = (FILE*) _wfopen(line, "wb");
 		if (fp == 0) {
 			MessageBoxA((HWND) 0, "Could not write ResourceFile!", "txt_OpenText", 0x30);
 			m_FreeTracked(txt_TextBuffer);
@@ -523,7 +521,7 @@ pass1_done:
 	}
 	strcpy(line, txt_TextSourceDir);
 	strcat(line, txt_HeaderFileName);
-	fp = (FILE*) fcn_0064e2f9(line, "wt");
+	fp = (FILE*) _wfopen(line, "wt");
 	if (fp == 0) {
 		MessageBoxA((HWND) 0, "Could not write HeaderFile!", "txt_OpenText", 0x30);
 		m_FreeTracked(txt_TextBuffer);

@@ -3,7 +3,7 @@
 
 #pragma intrinsic(strlen, strcpy, strcat)
 
-char* fcn_00423a50(int);
+char* sbs_FindRootSample(int);
 
 
 /* ADDRESS: GOLDTL 0x00423f60 */
@@ -11,7 +11,7 @@ int sbs_RenameRootSample(int a1, char* src)
 {
 	char* dest;
 
-	dest = fcn_00423a50(a1);
+	dest = sbs_FindRootSample(a1);
 	if (dest != 0) {
 		strcpy(dest, src);
 		return 0;

@@ -2,7 +2,7 @@
 
 #include <string.h>
 
-char* fcn_00423a50(char* s)
+char* sbs_FindRootSample(char* s)
 {
 	char* g;
 	char* p;

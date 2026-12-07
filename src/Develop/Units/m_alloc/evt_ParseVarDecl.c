@@ -9,7 +9,6 @@ extern int evt_FindSymbol(int a0, char *text);
 extern int evt_AllocVariable(int a0, unsigned int a1, int a2);
 extern void evt_LogScriptError(int a0, int a1, char *text);
 extern int evt_ParseFunctionArgs(int a0, void *rec);
-extern int fcn_0064e790(int a0, int a1);
 
 /* ADDRESS: GOLDTL 0x00427830 */
 /* ADDRESS: GOLDDE 0x00422290 */
@@ -74,7 +73,7 @@ unsigned int evt_ParseVarDecl(int script, unsigned int kind)
         v3 = evt_ParseFunctionArgs(script, tok.data);
         if (!v3)
             return 0;
-        v5 = fcn_0064e790(v4, 0x7b);
+        v5 = strchr(v4, 0x7b);
         *(unsigned int *)(*(int *)(v2 + 0x10c) - 300 + *(int *)(v2 + 0x110) * 0x14c) = v5;
         nameCursor = name;
         nameDest = (char *)(*(int *)(v2 + 0x10c) - 0x14c + *(int *)(v2 + 0x110) * 0x14c);

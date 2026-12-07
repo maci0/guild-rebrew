@@ -5,7 +5,7 @@
 #ifdef REBREW_GOLD
 void d3_ClearObjectDrawRecord(char*);
 #else
-void fcn_00439c90(char*);
+void d3_ReleaseObjectResources(char*);
 #endif
 
 #ifdef REBREW_GOLD
@@ -48,13 +48,13 @@ void d3_CleanupObjectDrawData(D3_OBJECT* object)
 #ifdef REBREW_GOLD
 			d3_ClearObjectDrawRecord((char*) &object->zeichendaten->teile[i]);
 #else
-			fcn_00439c90((char*) &object->zeichendaten->teile[i]);
+			d3_ReleaseObjectResources((char*) &object->zeichendaten->teile[i]);
 #endif
 		}
 #ifdef REBREW_GOLD
 		d3_ClearObjectDrawRecord((char*) &object->zeichendaten->teile[3]);
 #else
-		fcn_00439c90((char*) &object->zeichendaten->teile[3]);
+		d3_ReleaseObjectResources((char*) &object->zeichendaten->teile[3]);
 #endif
 		object->zeichendaten->teile_anzahl = 0;
 		m_FreeTracked(object->zeichendaten);

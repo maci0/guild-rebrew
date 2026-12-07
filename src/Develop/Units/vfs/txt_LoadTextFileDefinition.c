@@ -7,8 +7,7 @@ extern char txt_TextSourceDir[];
 #include "Develop/Units/vfs/vfs.h"
 extern void* txt_TextBuffer;
 
-char* fcn_0064e790(char*, int);
-char* fcn_0064e2f9(char*, char*);
+#include <stdio.h>
 char* fgets(char*, int, char*);
 __declspec(dllimport) int __stdcall MessageBoxA(void*, char*, char*, int);
 
@@ -36,7 +35,7 @@ int txt_LoadTextFileDefinition(char* path)
 	} else {
 		txt_TextSourceDir[0] = str_empty[0];
 	}
-	f = fcn_0064e2f9(path, "rt");
+	f = _wfopen(path, "rt");
 	n = 0;
 	if (!f) {
 		MessageBoxA(0, "Could not open Textfiledefinition!", "Error", 0x30);
@@ -50,10 +49,10 @@ int txt_LoadTextFileDefinition(char* path)
 		if (!strstr(line, "//")) {
 			inc = strstr(line, "#include");
 			if (inc) {
-				p = fcn_0064e790(inc, '"');
+				p = strchr(inc, '"');
 				if (!p)
 					{ m_FreeTracked(txt_TextBuffer); txt_TextBuffer = 0; return 0; }
-				p++; q = fcn_0064e790(p, '"');
+				p++; q = strchr(p, '"');
 				if (!q)
 					{ m_FreeTracked(txt_TextBuffer); txt_TextBuffer = 0; return 0; }
 				*q = 0;

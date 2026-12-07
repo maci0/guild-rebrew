@@ -165104,12 +165104,12 @@ measured_at = "2026-12-07T04:44:41+00:00"
 ["GOLDTL.0x00423a50"]
 size = 97
 status = "EXACT"
-updated_by = "rehome"
-updated_at = "2026-11-28T12:57:21+00:00"
+updated_by = "rename"
+updated_at = "2026-12-07T09:37:28+00:00"
 file = "src/Develop/Units/Msx/GOLDTL.fcn_00423a50.c"
-symbol = "_fcn_00423a50"
+symbol = "_sbs_FindRootSample"
 kind = "FUNCTION"
-name = "fcn_00423a50"
+name = "sbs_FindRootSample"
 similarity = 100.0
 
 ["GOLDTL.0x00423a50".verification]
@@ -174819,12 +174819,12 @@ measured_at = "2026-12-07T04:44:57+00:00"
 ["GOLDTL.0x00439c90"]
 size = 228
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-10-27T08:31:14+00:00"
+updated_by = "rename"
+updated_at = "2026-12-07T09:41:57+00:00"
 file = "src/Develop/Units/d3/GOLDTL.fcn_00439c90.c"
-symbol = "_fcn_00439c90"
+symbol = "_d3_ReleaseObjectResources"
 kind = "FUNCTION"
-name = "fcn_00439c90"
+name = "d3_ReleaseObjectResources"
 similarity = 100.0
 
 ["GOLDTL.0x00439c90".verification]
@@ -623962,26 +623962,26 @@ blocker = "Application code — pending per-function decompilation"
 similarity = 72.96043656207367
 
 ["GOLDTL.0x0042bf20".verification]
-source_hash = "fe1c2e476b747846224987d272eeb2b802cdeee2de0a80e743b81a490a149be9"
+source_hash = "a599d4e86b2c44781422c3651e392dc43b30ea0dab226528a13b849a544c8d57"
 reference_hash = "cb132ad6369b719984637f72a2b545d9628ced48ac359070aea4d541e1081c93"
 reference_size = "5840"
-headers_hash = "c0768f960115a7af598176640e255b20eb1579bf2236058393160e605621002d"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "51937eec126a4423f75607e28ca02a56ed62ca5e198297dd2bf0f58bf751e7b9"
+compiler_hash = "59dee80d7a3d8d9cdcacb5169bee3cb94d9e832e9cc29c42b0886e27773e9e89"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x42bf20"
 context_hash = ""
 defines = "(none)"
-input_hash = "28343fde00aadea50d8a5a02d773164565741a8faf36f54bdc382a36dbb72c35"
+input_hash = "030f8d4c235d305959fdb228301c006abc3f7da395f07d686e9dca2d94cbb5cd"
 aligned_pairs = 1337
 target_instructions = 1841
 candidate_instructions = 1824
 hunks = 335
 similarity = 72.96043656207367
-writer = "verify"
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-07T04:44:48+00:00"
+writer = "test"
+measured_at = "2026-12-07T09:45:23+00:00"
 
 [["GOLDTL.0x0042bf20".status_history]]
 old_status = "STUB"
@@ -657724,26 +657724,26 @@ status = "RELOC"
 similarity = 95.625
 
 ["GOLDTL.0x0042bd20".verification]
-source_hash = "75bab7aaa85e0ef8592c362f4cf1d3b2497d024e5b04fa8cc7ad1be9796fd7bd"
+source_hash = "44772029aae450155d97dd0da2a96a5927c558784cc3d41fd66479d51db087fa"
 reference_hash = "061dc4b1a3388130851829f87693406b1f71d6cb8b981caab072de8fe1e72ed8"
 reference_size = "498"
-headers_hash = "3e5810da6f67f7e40b1debf6c22600304aa7712d0588bbd3191870e142623e68"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "c6de39063f791a416c3a897576c395bc8e1be3342b7150940395dff121bcaf61"
+compiler_hash = "59dee80d7a3d8d9cdcacb5169bee3cb94d9e832e9cc29c42b0886e27773e9e89"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x42bd20"
 context_hash = ""
 defines = "(none)"
-input_hash = "034c8f98bdbc52a4fa354b947862cfb3affc0412eb1546f5b208f16ccdc33f8f"
+input_hash = "987f4c1c4b278498ea31363fe508130087e35d25dbd936ef892869f5f0a0bc16"
 aligned_pairs = 153
 target_instructions = 160
 candidate_instructions = 160
 hunks = 6
 similarity = 95.625
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:44:48+00:00"
+writer = "test"
+measured_at = "2026-12-07T09:45:40+00:00"
 
 [["GOLDTL.0x0042bd20".status_history]]
 old_status = "STUB"
@@ -697875,12 +697875,12 @@ name = "_mbsdup"
 kind = "LIBRARY"
 ["GOLD.0x004d8c70"]
 size = 54
-updated_by = "rehome"
-updated_at = "2026-12-06T14:58:05+00:00"
+updated_by = "rename"
+updated_at = "2026-12-07T09:42:51+00:00"
 source = "naked"
 file = "src/Develop/Units/d2.v1/GOLD.fcn_004d8c70.c"
-name = "fcn_004d8c70"
-symbol = "_fcn_004d8c70"
+name = "d2_AddPageCounterElement"
+symbol = "_d2_AddPageCounterElement"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 100.0
@@ -699080,11 +699080,11 @@ kind = "LIBRARY"
 ["GOLD.0x00423a50"]
 size = 59
 file = "src/Develop/Units/Msx/GOLD.fcn_00423a50.c"
-symbol = "_fcn_00423a50"
-name = "fcn_00423a50"
+symbol = "_msx_SetAmbientVolumeImpl"
+name = "msx_SetAmbientVolumeImpl"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-10-27T08:27:07+00:00"
+updated_by = "rename"
+updated_at = "2026-12-07T09:38:08+00:00"
 status = "RELOC"
 
 ["GOLD.0x00423a50".verification]
@@ -822959,11 +822959,11 @@ updated_by = "test"
 ["GOLD.0x00439c90"]
 size = 871
 file = "src/Develop/Units/d3/GOLD.fcn_00439c90.c"
-symbol = "_fcn_00439c90"
-name = "fcn_00439c90"
+symbol = "_d3_ClipVertexList"
+name = "d3_ClipVertexList"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-28T12:57:18+00:00"
+updated_by = "rename"
+updated_at = "2026-12-07T09:41:28+00:00"
 blocker = "Application code — pending per-function decompilation"
 status = "STUB"
 
@@ -870027,7 +870027,7 @@ source_hash = "03975015652861dbf8814277726c433b7c56ba922a237cea01cca63d2e9a0a22"
 evidence = "Reviewed native fixed-EBX fill cores 0x4242e4..0x424304 and 0x424389..0x4243a9: LEA ECX,[EDI+EDI*2], AND ECX,3, SUB EBX,ECX and rep stosb/stosd. Each count is 0x108 with native destination homes at 0x4242e1 and 0x424386. Batch 5 changes surrounding C success/failure layout only; inline cores unchanged. Evidence: .scratch/fleet/recorded/b5/native-424270.json."
 
 [source.definitions."src/Develop/Units/m_alloc/sbs_AddSample.c".sbs_AddSample.GOLDTL]
-source_hash = "68497889c1f8f6ce13d536235738122e3abbb5f7309420d0b1f3088d4716fe00"
+source_hash = "2fd886a544dc886f5069077e92c9f9b83b1bbd1316a63d6d27cfc5d0cf0e73a6"
 evidence = "native 0x424483..0x4244a5 and 0x424520..0x424542 are the reviewed fixed-EBX fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3 then rep stos), which MSVC6 memset never emits; count 0x108 and destination homes at 0x424479/0x424480 and 0x424516/0x42451d; same reviewed inline fill exception as fcn_00423e10 (r3-06). Batch 7 replaced raw 0x6b7d68/0x6b7d6c reads with g_6b7d68/g_6b7d6c; inline core unchanged. Reviewed 2026-12-01 after the common m_alloc(0x108, ...) call moved into each branch: no __asm line changed (git diff), and rebrew diff 0x00424420 shows the whole function equal (109 exact, 18 relocation-only instructions), including both fill cores 0x424483..0x4244a5 and 0x424520..0x424542 and their homes at 0x424479/0x424480 and 0x424516/0x42451d."
 
 [source.definitions."src/Develop/Units/m_alloc/tr_AllocTraceBuffer.c".tr_AllocTraceBuffer.GOLD]
@@ -1045048,14 +1045048,14 @@ writer = "test"
 measured_at = "2026-12-02T07:39:56+00:00"
 ["GOLDDE.0x00432ba0"]
 file = "src/Develop/Units/d3/GOLDTL.fcn_00439c90.c"
-name = "fcn_00439c90"
+name = "d3_ReleaseObjectResources"
 kind = "FUNCTION"
-symbol = "_fcn_00439c90"
+symbol = "_d3_ReleaseObjectResources"
 size = 228
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "rename"
+updated_at = "2026-12-07T09:41:57+00:00"
 
 ["GOLDDE.0x00432ba0".verification]
 source_hash = "7e47af60718e8f8a1414025f8215af4fa3dd2a8d7baac280dc7f4bb2f34fe727"

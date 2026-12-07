@@ -1,4 +1,4 @@
-char* fcn_00423a50(char* s);
+char* sbs_FindRootSample(char* s);
 
 /* ADDRESS: GOLDTL 0x00423cc0 */
 int sbs_GetSetFileSize(char* s)
@@ -6,7 +6,7 @@ int sbs_GetSetFileSize(char* s)
 	int r = 0;
 	char* p;
 
-	p = fcn_00423a50(s);
+	p = sbs_FindRootSample(s);
 	if (p != 0) {
 		r = *(int*) (p + 0x100);
 	}

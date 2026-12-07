@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_sbs_AddSample[14];
 
-int fcn_00423a50(unsigned int a0);
+int sbs_FindRootSample(unsigned int a0);
 int sbs_GetLastRootSample(void);
 char* m_alloc(unsigned int size, char* file);
 int sbs_GetFileSize(unsigned int a0);
@@ -18,7 +18,7 @@ unsigned int sbs_AddSample(unsigned int bankName)
 	if (sbs_BankManager == 0) {
 		return 0xffffffff;
 	}
-	v2 = (char*) fcn_00423a50(bankName);
+	v2 = (char*) sbs_FindRootSample(bankName);
 	if (v2 != 0) {
 		return 0xffffffff;
 	}

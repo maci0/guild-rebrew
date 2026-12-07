@@ -19,7 +19,7 @@ typedef struct {
 } D3_CLIP_VERTEX;
 
 /* ADDRESS: GOLD 0x00439c90 */
-int fcn_00439c90(unsigned int* a0)
+int d3_ClipVertexList(unsigned int* a0)
 {
 	D3_CLIP_VERTEX** cur;
 	D3_CLIP_VERTEX** out;

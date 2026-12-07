@@ -20,7 +20,7 @@ void d3_ChangeObjectTransparency(int, char*, Col);
 #include "Develop/Units/d3/d3_animation.h"
 
 /* ADDRESS: GOLDDE 0x00432ba0 */
-void fcn_00439c90(char* o)
+void d3_ReleaseObjectResources(char* o)
 {
 	Col col;
 	int i;
