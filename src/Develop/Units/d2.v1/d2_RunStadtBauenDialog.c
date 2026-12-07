@@ -1,5 +1,4 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
-#include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char str_BAUEN_STADT_BAUEN[18];
@@ -19,6 +18,8 @@ typedef struct {
  * loop that reacts to the chosen building and to the close messages. */
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
+extern short gm_GameTimeTailWord;
+extern char* gm_CityEntity;
 extern int d2_CurrentWindowId;
 extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
@@ -143,7 +144,7 @@ void d2_RunStadtBauenDialog(void)
 					msg.kind = 0x0d;
 					msg.actor = *(int*)((char*)&((ENTITY_RECORD*)gm_EntitySlotTable)[gm_LocalPlayerSlot] + 4);
 					msg.target = msg.actor;
-					msg.pos.a = gm_GameTime;
+					msg.pos.a = gm_GameTime.a;
 					msg.pos.b = gm_GameTimeHour;
 					msg.pos.c = gm_GameTimeSliceDword;
 					msg.pos.d = gm_GameTimeTailWord;
