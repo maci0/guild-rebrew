@@ -208,12 +208,6 @@ extern int g_dispatch_table_b[1];
 extern int g_dispatch_table_a[1];
 
 
-
-
-
-
-
-
 /* Round-558: same-size majority types that still emit BSS commons.
  * Incomplete [] does not emit; sized arrays broke .text layout. */
 
