@@ -10,15 +10,17 @@ builds live under `build/consolidation-baseline-pp/`; this worktree has no
 reference binaries or raw builds, so accounted `.text` and raw-byte scores
 are absent here.
 
-The English server remains byte-identical to its reference (286,720 bytes,
-652 of 652 data comparisons verified). The German server matches 248 of its
-249 functions (one `SIZE_MISMATCH` remains) and 775 of 775 data comparisons.
+The English server remains byte-identical to its reference (286,720 bytes;
+649 of 652 stored data verdicts verified, 3 unchecked). The German server
+matches 248 of its 249 functions (one `SIZE_MISMATCH` remains) and
+775 of 775 data comparisons.
 [Server gate](build.md) · [Client comparison](../stubs/README.md)
 
 `uv run --frozen rebrew lint --all-targets --json` (Rebrew 6.116.0) reported
-5,301 files passed per target with zero errors. Warnings here are W031
-unchecked/stale type bindings (reference binaries absent in this worktree)
-and stale generated instruction files.
+5,301 files passed per target with zero errors. Warnings here are W020
+(inline `__asm` without recorded original-assembly provenance), W031
+unchecked/stale type bindings (reference binaries absent in this worktree),
+and W033 stale generated instruction files.
 
 ## Open work
 

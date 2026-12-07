@@ -184,13 +184,15 @@ else
     echo "d3dx8 lib not vendored -- skipped"
 fi
 
-# Code-generator lock (round 1379): the three binaries share cl 12.00.8804 but
-# not the code generator -- both clients are Processor-Pack builds, the server
-# is a plain one -- and the difference is invisible to a compiler-version check
-# because every VC6 profile carries the same cl version.  Configure the wrong
-# family and every FP-comparing function silently stops matching; this check
-# reads the x87 compare idiom from GAME code (library bands excluded) and
-# refuses the mismatch.  Measured evidence: docs/general-knowledge.md.
+# Code-generator lock (round 1379): the three binaries do not share a code
+# generator -- both clients are Processor-Pack builds (Rich c2 build 9044),
+# the server is a plain one (Rich c2 build 8966).  The cl.exe front-end version
+# alone does not distinguish them (the Processor Pack profile records
+# cl.exe 12.00.8804 with c2.dll 13.00.9044; see docs/de/decisions.md O19), so
+# this check reads the x87 compare idiom from GAME code (library bands
+# excluded) and refuses the mismatch.  Configure the wrong family and every
+# FP-comparing function silently stops matching.  Measured evidence:
+# docs/general-knowledge.md.
 echo "== toolchain alignment (code generator)"
 for spec in "server.dll:original/Server/server.dll" \
             "Europa1400Gold_TL.exe:original/Europa1400Gold_TL.exe" \

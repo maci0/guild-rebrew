@@ -5,7 +5,7 @@
 ## Project
 
 - **Target**: `Europa1400Gold_TL.exe` (pe, x86_32)
-- **Compiler**: msvc-6.0-sp5-pp (`docker image rebrew/msvc:6.0-sp5-pp-win32`)
+- **Compiler**: `msvc-6.0-sp5-pp` for clients and the German server (`rebrew/msvc:6.0-sp5-pp-win32`), `msvc-6.0-sp5` for the English server (`rebrew/msvc:6.0-sp5-win32`); per-target profiles in `rebrew-project.toml`
 - **Language**: C89. Follow the compiler constraints below.
 - **Config**: project commands read `rebrew-project.toml`
 - **Function inventory**: configured `inventory_file` or `<reversed_dir>/function_structure.json`. Format-specific discoverers write `[{va, size, name}]`. Preview with `rebrew binary functions`.
@@ -269,7 +269,7 @@ per-backend replication receipts. Back up those files. Recovered writers catch
 up on the next write or `rebrew metadata reconcile`. Use `--dry-run` to preview.
 Independent changes conflict and require review.
 
-## Compiler Constraints (msvc-6.0-sp5-pp)
+## Compiler Constraints (msvc-6.0-sp5-pp / msvc-6.0-sp5)
 
 - **C89 only**: no `for(int i=...)`, declare all variables at block top
 - **Comments in code**: use `/* */` (C89). Do not add a `// FUNCTION:` line; identity is a `MODULE.0xVA` row
