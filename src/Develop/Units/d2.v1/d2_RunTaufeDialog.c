@@ -40,10 +40,13 @@ void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 void d2_UpdateWindowSpriteBounds(int);
-#define TAUFE_FORM ((char*)0x62bef0)
+extern char g_62bef0[];
+extern char g_770b80[];
+extern int g_770ae0;
+#define TAUFE_FORM g_62bef0
 #define TAUFE_BOUNDS d2_UpdateWindowSpriteBounds
-#define TAUFE_TABLE ((char*)0x770b80)
-#define TAUFE_YEAR (*(int*)0x770ae0)
+#define TAUFE_TABLE g_770b80
+#define TAUFE_YEAR g_770ae0
 #else
 #define TAUFE_FORM "Locations\\Kirche\\Taufe"
 #define TAUFE_BOUNDS d2_InitWindowBounds
@@ -52,9 +55,9 @@ void d2_UpdateWindowSpriteBounds(int);
 #endif
 #define TAUFE_OWNER (((BUILDING_RECORD*)e)->slot_index.u16)
 
-/* ADDRESS: GOLD 0x005a24f0 */
 /* ADDRESS: GOLDTL 0x005ab810 */
 /* ADDRESS: GOLDDE 0x00590320 */
+/* ADDRESS: GOLD 0x005a24f0 */
 void d2_RunTaufeDialog(char* e, int unused)
 {
 	struct house* p;
@@ -99,8 +102,10 @@ void d2_RunTaufeDialog(char* e, int unused)
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == firstButton) {
 					if (gm_CheckEntityStock(&((struct house*) TAUFE_TABLE)[gm_LocalPlayerSlot], d, gm_ActiveTownIndex) != 0) {
-						x = 1 - p->state;
-						cm_RequestTransferCurrencyNoKill(-1, p->handle, 0, d);
+						int newState = 1 - p->state;
+						int sourceHandle = p->handle;
+						x = newState;
+						cm_RequestTransferCurrencyNoKill(-1, sourceHandle, 0, d);
 						cm_BeginPacketFieldDelta((char*) p, p->handle);
 						cm_AppendPacketFieldDelta(1, 1, 0xc, &x);
 						cm_RequestChangeAttribute();
@@ -160,8 +165,11 @@ void d2_RunTaufeDialog(char* e, int unused)
 			if (d2_DialogButtonAction != -1) {
 				if (d2_CurrentElementId == firstButton) {
 					if (gm_CheckEntityStock(&((struct house*) TAUFE_TABLE)[gm_LocalPlayerSlot], t, gm_ActiveTownIndex) != 0) {
-						x = q->state;
-						cm_RequestTransferCurrencyNoKill(q->handle, p->handle, 0, t);
+						int newState = q->state;
+						int sourceHandle = p->handle;
+						int destinationHandle = q->handle;
+						x = newState;
+						cm_RequestTransferCurrencyNoKill(destinationHandle, sourceHandle, 0, t);
 						cm_BeginPacketFieldDelta((char*) p, p->handle);
 						cm_AppendPacketFieldDelta(1, 1, 0xc, &x);
 						cm_RequestChangeAttribute();

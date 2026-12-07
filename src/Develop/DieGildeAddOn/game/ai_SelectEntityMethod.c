@@ -1,118 +1,118 @@
-#include <string.h>
-#include "Develop/DieGildeAddOn/game/client_method_registry.h"
+typedef struct {
+    unsigned char name;
+    int x;
+    int y;
+    int rest[3];
+} Position;
+
+typedef int (__cdecl *RateMethod)(float *, float *, int, unsigned char *, int, Position *, Position *);
+typedef int (__cdecl *PickMethod)(int, unsigned char *, int, Position *, Position *);
 
 typedef struct {
-	unsigned char kind;
-	unsigned char pad1[0x23];
-	int (* rate)(float*, float*, int, unsigned char*, int, int*, int*);
-	int (* pick)(int, unsigned char*, int, int*, int*);
-	char pad2c[0x64];
-	unsigned int flags : 8;
-} AI_METHOD_PLAN;
+    unsigned char kind;
+    unsigned char padding[0x23];
+    RateMethod rate;
+    PickMethod pick;
+    unsigned char reserved[0x64];
+    unsigned int flags : 8;
+} Method;
 
-extern AM_METHOD am_Methods[];
-extern unsigned char g_slot_table[];
+extern Method g_1008540[];
+extern unsigned char g_7f4ca0[];
+extern float g_6628a8;
+extern unsigned char g_100af9c[];
 
-/* The native end cursor is 0x28 bytes past the 73-record table. */
-#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x483c40: addresses read from its body (D18) */
-#define METHOD_END_CURSOR 0xfb2adc
-#elif defined(REBREW_GOLD)
-#define METHOD_END_CURSOR 0xf8691c
-#else
-#define METHOD_END_CURSOR 0x100af9c
-#endif
-/* ADDRESS: GOLDTL 0x00495180 */
 /* ADDRESS: GOLDDE 0x00483c40 */
-int ai_SelectEntityMethod(int entityId)
+/* ADDRESS: GOLDTL 0x00495180 */
+int __cdecl ai_SelectEntityMethod(int entityId)
 {
-	int posA[6];
-	int posB[6];
-	int bestX[6];
-	int bestYx[6];
-	int bestY[6];
-	int bestYy[6];
-	float x;
-	float y;
-	float bx;
-	float by;
-	int kindX;
-	int valX;
-	int kindY;
-	int valY;
-	unsigned char* p;
-	AI_METHOD_PLAN* plan;
-	int res2;
-	int i;
+    Position secondPos;
+    Position firstPos;
+    Position firstOther;
+    Position secondBest;
+    Position firstBest;
+    Position secondOther;
+    float firstScore;
+    float secondScore;
+    float firstValue;
+    float secondValue;
+    int index;
+    int secondKind;
+    int firstKind;
+    int firstResult;
+    int secondResult;
+    unsigned char *entity;
+    Method *method;
+    int result;
 
-	p = g_slot_table + entityId * 0x21c;
-	bx = -1.0e30f;
-	by = -1.0e30f;
-	kindX = 0;
-	kindY = 0;
-	valX = 0;
-	valY = 0;
-	*(unsigned char*) bestX = 0;
-	*(unsigned char*) bestY = 0;
-	*(unsigned char*) bestYx = 0;
-	*(unsigned char*) bestYy = 0;
-	i = 0;
-	plan = (AI_METHOD_PLAN*) am_Methods;
-	do {
-		if (plan->kind == 0) {
-			continue;
-		}
-		if (plan->kind == p[0x132]) {
-			continue;
-		}
-		if (!(p[0x218] & plan->flags)) {
-			continue;
-		}
-		*(unsigned char*) posA = 0;
-		posA[1] = 0;
-		posA[2] = 0;
-		*(unsigned char*) posB = 0;
-		posB[1] = 0;
-		posB[2] = 0;
-		if (plan->rate == 0) {
-			continue;
-		}
-		if ((res2 = plan->rate(&x, &y, i, p, 0, posA, posB)) == 0) {
-			continue;
-		}
-		if (x >= bx || y >= by) {
-			if (plan->pick == 0) {
-				continue;
-			}
-			res2 = plan->pick(0, p, 0, posA, posB);
-			if (res2 == 0) {
-				continue;
-			}
-			if (x >= bx) {
-				bx = x;
-				memcpy(bestX, posA, 0x18);
-				kindX = plan->kind;
-				valX = res2;
-				memcpy(bestYx, posB, 0x18);
-			}
-			if (y >= by) {
-				by = y;
-				memcpy(bestY, posA, 0x18);
-				valY = res2;
-				kindY = plan->kind;
-				memcpy(bestYy, posB, 0x18);
-			}
-		}
-	} while (++i, (int) ((char*) ++plan + 0x28) < METHOD_END_CURSOR);
-	if (bx != 0.0f && bx >= by) {
-		p[0x131] = (char) kindX;
-		memcpy(p + 0x134, bestX, 0x18);
-		p[0x132] = (char) valX;
-		memcpy(p + 0x14c, bestYx, 0x18);
-	} else {
-		p[0x131] = (char) kindY;
-		memcpy(p + 0x134, bestY, 0x18);
-		p[0x132] = (char) valY;
-		memcpy(p + 0x14c, bestYy, 0x18);
-	}
-	return p[0x132];
+    entity = g_7f4ca0 + entityId * 0x21c;
+    firstScore = -1.0e30f;
+    secondScore = -1.0e30f;
+    firstKind = 0;
+    secondKind = 0;
+    firstResult = 0;
+    secondResult = 0;
+    firstBest.name = 0;
+    secondBest.name = 0;
+    firstOther.name = 0;
+    secondOther.name = 0;
+    index = 0;
+    method = g_1008540;
+
+    do {
+        if (method->kind == 0)
+            continue;
+        if (method->kind == entity[0x132])
+            continue;
+        if ((entity[0x218] & method->flags) == 0)
+            continue;
+
+        firstPos.name = 0;
+        firstPos.x = 0;
+        firstPos.y = 0;
+        secondPos.name = 0;
+        secondPos.x = 0;
+        secondPos.y = 0;
+        if (method->rate == 0)
+            continue;
+        result = method->rate(&firstValue, &secondValue, index, entity, 0, &firstPos, &secondPos);
+        if (0 == result) {
+            index += result;
+            continue;
+        }
+        if (firstValue >= firstScore || secondValue >= secondScore) {
+            if (method->pick == 0)
+                continue;
+            result = method->pick(0, entity, 0, &firstPos, &secondPos);
+            if (result == 0)
+                continue;
+            if (firstValue >= firstScore) {
+                firstBest = firstPos;
+                firstScore = firstValue;
+                firstKind = method->kind;
+                firstOther = secondPos;
+                firstResult = result;
+            }
+            if (secondValue >= secondScore) {
+                secondScore = secondValue;
+                secondKind = method->kind;
+                secondBest = firstPos;
+                secondResult = result;
+                secondOther = secondPos;
+            }
+        }
+    } while (++index, (int)((char *)++method + 0x28) < (int)g_100af9c);
+
+    if (firstScore != g_6628a8 && firstScore >= secondScore) {
+        entity[0x131] = (unsigned char)firstKind;
+        *(Position *)(entity + 0x134) = firstBest;
+        entity[0x132] = (unsigned char)firstResult;
+        *(Position *)(entity + 0x14c) = firstOther;
+    } else {
+        entity[0x131] = (unsigned char)secondKind;
+        *(Position *)(entity + 0x134) = secondBest;
+        entity[0x132] = (unsigned char)secondResult;
+        *(Position *)(entity + 0x14c) = secondOther;
+    }
+    return entity[0x132];
 }

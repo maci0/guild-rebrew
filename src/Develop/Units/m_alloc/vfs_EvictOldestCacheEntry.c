@@ -15,7 +15,9 @@ typedef struct VfsEntry {
 
 extern int d2_ResourceCount;
 extern int d2_ResourceCacheBytes;
-extern volatile int gm_GameTicks;
+extern int gm_GameTicks;
+extern int g_6ed91c;
+extern int g_6ed920;
 
 void d2_FreeAnimTrackList(void* p);
 
@@ -29,20 +31,29 @@ int vfs_EvictOldestCacheEntry(void)
 #if defined(REBREW_GOLD)
 	unsigned int stamp;
 	int count;
+	char* flags;
+	unsigned int entryStamp;
 #else
 	int stamp;
 #endif
 
 #if defined(REBREW_GOLD)
-	count = *(int*) 0x6ed91c;
+	count = g_6ed91c;
+	i = 1;
 	best = -1;
 	stamp = gm_GameTicks;
-	for (i = 1; i < count; i++) {
-		if ((unsigned int)((VfsEntry*)d2_FileObjTable)[i].stamp < stamp && ((VfsEntry*)d2_FileObjTable)[i].refs <= 0 && !(((VfsEntry*)d2_FileObjTable)[i].flags & 1)
-		    && ((VfsEntry*)d2_FileObjTable)[i].data != 0 && ((VfsEntry*)d2_FileObjTable)[i].size != 0) {
-			stamp = ((VfsEntry*)d2_FileObjTable)[i].stamp;
-			best = i;
-		}
+	if (i < count) {
+		flags = d2_FileObjTable + sizeof(VfsEntry) + 0x44;
+		do {
+			entryStamp = *(unsigned int*)(flags + 4);
+			if (entryStamp < stamp && *(int*)(flags - 4) <= 0 && !(*flags & 1)
+			    && *(void**)(flags - 0x10) != 0 && *(int*)(flags - 0xc) != 0) {
+				stamp = entryStamp;
+				best = i;
+			}
+			i++;
+			flags += sizeof(VfsEntry);
+		} while (i < count);
 	}
 #else
 	best = -1;
@@ -62,7 +73,7 @@ int vfs_EvictOldestCacheEntry(void)
 	m_FreeTracked(((VfsEntry*)d2_FileObjTable)[best].data);
 	((VfsEntry*)d2_FileObjTable)[best].data = 0;
 	((VfsEntry*)d2_FileObjTable)[best].data = 0;
-	*(int*) 0x6ed920 -= ((VfsEntry*)d2_FileObjTable)[best].size;
+	g_6ed920 -= ((VfsEntry*)d2_FileObjTable)[best].size;
 #else
 	if (((VfsEntry*)d2_FileObjTable)[best].kind < 0x10) {
 		d2_FreeAnimTrackList(((VfsEntry*)d2_FileObjTable)[best].data);

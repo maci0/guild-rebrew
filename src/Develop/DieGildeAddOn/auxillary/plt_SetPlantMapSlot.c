@@ -19,21 +19,20 @@ typedef struct PLANT_SLOT {
 
 void init_SetPflanzenMap(PLANT_SLOT* slot, int mode);
 
-/* ADDRESS: GOLDTL 0x004bcda0 */
 /* ADDRESS: GOLDDE 0x004aac20 */
+/* ADDRESS: GOLDTL 0x004bcda0 */
 char* plt_SetPlantMapSlot(void* tab, unsigned int a2, unsigned int a3, int id, unsigned int mode)
 {
 	PLANT_SLOT* table;
 	PLANT_SLOT* slot;
-	char* info; unsigned char* cursor;
+	char* info; char* cursor;
 	int i;
 
 	info = plt_FindPlantInfo(id);
 	table = tab;
-	if (table == 0) {
-		return 0;
-	}
-	for (i = 0, slot = table; i < 0x40; i++, slot++) {
+	i = 0;
+	if (table != 0) {
+	for (slot = table; i < 0x40; i++, slot++) {
 		if ((unsigned int) slot->a != a2) {
 			continue;
 		}
@@ -46,13 +45,18 @@ char* plt_SetPlantMapSlot(void* tab, unsigned int a2, unsigned int a3, int id, u
 		goto selected;
 	}
 	{
-		for (i = 0, cursor = (unsigned char*) table + 13; i < 0x40; i++, cursor += sizeof(PLANT_SLOT)) {
-			if (*cursor == 0xff) {
-				goto available;
+		i = 0;
+		cursor = (char*) table + 13;
+		do {
+			if (*cursor == (char) 0xff) {
+				break;
 			}
-		}
-		return 0;
-available:
+			i++;
+			cursor += sizeof(PLANT_SLOT);
+			if (i >= 0x40) {
+				return 0;
+			}
+		} while (i < 0x40);
 		table[i].counter = plt_NextPlantSlotId;
 		plt_NextPlantSlotId += 1;
 
@@ -82,8 +86,10 @@ selected:
 	slot->b = a3;
 	if (info != 0) {
 		slot->d = ((PLANT_INFO_VIEW*) info)->f_42.u8;
-	} else {
-		slot->d = 0;
+		return (char*) slot;
 	}
-	return (char*) slot;
+	slot->d = 0;
+	i = (int) slot;
+	}
+	return (char*) i;
 }

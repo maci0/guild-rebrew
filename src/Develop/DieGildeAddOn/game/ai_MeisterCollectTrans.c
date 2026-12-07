@@ -7,7 +7,7 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
-extern int gm_GameTimeMinute;
+extern int g_7f4c06;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern char gm_SlotTableKindView[];
@@ -37,6 +37,7 @@ int sprintf(char*, char*, ...);
    free transporter (job 0x135/0x136) to the server. */
 /* ADDRESS: GOLDTL 0x00489250 */
 /* ADDRESS: GOLDDE 0x00478120 */
+/* ADDRESS: GOLD 0x00489ca0 */
 void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 {
 	BUILDING_RECORD* found;
@@ -54,6 +55,8 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 	int t;
 	unsigned short v3;
 	int flags;
+	unsigned short tailWord;
+	int missing;
 
 	if (((unsigned short) gm_GameTimeHour % 2) != 0) {
 		flags = e->f_1b4.s32;
@@ -62,7 +65,7 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 		}
 		e->f_1b4.s32 = flags | 0x80;
 		sprintf(buf, str_ai_MeisterCollectTrans_Check_um_li_li_Uhr, *(unsigned short*) &gm_GameTimeHour,
-		        gm_GameTimeMinute);
+		        g_7f4c06);
 		count = 0;
 		n136 = 0;
 		slot = (char*) lpObjekteINST;
@@ -109,13 +112,16 @@ void ai_MeisterCollectTrans(ENTITY_SLOT* e)
 						((HE_MESSAGE_HEADER*) pkt)->f_28 = gm_GameTime;
 						((HE_MESSAGE_HEADER*) pkt)->f_2c.s32 = gm_GameTimeHour;
 						((HE_MESSAGE_HEADER*) pkt)->f_30 = gm_GameTimeSliceDword;
-						((HE_MESSAGE_HEADER*) pkt)->f_34.u16 = gm_GameTimeTailWord;
+						memcpy(&tailWord, &gm_GameTimeTailWord, sizeof(tailWord));
 						((HE_MESSAGE_HEADER*) pkt)->f_8.s32 = type;
-						((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = -1;
-						*(int*) (pkt + 0x58) = *(int*) (slot + 2);
+						((HE_MESSAGE_HEADER*) pkt)->f_34.u16 = tailWord;
+						memset(&missing, -1, sizeof(missing));
+						id = *(int*) (slot + 2);
+						((HE_MESSAGE_HEADER*) pkt)->f_c.s32 = missing;
+						*(int*) (pkt + 0x58) = id;
 						*(int*) (pkt + 0x5c) = found->entity_id.s32;
 						*(int*) (pkt + 0x60) = *(int*) (e->home_building.p + 1);
-						*(int*) (pkt + 0xa0) = -1;
+						*(int*) (pkt + 0xa0) = missing;
 						cm_SendCopyEntityData(pkt);
 						sprintf(buf, str_ai_MeisterCollectTrans_Verlorener_Transporter_wi, (char*) found + 5, e->home_building.p + 5);
 					}
@@ -157,7 +163,7 @@ next:
 				             gm_ActiveTownIndex, t);
 				cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, 0x136, 1, gm_ActiveTownIndex, 0);
 				sprintf(buf, str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche, *(unsigned short*) &gm_GameTimeHour,
-				        gm_GameTimeMinute, e->home_building.p + 5);
+				        g_7f4c06, e->home_building.p + 5);
 				e->f_1c8.s32 |= 8;
 				return;
 			} else {
@@ -181,7 +187,7 @@ next:
 				             gm_ActiveTownIndex, t);
 				cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, id, 1, gm_ActiveTownIndex, 0);
 				sprintf(buf, str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche, *(unsigned short*) &gm_GameTimeHour,
-				        gm_GameTimeMinute, e->home_building.p + 5);
+				        g_7f4c06, e->home_building.p + 5);
 				e->f_1c8.s32 |= 8;
 				return;
 			}
@@ -225,7 +231,7 @@ next:
 		             gm_ActiveTownIndex, t);
 		cm_SendSellObjekt(*(int*) (e->home_building.p + 1), -1, 0x135, 1, gm_ActiveTownIndex, 0);
 		sprintf(buf, str_ai_MeisterCollectTrans_Um_li_li_Uhr_zusaetzliche, *(unsigned short*) &gm_GameTimeHour,
-		        gm_GameTimeMinute, e->home_building.p + 5);
+		        g_7f4c06, e->home_building.p + 5);
 		e->f_1c8.s32 |= 8;
 	} else {
 		e->f_1b4.s32 &= ~0x80;

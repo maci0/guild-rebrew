@@ -10,6 +10,9 @@ void d2_ClearWindowChildren(int, int);
 #if defined(REBREW_GOLD)
 /* Selects form stage `stage` and clears its window. With a text stage other than -1, fills it,
  * adds scroll buttons and returns 0; otherwise returns the window's previous scroll limit. */
+void d2_AddWindowScrollButtons(int, int, int, int, int);
+extern int g_6ed938;
+extern int g_f8f368[];
 /* ADDRESS: GOLD 0x005c0020 */
 int d2_ClearAndScrollSubform(int form, int stage, int textStage)
 {
@@ -17,15 +20,15 @@ int d2_ClearAndScrollSubform(int form, int stage, int textStage)
 	int win;
 
 	d2_SetForm(form, stage);
-	w = d2_Windows[d2_CurrentWindowId].limit;
+	w = g_f8f368[g_6ed938 * 241];
 	io_AppendText("$C");
-	d2_ClearWindowChildren(d2_CurrentWindowId, 1);
+	d2_ClearWindowChildren(g_6ed938, 1);
 	if (textStage != -1) {
-		win = d2_CurrentWindowId;
-		d2_Windows[d2_CurrentWindowId].limit = 0;
+		win = g_6ed938;
+		g_f8f368[g_6ed938 * 241] = 0;
 		d2_SetForm(form, textStage);
 		io_AppendText("$C");
-		d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, win, 0x767);
+		d2_AddWindowScrollButtons(-1, -1, g_6ed938, win, 0x767);
 		d2_SetForm(form, stage);
 		return 0;
 	}

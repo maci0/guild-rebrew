@@ -7,13 +7,6 @@ extern char str_upgrade_meister_ai[19];
 extern char* lpObjektePROT;
 extern float flt_0_005, flt_128_0, flt_0_75;
 extern char str_renovieren[];
-#pragma pack(push, 1)
-typedef struct {
-    unsigned char unknown000[0x22], count;
-    unsigned short entries[0x40];
-    unsigned char unknown0a3[0x1aa];
-} BuildingProto487470;
-#pragma pack(pop)
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 extern int lpGebaeudePROT;
@@ -22,6 +15,7 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern char gm_EntitySlotTable[];
+extern char gm_SlotTableKindView[];
 extern unsigned char gm_ActiveTownIndex;
 unsigned short gm_RandomMod(int);
 int gm_GetEntityMood(unsigned char* e);
@@ -44,8 +38,8 @@ void cm_SendCopyEntityData(void*);
 #define ENTITY_TABLE_BASE 0x7f4ca0
 #endif
 
-/* ADDRESS: GOLDTL 0x00487470 */
 /* ADDRESS: GOLDDE 0x00476420 */
+/* ADDRESS: GOLDTL 0x00487470 */
 void ai_BuyStallGoods(ENTITY_SLOT* actor)
 {
 	unsigned int found;
@@ -58,11 +52,14 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 	BUILDING_RECORD* building;
 	ENTITY_TABLE_ENTRY* other;
 	int i;
-	int id;
+	register int id;
+	unsigned int objectOffset;
 	int amount;
 	char kind;
 	unsigned short w;
+	int slot;
 	unsigned short* entry;
+	char* object;
 
 	found = 0;
 	cand = 0xfd;
@@ -94,9 +91,10 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 			memset(pkt1, 0, 0xf8);
 			p = actor->home_building.p;
 			pkt1[4] = 0x1c;
+			slot = *(unsigned short*) (p + 0x27);
 			((HE_MESSAGE_HEADER*) pkt1)->f_c.s32 = -1;
 			pkt1[0x36] = 1;
-			((HE_MESSAGE_HEADER*) pkt1)->f_8.s32 = ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[*(unsigned short*) (p + 0x27)].entity_id;
+			((HE_MESSAGE_HEADER*) pkt1)->f_8.s32 = ((ENTITY_RECORD*)ENTITY_TABLE_BASE)[slot].entity_id;
 			*(int*) (pkt1 + 0x58) = *(int*) (p + 1);
 			*(int*) (pkt1 + 0x5c) = 100 - p[0x5c];
 			cm_SendLogAction(str_renovieren);
@@ -107,17 +105,16 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 						 amountf);
 			cm_SendCopyEntityData(pkt1);
 			cm_SendTraceEnd(str_renovieren);
-			p = actor->home_building.p;
-			other = gm_GetEntityTableEntry(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[*(unsigned short*) (p + 0x27)]));
+			slot = *(unsigned short*) (actor->home_building.p + 0x27);
+			other = gm_GetEntityTableEntry((char*)(gm_EntitySlotTable + 0x21c * slot));
 			if (other != 0) {
 				other->f_44 = ((float) other->f_44 + amountf);
 			}
 			actor->f_1b8 = ((float) actor->f_1b8 - amountf);
 		}
 	}
-	p = (char*) actor->home_building.s32;
-	id = *(unsigned char*) p;
-	row = &((BUILDING_PROTOTYPE*)lpGebaeudePROT)[id];
+	id = *(unsigned char*) actor->home_building.p;
+	row = (BUILDING_PROTOTYPE*)(lpGebaeudePROT + id + (id * 0x24c));
 	if (row->component_count > 0) {
 		i = 0;
 		entry = row->components;
@@ -128,8 +125,9 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 			w = *entry;
 			if (w & 0x7fff) {
 				id = w & 0x7fff;
-				kind = *(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]));
-				if (kind != 2 && kind != 6) {
+				objectOffset = (w & 0x7fff) * sizeof(OBJECT_PROTOTYPE);
+				object = lpObjektePROT + objectOffset;
+				if (*object != 2 && *object != 6) {
 					if (cand != 0xfd && gm_QueryEntities(*(int*) (actor->home_building.s32 + 0x5d), 2, 6, 0, id) == 0) {
 						found = *entry & 0x7fff;
 					}
@@ -157,8 +155,9 @@ void ai_BuyStallGoods(ENTITY_SLOT* actor)
 		w = *entry;
 		if (w & 0x7fff) {
 			id = w & 0x7fff;
-			kind = *(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[id]));
-			if (kind != 2 && kind != 6) {
+			objectOffset = (w & 0x7fff) * sizeof(OBJECT_PROTOTYPE);
+			object = lpObjektePROT + objectOffset;
+			if (*object != 2 && *object != 6) {
 				if (cand == 0xfd && gm_QueryEntities(*(int*) (actor->home_building.s32 + 0x5d), 2, 6, 0, id) == 0) {
 					found = *entry & 0x7fff;
 				}
@@ -188,10 +187,11 @@ have:
 			((HE_MESSAGE_HEADER*) pkt2)->f_30 = gm_GameTimeSliceDword;
 			((HE_MESSAGE_HEADER*) pkt2)->f_34.u16 = gm_GameTimeTailWord;
 			pkt2[0x36] = 1;
-			*(unsigned short*) (pkt2 + 0x58) = found;
 			*(int*) (pkt2 + 0x5c) = *(int*) (p + 2);
+			*(unsigned short*) (pkt2 + 0x58) = found;
 			*(int*) (pkt2 + 0x64) = 1;
-			other = gm_GetEntityTableEntry(((char*)&((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[building->filter_25.u16]));
+			slot = building->filter_25.u16;
+			other = gm_GetEntityTableEntry((char*)(gm_EntitySlotTable + 0x21c * slot));
 			if (other != 0) {
 				other->f_40 = other->f_40 + amount;
 			}

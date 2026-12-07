@@ -86,6 +86,7 @@ int cut_PlunderBuildingCarts(int* cutscene, char* building, int* attacker, int u
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x004d77e0 */
 /* ADDRESS: GOLDDE 0x004c4730 */
+/* ADDRESS: GOLD 0x004d63e0 */
 void cut_RunCombatCutscene(COMBAT_CUTSCENE_DLG* p)
 {
 	int changed;

@@ -1,0 +1,15 @@
+extern int g_6ed938;
+extern unsigned char *g_f8f080;
+
+int __cdecl d2_ShowTxt(int, int, int, int);
+void __cdecl d2_AssignElementFont(int, int);
+/* ADDRESS: GOLD 0x005bd2e0 */
+void __cdecl fcn_005bd2e0(int param_1, int param_2, int param_3, int param_4, int param_5)
+{
+    int index;
+
+    index = d2_ShowTxt(param_2 - param_4, param_3, param_1, g_6ed938);
+    *(int *)(g_f8f080 + index * 0x2ec + 0x60) = 1;
+    *(short *)(g_f8f080 + index * 0x2ec + 0x14) = (short)param_4;
+    d2_AssignElementFont(index, param_5);
+}

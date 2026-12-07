@@ -26,11 +26,11 @@ int d2_ShowModalMessageBox(char*, int);
 int main_RunFrameLoop(void*, int);
 
 
-/* Poll the selected building's renovation dialog until the user closes it.
- * Send the order to the owning building
- * or the local player entity. */
-/* ADDRESS: GOLDTL 0x005c2580 */
+/* Renovation order dialog of the currently selected building. The handler
+ * polls its own dialog until the user closes it and dispatches the order to
+ * the owning building or to the local player entity. */
 /* ADDRESS: GOLDDE 0x005a49c0 */
+/* ADDRESS: GOLDTL 0x005c2580 */
 void d2_ShowRenovationDialog(unsigned char* eArg)
 {
 	char* e;
@@ -80,7 +80,7 @@ void d2_ShowRenovationDialog(unsigned char* eArg)
 	main_RunFrameLoop(0, 0x677c7);
 	do {
 		p = gm_SearchTable67(id);
-		if (!((*(unsigned char*) (e + 0x5b) & 4) == 0 && p != 0)) {
+		if ((*(const unsigned short*) (eArg + 0x5a) & 0x0400u) != 0 || p == 0) {
 			d2_DialogCloseRequested = 1;
 		}
 		if (io_RightButtonReleased != 0) {

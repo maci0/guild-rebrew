@@ -1,25 +1,41 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
+extern int g_f89580;
+extern int g_f89584;
+extern int g_f89594;
+extern int g_f8a0f4;
+extern int g_f8a0b0;
+extern int g_f8a0e4;
+extern int g_f8a0e0;
+extern int g_f8a0e8;
+extern int g_f8a0ec;
+extern int g_f8a0f0;
+extern int g_f8a0a0;
+extern int g_f8a0a4;
+extern int g_f8a0a8;
+extern int g_f8a0ac;
 
+void sim_SetSyncParams(int target, unsigned char type_id, unsigned int field_6, unsigned int field_10);
+int am_InitMethods(void);
 /* ADDRESS: GOLD 0x0047d9d0 */
-int ai_InitGoodsAndContext(void)
+int __cdecl ai_InitGoodsAndContext(void)
 {
-	*(int*) 0xf89580 = 0;
-	*(int*) 0xf89584 = 0;
+	g_f89580 = 0;
+	g_f89584 = 0;
 	sim_SetSyncParams(0xf89584, 6, 0, 0);
-	*(int*) 0xf89594 = 0;
-	if (!am_InitMethods()) {
+	g_f89594 = 0;
+	if (am_InitMethods() == 0)
 		return 0;
-	}
-	*(int*) 0xf8a0f4 = 0;
-	*(int*) 0xf8a0b0 = 0;
-	*(int*) 0xf8a0e4 = 0x154;
-	*(int*) 0xf8a0e0 = 0x156;
-	*(int*) 0xf8a0e8 = 0x158;
-	*(int*) 0xf8a0ec = 0x172;
-	*(int*) 0xf8a0f0 = 0x16e;
-	*(int*) 0xf8a0a0 = 0x174;
-	*(int*) 0xf8a0a4 = 0x176;
-	*(int*) 0xf8a0a8 = 0x15e;
-	*(int*) 0xf8a0ac = 0x160;
+
+	g_f8a0f4 = 0;
+	g_f8a0b0 = 0;
+	g_f8a0e4 = 0x154;
+	g_f8a0e0 = 0x156;
+	g_f8a0e8 = 0x158;
+	g_f8a0ec = 0x172;
+	g_f8a0f0 = 0x16e;
+	g_f8a0a0 = 0x174;
+	g_f8a0a4 = 0x176;
+	g_f8a0a8 = 0x15e;
+	g_f8a0ac = 0x160;
+
 	return 1;
 }

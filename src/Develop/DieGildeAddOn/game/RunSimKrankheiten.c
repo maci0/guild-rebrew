@@ -1,15 +1,13 @@
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-#pragma pack(push, 1)
 typedef struct {
 	int day;
 	unsigned short hour;
-	int minute;
+	unsigned char minute[4];
 	unsigned short x;
 } Clock;
 /* SIZE 0xe */
-#pragma pack(pop)
 
 /* SIZE 0x21c */
 typedef struct {
@@ -28,9 +26,12 @@ extern Player gm_EntitySlotTable[];
 extern unsigned char* lpGebaeudePROT;
 extern char str_empty[];
 extern float flt_100_0;
-extern float flt_0_0125;
-extern float flt_20_0;
+extern float g_665370;
+extern float g_66430c;
+extern float g_6628ac;
+extern double dbl_0_5;
 extern double dbl_25_0;
+extern float flt_0_75;
 
 int gm_RandomMod(unsigned short);
 double gm_RandomFloat01(void);
@@ -47,8 +48,8 @@ void he_FreeAction(char*);
 
 /* One step of the disease simulation: walks twelve towns in a pseudo-random
  * order and rolls an illness for each one. */
-/* ADDRESS: GOLDTL 0x00556ed0 */
 /* ADDRESS: GOLDDE 0x0053d230 */
+/* ADDRESS: GOLDTL 0x00556ed0 */
 void RunSimKrankheiten(char* s)
 {
 	float x;
@@ -71,7 +72,7 @@ void RunSimKrankheiten(char* s)
 		return;
 	}
 	io_FormatTextBuffer(buf, "-------> RunSimKrankheiten: calculating at <Day = %i Time = %i.2:%i.2>",
-	    ((Clock*) &gm_GameTime)->day, ((Clock*) &gm_GameTime)->hour, ((Clock*) &gm_GameTime)->minute);
+	    ((Clock*) &gm_GameTime)->day, (*(int*) &((Clock*) &gm_GameTime)->hour) & 0xffff, *(int*) ((Clock*) &gm_GameTime)->minute);
 	if (((HE_ACTION_RECORD*) s)->f_b0 == 0) {
 		steps[0] = 1;
 		steps[1] = 3;
@@ -106,12 +107,12 @@ void RunSimKrankheiten(char* s)
 			x = 0.0f;
 			if (home != 0) {
 				if (((BUILDING_PROTOTYPE *)lpGebaeudePROT)[*(unsigned char*) home].category == 2) {
-					x = (float) gm_GetBuildingTechEffect(home, 8, 1) * flt_0_0125 * flt_20_0;
+					x = (float) gm_GetBuildingTechEffect(home, 8, 1) * g_665370 * g_66430c;
 				} else {
-					x = (float) gm_GetBuildingTechEffect(home, 8, 1) * 0.02f * flt_20_0;
+					x = (float) gm_GetBuildingTechEffect(home, 8, 1) * g_6628ac * g_66430c;
 				}
 			} else {
-				y = dbl_25_0 - gm_RandomFloat01() * flt_20_0 * 0.5;
+				y = dbl_25_0 - gm_RandomFloat01() * g_66430c * 0.5;
 			}
 			m = gm_HasActiveSpecialObject((char*) p, 0x2b3) != 0 ? y * 0.75f : y;
 			if (f < m - x) {

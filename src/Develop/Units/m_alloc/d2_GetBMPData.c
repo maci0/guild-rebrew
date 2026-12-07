@@ -2,12 +2,13 @@
 #include <string.h>
 #include <stdlib.h>
 extern char str_rb[3];
-int _wfopen(void*, int);
-void* m_alloc(int, int);
-void m_FreeTracked(void*);
+extern char g_67d924[];
+int __cdecl _wfopen(void*, int);
+void* __cdecl m_alloc(int, int);
+void __cdecl m_FreeTracked(void*);
 
 /* ADDRESS: GOLDTL 0x004754b0 */
-unsigned char d2_GetBMPData(void* path, void* pixels, unsigned char a3)
+unsigned char __cdecl d2_GetBMPData(void* path, void* pixels, unsigned char a3)
 {
 	BITMAPINFOHEADER hdr;
 	unsigned char v10[2];
@@ -68,12 +69,14 @@ unsigned char d2_GetBMPData(void* path, void* pixels, unsigned char a3)
 			int i;
 			int n;
 			int last;
-			q = m_alloc(hdr.biWidth, 0x67d924);
-			i = 0;
+
+			q = m_alloc(hdr.biWidth, (int) g_67d924);
+			v9 = 0;
 			n = hdr.biHeight / 2;
-			if (i < n) {
+			if (v9 < n) {
 				last = hdr.biHeight - 1;
-				for (; i < n; i++, last--) {
+				for (; v9 < n; v9++, last--) {
+					i = v9;
 					memcpy(q, (char*) pixels + hdr.biWidth * i, hdr.biWidth);
 					memcpy((char*) pixels + hdr.biWidth * i, (char*) pixels + hdr.biWidth * last, hdr.biWidth);
 					memcpy((char*) pixels + hdr.biWidth * last, q, hdr.biWidth);
