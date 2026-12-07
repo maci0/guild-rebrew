@@ -1650,9 +1650,8 @@ def run_fixed_point_propagation(
                         if src_state == "CONFLICT":
                             state[dst_key] = "CONFLICT"
                             changed = True
-                        elif src_state is not None:
-                            if merge_var(dst_key, src_state):
-                                changed = True
+                        elif src_state is not None and merge_var(dst_key, src_state):
+                            changed = True
                     elif kind == "field":
                         src_state = state.get((fn.file_rel, fn.name, src_id))
                         if src_state is not None and src_state != "CONFLICT":
