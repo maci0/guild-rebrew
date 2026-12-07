@@ -43,6 +43,7 @@
 #define CLIENT_DIALOG_HELPERS_H
 
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
+#include "Develop/client_types.h"
 
 /* Graph value passed by value to the graph drawers, SIZE 0x28.
  * Matched siblings 0x005d3980, 0x005d3ad0 and 0x005d3c20. */
@@ -88,8 +89,8 @@ extern unsigned char gm_ActiveTownIndex;
 extern char gm_EntitySlotTable[];
 
 /* Current cursor or selection triple. Seen in row 0x00589d00. */
-extern int gm_GameTime;
-extern int gm_GameTimeHour;
+extern pos14_7f4c00 gm_GameTime;
+extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 
 /* Unit type table, indexed by the type byte of an entity record and

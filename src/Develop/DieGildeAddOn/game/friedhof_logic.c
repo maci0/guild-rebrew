@@ -9,13 +9,13 @@
 #include "entity.h"
 
 
-extern int g_field_worker_count_wt0[4];
+extern const int g_field_worker_count_wt0[4];
 
-extern int g_field_worker_count_wt1[4];
+extern const int g_field_worker_count_wt1[4];
 
-extern int g_field_worker_count_wt2[4];
+extern const int g_field_worker_count_wt2[4];
 
-extern int g_field_worker_count_wt3[4];
+extern const int g_field_worker_count_wt3[4];
 
 
 /* ADDRESS: GOLDDE 0x004dd6c0 */

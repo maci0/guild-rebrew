@@ -56,10 +56,6 @@ typedef struct BUILDING_PROTOTYPE {
 /* Opt in only after verifying the current translation unit's declaration. */
 #if defined(BUILDING_PROTOTYPE_LP_UNSIGNED_CHAR)
 extern unsigned char *lpGebaeudePROT;
-#elif defined(BUILDING_PROTOTYPE_LP_CHAR)
-extern char *lpGebaeudePROT;
-#elif defined(BUILDING_PROTOTYPE_LP_INT)
-extern int lpGebaeudePROT;
 #endif
 
 #if defined(BUILDING_PROTOTYPE_ENTITY_UNSIGNED_CHAR)

@@ -22,6 +22,8 @@
 #ifndef GAME_DATA_H
 #define GAME_DATA_H
 
+#include "Develop/DieGildeAddOn/command/client_queued_packet.h"
+
 /* Shared prototype-table pointer; declaration only, not a new allocation. */
 extern char* g_item_def_table;
 
@@ -229,7 +231,7 @@ extern float d3_CameraMinHeight;
 extern float d3_CameraMaxHeight;
 extern float gm_CityPopulation;
 extern float d3_CameraHeightFraction;
-extern struct pkt99* cm_CommandQueueCount;
+extern CLIENT_QUEUED_PACKET* cm_CommandQueueCount;
 extern unsigned int cm_CommandTick;
 extern int ai_ResourceCount;
 extern int ai_ProductionGoodsCount;
@@ -377,7 +379,6 @@ extern int* msx_SampleHandles[16];
 extern int* msx_StreamHandles[16];
 extern int* cut_ActiveCutscene;
 extern signed char d2_ResourceResolutionTier;
-extern unsigned char* lpGebaeudePROT;
 extern unsigned int d3_ShadowTextureSize;
 extern unsigned short ls_SavePreviewPixels[];
 extern void* tp_d3_RenderVertexBuffer;

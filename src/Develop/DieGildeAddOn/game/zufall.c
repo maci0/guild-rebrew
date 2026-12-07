@@ -11,7 +11,7 @@ extern float g_const_1_over_32767;
 extern int rand(void);
 extern void srand(unsigned int);
 __declspec(dllimport) unsigned int __stdcall timeGetTime(void);
-extern float g_const_neg_1_0;
+extern const float g_const_neg_1_0;
 
 /* Returns a random integer in [0, n), or 0 for n == 0. */
 /* ADDRESS: GOLDDE 0x00427ef0 */

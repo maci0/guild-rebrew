@@ -137,7 +137,7 @@ typedef struct VFS_DIR {
 	char loaded;
 } VFS_DIR;
 
-extern VFS_DIR* g_vfs_root;
+extern void* vfs_RootDir;
 extern char g_vfs_item_pool[];
 
 VFS_FILE* vfs_FindFile(const char* name, VFS_DIR* dir, VFS_DIR** found_dir, char recurse);
@@ -2874,7 +2874,7 @@ int vfs_init(char* name, char flag)
  * The SERVER link discards this body. */
 /* Existing client storage and native callees; these declarations allocate nothing. */
 #ifndef REBREW_SERVER
-extern VFS_DIR* vfs_RootDir;
+extern void* vfs_RootDir;
 #include "Develop/Units/Error/error_message.h"
 
 #ifdef REBREW_GOLD

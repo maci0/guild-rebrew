@@ -3,6 +3,7 @@
 
 #include "../../game_common.h"
 #include "../../game_structs.h"
+#include "client_queued_packet.h"
 
 /* Common command module declarations */
 extern int srv_PutConnSCommand(unsigned int* player, unsigned char* data);
@@ -42,7 +43,7 @@ extern int g_game_speed_value;
 int cm_AreQueuedCommandsDone(void);
 void cm_BeginCommandSync(void);
 void cm_BeginSecondaryPacketDelta(int* p);
-extern struct pkt99* cm_CommandQueueCount;
+extern CLIENT_QUEUED_PACKET* cm_CommandQueueCount;
 extern char * cm_CommandQueueFreeHead;
 extern char * cm_CommandQueueHead;
 extern unsigned int cm_CommandSyncEnd;

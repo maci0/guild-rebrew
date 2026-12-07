@@ -6,7 +6,7 @@ extern char* gm_CityEntity;
 #endif
 extern char g_entity_state_base[2];
 extern int g_entity_id_field;
-extern float g_color_scale;
+extern const float g_color_scale;
 extern const float g_const_0_0;
 
 unsigned short* gm_ff_Objekt(int, int, int, ...);
