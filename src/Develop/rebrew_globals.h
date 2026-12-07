@@ -6,6 +6,8 @@
 #ifndef REBREW_GLOBALS_H
 #define REBREW_GLOBALS_H
 
+#include "rebrew_types.h"
+
 /* .data */
 /* Server keeps three log levels; the client (GOLDTL/GOLD) keeps twelve.
  * Sizes differ genuinely per target; see error-contract-evidence. */
@@ -159,7 +161,7 @@ extern unsigned int g_max_pool_alloc_size; /* 0x11766448, max pool allocation si
 extern void * _crtheap; /* 0x1176644C, process heap handle */
 extern int __active_heap; /* 0x11766450, allocator mode: 3=pool, 2=block */
 extern void * __pioinfo[0x40]; /* 0x11766460, LIBCMT COMMON ___pioinfo, 64 ioinfo block pointers */
-extern int _nfile; /* 0x11766560, CRT file-handle count (init 0x20, bounds-checked) */
+extern int __nfile; /* 0x11766560, CRT file-handle count (init 0x20, bounds-checked) */
 extern void ** __piob; /* 0x11766564, LIBCMT COMMON ___piob, per-handle file table - __flsall/_fcloseall walk this */
 extern int __nstream; /* 0x11767580, tracked-block (stream) table count */
 extern void * _acmdln; /* 0x11767584, GetCommandLineA result */
@@ -175,10 +177,8 @@ extern char g_dynamic_entities[]; /* 0x1009ACA2 */
 extern int g_some_limit; /* 0x1009ACFC */
 extern char* g_slot_array; /* 0x1009B770 */
 extern unsigned int g_entity_slot_table[]; /* 0x100A8C94 */
-extern unsigned int g_download_total_size; /* 0x101DEAC0 */
-extern unsigned int srv_DownloadReceivedBytes; /* 0x101DEAC4 */
-extern unsigned int g_download_slots[8]; /* 0x101DEAC8 */
-extern unsigned int g_download_buffer; /* 0x101DEAE8 */
+/* Download fields are views of srv_DownloadState (download_state.h);
+ * declare the backing object there, not these alias names here. */
 extern unsigned int g_player_slot_field; /* 0x101DEB14 */
 extern unsigned int g_player_slot_overflow; /* 0x114FFE20, overflow slot */
 extern int g_list_head; /* 0x117640C4 */

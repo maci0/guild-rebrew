@@ -58,7 +58,7 @@ extern int g_cmdline_parsed; /* 0x11767590, cmdline/env parsed flag */
 
 extern struct _RTL_CRITICAL_SECTION *locktable[0x30]; /* 48 entries, cleanup bound 0x10031b6c. */
 
-
+/* CRT declarations above mirror rebrew_globals.h; keep both in step. */
 /* Address labels for native storage; metadata carries complete extents. */
 
 #endif /* CRT_GLOBALS_H */

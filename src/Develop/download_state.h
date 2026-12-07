@@ -9,6 +9,9 @@ struct DOWNLOAD_STATE {
     unsigned int buffer;
 };
 extern struct DOWNLOAD_STATE srv_DownloadState;
+/* Field views of srv_DownloadState; names match the alias rows in
+ * rebrew-data.toml.  Do not also declare them as externs (see
+ * rebrew_globals.h): the macros would rewrite those declarations. */
 #define g_download_total_size srv_DownloadState.total_size
 #define srv_DownloadReceivedBytes srv_DownloadState.received
 #define g_download_slots srv_DownloadState.slots
