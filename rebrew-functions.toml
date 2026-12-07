@@ -659662,12 +659662,12 @@ changed_at = "2026-10-19T22:50:52.638732+00:00"
 updated_by = "test"
 ["GOLDTL.0x00414fb0"]
 size = 416
-file = "src/Develop/DieGildeAddOn/game/d3_CreateFlightAnimation.c"
+file = "src/Develop/Units/d3/d3_CreateFlightAnimation.c"
 symbol = "_d3_CreateFlightAnimation"
 name = "d3_CreateFlightAnimation"
 kind = "FUNCTION"
 updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_at = "2026-12-07T19:13:03+00:00"
 status = "SIZE_MISMATCH"
 blocker = "C89 body is faithful (frames[64] FRAME 0x58 array, 12-byte FLAGS passed by value, fcn_00455350/fcn_004339e0 calls, per-frame pos/rot offset fixups, quotient, terminator, frame-pointer pragma because reference keeps an EBP frame). Byte match stops at the two alignment-prefixed memset sites (0x414fbe-0x415020): reference lowers memset to lea ecx,[edi+edi*2]/and ecx,3/sub ebx,ecx/rep stosb/stosd/stosb, while this toolchain (msvc-6.0-sp5-pp, /O2 /Gd) emits a direct rep stosd for the same C memset. Known codegen wall, docs/codegen-walls.md section 6b; same defect on unreversed sibling fcn_00412b10. Object 283B vs target 416B, 16/416 bytes matched, 1 reloc."
 blocker_delta = 133
@@ -968736,7 +968736,7 @@ new_status = "NEAR_MATCHING"
 changed_at = "2026-12-04T03:18:45.259405+00:00"
 updated_by = "test"
 ["GOLDDE.0x00413560"]
-file = "src/Develop/DieGildeAddOn/game/d3_CreateFlightAnimation.c"
+file = "src/Develop/Units/d3/d3_CreateFlightAnimation.c"
 name = "d3_CreateFlightAnimation"
 kind = "FUNCTION"
 symbol = "_d3_CreateFlightAnimation"
@@ -968744,8 +968744,8 @@ size = 416
 blocker = "Shared definition; GOLDTL blocker of the same definition applies: C89 body is faithful (frames[64] FRAME 0x58 array, 12-byte FLAGS passed by value, fcn_00455350/fcn_004339e0 calls, per-frame pos/rot offset fixups, quotient, terminator, frame-pointer pragma because reference keeps an EBP frame). Byte match stops at the two alignment-prefixed memset sites (0x414fbe-0x415020): reference lowers memset to lea ecx,[edi+edi*2]/and ecx,3/sub ebx,ecx/rep stosb/stosd/stosb, while this toolchain (msvc-6.0-sp5-pp, /O2 /Gd) emits a direct rep stosd for the same C memset. Known codegen wall, docs/codegen-walls.md section 6b; same defect on unreversed sibling fcn_00412b10. Object 283B vs target 416B, 16/416 bytes matched, 1 reloc."
 status = "SIZE_MISMATCH"
 similarity = 71.91011235955057
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-07T19:13:03+00:00"
 
 ["GOLDDE.0x00413560".verification]
 source_hash = "7dfbbeb10c5771229e2e68811e1f44133eecbd0d81591d13be249b0527f0d52f"
