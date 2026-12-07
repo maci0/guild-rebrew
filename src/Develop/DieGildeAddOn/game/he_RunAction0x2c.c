@@ -115,7 +115,7 @@ void he_RunAction0x2c(char* action)
 		msg[0x30] =
 			((((HE_ACTION_RECORD*) action)->f_c0 != -1) + 5);
 		*(int*) (msg + 0x40) = ((HE_ACTION_RECORD*) action)->f_b8;
-		*(int*) (msg + 0x18) = gm_GameTime;
+		*(int*) (msg + 0x18) = *(int*) &gm_GameTime;
 		msg[8] = 2;
 		msg[0x26] = 0xa2;
 		*(int*) (msg + 0x14) = -1;
