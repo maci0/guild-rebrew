@@ -52,8 +52,8 @@ typedef struct Terrain {
     Cell cells[8][8];
 } Terrain;
 
-extern Camera *g_6b8014;
-extern Device *g_6b5de0;
+#include "Develop/Units/d3/d3_camera.h"
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 float *__stdcall fcn_005ec410(float *, float, float, float);
 float *__stdcall fcn_005eb970(float *, float *, float *);
 void __cdecl d3_SetRenderMaterialState(unsigned char, unsigned char, int, unsigned char, unsigned char);
@@ -70,20 +70,20 @@ void __cdecl d3_RenderFloorTerrain(Terrain *terrain)
     int cols;
     Mesh *mesh;
 
-    if (g_6b8014 == 0)
+    if (d3_ActiveCamera == 0)
         return;
 
-    fcn_005ec410(matrix, terrain->pos[0] - g_6b8014->pos[0],
-                         terrain->pos[1] - g_6b8014->pos[1],
-                         terrain->pos[2] - g_6b8014->pos[2]);
-    fcn_005eb970(matrix, matrix, g_6b8014->matrix);
-    g_6b5de0->v->set_transform(g_6b5de0, 0x100, matrix);
+    fcn_005ec410(matrix, terrain->pos[0] - ((Camera *)d3_ActiveCamera)->pos[0],
+                         terrain->pos[1] - ((Camera *)d3_ActiveCamera)->pos[1],
+                         terrain->pos[2] - ((Camera *)d3_ActiveCamera)->pos[2]);
+    fcn_005eb970(matrix, matrix, ((Camera *)d3_ActiveCamera)->matrix);
+    ((Device *)d3_Direct3DDevice8)->v->set_transform(((Device *)d3_Direct3DDevice8), 0x100, matrix);
     d3_SetRenderMaterialState(0xff, 0, 0, 0, 0);
 
     for (offset = 0; offset < 8; ++offset) {
         texture = terrain->textures[offset];
         if (texture != 0) {
-            g_6b5de0->v->set_texture(g_6b5de0, 0, texture->handle);
+            ((Device *)d3_Direct3DDevice8)->v->set_texture(((Device *)d3_Direct3DDevice8), 0, texture->handle);
             for (rows = 0; rows < 8; ++rows) {
                 for (cols = 0; cols < 8; ++cols) {
                     cell = &terrain->cells[rows][cols];
@@ -97,14 +97,14 @@ void __cdecl d3_RenderFloorTerrain(Terrain *terrain)
         }
     }
 
-    g_6b5de0->v->set_state(g_6b5de0, 0x1b, 1);
-    g_6b5de0->v->set_state(g_6b5de0, 0x8d, 1);
-    g_6b5de0->v->set_state(g_6b5de0, 0x13, 5);
+    ((Device *)d3_Direct3DDevice8)->v->set_state(((Device *)d3_Direct3DDevice8), 0x1b, 1);
+    ((Device *)d3_Direct3DDevice8)->v->set_state(((Device *)d3_Direct3DDevice8), 0x8d, 1);
+    ((Device *)d3_Direct3DDevice8)->v->set_state(((Device *)d3_Direct3DDevice8), 0x13, 5);
 
     for (offset = 0; offset < 8; ++offset) {
         texture = terrain->textures[offset];
         if (texture != 0) {
-            g_6b5de0->v->set_texture(g_6b5de0, 0, texture->handle);
+            ((Device *)d3_Direct3DDevice8)->v->set_texture(((Device *)d3_Direct3DDevice8), 0, texture->handle);
             for (rows = 0; rows < 8; ++rows) {
                 for (cols = 0; cols < 8; ++cols) {
                     cell = &terrain->cells[rows][cols];
@@ -119,8 +119,8 @@ void __cdecl d3_RenderFloorTerrain(Terrain *terrain)
         }
     }
 
-    g_6b5de0->v->set_state(g_6b5de0, 0xe, 0);
-    g_6b5de0->v->set_state(g_6b5de0, 0x14, 2);
+    ((Device *)d3_Direct3DDevice8)->v->set_state(((Device *)d3_Direct3DDevice8), 0xe, 0);
+    ((Device *)d3_Direct3DDevice8)->v->set_state(((Device *)d3_Direct3DDevice8), 0x14, 2);
 
     {
         unsigned offset_third;
@@ -133,7 +133,7 @@ void __cdecl d3_RenderFloorTerrain(Terrain *terrain)
         for (offset_third = 0; offset_third < 8; ++offset_third) {
             texture_third = terrain->textures[offset_third];
             if (texture_third != 0) {
-                g_6b5de0->v->set_texture(g_6b5de0, 0, texture_third->handle);
+                ((Device *)d3_Direct3DDevice8)->v->set_texture(((Device *)d3_Direct3DDevice8), 0, texture_third->handle);
                 for (rows_third = 0; rows_third < 8; ++rows_third) {
                     for (cols_third = 0; cols_third < 8; ++cols_third) {
                         cell_third = &terrain->cells[rows_third][cols_third];
@@ -154,9 +154,9 @@ void __cdecl d3_RenderFloorTerrain(Terrain *terrain)
         }
     }
 
-    g_6b5de0->v->set_state(g_6b5de0, 0x1b, 0);
-    g_6b5de0->v->set_state(g_6b5de0, 0x13, 2);
-    g_6b5de0->v->set_state(g_6b5de0, 0x14, 1);
-    g_6b5de0->v->set_state(g_6b5de0, 0x8d, 0);
-    g_6b5de0->v->set_state(g_6b5de0, 0xe, 1);
+    ((Device *)d3_Direct3DDevice8)->v->set_state(((Device *)d3_Direct3DDevice8), 0x1b, 0);
+    ((Device *)d3_Direct3DDevice8)->v->set_state(((Device *)d3_Direct3DDevice8), 0x13, 2);
+    ((Device *)d3_Direct3DDevice8)->v->set_state(((Device *)d3_Direct3DDevice8), 0x14, 1);
+    ((Device *)d3_Direct3DDevice8)->v->set_state(((Device *)d3_Direct3DDevice8), 0x8d, 0);
+    ((Device *)d3_Direct3DDevice8)->v->set_state(((Device *)d3_Direct3DDevice8), 0xe, 1);
 }

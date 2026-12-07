@@ -38593,3 +38593,7 @@ Verification included 87 passing project tests, a fresh Gold cutscene RELOC verd
 ## 2026-12-07: pin Rebrew 6.116.0
 
 Updated the dependency and wheel URL at the maintainer's request. The regenerated lockfile resolves Rebrew 6.116.0. The frozen environment reports that version and the instruction refresh found no drift.
+
+## 2026-12-07: retain named client data operands during consolidation
+
+Kept the typed alchemy command from main. Reused the canonical camera, Direct3D device and projection names in the incoming renderer and raycast bodies. Verified both bodies as RELOC in GoldTL and German, and both alchemy bindings as NEAR_MATCHING. Decision owner is the repository maintainer. Receipts are in .scratch/pr19-canonical-*.json.
