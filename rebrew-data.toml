@@ -3879,9 +3879,10 @@ kind = "GLOBAL"
 type = "int[]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-07T09:35:53+00:00"
+updated_at = "2026-12-07T22:35:57+00:00"
 storage_kind = "alias"
 backing = "txt_TextBanks"
+note = "Interior int view of txt_TextBanks (0x01431fc0) at offset 104; accessed as index*29; complete extent unresolved, no separate allocation."
 
 ["GOLD.0x01432028".verification]
 status = "DISPLACED"
@@ -4009,10 +4010,11 @@ kind = "GLOBAL"
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T23:55:41+00:00"
+updated_at = "2026-12-07T22:38:09+00:00"
 storage_kind = "alias"
 backing = "txt_TextEntries"
 note = " Native text-pointer table view: backing txt_TextEntries, byte offset 0x10478. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
+size = 4
 
 ["GOLD.0x0144a638".verification]
 status = "DISPLACED"
@@ -7219,10 +7221,11 @@ kind = "GLOBAL"
 type = "char[]"
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-07T21:55:04+00:00"
+updated_at = "2026-12-07T22:36:02+00:00"
 storage_kind = "alias"
 backing = "gm_EntitySlotTable"
 size = 4
+note = "Interior view of gm_EntitySlotTable (0x007f4ca0) at offset 4; char[], 4 bytes; no separate allocation."
 
 ["GOLDTL.0x007f4ca4".verification]
 status = "DISPLACED"
@@ -7239,10 +7242,11 @@ kind = "GLOBAL"
 type = "char[]"
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-07T21:55:04+00:00"
+updated_at = "2026-12-07T22:36:02+00:00"
 storage_kind = "alias"
 backing = "gm_EntitySlotTable"
 size = 2
+note = "Interior view of gm_EntitySlotTable (0x007f4ca0) at offset 10; char[], 2 bytes; no separate allocation."
 
 ["GOLDTL.0x007f4caa".verification]
 status = "DISPLACED"
@@ -7259,10 +7263,11 @@ kind = "GLOBAL"
 type = "char[]"
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-07T21:55:04+00:00"
+updated_at = "2026-12-07T22:36:02+00:00"
 storage_kind = "alias"
 backing = "gm_EntitySlotTable"
 size = 4
+note = "Interior view of gm_EntitySlotTable (0x007f4ca0) at offset 32; char[], 4 bytes; no separate allocation."
 
 ["GOLDTL.0x007f4cc0".verification]
 status = "DISPLACED"
@@ -7279,9 +7284,10 @@ kind = "GLOBAL"
 type = "char[]"
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-07T21:55:04+00:00"
+updated_at = "2026-12-07T22:36:02+00:00"
 storage_kind = "alias"
 backing = "gm_EntitySlotTable"
+note = "Interior char view of gm_EntitySlotTable (0x007f4ca0) at offset 48; per-record name field at 0x21c stride; complete extent unresolved, no separate allocation."
 
 ["GOLDTL.0x007f4cd0".verification]
 status = "DISPLACED"
@@ -7890,9 +7896,10 @@ kind = "GLOBAL"
 type = "int[]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-07T09:35:59+00:00"
+updated_at = "2026-12-07T22:36:02+00:00"
 storage_kind = "alias"
 backing = "txt_TextBanks"
+note = "Interior int view of txt_TextBanks (0x0149d120) at offset 104; accessed as index*29; complete extent unresolved, no separate allocation."
 
 ["GOLDTL.0x0149d188".verification]
 status = "DISPLACED"
@@ -7909,10 +7916,11 @@ kind = "GLOBAL"
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T23:55:41+00:00"
+updated_at = "2026-12-07T22:38:14+00:00"
 storage_kind = "alias"
 backing = "txt_TextEntries"
 note = " Native text-pointer table view: backing txt_TextEntries, byte offset 0xffdc. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
+size = 4
 
 ["GOLDTL.0x014b52fc".verification]
 status = "DISPLACED"
@@ -7929,10 +7937,11 @@ kind = "GLOBAL"
 type = "int"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T23:55:41+00:00"
+updated_at = "2026-12-07T22:38:14+00:00"
 storage_kind = "alias"
 backing = "txt_TextEntries"
 note = " Native text-pointer table view: backing txt_TextEntries, byte offset 0x10478. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
+size = 4
 
 ["GOLDTL.0x014b5798".verification]
 status = "DISPLACED"
@@ -20743,11 +20752,12 @@ kind = "GLOBAL"
 type = "unsigned int[8]"
 size = 32
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-11-26T11:38:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T22:36:08+00:00"
 storage_kind = "alias"
 backing = "srv_DownloadState"
 status = "EXACT"
+note = "Interior view of srv_DownloadState (0x101deac0) at offset 8; unsigned int[8], 32 bytes; no separate allocation."
 
 ["SERVER.0x101deac8".verification]
 status = "EXACT"
@@ -20765,11 +20775,12 @@ kind = "GLOBAL"
 type = "unsigned int"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-11-26T11:38:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T22:36:08+00:00"
 storage_kind = "alias"
 backing = "srv_DownloadState"
 status = "EXACT"
+note = "Interior view of srv_DownloadState (0x101deac0) at offset 40; unsigned int, 4 bytes; no separate allocation."
 
 ["SERVER.0x101deae8".verification]
 status = "EXACT"
@@ -21132,12 +21143,13 @@ kind = "DATA"
 type = "char[8]"
 size = 8
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-07T16:01:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T22:36:08+00:00"
 storage_kind = "alias"
 backing = "m_AllocRoot"
 link_symbol = "_g_gap_117640a8"
 status = "EXACT"
+note = "Interior view of m_AllocRoot (0x117640a0) at offset 8; char[8], 8 bytes; no separate allocation."
 
 ["SERVER.0x117640a8".verification]
 status = "EXACT"
@@ -21155,11 +21167,12 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-07T16:01:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T22:36:08+00:00"
 storage_kind = "alias"
 backing = "m_AllocRoot"
 status = "EXACT"
+note = "Interior view of m_AllocRoot (0x117640a0) at offset 16; int, 4 bytes; no separate allocation."
 
 ["SERVER.0x117640b0".verification]
 status = "EXACT"
@@ -21177,11 +21190,12 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-07T16:01:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T22:36:08+00:00"
 storage_kind = "alias"
 backing = "m_AllocRoot"
 status = "EXACT"
+note = "Interior view of m_AllocRoot (0x117640a0) at offset 20; int, 4 bytes; no separate allocation."
 
 ["SERVER.0x117640b4".verification]
 status = "EXACT"
@@ -21199,11 +21213,12 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-07T16:01:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T22:36:08+00:00"
 storage_kind = "alias"
 backing = "m_AllocRoot"
 status = "EXACT"
+note = "Interior view of m_AllocRoot (0x117640a0) at offset 24; int, 4 bytes; no separate allocation."
 
 ["SERVER.0x117640b8".verification]
 status = "EXACT"
@@ -21221,11 +21236,12 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-07T16:01:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T22:36:08+00:00"
 storage_kind = "alias"
 backing = "m_AllocRoot"
 status = "EXACT"
+note = "Interior view of m_AllocRoot (0x117640a0) at offset 28; int, 4 bytes; no separate allocation."
 
 ["SERVER.0x117640bc".verification]
 status = "EXACT"
@@ -21243,11 +21259,12 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-07T16:01:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T22:36:08+00:00"
 storage_kind = "alias"
 backing = "m_AllocRoot"
 status = "EXACT"
+note = "Interior view of m_AllocRoot (0x117640a0) at offset 32; int, 4 bytes; no separate allocation."
 
 ["SERVER.0x117640c0".verification]
 status = "EXACT"
@@ -21265,11 +21282,12 @@ kind = "GLOBAL"
 type = "struct ALLOC_GROUP_NODE*"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-12-07T16:01:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T22:36:08+00:00"
 storage_kind = "alias"
 backing = "m_AllocRoot"
 status = "EXACT"
+note = "Interior view of m_AllocRoot (0x117640a0) at offset 36; struct ALLOC_GROUP_NODE*, 4 bytes; no separate allocation."
 
 ["SERVER.0x117640c4".verification]
 status = "EXACT"
@@ -25365,9 +25383,10 @@ section = ".data"
 file = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
 note = "Type conflict canonicalized: majority .c declaration 'char *' (3 of 4 .c files). Native text-pointer table view: backing txt_TextEntries, byte offset 0x6908. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
 updated_by = "data"
-updated_at = "2026-12-07T21:55:04+00:00"
+updated_at = "2026-12-07T22:38:14+00:00"
 storage_kind = "alias"
 backing = "txt_TextEntries"
+size = 4
 
 ["GOLDTL.0x014abc28".verification]
 status = "DISPLACED"
@@ -25504,8 +25523,9 @@ name = "d3_SavedCameraPos"
 section = ".bss"
 file = "src/Develop/Units/d3/d3_SetCameraHeightFraction.c"
 note = "Type conflict canonicalized: majority .c declaration 'float[3]' (8 of 10 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:28:28+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T22:37:53+00:00"
+size = 12
 
 ["GOLDTL.0x007e3a40".verification]
 status = "DISPLACED"
@@ -25520,11 +25540,12 @@ type = "float"
 name = "d3_SavedCameraPosY"
 section = ".bss"
 file = "src/Develop/Units/d3/d3_SetCameraHeightFraction.c"
-note = "Type conflict canonicalized: majority .c declaration 'float' (4 of 5 .c files)."
+note = "Interior float view of d3_SavedCameraPos (0x007e3a40) at offset 4; 4 bytes; backing float[3], no separate allocation."
 updated_by = "data"
-updated_at = "2026-12-07T12:04:11+00:00"
+updated_at = "2026-12-07T22:37:53+00:00"
 storage_kind = "alias"
 backing = "d3_SavedCameraPos"
+size = 4
 
 ["GOLDTL.0x007e3a44".verification]
 status = "DISPLACED"
@@ -25539,11 +25560,12 @@ type = "float"
 name = "d3_SavedCameraPosZ"
 section = ".bss"
 file = "src/Develop/Units/d3/d3_SetCameraHeightFraction.c"
-note = "Type conflict canonicalized: majority .c declaration 'float' (4 of 5 .c files)."
+note = "Interior float view of d3_SavedCameraPos (0x007e3a40) at offset 8; 4 bytes; backing float[3], no separate allocation."
 updated_by = "data"
-updated_at = "2026-12-07T12:04:11+00:00"
+updated_at = "2026-12-07T22:37:53+00:00"
 storage_kind = "alias"
 backing = "d3_SavedCameraPos"
+size = 4
 
 ["GOLDTL.0x007e3a48".verification]
 status = "DISPLACED"
@@ -25559,8 +25581,9 @@ name = "d3_CameraTargetRotation"
 section = ".bss"
 file = "src/Develop/Units/d3/d3_SetCameraHeightFraction.c"
 note = "Type conflict canonicalized: majority .c declaration 'float[3]' (8 of 10 .c files)."
-updated_by = "rehome"
-updated_at = "2026-11-27T16:10:23+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T22:37:53+00:00"
+size = 12
 
 ["GOLDTL.0x007e3a50".verification]
 status = "DISPLACED"
@@ -25575,11 +25598,12 @@ type = "float"
 name = "d3_CameraTargetRotY"
 section = ".bss"
 file = "src/Develop/Units/d3/d3_SetCameraHeightFraction.c"
-note = "Type conflict canonicalized: majority .c declaration 'float' (4 of 5 .c files)."
+note = "Interior float view of d3_CameraTargetRotation (0x007e3a50) at offset 4; 4 bytes; backing float[3], no separate allocation."
 updated_by = "data"
-updated_at = "2026-12-07T12:04:11+00:00"
+updated_at = "2026-12-07T22:37:53+00:00"
 storage_kind = "alias"
 backing = "d3_CameraTargetRotation"
+size = 4
 
 ["GOLDTL.0x007e3a54".verification]
 status = "DISPLACED"
@@ -25594,11 +25618,12 @@ type = "float"
 name = "d3_CameraTargetRotZ"
 section = ".bss"
 file = "src/Develop/Units/d3/d3_SetCameraHeightFraction.c"
-note = "Type conflict canonicalized: majority .c declaration 'float' (4 of 5 .c files)."
+note = "Interior float view of d3_CameraTargetRotation (0x007e3a50) at offset 8; 4 bytes; backing float[3], no separate allocation."
 updated_by = "data"
-updated_at = "2026-12-07T12:04:11+00:00"
+updated_at = "2026-12-07T22:37:53+00:00"
 storage_kind = "alias"
 backing = "d3_CameraTargetRotation"
+size = 4
 
 ["GOLDTL.0x007e3a58".verification]
 status = "DISPLACED"
@@ -25972,9 +25997,10 @@ section = ".data"
 file = "src/Develop/DieGildeAddOn/game/gm_ObjSabotageBuildingHealth.c"
 note = "Type conflict canonicalized: majority .c declaration 'char *' (2 of 3 .c files). Native text-pointer table view: backing txt_TextEntries, byte offset 0x26c. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
 updated_by = "data"
-updated_at = "2026-12-07T21:55:04+00:00"
+updated_at = "2026-12-07T22:38:14+00:00"
 storage_kind = "alias"
 backing = "txt_TextEntries"
+size = 4
 
 ["GOLDTL.0x014a558c".verification]
 status = "DISPLACED"
@@ -26110,9 +26136,10 @@ section = ".bss"
 file = "src/Develop/Units/d2.v1/d2_Open.c"
 note = "Type conflict resolved from source usage evidence: assigned (char*) m_alloc(); freed via m_FreeTracked."
 updated_by = "data"
-updated_at = "2026-12-07T12:04:11+00:00"
+updated_at = "2026-12-07T22:37:53+00:00"
 storage_kind = "alias"
 backing = "d2_DirtyRectBuffers"
+size = 4
 
 ["GOLDTL.0x00772580".verification]
 status = "DISPLACED"
@@ -26214,9 +26241,10 @@ section = ".data"
 file = "src/Develop/Units/d2.v1/d2_PopulateNetLobbyPlayerList.c"
 note = "Type conflict resolved from source usage evidence: passed to sprintf %s as a string. Native text-pointer table view: backing txt_TextEntries, byte offset 0x454. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
 updated_by = "data"
-updated_at = "2026-12-07T21:55:04+00:00"
+updated_at = "2026-12-07T22:38:14+00:00"
 storage_kind = "alias"
 backing = "txt_TextEntries"
+size = 4
 
 ["GOLDTL.0x014a5774".verification]
 status = "DISPLACED"
@@ -26233,9 +26261,10 @@ section = ".data"
 file = "src/Develop/Units/d2.v1/d2_PopulateNetLobbyPlayerList.c"
 note = "Type conflict resolved from source usage evidence: passed to sprintf %s as a string. Native text-pointer table view: backing txt_TextEntries, byte offset 0x47c. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
 updated_by = "data"
-updated_at = "2026-12-07T21:55:04+00:00"
+updated_at = "2026-12-07T22:38:14+00:00"
 storage_kind = "alias"
 backing = "txt_TextEntries"
+size = 4
 
 ["GOLDTL.0x014a579c".verification]
 status = "DISPLACED"
@@ -26393,8 +26422,9 @@ name = "d2_DirtyRectBuffers"
 section = ".bss"
 file = "src/Develop/Units/d2.v1/d2_AddClippedDirtyRect.c"
 note = "Type conflict resolved from source usage evidence: indexed g_77257c[i][n].x struct fields."
-updated_by = "rename"
-updated_at = "2026-11-28T12:12:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T22:37:53+00:00"
+size = 8
 
 ["GOLDTL.0x0077257c".verification]
 status = "DISPLACED"
@@ -27024,7 +27054,8 @@ size = 1
 section = ".data"
 kind = "GLOBAL"
 updated_by = "data"
-updated_at = "2026-11-25T23:46:18+00:00"
+updated_at = "2026-12-07T22:35:57+00:00"
+note = "Interior view of g_slot_table (0x00770b80) at offset 2; char[1], 1 bytes; no separate allocation."
 
 ["GOLDTL.0x00664260"]
 type = "GM_TORTURE_MULTIPLIER[7]"
@@ -29079,6 +29110,9 @@ kind = "GLOBAL"
 name = "d3_CameraTargetRotation"
 type = "float[3]"
 section = ".data"
+size = 12
+updated_by = "data"
+updated_at = "2026-12-07T22:37:58+00:00"
 
 ["GOLD.0x0075fb94"]
 kind = "GLOBAL"
@@ -29088,7 +29122,9 @@ section = ".data"
 storage_kind = "alias"
 backing = "d3_CameraTargetRotation"
 updated_by = "data"
-updated_at = "2026-12-03T09:17:34+00:00"
+updated_at = "2026-12-07T22:35:57+00:00"
+size = 4
+note = "Interior float view of d3_CameraTargetRotation (0x0075fb90) at offset 4; 4 bytes; backing float[3], no separate allocation."
 
 ["GOLD.0x0075fb98"]
 kind = "GLOBAL"
@@ -29098,13 +29134,18 @@ section = ".data"
 storage_kind = "alias"
 backing = "d3_CameraTargetRotation"
 updated_by = "data"
-updated_at = "2026-12-03T09:17:35+00:00"
+updated_at = "2026-12-07T22:35:57+00:00"
+size = 4
+note = "Interior float view of d3_CameraTargetRotation (0x0075fb90) at offset 8; 4 bytes; backing float[3], no separate allocation."
 
 ["GOLD.0x0075fb80"]
 kind = "GLOBAL"
 name = "d3_SavedCameraPos"
 type = "float[3]"
 section = ".data"
+size = 12
+updated_by = "data"
+updated_at = "2026-12-07T22:37:58+00:00"
 
 ["GOLD.0x0075fb84"]
 kind = "GLOBAL"
@@ -29114,7 +29155,9 @@ section = ".data"
 storage_kind = "alias"
 backing = "d3_SavedCameraPos"
 updated_by = "data"
-updated_at = "2026-12-03T09:17:31+00:00"
+updated_at = "2026-12-07T22:35:57+00:00"
+size = 4
+note = "Interior float view of d3_SavedCameraPos (0x0075fb80) at offset 4; 4 bytes; backing float[3], no separate allocation."
 
 ["GOLD.0x0075fb88"]
 kind = "GLOBAL"
@@ -29124,7 +29167,9 @@ section = ".data"
 storage_kind = "alias"
 backing = "d3_SavedCameraPos"
 updated_by = "data"
-updated_at = "2026-12-03T09:17:32+00:00"
+updated_at = "2026-12-07T22:35:57+00:00"
+size = 4
+note = "Interior float view of d3_SavedCameraPos (0x0075fb80) at offset 8; 4 bytes; backing float[3], no separate allocation."
 
 ["GOLD.0x007662c0"]
 kind = "GLOBAL"
@@ -29241,7 +29286,8 @@ storage_kind = "alias"
 backing = "txt_TextEntries"
 note = " Native text-pointer table view: backing txt_TextEntries, byte offset 0xffdc. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
 updated_by = "data"
-updated_at = "2026-12-04T23:55:41+00:00"
+updated_at = "2026-12-07T22:38:09+00:00"
+size = 4
 
 ["GOLD.0x006f267c"]
 kind = "GLOBAL"
@@ -29288,7 +29334,8 @@ storage_kind = "alias"
 backing = "txt_TextEntries"
 note = " Native text-pointer table view: backing txt_TextEntries, byte offset 0x26c. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
 updated_by = "data"
-updated_at = "2026-12-04T23:55:41+00:00"
+updated_at = "2026-12-07T22:38:09+00:00"
+size = 4
 
 ["GOLD.0x006f3600"]
 kind = "GLOBAL"
@@ -30112,7 +30159,8 @@ section = ".data"
 storage_kind = "alias"
 backing = "txt_TextBanks"
 updated_by = "data"
-updated_at = "2026-12-07T09:36:35+00:00"
+updated_at = "2026-12-07T22:36:13+00:00"
+note = "Interior int view of txt_TextBanks (0x01442080) at offset 104; accessed as index*29; complete extent unresolved, no separate allocation."
 
 ["GOLDDE.0x006612c8"]
 kind = "GLOBAL"
@@ -30594,7 +30642,8 @@ storage_kind = "alias"
 backing = "gm_EntitySlotTable"
 size = 2
 updated_by = "data"
-updated_at = "2026-12-07T14:02:28+00:00"
+updated_at = "2026-12-07T22:36:13+00:00"
+note = "Interior view of gm_EntitySlotTable (0x0079cd40) at offset 2; 2-byte kind element indexed per 0x21c record; no separate allocation."
 
 ["GOLDDE.0x00fb2c00"]
 kind = "GLOBAL"
@@ -30693,7 +30742,8 @@ storage_kind = "alias"
 backing = "gm_EntitySlotTable"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-07T14:02:28+00:00"
+updated_at = "2026-12-07T22:36:13+00:00"
+note = "Interior view of gm_EntitySlotTable (0x0079cd40) at offset 4; char[], 4 bytes; no separate allocation."
 
 ["GOLDDE.0x00629100"]
 kind = "GLOBAL"
@@ -31576,6 +31626,9 @@ kind = "GLOBAL"
 name = "d3_CameraTargetRotation"
 type = "float[3]"
 section = ".data"
+size = 12
+updated_by = "data"
+updated_at = "2026-12-07T22:38:04+00:00"
 
 ["GOLDDE.0x0078bd54"]
 kind = "GLOBAL"
@@ -31585,7 +31638,9 @@ section = ".data"
 storage_kind = "alias"
 backing = "d3_CameraTargetRotation"
 updated_by = "data"
-updated_at = "2026-12-03T09:17:38+00:00"
+updated_at = "2026-12-07T22:36:13+00:00"
+size = 4
+note = "Interior float view of d3_CameraTargetRotation (0x0078bd50) at offset 4; 4 bytes; backing float[3], no separate allocation."
 
 ["GOLDDE.0x0078bd58"]
 kind = "GLOBAL"
@@ -31595,13 +31650,18 @@ section = ".data"
 storage_kind = "alias"
 backing = "d3_CameraTargetRotation"
 updated_by = "data"
-updated_at = "2026-12-03T09:17:39+00:00"
+updated_at = "2026-12-07T22:36:13+00:00"
+size = 4
+note = "Interior float view of d3_CameraTargetRotation (0x0078bd50) at offset 8; 4 bytes; backing float[3], no separate allocation."
 
 ["GOLDDE.0x0078bd40"]
 kind = "GLOBAL"
 name = "d3_SavedCameraPos"
 type = "float[3]"
 section = ".data"
+size = 12
+updated_by = "data"
+updated_at = "2026-12-07T22:38:04+00:00"
 
 ["GOLDDE.0x0078bd44"]
 kind = "GLOBAL"
@@ -31611,7 +31671,9 @@ section = ".data"
 storage_kind = "alias"
 backing = "d3_SavedCameraPos"
 updated_by = "data"
-updated_at = "2026-12-03T09:17:36+00:00"
+updated_at = "2026-12-07T22:36:13+00:00"
+size = 4
+note = "Interior float view of d3_SavedCameraPos (0x0078bd40) at offset 4; 4 bytes; backing float[3], no separate allocation."
 
 ["GOLDDE.0x0078bd48"]
 kind = "GLOBAL"
@@ -31621,7 +31683,9 @@ section = ".data"
 storage_kind = "alias"
 backing = "d3_SavedCameraPos"
 updated_by = "data"
-updated_at = "2026-12-03T09:17:37+00:00"
+updated_at = "2026-12-07T22:36:13+00:00"
+size = 4
+note = "Interior float view of d3_SavedCameraPos (0x0078bd40) at offset 8; 4 bytes; backing float[3], no separate allocation."
 
 ["GOLDDE.0x00792480"]
 kind = "GLOBAL"
@@ -31773,7 +31837,8 @@ storage_kind = "alias"
 backing = "txt_TextEntries"
 note = " Native text-pointer table view: backing txt_TextEntries, byte offset 0xffdc. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
 updated_by = "data"
-updated_at = "2026-12-04T23:55:41+00:00"
+updated_at = "2026-12-07T22:38:20+00:00"
+size = 4
 
 ["GOLDDE.0x00653838"]
 kind = "GLOBAL"
@@ -31881,7 +31946,8 @@ storage_kind = "alias"
 backing = "txt_TextEntries"
 note = " Native text-pointer table view: backing txt_TextEntries, byte offset 0x6908. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
 updated_by = "data"
-updated_at = "2026-12-04T23:55:41+00:00"
+updated_at = "2026-12-07T22:38:20+00:00"
+size = 4
 
 ["GOLDDE.0x006556d0"]
 kind = "GLOBAL"
@@ -31904,7 +31970,8 @@ storage_kind = "alias"
 backing = "txt_TextEntries"
 note = " Native text-pointer table view: backing txt_TextEntries, byte offset 0x26c. No independent native allocation; existing declarations/scaffold symbols do not establish separate ownership."
 updated_by = "data"
-updated_at = "2026-12-04T23:55:41+00:00"
+updated_at = "2026-12-07T22:38:20+00:00"
+size = 4
 
 ["GOLDDE.0x0071f784"]
 kind = "GLOBAL"
@@ -38803,9 +38870,10 @@ name = "g_entity_type_bytes"
 size = 1
 section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-07T21:55:04+00:00"
+updated_at = "2026-12-07T22:36:02+00:00"
 storage_kind = "alias"
 backing = "gm_EntitySlotTable"
+note = "Interior view of gm_EntitySlotTable (0x007f4ca0) at offset 356; unsigned char[1], 1 bytes; no separate allocation."
 
 ["GOLDTL.0x009b0000"]
 type = "int"
@@ -52978,9 +53046,10 @@ name = "g_entity_type_bytes"
 size = 1
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-07T14:04:14+00:00"
+updated_at = "2026-12-07T22:36:13+00:00"
 storage_kind = "alias"
 backing = "gm_EntitySlotTable"
+note = "Interior view of gm_EntitySlotTable (0x0079cd40) at offset 356; unsigned char[1], 1 bytes; no separate allocation."
 
 ["GOLDDE.0x00958080"]
 type = "int"
