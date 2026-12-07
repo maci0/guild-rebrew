@@ -3706,13 +3706,13 @@ measured_at = "2026-10-17T12:44:33+00:00"
 file = "src/Develop/Units/d2.v1/d2_gui.h"
 name = "d2_Controls"
 kind = "GLOBAL"
-type = "GuiEnt *"
+type = "char *"
 size = 4
 section = ".data"
 storage_kind = "alias"
 note = "Existing reconstructed C spelling retained, original name unproven. Declaration-only accessed view bound from d2_SetElementImage native operand; .data zero-filled virtual tail, accessed size only. Complete backing extent, allocation identity and storage owner unresolved; no storage definition or data-byte verdict. Header is a reconstructed declaration home, not original unit evidence."
 updated_by = "data"
-updated_at = "2026-12-04T15:20:34+00:00"
+updated_at = "2026-12-07T17:11:24+00:00"
 
 ["GOLD.0x00f8f080".verification]
 status = "DISPLACED"

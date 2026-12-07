@@ -622284,26 +622284,26 @@ status = "NEAR_MATCHING"
 similarity = 95.95448798988622
 
 ["GOLDTL.0x005373e0".verification]
-source_hash = "b09941eac810d9eeaef32e9d9a60949ab1d51a6e048e7915567ca7b9fedd1549"
+source_hash = "487e9255645e393465f9d1620d32fbc0161ce1ef98066e65ea0bc00124d751df"
 reference_hash = "b8577d5d4f83a69952faa13a5aebf0bb453aecb227bb6ee7033ce945b0435e11"
 reference_size = "3071"
-headers_hash = "2ead407d6ca8a7a2af45181848938be49febc6986e6b8dbe1338f94dba68558f"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "1897af5c22c4a57f1ad07f89a502403a310ce2c7c5a10092627a6b771e20aaf5"
+compiler_hash = "aeb4af6bcc0a1603890ccb74108c402d0e440406a6ca6ba25d749d665c30d3ef"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5373e0"
 context_hash = ""
 defines = "(none)"
-input_hash = "9cae218e98eba3b015be2e979aae54c8ed08f6a2de0ab5eae7a55ad6014f2179"
+input_hash = "afd62d6576f823a7cd89b8a3ca1d89a2a94b90bbadb49d255c06e72ea8283d19"
 aligned_pairs = 759
 target_instructions = 791
 candidate_instructions = 791
 hunks = 30
 similarity = 95.95448798988622
-writer = "verify"
 status = "NEAR_MATCHING"
-measured_at = "2026-12-07T04:48:22+00:00"
+writer = "test"
+measured_at = "2026-12-07T17:26:29+00:00"
 
 [["GOLDTL.0x005373e0".status_history]]
 old_status = "STUB"

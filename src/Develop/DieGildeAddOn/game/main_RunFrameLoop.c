@@ -40,7 +40,7 @@ extern int d3_CurrentFloor;
 extern int d3_ActiveRain;
 extern int io_MiddleButtonHeld;
 extern int d2_CurrentElementId;
-extern int d2_Controls;
+extern char *d2_Controls;
 extern int d2_HoveredSceneObject;
 extern int sv_HoveredObjekt;
 extern int d3_CameraPanActive;
