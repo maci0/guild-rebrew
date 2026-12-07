@@ -112,7 +112,7 @@ git clone https://github.com/maci0/recompile-toolchains.git ../recompile-toolcha
 export REBREW_TOOLCHAINS_DIR="$PWD/../recompile-toolchains"
 ```
 
-Prepare the linker and CRT image for both editions.
+Prepare the linker and CRT image.
 
 ```sh
 uv run --frozen rebrew toolchain build msvc-6.0-sp5-crt
@@ -138,7 +138,7 @@ there, so `rebrew status` and the commands in these recipes read the same file.
 | --- | --- | --- | --- |
 | `build/` | `server.dll` | [server recipe](#build-the-server) | `scripts/gate.sh` |
 | `build-serverde/` | German `server.dll` | [German recipe](#build-the-german-server) | |
-| `build/consolidation-baseline-pp/` | both clients | [client recipe](../stubs/README.md#build) | |
+| `build/consolidation-baseline-pp/` | English clients | [client recipe](../stubs/README.md#build) | |
 
 The client tree is inside `build/`, so deleting `build/` deletes it too.
 

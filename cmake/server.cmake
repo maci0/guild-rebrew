@@ -48,7 +48,7 @@ endfunction()
 
 if(REBREW_BUILD_SERVER)
   # Source metadata selects server TUs.
-  # Unified tree: game logic shared by all three binaries lives once in
+  # Unified tree: game logic shared by the targets lives once in
   # src/ (target identities live in the metadata stores). The source list is
   # metadata-selected (rebrew build cmake-sources), not globbed: a GOLD/GOLDTL-only
   # TU linked into server.dll is a composition break (foreign bytes at best,

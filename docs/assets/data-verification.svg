@@ -11,15 +11,15 @@
 <text x="40" y="131" font-size="12" fill="#aebdca" text-anchor="start">Initialized data bytes verified · 0 / 0 bytes</text>
 <text x="675" y="131" font-size="17" fill="#55dbac" text-anchor="end">N/A</text>
 <rect x="40" y="140" width="635" height="10" fill="#394a59"/>
-<text x="40" y="174" font-size="12" fill="#aebdca" text-anchor="start">Verified records (incl. BSS/views) · 652 / 652 records</text>
-<text x="675" y="174" font-size="17" fill="#39bdf8" text-anchor="end">100.0%</text>
+<text x="40" y="174" font-size="12" fill="#aebdca" text-anchor="start">Verified records (incl. BSS/views) · 649 / 652 records</text>
+<text x="675" y="174" font-size="17" fill="#39bdf8" text-anchor="end">99.5%</text>
 <rect x="40" y="183" width="635" height="10" fill="#394a59"/>
-<rect x="40" y="183" width="635.00" height="10" fill="#39bdf8"/>
-<text x="40" y="217" font-size="12" fill="#aebdca" text-anchor="start">EXACT records at reference VA · 652 / 652 records</text>
-<text x="675" y="217" font-size="17" fill="#c3a7ff" text-anchor="end">100.0%</text>
+<rect x="40" y="183" width="632.08" height="10" fill="#39bdf8"/>
+<text x="40" y="217" font-size="12" fill="#aebdca" text-anchor="start">EXACT records at reference VA · 649 / 652 records</text>
+<text x="675" y="217" font-size="17" fill="#c3a7ff" text-anchor="end">99.5%</text>
 <rect x="40" y="226" width="635" height="10" fill="#394a59"/>
-<rect x="40" y="226" width="635.00" height="10" fill="#c3a7ff"/>
-<text x="40" y="256" font-size="11" fill="#aebdca" text-anchor="start">0 displaced · 0 other drift · 0 unchecked records</text>
+<rect x="40" y="226" width="632.08" height="10" fill="#c3a7ff"/>
+<text x="40" y="256" font-size="11" fill="#aebdca" text-anchor="start">0 displaced · 0 other drift · 3 unchecked records</text>
 <text x="40" y="272" font-size="11" fill="#aebdca" text-anchor="start">Bytes: 0 drift · 0 unchecked · 0 untracked</text>
 <rect x="24" y="296" width="667" height="204" rx="10" fill="#18242f" stroke="#2a3b49"/>
 <text x="40" y="323" font-size="16" fill="#f1f6fa" text-anchor="start">Europa1400Gold_TL.exe</text>

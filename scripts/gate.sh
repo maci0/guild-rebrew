@@ -184,9 +184,9 @@ else
     echo "d3dx8 lib not vendored -- skipped"
 fi
 
-# Code-generator lock (round 1379): the three binaries do not share a code
-# generator -- both clients are Processor-Pack builds (Rich c2 build 9044),
-# the server is a plain one (Rich c2 build 8966).  The cl.exe front-end version
+# Code-generator lock: the gated binaries do not share a code generator.
+# The English clients are Processor-Pack builds (Rich c2 build 9044); the
+# English server is a plain one (Rich c2 build 8966).  The cl.exe front-end version
 # alone does not distinguish them (the Processor Pack profile records
 # cl.exe 12.00.8804 with c2.dll 13.00.9044; see docs/de/decisions.md O19), so
 # this check reads the x87 compare idiom from GAME code (library bands

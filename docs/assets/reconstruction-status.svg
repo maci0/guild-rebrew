@@ -25,14 +25,14 @@
 <text x="40" y="347" font-size="12" fill="#aebdca" text-anchor="start">Code accounting · 0 / 0 bytes</text>
 <text x="675" y="347" font-size="17" fill="#55dbac" text-anchor="end">N/A</text>
 <rect x="40" y="356" width="635" height="10" fill="#394a59"/>
-<text x="40" y="390" font-size="12" fill="#aebdca" text-anchor="start">C function matches · 4,495 / 5,256 functions</text>
+<text x="40" y="390" font-size="12" fill="#aebdca" text-anchor="start">C function matches · 4,496 / 5,256 functions</text>
 <text x="675" y="390" font-size="17" fill="#39bdf8" text-anchor="end">85.5%</text>
 <rect x="40" y="399" width="635" height="10" fill="#394a59"/>
-<rect x="40" y="399" width="543.06" height="10" fill="#39bdf8"/>
+<rect x="40" y="399" width="543.18" height="10" fill="#39bdf8"/>
 <text x="40" y="433" font-size="12" fill="#aebdca" text-anchor="start">Raw file, original offsets · no image compared</text>
 <text x="675" y="433" font-size="17" fill="#ffc68b" text-anchor="end">N/A</text>
 <rect x="40" y="442" width="635" height="10" fill="#394a59"/>
-<text x="40" y="472" font-size="11" fill="#aebdca" text-anchor="start">0 assembly matches · 761 functions still to match</text>
+<text x="40" y="472" font-size="11" fill="#aebdca" text-anchor="start">0 assembly matches · 760 functions still to match</text>
 <text x="40" y="488" font-size="11" fill="#ffc68b" text-anchor="start">No built image compared</text>
 <rect x="24" y="512" width="667" height="204" rx="10" fill="#18242f" stroke="#2a3b49"/>
 <text x="40" y="539" font-size="16" fill="#f1f6fa" text-anchor="start">Europa1400Gold.exe</text>
