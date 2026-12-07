@@ -1,5 +1,5 @@
 /* ADDRESS: GOLD 0x00429ab0 */
-int fcn_00429ab0(void)
+int evt_CallScriptFunction(void)
 {
 	/* stub */
 	return 0;
