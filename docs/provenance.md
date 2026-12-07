@@ -38607,3 +38607,7 @@ The incoming Gold baptism and ransom implementations now use the existing slot-t
 Consolidated eight incoming Gold control users on main's d2_Controls pointer. Kept each local struct or byte view and its original offsets. All eight Gold routines verified as RELOC. Decision owner is the repository maintainer.
 
 Rebound incoming resource drawing, font selection, dirty rectangles and display reset to main's named storage declarations. These four routines verified as RELOC in every edition that binds them. Decision owner is the repository maintainer.
+
+## 2026-12-07: consolidate Gold viewport storage
+
+Used the recorded four-integer d3_ViewportRect at 0xfc2930 in all three Gold callers. Kept one Gold link scaffold allocation and matched the existing surface and render flag declarations. Gold viewport setup, clearing, rendering and surface locking verified as RELOC. Decision owner is the repository maintainer.

@@ -11,16 +11,13 @@ typedef struct Vec4Words {
 
 typedef int (__stdcall* ObjFn)(void*, int, Vec4Words*, int, int, float, int);
 
-extern unsigned char g_631222;
-extern unsigned char g_631223;
+extern char g_631222;
+extern char g_631223;
 extern int g_631208;
 extern void *g_633420;
-extern int g_fc2930;
-extern int g_fc2934;
-extern int g_fc2938;
-extern int g_fc293c;
+extern int d3_ViewportRect[4];
 extern void *g_63341c;
-extern int g_6334a0;
+extern unsigned int g_6334a0;
 extern int g_14661a4;
 /* ADDRESS: GOLD 0x00435fb0 */
 void __cdecl d3_ClearViewport(void)
@@ -42,10 +39,10 @@ void __cdecl d3_ClearViewport(void)
         flags |= 1;
 
     if (flags != 0) {
-        mr[0] = g_fc2930;
-        mr[1] = g_fc2934;
-        mr[2] = g_fc2938;
-        mr[3] = g_fc293c;
+        mr[0] = d3_ViewportRect[0];
+        mr[1] = d3_ViewportRect[1];
+        mr[2] = d3_ViewportRect[2];
+        mr[3] = d3_ViewportRect[3];
 
         if ((g_14661a4 =
              ((int (__stdcall *)(void *, int, int *, int, int, float, int))

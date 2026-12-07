@@ -17,7 +17,7 @@ extern void *g_1463590;
 extern void *g_1463584;
 extern int g_1464fac;
 extern int g_1463598;
-extern void *g_631208;
+extern int g_631208;
 /* ADDRESS: GOLD 0x0041de30 */
 void *__cdecl d3_LockSurface(void *surface, unsigned int flags)
 {
@@ -77,7 +77,7 @@ char __cdecl dd_LockDrawingBuffer(void)
         return 1;
     case 1:
     case 3:
-        buffer = dd_LockPrimarySurface(g_631208);
+        buffer = dd_LockPrimarySurface((void*) g_631208);
         g_1463590 = buffer;
         return buffer != 0;
     default:

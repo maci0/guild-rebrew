@@ -25,7 +25,8 @@ extern unsigned char g_633450, g_633451, g_6334a2, g_6334a4, g_6334a5;
 extern unsigned char g_fe7670, g_fe7671, g_fb9928;
 extern char *g_fc2dec, *g_633448, *g_5fb5b0, *g_fb98f4;
 extern void *g_633738, *g_633dd4;
-extern char g_fc2930[], g_fb9280[], g_fb9900[];
+extern int d3_ViewportRect[4];
+extern char g_fb9280[], g_fb9900[];
 extern unsigned int g_6334a0;
 extern int g_633b08, g_633b0c, g_63344c, g_633498, g_633494;
 extern int g_fb9904, g_fb9908;
@@ -49,9 +50,9 @@ void d3_RenderScene(unsigned int pass, int overlay)
     hardware = g_633450;
     g_633b04 = 1;
     if (hardware)
-        d3_ClearViewport(g_fc2930);
+        d3_ClearViewport(d3_ViewportRect);
     else {
-        d3_ClearSoftwareViewport(g_fc2930, (g_6334a0 >> 16) & 0xff,
+        d3_ClearSoftwareViewport(d3_ViewportRect, (g_6334a0 >> 16) & 0xff,
             (g_6334a0 >> 8) & 0xff, g_6334a0 & 0xff);
     }
     object = g_633448;

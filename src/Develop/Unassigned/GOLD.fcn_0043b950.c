@@ -1,7 +1,6 @@
 extern float g_fe73c8;
 extern float g_fe73c4;
-extern int g_fc2930;
-extern int g_fc2934;
+extern int d3_ViewportRect[4];
 extern float g_fc5348;
 extern float g_fe73b4;
 extern float g_fc2564;
@@ -14,8 +13,6 @@ extern int g_fe73a4;
 extern float g_fe75b8;
 extern float g_fe7604;
 extern float g_fc2dd4;
-extern int g_fc2938;
-extern int g_fc293c;
 extern char g_631222;
 extern char g_631223;
 extern float g_fc2944;
@@ -36,7 +33,7 @@ void __cdecl fcn_0043b950(float w, float h, float x, float y, float znear, float
     int right;
     int bottom;
 
-    if (g_fe73c8 == w && g_fe73c4 == h && g_fc2930 == x && g_fc2934 == y
+    if (g_fe73c8 == w && g_fe73c4 == h && d3_ViewportRect[0] == x && d3_ViewportRect[1] == y
         && g_fc5348 == dist && g_fe73b4 == znear && g_fc2564 == zfar
         && g_fc2df4 == sw && g_fc2df0 == sh)
         return;
@@ -58,11 +55,11 @@ void __cdecl fcn_0043b950(float w, float h, float x, float y, float znear, float
     top = (int)(y + 0.5f);
     right = (int)(w + x);
     bottom = (int)(h + y);
-    if (left != g_fc2930 || right != g_fc2938 || top != g_fc2934 || bottom != g_fc293c) {
-        g_fc2930 = left;
-        g_fc2934 = top;
-        g_fc2938 = right;
-        g_fc293c = bottom;
+    if (left != d3_ViewportRect[0] || right != d3_ViewportRect[2] || top != d3_ViewportRect[1] || bottom != d3_ViewportRect[3]) {
+        d3_ViewportRect[0] = left;
+        d3_ViewportRect[1] = top;
+        d3_ViewportRect[2] = right;
+        d3_ViewportRect[3] = bottom;
         g_631222 = 0;
         g_631223 = 0;
     }
