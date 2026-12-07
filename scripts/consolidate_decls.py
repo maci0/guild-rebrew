@@ -139,7 +139,7 @@ def eval_pp_condition(directive: str, defines: dict[str, int]) -> bool:
     tokens = _PP_TOK_RE.findall(expr)
     try:
         return bool(_PpParser(tokens, defines).parse())
-    except (IndexError, ValueError):
+    except IndexError, ValueError:
         return False
 
 
