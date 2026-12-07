@@ -5,7 +5,7 @@
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_FindBuildingOwner(char*);
 void io_FormatTextBuffer(char*, int, ...);
-void fcn_00545e80(int, int, char*, int, int, int, int, int, int);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
 void cm_RequestChangeBits(int, int, int, int, int);
 void he_FreeAction(char*);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -42,7 +42,7 @@ void he_RunSetGebUpgrade(char* action)
 			rec = (ENTITY_SLOT*) (gm_EntitySlotTable + (((HE_ACTION_RECORD*) action)->house) * 0x21c);
 			if (rec->entity_state.u8 == 6) {
 				io_FormatTextBuffer(buf, 0x17e7, ent);
-				fcn_00545e80(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].entity_id, ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].entity_id,
+				he_MessageBoxQuickjump(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].entity_id, ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].entity_id,
 					buf, 0, mode,
 					ent->entity_id.s32, -1, 0, (int) "_NACHRICHTEN_HS_51");
 			}
@@ -57,7 +57,7 @@ void he_RunSetGebUpgrade(char* action)
 						io_FormatTextBuffer(buf, 0x1c32,
 							(int) (((HE_ACTION_RECORD*) action)->house),
 							(int) (((HE_ACTION_RECORD*) action)->house), c);
-						fcn_00545e80(*(int*) (e + 2), -1, buf, 0, 0x607,
+						he_MessageBoxQuickjump(*(int*) (e + 2), -1, buf, 0, 0x607,
 							ent->entity_id.s32, -1, 0, (int) "_NACHRICHTEN_HS_52");
 					}
 					e += 0x21c;

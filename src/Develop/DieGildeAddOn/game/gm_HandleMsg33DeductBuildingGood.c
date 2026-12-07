@@ -13,7 +13,7 @@ int gm_HasActiveSpecialObject(void* p, int n);
 int gm_DeductRandomBuildingGood(void* q, int* out, float f);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int a0, int a1, int a2);
 void io_FormatTextBuffer(char* out, int fmt, ...);
-void fcn_00545e80(int a0, int a1, char* s, int flag, int a4,
+void he_MessageBoxQuickjump(int a0, int a1, char* s, int flag, int a4,
                          int a5, int a6, int a7, int a8);
 
 /* ADDRESS: GOLDTL 0x004bae40 */
@@ -44,7 +44,7 @@ int gm_HandleMsg33DeductBuildingGood(GM_MSG33_REQUEST* request)
 				io_FormatTextBuffer(buf, request->f4 + 0x12e7, h,
 				             (int) (f0 * 1e+02f));
 				len = strlen(buf);
-				fcn_00545e80(q->entity_id.s32, q->entity_id.s32,
+				he_MessageBoxQuickjump(q->entity_id.s32, q->entity_id.s32,
 				             buf, 0x100 < len, 0x603, h->entity_id.s32, -1, 0, 0);
 				return 0;
 			}

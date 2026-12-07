@@ -20,7 +20,7 @@ int cm_SendSetHE(int a, char* dlg);
 void cm_SendCancelCharacterActions(int a);
 void ch_StartMovement(int a, int b, int c, int d, int e, char* s);
 void he_FreeAction(char* dlg);
-void fcn_005015e0(int* out, int a, int b, int c);
+void gm_ResolveEntityById(int* out, int a, int b, int c);
 int gm_IsEntityAtBuilding(char* e, char* h);
 char* gm_QueryEntities(int a, int b, int c, int d, int e);
 int gm_CompareGameTime(char* a, char* b);
@@ -135,7 +135,7 @@ void he_RunDunkleEcke(char* dlg)
 		char* e;
 		float f;
 
-		fcn_005015e0((int*) &hit, 0, 0, ((HE_ACTION_RECORD*) dlg)->f_b8);
+		gm_ResolveEntityById((int*) &hit, 0, 0, ((HE_ACTION_RECORD*) dlg)->f_b8);
 		gm_AddTime((int*) (dlg + 0x52), 0, 5, 0);
 		if (hit == 0) {
 			((HE_ACTION_RECORD*) dlg)->f_84 = cm_SendSetHE(-1, dlg);
@@ -165,7 +165,7 @@ void he_RunDunkleEcke(char* dlg)
 		if (((HE_ACTION_RECORD*) dlg)->f_c0 > 2) {
 			((HE_ACTION_RECORD*) dlg)->f_bc = 0;
 		}
-		fcn_005015e0((int*) &hit, 0, 0, ((HE_ACTION_RECORD*) dlg)->f_b0);
+		gm_ResolveEntityById((int*) &hit, 0, 0, ((HE_ACTION_RECORD*) dlg)->f_b0);
 		if (hit == 0) {
 			goto fail;
 		}
@@ -194,7 +194,7 @@ void he_RunDunkleEcke(char* dlg)
 		unsigned int off;
 
 		gm_AddTime((int*) (dlg + 0x52), 0, 5, 0);
-		fcn_005015e0((int*) &hit, 0, 0, ((HE_ACTION_RECORD*) dlg)->f_b0);
+		gm_ResolveEntityById((int*) &hit, 0, 0, ((HE_ACTION_RECORD*) dlg)->f_b0);
 		if (hit == 0) {
 			goto fail;
 		}
@@ -264,7 +264,7 @@ void he_RunDunkleEcke(char* dlg)
 		io_FormatTextBuffer(text,
 		    ((HE_ACTION_RECORD*) dlg)->f_c0 != 0 ? 0x18a9 : 0x18aa);
 		((void (*) (int, int, char*, int, int, int, int, int, char*))
-		    fcn_00545e80)(*(int*) (gm_EntitySlotTable
+		    he_MessageBoxQuickjump)(*(int*) (gm_EntitySlotTable
 		    + hit->slot_index.u16 * 0x21c + 4), -1, text, 0,
 		    0x5ec, hit->entity_id.s32, ((HE_ACTION_RECORD*) dlg)->f_b4.s32, 0,
 		    str_empty);
@@ -283,7 +283,7 @@ fail:
 		int k;
 		float f;
 
-		fcn_005015e0((int*) &hit, 0, 0, ((HE_ACTION_RECORD*) dlg)->f_b0);
+		gm_ResolveEntityById((int*) &hit, 0, 0, ((HE_ACTION_RECORD*) dlg)->f_b0);
 		if (hit == 0) {
 			goto fail;
 		}
@@ -344,7 +344,7 @@ fail:
 		io_FormatTextBuffer(text,
 		    ((HE_ACTION_RECORD*) dlg)->f_c0 != 0 ? 0x18a9 : 0x18aa);
 		((void (*) (int, int, char*, int, int, int, int, int, char*))
-		    fcn_00545e80)(*(int*) (gm_EntitySlotTable
+		    he_MessageBoxQuickjump)(*(int*) (gm_EntitySlotTable
 		    + hit->slot_index.u16 * 0x21c + 4), -1, text, 0,
 		    0x5ec, hit->entity_id.s32, ((HE_ACTION_RECORD*) dlg)->f_b4.s32, 0,
 		    str_empty);

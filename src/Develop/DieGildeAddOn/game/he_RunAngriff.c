@@ -4,7 +4,7 @@
 #define gm_StartFilteredEntitySearch gm_StartFilteredEntitySearch
 #define gm_NextEntityQueryMatch gm_NextEntityQueryMatch
 #define gm_RandomMod gm_RandomMod
-#define fcn_00545e80 he_MessageBoxQuickjump
+#define he_MessageBoxQuickjump he_MessageBoxQuickjump
 #define gm_SetupEntityQuery gm_SetupEntityQuery
 #endif
 #include "Develop/client_types.h"
@@ -22,7 +22,7 @@ char* gm_QueryEntities(int a, int b, int c, int d);
 char* gm_NextEntityQueryMatch(void);
 int gm_RandomMod(int code);
 int io_FormatTextBuffer(char* buf, int fmt, ...);
-int fcn_00545e80(int a, int b, char* s, int c, int d, int e, int f,
+int he_MessageBoxQuickjump(int a, int b, char* s, int c, int d, int e, int f,
     int g, int h);
 int cm_EnqueueStagedPacket(void* p);
 int* cm_GetCommandResult(int h);
@@ -221,13 +221,13 @@ void he_RunAngriff(char* ent)
 				*(int*) (e2 + 0x4d) += j;
 			}
 			io_FormatTextBuffer(text, 0x1c54, target, j);
-			fcn_00545e80(*(int*) (gm_EntityIdField
+			he_MessageBoxQuickjump(*(int*) (gm_EntityIdField
 			    + *(unsigned short*) (e2 + 0x27) * 0x21c),
 			    -1, text, 0, 0x5f0, *(int*) (e2 + 1), -1, 0, 0);
 			io_FormatTextBuffer(text, 0x1c55,
 			    (int) *(unsigned short*) (target + 0x27),
 			    target, j);
-			fcn_00545e80(*(int*) (gm_EntityIdField
+			he_MessageBoxQuickjump(*(int*) (gm_EntityIdField
 			    + ((HE_ACTION_RECORD*) ent)->house * 0x21c),
 			    -1, text, 0, 0x5f0, *(int*) (e2 + 1), -1, 0, 0);
 			*(pos14_7f4c00*) (ent + 0x52) = gm_GameTime;
@@ -250,7 +250,7 @@ tail:
 		j = cut_GetBuildingCombatType(e2) + 0x1125;
 		io_FormatTextBuffer(text, 0x114b, j,
 		    (int) *(unsigned short*) (target + 0x27), target, j);
-		fcn_00545e80(*(int*) (gm_EntityIdField
+		he_MessageBoxQuickjump(*(int*) (gm_EntityIdField
 		    + ((HE_ACTION_RECORD*) ent)->house * 0x21c),
 		    -1, text, 0, 0x5f0, *(int*) (target + 1), -1, 0, 0);
 		if (*(unsigned char*) (ANGRIFF_VA_7F4CA2
@@ -258,7 +258,7 @@ tail:
 		    || *(unsigned char*) (ANGRIFF_VA_7F4CA2
 		    + *(unsigned short*) (target + 0x27) * 0x21c) == 7) {
 			io_FormatTextBuffer(text, 0x1c56, target);
-			fcn_00545e80(*(int*) (gm_EntityIdField
+			he_MessageBoxQuickjump(*(int*) (gm_EntityIdField
 			    + *(unsigned short*) (target + 0x27) * 0x21c),
 			    -1, text, 0, 0x5f0,
 			    *(int*) (target + 1), -1, 0, 0);
@@ -339,6 +339,6 @@ tail:
 #undef gm_StartFilteredEntitySearch
 #undef gm_NextEntityQueryMatch
 #undef gm_RandomMod
-#undef fcn_00545e80
+#undef he_MessageBoxQuickjump
 #undef gm_SetupEntityQuery
 #endif

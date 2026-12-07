@@ -39,13 +39,13 @@ void sim_PriorityUpdate(void*, int);
 void gm_AddTime(void*, int, int, int);
 int gm_CompareGameTime(int*, int*);
 int gm_GetSeason(int);
-void fcn_005015e0(void*, int, int, int);
+void gm_ResolveEntityById(void*, int, int, int);
 int gm_GetEntityTableEntry(int);
 int gm_DebitCityTreasury(int);
 int d3_BindEntitySceneObject(int, void*, int);
 void d3_ApplySeasonTextureSet(int);
 void d3_CreateEntityFlagPennant(void*);
-void fcn_00545e80(int, int, char*, int, int, int, int, int, char*);
+void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 void he_FreeAction(int);
 void d3_UpdateBuildStageMeshes(int);
 int d3_CountBuildStageMeshes();
@@ -210,7 +210,7 @@ LfailB:
 
 	case 6:
 		((HE_ACTION_RECORD*) buildAction)->f_84 = -1;
-		fcn_005015e0(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
+		gm_ResolveEntityById(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
 		if (!v15) {
 			((HE_ACTION_RECORD*) buildAction)->f_70 = -1;
 			return;
@@ -242,7 +242,7 @@ LfailB:
 	case 7:
 		((HE_ACTION_RECORD*) buildAction)->f_84 = -1;
 		d3_SelectSceneContext(0, 1);
-		fcn_005015e0(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
+		gm_ResolveEntityById(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
 		if (!v15 || !lc_GetGebaeudeBauplatz(v16, (int) v15)) {
 			((HE_ACTION_RECORD*) buildAction)->f_84 = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
@@ -311,7 +311,7 @@ LfailB:
 			break;
 		}
 		d3_SelectSceneContext(0, 1);
-		fcn_005015e0(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
+		gm_ResolveEntityById(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
 		if (!lc_GetGebaeudeBauplatz(v16, (int) v15)) {
 			((HE_ACTION_RECORD*) buildAction)->f_84 = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
@@ -353,7 +353,7 @@ LfailB:
 		*(int*) (buildAction + 0x68) = *(int*) (buildAction + 0x5a);
 		((HE_ACTION_RECORD*) buildAction)->f_6c = ((HE_ACTION_RECORD*) buildAction)->f_5e.u16;
 		if (!v15) {
-			fcn_005015e0(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
+			gm_ResolveEntityById(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
 		}
 		if (((HE_ACTION_RECORD*) buildAction)->f_bc == -1 && ((HE_ACTION_RECORD*) buildAction)->f_c8.s32 >= 2) {
 			d3_SelectSceneContext(0, 1);
@@ -472,13 +472,13 @@ LfailB:
 				if (gm_SlotTableKindView[((BUILDING_RECORD*) v15)->slot_index.u16].kind == 6) {
 					if (*v15 >= 4 && *v15 <= 7) {
 						io_FormatTextBuffer(messageText, 0x1c2f, v15);
-						fcn_00545e80(((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16].entity_id,
+						he_MessageBoxQuickjump(((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16].entity_id,
 							((HE_ACTION_RECORD*) buildAction)->f_10, messageText, 1, 0x5f6, ((BUILDING_RECORD*) v15)->entity_id.s32, -1, 0,
 							(char*) HAUSBAU_MESSAGE);
 					}
 					else {
 						io_FormatTextBuffer(messageText, 0x1c27, v15);
-						fcn_00545e80(((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16].entity_id,
+						he_MessageBoxQuickjump(((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16].entity_id,
 							((HE_ACTION_RECORD*) buildAction)->f_10, messageText, 0, 0x5f6, ((BUILDING_RECORD*) v15)->entity_id.s32, -1, 0,
 							(char*) HAUSBAU_MESSAGE);
 					}
@@ -492,7 +492,7 @@ LfailB:
 							&& *(int*) v27 != ((ENTITY_RECORD*) gm_EntitySlotTable)[((BUILDING_RECORD*) v15)->slot_index.u16].entity_id) {
 							io_FormatTextBuffer(messageText, 0x1c30, ((BUILDING_RECORD*) v15)->slot_index.u16,
 								(void*) (*v15 * 0xe + 0x48e));
-							fcn_00545e80(*(int*) v27, -1, messageText, 0, 0x607, ((BUILDING_RECORD*) v15)->entity_id.s32, -1, 0,
+							he_MessageBoxQuickjump(*(int*) v27, -1, messageText, 0, 0x607, ((BUILDING_RECORD*) v15)->entity_id.s32, -1, 0,
 								(char*) HAUSBAU_FINAL);
 						}
 						v27 += sizeof(ENTITY_RECORD);
@@ -522,7 +522,7 @@ LfailB:
 
 	case 0:
 	case 1:
-		fcn_005015e0(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
+		gm_ResolveEntityById(&v15, 0, 0, ((HE_ACTION_RECORD*) buildAction)->f_b8);
 		d3_SelectSceneContext(0, 1);
 		if (((HE_ACTION_RECORD*) buildAction)->f_bc != -1) {
 			v8 = evt_FindScriptById(((HE_ACTION_RECORD*) buildAction)->f_bc);

@@ -142,7 +142,7 @@ int cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char kind, int amoun
 void io_FormatTextBuffer(char* out, int id, ...);
 
 /* inferred: seven stack arguments counted at row 0x00549c50 */
-void fcn_00545e80(int handle, int arg, char* text, int a, int b,
+void he_MessageBoxQuickjump(int handle, int arg, char* text, int a, int b,
     int c, int d);
 
 /* Dialog line with two text slots. */

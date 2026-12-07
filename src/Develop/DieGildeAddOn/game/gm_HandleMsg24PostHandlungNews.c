@@ -8,7 +8,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
-void fcn_005015e0(void*, void*, void*, int);
+void gm_ResolveEntityById(void*, void*, void*, int);
 int gm_CheckEntityType(char*);
 unsigned short gm_RandomMod(int);
 void io_FormatTextBuffer(char*, int, ...);
@@ -47,11 +47,11 @@ int gm_HandleMsg24PostHandlungNews(char* request)
 		if (n >= 8) {
 			break;
 		}
-		fcn_005015e0(0, &resolvedObject, 0, it->f_ac.s32);
+		gm_ResolveEntityById(0, &resolvedObject, 0, it->f_ac.s32);
 		obj = (char*) resolvedObject;
 		if (obj != 0 && *(int*) (obj + 0xa) == e->entity_index.u16) {
-			fcn_005015e0(&v848, 0, 0, it->f_b4.s32);
-			fcn_005015e0(&v84c, 0, 0, it->f_b0);
+			gm_ResolveEntityById(&v848, 0, 0, it->f_b4.s32);
+			gm_ResolveEntityById(&v84c, 0, 0, it->f_b0);
 			if ((v848 != 0 && gm_CheckEntityType((char*) v848) != 0)
 			    || (v84c != 0 && gm_CheckEntityType((char*) v84c) != 0)) {
 				if ((*(char*) v84c == 0x47)
@@ -70,8 +70,8 @@ int gm_HandleMsg24PostHandlungNews(char* request)
 	r = (int) gm_RandomMod(n) & 0xffff;
 	obj = cand[r];
 	resolvedObject = ids[r];
-	fcn_005015e0(&v84c, 0, 0, *(int*) (obj + 0xb0));
-	fcn_005015e0(&v848, 0, 0, *(int*) (obj + 0xb4));
+	gm_ResolveEntityById(&v84c, 0, 0, *(int*) (obj + 0xb0));
+	gm_ResolveEntityById(&v848, 0, 0, *(int*) (obj + 0xb4));
 	o1 = (char*) v84c;
 	o2 = (char*) v848;
 	if (*o1 == 0x47) {
