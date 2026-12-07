@@ -19,8 +19,8 @@ void d3_ComputeObjectWorldBounds(float* minBounds, float* maxBounds, char* obj)
 	char* node;
 	char* mesh;
 	int i;
-	int savedCameraPosition[3];
 	int savedCameraRotation[3];
+	int savedCameraPosition[4];
 
 	if (*(int*) (obj + 0x1cc) == 0)
 		return;

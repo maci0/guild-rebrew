@@ -20,81 +20,95 @@ void d3_UpdateSceneOverlayObjects(void);
 void d3_FlushRenderQueues(void);
 extern float flt_1_0000ep10;
 
+extern int g_633b04;
+extern unsigned char g_633450, g_633451, g_6334a2, g_6334a4, g_6334a5;
+extern unsigned char g_fe7670, g_fe7671, g_fb9928;
+extern char *g_fc2dec, *g_633448, *g_5fb5b0, *g_fb98f4;
+extern void *g_633738, *g_633dd4;
+extern char g_fc2930[], g_fb9280[], g_fb9900[];
+extern unsigned int g_6334a0;
+extern int g_633b08, g_633b0c, g_63344c, g_633498, g_633494;
+extern int g_fb9904, g_fb9908;
+extern float g_fc5338, g_fc5344, g_fc5340, g_fc29bc;
+extern int g_633470, g_633488, g_633474, g_633484, g_633478, g_63347c, g_633480;
+extern int g_fc2dcc, g_fe75b0, g_fc7b60, g_fc2dc4, g_fe75b4, g_fc2dc0;
+char d3_VisitSceneObjectsUntilStopped(char *, char *, unsigned int, char (*)(char *, void *), void *);
 /* ADDRESS: GOLD 0x0043e200 */
 void d3_RenderScene(unsigned int pass, int overlay)
 {
-    char* p;
-    char* next;
-    char* object;
-    unsigned char c633450;
+    char *p;
+    char *next;
+    char *object;
+    unsigned char hardware;
     float distance;
     float density;
-    if (d3_SceneRenderLock < 0)
-        d3_SceneRenderLock = 0;
-    if (!*(unsigned char*) 0x633451 || d3_SceneRenderLock || !d3_ActiveCamera)
+    if (g_633b04 < 0)
+        g_633b04 = 0;
+    if (!g_633451 || g_633b04 || !g_fc2dec)
         return;
-    c633450 = *(unsigned char*) 0x633450;
-    d3_SceneRenderLock = 1;
-    if (c633450)
-        d3_ClearViewport((void*) 0xfc2930);
-    else
-        d3_ClearSoftwareViewport((void*) 0xfc2930, *(unsigned char*) 0x6334a2,
-            *(unsigned char*) 0x6334a1, *(unsigned char*) 0x6334a0);
-    *(int*) 0x633b08 = 0;
-    *(int*) 0x633b0c = 0;
-    *(float*) 0xfc5338 = 0.0;
-    *(float*) 0xfc5344 = 10000000000.0f;
-    object = *(char**) 0x633448;
-    *(int*) (*(char**) (object + 0x1ec) + 0x100) = 0;
-    object = *(char**) 0x633448;
-    *(int*) (*(char**) (object + 0x1ec) + 0xfc) = 0;
-    if ((void*) d3_CurrentFloor) {
-        if (*(unsigned char*) 0x6334a4 && *(unsigned char*) 0x6334a5) {
-            object = d3_ActiveCamera;
-            distance = d3_CalcFloorFogDistance((void*) d3_CurrentFloor, object + 0x4c, object + 0x18c);
-            if (distance < *(float*) 0xfc5340) {
-                density = (1.0f - (*(float*) 0xfc5340 - distance) / *(float*) 0xfc5340)
-                    * *(float*) 0xfc29bc;
+    hardware = g_633450;
+    g_633b04 = 1;
+    if (hardware)
+        d3_ClearViewport(g_fc2930);
+    else {
+        d3_ClearSoftwareViewport(g_fc2930, (g_6334a0 >> 16) & 0xff,
+            (g_6334a0 >> 8) & 0xff, g_6334a0 & 0xff);
+    }
+    object = g_633448;
+    g_633b08 = 0;
+    g_633b0c = 0;
+    g_fc5338 = 0.0f;
+    g_fc5344 = 10000000000.0f;
+    *(int *)(*(char **)(object + 0x1ec) + 0x100) = 0;
+    object = g_633448;
+    *(int *)(*(char **)(object + 0x1ec) + 0xfc) = 0;
+    if (g_633738) {
+        if (g_6334a4 && g_6334a5) {
+            object = g_fc2dec;
+            distance = d3_CalcFloorFogDistance(g_633738, object + 0x4c, object + 0x18c);
+            if (distance < g_fc5340) {
+                density = (1.0f - (g_fc5340 - distance) / g_fc5340) * g_fc29bc;
                 d3_SetFogRange(density, distance);
             } else
-                d3_SetFogRange(*(float*) 0xfc29bc, *(float*) 0xfc5340);
+                d3_SetFogRange(g_fc29bc, g_fc5340);
         }
-        d3_RenderFloor((void*) d3_CurrentFloor, overlay);
+        d3_RenderFloor(g_633738, overlay);
     }
-    *(int*) 0x63344c = 0;
+    g_63344c = 0;
     d3_CollectFlaggedObjects();
-    *(int*) 0x633498 = 0;
-    *(int*) 0x633494 = 0;
-    d3_VisitSceneObjectsUntilStopped(*(char**) 0x5fb5b0, 0, pass, d3_RenderSceneObject, 0);
-    object = *(char**) 0x633448;
-    if (*(int*) (*(char**) (object + 0x1ec) + 0x100) > 0 &&
-        (*(unsigned char*) 0xfe7671 & 7))
+    g_633498 = 0;
+    g_633494 = 0;
+    d3_VisitSceneObjectsUntilStopped(g_5fb5b0, 0, pass, d3_RenderSceneObject, 0);
+    object = g_633448;
+    if (*(int *)(*(char **)(object + 0x1ec) + 0x100) > 0 && (g_fe7671 & 7))
         d3_RenderSceneObject(object, 0);
-    p = *(char**) 0xfb98f4;
-    while (p != (char*) 0xfb9280) {
-        next = *(char**) (p + 0x314);
-        d3_UpdateAndRenderEffect(p);
-        p = next;
+    p = g_fb98f4;
+    if (p != g_fb9280) {
+        do {
+            next = *(char **)(p + 0x314);
+            d3_UpdateAndRenderEffect(p);
+            p = next;
+        } while (next != g_fb9280);
     }
-    if (*(void**) 0x633dd4)
-        d3_RenderSky(*(void**) 0x633dd4);
-    if ((unsigned char) overlay)
+    if (g_633dd4)
+        d3_RenderSky(g_633dd4);
+    if ((unsigned char)overlay)
         d3_UpdateSceneOverlayObjects();
-    if ((*(unsigned char*) 0xfe7670 & 0x40) == 0x40 && *(int*) 0x63344c &&
-        *(int*) 0xfb9904 && *(int*) 0xfb9908 && (*(unsigned char*) 0xfb9928 & 1))
-        d3_VisitSceneObjectsUntilStopped(*(char**) 0x5fb5b0, 0, pass, d3_RenderMirroredObject, (void*) 0xfb9900);
-    if (*(float*) 0xfc5344 == flt_1_0000ep10)
-        *(float*) 0xfc5344 = 0.0;
-    *(int*) 0x633470 = *(int*) 0xfc2dcc;
-    *(int*) 0x633488 = *(int*) 0xfe75b0;
-    *(int*) 0x633474 = *(int*) 0xfc7b60;
-    *(int*) 0x633484 = *(int*) 0xfc2dc4;
-    object = *(char**) (*(char**) 0x633448 + 0x1cc);
-    *(int*) 0x633478 = *(int*) (object + 0xc);
+    if ((g_fe7670 & 0x40) == 0x40 && g_63344c &&
+        g_fb9904 && g_fb9908 && (g_fb9928 & 1))
+        d3_VisitSceneObjectsUntilStopped(g_5fb5b0, 0, pass, d3_RenderMirroredObject, g_fb9900);
+    if (g_fc5344 == 10000000000.0f)
+        g_fc5344 = 0.0f;
+    g_633470 = g_fc2dcc;
+    g_633488 = g_fe75b0;
+    g_633474 = g_fc7b60;
+    g_633484 = g_fc2dc4;
+    object = *(char **)(g_633448 + 0x1cc);
+    g_633478 = *(int *)(object + 0xc);
     d3_FlushRenderQueues();
-    *(int*) 0x63347c = *(int*) 0xfe75b4;
-    *(int*) 0x633480 = *(int*) 0xfc2dc0;
-    --d3_SceneRenderLock;
+    g_63347c = g_fe75b4;
+    g_633480 = g_fc2dc0;
+    --g_633b04;
 }
 #else
 int m_pool_clear();

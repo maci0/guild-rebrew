@@ -1,80 +1,69 @@
 #include <string.h>
 
-typedef struct
-{
-	unsigned char a;
-	unsigned char b;
-	unsigned char c;
-	unsigned char d;
-} Bytes4;
+typedef union {
+    unsigned int word;
+    struct { unsigned char a, b, c, d; } bytes;
+} Flags;
 
-typedef struct
-{
-	float x00;
-	float x04;
-	float x08;
-	int   pad0c;
-	float x10;
-	float x14;
-	float x18;
-	int   pad1c;
-	int   pad20;
-	int   pad24;
-	int   pad28;
-	int   pad2c;
-	int   x30;
-	int   pad34;
-	float x38;
-	float x3c;
-	float x40;
-	int   pad44;
-	float x48;
-	unsigned char x4c;
-	unsigned char x4d;
-	unsigned char x4e;
-	unsigned char x4f;
-	char pad50[4];
-} PARTICLE;
+typedef union {
+    unsigned int word;
+    float value;
+} Channel;
 
-typedef struct
-{
-	unsigned char pad00[0x28];
-	PARTICLE *items;
-} EMITTER;
+typedef struct {
+    float x00, x04, x08;
+    int pad0c;
+    unsigned int x10, x14, x18;
+    char pad1c[0x1c];
+    unsigned int x38;
+    Channel x3c;
+    unsigned int x40;
+    char pad44[0x0b];
+    unsigned char x4f;
+    char pad50[4];
+} Particle;
 
-int* d3_CreateParticleSystem(int n, const char* name, Bytes4 f, float a, int b, void (* cb)(void));
-void d3_UpdateBloodParticles(void);
+typedef struct {
+    char pad00[0x28];
+    Particle *items;
+} Emitter;
 
-#if defined(REBREW_GOLD)
-#include <stdlib.h>
-#define rand rand
-#endif
+extern const char g_5f2900[];
+extern const float g_5eb908, g_5eb8f8;
+extern const double g_5eb7d0, g_5eb8d8, g_5eb8a8, g_5eb8f0;
+extern const double g_5eb8e8, g_5eb8e0, g_5eb830;
+extern Emitter * __cdecl fcn_00455820(int, const char *, Flags, float, int, void (__cdecl *)(void));
+extern int __cdecl fcn_005de784(void);
+extern void __cdecl d3_UpdateBloodParticles(void);
 
 /* ADDRESS: GOLDTL 0x0040fb80 */
 /* ADDRESS: GOLDDE 0x0040e980 */
-int* CreateParticle(int* a1)
+/* ADDRESS: GOLD 0x0040ec70 */
+Emitter * __cdecl CreateParticle(int *arg)
 {
-	Bytes4 f;
-	EMITTER* s;
-	int i;
-	float v;
+    Flags flags;
+    Emitter *emitter;
+    int i;
+    double alpha;
+    float height;
 
-	memset(&f, 0, sizeof(f));
-	f.c |= 3;
-	f.a = 0x7f;
-	s = (EMITTER*) d3_CreateParticleSystem(100, "blut", f, 1.0f, *a1, d3_UpdateBloodParticles);
-	for (i = 0; i < 100; i++) {
-		s->items[i].x38 = 0.0f;
-		s->items[i].x3c = (float) i * 0.16f;
-		s->items[i].x40 = 0.0f;
-		s->items[i].x10 = s->items[i].x38;
-		s->items[i].x14 = s->items[i].x3c;
-		s->items[i].x18 = s->items[i].x40;
-		s->items[i].x00 = (rand() * 3.051851e-05f * 0.2 - 0.1);
-		s->items[i].x04 = (0.1 - (rand() * 3.051851e-05f + 1.0) * 0.2);
-		v = (-0.5 - s->items[i].x04);
-		s->items[i].x08 = v;
-		s->items[i].x4f = (0.0 > s->items[i].x3c * 1.5 - 20.0 ? 0.0 : s->items[i].x3c * 1.5 - 20.0);
-	}
-	return (int*) s;
+    memset(&flags, 0, sizeof(flags));
+    flags.bytes.c |= 3;
+    flags.bytes.a = 0x7f;
+    emitter = fcn_00455820(100, g_5f2900, flags, 1.0f, *arg, d3_UpdateBloodParticles);
+    for (i = 0; i < 100; ++i) {
+        height = (float)i;
+        emitter->items[i].x38 = 0;
+        emitter->items[i].x3c.value = height * 0.16f;
+        emitter->items[i].x40 = 0;
+        emitter->items[i].x10 = emitter->items[i].x38;
+        emitter->items[i].x14 = emitter->items[i].x3c.word;
+        emitter->items[i].x18 = emitter->items[i].x40;
+        emitter->items[i].x00 = fcn_005de784() * g_5eb8f8 * g_5eb7d0 - g_5eb8d8;
+        emitter->items[i].x04 = g_5eb8d8 - (fcn_005de784() * g_5eb8f8 + g_5eb8a8) * g_5eb7d0;
+        emitter->items[i].x08 = g_5eb8f0 - emitter->items[i].x04;
+        alpha = emitter->items[i].x3c.value * g_5eb8e8 - g_5eb8e0;
+        emitter->items[i].x4f = (unsigned char)(g_5eb830 > alpha ? g_5eb830 : alpha);
+    }
+    return emitter;
 }

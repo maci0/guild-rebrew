@@ -1,41 +1,34 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
-extern void * d2_DirtyRects;
+extern int g_5fed5c;
+extern int g_5fed60;
+extern int g_6f045c;
+extern int g_6f0458;
+extern char *g_6ed9a0;
 /* ADDRESS: GOLD 0x00468fa0 */
-void d2_QueueDirtyRect(int x, int y, int w, int h, char* obj)
+void __cdecl d2_QueueDirtyRect(int x, int y, int w, int h, char *obj)
 {
-	int lim;
-	int right;
-	int bottom;
-	int limy;
 	int i;
-	char* slot;
-	char* base;
 
-	if (*(int*) (obj + 0x190) == 0 || *(int*) (obj + 0x1a8) == 0) {
+	if (*(int *) (obj + 0x190) == 0 || *(int *) (obj + 0x1a8) == 0) {
 		return;
 	}
-	lim = d2_ClipRight;
-	if (x > lim) {
-		x = lim;
+	if (x > g_5fed5c) {
+		x = g_5fed5c;
 	}
 	if (x & 1) {
 		x--;
 		w = (w + 2) & ~1;
 	}
-	limy = *(int*) 0x5fed60;
-	bottom = y + h;
-	if (bottom > limy) {
-		h = limy - y;
+	if (y + h > g_5fed60) {
+		h = g_5fed60 - y;
 	}
-	right = x + w;
-	if (right > lim) {
-		w = lim - x;
+	if (x + w > g_5fed5c) {
+		w = g_5fed5c - x;
 	}
-	if (y < *(int*) 0x6f045c) {
-		y = *(int*) 0x6f045c;
+	if (y < g_6f045c) {
+		y = g_6f045c;
 	}
-	if (x < d2_ClipLeft) {
-		x = d2_ClipLeft;
+	if (x < g_6f0458) {
+		x = g_6f0458;
 	}
 	if (w < 0) {
 		w = 1;
@@ -43,22 +36,19 @@ void d2_QueueDirtyRect(int x, int y, int w, int h, char* obj)
 	if (h < 0) {
 		h = 1;
 	}
-	base = *(char**) &d2_DirtyRects;
-	slot = base;
 	i = 0;
-	while (*(int*) (slot + 8) != 0) {
+	while (*(int *) (g_6ed9a0 + i * 0x14 + 8) != 0) {
 		if (i >= 0x300) {
 			return;
 		}
-		slot += 0x14;
 		i++;
 	}
 	if (i >= 0x300) {
 		return;
 	}
-	*(int*) (base + i * 0x14) = x;
-	*(int*) (*(char**) &d2_DirtyRects + i * 0x14 + 4) = y;
-	*(int*) (*(char**) &d2_DirtyRects + i * 0x14 + 0xc) = w;
-	*(int*) (*(char**) &d2_DirtyRects + i * 0x14 + 0x10) = h;
-	*(int*) (*(char**) &d2_DirtyRects + i * 0x14 + 8) = (int) obj;
+	*(int *) (g_6ed9a0 + i * 0x14) = x;
+	*(int *) (g_6ed9a0 + i * 0x14 + 4) = y;
+	*(int *) (g_6ed9a0 + i * 0x14 + 0xc) = w;
+	*(int *) (g_6ed9a0 + i * 0x14 + 0x10) = h;
+	*(int *) (g_6ed9a0 + i * 0x14 + 8) = (int) obj;
 }

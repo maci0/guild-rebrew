@@ -55,6 +55,27 @@ void d2_FreeSpriteRemapLut(void);
 void d3_ReleaseSceneResource(void* a1);
 #endif
 
+#if defined(REBREW_GOLD)
+extern int g_f8f3a0[];
+extern int g_fa5d20[];
+extern VfsEntry *g_6ed918;
+extern int g_6ed920;
+extern void *g_6ed924;
+extern void *g_6ed928;
+extern void *g_6ed92c;
+extern void *g_6ed930;
+extern void *g_6ed948;
+extern void *g_6ed960;
+extern void *g_6ed964;
+extern void *g_6ed988;
+extern void *g_6ed994;
+extern void *g_6ed998;
+extern void *g_6ed99c;
+extern void *g_6ed9a0;
+extern void *g_f8f080;
+int fcn_005ded3f(void *file);
+#endif
+
 /* Shuts the resource system down: drops the animation tracks, every entry of
  * the file table, the open archive handles and the tracked allocations. */
 /* ADDRESS: GOLDTL 0x00465c60 */
@@ -63,100 +84,93 @@ void d3_ReleaseSceneResource(void* a1);
 void vfs_ShutdownResources(void)
 {
 #if defined(REBREW_GOLD)
-	int* track;
-	int i;
-	VfsEntry* entry;
-	void* p;
-	int sz;
+    int *track;
+    int i;
+    int offset;
+    int bytes;
+    VfsEntry *entry;
 
-	d2_ClearOverlaySprites();
-	i = 0;
-	track = (int*) 0xf8f3a0;
-	do {
-		if (*track == 1) {
-			d2_CloseWindow(i);
-		}
-		track = (int*) ((char*) track + 0x3c4);
-		i++;
-	} while ((int) track < 0xfa5d20);
-	i = 0;
-	do {
-		d2_DestroyGuiElement(i);
-		i++;
-	} while (i < 0x2ff);
-	for (i = 0; i < 0x800; i++) {
-		entry = (VfsEntry*) (d2_FileObjTable + i * 0x54);
-		if (entry->data != 0 && entry->size != 0) {
-			m_FreeTracked(entry->data);
-			sz = entry->size;
-			entry->data = 0;
-			*(int*) 0x6ed920 -= sz;
-		}
-	}
-	p = *(void**) 0x6ed92c;
-	if (p != 0) {
-		d2_DestroySurface(p);
-		*(void**) 0x6ed92c = 0;
-	}
-	if (d2_ScreenSurface != 0) {
-		d2_DestroySurface(d2_ScreenSurface);
-		d2_ScreenSurface = 0;
-	}
-	p = *(void**) 0x6ed928;
-	if (p != 0) {
-		d2_DestroySurface(p);
-		*(void**) 0x6ed928 = 0;
-	}
-	p = *(void**) 0x6ed930;
-	if (p != 0) {
-		d2_DestroySurface(p);
-		*(void**) 0x6ed930 = 0;
-	}
-	d2_FreeSpriteRemapLut();
-	p = *(void**) 0x6ed960;
-	if (p != 0) {
-		d3_ReleaseSceneResource(p);
-		*(void**) 0x6ed960 = 0;
-	}
-	p = *(void**) 0x6ed988;
-	if (p != 0) {
-		fclose((FILE*) p);
-	}
-	*(int*) 0x6ed948 = 0;
-	*(void**) 0x6ed988 = 0;
-	p = *(void**) 0x6ed964;
-	if (p != 0) {
-		m_FreeTracked(p);
-		*(void**) 0x6ed964 = 0;
-	}
-	if (d2_Controls != 0) {
-		m_FreeTracked(d2_Controls);
-		d2_Controls = 0;
-	}
-	if (d2_FileObjTable != 0) {
-		m_FreeTracked(d2_FileObjTable);
-		d2_FileObjTable = 0;
-	}
-	p = *(void**) 0x6ed994;
-	if (p != 0) {
-		m_FreeTracked(p);
-		*(void**) 0x6ed994 = 0;
-	}
-	p = *(void**) 0x6ed998;
-	if (p != 0) {
-		m_FreeTracked(p);
-		*(void**) 0x6ed998 = 0;
-	}
-	p = *(void**) 0x6ed99c;
-	if (p != 0) {
-		m_FreeTracked(p);
-		*(void**) 0x6ed99c = 0;
-	}
-	p = *(void**) &d2_DirtyRects;
-	if (p != 0) {
-		m_FreeTracked(p);
-		*(void**) &d2_DirtyRects = 0;
-	}
+    d2_ClearOverlaySprites();
+    i = 0;
+    track = g_f8f3a0;
+    do {
+        if (*track == 1) {
+            d2_CloseWindow(i);
+        }
+        track += 0xf1;
+        ++i;
+    } while ((int) track < (int) g_fa5d20);
+
+    i = 0;
+    do {
+        d2_DestroyGuiElement(i);
+        ++i;
+    } while (i < 0x2ff);
+
+    for (offset = 0; offset < 0x800; ++offset) {
+        entry = &g_6ed918[offset];
+        if (entry->data != 0 && entry->size != 0) {
+            m_FreeTracked(entry->data);
+            bytes = entry->size;
+            entry->data = 0;
+            g_6ed920 -= bytes;
+        }
+    }
+
+    if (g_6ed92c != 0) {
+        d2_DestroySurface(g_6ed92c);
+        g_6ed92c = 0;
+    }
+    if (g_6ed924 != 0) {
+        d2_DestroySurface(g_6ed924);
+        g_6ed924 = 0;
+    }
+    if (g_6ed928 != 0) {
+        d2_DestroySurface(g_6ed928);
+        g_6ed928 = 0;
+    }
+    if (g_6ed930 != 0) {
+        d2_DestroySurface(g_6ed930);
+        g_6ed930 = 0;
+    }
+    d2_FreeSpriteRemapLut();
+    if (g_6ed960 != 0) {
+        d3_ReleaseSceneResource(g_6ed960);
+        g_6ed960 = 0;
+    }
+    if (g_6ed988 != 0) {
+        fcn_005ded3f(g_6ed988);
+    }
+    g_6ed948 = 0;
+    g_6ed988 = 0;
+    if (g_6ed964 != 0) {
+        m_FreeTracked(g_6ed964);
+        g_6ed964 = 0;
+    }
+    if (g_f8f080 != 0) {
+        m_FreeTracked(g_f8f080);
+        g_f8f080 = 0;
+    }
+    if (g_6ed918 != 0) {
+        m_FreeTracked(g_6ed918);
+        g_6ed918 = 0;
+    }
+    if (g_6ed994 != 0) {
+        m_FreeTracked(g_6ed994);
+        g_6ed994 = 0;
+    }
+    if (g_6ed998 != 0) {
+        m_FreeTracked(g_6ed998);
+        g_6ed998 = 0;
+    }
+    if (g_6ed99c != 0) {
+        m_FreeTracked(g_6ed99c);
+        g_6ed99c = 0;
+    }
+    if (g_6ed9a0 != 0) {
+        m_FreeTracked(g_6ed9a0);
+        g_6ed9a0 = 0;
+    }
 #else
 	int* track;
 

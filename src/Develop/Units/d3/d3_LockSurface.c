@@ -1,43 +1,53 @@
 /* Surface vtable slots: Lock at +0x64, Restore at +0x6c. */
-#include "Develop/Units/dd_vesa/dd_vesa.h"
 typedef int (__stdcall* SurfLock)(void*, void*, unsigned int*, unsigned int, void*);
 typedef int (__stdcall* SurfRestore)(void*);
 
 /* Locks the surface, restoring it while Lock reports 0x887601c2 (surface
  * lost), publishes pitch and pixel depth, and returns the surface pointer
  * (0 on failure). The globals have no Gold data names yet. */
+typedef int (__stdcall *SurfLock)(void *, void *, unsigned int *, unsigned int, void *);
+typedef int (__stdcall *SurfRestore)(void *);
+extern unsigned int g_1464fb4;
+extern unsigned int g_146357c;
+extern unsigned int g_1463588;
+extern unsigned int g_1463568;
+extern unsigned int g_14661a0;
+extern unsigned int g_1464fa0;
 /* ADDRESS: GOLD 0x0041de30 */
-void* d3_LockSurface(void* surface, unsigned int flags)
+void *__cdecl d3_LockSurface(void *surface, unsigned int flags)
 {
-	unsigned int desc[0x7c / 4];
-	unsigned int bits;
-	unsigned int pitch;
-	int hr;
+    unsigned int desc[0x7c / 4];
+    unsigned int bits;
+    unsigned int pitch;
+    int hr;
 
-	desc[0] = 0x7c;
-	flags |= 0x801;
-	do {
-		hr = ((SurfLock) (*(void***) surface)[0x64 / 4])(surface, 0, desc, flags, 0);
-		if (hr == 0) {
-			goto locked;
-		}
-	} while (hr == (int) 0x887601c2 && ((SurfRestore) (*(void***) surface)[0x6c / 4])(surface) == 0);
-	return 0;
+    desc[0] = 0x7c;
+    flags |= 0x801;
+    do {
+        hr = ((SurfLock)(*(void ***)surface)[0x64 / 4])(surface, 0, desc, flags, 0);
+        if (hr == 0) {
+            goto locked;
+        }
+    } while (hr == (int)0x887601c2 &&
+             ((SurfRestore)(*(void ***)surface)[0x6c / 4])(surface) == 0);
+    return 0;
+
 locked:
-	bits = desc[0x54 / 4];
-	pitch = desc[0x10 / 4];
-	*(unsigned int*) 0x1464fb4 = bits;
-	*(unsigned int*) 0x146357c = pitch;
-	*(unsigned int*) 0x1463588 = pitch;
-	*(unsigned int*) 0x14661a0 = pitch / *(unsigned int*) 0x1463568;
-	*(unsigned int*) 0x1464fa0 = bits >> 3;
-	return (void*) desc[0x24 / 4];
+    bits = desc[0x54 / 4];
+    pitch = desc[0x10 / 4];
+    g_1464fb4 = bits;
+    g_146357c = pitch;
+    g_1463588 = pitch;
+    g_1464fa0 = bits >> 3;
+    g_14661a0 = pitch / g_1463568;
+    return (void *)desc[0x24 / 4];
 }
 
+void* __cdecl dd_LockPrimarySurface(void* surface);
 
 /* Inferred name: select software storage or lock the DirectDraw surface. */
 /* ADDRESS: GOLD 0x0041dec0 */
-char dd_LockDrawingBuffer(void)
+char __cdecl dd_LockDrawingBuffer(void)
 {
     void* buffer;
 
@@ -72,7 +82,7 @@ char dd_LockDrawingBuffer(void)
 
 /* Inferred name: DirectDraw path uses the helper that adds flags 0x801. */
 /* ADDRESS: GOLD 0x0041df80 */
-char dd_LockDrawingBufferWithWait(void)
+char __cdecl dd_LockDrawingBufferWithWait(void)
 {
     void* buffer;
 
@@ -107,7 +117,7 @@ char dd_LockDrawingBufferWithWait(void)
 
 /* Inferred name: releases the active drawing buffer for valid display modes. */
 /* ADDRESS: GOLD 0x0041e050 */
-void dd_UnlockDrawingBuffer(void)
+void __cdecl dd_UnlockDrawingBuffer(void)
 {
     void* surface;
 
@@ -127,7 +137,7 @@ void dd_UnlockDrawingBuffer(void)
 
 /* Inferred name: color-fill Blt, restoring and retrying a lost surface. */
 /* ADDRESS: GOLD 0x0041e0a0 */
-char dd_FillSurfaceRect(void* surface, void* rect, unsigned int color)
+char __cdecl dd_FillSurfaceRect(void* surface, void* rect, unsigned int color)
 {
     unsigned int effects[25];
     int result;

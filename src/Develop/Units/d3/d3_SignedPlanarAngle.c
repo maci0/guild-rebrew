@@ -5,37 +5,50 @@
 #if defined(REBREW_GOLD)
 extern char d3_NegPi[];
 
+extern float g_5eb788;
+extern float g_5eb7d8;
+extern float g_5ebb94;
+extern float g_5ebb98;
+extern float g_5ebb9c;
+extern double g_5eb838;
+extern void __cdecl d3_NormalizeVector(float *);
+extern int __cdecl CompareVector3WithinTolerance(float *, float *, float);
+extern double __cdecl acos(double);
 /* ADDRESS: GOLD 0x004539e0 */
-float d3_SignedPlanarAngle(float* a, float* b)
+float __cdecl d3_SignedPlanarAngle(float *a, float *b)
 {
     float first[4];
     float second[4];
     float opposite[4];
     float cr[3];
     float orientation;
+    float *secondY = &second[1];
+    float *secondZ = &second[2];
 
-    second[1] = 0.0f;
-    first[1] = 0.0f;
     first[0] = a[0];
     first[2] = a[2];
+    *secondY = 0.0f;
+    first[1] = 0.0f;
     second[0] = b[0];
-    second[2] = b[2];
+    *secondZ = b[2];
     d3_NormalizeVector(first);
     d3_NormalizeVector(second);
     if (CompareVector3WithinTolerance(first, second, 1.0e-7f))
-        return 0.0f;
+        return g_5eb788;
+
     opposite[0] = -second[0];
     opposite[1] = -second[1];
     opposite[2] = -second[2];
     if (CompareVector3WithinTolerance(first, opposite, 1.0e-7f))
-        return *(float*) d3_NegPi;
+        return g_5eb7d8;
+
     cr[0] = second[2] * first[1] - second[1] * first[2];
     cr[1] = second[0] * first[2] - second[2] * first[0];
     cr[2] = second[1] * first[0] - second[0] * first[1];
-    orientation = *(float*) 0x5ebb94 * cr[0] + *(float*) 0x5ebb98 * cr[1] + *(float*) 0x5ebb9c * cr[2];
-    if (orientation > 0.0f)
-        return -acos(second[2] * first[2] + second[1] * first[1] + second[0] * first[0]);
-    return (acos(second[2] * first[2] + second[1] * first[1] + second[0] * first[0]) - 6.2831854820251465);
+    orientation = g_5ebb94 * cr[0] + g_5ebb98 * cr[1] + g_5ebb9c * cr[2];
+    if (orientation > g_5eb788)
+        return -acos(second[0] * first[0] + (second[2] * first[2] + second[1] * first[1]));
+    return acos(second[0] * first[0] + (second[2] * first[2] + second[1] * first[1])) - g_5eb838;
 }
 #else
 extern double dbl_two_pi;
