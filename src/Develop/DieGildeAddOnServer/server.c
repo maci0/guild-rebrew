@@ -49,9 +49,6 @@ int g_server_flag = 1;
 /* Creates the TCP listen socket for accepting client
  * connections. Calls WSAStartup, socket(), bind(), listen(). */
 
-/* Console control handler for graceful shutdown.
- * Handles Ctrl+C and close events. Always returns 0. */
-
 extern int g_game_speed_value; /* 0x1002c3f0 */
 
 extern char g_module_path[0x104]; /* 0x101de9a0 */

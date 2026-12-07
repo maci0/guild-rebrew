@@ -37,8 +37,9 @@ FP rounding or observable reloads.
   the original TU context during probes.
 - A `return` inside a loop can trigger epilogue merging. Check return placement
   before treating shared epilogues as a compiler limit. In the
-  [November 5 archive](goal-history.md#full-notebooks), read `docs/codegen-walls.md`
-  section 2 together with its correction in `docs/msvc6-c-shapes.md` section 200.
+  [November 5 archive](goal-history.md#full-notebooks), read section 2 of the
+  archived `docs/codegen-walls.md` together with its correction in section 200
+  of the archived `docs/msvc6-c-shapes.md`.
 - Keep logging literals, argument order and even native API-format mismatches
   faithful. Correcting the game is a different task from reconstructing it.
 
