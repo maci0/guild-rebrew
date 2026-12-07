@@ -42,7 +42,8 @@ void he_RunSetGebUpgrade(char* action)
 			rec = (ENTITY_SLOT*) (gm_EntitySlotTable + (((HE_ACTION_RECORD*) action)->house) * 0x21c);
 			if (rec->entity_state.u8 == 6) {
 				io_FormatTextBuffer(buf, 0x17e7, ent);
-				he_MessageBoxQuickjump(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].entity_id, ((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].entity_id,
+				he_MessageBoxQuickjump(((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].entity_id,
+					((ENTITY_RECORD_VIEW*)gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house].entity_id,
 					buf, 0, mode,
 					ent->entity_id.s32, -1, 0, (int) "_NACHRICHTEN_HS_51");
 			}
