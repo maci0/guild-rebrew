@@ -894677,18 +894677,18 @@ status = "EXACT"
 similarity = 100.0
 
 ["GOLDTL.0x00455f80".verification]
-source_hash = "8af86d3932423f9e116d963c015313ff6a1910d24ee3fdb623b7f4dee9573afb"
+source_hash = "e20ea89b7fd4d94f7296f91ad66aed3f5a7d0b0564de4a4c5727dbac9f2981d8"
 reference_hash = "1ab8de1db61812ecf1c1e7874fabe9ae01801b9540784e3168ae05f4c9c7c999"
 reference_size = "246"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "3c4fbd58bb512c842b86173a1146bfa1e4f817c5f6ce7871ca4107fa31318776"
+compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x455f80"
 context_hash = ""
 defines = "(none)"
-input_hash = "7a258b1ca38a51b5fc9b57eba1cc81a65b91b2dd69b54093a33d40399e42303b"
+input_hash = "9c834b3687f6b44f4dc7826005be2bb089b3495b4f3dffe6495282a66a714d0b"
 aligned_pairs = 90
 target_instructions = 90
 candidate_instructions = 90
@@ -894696,7 +894696,7 @@ hunks = 0
 similarity = 100.0
 status = "EXACT"
 writer = "test"
-measured_at = "2026-12-03T23:06:30+00:00"
+measured_at = "2026-12-07T01:31:23+00:00"
 
 [["GOLDTL.0x00455f80".status_history]]
 old_status = "STUB"
@@ -1095700,14 +1095700,14 @@ source_hash = "e20ea89b7fd4d94f7296f91ad66aed3f5a7d0b0564de4a4c5727dbac9f2981d8"
 reference_hash = "1ab8de1db61812ecf1c1e7874fabe9ae01801b9540784e3168ae05f4c9c7c999"
 reference_size = "246"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3ddd77a703f53fa740d488f1f91364380fec2e2679799a21ea7d38d2123a597"
+compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x44b740"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "1a6b9bf4d0005af549fb00c5a33d4fa5f1b91cb5a143ca41f141f3b3f5d94805"
+input_hash = "0562aab02928b4b4f6a0d4a2bf39f42ee1276ef67c23ffd53a1ce5991cc65966"
 aligned_pairs = 90
 target_instructions = 90
 candidate_instructions = 90
@@ -1095715,7 +1095715,7 @@ hunks = 0
 similarity = 100.0
 status = "EXACT"
 writer = "test"
-measured_at = "2026-12-07T00:48:48+00:00"
+measured_at = "2026-12-07T01:31:40+00:00"
 
 ["GOLDDE.0x005f2152"]
 size = 57
