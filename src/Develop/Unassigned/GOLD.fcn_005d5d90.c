@@ -42,7 +42,7 @@ extern void d3_ReleaseUnusedSceneObjects(void);
 extern void d3_SetHighlightMode(Byte);
 
 /* ADDRESS: GOLD 0x005d5d90 */
-void __cdecl d2_RunIntroCutsceneGate(void)
+void d2_RunIntroCutsceneGate(void)
 {
     Byte shadowOption = g_6f35c7;
     unsigned int oldSize = g_fb9260;

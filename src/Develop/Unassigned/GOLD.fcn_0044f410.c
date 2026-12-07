@@ -17,7 +17,7 @@ typedef struct tagLOAD {
     int base;
 } LOAD;
 /* ADDRESS: GOLD 0x0044f410 */
-void __cdecl d3_ReadObjectPosition(int fp, LOAD *ld)
+void d3_ReadObjectPosition(int fp, LOAD *ld)
 {
     int v;
 

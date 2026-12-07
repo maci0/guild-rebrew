@@ -7,22 +7,22 @@ extern int g_5fe710;
 extern signed char g_624588;
 extern int g_760638;
 
-int __cdecl d2_RunChooseMissionDialogGold(void);
-int __cdecl d2_LoadForm(int, int, char *);
-void __cdecl d2_CenterTopLevelWindows(int);
-void __cdecl d2_SetForm(int, int);
-int __cdecl io_AppendText();
-int __cdecl d2_GetWindowListItem(int, int, int);
-int __cdecl fcn_0046c480(int, int, int, int, int, int, int);
-void __cdecl d2_SelectRadioGroup(int, int);
-void __cdecl d2_AddToRadioGroup(int, int);
-int __cdecl main_RunFrameLoop(int (*)(void), int);
-void __cdecl d2_UpdateRadioGroup(int);
-int __cdecl d2_ChooseMission(int);
-void __cdecl d2_ClearRadioGroup(int);
-void __cdecl d2_FreeWindowSlot(int);
+int d2_RunChooseMissionDialogGold(void);
+int d2_LoadForm(int, int, char *);
+void d2_CenterTopLevelWindows(int);
+void d2_SetForm(int, int);
+int io_AppendText();
+int d2_GetWindowListItem(int, int, int);
+int fcn_0046c480(int, int, int, int, int, int, int);
+void d2_SelectRadioGroup(int, int);
+void d2_AddToRadioGroup(int, int);
+int main_RunFrameLoop(int (*)(void), int);
+void d2_UpdateRadioGroup(int);
+int d2_ChooseMission(int);
+void d2_ClearRadioGroup(int);
+void d2_FreeWindowSlot(int);
 /* ADDRESS: GOLD 0x004b4040 */
-int __cdecl d2_RunChooseMissionDialogGold(void)
+int d2_RunChooseMissionDialogGold(void)
 {
     int k;
     int iVar1;

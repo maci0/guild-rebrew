@@ -40,7 +40,7 @@ extern int sprintf(char *, const char *, ...);
 extern int d2_ShowTxt(int, int, const char *, int);
 
 /* ADDRESS: GOLD 0x0058ae70 */
-void __cdecl d2_ShowSceneSelectionInfo(void)
+void d2_ShowSceneSelectionInfo(void)
 {
     char text[256];
     SceneEntry *scene;

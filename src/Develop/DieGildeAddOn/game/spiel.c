@@ -38,7 +38,6 @@ void* gm_FindNextFilteredEntity(void);
 int gm_CleanupBuildingEntity(unsigned char*);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
-extern int g_entity_id_counter;
 
 int amt_ClearEntityLinks(char* entity);
 int compute_size(char*, int);
@@ -202,16 +201,13 @@ char* gm_FindEntityByOwner(int);
 int gm_GetMsgField(char*, char*);
 int ahm_LookupEntityInTable(int);
 
-extern int rand(void);
 
 double gm_RandomFloat01(void);
 extern const float g_const_0_0;
 
 /* Canonical definitions live in Units/m_alloc/m_alloc2.c. */
 
-extern char g_stream_pool[];
 
-extern int vfs_OpenStreamCount;
 
 /* 0x10034678 */
 

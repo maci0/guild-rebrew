@@ -12,13 +12,13 @@ extern int g_6ed938;
 extern int g_143fc50;
 extern int g_143fc54[];
 
-int __cdecl d2_ClearAndScrollSubform(int, int, int);
-int __cdecl d2_ShowCenteredTxt(int, int, int, int, int);
-int __cdecl fcn_005be500(int, int, int, int, int *, int);
-int __cdecl d2_ShowRightAlignedTxt(int, int, int, int, int);
-void __cdecl d2_EnableDialogItems(unsigned int, int);
+int d2_ClearAndScrollSubform(int, int, int);
+int d2_ShowCenteredTxt(int, int, int, int, int);
+int fcn_005be500(int, int, int, int, int *, int);
+int d2_ShowRightAlignedTxt(int, int, int, int, int);
+void d2_EnableDialogItems(unsigned int, int);
 /* ADDRESS: GOLD 0x005c06a0 */
-int __cdecl d2_PopulateSubformListB(int param_1, int param_2, int param_3, unsigned int param_4, int param_5)
+int d2_PopulateSubformListB(int param_1, int param_2, int param_3, unsigned int param_4, int param_5)
 {
     int result;
 

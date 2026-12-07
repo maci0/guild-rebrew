@@ -8,7 +8,7 @@ void * m_alloc(int size, char *tag);
 void m_FreeTracked(void *ptr);
 void CloseVfsStream(void *fp);
 /* ADDRESS: GOLD 0x0044d1f0 */
-void __cdecl d3_LoadTextureSetGold(int name, void **textures, int *outw, int *outh)
+void d3_LoadTextureSetGold(int name, void **textures, int *outw, int *outh)
 {
     void *fp;
     int h;

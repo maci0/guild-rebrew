@@ -15,7 +15,7 @@ extern int amt_GetRoleTemplate(int role, OFFICE_ROLE_TEMPLATE *out);
 extern unsigned short *gm_LookupEntityRecordById(int id);
 
 /* ADDRESS: GOLD 0x00505e60 */
-int __cdecl amt_GetOfficeScore(unsigned short entity, int local_only)
+int amt_GetOfficeScore(unsigned short entity, int local_only)
 {
     int offset;
     int score;

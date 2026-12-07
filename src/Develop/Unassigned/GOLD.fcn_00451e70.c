@@ -48,7 +48,7 @@ typedef struct Context {
 extern unsigned char g_633450;
 
 /* ADDRESS: GOLD 0x00451e70 */
-void __cdecl d3_RestoreItemStates(Context *context)
+void d3_RestoreItemStates(Context *context)
 {
     Node *node;
     Owner *owner;

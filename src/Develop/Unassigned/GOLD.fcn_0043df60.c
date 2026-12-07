@@ -1,11 +1,11 @@
 #include <string.h>
 
-void __cdecl d3_CleanupObjectResources(char *o);
-int __cdecl d3_LoadModel(int baseName, int altName);
-void __cdecl d3_AssignObjectMesh(char *o, int a, char *b);
-void __cdecl d3_InvalidateSubTreeFlags(char *o, int flag);
+void d3_CleanupObjectResources(char *o);
+int d3_LoadModel(int baseName, int altName);
+void d3_AssignObjectMesh(char *o, int a, char *b);
+void d3_InvalidateSubTreeFlags(char *o, int flag);
 /* ADDRESS: GOLD 0x0043df60 */
-char __cdecl d3_RefreshObjectMesh(char *param_1, int *param_2)
+char d3_RefreshObjectMesh(char *param_1, int *param_2)
 {
     char acStack_100[256];
     char *pcVar5;

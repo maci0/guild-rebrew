@@ -2,11 +2,11 @@ extern void d3_DisposeObject(int);
 extern int d3_GetNextSceneNode(int);
 extern void d3_CleanupObjectDrawData(int);
 extern void d3_LoadModel(int, int);
-void __cdecl d3_AssignObjectMesh(char *param_1, int param_2, char *param_3);
+void d3_AssignObjectMesh(char *param_1, int param_2, char *param_3);
 extern void d3_ReloadAllTextures(int, int);
 extern void d3_UpdateObjectLighting(int);
 /* ADDRESS: GOLD 0x00447340 */
-unsigned char __cdecl d3_ReloadObjectModel(int param_1, int param_2)
+unsigned char d3_ReloadObjectModel(int param_1, int param_2)
 {
     int iVar1;
     int iVar2;

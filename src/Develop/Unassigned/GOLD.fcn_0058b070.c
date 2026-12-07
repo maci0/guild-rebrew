@@ -38,7 +38,7 @@ void d2_ShowTxt(short x, short y, const char *text, int window);
 char *strcat(char *dest, const char *src);
 
 /* ADDRESS: GOLD 0x0058b070 */
-void __cdecl d2_ShowScenePlayerList(void)
+void d2_ShowScenePlayerList(void)
 {
     char text[256];
     int y = 10;

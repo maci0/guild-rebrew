@@ -5,14 +5,14 @@ extern short g_f8f128[];
 extern char g_f8f368[];
 extern int g_f8f384[];
 
-int __cdecl d2_ClearAndScrollSubform(int, int, int);
-void __cdecl d2_EnableDialogItems(unsigned int, int *);
-void __cdecl io_FormatTextBuffer(char *, const char *, ...);
-void __cdecl d2_ShowCenteredTxt(char *, int, int, int, int);
-void __cdecl fcn_005be500(int, int, int, int, int *, int);
-void __cdecl d2_ShowRightAlignedTxt(int, int, int, int, int);
+int d2_ClearAndScrollSubform(int, int, int);
+void d2_EnableDialogItems(unsigned int, int *);
+void io_FormatTextBuffer(char *, const char *, ...);
+void d2_ShowCenteredTxt(char *, int, int, int, int);
+void fcn_005be500(int, int, int, int, int *, int);
+void d2_ShowRightAlignedTxt(int, int, int, int, int);
 /* ADDRESS: GOLD 0x005c0530 */
-int __cdecl d2_PopulateSubformListA(int param_1, int param_2, int param_3, unsigned int param_4, int *param_5)
+int d2_PopulateSubformListA(int param_1, int param_2, int param_3, unsigned int param_4, int *param_5)
 {
     char buf[256];
     int saved;

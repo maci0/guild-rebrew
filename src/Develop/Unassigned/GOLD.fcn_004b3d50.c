@@ -16,7 +16,7 @@ int sb_CheckVoicePlaying(int);
 void sb_StopVoice(int, int);
 
 /* ADDRESS: GOLD 0x004b3d50 */
-int __cdecl d2_RunMissionAssignmentDialog(int param_1, int param_2)
+int d2_RunMissionAssignmentDialog(int param_1, int param_2)
 {
     int result;
     char *spec;

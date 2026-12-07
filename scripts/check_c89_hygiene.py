@@ -79,7 +79,7 @@ def load_type_bound_paths(root: Path) -> set[Path]:
         return bound
     try:
         data = tomllib.loads(types_toml.read_text(encoding="utf-8", errors="replace"))
-    except OSError, tomllib.TOMLDecodeError:
+    except (OSError, tomllib.TOMLDecodeError):
         return bound
 
     types_tbl = data.get("types")

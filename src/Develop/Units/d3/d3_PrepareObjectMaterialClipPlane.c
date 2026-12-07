@@ -48,10 +48,10 @@ typedef struct ClipContext {
 extern void *g_63344c;
 extern char *g_fc2dec;
 
-void __cdecl m_FreeTracked(void *);
-void __cdecl d3_TransformDirectionToView(Object *, char *, Vec3 *, Vec3 *);
-void *__cdecl fcn_00454bd0(Object *, char *);
-void __cdecl d3_ProjectPointsToScreen(void);
+void m_FreeTracked(void *);
+void d3_TransformDirectionToView(Object *, char *, Vec3 *, Vec3 *);
+void *fcn_00454bd0(Object *, char *);
+void d3_ProjectPointsToScreen(void);
 
 /* ADDRESS: GOLD 0x004554a0 */
 Object *d3_PrepareObjectMaterialClipPlane(Object *object, ClipContext *context)
