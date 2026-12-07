@@ -26,7 +26,7 @@ void __cdecl fcn_00436de0(float, float, float, float, float, float);
 void __cdecl fcn_004391d0(void);
 void __cdecl fcn_0043b6e0(int);
 /* ADDRESS: GOLD 0x0043b950 */
-void __cdecl fcn_0043b950(float w, float h, float x, float y, float znear, float zfar, float dist, int sw, int sh)
+void __cdecl d3_SetViewportProjectionParams(float w, float h, float x, float y, float znear, float zfar, float dist, int sw, int sh)
 {
     int left;
     int top;

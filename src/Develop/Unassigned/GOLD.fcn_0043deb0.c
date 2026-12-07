@@ -10,7 +10,7 @@ void __cdecl fcn_00441ea0(int a);
 void __cdecl fcn_00438e60(int a, int b, int c, void *cb);
 void __cdecl fcn_0045e610(int a, int b);
 /* ADDRESS: GOLD 0x0043deb0 */
-char __cdecl fcn_0043deb0(int flags)
+char __cdecl d3_RefreshSceneForFlags(int flags)
 {
     char buf[256];
 
