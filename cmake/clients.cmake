@@ -88,6 +88,12 @@ if(REBREW_BUILD_GOLD)
   # keep its Gold contribution at the former Units/d3 slot.
   rebrew_gold_source_before(src/Develop/Units/m_alloc/d3e_ReadSceneEvents.c
     src/Develop/Units/d3/d3sm_Build.c)
+  # d2_ShowAlignedText merged the GOLD 0x5bd210..0x5bd340 trio from
+  # Unassigned; keep it at the former slot before d3_GetSceneById.
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowAlignedText.c
+    src/Develop/Unassigned/d3_GetSceneById.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowSceneSelection.c
+    src/Develop/Unassigned/d3_GetSceneById.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)
