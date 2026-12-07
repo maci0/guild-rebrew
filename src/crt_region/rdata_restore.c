@@ -10,7 +10,7 @@ experiment assumed the binary kept these as unreferenced .rdata contributions;
 this TU reproduces the exact bytes so the section lands at the original RVA.
 
 The experiment emitted one blob and placed it in the link right after
-trees.c.obj (historical order_sources.py), so its .rdata contribution starts at
+trees.c.obj, so its .rdata contribution starts at
 0x252e8 in that recipe. Historically compiled so byte-identity
 builds consumed it; current builds use the selected source/library owners.
 

@@ -5,8 +5,7 @@
 /* Historical replacement-link experiment; current server excludes this file. NOT a game override: this is stock LIBCMT __amsg_exit from dllcrt0.obj.
  * The bytes at 0x1001ba71 are identical to the library body outside that
  * object's own relocation slots, so the original simply linked it. The same
- * holds for the other functions in this file (see
- * .scratch/libcmt_probe/SUMMARY.md).
+ * holds for the other functions in this file.
  *
  * The historical replacement link kept this file: compiling it kept
  * LIBCMT crt0msg.obj out, and that object would add 0x2c2 bytes of

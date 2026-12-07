@@ -9,9 +9,9 @@
  *
  *
  *
- * Types follow the byte-verified extern declarations in this directory
- * (crt_init.c, dllmain.c, malloc.c, free.c, realloc.c, lock_streams.c,
- * mlock.c): _osver/b8/bc/c0 are unsigned -- __CRT_INIT shifts them
+ * Types follow the byte-verified extern declarations of the former
+ * crt_region CRT-startup and allocator TUs (removed; only this
+ * historical file remains): _osver/b8/bc/c0 are unsigned -- __CRT_INIT shifts them
  * with SHR in the reference; g_dllmain_user_handler is the DllMain user-handler
  * fnptr; locktable holds CRITICAL_SECTION* entries; g_lock_stream_table
  * anchors the stream lock-pointer table (lock index math uses its

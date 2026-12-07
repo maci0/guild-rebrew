@@ -6,7 +6,8 @@ Usage:
 
 Without ``--apply``, prints planned header and source changes and writes nothing.
 ``--decisions`` replaces the decisions files in
-``scripts/consolidate_decls.toml`` (repeat to add several files). Walks upward from the first target path,
+``scripts/consolidate_decls.toml`` (repeat to add several files; missing
+conflicts/decisions TSVs are treated as empty). Walks upward from the first target path,
 then the CWD, then this script's directory to locate ``rebrew-project.toml``.
 """
 

@@ -2,7 +2,7 @@
 
 Usage:
     uv run --frozen python scripts/drop_duplicate_decls.py [--dry-run | --apply | --check]
-        [--jobs N] [--json] [--intra-only | --header-only] [--verify] [PATHS...]
+        [-j N | --jobs N] [--json] [--intra-only | --header-only] [--verify] [PATHS...]
 
 By default, runs in ``--dry-run`` mode and writes nothing.
 

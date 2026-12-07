@@ -41,7 +41,8 @@ The listen socket is nonblocking TCP. `FIONBIO` is `0x8004667e` and the listen
 backlog is 5, both in `srv_CreateListenSocket` in `server.c`. UDP discovery is
 sent to `255.255.255.255` by `SendBroadcastPacket` in
 `src/Develop/Units/net/broadcast.c`. Announcements use `timeGetTime` and
-sync uses `GetTickCount`. The lobby loop sleeps 30 ms (`Sleep(0x1e)`). Host
+sync uses `GetTickCount`. The English lobby loop sleeps 30 ms (`Sleep(0x1e)`);
+the German loop sleeps 15 ms (`Sleep(0xf)`, `SRV_LOOP_SLEEP_MS`). Host
 selection uses player flag `0x400`, not connection order.
 
 The server reads `Config/Port` (default `0x1d6b`) and `General/GamePath` from
