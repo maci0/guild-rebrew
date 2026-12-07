@@ -12,7 +12,7 @@ typedef struct {
     char pad_1d4[0x118];
 } Control;
 
-extern Control *g_f8f080;
+extern char *d2_Controls;
 extern char *g_1441500[];
 extern int g_14673a0;
 extern char io_LastKeyScancode;
@@ -47,13 +47,13 @@ void __cdecl fcn_005d8060(void)
         control = d2_AddElementToWindow(8, (short)(i * 28 + 10),
                                         i + 0x605, g_6ed938);
         slots[i] = control;
-        g_f8f080[control].flag_48 = 1;
-        g_f8f080[control].flag_4c = 1;
+        ((Control*) d2_Controls)[control].flag_48 = 1;
+        ((Control*) d2_Controls)[control].flag_4c = 1;
         d2_AssignElementFont(control, 0x55);
         d2_SetControlText(control, g_1441500[i]);
-        g_f8f080[control].width = 0x78;
-        g_f8f080[control].height = 0x1e;
-        g_f8f080[control].style = 3;
+        ((Control*) d2_Controls)[control].width = 0x78;
+        ((Control*) d2_Controls)[control].height = 0x1e;
+        ((Control*) d2_Controls)[control].style = 3;
         d2_SetElementValue(control, d2_TestTutorialFlag0x6f263c(i + 0x605) == 0);
         ++i;
     } while (i < 9);

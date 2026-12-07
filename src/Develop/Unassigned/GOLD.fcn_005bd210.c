@@ -13,7 +13,7 @@ typedef struct {
     char pad_060[0x28c];
 } D2_CONTROL_T;
 
-extern D2_CONTROL_T *g_f8f080;
+extern char *d2_Controls;
 
 void __cdecl d2_SetCurrentFont(int font);
 void __cdecl d2_RenderWrappedText(int x, int y, int w, int h, int zero, int text, int flags);
@@ -31,7 +31,7 @@ void __cdecl fcn_005bd210(int text, int x, int y, int w, int font)
         fcn_00476750(g_6ed970, g_6ed974, g_6ed968, g_6ed96c);
     }
     r = d2_ShowTxt(x - w / 2, y, (char *)text, g_6ed938);
-    g_f8f080[r].value_5c = 1;
-    g_f8f080[r].width = (short)w;
+    ((D2_CONTROL_T*) d2_Controls)[r].value_5c = 1;
+    ((D2_CONTROL_T*) d2_Controls)[r].width = (short)w;
     d2_AssignElementFont(r, font);
 }

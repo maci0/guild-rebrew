@@ -16,7 +16,7 @@ extern int g_6f5e2c;
 extern int g_62aa88;
 extern char g_602548[];
 extern int g_6ed938;
-extern WindowElement *g_f8f080;
+extern char *d2_Controls;
 extern unsigned char g_6f5e30;
 extern unsigned char g_6f5e2b;
 extern unsigned char g_6f5e31;
@@ -57,13 +57,13 @@ void __cdecl fcn_0058ae70(void)
     d2_SetForm(g_62aa88, 3);
     io_AppendText(g_602548);
     element = d2_AddElementToWindow(5, 10, g_6f5e2c + 0x59a, g_6ed938);
-    x = g_f8f080[element].width + 15;
+    x = ((WindowElement*) d2_Controls)[element].width + 15;
 
     value = g_6f5e30 == 0 ? g_143a614 : g_143a63c;
     fcn_005de7a2(text, g_62359c, value, g_6f5e32, g_6f5e42);
     element = d2_ShowTxt(x, 10, text, g_6ed938);
     y = 10;
-    lineHeight = g_f8f080[element].height + 2;
+    lineHeight = ((WindowElement*) d2_Controls)[element].height + 2;
     y += lineHeight;
 
     if (g_6f5e30 == 1)

@@ -7,7 +7,7 @@ extern int g_144abe8;
 extern int g_144abec;
 extern int g_144abf0;
 extern int g_9364dc;
-extern int *g_f8f080;
+extern char *d2_Controls;
 
 void __cdecl d2_SetForm(int form, int value);
 int __cdecl d2_CreateButtonRow();
@@ -21,6 +21,6 @@ void __cdecl fcn_0058ac10(void)
     d2_CreateButtonRow(g_6ed938, 0, &g_62aa84, 1, g_144abf0);
     if (g_9364dc == 0x7f)
     {
-        *(int *)((char *)g_f8f080 + g_62aa80 * 748 + 0x3c) = 1;
+        *(int *)((char *)((int*) d2_Controls) + g_62aa80 * 748 + 0x3c) = 1;
     }
 }

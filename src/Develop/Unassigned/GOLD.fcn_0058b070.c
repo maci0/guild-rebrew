@@ -24,7 +24,7 @@ typedef struct Element {
 extern int g_62aa88, g_6ed938, g_6f5e00, g_6f5ea0;
 extern int *g_6f267c;
 extern int g_6f5e80[8];
-extern Element *g_f8f080;
+extern char *d2_Controls;
 extern Player *g_6f5e78;
 extern char g_602548[], g_62aab4[];
 extern char *g_143a614, *g_143a63c, *g_144abf4;
@@ -58,17 +58,17 @@ void __cdecl fcn_0058b070(void)
             fcn_005de7a2(text, g_62aab4, label, player->first, player->second);
             if (player->suffix != 0)
                 strcat(text, g_144abf4);
-            d2_ShowTxt(g_f8f080[index].x + 10, y, text, g_6ed938);
-            y += g_f8f080[index].height + 5;
+            d2_ShowTxt(((Element*) d2_Controls)[index].x + 10, y, text, g_6ed938);
+            y += ((Element*) d2_Controls)[index].height + 5;
             g_6f5e80[i] = index;
             if (player == g_6f5e78)
                 g_6f5ea0 = i;
             else {
-                g_f8f080[index].enabled = 1;
-                g_f8f080[index].kind = 3;
+                ((Element*) d2_Controls)[index].enabled = 1;
+                ((Element*) d2_Controls)[index].kind = 3;
             }
             if (g_6f5e00 == player->id)
-                g_f8f080[index].marked = 1;
+                ((Element*) d2_Controls)[index].marked = 1;
         }
     } while (++i < 8);
 }

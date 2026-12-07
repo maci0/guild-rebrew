@@ -12,7 +12,7 @@ struct d2_TextObj
     char pad4[0x270];
 };
 
-extern struct d2_TextObj *g_f8f080;
+extern char *d2_Controls;
 unsigned short __cdecl d2_CalcTextWidth(char *text, int width);
 /* ADDRESS: GOLD 0x004734c0 */
 void __cdecl fcn_004734c0(int index, char *text)
@@ -22,13 +22,13 @@ void __cdecl fcn_004734c0(int index, char *text)
     char *d;
 
     s = text;
-    d = g_f8f080[index].f78;
+    d = ((struct d2_TextObj*) d2_Controls)[index].f78;
     do
     {
         c = *s++;
         *d++ = c;
     } while (c != 0);
 
-    if (g_f8f080[index].f5c == 0 && g_f8f080[index].f60 == 0)
-        g_f8f080[index].f14 = d2_CalcTextWidth(text, g_f8f080[index].f74);
+    if (((struct d2_TextObj*) d2_Controls)[index].f5c == 0 && ((struct d2_TextObj*) d2_Controls)[index].f60 == 0)
+        ((struct d2_TextObj*) d2_Controls)[index].f14 = d2_CalcTextWidth(text, ((struct d2_TextObj*) d2_Controls)[index].f74);
 }

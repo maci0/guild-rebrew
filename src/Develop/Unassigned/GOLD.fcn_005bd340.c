@@ -1,5 +1,5 @@
 extern int g_6ed938;
-extern unsigned char *g_f8f080;
+extern char *d2_Controls;
 
 int __cdecl d2_ShowTxt(int a, int b, int c, int d);
 void __cdecl d2_AssignElementFont(int a, int b);
@@ -9,7 +9,7 @@ void __cdecl fcn_005bd340(int param_1, int param_2, int param_3, unsigned short 
     int element;
 
     element = d2_ShowTxt(param_2, param_3, param_1, g_6ed938);
-    *(int *)(g_f8f080 + element * 0x2ec + 0x60) = 0;
-    *(unsigned short *)(g_f8f080 + element * 0x2ec + 0x14) = param_4;
+    *(int *)(((unsigned char*) d2_Controls) + element * 0x2ec + 0x60) = 0;
+    *(unsigned short *)(((unsigned char*) d2_Controls) + element * 0x2ec + 0x14) = param_4;
     d2_AssignElementFont(element, param_5);
 }
