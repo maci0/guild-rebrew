@@ -5,9 +5,10 @@
 #include "Develop/DieGildeAddOn/game/gm_slot_table_kind.h"
 
 /* Client data views; declarations allocate no storage. */
-#ifdef REBREW_GOLD
+#if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
-#else
+#elif !defined(REBREW_SERVER)
+/* Client-only storage (TL/GOLDDE); server.dll has no d2_Windows. */
 extern Win_1015f40 d2_Windows[0x60];
 #endif
 extern s_1015f4c d2_WindowMetricsView[];

@@ -3083,11 +3083,10 @@ kind = "GLOBAL"
 type = "unsigned char[414720]"
 size = 414720
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-10-17T12:44:33+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-07T11:35:40+00:00"
+storage_kind = "object"
 note = "Declaration-only client view; storage owner and backing unresolved. Native allocation/access evidence: .scratch/goal-tl-callee-identities/resolver-native-witness.json."
-status = "DISPLACED"
 
 ["GOLD.0x00770b80".verification]
 status = "DISPLACED"
@@ -3101,8 +3100,12 @@ name = "gm_EntityIdField"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:36:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T11:35:40+00:00"
+storage_kind = "alias"
+backing = "g_slot_table"
+size = 4
+note = "Interior entity-id field at g_slot_table+4 (0x21c records; id at +4). Alias view only; g_slot_table backing extent 414720 owner unresolved for GOLD. Accessed width 4."
 
 ["GOLD.0x00770b84".verification]
 status = "DISPLACED"
