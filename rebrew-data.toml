@@ -1183,10 +1183,10 @@ type = "float"
 size = 4
 section = ".data"
 storage_kind = "alias"
-backing = "g_67bbdc"
+backing = "d3_SceneAmbientColor"
 note = "Four-byte interior view at backing offset 4; native base 0x5fcc78. Allocation extent and storage owner unresolved; not an independent allocation."
-updated_by = "rename"
-updated_at = "2026-11-28T12:06:58+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:03:54+00:00"
 
 ["GOLD.0x005fcc7c".verification]
 status = "DISPLACED"
@@ -1200,10 +1200,10 @@ type = "float"
 size = 4
 section = ".data"
 storage_kind = "alias"
-backing = "g_67bbdc"
+backing = "d3_SceneAmbientColor"
 note = "Four-byte interior view at backing offset 8; native base 0x5fcc78. Allocation extent and storage owner unresolved; not an independent allocation."
-updated_by = "rename"
-updated_at = "2026-11-28T12:07:01+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:03:54+00:00"
 
 ["GOLD.0x005fcc80".verification]
 status = "DISPLACED"
@@ -1925,11 +1925,10 @@ type = "char[]"
 size = 1
 section = ".data"
 storage_kind = "alias"
-backing = "g_6b71b0"
+backing = "msx_Tracks"
 note = "First track active byte at table-view offset0x104; non-owning one-byte view, no new allocation or byte verdict. The table view does not establish the ultimate allocation owner."
-updated_by = "verify"
-updated_at = "2026-10-17T12:44:33+00:00"
-status = "VERIFIED"
+updated_by = "data"
+updated_at = "2026-12-07T12:04:28+00:00"
 
 ["GOLD.0x006326d4".verification]
 status = "VERIFIED"
@@ -21047,11 +21046,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:04:34+00:00"
 storage_kind = "alias"
-backing = "g_alloc_root"
+backing = "m_AllocRoot"
 
 ["SERVER.0x117640a4".verification]
 status = "EXACT"
@@ -21069,11 +21067,10 @@ kind = "DATA"
 type = "char[8]"
 size = 8
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:04:34+00:00"
 storage_kind = "alias"
-backing = "g_alloc_root"
+backing = "m_AllocRoot"
 link_symbol = "_g_gap_117640a8"
 
 ["SERVER.0x117640a8".verification]
@@ -21092,11 +21089,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:04:34+00:00"
 storage_kind = "alias"
-backing = "g_alloc_root"
+backing = "m_AllocRoot"
 
 ["SERVER.0x117640b0".verification]
 status = "EXACT"
@@ -21114,11 +21110,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:04:34+00:00"
 storage_kind = "alias"
-backing = "g_alloc_root"
+backing = "m_AllocRoot"
 
 ["SERVER.0x117640b4".verification]
 status = "EXACT"
@@ -21136,11 +21131,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:04:34+00:00"
 storage_kind = "alias"
-backing = "g_alloc_root"
+backing = "m_AllocRoot"
 
 ["SERVER.0x117640b8".verification]
 status = "EXACT"
@@ -21158,11 +21152,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:04:34+00:00"
 storage_kind = "alias"
-backing = "g_alloc_root"
+backing = "m_AllocRoot"
 
 ["SERVER.0x117640bc".verification]
 status = "EXACT"
@@ -21180,11 +21173,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:04:34+00:00"
 storage_kind = "alias"
-backing = "g_alloc_root"
+backing = "m_AllocRoot"
 
 ["SERVER.0x117640c0".verification]
 status = "EXACT"
@@ -21202,11 +21194,10 @@ kind = "GLOBAL"
 type = "struct ALLOC_GROUP_NODE*"
 size = 4
 section = ".bss"
-updated_by = "verify"
-updated_at = "2026-11-20T17:34:23+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:04:34+00:00"
 storage_kind = "alias"
-backing = "g_alloc_root"
-status = "EXACT"
+backing = "m_AllocRoot"
 
 ["SERVER.0x117640c4".verification]
 status = "EXACT"
@@ -22643,10 +22634,10 @@ type = "char*"
 size = 4
 section = ".data"
 storage_kind = "alias"
-backing = "g_fc2700"
+backing = "d3_SceneRootSentinel"
 note = "Unattested address name retained. Interior pointer view at g_fc2700+0x1f4 (voriges): list-head dword with 13 native memory references. Size 4 is only the accessed view. Zero-filled .data virtual tail; full backing extent and storage owner unknown. No independent allocation or C definition. Evidence: .scratch/goal83-gold-scene/helper-followup/data-followup/REPORT.md."
-updated_by = "rename"
-updated_at = "2026-11-28T12:07:36+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:03:54+00:00"
 
 ["GOLD.0x00fc28f4".verification]
 status = "DISPLACED"
@@ -25454,10 +25445,10 @@ name = "d3_SavedCameraPosY"
 section = ".bss"
 file = "src/Develop/Units/d3/d3_SetCameraHeightFraction.c"
 note = "Type conflict canonicalized: majority .c declaration 'float' (4 of 5 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:28:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:04:11+00:00"
 storage_kind = "alias"
-backing = "g_7e3a40"
+backing = "d3_SavedCameraPos"
 
 ["GOLDTL.0x007e3a44".verification]
 status = "DISPLACED"
@@ -25473,10 +25464,10 @@ name = "d3_SavedCameraPosZ"
 section = ".bss"
 file = "src/Develop/Units/d3/d3_SetCameraHeightFraction.c"
 note = "Type conflict canonicalized: majority .c declaration 'float' (4 of 5 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:28:36+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:04:11+00:00"
 storage_kind = "alias"
-backing = "g_7e3a40"
+backing = "d3_SavedCameraPos"
 
 ["GOLDTL.0x007e3a48".verification]
 status = "DISPLACED"
@@ -25509,10 +25500,10 @@ name = "d3_CameraTargetRotY"
 section = ".bss"
 file = "src/Develop/Units/d3/d3_SetCameraHeightFraction.c"
 note = "Type conflict canonicalized: majority .c declaration 'float' (4 of 5 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:28:40+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:04:11+00:00"
 storage_kind = "alias"
-backing = "g_7e3a50"
+backing = "d3_CameraTargetRotation"
 
 ["GOLDTL.0x007e3a54".verification]
 status = "DISPLACED"
@@ -25528,10 +25519,10 @@ name = "d3_CameraTargetRotZ"
 section = ".bss"
 file = "src/Develop/Units/d3/d3_SetCameraHeightFraction.c"
 note = "Type conflict canonicalized: majority .c declaration 'float' (4 of 5 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:28:44+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:04:11+00:00"
 storage_kind = "alias"
-backing = "g_7e3a50"
+backing = "d3_CameraTargetRotation"
 
 ["GOLDTL.0x007e3a58".verification]
 status = "DISPLACED"
@@ -26042,10 +26033,10 @@ name = "d2_RedrawInfo1"
 section = ".bss"
 file = "src/Develop/Units/d2.v1/d2_Open.c"
 note = "Type conflict resolved from source usage evidence: assigned (char*) m_alloc(); freed via m_FreeTracked."
-updated_by = "rehome"
-updated_at = "2026-12-01T03:48:19+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:04:11+00:00"
 storage_kind = "alias"
-backing = "g_77257c"
+backing = "d2_DirtyRectBuffers"
 
 ["GOLDTL.0x00772580".verification]
 status = "DISPLACED"
@@ -26557,13 +26548,13 @@ definition_hash = "3b844445d6c8a9243a10e8f69e4480e5ac164ac3d43202f7997af49f9a9a4
 measured_at = "2026-11-03T19:50:03+00:00"
 ["GOLDTL.0x009b0eb4"]
 storage_kind = "alias"
-backing = "g_9b0e30"
+backing = "cut_TrialVoteRecords"
 size = 35988
 section = ".bss"
 kind = "GLOBAL"
 note = "Interior view of g_9b0e30 record field at +0x84, read as [i*0x35c+0x9b0eb4]. Native reads 0x4dd82a,0x4dda4f,0x4de137,0x4de2e8,0x4de914,0x4de921,0x4debea. Extent 0x8d18-0x84 runs to the end of record 41."
-updated_by = "rename"
-updated_at = "2026-11-28T12:08:56+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:04:11+00:00"
 name = "cut_TrialVerdicts"
 type = "char[]"
 
@@ -26575,16 +26566,15 @@ definition_hash = "2aeeadf5e9ebf8cf76d84808fab16a56a49204fd9568c04d80a80e0ce1ebb
 measured_at = "2026-11-03T19:50:03+00:00"
 ["GOLDTL.0x009b1210"]
 storage_kind = "alias"
-backing = "g_9b0e30"
+backing = "cut_TrialVoteRecords"
 size = 35128
 section = ".bss"
 kind = "GLOBAL"
 note = "Interior view of g_9b0e30 +0x3e0 (record 1 field +0x84), read as [i*0x35c+0x9b1210]. Native reads 0x4de998,0x4dea10,0x4dea3b. Extent 0x8d18-0x3e0."
-updated_by = "verify"
-updated_at = "2026-11-03T19:50:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:04:11+00:00"
 name = "g_9b1210"
 type = "char[]"
-status = "VERIFIED"
 
 ["GOLDTL.0x009b1210".verification]
 status = "VERIFIED"
@@ -26594,16 +26584,15 @@ definition_hash = "9bc093e9fea114a0ce7360829d9fbe54a89bae9f1e7e3ce015b0ded58ed57
 measured_at = "2026-11-03T19:50:03+00:00"
 ["GOLDTL.0x009b156c"]
 storage_kind = "alias"
-backing = "g_9b0e30"
+backing = "cut_TrialVoteRecords"
 size = 34268
 section = ".bss"
 kind = "GLOBAL"
 note = "Interior view of g_9b0e30 +0x73c (record 2 field +0x84), read as [i*0x35c+0x9b156c]. Native reads 0x4dea60,0x4dead7,0x4deb02. Extent 0x8d18-0x73c."
-updated_by = "verify"
-updated_at = "2026-11-03T19:50:03+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:04:11+00:00"
 name = "g_9b156c"
 type = "char[]"
-status = "VERIFIED"
 
 ["GOLDTL.0x009b156c".verification]
 status = "VERIFIED"
