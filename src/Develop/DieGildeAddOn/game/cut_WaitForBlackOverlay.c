@@ -6,7 +6,7 @@ void main_RunFrameLoop(int, int);
 
 extern int cut_SkipMode;
 /* ADDRESS: GOLD 0x004e3060 */
-void fcn_004e3060(void)
+void cut_WaitForBlackOverlay(void)
 {
 	int r;
 

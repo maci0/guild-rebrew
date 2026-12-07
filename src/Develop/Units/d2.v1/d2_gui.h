@@ -785,7 +785,7 @@ void d2_RunCurseContactDialog(char *p);
 void d2_SetElementEnabledVisibility(int idx, int flag);
 void d2_UpdateUiAndPresent(void);
 void d2_UpdateWindowSpriteBounds(int index);
-void fcn_00479cc0(int a, int b, int c, int d, char* e);
+void d2_SetSurfaceClipRectGold(int a, int b, int c, int d, char* e);
 void main_Menue(void);
 int shp_BuildLightTable(signed char bias);
 #endif

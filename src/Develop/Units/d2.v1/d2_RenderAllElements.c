@@ -35,7 +35,7 @@ int d2_SetCurrentFont(int font);
 void d2_SetTextColor(unsigned char r, unsigned char g, unsigned char b);
 int d2_RenderWrappedText();
 void d2_AddDirtyRect();
-void fcn_00479cc0(int a, int b, int c, int d, char* e);
+void d2_SetSurfaceClipRectGold(int a, int b, int c, int d, char* e);
 void d2_DrawWindow(int a0, int a1);
 void d2_DrawAnimSlotFrame(int slot, int dst);
 int d2_QueryElementResourceSize(int id, int* out, int* out2);
@@ -289,11 +289,11 @@ void d2_RenderAllElements(int clearAll)
 					break;
 				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_30.s32) {
 					child = ((D2_CONTROL_VIEW_GOLD*) ent)->f_30.p;
-					fcn_00479cc0(((D2_CONTROL_VIEW_GOLD*) ent)->f_1e, ((D2_CONTROL_VIEW_GOLD*) ent)->f_22, *(short*) (child + 8), *(short*) (child + 0x0a), (char*) surf);
+					d2_SetSurfaceClipRectGold(((D2_CONTROL_VIEW_GOLD*) ent)->f_1e, ((D2_CONTROL_VIEW_GOLD*) ent)->f_22, *(short*) (child + 8), *(short*) (child + 0x0a), (char*) surf);
 				}
 				d2_DrawWindow(((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32, surf);
 				d2_AddDirtyRect(dx, dy, ((D2_CONTROL_VIEW_GOLD*) ent)->f_14, ((D2_CONTROL_VIEW_GOLD*) ent)->f_16);
-				fcn_00479cc0(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) surf);
+				d2_SetSurfaceClipRectGold(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) surf);
 				break;
 			case 0x41:
 				d2_DrawField(((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32, surf);
@@ -336,11 +336,11 @@ void d2_RenderAllElements(int clearAll)
 			case 0x45:
 				if (((D2_CONTROL_VIEW_GOLD*) ent)->f_30.s32) {
 					child = ((D2_CONTROL_VIEW_GOLD*) ent)->f_30.p;
-					fcn_00479cc0(((D2_CONTROL_VIEW_GOLD*) ent)->f_1e, ((D2_CONTROL_VIEW_GOLD*) ent)->f_22, *(short*) (child + 8), *(short*) (child + 0x0a), (char*) surf);
+					d2_SetSurfaceClipRectGold(((D2_CONTROL_VIEW_GOLD*) ent)->f_1e, ((D2_CONTROL_VIEW_GOLD*) ent)->f_22, *(short*) (child + 8), *(short*) (child + 0x0a), (char*) surf);
 				}
 				d2_DrawValueGauge(((D2_CONTROL_VIEW_GOLD*) ent)->f_0, surf);
 				d2_AddDirtyRect(dx, dy, ((D2_CONTROL_VIEW_GOLD*) ent)->f_14, ((D2_CONTROL_VIEW_GOLD*) ent)->f_16);
-				fcn_00479cc0(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) surf);
+				d2_SetSurfaceClipRectGold(0, 0, d2_ViewportWidth, d2_ScreenHeight, (char*) surf);
 				break;
 			case 0x47:
 				((D2_CONTROL_VIEW_GOLD*) ent)->f_22 = top;
