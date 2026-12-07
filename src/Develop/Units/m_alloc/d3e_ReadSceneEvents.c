@@ -11,6 +11,7 @@ int fcn_004011f0(void* stream, void* dst);
 char* vfs_ReadCString(void* stream, char* text);
 int d3_FindSceneEventId(char*);
 
+/* ADDRESS: GOLD 0x0043ea10 */
 /* ADDRESS: GOLDTL 0x0043b850 */
 /* ADDRESS: GOLDDE 0x00434600 */
 void d3e_ReadSceneEvents(void* r)

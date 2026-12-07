@@ -175743,26 +175743,26 @@ name = "d3e_ReadSceneEvents"
 similarity = 100.0
 
 ["GOLDTL.0x0043b850".verification]
-source_hash = "59e1b9270b2dd0a4f346abe162cddf4f525ac93b6f4c36b10405239f89eb5f46"
+source_hash = "333e8bf3b760959406376f80bc8fe1200bafc45b8a071652e3eea4b08410a0ba"
 reference_hash = "4efb91dd247515a93357d61295d222d1a45695c4fc61ba4cf74c31ca05a166d4"
 reference_size = "145"
 headers_hash = "7265fbbca636ce53a4d50208f75f1a47674a24e8043a152726793372168bd5ae"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+compiler_hash = "974678e170a176bcb1aa93ee9b4b25ae184218542477e52b7649aa0b598904ac"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x43b850"
 context_hash = ""
 defines = "(none)"
-input_hash = "9a84131e4182dd470bd15289cad5b30a1e0808334ec85b2f3a1f804d45f81a89"
+input_hash = "e9248042e553f27f6f7ab4ca5cb08c1b6bc17b66b81d044cb2438aaa8594234e"
 aligned_pairs = 51
 target_instructions = 51
 candidate_instructions = 51
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:44:58+00:00"
+writer = "test"
+measured_at = "2026-12-07T09:10:52+00:00"
 
 ["GOLDTL.0x0043b8f0"]
 size = 151
@@ -881748,9 +881748,9 @@ symbol = "_fcn_004556d0"
 kind = "FUNCTION"
 ["GOLD.0x0043ea10"]
 size = 145
-updated_by = "test"
-updated_at = "2026-11-28T13:28:51+00:00"
-file = "src/Develop/Units/d3/d3e_ReadSceneEvents.c"
+updated_by = "rehome"
+updated_at = "2026-12-07T09:11:00+00:00"
+file = "src/Develop/Units/m_alloc/d3e_ReadSceneEvents.c"
 name = "d3e_ReadSceneEvents"
 symbol = "_d3e_ReadSceneEvents"
 kind = "FUNCTION"
@@ -881758,26 +881758,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x0043ea10".verification]
-source_hash = "2a28e2a0a2a5a3abf2a5001ae28329bb737bb323b6580b21dfdf67cd8e3e1092"
+source_hash = "333e8bf3b760959406376f80bc8fe1200bafc45b8a071652e3eea4b08410a0ba"
 reference_hash = "964e90d1ea0a8234323ca3018bf527a5f42cbf8bcf687396a0e7b8e131a6e377"
 reference_size = "145"
-headers_hash = "7d600cf07ad9d1993e173a5e694e540eed3fe03197c6108a19cf80bdc1924455"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "7265fbbca636ce53a4d50208f75f1a47674a24e8043a152726793372168bd5ae"
+compiler_hash = "3eafa858557dd41b71c781cc8c7bbd0027696e5efd175e1074e1277f341e1b5c"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x43ea10"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "aa7c76ab619c089c1675d4e0126ad1702d0dfd9dbf94e221eae9d0fa54759747"
+input_hash = "e37e05f95d15bce8016b0afdeabc5d11878cf0b69ea2a73f44ca967a794e1b45"
 aligned_pairs = 51
 target_instructions = 51
 candidate_instructions = 51
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-07T04:52:38+00:00"
+writer = "test"
+measured_at = "2026-12-07T09:11:54+00:00"
 
 [["GOLD.0x0043ea10".binding_history]]
 action = "retire"
@@ -1067105,26 +1067105,26 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:54+00:00"
 
 ["GOLDDE.0x00434600".verification]
-source_hash = "0097f55ca26f9acb232067f59428c5a9d04900a7949d2c5939e8cb10ae774813"
+source_hash = "333e8bf3b760959406376f80bc8fe1200bafc45b8a071652e3eea4b08410a0ba"
 reference_hash = "0f20b14a17e7e86a97075179e31afc70c8fd82d7182fa1b99b4a0668dd6f67aa"
 reference_size = "145"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "206e49d228c29c83307d820ef4965765f318eccf6193a957d7bf4adf26683fa6"
+headers_hash = "7265fbbca636ce53a4d50208f75f1a47674a24e8043a152726793372168bd5ae"
+compiler_hash = "974678e170a176bcb1aa93ee9b4b25ae184218542477e52b7649aa0b598904ac"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x434600"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "00d49c370003dccc39709cc0fa10bf7979886bdf501229908b0085177c5f58ba"
+input_hash = "924aec100155f8ef97b13eee87124ce31885be1b3c98cbb9a91878995634d682"
 aligned_pairs = 51
 target_instructions = 51
 candidate_instructions = 51
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-11-28T15:52:54+00:00"
+writer = "test"
+measured_at = "2026-12-07T09:11:33+00:00"
 ["GOLDDE.0x00434410"]
 file = "src/Develop/Units/m_alloc/d3e_RegisterSceneEvent.c"
 name = "d3e_RegisterSceneEvent"

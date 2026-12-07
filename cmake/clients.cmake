@@ -84,6 +84,10 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/command/cm_ExRemoveCutsceneParticipant.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_PropagateTextureAliasState.c
     src/Develop/Units/d3/d3_ReloadTextureSurfaces.c)
+  # Shared d3e_ReadSceneEvents now lives in Units/m_alloc (its TL/GOLDDE home);
+  # keep its Gold contribution at the former Units/d3 slot.
+  rebrew_gold_source_before(src/Develop/Units/m_alloc/d3e_ReadSceneEvents.c
+    src/Develop/Units/d3/d3sm_Build.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)
