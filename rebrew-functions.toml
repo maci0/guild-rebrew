@@ -614885,11 +614885,11 @@ updated_by = ""
 ["SERVER.0x1001a49a"]
 size = 141
 file = "src/library_libcmt.h"
-symbol = "_SeekFileHandleUnlocked"
+symbol = "__fseek_lk"
 kind = "LIBRARY"
-name = "SeekFileHandleUnlocked"
-updated_by = "rehome"
-updated_at = "2026-11-21T19:00:26+00:00"
+name = "_fseek_lk"
+updated_by = "rename"
+updated_at = "2026-12-07T10:43:30+00:00"
 
 [["SERVER.0x1001a49a".status_history]]
 old_status = "EXACT"
@@ -615273,11 +615273,11 @@ updated_by = ""
 ["SERVER.0x1001add6"]
 size = 59
 file = "src/library_libcmt.h"
-symbol = "crt_locked_putc"
+symbol = "_fputc"
 kind = "LIBRARY"
-name = "crt_locked_putc"
-updated_by = "rehome"
-updated_at = "2026-11-21T19:00:26+00:00"
+name = "fputc"
+updated_by = "rename"
+updated_at = "2026-12-07T10:45:15+00:00"
 
 [["SERVER.0x1001add6".status_history]]
 old_status = "EXACT"
@@ -615398,11 +615398,11 @@ updated_by = ""
 ["SERVER.0x1001b535"]
 size = 13
 file = "src/library_libcmt.h"
-symbol = "_srand_impl"
+symbol = "_srand"
 kind = "LIBRARY"
-name = "srand_impl"
-updated_by = "rehome"
-updated_at = "2026-11-21T19:00:26+00:00"
+name = "srand"
+updated_by = "rename"
+updated_at = "2026-12-07T10:43:50+00:00"
 
 [["SERVER.0x1001b535".status_history]]
 old_status = "EXACT"
@@ -615608,11 +615608,11 @@ updated_by = ""
 ["SERVER.0x1001bc61"]
 size = 131
 file = "src/library_libcmt.h"
-symbol = "__free_osfhnd"
+symbol = "__close_lk"
 kind = "LIBRARY"
-name = "free_osfhnd"
-updated_by = "rehome"
-updated_at = "2026-11-21T19:00:26+00:00"
+name = "_close_lk"
+updated_by = "rename"
+updated_at = "2026-12-07T10:43:59+00:00"
 
 [["SERVER.0x1001bc61".status_history]]
 old_status = "EXACT"
@@ -615622,11 +615622,11 @@ updated_by = ""
 ["SERVER.0x1001bce4"]
 size = 43
 file = "src/library_libcmt.h"
-symbol = "_free_buf"
+symbol = "__freebuf"
 kind = "LIBRARY"
-name = "free_buf"
-updated_by = "rehome"
-updated_at = "2026-11-21T19:00:26+00:00"
+name = "_freebuf"
+updated_by = "rename"
+updated_at = "2026-12-07T10:44:05+00:00"
 
 [["SERVER.0x1001bce4".status_history]]
 old_status = "EXACT"
@@ -615650,11 +615650,11 @@ updated_by = ""
 ["SERVER.0x1001bd9c"]
 size = 42
 file = "src/library_libcmt.h"
-symbol = "crt_cond_cleanup"
+symbol = "__ftbuf"
 kind = "LIBRARY"
-name = "crt_cond_cleanup"
-updated_by = "rehome"
-updated_at = "2026-11-21T19:00:26+00:00"
+name = "_ftbuf"
+updated_by = "rename"
+updated_at = "2026-12-07T10:44:49+00:00"
 
 [["SERVER.0x1001bd9c".status_history]]
 old_status = "EXACT"

@@ -847,7 +847,7 @@
 // SERVER 0x1001a2eb 34 _ftell
 // SERVER 0x1001a30d 353 __ftell_lk
 // SERVER 0x1001a46e 44 _fseek
-// SERVER 0x1001a49a 141 _SeekFileHandleUnlocked
+// SERVER 0x1001a49a 141 __fseek_lk
 // SERVER 0x1001a527 n/a _ctime
 // SERVER 0x1001a540 39 _strrchr
 // SERVER 0x1001a567 n/a _time
@@ -875,7 +875,7 @@
 // SERVER 0x1001accd 92 __flush
 // SERVER 0x1001ad29 9 signal_lock
 // SERVER 0x1001ad32 164 __flsall
-// SERVER 0x1001add6 59 crt_locked_putc
+// SERVER 0x1001add6 59 _fputc
 // SERVER 0x1001ae20 254 _strncpy
 // SERVER 0x1001af30 193 _strchr
 // SERVER 0x1001aff0 128 _strstr
@@ -884,7 +884,7 @@
 // SERVER 0x1001b0c0 111 _toupper
 // SERVER 0x1001b12f 204 __toupper_lk
 // SERVER 0x1001b200 n/a _memmove
-// SERVER 0x1001b535 13 _srand_impl
+// SERVER 0x1001b535 13 _srand
 // SERVER 0x1001b542 34 _rand
 // SERVER 0x1001b564 39 __ftol
 // SERVER 0x1001b58b 65 _printf
@@ -899,10 +899,10 @@
 // SERVER 0x1001bbb2 47 _unlock_stream
 // SERVER 0x1001bbe1 35 __unlock_file
 // SERVER 0x1001bc04 93 __close
-// SERVER 0x1001bc61 131 __free_osfhnd
-// SERVER 0x1001bce4 43 _free_buf
+// SERVER 0x1001bc61 131 __close_lk
+// SERVER 0x1001bce4 43 __freebuf
 // SERVER 0x1001bd0f 141 __stbuf
-// SERVER 0x1001bd9c 42 crt_cond_cleanup
+// SERVER 0x1001bd9c 42 __ftbuf
 // SERVER 0x1001bdd0 123 _strlen
 // SERVER 0x1001be4b 368 __openfile
 // SERVER 0x1001bfbb 200 __getstream
