@@ -3,7 +3,9 @@
  * Columns: module, address, size in bytes, native symbol. */
 
 // GOLD 0x005de5f0 n/a _strrchr
+// GOLD 0x005de62f 56 __cfltcvt_init
 // GOLD 0x005de668 39 __ftol
+// GOLD 0x005de77a 10 _srand
 // GOLD 0x005de784 30 _rand
 // GOLD 0x005de7a2 82 _sprintf
 // GOLD 0x005de800 n/a _strstr
@@ -225,6 +227,7 @@
 // GOLD 0x005e7d18 141 __ShrMan
 // GOLD 0x005e7da5 364 __ld12cvt
 // GOLD 0x005e7f11 22 __ld12tod
+// GOLD 0x005e7f27 22 __ld12tof
 // GOLD 0x005e7f3d 45 __atodbl
 // GOLD 0x005e7f97 119 __fptostr
 // GOLD 0x005e800e 100 __fltout

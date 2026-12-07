@@ -1,6 +1,5 @@
 #include <string.h>
 #include "Develop/Units/d3/d3_universe_view_gold.h"
-#include "Develop/Unassigned/unassigned.h"
 #include "Develop/Units/d3/d3_object.h"
 extern char str_MegaCam[8];
 void d3_SetNodePosition(char*, float*);

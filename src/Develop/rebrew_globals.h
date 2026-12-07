@@ -190,11 +190,4 @@ extern int g_alloc_root_spare;
 extern int g_alloc_root_name;
 extern int g_alloc_root_name_4;
 
-
-
-
-
-
-
-
 #endif /* REBREW_GLOBALS_H */

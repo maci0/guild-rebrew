@@ -20,7 +20,7 @@ int vfs_SeekFastChunkOffset(char* a1)
 		return -1;
 	vfs_ReadData((char*) &local[1], 4, 1, stream);
 	for (;;) {
-		result = fcn_00430c50(stream);
+		result = vfs_TellStream(stream);
 		marker = vfs_ReadStreamToken(stream);
 		if (marker == 0x2d) {
 			fcn_004011f0(stream, &a1);
