@@ -38625,3 +38625,7 @@ At the maintainer's request, CMake runs the pinned MSVC compiler through Wibo. W
 ## 2026-12-07: finish merging Gold scene and window declarations
 
 Reused main's named scene, render-list and texture storage. Matched the declaration views to their existing allocations and removed duplicate Gold link scaffold symbols. The window-field array view preserves the incoming 249-byte subform body. Removed an old profession-dialog macro that shadowed the canonical control declaration. Rechecked all three profession bindings as RELOC and compiled the touched client translation units with Wibo. The five-target data scan reports the same conflict counts as main. Kept the four reviewed scene-context assembly cores and refreshed their source fingerprint. Decision owner is the repository maintainer.
+
+## 2026-12-07: fix Gold link ownership
+
+Removed two duplicate Gold scaffold definitions. The built scene owner remains ch_Update.c, and the source at 0x00541cb0 matches its one-byte native return. Gold vfs_ResolvePath calls its existing vfs_BuildFilePath at 0x0042fa10. The relocation validates against the native call and the caller remains RELOC. Decision owner is the repository maintainer.

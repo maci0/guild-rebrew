@@ -1,4 +1,4 @@
 /* ADDRESS: GOLD 0x00541cb0 */
-void __cdecl fcn_00541cb0(void)
+void fcn_00541cb0(int x, int y, int surface, char* data)
 {
 }

@@ -987,7 +987,7 @@ char* vfs_GetFilePathOf(char* path, VFS_DIR* root, VFS_DIR* stop, char* out)
 
 #if !defined(REBREW_SERVER)
 #if defined(REBREW_GOLD)
-char* vfs_FormatFilePath(unsigned int*, char*, char*, char*);
+char* vfs_BuildFilePath(unsigned int*, char*, char*, char*);
 #endif
 
 /* ADDRESS: GOLDTL 0x0042f690 */
@@ -999,7 +999,11 @@ int vfs_ResolvePath(int path, int root, int a3, int a4)
 
 	file = vfs_LookupPath((char*) path, (VFS_DIR*) root, (VFS_DIR**) &root);
 	if (file != 0) {
+#if defined(REBREW_GOLD)
+		vfs_BuildFilePath((unsigned int*) file, (char*) root, (char*) a3, (char*) a4);
+#else
 		vfs_FormatFilePath((unsigned int*) file, (char*) root, (char*) a3, (char*) a4);
+#endif
 		return a4;
 	}
 	return 0;

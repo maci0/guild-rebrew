@@ -1307,7 +1307,6 @@ char * g_5f35ec = 0;
 char g_5f65e0[1] = {0};
 char g_5f6878[1] = {0};
 unsigned char g_5f9448 = 0;
-int d3_ActiveScene = 0;
 int g_5fb970 = 0;
 unsigned int d3_ModelDetailMode = 0;
 int g_5fcc6c = 0;
@@ -5274,10 +5273,6 @@ void __cdecl fcn_005015e0(void* a, int b, int c, int d)
 }
 
 void __cdecl fcn_0050d380(char * a, char * b, int c)
-{
-}
-
-void __cdecl fcn_00541cb0(int a, int b, int c, char * d)
 {
 }
 
