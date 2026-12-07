@@ -19413,11 +19413,12 @@ type = "char[84]"
 size = 84
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_slot_table"
 link_symbol = "_g_gap_100358a8"
+note = "Layout piece of g_slot_table at +8 (char[84], 84 B); no separate allocation."
 
 ["SERVER.0x100358a8".verification]
 status = "EXACT"
@@ -19459,11 +19460,12 @@ type = "char[260]"
 size = 260
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_slot_table"
 link_symbol = "_g_gap_10035900"
+note = "Layout piece of g_slot_table at +96 (char[260], 260 B); no separate allocation."
 
 ["SERVER.0x10035900".verification]
 status = "EXACT"
@@ -19505,11 +19507,12 @@ type = "char[1]"
 size = 1
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_slot_table"
 link_symbol = "_g_gap_10035a05"
+note = "Layout piece of g_slot_table at +357 (char[1], 1 B); no separate allocation."
 
 ["SERVER.0x10035a05".verification]
 status = "EXACT"
@@ -19528,11 +19531,12 @@ type = "char[1]"
 size = 1
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_slot_table"
 link_symbol = "_g_gap_10035a06"
+note = "Layout piece of g_slot_table at +358 (char[1], 1 B); no separate allocation."
 
 ["SERVER.0x10035a06".verification]
 status = "EXACT"
@@ -19551,11 +19555,12 @@ type = "char[1]"
 size = 1
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_slot_table"
 link_symbol = "_g_gap_10035a07"
+note = "Layout piece of g_slot_table at +359 (char[1], 1 B); no separate allocation."
 
 ["SERVER.0x10035a07".verification]
 status = "EXACT"
@@ -19574,11 +19579,12 @@ type = "char[4]"
 size = 4
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_slot_table"
 link_symbol = "_g_gap_10035a08"
+note = "Layout piece of g_slot_table at +360 (char[4], 4 B); no separate allocation."
 
 ["SERVER.0x10035a08".verification]
 status = "EXACT"
@@ -19620,11 +19626,12 @@ type = "char[414352]"
 size = 414352
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_slot_table"
 link_symbol = "_g_gap_10035a10"
+note = "Layout piece of g_slot_table at +368 (char[414352], 414352 B); no separate allocation."
 
 ["SERVER.0x10035a10".verification]
 status = "EXACT"
@@ -19686,11 +19693,12 @@ type = "char[1]"
 size = 1
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_entity_base"
 link_symbol = "_g_gap_1009aca3"
+note = "Layout piece of g_entity_base at +3 (char[1], 1 B); no separate allocation."
 
 ["SERVER.0x1009aca3".verification]
 status = "EXACT"
@@ -19709,11 +19717,12 @@ type = "char[88]"
 size = 88
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_entity_base"
 link_symbol = "_g_gap_1009aca4"
+note = "Layout piece of g_entity_base at +4 (char[88], 88 B); no separate allocation."
 
 ["SERVER.0x1009aca4".verification]
 status = "EXACT"
@@ -19755,11 +19764,12 @@ type = "char[2656]"
 size = 2656
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_entity_base"
 link_symbol = "_g_gap_1009ad00"
+note = "Layout piece of g_entity_base at +96 (char[2656], 2656 B); no separate allocation."
 
 ["SERVER.0x1009ad00".verification]
 status = "EXACT"
@@ -19822,11 +19832,12 @@ type = "char[8]"
 size = 8
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_town_records"
 link_symbol = "_g_gap_1009b768"
+note = "Layout piece of g_town_records at +8 (char[8], 8 B); no separate allocation."
 
 ["SERVER.0x1009b768".verification]
 status = "EXACT"
@@ -19868,11 +19879,12 @@ type = "char[54460]"
 size = 54460
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_town_records"
 link_symbol = "_g_gap_1009b774"
+note = "Layout piece of g_town_records at +20 (char[54460], 54460 B); no separate allocation."
 
 ["SERVER.0x1009b774".verification]
 status = "EXACT"
@@ -20016,11 +20028,12 @@ type = "char[96]"
 size = 96
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_city_records"
 link_symbol = "_g_gap_100a8c98"
+note = "Layout piece of g_city_records at +88 (char[96], 96 B); no separate allocation."
 
 ["SERVER.0x100a8c98".verification]
 status = "EXACT"
@@ -20062,11 +20075,12 @@ type = "char[2836]"
 size = 2836
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_city_records"
 link_symbol = "_g_gap_100a8cfc"
+note = "Layout piece of g_city_records at +188 (char[2836], 2836 B); no separate allocation."
 
 ["SERVER.0x100a8cfc".verification]
 status = "EXACT"
@@ -20400,11 +20414,12 @@ type = "char[1]"
 size = 1
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_save_info"
 link_symbol = "_g_gap_101de465"
+note = "Layout piece of g_save_info at +5 (char[1], 1 B); no separate allocation."
 
 ["SERVER.0x101de465".verification]
 status = "EXACT"
@@ -20423,11 +20438,12 @@ type = "char[1]"
 size = 1
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_save_info"
 link_symbol = "_g_gap_101de466"
+note = "Layout piece of g_save_info at +6 (char[1], 1 B); no separate allocation."
 
 ["SERVER.0x101de466".verification]
 status = "EXACT"
@@ -20446,11 +20462,12 @@ type = "char[1]"
 size = 1
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_save_info"
 link_symbol = "_g_gap_101de467"
+note = "Layout piece of g_save_info at +7 (char[1], 1 B); no separate allocation."
 
 ["SERVER.0x101de467".verification]
 status = "EXACT"
@@ -20469,11 +20486,12 @@ type = "char[244]"
 size = 244
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_save_info"
 link_symbol = "_g_gap_101de468"
+note = "Layout piece of g_save_info at +8 (char[244], 244 B); no separate allocation."
 
 ["SERVER.0x101de468".verification]
 status = "EXACT"
@@ -20877,11 +20895,12 @@ type = "char[20058888]"
 size = 20058888
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_connections"
 link_symbol = "_g_gap_101deb18"
+note = "Layout piece of g_connections at +24 (char[20058888], 20058888 B); no separate allocation."
 
 ["SERVER.0x101deb18".verification]
 status = "EXACT"
@@ -20923,11 +20942,12 @@ type = "char[2507360]"
 size = 2507360
 section = ".bss"
 status = "EXACT"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T20:15:18+00:00"
 storage_kind = "alias"
 backing = "g_connections"
 link_symbol = "_g_gap_114ffe24"
+note = "Layout piece of g_connections at +20058916 (char[2507360], 2507360 B); no separate allocation."
 
 ["SERVER.0x114ffe24".verification]
 status = "EXACT"
