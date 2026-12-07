@@ -1,6 +1,8 @@
 #include "../../Units/Error/error.h"
 int plt_FindCoveringPlant(char* base, int x, int y);
 #include "plant.h"
+#include "bk_box.h"
+extern int g_aux_entity_count;
 /* Plant records (TANNE, BUCHE, EICHE) and a zero-id terminator, walked by
  * plt_FindPlantInfo.  A struct object 8-aligns this TU's .data, which the
  * reference shows (four zero bytes at 0x1002d874). */
@@ -255,13 +257,6 @@ set_xy:
  * by g_aux_entity_count: a site name and the bounding box of its 3D object. The client compares names
  * with _strnicmp and _strcmpi; strnicmp and strcmpi are their old names. */
 
-/* SIZE 0x60 */
-typedef struct BK_BOX {
-	char name[0x40];
-	float lo[4];
-	float hi[4];
-} BK_BOX;
-
 /* SIZE 0x50 */
 typedef struct BK_VERTEX {
 	float p[3];
@@ -276,8 +271,6 @@ char rd_AddBKBox(char* name)
 	extern int strnicmp(const char* a, const char* b, unsigned int n);
 	extern int strcmpi(const char* a, const char* b);
 	extern void* realloc(void* p, unsigned int size);
-	extern int g_aux_entity_count;
-	extern BK_BOX* g_aux_entity_buffer;
 	float m[16];
 	BK_VERTEX* v;
 	char* d;
@@ -343,8 +336,6 @@ BK_BOX* plt_LookupBauplatzBox(char* name)
 {
 	extern int strcmpi(const char* a, const char* b);
 	extern int sprintf(char* buf, const char* fmt, ...);
-	extern int g_aux_entity_count;
-	extern BK_BOX* g_aux_entity_buffer;
 	char buf[0x40];
 	int i;
 

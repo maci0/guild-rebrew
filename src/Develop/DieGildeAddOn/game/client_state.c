@@ -1,13 +1,5 @@
 __declspec(dllimport) void __stdcall SetCursorPos(int, int);
-extern int CursorOsBypass;
-extern int io_LeftButtonClicked;
-extern int io_LeftButtonHeld;
-extern int io_LeftButtonDoubleClicked;
-extern int io_LeftButtonPressed;
 extern int io_LeftButtonDragLock;
-extern int io_RightButtonReleased;
-extern int io_RightButtonHeld;
-extern int io_MiddleButtonHeld;
 extern int io_RightButtonPressed;
 extern char io_NetSyncMouseState0[];
 extern char io_NetSyncMouseState1[];
@@ -18,9 +10,7 @@ extern int io_MouseWheelUp;
 extern char io_NetSyncStateShort0[];
 extern char io_NetSyncStateShort2[];
 extern char io_NetSyncStateShort4[];
-extern int io_PolledCursorState[];
 extern int io_ActiveInputState[];
-extern short io_ActiveCursorX;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 struct IO_CURSOR_STATE {
