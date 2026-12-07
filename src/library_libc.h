@@ -125,6 +125,7 @@
 // GOLD 0x005e2f80 n/a _strlen
 // GOLD 0x005e2ffb 2597 __input
 // GOLD 0x005e3a20 55 __hextodec
+// GOLD 0x005e3a57 26 _fgetc
 // GOLD 0x005e3a71 23 __un_inc
 // GOLD 0x005e3a88 36 __whiteout
 // GOLD 0x005e3ab0 n/a _memset

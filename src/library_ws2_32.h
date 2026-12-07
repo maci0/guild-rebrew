@@ -31,3 +31,10 @@
 // WS2_32 0x005eaab0 n/a _inet_addr@4
 // WS2_32 0x005eaab6 n/a _recv@16
 // WS2_32 0x005eaabc n/a _send@16
+// WS2_32 0x10018700 n/a _closesocket@4
+// WS2_32 0x10018706 n/a _sendto@24
+// WS2_32 0x1001870c n/a _bind@12
+// WS2_32 0x10018712 n/a _htons@4
+// WS2_32 0x10018718 n/a _htonl@4
+// WS2_32 0x1001871e n/a _setsockopt@20
+// WS2_32 0x10018724 n/a _socket@12

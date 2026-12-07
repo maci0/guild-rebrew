@@ -142055,16 +142055,41 @@ changed_at = "2026-10-04T06:16:41.302819+00:00"
 updated_by = ""
 ["GOLD.0x005e3a57"]
 size = 26
-status = "SIZE_MISMATCH"
 updated_by = "rehome"
-updated_at = "2026-12-06T09:03:00+00:00"
+updated_at = "2026-12-07T08:44:32+00:00"
+file = "src/library_libc.h"
+symbol = "_fgetc"
+name = "fgetc"
+kind = "LIBRARY"
+
+[["GOLD.0x005e3a57".status_history]]
+old_status = "STUB"
+new_status = "UNKNOWN"
+changed_at = "2026-10-04T06:16:41.302819+00:00"
+updated_by = ""
+
+[["GOLD.0x005e3a57".status_history]]
+old_status = "UNKNOWN"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-10-04T09:07:58.191113+00:00"
+updated_by = "verify"
+
+[["GOLD.0x005e3a57".binding_history]]
+action = "retire"
+reason = "Genuine _fgetc: unique external symbol in LIBC fgetc.obj; __inc is private static in input.obj with no external definition. Whole-body match, callee __filbuf supported at 0x5e5990. Game claim is copied CRT helper with unresolved _filbuf."
+changed_at = "2026-12-07T08:42:57.550653+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e3a57".binding_history.previous]
+size = 26
+status = "SIZE_MISMATCH"
 file = "src/Develop/Units/vfs/ReadBufferedInputCharacter.c"
 symbol = "_ReadBufferedInputCharacter"
 kind = "FUNCTION"
 name = "ReadBufferedInputCharacter"
 similarity = 48.0
 
-["GOLD.0x005e3a57".verification]
+["GOLD.0x005e3a57".binding_history.previous.verification]
 source_hash = "1a0121eb2f9e11bed4accb689336d8a726ca46589bcdf0a8f2bb709f58e8301e"
 reference_hash = "a5ea9e32fb51f26e3c223ee4b9020d20808f6c55b8ee7014c4970f4c9035bb78"
 reference_size = "26"
@@ -142086,17 +142111,44 @@ writer = "verify"
 status = "SIZE_MISMATCH"
 measured_at = "2026-12-07T04:53:11+00:00"
 
-[["GOLD.0x005e3a57".status_history]]
-old_status = "STUB"
-new_status = "UNKNOWN"
-changed_at = "2026-10-04T06:16:41.302819+00:00"
-updated_by = ""
+["GOLD.0x005e3a57".binding_history.replacement]
 
-[["GOLD.0x005e3a57".status_history]]
-old_status = "UNKNOWN"
-new_status = "SIZE_MISMATCH"
-changed_at = "2026-10-04T09:07:58.191113+00:00"
-updated_by = "verify"
+[["GOLD.0x005e3a57".binding_history]]
+action = "rebind"
+reason = "Genuine _fgetc: unique external symbol in LIBC fgetc.obj; __inc private static in input.obj with no external definition (inspect --defines __inc count 0). Whole-body match, callee __filbuf supported at 0x5e5990. Retired ReadBufferedInputCharacter game claim first."
+changed_at = "2026-12-07T08:44:32.909428+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e3a57".binding_history.previous]
+size = 26
+
+["GOLD.0x005e3a57".binding_history.previous.verification]
+source_hash = "1a0121eb2f9e11bed4accb689336d8a726ca46589bcdf0a8f2bb709f58e8301e"
+reference_hash = "a5ea9e32fb51f26e3c223ee4b9020d20808f6c55b8ee7014c4970f4c9035bb78"
+reference_size = "26"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5e3a57"
+context_hash = ""
+defines = "REBREW_GOLD"
+input_hash = "8f5461a40bcb5638f1ef1e492a57d4bd0bc0ae951483a882ab5542b8832d4f50"
+aligned_pairs = 6
+target_instructions = 12
+candidate_instructions = 13
+hunks = 3
+similarity = 48.0
+writer = "verify"
+status = "SIZE_MISMATCH"
+measured_at = "2026-12-07T04:53:11+00:00"
+
+["GOLD.0x005e3a57".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "_fgetc"
+name = "fgetc"
+kind = "LIBRARY"
 ["GOLD.0x005e3a71"]
 size = 23
 status = "SIZE_MISMATCH"

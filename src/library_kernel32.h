@@ -55,3 +55,4 @@
 // KERNEL32 0x005ea8c4 n/a GetVersionExA
 // KERNEL32 0x00660ad4 n/a GetFullPathNameA
 // KERNEL32 0x00660ada n/a GetDriveTypeA
+// KERNEL32 0x100220a0 n/a RtlUnwind

@@ -5728,7 +5728,7 @@ GOLDTL.0x004e9580	amt_GetRankLimits	0	RENAMED+CLEANED	src/Develop/Unassigned/GOL
 2026-12-01	GOLDTL.0x0055a030	fcn_0055a030	he_FreeActionHandler123StepThunk	inferred	high	-	Native event handler123 step callback; jmp he_FreeAction.
 2026-12-01	GOLDTL.0x005758f0	fcn_005758f0	gm_PlayerActionCleanupNoop	inferred	medium	-	Native cleanup hook in gm_CleanupPlayerActions; bare ret.
 2026-12-01	GOLDTL.0x005dcba0	fcn_005dcba0	gm_SpecialObjectOffer29Noop	inferred	high	-	Native return1; named special-object offer table effect slot29.
-2026-12-01	GOLD.0x005e3a57	fcn_005e3a57	ReadBufferedInputCharacter	inferred	high	-	Native private input helper: FILE count/byte/refill; provider not asserted.
+2026-12-07	GOLD.0x005e3a57	ReadBufferedInputCharacter	_fgetc	LIBRARY	proven	GOLD.0x005e3a57	Stock LIBC fgetc.obj whole-body match; callee __filbuf 0x5e5990 supported; __inc private static in input.obj (inspect --defines __inc count 0). Binding retired then adopted as LIBRARY; copied game source deleted.
 2026-12-01	GOLDTL.0x0043f690	fcn_0043f690	d3_UniverseCleanupNoop	inferred	medium	-	Native d3_DeinitUniverse floor-cleanup hook; bare ret.
 2026-12-01	GOLDTL.0x0045dfd0	fcn_0045dfd0	CopyClientDeflateStream	inferred	high	-	Client deflateCopy body; inferred name distinct from linked vendored zlib.
 2026-12-01	GOLDTL.0x0045fd70	fcn_0045fd70	InflateClientBlocks	inferred	high	GOLDDE.0x00454550	Client inflate block state machine; inferred name keeps vendor copy separate.
