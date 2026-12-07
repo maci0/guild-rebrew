@@ -27,14 +27,14 @@
 <text x="40" y="347" font-size="12" fill="#aebdca" text-anchor="start">Initialized data bytes verified · 0 / 335,380 bytes</text>
 <text x="675" y="347" font-size="17" fill="#55dbac" text-anchor="end">0.0%</text>
 <rect x="40" y="356" width="635" height="10" fill="#394a59"/>
-<text x="40" y="390" font-size="12" fill="#aebdca" text-anchor="start">Verified records (incl. BSS/views) · 2 / 3,274 records</text>
+<text x="40" y="390" font-size="12" fill="#aebdca" text-anchor="start">Verified records (incl. BSS/views) · 2 / 3,275 records</text>
 <text x="675" y="390" font-size="17" fill="#39bdf8" text-anchor="end">0.0%</text>
 <rect x="40" y="399" width="635" height="10" fill="#394a59"/>
 <rect x="40" y="399" width="0.39" height="10" fill="#39bdf8"/>
-<text x="40" y="433" font-size="12" fill="#aebdca" text-anchor="start">EXACT records at reference VA · 0 / 3,274 records</text>
+<text x="40" y="433" font-size="12" fill="#aebdca" text-anchor="start">EXACT records at reference VA · 0 / 3,275 records</text>
 <text x="675" y="433" font-size="17" fill="#c3a7ff" text-anchor="end">0.0%</text>
 <rect x="40" y="442" width="635" height="10" fill="#394a59"/>
-<text x="40" y="472" font-size="11" fill="#aebdca" text-anchor="start">29 displaced · 4 other drift · 3,239 unchecked records</text>
+<text x="40" y="472" font-size="11" fill="#aebdca" text-anchor="start">29 displaced · 4 other drift · 3,240 unchecked records</text>
 <text x="40" y="488" font-size="11" fill="#aebdca" text-anchor="start">Bytes: 539 drift · 162,481 unchecked · 172,360 untracked</text>
 <rect x="24" y="512" width="667" height="204" rx="10" fill="#18242f" stroke="#2a3b49"/>
 <text x="40" y="539" font-size="16" fill="#f1f6fa" text-anchor="start">Europa1400Gold.exe</text>
@@ -54,13 +54,13 @@
 <text x="40" y="779" font-size="12" fill="#aebdca" text-anchor="start">Initialized data bytes verified · 0 / 294,992 bytes</text>
 <text x="675" y="779" font-size="17" fill="#55dbac" text-anchor="end">0.0%</text>
 <rect x="40" y="788" width="635" height="10" fill="#394a59"/>
-<text x="40" y="822" font-size="12" fill="#aebdca" text-anchor="start">Verified records (incl. BSS/views) · 0 / 3,007 records</text>
+<text x="40" y="822" font-size="12" fill="#aebdca" text-anchor="start">Verified records (incl. BSS/views) · 0 / 3,008 records</text>
 <text x="675" y="822" font-size="17" fill="#39bdf8" text-anchor="end">0.0%</text>
 <rect x="40" y="831" width="635" height="10" fill="#394a59"/>
-<text x="40" y="865" font-size="12" fill="#aebdca" text-anchor="start">EXACT records at reference VA · 0 / 3,007 records</text>
+<text x="40" y="865" font-size="12" fill="#aebdca" text-anchor="start">EXACT records at reference VA · 0 / 3,008 records</text>
 <text x="675" y="865" font-size="17" fill="#c3a7ff" text-anchor="end">0.0%</text>
 <rect x="40" y="874" width="635" height="10" fill="#394a59"/>
-<text x="40" y="904" font-size="11" fill="#aebdca" text-anchor="start">0 displaced · 0 other drift · 3,007 unchecked records</text>
+<text x="40" y="904" font-size="11" fill="#aebdca" text-anchor="start">0 displaced · 0 other drift · 3,008 unchecked records</text>
 <text x="40" y="920" font-size="11" fill="#aebdca" text-anchor="start">Bytes: 0 drift · 154,725 unchecked · 140,267 untracked</text>
 <rect x="24" y="944" width="667" height="204" rx="10" fill="#18242f" stroke="#2a3b49"/>
 <text x="40" y="971" font-size="16" fill="#f1f6fa" text-anchor="start">server_de.dll</text>

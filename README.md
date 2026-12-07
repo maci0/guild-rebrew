@@ -42,9 +42,9 @@ Snapshot inputs through 2026-12-07.
 | Target | C matches | Named functions | Generated | Unnamed | Named data | Generated | Unnamed |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `server.dll` | 251 / 251 | 251 | 0 | 0 | 593 | 59 | 1 |
-| `Europa1400Gold_TL.exe` | 4,495 / 5,257 | 5,168 | 89 | 0 | 3,276 | 9 | 1 |
+| `Europa1400Gold_TL.exe` | 4,495 / 5,257 | 5,168 | 89 | 0 | 3,277 | 9 | 5 |
 | `Europa1400Gold.exe` | 3,363 / 4,410 | 4,030 | 380 | 0 | 2,403 | 38 | 67 |
-| `GildeGold_TL.exe` | 3,873 / 4,868 | 4,503 | 365 | 0 | 3,011 | 7 | 0 |
+| `GildeGold_TL.exe` | 3,873 / 4,868 | 4,503 | 365 | 0 | 3,012 | 7 | 0 |
 | `server_de.dll` | 249 / 249 | 249 | 0 | 0 | 757 | 18 | 1 |
 <!-- status:end -->
 
