@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 int sbs_CountRootSamples(void);
@@ -11,11 +12,11 @@ int sbs_CalcCompiledSize(void)
 	int b;
 	int c;
 
-	if (*(int*) 0x6b7d68 != 0) {
+	if ((int) sbs_BankManager != 0) {
 		a = sbs_CountRootSamples();
 		b = sbs_CountSets();
 		c = sbs_CountSetEntries(0);
-		r = (a + b) * 64 + (c + b + a + 0x1b) * 12 + *(int*) (*(char**) 0x6b7d68 + 0x34);
+		r = (a + b) * 64 + (c + b + a + 0x1b) * 12 + *(int*) (sbs_BankManager + 0x34);
 	}
 	return r;
 }

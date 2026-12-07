@@ -9,8 +9,8 @@ int sbs_RenameCurrentSet(char* s)
 {
 	int r = 0;
 
-	if (*(char**) 0x6b7d68 != 0) {
-		strncpy(*(char**) 0x6b7d68, s, 0x32);
+	if (sbs_BankManager != 0) {
+		strncpy(sbs_BankManager, s, 0x32);
 		sbs_BankCount++;
 	} else {
 		r = -1;

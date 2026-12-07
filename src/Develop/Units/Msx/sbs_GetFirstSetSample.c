@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #include <string.h>
@@ -11,7 +12,7 @@ char* sbs_GetFirstSetSample(char* name, char* dst, int n)
 	SBS_SET_RECORD* p;
 	char* s;
 
-	if (*(char**) 0x6b7d68 != 0) {
+	if (sbs_BankManager != 0) {
 		p = sbs_FindSet(name);
 		if (p != 0) {
 			s = p->f_38.p;

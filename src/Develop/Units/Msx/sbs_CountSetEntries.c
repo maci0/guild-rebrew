@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #include "Develop/Units/Msx/sbs_set_record.h"
@@ -18,7 +19,7 @@ int sbs_CountSetEntries(char* name)
 			}
 		}
 	} else {
-		for (q = *(char**) (*(char**) 0x6b7d68 + 0x3c); q != 0; q = *(char**) (q + 0x3c)) {
+		for (q = *(char**) (sbs_BankManager + 0x3c); q != 0; q = *(char**) (q + 0x3c)) {
 			n += sbs_CountSetEntries(q);
 		}
 	}

@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 void sbs_FreeSampleBank(int);
@@ -8,12 +9,12 @@ int sbs_DestroySB(void)
 {
 	int r = 0;
 
-	if (*(int*) 0x6b7d68 != r) {
+	if ((int) sbs_BankManager != r) {
 		sbs_FreeSampleBank(r);
 		sbs_UnloadSoundBanks(r);
-		m_FreeTracked(*(int*) 0x6b7d68);
-		*(int*) 0x6b7d68 = r;
-		*(int*) 0x6b7d6c = r;
+		m_FreeTracked((int) sbs_BankManager);
+		sbs_BankManager = (char *) r;
+		sbs_BankCount = r;
 	} else {
 		r = -1;
 	}

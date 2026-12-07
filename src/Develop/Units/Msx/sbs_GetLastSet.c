@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x004239b0 */
 void* sbs_GetLastSet(void)
@@ -6,7 +7,7 @@ void* sbs_GetLastSet(void)
 	void* r;
 
 	r = 0;
-	p = *(char**) 0x6b7d68;
+	p = (char*) sbs_BankManager;
 	if (p != 0) {
 		r = *(void**) (p + 0x3c);
 		if (r != 0) {

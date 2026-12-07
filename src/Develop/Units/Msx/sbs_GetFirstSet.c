@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 int strncpy(int, int, int);
@@ -9,7 +10,7 @@ int* sbs_GetFirstSet(int nameBuf, int bufSize)
 	int* result;
 
 	result = 0;
-	p = *(int**) 0x6b7d68;
+	p = (int*) sbs_BankManager;
 	if (p != 0) {
 		n = (int*) p[0x3c / 4];
 		if (n != 0) {

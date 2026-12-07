@@ -1,3 +1,4 @@
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #include <string.h>
@@ -8,7 +9,7 @@ char* sbs_FindSet(char* s)
 	char* p;
 
 	p = 0;
-	g = *(char**) 0x6b7d68;
+	g = (char*) sbs_BankManager;
 	if (g != 0) {
 		for (p = *(char**) (g + 0x3c); p != 0; p = *(char**) (p + 0x3c)) {
 			if (strcmp(p, s) == 0) {
