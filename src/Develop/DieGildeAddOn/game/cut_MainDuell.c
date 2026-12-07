@@ -46,8 +46,8 @@ extern int cut_DuelHudFormId;
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/Units/d3/d3_object.h"
-extern int cut_DuelFighterA;
-extern int cut_DuelFighterB;
+extern char* cut_DuelFighterA;
+extern char* cut_DuelFighterB;
 extern int gm_GameTime;
 extern int gm_SlotTableKindView[768];
 extern char str_empty[];
@@ -199,8 +199,8 @@ void cut_MainDuell(char* a0)
     e2 = gm_LookupEntityRecordById(*(int*) (a0 + 0x38));
     sB = *(Snap*) e1;
     sA = *(Snap*) e2;
-    cut_DuelFighterB = (int) &sB;
-    cut_DuelFighterA = (int) &sA;
+    cut_DuelFighterB = (char*) &sB;
+    cut_DuelFighterA = (char*) &sA;
     cut_DuelHitPointsDeltaB = 0;
     cut_DuelHitPointsDeltaA = 0;
     ch_SpawnEntityCharacter((char*) &sB, d3_CurrentContextIndex, 0, 0, 0, (int*) DUEL_SPAWN_B);

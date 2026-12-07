@@ -10,7 +10,7 @@ extern char* sv_HoveredObjekt;
 extern char* sv_HoveredBuilding;
 extern char* sv_HoveredCharacter;
 extern int sv_SelectedInteriorItem;
-extern int sv_HoveredInteriorItem;
+extern unsigned short* sv_HoveredInteriorItem;
 extern char* d3_FocusedEntityObject;
 extern char* d2_VisitedBuilding;
 extern char* d2_InteriorBuilding;
@@ -164,7 +164,7 @@ L744:
 	he_StreifeTargetGroup = (int) sv_HoveredBuilding;
 	sv_SelectedObjekt = (unsigned short*) sv_HoveredObjekt;
 	sv_ActiveSceneCharacter = sv_HoveredCharacter;
-	sv_SelectedInteriorItem = sv_HoveredInteriorItem;
+	sv_SelectedInteriorItem = (int) sv_HoveredInteriorItem;
 	sv_ClickedObjekt = selected;
 	if ((*(unsigned char*) (selected + 0x214) & 0x40) != 0 && match == 0) {
 		d3_AnimateCameraToNode(selected, d3_CameraAnimDuration);

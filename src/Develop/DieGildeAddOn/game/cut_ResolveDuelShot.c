@@ -1,6 +1,6 @@
 extern int cut_DuelHudFormId;
 extern char* cut_DuelFighterB;
-extern int cut_DuelFighterA;
+extern char* cut_DuelFighterA;
 extern char cut_DuelAccuracyBoostA;
 extern char cut_DuelAccuracyBoostB;
 extern char cut_DuelDamageReductionA;
@@ -49,12 +49,12 @@ void cut_ResolveDuelShot(char* task)
 	if (gm_HasActiveSpecialObject(e, 0x16f) != 0) {
 		a = a * dbl_1_5;
 	}
-	if ((e == cut_DuelFighterB && cut_DuelAccuracyBoostB) || (e == (*(char * *)&cut_DuelFighterA) && cut_DuelAccuracyBoostA)) {
+	if ((e == cut_DuelFighterB && cut_DuelAccuracyBoostB) || (e == cut_DuelFighterA && cut_DuelAccuracyBoostA)) {
 		a = a * dbl_0_66;
 	}
 	if (cut_RandFloat() < a) {
 		hit = 1;
-		if ((e == cut_DuelFighterB && cut_DuelDamageReductionB) || (e == (*(char * *)&cut_DuelFighterA) && cut_DuelDamageReductionA)) {
+		if ((e == cut_DuelFighterB && cut_DuelDamageReductionB) || (e == cut_DuelFighterA && cut_DuelDamageReductionA)) {
 			n = cut_RandMod(0xf) + 5;
 		} else {
 			n = cut_RandMod(0x1e) + 0xf;
