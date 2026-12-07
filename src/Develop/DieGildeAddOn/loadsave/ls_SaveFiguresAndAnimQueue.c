@@ -1,10 +1,9 @@
 #include <string.h>
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
-#include "Develop/Unassigned/unassigned.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 extern char* ch_ActionQueuePool;
-extern char* lpObjekteINST;
 extern char* lpObjektePROT;
 
 int vfs_WriteFigure(int a, int b, unsigned int handle);
@@ -49,7 +48,7 @@ int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 	}
 	count = 0;
 	for (i = 0; i < 0x5008; i++) {
-		idx = *(unsigned short*) (lpObjekteINST + i * 0x43);
+		idx = *(unsigned short*) ((char*)lpObjekteINST + i * 0x43);
 		if (*(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[idx])) == 0x1d) {
 			count += 1;
 		}
@@ -59,10 +58,10 @@ int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 	}
 	i = 0;
 	do {
-		idx = *(unsigned short*) (i + lpObjekteINST);
+		idx = *(unsigned short*) (i + (char*)lpObjekteINST);
 		if (*(((char *)&((OBJECT_PROTOTYPE *)lpObjektePROT)[idx])) == 0x1d) {
-			n = *(int*) (i + lpObjekteINST + 0x3b);
-			if (vfs_WriteFigure(n, *(int*) (i + lpObjekteINST + 2), handle) == 0) {
+			n = *(int*) (i + (char*)lpObjekteINST + 0x3b);
+			if (vfs_WriteFigure(n, *(int*) (i + (char*)lpObjekteINST + 2), handle) == 0) {
 				return 0;
 			}
 		}

@@ -1245,6 +1245,15 @@ void sv_ClearObjectSelection(void);
 extern char sv_EntityGreyTintFlags[];
 void sv_ResetSelectionState(void);
 extern char * txt_NoEntityName;
+struct path_421350;
+unsigned short FindPath(struct path_421350* path, char* map, int x0, int y0, int x1, int y1, int flags);
+int rt_CountRoutePoints(char* p);
+int SetEmitterAcceleration(void** emitter, int* x, int* y, int* z);
+int SetEmitterPlane(void** pp, int* normalX, int* normalY, int* normalZ, int* distance);
+int SetEmitterRndVelocity(void** emitter, int* a2, int* a3, int* a4);
+int SetFogSet(int* a, int* b, int* pct);
+int SetLightSet(int* a1);
+int SetNoTextures(int *value);
 #endif
 
 #endif /* GAME_DATA_H */

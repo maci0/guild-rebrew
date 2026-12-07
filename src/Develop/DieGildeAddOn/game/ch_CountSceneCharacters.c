@@ -1,4 +1,4 @@
-#include "Develop/Unassigned/unassigned.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLD 0x004026c0 */
 int ch_CountSceneCharacters(int id, int flag)
 {

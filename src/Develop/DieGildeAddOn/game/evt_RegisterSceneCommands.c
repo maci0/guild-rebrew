@@ -2,7 +2,6 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Unassigned/unassigned.h"
 void CreateObject();
 int ecmd_SetPos(char** objectRef, int* posX, int* posY, int* posZ);
 #include "Develop/Units/m_alloc/m_alloc.h"

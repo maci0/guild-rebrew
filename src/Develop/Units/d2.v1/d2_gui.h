@@ -771,6 +771,23 @@ extern volatile int tb_TimerPaused;
 extern volatile int tb_TimerTicks;
 extern int * tp_d3_SceneState;
 void vfs_ResourceShutdownNoop(void);
+int CloseVideo(int id);
+char* FindVideoById(int id);
+int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int h, int flags);
+int PlayVideo(int id);
+long PollVideoEvents(int id, long* p1, long* p2);
+void ReleaseVideoInterfaces(char* video);
+void ShutdownVideo(void);
+int d2_DrawShapeFrameHighlighted(int a, int b, int c, char *p, unsigned char index);
+void d2_DrawSpritesWithSurfaceRestore(int arg);
+int d2_GetWindowChildByIndex(int a, int b);
+void d2_RunCurseContactDialog(char *p);
+void d2_SetElementEnabledVisibility(int idx, int flag);
+void d2_UpdateUiAndPresent(void);
+void d2_UpdateWindowSpriteBounds(int index);
+void fcn_00479cc0(int a, int b, int c, int d, char* e);
+void main_Menue(void);
+int shp_BuildLightTable(signed char bias);
 #endif
 
 #endif
