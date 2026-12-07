@@ -6179,6 +6179,18 @@ definition_hash = "5001944189f26497b5e4d3119fe9eb8e8cabe660ab3cb2b11361ee897f35e
 built_va = "0x87f890"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
+["GOLDTL.0x006b71b0"]
+file = "src/Develop/Units/Msx/msx.h"
+name = "msx_Tracks"
+kind = "GLOBAL"
+type = "Chan_14cc460[10]"
+size = 2960
+section = ".data"
+storage_kind = "alias"
+note = "Native accessed track view. Ten-record table extent follows native 296-byte stride and bound; ends at nt_WsaInitialized (0x6b7d40). Backing allocation and original storage owner remain unresolved. Declaration only; no new storage or data verdict."
+updated_by = "data"
+updated_at = "2026-12-07T12:04:28+00:00"
+
 ["GOLDTL.0x006b72b4"]
 file = "src/Develop/Units/Msx/msx.h"
 name = "msx_PrimaryTrackActive"
@@ -6187,10 +6199,10 @@ type = "char[]"
 size = 1
 section = ".data"
 storage_kind = "alias"
-backing = "g_6b71b0"
+backing = "msx_Tracks"
 note = "First track active byte at table-view offset0x104; non-owning one-byte view, no new allocation or byte verdict. The table view does not establish the ultimate allocation owner."
-updated_by = "rename"
-updated_at = "2026-11-28T12:30:42+00:00"
+updated_by = "data"
+updated_at = "2026-12-07T12:04:28+00:00"
 
 ["GOLDTL.0x006b72b4".verification]
 status = "VERIFIED"
@@ -10219,7 +10231,6 @@ status = "EXACT"
 updated_by = "data"
 updated_at = "2026-10-09T01:13:39+00:00"
 storage_kind = "object"
-backing = ""
 
 ["SERVER.0x100252e8".verification]
 status = "EXACT"
@@ -10552,7 +10563,6 @@ status = "EXACT"
 updated_by = "verify"
 updated_at = "2026-10-06T01:18:03+00:00"
 storage_kind = "object"
-backing = ""
 
 ["SERVER.0x100256a8".verification]
 status = "EXACT"
@@ -20639,7 +20649,6 @@ section = ".bss"
 updated_by = "verify"
 updated_at = "2026-11-20T17:34:23+00:00"
 storage_kind = "object"
-backing = ""
 link_symbol = "_srv_DownloadState"
 status = "EXACT"
 
@@ -21026,7 +21035,6 @@ section = ".bss"
 updated_by = "verify"
 updated_at = "2026-11-20T17:34:23+00:00"
 storage_kind = "object"
-backing = ""
 link_symbol = "_g_alloc_root_name"
 status = "EXACT"
 
@@ -29823,6 +29831,18 @@ name = "msx_AmbientDriver"
 size = 4
 type = "int"
 section = ".data"
+
+["GOLDDE.0x006604d0"]
+file = "src/Develop/Units/Msx/msx.h"
+name = "msx_Tracks"
+kind = "GLOBAL"
+type = "Chan_14cc460[10]"
+size = 2960
+section = ".data"
+storage_kind = "alias"
+note = "Native accessed track view. Ten-record table extent follows native 296-byte stride and bound; ends at nt_WsaInitialized (0x661060). Backing allocation and original storage owner remain unresolved. Declaration only; no new storage or data verdict."
+updated_by = "data"
+updated_at = "2026-12-07T12:04:28+00:00"
 
 ["GOLDDE.0x01471360"]
 kind = "GLOBAL"
