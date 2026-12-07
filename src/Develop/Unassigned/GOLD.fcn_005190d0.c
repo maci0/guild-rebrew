@@ -1,6 +1,6 @@
-extern int g_623654;
+extern int main_LanguageId;
 /* ADDRESS: GOLD 0x005190d0 */
-int __cdecl fcn_005190d0(void)
+int __cdecl main_GetLanguageId(void)
 {
-    return g_623654;
+    return main_LanguageId;
 }

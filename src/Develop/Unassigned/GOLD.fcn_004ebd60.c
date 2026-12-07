@@ -8,7 +8,7 @@ void * __cdecl vfs_Tfopen(const char *name, int mode, int arg);
 unsigned int __cdecl vfs_fwrite(void *ptr, unsigned int size, unsigned int count, void *stream);
 void __cdecl CloseVfsStream(void *stream);
 /* ADDRESS: GOLD 0x004ebd60 */
-int __cdecl fcn_004ebd60(void)
+int __cdecl ahm_SaveAlchemyData(void)
 {
     unsigned int magic;
     void *file;

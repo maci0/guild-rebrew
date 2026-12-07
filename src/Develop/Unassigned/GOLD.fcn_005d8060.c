@@ -32,7 +32,7 @@ extern void __cdecl d2_ToggleMessageFilterFlag(int, int);
 extern void __cdecl d2_FreeWindowSlot(int);
 
 /* ADDRESS: GOLD 0x005d8060 */
-void __cdecl fcn_005d8060(void)
+void __cdecl d2_ShowTutorialOptionsDialog(void)
 {
     int window;
     int i;
@@ -58,7 +58,7 @@ void __cdecl fcn_005d8060(void)
         ++i;
     } while (i < 9);
 
-    while (main_RunFrameLoop(fcn_005d8060, 0x677c7) != 0) {
+    while (main_RunFrameLoop(d2_ShowTutorialOptionsDialog, 0x677c7) != 0) {
         if (g_14673a0 != 0 || io_LastKeyScancode == 1) {
             g_6f22a0 = 1;
             i = 0;

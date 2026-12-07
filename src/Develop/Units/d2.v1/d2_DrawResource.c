@@ -27,7 +27,7 @@ extern int d2_LockSurface(char *);
 extern void d3_UnlockSurfaceHandle(void *);
 extern void d2_DrawShapeFrame(int, int, int, char *, unsigned char);
 extern void d2_AddDirtyRect(int, int, int, int);
-extern void fcn_00541cb0(int, int, int, char *);
+extern void d2_NoOp541cb0(int, int, int, char *);
 
 typedef void DrawResourceResult;
 #else
@@ -96,7 +96,7 @@ DrawResourceResult d2_DrawResource(
                 d2_DrawShapeFrame((short)pos.x, (short)pos.y, surface, data, 0);
                 break;
             case 17:
-                fcn_00541cb0(pos.x, pos.y, surface, data);
+                d2_NoOp541cb0(pos.x, pos.y, surface, data);
                 break;
             case 5:
             case 8:
