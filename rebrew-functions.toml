@@ -1092119,13 +1092119,13 @@ updated_by = "match"
 updated_at = "2026-12-03T01:29:24+00:00"
 
 ["GOLDDE.0x0060760f"]
-size = 111
+size = 8
 file = "src/library_libcmt.h"
 symbol = "_toupper"
 name = "toupper"
 kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-12-03T01:29:39+00:00"
+updated_by = "fix-sizes"
+updated_at = "2026-12-07T00:35:03+00:00"
 
 ["GOLDDE.0x0060767e"]
 size = 204
@@ -1092938,13 +1092938,13 @@ updated_by = "match"
 updated_at = "2026-12-03T01:52:27+00:00"
 
 ["GOLDDE.0x0060c548"]
-size = 72
+size = 31
 file = "src/library_libcmt.h"
 symbol = "___sbh_heap_init"
 name = "__sbh_heap_init"
 kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-12-03T01:52:42+00:00"
+updated_by = "fix-sizes"
+updated_at = "2026-12-07T00:36:58+00:00"
 
 ["GOLDDE.0x0060c590"]
 size = 43
@@ -1093154,13 +1093154,13 @@ updated_by = "match"
 updated_at = "2026-12-03T01:58:32+00:00"
 
 ["GOLDDE.0x0060e1f0"]
-size = 137
+size = 9
 file = "src/library_libcmt.h"
 symbol = "___crtMessageBoxA"
 name = "__crtMessageBoxA"
 kind = "LIBRARY"
-updated_by = "match"
-updated_at = "2026-12-03T01:58:47+00:00"
+updated_by = "fix-sizes"
+updated_at = "2026-12-07T00:38:53+00:00"
 
 ["GOLDDE.0x0060e279"]
 size = 45
@@ -1099966,4 +1099966,440 @@ size = 15
 file = "src/library_d3dx8.h"
 symbol = "?new_color_map_2_quant@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z"
 name = "new_color_map_2_quant_D3DX_YAXPAUjpeg_decompress_struct_1_Z"
+kind = "LIBRARY"
+
+["GOLDDE.0x0060563f"]
+size = 60
+updated_by = "fix-sizes"
+updated_at = "2026-12-07T00:33:08+00:00"
+
+["GOLDDE.0x0060567b"]
+size = 168
+updated_by = "rehome"
+updated_at = "2026-12-07T00:33:31+00:00"
+file = "src/library_libcmt.h"
+symbol = "___initstdio"
+name = "__initstdio"
+kind = "LIBRARY"
+
+[["GOLDDE.0x0060567b".binding_history]]
+action = "rebind"
+reason = "`rebrew library presence` places LIBCMT ___initstdio (168 bytes, all fixed bytes equal) at this address"
+changed_at = "2026-12-07T00:33:31.413950+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x0060567b".binding_history.previous]
+size = 168
+
+["GOLDDE.0x0060567b".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "___initstdio"
+name = "__initstdio"
+kind = "LIBRARY"
+["GOLDDE.0x00605723"]
+size = 20
+updated_by = "fix-sizes"
+updated_at = "2026-12-07T00:33:08+00:00"
+
+["GOLDDE.0x00605860"]
+size = 128
+updated_by = "rehome"
+updated_at = "2026-12-07T00:34:10+00:00"
+file = "src/library_libcmt.h"
+symbol = "_strstr"
+name = "strstr"
+kind = "LIBRARY"
+
+[["GOLDDE.0x00605860".binding_history]]
+action = "rebind"
+reason = "`rebrew library presence` places LIBCMT _strstr (128 bytes, all fixed bytes equal) at this address"
+changed_at = "2026-12-07T00:34:10.374300+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x00605860".binding_history.previous]
+size = 128
+
+["GOLDDE.0x00605860".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_strstr"
+name = "strstr"
+kind = "LIBRARY"
+["GOLDDE.0x006058e0"]
+size = 10
+updated_by = "fix-sizes"
+updated_at = "2026-12-07T00:33:46+00:00"
+
+["GOLDDE.0x00606b60"]
+size = 6
+updated_by = "fix-sizes"
+updated_at = "2026-12-07T00:34:25+00:00"
+
+["GOLDDE.0x00606b66"]
+size = 182
+updated_by = "rehome"
+updated_at = "2026-12-07T00:34:48+00:00"
+file = "src/library_libcmt.h"
+symbol = "___from_strstr_to_strchr"
+name = "__from_strstr_to_strchr"
+kind = "LIBRARY"
+
+[["GOLDDE.0x00606b66".binding_history]]
+action = "rebind"
+reason = "`rebrew library presence` places LIBCMT ___from_strstr_to_strchr (182 bytes, all fixed bytes equal) at this address"
+changed_at = "2026-12-07T00:34:48.616972+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x00606b66".binding_history.previous]
+size = 182
+
+["GOLDDE.0x00606b66".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "___from_strstr_to_strchr"
+name = "__from_strstr_to_strchr"
+kind = "LIBRARY"
+
+["GOLDDE.0x00607583"]
+size = 140
+updated_by = "rehome"
+updated_at = "2026-12-07T00:35:26+00:00"
+file = "src/library_libcmt.h"
+symbol = "_bsearch"
+name = "bsearch"
+kind = "LIBRARY"
+
+[["GOLDDE.0x00607583".binding_history]]
+action = "rebind"
+reason = "`rebrew library presence` places LIBCMT _bsearch (140 bytes, all fixed bytes equal) at this address"
+changed_at = "2026-12-07T00:35:26.626322+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x00607583".binding_history.previous]
+size = 140
+
+["GOLDDE.0x00607583".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_bsearch"
+name = "bsearch"
+kind = "LIBRARY"
+
+["GOLDDE.0x00607c61"]
+size = 59
+updated_by = "rehome"
+updated_at = "2026-12-07T00:36:04+00:00"
+file = "src/library_libcmt.h"
+symbol = "_fputc"
+name = "fputc"
+kind = "LIBRARY"
+
+[["GOLDDE.0x00607c61".binding_history]]
+action = "rebind"
+reason = "`rebrew library presence` places LIBCMT _fputc (59 bytes, all fixed bytes equal) at this address"
+changed_at = "2026-12-07T00:36:04.416189+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x00607c61".binding_history.previous]
+size = 59
+
+["GOLDDE.0x00607c61".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_fputc"
+name = "fputc"
+kind = "LIBRARY"
+["GOLDDE.0x00607c9c"]
+size = 16
+updated_by = "fix-sizes"
+updated_at = "2026-12-07T00:35:41+00:00"
+
+["GOLDDE.0x006089b8"]
+size = 32
+updated_by = "fix-sizes"
+updated_at = "2026-12-07T00:36:19+00:00"
+
+["GOLDDE.0x006089d8"]
+size = 34
+updated_by = "rehome"
+updated_at = "2026-12-07T00:36:42+00:00"
+file = "src/library_libcmt.h"
+symbol = "__unwind_handler"
+name = "_unwind_handler"
+kind = "LIBRARY"
+
+[["GOLDDE.0x006089d8".binding_history]]
+action = "rebind"
+reason = "`rebrew library presence` places LIBCMT __unwind_handler (34 bytes, all fixed bytes equal) at this address"
+changed_at = "2026-12-07T00:36:42.584676+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x006089d8".binding_history.previous]
+size = 34
+
+["GOLDDE.0x006089d8".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__unwind_handler"
+name = "_unwind_handler"
+kind = "LIBRARY"
+
+["GOLDDE.0x0060c4f0"]
+size = 88
+updated_by = "rehome"
+updated_at = "2026-12-07T00:37:21+00:00"
+file = "src/library_libcmt.h"
+symbol = "_memset"
+name = "memset"
+kind = "LIBRARY"
+
+[["GOLDDE.0x0060c4f0".binding_history]]
+action = "rebind"
+reason = "`rebrew library presence` places LIBCMT _memset (88 bytes, all fixed bytes equal) at this address"
+changed_at = "2026-12-07T00:37:21.790147+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x0060c4f0".binding_history.previous]
+size = 88
+
+["GOLDDE.0x0060c4f0".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_memset"
+name = "memset"
+kind = "LIBRARY"
+
+["GOLDDE.0x0060d764"]
+size = 189
+updated_by = "rehome"
+updated_at = "2026-12-07T00:37:59+00:00"
+file = "src/library_libcmt.h"
+symbol = "__except_handler3"
+name = "_except_handler3"
+kind = "LIBRARY"
+
+[["GOLDDE.0x0060d764".binding_history]]
+action = "rebind"
+reason = "`rebrew library presence` places LIBCMT __except_handler3 (189 bytes, all fixed bytes equal) at this address"
+changed_at = "2026-12-07T00:37:59.934065+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x0060d764".binding_history.previous]
+size = 189
+
+["GOLDDE.0x0060d764".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__except_handler3"
+name = "_except_handler3"
+kind = "LIBRARY"
+["GOLDDE.0x0060d821"]
+size = 27
+updated_by = "fix-sizes"
+updated_at = "2026-12-07T00:37:36+00:00"
+
+["GOLDDE.0x0060dea9"]
+size = 194
+updated_by = "rehome"
+updated_at = "2026-12-07T00:38:38+00:00"
+file = "src/library_libcmt.h"
+symbol = "___loctotime_t"
+name = "__loctotime_t"
+kind = "LIBRARY"
+
+[["GOLDDE.0x0060dea9".binding_history]]
+action = "rebind"
+reason = "`rebrew library presence` places LIBCMT ___loctotime_t (194 bytes, all fixed bytes equal) at this address"
+changed_at = "2026-12-07T00:38:38.220912+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x0060dea9".binding_history.previous]
+size = 194
+
+["GOLDDE.0x0060dea9".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "___loctotime_t"
+name = "__loctotime_t"
+kind = "LIBRARY"
+["GOLDDE.0x0060df6b"]
+size = 23
+updated_by = "fix-sizes"
+updated_at = "2026-12-07T00:38:14+00:00"
+
+["GOLDDE.0x0060e1b3"]
+size = 61
+updated_by = "rehome"
+updated_at = "2026-12-07T00:39:16+00:00"
+file = "src/library_libcmt.h"
+symbol = "_siglookup"
+name = "siglookup"
+kind = "LIBRARY"
+
+[["GOLDDE.0x0060e1b3".binding_history]]
+action = "rebind"
+reason = "`rebrew library presence` places LIBCMT _siglookup (61 bytes, all fixed bytes equal) at this address"
+changed_at = "2026-12-07T00:39:16.863506+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x0060e1b3".binding_history.previous]
+size = 61
+
+["GOLDDE.0x0060e1b3".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_siglookup"
+name = "siglookup"
+kind = "LIBRARY"
+
+["GOLDDE.0x0060e310"]
+size = 16
+updated_by = "fix-sizes"
+updated_at = "2026-12-07T00:39:31+00:00"
+
+["GOLDDE.0x0060e320"]
+size = 224
+updated_by = "fix-sizes"
+updated_at = "2026-12-07T00:39:31+00:00"
+
+["GOLDDE.0x00610d20"]
+size = 39
+updated_by = "rehome"
+updated_at = "2026-12-07T00:40:20+00:00"
+file = "src/library_libcmt.h"
+symbol = "__CallSettingFrame@12"
+name = "_CallSettingFrame"
+kind = "LIBRARY"
+
+[["GOLDDE.0x00610d20".binding_history]]
+action = "rebind"
+reason = "`rebrew library presence` places LIBCMT __CallSettingFrame@12 (39 bytes, all fixed bytes equal) at this address"
+changed_at = "2026-12-07T00:40:20.321781+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x00610d20".binding_history.previous]
+size = 39
+
+["GOLDDE.0x00610d20".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__CallSettingFrame@12"
+name = "_CallSettingFrame"
+kind = "LIBRARY"
+["GOLDDE.0x00610d47"]
+size = 37
+updated_by = "rehome"
+updated_at = "2026-12-07T00:40:45+00:00"
+file = "src/library_libcmt.h"
+symbol = "__NLG_Return"
+name = "_NLG_Return"
+kind = "LIBRARY"
+
+[["GOLDDE.0x00610d47".binding_history]]
+action = "rebind"
+reason = "`rebrew library presence` places LIBCMT __NLG_Return (37 bytes, all fixed bytes equal) at this address"
+changed_at = "2026-12-07T00:40:45.519520+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x00610d47".binding_history.previous]
+size = 37
+
+["GOLDDE.0x00610d47".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__NLG_Return"
+name = "_NLG_Return"
+kind = "LIBRARY"
+
+["GOLDDE.0x00612c19"]
+size = 389
+updated_by = "rehome"
+updated_at = "2026-12-07T00:41:30+00:00"
+file = "src/library_libcmt.h"
+symbol = "_setSBUpLow"
+name = "setSBUpLow"
+kind = "LIBRARY"
+
+[["GOLDDE.0x00612c19".binding_history]]
+action = "rebind"
+reason = "`rebrew library presence` places LIBCMT _setSBUpLow (389 bytes, all fixed bytes equal) at this address"
+changed_at = "2026-12-07T00:41:30.202268+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x00612c19".binding_history.previous]
+size = 389
+
+["GOLDDE.0x00612c19".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_setSBUpLow"
+name = "setSBUpLow"
+kind = "LIBRARY"
+["GOLDDE.0x00612d9e"]
+size = 28
+updated_by = "fix-sizes"
+updated_at = "2026-12-07T00:41:45+00:00"
+
+["GOLDDE.0x00612dba"]
+size = 70
+updated_by = "rehome"
+updated_at = "2026-12-07T00:42:08+00:00"
+file = "src/library_libcmt.h"
+symbol = "?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z"
+name = "CxxUnhandledExceptionFilter_YGJPAU_EXCEPTION_POINTERS_Z"
+kind = "LIBRARY"
+
+[["GOLDDE.0x00612dba".binding_history]]
+action = "rebind"
+reason = "`rebrew library presence` places LIBCMT ?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z (70 bytes, all fixed bytes equal) at this address"
+changed_at = "2026-12-07T00:42:08.811186+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x00612dba".binding_history.previous]
+size = 70
+
+["GOLDDE.0x00612dba".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z"
+name = "CxxUnhandledExceptionFilter_YGJPAU_EXCEPTION_POINTERS_Z"
+kind = "LIBRARY"
+["GOLDDE.0x00612e00"]
+size = 30
+updated_by = "fix-sizes"
+updated_at = "2026-12-07T00:41:45+00:00"
+
+["GOLDDE.0x006055a0"]
+size = 39
+updated_by = "rehome"
+updated_at = "2026-12-07T00:43:18+00:00"
+file = "src/library_libcmt.h"
+symbol = "_strrchr"
+name = "strrchr"
+kind = "LIBRARY"
+
+[["GOLDDE.0x006055a0".binding_history]]
+action = "rebind"
+reason = "rebrew library presence places LIBCMT body here, all fixed bytes equal"
+changed_at = "2026-12-07T00:43:18.655311+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x006055a0".binding_history.previous]
+size = 39
+
+["GOLDDE.0x006055a0".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_strrchr"
+name = "strrchr"
+kind = "LIBRARY"
+
+["GOLDDE.0x00609b1f"]
+size = 444
+updated_by = "rehome"
+updated_at = "2026-12-07T00:43:56+00:00"
+file = "src/library_libcmt.h"
+symbol = "__ioinit"
+name = "_ioinit"
+kind = "LIBRARY"
+
+[["GOLDDE.0x00609b1f".binding_history]]
+action = "rebind"
+reason = "rebrew library presence places LIBCMT body here, all fixed bytes equal"
+changed_at = "2026-12-07T00:43:56.744475+00:00"
+counterpart_va = 0
+
+["GOLDDE.0x00609b1f".binding_history.previous]
+size = 444
+
+["GOLDDE.0x00609b1f".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__ioinit"
+name = "_ioinit"
 kind = "LIBRARY"

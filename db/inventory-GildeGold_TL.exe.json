@@ -33979,8 +33979,17 @@
   },
   {
     "va": 6313376,
-    "size": 63,
-    "name": "fcn.006055a0"
+    "size": 39,
+    "name": "fcn.006055a0",
+    "extent_history": [
+      {
+        "old_size": 63,
+        "new_size": 39,
+        "reason": "Stock LIBCMT body located by rebrew library presence ends here; the bytes after it already lie inside the next inventory extent",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:42:53.605112+00:00"
+      }
+    ]
   },
   {
     "va": 6313438,
@@ -33994,8 +34003,45 @@
   },
   {
     "va": 6313535,
-    "size": 248,
-    "name": "fcn.0060563f"
+    "size": 60,
+    "name": "fcn.0060563f",
+    "extent_history": [
+      {
+        "old_size": 248,
+        "new_size": 60,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:33:06.298814+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6313595,
+    "size": 168,
+    "name": "fcn.0060567b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 168,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:33:06.298814+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6313763,
+    "size": 20,
+    "name": "fcn.00605723",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 20,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:33:06.298814+00:00"
+      }
+    ]
   },
   {
     "va": 6313783,
@@ -34034,8 +34080,31 @@
   },
   {
     "va": 6314080,
-    "size": 138,
-    "name": "fcn.00605860"
+    "size": 128,
+    "name": "fcn.00605860",
+    "extent_history": [
+      {
+        "old_size": 138,
+        "new_size": 128,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:33:43.901625+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6314208,
+    "size": 10,
+    "name": "fcn.006058e0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 10,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:33:43.901625+00:00"
+      }
+    ]
   },
   {
     "va": 6314218,
@@ -34259,8 +34328,31 @@
   },
   {
     "va": 6318944,
-    "size": 192,
-    "name": "fcn.00606b60"
+    "size": 6,
+    "name": "fcn.00606b60",
+    "extent_history": [
+      {
+        "old_size": 192,
+        "new_size": 6,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:34:22.502497+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6318950,
+    "size": 182,
+    "name": "fcn.00606b66",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 182,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:34:22.502497+00:00"
+      }
+    ]
   },
   {
     "va": 6319136,
@@ -34329,13 +34421,31 @@
   },
   {
     "va": 6321539,
-    "size": 148,
-    "name": "fcn.00607583"
+    "size": 140,
+    "name": "fcn.00607583",
+    "extent_history": [
+      {
+        "old_size": 148,
+        "new_size": 140,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:35:01.042260+00:00"
+      }
+    ]
   },
   {
     "va": 6321679,
-    "size": 111,
-    "name": "fcn.0060760f"
+    "size": 8,
+    "name": "fcn.0060760f",
+    "extent_history": [
+      {
+        "old_size": 111,
+        "new_size": 8,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:35:01.042260+00:00"
+      }
+    ]
   },
   {
     "va": 6321790,
@@ -34409,13 +34519,31 @@
   },
   {
     "va": 6323297,
-    "size": 75,
-    "name": "fcn.00607c61"
+    "size": 59,
+    "name": "fcn.00607c61",
+    "extent_history": [
+      {
+        "old_size": 75,
+        "new_size": 59,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:35:38.713856+00:00"
+      }
+    ]
   },
   {
     "va": 6323356,
-    "size": 215,
-    "name": "fcn.00607c9c"
+    "size": 16,
+    "name": "fcn.00607c9c",
+    "extent_history": [
+      {
+        "old_size": 215,
+        "new_size": 16,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:35:38.713856+00:00"
+      }
+    ]
   },
   {
     "va": 6323563,
@@ -34554,8 +34682,31 @@
   },
   {
     "va": 6326712,
-    "size": 66,
-    "name": "fcn.006089b8"
+    "size": 32,
+    "name": "fcn.006089b8",
+    "extent_history": [
+      {
+        "old_size": 66,
+        "new_size": 32,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:36:16.655022+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6326744,
+    "size": 34,
+    "name": "fcn.006089d8",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 34,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:36:16.655022+00:00"
+      }
+    ]
   },
   {
     "va": 6326778,
@@ -34808,8 +34959,17 @@
   },
   {
     "va": 6331167,
-    "size": 657,
-    "name": "fcn.00609b1f"
+    "size": 444,
+    "name": "fcn.00609b1f",
+    "extent_history": [
+      {
+        "old_size": 657,
+        "new_size": 444,
+        "reason": "Stock LIBCMT body located by rebrew library presence ends here; the bytes after it already lie inside the next inventory extent",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:43:30.919933+00:00"
+      }
+    ]
   },
   {
     "va": 6331740,
@@ -35231,13 +35391,31 @@
   },
   {
     "va": 6341872,
-    "size": 119,
-    "name": "fcn.0060c4f0"
+    "size": 88,
+    "name": "fcn.0060c4f0",
+    "extent_history": [
+      {
+        "old_size": 119,
+        "new_size": 88,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:36:56.194499+00:00"
+      }
+    ]
   },
   {
     "va": 6341960,
-    "size": 72,
-    "name": "fcn.0060c548"
+    "size": 31,
+    "name": "fcn.0060c548",
+    "extent_history": [
+      {
+        "old_size": 72,
+        "new_size": 31,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:36:56.194499+00:00"
+      }
+    ]
   },
   {
     "va": 6342032,
@@ -35311,8 +35489,31 @@
   },
   {
     "va": 6346596,
-    "size": 216,
-    "name": "fcn.0060d764"
+    "size": 189,
+    "name": "fcn.0060d764",
+    "extent_history": [
+      {
+        "old_size": 216,
+        "new_size": 189,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:37:33.964482+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6346785,
+    "size": 27,
+    "name": "fcn.0060d821",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 27,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:37:33.964482+00:00"
+      }
+    ]
   },
   {
     "va": 6346812,
@@ -35366,8 +35567,31 @@
   },
   {
     "va": 6348457,
-    "size": 217,
-    "name": "fcn.0060dea9"
+    "size": 194,
+    "name": "fcn.0060dea9",
+    "extent_history": [
+      {
+        "old_size": 217,
+        "new_size": 194,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:38:12.059076+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6348651,
+    "size": 23,
+    "name": "fcn.0060df6b",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 23,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:38:12.059076+00:00"
+      }
+    ]
   },
   {
     "va": 6348674,
@@ -35381,13 +35605,31 @@
   },
   {
     "va": 6349235,
-    "size": 70,
-    "name": "fcn.0060e1b3"
+    "size": 61,
+    "name": "fcn.0060e1b3",
+    "extent_history": [
+      {
+        "old_size": 70,
+        "new_size": 61,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:38:50.509198+00:00"
+      }
+    ]
   },
   {
     "va": 6349296,
-    "size": 137,
-    "name": "fcn.0060e1f0"
+    "size": 9,
+    "name": "fcn.0060e1f0",
+    "extent_history": [
+      {
+        "old_size": 137,
+        "new_size": 9,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:38:50.509198+00:00"
+      }
+    ]
   },
   {
     "va": 6349433,
@@ -35401,8 +35643,31 @@
   },
   {
     "va": 6349584,
-    "size": 240,
-    "name": "fcn.0060e310"
+    "size": 16,
+    "name": "fcn.0060e310",
+    "extent_history": [
+      {
+        "old_size": 240,
+        "new_size": 16,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:39:29.218056+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6349600,
+    "size": 224,
+    "name": "fcn.0060e320",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 224,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:39:29.218056+00:00"
+      }
+    ]
   },
   {
     "va": 6349824,
@@ -35691,8 +35956,31 @@
   },
   {
     "va": 6360352,
-    "size": 221,
-    "name": "fcn.00610d20"
+    "size": 39,
+    "name": "fcn.00610d20",
+    "extent_history": [
+      {
+        "old_size": 221,
+        "new_size": 39,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:39:54.935396+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6360391,
+    "size": 37,
+    "name": "fcn.00610d47",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 37,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:39:54.935396+00:00"
+      }
+    ]
   },
   {
     "va": 6360432,
@@ -35935,13 +36223,66 @@
   },
   {
     "va": 6368281,
-    "size": 405,
-    "name": "fcn.00612c19"
+    "size": 389,
+    "name": "fcn.00612c19",
+    "extent_history": [
+      {
+        "old_size": 405,
+        "new_size": 389,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:41:04.915517+00:00"
+      }
+    ]
   },
   {
     "va": 6368670,
-    "size": 128,
-    "name": "fcn.00612d9e"
+    "size": 28,
+    "name": "fcn.00612d9e",
+    "extent_history": [
+      {
+        "old_size": 128,
+        "new_size": 16,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:41:04.915517+00:00"
+      },
+      {
+        "old_size": 16,
+        "new_size": 28,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:41:42.384237+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6368698,
+    "size": 70,
+    "name": "fcn.00612dba",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 70,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:41:42.384237+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6368768,
+    "size": 30,
+    "name": "fcn.00612e00",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 30,
+        "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
+        "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
+        "changed_at": "2026-12-07T00:41:42.384237+00:00"
+      }
+    ]
   },
   {
     "va": 6368798,
