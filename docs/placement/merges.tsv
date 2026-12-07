@@ -133,3 +133,5 @@ gm_CalculateGebaeudeValue	merged-guarded	src/Develop/DieGildeAddOn/game/gm_Calcu
 main_RunFrameLoop	skipped	-	STUB	SIZE_MISMATCH	Gold body is a stub
 vfs_FindPathNode	skipped	-	STUB	SIZE_MISMATCH	Gold body is a stub
 hst_ParseCommandline_2nd_Pass	merged-guarded	src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c	RELOC(918/918)	RELOC(918/918)	TL/GOLDDE body merged verbatim under !REBREW_GOLD guard after 1st_Pass/Fake bodies; GOLD body already in destination SIZE_MISMATCH(29/918); fill0 assembly evidence re-documented on destination, stale cleared; TL row rebound, DE row rehomed
+src/Develop/Unassigned/GOLD.fcn_005bd210.c	src/Develop/Units/d2.v1/d2_ShowAlignedText.c	merged adjacent GOLD trio 0x5bd210/0x5bd2e0/0x5bd340 (d2_ShowCenteredTxt/d2_ShowRightAlignedTxt/d2_ShowTxtLeftAligned); anchor before d3_GetSceneById.c
+src/Develop/Unassigned/GOLD.fcn_0058ac10.c	src/Develop/Units/d2.v1/d2_ShowSceneSelection.c	merged adjacent GOLD trio 0x58ac10/0x58ae70/0x58b070 (d2_ShowPlayerSelectionForm/d2_ShowSceneSelectionInfo/d2_ShowScenePlayerList); anchor before GOLD.fcn_005a5d10.c
