@@ -62,14 +62,7 @@ def test_verification_rejects_drift(tmp_path: Path, failure: str | None) -> None
         del report["functions_checked"]
     path = tmp_path / "report.json"
     path.write_text(json.dumps(report))
-    assert _adapter(1, path, "2") == (0 if failure is None else 1)
-
-
-@pytest.mark.parametrize("warnings", [0, 1])
-def test_lint_warnings_are_fatal(tmp_path: Path, warnings: int) -> None:
-    path = tmp_path / "lint.json"
-    path.write_text(json.dumps({"passed": 3, "errors": 0, "warnings": warnings}))
-    assert _adapter(0, path) == warnings
+    assert _adapter(0, path, "2") == (0 if failure is None else 1)
 
 
 @pytest.mark.parametrize("wrong_server_pin", [None, "flags.make", "build.make", "link.txt"])
@@ -119,7 +112,8 @@ def test_pin_check_rejects_missing_generated_input(tmp_path: Path, missing: str)
 
 
 @pytest.mark.parametrize(
-    "failure", [None, "build", "verify-command", "verify-report", "pin-input", "wine"]
+    "failure",
+    [None, "build", "lint", "verify-command", "verify-report", "pin-input", "wine", "geometry"],
 )
 def test_gate_entry_point_propagates_failures(
     tmp_path: Path, monkeypatch, failure: str | None
@@ -127,7 +121,6 @@ def test_gate_entry_point_propagates_failures(
     scripts = tmp_path / "scripts"
     scripts.mkdir()
     shutil.copyfile(GATE, scripts / "gate.sh")
-    (scripts / "verify_objective.py").write_text("print('objective fixture OK')\n")
     reference = tmp_path / "original/Server/server.dll"
     reference.parent.mkdir(parents=True)
     reference.write_bytes(b"fixture raw image")
@@ -138,7 +131,23 @@ def test_gate_entry_point_propagates_failures(
             (rules / name).write_text("")
     reports = tmp_path / "reports"
     reports.mkdir()
-    (reports / "lint.json").write_text(json.dumps({"passed": 3, "errors": 0, "warnings": 0}))
+    (reports / "lint.json").write_text(
+        json.dumps(
+            {
+                "passed": 3,
+                "errors": 0,
+                "warnings": int(failure == "lint"),
+            }
+        )
+    )
+    (reports / "pe.json").write_text(
+        json.dumps(
+            {
+                "sections": [{"name": ".text", "virtual_size": 0x22846}],
+                "counts": {"imports": 99 if failure == "geometry" else 100},
+            }
+        )
+    )
     (reports / "verify.json").write_text(
         json.dumps(
             {
@@ -170,7 +179,8 @@ def test_gate_entry_point_propagates_failures(
         "rebrew": """case "$1 $2" in
 'build check') exit 0 ;;
 'build wine-load') test "$3 $4 $5" = 'build/server.dll Init Exit' && test "$FAIL_STAGE" != wine ;;
-'lint --json') cat reports/lint.json ;;
+'lint --warnings-as-errors') cat reports/lint.json; test "$FAIL_STAGE" != lint ;;
+'binary pe') cat reports/pe.json ;;
 'verify --no-cache') cat reports/verify.json; test "$FAIL_STAGE" != verify-command ;;
 'toolchain detect') echo '{"codegen":"plain","aligned":true}' ;;
 *) exit 99 ;;

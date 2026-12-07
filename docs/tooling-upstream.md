@@ -12,7 +12,10 @@ needed for normal reconstruction.
 | Work selection and accounting | `todo`, `status`, `coverage catalog` |
 | Symbolize data accesses | `source symbolize --dry-run` |
 | Verify that a stored allocation covers a data access | `data resolve ADDRESS --width N --json` |
-| Check casts across edition compile contexts | `source drop-dead-casts FILE --image-headers --check` |
+| Check casts across editions | `source drop-dead-casts FILE --image-headers --check` |
+| Gate checkpoint verdicts | `metadata checkpoint --base REV --exceptions docs/checkpoint-exceptions.txt` |
+| Fail on lint warnings | `lint --warnings-as-errors --all-targets` |
+| Check raw PE geometry | `binary pe FILE --json` |
 | Rename/rebind a definition | `source rename`, `source binding` |
 | Inspect native code and references | `binary asm show`, `binary xrefs` |
 | Review/repair native boundaries | `binary repair-extents --dry-run` |
@@ -43,8 +46,11 @@ the returned digest. [AGENTS.md](../AGENTS.md) owns metadata and upstream repair
 | Script | Purpose |
 | --- | --- |
 | `scripts/gate.sh` | Server acceptance checks |
-| `scripts/verify_objective.py` | Independent server file equality and PE checks |
 | `scripts/gen_import_includes.py` | Native import retention/order recipe |
+| `scripts/de_*.py` | Reviewed German-to-English address, source and replay maps |
+| `scripts/consolidate_decls.py`, `scripts/drop_*decls.py`, `scripts/drop_unused_externs.py` | Local header-placement decisions and declaration cleanup. Prefer `types contracts` and `source check-readability` for new audits |
+| `scripts/type_records.py`, `scripts/type_messages.py` | Guild record and packet layouts, selectors and verified rewrite inputs |
+| `scripts/check_c89_hygiene.py`, `scripts/drop_default_callconv.py` | Guild C89 and `/Gd` cleanup. Review target flags and type evidence before applying |
 
 Layout generators do not establish original storage owners.
 The BSS and data-lead generators were removed on 2026-11-12; their

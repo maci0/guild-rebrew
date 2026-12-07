@@ -38529,3 +38529,14 @@ batch goes to a WIP branch.
 Updated the existing project version, lockfile, release notes and checkpoint index for the next minor source checkpoint. Decision owner: user release request. Merged `wip/hygiene-rebased`, `wip/build-tooling-rebased`, `wip/repository-brevity` and `wip/community-knowledge-corpus`; `wip/tooling-hygiene` and `wip/build-tooling` were recorded with `git merge -s ours` because `git range-diff` showed their patches already landed through the rebased branches. Conflicts: the checkpoint paragraph and the Brevity section of `AGENTS.md` were both kept; the binsync extra keeps the unversioned `rebrew[binsync]` (6.109.0 stays pinned in `dependencies` and the wheel URL; `uv lock --check` unchanged); worktree-named `AGENTS.md` titles from a generator refresh were set back to `guild-rebrew`.
 
 Verification: `uv run --frozen --extra dev pytest -q tests` 95 passed, 9 subtests passed; ruff, black, mypy and cmake-lint clean; `rebrew lint --all-targets` 0 errors and 0 warnings on all five targets; a server configured and built from the merged CMake files matched `original/Server/server.dll` (SHA-256 3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1); both clients linked with no LNK errors or warnings. Client images changed with the placeholder regeneration and remain incomplete.
+
+## 2026-12-07 upstream tooling gates
+
+Pinned Rebrew 6.111.0 and retired the local checkpoint, cast, and PE-check
+scripts. The server gate keeps byte equality, target geometry, and import
+counts. Refreshed the scaffold and moved checkpoint exceptions to
+`docs/checkpoint-exceptions.txt`. The maintainer requested the migration.
+
+Verified 87 tests, mypy, and zero lint errors or warnings on all five targets.
+The existing English server DLL matches its reference and all 652 data rows.
+The full rebuild gate remains pending for this branch.
