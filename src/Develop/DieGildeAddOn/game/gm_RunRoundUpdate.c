@@ -148,7 +148,7 @@ void gm_RunRoundUpdate(void)
 	he_TickEventDeals();
 	he_TickApEvents();
 	if (cut_PendingCutscenesReady) {
-		tmpVal = d2_LoadForm(0, 0, ((int) &cut_PendingCutscenesReady + 0xf8c));
+		tmpVal = d2_LoadForm(0, 0, "Runden\\Spielerrunde_Beginn_NEU");
 		d2_CenterForm(tmpVal, 3);
 		d2_SetForm(tmpVal, 1);
 		io_AppendText((char*) (0x7d));
@@ -251,7 +251,7 @@ void gm_RunRoundUpdate(void)
 			io_AppendText((char*) (0x7d));
 			d2_SetForm(tmpVal, 1);
 			io_AppendText((char*) (0x1ba0), *(int*) &gm_LocalPlayerSlot & 0xffff, *(int*) &gm_LocalPlayerSlot & 0xffff);
-			d3snd_QueueSound(0xfffffff9, 0, ((int) &cut_PendingCutscenesReady + 0xf6c), 0xffffffff, 0);
+			d3snd_QueueSound(0xfffffff9, 0, "FanfarePositivHeldenhaftLang", 0xffffffff, 0);
 			tmpIdx = main_RunFrameLoop((int) gm_RunRoundUpdate, 0x66087);
 			while (tmpIdx) {
 #if defined(REBREW_GOLD)

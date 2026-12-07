@@ -45,13 +45,9 @@ int rand(void);
 #define flt_1 1.0f
 #define flt_inv32768 (1.0f / 32767.0f)
 
-#if defined(REBREW_GOLD)
-#define d3snd_WIND_NAMES 0x602af0
-#elif defined(REBREW_GOLDDE)
-#define d3snd_WIND_NAMES 0x62bda8
-#else
-#define d3snd_WIND_NAMES 0x681758
-#endif
+/* Wind gust sample names: three 50-byte slots directly before the wind
+ * probability/volume/interval rows (GoldTL 0x681758, GOLDDE 0x62bda8, Gold 0x602af0). */
+char d3snd_WindNames[3][50] = { "Boehe_Leicht_s", "Boehe_Mittel_s", "Boehe_Stark_s" };
 
 /* The native probability and interval slots straddle the bound volume symbol. */
 #define d3snd_WIND_PROB ((float*) ((unsigned int) &d3snd_WindSoundVol - 4))
@@ -300,7 +296,7 @@ void d3snd_UpdateRainSoundTier(void)
                 } else if (scaled > 0xfa) {
                     pick = rand() % 2;
                 }
-                sb_PlayVoice(0, (char*) (d3snd_WIND_NAMES + pick * 0x32), 1, 0x3f,
+                sb_PlayVoice(0, d3snd_WindNames[pick], 1, 0x3f,
                     (d3snd_WIND_VOL[d3snd_RainLastSeason * 3] * flt_127),
                     0, 0);
             }
