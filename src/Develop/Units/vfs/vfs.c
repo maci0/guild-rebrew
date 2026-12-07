@@ -280,7 +280,7 @@ int vfs_CompareFileKey(const char* a, const char** b)
 
 /* ADDRESS: GOLDTL 0x0042e680 */
 /* ADDRESS: GOLDDE 0x00428140 */
-int fcn_0042e680(int a1, int* a2)
+int vfs_ComparePathNoCase(int a1, int* a2)
 {
 	return strcmpi(a1, *a2);
 }
@@ -803,7 +803,7 @@ char* vfs_GetFilePath(VFS_FILE* file, VFS_DIR* dir, VFS_DIR* stop, char* out)
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x0042f240 */
 /* ADDRESS: GOLDDE 0x00428d00 */
-char* fcn_0042f240(VFS_FILE* file, VFS_DIR* dir, VFS_DIR* stop, char* out)
+char* vfs_FormatFilePath(VFS_FILE* file, VFS_DIR* dir, VFS_DIR* stop, char* out)
 {
 	char tmp[0x100];
 	VFS_DIR* p;
@@ -987,7 +987,7 @@ char* vfs_GetFilePathOf(char* path, VFS_DIR* root, VFS_DIR* stop, char* out)
 
 #if !defined(REBREW_SERVER)
 #if defined(REBREW_GOLD)
-char* fcn_0042f240(unsigned int*, char*, char*, char*);
+char* vfs_FormatFilePath(unsigned int*, char*, char*, char*);
 #endif
 
 /* ADDRESS: GOLDTL 0x0042f690 */
@@ -999,7 +999,7 @@ int vfs_ResolvePath(int path, int root, int a3, int a4)
 
 	file = vfs_LookupPath((char*) path, (VFS_DIR*) root, (VFS_DIR**) &root);
 	if (file != 0) {
-		fcn_0042f240((unsigned int*) file, (char*) root, (char*) a3, (char*) a4);
+		vfs_FormatFilePath((unsigned int*) file, (char*) root, (char*) a3, (char*) a4);
 		return a4;
 	}
 	return 0;
@@ -1649,13 +1649,13 @@ void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root)
 				ReportClientMessage("Unsupported Read-Mode in vfs:Open (textfile inside zip)");
 				return 0;
 			}
-			fcn_0042f240(0, (char*) file->source, 0, arch);
+			vfs_FormatFilePath(0, (char*) file->source, 0, arch);
 			strcat(arch, g_file_extension_names + file->archive * 6);
 			vfs_ToBackslashes(arch);
 			zip = unzOpen(arch);
 			if (!zip)
 				goto not_found;
-			fcn_0042f240((unsigned int*) file, (char*) dir, (char*) file->source, entry);
+			vfs_FormatFilePath((unsigned int*) file, (char*) dir, (char*) file->source, entry);
 			strupr(entry);
 			if ((unsigned long) file->stamp > 0) {
 				err = unzGoToFilePos(zip, file->stamp, file->packed);
@@ -1698,7 +1698,7 @@ not_found:
 		}
 		modes[0] = "rt";
 		modes[1] = "rb";
-		fcn_0042f240((unsigned int*) file, (char*) dir, 0, arch);
+		vfs_FormatFilePath((unsigned int*) file, (char*) dir, 0, arch);
 		vfs_ToBackslashes(arch);
 		if (packed) {
 			h = gzopen(arch, modes[binary]);
@@ -1740,7 +1740,7 @@ opened:
 			file->offset = -1;
 			file->source = 0;
 			file->stamp = 0;
-			fcn_0042f240((unsigned int*) file, (char*) dir, 0, arch);
+			vfs_FormatFilePath((unsigned int*) file, (char*) dir, 0, arch);
 			vfs_ToBackslashes(arch);
 			if (packed) {
 				h = gzopen(arch, modes[binary]);
@@ -2513,7 +2513,7 @@ long unztell(void* file);
 
 /* ADDRESS: GOLDTL 0x00430c50 */
 /* ADDRESS: GOLDDE 0x0042a460 */
-long fcn_00430c50(char* a)
+long vfs_TellStream(char* a)
 {
 	void* h;
 	long r;

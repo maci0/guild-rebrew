@@ -7,7 +7,7 @@ extern VFS_DIR* vfs_RootDir;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void vfs_fseek(void*, int, int);
-long fcn_00430c50(char*);
+long vfs_TellStream(char*);
 char* m_alloc(int, char*);
 #include "Develop/Units/vfs/vfs.h"
 int vfs_ReadData(char* buf, int size, int count, char* stream);
@@ -33,7 +33,7 @@ int ls_SendGame(char* path)
 		return 0;
 	}
 	vfs_fseek(h, 0, 2);
-	size = fcn_00430c50(h);
+	size = vfs_TellStream(h);
 	total = (size / 128 + 1) * 128;
 	vfs_fseek(h, 0, 0);
 	buf = m_alloc(total, "ls_SendGame");

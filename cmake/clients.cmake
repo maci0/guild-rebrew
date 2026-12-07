@@ -213,15 +213,7 @@ if(REBREW_BUILD_GOLDTL)
       VERBATIM)
     add_custom_target(goldtl_ctl_locale DEPENDS "${_GOLDTL_CTL_STUB}")
     add_dependencies(europa1400gold_tl goldtl_ctl_locale)
-    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
-      "${PROJECT_SOURCE_DIR}/stubs/goldtl/readd-members.cmake")
-    include("${PROJECT_SOURCE_DIR}/stubs/goldtl/readd-members.cmake")
-    set(_GOLDTL_READD_OBJS "${_GOLDTL_CTL_STUB}")
-    foreach(_member IN LISTS GOLDTL_READD_MEMBERS)
-      list(APPEND _GOLDTL_READD_OBJS
-        "${PROJECT_SOURCE_DIR}/.scratch/libs/d3dx8/${_member}")
-    endforeach()
-    target_link_libraries(europa1400gold_tl PRIVATE ${_GOLDTL_READD_OBJS})
+    target_link_libraries(europa1400gold_tl PRIVATE "${_GOLDTL_CTL_STUB}")
     target_link_options(europa1400gold_tl PRIVATE
       "@${PROJECT_SOURCE_DIR}/stubs/goldtl/readd-symbols.rsp")
     set_property(TARGET europa1400gold_tl APPEND PROPERTY LINK_DEPENDS

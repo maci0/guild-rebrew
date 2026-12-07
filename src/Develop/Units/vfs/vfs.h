@@ -55,7 +55,7 @@ void SetSoundControlValue(int stream, unsigned int value);
 char* StripPathAndExt(char* path);
 int ahm_LoadAlchemyData(void);
 char d3_CheckVfsHeaderFlag(char* name);
-long fcn_00430c50(char* a);
+long vfs_TellStream(char* a);
 int ls_SaveAlchemyDrawSlots(void* file);
 int ls_SaveAvatarStates(int stream);
 int ls_SaveCityStatsAndCrimeGrid(char* fp);
