@@ -39,8 +39,8 @@
  *
  * client_types.h defines Sample_99ec20; users declare g_99ec20[16].
  */
-#ifndef CLIENT_DIALOG_HELPERS_H
-#define CLIENT_DIALOG_HELPERS_H
+#ifndef CLIENT_DIALOG_HELPERS_H_INCLUDED
+#define CLIENT_DIALOG_HELPERS_H_INCLUDED
 
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
 #include "Develop/client_types.h"
@@ -233,6 +233,7 @@ int d2_CheckTutCh4Cat12Action78Gate(int* m);
 int d2_ConfirmPatrol(int unused, char* str);
 #ifndef REBREW_SERVER
 int d2_DrawBankSpriteScaled(int x, int y, int unused, void* bank, int idx, float scale);
+void d2_SetQuadVertexColor(int* v, unsigned char r, unsigned char g, unsigned char b);
 #endif
 
 #ifndef REBREW_SERVER
@@ -250,4 +251,4 @@ int d2_RunStadtwacheDispatchDialog(int unused, char* param);
 int d2_UpdateTutCh2Action110Step(int* msg);
 int d2_UpdateTutCh4Cat02Msg10Step(int* ev);
 int gm_HandleAbbitte(char* e, char* o);
-#endif /* CLIENT_DIALOG_HELPERS_H */
+#endif /* CLIENT_DIALOG_HELPERS_H_INCLUDED */

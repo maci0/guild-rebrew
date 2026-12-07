@@ -1,6 +1,4 @@
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
-void d2_SetQuadVertexColor(int, unsigned char, unsigned char, unsigned char);
-
 
 /* ADDRESS: GOLDTL 0x0047cc80 */
 /* ADDRESS: GOLDDE 0x0046bc50 */
