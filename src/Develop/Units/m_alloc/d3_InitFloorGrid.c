@@ -52,8 +52,7 @@ typedef struct {
 	unsigned char x8037;
 } Grid;
 
-/* FUNCTION: GOLDTL 0x0043f6b0 */
-
+/* ADDRESS: GOLDTL 0x0043f6b0 */
 /* ADDRESS: GOLDDE 0x00438260 */
 void d3_InitFloorGrid(Grid* g)
 {

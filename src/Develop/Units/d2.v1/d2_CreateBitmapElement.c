@@ -84,8 +84,7 @@ static __inline void fill0(char* dst, int size)
 	}
 }
 
-/* FUNCTION: GOLDTL 0x00469140 */
-
+/* ADDRESS: GOLDTL 0x00469140 */
 /* ADDRESS: GOLDDE 0x0045cac0 */
 int d2_CreateBitmapElement(int x, int y, int w, int h, char* src)
 {
