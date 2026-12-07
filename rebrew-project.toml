@@ -215,8 +215,8 @@ MSVCRT = ""
 
 [compiler]
 profile = "msvc-6.0-sp5"
-# The namespace runner uses the pinned toolchain image filesystem and Wine;
-# these legacy host toolchain fields remain empty.
+# The namespace runner uses the pinned image filesystem. CMake selects the
+# loader per step. Leave legacy host toolchain fields empty.
 command = ""
 includes = "src/Develop"
 libs = ""

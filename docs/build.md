@@ -24,6 +24,10 @@ by Docker. The runner also needs rootless overlayfs, `openat2`, `pidfd_open`
 and `close_range`. The namespace check covers only part of these requirements. See the
 [toolchain guide](https://github.com/maci0/rebrew/blob/main/docs/TOOLCHAIN.md#experimental-unshare-backend).
 
+CMake compiles C with Wibo inside the pinned image. Timestamped links and
+export generation use Wine to reproduce the native clocks. For direct object
+comparisons, run `REBREW_RUNNER=wibo uv run --frozen rebrew test`.
+
 ## Project environment
 
 Clone the repository and create its pinned environment:

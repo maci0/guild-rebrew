@@ -19,7 +19,7 @@ function(rebrew_server_exports target image subdir)
   add_custom_command(OUTPUT "${exp}"
     BYPRODUCTS "${export_dir}/server.lib"
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${export_dir}"
-    COMMAND "${CMAKE_COMMAND}" -E env "SOURCE_DATE_EPOCH=${export_epoch}"
+    COMMAND "${CMAKE_COMMAND}" -E env REBREW_RUNNER=wine "SOURCE_DATE_EPOCH=${export_epoch}"
       ${archive_command} /nologo /MACHINE:IX86
       "/DEF:${PROJECT_SOURCE_DIR}/src/server.def" "/OUT:${export_dir}/server.lib"
     DEPENDS "${PROJECT_SOURCE_DIR}/src/server.def" "${reference}"

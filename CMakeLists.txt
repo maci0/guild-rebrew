@@ -72,6 +72,10 @@ if (MSVC)
 endif()
 message(STATUS "MSVC for decompilation: ${MSVC_FOR_DECOMP}")
 
+if(MSVC_FOR_DECOMP AND DEFINED REBREW_CMAKE_AR_COMMAND)
+  set(CMAKE_C_COMPILER_LAUNCHER "${CMAKE_COMMAND};-E;env;REBREW_RUNNER=wibo")
+endif()
+
 # ---------------------------------------------------------------------------
 # Warning helpers
 # ---------------------------------------------------------------------------
@@ -158,7 +162,7 @@ function(rebrew_use_native_link_time target image)
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
     "${PROJECT_SOURCE_DIR}/rebrew-project.toml" "${reference}")
   set_property(TARGET ${target} PROPERTY RULE_LAUNCH_LINK
-    "\"${CMAKE_COMMAND}\" -E env SOURCE_DATE_EPOCH=${link_epoch}")
+    "\"${CMAKE_COMMAND}\" -E env REBREW_RUNNER=wine SOURCE_DATE_EPOCH=${link_epoch}")
   if(ARGC GREATER 2)
     set(${ARGV2} "${pe}" PARENT_SCOPE)
   endif()

@@ -38617,3 +38617,7 @@ Reused the existing resource and control allocations during shutdown and profess
 ## 2026-12-07: refresh inconsistent comparison records
 
 Fresh target comparisons confirmed RELOC for all 31 records whose verdict and similarity fields diverged during the merge. Saved the measurements through Rebrew test. The Gold cutscene receipt includes the edition-specific operand correction. Decision owner is the repository maintainer. Receipts are in .scratch/pr19-remeasure/.
+
+## 2026-12-07: compile C with Wibo
+
+At the maintainer's request, CMake runs the pinned MSVC compiler through Wibo. Wine still supplies the native clock for PE links and export generation. A Wibo object comparison passed for SERVERDE 0x10013f80. Clean English SP5 and German Processor Pack builds matched both DLL references byte for byte with Rebrew 6.116.0. Client links are pending.
