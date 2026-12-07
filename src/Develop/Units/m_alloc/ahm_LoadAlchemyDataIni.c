@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <windows.h>
 #include <stdio.h>
@@ -28,9 +29,9 @@ extern char s_68dee0[];
 extern char s_6b5c60[];
 
 
-extern unsigned char* ahm_PlayerPrototypes;
+extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 extern int ahm_RecipePrototypeCount;
-extern unsigned char* ahm_RecipePrototypes;
+extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 
 int ahm_FindObjektByObName(char* text);
 
@@ -70,27 +71,27 @@ int ahm_LoadAlchemyDataIni(void)
 			GetPrivateProfileStringA(app, s_68df78, s_68df80, out, 0x100, path);
 			v = atoi(out);
 			v = v <= 0 ? 0 : v;
-			ahm_PlayerPrototypes[i * 0xc + 0] = (v >= 0xfc ? 0xfc : v);
+			ahm_PlayerPrototypes[i].b = (v >= 0xfc ? 0xfc : v);
 			GetPrivateProfileStringA(app, s_68df70, s_68df80, out, 0x100, path);
 			v = atoi(out);
 			v = v <= 0 ? 0 : v;
-			ahm_PlayerPrototypes[i * 0xc + 1] = (v >= 0xfc ? 0xfc : v);
+			ahm_PlayerPrototypes[i].c = (v >= 0xfc ? 0xfc : v);
 			GetPrivateProfileStringA(app, s_68df68, s_68df80, out, 0x100, path);
 			v = atoi(out);
 			v = v <= 0 ? 0 : v;
-			ahm_PlayerPrototypes[i * 0xc + 2] = (v >= 0xfc ? 0xfc : v);
+			ahm_PlayerPrototypes[i].d = (v >= 0xfc ? 0xfc : v);
 			GetPrivateProfileStringA(app, s_68df60, s_68df80, out, 0x100, path);
 			v = atoi(out);
 			v = v <= 0 ? 0 : v;
-			ahm_PlayerPrototypes[i * 0xc + 3] = (v >= 0xfc ? 0xfc : v);
+			ahm_PlayerPrototypes[i].e = (v >= 0xfc ? 0xfc : v);
 			GetPrivateProfileStringA(app, s_68df54, s_68df5c, out, 0x100, path);
 			v = atoi(out);
 			v = min(max(v, 0x12), 0x1e);
 
 
-			ahm_PlayerPrototypes[i * 0xc + 4] = v;
+			ahm_PlayerPrototypes[i].k = v;
 			GetPrivateProfileStringA(app, s_68df44, s_68df4c, out, 0x100, path);
-			*(int*) (ahm_PlayerPrototypes + i * 0xc + 8) = ahm_FindObjektByObName(out);
+			ahm_PlayerPrototypes[i].f = ahm_FindObjektByObName(out);
 
 		}
 
@@ -114,12 +115,12 @@ int ahm_LoadAlchemyDataIni(void)
 		sprintf(app, s_68def0, i);
 		GetPrivateProfileStringA(app, s_68df78, s_68deec, out, 0x100, path);
 		f = min(max(atof(out) * 0.01, 0.0), 1.0);
-		*(float*) (ahm_RecipePrototypes + i * 0xc + 4) = f;
+		*(float*) &ahm_RecipePrototypes[i].a = f;
 		GetPrivateProfileStringA(app, s_68df70, s_68dee8, out, 0x100, path);
 		f = min(max(atof(out) * 0.01, 0.0), 1.0);
-		*(float*) (ahm_RecipePrototypes + i * 0xc + 8) = f;
+		*(float*) &ahm_RecipePrototypes[i].b = f;
 		GetPrivateProfileStringA(app, s_68dee0, s_68df4c, out, 0x100, path);
-		*(int*) (ahm_RecipePrototypes + i * 0xc) = ahm_FindObjektByObName(out);
+		ahm_RecipePrototypes[i].key = ahm_FindObjektByObName(out);
 
 	} while (++i < ahm_RecipePrototypeCount);
 	}

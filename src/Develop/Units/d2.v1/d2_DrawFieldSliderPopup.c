@@ -52,7 +52,7 @@ typedef struct
 	char pad12[0x2ec - 0x12];
 } D2_POPUP_ELEMENT_GOLD;
 
-extern char* d2_Controls;
+extern struct GuiEnt* d2_Controls;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 extern short io_CursorYGold;
