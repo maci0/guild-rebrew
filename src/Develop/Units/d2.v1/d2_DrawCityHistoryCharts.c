@@ -120,7 +120,7 @@ void d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int win)
 		CHART_WIDTH = d;
 		CHART_VALUE = 1;
 	}
-	loc.src[0] = gm_GameTime;
+	loc.src[0] = gm_GameTime.a;
 	loc.src[1] = gm_GameTimeHour;
 	loc.src[2] = gm_GameTimeSliceDword;
 	*(short *) ((char *) loc.src + 0xc) = gm_GameTimeTailWord;

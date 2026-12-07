@@ -38691,3 +38691,5 @@ Evidenced interior views carried address-shaped backing names with no managed ro
 Merged the headers and externs review at the maintainer's request. Kept main's newer type bindings on overlaps and retained the independent declaration cleanup and verification records. The release gate checks the resulting tree.
 
 The cleanup exposed missing edition declarations and a compiler-sensitive extern removal. Restored the needed declarations, used the auction timestamp's first field, and aligned the color-scale declaration with its definition. Both rebuilt server DLLs matched byte for byte and linked verification refreshed 548 records. The fast suite passed 87 tests.
+
+The Gold city-history chart also needed the first field of the shared timestamp. Its four-byte read is unchanged in scope.
