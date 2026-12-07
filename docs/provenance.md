@@ -38583,3 +38583,9 @@ five targets. The existing English server DLL matched the reference and all
 - 2026-12-07: Recompiled the 14 Gold functions flagged for inconsistent comparison records in the PR 18 merge. All measured RELOC under their existing names and bindings. Recorded fresh verdicts using Rebrew. Decision owner: user PR consolidation request. Receipts: .scratch/pr18-remeasure/. Both client configurations succeeded. Full link and checkpoint validation remain pending.
 
 - 2026-12-07: Pinned Rebrew 6.114.0 and added the data gauntlet prompt. The pinned package installs and reports 6.114.0. The configured unshare backend initializes a Wine prefix and invokes Wine internally, so switching the runner requires a supported Wibo toolchain path. Decision owner: user tooling and gauntlet request.
+
+## 2026-12-07: consolidate daily integration and preserve edition bindings
+
+Merged PRs #18 and #19 with their original Git authors. Retained every named function identity from main and kept its edition-specific contracts where changes overlapped. Gold cutscene 0x004d63e0 now uses the four offsets verified against its own native operands. GoldTL and German offsets are unchanged. Decision owner is the repository maintainer.
+
+Verification included 87 passing project tests, a fresh Gold cutscene RELOC verdict and byte-identical raw links for both servers. The isolated German link used local copies of the pinned SDK import libraries. Evidence is in .scratch/pr19-gold-cutscene-fixed.json and .scratch/pr19-combined-server*.log. Client links and the metadata gate remain pending.
