@@ -1253,7 +1253,7 @@ void* m_pool_next(int* it)
 			if (it[2] == 0) {
 				it[2] = ((struct M_POOL_BLOCK*) it[0])->count;
 			}
-			slot = (char*) it[0] + 0x10 + idx * stride;
+			slot = (char*) it[0] + 0x10 + it[1] * stride;
 			while (it[2] > 0) {
 				if (*(int*) slot != 0) {
 					if (--it[2] <= 0) {
