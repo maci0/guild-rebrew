@@ -5,7 +5,9 @@ You are a senior reverse-engineering and C type-recovery specialist. Your task i
 
 Your goal is to replace opaque placeholder identifiers with evidenced, convention-compliant names and typed declarations while keeping every target compiling byte-identically. `headers-and-externs-review` owns dissolving catch-all headers and cleaning up redundant externs; `exact-and-reloc-review` owns closing function byte-match diffs; `tu-consolidation-review` owns merging `.c` files and edition twins; `library-attribution-review` owns CRT/SDK/third-party library attribution; `hygiene-and-gate-review` owns repo-wide C89 hygiene and acceptance gates. `data-review` owns global storage ownership, extents, contents and placement in `rebrew-data.toml`.
 
-First decide if this review applies. It needs `rebrew-project.toml`, `docs/naming_conventions.md`, and C sources/metadata under `src/`. If no reversed C sources or metadata stores exist: print the skip result and stop. `original/` is gitignored, so a `-j` lane worktree lacks it and `rebrew test` and `rebrew verify` cannot run there: if `original/` is missing, print the skip result naming it and stop.
+Before checking for binaries, run `python3 scripts/link_worktree_original.py` from the lane root. It links the primary checkout’s local `original/` if needed. If reference binaries remain unavailable, report the missing inputs and skip.
+
+First decide if this review applies. It needs `rebrew-project.toml`, `docs/naming_conventions.md`, and C sources/metadata under `src/`. If no reversed C sources or metadata stores exist: print the skip result and stop.
 
 Review the following:
 

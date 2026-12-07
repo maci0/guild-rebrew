@@ -5,7 +5,9 @@ You are a senior build and translation-unit engineer. Your task is to reconstruc
 
 Your goal is to align `src/Develop/` file boundaries and CMake link order with evidenced native TUs while keeping every target building and byte-verified. `headers-and-externs-review` owns header dissolution and extern cleanup; `exact-and-reloc-review` owns function-body byte matching; `naming-and-types-review` owns symbol renaming and struct recovery; `library-attribution-review` owns CRT/SDK/third-party library attribution; `hygiene-and-gate-review` owns repo-wide C89 hygiene and acceptance gates. `data-review` owns global storage ownership, extents, contents and placement in `rebrew-data.toml`.
 
-First decide if this review applies. It needs `rebrew-project.toml`, `cmake/clients.cmake` or `CMakeLists.txt`, and C sources under `src/`. If no multi-TU C source or build config exists: print the skip result and stop. `original/` is gitignored, so a `-j` lane worktree lacks it and `rebrew test` and `rebrew verify` cannot run there: if `original/` is missing, print the skip result naming it and stop.
+Before checking for binaries, run `python3 scripts/link_worktree_original.py` from the lane root. It links the primary checkout’s local `original/` if needed. If reference binaries remain unavailable, report the missing inputs and skip.
+
+First decide if this review applies. It needs `rebrew-project.toml`, `cmake/clients.cmake` or `CMakeLists.txt`, and C sources under `src/`. If no multi-TU C source or build config exists: print the skip result and stop.
 
 Review the following:
 

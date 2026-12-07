@@ -1,7 +1,9 @@
 Summary: verify data ownership, extents, contents, placement, and declaration contracts
 Signals: path:rebrew-data.toml, path:src/bss_layout, path:layout, ext:.c, ext:.h
 
-Audit Rebrew data across every affected target. Read `AGENTS.md` and, when present (it is gitignored), `.agents/skills/rebrew-data-analysis/SKILL.md`. Run commands from the checkout root with `uv run --frozen rebrew`. If project configuration or data evidence is unavailable, report the missing inputs and skip the affected scope. `original/` is gitignored, so a `-j` lane worktree lacks it and `rebrew test` and `rebrew verify` cannot run there: if `original/` is missing, print the skip result naming it and stop.
+Before checking for binaries, run `python3 scripts/link_worktree_original.py` from the lane root. It links the primary checkout’s local `original/` if needed. If reference binaries remain unavailable, report the missing inputs and skip.
+
+Audit Rebrew data across every affected target. Read `AGENTS.md` and, when present (it is gitignored), `.agents/skills/rebrew-data-analysis/SKILL.md`. Run commands from the checkout root with `uv run --frozen rebrew`. If project configuration or data evidence is unavailable, report the missing inputs and skip the affected scope.
 
 This review owns global storage and data verification. Refer naming and struct recovery to `naming-and-types-review`, header consolidation to `headers-and-externs-review`, library attribution to `library-attribution-review`, and function byte matching to `exact-and-reloc-review`.
 

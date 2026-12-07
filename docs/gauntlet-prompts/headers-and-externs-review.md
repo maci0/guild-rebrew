@@ -5,7 +5,9 @@ You are a senior C89 systems architect. Your task is to review and consolidate h
 
 Your goal is to dissolve catch-all headers and redundant per-file extern declarations into canonical subsystem headers while preserving exact MSVC6 compilation output and valid `rebrew-types.toml` bindings. `exact-and-reloc-review` owns instruction-level byte matching; `tu-consolidation-review` owns merging or rehoming `.c` translation units; `naming-and-types-review` owns renaming `fcn_*`/`unk_*` placeholders and recovering struct layouts; `library-attribution-review` owns CRT/SDK/third-party library attribution; `hygiene-and-gate-review` owns repo-wide C89 formatting and acceptance gates. `data-review` owns global storage ownership, extents, contents and placement in `rebrew-data.toml`.
 
-First decide if this review applies. It needs `rebrew-project.toml` and C89 source/header files under `src/`. A repository with no C headers or no `rebrew-project.toml`: print the skip result and stop. `original/` is gitignored, so a `-j` lane worktree lacks it and `rebrew test` and `rebrew verify` cannot run there: if `original/` is missing, print the skip result naming it and stop.
+Before checking for binaries, run `python3 scripts/link_worktree_original.py` from the lane root. It links the primary checkout’s local `original/` if needed. If reference binaries remain unavailable, report the missing inputs and skip.
+
+First decide if this review applies. It needs `rebrew-project.toml` and C89 source/header files under `src/`. A repository with no C headers or no `rebrew-project.toml`: print the skip result and stop.
 
 Review the following:
 

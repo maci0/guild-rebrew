@@ -5,7 +5,9 @@ You are a senior x86/MSVC6 decompilation engineer. Your task is to advance `STUB
 
 Your goal is to close instruction, register-allocation, stack-frame, and x87 codegen diffs in reversed C89 functions using `rebrew` diffing, matching, and verification tools. `headers-and-externs-review` owns dissolving catch-all headers and global extern cleanup; `tu-consolidation-review` owns merging fragmented `.c` files and edition twins; `naming-and-types-review` owns renaming `fcn_*`/`unk_*` placeholders and recovering struct definitions; `library-attribution-review` owns CRT/SDK/third-party library attribution; `hygiene-and-gate-review` owns repo-wide C89 hygiene and acceptance gates. `data-review` owns global storage ownership, extents, contents and placement in `rebrew-data.toml`.
 
-First decide if this review applies. It needs `rebrew-project.toml`, target binaries under `original/`, and `.c` function definitions under `src/`. If no target binary or reversed C source exists: print the skip result and stop. `original/` is gitignored, so a `-j` lane worktree lacks it and `rebrew test` and `rebrew verify` cannot run there: if `original/` is missing, print the skip result naming it and stop.
+Before checking for binaries, run `python3 scripts/link_worktree_original.py` from the lane root. It links the primary checkout’s local `original/` if needed. If reference binaries remain unavailable, report the missing inputs and skip.
+
+First decide if this review applies. It needs `rebrew-project.toml`, target binaries under `original/`, and `.c` function definitions under `src/`. If no target binary or reversed C source exists: print the skip result and stop.
 
 Review the following:
 

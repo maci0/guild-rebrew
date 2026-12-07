@@ -38641,3 +38641,7 @@ Recorded 30 existing checkpoint findings from main 3f5c02b58. Independent Wibo c
 ## 2026-12-07: refresh README statistics before pushes
 
 At the maintainer's request, refreshed the three reconstruction graphics and added function and data naming counts. The function counts use Rebrew's placeholder classifier and reconcile with its non-library catalog. The pre-push hook refreshes the local snapshot and requires a commit when generated files change. Verified the snapshot against Rebrew's JSON reports and checked that a second refresh is idempotent.
+
+## 2026-12-07: expose reference binaries in Gauntlet lanes
+
+At the maintainer's request, made all seven review prompts link the primary checkout's ignored original directory before checking binary inputs. The helper preserves existing lane paths. All ten current lanes could read all five references. Rebrew opened the server reference from a lane and verified SERVERDE 0x10013f80 as RELOC with Wibo. All 87 project tests passed.
