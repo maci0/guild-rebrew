@@ -6,7 +6,7 @@ typedef struct DiamondCell {
 } DiamondCell;
 
 /* ADDRESS: GOLDTL 0x00455f80 */
-/* ADDRESS: GOLDDE 0x0044b720 */
+/* ADDRESS: GOLDDE 0x0044b740 */
 void d3_FillDiamondAreaIfHeight(int value, int unused, int storeval, int count,
 	unsigned char* p, DiamondCell* base, int centerX, int centerY, int stride, int areaRadius)
 {

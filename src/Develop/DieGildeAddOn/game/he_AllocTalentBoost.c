@@ -9,7 +9,18 @@ void* he_fn_Handlung(void);
 void he_FreeAction(char* obj);
 void gm_AddTime(void* clock, int arg2, int arg3, int arg4);
 
+#if defined(REBREW_GOLDDE) /* German twin GOLDDE 0x537fd0: addresses read from its body (D18) */
+#define TB_SHADE_TABLE 0x79cdc0
+#define TB_SHADE_LIMIT 0x61702c
+#define TB_SHADE_SCALE 0x617058
+#else
+#define TB_SHADE_TABLE 0x7f4d20
+#define TB_SHADE_LIMIT 0x66413c
+#define TB_SHADE_SCALE 0x664168
+#endif
+
 /* ADDRESS: GOLDTL 0x00551c20 */
+/* ADDRESS: GOLDDE 0x00537fd0 */
 void he_AllocTalentBoost(char* obj)
 {
 	char* otherAction;
@@ -21,8 +32,8 @@ void he_AllocTalentBoost(char* obj)
 
 	idx = ((HE_ACTION_RECORD*) obj)->house;
 	type = ((HE_ACTION_RECORD*) obj)->f_ac.u8[2];
-	shade = *(unsigned char*) (type + idx * 0x21c + 0x7f4d20);
-	if (*(float*) 0x66413c <= (float) shade) {
+	shade = *(unsigned char*) (type + idx * 0x21c + TB_SHADE_TABLE);
+	if (*(float*) TB_SHADE_LIMIT <= (float) shade) {
 		he_FreeAction(obj);
 		return;
 	}
@@ -37,8 +48,8 @@ void he_AllocTalentBoost(char* obj)
 		}
 		idx = ((HE_ACTION_RECORD*) obj)->house;
 		type = ((HE_ACTION_RECORD*) obj)->f_ac.u8[2];
-		shade = *(unsigned char*) (type + idx * 0x21c + 0x7f4d20);
-		t = ((float) shade * *(float*) 0x664168 + flt_1_0);
+		shade = *(unsigned char*) (type + idx * 0x21c + TB_SHADE_TABLE);
+		t = ((float) shade * *(float*) TB_SHADE_SCALE + flt_1_0);
 		tilt = t;
 		tilt = (tilt + 2);
 		tilt = (tilt * 2);

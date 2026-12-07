@@ -1,4 +1,5 @@
 /* ADDRESS: GOLDTL 0x00455f60 */
+/* ADDRESS: GOLDDE 0x0044b720 */
 void d3_RasterizeFlatHeightSpan(int z, int dz, int mode, int w, unsigned char* dst)
 {
 	int i;
