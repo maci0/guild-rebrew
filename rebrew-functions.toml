@@ -681651,32 +681651,31 @@ symbol = "_d3snd_UpdateRainSoundTier"
 name = "d3snd_UpdateRainSoundTier"
 kind = "FUNCTION"
 updated_by = "test"
-updated_at = "2026-12-04T05:40:24+00:00"
-status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+updated_at = "2026-12-07T01:01:34+00:00"
+status = "RELOC"
 similarity = 97.05882352941177
 
 ["GOLDTL.0x004c0cd0".verification]
-source_hash = "c287c20ffcd6692517e903fab7e6a14b078d458a40493d82b283eb15ed83defe"
+source_hash = "66da5df79f2b7b98af03953d24e0d48b9237ac85d9116fb3ff8ed3f5892b325d"
 reference_hash = "6df01bae1bb3a18425b20a0bc1d0f9aa133c6f823a771c390c0ffd1751137c94"
 reference_size = "2542"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "3c4fbd58bb512c842b86173a1146bfa1e4f817c5f6ce7871ca4107fa31318776"
+headers_hash = "75364da4903744d20efb7c1292c4836c2a6878ce6112553f7431f911e984121b"
+compiler_hash = "9237a09aa32a2c0a1997a48e092421d78cda7358f5e6b7342868436e5e31cd4a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4c0cd0"
 context_hash = ""
 defines = "(none)"
-input_hash = "69ea59aa58c7a4561099107d391216984a83e46a402eeb145d2e2b22f0a354ad"
+input_hash = "7a3492a772a79e0be9f1db9f2ca384c9069920031b287a25cb5c9a4343ba2ae9"
 aligned_pairs = 726
 target_instructions = 748
 candidate_instructions = 748
 hunks = 22
 similarity = 97.05882352941177
-status = "NEAR_MATCHING"
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-04T05:40:24+00:00"
+measured_at = "2026-12-07T01:01:34+00:00"
 
 [["GOLDTL.0x004c0cd0".status_history]]
 old_status = "STUB"
@@ -681694,6 +681693,12 @@ updated_by = "test"
 old_status = "STUB"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-04T05:40:24.151017+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x004c0cd0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-07T01:01:34.959681+00:00"
 updated_by = "test"
 ["GOLDTL.0x00511c60"]
 size = 2577
@@ -851184,35 +851189,35 @@ measured_at = "2026-10-21T14:37:10+00:00"
 ["GOLD.0x004c0470"]
 size = 2542
 updated_by = "test"
-updated_at = "2026-12-04T05:40:31+00:00"
+updated_at = "2026-12-07T01:01:59+00:00"
 file = "src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c"
 name = "d3snd_UpdateRainSoundTier"
 symbol = "_d3snd_UpdateRainSoundTier"
 kind = "FUNCTION"
-status = "NEAR_MATCHING"
+status = "RELOC"
 similarity = 97.05882352941177
 
 ["GOLD.0x004c0470".verification]
-source_hash = "c287c20ffcd6692517e903fab7e6a14b078d458a40493d82b283eb15ed83defe"
+source_hash = "66da5df79f2b7b98af03953d24e0d48b9237ac85d9116fb3ff8ed3f5892b325d"
 reference_hash = "d962021bbfd223896e4a5304134e6041e682fa205ec6ed28a5f322edfae5dfc2"
 reference_size = "2542"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "a8771bdfa7f2a9950fb13d6b5e0a3f80b6c3ef04cb01c18280d61a55f332a70e"
+headers_hash = "75364da4903744d20efb7c1292c4836c2a6878ce6112553f7431f911e984121b"
+compiler_hash = "605cf22a593576db0293421c5470c9c05b72f51b49ab799579820b1062742be8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4c0470"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "adb0dc5d3737fc62ac63f15cddc1fac2c718a0ed157770c67efd6b924c66a52f"
+input_hash = "e78543551510980f29b7220e137725d269f3c96bb3493b8f5432507a8c2c35d2"
 aligned_pairs = 726
 target_instructions = 748
 candidate_instructions = 748
 hunks = 22
 similarity = 97.05882352941177
-status = "NEAR_MATCHING"
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-04T05:40:31+00:00"
+measured_at = "2026-12-07T01:01:59+00:00"
 
 [["GOLD.0x004c0470".binding_history]]
 action = "retire"
@@ -851284,6 +851289,12 @@ kind = "FUNCTION"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-04T05:40:31.058151+00:00"
+updated_by = "test"
+
+[["GOLD.0x004c0470".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-07T01:01:59.153726+00:00"
 updated_by = "test"
 ["GOLD.0x0050e690"]
 size = 2577
@@ -1076252,9 +1076263,9 @@ file = "src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c"
 name = "d3snd_UpdateRainSoundTier"
 kind = "FUNCTION"
 symbol = "_d3snd_UpdateRainSoundTier"
-status = "NEAR_MATCHING"
+status = "RELOC"
 updated_by = "test"
-updated_at = "2026-12-04T05:40:35+00:00"
+updated_at = "2026-12-07T01:01:11+00:00"
 size = 2542
 similarity = 97.05882352941177
 
@@ -1076269,27 +1076280,33 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-04T05:40:35.241395+00:00"
 updated_by = "test"
+
+[["GOLDDE.0x004ae7f0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-07T01:01:11.502095+00:00"
+updated_by = "test"
 ["GOLDDE.0x004ae7f0".verification]
-source_hash = "c287c20ffcd6692517e903fab7e6a14b078d458a40493d82b283eb15ed83defe"
+source_hash = "66da5df79f2b7b98af03953d24e0d48b9237ac85d9116fb3ff8ed3f5892b325d"
 reference_hash = "164fb543fb161a489ba197db99017ebe0442c45138e9acc38b01b5446c04cbf3"
 reference_size = "2542"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "3c4fbd58bb512c842b86173a1146bfa1e4f817c5f6ce7871ca4107fa31318776"
+headers_hash = "75364da4903744d20efb7c1292c4836c2a6878ce6112553f7431f911e984121b"
+compiler_hash = "9237a09aa32a2c0a1997a48e092421d78cda7358f5e6b7342868436e5e31cd4a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4ae7f0"
 context_hash = ""
 defines = "REBREW_GOLDDE"
-input_hash = "573ccfbc85363d46b4b2a2ca6f0cdd86b12e18004fb4e094fc5c44cdf03675ff"
+input_hash = "7fe081346878ceca7c9d68a541d806b3a52275a634c4f3731222ca3bf267761a"
 aligned_pairs = 726
 target_instructions = 748
 candidate_instructions = 748
 hunks = 22
 similarity = 97.05882352941177
-status = "NEAR_MATCHING"
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-04T05:40:35+00:00"
+measured_at = "2026-12-07T01:01:11+00:00"
 ["SERVERDE.0x1001967f"]
 size = 111
 file = "src/library_libcmt.h"

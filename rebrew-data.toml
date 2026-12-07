@@ -106518,3 +106518,36 @@ kind = "GLOBAL"
 note = "Native initializer passes capacity 0x104 at 0x48331c; complete extent and native owner remain unresolved."
 updated_by = "data"
 updated_at = "2026-12-05T20:55:01+00:00"
+
+["GOLDTL.0x00681758"]
+storage_kind = "object"
+type = "char[3][50]"
+name = "d3snd_WindNames"
+size = 150
+section = ".data"
+file = "src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c"
+note = "Three 50-byte wind gust sample names (Boehe_Leicht_s, Boehe_Mittel_s, Boehe_Stark_s) indexed by d3snd_UpdateRainSoundTier; followed by the wind probability/volume/interval rows."
+updated_by = "data"
+updated_at = "2026-12-07T01:00:37+00:00"
+
+["GOLDDE.0x0062bda8"]
+storage_kind = "object"
+type = "char[3][50]"
+name = "d3snd_WindNames"
+size = 150
+section = ".data"
+file = "src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c"
+note = "Three 50-byte wind gust sample names (Boehe_Leicht_s, Boehe_Mittel_s, Boehe_Stark_s) indexed by d3snd_UpdateRainSoundTier; followed by the wind probability/volume/interval rows."
+updated_by = "data"
+updated_at = "2026-12-07T01:00:42+00:00"
+
+["GOLD.0x00602af0"]
+storage_kind = "object"
+type = "char[3][50]"
+name = "d3snd_WindNames"
+size = 150
+section = ".data"
+file = "src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c"
+note = "Three 50-byte wind gust sample names (Boehe_Leicht_s, Boehe_Mittel_s, Boehe_Stark_s) indexed by d3snd_UpdateRainSoundTier; followed by the wind probability/volume/interval rows."
+updated_by = "data"
+updated_at = "2026-12-07T01:00:48+00:00"
