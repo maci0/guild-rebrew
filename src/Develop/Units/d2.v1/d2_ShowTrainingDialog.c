@@ -45,7 +45,6 @@ typedef struct
 } Shop;
 /* SIZE 0x24d */
 
-extern char gm_EntitySlotTable[];
 extern unsigned char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/client_types.h"

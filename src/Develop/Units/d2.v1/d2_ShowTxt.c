@@ -19,7 +19,6 @@ typedef GuiEnt D2_TEXT_ENTRY;
 typedef short D2_TEXT_COORD;
 
 #include "gold_window.h"
-extern GOLD_GUI_WINDOW d2_Windows[];
 extern char s_5fe7ac[];
 
 int d2_AllocGuiElement(void);

@@ -28,9 +28,6 @@ extern char g_query_flag2;
 extern unsigned char* g_query_filter_base;
 extern unsigned short* gm_QueryCursor;
 extern unsigned short* g_entity_table_end;
-extern unsigned char g_slot_table[];
-extern char g_entity_state_base[2];
-extern unsigned char g_entity_type_bytes[1];
 #include "../../game_structs.h"
 
 #include "entity.h"
@@ -208,12 +205,9 @@ struct traits5 {
 	unsigned char b[5];
 };
 
-extern char g_relationship_matrix_primary[];
-extern char g_relationship_matrix_secondary[];
 
 extern const float g_const_0_25;
 
-extern unsigned char g_stat_table[780];
 /* German server: one more zero record precedes the second block (spiel_data.c). */
 #if defined(REBREW_SERVERDE)
 #define g_stat_table_30dda (g_stat_table + 96 * 6)
@@ -301,13 +295,11 @@ extern short g_clock_copy_tail;
 
 /* Indexed as `char g_entity_state_base[]` by cm_ExAllocCharacter.c and
    gm_Open.c; metadata records a 2-byte object at 0x100358a2 (round 925). */
-extern char g_entity_state_base[2];
 
 extern int g_entity_ref_table;
 
 /* Indexed as `unsigned char g_entity_type_bytes[]` by sim.c, spiel62.c and
    gm_Open.c; metadata: 1-byte object at 0x10035a04 (round 925). */
-extern unsigned char g_entity_type_bytes[1];
 
 extern int g_next_family_index;
 
@@ -4949,7 +4941,6 @@ int gm_LookupEntityRecordById(int search_id)
 }
 #endif
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-extern char gm_EntityIdField[];
 
 /* ADDRESS: GOLDTL 0x00508e40 */
 /* ADDRESS: GOLDDE 0x004f3fc0 */

@@ -5,7 +5,6 @@
 extern char g_85a210[];
 #define SLOT_TABLE_END ((int) &g_85a210)
 #endif
-extern char gm_EntitySlotTable[];
 #include <stdlib.h>
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern int gm_QueuedCommandCount;

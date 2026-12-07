@@ -7,7 +7,6 @@ void d2_ClearSurface(int a);
 #include "Develop/Units/d2.v1/gold_gui.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 
-extern GOLD_GUI_WINDOW d2_Windows[]; /* 0x00f8f120 */
 extern int d2_CurrentWindowId; /* 0x006ed938 */
 extern char s_005feb68[]; /* 0x005feb68 */
 extern char s_005feb3c[]; /* 0x005feb3c */

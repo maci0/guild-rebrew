@@ -7,7 +7,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #ifdef REBREW_GOLD
-extern GOLD_GUI_WINDOW d2_Windows[];
 #endif
 extern float flt_0_0;
 extern char str_empty[];

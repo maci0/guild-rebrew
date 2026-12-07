@@ -6,7 +6,6 @@
 #include "Develop/DieGildeAddOnServer/server_internal.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
-extern char* txt_TextEntries[];
 char* txt_GetPackedStringEntry(char*, int, int);
 
 /* Native cases3-9 compare the zero-extended byte to -33 (514807/51491c); preserve that failed sharp-s test. */

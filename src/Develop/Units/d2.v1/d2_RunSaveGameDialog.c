@@ -50,8 +50,8 @@ extern char ls_SaveSlotIndex;
 typedef struct {
 	int v[0x2580];
 } Blob;
-
 extern unsigned short ls_SavePreviewPixels[];
+
 extern int vfs_RootDir;
 extern int d2_HoveredWindow;
 extern char* g_14ac64c;

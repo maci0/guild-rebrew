@@ -2547,8 +2547,6 @@ int ls_LoadTownData(void* file)
 int ls_LoadRelationships(void* stream_ctx)
 {
 	extern int g_file_version;
-	extern char g_relationship_matrix_primary[];
-	extern char g_relationship_matrix_secondary[];
 	int n;
 	int i;
 	int j;

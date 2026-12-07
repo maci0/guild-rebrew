@@ -1,6 +1,5 @@
 extern unsigned short* cut_ActivePlayerEntity;
 extern int sv_ClickedObjekt;
-extern char* ch_ContextCharacters[32];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned short* cut_CombatDefenderEntity;
 extern int cut_AttackerClickSampleBank;

@@ -3,7 +3,6 @@
 extern char gm_CityDisplayNames[];
 extern char gm_EntitySlotTableEnd[];
 extern char gm_GameTime[];
-extern char gm_EntityIdField[];
 extern int he_ActivePromptActorId; extern char d2_UiActionModalActive;
 extern unsigned char** tp_d2_ActiveHudSlot;
 #include <stdio.h>

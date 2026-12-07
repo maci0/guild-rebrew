@@ -25,7 +25,6 @@ extern int d3_RainEffect;
 extern int d3_SnowEffect;
 extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_EntitySlotTable[];
 extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

@@ -7,7 +7,6 @@ extern char* lpGebaeudePROT;
 extern char* gm_CityEntity;
 extern int gm_PowerOfTwoMasks[];
 extern int gm_GameTime;
-extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 void gm_ResolveEntityById(void**, void**, void**, int);
 int gv_CheckSlotActive(int, int);

@@ -16,7 +16,6 @@ extern HINSTANCE io_DirectInputInstance;
 extern int io_MouseAcquireFlags;
 
 
-extern int io_ActiveInputState[];
 extern short io_MouseY;
 extern short io_MouseWheelDelta;
 extern char IID_IDirectInput8A[];

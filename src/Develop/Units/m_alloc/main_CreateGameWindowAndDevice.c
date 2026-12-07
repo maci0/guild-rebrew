@@ -29,7 +29,6 @@ extern int main_ScreenWidth;
 extern int main_ScreenHeight;
 extern HWND main_GameWindow;
 extern char d3_AnimationBaseDir[];
-extern char d3_GroupsPath[];
 extern char evt_ScriptPath[];
 
 typedef struct D3_WINDOW_GFX_CONFIG {

@@ -47,8 +47,6 @@ extern int sv_ClickedObjekt;
 extern int sv_SelectedInteriorItem;
 extern int d2_SelectedPerson;
 extern char sv_EntityGreyTintFlags[];
-extern char* ch_ContextCharacters[32];
-extern char gm_EntitySlotTable[];
 extern int he_StreifeTargetGroup;
 extern unsigned short* sv_SelectedObjekt;
 #include "Develop/DieGildeAddOn/game/game_player.h"

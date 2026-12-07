@@ -4,7 +4,6 @@
 #include "../game/entity_record.h"
 extern char* gm_CityEntity;
 #endif
-extern char g_entity_state_base[2];
 extern int g_entity_id_field;
 extern const float g_color_scale;
 extern const float g_const_0_0;
@@ -4641,7 +4640,6 @@ int cm_ExAllocCutscene(int cmd, char* result)
 #if !defined(REBREW_SERVER)
 extern unsigned char cm_IncomingPacketData[];
 extern unsigned char gm_ClientModeFlags;
-extern char gm_EntityIdField[];
 extern int nt_ClientSocket;
 int cut_NextCutsceneId = 1;
 char* cut_AllocCutscene(void* src);

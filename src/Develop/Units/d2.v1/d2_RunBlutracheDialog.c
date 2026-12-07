@@ -23,7 +23,6 @@ typedef struct {
 
 extern unsigned char gm_ActiveTownIndex;
 extern pos14_7f4c00 gm_GameTime;
-extern char gm_EntitySlotTable[];
 extern int io_RightButtonReleased;
 extern int gm_TargetPersonTypeMask, gm_TargetPersonFilter;
 #include "Develop/DieGildeAddOn/game/entity_record.h"

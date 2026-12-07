@@ -11,7 +11,6 @@ extern char str_Spionage_next_target_G[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/client_types.h"
 
-extern char gm_EntitySlotTable[];
 #include "game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #ifdef REBREW_GOLD

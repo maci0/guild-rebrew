@@ -1,4 +1,3 @@
-extern const float d3_ZeroVec4[4];
 extern char d3_ZeroRotationVec4[];
 /*
  * Per frame update of the eight "kugel" sprite slots.

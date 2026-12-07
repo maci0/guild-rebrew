@@ -16,7 +16,6 @@ typedef struct
 } D2_ZORDER_ELEMENT;
 
 #ifdef REBREW_GOLD
-extern GOLD_GUI_WINDOW d2_Windows[];
 #endif
 #ifdef REBREW_GOLD
 extern GuiEnt** d2_ZOrderStack;

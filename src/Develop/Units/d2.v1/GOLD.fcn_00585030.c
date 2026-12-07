@@ -9,7 +9,6 @@
 extern char* g_entity_type_table;
 extern GuiWin d2_Windows[];
 extern int gm_GameTimeHour;
-extern char str_fmt_s[];
 
 int gm_QueryEntities(int, int, int, int, int);
 int d2_CheckOwnerBlocked(int);

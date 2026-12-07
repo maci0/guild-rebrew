@@ -41,7 +41,6 @@ extern void io_UpdateMouseClickState(void);
 #else
 #include "Develop/DieGildeAddOn/game/client_input.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int io_ActiveInputState[];
 extern short io_MouseY;
 extern short io_MouseWheelDelta;
 extern int io_MiddleButtonHeld;

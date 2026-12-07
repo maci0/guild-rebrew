@@ -15,7 +15,6 @@ typedef struct
 extern char s_67d420[];
 
 #if defined(REBREW_GOLD)
-extern GOLD_GUI_WINDOW d2_Windows[];
 void d2_ReorderControlInWindow(int slot, GuiWin* parent);
 #else
 extern Win_1015f40 d2_Windows[0x60];

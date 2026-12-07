@@ -5,7 +5,6 @@
 #include "Develop/Units/Error/error_message.h"
 
 #ifdef REBREW_GOLD
-extern GOLD_GUI_WINDOW d2_Windows[];
 #endif
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];

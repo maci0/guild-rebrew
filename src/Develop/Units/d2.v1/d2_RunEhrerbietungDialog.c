@@ -10,7 +10,6 @@
 #include "d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 
-extern char gm_EntitySlotTable[];
 extern int gm_TargetPersonTypeMask; extern int gm_TargetPersonFilter;
 extern int io_RightButtonReleased;
 #include "Develop/DieGildeAddOn/game/entity_record.h"

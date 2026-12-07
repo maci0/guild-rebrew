@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 unsigned short gm_RandomMod(unsigned short n);
 char* gm_LookupEntityRecordById(int id);

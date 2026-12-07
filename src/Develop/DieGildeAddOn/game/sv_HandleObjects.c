@@ -39,7 +39,6 @@ extern int main_FrameLoopDepth;
 extern int d2_CameraUiFrameLoopDepth;
 extern int g_6b5c48;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char gm_EntitySlotTable[];
 extern char s_6a3004[];
 extern char s_6a301c[];
 extern int d3_CameraAnimDuration;

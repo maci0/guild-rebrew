@@ -31,7 +31,6 @@ struct building {
 	char pad31[0xe3];
 };
 
-extern char gm_EntitySlotTable[];
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"

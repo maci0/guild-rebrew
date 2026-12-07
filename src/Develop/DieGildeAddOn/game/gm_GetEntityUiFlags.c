@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern unsigned char* lpGebaeudePROT;
 extern char* lpObjektePROT;
-extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 int gm_MapBuildingCatToGuildSlot(unsigned char typ);

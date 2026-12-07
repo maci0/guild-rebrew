@@ -246,7 +246,6 @@ extern int cm_GetBuildingSlotCount(unsigned char* entity);
 #define gv_SlotTable (g_slot_table)
 #define gv_SlotTableEnd ((char*) g_entity_table_end)
 #else
-extern char gm_TownTable[];
 extern char* gm_CityEntity;
 extern char gv_SlotWorkerCountTable[];
 #define gv_SlotWorkerCount(worktype, index) (((int*) (gv_SlotWorkerCountTable + (worktype) * 0x10))[(index)])

@@ -12,7 +12,6 @@ typedef struct {
 	char pad85[0x197];
 } House;
 
-extern char gm_EntitySlotTable[];
 extern float flt_0_06;
 extern unsigned char gm_ActiveTownIndex;
 extern char s_6acdcc[];

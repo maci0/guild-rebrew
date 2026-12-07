@@ -30,7 +30,6 @@ extern unsigned char* d2_SelectedBuilding;
 extern int* d2_SelectedItem;
 extern char* lpObjektePROT;
 #ifndef REBREW_GOLD
-extern Win_1015f40 d2_Windows[0x60];
 #endif
 
 

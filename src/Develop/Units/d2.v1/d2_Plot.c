@@ -20,7 +20,6 @@ void* d3_LoadTextureWithDefaultTint(const char* name, int a2);
 void d2_UnlockSurface(void*);
 
 #if defined(REBREW_GOLD)
-extern GOLD_GUI_WINDOW d2_Windows[];
 
 /* ADDRESS: GOLD 0x00476210 */
 void d2_Plot(int x, int y, int r, int g, int b)

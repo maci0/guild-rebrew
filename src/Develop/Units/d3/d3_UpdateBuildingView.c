@@ -8,7 +8,6 @@ extern pos14_7f4c00 gm_GameTime;
 extern unsigned char* lpGebaeudePROT;
 extern char* g_7f3b24;
 extern char* d3_ViewedBuildingRecord;
-extern char gm_EntitySlotTable[];
 extern char s_6a1fdc[];
 extern char* d2_VisitedBuilding;
 extern char* d2_InteriorBuilding;

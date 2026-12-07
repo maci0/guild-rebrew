@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char* lpGebaeudePROT;
-extern char gm_EntitySlotTable[];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 int gm_GetBuildingTechEffect(unsigned char* p, int a, int b);
 char* gm_FindBuildingOwner(int arg1);

@@ -5,7 +5,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #ifdef REBREW_GOLD
-extern GOLD_GUI_WINDOW d2_Windows[];
 #endif
 int gfx_CreateSurface(int*, int);
 void d2_ClearSurface(int);

@@ -10,7 +10,6 @@ extern int io_MouseWheelUp;
 extern char io_NetSyncStateShort0[];
 extern char io_NetSyncStateShort2[];
 extern char io_NetSyncStateShort4[];
-extern int io_ActiveInputState[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 struct IO_CURSOR_STATE {

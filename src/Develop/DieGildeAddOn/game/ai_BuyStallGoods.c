@@ -14,7 +14,6 @@ extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern char gm_EntitySlotTable[];
 extern unsigned char gm_ActiveTownIndex;
 unsigned short gm_RandomMod(int);
 int gm_GetEntityMood(unsigned char* e);

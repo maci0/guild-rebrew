@@ -9,7 +9,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 
 extern pos14_7f4c00 gm_GameTime;
-extern char gm_EntityIdField[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void* gm_SearchTable67(int id);

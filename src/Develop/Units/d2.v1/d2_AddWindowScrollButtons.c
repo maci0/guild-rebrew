@@ -13,7 +13,6 @@ typedef struct
 /* SIZE 0x2f4 */
 
 #ifdef REBREW_GOLD
-extern GOLD_GUI_WINDOW d2_Windows[]; /* 0x00f8f120 */
 #endif
 #ifdef REBREW_GOLD
 extern GuiEnt* d2_Controls; /* 0x00f8f080 */

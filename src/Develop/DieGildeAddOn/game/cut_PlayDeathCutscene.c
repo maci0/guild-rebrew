@@ -6,7 +6,6 @@ extern char str_TOD_HS[8];
 extern char str_Tod_ed3[8];
 extern char str_cd2_AmKuehlenGrabe_mp3[23];
 extern int d2_SuppressOverlay;
-extern char gm_EntityIdField[];
 extern volatile int gm_GameTicks;
 extern unsigned short gm_LocalPlayerSlot;
 extern char str_empty[];
