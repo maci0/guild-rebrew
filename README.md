@@ -18,21 +18,35 @@ editions. The targets are the English `server.dll`, `Europa1400Gold_TL.exe`
 
 ## Reconstruction status
 
-Both server DLLs match their shipped files byte for byte. The English DLL is
-286,720 bytes and the German v2.06 DLL is 266,240 bytes. The German raw link
-matches all 249 game functions and all 65 compiled library functions. All
-58,524 initialized data bytes are verified, and all 674 tracked data records
-are at their original addresses. LINK reproduces the 61,236-byte virtual
-`.reloc` section directly. [How discarded functions determined its size](docs/de/decisions.md#german-server-file-identity)
+The English and German server references are 286,720 and 266,240 bytes.
+The German link reproduces its 61,236-byte virtual `.reloc` section directly.
+[German server file identity](docs/de/decisions.md#german-server-file-identity)
 
-The December 5 snapshot records C matches for 4,476 of 5,257 functions in
-English GoldTL, 3,272 of 4,414 in English Gold, and 3,858 of 4,851 in German
-GoldTL. Both English client builds still use placeholders. The German client
-has stored function verdicts and no raw build in this comparison. [Current work](docs/TODO.md)
+The English client scaffolds still use placeholders. Raw-file scores compare
+the configured build artifacts at original offsets. [Current work](docs/TODO.md)
 
-Code accounting includes libraries and padding. C function matches count object
-`EXACT`, linked `EXACT` and `RELOC` for game functions, excluding whole-function
-assembly.
+Code accounting includes libraries and padding. C matches count object
+`EXACT`, linked `EXACT` and `RELOC`, excluding whole-function assembly.
+
+### Naming and C matches
+
+Function naming covers the same non-library catalog as the C match count.
+Named functions include attested and inferred names. Generated labels
+include `fcn_00401234` and `FUN_00401234`. Data counts use
+`rebrew data status` for tracked symbols. Naming and byte verification are
+independent. [Naming conventions](docs/naming_conventions.md)
+
+<!-- status:start -->
+Snapshot inputs through 2026-12-07.
+
+| Target | C matches | Named functions | Generated | Unnamed | Named data | Generated | Unnamed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `server.dll` | 251 / 251 | 251 | 0 | 0 | 593 | 59 | 1 |
+| `Europa1400Gold_TL.exe` | 4,494 / 5,257 | 5,166 | 91 | 0 | 3,276 | 9 | 1 |
+| `Europa1400Gold.exe` | 3,364 / 4,413 | 4,012 | 401 | 0 | 2,403 | 38 | 67 |
+| `GildeGold_TL.exe` | 3,872 / 4,868 | 4,502 | 366 | 0 | 3,010 | 7 | 0 |
+| `server_de.dll` | 249 / 249 | 249 | 0 | 0 | 757 | 18 | 1 |
+<!-- status:end -->
 
 ### Reconstruction metrics
 
@@ -49,15 +63,19 @@ assembly.
 <details>
 <summary>Refresh status graphics</summary>
 
-Keep sources and metadata stable during the refresh. The function map checks the
-snapshot against live project state.
+Install the repository's pre-push hook once per checkout:
 
 ```sh
-mkdir -p .scratch
-uv run --frozen rebrew status --all-targets --json > .scratch/status.json
-uv run --frozen rebrew coverage progress-svg .scratch/status.json --mode summary --output docs/assets/reconstruction-status.svg
-uv run --frozen rebrew coverage progress-svg .scratch/status.json --mode map --output docs/assets/function-map.svg
-uv run --frozen rebrew coverage progress-svg .scratch/status.json --mode data --output docs/assets/data-verification.svg
+install -m 755 .githooks/pre-push "$(git rev-parse --git-path hooks/pre-push)"
+```
+
+A push of the checked-out branch refreshes the snapshot from local project
+inputs and stops if the generated files need a commit. Supply the reference
+binaries and current raw builds for file comparisons.
+To refresh before committing, run:
+
+```sh
+uv run --frozen python scripts/refresh_readme_status.py
 ```
 
 </details>

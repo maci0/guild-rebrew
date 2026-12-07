@@ -38637,3 +38637,7 @@ Removed two duplicate Gold scaffold definitions. The built scene owner remains c
 Rebrew 6.116.0 with Wibo C compilation and timestamped Wine links built Gold and GoldTL with no linker diagnostics. Both server DLLs match their original binaries byte for byte. Refreshed linked EXACT receipts against the rebuilt server images and retained all stored ranks and bindings from main. Ran 87 project tests and all five lint targets with zero warnings or errors.
 
 Recorded 30 existing checkpoint findings from main 3f5c02b58. Independent Wibo comparisons reproduced the same verdict, native and object sizes, match count and relocation count for each finding in both trees. The exceptions keep those findings visible and apply only to the listed identities. Decision owner for the consolidation is the repository maintainer.
+
+## 2026-12-07: refresh README statistics before pushes
+
+At the maintainer's request, refreshed the three reconstruction graphics and added function and data naming counts. The function counts use Rebrew's placeholder classifier and reconcile with its non-library catalog. The pre-push hook refreshes the local snapshot and requires a commit when generated files change. Verified the snapshot against Rebrew's JSON reports and checked that a second refresh is idempotent.
