@@ -38540,3 +38540,11 @@ counts. Refreshed the scaffold and moved checkpoint exceptions to
 Verified 87 tests, mypy, and zero lint errors or warnings on all five targets.
 The existing English server DLL matches its reference and all 652 data rows.
 The full rebuild gate remains pending for this branch.
+
+## 2026-12-07 Rebrew 6.112.0
+
+Updated the released wheel at the maintainer's request and refreshed the
+scaffold. The duplicate checkpoint, cast, and PE-check scripts remain retired.
+All 87 tests passed, and strict lint reported zero errors and warnings across
+five targets. The existing English server DLL matched the reference and all
+652 data rows.
